@@ -4,20 +4,17 @@ scholen</title><link rel="stylesheet" href="doc.css"></head><body><main><a class
 <h1 id="escape-18-platform-privacynotitie-voor-scholen-dpia-lite">Escape
 18 platform: privacynotitie voor scholen (DPIA-lite)</h1>
 <p>Voor de privacy-coördinator of FG van een school en voor docenten.
-Versie: 19 november 2026. Dit is een prototype-notitie, geen juridisch
+Versie: 1 december 2026. Dit is een prototype-notitie, geen juridisch
 advies.</p>
 <h2 id="1-samenvatting">1. Samenvatting</h2>
 <ol type="1">
 <li>Escape 18 geeft gratis klassenlessen voor leerlingen van 16 tot 18
 jaar (havo, vwo, mbo), gegeven door de eigen docent.</li>
-<li>Er zijn geen accounts, geen namen en geen vrije tekst van
-leerlingen. Teams krijgen een automatisch label, zoals "Team 3
+<li>Er zijn geen accounts en geen namen. Leerlingen typen soms zelf tekst (als-dan-plan); die blijft op hun scherm en wordt nooit verstuurd. Teams krijgen een automatisch label, zoals "Team 3
 Oranje".</li>
-<li>De live voortgang staat alleen in het werkgeheugen van een relay
-(Cloudflare Durable Object, jurisdictie EU). Die wordt 10 minuten na de
-les gewist, uiterlijk na 12 uur.</li>
-<li>Anoniem onderzoeken (Google Sheet) gebeurt alleen als de docent dat
-zelf aanzet. Standaard staat dit uit.</li>
+<li>Er is nog geen live relay. De tabel hieronder beschrijft het ontwerp; zolang de relay niet aanstaat, gaat er geen live voortgang naar een server.</li>
+<li>Antwoorden zonder namen (Google Sheet) gaan alleen naar Escape 18 als de docent dat
+zelf aanzet. Standaard staat dit uit. Google zet het tijdstip van ontvangst erbij.</li>
 <li>IP-adressen worden technisch verwerkt door de hostingpartijen.
 Escape 18 bewaart ze niet. Escape 18 schat het risico laag en een volledige
 DPIA niet nodig.</li>
@@ -60,8 +57,8 @@ voortgang)</td>
 <td>Werken zonder verbinding</td>
 </tr>
 <tr class="odd">
-<td>Optioneel onderzoekslogboek (anoniem, alleen na opt-in docent)</td>
-<td>Bestaande Google Sheet van Escape 18</td>
+<td>Optioneel onderzoekslogboek (zonder namen, met tijdstip van ontvangst, alleen na opt-in docent)</td>
+<td>Google Sheet in het gratis, persoonlijke Google-account van Olivier Runge (geen Google Workspace, dus geen verwerkersovereenkomst met Google)</td>
 <td>Uiterlijk 31 augustus 2027 (<a
 href="https://ollie0409.github.io/escape18/privacy.html">huidige
 privacypagina</a>)</td>
@@ -97,37 +94,9 @@ klas; de gegevens zijn alleen lesvoortgang; ze verdwijnen kort na de
 les; buiten de klas is de combinatie niet te koppelen aan een naam of
 school.</p>
 <h2 id="3-rollen">3. Rollen</h2>
-<ul>
-<li><strong>Docent/school: verwerkingsverantwoordelijke</strong> voor
-het gebruik in de les. De school bepaalt of en hoe de les wordt
-ingezet.</li>
-<li><strong>Olivier Runge (Escape 18):
-verwerkingsverantwoordelijke</strong> voor het anonieme
-onderzoekslogboek en voor de werking van de relay. Escape 18 is een
-voortzetting van een studentenproject (Erasmus Universiteit Rotterdam),
-nog zonder stichting of bedrijf.</li>
-<li><strong>Hostingpartijen</strong> (GitHub, Cloudflare, Google):
-verwerkers of eigen verantwoordelijken voor hun technische logs, onder
-hun eigen voorwaarden.</li>
-</ul>
-<p><strong>Is een verwerkersovereenkomst nodig?</strong> Als de live
-gegevens persoonsgegevens zijn (zie boven), dan verwerkt Escape 18 ze
-namens de school en is een overeenkomst volgens <a
-href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679">art.
-28 AVG</a> in beginsel nodig. Inschatting van Escape 18: omdat de gegevens kort
-en minimaal zijn, kan een school dit licht regelen. Oordeel hierover is
-aan de school.</p>
-<p><strong>Privacyconvenant Onderwijs.</strong> Het <a
-href="https://www.privacyconvenant.nl">Convenant digitale
-onderwijsmiddelen en privacy</a> is nu versie 4.0, met een <a
-href="https://www.privacyconvenant.nl/downloads/">Model
-Verwerkersovereenkomst 4.0</a> (model-bijlagen 4.0.1) en een "Algemene
-verwerkersovereenkomst onderwijs 4.0.1" voor leveranciers die niet
-meedoen (volgens de downloadpagina, gecontroleerd op 19 november 2026).
-Escape 18 heeft dit convenant en de modelovereenkomst nog niet
-ondertekend. Dat is een open punt voor Olivier. Zie ook de uitleg van <a
-href="https://www.kennisnet.nl/app/uploads/Verwerkersovereenkomst-diensten-Kennisnet.pdf">Kennisnet</a>
-over verwerkersovereenkomsten.</p>
+<p>Escape 18 (Olivier Runge) is zelfstandig verwerkingsverantwoordelijke voor het onderzoekslogboek (<a
+href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679">AVG</a> art. 4 lid 7): Escape 18 bepaalt doel, gegevens (zie tabel) en bewaartermijn (uiterlijk 31 augustus 2027). De school geeft geen opdracht en levert geen gegevens; de docent kiest alleen of de klas meedoet. GitHub en Google zien als host technisch het IP-adres. De Google Sheet staat in een gratis, persoonlijk Google-account; voor zo'n account sluit Google geen verwerkersovereenkomst en geldt de privacyverklaring van Google. Een verwerkersovereenkomst met de school is niet nodig (AVG art. 28 geldt alleen bij verwerking in opdracht) en het <a
+href="https://www.privacyconvenant.nl">Privacyconvenant</a> is niet van toepassing (art. 2 lid 3). Wil een school dat er niets gedeeld wordt? Kies Nee; de les werkt dan volledig. Er is nu geen live relay. Gaat die aan, dan beoordeelt Escape 18 de rol voor dat deel opnieuw.</p>
 <h2 id="4-dpia-lite">4. DPIA-lite</h2>
 <p><strong>Wanneer een volledige DPIA?</strong> Volgens <a
 href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679">art.
@@ -166,7 +135,7 @@ Staatscourant en een samenvatting.</p>
 <td>Onbedoeld typen van namen</td>
 <td>Zeer laag</td>
 <td>Laag</td>
-<td>Er zijn geen vrije tekstvelden voor leerlingen</td>
+<td>Leerlingen typen soms zelf tekst (als-dan-plan); die blijft op hun scherm en wordt nooit verstuurd</td>
 </tr>
 <tr class="odd">
 <td>Doorgifte buiten de EER</td>
@@ -196,8 +165,8 @@ klascode geldt één les</td>
 <td>Onderzoekslogboek</td>
 <td>Laag</td>
 <td>Laag</td>
-<td>Opt-in per docent, standaard uit; anoniem; bestaande whitelist in de
-Sheet; wisdata 31 aug 2027</td>
+<td>Opt-in per docent, standaard uit; zonder namen; bestaande whitelist in de
+Sheet; wissen uiterlijk 31 augustus 2027</td>
 </tr>
 </tbody>
 </table>
@@ -216,8 +185,7 @@ gaan via de school of direct naar het contactadres.</p>
 <ol type="1">
 <li>Besluit of de school de les als verwerking via de docent registreert
 (verwerkingsregister).</li>
-<li>Beoordeel of een (lichte) verwerkersovereenkomst met Escape 18 nodig
-is.</li>
+<li>Er is geen verwerkersovereenkomst met Escape 18 nodig (zie 3). Wil de school niets laten delen, kies dan Nee.</li>
 <li>Laat de docent bewust kiezen voor wel of geen onderzoekslogboek;
 standaard is uit.</li>
 <li>Vertel leerlingen dat zij geen naam of persoonlijke gegevens hoeven
@@ -230,12 +198,9 @@ vindt.</li>
 gebruik.</li>
 </ol>
 <p><strong>Contact:</strong> Olivier Runge, <a
-href="mailto:olivierrunge@gmail.com">olivierrunge@gmail.com</a></p>
+href="mailto:escape18nl@outlook.com">escape18nl@outlook.com</a></p>
 <h2 id="7-status">7. Status</h2>
 <p>Prototype, nog niet in gebruik genomen en door geen jurist
-beoordeeld. Open punten voor Olivier: (a) Privacyconvenant en Model
-Verwerkersovereenkomst 4.0 nog niet ondertekend; (b) de huidige
-privacypagina zegt dat geen verwerkersovereenkomst nodig is en moet
-worden bijgewerkt voor het platform; (c) hosting in EU en edge-gedrag
-van Cloudflare controleren; (d) juridische toets.</p>
+beoordeeld. Besloten op 1 december 2026: Escape 18 is zelfstandig verwerkingsverantwoordelijke, sluit geen verwerkersovereenkomsten en treedt nu niet toe tot het Privacyconvenant (opnieuw bekijken als er een stichting met KvK is). Open punten: (a) hosting in EU en edge-gedrag
+van Cloudflare controleren als de relay aangaat; (b) juridische toets.</p>
 </main></body></html>
