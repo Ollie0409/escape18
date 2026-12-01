@@ -1,5 +1,5 @@
 /** @OnlyCurrentDoc */
-/* Escape 18 results endpoint, v2.5 (1 Dec 2026: digest flags possible names in teacher feedback; delete reminder from 14 days before 31 Aug 2027). v2.4 (1 Dec 2026: appendRow only, no lost rows under load; delete date 31 Aug 2027). v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
+/* Escape 18 results endpoint, v2.6 (1 Dec 2026: duplicate events dropped by eid, in doPost via CacheService and when reading). v2.5 (1 Dec 2026: digest flags possible names in teacher feedback; delete reminder from 14 days before 31 Aug 2027). v2.4 (1 Dec 2026: appendRow only, no lost rows under load; delete date 31 Aug 2027). v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
    (Execute as: Me, Who has access: Anyone). Follows /home/claude/e18_dev/LOGGING_SPEC.md plus backend-v2/CLIENT_SPEC.md.
 
    What it does, all without the owner:
@@ -15,7 +15,8 @@
 
 // ---------- settings ----------
 const SHEET = 'events';
-const HEAD = ['received', 'type', 'product', 'version', 'class', 'session', 'data'];
+const HEAD = ['received', 'type', 'product', 'version', 'class', 'session', 'data', 'eid']; // eid: v2.6, random id per event from the engine
+const EID_RE = /^[a-z0-9]{8}$/, EID_TTL = 21600; // 6 h, the CacheService maximum; older repeats are dropped when reading
 const TZ = 'Europe/Amsterdam';
 const MIN_PAIRS = 3;              // fewer pairs in a class: no summary; any number over fewer than this is left out of the summary
 const CACHE_SEC = 60;             // class summaries are cached this long
@@ -149,7 +150,8 @@ function cleanEvent_(x, why) {
   });
   for (let i = 0; i < T.need.length; i++) if (!Object.prototype.hasOwnProperty.call(data, T.need[i])) return no(type + ': ' + T.need[i]);
   if (type === 'check' && data.score > data.max) return no('check: score > max');
-  return { type: type, product: x.product, version: version, cls: cls, session: session, data: data };
+  const eid = (typeof x.eid === 'string' && EID_RE.test(x.eid)) ? x.eid : '';
+  return { type: type, product: x.product, version: version, cls: cls, session: session, data: data, eid: eid };
 }
 
 // ---------- web app ----------
@@ -167,26 +169,42 @@ function doPost(e) {
     let d = ev ? JSON.stringify(ev.data) : '';
     if (ev && d.length > MAX_DATA) { why.r = ev.type + ': te groot'; d = ''; }
     if (!ev || !d) { nIgnored++; ignored[why.r] = (ignored[why.r] || 0) + 1; return; }
-    rows.push([t, ev.type, ev.product, ev.version, ev.cls, ev.session, d]);
+    rows.push([t, ev.type, ev.product, ev.version, ev.cls, ev.session, d, ev.eid]);
   });
   // v2.4 (1 Dec 2026): appendRow only. v2.3 mixed a locked getLastRow()+setValues with an unlocked appendRow fallback after a
   // 20 s lock timeout; under load (5 classes, about 4 requests per second) the locked writer overwrote rows appended meanwhile
   // (pre-flight 1 Dec: 333 of 1801 events lost, 96 empty rows). appendRow is atomic per row and needs no lock; columns B:F are
   // plain text once (ensureTextColumns_), so class codes like 23456 and session ids stay text.
+  // v2.6: the engine keeps an event until a send is answered with ok:true and then sends it again, so a repeat arrives whenever an
+  // answer got lost. Repeats are dropped by eid: here for 6 h (CacheService), and later when reading (rowsToEvents_ with seen).
+  // The answer is the receipt for the whole batch: ok:true only when every new event is in the Sheet.
   if (nIgnored) noteIgnored_(ignored);
-  if (!rows.length) return json_({ ok: true, stored: 0, ignored: nIgnored });
-  if (!allowRows_(rows.length)) { noteIgnored_({ 'te veel per minuut': rows.length }); return json_({ ok: false, error: 'busy', ignored: nIgnored + rows.length }); }
+  const cache = CacheService.getScriptCache(), keys = rows.map(function (r) { return r[7] ? 'eid:' + r[7] : ''; }).filter(Boolean);
+  const known = keys.length ? cache.getAll(keys) : {}, inBatch = {};
+  let nDup = 0;
+  const fresh = rows.filter(function (r) {
+    const k = r[7]; if (!k) return true;
+    if (known['eid:' + k] || inBatch[k]) { nDup++; return false; }
+    inBatch[k] = true; return true;
+  });
+  if (!fresh.length) return json_({ ok: true, stored: 0, dup: nDup, ignored: nIgnored });
+  if (!allowRows_(fresh.length)) { noteIgnored_({ 'te veel per minuut': fresh.length }); return json_({ ok: false, error: 'busy', ignored: nIgnored }); }
   const sh = eventsSheet_();
   ensureTextColumns_(sh);
-  rows.forEach(function (r) { sh.appendRow(r); });
-  return json_({ ok: true, stored: rows.length, ignored: nIgnored });
+  fresh.forEach(function (r) { sh.appendRow(r); });
+  const put = {}; fresh.forEach(function (r) { if (r[7]) put['eid:' + r[7]] = '1'; });
+  if (Object.keys(put).length) cache.putAll(put, EID_TTL);
+  return json_({ ok: true, stored: fresh.length, dup: nDup, ignored: nIgnored });
 }
 
 function ensureTextColumns_(sh) {
   const props = PropertiesService.getScriptProperties();
-  if (props.getProperty('TEXT_COLS_V24') === '1') return;
+  if (props.getProperty('TEXT_COLS_V26') === '1') return;
+  if (sh.getMaxColumns() < HEAD.length) sh.insertColumnsAfter(sh.getMaxColumns(), HEAD.length - sh.getMaxColumns());
   sh.getRange('B:F').setNumberFormat('@');
-  props.setProperty('TEXT_COLS_V24', '1');
+  sh.getRange('H:H').setNumberFormat('@');
+  if (!sh.getRange(1, 8).getValue()) sh.getRange(1, 8).setValue('eid');
+  props.setProperty('TEXT_COLS_V26', '1');
 }
 
 function doGet(e) {
@@ -221,7 +239,7 @@ function computeClass_(code, product) {
   for (let i = 0; i < col.length; i++) if (String(col[i][0]).trim().toUpperCase() === code) { if (lo < 0) lo = i; hi = i; }
   if (lo < 0) return { enough: false };
   const A = newAcc_(null);
-  rowsToEvents_(sh.getRange(2 + lo, 1, hi - lo + 1, HEAD.length).getValues(), function (ev, t) { if (ev.cls === code) addEvent_(A, ev, t); });
+  rowsToEvents_(sh.getRange(2 + lo, 1, hi - lo + 1, HEAD.length).getValues(), function (ev, t) { if (ev.cls === code) addEvent_(A, ev, t); }, {});
   return classSummary_(A, code, product);
 }
 
@@ -381,14 +399,16 @@ function classStats_(C) {
 }
 
 // ---------- reading the events tab ----------
-function rowsToEvents_(values, fn) {
+function rowsToEvents_(values, fn, seen) {
   values.forEach(function (r, i) {
     const t = toDate_(r[0]);
     if (!t) return;
     let data = {};
     if (typeof r[6] === 'string' && r[6]) { try { data = JSON.parse(r[6]); } catch (e) { return; } }
-    const ev = cleanEvent_({ type: r[1], product: r[2], version: r[3], 'class': r[4], session: r[5], data: data });
-    if (ev) fn(ev, t, i);
+    const ev = cleanEvent_({ type: r[1], product: r[2], version: r[3], 'class': r[4], session: r[5], data: data, eid: r[7] });
+    if (!ev) return;
+    if (seen && ev.eid) { if (seen[ev.eid]) { seen['#dup'] = (seen['#dup'] || 0) + 1; return; } seen[ev.eid] = true; } // a repeat of an event already read
+    fn(ev, t, i);
   });
 }
 function testFilter_() {
@@ -403,10 +423,12 @@ function readAll_(since) {
   A.skipped = 0;
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
   const last = sh ? sh.getLastRow() : 0;
+  const seen = {};
   for (let r = 2; r <= last; r += 5000) {
     const n = Math.min(5000, last - r + 1);
-    rowsToEvents_(sh.getRange(r, 1, n, HEAD.length).getValues(), function (ev, t, i) { if (isTest(ev, t)) { A.skipped++; return; } addEvent_(A, ev, t, r + i); });
+    rowsToEvents_(sh.getRange(r, 1, n, HEAD.length).getValues(), function (ev, t, i) { if (isTest(ev, t)) { A.skipped++; return; } addEvent_(A, ev, t, r + i); }, seen);
   }
+  A.dups = seen['#dup'] || 0;
   A.rows = Math.max(0, last - 1);
   return A;
 }
@@ -647,6 +669,7 @@ function digest_(A, since, nowD, test, ignored) {
   L.push('GEZONDHEID');
   L.push('- Tab events: ' + (A.rows || 0) + ' rijen (' + Math.round((A.rows || 0) * HEAD.length / SHEET_CELL_LIMIT * 1000) / 10 + '% van wat een Sheet aankan).');
   if (A.skipped) L.push('- Eigen testrijen niet meegeteld: ' + A.skipped + ' (van voor ' + dateNl_(new Date(PropertiesService.getScriptProperties().getProperty('DATA_FROM') || DATA_FROM)) + ', klascode TST... of in TEST_CODES).');
+  if (A.dups) L.push('- Dubbel ontvangen (zelfde eid, niet meegeteld): ' + A.dups + '.');
   const named = A.feedback.filter(function (f) { return f.name; });
   L.push('- Docentfeedback met mogelijk een naam: ' + (named.length ? named.length + ' (tab events, rij ' + named.map(function (f) { return f.row; }).join(', ') + '); handmatig wissen.' : 'geen.'));
   const ign = Object.keys(ignored || {});
