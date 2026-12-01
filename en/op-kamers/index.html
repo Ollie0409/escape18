@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KzC/6DMZLwnAqKt/VyfYht5LJaS++d+7lRCySlPoHqg='; style-src 'sha256-3sXd7mcIfPnFKZQLxDb7O5iHK3vwo9pbIw6YnmxXw9M=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oGWZJbIg2tjxY5OXdsSuaS6UQddOAOpIW9M/aJAn86k='; style-src 'sha256-3sXd7mcIfPnFKZQLxDb7O5iHK3vwo9pbIw6YnmxXw9M=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Renting a room: spotting a fake advert, reading your rental contract, registering with the municipality and checking if you get huurtoeslag (rent benefit).">
 <meta name="e18-title" content="Renting a room">
@@ -1857,7 +1857,7 @@ window.E18_LESSON={"slug":"op-kamers","title":"Renting a room","lead":"Renting a
     return `<header class="top">${brand()}</header><section class="esc-win">${skipped ? '' : `<div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>`}
       <h1 class="esc-won" tabindex="-1">${skipped ? t('wonStop') : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}
       <dl class="esc-stats"><div><dt>${t('statHints')}</dt><dd>${r.hints}</dd></div><div><dt>${t('statFirst')} <small class="esc-stat-n">(${t('statFirstNote')})</small></dt><dd id="statfirst">${r.stopped ? t('statFirstOf', r.first, r.done) : r.first + '/' + nQ()}</dd></div></dl>
-      ${chk}${talk}${take}${plan}${slipCard(r)}${fb}<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div></section>`;
+      ${chk}${talk}${take}${plan}${slipCard(r)}${fb}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}</section>`;
   }
 
   // ----- teacher view -----
