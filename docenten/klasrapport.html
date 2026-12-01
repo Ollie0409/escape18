@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-l6r4I/Ws7ruWIWi9A+TpyYM6hYVbv9+AevVvjGYSq/0='; style-src 'self' 'sha256-2sRHo1dVatq5z19efhxckmys0l9dG7Y3vPL+kAJ6fhA='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Klasrapport | Escape 18</title>
+<link rel="stylesheet" href="../assets/e18.css">
+<style>
+.kr{max-width:860px;margin:0 auto;padding:24px 18px 48px;font-size:17px;line-height:1.5;color:var(--e18-ink-900,#0b1c23)}
+.kr a{color:var(--e18-teal-700,#02514d)}
+.kr h1{margin:.2em 0 .2em;font-size:2rem}
+.kr h2{margin:0 0 .4em;font-size:1.35rem}
+.kr h3{margin:1.4em 0 .4em;font-size:1.08rem}
+.kr-lead{margin:0 0 1em}
+.kr-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.kr-form input{font:inherit;font-size:1.2rem;letter-spacing:.15em;text-transform:uppercase;width:7.5em;padding:8px 10px;border:2px solid var(--e18-ink-600,#2a4a55);border-radius:8px}
+.kr-form button,.kr-btn{font:inherit;font-weight:700;padding:9px 16px;border:0;border-radius:8px;background:var(--e18-teal-700,#02514d);color:#fff;cursor:pointer}
+.kr-card{background:#fff;border:1px solid var(--e18-paper-200,#dfe8e6);border-radius:12px;padding:18px 18px 8px;margin:0 0 16px}
+.kr-msg{background:var(--e18-sun-100,#fdf1d8);border-radius:10px;padding:12px 14px}
+.kr-kpi{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 .6em}
+.kr-kpi li{background:var(--e18-paper-100,#eef3f2);border-radius:10px;padding:8px 12px}
+.kr-kpi b{font-size:1.25rem}
+.kr-t{width:100%;border-collapse:collapse;font-size:.95rem;margin:0 0 .8em}
+.kr-t th,.kr-t td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--e18-paper-200,#dfe8e6);vertical-align:top}
+.kr-t th{font-size:.85rem;color:var(--e18-ink-600,#2a4a55)}
+.kr-tip{border-left:4px solid var(--e18-sun-500,#f2b43c);padding:4px 12px;margin:.8em 0}
+.kr-small{font-size:.85rem;color:var(--e18-ink-600,#2a4a55)}
+details summary{cursor:pointer;font-weight:700;margin:.6em 0}
+@media print{.noprint{display:none!important}.kr{padding:0;font-size:12pt}.kr-card{border:0;padding:0}details>*{display:block}}
+</style>
+</head>
+<body>
+<main class="kr">
+<p class="kr-small noprint"><a href="./">Escape 18 voor docenten</a></p>
+<h1>Klasrapport</h1>
+<p class="kr-lead">Hoe ging de les in jouw klas? Vul de klascode in die op het bord stond. Je ziet alleen klasgemiddelden: geen namen en geen antwoorden per tweetal.</p>
+<form id="f" class="kr-form noprint"><label for="code">Klascode</label><input id="code" maxlength="5" autocomplete="off" spellcheck="false" placeholder="K7QXM"><button type="submit">Toon rapport</button></form>
+<div id="out" aria-live="polite"></div>
+<p class="kr-small">Het rapport toont pas iets vanaf 3 tweetallen, zodat niets naar een tweetal te herleiden is. Alle gegevens worden uiterlijk 31 augustus 2027 verwijderd. <a href="../privacy.html">Privacy</a></p>
+</main>
+<script src="../config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var EP = (window.E18_CONFIG && window.E18_CONFIG.endpoint) || '';
+  var RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{5}$/;
+  var out = document.getElementById('out'), inp = document.getElementById('code');
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var pct = function (n, d) { return d ? Math.round(100 * n / d) : 0; };
+  var num = function (x) { return String(Math.round(x * 10) / 10).replace('.', ','); };
+  var mins = function (s) { if (s == null) return '-'; s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + ' min'; };
+  function lessonJson(html) {
+    var i = html.indexOf('E18_LESSON='); if (i < 0) return null; i += 11;
+    for (var j = i, d = 0, str = false, e = false; j < html.length; j++) {
+      var c = html.charAt(j);
+      if (str) { if (e) e = false; else if (c === '\\') e = true; else if (c === '"') str = false; continue; }
+      if (c === '"') str = true; else if (c === '{') d++; else if (c === '}' && !--d) { try { return JSON.parse(html.slice(i, j + 1)); } catch (x) { return null; } }
+    }
+    return null;
+  }
+  function get(url, json) {
+    var c = typeof AbortController === 'function' ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 25000);
+    return fetch(url, { credentials: 'omit', signal: c ? c.signal : undefined }).then(function (r) {
+      clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return json ? r.json() : r.text();
+    });
+  }
+  function label(Q, v) {
+    var o = {}; ((Q && Q.options) || []).forEach(function (x) { o[x[0]] = x[1]; });
+    var one = function (x) { return o[x] != null ? o[x] : String(x); };
+    if (Array.isArray(v)) return v.length ? v.map(one).join(' + ') : '(niets aangetikt)';
+    return one(v);
+  }
+  function render(S, L) {
+    var R0 = {}, Q0 = {};
+    if (L && L.rooms) L.rooms.forEach(function (R, i) { R0[R.id] = { t: R.title, i: i + 1, d: R.discuss }; (R.questions || []).forEach(function (Q) { Q0[R.id + '/' + Q.id] = Q; }); });
+    var rn = function (id) { var m = R0[id]; return m ? m.i + '. ' + esc(m.t) : esc(id); };
+    var h = '<section class="kr-card"><h2>' + esc(L ? L.title : S.product) + ', klas ' + esc(S.code) + '</h2><ul class="kr-kpi">' +
+      '<li><b>' + S.pairs + '</b> tweetallen gestart</li><li><b>' + S.ended + '</b> tot het einde (' + pct(S.ended, S.pairs) + '%)</li>' +
+      (S.lock && S.lock.reached ? '<li><b>' + S.lock.opened + '</b> van ' + S.lock.reached + ' openden het eindslot</li>' : '') +
+      (S.endMedianSec != null ? '<li><b>' + Math.round(S.endMedianSec / 60) + ' min</b> speeltijd (mediaan)</li>' : '') + '</ul>';
+    var c = S.check || {};
+    h += '<h3>Start- en eindcheck</h3>';
+    if (c.start || c.end) {
+      h += '<p>' + (c.start ? 'Startcheck: gemiddeld <b>' + num(c.start.mean) + ' van ' + c.start.max + '</b> goed (' + c.start.n + ' tweetallen). ' : '') +
+        (c.end ? 'Eindcheck: gemiddeld <b>' + num(c.end.mean) + ' van ' + c.end.max + '</b> goed (' + c.end.n + ' tweetallen). ' : '') +
+        (c.gain ? 'Verschil bij tweetallen die beide deden: <b>' + (c.gain.mean >= 0 ? '+' : '') + num(c.gain.mean) + '</b> vragen (' + c.gain.n + ' tweetallen).' : '') + '</p>';
+    } else h += '<p>Nog niet genoeg checks ingevuld (minimaal 3 tweetallen).</p>';
+    h += '<h3>Per kamer</h3><table class="kr-t"><thead><tr><th>Kamer</th><th>Voltooid</th><th>Tijd (mediaan)</th><th>Eerste keer goed</th></tr></thead><tbody>';
+    (S.rooms || []).forEach(function (R) {
+      h += '<tr><td>' + rn(R.room) + '</td><td>' + R.finished + ' van ' + R.started + (R.started ? ' (' + pct(R.finished, R.started) + '%)' : '') + '</td><td>' +
+        mins(R.medianSec) + '</td><td>' + (R.firstRight == null ? '-' : R.firstRight + '%') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    var all = [];
+    (S.rooms || []).forEach(function (R) { (R.questions || []).forEach(function (q) { if (q.firstRight != null) all.push({ r: R.room, q: q, Q: Q0[R.room + '/' + q.q] }); }); });
+    var hard = all.filter(function (x) { return x.q.firstRight < 80; }).sort(function (a, b) { return a.q.firstRight - b.q.firstRight; }).slice(0, 5);
+    h += '<h3>Meest gemaakte fouten</h3>';
+    if (hard.length) {
+      h += '<table class="kr-t"><thead><tr><th>Vraag</th><th>Eerste keer goed</th><th>Vaakst gekozen fout</th></tr></thead><tbody>';
+      hard.forEach(function (x) {
+        h += '<tr><td>' + (x.Q ? esc(x.Q.prompt) : esc(x.q.q)) + '<br><span class="kr-small">Kamer ' + rn(x.r) + '</span></td><td>' + x.q.firstRight + '%</td><td>' +
+          (x.q.wrong ? esc(label(x.Q, x.q.wrong.choice)) + ' <span class="kr-small">(' + x.q.wrong.n + 'x)</span>' : '-') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    } else h += '<p>Geen vraag onder 80% eerste keer goed.</p>';
+    if (S.startWith) {
+      var d = R0[S.startWith] && R0[S.startWith].d;
+      h += '<p class="kr-tip"><b>Tip voor de nabespreking:</b> begin bij kamer ' + rn(S.startWith) + '; daar ging de klas het vaakst de eerste keer mis.' +
+        (typeof d === 'string' && d ? '<br>' + esc(d) : '') + '</p>';
+    }
+    if (S.feedback) h += '<h3>Wat vonden de leerlingen?</h3><p>Leuk: <b>' + num(S.feedback.fun) + '</b> van 5. Geleerd: <b>' + num(S.feedback.learned) + '</b> van 5 (' + S.feedback.n + ' tweetallen).</p>';
+    if (all.length) {
+      h += '<details><summary>Alle vragen</summary><table class="kr-t"><thead><tr><th>Vraag</th><th>Tweetallen</th><th>Eerste keer goed</th><th>Hints</th><th>Tijd</th></tr></thead><tbody>';
+      all.forEach(function (x) {
+        h += '<tr><td>' + (x.Q ? esc(x.Q.prompt) : esc(x.q.q)) + '</td><td>' + x.q.n + '</td><td>' + x.q.firstRight + '%</td><td>' + (x.q.hints == null ? '-' : x.q.hints) + '</td><td>' + mins(x.q.medianSec) + '</td></tr>';
+      });
+      h += '</tbody></table></details>';
+    }
+    h += '<p class="kr-small">Bijgewerkt ' + esc(new Date(S.updated).toLocaleString('nl-NL')) + '.</p><p class="noprint"><button class="kr-btn" id="pr" type="button">Print of bewaar als pdf</button></p></section>';
+    out.innerHTML = h;
+    document.getElementById('pr').addEventListener('click', function () { window.print(); });
+    document.title = 'Klasrapport ' + S.code + ' | Escape 18';
+  }
+  function msg(t) { out.innerHTML = '<p class="kr-msg">' + t + '</p>'; }
+  function load(code) {
+    if (!RE.test(code)) return msg('Een klascode heeft 5 tekens: letters en cijfers, zonder 0, 1, I en O. Een code van alleen cijfers deelt geen resultaten.');
+    if (!EP) return msg('Het rapport is nu niet beschikbaar.');
+    msg('Resultaten ophalen...');
+    get(EP + (EP.indexOf('?') < 0 ? '?' : '&') + 'action=class&code=' + encodeURIComponent(code), true).then(function (S) {
+      if (!S || !S.enough) return msg('Voor klas ' + esc(code) + ' zijn nog geen resultaten van minstens 3 tweetallen. Zo blijft het rapport anoniem. Resultaten komen alleen binnen als je bij het starten koos voor resultaten delen (de klascode met letters).');
+      var slug = String(S.product || '').replace(/^escape18-/, '');
+      return (/^[a-z0-9-]+$/.test(slug) ? get('../' + slug + '/index.html', false).then(lessonJson, function () { return null; }) : Promise.resolve(null)).then(function (L) { render(S, L); });
+    }).catch(function () {
+      msg('De resultaten konden niet worden opgehaald. Blokkeert het schoolnetwerk script.google.com? Open deze pagina dan via je telefoon of thuis.');
+    });
+  }
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault(); var c = inp.value.trim().toUpperCase(); inp.value = c;
+    try { history.replaceState(null, '', '?klas=' + encodeURIComponent(c)); } catch (x) {}
+    load(c);
+  });
+  var q = /[?&](?:klas|code)=([^&#]*)/.exec(location.search);
+  if (q) { inp.value = decodeURIComponent(q[1]).trim().toUpperCase(); load(inp.value); }
+}());
+</script>
+</body>
+</html>
