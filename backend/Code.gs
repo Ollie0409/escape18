@@ -1,5 +1,5 @@
 /** @OnlyCurrentDoc */
-/* Escape 18 results endpoint, v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
+/* Escape 18 results endpoint, v2.4 (1 Dec 2026: appendRow only, no lost rows under load; delete date 31 Aug 2027). v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
    (Execute as: Me, Who has access: Anyone). Follows /home/claude/e18_dev/LOGGING_SPEC.md plus backend-v2/CLIENT_SPEC.md.
 
    What it does, all without the owner:
@@ -23,7 +23,7 @@ const MAX_BODY = 200000, MAX_EVENTS = 200, MAX_DATA = 5000, MAX_TEXT = 500;
 const POST_ROWS_PER_MIN = 6000;   // all classes together; a normal class sends about 30 events per pair per lesson
 const GET_PER_MIN = 600, GET_COMPUTES_PER_MIN = 60;
 const LOW_PCT = 40, LOW_MIN_N = 5, ROOM_LOW_PCT = 30;
-const DELETE_BY = '2027-01-31', DELETE_BY_IF_CONTINUED = '2027-08-31'; // as promised on privacy.html
+const DELETE_BY = '2027-08-31', DELETE_BY_IF_CONTINUED = '2027-08-31'; // as promised on privacy.html (B5, Olivier 1 Dec 2026: one date)
 const SHEET_CELL_LIMIT = 10000000;
 // Our own tests: events before DATA_FROM, class codes starting with TST, and codes listed in the script property TEST_CODES
 // (comma separated) are left out of the tabs and the weekly digest. Nothing is deleted. Script property DATA_FROM overrides the date.
@@ -140,24 +140,24 @@ function doPost(e) {
     if (!ev || !d) { nIgnored++; ignored[why.r] = (ignored[why.r] || 0) + 1; return; }
     rows.push([t, ev.type, ev.product, ev.version, ev.cls, ev.session, d]);
   });
-  const lock = LockService.getScriptLock();
-  const got = lock.tryLock(20000);
-  try {
-    if (nIgnored) noteIgnored_(ignored);
-    if (!rows.length) return json_({ ok: true, stored: 0, ignored: nIgnored });
-    if (!allowRows_(rows.length)) { noteIgnored_({ 'te veel per minuut': rows.length }); return json_({ ok: false, error: 'busy', ignored: nIgnored + rows.length }); }
-    const sh = eventsSheet_();
-    if (got) {
-      const at = sh.getLastRow() + 1;
-      sh.getRange(at, 2, rows.length, 5).setNumberFormat('@'); // class codes like 23456 and session ids stay text
-      sh.getRange(at, 1, rows.length, HEAD.length).setValues(rows);
-    } else {
-      rows.forEach(function (r) { sh.appendRow(r); }); // no lock after 20 s: appendRow is atomic per row, so nothing is overwritten
-    }
-  } finally {
-    if (got) lock.releaseLock();
-  }
+  // v2.4 (1 Dec 2026): appendRow only. v2.3 mixed a locked getLastRow()+setValues with an unlocked appendRow fallback after a
+  // 20 s lock timeout; under load (5 classes, about 4 requests per second) the locked writer overwrote rows appended meanwhile
+  // (pre-flight 1 Dec: 333 of 1801 events lost, 96 empty rows). appendRow is atomic per row and needs no lock; columns B:F are
+  // plain text once (ensureTextColumns_), so class codes like 23456 and session ids stay text.
+  if (nIgnored) noteIgnored_(ignored);
+  if (!rows.length) return json_({ ok: true, stored: 0, ignored: nIgnored });
+  if (!allowRows_(rows.length)) { noteIgnored_({ 'te veel per minuut': rows.length }); return json_({ ok: false, error: 'busy', ignored: nIgnored + rows.length }); }
+  const sh = eventsSheet_();
+  ensureTextColumns_(sh);
+  rows.forEach(function (r) { sh.appendRow(r); });
   return json_({ ok: true, stored: rows.length, ignored: nIgnored });
+}
+
+function ensureTextColumns_(sh) {
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('TEXT_COLS_V24') === '1') return;
+  sh.getRange('B:F').setNumberFormat('@');
+  props.setProperty('TEXT_COLS_V24', '1');
 }
 
 function doGet(e) {
@@ -232,6 +232,8 @@ function classSummary_(A, code, product) {
       gain: ok(s.nGain) ? { n: s.nGain, mean: s.gain } : null
     },
     startWith: startWith ? startWith.room : null,
+    endMedianSec: ok(s.endSecs.length) ? median_(s.endSecs) : null, // v2.4: for the klasrapport
+    feedback: ok(s.nFb) ? { n: s.nFb, fun: s.fun, learned: s.learned } : null,
     rooms: rooms
   };
 }
@@ -538,7 +540,7 @@ function digest_(A, since, nowD, test, ignored) {
   const lessons = lessonRows_(A);
   const daysLeft = Math.ceil((new Date(DELETE_BY + 'T23:59:59Z').getTime() - nowD.getTime()) / 864e5);
 
-  if (daysLeft <= 28) L.push('LET OP: volgens privacy.html verwijder je alle gegevens uiterlijk op ' + dateNl_(new Date(DELETE_BY + 'T12:00:00Z')) + ' (nog ' + Math.max(0, daysLeft) + ' dagen), of op 31 augustus 2027 als het project doorgaat. Pas dan ook privacy.html en DELETE_BY in Code.gs aan.', '');
+  if (daysLeft <= 28) L.push('LET OP: volgens privacy.html verwijder je alle gegevens uiterlijk op ' + dateNl_(new Date(DELETE_BY + 'T12:00:00Z')) + ' (nog ' + Math.max(0, daysLeft) + ' dagen).', '');
   L.push('Escape 18 weekoverzicht, ' + dateNl_(since) + ' tot ' + dateNl_(nowD) + (test ? ' (test, verstuurd door installTriggers)' : ''), '');
 
   L.push('NIEUW SINDS HET VORIGE OVERZICHT');
@@ -613,7 +615,7 @@ function digest_(A, since, nowD, test, ignored) {
   if (A.skipped) L.push('- Eigen testrijen niet meegeteld: ' + A.skipped + ' (van voor ' + dateNl_(new Date(PropertiesService.getScriptProperties().getProperty('DATA_FROM') || DATA_FROM)) + ', klascode TST... of in TEST_CODES).');
   const ign = Object.keys(ignored || {});
   L.push('- Geweigerde events, afgelopen 7 dagen: ' + (ign.length ? ign.map(function (k) { return k + ' ' + ignored[k]; }).join(', ') : 'geen') + '.');
-  if (daysLeft > 28) L.push('- Bewaartermijn: alles verwijderen uiterlijk op ' + dateNl_(new Date(DELETE_BY + 'T12:00:00Z')) + ' (nog ' + daysLeft + ' dagen), of 31 augustus 2027 als het project doorgaat.');
+  if (daysLeft > 28) L.push('- Bewaartermijn: alles verwijderen uiterlijk op ' + dateNl_(new Date(DELETE_BY + 'T12:00:00Z')) + ' (nog ' + daysLeft + ' dagen).');
   L.push('');
   L.push('Details: tabs Klassen, Vragen, Lessen en Feedback in ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
   L.push('Dit overzicht komt elke maandag tussen 08:00 en 09:00. Stoppen: draai removeTriggers in Apps Script.');
