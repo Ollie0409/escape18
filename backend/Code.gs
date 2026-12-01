@@ -1,5 +1,5 @@
 /** @OnlyCurrentDoc */
-/* Escape 18 results endpoint, v2.4 (1 Dec 2026: appendRow only, no lost rows under load; delete date 31 Aug 2027). v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
+/* Escape 18 results endpoint, v2.5 (1 Dec 2026: digest flags possible names in teacher feedback; delete reminder from 14 days before 31 Aug 2027). v2.4 (1 Dec 2026: appendRow only, no lost rows under load; delete date 31 Aug 2027). v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
    (Execute as: Me, Who has access: Anyone). Follows /home/claude/e18_dev/LOGGING_SPEC.md plus backend-v2/CLIENT_SPEC.md.
 
    What it does, all without the owner:
@@ -24,6 +24,7 @@ const POST_ROWS_PER_MIN = 6000;   // all classes together; a normal class sends 
 const GET_PER_MIN = 600, GET_COMPUTES_PER_MIN = 60;
 const LOW_PCT = 40, LOW_MIN_N = 5, ROOM_LOW_PCT = 30;
 const DELETE_BY = '2027-08-31', DELETE_BY_IF_CONTINUED = '2027-08-31'; // as promised on privacy.html (B5, Olivier 1 Dec 2026: one date)
+const REMIND_DAYS = 14; // the weekly digest shows the delete reminder from two weeks before DELETE_BY
 const SHEET_CELL_LIMIT = 10000000;
 // Our own tests: events before DATA_FROM, class codes starting with TST, and codes listed in the script property TEST_CODES
 // (comma separated) are left out of the tabs and the weekly digest. Nothing is deleted. Script property DATA_FROM overrides the date.
@@ -96,6 +97,34 @@ function scrubText_(s) {
   t = t.replace(/[A-Za-z0-9._%+-]+ ?[(\[]at[)\]] ?[A-Za-z0-9.-]+/gi, '[e-mailadres weggehaald]');
   t = t.replace(/(?:\+|00)?\d(?:[ ().\/-]{0,3}\d){8,16}/g, function (m) { const n = m.replace(/\D/g, '').length; return n >= 9 && n <= 15 ? '[telefoonnummer weggehaald]' : m; });
   return t.trim().slice(0, MAX_TEXT);
+}
+
+// v2.5: does a teacher's free text look like it holds a name? Two capitalised words in a row (not common words; de/van/der between
+// them allowed), or a first name
+// from a short list. Only flags; the digest says "mogelijk naam, handmatig wissen" and Olivier wipes it by hand. Pupils send no text.
+const NAME_STOP = ('De Het Een Ik Wij We Zij Ze Hij Die Dit Dat Deze Er Ook Maar En Of Als Toen Want Dus Nog Wel Niet Geen Veel Goed Leuk Mooi Na Bij In ' +
+  'Op Voor Met Van Naar Over Door Om Uit Tot Alle Sommige Meeste Leerlingen Klas Kamer Kamers Les Lessen Escape Route Verzekerd Google Chromebook ' +
+  'Chromebooks Ja Nee Docent Docenten Havo Vwo Mbo Vmbo Hbo Wo Nederland Nederlands Engels Duits Frans Maandag Dinsdag Woensdag Donderdag Vrijdag ' +
+  'Januari Februari Maart April Mei Juni Juli Augustus September Oktober November December Kamers Papier Week Volgende Eerste Tweede Derde Laatste').split(' ');
+const FIRST_NAMES = ('Daan Sem Lucas Levi Finn Noah Liam Luuk Milan Jesse Bram Thijs Lars Ruben Tim Sven Thomas Jayden Mohammed Mohamed Adam Noud Julian ' +
+  'Gijs Stijn Max Mats Jens Teun Hugo Owen Emma Julia Sophie Lotte Lisa Fleur Eva Sara Anna Tess Noor Lieke Isa Fenna Sanne Femke Iris Anouk Esmee ' +
+  'Lynn Yara Fatima Amira Zoë Zoe Nina Mila Saar Evi Jasmijn Lina Sofie Elif Ayoub Youssef Ibrahim Rayan Kevin Dennis Mark Jan Pieter Kees Henk ' +
+  'Marieke Linda Mariska Ingrid Annemiek').split(' ');
+function maybeName_(text) {
+  const t = String(text || ''); if (!t) return false;
+  const stop = {}; NAME_STOP.forEach(function (w) { stop[w] = true; });
+  const first = {}; FIRST_NAMES.forEach(function (w) { first[w] = true; });
+  const words = t.split(/[^A-Za-zÀ-ÖØ-öø-ÿ'-]+/).filter(Boolean);
+  const cap = function (w) { return /^[A-ZÀ-ÖØ-Þ][a-zß-öø-ÿ'-]+$/.test(w); };
+  const tussen = { de: 1, van: 1, der: 1, den: 1, ten: 1, ter: 1, te: 1, het: 1 }; // Anne de Vries, Tim van der Berg
+  for (let i = 0; i < words.length; i++) {
+    if (first[words[i]]) return true;
+    if (!cap(words[i]) || stop[words[i]]) continue;
+    let j = i + 1;
+    while (j < words.length && tussen[words[j]]) j++;
+    if (j < words.length && cap(words[j]) && !stop[words[j]]) return true;
+  }
+  return false;
 }
 
 // One raw event (from a client, or a row read back) to a clean one, or null. why (optional) gets the reason.
@@ -260,7 +289,7 @@ function roomOf_(A, product, room) {
   const k = product + '|' + room;
   if (!A.rooms.has(k)) A.rooms.set(k, { product: product, room: room, order: A.seq++ });
 }
-function addEvent_(A, ev, t) {
+function addEvent_(A, ev, t, row) {
   A.events++;
   if (!A.firstAt || t < A.firstAt) A.firstAt = t;
   if (!A.lastAt || t > A.lastAt) A.lastAt = t;
@@ -275,7 +304,8 @@ function addEvent_(A, ev, t) {
     C.feedback++;
     if (d.again) C.again.push(d.again);
     A.feedback.push({ t: t, product: ev.product, cls: ev.cls, again: d.again == null ? '' : d.again, used: d.used || '', pupils: d.pupils == null ? '' : d.pupils,
-      minutes: d.minutes == null ? '' : d.minutes, worked: d.worked || '', notworked: d.notworked || '' });
+      minutes: d.minutes == null ? '' : d.minutes, worked: d.worked || '', notworked: d.notworked || '', row: row || '',
+      name: maybeName_(d.worked) || maybeName_(d.notworked) });
     return;
   }
   const S = sessOf_(C, ev.session);
@@ -352,13 +382,13 @@ function classStats_(C) {
 
 // ---------- reading the events tab ----------
 function rowsToEvents_(values, fn) {
-  values.forEach(function (r) {
+  values.forEach(function (r, i) {
     const t = toDate_(r[0]);
     if (!t) return;
     let data = {};
     if (typeof r[6] === 'string' && r[6]) { try { data = JSON.parse(r[6]); } catch (e) { return; } }
     const ev = cleanEvent_({ type: r[1], product: r[2], version: r[3], 'class': r[4], session: r[5], data: data });
-    if (ev) fn(ev, t);
+    if (ev) fn(ev, t, i);
   });
 }
 function testFilter_() {
@@ -375,7 +405,7 @@ function readAll_(since) {
   const last = sh ? sh.getLastRow() : 0;
   for (let r = 2; r <= last; r += 5000) {
     const n = Math.min(5000, last - r + 1);
-    rowsToEvents_(sh.getRange(r, 1, n, HEAD.length).getValues(), function (ev, t) { if (isTest(ev, t)) { A.skipped++; return; } addEvent_(A, ev, t); });
+    rowsToEvents_(sh.getRange(r, 1, n, HEAD.length).getValues(), function (ev, t, i) { if (isTest(ev, t)) { A.skipped++; return; } addEvent_(A, ev, t, r + i); });
   }
   A.rows = Math.max(0, last - 1);
   return A;
@@ -437,9 +467,10 @@ function writeTabs_(A) {
 
   // Feedback: the teacher forms, newest first (texts were already cleaned of e-mail addresses and phone numbers).
   const fb = A.feedback.slice().sort(function (a, b) { return b.t - a.t; }).map(function (f) {
-    return [f.t, short(f.product), f.cls, f.again, f.used, f.pupils, f.minutes, safeCell_(f.worked), safeCell_(f.notworked)];
+    return [f.t, short(f.product), f.cls, f.again, f.used, f.pupils, f.minutes, safeCell_(f.worked), safeCell_(f.notworked),
+      f.name ? 'mogelijk naam, handmatig wissen (events rij ' + f.row + ')' : ''];
   });
-  writeTab_(ss, 'Feedback', ['ontvangen', 'les', 'klas', 'nog eens?', 'gebruikt', 'leerlingen', 'minuten', 'wat werkte', 'wat werkte niet'], fb, [3], stamp);
+  writeTab_(ss, 'Feedback', ['ontvangen', 'les', 'klas', 'nog eens?', 'gebruikt', 'leerlingen', 'minuten', 'wat werkte', 'wat werkte niet', 'controle'], fb, [3], stamp);
 }
 
 function lessonRows_(A) {
@@ -540,7 +571,9 @@ function digest_(A, since, nowD, test, ignored) {
   const lessons = lessonRows_(A);
   const daysLeft = Math.ceil((new Date(DELETE_BY + 'T23:59:59Z').getTime() - nowD.getTime()) / 864e5);
 
-  if (daysLeft <= 28) L.push('LET OP: volgens privacy.html verwijder je alle gegevens uiterlijk op ' + dateNl_(new Date(DELETE_BY + 'T12:00:00Z')) + ' (nog ' + Math.max(0, daysLeft) + ' dagen).', '');
+  if (daysLeft <= REMIND_DAYS) L.push((daysLeft > 0 ? 'LET OP: volgens privacy.html verwijder je alle gegevens uiterlijk op ' + dateNl_(new Date(DELETE_BY + 'T12:00:00Z')) + ' (nog ' + daysLeft + ' dagen).'
+    : 'LET OP: de bewaartermijn is voorbij (' + dateNl_(new Date(DELETE_BY + 'T12:00:00Z')) + '). Verwijder nu alles.') +
+    ' Zo: draai removeTriggers, verwijder de hele Sheet (ook uit de prullenbak) en alle mails "Escape 18 weekoverzicht", en zet een regel in het statusdoc. Checklist: runbook, "Verwijderprocedure 31 augustus 2027".', '');
   L.push('Escape 18 weekoverzicht, ' + dateNl_(since) + ' tot ' + dateNl_(nowD) + (test ? ' (test, verstuurd door installTriggers)' : ''), '');
 
   L.push('NIEUW SINDS HET VORIGE OVERZICHT');
@@ -598,7 +631,8 @@ function digest_(A, since, nowD, test, ignored) {
     L.push('NIEUWE FEEDBACK VAN DOCENTEN');
     fbNew.forEach(function (f) {
       L.push('- ' + dateNl_(f.t) + ', ' + short(f.product) + (f.cls !== 'GEEN' ? ', klas ' + f.cls : '') + ': nog eens ' + (f.again || '?') + ', gebruikt ' + (f.used || '?') +
-        (f.pupils !== '' ? ', ' + f.pupils + ' leerlingen' : '') + (f.minutes !== '' ? ', ' + f.minutes + ' minuten' : ''));
+        (f.pupils !== '' ? ', ' + f.pupils + ' leerlingen' : '') + (f.minutes !== '' ? ', ' + f.minutes + ' minuten' : '') +
+        (f.name ? ' [mogelijk naam, handmatig wissen: tab events, rij ' + f.row + ']' : ''));
       if (f.worked) L.push('  Werkte: ' + f.worked);
       if (f.notworked) L.push('  Werkte niet: ' + f.notworked);
     });
@@ -613,9 +647,11 @@ function digest_(A, since, nowD, test, ignored) {
   L.push('GEZONDHEID');
   L.push('- Tab events: ' + (A.rows || 0) + ' rijen (' + Math.round((A.rows || 0) * HEAD.length / SHEET_CELL_LIMIT * 1000) / 10 + '% van wat een Sheet aankan).');
   if (A.skipped) L.push('- Eigen testrijen niet meegeteld: ' + A.skipped + ' (van voor ' + dateNl_(new Date(PropertiesService.getScriptProperties().getProperty('DATA_FROM') || DATA_FROM)) + ', klascode TST... of in TEST_CODES).');
+  const named = A.feedback.filter(function (f) { return f.name; });
+  L.push('- Docentfeedback met mogelijk een naam: ' + (named.length ? named.length + ' (tab events, rij ' + named.map(function (f) { return f.row; }).join(', ') + '); handmatig wissen.' : 'geen.'));
   const ign = Object.keys(ignored || {});
   L.push('- Geweigerde events, afgelopen 7 dagen: ' + (ign.length ? ign.map(function (k) { return k + ' ' + ignored[k]; }).join(', ') : 'geen') + '.');
-  if (daysLeft > 28) L.push('- Bewaartermijn: alles verwijderen uiterlijk op ' + dateNl_(new Date(DELETE_BY + 'T12:00:00Z')) + ' (nog ' + daysLeft + ' dagen).');
+  if (daysLeft > REMIND_DAYS) L.push('- Bewaartermijn: alles verwijderen uiterlijk op ' + dateNl_(new Date(DELETE_BY + 'T12:00:00Z')) + ' (nog ' + daysLeft + ' dagen).');
   L.push('');
   L.push('Details: tabs Klassen, Vragen, Lessen en Feedback in ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
   L.push('Dit overzicht komt elke maandag tussen 08:00 en 09:00. Stoppen: draai removeTriggers in Apps Script.');
