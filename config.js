@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var RESEARCH = "https://script.google.com/macros/s/AKfycbxSxoV_mnLENuquB2RGu6px43ZQEJlyOMVR4aRqy1jpWkYm7PMKyoJhFdkMbFN3h8A4/exec";
-  var CONTACT = "olivierrunge@gmail.com";
+  var CONTACT = "escape18nl@outlook.com";
   var SENTINEL = 'https://script.google.com/macros/s/e18p-platform-relay/exec';
   var shell = false;
   try {
