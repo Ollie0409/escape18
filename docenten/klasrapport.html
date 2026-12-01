@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-l6r4I/Ws7ruWIWi9A+TpyYM6hYVbv9+AevVvjGYSq/0='; style-src 'self' 'sha256-2sRHo1dVatq5z19efhxckmys0l9dG7Y3vPL+kAJ6fhA='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vEc3ZeTO0rqmK2fE8Yvz3IBvUdV4KIIbn9JI/ArmW54='; style-src 'self' 'sha256-2sRHo1dVatq5z19efhxckmys0l9dG7Y3vPL+kAJ6fhA='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Klasrapport | Escape 18</title>
 <link rel="stylesheet" href="../assets/e18.css">
@@ -129,7 +129,7 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
     if (!EP) return msg('Het rapport is nu niet beschikbaar.');
     msg('Resultaten ophalen...');
     get(EP + (EP.indexOf('?') < 0 ? '?' : '&') + 'action=class&code=' + encodeURIComponent(code), true).then(function (S) {
-      if (!S || !S.enough) return msg('Voor klas ' + esc(code) + ' zijn nog geen resultaten van minstens 3 tweetallen. Zo blijft het rapport anoniem. Resultaten komen alleen binnen als je bij het starten koos voor resultaten delen (de klascode met letters).');
+      if (!S || !S.enough) return msg('Voor klas ' + esc(code) + ' zijn nog geen resultaten van minstens 3 tweetallen. Zo is niets naar een tweetal te herleiden. Resultaten komen alleen binnen als je bij het starten koos voor resultaten delen (de klascode met letters).');
       var slug = String(S.product || '').replace(/^escape18-/, '');
       return (/^[a-z0-9-]+$/.test(slug) ? get('../' + slug + '/index.html', false).then(lessonJson, function () { return null; }) : Promise.resolve(null)).then(function (L) { render(S, L); });
     }).catch(function () {
