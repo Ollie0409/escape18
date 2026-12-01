@@ -714,3 +714,4 @@ Persona gate, other items: T5 applied adjusted (see Onzeker), T6 applied adjuste
   - Room 3 (the economie core) is third, not last, so slow pairs reach it before the stop at minute 32.
   - All three explanations on choices (V3.2, V3.3) end with the other side of the trade-off and give no advice (G1.2).
 - Digits and code derived: 2 (basisverzekering and WA), 3 (artikel 3), 4 (€ 100 / € 25), 8 (1 + 7 oktober). Code **2348**.
+1 dec 2026: readiness review (Fable) verwerkt: plan rows (link via Magister/Teams/Classroom required, timer 30 min for lessons of 50+ minutes, room 4 on the board in the debrief, code not read aloud at the stop), check date 1 Dec 2026, extra rekenvraag on the end screen (V10), hint in two steps (V9), digit 2 wording (V13), teacher note on invented amounts (V15). No answer, digit or code changed.
