@@ -136,3 +136,7 @@
 }
 @media (prefers-reduced-motion:reduce){.e18d *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media (forced-colors:active){.e18d-point{outline:2px solid Highlight}.e18d-tile-done{border:2px solid CanvasText}}
+/* Site shell alignment: the kicker, slot caption and footnote follow the site type; the room itself keeps the lesson look. */
+.e18d-head .e18d-kenmerk{font-family:var(--font-body);text-transform:none;letter-spacing:0;font-weight:650;color:var(--accent)}
+.e18d-tiles-cap{font-family:var(--font-body)}
+.e18d-foot .e18d-mono{font-family:var(--font-body);text-transform:none;letter-spacing:0}
