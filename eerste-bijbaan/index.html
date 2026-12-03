@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jtZokTuGHbDizcfa/gaX/2WL5hNKatJYcJRIffSSP3Y='; style-src 'sha256-k/IAruxnv04gwZ3B94ydaJqNeJulW42QkimG0U1fH+Y=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-xPYICKzu+bMCr8XSjX4Jt+Cxu+U77QbYtJoK1d1/nFM='; style-src 'sha256-k/IAruxnv04gwZ3B94ydaJqNeJulW42QkimG0U1fH+Y=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Je eerste bijbaan: je contract lezen, je uurloon nakijken, je rooster checken en je loonheffingskorting goed regelen.">
 <meta name="e18-title" content="Je eerste bijbaan">
@@ -720,7 +720,7 @@ window.E18_LESSON={"slug":"eerste-bijbaan","title":"Je eerste bijbaan","lead":"J
     consentChoice: 'Je docent heeft gekozen of de klas antwoorden zonder namen deelt.',
     checkEndLeadB: 'Nu een paar andere vragen over hetzelfde. Daarna zien jullie wat er goed was, voor en na.', colResult: 'Jullie antwoord',
     joinType: 'Open deze korte link op je laptop of Chromebook:', joinCode: 'Typ dan de klascode hierboven in. Een QR-code mag ook.', qrExtra: 'Of scan de QR-code. Deze link heeft de klascode er al in:',
-    shareQ: 'Antwoorden van deze klas zonder namen delen met Escape 18?', shareDoubt: 'Twijfelt u? Kies Nee.', shareWhat: 'Escape 18 ontvangt dan alleen de antwoorden die de tweetallen kiezen, hoe lang ze erover doen en hoeveel hints ze nemen. Nooit namen. Na de stop ziet u de resultaten van de hele klas samen, als het delen lukt. Lukt dat niet? Tel dan met handopsteken.',
+    shareQ: 'Antwoorden van deze klas zonder namen delen met Escape 18?', shareDoubt: 'Twijfelt u? Kies Nee.', shareGain: 'Kiest u Ja, dan krijgt u na de les een klasrapport met de resultaten van uw klas, zonder namen.', shareWhat: 'Escape 18 ontvangt dan alleen de antwoorden die de tweetallen kiezen, hoe lang ze erover doen en hoeveel hints ze nemen. Nooit namen. Na de stop ziet u de resultaten van de hele klas samen, als het delen lukt. Lukt dat niet? Tel dan met handopsteken.',
     shareNoNote: 'Nee: er wordt uit deze klas niets verstuurd. De klascode bestaat dan uit vijf cijfers. Daaraan herkent elk leerlingscherm dat. Uw feedback onderaan gaat alleen mee als u die zelf verstuurt en bevestigt.', shareLocked: 'De les is gestart. Wilt u uw keuze veranderen? Kies Nieuwe klascode.',
     chooseFirst: 'Kies eerst hierboven Ja of Nee. Dan krijgt u een klascode, een link en een QR-code.',
     licenceA: 'Lesmateriaal: ', licenceName: 'CC BY-NC-SA 4.0', licenceB: '. Gratis gebruiken en aanpassen, niet commercieel, met naamsvermelding.', licenceUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl',
@@ -911,7 +911,7 @@ window.E18_LESSON={"slug":"eerste-bijbaan","title":"Je eerste bijbaan","lead":"J
     consentChoice: 'Your teacher has chosen whether the class shares answers without names.',
     checkEndLeadB: 'Now a few other questions about the same things. Then you see what you got right, before and after.', colResult: 'Your answer',
     joinType: 'Open this short link on your laptop or Chromebook:', joinCode: 'Then type in the class code above. A QR code works too.', qrExtra: 'Or scan the QR code. This link already has the class code in it:',
-    shareQ: 'Share this class\'s answers without names with Escape 18?', shareDoubt: 'In doubt? Choose No.', shareWhat: 'Escape 18 then only gets which answers the pairs choose, how long they take and how many hints they take. Never names. After the stop you see the results of the whole class together, if sharing works. If it does not, count with a show of hands.',
+    shareQ: 'Share this class\'s answers without names with Escape 18?', shareDoubt: 'In doubt? Choose No.', shareGain: 'If you choose Yes, you get a class report after the lesson with the results of your class, without names.', shareWhat: 'Escape 18 then only gets which answers the pairs choose, how long they take and how many hints they take. Never names. After the stop you see the results of the whole class together, if sharing works. If it does not, count with a show of hands.',
     shareNoNote: 'No: nothing is sent from this class. The class code is then five digits, so every pupil screen knows. Your feedback at the bottom only goes if you send and confirm it yourself.', shareLocked: 'The lesson has started. Want to change your choice? Choose New class code.',
     chooseFirst: 'First choose Yes or No above. Then you get a class code, a link and a QR code.',
     licenceA: 'Course material: ', licenceName: 'CC BY-NC-SA 4.0', licenceB: '. Free to use and adapt, not commercial, with credit to the author.', licenceUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en',
@@ -1872,7 +1872,7 @@ window.E18_LESSON={"slug":"eerste-bijbaan","title":"Je eerste bijbaan","lead":"J
     const locked = !!T.code;
     return `<div class="t-choice" id="tshare" role="group" aria-labelledby="shareq"><p class="q" id="shareq">${t('shareQ')}</p>
       <div class="row"><button class="btn ghost" data-act="t-share" data-v="ja" aria-pressed="${T.share === true}" ${locked ? 'disabled' : ''}>${t('fbJa')}</button><button class="btn ghost" data-act="t-share" data-v="nee" aria-pressed="${T.share === false}" ${locked ? 'disabled' : ''}>${t('fbNee')}</button></div>
-      <p class="t-doubt"><b>${t('shareDoubt')}</b></p><p>${t('shareWhat')} <a href="${privacyHref()}">${t('privacy')}</a></p>${T.share === false ? `<p class="note">${esc(t('shareNoNote'))}</p>` : ''}${locked ? `<p class="note">${t('shareLocked')}</p>` : ''}</div>`;
+      <p class="t-gain">${t('shareGain')}</p><p class="t-doubt"><b>${t('shareDoubt')}</b></p><p>${t('shareWhat')} <a href="${privacyHref()}">${t('privacy')}</a></p>${T.share === false ? `<p class="note">${esc(t('shareNoNote'))}</p>` : ''}${locked ? `<p class="note">${t('shareLocked')}</p>` : ''}</div>`;
   }
   const overNote = () => T.left <= 0 && !T.stopped ? `<p class="t-over" id="tover" role="status">${t('tOver')}</p>` : '';
   // At 00:00 only "Opnieuw" (a start button there would restart the clock without a reset).
