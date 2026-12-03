@@ -1,0 +1,125 @@
+// Accessibility: axe-core (from node_modules, injected locally; no CDN) on the homepage, the teacher page, a lesson start, a question,
+// the teacher screen and the board; keyboard-only teacher start and one room; a visible focus ring on every focused control.
+import { test, expect, SITE, lessonData, playLesson, findQ } from '../lib/fixtures.mjs';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+
+const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+test.use({ bypassCSP: true }); // only so axe can be injected; the CSP itself is checked in every other spec
+
+async function axe(page, label) {
+  await page.addScriptTag({ content: AXE });
+  const r = await page.evaluate(async () => {
+    const res = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] });
+    return res.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, help: v.help, where: v.nodes.slice(0, 3).map(n => n.target.join(' ')) }));
+  });
+  test.info().annotations.push({ type: 'axe ' + label, description: r.length ? r.map(v => `${v.impact} ${v.id} x${v.n}: ${v.where.join(' | ')}`).join('; ') : 'no violations' });
+  fs.mkdirSync('test-results/axe', { recursive: true });
+  fs.writeFileSync(`test-results/axe/${label.replace(/\W+/g, '_')}.json`, JSON.stringify(r, null, 1));
+  return r;
+}
+const serious = r => r.filter(v => v.impact === 'serious' || v.impact === 'critical');
+
+for (const [label, url, prep] of [
+  ['homepage', '', null],
+  ['docenten', 'docenten/', null],
+  ['lessen', 'lessen.html', null],
+  ['klasrapport', 'docenten/klasrapport.html', null],
+  ['route-18 start', 'route-18/', null],
+  ['route-18 question', 'route-18/', async page => { const L = await lessonData(page); await playLesson(page, L, { stopAt: 'q' }); }],
+  ['route-18 teacher', 'route-18/#docent', async page => { await page.locator('[data-act="t-share"][data-v="ja"]').click(); await page.locator('[data-act="t-start"]').click(); }],
+  ['verzekerd board', 'verzekerd/#docent', async page => { await page.locator('[data-act="t-share"][data-v="ja"]').click(); await page.locator('[data-act="t-start"]').click(); await page.locator('#tproj').click(); }],
+  ['eerste-maand hub', 'eerste-maand/', null],
+  ['english home', 'en/', null]
+]) {
+  test(`axe: ${label}`, async ({ page }) => {
+    await page.goto(SITE() + url);
+    if (prep) await prep(page);
+    const r = await axe(page, label);
+    expect(serious(r), JSON.stringify(serious(r), null, 1)).toEqual([]);
+  });
+  test(`axe dark mode: ${label}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto(SITE() + url);
+    if (prep) await prep(page);
+    const r = await axe(page, 'dark ' + label);
+    expect(serious(r).filter(v => v.id === 'color-contrast'), JSON.stringify(serious(r), null, 1)).toEqual([]);
+  });
+}
+
+// Focus ring: the focused element (or a wrapper) must draw an outline or a box-shadow.
+async function focusVisible(page) {
+  return page.evaluate(() => {
+    const el = document.activeElement; if (!el || el === document.body) return { ok: false, what: 'nothing focused' };
+    for (let e = el, i = 0; e && i < 2; e = e.parentElement, i++) {
+      const s = getComputedStyle(e);
+      if ((s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 1) || (s.boxShadow && s.boxShadow !== 'none')) return { ok: true };
+    }
+    return { ok: false, what: el.tagName + (el.dataset.act ? '[' + el.dataset.act + ']' : '') + (el.id ? '#' + el.id : '') };
+  });
+}
+async function tabTo(page, selector, max = 80) {
+  for (let i = 0; i < max; i++) {
+    await page.keyboard.press('Tab');
+    if (await page.evaluate(s => document.activeElement && document.activeElement.matches(s), selector)) return true;
+  }
+  throw new Error('Tab never reached ' + selector);
+}
+
+test('keyboard only: teacher chooses Ja and starts; every stop has a visible focus ring', async ({ page }) => {
+  await page.goto(SITE() + 'route-18/#docent');
+  const misses = [];
+  await tabTo(page, '[data-act="t-share"][data-v="ja"]');
+  let f = await focusVisible(page); if (!f.ok) misses.push(f.what);
+  await page.keyboard.press('Enter');
+  await tabTo(page, '[data-act="t-start"]');
+  f = await focusVisible(page); if (!f.ok) misses.push(f.what);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#tcode')).toHaveText(/^[A-Z2-9]{5}$/);
+  await tabTo(page, '#tproj'); await page.keyboard.press('Enter');
+  await expect(page.locator('#pcode')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#tproj')).toBeVisible();
+  expect(misses).toEqual([]);
+});
+
+test('keyboard only: a pair starts and plays room 1 to its digit', async ({ page }) => {
+  await page.goto(SITE() + 'route-18/');
+  const L = await lessonData(page);
+  const misses = [];
+  const ring = async () => { const f = await focusVisible(page); if (!f.ok) misses.push(f.what); };
+  await tabTo(page, 'form[data-form="start"] button[type="submit"]'); await ring(); await page.keyboard.press('Enter');
+  // start check: per question Tab to a radio, arrow keys to the right option (space selects)
+  const names = await page.$$eval('form[data-form="check"] input[type="radio"][name^="c-"]', els => [...new Set(els.map(e => e.name))]);
+  for (const n of names) {
+    const Q = [].concat(L.check.A || [], L.check.B || []).find(q => q.id === n.slice(2));
+    await tabTo(page, `input[name="${n}"]`); await ring();
+    for (let k = 0; k < 6 && !(await page.locator(`input[name="${n}"][value="${Q.correct}"]`).isChecked()); k++) { await page.keyboard.press('ArrowDown'); }
+    if (!(await page.locator(`input[name="${n}"][value="${Q.correct}"]`).isChecked())) await page.keyboard.press('Space');
+  }
+  await tabTo(page, 'form[data-form="check"] button[type="submit"]'); await page.keyboard.press('Enter');
+  await tabTo(page, '[data-act="go-q"]'); await ring(); await page.keyboard.press('Enter');
+  const R = L.rooms[0];
+  for (let qi = 0; qi < R.questions.length; qi++) {
+    const { Q } = findQ(L, await page.locator('#qp').textContent(), R.title);
+    if (Q.type === 'single') { await tabTo(page, `[data-act="pick"][data-v="${Q.correct}"]`); await ring(); await page.keyboard.press('Enter'); }
+    else if (Q.type === 'multi') { for (const v of Q.correct) { await tabTo(page, `[data-act="tog"][data-v="${v}"]`); await ring(); await page.keyboard.press('Space'); } await tabTo(page, '[data-act="multi-ok"]'); await page.keyboard.press('Enter'); }
+    else { await tabTo(page, '#num'); await page.keyboard.type(String(Q.correct).replace('.', ',')); await page.keyboard.press('Enter'); }
+    await expect(page.locator('#fb')).toBeVisible();
+    await tabTo(page, '[data-act="next-q"]'); await ring(); await page.keyboard.press('Enter');
+  }
+  await tabTo(page, '#digit'); await ring(); await page.keyboard.type(R.digit); await page.keyboard.press('Enter');
+  await expect(page.locator('#cluefb')).toBeVisible();
+  expect(misses).toEqual([]);
+});
+
+test('axe dark mode: klasrapport with a full class report', async ({ page, mock }) => {
+  const { seedClass } = await import('../lib/backend-mock.mjs');
+  await page.goto(SITE() + 'route-18/');
+  seedClass(mock.backend, await lessonData(page), { code: 'KLSAB', pairs: 4 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto(SITE() + 'docenten/klasrapport.html?klas=KLSAB');
+  await expect(page.locator('.kr-card')).toBeVisible();
+  const r = await axe(page, 'dark klasrapport data');
+  expect(serious(r), JSON.stringify(serious(r), null, 1)).toEqual([]);
+});
