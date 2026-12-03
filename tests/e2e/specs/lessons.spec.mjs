@@ -96,15 +96,15 @@ test.describe('eerste-maand (older engine)', () => {
 
   // M-EM-DOCENT (REPORT.md): the teacher page, lessen.html and les/eerste-maand.html link to eerste-maand/#docent, but this engine ignores
   // #docent and shows the pupil hub. Its pupil link also keeps the teacher's hash (#docent). Expected to fail until the engine is fixed.
-  test('eerste-maand/#docent opens the teacher screen (known bug)', async ({ page }) => {
-    test.fail(true, 'M-EM-DOCENT');
+  test('eerste-maand/#docent opens the teacher screen', async ({ page }) => {
     await page.goto(SITE() + 'eerste-maand/#docent');
     await expect(page.locator('[data-action="t-share:ja"]')).toBeVisible({ timeout: 3000 });
   });
   test('pupil link from the teacher screen carries no #docent (known bug)', async ({ page }) => {
     test.fail(true, 'L-EM-LINKHASH');
     await page.goto(SITE() + 'eerste-maand/#docent');
-    await page.click('[data-action="view:teach"]');
+    const teach = page.locator('[data-action="view:teach"]');
+    if (await teach.isVisible().catch(() => false)) await teach.click();
     await page.click('[data-action="t-share:ja"]');
     const link = (await page.locator('main').innerText()).match(/https?:\/\/\S+\?klas=[A-Z2-9]{5}\S*/)[0];
     expect(link).not.toContain('#');
