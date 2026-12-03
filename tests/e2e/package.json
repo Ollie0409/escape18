@@ -1,0 +1,20 @@
+{
+  "name": "escape18-e2e",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end tests for Escape 18. Every request to Google is mocked; nothing reaches the live backend.",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:all-browsers": "playwright test --project=chromium --project=firefox --project=webkit",
+    "links": "node content/check-links.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "axe-core": "4.11.0"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0"
+  }
+}

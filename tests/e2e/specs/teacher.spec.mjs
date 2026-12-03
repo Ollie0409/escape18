@@ -1,0 +1,176 @@
+// Teacher flow on the topic engine (pilot lessons Route 18 and Verzekerd na je 18e).
+import { test, expect, SITE, teacherStart, lessonData, waitQueueEmpty } from '../lib/fixtures.mjs';
+import { seedClass } from '../lib/backend-mock.mjs';
+
+const PILOTS = ['route-18', 'verzekerd'];
+const JA = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{5}$/, digits = c => (c.match(/[2-9]/g) || []).length;
+
+for (const slug of PILOTS) {
+  test.describe(`teacher ${slug}`, () => {
+    test(`start needs a Ja/Nee choice first @cross`, async ({ page, mock }) => {
+      await page.goto(SITE() + slug + '/#docent');
+      await expect(page.locator('[data-act="t-start"]')).toBeDisabled();
+      await expect(page.locator('[data-act="t-share"]')).toHaveCount(2);
+      expect(mock.requests.length, 'nothing sent before the teacher chose').toBe(0);
+    });
+
+    test(`Ja: letter code, QR, link without log=0, teacher_start stored @cross`, async ({ page, mock }) => {
+      const t = await teacherStart(page, slug, { share: 'ja' });
+      expect(t.code).toMatch(JA); expect(digits(t.code)).toBeLessThan(4);
+      expect(t.link).toBe(SITE() + slug + '/?klas=' + t.code);
+      await expect(page.locator('.t-qr svg path')).toHaveCount(1);
+      await expect(page.locator('[data-act="t-share"][data-v="ja"]')).toBeDisabled(); // locked once started
+      await waitQueueEmpty(page);
+      const ev = mock.backend.events();
+      expect(ev.map(e => e.type)).toEqual(['teacher_start']);
+      expect(ev[0].cls).toBe(t.code);
+      expect(ev[0].product).toBe('escape18-' + slug);
+    });
+
+    test(`Nee: digit code, link with log=0, nothing sent at all @cross`, async ({ page, mock }) => {
+      const t = await teacherStart(page, slug, { share: 'nee' });
+      expect(t.code).toMatch(/^[2-9]{5}$/);
+      expect(t.link).toContain('&log=0');
+      await page.waitForTimeout(2500);
+      expect(mock.requests, 'no request to Google under Nee').toEqual([]);
+    });
+
+    test(`timer: start, runs, pause, reset, durations change the pupil link`, async ({ page, mock }) => {
+      await teacherStart(page, slug, { share: 'ja' });
+      const L = await lessonData(page);
+      const clock = page.locator('#tclock');
+      await expect(clock).toHaveText(String(L.minutes).padStart(2, '0') + ':00');
+      await page.locator('#trun').click();
+      await page.waitForTimeout(2300);
+      const running = await clock.textContent();
+      expect(running < String(L.minutes).padStart(2, '0') + ':00').toBe(true);
+      await page.locator('#trun').click(); // pause
+      const paused = await clock.textContent(); await page.waitForTimeout(1300);
+      await expect(clock).toHaveText(paused);
+      await page.locator('[data-act="t-reset"]').click();
+      await expect(clock).toHaveText(String(L.minutes).padStart(2, '0') + ':00');
+      const other = (await page.$$eval('[data-act="t-dur"]', els => els.map(e => +e.dataset.v))).find(d => d !== L.minutes);
+      await page.locator(`[data-act="t-dur"][data-v="${other}"]`).click();
+      await expect(clock).toHaveText(String(other).padStart(2, '0') + ':00');
+      await expect(page.locator('#tlink')).toContainText('tijd=' + other);
+    });
+
+    test(`Projectiemodus shows code, QR and timer; Esc and the button go back`, async ({ page, mock }) => {
+      const t = await teacherStart(page, slug, { share: 'ja' });
+      await page.locator('#tproj').click();
+      await expect(page.locator('#pcode')).toHaveText(t.code);
+      await expect(page.locator('.p-qr svg')).toBeVisible();
+      await expect(page.locator('#tclock')).toBeVisible();
+      const size = await page.locator('#pcode').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+      expect(size, 'code readable from the back of the room').toBeGreaterThanOrEqual(40);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#tproj')).toBeVisible();
+      await page.locator('#tproj').click();
+      await page.locator('#pback').click();
+      await expect(page.locator('#tcode')).toHaveText(t.code);
+    });
+
+    test(`reload mid-lesson keeps code, choice and a running timer`, async ({ page, mock }) => {
+      const t = await teacherStart(page, slug, { share: 'ja' });
+      await page.locator('#trun').click();
+      await page.waitForTimeout(1500);
+      page.on('dialog', d => d.accept());
+      await page.reload();
+      await expect(page.locator('#tcode')).toHaveText(t.code);
+      await expect(page.locator('[data-act="t-share"][data-v="ja"]')).toHaveAttribute('aria-pressed', 'true');
+      const a = await page.locator('#tclock').textContent(); await page.waitForTimeout(1300);
+      expect(await page.locator('#tclock').textContent(), 'timer still runs after reload').not.toBe(a);
+    });
+
+    // Bug L-BOARD-RELOAD (REPORT.md): the init code restores 'proj' after a reload, then `#docent` in the address overrides it.
+    // Expected to fail until the engine is fixed; Playwright reports it when it starts to pass.
+    test(`reload on the board comes back to the board (known bug)`, async ({ page, mock }) => {
+      test.fail(true, 'L-BOARD-RELOAD: #docent overrides the restored board view');
+      const t = await teacherStart(page, slug, { share: 'ja' });
+      await page.locator('#tproj').click(); await page.reload();
+      await expect(page.locator('#pcode')).toHaveText(t.code, { timeout: 3000 });
+    });
+
+    test(`closed tab: same class within 3 hours, a fresh screen after`, async ({ page, context, mock }) => {
+      const t = await teacherStart(page, slug, { share: 'ja' });
+      await page.close();
+      const p2 = await context.newPage();
+      await p2.goto(SITE() + slug + '/#docent');
+      await expect(p2.locator('#tcode'), 'reopened within 3 h').toHaveText(t.code);
+      // 3 h later: age the stored record (the engine keeps `at` and a 3 h limit)
+      await p2.evaluate(k => { const x = JSON.parse(localStorage.getItem(k)); x.at -= 3 * 3600 * 1000 + 1000; localStorage.setItem(k, JSON.stringify(x)); }, 'e18-tstate-' + slug);
+      await p2.close();
+      const p3 = await context.newPage();
+      await p3.goto(SITE() + slug + '/#docent');
+      await expect(p3.locator('#tcode')).toHaveCount(0);
+      await expect(p3.locator('[data-act="t-start"]')).toBeDisabled();
+    });
+
+    test(`Nieuwe klascode: choice again, a different code`, async ({ page, mock }) => {
+      const t = await teacherStart(page, slug, { share: 'ja' });
+      await page.locator('[data-act="t-new"]').click();
+      await expect(page.locator('[data-act="t-start"]')).toBeDisabled();
+      await page.locator('[data-act="t-share"][data-v="ja"]').click();
+      await page.locator('[data-act="t-start"]').click();
+      const c2 = (await page.locator('#tcode').textContent()).trim();
+      expect(c2).not.toBe(t.code);
+    });
+
+    test(`stop the escape: class results (Ja, 4 pairs in the mock)`, async ({ page, mock }) => {
+      const t = await teacherStart(page, slug, { share: 'ja' });
+      const L = await lessonData(page);
+      seedClass(mock.backend, L, { code: t.code, pairs: 4 });
+      await page.locator('#tstop').click();
+      await expect(page.locator('#tres-body .t-room')).toHaveCount(L.rooms.length, { timeout: 15000 });
+      await expect(page.locator('#tres')).toContainText(L.rooms[0].title);
+      await expect(page.locator('#tres-status')).not.toContainText(/niet|mislukt/i);
+      expect(mock.gets().length).toBeGreaterThan(0);
+      expect(mock.gets()[0].url).toContain('action=class&code=' + t.code + '&product=escape18-' + slug);
+    });
+
+    test(`stop the escape: fewer than 3 pairs shows the waiting text`, async ({ page, mock }) => {
+      const t = await teacherStart(page, slug, { share: 'ja' });
+      const L = await lessonData(page);
+      seedClass(mock.backend, L, { code: t.code, pairs: 2 });
+      await page.locator('#tstop').click();
+      await expect(page.locator('#tres-status')).toBeVisible();
+      await page.waitForFunction(() => document.querySelector('#tres-status') && !/^\s*$/.test(document.querySelector('#tres-status').textContent));
+      await expect(page.locator('#tres-body .t-room')).toHaveCount(0);
+    });
+
+    test(`stop the escape under Nee: no results request`, async ({ page, mock }) => {
+      await teacherStart(page, slug, { share: 'nee' });
+      await page.locator('#tstop').click();
+      await expect(page.locator('#tresno')).toBeVisible();
+      await page.waitForTimeout(1500);
+      expect(mock.requests).toEqual([]);
+    });
+
+    test(`teacher feedback form is stored once`, async ({ page, mock }) => {
+      await teacherStart(page, slug, { share: 'ja' });
+      const form = page.locator('form[data-form="fb"]');
+      await expect(form).toHaveCount(1);
+      await form.locator('input[name="again"]').first().check();
+      await form.locator('input[name="used"]').first().check();
+      await form.locator('[name="pupils"]').fill('24');
+      await form.locator('[name="minutes"]').fill('45');
+      await form.locator('[name="worked"]').fill('Kamer 2 ging goed. Mail mij op docent@school.nl of 06-12345678');
+      await form.locator('button[type="submit"]').dblclick();
+      await expect(page.locator('#tfb')).toBeVisible();
+      await waitQueueEmpty(page);
+      const fb = mock.backend.events().filter(e => e.type === 'feedback');
+      expect(fb).toHaveLength(1);
+      expect(fb[0].data.worked).not.toContain('docent@school.nl');
+      expect(fb[0].data.worked).not.toContain('12345678');
+    });
+  });
+}
+
+test('pupil tab without #docent never shows the teacher screen or answers @cross', async ({ page }) => {
+  await page.goto(SITE() + 'route-18/');
+  await expect(page.locator('[data-act="teacher"]')).toHaveCount(0);
+  await expect(page.locator('#thint')).toBeVisible();
+  await page.goto(SITE() + 'route-18/?klas=ABCDE#bord');
+  await expect(page.locator('.p-view')).toBeVisible(); // #bord is the board route; it shows no answers
+  await expect(page.locator('.t-keybody')).toHaveCount(0);
+});

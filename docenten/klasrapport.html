@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-T7iYy2aX+IbYX7aoIPYGwkaDwMP3k+/j75C02CGxvXY='; style-src 'self' 'sha256-St5ylWAwDU8FhSU0UngUPsZMtTaa8rQAYh939MpBgeQ='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-StIvi11i853OU6b3NmpzerUZNwJHTlH4IQLEeafMKL0='; style-src 'self' 'sha256-bPRnj0Tk3vg9Ki2iczpX6TQDRcvxRZZwqQtXSuhaMhU='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -36,6 +36,8 @@
 .kr-mail{margin:18px 0 0}
 details summary{cursor:pointer;font-weight:700;margin:.6em 0}
 @media print{.noprint{display:none!important}.kr{padding:0;font-size:12pt}.kr-card{border:0;padding:0}details>*{display:block}}
+/* Dark mode (e18.css switches --ink, --surface and friends): the light-only tokens above made the heading and the text dark on dark. */
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kr{color:var(--ink)}:root:not([data-theme="light"]) .kr a:not(.kr-btn){color:var(--accent)}:root:not([data-theme="light"]) .kr-card{background:var(--surface);border-color:var(--line)}:root:not([data-theme="light"]) .kr-kpi li{background:var(--tint)}:root:not([data-theme="light"]) .kr-t th,:root:not([data-theme="light"]) .kr-small{color:var(--muted)}:root:not([data-theme="light"]) .kr-t th,:root:not([data-theme="light"]) .kr-t td{border-color:var(--line)}:root:not([data-theme="light"]) .kr-msg{color:#0b1c23}:root:not([data-theme="light"]) .kr-msg a{color:#02514d}}
 </style>
 </head>
 <body>
@@ -167,9 +169,13 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
   function msg(t) { out.innerHTML = '<p class="kr-msg">' + t + '</p>'; }
   function load(code) {
     if (!RE.test(code)) return msg('Een klascode heeft 5 tekens: letters en cijfers, zonder 0, 1, I en O. Een code van alleen cijfers deelt geen resultaten.');
+    // A Nee class gets a code of digits (four or more, as in the lesson engine): it shares nothing, so there is no report and nothing to ask.
+    if ((code.match(/[2-9]/g) || []).length >= 4) return msg('Klas ' + esc(code) + ' koos Nee: deze klas deelt geen resultaten, dus er is geen rapport. Een klascode met letters deelt wel resultaten.');
     if (!EP) return msg('Het rapport is nu niet beschikbaar.');
     msg('Resultaten ophalen...');
     get(EP + (EP.indexOf('?') < 0 ? '?' : '&') + 'action=class&code=' + encodeURIComponent(code), true).then(function (S) {
+      if (S && S.error === 'busy') return msg('Het is nu even druk. Probeer het over een halve minuut opnieuw.');
+      if (S && S.error) throw new Error(String(S.error));
       if (S && S.expired) return msg('Het rapport van klas ' + esc(code) + ' is niet meer op te vragen. Een klasrapport kan tot 30 dagen na de les.');
       if (!S || !S.enough) return msg('Voor klas ' + esc(code) + ' zijn nog geen resultaten van minstens 3 tweetallen. Zo is niets naar een tweetal te herleiden. Resultaten komen alleen binnen als u bij het starten koos voor het delen van resultaten (de klascode met letters).');
       var slug = String(S.product || '').replace(/^escape18-/, '');

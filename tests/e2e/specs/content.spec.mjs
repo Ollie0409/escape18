@@ -1,0 +1,173 @@
+// Content integrity: every internal link and asset in every HTML page resolves (and #fragments exist), lessons.json matches the folders,
+// no "vóór 15 januari" as timing advice, one contact address everywhere, no unfilled {CONTACT}, the CSP hashes of every page match,
+// rendered links on lesson and teacher screens resolve, and the teacher pages print.
+import { test, expect, SITE, teacherStart } from '../lib/fixtures.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { REPO } from '../lib/servers.mjs';
+
+const SKIP_DIRS = new Set(['tests', 'node_modules', '.git', 'specs']);
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.name.startsWith('.') || SKIP_DIRS.has(e.name)) continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out); else out.push(p);
+  }
+  return out;
+}
+const FILES = walk(REPO), HTML = FILES.filter(f => f.endsWith('.html')), PDF = FILES.filter(f => f.endsWith('.pdf'));
+const rel = f => path.relative(REPO, f);
+const LIVE = 'https://ollie0409.github.io/escape18/';
+const SHOTS = process.env.E18_SHOTS || path.resolve(new URL('../../../../e18test-report/screens/', import.meta.url).pathname);
+
+// Static links in markup: href, src, poster, srcset, content of og:image; JS template strings are covered by the rendered-page tests below.
+function linksOf(html) {
+  const out = [];
+  const re = /\b(href|src|poster|data-src)\s*=\s*"([^"]*)"/g; let m;
+  while ((m = re.exec(html))) out.push(m[2]);
+  for (const s of html.matchAll(/\bsrcset\s*=\s*"([^"]*)"/g)) s[1].split(',').forEach(x => out.push(x.trim().split(/\s+/)[0]));
+  for (const s of html.matchAll(/<meta[^>]+property="og:image"[^>]+content="([^"]*)"/g)) out.push(s[1]);
+  return out.filter(u => u && !/^(mailto:|tel:|javascript:|data:|blob:|#$)/.test(u) && !u.includes('${') && !/^'|' \+/.test(u)); // skip JS string concatenation
+}
+function resolve(fromFile, u) {
+  if (u.startsWith(LIVE)) u = '/escape18/' + u.slice(LIVE.length);
+  if (/^https?:\/\//.test(u) || u.startsWith('//')) return null; // external: not checked here
+  const base = 'http://x/escape18/' + rel(fromFile).split(path.sep).join('/');
+  const url = new URL(u, base);
+  if (!url.pathname.startsWith('/escape18/')) return { file: null, url };
+  let p = decodeURIComponent(url.pathname.slice('/escape18/'.length));
+  let f = path.join(REPO, p);
+  if (p === '' || p.endsWith('/')) f = path.join(f, 'index.html');
+  else if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  return { file: f, url };
+}
+const idsCache = new Map();
+const idsOf = f => { if (!idsCache.has(f)) { const s = fs.readFileSync(f, 'utf8'); idsCache.set(f, new Set([...s.matchAll(/\b(?:id|name)="([^"]+)"/g)].map(m => m[1]))); } return idsCache.get(f); };
+
+test('every internal link and asset in every HTML page exists (and its #fragment)', () => {
+  const broken = [], frags = [];
+  for (const f of HTML) {
+    const html = fs.readFileSync(f, 'utf8');
+    for (const u of linksOf(html)) {
+      const r = resolve(f, u); if (!r) continue;
+      if (!r.file || !fs.existsSync(r.file)) { broken.push(`${rel(f)} -> ${u}`); continue; }
+      const h = r.url.hash.slice(1);
+      // fragments that are app routes (#docent, #bord) or set by script are not ids
+      if (h && r.file.endsWith('.html') && !['docent', 'bord', 'inhoud', 'top'].includes(h) && !h.includes('=') && !idsOf(r.file).has(decodeURIComponent(h))) frags.push(`${rel(f)} -> ${u}`);
+    }
+  }
+  test.info().annotations.push({ type: 'checked', description: `${HTML.length} HTML pages` });
+  expect(broken, 'missing files').toEqual([]);
+  expect(frags, 'missing #fragments').toEqual([]);
+});
+
+test('lessons.json parses and matches the lesson folders, sheets and checklists', () => {
+  const J = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
+  expect(J.lessons).toHaveLength(17);
+  const problems = [];
+  for (const l of J.lessons) {
+    if (!fs.existsSync(path.join(REPO, l.slug, 'index.html'))) problems.push(l.slug + ': no index.html');
+    if (l.url !== LIVE + l.slug + '/') problems.push(l.slug + ': url ' + l.url);
+    if (l.teacher_sheet_pdf && !fs.existsSync(path.join(REPO, l.teacher_sheet_pdf.replace(LIVE, '')))) problems.push(l.slug + ': missing ' + l.teacher_sheet_pdf);
+    if (!fs.existsSync(path.join(REPO, 'docenten', `checklist-dag-1-${l.slug}.pdf`))) problems.push(l.slug + ': no checklist-dag-1 pdf');
+    if (!fs.existsSync(path.join(REPO, 'les', l.slug + '.html'))) problems.push(l.slug + ': no les/' + l.slug + '.html');
+    const lessen = fs.readFileSync(REPO + '/lessen.html', 'utf8');
+    if (!lessen.includes(l.slug + '/')) problems.push(l.slug + ': not on lessen.html');
+  }
+  expect(J.provider.contact_email).toBe('olivierrunge@gmail.com');
+  expect(problems).toEqual([]);
+});
+
+function pdfText(f) { try { return execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }); } catch { return ''; } }
+const TEXT_FILES = FILES.filter(f => /\.(html|js|json|md|txt|xml|webmanifest)$/.test(f) && !rel(f).startsWith('backend/'));
+
+const RE15 = /v[oó]{2}r\s+15\s+januari/gi;
+const hits15 = files => files.flatMap(([name, s]) => [...s.matchAll(RE15)].map(m => `${name}: …${s.slice(Math.max(0, m.index - 60), m.index + 40).replace(/\s+/g, ' ')}…`));
+test('no "vóór 15 januari" (or "voor 15 januari") as timing advice in pages and data', () => {
+  expect(hits15(TEXT_FILES.map(f => [rel(f), fs.readFileSync(f, 'utf8')]))).toEqual([]);
+});
+// M-SLIDES-15JAN (REPORT.md): docenten/sectievergadering-slides.pdf still plans Route 18 "vóór 15 januari". Fails until the PDF is regenerated.
+test('no "vóór 15 januari" as timing advice in the PDFs (known bug)', () => {
+  test.fail(true, 'M-SLIDES-15JAN');
+  expect(hits15(PDF.map(f => [rel(f), pdfText(f)]))).toEqual([]);
+});
+
+test('one contact address everywhere (olivierrunge@gmail.com), no unfilled {CONTACT}', () => {
+  const other = new Map(), placeholders = [];
+  const ok = new Set(['olivierrunge@gmail.com', 'noreply@anthropic.com']);
+  // Not contact addresses: placeholders in forms, fictional senders in the lessons (*.example, the fake Belastingdienst address of the
+  // phishing room) and the Rotterdam Jongerenloket on the municipal pages. The old project address is checked in its own test below.
+  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl)$|^valse-email@belastingdienst\.nl$|^escape18nl@outlook\.com$/;
+  const scan = (name, s) => {
+    for (const m of s.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)) { const a = m[0].toLowerCase().replace(/^u003c/, ''); if (!ok.has(a) && !allowExample.test(a) && !/\.(png|jpg|svg|webp)$/.test(a)) other.set(a, (other.get(a) || []).concat(name)); }
+    if (/\{CONTACT\}/.test(s)) placeholders.push(name);
+  };
+  for (const f of TEXT_FILES) scan(rel(f), fs.readFileSync(f, 'utf8'));
+  for (const f of PDF) scan(rel(f), pdfText(f));
+  expect(Object.fromEntries([...other].map(([a, fs_]) => [a, [...new Set(fs_)].slice(0, 6)]))).toEqual({});
+  expect(placeholders).toEqual([]);
+});
+
+// H-PDF-CONTACT (REPORT.md): 33 PDFs (17 checklists dag 1, ict-en-privacy.pdf, 15 pilot packs) still give escape18nl@outlook.com, the site
+// gives olivierrunge@gmail.com everywhere since 3 Dec. Fails until the PDFs are regenerated.
+test('the old project address escape18nl@outlook.com is gone from pages and PDFs (known bug)', () => {
+  test.fail(true, 'H-PDF-CONTACT');
+  const hits = [...TEXT_FILES.filter(f => fs.readFileSync(f, 'utf8').includes('escape18nl@outlook.com')), ...PDF.filter(f => pdfText(f).includes('escape18nl@outlook.com'))].map(rel);
+  test.info().annotations.push({ type: 'old address', description: hits.join(', ') });
+  expect(hits).toEqual([]);
+});
+
+test('CSP hashes match the inline scripts and styles of every page (e18lang/tools/csp.py)', () => {
+  const withCsp = HTML.filter(f => fs.readFileSync(f, 'utf8').includes('http-equiv="Content-Security-Policy"'));
+  let out = '', code = 0;
+  try { out = execFileSync('python3', ['/home/claude/e18lang/tools/csp.py', ...withCsp], { encoding: 'utf8' }); } catch (e) { out = String(e.stdout || ''); code = e.status; }
+  const bad = out.split('\n').filter(l => /^(BAD|SKIP)/.test(l));
+  test.info().annotations.push({ type: 'csp', description: `${withCsp.length} pages with a CSP meta tag` });
+  expect(bad).toEqual([]); expect(code).toBe(0);
+});
+
+test('rendered links on lesson start, teacher screen and class report resolve (no 404)', async ({ page, request }) => {
+  const bad = [];
+  const checkAll = async () => {
+    const hrefs = await page.$$eval('a[href]', as => as.map(a => a.href).filter(h => /^http:\/\/127\.0\.0\.1/.test(h)));
+    for (const h of [...new Set(hrefs)]) { const r = await request.get(h.split('#')[0]); if (r.status() !== 200) bad.push(page.url() + ' -> ' + h + ' ' + r.status()); }
+  };
+  for (const slug of ['route-18', 'verzekerd', 'werk-rechten']) {
+    await page.goto(SITE() + slug + '/'); await checkAll();
+    await teacherStart(page, slug); await checkAll();
+  }
+  await page.goto(SITE() + 'eerste-maand/'); await checkAll();
+  await page.click('[data-action="view:teach"]'); await checkAll();
+  await page.goto(SITE() + 'docenten/klasrapport.html'); await checkAll();
+  expect(bad).toEqual([]);
+});
+
+test('print preview: teacher pages and the lesson plan print without errors', async ({ page }) => {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  const sizes = {};
+  for (const [name, url] of [['docenten', 'docenten/'], ['klasrapport', 'docenten/klasrapport.html'], ['les-route-18', 'les/route-18.html'], ['privacy', 'privacy.html']]) {
+    await page.goto(SITE() + url);
+    await page.emulateMedia({ media: 'print' });
+    const nav = await page.locator('header .nav, nav.nav').first().isVisible().catch(() => false);
+    const pdf = await page.pdf({ format: 'A4', printBackground: true });
+    fs.writeFileSync(`${SHOTS}/print-${name}.pdf`, pdf);
+    sizes[name] = { kb: Math.round(pdf.length / 1024), navVisibleInPrint: nav };
+    await page.emulateMedia({ media: 'screen' });
+  }
+  // The lesson's own print buttons: lesson plan (print-sheet) and paper version (print-paper)
+  await teacherStart(page, 'route-18');
+  for (const cls of ['print-sheet', 'print-paper', 'print-paper-key']) {
+    await page.evaluate(c => { document.body.classList.add(c); }, cls);
+    await page.emulateMedia({ media: 'print' });
+    const pdf = await page.pdf({ format: 'A4', printBackground: true });
+    fs.writeFileSync(`${SHOTS}/print-route18-${cls}.pdf`, pdf);
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    sizes['route-18 ' + cls] = { kb: Math.round(pdf.length / 1024), pages };
+    await page.evaluate(c => { document.body.classList.remove(c); }, cls);
+    await page.emulateMedia({ media: 'screen' });
+  }
+  test.info().annotations.push({ type: 'print', description: JSON.stringify(sizes) });
+  console.log('print', JSON.stringify(sizes));
+  for (const [k, v] of Object.entries(sizes)) expect(v.kb, k).toBeGreaterThan(5);
+});
