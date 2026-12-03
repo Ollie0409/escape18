@@ -51,7 +51,7 @@
         "Studie en keuze"
       ],
       "duur_minuten": 45,
-      "escape_minuten": 26,
+      "escape_minuten": 28,
       "korte_versie_30_min": true,
       "werkvorm": "Escape room in tweetallen, start- en eindcheck van 4 vragen, nabespreking door de docent",
       "leerdoelen": [
@@ -326,7 +326,7 @@
         "Uitleggen wat een bindend studieadvies is, en waarom stoppen vóór 1 februari in het eerste jaar uitmaakt voor je studiefinanciering.",
         "Eén activiteit kiezen om een opleiding te beleven (open dag, meeloopdag of proefstuderen) en er een datum bij zetten."
       ],
-      "curriculum_anchor_short": "LOB: loopbaansturing · Geef de les vóór 15 januari",
+      "curriculum_anchor_short": "LOB: loopbaansturing",
       "curriculum": [
         {
           "kader": "LOB havo/vwo",
