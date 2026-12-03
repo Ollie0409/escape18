@@ -100,8 +100,7 @@ test.describe('eerste-maand (older engine)', () => {
     await page.goto(SITE() + 'eerste-maand/#docent');
     await expect(page.locator('[data-action="t-share:ja"]')).toBeVisible({ timeout: 3000 });
   });
-  test('pupil link from the teacher screen carries no #docent (known bug)', async ({ page }) => {
-    test.fail(true, 'L-EM-LINKHASH');
+  test('pupil link from the teacher screen carries no #docent', async ({ page }) => {
     await page.goto(SITE() + 'eerste-maand/#docent');
     const teach = page.locator('[data-action="view:teach"]');
     if (await teach.isVisible().catch(() => false)) await teach.click();
