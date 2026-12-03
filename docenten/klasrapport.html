@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6XiIqyVpi/S1swCiPHnVsUIwDY3a3hdnril+fubPoLI='; style-src 'self' 'sha256-St5ylWAwDU8FhSU0UngUPsZMtTaa8rQAYh939MpBgeQ='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-T7iYy2aX+IbYX7aoIPYGwkaDwMP3k+/j75C02CGxvXY='; style-src 'self' 'sha256-St5ylWAwDU8FhSU0UngUPsZMtTaa8rQAYh939MpBgeQ='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -52,7 +52,7 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
 <form id="f" class="kr-form noprint"><label for="code">Klascode</label><input id="code" maxlength="5" autocomplete="off" spellcheck="false" placeholder="K7QXM"><button type="submit">Toon rapport</button></form>
 <div id="out" aria-live="polite"></div>
 <p class="kr-mail noprint"><a id="fb" href="mailto:olivierrunge@gmail.com?subject=Hoe%20ging%20de%20les%3F%20Escape%2018">Hoe ging het? Mail Olivier in 30 seconden</a></p>
-<p class="kr-small">Het rapport toont pas iets vanaf 3 tweetallen, zodat niets naar een tweetal te herleiden is. Alle gegevens worden uiterlijk 31 augustus 2027 verwijderd. <a href="../privacy.html">Privacy</a></p>
+<p class="kr-small">Het rapport toont pas iets vanaf 3 tweetallen, zodat niets naar een tweetal te herleiden is. U kunt het tot 30 dagen na de les opvragen. Alle gegevens worden uiterlijk 31 augustus 2027 verwijderd. <a href="../privacy.html">Privacy</a></p>
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-grid">
@@ -170,6 +170,7 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
     if (!EP) return msg('Het rapport is nu niet beschikbaar.');
     msg('Resultaten ophalen...');
     get(EP + (EP.indexOf('?') < 0 ? '?' : '&') + 'action=class&code=' + encodeURIComponent(code), true).then(function (S) {
+      if (S && S.expired) return msg('Het rapport van klas ' + esc(code) + ' is niet meer op te vragen. Een klasrapport kan tot 30 dagen na de les.');
       if (!S || !S.enough) return msg('Voor klas ' + esc(code) + ' zijn nog geen resultaten van minstens 3 tweetallen. Zo is niets naar een tweetal te herleiden. Resultaten komen alleen binnen als u bij het starten koos voor het delen van resultaten (de klascode met letters).');
       var slug = String(S.product || '').replace(/^escape18-/, '');
       return (/^[a-z0-9-]+$/.test(slug) ? get('../' + slug + '/index.html', false).then(lessonJson, function () { return null; }) : Promise.resolve(null)).then(function (L) { render(S, L); });
