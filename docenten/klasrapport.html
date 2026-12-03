@@ -36,6 +36,8 @@
 .kr-mail{margin:18px 0 0}
 details summary{cursor:pointer;font-weight:700;margin:.6em 0}
 @media print{.noprint{display:none!important}.kr{padding:0;font-size:12pt}.kr-card{border:0;padding:0}details>*{display:block}}
+/* Dark mode (e18.css switches --ink, --surface and friends): the light-only tokens above made the heading and the text dark on dark. */
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kr{color:var(--ink)}:root:not([data-theme="light"]) .kr a:not(.kr-btn){color:var(--accent)}:root:not([data-theme="light"]) .kr-card{background:var(--surface);border-color:var(--line)}:root:not([data-theme="light"]) .kr-kpi li{background:var(--tint)}:root:not([data-theme="light"]) .kr-t th,:root:not([data-theme="light"]) .kr-small{color:var(--muted)}:root:not([data-theme="light"]) .kr-t th,:root:not([data-theme="light"]) .kr-t td{border-color:var(--line)}:root:not([data-theme="light"]) .kr-msg{color:#0b1c23}:root:not([data-theme="light"]) .kr-msg a{color:#02514d}}
 </style>
 </head>
 <body>
