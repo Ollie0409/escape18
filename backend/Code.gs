@@ -1,5 +1,6 @@
 /** @OnlyCurrentDoc */
-/* Escape 18 results endpoint, v2.6 (1 Dec 2026: duplicate events dropped by eid, in doPost via CacheService and when reading). v2.5 (1 Dec 2026: digest flags possible names in teacher feedback; delete reminder from 14 days before 31 Aug 2027). v2.4 (1 Dec 2026: appendRow only, no lost rows under load; delete date 31 Aug 2027). v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
+/* Escape 18 results endpoint, v2.7 (3 Dec 2026: privacy panel: class summary only up to CLASS_DAYS after the last row of a class; teacher free text
+   wiped TEXT_DAYS after receipt by dailyJob; weekly digest without free text; receipt carries v). v2.6 (1 Dec 2026: duplicate events dropped by eid, in doPost via CacheService and when reading). v2.5 (1 Dec 2026: digest flags possible names in teacher feedback; delete reminder from 14 days before 31 Aug 2027). v2.4 (1 Dec 2026: appendRow only, no lost rows under load; delete date 31 Aug 2027). v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
    (Execute as: Me, Who has access: Anyone). Follows /home/claude/e18_dev/LOGGING_SPEC.md plus backend-v2/CLIENT_SPEC.md.
 
    What it does, all without the owner:
@@ -26,6 +27,9 @@ const GET_PER_MIN = 600, GET_COMPUTES_PER_MIN = 60;
 const LOW_PCT = 40, LOW_MIN_N = 5, ROOM_LOW_PCT = 30;
 const DELETE_BY = '2027-08-31', DELETE_BY_IF_CONTINUED = '2027-08-31'; // as promised on privacy.html (B5, Olivier 1 Dec 2026: one date)
 const REMIND_DAYS = 14; // the weekly digest shows the delete reminder from two weeks before DELETE_BY
+const BACKEND_V = '2.7';  // in every doPost receipt, so the platform chat can see which version is deployed
+const CLASS_DAYS = 30;   // v2.7: the class summary can be requested up to 30 days after the last row of that class, then not
+const TEXT_DAYS = 90;    // v2.7: teacher free text (feedback worked/notworked) is wiped 90 days after receipt (dailyJob)
 const SHEET_CELL_LIMIT = 10000000;
 // Our own tests: events before DATA_FROM, class codes starting with TST, and codes listed in the script property TEST_CODES
 // (comma separated) are left out of the tabs and the weekly digest. Nothing is deleted. Script property DATA_FROM overrides the date.
@@ -187,14 +191,14 @@ function doPost(e) {
     if (known['eid:' + k] || inBatch[k]) { nDup++; return false; }
     inBatch[k] = true; return true;
   });
-  if (!fresh.length) return json_({ ok: true, stored: 0, dup: nDup, ignored: nIgnored });
+  if (!fresh.length) return json_({ ok: true, stored: 0, dup: nDup, ignored: nIgnored, v: BACKEND_V });
   if (!allowRows_(fresh.length)) { noteIgnored_({ 'te veel per minuut': fresh.length }); return json_({ ok: false, error: 'busy', ignored: nIgnored }); }
   const sh = eventsSheet_();
   ensureTextColumns_(sh);
   fresh.forEach(function (r) { sh.appendRow(r); });
   const put = {}; fresh.forEach(function (r) { if (r[7]) put['eid:' + r[7]] = '1'; });
   if (Object.keys(put).length) cache.putAll(put, EID_TTL);
-  return json_({ ok: true, stored: fresh.length, dup: nDup, ignored: nIgnored });
+  return json_({ ok: true, stored: fresh.length, dup: nDup, ignored: nIgnored, v: BACKEND_V });
 }
 
 function ensureTextColumns_(sh) {
@@ -239,7 +243,9 @@ function computeClass_(code, product) {
   for (let i = 0; i < col.length; i++) if (String(col[i][0]).trim().toUpperCase() === code) { if (lo < 0) lo = i; hi = i; }
   if (lo < 0) return { enough: false };
   const A = newAcc_(null);
-  rowsToEvents_(sh.getRange(2 + lo, 1, hi - lo + 1, HEAD.length).getValues(), function (ev, t) { if (ev.cls === code) addEvent_(A, ev, t); }, {});
+  let lastT = 0;
+  rowsToEvents_(sh.getRange(2 + lo, 1, hi - lo + 1, HEAD.length).getValues(), function (ev, t) { if (ev.cls === code) { addEvent_(A, ev, t); if (t.getTime() > lastT) lastT = t.getTime(); } }, {});
+  if (lastT && now_().getTime() - lastT > CLASS_DAYS * 86400000) return { enough: false, expired: true, days: CLASS_DAYS }; // v2.7
   return classSummary_(A, code, product);
 }
 
@@ -435,6 +441,7 @@ function readAll_(since) {
 
 // ---------- daily job: readable tabs ----------
 function dailyJob() {
+  purgeText_(); // v2.7: first wipe teacher free text older than TEXT_DAYS, so the Feedback tab written below no longer shows it
   const A = readAll_(null);
   writeTabs_(A);
   PropertiesService.getScriptProperties().setProperty('lastDaily', now_().toISOString());
@@ -655,8 +662,7 @@ function digest_(A, since, nowD, test, ignored) {
       L.push('- ' + dateNl_(f.t) + ', ' + short(f.product) + (f.cls !== 'GEEN' ? ', klas ' + f.cls : '') + ': nog eens ' + (f.again || '?') + ', gebruikt ' + (f.used || '?') +
         (f.pupils !== '' ? ', ' + f.pupils + ' leerlingen' : '') + (f.minutes !== '' ? ', ' + f.minutes + ' minuten' : '') +
         (f.name ? ' [mogelijk naam, handmatig wissen: tab events, rij ' + f.row + ']' : ''));
-      if (f.worked) L.push('  Werkte: ' + f.worked);
-      if (f.notworked) L.push('  Werkte niet: ' + f.notworked);
+      if (f.worked || f.notworked) L.push('  Met tekst: lees die in de tab Feedback (wordt ' + TEXT_DAYS + ' dagen na ontvangst gewist).'); // v2.7: no free text in the mailbox
     });
     L.push('');
   }
@@ -705,6 +711,31 @@ function removeTriggers() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (['dailyJob', 'weeklyDigest'].indexOf(t.getHandlerFunction()) >= 0) { ScriptApp.deleteTrigger(t); n++; } });
   Logger.log(n + ' triggers verwijderd.');
   return n;
+}
+// v2.7: teacher free text (feedback worked/notworked) older than TEXT_DAYS is wiped in the tab events (safe to run again).
+function purgeText_() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
+  const last = sh ? sh.getLastRow() : 0;
+  if (last < 2) return 0;
+  const cutoff = now_().getTime() - TEXT_DAYS * 86400000;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  let wiped = 0;
+  try {
+    const head = sh.getRange(2, 1, last - 1, 2).getValues(), data = sh.getRange(2, 7, last - 1, 1).getValues();
+    for (let i = 0; i < head.length; i++) {
+      if (head[i][1] !== 'feedback' || typeof data[i][0] !== 'string' || data[i][0].indexOf('worked') < 0) continue;
+      const t = toDate_(head[i][0]);
+      if (!t || t.getTime() > cutoff) continue;
+      let d;
+      try { d = JSON.parse(data[i][0]); } catch (e) { continue; }
+      if (!d || typeof d !== 'object' || (!d.worked && !d.notworked)) continue;
+      d.worked = ''; d.notworked = '';
+      sh.getRange(2 + i, 7).setValue(JSON.stringify(d)); wiped++;
+    }
+  } finally { lock.releaseLock(); }
+  if (wiped) PropertiesService.getScriptProperties().setProperty('lastPurge', now_().toISOString() + ' ' + wiped);
+  return wiped;
 }
 // v1 stored teacher text as it came in: clean e-mail addresses and phone numbers out of those rows once (safe to run again).
 function scrubStoredText_() {
