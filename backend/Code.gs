@@ -369,7 +369,7 @@ function interestMail_(slug, L, newsletter) {
     '',
     'Met vriendelijke groet,',
     'Olivier Runge',
-    'Escape 18 (gratis testversie, nog niet in een echte klas gebruikt)'
+    'Escape 18, gratis escape-lessen voor het voortgezet onderwijs'
   ];
   return { subject: 'Escape 18: meer informatie over ' + L.title, body: lines.join('\n') };
 }
