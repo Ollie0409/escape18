@@ -4,7 +4,7 @@ Pilot van de Werkproef-game uit `content_new/werkproef-design.md` (section "Pilo
 
 Lead: "Proef vier soorten werk. Pas na elke taak zie je welk beroep het is en hoe je er komt."
 
-Doelgroep en moment: havo 4 en vwo 4 en 5 (15 tot 17 jaar), LOB- of mentorles. Havo 5 en vwo 6 only if there is room before Route 18; otherwise those exam years do Route 18 (deadline 15 januari). Suggested order: Werkproef 1 in the week of 30 November 2026 for havo 4 and vwo 4 and 5; Route 18 in the week of 7 or 14 December 2026 for havo 5 and vwo 6. Lesduur 45 minuten, escape 22 minuten, stop op minuut 29 (justified under "Timing").
+Doelgroep en moment: havo 4 en vwo 4 en 5 (15 tot 17 jaar), LOB- of mentorles. Havo 5 en vwo 6 can do Route 18 instead. Lesduur 45 minuten, escape 22 minuten, stop op minuut 29 (justified under "Timing").
 
 Format as Route 18 (`content_new/route-18.md`): four rooms, two questions per room (design: "one situation, one or two documents, a rule card of at most 5 lines, two questions"), one retry with a nudge that points to a line, a hint that costs 30 seconds, one digit per room, one lock of four digits, then the end check, the end screen and the plan. Pupil text is Dutch B1, sentences at most 20 words, no em or en dashes. All four rooms build on the existing engine (`kamers-engine/README.md`, v3) plus six optional lesson-data features added in Revision 2 (default off, other lessons unchanged; section "Engine fit"); no new log event is needed. Data file: `kamers-engine/lessons/werkproef-1.js` (product `escape18-werkproef-1`).
 
