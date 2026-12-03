@@ -109,4 +109,12 @@ test.describe('eerste-maand (older engine)', () => {
     const link = (await page.locator('main').innerText()).match(/https?:\/\/\S+\?klas=[A-Z2-9]{5}\S*/)[0];
     expect(link).not.toContain('#');
   });
+
+  // H-EM-ANSWERS (REPORT.md): the readiness review's R3, fixed in the topic engine (#docent route) but open here: from a pupil link,
+  // "Voor de docent" > "Toon antwoorden" > "Ik ben de docent" shows the lock code and every answer. Fails until the engine is fixed.
+  test('a pupil link offers no way to the answers (known bug)', async ({ page }) => {
+    test.fail(true, 'H-EM-ANSWERS');
+    await page.goto(SITE() + 'eerste-maand/?klas=ABCDE');
+    await expect(page.locator('[data-action="view:teach"]')).toHaveCount(0, { timeout: 3000 });
+  });
 });
