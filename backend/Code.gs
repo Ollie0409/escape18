@@ -1,5 +1,5 @@
 /** @OnlyCurrentDoc */
-/* Escape 18 results endpoint, v2.7 (3 Dec 2026: privacy panel: class summary only up to CLASS_DAYS after the last row of a class; teacher free text
+/* Escape 18 results endpoint, v2.7 (3 Dec 2026: action "interest" for the button Ik wil meer weten on the website, tab interesse kept 12 months; privacy panel: class summary only up to CLASS_DAYS after the last row of a class; teacher free text
    wiped TEXT_DAYS after receipt by dailyJob; weekly digest without free text; receipt carries v). v2.6 (1 Dec 2026: duplicate events dropped by eid, in doPost via CacheService and when reading). v2.5 (1 Dec 2026: digest flags possible names in teacher feedback; delete reminder from 14 days before 31 Aug 2027). v2.4 (1 Dec 2026: appendRow only, no lost rows under load; delete date 31 Aug 2027). v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
    (Execute as: Me, Who has access: Anyone). Follows /home/claude/e18_dev/LOGGING_SPEC.md plus backend-v2/CLIENT_SPEC.md.
 
@@ -9,7 +9,11 @@
      e-mail address or phone number before it is stored.
    - doGet?action=class&code=XXXXX[&product=escape18-...]: a JSON summary of one class for the teacher screen, only when at
      least MIN_PAIRS pupil sessions (pairs) took part; never session ids or raw rows. Cached CACHE_SEC seconds, rate limited.
-   - dailyJob (time trigger, every night): rewrites the tabs Klassen, Vragen, Lessen and Feedback, so the Sheet reads without formulas.
+   - doPost with {action:'interest'} (v2.7): a teacher asked for information about one lesson on the website. Checks the e-mail
+     address and the lesson (a live slug in lessons.json on the site), stores one row in the tab "interesse" and sends one info
+     mail. Never more than one mail per address per lesson per 24 h, and at most INTEREST_PER_HOUR info mails per hour in total.
+   - dailyJob (time trigger, every night): rewrites the tabs Klassen, Vragen, Lessen and Feedback, so the Sheet reads without formulas,
+     and deletes rows in the tab interesse that are older than 12 months.
    - weeklyDigest (time trigger, Monday 08:00-09:00 Europe/Amsterdam): one plain e-mail to the owner.
    - installTriggers: run once by the owner from the editor (asks for the new permissions). removeTriggers undoes it.
    Functions ending in _ are private (Apps Script hides them from the Run menu). */
@@ -165,6 +169,7 @@ function doPost(e) {
   if (raw.length > MAX_BODY) return json_({ ok: false, error: 'too large' });
   let body;
   try { body = JSON.parse(raw); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
+  if (body && typeof body === 'object' && !Array.isArray(body) && body.action === 'interest') return json_(interest_(body)); // v2.7
   const list = (Array.isArray(body) ? body : [body]).slice(0, MAX_EVENTS);
   const t = now_(), rows = [], ignored = {};
   let nIgnored = 0;
@@ -209,6 +214,190 @@ function ensureTextColumns_(sh) {
   sh.getRange('H:H').setNumberFormat('@');
   if (!sh.getRange(1, 8).getValue()) sh.getRange(1, 8).setValue('eid');
   props.setProperty('TEXT_COLS_V26', '1');
+}
+
+// ---------- v2.7: "Ik wil meer weten" (website) ----------
+// Body: {action:'interest', lesson:'<slug>', email, school, newsletter:true|false, website:''}. website is a honeypot: people never
+// see it, so a filled one is a bot (answered like a success, nothing stored, nothing sent). Title, text and links in the mail come
+// from lessons.json on the site and from SITE, never from the client. Answers always carry action:'interest', so the website can tell
+// this answer from an older backend that does not know the action (that one answers ok:true with ignored:1 and sends nothing).
+const SITE = 'https://ollie0409.github.io/escape18/';
+const LESSONS_URL = SITE + 'lessons.json';
+const LESSONS_KEY = 'lessons:v1';                  // CacheService key for the whitelist (6 h); script property LESSONS_JSON keeps a backup
+const INTEREST_SHEET = 'interesse';
+const INTEREST_HEAD = ['received', 'email', 'school', 'lesson', 'newsletter', 'mail_sent'];
+const INTEREST_PER_HOUR = 60;                      // info mails per hour, for everyone together
+const INTEREST_REPEAT_H = 24;                      // one mail per address per lesson per 24 h
+const INTEREST_KEEP_MONTHS = 12;                   // rows in the tab interesse are deleted after this (dailyJob), as on privacy.html
+const INTEREST_MIN_QUOTA = 10;                     // leave this much of the daily mail quota for the weekly digest
+const REPLY_TO = 'olivierrunge@gmail.com';
+const LESSON_SLUG_RE = /^[a-z0-9-]{1,40}$/;
+const EMAIL_RE = /^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,24}$/;
+
+function interest_(x) {
+  const out = function (o) { o.action = 'interest'; return o; };
+  if (x.website != null && String(x.website).trim() !== '') return out({ ok: true, sent: true }); // honeypot
+  const email = cleanEmail_(x.email);
+  if (!email) return out({ ok: false, error: 'email' });
+  const slug = (typeof x.lesson === 'string' && LESSON_SLUG_RE.test(x.lesson)) ? x.lesson : '';
+  if (!slug) return out({ ok: false, error: 'lesson' });
+  const lessons = lessons_();
+  if (!lessons) return out({ ok: false, error: 'lessons' });
+  if (!Object.prototype.hasOwnProperty.call(lessons, slug)) return out({ ok: false, error: 'lesson' });
+  const L = lessons[slug], school = cleanSchool_(x.school), newsletter = x.newsletter === true;
+  // CacheService keeps a key at most 6 h; the tab interesse covers the rest of the 24 h.
+  const cache = CacheService.getScriptCache(), key = 'iq:' + hashKey_(email + '|' + slug);
+  const repeat = function () { return out({ ok: true, sent: false, repeat: true }); };
+  if (cache.get(key)) return repeat();
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return out({ ok: false, error: 'busy' });
+  try {
+    if (cache.get(key)) return repeat();
+    const sh = interestSheet_();
+    if (sentRecently_(sh, email, slug)) { cache.put(key, '1', EID_TTL); return repeat(); }
+    const hourKey = 'im:' + Math.floor(now_().getTime() / 3600000), n = Number(cache.get(hourKey) || 0);
+    if (n >= INTEREST_PER_HOUR || MailApp.getRemainingDailyQuota() < INTEREST_MIN_QUOTA) return out({ ok: false, error: 'busy' });
+    cache.put(hourKey, String(n + 1), 3700);
+    sh.appendRow([now_(), safeCell_(email), safeCell_(school), slug, newsletter ? 'ja' : 'nee', 'nee']);
+    const row = sh.getLastRow(); // safe: only code under this lock writes to the tab interesse
+    let sent = false;
+    try {
+      const M = interestMail_(slug, L, newsletter);
+      MailApp.sendEmail({ to: email, subject: M.subject, body: M.body, name: 'Escape 18', replyTo: REPLY_TO });
+      sent = true;
+    } catch (err) { sent = false; }
+    if (!sent) return out({ ok: false, error: 'mail' });
+    sh.getRange(row, 6).setValue('ja');
+    cache.put(key, '1', EID_TTL);
+    return out({ ok: true, sent: true });
+  } finally { lock.releaseLock(); }
+}
+
+function cleanEmail_(v) {
+  if (typeof v !== 'string') return '';
+  const s = v.trim().toLowerCase();
+  if (s.length < 6 || s.length > 254 || !EMAIL_RE.test(s)) return '';
+  const local = s.slice(0, s.indexOf('@'));
+  if (local.length > 64 || local.charAt(0) === '.' || local.charAt(local.length - 1) === '.' || s.indexOf('..') >= 0) return '';
+  return s;
+}
+function cleanSchool_(v) { return typeof v === 'string' ? scrubText_(v).replace(/\s+/g, ' ').trim().slice(0, 120) : ''; }
+function hashKey_(s) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
+
+// Live lessons from lessons.json on the site: {slug: {title, description, niveau, minutes}}, or null if it cannot be read.
+function lessons_() {
+  const cache = CacheService.getScriptCache(), props = PropertiesService.getScriptProperties();
+  const hit = cache.get(LESSONS_KEY);
+  if (hit) { try { return JSON.parse(hit); } catch (e) { /* read it again */ } }
+  let map = null;
+  try {
+    const res = UrlFetchApp.fetch(LESSONS_URL, { muteHttpExceptions: true, followRedirects: true });
+    if (res.getResponseCode() === 200) map = lessonMap_(JSON.parse(res.getContentText()));
+  } catch (e) { map = null; }
+  if (map && Object.keys(map).length) {
+    const s = JSON.stringify(map);
+    cache.put(LESSONS_KEY, s, EID_TTL);
+    try { if (s.length < 9000) props.setProperty('LESSONS_JSON', s); } catch (e) { /* the backup is optional */ }
+    return map;
+  }
+  try { const b = props.getProperty('LESSONS_JSON'); if (b) return JSON.parse(b); } catch (e) { /* no backup */ }
+  return null;
+}
+function lessonMap_(j) {
+  const out = {}, list = (j && Array.isArray(j.lessons)) ? j.lessons : [];
+  const txt = function (v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : ''; };
+  list.forEach(function (l) {
+    if (!l || typeof l.slug !== 'string' || !LESSON_SLUG_RE.test(l.slug) || l.status !== 'live') return;
+    const title = txt(l.title, 120);
+    if (!title) return;
+    out[l.slug] = { title: title, description: txt(l.description, 300), niveau: txt(l.niveau, 80),
+      minutes: (typeof l.duur_minuten === 'number' && l.duur_minuten > 0 && l.duur_minuten < 200) ? l.duur_minuten : 45 };
+  });
+  return out;
+}
+
+function interestSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(INTEREST_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(INTEREST_SHEET);
+    sh.getRange(1, 1, 1, INTEREST_HEAD.length).setValues([INTEREST_HEAD]);
+    sh.setFrozenRows(1);
+    sh.getRange('B:F').setNumberFormat('@');
+  }
+  return sh;
+}
+// Was an info mail for this address and lesson sent in the last INTEREST_REPEAT_H hours? Reads the newest 2000 rows at most.
+function sentRecently_(sh, email, slug) {
+  const last = sh.getLastRow();
+  if (last < 2) return false;
+  const from = Math.max(2, last - 1999), since = now_().getTime() - INTEREST_REPEAT_H * 3600000;
+  const vals = sh.getRange(from, 1, last - from + 1, INTEREST_HEAD.length).getValues();
+  for (let i = vals.length - 1; i >= 0; i--) {
+    const r = vals[i], d = toDate_(r[0]);
+    if (!d || d.getTime() < since) continue;
+    if (String(r[1]).replace(/^'/, '').toLowerCase() === email && r[3] === slug && r[5] === 'ja') return true;
+  }
+  return false;
+}
+
+function interestMail_(slug, L, newsletter) {
+  const lines = [
+    'Beste docent,',
+    '',
+    'Dank u voor uw interesse in de les ' + L.title + '.',
+    '',
+    'Wat het is',
+    L.title + ' is een gratis escape-les van ' + L.minutes + ' minuten voor ' + L.niveau + '. Waar het over gaat: ' + L.description.replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); }) +
+      ' Leerlingen werken in tweetallen met verzonnen documenten; de regels zijn echt.',
+    '',
+    'Zo start u',
+    'Open het docentenscherm op het digibord, kies Ja of Nee bij het delen van antwoorden en klik op Start de les. U krijgt een klascode en een QR-code voor de leerlingen.',
+    '',
+    'Wat u nodig hebt',
+    '- een laptop of Chromebook per tweetal',
+    '- een kwartier voorbereiding',
+    '- geen accounts en geen namen van leerlingen',
+    '',
+    'Over de les: ' + SITE + 'les/' + slug + '.html',
+    'Docentenscherm: ' + SITE + slug + '/#docent',
+    'Voor docenten: ' + SITE + 'docenten/',
+    '',
+    'Hebt u een vraag? Beantwoord deze mail, dan antwoord ik zelf.',
+    '',
+    newsletter ? 'Verder krijgt u alleen de nieuwsbrief, 4 keer per jaar, zoals u hebt aangevraagd.' : 'Verder krijgt u geen mail van mij.',
+    '',
+    'Met vriendelijke groet,',
+    'Olivier Runge',
+    'Escape 18 (gratis testversie, nog niet in een echte klas gebruikt)'
+  ];
+  return { subject: 'Escape 18: meer informatie over ' + L.title, body: lines.join('\n') };
+}
+
+// dailyJob: delete rows in the tab interesse older than INTEREST_KEEP_MONTHS months. Returns the number of rows deleted.
+function purgeInterest_() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(INTEREST_SHEET);
+  if (!sh) return 0;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const last = sh.getLastRow();
+    if (last < 2) return 0;
+    const cut = new Date(now_().getTime());
+    cut.setMonth(cut.getMonth() - INTEREST_KEEP_MONTHS);
+    const vals = sh.getRange(2, 1, last - 1, 1).getValues();
+    let n = 0, i = vals.length - 1;
+    while (i >= 0) { // from the bottom, in runs, so row numbers above stay valid
+      const d = toDate_(vals[i][0]);
+      if (!d || d >= cut) { i--; continue; }
+      let j = i;
+      while (j - 1 >= 0) { const e = toDate_(vals[j - 1][0]); if (e && e < cut) j--; else break; }
+      sh.deleteRows(j + 2, i - j + 1);
+      n += i - j + 1;
+      i = j - 1;
+    }
+    return n;
+  } finally { lock.releaseLock(); }
 }
 
 function doGet(e) {
@@ -444,6 +633,7 @@ function dailyJob() {
   purgeText_(); // v2.7: first wipe teacher free text older than TEXT_DAYS, so the Feedback tab written below no longer shows it
   const A = readAll_(null);
   writeTabs_(A);
+  try { purgeInterest_(); } catch (e) { Logger.log('purgeInterest_: ' + e); } // v2.7: never stops the daily tabs
   PropertiesService.getScriptProperties().setProperty('lastDaily', now_().toISOString());
   return A;
 }
