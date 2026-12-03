@@ -2,7 +2,7 @@
 
 Regels geldig voor: aanmelden voor studiejaar 2027-2028 (de havo 5- en vwo 6-leerlingen van 2026-2027) en het eerste jaar 2027-2028; gecontroleerd op 7 november 2026; validUntil: 31 juli 2027 (the story's "now" is school year 2026-2027; for a class of 2027-2028 every story date moves one year, see "Voor een nieuw schooljaar"). The lesson names no amount of money, so no amount has to be kept up to date.
 
-Doelgroep en moment: havo 5 en vwo 6 (2026-2027). Lesvenster: half november 2026 tot half januari 2027, vóór de aanmelddatum van 15 januari; best de week van 30 november of 7 december 2026, zodat leerlingen nog open dagen en meeloopdagen in februari en maart kunnen boeken. Havo 4 en vwo 5 kunnen meedoen; voor hen gelden de data van kamer 2 een jaar later. Lesduur 45 minuten, escape 26 minuten, stop op minuut 32.
+Doelgroep en moment: havo 5 en vwo 6 (2026-2027). Havo 4 en vwo 5 kunnen meedoen; voor hen gelden de data van kamer 2 een jaar later. Lesduur 45 minuten, escape 26 minuten, stop op minuut 32.
 
 Format as ESC-KAMER (op-kamers.md): four rooms, 3 questions per room, one retry with a nudge that points to a line, a hint that costs 30 seconds, one digit per room, one lock of four digits, then the end check, the end screen and the plan. Pupil text is Dutch B1, sentences at most 20 words, no em or en dashes. Rules come only from the source table at the end. All pages read on 7 November 2026.
 
@@ -435,7 +435,7 @@ Score: 1 point per right answer, 0 to 4, before and after, shown per pair on the
 
 ## Lesplan voor de docent (45 minuten)
 
-Teacher screen, first line (`teacher.goal` or a new `teacher.audience` line, gate D3): "Voor havo 5 en vwo 6. Plan de les tussen half november en half januari, vóór de aanmelddatum van 15 januari. Havo 4 en vwo 5 kunnen ook meedoen: de data in kamer 2 gelden voor hen een jaar later."
+Teacher screen, first line (`teacher.goal` or a new `teacher.audience` line, gate D3): "Voor havo 5 en vwo 6. Havo 4 en vwo 5 kunnen ook meedoen: de data in kamer 2 gelden voor hen een jaar later."
 Second line (gate D8): "Gecontroleerd op 7 november 2026. Geldt voor aanmelden voor 2027-2028. Controleer in januari 2027 opnieuw."
 Scheduling advice for the decaan (from the gate): the week of 30 November or 7 December 2026, so pupils can still book open days and meeloopdagen for February and March. The engine cannot skip rooms, so the gate's "havo 4: rooms 1 and 4 only" is not offered (see Changelog).
 
