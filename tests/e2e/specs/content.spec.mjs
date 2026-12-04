@@ -275,3 +275,49 @@ test('ouders: Praat er thuis over has three questions for each of the three less
   }
   await expect(page.locator('#thuis-verder h2')).toHaveText('Praat er thuis over');
 });
+
+// Added 4 Dec 2026 (waarde2): the leerlijn page. Linked from docenten/ and lessen.html and in the sitemap; every lesson of lessons.json
+// sits in exactly one route table with a month; the page says there is no route for the onderbouw yet.
+test('leerlijn: linked from docenten and lessen, in the sitemap, every lesson in one route with a month', async ({ page, request }) => {
+  const J = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
+  for (const [from, sel] of [['docenten/', 'a[href="../leerlijn.html"]'], ['lessen.html', 'a[href="leerlijn.html"]']]) {
+    await page.goto(SITE() + from);
+    await expect(page.locator(sel)).toHaveCount(1);
+  }
+  expect(fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8')).toContain('<loc>' + LIVE + 'leerlijn.html</loc>');
+  await page.goto(SITE() + 'leerlijn.html');
+  await expect(page.locator('h1')).toHaveText('Leerlijn: de lessen in routes');
+  await expect(page.locator('#onderbouw')).toContainText('nog geen route');
+  const rows = await page.$$eval('main table tbody tr', trs => trs.map(tr => ({ href: tr.querySelector('a').getAttribute('href'), month: tr.cells[3].textContent.trim() })));
+  expect(rows.map(r => r.href).sort()).toEqual(J.lessons.map(l => 'les/' + l.slug + '.html').sort());
+  expect(rows.filter(r => !r.month)).toEqual([]);
+  for (const id of ['bovenbouw', 'examenjaar', 'mbo']) await expect(page.locator('#' + id)).toBeVisible();
+  await expect(page.locator('main')).toContainText('Totale tijd');
+  const bad = [];
+  for (const h of [...new Set(await page.$$eval('main a[href]', as => as.map(a => a.href)))]) {
+    const r = await request.get(h.split('#')[0]); if (r.status() !== 200) bad.push(h + ' ' + r.status());
+  }
+  expect(bad).toEqual([]);
+});
+
+// Added 4 Dec 2026 (waarde2): ouders.html links the printable A4 with the three lessons and their questions; one A4 page, the site
+// address, no e-mail address.
+test('ouders: the A4 for parents (ouders-thuis.pdf) is linked, one A4 page with the nine questions of Praat er thuis over', async ({ page, request }) => {
+  await page.goto(SITE() + 'ouders.html');
+  const a = page.locator('#thuis-verder a#thuis-pdf');
+  await expect(a).toHaveAttribute('href', 'ouders-thuis.pdf');
+  const r = await request.get(SITE() + 'ouders-thuis.pdf');
+  expect(r.status()).toBe(200);
+  expect(r.headers()['content-type']).toContain('application/pdf');
+  const f = path.join(REPO, 'ouders-thuis.pdf');
+  const info = execFileSync('pdfinfo', [f], { encoding: 'utf8' });
+  expect(info).toMatch(/Pages:\s+1\n/);
+  expect(info).toMatch(/Page size:\s+59[45]\.\d+ x 841\.\d+ pts \(A4\)/);
+  const norm = s => s.replace(/\s+/g, ' ').trim();
+  const pdf = norm(pdfText(f));
+  const questions = await page.$$eval('#thuis-verder h3 + ol li', lis => lis.map(li => li.textContent));
+  expect(questions).toHaveLength(9);
+  for (const q of questions) expect(pdf, q).toContain(norm(q));
+  for (const t of ['Route 18', 'Verzekerd na je 18e', 'Je eerste maand als 18-jarige', 'ollie0409.github.io/escape18']) expect(pdf).toContain(t);
+  expect(pdf).not.toMatch(/@/);
+});

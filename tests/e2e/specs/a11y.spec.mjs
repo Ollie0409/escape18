@@ -34,7 +34,7 @@ for (const [label, url, prep] of [
   ['english home', 'en/', null],
   ['homepage dialog Ik wil meer weten', '', async page => { await page.locator('a[data-meer="verzekerd"]').first().click(); await expect(page.locator('#meer')).toBeVisible(); }],
   // every other page the site serves (added 4 Dec 2026)
-  ...['pilot.html', 'privacy.html', 'onderbouwing.html', 'ouders.html', 'over.html', 'team.html', 'faq.html', 'fondsen.html', '404.html',
+  ...['leerlijn.html', 'curriculum.html', 'pilot.html', 'privacy.html', 'onderbouwing.html', 'ouders.html', 'over.html', 'team.html', 'faq.html', 'fondsen.html', '404.html',
     'docenten/leerdoelenkaart-eerste-maand.html', 'docenten/leerdoelenkaart-route-18.html', 'docenten/leerdoelenkaart-verzekerd.html',
     'en/lessons.html', 'en/teachers.html', 'en/pilot.html', 'en/privacy.html', 'en/faq.html', 'en/evidence.html', 'en/verzekerd/',
     ...JSON.parse(fs.readFileSync(new URL('../../../lessons.json', import.meta.url), 'utf8')).lessons.map(l => 'les/' + l.slug + '.html')
@@ -128,6 +128,7 @@ test('axe dark mode: klasrapport with a full class report', async ({ page, mock 
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto(SITE() + 'docenten/klasrapport.html?klas=KLSAB');
   await expect(page.locator('.kr-card')).toBeVisible();
+  await expect(page.locator('#cert')).toBeVisible(); // Print klascertificaat (waarde2)
   const r = await axe(page, 'dark klasrapport data');
   expect(serious(r), JSON.stringify(serious(r), null, 1)).toEqual([]);
 });
@@ -140,8 +141,12 @@ test('axe: klasrapport with a full class report (light)', async ({ page, mock })
   seedClass(mock.backend, await lessonData(page), { code: 'KLSAB', pairs: 4 });
   await page.goto(SITE() + 'docenten/klasrapport.html?klas=KLSAB');
   await expect(page.locator('#bespreek')).toBeVisible();
+  await expect(page.locator('#cert')).toBeVisible(); // Print klascertificaat (waarde2)
   const r = await axe(page, 'klasrapport data');
   expect(serious(r), JSON.stringify(serious(r), null, 1)).toEqual([]);
+  await page.locator('#pr').focus(); await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => document.activeElement.id)).toBe('cert');
+  expect(await focusVisible(page)).toEqual({ ok: true });
 });
 
 for (const scheme of ['light', 'dark']) {
