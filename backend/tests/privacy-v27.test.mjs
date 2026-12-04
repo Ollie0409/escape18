@@ -1,6 +1,6 @@
 // Backend v2.7 privacy checks (3 Dec 2026), in-memory Sheet like class-sim.test.mjs. Run: node --test backend/tests/privacy-v27.test.mjs
 // (1) the class summary is only available up to CLASS_DAYS after the last row of that class; (2) dailyJob wipes teacher free text
-// TEXT_DAYS after receipt and leaves the rest; (3) the weekly digest carries no free text; (4) the receipt says v 2.8.
+// TEXT_DAYS after receipt and leaves the rest; (3) the weekly digest carries no free text; (4) the receipt says v 2.9 (since 4 Dec 2026).
 // v2.8 (4 Dec 2026): feedback pay, decider and quote are kept, checked, wiped (decider) and shown without the decider text in the digest.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,16 +15,17 @@ function env(nowIso) {
   const rows = [['received', 'type', 'product', 'version', 'class', 'session', 'data', 'eid']];
   const cell = (r, c) => { const row = rows[r - 1] || []; return row[c - 1] === undefined ? '' : row[c - 1]; };
   const sheet = {
-    getLastRow: () => rows.length, getMaxColumns: () => 26, insertColumnsAfter() {},
+    getLastRow: () => rows.length, getMaxColumns: () => 26, insertColumnsAfter() {}, getMaxRows: () => Math.max(1000, rows.length), insertRowsAfter() {},
     appendRow: r => { rows.push(r.slice()); }, setFrozenRows() {},
     getRange: (a, b, c, d) => typeof a === 'string' ? { setNumberFormat() {}, setValue() {} } : {
       getValues: () => Array.from({ length: c || 1 }, (_, i) => Array.from({ length: d || 1 }, (_, j) => cell(a + i, b + j))),
-      getValue: () => cell(a, b), setValue: v => { rows[a - 1][b - 1] = v; }, setNumberFormat() {}
+      getValue: () => cell(a, b), setValue: v => { rows[a - 1][b - 1] = v; }, setNumberFormat() {},
+      setValues: v => { v.forEach((row, i) => { rows[a - 1 + i] = row.slice(); }); }
     }
   };
   const cache = new Map(), props = new Map([['TEXT_COLS_V26', '1']]);
   const ctx = {
-    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => n === 'events' ? sheet : null, getUrl: () => 'x' }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => n === 'events' ? sheet : null, getUrl: () => 'x' }), flush() {} },
     CacheService: { getScriptCache: () => ({ get: k => cache.has(k) ? cache.get(k) : null, put: (k, v) => cache.set(k, v),
       getAll: ks => Object.fromEntries(ks.filter(k => cache.has(k)).map(k => [k, cache.get(k)])), putAll: o => Object.entries(o).forEach(([k, v]) => cache.set(k, v)) }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => props.has(k) ? props.get(k) : null, setProperty: (k, v) => props.set(k, v) }) },
@@ -45,14 +46,17 @@ const ev = (i, k) => ({ type: 'answer', product: 'escape18-route-18', version: '
   data: { room: 'kaart', q: 'q' + k, choice: 'a', first: true, tries: 1, hint: false, sec: 20 } });
 const post = (B, batch) => JSON.parse(B.doPost({ postData: { contents: JSON.stringify(batch) } }).getContent());
 
-test('receipt carries v 2.8', () => {
+const start = code => ({ type: 'teacher_start', product: 'escape18-route-18', version: 'v', class: code, session: 'Teacher001', eid: ('ts' + code + 'zzzz').slice(0, 8).toLowerCase(), data: { variant: 'basis', rooms: 3 } });
+
+test('receipt carries v 2.9', () => {
   const { B } = env('2026-12-14T10:00:00Z');
-  const r = post(B, [ev(0, 0)]);
-  assert.equal(r.ok, true); assert.equal(r.v, '2.8'); assert.equal(B.BACKEND_V, '2.8');
+  const r = post(B, [start('KLASB'), ev(0, 0)]);
+  assert.equal(r.ok, true); assert.equal(r.stored, 2); assert.equal(r.v, '2.9'); assert.equal(B.BACKEND_V, '2.9');
 });
 
 test('class summary until CLASS_DAYS after the last row, then expired', () => {
   const { B, setNow } = env('2026-12-14T10:00:00Z');
+  post(B, [start('KLASB')]);
   for (let i = 0; i < 4; i++) post(B, [0, 1, 2].map(k => ev(i, k)));
   assert.equal(B.CLASS_DAYS, 30);
   assert.equal(B.computeClass_('KLASB', '').enough, true, 'on the day of the lesson');

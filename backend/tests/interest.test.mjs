@@ -17,6 +17,7 @@ function makeSheet(head) {
   return {
     rows,
     getLastRow: () => rows.length, getMaxColumns: () => 8, insertColumnsAfter() {}, setFrozenRows() {},
+    getMaxRows: () => Math.max(1000, rows.length), insertRowsAfter() {},
     appendRow: r => { rows.push(r.slice()); },
     deleteRows: (start, n) => { rows.splice(start - 1, n); },
     deleteRow: r => { rows.splice(r - 1, 1); },
@@ -39,7 +40,7 @@ function env(opts = {}) {
     SpreadsheetApp: { getActiveSpreadsheet: () => ({
       getSheetByName: n => sheets[n] || null,
       insertSheet: n => (sheets[n] = makeSheet(null)),
-      getUrl: () => 'x' }) },
+      getUrl: () => 'x' }), flush() {} },
     CacheService: { getScriptCache: () => ({
       get: k => cache.has(k) ? cache.get(k) : null, put: (k, v) => cache.set(k, String(v)),
       getAll: ks => Object.fromEntries(ks.filter(k => cache.has(k)).map(k => [k, cache.get(k)])),
@@ -291,12 +292,13 @@ test('retention: dailyJob part deletes rows older than 12 months, keeps the rest
 
 test('lesson events still go to the events tab as before', () => {
   const E = env();
+  const ts = { type: 'teacher_start', product: 'escape18-verzekerd', version: 'v1', class: 'ABCDE', session: 'Teacher001', data: { variant: 'basis' }, eid: 'teach001' };
   const ev = { type: 'start', product: 'escape18-verzekerd', version: 'v1', class: 'ABCDE', session: 'Abcdefgh12', data: { variant: 'basis' }, eid: 'abcd1234' };
-  const r = E.post([ev]);
+  const r = E.post([ts, ev]);
   assert.equal(r.ok, true);
-  assert.equal(r.stored, 1);
+  assert.equal(r.stored, 2);
   assert.equal(r.action, undefined);
-  assert.equal(E.sheets.events.rows.length, 2);
+  assert.equal(E.sheets.events.rows.length, 3);
   assert.equal(E.rows().length, 0);
   assert.equal(E.mails.length, 0);
 });
