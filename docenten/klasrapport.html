@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cAl3KthOhdReLKeBga5at/3u6KUFFwn5E8VkTtpdaGM='; style-src 'self' 'sha256-bPRnj0Tk3vg9Ki2iczpX6TQDRcvxRZZwqQtXSuhaMhU='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YDcz+cFDT2hpXrbrxX3PWy+qgVf3I4O26UzGeWc4n/A='; style-src 'self' 'sha256-bPRnj0Tk3vg9Ki2iczpX6TQDRcvxRZZwqQtXSuhaMhU='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -142,6 +142,17 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
       h += '<p class="kr-tip"><b>Tip voor de nabespreking:</b> begin bij kamer ' + rn(S.startWith) + '; daar ging de klas het vaakst de eerste keer mis.' +
         (typeof d === 'string' && d ? '<br>' + esc(d) : '') + '</p>';
     }
+    // Bespreek dit: the question the class most often got wrong the first time (lowest first-time-right, under 80%), with one opening
+    // question for the next lesson. Built only from the class summary and the lesson's own text (prompt, explanation); nothing per pair.
+    var top = hard.length && hard[0].Q ? hard[0] : null;
+    if (top) {
+      var tw = top.q.wrong ? (typeof top.q.wrong.choice === 'number' ? String(top.q.wrong.choice).replace('.', ',') : label(top.Q, top.q.wrong.choice)) : '';
+      h += '<h3 id="bespreek">Bespreek dit</h3><p>Deze vraag ging in de klas het vaakst de eerste keer mis: <b>' + esc((top.Q.situ ? top.Q.situ + ' ' : '') + top.Q.prompt) + '</b>' +
+        ' <span class="kr-small">(kamer ' + rn(top.r) + ', ' + top.q.firstRight + '% de eerste keer goed)</span></p>' +
+        '<p class="kr-tip" id="opening"><b>Openingsvraag voor de volgende les:</b> ' +
+        (tw ? 'Vorige les was \u2018' + esc(tw) + '\u2019 hier het vaakst gekozen foute antwoord. Waarom klopt dat niet?' : 'Wie weet het antwoord op deze vraag nog, en hoe kom je erop?') +
+        (top.Q.explain ? '<br><span class="kr-small">Uitleg uit de les: ' + esc(top.Q.explain) + '</span>' : '') + '</p>';
+    }
     if (S.feedback) h += '<h3>Wat vonden de leerlingen?</h3><p>Leuk: <b>' + num(S.feedback.fun) + '</b> van 5. Geleerd: <b>' + num(S.feedback.learned) + '</b> van 5 (' + S.feedback.n + ' tweetallen).</p>';
     if (all.length) {
       h += '<details><summary>Alle vragen</summary><table class="kr-t"><thead><tr><th>Vraag</th><th>Tweetallen</th><th>Eerste keer goed</th><th>Hints</th><th>Tijd</th></tr></thead><tbody>';
@@ -151,7 +162,7 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
       h += '</tbody></table></details>';
     }
     h += '<p class="kr-small">Bijgewerkt ' + esc(new Date(S.updated).toLocaleString('nl-NL')) + '.</p><p class="noprint"><button class="kr-btn" id="pr" type="button">Print of bewaar als pdf</button></p>' +
-      '<p class="noprint"><a class="kr-btn" id="colleague" href="' + esc(colleagueHref(title, slug)) + '">Stuur naar een collega</a> <span class="kr-small">Opent uw mailprogramma. Er staat geen klascode en geen leerlingdata in het bericht.</span></p></section>';
+      '</section><p class="noprint" id="share"><b>Deel met een collega:</b> <a id="colleague" href="' + esc(colleagueHref(title, slug)) + '">mail de link naar deze les</a>. <span class="kr-small">Opent uw mailprogramma. In het bericht staan geen klascode en geen leerlinggegevens.</span></p>';
     out.innerHTML = h;
     document.getElementById('pr').addEventListener('click', function () { window.print(); });
     var fb = document.getElementById('fb'); if (fb) fb.setAttribute('href', fbHref(title));
@@ -164,7 +175,7 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
   }
   function colleagueHref(title, slug) {
     var url = slug ? BASE + slug + '/#docent' : BASE + 'docenten/';
-    return mailto('', 'Escape 18: de les ' + title, 'Beste collega,\r\n\r\nIk wil u wijzen op een gratis les van Escape 18: ' + title + '. Het is een escape-les van 45 minuten voor in de klas. Leerlingen hebben geen account nodig en typen geen naam in. U geeft de les zelf en voorbereiden kost ongeveer een kwartier.\r\n\r\nHet docentblad en de les staan hier:\r\n' + url + '\r\n\r\nMet vriendelijke groet,\r\n');
+    return mailto('', 'Escape 18: de les ' + title, 'Misschien iets voor uw klas: ' + title + ', een gratis escape-les van 45 minuten van Escape 18, zonder account voor leerlingen: ' + url);
   }
   function msg(t) { out.innerHTML = '<p class="kr-msg">' + t + '</p>'; }
   function load(code) {
