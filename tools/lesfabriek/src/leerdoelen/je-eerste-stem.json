@@ -1,0 +1,153 @@
+{
+ "slug": "je-eerste-stem",
+ "titel": "Je eerste stem",
+ "niveau": "havo 5, vwo 6, mbo niveau 3 en 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": false,
+   "tekst": "Geen passend LOB-onderdeel. Mentoruur heeft geen eigen programma."
+  },
+  "economie": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "maatschappijleer": {
+   "past": true,
+   "tekst": "Deels: C1 Politieke rechten en structuur van de democratie (provincie, gemeente). Gaat over de praktijk, niet over partijen."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: de algemene burgerschapsopdracht (WVO art. 2.2). Mbo: politiek-juridische dimensie, deelname aan politieke besluitvorming."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Weten wie mag stemmen voor de Provinciale Staten en het waterschap, en dat je leeftijd op de dag van de stemming telt.",
+   "nibud": [],
+   "nibud_leeg": "Geen passend Nibud-leerdoel.",
+   "past_in": [
+    {
+     "vak": "Maatschappijleer",
+     "onderdeel": "C1 Politieke rechten; structuur van de democratie (deels)",
+     "niveau": "havo en vwo",
+     "bron": [
+      "mlHavo",
+      "mlVwo"
+     ],
+     "pagina": "pdf p. 2"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 2.1 Politiek-juridisch, deelname aan politieke besluitvorming (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.1"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo en vwo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    }
+   ]
+  },
+  {
+   "doel": "Weten wanneer de stempas komt, welk identiteitsbewijs geldt en wat je doet als je stempas kwijt is.",
+   "nibud": [],
+   "nibud_leeg": "Geen passend Nibud-leerdoel.",
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 2.1 Politiek-juridisch, deelname aan politieke besluitvorming (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.1"
+    }
+   ]
+  },
+  {
+   "doel": "Uitleggen hoe stemmen bij volmacht en met een kiezerspas werkt, met de regels en deadlines.",
+   "nibud": [],
+   "nibud_leeg": "Geen passend Nibud-leerdoel.",
+   "past_in": [
+    {
+     "vak": "Maatschappijleer",
+     "onderdeel": "C1 Politieke rechten (deels)",
+     "niveau": "havo en vwo",
+     "bron": [
+      "mlHavo",
+      "mlVwo"
+     ],
+     "pagina": "pdf p. 2"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 2.1 Politiek-juridisch, deelname aan politieke besluitvorming (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.1"
+    }
+   ]
+  },
+  {
+   "doel": "Een stembiljet geldig invullen, in neutrale woorden zeggen waarover de Provinciale Staten en het waterschap gaan en weten dat een stemhulp alleen een suggestie geeft.",
+   "nibud": [],
+   "nibud_leeg": "Geen passend Nibud-leerdoel.",
+   "past_in": [
+    {
+     "vak": "Maatschappijleer",
+     "onderdeel": "C1 Structuur van de democratie, provincie en gemeente (deels); C2 Praktijk van de parlementaire democratie (deels)",
+     "niveau": "havo en vwo",
+     "bron": [
+      "mlHavo",
+      "mlVwo"
+     ],
+     "pagina": "pdf p. 2"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 2.1 Politiek-juridisch, deelname aan politieke besluitvorming (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.1"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo en vwo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    }
+   ]
+  }
+ ],
+ "noot": "Er zijn geen Nibud-leerdoelen over stemmen. Waterschap staat niet letterlijk in het maatschappijleer-programma; Provinciale Staten wel onder de structuur van de democratie. \"(deels)\" betekent: de bron dekt een deel van het leerdoel. De mbo-kwalificatie-eisen zijn gelezen via de geciteerde tekst in het adviesrapport Burgerschapsonderwijs (2023), niet rechtstreeks in de wettenbank. De eisen worden naar verwachting herijkt per studiejaar 2027-2028.",
+ "noot_bronnen": [
+  "burgerschapMbo"
+ ],
+ "bronnen": {
+  "burgerschapMbo": {
+   "titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap",
+   "url": "https://wetten.overheid.nl/BWBR0027963/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "burgerschapWvo": {
+   "titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)",
+   "url": "https://wetten.overheid.nl/BWBR0044212/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "mlHavo": {
+   "titel": "Examenprogramma maatschappijleer havo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/examenprogramma-maatschappijleer-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "mlVwo": {
+   "titel": "Examenprogramma maatschappijleer vwo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-maatschappijleer-vwo",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

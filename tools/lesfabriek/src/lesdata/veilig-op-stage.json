@@ -1,0 +1,1297 @@
+{
+ "slug": "veilig-op-stage",
+ "title": "Veilig op stage en werk",
+ "lead": "Je loopt stage of je hebt een baan. Wat doe je bij gevaar? Wanneer is een grap pesten? Wat doe je bij discriminatie, en wie helpt je?",
+ "fictional": "Mila, Yasin, de collega's, Transportbedrijf Havenkade en Garage Duinrand zijn verzonnen. De regels komen van de Rijksoverheid, het Ondernemersplein en de Arbowet.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-04",
+ "validUntil": "2027-08-31",
+ "readAid": true,
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Je ziet op je stage ernstig gevaar dat niet kan wachten. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Doorwerken tot je pauze hebt"
+     ],
+     [
+      "b",
+      "Stoppen, in veiligheid gaan en het meteen melden"
+     ],
+     [
+      "c",
+      "Doorwerken en het morgen melden"
+     ],
+     [
+      "d",
+      "Stoppen en naar huis gaan zonder het aan iemand te zeggen"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A2",
+    "prompt": "Wat is het verschil tussen een flauwe grap en pesten?",
+    "options": [
+     [
+      "a",
+      "Pesten gebeurt vaker en over een langere tijd"
+     ],
+     [
+      "b",
+      "Pesten gebeurt alleen online"
+     ],
+     [
+      "c",
+      "Er is geen verschil"
+     ],
+     [
+      "d",
+      "Pesten gebeurt alleen als je baas er zelf aan meedoet"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A3",
+    "prompt": "Een stagebedrijf discrimineert je. Waar kun je dat altijd melden?",
+    "options": [
+     [
+      "a",
+      "Op de website van je zorgverzekeraar"
+     ],
+     [
+      "b",
+      "Op je eigen school"
+     ],
+     [
+      "c",
+      "Bij je bank"
+     ],
+     [
+      "d",
+      "Bij het stagebedrijf zelf, verder nergens"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A4",
+    "prompt": "Je stage gaat niet zoals het hoort. Wat moet je school doen?",
+    "options": [
+     [
+      "a",
+      "Niets, je moet het zelf oplossen"
+     ],
+     [
+      "b",
+      "Je helpen en zo nodig een andere stageplek regelen"
+     ],
+     [
+      "c",
+      "Je een onvoldoende geven en de stage meteen laten stoppen"
+     ],
+     [
+      "d",
+      "Je meteen van school sturen"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Je bent 16. Wat is vanaf 1 januari 2027 je minimumloon per uur?",
+    "options": [
+     [
+      "a",
+      "€ 4,59"
+     ],
+     [
+      "b",
+      "€ 6,12"
+     ],
+     [
+      "c",
+      "€ 7,65"
+     ],
+     [
+      "d",
+      "€ 9,56"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je bent 17. Een collega zegt: doe dit gevaarlijke werk even, ik let niet op. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Het snel doen, dan is het klaar"
+     ],
+     [
+      "b",
+      "Het niet doen en je praktijkopleider vragen"
+     ],
+     [
+      "c",
+      "Het doen als niemand kijkt"
+     ],
+     [
+      "d",
+      "Het doen en het daarna vertellen aan je praktijkopleider"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "Welke van deze dingen is ongewenst gedrag op het werk?",
+    "options": [
+     [
+      "a",
+      "Steeds uitleg krijgen over veilig werken"
+     ],
+     [
+      "b",
+      "Een vraag over je rooster"
+     ],
+     [
+      "c",
+      "Steeds uitgelachen worden om je accent"
+     ],
+     [
+      "d",
+      "Uitleg over wat je beter kunt doen"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je wilt stagediscriminatie melden zonder je naam. Kan dat?",
+    "options": [
+     [
+      "a",
+      "Nee, je moet altijd je naam geven"
+     ],
+     [
+      "b",
+      "Ja, het wordt dan geteld, maar niet onderzocht"
+     ],
+     [
+      "c",
+      "Ja, en dan wordt het altijd door de politie onderzocht"
+     ],
+     [
+      "d",
+      "Nee, anoniem melden mag alleen bij de politie"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je durft ongewenst gedrag niet in het bedrijf te melden. Bij wie kun je terecht?",
+    "options": [
+     [
+      "a",
+      "Bij je stagebegeleider van school"
+     ],
+     [
+      "b",
+      "Bij de klanten van het bedrijf"
+     ],
+     [
+      "c",
+      "Bij niemand, je moet het in het bedrijf melden"
+     ],
+     [
+      "d",
+      "Bij de collega die het doet"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XB",
+    "prompt": "Je verhuist. Uiterlijk wanneer geef je je nieuwe adres door aan de gemeente?",
+    "options": [
+     [
+      "a",
+      "Uiterlijk 5 dagen na de verhuizing"
+     ],
+     [
+      "b",
+      "Uiterlijk 3 maanden na de verhuizing"
+     ],
+     [
+      "c",
+      "Pas als je 18 bent"
+     ],
+     [
+      "d",
+      "Uiterlijk 1 jaar na de verhuizing"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "veilig",
+   "title": "Veilig beginnen",
+   "where": "maandag 1 februari 2027",
+   "intro": "Mila is 17. Ze doet de mbo-opleiding Logistiek. Vandaag begint haar stage in het magazijn van Transportbedrijf Havenkade. Ze krijgt een werkinstructie.",
+   "docs": {
+    "instructie": {
+     "type": "table",
+     "title": "Werkinstructie magazijn",
+     "from": "Transportbedrijf Havenkade (verzonnen)",
+     "rows": [
+      [
+       "w1",
+       "Schoenen",
+       "Draag altijd veiligheidsschoenen. Je krijgt ze gratis van ons."
+      ],
+      [
+       "w2",
+       "Heftruck",
+       "Rijd nooit op de heftruck zonder certificaat. Rijd ook nooit zonder toezicht."
+      ],
+      [
+       "w3",
+       "Gevaar",
+       "Zie je gevaar? Stop, ga in veiligheid en meld het meteen bij je praktijkopleider."
+      ]
+     ],
+     "note": "Verzonnen en korter gemaakt.",
+     "plain": "Praktijkopleider: de persoon in het bedrijf die jou begeleidt. Toezicht: iemand die meekijkt en helpt. Certificaat: een bewijs dat je iets mag doen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Op stage tel je voor de Arbowet als werknemer. Het bedrijf moet zorgen dat je veilig en gezond kunt werken."
+     ],
+     [
+      "r2",
+      "Heb je beschermingsmiddelen nodig, zoals veiligheidsschoenen? Dan krijg je die gratis."
+     ],
+     [
+      "r3",
+      "Ben je jonger dan 18? Dan mag je bepaald werk niet doen. Sommig werk mag alleen als een deskundig persoon meekijkt."
+     ],
+     [
+      "r4",
+      "Is er ernstig gevaar dat niet kan wachten? Dan mag je stoppen met werken. Meld het meteen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "heftruck",
+     "short": "De heftruck",
+     "type": "single",
+     "docs": [
+      "instructie"
+     ],
+     "situ": "Een collega zegt: Mila, rij even met de heftruck. Ik heb geen tijd om mee te kijken.",
+     "prompt": "Wat doet Mila?",
+     "options": [
+      [
+       "a",
+       "Ze rijdt even, het is maar kort"
+      ],
+      [
+       "b",
+       "Ze doet het niet en vraagt haar praktijkopleider"
+      ],
+      [
+       "c",
+       "Ze rijdt als niemand het ziet"
+      ],
+      [
+       "d",
+       "Ze rijdt en vertelt het daarna aan haar opleider"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3 en kijk naar w2.",
+     "hint": "Zonder certificaat en zonder toezicht mag het niet.",
+     "explain": "Mila is 17 en heeft geen certificaat. Zonder toezicht mag ze dit niet doen, dus vraagt ze haar praktijkopleider.",
+     "sources": [
+      "opStage",
+      "opJongeren"
+     ]
+    },
+    {
+     "id": "lek",
+     "short": "Ernstig gevaar",
+     "type": "single",
+     "docs": [],
+     "situ": "Er lekt een vat. Het stinkt erg en Mila krijgt hoofdpijn.",
+     "prompt": "Wat doet Mila?",
+     "options": [
+      [
+       "a",
+       "Ze werkt door tot het einde van haar dienst"
+      ],
+      [
+       "b",
+       "Ze stopt, gaat weg en meldt het meteen"
+      ],
+      [
+       "c",
+       "Ze ruimt het zelf op met haar handen"
+      ],
+      [
+       "d",
+       "Ze werkt door en meldt het morgen"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Wat mag je doen bij ernstig gevaar?",
+     "hint": "Eerst veilig, dan melden.",
+     "explain": "Bij ernstig gevaar dat niet kan wachten, mag Mila stoppen. Ze gaat in veiligheid en meldt het meteen.",
+     "sources": [
+      "arbowet"
+     ]
+    },
+    {
+     "id": "schoenen",
+     "short": "Wie betaalt de schoenen",
+     "type": "single",
+     "docs": [
+      "instructie"
+     ],
+     "prompt": "Wie betaalt Mila's veiligheidsschoenen?",
+     "options": [
+      [
+       "a",
+       "Mila zelf"
+      ],
+      [
+       "b",
+       "Havenkade, het stagebedrijf"
+      ],
+      [
+       "c",
+       "De school van Mila"
+      ],
+      [
+       "d",
+       "Havenkade en Mila samen, ieder de helft"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2 en kijk naar w1.",
+     "hint": "Het woord gratis staat in regel 2.",
+     "explain": "Beschermingsmiddelen krijg je gratis van het bedrijf. Mila hoeft ze niet zelf te kopen.",
+     "sources": [
+      "opStage"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "Het 1e cijfer: hoeveel regels staan er in de werkinstructie van Havenkade?",
+   "clueFull": true,
+   "clueDocs": [
+    "instructie"
+   ],
+   "clueRetry": "Tel de regels in de werkinstructie nog eens.",
+   "clueWrong": {
+    "4": "Tel alleen de regels van de werkinstructie, niet de regels van de les.",
+    "2": "Tel ook de regel over gevaar."
+   },
+   "remember": "Op stage moet het bedrijf zorgen dat je veilig werkt. Beschermingsmiddelen zijn gratis. Bij ernstig gevaar mag je stoppen: meld het meteen.",
+   "teacherNote": "Zeg erbij: Mila en het transportbedrijf zijn verzonnen. Gespreksvraag: wat doe je als een collega zegt dat iets niet zo erg is, terwijl het gevaarlijk voelt?",
+   "teacherDetail": "Ondernemersplein (Stageplaats of leerbaan aanbieden): een student met een stageplek of leerbaan is voor de Arbowet een werknemer; de werkgever is verantwoordelijk voor de veiligheid en gezondheid, moet gratis beschermingsmiddelen aanbieden, en stagiairs jonger dan 18 mogen bepaalde werkzaamheden niet doen. Ondernemersplein (Nieuwe regels voor werk door minderjarigen): 16- en 17-jarigen mogen geen gevaarlijk werk doen; sommig risicovol werk mag onder deskundig toezicht. Arbowet artikel 29: een werknemer mag het werk onderbreken bij ernstig gevaar dat zo onmiddellijk is dat er geen tijd is om de inspectie in te schakelen, en meldt dat meteen. Of en hoe een stagiair met een heftruck mag werken, regelt het bedrijf met de school; de les houdt het op niet zonder toezicht.",
+   "discuss": [
+    "Wie vraag je op je stage om uitleg als iets onveilig voelt?"
+   ]
+  },
+  {
+   "id": "pesten",
+   "title": "Een grap die te ver gaat",
+   "where": "donderdag 11 februari 2027",
+   "intro": "Mila zit in de groepsapp van het magazijn. Haar collega's maken al twee weken grappen over haar accent.",
+   "docs": {
+    "app": {
+     "type": "chat",
+     "name": "Groepsapp Magazijn (verzonnen)",
+     "sub": "collega's van Mila",
+     "selfName": "Mila",
+     "messages": [
+      [
+       "m1",
+       "them",
+       "Haha, Mila praat weer als een robot.",
+       "12:02"
+      ],
+      [
+       "m2",
+       "me",
+       "Stop daarmee.",
+       "12:05"
+      ],
+      [
+       "m3",
+       "them",
+       "[foto van Mila bij de pallets] 😂😂",
+       "15:40"
+      ],
+      [
+       "m4",
+       "me",
+       "Ik zei: stop daarmee.",
+       "15:41"
+      ],
+      [
+       "m5",
+       "them",
+       "Doe niet zo gevoelig. Het is maar een grapje.",
+       "15:43"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Accent: hoe je klinkt als je praat. Gevoelig: snel geraakt. Seksuele intimidatie: iemand raakt je aan of zegt seksuele dingen terwijl jij dat niet wilt."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Ongewenst gedrag op het werk is bijvoorbeeld pesten, discriminatie, seksuele intimidatie, en agressie en geweld."
+     ],
+     [
+      "r2",
+      "Je werkgever moet beleid hebben: regels en een plan om ongewenst gedrag te voorkomen en aan te pakken."
+     ],
+     [
+      "r3",
+      "Pesten gebeurt vaker en over een langere tijd. Ook één keer kan al te ver gaan, bijvoorbeeld bij discriminatie."
+     ],
+     [
+      "r4",
+      "Zeg stop als je dat durft. Je mag ook meteen hulp vragen: aan je praktijkopleider, je stagebegeleider van school of een vertrouwenspersoon."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "grap",
+     "short": "Grap of pesten",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "Is dit een grapje of pesten?",
+     "options": [
+      [
+       "a",
+       "Een grapje, want ze zeggen het zelf"
+      ],
+      [
+       "b",
+       "Pesten, want het gebeurt vaker en Mila zei al stop"
+      ],
+      [
+       "c",
+       "Een grapje, want het gaat over haar accent"
+      ],
+      [
+       "d",
+       "Pesten, maar alleen omdat er ook een foto in de groep staat"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Hoe lang gaat het al door?",
+     "hint": "Kijk naar de inleiding: al twee weken.",
+     "explain": "Het gaat al twee weken door en Mila zei al stop. Dat is geen grapje meer maar pesten.",
+     "sources": [
+      "roWerkplek"
+     ]
+    },
+    {
+     "id": "werkgever",
+     "short": "Wat moet de werkgever",
+     "type": "single",
+     "docs": [],
+     "prompt": "Wat moet Havenkade doen tegen ongewenst gedrag?",
+     "options": [
+      [
+       "a",
+       "Niets, dit is iets tussen collega's"
+      ],
+      [
+       "b",
+       "Beleid hebben om het te voorkomen en aan te pakken"
+      ],
+      [
+       "c",
+       "Mila een andere werkplek geven, verder niets"
+      ],
+      [
+       "d",
+       "Beleid hebben, maar alleen voor de vaste werknemers in dienst"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Wat moet een werkgever?",
+     "hint": "Regels en een plan: dat heet beleid.",
+     "explain": "Een werkgever moet beleid hebben tegen ongewenst gedrag. Mila telt als stagiair daarbij ook mee.",
+     "sources": [
+      "opPsa",
+      "opStage"
+     ]
+    },
+    {
+     "id": "hulp",
+     "short": "Wie helpt Mila",
+     "type": "single",
+     "docs": [],
+     "situ": "Mila zei al twee keer stop. Haar collega's gaan door.",
+     "prompt": "Wat doet Mila nu?",
+     "options": [
+      [
+       "a",
+       "Ze zegt niets meer en wacht af"
+      ],
+      [
+       "b",
+       "Ze vraagt hulp aan haar praktijkopleider of stagebegeleider"
+      ],
+      [
+       "c",
+       "Ze zet zelf ook een gemene foto van haar collega's in de groepsapp"
+      ],
+      [
+       "d",
+       "Ze stopt met haar stage zonder iets te zeggen"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Bij wie kan Mila hulp vragen?",
+     "hint": "Regel 4 noemt drie mensen.",
+     "explain": "Stop zeggen hielp niet. Nu vraagt Mila hulp aan haar praktijkopleider, haar stagebegeleider van school of een vertrouwenspersoon.",
+     "sourceNone": true
+    }
+   ],
+   "digit": "2",
+   "clue": "Het 2e cijfer: hoe vaak zei Mila in de groepsapp stop?",
+   "clueFull": true,
+   "clueDocs": [
+    "app"
+   ],
+   "clueRetry": "Tel de berichten van Mila nog eens.",
+   "clueWrong": {
+    "1": "Kijk ook naar het bericht van 15:41.",
+    "3": "Tel alleen de berichten van Mila."
+   },
+   "remember": "Pesten gebeurt vaker en langere tijd. Je werkgever moet het aanpakken. Je mag altijd hulp vragen.",
+   "teacherNote": "Zeg erbij: de groepsapp is verzonnen. Vraag niet naar eigen ervaringen met pesten. Vertelt een leerling toch iets? Zeg: dank dat je het zegt, we praten er straks apart over.",
+   "teacherDetail": "Rijksoverheid (Arbeidsomstandigheden: veiligheid op de werkplek): pesten op het werk is geen eenmalige vervelende grap of opmerking; het gebeurt vaker en over een langere tijd. Ondernemersplein (Beleid tegen psychosociale arbeidsbelasting maken): een werkgever moet beleid hebben tegen psychosociale arbeidsbelasting, waaronder ongewenste omgangsvormen. De Arbowet rekent discriminatie, seksuele intimidatie, agressie en geweld en pesten tot psychosociale arbeidsbelasting. Een vertrouwenspersoon is niet in elk bedrijf verplicht; veel bedrijven en scholen hebben er een. Er ligt een wetsvoorstel om een vertrouwenspersoon verplicht te maken voor werkgevers met 10 of meer werknemers (Ondernemersplein, Vertrouwenspersoon verplicht); controleer dit voor elk schooljaar.",
+   "discuss": [
+    "Hoe zeg je duidelijk stop, zonder zelf te gaan pesten?"
+   ]
+  },
+  {
+   "id": "discriminatie",
+   "title": "Discriminatie bij je stage",
+   "where": "maandag 8 maart 2027",
+   "intro": "Yasin (18) zoekt een stage voor de opleiding Autotechniek. Hij belt Garage Duinrand. Daarna krijgt hij een bericht.",
+   "docs": {
+    "bericht": {
+     "type": "chat",
+     "name": "Garage Duinrand (verzonnen)",
+     "sub": "bericht aan Yasin",
+     "selfName": "Yasin",
+     "messages": [
+      [
+       "g1",
+       "them",
+       "Bedankt voor je telefoontje.",
+       "10:12"
+      ],
+      [
+       "g2",
+       "them",
+       "Sorry, we nemen deze keer liever een stagiair met een Nederlandse achternaam. Dat vinden onze klanten fijner.",
+       "10:13"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Discriminatie: iemand anders behandelen om bijvoorbeeld afkomst, geloof of huidskleur. Melden: laten weten aan iemand die kan helpen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Krijg je met discriminatie te maken tijdens je stage of als je een stage zoekt? Dan kun je dat altijd melden op je eigen school."
+     ],
+     [
+      "r2",
+      "Je kunt het ook melden op discriminatie.nl. Of bij het College voor de Rechten van de Mens of het meldpunt van SBB."
+     ],
+     [
+      "r3",
+      "Je mag ook anoniem melden. Dan telt je melding mee, maar niemand onderzoekt hem."
+     ],
+     [
+      "r4",
+      "Je school moet je helpen als je stagediscriminatie meemaakt."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "mag",
+     "short": "Mag dit",
+     "type": "single",
+     "docs": [
+      "bericht"
+     ],
+     "prompt": "Wat is er mis met het bericht van de garage?",
+     "options": [
+      [
+       "a",
+       "Niets, een bedrijf kiest zelf wie het wil"
+      ],
+      [
+       "b",
+       "Yasin wordt geweigerd om zijn achternaam: dat is discriminatie"
+      ],
+      [
+       "c",
+       "Niets, de klanten willen het zo"
+      ],
+      [
+       "d",
+       "Yasin had eerst moeten mailen in plaats van bellen naar de garage"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "doc": "bericht",
+      "lines": [
+       "g2"
+      ]
+     },
+     "retry": "Lees bericht g2. Waarom krijgt Yasin geen stage?",
+     "hint": "Zijn achternaam zegt iets over zijn afkomst.",
+     "explain": "Yasin wordt geweigerd om zijn achternaam, dus om zijn afkomst. Dat is stagediscriminatie, en die kan hij melden.",
+     "sources": [
+      "roStagediscriminatie"
+     ]
+    },
+    {
+     "id": "waar",
+     "short": "Waar melden",
+     "type": "multi",
+     "docs": [],
+     "prompt": "Waar kan Yasin dit melden?",
+     "legend": "Tik alle plekken aan die in de regels staan.",
+     "options": [
+      [
+       "a",
+       "Op zijn eigen school"
+      ],
+      [
+       "b",
+       "Op discriminatie.nl"
+      ],
+      [
+       "c",
+       "Bij het meldpunt van SBB"
+      ],
+      [
+       "d",
+       "Bij zijn zorgverzekeraar"
+      ]
+     ],
+     "correct": [
+      "a",
+      "b",
+      "c"
+     ],
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 1 en 2. Waar kun je melden?",
+     "hint": "Een zorgverzekeraar staat niet in de regels.",
+     "explain": "Op school, op discriminatie.nl, bij het College voor de Rechten van de Mens en bij het meldpunt van SBB. Een zorgverzekeraar hoort daar niet bij.",
+     "sources": [
+      "roStagediscriminatie"
+     ]
+    },
+    {
+     "id": "anoniem",
+     "short": "Anoniem melden",
+     "type": "single",
+     "docs": [],
+     "situ": "Yasin wil liever niet met zijn naam melden.",
+     "prompt": "Kan dat?",
+     "options": [
+      [
+       "a",
+       "Nee, je moet altijd je naam geven"
+      ],
+      [
+       "b",
+       "Ja. Dan wordt het geteld, maar niet onderzocht."
+      ],
+      [
+       "c",
+       "Ja. Dan wordt het altijd en meteen door de politie onderzocht."
+      ],
+      [
+       "d",
+       "Nee, dat kan alleen bij de politie"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Wat gebeurt er met een anonieme melding?",
+     "hint": "Geteld, maar niet ...",
+     "explain": "Anoniem melden mag, en de melding telt mee. Maar alleen met je naam kan er onderzoek komen.",
+     "sources": [
+      "roStagediscriminatie"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "Het 3e cijfer: hoeveel plekken buiten je school noemt regel 2?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Tel de plekken in regel 2 nog eens.",
+   "clueWrong": {
+    "4": "Tel alleen de plekken in regel 2, niet je school.",
+    "2": "Tel ook het College voor de Rechten van de Mens."
+   },
+   "remember": "Stagediscriminatie kun je altijd op school melden. Ook op discriminatie.nl, bij het College voor de Rechten van de Mens of bij SBB. Anoniem mag ook.",
+   "teacherNote": "Zeg erbij: de garage is verzonnen. Sommige leerlingen hebben dit zelf meegemaakt. Vraag niet naar eigen ervaringen. Noem het meldpunt van uw eigen school.",
+   "teacherDetail": "Rijksoverheid (Waar kan ik terecht als ik tijdens mijn stage te maken krijg met discriminatie?, gewijzigd 7 oktober 2026): je kunt stagediscriminatie altijd op je eigen school melden en altijd op discriminatie.nl; ook bij een regionale antidiscriminatievoorziening, het College voor de Rechten van de Mens, de Inspectie van het Onderwijs en het meldpunt van SBB; aangifte bij de politie kan ook. Anoniem melden mag; anonieme meldingen worden geregistreerd maar niet onderzocht. Scholen moeten helpen, de stage goed laten afronden en zo nodig een andere stageplek regelen.",
+   "discuss": [
+    "Waarom melden veel studenten stagediscriminatie niet, denk je?"
+   ]
+  },
+  {
+   "id": "hulp",
+   "title": "Wie helpt je?",
+   "where": "vrijdag 19 maart 2027",
+   "intro": "Mila en Yasin willen weten bij wie ze terecht kunnen. Hun mentor geeft hun een overzicht.",
+   "docs": {
+    "wie": {
+     "type": "table",
+     "title": "Wie helpt je bij je stage?",
+     "from": "Overzicht van de mentor (verzonnen)",
+     "rows": [
+      [
+       "h1",
+       "Praktijkopleider",
+       "Begeleidt je in het bedrijf. Vragen over je werk stel je eerst hier."
+      ],
+      [
+       "h2",
+       "Stagebegeleider van school",
+       "Houdt contact met jou en het bedrijf. Hier kun je ook terecht als je het in het bedrijf niet durft."
+      ],
+      [
+       "h3",
+       "Vertrouwenspersoon",
+       "Luistert in vertrouwen naar je verhaal over ongewenst gedrag."
+      ],
+      [
+       "h4",
+       "Politie",
+       "Voor aangifte als er iets strafbaars is gebeurd."
+      ]
+     ],
+     "note": "Verzonnen overzicht. Op elke school heten de rollen een beetje anders.",
+     "plain": "Begeleiden: helpen en meekijken. In vertrouwen: het blijft tussen jullie. Aangifte: bij de politie melden dat er iets strafbaars is gebeurd."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Gaat je stage niet zoals het hoort? Dan moet je school je helpen, en zo nodig een andere stageplek regelen."
+     ],
+     [
+      "r2",
+      "Je school moet je helpen je stage goed af te maken. Zo krijg je geen vertraging in je opleiding."
+     ],
+     [
+      "r3",
+      "Is er iets strafbaars gebeurd? Dan kun je aangifte doen bij de politie."
+     ],
+     [
+      "r4",
+      "Stage loop je alleen bij een erkend leerbedrijf. Dat zie je op stagemarkt.nl."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "eerst",
+     "short": "Vraag over je werk",
+     "type": "single",
+     "docs": [
+      "wie"
+     ],
+     "prompt": "Mila snapt een taak in het magazijn niet. Bij wie gaat ze eerst?",
+     "options": [
+      [
+       "a",
+       "Bij haar praktijkopleider"
+      ],
+      [
+       "b",
+       "Bij de politie"
+      ],
+      [
+       "c",
+       "Bij de vertrouwenspersoon"
+      ],
+      [
+       "d",
+       "Bij de directeur van haar school"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "doc": "wie",
+      "lines": [
+       "h1"
+      ]
+     },
+     "retry": "Kijk naar regel h1 van het overzicht.",
+     "hint": "Vragen over je werk stel je eerst in het bedrijf.",
+     "explain": "Vragen over je werk stel je eerst aan je praktijkopleider. Die begeleidt je in het bedrijf.",
+     "sourceNone": true
+    },
+    {
+     "id": "school",
+     "short": "Wat moet de school",
+     "type": "single",
+     "docs": [],
+     "situ": "Het pesten bij Havenkade stopt niet. Het bedrijf doet niets.",
+     "prompt": "Wat moet de school van Mila doen?",
+     "options": [
+      [
+       "a",
+       "Niets, Mila moet het zelf oplossen"
+      ],
+      [
+       "b",
+       "Mila helpen en zo nodig een andere stageplek regelen"
+      ],
+      [
+       "c",
+       "Mila een onvoldoende geven voor haar stage"
+      ],
+      [
+       "d",
+       "Mila een heel jaar laten wachten tot er een nieuwe stage is"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1 en 2. Wat moet de school?",
+     "hint": "Helpen, en zo nodig ...",
+     "explain": "De school moet Mila helpen en zo nodig een andere stageplek regelen. Zo loopt ze geen studievertraging op.",
+     "sources": [
+      "roStagediscriminatie"
+     ]
+    },
+    {
+     "id": "erkend",
+     "short": "Erkend leerbedrijf",
+     "type": "single",
+     "docs": [],
+     "situ": "Yasin vindt een nieuwe garage. Hij wil weten of hij daar stage mag lopen.",
+     "prompt": "Waar kijkt hij?",
+     "options": [
+      [
+       "a",
+       "Op stagemarkt.nl, of de garage een erkend leerbedrijf is"
+      ],
+      [
+       "b",
+       "Op de website van de garage, verder nergens"
+      ],
+      [
+       "c",
+       "Op stagemarkt.nl, of de garage goede reviews van klanten heeft"
+      ],
+      [
+       "d",
+       "Op discriminatie.nl"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Waar zie je of een bedrijf erkend is?",
+     "hint": "De website staat in regel 4.",
+     "explain": "Stage loop je alleen bij een erkend leerbedrijf. Op stagemarkt.nl zie je of een bedrijf erkend is.",
+     "sources": [
+      "sbbErkend"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "Het 4e cijfer: hoeveel mensen of organisaties staan er in het overzicht van de mentor?",
+   "clueFull": true,
+   "clueDocs": [
+    "wie"
+   ],
+   "clueRetry": "Tel de regels in het overzicht nog eens.",
+   "clueWrong": {
+    "3": "Tel ook de politie mee.",
+    "5": "Tel alleen de regels in het overzicht."
+   },
+   "remember": "Vragen over je werk: eerst je praktijkopleider. Durf je het niet in het bedrijf? Je stagebegeleider van school. Je school moet je helpen.",
+   "teacherNote": "Vul de namen in van de vertrouwenspersoon en het meldpunt van uw eigen school. Gespreksvraag: wat maakt het moeilijk om hulp te vragen?",
+   "teacherDetail": "Rijksoverheid (stagediscriminatie): scholen moeten helpen, de stage goed laten afronden zodat de student geen studievertraging oploopt, en zijn wettelijk verplicht een andere stageplek te regelen als de stage niet gaat zoals het hoort; aangifte bij de politie kan ook. SBB: stage of leerbaan alleen bij een erkend leerbedrijf, te zien op stagemarkt.nl. Het overzicht in de les is verzonnen; de namen van de rollen verschillen per school (bpv-begeleider, stagebegeleider, loopbaanbegeleider).",
+   "discuss": [
+    "Wie is op jouw school de vertrouwenspersoon, en hoe bereik je die?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Wat doe je bij ernstig gevaar op je werk?",
+  "Wanneer is een grap pesten?",
+  "Waar kun je stagediscriminatie melden?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik aan een stage of baan begin",
+   "iemand mij pest of discrimineert",
+   "ik niet weet bij wie ik terecht kan"
+  ],
+  "then": [
+   "vraag ik naar de werkinstructie en mijn praktijkopleider",
+   "zeg ik stop en vraag ik hulp",
+   "zoek ik de vertrouwenspersoon van mijn school op"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "een maand"
+  ]
+ },
+ "slip": {
+  "title": "Mijn hulplijn op stage",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Mijn praktijkopleider:",
+    "lines": 1
+   },
+   {
+    "label": "Mijn stagebegeleider van school:",
+    "lines": 1
+   },
+   {
+    "label": "De vertrouwenspersoon of het meldpunt van mijn school:",
+    "lines": 1
+   },
+   {
+    "label": "Wat ik zeg als iets niet goed voelt:",
+    "lines": 2
+   }
+  ],
+  "footer": "Hulp: je school, discriminatie.nl, het meldpunt van SBB en bij iets strafbaars de politie."
+ },
+ "teacher": {
+  "level": "mbo niveau 1 tot 4 en entree, eenvoudig Nederlands (B1)",
+  "audience": [
+   "Voor het mbo (burgerschap, sociaal-maatschappelijke dimensie, en de voorbereiding op de bpv) en de entreeopleiding: studenten van ongeveer 16 tot 20 jaar die stage lopen of een baan hebben. Het gaat over veilig werken, pesten en ongewenst gedrag, stagediscriminatie en wie je helpt.",
+   "Alle regels komen van de Rijksoverheid, het Ondernemersplein, SBB en de Arbowet, gecontroleerd op 4 december 2026. De mensen en bedrijven zijn verzonnen.",
+   "De les is nieuw en nog niet in een klas gegeven."
+  ],
+  "goal": "1. De student weet dat het stagebedrijf moet zorgen voor veilig werk, dat beschermingsmiddelen gratis zijn en dat je bij ernstig gevaar mag stoppen en het meteen meldt. 2. De student herkent pesten (vaker en langere tijd) en weet dat de werkgever beleid moet hebben tegen ongewenst gedrag. 3. De student weet waar hij stagediscriminatie kan melden, ook anoniem. 4. De student weet wie hem helpt: praktijkopleider, stagebegeleider van school, vertrouwenspersoon en bij iets strafbaars de politie; en dat de school moet helpen en zo nodig een andere stageplek regelt. De les past bij burgerschap in het mbo (sociaal-maatschappelijke dimensie) en bij de voorbereiding op de bpv.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat doe je als iets op je stage gevaarlijk voelt? Wanneer is een grap geen grap meer? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen en de bedrijven zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Deel de papiertjes \"Mijn hulplijn op stage\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 7,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 7,
+    "to": 29,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 29,
+    "title": "Stop",
+    "text": "Op minuut 29 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem de hulp: de praktijkopleider, de stagebegeleider, de vertrouwenspersoon en het meldpunt van uw school, discriminatie.nl en bij iets strafbaars de politie. Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 29,
+    "to": 32,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 32,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn hulplijn op stage",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 29."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn hulplijn op stage\" per student (vooraf geprint, als u het gebruikt)",
+   "de naam van de vertrouwenspersoon en het meldpunt van uw school"
+  ],
+  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige studenten hebben pesten, discriminatie of ongewenst gedrag zelf meegemaakt, ook op stage. Vraag niet naar eigen ervaringen. Praat alleen over Mila en Yasin.",
+   "Vertelt een student toch iets? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs op de vertrouwenspersoon of het meldpunt van uw school.",
+   "De les noemt seksuele intimidatie alleen als woord. Wilt u er meer over zeggen, doe dat dan zelf en wijs op de vertrouwenspersoon."
+  ],
+  "faq": [
+   {
+    "q": "Geldt de Arbowet ook voor een stagiair zonder loon?",
+    "a": "Ja. Een student met een stageplek of leerbaan is voor de Arbowet een werknemer (Ondernemersplein, Stageplaats of leerbaan aanbieden)."
+   },
+   {
+    "q": "Moet elk bedrijf een vertrouwenspersoon hebben?",
+    "a": "Niet altijd. Een werkgever moet wel beleid hebben tegen ongewenst gedrag (Ondernemersplein). Veel bedrijven en scholen hebben een vertrouwenspersoon; anders kan de student naar de stagebegeleider van school. Dit kan veranderen: er ligt een wetsvoorstel om een vertrouwenspersoon verplicht te maken (Ondernemersplein)."
+   },
+   {
+    "q": "Wat gebeurt er met een anonieme melding van stagediscriminatie?",
+    "a": "Die wordt geregistreerd maar niet onderzocht (Rijksoverheid). Met naam kan een school of SBB wel onderzoek doen."
+   },
+   {
+    "q": "Wat doet SBB bij stagediscriminatie?",
+    "a": "SBB heeft een klachtenprocedure stagediscriminatie en onderzoekt een melding die via de school bij het klachtenloket binnenkomt (Rijksoverheid)."
+   },
+   {
+    "q": "Wanneer mag een student het werk onderbreken?",
+    "a": "Bij ernstig gevaar dat zo onmiddellijk is dat er geen tijd is om de inspectie in te schakelen. Hij meldt het onverwijld (Arbowet artikel 29)."
+   },
+   {
+    "q": "Hoeveel studenten krijgen met stagediscriminatie te maken?",
+    "a": "Volgens het CBS (19 december 2025) ervaart 1 op de 10 mbo-bol-schoolverlaters discriminatie bij het zoeken naar of tijdens de stage. Noem dit alleen als de klas ernaar vraagt."
+   }
+  ],
+  "closing": "Noem één persoon bij wie jij op stage terecht kunt.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "De heftruck",
+     "Ze doet het niet en vraagt haar praktijkopleider"
+    ],
+    [
+     "1",
+     "Ernstig gevaar",
+     "Ze stopt, gaat weg en meldt het meteen"
+    ],
+    [
+     "1",
+     "Wie betaalt de schoenen",
+     "Havenkade, het stagebedrijf"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**3** (3 regels in de werkinstructie)"
+    ],
+    [
+     "2",
+     "Grap of pesten",
+     "Pesten, want het gebeurt vaker en Mila zei al stop"
+    ],
+    [
+     "2",
+     "Wat moet de werkgever",
+     "Beleid hebben om het te voorkomen en aan te pakken"
+    ],
+    [
+     "2",
+     "Wie helpt Mila",
+     "Ze vraagt hulp aan haar praktijkopleider of stagebegeleider"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**2** (Mila zei 2 keer stop)"
+    ],
+    [
+     "3",
+     "Mag dit",
+     "Yasin wordt geweigerd om zijn achternaam: dat is discriminatie"
+    ],
+    [
+     "3",
+     "Waar melden",
+     "School, discriminatie.nl, meldpunt van SBB"
+    ],
+    [
+     "3",
+     "Anoniem melden",
+     "Ja. Dan wordt het geteld, maar niet onderzocht."
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**3** (3 plekken buiten school in regel 2)"
+    ],
+    [
+     "4",
+     "Vraag over je werk",
+     "Bij haar praktijkopleider"
+    ],
+    [
+     "4",
+     "Wat moet de school",
+     "Mila helpen en zo nodig een andere stageplek regelen"
+    ],
+    [
+     "4",
+     "Erkend leerbedrijf",
+     "Op stagemarkt.nl, of de garage een erkend leerbedrijf is"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**4** (4 rollen in het overzicht)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**3234**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 stoppen, in veiligheid gaan en het meteen melden; A2 pesten gebeurt vaker en langere tijd; A3 op je eigen school; A4 je helpen en zo nodig een andere stageplek regelen. Vorm B: B1 het niet doen en je praktijkopleider vragen; B2 steeds uitgelachen worden om je accent; B3 ja, geteld maar niet onderzocht; B4 bij je stagebegeleider van school. Controlevragen: XA € 6,12; XB uiterlijk 5 dagen na de verhuizing.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "opStage": {
+   "name": "Ondernemersplein, Stageplaats of leerbaan aanbieden (arbeidsomstandigheden)",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/stageplaats-of-leerbaan-aanbieden/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "opJongeren": {
+   "name": "Ondernemersplein, Nieuwe regels voor werk door minderjarigen",
+   "url": "https://ondernemersplein.overheid.nl/nieuwe-regels-voor-werk-door-minderjarigen",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "arbowet": {
+   "name": "Arbeidsomstandighedenwet, artikel 29 (werkonderbreking bij ernstig gevaar)",
+   "url": "https://wetten.overheid.nl/BWBR0010346/2025-01-01#Hoofdstuk5_Artikel29",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "opPsa": {
+   "name": "Ondernemersplein, Beleid tegen psychosociale arbeidsbelasting maken",
+   "url": "https://ondernemersplein.overheid.nl/personeel/arbo-en-gezondheid/beleid-tegen-psychosociale-arbeidsbelasting-maken/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "roWerkplek": {
+   "name": "Rijksoverheid, Arbeidsomstandigheden: veiligheid op de werkplek (pesten op het werk)",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/arbeidsomstandigheden/arbeidsomstandigheden-veiligheid-werkplek",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "roStagediscriminatie": {
+   "name": "Rijksoverheid, Waar kan ik terecht als ik tijdens mijn stage te maken krijg met discriminatie?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/middelbaar-beroepsonderwijs/vraag-en-antwoord/waar-kan-ik-terecht-als-ik-tijdens-mijn-stage-te-maken-krijg-met-discriminatie",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "sbbErkend": {
+   "name": "SBB, Stagemarkt.nl: erkende leerbedrijven",
+   "url": "https://www.stagemarkt.nl/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  }
+ },
+ "fast": {
+  "q": "Een vriendin op stage wordt steeds uitgelachen om haar hoofddoek. Ze zei al stop. Wat raad je haar aan, en waar kan ze het melden?",
+  "a": "Dit is pesten en mogelijk discriminatie. Ze vraagt hulp aan haar praktijkopleider of stagebegeleider van school. Ze kan het melden bij het meldpunt van haar school, op discriminatie.nl of bij SBB, ook anoniem."
+ }
+}

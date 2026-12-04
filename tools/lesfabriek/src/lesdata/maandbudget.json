@@ -1,0 +1,1211 @@
+{
+ "slug": "maandbudget",
+ "title": "Je eerste maandbudget",
+ "lead": "Je loon komt binnen. Wat gaat er vast af, wat blijft er over en hoe bouw je een buffer op?",
+ "fictional": "Sam, Ilias, de bank, de bedrijven en de bedragen zijn verzonnen. De regels en adviezen komen van het Nibud en Wijzer in geldzaken.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-04",
+ "validUntil": "2027-08-31",
+ "readAid": true,
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Welke uitgave is een vaste last?",
+    "options": [
+     [
+      "a",
+      "Je nieuwe jas"
+     ],
+     [
+      "b",
+      "Je telefoonabonnement"
+     ],
+     [
+      "c",
+      "Je avondje uit met vrienden"
+     ],
+     [
+      "d",
+      "Je cadeau voor een vriend"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A2",
+    "prompt": "Je verdient € 400 per maand. Hoeveel spaar je volgens het Nibud?",
+    "options": [
+     [
+      "a",
+      "€ 40"
+     ],
+     [
+      "b",
+      "€ 4"
+     ],
+     [
+      "c",
+      "€ 100"
+     ],
+     [
+      "d",
+      "€ 20"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A3",
+    "prompt": "Je laptop gaat kapot. Je hebt een buffer. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Laten staan en geld lenen"
+     ],
+     [
+      "b",
+      "Gebruiken en daarna weer aanvullen"
+     ],
+     [
+      "c",
+      "Gebruiken en daarna niet meer sparen"
+     ],
+     [
+      "d",
+      "Laten staan en later betalen"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A4",
+    "prompt": "Je wilt € 150 sparen in 5 maanden. Hoeveel per maand?",
+    "options": [
+     [
+      "a",
+      "€ 30"
+     ],
+     [
+      "b",
+      "€ 750"
+     ],
+     [
+      "c",
+      "€ 20"
+     ],
+     [
+      "d",
+      "€ 25"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XA",
+    "prompt": "Daan meldt zich voor het eerst aan voor een hbo-opleiding, maar na de deadline. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Hij wordt automatisch toegelaten"
+     ],
+     [
+      "b",
+      "Hij heeft recht op toelating, maar betaalt een boete"
+     ],
+     [
+      "c",
+      "Hij moet een jaar wachten, zonder uitzondering"
+     ],
+     [
+      "d",
+      "Hij heeft geen recht meer op toelating"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Welke uitgave is een vaste last?",
+    "options": [
+     [
+      "a",
+      "Je verjaardagscadeau voor een vriend"
+     ],
+     [
+      "b",
+      "Je zorgpremie"
+     ],
+     [
+      "c",
+      "Je nieuwe sneakers"
+     ],
+     [
+      "d",
+      "Je avondje naar de film"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je verdient € 500 per maand. Hoeveel spaar je volgens het Nibud?",
+    "options": [
+     [
+      "a",
+      "€ 50"
+     ],
+     [
+      "b",
+      "€ 5"
+     ],
+     [
+      "c",
+      "€ 100"
+     ],
+     [
+      "d",
+      "€ 25"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je fiets is kapot. Wat doe je met je buffer?",
+    "options": [
+     [
+      "a",
+      "Laten staan en achteraf betalen"
+     ],
+     [
+      "b",
+      "Gebruiken en daarna weer aanvullen"
+     ],
+     [
+      "c",
+      "Gebruiken voor een feestje met vrienden"
+     ],
+     [
+      "d",
+      "Laten staan en geld lenen"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je wilt € 120 sparen in 3 maanden. Hoeveel per maand?",
+    "options": [
+     [
+      "a",
+      "€ 30"
+     ],
+     [
+      "b",
+      "€ 360"
+     ],
+     [
+      "c",
+      "€ 40"
+     ],
+     [
+      "d",
+      "€ 60"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "XB",
+    "prompt": "Bij een brand in je kamer gaan je laptop en kleren kapot. Welke verzekering is bedoeld voor de spullen in je huis?",
+    "options": [
+     [
+      "a",
+      "Een aansprakelijkheidsverzekering"
+     ],
+     [
+      "b",
+      "Een WA-verzekering"
+     ],
+     [
+      "c",
+      "Een inboedelverzekering"
+     ],
+     [
+      "d",
+      "Een reisverzekering"
+     ]
+    ],
+    "correct": "c",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "erin-eruit",
+   "title": "Geld erin, geld eruit",
+   "where": "zaterdag 3 april 2027",
+   "intro": "Het is zaterdag 3 april 2027. Sam (18) werkt naast school in een supermarkt. Sam kijkt terug: waar ging het geld van maart naartoe?",
+   "docs": {
+    "afschrift": {
+     "type": "table",
+     "title": "Afschrift maart 2027",
+     "from": "Bank Duinhof (verzonnen)",
+     "rows": [
+      [
+       "a1",
+       "1 maart, loon Supermarkt Kwelderhof",
+       "+ € 640"
+      ],
+      [
+       "a2",
+       "1 maart, zorgpremie Heelvast Zorg",
+       "- € 160"
+      ],
+      [
+       "a3",
+       "2 maart, telefoon Belvonk",
+       "- € 18"
+      ],
+      [
+       "a4",
+       "3 maart, sportschool",
+       "- € 25"
+      ],
+      [
+       "a5",
+       "3 maart, streamingdienst",
+       "- € 12"
+      ],
+      [
+       "a6",
+       "8 maart, kleding",
+       "- € 45"
+      ],
+      [
+       "a7",
+       "14 maart, snacktent",
+       "- € 9"
+      ],
+      [
+       "a8",
+       "21 maart, cadeau voor Ilias",
+       "- € 20"
+      ]
+     ],
+     "note": "Verzonnen. De bedrijven en de bedragen zijn verzonnen. Sam kan ook zorgtoeslag krijgen; die laat deze les weg om het rekenen simpel te houden.",
+     "plain": "Afschrift: een lijst van wat er op je rekening bij kwam en af ging. Loon: geld dat je verdient met werken."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Vaste lasten komen elke maand terug en zijn ongeveer even hoog. Bijvoorbeeld je zorgverzekering, je telefoon en abonnementen."
+     ],
+     [
+      "r2",
+      "Dagelijkse uitgaven verschillen per maand. Bijvoorbeeld kleding, eten buiten de deur en cadeaus."
+     ],
+     [
+      "r3",
+      "Wat overblijft na de vaste lasten, is wat je nog kunt uitgeven of sparen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "vast",
+     "short": "Vaste last",
+     "type": "single",
+     "docs": [
+      "afschrift"
+     ],
+     "prompt": "Welke uitgave van Sam is een vaste last?",
+     "options": [
+      [
+       "a",
+       "Kleding"
+      ],
+      [
+       "b",
+       "De snacktent"
+      ],
+      [
+       "c",
+       "De zorgpremie"
+      ],
+      [
+       "d",
+       "Het cadeau voor Ilias"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Welke uitgave komt elke maand terug?",
+     "hint": "Zoek een uitgave die volgende maand weer even hoog is.",
+     "explain": "De zorgpremie komt elke maand terug en is ongeveer even hoog. Kleding, een snack en een cadeau verschillen per maand.",
+     "sources": [
+      "wigStappen",
+      "cbsNibud"
+     ]
+    },
+    {
+     "id": "totaalvast",
+     "short": "Vaste lasten samen",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "afschrift"
+     ],
+     "prompt": "Hoeveel was Sam in maart samen kwijt aan vaste lasten?",
+     "correct": 215,
+     "pointTo": {
+      "doc": "afschrift",
+      "lines": [
+       "a2",
+       "a3",
+       "a4",
+       "a5"
+      ]
+     },
+     "retry": "Tel alleen de uitgaven die elke maand terugkomen.",
+     "hint": "Zorgpremie, telefoon, sportschool en streaming. Tel ze op.",
+     "explain": "€ 160 + € 18 + € 25 + € 12 = € 215. Kleding, de snack en het cadeau zijn dagelijkse uitgaven.",
+     "sources": [
+      "wigStappen"
+     ]
+    },
+    {
+     "id": "over",
+     "short": "Over na vaste lasten",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "afschrift"
+     ],
+     "prompt": "Hoeveel hield Sam over na de vaste lasten?",
+     "correct": 425,
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Neem het loon. Haal de vaste lasten eraf.",
+     "hint": "€ 640 min € 215.",
+     "explain": "€ 640 - € 215 = € 425. Daarvan betaalde Sam ook kleding, eten en een cadeau.",
+     "sources": [
+      "wigStappen"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "Het 1e cijfer: hoeveel van deze vijf zijn vaste lasten? Zorgpremie, telefoon, kleding, sportschool, uitgaan.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Welke komen elke maand terug en zijn ongeveer even hoog?",
+   "clueWrong": {
+    "2": "Kijk nog eens naar de sportschool.",
+    "4": "Kleding verschilt per maand.",
+    "5": "Kleding en uitgaan verschillen per maand."
+   },
+   "remember": "Vaste lasten eerst. Wat overblijft, kun je uitgeven of sparen.",
+   "teacherNote": "Zeg erbij: de bedragen zijn verzonnen. Zorgtoeslag laat de les weg om het eenvoudig te houden. Zeg erbij: een 18-jarige met een bijbaan krijgt vaak zorgtoeslag, in 2027 tot € 140 per maand (Belastingdienst). Die vraag je aan in Mijn toeslagen. Gespreksvraag: welke abonnementen vergeet je makkelijk, omdat ze vanzelf van je rekening gaan?",
+   "teacherDetail": "Wijzer in geldzaken (5 stappen om je inkomsten en uitgaven op een rij te zetten) noemt als vaste lasten onder meer woonlasten, energie, zorgverzekering en abonnementen, en als dagelijkse uitgaven boodschappen, kleding, vervoer en cadeaus. Het Nibud deelt in zijn begrotingen verder in: vaste lasten, reserveringsuitgaven (zoals kleding), huishoudelijke uitgaven en uitgaven voor sociale participatie (CBS, Wat is genoeg om van te leven?, 2024). De les gebruikt de eenvoudige tweedeling van Wijzer in geldzaken.",
+   "discuss": [
+    "Welke uitgaven van Sam zou jij als eerste schrappen als het geld op is?"
+   ]
+  },
+  {
+   "id": "maandplan",
+   "title": "Een plan voor april",
+   "where": "zondag 4 april 2027",
+   "intro": "Het is zondag 4 april 2027. Sam maakt een plan voor april. Sam wil ook gaan sparen.",
+   "docs": {
+    "plan": {
+     "type": "table",
+     "title": "Mijn plan voor april",
+     "from": "Sam (verzonnen)",
+     "rows": [
+      [
+       "p1",
+       "Loon",
+       "€ 640"
+      ],
+      [
+       "p2",
+       "Vaste lasten",
+       "€ 215"
+      ],
+      [
+       "p3",
+       "Sparen",
+       "?"
+      ],
+      [
+       "p4",
+       "Eten en drinken buiten de deur",
+       "€ 120"
+      ],
+      [
+       "p5",
+       "Uitgaan",
+       "€ 100"
+      ],
+      [
+       "p6",
+       "Kleding",
+       "€ 60"
+      ],
+      [
+       "p7",
+       "Over voor de rest",
+       "?"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Plan of begroting: vooraf opschrijven hoeveel je aan wat wilt uitgeven. Netto: wat er echt op je rekening komt, na belasting."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Het Nibud raadt aan: spaar elke maand minstens 10 procent van je netto inkomen."
+     ],
+     [
+      "r2",
+      "Het Nibud raadt ook aan: check elke week je saldo en je uitgaven."
+     ],
+     [
+      "r3",
+      "Een plan klopt als je niet meer uitgeeft dan er binnenkomt."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "tienprocent",
+     "short": "Sparen per maand",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "plan"
+     ],
+     "prompt": "Hoeveel spaart Sam in april als Sam de richtlijn van het Nibud volgt?",
+     "correct": 64,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Hoeveel is 10 procent van € 640?",
+     "hint": "10 procent is een tiende. Deel € 640 door 10.",
+     "explain": "10 procent van € 640 is € 64. Het Nibud noemt dit een richtlijn: minder sparen is ook een begin.",
+     "sources": [
+      "nibudSparen",
+      "nibudVuist",
+      "wigChecklist"
+     ]
+    },
+    {
+     "id": "check",
+     "short": "Saldo checken",
+     "type": "single",
+     "docs": [
+      "plan"
+     ],
+     "prompt": "Hoe vaak raadt het Nibud aan je saldo en uitgaven te checken?",
+     "options": [
+      [
+       "a",
+       "Elke dag"
+      ],
+      [
+       "b",
+       "Elke week"
+      ],
+      [
+       "c",
+       "Elke maand"
+      ],
+      [
+       "d",
+       "Alleen als er iets mis lijkt"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2.",
+     "hint": "Zoek in de regels het woord check.",
+     "explain": "Het Nibud raadt aan elke week je saldo en uitgaven te checken. Dan zie je op tijd als iets niet klopt.",
+     "sources": [
+      "nibudVuist"
+     ]
+    },
+    {
+     "id": "rest",
+     "short": "Over voor de rest",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "plan"
+     ],
+     "prompt": "Sam spaart € 64. Hoeveel blijft er in het plan over voor de rest?",
+     "correct": 81,
+     "pointTo": {
+      "doc": "plan",
+      "lines": [
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6"
+      ]
+     },
+     "retry": "Tel alle uitgaven en het sparen op. Haal dat van het loon af.",
+     "hint": "€ 215 + € 64 + € 120 + € 100 + € 60.",
+     "explain": "€ 215 + € 64 + € 120 + € 100 + € 60 = € 559. € 640 - € 559 = € 81. Het plan klopt: Sam geeft niet meer uit dan er binnenkomt.",
+     "sources": [
+      "wigStappen"
+     ]
+    }
+   ],
+   "digit": "1",
+   "clue": "Het 2e cijfer: hoe vaak per week raadt het Nibud aan je saldo te checken?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 2 nog eens.",
+   "clueWrong": {
+    "7": "Dat is elke dag. Het Nibud zegt elke week.",
+    "4": "Dat is ongeveer elke maand."
+   },
+   "remember": "Spaar elke maand 10 procent als het kan, en check elke week je saldo.",
+   "teacherNote": "Gespreksvraag: waarom is 10 procent een richtlijn en geen regel? Wat als 10 procent niet lukt?",
+   "teacherDetail": "Het Nibud adviseert elk huishouden om minimaal tien procent van het maandelijkse inkomen opzij te zetten en noemt dat een richtlijn (Nibud, Sparen: zo pak je het aan). De vuistregels van het Nibud zijn: check wekelijks je saldo en uitgaven, plan jaarlijks je inkomsten en uitgaven, spaar maandelijks 10 procent van je inkomen, bewaar je administratie (Nibud, Vuistregels Check, Plan, Spaar, Bewaar).",
+   "discuss": [
+    "Wat zou jij in het plan van Sam anders doen?"
+   ]
+  },
+  {
+   "id": "buffer",
+   "title": "Onverwacht kapot",
+   "where": "dinsdag 18 mei 2027",
+   "intro": "Het is dinsdag 18 mei 2027. Het scherm van Sams telefoon is kapot. De reparatie kost € 95. Sam heeft € 220 op de spaarrekening.",
+   "docs": {
+    "chat": {
+     "type": "chat",
+     "name": "Ilias (verzonnen)",
+     "sub": "app",
+     "selfName": "Sam",
+     "messages": [
+      [
+       "c1",
+       "me",
+       "Mijn scherm is kapot. € 95 voor de reparatie.",
+       "17:10"
+      ],
+      [
+       "c2",
+       "them",
+       "Kies achteraf betalen. Dan blijft je spaargeld staan.",
+       "17:12"
+      ],
+      [
+       "c3",
+       "me",
+       "Maar daar spaar ik toch juist voor?",
+       "17:13"
+      ],
+      [
+       "c4",
+       "them",
+       "Spaargeld is voor leuke dingen, niet voor reparaties.",
+       "17:15"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Buffer: spaargeld voor onverwachte kosten. Achteraf betalen: nu kopen en later betalen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Een buffer is spaargeld voor onverwachte, grotere en noodzakelijke uitgaven. Zoals iets dat kapotgaat."
+     ],
+     [
+      "r2",
+      "Je mag je buffer gebruiken als het nodig is. Daarna vul je hem weer aan door elke maand te sparen."
+     ],
+     [
+      "r3",
+      "Met een buffer hoef je niet te lenen of later te betalen als er iets kapotgaat."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "waarvoor",
+     "short": "Waar een buffer voor is",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Klopt wat Ilias om 17:15 zegt?",
+     "options": [
+      [
+       "a",
+       "Ja, een buffer is voor leuke dingen"
+      ],
+      [
+       "b",
+       "Ja, reparaties betaal je altijd achteraf"
+      ],
+      [
+       "c",
+       "Nee, een buffer is voor onverwachte kosten"
+      ],
+      [
+       "d",
+       "Nee, een buffer is alleen voor vaste lasten"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Waarvoor is een buffer?",
+     "hint": "Vergelijk het bericht van Ilias met regel 1.",
+     "explain": "Nee. Een buffer is juist voor onverwachte, noodzakelijke uitgaven, zoals een kapotte telefoon.",
+     "sources": [
+      "nibudBuffer",
+      "wigPotjes"
+     ]
+    },
+    {
+     "id": "nadien",
+     "short": "Buffer na de reparatie",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Sam betaalt de reparatie uit de buffer. Hoeveel staat er daarna nog op de spaarrekening?",
+     "correct": 125,
+     "pointTo": {
+      "intro": "Sam heeft € 220 op de spaarrekening."
+     },
+     "retry": "Lees de intro nog eens. Hoeveel had Sam en wat kost de reparatie?",
+     "hint": "€ 220 min € 95.",
+     "explain": "€ 220 - € 95 = € 125. Sam hoeft niet te lenen of later te betalen.",
+     "sources": [
+      "nibudBuffer"
+     ]
+    },
+    {
+     "id": "aanvullen",
+     "short": "Weer aanvullen",
+     "type": "number",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Sam spaart elke maand € 64. Na hoeveel hele maanden is de € 95 weer terug in de buffer?",
+     "correct": 2,
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Na 1 maand heeft Sam € 64 terug. Is dat genoeg?",
+     "hint": "Tel: € 64, dan € 128. Wanneer ben je boven de € 95?",
+     "explain": "Na 1 maand: € 64, nog niet genoeg. Na 2 maanden: € 128. Dus na 2 maanden is de buffer weer aangevuld.",
+     "sources": [
+      "nibudBuffer"
+     ],
+     "unit": "maanden"
+    }
+   ],
+   "digit": "2",
+   "clue": "Het 3e cijfer: een reparatie kost € 95. Je spaart elke maand € 50 voor je buffer. Na hoeveel hele maanden heb je de € 95 weer aangevuld?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Na 1 maand heb je € 50. Is dat genoeg voor € 95?",
+   "clueWrong": {
+    "1": "Na 1 maand heb je pas € 50. Dat is minder dan € 95."
+   },
+   "remember": "Een buffer gebruik je als er iets kapotgaat. Daarna vul je hem weer aan.",
+   "teacherNote": "Gespreksvraag: wat kan er bij jou onverwacht kapotgaan? Denk aan een telefoon, een fiets of een laptop. Vraag niet naar bedragen thuis.",
+   "teacherDetail": "Het Nibud: met een bufferbedrag kun je onverwachte, grotere en noodzakelijke uitgaven direct betalen, zonder een lening af te sluiten. Het geld is bedoeld om uit te geven als het nodig is en daarna weer aan te vullen (Nibud, Een financiële buffer opbouwen; Sparen: zo pak je het aan). Wijzer in geldzaken noemt als voorbeeld een laptop, wasmachine of telefoon (5 spaarpotjes voor nu en later). Hoe groot een buffer moet zijn, verschilt per persoon; het Nibud heeft daarvoor de BufferBerekenaar. De les noemt geen bufferbedrag.",
+   "discuss": [
+    "Waarom is achteraf betalen bij een reparatie riskanter dan betalen uit je buffer?"
+   ]
+  },
+  {
+   "id": "doel",
+   "title": "Sparen voor een doel",
+   "where": "zaterdag 5 juni 2027",
+   "intro": "Het is zaterdag 5 juni 2027. Sam wil in september naar een festival. Een kaartje kost € 150. Sam heeft nog 3 maanden.",
+   "docs": {
+    "ad": {
+     "type": "listing",
+     "site": "kaartjes.example (verzonnen)",
+     "title": "Festival Zomerduin, dagkaart",
+     "price": "€ 150",
+     "facts": [
+      [
+       "f1",
+       "Datum",
+       "zaterdag 4 september 2027"
+      ],
+      [
+       "f2",
+       "Betalen",
+       "meteen bij bestellen"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Spaardoel: iets waarvoor je spaart, zoals een kaartje of een vakantie."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Spaar je voor een doel? Deel het bedrag door het aantal maanden. Dan weet je wat je per maand opzij zet."
+     ],
+     [
+      "r2",
+      "Zet je spaargeld apart op de dag dat je geld binnenkomt. Dat kan automatisch."
+     ],
+     [
+      "r3",
+      "Houd je buffer en je spaardoel apart. De buffer is voor onverwachte kosten."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "permaand",
+     "short": "Sparen per maand",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "ad"
+     ],
+     "prompt": "Hoeveel moet Sam per maand voor het kaartje opzij zetten?",
+     "correct": 50,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Deel het bedrag door het aantal maanden.",
+     "hint": "€ 150 gedeeld door 3.",
+     "explain": "€ 150 : 3 = € 50 per maand. Dat komt bovenop het sparen voor de buffer.",
+     "sourceNone": true
+    },
+    {
+     "id": "wanneer",
+     "short": "Wanneer sparen",
+     "type": "single",
+     "docs": [
+      "ad"
+     ],
+     "prompt": "Wanneer zet Sam het spaargeld het best apart?",
+     "options": [
+      [
+       "a",
+       "Op de dag dat het loon binnenkomt"
+      ],
+      [
+       "b",
+       "Op het eind van de maand, als er wat over is"
+      ],
+      [
+       "c",
+       "Als Sam er zin in heeft"
+      ],
+      [
+       "d",
+       "Pas vlak voor het festival"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2.",
+     "hint": "Wat is slimmer: aan het begin of aan het eind van de maand?",
+     "explain": "Op de dag dat het loon binnenkomt, bijvoorbeeld met een automatische overboeking. Wat je aan het eind van de maand nog over hebt, is vaak op.",
+     "sources": [
+      "nibudStap",
+      "wigStappen"
+     ]
+    },
+    {
+     "id": "apart",
+     "short": "Buffer apart",
+     "type": "single",
+     "docs": [
+      "ad"
+     ],
+     "prompt": "Sam heeft € 125 in de buffer. Mag Sam daarvan het kaartje betalen?",
+     "options": [
+      [
+       "a",
+       "Ja, spaargeld is gewoon spaargeld"
+      ],
+      [
+       "b",
+       "Ja, het is toch Sams eigen geld"
+      ],
+      [
+       "c",
+       "Nee, de buffer is voor onverwachte kosten"
+      ],
+      [
+       "d",
+       "Nee, een kaartje mag je nooit van spaargeld kopen"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Waar is de buffer voor?",
+     "hint": "Is een festivalkaartje onverwacht en noodzakelijk?",
+     "explain": "Nee. Een kaartje is een spaardoel; gebruikt Sam de buffer, dan is er geen geld meer als er iets kapotgaat.",
+     "sources": [
+      "nibudBuffer",
+      "wigPotjes"
+     ]
+    }
+   ],
+   "digit": "5",
+   "clue": "Het 4e cijfer: je wilt € 200 sparen in 4 maanden. Hoeveel tientjes zet je per maand opzij?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Deel € 200 door 4. Hoeveel tientjes is dat?",
+   "clueWrong": {
+    "4": "Dat is het aantal maanden. Deel € 200 door 4."
+   },
+   "remember": "Deel je spaardoel door het aantal maanden. Spaar zodra je geld binnenkomt.",
+   "teacherNote": "Gespreksvraag: waarvoor zou jij willen sparen? Laat leerlingen het bedrag per maand uitrekenen, zonder het hardop te zeggen.",
+   "teacherDetail": "Het Nibud: sparen gaat makkelijker als je het bedrag maandelijks automatisch naar een spaarrekening laat overschrijven, bijvoorbeeld op het moment dat je salaris wordt gestort (Stappenplan Maandelijks geld opzij zetten). Wijzer in geldzaken raadt aan om de buffer op een aparte spaarrekening te zetten (5 spaarpotjes voor nu en later).",
+   "discuss": [
+    "Waarom is het makkelijker om te sparen als het automatisch gaat?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Wat is het verschil tussen vaste lasten en dagelijkse uitgaven?",
+  "Waarom is een buffer handig, ook als je nog thuis woont?",
+  "Wat maakt sparen makkelijker?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "mijn loon binnenkomt",
+   "iets onverwacht kapotgaat",
+   "ik voor iets wil sparen"
+  ],
+  "then": [
+   "zet ik eerst geld apart",
+   "betaal ik het uit mijn buffer en vul ik hem weer aan",
+   "deel ik het bedrag door het aantal maanden"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "een maand"
+  ]
+ },
+ "slip": {
+  "title": "Mijn maandplan",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Mijn vaste lasten per maand (ongeveer):",
+    "lines": 1
+   },
+   {
+    "label": "Wat ik elke maand wil sparen:",
+    "lines": 1
+   },
+   {
+    "label": "Ik check mijn saldo elke week:",
+    "hint": "ja / nee / ga ik doen (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Mijn spaardoel en het bedrag per maand:",
+    "lines": 2
+   }
+  ],
+  "footer": "Gratis hulp: je gemeente en Geldfit (geldfit.nl, 0800-8115)."
+ },
+ "teacher": {
+  "level": "havo, vwo en mbo",
+  "audience": [
+   "Voor havo 4-5, vwo 5-6 en mbo niveau 2 tot en met 4: leerlingen met een bijbaan, rond hun 18e. Voor het mentoruur, economie of burgerschap. Het gaat over een maandbudget: vaste lasten, dagelijkse uitgaven, sparen en een buffer.",
+   "De les is gecontroleerd op 4 december 2026. Ze noemt geen echte bedragen voor loon of premie; die zijn verzonnen. Het Nibud-advies van 10 procent is een richtlijn, geen regel.",
+   "De les is nieuw en nog niet in een klas gegeven."
+  ],
+  "goal": "1. De leerling kan vaste lasten en dagelijkse uitgaven uit elkaar houden en uitrekenen wat er overblijft. 2. De leerling kent de Nibud-richtlijn om 10 procent van het netto inkomen te sparen en wekelijks het saldo te checken. 3. De leerling weet waar een buffer voor is en hoe je hem na gebruik weer aanvult. 4. De leerling kan een spaardoel omrekenen naar een bedrag per maand en weet dat sparen makkelijker gaat als je het meteen apart zet.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat gaat er elke maand vanzelf van je rekening af? Wat is een buffer? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Deel de papiertjes \"Mijn maandplan\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 7,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 7,
+    "to": 29,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 29,
+    "title": "Stop",
+    "text": "Op minuut 29 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de gratis hulp, ook voor wie kamer 4 niet haalde: Geldfit (0800-8115), de gemeente, en op school de mentor of zorgcoördinator. Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 29,
+    "to": 32,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 32,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn maandplan",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 29."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn maandplan\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige leerlingen hebben thuis weinig geld of schulden. Vraag niet naar eigen ervaringen of naar het geld thuis. Praat alleen over de mensen in de les.",
+   "Vertelt een leerling toch iets over geldzorgen? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor, de zorgcoördinator of Geldfit (geldfit.nl, 0800-8115).",
+   "Niet iedereen heeft een bijbaan of zakgeld. Zeg: je kunt het ook doen met het geld van Sam."
+  ],
+  "faq": [
+   {
+    "q": "Is 10 procent sparen verplicht?",
+    "a": "Nee. Het Nibud noemt 10 procent van het netto inkomen een richtlijn. Lukt dat niet, dan helpt een kleiner bedrag ook (Nibud, Sparen: zo pak je het aan)."
+   },
+   {
+    "q": "Hoe groot moet een buffer zijn?",
+    "a": "Dat verschilt per persoon. Het Nibud heeft daarvoor de BufferBerekenaar. De les noemt bewust geen bedrag."
+   },
+   {
+    "q": "Wat hoort bij vaste lasten?",
+    "a": "Uitgaven die elke maand terugkomen en ongeveer even hoog zijn: wonen, energie, zorgverzekering en abonnementen (Wijzer in geldzaken). Het Nibud deelt verder in, met reserveringsuitgaven zoals kleding."
+   },
+   {
+    "q": "Waarom sparen op de dag dat het loon binnenkomt?",
+    "a": "Wat je aan het eind van de maand over wilt houden, is dan vaak al op. Het Nibud raadt aan automatisch te sparen, bijvoorbeeld op het moment dat het salaris binnenkomt."
+   },
+   {
+    "q": "Is achteraf betalen bij een reparatie een goed idee?",
+    "a": "Tot je betaalt, heb je een schuld. Met een buffer hoeft dat niet. De les Nu kopen, later betalen gaat daar verder op in."
+   }
+  ],
+  "closing": "Noem één ding dat Sam deze maand anders kan doen.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Vaste last",
+     "De zorgpremie"
+    ],
+    [
+     "1",
+     "Vaste lasten samen",
+     "€ 215"
+    ],
+    [
+     "1",
+     "Over na vaste lasten",
+     "€ 425"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**3** (zorgpremie, telefoon en sportschool)"
+    ],
+    [
+     "2",
+     "Sparen per maand",
+     "€ 64"
+    ],
+    [
+     "2",
+     "Saldo checken",
+     "Elke week"
+    ],
+    [
+     "2",
+     "Over voor de rest",
+     "€ 81"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**1** (het Nibud: elke week)"
+    ],
+    [
+     "3",
+     "Waar een buffer voor is",
+     "Nee, een buffer is voor onverwachte kosten"
+    ],
+    [
+     "3",
+     "Buffer na de reparatie",
+     "€ 125"
+    ],
+    [
+     "3",
+     "Weer aanvullen",
+     "2"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**2** (na 1 maand € 50, na 2 maanden € 100)"
+    ],
+    [
+     "4",
+     "Sparen per maand",
+     "€ 50"
+    ],
+    [
+     "4",
+     "Wanneer sparen",
+     "Op de dag dat het loon binnenkomt"
+    ],
+    [
+     "4",
+     "Buffer apart",
+     "Nee, de buffer is voor onverwachte kosten"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**5** (€ 200 : 4 = € 50, dus 5 tientjes)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**3125**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 Je telefoonabonnement; A2 € 40; A3 Gebruiken en daarna weer aanvullen; A4 € 30. Vorm B: B1 Je zorgpremie; B2 € 50; B3 Gebruiken en daarna weer aanvullen; B4 € 40.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "wigStappen": {
+   "name": "Wijzer in geldzaken, 5 stappen om je inkomsten en uitgaven op een rij te zetten",
+   "url": "https://www.wijzeringeldzaken.nl/geldzaken-op-orde/5-stappen-om-je-inkomsten-en-uitgaven-op-een-rij-te-zetten/5-stappen-om-je-inkomsten-en-uitgaven-op-een-rij-te-zetten.pdf",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "cbsNibud": {
+   "name": "CBS, Wat is genoeg om van te leven? (2024), over de indeling van de Nibud-begrotingen",
+   "url": "https://www.cbs.nl/nl-nl/longread/rapportages/2024/wat-is-genoeg-om-van-te-leven-?onepage=true",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "nibudVuist": {
+   "name": "Nibud, Vuistregels Check, Plan, Spaar, Bewaar",
+   "url": "https://www.nibud.nl/onderwerpen/rondkomen/vuistregels-check-plan-spaar-bewaar/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "nibudSparen": {
+   "name": "Nibud, Sparen: zo pak je het aan",
+   "url": "https://www.nibud.nl/onderwerpen/sparen/sparen-zo-pak-je-het-aan/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "nibudBuffer": {
+   "name": "Nibud, Een financiële buffer opbouwen: zo pak je het aan",
+   "url": "https://www.nibud.nl/onderwerpen/sparen/een-financiele-buffer-opbouwen/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "nibudStap": {
+   "name": "Nibud, Stappenplan Maandelijks geld opzij zetten",
+   "url": "https://www.nibud.nl/tools/stappenplan-maandelijks-sparen/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "wigPotjes": {
+   "name": "Wijzer in geldzaken, 5 spaarpotjes voor nu en later",
+   "url": "https://www.wijzeringeldzaken.nl/Werken/5-spaarpotjes-voor-nu-en-later/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "wigChecklist": {
+   "name": "Wijzer in geldzaken, Checklist geldzaken op orde",
+   "url": "https://www.wijzeringeldzaken.nl/geldzaken-op-orde/checklist-geldzaken-op-orde/checklist-geldzaken-op-orde.pdf",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  }
+ },
+ "fast": {
+  "q": "Je buffer is leeg omdat je telefoon kapotging. Wat doe je daarna, en waarom?",
+  "a": "Je vult de buffer weer aan door elke maand te sparen. Zo hoef je de volgende keer niet te lenen of later te betalen als er iets kapotgaat."
+ }
+}

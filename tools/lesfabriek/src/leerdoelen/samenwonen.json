@@ -1,0 +1,74 @@
+{
+  "slug": "samenwonen",
+  "titel": "Samenwonen en kosten delen",
+  "niveau": "mbo niveau 3 en 4, havo 5, vwo 6 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+  "duur": "45 minuten",
+  "gecontroleerd": "2026-12-04",
+  "past_in_samenvatting": {
+    "mentoruur": {"past": true, "tekst": "Kan: samenwonen als stap na school (Nibud: vaste lasten, gezamenlijke administratie). De LOB-handreiking noemt wonen niet."},
+    "economie": {"past": true, "tekst": "Deels: havo H3 en vwo H4 (toeslagen). Wonen en samenwonen staan niet in de syllabus."},
+    "maatschappijleer": {"past": true, "tekst": "Deels: D2 Sociale rechten en plichten, met huurtoeslag en zorgtoeslag als voorbeeld."},
+    "burgerschap": {"past": true, "tekst": "Deels: mbo sociaal-maatschappelijke dimensie (eigen woon- en leefomgeving) en economische dimensie (budgettering). Vo: WVO art. 2.2."}
+  },
+  "doelen": [
+    {
+      "doel": "Weten dat je eerst in het huurcontract kijkt en de verhuurder vraagt voordat iemand bij je intrekt, en dat je je nieuwe adres uiterlijk 5 dagen na de verhuizing doorgeeft aan de gemeente.",
+      "nibud": [
+        {"competentie": "Competentie 3 Verantwoord besteden", "leerdoel": "te benoemen welke financiële verantwoordelijkheden en verplichtingen ze hebben vanaf 18 (deels)", "niveau": "15 t/m 17 jaar", "bron": "nibud", "pagina": "p. 22"},
+        {"competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen", "leerdoel": "veranderingen in de levensloop te benoemen die de financiële situatie beïnvloeden, zoals op jezelf wonen (deels)", "niveau": "15 t/m 17 jaar", "bron": "nibud", "pagina": "p. 23"},
+        {"competentie": "Competentie 3 Verantwoord besteden", "leerdoel": "je rechten en plichten als consument te kennen (deels)", "niveau": "vanaf 18 jaar", "bron": "nibudCompetenties", "pagina": "p. 11"}
+      ],
+      "past_in": [
+        {"vak": "Burgerschap", "onderdeel": "dimensie 2.3 Sociaal-maatschappelijk, functioneren in de eigen woon- en leefomgeving (deels)", "niveau": "mbo", "bron": "burgerschapMbo", "pagina": "bijlage 1, par. 2.3"},
+        {"vak": "Burgerschap", "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)", "niveau": "havo en vwo", "bron": "burgerschapWvo", "pagina": "Stb. 2021, 320, p. 5"}
+      ]
+    },
+    {
+      "doel": "Vaste lasten verdelen met wie je samenwoont: ieder de helft, of naar verhouding van het inkomen.",
+      "nibud": [
+        {"competentie": "Competentie 3 Verantwoord besteden", "leerdoel": "de vaste lasten te benoemen waar je mee te maken krijgt als je zelfstandig woont", "niveau": "15 t/m 17 jaar", "bron": "nibud", "pagina": "p. 22"},
+        {"competentie": "Competentie 2 De geldzaken organiseren", "leerdoel": "uit te rekenen hoeveel ze in een bepaalde periode te besteden hebben (deels)", "niveau": "15 t/m 17 jaar", "bron": "nibud", "pagina": "p. 22"},
+        {"competentie": "Competentie 2 De geldzaken organiseren", "leerdoel": "de gezamenlijke financiële administratie met je partner te bespreken (als je een partner hebt)", "niveau": "vanaf 18 jaar", "bron": "nibudCompetenties", "pagina": "p. 10"},
+        {"competentie": "Competentie 2 De geldzaken organiseren", "leerdoel": "vast te stellen welk bedrag je maandelijks nodig hebt voor noodzakelijke uitgaven en wat je overhoudt om vrij te besteden (deels)", "niveau": "vanaf 18 jaar", "bron": "nibudCompetenties", "pagina": "p. 10"}
+      ],
+      "past_in": [
+        {"vak": "Burgerschap", "onderdeel": "dimensie 2.2 Economisch, budgettering en financiële speelruimte (deels)", "niveau": "mbo", "bron": "burgerschapMbo", "pagina": "bijlage 1, par. 2.2"}
+      ]
+    },
+    {
+      "doel": "Weten wanneer je toeslagpartners bent, en dat het inkomen van een medebewoner meetelt voor de huurtoeslag maar niet voor de zorgtoeslag.",
+      "nibud": [
+        {"competentie": "Competentie 1 Inkomsten verwerven", "leerdoel": "weten welke toeslagen er bestaan en waar je die kunt aanvragen na je 18e (deels)", "niveau": "15 t/m 17 jaar", "bron": "nibud", "pagina": "p. 21"},
+        {"competentie": "Competentie 1 Inkomsten verwerven", "leerdoel": "toeslagen, tegemoetkomingen en andere subsidies (landelijk en gemeentelijk) aan te vragen en zo nodig aan te passen (deels)", "niveau": "vanaf 18 jaar", "bron": "nibudCompetenties", "pagina": "p. 9"}
+      ],
+      "past_in": [
+        {"vak": "Economie", "onderdeel": "H3 Ongelijkheid en herverdeling: toeslagen (deels)", "niveau": "havo", "bron": "ecoHavo", "pagina": "p. 21"},
+        {"vak": "Economie", "onderdeel": "H4 Ongelijkheid en herverdeling, 4.7 uitkeringen en toeslagen (deels)", "niveau": "vwo", "bron": "ecoVwo", "pagina": "p. 19-20"},
+        {"vak": "Maatschappijleer", "onderdeel": "D2 Sociale rechten en plichten (deels)", "niveau": "havo en vwo", "bron": ["mlHavo", "mlVwo"], "pagina": "pdf p. 3"}
+      ]
+    },
+    {
+      "doel": "Weten dat je bij overlast eerst met de buren praat, en dat je een betaalverzoek eerst controleert voordat je betaalt.",
+      "nibud": [
+        {"competentie": "Competentie 2 De geldzaken organiseren", "leerdoel": "bij- en afschrijvingen en rekeningen te controleren op juistheid (deels)", "niveau": "15 t/m 17 jaar", "bron": "nibud", "pagina": "p. 22"},
+        {"competentie": "Competentie 2 De geldzaken organiseren", "leerdoel": "betaalmogelijkheden te kiezen die passen bij de uitgave (automatische incasso, betaalverzoek, pinbetaling, creditcard, contant) (deels)", "niveau": "vanaf 18 jaar", "bron": "nibudCompetenties", "pagina": "p. 9"},
+        {"competentie": "Competentie 2 De geldzaken organiseren", "leerdoel": "bij- en afschrijvingen, automatische incasso's, rekeningen en toekenningen op juistheid te controleren (deels)", "niveau": "vanaf 18 jaar", "bron": "nibudCompetenties", "pagina": "p. 10"}
+      ],
+      "past_in": [
+        {"vak": "Burgerschap", "onderdeel": "dimensie 2.3 Sociaal-maatschappelijk, functioneren in de eigen woon- en leefomgeving (deels)", "niveau": "mbo", "bron": "burgerschapMbo", "pagina": "bijlage 1, par. 2.3"},
+        {"vak": "Burgerschap", "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)", "niveau": "havo en vwo", "bron": "burgerschapWvo", "pagina": "Stb. 2021, 320, p. 5"}
+      ]
+    }
+  ],
+  "noot": "Afspraken met huisgenoten en buren staan in geen van de Nibud-bronnen; daarom staat bij doel 4 alleen het controleren van een betaalverzoek. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+  "bronnen": {
+    "burgerschapMbo": {"titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap", "url": "https://wetten.overheid.nl/BWBR0027963/", "gecontroleerd": "2026-12-04"},
+    "burgerschapWvo": {"titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)", "url": "https://wetten.overheid.nl/BWBR0044212/", "gecontroleerd": "2026-12-04"},
+    "ecoHavo": {"titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)", "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo", "gecontroleerd": "2026-12-04"},
+    "ecoVwo": {"titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)", "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027", "gecontroleerd": "2026-12-04"},
+    "mlHavo": {"titel": "Examenprogramma maatschappijleer havo (geldt voor examenjaar 2027)", "url": "https://www.examenblad.nl/2027/havo/documenten/examenprogramma-maatschappijleer-havo", "gecontroleerd": "2026-12-04"},
+    "mlVwo": {"titel": "Examenprogramma maatschappijleer vwo (geldt voor examenjaar 2027)", "url": "https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-maatschappijleer-vwo", "gecontroleerd": "2026-12-04"},
+    "nibud": {"titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)", "url": "https://www.nibud.nl/leerdoelen-en-competenties/", "gecontroleerd": "2026-12-04"},
+    "nibudCompetenties": {"titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023", "url": "https://www.nibud.nl/leerdoelen-en-competenties/", "gecontroleerd": "2026-12-04"}
+  }
+}

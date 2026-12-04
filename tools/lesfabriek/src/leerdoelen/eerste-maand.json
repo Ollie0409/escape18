@@ -1,0 +1,197 @@
+{
+ "slug": "eerste-maand",
+ "titel": "Je eerste maand als 18-jarige",
+ "niveau": "havo 4 en 5, vwo 5 en 6 · Nibud-niveau 15 t/m 17 jaar, deels 12 t/m 14",
+ "duur": "45 minuten, kan ook in 30",
+ "gecontroleerd": "2026-12-03",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Past goed: alle kamers gaan over wat je regelt als je 18 wordt; kamer 4 is LOB (loopbaansturing)."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: havo G1, G2.2, D9, H3.2 en A2; vwo G4.4, H4.6 en A2."
+  },
+  "maatschappijleer": {
+   "past": true,
+   "tekst": "Deels: D2 Sociale rechten en plichten (kamer 1)."
+  },
+  "burgerschap": {
+   "past": false,
+   "tekst": "Geen directe koppeling gevonden."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Kamer 1. De leerling kan in een brief van de zorgverzekeraar de opdracht met de uiterste datum aanwijzen en zeggen vanaf welke maand premie verschuldigd is.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "financiële brieven en e-mails openen en afhandelen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten met welke regels je te maken krijgt als je 18 bent",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "je financiële verplichtingen vanaf je 18e benoemen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "G1 en G2.2 verplichte verzekering (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 19"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "G4.4 verplichte verzekering (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 17"
+    },
+    {
+     "vak": "Maatschappijleer",
+     "onderdeel": "D2 Sociale rechten en plichten (deels)",
+     "niveau": "havo en vwo",
+     "bron": [
+      "mlHavo",
+      "mlVwo"
+     ],
+     "pagina": "pdf p. 3"
+    }
+   ]
+  },
+  {
+   "doel": "Kamer 2. De leerling kan een loonstrook naast het rooster leggen, de ontbrekende uren vinden en het goede brutoloon, vakantiegeld en nettoloon uitrekenen.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "je loonstrookje kunnen lezen",
+     "niveau": "12 t/m 14 jaar",
+     "bron": "nibud",
+     "pagina": "p. 18"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "je arbeidsvoorwaarden kennen; controleren of je minstens het minimumjeugdloon krijgt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen; D9.1 uurloon en H3.2 bruto en netto (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 8, 15 en 21"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen; H4.6 belasting op inkomen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 8 en 20"
+    }
+   ]
+  },
+  {
+   "doel": "Kamer 3. De leerling kan in een sms twee waarschuwingssignalen aanwijzen en zeggen hoe je zelf controleert of het bericht echt is en waar je het meldt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "phishing herkennen; weten wanneer een sms of website veilig is",
+     "niveau": "12 t/m 14 jaar",
+     "bron": "nibud",
+     "pagina": "p. 18"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "veilig omgaan met je DigiD (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen examenprogramma noemt nepberichten."
+  },
+  {
+   "doel": "Kamer 4. De leerling kan voor een opleiding met en zonder numerus fixus de uiterste aanmelddatum noemen en zeggen wat er gebeurt als je te laat bent.",
+   "nibud": [],
+   "nibud_leeg": "Geen Nibud-leerdoel over aanmelddata.",
+   "past_in": [
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "loopbaancompetentie loopbaansturing",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 23"
+    },
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "studiekeuzecheck, matching en selectie (handreiking par. 2.2, deels)",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 11"
+    }
+   ]
+  }
+ ],
+ "noot": "De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "noot_bronnen": [
+  "kerndoelenBurgerschap"
+ ],
+ "bronnen": {
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-03"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-03"
+  },
+  "kerndoelenBurgerschap": {
+   "titel": "SLO, Definitieve conceptkerndoelen burgerschap (juli 2025), nog niet in werking",
+   "url": "https://www.eerstekamer.nl/overig/20250901/definitieve_conceptkerndoelen/document",
+   "gecontroleerd": "2026-12-03"
+  },
+  "lob": {
+   "titel": "SLO en Expertisepunt LOB, Van kiezen naar leren kiezen, handreiking LOB havo/vwo (2019)",
+   "url": "https://www.slo.nl/publish/pages/14886/van_kiezen_naar_leren_kiezen_-_expertisepunt_lob.pdf",
+   "gecontroleerd": "2026-12-03"
+  },
+  "mlHavo": {
+   "titel": "Examenprogramma maatschappijleer havo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/examenprogramma-maatschappijleer-havo",
+   "gecontroleerd": "2026-12-03"
+  },
+  "mlVwo": {
+   "titel": "Examenprogramma maatschappijleer vwo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-maatschappijleer-vwo",
+   "gecontroleerd": "2026-12-03"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-03"
+  }
+ }
+}

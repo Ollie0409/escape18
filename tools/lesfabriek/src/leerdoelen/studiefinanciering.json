@@ -1,0 +1,181 @@
+{
+ "slug": "studiefinanciering",
+ "titel": "Studiefinanciering",
+ "niveau": "havo 5, vwo 6 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: studiefinanciering regelen hoort bij voorbereiden op studeren (Nibud, competentie 1 en 3). LOB: loopbaansturing, deels."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: havo E1 en vwo E1 (sparen en lenen over de levensfase)."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: de algemene burgerschapsopdracht (WVO art. 2.2); die noemt geen geldzaken."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Weten dat je studiefinanciering en het studentenreisproduct bij DUO aanvraagt, en welke twee soorten reisproduct er zijn.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten waar, wanneer en hoe je studiefinanciering aanvraagt",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "toeslagen, tegemoetkomingen en andere subsidies (landelijk en gemeentelijk) aan te vragen en zo nodig aan te passen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "loopbaancompetentie loopbaansturing: je leren en werken plannen (deels)",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 23"
+    }
+   ]
+  },
+  {
+   "doel": "In een tabel de basisbeurs voor thuiswonend en uitwonend aflezen, het verschil uitrekenen en zeggen wanneer je voor DUO meestal uitwonend bent.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten waar, wanneer en hoe je studiefinanciering aanvraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "veranderingen in de levensloop te benoemen die de financiële situatie beïnvloeden (gaan studeren, op jezelf wonen, een kind krijgen, met pensioen gaan) (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  },
+  {
+   "doel": "Zeggen waar de aanvullende beurs vooral van afhangt en dat je een lening altijd terugbetaalt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de mogelijkheden en gevolgen van een studielening bij DUO te benoemen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "alleen te lenen als ze binnen de afgesproken termijn het bedrag plus rente kunnen terugbetalen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "alleen te lenen als je binnen de afgesproken termijn het bedrag en de rente kunt terugbetalen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd: sparen en lenen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil: lenen en sparen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    }
+   ]
+  },
+  {
+   "doel": "Uitleggen wat een prestatiebeurs is (gift bij een diploma binnen 10 jaar) en dat je je reisproduct stopzet als je stopt met studeren.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de mogelijkheden en gevolgen van een studielening bij DUO te benoemen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten wat het nut en de noodzaak is van het volgen van een goede (vervolg)opleiding en het behalen van je diploma (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "afgesloten doorlopende abonnementen te evalueren, heroverwegen, wijzigen of stopzetten (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "abonnementen te beoordelen, heroverwegen, wijzigen of stopzetten (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  }
+ ],
+ "noot": "Studiefinanciering staat in geen van de vak-bronnen en niet in de LOB-handreiking. De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "bronnen": {
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-04"
+  },
+  "lob": {
+   "titel": "SLO en Expertisepunt LOB, Van kiezen naar leren kiezen, handreiking LOB havo/vwo (2019)",
+   "url": "https://www.slo.nl/publish/pages/14886/van_kiezen_naar_leren_kiezen_-_expertisepunt_lob.pdf",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

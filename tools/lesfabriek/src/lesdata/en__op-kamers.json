@@ -1,0 +1,1179 @@
+{
+ "slug": "op-kamers",
+ "title": "Renting a room",
+ "lead": "Renting a room: spotting a fake advert, reading your rental contract, registering with the municipality and checking if you get huurtoeslag (rent benefit).",
+ "fictional": "Everything is made up: the people, companies, addresses, amounts, messages and contracts. The rules are real; each explanation gives its source.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-11-06",
+ "validUntil": "2027-07-31",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "A landlord is abroad. You cannot view the room. He wants the deposit first. What do you do?",
+    "options": [
+     [
+      "a",
+      "Pay quickly, so you are the first"
+     ],
+     [
+      "b",
+      "Pay half as a guarantee"
+     ],
+     [
+      "c",
+      "Pay nothing before you have viewed and checked the room"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C2",
+    "prompt": "The kale huur (basic rent) is € 400. The servicekosten (service charges) are € 60. What is the highest deposit the landlord may ask for?",
+    "options": [
+     [
+      "a",
+      "€ 800"
+     ],
+     [
+      "b",
+      "€ 920"
+     ],
+     [
+      "c",
+      "€ 1,200"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "C3",
+    "prompt": "You move on 10 September. What is the latest date to report this to your new municipality?",
+    "options": [
+     [
+      "a",
+      "10 September"
+     ],
+     [
+      "b",
+      "15 September"
+     ],
+     [
+      "c",
+      "10 October"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C4",
+    "prompt": "You rent a room and share the kitchen and toilet with housemates. Do you then usually get huurtoeslag (rent benefit)?",
+    "options": [
+     [
+      "a",
+      "Yes, always from age 18"
+     ],
+     [
+      "b",
+      "No, usually not"
+     ],
+     [
+      "c",
+      "Yes, if you are a student"
+     ]
+    ],
+    "correct": "b"
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "A landlord has no time to show you the room. You must first transfer the rent for the first month. What do you do?",
+    "options": [
+     [
+      "a",
+      "Transfer the rent, because that is less than the deposit"
+     ],
+     [
+      "b",
+      "Pay nothing before you have viewed and checked the room"
+     ],
+     [
+      "c",
+      "Pay first and then ask for photos"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "The kale huur (basic rent) is € 350. The servicekosten (service charges) are € 70. What is the highest deposit the landlord may ask for?",
+    "options": [
+     [
+      "a",
+      "€ 840"
+     ],
+     [
+      "b",
+      "€ 1,050"
+     ],
+     [
+      "c",
+      "€ 700"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "You move on 3 October. What is the latest date to report this to your new municipality?",
+    "options": [
+     [
+      "a",
+      "8 October"
+     ],
+     [
+      "b",
+      "3 October"
+     ],
+     [
+      "c",
+      "3 November"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "You rent a room with your own kitchen. You share the toilet and the shower with housemates. Do you then usually get huurtoeslag (rent benefit)?",
+    "options": [
+     [
+      "a",
+      "Yes, because you have your own kitchen"
+     ],
+     [
+      "b",
+      "Yes, because you pay rent yourself"
+     ],
+     [
+      "c",
+      "No, usually not: you share the toilet and shower"
+     ]
+    ],
+    "correct": "c"
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "advertentie",
+   "title": "The advert",
+   "where": "Monday 14 June 2027",
+   "intro": "You are 18 now. You are looking for a room in Zeestad for September. On Zeestad Kamers you see a nice room. You send the landlord a message.",
+   "docs": {
+    "advert": {
+     "type": "listing",
+     "site": "Zeestad Kamers",
+     "title": "Zeestad Kamers: Room Havenstraat 12",
+     "lines": [
+      [
+       "a1",
+       "Room of 14 m² in Zeestad-Centrum"
+      ],
+      [
+       "a2",
+       "Rent: € 495 per month, including service charges"
+      ],
+      [
+       "a3",
+       "Available from 1 September 2027"
+      ],
+      [
+       "a4",
+       "Shared kitchen and bathroom with 3 students"
+      ],
+      [
+       "a5",
+       "Landlord: Mark"
+      ]
+     ],
+     "note": "The site, the address and the landlord are made up.",
+     "plain": "Borg (deposit): money you pay in advance. It gives the landlord security. When you leave, you get it back. Did you cause damage, or have you not paid everything yet? Then the landlord may take that off. Servicekosten (service charges): costs for extras, such as energy and internet."
+    },
+    "chat": {
+     "type": "chat",
+     "name": "Mark (landlord)",
+     "messages": [
+      [
+       "z1",
+       "them",
+       "Hi! Great that you want the room.",
+       "20:14"
+      ],
+      [
+       "z2",
+       "them",
+       "I live in Spain for my work now."
+      ],
+      [
+       "z3",
+       "them",
+       "So sadly you cannot view it. The photos are new."
+      ],
+      [
+       "z4",
+       "them",
+       "First transfer the deposit of € 990. Then I will send you the key by post."
+      ],
+      [
+       "z5",
+       "them",
+       "Account: ES00 0000 0000 0000 0000 0000, in the name of M. Jansen."
+      ]
+     ],
+     "note": "The account number is made up and does not exist."
+    }
+   },
+   "questions": [
+    {
+     "id": "signalen",
+     "short": "Signs of a scam",
+     "type": "multi",
+     "docs": [
+      "advert",
+      "chat"
+     ],
+     "prompt": "Which signs of a scam do you see in the advert and the chat?",
+     "legend": "Tick all the signs.",
+     "options": [
+      [
+       "b",
+       "The advert gives an address"
+      ],
+      [
+       "d",
+       "You must pay before you have checked anything"
+      ],
+      [
+       "a",
+       "Mark answers quickly and kindly"
+      ],
+      [
+       "c",
+       "You cannot view the room first"
+      ]
+     ],
+     "correct": [
+      "c",
+      "d"
+     ],
+     "pointTo": {
+      "doc": "chat",
+      "lines": [
+       "z3",
+       "z4"
+      ]
+     },
+     "retry": "Read messages 3 and 4 from Mark again. What is not possible, and what must you do?",
+     "hint": "A friendly message or an address proves nothing.",
+     "explain": "Not being able to view and having to pay first are signs. An address or a friendly tone proves nothing.",
+     "sources": [
+      "fhdHuur"
+     ]
+    },
+    {
+     "id": "betalen",
+     "short": "What do you do now",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "What do you do now?",
+     "options": [
+      [
+       "b",
+       "Transfer half the deposit, as a guarantee"
+      ],
+      [
+       "c",
+       "Pay nothing before you have viewed and checked the room"
+      ],
+      [
+       "a",
+       "Pay the deposit quickly, before someone else gets the room"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "chat",
+      "line": "z3"
+     },
+     "retry": "You also lose part of the money if it is fake.",
+     "hint": "First view, only then pay.",
+     "explain": "Pay nothing before you have seen and checked the room. Can you not view it? Then do not rent it.",
+     "sources": [
+      "fhdHuur"
+     ]
+    },
+    {
+     "id": "melden",
+     "short": "Advice for Daan",
+     "type": "single",
+     "docs": [],
+     "situ": "Your friend Daan transferred € 990 last week to a landlord he never saw. Now the landlord no longer replies.",
+     "prompt": "What do you advise Daan?",
+     "options": [
+      [
+       "c",
+       "Report it to his bank and file a police report (aangifte)"
+      ],
+      [
+       "a",
+       "Wait another week, maybe the key will still come"
+      ],
+      [
+       "b",
+       "Pay another € 50, because the landlord asks for postage"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "situ": "Now the landlord no longer replies."
+     },
+     "retry": "Daan has lost his money. Who manages his account? And who looks for scammers?",
+     "hint": "Think of the bank and the police.",
+     "explain": "Have you been scammed? Report it to your bank and file a police report (aangifte). You get help and tips from the Fraudehelpdesk (fraud helpdesk). Never pay anything more.",
+     "sources": [
+      "fhdSlachtoffer",
+      "politieOplichting",
+      "fhdHuur"
+     ]
+    }
+   ],
+   "clue": "The 1st digit of the lock: Mark asks for a deposit of € 990. The rent is € 495 per month. How many months of rent is that deposit?",
+   "clueFull": true,
+   "digit": "2",
+   "remember": "Can you not view the room, or must you pay first? Then pay nothing.",
+   "teacherNote": "Pay nothing for a room you have not seen. Must you pay into a foreign account? That is also a sign, but not proof (Fraudehelpdesk). Scammed? Report it to your bank and file a police report (aangifte). The Fraudehelpdesk gives help and tips."
+  },
+  {
+   "id": "huurcontract",
+   "title": "The rental contract",
+   "where": "Thursday 1 July 2027",
+   "intro": "You have found and viewed a real room. Woonhuis Zeestad sends you the rental contract. Read it before you sign.",
+   "docs": {
+    "contract": {
+     "type": "letter",
+     "kind": "Huurcontract (rental contract)",
+     "from": "Woonhuis Zeestad BV",
+     "place": "Zeestad, 1 July 2027",
+     "greeting": "Huurovereenkomst kamer (rental agreement for a room)",
+     "lines": [
+      [
+       "c1",
+       "Tenant: you. Landlord: Woonhuis Zeestad BV."
+      ],
+      [
+       "c2",
+       "Address: Lindelaan 8, room 3, Zeestad."
+      ],
+      [
+       "c3",
+       "Start date: 28 August 2027."
+      ],
+      [
+       "c4",
+       "Kale huur (basic rent): € 410 per month."
+      ],
+      [
+       "c5",
+       "Servicekosten (energy, water and internet): € 85 per month."
+      ],
+      [
+       "c6",
+       "Borg (deposit): € 1,230, to be paid when signing."
+      ]
+     ],
+     "note": "This is a short part of a rental contract. A real contract is longer.",
+     "plain": "Kale huur (basic rent): the rent for the room itself, without extras. Servicekosten (service charges): costs for extras, such as energy and internet. Borg (deposit): money you pay in advance. It gives the landlord security. When you leave, you get it back. Did you cause damage, or have you not paid everything yet? Then the landlord may take that off."
+    }
+   },
+   "rules": {
+    "lines": [
+     [
+      "r1",
+      "the deposit is at most 2 times the kale huur. This applies to contracts from 1 July 2023."
+     ],
+     [
+      "r2",
+      "does the landlord take nothing off the deposit? Then you get it back within 14 days. Is there damage, or have you not paid everything yet? Then he may take those costs off. You then get the rest within 30 days. He must explain in writing which costs he takes off."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "totaal",
+     "short": "Total per month",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "contract"
+     ],
+     "prompt": "How much do you pay in total each month?",
+     "correct": 495,
+     "pointTo": {
+      "doc": "contract",
+      "lines": [
+       "c4",
+       "c5"
+      ]
+     },
+     "retry": "You pay the kale huur and the servicekosten. Add them up.",
+     "hint": "Work out € 410 + € 85.",
+     "explain": "You pay kale huur plus servicekosten: € 410 + € 85 = € 495 per month.",
+     "sourceNone": "You get this from the contract itself. You need no rule for it."
+    },
+    {
+     "id": "borg",
+     "short": "Highest deposit",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "contract"
+     ],
+     "prompt": "What is the highest deposit Woonhuis Zeestad may ask for?",
+     "correct": 820,
+     "pointTo": [
+      {
+       "doc": "contract",
+       "line": "c4"
+      },
+      {
+       "rule": "r1"
+      }
+     ],
+     "retry": "Read rule 1. Do the servicekosten count?",
+     "hint": "Use only the kale huur.",
+     "explain": "The deposit is at most 2 times the kale huur. 2 × € 410 = € 820. So € 1,230 is too much.",
+     "sources": [
+      "roBorg",
+      "vhnBorg",
+      "wgv261b"
+     ]
+    },
+    {
+     "id": "terug",
+     "short": "Deposit back",
+     "type": "single",
+     "docs": [
+      "contract"
+     ],
+     "situ": "After a year you leave. Your room has no damage. You have paid all rent and service charges. So the landlord takes nothing off your deposit.",
+     "prompt": "When must your deposit be back at the latest?",
+     "options": [
+      [
+       "a",
+       "Within 3 months after the end of the rental"
+      ],
+      [
+       "b",
+       "When the new tenant has paid their deposit"
+      ],
+      [
+       "d",
+       "Within 14 days after the end of the rental"
+      ],
+      [
+       "c",
+       "Within 30 days, because the landlord may always wait that long"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Read rule 2. Does the landlord take anything off your deposit?",
+     "hint": "Nothing is taken off. Then the shortest period applies.",
+     "explain": "Is nothing taken off the deposit? Then you get it back within 14 days. Is there damage, or have you not paid everything yet? Then the landlord may take those costs off. You then get the rest within 30 days.",
+     "sources": [
+      "roBorg",
+      "vhnBorg",
+      "wgv261b"
+     ]
+    }
+   ],
+   "clue": "The 2nd digit of the lock: Woonhuis Zeestad may ask for a deposit of at most € 820. Which digit is at the front of 820?",
+   "clueFull": true,
+   "digit": "8",
+   "remember": "Read your contract: kale huur and servicekosten are listed separately. The deposit is at most 2 months of kale huur.",
+   "teacherNote": "The deposit is at most 2 months of kale huur for a contract from 1 July 2023 (before that, 3 months). Back within 14 days, or within 30 days if costs are taken off. Only rent arrears, service charges, damage and the energieprestatievergoeding (energy performance fee) may be taken off. Does the landlord take something off? Then he must say so in writing, with all costs listed. This also applies to a room. The contract in the lesson is a short part. Since 1 January 2025 the landlord must also say, for a new contract, how many points the room has. The Huurprijscheck (rent check) of the Huurcommissie (Rent Tribunal) works that out (Volkshuisvesting Nederland)."
+  },
+  {
+   "id": "gemeente",
+   "title": "Registering with the municipality",
+   "where": "Saturday 28 August 2027",
+   "intro": "You have signed, with the correct deposit of € 820. Today you move from your parents' house in Dorpsveen to Zeestad.",
+   "docs": {
+    "planning": {
+     "type": "table",
+     "title": "My schedule, August and September 2027",
+     "rows": [
+      [
+       "r1",
+       "Sat 28 Aug",
+       "move to Lindelaan 8, room 3, Zeestad"
+      ],
+      [
+       "r2",
+       "Mon 30 Aug",
+       "introduction week starts"
+      ],
+      [
+       "r3",
+       "Wed 1 Sep",
+       "first day of lectures"
+      ],
+      [
+       "r4",
+       "still to do",
+       "report my address"
+      ]
+     ],
+     "note": "Dorpsveen and Zeestad are made-up municipalities.",
+     "plain": "BRP (Basisregistratie Personen): the municipality's list of who lives where. At the latest: not after that day."
+    }
+   },
+   "rules": {
+    "lines": [
+     [
+      "r1",
+      "you may report your move from 4 weeks before your moving day. You must report it no later than 5 days after your moving day."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "gemeente",
+     "short": "Who to report to",
+     "type": "single",
+     "docs": [
+      "planning"
+     ],
+     "prompt": "Who do you report your move to?",
+     "options": [
+      [
+       "b",
+       "To Woonhuis Zeestad, your landlord"
+      ],
+      [
+       "d",
+       "To the municipality of Zeestad, where you are going to live"
+      ],
+      [
+       "a",
+       "To DUO"
+      ],
+      [
+       "c",
+       "To the municipality of Dorpsveen, where you come from"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "doc": "planning",
+      "line": "r1"
+     },
+     "retry": "You report it to one municipality. Where will you live soon?",
+     "hint": "It is a municipality.",
+     "explain": "You report your move to the municipality where you are going to live. You can do that online with DigiD.",
+     "sources": [
+      "roVerhuis",
+      "rdamVerhuis"
+     ]
+    },
+    {
+     "id": "datum",
+     "short": "At the latest",
+     "type": "single",
+     "docs": [
+      "planning"
+     ],
+     "prompt": "What is the latest date to report your move?",
+     "options": [
+      [
+       "d",
+       "On 2 September 2027"
+      ],
+      [
+       "b",
+       "On 1 October 2027"
+      ],
+      [
+       "a",
+       "On 28 August 2027, the day itself"
+      ],
+      [
+       "c",
+       "You do not have to do anything: your landlord arranges it"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": [
+      {
+       "doc": "planning",
+       "line": "r1"
+      },
+      {
+       "rule": "r1"
+      }
+     ],
+     "retry": "Read the rule. Count 5 days on from 28 August.",
+     "hint": "August has 31 days.",
+     "explain": "Report your move from 4 weeks before until no later than 5 days after. Too late? Then the municipality can give you a fine.",
+     "sources": [
+      "roVerhuis",
+      "roVerhuisProduct",
+      "rdamVerhuis"
+     ]
+    },
+    {
+     "id": "duo",
+     "short": "Sem's basisbeurs",
+     "type": "single",
+     "docs": [],
+     "situ": "Your housemate Sem gets a basisbeurs (basic grant) from DUO. That is money for students. You get more if you are uitwonend (living away from home) than if you are thuiswonend (living at home). Rule: you are uitwonend if the municipality has you registered at a different address from your parents. You must also really live there. There are a few exceptions, but they do not apply to Sem. Sem really lives in a student room. But with the municipality he is still registered at the address of his parents.",
+     "prompt": "Which basisbeurs does Sem get from DUO now?",
+     "options": [
+      [
+       "c",
+       "Thuiswonend, because he is registered at his parents' address"
+      ],
+      [
+       "b",
+       "No basisbeurs, because his address is wrong"
+      ],
+      [
+       "a",
+       "Uitwonend, because he really lives in a student room"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "situ": "with the municipality he is still registered at the address of his parents"
+     },
+     "retry": "Read the rule again. At which address is Sem registered with the municipality?",
+     "hint": "Two things must be right: your address with the municipality and where you really live.",
+     "explain": "With the municipality Sem is still registered at his parents' address. So he gets the basisbeurs for thuiswonend. He must report his move to the municipality of Zeestad. Then in Mijn DUO he states himself that he is uitwonend.",
+     "sources": [
+      "duoUitwonend",
+      "wsf15",
+      "duoBedragen"
+     ]
+    }
+   ],
+   "clue": "The 3rd digit of the lock: you move on 28 August. You have 5 days to report it. Which day in September is your last day?",
+   "clueFull": true,
+   "digit": "2",
+   "remember": "Moved? Report it to your new municipality within 5 days. DUO looks at that address.",
+   "teacherNote": "Report the move to the new municipality, from 4 weeks before until 5 days after. Fine of up to € 325 (Rijksoverheid). DUO gets the address from the municipality; you enter your living situation yourself in Mijn DUO (DUO)."
+  },
+  {
+   "id": "huurtoeslag",
+   "title": "Huurtoeslag?",
+   "where": "Monday 13 September 2027",
+   "intro": "You have lived in your student room for two weeks. Your friend Noor sends you a message.",
+   "docs": {
+    "app": {
+     "type": "chat",
+     "name": "Noor",
+     "messages": [
+      [
+       "n1",
+       "them",
+       "I get huurtoeslag for my studio!",
+       "18:02"
+      ],
+      [
+       "n2",
+       "them",
+       "I have my own door with a lock, kitchen, toilet and shower."
+      ],
+      [
+       "n3",
+       "them",
+       "Are you applying for it too, for your room?"
+      ]
+     ]
+    },
+    "kamer": {
+     "type": "listing",
+     "kind": "Your room",
+     "site": "from your contract",
+     "title": "Lindelaan 8, room 3 (from your contract)",
+     "lines": [
+      [
+       "k1",
+       "Own room with a lock"
+      ],
+      [
+       "k2",
+       "Kitchen: shared with 4 housemates"
+      ],
+      [
+       "k3",
+       "Toilet and shower: shared with 4 housemates"
+      ],
+      [
+       "k4",
+       "Aangewezen (designated) for huurtoeslag (before 1 July 1997): no"
+      ]
+     ],
+     "plain": "Huurtoeslag (rent benefit): money from the government to help with your rent. You apply for it at Dienst Toeslagen (the benefits office). Zelfstandige woning (self-contained home): a home with everything for you alone. Aangewezen (designated): before 1 July 1997 the government officially decided that a room counts after all. For such a room you can sometimes get huurtoeslag."
+    }
+   },
+   "questions": [
+    {
+     "id": "kamer",
+     "short": "Huurtoeslag for room 3",
+     "type": "single",
+     "docs": [
+      "kamer"
+     ],
+     "prompt": "Can you get huurtoeslag for room 3?",
+     "options": [
+      [
+       "a",
+       "Yes, because you are 18 and you pay rent"
+      ],
+      [
+       "c",
+       "No, because you share the kitchen, toilet and shower"
+      ],
+      [
+       "d",
+       "Yes, because your room has its own lock"
+      ],
+      [
+       "b",
+       "Yes, because Noor gets it too"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "kamer",
+      "lines": [
+       "k2",
+       "k3"
+      ]
+     },
+     "retry": "Look at what you share with your housemates. What does Noor have?",
+     "hint": "Huurtoeslag is usually only for a zelfstandige woning (self-contained home).",
+     "explain": "You usually only get huurtoeslag for a zelfstandige woning. Do you share the kitchen, toilet or shower? Then it is not a zelfstandige woning. Your room is also not aangewezen. That is why you get no huurtoeslag.",
+     "sources": [
+      "bdWoningen",
+      "bdStudent"
+     ]
+    },
+    {
+     "id": "zelfstandig",
+     "short": "Zelfstandige woning",
+     "type": "multi",
+     "docs": [
+      "app"
+     ],
+     "prompt": "What does a zelfstandige woning (self-contained home) always have for you alone?",
+     "legend": "Tick everything that belongs to it.",
+     "options": [
+      [
+       "d",
+       "A kitchen"
+      ],
+      [
+       "a",
+       "A garden or balcony"
+      ],
+      [
+       "f",
+       "A shower or bath"
+      ],
+      [
+       "c",
+       "Your own door to your home, which can be locked"
+      ],
+      [
+       "b",
+       "A living room of at least 20 m²"
+      ],
+      [
+       "e",
+       "A toilet"
+      ]
+     ],
+     "correct": [
+      "c",
+      "d",
+      "e",
+      "f"
+     ],
+     "pointTo": {
+      "doc": "app",
+      "line": "n2"
+     },
+     "retry": "Noor says exactly what she has. A garden or a big room is not needed.",
+     "hint": "There are four. Read Noor's message.",
+     "explain": "A zelfstandige woning has for you alone: a door that locks from inside and outside, a kitchen, a toilet and a shower or bath. The shower has counted since 1 March 2024. Your own living room or bedroom is also part of it. Every room already has that.",
+     "sources": [
+      "bdWoningen",
+      "bdKan"
+     ]
+    },
+    {
+     "id": "uitzondering",
+     "short": "Exception",
+     "type": "single",
+     "docs": [
+      "kamer"
+     ],
+     "prompt": "You share the kitchen, toilet and shower. When can you sometimes still get huurtoeslag for such a room?",
+     "options": [
+      [
+       "b",
+       "If you are younger than 21"
+      ],
+      [
+       "c",
+       "If the room was aangewezen (designated) for huurtoeslag before 1 July 1997"
+      ],
+      [
+       "a",
+       "If your kale huur is lower than € 500"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "kamer",
+      "line": "k4"
+     },
+     "retry": "Look at the last line about your room. Which year does it give?",
+     "hint": "Read what 'aangewezen' means.",
+     "explain": "Was your room aangewezen before 1 July 1997? Then you can sometimes still get huurtoeslag. You must then also meet the other conditions. Ask your landlord.",
+     "sources": [
+      "bdStudent",
+      "bdWoningen",
+      "hsb1997"
+     ]
+    }
+   ],
+   "clue": "The 4th digit of the lock: how many things does Noor have for herself alone? A door with a lock counts as one thing. She writes: 'I have my own door with a lock, kitchen, toilet and shower.'",
+   "clueFull": true,
+   "digit": "4",
+   "remember": "Huurtoeslag is usually only for a zelfstandige woning. A room with a shared kitchen or toilet usually does not count.",
+   "teacherNote": "Huurtoeslag usually only for a zelfstandige woning. A shared front door, hall or stairs of the building is allowed; the home itself must have everything of its own (Belastingdienst). Exception for rooms: aangewezen before 1 July 1997. Since 2026: no rent limit any more, age limit for young people 21, service charges no longer count. These changes have applied since 1 January 2026. The amounts for the calculation change every year on 1 January. Check with Dienst Toeslagen what applies in 2027."
+  }
+ ],
+ "debrief": [
+  "Will you look for a room later? Where would you look, and how do you check that the landlord is real?",
+  "Why do people still pay for a room they did not see? What would you do if you really cannot find a room?",
+  "What do you need to arrange when you move? What do you arrange yourself, and what do you still leave to your parents for now?"
+ ],
+ "plan": {
+  "intro": "Make your own if-then plan and tell your neighbour. Choose a situation and an action. Set a reminder on your phone.",
+  "when": [
+   "I find a room that I want to rent",
+   "I get a rental contract",
+   "I have moved"
+  ],
+  "then": [
+   "I view the room first and only pay once I have checked everything",
+   "I check that the deposit is not more than 2 times the kale huur",
+   "I report my address to my new municipality within 5 days"
+  ]
+ },
+ "teacher": {
+  "answers": {
+   "format": "text",
+   "head": [
+    "Room",
+    "Question",
+    "Right answer"
+   ],
+   "rows": [
+    [
+     "1",
+     "Signs of a scam",
+     "You cannot view the room first; You must pay before you have checked anything"
+    ],
+    [
+     "1",
+     "What do you do now",
+     "Pay nothing before you have viewed and checked the room"
+    ],
+    [
+     "1",
+     "Advice for Daan",
+     "Report it to his bank and file a police report (aangifte)"
+    ],
+    [
+     "1",
+     "**Digit**",
+     "**2** (€ 990 is 2 × € 495)"
+    ],
+    [
+     "2",
+     "Total per month",
+     "€ 495"
+    ],
+    [
+     "2",
+     "Highest deposit",
+     "€ 820"
+    ],
+    [
+     "2",
+     "Deposit back",
+     "Within 14 days after the end of the rental"
+    ],
+    [
+     "2",
+     "**Digit**",
+     "**8** (first digit of 820)"
+    ],
+    [
+     "3",
+     "Who to report to",
+     "To the municipality of Zeestad, where you are going to live"
+    ],
+    [
+     "3",
+     "At the latest",
+     "On 2 September 2027"
+    ],
+    [
+     "3",
+     "Sem's basisbeurs",
+     "Thuiswonend, because he is registered at his parents' address"
+    ],
+    [
+     "3",
+     "**Digit**",
+     "**2** (2 September)"
+    ],
+    [
+     "4",
+     "Huurtoeslag for room 3",
+     "No, because you share the kitchen, toilet and shower"
+    ],
+    [
+     "4",
+     "Zelfstandige woning",
+     "Your own door to your home, which can be locked; A kitchen; A toilet; A shower or bath"
+    ],
+    [
+     "4",
+     "Exception",
+     "If the room was aangewezen (designated) for huurtoeslag before 1 July 1997"
+    ],
+    [
+     "4",
+     "**Digit**",
+     "**4** (door, kitchen, toilet, shower)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**2824**"
+    ]
+   ],
+   "after": "Start and end check form A: C1 Pay nothing before you have viewed and checked the room; C2 € 800; C3 15 September; C4 No, usually not. Form B: B1 Pay nothing before you have viewed and checked the room; B2 € 700; B3 8 October; B4 No, usually not: you share the toilet and shower."
+  },
+  "goal": "1. The pupil can point out two signs of a scam in a room advert and say what you do before you pay anything. 2. The pupil can tell kale huur and servicekosten apart in a rental contract, work out the highest deposit allowed and say when the deposit must come back. 3. The pupil can say to which municipality and by when you report a move, and why your address in the BRP counts for your studiefinanciering. 4. The pupil can explain why you usually get no huurtoeslag for an ordinary student room, and when it is sometimes possible.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Start with the whole class",
+    "text": "Put the link and the class code on the board before the lesson starts. Let the pairs switch on their device now. Then the screen goes dark for a moment. Ask the class one or two open questions, for example: What do you need to arrange when you move into a student room? What do you look out for in an advert? Write briefly on the board what the class already knows. That way everyone starts with the same base. The start check is then a quick check."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Explanation and logging in",
+    "text": "Show the teacher screen. Pupils open the link and type the class code. They work in pairs on one screen. Agree who reads out and who taps. Swap every room."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Start check",
+    "text": "Each pair answers four questions (form A or B) before the clock starts. Give no hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start the class timer. Pairs play four rooms and write down each digit. Finished before time? Let the pair talk about the discussion questions on the end screen."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "At minute 28 everyone stops, including those who are not finished. Do not read out the code: have everyone tap We stop and then Go to the end check. All pairs then do the end check and the plan. Started later? Still stop at minute 28, even if the class timer is still running."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "End check",
+    "text": "The other form: four questions about the same rules. Then each pair sees what it got right, before and after."
+   },
+   {
+    "from": 31,
+    "to": 40,
+    "title": "Discussion",
+    "text": "Ask by show of hands: who had 3 or 4 right in the start check? And in the end check? Ask which room was hardest and begin there. Use the discussion questions. Ask about experiences, not about scores."
+   },
+   {
+    "from": 40,
+    "to": 42,
+    "title": "Closing",
+    "text": "Let two or three pupils say their if-then plan out loud. Then ask the closing question."
+   },
+   {
+    "from": 42,
+    "to": 45,
+    "title": "Buffer",
+    "text": "Spare time for a late start, slow logging in or a longer discussion. The escape always stops at minute 28; the buffer covers the rest."
+   }
+  ],
+  "materials": [
+   "one device per pair",
+   "pen and paper for the digits",
+   "a smartboard or projector"
+  ],
+  "tip": "A wrong answer is crossed out. After a mistake a pair gets a tip and one more try; after that the pair sees the right answer. That does not count for \"Right first time\". Tell the class that reading well is faster.",
+  "closing": "Name one thing you must do before you pay for a room, and one thing to do within 5 days of moving.",
+  "level": "upper secondary",
+  "groupExample": "Year 12"
+ },
+ "sources": {
+  "fhdHuur": {
+   "name": "Fraudehelpdesk, Found a place to live? Check before you rent (in Dutch)",
+   "url": "https://www.fraudehelpdesk.nl/campagnes/een-dak-boven-je-hoofd-of-van-je-centen-beroofd/",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "roBorg": {
+   "name": "Rijksoverheid (Dutch government), renting a home: deposit (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
+   "checked": "2026-11-06",
+   "until": "Law in force since 1 Jul 2023 (Wet goed verhuurderschap); check Jan 2027"
+  },
+  "vhnBorg": {
+   "name": "Volkshuisvesting Nederland, deposit (waarborgsom) (in Dutch)",
+   "url": "https://www.volkshuisvestingnederland.nl/onderwerpen/huurbescherming-en-huurcontracten/waarborgsom",
+   "checked": "2026-11-06",
+   "until": "Law in force since 1 Jul 2023 (Wet goed verhuurderschap); check Jan 2027"
+  },
+  "fhdSlachtoffer": {
+   "name": "Fraudehelpdesk, Became a victim, what now? (in Dutch)",
+   "url": "https://www.fraudehelpdesk.nl/slachtoffer-geworden-wat-nu/",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "politieOplichting": {
+   "name": "Politie (police), I have been scammed (in Dutch)",
+   "url": "https://www.politie.nl/aangifte-of-melding-doen/aangifte-van-oplichting.html",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "wgv261b": {
+   "name": "Wet goed verhuurderschap (Good Landlordship Act), Stb. 2023, 103 (art. 7:261b BW) (in Dutch)",
+   "url": "https://zoek.officielebekendmakingen.nl/dossier/stb-2023-103.pdf",
+   "checked": "2026-11-06",
+   "until": "Law in force since 1 Jul 2023 (Wet goed verhuurderschap); check Jan 2027"
+  },
+  "vhnPunten": {
+   "name": "Volkshuisvesting Nederland, I rent out a room (in Dutch)",
+   "url": "https://www.volkshuisvestingnederland.nl/wat-betekent-de-wet-betaalbare-huur-voor-mij/situaties/ik-verhuur/ik-verhuur-een-kamer",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "hcPunten": {
+   "name": "Huurcommissie (Rent Tribunal), Legal changes from 1 January 2025 (in Dutch)",
+   "url": "https://www.huurcommissie.nl/actueel/nieuws/2024/12/19/wettelijke-wijzigingen-per-1-januari-2025-om-rekening-mee-te-houden",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "vhnWgv": {
+   "name": "Volkshuisvesting Nederland, WGV-brochure voor huurders (pdf)",
+   "url": "https://www.volkshuisvestingnederland.nl/documenten/2025/11/28/brochure-huur-je-woonruimte",
+   "checked": "2026-12-04",
+   "until": "Law in force since 1 Jul 2023 (Wet goed verhuurderschap); check Jan 2027"
+  },
+  "roVerhuis": {
+   "name": "Rijksoverheid, how can I report my move to the municipality (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/gemeenten/hoe-kan-ik-mijn-verhuizing-doorgeven-aan-de-gemeente",
+   "checked": "2026-11-06",
+   "until": "€ 325 maximum (Rijksoverheid alleen): check Jan 2027"
+  },
+  "roVerhuisProduct": {
+   "name": "Rijksoverheid, reporting a move (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/wetten-en-regelingen/productbeschrijvingen/verhuizing-melden",
+   "checked": "2026-11-06",
+   "until": "€ 325 maximum (Rijksoverheid alleen): check Jan 2027"
+  },
+  "rdamVerhuis": {
+   "name": "Gemeente Rotterdam (Rotterdam municipality), reporting a move (in Dutch)",
+   "url": "https://www.rotterdam.nl/verhuizing-doorgeven",
+   "checked": "2026-11-06",
+   "until": "€ 325 maximum (Rijksoverheid alleen): check Jan 2027"
+  },
+  "duoBedragen": {
+   "name": "DUO, amounts of studiefinanciering (in Dutch)",
+   "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; DUO amounts change each 1 Jan; check Jan 2027"
+  },
+  "duoUitwonend": {
+   "name": "DUO, uitwonend (living away from home) (in Dutch)",
+   "url": "https://duo.nl/particulier/studiefinanciering/uitwonend.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "wsf15": {
+   "name": "Wet studiefinanciering 2000 (Student Finance Act), art. 1.5 para. 1 (in Dutch)",
+   "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0011453&hoofdstuk=1&artikel=1.5",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "bdWoningen": {
+   "name": "Belastingdienst, for which homes can I get huurtoeslag (in Dutch)",
+   "url": "https://belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/voor-welke-woningen-huurtoeslag",
+   "checked": "2026-11-06",
+   "until": "Rules unchanged for toeslag year 2027 (no change published on 8 Nov 2026); re-check Dec 2026 and Jul 2027"
+  },
+  "bdKan": {
+   "name": "Belastingdienst, can I get huurtoeslag (in Dutch)",
+   "url": "https://belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/kan-ik-huurtoeslag-krijgen",
+   "checked": "2026-11-06",
+   "until": "Rules unchanged for toeslag year 2027 (no change published on 8 Nov 2026); re-check Dec 2026 and Jul 2027"
+  },
+  "bdStudent": {
+   "name": "Belastingdienst, I live in a student room: can I get huurtoeslag? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/student-op-kamers-huurtoeslag",
+   "checked": "2026-11-06",
+   "until": "Rules unchanged for toeslag year 2027 (page re-read 8 Nov 2026); re-check Dec 2026 and Jul 2027"
+  },
+  "hsb1997": {
+   "name": "Huursubsidiebesluit (Rent Subsidy Decree), Stb. 1997, 269 (in Dutch)",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-1997-269.pdf",
+   "checked": "2026-11-06",
+   "until": "No set date (designations before 1 Jul 1997); re-check Dec 2026 and Jul 2027"
+  },
+  "bd2026": {
+   "name": "Belastingdienst, Huurtoeslag changes from 2026 (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
+   "checked": "2026-11-06",
+   "until": "2026 amounts only; 2027 amounts not published on 8 Nov 2026 (expected about 25 Nov 2026); the lesson names no amount"
+  }
+ },
+ "lang": "en"
+}

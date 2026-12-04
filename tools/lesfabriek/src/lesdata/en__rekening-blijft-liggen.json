@@ -1,0 +1,1469 @@
+{
+ "slug": "rekening-blijft-liggen",
+ "title": "The bill that stays unpaid",
+ "lead": "Leave a bill unpaid? Read the letters, find the deadline and know your next step.",
+ "fictional": "Sami, the companies, the letters and the amounts are made up. The rules are real. The lesson does not say whether buy now, pay later is bad.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-11-07",
+ "validUntil": "2027-08-31",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "Your parcel arrives on Monday 10 May. You pay afterwards (achteraf betalen): within 14 days, starting the day after. Until which day can you pay?",
+    "options": [
+     [
+      "a",
+      "Up to and including 17 May"
+     ],
+     [
+      "b",
+      "Up to and including 24 May"
+     ],
+     [
+      "c",
+      "Up to and including 10 June"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C2",
+    "prompt": "Your debt is € 600. After the 14-day letter you do not pay. What is the highest amount of incassokosten (collection costs) that may be added? Count without any VAT (btw).",
+    "options": [
+     [
+      "a",
+      "€ 40: the minimum that is always allowed"
+     ],
+     [
+      "b",
+      "€ 60: 10% of € 600"
+     ],
+     [
+      "c",
+      "€ 90: 15% of € 600"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C3",
+    "prompt": "You buy a phone for € 180 on instalments. Does that loan go to BKR (the Dutch credit register)?",
+    "options": [
+     [
+      "a",
+      "Yes, a phone on instalments goes to BKR"
+     ],
+     [
+      "b",
+      "No, the phone costs € 250 or less"
+     ],
+     [
+      "c",
+      "No, only loans from banks"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C4",
+    "prompt": "A collection agency (incassobureau) calls: 'Pay today, or tomorrow we take money from your account.' Can they?",
+    "options": [
+     [
+      "a",
+      "Yes, a collection agency may seize your account"
+     ],
+     [
+      "b",
+      "No, only the police may do that"
+     ],
+     [
+      "c",
+      "No, a collection agency may not seize anything itself"
+     ]
+    ],
+    "correct": "c"
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Your parcel arrives on Tuesday 1 June. You pay afterwards: within 30 days, starting the day after. Until which day can you pay?",
+    "options": [
+     [
+      "a",
+      "Up to and including 1 July"
+     ],
+     [
+      "b",
+      "Up to and including 30 June"
+     ],
+     [
+      "c",
+      "Up to and including 15 June"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "Your debt is € 200. After the 14-day letter you do not pay. What is the highest amount of collection costs (incassokosten) that may be added? Count without any VAT (btw).",
+    "options": [
+     [
+      "a",
+      "€ 30: 15% of € 200"
+     ],
+     [
+      "b",
+      "€ 20: 10% of € 200"
+     ],
+     [
+      "c",
+      "€ 40: the minimum"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "You buy a laptop for € 600 on instalments, over 12 months. Does that loan go to BKR?",
+    "options": [
+     [
+      "a",
+      "Yes, it is a loan of more than € 250"
+     ],
+     [
+      "b",
+      "No, only a phone on instalments counts"
+     ],
+     [
+      "c",
+      "Yes, but only if you pay late"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "A deurwaarder (bailiff) has no court judgment, no other title and no permission from the judge. He writes: 'Tomorrow we seize your wages.' Is that allowed?",
+    "options": [
+     [
+      "a",
+      "Yes, because a bailiff may seize things"
+     ],
+     [
+      "b",
+      "No, without that basis it is not allowed"
+     ],
+     [
+      "c",
+      "No, because only the police may seize things"
+     ]
+    ],
+    "correct": "b"
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "later",
+   "title": "Pay later",
+   "where": "Monday 8 February 2027",
+   "intro": "It is Monday 8 February 2027. Sami (18) ordered sneakers on Saturday from the web shop Stoepzicht.",
+   "docs": {
+    "bestel": {
+     "type": "letter",
+     "kind": "Email (made up)",
+     "from": "Stoepzicht <info@stoepzicht.example>",
+     "place": "Monday 8 February 2027",
+     "greeting": "Hi Sami,",
+     "lines": [
+      [
+       "b1",
+       "Your order was sent today."
+      ],
+      [
+       "b2",
+       "Sneakers: € 96."
+      ],
+      [
+       "b3",
+       "You pay afterwards through Laterlijn."
+      ]
+     ],
+     "sign": "Team Stoepzicht",
+     "plain": "Shipping: the web shop sends your parcel."
+    },
+    "voorw": {
+     "type": "contract",
+     "title": "Laterlijn terms (extract)",
+     "parties": "Laterlijn (made up) and you",
+     "articles": [
+      [
+       "a1",
+       "Who do you pay?",
+       "Laterlijn pays the web shop. You pay Laterlijn."
+      ],
+      [
+       "a2",
+       "When?",
+       "Within 14 days. Day 1 is the day after shipping."
+      ],
+      [
+       "a3",
+       "Late?",
+       "First you get a free reminder by email."
+      ],
+      [
+       "a4",
+       "Still not paid?",
+       "Then a 14-day letter follows. After that, collection costs (incassokosten) can be added."
+      ]
+     ],
+     "note": "Shortened and made up.",
+     "plain": "Payment service (betaaldienst): a company that pays the web shop for you. Reminder (herinnering): a message that you still have to pay. Collection costs (incassokosten): extra costs to collect a debt."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "With buy now, pay later you often pay a payment service, not the web shop."
+     ],
+     [
+      "r2",
+      "The terms say until when you pay. And what happens if you are late."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "wie",
+     "short": "Who to pay",
+     "type": "single",
+     "docs": [
+      "bestel",
+      "voorw"
+     ],
+     "prompt": "Who does Sami pay the € 96 to?",
+     "options": [
+      [
+       "b",
+       "To his bank"
+      ],
+      [
+       "d",
+       "To Laterlijn"
+      ],
+      [
+       "a",
+       "To Stoepzicht"
+      ],
+      [
+       "c",
+       "To BKR"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Read rule 1. Who pays the web shop?",
+     "hint": "Read the first article of the terms.",
+     "explain": "Laterlijn pays the web shop. Sami pays Laterlijn.",
+     "sources": [
+      "afmBnpl",
+      "wigBnpl"
+     ]
+    },
+    {
+     "id": "datum",
+     "short": "Last day to pay",
+     "type": "single",
+     "docs": [
+      "bestel",
+      "voorw"
+     ],
+     "prompt": "What is the last day to pay?",
+     "options": [
+      [
+       "a",
+       "Saturday 20 February"
+      ],
+      [
+       "c",
+       "Monday 8 March"
+      ],
+      [
+       "d",
+       "Monday 22 February"
+      ],
+      [
+       "b",
+       "Sunday 21 February"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "doc": "voorw",
+      "line": "a2"
+     },
+     "retry": "Read 'When?'. When was the parcel sent?",
+     "hint": "Which day is day 1? Then count 14 days.",
+     "explain": "Day 1 is 9 February, the day after shipping. Day 14 is Monday 22 February.",
+     "sources": [
+      "afmBnpl",
+      "wigBnpl"
+     ]
+    },
+    {
+     "id": "eerst",
+     "short": "What comes first",
+     "type": "single",
+     "docs": [
+      "voorw"
+     ],
+     "situ": "It is 23 February. Sami has not paid yet.",
+     "prompt": "What does he get first, under the terms?",
+     "options": [
+      [
+       "d",
+       "A free reminder"
+      ],
+      [
+       "b",
+       "A bill with collection costs"
+      ],
+      [
+       "c",
+       "A report to BKR"
+      ],
+      [
+       "a",
+       "A letter from a bailiff"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Read rule 2 and then 'Late?'.",
+     "hint": "What comes before the 14-day letter?",
+     "explain": "First comes a free reminder. Collection costs can only come after a 14-day letter.",
+     "sources": [
+      "afmBnpl",
+      "bw696"
+     ]
+    }
+   ],
+   "digit": "9",
+   "clue": "The 1st digit: a parcel is sent on Friday 5 March. You have 14 days, starting the day after shipping. What is the last day? Take the last digit of the day.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Day 1 is 6 March. Count on to day 14.",
+   "clueWrong": {
+    "7": "Take the digit of the day, not of the year.",
+    "8": "Day 1 is the day after 5 March."
+   },
+   "remember": "Pay afterwards? Look at who you have to pay. Put the last day in your diary.",
+   "teacherNote": "Do not ask which pupils pay afterwards themselves. Good answer to the discussion question: you do not pay straight away, so you only notice later.",
+   "teacherDetail": "Pay afterwards (achteraf betalen): you pay within 14 or 30 days after delivery, or in 3 instalments. Reminders often come from the payment service, not the web shop, and often only by email (AFM, Achteraf betalen: Buy Now, Pay Later; Wijzer in geldzaken, Verstandig omgaan met buy now, pay later). The term and the free reminder in this lesson are in made-up terms. Real providers can have other terms, and the AFM writes that some charge reminder costs. Age: according to Nibud, buy now, pay later is already not allowed under 18. A new law with a ban under 18, a credit check and BKR registration was passed by the Tweede Kamer on 6 October 2026. On 3 December 2026 the Eerste Kamer had not voted yet and the law was not in force (Eerste Kamer, bill 36.924). The AFM names 20 November 2026 as the start of its supervision. That is why the lesson asks nothing about this here.",
+   "discuss": [
+    "Why does buy now, pay later sometimes not feel like borrowing? Extra for fast pairs: what changes if the 14 days only start after delivery?"
+   ]
+  },
+  {
+   "id": "brieven",
+   "title": "Reminder or 14-day letter?",
+   "where": "Monday 8 March 2027",
+   "intro": "It is Monday 8 March 2027. Sami forgot to pay. He has an email and a letter from Laterlijn.",
+   "docs": {
+    "herin": {
+     "type": "letter",
+     "kind": "Email of 23 February (made up)",
+     "from": "Laterlijn <service@laterlijn.example>",
+     "place": "Tuesday 23 February 2027",
+     "greeting": "Hi Sami,",
+     "lines": [
+      [
+       "h1",
+       "Subject: reminder (herinnering)"
+      ],
+      [
+       "h2",
+       "You still have to pay € 96."
+      ],
+      [
+       "h3",
+       "There are no extra costs."
+      ]
+     ],
+     "sign": "Laterlijn"
+    },
+    "brief14": {
+     "type": "letter",
+     "kind": "Letter of 5 March (made up)",
+     "from": "Laterlijn (made up)",
+     "place": "Friday 5 March 2027",
+     "greeting": "Dear Sami,",
+     "lines": [
+      [
+       "v1",
+       "Subject: last reminder (laatste herinnering)"
+      ],
+      [
+       "v2",
+       "You still have to pay € 96."
+      ],
+      [
+       "v3",
+       "Pay within 14 days. Day 1 is the day after you got this letter."
+      ],
+      [
+       "v4",
+       "Late? Then € 40 collection costs will be added."
+      ]
+     ],
+     "sign": "Laterlijn",
+     "plain": "14-day letter (14-dagenbrief): a letter that gives you 14 days to pay. It states the costs if you do not pay. Collection agency (incassobureau): a company that collects debts for someone else. Minimum (minimaal): not less than."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "Only after a 14-day letter may collection costs be added. The name of the letter does not matter."
+     ],
+     [
+      "r2",
+      "That letter gives you 14 days. Day 1 is the day after you got the letter."
+     ],
+     [
+      "r3",
+      "The letter names the collection costs if you do not pay on time."
+     ],
+     [
+      "r4",
+      "For a debt up to € 2,500, collection costs are 15%, at least € 40. Count without any VAT (btw)."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "welke",
+     "short": "Which message",
+     "type": "single",
+     "docs": [
+      "herin",
+      "brief14"
+     ],
+     "prompt": "Which message is the 14-day letter?",
+     "options": [
+      [
+       "a",
+       "The email of 23 February"
+      ],
+      [
+       "c",
+       "The letter of 5 March"
+      ],
+      [
+       "b",
+       "None yet: the letter comes later"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Read rule 2 and 3. Which message gives 14 days and names costs?",
+     "hint": "Which message gives 14 days from receipt and names the extra costs?",
+     "explain": "The letter of 5 March gives 14 days and names € 40 collection costs. The email of 23 February does not.",
+     "sources": [
+      "bw696",
+      "roIncasso"
+     ]
+    },
+    {
+     "id": "termijn",
+     "short": "Pay without costs",
+     "type": "single",
+     "docs": [
+      "brief14"
+     ],
+     "situ": "Sami got the letter on Monday 8 March.",
+     "prompt": "Up to and including which day can he pay without collection costs?",
+     "options": [
+      [
+       "c",
+       "Thursday 8 April"
+      ],
+      [
+       "a",
+       "Friday 19 March"
+      ],
+      [
+       "d",
+       "Monday 22 March"
+      ],
+      [
+       "b",
+       "Monday 15 March"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Read rule 2. When did Sami get the letter?",
+     "hint": "The date on the letter does not count. Which day is day 1?",
+     "explain": "Sami got the letter on 8 March. Day 1 is 9 March, so day 14 is Monday 22 March.",
+     "sources": [
+      "bw696",
+      "hr2016",
+      "rsAanb"
+     ]
+    },
+    {
+     "id": "kosten",
+     "short": "Is the € 40 right",
+     "type": "single",
+     "docs": [
+      "brief14"
+     ],
+     "prompt": "Are the € 40 collection costs right?",
+     "options": [
+      [
+       "b",
+       "No, no costs may be added"
+      ],
+      [
+       "d",
+       "Yes, € 40 is the minimum"
+      ],
+      [
+       "c",
+       "Yes, because Sami is already 18"
+      ],
+      [
+       "a",
+       "No, 15% of € 96 is € 14.40"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Read rule 4. What is 15% of € 96?",
+     "hint": "Compare € 14.40 with the minimum.",
+     "explain": "15% of € 96 is € 14.40. That is less than the minimum, so € 40 is allowed.",
+     "sources": [
+      "besluit",
+      "roIncasso"
+     ]
+    }
+   ],
+   "digit": "6",
+   "clue": "The 2nd digit: someone has € 400 debt and does not pay after the 14-day letter. How many euros of collection costs may be added at most? Count without any VAT (btw). Take the first digit.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Work out 15% of € 400.",
+   "clueWrong": {
+    "4": "€ 40 is the minimum. 15% of € 400 is more."
+   },
+   "remember": "Only after a 14-day letter can collection costs be added. Pay within those 14 days.",
+   "teacherNote": "Extra question: € 375 plus € 50 is € 425, without VAT. Discussion question: this is how you get a last chance to pay without costs.",
+   "teacherDetail": "14-day letter: for a consumer, collection costs may only be added after an aanmaning (formal demand) with a term of 14 days, which starts on the day after the demand. The letter must state the consequences, including the amount of the costs (Burgerlijk Wetboek Book 6, art. 96 para. 6). In this lesson the 14-day letter comes by post: dated Friday 5 March, received Monday 8 March. The 14 days count from the day after receipt (Hoge Raad, 25 November 2016). The Rechtspraak recommends: 14 days from the day after the letter is received, with a reference to the Hoge Raad (2016) (Rechtspraak, Recommendation on the 14-day letter). Amount: 15% of the first € 2,500, then 10%, 5%, 1% and 0.5%, at least € 40 and at most € 6,775 (Besluit vergoeding voor buitengerechtelijke incassokosten art. 2). Besides collection costs, no reminder costs or administration costs may be added, but interest may; VAT only if the creditor is not subject to VAT (Rijksoverheid, How much do I pay for collection costs?). If the letter is not correct, for example fewer than 14 days or no amount, the collection costs are not due. The debt itself remains.",
+   "discuss": [
+    "Why must a company first send a 14-day letter? Extra for fast pairs: over the first € 2,500 it is 15%. Over the next € 2,500 it is 10%. How much is it for € 3,000?"
+   ]
+  },
+  {
+   "id": "bkr",
+   "title": "What is BKR?",
+   "where": "Friday 23 April 2027",
+   "intro": "It is Friday 23 April 2027. Sami also has a phone on instalments. Now he gets a letter.",
+   "docs": {
+    "abo": {
+     "type": "table",
+     "title": "Your subscription (extract)",
+     "from": "Belbaken (made up)",
+     "rows": [
+      [
+       "t1",
+       "Subscription",
+       "€ 15 per month"
+      ],
+      [
+       "t2",
+       "Phone",
+       "€ 480, over 24 months"
+      ],
+      [
+       "t3",
+       "Phone credit (toestelkrediet)",
+       "€ 20 per month"
+      ]
+     ],
+     "note": "Shortened and made up.",
+     "plain": "Instalments (afbetaling): paying in parts. Phone credit (toestelkrediet): the loan for your phone."
+    },
+    "waarsch": {
+     "type": "letter",
+     "kind": "Letter (made up)",
+     "from": "Belbaken (made up)",
+     "place": "Tuesday 20 April 2027",
+     "greeting": "Dear Sami,",
+     "lines": [
+      [
+       "w1",
+       "You did not pay the instalment of 1 April."
+      ],
+      [
+       "w2",
+       "Your phone credit is registered at BKR."
+      ],
+      [
+       "w3",
+       "Do you not pay? Then we will report arrears (achterstand) to BKR."
+      ],
+      [
+       "w4",
+       "Can you not pay? Call us for a payment arrangement (betalingsregeling)."
+      ]
+     ],
+     "sign": "Belbaken",
+     "plain": "BKR: an organisation that keeps a record of people's loans. Arrears (achterstand): an amount you pay late. Instalment (termijn): one part that you pay. Provider (aanbieder): the company that gives the loan. Report (melden): pass on."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "Do you borrow more than € 250 for longer than a month from a credit provider? Then it is usually registered at BKR."
+     ],
+     [
+      "r2",
+      "A phone on instalments is also a loan."
+     ],
+     [
+      "r3",
+      "Do you not pay an instalment of a phone credit? Then the provider may report that after 2 months."
+     ],
+     [
+      "r4",
+      "After you repay, your data stay registered for another 5 years."
+     ],
+     [
+      "r5",
+      "BKR does not decide whether you get a loan. The provider decides."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "waarom",
+     "short": "Why at BKR",
+     "type": "single",
+     "docs": [
+      "abo",
+      "waarsch"
+     ],
+     "prompt": "Why is Sami's phone credit at BKR?",
+     "options": [
+      [
+       "d",
+       "Because the phone costs more than € 250"
+      ],
+      [
+       "a",
+       "Because he did not pay for his sneakers"
+      ],
+      [
+       "c",
+       "Because his subscription costs € 15 per month"
+      ],
+      [
+       "b",
+       "Because everyone aged 18 is at BKR"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2"
+      ]
+     },
+     "retry": "Read rule 1 and 2. What does the phone cost?",
+     "hint": "Look in the subscription.",
+     "explain": "Sami pays for the € 480 phone in parts. That is a loan of more than € 250.",
+     "sources": [
+      "bkrTel",
+      "bkrFaq"
+     ]
+    },
+    {
+     "id": "wanneer",
+     "short": "Report to BKR",
+     "type": "single",
+     "docs": [
+      "waarsch"
+     ],
+     "situ": "After that, Sami still does not pay the instalment of 1 April.",
+     "prompt": "What is the first month in which Belbaken may report that to BKR?",
+     "options": [
+      [
+       "a",
+       "In May"
+      ],
+      [
+       "d",
+       "In June"
+      ],
+      [
+       "b",
+       "In July"
+      ],
+      [
+       "c",
+       "In 5 years"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Read rule 3. Count 2 months from 1 April.",
+     "hint": "Count from the payment date.",
+     "explain": "For a loan like this, 2 months applies. After 1 April that is June.",
+     "sources": [
+      "cki",
+      "bkrAfbet"
+     ]
+    },
+    {
+     "id": "beslist",
+     "short": "Who decides",
+     "type": "single",
+     "docs": [],
+     "situ": "Later Sami wants a loan for a scooter. By then, arrears are registered at BKR.",
+     "prompt": "Who decides whether he gets that loan?",
+     "options": [
+      [
+       "c",
+       "The municipality (gemeente)"
+      ],
+      [
+       "b",
+       "Nobody: with arrears it is never possible"
+      ],
+      [
+       "d",
+       "The loan provider"
+      ],
+      [
+       "a",
+       "BKR, because the arrears are registered there"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r5"
+     },
+     "retry": "Read rule 5.",
+     "hint": "BKR only keeps records.",
+     "explain": "BKR does not decide. The provider looks at your data and decides itself.",
+     "sources": [
+      "bkrFaq",
+      "bkrAfbet"
+     ]
+    }
+   ],
+   "digit": "2",
+   "clue": "The 3rd digit: someone repays a loan completely in 2027. Until which year does it then stay at BKR? Take the last digit.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Read rule 4. Add 5 years to 2027.",
+   "clueWrong": {
+    "7": "Add another 5 years."
+   },
+   "remember": "A phone credit above € 250 is registered at BKR. Arrears on a phone credit can be added after 2 months.",
+   "teacherNote": "Add: BKR does not decide about loans, the provider does. Discussion question: arrears stay visible, so a provider can say no. If you get a warning, call the provider for an arrangement.",
+   "teacherDetail": "BKR: a credit of more than € 250 that runs longer than a month, with a credit provider that is connected to BKR, is registered at BKR. Not every loan is registered: a student debt at DUO, for example, is not (parliamentary questions, answer of 12 November 2021). After repayment the data stay visible for another 5 years. BKR does not judge any application; the provider does, and arrears do not mean you never get credit again (BKR, Your credit registration at BKR; Buying on instalments). Phone: only a phone of more than € 250 gives a registration (BKR, Phone subscription). It is about the amount borrowed (the gross credit amount); after a down payment it can stay under € 250 (BKR, General Regulation CKI, art. 15 and 16). Arrears: for a fixed-term credit, such as a phone credit, the provider must report the arrears 2 months after the due date; earlier is not allowed; for a continuing credit, such as an overdraft or a credit card, after 3 months. The provider must warn you in writing beforehand. Arrears that you have caught up are reported as repaired within 21 days (BKR, General Regulation CKI, art. 12, 14 and 39; Overdraft). Buy now, pay later: according to Wijzer in geldzaken, providers of buy now, pay later are not connected to BKR. That can change with the new law (see room 1).",
+   "discuss": [
+    "What do you notice later if you have arrears at BKR? And what can you do if you get a warning letter?"
+   ]
+  },
+  {
+   "id": "hulp",
+   "title": "Collection agency, bailiff and help",
+   "where": "Monday 3 May 2027",
+   "intro": "It is Monday 3 May 2027. Sami still cannot pay Laterlijn. Now he gets a letter from a collection agency.",
+   "docs": {
+    "incasso": {
+     "type": "letter",
+     "kind": "Letter (made up)",
+     "from": "Collection agency Grijsveld (made up)",
+     "place": "Monday 3 May 2027",
+     "greeting": "Dear Sami,",
+     "lines": [
+      [
+       "i1",
+       "We are collecting your debt for Laterlijn."
+      ],
+      [
+       "i2",
+       "Total: € 96 plus € 40 collection costs is € 136."
+      ],
+      [
+       "i3",
+       "Pay within 5 days. Otherwise we will seize your wages tomorrow."
+      ]
+     ],
+     "sign": "Collection agency Grijsveld",
+     "plain": "Collect (innen): get money in. Seizure (beslag): taking money or things for a debt. Bailiff (deurwaarder): someone who may legally seize things. Enforceable title (executoriale titel): a paper that allows seizure. Judgment (vonnis): the decision of a judge. Payment arrangement (betalingsregeling): paying a debt in parts."
+    },
+    "advert": {
+     "type": "listing",
+     "site": "advert in an app (made up)",
+     "title": "All your debts gone in 1 day!",
+     "price": "€ 79 per month",
+     "lines": [
+      [
+       "s1",
+       "We arrange everything."
+      ]
+     ],
+     "note": "Made-up example of an advert.",
+     "plain": "Geldfit: free help with money worries. Anonymous: without giving your name."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "Only a bailiff (deurwaarder) can seize things (beslag). A collection agency cannot."
+     ],
+     [
+      "r2",
+      "For a seizure a bailiff usually needs an executoriale titel (enforceable title), such as a vonnis (court judgment). Sometimes seizure is also possible with permission from the judge."
+     ],
+     [
+      "r3",
+      "Can you not pay everything at once? Ask straight away for a betalingsregeling (payment arrangement)."
+     ],
+     [
+      "r4",
+      "Free help: your municipality (gemeente) and Geldfit (0800-8115, also anonymous by chat or app)."
+     ],
+     [
+      "r5",
+      "The municipality talks to you within 4 weeks. Is eviction or a cut-off of energy or water coming? Then within 3 working days."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "beslag",
+     "short": "Seizure of wages",
+     "type": "single",
+     "docs": [
+      "incasso"
+     ],
+     "prompt": "Can Grijsveld seize Sami's wages tomorrow?",
+     "options": [
+      [
+       "d",
+       "No, only a bailiff can do that"
+      ],
+      [
+       "c",
+       "No, because Sami is only 18"
+      ],
+      [
+       "a",
+       "Yes, because he got a 14-day letter"
+      ],
+      [
+       "b",
+       "Yes, because the debt is € 136"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Read rule 1. Who can seize things?",
+     "hint": "Is Grijsveld a bailiff?",
+     "explain": "A collection agency cannot seize things. A bailiff can, usually only after a judgment.",
+     "sources": [
+      "roDeurw",
+      "acmIncasso"
+     ]
+    },
+    {
+     "id": "regeling",
+     "short": "First step",
+     "type": "single",
+     "docs": [
+      "incasso"
+     ],
+     "situ": "Sami cannot pay € 136 in one go. But he can pay € 30 per month.",
+     "prompt": "What does he do best first?",
+     "options": [
+      [
+       "b",
+       "He puts the letter away"
+      ],
+      [
+       "a",
+       "He waits until the bailiff comes"
+      ],
+      [
+       "d",
+       "He asks for a payment arrangement"
+      ],
+      [
+       "c",
+       "He quickly borrows money to pay everything"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Read rule 3.",
+     "hint": "Paying in parts has a name.",
+     "explain": "With a payment arrangement Sami pays in parts, for example € 30 per month. Waiting can cause extra costs.",
+     "sources": [
+      "roHoeKom",
+      "roGdw",
+      "roDeurw"
+     ]
+    },
+    {
+     "id": "gratis",
+     "short": "Free help",
+     "type": "single",
+     "docs": [
+      "advert"
+     ],
+     "prompt": "Where does Sami get free help?",
+     "options": [
+      [
+       "a",
+       "At the advert"
+      ],
+      [
+       "d",
+       "At the municipality or Geldfit"
+      ],
+      [
+       "c",
+       "At BKR"
+      ],
+      [
+       "b",
+       "At Collection agency Grijsveld"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Read rule 4.",
+     "hint": "Look at the price in the advert.",
+     "explain": "The municipality and Geldfit help for free. The advert costs € 79 per month.",
+     "sources": [
+      "roHoeKom",
+      "roGeldstress"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "The 4th digit: someone is threatened with forced eviction from his home in a week. He asks the municipality for debt help. Within how many working days does the first conversation follow?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Read rule 5. This is urgent.",
+   "clueWrong": {
+    "4": "4 weeks is the normal waiting time. This is urgent."
+   },
+   "remember": "Only a bailiff can seize things, usually after a judgment. Ask for a payment arrangement and free help.",
+   "teacherNote": "Name the free help: the municipality, Geldfit (0800-8115) and the Juridisch Loket (0800 80 20). Discussion question: reliable help is free and does not ask for money upfront.",
+   "teacherDetail": "Seizure: only a gerechtsdeurwaarder (bailiff) can seize things, with a judgment of the court or a dwangbevel (the latter only for certain debts to the government). A creditor or collection agency cannot. Another title is also possible, for example a notarial deed. Before a judgment the judge can sometimes give permission for a provisional (conservatory) seizure. Beds, food and drink and the clothes you wear may not be seized (Rijksoverheid, When do I deal with a bailiff?). A collection agency may not threaten something it cannot do, and must be able to show that the bill is correct (ACM, ACM warns again about aggressive collection agencies). A collection agency must be in a public register of the minister; without registration, collection is forbidden (Wet kwaliteit incassodienstverlening art. 3 and 4). A bailiff can agree a payment arrangement before a court case; his costs are usually paid by the debtor (Rijksoverheid, Bailiff). Summons (dagvaarding): the bailiff delivers it on behalf of the creditor; always respond, otherwise the judge decides without you (Rechtspraak, Received a summons). Help: Geldfit is free and anonymous, by WhatsApp, chat or 0800-8115 (Rijksoverheid, Campaign helps young people with money worries). The municipality gives free debt help (Rijksoverheid, How do I get out of early money worries or debts?). First conversation within 4 weeks, with threatened eviction or cut-off within 3 working days (Wet gemeentelijke schuldhulpverlening art. 4). The Juridisch Loket gives free advice with a low income, 0800 80 20 (Rijksoverheid, Juridisch Loket).",
+   "discuss": [
+    "How do you recognise reliable help with money worries? And why does it help to ask for help early?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Which letter did you find the hardest? Why?",
+  "Why do people sometimes wait a long time before asking for help?",
+  "What can someone do who cannot pay a bill on time?"
+ ],
+ "plan": {
+  "intro": "Choose one thing. Add a moment.",
+  "when": [
+   "I pay afterwards",
+   "I get a reminder",
+   "I do not understand something in a letter"
+  ],
+  "then": [
+   "I put the last day in my diary",
+   "I look up the date and costs in the letter",
+   "I ask for a payment arrangement or message Geldfit"
+  ],
+  "within": [
+   "a day",
+   "a week",
+   "two weeks"
+  ]
+ },
+ "slip": {
+  "title": "My bills check",
+  "intro": "This is yours. You do not have to show it to anyone.",
+  "fields": [
+   {
+    "label": "I sometimes pay afterwards:",
+    "hint": "yes / no / I do not know (circle)",
+    "lines": 0
+   },
+   {
+    "label": "This is where I keep track of my payment days:",
+    "lines": 1
+   },
+   {
+    "label": "I read my email every week:",
+    "hint": "yes / no / sometimes (circle)",
+    "lines": 0
+   },
+   {
+    "label": "I put payment days in my diary:",
+    "hint": "yes / no / from now on (circle)",
+    "lines": 0
+   },
+   {
+    "label": "I know how to reach Geldfit:",
+    "hint": "yes / no (circle)",
+    "lines": 0
+   },
+   {
+    "label": "One question for someone I trust:",
+    "lines": 2
+   }
+  ],
+  "footer": "Free help: your municipality (gemeente) and Geldfit (geldfit.nl, 0800-8115)."
+ },
+ "teacher": {
+  "audience": [
+   "For pupils aged about 16 to 18 at international and Dutch schools (havo 5, vwo 6, mbo level 3 and 4, IB, IGCSE). For tutor time, life skills or economics. It is about reading letters after a missed payment. For strong groups the lesson is light.",
+   "The lesson was checked on 3 December 2026. The story is set in 2027. The new law for buy now, pay later was not in force yet then; the lesson asks nothing about it. Check before use whether the new rules for buy now, pay later apply by now. Adjust the lesson if needed.",
+   "This lesson does not say whether buy now, pay later is bad. It shows what you can do."
+  ],
+  "goal": "1. The pupil can read in the terms of buy now, pay later who you pay and until when, and what happens if you are late. 2. The pupil can tell an ordinary reminder from a 14-day letter, work out the last day without collection costs and check the amount of the collection costs. 3. The pupil knows what BKR keeps on record, when arrears may be reported and that the provider decides about a loan. 4. The pupil knows that only a bailiff can seize things, usually after a judgment, asks for a payment arrangement and knows where free help is.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Start with the whole class",
+    "text": "Let the pairs switch on their device now. Then the screen goes dark for a moment. Ask the class one or two open questions, for example: What can happen if you do not pay a bill? Where can you ask for help? Do not ask about their own experiences. Write briefly on the board what the class already knows. That way everyone starts with the same base. The start check is then a quick check."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Explanation and logging in",
+    "text": "Put the link and the class code on the board before the lesson starts. Say: the people, the companies and the amounts are made up. The rules are real. Pupils work in pairs on one screen. Ask nobody about their own debts. Does someone tell you something anyway: listen briefly and talk separately after the lesson. Hand out the \"My bills check\" slips if you use them. Agree who reads out and who taps. Swap every room."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Start check",
+    "text": "Each pair answers four questions (form A or B) before the clock starts. Give no hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start the class timer. Pairs play four rooms and write down each digit. Finished before time? Give the extra question of room 2. Is a pair behind? Point to the rule, not to the answer."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "At minute 28 everyone stops, including those who are not finished. Do not read out the code: have everyone tap We stop and then Go to the end check. Always name the free help: the municipality and Geldfit (0800-8115), also for those who did not reach room 4. All pairs then do the end check."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Stop and end check",
+    "text": "The other form: four questions about the same rules. Then each pair sees what it got right, before and after."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Discussion",
+    "text": "Ask by show of hands: who had 3 or 4 right in the start check? And in the end check? Ask which room was hardest and begin there. Do not ask about their own experiences."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "My bills check",
+    "text": "Everyone chooses their own plan or fills in the slip. Let each pupil pick a \"then\" that fits the \"if\". Nobody has to read anything out. Then ask the closing question."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Spare time",
+    "text": "Extra time in case logging in takes longer. The escape always stops at minute 28."
+   }
+  ],
+  "materials": [
+   "one device per pair (laptop, Chromebook or phone)",
+   "pen and paper for the digits",
+   "a smartboard or projector",
+   "a calendar on the board or on paper (for room 1 and 2)",
+   "1 slip \"My bills check\" per pupil (printed beforehand, if you use it)"
+  ],
+  "tip": "After two wrong answers the lesson shows the right answer. So a pair can click on without reading. That does not count for \"Right first time\". Say: reading well is faster.",
+  "care": [
+   "Some pupils have debts or money worries at home. Do not ask about their own experiences or their parents' money. Talk only about Sami's story.",
+   "Does a pupil tell you something about debts anyway? Say: thank you for telling me, we will talk about it separately later. Then point to the tutor, the pastoral lead (zorgcoördinator) or Geldfit. Is it urgent, such as no food or electricity? Report it the same day to the pastoral lead.",
+   "The companies, letters and amounts are made up. Do not name a real web shop or payment service as a bad example.",
+   "The new law for buy now, pay later was not in force yet on 3 December 2026. Do not say that the new rules already apply.",
+   "Rooms 1 and 2 ask pupils to count days. Let pairs use a calendar if that helps.",
+   "For the economics teacher only: buy now, pay later is postponing payment. Economically it is borrowing: you consume now and pay later (E1). Whether the law sees it as credit depends on the new law. Collection and BKR are not exam content."
+  ],
+  "faq": [
+   {
+    "q": "May you buy now, pay later under 18?",
+    "a": "According to Nibud it is already not allowed under 18. Under bill 36.924 stricter rules are coming, including age checks and creditworthiness tests. On 3 December 2026 the bill had not yet been passed by the Eerste Kamer and so was not valid law. Check on afm.nl (in Dutch) before the lesson whether the law applies by now."
+   },
+   {
+    "q": "Does buy now, pay later go to BKR?",
+    "a": "Not so far, according to Wijzer in geldzaken. Bill 36.924 brings registration at BKR under conditions. On 3 December 2026 the bill was not yet valid law. Check on afm.nl (in Dutch) before the lesson whether the law applies by now."
+   },
+   {
+    "q": "May a company charge reminder costs?",
+    "a": "According to the Rijksoverheid no reminder costs may be added besides collection costs. Some payment services still charge costs for a reminder. In doubt? Ask the Juridisch Loket."
+   },
+   {
+    "q": "What if the 14-day letter is not correct?",
+    "a": "Do you get fewer than 14 days, or are the costs not in it? Then you do not have to pay those collection costs. The company can still send a new, correct letter. The debt itself remains."
+   },
+   {
+    "q": "May VAT be added to the collection costs?",
+    "a": "Only if the creditor cannot reclaim VAT itself. The lesson counts without VAT."
+   },
+   {
+    "q": "What is a dagvaarding (summons)?",
+    "a": "A call to come to the judge. Always respond. If you do not respond, the judge decides anyway."
+   },
+   {
+    "q": "What may a bailiff not take?",
+    "a": "Your bed, food and drink and the clothes you wear."
+   },
+   {
+    "q": "How do I know if a collection agency is real?",
+    "a": "A collection agency must be in a public register of the government. It must also be able to show that the bill is correct."
+   },
+   {
+    "q": "A pupil talks about debts at home. What now?",
+    "a": "Listen, but do not ask more in class. Talk separately after the lesson. Point to the tutor, the pastoral lead or Geldfit."
+   },
+   {
+    "q": "What are good answers in the discussion?",
+    "a": "Question 1: every answer with a reason is good. Question 2: shame, hoping it goes away, not knowing where to go. Question 3: read the letter, ask for a payment arrangement, call the municipality or Geldfit."
+   },
+   {
+    "q": "Where do I find free legal advice?",
+    "a": "At the Juridisch Loket, 0800 80 20. The advice is free with a low income."
+   }
+  ],
+  "closing": "Name one thing that Sami can do if he gets a reminder or a 14-day letter.",
+  "answers": {
+   "head": [
+    "Room",
+    "Question",
+    "Right answer"
+   ],
+   "rows": [
+    [
+     "1",
+     "Who to pay",
+     "To Laterlijn"
+    ],
+    [
+     "1",
+     "Last day to pay",
+     "Monday 22 February"
+    ],
+    [
+     "1",
+     "What comes first",
+     "A free reminder"
+    ],
+    [
+     "1",
+     "**Digit**",
+     "**9** (19 March)"
+    ],
+    [
+     "2",
+     "Which message",
+     "The letter of 5 March"
+    ],
+    [
+     "2",
+     "Pay without costs",
+     "Monday 22 March"
+    ],
+    [
+     "2",
+     "Is the € 40 right",
+     "Yes, € 40 is the minimum"
+    ],
+    [
+     "2",
+     "**Digit**",
+     "**6** (15% of € 400 = € 60, without any VAT)"
+    ],
+    [
+     "3",
+     "Why at BKR",
+     "Because the phone costs more than € 250"
+    ],
+    [
+     "3",
+     "Report to BKR",
+     "In June"
+    ],
+    [
+     "3",
+     "Who decides",
+     "The loan provider"
+    ],
+    [
+     "3",
+     "**Digit**",
+     "**2** (2032)"
+    ],
+    [
+     "4",
+     "Seizure of wages",
+     "No, only a bailiff can do that"
+    ],
+    [
+     "4",
+     "First step",
+     "He asks for a payment arrangement"
+    ],
+    [
+     "4",
+     "Free help",
+     "At the municipality or Geldfit"
+    ],
+    [
+     "4",
+     "**Digit**",
+     "**3** (3 working days)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**9623**"
+    ]
+   ],
+   "after": "Start and end check form A: A1 Up to and including 24 May; A2 € 90: 15% of € 600; A3 No, the phone costs € 250 or less; A4 No, a collection agency may not seize anything itself. Form B: B1 Up to and including 1 July; B2 € 40: the minimum; B3 Yes, it is a loan of more than € 250; B4 No, without that basis it is not allowed. Extra question room 2: € 425.",
+   "format": "text"
+  },
+  "level": "upper secondary",
+  "groupExample": "Year 12"
+ },
+ "sources": {
+  "afmBnpl": {
+   "name": "AFM, Achteraf betalen: Buy Now, Pay Later (pay afterwards) (in Dutch)",
+   "url": "https://www.afm.nl/nl-nl/consumenten/themas/lenen/achteraf-betalen",
+   "checked": "2026-11-07",
+   "until": "Re-check after 20 Nov 2026 (AFM supervision)"
+  },
+  "wigBnpl": {
+   "name": "Wijzer in geldzaken, Verstandig omgaan met buy now, pay later (using buy now, pay later wisely) (in Dutch)",
+   "url": "https://www.wijzeringeldzaken.nl/lenen/buy-now-pay-later/",
+   "checked": "2026-11-07",
+   "until": "Page text predates the new law; re-check"
+  },
+  "bw696": {
+   "name": "Burgerlijk Wetboek (Civil Code) Book 6, art. 96, version of 16 July 2026 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0005289/2026-07-16",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "hr2016": {
+   "name": "Hoge Raad 25 November 2016, ECLI:NL:HR:2016:2704 (14-day letter) (in Dutch)",
+   "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:HR:2016:2704",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "ah1015": {
+   "name": "Aanhangsel Handelingen TK 2025/2026, no. 1015 (answer to parliamentary questions on BNPL) (in Dutch)",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20252026-1015.pdf",
+   "checked": "2026-11-07",
+   "until": "Superseded once the law is in force"
+  },
+  "ah667": {
+   "name": "Aanhangsel Handelingen TK 2021/2022, no. 667 (no BKR registration for student debts) (in Dutch)",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20212022-667.html",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "rsAanb": {
+   "name": "Rechtspraak, Recommendation on the 14-day letter (in Dutch)",
+   "url": "https://www.rechtspraak.nl/voor-advocaten-en-juristen/reglementen-procedures-en-formulieren/civiel/tarieven-kosten-vergoedingen/aanbeveling-14-dagenbrief",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "besluit": {
+   "name": "Besluit vergoeding voor buitengerechtelijke incassokosten art. 2, version of 1 October 2024 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0031432/2024-10-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "roIncasso": {
+   "name": "Rijksoverheid, How much do I pay for collection costs? (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bkrFaq": {
+   "name": "BKR, Your credit registration at BKR (frequently asked questions) (in Dutch)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/uw-kredietregistratie-bij-bkr",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bkrTel": {
+   "name": "BKR, Phone subscription (frequently asked questions) (in Dutch)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/telefoonabonnement",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bkrAfbet": {
+   "name": "BKR, Credit registration when buying on instalments (in Dutch)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/mijn-situatie/kopen-op-afbetaling",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bkrRood": {
+   "name": "BKR, Credit registration for an overdraft (in Dutch)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/mijn-situatie/rood-staan",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "cki": {
+   "name": "BKR, General Regulation CKI, 1 July 2024, art. 12, 14, 15, 16 and 39 (in Dutch)",
+   "url": "https://www.bkr.nl/nl/algemeen-reglement-cki",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "roDeurw": {
+   "name": "Rijksoverheid, When do I deal with a bailiff? (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/wanneer-gerechtsdeurwaarder",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "roGdw": {
+   "name": "Rijksoverheid, Bailiff (gerechtsdeurwaarder) (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/hulp-bij-juridisch-probleem/gerechtsdeurwaarder",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "acmIncasso": {
+   "name": "ACM ConsuWijzer, ACM warns again about aggressive collection agencies (in Dutch)",
+   "url": "https://consument.acm.nl/nieuws/acm-waarschuwt-opnieuw-voor-agressieve-incassobureaus",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "wki3": {
+   "name": "Wet kwaliteit incassodienstverlening art. 3 and 4, version of 1 October 2026 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0046685/2026-10-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "rsDagv": {
+   "name": "Rechtspraak, Received a summons (in Dutch)",
+   "url": "https://www.rechtspraak.nl/Naar-de-rechter/dagvaarding-gekregen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "roHoeKom": {
+   "name": "Rijksoverheid, How do I get out of early money worries or debts? (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/schulden/vraag-en-antwoord/schulden/hoe-kom-ik-van-mijn-schulden-af",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "roGeldstress": {
+   "name": "Rijksoverheid, Campaign helps young people with money worries (14 October 2026) (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "wgs4": {
+   "name": "Wet gemeentelijke schuldhulpverlening art. 4, version of 1 July 2026 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0031331/2026-07-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "roJL": {
+   "name": "Rijksoverheid, Juridisch Loket (contact guide) (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/service/contact/contactgids/j/juridisch-loket",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "ek36924": {
+   "name": "Eerste Kamer, Implementatiewet herziene richtlijn consumentenkrediet (36.924) (in Dutch)",
+   "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene",
+   "checked": "2026-11-07",
+   "until": "Re-check weekly until in force"
+  },
+  "roBnpl": {
+   "name": "Rijksoverheid, New rules for buy now, pay later (31 October 2025) (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2025/10/31/nieuwe-regels-voor-buy-now-pay-later",
+   "checked": "2026-11-07",
+   "until": "Superseded by the bill text; re-check"
+  },
+  "nibud25": {
+   "name": "Nibud, Payment behaviour of school pupils 2025 (in Dutch)",
+   "url": "https://wijzeringeldzaken.nl/platform-wijzeringeldzaken/publicaties/rapport-betaalgedrag-scholieren-nibud-2025.pdf",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "sylE1": {
+   "name": "Examenblad, Economics syllabus havo 2027 (domain E1) (in Dutch)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "checked": "2026-11-07",
+   "until": "Exam year 2027"
+  },
+  "basisvisie": {
+   "name": "Wijzer in geldzaken, Basic vision of financial education (curriculum framework) (in Dutch)",
+   "url": "https://www.wijzeringeldzaken.nl/platform-wijzeringeldzaken/publicaties/Leerplankader_basisvisie_Financi%C3%ABle_educatie_in_het_onderwijs.pdf",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  }
+ },
+ "lang": "en"
+}

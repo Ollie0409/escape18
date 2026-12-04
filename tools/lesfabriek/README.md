@@ -1,0 +1,44 @@
+# Lesson factory (tools/lesfabriek)
+
+The build chain of the Escape 18 lessons, in the repository since 5 December 2026 (audit blok 4 item 1). Before that it lived only in
+the lesson factory's own workspace.
+
+## One command
+
+```
+python3 tools/lesfabriek/make.py check            # all checks, writes nothing (about 2 seconds)
+python3 tools/lesfabriek/make.py build [page ...] # topic-engine pages from src into the repository, then the CSP check
+python3 tools/lesfabriek/make.py pdf <slug> ...   # docent.pdf (+ checklist dag 1 and pilot pack for listed lessons), then the stamp
+```
+
+`check` does four things: (1) rebuilds every topic-engine page from `src/` in a temporary folder and compares it byte for byte with the
+page in the repository; (2) runs `validate.py` on the lesson data of the new-format lessons; (3) runs `tools/csp.py` on every page with
+a CSP meta tag and checks that every `les/` page has one; (4) runs `linkcheck.py` on every relative href and src of the site. The e2e
+spec `tests/e2e/specs/lesfabriek.spec.mjs` runs it too.
+
+## What is here
+
+| File | What it does |
+|---|---|
+| `src/engine/*.html.tpl` | Topic-engine templates (one per engine variant, with placeholders for the lesson data, title, build and CSP hash). Not served as pages. |
+| `src/lesdata/<page>.json` | Lesson data per page (`en__x` = `en/x`, `g__rotterdam__x` = `g/rotterdam/x`). |
+| `src/pages.json` | Per page: engine template, build version, sha1 of data and engine. Keeps the event version stable between rebuilds. |
+| `build_all.py` | Template + lesson data -> `<page>/index.html` (CSP hash, canonical to `les/<page>.html` when that page exists). `--verify` compares. |
+| `validate.py` | Static checks for new lessons (4 options, one control question, option shapes, sentence length, unique lock code, sources). |
+| `docentpdf.py`, `checklist.py`, `pilotpack.py` | Docentblad, checklist dag 1 and pilot pack (Python Playwright with Chromium). |
+| `stamp.py` | Build stamp on page 1 of every lesson PDF ("Les-build ... · slotcode ... · gecontroleerd ..."); `dates.spec.mjs` checks it. |
+| `make_vmbo_eerste_maand.py`, `make_a2_eerste_maand.py`, `vmbo_docentpdf.py`, `vmbo_pack_2026_12_05.py` | Older engine: the vmbo and A2 versions of Je eerste maand are made from `eerste-maand/index.html` (edited in place). |
+| `linkcheck.py` | Static link check of the site (runtime links are covered by the e2e link specs). |
+| `../csp.py` | CSP check; `--write` sets the hashes of a page (or adds a default policy to a page without one). |
+
+Requirements: Python 3.10+, `pypdf`, `reportlab`, Python `playwright` with Chromium (only for `pdf`). The stamp uses Liberation Sans when
+installed, otherwise Helvetica.
+
+## Rules that bite
+
+- Any change to lesson data or a template changes the event version: run `pdf` for that lesson, or `dates.spec.mjs` fails.
+- Pilot freeze (overzichtschat, 4 Dec 2026): no engine-template changes on main from 12 to 17 December and from 2 to 9 January; Route 18
+  stays v1.0 until the end of February apart from S1/S2 fixes.
+- Unlisted lessons use the `nu-kopen-later-betalen.html.tpl` template (it carries `noindex`); listing a lesson needs lessons.json,
+  catalogue, les page, sitemap, menus and counts, and the slug in the platform's SLUGS (see claude/platform-release-runbook.md).
+- Not here: the platform's precache manifest (`platform/precache-manifest.json`) is built by the platform chat's own tool.

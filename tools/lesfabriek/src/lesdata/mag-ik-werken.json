@@ -1,0 +1,1325 @@
+{
+ "slug": "mag-ik-werken",
+ "title": "Mag ik werken?",
+ "lead": "Je wilt een bijbaan. Welk werk mag je doen op jouw leeftijd? Welke papieren vraagt je werkgever? En klopt je loon?",
+ "fictional": "Sara, Yusuf, Ali, de supermarkt, het café en de bedragen op de loonstrook zijn verzonnen. De regels komen van de Rijksoverheid, de IND en de Nederlandse Arbeidsinspectie.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-04",
+ "validUntil": "2027-06-30",
+ "readAid": true,
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Kaya is 15. Mag ze in de bediening werken in een café waar bier wordt geschonken?",
+    "options": [
+     [
+      "a",
+      "Ja, als ze geen bier drinkt"
+     ],
+     [
+      "b",
+      "Nee, met 15 niet waar alcohol wordt geschonken"
+     ],
+     [
+      "c",
+      "Ja, maar alleen in het weekend"
+     ],
+     [
+      "d",
+      "Nee, met 15 mag je nog helemaal nergens betaald werken"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A2",
+    "prompt": "Op een verblijfsdocument staat: Arbeid wel toegestaan. TWV vereist. Wat betekent dat?",
+    "options": [
+     [
+      "a",
+      "Je mag werken als je werkgever een TWV heeft"
+     ],
+     [
+      "b",
+      "Je mag altijd werken, voor elke werkgever"
+     ],
+     [
+      "c",
+      "Je mag nooit werken in Nederland"
+     ],
+     [
+      "d",
+      "Je mag werken als je zelf een TWV koopt bij de gemeente"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A3",
+    "prompt": "Je bent 17. Wat is vanaf 1 januari 2027 je minimumloon per uur?",
+    "options": [
+     [
+      "a",
+      "€ 4,59"
+     ],
+     [
+      "b",
+      "€ 6,12"
+     ],
+     [
+      "c",
+      "€ 7,65"
+     ],
+     [
+      "d",
+      "€ 9,56"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "A4",
+    "prompt": "Op je loonstrook staan te weinig uren. Wat doe je eerst?",
+    "options": [
+     [
+      "a",
+      "Je stopt meteen met werken"
+     ],
+     [
+      "b",
+      "Je praat eerst met je werkgever"
+     ],
+     [
+      "c",
+      "Je belt meteen de politie"
+     ],
+     [
+      "d",
+      "Je doet niets, het klopt vast wel"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Je verhuist. Uiterlijk wanneer geef je je nieuwe adres door aan de gemeente?",
+    "options": [
+     [
+      "a",
+      "Uiterlijk 5 dagen na de verhuizing"
+     ],
+     [
+      "b",
+      "Uiterlijk 3 maanden na de verhuizing"
+     ],
+     [
+      "c",
+      "Pas als je 18 bent"
+     ],
+     [
+      "d",
+      "Uiterlijk 1 jaar na de verhuizing"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Tim is 15. Mag hij afwassen in de keuken van een restaurant waar bier wordt geschonken?",
+    "options": [
+     [
+      "a",
+      "Ja, in de keuken mag dat"
+     ],
+     [
+      "b",
+      "Nee, in een restaurant mag je met 15 niet werken"
+     ],
+     [
+      "c",
+      "Ja, maar alleen als hij 16 is"
+     ],
+     [
+      "d",
+      "Nee, afwassen is gevaarlijk werk"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "Op een verblijfsdocument staat: Arbeid vrij toegestaan. TWV niet vereist. Wat betekent dat?",
+    "options": [
+     [
+      "a",
+      "Je mag alleen werken als je werkgever een TWV heeft"
+     ],
+     [
+      "b",
+      "Je mag werken, de werkgever hoeft geen TWV"
+     ],
+     [
+      "c",
+      "Je mag niet werken"
+     ],
+     [
+      "d",
+      "Je mag alleen in de vakantie werken"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je bent 15. Wat is vanaf 1 januari 2027 je minimumloon per uur?",
+    "options": [
+     [
+      "a",
+      "€ 4,59"
+     ],
+     [
+      "b",
+      "€ 6,12"
+     ],
+     [
+      "c",
+      "€ 7,65"
+     ],
+     [
+      "d",
+      "€ 3,50"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je werkgever betaalt te weinig. Je praat met hem, maar hij lost het niet op. Waar meld je het?",
+    "options": [
+     [
+      "a",
+      "Bij de gemeente"
+     ],
+     [
+      "b",
+      "Bij de Nederlandse Arbeidsinspectie"
+     ],
+     [
+      "c",
+      "Bij de zorgverzekeraar van je werkgever"
+     ],
+     [
+      "d",
+      "Bij de bank"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XB",
+    "prompt": "Lina is 16. Ze gaat naar de tandarts voor een controle. Wie betaalt dat?",
+    "options": [
+     [
+      "a",
+      "De basisverzekering, want Lina is jonger dan 18"
+     ],
+     [
+      "b",
+      "Lina zelf, want een controle zit nooit in de verzekering"
+     ],
+     [
+      "c",
+      "De school van Lina"
+     ],
+     [
+      "d",
+      "De gemeente"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "leeftijd",
+   "title": "Hoe oud ben je?",
+   "where": "maandag 4 januari 2027",
+   "intro": "Sara is 15. Ze wil een bijbaan. Op de website van de gemeente Zeestad staan vacatures. Welk werk mag zij doen?",
+   "docs": {
+    "vacatures": {
+     "type": "table",
+     "title": "Vacatures in Zeestad",
+     "from": "Vacaturebank Zeestad (verzonnen)",
+     "rows": [
+      [
+       "v1",
+       "Vakkenvuller in de supermarkt",
+       "vanaf 15 jaar"
+      ],
+      [
+       "v2",
+       "Bediening in Café De Kade (er wordt bier geschonken)",
+       "vanaf 15 jaar"
+      ],
+      [
+       "v3",
+       "Afwassen in de keuken van Restaurant Zeezicht",
+       "vanaf 15 jaar"
+      ],
+      [
+       "v4",
+       "Werken met een machine in de fabriek",
+       "vanaf 15 jaar"
+      ]
+     ],
+     "note": "Verzonnen. De leeftijden in deze lijst kloppen niet altijd met de regels.",
+     "plain": "Vacature: een baan die vrij is. Bediening: eten en drinken brengen aan de tafels. Schenken: drinken in een glas doen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Ben je 13 of 14? Dan mag je alleen klusjes en licht werk doen. Bijvoorbeeld helpen bij het vakken vullen."
+     ],
+     [
+      "r2",
+      "Ben je 15? Dan mag je zelf licht werk doen. Je mag niet met of bij machines werken."
+     ],
+     [
+      "r3",
+      "Ben je 15? Dan mag je niet werken in een ruimte waar ze alcohol schenken. In de keuken werken mag wel."
+     ],
+     [
+      "r4",
+      "Ben je 16 of 17? Dan mag je bijna elk werk doen. Gevaarlijk werk mag niet."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "banen",
+     "short": "Welke banen voor 15",
+     "type": "multi",
+     "docs": [
+      "vacatures"
+     ],
+     "prompt": "Sara is 15. Welke banen uit de lijst mag zij doen?",
+     "legend": "Tik alle banen aan die mogen.",
+     "options": [
+      [
+       "a",
+       "Vakkenvuller in de supermarkt"
+      ],
+      [
+       "b",
+       "Bediening in Café De Kade"
+      ],
+      [
+       "c",
+       "Afwassen in de keuken"
+      ],
+      [
+       "d",
+       "Werken met een machine"
+      ]
+     ],
+     "correct": [
+      "a",
+      "c"
+     ],
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2 en 3. Wat mag niet met 15?",
+     "hint": "Niet bij machines en niet waar bier wordt geschonken.",
+     "explain": "Vakken vullen en afwassen in de keuken mogen. In de bediening van een café met bier en bij machines mag Sara met 15 niet werken.",
+     "sources": [
+      "roWerk15",
+      "opJongeren"
+     ]
+    },
+    {
+     "id": "broer",
+     "short": "Werk voor 13",
+     "type": "single",
+     "docs": [],
+     "situ": "Sara's broer Yusuf is 13.",
+     "prompt": "Welk werk mag Yusuf doen?",
+     "options": [
+      [
+       "a",
+       "Helpen bij het vakken vullen"
+      ],
+      [
+       "b",
+       "Werken in een fabriek"
+      ],
+      [
+       "c",
+       "Werken met een machine in de fabriek"
+      ],
+      [
+       "d",
+       "Helpen achter de bar in een café"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Wat mag je met 13?",
+     "hint": "Licht werk, zoals in regel 1.",
+     "explain": "Met 13 of 14 mag je alleen klusjes en licht werk doen, zoals helpen bij het vakken vullen. Een fabriek of een bar mag niet.",
+     "sources": [
+      "roWerk1314"
+     ]
+    },
+    {
+     "id": "zestien",
+     "short": "Wat verandert op 16",
+     "type": "single",
+     "docs": [],
+     "situ": "In maart wordt Sara 16.",
+     "prompt": "Wat verandert er dan?",
+     "options": [
+      [
+       "a",
+       "Ze mag bijna elk werk doen, maar geen gevaarlijk werk"
+      ],
+      [
+       "b",
+       "Ze mag nog steeds alleen klusjes doen"
+      ],
+      [
+       "c",
+       "Ze mag ook gevaarlijk werk doen, net als een volwassene"
+      ],
+      [
+       "d",
+       "Ze mag alleen nog in de keuken werken"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Wat mag je met 16?",
+     "hint": "Bijna elk werk, met één uitzondering.",
+     "explain": "Met 16 of 17 mag je bijna elk werk doen. Gevaarlijk werk mag pas als je ouder bent.",
+     "sources": [
+      "opJongeren"
+     ]
+    }
+   ],
+   "digit": "2",
+   "clue": "Het 1e cijfer: hoeveel banen uit de lijst mag Sara met 15 doen?",
+   "clueFull": true,
+   "clueDocs": [
+    "vacatures"
+   ],
+   "clueRetry": "Kijk nog eens naar je antwoord op de eerste vraag.",
+   "clueWrong": {
+    "4": "Niet alle banen mogen. Lees regel 2 en 3.",
+    "3": "Eén baan is met een machine. Lees regel 2."
+   },
+   "remember": "Met 13 of 14 alleen licht werk. Met 15 geen machines en geen ruimte met alcohol. Met 16 of 17 bijna alles, maar geen gevaarlijk werk.",
+   "teacherNote": "Zeg erbij: de vacatures zijn verzonnen, en de lijst klopt expres niet met de regels. Gespreksvraag: waarom gelden er voor jongeren strengere regels?",
+   "teacherDetail": "Rijksoverheid (Wat voor werk mag ik doen als ik 13 of 14 jaar ben?): alleen klusjes en licht, niet-industrieel werk, zoals helpen bij het vakken vullen; niet in een fabriek of met of bij machines. Ondernemersplein (Nieuwe regels voor werk door minderjarigen): 15-jarigen mogen zelfstandig licht werk doen, niet met of bij machines, en niet in de horeca in een ruimte waar alcohol wordt of kan worden geschonken (in de keuken werken mag wel); 16- en 17-jarigen mogen bijna elk soort werk doen, maar geen gevaarlijk werk. Werktijden en pauzes per leeftijd laat de les weg; zie de les Je rechten op je werk. Voor 13- en 14-jarigen geldt ook: niet werken in een ruimte waar alcohol wordt geschonken (Ondernemersplein).",
+   "discuss": [
+    "Welke bijbaan zou jij willen doen, en mag dat op jouw leeftijd?"
+   ]
+  },
+  {
+   "id": "papieren",
+   "title": "Mag jij werken?",
+   "where": "dinsdag 2 maart 2027",
+   "intro": "Sara heeft een baan als vakkenvuller. De werkgever vraagt om haar papieren. In het verhaal wil ook Ali werken. Hij heeft een verblijfsdocument.",
+   "docs": {
+    "achterkant": {
+     "type": "table",
+     "title": "Wat kan er op de achterkant van een verblijfsdocument staan?",
+     "from": "Korter gemaakt van de Nederlandse Arbeidsinspectie",
+     "rows": [
+      [
+       "t1",
+       "Arbeid vrij toegestaan. TWV niet vereist.",
+       "Je mag werken. Je werkgever hoeft geen TWV te regelen."
+      ],
+      [
+       "t2",
+       "Arbeid wel toegestaan. TWV vereist.",
+       "Je mag alleen werken als je werkgever een TWV heeft."
+      ],
+      [
+       "t3",
+       "Arbeid niet toegestaan.",
+       "Je mag niet werken in loondienst."
+      ]
+     ],
+     "note": "Korter gemaakt. Er zijn nog meer teksten.",
+     "plain": "Verblijfsdocument: een pas die laat zien dat je in Nederland mag wonen. TWV: tewerkstellingsvergunning, een vergunning die je werkgever moet hebben. Loondienst: werken voor een baas die je loon betaalt. UWV: de organisatie van de overheid voor werk en uitkeringen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Je werkgever mag een kopie van je identiteitsbewijs maken."
+     ],
+     [
+      "r2",
+      "Heb je een verblijfsdocument? Dan staat op de achterkant of je mag werken."
+     ],
+     [
+      "r3",
+      "Staat er TWV vereist? Dan mag je alleen werken als je werkgever een TWV heeft. De werkgever vraagt die aan bij het UWV."
+     ],
+     [
+      "r4",
+      "Weet je niet zeker of je mag werken? Vraag het je mentor of begeleider voordat je begint."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "vrij",
+     "short": "Arbeid vrij",
+     "type": "single",
+     "docs": [
+      "achterkant"
+     ],
+     "situ": "Op Ali's verblijfsdocument staat: Arbeid vrij toegestaan. TWV niet vereist.",
+     "prompt": "Mag Ali werken?",
+     "options": [
+      [
+       "a",
+       "Ja, en zijn werkgever hoeft geen TWV te regelen"
+      ],
+      [
+       "b",
+       "Nee, want hij heeft voor elk werk altijd een TWV nodig"
+      ],
+      [
+       "c",
+       "Ja, maar alleen in de vakantie"
+      ],
+      [
+       "d",
+       "Nee, hij moet eerst 18 zijn"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "doc": "achterkant",
+      "lines": [
+       "t1"
+      ]
+     },
+     "retry": "Zoek de tekst van Ali in de tabel.",
+     "hint": "Kijk naar de eerste regel van de tabel.",
+     "explain": "Arbeid vrij toegestaan betekent dat Ali mag werken. Zijn werkgever hoeft geen TWV te regelen.",
+     "sources": [
+      "nlaVerblijf",
+      "indModel2020"
+     ]
+    },
+    {
+     "id": "twv",
+     "short": "TWV vereist",
+     "type": "single",
+     "docs": [
+      "achterkant"
+     ],
+     "situ": "Bij Ali's neef Omar staat: Arbeid wel toegestaan. TWV vereist.",
+     "prompt": "Wat is nodig voordat Omar kan werken?",
+     "options": [
+      [
+       "a",
+       "Zijn werkgever vraagt een TWV aan bij het UWV"
+      ],
+      [
+       "b",
+       "Zijn moeder vraagt een TWV aan bij de gemeente Zeestad"
+      ],
+      [
+       "c",
+       "Niets, hij mag gewoon meteen werken"
+      ],
+      [
+       "d",
+       "Hij vraagt eerst een DigiD aan bij de bank"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Wie vraagt de TWV aan?",
+     "hint": "De werkgever staat in regel 3.",
+     "explain": "Bij TWV vereist moet de werkgever eerst een TWV hebben. Die vraagt de werkgever aan bij het UWV.",
+     "sources": [
+      "nlaVerblijf",
+      "roTwv"
+     ]
+    },
+    {
+     "id": "werkgever",
+     "short": "Kopie voor de werkgever",
+     "type": "single",
+     "docs": [],
+     "situ": "De supermarkt wil een kopie van Sara's ID-kaart.",
+     "prompt": "Wat doet Sara?",
+     "options": [
+      [
+       "a",
+       "Ze geeft hem. Een werkgever mag een kopie maken."
+      ],
+      [
+       "b",
+       "Ze geeft niets, want een ID-kaart is altijd geheim."
+      ],
+      [
+       "c",
+       "Ze geeft alleen haar pincode."
+      ],
+      [
+       "d",
+       "Ze geeft alleen de code van haar DigiD."
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Mag een werkgever een kopie maken?",
+     "hint": "Regel 1 gaat over je identiteitsbewijs.",
+     "explain": "Een werkgever mag een kopie van je identiteitsbewijs maken. Je pincode en je DigiD geef je nooit.",
+     "sources": [
+      "rdwKopie"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "Het 2e cijfer: hoeveel verschillende teksten staan er in de tabel?",
+   "clueFull": true,
+   "clueDocs": [
+    "achterkant"
+   ],
+   "clueRetry": "Tel de regels in de tabel nog eens.",
+   "clueWrong": {
+    "2": "Tel ook de laatste regel van de tabel.",
+    "4": "Tel alleen de regels in de tabel."
+   },
+   "remember": "Op je verblijfsdocument staat of je mag werken. Bij TWV vereist moet je werkgever een TWV hebben. Twijfel je? Vraag het eerst.",
+   "teacherNote": "Let op: vraag niemand naar zijn verblijfsdocument of status. Praat alleen over Ali en Omar uit het verhaal. Gespreksvraag: waarom wil een werkgever weten wie je bent?",
+   "teacherDetail": "IND (Verblijfsdocument model 2020): op de achterkant, onder Opmerkingen, staat of je mag werken in Nederland. Nederlandse Arbeidsinspectie (Overzicht van voorwaarden op een verblijfsdocument): Arbeid vrij toegestaan, TWV niet vereist = mag zonder meer werken; Arbeid wel toegestaan, TWV vereist = alleen met een TWV van de werkgever; Arbeid niet toegestaan = mag niet werken. De werkgever vraagt de TWV aan bij het UWV (Rijksoverheid). Voor asielzoekers gelden aparte regels: werken kan pas als de asielaanvraag minstens 6 maanden in behandeling is en de werkgever een TWV heeft; sinds 12 juni 2026 mogen sommige asielzoekers, bijvoorbeeld uit veilige landen, niet meer werken (Rijksoverheid, Mogen asielzoekers werken?). Leg dat niet aan de klas uit; verwijs een leerling met vragen naar de begeleider. RDW (Identificeren met het rijbewijs): onder meer werkgevers en banken mogen een kopie van je identiteitsbewijs maken.",
+   "discuss": [
+    "Wie kun je op school vragen of je mag werken?"
+   ]
+  },
+  {
+   "id": "contract",
+   "title": "Je contract",
+   "where": "vrijdag 5 maart 2027",
+   "intro": "Sara is nu 16. Ze krijgt een contract van Supermarkt Zeeland. Ze leest het samen met haar mentor.",
+   "docs": {
+    "contract": {
+     "type": "contract",
+     "title": "Arbeidscontract (stukje)",
+     "parties": "Supermarkt Zeeland (verzonnen) en Sara Haddad",
+     "articles": [
+      [
+       "c1",
+       "Functie",
+       "Vakkenvuller."
+      ],
+      [
+       "c2",
+       "Uren",
+       "6 uur per week, op zaterdag."
+      ],
+      [
+       "c3",
+       "Loon",
+       "€ 6,12 bruto per uur."
+      ],
+      [
+       "c4",
+       "Duur",
+       "3 maanden, van 6 maart tot en met 5 juni 2027."
+      ],
+      [
+       "c5",
+       "Proeftijd",
+       "1 maand."
+      ]
+     ],
+     "note": "Verzonnen en korter gemaakt. Elk contract is anders.",
+     "plain": "Contract: een afspraak op papier tussen jou en je werkgever. Bruto: je loon voordat er belasting af gaat. Proeftijd: een tijd waarin je werkgever je meteen kan laten stoppen. Minimumloon: het laagste loon dat je werkgever mag betalen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Je werkgever betaalt minstens het minimumloon voor jouw leeftijd."
+     ],
+     [
+      "r2",
+      "Het minimumloon per uur is vanaf 1 januari 2027: 15 jaar € 4,59, 16 jaar € 6,12, 17 jaar € 7,65."
+     ],
+     [
+      "r3",
+      "Is je contract 6 maanden of korter? Dan mag er geen proeftijd in."
+     ],
+     [
+      "r4",
+      "Bruto is je loon voordat er belasting af gaat. Netto is wat op je rekening komt."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "minimum",
+     "short": "Minimumloon 16",
+     "type": "single",
+     "docs": [],
+     "prompt": "Sara is 16. Wat is vanaf 1 januari 2027 haar minimumloon per uur?",
+     "options": [
+      [
+       "a",
+       "€ 4,59"
+      ],
+      [
+       "b",
+       "€ 6,12"
+      ],
+      [
+       "c",
+       "€ 7,65"
+      ],
+      [
+       "d",
+       "€ 9,56"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Zoek 16 jaar.",
+     "hint": "Kijk achter 16 jaar in regel 2.",
+     "explain": "Met 16 jaar is het minimumloon vanaf 1 januari 2027 € 6,12 per uur. Het contract geeft precies dat bedrag.",
+     "sources": [
+      "rMinimumloon2027"
+     ]
+    },
+    {
+     "id": "proeftijd",
+     "short": "Proeftijd",
+     "type": "single",
+     "docs": [
+      "contract"
+     ],
+     "prompt": "Wat klopt er niet in het contract?",
+     "options": [
+      [
+       "a",
+       "Het loon is te laag"
+      ],
+      [
+       "b",
+       "Er mag geen proeftijd in, want het duurt 3 maanden"
+      ],
+      [
+       "c",
+       "Er staan te veel uren in"
+      ],
+      [
+       "d",
+       "Het loon per uur is te hoog voor iemand van 16 jaar"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3 en kijk naar c4 en c5.",
+     "hint": "Hoe lang duurt het contract? Kijk naar c4.",
+     "explain": "Het contract duurt 3 maanden, dus er mag geen proeftijd in. De proeftijd van 1 maand geldt niet.",
+     "sources": [
+      "rProeftijd"
+     ]
+    },
+    {
+     "id": "week",
+     "short": "Loon per week",
+     "type": "single",
+     "docs": [
+      "contract"
+     ],
+     "prompt": "Hoeveel verdient Sara per zaterdag bruto?",
+     "options": [
+      [
+       "a",
+       "€ 6,12"
+      ],
+      [
+       "b",
+       "€ 36,72"
+      ],
+      [
+       "c",
+       "€ 61,20"
+      ],
+      [
+       "d",
+       "€ 27,54"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "doc": "contract",
+      "lines": [
+       "c2",
+       "c3"
+      ]
+     },
+     "retry": "Kijk naar de uren en het loon per uur.",
+     "hint": "6 uur keer € 6,12.",
+     "explain": "6 uur keer € 6,12 is € 36,72 bruto. Netto kan iets minder zijn.",
+     "sourceNone": true
+    }
+   ],
+   "digit": "6",
+   "clue": "Het 3e cijfer: hoeveel uur per week werkt Sara volgens het contract?",
+   "clueFull": true,
+   "clueDocs": [
+    "contract"
+   ],
+   "clueRetry": "Lees artikel c2 nog eens.",
+   "clueWrong": {
+    "5": "Lees artikel c2: hoeveel uur?",
+    "1": "Het gaat om uren, niet om maanden."
+   },
+   "remember": "Kijk in je contract naar je uren, je loon en de duur. Je krijgt minstens het minimumloon. Contract van 6 maanden of korter: geen proeftijd.",
+   "teacherNote": "Zeg erbij: de supermarkt en het contract zijn verzonnen. Gespreksvraag: wat vraag je je werkgever als je iets in je contract niet snapt?",
+   "teacherDetail": "Rijksoverheid (Bedragen minimumloon 2027): minimumloon per uur vanaf 1 januari 2027 voor 15 jaar € 4,59, 16 jaar € 6,12, 17 jaar € 7,65 (18 jaar € 9,56); de bedragen veranderen meestal op 1 juli, dus de les is geldig tot 30 juni 2027. Rijksoverheid (Hoelang duurt een proeftijd?): in een contract van 6 maanden of korter mag geen proeftijd staan. Bruto en netto: hoeveel er netto overblijft, hangt af van de loonheffing en de loonheffingskorting; dat laat de les weg.",
+   "discuss": [
+    "Wat doe je als je iets in je contract niet begrijpt?"
+   ]
+  },
+  {
+   "id": "loon",
+   "title": "Je loonstrook",
+   "where": "maandag 31 mei 2027",
+   "intro": "Sara heeft in mei 5 zaterdagen gewerkt. Elke zaterdag 6 uur. Nu krijgt ze haar loonstrook van mei.",
+   "docs": {
+    "strook": {
+     "type": "table",
+     "title": "Loonstrook mei 2027",
+     "from": "Supermarkt Zeeland (verzonnen)",
+     "rows": [
+      [
+       "l1",
+       "Gewerkte uren",
+       "24 uur"
+      ],
+      [
+       "l2",
+       "Uurloon",
+       "€ 6,12"
+      ],
+      [
+       "l3",
+       "Brutoloon",
+       "€ 146,88"
+      ],
+      [
+       "l4",
+       "Loonheffing",
+       "€ 0,00"
+      ],
+      [
+       "l5",
+       "Nettoloon",
+       "€ 146,88"
+      ]
+     ],
+     "note": "Verzonnen en korter gemaakt.",
+     "plain": "Loonstrook: een overzicht van je loon. Loonheffing: belasting en premies. Je werkgever haalt die van je loon af. Nettoloon: het geld dat op je rekening komt. Arbeidsinspectie: de overheid die let op de regels voor werk."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Kijk je loonstrook altijd na: gewerkte uren, brutoloon, loonheffing en nettoloon."
+     ],
+     [
+      "r2",
+      "Klopt er iets niet? Praat eerst met je werkgever."
+     ],
+     [
+      "r3",
+      "Lost je werkgever het niet op? Meld het bij de Nederlandse Arbeidsinspectie."
+     ],
+     [
+      "r4",
+      "Schrijf zelf op hoeveel uur je werkt. Dan kun je het nakijken."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "uren",
+     "short": "Hoeveel uur gewerkt",
+     "type": "single",
+     "docs": [],
+     "prompt": "Hoeveel uur heeft Sara in mei echt gewerkt?",
+     "options": [
+      [
+       "a",
+       "In totaal 24 uur"
+      ],
+      [
+       "b",
+       "In totaal 30 uur"
+      ],
+      [
+       "c",
+       "In totaal 36 uur"
+      ],
+      [
+       "d",
+       "In totaal 6 uur"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees de inleiding nog eens: hoeveel zaterdagen en hoeveel uur?",
+     "hint": "5 zaterdagen keer 6 uur.",
+     "explain": "5 zaterdagen keer 6 uur is 30 uur.",
+     "sourceNone": true
+    },
+    {
+     "id": "fout",
+     "short": "Wat klopt er niet",
+     "type": "single",
+     "docs": [
+      "strook"
+     ],
+     "prompt": "Wat klopt er niet op de loonstrook?",
+     "options": [
+      [
+       "a",
+       "Er staan 24 uur, maar ze werkte er 30"
+      ],
+      [
+       "b",
+       "Het uurloon is te laag voor 16 jaar"
+      ],
+      [
+       "c",
+       "Er staan 24 uur, maar ze werkte er 18"
+      ],
+      [
+       "d",
+       "Het uurloon is te hoog voor 16 jaar"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "doc": "strook",
+      "lines": [
+       "l1"
+      ]
+     },
+     "retry": "Vergelijk regel l1 met wat Sara echt werkte.",
+     "hint": "Kijk naar de gewerkte uren.",
+     "explain": "Sara werkte 30 uur, maar op de loonstrook staan er 24. Er mist dus loon.",
+     "sources": [
+      "rOnderbetaald"
+     ]
+    },
+    {
+     "id": "eerst",
+     "short": "Wat doet Sara eerst",
+     "type": "single",
+     "docs": [],
+     "prompt": "Wat doet Sara eerst?",
+     "options": [
+      [
+       "a",
+       "Ze praat eerst met haar werkgever"
+      ],
+      [
+       "b",
+       "Ze stopt meteen met werken"
+      ],
+      [
+       "c",
+       "Ze belt meteen de politie"
+      ],
+      [
+       "d",
+       "Ze meldt het meteen bij de Arbeidsinspectie"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2 en 3. Wat doe je eerst?",
+     "hint": "Regel 2 komt voor regel 3.",
+     "explain": "Eerst praat Sara met haar werkgever. Lost hij het niet op, dan meldt ze het bij de Nederlandse Arbeidsinspectie.",
+     "sources": [
+      "rOnderbetaald"
+     ]
+    }
+   ],
+   "digit": "6",
+   "clue": "Het 4e cijfer: hoeveel uur mist er op de loonstrook?",
+   "clueFull": true,
+   "clueDocs": [
+    "strook"
+   ],
+   "clueRetry": "Reken nog eens: 30 min 24.",
+   "clueWrong": {
+    "4": "Reken 30 min 24.",
+    "5": "Reken 30 min 24 nog eens."
+   },
+   "remember": "Schrijf je uren op en kijk je loonstrook na. Klopt het niet? Eerst je werkgever, dan de Nederlandse Arbeidsinspectie.",
+   "teacherNote": "Zeg erbij: de loonstrook is verzonnen. Hoeveel loonheffing je betaalt, verschilt per persoon. Gespreksvraag: hoe zeg je tegen je werkgever dat er uren missen?",
+   "teacherDetail": "Rijksoverheid (Wat kan ik doen als ik minder loon krijg dan het wettelijk minimumloon?): praat eerst met de werkgever; lost die het niet op, meld het dan bij de Nederlandse Arbeidsinspectie. Dat de loonheffing op de verzonnen loonstrook € 0 is, komt doordat de werkgever de loonheffingskorting toepast bij een klein loon; dat is een voorbeeld, geen regel. Zie voor loonheffing de les Je eerste bijbaan.",
+   "discuss": [
+    "Waarom is het handig om zelf je uren op te schrijven?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Welk werk mag je met 15 niet doen?",
+  "Waar zie je of je mag werken als je een verblijfsdocument hebt?",
+  "Wat doe je als je loon niet klopt?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik een bijbaan zoek",
+   "ik een contract krijg",
+   "ik mijn loonstrook krijg"
+  ],
+  "then": [
+   "kijk ik eerst welk werk ik mag doen op mijn leeftijd",
+   "lees ik het samen met iemand die ik vertrouw",
+   "kijk ik mijn uren en mijn loon na"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "een maand"
+  ]
+ },
+ "slip": {
+  "title": "Mijn bijbaan",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Mijn leeftijd en mijn minimumloon per uur:",
+    "lines": 1
+   },
+   {
+    "label": "Werk dat ik wil doen:",
+    "lines": 1
+   },
+   {
+    "label": "Mijn uren deze week:",
+    "lines": 1
+   },
+   {
+    "label": "Wie ik om hulp kan vragen:",
+    "lines": 1
+   }
+  ],
+  "footer": "Hulp: je mentor of begeleider, je werkgever en de Nederlandse Arbeidsinspectie."
+ },
+ "teacher": {
+  "level": "ISK, entree en vmbo, eenvoudig Nederlands (A2 tot B1)",
+  "audience": [
+   "Voor de ISK, de entreeopleiding en vmbo 3 en 4: leerlingen van ongeveer 15 tot 18 jaar die een bijbaan willen. Het gaat over welk werk je mag doen op je leeftijd, de papieren voor je werkgever, je contract en je loonstrook. De teksten zijn kort, met Leeshulp.",
+   "Alle regels komen van de Rijksoverheid, de IND, het Ondernemersplein, de RDW en de Nederlandse Arbeidsinspectie, gecontroleerd op 4 december 2026. De mensen, de bedrijven en de loonstrook zijn verzonnen.",
+   "De les is nieuw en nog niet in een klas gegeven. Ze is nog niet getest met ISK-leerlingen."
+  ],
+  "goal": "1. De leerling weet welk werk je mag doen met 13 of 14, met 15 en met 16 of 17. 2. De leerling weet dat op een verblijfsdocument staat of je mag werken en wat TWV vereist betekent. 3. De leerling kan in een contract de uren, het loon en de duur vinden, kent het minimumloon voor zijn leeftijd en weet dat een contract van 6 maanden of korter geen proeftijd heeft. 4. De leerling kijkt zijn loonstrook na en weet wat hij doet als die niet klopt. De les past bij de ISK, de entreeopleiding, burgerschap in het mbo en het mentoruur.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Vanaf welke leeftijd mag je werken? Wat staat er in een contract? Vraag niet naar papieren of verblijfsstatus. Schrijf kort op het bord wat de klas al weet."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Wijs op de knop Leeshulp. Deel de papiertjes \"Mijn bijbaan\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 7,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 7,
+    "to": 29,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 29,
+    "title": "Stop",
+    "text": "Op minuut 29 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem de hulp: de mentor of begeleider, de werkgever en de Nederlandse Arbeidsinspectie. Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 29,
+    "to": 32,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 32,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar papieren of eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn bijbaan",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 29."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn bijbaan\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller. Geef bij de ISK gerust meer tijd of laat tweetallen na 2 kamers stoppen.",
+  "care": [
+   "Niet elke leerling mag werken. Vraag niet naar papieren of verblijfsstatus. Praat alleen over Sara, Ali en Omar uit het verhaal.",
+   "Voor asielzoekers gelden aparte regels voor werk, en die zijn in 2026 veranderd. Leg die niet aan de klas uit. Verwijs een leerling met vragen naar zijn begeleider.",
+   "Vertelt een leerling dat hij te weinig loon krijgt of werkt zonder papieren? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs op de mentor of de zorgcoördinator."
+  ],
+  "faq": [
+   {
+    "q": "Hoeveel uur mag een 15-jarige werken?",
+    "a": "Dat staat niet in deze les. Zie de les Je rechten op je werk en Rijksoverheid, Hoeveel uur mag ik werken als ik 15 jaar ben?"
+   },
+   {
+    "q": "Heeft een 13- of 14-jarige recht op minimumloon?",
+    "a": "Nee. Voor 13 en 14 jaar is er geen minimumloon (Ondernemersplein). Vanaf 15 jaar wel."
+   },
+   {
+    "q": "Wie vraagt de TWV aan?",
+    "a": "De werkgever, bij het UWV (Rijksoverheid). De leerling zelf kan dat niet."
+   },
+   {
+    "q": "Mogen asielzoekers werken?",
+    "a": "Soms. De asielaanvraag moet minstens 6 maanden in behandeling zijn en de werkgever moet een TWV hebben. Sinds 12 juni 2026 mogen sommige asielzoekers, bijvoorbeeld uit veilige landen, niet meer werken (Rijksoverheid, Mogen asielzoekers werken?). Verwijs naar de begeleider."
+   },
+   {
+    "q": "Waarom staat er € 0 loonheffing op de loonstrook?",
+    "a": "Bij een klein loon blijft er door de loonheffingskorting vaak weinig of geen loonheffing over. Dat verschilt per persoon; de loonstrook in de les is verzonnen."
+   },
+   {
+    "q": "Mag een werkgever een kopie van mijn ID maken?",
+    "a": "Ja. Een werkgever mag dat, net als een bank (RDW). Andere organisaties mogen dat lang niet altijd."
+   }
+  ],
+  "closing": "Noem één ding dat Sara in haar contract of op haar loonstrook moest nakijken.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Welke banen voor 15",
+     "Vakkenvuller en afwassen in de keuken"
+    ],
+    [
+     "1",
+     "Werk voor 13",
+     "Helpen bij het vakken vullen"
+    ],
+    [
+     "1",
+     "Wat verandert op 16",
+     "Ze mag bijna elk werk doen, maar geen gevaarlijk werk"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**2** (2 banen mogen met 15)"
+    ],
+    [
+     "2",
+     "Arbeid vrij",
+     "Ja, en zijn werkgever hoeft geen TWV te regelen"
+    ],
+    [
+     "2",
+     "TWV vereist",
+     "Zijn werkgever vraagt een TWV aan bij het UWV"
+    ],
+    [
+     "2",
+     "Kopie voor de werkgever",
+     "Ze geeft hem. Een werkgever mag een kopie maken."
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**3** (3 teksten in de tabel)"
+    ],
+    [
+     "3",
+     "Minimumloon 16",
+     "€ 6,12"
+    ],
+    [
+     "3",
+     "Proeftijd",
+     "Er mag geen proeftijd in, want het duurt 3 maanden"
+    ],
+    [
+     "3",
+     "Loon per week",
+     "€ 36,72"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**6** (6 uur per week)"
+    ],
+    [
+     "4",
+     "Hoeveel uur gewerkt",
+     "In totaal 30 uur"
+    ],
+    [
+     "4",
+     "Wat klopt er niet",
+     "Er staan 24 uur, maar ze werkte er 30"
+    ],
+    [
+     "4",
+     "Wat doet Sara eerst",
+     "Ze praat eerst met haar werkgever"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**6** (30 min 24 uur)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**2366**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 nee, niet waar alcohol wordt geschonken; A2 alleen met een TWV van de werkgever; A3 € 7,65; A4 eerst met je werkgever praten. Vorm B: B1 ja, in de keuken mag dat; B2 je mag werken en de werkgever hoeft geen TWV te regelen; B3 € 4,59; B4 bij de Nederlandse Arbeidsinspectie. Controlevragen: XA uiterlijk 5 dagen na de verhuizing; XB de basisverzekering (tandarts onder 18).",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "roWerk1314": {
+   "name": "Rijksoverheid, Wat voor werk mag ik doen als ik 13 of 14 jaar ben?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/bijbaan-vakantiewerk-en-stage-door-jongeren/vraag-en-antwoord/wat-voor-werk-13-of-14-jaar",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "roWerk15": {
+   "name": "Rijksoverheid, Werken als je 15 jaar bent",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/bijbaan-vakantiewerk-en-stage-door-jongeren/werken-als-je-15-jaar-bent",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "opJongeren": {
+   "name": "Ondernemersplein, Nieuwe regels voor werk door minderjarigen",
+   "url": "https://ondernemersplein.overheid.nl/nieuwe-regels-voor-werk-door-minderjarigen",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "indModel2020": {
+   "name": "IND, Verblijfsdocument model 2020 (gegevens op de achterkant)",
+   "url": "https://ind.nl/nl/vreemdelingendocumenten/verblijfsdocument-model-2020",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "nlaVerblijf": {
+   "name": "Nederlandse Arbeidsinspectie, Overzicht van voorwaarden op een verblijfsdocument",
+   "url": "https://www.nlarbeidsinspectie.nl/binaries/nlarbeidsinspectie/documenten/publicaties/2019/05/24/overzicht-van-voorwaarden-op-een-verblijfsdocument/Overzicht+van+voorwaarden+op+een+verblijfsdocument.pdf",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "roTwv": {
+   "name": "Rijksoverheid, Mogen asielzoekers werken? (tewerkstellingsvergunning via het UWV)",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/asielbeleid/vraag-en-antwoord/mogen-asielzoekers-werken",
+   "checked": "2026-12-04",
+   "until": "Re-check before each use: rules changed on 12 June 2026"
+  },
+  "rdwKopie": {
+   "name": "RDW, Identificeren met het rijbewijs (kopie: werkgevers en banken mogen dat)",
+   "url": "https://www.rdw.nl/het-rijbewijs/over-het-rijbewijs/identificeren-met-het-rijbewijs",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "rMinimumloon2027": {
+   "name": "Rijksoverheid, bedragen minimumloon 2027",
+   "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+   "checked": "2026-12-04",
+   "until": "Valid for 2027 (until 30 June 2027 for July changes)"
+  },
+  "rProeftijd": {
+   "name": "Rijksoverheid, hoelang duurt een proeftijd",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/hoelang-duurt-een-proeftijd",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "rOnderbetaald": {
+   "name": "Rijksoverheid, wat kan ik doen als ik minder loon krijg dan het wettelijk minimumloon",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/minimumloon/wat-kan-ik-doen-als-ik-minder-loon-krijg-dan-het-wettelijk-minimumloon",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  }
+ },
+ "fast": {
+  "q": "Je vriend is 15 en krijgt een baan aangeboden achter de bar van een café. Wat zeg je tegen hem, en wat moet hij nakijken als hij wel ergens anders gaat werken?",
+  "a": "Met 15 mag hij niet werken in een ruimte waar alcohol wordt geschonken; in de keuken mag wel. Bij een andere baan kijkt hij zijn contract en loonstrook na: uren, loon (minstens het minimumloon) en de duur."
+ }
+}

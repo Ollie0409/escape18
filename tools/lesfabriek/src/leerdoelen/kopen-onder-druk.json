@@ -1,0 +1,249 @@
+{
+ "slug": "kopen-onder-druk",
+ "titel": "Kopen onder druk",
+ "niveau": "havo 4 en 5, vwo 5 en 6, mbo niveau 2 tot en met 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: weerbaar zijn bij uitgaven (Nibud, competentie 3). Mentoruur heeft geen eigen programma."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: havo B (schaarste, schoolexamen) en E1 (lenen); vwo E1 (consumentenkrediet)."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: mbo, economische dimensie (consument, media); WVO art. 2.2 noemt geen geldzaken."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Weten dat een influencer moet laten zien dat iets reclame is als hij of zij geld, korting of een gratis product krijgt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "je weerbaar opstellen tegen reclame, de invloed van anderen (sociale druk) en andere verleidingen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "aanbiedingen kritisch beoordelen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "je weerbaar opstellen tegenover reclame, sociale druk en andere verleidingen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "economische dimensie: consument, invloed van media op het bestedingspatroon (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo, vwo en vmbo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    }
+   ]
+  },
+  {
+   "doel": "Weten dat een afteltimer alleen mag als de aanbieding echt stopt, en dat je bij online kopen meestal 14 dagen bedenktijd hebt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "aanbiedingen kritisch beoordelen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "op de hoogte zijn van retourvoorwaarden bij online aankopen (deels)",
+     "niveau": "12 t/m 14 jaar",
+     "bron": "nibud",
+     "pagina": "p. 18"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "je rechten en plichten als consument kennen",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "een beroep doen op je rechten als consument (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "economische dimensie: consument, invloed van media op het bestedingspatroon (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "De vier Nibud-vragen gebruiken om zelf te kiezen, ook onder groepsdruk.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "je weerbaar opstellen tegen reclame, de invloed van anderen (sociale druk) en andere verleidingen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "vaststellen of je een bepaalde aankoop kunt betalen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "prioriteiten stellen in je uitgaven",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "prioriteiten aanbrengen op basis van noodzakelijkheid en persoonlijke behoeften",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "je weerbaar opstellen tegenover reclame, sociale druk en andere verleidingen",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "B Concept schaarste: beperkte middelen dwingen tot keuzes (schoolexamen, deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 11"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "economische dimensie: consument, invloed van media op het bestedingspatroon (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Weten dat achteraf betalen een schuld is tot je betaalt en dat te laat betalen extra kosten kan geven.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de financiële gevolgen benoemen van kopen op afbetaling en achteraf betalen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "begrijpen dat er een schuld of boete ontstaat als je een rekening te laat betaalt",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "rekening houden met de gevolgen van kopen op afbetaling en achteraf betalen",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "overzicht houden op nog te betalen bedragen (bij bijvoorbeeld achteraf betalen)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd: lenen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil: consumentenkrediet (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    }
+   ]
+  }
+ ],
+ "noot": "De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "bronnen": {
+  "burgerschapMbo": {
+   "titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap",
+   "url": "https://wetten.overheid.nl/BWBR0027963/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "burgerschapWvo": {
+   "titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)",
+   "url": "https://wetten.overheid.nl/BWBR0044212/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

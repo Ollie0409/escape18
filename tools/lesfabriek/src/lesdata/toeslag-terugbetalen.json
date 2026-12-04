@@ -1,0 +1,1491 @@
+{
+ "slug": "toeslag-terugbetalen",
+ "title": "Je eerste belastingjaar: toeslag en aangifte",
+ "lead": "Zorgtoeslag is een voorschot. Geef wijzigingen door, reken het verschil uit en herken nepberichten.",
+ "fictional": "Fenna, de bakkerij, de schermen, de sms en de bedragen zijn verzonnen. De regels zijn echt. De les zegt niet of toeslagen goed of slecht zijn.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-04",
+ "validUntil": "2027-08-31",
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Je krijgt elke maand zorgtoeslag. Wat is dat geld?",
+    "options": [
+     [
+      "a",
+      "Een gift die je altijd mag houden"
+     ],
+     [
+      "c",
+      "Een voorschot dat kan veranderen"
+     ],
+     [
+      "b",
+      "Loon van de overheid voor je werk"
+     ],
+     [
+      "d",
+      "Een bonus die vast blijft staan"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "A2",
+    "prompt": "Vanaf mei verdien je meer dan je schatte. Wat doe je?",
+    "options": [
+     [
+      "b",
+      "Wachten tot de definitieve berekening komt"
+     ],
+     [
+      "a",
+      "Je schatting aanpassen in Mijn toeslagen"
+     ],
+     [
+      "c",
+      "Je werkgever vragen het voor je te regelen"
+     ],
+     [
+      "d",
+      "Je aangifte volgend jaar aanpassen"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A3",
+    "prompt": "Je kreeg € 1.000 voorschot. Je had recht op € 700. Wat gebeurt er?",
+    "options": [
+     [
+      "c",
+      "Je betaalt € 300 terug"
+     ],
+     [
+      "a",
+      "Je krijgt € 300 erbij"
+     ],
+     [
+      "b",
+      "Je betaalt € 700 helemaal terug"
+     ],
+     [
+      "d",
+      "Je betaalt € 1.000 helemaal terug"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "A4",
+    "prompt": "Je krijgt een sms: \"Betaal vandaag nog € 300 via deze link, anders volgt een boete.\" Wat doe je?",
+    "options": [
+     [
+      "c",
+      "Je betaalt vandaag nog, dan komt er geen boete"
+     ],
+     [
+      "b",
+      "Je klikt niet en belt de BelastingTelefoon"
+     ],
+     [
+      "a",
+      "Je belt het nummer dat in de sms staat"
+     ],
+     [
+      "d",
+      "Je klikt op de link en logt in met DigiD"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Je huur is te hoog volgens de punten. Wat doe je eerst?",
+    "options": [
+     [
+      "a",
+      "De gemeente vragen de huur te verlagen"
+     ],
+     [
+      "b",
+      "Meteen naar de Huurcommissie gaan"
+     ],
+     [
+      "c",
+      "De huur niet meer betalen"
+     ],
+     [
+      "d",
+      "De verhuurder vragen om minder huur"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je vriendin krijgt elke maand € 90 zorgtoeslag. Wat is dat geld?",
+    "options": [
+     [
+      "b",
+      "Een bedrag dat voor altijd vaststaat"
+     ],
+     [
+      "c",
+      "Een voorschot op haar toeslag"
+     ],
+     [
+      "a",
+      "Een bonus van haar zorgverzekeraar"
+     ],
+     [
+      "d",
+      "Een gift van haar werkgever"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je tijdelijke baan stopt. Je verdient minder dan je schatte. Wat doe je?",
+    "options": [
+     [
+      "c",
+      "Wachten tot het einde van het jaar"
+     ],
+     [
+      "b",
+      "Je zorgverzekeraar bellen en het daar melden"
+     ],
+     [
+      "a",
+      "Je schatting aanpassen in Mijn toeslagen"
+     ],
+     [
+      "d",
+      "Je werkgever bellen en het daar melden"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je kreeg € 900 voorschot. Je had recht op € 650. Wat gebeurt er?",
+    "options": [
+     [
+      "b",
+      "Je krijgt € 250 erbij"
+     ],
+     [
+      "c",
+      "Je betaalt € 650 helemaal terug"
+     ],
+     [
+      "a",
+      "Je betaalt € 250 terug"
+     ],
+     [
+      "d",
+      "Je betaalt € 900 helemaal terug"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je krijgt een mail: \"Betaal binnen 2 uur via deze link, anders stopt je toeslag.\" Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Je betaalt snel via de link, zodat je toeslag blijft"
+     ],
+     [
+      "c",
+      "Je klikt niet en belt de BelastingTelefoon"
+     ],
+     [
+      "b",
+      "Je belt het nummer dat onderaan de mail staat"
+     ],
+     [
+      "d",
+      "Je klikt op de link en logt snel in met DigiD"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "XB",
+    "prompt": "Ravi krijgt een negatief bsa voor zijn opleiding. Wat mag hij wel?",
+    "options": [
+     [
+      "a",
+      "Zich nergens meer aanmelden"
+     ],
+     [
+      "b",
+      "Zijn bsa laten vervallen"
+     ],
+     [
+      "c",
+      "Zich aanmelden voor een andere opleiding"
+     ],
+     [
+      "d",
+      "Zich opnieuw aanmelden voor dezelfde opleiding"
+     ]
+    ],
+    "correct": "c",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "voorschot",
+   "title": "Een toeslag is een voorschot",
+   "where": "maandag 1 februari 2027",
+   "intro": "Het is maandag 1 februari 2027. Fenna (21) is klaar met het mbo en werkt fulltime. Ze krijgt zorgtoeslag. Ze bekijkt haar voorschot voor 2027.",
+   "docs": {
+    "scherm": {
+     "type": "table",
+     "kind": "Oefenscherm (verzonnen)",
+     "title": "Mijn zorgtoeslag 2027 (oefenscherm)",
+     "from": "Oefenscherm, verzonnen. Geen echt scherm van Dienst Toeslagen.",
+     "rows": [
+      [
+       "s1",
+       "Toeslag",
+       "Zorgtoeslag"
+      ],
+      [
+       "s2",
+       "Toeslagjaar",
+       "2027"
+      ],
+      [
+       "s3",
+       "Inkomen 2027 dat jij schatte",
+       "€ 30.000"
+      ],
+      [
+       "s4",
+       "Voorschot per maand",
+       "€ 110"
+      ],
+      [
+       "s5",
+       "Soort besluit",
+       "Voorschot. De definitieve berekening volgt na het jaar."
+      ]
+     ],
+     "note": "Verzonnen. De bedragen zijn geen echte bedragen: bij dit inkomen is de echte zorgtoeslag anders. Je eigen bedrag zie je in de proefberekening op belastingdienst.nl/toeslagen.",
+     "plain": "Voorschot: geld dat je vooraf krijgt. Later wordt uitgerekend of het klopt. Schatten: zo goed mogelijk raden. Definitieve berekening: de echte eindberekening na het jaar."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Zorgtoeslag krijg je vooraf, elke maand. Dat heet een voorschot."
+     ],
+     [
+      "r2",
+      "De hoogte hangt vooral af van het inkomen dat je schat voor dat jaar."
+     ],
+     [
+      "r3",
+      "Na het jaar komt de definitieve berekening. Dan weet je wat je echt krijgt."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "wat",
+     "short": "Wat is € 110",
+     "type": "single",
+     "docs": [
+      "scherm"
+     ],
+     "prompt": "Wat is de € 110 per maand?",
+     "options": [
+      [
+       "c",
+       "Een gift die ze altijd mag houden"
+      ],
+      [
+       "b",
+       "Een voorschot op haar zorgtoeslag"
+      ],
+      [
+       "a",
+       "Loon van de overheid voor haar werk"
+      ],
+      [
+       "d",
+       "Een vast bedrag dat zeker blijft"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Wanneer krijgt Fenna het geld?",
+     "hint": "Kijk in het scherm bij 'Soort besluit'.",
+     "explain": "Het is een voorschot op haar zorgtoeslag. Na het jaar wordt uitgerekend of het klopt.",
+     "sources": [
+      "bdVoorschot"
+     ]
+    },
+    {
+     "id": "jaar",
+     "short": "Voorschot heel 2027",
+     "type": "number",
+     "docs": [
+      "scherm"
+     ],
+     "situ": "Er verandert niets in 2027.",
+     "prompt": "Hoeveel euro voorschot krijgt Fenna in heel 2027?",
+     "unit": "€",
+     "correct": 1320,
+     "pointTo": {
+      "doc": "scherm",
+      "line": "s4"
+     },
+     "retry": "Een jaar heeft 12 maanden. Hoeveel krijgt ze per maand?",
+     "hint": "Reken: 12 keer het bedrag per maand.",
+     "explain": "12 keer € 110 is € 1.320. Dat is een voorschot, geen vast bedrag.",
+     "sources": [
+      "bdVoorschot"
+     ]
+    },
+    {
+     "id": "basis",
+     "short": "Waar hangt het van af",
+     "type": "single",
+     "docs": [
+      "scherm"
+     ],
+     "prompt": "Waar hangt de hoogte van het voorschot vooral van af?",
+     "options": [
+      [
+       "d",
+       "Van wat haar eigen zorgverzekering kost"
+      ],
+      [
+       "c",
+       "Van haar inkomen van twee jaar geleden"
+      ],
+      [
+       "a",
+       "Van het inkomen dat Fenna schatte"
+      ],
+      [
+       "b",
+       "Van haar cijfers van school"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2.",
+     "hint": "Zoek in het scherm een bedrag dat Fenna zelf opgaf.",
+     "explain": "Het voorschot hangt vooral af van het inkomen dat Fenna schatte. Schat ze verkeerd, dan klopt het voorschot niet.",
+     "sources": [
+      "bdVoorschot",
+      "bdVoorkom"
+     ]
+    }
+   ],
+   "digit": "7",
+   "clue": "Het 1e cijfer: iemand krijgt 10 maanden een voorschot van € 70. Hoeveel euro is dat samen? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken 10 keer € 70.",
+   "clueWrong": {
+    "8": "Reken 10 keer € 70, niet 12 keer."
+   },
+   "remember": "Een toeslag is een voorschot. Het hangt af van het inkomen dat je schat.",
+   "teacherNote": "Zeg erbij: het scherm is een oefenscherm. Gespreksvraag: een voorschot is geld dat nog niet zeker van jou is.",
+   "teacherDetail": "Een voorschotbeschikking is een besluit over het voorschot: Dienst Toeslagen betaalt vooraf, op basis van het inkomen dat je zelf opgeeft (Belastingdienst, Ik krijg een voorschotbeschikking van toeslagen; pagina voor 2026). Na het jaar volgt de definitieve berekening. De bedragen in deze kamer (€ 30.000 en € 110) zijn verzonnen. De leerlingtekst noemt geen inkomensgrens of maximum voor 2027. Let op: de zorgtoeslag daalt pas boven het drempelinkomen (Wet op de zorgtoeslag, art. 2). Daarom heeft Fenna een inkomen van een volle baan. Bij een bijbaan verandert de zorgtoeslag meestal niet. De aanvraag van zorgtoeslag zelf staat in een andere les.",
+   "discuss": [
+    "Waarom krijg je een toeslag vooraf en niet pas na het jaar?"
+   ]
+  },
+  {
+   "id": "verandert",
+   "title": "Inkomen verandert",
+   "where": "vrijdag 19 maart 2027",
+   "intro": "Het is vrijdag 19 maart 2027. Fenna werkt fulltime bij Bakkerij Korenwolk. Haar baas appt haar.",
+   "docs": {
+    "chat": {
+     "type": "chat",
+     "name": "Rik, Bakkerij Korenwolk (verzonnen)",
+     "sub": "app",
+     "messages": [
+      [
+       "c1",
+       "them",
+       "Goed nieuws: vanaf 1 april krijg je meer loon.",
+       "16:10"
+      ],
+      [
+       "c2",
+       "them",
+       "Je verdient dan € 2.750 per maand.",
+       "16:11"
+      ],
+      [
+       "c3",
+       "me",
+       "Top! Nu is het € 2.500 per maand.",
+       "16:14"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Loon: het geld dat je krijgt voor je werk."
+    },
+    "loon": {
+     "type": "table",
+     "title": "Mijn loon in 2027 (notitie)",
+     "from": "Notitie van Fenna (verzonnen)",
+     "head": [
+      "Periode",
+      "Loon per maand"
+     ],
+     "rows": [
+      [
+       "n1",
+       "januari tot en met maart",
+       "€ 2.500"
+      ],
+      [
+       "n2",
+       "april tot en met december",
+       "€ 2.750"
+      ],
+      [
+       "n3",
+       "Schatting nu in Mijn toeslagen",
+       "€ 30.000 voor heel 2027"
+      ]
+     ],
+     "note": "Verzonnen. In deze bedragen zit het vakantiegeld al.",
+     "plain": "Schatting: wat je denkt dat je in een jaar verdient. Mijn toeslagen: de plek waar je je toeslag regelt, met DigiD. DigiD: je digitale sleutel voor de overheid."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Verandert je inkomen? Geef dan je nieuwe schatting voor het hele jaar door."
+     ],
+     [
+      "r2",
+      "Dat doe je zelf in Mijn toeslagen. Je logt in met je DigiD."
+     ],
+     [
+      "r3",
+      "Geef het snel door. Dan past je voorschot zich aan."
+     ],
+     [
+      "r4",
+      "Kreeg je te veel voorschot? Dat betaal je later terug."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "nieuw",
+     "short": "Nieuwe schatting",
+     "type": "number",
+     "docs": [
+      "chat",
+      "loon"
+     ],
+     "prompt": "Wat is Fenna's nieuwe schatting voor heel 2027?",
+     "unit": "€",
+     "correct": 32250,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Tel alle maanden van 2027 op.",
+     "hint": "Reken: 3 keer € 2.500 plus 9 keer € 2.750.",
+     "explain": "3 keer € 2.500 is € 7.500. 9 keer € 2.750 is € 24.750, samen € 32.250.",
+     "sources": [
+      "bdInkomenWijzigt",
+      "bdWijzigen"
+     ]
+    },
+    {
+     "id": "waar",
+     "short": "Waar doorgeven",
+     "type": "single",
+     "docs": [
+      "loon"
+     ],
+     "prompt": "Waar geeft Fenna haar nieuwe schatting door?",
+     "options": [
+      [
+       "a",
+       "Bij haar baas, die regelt het voor haar"
+      ],
+      [
+       "d",
+       "Bij haar zorgverzekeraar, via de app"
+      ],
+      [
+       "c",
+       "In Mijn toeslagen, met haar DigiD"
+      ],
+      [
+       "b",
+       "In haar bankapp, via een formulier"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2.",
+     "hint": "Waar regel je je toeslag zelf?",
+     "explain": "Fenna geeft het zelf door in Mijn toeslagen. Ze logt in met haar DigiD.",
+     "sources": [
+      "bdMijnToeslagen",
+      "bdWijzigen"
+     ]
+    },
+    {
+     "id": "wachten",
+     "short": "Niet doorgeven",
+     "type": "single",
+     "docs": [
+      "loon"
+     ],
+     "prompt": "Fenna geeft niets door. Wat gebeurt er dan waarschijnlijk?",
+     "options": [
+      [
+       "b",
+       "Ze krijgt een boete van haar werkgever"
+      ],
+      [
+       "a",
+       "Haar zorgverzekering stopt meteen"
+      ],
+      [
+       "d",
+       "Ze betaalt later een deel terug"
+      ],
+      [
+       "c",
+       "Haar voorschot wordt vanzelf hoger"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 3 en 4.",
+     "hint": "Krijgt Fenna dan te veel of te weinig voorschot?",
+     "explain": "Haar voorschot blijft dan te hoog. Het teveel moet ze later terugbetalen.",
+     "sources": [
+      "bdWaaromTerug",
+      "bdVoorkom",
+      "bdZtTerug",
+      "wzt"
+     ]
+    }
+   ],
+   "digit": "1",
+   "clue": "Het 2e cijfer: iemand schatte € 30.000 inkomen. Het wordt € 31.500. Hoeveel euro is het verschil? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken € 31.500 min € 30.000.",
+   "clueWrong": {
+    "5": "Neem het eerste cijfer, niet het tweede.",
+    "3": "Dat is de oude schatting. Reken het verschil."
+   },
+   "remember": "Verandert je inkomen? Geef snel je nieuwe schatting door in Mijn toeslagen.",
+   "teacherNote": "Extra vraag: hoeveel meer verdient Fenna dan ze schatte? (€ 2.250). Gespreksvraag: wat verandert er als je loon omhoog gaat?",
+   "teacherDetail": "Verandert je inkomen, dan geef je dat door, zodat je voorschot past bij je inkomen (Belastingdienst, Mijn inkomen verandert: moet ik dat doorgeven?; Wijzigingen doorgeven voor uw toeslag). Na een wijziging past Dienst Toeslagen het voorschot aan (Wat gebeurt er met mijn toeslag als ik een wijziging doorgeef?). Je regelt dit in Mijn toeslagen met DigiD (Inloggen op Mijn toeslagen). Wie te veel voorschot kreeg, betaalt na de definitieve berekening terug (Waarom moet ik toeslag terugbetalen?). Dienst Toeslagen zegt: geef het meteen door, in Mijn toeslagen of de app Toeslagen. Een vaste termijn in weken noemt de les niet. Loon is verzonnen.",
+   "discuss": [
+    "Waarom is meer of minder verdienen een reden om je schatting te checken?"
+   ]
+  },
+  {
+   "id": "definitief",
+   "title": "De definitieve berekening",
+   "where": "dinsdag 15 juni 2027",
+   "intro": "Het is dinsdag 15 juni 2027. Fenna kreeg in 2026 zorgtoeslag. In maart deed ze aangifte over 2026. Nu is er een definitieve berekening.",
+   "docs": {
+    "berekening": {
+     "type": "table",
+     "kind": "Oefenvoorbeeld (verzonnen)",
+     "title": "Definitieve berekening zorgtoeslag 2026 (oefenvoorbeeld)",
+     "from": "Oefenvoorbeeld, verzonnen. Geen echte brief.",
+     "rows": [
+      [
+       "d1",
+       "Toeslagjaar",
+       "2026"
+      ],
+      [
+       "d2",
+       "Inkomen dat Fenna schatte",
+       "€ 29.000"
+      ],
+      [
+       "d3",
+       "Inkomen 2026 volgens de Belastingdienst",
+       "€ 33.400"
+      ],
+      [
+       "d4",
+       "Voorschot dat Fenna kreeg",
+       "€ 720"
+      ],
+      [
+       "d5",
+       "Recht op zorgtoeslag over 2026",
+       "€ 420"
+      ],
+      [
+       "d6",
+       "Verschil",
+       "nog uit te rekenen"
+      ]
+     ],
+     "note": "Verzonnen. De bedragen zijn geen echte bedragen: bij dit inkomen is de echte zorgtoeslag anders. Je eigen bedrag zie je in de proefberekening op belastingdienst.nl/toeslagen.",
+     "plain": "Recht op: wat je echt mag krijgen. Verschil: wat er te veel of te weinig is betaald. Betalingsregeling: een schuld in delen betalen. Aangifte: je opgave van je inkomen aan de Belastingdienst. Inkomen: alles wat je in een jaar verdient, ook vakantiegeld."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Na het jaar gebruikt Dienst Toeslagen je echte inkomen. Dat komt van de Belastingdienst."
+     ],
+     [
+      "r2",
+      "Kreeg je meer voorschot dan je recht? Dan betaal je het verschil terug."
+     ],
+     [
+      "r3",
+      "Had je recht op meer? Dan krijg je het verschil nog."
+     ],
+     [
+      "r4",
+      "Kun je niet alles in één keer betalen? Je kunt een betalingsregeling krijgen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "terug",
+     "short": "Terugbetalen",
+     "type": "number",
+     "docs": [
+      "berekening"
+     ],
+     "prompt": "Hoeveel euro moet Fenna terugbetalen?",
+     "unit": "€",
+     "correct": 300,
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Vergelijk het voorschot met het recht.",
+     "hint": "Reken: het voorschot min het recht.",
+     "explain": "Fenna kreeg € 720, maar had recht op € 420. Ze betaalt € 300 terug.",
+     "sources": [
+      "bdZtTerug",
+      "bdWaaromTerug",
+      "bdNabetaling",
+      "bdKlein"
+     ]
+    },
+    {
+     "id": "bron",
+     "short": "Waar komt het inkomen vandaan",
+     "type": "single",
+     "docs": [
+      "berekening"
+     ],
+     "prompt": "Waar komt het inkomen van € 33.400 vandaan?",
+     "options": [
+      [
+       "c",
+       "Van de schatting die Fenna maakte"
+      ],
+      [
+       "a",
+       "Van de Belastingdienst"
+      ],
+      [
+       "d",
+       "Van haar bank, via haar saldo"
+      ],
+      [
+       "b",
+       "Van haar zorgverzekeraar"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1.",
+     "hint": "Kijk in de rij met € 33.400.",
+     "explain": "Het echte inkomen komt van de Belastingdienst. Daarom hangt je toeslag samen met je aangifte.",
+     "sources": [
+      "bdInkomenKlopt",
+      "bdZtTerug"
+     ]
+    },
+    {
+     "id": "regeling",
+     "short": "Niet alles in één keer",
+     "type": "single",
+     "docs": [
+      "berekening"
+     ],
+     "prompt": "Fenna kan € 300 niet in één keer betalen. Wat kan ze doen?",
+     "options": [
+      [
+       "b",
+       "Wachten tot het bedrag vanzelf verdwijnt"
+      ],
+      [
+       "a",
+       "Een flitskrediet afsluiten (snel, duur lenen)"
+      ],
+      [
+       "d",
+       "Een betalingsregeling krijgen"
+      ],
+      [
+       "c",
+       "Haar aangifte weer intrekken"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4.",
+     "hint": "Welke regel gaat over niet alles in één keer?",
+     "explain": "Ze kan een betalingsregeling krijgen. Dan betaalt ze in delen.",
+     "sources": [
+      "bdRegeling"
+     ]
+    }
+   ],
+   "digit": "6",
+   "clue": "Het 3e cijfer: iemand kreeg € 900 voorschot. Het recht was € 300. Hoeveel euro moet die terugbetalen? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken € 900 min € 300.",
+   "clueWrong": {
+    "3": "€ 300 is het recht. Reken € 900 min € 300.",
+    "9": "Dat is het voorschot. Reken het verschil.",
+    "1": "Je telde op. Trek af: € 900 min € 300."
+   },
+   "remember": "Na het jaar telt je echte inkomen. Te veel gekregen? Dan betaal je terug.",
+   "teacherNote": "Verband met de les over aangifte: het inkomen uit de aangifte bepaalt ook de toeslag. Gespreksvraag: wat had Fenna in 2026 beter kunnen doen?",
+   "teacherDetail": "Na het jaar maakt Dienst Toeslagen de definitieve berekening met het inkomen dat de Belastingdienst vaststelt (Belastingdienst, Controleer of uw inkomen nog klopt; In mijn definitieve berekening staat dat ik zorgtoeslag moet terugbetalen: waarom?). Was het voorschot te hoog, dan betaal je terug; was het te laag, dan krijg je geld (Volgens mijn definitieve berekening krijg ik nog geld). Kun je niet in één keer betalen, dan kun je een betalingsregeling krijgen (Kan ik een betalingsregeling krijgen?). Heel kleine bedragen hoef je soms niet terug te betalen of krijg je niet uitbetaald; de grens staat op de pagina Een klein bedrag aan toeslag terugbetalen. De les noemt die grens niet. De standaard betalingsregeling regel je zelf, in hooguit 24 maanden, met rente (4,3% sinds 1 januari 2026); dat staat niet in de leerlingtekst. Wanneer de definitieve berekening komt, verschilt per persoon; 15 juni 2027 is een verhaaldatum. Alle bedragen zijn verzonnen.",
+   "discuss": [
+    "Wat had Fenna in 2026 kunnen doen om dit te voorkomen?"
+   ]
+  },
+  {
+   "id": "hulp",
+   "title": "Hulp en nepberichten",
+   "where": "dinsdag 22 juni 2027",
+   "intro": "Het is dinsdag 22 juni 2027. Fenna krijgt een sms over haar zorgtoeslag.",
+   "docs": {
+    "sms": {
+     "type": "chat",
+     "kind": "Sms (verzonnen nepbericht)",
+     "name": "Toeslagen-info (verzonnen)",
+     "sub": "sms",
+     "messages": [
+      [
+       "m1",
+       "them",
+       "Uw zorgtoeslag 2026: u moet € 300 terugbetalen.",
+       "09:12"
+      ],
+      [
+       "m2",
+       "them",
+       "Betaal binnen 24 uur via toeslag-betalen.example.",
+       "09:12"
+      ],
+      [
+       "m3",
+       "them",
+       "Te laat? Dan komt er € 95 boete bij.",
+       "09:12"
+      ]
+     ],
+     "note": "Verzonnen nepbericht voor de les.",
+     "plain": "Nepbericht: een vals bericht van oplichters. Betaallink: een link waarmee je meteen betaalt. Signaal: een teken dat er iets mis is. Berichtenbox: je digitale brievenbus bij de overheid."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Haast, dreigen en een betaallink zijn signalen van een nepbericht."
+     ],
+     [
+      "r2",
+      "Oplichters kennen soms echte bedragen of namen."
+     ],
+     [
+      "r3",
+      "Koos je voor digitale post? Dan kijk je in je Berichtenbox op MijnOverheid. Niet alle brieven zijn al digitaal."
+     ],
+     [
+      "r4",
+      "Twijfel je over een bericht? Klik niet op de link. Log zelf in."
+     ],
+     [
+      "r5",
+      "Gratis hulp: de BelastingTelefoon (0800-0543) en je gemeente. Geldfit helpt bij geldzorgen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "echt",
+     "short": "Echt of nep",
+     "type": "single",
+     "docs": [
+      "sms"
+     ],
+     "situ": "Het bedrag klopt met Fenna's definitieve berekening.",
+     "prompt": "Wat vind je van deze sms?",
+     "options": [
+      [
+       "a",
+       "Echt: het bedrag klopt met haar brief"
+      ],
+      [
+       "d",
+       "Echt: oplichters weten zulke bedragen nooit"
+      ],
+      [
+       "c",
+       "Verdacht: haast en een betaallink"
+      ],
+      [
+       "b",
+       "Verdacht: het bedrag is veel te hoog"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1 en 2.",
+     "hint": "Wat wil de afzender dat Fenna doet, en hoe snel?",
+     "explain": "Haast, een boete en een betaallink zijn signalen van een nepbericht. Een juist bedrag bewijst niets.",
+     "sources": [
+      "bdVals",
+      "bdPhishing",
+      "digidVals",
+      "bdVoorbeelden"
+     ]
+    },
+    {
+     "id": "post",
+     "short": "Echte post",
+     "type": "single",
+     "docs": [
+      "sms"
+     ],
+     "situ": "Fenna koos voor digitale post van de overheid.",
+     "prompt": "Waar kijkt Fenna of er echte post over haar toeslag is?",
+     "options": [
+      [
+       "d",
+       "In de link uit de sms"
+      ],
+      [
+       "b",
+       "In haar Berichtenbox op MijnOverheid"
+      ],
+      [
+       "a",
+       "In de app van haar zorgverzekeraar"
+      ],
+      [
+       "c",
+       "In een mail met een knop om in te loggen"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3 en 4.",
+     "hint": "Gebruik niets uit de sms zelf.",
+     "explain": "Fenna koos digitale post. Dus kijkt ze zelf in haar Berichtenbox, niet via de link.",
+     "sources": [
+      "bdDigitalePost",
+      "nwwBerichtenbox",
+      "bdPhishing"
+     ]
+    },
+    {
+     "id": "hulp",
+     "short": "Gratis hulp",
+     "type": "single",
+     "docs": [],
+     "prompt": "Fenna snapt haar brief niet goed. Wie helpt haar gratis?",
+     "options": [
+      [
+       "c",
+       "De afzender van de sms, via een link"
+      ],
+      [
+       "a",
+       "De BelastingTelefoon of haar gemeente"
+      ],
+      [
+       "d",
+       "Een bureau dat € 50 vraagt voor uitleg"
+      ],
+      [
+       "b",
+       "Haar werkgever, die kent haar loon"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r5"
+     },
+     "retry": "Lees regel 5.",
+     "hint": "Zoek in de regels naar gratis hulp.",
+     "explain": "De BelastingTelefoon en de gemeente helpen gratis. Geldfit helpt ook gratis bij geldzorgen.",
+     "sources": [
+      "bdTel",
+      "bdTelDe",
+      "roTel",
+      "roSchulden",
+      "roGeldstress",
+      "bdGeldzorgen",
+      "bdBellenToeslagen"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "Het 4e cijfer: iemand moet € 360 terugbetalen. Die betaalt € 90 per maand. Na hoeveel maanden is alles betaald?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Deel € 360 door € 90.",
+   "clueWrong": {
+    "3": "Tel nog eens: 3 keer € 90 is € 270."
+   },
+   "remember": "Twijfel je over een bericht? Log zelf in. Gratis hulp: BelastingTelefoon, gemeente, Geldfit.",
+   "teacherNote": "Noem de gratis hulp: BelastingTelefoon (0800-0543), de gemeente en Geldfit (0800-8115). Zeg erbij: zonder digitale post komt de brief gewoon per post. Gespreksvraag: waarom kennen oplichters soms echte bedragen?",
+   "teacherDetail": "Twijfel je over een bericht dat van de Belastingdienst of Dienst Toeslagen lijkt te komen, klik dan niet op links en log zelf in (Belastingdienst, Pas op voor phishing; Valse berichten, mails en telefoontjes; DigiD, Herken een vals bericht). Voorbeelden van valse berichten staan op de pagina Voorbeelden van valse berichten. Echte namen en bedragen staan soms in nepberichten (zie ook de les over aangifte). Wie digitale post van de overheid koos, krijgt post in de Berichtenbox van MijnOverheid (Belastingdienst, Digitale post en uw klant; Nederland Wereldwijd, Berichtenbox). Wie dat niet koos, krijgt de brief per post. Ook met digitale post komt nog niet alle post digitaal: de Belastingdienst begon met brieven over inkomstenbelasting en gaat stap voor stap verder (Belastingdienst, Digitale post: hoe werkt het?, gelezen 19 november 2026). Of een toeslagbrief al digitaal komt, is niet gecontroleerd: laat leerlingen daarom bij twijfel zelf inloggen of bellen. De BelastingTelefoon is 0800-0543, gratis vanuit Nederland, maandag tot en met donderdag van 8.00 tot 20.00 uur en vrijdag van 8.00 tot 17.00 uur (Belastingdienst, Contact over toeslagen; Belastingdienst, Telefoonnummers; Rijksoverheid contactgids). De gemeente helpt gratis bij geldzorgen en schulden (Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?). Geldfit is gratis en anoniem, 0800-8115 (Rijksoverheid, Campagne helpt jongeren met geldzorgen). De Belastingdienst heeft ook een pagina over geldzorgen (Geldzorgen? De stappen naar een oplossing). De sms, de link en de boete zijn verzonnen.",
+   "discuss": [
+    "Waarom kennen oplichters soms echte bedragen of namen?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Waarom is een toeslag een voorschot en geen vast bedrag?",
+  "Wat doe je als je inkomen verandert?",
+  "Hoe ga je na of een bericht over je toeslag echt is?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "mijn inkomen verandert",
+   "ik een brief over mijn toeslag krijg",
+   "ik een bericht met een betaallink krijg"
+  ],
+  "then": [
+   "geef ik mijn nieuwe schatting door in Mijn toeslagen",
+   "lees ik hem en reken ik het verschil uit",
+   "log ik zelf in en klik ik niet op de link"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "twee weken"
+  ]
+ },
+ "slip": {
+  "title": "Mijn toeslagcheck",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Ik krijg nu een toeslag:",
+    "hint": "ja / nee / weet ik niet (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik weet welk inkomen ik heb geschat:",
+    "hint": "ja / nee / ga ik nakijken (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Hier zet ik een herinnering om mijn schatting te checken:",
+    "lines": 1
+   },
+   {
+    "label": "Ik kan inloggen op Mijn toeslagen met DigiD:",
+    "hint": "ja / nee / ga ik regelen (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik weet hoe ik de BelastingTelefoon bereik:",
+    "hint": "ja / nee (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Eén vraag aan iemand die ik vertrouw:",
+    "lines": 2
+   }
+  ],
+  "footer": "Gratis hulp: de BelastingTelefoon (0800-0543), je gemeente en Geldfit (geldfit.nl, 0800-8115)."
+ },
+ "teacher": {
+  "level": "havo, vwo en mbo",
+  "audience": [
+   "Voor havo 5, vwo 6 en mbo niveau 3 en 4. Voor het mentoruur, LOB, economie of burgerschap. Het gaat over wat er na je eerste toeslagjaar gebeurt.",
+   "De les is gecontroleerd op 4 december 2026. Het verhaal speelt in 2027. De les noemt geen echte bedragen of inkomensgrenzen van de zorgtoeslag. Kijk vóór gebruik op belastingdienst.nl/toeslagen of de regels nog zo zijn.",
+   "Deze les zegt niet of toeslagen goed of slecht zijn. Ze laat zien hoe een voorschot werkt en wat je zelf kunt doen."
+  ],
+  "goal": "Aansluiting: Nibud-leerdoelen en -competenties (thema's Voldoende inkomsten verwerven en Geldzaken organiseren), LOB (loopbaancompetentie werkexploratie: wat een hoger loon betekent voor je toeslag) en bij economie het onderwerp inkomen en overheid, zonder verwijzing naar examenstof. De les bouwt voort op de nieuwe kerndoelen mens en maatschappij van de onderbouw (financiële educatie: inkomen, uitgaven, sparen, schulden en financiële risico's). Die kerndoelen gelden voor po en onderbouw vo, niet voor de bovenbouw of het mbo. De les claimt geen kerndoel en geen examenonderdeel. Leerdoelen: 1. De leerling weet dat een toeslag een voorschot is en kan het voorschot voor een jaar uitrekenen. 2. De leerling kan een nieuwe jaarschatting maken als het inkomen verandert, en weet dat je die zelf doorgeeft in Mijn toeslagen. 3. De leerling kan met een definitieve berekening uitrekenen wat iemand terugbetaalt, weet dat het inkomen van de Belastingdienst komt en kent de betalingsregeling. 4. De leerling herkent signalen van een nepbericht over toeslagen, gaat zelf na wat klopt en weet waar gratis hulp is. Burgerschap (voorstel): de les kan bijdragen aan de burgerschapsopdracht van de school, het deel over sociale en maatschappelijke competenties, want leerlingen leren hun rechten en plichten als burger die toeslag krijgt. Financiële educatie zelf staat in de kerndoelen mens en maatschappij van de onderbouw; de school bepaalt of ze de les ook voor burgerschap inzet.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is een toeslag? Waarom zou je geld moeten terugbetalen? Vraag niet naar eigen toeslagen of het geld thuis. Schrijf kort op het bord wat de klas al weet."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de bakkerij en de bedragen zijn verzonnen. De regels zijn echt. De schermen zijn oefenschermen, geen echte schermen. Leerlingen werken met z’n tweeën op één scherm. Deel de papiertjes \"Mijn toeslagcheck\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Klaar vóór de tijd? Geef de extra vraag van kamer 2. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de gratis hulp: de BelastingTelefoon (0800-0543), de gemeente en Geldfit (0800-8115), ook voor wie kamer 4 niet haalde. Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn toeslagcheck",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn toeslagcheck\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige gezinnen moesten toeslag terugbetalen of hebben schulden. Sommige ouders zijn geraakt door de toeslagenaffaire. Vraag niet naar eigen toeslagen of het geld thuis. Praat alleen over het verhaal van Fenna.",
+   "Vertelt een leerling toch iets over schulden of toeslagen thuis? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor, de zorgcoördinator, de gemeente of Geldfit.",
+   "Niet elke leerling is al 18 of heeft een toeslag. Vraag niet wie zorgtoeslag krijgt.",
+   "De schermen in de les zijn oefenschermen. Ze lijken bewust niet op echte schermen of brieven van Dienst Toeslagen.",
+   "De leerlingtekst noemt geen echte bedragen. De inkomensgrens voor 2027 (€ 43.017 zonder toeslagpartner, € 54.290 met) staat in de vragen hieronder. Noem geen andere bedragen uit uw hoofd.",
+   "Kamer 1 tot en met 3 vragen om rekenen. Een rekenmachine mag."
+  ],
+  "faq": [
+   {
+    "q": "Hoe hoog is de zorgtoeslag, en verandert die bij elk inkomen?",
+    "a": "De leerlingtekst noemt geen echt bedrag; alle bedragen daarin zijn verzonnen. Belangrijk: bij een laag inkomen, zoals van een bijbaan, krijg je het hoogste bedrag. Meer of minder verdienen verandert de zorgtoeslag dan niet. Pas boven het drempelinkomen (ongeveer een volwassen minimumloon bij een volle baan) daalt de toeslag (Wet op de zorgtoeslag, art. 2). Daarom werkt Fenna in de les hele weken. In 2027 stopt de zorgtoeslag boven € 43.017 inkomen zonder toeslagpartner (2026: € 40.857). Tot het drempelinkomen krijg je het hoogste bedrag (in 2026 € 29.736; het bedrag voor 2027 staat op belastingdienst.nl/zorgtoeslag). Kijk voor je eigen bedrag op belastingdienst.nl/zorgtoeslag."
+   },
+   {
+    "q": "Hoe snel moet je een wijziging doorgeven?",
+    "a": "Meteen, zegt Dienst Toeslagen. Dan kan het teveel vaak nog worden verrekend met de toeslag van de rest van het jaar. Dat doe je in Mijn toeslagen of in de app Toeslagen. De les noemt geen vaste termijn in weken."
+   },
+   {
+    "q": "Moet je ook een heel klein bedrag terugbetalen?",
+    "a": "Niet altijd. De Belastingdienst heeft een pagina: Een klein bedrag aan toeslag terugbetalen, wanneer wel en wanneer niet. Daar staat de grens. De les noemt geen bedrag."
+   },
+   {
+    "q": "Krijg je vanzelf een betalingsregeling?",
+    "a": "Je regelt het zelf en hoeft er niet voor te bellen. Je kiest in hoeveel maanden je betaalt, hooguit 24. Je betaalt dan wel rente (4,3% sinds 1 januari 2026). Lukt 24 maanden niet? Vraag dan een persoonlijke betalingsregeling aan."
+   },
+   {
+    "q": "Wat heeft de aangifte met de toeslag te maken?",
+    "a": "Na het jaar gebruikt Dienst Toeslagen het inkomen dat de Belastingdienst vaststelt, ook uit je aangifte. Klopt je aangifte niet, dan klopt de berekening ook niet. De les over aangifte doen gaat daar verder op in."
+   },
+   {
+    "q": "Wanneer komt de definitieve berekening?",
+    "a": "Na het toeslagjaar, als je inkomen vaststaat. Dat verschilt per persoon. De datum in de les, 15 juni 2027, is een verhaaldatum."
+   },
+   {
+    "q": "Kun je ook geld bijkrijgen?",
+    "a": "Ja. Had je recht op meer dan je voorschot, dan krijg je het verschil. Zie de Belastingdienst: Volgens mijn definitieve berekening krijg ik nog geld."
+   },
+   {
+    "q": "Een leerling vertelt over toeslagschulden thuis. Wat nu?",
+    "a": "Luister, maar vraag niet door in de klas. Praat na de les apart. Wijs op de mentor, de zorgcoördinator, de gemeente of Geldfit."
+   },
+   {
+    "q": "Wat zijn goede antwoorden bij het nabespreken?",
+    "a": "Vraag 1: je krijgt het vooraf, op basis van een schatting; pas na het jaar weet je het echte bedrag. Vraag 2: je nieuwe schatting voor het hele jaar doorgeven in Mijn toeslagen. Vraag 3: letten op haast, dreigen en een betaallink; niet klikken; zelf inloggen of in je Berichtenbox kijken."
+   }
+  ],
+  "closing": "Noem één ding dat Fenna had kunnen doen om het terugbetalen te voorkomen.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Wat is € 110",
+     "Een voorschot op haar zorgtoeslag"
+    ],
+    [
+     "1",
+     "Voorschot heel 2027",
+     "€ 1.320"
+    ],
+    [
+     "1",
+     "Waar hangt het van af",
+     "Van het inkomen dat Fenna schatte"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**7** (10 keer € 70 = € 700)"
+    ],
+    [
+     "2",
+     "Nieuwe schatting",
+     "€ 32.250"
+    ],
+    [
+     "2",
+     "Waar doorgeven",
+     "In Mijn toeslagen, met haar DigiD"
+    ],
+    [
+     "2",
+     "Niet doorgeven",
+     "Ze betaalt later een deel terug"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**1** (€ 1.500)"
+    ],
+    [
+     "3",
+     "Terugbetalen",
+     "€ 300"
+    ],
+    [
+     "3",
+     "Waar komt het inkomen vandaan",
+     "Van de Belastingdienst"
+    ],
+    [
+     "3",
+     "Niet alles in één keer",
+     "Een betalingsregeling krijgen"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**6** (€ 600)"
+    ],
+    [
+     "4",
+     "Echt of nep",
+     "Verdacht: haast en een betaallink"
+    ],
+    [
+     "4",
+     "Echte post",
+     "In haar Berichtenbox op MijnOverheid"
+    ],
+    [
+     "4",
+     "Gratis hulp",
+     "De BelastingTelefoon of haar gemeente"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**4** (4 maanden)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**7164**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 Een voorschot dat kan veranderen; A2 Je schatting aanpassen in Mijn toeslagen; A3 Je betaalt € 300 terug; A4 Je klikt niet en belt de BelastingTelefoon. Vorm B: B1 Een voorschot op haar toeslag; B2 Je schatting aanpassen in Mijn toeslagen; B3 Je betaalt € 250 terug; B4 Je klikt niet en belt de BelastingTelefoon. Extra vraag kamer 2: € 2.250.",
+   "format": "text"
+  },
+  "mbo": {
+   "title": "Voor het mbo (burgerschap)",
+   "fit": "Past bij de economische dimensie van burgerschap: rondkomen en je geldzaken regelen.",
+   "cases": [
+    {
+     "title": "Bbl",
+     "text": "Een bbl-student krijgt loon. Gaat je loon omhoog, bijvoorbeeld in het tweede jaar of met meer uren? Geef je nieuwe inkomen dan door in Mijn toeslagen. Kom je boven het drempelinkomen (ongeveer een volwassen minimumloon bij een volle baan), dan daalt je zorgtoeslag en moet je anders later terugbetalen, net als Fenna. Blijf je eronder, dan verandert je zorgtoeslag meestal niet."
+    },
+    {
+     "title": "Stage met stagevergoeding",
+     "text": "Een stagevergoeding is loon. Krijg je er een, dan telt die mee voor je inkomen. Ook dan geef je een verandering door in Mijn toeslagen."
+    },
+    {
+     "title": "Op kamers",
+     "text": "Zorgtoeslag hangt niet af van waar je woont. Huurtoeslag is een andere toeslag met eigen regels; daarover gaat de les Huurder."
+    }
+   ],
+   "ask": "Wie verdient dit jaar meer dan vorig jaar door bbl, stage of een bijbaan? Wat geef je door, en waar?",
+   "note": "Stand 4 december 2026: in het mbo gelden voor burgerschap de vier dimensies uit het Examen- en kwalificatiebesluit. Nieuwe kwalificatie-eisen en een examen burgerschap zijn in voorbereiding; kijk bij je eigen opleiding wat er dit jaar geldt.",
+   "sources": [
+    {
+     "title": "Examen- en kwalificatiebesluit WEB: burgerschap in vier dimensies (Burgerschapsagenda mbo, MBO Raad en OCW)",
+     "url": "https://zoek.officielebekendmakingen.nl/blg-818006.pdf"
+    },
+    {
+     "title": "Belastingdienst: stage of werk als onderdeel van je opleiding",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/stage-of-werk-als-onderdeel-van-je-opleiding"
+    },
+    {
+     "title": "Belastingdienst: wat verandert er voor je toeslagen als je gaat werken",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-stop-met-mijn-opleiding"
+    }
+   ]
+  }
+ },
+ "sources": {
+  "bdVoorschot": {
+   "name": "Belastingdienst, Ik krijg een voorschotbeschikking van toeslagen - wat is dat?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/voorschotbeschikking-toeslagen",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdInkomenWijzigt": {
+   "name": "Belastingdienst, Mijn inkomen verandert - moet ik dat doorgeven?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/mijn-inkomen-verandert-moet-ik-dat-doorgeven",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdWijzigen": {
+   "name": "Belastingdienst, Wijzigingen doorgeven voor uw toeslag",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdNaWijziging": {
+   "name": "Belastingdienst, Wat gebeurt er met mijn toeslag als ik een wijziging doorgeef?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/wat-gebeurt-er-na-mijn-wijziging",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdMijnToeslagen": {
+   "name": "Belastingdienst, Inloggen op Mijn toeslagen",
+   "url": "https://www.belastingdienst.nl/portal_toeslagen/link_49.html",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdWaaromTerug": {
+   "name": "Belastingdienst, Waarom moet ik toeslag terugbetalen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/waarom-moet-ik-toeslag-terugbetalen",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdZtTerug": {
+   "name": "Belastingdienst, In mijn definitieve berekening staat dat ik zorgtoeslag moet terugbetalen: waarom?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/waarom-zorgtoeslag-terugbetalen",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdNabetaling": {
+   "name": "Belastingdienst, Volgens mijn definitieve berekening krijg ik nog geld - wanneer krijg ik dat?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/volgens_mijn_definitieve_berekening_krijg_ik_nog_geld",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdInkomenKlopt": {
+   "name": "Belastingdienst, Controleer of uw inkomen nog klopt",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/inkomen/content/check-of-het-inkomen-nog-klopt",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdKlein": {
+   "name": "Belastingdienst, Een klein bedrag aan toeslag terugbetalen: wanneer wel en wanneer niet?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/klein-bedrag-aan-toeslag-terugbetalen",
+   "checked": "2026-11-19",
+   "until": "Threshold not read; re-check"
+  },
+  "bdRegeling": {
+   "name": "Belastingdienst, Kan ik een betalingsregeling krijgen? (toeslagen)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/kan-ik-een-betalingsregeling-krijgen",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdVoorkom": {
+   "name": "Belastingdienst, 3 gouden tips: hoe voorkom ik dat ik mijn toeslag moet terugbetalen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/hoe-voorkom-ik-dat-ik-moet-terugbetalen",
+   "checked": "2026-11-19",
+   "until": "Re-check before each school year"
+  },
+  "bdPhishing": {
+   "name": "Belastingdienst, Pas op voor phishing (toeslagen)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/bank-toeslagen/content/phishing",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bdVals": {
+   "name": "Belastingdienst, Valse berichten, mails en telefoontjes",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/valse-whatsapp-berichten-sms-berichten-mails-apps-brieven-of-telefoontjes",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bdVoorbeelden": {
+   "name": "Belastingdienst, Voorbeelden van valse berichten",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/voorbeelden-van-valse-whatsapp-berichten-sms-berichten-mails-en-brieven",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bdTel": {
+   "name": "Belastingdienst, Telefoonnummers Belastingdienst",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/belastingdienst-bellen",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bdTelDe": {
+   "name": "Belastingdienst, 0800 0543: SteuerTelefon (kostenlose Anrufe aus den Niederlanden)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentde/standaard_functies/privatpersonen/kontakt/anrufen/steuertelefon_fuer_einwohner_der_niederlande",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roTel": {
+   "name": "Rijksoverheid, Contactgids: Belastingdienst BelastingTelefoon",
+   "url": "https://www.rijksoverheid.nl/contact/contactgids/belastingdienst-belastingtelefoon",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bdBellenToeslagen": {
+   "name": "Belastingdienst, Bellen met Dienst Toeslagen",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact-met-dienst-toeslagen/content/bellen",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bdGeldzorgen": {
+   "name": "Belastingdienst, Geldzorgen? De stappen naar een oplossing",
+   "url": "https://belastingdienst.nl/geldzorgen",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roSchulden": {
+   "name": "Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af? (18 jaar worden)",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/schulden/hoe-kom-ik-van-mijn-schulden-af",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roGeldstress": {
+   "name": "Rijksoverheid, Campagne helpt jongeren met geldzorgen (14 oktober 2026)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bdDigitalePost": {
+   "name": "Belastingdienst, Digitale post en uw klant",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/intermediairs/content/digitale-post-en-uw-klant",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "nwwBerichtenbox": {
+   "name": "Rijksoverheid (Nederland Wereldwijd), MijnOverheid Berichtenbox",
+   "url": "https://www.nederlandwereldwijd.nl/mijnoverheid-buiten-nederland/berichtenbox",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "digidVals": {
+   "name": "DigiD, Herken een vals bericht",
+   "url": "https://www.digid.nl/veiligheid/herken-een-vals-bericht",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "wzt": {
+   "name": "Wet op de zorgtoeslag (art. 1 en 2: drempelinkomen en normpremie)",
+   "url": "https://wetten.overheid.nl/BWBR0018451",
+   "checked": "2026-11-19",
+   "until": "Changes on 1 January 2027; re-check then"
+  },
+  "bdZtVoorwaarden": {
+   "name": "Dienst Toeslagen, Kan ik zorgtoeslag krijgen? (inkomensgrens 2026)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/kan-ik-zorgtoeslag-krijgen",
+   "checked": "2026-11-19",
+   "until": "2026 amounts; re-check January 2027"
+  }
+ },
+ "readAid": true,
+ "fast": {
+  "q": "Ties kreeg te veel voorschot en kan het teveel niet in één keer terugbetalen. Wat kan hij vragen, en waar krijgt hij gratis hulp?",
+  "a": "Hij kan een betalingsregeling krijgen en dan in delen betalen. Gratis hulp krijgt hij bij de BelastingTelefoon en zijn gemeente. Bij geldzorgen helpt ook Geldfit."
+ }
+}

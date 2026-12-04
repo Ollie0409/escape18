@@ -1,0 +1,263 @@
+{
+ "slug": "maandbudget",
+ "titel": "Je eerste maandbudget",
+ "niveau": "havo 4 en 5, vwo 5 en 6, mbo niveau 2 tot en met 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: financiële zelfredzaamheid (Nibud, competentie 2 en 4). Mentoruur heeft geen eigen programma."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: havo en vwo E1 (sparen) en A2 (rekenen)."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: mbo, economische dimensie (budgetteren); WVO art. 2.2 noemt geen geldzaken."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Vaste lasten en dagelijkse uitgaven uit elkaar houden en uitrekenen wat er na de vaste lasten overblijft.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "uitrekenen hoeveel je in een bepaalde periode te besteden hebt",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de vaste lasten benoemen waar je mee te maken krijgt als je zelfstandig woont (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "vaststellen welk bedrag je maandelijks nodig hebt voor noodzakelijke uitgaven en wat je overhoudt om vrij te besteden",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 8"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 8"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "economische dimensie: principes van budgettering, financiële speelruimte (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo, vwo en vmbo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    }
+   ]
+  },
+  {
+   "doel": "De Nibud-richtlijn kennen: spaar elke maand 10 procent van je netto inkomen en check elke week je saldo.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "het saldo van bank- en spaarrekening checken",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "sparen om later een grotere aankoop te kunnen betalen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "het saldo van bank- en spaarrekeningen checken",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd: sparen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil: sparen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 8"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 8"
+    }
+   ]
+  },
+  {
+   "doel": "Weten waar een buffer voor is en hoe je hem na gebruik weer aanvult.",
+   "nibud": [
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "sparen of verzekeren om ongeplande uitgaven op te kunnen vangen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "weloverwogen beslissen hoe je onverwachte extra uitgaven betaalt",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "bepalen hoe je onverwacht stijgende uitgaven opvangt",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 12"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd: sparen en lenen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil: sparen en lenen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    }
+   ]
+  },
+  {
+   "doel": "Een spaardoel omrekenen naar een bedrag per maand en weten dat sparen makkelijker gaat als je het meteen apart zet.",
+   "nibud": [
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "doelen stellen op korte, middellange en langere termijn en daar bij uitgaven rekening mee houden (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "sparen om later een grotere aankoop te kunnen betalen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "geld reserveren voor verwachte grotere (noodzakelijke) uitgaven",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 12"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 8"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 8"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "economische dimensie: principes van budgettering, financiële speelruimte (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  }
+ ],
+ "noot": "De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "bronnen": {
+  "burgerschapMbo": {
+   "titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap",
+   "url": "https://wetten.overheid.nl/BWBR0027963/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "burgerschapWvo": {
+   "titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)",
+   "url": "https://wetten.overheid.nl/BWBR0044212/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

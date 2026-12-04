@@ -1,0 +1,187 @@
+{
+ "slug": "route-18",
+ "titel": "Route 18",
+ "niveau": "havo 5 en vwo 6, ook havo 4 en vwo 5 · Nibud-niveau 15 t/m 17 jaar",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-03",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Past goed. LOB: doorstroomroutes, loopbaansturing en studiekeuzeactiviteiten. Formele haak: Nederlands, domein F."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: een opleiding als investering. Sterker bij bedrijfseconomie B1 (11.1)."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "burgerschap": {
+   "past": false,
+   "tekst": "Geen directe koppeling gevonden."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "De leerling kan zeggen met welk diploma je naar het mbo, het hbo of de universiteit kunt, en dat je via mbo 4 of een hbo-propedeuse verder kunt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "het nut van een goede vervolgopleiding en van je diploma (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "doorstroomroutes van havo en vwo (handreiking par. 2.2)",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 11"
+    },
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "Nederlands, domein F Oriëntatie op studie en beroep (schoolexamen, deels)",
+     "niveau": "havo en vwo",
+     "bron": "nedHavoVwo",
+     "pagina": "p. 1-2"
+    }
+   ]
+  },
+  {
+   "doel": "De leerling kent de uiterste aanmelddata: 15 januari (numerus fixus), 1 april (mbo) en 1 mei (andere bachelors), en weet wat er gebeurt als je te laat bent.",
+   "nibud": [],
+   "nibud_leeg": "Geen Nibud-leerdoel over aanmelddata.",
+   "past_in": [
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "loopbaancompetentie loopbaansturing: je leren en werken plannen",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 23"
+    },
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "studiekeuzecheck, matching en selectie (handreiking par. 2.2, deels)",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 11"
+    }
+   ]
+  },
+  {
+   "doel": "De leerling kan uitleggen wat een bindend studieadvies is, en waarom stoppen voor 1 februari in het eerste jaar uitmaakt voor je studiefinanciering.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten waar, wanneer en hoe je studiefinanciering aanvraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "verantwoord lenen: de gevolgen van een studielening bij DUO (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "bindend studieadvies na het eerste jaar (handreiking par. 2.2, deels)",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 11"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "bijlage 2, context onderwijs en menselijk kapitaal (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 28"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1.7 investeren in menselijk kapitaal (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    }
+   ]
+  },
+  {
+   "doel": "De leerling kiest één activiteit om een opleiding te beleven (open dag, meeloopdag of proefstuderen) en zet er een datum bij.",
+   "nibud": [],
+   "nibud_leeg": "Geen Nibud-leerdoel over oriënteren op een opleiding.",
+   "past_in": [
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "studiekeuzeactiviteiten: open dag, meelopen, proefstuderen (handreiking par. 3.1)",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 13"
+    },
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "loopbaansturing: een activiteit plannen met een datum",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 23"
+    }
+   ]
+  }
+ ],
+ "noot": "Ook bedrijfseconomie havo en vwo, subdomein B1 Persoonlijke financiële zelfredzaamheid, sluit aan (11.1, een opleiding als investering). De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "noot_bronnen": [
+  "beHavo",
+  "beVwo",
+  "kerndoelenBurgerschap"
+ ],
+ "bronnen": {
+  "beHavo": {
+   "titel": "CvTE, Bedrijfseconomie havo, conceptsyllabus centraal examen 2027 (versie 2)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-bedrijfseconomie-havo",
+   "gecontroleerd": "2026-12-03"
+  },
+  "beVwo": {
+   "titel": "CvTE, Bedrijfseconomie vwo, syllabus centraal examen 2027 (versie 2)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-bedrijfseconomie-vwo-2027",
+   "gecontroleerd": "2026-12-03"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-03"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-03"
+  },
+  "kerndoelenBurgerschap": {
+   "titel": "SLO, Definitieve conceptkerndoelen burgerschap (juli 2025), nog niet in werking",
+   "url": "https://www.eerstekamer.nl/overig/20250901/definitieve_conceptkerndoelen/document",
+   "gecontroleerd": "2026-12-03"
+  },
+  "lob": {
+   "titel": "SLO en Expertisepunt LOB, Van kiezen naar leren kiezen, handreiking LOB havo/vwo (2019)",
+   "url": "https://www.slo.nl/publish/pages/14886/van_kiezen_naar_leren_kiezen_-_expertisepunt_lob.pdf",
+   "gecontroleerd": "2026-12-03"
+  },
+  "nedHavoVwo": {
+   "titel": "Examenprogramma Nederlandse taal en literatuur havo/vwo, domein F (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/examenprogramma-nederlandse-taal-literatuur-havo-vwo",
+   "gecontroleerd": "2026-12-03"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-03"
+  }
+ }
+}

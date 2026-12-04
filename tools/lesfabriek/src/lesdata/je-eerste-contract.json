@@ -1,0 +1,1495 @@
+{
+ "slug": "je-eerste-contract",
+ "title": "Je eerste contract",
+ "lead": "Een contract op je eigen naam? Lees het aanbod, ken je bedenktijd en zeg op tijd op.",
+ "fictional": "Jesse, de bedrijven, de contracten en de bedragen zijn verzonnen. De regels zijn echt. De les zegt niet welk abonnement goed of slecht is.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-11-19",
+ "validUntil": "2027-08-31",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "Een abonnement kost € 10 per maand, 12 maanden lang. De aansluitkosten zijn € 25. Wat kost het in totaal?",
+    "options": [
+     [
+      "a",
+      "€ 120: de aansluitkosten tellen niet mee"
+     ],
+     [
+      "b",
+      "€ 145: 12 keer € 10 plus € 25"
+     ],
+     [
+      "c",
+      "€ 35: € 10 plus € 25"
+     ],
+     [
+      "d",
+      "€ 170: 12 keer € 10 plus 2 keer € 25"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C2",
+    "prompt": "Je koopt in een winkel een jas. Thuis heb je spijt. Heb je wettelijke bedenktijd?",
+    "options": [
+     [
+      "a",
+      "Ja, bij elke koop heb je 14 dagen bedenktijd"
+     ],
+     [
+      "b",
+      "Nee, maar de winkel moet altijd ruilen"
+     ],
+     [
+      "c",
+      "Nee, in een winkel geldt die niet"
+     ],
+     [
+      "d",
+      "Ja, maar enkel als je de jas nog niet droeg"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C3",
+    "prompt": "Je telefoonabonnement van 2 jaar is voorbij en loopt door. In de voorwaarden staat: opzegtermijn 2 maanden. Hoe lang is je opzegtermijn echt?",
+    "options": [
+     [
+      "a",
+      "Hooguit 1 maand, wat er ook staat"
+     ],
+     [
+      "b",
+      "Hooguit 2 maanden, zoals in de voorwaarden"
+     ],
+     [
+      "c",
+      "Hooguit 2 jaar, net als de looptijd"
+     ],
+     [
+      "d",
+      "Hooguit 6 maanden, als je dat afspreekt"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "C4",
+    "prompt": "Een gestopt abonnement schreef 12 weken geleden geld af, met een automatische incasso. Kun je dat nog zonder reden laten terugboeken?",
+    "options": [
+     [
+      "a",
+      "Nee, dat kan alleen met een advocaat"
+     ],
+     [
+      "b",
+      "Nee, zonder reden kan dat tot 8 weken"
+     ],
+     [
+      "c",
+      "Ja, zonder reden kan dat tot een jaar lang"
+     ],
+     [
+      "d",
+      "Ja, zonder reden kan dat tot 16 weken"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Dani trekt bij zijn vriendin in. Hoe laat hij de gemeente zien dat hij daar woont?",
+    "options": [
+     [
+      "a",
+      "Met een toestemmingsverklaring van de hoofdbewoner"
+     ],
+     [
+      "b",
+      "Met een brief van zijn werkgever"
+     ],
+     [
+      "c",
+      "Met een kopie van het huurcontract van zijn vorige huis"
+     ],
+     [
+      "d",
+      "Met een verklaring van zijn zorgverzekeraar"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Een abonnement kost € 15 per maand, 24 maanden lang. De eerste 3 maanden zijn gratis. Wat kost het in totaal?",
+    "options": [
+     [
+      "a",
+      "€ 315: 21 keer € 15"
+     ],
+     [
+      "b",
+      "€ 360: 24 keer € 15, zonder de korting"
+     ],
+     [
+      "c",
+      "€ 45: 3 keer € 15"
+     ],
+     [
+      "d",
+      "€ 270: 18 keer € 15"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "Een verkoper aan de deur verkoopt je een contract van € 200. Je tekent. Heb je wettelijke bedenktijd?",
+    "options": [
+     [
+      "a",
+      "Ja, maar alleen met een goede reden"
+     ],
+     [
+      "b",
+      "Ja, je hebt meestal 14 dagen"
+     ],
+     [
+      "c",
+      "Nee, bedenktijd geldt alleen bij online kopen"
+     ],
+     [
+      "d",
+      "Nee, aan de deur geldt dat pas vanaf € 500"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je sportabonnement van 1 jaar is voorbij en loopt door. Je zegt op 5 juni op. Wanneer stopt het op zijn laatst?",
+    "options": [
+     [
+      "a",
+      "Op 5 september"
+     ],
+     [
+      "b",
+      "Pas na nog een heel jaar"
+     ],
+     [
+      "c",
+      "Op 5 juli"
+     ],
+     [
+      "d",
+      "Op 5 augustus"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "Een gestopt abonnement schreef 3 weken geleden geld af, met een automatische incasso. Kun je dat zonder reden laten terugboeken?",
+    "options": [
+     [
+      "a",
+      "Ja, maar alleen met een reden"
+     ],
+     [
+      "b",
+      "Ja, dat kan binnen 8 weken"
+     ],
+     [
+      "c",
+      "Nee, alleen met hulp van een advocaat"
+     ],
+     [
+      "d",
+      "Ja, dat kan binnen 3 dagen"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XB",
+    "prompt": "Mila heeft geld gespaard. Ze wil een deel van haar studieschuld eerder aflossen. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Dat mag, maar pas als ze 5 jaar heeft gepauzeerd"
+     ],
+     [
+      "b",
+      "Dat mag, maar ze moet dan een boete betalen"
+     ],
+     [
+      "c",
+      "Dat mag pas na 35 jaar"
+     ],
+     [
+      "d",
+      "Dat mag altijd en het kost geen boete"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "aanbod",
+   "title": "Het aanbod",
+   "where": "maandag 1 februari 2027",
+   "intro": "Het is maandag 1 februari 2027. Jesse is net 18 en gaat op kamers. Jesse kiest een nieuw telefoonabonnement.",
+   "docs": {
+    "plus": {
+     "type": "listing",
+     "site": "belvonk.example (verzonnen)",
+     "title": "Belvonk Sim Plus",
+     "price": "€ 8 per maand*",
+     "facts": [
+      [
+       "p1",
+       "Looptijd",
+       "24 maanden"
+      ],
+      [
+       "p2",
+       "* Prijs",
+       "eerste 6 maanden € 8, daarna € 16 per maand"
+      ],
+      [
+       "p3",
+       "Aansluitkosten",
+       "€ 20, eenmalig"
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen.",
+     "plain": "Looptijd: hoe lang je contract minstens duurt. Aansluitkosten: kosten om te beginnen. Eenmalig: maar één keer."
+    },
+    "basis": {
+     "type": "listing",
+     "site": "belvonk.example (verzonnen)",
+     "title": "Belvonk Sim Basis",
+     "price": "€ 12 per maand",
+     "facts": [
+      [
+       "b1",
+       "Looptijd",
+       "12 maanden"
+      ],
+      [
+       "b2",
+       "Prijs",
+       "€ 12 per maand, de hele looptijd"
+      ],
+      [
+       "b3",
+       "Aansluitkosten",
+       "geen"
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen.",
+     "plain": "Vast: je kunt niet zomaar stoppen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Onder de 18 heb je voor een contract meestal toestemming van je ouders nodig. Vanaf 18 beslis je zelf."
+     ],
+     [
+      "r2",
+      "Een telefoonabonnement zit hooguit 2 jaar vast. Andere abonnementen meestal hooguit 1 jaar."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "zelf",
+     "short": "Mag Jesse zelf afsluiten",
+     "type": "single",
+     "docs": [
+      "plus"
+     ],
+     "situ": "Jesse wil Sim Plus. De ouders van Jesse vinden het te duur.",
+     "prompt": "Mag Jesse Sim Plus toch afsluiten?",
+     "options": [
+      [
+       "a",
+       "Nee, ouders moeten altijd mee tekenen"
+      ],
+      [
+       "d",
+       "Ja, Jesse is 18 en beslist zelf"
+      ],
+      [
+       "c",
+       "Nee, onder de 21 mag dat niet"
+      ],
+      [
+       "b",
+       "Ja, maar pas als Jesse 21 is"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Hoe oud is Jesse?",
+     "hint": "Wat verandert er als je 18 wordt?",
+     "explain": "Jesse is 18. Dan sluit Jesse zelf een contract af, en betaalt het ook zelf.",
+     "sources": [
+      "roKind"
+     ]
+    },
+    {
+     "id": "totaal",
+     "short": "Totale kosten Sim Plus",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "plus"
+     ],
+     "prompt": "Wat kost Sim Plus in totaal, voor de hele looptijd?",
+     "correct": 356,
+     "pointTo": {
+      "doc": "plus",
+      "lines": [
+       "p1",
+       "p2",
+       "p3"
+      ]
+     },
+     "retry": "Hoeveel maanden betaal je € 8? Hoeveel maanden € 16? En wat komt er nog bij?",
+     "hint": "24 maanden is 6 maanden plus 18 maanden.",
+     "explain": "6 keer € 8 is € 48. 18 keer € 16 is € 288, plus € 20 aansluitkosten: samen € 356.",
+     "sourceNone": "Dit reken je uit met het aanbod zelf. Er is geen regel voor nodig."
+    },
+    {
+     "id": "jaar",
+     "short": "Goedkoopste eerste jaar",
+     "type": "single",
+     "docs": [
+      "plus",
+      "basis"
+     ],
+     "situ": "Jesse vergelijkt de kosten van het eerste jaar, met de aansluitkosten erbij.",
+     "prompt": "Welk aanbod kost in het eerste jaar het minst?",
+     "options": [
+      [
+       "a",
+       "Sim Plus, want € 8 is minder dan € 12"
+      ],
+      [
+       "b",
+       "Ze kosten in het eerste jaar evenveel"
+      ],
+      [
+       "d",
+       "Sim Basis: € 20 minder dan Sim Plus"
+      ],
+      [
+       "c",
+       "Sim Plus, want daar zit korting op"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": [
+      {
+       "doc": "plus",
+       "lines": [
+        "p2",
+        "p3"
+       ]
+      },
+      {
+       "doc": "basis",
+       "lines": [
+        "b2",
+        "b3"
+       ]
+      }
+     ],
+     "retry": "Reken voor elk aanbod 12 maanden uit. Tel de aansluitkosten erbij.",
+     "hint": "Sim Plus: 6 maanden van € 8 en 6 maanden van € 16.",
+     "explain": "Sim Plus kost in het eerste jaar € 48 + € 96 + € 20 = € 164. Sim Basis kost 12 keer € 12 = € 144.",
+     "sourceNone": "Dit reken je uit met het aanbod zelf. Er is geen regel voor nodig."
+    }
+   ],
+   "digit": "2",
+   "clue": "Het 1e cijfer: Jesse ziet ook een telefoonabonnement dat 3 jaar vastzit. Hoeveel jaar mag een telefoonabonnement hooguit vastzitten?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 2.",
+   "clueWrong": {
+    "1": "1 jaar geldt meestal voor andere abonnementen. Lees regel 2.",
+    "3": "3 jaar is te lang voor een telefoonabonnement. Lees regel 2."
+   },
+   "remember": "Kijk naar de totale kosten van de hele looptijd, niet alleen naar de grote prijs.",
+   "teacherNote": "Vraag niet wie zelf een abonnement heeft. Extra vraag: € 356 gedeeld door 24 maanden is ongeveer € 14,83 per maand. Gespreksvraag: met een lage prijs in het begin lijkt het aanbod goedkoper.",
+   "teacherDetail": "Leeftijd: een kind onder de 18 mag meestal geen overeenkomst aangaan zonder toestemming van de ouders; een aankoop die gebruikelijk is voor die leeftijd is een uitzondering (Rijksoverheid, Schulden van kinderen). Looptijd: telecomabonnementen mogen hooguit 2 jaar vastzitten; andere abonnementen en leveringscontracten hooguit 1 jaar, langer alleen als het bedrijf kan bewijzen dat dat redelijk is (ACM, Regels voor het verlengen en opzeggen van abonnementen; ACM ConsuWijzer, Telecomabonnement opzeggen). De totale kosten in deze les zijn verzonnen; echte aanbieders kunnen andere kosten hebben.",
+   "discuss": [
+    "Waarom staat de laagste prijs in grote letters? Extra voor snelle tweetallen: wat kost Sim Plus gemiddeld per maand?"
+   ]
+  },
+  {
+   "id": "bedenktijd",
+   "title": "Bedenktijd",
+   "where": "maandag 8 februari 2027",
+   "intro": "Het is maandag 8 februari 2027. Donderdag kwam een verkoper van Stroomgaard aan de deur. Jesse tekende een energiecontract. Nu heeft Jesse spijt.",
+   "docs": {
+    "energie": {
+     "type": "letter",
+     "kind": "Mail (verzonnen)",
+     "from": "Stroomgaard <klant@stroomgaard.example>",
+     "place": "donderdag 4 februari 2027",
+     "greeting": "Hoi Jesse,",
+     "lines": [
+      [
+       "e1",
+       "Bedankt voor je handtekening vandaag aan de deur."
+      ],
+      [
+       "e2",
+       "Hierbij bevestigen we je energiecontract."
+      ],
+      [
+       "e3",
+       "Stroom en gas: € 95 per maand, 1 jaar vast."
+      ]
+     ],
+     "sign": "Team Stroomgaard",
+     "plain": "Bedenktijd: tijd waarin je zonder reden van een koop af mag. Bevestiging: een bericht dat je contract er is. Ongedaan maken: terugdraaien."
+    },
+    "lamp": {
+     "type": "letter",
+     "kind": "Mail (verzonnen)",
+     "from": "Schemerkist <info@schemerkist.example>",
+     "place": "dinsdag 2 februari 2027",
+     "greeting": "Hoi Jesse,",
+     "lines": [
+      [
+       "l1",
+       "Je bestelling: een bureaulamp van € 34."
+      ],
+      [
+       "l2",
+       "Bezorgkosten: € 5."
+      ],
+      [
+       "l3",
+       "Totaal betaald: € 39."
+      ]
+     ],
+     "sign": "Team Schemerkist",
+     "plain": "Bezorgkosten: wat je betaalt om het pakket te laten brengen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Kocht je iets online, telefonisch of aan de deur? Dan heb je meestal 14 dagen bedenktijd. Aan de deur geldt dat vanaf € 50."
+     ],
+     [
+      "r2",
+      "In een winkel heb je geen wettelijke bedenktijd."
+     ],
+     [
+      "r3",
+      "Een product? Tel 14 dagen vanaf de dag na ontvangst. Een dienst of energie? Tel vanaf de dag na het afsluiten."
+     ],
+     [
+      "r4",
+      "Maak je de koop ongedaan? Dan krijg je binnen 14 dagen je geld terug, ook de bezorgkosten."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "mag",
+     "short": "Van het contract af",
+     "type": "single",
+     "docs": [
+      "energie"
+     ],
+     "prompt": "Kan Jesse nog van het energiecontract af?",
+     "options": [
+      [
+       "d",
+       "Ja, na kopen aan de deur heb je bedenktijd"
+      ],
+      [
+       "a",
+       "Nee, getekend is getekend"
+      ],
+      [
+       "c",
+       "Nee, bedenktijd geldt alleen bij kopen in een winkel"
+      ],
+      [
+       "b",
+       "Ja, maar alleen met een goede reden"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2"
+      ]
+     },
+     "retry": "Lees regel 1 en 2. Waar tekende Jesse?",
+     "hint": "Lees de eerste zin van de mail.",
+     "explain": "Jesse tekende aan de deur, voor meer dan € 50. Dan heeft Jesse 14 dagen bedenktijd, zonder reden.",
+     "sources": [
+      "opBedenk",
+      "jlBrief",
+      "acmBedenk"
+     ]
+    },
+    {
+     "id": "laatste",
+     "short": "Laatste dag",
+     "type": "single",
+     "docs": [
+      "energie"
+     ],
+     "prompt": "Tot en met wanneer kan Jesse het contract nog ongedaan maken?",
+     "options": [
+      [
+       "b",
+       "Tot en met 22 februari"
+      ],
+      [
+       "d",
+       "Tot en met 18 februari"
+      ],
+      [
+       "a",
+       "Tot en met 17 februari"
+      ],
+      [
+       "c",
+       "Tot en met 4 maart, een maand later"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Op welke dag sloot Jesse het contract af?",
+     "hint": "Dag 1 is de dag na het afsluiten. Tel dan 14 dagen.",
+     "explain": "Jesse sloot het contract af op 4 februari. Dag 1 is 5 februari, dus dag 14 is 18 februari.",
+     "sources": [
+      "stb2014",
+      "acmBedenk",
+      "opBedenk"
+     ]
+    },
+    {
+     "id": "terug",
+     "short": "Geld terug",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "lamp"
+     ],
+     "situ": "Jesse stuurt de lamp binnen de bedenktijd terug. Het terugsturen is gratis.",
+     "prompt": "Hoeveel euro moet Schemerkist aan Jesse terugbetalen?",
+     "correct": 39,
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Wat betaalde Jesse in totaal?",
+     "hint": "Krijg je alleen de lamp terugbetaald, of meer?",
+     "explain": "Schemerkist betaalt de lamp terug, en ook de bezorgkosten. Dat is € 34 + € 5 = € 39.",
+     "sources": [
+      "jlBrief",
+      "opBedenk"
+     ]
+    }
+   ],
+   "digit": "7",
+   "clue": "Het 2e cijfer: een pakket komt op woensdag 3 maart. Je hebt 14 dagen bedenktijd. Wat is de laatste dag? Neem het laatste cijfer van de dag.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 3. Dag 1 is 4 maart. Tel door tot dag 14.",
+   "clueWrong": {
+    "6": "Dag 1 is de dag na ontvangst, niet de dag zelf."
+   },
+   "remember": "Online of aan de deur gekocht? Dan heb je meestal 14 dagen bedenktijd. In een winkel niet.",
+   "teacherNote": "Zeg erbij: in een winkel is er geen wettelijke bedenktijd, maar een winkel mag zelf ruilen toestaan. Gespreksvraag: aan de deur moet je snel beslissen, dus krijg je tijd om na te denken.",
+   "teacherDetail": "Bedenktijd: 14 dagen bij kopen via internet, telefoon, en aan de deur of op straat vanaf € 50; geen wettelijke bedenktijd in een winkel; uitzonderingen zijn onder meer maatwerk, snel bederfelijke producten, een verbroken verzegeling en toegangskaartjes (Ondernemersplein, Bedenktijd bij verkoop). Start: bij een product 14 dagen na de dag van ontvangst; bij een dienst, energie of digitale inhoud 14 dagen na de dag waarop het contract is gesloten (Burgerlijk Wetboek Boek 6, art. 230o; de ACM schrijft: na de dag van bevestiging van het contract); bij een abonnement met een toestel na ontvangst van het toestel (ACM, Bedenktijd). Valt de laatste dag in het weekend of op een feestdag? Dan loopt de bedenktijd door tot de eerstvolgende werkdag (Your Europe, Garanties en retourneren). Geld terug: aankoopbedrag en bezorgkosten binnen 14 dagen; terugsturen binnen 14 dagen na het melden; soms betaal je zelf de verzendkosten terug (Juridisch Loket, Voorbeeldbrief ontbinden binnen bedenktijd). Geen informatie over de bedenktijd gekregen? Dan wordt die langer, hooguit 1 jaar. Hij stopt 14 dagen nadat het bedrijf de informatie alsnog geeft. Sinds 25 juni 2026 moet een webshop een herroepingsknop hebben (ACM, Bedenktijd; Ondernemersplein, Regels verkoop op afstand). Een wetsvoorstel geeft bij verkoop aan de deur eerst 3 werkdagen bedenktijd vóór het contract; op 3 december 2026 was dat nog geen wet en de datum onbekend (Ondernemersplein, Colportage krijgt verplichte afkoelperiode van 3 dagen).",
+   "discuss": [
+    "Waarom geeft de wet bedenktijd bij kopen aan de deur, maar niet in een winkel?"
+   ]
+  },
+  {
+   "id": "opzeggen",
+   "title": "Verlengen en opzeggen",
+   "where": "maandag 13 maart 2028",
+   "intro": "Het is maandag 13 maart 2028. Jesse sloot vorig jaar online een abonnement af bij sportschool Sportgloed. Nu wil Jesse stoppen.",
+   "docs": {
+    "voorw": {
+     "type": "contract",
+     "title": "Voorwaarden Sportgloed (stukje)",
+     "parties": "Sportgloed (verzonnen) en Jesse",
+     "articles": [
+      [
+       "s1",
+       "Artikel 1. Looptijd",
+       "12 maanden, vanaf 1 maart 2027."
+      ],
+      [
+       "s2",
+       "Artikel 2. Prijs",
+       "€ 29 per maand."
+      ],
+      [
+       "s3",
+       "Artikel 3. Daarna",
+       "Zeg je niet op? Dan loopt je abonnement door, zonder einddatum."
+      ],
+      [
+       "s4",
+       "Artikel 4. Opzegtermijn",
+       "Na de looptijd is de opzegtermijn 3 maanden."
+      ],
+      [
+       "s5",
+       "Artikel 5. Opzeggen",
+       "Opzeggen kan alleen met een brief per post."
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen.",
+     "plain": "Opzeggen: laten weten dat je wilt stoppen. Opzegtermijn: de tijd tussen opzeggen en echt stoppen. Zonder einddatum: het stopt pas als je opzegt."
+    },
+    "mijn": {
+     "type": "listing",
+     "kind": "Mijn account",
+     "site": "sportgloed.example (verzonnen)",
+     "title": "Mijn abonnement",
+     "facts": [
+      [
+       "m1",
+       "Afgesloten",
+       "online, op 1 maart 2027"
+      ],
+      [
+       "m2",
+       "Status",
+       "loopt door"
+      ]
+     ],
+     "plain": "Status: hoe het er nu voor staat."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Na de vaste looptijd mag een abonnement doorlopen. Dat moet het bedrijf vooraf melden."
+     ],
+     [
+      "r2",
+      "Loopt het door? Dan mag je altijd opzeggen. De opzegtermijn is hooguit 1 maand."
+     ],
+     [
+      "r3",
+      "Je mag opzeggen op dezelfde manier als je het afsloot. Schriftelijk mag ook, bijvoorbeeld per mail."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "nu",
+     "short": "Wat geldt nu",
+     "type": "single",
+     "docs": [
+      "voorw",
+      "mijn"
+     ],
+     "prompt": "Wat geldt nu voor het abonnement van Jesse?",
+     "options": [
+      [
+       "c",
+       "Jesse mag alleen stoppen met een goede reden"
+      ],
+      [
+       "a",
+       "Het is weer met 12 maanden verlengd"
+      ],
+      [
+       "d",
+       "Jesse mag nu altijd opzeggen"
+      ],
+      [
+       "b",
+       "Het stopte vanzelf op 1 maart"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2"
+      ]
+     },
+     "retry": "Lees regel 1 en 2. Is de vaste looptijd al voorbij?",
+     "hint": "Lees artikel 1 en artikel 3.",
+     "explain": "De vaste looptijd stopte op 1 maart 2028. Het abonnement loopt door, en Jesse mag altijd opzeggen.",
+     "sources": [
+      "acmAbo",
+      "opVerleng",
+      "roVerleng"
+     ]
+    },
+    {
+     "id": "fout",
+     "short": "Artikelen die niet mogen",
+     "type": "multi",
+     "docs": [
+      "voorw"
+     ],
+     "prompt": "Welke artikelen mogen niet volgens de regels?",
+     "legend": "Tik alle artikelen aan die niet mogen.",
+     "options": [
+      [
+       "c",
+       "Artikel 3. Daarna"
+      ],
+      [
+       "e",
+       "Artikel 5. Opzeggen"
+      ],
+      [
+       "a",
+       "Artikel 1. Looptijd"
+      ],
+      [
+       "d",
+       "Artikel 4. Opzegtermijn"
+      ],
+      [
+       "b",
+       "Artikel 2. Prijs"
+      ]
+     ],
+     "correct": [
+      "d",
+      "e"
+     ],
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Lees regel 2 en 3. Hoe sloot Jesse het abonnement af?",
+     "hint": "Leg elk artikel naast de regels. Let op de termijn en de manier.",
+     "explain": "Een opzegtermijn van 3 maanden mag niet: hooguit 1 maand. Jesse sloot online af, dus mag Jesse ook online of per mail opzeggen.",
+     "sources": [
+      "acmAbo",
+      "roVerleng",
+      "stb2010"
+     ]
+    },
+    {
+     "id": "stopt",
+     "short": "Stopt op zijn laatst",
+     "type": "single",
+     "docs": [
+      "voorw"
+     ],
+     "situ": "Jesse zegt vandaag, 13 maart 2028, per mail op.",
+     "prompt": "Wanneer stopt het abonnement op zijn laatst?",
+     "options": [
+      [
+       "a",
+       "Op 13 juni 2028"
+      ],
+      [
+       "d",
+       "Op 13 april 2028"
+      ],
+      [
+       "c",
+       "Vandaag, op 13 maart 2028"
+      ],
+      [
+       "b",
+       "Op 1 maart 2029"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Hoe lang mag de opzegtermijn hooguit zijn?",
+     "hint": "Artikel 4 klopt niet. Wat zegt de regel?",
+     "explain": "De opzegtermijn is hooguit 1 maand, ook al staat er 3 maanden. Dus stopt het op zijn laatst op 13 april 2028.",
+     "sources": [
+      "acmAbo",
+      "roVerleng"
+     ]
+    }
+   ],
+   "digit": "8",
+   "clue": "Het 3e cijfer: iemand zegt op 20 juli een sportabonnement op. De vaste looptijd is al voorbij. In welke maand stopt het op zijn laatst? Januari is 1. Typ het nummer van de maand.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 2. Tel 1 maand op bij 20 juli.",
+   "clueWrong": {
+    "7": "In juli zeg je op. Tel er nog 1 maand bij.",
+    "10": "3 maanden mag niet. Lees regel 2."
+   },
+   "remember": "Na de vaste looptijd mag je altijd opzeggen, met hooguit 1 maand opzegtermijn.",
+   "teacherNote": "Zeg erbij: deze regels gelden na de vaste looptijd. Tijdens de vaste looptijd zit je vast, of betaal je een opzegvergoeding. Gespreksvraag: zet de einddatum van een contract in je agenda.",
+   "teacherDetail": "Na de vaste looptijd mag een abonnement doorlopen voor onbepaalde tijd, als het bedrijf dat bij het afsluiten meldde; je mag dan altijd opzeggen met hooguit 1 maand opzegtermijn; opzeggen mag schriftelijk (brief, webformulier, mail) en op dezelfde manier als je het afsloot (ACM, Regels voor het verlengen en opzeggen van abonnementen; Ondernemersplein, Abonnement stilzwijgend verlengen; Rijksoverheid, Mogen abonnementen stilzwijgend verlengd worden?). De wet: Burgerlijk Wetboek Boek 6, art. 236 onder j (Wet van 26 november 2010, Staatsblad 2010, 789). Kranten en tijdschriften: verlengen met hooguit 3 maanden; een proefabonnement stopt vanzelf (Rijksoverheid, zelfde pagina). Tijdens de vaste looptijd kan een opzegvergoeding gelden, hooguit de waarde van de resterende looptijd; voor energie geldt een eigen maximum (ACM, zelfde pagina).",
+   "discuss": [
+    "Hoe zorg je dat je niet vergeet op te zeggen?"
+   ]
+  },
+  {
+   "id": "afschrijving",
+   "title": "Het geld blijft gaan",
+   "where": "maandag 8 mei 2028",
+   "intro": "Het is maandag 8 mei 2028. Jesse zegde in januari streamingdienst Filmzolder op. Toch gaat er nog steeds geld van de rekening van Jesse af.",
+   "docs": {
+    "bevest": {
+     "type": "letter",
+     "kind": "Mail van 10 januari (verzonnen)",
+     "from": "Filmzolder <hulp@filmzolder.example>",
+     "place": "maandag 10 januari 2028",
+     "greeting": "Hoi Jesse,",
+     "lines": [
+      [
+       "f1",
+       "Je opzegging is binnen."
+      ],
+      [
+       "f2",
+       "Je abonnement stopt op 10 februari 2028."
+      ]
+     ],
+     "sign": "Team Filmzolder",
+     "plain": "Opzegbevestiging: een bericht dat je opzegging binnen is."
+    },
+    "bank": {
+     "type": "table",
+     "title": "Afschrijvingen (stukje)",
+     "from": "Jouw bank (verzonnen)",
+     "head": [
+      "Datum",
+      "Omschrijving",
+      "Bedrag"
+     ],
+     "rows": [
+      [
+       "a1",
+       "1 februari 2028",
+       "Filmzolder, automatische incasso",
+       "€ 13"
+      ],
+      [
+       "a2",
+       "1 maart 2028",
+       "Filmzolder, automatische incasso",
+       "€ 13"
+      ],
+      [
+       "a3",
+       "3 april 2028",
+       "Filmzolder, automatische incasso",
+       "€ 13"
+      ],
+      [
+       "a4",
+       "1 mei 2028",
+       "Filmzolder, automatische incasso",
+       "€ 13"
+      ]
+     ],
+     "plain": "Afschrijving: geld dat van je rekening gaat. Automatische incasso: een bedrijf haalt zelf geld van je rekening. Jij gaf daar eerder toestemming voor. Terugboeken: je bank zet het geld terug."
+    },
+    "advert": {
+     "type": "listing",
+     "site": "advertentie in een app (verzonnen)",
+     "title": "Wij zeggen al je abonnementen op!",
+     "price": "€ 14,95 per abonnement",
+     "lines": [
+      [
+       "w1",
+       "Geen gedoe. Wij regelen het."
+      ]
+     ],
+     "note": "Verzonnen voorbeeld van een advertentie.",
+     "plain": "ConsuWijzer: informatie van de overheid voor consumenten. Juridisch Loket: hulp bij vragen over je rechten."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Is er iets mis? Neem eerst contact op met het bedrijf. Schrijf wat er mis is en wat je wilt."
+     ],
+     [
+      "r2",
+      "Een automatische incasso kun je binnen 8 weken laten terugboeken via je bank. Je hoeft geen reden te geven."
+     ],
+     [
+      "r3",
+      "Informatie en advies, vaak gratis: ConsuWijzer en het Juridisch Loket. ConsuWijzer heeft ook voorbeeldbrieven."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "terugboeken",
+     "short": "Nog terugboeken",
+     "type": "multi",
+     "docs": [
+      "bank"
+     ],
+     "situ": "Na 10 februari mocht Filmzolder niets meer afschrijven.",
+     "prompt": "Welke afschrijvingen na 10 februari kan Jesse nu nog zonder reden laten terugboeken?",
+     "legend": "Tik alles aan wat nog kan.",
+     "options": [
+      [
+       "b",
+       "3 april 2028"
+      ],
+      [
+       "a",
+       "1 maart 2028"
+      ],
+      [
+       "c",
+       "1 mei 2028"
+      ]
+     ],
+     "correct": [
+      "b",
+      "c"
+     ],
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Het is nu 8 mei. Welke afschrijvingen zijn minder dan 8 weken oud?",
+     "hint": "8 weken voor 8 mei is 13 maart.",
+     "explain": "8 weken terug vanaf 8 mei is 13 maart. De afschrijvingen van 3 april en 1 mei zijn later, dus die kunnen terug.",
+     "sources": [
+      "bvIncasso",
+      "ahIncasso"
+     ]
+    },
+    {
+     "id": "maart",
+     "short": "Eerste stap voor 1 maart",
+     "type": "single",
+     "docs": [
+      "bevest",
+      "bank"
+     ],
+     "situ": "De afschrijving van 1 maart is ouder dan 8 weken.",
+     "prompt": "Wat doet Jesse eerst om dat geld terug te krijgen?",
+     "options": [
+      [
+       "a",
+       "Niets doen: na 8 weken is het geld voorgoed weg"
+      ],
+      [
+       "c",
+       "Een opzegsite € 14,95 betalen"
+      ],
+      [
+       "d",
+       "Een mail naar Filmzolder, met bewijs"
+      ],
+      [
+       "b",
+       "Een melding doen bij de politie"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Welk bewijs heeft Jesse?",
+     "hint": "Wie heeft het geld van Jesse gekregen?",
+     "explain": "Jesse mailt Filmzolder, met de opzegbevestiging als bewijs. Jesse schrijft wat er mis is en vraagt het geld terug.",
+     "sources": [
+      "roKlacht"
+     ]
+    },
+    {
+     "id": "hulp",
+     "short": "Gratis informatie",
+     "type": "single",
+     "docs": [
+      "advert"
+     ],
+     "situ": "Filmzolder reageert niet op de mail van Jesse.",
+     "prompt": "Waar vindt Jesse gratis informatie en een voorbeeldbrief?",
+     "options": [
+      [
+       "d",
+       "Bij ConsuWijzer"
+      ],
+      [
+       "b",
+       "Bij een incassobureau"
+      ],
+      [
+       "a",
+       "Bij de opzegsite uit de advertentie"
+      ],
+      [
+       "c",
+       "Bij Filmzolder zelf, via de app"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3.",
+     "hint": "Wat kost de opzegsite?",
+     "explain": "ConsuWijzer heeft gratis informatie en voorbeeldbrieven. De opzegsite kost geld, en opzeggen kan Jesse zelf.",
+     "sources": [
+      "roKlacht",
+      "roHulp"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "Het 4e cijfer: een abonnement is al gestopt. Toch zie je nog 5 afschrijvingen: 1, 4, 7, 9 en 12 weken geleden. Hoeveel kun je nog zonder reden laten terugboeken?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 2. Welke zijn minder dan 8 weken geleden?",
+   "clueWrong": {
+    "2": "7 weken is ook nog binnen 8 weken.",
+    "4": "9 weken is meer dan 8 weken.",
+    "5": "Niet allemaal. Lees regel 2."
+   },
+   "remember": "Bewaar je opzegbevestiging. Een automatische incasso kun je binnen 8 weken laten terugboeken.",
+   "teacherNote": "Noem de hulp: ConsuWijzer en het Juridisch Loket. Gespreksvraag: kijk elke maand naar je afschrijvingen, dan zie je een fout op tijd.",
+   "teacherDetail": "Klacht: neem eerst contact op met het bedrijf, schriftelijk, en zeg welke oplossing je wilt; ConsuWijzer heeft voorbeeldbrieven; kom je er niet uit, dan kan een geschillencommissie (als het bedrijf is aangesloten) of de kantonrechter (Rijksoverheid, Hoe kan ik een klacht indienen over een product of dienst?). Hulp: het Juridisch Loket, ConsuWijzer en Sociaal Raadslieden, vaak met gratis informatie en advies (Rijksoverheid, Waar kan ik terecht voor hulp bij een juridisch probleem of conflict?). Incasso: binnen 8 weken terugboeken zonder reden; binnen 13 maanden een verzoek tot terugboeking, onder meer als er geen machtiging was of de machtiging is ingetrokken; je kunt bij de bank ook een incassoblokkade vragen (Betaalvereniging Nederland, Consumentenbeschermende maatregelen Europese incasso, 3 april 2024; antwoord van de minister van Financiën op Kamervragen, 22 maart 2019).",
+   "discuss": [
+    "Waarom helpt het om elke maand je afschrijvingen te bekijken?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Welk document vond je het lastigst? Waarom?",
+  "Waarom lezen mensen de kleine letters vaak niet?",
+  "Wat kan iemand doen als een abonnement geld blijft afschrijven?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik een contract wil afsluiten",
+   "ik een abonnement wil stoppen",
+   "ik een afschrijving niet snap"
+  ],
+  "then": [
+   "reken ik eerst de totale kosten uit",
+   "zet ik de einddatum in mijn agenda",
+   "mail ik het bedrijf en bewaar ik het bewijs"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "twee weken"
+  ]
+ },
+ "slip": {
+  "title": "Mijn contractencheck",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Ik heb een abonnement op mijn eigen naam:",
+    "hint": "ja / nee / weet ik niet (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Hier zet ik de einddatum van mijn contracten:",
+    "lines": 1
+   },
+   {
+    "label": "Ik lees de kleine letters voordat ik teken:",
+    "hint": "ja / nee / soms (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik bewaar mijn opzegbevestigingen:",
+    "hint": "ja / nee / vanaf nu (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik kijk elke maand naar mijn afschrijvingen:",
+    "hint": "ja / nee / soms (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Eén vraag aan iemand die ik vertrouw:",
+    "lines": 2
+   }
+  ],
+  "footer": "Informatie, vaak gratis: ConsuWijzer en het Juridisch Loket."
+ },
+ "teacher": {
+  "level": "havo, vwo en mbo 2 tot 4",
+  "groupExample": "havo 4",
+  "audience": [
+   "Voor havo en vwo 4 en 5 en mbo niveau 2 tot 4. Voor het mentoruur, LOB, burgerschap of economie. Het gaat over je eerste contracten: telefoon, energie, sportschool en streaming.",
+   "De les is gecontroleerd op 3 december 2026. Het verhaal speelt in 2027 en 2028. Een wetsvoorstel geeft extra bedenktijd bij verkoop aan de deur. Dat was toen nog geen wet; de les vraagt daar niets over. Controleer vóór gebruik of het inmiddels geldt.",
+   "De les zegt niet welk abonnement goed of slecht is. Ze laat zien hoe je een contract leest."
+  ],
+  "goal": "1. De leerling weet dat je vanaf 18 zelf een contract afsluit en kan in een aanbod de looptijd en de totale kosten vinden. 2. De leerling weet wanneer je 14 dagen bedenktijd hebt, kan de laatste dag bepalen en weet welk geld je terugkrijgt. 3. De leerling weet wat er na de vaste looptijd geldt: doorlopen, altijd opzeggen met hooguit 1 maand opzegtermijn, opzeggen zoals je afsloot. 4. De leerling weet wat je doet als een abonnement blijft afschrijven: eerst het bedrijf, binnen 8 weken terugboeken, en waar je informatie vindt.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Welke contracten sluit je af als je 18 bent? Wat lees je voordat je tekent? Vraag niet naar eigen contracten of schulden. Schrijf kort op het bord wat de klas al weet."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z’n tweeën op één scherm. Deel de papiertjes \"Mijn contractencheck\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de kamers beginnen. Geef geen hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Klaar vóór de tijd? Geef de extra vraag van kamer 1. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de kern van kamer 4: bewaar je opzegbevestiging, en een incasso kun je binnen 8 weken laten terugboeken. Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn contractencheck",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Laat een dan kiezen dat bij het als past. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "een kalender op het bord of op papier (voor kamer 2, 3 en 4)",
+   "1 papiertje \"Mijn contractencheck\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige leerlingen hebben thuis geldzorgen of een contract dat misging. Vraag niet naar eigen abonnementen of naar het geld van hun ouders. Praat alleen over het verhaal van Jesse.",
+   "Vertelt een leerling toch over een contract of schulden? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor of de zorgcoördinator.",
+   "De bedrijven, contracten en bedragen zijn verzonnen. Noem geen echte provider, sportschool of streamingdienst als slecht voorbeeld.",
+   "Een wetsvoorstel geeft extra bedenktijd bij verkoop aan de deur. Op 3 december 2026 was het nog geen wet. Zeg niet dat die regel al geldt.",
+   "Kamer 2, 3 en 4 vragen om dagen en weken tellen. Laat tweetallen een kalender gebruiken als dat helpt.",
+   "Voor kranten en tijdschriften gelden andere regels voor verlengen en opzeggen. De les gaat daar niet over."
+  ],
+  "faq": [
+   {
+    "q": "Heb je ook bedenktijd bij een streamingdienst?",
+    "a": "Ja, als je online afsluit. Maar bij online kijken of downloaden mag de bedenktijd eerder stoppen. Dat moet het bedrijf vooraf zeggen, en jij moet akkoord geven."
+   },
+   {
+    "q": "Wat als je een dienst al gebruikt in de bedenktijd?",
+    "a": "Vroeg je zelf om meteen te beginnen, en zei het bedrijf dat vooraf? Dan betaal je voor wat je al kreeg."
+   },
+   {
+    "q": "Wat als het bedrijf niets zei over de bedenktijd?",
+    "a": "Dan wordt de bedenktijd langer, hooguit 1 jaar. Hij stopt 14 dagen nadat het bedrijf de informatie alsnog geeft."
+   },
+   {
+    "q": "Wat is de herroepingsknop?",
+    "a": "Sinds 25 juni 2026 moet een webshop een knop hebben om een koop ongedaan te maken. Dat moet net zo makkelijk zijn als kopen."
+   },
+   {
+    "q": "Mag je tijdens de vaste looptijd stoppen?",
+    "a": "Dat kan, maar het bedrijf mag dan een opzegvergoeding vragen. Die is hooguit de waarde van de looptijd die over is. Bij energie geldt een eigen maximum."
+   },
+   {
+    "q": "Gelden deze regels ook voor een krant of tijdschrift?",
+    "a": "Niet helemaal. Een krant of tijdschrift mag na de eerste periode met hooguit 3 maanden verlengen. Een proefabonnement stopt altijd vanzelf."
+   },
+   {
+    "q": "Een incasso is ouder dan 8 weken. Wat nu?",
+    "a": "Vraag het geld terug bij het bedrijf. Gaf je geen toestemming of trok je die in? Dan kun je de bank tot 13 maanden later vragen om terug te boeken."
+   },
+   {
+    "q": "Wat als het bedrijf niet meewerkt?",
+    "a": "Kijk of het bedrijf bij een geschillencommissie is aangesloten. Anders kun je naar de kantonrechter. Vraag eerst advies bij het Juridisch Loket."
+   },
+   {
+    "q": "Een leerling vertelt over schulden thuis. Wat nu?",
+    "a": "Luister, maar vraag niet door in de klas. Praat na de les apart. Wijs op de mentor of de zorgcoördinator."
+   },
+   {
+    "q": "Wat zijn goede antwoorden bij het nabespreken?",
+    "a": "Vraag 1: elk antwoord met een reden is goed. Vraag 2: veel tekst, haast, vertrouwen op de verkoper. Vraag 3: het bedrijf mailen met bewijs, binnen 8 weken laten terugboeken, ConsuWijzer of het Juridisch Loket."
+   }
+  ],
+  "closing": "Noem één ding dat Jesse kan doen voordat Jesse een contract tekent.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Mag Jesse zelf afsluiten",
+     "Ja, Jesse is 18 en beslist zelf"
+    ],
+    [
+     "1",
+     "Totale kosten Sim Plus",
+     "€ 356"
+    ],
+    [
+     "1",
+     "Goedkoopste eerste jaar",
+     "Sim Basis: € 20 minder dan Sim Plus"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**2** (hooguit 2 jaar)"
+    ],
+    [
+     "2",
+     "Van het contract af",
+     "Ja, na kopen aan de deur heb je bedenktijd"
+    ],
+    [
+     "2",
+     "Laatste dag",
+     "Tot en met 18 februari"
+    ],
+    [
+     "2",
+     "Geld terug",
+     "€ 39"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**7** (17 maart)"
+    ],
+    [
+     "3",
+     "Wat geldt nu",
+     "Jesse mag nu altijd opzeggen"
+    ],
+    [
+     "3",
+     "Artikelen die niet mogen",
+     "Artikel 4. Opzegtermijn; Artikel 5. Opzeggen"
+    ],
+    [
+     "3",
+     "Stopt op zijn laatst",
+     "Op 13 april 2028"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**8** (augustus)"
+    ],
+    [
+     "4",
+     "Nog terugboeken",
+     "3 april 2028; 1 mei 2028"
+    ],
+    [
+     "4",
+     "Eerste stap voor 1 maart",
+     "Een mail naar Filmzolder, met bewijs"
+    ],
+    [
+     "4",
+     "Gratis informatie",
+     "Bij ConsuWijzer"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**3** (1, 4 en 7 weken)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**2783**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 € 145: 12 keer € 10 plus € 25; A2 Nee, in een winkel geldt die niet; A3 Hooguit 1 maand, wat er ook staat; A4 Nee, zonder reden kan dat tot 8 weken. Vorm B: B1 € 315: 21 keer € 15; B2 Ja, je hebt meestal 14 dagen; B3 Op 5 juli; B4 Ja, dat kan binnen 8 weken. Extra vraag kamer 1: ongeveer € 14,83 per maand.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "roKind": {
+   "name": "Rijksoverheid, Schulden van kinderen",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/schulden/schulden-van-kinderen",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "acmAbo": {
+   "name": "ACM, Regels voor het verlengen en opzeggen van abonnementen",
+   "url": "https://www.acm.nl/nl/onderwerpen/consumentenrecht/prijzen-en-overeenkomsten/regels-voor-het-verlengen-en-opzeggen-van-abonnementen/",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "cwTelecom": {
+   "name": "ACM ConsuWijzer, Telecomabonnement opzeggen",
+   "url": "https://consument.acm.nl/telefoon-internet-en-televisie/abonnementen/wanneer-abonnement-opzeggen",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roVerleng": {
+   "name": "Rijksoverheid, Mogen abonnementen stilzwijgend verlengd worden?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/bescherming-van-consumenten/mogen-abonnementen-stilzwijgend-verlengd-worden",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "opVerleng": {
+   "name": "Ondernemersplein, Abonnement stilzwijgend verlengen",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/abonnement-stilzwijgend-verlengen/",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "stb2010": {
+   "name": "Staatsblad 2010, 789 (Wet van 26 november 2010, Burgerlijk Wetboek Boek 6, art. 236 onder j)",
+   "url": "https://zoek.officielebekendmakingen.nl/vandaag/stb-2010-789.pdf",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "stb2014": {
+   "name": "Staatsblad 2014, 140 (Burgerlijk Wetboek Boek 6, art. 230o)",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2014-140.html",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "yeRetour": {
+   "name": "Your Europe (Europese Unie), Garanties en retourneren",
+   "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_nl.htm",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "acmBedenk": {
+   "name": "ACM, Bedenktijd",
+   "url": "https://www.acm.nl/nl/bedenktijd",
+   "checked": "2026-11-19",
+   "until": "Re-check after the colportage bill"
+  },
+  "opBedenk": {
+   "name": "Ondernemersplein, Bedenktijd bij verkoop",
+   "url": "https://ondernemersplein.overheid.nl/bedenktijd-bij-verkoop",
+   "checked": "2026-11-19",
+   "until": "Re-check after the colportage bill"
+  },
+  "opAfstand": {
+   "name": "Ondernemersplein, Regels verkoop op afstand",
+   "url": "https://ondernemersplein.overheid.nl/regels-verkoop-op-afstand/",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "opColp": {
+   "name": "Ondernemersplein, Colportage krijgt verplichte afkoelperiode van 3 dagen",
+   "url": "https://ondernemersplein.overheid.nl/wetswijzigingen/colportage-krijgt-verplichte-afkoelperiode-van-3-dagen/",
+   "checked": "2026-11-19",
+   "until": "Re-check each term"
+  },
+  "jlBrief": {
+   "name": "Juridisch Loket, Voorbeeldbrief ontbinden binnen bedenktijd",
+   "url": "https://www.juridischloket.nl/voorbeeldbrieven/voorbeeldbrief-ontbinden-overeenkomst-binnen-bedenktijd/",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roKlacht": {
+   "name": "Rijksoverheid, Hoe kan ik een klacht indienen over een product of dienst?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/bescherming-van-consumenten/vraag-en-antwoord/hoe-kan-ik-een-klacht-indienen-over-een-product-of-dienst",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roHulp": {
+   "name": "Rijksoverheid, Waar kan ik terecht voor hulp bij een juridisch probleem of conflict?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/bescherming-van-consumenten/vraag-en-antwoord/waar-kan-ik-terecht-voor-hulp-bij-een-juridisch-probleem-of-conflict",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bvIncasso": {
+   "name": "Betaalvereniging Nederland, Consumentenbeschermende maatregelen Europese incasso (3 april 2024)",
+   "url": "https://www.betaalvereniging.nl/wp-content/uploads/2025/09/Consumentenbeschermende-maatregelen-incasso-informatie-voor-consumenten.pdf",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "ahIncasso": {
+   "name": "Aanhangsel Handelingen TK 2018/2019, nr. 1993 (antwoord minister van Financiën over incasso)",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20182019-1993.pdf",
+   "checked": "2026-11-19",
+   "until": "Re-check; 2019 text"
+  }
+ },
+ "readAid": true,
+ "fast": {
+  "q": "Noor sloot online een abonnement af en de vaste looptijd is voorbij. Hoe mag ze opzeggen, en hoe lang is de opzegtermijn hooguit?",
+  "a": "Ze mag altijd opzeggen, op dezelfde manier als ze afsloot, dus online. Schriftelijk mag ook, bijvoorbeeld per mail. De opzegtermijn is hooguit 1 maand."
+ }
+}

@@ -1,0 +1,1429 @@
+{
+ "slug": "nu-kopen-later-betalen",
+ "title": "Nu kopen, later betalen",
+ "lead": "Kleine aankopen achteraf betalen? Tel ze op, vind de laatste dag en weet waar je hulp krijgt.",
+ "fictional": "Noor, de bedrijven, de brieven en de bedragen zijn verzonnen. De regels zijn echt. De les zegt niet of achteraf betalen slecht is.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-11-19",
+ "validUntil": "2027-08-31",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "Je bent 17 jaar. Je wilt een jas achteraf betalen. Mag dat?",
+    "options": [
+     [
+      "a",
+      "Ja, als je zelf een bijbaan hebt"
+     ],
+     [
+      "b",
+      "Nee, pas vanaf 21 jaar"
+     ],
+     [
+      "c",
+      "Nee, pas vanaf 18 jaar"
+     ],
+     [
+      "d",
+      "Ja, als je ouders het goed vinden"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C2",
+    "prompt": "Je betaalt drie keer achteraf: € 15, € 30 en € 25. Hoeveel moet je in totaal betalen?",
+    "options": [
+     [
+      "a",
+      "€ 30: alleen het grootste bedrag"
+     ],
+     [
+      "b",
+      "€ 70: alle bedragen samen"
+     ],
+     [
+      "c",
+      "€ 55: zonder de € 15"
+     ],
+     [
+      "d",
+      "€ 45: zonder het grootste bedrag"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C3",
+    "prompt": "Je hebt twee kleine schulden: € 20 bij het ene bedrijf en € 30 bij een ander. Je betaalt ze na een 14-dagenbrief niet. Hoeveel incassokosten mogen er samen maximaal bij? Reken zonder eventuele btw.",
+    "options": [
+     [
+      "a",
+      "€ 7,50: 15% van € 50"
+     ],
+     [
+      "b",
+      "€ 40: één keer het minimum"
+     ],
+     [
+      "c",
+      "€ 80: twee keer € 40"
+     ],
+     [
+      "d",
+      "€ 60: twee keer € 30"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C4",
+    "prompt": "Je hebt geldzorgen. Je wilt gratis advies, zonder je naam te geven. Waar kan dat?",
+    "options": [
+     [
+      "a",
+      "Bij een bedrijf uit een reclame"
+     ],
+     [
+      "b",
+      "Bij Geldfit"
+     ],
+     [
+      "c",
+      "Bij BKR"
+     ],
+     [
+      "d",
+      "Bij je betaaldienst"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Je mag stemmen voor het waterschap. Waar zie je waar je mag stemmen?",
+    "options": [
+     [
+      "a",
+      "In je bank-app"
+     ],
+     [
+      "b",
+      "Op je identiteitsbewijs"
+     ],
+     [
+      "c",
+      "Op de website van je werkgever"
+     ],
+     [
+      "d",
+      "Op je stempas"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Een vriend van 16 wil een game in 3 delen betalen. Mag dat?",
+    "options": [
+     [
+      "a",
+      "Nee, pas vanaf 18 jaar"
+     ],
+     [
+      "b",
+      "Ja, in delen betalen mag wel"
+     ],
+     [
+      "c",
+      "Nee, alleen met een creditcard"
+     ],
+     [
+      "d",
+      "Ja, als zijn ouders meebetalen"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je betaalt vier keer achteraf: € 10, € 20, € 20 en € 40. Hoeveel moet je in totaal betalen?",
+    "options": [
+     [
+      "a",
+      "€ 40: alleen het grootste bedrag"
+     ],
+     [
+      "b",
+      "€ 50: zonder de € 40"
+     ],
+     [
+      "c",
+      "€ 90: alle bedragen samen"
+     ],
+     [
+      "d",
+      "€ 70: zonder de € 20"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je hebt twee kleine schulden: € 15 bij het ene bedrijf en € 45 bij een ander. Je betaalt ze na een 14-dagenbrief niet. Hoeveel incassokosten mogen er samen maximaal bij? Reken zonder eventuele btw.",
+    "options": [
+     [
+      "a",
+      "€ 80: twee keer € 40"
+     ],
+     [
+      "b",
+      "€ 9: 15% van € 60"
+     ],
+     [
+      "c",
+      "€ 40: één keer het minimum"
+     ],
+     [
+      "d",
+      "€ 60: twee keer € 30"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je kunt een schuld niet betalen. Je weet niet wat je moet doen. Wie helpt je gratis?",
+    "options": [
+     [
+      "a",
+      "Een bedrijf uit een advertentie"
+     ],
+     [
+      "b",
+      "De gemeente"
+     ],
+     [
+      "c",
+      "De webshop"
+     ],
+     [
+      "d",
+      "De betaaldienst"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XB",
+    "prompt": "Je verhuurder houdt € 120 van je borg in en zegt het enkel mondeling. Wat moet hij doen?",
+    "options": [
+     [
+      "a",
+      "Hij moet schriftelijk uitleggen welke kosten eraf gaan"
+     ],
+     [
+      "b",
+      "Een mondelinge uitleg is genoeg"
+     ],
+     [
+      "c",
+      "Hij moet je eerst een nieuwe borg vragen en dan pas betalen"
+     ],
+     [
+      "d",
+      "Hij hoeft niets uit te leggen binnen 30 dagen"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "afrekenen",
+   "title": "Afrekenen",
+   "where": "zaterdag 6 maart 2027",
+   "intro": "Het is zaterdag 6 maart 2027. Noor (18) wil een koptelefoon van € 90 kopen bij webshop Klankkist.",
+   "docs": {
+    "afrekenen": {
+     "type": "listing",
+     "kind": "Webshop",
+     "site": "klankkist.example/afrekenen (verzonnen)",
+     "title": "Afrekenen bij Klankkist",
+     "price": "€ 90",
+     "facts": [
+      [
+       "k1",
+       "Product",
+       "Koptelefoon"
+      ],
+      [
+       "k2",
+       "Direct betalen",
+       "€ 90 vandaag"
+      ],
+      [
+       "k3",
+       "Later betalen via Uitstelvink",
+       "€ 90 binnen 30 dagen na levering"
+      ],
+      [
+       "k4",
+       "In 3 delen via Driestap",
+       "3 keer € 30"
+      ]
+     ],
+     "lines": [
+      [
+       "l1",
+       "Kies je betaalwijze."
+      ]
+     ],
+     "note": "Verzonnen voorbeeld van een webshop.",
+     "plain": "Betaalwijze: hoe je betaalt. Levering: je krijgt je pakket. Betaaldienst: een bedrijf dat de webshop betaalt. Jij betaalt later aan dat bedrijf."
+    },
+    "driestap": {
+     "type": "contract",
+     "title": "Voorwaarden Driestap (stukje)",
+     "parties": "Driestap (verzonnen) en jij",
+     "articles": [
+      [
+       "a1",
+       "Deel 1",
+       "Je betaalt het eerste deel meteen bij de aankoop."
+      ],
+      [
+       "a2",
+       "Deel 2 en 3",
+       "Deel 2 betaal je binnen 30 dagen. Deel 3 binnen 60 dagen."
+      ],
+      [
+       "a3",
+       "Wie mag dit gebruiken?",
+       "Je bent 18 jaar of ouder."
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen.",
+     "plain": "Aanbieder: het bedrijf dat je later laat betalen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Bij achteraf betalen koop je nu en betaal je later. Je leent dus eigenlijk geld."
+     ],
+     [
+      "r2",
+      "Achteraf betalen mag pas vanaf 18 jaar. Dat vragen de aanbieders."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "wat",
+     "short": "Wat is achteraf betalen",
+     "type": "single",
+     "docs": [
+      "afrekenen"
+     ],
+     "prompt": "Wat is achteraf betalen eigenlijk?",
+     "options": [
+      [
+       "b",
+       "Gratis geld van de webshop"
+      ],
+      [
+       "a",
+       "Een vorm van korting"
+      ],
+      [
+       "d",
+       "Een soort lenen"
+      ],
+      [
+       "c",
+       "Een vorm van sparen"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Wanneer betaal je het geld?",
+     "hint": "Noor heeft de koptelefoon straks al. Het geld nog niet.",
+     "explain": "Je krijgt de koptelefoon nu en betaalt later. Dat is een soort lenen.",
+     "sources": [
+      "afmBnpl",
+      "wigBnpl"
+     ]
+    },
+    {
+     "id": "rest",
+     "short": "Nog te betalen",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "afrekenen",
+      "driestap"
+     ],
+     "situ": "Noor kiest 'In 3 delen via Driestap'.",
+     "prompt": "Hoeveel euro moet Noor na vandaag nog betalen?",
+     "correct": 60,
+     "pointTo": {
+      "doc": "driestap",
+      "line": "a1"
+     },
+     "retry": "Lees 'Deel 1'. Wat betaalt Noor vandaag al?",
+     "hint": "Reken: € 90 min het deel van vandaag.",
+     "explain": "Noor betaalt vandaag € 30. Daarna nog twee keer € 30, samen € 60.",
+     "sources": [
+      "wigBnpl",
+      "afmBnpl"
+     ]
+    },
+    {
+     "id": "leeftijd",
+     "short": "Mag Daan het",
+     "type": "single",
+     "docs": [
+      "driestap"
+     ],
+     "situ": "Noors broer Daan is 16. Hij wil een game in 3 delen betalen.",
+     "prompt": "Mag dat?",
+     "options": [
+      [
+       "a",
+       "Ja, als hij een bijbaan heeft"
+      ],
+      [
+       "d",
+       "Nee, je moet 18 of ouder zijn"
+      ],
+      [
+       "c",
+       "Nee, eerst moet hij 21 zijn"
+      ],
+      [
+       "b",
+       "Ja, want elk deel is maar klein"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Hoe oud is Daan?",
+     "hint": "Kijk ook bij 'Wie mag dit gebruiken?'.",
+     "explain": "Achteraf betalen mag pas vanaf 18 jaar. Daan is 16, dus het mag nog niet.",
+     "sources": [
+      "nibud25",
+      "mvt36924"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "Het 1e cijfer: iemand koopt een jas van € 120 in 3 gelijke delen. Hoeveel euro is één deel? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Deel € 120 door 3.",
+   "clueWrong": {
+    "1": "Deel € 120 door 3. Neem dan het eerste cijfer.",
+    "8": "Dat is wat er na deel 1 overblijft. Hoeveel is één deel?"
+   },
+   "remember": "Achteraf betalen is een soort lenen. Het mag pas vanaf 18 jaar.",
+   "teacherNote": "Vraag niet wie zelf achteraf betaalt. Goed antwoord op de gespreksvraag: je hebt het spul al, dus het voelt alsof het al betaald is.",
+   "teacherDetail": "Achteraf betalen: je betaalt binnen 14 of 30 dagen na levering, of in 3 termijnen. Bij 3 termijnen betaal je het eerste deel bij de aankoop en de rest binnen maximaal 90 dagen (AFM, Achteraf betalen: Buy Now, Pay Later; Wijzer in geldzaken, Verstandig omgaan met buy now, pay later). De AFM zet achteraf betalen bij lenen. De voorwaarden van Driestap (30 en 60 dagen) zijn verzonnen. Leeftijd: aanbieders eisen nu al dat je 18 bent. Van de scholieren die achteraf betalen, weet 58 procent dat niet (Nibud, Betaalgedrag van scholieren 2025; Memorie van toelichting bij wetsvoorstel 36.924). Wetsvoorstel 36.924 maakt er een wettelijk verbod van, met leeftijdscontrole (nieuw artikel 4:34b Wft). Op 3 december 2026 had de Eerste Kamer nog niet gestemd en gold de wet niet (Eerste Kamer, wetsvoorstel 36.924). Daarom vraagt de les alleen naar de regel van de aanbieders.",
+   "discuss": [
+    "Waarom voelt achteraf betalen soms niet als lenen?"
+   ]
+  },
+  {
+   "id": "stapel",
+   "title": "Kleine bedragen, grote stapel",
+   "where": "maandag 15 maart 2027",
+   "intro": "Het is maandag 15 maart 2027. Noor betaalde deze maand vaker achteraf. Ze maakt een overzicht.",
+   "docs": {
+    "overzicht": {
+     "type": "table",
+     "title": "Te betalen vóór 6 april",
+     "from": "Notitie van Noor (verzonnen)",
+     "head": [
+      "Aankoop",
+      "Betaaldienst",
+      "Bedrag",
+      "Laatste dag"
+     ],
+     "rows": [
+      [
+       "o1",
+       "Koptelefoon, deel 2",
+       "Driestap",
+       "€ 30",
+       "5 april"
+      ],
+      [
+       "o2",
+       "Sneakers",
+       "Uitstelvink",
+       "€ 65",
+       "29 maart"
+      ],
+      [
+       "o3",
+       "Concertkaartje",
+       "Morgenpas",
+       "€ 45",
+       "22 maart"
+      ],
+      [
+       "o4",
+       "Hoodie",
+       "Uitstelvink",
+       "€ 35",
+       "1 april"
+      ]
+     ],
+     "plain": "Open rekening: een rekening die je nog moet betalen. Laatste dag: de dag waarop je uiterlijk betaalt."
+    },
+    "geld": {
+     "type": "table",
+     "title": "Mijn geld (stukje)",
+     "from": "Bankapp van Noor (verzonnen)",
+     "rows": [
+      [
+       "g1",
+       "Saldo nu",
+       "€ 20"
+      ],
+      [
+       "g2",
+       "Loon bijbaan",
+       "€ 160"
+      ],
+      [
+       "g3",
+       "Loon komt op",
+       "donderdag 25 maart"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Saldo: het geld dat nu op je rekening staat. Loon: geld dat je verdient met werken."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Elke aankoop met achteraf betalen is een aparte rekening. Elke rekening heeft een eigen laatste dag."
+     ],
+     [
+      "r2",
+      "Tel alle open rekeningen op. Dan zie je wat je echt moet betalen."
+     ],
+     [
+      "r3",
+      "Komt je geld pas na de laatste dag binnen? Dan kun je niet op tijd betalen."
+     ],
+     [
+      "r4",
+      "Kun je iets niet terugsturen, zoals een kaartje? Dan zit je vast aan de betaling."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "totaal",
+     "short": "Totaal vóór 6 april",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "overzicht"
+     ],
+     "prompt": "Hoeveel moet Noor in totaal vóór 6 april betalen?",
+     "correct": 175,
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Tel alle bedragen in de tabel op.",
+     "hint": "Het zijn vier rekeningen bij drie betaaldiensten.",
+     "explain": "€ 30 + € 65 + € 45 + € 35 = € 175. Kleine bedragen worden samen een groot bedrag.",
+     "sources": [
+      "wigBnpl"
+     ]
+    },
+    {
+     "id": "probleem",
+     "short": "Niet op tijd",
+     "type": "single",
+     "docs": [
+      "overzicht",
+      "geld"
+     ],
+     "prompt": "Welke rekening kan Noor niet op tijd betalen?",
+     "options": [
+      [
+       "d",
+       "De rekening van 22 maart"
+      ],
+      [
+       "b",
+       "De rekening van 29 maart"
+      ],
+      [
+       "a",
+       "De rekening van 5 april"
+      ],
+      [
+       "c",
+       "De rekening van 1 april"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Wanneer komt Noors loon binnen?",
+     "hint": "Zoek een laatste dag vóór 25 maart.",
+     "explain": "Het kaartje moet uiterlijk 22 maart betaald zijn. Noor heeft dan € 20 en haar loon komt pas op 25 maart.",
+     "sources": [
+      "wigBnpl"
+     ]
+    },
+    {
+     "id": "kaartje",
+     "short": "Kaartje betalen",
+     "type": "single",
+     "docs": [
+      "overzicht"
+     ],
+     "situ": "Noor gaat toch niet naar het concert.",
+     "prompt": "Moet ze het kaartje nog betalen?",
+     "options": [
+      [
+       "b",
+       "Nee, achteraf betalen is vrijblijvend"
+      ],
+      [
+       "d",
+       "Ja, een kaartje kun je niet terugsturen"
+      ],
+      [
+       "a",
+       "Nee, ze stuurt het kaartje gewoon naar de winkel terug"
+      ],
+      [
+       "c",
+       "Ja, maar alleen de helft"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4.",
+     "hint": "Kun je een concertkaartje terugsturen, zoals een hoodie?",
+     "explain": "Een kaartje kun je niet terugsturen. Dus Noor moet het betalen, ook als ze niet gaat.",
+     "sources": [
+      "afmBnpl",
+      "wigBnpl"
+     ]
+    }
+   ],
+   "digit": "8",
+   "clue": "Het 2e cijfer: iemand betaalt drie keer achteraf: € 25, € 35 en € 20. Hoeveel euro is dat samen? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Tel € 25, € 35 en € 20 op.",
+   "clueWrong": {
+    "6": "Tel ook de € 20 erbij."
+   },
+   "remember": "Kleine bedragen tellen op. Zet elke rekening en laatste dag in één overzicht.",
+   "teacherNote": "Extra vraag: € 20 plus € 160 is € 180; min € 30, € 65 en € 35 blijft er € 50 over. Gespreksvraag: een overzicht met bedragen, laatste dagen en de dag van je loon.",
+   "teacherDetail": "Wie vaker achteraf betaalt, kan het overzicht over de rekeningen verliezen. Dan weet je niet meer welke rekening je wanneer moet betalen, of je hebt het geld niet (Wijzer in geldzaken). Omdat de aanbieders niet bij BKR zijn aangesloten, blijft de stapeling van deze schulden onzichtbaar voor andere aanbieders (Wijzer in geldzaken; die tekst is ouder dan het wetsvoorstel). Iets wat je niet kunt terugsturen, zoals een kaartje of een vliegticket, is minder geschikt voor achteraf betalen: je zit aan de betaling vast (AFM). Alle bedragen en data in deze kamer zijn verzonnen.",
+   "discuss": [
+    "Hoe houd je overzicht als je vaker achteraf betaalt? Extra voor snelle tweetallen: stel dat Noor na 25 maart alles betaalt behalve het kaartje. Hoeveel geld houdt ze dan over?"
+   ]
+  },
+  {
+   "id": "kosten",
+   "title": "Te laat: de kosten stapelen",
+   "where": "dinsdag 13 april 2027",
+   "intro": "Het is dinsdag 13 april 2027. Noor betaalde twee rekeningen niet op tijd. Nu heeft ze twee brieven.",
+   "docs": {
+    "morgen": {
+     "type": "letter",
+     "kind": "Brief van 9 april (verzonnen)",
+     "from": "Morgenpas (verzonnen)",
+     "place": "vrijdag 9 april 2027",
+     "greeting": "Beste Noor,",
+     "lines": [
+      [
+       "m1",
+       "Onderwerp: laatste kans"
+      ],
+      [
+       "m2",
+       "Je moet nog € 45 betalen voor een concertkaartje."
+      ],
+      [
+       "m3",
+       "Betaal binnen 14 dagen. Dag 1 is de dag nadat je deze brief kreeg."
+      ],
+      [
+       "m4",
+       "Te laat? Dan komt er € 40 incassokosten bij."
+      ]
+     ],
+     "sign": "Morgenpas",
+     "plain": "14-dagenbrief: een brief met 14 dagen om te betalen. Er staan kosten in als je niet betaalt. Incassokosten: extra kosten om een schuld op te halen."
+    },
+    "wacht": {
+     "type": "letter",
+     "kind": "Brief van 12 april (verzonnen)",
+     "from": "Uitstelvink (verzonnen)",
+     "place": "maandag 12 april 2027",
+     "greeting": "Beste Noor,",
+     "lines": [
+      [
+       "w1",
+       "Onderwerp: aanmaning"
+      ],
+      [
+       "w2",
+       "Je moet nog € 35 betalen voor een hoodie."
+      ],
+      [
+       "w3",
+       "Betaal binnen 14 dagen. Dag 1 is de dag nadat je deze brief kreeg."
+      ],
+      [
+       "w4",
+       "Te laat? Dan komt er € 40 incassokosten bij."
+      ]
+     ],
+     "sign": "Uitstelvink",
+     "plain": "Aanmaning: een brief waarin staat dat je nog moet betalen. Minimaal: niet minder dan."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Na een 14-dagenbrief mogen er incassokosten bij als je niet op tijd betaalt."
+     ],
+     [
+      "r2",
+      "Tot € 2.500 schuld zijn incassokosten 15%, minimaal € 40. Reken zonder eventuele btw."
+     ],
+     [
+      "r3",
+      "Heb je schulden bij verschillende bedrijven? Dan kan elk bedrijf incassokosten vragen."
+     ],
+     [
+      "r4",
+      "Herinneringen komen vaak van de betaaldienst, niet van de winkel."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "brief",
+     "short": "Brief van Morgenpas",
+     "type": "single",
+     "docs": [
+      "morgen"
+     ],
+     "situ": "In Noors overzicht staat: Concertkaartje, Morgenpas, € 45.",
+     "prompt": "Noor kent de naam Morgenpas bijna niet. Wat doet ze met de brief?",
+     "options": [
+      [
+       "c",
+       "Ze stuurt hem door naar de zaal van het concert"
+      ],
+      [
+       "a",
+       "Ze gooit hem weg, want het is vast nep"
+      ],
+      [
+       "b",
+       "Ze wacht tot er een tweede brief komt"
+      ],
+      [
+       "d",
+       "Ze leest hem: het is haar betaaldienst"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Kijk dan naar de situatie.",
+     "hint": "Wie betaalde de concertzaal voor Noor?",
+     "explain": "Morgenpas is de betaaldienst van haar kaartje. Lees de brief, want er staat een deadline in.",
+     "sources": [
+      "afmBnpl",
+      "wigBnpl"
+     ]
+    },
+    {
+     "id": "samen",
+     "short": "Samen te betalen",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "morgen",
+      "wacht"
+     ],
+     "situ": "Noor betaalt de twee brieven niet op tijd.",
+     "prompt": "Hoeveel moet ze dan in totaal betalen?",
+     "correct": 160,
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Lees regel 3. Tel per brief de schuld en de kosten op.",
+     "hint": "Elke brief noemt € 40 incassokosten.",
+     "explain": "€ 45 + € 40 + € 35 + € 40 = € 160. Twee kleine aankopen kosten nu het dubbele.",
+     "sources": [
+      "besluit",
+      "roIncasso",
+      "bw696"
+     ]
+    },
+    {
+     "id": "waarom",
+     "short": "Waarom zo snel",
+     "type": "single",
+     "docs": [],
+     "prompt": "Waarom loopt het bedrag bij kleine schulden zo snel op?",
+     "options": [
+      [
+       "d",
+       "Omdat elk bedrijf eigen incassokosten kan vragen"
+      ],
+      [
+       "c",
+       "Omdat de webshop de prijs elke week een beetje verhoogt"
+      ],
+      [
+       "a",
+       "Omdat de rente elke dag verdubbelt"
+      ],
+      [
+       "b",
+       "Omdat BKR een boete van € 100 geeft"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Lees regel 2 en 3. Wat is het minimum?",
+     "hint": "Vergelijk € 40 met een schuld van € 35.",
+     "explain": "Elk bedrijf kan minimaal € 40 kosten vragen. Bij een kleine schuld is dat meer dan de schuld zelf.",
+     "sources": [
+      "besluit",
+      "roIncasso"
+     ]
+    }
+   ],
+   "digit": "2",
+   "clue": "Het 3e cijfer: iemand heeft drie kleine schulden bij drie bedrijven. Elke schuld is minder dan € 100. Na de 14-dagenbrief betaalt die niet. Hoeveel euro incassokosten mogen er samen maximaal bij? Reken zonder eventuele btw. Neem het tweede cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Elke schuld krijgt hier € 40. Reken 3 keer € 40.",
+   "clueWrong": {
+    "1": "Neem het tweede cijfer, niet het eerste.",
+    "4": "Dat is voor één schuld. Het zijn er drie."
+   },
+   "remember": "Na een 14-dagenbrief kan elk bedrijf € 40 of meer extra kosten vragen. Betaal binnen de 14 dagen.",
+   "teacherNote": "Zeg erbij: een brief van een onbekende naam is vaak de betaaldienst. Gespreksvraag: het minimum van € 40 is bij een kleine schuld meer dan de schuld zelf.",
+   "teacherDetail": "Incassokosten mogen bij een consument pas na een aanmaning met 14 dagen om te betalen. De termijn begint de dag na de aanmaning en de brief noemt de kosten (Burgerlijk Wetboek Boek 6, art. 96 lid 6). Hoogte: 15% over de eerste € 2.500, minimaal € 40; btw alleen als de schuldeiser die niet kan terugvragen (Besluit vergoeding voor buitengerechtelijke incassokosten art. 2). Naast incassokosten mogen geen herinneringskosten of administratiekosten bij (Rijksoverheid, Hoeveel betaal ik voor incassokosten?). Het minimum geldt per vordering, dus bij twee verschillende bedrijven kan elk bedrijf € 40 vragen. Kan één schuldeiser voor meerdere vorderingen aanmanen, dan moet dat in één aanmaning en worden de bedragen opgeteld; het minimum geldt dan één keer (Burgerlijk Wetboek Boek 6, art. 96 lid 7; Rijksoverheid, Hoeveel betaal ik voor incassokosten?). Daarom gebruikt de les verschillende bedrijven. Herinneringen komen vaak van de aanbieder van achteraf betalen, niet van de webshop (AFM).",
+   "discuss": [
+    "Waarom zijn incassokosten bij een kleine schuld zo zwaar?"
+   ]
+  },
+  {
+   "id": "hulp",
+   "title": "Hulp vragen",
+   "where": "maandag 3 mei 2027",
+   "intro": "Het is maandag 3 mei 2027. Noor heeft nog € 160 aan rekeningen open. Haar vriend Mo appt haar.",
+   "docs": {
+    "chat": {
+     "type": "chat",
+     "name": "Mo (verzonnen)",
+     "sub": "app",
+     "messages": [
+      [
+       "c1",
+       "them",
+       "Betaal je boodschappen toch ook achteraf? Dan heb je nu geld over.",
+       "19:02"
+      ],
+      [
+       "c2",
+       "me",
+       "Ik heb al rekeningen open die ik niet kan betalen.",
+       "19:04"
+      ],
+      [
+       "c3",
+       "them",
+       "Of neem een snelle lening. Die zie ik overal in reclames.",
+       "19:05"
+      ],
+      [
+       "c4",
+       "me",
+       "Ik schaam me. Ik wil niet dat iemand mijn naam weet.",
+       "19:07"
+      ]
+     ],
+     "plain": "Lening: geld dat je later terugbetaalt. Anoniem: zonder je naam te geven. Betalingsregeling: een schuld in delen betalen. Geldfit: gratis hulp bij geldzorgen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Heb je al moeite met betalen? Gebruik dan geen achteraf betalen."
+     ],
+     [
+      "r2",
+      "Kun je een schuld niet in één keer betalen? Vraag een betalingsregeling."
+     ],
+     [
+      "r3",
+      "Gratis hulp: Geldfit (0800-8115) en je gemeente. Bij Geldfit kan het anoniem, ook via chat of app."
+     ],
+     [
+      "r4",
+      "Vraag op tijd hulp. Dan blijft een klein probleem klein."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "tip",
+     "short": "Tip van Mo",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Is de tip om boodschappen achteraf te betalen slim?",
+     "options": [
+      [
+       "a",
+       "Ja, dan heeft ze nu meer geld"
+      ],
+      [
+       "c",
+       "Nee, achteraf betalen is verboden"
+      ],
+      [
+       "d",
+       "Nee, dan groeit haar schuld"
+      ],
+      [
+       "b",
+       "Ja, als het maar kleine bedragen zijn"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Heeft Noor al moeite met betalen?",
+     "hint": "Lees wat Noor om 19:04 terugschrijft.",
+     "explain": "Noor kan haar rekeningen nu al niet betalen. Nog meer achteraf betalen maakt haar schuld groter.",
+     "sources": [
+      "afmBnpl",
+      "wigBnpl"
+     ]
+    },
+    {
+     "id": "anoniem",
+     "short": "Anonieme hulp",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Waar kan Noor gratis hulp krijgen zonder haar naam te geven?",
+     "options": [
+      [
+       "d",
+       "Bij Geldfit, ook via WhatsApp of chat"
+      ],
+      [
+       "a",
+       "Bij BKR, die lost schulden op"
+      ],
+      [
+       "c",
+       "Bij de betaaldienst, die geeft korting"
+      ],
+      [
+       "b",
+       "Bij een snelle lening uit een reclame"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Waar kan het anoniem?",
+     "hint": "Anoniem betekent: zonder je naam.",
+     "explain": "Bij Geldfit kan Noor gratis en anoniem hulp vragen, ook via chat of app.",
+     "sources": [
+      "roHoeKom",
+      "roGeldstress"
+     ]
+    },
+    {
+     "id": "wanneer",
+     "short": "Wanneer hulp",
+     "type": "single",
+     "docs": [],
+     "prompt": "Wanneer kun je het best hulp vragen bij geldzorgen?",
+     "options": [
+      [
+       "b",
+       "Als je schuld boven € 1.000 komt"
+      ],
+      [
+       "d",
+       "Als je merkt dat betalen niet lukt"
+      ],
+      [
+       "a",
+       "Als de deurwaarder voor de deur staat"
+      ],
+      [
+       "c",
+       "Als je ouders het ontdekken"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4.",
+     "hint": "Een klein probleem is makkelijker op te lossen.",
+     "explain": "Vraag hulp zodra betalen niet lukt. Dan blijft een klein probleem klein.",
+     "sources": [
+      "roGeldstress",
+      "roHoeKom"
+     ]
+    }
+   ],
+   "digit": "5",
+   "clue": "Het 4e cijfer: iemand heeft € 150 schuld. Die spreekt een betalingsregeling af van € 30 per maand. Na hoeveel maanden is alles betaald?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Deel € 150 door € 30.",
+   "clueWrong": {
+    "4": "Tel nog eens: 4 keer € 30 is € 120."
+   },
+   "remember": "Al moeite met betalen? Niet nog meer achteraf betalen. Vraag op tijd gratis hulp.",
+   "teacherNote": "Noem de gratis hulp: Geldfit (0800-8115) en de gemeente. Gespreksvraag: laat de klas eerst zelf bedenken wat een wet moet regelen. Vertel daarna wat er in het wetsvoorstel staat (zie de veelgestelde vragen hierboven).",
+   "teacherDetail": "Gebruik geen achteraf betalen als je al betalingsproblemen of schulden hebt (AFM). Geldfit is gratis en anoniem, via WhatsApp, chat of 0800-8115. Op tijd hulp zoeken voorkomt dat kleine problemen groot worden (Rijksoverheid, Campagne helpt jongeren met geldzorgen). De gemeente geeft gratis advies en hulp bij schulden, en je kunt een schuldeiser een betalingsregeling voorstellen (Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?). Nieuwe regels volgens wetsvoorstel 36.924: een vergunning van de AFM, eerst een kredietwaardigheidsbeoordeling, registratie bij BKR en raadplegen van BKR. Vanaf welk bedrag een krediet bij BKR komt, regelt de aparte Wet stelsel kredietregistratie, die nog wordt voorbereid (Memorie van toelichting bij wetsvoorstel 36.924). De streefdatum was 20 november 2026; die datum is verstreken zonder dat de wet geldt. Op 3 december 2026 had de Eerste Kamer nog niet gestemd en was er geen datum van inwerkingtreding (Eerste Kamer, wetsvoorstel 36.924). Zolang de wet niet geldt, valt achteraf betalen nog onder de uitzondering en niet onder AFM-toezicht (Rijksoverheid, 31 oktober 2025).",
+   "discuss": [
+    "Wat zou een wet over achteraf betalen volgens jullie moeten regelen?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Waarom voelt achteraf betalen soms niet als geld uitgeven?",
+  "Hoe houd je overzicht als je vaker achteraf betaalt?",
+  "Wat kan iemand doen die zijn rekeningen niet meer kan betalen?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik iets achteraf wil betalen",
+   "ik een betaaldag mis",
+   "ik mijn rekeningen niet meer kan betalen"
+  ],
+  "then": [
+   "zet ik de laatste dag in mijn agenda",
+   "tel ik eerst al mijn open rekeningen op",
+   "app ik Geldfit of vraag ik een betalingsregeling"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "twee weken"
+  ]
+ },
+ "slip": {
+  "title": "Mijn betaaloverzicht",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Ik wil later achteraf betalen:",
+    "hint": "ja / nee / weet ik niet (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Hier zet ik mijn betaaldagen:",
+    "lines": 1
+   },
+   {
+    "label": "Ik houd mijn rekeningen bij in één overzicht:",
+    "hint": "ja / nee / vanaf nu (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik weet wanneer mijn geld binnenkomt:",
+    "hint": "ja / nee / soms (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik weet hoe ik Geldfit bereik:",
+    "hint": "ja / nee (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Eén vraag aan iemand die ik vertrouw:",
+    "lines": 2
+   }
+  ],
+  "footer": "Gratis hulp: je gemeente en Geldfit (geldfit.nl, 0800-8115)."
+ },
+ "teacher": {
+  "level": "havo, vwo en mbo",
+  "audience": [
+   "Voor havo 4 en 5, vwo 4 en 5 en mbo niveau 2 tot 4. Voor het mentoruur, LOB, economie of burgerschap. Het gaat over kleine aankopen die samen een grote rekening worden.",
+   "De les is gecontroleerd op 3 december 2026. Op die dag gold de nieuwe wet voor achteraf betalen nog niet; de les vraagt daar niets over. Het verhaal speelt in 2027. Controleer vóór gebruik op afm.nl of de nieuwe regels inmiddels gelden. Pas de les zo nodig aan.",
+   "Deze les zegt niet of achteraf betalen slecht is. Ze laat zien hoe je overzicht houdt en waar hulp is."
+  ],
+  "goal": "1. De leerling weet dat achteraf betalen een soort lenen is, kan uitrekenen wat er na het eerste deel nog openstaat en weet dat het pas vanaf 18 jaar mag. 2. De leerling kan open rekeningen bij elkaar optellen en ziet welke rekening niet op tijd te betalen is als het geld later binnenkomt. 3. De leerling herkent een brief van een betaaldienst en kan uitrekenen hoe incassokosten bij meerdere kleine schulden optellen. 4. De leerling weet dat meer achteraf betalen bij geldproblemen de schuld groter maakt, en waar gratis en anonieme hulp is.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is achteraf betalen? Waarom kiezen mensen ervoor? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet. Zo begint iedereen met dezelfde basis. De startcheck gaat daarna snel."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Vraag niemand wie zelf achteraf betaalt. Vertelt iemand toch iets: luister kort en praat na de les apart. Deel de papiertjes \"Mijn betaaloverzicht\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Klaar vóór de tijd? Geef de extra vraag van kamer 2. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de gratis hulp: Geldfit (0800-8115) en de gemeente, ook voor wie kamer 4 niet haalde. Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn betaaloverzicht",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Laat een dan kiezen dat bij het als past. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn betaaloverzicht\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige leerlingen of hun ouders hebben schulden of geldzorgen. Vraag niet naar eigen ervaringen of naar het geld thuis. Praat alleen over het verhaal van Noor.",
+   "Vertelt een leerling toch iets over schulden? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor, de zorgcoördinator of Geldfit. Is het dringend, zoals geen eten of stroom? Meld het dezelfde dag bij de zorgcoördinator.",
+   "Veel leerlingen in havo 4 en vwo 4 zijn jonger dan 18. Vraag niet wie al achteraf betaalt. Wie het toch al deed, hoeft dat niet te vertellen.",
+   "De bedrijven, brieven en bedragen zijn verzonnen. Noem geen echte webshop of betaaldienst als slecht voorbeeld.",
+   "De nieuwe wet voor achteraf betalen was op 3 december 2026 nog niet aangenomen door de Eerste Kamer. Zeg niet dat de nieuwe regels al gelden.",
+   "Kamer 2 en 3 vragen om optellen. Een rekenmachine mag."
+  ],
+  "faq": [
+   {
+    "q": "Mag je onder de 18 achteraf betalen?",
+    "a": "Nee. De aanbieders vragen nu al dat je 18 bent, volgens het Nibud en de toelichting bij wetsvoorstel 36.924. Dat wetsvoorstel maakt er een wettelijk verbod van, met leeftijdscontrole. Op 3 december 2026 had de Eerste Kamer daar nog niet over gestemd. Kijk voor de les op afm.nl of de wet intussen geldt."
+   },
+   {
+    "q": "Komt achteraf betalen bij BKR?",
+    "a": "Nu meestal niet: volgens Wijzer in geldzaken zijn de aanbieders niet aangesloten bij BKR. Volgens wetsvoorstel 36.924 moeten ze straks kredieten bij BKR registreren en BKR raadplegen. Vanaf welk bedrag een registratie komt, regelt een aparte wet die nog wordt voorbereid. Op 3 december 2026 gold dit allemaal nog niet."
+   },
+   {
+    "q": "Wanneer gaan de nieuwe regels in?",
+    "a": "Dat stond op 3 december 2026 nog niet vast. De Europese richtlijn vraagt de regels uiterlijk vanaf 20 november 2026, en dat was ook de streefdatum. De Tweede Kamer nam de wet aan op 6 oktober 2026. De Eerste Kamer had nog niet gestemd. De datum komt in een koninklijk besluit."
+   },
+   {
+    "q": "Wat verandert er met de nieuwe wet?",
+    "a": "Volgens het wetsvoorstel hebben aanbieders een vergunning van de AFM nodig. Ze moeten eerst nagaan of je het kunt betalen, ook bij BKR. Onder de 18 mag het niet meer. Dit is een voorstel, nog geen geldend recht."
+   },
+   {
+    "q": "Mag een betaaldienst herinneringskosten rekenen?",
+    "a": "Volgens de Rijksoverheid mogen er naast incassokosten geen herinneringskosten bij. Volgens de AFM en Wijzer in geldzaken rekenen sommige aanbieders toch kosten bij een herinnering. De les rekent daar niet mee. Twijfel je? Vraag het na bij Geldfit."
+   },
+   {
+    "q": "Mag elk bedrijf € 40 vragen voor een kleine schuld?",
+    "a": "Ja, als het bedrijf eerst een goede 14-dagenbrief stuurt en je daarna niet betaalt. Bij twee verschillende bedrijven kan elk bedrijf dat doen. Heb je meerdere rekeningen bij hetzelfde bedrijf? Dan moet dat bedrijf ze in één brief zetten. De kosten gaan dan over het totaal, dus het minimum van € 40 geldt één keer. Bij termijnen van één overeenkomst tot € 266,67, zoals een abonnement of toestelkrediet, is het € 40 voor de eerste gemiste termijn en € 20 voor elke volgende binnen zes maanden (Besluit vergoeding voor buitengerechtelijke incassokosten art. 2a, sinds 1 oktober 2024)."
+   },
+   {
+    "q": "Mag er btw over de incassokosten?",
+    "a": "Alleen als de schuldeiser zelf geen btw kan terugvragen. De les rekent zonder btw."
+   },
+   {
+    "q": "Een leerling vertelt over schulden thuis. Wat nu?",
+    "a": "Luister, maar vraag niet door in de klas. Praat na de les apart. Wijs op de mentor, de zorgcoördinator of Geldfit."
+   },
+   {
+    "q": "Wat zijn goede antwoorden bij het nabespreken?",
+    "a": "Vraag 1: je betaalt niet meteen, dus het voelt niet als geld uitgeven. Vraag 2: een overzicht met bedragen en laatste dagen, en betaaldagen in je agenda. Vraag 3: geen nieuwe aankopen achteraf, een betalingsregeling vragen, Geldfit of de gemeente vragen."
+   }
+  ],
+  "closing": "Noem één ding dat Noor had kunnen doen om de stapel rekeningen te voorkomen.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Wat is achteraf betalen",
+     "Een soort lenen"
+    ],
+    [
+     "1",
+     "Nog te betalen",
+     "€ 60"
+    ],
+    [
+     "1",
+     "Mag Daan het",
+     "Nee, je moet 18 of ouder zijn"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**4** (€ 120 in 3 delen = € 40)"
+    ],
+    [
+     "2",
+     "Totaal vóór 6 april",
+     "€ 175"
+    ],
+    [
+     "2",
+     "Niet op tijd",
+     "De rekening van 22 maart"
+    ],
+    [
+     "2",
+     "Kaartje betalen",
+     "Ja, een kaartje kun je niet terugsturen"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**8** (€ 80)"
+    ],
+    [
+     "3",
+     "Brief van Morgenpas",
+     "Ze leest hem: het is haar betaaldienst"
+    ],
+    [
+     "3",
+     "Samen te betalen",
+     "€ 160"
+    ],
+    [
+     "3",
+     "Waarom zo snel",
+     "Omdat elk bedrijf eigen incassokosten kan vragen"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**2** (3 keer € 40 = € 120, zonder eventuele btw)"
+    ],
+    [
+     "4",
+     "Tip van Mo",
+     "Nee, dan groeit haar schuld"
+    ],
+    [
+     "4",
+     "Anonieme hulp",
+     "Bij Geldfit, ook via WhatsApp of chat"
+    ],
+    [
+     "4",
+     "Wanneer hulp",
+     "Als je merkt dat betalen niet lukt"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**5** (5 maanden)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**4825**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 Nee, pas vanaf 18 jaar; A2 € 70: alle bedragen samen; A3 € 80: twee keer € 40; A4 Bij Geldfit. Vorm B: B1 Nee, pas vanaf 18 jaar; B2 € 90: alle bedragen samen; B3 € 80: twee keer € 40; B4 De gemeente. Extra vraag kamer 2: € 50.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "afmBnpl": {
+   "name": "AFM, Achteraf betalen: Buy Now, Pay Later",
+   "url": "https://www.afm.nl/nl-nl/consumenten/themas/lenen/achteraf-betalen",
+   "checked": "2026-11-19",
+   "until": "Re-check after the law is in force"
+  },
+  "wigBnpl": {
+   "name": "Wijzer in geldzaken, Verstandig omgaan met buy now, pay later",
+   "url": "https://www.wijzeringeldzaken.nl/lenen/buy-now-pay-later/",
+   "checked": "2026-11-19",
+   "until": "Page text predates the new law; re-check"
+  },
+  "nibud25": {
+   "name": "Nibud, Betaalgedrag van scholieren 2025",
+   "url": "https://www.wijzeringeldzaken.nl/platform-wijzeringeldzaken/publicaties/rapport-betaalgedrag-scholieren-nibud-2025.pdf",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "mvt36924": {
+   "name": "Memorie van toelichting bij wetsvoorstel 36.924 (Kamerstuk 36924, nr. 3)",
+   "url": "https://zoek.officielebekendmakingen.nl/kst-36924-3.html",
+   "checked": "2026-11-19",
+   "until": "Superseded once the law is in force"
+  },
+  "ekA36924": {
+   "name": "Eerste Kamer, gewijzigd voorstel van wet 36.924 (art. 4:34b Wft)",
+   "url": "https://www.eerstekamer.nl/eu/behandeling/20261006/gewijzigd_voorstel_van_wet_2/document3/f=/vn1lmfe0iuo0.pdf",
+   "checked": "2026-11-19",
+   "until": "Re-check until in force"
+  },
+  "ek36924": {
+   "name": "Eerste Kamer, Implementatiewet herziene richtlijn consumentenkrediet (36.924)",
+   "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene",
+   "checked": "2026-11-19",
+   "until": "Re-check weekly until in force"
+  },
+  "roBnpl": {
+   "name": "Rijksoverheid, Nieuwe regels voor buy now, pay later (31 oktober 2025)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2025/10/31/nieuwe-regels-voor-buy-now-pay-later",
+   "checked": "2026-11-19",
+   "until": "Superseded by the bill text; re-check"
+  },
+  "bkrFaq": {
+   "name": "BKR, Uw kredietregistratie bij BKR (veelgestelde vragen)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/uw-kredietregistratie-bij-bkr",
+   "checked": "2026-11-19",
+   "until": "Re-check after the consumer-credit law"
+  },
+  "bw696": {
+   "name": "Burgerlijk Wetboek Boek 6, art. 96, versie van 16 juli 2026",
+   "url": "https://wetten.overheid.nl/BWBR0005289/2026-07-16",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "besluit": {
+   "name": "Besluit vergoeding voor buitengerechtelijke incassokosten art. 2, versie van 1 oktober 2024",
+   "url": "https://wetten.overheid.nl/BWBR0031432/2024-10-01",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roIncasso": {
+   "name": "Rijksoverheid, Hoeveel betaal ik voor incassokosten?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roHoeKom": {
+   "name": "Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?",
+   "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/schulden/vraag-en-antwoord/schulden/hoe-kom-ik-van-mijn-schulden-af",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roGeldstress": {
+   "name": "Rijksoverheid, Campagne helpt jongeren met geldzorgen (14 oktober 2026)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "stb2024_44": {
+   "name": "Staatsblad 2024, 44 (art. 2a Besluit vergoeding voor buitengerechtelijke incassokosten, per 1 oktober 2024)",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2024-44.html",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "afmMarkt2025": {
+   "name": "AFM, Marktupdate BNPL 2025 (aansluiting bij BKR medio 2025 nog niet geregeld)",
+   "url": "https://www.afm.nl/~/profmedia/files/rapporten/2025/rapport-marktupdate--bnpl-2025-ned.pdf",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  }
+ },
+ "readAid": true,
+ "fast": {
+  "q": "Mila heeft drie kleine rekeningen met achteraf betalen en weet niet hoe ze moet betalen. Wat doet ze eerst, en waar krijgt ze gratis hulp?",
+  "a": "Ze telt alle open rekeningen op, dan ziet ze wat ze echt moet betalen. Gratis hulp krijgt ze bij Geldfit, ook anoniem, en bij haar gemeente."
+ }
+}

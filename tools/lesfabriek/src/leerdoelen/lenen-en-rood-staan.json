@@ -1,0 +1,233 @@
+{
+ "slug": "lenen-en-rood-staan",
+ "titel": "Rood staan en lenen",
+ "niveau": "havo 5, vwo 6, mbo niveau 3 en 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: verantwoord lenen en hulp vragen bij betaalproblemen (Nibud). Mentoruur heeft geen eigen programma."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Past goed: havo E1 (sparen, lenen en rente); G3 deels. Vwo E1 en G3 deels."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: de algemene burgerschapsopdracht (WVO art. 2.2); die noemt geen geldzaken. Mbo: economische dimensie (deels)."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Weten dat rood staan een lening is en de rente over een maand rood staan uitrekenen.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de financiële gevolgen benoemen van kopen op afbetaling, achteraf betalen, lening, roodstand, private lease, creditcardkrediet",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de verschillende manieren van lenen benoemen, met verschillen en overeenkomsten",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "rekening houden met de gevolgen van kopen op afbetaling, achteraf betalen, rood staan, private lease, creditcardkrediet en andere leenvormen",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd, sparen, lenen en rente",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil, lenen en rente",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    }
+   ]
+  },
+  {
+   "doel": "De totale kosten van een lening uitrekenen, leningen vergelijken met het JKP en uitleggen waarom \"Let op! Geld lenen kost geld\" in reclame staat.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "bij vergelijken van producten en abonnementen rekening houden met alle kosten (vast, variabel, bijkomend) (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "alleen lenen als je binnen de afgesproken termijn het bedrag plus rente kunt terugbetalen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "bij het vergelijken van producten en abonnementen alle kosten (vast, variabel, bijkomend) meenemen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "alleen lenen als je binnen de afgesproken termijn het bedrag en de rente kunt terugbetalen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd, rente (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil, consumentenkrediet (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 2.2 Economisch, budgettering en financiële speelruimte (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Weten dat een aanbieder eerst moet checken of je kunt betalen en dat een lening bij BKR kan komen, bijvoorbeeld met gevolgen voor een hypotheek.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "alleen lenen als je binnen de afgesproken termijn het bedrag plus rente kunt terugbetalen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "alleen lenen als je binnen de afgesproken termijn het bedrag en de rente kunt terugbetalen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "G3 Risico en rente, wanbetaling (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 19"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "G3 Asymmetrische informatie in bedrijf, krediet en toezichthouders (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 16"
+    }
+   ]
+  },
+  {
+   "doel": "Weten dat je bij betaalproblemen meteen contact opneemt, een betalingsregeling vraagt en waar gratis hulp is.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "begrijpen dat er een schuld of boete ontstaat als je een rekening te laat betaalt",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "gebruik maken van instanties of organisaties bij geldvragen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "tekorten aanpakken als ze zich voordoen",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "hulp inschakelen als je er zelf niet uitkomt",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "G3 Risico en rente, wanbetaling (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 19"
+    }
+   ]
+  }
+ ],
+ "noot": "JKP, kredietcheck en BKR staan in geen van de bronnen letterlijk. Het vakonderdeel Economie dekt lenen en rente in het algemeen. \"(deels)\" betekent: de bron dekt een deel van het leerdoel. De mbo-kwalificatie-eisen zijn gelezen via de geciteerde tekst in het adviesrapport Burgerschapsonderwijs (2023), niet rechtstreeks in de wettenbank. De eisen worden naar verwachting herijkt per studiejaar 2027-2028.",
+ "noot_bronnen": [
+  "burgerschapMbo"
+ ],
+ "bronnen": {
+  "burgerschapMbo": {
+   "titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap",
+   "url": "https://wetten.overheid.nl/BWBR0027963/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

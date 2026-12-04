@@ -1,0 +1,1668 @@
+{
+ "slug": "belasting-terug",
+ "title": "Geld terug van de Belastingdienst",
+ "lead": "Krijg je geld terug van je bijbaan? Zoek uit of je aangifte moet of mag doen, lees je jaaropgaven, check je aangifte en log veilig in.",
+ "fictional": "Verzonnen zijn de mensen, de werkgevers, de jaaropgaven, de schermen, de mail en de bedragen daarin. De regels zijn echt, en bij elke uitleg staat de bron.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-11-07",
+ "validUntil": "2027-12-31",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "Je kreeg over 2026 geen aangiftebrief. Je ziet dat je geld terugkrijgt. Je verstuurt je aangifte pas in 2028. Ben je op tijd?",
+    "options": [
+     [
+      "a",
+      "Ja, dat kan tot 5 jaar na het einde van 2026"
+     ],
+     [
+      "b",
+      "Nee, zonder brief moest het vóór 1 mei 2027"
+     ],
+     [
+      "c",
+      "Ja, maar alleen als je eerst om een brief vraagt"
+     ],
+     [
+      "d",
+      "Nee, dat kan maar tot 1 jaar na het einde van 2026"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "C2",
+    "prompt": "Van maart tot en met mei werk je bij een bakker. Van april tot en met juni werk je bij een kapper. Mag je in april en mei bij de bakker en de kapper tegelijk loonheffingskorting laten toepassen?",
+    "options": [
+     [
+      "a",
+      "Ja, dat mag bij elke werkgever"
+     ],
+     [
+      "b",
+      "Nee, want je werkte twee maanden tegelijk"
+     ],
+     [
+      "c",
+      "Nee, want je had twee werkgevers in één jaar"
+     ],
+     [
+      "d",
+      "Ja, want je betaalt dan minder belasting"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C3",
+    "prompt": "Op je jaaropgaaf staat € 3.200 fiscaal loon. In je vooraf ingevulde aangifte staat € 2.300. Je werkgever zegt: de jaaropgaaf is goed. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Je laat het staan: de Belastingdienst weet het beter"
+     ],
+     [
+      "b",
+      "Je wacht tot je werkgever het op Mijn Belastingdienst verbetert"
+     ],
+     [
+      "c",
+      "Je past het bedrag aan op Mijn Belastingdienst"
+     ],
+     [
+      "d",
+      "Je past het bedrag aan in de app van de Belastingdienst"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C4",
+    "prompt": "Je krijgt een sms: 'Uw teruggaaf staat klaar. Bevestig via deze link.' Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Je gaat via de link naar de site van de Belastingdienst"
+     ],
+     [
+      "b",
+      "Je vraagt per sms aan de Belastingdienst of het klopt"
+     ],
+     [
+      "c",
+      "Je gaat naar Mijn Belastingdienst en logt daar in"
+     ],
+     [
+      "d",
+      "Je klikt op de link en logt in met DigiD"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "XA",
+    "prompt": "Je verhuist op 20 juni. Vanaf wanneer mag je je verhuizing al doorgeven?",
+    "options": [
+     [
+      "a",
+      "Vanaf 6 juni"
+     ],
+     [
+      "b",
+      "Vanaf 20 mei"
+     ],
+     [
+      "c",
+      "Vanaf 20 juni"
+     ],
+     [
+      "d",
+      "Vanaf 23 mei"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je kreeg in februari een aangiftebrief over 2026. In de brief staat dat je aangifte vóór 1 mei 2027 binnen moet zijn. Je vroeg geen uitstel. Je krijgt geld terug. Je verstuurt je aangifte pas in juli. Ben je op tijd?",
+    "options": [
+     [
+      "a",
+      "Ja, want je krijgt geld terug"
+     ],
+     [
+      "b",
+      "Nee, de datum in de brief was eerder"
+     ],
+     [
+      "c",
+      "Nee, want in juli kun je geen aangifte doen"
+     ],
+     [
+      "d",
+      "Ja, want je vroeg geen uitstel"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "Van januari tot en met juni werk je bij een bakker. Van juli tot en met december werk je bij een kapper. Mag je eerst bij de bakker en daarna bij de kapper loonheffingskorting laten toepassen?",
+    "options": [
+     [
+      "a",
+      "Nee, dat mag maar bij één werkgever per jaar"
+     ],
+     [
+      "b",
+      "Ja, want je werkte na elkaar, niet tegelijk"
+     ],
+     [
+      "c",
+      "Ja, maar alleen als je bij de bakker kort werkte"
+     ],
+     [
+      "d",
+      "Nee, want je mag de korting maar één keer per jaar"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "In je vooraf ingevulde aangifte mist een werkgever. Je hebt de jaaropgaaf van die werkgever wel. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Je vult de werkgever aan op Mijn Belastingdienst"
+     ],
+     [
+      "b",
+      "Je laat het: de Belastingdienst vult het later aan"
+     ],
+     [
+      "c",
+      "Je vraagt je werkgever het op Mijn Belastingdienst te doen"
+     ],
+     [
+      "d",
+      "Je stuurt de jaaropgaaf per mail naar de Belastingdienst"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je krijgt een mail met een knop 'Inloggen met DigiD'. Er staat: 'Uw teruggaaf vervalt morgen.' Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Je gaat naar Mijn Belastingdienst en logt daar in"
+     ],
+     [
+      "b",
+      "Je gaat via de knop naar de site en kijkt of die echt lijkt"
+     ],
+     [
+      "c",
+      "Je mailt de afzender terug en vraagt of het klopt"
+     ],
+     [
+      "d",
+      "Je klikt op de knop en logt snel in met DigiD"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XB",
+    "prompt": "Mila heeft haar hbo-propedeuse gehaald. Waar kan ze nu heen?",
+    "options": [
+     [
+      "a",
+      "Naar de universiteit, maar niet voor haar 21e"
+     ],
+     [
+      "b",
+      "Naar het vwo, om daarna verder te gaan"
+     ],
+     [
+      "c",
+      "Nergens heen, ze moet eerst de bachelor halen"
+     ],
+     [
+      "d",
+      "Naar de universiteit, soms met extra vakken"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "moet",
+   "title": "Moet of mag?",
+   "where": "maandag 1 maart 2027",
+   "intro": "Het is maandag 1 maart 2027. Vanaf vandaag kun je aangifte doen over 2026. Yara is 18 en had in 2026 twee bijbanen. Ze appt met haar vriend Jesse. Hij is 19.",
+   "docs": {
+    "app": {
+     "type": "chat",
+     "name": "Jesse",
+     "sub": "app op de telefoon van Yara",
+     "messages": [
+      [
+       "j1",
+       "them",
+       "Ik kreeg in februari een aangiftebrief van de Belastingdienst. Over 2026.",
+       "10:02"
+      ],
+      [
+       "j2",
+       "them",
+       "In de brief staat: je aangifte moet vóór 1 mei 2027 binnen zijn.",
+       "10:02"
+      ],
+      [
+       "j3",
+       "them",
+       "Maar ik krijg vast geld terug. Dan hoeft het toch niet?",
+       "10:03"
+      ],
+      [
+       "y1",
+       "me",
+       "Ik kreeg geen brief. Ik keek in de app van de Belastingdienst.",
+       "10:05"
+      ],
+      [
+       "y2",
+       "me",
+       "Daar zag ik: ik krijg geld terug. Ik heb nog niets verstuurd.",
+       "10:05"
+      ]
+     ],
+     "plain": "Aangifte: je geeft je inkomen van een jaar door aan de Belastingdienst. Aangiftebrief: een brief of bericht van de Belastingdienst dat je aangifte moet doen. Bijbetalen: je moet nog belasting betalen. Aanslaggrens: een klein bedrag. Over 2026 is dat € 58. Kreeg je geen brief en moet je minder dan dat bijbetalen? Dan hoef je geen aangifte te doen. Uitkomst: wat je moet bijbetalen of terugkrijgt."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Kreeg je een aangiftebrief van de Belastingdienst? Dan moet je aangifte doen. Ook als je geld terugkrijgt."
+     ],
+     [
+      "r2",
+      "Je aangifte moet dan binnen zijn vóór de datum in de brief. Vaak is dat 1 mei."
+     ],
+     [
+      "r3",
+      "Kreeg je geen brief? Moet je de aanslaggrens of meer bijbetalen? Dan moet je ook aangifte doen, zo snel mogelijk."
+     ],
+     [
+      "r4",
+      "Kreeg je geen brief en krijg je geld terug? Dan mag je aangifte doen. Het hoeft niet."
+     ],
+     [
+      "r5",
+      "Kreeg je geen brief en krijg je geld terug? Dan kun je tot 5 jaar na het einde van het jaar aangifte doen."
+     ],
+     [
+      "r6",
+      "Weet je niet of je moet bijbetalen? Vul je aangifte in en kijk naar de uitkomst. Verstuur pas daarna."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "jesse",
+     "short": "Moet Jesse?",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "Moet Jesse aangifte doen over 2026?",
+     "options": [
+      [
+       "b",
+       "Nee, want hij heeft alleen bijbanen"
+      ],
+      [
+       "d",
+       "Ja, want hij kreeg een aangiftebrief"
+      ],
+      [
+       "a",
+       "Nee, want hij krijgt waarschijnlijk geld terug"
+      ],
+      [
+       "c",
+       "Ja, want hij is ouder dan 18"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Zoek dan in de appjes wat Jesse kreeg.",
+     "hint": "Maakt het voor regel 1 uit of je geld terugkrijgt? Lees de regel tot het eind.",
+     "explain": "Jesse kreeg een aangiftebrief. Dan moet hij aangifte doen, ook als hij geld terugkrijgt. Zijn leeftijd en zijn soort werk maken niet uit.",
+     "sources": [
+      "awr8",
+      "bdMoet"
+     ]
+    },
+    {
+     "id": "datum",
+     "short": "Datum Jesse",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "Wanneer moet de aangifte van Jesse volgens zijn brief binnen zijn?",
+     "options": [
+      [
+       "d",
+       "Vóór 1 mei 2027"
+      ],
+      [
+       "a",
+       "Vóór 1 april 2027"
+      ],
+      [
+       "c",
+       "Vóór 31 december 2031"
+      ],
+      [
+       "b",
+       "Vóór 1 juli 2027"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Waar staat de datum die voor Jesse geldt?",
+     "hint": "Lees de appjes van Jesse nog eens. Wat staat er in zijn brief?",
+     "explain": "Met een aangiftebrief geldt de datum in de brief. Bij Jesse is dat vóór 1 mei 2027. Dat is dus uiterlijk vrijdag 30 april 2027. Wacht niet tot het laatste moment.",
+     "sources": [
+      "bdWanneer",
+      "awr9",
+      "opIB"
+     ]
+    },
+    {
+     "id": "yara",
+     "short": "Yara",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "Wat geldt voor Yara?",
+     "situ": "Yara kreeg geen aangiftebrief. In de app zag ze: ze krijgt geld terug.",
+     "options": [
+      [
+       "c",
+       "Ze mag de aangifte pas na een brief versturen"
+      ],
+      [
+       "a",
+       "Ze moet de aangifte vóór 1 mei 2027 versturen"
+      ],
+      [
+       "d",
+       "Ze mag de aangifte versturen, ook na 1 mei"
+      ],
+      [
+       "b",
+       "Ze moet eerst om een aangiftebrief vragen"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r4",
+       "r5"
+      ]
+     },
+     "retry": "Lees regel 4 en regel 5. Kreeg Yara een brief?",
+     "hint": "Regel 4 zegt wat Yara mag. Regel 5 zegt tot wanneer. Welke optie past daarbij?",
+     "explain": "Yara kreeg geen brief en krijgt geld terug. Dan mag ze aangifte doen, maar het hoeft niet. Dat kan tot 5 jaar na het einde van 2026. Wacht je langer, dan krijg je je geld ook later.",
+     "sources": [
+      "bdMoet",
+      "bdJaren",
+      "urib45",
+      "awr9"
+     ]
+    }
+   ],
+   "digit": "2",
+   "clueWrong": {
+    "1": "Dat is 2031: 5 jaar na 2026. Je zoekt het oudste jaar dat in 2027 nog kan."
+   },
+   "clue": "Het 1e cijfer van het slot: kreeg je geen brief en krijg je geld terug? Dan kun je tot 5 jaar na het einde van een jaar aangifte doen. Het is nu 2027. Wat is het oudste jaar waarover dat nog kan? Neem het laatste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Je zoekt het oudste jaar dat nog kan. Dat jaar plus 5 jaar is 2027. Welk jaar is dat?",
+   "remember": "Aangiftebrief? Dan moet je aangifte doen, vóór de datum in de brief. Geen brief en geld terug? Dan mag het, tot 5 jaar later.",
+   "teacherNote": "Vraag wie al eens aangifte deed. Kreeg die een brief, of deed die het zelf?",
+   "teacherDetail": "Wanneer moet je? Met een aangiftebrief moet je aangifte doen, vóór de datum in de brief, vaak 1 mei (Algemene wet inzake rijksbelastingen art. 8 en 9; Belastingdienst, Wanneer moet mijn aangifte binnen zijn?). Uitstel vraag je aan vóór die datum; je krijgt dan 4 maanden extra, meestal met belastingrente. Ben je te laat, dan volgen een herinnering, een aanmaning en soms een boete. 1 mei 2027 is een zaterdag. Met een brief geldt de datum in de brief; doe de aangifte daarom liever vóór vrijdag 30 april. Zonder brief: je moet aangifte doen als je € 58 of meer moet bijbetalen (Wet inkomstenbelasting 2001 art. 9.4). Moet je over 2026 minder dan € 58 bijbetalen? Dan hoef je dat normaal gesproken niet te betalen, ook niet na een vrijwillige aangifte. Bij eerdere voorlopige aanslagen kunnen andere regels gelden. Moet je bijbetalen en kreeg je geen brief, doe dan zo snel mogelijk aangifte; volgens de regels vóór 14 juli 2027 (Uitvoeringsregeling AWR 1994 art. 2). Krijg je zonder brief geld terug, dan mag je aangifte doen tot 5 jaar na het jaar (Uitvoeringsregeling inkomstenbelasting 2001 art. 45; Belastingdienst, Hoeveel jaar terug kan ik nog aangifte doen?). Een teruggaaf van € 18 of minder wordt normaal gesproken niet uitbetaald. Twijfel je of je aangifte moet doen? Vul de aangifte in en kijk naar de uitkomst, of bel de BelastingTelefoon. De brief komt meestal in februari; de aangifte opent op 1 maart (Rijksoverheid, 18 jaar: regelzaken op een rij).",
+   "discuss": [
+    "Jesse dacht: ik krijg geld terug, dus het hoeft niet. Waarom denken mensen dat?"
+   ]
+  },
+  {
+   "id": "jaaropgaven",
+   "title": "Twee jaaropgaven",
+   "where": "woensdag 3 maart 2027",
+   "intro": "Yara legt haar twee jaaropgaven over 2026 naast elkaar. Ze werkte het hele jaar bij Supermarkt Kwelderhof. In juli en augustus werkte ze ook bij IJssalon Golfkoel. Jesse stuurt een foto van zijn jaaropgaven.",
+   "docs": {
+    "kw": {
+     "type": "table",
+     "title": "Jaaropgaaf 2026",
+     "from": "Supermarkt Kwelderhof (verzonnen)",
+     "rows": [
+      [
+       "k1",
+       "Naam",
+       "Yara"
+      ],
+      [
+       "k2",
+       "Periode",
+       "1 januari tot en met 31 december 2026"
+      ],
+      [
+       "k3",
+       "Fiscaal loon",
+       "€ 4.860"
+      ],
+      [
+       "k4",
+       "Ingehouden loonheffing",
+       "€ 0"
+      ],
+      [
+       "k5",
+       "Loonheffingskorting toegepast",
+       "ja"
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen. Op een echte jaaropgaaf staan meer regels, soms met andere namen.",
+     "plain": "Jaaropgaaf: een overzicht van je loon en je belasting over een jaar, bij één werkgever. Fiscaal loon: het loon waarover je belasting betaalt. Soms heet het 'loon voor de loonheffing'. Loonheffing: belasting en premies, bijvoorbeeld voor de AOW. Je werkgever haalt die van je loon af. Ingehouden: van je loon afgehaald."
+    },
+    "gk": {
+     "type": "table",
+     "title": "Jaaropgaaf 2026",
+     "from": "IJssalon Golfkoel (verzonnen)",
+     "rows": [
+      [
+       "g1",
+       "Naam",
+       "Yara"
+      ],
+      [
+       "g2",
+       "Periode",
+       "1 juli tot en met 31 augustus 2026"
+      ],
+      [
+       "g3",
+       "Fiscaal loon",
+       "€ 2.140"
+      ],
+      [
+       "g4",
+       "Ingehouden loonheffing",
+       "€ 765"
+      ],
+      [
+       "g5",
+       "Loonheffingskorting toegepast",
+       "nee"
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen. Op een echte jaaropgaaf staan meer regels, soms met andere namen.",
+     "plain": "Loonheffingskorting: korting op je loonheffing. Je kiest zelf bij welke werkgever. Toegepast: gebruikt."
+    },
+    "jesse": {
+     "type": "table",
+     "title": "Jaaropgaven van Jesse over 2026 (stukje)",
+     "from": "Foto van Jesse (verzonnen)",
+     "head": [
+      "Werkgever",
+      "Periode in 2026",
+      "Korting toegepast"
+     ],
+     "rows": [
+      [
+       "d1",
+       "Bezorgdienst Duinrit",
+       "1 januari tot en met 31 december",
+       "ja"
+      ],
+      [
+       "d2",
+       "Supermarkt Kwelderhof",
+       "1 september tot en met 31 december",
+       "ja"
+      ]
+     ],
+     "plain": "Periode: van welke dag tot welke dag."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Bij 'Ingehouden loonheffing' staat hoeveel belasting en premies je werkgever van je loon haalde."
+     ],
+     [
+      "r2",
+      "Met loonheffingskorting houdt je werkgever minder loonheffing in."
+     ],
+     [
+      "r3",
+      "Werk je tegelijk bij twee werkgevers? Laat de korting dan bij één van hen toepassen."
+     ],
+     [
+      "r4",
+      "Kreeg je tegelijk bij twee werkgevers korting? Dan kreeg je te veel korting. Je moet dan misschien bijbetalen. Bij een klein totaal loon vaak niet."
+     ],
+     [
+      "r5",
+      "Werk je na elkaar bij twee werkgevers? Dan mag je bij elke werkgever korting laten toepassen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "totaal",
+     "short": "Totaal ingehouden",
+     "type": "number",
+     "docs": [
+      "kw",
+      "gk"
+     ],
+     "prompt": "Hoeveel loonheffing is er in 2026 in totaal van het loon van Yara ingehouden?",
+     "unit": "€",
+     "correct": 765,
+     "pointTo": [
+      {
+       "doc": "kw",
+       "line": "k4"
+      },
+      {
+       "doc": "gk",
+       "line": "g4"
+      }
+     ],
+     "retry": "Zoek op elke jaaropgaaf de regel 'Ingehouden loonheffing'. Tel die op.",
+     "hint": "Fiscaal loon is iets anders: dat is het loon zelf.",
+     "explain": "Bij Kwelderhof is € 0 ingehouden en bij Golfkoel € 765. Samen is dat € 765. Dit bedrag heb je nodig om je aangifte te controleren.",
+     "sources": [
+      "bdJaaropgaaf",
+      "bdTerug"
+     ]
+    },
+    {
+     "id": "waarom",
+     "short": "Reden volgens regel 2",
+     "type": "single",
+     "docs": [
+      "kw",
+      "gk"
+     ],
+     "prompt": "Wat is volgens regel 2 de reden dat bij Golfkoel wel loonheffing is ingehouden?",
+     "options": [
+      [
+       "b",
+       "Bij Golfkoel werkte ze alleen in de zomervakantie"
+      ],
+      [
+       "d",
+       "Bij Golfkoel had ze geen loonheffingskorting"
+      ],
+      [
+       "c",
+       "Bij Golfkoel was ze al 18 jaar oud"
+      ],
+      [
+       "a",
+       "Golfkoel is een ijssalon en geen supermarkt"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Zoek op elke jaaropgaaf het woord uit die regel.",
+     "hint": "Wat is op de twee jaaropgaven anders, behalve het loon en de periode?",
+     "explain": "Bij Kwelderhof stond de loonheffingskorting aan, bij Golfkoel niet. Zonder korting houdt een werkgever meer loonheffing in. Ook de hoogte van het loon telt mee, maar deze vraag gaat over de korting.",
+     "sources": [
+      "bdLhkBijbaan",
+      "wlb23",
+      "bdTerug"
+     ]
+    },
+    {
+     "id": "dubbel",
+     "short": "Maanden Jesse",
+     "type": "single",
+     "docs": [
+      "jesse",
+      "gk"
+     ],
+     "prompt": "In welke maanden van 2026 kreeg Jesse bij twee werkgevers tegelijk korting?",
+     "options": [
+      [
+       "a",
+       "Januari tot en met augustus"
+      ],
+      [
+       "c",
+       "Het hele jaar, van januari tot en met december"
+      ],
+      [
+       "b",
+       "Geen enkele maand, hij werkte na elkaar"
+      ],
+      [
+       "d",
+       "September tot en met december"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "doc": "jesse",
+      "lines": [
+       "d1",
+       "d2"
+      ]
+     },
+     "retry": "Lees bij elke werkgever de periode. Wanneer werkte Jesse bij de twee tegelijk?",
+     "hint": "Lees bij elke werkgever de eerste datum.",
+     "explain": "Vanaf 1 september werkte Jesse bij twee werkgevers tegelijk. Bij elk van de twee stond de korting aan. Zo kreeg hij in vier maanden te veel korting. Hij moet daardoor misschien bijbetalen.",
+     "sources": [
+      "bdLhkBijbaan",
+      "bdLhkMeer",
+      "wlb23"
+     ]
+    }
+   ],
+   "digit": "7",
+   "clueWrong": {
+    "6": "Tel juni ook mee. Die maand hoort er ook bij."
+   },
+   "clue": "Het 2e cijfer van het slot: stel, iemand werkt het hele jaar bij werkgever A. Van 1 juni tot en met 31 december werkt hij ook bij werkgever B. Bij elk van de twee staat de korting aan. Hoeveel maanden kreeg hij te veel korting?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Tel de maanden van juni tot en met december. Tel juni en december ook mee.",
+   "remember": "Je werkgever geeft je elk jaar een jaaropgaaf. Daarop zie je de ingehouden loonheffing. Werk je tegelijk bij twee werkgevers? Dan korting bij één.",
+   "teacherNote": "Extra vraag: € 765 gedeeld door € 2.140 is ongeveer 36 procent. Vraag wie weet bij welke werkgever zijn korting aan staat.",
+   "teacherDetail": "Korting: met loonheffingskorting houdt de werkgever minder loonheffing in. Werk je tegelijk bij twee werkgevers, dan mag de korting maar bij één; na elkaar mag hij bij elke werkgever (Wet op de loonbelasting 1964 art. 23; Belastingdienst, Loonheffingskorting met een bijbaan). Te veel korting betaal je bij de aanslag terug. Of dat echt gebeurt, hangt af van je totale loon (Belastingdienst, Loonheffingskorting met meerdere werkgevers); daarom zegt de les \"waarschijnlijk\". Jaaropgaaf: daarop staan in elk geval je loon en de ingehouden loonheffing. Een regel \"loonheffingskorting ja/nee\" is niet verplicht; kijk anders op je loonstrook (Uitvoeringsregeling loonbelasting 2011 art. 7.4). Fiscaal loon heet soms \"loon voor de loonheffing\", zoals in Je eerste bijbaan. De bedragen: ze zijn verzonnen, maar passen bij 2026. Zonder korting houdt een werkgever ongeveer 35,75% in: van € 2.140 is dat ongeveer € 765. Yara verdiende in 2026 samen € 7.000. De algemene heffingskorting van € 3.115 is hoger dan de belasting daarover, dus in dit voorbeeld komt de € 765 helemaal terug. Zeg dat niet als regel.",
+   "discuss": [
+    "Je begint een tweede bijbaan. Wat zeg je tegen je nieuwe werkgever over de korting? Extra voor snelle tweetallen: hoeveel procent van het loon bij Golfkoel is ingehouden?"
+   ]
+  },
+  {
+   "id": "aangifte",
+   "title": "Klopt je aangifte?",
+   "where": "zaterdag 6 maart 2027",
+   "intro": "Yara begon in de app. Nu logt ze met haar DigiD in op Mijn Belastingdienst. Ze opent haar aangifte over 2026 en kijkt ook bij 'Mijn gegevens'. Ze legt haar jaaropgaven ernaast.",
+   "docs": {
+    "via": {
+     "type": "table",
+     "title": "Mijn Belastingdienst > Aangifte 2026 > Loon (oefenscherm)",
+     "from": "Korter gemaakt en verzonnen. Dit is geen scherm van de Belastingdienst.",
+     "head": [
+      "Onderdeel",
+      "Vooraf ingevuld"
+     ],
+     "rows": [
+      [
+       "v1",
+       "Golfkoel, fiscaal loon",
+       "€ 2.140"
+      ],
+      [
+       "v2",
+       "Golfkoel, ingehouden loonheffing",
+       "€ 675"
+      ],
+      [
+       "v3",
+       "Kwelderhof, fiscaal loon",
+       "€ 4.860"
+      ],
+      [
+       "v4",
+       "Kwelderhof, ingehouden loonheffing",
+       "€ 0"
+      ]
+     ],
+     "plain": "Vooraf ingevuld: de Belastingdienst heeft het al voor je ingevuld. Aanpassen: iets veranderen wat niet klopt. Aanvullen: iets toevoegen wat mist. Mijn Belastingdienst: je eigen pagina op de site van de Belastingdienst. Je logt in met je DigiD."
+    },
+    "gegevens": {
+     "type": "table",
+     "title": "Mijn Belastingdienst > Mijn gegevens (oefenscherm)",
+     "from": "Korter gemaakt en verzonnen. Dit is geen scherm van de Belastingdienst.",
+     "rows": [
+      [
+       "n1",
+       "Naam",
+       "Yara"
+      ],
+      [
+       "n2",
+       "Rekeningnummer voor je teruggaaf",
+       "eindigt op 4821"
+      ],
+      [
+       "n3",
+       "Wijzigen",
+       "[ Mijn rekeningnummer doorgeven ]"
+      ]
+     ],
+     "plain": "Rekeningnummer: het nummer van je bankrekening. Betaalrekening: de rekening waarmee je betaalt. Jeugdrekening: een bankrekening voor kinderen en tieners. Doorgeven: laten weten."
+    },
+    "kw": {
+     "type": "table",
+     "title": "Jaaropgaaf 2026",
+     "from": "Supermarkt Kwelderhof (verzonnen)",
+     "rows": [
+      [
+       "k1",
+       "Naam",
+       "Yara"
+      ],
+      [
+       "k2",
+       "Periode",
+       "1 januari tot en met 31 december 2026"
+      ],
+      [
+       "k3",
+       "Fiscaal loon",
+       "€ 4.860"
+      ],
+      [
+       "k4",
+       "Ingehouden loonheffing",
+       "€ 0"
+      ],
+      [
+       "k5",
+       "Loonheffingskorting toegepast",
+       "ja"
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen. Op een echte jaaropgaaf staan meer regels, soms met andere namen."
+    },
+    "gk": {
+     "type": "table",
+     "title": "Jaaropgaaf 2026",
+     "from": "IJssalon Golfkoel (verzonnen)",
+     "rows": [
+      [
+       "g1",
+       "Naam",
+       "Yara"
+      ],
+      [
+       "g2",
+       "Periode",
+       "1 juli tot en met 31 augustus 2026"
+      ],
+      [
+       "g3",
+       "Fiscaal loon",
+       "€ 2.140"
+      ],
+      [
+       "g4",
+       "Ingehouden loonheffing",
+       "€ 765"
+      ],
+      [
+       "g5",
+       "Loonheffingskorting toegepast",
+       "nee"
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen. Op een echte jaaropgaaf staan meer regels, soms met andere namen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Veel gegevens in je aangifte zijn al ingevuld. Controleer ze toch allemaal. Leg je jaaropgaven ernaast."
+     ],
+     [
+      "r2",
+      "Klopt een bedrag niet? Of mist er iets? Dan pas je het zelf aan of vul je het aan."
+     ],
+     [
+      "r3",
+      "In de app kun je vooraf ingevulde gegevens niet aanpassen. Dat kan alleen in je aangifte op Mijn Belastingdienst."
+     ],
+     [
+      "r4",
+      "Je geld komt op het rekeningnummer bij 'Mijn gegevens' op Mijn Belastingdienst. Dat moet een betaalrekening op je eigen naam zijn. Klopt het niet? Geef het juiste nummer dan meteen door."
+     ],
+     [
+      "r5",
+      "Al verstuurd en toch een fout? Je kunt je aangifte nog tot 5 jaar na het jaar aanpassen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "fout",
+     "short": "Fout bedrag",
+     "type": "single",
+     "docs": [
+      "via",
+      "kw",
+      "gk"
+     ],
+     "prompt": "Welk bedrag in het oefenscherm klopt niet met de jaaropgaven van Yara?",
+     "options": [
+      [
+       "a",
+       "Golfkoel, fiscaal loon: € 2.140"
+      ],
+      [
+       "b",
+       "Golfkoel, ingehouden loonheffing: € 675"
+      ],
+      [
+       "c",
+       "Kwelderhof, fiscaal loon: € 4.860"
+      ],
+      [
+       "d",
+       "Kwelderhof, ingehouden loonheffing: € 0"
+      ]
+     ],
+     "correct": "b",
+     "keepOrder": true,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Vergelijk elk bedrag met dezelfde regel op de jaaropgaaf van die werkgever.",
+     "hint": "Lees de cijfers van elk bedrag één voor één. Let op de volgorde van de cijfers.",
+     "explain": "Op de jaaropgaaf van Golfkoel staat € 765 ingehouden loonheffing. In het oefenscherm staat € 675. De andere drie bedragen kloppen.",
+     "sources": [
+      "bdVIA",
+      "bdDirect"
+     ]
+    },
+    {
+     "id": "waar",
+     "short": "Waar verbeteren",
+     "type": "single",
+     "docs": [
+      "via"
+     ],
+     "prompt": "Waar verbetert Yara het bedrag?",
+     "situ": "Yara belt Golfkoel. Daar zeggen ze: je jaaropgaaf klopt.",
+     "options": [
+      [
+       "d",
+       "Op Mijn Belastingdienst: ze past het daar aan"
+      ],
+      [
+       "b",
+       "Bij Golfkoel: de ijssalon past haar aangifte aan"
+      ],
+      [
+       "a",
+       "In de app: ze tikt op het bedrag en past het aan"
+      ],
+      [
+       "c",
+       "Nergens: de Belastingdienst ziet de fout zelf"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Lees regel 3. Waar kan het, en waar niet?",
+     "hint": "Wie past vooraf ingevulde gegevens aan: Yara zelf of iemand anders?",
+     "explain": "In de app kun je vooraf ingevulde gegevens niet aanpassen. Yara verbetert het bedrag daarom zelf, in haar aangifte op Mijn Belastingdienst.",
+     "sources": [
+      "bdVIA",
+      "bdApp",
+      "bdFout"
+     ]
+    },
+    {
+     "id": "iban",
+     "short": "Rekeningnummer",
+     "type": "single",
+     "docs": [
+      "gegevens"
+     ],
+     "prompt": "Wat doet Yara met het rekeningnummer bij 'Mijn gegevens'?",
+     "situ": "Yara heeft sinds januari 2027 een eigen betaalrekening. Die eindigt op 7306. Haar oude jeugdrekening eindigde op 4821. De oude rekening bestaat niet meer.",
+     "options": [
+      [
+       "b",
+       "Ze laat het staan: het geld komt dan per post"
+      ],
+      [
+       "d",
+       "Ze geeft het nieuwe nummer meteen door"
+      ],
+      [
+       "a",
+       "Ze laat het staan: het nieuwe nummer is al bekend"
+      ],
+      [
+       "c",
+       "Ze geeft het nieuwe nummer pas door als het geld niet komt"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": [
+      {
+       "rule": "r4"
+      },
+      {
+       "doc": "gegevens",
+       "line": "n2"
+      }
+     ],
+     "retry": "Lees regel 4. Welk nummer staat bij 'Mijn gegevens'?",
+     "hint": "Bestaat de rekening die eindigt op 4821 nog?",
+     "explain": "Het geld komt op het nummer bij 'Mijn gegevens'. Dat is haar oude rekening, en die bestaat niet meer. Daarom geeft Yara haar nieuwe betaalrekening meteen door.",
+     "sources": [
+      "bdGeld",
+      "bdRek",
+      "bdInlog"
+     ]
+    }
+   ],
+   "digit": "9",
+   "clueWrong": {
+    "5": "Het verschil van 95 klopt. Neem nu het eerste cijfer."
+   },
+   "clue": "Het 3e cijfer van het slot: stel, in een vooraf ingevulde aangifte staat € 1.150 loonheffing. Op de jaaropgaaf staat € 1.245. Hoeveel euro scheelt dat? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Trek het kleine bedrag af van het grote bedrag.",
+   "remember": "Leg je jaaropgaven naast je aangifte. Klopt iets niet? Verbeter het op Mijn Belastingdienst. Check ook je rekeningnummer bij 'Mijn gegevens'.",
+   "teacherNote": "Extra vraag: laat Yara € 675 staan, dan krijgt ze in dit voorbeeld € 90 minder terug. Lees de bedragen zo nodig hardop voor.",
+   "teacherDetail": "Aangifte checken: vergelijk de vooraf ingevulde aangifte met de jaaropgaven. Klopt iets niet, dan pas je het zelf aan of vul je het aan, op Mijn Belastingdienst; in de app kan dat niet (Belastingdienst, De vooraf ingevulde gegevens in mijn aangifte kloppen niet; Kan ik de aangifte-app gebruiken?). Een fout na het versturen kun je tot 5 jaar na het jaar herstellen (Belastingdienst, Ik heb een foutje gemaakt). Rekeningnummer: de bankrekeningen in de aangifte zijn een lijst van wat je bezit, niet het nummer voor je geld. Dat nummer staat bij Mijn gegevens en je wijzigt het met \"Mijn rekeningnummer doorgeven\". Het moet een betaalrekening op je eigen naam zijn. Je krijgt binnen 3 weken een bevestiging, en soms betaalt de Belastingdienst nog één keer op het oude nummer (Belastingdienst, Rekeningnummer doorgeven of wijzigen). Geld op een verkeerd nummer kan de Belastingdienst niet terugdraaien (Belastingdienst, Wanneer krijg ik mijn geld?). Meer materiaal: de gratis les \"Laat geen geld liggen\" van de Belastingdienst (belastingles.nl), met een oefentool om een aangifte in te vullen, ook als gastles.",
+   "discuss": [
+    "Wat doe je als je jaaropgaaf en je aangifte niet hetzelfde zeggen? Extra voor snelle tweetallen: wat merkt Yara als ze € 675 laat staan?"
+   ]
+  },
+  {
+   "id": "veilig",
+   "title": "Veilig inloggen en je geld",
+   "where": "dinsdag 16 maart 2027",
+   "intro": "Yara verbeterde haar aangifte en verstuurde hem op zaterdag 6 maart. Op dinsdag 16 maart krijgt ze een mail. Het lijkt een mail van de Belastingdienst.",
+   "docs": {
+    "mail": {
+     "type": "letter",
+     "kind": "Nepmail (verzonnen voorbeeld)",
+     "from": "Belastingdienst Teruggaaf <teruggaaf@bd-teruggaaf.example>",
+     "place": "dinsdag 16 maart 2027, 09:14",
+     "greeting": "Beste Yara,",
+     "lines": [
+      [
+       "m1",
+       "Uw teruggaaf over 2026 staat klaar."
+      ],
+      [
+       "m2",
+       "Log binnen 24 uur in via de knop hieronder. Anders vervalt uw teruggaaf."
+      ],
+      [
+       "m3",
+       "[ Inloggen met DigiD ]"
+      ],
+      [
+       "m4",
+       "Houd uw bankpas bij de hand."
+      ]
+     ],
+     "sign": "Met vriendelijke groet, Belastingdienst",
+     "note": "Dit is een verzonnen nepmail. Het adres bestaat niet.",
+     "plain": "Nepmail: een mail van oplichters die echt lijkt. Ze willen je gegevens of je geld. Teruggaaf: geld dat je terugkrijgt van de Belastingdienst. Vervallen: niet meer geldig. Bericht: de aanslag of een brief met de uitkomst van je aangifte. Aanslag: het bericht met wat je terugkrijgt of moet betalen. Voorlopige aanslag: een eerste berekening. De definitieve aanslag komt later. Voorwaarde: iets wat eerst waar moet zijn. Uiterlijk: niet later dan."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "De Belastingdienst vraagt je nooit in een mail, sms of WhatsApp om via een link geld over te maken of je gegevens door te geven. Ook niet over geld terug. Inloggen doe je altijd zelf: typ belastingdienst.nl in."
+     ],
+     [
+      "r2",
+      "De Belastingdienst vraagt je nooit per mail, sms, WhatsApp of telefoon om persoonlijke gegevens."
+     ],
+     [
+      "r3",
+      "Twijfel je? Klik niet. Log zelf in op Mijn Belastingdienst. Daar weet je zeker dat berichten echt zijn."
+     ],
+     [
+      "r4",
+      "Deed je vóór 1 april aangifte? Dan krijg je vóór 1 juli bericht. Deed je het later? Dan probeert de Belastingdienst het binnen 3 maanden. Soms duurt het langer."
+     ],
+     [
+      "r5",
+      "Krijg je geld terug? Dan staat het meestal binnen 1 week na de datum op de aanslag op je rekening."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "echt",
+     "short": "Echt of nep",
+     "type": "single",
+     "docs": [
+      "mail"
+     ],
+     "prompt": "In de mail staan de naam van Yara en het jaar 2026. Is de mail dan echt?",
+     "options": [
+      [
+       "a",
+       "Ja, want een oplichter weet haar naam niet"
+      ],
+      [
+       "c",
+       "Nee, want de Belastingdienst mailt nooit in maart"
+      ],
+      [
+       "d",
+       "Nee, want de mail heeft een knop om in te loggen"
+      ],
+      [
+       "b",
+       "Ja, want de mail gaat over haar eigen aangifte"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Zoek in de mail iets wat daarbij past.",
+     "hint": "Oplichters weten soms je naam. Waar kun je dan wel op letten?",
+     "explain": "Een knop om in te loggen en haast zijn signalen van een nepmail. Je naam en het jaar zeggen niets: oplichters weten die soms ook. Klik dus niet.",
+     "sources": [
+      "bdVoorbeelden",
+      "bdVals",
+      "digidVals"
+     ]
+    },
+    {
+     "id": "zelf",
+     "short": "Zeker weten",
+     "type": "single",
+     "docs": [
+      "mail"
+     ],
+     "prompt": "Yara wil weten of er echt een bericht voor haar klaarstaat. Wat doet ze?",
+     "options": [
+      [
+       "c",
+       "Ze stuurt de mail door naar Jesse"
+      ],
+      [
+       "d",
+       "Ze logt in op Mijn Belastingdienst"
+      ],
+      [
+       "a",
+       "Ze klikt op de knop in de mail"
+      ],
+      [
+       "b",
+       "Ze mailt terug naar de Belastingdienst"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Waar weet je zeker dat een bericht echt is?",
+     "hint": "Welke plek noemt regel 3?",
+     "explain": "Op Mijn Belastingdienst weet je zeker dat berichten echt zijn. Typ zelf belastingdienst.nl in en log daar in. Gebruik niets uit de mail.",
+     "sources": [
+      "bdVals",
+      "bdInlog"
+     ]
+    },
+    {
+     "id": "bericht",
+     "short": "Bericht",
+     "type": "single",
+     "docs": [],
+     "prompt": "Vóór welke datum krijgt Yara volgens regel 4 bericht over haar aangifte?",
+     "situ": "Yara verstuurde haar aangifte op zaterdag 6 maart 2027.",
+     "options": [
+      [
+       "a",
+       "1 april 2027"
+      ],
+      [
+       "b",
+       "1 mei 2027"
+      ],
+      [
+       "d",
+       "1 juli 2027"
+      ],
+      [
+       "c",
+       "6 juni 2027"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Wanneer verstuurde Yara haar aangifte?",
+     "hint": "In regel 4 is 1 april de voorwaarde. Wat krijg je als je daaraan voldoet?",
+     "explain": "Yara deed vóór 1 april aangifte. Dan krijgt ze volgens regel 4 vóór 1 juli bericht. Soms is dat eerst een voorlopige aanslag. De definitieve aanslag komt dan later.",
+     "sources": [
+      "bdHoren",
+      "bdVA"
+     ]
+    }
+   ],
+   "digit": "7",
+   "clueWrong": {
+    "5": "Werkdagen tel je hier niet. Tel alle dagen van een week."
+   },
+   "clue": "Het 4e cijfer van het slot: stel, je krijgt geld terug. Op je aanslag staat de datum vrijdag 14 mei. Binnen hoeveel dagen staat het geld meestal op je rekening? Tel alle dagen mee, ook het weekend.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 5. Hoeveel dagen heeft een week?",
+   "remember": "Klik niet op een knop in een mail over belasting. Log zelf in. Vóór 1 april aangifte? Dan vóór 1 juli bericht.",
+   "teacherNote": "Vraag waar leerlingen zelf berichten van de Belastingdienst lezen. Nieuw voor wie Eerste maand speelde: regel 1 en regel 4.",
+   "teacherDetail": "Nepberichten: de Belastingdienst mailt geen knop of link om in te loggen. Hij vraagt nooit per mail, sms, WhatsApp of telefoon om persoonlijke gegevens. Twijfel je, log dan zelf in op Mijn Belastingdienst. Een nepbericht stuur je door naar valse-email@belastingdienst.nl (Belastingdienst, Valse berichten; Voorbeelden van valse berichten). Echte namen staan soms in nepberichten. DigiD stuurt nooit berichten met een link of QR-code, wel automatische berichten als je account verandert (DigiD, Herken een vals bericht). Vanaf 14 jaar is je DigiD alleen van jou; wil iemand helpen, gebruik dan DigiD Machtigen. MijnOverheid mailt als er post in je Berichtenbox staat. Bericht en geld: wie vóór 1 april aangifte doet, krijgt vóór 1 juli bericht; later probeert de Belastingdienst het binnen 3 maanden, soms duurt het langer (Belastingdienst, Ik heb aangifte gedaan: wanneer hoor ik iets?). Soms komt eerst een voorlopige aanslag. De definitieve aanslag komt uiterlijk 3 jaar na het jaar, voor 2026 dus eind 2029, en later bij uitstel (Algemene wet inzake rijksbelastingen art. 11). Geld terug staat meestal binnen 1 week na de datum op de aanslag op je rekening.",
+   "discuss": [
+    "Waarom zetten oplichters je naam in een nepmail? En waar lees jij een bericht van de Belastingdienst?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Wat verraste je: dat je soms moet, of dat je het vaak mag?",
+  "Waarom laten veel jongeren geld liggen? Wat zou helpen om het wel te doen?",
+  "Hoe check jij of een mail over geld echt is?"
+ ],
+ "plan": {
+  "intro": "Kies één ding dat je gaat checken. Zet er een moment bij.",
+  "when": [
+   "het weer 1 maart is",
+   "ik mijn jaaropgaaf krijg",
+   "ik een mail over belasting krijg"
+  ],
+  "then": [
+   "kijk ik of ik een aangiftebrief kreeg",
+   "leg ik mijn jaaropgaven naast mijn aangifte",
+   "log ik zelf in op Mijn Belastingdienst"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "twee weken"
+  ]
+ },
+ "slip": {
+  "title": "Mijn belastingcheck",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Ik heb een bijbaan:",
+    "hint": "ja / nee / had ik vorig jaar (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Mijn jaaropgaven bewaar ik hier:",
+    "lines": 1
+   },
+   {
+    "label": "Kreeg ik een aangiftebrief?",
+    "hint": "ja / nee / weet ik niet (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik heb een eigen DigiD:",
+    "hint": "ja / nee / ik vraag hem aan (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "In maart leg ik mijn jaaropgaven naast mijn aangifte:",
+    "hint": "ja / nee / nog niet nodig (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Eén vraag die ik stel aan iemand thuis of aan mijn mentor:",
+    "lines": 2
+   }
+  ],
+  "footer": "Regels: belastingdienst.nl/jongeren. Twijfel je over een mail of sms? Klik niet en log zelf in."
+ },
+ "teacher": {
+  "audience": [
+   "Voor havo 4 en 5 en vwo 4 tot en met 6, vooral voor wie een bijbaan heeft. Voor het mentoruur, LOB of economie. Het gaat over aangifte doen, niet over examenstof. Voor vwo 5 en 6 is de les licht: geef snelle tweetallen de extra vragen van kamer 2 en 3.",
+   "Gecontroleerd op 7 november 2026. Het verhaal speelt in maart 2027 en gaat over belastingjaar 2026. Gebruik de les tussen 1 maart en 30 juni 2027. Bijvoorbeeld in de Week van het geld in maart 2027.",
+   "Deze les belooft geen bedrag. Of iemand geld terugkrijgt, blijkt pas uit de eigen aangifte."
+  ],
+  "goal": "1. De leerling kan zeggen wanneer je aangifte moet doen (een aangiftebrief, of bijbetalen boven de aanslaggrens) en wanneer je het mag (geen brief en geld terug, tot 5 jaar later). Met een brief geldt de datum in de brief. 2. De leerling kan op twee jaaropgaven het loon, de ingehouden loonheffing en de loonheffingskorting vinden, en zien in welke periode iemand twee keer korting kreeg. 3. De leerling kan de vooraf ingevulde aangifte naast de jaaropgaven leggen, een fout bedrag vinden en zeggen waar je dat verbetert. De leerling weet waar het rekeningnummer voor de teruggaaf staat. 4. De leerling herkent een nepmail over een teruggaaf, weet waar berichten zeker echt zijn, en weet wanneer bericht en geld komen.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wanneer gaat er belasting van je loon af? Hoe kun je belasting terugkrijgen? Schrijf kort op het bord wat de klas al weet. Zo begint iedereen met dezelfde basis. De startcheck gaat daarna snel."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de werkgevers en de bedragen zijn verzonnen. De regels zijn echt. Niemand logt in de les echt in bij de Belastingdienst. Leerlingen werken met z’n tweeën op één scherm. Deel de papiertjes \"Mijn belastingcheck\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Klaar vóór de tijd? Geef de extra vragen van kamer 2 en 3. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord. Noem geen bedrag dat iemand terugkrijgt."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Niet elk tweetal haalt kamer 4; dat is niet erg. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Alle tweetallen doen daarna de eindcheck. Later begonnen? Stop toch op minuut 28, ook als de klastimer nog loopt."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn belastingcheck",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn belastingcheck\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Niet iedereen heeft een bijbaan of krijgt geld terug. Laat niemand vertellen wat hij verdient of terugkreeg. Het papiertje is van de leerling: niet inleveren.",
+   "Beloof geen bedrag. Of iemand geld terugkrijgt, blijkt pas uit de eigen aangifte.",
+   "Laat in de les niemand echt inloggen. Vraag nooit naar DigiD-gegevens, ook niet als voorbeeld.",
+   "Veel leerlingen zijn nog geen 18. Ook met 16 of 17 doe je een aangifte over je bijbaan zelf, met je eigen DigiD. Je DigiD is vanaf 14 jaar alleen van jou.",
+   "Kamer 4 gaat over een nepmail. Heeft een leerling geld verloren door oplichting? Laat die leerling zelf kiezen of hij meedoet.",
+   "Alleen voor de economiedocent: de les oefent geen examenstof. U kunt kamer 2 gebruiken bij een les over belastingen en heffingskortingen.",
+   "De bedragen € 675 en € 765 in kamer 3 lijken op elkaar. Heeft een leerling dyslexie of dyscalculie? Lees de bedragen dan hardop voor.",
+   "Gaf u al 'Je eerste bijbaan' of 'Eerste maand'? Kamer 2 bouwt voort op de loonheffingskorting. In kamer 4 zijn regel 1 en regel 4 nieuw."
+  ],
+  "faq": [
+   {
+    "q": "Hoeveel krijg ik terug?",
+    "a": "Dat zie je pas in je eigen aangifte. Vul hem in en kijk naar de uitkomst. Je hoeft hem pas daarna te versturen."
+   },
+   {
+    "q": "Wat is loonheffingskorting?",
+    "a": "Een korting op de loonheffing. Je werkgever houdt dan minder belasting in. Je vraagt de korting aan bij je werkgever."
+   },
+   {
+    "q": "Bij welke werkgever zet ik de korting aan?",
+    "a": "Dat kies je zelf. Werk je tegelijk bij twee werkgevers? Dan bij één van hen. Werk je na elkaar? Dan mag het bij elke werkgever."
+   },
+   {
+    "q": "Wat als ik de korting verkeerd heb ingesteld?",
+    "a": "Je krijgt uiteindelijk de korting waar je recht op hebt. Het verschil zie je in je aangifte."
+   },
+   {
+    "q": "Moet ik echt bijbetalen als ik twee keer korting kreeg?",
+    "a": "Misschien. Het hangt af van je totale loon. Bij een laag totaal loon, zoals bij Yara, vaak niet."
+   },
+   {
+    "q": "Ik heb mijn jaaropgaaf niet. Wat nu?",
+    "a": "Je werkgever moet je een jaaropgaaf geven, meestal in januari of februari. Kijk in je mail of de app van je werk. Anders vraag je erom."
+   },
+   {
+    "q": "Waarom staat er in de vooraf ingevulde aangifte een ander bedrag?",
+    "a": "Dat weet je niet altijd. De Belastingdienst zegt: controleer het en pas het zelf aan als het niet klopt."
+   },
+   {
+    "q": "Ik ben 16. Moet of mag ik al aangifte doen?",
+    "a": "Dezelfde regels gelden. Met een bijbaan mag je zelf aangifte doen; het moet alleen met een aangiftebrief of als je € 58 of meer moet bijbetalen. Online doe je dat met je eigen DigiD."
+   },
+   {
+    "q": "Mag mijn ouder mijn aangifte doen?",
+    "a": "Geef je DigiD nooit aan een ander. Wil een ouder helpen? Regel dan een machtiging via DigiD Machtigen. Onder de 14 mag een ouder helpen met je DigiD."
+   },
+   {
+    "q": "Ik kreeg een mail van MijnOverheid dat er post is. Is dat nep?",
+    "a": "MijnOverheid mailt als er post in je Berichtenbox staat. Klik toch niet: log zelf in op MijnOverheid of Mijn Belastingdienst."
+   },
+   {
+    "q": "Waar meld ik een nepmail?",
+    "a": "Stuur de mail door naar valse-email@belastingdienst.nl. Verwijder hem daarna."
+   },
+   {
+    "q": "Wat als je met een aangiftebrief te laat bent?",
+    "a": "Je krijgt eerst een herinnering, dan een aanmaning. Ben je daarna nog te laat, dan kun je een boete krijgen. Uitstel vraag je aan vóór de datum in de brief."
+   },
+   {
+    "q": "Krijg ik ook een klein bedrag terug?",
+    "a": "Over 2026 krijg je normaal gesproken alleen geld terug als het meer is dan € 18. Kreeg je eerder een voorlopige aanslag? Dan kan het anders zijn."
+   },
+   {
+    "q": "Wat is het verschil tussen een voorlopige en een definitieve aanslag?",
+    "a": "Een voorlopige aanslag is een eerste berekening. De definitieve aanslag komt meestal uiterlijk 3 jaar na het jaar. Kreeg je uitstel voor je aangifte? Dan duurt die termijn langer. In de definitieve aanslag kan het bedrag nog veranderen."
+   },
+   {
+    "q": "Ik kreeg geen brief, maar ik moet bijbetalen. Wat nu?",
+    "a": "Moet je de aanslaggrens of meer bijbetalen? Doe dan zo snel mogelijk aangifte. Volgens de regels moet dat vóór 14 juli 2027. Twijfel je? Bel de BelastingTelefoon."
+   },
+   {
+    "q": "Is er meer lesmateriaal over aangifte doen?",
+    "a": "Ja. De Belastingdienst heeft de gratis les 'Laat geen geld liggen' op belastingles.nl (stand november 2026; kijk vóór de les of hij er nog staat). Daarin oefenen leerlingen met een oefentool hoe je een aangifte invult. Je kunt ook een gastles vragen. Deze escape oefent het lezen van de papieren en het checken. Je kunt de twee lessen na elkaar geven."
+   }
+  ],
+  "closing": "Noem één ding dat je in maart checkt, ook als je nu nog geen bijbaan hebt.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Moet Jesse?",
+     "Ja, want hij kreeg een aangiftebrief"
+    ],
+    [
+     "1",
+     "Datum Jesse",
+     "Vóór 1 mei 2027"
+    ],
+    [
+     "1",
+     "Yara",
+     "Ze mag de aangifte versturen, ook na 1 mei"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**2** (2022)"
+    ],
+    [
+     "2",
+     "Totaal ingehouden",
+     "€ 765"
+    ],
+    [
+     "2",
+     "Reden volgens regel 2",
+     "Bij Golfkoel had ze geen loonheffingskorting"
+    ],
+    [
+     "2",
+     "Maanden Jesse",
+     "September tot en met december"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**7** (juni tot en met december)"
+    ],
+    [
+     "3",
+     "Fout bedrag",
+     "Golfkoel, ingehouden loonheffing: € 675"
+    ],
+    [
+     "3",
+     "Waar verbeteren",
+     "Op Mijn Belastingdienst: ze past het daar aan"
+    ],
+    [
+     "3",
+     "Rekeningnummer",
+     "Ze geeft het nieuwe nummer meteen door"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**9** (€ 1.245 min € 1.150 = € 95)"
+    ],
+    [
+     "4",
+     "Echt of nep",
+     "Nee, want de mail heeft een knop om in te loggen"
+    ],
+    [
+     "4",
+     "Zeker weten",
+     "Ze logt in op Mijn Belastingdienst"
+    ],
+    [
+     "4",
+     "Bericht",
+     "1 juli 2027"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**7** (1 week)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**2797**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 Ja, dat kan tot 5 jaar na het einde van 2026; A2 Nee, want je werkte twee maanden tegelijk; A3 Je past het bedrag aan op Mijn Belastingdienst; A4 Je gaat naar Mijn Belastingdienst en logt daar in. Vorm B: B1 Nee, de datum in de brief was eerder; B2 Ja, want je werkte na elkaar, niet tegelijk; B3 Je vult de werkgever aan op Mijn Belastingdienst; B4 Je gaat naar Mijn Belastingdienst en logt daar in. Extra vragen: kamer 2 ongeveer 36 procent; kamer 3 € 90 minder terug.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "awr8": {
+   "name": "Algemene wet inzake rijksbelastingen art. 8, versie van 1 januari 2026",
+   "url": "https://wetten.overheid.nl/BWBR0002320/2026-01-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "awr9": {
+   "name": "Algemene wet inzake rijksbelastingen art. 9, versie van 1 januari 2026",
+   "url": "https://wetten.overheid.nl/BWBR0002320/2026-01-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "urib45": {
+   "name": "Uitvoeringsregeling inkomstenbelasting 2001 art. 45, versie van 1 januari 2026",
+   "url": "https://wetten.overheid.nl/BWBR0012031/2026-01-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdMoet": {
+   "name": "Belastingdienst, Hoe weet ik of ik aangifte moet doen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/moet_ik_aangifte_doen",
+   "checked": "2026-11-07",
+   "until": "Page for 2025: re-read for 2026"
+  },
+  "bdWanneer": {
+   "name": "Belastingdienst, Wanneer moet mijn aangifte binnen zijn?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "opIB": {
+   "name": "Ondernemersplein, Aangifte inkomstenbelasting doen",
+   "url": "https://ondernemersplein.overheid.nl/geldzaken-en-belastingen/alles-over-aangifte-doen/aangifte-inkomstenbelasting-doen/",
+   "checked": "2026-11-07",
+   "until": "Confirm the 2027 opening"
+  },
+  "bdJaren": {
+   "name": "Belastingdienst, Hoeveel jaar terug kan ik nog aangifte doen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdJaaropgaaf": {
+   "name": "Belastingdienst jongeren, Wat staat er in een jaaropgaaf?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/wat-staat-er-in-een-jaaropgaaf",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdTerug": {
+   "name": "Belastingdienst jongeren, Kan ik belasting terugvragen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/kan-ik-belasting-terugvragen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdLhkBijbaan": {
+   "name": "Belastingdienst jongeren, Loonheffingskorting met een bijbaan",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/loonheffingskorting-met-een-bijbaan",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "wlb23": {
+   "name": "Wet op de loonbelasting 1964 art. 23, versie van 1 januari 2026",
+   "url": "https://wetten.overheid.nl/BWBR0002471/2026-01-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdLhkMeer": {
+   "name": "Belastingdienst, Loonheffingskorting met meerdere werkgevers",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/loonheffingskorting-meerdere-inkomens",
+   "checked": "2026-11-07",
+   "until": "Amounts: 2026"
+  },
+  "bdVIA": {
+   "name": "Belastingdienst, De vooraf ingevulde gegevens in mijn aangifte kloppen niet",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/vooraf-ingevulde-gegevens-kloppen-niet",
+   "checked": "2026-11-07",
+   "until": "Re-read for 2026"
+  },
+  "bdApp": {
+   "name": "Belastingdienst, Kan ik de aangifte-app gebruiken?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/kan-ik-de-app-aangifte-gebruiken",
+   "checked": "2026-11-07",
+   "until": "Re-read for 2026"
+  },
+  "bdDirect": {
+   "name": "Belastingdienst jongeren, Hoe doe ik aangifte?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/direct-aangifte-doen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdFout": {
+   "name": "Belastingdienst, Ik heb een foutje gemaakt",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/ik-heb-een-foutje-ontdekt",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdGeld": {
+   "name": "Belastingdienst, Wanneer krijg ik mijn geld?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/ik-heb-bericht-gekregen-over-mijn-aangifte-wanneer-krijg-ik-mijn-geld",
+   "checked": "2026-11-07",
+   "until": "Old page date: re-read"
+  },
+  "bdRek": {
+   "name": "Belastingdienst, Rekeningnummer doorgeven of wijzigen",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/betalenenontvangen/content/rekeningnummer-doorgeven-zo-doet-u-dat",
+   "checked": "2026-11-07",
+   "until": "Re-read for 2027"
+  },
+  "bdInlog": {
+   "name": "Belastingdienst, Inloggen op Mijn Belastingdienst",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/inloggen-mijn-belastingdienst",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdVoorbeelden": {
+   "name": "Belastingdienst, Voorbeelden van valse berichten",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/voorbeelden-van-valse-whatsapp-berichten-sms-berichten-mails-en-brieven",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdVals": {
+   "name": "Belastingdienst, Valse berichten, mails en telefoontjes",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/valse-whatsapp-berichten-sms-berichten-mails-apps-brieven-of-telefoontjes",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "digidVals": {
+   "name": "DigiD, Herken een vals bericht",
+   "url": "https://www.digid.nl/veiligheid/herken-een-vals-bericht",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdHoren": {
+   "name": "Belastingdienst, Ik heb aangifte gedaan: wanneer hoor ik iets?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-hoor-ik-iets",
+   "checked": "2026-11-07",
+   "until": "Re-read for 2027"
+  },
+  "bdVA": {
+   "name": "Belastingdienst, Wat is een voorlopige aanslag?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wat-is-een-voorlopige-aanslag",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  }
+ },
+ "readAid": true,
+ "fast": {
+  "q": "Sara kreeg geen aangiftebrief en ziet dat ze geld terugkrijgt. Moet ze aangifte doen, en hoe lang heeft ze de tijd?",
+  "a": "Ze mag aangifte doen, maar het hoeft niet. Dat kan tot 5 jaar na het einde van het jaar. Wacht ze langer, dan krijgt ze haar geld ook later."
+ }
+}

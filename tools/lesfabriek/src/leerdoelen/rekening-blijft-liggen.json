@@ -1,0 +1,216 @@
+{
+ "slug": "rekening-blijft-liggen",
+ "titel": "De rekening die blijft liggen",
+ "niveau": "havo 5, vwo 6, ook mbo niveau 3 en 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: geldzorgen en schulden voorkomen (Nibud, competentie 2 en 3). Mentoruur en LOB hebben geen eigen programma."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: havo E1 en G3, vwo E1 (sparen, lenen, schulden). Incasso en BKR staan niet in de syllabus."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: WVO art. 2.2 noemt geen geldzaken; mbo: economische dimensie (consument), deels."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "In de voorwaarden van achteraf betalen lezen aan wie en tot wanneer je betaalt, en wat er gebeurt als je te laat bent.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de financiële gevolgen te benoemen van kopen op afbetaling, achteraf betalen, lening, roodstand, private lease, creditcardkrediet",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "te begrijpen dat er een schuld of boete ontstaat als je een rekening te laat betaalt",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "rekening te houden met de gevolgen van kopen op afbetaling, achteraf betalen, rood staan, private lease, creditcardkrediet en andere leenvormen",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "overzicht te houden op nog te betalen bedragen (bij bijvoorbeeld achteraf betalen)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd: schulden, lenen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil: consumentenkrediet (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "2.2 Economische dimensie: verantwoord als consument deelnemen (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Een gewone herinnering onderscheiden van een 14-dagenbrief, de laatste dag zonder incassokosten bepalen en de hoogte van de incassokosten controleren.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "financiële brieven en e-mails te openen en af te handelen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "bij- en afschrijvingen en rekeningen te controleren op juistheid (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "financiële (digitale) brieven te openen en af te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "bij- en afschrijvingen, automatische incasso's, rekeningen en toekenningen op juistheid te controleren (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  },
+  {
+   "doel": "Weten wat BKR bijhoudt, wanneer een achterstand gemeld mag worden en dat de aanbieder beslist over een lening.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de financiële gevolgen te benoemen van kopen op afbetaling, achteraf betalen, lening, roodstand, private lease, creditcardkrediet (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "rekening te houden met de gevolgen van kopen op afbetaling, achteraf betalen, rood staan, private lease, creditcardkrediet en andere leenvormen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "G3 Risico en rente: wanbetaling (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 19"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil: consumentenkrediet (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    }
+   ]
+  },
+  {
+   "doel": "Weten dat alleen een deurwaarder beslag kan leggen, meestal na een vonnis, om een betalingsregeling vragen en weten waar gratis hulp is.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "gebruik te maken van instanties of organisaties bij geldvragen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "uit te zoeken bij welke instanties of organisaties ze terecht kunnen met geldvragen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 24"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "tekorten aan te pakken als ze zich voordoen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "hulp in te schakelen als je er zelf niet uitkomt",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  }
+ ],
+ "noot": "Incassokosten, BKR, beslag en een betalingsregeling staan in geen van de vak-bronnen. De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel. Mbo: de burgerschapslink volgt bijlage 3 van het adviesrapport 2023 (p. 76), omdat de wettenbanktekst niet te openen was.",
+ "bronnen": {
+  "burgerschapMbo": {
+   "titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap",
+   "url": "https://wetten.overheid.nl/BWBR0027963/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

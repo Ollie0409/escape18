@@ -1,0 +1,234 @@
+{
+ "slug": "eerste-bijbaan-mbo",
+ "titel": "Je eerste baan (mbo)",
+ "niveau": "mbo niveau 3 en 4 (niveau 2 kan ook), vmbo 3 en 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: loopbaan, werkexploratie en rechten bij je eerste baan (Nibud, competentie 1). De LOB-handreiking is voor havo en vwo."
+  },
+  "economie": {
+   "past": false,
+   "tekst": "Niet van toepassing: een les voor het mbo."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Niet van toepassing: een les voor het mbo."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Past goed: economische dimensie, rechten en plichten van de beroepsbeoefenaar en arbeidsverhoudingen."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Zeggen wie loon krijgt bij een leerbaan (bbl) en bij een stage (bol), en wie stagekosten betaalt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "zich op de hoogte te stellen van de geldende arbeidsvoorwaarden (als ze werken) en daar gebruik van te maken als de situatie erom vraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "te controleren of ze minimaal het minimumjeugdloon krijgen als ze werken (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker, zelfstandig ondernemer) je financiële rechten, plichten en verantwoordelijkheden te kennen en daarnaar te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "2.2 Economische dimensie: rechten en plichten van de beroepsbeoefenaar",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Nagaan of een stagebedrijf een erkend leerbedrijf is.",
+   "nibud": [],
+   "nibud_leeg": "Geen passend Nibud-leerdoel.",
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "1 Loopbaan: werkexploratie (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, deel 1, loopbaan"
+    }
+   ]
+  },
+  {
+   "doel": "Het minimumloon voor de eigen leeftijd opzoeken, ook in de bbl, en op een loonstrook zien welke rij niet klopt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "te controleren of ze minimaal het minimumjeugdloon krijgen als ze werken",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker, zelfstandig ondernemer) je financiële rechten, plichten en verantwoordelijkheden te kennen en daarnaar te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "2.2 Economische dimensie: rechten en plichten van de beroepsbeoefenaar",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Zeggen wat je doet als je werkgever te weinig betaalt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "zich op de hoogte te stellen van de geldende arbeidsvoorwaarden (als ze werken) en daar gebruik van te maken als de situatie erom vraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "gebruik te maken van instanties of organisaties bij geldvragen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker, zelfstandig ondernemer) je financiële rechten, plichten en verantwoordelijkheden te kennen en daarnaar te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "2.2 Economische dimensie: arbeidsverhoudingen",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Een rooster nakijken op de regels voor 16 en 17 jaar, en zeggen wat vanaf 18 jaar verandert.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "zich op de hoogte te stellen van wet- en regelgeving over arbeidstijden en toegestane werkzaamheden (als ze werken)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker, zelfstandig ondernemer) je financiële rechten, plichten en verantwoordelijkheden te kennen en daarnaar te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "2.2 Economische dimensie: algemeen aanvaarde regels, rechten en plichten van de beroepsbeoefenaar",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Bij een oproepcontract zeggen wanneer een oproep te laat is en hoeveel uur loon je minstens krijgt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "zich op de hoogte te stellen van de geldende arbeidsvoorwaarden (als ze werken) en daar gebruik van te maken als de situatie erom vraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker, zelfstandig ondernemer) je financiële rechten, plichten en verantwoordelijkheden te kennen en daarnaar te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "2.2 Economische dimensie: arbeidsverhoudingen in Nederland",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Bij twee banen tegelijk de loonheffingskorting bij één werkgever laten toepassen.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "belastingaangifte te doen als ze hebben gewerkt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "de belastingaangifte in te vullen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  }
+ ],
+ "noot": "De mbo-eisen zijn gelezen via bijlage 3 van het adviesrapport Burgerschapsonderwijs in een veranderende samenleving (2023), p. 75-77, omdat de wettenbanktekst niet te openen was. De eisen worden herijkt voor 2027-2028. De LOB-handreiking en de syllabi economie zijn voor havo en vwo en staan hier niet. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "bronnen": {
+  "burgerschapMbo": {
+   "titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap",
+   "url": "https://wetten.overheid.nl/BWBR0027963/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

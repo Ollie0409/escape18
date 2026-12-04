@@ -1,0 +1,1430 @@
+{
+ "slug": "studieschuld",
+ "title": "DUO: lenen en later terugbetalen",
+ "lead": "Wat kost lenen bij DUO? Lees je overzicht, reken de rente uit en zie hoe terugbetalen werkt.",
+ "fictional": "Isa, Jesse, de berichten en de bedragen zijn verzonnen. De regels zijn echt. De les zegt niet of lenen goed of slecht is.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-04",
+ "validUntil": "2027-08-31",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "Je hebt € 3.000 lening en € 2.000 collegegeldkrediet. Hoeveel moet je zeker terugbetalen, zonder rente?",
+    "options": [
+     [
+      "a",
+      "€ 3.000: de lening"
+     ],
+     [
+      "b",
+      "€ 0: met een diploma wordt alles een gift"
+     ],
+     [
+      "c",
+      "€ 5.000: alles samen"
+     ],
+     [
+      "d",
+      "€ 2.000: het collegegeldkrediet"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C2",
+    "prompt": "Je hebt € 10.000 schuld. Reken met 2% rente per jaar. Hoeveel rente is dat in één jaar?",
+    "options": [
+     [
+      "a",
+      "€ 20"
+     ],
+     [
+      "b",
+      "€ 200"
+     ],
+     [
+      "c",
+      "€ 2.000"
+     ],
+     [
+      "d",
+      "€ 500"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C3",
+    "prompt": "Je verdient € 500 per maand boven de drempel. Hoeveel betaal je DUO dan hoogstens per maand?",
+    "options": [
+     [
+      "a",
+      "€ 100: 20% daarvan"
+     ],
+     [
+      "b",
+      "€ 0: niets"
+     ],
+     [
+      "c",
+      "€ 20: 4% daarvan"
+     ],
+     [
+      "d",
+      "€ 40: 8% daarvan"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C4",
+    "prompt": "Je krijgt een mail van 'DUO'. Je moet meteen betalen via een link. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Je klikt niet en logt zelf in via duo.nl"
+     ],
+     [
+      "b",
+      "Je klikt op de link en betaalt"
+     ],
+     [
+      "c",
+      "Je stuurt je DigiD-gegevens om het te controleren"
+     ],
+     [
+      "d",
+      "Je klikt op de link, maar betaalt niet"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XA",
+    "prompt": "Je huurcontract eindigt op 31 maart. Er gaat € 90 aan schade van je borg af. Uiterlijk wanneer krijg je de rest?",
+    "options": [
+     [
+      "a",
+      "Uiterlijk 30 april"
+     ],
+     [
+      "b",
+      "Uiterlijk 14 april"
+     ],
+     [
+      "c",
+      "Uiterlijk 31 mei"
+     ],
+     [
+      "d",
+      "Uiterlijk 30 juni"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je hebt € 4.000 lening en € 2.000 collegegeldkrediet. Hoeveel moet je zeker terugbetalen, zonder rente?",
+    "options": [
+     [
+      "a",
+      "€ 0: met een diploma wordt alles een gift"
+     ],
+     [
+      "b",
+      "€ 6.000: alles samen"
+     ],
+     [
+      "c",
+      "€ 4.000: de lening"
+     ],
+     [
+      "d",
+      "€ 2.000: het collegegeldkrediet"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je hebt € 8.000 schuld. Reken met 3% rente per jaar. Hoeveel rente is dat in één jaar?",
+    "options": [
+     [
+      "a",
+      "€ 240"
+     ],
+     [
+      "b",
+      "€ 24"
+     ],
+     [
+      "c",
+      "€ 2.400"
+     ],
+     [
+      "d",
+      "€ 800"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je verdient € 750 per maand boven de drempel. Hoeveel betaal je DUO dan hoogstens per maand?",
+    "options": [
+     [
+      "a",
+      "€ 30: 4% daarvan"
+     ],
+     [
+      "b",
+      "€ 150: 20% daarvan"
+     ],
+     [
+      "c",
+      "€ 0: niets"
+     ],
+     [
+      "d",
+      "€ 60: 8% daarvan"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je krijgt een sms van 'DUO'. Je moet je bankgegevens via een link invullen. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Je vult snel alles in"
+     ],
+     [
+      "b",
+      "Je stuurt je pincode terug om het te checken"
+     ],
+     [
+      "c",
+      "Je klikt niet en kijkt zelf in Mijn DUO"
+     ],
+     [
+      "d",
+      "Je klikt op de link en vult de helft in"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "XB",
+    "prompt": "Mo woont in Delft en wil stemmen voor de Provinciale Staten. Waar mag hij met zijn stempas stemmen?",
+    "options": [
+     [
+      "a",
+      "Bij elk stembureau in Nederland"
+     ],
+     [
+      "b",
+      "Bij elk stembureau in zijn provincie"
+     ],
+     [
+      "c",
+      "Enkel bij het stembureau dat de gemeente hem toewijst"
+     ],
+     [
+      "d",
+      "Bij elk stembureau in zijn eigen gemeente"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "overzicht",
+   "title": "Wat staat er op je overzicht?",
+   "where": "zaterdag 13 februari 2027",
+   "intro": "Het is zaterdag 13 februari 2027. Isa (18) studeert sinds september op het hbo. Ze kijkt in Mijn DUO.",
+   "docs": {
+    "overzicht": {
+     "type": "table",
+     "title": "Wat Isa opschreef uit Mijn DUO",
+     "from": "Notitie van Isa (verzonnen)",
+     "head": [
+      "Wat",
+      "Soort",
+      "Tot nu"
+     ],
+     "rows": [
+      [
+       "o1",
+       "Basisbeurs",
+       "prestatiebeurs",
+       "€ 1.500"
+      ],
+      [
+       "o2",
+       "Aanvullende beurs",
+       "prestatiebeurs",
+       "€ 1.000"
+      ],
+      [
+       "o3",
+       "Lening",
+       "lening",
+       "€ 1.250"
+      ],
+      [
+       "o4",
+       "Collegegeldkrediet",
+       "lening",
+       "€ 1.150"
+      ]
+     ],
+     "note": "Verzonnen. Geen echt scherm van DUO.",
+     "plain": "Prestatiebeurs: eerst een lening. Haal je op tijd je diploma? Dan wordt het een gift. Collegegeldkrediet: een lening om je collegegeld te betalen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Op hbo en universiteit zijn de basisbeurs en de aanvullende beurs een prestatiebeurs. Alleen de eerste 5 maanden aanvullende beurs mag je altijd houden."
+     ],
+     [
+      "r2",
+      "Een lening en collegegeldkrediet worden nooit een gift. Die moet je terugbetalen."
+     ],
+     [
+      "r3",
+      "Over een lening loopt al rente tijdens je studie. Die rente komt bij je schuld."
+     ],
+     [
+      "r4",
+      "Je schuld en je rente zie je in Mijn DUO."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "zeker",
+     "short": "Zeker terugbetalen",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "overzicht"
+     ],
+     "prompt": "Hoeveel euro moet Isa zeker terugbetalen? Reken zonder rente.",
+     "correct": 2400,
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Welke regels in de tabel zijn een lening?",
+     "hint": "Kijk in de kolom Soort.",
+     "explain": "€ 1.250 lening plus € 1.150 collegegeldkrediet is € 2.400. De prestatiebeurs kan nog een gift worden.",
+     "sources": [
+      "duoLenen",
+      "duoGift"
+     ]
+    },
+    {
+     "id": "rentenu",
+     "short": "Rente tijdens studie",
+     "type": "single",
+     "docs": [
+      "overzicht"
+     ],
+     "prompt": "Isa studeert nog. Loopt er al rente over haar lening?",
+     "options": [
+      [
+       "a",
+       "Nee, rente begint pas na je diploma"
+      ],
+      [
+       "d",
+       "Ja, ze betaalt elke maand rente aan DUO"
+      ],
+      [
+       "c",
+       "Ja, die komt bij haar schuld"
+      ],
+      [
+       "b",
+       "Nee, de rente is dan 0%"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Wanneer begint de rente?",
+     "hint": "Kijk wat er tijdens de studie met de rente gebeurt.",
+     "explain": "Ja, de rente loopt al tijdens de studie. Isa betaalt die nog niet, maar de rente komt bij haar schuld.",
+     "sources": [
+      "duoRenteStud",
+      "duoLenen"
+     ]
+    },
+    {
+     "id": "waar",
+     "short": "Waar zie je het",
+     "type": "single",
+     "docs": [],
+     "prompt": "Waar ziet Isa hoeveel schuld en rente ze heeft?",
+     "options": [
+      [
+       "d",
+       "In de app van haar hogeschool"
+      ],
+      [
+       "b",
+       "In Mijn DUO"
+      ],
+      [
+       "a",
+       "Op haar loonstrook van de bijbaan"
+      ],
+      [
+       "c",
+       "Op school"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4.",
+     "hint": "Wie houdt de schuld bij: de school of DUO?",
+     "explain": "In Mijn DUO zie je je schuld en je rente. Log zelf in via duo.nl.",
+     "sources": [
+      "duoTerug",
+      "duoRenteStud"
+     ]
+    }
+   ],
+   "digit": "7",
+   "clue": "Het 1e cijfer: iemand heeft € 4.000 lening en € 3.000 collegegeldkrediet. Hoeveel euro moet zeker terug, zonder rente? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Tel de lening en het collegegeldkrediet op.",
+   "clueWrong": {
+    "4": "Tel ook het collegegeldkrediet erbij.",
+    "3": "Tel ook de lening erbij."
+   },
+   "remember": "Een lening en collegegeldkrediet worden nooit een gift. De rente loopt al tijdens je studie.",
+   "teacherNote": "Deze kamer herhaalt niet wanneer de prestatiebeurs een gift wordt; dat zit in de les Studiefinanciering. Gespreksvraag: de rente komt erbij, ook als je nog niets betaalt.",
+   "teacherDetail": "Op hbo en universiteit zijn de basisbeurs en de aanvullende beurs een prestatiebeurs: eerst een lening, een gift als je binnen 10 jaar je diploma haalt (DUO, Gift of terugbetalen). De lening en het collegegeldkrediet worden nooit een gift: die betaal je terug, met rente (DUO, Lenen). Alleen een restschuld aan het einde van de aflosfase wordt kwijtgescholden, zie kamer 3. Tijdens de studie betaal je nog niets, maar de rente wordt wel elke maand berekend en bij de schuld opgeteld, vanaf de eerste maand (DUO, Rente voor studenten). Haal je je diploma, dan wordt de prestatiebeurs een gift, met de rente daarover. Alle bedragen in de tabel zijn verzonnen; het scherm is geen kopie van Mijn DUO.",
+   "discuss": [
+    "Waarom merk je tijdens je studie weinig van je studieschuld?"
+   ]
+  },
+  {
+   "id": "rente",
+   "title": "Rente: de prijs van lenen",
+   "where": "woensdag 10 maart 2027",
+   "intro": "Het is woensdag 10 maart 2027. Isa wil weten wat lenen kost. Ze appt haar broer Jesse (27). Hij betaalt al terug.",
+   "docs": {
+    "chat": {
+     "type": "chat",
+     "name": "Jesse (verzonnen)",
+     "sub": "app",
+     "selfName": "Isa",
+     "messages": [
+      [
+       "c1",
+       "me",
+       "Wat kost lenen bij DUO eigenlijk?",
+       "18:10"
+      ],
+      [
+       "c2",
+       "them",
+       "Rente. Je betaalt een percentage over je schuld.",
+       "18:12"
+      ],
+      [
+       "c3",
+       "them",
+       "Mijn rente staat vast tot eind 2027.",
+       "18:12"
+      ],
+      [
+       "c4",
+       "me",
+       "Ik las dat de rente misschien omhooggaat.",
+       "18:14"
+      ]
+     ],
+     "plain": "Rente: wat je betaalt omdat je geld leent. Percentage: een deel van de 100. 3% van € 100 is € 3. Vast: het verandert niet."
+    },
+    "reken": {
+     "type": "table",
+     "title": "Rekenvoorbeeld van Isa",
+     "from": "Notitie van Isa (verzonnen)",
+     "rows": [
+      [
+       "k1",
+       "Schuld na de studie",
+       "€ 12.000"
+      ],
+      [
+       "k2",
+       "Rente in dit voorbeeld",
+       "3% per jaar"
+      ],
+      [
+       "k3",
+       "Afgelost in het eerste jaar",
+       "€ 0"
+      ]
+     ],
+     "note": "Verzonnen. 3% is geen echt percentage van DUO.",
+     "plain": "Aflossen: een deel van je schuld terugbetalen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Rente is de prijs van lenen. Het is een percentage per jaar over je schuld."
+     ],
+     [
+      "r2",
+      "Tijdens je studie staat het percentage steeds 1 jaar vast. Het kan dus elk jaar veranderen."
+     ],
+     [
+      "r3",
+      "Na je studie staat je rente steeds 5 jaar vast. Daarna krijg je een nieuw percentage."
+     ],
+     [
+      "r4",
+      "Het echte percentage staat op duo.nl. In deze kamer reken je met een verzonnen 3%."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "perjaar",
+     "short": "Rente in een jaar",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "reken"
+     ],
+     "prompt": "Hoeveel euro rente komt er in één jaar bij? Reken met het rekenvoorbeeld.",
+     "correct": 360,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Reken 3% van de schuld.",
+     "hint": "Reken eerst 1% van € 12.000. Doe dat keer 3.",
+     "explain": "1% van € 12.000 is € 120. Dus 3% is € 360 per jaar.",
+     "sources": [
+      "duoRenteTerug",
+      "duoRenteStud"
+     ]
+    },
+    {
+     "id": "vast",
+     "short": "Rente van Jesse",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "situ": "Jesse studeert niet meer. Hij betaalt terug.",
+     "prompt": "Stel: de rente gaat in 2027 omhoog. Verandert de rente van Jesse dan in 2027?",
+     "options": [
+      [
+       "a",
+       "Ja, de rente verandert elk jaar voor iedereen"
+      ],
+      [
+       "d",
+       "Nee, zijn rente staat nog vast"
+      ],
+      [
+       "b",
+       "Ja, maar alleen als hij weinig verdient"
+      ],
+      [
+       "c",
+       "Nee, rente daalt altijd"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Lees dan wat Jesse om 18:12 schrijft.",
+     "hint": "Tot wanneer staat de rente van Jesse vast?",
+     "explain": "Nee. Jesse betaalt al terug en zijn rente staat vast tot eind 2027.",
+     "sources": [
+      "duoRenteTerug",
+      "duoRenteStop"
+     ]
+    },
+    {
+     "id": "groeit",
+     "short": "Niets aflossen",
+     "type": "single",
+     "docs": [
+      "reken"
+     ],
+     "situ": "Isa lost een jaar niets af.",
+     "prompt": "Wat gebeurt er dan met haar schuld?",
+     "options": [
+      [
+       "b",
+       "Die blijft precies even groot"
+      ],
+      [
+       "a",
+       "Die wordt groter door de rente"
+      ],
+      [
+       "c",
+       "Die wordt kleiner, want DUO geeft korting"
+      ],
+      [
+       "d",
+       "Die verdwijnt na een jaar vanzelf"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Wat komt er elk jaar bij?",
+     "hint": "Kijk naar de rente in het rekenvoorbeeld.",
+     "explain": "De rente komt bij de schuld. Lost Isa niets af, dan wordt haar schuld groter.",
+     "sources": [
+      "duoRenteTerug",
+      "duoTerug"
+     ]
+    }
+   ],
+   "digit": "6",
+   "clue": "Het 2e cijfer: iemand heeft € 2.000 schuld. Reken met 3% rente per jaar. Hoeveel euro rente is dat in één jaar? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken eerst 1% van € 2.000. Doe dat keer 3.",
+   "clueWrong": {
+    "3": "3 is het percentage. Reken 3% van € 2.000.",
+    "2": "Dat is 1%. Reken 3%."
+   },
+   "remember": "Rente is de prijs van lenen. Na je studie staat je rente steeds 5 jaar vast.",
+   "teacherNote": "Zeg erbij: 3% is verzonnen. Voor 2027 is het echte percentage voor de meeste studenten 2,70% (duo.nl). Gespreksvraag: een vaste rente geeft zekerheid, ook als de rente later stijgt of daalt.",
+   "teacherDetail": "De overheid stelt de rente elk jaar vast. Zolang je studeert, staat het percentage steeds 1 jaar vast (DUO, Rente voor studenten). Als je studiefinanciering stopt, begint op 1 januari daarna de aanloopfase; vanaf dat moment staat de rente steeds 5 jaar vast (DUO, Rente voor terugbetalers). Jesse stopte in 2022, dus zijn eerste rentevaste periode loopt van 2023 tot en met 2027. Voor 2027 is het percentage 2,70% voor wie in 35 jaar terugbetaalt (SF35) en 3,28% voor wie in 15 jaar terugbetaalt (SF15); in 2026 was dat 2,33% en 2,29% (DUO, Rentepercentages voor 2027 vastgesteld). Het nieuwe percentage geldt alleen voor studenten en voor wie een nieuwe rentevaste periode begint. De leerlingtekst noemt bewust geen echt percentage: het verandert elk jaar. DUO rekent de rente per maand, met rente op rente; de les rondt af naar een simpel jaarbedrag. Het rekenvoorbeeld is verzonnen.",
+   "discuss": [
+    "Waarom kan een vaste rente fijn zijn? En wanneer juist niet?"
+   ]
+  },
+  {
+   "id": "terugbetalen",
+   "title": "Terugbetalen",
+   "where": "zondag 11 april 2027",
+   "intro": "Het is zondag 11 april 2027. Jesse laat Isa zien hoe hij terugbetaalt.",
+   "docs": {
+    "tijdlijn": {
+     "type": "table",
+     "title": "Tijdlijn van Jesse",
+     "from": "Notitie van Jesse (verzonnen)",
+     "head": [
+      "Wanneer",
+      "Wat"
+     ],
+     "rows": [
+      [
+       "t1",
+       "Juli 2022",
+       "Studie klaar, studiefinanciering stopt"
+      ],
+      [
+       "t2",
+       "2023 en 2024",
+       "Aanloopfase: nog niets betalen"
+      ],
+      [
+       "t3",
+       "Januari 2025",
+       "Start met terugbetalen"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Aanloopfase: de eerste 2 jaar na je studie. Je hoeft dan nog niet terug te betalen."
+    },
+    "loon": {
+     "type": "table",
+     "title": "Jesse en zijn loon",
+     "from": "Notitie van Jesse (verzonnen)",
+     "rows": [
+      [
+       "g1",
+       "Werk",
+       "Parttime, eerste baan"
+      ],
+      [
+       "g2",
+       "Deel van zijn inkomen boven de drempel",
+       "€ 900 per maand"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Drempel: een grens voor je inkomen. DUO kijkt alleen naar wat je daarboven verdient. Draagkracht: wat je kunt betalen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Na je studie heb je een aanloopfase van 2 jaar. Je hoeft dan nog niets te betalen. De rente loopt wel door."
+     ],
+     [
+      "r2",
+      "Daarna betaal je elke maand terug, in maximaal 35 jaar."
+     ],
+     [
+      "r3",
+      "Je betaalt hoogstens 4% van je inkomen boven de drempel. Onder de drempel betaal je € 0."
+     ],
+     [
+      "r4",
+      "Je mag in totaal 5 jaar pauzeren met aflossen. De rente loopt dan door."
+     ],
+     [
+      "r5",
+      "Is er aan het eind van die 35 jaar nog schuld over? Die hoef je meestal niet meer te betalen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "aanloop",
+     "short": "Eerst niets betalen",
+     "type": "single",
+     "docs": [
+      "tijdlijn"
+     ],
+     "prompt": "Waarom betaalde Jesse na zijn studie eerst 2 jaar niets?",
+     "options": [
+      [
+       "a",
+       "Dat was een boete van DUO"
+      ],
+      [
+       "c",
+       "Dat was zijn aanloopfase"
+      ],
+      [
+       "d",
+       "Hij was het vergeten"
+      ],
+      [
+       "b",
+       "Omdat zijn schuld toen nog een gift was"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1.",
+     "hint": "Kijk in de tijdlijn wat er na juli 2022 gebeurt.",
+     "explain": "Dat was zijn aanloopfase. Hij hoefde nog niet te betalen, maar de rente liep wel door.",
+     "sources": [
+      "duoTerug"
+     ]
+    },
+    {
+     "id": "maand",
+     "short": "Hoogstens per maand",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "loon"
+     ],
+     "situ": "Jesse verdient nog niet veel. DUO kijkt naar zijn inkomen.",
+     "prompt": "Hoeveel euro betaalt Jesse hoogstens per maand?",
+     "correct": 36,
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Reken 4% van het bedrag boven de drempel.",
+     "hint": "Reken eerst 1% van € 900. Doe dat keer 4.",
+     "explain": "1% van € 900 is € 9. Dus 4% is € 36 per maand.",
+     "sources": [
+      "duoMaand",
+      "wsf"
+     ]
+    },
+    {
+     "id": "einde",
+     "short": "Na 35 jaar",
+     "type": "single",
+     "docs": [],
+     "situ": "Stel: na 35 jaar heeft Jesse nog € 3.000 schuld. Hij heeft geen achterstand.",
+     "prompt": "Wat gebeurt er dan met die € 3.000?",
+     "options": [
+      [
+       "a",
+       "Hij moet het dan in één keer betalen"
+      ],
+      [
+       "d",
+       "Hij hoeft het niet meer te betalen"
+      ],
+      [
+       "b",
+       "Hij krijgt er nog 5 jaar bij"
+      ],
+      [
+       "c",
+       "Zijn ouders moeten het dan betalen"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r5"
+     },
+     "retry": "Lees regel 5.",
+     "hint": "Hoe lang betaal je hoogstens terug?",
+     "explain": "Na 35 jaar hoeft Jesse de rest niet meer te betalen. Hij heeft geen achterstand.",
+     "sources": [
+      "duoKwijt",
+      "duoRegels"
+     ]
+    }
+   ],
+   "digit": "5",
+   "clue": "Het 3e cijfer: iemand verdient € 1.250 per maand boven de drempel. Hoeveel euro is 4% daarvan? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken 1% van € 1.250. Doe dat keer 4.",
+   "clueWrong": {
+    "4": "4 is het percentage. Reken 4% van € 1.250.",
+    "1": "Dat is 1%. Doe het keer 4."
+   },
+   "remember": "Eerst 2 jaar aanloopfase. Daarna hoogstens 35 jaar terugbetalen, naar wat je verdient.",
+   "teacherNote": "Zeg erbij: de drempel is een echt bedrag dat elk jaar verandert; de les noemt het niet. Gespreksvraag: het maandbedrag past zich aan als je weinig verdient.",
+   "teacherDetail": "Regels voor wie onder de terugbetalingsregels SF35 valt. Dat zijn bijna alle huidige studenten, ook op het mbo als ze in of na studiejaar 2023-2024 voor het eerst studiefinanciering kregen (DUO, Terugbetalingsregels). Als je studiefinanciering stopt, begint op 1 januari van het jaar daarna de aanloopfase van 2 jaar. Daarna start op 1 januari de aflosfase van 35 jaar (DUO, Zo werkt terugbetalen). DUO berekent eerst een wettelijk maandbedrag en kijkt dan naar je draagkracht: is die lager, dan betaal je dat lagere bedrag. Bij SF35 is de draagkracht 4% van het inkomen boven de drempel; onder de drempel betaal je niets (DUO, Berekening maandbedrag; Wet studiefinanciering 2000). DUO kijkt naar het inkomen van 2 jaar geleden, ook dat van een partner. De drempel hangt af van het minimumloon en van je situatie. Je kunt het aflossen in totaal 60 maanden stopzetten; de rente loopt door en de aflosfase wordt met die maanden verlengd (DUO, Aflosvrije periode). Is er aan het einde van de aflosfase nog schuld, dan scheldt DUO die automatisch kwijt. Achterstallige maandbedragen scheldt DUO niet kwijt; daarom zegt de regel meestal (DUO, Kwijtschelding). Oudere regels (SF15) hebben 15 jaar en andere percentages. Het loon van Jesse is verzonnen.",
+   "discuss": [
+    "Waarom hangt het maandbedrag af van wat je verdient?"
+   ]
+  },
+  {
+   "id": "later",
+   "title": "Je studieschuld later",
+   "where": "dinsdag 18 mei 2027",
+   "intro": "Het is dinsdag 18 mei 2027. Isa praat met Jesse over later. Dan krijgt ze een vreemde sms.",
+   "docs": {
+    "jesse": {
+     "type": "chat",
+     "name": "Jesse (verzonnen)",
+     "sub": "app",
+     "selfName": "Isa",
+     "messages": [
+      [
+       "j1",
+       "them",
+       "Later wil ik een huis kopen. Mijn studieschuld telt dan mee.",
+       "20:01"
+      ],
+      [
+       "j2",
+       "them",
+       "Ik denk erover om € 1.000 extra af te lossen.",
+       "20:02"
+      ],
+      [
+       "j3",
+       "me",
+       "Kost dat geen boete?",
+       "20:03"
+      ]
+     ],
+     "plain": "Hypotheek: een lening om een huis te kopen. Extra aflossen: meer terugbetalen dan je moet."
+    },
+    "sms": {
+     "type": "chat",
+     "name": "Onbekend nummer (verzonnen)",
+     "sub": "sms",
+     "selfName": "Isa",
+     "messages": [
+      [
+       "s1",
+       "them",
+       "DUO: je hebt een achterstand van € 79. Betaal binnen 24 uur via duo-betalen.example.",
+       "09:14"
+      ],
+      [
+       "s2",
+       "them",
+       "Anders volgt een boete en gaat je schuld naar de deurwaarder.",
+       "09:14"
+      ]
+     ],
+     "note": "Verzonnen nepbericht.",
+     "plain": "Achterstand: geld dat je te laat betaalt. Nepbericht: een bericht van iemand die doet alsof hij DUO is. Deurwaarder: iemand die geld komt halen dat je schuldig bent."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Wil je later een huis kopen? Je studieschuld telt mee. Je kunt dan vaak minder lenen."
+     ],
+     [
+      "r2",
+      "Je mag altijd extra aflossen bij DUO. Dat kost geen boete."
+     ],
+     [
+      "r3",
+      "Houd je gegevens in Mijn DUO goed bij, zoals je rekeningnummer en e-mailadres."
+     ],
+     [
+      "r4",
+      "Twijfel je aan een bericht van DUO? Klik niet. Log zelf in via duo.nl."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "huis",
+     "short": "Huis kopen",
+     "type": "single",
+     "docs": [
+      "jesse"
+     ],
+     "prompt": "Isa wil later ook een huis kopen. Telt haar studieschuld dan mee?",
+     "options": [
+      [
+       "b",
+       "Nee, studieschuld telt nooit mee"
+      ],
+      [
+       "d",
+       "Ja, ze kan dan vaak minder lenen"
+      ],
+      [
+       "a",
+       "Nee, alleen schulden bij een bank tellen mee"
+      ],
+      [
+       "c",
+       "Ja, maar alleen boven € 50.000"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1.",
+     "hint": "Lees wat Jesse om 20:01 schrijft.",
+     "explain": "Ja, een studieschuld telt mee bij een hypotheek. Je kunt dan vaak minder lenen.",
+     "sources": [
+      "roHypotheek",
+      "roHypExtra"
+     ]
+    },
+    {
+     "id": "extra",
+     "short": "Extra aflossen",
+     "type": "single",
+     "docs": [
+      "jesse"
+     ],
+     "prompt": "Wat kost extra aflossen bij DUO?",
+     "options": [
+      [
+       "a",
+       "Een boete van 10% van het bedrag"
+      ],
+      [
+       "b",
+       "Niets extra, maar alleen in januari"
+      ],
+      [
+       "c",
+       "Niets extra, het mag altijd"
+      ],
+      [
+       "d",
+       "€ 50 kosten per keer"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2.",
+     "hint": "Zoek de regel over extra aflossen.",
+     "explain": "Extra aflossen mag altijd en kost geen boete. Je schuld wordt dan kleiner.",
+     "sources": [
+      "duoExtra",
+      "duoExtraPers"
+     ]
+    },
+    {
+     "id": "nep",
+     "short": "Vreemde sms",
+     "type": "single",
+     "docs": [
+      "sms"
+     ],
+     "prompt": "Wat doet Isa het best met deze sms?",
+     "options": [
+      [
+       "c",
+       "Ze betaalt snel, anders komt er een boete"
+      ],
+      [
+       "a",
+       "Ze klikt op de link en logt in"
+      ],
+      [
+       "b",
+       "Ze klikt niet en kijkt zelf in Mijn DUO"
+      ],
+      [
+       "d",
+       "Ze stuurt haar DigiD-code terug ter controle"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Kijk dan naar de link in de sms.",
+     "hint": "Kijk naar de link en naar wat het bericht van je eist.",
+     "explain": "Klik niet op de link. Isa logt zelf in via duo.nl en ziet daar of er echt iets openstaat.",
+     "sources": [
+      "duoFraude",
+      "roPhishing"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "Het 4e cijfer: iemand lost elke maand € 25 extra af. Hoeveel euro is dat in een jaar? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken € 25 keer 12 maanden.",
+   "clueWrong": {
+    "2": "Reken € 25 keer 12 maanden. Neem dan het eerste cijfer."
+   },
+   "remember": "Je studieschuld telt mee bij een hypotheek. Extra aflossen mag altijd. Klik nooit op een link in een vreemd DUO-bericht.",
+   "teacherNote": "Zeg erbij: de les zegt niet of extra aflossen slim is. Gespreksvraag: hoe herken je een nepbericht? Een link, haast en dreigen met een boete.",
+   "teacherDetail": "Een studieschuld telt mee als je een hypotheek aanvraagt; volgens de Rijksoverheid gaat de geldverstrekker meestal uit van het maandbedrag dat je aan DUO betaalt, en extra aflossen kan dat bedrag verlagen. In de aanloopfase, bij een lager bedrag door draagkracht of in een aflosvrije periode rekent de geldverstrekker soms met het bedrag dat je zou moeten betalen (Rijksoverheid, Hoe zwaar telt mijn studieschuld mee voor mijn hypotheek?; Rijksoverheid, extra aflossing studieschuld). Hoeveel minder je kunt lenen, hangt af van je inkomen en de normen van dat jaar; de les vraagt daar niets over. Extra aflossen kan altijd en kost geen boete (DUO, In 1 keer aflossen; DUO, persbericht Veel meer extra afgelost op studieschuld). Nepberichten: DUO en de Rijksoverheid waarschuwen voor phishing. Log zelf in via duo.nl en meld een nepbericht bij DUO (DUO, Fraude melden; Rijksoverheid, phishing). De sms en de link zijn verzonnen; .example is een testdomein.",
+   "discuss": [
+    "Waaraan herken je een nepbericht van DUO of een bank?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Waarom groeit een studieschuld, ook als je nog niets terugbetaalt?",
+  "Waar hangt het van af hoeveel je later per maand terugbetaalt?",
+  "Hoe herken je een nepbericht van DUO?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik ga kiezen of ik leen",
+   "ik een bericht van DUO krijg",
+   "ik later mijn eerste baan heb"
+  ],
+  "then": [
+   "reken ik uit wat ik echt nodig heb",
+   "log ik zelf in via duo.nl",
+   "kijk ik in Mijn DUO wat ik per maand betaal"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "een maand"
+  ]
+ },
+ "slip": {
+  "title": "Mijn studiegeld later",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Ik denk dat ik ga lenen bij DUO:",
+    "hint": "ja / nee / weet ik niet (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik weet waar ik later mijn schuld en rente zie:",
+    "hint": "ja / nee (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik weet dat de rente al tijdens de studie loopt:",
+    "hint": "ja / nee (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Bij een vreemd bericht van DUO log ik zelf in via duo.nl:",
+    "hint": "ja / vanaf nu (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Eén vraag die ik aan DUO of iemand die ik vertrouw wil stellen:",
+    "lines": 2
+   }
+  ],
+  "footer": "Vragen over je studieschuld: duo.nl. Gratis hulp bij geldzorgen: je gemeente en Geldfit (geldfit.nl, 0800-8115)."
+ },
+ "teacher": {
+  "level": "havo, vwo en mbo",
+  "audience": [
+   "Voor havo 5 en vwo 6, ook bruikbaar in mbo niveau 3 en 4. Voor het mentoruur, LOB, economie of burgerschap. Het gaat over wat een studielening kost en hoe terugbetalen werkt.",
+   "De les is gecontroleerd op 4 december 2026. Het verhaal speelt in 2027. De regels gaan over terugbetalen in 35 jaar (SF35). Die gelden voor bijna alle huidige studenten. Rente en drempel veranderen elk jaar; de leerlingtekst noemt ze niet. Controleer vóór gebruik duo.nl.",
+   "Deze les zegt niet of lenen goed of slecht is. Ze laat zien wat lenen kost en hoe terugbetalen werkt."
+  ],
+  "goal": "1. De leerling kan op een overzicht zien welk deel van zijn studiegeld een lening is, en weet dat de rente al tijdens de studie loopt. 2. De leerling kan met een gegeven percentage de rente over een jaar uitrekenen en weet dat de rente na de studie steeds 5 jaar vaststaat. 3. De leerling kent de aanloopfase van 2 jaar, de termijn van 35 jaar en kan uitrekenen wat 4% van het inkomen boven de drempel is. 4. De leerling weet dat een studieschuld meetelt bij een hypotheek, dat extra aflossen altijd mag en hoe je een nepbericht van DUO herkent. Aansluiting: Nibud-leerdoelen en -competenties (thema's Verantwoord besteden en Voorbereid zijn op (on)voorziene gebeurtenissen), LOB (loopbaancompetentie loopbaansturing: keuzes voor een vervolgopleiding en wat die kost) en bij economie het onderwerp lenen en rente, zonder verwijzing naar examenstof. De les bouwt voort op de nieuwe kerndoelen mens en maatschappij van de onderbouw (nog niet ingevoerd) (financiële educatie: inkomen, uitgaven, sparen, schulden en financiële risico's). Die kerndoelen gelden voor po en onderbouw vo, niet voor de bovenbouw of het mbo. De les claimt geen kerndoel en geen examenonderdeel. Burgerschap (voorstel): de les kan bijdragen aan de burgerschapsopdracht van de school, het deel over sociale en maatschappelijke competenties, want leerlingen leren hun rechten en plichten als student met een lening van DUO. Financiële educatie zelf staat in de kerndoelen mens en maatschappij van de onderbouw; de school bepaalt of ze de les ook voor burgerschap inzet.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is een studielening? Wanneer betaal je die terug? Vraag niet naar eigen plannen of het geld thuis. Schrijf kort op het bord wat de klas al weet. De startcheck gaat daarna snel."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de berichten en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Vraag niemand of hij wil lenen. Deel de papiertjes \"Mijn studiegeld later\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Klaar vóór de tijd? Laat ze de rente van kamer 2 uitrekenen voor twee jaar. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd: kijk zelf op duo.nl en klik nooit op een link in een vreemd DUO-bericht, ook voor wie kamer 4 niet haalde. Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen plannen of schulden."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn studiegeld later",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn studiegeld later\" per leerling (vooraf geprint, als u het gebruikt)",
+   "een rekenmachine mag"
+  ],
+  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige leerlingen of hun ouders hebben schulden, ook een studieschuld. Vraag niet naar eigen ervaringen of naar het geld thuis. Praat alleen over het verhaal van Isa en Jesse.",
+   "Vertelt een leerling toch iets over schulden? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor, de zorgcoördinator of Geldfit.",
+   "Niet iedereen gaat studeren of lenen. Vraag niet wie gaat lenen. De les zegt niet of lenen goed of slecht is.",
+   "De rente in kamer 2 (3%) en de bedragen zijn verzonnen. Het echte percentage voor 2027 is 2,70% voor de meeste studenten. Kijk vlak voor de les op duo.nl of dat nog klopt.",
+   "Wie al vóór 2023-2024 studiefinanciering kreeg, kan onder 15 jaar terugbetalen vallen (SF15). Kreeg je mbo-studiefinanciering zonder onderbreking vóór en na 1 augustus 2023? Dan geldt SF35, met de keuze om vóór het terugbetalen over te stappen naar SF15 (DUO, Terugbetalingsregels). Welke regels gelden, staat in Mijn DUO.",
+   "Kamer 2 en 3 vragen om procenten. Een rekenmachine mag."
+  ],
+  "faq": [
+   {
+    "q": "Wat is de echte rente voor 2027?",
+    "a": "Voor 2027 is de rente 2,70% voor wie in 35 jaar terugbetaalt (SF35, bijna alle studenten) en 3,28% bij 15 jaar (SF15). In 2026 was dat 2,33% en 2,29% (DUO, Rentepercentages voor 2027 vastgesteld). De leerlingtekst rekent met een verzonnen 3%. Het percentage voor 2028 komt in oktober 2027."
+   },
+   {
+    "q": "Gelden 2 jaar, 35 jaar en 4% voor iedereen?",
+    "a": "De aanloopfase van 2 jaar geldt voor iedereen. De 35 jaar en 4% horen bij de regels SF35. Daar vallen bijna alle huidige studenten onder, ook nieuwe mbo-studenten. Oudere regels (SF15) hebben 15 jaar en andere percentages. Welke regels gelden, staat in Mijn DUO."
+   },
+   {
+    "q": "Hoe hoog is de drempel?",
+    "a": "De drempel hangt af van het minimumloon en van je situatie, bijvoorbeeld of je een partner hebt of alleenstaande ouder bent (DUO, Berekening maandbedrag). DUO kijkt naar je inkomen van 2 jaar geleden. De les noemt geen bedrag en geeft alleen het deel boven de drempel."
+   },
+   {
+    "q": "Wat zijn aflosvrije periodes?",
+    "a": "Je mag het aflossen in totaal 60 maanden (5 jaar) stopzetten, in één keer of verspreid. De rente loopt dan door, dus je schuld groeit. De aflosfase wordt met die maanden verlengd (DUO, Aflosvrije periode)."
+   },
+   {
+    "q": "Hoe telt een studieschuld mee bij een hypotheek?",
+    "a": "Volgens de Rijksoverheid gaat de geldverstrekker meestal uit van het maandbedrag dat je aan DUO betaalt. Betaal je bijvoorbeeld € 90 per maand aan DUO, dan kun je per maand ook netto € 90 minder aan je hypotheek betalen (Rijksoverheid). De les vraagt alleen dat de schuld meetelt."
+   },
+   {
+    "q": "Is extra aflossen slim?",
+    "a": "Dat zegt de les niet. Het mag altijd en kost geen boete (DUO, In 1 keer aflossen). Of het slim is, hangt af van iemands situatie."
+   },
+   {
+    "q": "Kan er iets veranderen aan de regels?",
+    "a": "Ja. De rente verandert elk jaar en de politiek kan regels aanpassen. Controleer vóór de les duo.nl en pas de les zo nodig aan."
+   },
+   {
+    "q": "Een leerling vertelt over schulden thuis. Wat nu?",
+    "a": "Luister, maar vraag niet door in de klas. Praat na de les apart. Wijs op de mentor, de zorgcoördinator of Geldfit."
+   },
+   {
+    "q": "Wat zijn goede antwoorden bij het nabespreken?",
+    "a": "Vraag 1: de rente komt bij de schuld, ook in de studie en de aanloopfase. Vraag 2: van je inkomen boven de drempel, de schuld en de rente. Vraag 3: een link, haast en dreigen met een boete; log zelf in via duo.nl."
+   }
+  ],
+  "closing": "Noem één ding dat je wilt weten voordat je besluit of je bij DUO leent.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Zeker terugbetalen",
+     "€ 2.400"
+    ],
+    [
+     "1",
+     "Rente tijdens studie",
+     "Ja, die komt bij haar schuld"
+    ],
+    [
+     "1",
+     "Waar zie je het",
+     "In Mijn DUO"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**7** (€ 4.000 + € 3.000 = € 7.000)"
+    ],
+    [
+     "2",
+     "Rente in een jaar",
+     "€ 360"
+    ],
+    [
+     "2",
+     "Rente van Jesse",
+     "Nee, zijn rente staat nog vast"
+    ],
+    [
+     "2",
+     "Niets aflossen",
+     "Die wordt groter door de rente"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**6** (3% van € 2.000 = € 60)"
+    ],
+    [
+     "3",
+     "Eerst niets betalen",
+     "Dat was zijn aanloopfase"
+    ],
+    [
+     "3",
+     "Hoogstens per maand",
+     "€ 36"
+    ],
+    [
+     "3",
+     "Na 35 jaar",
+     "Hij hoeft het niet meer te betalen"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**5** (4% van € 1.250 = € 50)"
+    ],
+    [
+     "4",
+     "Huis kopen",
+     "Ja, ze kan dan vaak minder lenen"
+    ],
+    [
+     "4",
+     "Extra aflossen",
+     "Niets extra, het mag altijd"
+    ],
+    [
+     "4",
+     "Vreemde sms",
+     "Ze klikt niet en kijkt zelf in Mijn DUO"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**3** (12 keer € 25 = € 300)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**7653**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 € 5.000: alles samen; A2 € 200; A3 € 20: 4% daarvan; A4 Je klikt niet en logt zelf in via duo.nl. Vorm B: B1 € 6.000: alles samen; B2 € 240; B3 € 30: 4% daarvan; B4 Je klikt niet en kijkt zelf in Mijn DUO. Extra vraag kamer 2 (twee jaar): ongeveer € 720 zonder rente op rente, € 730,80 met rente op rente.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "duoTerug": {
+   "name": "DUO, Zo werkt terugbetalen",
+   "url": "https://duo.nl/particulier/studieschuld-terugbetalen/zo-werkt-terugbetalen.jsp",
+   "checked": "2026-11-19",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoRegels": {
+   "name": "DUO, Terugbetalingsregels",
+   "url": "https://duo.nl/particulier/studieschuld-terugbetalen/terugbetalingsregels.jsp",
+   "checked": "2026-11-19",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoMaand": {
+   "name": "DUO, Berekening maandbedrag",
+   "url": "https://duo.nl/particulier/studieschuld-terugbetalen/berekening-maandbedrag.jsp",
+   "checked": "2026-11-19",
+   "until": "Drempelinkomen changes every year (1 Jan); rule no set date"
+  },
+  "duoAflosvrij": {
+   "name": "DUO, Aflosvrije periode",
+   "url": "https://duo.nl/particulier/minder-of-niets-aflossen/aflosvrije-periode.jsp",
+   "checked": "2026-11-19",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoKwijt": {
+   "name": "DUO, Kwijtschelding",
+   "url": "https://duo.nl/particulier/minder-of-niets-aflossen/kwijtschelding.jsp",
+   "checked": "2026-11-19",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoRenteStud": {
+   "name": "DUO, Rente voor studenten",
+   "url": "https://duo.nl/particulier/rente/rente-voor-studenten.jsp",
+   "checked": "2026-11-19",
+   "until": "Percentage changes yearly (1 Jan); rule no set date"
+  },
+  "duoRenteTerug": {
+   "name": "DUO, Rente voor terugbetalers",
+   "url": "https://duo.nl/particulier/rente/rente-voor-terugbetalers.jsp",
+   "checked": "2026-11-19",
+   "until": "Percentage changes yearly (1 Jan); rule no set date"
+  },
+  "duoRenteStop": {
+   "name": "DUO, Rente als je studiefinanciering stopt",
+   "url": "https://duo.nl/particulier/rente/rente-als-uw-studiefinanciering-stopt.jsp",
+   "checked": "2026-11-19",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoRente2027": {
+   "name": "DUO, Rentepercentages voor 2027 vastgesteld (nieuwsbericht)",
+   "url": "https://duo.nl/particulier/home/actueel/rentepercentages-voor-2027-vastgesteld.jsp",
+   "checked": "2026-11-19",
+   "until": "31 Dec 2027; new percentage each October"
+  },
+  "duoLenen": {
+   "name": "DUO, Lenen",
+   "url": "https://duo.nl/particulier/studiefinanciering/lenen.jsp",
+   "checked": "2026-11-19",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoGift": {
+   "name": "DUO, Gift of terugbetalen",
+   "url": "https://duo.nl/particulier/studiefinanciering/gift-of-terugbetalen.jsp",
+   "checked": "2026-11-19",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoExtra": {
+   "name": "DUO, In 1 keer aflossen",
+   "url": "https://duo.nl/particulier/eerder-of-extra-aflossen/in-een-keer-aflossen.jsp",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "duoExtraPers": {
+   "name": "DUO, Veel meer extra afgelost op studieschuld (persbericht)",
+   "url": "https://duo.nl/organisatie/pers/veel-meer-extra-afgelost-op-studieschuld.jsp",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roHypotheek": {
+   "name": "Rijksoverheid, Hoe zwaar telt mijn studieschuld mee voor mijn hypotheek?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huis-kopen/hoe-zwaar-telt-mijn-studieschuld-mee-voor-mijn-hypotheek",
+   "checked": "2026-11-19",
+   "until": "Mortgage norms change yearly (1 Jan); re-check"
+  },
+  "roHypExtra": {
+   "name": "Rijksoverheid, Telt extra aflossen op mijn studieschuld mee voor mijn hypotheek?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/huis-kopen/vraag-en-antwoord/hypotheek-studieschuld-extra-aflossing",
+   "checked": "2026-11-19",
+   "until": "Mortgage norms change yearly (1 Jan); re-check"
+  },
+  "duoFraude": {
+   "name": "DUO, Fraude melden",
+   "url": "https://duo.nl/particulier/fraude-melden.jsp",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roPhishing": {
+   "name": "Rijksoverheid, Wat is phishing en hoe herken ik het?",
+   "url": "https://www.rijksoverheid.nl/themas/onderwijs/hoger-onderwijs/vraag-en-antwoord/cybercrime-en-cybersecurity/phishing",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "wsf": {
+   "name": "Wet studiefinanciering 2000, hoofdstuk 6 (art. 6.4 rente, 6.6 aanloopfase, 6.7 aflosfase, 6.9a extra aflossen, 6.10 draagkracht 4%, 6.16 restschuld)",
+   "url": "https://wetten.overheid.nl/BWBR0011453/2026-01-01/0/Hoofdstuk6/afdrukken",
+   "checked": "2026-11-19",
+   "until": "No set date; check Jan 2027"
+  },
+  "roGeldstress": {
+   "name": "Rijksoverheid, Campagne helpt jongeren met geldzorgen (14 oktober 2026)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  }
+ },
+ "readAid": true,
+ "fast": {
+  "q": "Joep heeft zijn studie afgerond en heeft een aanloopfase. Wat betekent dat voor het terugbetalen en voor de rente?",
+  "a": "Hij hoeft 2 jaar nog niets terug te betalen. De rente loopt wel door. Daarna betaalt hij elke maand terug, in maximaal 35 jaar."
+ }
+}
