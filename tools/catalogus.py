@@ -117,9 +117,12 @@ def dialog():
 </div>
 <div data-panel="done" hidden>
 <h2 id="meer-done-h" tabindex="-1">Dank u</h2>
-<p class="dlg-big">U ontvangt binnen enkele minuten een mail met meer informatie.</p>
-<p class="muted" data-repeat hidden>U had deze les vandaag al aangevraagd. De mail is al verstuurd.</p>
-<p class="muted">Geen mail gezien? Kijk ook bij ongewenste mail.</p>
+<p class="dlg-big" data-done="sent">U ontvangt binnen enkele minuten een mail met meer informatie.</p>
+<p class="dlg-big" data-done="repeat" hidden>U had deze les al aangevraagd. De mail is al verstuurd.</p>
+<div data-done="today" hidden><p class="dlg-big">U kreeg in de afgelopen 24 uur al een mail van Escape 18. Daarom komt er nu geen tweede mail.</p>
+<p>Uw aanvraag voor <b data-meer-title>deze les</b> is bewaard. Hier vindt u de les meteen:</p>
+<div class="dlg-btns"><a class="btn btn-ghost" data-meer-les href="lessen.html">Bekijk de les</a><a class="btn btn-ghost" data-meer-docent href="docenten/">Open het docentenscherm</a></div></div>
+<p class="muted" data-done="sent repeat">Geen mail gezien? Kijk ook bij ongewenste mail.</p>
 <div class="dlg-btns"><button type="button" class="btn btn-primary" data-close>Sluiten</button></div>
 </div>
 <div data-panel="fallback" hidden>
