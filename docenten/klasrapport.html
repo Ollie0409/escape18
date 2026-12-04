@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kTpiVGPsNTClFdBKBjAEglAJj9f8HZdPjGri56hlm2I='; style-src 'self' 'sha256-Ibrb8aokLQRYK7psM9bhCfCdAsP3bZ1tuAmbAWWyiFE='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dbNzkEXt6AE5EjWtxbzI3JvKM5uSGWj/7LgGMAtu7fs='; style-src 'self' 'sha256-Ibrb8aokLQRYK7psM9bhCfCdAsP3bZ1tuAmbAWWyiFE='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -132,7 +132,12 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
     if (c.start || c.end) {
       h += '<p>' + (c.start ? 'Startcheck: gemiddeld <b>' + num(c.start.mean) + ' van ' + c.start.max + '</b> goed (' + c.start.n + ' tweetallen). ' : '') +
         (c.end ? 'Eindcheck: gemiddeld <b>' + num(c.end.mean) + ' van ' + c.end.max + '</b> goed (' + c.end.n + ' tweetallen). ' : '') +
-        (c.gain ? 'Verschil bij tweetallen die beide deden: <b>' + (c.gain.mean >= 0 ? '+' : '') + num(c.gain.mean) + '</b> vragen (' + c.gain.n + ' tweetallen).' : '') + '</p>';
+        (c.gain ? 'Verschil bij tweetallen die beide deden: <b>' + (c.gain.mean >= 0 ? '+' : '') + num(c.gain.mean) + '</b> vragen (' + c.gain.n + ' tweetallen).' : '') + '</p>' +
+        '<p class="kr-small" id="indicatie">Dit is een indicatie, geen toets: ' + ((c.end || c.start).max || 4) + ' vragen per tweetal, direct voor en na de les, vorm A en B door elkaar.</p>';
+      // Pilot report 6 (4 Dec 2026): a short paragraph the teacher can copy for the school leadership; class numbers only.
+      if (c.start && c.end && c.gain && c.gain.n) h += '<div class="kr-tip" id="intern"><b>Voor intern gebruik (kopieer gerust):</b> In deze klas speelden ' + c.gain.n +
+        ' tweetallen de les ' + esc(title) + ' van Escape 18. Bij de startcheck hadden ze gemiddeld ' + num(c.start.mean) + ' van ' + c.start.max +
+        ' vragen goed, bij de eindcheck ' + num(c.end.mean) + ' van ' + c.end.max + '. Dit is een aanwijzing, geen bewijs: een korte check direct na de les, zonder vergelijkingsklas.</div>';
     } else h += '<p>Nog niet genoeg checks ingevuld (minimaal 3 tweetallen).</p>';
     h += '<h3>Per kamer</h3><table class="kr-t"><thead><tr><th>Kamer</th><th>Voltooid</th><th>Tijd (mediaan)</th><th>Eerste keer goed</th></tr></thead><tbody>';
     (S.rooms || []).forEach(function (R) {

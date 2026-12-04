@@ -19,6 +19,9 @@ test('valid code with 4 pairs: KPIs, rooms with titles, mistakes, tip, feedback 
   await expect(out).toContainText('4 tweetallen gestart');
   for (const R of L.rooms) await expect(out).toContainText(R.title);
   await expect(out).toContainText('Startcheck: gemiddeld');
+  // Pilot reports (4 Dec 2026): indication line under the checks and a copyable paragraph for internal use, class numbers only.
+  await expect(out.locator('#indicatie')).toContainText('Dit is een indicatie, geen toets');
+  await expect(out.locator('#intern')).toContainText('Dit is een aanwijzing, geen bewijs');
   await expect(out).toContainText('Meest gemaakte fouten');
   await expect(out).toContainText('Wat vonden de leerlingen?');
   await expect(page).toHaveURL(/\?klas=KLSAB$/);
