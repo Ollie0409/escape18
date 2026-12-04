@@ -7,7 +7,10 @@ import { REPO } from '../lib/servers.mjs';
 const LESSONS = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8')).lessons.map(l => l.slug);
 const nQ = L => L.rooms.reduce((s, R) => s + R.questions.length, 0);
 
-for (const slug of LESSONS.filter(s => s !== 'eerste-maand')) {
+// New lessons of 4 Dec 2026 (SLO gaps: budget, bank, buying under pressure): unlisted (noindex) until a class has played them.
+const NEW_UNLISTED = ['maandbudget', 'bankzaken', 'kopen-onder-druk'];
+
+for (const slug of [...LESSONS.filter(s => s !== 'eerste-maand'), ...NEW_UNLISTED]) {
   test(`${slug}: teacher Ja, a pair plays every room, backend gets each answer once`, async ({ page, context, mock }) => {
     const t = await teacherStart(page, slug);
     const p = await context.newPage();
@@ -26,6 +29,17 @@ for (const slug of LESSONS.filter(s => s !== 'eerste-maand')) {
     expect(mock.posts().every(r => !/"ignored":[1-9]/.test(r.response || ''))).toBe(true);
   });
 }
+
+test('new lessons of 4 Dec: noindex, not in lessons.json or the sitemap, teacher screen without brands of real banks', async ({ page }) => {
+  const sitemap = fs.readFileSync(REPO + '/sitemap.xml', 'utf8');
+  for (const slug of NEW_UNLISTED) {
+    expect(LESSONS).not.toContain(slug);
+    expect(sitemap).not.toContain('/' + slug + '/');
+    const html = fs.readFileSync(REPO + '/' + slug + '/index.html', 'utf8');
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).not.toMatch(/\b(Rabobank|ABN ?AMRO|ING Bank|SNS|ASN Bank|Triodos|bunq|Knab|Tikkie|iDEAL|Klarna|Riverty|Afterpay)\b/i);
+  }
+});
 
 test.describe('eerste-maand (older engine)', () => {
   test.beforeEach(async ({ context }) => { await context.addInitScript(() => { window.E18_TEST_NO_READ_GATE = true; }); });
