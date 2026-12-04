@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-L8vhKnt2bMo43eovz8RWd5ChXU1vf4dCL3CxuLhqZAk='; style-src 'sha256-k/IAruxnv04gwZ3B94ydaJqNeJulW42QkimG0U1fH+Y=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4n/uHJ9CZvz0+emaa9Rp9eusAmq1dn7fUrRwOkshJUA='; style-src 'sha256-k/IAruxnv04gwZ3B94ydaJqNeJulW42QkimG0U1fH+Y=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Leerbaan, stage of bijbaan: je loon nakijken, je rooster checken en een tweede baan goed regelen.">
 <meta name="e18-title" content="Je eerste baan (mbo)">
@@ -2620,7 +2620,7 @@ window.E18_LESSON={"slug":"eerste-bijbaan-mbo","title":"Je eerste baan (mbo)","l
   // link (?klas=); a pupil screen in this tab has cleared it (render).
   const nav = (() => { try { return performance.getEntriesByType('navigation')[0].type; } catch (e) { return ''; } })();
   const tv = ss.get('view'); if (!urlCode && (nav === 'reload' || nav === 'back_forward') && (tv === 'teacher' || tv === 'proj')) S.view = tv;
-  if (location.hash === '#docent') S.view = 'teacher';
+  if (location.hash === '#docent' && S.view !== 'proj') S.view = 'teacher'; // L-BOARD-RELOAD: a reload on the board stays on the board
   if (location.hash === '#bord') S.view = 'proj';
   render();
 })();

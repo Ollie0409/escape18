@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oLk82ocE7Ogo0oS+WkBR0BPBwwt7Pfl8sF3brrVe7bI='; style-src 'sha256-vRV7tlyZ1hTan/T7C4KD0Uf+NpXr/zdjJhr3YLVxj7c=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PE57To0Zs2uZyLHZpyQt1klxtLij1Kndj8hWJMkDjRY='; style-src 'sha256-vRV7tlyZ1hTan/T7C4KD0Uf+NpXr/zdjJhr3YLVxj7c=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Bijna 18 in de bol: wanneer begint je studiefinanciering, en wat krijg je? Doe je bbl? Dan lees je in kamer 1 wat voor jou geldt.">
 <meta name="robots" content="noindex">
@@ -2645,7 +2645,7 @@ window.E18_EDITION={"edition":"rotterdam","gemeente":"Rotterdam","website":"http
   // link (?klas=); a pupil screen in this tab has cleared it (render).
   const nav = (() => { try { return performance.getEntriesByType('navigation')[0].type; } catch (e) { return ''; } })();
   const tv = ss.get('view'); if (!urlCode && (nav === 'reload' || nav === 'back_forward') && (tv === 'teacher' || tv === 'proj')) S.view = tv;
-  if (location.hash === '#docent') S.view = 'teacher';
+  if (location.hash === '#docent' && S.view !== 'proj') S.view = 'teacher'; // L-BOARD-RELOAD: a reload on the board stays on the board
   if (location.hash === '#bord') S.view = 'proj';
   render();
 })();
