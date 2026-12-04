@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OvIUinH6WNXxhm8awWWkCz2vk015oSLlaoPigfqK3oo='; style-src 'sha256-k/IAruxnv04gwZ3B94ydaJqNeJulW42QkimG0U1fH+Y=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-k/drDBDt2+RXPTHAEJSjuqo7dO+QXXI8ghL0g7xrwSg='; style-src 'sha256-tYNpWTZo140+Fou8Q2t10GDX6vIosG/emT7ZICtqd/4=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Een kamer huren: een nepadvertentie herkennen, je huurcontract lezen, je inschrijven bij de gemeente en nagaan of je huurtoeslag krijgt.">
 <meta name="e18-title" content="Op kamers">
@@ -696,7 +696,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .esc-thint{order:9;margin:0;font-size:14.5px;color:var(--muted)}
 .e18-slow{margin:0;font:400 15px/1.4 var(--body);color:var(--muted);animation:e18-slow 5s step-end both}
 @keyframes e18-slow{from{visibility:hidden}to{visibility:visible}}
-</style>
+/* E18-READAID leeshulp (4 Dec 2026) */html.e18-read #app{zoom:1.12}html.e18-read #app p,html.e18-read #app li,html.e18-read #app td,html.e18-read #app th,html.e18-read #app label,html.e18-read #app legend{line-height:1.75;letter-spacing:.015em;word-spacing:.08em}.e18-ra{display:flex;justify-content:flex-end;gap:6px;max-width:1200px;margin:0 auto;padding:8px 12px 0}.e18-ra[hidden]{display:none}.e18-ra button{font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--ink,#16323a);background:var(--panel,#fff);color:var(--ink,#16323a);cursor:pointer}.e18-ra button[aria-pressed="true"]{background:var(--ink,#16323a);color:var(--panel,#fff)}.e18-ra button[hidden]{display:none}.e18-ra button:focus-visible{outline:3px solid var(--teal,#0a7d74);outline-offset:2px}@media print{.e18-ra{display:none!important}}</style>
 <script src="../config.js"></script>
 </head>
 <body>
@@ -2645,6 +2645,54 @@ window.E18_LESSON={"slug":"op-kamers","title":"Op kamers","lead":"Een kamer hure
   window.addEventListener('hashchange', () => { if (urlCode) return; if (location.hash === '#docent') { if (S.view !== 'teacher') { S.view = 'teacher'; render(); } } else if (location.hash === '#bord') { if (S.view !== 'proj') { S.view = 'proj'; render(); } } else if (S.view === 'teacher' || S.view === 'proj') render(); });
   render();
 })();
+
+/* E18-READAID leeshulp (4 Dec 2026): larger text, more spacing, read aloud with a voice on this device only. */
+(function () { try {
+  var L = window.E18_LESSON; if (L && !L.readAid) return;
+  var d = document, root = d.documentElement, synth = window.speechSynthesis, voice = null, busy = false;
+  var bar = d.createElement('div'); bar.className = 'e18-ra'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Leeshulp');
+  var tg = d.createElement('button'); tg.type = 'button'; tg.id = 'e18-ra-toggle'; tg.textContent = 'Leeshulp'; tg.setAttribute('aria-pressed', 'false');
+  tg.title = 'Grotere letters en meer ruimte. Met Lees voor hoor je de tekst.';
+  var sy = d.createElement('button'); sy.type = 'button'; sy.id = 'e18-ra-say'; sy.textContent = 'Lees voor'; sy.hidden = true;
+  bar.appendChild(tg); bar.appendChild(sy);
+  function on() { return root.classList.contains('e18-read'); }
+  function upd() { tg.setAttribute('aria-pressed', String(on())); sy.hidden = !(on() && voice); }
+  function stop() { busy = false; sy.textContent = 'Lees voor'; try { if (synth) synth.cancel(); } catch (e) {} }
+  function set(o) { root.classList.toggle('e18-read', o); try { sessionStorage.setItem('e18-read', o ? '1' : '0'); } catch (e) {} if (!o) stop(); upd(); }
+  function pick() { try { var v = synth ? synth.getVoices() : []; voice = v.filter(function (x) { return /^nl/i.test(x.lang) && x.localService; })[0] || null; } catch (e) { voice = null; } upd(); }
+  function seen(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  function screenText() {
+    var a = d.getElementById('app'); if (!a) return '';
+    var els = a.querySelectorAll('h1,h2,h3,p,li,td,th,label,legend,blockquote,figcaption'), out = [], took = [];
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i]; if (!seen(el) || el.closest('button,.e18-ra,[aria-hidden="true"]')) continue;
+      var dup = false; for (var j = 0; j < took.length; j++) if (took[j].contains(el)) { dup = true; break; }
+      if (dup) continue; took.push(el);
+      var t = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim(); if (t) out.push(/[.!?:]$/.test(t) ? t : t + '.');
+    }
+    return out.join(' ').slice(0, 5000);
+  }
+  function say() {
+    if (!synth || !voice) return; if (busy) { stop(); return; }
+    var sel = ''; try { sel = String(window.getSelection() || '').trim(); } catch (e) {}
+    var text = sel || screenText(); if (!text) return;
+    var parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text], n = parts.length;
+    synth.cancel(); busy = true; sy.textContent = 'Stop';
+    parts.forEach(function (p, i) {
+      var u = new SpeechSynthesisUtterance(p.trim()); u.voice = voice; u.lang = voice.lang; u.rate = 0.95;
+      if (i === n - 1) { u.onend = stop; u.onerror = stop; }
+      synth.speak(u);
+    });
+  }
+  tg.addEventListener('click', function () { set(!on()); });
+  sy.addEventListener('click', say);
+  function hashCheck() { var hide = location.hash === '#bord'; bar.hidden = hide; if (hide) stop(); }
+  window.addEventListener('hashchange', hashCheck);
+  d.body.insertBefore(bar, d.body.firstChild); hashCheck();
+  try { if (sessionStorage.getItem('e18-read') === '1') root.classList.add('e18-read'); } catch (e) {}
+  if (synth) { pick(); if (synth.addEventListener) synth.addEventListener('voiceschanged', pick); else synth.onvoiceschanged = pick; }
+  upd();
+} catch (e) {} }());
 </script>
 </body>
 </html>
