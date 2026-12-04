@@ -329,3 +329,20 @@ test('dailyJob: a wipe that fails is reported, the other wipe and the tabs still
   const body = E.B.digest_(E.B.newAcc_(new Date(T0)), new Date(T0), new Date(T0), false, {}, E.B.wipeStatus_(E.ctx.PropertiesService.getScriptProperties())).body;
   assert.match(body, /LET OP: wissen van de tab interesse mislukte op 14 december 2026: Lock timeout/);
 });
+
+// v2.10 (4 Dec 2026): tab Klasgetallen, Feedback columns and Lessen "lastigst" are written; the digest counts the class strips.
+test('v2.10: writeTabs_ fills Klasgetallen, the new Feedback columns and Lessen lastigst; digest counts the class strips', () => {
+  const E = env();
+  const tally = data => ({ type: 'tally', product: P, version: 'v', class: '48213', session: 'Teacher001', eid: eid(), data });
+  E.post([teacherStart('KLASC'), fb({ second: 'ict', colleague: 'mentoren' }), tally({ moment: 'les', pairs: 12, pre3: 3, post3: 9 }), tally({ moment: 'terugblik', pairs: 11, post3: 7, days: 28 }),
+    pe('KLASC', 1, 'pupil_feedback', { fun: 4, learned: 4, hard: 'rekenen' })]);
+  const A = E.B.newAcc_(new Date(T0 - HOUR));
+  E.events().forEach((r, i) => E.B.addEvent_(A, E.B.cleanEvent_({ type: r.type, product: P, version: 'v', class: r.cls, session: r.session, eid: r.eid, data: r.data }), new Date(E.now()), i + 2));
+  E.B.writeTabs_(A);
+  const K = E.sheets.Klasgetallen.rows, F = E.sheets.Feedback.rows, L = E.sheets.Lessen.rows;
+  assert.equal(K.length, 3); assert.deepEqual(K.slice(1).map(r => r[3]).sort(), ['les', 'terugblik']);
+  assert.ok(F[1].includes('hulp van ICT') && F[1].includes('mentoren'));
+  assert.ok(L[1].some(c => String(c) === 'rekenen 1'));
+  const body = E.B.digest_(A, new Date(T0 - HOUR), new Date(E.now() + HOUR), false, {}).body;
+  assert.match(body, /2 klasstroken \(1\/1\/0 les\/terugblik\/voormeting\)/);
+});

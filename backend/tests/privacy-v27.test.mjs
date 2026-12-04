@@ -1,6 +1,6 @@
 // Backend v2.7 privacy checks (3 Dec 2026), in-memory Sheet like class-sim.test.mjs. Run: node --test backend/tests/privacy-v27.test.mjs
 // (1) the class summary is only available up to CLASS_DAYS after the last row of that class; (2) dailyJob wipes teacher free text
-// TEXT_DAYS after receipt and leaves the rest; (3) the weekly digest carries no free text; (4) the receipt says v 2.9 (since 4 Dec 2026).
+// TEXT_DAYS after receipt and leaves the rest; (3) the weekly digest carries no free text; (4) the receipt says v 2.10 (since 4 Dec 2026).
 // v2.8 (4 Dec 2026): feedback pay, decider and quote are kept, checked, wiped (decider) and shown without the decider text in the digest.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -48,10 +48,10 @@ const post = (B, batch) => JSON.parse(B.doPost({ postData: { contents: JSON.stri
 
 const start = code => ({ type: 'teacher_start', product: 'escape18-route-18', version: 'v', class: code, session: 'Teacher001', eid: ('ts' + code + 'zzzz').slice(0, 8).toLowerCase(), data: { variant: 'basis', rooms: 3 } });
 
-test('receipt carries v 2.9', () => {
+test('receipt carries v 2.10', () => {
   const { B } = env('2026-12-14T10:00:00Z');
   const r = post(B, [start('KLASB'), ev(0, 0)]);
-  assert.equal(r.ok, true); assert.equal(r.stored, 2); assert.equal(r.v, '2.9'); assert.equal(B.BACKEND_V, '2.9');
+  assert.equal(r.ok, true); assert.equal(r.stored, 2); assert.equal(r.v, '2.10'); assert.equal(B.BACKEND_V, '2.10');
 });
 
 test('class summary until CLASS_DAYS after the last row, then expired', () => {
@@ -124,4 +124,42 @@ test('v2.8 digest: pay and quote shown, the decider text not', () => {
   const text = String(d.body || d);
   assert.ok(/betalen: 150 euro per jaar/.test(text) && /citaat mag/.test(text));
   assert.ok(!/Geheime rol/.test(text), 'no decider text in the mail');
+});
+
+// v2.10 (4 Dec 2026, pilot feedback): second, colleague and hard are fixed choices; anything else is dropped, never stored as text.
+test('v2.10: feedback.second, feedback.colleague and pupil_feedback.hard are kept only as fixed choices', () => {
+  const { B, rows } = env('2026-12-14T10:00:00Z');
+  const fb = (eid, data) => ({ type: 'feedback', product: 'escape18-route-18', version: 'v', class: 'KLASB', session: 'Teacher001', eid, data });
+  const pf = (i, data) => ({ type: 'pupil_feedback', product: 'escape18-route-18', version: 'v', class: 'KLASB', session: sess(i), eid: ('pf' + i + 'zzzzzz').slice(0, 8), data });
+  post(B, [start('KLASB'), fb('fbok0001', { again: 'ja', used: 'heel', second: 'ict', colleague: 'mentoren' }), pf(1, { fun: 4, learned: 5, hard: 'rekenen' })]);
+  post(B, [fb('fbbad001', { again: 'ja', used: 'heel', second: 'Jan de Vries', colleague: 'meneer Jansen' }), pf(2, { fun: 3, learned: 3, hard: 'heel moeilijk allemaal' })]);
+  const data = t => rows.slice(1).filter(r => r[1] === t).map(r => JSON.parse(r[6]));
+  const f = data('feedback'), p = data('pupil_feedback');
+  assert.equal(f[0].second, 'ict'); assert.equal(f[0].colleague, 'mentoren'); assert.equal(p[0].hard, 'rekenen');
+  const all = JSON.stringify(rows);
+  assert.ok(!/Jan de Vries|Jansen|heel moeilijk/.test(all), 'no free text from second, colleague or hard reaches the Sheet');
+});
+
+test('v2.10: answer.right and room.clue are kept for the item analysis; wrong types are dropped', () => {
+  const { B, rows } = env('2026-12-14T10:00:00Z');
+  const a = (eid, extra) => Object.assign(ev(1, 0), { eid }, { data: Object.assign({ room: 'kaart', q: 'q0', choice: 'a', first: false, tries: 2, hint: false, sec: 20 }, extra) });
+  const rm = (eid, clue) => ({ type: 'room', product: 'escape18-route-18', version: 'v', class: 'KLASB', session: sess(1), eid, data: { room: 'kaart', sec: 90, clue } });
+  post(B, [start('KLASB'), a('ansright', { right: false }), rm('roomclu1', 2), a('ansbadr1', { right: 'ja' }), rm('roomclu2', 7)]);
+  const data = t => rows.slice(1).filter(r => r[1] === t).map(r => JSON.parse(r[6]));
+  const an = data('answer'), ro = data('room');
+  assert.equal(an.find(x => 'right' in x).right, false); assert.equal(ro.find(x => 'clue' in x).clue, 2);
+  assert.ok(!an.some(x => x.right === 'ja') && !ro.some(x => x.clue === 7), 'wrong types never reach the Sheet');
+});
+
+test('v2.10: check items keep choice and ctl; tally is stored under a Nee code and refused when a count exceeds the pairs', () => {
+  const { B, rows } = env('2026-12-14T10:00:00Z');
+  const chk = { type: 'check', product: 'escape18-route-18', version: 'v', class: 'KLASB', session: sess(1), eid: 'chkitm01',
+    data: { phase: 'start', form: 'A', score: 1, max: 4, items: [{ q: 'C1', right: true, choice: 'b' }, { q: 'XA', right: false, choice: 'Jan de Vries', ctl: true }] } };
+  const tally = (eid, cls, data) => ({ type: 'tally', product: 'escape18-route-18', version: 'v', class: cls, session: 'Teacher001', eid, data });
+  post(B, [start('KLASB'), chk, tally('tallyok1', '48213', { moment: 'les', pairs: 12, pre3: 3, post3: 9, xpre: 4, xpost: 5 }), tally('tallybd1', '48213', { moment: 'les', pairs: 5, post3: 9 })]);
+  const data = t => rows.slice(1).filter(r => r[1] === t).map(r => JSON.parse(r[6]));
+  const it = data('check')[0].items;
+  assert.equal(it[0].choice, 'b'); assert.equal(it[1].ctl, true); assert.ok(!('choice' in it[1]), 'a choice that is not an option id is dropped');
+  const tl = data('tally');
+  assert.equal(tl.length, 1, 'only the valid tally is stored'); assert.equal(tl[0].post3, 9); assert.equal(tl[0].pairs, 12);
 });

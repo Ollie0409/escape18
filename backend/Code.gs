@@ -1,5 +1,13 @@
 /** @OnlyCurrentDoc */
-/* Escape 18 results endpoint, v2.9 (4 Dec 2026, privacy audit findings 3, 6, 7, 9 and 10; one deploy brings v2.8 and v2.9 live):
+/* Escape 18 results endpoint, v2.10 (4 Dec 2026, pilot feedback; one deploy brings v2.8, v2.9 and v2.10 live):
+   - Optional fixed choices, never text: feedback.second (what the teacher needs for a second lesson), feedback.colleague (which roles
+     at the school might also use it), pupil_feedback.hard (the hardest part). Tabs Feedback and Lessen and the weekly digest show them.
+     Older engines that do not send them keep working; pay and decider stay valid.
+   - check.items[].choice (chosen option id) and check.items[].ctl (control question); type tally: class counts the teacher types in
+     (pairs, 3-4 right before and after, control question), also under a Nee code and without teacher_start, tab Klasgetallen.
+   - answer.right (final verdict, so "answer shown" becomes measurable) and room.clue (0 to 2 tries at the room clue) are kept for the
+     item analysis after each lesson (pilot quality report, 4 Dec 2026). Stored in the events tab only; no tab changes.
+   v2.9 (4 Dec 2026, privacy audit findings 3, 6, 7, 9 and 10):
    - Class summary (doGet action=class): every count under MIN_PAIRS is null (ended, lock.reached/opened, rooms[].started/finished,
      questions[].n, questions[].hints, questions[].wrong.n), so no count of 0, 1 or 2 pairs leaves the Sheet; the klasrapport shows
      "minder dan 3".
@@ -69,7 +77,7 @@ const GET_PER_MIN = 600, GET_COMPUTES_PER_MIN = 60;
 const LOW_PCT = 40, LOW_MIN_N = 5, ROOM_LOW_PCT = 30;
 const DELETE_BY = '2027-08-31', DELETE_BY_IF_CONTINUED = '2027-08-31'; // as promised on privacy.html (B5, Olivier 1 Dec 2026: one date)
 const REMIND_DAYS = 14; // the weekly digest shows the delete reminder from two weeks before DELETE_BY
-const BACKEND_V = '2.9';  // in every doPost receipt, so the platform chat can see which version is deployed
+const BACKEND_V = '2.10';  // in every doPost receipt, so the platform chat can see which version is deployed
 const CLASS_DAYS = 30;   // v2.7: the class summary can be requested up to 30 days after the last row of that class, then not
 const TEXT_DAYS = 90;    // v2.7: teacher free text (feedback worked/notworked, v2.8 also decider) is wiped 90 days after receipt (dailyJob)
 const PAY = ['150', '300', 'niet', 'weetniet'];
@@ -85,6 +93,14 @@ const DATA_FROM = '2026-11-09T12:00:00Z';
 const LEVELS = ['pro', 'vmbo', 'havo', 'vwo', 'mbo', 'anders'];
 const WHEN = ['deze week', 'deze maand', 'later'];
 const SINCE = ['week', 'maand', 'langer'];
+// v2.10 (pilot feedback, 4 Dec 2026): fixed choices, never text. feedback.second: what the teacher needs to give the lesson a second time;
+// feedback.colleague: which roles at the school might also use it (roles, never names); pupil_feedback.hard: the hardest part for the pair.
+const SECOND = ['niets', 'tijd', 'ict', 'aanpassing', 'akkoord', 'anders'];
+const COLLEAGUES = ['mentoren', 'vak', 'lob', 'sectie', 'niemand', 'weetniet'];
+const MOMENTS = ['les', 'terugblik', 'voormeting']; // tally.moment (v2.10): class counts the teacher types in, never pupil data
+const HARD = ['uitleg', 'regels', 'rekenen', 'samen', 'techniek', 'niets'];
+const SECOND_NL = { niets: 'niets, ik kan het zo', tijd: 'een lesuur in het rooster', ict: 'hulp van ICT', aanpassing: 'een aangepaste versie', akkoord: 'akkoord van sectie of leiding', anders: 'anders' };
+const COLLEAGUES_NL = { mentoren: 'mentoren', vak: 'collega\'s van mijn vak', lob: 'decaan of LOB', sectie: 'een andere sectie', niemand: 'niemand', weetniet: 'weet ik niet' };
 const WISHES = ['zorgverzekering', 'abonnementen', 'verzekeringen', 'belasting', 'budget', 'studiekeuze', 'studiefinanciering', 'wonen', 'werk', 'anders']; // pupil_feedback.wish: a fixed topic id, never text
 const MONTHS_NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 
@@ -101,12 +117,15 @@ const TYPES = {
   teacher_start: { f: { variant: vId_, rooms: vRooms_, lang: vLang_ }, need: [] },
   start: { f: { variant: vId_, lang: vLang_ }, need: [] },
   check: { f: { phase: vOneOf_(['start', 'end']), form: vOneOf_(['A', 'B']), score: vInt_(0, 100), max: vInt_(1, 100), items: vItems_, ceil: vBool_ }, need: ['phase', 'score', 'max'] },
-  answer: { f: { room: vId_, q: vId_, choice: vChoice_, first: vBool_, tries: vInt_(1, 20), hint: vBool_, sec: SEC }, need: ['room', 'q', 'first'] },
-  room: { f: { room: vId_, sec: SEC }, need: ['room'] },
+  answer: { f: { room: vId_, q: vId_, choice: vChoice_, first: vBool_, tries: vInt_(1, 20), hint: vBool_, sec: SEC, right: vBool_ }, need: ['room', 'q', 'first'] },
+  room: { f: { room: vId_, sec: SEC, clue: vInt_(0, 2) }, need: ['room'] },
   lock: { f: { opened: vBool_, sec: SEC }, need: ['opened'] },
-  pupil_feedback: { f: { fun: vInt_(1, 5), learned: vInt_(1, 5), wish: vOneOf_(WISHES) }, need: ['fun', 'learned'] },
+  pupil_feedback: { f: { fun: vInt_(1, 5), learned: vInt_(1, 5), wish: vOneOf_(WISHES), hard: vOneOf_(HARD) }, need: ['fun', 'learned'] },
   end: { f: { sec: SEC }, need: [] },
-  feedback: { f: { again: vOrNull_(vOneOf_(['ja', 'twijfel', 'nee'])), used: vOneOf_(['heel', 'kort', 'deels']), pupils: vOrNull_(vInt_(0, 500)), minutes: vOrNull_(vInt_(0, 600)), worked: vText_, notworked: vText_, pay: vOneOf_(PAY), decider: vDecider_, quote: vBool_ }, need: [] },
+  feedback: { f: { again: vOrNull_(vOneOf_(['ja', 'twijfel', 'nee'])), used: vOneOf_(['heel', 'kort', 'deels']), pupils: vOrNull_(vInt_(0, 500)), minutes: vOrNull_(vInt_(0, 600)), worked: vText_, notworked: vText_, pay: vOneOf_(PAY), decider: vDecider_, quote: vBool_, second: vOneOf_(SECOND), colleague: vOneOf_(COLLEAGUES) }, need: [] },
+  tally: { f: { moment: vOneOf_(MOMENTS), pairs: vInt_(1, 60), pre3: vInt_(0, 60), post3: vInt_(0, 60), xpre: vInt_(0, 60), xpost: vInt_(0, 60),
+    days: vInt_(0, 120), read: vOneOf_(['alle', 'meer', 'minder']), both: vOneOf_(['ja', 'deels', 'nee']), tech: vInt_(0, 45), debrief: vInt_(0, 45),
+    issue: vBool_ }, need: ['moment', 'pairs'] },
   plan: { f: { product: vSlug_, when: vOneOf_(WHEN), level: vOneOf_(LEVELS) }, need: ['product', 'when'] },
   reuse: { f: { product: vSlug_, times: vInt_(2, 5), since: vOneOf_(SINCE) }, need: ['product'] }
 };
@@ -151,7 +170,11 @@ function vItems_(v) {
   for (let i = 0; i < v.length; i++) {
     const x = v[i];
     if (!x || typeof x !== 'object' || vId_(x.q) === undefined || typeof x.right !== 'boolean') return undefined;
-    out.push(x.conf === 1 || x.conf === 2 || x.conf === 3 ? { q: x.q, right: x.right, conf: x.conf } : { q: x.q, right: x.right }); // conf: 1 gok, 2 een beetje, 3 heel zeker; anything else is dropped, the item stays
+    const it = { q: x.q, right: x.right };
+    if (x.conf === 1 || x.conf === 2 || x.conf === 3) it.conf = x.conf; // 1 gok, 2 een beetje, 3 heel zeker; anything else is dropped, the item stays
+    if (vId_(x.choice) !== undefined) it.choice = x.choice;             // v2.10: the chosen option id, never text
+    if (x.ctl === true) it.ctl = true;                                   // v2.10: control question, not taught in the lesson
+    out.push(it);
   }
   return out;
 }
@@ -260,6 +283,7 @@ function cleanEvent_(x, why) {
   });
   for (let i = 0; i < T.need.length; i++) if (!Object.prototype.hasOwnProperty.call(data, T.need[i])) return no(type + ': ' + T.need[i]);
   if (type === 'check' && data.score > data.max) return no('check: score > max');
+  if (type === 'tally' && ['pre3', 'post3', 'xpre', 'xpost'].some(function (k) { return data[k] > data.pairs; })) return no('tally: count > pairs');
   const eid = (typeof x.eid === 'string' && EID_RE.test(x.eid)) ? x.eid : '';
   return { type: type, product: x.product, version: version, cls: cls, session: session, data: data, eid: eid };
 }
@@ -771,7 +795,7 @@ function classSummary_(A, code, product) {
 
 // ---------- aggregation (shared by doGet, dailyJob and weeklyDigest) ----------
 function newAcc_(since) {
-  return { since: since, classes: new Map(), questions: new Map(), checks: new Map(), rooms: new Map(), feedback: [], plans: [], reuse: [],
+  return { since: since, classes: new Map(), questions: new Map(), checks: new Map(), rooms: new Map(), feedback: [], plans: [], reuse: [], tallies: [],
     events: 0, recent: 0, recentSessions: new Set(), seq: 0, firstAt: null, lastAt: null };
 }
 function classOf_(A, product, cls, t) {
@@ -797,6 +821,7 @@ function addEvent_(A, ev, t, row) {
   if (!A.lastAt || t > A.lastAt) A.lastAt = t;
   if (A.since && t >= A.since) { A.recent++; if (PUPIL_TYPES.indexOf(ev.type) >= 0) A.recentSessions.add(ev.session); }
   const d = ev.data;
+  if (ev.type === 'tally') { A.tallies.push({ t: t, product: ev.product, cls: ev.cls, d: d }); return; }
   if (ev.type === 'plan') { A.plans.push({ t: t, product: d.product, when: d.when, level: d.level || '' }); return; }
   const C = classOf_(A, ev.product, ev.cls, t);
   C.versions.add(ev.version);
@@ -807,7 +832,7 @@ function addEvent_(A, ev, t, row) {
     if (d.again) C.again.push(d.again);
     A.feedback.push({ t: t, product: ev.product, cls: ev.cls, again: d.again == null ? '' : d.again, used: d.used || '', pupils: d.pupils == null ? '' : d.pupils,
       minutes: d.minutes == null ? '' : d.minutes, worked: d.worked || '', notworked: d.notworked || '', row: row || '',
-      pay: d.pay || '', decider: d.decider || '', quote: d.quote === true,
+      pay: d.pay || '', decider: d.decider || '', quote: d.quote === true, second: d.second || '', colleague: d.colleague || '',
       name: maybeName_(d.worked) || maybeName_(d.notworked) || maybeName_(d.decider) });
     return;
   }
@@ -847,7 +872,7 @@ function addEvent_(A, ev, t, row) {
     if (!S.roomSec.has(d.room)) S.roomSec.set(d.room, typeof d.sec === 'number' ? d.sec : null);
   } else if (ev.type === 'lock') { S.lockReached = true; if (d.opened) S.lockOpened = true; }
   else if (ev.type === 'end') { if (!S.ended) { S.ended = true; S.endSec = typeof d.sec === 'number' ? d.sec : null; } }
-  else if (ev.type === 'pupil_feedback') { if (!S.fb) S.fb = { fun: d.fun, learned: d.learned, wish: d.wish || '' }; }
+  else if (ev.type === 'pupil_feedback') { if (!S.fb) S.fb = { fun: d.fun, learned: d.learned, wish: d.wish || '', hard: d.hard || '' }; }
 }
 function choiceKey_(c) { return Array.isArray(c) ? 'm:' + c.slice().sort().join(',') : (typeof c) + ':' + String(c); }
 function topWrong_(Q) {
@@ -988,23 +1013,32 @@ function writeTabs_(A) {
   // Lessen: per lesson.
   const ls = lessonRows_(A).map(function (L) {
     return [short(L.product), L.classes, L.classes3, L.pairs, L.pairsNoCode, blank(L.lockPct), blank(L.endPct), blank(L.startMean), blank(L.endMean), blank(L.max), blank(L.gain), L.nGain,
-      blank(L.classGain), L.classGainN, L.lowRoom, L.feedback, L.again, L.plans, L.planWhen, L.reuse, blank(L.fun), blank(L.learned), blank(L.medianMin), L.wishN, L.wishTop, L.last || ''];
+      blank(L.classGain), L.classGainN, L.lowRoom, L.feedback, L.again, L.plans, L.planWhen, L.reuse, blank(L.fun), blank(L.learned), blank(L.medianMin), L.wishN, L.wishTop, L.hardN, L.hardTop, L.last || ''];
   });
   writeTab_(ss, 'Lessen', ['les', 'klassen (met code)', 'klassen met 3+ paren', 'paren', 'paren zonder code', 'slot open %', 'klaar %', 'startcheck gem', 'eindcheck gem', 'check max',
     'winst gem (alle gepaarde paren)', 'n gepaard', 'winst gem per klas (3+ gepaard)', 'klassen in die winst', 'laagste kamer (% eerste keer goed)', 'docentfeedback', 'nog eens ja/twijfel/nee',
-    'Ik ga dit geven', 'wanneer (week/maand/later)', 'opnieuw gebruikt', 'plezier gem', 'geleerd gem', 'mediaan minuten tot einde', 'Wensen (aantal)', 'meest gewenst', 'laatste event'], ls, [1], stamp);
+    'Ik ga dit geven', 'wanneer (week/maand/later)', 'opnieuw gebruikt', 'plezier gem', 'geleerd gem', 'mediaan minuten tot einde', 'Wensen (aantal)', 'meest gewenst', 'lastigst (aantal)', 'lastigst top 3', 'laatste event'], ls, [1], stamp);
 
   // Feedback: the teacher forms, newest first (texts were already cleaned of e-mail addresses and phone numbers).
   const fb = A.feedback.slice().sort(function (a, b) { return b.t - a.t; }).map(function (f) {
     return [f.t, short(f.product), f.cls, f.again, f.used, f.pupils, f.minutes, safeCell_(f.worked), safeCell_(f.notworked),
-      PAY_NL[f.pay] || '', isDecider_(f.decider) ? DECIDER_NL[f.decider] : safeCell_(f.decider), f.quote ? 'ja' : '', f.name ? 'mogelijk naam, handmatig wissen (events rij ' + f.row + ')' : ''];
+      PAY_NL[f.pay] || '', isDecider_(f.decider) ? DECIDER_NL[f.decider] : safeCell_(f.decider), SECOND_NL[f.second] || '', COLLEAGUES_NL[f.colleague] || '', f.quote ? 'ja' : '', f.name ? 'mogelijk naam, handmatig wissen (events rij ' + f.row + ')' : ''];
   });
-  writeTab_(ss, 'Feedback', ['ontvangen', 'les', 'klas', 'nog eens?', 'gebruikt', 'leerlingen', 'minuten', 'wat werkte', 'wat werkte niet', 'betalen voor extra\'s', 'wie beslist', 'citaat mag', 'controle'], fb, [3], stamp);
+  writeTab_(ss, 'Feedback', ['ontvangen', 'les', 'klas', 'nog eens?', 'gebruikt', 'leerlingen', 'minuten', 'wat werkte', 'wat werkte niet', 'betalen voor extra\'s', 'wie beslist', 'tweede les nodig', 'wie nog meer', 'citaat mag', 'controle'], fb, [3], stamp);
+
+  // Klasgetallen (v2.10): counts for the whole class that the teacher types in (also under a Nee code), newest first.
+  const tl = A.tallies.slice().sort(function (a, b) { return b.t - a.t; }).map(function (x) {
+    const d = x.d;
+    return [x.t, short(x.product), x.cls, d.moment, d.pairs, blank(d.pre3), blank(d.post3), blank(d.xpre), blank(d.xpost), blank(d.days),
+      d.read || '', d.both || '', blank(d.tech), blank(d.debrief), d.issue === true ? 'ja' : ''];
+  });
+  writeTab_(ss, 'Klasgetallen', ['ontvangen', 'les', 'klas', 'moment', 'tweetallen', 'voor 3-4', 'na 3-4', 'extra voor', 'extra na', 'dagen na les',
+    'gelezen', 'beiden mee', 'min techniek', 'min nabespreking', 'bijzonderheid'], tl, [2, 3, 4], stamp);
 }
 
 function lessonRows_(A) {
   return productsOf_(A).map(function (p) {
-    const L = { product: p, classes: 0, classes3: 0, pairs: 0, pairsNoCode: 0, lockO: 0, ended: 0, st: [], en: [], maxes: [], gains: [], classGains: [], fun: [], learned: [], endSecs: [], wish: {},
+    const L = { product: p, classes: 0, classes3: 0, pairs: 0, pairsNoCode: 0, lockO: 0, ended: 0, st: [], en: [], maxes: [], gains: [], classGains: [], fun: [], learned: [], endSecs: [], wish: {}, hard: {},
       feedback: 0, againN: { ja: 0, twijfel: 0, nee: 0 }, reuse: 0, last: null };
     A.classes.forEach(function (C) {
       if (C.product !== p) return;
@@ -1020,13 +1054,14 @@ function lessonRows_(A) {
         if (S.chk.start) { L.st.push(S.chk.start.score); L.maxes.push(S.chk.start.max); }
         if (S.chk.end) { L.en.push(S.chk.end.score); L.maxes.push(S.chk.end.max); }
         if (S.chk.start && S.chk.end) L.gains.push(S.chk.end.score - S.chk.start.score);
-        if (S.fb) { L.fun.push(S.fb.fun); L.learned.push(S.fb.learned); if (S.fb.wish) L.wish[S.fb.wish] = (L.wish[S.fb.wish] || 0) + 1; }
+        if (S.fb) { L.fun.push(S.fb.fun); L.learned.push(S.fb.learned); if (S.fb.wish) L.wish[S.fb.wish] = (L.wish[S.fb.wish] || 0) + 1; if (S.fb.hard) L.hard[S.fb.hard] = (L.hard[S.fb.hard] || 0) + 1; }
       });
       L.endSecs = L.endSecs.concat(s.endSecs);
     });
     const plans = A.plans.filter(function (x) { return x.product === p; });
     const ms = median_(L.endSecs);
     const wishes = Object.keys(L.wish).sort(function (a, b) { return L.wish[b] - L.wish[a] || WISHES.indexOf(a) - WISHES.indexOf(b); });
+    const hards = Object.keys(L.hard).sort(function (a, b) { return L.hard[b] - L.hard[a] || HARD.indexOf(a) - HARD.indexOf(b); });
     const rooms = roomPcts_(A, p);
     const enough = rooms.filter(function (r) { return r.n >= LOW_MIN_N; });
     const low = enough.length ? enough.sort(function (a, b) { return a.pct - b.pct; })[0] : null;
@@ -1036,7 +1071,8 @@ function lessonRows_(A) {
       lowRoom: low ? low.room + ' (' + low.pct + '%)' : '', rooms: rooms, feedback: L.feedback, again: L.againN.ja + '/' + L.againN.twijfel + '/' + L.againN.nee,
       plans: plans.length, planWhen: WHEN.map(function (w) { return plans.filter(function (x) { return x.when === w; }).length; }).join('/'),
       reuse: L.reuse, fun: mean_(L.fun), learned: mean_(L.learned), medianMin: ms == null ? null : Math.round(ms / 6) / 10, last: L.last,
-      wishN: wishes.reduce(function (a, w) { return a + L.wish[w]; }, 0), wishTop: wishes.slice(0, 3).map(function (w) { return w + ' ' + L.wish[w]; }).join(', ') };
+      wishN: wishes.reduce(function (a, w) { return a + L.wish[w]; }, 0), wishTop: wishes.slice(0, 3).map(function (w) { return w + ' ' + L.wish[w]; }).join(', '),
+      hardN: hards.reduce(function (a, h) { return a + L.hard[h]; }, 0), hardTop: hards.slice(0, 3).map(function (h) { return h + ' ' + L.hard[h]; }).join(', ') };
   });
 }
 // % right at first try per room, over all answers of all classes.
@@ -1107,6 +1143,8 @@ function digest_(A, since, nowD, test, ignored, wipes) {
 
   L.push('NIEUW SINDS HET VORIGE OVERZICHT');
   L.push('- ' + newClasses.length + ' nieuwe ' + (newClasses.length === 1 ? 'klas' : 'klassen') + ', ' + A.recentSessions.size + ' tweetallen actief, ' + A.recent + ' events.');
+  const tallyNew = A.tallies.filter(function (x) { return isNew(x.t); });
+  if (tallyNew.length) L.push('- ' + tallyNew.length + ' klasstro' + (tallyNew.length === 1 ? 'ok' : 'ken') + ' (' + MOMENTS.map(function (m) { return tallyNew.filter(function (x) { return x.d.moment === m; }).length; }).join('/') + ' les/terugblik/voormeting).');
   L.push('- ' + fbNew.length + ' docentfeedback, ' + plansNew.length + ' keer "Ik ga dit geven", ' + reuseNew.length + ' keer een les opnieuw gestart.');
   L.push('');
   if (newClasses.length) {
@@ -1125,7 +1163,7 @@ function digest_(A, since, nowD, test, ignored, wipes) {
   lessons.forEach(function (x) {
     L.push('- ' + short(x.product) + ': ' + x.classes + ' klassen (' + x.classes3 + ' met 3+ tweetallen), ' + x.pairs + ' tweetallen' + (x.pairsNoCode ? ' (' + x.pairsNoCode + ' zonder klascode)' : '') +
       (x.pairs ? ', slot open ' + x.lockPct + '%' : '') + (x.nGain ? ', check ' + num_(x.startMean) + ' naar ' + num_(x.endMean) + ' van ' + x.max + ', winst ' + signed_(x.gain) + ' (n=' + x.nGain + ')' : '') +
-      (x.plans ? ', Ik ga dit geven: ' + x.plans : '') + (x.wishN ? ', wensen: ' + x.wishTop : '') + (x.feedback ? ', feedback: ' + x.feedback : '') + '.');
+      (x.plans ? ', Ik ga dit geven: ' + x.plans : '') + (x.wishN ? ', wensen: ' + x.wishTop : '') + (x.hardN ? ', lastigst: ' + x.hardTop : '') + (x.feedback ? ', feedback: ' + x.feedback : '') + '.');
   });
   L.push('');
 
