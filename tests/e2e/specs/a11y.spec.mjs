@@ -38,7 +38,7 @@ for (const [label, url, prep] of [
   ['18-check list', '18-check.html', async page => { await fillCheck(page, PROFILES.april); await page.locator('#ck-maak').click(); await expect(page.locator('#ck-resultaat')).toBeVisible(); }],
   // every other page the site serves (added 4 Dec 2026)
   ...['leerlijn.html', 'curriculum.html', 'pilot.html', 'privacy.html', 'onderbouwing.html', 'ouders.html', 'over.html', 'team.html', 'faq.html', 'fondsen.html', '404.html',
-    'docenten/leerdoelenkaart-eerste-maand.html', 'docenten/leerdoelenkaart-route-18.html', 'docenten/leerdoelenkaart-verzekerd.html',
+    ...fs.readdirSync(new URL('../../../docenten/', import.meta.url)).filter(f => /^leerdoelenkaart-.*\.html$/.test(f)).map(f => 'docenten/' + f), // all cards (21 since 4 Dec 2026)
     'en/lessons.html', 'en/teachers.html', 'en/pilot.html', 'en/privacy.html', 'en/faq.html', 'en/evidence.html', 'en/verzekerd/',
     'toegankelijkheid.html', 'ict-en-privacy.html', // added 4 Dec 2026 (waarde3)
     'mbo.html', // added 4 Dec 2026 (mbo)
