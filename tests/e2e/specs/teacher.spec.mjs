@@ -173,6 +173,34 @@ for (const slug of PILOTS) {
       expect(fb[0].data.worked).not.toContain('docent@school.nl');
       expect(fb[0].data.worked).not.toContain('12345678');
     });
+
+    // 4 Dec 2026 (overzichtschat): question 5 asks whether the school would pay for extras, who decides and whether the answer may be quoted;
+    // after sending, a share line mails the lesson page to a colleague, without the class code. Backend v2.8 keeps pay, decider (cleaned) and quote.
+    test(`teacher feedback: pay, decider and quote are stored; the share line has no class code`, async ({ page, mock }) => {
+      const t = await teacherStart(page, slug, { share: 'ja' });
+      const form = page.locator('form[data-form="fb"]');
+      await form.locator('input[name="again"]').first().check();
+      await form.locator('input[name="used"]').first().check();
+      await form.locator('[name="pupils"]').fill('24');
+      await form.locator('[name="minutes"]').fill('45');
+      await form.locator('input[name="pay"][value="150"]').check();
+      await form.locator('[name="decider"]').fill('De teamleider, t.jansen@school.nl');
+      await form.locator('input[name="quote"]').check();
+      await form.locator('button[type="submit"]').click();
+      await expect(page.locator('#tfb')).toBeVisible();
+      await waitQueueEmpty(page);
+      const fb = mock.backend.events().filter(e => e.type === 'feedback');
+      expect(fb).toHaveLength(1);
+      expect(fb[0].data.pay).toBe('150');
+      expect(fb[0].data.quote).toBe(true);
+      expect(fb[0].data.decider).toContain('De teamleider');
+      expect(fb[0].data.decider).not.toContain('@school.nl');
+      const href = await page.locator('#fbshare a').getAttribute('href');
+      expect(href.startsWith('mailto:?subject=')).toBe(true);
+      const body = decodeURIComponent(href.split('body=')[1]);
+      expect(body).toContain('/les/' + slug + '.html');
+      for (const bad of ['klas=', t.code, '#docent']) expect(body).not.toContain(bad);
+    });
   });
 }
 
@@ -183,4 +211,20 @@ test('pupil tab without #docent never shows the teacher screen or answers @cross
   await page.goto(SITE() + 'route-18/?klas=ABCDE#bord');
   await expect(page.locator('.p-view')).toBeVisible(); // #bord is the board route; it shows no answers
   await expect(page.locator('.t-keybody')).toHaveCount(0);
+});
+
+// 4 Dec 2026 (overzichtschat): mbo burgerschap. Four lessons carry an mbo variant of the teacher text (cases with bbl, stage and huren),
+// shown as a closed block on the teacher screen; other lessons show nothing extra.
+test('mbo variant of the teacher text: four lessons, closed block with bbl and stage cases', async ({ page }) => {
+  for (const slug of ['werk-rechten', 'huurder-rechten', 'je-eerste-stem', 'toeslag-terugbetalen']) {
+    await page.goto(SITE() + slug + '/#docent');
+    const box = page.locator('#tmbo');
+    await expect(box, slug).toHaveCount(1);
+    await expect(box.locator('summary')).toContainText('Voor het mbo (burgerschap)');
+    await box.locator('summary').click();
+    await expect(box).toContainText(/Bbl|bbl/);
+    await expect(box.locator('a[target="_blank"]').first()).toHaveAttribute('rel', /noopener/);
+  }
+  await page.goto(SITE() + 'route-18/#docent');
+  await expect(page.locator('#tmbo')).toHaveCount(0);
 });
