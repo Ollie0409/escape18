@@ -34,6 +34,18 @@ test('opening the report by link (?klas=) loads it at once', async ({ page, mock
   await expect(page.locator('#out')).toContainText(L.title + ', klas VZKAB');
 });
 
+test('lesson without E18_LESSON (Je eerste maand, vmbo trial): heading shows the page title, not the product id', async ({ page, mock }) => {
+  const opt = [['a', 'A'], ['b', 'B']];
+  const L = { slug: 'je-eerste-maand-vmbo', rooms: [{ id: 'brief', questions: [{ id: 'q1', type: 'choice', correct: 'a', options: opt }] }], check: { questions: [{ id: 'c1' }, { id: 'c2' }] } };
+  seedClass(mock.backend, L, { code: 'VMBAB', pairs: 3 });
+  await page.goto(KR() + '?klas=VMBAB');
+  const out = page.locator('#out');
+  await expect(out).toContainText('Je eerste maand als 18-jarige (vmbo), klas VMBAB');
+  expect(await out.textContent()).not.toContain('escape18-');
+  const fb = decodeURIComponent(await page.locator('#fb').getAttribute('href'));
+  expect(fb).toContain('Welke les: Je eerste maand als 18-jarige (vmbo)');
+});
+
 test('fewer than 3 pairs: explains the minimum, shows nothing per pair', async ({ page, mock }) => {
   const L = await lessonOf(page, 'route-18');
   seedClass(mock.backend, L, { code: 'TWEEP', pairs: 2 });
