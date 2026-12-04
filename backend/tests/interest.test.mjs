@@ -110,7 +110,7 @@ test('valid request: one row, one mail in u-form, titles and links from lessons.
 test('every lesson: mail of 120 to 180 words, no exclamation marks, no em-dashes, no jij-form to the teacher', () => {
   const E = env();
   const map = E.B.lessonMap_(JSON.parse(LESSONS));
-  assert.equal(Object.keys(map).length, 17);
+  assert.equal(Object.keys(map).length, 20); // 20 lessons since 4 Dec 2026
   for (const slug of SLUGS) {
     for (const nl of [false, true]) {
       const M = E.B.interestMail_(slug, map[slug], nl);
@@ -182,8 +182,8 @@ test('one info mail per address per 24 hours across all lessons: another lesson 
   E.setTime('2026-12-03T20:00:00Z'); E.dropCache('iq:');
   assert.equal(E.post(ask({ lesson: 'route-18' })).repeat, true);
   for (const lesson of SLUGS.filter(l => l !== 'verzekerd' && l !== 'route-18')) assert.equal(E.post(ask({ lesson })).today, true, lesson);
-  assert.equal(E.mails.length, 1, '17 lessons asked, still one mail');
-  assert.equal(E.rows().length, 17);
+  assert.equal(E.mails.length, 1, 'every lesson asked, still one mail');
+  assert.equal(E.rows().length, 20);
   E.setTime('2026-12-04T10:00:01Z'); E.dropCache('iq:');
   assert.equal(E.post(ask({ lesson: 'op-kamers' })).sent, true, '24 h after the mail a new mail is fine, also for a lesson stored as overgeslagen');
   assert.equal(E.post(ask({ lesson: 'route-18' })).today, true, 'and then the window starts again');

@@ -11,7 +11,7 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 CONTACT = 'olivierrunge@gmail.com'
 # Homepage order: the money lessons first, then wonen, werk en meedoen, then Route 18 as an extra.
 ORDER = ['eerste-maand', 'verzekerd', 'zorgpremie-achterstand', 'eerste-bijbaan', 'eerste-bijbaan-mbo', 'belasting-terug',
-         'toeslag-terugbetalen', 'rekening-blijft-liggen', 'lenen-en-rood-staan', 'studiefinanciering', 'studiefinanciering-mbo',
+         'toeslag-terugbetalen', 'rekening-blijft-liggen', 'lenen-en-rood-staan', 'maandbudget', 'bankzaken', 'kopen-onder-druk', 'studiefinanciering', 'studiefinanciering-mbo',
          'studieschuld', 'huurder-rechten', 'op-kamers', 'werk-rechten', 'je-eerste-stem', 'route-18']
 EXTRA = {'route-18'}
 ROOM1 = {  # title of room 1 on the pupil screen, as in the image
@@ -20,7 +20,7 @@ ROOM1 = {  # title of room 1 on the pupil screen, as in the image
     'toeslag-terugbetalen': 'Een toeslag is een voorschot', 'rekening-blijft-liggen': 'Later betalen',
     'lenen-en-rood-staan': 'Rood staan', 'studiefinanciering': 'Aanvragen', 'studiefinanciering-mbo': 'Bijna 18',
     'studieschuld': 'Wat staat er op je overzicht?', 'huurder-rechten': 'De borg terug', 'op-kamers': 'De advertentie',
-    'werk-rechten': 'Ziek', 'je-eerste-stem': 'Mag ik al stemmen?', 'route-18': 'De routekaart'}
+    'werk-rechten': 'Ziek', 'maandbudget': 'Geld erin, geld eruit', 'bankzaken': 'Je nieuwe pas', 'kopen-onder-druk': 'Reclame of mening?', 'je-eerste-stem': 'Mag ik al stemmen?', 'route-18': 'De routekaart'}
 FILTERS = [('alle', 'Alle'), ('havovwo', 'havo/vwo'), ('mbo', 'mbo'), ('vmbo', 'vmbo')]
 e = lambda s: html.escape(s, quote=True)
 

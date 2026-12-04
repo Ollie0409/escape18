@@ -64,7 +64,7 @@ test('every internal link and asset in every HTML page exists (and its #fragment
 
 test('lessons.json parses and matches the lesson folders, sheets and checklists', () => {
   const J = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
-  expect(J.lessons).toHaveLength(17);
+  expect(J.lessons).toHaveLength(20); // 4 Dec 2026: maandbudget, bankzaken and kopen-onder-druk listed after the review
   const problems = [];
   for (const l of J.lessons) {
     if (!fs.existsSync(path.join(REPO, l.slug, 'index.html'))) problems.push(l.slug + ': no index.html');
