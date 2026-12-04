@@ -1,6 +1,7 @@
 // Accessibility: axe-core (from node_modules, injected locally; no CDN) on the homepage, the teacher page, a lesson start, a question,
 // the teacher screen and the board; keyboard-only teacher start and one room; a visible focus ring on every focused control.
 import { test, expect, SITE, lessonData, playLesson, findQ } from '../lib/fixtures.mjs';
+import { PROFILES, fillCheck } from '../lib/check18.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 
@@ -33,6 +34,8 @@ for (const [label, url, prep] of [
   ['eerste-maand teacher', 'eerste-maand/#docent', async page => { await page.click('[data-action="t-share:ja"]'); await page.click('[data-action="t-key"]'); await page.click('[data-action="t-key-ok"]'); }],
   ['english home', 'en/', null],
   ['homepage dialog Ik wil meer weten', '', async page => { await page.locator('a[data-meer="verzekerd"]').first().click(); await expect(page.locator('#meer')).toBeVisible(); }],
+  ['18-check form', '18-check.html', null],
+  ['18-check list', '18-check.html', async page => { await fillCheck(page, PROFILES.april); await page.locator('#ck-maak').click(); await expect(page.locator('#ck-resultaat')).toBeVisible(); }],
   // every other page the site serves (added 4 Dec 2026)
   ...['leerlijn.html', 'curriculum.html', 'pilot.html', 'privacy.html', 'onderbouwing.html', 'ouders.html', 'over.html', 'team.html', 'faq.html', 'fondsen.html', '404.html',
     'docenten/leerdoelenkaart-eerste-maand.html', 'docenten/leerdoelenkaart-route-18.html', 'docenten/leerdoelenkaart-verzekerd.html',
