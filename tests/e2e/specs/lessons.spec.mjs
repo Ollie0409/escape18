@@ -122,6 +122,15 @@ test.describe('eerste-maand (older engine)', () => {
     await page.click('header [data-action="view:hub"]');
     await expect(page.locator('[data-action="view:teach"]')).toHaveCount(0);
   });
+  test('typing #docent behind an open lesson opens the teacher screen; removing it closes it', async ({ page }) => {
+    await page.goto(SITE() + 'eerste-maand/');
+    await expect(page.locator('[data-action="view:teach"]')).toHaveCount(0);
+    await page.evaluate(() => { location.hash = '#docent'; });
+    await expect(page.locator('[data-action="t-share:ja"]')).toBeVisible();
+    await page.evaluate(() => { location.hash = ''; });
+    await expect(page.locator('[data-action="t-share:ja"]')).toHaveCount(0);
+    await expect(page.locator('[data-action="view:teach"]')).toHaveCount(0);
+  });
   test('eerste-maand/#docent: the teacher still reaches the answers and the lock code', async ({ page }) => {
     await page.goto(SITE() + 'eerste-maand/#docent');
     await page.click('[data-action="t-key"]');
