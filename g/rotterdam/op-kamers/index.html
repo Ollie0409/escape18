@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1qo8dyFoc1qCEqjO2F4C1Ns1GfQyUCcaZ7qYW74Pahg='; style-src 'sha256-vRV7tlyZ1hTan/T7C4KD0Uf+NpXr/zdjJhr3YLVxj7c=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-L53iZcK9tCY8dXGqj2P0zwG/4rEiamIWTZ7/71p91Aw='; style-src 'sha256-vRV7tlyZ1hTan/T7C4KD0Uf+NpXr/zdjJhr3YLVxj7c=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Een kamer huren: een nepadvertentie herkennen, je huurcontract lezen, je inschrijven bij de gemeente en nagaan of je huurtoeslag krijgt.">
 <meta name="robots" content="noindex">
@@ -2421,7 +2421,9 @@ window.E18_EDITION={"edition":"rotterdam","gemeente":"Rotterdam","website":"http
   }
   const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
   const isRight = (Q, v) => Q.type === 'number' ? Math.abs(v - Q.correct) <= (Q.tolerance || 0) + 1e-9 : Q.type === 'multi' ? same(v, Q.correct) : v === Q.correct;
+  let fbAt = 0; // L-DOUBLETAP: time of the last answer; links in the feedback card ignore taps for 500 ms after it
   function answer(v) {
+    fbAt = now();
     const r = run(), q = r.q, Q = ques(), R = room();
     if (q.state === 'done') return;
     q.tries++; if (q.tries === 1) q.first = v;
@@ -2531,6 +2533,7 @@ window.E18_EDITION={"edition":"rotterdam","gemeente":"Rotterdam","website":"http
     try { window.print(); } finally { printing = false; printAt = now(); printLast = cls; }
   }
   // ----- events -----
+  app.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.esc-fb a[href]'); if (a && now() - fbAt < 500) { e.preventDefault(); e.stopPropagation(); } }, true);
   app.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     const act = b.dataset.act === 'qs-do' ? b.dataset.v : b.dataset.act, r = run(); // the prep card's print buttons do what the plan card's buttons do
@@ -2647,6 +2650,9 @@ window.E18_EDITION={"edition":"rotterdam","gemeente":"Rotterdam","website":"http
   const tv = ss.get('view'); if (!urlCode && (nav === 'reload' || nav === 'back_forward') && (tv === 'teacher' || tv === 'proj')) S.view = tv;
   if (location.hash === '#docent' && S.view !== 'proj') S.view = 'teacher'; // L-BOARD-RELOAD: a reload on the board stays on the board
   if (location.hash === '#bord') S.view = 'proj';
+  // L-HASH (4 Dec 2026): #docent or #bord typed behind an open lesson opens the teacher screen or the board, as on a fresh load; without the
+  // hash the R3 guard in render() goes back to the start screen. Never in a pupil link (?klas=).
+  window.addEventListener('hashchange', () => { if (urlCode) return; if (location.hash === '#docent') { if (S.view !== 'teacher') { S.view = 'teacher'; render(); } } else if (location.hash === '#bord') { if (S.view !== 'proj') { S.view = 'proj'; render(); } } else if (S.view === 'teacher' || S.view === 'proj') render(); });
   render();
 })();
 
