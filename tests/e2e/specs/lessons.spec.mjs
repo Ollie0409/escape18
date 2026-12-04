@@ -253,3 +253,63 @@ test.describe('je-eerste-maand-vmbo (trial, older engine)', () => {
     for (const bad of ['numerus fixus', 'Geneeskunde', 'Communicatie', 'wadlicht-premie']) expect(rooms, bad).not.toContain(bad);
   });
 });
+
+// je-eerste-maand-a2 (4 Dec 2026): "Je eerste maand" in simple Dutch (A2) for newcomers (ISK), made from the vmbo version
+// (make_a2_eerste_maand.py). Unlisted and noindex until review; optional English help line (button English in the Leeshulp bar).
+test.describe('je-eerste-maand-a2 (ISK, older engine)', () => {
+  test.beforeEach(async ({ context }) => { await context.addInitScript(() => { window.E18_TEST_NO_READ_GATE = true; }); });
+  const A2 = 'je-eerste-maand-a2';
+
+  test('noindex, not listed, own product; pupil plays every room, lock 1724, end check', async ({ page, mock }) => {
+    await page.goto(SITE() + A2 + '/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page).toHaveTitle(/\(A2\)/);
+    const html = fs.readFileSync(REPO + '/' + A2 + '/index.html', 'utf8');
+    expect(html).toContain("const PRODUCT = 'escape18-je-eerste-maand-a2';");
+    for (const f of ['lessons.json', 'sitemap.xml', 'lessen.html', 'index.html', 'docenten/index.html', 'leerlijn.html']) expect(fs.readFileSync(REPO + '/' + f, 'utf8'), f).not.toContain(A2);
+    const rooms = await page.evaluate(() => JSON.stringify(window.E18.escaperun.ROOMS));
+    for (const s of ['Je zit op de ISK', 'Helpende zorg en welzijn', '1 april', 'Belvonk']) expect(rooms, s).toContain(s);
+    expect(rooms).not.toContain('vmbo 4');
+    await page.click('[data-action="start:ESC-MAAND:basis"]');
+    const done = await playOldEngine(page, { stopAt: /^p18-open$/ });
+    expect(done.filter(a => a.startsWith('esc-note:'))).toHaveLength(4);
+    expect(await page.evaluate(() => window.E18.escaperun.CODE)).toBe('1724');
+    await expect(page.locator('main')).toContainText('Aan het eind 4 van 4 goed');
+    expect(mock.requests, 'no code: nothing sent').toEqual([]);
+  });
+
+  test('English help: off by default, one English line under the texts when on, gone when off, kept on reload', async ({ page }) => {
+    await page.goto(SITE() + A2 + '/');
+    const tg = page.locator('#e18-en-toggle');
+    await expect(tg).toHaveAttribute('aria-pressed', 'false');
+    await page.click('[data-action="start:ESC-MAAND:basis"]');
+    await expect(page.locator('.en-help')).toHaveCount(0);
+    await tg.click();
+    await expect(tg).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.en-help', { hasText: 'Each room gives one digit' })).toBeVisible();
+    await expect(page.locator('.en-help[lang="en"]').first()).toBeVisible();
+    await playOldEngine(page, { stopAt: /^esc-pick:/ });
+    await page.waitForTimeout(200);
+    const lines = await page.locator('.en-help').allInnerTexts();
+    expect(lines.some(t => /What do you do first\?|Which sentence says what you must do\?|What is the last day\?|From which date/.test(t)), lines.join(' | ')).toBe(true);
+    await page.reload();
+    await expect(page.locator('#e18-en-toggle')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#e18-en-toggle').click();
+    await expect(page.locator('.en-help')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('e18-en'))).toBe(false);
+  });
+
+  test('English help knows the room texts, check items and dynamic lines', async ({ page }) => {
+    await page.goto(SITE() + A2 + '/');
+    const r = await page.evaluate(() => {
+      const X = window.E18.escaperun, f = t => window.E18.enHelp.find(t), miss = [];
+      for (const R of X.ROOMS) { for (const t of [R.title, R.intro, R.remember]) if (!f(t)) miss.push(t);
+        for (const Q of R.qs) for (const t of [Q.prompt, Q.explain, Q.nudge, Q.hint, Q.situ].filter(Boolean)) if (!f(t)) miss.push(t); }
+      for (const set of ['start', 'eind']) for (const Q of X.checkOf('basis', set, { forms: { start: 'A', eind: 'B' } })) for (const t of [Q.situ, Q.prompt, Q.explain].concat(Q.options.map(o => o[1]))) if (!/^€\s*[\d.,]+$/.test(t) && !f(t)) miss.push(t); // plain amounts need no line
+      return { miss, n: window.E18.enHelp.count(), euro: f('Je hebt een bijbaan bij Café De Kade. Je verdient € 11,75 per uur. Je loonstrook van december is er. Je werkte alle uren van je rooster.') };
+    });
+    expect(r.miss).toEqual([]);
+    expect(r.n).toBeGreaterThan(200);
+    expect(r.euro).toContain('€ 11.75 per hour');
+  });
+});
