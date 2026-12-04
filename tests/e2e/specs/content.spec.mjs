@@ -138,7 +138,7 @@ test('rendered links on lesson start, teacher screen and class report resolve (n
     await teacherStart(page, slug); await checkAll();
   }
   await page.goto(SITE() + 'eerste-maand/'); await checkAll();
-  await page.click('[data-action="view:teach"]'); await checkAll();
+  await page.goto(SITE() + 'eerste-maand/#docent'); await page.waitForSelector('[data-action="t-share:ja"]'); await checkAll();
   await page.goto(SITE() + 'docenten/klasrapport.html'); await checkAll();
   expect(bad).toEqual([]);
 });
@@ -170,4 +170,41 @@ test('print preview: teacher pages and the lesson plan print without errors', as
   test.info().annotations.push({ type: 'print', description: JSON.stringify(sizes) });
   console.log('print', JSON.stringify(sizes));
   for (const [k, v] of Object.entries(sizes)) expect(v.kb, k).toBeGreaterThan(5);
+});
+
+// Added 4 Dec 2026 (site audit): favicon on every page with a CSP (L-FAVICON), sitemap and robots, titles and descriptions.
+test('every page whose CSP blocks /favicon.ico has an icon link', () => {
+  const missing = HTML.filter(f => { const s = fs.readFileSync(f, 'utf8'); const img = (s.match(/http-equiv="Content-Security-Policy" content="[^"]*img-src([^;"]*)/) || [])[1]; return img !== undefined && !/'self'/.test(img) && !/<link rel="icon"/.test(s); }).map(rel);
+  expect(missing).toEqual([]);
+});
+
+test('sitemap.xml: every URL exists and is indexable; robots.txt blocks nothing and names the sitemap', () => {
+  const sm = fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8');
+  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  expect(locs.length).toBeGreaterThan(40);
+  const bad = [];
+  for (const u of locs) {
+    const r = resolve(path.join(REPO, 'index.html'), u);
+    if (!r || !r.file || !fs.existsSync(r.file)) { bad.push(u + ' missing'); continue; }
+    if (/name="robots" content="noindex/.test(fs.readFileSync(r.file, 'utf8'))) bad.push(u + ' is noindex');
+  }
+  expect(bad).toEqual([]);
+  for (const p of ['', 'lessen.html', 'docenten/', 'privacy.html', 'en/']) expect(locs, p).toContain(LIVE + p);
+  const robots = fs.readFileSync(path.join(REPO, 'robots.txt'), 'utf8');
+  expect(robots).not.toMatch(/^Disallow:\s*\/\s*$/m);
+  expect(robots).toContain('Sitemap: ' + LIVE + 'sitemap.xml');
+});
+
+test('every site page has a lang, a unique title and (if indexable) a description', () => {
+  const site = HTML.filter(f => !/[\\/](platform|g)[\\/]/.test(f));
+  const titles = new Map(), problems = [];
+  for (const f of site) {
+    const s = fs.readFileSync(f, 'utf8');
+    const t = (s.match(/<title>([^<]*)<\/title>/) || [])[1];
+    if (!/<html[^>]* lang="[a-z]{2}(-[A-Z]{2})?"/.test(s)) problems.push(rel(f) + ': no lang');
+    if (!t) { problems.push(rel(f) + ': no title'); continue; }
+    if (titles.has(t)) problems.push(`${rel(f)}: same title as ${titles.get(t)}`); else titles.set(t, rel(f));
+    if (!/noindex/.test(s) && !/<meta name="description" content="[^"]{40,}"/.test(s)) problems.push(rel(f) + ': no description');
+  }
+  expect(problems).toEqual([]);
 });

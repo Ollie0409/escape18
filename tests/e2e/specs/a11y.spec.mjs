@@ -30,7 +30,15 @@ for (const [label, url, prep] of [
   ['route-18 teacher', 'route-18/#docent', async page => { await page.locator('[data-act="t-share"][data-v="ja"]').click(); await page.locator('[data-act="t-start"]').click(); }],
   ['verzekerd board', 'verzekerd/#docent', async page => { await page.locator('[data-act="t-share"][data-v="ja"]').click(); await page.locator('[data-act="t-start"]').click(); await page.locator('#tproj').click(); }],
   ['eerste-maand hub', 'eerste-maand/', null],
-  ['english home', 'en/', null]
+  ['eerste-maand teacher', 'eerste-maand/#docent', async page => { await page.click('[data-action="t-share:ja"]'); await page.click('[data-action="t-key"]'); await page.click('[data-action="t-key-ok"]'); }],
+  ['english home', 'en/', null],
+  ['homepage dialog Ik wil meer weten', '', async page => { await page.locator('a[data-meer="verzekerd"]').first().click(); await expect(page.locator('#meer')).toBeVisible(); }],
+  // every other page the site serves (added 4 Dec 2026)
+  ...['pilot.html', 'privacy.html', 'onderbouwing.html', 'ouders.html', 'over.html', 'team.html', 'faq.html', 'fondsen.html', '404.html',
+    'docenten/leerdoelenkaart-eerste-maand.html', 'docenten/leerdoelenkaart-route-18.html', 'docenten/leerdoelenkaart-verzekerd.html',
+    'en/lessons.html', 'en/teachers.html', 'en/pilot.html', 'en/privacy.html', 'en/faq.html', 'en/evidence.html', 'en/verzekerd/',
+    ...JSON.parse(fs.readFileSync(new URL('../../../lessons.json', import.meta.url), 'utf8')).lessons.map(l => 'les/' + l.slug + '.html')
+  ].map(u => [u, u, null])
 ]) {
   test(`axe: ${label}`, async ({ page }) => {
     await page.goto(SITE() + url);

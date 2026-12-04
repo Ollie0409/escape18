@@ -82,10 +82,9 @@ for (const slug of PILOTS) {
       expect(await page.locator('#tclock').textContent(), 'timer still runs after reload').not.toBe(a);
     });
 
-    // Bug L-BOARD-RELOAD (REPORT.md): the init code restores 'proj' after a reload, then `#docent` in the address overrides it.
-    // Expected to fail until the engine is fixed; Playwright reports it when it starts to pass.
-    test(`reload on the board comes back to the board (known bug)`, async ({ page, mock }) => {
-      test.fail(true, 'L-BOARD-RELOAD: #docent overrides the restored board view');
+    // L-BOARD-RELOAD (REPORT.md, fixed 4 Dec 2026 in the built pages): the init code restores 'proj' after a reload; #docent in the
+    // address no longer overrides it.
+    test(`reload on the board comes back to the board`, async ({ page, mock }) => {
       const t = await teacherStart(page, slug, { share: 'ja' });
       await page.locator('#tproj').click(); await page.reload();
       await expect(page.locator('#pcode')).toHaveText(t.code, { timeout: 3000 });

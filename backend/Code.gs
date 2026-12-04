@@ -11,7 +11,9 @@
      least MIN_PAIRS pupil sessions (pairs) took part; never session ids or raw rows. Cached CACHE_SEC seconds, rate limited.
    - doPost with {action:'interest'} (v2.7): a teacher asked for information about one lesson on the website. Checks the e-mail
      address and the lesson (a live slug in lessons.json on the site), stores one row in the tab "interesse" and sends one info
-     mail. Never more than one mail per address per lesson per 24 h, and at most INTEREST_PER_HOUR info mails per hour in total.
+     mail. Never more than one info mail per address per 24 h, whatever the lesson (a request for another lesson within those 24 h
+     is stored with mail_sent "overgeslagen" and answered with today:true, so the website shows the links itself), at most
+     INTEREST_PER_HOUR info mails per hour and INTEREST_PER_DAY per 24 h in total (then busy: the website shows its mail button).
    - dailyJob (time trigger, every night): rewrites the tabs Klassen, Vragen, Lessen and Feedback, so the Sheet reads without formulas,
      and deletes rows in the tab interesse that are older than 12 months.
    - weeklyDigest (time trigger, Monday 08:00-09:00 Europe/Amsterdam): one plain e-mail to the owner.
@@ -225,9 +227,11 @@ const SITE = 'https://ollie0409.github.io/escape18/';
 const LESSONS_URL = SITE + 'lessons.json';
 const LESSONS_KEY = 'lessons:v1';                  // CacheService key for the whitelist (6 h); script property LESSONS_JSON keeps a backup
 const INTEREST_SHEET = 'interesse';
-const INTEREST_HEAD = ['received', 'email', 'school', 'lesson', 'newsletter', 'mail_sent'];
-const INTEREST_PER_HOUR = 60;                      // info mails per hour, for everyone together
-const INTEREST_REPEAT_H = 24;                      // one mail per address per lesson per 24 h
+const INTEREST_HEAD = ['received', 'email', 'school', 'lesson', 'newsletter', 'mail_sent']; // mail_sent: ja | nee (failed) | overgeslagen
+const INTEREST_PER_HOUR = 20;                      // info mails per hour, for everyone together
+const INTEREST_PER_DAY = 40;                       // info mails per 24 h, for everyone together (counted in the tab interesse)
+const INTEREST_REPEAT_H = 24;                      // one info mail per address per 24 h, whatever the lesson
+const INTEREST_SKIPPED = 'overgeslagen';           // mail_sent when the address already got an info mail in the last 24 h
 const INTEREST_KEEP_MONTHS = 12;                   // rows in the tab interesse are deleted after this (dailyJob), as on privacy.html
 const INTEREST_MIN_QUOTA = 10;                     // leave this much of the daily mail quota for the weekly digest
 const REPLY_TO = 'olivierrunge@gmail.com';
@@ -245,18 +249,34 @@ function interest_(x) {
   if (!lessons) return out({ ok: false, error: 'lessons' });
   if (!Object.prototype.hasOwnProperty.call(lessons, slug)) return out({ ok: false, error: 'lesson' });
   const L = lessons[slug], school = cleanSchool_(x.school), newsletter = x.newsletter === true;
+  // Abuse limits (v2.7, 4 Dec 2026), so the form cannot be used to mail-bomb someone or to wear out the owner's Gmail:
+  // - per recipient: at most one info mail per INTEREST_REPEAT_H hours, whatever the lesson. The address is compared in a canonical
+  //   form (canonEmail_: no +tag, no dots in a Gmail name), so naam+1@... or n.a.a.m@gmail.com count as the same inbox. The mail
+  //   itself goes to the address as typed. A request for another lesson within those hours is stored (mail_sent overgeslagen, so
+  //   the owner sees it) but not mailed, and answered with today:true; the website then shows the links of that lesson itself.
+  //   Once the hours since the last mail are over, a new request is mailed as usual, also for a lesson stored as overgeslagen.
+  // - the same lesson again (mailed, or stored while the window is open): nothing stored, nothing sent, answered with repeat:true.
+  // - for everyone together: at most INTEREST_PER_HOUR info mails per hour (CacheService) and INTEREST_PER_DAY per 24 h (counted
+  //   in the tab, so it survives the 6 h cache), and never below INTEREST_MIN_QUOTA of the daily Gmail quota. Over a limit: busy,
+  //   nothing stored; the website shows its mail button instead.
+  const canon = canonEmail_(email);
   // CacheService keeps a key at most 6 h; the tab interesse covers the rest of the 24 h.
-  const cache = CacheService.getScriptCache(), key = 'iq:' + hashKey_(email + '|' + slug);
+  const cache = CacheService.getScriptCache(), key = 'iq:' + hashKey_(canon + '|' + slug);
   const repeat = function () { return out({ ok: true, sent: false, repeat: true }); };
   if (cache.get(key)) return repeat();
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return out({ ok: false, error: 'busy' });
   try {
     if (cache.get(key)) return repeat();
-    const sh = interestSheet_();
-    if (sentRecently_(sh, email, slug)) { cache.put(key, '1', EID_TTL); return repeat(); }
+    const sh = interestSheet_(), seen = interestRecent_(sh, canon, slug);
+    if (seen.sameMailed) { cache.put(key, '1', EID_TTL); return repeat(); }
+    if (seen.mailed) { // within 24 h of an info mail to this inbox: store once per lesson, never mail (no cache: the window may end sooner)
+      if (seen.sameSkipped) return repeat();
+      sh.appendRow([now_(), safeCell_(email), safeCell_(school), slug, newsletter ? 'ja' : 'nee', INTEREST_SKIPPED]);
+      return out({ ok: true, sent: false, today: true });
+    }
     const hourKey = 'im:' + Math.floor(now_().getTime() / 3600000), n = Number(cache.get(hourKey) || 0);
-    if (n >= INTEREST_PER_HOUR || MailApp.getRemainingDailyQuota() < INTEREST_MIN_QUOTA) return out({ ok: false, error: 'busy' });
+    if (n >= INTEREST_PER_HOUR || seen.sentDay >= INTEREST_PER_DAY || MailApp.getRemainingDailyQuota() < INTEREST_MIN_QUOTA) return out({ ok: false, error: 'busy' });
     cache.put(hourKey, String(n + 1), 3700);
     sh.appendRow([now_(), safeCell_(email), safeCell_(school), slug, newsletter ? 'ja' : 'nee', 'nee']);
     const row = sh.getLastRow(); // safe: only code under this lock writes to the tab interesse
@@ -271,6 +291,18 @@ function interest_(x) {
     cache.put(key, '1', EID_TTL);
     return out({ ok: true, sent: true });
   } finally { lock.releaseLock(); }
+}
+
+// The inbox an address lands in, for the per-recipient limit: lower case, no +tag, and for Gmail no dots and gmail.com for
+// googlemail.com. Only used to compare; the mail goes to the address as typed.
+function canonEmail_(email) {
+  const at = email.lastIndexOf('@');
+  let local = email.slice(0, at), domain = email.slice(at + 1);
+  const plus = local.indexOf('+');
+  if (plus > 0) local = local.slice(0, plus);
+  if (domain === 'googlemail.com') domain = 'gmail.com';
+  if (domain === 'gmail.com') local = local.replace(/\./g, '');
+  return local + '@' + domain;
 }
 
 function cleanEmail_(v) {
@@ -327,18 +359,27 @@ function interestSheet_() {
   }
   return sh;
 }
-// Was an info mail for this address and lesson sent in the last INTEREST_REPEAT_H hours? Reads the newest 2000 rows at most.
-function sentRecently_(sh, email, slug) {
+// The last INTEREST_REPEAT_H hours of the tab interesse (the newest 2000 rows at most): did this inbox (canonical address) get an
+// info mail (mailed), about this lesson (sameMailed), was this lesson already stored without a mail (sameSkipped), and how many
+// info mails went out in total (sentDay).
+function interestRecent_(sh, canon, slug) {
+  const res = { mailed: false, sameMailed: false, sameSkipped: false, sentDay: 0 };
   const last = sh.getLastRow();
-  if (last < 2) return false;
+  if (last < 2) return res;
   const from = Math.max(2, last - 1999), since = now_().getTime() - INTEREST_REPEAT_H * 3600000;
   const vals = sh.getRange(from, 1, last - from + 1, INTEREST_HEAD.length).getValues();
   for (let i = vals.length - 1; i >= 0; i--) {
     const r = vals[i], d = toDate_(r[0]);
     if (!d || d.getTime() < since) continue;
-    if (String(r[1]).replace(/^'/, '').toLowerCase() === email && r[3] === slug && r[5] === 'ja') return true;
+    const ja = r[5] === 'ja';
+    if (ja) res.sentDay++;
+    if (!ja && r[5] !== INTEREST_SKIPPED) continue;
+    const a = String(r[1]).replace(/^'/, '').toLowerCase();
+    if (a.indexOf('@') < 1 || canonEmail_(a) !== canon) continue;
+    if (ja) res.mailed = true;
+    if (r[3] === slug) { if (ja) res.sameMailed = true; else res.sameSkipped = true; }
   }
-  return false;
+  return res;
 }
 
 function interestMail_(slug, L, newsletter) {

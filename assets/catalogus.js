@@ -144,8 +144,13 @@
     idle();
     panel('fallback');
   }
-  function done(repeat) {
-    one('[data-repeat]', dlg).hidden = !repeat;
+  // kind: 'sent' (mail on its way), 'repeat' (this lesson was already asked for) or 'today' (backend v2.7: this address already got
+  // an info mail in the last 24 hours, so the request is stored but not mailed; the dialog shows the links of the lesson instead).
+  function done(kind) {
+    all('[data-done]', dlg).forEach(function (el) { el.hidden = (' ' + el.getAttribute('data-done') + ' ').indexOf(' ' + kind + ' ') < 0; });
+    var les = one('[data-meer-les]', dlg), doc = one('[data-meer-docent]', dlg);
+    if (les) les.href = 'les/' + cur.slug + '.html';
+    if (doc) doc.href = cur.slug + '/#docent';
     idle();
     panel('done');
   }
@@ -199,7 +204,7 @@
       .then(function (d) {
         clearTimeout(timer);
         if (!dlg.open) return idle();
-        if (d && d.action === 'interest' && d.ok === true) return done(d.repeat === true);
+        if (d && d.action === 'interest' && d.ok === true) return done(d.today === true ? 'today' : d.repeat === true ? 'repeat' : 'sent');
         if (d && d.action === 'interest' && d.error === 'email') { idle(); return setErr('Dit e-mailadres klopt niet. Controleer het, bijvoorbeeld naam@school.nl.'); }
         fallback();
       })
