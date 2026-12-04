@@ -162,7 +162,7 @@
     e.preventDefault();
     var i = root.querySelector('#mini-code'); if (i) open(i.value.replace(/\D/g, ''));
   });
-  var wk = $('.mini-week'); if (wk && weekSet) wk.textContent = 'Week ' + WEEK + ': ' + THEMES[THEME] + '. Elke maandag een nieuw thema.';
+  var wk = $('.mini-week'); if (wk && weekSet) wk.textContent = 'Week ' + WEEK + ': ' + THEMES[THEME] + ". Elke week een van vier thema's.";
   var b0 = best(); if (b0) $('.mini-best').textContent = 'Je snelste tijd tot nu toe: ' + b0 + ' s.';
   root.classList.add('ready', 'idle');
 })();

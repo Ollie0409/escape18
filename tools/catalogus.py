@@ -57,8 +57,9 @@ def card(L):
             f'<h3 id="cat-t-{s}">{e(t)}</h3>'
             f'<p class="cat-desc">{e(L["description"])}</p>'
             f'<dl class="cat-meta"><dt>Duur</dt><dd>{int(L.get("duur_minuten") or 45)} minuten</dd><dt>Klas</dt><dd>{e(klas(L["leerjaren"]))}</dd></dl>'
-            f'<div class="cat-btns"><a class="btn btn-ghost" href="les/{s}.html" aria-label="Bekijk de les {e(t)}">Bekijk de les</a>'
-            f'<a class="btn btn-primary" href="{e(mailto(t))}" data-meer="{s}" data-title="{e(t)}" aria-label="Ik wil meer weten over {e(t)}">Ik wil meer weten</a></div>'
+            f'<div class="cat-btns"><a class="btn btn-primary" href="{s}/#docent" aria-label="Open voor de klas: {e(t)} (docentenscherm)">Open voor de klas</a>'
+            f'<a class="btn btn-ghost" href="les/{s}.html" aria-label="Bekijk de les {e(t)}">Bekijk de les</a></div>'
+            f'<p class="cat-mail"><a href="{e(mailto(t))}" data-meer="{s}" data-title="{e(t)}" aria-label="Mail mij de info over {e(t)}">Mail mij de info</a></p>'
             f'</div></article></li>')
 
 
@@ -70,7 +71,7 @@ def section(lessons, page):
     home = page == 'home'
     head = ('<h2 id="cat-h">Kies een les</h2><p>' + str(n) + ' lessen van 45 minuten, elk los te geven. Eerst de lessen over geld. '
             'Route 18 is een extra les voor scholen zonder eigen studiekeuzeles.</p>') if home else (
-            '<h2 id="cat-h">Alle lessen</h2><p>Bekijk een les voor de details, of vraag per mail meer informatie. Op een telefoon swipet u door de lessen.</p>')
+            '<h2 id="cat-h">Alle lessen</h2><p>Bekijk een les voor de details, of laat de info per mail sturen. Op een telefoon swipet u door de lessen.</p>')
     view = '' if home else ('<div class="cat-view" role="group" aria-label="Weergave">'
                             '<button type="button" class="chip" data-view="rail" aria-pressed="false">Op een rij</button>'
                             '<button type="button" class="chip" data-view="grid" aria-pressed="true">Alles tonen</button></div>')

@@ -226,7 +226,7 @@ test('docenten: Lesdag card and Deel met uw klas work for every lesson', async (
       shown: [...document.querySelectorAll('#lesdag [data-eng]')].filter(x => !x.hidden).map(x => x.getAttribute('data-eng'))
     }));
     if (st.sel !== l.slug) problems.push(l.slug + ': selects not in sync');
-    if (st.open !== LIVE + l.slug + '/#docent' || !st.openText.endsWith(l.slug + '/#docent')) problems.push(l.slug + ': open link ' + st.open);
+    if (st.open !== LIVE + l.slug + '/#docent' || st.openText.trim() !== 'Open voor de klas') problems.push(l.slug + ': open link ' + st.open);
     for (const h of st.links) if (!h.startsWith(LIVE) || !fs.existsSync(local(h))) problems.push(l.slug + ': missing ' + h);
     if (!st.links[1].endsWith('pilotpakket/' + l.slug + '.pdf#page=9')) problems.push(l.slug + ': answer sheet ' + st.links[1]);
     const eng = ['eerste-maand', 'je-eerste-maand-vmbo'].includes(l.slug) ? 'old' : 'new'; // older engine
