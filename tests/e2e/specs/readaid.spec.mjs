@@ -68,7 +68,7 @@ test('not on the board (#bord), there on the teacher screen', async ({ page }) =
   await expect(page.locator('.e18-ra')).toBeHidden();
 });
 
-for (const slug of ['eerste-maand', 'je-eerste-maand-vmbo']) {
+for (const slug of ['eerste-maand', 'je-eerste-maand-vmbo', 'je-eerste-maand-a2']) {
   test(`${slug} (own engine): Leeshulp button works`, async ({ page }) => {
     await fakeVoices(page, true);
     await page.goto(SITE() + slug + '/');
