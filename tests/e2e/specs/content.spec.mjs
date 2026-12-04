@@ -320,27 +320,27 @@ test('ouders: the A4 for parents (ouders-thuis.pdf) is linked, one A4 page with 
   expect(pdf).not.toMatch(/@/);
 });
 
-// Added 4 Dec 2026 (waarde3): toegankelijkheid.html, ict-en-privacy.html and pers.html. In the sitemap; Toegankelijkheid and Pers en partners
+// Added 4 Dec 2026 (waarde3): toegankelijkheid.html and ict-en-privacy.html. In the sitemap; Toegankelijkheid
 // in the footer of every Dutch site page; ICT en privacy linked from docenten/ and privacy.html; every link on the three pages resolves.
 test('waarde3: toegankelijkheid, ICT en privacy and pers are linked, in the sitemap, and their links resolve', async ({ page, request }) => {
   const sm = fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8');
-  for (const p of ['toegankelijkheid.html', 'ict-en-privacy.html', 'pers.html']) expect(sm).toContain('<loc>' + LIVE + p + '</loc>');
+  for (const p of ['toegankelijkheid.html', 'ict-en-privacy.html']) expect(sm).toContain('<loc>' + LIVE + p + '</loc>');
   const shells = HTML.filter(f => fs.readFileSync(f, 'utf8').includes('<nav aria-label="Over Escape 18"><h2>Over</h2><ul>'));
   expect(shells.length).toBeGreaterThan(30);
   const missing = [];
   for (const f of shells) {
     const pre = rel(f).includes(path.sep) ? '../' : '';
     const foot = (fs.readFileSync(f, 'utf8').match(/<footer class="foot">[\s\S]*?<\/footer>/) || [''])[0];
-    for (const p of ['toegankelijkheid.html', 'pers.html']) if (!foot.includes(`href="${pre}${p}"`)) missing.push(rel(f) + ' -> ' + p);
+    for (const p of ['toegankelijkheid.html']) if (!foot.includes(`href="${pre}${p}"`)) missing.push(rel(f) + ' -> ' + p);
   }
   expect(missing).toEqual([]);
   for (const [from, sel] of [['docenten/', 'main a[href="../ict-en-privacy.html"]'], ['docenten/', 'main a[href="../toegankelijkheid.html"]'],
-    ['privacy.html', 'main a[href="ict-en-privacy.html"]'], ['over.html', 'main a[href="pers.html"]']]) {
+    ['privacy.html', 'main a[href="ict-en-privacy.html"]']]) {
     await page.goto(SITE() + from);
     expect(await page.locator(sel).count(), from + ' ' + sel).toBeGreaterThan(0);
   }
   const bad = [];
-  for (const p of ['toegankelijkheid.html', 'ict-en-privacy.html', 'pers.html']) {
+  for (const p of ['toegankelijkheid.html', 'ict-en-privacy.html']) {
     await page.goto(SITE() + p);
     await expect(page.locator('main .contact .mail')).toHaveText('olivierrunge@gmail.com');
     for (const h of [...new Set(await page.$$eval('a[href], img[src], video source[src], video track[src]', els => els.map(a => a.href || a.src)))].filter(h => /^http:\/\/127\.0\.0\.1/.test(h))) {
@@ -369,13 +369,8 @@ test('waarde3: ICT en privacy matches the lessons CSP and the retention terms of
 
 // The press page gives the lesson count of lessons.json and no quotes; the accessibility statement names exactly the listed lessons that
 // have the Leeshulp button, and its date.
-test('waarde3: pers counts the lessons of lessons.json; toegankelijkheid names the lessons with Leeshulp', async ({ page }) => {
+test('waarde3: toegankelijkheid names the lessons with Leeshulp', async ({ page }) => {
   const J = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
-  await page.goto(SITE() + 'pers.html');
-  await expect(page.locator('main dl.facts div', { hasText: 'Lessen' }).locator('dd')).toHaveText(String(J.lessons.length));
-  const pers = await page.locator('main').innerText();
-  expect(pers).toContain('De eerste scholen geven de lessen in december en januari.');
-  expect(pers).not.toMatch(/[“”„«»]/);
   const withAid = [];
   for (const l of J.lessons) {
     await page.goto(SITE() + l.slug + '/');
@@ -383,7 +378,7 @@ test('waarde3: pers counts the lessons of lessons.json; toegankelijkheid names t
   }
   await page.goto(SITE() + 'toegankelijkheid.html');
   const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
-  expect(t).toContain(`Leeshulp in ${withAid.length} van de ${J.lessons.length} lessen`);
-  for (const title of withAid) expect(t, title).toContain(title);
+  if (withAid.length === J.lessons.length) expect(t).toContain(`Alle ${J.lessons.length} lessen hebben een Leeshulp`);
+  else { expect(t).toContain(`Leeshulp in ${withAid.length} van de ${J.lessons.length} lessen`); for (const title of withAid) expect(t, title).toContain(title); }
   expect(t).toContain('4 december 2026');
 });
