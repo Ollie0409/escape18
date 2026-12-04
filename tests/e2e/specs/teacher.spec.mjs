@@ -90,6 +90,17 @@ for (const slug of PILOTS) {
       await expect(page.locator('#pcode')).toHaveText(t.code, { timeout: 3000 });
     });
 
+    // L-HASH (4 Dec 2026, lesson factory): #docent typed behind an open lesson opens the teacher screen without a reload; taking the hash
+    // away brings the start screen back (R3 guard).
+    test(`typing #docent behind an open lesson opens the teacher screen; removing it closes it`, async ({ page }) => {
+      await page.goto(SITE() + slug + '/');
+      await expect(page.locator('[data-act="t-share"]')).toHaveCount(0);
+      await page.evaluate(() => { location.hash = '#docent'; });
+      await expect(page.locator('[data-act="t-share"][data-v="ja"]')).toBeVisible();
+      await page.evaluate(() => { location.hash = ''; });
+      await expect(page.locator('[data-act="t-share"]')).toHaveCount(0);
+    });
+
     test(`closed tab: same class within 3 hours, a fresh screen after`, async ({ page, context, mock }) => {
       const t = await teacherStart(page, slug, { share: 'ja' });
       await page.close();

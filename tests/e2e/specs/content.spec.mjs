@@ -87,9 +87,8 @@ const hits15 = files => files.flatMap(([name, s]) => [...s.matchAll(RE15)].map(m
 test('no "vóór 15 januari" (or "voor 15 januari") as timing advice in pages and data', () => {
   expect(hits15(TEXT_FILES.map(f => [rel(f), fs.readFileSync(f, 'utf8')]))).toEqual([]);
 });
-// M-SLIDES-15JAN (REPORT.md): docenten/sectievergadering-slides.pdf still plans Route 18 "vóór 15 januari". Fails until the PDF is regenerated.
-test('no "vóór 15 januari" as timing advice in the PDFs (known bug)', () => {
-  test.fail(true, 'M-SLIDES-15JAN');
+// M-SLIDES-15JAN (REPORT.md, fixed 4 Dec 2026 by the lesson factory): docenten/sectievergadering-slides.pdf no longer plans Route 18 "vóór 15 januari".
+test('no "vóór 15 januari" as timing advice in the PDFs', () => {
   expect(hits15(PDF.map(f => [rel(f), pdfText(f)]))).toEqual([]);
 });
 
@@ -109,10 +108,9 @@ test('one contact address everywhere (olivierrunge@gmail.com), no unfilled {CONT
   expect(placeholders).toEqual([]);
 });
 
-// H-PDF-CONTACT (REPORT.md): 33 PDFs (17 checklists dag 1, ict-en-privacy.pdf, 15 pilot packs) still give escape18nl@outlook.com, the site
-// gives olivierrunge@gmail.com everywhere since 3 Dec. Fails until the PDFs are regenerated.
-test('the old project address escape18nl@outlook.com is gone from pages and PDFs (known bug)', () => {
-  test.fail(true, 'H-PDF-CONTACT');
+// H-PDF-CONTACT (REPORT.md, fixed 4 Dec 2026 by the lesson factory): the 33 PDFs (17 checklists dag 1, ict-en-privacy.pdf, 15 pilot packs) now
+// give olivierrunge@gmail.com, like the site since 3 Dec.
+test('the old project address escape18nl@outlook.com is gone from pages and PDFs', () => {
   const hits = [...TEXT_FILES.filter(f => fs.readFileSync(f, 'utf8').includes('escape18nl@outlook.com')), ...PDF.filter(f => pdfText(f).includes('escape18nl@outlook.com'))].map(rel);
   test.info().annotations.push({ type: 'old address', description: hits.join(', ') });
   expect(hits).toEqual([]);
