@@ -1033,6 +1033,57 @@
       "last_checked": "2026-12-04",
       "valid_until": "2027-08-31",
       "source_of_metadata": "factory/src/lesdata/kopen-onder-druk.json (lead, kamers, teacher.goal en teacher.audience; review overzichtschat 4 december 2026)"
+    },
+    {
+      "slug": "je-eerste-maand-vmbo",
+      "status": "live",
+      "title": "Je eerste maand als 18-jarige (vmbo)",
+      "url": "https://ollie0409.github.io/escape18/je-eerste-maand-vmbo/",
+      "teacher_sheet_pdf": "https://ollie0409.github.io/escape18/je-eerste-maand-vmbo/docent.pdf",
+      "summary_400": "Escape-les van 45 minuten voor vmbo 3 en 4, in eenvoudige taal. Leerlingen werken in tweetallen op één scherm met verzonnen maar realistische documenten. Onderwerp: de brief van de zorgverzekeraar, je loonstrook, een nepbericht over je telefoonabonnement en op tijd aanmelden bij het mbo. Gratis, geen account, gegeven door de eigen docent. Testversie.",
+      "description": "Een brief van je zorgverzekeraar lezen, je loonstrook nakijken, een nepbericht over je telefoonabonnement herkennen en op tijd aanmelden bij het mbo.",
+      "pupils_can_afterwards": "Leerlingen kunnen daarna een brief van de zorgverzekeraar lezen, een loonstrook nakijken, een nepbericht herkennen en weten dat je je uiterlijk 1 april aanmeldt bij de mbo-school.",
+      "niveau": "vmbo 3-4",
+      "leerjaren": "vmbo 3-4",
+      "vak_moment": [
+        "Mentoruur",
+        "LOB",
+        "Burgerschap"
+      ],
+      "onderwerpen": [
+        "Werk en loon",
+        "Verzekeren en zorg",
+        "Oplichting herkennen",
+        "Studie en keuze"
+      ],
+      "duur_minuten": 45,
+      "escape_minuten": 28,
+      "korte_versie_30_min": true,
+      "werkvorm": "Escape room in tweetallen, start- en eindcheck van 4 vragen, nabespreking door de docent",
+      "leerdoelen": [
+        "In een brief van de zorgverzekeraar de opdracht met de uiterste datum vinden en zeggen vanaf welke maand je zelf premie betaalt.",
+        "Een loonstrook naast het rooster leggen, de ontbrekende uren vinden en het goede brutoloon, vakantiegeld en nettoloon uitrekenen.",
+        "In een sms over een telefoonabonnement twee waarschuwingssignalen vinden en zeggen hoe je zelf nagaat of het bericht echt is.",
+        "Weten dat je je voor het mbo uiterlijk 1 april aanmeldt, bij de school van de opleiding, en wat je dan hebt: recht op toelating als je aan de eisen voldoet en er plek is."
+      ],
+      "curriculum_anchor_short": "Mentoruur · LOB (aanmelden mbo) · Burgerschap (financiële zelfredzaamheid)",
+      "curriculum": [
+        {
+          "kader": "Mentoruur / LOB / burgerschap",
+          "onderdeel": "Wat je regelt rond je 18e en aanmelden voor het mbo, zonder examenclaim",
+          "status": "voorstel"
+        }
+      ],
+      "nibud_leerdoelen": [
+        "Inkomsten verwerven",
+        "Geldzaken organiseren"
+      ],
+      "nibud_status": "voorstel",
+      "licence": "CC BY-NC-SA 4.0",
+      "cost": "Gratis",
+      "last_checked": "2026-12-04",
+      "valid_until": "2027-07-31",
+      "source_of_metadata": "factory/make_vmbo_eerste_maand.py en vmbo_docentpdf.py (review overzichtschat 4 december 2026)"
     }
   ]
 }

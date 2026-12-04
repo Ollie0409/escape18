@@ -64,7 +64,7 @@ test('every internal link and asset in every HTML page exists (and its #fragment
 
 test('lessons.json parses and matches the lesson folders, sheets and checklists', () => {
   const J = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
-  expect(J.lessons).toHaveLength(20); // 4 Dec 2026: maandbudget, bankzaken and kopen-onder-druk listed after the review
+  expect(J.lessons).toHaveLength(21); // 4 Dec 2026: maandbudget, bankzaken, kopen-onder-druk and je-eerste-maand-vmbo listed after the review
   const problems = [];
   for (const l of J.lessons) {
     if (!fs.existsSync(path.join(REPO, l.slug, 'index.html'))) problems.push(l.slug + ': no index.html');
@@ -229,7 +229,7 @@ test('docenten: Lesdag card and Deel met uw klas work for every lesson', async (
     if (st.open !== LIVE + l.slug + '/#docent' || !st.openText.endsWith(l.slug + '/#docent')) problems.push(l.slug + ': open link ' + st.open);
     for (const h of st.links) if (!h.startsWith(LIVE) || !fs.existsSync(local(h))) problems.push(l.slug + ': missing ' + h);
     if (!st.links[1].endsWith('pilotpakket/' + l.slug + '.pdf#page=9')) problems.push(l.slug + ': answer sheet ' + st.links[1]);
-    const eng = l.slug === 'eerste-maand' ? 'old' : 'new';
+    const eng = ['eerste-maand', 'je-eerste-maand-vmbo'].includes(l.slug) ? 'old' : 'new'; // older engine
     if (st.shown.length !== 3 || st.shown.some(x => x !== eng)) problems.push(l.slug + ': step text for the ' + eng + ' engine: ' + st.shown);
     for (const [where, first] of [['teams', 'Titel: Escape 18: ' + l.title], ['magister', 'Onderwerp: Link voor de les ' + l.title], ['somtoday', l.title + ' (Escape 18)']]) {
       await page.locator(`input[name="sh-where"][value="${where}"]`).check();

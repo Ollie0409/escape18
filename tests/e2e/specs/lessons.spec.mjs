@@ -1,4 +1,4 @@
-// Smoke test of all lessons in lessons.json (20 since 4 Dec 2026): the pupil page loads without errors, the teacher route works, a pair plays to the end with
+// Smoke test of all lessons in lessons.json (21 since 4 Dec 2026): the pupil page loads without errors, the teacher route works, a pair plays to the end with
 // a Ja code and the backend gets every answer once. eerste-maand runs on the older engine (own flow below).
 import { test, expect, SITE, teacherStart, playLesson, lessonData, waitQueueEmpty, playOldEngine, oldEngineData } from '../lib/fixtures.mjs';
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ const nQ = L => L.rooms.reduce((s, R) => s + R.questions.length, 0);
 // New lessons of 4 Dec 2026 (SLO gaps: budget, bank, buying under pressure): listed after the review of 4 Dec (overzichtschat).
 const NEW_LISTED = ['maandbudget', 'bankzaken', 'kopen-onder-druk'];
 
-for (const slug of LESSONS.filter(s => s !== 'eerste-maand')) {
+for (const slug of LESSONS.filter(s => !['eerste-maand', 'je-eerste-maand-vmbo'].includes(s))) { // older engine: own tests below
   test(`${slug}: teacher Ja, a pair plays every room, backend gets each answer once`, async ({ page, context, mock }) => {
     const t = await teacherStart(page, slug);
     const p = await context.newPage();
@@ -208,18 +208,21 @@ test.describe('eerste-maand (older engine)', () => {
 });
 
 // je-eerste-maand-vmbo (4 Dec 2026): B1 trial version for vmbo 3-4, made by the lesson factory from eerste-maand (make_vmbo_eerste_maand.py).
-// Same engine and check forms; room 3 is a phone subscription message, room 4 is applying to mbo (lock 1724). noindex, own product id.
+// Same engine and check forms; room 3 is a phone subscription message, room 4 is applying to mbo (lock 1724). Listed since 4 Dec 2026, own product id.
 test.describe('je-eerste-maand-vmbo (trial, older engine)', () => {
   test.beforeEach(async ({ context }) => { await context.addInitScript(() => { window.E18_TEST_NO_READ_GATE = true; }); });
 
-  test('noindex, not listed, own product; pupil plays every room, lock 1724, end check', async ({ page, mock }) => {
+  test('listed, own product, own pilot pack; pupil plays every room, lock 1724, end check', async ({ page, mock }) => {
     await page.goto(SITE() + 'je-eerste-maand-vmbo/');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     const X = await oldEngineData(page);
     expect(X.CODE).toBe('1724');
     const lessons = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
-    expect(JSON.stringify(lessons)).not.toContain('je-eerste-maand-vmbo');
-    expect(fs.readFileSync(REPO + '/sitemap.xml', 'utf8')).not.toContain('je-eerste-maand-vmbo');
+    expect(lessons.lessons.map(l => l.slug)).toContain('je-eerste-maand-vmbo');
+    expect(fs.readFileSync(REPO + '/sitemap.xml', 'utf8')).toContain('/je-eerste-maand-vmbo/</loc>');
+    const { execFileSync } = await import('node:child_process');
+    const p9 = execFileSync('pdftotext', ['-q', '-f', '9', '-l', '9', REPO + '/pilotpakket/je-eerste-maand-vmbo.pdf', '-'], { encoding: 'utf8' });
+    expect(p9).toContain('antwoordblad voor de docent'); // the Lesdag link opens the pack on page 9
     await page.click('[data-action="start:ESC-MAAND:basis"]');
     const done = await playOldEngine(page, { stopAt: /^p18-open$/ });
     expect(done.filter(a => a.startsWith('esc-note:'))).toHaveLength(4);
