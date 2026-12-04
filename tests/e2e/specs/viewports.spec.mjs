@@ -77,7 +77,7 @@ for (const [name, opts] of Object.entries(VIEWPORTS)) {
 
     test(`site pages: home, docenten, lessen, klasrapport`, async ({ page }) => {
       const bad = [];
-      for (const u of ['', 'docenten/', 'lessen.html', 'docenten/klasrapport.html', 'privacy.html', 'pilot.html']) {
+      for (const u of ['', 'docenten/', 'lessen.html', 'docenten/klasrapport.html', 'privacy.html', 'pilot.html', 'toegankelijkheid.html', 'ict-en-privacy.html']) {
         await page.goto(SITE() + u);
         const o = await overflowX(page);
         if (o.over > 1) bad.push(`${u || 'home'}: ${o.over}px (${o.wide.join(', ')})`);

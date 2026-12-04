@@ -37,6 +37,7 @@ for (const [label, url, prep] of [
   ...['leerlijn.html', 'curriculum.html', 'pilot.html', 'privacy.html', 'onderbouwing.html', 'ouders.html', 'over.html', 'team.html', 'faq.html', 'fondsen.html', '404.html',
     'docenten/leerdoelenkaart-eerste-maand.html', 'docenten/leerdoelenkaart-route-18.html', 'docenten/leerdoelenkaart-verzekerd.html',
     'en/lessons.html', 'en/teachers.html', 'en/pilot.html', 'en/privacy.html', 'en/faq.html', 'en/evidence.html', 'en/verzekerd/',
+    'toegankelijkheid.html', 'ict-en-privacy.html', // added 4 Dec 2026 (waarde3)
     ...JSON.parse(fs.readFileSync(new URL('../../../lessons.json', import.meta.url), 'utf8')).lessons.map(l => 'les/' + l.slug + '.html')
   ].map(u => [u, u, null])
 ]) {
