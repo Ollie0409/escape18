@@ -139,3 +139,14 @@ test('v2.10: feedback.second, feedback.colleague and pupil_feedback.hard are kep
   const all = JSON.stringify(rows);
   assert.ok(!/Jan de Vries|Jansen|heel moeilijk/.test(all), 'no free text from second, colleague or hard reaches the Sheet');
 });
+
+test('v2.10: answer.right and room.clue are kept for the item analysis; wrong types are dropped', () => {
+  const { B, rows } = env('2026-12-14T10:00:00Z');
+  const a = (eid, extra) => Object.assign(ev(1, 0), { eid }, { data: Object.assign({ room: 'kaart', q: 'q0', choice: 'a', first: false, tries: 2, hint: false, sec: 20 }, extra) });
+  const rm = (eid, clue) => ({ type: 'room', product: 'escape18-route-18', version: 'v', class: 'KLASB', session: sess(1), eid, data: { room: 'kaart', sec: 90, clue } });
+  post(B, [start('KLASB'), a('ansright', { right: false }), rm('roomclu1', 2), a('ansbadr1', { right: 'ja' }), rm('roomclu2', 7)]);
+  const data = t => rows.slice(1).filter(r => r[1] === t).map(r => JSON.parse(r[6]));
+  const an = data('answer'), ro = data('room');
+  assert.equal(an.find(x => 'right' in x).right, false); assert.equal(ro.find(x => 'clue' in x).clue, 2);
+  assert.ok(!an.some(x => x.right === 'ja') && !ro.some(x => x.clue === 7), 'wrong types never reach the Sheet');
+});

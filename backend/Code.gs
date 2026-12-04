@@ -3,6 +3,8 @@
    - Optional fixed choices, never text: feedback.second (what the teacher needs for a second lesson), feedback.colleague (which roles
      at the school might also use it), pupil_feedback.hard (the hardest part). Tabs Feedback and Lessen and the weekly digest show them.
      Older engines that do not send them keep working; pay and decider stay valid.
+   - answer.right (final verdict, so "answer shown" becomes measurable) and room.clue (0 to 2 tries at the room clue) are kept for the
+     item analysis after each lesson (pilot quality report, 4 Dec 2026). Stored in the events tab only; no tab changes.
    v2.9 (4 Dec 2026, privacy audit findings 3, 6, 7, 9 and 10):
    - Class summary (doGet action=class): every count under MIN_PAIRS is null (ended, lock.reached/opened, rooms[].started/finished,
      questions[].n, questions[].hints, questions[].wrong.n), so no count of 0, 1 or 2 pairs leaves the Sheet; the klasrapport shows
@@ -112,8 +114,8 @@ const TYPES = {
   teacher_start: { f: { variant: vId_, rooms: vRooms_, lang: vLang_ }, need: [] },
   start: { f: { variant: vId_, lang: vLang_ }, need: [] },
   check: { f: { phase: vOneOf_(['start', 'end']), form: vOneOf_(['A', 'B']), score: vInt_(0, 100), max: vInt_(1, 100), items: vItems_, ceil: vBool_ }, need: ['phase', 'score', 'max'] },
-  answer: { f: { room: vId_, q: vId_, choice: vChoice_, first: vBool_, tries: vInt_(1, 20), hint: vBool_, sec: SEC }, need: ['room', 'q', 'first'] },
-  room: { f: { room: vId_, sec: SEC }, need: ['room'] },
+  answer: { f: { room: vId_, q: vId_, choice: vChoice_, first: vBool_, tries: vInt_(1, 20), hint: vBool_, sec: SEC, right: vBool_ }, need: ['room', 'q', 'first'] },
+  room: { f: { room: vId_, sec: SEC, clue: vInt_(0, 2) }, need: ['room'] },
   lock: { f: { opened: vBool_, sec: SEC }, need: ['opened'] },
   pupil_feedback: { f: { fun: vInt_(1, 5), learned: vInt_(1, 5), wish: vOneOf_(WISHES), hard: vOneOf_(HARD) }, need: ['fun', 'learned'] },
   end: { f: { sec: SEC }, need: [] },
