@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Vne0B3jBFkpcmYr0wEPPiriOyFLmYrrsccm2QSoRgR0='; style-src 'self' 'sha256-bPRnj0Tk3vg9Ki2iczpX6TQDRcvxRZZwqQtXSuhaMhU='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-i+3MFw2TNVIe08fQB1xHl4s39hPRbOZLvJ1+ydKPwiI='; style-src 'self' 'sha256-Ibrb8aokLQRYK7psM9bhCfCdAsP3bZ1tuAmbAWWyiFE='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -36,6 +36,11 @@
 .kr-mail{margin:18px 0 0}
 details summary{cursor:pointer;font-weight:700;margin:.6em 0}
 @media print{.noprint{display:none!important}.kr{padding:0;font-size:12pt}.kr-card{border:0;padding:0}details>*{display:block}}
+/* Klascertificaat (4 Dec 2026): built by render() only when the report has data, never shown on screen; the button puts the body in
+   print-cert mode, so the print holds only the certificate (one A4, no class code, no names). */
+.kr-cert{display:none}
+@page cert{size:A4 portrait;margin:0}
+@media print{body.print-cert>*:not(main),body.print-cert .kr>*:not(#out),body.print-cert #out>*:not(.kr-cert){display:none!important}body.print-cert,body.print-cert .kr{margin:0;padding:0;background:#fff}body.print-cert .kr-cert{page:cert;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5mm;box-sizing:border-box;height:240mm;margin:26mm 14mm 0;padding:16mm 18mm;border:3pt double #02514d;border-radius:6mm;text-align:center;color:#0b1c23;background:#fff;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.kr-cert .c-logo svg{height:16mm;width:auto;color:#0b1c23}.kr-cert .c-kicker{margin:0;font-size:12pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#02514d}.kr-cert .c-main{margin:2mm 0 0;font-size:30pt;line-height:1.12;max-width:150mm}.kr-cert .c-les{margin:0;font-size:20pt;font-weight:700;padding:2mm 6mm;border-bottom:2.5pt solid #f2b43c}.kr-cert .c-line{margin:0;font-size:13pt;max-width:140mm}.kr-cert .c-date{margin:6mm 0 0;font-size:12pt}.kr-cert .c-foot{margin:4mm 0 0;font-size:10pt;color:#2a4a55}}
 /* Dark mode (e18.css switches --ink, --surface and friends): the light-only tokens above made the heading and the text dark on dark. */
 @media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kr{color:var(--ink)}:root:not([data-theme="light"]) .kr a:not(.kr-btn){color:var(--accent)}:root:not([data-theme="light"]) .kr-card{background:var(--surface);border-color:var(--line)}:root:not([data-theme="light"]) .kr-kpi li{background:var(--tint)}:root:not([data-theme="light"]) .kr-t th,:root:not([data-theme="light"]) .kr-small{color:var(--muted)}:root:not([data-theme="light"]) .kr-t th,:root:not([data-theme="light"]) .kr-t td{border-color:var(--line)}:root:not([data-theme="light"]) .kr-msg{color:#0b1c23}:root:not([data-theme="light"]) .kr-msg a{color:#02514d}}
 </style>
@@ -163,12 +168,39 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
       });
       h += '</tbody></table></details>';
     }
-    h += '<p class="kr-small">Bijgewerkt ' + esc(new Date(S.updated).toLocaleString('nl-NL')) + '.</p><p class="noprint"><button class="kr-btn" id="pr" type="button">Print of bewaar als pdf</button></p>' +
+    h += '<p class="kr-small">Bijgewerkt ' + esc(new Date(S.updated).toLocaleString('nl-NL')) + '.</p><p class="noprint"><button class="kr-btn" id="pr" type="button">Print of bewaar als pdf</button>' +
+      ' <button class="kr-btn" id="cert" type="button">Print klascertificaat</button></p>' +
       '</section><p class="noprint" id="share"><b>Deel met een collega:</b> <a id="colleague" href="' + esc(colleagueHref(title, slug)) + '">mail de link naar deze les</a>. <span class="kr-small">Opent uw mailprogramma. In het bericht staan geen klascode en geen leerlinggegevens.</span></p>';
-    out.innerHTML = h;
+    out.innerHTML = h + certHtml(S, title);
     document.getElementById('pr').addEventListener('click', function () { window.print(); });
+    document.getElementById('cert').addEventListener('click', printCert);
     var fb = document.getElementById('fb'); if (fb) fb.setAttribute('href', fbHref(title));
     document.title = 'Klasrapport ' + S.code + ' | Escape 18';
+  }
+  // Klascertificaat: one A4 for the class, only from what this report already has. 'De escape gehaald' only when at least one pair opened
+  // the final lock; the improvement only when the report computes it (pairs that did both checks) and it is above zero. No class code, no names.
+  function certHtml(S, title) {
+    var lk = S.lock || {}, g = (S.check || {}).gain, opened = lk.opened > 0;
+    var logo = document.querySelector('header .logo');
+    return '<section class="kr-cert" id="kr-cert" aria-hidden="true">' + (logo ? '<div class="c-logo">' + logo.outerHTML + '</div>' : '') +
+      '<p class="c-kicker">Klascertificaat</p>' +
+      '<h2 class="c-main">' + (opened ? 'Deze klas heeft de escape gehaald' : 'Deze klas heeft de escape-les gedaan') + '</h2>' +
+      '<p class="c-les">' + esc(title) + '</p>' +
+      (lk.reached ? '<p class="c-line">' + lk.opened + ' van de ' + lk.reached + ' tweetallen openden het eindslot.</p>' : '') +
+      (g && Math.round(g.mean * 10) > 0 ? '<p class="c-line">In de eindcheck hadden de tweetallen gemiddeld <b>' + num(g.mean) + '</b> ' + (Math.round(g.mean * 10) === 10 ? 'vraag' : 'vragen') +
+        ' meer goed dan in de startcheck (' + g.n + ' tweetallen die beide checks deden).</p>' : '') +
+      '<p class="c-date">Uitgereikt op ' + esc(new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })) + '</p>' +
+      '<p class="c-foot">Escape 18 · gratis escape-lessen over 18 worden · ollie0409.github.io/escape18</p></section>';
+  }
+  // Print only the certificate: body class for the print CSS; the title and the address lose the class code for the browser's print header.
+  function printCert() {
+    var t0 = document.title, u0 = location.href, b = document.body, left = false;
+    var done = function () { if (left) return; left = true; b.classList.remove('print-cert'); document.title = t0; try { history.replaceState(null, '', u0); } catch (x) {} window.removeEventListener('afterprint', done); };
+    b.classList.add('print-cert'); document.title = 'Klascertificaat | Escape 18';
+    try { history.replaceState(null, '', location.pathname); } catch (x) {}
+    window.addEventListener('afterprint', done);
+    window.print();
+    setTimeout(done, 1000);
   }
   var BASE = 'https://ollie0409.github.io/escape18/', ME = 'olivierrunge@gmail.com';
   function mailto(to, subject, body) { return 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }

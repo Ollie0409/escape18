@@ -2,6 +2,8 @@
 // backend down or busy, "Stuur naar een collega" and the feedback mail.
 import { test, expect, SITE, lessonData } from '../lib/fixtures.mjs';
 import { seedClass } from '../lib/backend-mock.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const KR = () => SITE() + 'docenten/klasrapport.html';
 async function lessonOf(page, slug) { await page.goto(SITE() + slug + '/'); return lessonData(page); }
@@ -132,4 +134,72 @@ test('Bespreek dit: left out when every question went right the first time for a
   await expect(page.locator('#out')).toContainText('Geen vraag onder 80% eerste keer goed');
   await expect(page.locator('#bespreek')).toHaveCount(0);
   await expect(page.locator('#colleague')).toBeVisible();
+});
+
+// Added 4 Dec 2026 (waarde2): Klascertificaat. The button exists only when the report has data; the print shows only the certificate
+// (print CSS), without the class code, with "de escape gehaald" only when a pair opened the final lock and the improvement only when the
+// report computes it. No new request.
+test('Klascertificaat: no button without data, a one-page certificate with data, without class code', async ({ page, mock }) => {
+  const L = await lessonOf(page, 'route-18');
+  seedClass(mock.backend, L, { code: 'KLSAB', pairs: 4 });
+  seedClass(mock.backend, L, { code: 'TWEEP', pairs: 2 });
+  await page.goto(KR());
+  await expect(page.locator('#cert')).toHaveCount(0);
+  await page.goto(KR() + '?klas=TWEEP');
+  await expect(page.locator('#out')).toContainText('nog geen resultaten');
+  await expect(page.locator('#cert, #kr-cert')).toHaveCount(0);
+  const before = mock.requests.length;
+  await page.goto(KR() + '?klas=KLSAB');
+  await expect(page.locator('#cert')).toBeVisible();
+  await expect(page.locator('#cert')).toHaveText('Print klascertificaat');
+  const gets = mock.requests.length;
+  expect(gets - before, 'one request for the report').toBe(1);
+  // hidden on screen
+  await expect(page.locator('#kr-cert')).toBeHidden();
+  const cert = page.locator('#kr-cert');
+  await expect(cert).toContainText('Deze klas heeft de escape gehaald'); // seedClass: every pair opened the lock
+  await expect(cert).toContainText('Route 18');
+  await expect(cert).toContainText('4 van de 4 tweetallen openden het eindslot');
+  await expect(cert).toContainText(/In de eindcheck hadden de tweetallen gemiddeld \d+(,\d)? vra(ag|gen) meer goed dan in de startcheck \(4 tweetallen/);
+  await expect(cert).toContainText(/Uitgereikt op \d{1,2} [a-z]+ \d{4}/);
+  expect(await cert.textContent()).not.toContain('KLSAB');
+  expect(await cert.textContent()).not.toMatch(/Pair\d/);
+  // the button prints in certificate mode: body class, a title and an address without the class code; all restored afterwards
+  await page.evaluate(() => { window.__p = []; window.print = () => { window.__p.push({ cls: document.body.className, title: document.title, search: location.search }); }; });
+  await page.locator('#cert').click();
+  const p = await page.evaluate(() => window.__p);
+  expect(p).toHaveLength(1);
+  expect(p[0].cls).toContain('print-cert');
+  expect(p[0].title + p[0].search).not.toContain('KLSAB');
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(page.locator('body')).not.toHaveClass(/print-cert/);
+  await expect(page).toHaveURL(/\?klas=KLSAB$/);
+  await expect(page).toHaveTitle('Klasrapport KLSAB | Escape 18');
+  // the print itself: only the certificate, on one page
+  await page.evaluate(() => document.body.classList.add('print-cert'));
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#kr-cert')).toBeVisible();
+  for (const sel of ['header.top', 'footer.foot', 'h1', '.kr-card', '#share']) await expect(page.locator(sel).first()).toBeHidden();
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  const SHOTS = process.env.E18_SHOTS || path.resolve(new URL('../../../../e18test-report/screens/', import.meta.url).pathname);
+  fs.mkdirSync(SHOTS, { recursive: true }); fs.writeFileSync(path.join(SHOTS, 'print-klascertificaat.pdf'), pdf);
+  expect((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length).toBe(1);
+  expect(mock.requests.length, 'printing makes no request').toBe(gets);
+});
+
+test('Klascertificaat: no "escape gehaald" and no improvement when the data does not show them', async ({ page, mock }) => {
+  const L = await lessonOf(page, 'verzekerd');
+  seedClass(mock.backend, L, { code: 'VZKAB', pairs: 3 });
+  // the same class summary, but nobody opened the lock and no pair did both checks
+  mock.getOverride = params => {
+    const j = mock.backend.get(params), S = typeof j === 'string' ? JSON.parse(j) : j;
+    return Object.assign({}, S, { lock: { reached: 3, opened: 0 }, check: Object.assign({}, S.check, { gain: null }) });
+  };
+  await page.goto(KR() + '?klas=VZKAB');
+  await expect(page.locator('#cert')).toBeVisible();
+  const cert = page.locator('#kr-cert');
+  await expect(cert).toContainText('Deze klas heeft de escape-les gedaan');
+  await expect(cert).not.toContainText('gehaald');
+  await expect(cert).toContainText('0 van de 3 tweetallen openden het eindslot');
+  await expect(cert).not.toContainText('eindcheck');
 });
