@@ -67,8 +67,7 @@ for (const [name, opts] of Object.entries(VIEWPORTS)) {
       await playOldEngine(page, { stopAt: /^esc-pick:datum:/ });
       const o2 = await overflowX(page); await page.screenshot({ path: `${SHOTS}/${name}-eerstemaand-room.png` });
       const tp = await context.newPage(); // the first tab resumes its running escape
-      await tp.goto(SITE() + 'eerste-maand/');
-      await tp.click('[data-action="view:teach"]');
+      await tp.goto(SITE() + 'eerste-maand/#docent');
       await tp.click('[data-action="t-share:ja"]');
       const o3 = await overflowX(tp); await tp.screenshot({ path: `${SHOTS}/${name}-eerstemaand-teacher.png` });
       await tp.click('[data-action="view:proj"]');

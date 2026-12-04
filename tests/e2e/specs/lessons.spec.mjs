@@ -40,9 +40,8 @@ test.describe('eerste-maand (older engine)', () => {
     expect(mock.requests, 'no code: nothing sent').toEqual([]);
   });
 
-  test('teacher Ja via "Voor de docent", pupil joins by link: events stored once @cross', async ({ page, context, mock }) => {
-    await page.goto(SITE() + 'eerste-maand/');
-    await page.click('[data-action="view:teach"]');
+  test('teacher Ja via the #docent link, pupil joins by link: events stored once @cross', async ({ page, context, mock }) => {
+    await page.goto(SITE() + 'eerste-maand/#docent');
     await page.click('[data-action="t-share:ja"]');
     const code = (await page.locator('main').innerText()).match(/Klascode ([A-Z2-9]{5})/)[1];
     const link = (await page.locator('main').innerText()).match(/https?:\/\/\S+\?klas=[A-Z2-9]{5}\S*/)[0];
@@ -58,8 +57,7 @@ test.describe('eerste-maand (older engine)', () => {
   });
 
   test('teacher Nee: digit code, pupil plays, nothing sent', async ({ page, context, mock }) => {
-    await page.goto(SITE() + 'eerste-maand/');
-    await page.click('[data-action="view:teach"]');
+    await page.goto(SITE() + 'eerste-maand/#docent');
     await page.click('[data-action="t-share:nee"]');
     const code = (await page.locator('main').innerText()).match(/Klascode ([2-9]{5})/)[1];
     const p = await context.newPage();
@@ -109,11 +107,27 @@ test.describe('eerste-maand (older engine)', () => {
     expect(link).not.toContain('#');
   });
 
-  // H-EM-ANSWERS (REPORT.md): the readiness review's R3, fixed in the topic engine (#docent route) but open here: from a pupil link,
-  // "Voor de docent" > "Toon antwoorden" > "Ik ben de docent" shows the lock code and every answer. Fails until the engine is fixed.
-  test('a pupil link offers no way to the answers (known bug)', async ({ page }) => {
-    test.fail(true, 'H-EM-ANSWERS');
+  // H-EM-ANSWERS (REPORT.md, fixed 4 Dec 2026): as in the topic engine, the teacher screen, the board and the answers only with #docent
+  // or #bord in the address. Without it the hub has no "Voor de docent" button, also not for the short lesson or the herhaling link.
+  test('a pupil link offers no way to the answers', async ({ page }) => {
+    for (const q of ['?klas=ABCDE', '?les=kort&klas=ABCDE', '?herhaling=1', '']) {
+      await page.goto(SITE() + 'eerste-maand/' + q);
+      await expect(page.locator('main')).toContainText(/Escape 18|Weet je het nog/);
+      await expect(page.locator('[data-action="view:teach"]'), q).toHaveCount(0);
+      await expect(page.locator('[data-action="t-key"]'), q).toHaveCount(0);
+      await expect(page.locator('main'), q).not.toContainText('Code van het slot');
+    }
     await page.goto(SITE() + 'eerste-maand/?klas=ABCDE');
-    await expect(page.locator('[data-action="view:teach"]')).toHaveCount(0, { timeout: 3000 });
+    await page.click('[data-action="view:herh"]');
+    await page.click('header [data-action="view:hub"]');
+    await expect(page.locator('[data-action="view:teach"]')).toHaveCount(0);
+  });
+  test('eerste-maand/#docent: the teacher still reaches the answers and the lock code', async ({ page }) => {
+    await page.goto(SITE() + 'eerste-maand/#docent');
+    await page.click('[data-action="t-key"]');
+    await page.click('[data-action="t-key-ok"]');
+    await expect(page.locator('#t-key-code')).toContainText('1 7 2 5');
+    await page.click('[data-action="view:hub"]');
+    await expect(page.locator('[data-action="view:teach"]')).toHaveCount(1);
   });
 });

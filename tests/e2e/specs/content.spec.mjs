@@ -138,7 +138,7 @@ test('rendered links on lesson start, teacher screen and class report resolve (n
     await teacherStart(page, slug); await checkAll();
   }
   await page.goto(SITE() + 'eerste-maand/'); await checkAll();
-  await page.click('[data-action="view:teach"]'); await checkAll();
+  await page.goto(SITE() + 'eerste-maand/#docent'); await page.waitForSelector('[data-action="t-share:ja"]'); await checkAll();
   await page.goto(SITE() + 'docenten/klasrapport.html'); await checkAll();
   expect(bad).toEqual([]);
 });
