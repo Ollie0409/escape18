@@ -199,6 +199,9 @@ main{display:block}
 .hero h1{max-width:13ch;margin-bottom:.35em}
 .hero h1.long{font-size:var(--step-4);max-width:20ch;line-height:1.1}
 .hero .lede{margin-top:0}
+.trust-line{padding:14px 0;background:var(--surface);border-block:1px solid var(--line-strong)}
+.trust-line p{margin:0;max-width:none;font-size:var(--step--1);color:var(--ink)}
+.trust-line a{font-weight:650;white-space:nowrap}
 .hero-note{margin:16px 0 0;color:var(--muted);font-size:var(--step--1)}
 .hl{background:var(--e18-sun-500);color:var(--e18-sun-ink);padding:0 .12em;border-radius:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:32px 0 0;max-width:560px;border-top:1px solid var(--line)}
@@ -525,6 +528,7 @@ details.more>summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--a
 .e18-select:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
 .ld-steps{margin:12px 0 0;padding-left:1.4em;display:grid;gap:6px;font-size:16px;max-width:none}
 .ld-steps li,.ld-mis li{margin:0}
+.ld-direct{margin:10px 0 0;max-width:none;font-size:16px}
 .ld-url{overflow-wrap:anywhere}
 .ld-links{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;max-width:none}
 .ld-test{margin:12px 0 0;font-size:15px;max-width:none}
@@ -579,6 +583,9 @@ details.more>summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--a
 .cat-meta dt{color:var(--muted)}
 .cat-meta dd{margin:0;font-weight:600}
 .cat-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.cat-mail{margin:2px 0 0;font-size:15px}
+.cat-mail a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.cat-mail a:hover{color:var(--accent-strong)}
 .cat-btns .btn{flex:1 1 auto;min-height:46px;padding:10px 14px;font-size:15.5px;text-align:center;white-space:nowrap}
 .cat-more{display:flex;flex-wrap:wrap;gap:6px 26px;list-style:none;margin:10px 0 0;padding:0;max-width:none}
 .cat-more li{margin:0}
@@ -638,7 +645,7 @@ html:has(.dlg[open]){overflow:hidden}
 :root{--bg:#fff;--tint:#fff;--surface:#fff;--ink:#000;--muted:#333;--line:#bbb;--line-strong:#777;--accent:#000}
 html{font-size:11pt}
 body{background:#fff;color:#000;font-size:11pt;line-height:1.45}
-.top,.status,.foot,.menu,.skip,.tools,.btns,.links,.filters,.btn,.copybtn,.video,video,.stage,.shot,#probeer,[data-e18-demo],.noprint,.cat-ctrl,.cat-filters,.cat-shot,.cat-btns,.dlg{display:none!important}
+.top,.status,.foot,.menu,.skip,.tools,.btns,.links,.filters,.btn,.copybtn,.video,video,.stage,.shot,#probeer,[data-e18-demo],.noprint,.cat-ctrl,.cat-filters,.cat-shot,.cat-btns,.cat-mail,.dlg{display:none!important}
 .cat-rail{overflow:visible;padding:0}.cat-list{display:block;width:auto}.cat-card{display:block;margin:0 0 8pt;break-inside:avoid}
 .section,.section.tight,.page-hero,.tp-hero,.hero{padding:10pt 0;background:none;border:0}
 .night{background:none;color:#000}
