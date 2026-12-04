@@ -39,6 +39,7 @@ for (const [label, url, prep] of [
   // every other page the site serves (added 4 Dec 2026)
   ...['leerlijn.html', 'curriculum.html', 'pilot.html', 'privacy.html', 'onderbouwing.html', 'ouders.html', 'over.html', 'team.html', 'faq.html', 'fondsen.html', '404.html',
     ...fs.readdirSync(new URL('../../../docenten/', import.meta.url)).filter(f => /^leerdoelenkaart-.*\.html$/.test(f)).map(f => 'docenten/' + f), // all cards (21 since 4 Dec 2026)
+    'docenten/observatiekaart.html', // observation card (pilot feedback, 4 Dec 2026)
     'en/lessons.html', 'en/teachers.html', 'en/pilot.html', 'en/privacy.html', 'en/faq.html', 'en/evidence.html', 'en/verzekerd/',
     'toegankelijkheid.html', 'ict-en-privacy.html', // added 4 Dec 2026 (waarde3)
     'voorwaarden.html', 'ict-test.html', // added 4 Dec 2026 (audit-site)
