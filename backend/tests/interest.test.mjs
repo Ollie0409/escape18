@@ -67,7 +67,7 @@ function env(opts = {}) {
     __T: Date.parse('2026-12-03T10:00:00Z')
   };
   vm.createContext(ctx);
-  vm.runInContext(src + '\nnow_ = function () { return new Date(__T); };\nthis.__ = { doPost, purgeInterest_, interestMail_, lessonMap_, INTEREST_PER_HOUR };', ctx);
+  vm.runInContext(src + '\nnow_ = function () { return new Date(__T); };\nthis.__ = { doPost, purgeInterest_, interestMail_, lessonMap_, canonEmail_, INTEREST_PER_HOUR, INTEREST_PER_DAY, INTEREST_REPEAT_H };', ctx);
   const post = body => JSON.parse(ctx.__.doPost({ postData: { contents: JSON.stringify(body) } }).getContent());
   return {
     B: ctx.__, post, mails, fetches, cache, props, sheets,
@@ -157,29 +157,91 @@ test('honeypot filled: answered like a success, nothing stored, nothing sent', (
   assert.equal(E.rows().length, 0);
 });
 
-test('throttle: one mail per address per lesson per 24 hours, also after the 6 h cache is gone', () => {
+test('throttle: the same lesson again within 24 hours is a repeat, also after the 6 h cache is gone', () => {
   const E = env();
   assert.equal(E.post(ask()).sent, true);
   assert.deepEqual(E.post(ask({ email: ' DOCENT@school.nl ' })), { ok: true, sent: false, repeat: true, action: 'interest' });
-  assert.equal(E.post(ask({ lesson: 'route-18' })).sent, true, 'another lesson is a new request');
   assert.equal(E.post(ask({ email: 'collega@school.nl' })).sent, true, 'another address is a new request');
   E.setTime('2026-12-03T17:00:00Z'); E.dropCache('iq:'); // 7 h later: CacheService forgot, the tab remembers
   assert.equal(E.post(ask()).repeat, true);
   E.setTime('2026-12-04T10:30:00Z'); E.dropCache('iq:');
   assert.equal(E.post(ask()).sent, true, 'after 24 h a new mail is fine');
-  assert.equal(E.mails.length, 4);
-  assert.equal(E.rows().length, 4);
+  assert.equal(E.mails.length, 3);
+  assert.equal(E.rows().length, 3, 'a repeat of the same lesson is not stored again');
 });
 
-test('global cap: at most 60 info mails per hour', () => {
+test('one info mail per address per 24 hours across all lessons: another lesson is stored, not mailed', () => {
+  const E = env();
+  assert.equal(E.B.INTEREST_REPEAT_H, 24);
+  assert.equal(E.post(ask()).sent, true);
+  assert.deepEqual(E.post(ask({ lesson: 'route-18', newsletter: true })), { ok: true, sent: false, today: true, action: 'interest' });
+  assert.equal(E.mails.length, 1, 'no second mail to the same address');
+  assert.deepEqual([...E.rows()[1].slice(1)], ['docent@school.nl', 'Het Lyceum', 'route-18', 'ja', 'overgeslagen']);
+  // the same other lesson again: a plain repeat, not stored twice (also after the cache is gone)
+  assert.equal(E.post(ask({ lesson: 'route-18' })).repeat, true);
+  E.setTime('2026-12-03T20:00:00Z'); E.dropCache('iq:');
+  assert.equal(E.post(ask({ lesson: 'route-18' })).repeat, true);
+  for (const lesson of SLUGS.filter(l => l !== 'verzekerd' && l !== 'route-18')) assert.equal(E.post(ask({ lesson })).today, true, lesson);
+  assert.equal(E.mails.length, 1, '17 lessons asked, still one mail');
+  assert.equal(E.rows().length, 17);
+  E.setTime('2026-12-04T10:00:01Z'); E.dropCache('iq:');
+  assert.equal(E.post(ask({ lesson: 'op-kamers' })).sent, true, '24 h after the mail a new mail is fine, also for a lesson stored as overgeslagen');
+  assert.equal(E.post(ask({ lesson: 'route-18' })).today, true, 'and then the window starts again');
+  assert.equal(E.mails.length, 2);
+});
+
+test('a failed mail does not count: the next request for the same address is mailed', () => {
+  const E = env({ mailFails: true });
+  assert.equal(E.post(ask()).error, 'mail');
+  const E2 = env();
+  E2.sheets.events.rows.length = 1;
+  E2.post(ask({ email: 'iemand@school.nl' })); // creates the tab
+  const sh = E2.sheets.interesse;
+  sh.rows.push([new Date('2026-12-03T09:00:00Z'), 'docent@school.nl', '', 'verzekerd', 'nee', 'nee']);
+  assert.equal(E2.post(ask()).sent, true, 'a row with mail_sent nee is no reason to wait');
+});
+
+test('address variants count as one inbox: +tags, Gmail dots, googlemail, upper case', () => {
+  const E = env();
+  assert.equal(E.B.canonEmail_('naam+test@school.nl'), 'naam@school.nl');
+  assert.equal(E.B.canonEmail_('n.a.a.m+x@googlemail.com'), 'naam@gmail.com');
+  assert.equal(E.B.canonEmail_('n.aam@school.nl'), 'n.aam@school.nl', 'dots only ignored for Gmail');
+  assert.equal(E.post(ask({ email: 'Jan.Jansen@gmail.com' })).sent, true);
+  for (const email of ['janjansen@gmail.com', 'jan.jansen+1@gmail.com', 'j.a.n.j.a.n.s.e.n+bom@googlemail.com', 'JANJANSEN+2@GMAIL.COM'])
+    assert.equal(E.post(ask({ email })).sent, false, email);
+  for (const email of ['jan.jansen+3@gmail.com', 'jan.jansen+4@gmail.com'])
+    assert.equal(E.post(ask({ email, lesson: 'op-kamers' })).sent, false, email);
+  assert.equal(E.mails.length, 1);
+  assert.equal(E.mails[0].to, 'jan.jansen@gmail.com', 'the mail goes to the address as typed');
+  assert.equal(E.post(ask({ email: 'jan.jansen@school.nl' })).sent, true, 'another domain is another inbox');
+});
+
+test('global caps: at most 20 info mails per hour and 40 per 24 hours, then busy and nothing stored', () => {
   const E = env({ quota: 1000 });
-  assert.equal(E.B.INTEREST_PER_HOUR, 60);
-  for (let i = 0; i < 60; i++) assert.equal(E.post(ask({ email: 'docent' + i + '@school.nl' })).sent, true, 'mail ' + i);
-  assert.deepEqual(E.post(ask({ email: 'docent60@school.nl' })), { ok: false, error: 'busy', action: 'interest' });
-  assert.equal(E.mails.length, 60);
-  assert.equal(E.rows().length, 60, 'a refused request is not stored');
+  assert.equal(E.B.INTEREST_PER_HOUR, 20);
+  assert.equal(E.B.INTEREST_PER_DAY, 40);
+  const to = k => E.post(ask({ email: 'docent' + k + '@school.nl' }));
+  for (let k = 0; k < 20; k++) assert.equal(to(k).sent, true, 'mail ' + k);
+  assert.deepEqual(to(20), { ok: false, error: 'busy', action: 'interest' });
+  assert.equal(E.rows().length, 20, 'a refused request is not stored');
   E.setTime('2026-12-03T11:00:01Z');
-  assert.equal(E.post(ask({ email: 'docent60@school.nl' })).sent, true, 'next hour works again');
+  for (let k = 20; k < 40; k++) assert.equal(to(k).sent, true, 'hour 2, mail ' + k);
+  E.setTime('2026-12-03T12:00:01Z');
+  assert.deepEqual(to(40), { ok: false, error: 'busy', action: 'interest' }, 'day cap reached, though the hour is new');
+  E.setTime('2026-12-04T09:59:00Z');
+  assert.equal(to(40).error, 'busy', 'still within 24 h of the first mails');
+  E.setTime('2026-12-04T10:00:02Z');
+  assert.equal(to(40).sent, true, '24 h after the first mails there is room again');
+  assert.equal(E.mails.length, 41);
+  assert.equal(E.rows().length, 41);
+});
+
+test('caps leave a request for another lesson alone: it is stored as overgeslagen, no mail needed', () => {
+  const E = env({ quota: 1000 });
+  assert.equal(E.post(ask()).sent, true);
+  for (let k = 1; k < 20; k++) E.post(ask({ email: 'docent' + k + '@school.nl' }));
+  assert.equal(E.post(ask({ email: 'nieuw@school.nl' })).error, 'busy');
+  assert.equal(E.post(ask({ lesson: 'route-18' })).today, true);
 });
 
 test('mail quota nearly used up: busy, the weekly digest keeps its quota', () => {
