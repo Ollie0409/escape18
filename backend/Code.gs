@@ -1,23 +1,43 @@
 /** @OnlyCurrentDoc */
-/* Escape 18 results endpoint, v2.8 (4 Dec 2026: teacher feedback also takes pay (150/300/niet/weetniet), decider (who decides about paying, a role,
+/* Escape 18 results endpoint, v2.9 (4 Dec 2026, privacy audit findings 3, 6, 7, 9 and 10; one deploy brings v2.8 and v2.9 live):
+   - Class summary (doGet action=class): every count under MIN_PAIRS is null (ended, lock.reached/opened, rooms[].started/finished,
+     questions[].n, questions[].hints, questions[].wrong.n), so no count of 0, 1 or 2 pairs leaves the Sheet; the klasrapport shows
+     "minder dan 3".
+   - Pupil events (start, check, answer, room, lock, pupil_feedback, end) are refused without a valid Ja code (a code with four or more
+     digits is a Nee code, no code is GEEN). They are stored only when a teacher_start for that code came in during the last 6 h
+     (CacheService ts:CODE, script property TS as the fallback). Pupil events that come in before their teacher_start (for example when
+     the teacher's first send got lost) wait at most HOLD_SEC in CacheService, never in the Sheet, and go into the Sheet when the
+     teacher_start arrives; otherwise they expire. For now not for the Je eerste maand engines (START_LATE): they send teacher_start
+     only when the class timer starts.
+   - Limits per class code and per session beside the global ones: CLASS_MAX_SESSIONS pupil sessions per code, SESSION_MAX_ROWS rows per
+     session, CLASS_ROWS_PER_MIN rows per code per minute. At most MAX_EVENTS (50) new events are written per request; an older engine
+     that sends up to 200 at once gets ok:false error 'more' for the rest and sends them again (stored ones are dropped by eid), so nothing
+     is lost. All rows of a request go into the Sheet with one setValues under the script lock (the lock every writer uses).
+   - Teacher feedback: decider is either a value of the list DECIDERS or free text; names that maybeName_ finds in worked, notworked and
+     a free-text decider are replaced by "[naam weggehaald]" before they are stored.
+   - dailyJob: purgeText_ and purgeInterest_ each run in their own try before readAll_, so a slow or failing read never stops a wipe;
+     the weekly digest shows the last wipe that worked and the last error.
+   v2.8 (4 Dec 2026: teacher feedback also takes pay (150/300/niet/weetniet), decider (who decides about paying, a role,
    cleaned like free text and wiped after TEXT_DAYS) and quote (may the answer be used as a quote); tab Feedback and the digest show them, the digest
    without the decider text). v2.7 (3 Dec 2026: action "interest" for the button Ik wil meer weten on the website, tab interesse kept 12 months; privacy panel: class summary only up to CLASS_DAYS after the last row of a class; teacher free text
    wiped TEXT_DAYS after receipt by dailyJob; weekly digest without free text; receipt carries v). v2.6 (1 Dec 2026: duplicate events dropped by eid, in doPost via CacheService and when reading). v2.5 (1 Dec 2026: digest flags possible names in teacher feedback; delete reminder from 14 days before 31 Aug 2027). v2.4 (1 Dec 2026: appendRow only, no lost rows under load; delete date 31 Aug 2027). v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
    (Execute as: Me, Who has access: Anyone). Follows /home/claude/e18_dev/LOGGING_SPEC.md plus backend-v2/CLIENT_SPEC.md.
 
    What it does, all without the owner:
-   - doPost: stores anonymous lesson events in the tab "events" (same 7 columns as v1). Every event is checked against a
+   - doPost: stores anonymous lesson events in the tab "events" (8 columns, eid since v2.6). Every event is checked against a
      whitelist per type; unknown types and unknown fields are dropped; teacher free text loses anything that looks like an
-     e-mail address or phone number before it is stored.
+     e-mail address, phone number or (v2.9) name before it is stored. Pupil events only under a Ja code with a teacher_start (v2.9).
    - doGet?action=class&code=XXXXX[&product=escape18-...]: a JSON summary of one class for the teacher screen, only when at
-     least MIN_PAIRS pupil sessions (pairs) took part; never session ids or raw rows. Cached CACHE_SEC seconds, rate limited.
+     least MIN_PAIRS pupil sessions (pairs) took part; never session ids or raw rows, no count under MIN_PAIRS (v2.9). Cached
+     CACHE_SEC seconds, rate limited.
    - doPost with {action:'interest'} (v2.7): a teacher asked for information about one lesson on the website. Checks the e-mail
      address and the lesson (a live slug in lessons.json on the site), stores one row in the tab "interesse" and sends one info
      mail. Never more than one info mail per address per 24 h, whatever the lesson (a request for another lesson within those 24 h
      is stored with mail_sent "overgeslagen" and answered with today:true, so the website shows the links itself), at most
      INTEREST_PER_HOUR info mails per hour and INTEREST_PER_DAY per 24 h in total (then busy: the website shows its mail button).
-   - dailyJob (time trigger, every night): rewrites the tabs Klassen, Vragen, Lessen and Feedback, so the Sheet reads without formulas,
-     and deletes rows in the tab interesse that are older than 12 months.
+   - dailyJob (time trigger, every night): wipes teacher free text older than TEXT_DAYS and deletes rows in the tab interesse that
+     are older than 12 months (each in its own try, first), then rewrites the tabs Klassen, Vragen, Lessen and Feedback, so the Sheet
+     reads without formulas.
    - weeklyDigest (time trigger, Monday 08:00-09:00 Europe/Amsterdam): one plain e-mail to the owner.
    - installTriggers: run once by the owner from the editor (asks for the new permissions). removeTriggers undoes it.
    Functions ending in _ are private (Apps Script hides them from the Run menu). */
@@ -29,17 +49,35 @@ const EID_RE = /^[a-z0-9]{8}$/, EID_TTL = 21600; // 6 h, the CacheService maximu
 const TZ = 'Europe/Amsterdam';
 const MIN_PAIRS = 3;              // fewer pairs in a class: no summary; any number over fewer than this is left out of the summary
 const CACHE_SEC = 60;             // class summaries are cached this long
-const MAX_BODY = 200000, MAX_EVENTS = 200, MAX_DATA = 5000, MAX_TEXT = 500;
+const MAX_BODY = 200000, MAX_DATA = 5000, MAX_TEXT = 500;
+const MAX_IN = 200;               // events read from one request (the engines send up to 200 at once); more are left out
+const MAX_EVENTS = 50;            // v2.9: new events written per request; the rest of a bigger batch gets ok:false 'more' and comes again
 const POST_ROWS_PER_MIN = 6000;   // all classes together; a normal class sends about 30 events per pair per lesson
+// v2.9 limits per class code and per session (privacy audit 4 Dec 2026, findings 9 and 10). Counted in CacheService under the lock.
+const TS_SEC = 21600;             // a teacher_start opens its class code for pupil events for 6 h (the CacheService maximum)
+const HOLD_SEC = 7200;            // pupil events that come before their teacher_start wait at most 2 h in CacheService, never in the Sheet
+const HOLD_CHARS = 90000;         // per session waiting (a CacheService value holds at most 100 kB)
+const CLASS_MAX_SESSIONS = 80;    // pupil sessions per class code in 6 h (Je eerste maand: every pupil alone, a new session per mission)
+const SESSION_MAX_ROWS = 300;     // rows per session in 6 h (a pair sends about 30 to 40 per lesson)
+const CLASS_ROWS_PER_MIN = 1200;  // rows per class code per minute
+const LOCK_MS = 10000;            // doPost waits at most this long for the script lock, then answers busy (the engine sends again)
+// v2.9, for now: the Je eerste maand engines send teacher_start only when the teacher starts the class timer, not when the teacher
+// chooses Ja, so a Ja class that never uses the timer has none. For these products pupil events under a Ja code are stored without a
+// teacher_start (all other checks apply). Remove a product here once its engine sends teacher_start at the Ja choice.
+const START_LATE = ['escape18-eerste-maand', 'escape18-je-eerste-maand-vmbo', 'escape18-je-eerste-maand-a2'];
 const GET_PER_MIN = 600, GET_COMPUTES_PER_MIN = 60;
 const LOW_PCT = 40, LOW_MIN_N = 5, ROOM_LOW_PCT = 30;
 const DELETE_BY = '2027-08-31', DELETE_BY_IF_CONTINUED = '2027-08-31'; // as promised on privacy.html (B5, Olivier 1 Dec 2026: one date)
 const REMIND_DAYS = 14; // the weekly digest shows the delete reminder from two weeks before DELETE_BY
-const BACKEND_V = '2.8';  // in every doPost receipt, so the platform chat can see which version is deployed
+const BACKEND_V = '2.9';  // in every doPost receipt, so the platform chat can see which version is deployed
 const CLASS_DAYS = 30;   // v2.7: the class summary can be requested up to 30 days after the last row of that class, then not
 const TEXT_DAYS = 90;    // v2.7: teacher free text (feedback worked/notworked, v2.8 also decider) is wiped 90 days after receipt (dailyJob)
 const PAY = ['150', '300', 'niet', 'weetniet'];
 const PAY_NL = { '150': '150 euro per jaar', '300': '300 euro per jaar', niet: 'niet', weetniet: 'weet ik niet' }; // v2.8 (4 Dec 2026): feedback.pay, "Zou uw school voor extra's iets willen betalen?" (euro per jaar)
+// v2.9: feedback.decider, "Wie beslist dat op uw school?", as a choice list (the engines still send free text until the list is built;
+// both are accepted, free text without names).
+const DECIDERS = ['teamleider', 'sectie', 'directie', 'ict', 'weetniet'];
+const DECIDER_NL = { teamleider: 'teamleider', sectie: 'sectie', directie: 'directie', ict: 'ICT', weetniet: 'weet ik niet' };
 const SHEET_CELL_LIMIT = 10000000;
 // Our own tests: events before DATA_FROM, class codes starting with TST, and codes listed in the script property TEST_CODES
 // (comma separated) are left out of the tabs and the weekly digest. Nothing is deleted. Script property DATA_FROM overrides the date.
@@ -68,7 +106,7 @@ const TYPES = {
   lock: { f: { opened: vBool_, sec: SEC }, need: ['opened'] },
   pupil_feedback: { f: { fun: vInt_(1, 5), learned: vInt_(1, 5), wish: vOneOf_(WISHES) }, need: ['fun', 'learned'] },
   end: { f: { sec: SEC }, need: [] },
-  feedback: { f: { again: vOrNull_(vOneOf_(['ja', 'twijfel', 'nee'])), used: vOneOf_(['heel', 'kort', 'deels']), pupils: vOrNull_(vInt_(0, 500)), minutes: vOrNull_(vInt_(0, 600)), worked: vText_, notworked: vText_, pay: vOneOf_(PAY), decider: vShort_, quote: vBool_ }, need: [] },
+  feedback: { f: { again: vOrNull_(vOneOf_(['ja', 'twijfel', 'nee'])), used: vOneOf_(['heel', 'kort', 'deels']), pupils: vOrNull_(vInt_(0, 500)), minutes: vOrNull_(vInt_(0, 600)), worked: vText_, notworked: vText_, pay: vOneOf_(PAY), decider: vDecider_, quote: vBool_ }, need: [] },
   plan: { f: { product: vSlug_, when: vOneOf_(WHEN), level: vOneOf_(LEVELS) }, need: ['product', 'when'] },
   reuse: { f: { product: vSlug_, times: vInt_(2, 5), since: vOneOf_(SINCE) }, need: ['product'] }
 };
@@ -83,6 +121,17 @@ function vSlug_(v) { return (typeof v === 'string' && SLUG_RE.test(v)) ? v : und
 function vText_(v) { return typeof v === 'string' ? scrubText_(v) : undefined; }
 // v2.8: feedback.decider, who decides about paying at the school (a role, e.g. "teamleider"); cleaned like free text, at most 120 characters.
 function vShort_(v) { return typeof v === 'string' ? scrubText_(v).slice(0, 120) : undefined; }
+// v2.9: a value of DECIDERS (also typed as "Teamleider", "ICT" or "weet ik niet"), else free text as in v2.8.
+function vDecider_(v) {
+  if (typeof v !== 'string') return undefined;
+  const k = v.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (DECIDERS.indexOf(k) >= 0) return k;
+  if (k === 'weet ik niet') return 'weetniet';
+  return vShort_(v);
+}
+function isDecider_(v) { return DECIDERS.indexOf(v) >= 0; }
+// A Ja code: a valid class code with fewer than four digits (the engines: four or more digits is a Nee code, also after a typo).
+function jaCode_(c) { return CODE_RE.test(c) && (c.match(/[2-9]/g) || []).length < 4; }
 // An option id, ids (multi), or a number entered as an amount. Never free text.
 function vChoice_(v) {
   if (typeof v === 'number') return (isFinite(v) && Math.abs(v) <= 1e7) ? v : undefined;
@@ -117,8 +166,10 @@ function scrubText_(s) {
 }
 
 // v2.5: does a teacher's free text look like it holds a name? Two capitalised words in a row (not common words; de/van/der between
-// them allowed), or a first name
-// from a short list. Only flags; the digest says "mogelijk naam, handmatig wissen" and Olivier wipes it by hand. Pupils send no text.
+// them allowed), or a first name from a short list. v2.9 also: a title (mevrouw, mevr., meneer, dhr., juf, meester ...) or initials
+// followed by a surname ("mevr. el Amrani", "J. de Vries"); the words of a name must be separated by spaces only.
+// v2.5 only flagged (the digest says "mogelijk naam, handmatig wissen"); since v2.9 doPost replaces every name it finds by
+// "[naam weggehaald]" before storing, and the flag is left for rows stored earlier. Pupils send no text.
 const NAME_STOP = ('De Het Een Ik Wij We Zij Ze Hij Die Dit Dat Deze Er Ook Maar En Of Als Toen Want Dus Nog Wel Niet Geen Veel Goed Leuk Mooi Na Bij In ' +
   'Op Voor Met Van Naar Over Door Om Uit Tot Alle Sommige Meeste Leerlingen Klas Kamer Kamers Les Lessen Escape Route Verzekerd Google Chromebook ' +
   'Chromebooks Ja Nee Docent Docenten Havo Vwo Mbo Vmbo Hbo Wo Nederland Nederlands Engels Duits Frans Maandag Dinsdag Woensdag Donderdag Vrijdag ' +
@@ -127,21 +178,64 @@ const FIRST_NAMES = ('Daan Sem Lucas Levi Finn Noah Liam Luuk Milan Jesse Bram T
   'Gijs Stijn Max Mats Jens Teun Hugo Owen Emma Julia Sophie Lotte Lisa Fleur Eva Sara Anna Tess Noor Lieke Isa Fenna Sanne Femke Iris Anouk Esmee ' +
   'Lynn Yara Fatima Amira Zoë Zoe Nina Mila Saar Evi Jasmijn Lina Sofie Elif Ayoub Youssef Ibrahim Rayan Kevin Dennis Mark Jan Pieter Kees Henk ' +
   'Marieke Linda Mariska Ingrid Annemiek').split(' ');
-function maybeName_(text) {
-  const t = String(text || ''); if (!t) return false;
-  const stop = {}; NAME_STOP.forEach(function (w) { stop[w] = true; });
-  const first = {}; FIRST_NAMES.forEach(function (w) { first[w] = true; });
-  const words = t.split(/[^A-Za-zÀ-ÖØ-öø-ÿ'-]+/).filter(Boolean);
+const NAME_TITLES = ('mevrouw mevr mw meneer mnr dhr heer juf juffrouw meester').split(' ');
+const NAME_PARTICLES = ('de van der den ten ter te het el al ben bin da di du la le von').split(' '); // Anne de Vries, mevr. el Amrani
+// The names in a text as [start, end] character spans, in order.
+function nameSpans_(text) {
+  const t = String(text || ''), toks = [], spans = [];
+  if (!t) return spans;
+  const re = /[A-Za-zÀ-ÖØ-öø-ÿ'-]+/g;
+  let m;
+  while ((m = re.exec(t))) toks.push({ w: m[0], a: m.index, b: m.index + m[0].length });
+  const set = function (list) { const o = {}; list.forEach(function (w) { o[w] = true; }); return o; };
+  const stop = set(NAME_STOP), first = set(FIRST_NAMES), title = set(NAME_TITLES), part = set(NAME_PARTICLES);
   const cap = function (w) { return /^[A-ZÀ-ÖØ-Þ][a-zß-öø-ÿ'-]+$/.test(w); };
-  const tussen = { de: 1, van: 1, der: 1, den: 1, ten: 1, ter: 1, te: 1, het: 1 }; // Anne de Vries, Tim van der Berg
-  for (let i = 0; i < words.length; i++) {
-    if (first[words[i]]) return true;
-    if (!cap(words[i]) || stop[words[i]]) continue;
-    let j = i + 1;
-    while (j < words.length && tussen[words[j]]) j++;
-    if (j < words.length && cap(words[j]) && !stop[words[j]]) return true;
+  const gap = function (j) { return t.slice(toks[j - 1].b, toks[j].a); };
+  const initial = function (j) { return /^[A-Z]$/.test(toks[j].w) && t.charAt(toks[j].b) === '.'; };
+  // From token k on: particles and capitalised words separated by spaces. Returns the index of the last capitalised word, or -1.
+  // mode 'title' or 'initial': right after a title or initials, so the first gap may hold the dot ("mevr. el Amrani"); after a title a
+  // common word with a capital also counts ("meneer Goedhart", "juf Mei").
+  const run = function (k, mode) {
+    let last = -1;
+    for (let j = k + 1; j < toks.length; j++) {
+      const g = gap(j), w = toks[j].w, lw = w.toLowerCase();
+      if (!(/^[ \t]{1,3}$/.test(g) || (mode !== 'plain' && j === k + 1 && /^\.[ \t]{0,3}$/.test(g)))) break;
+      if (part[lw]) continue; // trailing particles do not move last
+      if (cap(w) && (mode === 'title' || !stop[w])) { last = j; continue; }
+      break;
+    }
+    return last;
+  };
+  let i = 0;
+  while (i < toks.length) {
+    const w = toks[i].w, lw = w.toLowerCase();
+    let from = -1, to = -1;
+    if (title[lw] && (i + 1 < toks.length)) { const e = run(i, 'title'); if (e >= 0) { from = i + 1; to = e; } }
+    if (from < 0 && initial(i)) {
+      let k = i;
+      while (k + 1 < toks.length && initial(k + 1) && /^\.[ \t]?$/.test(gap(k + 1))) k++;
+      const e = run(k, 'initial'); if (e >= 0) { from = i; to = e; }
+    }
+    if (from < 0 && first[w]) { const e = run(i, 'plain'); from = i; to = e >= 0 ? e : i; }
+    if (from < 0 && cap(w) && !stop[w]) { const e = run(i, 'plain'); if (e >= 0) { from = i; to = e; } }
+    if (from >= 0) { spans.push([toks[from].a, toks[to].b]); i = to + 1; } else i++;
   }
-  return false;
+  return spans;
+}
+function maybeName_(text) { return nameSpans_(text).length > 0; }
+// v2.9: every name nameSpans_ finds becomes "[naam weggehaald]".
+function stripNames_(text) {
+  const s = String(text || ''), spans = nameSpans_(s);
+  let out = s;
+  for (let k = spans.length - 1; k >= 0; k--) out = out.slice(0, spans[k][0]) + '[naam weggehaald]' + out.slice(spans[k][1]);
+  return out;
+}
+// v2.9, doPost only (not when reading rows back, so a name in an older row keeps its flag in the digest): names out of the teacher's text.
+function noNames_(d) {
+  ['worked', 'notworked', 'decider'].forEach(function (k) {
+    if (typeof d[k] !== 'string' || !d[k] || (k === 'decider' && isDecider_(d[k]))) return;
+    d[k] = stripNames_(d[k]).slice(0, k === 'decider' ? 120 : MAX_TEXT);
+  });
 }
 
 // One raw event (from a client, or a row read back) to a clean one, or null. why (optional) gets the reason.
@@ -178,25 +272,45 @@ function doPost(e) {
   let body;
   try { body = JSON.parse(raw); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
   if (body && typeof body === 'object' && !Array.isArray(body) && body.action === 'interest') return json_(interest_(body)); // v2.7
-  const list = (Array.isArray(body) ? body : [body]).slice(0, MAX_EVENTS);
-  const t = now_(), rows = [], ignored = {};
-  let nIgnored = 0;
+  const list = (Array.isArray(body) ? body : [body]).slice(0, MAX_IN);
+  const t = now_(), rows = [], ignored = {}, notes = {};
+  const refuse = function (r, n) { ignored[r] = (ignored[r] || 0) + (n || 1); };
+  const note = function (r, n) { notes[r] = (notes[r] || 0) + (n || 1); };
   list.forEach(function (x) {
     const why = {}, ev = cleanEvent_(x, why);
-    let d = ev ? JSON.stringify(ev.data) : '';
-    if (ev && d.length > MAX_DATA) { why.r = ev.type + ': te groot'; d = ''; }
-    if (!ev || !d) { nIgnored++; ignored[why.r] = (ignored[why.r] || 0) + 1; return; }
+    if (!ev) return refuse(why.r);
+    // v2.9: pupil events only under a Ja code. The engines never send them under a Nee code (four or more digits) or without a code;
+    // the server now checks it too.
+    if (PUPIL_TYPES.indexOf(ev.type) >= 0 && !jaCode_(ev.cls)) return refuse(ev.cls === 'GEEN' ? 'leerling zonder klascode' : 'leerling met Nee-code');
+    if (ev.type === 'feedback') noNames_(ev.data); // v2.9
+    const d = JSON.stringify(ev.data);
+    if (d.length > MAX_DATA) return refuse(ev.type + ': te groot');
     rows.push([t, ev.type, ev.product, ev.version, ev.cls, ev.session, d, ev.eid]);
   });
-  // v2.4 (1 Dec 2026): appendRow only. v2.3 mixed a locked getLastRow()+setValues with an unlocked appendRow fallback after a
-  // 20 s lock timeout; under load (5 classes, about 4 requests per second) the locked writer overwrote rows appended meanwhile
-  // (pre-flight 1 Dec: 333 of 1801 events lost, 96 empty rows). appendRow is atomic per row and needs no lock; columns B:F are
-  // plain text once (ensureTextColumns_), so class codes like 23456 and session ids stay text.
   // v2.6: the engine keeps an event until a send is answered with ok:true and then sends it again, so a repeat arrives whenever an
   // answer got lost. Repeats are dropped by eid: here for 6 h (CacheService), and later when reading (rowsToEvents_ with seen).
-  // The answer is the receipt for the whole batch: ok:true only when every new event is in the Sheet.
-  if (nIgnored) noteIgnored_(ignored);
-  const cache = CacheService.getScriptCache(), keys = rows.map(function (r) { return r[7] ? 'eid:' + r[7] : ''; }).filter(Boolean);
+  // The answer is the receipt for the whole batch: ok:true only when every new event is in the Sheet, waits for its teacher_start
+  // (v2.9, held) or was refused for good (ignored). ok:false (busy, more) means: send the batch again.
+  // v2.9 (4 Dec 2026): one setValues per request under the script lock, which every writer of the tab events uses (doPost,
+  // purgeText_, scrubStoredText_). v2.4 went to appendRow because v2.3 mixed a locked writer with an unlocked appendRow fallback;
+  // with one lock for all writers the locked getLastRow()+setValues is safe, and a request of 50 rows is one call instead of 50.
+  let res;
+  if (!rows.length) res = { ok: true, stored: 0, dup: 0 };
+  else {
+    const lock = LockService.getScriptLock();
+    if (!lock.tryLock(LOCK_MS)) res = { ok: false, error: 'busy' };
+    else { try { res = storeRows_(rows, refuse, note); } finally { lock.releaseLock(); } }
+  }
+  const nIgnored = Object.keys(ignored).reduce(function (a, k) { return a + ignored[k]; }, 0);
+  if (nIgnored || Object.keys(notes).length) noteIgnored_(Object.assign({}, ignored, notes));
+  res.ignored = nIgnored; res.v = BACKEND_V;
+  return json_(res);
+}
+
+// Under the script lock. rows: clean rows of one request. Returns the receipt (without ignored and v).
+function storeRows_(rows, refuse, note) {
+  const cache = CacheService.getScriptCache(), m = minute_();
+  const keys = rows.map(function (r) { return r[7] ? 'eid:' + r[7] : ''; }).filter(Boolean);
   const known = keys.length ? cache.getAll(keys) : {}, inBatch = {};
   let nDup = 0;
   const fresh = rows.filter(function (r) {
@@ -204,15 +318,141 @@ function doPost(e) {
     if (known['eid:' + k] || inBatch[k]) { nDup++; return false; }
     inBatch[k] = true; return true;
   });
-  if (!fresh.length) return json_({ ok: true, stored: 0, dup: nDup, ignored: nIgnored, v: BACKEND_V });
-  if (!allowRows_(fresh.length)) { noteIgnored_({ 'te veel per minuut': fresh.length }); return json_({ ok: false, error: 'busy', ignored: nIgnored }); }
+  // v2.9: at most MAX_EVENTS new events per request. The rest is answered with ok:false 'more'; the engine sends the batch again,
+  // the events handled now are dropped as repeats, and the next MAX_EVENTS go in.
+  const more = Math.max(0, fresh.length - MAX_EVENTS);
+  if (more) fresh.splice(MAX_EVENTS);
+  if (!fresh.length) return { ok: true, stored: 0, dup: nDup };
+  const codes = uniq_(fresh.map(function (r) { return r[4]; }).filter(function (c) { return c !== 'GEEN'; }));
+  const sessions = uniq_(fresh.map(function (r) { return r[5]; }));
+  let want = sessions.map(function (s) { return 'sr:' + s; });
+  codes.forEach(function (c) { want = want.concat(['ts:' + c, 'cs:' + c, 'cr:' + c + ':' + m, 'hs:' + c]); });
+  const C = cache.getAll(want);
+  // Per class code per minute: over the limit the request waits (busy), like the global limit.
+  const perCode = {};
+  fresh.forEach(function (r) { if (r[4] !== 'GEEN') perCode[r[4]] = (perCode[r[4]] || 0) + 1; });
+  const over = Object.keys(perCode).filter(function (c) { return Number(C['cr:' + c + ':' + m] || 0) + perCode[c] > CLASS_ROWS_PER_MIN; });
+  if (over.length) { note('te veel per klas per minuut', fresh.length); return { ok: false, error: 'busy', dup: nDup }; }
+  // Codes open for pupil events: a teacher_start in the last TS_SEC, or one in this request. CacheService first; it may drop a key
+  // early, so the script property TS (one read, only when a code with pupil events is not in the cache) is the fallback.
+  const open = {}, nowMs = now_().getTime();
+  codes.forEach(function (c) { if (C['ts:' + c]) open[c] = true; });
+  fresh.forEach(function (r) { if (r[1] === 'teacher_start' && r[4] !== 'GEEN') open[r[4]] = true; });
+  const late = function (r) { return START_LATE.indexOf(r[2]) >= 0; };
+  const missing = uniq_(fresh.filter(function (r) { return PUPIL_TYPES.indexOf(r[1]) >= 0 && !open[r[4]] && !late(r); }).map(function (r) { return r[4]; }));
+  if (missing.length) {
+    const P = tsRead_();
+    missing.forEach(function (c) {
+      const left = Math.floor(((P[c] || 0) + TS_SEC * 1000 - nowMs) / 1000);
+      if (left > 0) { open[c] = true; cache.put('ts:' + c, String(P[c]), left); }
+    });
+  }
+  // Per session at most SESSION_MAX_ROWS rows, per class code at most CLASS_MAX_SESSIONS pupil sessions. Pupil events of a code that
+  // is not open wait for its teacher_start (never in the Sheet before it).
+  const sr = {}, cs = {}, take = [], wait = [];
+  fresh.forEach(function (r) {
+    const s = r[5], c = r[4], pupil = PUPIL_TYPES.indexOf(r[1]) >= 0;
+    const n = sr[s] != null ? sr[s] : Number(C['sr:' + s] || 0);
+    if (n >= SESSION_MAX_ROWS) return refuse('te veel regels per sessie');
+    if (pupil) {
+      const L = cs[c] || (cs[c] = listOf_(C['cs:' + c]));
+      if (L.indexOf(s) < 0) { if (L.length >= CLASS_MAX_SESSIONS) return refuse('te veel sessies per klas'); L.push(s); }
+    }
+    sr[s] = n + 1;
+    (pupil && !open[c] && !late(r) ? wait : take).push(r);
+  });
+  // A teacher_start in this request brings the pupil events that waited for it.
+  const starts = uniq_(take.filter(function (r) { return r[1] === 'teacher_start' && r[4] !== 'GEEN'; }).map(function (r) { return r[4]; }));
+  const rel = heldRows_(cache, C, starts);
+  const out = take.concat(rel.rows);
+  if (out.length && !allowRows_(out.length)) { note('te veel per minuut', out.length); return { ok: false, error: 'busy', dup: nDup }; }
+  if (out.length) writeRows_(out);
+  const held = wait.length ? holdRows_(cache, wait, refuse) : 0;
+  // Remember what this request handled: every eid (stored, waiting or refused for good, so a resend never counts twice and never
+  // blocks the next events), the teacher_starts and the counters.
+  const put = {};
+  fresh.forEach(function (r) { if (r[7]) put['eid:' + r[7]] = '1'; });
+  Object.keys(sr).forEach(function (s) { put['sr:' + s] = String(sr[s]); });
+  Object.keys(cs).forEach(function (c) { put['cs:' + c] = JSON.stringify(cs[c]); });
+  cache.putAll(put, EID_TTL);
+  if (starts.length) { const ts = {}; starts.forEach(function (c) { ts['ts:' + c] = String(nowMs); }); cache.putAll(ts, TS_SEC); tsWrite_(starts, nowMs); }
+  Object.keys(perCode).forEach(function (c) { cache.put('cr:' + c + ':' + m, String(Number(C['cr:' + c + ':' + m] || 0) + perCode[c]), 120); });
+  if (rel.keys.length) cache.removeAll(rel.keys);
+  const res = { ok: !more, stored: out.length, held: held, dup: nDup };
+  if (more) { res.error = 'more'; res.left = more; }
+  return res;
+}
+
+// v2.9: pupil events that came before the teacher_start of their class code, per code and session in CacheService (HOLD_SEC), never
+// in the Sheet. hs:CODE lists the sessions, h:CODE:SESSION holds the rows (time as ISO text). Returns how many rows wait now.
+function holdRows_(cache, wait, refuse) {
+  const by = {};
+  wait.forEach(function (r) { const k = 'h:' + r[4] + ':' + r[5]; (by[k] = by[k] || []).push(r); });
+  const ks = Object.keys(by), codes = uniq_(wait.map(function (r) { return r[4]; }));
+  const old = cache.getAll(ks.concat(codes.map(function (c) { return 'hs:' + c; })));
+  const put = {};
+  let n = 0;
+  ks.forEach(function (k) {
+    const list = listOf_(old[k]);
+    by[k].forEach(function (r) {
+      const row = [r[0].toISOString()].concat(r.slice(1));
+      if (JSON.stringify(list).length + JSON.stringify(row).length + 1 > HOLD_CHARS) return refuse('wachtrij docentstart vol');
+      list.push(row); n++;
+    });
+    put[k] = JSON.stringify(list);
+  });
+  codes.forEach(function (c) {
+    const L = listOf_(old['hs:' + c]);
+    wait.forEach(function (r) { if (r[4] === c && L.indexOf(r[5]) < 0) L.push(r[5]); });
+    put['hs:' + c] = JSON.stringify(L);
+  });
+  cache.putAll(put, HOLD_SEC);
+  return n;
+}
+// The waiting rows of these class codes (C holds hs:CODE), as Sheet rows, and the cache keys to remove once they are written.
+function heldRows_(cache, C, codes) {
+  const out = { rows: [], keys: [] };
+  codes.forEach(function (c) {
+    const ss = listOf_(C['hs:' + c]);
+    if (!ss.length) return;
+    const ks = ss.map(function (s) { return 'h:' + c + ':' + s; }), vals = cache.getAll(ks);
+    ks.forEach(function (k) {
+      listOf_(vals[k]).forEach(function (row) {
+        const d = Array.isArray(row) && row.length === HEAD.length ? toDate_(row[0]) : null;
+        if (d) out.rows.push([d].concat(row.slice(1)));
+      });
+    });
+    out.keys = out.keys.concat(ks, ['hs:' + c]);
+  });
+  return out;
+}
+// All rows of a request in one call, below the last row. Only under the script lock. Columns B:F and H are plain text
+// (ensureTextColumns_), so class codes like 23456 and session ids stay text.
+function writeRows_(rows) {
   const sh = eventsSheet_();
   ensureTextColumns_(sh);
-  fresh.forEach(function (r) { sh.appendRow(r); });
-  const put = {}; fresh.forEach(function (r) { if (r[7]) put['eid:' + r[7]] = '1'; });
-  if (Object.keys(put).length) cache.putAll(put, EID_TTL);
-  return json_({ ok: true, stored: fresh.length, dup: nDup, ignored: nIgnored, v: BACKEND_V });
+  const from = sh.getLastRow() + 1, need = from + rows.length - 1, max = sh.getMaxRows();
+  if (need > max) sh.insertRowsAfter(max, need - max);
+  sh.getRange(from, 1, rows.length, HEAD.length).setValues(rows);
+  SpreadsheetApp.flush(); // written before the lock is released, so the next writer sees the new last row
 }
+// Script property TS: {code: time of the last teacher_start} for the last TS_SEC, newest first within 8000 characters (a property holds
+// 9 kB). The fallback for the ts:CODE keys in CacheService.
+function tsRead_() {
+  try { const o = JSON.parse(PropertiesService.getScriptProperties().getProperty('TS') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; }
+}
+function tsWrite_(codes, nowMs) {
+  try {
+    const o = tsRead_(), cut = nowMs - TS_SEC * 1000;
+    Object.keys(o).forEach(function (k) { if (!(o[k] > cut)) delete o[k]; });
+    codes.forEach(function (c) { o[c] = nowMs; });
+    const keys = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; });
+    while (keys.length && JSON.stringify(o).length > 8000) delete o[keys.pop()];
+    PropertiesService.getScriptProperties().setProperty('TS', JSON.stringify(o));
+  } catch (e) { /* the cache key is enough; the property is only a fallback */ }
+}
+function listOf_(s) { try { const a = JSON.parse(s || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function uniq_(xs) { const o = {}, out = []; xs.forEach(function (x) { if (!o[x]) { o[x] = true; out.push(x); } }); return out; }
 
 function ensureTextColumns_(sh) {
   const props = PropertiesService.getScriptProperties();
@@ -492,7 +732,9 @@ function classSummary_(A, code, product) {
     if (!C || x.sessions.size > C.sessions.size) C = x;
   });
   if (!C || C.sessions.size < MIN_PAIRS) return { enough: false };
-  const s = classStats_(C), ok = function (n) { return n >= MIN_PAIRS; };
+  // v2.9 (privacy audit finding 3): no count under MIN_PAIRS leaves the Sheet, also not 0. cnt gives null, the klasrapport shows
+  // "minder dan 3". Means, percentages and medians were already only given from MIN_PAIRS pairs.
+  const s = classStats_(C), ok = function (n) { return n >= MIN_PAIRS; }, cnt = function (n) { return n >= MIN_PAIRS ? n : null; };
   const rooms = roomsOf_(A, C.product).map(function (R) {
     let started = 0, finished = 0;
     const secs = [];
@@ -502,19 +744,19 @@ function classSummary_(A, code, product) {
     });
     const qs = questionsOf_(A, C.product, R.room).map(function (Q) {
       const w = topWrong_(Q), k = ok(Q.n);
-      return { q: Q.q, n: Q.n, firstRight: k ? pct_(Q.fr, Q.n) : null, wrong: k && w ? { choice: w.v, n: w.n } : null, hints: k ? Q.hints : null, medianSec: k ? median_(Q.secs) : null };
+      return { q: Q.q, n: cnt(Q.n), firstRight: k ? pct_(Q.fr, Q.n) : null, wrong: k && w ? { choice: w.v, n: cnt(w.n) } : null, hints: k ? cnt(Q.hints) : null, medianSec: k ? median_(Q.secs) : null };
     });
     let hardest = null;
     qs.forEach(function (q) { if (q.firstRight != null && (hardest === null || q.firstRight < hardest.firstRight)) hardest = q; });
     const known = qs.filter(function (q) { return q.firstRight != null; });
-    return { room: R.room, started: started, finished: finished, medianSec: ok(secs.length) ? median_(secs) : null, hardest: hardest ? hardest.q : null,
+    return { room: R.room, started: cnt(started), finished: cnt(finished), medianSec: ok(secs.length) ? median_(secs) : null, hardest: hardest ? hardest.q : null,
       firstRight: known.length ? Math.round(known.reduce(function (a, q) { return a + q.firstRight; }, 0) / known.length) : null, questions: qs };
   });
   let startWith = null;
   rooms.forEach(function (R) { if (R.firstRight != null && (startWith === null || R.firstRight < startWith.firstRight)) startWith = R; });
   return {
     enough: true, code: code, product: C.product, updated: now_().toISOString(), minPairs: MIN_PAIRS,
-    pairs: s.pairs, ended: s.ended, lock: { reached: s.lockReached, opened: s.lockOpened },
+    pairs: s.pairs, ended: cnt(s.ended), lock: { reached: cnt(s.lockReached), opened: cnt(s.lockOpened) },
     check: {
       start: ok(s.nStart) ? { n: s.nStart, mean: s.startMean, max: s.max } : null,
       end: ok(s.nEnd) ? { n: s.nEnd, mean: s.endMean, max: s.max } : null,
@@ -678,12 +920,32 @@ function readAll_(since) {
 
 // ---------- daily job: readable tabs ----------
 function dailyJob() {
-  purgeText_(); // v2.7: first wipe teacher free text older than TEXT_DAYS, so the Feedback tab written below no longer shows it
+  // v2.9: both wipes first, each in its own try. v2.8 ran purgeInterest_ after readAll_ and writeTabs_, so a read that hit the 6 minute
+  // limit of a run silently skipped it. purgeText_ also runs before the Feedback tab is written, so that tab no longer shows wiped text.
+  const props = PropertiesService.getScriptProperties();
+  wipe_(props, 'wipeText', purgeText_);
+  wipe_(props, 'wipeInterest', purgeInterest_);
   const A = readAll_(null);
   writeTabs_(A);
-  try { purgeInterest_(); } catch (e) { Logger.log('purgeInterest_: ' + e); } // v2.7: never stops the daily tabs
-  PropertiesService.getScriptProperties().setProperty('lastDaily', now_().toISOString());
+  props.setProperty('lastDaily', now_().toISOString());
   return A;
+}
+// Runs one wipe; keeps the time and count of the last one that worked (<name>Ok) and the last error (<name>Err, '' after a success),
+// for the weekly digest.
+function wipe_(props, name, fn) {
+  try {
+    const n = fn();
+    props.setProperty(name + 'Ok', now_().toISOString() + ' ' + n);
+    props.setProperty(name + 'Err', '');
+  } catch (e) {
+    try { props.setProperty(name + 'Err', now_().toISOString() + ' ' + String(e && e.message || e).slice(0, 200)); } catch (e2) { /* nothing more to do */ }
+    try { Logger.log(name + ': ' + e); } catch (e3) { /* no log in tests */ }
+  }
+}
+// The wipe status for the digest: { text: {ok, err}, interest: {ok, err} } from the script properties.
+function wipeStatus_(props) {
+  const one = function (name) { return { ok: props.getProperty(name + 'Ok') || '', err: props.getProperty(name + 'Err') || '' }; };
+  return { text: one('wipeText'), interest: one('wipeInterest') };
 }
 
 function writeTabs_(A) {
@@ -735,7 +997,7 @@ function writeTabs_(A) {
   // Feedback: the teacher forms, newest first (texts were already cleaned of e-mail addresses and phone numbers).
   const fb = A.feedback.slice().sort(function (a, b) { return b.t - a.t; }).map(function (f) {
     return [f.t, short(f.product), f.cls, f.again, f.used, f.pupils, f.minutes, safeCell_(f.worked), safeCell_(f.notworked),
-      PAY_NL[f.pay] || '', safeCell_(f.decider), f.quote ? 'ja' : '', f.name ? 'mogelijk naam, handmatig wissen (events rij ' + f.row + ')' : ''];
+      PAY_NL[f.pay] || '', isDecider_(f.decider) ? DECIDER_NL[f.decider] : safeCell_(f.decider), f.quote ? 'ja' : '', f.name ? 'mogelijk naam, handmatig wissen (events rij ' + f.row + ')' : ''];
   });
   writeTab_(ss, 'Feedback', ['ontvangen', 'les', 'klas', 'nog eens?', 'gebruikt', 'leerlingen', 'minuten', 'wat werkte', 'wat werkte niet', 'betalen voor extra\'s', 'wie beslist', 'citaat mag', 'controle'], fb, [3], stamp);
 }
@@ -821,13 +1083,13 @@ function sendDigest_(test) {
   let to = props.getProperty('DIGEST_TO');
   if (!to) { to = Session.getEffectiveUser().getEmail(); if (to) props.setProperty('DIGEST_TO', to); }
   if (!to) throw new Error('Geen e-mailadres voor het weekoverzicht. Draai installTriggers opnieuw.');
-  const D = digest_(A, since, nowD, test, readIgnored_(props, nowD));
+  const D = digest_(A, since, nowD, test, readIgnored_(props, nowD), wipeStatus_(props));
   MailApp.sendEmail({ to: to, subject: D.subject, body: D.body, name: 'Escape 18' });
   if (!test) props.setProperty('lastDigest', nowD.toISOString());
   return D;
 }
 
-function digest_(A, since, nowD, test, ignored) {
+function digest_(A, since, nowD, test, ignored, wipes) {
   const short = function (p) { return String(p).replace(/^escape18-/, ''); };
   const L = [], newClasses = [], isNew = function (t) { return t >= since; };
   A.classes.forEach(function (C) { if (C.cls !== 'GEEN' && isNew(C.first)) newClasses.push(C); });
@@ -899,9 +1161,9 @@ function digest_(A, since, nowD, test, ignored) {
     fbNew.forEach(function (f) {
       L.push('- ' + dateNl_(f.t) + ', ' + short(f.product) + (f.cls !== 'GEEN' ? ', klas ' + f.cls : '') + ': nog eens ' + (f.again || '?') + ', gebruikt ' + (f.used || '?') +
         (f.pupils !== '' ? ', ' + f.pupils + ' leerlingen' : '') + (f.minutes !== '' ? ', ' + f.minutes + ' minuten' : '') +
-        (f.pay ? ', betalen: ' + PAY_NL[f.pay] : '') + (f.quote ? ', citaat mag' : '') +
+        (f.pay ? ', betalen: ' + PAY_NL[f.pay] : '') + (isDecider_(f.decider) ? ', beslist: ' + DECIDER_NL[f.decider] : '') + (f.quote ? ', citaat mag' : '') +
         (f.name ? ' [mogelijk naam, handmatig wissen: tab events, rij ' + f.row + ']' : ''));
-      if (f.worked || f.notworked || f.decider) L.push('  Met tekst: lees die in de tab Feedback (wordt ' + TEXT_DAYS + ' dagen na ontvangst gewist).'); // v2.7: no free text in the mailbox
+      if (f.worked || f.notworked || (f.decider && !isDecider_(f.decider))) L.push('  Met tekst: lees die in de tab Feedback (wordt ' + TEXT_DAYS + ' dagen na ontvangst gewist).'); // v2.7: no free text in the mailbox
     });
     L.push('');
   }
@@ -919,6 +1181,16 @@ function digest_(A, since, nowD, test, ignored) {
   L.push('- Docentfeedback met mogelijk een naam: ' + (named.length ? named.length + ' (tab events, rij ' + named.map(function (f) { return f.row; }).join(', ') + '); handmatig wissen.' : 'geen.'));
   const ign = Object.keys(ignored || {});
   L.push('- Geweigerde events, afgelopen 7 dagen: ' + (ign.length ? ign.map(function (k) { return k + ' ' + ignored[k]; }).join(', ') : 'geen') + '.');
+  if (wipes) { // v2.9: did the nightly wipes run?
+    const split = function (x) { const v = String(x || ''), i = v.indexOf(' '), d = toDate_(i < 0 ? v : v.slice(0, i)); return { d: d, rest: i < 0 ? '' : v.slice(i + 1) }; };
+    const when = function (x) { const o = split(x); return o.d ? 'op ' + dateNl_(o.d) + ' (' + (o.rest || '0') + ' gewist)' : 'nog nooit'; };
+    L.push('- Automatisch wissen, laatst gelukt: tekst ouder dan ' + TEXT_DAYS + ' dagen ' + when(wipes.text.ok) + '; tab interesse ouder dan ' + INTEREST_KEEP_MONTHS + ' maanden ' + when(wipes.interest.ok) + '.');
+    [['de tekst', wipes.text.err], ['de tab interesse', wipes.interest.err]].forEach(function (x) {
+      if (!x[1]) return;
+      const o = split(x[1]);
+      L.push('- LET OP: wissen van ' + x[0] + ' mislukte' + (o.d ? ' op ' + dateNl_(o.d) : '') + ': ' + (o.rest || x[1]) + '. Draai dailyJob in Apps Script en kijk bij Uitvoeringen.');
+    });
+  }
   if (daysLeft > REMIND_DAYS) L.push('- Bewaartermijn: alles verwijderen uiterlijk op ' + dateNl_(new Date(DELETE_BY + 'T12:00:00Z')) + ' (nog ' + daysLeft + ' dagen).');
   L.push('');
   L.push('Details: tabs Klassen, Vragen, Lessen en Feedback in ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
@@ -951,7 +1223,8 @@ function removeTriggers() {
   Logger.log(n + ' triggers verwijderd.');
   return n;
 }
-// v2.7: teacher free text (feedback worked/notworked) older than TEXT_DAYS is wiped in the tab events (safe to run again).
+// v2.7: teacher free text (feedback worked/notworked, v2.8 decider) older than TEXT_DAYS is wiped in the tab events (safe to run again).
+// v2.9: a decider from the list DECIDERS is a choice, not text, and stays.
 function purgeText_() {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
   const last = sh ? sh.getLastRow() : 0;
@@ -968,8 +1241,9 @@ function purgeText_() {
       if (!t || t.getTime() > cutoff) continue;
       let d;
       try { d = JSON.parse(data[i][0]); } catch (e) { continue; }
-      if (!d || typeof d !== 'object' || (!d.worked && !d.notworked && !d.decider)) continue;
-      ['worked', 'notworked', 'decider'].forEach(function (k) { if (typeof d[k] === 'string') d[k] = ''; });
+      const free = function (k) { return typeof d[k] === 'string' && d[k] !== '' && !(k === 'decider' && isDecider_(d[k])); };
+      if (!d || typeof d !== 'object' || !['worked', 'notworked', 'decider'].some(free)) continue;
+      ['worked', 'notworked', 'decider'].forEach(function (k) { if (free(k)) d[k] = ''; });
       sh.getRange(2 + i, 7).setValue(JSON.stringify(d)); wiped++;
     }
   } finally { lock.releaseLock(); }

@@ -80,6 +80,8 @@ test('answers lost on the way back: the engine resends and the backend counts ea
 // fulfilled redirect (Chromium fails the fetch, Firefox sends the follow-up to the network, where the trap proxy refused it). See REPORT.md.
 
 test('rows queued on an earlier page load (e18q) are sent on the next load, once', async ({ page, mock }) => {
+  // Code.gs v2.9 stores pupil events only after a teacher_start for their class code (in the last 6 h): the teacher started class QUEUE.
+  mock.backend.post(JSON.stringify([{ type: 'teacher_start', product: 'escape18-route-18', version: 'v', class: 'QUEUE', session: 'Teacher001', eid: 'teachq01', data: { variant: 'basis' } }]));
   await page.goto(SITE() + 'route-18/');
   const old = [0, 1, 2].map(i => ({ type: 'room', product: 'escape18-route-18', version: 'old', class: 'QUEUE', session: 'OldSessn01', eid: 'oldeid0' + i, data: { room: 'kaart', sec: 100 + i }, _t: Date.now() - 600000 }));
   old.push({ type: 'end', product: 'escape18-route-18', version: 'older', class: 'QUEUE', session: 'OldSessn01', data: { sec: 1500 } }); // from before eids
@@ -87,7 +89,7 @@ test('rows queued on an earlier page load (e18q) are sent on the next load, once
   expect(mock.posts()).toHaveLength(0);
   await page.goto(SITE() + 'verzekerd/'); // any lesson page on this device
   await waitQueueEmpty(page, 30000);
-  const ev = mock.backend.events();
+  const ev = mock.backend.events().filter(e => e.type !== 'teacher_start');
   expect(ev.map(e => e.type).sort()).toEqual(['end', 'room', 'room', 'room']);
   expect(ev.every(e => /^[a-z0-9]{8}$/.test(e.eid))).toBe(true);
   expect(ev.find(e => e.type === 'end').eid, 'an event from before eids gets one').toMatch(/^[a-z0-9]{8}$/);
