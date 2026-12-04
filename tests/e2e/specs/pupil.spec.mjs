@@ -215,9 +215,9 @@ for (const slug of PILOTS) {
       const ans = pupilEvents(mock).filter(e => e.type === 'answer');
       expect(ans).toHaveLength(nQ(L));
       expect(new Set(ans.map(e => e.data.q)).size).toBe(nQ(L));
-      // L-DOUBLETAP (REPORT.md): at some widths the second tap lands on a source link under the finger and opens an official site in a new tab.
-      for (const u of watch.external) expect(u).toMatch(/^https:\/\/(www\.)?[a-z0-9.-]+\.nl\//);
-      if (watch.external.length) test.info().annotations.push({ type: 'known-issue', description: 'L-DOUBLETAP: ' + watch.external.length + ' source link(s) opened by a double tap' });
+      // L-DOUBLETAP (REPORT.md, fixed 4 Dec 2026 by the lesson factory): links in the feedback card ignore taps for 500 ms after an answer,
+      // so a double tap on the right answer opens no source link.
+      expect(watch.external, 'L-DOUBLETAP: source link(s) opened by a double tap').toEqual([]);
     }); });
 
     test(`"We stoppen" before the lock: end check and end screen still work`, async ({ page, context, mock }) => {

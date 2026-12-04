@@ -131,6 +131,24 @@ test.describe('eerste-maand (older engine)', () => {
     await expect(page.locator('[data-action="t-share:ja"]')).toHaveCount(0);
     await expect(page.locator('[data-action="view:teach"]')).toHaveCount(0);
   });
+  // 4 Dec 2026: the feedback for Escape 18 asks about paying for extras, who decides and the quote; after sending a share line (no class code).
+  test('eerste-maand feedback: pay, decider and quote are sent; the share line has no class code', async ({ page, mock }) => {
+    await page.goto(SITE() + 'eerste-maand/#docent');
+    await page.click('[data-action="t-share:ja"]');
+    await page.locator('#t-vs-pay').evaluate(el => { const d = el.closest('details'); if (d) d.open = true; });
+    await page.selectOption('#t-vs-pay', 'weetniet');
+    await page.fill('#t-vs-decider', 'de sectie economie');
+    await page.check('#t-vs-quote');
+    await page.click('[data-action="t-fb-send"]');
+    await expect(page.locator('#t-fb-share a')).toBeVisible();
+    await waitQueueEmpty(page);
+    const fb = mock.backend.events().filter(e => e.type === 'feedback');
+    expect(fb).toHaveLength(1);
+    expect([fb[0].data.pay, fb[0].data.decider, fb[0].data.quote]).toEqual(['weetniet', 'de sectie economie', true]);
+    const body = decodeURIComponent((await page.locator('#t-fb-share a').getAttribute('href')).split('body=')[1]);
+    expect(body).toContain('/les/eerste-maand.html');
+    expect(body).not.toContain('klas=');
+  });
   test('eerste-maand/#docent: the teacher still reaches the answers and the lock code', async ({ page }) => {
     await page.goto(SITE() + 'eerste-maand/#docent');
     await page.click('[data-action="t-key"]');
@@ -138,5 +156,49 @@ test.describe('eerste-maand (older engine)', () => {
     await expect(page.locator('#t-key-code')).toContainText('1 7 2 5');
     await page.click('[data-action="view:hub"]');
     await expect(page.locator('[data-action="view:teach"]')).toHaveCount(1);
+  });
+});
+
+// je-eerste-maand-vmbo (4 Dec 2026): B1 trial version for vmbo 3-4, made by the lesson factory from eerste-maand (make_vmbo_eerste_maand.py).
+// Same engine and check forms; room 3 is a phone subscription message, room 4 is applying to mbo (lock 1724). noindex, own product id.
+test.describe('je-eerste-maand-vmbo (trial, older engine)', () => {
+  test.beforeEach(async ({ context }) => { await context.addInitScript(() => { window.E18_TEST_NO_READ_GATE = true; }); });
+
+  test('noindex, not listed, own product; pupil plays every room, lock 1724, end check', async ({ page, mock }) => {
+    await page.goto(SITE() + 'je-eerste-maand-vmbo/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    const X = await oldEngineData(page);
+    expect(X.CODE).toBe('1724');
+    const lessons = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
+    expect(JSON.stringify(lessons)).not.toContain('je-eerste-maand-vmbo');
+    expect(fs.readFileSync(REPO + '/sitemap.xml', 'utf8')).not.toContain('je-eerste-maand-vmbo');
+    await page.click('[data-action="start:ESC-MAAND:basis"]');
+    const done = await playOldEngine(page, { stopAt: /^p18-open$/ });
+    expect(done.filter(a => a.startsWith('esc-note:'))).toHaveLength(4);
+    await expect(page.locator('main')).toContainText(/ontsnapt/i);
+    await expect(page.locator('main')).toContainText('Aan het eind 4 van 4 goed');
+    expect(mock.requests, 'no code: nothing sent').toEqual([]);
+  });
+
+  test('teacher Ja, pupil by link: events carry the vmbo product id', async ({ page, context, mock }) => {
+    await page.goto(SITE() + 'je-eerste-maand-vmbo/#docent');
+    await page.click('[data-action="t-share:ja"]');
+    const link = (await page.locator('main').innerText()).match(/https?:\/\/\S+\?klas=[A-Z2-9]{5}\S*/)[0];
+    const p = await context.newPage();
+    await p.goto(link);
+    await p.click('[data-action="start:ESC-MAAND:basis"]');
+    await playOldEngine(p, { stopAt: /^p18-open$/ });
+    await waitQueueEmpty(p);
+    const ev = mock.backend.events();
+    expect(ev.length).toBeGreaterThan(10);
+    expect(new Set(ev.map(e => e.product))).toEqual(new Set(['escape18-je-eerste-maand-vmbo']));
+  });
+
+  test('B1 cases: phone subscription message and mbo, no numerus fixus in the rooms', async ({ page }) => {
+    await page.goto(SITE() + 'je-eerste-maand-vmbo/');
+    const rooms = await page.evaluate(() => JSON.stringify(window.E18.escaperun.ROOMS));
+    expect(rooms).toContain('Belvonk');
+    expect(rooms).toContain('1 april');
+    for (const bad of ['numerus fixus', 'Geneeskunde', 'Communicatie', 'wadlicht-premie']) expect(rooms, bad).not.toContain(bad);
   });
 });
