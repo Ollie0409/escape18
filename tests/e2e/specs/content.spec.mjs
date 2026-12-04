@@ -382,3 +382,19 @@ test('waarde3: toegankelijkheid names the lessons with Leeshulp', async ({ page 
   else { expect(t).toContain(`Leeshulp in ${withAid.length} van de ${J.lessons.length} lessen`); for (const title of withAid) expect(t, title).toContain(title); }
   expect(t).toContain('4 december 2026');
 });
+
+// Added 4 Dec 2026: mbo.html maps the mbo lessons to the mbo burgerschap topics.
+test('mbo: page lists exactly the mbo-tagged lessons, is in the sitemap and linked from curriculum', async ({ page, request }) => {
+  const sm = await (await request.get(SITE() + 'sitemap.xml')).text();
+  expect(sm).toContain('<loc>' + LIVE + 'mbo.html</loc>');
+  await page.goto(SITE() + 'lessen.html');
+  const tagged = await page.$$eval('li.cat-card[data-doel~="mbo"] h3', hs => hs.length);
+  await page.goto(SITE() + 'curriculum.html');
+  await expect(page.locator('main a[href="mbo.html"]')).toHaveCount(1);
+  await page.goto(SITE() + 'mbo.html');
+  const links = await page.$$eval('main tbody a', as => as.map(a => a.getAttribute('href')));
+  expect(links.length).toBe(tagged);
+  await expect(page.locator('h1')).toContainText('mbo');
+  await expect(page.locator('.lede')).toContainText(`${tagged} gratis lessen`);
+  for (const h of links) expect((await request.get(SITE() + h)).status(), h).toBe(200);
+});
