@@ -35,7 +35,8 @@ test('new lessons of 4 Dec: listed (lessons.json, sitemap, catalogue, les page),
   const lessen = fs.readFileSync(REPO + '/lessen.html', 'utf8');
   for (const slug of NEW_LISTED) {
     expect(LESSONS).toContain(slug);
-    expect(sitemap).toContain('/' + slug + '/</loc>');
+    expect(sitemap).not.toContain('/' + slug + '/</loc>');  // audit 4 Dec block 2: play pages leave the sitemap, the les page is canonical
+    expect(fs.readFileSync(REPO + '/' + slug + '/index.html', 'utf8')).toContain('<link rel="canonical" href="https://ollie0409.github.io/escape18/les/' + slug + '.html">');
     expect(sitemap).toContain('/les/' + slug + '.html</loc>');
     expect(lessen).toContain('id="cat-t-' + slug + '"');
     expect(fs.existsSync(REPO + '/les/' + slug + '.html')).toBe(true);
@@ -55,8 +56,8 @@ test('review fixes of 4 Dec: wording, help numbers, time plan, parallel checks, 
     data[slug] = await lessonData(page);
     const L = data[slug], plan = L.teacher.plan;
     expect(plan.find(p => p.title === 'Startcheck')).toMatchObject({ from: 4, to: 7 });
-    expect(plan.find(p => p.title === 'Escape')).toMatchObject({ from: 7, to: 32 });
-    expect(L.check.A).toHaveLength(4); expect(L.check.B).toHaveLength(4);
+    expect(plan.find(p => p.title === 'Escape')).toMatchObject({ from: 7, to: 29 });  // audit 4 Dec block 2: escape 22 minutes
+    expect(L.check.A.filter(q => !q.control)).toHaveLength(4); expect(L.check.B.filter(q => !q.control)).toHaveLength(4);
     expect(pdf(slug + '/docent.pdf')).toContain('Vragen of een fout gevonden? olivierrunge@gmail.com');
   }
   const all = slug => JSON.stringify(data[slug]);
@@ -219,7 +220,7 @@ test.describe('je-eerste-maand-vmbo (trial, older engine)', () => {
     expect(X.CODE).toBe('1724');
     const lessons = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
     expect(lessons.lessons.map(l => l.slug)).toContain('je-eerste-maand-vmbo');
-    expect(fs.readFileSync(REPO + '/sitemap.xml', 'utf8')).toContain('/je-eerste-maand-vmbo/</loc>');
+    expect(fs.readFileSync(REPO + '/sitemap.xml', 'utf8')).toContain('/les/je-eerste-maand-vmbo.html</loc>');
     const { execFileSync } = await import('node:child_process');
     const p9 = execFileSync('pdftotext', ['-q', '-f', '9', '-l', '9', REPO + '/pilotpakket/je-eerste-maand-vmbo.pdf', '-'], { encoding: 'utf8' });
     expect(p9).toContain('antwoordblad voor de docent'); // the Lesdag link opens the pack on page 9

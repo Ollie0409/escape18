@@ -33,6 +33,19 @@ export const test = base.extend({
     await context.addInitScript(CSP_LISTENER);
     // A beacon to Google is recorded in localStorage['e18-test-beacons'] instead of sent: Chromium does not route a beacon sent while a page
     // unloads, so it would bypass the mock (the trap proxy would stop it). The engine's call, URL and payload stay observable.
+    // 5 Dec 2026 (audit block 2): the engine sends the pagehide batch with fetch keepalive (no cookies) in place of sendBeacon; that call
+    // is recorded the same way. The reading time before a shown answer (E18-GATE, 8 s) is shortened for the suite.
+    await context.addInitScript(() => {
+      window.E18_GATE_MS = 120;
+      const of = window.fetch && window.fetch.bind(window);
+      if (of) window.fetch = function (url, init) {
+        if (init && init.e18Pagehide && /^https:\/\/script\.google(usercontent)?\.com\//.test(String(url))) {
+          try { const k = 'e18-test-beacons', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push({ at: Date.now(), url: String(url), body: String(init.body) }); localStorage.setItem(k, JSON.stringify(a)); } catch (e) {}
+          return Promise.resolve(new Response('{"ok":true}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        }
+        return of(url, init);
+      };
+    });
     await context.addInitScript(() => {
       const nav = navigator, orig = nav.sendBeacon && nav.sendBeacon.bind(nav);
       if (!orig) return;
@@ -152,6 +165,11 @@ export async function playLesson(page, L, opts = {}) {
       await page.locator('[data-act="go-q"]').click();
     } else if (view === 'q') {
       if (await page.locator('[data-act="next-q"]').count()) { await page.locator('[data-act="next-q"]').click(); continue; }
+      if (await page.locator('#reveal').count()) { // E18-GATE: read the spot, wait, then the right answer
+        if (await page.locator('#reveal').isDisabled() && await page.locator('[data-act="show-line"]').count()) await page.locator('[data-act="show-line"]').click();
+        await expect(page.locator('#reveal')).toBeEnabled({ timeout: 5000 });
+        await page.locator('#reveal').click(); continue;
+      }
       const prompt = await page.locator('#qp').textContent(), roomTitle = await page.locator('.esc-hud .esc-h1').textContent();
       const hit = findQ(L, prompt, roomTitle); if (!hit) throw new Error('question not in lesson data: ' + prompt);
       const { Q } = hit;
