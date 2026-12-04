@@ -1,6 +1,7 @@
 // Backend v2.7 privacy checks (3 Dec 2026), in-memory Sheet like class-sim.test.mjs. Run: node --test backend/tests/privacy-v27.test.mjs
 // (1) the class summary is only available up to CLASS_DAYS after the last row of that class; (2) dailyJob wipes teacher free text
-// TEXT_DAYS after receipt and leaves the rest; (3) the weekly digest carries no free text; (4) the receipt says v 2.7.
+// TEXT_DAYS after receipt and leaves the rest; (3) the weekly digest carries no free text; (4) the receipt says v 2.8.
+// v2.8 (4 Dec 2026): feedback pay, decider and quote are kept, checked, wiped (decider) and shown without the decider text in the digest.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -44,10 +45,10 @@ const ev = (i, k) => ({ type: 'answer', product: 'escape18-route-18', version: '
   data: { room: 'kaart', q: 'q' + k, choice: 'a', first: true, tries: 1, hint: false, sec: 20 } });
 const post = (B, batch) => JSON.parse(B.doPost({ postData: { contents: JSON.stringify(batch) } }).getContent());
 
-test('receipt carries v 2.7', () => {
+test('receipt carries v 2.8', () => {
   const { B } = env('2026-12-14T10:00:00Z');
   const r = post(B, [ev(0, 0)]);
-  assert.equal(r.ok, true); assert.equal(r.v, '2.7'); assert.equal(B.BACKEND_V, '2.7');
+  assert.equal(r.ok, true); assert.equal(r.v, '2.8'); assert.equal(B.BACKEND_V, '2.8');
 });
 
 test('class summary until CLASS_DAYS after the last row, then expired', () => {
@@ -86,4 +87,37 @@ test('weekly digest has no teacher free text', () => {
   const text = String(B.digest_(A, new Date('2027-01-01T00:00:00Z'), new Date('2027-01-06T10:00:00Z'), false, {}).body || B.digest_(A, new Date('2027-01-01T00:00:00Z'), new Date('2027-01-06T10:00:00Z'), false, {}));
   assert.ok(!/Geheime zin|Nog een zin/.test(text), 'no free text in the mail');
   assert.ok(/tab Feedback/.test(text), 'points to the tab');
+});
+
+const FB = data => ({ type: 'feedback', product: 'escape18-route-18', version: 'v', class: 'ABCDE', session: 'Abcdefgh12', data });
+
+test('v2.8 feedback: pay, decider and quote kept when valid, dropped when not', () => {
+  const { B } = env('2026-12-14T10:00:00Z');
+  const ok = B.cleanEvent_(FB({ again: 'ja', used: 'heel', pupils: 24, minutes: 45, pay: '150', decider: 'De teamleider, mail t.jansen@school.nl', quote: true }));
+  assert.equal(ok.data.pay, '150'); assert.equal(ok.data.quote, true);
+  assert.equal(ok.data.decider, 'De teamleider, mail [e-mailadres weggehaald]');
+  for (const p of ['150', '300', 'niet', 'weetniet']) assert.equal(B.cleanEvent_(FB({ used: 'heel', pay: p })).data.pay, p);
+  const bad = B.cleanEvent_(FB({ used: 'heel', pay: 'veel', quote: 'ja', decider: 7 }));
+  assert.deepEqual([bad.data.pay, bad.data.quote, bad.data.decider], [undefined, undefined, undefined]);
+  assert.equal(B.cleanEvent_(FB({ used: 'heel', decider: 'x'.repeat(300) })).data.decider.length, 120);
+});
+
+test('v2.8 purge: decider is free text and is wiped after TEXT_DAYS, also when the two boxes are empty', () => {
+  const { B, rows, setNow } = env('2026-12-14T10:00:00Z');
+  post(B, [Object.assign(FB({ again: 'ja', used: 'heel', pupils: 24, minutes: 45, worked: '', notworked: '', pay: '300', decider: 'sectie economie', quote: true }), { eid: 'fbdec001' })]);
+  setNow(new Date(Date.parse('2026-12-14T10:00:00Z') + 91 * DAY).toISOString());
+  assert.equal(B.purgeText_(), 1);
+  const d = JSON.parse(rows[1][6]);
+  assert.deepEqual([d.decider, d.pay, d.quote, d.again], ['', '300', true, 'ja']);
+  assert.equal(B.purgeText_(), 0, 'running again changes nothing');
+});
+
+test('v2.8 digest: pay and quote shown, the decider text not', () => {
+  const { B } = env('2027-01-06T10:00:00Z');
+  const A = B.newAcc_(new Date('2027-01-01T00:00:00Z'));
+  B.addEvent_(A, B.cleanEvent_(FB({ again: 'ja', used: 'heel', pupils: 24, minutes: 45, pay: '150', decider: 'Geheime rol', quote: true })), new Date('2027-01-05T10:00:00Z'), 9);
+  const d = B.digest_(A, new Date('2027-01-01T00:00:00Z'), new Date('2027-01-06T10:00:00Z'), false, {});
+  const text = String(d.body || d);
+  assert.ok(/betalen: 150 euro per jaar/.test(text) && /citaat mag/.test(text));
+  assert.ok(!/Geheime rol/.test(text), 'no decider text in the mail');
 });

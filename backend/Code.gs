@@ -1,5 +1,7 @@
 /** @OnlyCurrentDoc */
-/* Escape 18 results endpoint, v2.7 (3 Dec 2026: action "interest" for the button Ik wil meer weten on the website, tab interesse kept 12 months; privacy panel: class summary only up to CLASS_DAYS after the last row of a class; teacher free text
+/* Escape 18 results endpoint, v2.8 (4 Dec 2026: teacher feedback also takes pay (150/300/niet/weetniet), decider (who decides about paying, a role,
+   cleaned like free text and wiped after TEXT_DAYS) and quote (may the answer be used as a quote); tab Feedback and the digest show them, the digest
+   without the decider text). v2.7 (3 Dec 2026: action "interest" for the button Ik wil meer weten on the website, tab interesse kept 12 months; privacy panel: class summary only up to CLASS_DAYS after the last row of a class; teacher free text
    wiped TEXT_DAYS after receipt by dailyJob; weekly digest without free text; receipt carries v). v2.6 (1 Dec 2026: duplicate events dropped by eid, in doPost via CacheService and when reading). v2.5 (1 Dec 2026: digest flags possible names in teacher feedback; delete reminder from 14 days before 31 Aug 2027). v2.4 (1 Dec 2026: appendRow only, no lost rows under load; delete date 31 Aug 2027). v2.3 (9 Nov 2026: own test events left out of tabs and digest). Google Apps Script bound to the results Sheet, deployed as a web app
    (Execute as: Me, Who has access: Anyone). Follows /home/claude/e18_dev/LOGGING_SPEC.md plus backend-v2/CLIENT_SPEC.md.
 
@@ -33,9 +35,11 @@ const GET_PER_MIN = 600, GET_COMPUTES_PER_MIN = 60;
 const LOW_PCT = 40, LOW_MIN_N = 5, ROOM_LOW_PCT = 30;
 const DELETE_BY = '2027-08-31', DELETE_BY_IF_CONTINUED = '2027-08-31'; // as promised on privacy.html (B5, Olivier 1 Dec 2026: one date)
 const REMIND_DAYS = 14; // the weekly digest shows the delete reminder from two weeks before DELETE_BY
-const BACKEND_V = '2.7';  // in every doPost receipt, so the platform chat can see which version is deployed
+const BACKEND_V = '2.8';  // in every doPost receipt, so the platform chat can see which version is deployed
 const CLASS_DAYS = 30;   // v2.7: the class summary can be requested up to 30 days after the last row of that class, then not
-const TEXT_DAYS = 90;    // v2.7: teacher free text (feedback worked/notworked) is wiped 90 days after receipt (dailyJob)
+const TEXT_DAYS = 90;    // v2.7: teacher free text (feedback worked/notworked, v2.8 also decider) is wiped 90 days after receipt (dailyJob)
+const PAY = ['150', '300', 'niet', 'weetniet'];
+const PAY_NL = { '150': '150 euro per jaar', '300': '300 euro per jaar', niet: 'niet', weetniet: 'weet ik niet' }; // v2.8 (4 Dec 2026): feedback.pay, "Zou uw school voor extra's iets willen betalen?" (euro per jaar)
 const SHEET_CELL_LIMIT = 10000000;
 // Our own tests: events before DATA_FROM, class codes starting with TST, and codes listed in the script property TEST_CODES
 // (comma separated) are left out of the tabs and the weekly digest. Nothing is deleted. Script property DATA_FROM overrides the date.
@@ -64,7 +68,7 @@ const TYPES = {
   lock: { f: { opened: vBool_, sec: SEC }, need: ['opened'] },
   pupil_feedback: { f: { fun: vInt_(1, 5), learned: vInt_(1, 5), wish: vOneOf_(WISHES) }, need: ['fun', 'learned'] },
   end: { f: { sec: SEC }, need: [] },
-  feedback: { f: { again: vOrNull_(vOneOf_(['ja', 'twijfel', 'nee'])), used: vOneOf_(['heel', 'kort', 'deels']), pupils: vOrNull_(vInt_(0, 500)), minutes: vOrNull_(vInt_(0, 600)), worked: vText_, notworked: vText_ }, need: [] },
+  feedback: { f: { again: vOrNull_(vOneOf_(['ja', 'twijfel', 'nee'])), used: vOneOf_(['heel', 'kort', 'deels']), pupils: vOrNull_(vInt_(0, 500)), minutes: vOrNull_(vInt_(0, 600)), worked: vText_, notworked: vText_, pay: vOneOf_(PAY), decider: vShort_, quote: vBool_ }, need: [] },
   plan: { f: { product: vSlug_, when: vOneOf_(WHEN), level: vOneOf_(LEVELS) }, need: ['product', 'when'] },
   reuse: { f: { product: vSlug_, times: vInt_(2, 5), since: vOneOf_(SINCE) }, need: ['product'] }
 };
@@ -77,6 +81,8 @@ function vId_(v) { return (typeof v === 'string' && ID_RE.test(v)) ? v : undefin
 function vLang_(v) { return (typeof v === 'string' && /^[a-z]{2}$/.test(v)) ? v : undefined; }
 function vSlug_(v) { return (typeof v === 'string' && SLUG_RE.test(v)) ? v : undefined; }
 function vText_(v) { return typeof v === 'string' ? scrubText_(v) : undefined; }
+// v2.8: feedback.decider, who decides about paying at the school (a role, e.g. "teamleider"); cleaned like free text, at most 120 characters.
+function vShort_(v) { return typeof v === 'string' ? scrubText_(v).slice(0, 120) : undefined; }
 // An option id, ids (multi), or a number entered as an amount. Never free text.
 function vChoice_(v) {
   if (typeof v === 'number') return (isFinite(v) && Math.abs(v) <= 1e7) ? v : undefined;
@@ -559,7 +565,8 @@ function addEvent_(A, ev, t, row) {
     if (d.again) C.again.push(d.again);
     A.feedback.push({ t: t, product: ev.product, cls: ev.cls, again: d.again == null ? '' : d.again, used: d.used || '', pupils: d.pupils == null ? '' : d.pupils,
       minutes: d.minutes == null ? '' : d.minutes, worked: d.worked || '', notworked: d.notworked || '', row: row || '',
-      name: maybeName_(d.worked) || maybeName_(d.notworked) });
+      pay: d.pay || '', decider: d.decider || '', quote: d.quote === true,
+      name: maybeName_(d.worked) || maybeName_(d.notworked) || maybeName_(d.decider) });
     return;
   }
   const S = sessOf_(C, ev.session);
@@ -728,9 +735,9 @@ function writeTabs_(A) {
   // Feedback: the teacher forms, newest first (texts were already cleaned of e-mail addresses and phone numbers).
   const fb = A.feedback.slice().sort(function (a, b) { return b.t - a.t; }).map(function (f) {
     return [f.t, short(f.product), f.cls, f.again, f.used, f.pupils, f.minutes, safeCell_(f.worked), safeCell_(f.notworked),
-      f.name ? 'mogelijk naam, handmatig wissen (events rij ' + f.row + ')' : ''];
+      PAY_NL[f.pay] || '', safeCell_(f.decider), f.quote ? 'ja' : '', f.name ? 'mogelijk naam, handmatig wissen (events rij ' + f.row + ')' : ''];
   });
-  writeTab_(ss, 'Feedback', ['ontvangen', 'les', 'klas', 'nog eens?', 'gebruikt', 'leerlingen', 'minuten', 'wat werkte', 'wat werkte niet', 'controle'], fb, [3], stamp);
+  writeTab_(ss, 'Feedback', ['ontvangen', 'les', 'klas', 'nog eens?', 'gebruikt', 'leerlingen', 'minuten', 'wat werkte', 'wat werkte niet', 'betalen voor extra\'s', 'wie beslist', 'citaat mag', 'controle'], fb, [3], stamp);
 }
 
 function lessonRows_(A) {
@@ -892,8 +899,9 @@ function digest_(A, since, nowD, test, ignored) {
     fbNew.forEach(function (f) {
       L.push('- ' + dateNl_(f.t) + ', ' + short(f.product) + (f.cls !== 'GEEN' ? ', klas ' + f.cls : '') + ': nog eens ' + (f.again || '?') + ', gebruikt ' + (f.used || '?') +
         (f.pupils !== '' ? ', ' + f.pupils + ' leerlingen' : '') + (f.minutes !== '' ? ', ' + f.minutes + ' minuten' : '') +
+        (f.pay ? ', betalen: ' + PAY_NL[f.pay] : '') + (f.quote ? ', citaat mag' : '') +
         (f.name ? ' [mogelijk naam, handmatig wissen: tab events, rij ' + f.row + ']' : ''));
-      if (f.worked || f.notworked) L.push('  Met tekst: lees die in de tab Feedback (wordt ' + TEXT_DAYS + ' dagen na ontvangst gewist).'); // v2.7: no free text in the mailbox
+      if (f.worked || f.notworked || f.decider) L.push('  Met tekst: lees die in de tab Feedback (wordt ' + TEXT_DAYS + ' dagen na ontvangst gewist).'); // v2.7: no free text in the mailbox
     });
     L.push('');
   }
@@ -955,13 +963,13 @@ function purgeText_() {
   try {
     const head = sh.getRange(2, 1, last - 1, 2).getValues(), data = sh.getRange(2, 7, last - 1, 1).getValues();
     for (let i = 0; i < head.length; i++) {
-      if (head[i][1] !== 'feedback' || typeof data[i][0] !== 'string' || data[i][0].indexOf('worked') < 0) continue;
+      if (head[i][1] !== 'feedback' || typeof data[i][0] !== 'string' || (data[i][0].indexOf('worked') < 0 && data[i][0].indexOf('decider') < 0)) continue;
       const t = toDate_(head[i][0]);
       if (!t || t.getTime() > cutoff) continue;
       let d;
       try { d = JSON.parse(data[i][0]); } catch (e) { continue; }
-      if (!d || typeof d !== 'object' || (!d.worked && !d.notworked)) continue;
-      d.worked = ''; d.notworked = '';
+      if (!d || typeof d !== 'object' || (!d.worked && !d.notworked && !d.decider)) continue;
+      ['worked', 'notworked', 'decider'].forEach(function (k) { if (typeof d[k] === 'string') d[k] = ''; });
       sh.getRange(2 + i, 7).setValue(JSON.stringify(d)); wiped++;
     }
   } finally { lock.releaseLock(); }
@@ -984,7 +992,7 @@ function scrubStoredText_() {
       try { d = JSON.parse(data[i][0]); } catch (e) { continue; }
       if (!d || typeof d !== 'object') continue;
       let changed = false;
-      ['worked', 'notworked'].forEach(function (k) { if (typeof d[k] === 'string') { const c = scrubText_(d[k]); if (c !== d[k]) { d[k] = c; changed = true; } } });
+      ['worked', 'notworked', 'decider'].forEach(function (k) { if (typeof d[k] === 'string') { const c = scrubText_(d[k]); if (c !== d[k]) { d[k] = c; changed = true; } } });
       if (changed) { sh.getRange(2 + i, 7).setValue(JSON.stringify(d)); fixed++; }
     }
   } finally { lock.releaseLock(); }
