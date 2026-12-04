@@ -41,6 +41,7 @@ for (const [label, url, prep] of [
     ...fs.readdirSync(new URL('../../../docenten/', import.meta.url)).filter(f => /^leerdoelenkaart-.*\.html$/.test(f)).map(f => 'docenten/' + f), // all cards (21 since 4 Dec 2026)
     'en/lessons.html', 'en/teachers.html', 'en/pilot.html', 'en/privacy.html', 'en/faq.html', 'en/evidence.html', 'en/verzekerd/',
     'toegankelijkheid.html', 'ict-en-privacy.html', // added 4 Dec 2026 (waarde3)
+    'voorwaarden.html', 'ict-test.html', // added 4 Dec 2026 (audit-site)
     'mbo.html', // added 4 Dec 2026 (mbo)
     ...JSON.parse(fs.readFileSync(new URL('../../../lessons.json', import.meta.url), 'utf8')).lessons.map(l => 'les/' + l.slug + '.html')
   ].map(u => [u, u, null])

@@ -16,7 +16,9 @@ Nederlands
    Copyright 2026 Olivier Runge. Alle rechten voorbehouden.
 
 3. Onderdelen van derden
-   Onderdelen van derden houden hun eigen licentie.
+   Onderdelen van derden houden hun eigen licentie. De lettertypen Archivo,
+   Atkinson Hyperlegible en IBM Plex Mono vallen onder de SIL Open Font License 1.1;
+   de licentietekst en de copyrightregels staan in assets/fonts/LICENSES.txt.
 
 
 English
@@ -35,4 +37,6 @@ English
    Copyright 2026 Olivier Runge. All rights reserved.
 
 3. Third-party parts
-   Third-party parts keep their own licences.
+   Third-party parts keep their own licences. The fonts Archivo, Atkinson
+   Hyperlegible and IBM Plex Mono are licensed under the SIL Open Font License 1.1;
+   the licence text and copyright notices are in assets/fonts/LICENSES.txt.

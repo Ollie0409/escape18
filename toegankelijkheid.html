@@ -46,7 +46,7 @@
 <h2 id="kort">In het kort</h2>
 <ul class="check">
 <li>De website en de lessen worden automatisch getest op de regels van WCAG 2.1, niveau A en AA, in een licht en in een donker thema.</li>
-<li>Het starten van een les en het spelen van een kamer zijn getest met alleen het toetsenbord, met een zichtbare focusrand bij elke stap.</li>
+<li>In Route 18 zijn het starten van een les en het spelen van een kamer getest met alleen het toetsenbord, met een zichtbare focusrand bij elke stap. De andere lessen zijn opgebouwd uit dezelfde onderdelen, maar zijn niet allemaal apart met alleen het toetsenbord getest.</li>
 <li>De schermen zijn getest op een telefoon, een tablet, een Chromebook, een projector en een digibord, en bij 200% zoom.</li>
 <li>Alle 21 lessen hebben een Leeshulp: grotere letters, meer ruimte en voorlezen met een stem op het apparaat zelf.</li>
 <li>Elke les heeft een papieren versie, die u vanaf het docentenscherm print.</li>
@@ -59,8 +59,8 @@
 <h3>Automatische test met axe</h3>
 <p>Het open-source testprogramma axe-core controleert de pagina's op de regels van WCAG 2.0 en 2.1, niveau A en AA. Elke pagina wordt getest in een licht en in een donker thema. Dit wordt getest:</p>
 <ul>
-<li>de pagina's van de website: de homepage (ook met het venster Ik wil meer weten open), Lessen, Voor docenten (ook op een telefoonscherm), Pilot, Onderbouwing, Ouders, Over, Team, Veelgestelde vragen, Fondsen, Privacy, Aansluiting op het curriculum, Leerlijn, ICT en privacy, deze pagina en de foutpagina;</li>
-<li>de 17 lesinformatiepagina's en de drie leerdoelenkaarten;</li>
+<li>de pagina's van de website: de homepage (ook met het venster Ik wil meer weten open), Lessen, Voor docenten (ook op een telefoonscherm), Pilot, Onderbouwing, Ouders, Over, Team, Veelgestelde vragen, Fondsen, Privacy, Gebruiksvoorwaarden, Aansluiting op het curriculum, Leerlijn, ICT en privacy, de ICT-zelftest, deze pagina en de foutpagina;</li>
+<li>de 21 lesinformatiepagina's en de 21 leerdoelenkaarten;</li>
 <li>het klasrapport, leeg en met de resultaten van een klas;</li>
 <li>in de lessen: het startscherm, een vraag en het docentenscherm van Route 18, het bord van Verzekerd na je 18e, en het startscherm en het docentenscherm van Je eerste maand als 18-jarige;</li>
 <li>de Engelse pagina's en de Engelse versie van Verzekerd na je 18e.</li>
@@ -68,7 +68,7 @@
 <p>In het lichte thema faalt de test bij elke bevinding die axe ernstig of kritiek noemt. In het donkere thema faalt de test bij elk ernstig contrastprobleem. Voor de pagina Voor docenten op een telefoon faalt de test bij elke bevinding. Minder ernstige bevindingen op de andere pagina's worden genoteerd, maar laten de test niet falen.</p>
 <p>Een automatische test vindt niet alles. Of een tekst duidelijk is, of een beschrijving klopt en of een schermlezer alles in een logische volgorde voorleest, moet een mens beoordelen.</p>
 <h3>Alleen met het toetsenbord</h3>
-<p>Twee tests gebruiken geen muis:</p>
+<p>Twee automatische tests gebruiken geen muis. Beide spelen Route 18:</p>
 <ul>
 <li>Een docent opent het docentenscherm van Route 18, kiest Ja, start de les en zet het bord aan, met Tab en Enter. Met Escape gaat het bord weer dicht.</li>
 <li>Een tweetal start Route 18, maakt de startcheck en speelt kamer 1 tot en met het cijfer, met Tab, de pijltjestoetsen, de spatiebalk en Enter.</li>
@@ -89,13 +89,13 @@
 <p>De laatste volledige testronde was op 4 december 2026. Daarin slaagden alle tests voor toegankelijkheid, toetsenbord en schermen.</p>
 <h2 id="hulp">Hulp in de les</h2>
 <ul>
-<li><strong>Leeshulp.</strong> In elke les staat boven aan het scherm de knop Leeshulp. Die maakt de letters groter en geeft meer ruimte tussen de regels. Staat er op het apparaat een Nederlandse stem, dan verschijnt ook de knop Lees voor. Die leest de geselecteerde tekst voor, of anders wat er op het scherm staat. Escape 18 gebruikt alleen een stem die op het apparaat zelf staat: er gaat geen tekst van het apparaat af. Op het bord staat de Leeshulp niet. Getest is dat het startscherm van Route 18 met Leeshulp aan op een smal scherm van 360 pixels niet opzij hoeft te scrollen.</li>
-<li><strong>Documenten als tekst.</strong> De documenten in de lessen, zoals een loonstrook of een polis, bestaan uit tekst en tabellen, niet uit plaatjes. Een schermlezer kan ze daardoor lezen en de Leeshulp maakt ze groter. In Je eerste maand als 18-jarige is één kaart een afbeelding, met een korte beschrijving in tekst.</li>
+<li><strong>Leeshulp.</strong> In elke les staat boven aan het scherm de knop Leeshulp. Die maakt de letters groter en geeft meer ruimte tussen de regels. Staat er op het apparaat een Nederlandse stem, dan verschijnt ook de knop Lees voor. Die leest de geselecteerde tekst voor, of anders wat er op het scherm staat. Escape 18 gebruikt alleen een stem die op het apparaat zelf staat: er gaat geen tekst van het apparaat af. Ook op het bord staat de Leeshulp, bovenaan het scherm. Getest is dat het startscherm van Route 18 met Leeshulp aan op een smal scherm van 360 pixels niet opzij hoeft te scrollen.</li>
+<li><strong>Documenten als tekst.</strong> De documenten in de lessen, zoals een loonstrook of een polis, bestaan uit tekst en tabellen, niet uit plaatjes. Een schermlezer kan ze daardoor lezen en de Leeshulp maakt ze groter. In Je eerste maand als 18-jarige is de kaart van de route in de oefenmodus een afbeelding, met een korte beschrijving in tekst.</li>
 <li><strong>Fouten mogen.</strong> Na een fout antwoord krijgt een tweetal een tip en nog een kans. Daarna toont de les het goede antwoord met uitleg. Er is ook een knop Hint.</li>
 <li><strong>Tijd.</strong> De klastimer staat op het docentenscherm en het bord. In de meeste lessen kiest u de duur zelf, bijvoorbeeld 20, 30 of 40 minuten, en kunt u de timer pauzeren. U bepaalt zelf wanneer de klas stopt. In 19 van de 21 lessen loopt op het leerlingscherm geen klok; als de tijd om is, verschijnt daar een korte melding. Op het startscherm van die lessen staat: het telt hoeveel vragen je in één keer goed hebt, niet hoe snel je bent. In Je eerste maand als 18-jarige en de vmbo-versie daarvan staat wel een klok op het leerlingscherm.</li>
 <li><strong>Licht of donker.</strong> De lessen volgen het lichte of donkere thema van het apparaat. Vraagt het apparaat om minder beweging, dan beperken de lessen bewegingen op het scherm.</li>
 <li><strong>Taal en letters.</strong> Ik controleer de tekst voor leerlingen op leesniveau B1. In de lessen staat lopende tekst in het lettertype Atkinson Hyperlegible. Van zes lessen is er ook een Engelse versie.</li>
-<li><strong>Video.</strong> De uitlegvideo op de homepage heeft Nederlandse ondertiteling. De video van een run van Route 18 heeft geen geluid.</li>
+<li><strong>Video.</strong> De uitlegvideo op de homepage heeft Nederlandse ondertiteling. De video van een run van Route 18 heeft geen geluid en heeft een uitklapbare Beschrijving in tekst.</li>
 </ul>
 <h2 id="papier">De papieren versie</h2>
 <p>Werkt een scherm niet goed voor een leerling, of is er geen internet? Elke les heeft een papieren versie. Op het docentenscherm print u Kamers op papier voor de tweetallen en een antwoordblad voor uzelf. Op papier wordt niets verstuurd. Een tweetal krijgt op papier na een fout antwoord geen tip; loop daarom rond en help waar het nodig is.</p>
@@ -108,7 +108,7 @@
 <li><strong>Zoom en apparaten.</strong> 200% zoom is nagebootst met een kleiner scherm, niet met de zoomfunctie van de browser. Er is nog niet getest op een echte Chromebook van een school, op een schoolnetwerk of op echte touchschermen.</li>
 <li><strong>Browsers.</strong> Alle tests draaien in Chromium, de basis van Chrome en Edge. Een deel draait ook in Firefox en in WebKit, de basis van Safari. De tests met axe en met het toetsenbord draaien alleen in Chromium.</li>
 <li><strong>Pdf's.</strong> De checklists voor dag 1 zijn pdf's met een structuur voor hulpmiddelen (tags), op die van Je eerste maand als 18-jarige en de vmbo-versie na. De andere pdf's, zoals de docentbladen, de pilotpakketten en de pdf over ICT en privacy, hebben die structuur niet. Geen enkele pdf is met een schermlezer getest. Het lesplan, het antwoordblad en de vragen voor het nabespreken staan ook op het docentenscherm. Wat in de pdf over ICT en privacy staat, leest u ook op de pagina <a href="ict-en-privacy.html">ICT en privacy</a>.</li>
-<li><strong>Video.</strong> Bij de video's staat geen volledige uitgeschreven tekst. Bij de video van Route 18 staat alleen een korte beschrijving.</li>
+<li><strong>Video.</strong> Bij de video van Route 18 (op de pagina Voor docenten en op de Engelse pagina Teachers) staat een uitklapbare Beschrijving in tekst. Van de uitlegvideo op de homepage is geen volledig uitgeschreven tekst; die video heeft Nederlandse ondertiteling.</li>
 </ul>
 <h2 id="melden">Een probleem melden</h2>
 <p>Lopen u of uw leerlingen vast door een probleem met de toegankelijkheid? Mail dan naar olivierrunge@gmail.com. Noem de les, het apparaat, de browser en het hulpmiddel als u dat gebruikt, en beschrijf wat er misging. Een schermafbeelding helpt; zet er geen namen van leerlingen op. Ik antwoord zelf.</p>
@@ -126,9 +126,9 @@
 <nav aria-label="Voor wie"><h2>Voor wie</h2><ul>
 <li><a href="docenten/">Docenten en mentoren</a></li><li><a href="pilot.html">Scholen: pilot</a></li><li><a href="ouders.html">Ouders</a></li></ul></nav>
 <nav aria-label="Over Escape 18"><h2>Over</h2><ul>
-<li><a href="lessen.html">Alle lessen</a></li><li><a href="onderbouwing.html">Onderbouwing</a></li><li><a href="faq.html">Veelgestelde vragen</a></li><li><a href="team.html">Team</a></li><li><a href="over.html">Over Escape 18</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="ict-en-privacy.html">ICT en privacy</a></li><li><a href="toegankelijkheid.html">Toegankelijkheid</a></li><li><a href="en/index.html" lang="en" hreflang="en">English</a></li></ul></nav>
+<li><a href="lessen.html">Alle lessen</a></li><li><a href="onderbouwing.html">Onderbouwing</a></li><li><a href="faq.html">Veelgestelde vragen</a></li><li><a href="team.html">Team</a></li><li><a href="over.html">Over Escape 18</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="voorwaarden.html">Voorwaarden</a></li><li><a href="ict-en-privacy.html">ICT en privacy</a></li><li><a href="toegankelijkheid.html">Toegankelijkheid</a></li><li><a href="en/index.html" lang="en" hreflang="en">English</a></li></ul></nav>
 </div>
-<div class="foot-bottom"><span>Lesmateriaal: CC BY-NC-SA 4.0. Gratis gebruiken en aanpassen, niet commercieel, met naamsvermelding.</span><span>Alle mensen, merken en documenten in de lessen zijn verzonnen. De regels zijn echt.</span></div>
+<div class="foot-bottom"><span>Lesmateriaal: CC BY-NC-SA 4.0. U mag de lessen gebruiken, delen en aanpassen, met naamsvermelding en onder dezelfde licentie. Verkopen of opnemen in een betaald product mag niet zonder schriftelijke toestemming.</span><span>De personen, bedrijven en documenten in de lessen zijn verzonnen. Echte instanties zoals DUO en de Belastingdienst worden genoemd om de regels uit te leggen; zij werken niet mee aan Escape 18.</span></div>
 </div></footer>
 <script>(function(){
   var root=document.documentElement;
