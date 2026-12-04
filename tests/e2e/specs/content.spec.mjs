@@ -409,3 +409,101 @@ test('lessen: lede counts match the havo/vwo and mbo tags', async ({ page }) => 
   expect(lede).toContain(`${hv} lessen voor havo en vwo en ${mbo} voor het mbo`);
   expect(lede).toContain(`Daarvan passen er ${both} bij allebei`);
 });
+
+// Added 4 Dec 2026 (audit-site): licence and disclaimer wording, voorwaarden.html, ict-test.html, hreflang, sitemap, fonts licence, pdf script.
+const NL_SHELLS = () => HTML.filter(f => /^(?!en[\\/])/.test(rel(f)) && fs.readFileSync(f, 'utf8').includes('<nav aria-label="Over Escape 18"><h2>Over</h2><ul>'));
+test('audit-site: footer licence and disclaimer are correct on every Dutch page; NC is explained correctly everywhere', async () => {
+  const shells = NL_SHELLS();
+  expect(shells.length).toBeGreaterThan(30);
+  const bad = [];
+  for (const f of shells) {
+    const t = fs.readFileSync(f, 'utf8');
+    const foot = (t.match(/<div class="foot-bottom">[\s\S]*?<\/div>/) || [''])[0];
+    if (!foot.includes('U mag de lessen gebruiken, delen en aanpassen, met naamsvermelding en onder dezelfde licentie.')) bad.push(rel(f) + ': licence line');
+    if (!foot.includes('De personen, bedrijven en documenten in de lessen zijn verzonnen. Echte instanties zoals DUO en de Belastingdienst worden genoemd om de regels uit te leggen; zij werken niet mee aan Escape 18.')) bad.push(rel(f) + ': disclaimer');
+    if (/Alle mensen, merken en documenten|niet commercieel|geen geld mee verdienen|niet om er geld mee te verdienen/.test(t)) bad.push(rel(f) + ': old wording');
+    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const footer = (t.match(/<footer class="foot">[\s\S]*?<\/footer>/) || [''])[0];
+    if (!footer.includes(`<li><a href="${pre}privacy.html">Privacy</a></li><li><a href="${pre}voorwaarden.html">Voorwaarden</a></li>`)) bad.push(rel(f) + ': Voorwaarden link next to Privacy');
+  }
+  expect(bad).toEqual([]);
+  const en = fs.readdirSync(REPO + '/en').filter(f => f.endsWith('.html')).map(f => fs.readFileSync(REPO + '/en/' + f, 'utf8'));
+  for (const t of en) if (t.includes('foot-bottom')) { expect(t).not.toContain('All people, brands and documents'); expect(t).not.toContain('not for commercial use'); expect(t).toContain('Real organisations such as DUO'); }
+  for (const f of ['over.html', 'team.html', 'faq.html']) expect(fs.readFileSync(path.join(REPO, f), 'utf8'), f).toContain('Verkopen of opnemen in een betaald product mag niet zonder schriftelijke toestemming (licentie CC BY-NC-SA 4.0).');
+});
+
+test('audit-site: voorwaarden.html and ict-test.html are in the sitemap, linked, and say what the audit asked for', async ({ page, request }) => {
+  const sm = fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8');
+  for (const p of ['voorwaarden.html', 'ict-test.html', 'faq.html']) expect(sm, p).toContain('<loc>' + LIVE + p + '</loc>');
+  for (const f of fs.readdirSync(REPO + '/docenten').filter(f => /^leerdoelenkaart-.*\.html$/.test(f))) expect(sm, f).toContain('<loc>' + LIVE + 'docenten/' + f + '</loc>');
+  for (const [from, sel] of [['docenten/', 'main a[href="../ict-test.html"]'], ['ict-en-privacy.html', 'main a[href="ict-test.html"]']]) {
+    await page.goto(SITE() + from);
+    expect(await page.locator(sel).count(), from + ' ' + sel).toBeGreaterThan(0);
+  }
+  await page.goto(SITE() + 'voorwaarden.html');
+  const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+  for (const s of ['geen financieel of juridisch advies', 'gecontroleerd op de datum', 'gemaakt met hulp van AI', 'niet door een onafhankelijke deskundige getoetst', 'olivierrunge@gmail.com', 'CC BY-NC-SA 4.0',
+    'voor zover de wet het toestaat', 'Olivier Runge', 'Er is geen stichting en geen bedrijf']) expect(t.toLowerCase(), s).toContain(s.toLowerCase());
+  await expect(page.locator('h1')).toContainText('Gebruiksvoorwaarden en disclaimer');
+  await expect(page.locator('main .contact .mail')).toHaveText('olivierrunge@gmail.com');
+  // status bar identical to the home page
+  const bar = async u => { await page.goto(SITE() + u); return page.locator('aside.status').innerHTML(); };
+  expect(await bar('voorwaarden.html')).toBe(await bar(''));
+  expect(await bar('ict-test.html')).toBe(await bar(''));
+  const bad = [];
+  for (const p of ['voorwaarden.html', 'ict-test.html']) {
+    await page.goto(SITE() + p);
+    for (const h of [...new Set(await page.$$eval('a[href], img[src]', els => els.map(a => a.href || a.src)))].filter(h => /^http:\/\/127\.0\.0\.1/.test(h))) {
+      const r = await request.get(h.split('#')[0]); if (r.status() !== 200) bad.push(p + ' -> ' + h + ' ' + r.status());
+    }
+  }
+  expect(bad).toEqual([]);
+});
+
+test('audit-site: hreflang is absolute, has x-default and is reciprocal', async () => {
+  const pages = HTML.filter(f => /<link rel="alternate" hreflang=/.test(fs.readFileSync(f, 'utf8')));
+  expect(pages.length).toBe(14);
+  const alt = f => Object.fromEntries([...fs.readFileSync(f, 'utf8').matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]));
+  const toFile = u => path.join(REPO, u.slice(LIVE.length) + (u.endsWith('/') || u === LIVE ? 'index.html' : ''));
+  for (const f of pages) {
+    const a = alt(f);
+    expect(Object.keys(a).sort(), rel(f)).toEqual(['en', 'nl', 'x-default']);
+    for (const u of Object.values(a)) { expect(u, rel(f)).toMatch(/^https:\/\/ollie0409\.github\.io\/escape18\//); expect(fs.existsSync(toFile(u)), u).toBe(true); }
+    expect(a['x-default']).toBe(a.nl);
+    for (const u of [a.nl, a.en]) expect(alt(toFile(u)), rel(f) + ' <-> ' + u).toEqual(a); // reciprocal: the partner page lists the same set
+  }
+});
+
+test('audit-site: SEO words in the ledes, fonts licence file, LICENSE reference, ElevenLabs line, pdf script flags', async () => {
+  const lede = f => (fs.readFileSync(path.join(REPO, f), 'utf8').match(/<p class="lede">([\s\S]*?)<\/p>/) || [])[1].replace(/<[^>]+>/g, '');
+  for (const f of ['index.html', 'lessen.html']) { expect(lede(f), f).toContain('escape room'); expect(lede(f), f).toContain('lesmateriaal over geld'); }
+  const lic = fs.readFileSync(path.join(REPO, 'assets/fonts/LICENSES.txt'), 'utf8');
+  for (const s of ['SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007', 'PREAMBLE', 'DISCLAIMER', 'Copyright 2020 The Archivo Project Authors', 'Copyright 2020 Braille Institute of America, Inc.', 'IBM Corp.']) expect(lic, s).toContain(s);
+  expect(fs.readFileSync(path.join(REPO, 'LICENSE'), 'utf8')).toContain('assets/fonts/LICENSES.txt');
+  const idx = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8');
+  expect(idx).toContain('Voice-over: elevenlabs.io'); expect(idx).not.toContain('gemaakt met ElevenLabs');
+  const py = fs.readFileSync(path.join(REPO, 'tools/html2pdf.py'), 'utf8');
+  for (const s of ['tagged=True', 'outline=True', 'Escape 18, Olivier Runge, ollie0409.github.io/escape18. Licentie CC BY-NC-SA 4.0.']) expect(py, s).toContain(s);
+});
+
+test('audit-site: the walkthrough video has a text description on the teacher page and the English home page; toegankelijkheid states the true numbers', async ({ page }) => {
+  for (const [u, sum] of [['docenten/', 'Beschrijving in tekst'], ['en/', 'Description in text']]) {
+    await page.goto(SITE() + u);
+    const d = page.locator('#video details.vid-desc');
+    await expect(d.locator('summary')).toHaveText(sum);
+    await expect(d.locator('.vid-desc-body')).toBeHidden();
+    await d.locator('summary').click();
+    await expect(d.locator('.vid-desc-body')).toBeVisible();
+    expect(((await d.locator('.vid-desc-body').innerText()).match(/[.!?](\s|$)/g) || []).length).toBeGreaterThanOrEqual(6);
+  }
+  await page.goto(SITE() + 'toegankelijkheid.html');
+  const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+  expect(t).toContain('de 21 lesinformatiepagina');
+  expect(t).toContain('de 21 leerdoelenkaarten');
+  expect(t).not.toContain('Op het bord staat de Leeshulp niet');
+  expect(t).toContain('Ook op het bord staat de Leeshulp');
+  const J = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
+  expect(J.lessons.length).toBe(21);
+  expect(fs.readdirSync(REPO + '/docenten').filter(f => /^leerdoelenkaart-.*\.html$/.test(f)).length).toBe(21);
+  expect(fs.readdirSync(REPO + '/les').filter(f => f.endsWith('.html')).length).toBe(21);
+});
