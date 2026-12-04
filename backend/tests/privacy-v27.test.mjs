@@ -150,3 +150,16 @@ test('v2.10: answer.right and room.clue are kept for the item analysis; wrong ty
   assert.equal(an.find(x => 'right' in x).right, false); assert.equal(ro.find(x => 'clue' in x).clue, 2);
   assert.ok(!an.some(x => x.right === 'ja') && !ro.some(x => x.clue === 7), 'wrong types never reach the Sheet');
 });
+
+test('v2.10: check items keep choice and ctl; tally is stored under a Nee code and refused when a count exceeds the pairs', () => {
+  const { B, rows } = env('2026-12-14T10:00:00Z');
+  const chk = { type: 'check', product: 'escape18-route-18', version: 'v', class: 'KLASB', session: sess(1), eid: 'chkitm01',
+    data: { phase: 'start', form: 'A', score: 1, max: 4, items: [{ q: 'C1', right: true, choice: 'b' }, { q: 'XA', right: false, choice: 'Jan de Vries', ctl: true }] } };
+  const tally = (eid, cls, data) => ({ type: 'tally', product: 'escape18-route-18', version: 'v', class: cls, session: 'Teacher001', eid, data });
+  post(B, [start('KLASB'), chk, tally('tallyok1', '48213', { moment: 'les', pairs: 12, pre3: 3, post3: 9, xpre: 4, xpost: 5 }), tally('tallybd1', '48213', { moment: 'les', pairs: 5, post3: 9 })]);
+  const data = t => rows.slice(1).filter(r => r[1] === t).map(r => JSON.parse(r[6]));
+  const it = data('check')[0].items;
+  assert.equal(it[0].choice, 'b'); assert.equal(it[1].ctl, true); assert.ok(!('choice' in it[1]), 'a choice that is not an option id is dropped');
+  const tl = data('tally');
+  assert.equal(tl.length, 1, 'only the valid tally is stored'); assert.equal(tl[0].post3, 9); assert.equal(tl[0].pairs, 12);
+});

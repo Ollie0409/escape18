@@ -3,6 +3,8 @@
    - Optional fixed choices, never text: feedback.second (what the teacher needs for a second lesson), feedback.colleague (which roles
      at the school might also use it), pupil_feedback.hard (the hardest part). Tabs Feedback and Lessen and the weekly digest show them.
      Older engines that do not send them keep working; pay and decider stay valid.
+   - check.items[].choice (chosen option id) and check.items[].ctl (control question); type tally: class counts the teacher types in
+     (pairs, 3-4 right before and after, control question), also under a Nee code and without teacher_start, tab Klasgetallen.
    - answer.right (final verdict, so "answer shown" becomes measurable) and room.clue (0 to 2 tries at the room clue) are kept for the
      item analysis after each lesson (pilot quality report, 4 Dec 2026). Stored in the events tab only; no tab changes.
    v2.9 (4 Dec 2026, privacy audit findings 3, 6, 7, 9 and 10):
@@ -95,6 +97,7 @@ const SINCE = ['week', 'maand', 'langer'];
 // feedback.colleague: which roles at the school might also use it (roles, never names); pupil_feedback.hard: the hardest part for the pair.
 const SECOND = ['niets', 'tijd', 'ict', 'aanpassing', 'akkoord', 'anders'];
 const COLLEAGUES = ['mentoren', 'vak', 'lob', 'sectie', 'niemand', 'weetniet'];
+const MOMENTS = ['les', 'terugblik', 'voormeting']; // tally.moment (v2.10): class counts the teacher types in, never pupil data
 const HARD = ['uitleg', 'regels', 'rekenen', 'samen', 'techniek', 'niets'];
 const SECOND_NL = { niets: 'niets, ik kan het zo', tijd: 'een lesuur in het rooster', ict: 'hulp van ICT', aanpassing: 'een aangepaste versie', akkoord: 'akkoord van sectie of leiding', anders: 'anders' };
 const COLLEAGUES_NL = { mentoren: 'mentoren', vak: 'collega\'s van mijn vak', lob: 'decaan of LOB', sectie: 'een andere sectie', niemand: 'niemand', weetniet: 'weet ik niet' };
@@ -120,6 +123,9 @@ const TYPES = {
   pupil_feedback: { f: { fun: vInt_(1, 5), learned: vInt_(1, 5), wish: vOneOf_(WISHES), hard: vOneOf_(HARD) }, need: ['fun', 'learned'] },
   end: { f: { sec: SEC }, need: [] },
   feedback: { f: { again: vOrNull_(vOneOf_(['ja', 'twijfel', 'nee'])), used: vOneOf_(['heel', 'kort', 'deels']), pupils: vOrNull_(vInt_(0, 500)), minutes: vOrNull_(vInt_(0, 600)), worked: vText_, notworked: vText_, pay: vOneOf_(PAY), decider: vDecider_, quote: vBool_, second: vOneOf_(SECOND), colleague: vOneOf_(COLLEAGUES) }, need: [] },
+  tally: { f: { moment: vOneOf_(MOMENTS), pairs: vInt_(1, 60), pre3: vInt_(0, 60), post3: vInt_(0, 60), xpre: vInt_(0, 60), xpost: vInt_(0, 60),
+    days: vInt_(0, 120), read: vOneOf_(['alle', 'meer', 'minder']), both: vOneOf_(['ja', 'deels', 'nee']), tech: vInt_(0, 45), debrief: vInt_(0, 45),
+    issue: vBool_ }, need: ['moment', 'pairs'] },
   plan: { f: { product: vSlug_, when: vOneOf_(WHEN), level: vOneOf_(LEVELS) }, need: ['product', 'when'] },
   reuse: { f: { product: vSlug_, times: vInt_(2, 5), since: vOneOf_(SINCE) }, need: ['product'] }
 };
@@ -164,7 +170,11 @@ function vItems_(v) {
   for (let i = 0; i < v.length; i++) {
     const x = v[i];
     if (!x || typeof x !== 'object' || vId_(x.q) === undefined || typeof x.right !== 'boolean') return undefined;
-    out.push(x.conf === 1 || x.conf === 2 || x.conf === 3 ? { q: x.q, right: x.right, conf: x.conf } : { q: x.q, right: x.right }); // conf: 1 gok, 2 een beetje, 3 heel zeker; anything else is dropped, the item stays
+    const it = { q: x.q, right: x.right };
+    if (x.conf === 1 || x.conf === 2 || x.conf === 3) it.conf = x.conf; // 1 gok, 2 een beetje, 3 heel zeker; anything else is dropped, the item stays
+    if (vId_(x.choice) !== undefined) it.choice = x.choice;             // v2.10: the chosen option id, never text
+    if (x.ctl === true) it.ctl = true;                                   // v2.10: control question, not taught in the lesson
+    out.push(it);
   }
   return out;
 }
@@ -273,6 +283,7 @@ function cleanEvent_(x, why) {
   });
   for (let i = 0; i < T.need.length; i++) if (!Object.prototype.hasOwnProperty.call(data, T.need[i])) return no(type + ': ' + T.need[i]);
   if (type === 'check' && data.score > data.max) return no('check: score > max');
+  if (type === 'tally' && ['pre3', 'post3', 'xpre', 'xpost'].some(function (k) { return data[k] > data.pairs; })) return no('tally: count > pairs');
   const eid = (typeof x.eid === 'string' && EID_RE.test(x.eid)) ? x.eid : '';
   return { type: type, product: x.product, version: version, cls: cls, session: session, data: data, eid: eid };
 }
@@ -784,7 +795,7 @@ function classSummary_(A, code, product) {
 
 // ---------- aggregation (shared by doGet, dailyJob and weeklyDigest) ----------
 function newAcc_(since) {
-  return { since: since, classes: new Map(), questions: new Map(), checks: new Map(), rooms: new Map(), feedback: [], plans: [], reuse: [],
+  return { since: since, classes: new Map(), questions: new Map(), checks: new Map(), rooms: new Map(), feedback: [], plans: [], reuse: [], tallies: [],
     events: 0, recent: 0, recentSessions: new Set(), seq: 0, firstAt: null, lastAt: null };
 }
 function classOf_(A, product, cls, t) {
@@ -810,6 +821,7 @@ function addEvent_(A, ev, t, row) {
   if (!A.lastAt || t > A.lastAt) A.lastAt = t;
   if (A.since && t >= A.since) { A.recent++; if (PUPIL_TYPES.indexOf(ev.type) >= 0) A.recentSessions.add(ev.session); }
   const d = ev.data;
+  if (ev.type === 'tally') { A.tallies.push({ t: t, product: ev.product, cls: ev.cls, d: d }); return; }
   if (ev.type === 'plan') { A.plans.push({ t: t, product: d.product, when: d.when, level: d.level || '' }); return; }
   const C = classOf_(A, ev.product, ev.cls, t);
   C.versions.add(ev.version);
@@ -1013,6 +1025,15 @@ function writeTabs_(A) {
       PAY_NL[f.pay] || '', isDecider_(f.decider) ? DECIDER_NL[f.decider] : safeCell_(f.decider), SECOND_NL[f.second] || '', COLLEAGUES_NL[f.colleague] || '', f.quote ? 'ja' : '', f.name ? 'mogelijk naam, handmatig wissen (events rij ' + f.row + ')' : ''];
   });
   writeTab_(ss, 'Feedback', ['ontvangen', 'les', 'klas', 'nog eens?', 'gebruikt', 'leerlingen', 'minuten', 'wat werkte', 'wat werkte niet', 'betalen voor extra\'s', 'wie beslist', 'tweede les nodig', 'wie nog meer', 'citaat mag', 'controle'], fb, [3], stamp);
+
+  // Klasgetallen (v2.10): counts for the whole class that the teacher types in (also under a Nee code), newest first.
+  const tl = A.tallies.slice().sort(function (a, b) { return b.t - a.t; }).map(function (x) {
+    const d = x.d;
+    return [x.t, short(x.product), x.cls, d.moment, d.pairs, blank(d.pre3), blank(d.post3), blank(d.xpre), blank(d.xpost), blank(d.days),
+      d.read || '', d.both || '', blank(d.tech), blank(d.debrief), d.issue === true ? 'ja' : ''];
+  });
+  writeTab_(ss, 'Klasgetallen', ['ontvangen', 'les', 'klas', 'moment', 'tweetallen', 'voor 3-4', 'na 3-4', 'extra voor', 'extra na', 'dagen na les',
+    'gelezen', 'beiden mee', 'min techniek', 'min nabespreking', 'bijzonderheid'], tl, [2, 3, 4], stamp);
 }
 
 function lessonRows_(A) {
@@ -1122,6 +1143,8 @@ function digest_(A, since, nowD, test, ignored, wipes) {
 
   L.push('NIEUW SINDS HET VORIGE OVERZICHT');
   L.push('- ' + newClasses.length + ' nieuwe ' + (newClasses.length === 1 ? 'klas' : 'klassen') + ', ' + A.recentSessions.size + ' tweetallen actief, ' + A.recent + ' events.');
+  const tallyNew = A.tallies.filter(function (x) { return isNew(x.t); });
+  if (tallyNew.length) L.push('- ' + tallyNew.length + ' klasstro' + (tallyNew.length === 1 ? 'ok' : 'ken') + ' (' + MOMENTS.map(function (m) { return tallyNew.filter(function (x) { return x.d.moment === m; }).length; }).join('/') + ' les/terugblik/voormeting).');
   L.push('- ' + fbNew.length + ' docentfeedback, ' + plansNew.length + ' keer "Ik ga dit geven", ' + reuseNew.length + ' keer een les opnieuw gestart.');
   L.push('');
   if (newClasses.length) {
