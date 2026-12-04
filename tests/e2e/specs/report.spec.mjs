@@ -27,6 +27,29 @@ test('valid code with 4 pairs: KPIs, rooms with titles, mistakes, tip, feedback 
   expect(await out.textContent()).not.toMatch(/Pair\d/);
 });
 
+// Backend v2.9 (privacy audit finding 3): a count under 3 comes as null and the report says "minder dan 3", never "null" or a 0.
+test('counts under 3 (null from backend v2.9) show as "minder dan 3"', async ({ page, mock }) => {
+  const L = await lessonOf(page, 'route-18');
+  seedClass(mock.backend, L, { code: 'KLSAB', pairs: 4 });
+  mock.getOverride = params => {
+    const j = mock.backend.get(params), S = typeof j === 'string' ? JSON.parse(j) : j;
+    return Object.assign({}, S, { ended: null, lock: { reached: 4, opened: null }, rooms: S.rooms.map((R, i) => i === 0 ? Object.assign({}, R, { finished: null }) : R) });
+  };
+  await page.goto(KR() + '?klas=KLSAB');
+  const out = page.locator('#out');
+  await expect(out).toContainText('minder dan 3 tot het einde');
+  await expect(out).toContainText('minder dan 3 van 4 openden het eindslot');
+  await expect(out.locator('table.kr-t').first()).toContainText('minder dan 3 van 4');
+  expect(await out.textContent()).not.toMatch(/null|undefined|NaN/);
+  await expect(page.locator('#kr-cert')).toContainText('Deze klas heeft de escape-les gedaan');
+  await expect(page.locator('#kr-cert')).not.toContainText('openden het eindslot');
+  // the real summary of a seeded class: wrong answers chosen by 1 or 2 pairs show as "minder dan 3 keer"
+  mock.getOverride = null; mock.backend.clearCache();
+  await page.goto(KR() + '?klas=KLSAB');
+  await expect(out).toContainText('4 tweetallen gestart');
+  expect(await out.textContent()).not.toMatch(/null|undefined|NaN|\(1x\)|\(2x\)/);
+});
+
 test('opening the report by link (?klas=) loads it at once', async ({ page, mock }) => {
   const L = await lessonOf(page, 'verzekerd');
   seedClass(mock.backend, L, { code: 'VZKAB', pairs: 3 });
