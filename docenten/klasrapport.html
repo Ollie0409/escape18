@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YDcz+cFDT2hpXrbrxX3PWy+qgVf3I4O26UzGeWc4n/A='; style-src 'self' 'sha256-bPRnj0Tk3vg9Ki2iczpX6TQDRcvxRZZwqQtXSuhaMhU='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Vne0B3jBFkpcmYr0wEPPiriOyFLmYrrsccm2QSoRgR0='; style-src 'self' 'sha256-bPRnj0Tk3vg9Ki2iczpX6TQDRcvxRZZwqQtXSuhaMhU='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -150,7 +150,9 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
       h += '<h3 id="bespreek">Bespreek dit</h3><p>Deze vraag ging in de klas het vaakst de eerste keer mis: <b>' + esc((top.Q.situ ? top.Q.situ + ' ' : '') + top.Q.prompt) + '</b>' +
         ' <span class="kr-small">(kamer ' + rn(top.r) + ', ' + top.q.firstRight + '% de eerste keer goed)</span></p>' +
         '<p class="kr-tip" id="opening"><b>Openingsvraag voor de volgende les:</b> ' +
-        (tw ? 'Vorige les was \u2018' + esc(tw) + '\u2019 hier het vaakst gekozen foute antwoord. Waarom klopt dat niet?' : 'Wie weet het antwoord op deze vraag nog, en hoe kom je erop?') +
+        (!tw ? 'Wie weet het antwoord op deze vraag nog, en hoe kom je erop?' : top.Q.type === 'multi' ?
+          'Vorige les was \u2018' + esc(tw) + '\u2019 hier de vaakst gekozen foute combinatie. Wat ontbreekt er, of wat hoort er niet bij?' :
+          'Vorige les was \u2018' + esc(tw) + '\u2019 hier het vaakst gekozen foute antwoord. Waarom klopt dat niet?') +
         (top.Q.explain ? '<br><span class="kr-small">Uitleg uit de les: ' + esc(top.Q.explain) + '</span>' : '') + '</p>';
     }
     if (S.feedback) h += '<h3>Wat vonden de leerlingen?</h3><p>Leuk: <b>' + num(S.feedback.fun) + '</b> van 5. Geleerd: <b>' + num(S.feedback.learned) + '</b> van 5 (' + S.feedback.n + ' tweetallen).</p>';
