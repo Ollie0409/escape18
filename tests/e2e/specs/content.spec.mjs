@@ -507,3 +507,43 @@ test('audit-site: the walkthrough video has a text description on the teacher pa
   expect(fs.readdirSync(REPO + '/docenten').filter(f => /^leerdoelenkaart-.*\.html$/.test(f)).length).toBe(21);
   expect(fs.readdirSync(REPO + '/les').filter(f => f.endsWith('.html')).length).toBe(21);
 });
+
+// Added 4 Dec 2026 (jongerenwerk): jongerenwerk.html and the begeleidersblad are in the sitemap, linked from every Dutch footer, and say what they must (and nothing about a price).
+test('jongerenwerk: sitemap, footer link on every Dutch page, same status bar, honest wording, five real lessons, links resolve', async ({ page, request }) => {
+  const sm = fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8');
+  for (const p of ['jongerenwerk.html', 'docenten/begeleidersblad-jongerenwerk.html']) expect(sm, p).toContain('<loc>' + LIVE + p + '</loc>');
+  const bad = [];
+  for (const f of NL_SHELLS()) {
+    const t = fs.readFileSync(f, 'utf8');
+    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const nav = (t.match(/<nav aria-label="Voor wie">[\s\S]*?<\/nav>/) || [''])[0];
+    if (!nav.includes(`<li><a href="${pre}ouders.html">Ouders</a></li><li><a href="${pre}jongerenwerk.html">Jongerenwerk en bibliotheek</a></li>`)) bad.push(rel(f) + ': jongerenwerk footer link');
+  }
+  expect(bad).toEqual([]);
+  await page.goto(SITE() + 'jongerenwerk.html');
+  await expect(page.locator('h1')).toContainText('Escape 18 voor jongerenwerk, bibliotheek en jongerenloket');
+  const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+  for (const s of ['Nieuw: nog niet getest buiten school.', 'van 16 tot 23 jaar', '4 tot 20 jongeren', 'tweetallen', 'Kies bij het delen altijd Nee', 'Geen account en geen namen', 'Eén laptop of telefoon per 2 jongeren',
+    'wifi of een hotspot', 'schuldhulploket', 'Geldfit', 'Inloop (10 minuten)', 'Les (35 minuten)', 'Gesprek (10 minuten)', '18-check (5 minuten)', 'Er is geen prijs', 'olivierrunge@gmail.com', 'geen financieel of juridisch advies']) expect(t.toLowerCase(), s).toContain(s.toLowerCase());
+  expect(t).not.toMatch(/€|euro|korting|offerte|tarief/i);
+  expect(fs.readFileSync(path.join(REPO, 'jongerenwerk.html'), 'utf8')).not.toMatch(/[\u2013\u2014]/);
+  await expect(page.locator('main .contact .mail')).toHaveText('olivierrunge@gmail.com');
+  const slugs = ['zorgpremie-achterstand', 'toeslag-terugbetalen', 'rekening-blijft-liggen', 'werk-rechten', 'huurder-rechten'];
+  const lessons = JSON.parse(fs.readFileSync(path.join(REPO, 'lessons.json'), 'utf8')).lessons.map(l => l.slug);
+  for (const s of slugs) { expect(lessons, s).toContain(s); await expect(page.locator(`main a[href="${s}/#docent"]`), s).toHaveCount(1); }
+  await expect(page.locator('main a[href="18-check.html"]').first()).toBeVisible();
+  const bar = async u => { await page.goto(SITE() + u); return page.locator('aside.status').innerHTML(); };
+  expect(await bar('jongerenwerk.html')).toBe(await bar(''));
+  const dead = [];
+  await page.goto(SITE() + 'jongerenwerk.html');
+  for (const h of [...new Set(await page.$$eval('a[href], img[src]', els => els.map(a => a.href || a.src)))].filter(h => /^http:\/\/127\.0\.0\.1/.test(h))) {
+    const r = await request.get(h.split('#')[0]); if (r.status() !== 200) dead.push(h + ' ' + r.status());
+  }
+  expect(dead).toEqual([]);
+  // the printable sheet
+  const sheet = fs.readFileSync(path.join(REPO, 'docenten/begeleidersblad-jongerenwerk.html'), 'utf8');
+  expect(sheet).not.toMatch(/[\u2013\u2014]/);
+  for (const s of ['Nieuw: nog niet getest buiten school.', 'Vraag niet naar eigen ervaringen', 'Luister. Oordeel niet. Verwijs.', 'Veiligheidsregels', 'Draaiboek', '0800-8115', 'kies bij het delen altijd Nee'.replace('kies', 'Kies')]) expect(sheet, s).toContain(s);
+  expect(sheet).toContain('Content-Security-Policy');
+  expect(fs.existsSync(path.join(REPO, 'docenten/begeleidersblad-jongerenwerk.pdf'))).toBe(true);
+});
