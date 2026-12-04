@@ -62,11 +62,9 @@ export const test = base.extend({
     };
     await use(w);
     await w.collectCsp();
-    // Known and reported (REPORT.md, low): Firefox asks for /favicon.ico on lesson pages without an icon link; img-src data: blocks it.
-    w.known = w.csp.filter(v => /\/favicon\.ico$/.test(v.blocked || '')); w.csp = w.csp.filter(v => !w.known.includes(v));
-    if (w.known.length) testInfo.annotations.push({ type: 'known-issue', description: 'Firefox favicon.ico CSP violation x' + w.known.length });
-    const real = w.console.filter(c => !/Failed to load resource|net::ERR_|NetworkError|blocked by|Cross-Origin Request Blocked|access control checks|Load failed|due to access control/i.test(c.text)
-      && !/\/favicon\.ico/.test(c.text)); // known (L-FAVICON), counted above
+    // L-FAVICON (fixed 4 Dec 2026): every page with a CSP now has an icon link (lesson pages: the logo as a data: SVG), so Firefox no
+    // longer asks for /favicon.ico; a favicon CSP violation counts as a failure again.
+    const real = w.console.filter(c => !/Failed to load resource|net::ERR_|NetworkError|blocked by|Cross-Origin Request Blocked|access control checks|Load failed|due to access control/i.test(c.text));
     if (w.csp.length || w.pageErrors.length || (!allowConsoleErrors && real.length) || w.external.length) {
       testInfo.annotations.push({ type: 'browser-errors', description: JSON.stringify({ csp: w.csp, pageErrors: w.pageErrors, console: real, external: w.external }).slice(0, 3000) });
     }

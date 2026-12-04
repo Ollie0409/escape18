@@ -13,6 +13,7 @@
 //   slow      Code.gs answers after `delayMs` (default 4 s)
 import fs from 'node:fs';
 import vm from 'node:vm';
+import crypto from 'node:crypto';
 import { REPO } from './servers.mjs';
 
 const SRC = fs.readFileSync(REPO + '/backend/Code.gs', 'utf8');
@@ -31,22 +32,39 @@ export function newBackend() {
     }
   };
   const cache = new Map(), props = new Map();
+  // Tab interesse (action interest, Code.gs v2.7) and its mails; lessons.json is served from the repo, nothing leaves the machine.
+  const interest = [], mails = [];
+  const tab = rowsOf => ({
+    getLastRow: () => rowsOf.length, setFrozenRows() {}, appendRow: r => { rowsOf.push(r.slice()); },
+    getRange: (a, b, c, d) => typeof a === 'string' ? { setNumberFormat() {} } : {
+      getValues: () => Array.from({ length: c || 1 }, (_, i) => Array.from({ length: d || 1 }, (_, j) => { const row = rowsOf[a - 1 + i] || []; return row[b - 1 + j] === undefined ? '' : row[b - 1 + j]; })),
+      setValue: v => { rowsOf[a - 1][b - 1] = v; }, setValues: v => { v.forEach((row, i) => { rowsOf[a - 1 + i] = row.slice(); }); }, setNumberFormat() {}
+    }
+  });
+  let interestTab = null;
   const ctx = {
-    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => n === 'events' ? sheet : null, insertSheet: () => sheet, getUrl: () => 'x' }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({
+      getSheetByName: n => n === 'events' ? sheet : n === 'interesse' ? interestTab : null,
+      insertSheet: n => n === 'interesse' ? (interestTab = tab(interest)) : sheet, getUrl: () => 'x' }) },
+    LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
+    UrlFetchApp: { fetch: () => ({ getResponseCode: () => 200, getContentText: () => fs.readFileSync(REPO + '/lessons.json', 'utf8') }) },
+    MailApp: { getRemainingDailyQuota: () => 100, sendEmail: m => { mails.push(m); } },
     CacheService: { getScriptCache: () => ({
       get: k => cache.has(k) ? cache.get(k) : null, put: (k, v) => cache.set(k, v),
       getAll: ks => Object.fromEntries(ks.filter(k => cache.has(k)).map(k => [k, cache.get(k)])),
       putAll: o => Object.entries(o).forEach(([k, v]) => cache.set(k, v)) }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => props.has(k) ? props.get(k) : null, setProperty: (k, v) => props.set(k, v) }) },
     ContentService: { createTextOutput: s => ({ setMimeType() { return this; }, getContent: () => s }), MimeType: { JSON: 'json' } },
-    Utilities: { formatDate: d => d.toISOString().slice(0, 10) },
+    Utilities: { formatDate: d => d.toISOString().slice(0, 10), DigestAlgorithm: { SHA_256: 'sha256' }, Charset: { UTF_8: 'utf8' },
+      computeDigest: (alg, s) => Array.from(crypto.createHash('sha256').update(s, 'utf8').digest()),
+      base64EncodeWebSafe: bytes => Buffer.from(bytes).toString('base64url') },
     console
   };
   vm.createContext(ctx);
   vm.runInContext(SRC + '\nthis.__ = { doPost, doGet, readAll_ };', ctx);
   const B = ctx.__;
   return {
-    rows, cache,
+    rows, cache, interest, mails,
     post: text => JSON.parse(B.doPost({ postData: { contents: text } }).getContent()),
     get: params => { const out = B.doGet({ parameter: params }).getContent(); try { return JSON.parse(out); } catch { return out; } },
     // Stored events as objects (data parsed)
