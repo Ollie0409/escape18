@@ -12,7 +12,9 @@
     'eerste-bijbaan-mbo', 'rekening-blijft-liggen', 'studiefinanciering-mbo', 'je-eerste-stem', 'je-eerste-contract',
     'nu-kopen-later-betalen', 'werkproef-1',
     // Lesson factory wave 2 (19 Nov 2026). Append-only: the index is part of every result code.
-    'zorgpremie-achterstand', 'lenen-en-rood-staan', 'huurder-rechten', 'toeslag-terugbetalen', 'studieschuld', 'werk-rechten'];
+    'zorgpremie-achterstand', 'lenen-en-rood-staan', 'huurder-rechten', 'toeslag-terugbetalen', 'studieschuld', 'werk-rechten',
+    // Lesson factory 4 Dec 2026 (PR #35, listed in PR #41).
+    'maandbudget', 'bankzaken', 'kopen-onder-druk'];
   var FIELDS = [['lessonIdx', 5], ['roomsDone', 3], ['roomsTotal', 3], ['pct10', 4], ['hints', 4], ['pre', 3], ['post', 3], ['checkMax', 3], ['minutes', 6], ['finished', 1]];
   var UNKNOWN = 7;
 
