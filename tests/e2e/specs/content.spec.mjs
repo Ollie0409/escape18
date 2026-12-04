@@ -398,3 +398,14 @@ test('mbo: page lists exactly the mbo-tagged lessons, is in the sitemap and link
   await expect(page.locator('.lede')).toContainText(`${tagged} gratis lessen`);
   for (const h of links) expect((await request.get(SITE() + h)).status(), h).toBe(200);
 });
+
+// Added 4 Dec 2026: the counts in the lessons-page lede must match the audience tags (it said 7 overlap while 10 lessons had both tags).
+test('lessen: lede counts match the havo/vwo and mbo tags', async ({ page }) => {
+  await page.goto(SITE() + 'lessen.html');
+  const tags = await page.$$eval('li.cat-card', cs => cs.map(c => ' ' + c.getAttribute('data-doel') + ' '));
+  const hv = tags.filter(t => t.includes(' havovwo ')).length, mbo = tags.filter(t => t.includes(' mbo ')).length;
+  const both = tags.filter(t => t.includes(' havovwo ') && t.includes(' mbo ')).length;
+  const lede = await page.locator('.page-hero .lede').innerText();
+  expect(lede).toContain(`${hv} lessen voor havo en vwo en ${mbo} voor het mbo`);
+  expect(lede).toContain(`Daarvan passen er ${both} bij allebei`);
+});
