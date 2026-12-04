@@ -1,0 +1,183 @@
+import { SITE as S } from './lib.mjs';
+const SITE = () => S;
+// ---------- lesson data ----------
+export async function lessonData(page) { return page.evaluate(() => window.E18_LESSON); }
+const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
+export const lockCodeOf = L => L.rooms.map(R => R.digit).join('');
+// Prompts are not unique across rooms ("Klopt dat?" in zorgpremie-achterstand): pass the room title from the HUD when known.
+export const findQ = (L, prompt, roomTitle) => { for (const R of L.rooms) { if (roomTitle && norm(R.title) !== norm(roomTitle)) continue; for (const Q of R.questions) if (norm(Q.prompt) === norm(prompt)) return { R, Q }; } return null; };
+export const checkQ = (L, id) => [].concat((L.check && (L.check.A || [])), (L.check && (L.check.B || [])), (L.check && (L.check.questions || []))).find(q => q.id === id);
+
+// ---------- teacher ----------
+// Opens the teacher screen of a topic lesson, chooses Ja or Nee, starts. Returns { code, link, short }.
+export async function teacherStart(page, slug, { share = 'ja', lang } = {}) {
+  if (page.url().split('#')[0].startsWith(SITE() + slug + '/')) await page.goto('about:blank'); // a hash change alone does not re-run the engine
+  await page.goto(SITE() + slug + '/' + (lang ? '?lang=' + lang : '') + '#docent');
+  await page.locator(`[data-act="t-share"][data-v="${share}"]`).click();
+  await page.locator('[data-act="t-start"]').click();
+  const code = (await page.locator('#tcode').textContent()).trim();
+  const link = 'http://' + (await page.locator('#tlink').evaluate(el => [...el.childNodes].filter(n => !(n.classList && n.classList.contains('sr'))).map(n => n.textContent).join(''))).replace(/\s/g, '');
+  return { code, link };
+}
+
+// ---------- pupil ----------
+// Plays a topic lesson from wherever the page is. opts: { wrongFirst: bool (every question wrong once, then right), hints: bool,
+// wrongTwice: bool (every question wrong twice: the answer is shown), lockWrong: n (wrong lock codes first), feedback: bool, maxSteps }
+// Returns a log of the views seen.
+export async function playLesson(page, L, opts = {}) {
+  const seen = [];
+  const lock = lockCodeOf(L);
+  let lockWrong = opts.lockWrong || 0;
+  for (let step = 0; step < (opts.maxSteps || 400); step++) {
+    await page.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'), null, { timeout: 10000 });
+    const view = await page.evaluate(() => {
+      const $ = s => document.querySelector(s);
+      if ($('form[data-form="start"]')) return 'start';
+      if ($('form[data-form="check"]')) return 'check-' + $('form[data-form="check"]').dataset.phase;
+      if ($('#opennext')) return 'open';
+      if ($('#pskip')) return 'stop';
+      if ($('form[data-form="lock"]')) return 'lock';
+      if ($('[data-act="go-q"]')) return 'intro';
+      if ($('#qp')) return 'q';
+      if ($('#ct')) return 'clue';
+      if ($('[data-act="send-pfb"]') || $('.esc-take')) return 'win';
+      return 'unknown:' + document.body.dataset.view;
+    });
+    seen.push(view);
+    if (opts.stopAt && view === opts.stopAt) return seen;
+    if (view === 'start') {
+      if (opts.typeCode != null && await page.locator('#klas').count()) await page.locator('#klas').fill(opts.typeCode);
+      await page.locator('form[data-form="start"] button[type="submit"]').click();
+      if (await page.locator('#klaserr').count()) { if (opts.expectKlasErr) return seen.concat('klaserr'); throw new Error('class code refused: ' + opts.typeCode); }
+    } else if (view.startsWith('check')) {
+      const names = await page.$$eval('form[data-form="check"] input[type="radio"][name^="c-"]', els => [...new Set(els.map(e => e.name))]);
+      for (const n of names) {
+        const Q = checkQ(L, n.slice(2));
+        const v = opts.checkWrong ? Q.options.find(o => o[0] !== Q.correct)[0] : Q.correct;
+        await page.locator(`form[data-form="check"] input[name="${n}"][value="${v}"]`).check();
+      }
+      await page.locator('form[data-form="check"] button[type="submit"]').click();
+    } else if (view === 'intro') {
+      await page.locator('[data-act="go-q"]').click();
+    } else if (view === 'q') {
+      if (await page.locator('[data-act="next-q"]').count()) { await page.locator('[data-act="next-q"]').click(); continue; }
+      const prompt = await page.locator('#qp').textContent(), roomTitle = await page.locator('.esc-hud .esc-h1').textContent();
+      const hit = findQ(L, prompt, roomTitle); if (!hit) throw new Error('question not in lesson data: ' + prompt);
+      const { Q } = hit;
+      const tries = await page.locator('#nudge').count() ? 1 : 0;
+      if (opts.hints && await page.locator('[data-act="hint"]').count()) await page.locator('[data-act="hint"]').click();
+      const wrong = (opts.wrongTwice && tries < 2) || (opts.wrongFirst && tries === 0);
+      await answerQ(page, Q, wrong);
+    } else if (view === 'clue') {
+      if (await page.locator('[data-act="next-room"]').count()) { await page.locator('[data-act="next-room"]').click(); continue; }
+      if (await page.locator('#cluegatebtn').count()) { await page.locator('#cluegatebtn').click(); continue; }
+      const title = norm(await page.locator('.esc-hud .esc-h1').textContent());
+      const R = L.rooms.find(x => norm(x.title) === title);
+      if (!R) throw new Error('room not found: ' + title);
+      await page.locator('#digit').fill(R.digit);
+      await page.locator('form[data-form="clue"] button[type="submit"]').click();
+    } else if (view === 'lock') {
+      const code = lockWrong-- > 0 ? lock.split('').map(d => String((+d + 1) % 10)).join('') : lock;
+      for (let i = 0; i < code.length; i++) await page.locator('#d' + i).fill(code[i]);
+      await page.locator('form[data-form="lock"] button[type="submit"]').click();
+    } else if (view === 'open') {
+      await page.locator('#opennext').click();
+    } else if (view === 'stop') {
+      await page.locator('#pskip').click();
+    } else if (view === 'win') {
+      if (opts.feedback && await page.locator('[data-act="send-pfb"]').count()) {
+        await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').click();
+        await page.locator('[data-act="tap"][data-k="learned"][data-v="5"]').click();
+        if (await page.locator('[data-act="wish"]').count()) await page.locator('[data-act="wish"]').first().click();
+        await page.locator('[data-act="send-pfb"]').click();
+      }
+      return seen;
+    } else {
+      throw new Error('unknown view ' + view + ' after ' + seen.slice(-5).join(' > '));
+    }
+  }
+  throw new Error('too many steps: ' + seen.slice(-10).join(' > '));
+}
+
+export async function answerQ(page, Q, wrong) {
+  if (Q.type === 'single') {
+    const pick = wrong ? (await page.$$eval('[data-act="pick"]:not([disabled])', (els, c) => els.map(e => e.dataset.v).filter(v => v !== c), Q.correct))[0] : Q.correct;
+    await page.locator(`[data-act="pick"][data-v="${pick}"]`).click();
+  } else if (Q.type === 'multi') {
+    const want = wrong ? [Q.options.find(o => !Q.correct.includes(o[0]))[0]] : Q.correct;
+    const pressed = await page.$$eval('[data-act="tog"][aria-pressed="true"]', els => els.map(e => e.dataset.v));
+    for (const v of new Set([...pressed, ...want])) if (pressed.includes(v) !== want.includes(v)) await page.locator(`[data-act="tog"][data-v="${v}"]`).click();
+    await page.locator('[data-act="multi-ok"]').click();
+  } else if (Q.type === 'number') {
+    await page.locator('#num').fill(String(wrong ? Q.correct + 1 + (Q.tolerance || 0) * 2 : Q.correct).replace('.', ','));
+    await page.locator('form[data-form="num"] button[type="submit"]').click();
+  } else throw new Error('question type ' + Q.type);
+}
+
+// Wait until the engine's queue is empty (all events acknowledged) or timeout.
+export async function waitQueueEmpty(page, timeout = 20000) {
+  await page.evaluate(() => window.E18Log && window.E18Log.flush());
+  await page.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('e18q') || '[]').length === 0; } catch (e) { return true; } }, null, { timeout });
+}
+export async function queueLength(page) { return page.evaluate(() => { try { return JSON.parse(localStorage.getItem('e18q') || '[]').length; } catch (e) { return -1; } }); }
+
+// ---------- older engine (eerste-maand, build E18-D39) ----------
+// Its screens use data-action="..." buttons: esc-chk:<phase>:<id>:<option>, rd-open:<room>:<doc>, esc-pick:<q>:<opt>, esc-tog:<q>:<item> +
+// esc-multi:<q>, #esc-num + esc-num:<q>, esc-next, esc-note:<room>:<digit>, then the lock. Answers come from window.E18.escaperun.
+export async function oldEngineData(page) {
+  return page.evaluate(() => { const X = window.E18.escaperun; return { BYQ: Object.fromEntries(Object.entries(X.BYQ).map(([k, q]) => [k, { kind: q.kind, correct: q.correct }])),
+    CODE: X.CODE, ROOMS: X.ROOMS.map(r => ({ id: r.id, digit: r.digit })),
+    CHK: Object.fromEntries(['A', 'B'].flatMap(f => X.checkOf('basis', f === 'A' ? 'start' : 'eind', { forms: { start: f, eind: f } }).map(q => [q.id, q.correct]))) }; });
+}
+const OLD_SKIP = /^(view:|esc-leave|start:|pause|esc-stop|esc-hint|esc-restart|resume|esc-print|print|lang:|t-|esc-pfb-skip)/;
+// opts: { wrongFirst, typeCode, feedback, maxSteps, stopAt(regex on action list) }. Returns the actions taken.
+export async function playOldEngine(page, opts = {}) {
+  const X = await oldEngineData(page);
+  const done = [];
+  let wrongDone = new Set();
+  for (let i = 0; i < (opts.maxSteps || 300); i++) {
+    await page.waitForTimeout(60);
+    const acts = await page.evaluate(() => [...document.querySelectorAll('[data-action]:not([disabled]):not([aria-disabled="true"])')].filter(e => e.offsetParent !== null || e.getClientRects().length).map(e => ({ a: e.dataset.action, p: e.getAttribute('aria-pressed') })));
+    const a = acts.map(x => x.a).filter(x => !OLD_SKIP.test(x));
+    if (opts.stopAt && a.some(x => opts.stopAt.test(x))) return done;
+    let did = null;
+    const chk = a.find(x => /^esc-chk:(start|eind|end):/.test(x));
+    const pick = a.find(x => x.startsWith('esc-pick:'));
+    const tog = a.find(x => x.startsWith('esc-tog:'));
+    const num = a.find(x => x.startsWith('esc-num:'));
+    const note = a.find(x => x.startsWith('esc-note:'));
+    if (a.includes('esc-chk-go') && opts.typeCode != null && await page.locator('#esc-klas').count()) await page.locator('#esc-klas').fill(opts.typeCode);
+    if (chk) { const [, ph, id] = chk.split(':'); did = `esc-chk:${ph}:${id}:${X.CHK[id]}`; if (opts.checkWrong) did = a.find(x => x.startsWith(`esc-chk:${ph}:${id}:`) && x !== did); }
+    else if (a.find(x => x.startsWith('rd-open:'))) did = a.find(x => x.startsWith('rd-open:'));
+    else if (note) { const r = note.split(':')[1]; did = `esc-note:${r}:${X.ROOMS.find(R => R.id === r).digit}`; }
+    else if (pick) {
+      const q = pick.split(':')[1], Q = X.BYQ[q];
+      if (opts.wrongFirst && !wrongDone.has(q)) { wrongDone.add(q); did = a.find(x => x.startsWith(`esc-pick:${q}:`) && x !== `esc-pick:${q}:${Q.correct}`); }
+      else did = `esc-pick:${q}:${Q.correct}`;
+    } else if (tog) {
+      const q = tog.split(':')[1], want = X.BYQ[q].correct;
+      const wrongToggle = opts.wrongFirst && !wrongDone.has(q);
+      const target = wrongToggle ? [a.find(x => x.startsWith(`esc-tog:${q}:`) && !want.includes(x.split(':')[2])).split(':')[2]] : want;
+      const fix = acts.filter(x => x.a.startsWith(`esc-tog:${q}:`)).find(x => (x.p === 'true') !== target.includes(x.a.split(':')[2]));
+      if (fix) did = fix.a; else { did = `esc-multi:${q}`; if (wrongToggle) wrongDone.add(q); }
+    } else if (num) {
+      const q = num.split(':')[1], c = X.BYQ[q].correct;
+      const v = opts.wrongFirst && !wrongDone.has(q) ? (wrongDone.add(q), c + 1000) : c;
+      await page.locator('#esc-num').fill((v / 100).toFixed(2).replace('.', ','));
+      did = num;
+    } else if (await page.locator('input[id^="esc-code"], input[id^="esc-d"]').count() && a.find(x => /code|lock|slot/.test(x))) {
+      const ins = page.locator('input[id^="esc-code"], input[id^="esc-d"]');
+      const n = await ins.count();
+      if (n === 1) await ins.first().fill(X.CODE); else for (let k = 0; k < n; k++) await ins.nth(k).fill(X.CODE[k]);
+      did = a.find(x => /code|lock|slot/.test(x));
+    } else if (a.find(x => x.startsWith('esc-pfb:'))) {
+      if (opts.feedback) { did = a.find(x => /^esc-pfb:fun:4$/.test(x) && !done.includes(x)) || a.find(x => /^esc-pfb:learned:4$/.test(x) && !done.includes(x)) || a.find(x => /^esc-pfb-send/.test(x)) || null; }
+    } else did = a.find(x => !/^esc-pfb/.test(x)) || null;
+    if (opts.debug) console.log(i, (await page.evaluate(() => (document.querySelector('#esc-prompt,h1,h2') || {}).textContent || '')).trim().slice(0, 40), '|', a.join(' ').slice(0, 260), '=>', did);
+    if (!did) return done;
+    done.push(did);
+    await page.locator(`[data-action="${did}"]`).first().click();
+  }
+  throw new Error('old engine: too many steps ' + done.slice(-12).join(' > '));
+}
+
