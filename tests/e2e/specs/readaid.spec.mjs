@@ -1,5 +1,6 @@
 // Leeshulp (reading support, 4 Dec 2026): larger text and read aloud with a voice on the device only.
-// On for route-18, verzekerd, eerste-maand (own engine), je-eerste-maand-vmbo and the three new lessons; off for the other lessons.
+// On for every Dutch lesson (route-18, verzekerd, eerste-maand and je-eerste-maand-vmbo first, the rest since 4 Dec);
+// off for the English versions, because the read-aloud voice is Dutch only.
 import { test, expect, SITE, teacherStart } from '../lib/fixtures.mjs';
 
 const ON = ['route-18', 'verzekerd', 'maandbudget', 'bankzaken', 'kopen-onder-druk'];
@@ -41,8 +42,21 @@ test('a voice that is not on the device is never used: no Lees voor button, larg
   expect(await page.evaluate(() => window.__said.length)).toBe(0);
 });
 
-test('lessons without readAid have no Leeshulp button', async ({ page }) => {
-  await page.goto(SITE() + 'belasting-terug/');
+const ALL_NL = ['belasting-terug', 'eerste-bijbaan', 'eerste-bijbaan-mbo', 'huurder-rechten', 'je-eerste-contract', 'je-eerste-stem',
+  'lenen-en-rood-staan', 'nu-kopen-later-betalen', 'op-kamers', 'rekening-blijft-liggen', 'studiefinanciering', 'studiefinanciering-mbo',
+  'studieschuld', 'toeslag-terugbetalen', 'werk-rechten', 'werkproef-1', 'zorgpremie-achterstand',
+  'g/rotterdam/eerste-bijbaan-mbo', 'g/rotterdam/op-kamers', 'g/rotterdam/rekening-blijft-liggen', 'g/rotterdam/studiefinanciering-mbo', 'g/rotterdam/verzekerd'];
+for (const slug of ALL_NL) {
+  test(`${slug}: Leeshulp button is there and turns read mode on`, async ({ page }) => {
+    await page.goto(SITE() + slug + '/');
+    await expect(page.locator('.esc-go, .btn').first()).toBeVisible();
+    await page.locator('#e18-ra-toggle').click();
+    await expect(page.locator('html')).toHaveClass(/e18-read/);
+  });
+}
+
+test('English versions have no Leeshulp button (Dutch voice only)', async ({ page }) => {
+  await page.goto(SITE() + 'en/belasting-terug/');
   await expect(page.locator('.esc-go, .btn').first()).toBeVisible();
   await expect(page.locator('#e18-ra-toggle')).toHaveCount(0);
 });
