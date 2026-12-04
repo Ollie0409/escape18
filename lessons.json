@@ -89,7 +89,7 @@
       "nibud_status": "gecontroleerd",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-10-25",
+      "last_checked": "2026-11-06",
       "valid_until": "2027-07-31",
       "source_of_metadata": "Lesson page eerste-maand (teacher screen, Leerdoelen en aansluiting, checked 25 Oct 2026)"
     },
@@ -145,7 +145,7 @@
       "nibud_status": "voorstel",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-11-07",
+      "last_checked": "2026-12-01",
       "valid_until": "2027-12-31",
       "source_of_metadata": "content_new/verzekerd.md (Doelgroep en moment, Leerdoelen); lessons/verzekerd.js teacher.audience"
     },
@@ -337,7 +337,7 @@
       "nibud_status": "n.v.t.",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-11-07",
+      "last_checked": "2026-12-01",
       "valid_until": "2027-07-31",
       "source_of_metadata": "content_new/route-18.md (Doelgroep en moment, Leerdoelen); lessons/route-18.js teacher.care (LOB)"
     },
@@ -633,7 +633,7 @@
       "nibud_status": "voorstel",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-11-19",
+      "last_checked": "2026-12-04",
       "valid_until": "2027-08-31",
       "source_of_metadata": "factory/out/zorgpremie-achterstand.json (lead, kamers, teacher.goal en teacher.audience)"
     },
@@ -681,7 +681,7 @@
       "nibud_status": "voorstel",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-11-19",
+      "last_checked": "2026-12-04",
       "valid_until": "2027-08-31",
       "source_of_metadata": "factory/out/lenen-en-rood-staan.json (lead, kamers, teacher.goal en teacher.audience)"
     },
@@ -727,7 +727,7 @@
       "nibud_status": "n.v.t.",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-11-19",
+      "last_checked": "2026-12-04",
       "valid_until": "2027-06-30",
       "source_of_metadata": "factory/out/huurder-rechten.json (lead, kamers, teacher.goal en teacher.audience)"
     },
@@ -777,7 +777,7 @@
       "nibud_status": "voorstel",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-11-19",
+      "last_checked": "2026-12-04",
       "valid_until": "2027-08-31",
       "source_of_metadata": "factory/out/toeslag-terugbetalen.json (lead, kamers, teacher.goal en teacher.audience)"
     },
@@ -824,7 +824,7 @@
       "nibud_status": "n.v.t.",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-11-19",
+      "last_checked": "2026-12-04",
       "valid_until": "2027-08-31",
       "source_of_metadata": "factory/out/studieschuld.json (lead, kamers, teacher.goal en teacher.audience)"
     },
@@ -870,7 +870,7 @@
       "nibud_status": "n.v.t.",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-11-19",
+      "last_checked": "2026-12-04",
       "valid_until": "2027-08-31",
       "source_of_metadata": "factory/out/werk-rechten.json (lead, kamers, teacher.goal en teacher.audience)"
     },
