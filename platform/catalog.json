@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T13:41:18.459Z",
+ "generated": "2026-12-04T14:39:24.063Z",
  "lessons": [
   {
    "slug": "eerste-maand",
@@ -963,6 +963,56 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../kopen-onder-druk/docent.pdf",
+   "status": "live"
+  },
+  {
+   "slug": "je-eerste-maand-vmbo",
+   "title": "Je eerste maand als 18-jarige (vmbo)",
+   "lead": "Een brief van je zorgverzekeraar lezen, je loonstrook nakijken, een nepbericht over je telefoonabonnement herkennen en op tijd aanmelden bij het mbo.",
+   "minutes": 28,
+   "product": "escape18-je-eerste-maand-vmbo",
+   "rooms": [
+    {
+     "id": "brief",
+     "title": "De brief en je DigiD",
+     "questions": [
+      "actie",
+      "datum",
+      "digid",
+      "premie"
+     ]
+    },
+    {
+     "id": "loon",
+     "title": "Je loonstrook",
+     "questions": [
+      "dienst",
+      "bruto",
+      "vakantie",
+      "netto"
+     ]
+    },
+    {
+     "id": "sms",
+     "title": "Een verdacht berichtje",
+     "questions": [
+      "signalen",
+      "doen",
+      "melden"
+     ]
+    },
+    {
+     "id": "aanmeld",
+     "title": "Aanmelden",
+     "questions": [
+      "fixus",
+      "open",
+      "mila"
+     ]
+    }
+   ],
+   "checkMax": 4,
+   "teacherPdf": "../je-eerste-maand-vmbo/docent.pdf",
    "status": "live"
   }
  ]

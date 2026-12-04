@@ -1,5 +1,5 @@
 /* Escape 18 platform service worker. All paths are relative to the SW location (bundle root). */
-const BUILD = '670e9eb03666'; // stamped by tools/precache.mjs so a new build changes this file
+const BUILD = '9f253820c6ce'; // stamped by tools/precache.mjs so a new build changes this file
 const LESSON_BASE = '../'; // stamped by tools/precache.mjs: lesson folder relative to the platform root ('../' on the live site)
 const ROOT = new URL('./', self.location).href;
 const LESSONS = new URL(LESSON_BASE, ROOT).href;
