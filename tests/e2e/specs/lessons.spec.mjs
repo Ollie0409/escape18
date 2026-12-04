@@ -1,4 +1,4 @@
-// Smoke test of all 17 lessons in lessons.json: the pupil page loads without errors, the teacher route works, a pair plays to the end with
+// Smoke test of all lessons in lessons.json (20 since 4 Dec 2026): the pupil page loads without errors, the teacher route works, a pair plays to the end with
 // a Ja code and the backend gets every answer once. eerste-maand runs on the older engine (own flow below).
 import { test, expect, SITE, teacherStart, playLesson, lessonData, waitQueueEmpty, playOldEngine, oldEngineData } from '../lib/fixtures.mjs';
 import fs from 'node:fs';
@@ -7,10 +7,10 @@ import { REPO } from '../lib/servers.mjs';
 const LESSONS = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8')).lessons.map(l => l.slug);
 const nQ = L => L.rooms.reduce((s, R) => s + R.questions.length, 0);
 
-// New lessons of 4 Dec 2026 (SLO gaps: budget, bank, buying under pressure): unlisted (noindex) until a class has played them.
-const NEW_UNLISTED = ['maandbudget', 'bankzaken', 'kopen-onder-druk'];
+// New lessons of 4 Dec 2026 (SLO gaps: budget, bank, buying under pressure): listed after the review of 4 Dec (overzichtschat).
+const NEW_LISTED = ['maandbudget', 'bankzaken', 'kopen-onder-druk'];
 
-for (const slug of [...LESSONS.filter(s => s !== 'eerste-maand'), ...NEW_UNLISTED]) {
+for (const slug of LESSONS.filter(s => s !== 'eerste-maand')) {
   test(`${slug}: teacher Ja, a pair plays every room, backend gets each answer once`, async ({ page, context, mock }) => {
     const t = await teacherStart(page, slug);
     const p = await context.newPage();
@@ -30,15 +30,49 @@ for (const slug of [...LESSONS.filter(s => s !== 'eerste-maand'), ...NEW_UNLISTE
   });
 }
 
-test('new lessons of 4 Dec: noindex, not in lessons.json or the sitemap, teacher screen without brands of real banks', async ({ page }) => {
+test('new lessons of 4 Dec: listed (lessons.json, sitemap, catalogue, les page), indexable, no brands of real banks or shops', async ({ page }) => {
   const sitemap = fs.readFileSync(REPO + '/sitemap.xml', 'utf8');
-  for (const slug of NEW_UNLISTED) {
-    expect(LESSONS).not.toContain(slug);
-    expect(sitemap).not.toContain('/' + slug + '/');
+  const lessen = fs.readFileSync(REPO + '/lessen.html', 'utf8');
+  for (const slug of NEW_LISTED) {
+    expect(LESSONS).toContain(slug);
+    expect(sitemap).toContain('/' + slug + '/</loc>');
+    expect(sitemap).toContain('/les/' + slug + '.html</loc>');
+    expect(lessen).toContain('id="cat-t-' + slug + '"');
+    expect(fs.existsSync(REPO + '/les/' + slug + '.html')).toBe(true);
     const html = fs.readFileSync(REPO + '/' + slug + '/index.html', 'utf8');
-    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).not.toContain('<meta name="robots" content="noindex">');
     expect(html).not.toMatch(/\b(Rabobank|ABN ?AMRO|ING Bank|SNS|ASN Bank|Triodos|bunq|Knab|Tikkie|iDEAL|Klarna|Riverty|Afterpay)\b/i);
   }
+});
+
+// Review of 4 Dec 2026 (overzichtschat, Drive 1M1rFjCSr8BvWQUHwT6gNLHVgoGEMiRCMJ-0CWh63ZOU): the fixes stay in.
+test('review fixes of 4 Dec: wording, help numbers, time plan, parallel checks, contact in every docent.pdf', async ({ page }) => {
+  const { execFileSync } = await import('node:child_process');
+  const pdf = f => execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', REPO + '/' + f, '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
+  const data = {};
+  for (const slug of NEW_LISTED) {
+    await page.goto(SITE() + slug + '/');
+    data[slug] = await lessonData(page);
+    const L = data[slug], plan = L.teacher.plan;
+    expect(plan.find(p => p.title === 'Startcheck')).toMatchObject({ from: 4, to: 7 });
+    expect(plan.find(p => p.title === 'Escape')).toMatchObject({ from: 7, to: 32 });
+    expect(L.check.A).toHaveLength(4); expect(L.check.B).toHaveLength(4);
+    expect(pdf(slug + '/docent.pdf')).toContain('Vragen of een fout gevonden? olivierrunge@gmail.com');
+  }
+  const all = slug => JSON.stringify(data[slug]);
+  expect(all('kopen-onder-druk')).toContain('Tot je betaalt, heb je een schuld.');
+  expect(all('kopen-onder-druk')).not.toMatch(/leent (dus |eigenlijk )?geld|is lenen\b/);
+  expect(all('bankzaken')).toContain('088 786 73 72');
+  expect(all('bankzaken')).toContain('0900-8844');
+  expect(all('bankzaken')).not.toContain('Tweedekansje');
+  expect(all('kopen-onder-druk')).toContain('consuwijzer.nl');
+  expect(all('maandbudget')).toContain('mentor of zorgcoördinator');
+  // no discussion question asks pupils about their own influencers or about what they would do themselves after clicking
+  expect(all('kopen-onder-druk')).not.toContain('Volg jij');
+  expect(all('bankzaken')).not.toContain('Wat zou jij doen');
+  // the vmbo trial lesson has a docentblad with the contact line, and its teacher screen names the contact address
+  expect(pdf('je-eerste-maand-vmbo/docent.pdf')).toContain('Vragen of een fout gevonden? olivierrunge@gmail.com');
+  expect(fs.readFileSync(REPO + '/je-eerste-maand-vmbo/index.html', 'utf8')).toContain('Vragen of een fout gevonden? olivierrunge@gmail.com');
 });
 
 test.describe('eerste-maand (older engine)', () => {

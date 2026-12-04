@@ -1,11 +1,11 @@
 {
- "generated": "2026-11-21T12:54:23.150Z",
+ "generated": "2026-12-04T13:41:18.459Z",
  "lessons": [
   {
    "slug": "eerste-maand",
    "title": "Je eerste maand als 18-jarige",
    "lead": "Loonstrook nakijken, brief van de zorgverzekeraar lezen, nepbericht herkennen en op tijd aanmelden.",
-   "minutes": 26,
+   "minutes": 28,
    "product": "escape18-eerste-maand",
    "rooms": [
     {
@@ -296,7 +296,7 @@
   {
    "slug": "belasting-terug",
    "title": "Geld terug van de Belastingdienst",
-   "lead": "Krijg je geld terug van je bijbaan? Weet of je moet of mag, lees je jaaropgaven, check je aangifte en log veilig in.",
+   "lead": "Krijg je geld terug van je bijbaan? Zoek uit of je aangifte moet of mag doen, lees je jaaropgaven, check je aangifte en log veilig in.",
    "minutes": 26,
    "product": "escape18-belasting-terug",
    "rooms": [
@@ -392,7 +392,7 @@
   {
    "slug": "rekening-blijft-liggen",
    "title": "De rekening die blijft liggen",
-   "lead": "Een rekening laten liggen? Lees de brieven, vind de deadline en weet je volgende stap.",
+   "lead": "Een rekening laten liggen? Lees de brieven, zoek de deadline en bepaal je volgende stap.",
    "minutes": 26,
    "product": "escape18-rekening-blijft-liggen",
    "rooms": [
@@ -819,6 +819,150 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../werk-rechten/docent.pdf",
+   "status": "live"
+  },
+  {
+   "slug": "maandbudget",
+   "title": "Je eerste maandbudget",
+   "lead": "Je loon komt binnen. Wat gaat er vast af, wat blijft er over en hoe bouw je een buffer op?",
+   "minutes": 25,
+   "product": "escape18-maandbudget",
+   "rooms": [
+    {
+     "id": "erin-eruit",
+     "title": "Geld erin, geld eruit",
+     "questions": [
+      "vast",
+      "totaalvast",
+      "over"
+     ]
+    },
+    {
+     "id": "maandplan",
+     "title": "Een plan voor april",
+     "questions": [
+      "tienprocent",
+      "check",
+      "rest"
+     ]
+    },
+    {
+     "id": "buffer",
+     "title": "Onverwacht kapot",
+     "questions": [
+      "waarvoor",
+      "nadien",
+      "aanvullen"
+     ]
+    },
+    {
+     "id": "doel",
+     "title": "Sparen voor een doel",
+     "questions": [
+      "permaand",
+      "wanneer",
+      "apart"
+     ]
+    }
+   ],
+   "checkMax": 4,
+   "teacherPdf": "../maandbudget/docent.pdf",
+   "status": "live"
+  },
+  {
+   "slug": "bankzaken",
+   "title": "Je eigen bankrekening",
+   "lead": "Je pas, je bank-app en je rekening: hoe houd je ze veilig? Herken nepberichten en zeg nee tegen geldezelklusjes.",
+   "minutes": 25,
+   "product": "escape18-bankzaken",
+   "rooms": [
+    {
+     "id": "pas",
+     "title": "Je nieuwe pas",
+     "questions": [
+      "uitlenen",
+      "bellen",
+      "vreemd"
+     ]
+    },
+    {
+     "id": "pinnen",
+     "title": "Pinnen en contactloos",
+     "questions": [
+      "boven50",
+      "nietzelf",
+      "blokkeren"
+     ]
+    },
+    {
+     "id": "nep",
+     "title": "Een betaalverzoek van 1 cent",
+     "questions": [
+      "signalen",
+      "link",
+      "veilig"
+     ]
+    },
+    {
+     "id": "geldezel",
+     "title": "Snel geld verdienen?",
+     "questions": [
+      "watmis",
+      "terug",
+      "jaren"
+     ]
+    }
+   ],
+   "checkMax": 4,
+   "teacherPdf": "../bankzaken/docent.pdf",
+   "status": "live"
+  },
+  {
+   "slug": "kopen-onder-druk",
+   "title": "Kopen onder druk",
+   "lead": "Een influencer, een afteltimer, je vrienden en een knop Later betalen. Herken de druk en beslis zelf.",
+   "minutes": 25,
+   "product": "escape18-kopen-onder-druk",
+   "rooms": [
+    {
+     "id": "influencer",
+     "title": "Reclame of mening?",
+     "questions": [
+      "isreclame",
+      "ontbreekt",
+      "prijs"
+     ]
+    },
+    {
+     "id": "timer",
+     "title": "De afteltimer",
+     "questions": [
+      "mag",
+      "bedenktijd",
+      "beter"
+     ]
+    },
+    {
+     "id": "groep",
+     "title": "Iedereen heeft ze",
+     "questions": [
+      "tekort",
+      "vragen",
+      "antwoord"
+     ]
+    },
+    {
+     "id": "later",
+     "title": "Later betalen in de app",
+     "questions": [
+      "lenen",
+      "samen",
+      "telaat"
+     ]
+    }
+   ],
+   "checkMax": 4,
+   "teacherPdf": "../kopen-onder-druk/docent.pdf",
    "status": "live"
   }
  ]

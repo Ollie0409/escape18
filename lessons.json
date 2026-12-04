@@ -873,6 +873,166 @@
       "last_checked": "2026-11-19",
       "valid_until": "2027-08-31",
       "source_of_metadata": "factory/out/werk-rechten.json (lead, kamers, teacher.goal en teacher.audience)"
+    },
+    {
+      "slug": "maandbudget",
+      "status": "live",
+      "title": "Je eerste maandbudget",
+      "url": "https://ollie0409.github.io/escape18/maandbudget/",
+      "teacher_sheet_pdf": "https://ollie0409.github.io/escape18/maandbudget/docent.pdf",
+      "summary_400": "Escape-les van 45 minuten voor havo, vwo en mbo. Leerlingen werken in tweetallen op één scherm met verzonnen maar realistische documenten. Onderwerp: je eerste maandbudget: vaste lasten en dagelijkse uitgaven, 10 procent sparen, een buffer en sparen voor een doel. Gratis, geen account, gegeven door de eigen docent. Testversie.",
+      "description": "Je loon komt binnen. Wat gaat er vast af, wat blijft er over en hoe bouw je een buffer op?",
+      "pupils_can_afterwards": "Leerlingen kunnen daarna vaste lasten en dagelijkse uitgaven uit elkaar houden, uitrekenen wat er overblijft, 10 procent sparen uitrekenen, een buffer na gebruik weer aanvullen en een spaardoel omrekenen naar een bedrag per maand.",
+      "niveau": "havo, vwo en mbo",
+      "leerjaren": "havo 4-5, vwo 5-6, mbo niveau 2-4",
+      "vak_moment": [
+        "Mentoruur",
+        "Economie",
+        "Burgerschap"
+      ],
+      "onderwerpen": [
+        "Sparen en budgetteren"
+      ],
+      "duur_minuten": 45,
+      "escape_minuten": 25,
+      "korte_versie_30_min": false,
+      "werkvorm": "Escape room in tweetallen, start- en eindcheck van 4 vragen, nabespreking door de docent",
+      "leerdoelen": [
+        "Vaste lasten en dagelijkse uitgaven uit elkaar houden en uitrekenen wat er na de vaste lasten overblijft.",
+        "De Nibud-richtlijn kennen: spaar elke maand 10 procent van je netto inkomen en check elke week je saldo.",
+        "Weten waar een buffer voor is en hoe je hem na gebruik weer aanvult.",
+        "Een spaardoel omrekenen naar een bedrag per maand en weten dat sparen makkelijker gaat als je het meteen apart zet."
+      ],
+      "curriculum_anchor_short": "Mentoruur · Economie (budget) · Burgerschap (financiële zelfredzaamheid)",
+      "curriculum": [
+        {
+          "kader": "Basisvisie financiële educatie (SLO-zelfcheck)",
+          "onderdeel": "Sparen en budgetteren: maandbudget, vaste lasten, buffer",
+          "status": "voorstel"
+        },
+        {
+          "kader": "Mentoruur / burgerschap",
+          "onderdeel": "Financiële zelfredzaamheid, zonder examenclaim",
+          "status": "voorstel"
+        }
+      ],
+      "nibud_leerdoelen": [
+        "Geldzaken organiseren",
+        "Voorbereid zijn op (on)voorziene gebeurtenissen"
+      ],
+      "nibud_status": "voorstel",
+      "licence": "CC BY-NC-SA 4.0",
+      "cost": "Gratis",
+      "last_checked": "2026-12-04",
+      "valid_until": "2027-08-31",
+      "source_of_metadata": "factory/src/lesdata/maandbudget.json (lead, kamers, teacher.goal en teacher.audience; review overzichtschat 4 december 2026)"
+    },
+    {
+      "slug": "bankzaken",
+      "status": "live",
+      "title": "Je eigen bankrekening",
+      "url": "https://ollie0409.github.io/escape18/bankzaken/",
+      "teacher_sheet_pdf": "https://ollie0409.github.io/escape18/bankzaken/docent.pdf",
+      "summary_400": "Escape-les van 45 minuten voor havo, vwo en mbo. Leerlingen werken in tweetallen op één scherm met verzonnen maar realistische documenten. Onderwerp: je eigen bankrekening: de veiligheidsregels van de banken, contactloos betalen, nepberichten en geldezels. Gratis, geen account, gegeven door de eigen docent. Testversie.",
+      "description": "Je pas, je bank-app en je rekening: hoe houd je ze veilig? Herken nepberichten en zeg nee tegen geldezelklusjes.",
+      "pupils_can_afterwards": "Leerlingen kennen daarna de veiligheidsregels van de banken, weten tot welk bedrag je contactloos betaalt zonder pincode, herkennen een nep-betaalverzoek en een nepbank die belt, en weten wat een geldezel riskeert.",
+      "niveau": "havo, vwo en mbo",
+      "leerjaren": "havo 4-5, vwo 5-6, mbo niveau 2-4",
+      "vak_moment": [
+        "Mentoruur",
+        "Burgerschap",
+        "Economie"
+      ],
+      "onderwerpen": [
+        "Bankzaken",
+        "Oplichting herkennen"
+      ],
+      "duur_minuten": 45,
+      "escape_minuten": 25,
+      "korte_versie_30_min": false,
+      "werkvorm": "Escape room in tweetallen, start- en eindcheck van 4 vragen, nabespreking door de docent",
+      "leerdoelen": [
+        "De veiligheidsregels kennen: pincode en inlogcodes geheim, pas niet uitlenen, rekening checken en meteen melden.",
+        "Weten dat contactloos betalen zonder pincode kan tot en met € 50 per keer en wat je doet als je pas kwijt is.",
+        "Signalen van een nep-betaalverzoek herkennen en weten dat een bank nooit om geld naar een veilige rekening vraagt.",
+        "Weten wat een geldezel is en wat de gevolgen zijn: strafbaar, terugbetalen en jaren geen rekening."
+      ],
+      "curriculum_anchor_short": "Mentoruur · Burgerschap (digitale veiligheid) · Economie (betalen)",
+      "curriculum": [
+        {
+          "kader": "Basisvisie financiële educatie (SLO-zelfcheck)",
+          "onderdeel": "Bankzaken: betaalrekening, pinnen, betaalverzoeken, phishing en geldezels",
+          "status": "voorstel"
+        },
+        {
+          "kader": "Mentoruur / burgerschap",
+          "onderdeel": "Veilig online en financiële zelfredzaamheid, zonder examenclaim",
+          "status": "voorstel"
+        }
+      ],
+      "nibud_leerdoelen": [
+        "Geldzaken organiseren"
+      ],
+      "nibud_status": "voorstel",
+      "licence": "CC BY-NC-SA 4.0",
+      "cost": "Gratis",
+      "last_checked": "2026-12-04",
+      "valid_until": "2027-08-31",
+      "source_of_metadata": "factory/src/lesdata/bankzaken.json (lead, kamers, teacher.goal en teacher.audience; review overzichtschat 4 december 2026)"
+    },
+    {
+      "slug": "kopen-onder-druk",
+      "status": "live",
+      "title": "Kopen onder druk",
+      "url": "https://ollie0409.github.io/escape18/kopen-onder-druk/",
+      "teacher_sheet_pdf": "https://ollie0409.github.io/escape18/kopen-onder-druk/docent.pdf",
+      "summary_400": "Escape-les van 45 minuten voor havo, vwo en mbo. Leerlingen werken in tweetallen op één scherm met verzonnen maar realistische documenten. Onderwerp: reclame, influencers en druk bij het kopen: reclame herkennen, afteltimers en bedenktijd, groepsdruk en achteraf betalen. Gratis, geen account, gegeven door de eigen docent. Testversie.",
+      "description": "Een influencer, een afteltimer, je vrienden en een knop Later betalen. Herken de druk en beslis zelf.",
+      "pupils_can_afterwards": "Leerlingen kunnen daarna reclame van een influencer herkennen, weten wanneer een afteltimer misleidt en hoeveel bedenktijd je online hebt, de vier Nibud-vragen gebruiken en weten dat achteraf betalen een schuld is tot je betaalt.",
+      "niveau": "havo, vwo en mbo",
+      "leerjaren": "havo 4-5, vwo 5-6, mbo niveau 2-4",
+      "vak_moment": [
+        "Mentoruur",
+        "Economie",
+        "Maatschappijleer",
+        "Burgerschap"
+      ],
+      "onderwerpen": [
+        "Reclame en verleiding",
+        "Schulden en betalen"
+      ],
+      "duur_minuten": 45,
+      "escape_minuten": 25,
+      "korte_versie_30_min": false,
+      "werkvorm": "Escape room in tweetallen, start- en eindcheck van 4 vragen, nabespreking door de docent",
+      "leerdoelen": [
+        "Weten dat een influencer moet laten zien dat iets reclame is als hij of zij geld, korting of een gratis product krijgt.",
+        "Weten dat een afteltimer alleen mag als de aanbieding echt stopt, en dat je bij online kopen meestal 14 dagen bedenktijd hebt.",
+        "De vier Nibud-vragen gebruiken om zelf te kiezen, ook onder groepsdruk.",
+        "Weten dat achteraf betalen een schuld is tot je betaalt en dat te laat betalen extra kosten kan geven."
+      ],
+      "curriculum_anchor_short": "Mentoruur · Economie (consumentengedrag) · Maatschappijleer en burgerschap (media)",
+      "curriculum": [
+        {
+          "kader": "Basisvisie financiële educatie (SLO-zelfcheck)",
+          "onderdeel": "Reclame, influencers en sociale druk bij uitgaven, achteraf betalen",
+          "status": "voorstel"
+        },
+        {
+          "kader": "Mentoruur / burgerschap",
+          "onderdeel": "Mediawijsheid en financiële zelfredzaamheid, zonder examenclaim",
+          "status": "voorstel"
+        }
+      ],
+      "nibud_leerdoelen": [
+        "Verantwoord besteden"
+      ],
+      "nibud_status": "voorstel",
+      "licence": "CC BY-NC-SA 4.0",
+      "cost": "Gratis",
+      "last_checked": "2026-12-04",
+      "valid_until": "2027-08-31",
+      "source_of_metadata": "factory/src/lesdata/kopen-onder-druk.json (lead, kamers, teacher.goal en teacher.audience; review overzichtschat 4 december 2026)"
     }
   ]
 }
