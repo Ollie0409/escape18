@@ -514,6 +514,35 @@ details.more>summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--a
 .tp-page .dl a{padding:10px 4px}
 }
 
+/* Teacher page (docenten/): Lesdag card in the hero and the Deel met uw klas helper (4 Dec 2026) */
+.ld{margin:20px 0 4px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--e18-sun-500);border-radius:var(--radius-2);padding:14px 16px 16px;max-width:none}
+.ld-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.ld h2{margin:0;font-size:1.3rem;line-height:1.2}
+.ld-pick{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0;flex:1 1 18rem;justify-content:flex-end}
+.ld-pick label{font-weight:700;font-size:15px}
+.e18-select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line-strong);border-radius:var(--radius-1);background:var(--bg);color:var(--ink);max-width:100%;min-width:0}
+.ld-pick .e18-select{flex:0 1 24rem}
+.e18-select:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.ld-steps{margin:12px 0 0;padding-left:1.4em;display:grid;gap:6px;font-size:16px;max-width:none}
+.ld-steps li,.ld-mis li{margin:0}
+.ld-url{overflow-wrap:anywhere}
+.ld-links{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;max-width:none}
+.ld-test{margin:12px 0 0;font-size:15px;max-width:none}
+.ld-mis{margin:14px 0 0;padding:4px 14px 12px;background:var(--code-soft);border-radius:var(--radius-1);font-size:15px}
+.ld-mis>summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:24px}
+.ld-mis ul{margin:0;padding-left:1.1em;display:grid;gap:4px;max-width:none}
+.ld-mis p{margin:8px 0 0;max-width:none}
+.share{display:grid;gap:4px;min-width:0}
+.share .field{margin:0 0 14px}
+.share .e18-select{width:100%}
+.sh-where{border:0;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;min-width:0}
+.sh-where legend{font-weight:700;padding:0;margin:0 0 6px}
+.sh-where label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.sh-where input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.share textarea{font:inherit;font-size:15px;line-height:1.5;width:100%;min-height:10.5em;padding:10px 12px;border:1.5px solid var(--line-strong);border-radius:var(--radius-1);background:var(--bg);color:var(--ink);resize:vertical}
+.share textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--ink)}
+@media (max-width:639px){.ld{padding:12px 12px 14px}.ld-pick{justify-content:flex-start}.ld-pick .e18-select{flex:1 1 100%}}
+
 /* Lesson catalogue (home, lessen): a card per lesson with a real lesson screen, filter chips, swipe rail or grid.
    The rail runs to the right edge of the window and starts on the text line of .wrap. Built by tools/catalogus.py. */
 .cat-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:22px}
