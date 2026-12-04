@@ -75,9 +75,9 @@ async function focusVisible(page) {
     return { ok: false, what: el.tagName + (el.dataset.act ? '[' + el.dataset.act + ']' : '') + (el.id ? '#' + el.id : '') };
   });
 }
-async function tabTo(page, selector, max = 80) {
+async function tabTo(page, selector, max = 80, key = 'Tab') {
   for (let i = 0; i < max; i++) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(key);
     if (await page.evaluate(s => document.activeElement && document.activeElement.matches(s), selector)) return true;
   }
   throw new Error('Tab never reached ' + selector);
@@ -93,7 +93,8 @@ test('keyboard only: teacher chooses Ja and starts; every stop has a visible foc
   f = await focusVisible(page); if (!f.ok) misses.push(f.what);
   await page.keyboard.press('Enter');
   await expect(page.locator('#tcode')).toHaveText(/^[A-Z2-9]{5}$/);
-  await tabTo(page, '#tproj'); await page.keyboard.press('Enter');
+  await expect(page.locator('#tcode')).toBeFocused();  // pilot P1 (R3 F-03): after Start the focus and the view go to the class code
+  await tabTo(page, '#tproj', 80, 'Shift+Tab'); await page.keyboard.press('Enter');
   await expect(page.locator('#pcode')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#tproj')).toBeVisible();

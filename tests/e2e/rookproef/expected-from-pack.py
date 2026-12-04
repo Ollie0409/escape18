@@ -13,5 +13,6 @@ for l in json.load(open(repo+'/lessons.json'))['lessons']:
     # eerste datum na 'De les is gecontroleerd op' (lesdatum), niet de privacy-datum
     d2=re.search(r'De les is gecontroleerd op (\d{1,2}) ('+'|'.join(MONTHS)+r') (20\d\d)',t)
     d=d2
-    out[s]={'code':c.group(1) if c else None,'checked':f'{d.group(3)}-{MONTHS.index(d.group(2))+1:02d}-{int(d.group(1)):02d}' if d else None}
+    b=re.search(r'Les-build (\S+) · slotcode',t)  # bouwstempel (lesfabriek P0c): moet gelijk zijn aan window.E18_BUILD.version van de live les
+    out[s]={'build':b.group(1) if b else None,'code':c.group(1) if c else None,'checked':f'{d.group(3)}-{MONTHS.index(d.group(2))+1:02d}-{int(d.group(1)):02d}' if d else None}
 print(json.dumps(out,indent=1))
