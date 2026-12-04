@@ -33,3 +33,31 @@ test('one control date per lesson: screen, lesson text, docent.pdf and lessons.j
   }
   expect(checkedLessons).toBeGreaterThan(15);
 });
+
+// Added 5 Dec 2026 (pilot work order P0c, R3 F-07 and 5.3): every docent.pdf, pilot pack and checklist dag 1 carries the build
+// stamp of its lesson (factory/stamp.py): "Les-build <version> · slotcode <code> · gecontroleerd <yyyy-mm-dd>", where version is
+// the string the lesson sends with its events. A PDF built before a lesson change no longer matches, so it fails here.
+test('build stamp: docent.pdf, pilot pack and checklist belong to the live lesson', async ({ page }) => {
+  const dirs = fs.readdirSync(REPO).filter(d => fs.existsSync(`${REPO}/${d}/docent.pdf`) && fs.existsSync(`${REPO}/${d}/index.html`));
+  expect(dirs.length).toBeGreaterThan(20);
+  for (const slug of dirs) {
+    await page.goto(SITE() + slug + '/');
+    const got = await page.evaluate(() => {
+      const L = window.E18_LESSON, B = window.E18_BUILD;
+      if (L && B) return { version: B.version, code: L.rooms.map(r => String(r.digit)).join(''), checked: L.checked };
+      const X = window.E18 && window.E18.escaperun;
+      return X ? { code: String(X.CODE) } : null;
+    });
+    expect(got, slug).toBeTruthy();
+    if (!got.version) {  // older engine: VERSIONS in the page, the date from lessons.json
+      const m = fs.readFileSync(`${REPO}/${slug}/index.html`, 'utf8').match(/const VERSIONS=\{build:"([^"]+)",content:"([^"]+)"/);
+      got.version = m[1] + '-' + m[2];
+      got.checked = (J.find(l => l.slug === slug) || {}).last_checked;
+    }
+    const want = `Les-build ${got.version} · slotcode ${got.code} · gecontroleerd ${got.checked}`;
+    for (const f of [`${slug}/docent.pdf`, `pilotpakket/${slug}.pdf`, `docenten/checklist-dag-1-${slug}.pdf`]) {
+      if (!fs.existsSync(`${REPO}/${f}`)) continue;
+      expect(pdfText(`${REPO}/${f}`), f).toContain(want);
+    }
+  }
+});
