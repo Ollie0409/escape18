@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-StIvi11i853OU6b3NmpzerUZNwJHTlH4IQLEeafMKL0='; style-src 'self' 'sha256-bPRnj0Tk3vg9Ki2iczpX6TQDRcvxRZZwqQtXSuhaMhU='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cAl3KthOhdReLKeBga5at/3u6KUFFwn5E8VkTtpdaGM='; style-src 'self' 'sha256-bPRnj0Tk3vg9Ki2iczpX6TQDRcvxRZZwqQtXSuhaMhU='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -164,7 +164,7 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
   }
   function colleagueHref(title, slug) {
     var url = slug ? BASE + slug + '/#docent' : BASE + 'docenten/';
-    return mailto('', 'Escape 18: de les ' + title, 'Beste collega,\r\n\r\nIk wil u wijzen op een gratis les van Escape 18: ' + title + '. Het is een escape-les van 45 minuten voor in de klas. Leerlingen hebben geen account nodig en typen geen naam in. U geeft de les zelf en voorbereiden kost ongeveer een kwartier.\r\n\r\nHet docentenblad en de les staan hier:\r\n' + url + '\r\n\r\nMet vriendelijke groet,\r\n');
+    return mailto('', 'Escape 18: de les ' + title, 'Beste collega,\r\n\r\nIk wil u wijzen op een gratis les van Escape 18: ' + title + '. Het is een escape-les van 45 minuten voor in de klas. Leerlingen hebben geen account nodig en typen geen naam in. U geeft de les zelf en voorbereiden kost ongeveer een kwartier.\r\n\r\nHet docentblad en de les staan hier:\r\n' + url + '\r\n\r\nMet vriendelijke groet,\r\n');
   }
   function msg(t) { out.innerHTML = '<p class="kr-msg">' + t + '</p>'; }
   function load(code) {
