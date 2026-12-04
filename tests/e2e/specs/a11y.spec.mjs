@@ -131,3 +131,40 @@ test('axe dark mode: klasrapport with a full class report', async ({ page, mock 
   const r = await axe(page, 'dark klasrapport data');
   expect(serious(r), JSON.stringify(serious(r), null, 1)).toEqual([]);
 });
+
+// Added 4 Dec 2026 (waarde): the class report with data in light mode too (Bespreek dit, Deel met een collega), and the new controls on
+// docenten/ (lesson select, Deel met uw klas) reachable by keyboard with a visible focus ring.
+test('axe: klasrapport with a full class report (light)', async ({ page, mock }) => {
+  const { seedClass } = await import('../lib/backend-mock.mjs');
+  await page.goto(SITE() + 'route-18/');
+  seedClass(mock.backend, await lessonData(page), { code: 'KLSAB', pairs: 4 });
+  await page.goto(SITE() + 'docenten/klasrapport.html?klas=KLSAB');
+  await expect(page.locator('#bespreek')).toBeVisible();
+  const r = await axe(page, 'klasrapport data');
+  expect(serious(r), JSON.stringify(serious(r), null, 1)).toEqual([]);
+});
+
+for (const scheme of ['light', 'dark']) {
+  test(`axe ${scheme}: docenten on a phone with Als het misgaat open and Magister chosen`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(SITE() + 'docenten/?les=eerste-maand');
+    await page.locator('#lesdag details.ld-mis summary').click();
+    await page.locator('input[name="sh-where"][value="magister"]').check();
+    const r = await axe(page, scheme + ' docenten phone');
+    expect(r, JSON.stringify(r, null, 1)).toEqual([]);
+  });
+}
+
+test('keyboard only: docenten lesson select, Deel met uw klas and copy button have a visible focus ring', async ({ page }) => {
+  await page.goto(SITE() + 'docenten/');
+  const misses = [];
+  for (const sel of ['#ld-les', '#ld-open', '#sh-les', 'input[name="sh-where"]:checked', '#sh-text', '#sh-copy']) {
+    await tabTo(page, sel, 200);
+    const f = await focusVisible(page); if (!f.ok) misses.push(sel + ' ' + f.what);
+  }
+  await page.locator('#ld-les').focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#sh-les')).toHaveValue(await page.locator('#ld-les').inputValue());
+  expect(misses).toEqual([]);
+});

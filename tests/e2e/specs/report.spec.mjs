@@ -77,16 +77,19 @@ test('backend busy (rate limit): does not claim there are no results', async ({ 
   await expect(page.locator('#out')).not.toContainText('nog geen resultaten');
 });
 
-test('"Stuur naar een collega": mail without class code or pupil data; feedback mail to the right address', async ({ page, mock }) => {
+test('"Deel met een collega": a one-line mail without class code or pupil data; feedback mail to the right address', async ({ page, mock }) => {
   const L = await lessonOf(page, 'route-18');
   seedClass(mock.backend, L, { code: 'KLSAB', pairs: 4 });
   await page.goto(KR() + '?klas=KLSAB');
+  // the line sits under the report card, not inside it
+  await expect(page.locator('.kr-card + #share')).toContainText('Deel met een collega');
   const href = await page.locator('#colleague').getAttribute('href');
   expect(href).toMatch(/^mailto:\?subject=/);
   const body = decodeURIComponent(href.split('&body=')[1]);
   expect(body).toContain('https://ollie0409.github.io/escape18/route-18/#docent');
+  expect(body).not.toMatch(/[\r\n]/);
   expect(body).not.toContain('KLSAB');
-  expect(body).not.toMatch(/tweetallen|gemiddeld|%/);
+  expect(body).not.toMatch(/tweetallen|gemiddeld|%|Pair/);
   const fb = await page.locator('#fb').getAttribute('href');
   expect(fb.startsWith('mailto:olivierrunge@gmail.com?')).toBe(true);
   expect(decodeURIComponent(fb)).toContain('Welke les: Route 18');
@@ -99,4 +102,34 @@ test('print button opens the print dialog', async ({ page, mock }) => {
   await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
   await page.locator('#pr').click();
   expect(await page.evaluate(() => window.__printed)).toBe(1);
+});
+
+// Added 4 Dec 2026 (waarde): "Bespreek dit" shows the question the class most often got wrong the first time (the top row of Meest
+// gemaakte fouten) with one opening question for the next lesson, built from the class summary and the lesson text only.
+test('Bespreek dit: the most-missed question with an opening question for the next lesson @cross', async ({ page, mock }) => {
+  const L = await lessonOf(page, 'route-18');
+  seedClass(mock.backend, L, { code: 'KLSAB', pairs: 4 });
+  await page.goto(KR() + '?klas=KLSAB');
+  await expect(page.locator('#bespreek')).toHaveText('Bespreek dit');
+  const first = await page.locator('h3:has-text("Meest gemaakte fouten") + table tbody tr').first().evaluate(tr => ({
+    prompt: tr.cells[0].firstChild.textContent, pct: tr.cells[1].textContent, wrong: tr.cells[2].firstChild.textContent.trim() }));
+  const Q = L.rooms.flatMap(R => R.questions).find(q => q.prompt === first.prompt);
+  expect(Q, 'top row is a question of the lesson').toBeTruthy();
+  const p = page.locator('#bespreek + p');
+  await expect(p).toContainText(Q.prompt);
+  await expect(p).toContainText(first.pct + ' de eerste keer goed');
+  const open = page.locator('#opening');
+  await expect(open).toContainText('Openingsvraag voor de volgende les');
+  if (first.wrong !== '-') await expect(open).toContainText('\u2018' + first.wrong + '\u2019');
+  if (Q.explain) await expect(open).toContainText(Q.explain);
+  expect(await page.locator('#out').textContent()).not.toMatch(/Pair\d/);
+});
+
+test('Bespreek dit: left out when every question went right the first time for at least 80% of the pairs', async ({ page, mock }) => {
+  const L = await lessonOf(page, 'route-18');
+  seedClass(mock.backend, L, { code: 'KLSAB', pairs: 5, wrongEvery: 1000 }); // one wrong answer in 5 pairs: 80%
+  await page.goto(KR() + '?klas=KLSAB');
+  await expect(page.locator('#out')).toContainText('Geen vraag onder 80% eerste keer goed');
+  await expect(page.locator('#bespreek')).toHaveCount(0);
+  await expect(page.locator('#colleague')).toBeVisible();
 });

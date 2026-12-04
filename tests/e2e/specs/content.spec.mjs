@@ -208,3 +208,70 @@ test('every site page has a lang, a unique title and (if indexable) a descriptio
   }
   expect(problems).toEqual([]);
 });
+
+// Added 4 Dec 2026 (waarde): the Lesdag card and Deel met uw klas on docenten/. Every lesson in both selects, every link points to an
+// existing file, the old engine (eerste-maand) gets its own step 3, the text for the class has the pupil link (no #docent, no class code).
+test('docenten: Lesdag card and Deel met uw klas work for every lesson', async ({ page }) => {
+  const J = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
+  await page.goto(SITE() + 'docenten/');
+  const slugs = await page.$$eval('#ld-les option', os => os.map(o => o.value));
+  expect(slugs.sort()).toEqual(J.lessons.map(l => l.slug).sort());
+  expect(await page.$$eval('#sh-les option', os => os.map(o => o.value).sort())).toEqual(slugs);
+  const local = href => path.join(REPO, href.replace(LIVE, '').split('#')[0]);
+  const problems = [];
+  for (const l of J.lessons) {
+    await page.locator('#ld-les').selectOption(l.slug);
+    const st = await page.evaluate(() => ({
+      sel: document.getElementById('sh-les').value,
+      open: document.getElementById('ld-open').getAttribute('href'), openText: document.getElementById('ld-open').textContent,
+      links: ['ld-plan', 'ld-sheet', 'ld-check'].map(id => document.getElementById(id).getAttribute('href')),
+      shown: [...document.querySelectorAll('#lesdag [data-eng]')].filter(x => !x.hidden).map(x => x.getAttribute('data-eng'))
+    }));
+    if (st.sel !== l.slug) problems.push(l.slug + ': selects not in sync');
+    if (st.open !== LIVE + l.slug + '/#docent' || !st.openText.endsWith(l.slug + '/#docent')) problems.push(l.slug + ': open link ' + st.open);
+    for (const h of st.links) if (!h.startsWith(LIVE) || !fs.existsSync(local(h))) problems.push(l.slug + ': missing ' + h);
+    if (!st.links[1].endsWith('pilotpakket/' + l.slug + '.pdf#page=9')) problems.push(l.slug + ': answer sheet ' + st.links[1]);
+    const eng = l.slug === 'eerste-maand' ? 'old' : 'new';
+    if (st.shown.length !== 3 || st.shown.some(x => x !== eng)) problems.push(l.slug + ': step text for the ' + eng + ' engine: ' + st.shown);
+    for (const [where, first] of [['teams', 'Titel: Escape 18: ' + l.title], ['magister', 'Onderwerp: Link voor de les ' + l.title], ['somtoday', l.title + ' (Escape 18)']]) {
+      await page.locator(`input[name="sh-where"][value="${where}"]`).check();
+      const t = await page.locator('#sh-text').inputValue();
+      if (!t.startsWith(first)) problems.push(`${l.slug} ${where}: starts ${JSON.stringify(t.split('\n')[0])}`);
+      if (!t.includes(LIVE + l.slug + '/') || /#docent|klas=|\{|undefined/.test(t)) problems.push(`${l.slug} ${where}: link ${JSON.stringify(t)}`);
+      if (!t.includes('typ de klascode die op het bord staat')) problems.push(`${l.slug} ${where}: no instruction`);
+    }
+    await page.locator('input[name="sh-where"][value="teams"]').check();
+  }
+  expect(problems).toEqual([]);
+  // ?les= picks the lesson; the copy button answers in its status line
+  await page.goto(SITE() + 'docenten/?les=route-18');
+  await expect(page.locator('#ld-les')).toHaveValue('route-18');
+  await expect(page.locator('#sh-text')).toHaveValue(/escape18\/route-18\/$/);
+  await page.locator('#sh-copy').click();
+  await expect(page.locator('#sh-copied')).toHaveText(/Gekopieerd|Selecteer/);
+  // The Als het misgaat box points to the paper version and the resume; the test line says a test start with Nee sends nothing
+  await expect(page.locator('#lesdag .ld-mis')).toContainText('Kamers op papier');
+  await expect(page.locator('#lesdag .ld-mis')).toContainText('verder waar het was');
+  await expect(page.locator('#lesdag .ld-test')).toContainText('Met Nee verstuurt de klas niets');
+});
+
+test('docenten: Lesdag and Deel met uw klas fit a phone (390 px) without sideways scrolling @cross', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(SITE() + 'docenten/');
+  await expect(page.locator('#lesdag')).toBeVisible();
+  await expect(page.locator('#ld-les')).toBeVisible();
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(over).toBeLessThanOrEqual(1);
+  // on a phone the Als het misgaat box starts closed, on a wide screen open (data-open-wide)
+  expect(await page.locator('#lesdag details.ld-mis').evaluate(d => d.open)).toBe(false);
+});
+
+test('ouders: Praat er thuis over has three questions for each of the three lessons', async ({ page }) => {
+  await page.goto(SITE() + 'ouders.html');
+  for (const slug of ['route-18', 'verzekerd', 'eerste-maand']) {
+    const h = page.locator('#thuis-' + slug);
+    await expect(h).toBeVisible();
+    expect(await h.evaluate(e => e.nextElementSibling.tagName + ':' + e.nextElementSibling.children.length)).toBe('OL:3');
+  }
+  await expect(page.locator('#thuis-verder h2')).toHaveText('Praat er thuis over');
+});

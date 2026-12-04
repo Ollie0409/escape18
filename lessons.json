@@ -10,8 +10,7 @@
   "status_note": "Gratis en nieuw, pilot in schooljaar 2026-2027: de eerste scholen geven de lessen in december 2026 en januari 2027. Nog geen effectonderzoek. Vermeld dit in elke listing.",
   "licence": {
     "name": "CC BY-NC-SA 4.0",
-    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl",
-    "todo": "TODO EIGENAAR: bevestig dat deze licentie geldt voor alle lessen, docentbladen en de video. Let op: Wikiwijs accepteert alleen CC BY of CC BY-SA."
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl"
   },
   "cost": "Gratis",
   "language": "nl (leerling- en docentscherm ook in het Engels)",
@@ -624,7 +623,7 @@
       "curriculum": [
         {
           "kader": "Burgerschap / LOB / economie",
-          "onderdeel": "Burgerschap: financiële zelfredzaamheid, betalingsachterstanden voorkomen; LOB: weten wie je om hulp kunt vragen; economie: inkomsten, uitgaven en schulden, zonder examenclaim",
+          "onderdeel": "Burgerschapsopdracht van de school (geen kerndoel): financiële zelfredzaamheid, betalingsachterstanden voorkomen; LOB: weten wie je om hulp kunt vragen; economie: inkomsten, uitgaven en schulden, zonder examenclaim",
           "status": "voorstel"
         }
       ],
@@ -672,7 +671,7 @@
       "curriculum": [
         {
           "kader": "Burgerschap / LOB / economie havo 2027",
-          "onderdeel": "Burgerschap: financiële zelfredzaamheid; LOB: keuzes voor later; economie E1 Gezinnen ruilen over de tijd (lenen), zonder examenclaim",
+          "onderdeel": "Burgerschapsopdracht van de school (geen kerndoel): financiële zelfredzaamheid; LOB: keuzes voor later; economie E1 Gezinnen ruilen over de tijd (lenen), zonder examenclaim",
           "status": "voorstel"
         }
       ],
@@ -720,7 +719,7 @@
       "curriculum": [
         {
           "kader": "Burgerschap / LOB / economie",
-          "onderdeel": "Burgerschap: financiële zelfredzaamheid; LOB: zelfstandig wonen als stap na school; economie: woningmarkt en overheidsbeleid, zonder examenclaim",
+          "onderdeel": "Burgerschapsopdracht van de school (geen kerndoel): financiële zelfredzaamheid; LOB: zelfstandig wonen als stap na school; economie: woningmarkt en overheidsbeleid, zonder examenclaim",
           "status": "voorstel"
         }
       ],
@@ -817,7 +816,7 @@
       "curriculum": [
         {
           "kader": "Burgerschap / LOB / economie",
-          "onderdeel": "Burgerschap: financiële zelfredzaamheid; LOB: keuzes voor een vervolgopleiding en wat die kost; economie: lenen en rente, ruilen over de tijd, zonder examenclaim",
+          "onderdeel": "Burgerschapsopdracht van de school (geen kerndoel): financiële zelfredzaamheid; LOB: keuzes voor een vervolgopleiding en wat die kost; economie: lenen en rente, ruilen over de tijd, zonder examenclaim",
           "status": "voorstel"
         }
       ],
