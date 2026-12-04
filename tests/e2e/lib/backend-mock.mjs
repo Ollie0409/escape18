@@ -21,14 +21,16 @@ export const GOOGLE = /^https:\/\/script\.google(usercontent)?\.com\//;
 
 export function newBackend() {
   const rows = [['received', 'type', 'product', 'version', 'class', 'session', 'data', 'eid']];
-  let maxCols = 8;
+  let maxCols = 8, maxRows = 1000; // Code.gs v2.9 writes a request with one setValues below the last row (insertRowsAfter when full)
   const cell = (r, c) => { const row = rows[r - 1] || []; return row[c - 1] === undefined ? '' : row[c - 1]; };
   const sheet = {
     getLastRow: () => rows.length, getMaxColumns: () => maxCols, insertColumnsAfter: (c, n) => { maxCols += n; },
+    getMaxRows: () => maxRows, insertRowsAfter: (r, n) => { maxRows += n; },
     appendRow: r => { rows.push(r.slice()); }, setFrozenRows() {},
     getRange: (a, b, c, d) => typeof a === 'string' ? { setNumberFormat() {} } : {
       getValues: () => Array.from({ length: c || 1 }, (_, i) => Array.from({ length: d || 1 }, (_, j) => cell(a + i, b + j))),
-      getValue: () => cell(a, b), setValue: v => { rows[a - 1][b - 1] = v; }, setValues() {}, setNumberFormat() {}
+      getValue: () => cell(a, b), setValue: v => { rows[a - 1][b - 1] = v; }, setNumberFormat() {},
+      setValues: v => { if (a - 1 + v.length > maxRows) throw new Error('outside the sheet'); v.forEach((row, i) => { rows[a - 1 + i] = row.slice(); }); }
     }
   };
   const cache = new Map(), props = new Map();
@@ -45,7 +47,7 @@ export function newBackend() {
   const ctx = {
     SpreadsheetApp: { getActiveSpreadsheet: () => ({
       getSheetByName: n => n === 'events' ? sheet : n === 'interesse' ? interestTab : null,
-      insertSheet: n => n === 'interesse' ? (interestTab = tab(interest)) : sheet, getUrl: () => 'x' }) },
+      insertSheet: n => n === 'interesse' ? (interestTab = tab(interest)) : sheet, getUrl: () => 'x' }), flush() {} },
     LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
     UrlFetchApp: { fetch: () => ({ getResponseCode: () => 200, getContentText: () => fs.readFileSync(REPO + '/lessons.json', 'utf8') }) },
     MailApp: { getRemainingDailyQuota: () => 100, sendEmail: m => { mails.push(m); } },
@@ -73,7 +75,8 @@ export function newBackend() {
   };
 }
 
-// Synthetic class: n pairs of one lesson play through (start check, every question, room, lock, end check, feedback).
+// Synthetic class: n pairs of one lesson play through (start check, every question, room, lock, end check, feedback), after a
+// teacher_start for the code (Code.gs v2.9 stores pupil events only after one).
 // lesson: the window.E18_LESSON object. Returns the class code.
 export function seedClass(backend, lesson, { code = 'KLSAB', pairs = 4, wrongEvery = 3 } = {}) {
   const product = 'escape18-' + lesson.slug;
@@ -101,7 +104,9 @@ export function seedClass(backend, lesson, { code = 'KLSAB', pairs = 4, wrongEve
     batch.push(ev(s, 'end', { sec: 1600 + p }));
     batch.push(ev(s, 'pupil_feedback', { fun: 4, learned: 3 + (p % 2) }));
   }
-  const res = backend.post(JSON.stringify(batch));
+  // Like an engine: send the batch again while the backend answers 'more' (Code.gs v2.9 writes at most 50 new events per request).
+  let res = backend.post(JSON.stringify(batch));
+  for (let n = 0; !res.ok && res.error === 'more' && n < 50; n++) res = backend.post(JSON.stringify(batch));
   if (!res.ok) throw new Error('seed failed ' + JSON.stringify(res));
   return code;
 }
