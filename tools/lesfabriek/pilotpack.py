@@ -285,6 +285,10 @@ def sec_lesplan(L):
     return doc(L.pupil(h, 'plan'))
 
 
+def _has(n):
+    return os.path.exists(f'{REPO}/docenten/{n}')
+
+
 def sec_checklist(L):
     cb = '<span class="cb"></span>'
     it = lambda x: f'<div class="it">{cb}<span>{x}</span></div>'
@@ -298,7 +302,10 @@ def sec_checklist(L):
     h += it(f'Test de link op een computer van school, via het schoolnetwerk: {L.url}/#docent. Ziet u het docentenscherm? Dan werkt het.')
     h += it(f'Reserve op papier (aanrader bij de eerste keer): Kamers op papier (leerlingen) (blad 11), {P} A4 per tweetal. Voor 15 tweetallen is dat {15*P} A4, dubbelzijdig de helft. Te veel? Print één set en kopieer alleen als de test van de link mislukt. Tweetallen schrijven op een eigen blaadje. Antwoorden (docent) (blad 05) één keer voor uzelf.')
     h += it('<b>Dit moet:</b> zet de link in Magister, Teams of Classroom. Dan hoeft niemand hem over te typen. Let op: in "ollie0409" staat een nul.')
-    h += it('<b>Dit moet:</b> print de exit tickets (blad 09, 8 A4 voor 30 leerlingen) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven.')
+    if _has('klasstrook.pdf'):
+        h += it('<b>Dit moet:</b> print de exit tickets (blad 09, 2 per A4: 15 A4 voor 30 leerlingen), de klasstrook (blad 07c) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven.')
+    else:
+        h += it('<b>Dit moet:</b> print de exit tickets (blad 09, 8 A4 voor 30 leerlingen) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven.')
     h += '<h2>Vlak voor de les<small>5 minuten</small></h2>'
     h += it(f'Open {L.url}/#docent op het digibord. Laat de tweetallen hun apparaat aanzetten en de link openen vóór de bel.')
     h += it('Kies Ja of Nee bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Twijfelt u? Kies Nee. De les werkt dan volledig.')
@@ -323,10 +330,13 @@ def sec_checklist(L):
         h += '<p class="small">De klas speelt alle 4 kamers; minder kamers kiezen kan niet. Haalt de klas kamer 4 niet? Doe kamer 4 bij het nabespreken samen op het bord (Naar het leerlingscherm).</p>'
     h += '<h2>Na de les</h2>'
     h += it(f'Vul Hoe ging de les? in op het docentenscherm en tik op Verstuur feedback. Of gebruik de papieren evaluatie (blad 06): maak een foto en stuur die naar {EVAL}.')
-    h += it('Tel de exit tickets op de evaluatie (blad 06). De tickets zelf hoeft u niet op te sturen.')
+    if _has('klasstrook.pdf'):
+        h += it('Vul na de eindcheck de klasstrook in (blad 07c): één hand per tweetal, geen namen. De exit tickets en de strook hoeft u niet op te sturen.')
+    else:
+        h += it('Tel de exit tickets op de evaluatie (blad 06). De tickets zelf hoeft u niet op te sturen.')
     h += it('Wilt u een verslag voor uzelf of de sectie? Print het lesverslag op het docentenscherm. Dat blijft op uw scherm.')
     h += it('Nog een klas? Tik op Nieuwe klascode (nieuwe klas).')
-    h += '<div class="box"><b>Gaat er iets mis?</b> Op het docentenscherm en in de Projectiemodus staat de knop Probleem? Geen internet? Wie de les al open heeft, speelt door: ververs de pagina niet. Geen laptops? Gebruik Kamers op papier (leerlingen) (blad 11). Tweetal vroeg klaar? Zie de rij Escape in het lesplan. Meer staat in de docentengids (blad 03, deel 3).</div>'
+    h += '<div class="box"><b>Gaat er iets mis?</b> ' + ('Zie ook Bij storing (blad 07b). ' if _has('bij-storing.pdf') else '') + 'Op het docentenscherm en in de Projectiemodus staat de knop Probleem? Geen internet? Wie de les al open heeft, speelt door: ververs de pagina niet. Geen laptops? Gebruik Kamers op papier (leerlingen) (blad 11). Tweetal vroeg klaar? Zie de rij Escape in het lesplan. Meer staat in de docentengids (blad 03, deel 3).</div>'
     return doc(L.pupil(h, 'check'))
 
 
