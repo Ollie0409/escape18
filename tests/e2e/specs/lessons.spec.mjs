@@ -264,7 +264,7 @@ test.describe('je-eerste-maand-a2 (ISK, older engine)', () => {
   test('noindex, not listed, own product; pupil plays every room, lock 1724, end check', async ({ page, mock }) => {
     await page.goto(SITE() + A2 + '/');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-    await expect(page).toHaveTitle(/\(A2\)/);
+    await expect(page).toHaveTitle(/eenvoudig Nederlands/);
     const html = fs.readFileSync(REPO + '/' + A2 + '/index.html', 'utf8');
     expect(html).toContain("const PRODUCT = 'escape18-je-eerste-maand-a2';");
     for (const f of ['lessons.json', 'sitemap.xml', 'lessen.html', 'index.html', 'docenten/index.html', 'leerlijn.html']) expect(fs.readFileSync(REPO + '/' + f, 'utf8'), f).not.toContain(A2);
@@ -298,6 +298,23 @@ test.describe('je-eerste-maand-a2 (ISK, older engine)', () => {
     await page.locator('#e18-en-toggle').click();
     await expect(page.locator('.en-help')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.classList.contains('e18-en'))).toBe(false);
+  });
+
+  test('blok 3 (audit doelgroepen): word list, no clock, no hint cost, ISK note and Korte les by default for the teacher', async ({ page }) => {
+    await page.goto(SITE() + A2 + '/');
+    const words = page.locator('details.e18-words');
+    await expect(words.locator('summary')).toHaveText('Woordenlijst: lees dit eerst');
+    await words.locator('summary').click();
+    await expect(words.locator('dd').first()).toContainText('inlog voor websites van de overheid');
+    expect(await page.evaluate(() => window.E18.escaperun.HINT_MS)).toBe(0);
+    const html = fs.readFileSync(REPO + '/' + A2 + '/index.html', 'utf8');
+    for (const t of ['Je logt in met DigiD.', 'Soms betaalt iemand anders, bijvoorbeeld je ouders.', 'Code van het bord (niet verplicht)', 'Nettoloon: het geld dat op je rekening komt.']) expect(html, t).toContain(t);
+    await page.click('[data-action="start:ESC-MAAND:basis"]');
+    await expect(page.locator('.esc-clock')).toBeHidden();
+    await page.goto('about:blank');
+    await page.goto(SITE() + A2 + '/#docent');
+    await expect(page.locator('.t-isk')).toContainText('asielzoekers');
+    await expect(page.locator('[data-action="t-les:short"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('English help knows the room texts, check items and dynamic lines', async ({ page }) => {
