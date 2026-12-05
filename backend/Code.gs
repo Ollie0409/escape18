@@ -1170,11 +1170,14 @@ function digest_(A, since, nowD, test, ignored, wipes) {
   // Success criteria of PLAN_v1.md (fixed before data).
   let lockClasses = 0, fbAll = A.feedback.length;
   A.classes.forEach(function (C) { if (C.cls !== 'GEEN' && classStats_(C).lockReached > 0) lockClasses++; });
-  L.push('SUCCESCRITERIA (PLAN v1)');
+  L.push('VOOR-REGISTRATIE v1.0 (december 2026, onderzoek/voorregistratie-v1.pdf)');
+  L.push('- Klas telt mee vanaf 3 tweetallen met beide checks (Ja: tab Klassen; Nee: tab Klasgetallen).');
+  L.push('- Uitspraak per les vanaf 3 klassen van 2 scholen; alle lessen samen vanaf 6 klassen van 3 scholen.');
+  L.push('- Doel en stopsignaal (+25 pp en +10 pp op het aandeel met 3 van 4) toetst alleen tools/e18_analyse.py, op 12 februari 2027.');
   L.push('- Klassen met een slot-event: ' + lockClasses + ' (doel 3 of meer op 4 december).');
   L.push('- Feedbackformulieren van docenten: ' + fbAll + ' (doel 2 of meer).');
   lessons.forEach(function (x) {
-    if (x.classGainN >= 2) L.push('- Winst ' + short(x.product) + ': ' + signed_(x.classGain) + ' gemiddeld over ' + x.classGainN + ' klassen (doel 1,0 of meer van 4; stopsignaal 0,25 of minder).');
+    if (x.classGainN >= 2) L.push('- Winst ' + short(x.product) + ': ' + signed_(x.classGain) + ' gemiddeld over ' + x.classGainN + ' klassen (ter informatie; de drempels toetst alleen het analysescript).');
     else L.push('- Winst ' + short(x.product) + ': nog geen 2 klassen met 3+ gepaarde checks.');
   });
   const lowRooms = [];
