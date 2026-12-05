@@ -1,0 +1,1549 @@
+{
+ "slug": "eerste-bijbaan",
+ "title": "Your first part-time job",
+ "lead": "Your first part-time job: read your contract, check your hourly wage, check your work schedule and get your loonheffingskorting (payroll tax credit) right.",
+ "fictional": "Everything is made up: people, companies, addresses, hours, messages and forms. The rules are real, and so is the minimum wage table. The wage amounts in the story are those of 2026.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-11-06",
+ "validUntil": "2027-06-30",
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "You work at a snack bar. Your contract says: call-ups at least 4 days in advance. On Wednesday at 18:00 your boss asks if you can come on Friday. Do you have to come on Friday?",
+    "options": [
+     [
+      "c",
+      "No, you may say no: the call-up is too late"
+     ],
+     [
+      "a",
+      "Yes, with an on-call contract you must always come"
+     ],
+     [
+      "b",
+      "Yes, because it is more than 1 day in advance"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "A2",
+    "prompt": "You are 18. In October 2026 you get € 7.00 per hour. The minimum wage for age 18 is then € 7.50. What do you do first?",
+    "options": [
+     [
+      "c",
+      "Talk to your employer about it"
+     ],
+     [
+      "b",
+      "Make a report to the Belastingdienst (Dutch Tax Authority)"
+     ],
+     [
+      "d",
+      "Go straight to court"
+     ],
+     [
+      "a",
+      "Wait until you are 19"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "A3",
+    "prompt": "You are 17. On Friday you have no school and no work during the day. You work Friday evening in a restaurant. You have no school and no work on Saturday. What is the latest time your shift must end?",
+    "options": [
+     [
+      "b",
+      "At 23:00"
+     ],
+     [
+      "a",
+      "At 22:00"
+     ],
+     [
+      "d",
+      "There is no limit on Friday"
+     ],
+     [
+      "c",
+      "At 00:00"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A4",
+    "prompt": "You work at a hairdresser and already get loonheffingskorting (payroll tax credit) there. You take a second part-time job at a bike shop. What do you tell the bike shop?",
+    "options": [
+     [
+      "b",
+      "No, do not apply the credit: I already have it at the hairdresser"
+     ],
+     [
+      "c",
+      "It does not matter: the Belastingdienst arranges it"
+     ],
+     [
+      "a",
+      "Yes, apply the credit as well"
+     ]
+    ],
+    "correct": "b"
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "You work at a flower shop. Your contract says: call-ups at least 4 days in advance. On Sunday at 12:00 your boss asks if you can come on Tuesday. Do you have to come on Tuesday?",
+    "options": [
+     [
+      "c",
+      "No, you may say no: the call-up is too late"
+     ],
+     [
+      "a",
+      "Yes, your boss decides when you work"
+     ],
+     [
+      "b",
+      "Yes, because it is more than 1 day in advance"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B2",
+    "prompt": "You are 16. In October 2026 you get € 4.90 per hour. The minimum wage for age 16 is then € 5.17. What do you do first?",
+    "options": [
+     [
+      "c",
+      "Talk to your employer about it"
+     ],
+     [
+      "d",
+      "Go straight to court"
+     ],
+     [
+      "a",
+      "Wait until you are 17"
+     ],
+     [
+      "b",
+      "Make a report to the Belastingdienst (Dutch Tax Authority)"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "You are 16. On Saturday you have no school and no work during the day. Your boss asks if you can stay until midnight on Saturday. You have no school and no work on Sunday. What is the latest time your shift must end?",
+    "options": [
+     [
+      "b",
+      "At 23:00"
+     ],
+     [
+      "c",
+      "At 22:00"
+     ],
+     [
+      "d",
+      "There is no limit at the weekend"
+     ],
+     [
+      "a",
+      "At 00:00, because you are free on Sunday"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B4",
+    "prompt": "You work at a baker and already get loonheffingskorting (payroll tax credit) there. You take a second part-time job through a temp agency (uitzendbureau). What do you tell the temp agency?",
+    "options": [
+     [
+      "b",
+      "No, do not apply the credit: I already have it at the baker"
+     ],
+     [
+      "a",
+      "Yes, apply the credit as well"
+     ],
+     [
+      "c",
+      "It does not matter: the Belastingdienst arranges it"
+     ]
+    ],
+    "correct": "b"
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "contract",
+   "title": "Your contract",
+   "where": "Friday 28 August to Thursday 17 September 2026",
+   "intro": "You are 16. On Friday 28 August you get your contract from Buurtsuper Zeezicht.",
+   "docs": {
+    "contract": {
+     "type": "letter",
+     "kind": "Contract",
+     "from": "Buurtsuper Zeezicht",
+     "place": "Havenweg 12, Zeestad, 28 August 2026",
+     "lines": [
+      [
+       "c1",
+       "Employment contract for on-call workers (nulurencontract)"
+      ],
+      [
+       "c2",
+       "Employee: Sam de Vries, born 20 October 2009"
+      ],
+      [
+       "c3",
+       "Length: 6 months, from 1 September 2026 up to and including 28 February 2027"
+      ],
+      [
+       "c4",
+       "Trial period (proeftijd): 1 month"
+      ],
+      [
+       "c5",
+       "Hours: no fixed hours. We call you up when we need you."
+      ],
+      [
+       "c6",
+       "Call-up: at least 4 days in advance, via the schedule app."
+      ],
+      [
+       "c7",
+       "Hourly wage: the minimum wage for your age."
+      ]
+     ],
+     "sign": "Ilse Bakker, manager",
+     "plain": "Trial period (proeftijd): a period at the start. You and your employer may then end the contract right away. Nulurencontract (zero-hours contract): a contract without fixed hours. Call-up (oproep): your boss asks you to come and work."
+    },
+    "app1": {
+     "type": "chat",
+     "kind": "Chat message from Thursday 10 September",
+     "name": "Ilse Bakker (Buurtsuper Zeezicht)",
+     "messages": [
+      [
+       "q1",
+       "them",
+       "Hi Sam! Can you come tomorrow from 16:00 to 18:00? It is busy.",
+       "Thursday 10 September, 20:15"
+      ]
+     ]
+    },
+    "app2": {
+     "type": "chat",
+     "kind": "Chat messages about Saturday 19 September",
+     "name": "Ilse Bakker (Buurtsuper Zeezicht)",
+     "messages": [
+      [
+       "p1",
+       "them",
+       "I have put you on the schedule for Saturday 19 September, from 13:00 to 16:00. Great that you can!",
+       "Monday 14 September, 09:10"
+      ],
+      [
+       "p2",
+       "them",
+       "Sorry Sam, Saturday is off. I have enough people.",
+       "Thursday 17 September, 18:40"
+      ]
+     ]
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "Does your contract last 6 months or less? Then it may not have a trial period."
+     ],
+     [
+      "r2",
+      "Does your boss call you up less than 4 days in advance? Then you do not have to come."
+     ],
+     [
+      "r3",
+      "Does your boss cancel less than 4 days before the shift? Then you get paid for all hours of the call-up."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "proeftijd",
+     "short": "1.1 Trial period",
+     "type": "single",
+     "docs": [
+      "contract"
+     ],
+     "prompt": "May this trial period be in your contract?",
+     "options": [
+      [
+       "b",
+       "Yes, because you are younger than 18"
+      ],
+      [
+       "c",
+       "No, because your contract lasts 6 months or less"
+      ],
+      [
+       "a",
+       "Yes, 1 month of trial period is always allowed"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "contract",
+      "line": "c3"
+     },
+     "retry": "Look at how long your contract lasts.",
+     "hint": "Count the months from 1 September up to and including 28 February.",
+     "explain": "Your contract lasts 6 months, so a trial period is not allowed. With a longer contract a short trial period is allowed, usually 1 or 2 months.",
+     "sources": [
+      "rProeftijd",
+      "opProeftijd"
+     ]
+    },
+    {
+     "id": "telaat",
+     "short": "1.2 Call-up too late",
+     "type": "single",
+     "docs": [
+      "contract",
+      "app1"
+     ],
+     "situ": "On Thursday 10 September at 20:15 Ilse asks if you can come tomorrow.",
+     "prompt": "Do you have to come tomorrow?",
+     "options": [
+      [
+       "c",
+       "No, you may say no: the call-up is too late"
+      ],
+      [
+       "a",
+       "Yes, with an on-call contract you must always come"
+      ],
+      [
+       "b",
+       "Yes, if you have no homework"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "contract",
+      "line": "c6"
+     },
+     "retry": "How many days in advance must Ilse call you up?",
+     "hint": "Count the days between the chat message and the shift.",
+     "explain": "Ilse calls you up only 1 day in advance. That is less than 4 days, so you do not have to come.",
+     "sources": [
+      "rOproep",
+      "opOproep"
+     ]
+    },
+    {
+     "id": "afgezegd",
+     "short": "1.3 Cancelled shift",
+     "type": "single",
+     "docs": [
+      "app2"
+     ],
+     "prompt": "Ilse cancels the Saturday shift. For how many hours do you get paid?",
+     "options": [
+      [
+       "b",
+       "1.5 hours: half"
+      ],
+      [
+       "c",
+       "3 hours: all hours of the call-up"
+      ],
+      [
+       "a",
+       "0 hours: you did not work"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "How many days before the shift does Ilse cancel?",
+     "hint": "Count the hours from 13:00 to 16:00.",
+     "explain": "Ilse cancels less than 4 days before the shift, so you get paid for all 3 hours. With a nulurencontract you get at least 3 hours of pay per call-up, even if you work less.",
+     "sources": [
+      "rOproep",
+      "opOproep"
+     ]
+    }
+   ],
+   "clue": "The 1st digit of the lock: how many hours of pay do you get for Saturday 19 September?",
+   "clueFull": true,
+   "clueDocs": [
+    "app2",
+    "rules"
+   ],
+   "digit": "3",
+   "remember": "Does your contract last 6 months or less? Then there is no trial period. You may refuse a call-up less than 4 days in advance.",
+   "teacherNote": "In a cao (collective labour agreement) the call-up period can be shorter, but never shorter than 24 hours. You may also simply accept a call-up that is too late. With an on-call contract you get at least 3 hours of pay per call-up, even if you work less. That also applies to the 2-hour shifts in room 1 and room 3. From 1 January 2028 the nulurencontract disappears for most employees. An on-call contract is then still allowed for young people, school pupils and students with a side job (Ondernemersplein)."
+  },
+  {
+   "id": "uurloon",
+   "title": "Your hourly wage",
+   "where": "Tuesday 20 October (your birthday) to Monday 30 November 2026",
+   "intro": "On 20 October you turned 17. It is Monday 30 November. You look at your hours for November.",
+   "docs": {
+    "uren": {
+     "type": "table",
+     "title": "Hours overview November 2026, Buurtsuper Zeezicht",
+     "head": [
+      "Shift",
+      "Hours"
+     ],
+     "rows": [
+      [
+       "d1",
+       "Sat 7 Nov",
+       "5 hours"
+      ],
+      [
+       "d2",
+       "Sat 14 Nov",
+       "5 hours"
+      ],
+      [
+       "d3",
+       "Sat 21 Nov",
+       "5 hours"
+      ],
+      [
+       "d4",
+       "Sat 28 Nov",
+       "5 hours"
+      ],
+      [
+       "totaal",
+       "Total",
+       "20 hours",
+       "total"
+      ],
+      [
+       "uurloon",
+       "Hourly wage in November 2026",
+       "€ 5.17"
+      ],
+      [
+       "bruto",
+       "Gross wage November 2026",
+       "€ 103.40"
+      ]
+     ]
+    },
+    "app": {
+     "type": "chat",
+     "name": "Ilse Bakker (Buurtsuper Zeezicht)",
+     "messages": [
+      [
+       "i1",
+       "them",
+       "Hi Sam, congratulations on turning 17! Your hourly wage stays € 5.17. With us the pay only goes up in January.",
+       "Monday 30 November, 10:02"
+      ]
+     ]
+    },
+    "tabel": {
+     "type": "table",
+     "title": "Minimum wage per hour, from 1 July 2026",
+     "from": "Source: Rijksoverheid (Dutch government), minimum wage amounts 2026 (in Dutch). This table is real.",
+     "head": [
+      "Age",
+      "Gross per hour"
+     ],
+     "rows": [
+      [
+       "j15",
+       "15 years",
+       "€ 4.50"
+      ],
+      [
+       "j16",
+       "16 years",
+       "€ 5.17"
+      ],
+      [
+       "j17",
+       "17 years",
+       "€ 5.92"
+      ],
+      [
+       "j18",
+       "18 years",
+       "€ 7.50"
+      ]
+     ],
+     "note": "These amounts apply up to and including 31 December 2026. The amounts are gross and without holiday allowance. On top of this you get at least 8% vakantiegeld (holiday allowance).",
+     "plain": "Minimum wage: the lowest pay your employer may give you. Gross wage (brutoloon): your pay before tax is taken off. Vakantiegeld (holiday allowance): extra pay on top of your normal pay. Loonheffing (payroll tax): tax and contributions. Net wage (nettoloon): what you keep after the loonheffing."
+    },
+    "tabel2027": {
+     "type": "table",
+     "title": "Minimum wage per hour, from 1 January 2027",
+     "from": "Source: Rijksoverheid (Dutch government), minimum wage amounts 2027 (in Dutch). This table is real. It is about 2027, not about November 2026.",
+     "head": [
+      "Age",
+      "Gross per hour"
+     ],
+     "rows": [
+      [
+       "k15",
+       "15 years",
+       "€ 4.59"
+      ],
+      [
+       "k16",
+       "16 years",
+       "€ 6.12"
+      ],
+      [
+       "k17",
+       "17 years",
+       "€ 7.65"
+      ],
+      [
+       "k18",
+       "18 years",
+       "€ 9.56"
+      ]
+     ],
+     "note": "These amounts apply from 1 January 2027."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "Your employer pays at least the minimum wage for your age."
+     ],
+     [
+      "r2",
+      "Do you get too little? Then first talk to your employer."
+     ],
+     [
+      "r3",
+      "Does your employer not fix it? Then report it to the Nederlandse Arbeidsinspectie (Dutch Labour Authority)."
+     ],
+     [
+      "r4",
+      "The Arbeidsinspectie checks whether employers follow the labour laws."
+     ],
+     [
+      "r5",
+      "Always check your loonstrook (payslip): hours worked, gross wage, loonheffing and net wage."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "minimum",
+     "short": "2.1 Minimum wage",
+     "type": "single",
+     "docs": [
+      "tabel",
+      "app"
+     ],
+     "prompt": "Which minimum wage per hour applies to you in November?",
+     "options": [
+      [
+       "c",
+       "€ 7.50"
+      ],
+      [
+       "a",
+       "€ 5.17"
+      ],
+      [
+       "d",
+       "€ 5.92"
+      ],
+      [
+       "b",
+       "€ 5.81"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "doc": "tabel",
+      "line": "j17"
+     },
+     "retry": "How old are you in November?",
+     "hint": "Your birthday was on 20 October.",
+     "explain": "From your birthday the minimum wage for your new age applies: at least € 5.92 per hour. Waiting until January is not allowed.",
+     "sources": [
+      "rMinimumloon2026",
+      "govMinimumWage",
+      "bmjl"
+     ]
+    },
+    {
+     "id": "klopt",
+     "short": "2.2 What is wrong",
+     "type": "single",
+     "docs": [
+      "uren",
+      "tabel"
+     ],
+     "prompt": "Which row of your hours overview is wrong, and why?",
+     "options": [
+      [
+       "b",
+       "Gross wage: 20 × € 5.17 is not € 103.40"
+      ],
+      [
+       "d",
+       "Hourly wage: € 5.17 is less than the minimum wage"
+      ],
+      [
+       "a",
+       "Total: 20 hours is too much for a 17-year-old"
+      ],
+      [
+       "c",
+       "Nothing: the pay only goes up in January"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "doc": "tabel",
+      "line": "j17"
+     },
+     "retry": "Put each row next to the table. How old are you in November?",
+     "hint": "Do not calculate anything. Compare the amounts per hour.",
+     "explain": "You are 17, so you get at least € 5.92 per hour. Your hours overview says € 5.17: that row is wrong.",
+     "sources": [
+      "rMinimumloon2026",
+      "govMinimumWage"
+     ]
+    },
+    {
+     "id": "eerst",
+     "short": "2.3 First",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "situ": "You get less than the minimum wage.",
+     "prompt": "What do you do first?",
+     "options": [
+      [
+       "d",
+       "Talk to your employer about it"
+      ],
+      [
+       "c",
+       "Make a report to the Belastingdienst (Dutch Tax Authority)"
+      ],
+      [
+       "a",
+       "Go straight to court"
+      ],
+      [
+       "b",
+       "Nothing: the money comes in January by itself"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Who must pay the difference?",
+     "hint": "Start with the person who pays your wage.",
+     "explain": "First talk to your employer. They must raise your pay and pay you the amount you missed.",
+     "sources": [
+      "rOnderbetaald",
+      "govOnderbetaald"
+     ]
+    },
+    {
+     "id": "melden",
+     "short": "2.4 Then",
+     "type": "single",
+     "docs": [],
+     "situ": "You send Ilse a message with the table. She still does not want to raise your pay.",
+     "prompt": "What can you do if your employer does not pay the difference?",
+     "options": [
+      [
+       "b",
+       "Wait until you are 18"
+      ],
+      [
+       "c",
+       "Make a report to the Belastingdienst (Dutch Tax Authority)"
+      ],
+      [
+       "d",
+       "Make a report to the Nederlandse Arbeidsinspectie (Dutch Labour Authority)"
+      ],
+      [
+       "a",
+       "Nothing: the money is gone"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Which organisation checks whether employers follow the labour laws?",
+     "hint": "The Belastingdienst is about tax, not about your pay.",
+     "explain": "Then report it to the Nederlandse Arbeidsinspectie. Too little pay can be claimed back for up to 5 years.",
+     "sources": [
+      "rOnderbetaald",
+      "govOnderbetaald"
+     ]
+    }
+   ],
+   "clue": "The 2nd digit of the lock: what is the lowest hourly wage you should have got in November? Take the digit before the decimal point.",
+   "clueFull": true,
+   "clueDocs": [
+    "uren",
+    "tabel"
+   ],
+   "digit": "5",
+   "clueWrong": {
+    "9": "That is the digit after the decimal point. Take the digit before it."
+   },
+   "remember": "Always check your loonstrook (payslip). Look up the minimum wage for your age at the Rijksoverheid. Do you get too little? Talk to your employer. Does that not help? Then report it to the Nederlandse Arbeidsinspectie. Note: this story is set in 2026. From 1 January 2027 the amounts are higher.",
+   "teacherNote": "From their birthday, a young person gets the minimum wage for their new age. From 20 October 2026 Sam is entitled to at least € 5.92 per hour. Waiting until January is not allowed. On 1 January 2027 the minimumjeugdloon (youth minimum wage) goes up. Per hour: 15 years € 4.59; 16 years € 6.12; 17 years € 7.65; 18 years € 9.56. 19 years € 11.47; 20 years € 13.38; 21 years and older € 15.29. Source: Rijksoverheid, Bedragen minimumloon 2027, updated on 6 November 2026 (in Dutch). The link is under the sources. The questions are about November 2026, so the answers stay correct. Mention the new amounts in the discussion. The 2027 overview is shown at the start of this room, next to the 2026 table. It does not belong to the questions: whoever plays in 2027 still answers for November 2026. A loonstrook shows your hours worked, your gross wage, the taxes and contributions, and your net wage (Ondernemersplein, on pay and payslips, in Dutch). In this room nobody calculates: the pair looks for the row that is wrong, and says why."
+  },
+  {
+   "id": "rooster",
+   "title": "Your work schedule",
+   "where": "Thursday 3 December 2026, schedule for week 50 (7 to 13 December inclusive)",
+   "intro": "You are 17. It is Thursday 3 December. Ilse sends you your schedule for week 50. Friday 11 December is a study day: no lessons.",
+   "docs": {
+    "app": {
+     "type": "chat",
+     "name": "Ilse Bakker (Buurtsuper Zeezicht)",
+     "messages": [
+      [
+       "a1",
+       "them",
+       "Here is your schedule for week 50. On Friday you stay until closing time, it is busy before Christmas!",
+       "Thursday 3 December, 16:45"
+      ]
+     ]
+    },
+    "rooster": {
+     "type": "table",
+     "title": "Your schedule, week 50 (7 to 13 December 2026 inclusive)",
+     "head": [
+      "Day",
+      "Time",
+      "Hours at work"
+     ],
+     "rows": [
+      [
+       "w1",
+       "Tue 8 Dec",
+       "16:00 to 18:00",
+       "2 hours"
+      ],
+      [
+       "w2",
+       "Thu 10 Dec",
+       "16:00 to 18:00",
+       "2 hours"
+      ],
+      [
+       "w3",
+       "Fri 11 Dec",
+       "19:00 to 23:30",
+       "4.5 hours"
+      ],
+      [
+       "w4",
+       "Sat 12 Dec",
+       "12:00 to 18:00",
+       "6 hours"
+      ]
+     ],
+     "note": "Your break falls within these times.",
+     "plain": "Shift: the time you are at work. Break (pauze): a rest during work. Study day (studiedag): a school day without lessons."
+    },
+    "school": {
+     "type": "table",
+     "title": "Your school week, week 50",
+     "head": [
+      "Day",
+      "At school"
+     ],
+     "rows": [
+      [
+       "s1",
+       "Mon 7 Dec",
+       "08:30 to 15:30 (7 hours)"
+      ],
+      [
+       "s2",
+       "Tue 8 Dec",
+       "08:30 to 14:30 (6 hours)"
+      ],
+      [
+       "s3",
+       "Wed 9 Dec",
+       "08:30 to 15:30 (7 hours)"
+      ],
+      [
+       "s4",
+       "Thu 10 Dec",
+       "08:30 to 14:30 (6 hours)"
+      ],
+      [
+       "s5",
+       "Fri 11 Dec",
+       "study day, no school"
+      ]
+     ]
+    }
+   },
+   "rules": {
+    "title": "Rules if you are younger than 18",
+    "lines": [
+     [
+      "r1",
+      "You never work after 23:00."
+     ],
+     [
+      "r2",
+      "In every 24 hours you have at least 12 hours in a row free. From 23:00 to 06:00 you are always free."
+     ],
+     [
+      "r3",
+      "You work at most 9 hours per day. School time counts, including your breaks at school."
+     ],
+     [
+      "r4",
+      "Do you work more than 4.5 hours? Then you get a break of at least half an hour."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "dienst",
+     "short": "3.1 A shift that is not allowed",
+     "type": "single",
+     "keepOrder": true,
+     "docs": [
+      "app",
+      "rooster"
+     ],
+     "prompt": "Which shift is not allowed?",
+     "options": [
+      [
+       "a",
+       "Tue 8 Dec · 16:00 to 18:00"
+      ],
+      [
+       "b",
+       "Thu 10 Dec · 16:00 to 18:00"
+      ],
+      [
+       "c",
+       "Fri 11 Dec · 19:00 to 23:30"
+      ],
+      [
+       "d",
+       "Sat 12 Dec · 12:00 to 18:00"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "rooster",
+      "line": "w3"
+     },
+     "retry": "Look at the end time of each shift.",
+     "hint": "Compare each end time with the first rule.",
+     "explain": "Under 18 you may not work after 23:00. In any case you must be free from 23:00 to 06:00.",
+     "sources": [
+      "rPauze1617",
+      "rUren1617",
+      "atw53"
+     ]
+    },
+    {
+     "id": "schooldag",
+     "short": "3.2 Wednesday",
+     "type": "single",
+     "docs": [
+      "school"
+     ],
+     "situ": "Ilse asks: can you also come on Wednesday 9 December after school?",
+     "prompt": "How many hours may you still work that Wednesday?",
+     "options": [
+      [
+       "b",
+       "3 hours"
+      ],
+      [
+       "d",
+       "2 hours"
+      ],
+      [
+       "a",
+       "1 hour"
+      ],
+      [
+       "c",
+       "4 hours"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "How long are you at school on Wednesday?",
+     "hint": "Count from 08:30 to 15:30.",
+     "explain": "School time counts as work time, including your breaks at school. You work at most 9 hours per day: 9 minus 7 hours of school is 2 hours.",
+     "sources": [
+      "rUren1617",
+      "atw44",
+      "atw57"
+     ]
+    },
+    {
+     "id": "pauze",
+     "short": "3.3 Break",
+     "type": "single",
+     "docs": [
+      "rooster"
+     ],
+     "prompt": "On Saturday you are at work from 12:00 to 18:00. What is the shortest break you must get?",
+     "options": [
+      [
+       "c",
+       "One hour"
+      ],
+      [
+       "d",
+       "Half an hour"
+      ],
+      [
+       "b",
+       "15 minutes"
+      ],
+      [
+       "a",
+       "No break"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "doc": "rooster",
+      "line": "w4"
+     },
+     "retry": "How long do you work on Saturday?",
+     "hint": "It is more than a quarter of an hour.",
+     "explain": "Do you work more than 4.5 hours? Then you get a break of at least half an hour. If needed, the break may be in two parts of at least 15 minutes.",
+     "sources": [
+      "rPauze1617",
+      "atw54"
+     ]
+    }
+   ],
+   "clue": "The 3rd digit of the lock: how many hours may you still work on Wednesday after school?",
+   "clueFull": true,
+   "clueDocs": [
+    "school",
+    "rules"
+   ],
+   "digit": "2",
+   "remember": "Under 18 you never work after 23:00. School and work together: at most 9 hours per day. Do you work more than 4.5 hours? Then you get a half-hour break.",
+   "teacherNote": "The rules apply to 16- and 17-year-olds. Under 16 stricter rules apply; they are not in this lesson. 23:00 is the latest end time, but you also need 12 hours of rest in a row. School time counts as work time. Does school start at 08:30 the next day? Then work must end at 20:30. Also: at most 45 hours per week and on average 40 hours per week over 4 weeks, school included. Break: at least half an hour, if needed as two breaks of a quarter of an hour (Arbeidstijdenwet (Working Hours Act), article 5:4 paragraph 1). The Rijksoverheid mentions a collective arrangement for this; the law does not do that for 16- and 17-year-olds."
+  },
+  {
+   "id": "belasting",
+   "title": "Tax",
+   "where": "Saturday 30 January 2027",
+   "intro": "It is Saturday 30 January 2027. Your jaaropgaaf (annual statement) for 2026 has arrived. You still work at Buurtsuper Zeezicht. In 2026 you had no loonheffingskorting (payroll tax credit) there. Since January you do. On 1 February you also start at Lunchroom Het Plein.",
+   "docs": {
+    "jaaropgaaf": {
+     "type": "table",
+     "title": "Jaaropgaaf 2026, Buurtsuper Zeezicht",
+     "rows": [
+      [
+       "naam",
+       "Name",
+       "Sam de Vries"
+      ],
+      [
+       "periode",
+       "Period",
+       "1 September up to and including 31 December 2026"
+      ],
+      [
+       "loon",
+       "Loon voor de loonheffing (wages before payroll tax)",
+       "€ 480.00"
+      ],
+      [
+       "ingehouden",
+       "Ingehouden loonheffing (payroll tax withheld)",
+       "€ 167.00"
+      ],
+      [
+       "korting",
+       "Loonheffingskorting toegepast (payroll tax credit applied)",
+       "no"
+      ]
+     ],
+     "note": "The amounts are an example, not a real calculation.",
+     "plain": "Jaaropgaaf (annual statement): an overview of your pay and your tax over a whole year. Loonheffing: tax and contributions. Your employer takes it off your pay. Ingehouden (withheld): taken off your pay. Loonheffingskorting (payroll tax credit): a credit on your loonheffing. Aangifte (tax return): you tell the Belastingdienst your income of one year."
+    },
+    "formulier": {
+     "type": "table",
+     "kind": "Form",
+     "title": "Lunchroom Het Plein: your details for the loonheffingen",
+     "rows": [
+      [
+       "naam",
+       "Name",
+       "Sam de Vries"
+      ],
+      [
+       "start",
+       "Start",
+       "Monday 1 February 2027"
+      ],
+      [
+       "wil",
+       "Do you want us to apply the loonheffingskorting (payroll tax credit)?",
+       "[ ] yes [ ] no"
+      ]
+     ],
+     "note": "Simplified example. This form is made up and shorter than the real form."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "Two part-time jobs at the same time? Have the loonheffingskorting applied at one employer."
+     ],
+     [
+      "r2",
+      "Paid too much tax? Claim it back after the end of the year with an aangifte (tax return)."
+     ],
+     [
+      "r3",
+      "Did you get no message that you must file a return? Then you can file a return up to 5 years after the end of the year."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "korting",
+     "short": "4.1 Credit",
+     "type": "single",
+     "docs": [
+      "formulier"
+     ],
+     "situ": "You already have loonheffingskorting at Buurtsuper Zeezicht. You start a second part-time job as well.",
+     "prompt": "What do you choose at Lunchroom Het Plein?",
+     "options": [
+      [
+       "a",
+       "Yes: then you get the credit at both"
+      ],
+      [
+       "c",
+       "No: the credit already runs at your first job"
+      ],
+      [
+       "b",
+       "Tick both: the Belastingdienst will choose"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "At how many employers at the same time may you have the credit?",
+     "hint": "From 1 February you work for two employers at the same time.",
+     "explain": "Have the credit applied at one employer at a time. With two employers you get too much credit: then you probably have to pay extra.",
+     "sources": [
+      "bdBijbaan",
+      "bdMeerdere"
+     ]
+    },
+    {
+     "id": "rij",
+     "short": "4.2 Row",
+     "type": "single",
+     "keepOrder": true,
+     "docs": [
+      "jaaropgaaf"
+     ],
+     "prompt": "Where do you see how much tax was taken off your pay in 2026?",
+     "options": [
+      [
+       "a",
+       "Loon voor de loonheffing (wages before payroll tax)"
+      ],
+      [
+       "b",
+       "Ingehouden loonheffing (payroll tax withheld)"
+      ],
+      [
+       "c",
+       "Loonheffingskorting toegepast (payroll tax credit applied)"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "plain": "Loonheffing: tax and contributions. Your employer takes it off your pay."
+     },
+     "retry": "Look for the word that means: taken off your pay.",
+     "hint": "Loonheffing is tax and contributions.",
+     "explain": "Next to 'Ingehouden loonheffing' you see what your employer took off your pay. 'Loon voor de loonheffing' is the pay on which you pay tax.",
+     "sourceNone": "You get this from the jaaropgaaf itself."
+    },
+    {
+     "id": "terug",
+     "short": "4.3 Back",
+     "type": "single",
+     "docs": [
+      "jaaropgaaf"
+     ],
+     "prompt": "How can you try to get that tax back?",
+     "options": [
+      [
+       "b",
+       "Do nothing: it comes back by itself"
+      ],
+      [
+       "c",
+       "File an aangifte (tax return) with the Belastingdienst after the end of the year"
+      ],
+      [
+       "a",
+       "Ask your employer to pay it back"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Who decides if you get tax back?",
+     "hint": "You arrange it yourself with the Belastingdienst.",
+     "explain": "You claim it back with an aangifte, for example in the Belastingdienst app. Only there do you see whether you get anything back, and how much.",
+     "sources": [
+      "bdTerugvragen",
+      "bdHoeveelJaar"
+     ]
+    },
+    {
+     "id": "jaar",
+     "short": "4.4 Year",
+     "type": "single",
+     "docs": [
+      "jaaropgaaf"
+     ],
+     "situ": "You did not get a message that you must file a return. You want to file a return yourself, to claim tax back.",
+     "prompt": "Up to and including which year can you still file a return for 2026?",
+     "options": [
+      [
+       "c",
+       "2036"
+      ],
+      [
+       "d",
+       "2031"
+      ],
+      [
+       "a",
+       "2027"
+      ],
+      [
+       "b",
+       "2028"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "From which year do you count 5 years on?",
+     "hint": "2026 is over on 31 December 2026. Add 5 years to it.",
+     "explain": "Without a message you can file a return up to 5 years after the end of a year. For 2026 that is up to and including 31 December 2031.",
+     "sources": [
+      "bdHoeveelJaar",
+      "bdTerugvragen"
+     ]
+    }
+   ],
+   "clue": "The 4th digit of the lock: up to and including which year can you file a return for 2026? Take the last digit.",
+   "clueFull": true,
+   "clueDocs": [
+    "jaaropgaaf",
+    "rules"
+   ],
+   "digit": "1",
+   "remember": "Two part-time jobs at the same time? Have the loonheffingskorting applied at one employer. Keep your jaaropgaaf. You claim tax back with an aangifte.",
+   "teacherNote": "Do you work for employers one after the other, not at the same time? Then you may have the credit applied at each employer. In 2026 Sam had no loonheffingskorting. That is why Buurtsuper Zeezicht withheld tax. With the credit it would have been € 0 on this pay. Do not promise an amount back. Only in the return do you see if anything comes back. The 5 years apply if you got no message that you must file a return (Belastingdienst, in Dutch). If you did get such a message, follow that message. Even without a message you must file a return if you have to pay more extra tax than the aanslaggrens (assessment limit). The latest date for 2026 is 31 December 2031. The real form also has the student and school pupil scheme. That is not in this lesson."
+  }
+ ],
+ "debrief": [
+  "Which of you has a part-time job, or is looking for one? Did you read your contract before you signed? What did you not understand in it?",
+  "Say your boss pays too little, or puts you on the schedule until 23:30. Do you dare to say so? How would you say it, and who can help you?",
+  "Why do young people often say nothing when something is wrong with their part-time job? What would make it easier?"
+ ],
+ "plan": {
+  "intro": "What will you really arrange after this lesson? Make an if-then plan. Everyone makes their own plan.",
+  "when": [
+   "I get my contract",
+   "I see my hours and my hourly wage",
+   "I see a shift after 23:00 on my schedule",
+   "I start a second part-time job",
+   "I get my jaaropgaaf"
+  ],
+  "then": [
+   "I check the trial period and the call-up rules",
+   "I look up the minimum wage for my age at the Rijksoverheid",
+   "I talk to my employer",
+   "I have the loonheffingskorting applied at only one employer",
+   "I file an aangifte (tax return) with the Belastingdienst"
+  ],
+  "within": [
+   "one day",
+   "one week",
+   "one month"
+  ]
+ },
+ "teacher": {
+  "answers": {
+   "format": "text",
+   "head": [
+    "Room",
+    "Question",
+    "Answer",
+    "Why, in one line"
+   ],
+   "rows": [
+    [
+     "1 Contract",
+     "1.1 Trial period",
+     "No, because your contract lasts 6 months or less",
+     "Contract of 6 months or less: no trial period."
+    ],
+    [
+     "",
+     "1.2 Call-up too late",
+     "No, you may say no: the call-up is too late",
+     "1 day in advance, the contract says 4 days."
+    ],
+    [
+     "",
+     "1.3 Cancelled shift",
+     "3 hours: all hours of the call-up",
+     "Cancelled less than 4 days before the shift: pay for the hours called up."
+    ],
+    [
+     "",
+     "**Digit 1**",
+     "**3**",
+     "13:00 to 16:00"
+    ],
+    [
+     "2 Hourly wage",
+     "2.1 Minimum wage",
+     "€ 5.92",
+     "17 years; applies 1 July up to and including 31 December 2026."
+    ],
+    [
+     "",
+     "2.2 What is wrong",
+     "Hourly wage: € 5.17 is less than the minimum wage",
+     "17 years: at least € 5.92 per hour, not € 5.17."
+    ],
+    [
+     "",
+     "2.3 First",
+     "Talk to your employer about it",
+     "First step according to the Rijksoverheid."
+    ],
+    [
+     "",
+     "2.4 Then",
+     "Make a report to the Nederlandse Arbeidsinspectie (Dutch Labour Authority)",
+     "If the employer does not fix it."
+    ],
+    [
+     "",
+     "**Digit 2**",
+     "**5**",
+     "€ 5.92"
+    ],
+    [
+     "3 Schedule",
+     "3.1 A shift that is not allowed",
+     "Fri 11 Dec · 19:00 to 23:30",
+     "Ends after 23:00."
+    ],
+    [
+     "",
+     "3.2 Wednesday",
+     "2 hours",
+     "9 hours per day, 7 hours of school (with breaks) count."
+    ],
+    [
+     "",
+     "3.3 Break",
+     "Half an hour",
+     "Working more than 4.5 hours."
+    ],
+    [
+     "",
+     "**Digit 3**",
+     "**2**",
+     "9 minus 7"
+    ],
+    [
+     "4 Tax",
+     "4.1 Credit",
+     "No: the credit already runs at your first job",
+     "One employer at a time."
+    ],
+    [
+     "",
+     "4.2 Row",
+     "Ingehouden loonheffing (payroll tax withheld)",
+     "Reading the jaaropgaaf."
+    ],
+    [
+     "",
+     "4.3 Back",
+     "File an aangifte (tax return) with the Belastingdienst after the end of the year",
+     "Do not promise an amount."
+    ],
+    [
+     "",
+     "4.4 Year",
+     "2031",
+     "No message received: up to 5 years after the end of 2026."
+    ],
+    [
+     "",
+     "**Digit 4**",
+     "**1**",
+     "2031"
+    ],
+    [
+     "",
+     "**Code**",
+     "**3521**",
+     ""
+    ]
+   ]
+  },
+  "goal": "The pupil can: 1. see in a contract whether a trial period is allowed; 2. say when a call-up is too late, and how much pay you get if the employer cancels; 3. look up the minimum wage for their own age and see on a loonstrook (payslip) which row is wrong; 4. name the steps if the employer pays too little; 5. check a schedule against the rules for working under 18: night hours, rest, a school day and breaks; 6. have the loonheffingskorting applied at one employer at a time, and say how and until when to claim tax back.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Start with the whole class",
+    "text": "Let the pairs switch on their device now. Then they close the screen for a moment. Ask the class one or two open questions, for example: What must you check for a part-time job? What is on a loonstrook (payslip)? Write briefly on the board what the class already knows. That way everyone starts with the same base. The start check is then a quick check."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Explanation",
+    "text": "Show the teacher screen. Pupils open the link and work in pairs on one screen. Say: everything is made up, except the rules and the minimum wage table. Agree who reads out and who taps. Swap every room."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Start check",
+    "text": "Each pair answers 4 questions before the clock starts and does not yet see what is right. Give no hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start the class timer at 27 minutes. Pairs play four rooms and write down each digit. Walk around; when they ask, point to the rule in the document, not to the answer. Finished before time? Let the pair talk about the discussion questions on the end screen."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "Tap Stop the escape. Everyone stops, including those who are not finished. Do not read out the code of the lock. Pairs that are not finished tap We stop at the bottom and then Go to the end check. Everyone does the end check and the if-then plan. Started late? Still stop at minute 28, even if the class timer is still running."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "End check",
+    "text": "Each pair answers 4 questions about the same rules. Then it sees what it got right, before and after."
+   },
+   {
+    "from": 31,
+    "to": 40,
+    "title": "Discussion",
+    "text": "Ask by show of hands: who had 3 or 4 right in the start check? And in the end check? Ask which room was hardest and begin there. Choose one or two discussion questions. Ask about experiences, not about scores."
+   },
+   {
+    "from": 40,
+    "to": 42,
+    "title": "Closing",
+    "text": "Let two or three pupils say their if-then plan out loud. Then ask the closing question."
+   },
+   {
+    "from": 42,
+    "to": 45,
+    "title": "Spare time",
+    "text": "Extra time in case logging in takes longer, or a talk lasts longer. Does logging in take longer? Keep minute 28 as the stop moment."
+   }
+  ],
+  "materials": [
+   "one device per pair",
+   "pen and paper for the digits",
+   "a smartboard or projector"
+  ],
+  "tip": "A wrong answer is crossed out. After a mistake a pair gets a tip and one more try; after that the pair sees the right answer. That does not count for \"Right first time\". Tell the class that reading well is faster.",
+  "closing": "Which check will you do this week on your own part-time job: your contract, your hourly wage, your schedule or your loonheffingskorting (payroll tax credit)?",
+  "level": "upper secondary",
+  "groupExample": "Year 12"
+ },
+ "sources": {
+  "rProeftijd": {
+   "name": "Rijksoverheid, how long does a trial period last (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/hoelang-duurt-een-proeftijd",
+   "checked": "2026-11-06"
+  },
+  "opProeftijd": {
+   "name": "Ondernemersplein, agreeing a trial period with an employee (in Dutch)",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/proeftijd-afspreken-met-een-werknemer/",
+   "checked": "2026-11-06"
+  },
+  "rOproep": {
+   "name": "Rijksoverheid, which contracts are there for on-call workers (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/welke-contracten-zijn-er-voor-oproepkrachten",
+   "checked": "2026-11-06"
+  },
+  "opOproep": {
+   "name": "Ondernemersplein, rules for on-call workers (in Dutch)",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-oproepkrachten/",
+   "checked": "2026-11-06"
+  },
+  "opNuluren": {
+   "name": "Ondernemersplein, zero-hours contracts no longer allowed (in Dutch)",
+   "url": "https://ondernemersplein.overheid.nl/wetswijzigingen/nulurencontracten-niet-meer-toegestaan/",
+   "checked": "2026-11-06"
+  },
+  "rMinimumloon2026": {
+   "name": "Rijksoverheid, minimum wage amounts 2026 (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026",
+   "checked": "2026-11-06"
+  },
+  "govMinimumWage": {
+   "name": "Government.nl, minimum wage amounts",
+   "url": "https://www.government.nl/themes/work/minimum-wage/minimum-wage-amounts",
+   "checked": "2026-12-04"
+  },
+  "rNieuws2027": {
+   "name": "Rijksoverheid news, higher youth minimum wage from 2027 (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/17/hoger-minimumjeugdloon-vanaf-2027",
+   "checked": "2026-11-06"
+  },
+  "stcrt38817": {
+   "name": "Staatscourant 2026, 38817 (Regulation on minimum wage amounts of 1 January 2027) (in Dutch)",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-38817.html",
+   "checked": "2026-11-06"
+  },
+  "rMinimumloon2027": {
+   "name": "Rijksoverheid, minimum wage amounts 2027 (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+   "checked": "2026-11-06"
+  },
+  "rOnderbetaald": {
+   "name": "Rijksoverheid, what can I do if I get less pay than the legal minimum wage (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/minimumloon/wat-kan-ik-doen-als-ik-minder-loon-krijg-dan-het-wettelijk-minimumloon",
+   "checked": "2026-11-06"
+  },
+  "govOnderbetaald": {
+   "name": "Government.nl, less than the minimum wage",
+   "url": "https://www.government.nl/topics/minimum-wage/less-than-the-minimum-wage",
+   "checked": "2026-11-06"
+  },
+  "rPauze1617": {
+   "name": "Rijksoverheid, how much break at age 16 or 17 (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-pauze-16-17-jaar",
+   "checked": "2026-11-06"
+  },
+  "rUren1617": {
+   "name": "Rijksoverheid, how many hours may I work at age 16 or 17 (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-uur-werken-16-17-jaar",
+   "checked": "2026-11-06"
+  },
+  "atw53": {
+   "name": "Arbeidstijdenwet (Working Hours Act) art. 5:3 para. 1 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0007671/2025-07-01",
+   "checked": "2026-11-06"
+  },
+  "atw57": {
+   "name": "Arbeidstijdenwet art. 5:7 para. 1 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0007671/2025-07-01",
+   "checked": "2026-11-06"
+  },
+  "atw44": {
+   "name": "Arbeidstijdenwet art. 4:4 para. 2 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0007671/2025-07-01",
+   "checked": "2026-11-06"
+  },
+  "atw54": {
+   "name": "Arbeidstijdenwet art. 5:4 para. 1 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0007671/2025-07-01",
+   "checked": "2026-11-06"
+  },
+  "bdBijbaan": {
+   "name": "Belastingdienst, payroll tax credit with a part-time job (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/loonheffingskorting-met-een-bijbaan",
+   "checked": "2026-11-06"
+  },
+  "bdMeerdere": {
+   "name": "Belastingdienst, payroll tax credit with several incomes (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/loonheffingskorting-meerdere-inkomens",
+   "checked": "2026-11-06"
+  },
+  "bdTerugvragen": {
+   "name": "Belastingdienst, can I claim tax back (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/kan-ik-belasting-terugvragen",
+   "checked": "2026-11-06"
+  },
+  "bdHoeveelJaar": {
+   "name": "Belastingdienst, how many years back can I file a tax return (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen",
+   "checked": "2026-11-06"
+  },
+  "bmjl": {
+   "name": "Besluit minimumjeugdloon (Youth Minimum Wage Decree), art. 1 and 2 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0003599/2024-01-01",
+   "checked": "2026-11-06"
+  },
+  "wm15": {
+   "name": "Wet minimumloon (Minimum Wage Act) art. 15 para. 1 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0002638/2026-07-01",
+   "checked": "2026-11-06"
+  },
+  "fnv": {
+   "name": "FNV, tax return for a part-time job (in Dutch)",
+   "url": "https://www.fnv.nl/werk-inkomen/salaris-loon/jongeren-en-loon/belastingaangifte-bijbaan",
+   "checked": "2026-11-06"
+  }
+ },
+ "lang": "en"
+}

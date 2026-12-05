@@ -1,0 +1,226 @@
+{
+ "slug": "studieschuld",
+ "titel": "DUO: lenen en later terugbetalen",
+ "niveau": "havo 5, vwo 6, mbo niveau 3 en 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: LOB, loopbaansturing (keuzes voor een vervolgopleiding en wat die kost). Mentoruur heeft geen eigen programma."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: havo en vwo E1 (lenen en rente) en A2 (rekenen)."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: mbo, economische dimensie (budgetteren); WVO art. 2.2 noemt geen geldzaken."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Op een overzicht zien welk deel van je studiegeld een lening is en weten dat de rente al tijdens de studie loopt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de mogelijkheden en gevolgen van een studielening bij DUO benoemen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd: lenen en rente (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil: lenen, rente en consumentenkrediet (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    },
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "loopbaancompetentie loopbaansturing: keuzes voor een vervolgopleiding en wat die kost (deels)",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 23"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo, vwo en vmbo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "economische dimensie: budgetteren en financiële speelruimte (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Met een gegeven percentage de rente over een jaar uitrekenen en weten dat de rente na de studie steeds 5 jaar vaststaat.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "alleen lenen als je binnen de afgesproken termijn het bedrag plus rente kunt terugbetalen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "alleen lenen als je binnen de afgesproken termijn het bedrag en de rente kunt terugbetalen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd: lenen en rente (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil: lenen, rente en consumentenkrediet (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 8"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 8"
+    }
+   ]
+  },
+  {
+   "doel": "De aanloopfase van 2 jaar en de termijn van 35 jaar kennen en uitrekenen wat 4% van het inkomen boven de drempel is.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de mogelijkheden en gevolgen van een studielening bij DUO benoemen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "beoordelen of je bij geplande gebeurtenissen voldoende inkomsten houdt om aan verplichtingen te voldoen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 12"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 8"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 8"
+    }
+   ]
+  },
+  {
+   "doel": "Weten dat een studieschuld meetelt bij een hypotheek, dat extra aflossen altijd mag en hoe je een nepbericht van DUO herkent.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de mogelijkheden en gevolgen van een studielening bij DUO benoemen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "op een veilige manier inloggen op online mijn-omgevingen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "inloggen op online mijn-omgevingen (onder meer met DigiD) (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen examenprogramma noemt een studieschuld bij een hypotheek of nepberichten."
+  }
+ ],
+ "noot": "De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "bronnen": {
+  "burgerschapMbo": {
+   "titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap",
+   "url": "https://wetten.overheid.nl/BWBR0027963/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "burgerschapWvo": {
+   "titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)",
+   "url": "https://wetten.overheid.nl/BWBR0044212/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-04"
+  },
+  "lob": {
+   "titel": "SLO en Expertisepunt LOB, Van kiezen naar leren kiezen, handreiking LOB havo/vwo (2019)",
+   "url": "https://www.slo.nl/publish/pages/14886/van_kiezen_naar_leren_kiezen_-_expertisepunt_lob.pdf",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

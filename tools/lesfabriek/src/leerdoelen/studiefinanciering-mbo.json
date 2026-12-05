@@ -1,0 +1,237 @@
+{
+ "slug": "studiefinanciering-mbo",
+ "titel": "Studiefinanciering in het mbo",
+ "niveau": "mbo niveau 3 en 4, niveau 2 met hulp bij het lezen · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: wat je regelt bij DUO als je 18 wordt (Nibud). De LOB-handreiking is voor havo/vwo, niet voor het mbo."
+  },
+  "economie": {
+   "past": false,
+   "tekst": "Niet van toepassing: een les voor het mbo."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Niet van toepassing: een les voor het mbo."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: dimensie 2.2 Economisch (budgettering, financiële speelruimte) en dimensie 1 Loopbaan (loopbaansturing)."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Zeggen wat een bol-student voor de 18e van DUO kan krijgen, en in welk kwartaal de studiefinanciering begint.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten waar, wanneer en hoe je studiefinanciering aanvraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "toeslagen, tegemoetkomingen en andere subsidies aanvragen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 2.2 Economisch, budgettering en financiële speelruimte (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 1 Loopbaan, loopbaansturing (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, deel 1, loopbaan"
+    }
+   ]
+  },
+  {
+   "doel": "Zeggen dat je in de bbl geen studiefinanciering krijgt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten waar, wanneer en hoe je studiefinanciering aanvraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 1 Loopbaan, loopbaansturing (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, deel 1, loopbaan"
+    }
+   ]
+  },
+  {
+   "doel": "In een tabel van DUO de basisbeurs voor thuiswonend aflezen en zeggen waar de aanvullende beurs van afhangt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten waar, wanneer en hoe je studiefinanciering aanvraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "toeslagen, tegemoetkomingen en andere subsidies aanvragen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 2.2 Economisch, budgettering en financiële speelruimte (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Zeggen vanaf welk schooljaar je lesgeld betaalt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "benoemen welke financiële verantwoordelijkheden en verplichtingen je hebt vanaf 18",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "rekening houden met verplichte en andere verwachte uitgaven",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 2.2 Economisch, budgettering en financiële speelruimte (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Uitleggen wanneer de prestatiebeurs op niveau 3 en 4 een gift wordt, dat niveau 1 en 2 altijd een gift is en dat je een lening altijd terugbetaalt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de mogelijkheden en gevolgen van een studielening bij DUO benoemen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "het nut en de noodzaak van een goede (vervolg)opleiding en het behalen van je diploma (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "alleen lenen als je binnen de afgesproken termijn het bedrag en de rente kunt terugbetalen",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "rekening houden met de gevolgen van kopen op afbetaling, achteraf betalen, rood staan, private lease, creditcardkrediet en andere leenvormen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 2.2 Economisch, budgettering en financiële speelruimte (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Zeggen wat je regelt als je stopt, en wat er met je beurs gebeurt als je stopt in je eerste jaar of van opleiding wisselt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de mogelijkheden en gevolgen van een studielening bij DUO benoemen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "inkomsten en uitgaven aanpassen aan ongeplande veranderende omstandigheden (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "inkomsten en uitgaven aanpassen aan ongeplande veranderingen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 12"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 1 Loopbaan, loopbaansturing (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, deel 1, loopbaan"
+    }
+   ]
+  }
+ ],
+ "noot": "Studiefinanciering van DUO staat in geen van de bronnen letterlijk; de Nibud-leerdoelen noemen studiefinanciering aanvragen en de studielening bij DUO. De 18+-competenties hebben geen studiefinanciering-item; C1 toeslagen en tegemoetkomingen sluit er het dichtst bij aan. \"(deels)\" betekent: de bron dekt een deel van het leerdoel. De mbo-kwalificatie-eisen zijn gelezen via de geciteerde tekst in het adviesrapport Burgerschapsonderwijs (2023), niet rechtstreeks in de wettenbank. De eisen worden naar verwachting herijkt per studiejaar 2027-2028.",
+ "noot_bronnen": [
+  "burgerschapMbo"
+ ],
+ "bronnen": {
+  "burgerschapMbo": {
+   "titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap",
+   "url": "https://wetten.overheid.nl/BWBR0027963/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

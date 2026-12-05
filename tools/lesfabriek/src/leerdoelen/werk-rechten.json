@@ -1,0 +1,246 @@
+{
+ "slug": "werk-rechten",
+ "titel": "Je rechten op je werk",
+ "niveau": "havo 5, vwo 6, mbo niveau 3 en 4, vmbo 3 en 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: LOB, werkexploratie (rechten en plichten als werknemer). Mentoruur heeft geen eigen programma."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: havo D9 en A2; vwo H5 en A2 (arbeidsmarkt, rekenen). Niet voor vmbo en mbo."
+  },
+  "maatschappijleer": {
+   "past": true,
+   "tekst": "Deels: D2 Sociale rechten en plichten (havo en vwo, ziek zijn)."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: mbo, economische dimensie (arbeid); WVO art. 2.2 noemt geen geldzaken."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Weten hoe je je ziek meldt, dat je minstens 70% loon krijgt en dat een ziektedag alleen met instemming een vakantiedag wordt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "je op de hoogte stellen van de geldende arbeidsvoorwaarden en daar gebruik van maken als dat nodig is (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt je financiële rechten, plichten en verantwoordelijkheden kennen en daarnaar handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "D9 Arbeidsmarkt: cao, contracten, minimumloon (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 15"
+    },
+    {
+     "vak": "Maatschappijleer",
+     "onderdeel": "D2 Sociale rechten en plichten (deels)",
+     "niveau": "havo en vwo",
+     "bron": [
+      "mlHavo",
+      "mlVwo"
+     ],
+     "pagina": "pdf p. 3"
+    },
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "loopbaancompetentie werkexploratie: werken en je rechten en plichten als werknemer (deels)",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 22"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo, vwo en vmbo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "economische dimensie: rechten en plichten van de beroepsbeoefenaar, arbeidsverhoudingen (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Het minimum aan vakantie-uren en vakantiegeld uitrekenen en weten wanneer wettelijke vakantie-uren vervallen.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "je op de hoogte stellen van de geldende arbeidsvoorwaarden en daar gebruik van maken als dat nodig is (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt je financiële rechten, plichten en verantwoordelijkheden kennen en daarnaar handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 8"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "A2 rekenen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 8"
+    }
+   ]
+  },
+  {
+   "doel": "Weten dat een oproepkracht na 12 maanden een aanbod voor vaste uren krijgt, die uren uitrekenen en weten dat weigeren mag.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "je op de hoogte stellen van de geldende arbeidsvoorwaarden en daar gebruik van maken als dat nodig is (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker) je financiële rechten, plichten en verantwoordelijkheden kennen en daarnaar handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "D9 Arbeidsmarkt: vaste en flexibele contracten (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 15"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "H5 Arbeidsmarkt en werkloosheid: flexwerk (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 20"
+    },
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "loopbaancompetentie werkexploratie: werken en je rechten en plichten als werknemer (deels)",
+     "niveau": "havo en vwo",
+     "bron": "lob",
+     "pagina": "p. 22"
+    }
+   ]
+  },
+  {
+   "doel": "Het verschil in pauzeregels tussen 16 en 17 jaar en 18 jaar en ouder kennen en weten waar je meldt (Nederlandse Arbeidsinspectie) en gratis advies krijgt (Juridisch Loket).",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "je op de hoogte stellen van wet- en regelgeving over arbeidstijden en toegestane werkzaamheden",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "gebruik maken van instanties of organisaties bij geldvragen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "gebruik maken van organisaties die ondersteuning bieden bij financiële vragen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "economische dimensie: rechten en plichten van de beroepsbeoefenaar, rol van de overheid bij arbeid (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  }
+ ],
+ "noot": "De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "bronnen": {
+  "burgerschapMbo": {
+   "titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap",
+   "url": "https://wetten.overheid.nl/BWBR0027963/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "burgerschapWvo": {
+   "titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)",
+   "url": "https://wetten.overheid.nl/BWBR0044212/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-04"
+  },
+  "lob": {
+   "titel": "SLO en Expertisepunt LOB, Van kiezen naar leren kiezen, handreiking LOB havo/vwo (2019)",
+   "url": "https://www.slo.nl/publish/pages/14886/van_kiezen_naar_leren_kiezen_-_expertisepunt_lob.pdf",
+   "gecontroleerd": "2026-12-04"
+  },
+  "mlHavo": {
+   "titel": "Examenprogramma maatschappijleer havo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/examenprogramma-maatschappijleer-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "mlVwo": {
+   "titel": "Examenprogramma maatschappijleer vwo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-maatschappijleer-vwo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

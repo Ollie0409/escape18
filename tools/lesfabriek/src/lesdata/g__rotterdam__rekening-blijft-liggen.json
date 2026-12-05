@@ -1,0 +1,1551 @@
+{
+ "slug": "rekening-blijft-liggen",
+ "title": "De rekening die blijft liggen",
+ "lead": "Een rekening laten liggen? Lees de brieven, zoek de deadline en bepaal je volgende stap.",
+ "fictional": "Sami, de bedrijven, de brieven en de bedragen zijn verzonnen. De regels zijn echt. De les zegt niet of achteraf betalen slecht is.",
+ "minutes": 22,
+ "variant": "g-rotterdam",
+ "checked": "2026-11-07",
+ "validUntil": "2027-08-31",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "Je pakket komt maandag 10 mei. Je betaalt achteraf: binnen 14 dagen, vanaf de dag erna. Tot en met wanneer kun je betalen?",
+    "options": [
+     [
+      "a",
+      "Tot en met 17 mei"
+     ],
+     [
+      "b",
+      "Tot en met 24 mei"
+     ],
+     [
+      "c",
+      "Tot en met 10 juni"
+     ],
+     [
+      "d",
+      "Tot en met 25 mei"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C2",
+    "prompt": "Je schuld is € 600. Na de 14-dagenbrief betaal je niet. Hoeveel incassokosten mogen er maximaal bij? Reken zonder btw.",
+    "options": [
+     [
+      "a",
+      "€ 40: het minimum dat altijd mag"
+     ],
+     [
+      "b",
+      "€ 60: 10% van € 600"
+     ],
+     [
+      "c",
+      "€ 90: 15% van € 600"
+     ],
+     [
+      "d",
+      "€ 120: 20% van € 600"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C3",
+    "prompt": "Je koopt een telefoon van € 180 op afbetaling. Komt die lening bij BKR?",
+    "options": [
+     [
+      "a",
+      "Ja, een telefoon op afbetaling komt bij BKR"
+     ],
+     [
+      "b",
+      "Nee, het toestel kost € 250 of minder"
+     ],
+     [
+      "c",
+      "Nee, alleen leningen van banken"
+     ],
+     [
+      "d",
+      "Nee, een telefoon is geen lening"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C4",
+    "prompt": "Een incassobureau belt: 'Betaal vandaag, anders halen we morgen geld van je rekening.' Kan dat?",
+    "options": [
+     [
+      "a",
+      "Ja, een incassobureau mag beslag leggen op je rekening"
+     ],
+     [
+      "b",
+      "Nee, alleen de politie mag dat"
+     ],
+     [
+      "c",
+      "Nee, een incassobureau mag zelf geen beslag leggen"
+     ],
+     [
+      "d",
+      "Ja, maar pas na een tweede herinnering"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "XA",
+    "prompt": "Tom gaat stemmen en heeft zijn stempas. Welk identiteitsbewijs mag hij meenemen?",
+    "options": [
+     [
+      "a",
+      "Zijn schoolpas"
+     ],
+     [
+      "b",
+      "Zijn bankpas"
+     ],
+     [
+      "c",
+      "Zijn bibliotheekpas"
+     ],
+     [
+      "d",
+      "Zijn rijbewijs"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je pakket komt dinsdag 1 juni. Je betaalt achteraf: binnen 30 dagen, vanaf de dag erna. Tot en met wanneer kun je betalen?",
+    "options": [
+     [
+      "a",
+      "Tot en met 1 juli"
+     ],
+     [
+      "b",
+      "Tot en met 30 juni"
+     ],
+     [
+      "c",
+      "Tot en met 15 juni"
+     ],
+     [
+      "d",
+      "Tot en met 2 juli"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je schuld is € 200. Na de 14-dagenbrief betaal je niet. Hoeveel incassokosten mogen er maximaal bij? Reken zonder btw.",
+    "options": [
+     [
+      "a",
+      "€ 30: 15% van € 200"
+     ],
+     [
+      "b",
+      "€ 20: 10% van € 200"
+     ],
+     [
+      "c",
+      "€ 40: het minimum"
+     ],
+     [
+      "d",
+      "€ 50: 25% van € 200"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je koopt een laptop van € 600 op afbetaling, in 12 maanden. Komt die lening bij BKR?",
+    "options": [
+     [
+      "a",
+      "Ja, het is een lening van meer dan € 250"
+     ],
+     [
+      "b",
+      "Nee, alleen een telefoon op afbetaling telt"
+     ],
+     [
+      "c",
+      "Ja, maar alleen als je te laat betaalt"
+     ],
+     [
+      "d",
+      "Nee, enkel leningen van meer dan € 5.000"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "Een deurwaarder heeft geen vonnis, geen andere titel en geen toestemming van de rechter. Hij schrijft: 'Morgen beslag op je loon.' Mag dat?",
+    "options": [
+     [
+      "a",
+      "Ja, want een deurwaarder mag beslag leggen"
+     ],
+     [
+      "b",
+      "Nee, zonder die basis mag dat niet"
+     ],
+     [
+      "c",
+      "Nee, want beslag mag alleen de politie"
+     ],
+     [
+      "d",
+      "Ja, als je een herinnering negeerde"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XB",
+    "prompt": "Je buurman vindt het storend dat je overdag stofzuigt. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Hij mag eisen dat je pas na 18:00 uur stofzuigt, zonder uitzondering"
+     ],
+     [
+      "b",
+      "Hij moet normale geluiden zoals stofzuigen overdag accepteren"
+     ],
+     [
+      "c",
+      "Hij mag je daarvoor een boete geven via de gemeente"
+     ],
+     [
+      "d",
+      "Hij mag eisen dat je er nooit meer mee begint"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "later",
+   "title": "Later betalen",
+   "where": "maandag 8 februari 2027",
+   "intro": "Het is maandag 8 februari 2027. Sami (18) bestelde zaterdag sneakers bij webshop Stoepzicht.",
+   "docs": {
+    "bestel": {
+     "type": "letter",
+     "kind": "Mail (verzonnen)",
+     "from": "Stoepzicht <info@stoepzicht.example>",
+     "place": "maandag 8 februari 2027",
+     "greeting": "Hoi Sami,",
+     "lines": [
+      [
+       "b1",
+       "Je bestelling is vandaag verzonden."
+      ],
+      [
+       "b2",
+       "Sneakers: € 96."
+      ],
+      [
+       "b3",
+       "Je betaalt achteraf via Laterlijn."
+      ]
+     ],
+     "sign": "Team Stoepzicht",
+     "plain": "Verzending: de webshop stuurt je pakket op."
+    },
+    "voorw": {
+     "type": "contract",
+     "title": "Voorwaarden Laterlijn (stukje)",
+     "parties": "Laterlijn (verzonnen) en jij",
+     "articles": [
+      [
+       "a1",
+       "Wie betaal je?",
+       "Laterlijn betaalt de webshop. Jij betaalt aan Laterlijn."
+      ],
+      [
+       "a2",
+       "Wanneer?",
+       "Binnen 14 dagen. Dag 1 is de dag na verzending."
+      ],
+      [
+       "a3",
+       "Te laat?",
+       "Eerst krijg je een gratis herinnering per mail."
+      ],
+      [
+       "a4",
+       "Nog niet betaald?",
+       "Dan volgt een 14-dagenbrief. Daarna kunnen er incassokosten bij komen."
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen.",
+     "plain": "Betaaldienst: een bedrijf dat de webshop voor je betaalt. Herinnering: een bericht dat je nog moet betalen. Incassokosten: extra kosten om een schuld op te halen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Bij achteraf betalen betaal je vaak aan een betaaldienst, niet aan de webshop."
+     ],
+     [
+      "r2",
+      "De voorwaarden zeggen tot wanneer je betaalt. En wat er gebeurt als je te laat bent."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "wie",
+     "short": "Aan wie betalen",
+     "type": "single",
+     "docs": [
+      "bestel",
+      "voorw"
+     ],
+     "prompt": "Aan wie betaalt Sami de € 96?",
+     "options": [
+      [
+       "b",
+       "Aan zijn bank"
+      ],
+      [
+       "d",
+       "Aan Laterlijn"
+      ],
+      [
+       "a",
+       "Aan Stoepzicht"
+      ],
+      [
+       "c",
+       "Aan BKR"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Wie betaalt de webshop?",
+     "hint": "Lees het eerste artikel van de voorwaarden.",
+     "explain": "Laterlijn betaalt de webshop. Sami betaalt aan Laterlijn.",
+     "sources": [
+      "afmBnpl",
+      "wigBnpl"
+     ]
+    },
+    {
+     "id": "datum",
+     "short": "Laatste betaaldag",
+     "type": "single",
+     "docs": [
+      "bestel",
+      "voorw"
+     ],
+     "prompt": "Wat is de laatste dag om te betalen?",
+     "options": [
+      [
+       "a",
+       "Zaterdag 20 februari"
+      ],
+      [
+       "c",
+       "Maandag 8 maart"
+      ],
+      [
+       "d",
+       "Maandag 22 februari"
+      ],
+      [
+       "b",
+       "Zondag 21 februari"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "doc": "voorw",
+      "line": "a2"
+     },
+     "retry": "Lees 'Wanneer?'. Wanneer werd het pakket verzonden?",
+     "hint": "Welke dag is dag 1? Tel dan 14 dagen.",
+     "explain": "Dag 1 is 9 februari, de dag na verzending. Dag 14 is maandag 22 februari.",
+     "sources": [
+      "afmBnpl",
+      "wigBnpl"
+     ]
+    },
+    {
+     "id": "eerst",
+     "short": "Wat komt eerst",
+     "type": "single",
+     "docs": [
+      "voorw"
+     ],
+     "situ": "Het is 23 februari. Sami heeft nog niet betaald.",
+     "prompt": "Wat krijgt hij volgens de voorwaarden eerst?",
+     "options": [
+      [
+       "d",
+       "Een gratis herinnering"
+      ],
+      [
+       "b",
+       "Een rekening met incassokosten"
+      ],
+      [
+       "c",
+       "Een melding bij BKR"
+      ],
+      [
+       "a",
+       "Een brief van een deurwaarder"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2 en dan 'Te laat?'.",
+     "hint": "Wat komt vóór de 14-dagenbrief?",
+     "explain": "Eerst komt een gratis herinnering. Incassokosten kunnen pas na een 14-dagenbrief.",
+     "sources": [
+      "afmBnpl",
+      "bw696"
+     ]
+    }
+   ],
+   "digit": "9",
+   "clue": "Het 1e cijfer: een pakket wordt verzonden op vrijdag 5 maart. Je hebt 14 dagen, vanaf de dag na verzending. Wat is de laatste dag? Neem het laatste cijfer van de dag.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Dag 1 is 6 maart. Tel door tot dag 14.",
+   "clueWrong": {
+    "7": "Neem het cijfer van de dag, niet van het jaar.",
+    "8": "Dag 1 is de dag na 5 maart."
+   },
+   "remember": "Achteraf betalen? Kijk aan wie je moet betalen. Zet de laatste dag in je agenda.",
+   "teacherNote": "Vraag niet wie zelf achteraf betaalt. Goed antwoord op de gespreksvraag: je betaalt niet meteen, dus je merkt het pas later.",
+   "teacherDetail": "Achteraf betalen: je betaalt binnen 14 of 30 dagen na levering, of in 3 termijnen. Herinneringen komen vaak van de betaaldienst, niet van de webshop, en vaak alleen per mail (AFM, Achteraf betalen: Buy Now, Pay Later; Wijzer in geldzaken, Verstandig omgaan met buy now, pay later). De termijn en de gratis herinnering in deze les staan in verzonnen voorwaarden. Echte aanbieders kunnen andere termijnen hebben, en de AFM schrijft dat sommige herinneringskosten rekenen. Leeftijd: de aanbieders vragen nu al dat je 18 bent (gedragscode). Een nieuwe wet met een verbod onder de 18, een kredietcheck en BKR-registratie is op 6 oktober 2026 door de Tweede Kamer aangenomen. Op 3 december 2026 had de Eerste Kamer nog niet gestemd. De wet gaat in op een datum die nog niet vaststaat (Eerste Kamer, wetsvoorstel 36.924). Daarom vraagt de les hier niets over.",
+   "discuss": [
+    "Waarom voelt achteraf betalen soms niet als lenen? Extra voor snelle tweetallen: wat verandert er als de 14 dagen pas na levering beginnen?"
+   ]
+  },
+  {
+   "id": "brieven",
+   "title": "Herinnering of 14-dagenbrief?",
+   "where": "maandag 8 maart 2027",
+   "intro": "Het is maandag 8 maart 2027. Sami vergat te betalen. Hij heeft een mail en een brief van Laterlijn.",
+   "docs": {
+    "herin": {
+     "type": "letter",
+     "kind": "Mail van 23 februari (verzonnen)",
+     "from": "Laterlijn <service@laterlijn.example>",
+     "place": "dinsdag 23 februari 2027",
+     "greeting": "Hoi Sami,",
+     "lines": [
+      [
+       "h1",
+       "Onderwerp: herinnering"
+      ],
+      [
+       "h2",
+       "Je moet nog € 96 betalen."
+      ],
+      [
+       "h3",
+       "Er zijn geen extra kosten."
+      ]
+     ],
+     "sign": "Laterlijn"
+    },
+    "brief14": {
+     "type": "letter",
+     "kind": "Brief van 5 maart (verzonnen)",
+     "from": "Laterlijn (verzonnen)",
+     "place": "vrijdag 5 maart 2027",
+     "greeting": "Beste Sami,",
+     "lines": [
+      [
+       "v1",
+       "Onderwerp: laatste herinnering"
+      ],
+      [
+       "v2",
+       "Je moet nog € 96 betalen."
+      ],
+      [
+       "v3",
+       "Betaal binnen 14 dagen. Dag 1 is de dag nadat je deze brief kreeg."
+      ],
+      [
+       "v4",
+       "Te laat? Dan komt er € 40 incassokosten bij."
+      ]
+     ],
+     "sign": "Laterlijn",
+     "plain": "14-dagenbrief: een brief met 14 dagen om te betalen. Er staan kosten in als je niet betaalt. Incassobureau: een bedrijf dat schulden ophaalt voor een ander. Minimaal: niet minder dan."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Pas na een 14-dagenbrief mogen er incassokosten bij. De naam van de brief maakt niet uit."
+     ],
+     [
+      "r2",
+      "Die brief geeft je 14 dagen. Dag 1 is de dag nadat je de brief kreeg."
+     ],
+     [
+      "r3",
+      "De brief noemt de incassokosten als je niet op tijd betaalt."
+     ],
+     [
+      "r4",
+      "Tot € 2.500 schuld zijn incassokosten 15%, minimaal € 40. Reken zonder btw."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "welke",
+     "short": "Welke mail",
+     "type": "single",
+     "docs": [
+      "herin",
+      "brief14"
+     ],
+     "prompt": "Welk bericht is de 14-dagenbrief?",
+     "options": [
+      [
+       "a",
+       "De mail van 23 februari"
+      ],
+      [
+       "c",
+       "De brief van 5 maart"
+      ],
+      [
+       "b",
+       "Nog geen: de brief komt later"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Lees regel 2 en 3. Welk bericht geeft 14 dagen en noemt kosten?",
+     "hint": "Welk bericht geeft 14 dagen vanaf ontvangst en noemt de extra kosten?",
+     "explain": "De brief van 5 maart geeft 14 dagen en noemt € 40 incassokosten. De mail van 23 februari doet dat niet.",
+     "sources": [
+      "bw696",
+      "roIncasso"
+     ]
+    },
+    {
+     "id": "termijn",
+     "short": "Betalen zonder kosten",
+     "type": "single",
+     "docs": [
+      "brief14"
+     ],
+     "situ": "Sami kreeg de brief op maandag 8 maart.",
+     "prompt": "Tot en met wanneer kan hij betalen zonder incassokosten?",
+     "options": [
+      [
+       "c",
+       "Donderdag 8 april"
+      ],
+      [
+       "a",
+       "Vrijdag 19 maart"
+      ],
+      [
+       "d",
+       "Maandag 22 maart"
+      ],
+      [
+       "b",
+       "Maandag 15 maart"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Wanneer kreeg Sami de brief?",
+     "hint": "De datum op de brief telt niet. Welke dag is dag 1?",
+     "explain": "Sami kreeg de brief op 8 maart. Dag 1 is 9 maart, dus dag 14 is maandag 22 maart.",
+     "sources": [
+      "bw696",
+      "hr2016",
+      "rsAanb"
+     ]
+    },
+    {
+     "id": "kosten",
+     "short": "Klopt de € 40",
+     "type": "single",
+     "docs": [
+      "brief14"
+     ],
+     "prompt": "Klopt de € 40 incassokosten?",
+     "options": [
+      [
+       "b",
+       "Nee, er mogen geen kosten bij"
+      ],
+      [
+       "d",
+       "Ja, € 40 is het minimum"
+      ],
+      [
+       "c",
+       "Ja, want Sami is al 18"
+      ],
+      [
+       "a",
+       "Nee, 15% van € 96 is € 14,40"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Wat is 15% van € 96?",
+     "hint": "Vergelijk € 14,40 met het minimum.",
+     "explain": "15% van € 96 is € 14,40. Dat is minder dan het minimum, dus € 40 mag.",
+     "sources": [
+      "besluit",
+      "roIncasso"
+     ]
+    }
+   ],
+   "digit": "6",
+   "clue": "Het 2e cijfer: iemand heeft € 400 schuld en betaalt na de 14-dagenbrief niet. Hoeveel euro incassokosten mogen er maximaal bij? Reken zonder btw. Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken 15% van € 400 uit.",
+   "clueWrong": {
+    "4": "€ 40 is het minimum. 15% van € 400 is meer."
+   },
+   "remember": "Pas na een 14-dagenbrief komen er incassokosten bij. Betaal binnen die 14 dagen.",
+   "teacherNote": "Extra vraag: € 375 plus € 50 is € 425, zonder btw. Gespreksvraag: zo krijg je een laatste kans om zonder kosten te betalen.",
+   "teacherDetail": "14-dagenbrief: bij een consument mogen incassokosten pas na een aanmaning met een termijn van 14 dagen, die begint op de dag na de aanmaning. De brief moet de gevolgen noemen, ook de hoogte van de kosten (Burgerlijk Wetboek Boek 6, art. 96 lid 6). In deze les komt de 14-dagenbrief per post: gedateerd vrijdag 5 maart, ontvangen maandag 8 maart. De 14 dagen tellen vanaf de dag na ontvangst (Hoge Raad 25 november 2016). De Rechtspraak beveelt aan: 14 dagen vanaf de dag nadat de brief is ontvangen, met een verwijzing naar de Hoge Raad (2016) (Rechtspraak, Aanbeveling over de 14-dagenbrief). Hoogte: 15% over de eerste € 2.500, dan 10%, 5%, 1% en 0,5%, minimaal € 40 en hoogstens € 6.775 (Besluit vergoeding voor buitengerechtelijke incassokosten art. 2). Naast incassokosten mogen geen herinneringskosten of administratiekosten bij, wel rente; btw alleen als de schuldeiser niet btw-plichtig is (Rijksoverheid, Hoeveel betaal ik voor incassokosten?). Klopt de brief niet, bijvoorbeeld minder dan 14 dagen of geen bedrag, dan zijn de incassokosten niet verschuldigd. De schuld zelf blijft.",
+   "discuss": [
+    "Waarom moet een bedrijf eerst een 14-dagenbrief sturen? Extra voor snelle tweetallen: over de eerste € 2.500 is het 15%. Over de volgende € 2.500 is het 10%. Hoeveel is het bij € 3.000?"
+   ]
+  },
+  {
+   "id": "bkr",
+   "title": "Wat is BKR?",
+   "where": "vrijdag 23 april 2027",
+   "intro": "Het is vrijdag 23 april 2027. Sami heeft ook een telefoon op afbetaling. Nu krijgt hij een brief.",
+   "docs": {
+    "abo": {
+     "type": "table",
+     "title": "Jouw abonnement (stukje)",
+     "from": "Belbaken (verzonnen)",
+     "rows": [
+      [
+       "t1",
+       "Abonnement",
+       "€ 15 per maand"
+      ],
+      [
+       "t2",
+       "Toestel",
+       "€ 480, in 24 maanden"
+      ],
+      [
+       "t3",
+       "Toestelkrediet",
+       "€ 20 per maand"
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen.",
+     "plain": "Afbetaling: in delen betalen. Toestelkrediet: de lening voor je telefoon."
+    },
+    "waarsch": {
+     "type": "letter",
+     "kind": "Brief (verzonnen)",
+     "from": "Belbaken (verzonnen)",
+     "place": "dinsdag 20 april 2027",
+     "greeting": "Beste Sami,",
+     "lines": [
+      [
+       "w1",
+       "Je hebt de termijn van 1 april niet betaald."
+      ],
+      [
+       "w2",
+       "Je toestelkrediet staat bij BKR."
+      ],
+      [
+       "w3",
+       "Betaal je niet? Dan melden we een achterstand bij BKR."
+      ],
+      [
+       "w4",
+       "Kun je niet betalen? Bel ons voor een betalingsregeling."
+      ]
+     ],
+     "sign": "Belbaken",
+     "plain": "BKR: een organisatie die leningen van mensen bijhoudt. Achterstand: een bedrag dat je te laat betaalt. Termijn: één deel dat je betaalt. Aanbieder: het bedrijf dat de lening geeft. Melden: doorgeven."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Leen je meer dan € 250 voor langer dan een maand bij een kredietaanbieder? Dan staat dat meestal bij BKR."
+     ],
+     [
+      "r2",
+      "Ook een telefoon op afbetaling is een lening."
+     ],
+     [
+      "r3",
+      "Betaal je een termijn van een toestelkrediet niet? Dan mag de aanbieder dat na 2 maanden melden."
+     ],
+     [
+      "r4",
+      "Na het aflossen blijven je gegevens nog 5 jaar staan."
+     ],
+     [
+      "r5",
+      "BKR beslist niet of je een lening krijgt. De aanbieder beslist."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "waarom",
+     "short": "Waarom bij BKR",
+     "type": "single",
+     "docs": [
+      "abo",
+      "waarsch"
+     ],
+     "prompt": "Waarom staat het toestelkrediet van Sami bij BKR?",
+     "options": [
+      [
+       "d",
+       "Omdat het toestel meer dan € 250 kost"
+      ],
+      [
+       "a",
+       "Omdat hij zijn sneakers niet betaalde"
+      ],
+      [
+       "c",
+       "Omdat zijn abonnement € 15 per maand kost"
+      ],
+      [
+       "b",
+       "Omdat iedereen van 18 bij BKR staat"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2"
+      ]
+     },
+     "retry": "Lees regel 1 en 2. Wat kost het toestel?",
+     "hint": "Kijk in het abonnement.",
+     "explain": "Sami betaalt het toestel van € 480 in delen. Dat is een lening van meer dan € 250.",
+     "sources": [
+      "bkrTel",
+      "bkrFaq"
+     ]
+    },
+    {
+     "id": "wanneer",
+     "short": "Melden bij BKR",
+     "type": "single",
+     "docs": [
+      "waarsch"
+     ],
+     "situ": "Sami betaalt de termijn van 1 april ook daarna niet.",
+     "prompt": "Wat is de eerste maand waarin Belbaken dat mag melden bij BKR?",
+     "options": [
+      [
+       "a",
+       "In mei"
+      ],
+      [
+       "d",
+       "In juni"
+      ],
+      [
+       "b",
+       "In juli"
+      ],
+      [
+       "c",
+       "Over 5 jaar"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Tel 2 maanden vanaf 1 april.",
+     "hint": "Tel vanaf de betaaldatum.",
+     "explain": "Bij een lening als deze geldt 2 maanden. Na 1 april is dat juni.",
+     "sources": [
+      "cki",
+      "bkrAfbet"
+     ]
+    },
+    {
+     "id": "beslist",
+     "short": "Wie beslist",
+     "type": "single",
+     "docs": [],
+     "situ": "Later wil Sami een lening voor een scooter. Bij BKR staat dan een achterstand.",
+     "prompt": "Wie beslist of hij die lening krijgt?",
+     "options": [
+      [
+       "c",
+       "De gemeente"
+      ],
+      [
+       "b",
+       "Niemand: met een achterstand kan het nooit"
+      ],
+      [
+       "d",
+       "De aanbieder van de lening"
+      ],
+      [
+       "a",
+       "BKR, want daar staat de achterstand"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r5"
+     },
+     "retry": "Lees regel 5.",
+     "hint": "BKR houdt alleen gegevens bij.",
+     "explain": "BKR beslist niet. De aanbieder bekijkt je gegevens en beslist zelf.",
+     "sources": [
+      "bkrFaq",
+      "bkrAfbet"
+     ]
+    }
+   ],
+   "digit": "2",
+   "clue": "Het 3e cijfer: iemand lost een lening helemaal af in 2027. Tot welk jaar blijft die dan bij BKR staan? Neem het laatste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 4. Tel 5 jaar bij 2027 op.",
+   "clueWrong": {
+    "7": "Tel er nog 5 jaar bij."
+   },
+   "remember": "Een toestelkrediet boven € 250 staat bij BKR. Een achterstand op een toestelkrediet kan er na 2 maanden bij komen.",
+   "teacherNote": "Zeg erbij: BKR beslist niet over leningen, de aanbieder wel. Gespreksvraag: een achterstand blijft zichtbaar, dus een aanbieder kan nee zeggen. Bel bij een waarschuwing de aanbieder voor een regeling.",
+   "teacherDetail": "BKR: een krediet van meer dan € 250 dat langer dan een maand loopt, bij een kredietaanbieder die bij BKR is aangesloten, staat bij BKR. Niet elke lening staat er: een studieschuld bij DUO bijvoorbeeld niet (Kamervragen, antwoord van 12 november 2021). Na aflossing blijven de gegevens nog 5 jaar zichtbaar. BKR beoordeelt geen aanvraag; dat doet de aanbieder, en een achterstand betekent niet dat je nooit meer krediet krijgt (BKR, Uw kredietregistratie bij BKR; Kopen op afbetaling). Telefoon: alleen een toestel van meer dan € 250 geeft een registratie (BKR, Telefoonabonnement). Het gaat om het geleende bedrag (het bruto kredietbedrag); na een aanbetaling kan dat onder € 250 blijven (BKR, Algemeen Reglement CKI, art. 15 en 16). Achterstand: bij een aflopend krediet, zoals een toestelkrediet, moet de aanbieder de achterstand melden 2 maanden na de vervaldatum; eerder mag niet; bij een doorlopend krediet, zoals rood staan of een creditcard, na 3 maanden. De aanbieder moet je vooraf schriftelijk waarschuwen. Een ingehaalde achterstand meldt hij binnen 21 dagen als hersteld (BKR, Algemeen Reglement CKI, art. 12, 14 en 39; Rood staan). Achteraf betalen: volgens Wijzer in geldzaken zijn aanbieders van achteraf betalen niet aangesloten bij BKR. Dat kan veranderen met de nieuwe wet (zie kamer 1).",
+   "discuss": [
+    "Wat merk je later van een achterstand bij BKR? En wat kun je doen als je een waarschuwingsbrief krijgt?"
+   ]
+  },
+  {
+   "id": "hulp",
+   "title": "Incasso, deurwaarder en hulp",
+   "where": "maandag 3 mei 2027",
+   "intro": "Het is maandag 3 mei 2027. Sami kan Laterlijn nog niet betalen. Nu krijgt hij een brief van een incassobureau.",
+   "docs": {
+    "incasso": {
+     "type": "letter",
+     "kind": "Brief (verzonnen)",
+     "from": "Incassobureau Grijsveld (verzonnen)",
+     "place": "maandag 3 mei 2027",
+     "greeting": "Beste Sami,",
+     "lines": [
+      [
+       "i1",
+       "Wij innen je schuld voor Laterlijn."
+      ],
+      [
+       "i2",
+       "Totaal: € 96 plus € 40 incassokosten is € 136."
+      ],
+      [
+       "i3",
+       "Betaal vandaag. Anders leggen wij morgen beslag op je loon."
+      ]
+     ],
+     "sign": "Incassobureau Grijsveld",
+     "plain": "Innen: geld ophalen. Beslag: geld of spullen afnemen voor een schuld. Deurwaarder: iemand die volgens de wet beslag mag leggen. Executoriale titel: een papier dat beslag toestaat. Vonnis: de beslissing van een rechter. Betalingsregeling: een schuld in delen betalen."
+    },
+    "advert": {
+     "type": "listing",
+     "site": "advertentie in een app (verzonnen)",
+     "title": "Al je schulden weg in 1 dag!",
+     "price": "€ 79 per maand",
+     "lines": [
+      [
+       "s1",
+       "Wij regelen alles."
+      ]
+     ],
+     "note": "Verzonnen voorbeeld van een advertentie.",
+     "plain": "Geldfit: gratis hulp bij geldzorgen. Anoniem: zonder je naam te geven."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Alleen een deurwaarder kan beslag leggen. Een incassobureau kan dat niet."
+     ],
+     [
+      "r2",
+      "Voor beslag heeft een deurwaarder meestal een executoriale titel nodig, zoals een vonnis. Soms kan beslag ook met toestemming van de rechter."
+     ],
+     [
+      "r3",
+      "Kun je niet alles in één keer betalen? Vraag meteen een betalingsregeling."
+     ],
+     [
+      "r4",
+      "Gratis hulp: je gemeente en Geldfit (0800-8115, ook anoniem via WhatsApp of chat)."
+     ],
+     [
+      "r5",
+      "De gemeente spreekt je binnen 4 weken. Dreigt huisuitzetting of afsluiting van energie of water? Dan binnen 3 werkdagen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "beslag",
+     "short": "Beslag op loon",
+     "type": "single",
+     "docs": [
+      "incasso"
+     ],
+     "prompt": "Kan Grijsveld morgen beslag leggen op het loon van Sami?",
+     "options": [
+      [
+       "d",
+       "Nee, dat kan alleen een deurwaarder"
+      ],
+      [
+       "c",
+       "Nee, want Sami is pas 18"
+      ],
+      [
+       "a",
+       "Ja, want hij kreeg een 14-dagenbrief"
+      ],
+      [
+       "b",
+       "Ja, want de schuld is € 136"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Wie kan beslag leggen?",
+     "hint": "Is Grijsveld een deurwaarder?",
+     "explain": "Een incassobureau kan geen beslag leggen. Een deurwaarder kan dat, meestal pas na een vonnis.",
+     "sources": [
+      "roDeurw",
+      "acmIncasso"
+     ]
+    },
+    {
+     "id": "regeling",
+     "short": "Eerste stap",
+     "type": "single",
+     "docs": [
+      "incasso"
+     ],
+     "situ": "Sami kan € 136 niet in één keer betalen. Wel € 30 per maand.",
+     "prompt": "Wat doet hij het best eerst?",
+     "options": [
+      [
+       "b",
+       "Hij legt de brief weg"
+      ],
+      [
+       "a",
+       "Hij wacht tot de deurwaarder komt"
+      ],
+      [
+       "d",
+       "Hij vraagt om een betalingsregeling"
+      ],
+      [
+       "c",
+       "Hij leent snel geld om alles te betalen"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3.",
+     "hint": "In delen betalen heeft een naam.",
+     "explain": "Met een betalingsregeling betaalt Sami in delen, bijvoorbeeld € 30 per maand. Wachten kan extra kosten geven.",
+     "sources": [
+      "roHoeKom",
+      "roGdw",
+      "roDeurw"
+     ]
+    },
+    {
+     "id": "gratis",
+     "short": "Gratis hulp",
+     "type": "single",
+     "docs": [
+      "advert"
+     ],
+     "prompt": "Waar krijgt Sami gratis hulp?",
+     "options": [
+      [
+       "a",
+       "Bij de advertentie"
+      ],
+      [
+       "d",
+       "Bij de gemeente of Geldfit"
+      ],
+      [
+       "c",
+       "Bij BKR"
+      ],
+      [
+       "b",
+       "Bij Incassobureau Grijsveld"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4.",
+     "hint": "Kijk naar de prijs in de advertentie.",
+     "explain": "De gemeente en Geldfit helpen gratis. De advertentie kost € 79 per maand.",
+     "sources": [
+      "roHoeKom",
+      "roGeldstress"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "Het 4e cijfer: iemand dreigt over een week gedwongen uit zijn huis gezet te worden. Hij vraagt de gemeente om schuldhulp. Binnen hoeveel werkdagen volgt het eerste gesprek?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 5. Dit is spoed.",
+   "clueWrong": {
+    "4": "4 weken is de gewone wachttijd. Dit is spoed."
+   },
+   "remember": "Alleen een deurwaarder kan beslag leggen, meestal na een vonnis. Vraag een betalingsregeling en gratis hulp.",
+   "teacherNote": "Noem de gratis hulp: de gemeente, Geldfit (0800-8115) en het Juridisch Loket (0800 80 20). Gespreksvraag: betrouwbare hulp is gratis en vraagt geen geld vooruit.",
+   "teacherDetail": "Beslag: alleen een gerechtsdeurwaarder kan beslag leggen, met een vonnis van de rechter of een dwangbevel (dat laatste alleen bij bepaalde schulden aan de overheid). Een schuldeiser of incassobureau kan dat niet. Een andere titel kan ook, bijvoorbeeld een notariële akte. Vóór een vonnis kan de rechter soms toestemming geven voor een voorlopig (conservatoir) beslag. Op bed, eten en drinken en de kleren die je draagt mag geen beslag (Rijksoverheid, Wanneer krijg ik te maken met een gerechtsdeurwaarder?). Een incassobureau mag niet dreigen met iets wat het niet kan, en moet kunnen laten zien dat de rekening klopt (ACM, ACM waarschuwt opnieuw voor agressieve incassobureaus). Een incassobureau moet in een openbaar register van de minister staan; bij een bureau dat er niet in staat, hoef je sinds 1 oktober 2026 geen incassokosten en geen rente te betalen; de schuld zelf blijft (Rijksoverheid, 21 september 2026; Wki art. 3 en 4) (Wet kwaliteit incassodienstverlening art. 3 en 4). Een deurwaarder kan vóór een rechtszaak een betalingsregeling afspreken; zijn kosten betaalt meestal de schuldenaar (Rijksoverheid, Gerechtsdeurwaarder). Dagvaarding: de deurwaarder brengt hem namens de schuldeiser; reageer altijd, anders beslist de rechter zonder jou (Rechtspraak, Dagvaarding gekregen). Hulp: Geldfit is gratis en anoniem, via WhatsApp, chat of 0800-8115 (Rijksoverheid, Campagne helpt jongeren met geldzorgen). De gemeente geeft gratis schuldhulp (Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?). Eerste gesprek binnen 4 weken, bij dreigende ontruiming of afsluiting binnen 3 werkdagen (Wet gemeentelijke schuldhulpverlening art. 4). Het Juridisch Loket geeft gratis advies bij een laag inkomen, 0800 80 20 (Rijksoverheid, Juridisch Loket).",
+   "discuss": [
+    "Hoe herken je betrouwbare hulp bij geldzorgen? En waarom helpt het om vroeg hulp te vragen?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Welke brief vond je het lastigst? Waarom?",
+  "Waarom wachten mensen soms lang met hulp vragen?",
+  "Wat kan iemand doen die een rekening niet op tijd kan betalen?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik achteraf betaal",
+   "ik een herinnering krijg",
+   "ik iets niet snap in een brief"
+  ],
+  "then": [
+   "zet ik de laatste dag in mijn agenda",
+   "zoek ik de datum en kosten in de brief",
+   "vraag ik een betalingsregeling of app ik Geldfit"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "twee weken"
+  ]
+ },
+ "slip": {
+  "title": "Mijn rekeningencheck",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Ik betaal weleens achteraf:",
+    "hint": "ja / nee / weet ik niet (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Hier houd ik mijn betaaldagen bij:",
+    "lines": 1
+   },
+   {
+    "label": "Ik lees mijn mail elke week:",
+    "hint": "ja / nee / soms (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik zet betaaldagen in mijn agenda:",
+    "hint": "ja / nee / vanaf nu (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik weet hoe ik Geldfit bereik:",
+    "hint": "ja / nee (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Eén vraag aan iemand die ik vertrouw:",
+    "lines": 2
+   }
+  ],
+  "footer": "Gratis hulp: je gemeente en Geldfit (geldfit.nl, 0800-8115)."
+ },
+ "teacher": {
+  "audience": [
+   "Voor havo 5 en vwo 6, ook bruikbaar in mbo niveau 3 en 4. Voor het mentoruur, LOB of economie. Het gaat over brieven lezen na een gemiste betaling. Voor vwo 6 is de les licht.",
+   "De les is gecontroleerd op 3 december 2026. Het verhaal speelt in 2027. De nieuwe wet voor achteraf betalen was op 3 december 2026 nog niet in werking; de les vraagt daar niets over. Controleer vóór gebruik of de nieuwe regels voor achteraf betalen inmiddels gelden. Pas de les zo nodig aan.",
+   "Deze les zegt niet of achteraf betalen slecht is. Ze laat zien wat je kunt doen."
+  ],
+  "goal": "1. De leerling kan in de voorwaarden van achteraf betalen lezen aan wie en tot wanneer je betaalt, en wat er gebeurt als je te laat bent. 2. De leerling kan een gewone herinnering onderscheiden van een 14-dagenbrief, de laatste dag zonder incassokosten bepalen en de hoogte van de incassokosten controleren. 3. De leerling weet wat BKR bijhoudt, wanneer een achterstand gemeld mag worden en dat de aanbieder beslist over een lening. 4. De leerling weet dat alleen een deurwaarder beslag kan leggen, meestal na een vonnis, vraagt om een betalingsregeling en weet waar gratis hulp is.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat kan er gebeuren als je een rekening niet betaalt? Waar kun je hulp vragen? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet. Zo begint iedereen met dezelfde basis. De startcheck gaat daarna snel."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Vraag niemand naar eigen schulden. Vertelt iemand toch iets: luister kort en praat na de les apart. Deel de papiertjes \"Mijn rekeningencheck\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Klaar vóór de tijd? Geef de extra vraag van kamer 2. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de gratis hulp: de gemeente en Geldfit (0800-8115), ook voor wie kamer 4 niet haalde. Alle tweetallen doen daarna de eindcheck. Later begonnen? Stop toch op minuut 28, ook als de klastimer nog loopt."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn rekeningencheck",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Laat een dan kiezen dat bij het als past. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "een kalender op het bord of op papier (voor kamer 1 en 2)",
+   "1 papiertje \"Mijn rekeningencheck\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige leerlingen hebben thuis schulden of geldzorgen. Vraag niet naar eigen ervaringen of naar het geld van hun ouders. Praat alleen over het verhaal van Sami.",
+   "Vertelt een leerling toch iets over schulden? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor, de zorgcoördinator of Geldfit. Is het dringend, zoals geen eten of stroom? Meld het dezelfde dag bij de zorgcoördinator.",
+   "De bedrijven, brieven en bedragen zijn verzonnen. Noem geen echte webshop of betaaldienst als slecht voorbeeld.",
+   "De nieuwe wet voor achteraf betalen was op 3 december 2026 nog niet in werking. Zeg niet dat de nieuwe regels al gelden.",
+   "Kamer 1 en 2 vragen om dagen tellen. Laat tweetallen een kalender gebruiken als dat helpt.",
+   "Alleen voor de economiedocent: achteraf betalen is uitstel van betalen. Economisch is het lenen: je consumeert nu en betaalt later (E1). Of de wet het als krediet ziet, hangt af van de nieuwe wet. Incasso en BKR zijn geen examenstof."
+  ],
+  "faq": [
+   {
+    "q": "Mag je onder de 18 achteraf betalen?",
+    "a": "Nu nog geen wet: de grote aanbieders spraken in hun gedragscode (oktober 2023) af geen achteraf betalen aan minderjarigen te bieden. Wetsvoorstel 36.924 maakt er een wettelijk verbod van, met leeftijdscontrole. Op 3 december 2026 was dat nog geen geldend recht. Volgens wetsvoorstel 36.924 komen er strengere regels, waaronder leeftijdscontrole en kredietwaardigheidstoetsing. Het voorstel was op 3 december 2026 nog niet aangenomen door de Eerste Kamer en dus geen geldend recht. Kijk voor de les op afm.nl of de wet intussen geldt."
+   },
+   {
+    "q": "Komt achteraf betalen bij BKR?",
+    "a": "Tot nu toe niet, volgens Wijzer in geldzaken. Wetsvoorstel 36.924 brengt registratie bij BKR onder voorwaarden. Het voorstel was op 3 december 2026 nog geen geldend recht. Kijk voor de les op afm.nl of de wet intussen geldt."
+   },
+   {
+    "q": "Mag een bedrijf herinneringskosten rekenen?",
+    "a": "Volgens de Rijksoverheid mogen er naast incassokosten geen herinneringskosten bij. Sommige betaaldiensten rekenen toch kosten bij een herinnering. Twijfel je? Vraag het Juridisch Loket."
+   },
+   {
+    "q": "Wat als de 14-dagenbrief niet klopt?",
+    "a": "Krijg je minder dan 14 dagen, of staan de kosten er niet in? Dan hoef je die incassokosten niet te betalen. Het bedrijf kan wel een nieuwe, goede brief sturen. De schuld zelf blijft."
+   },
+   {
+    "q": "Mag er btw over de incassokosten?",
+    "a": "Alleen als de schuldeiser zelf geen btw kan terugvragen. De les rekent zonder btw."
+   },
+   {
+    "q": "Wat is een dagvaarding?",
+    "a": "Een oproep om naar de rechter te komen. Reageer altijd. Reageer je niet, dan beslist de rechter toch."
+   },
+   {
+    "q": "Wat mag een deurwaarder niet meenemen?",
+    "a": "Je bed, eten en drinken en de kleren die je draagt."
+   },
+   {
+    "q": "Hoe weet ik of een incassobureau echt is?",
+    "a": "Een incassobureau moet in een openbaar register van de overheid staan. Het moet ook kunnen laten zien dat de rekening klopt."
+   },
+   {
+    "q": "Een leerling vertelt over schulden thuis. Wat nu?",
+    "a": "Luister, maar vraag niet door in de klas. Praat na de les apart. Wijs op de mentor, de zorgcoördinator of Geldfit."
+   },
+   {
+    "q": "Wat zijn goede antwoorden bij het nabespreken?",
+    "a": "Vraag 1: elk antwoord met een reden is goed. Vraag 2: schaamte, hopen dat het overgaat, niet weten waar je moet zijn. Vraag 3: de brief lezen, een betalingsregeling vragen, de gemeente of Geldfit bellen."
+   },
+   {
+    "q": "Waar vind ik gratis juridisch advies?",
+    "a": "Bij het Juridisch Loket, 0800 80 20. Het advies is gratis bij een laag inkomen."
+   }
+  ],
+  "closing": "Noem één ding dat Sami kan doen als hij een herinnering of een 14-dagenbrief krijgt.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Aan wie betalen",
+     "Aan Laterlijn"
+    ],
+    [
+     "1",
+     "Laatste betaaldag",
+     "Maandag 22 februari"
+    ],
+    [
+     "1",
+     "Wat komt eerst",
+     "Een gratis herinnering"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**9** (19 maart)"
+    ],
+    [
+     "2",
+     "Welk bericht",
+     "De brief van 5 maart"
+    ],
+    [
+     "2",
+     "Betalen zonder kosten",
+     "Maandag 22 maart"
+    ],
+    [
+     "2",
+     "Klopt de € 40",
+     "Ja, € 40 is het minimum"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**6** (15% van € 400 = € 60, zonder btw)"
+    ],
+    [
+     "3",
+     "Waarom bij BKR",
+     "Omdat het toestel meer dan € 250 kost"
+    ],
+    [
+     "3",
+     "Melden bij BKR",
+     "In juni"
+    ],
+    [
+     "3",
+     "Wie beslist",
+     "De aanbieder van de lening"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**2** (2032)"
+    ],
+    [
+     "4",
+     "Beslag op loon",
+     "Nee, dat kan alleen een deurwaarder"
+    ],
+    [
+     "4",
+     "Eerste stap",
+     "Hij vraagt om een betalingsregeling"
+    ],
+    [
+     "4",
+     "Gratis hulp",
+     "Bij de gemeente of Geldfit"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**3** (3 werkdagen)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**9623**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 Tot en met 24 mei; A2 € 90: 15% van € 600; A3 Nee, het toestel kost € 250 of minder; A4 Nee, een incassobureau mag zelf geen beslag leggen. Vorm B: B1 Tot en met 1 juli; B2 € 40: het minimum; B3 Ja, het is een lening van meer dan € 250; B4 Nee, zonder die basis mag dat niet. Extra vraag kamer 2: € 425.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "afmBnpl": {
+   "name": "AFM, Achteraf betalen: Buy Now, Pay Later",
+   "url": "https://www.afm.nl/nl-nl/consumenten/themas/lenen/achteraf-betalen",
+   "checked": "2026-11-07",
+   "until": "Re-check after 20 Nov 2026 (AFM supervision)"
+  },
+  "wigBnpl": {
+   "name": "Wijzer in geldzaken, Verstandig omgaan met buy now, pay later",
+   "url": "https://www.wijzeringeldzaken.nl/lenen/buy-now-pay-later/",
+   "checked": "2026-11-07",
+   "until": "Page text predates the new law; re-check"
+  },
+  "bw696": {
+   "name": "Burgerlijk Wetboek Boek 6, art. 96, versie van 16 juli 2026",
+   "url": "https://wetten.overheid.nl/BWBR0005289/2026-07-16",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "hr2016": {
+   "name": "Hoge Raad 25 november 2016, ECLI:NL:HR:2016:2704 (veertiendagenbrief)",
+   "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:HR:2016:2704",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "ah1015": {
+   "name": "Aanhangsel Handelingen TK 2025/2026, nr. 1015 (antwoord Kamervragen over BNPL)",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20252026-1015.pdf",
+   "checked": "2026-11-07",
+   "until": "Superseded once the law is in force"
+  },
+  "ah667": {
+   "name": "Aanhangsel Handelingen TK 2021/2022, nr. 667 (geen BKR-registratie voor studieschulden)",
+   "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20212022-667.html",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "rsAanb": {
+   "name": "Rechtspraak, Aanbeveling over de 14-dagenbrief",
+   "url": "https://www.rechtspraak.nl/voor-advocaten-en-juristen/reglementen-procedures-en-formulieren/civiel/tarieven-kosten-vergoedingen/aanbeveling-14-dagenbrief",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "besluit": {
+   "name": "Besluit vergoeding voor buitengerechtelijke incassokosten art. 2, versie van 1 oktober 2024",
+   "url": "https://wetten.overheid.nl/BWBR0031432/2024-10-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "roIncasso": {
+   "name": "Rijksoverheid, Hoeveel betaal ik voor incassokosten?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bkrFaq": {
+   "name": "BKR, Uw kredietregistratie bij BKR (veelgestelde vragen)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/uw-kredietregistratie-bij-bkr",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bkrTel": {
+   "name": "BKR, Telefoonabonnement (veelgestelde vragen)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/telefoonabonnement",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bkrAfbet": {
+   "name": "BKR, Kredietregistratie bij kopen op afbetaling",
+   "url": "https://www.mijnkredietregistratie.nl/nl/mijn-situatie/kopen-op-afbetaling",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bkrRood": {
+   "name": "BKR, Kredietregistratie bij rood staan",
+   "url": "https://www.mijnkredietregistratie.nl/nl/mijn-situatie/rood-staan",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "cki": {
+   "name": "BKR, Algemeen Reglement CKI, 1 juli 2024, art. 12, 14, 15, 16 en 39",
+   "url": "https://www.bkr.nl/nl/algemeen-reglement-cki",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "roDeurw": {
+   "name": "Rijksoverheid, Wanneer krijg ik te maken met een gerechtsdeurwaarder?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/wanneer-gerechtsdeurwaarder",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "roGdw": {
+   "name": "Rijksoverheid, Gerechtsdeurwaarder",
+   "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/hulp-bij-juridisch-probleem/gerechtsdeurwaarder",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "acmIncasso": {
+   "name": "ACM ConsuWijzer, ACM waarschuwt opnieuw voor agressieve incassobureaus",
+   "url": "https://consument.acm.nl/nieuws/acm-waarschuwt-opnieuw-voor-agressieve-incassobureaus",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "wki3": {
+   "name": "Wet kwaliteit incassodienstverlening art. 3 en 4, versie van 1 oktober 2026",
+   "url": "https://wetten.overheid.nl/BWBR0046685/2026-10-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "rsDagv": {
+   "name": "Rechtspraak, Dagvaarding gekregen",
+   "url": "https://www.rechtspraak.nl/Naar-de-rechter/dagvaarding-gekregen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "roHoeKom": {
+   "name": "Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?",
+   "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/schulden/vraag-en-antwoord/schulden/hoe-kom-ik-van-mijn-schulden-af",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "roGeldstress": {
+   "name": "Rijksoverheid, Campagne helpt jongeren met geldzorgen (14 oktober 2026)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "wgs4": {
+   "name": "Wet gemeentelijke schuldhulpverlening art. 4, versie van 1 juli 2026",
+   "url": "https://wetten.overheid.nl/BWBR0031331/2026-07-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "roJL": {
+   "name": "Rijksoverheid, Juridisch Loket (contactgids)",
+   "url": "https://www.rijksoverheid.nl/service/contact/contactgids/j/juridisch-loket",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "ek36924": {
+   "name": "Eerste Kamer, Implementatiewet herziene richtlijn consumentenkrediet (36.924)",
+   "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene",
+   "checked": "2026-11-07",
+   "until": "Re-check weekly until in force"
+  },
+  "roBnpl": {
+   "name": "Rijksoverheid, Nieuwe regels voor buy now, pay later (31 oktober 2025)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2025/10/31/nieuwe-regels-voor-buy-now-pay-later",
+   "checked": "2026-11-07",
+   "until": "Superseded by the bill text; re-check"
+  },
+  "nibud25": {
+   "name": "Nibud, Betaalgedrag van scholieren 2025",
+   "url": "https://wijzeringeldzaken.nl/platform-wijzeringeldzaken/publicaties/rapport-betaalgedrag-scholieren-nibud-2025.pdf",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "sylE1": {
+   "name": "Examenblad, Syllabus economie havo 2027 (domein E1)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "checked": "2026-11-07",
+   "until": "Exam year 2027"
+  },
+  "basisvisie": {
+   "name": "Wijzer in geldzaken, Basisvisie financiële educatie (leerplankader)",
+   "url": "https://www.wijzeringeldzaken.nl/platform-wijzeringeldzaken/publicaties/Leerplankader_basisvisie_Financi%C3%ABle_educatie_in_het_onderwijs.pdf",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  }
+ },
+ "readAid": true,
+ "fast": {
+  "q": "Joris betaalt twee maanden niets op een toestel dat hij op afbetaling kocht. Wat mag de aanbieder dan doen, en hoe lang blijft dat zichtbaar?",
+  "a": "De aanbieder mag de achterstand na 2 maanden melden bij BKR. Na het aflossen blijven zijn gegevens nog 5 jaar staan."
+ }
+}

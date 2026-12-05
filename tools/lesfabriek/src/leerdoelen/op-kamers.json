@@ -1,0 +1,187 @@
+{
+ "slug": "op-kamers",
+ "titel": "Op kamers",
+ "niveau": "havo 5, vwo 6 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: wat je regelt als je 18 wordt en op jezelf gaat wonen (Nibud, competentie 2 en 3). LOB noemt wonen niet."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: havo H3 en vwo H4 (toeslagen). Wonen en huren staan niet in de syllabus."
+  },
+  "maatschappijleer": {
+   "past": true,
+   "tekst": "Deels: D2 Sociale rechten en plichten (huurtoeslag als sociaal recht)."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: de algemene burgerschapsopdracht (WVO art. 2.2); die noemt geen geldzaken."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "In een kameradvertentie twee signalen van oplichting aanwijzen en zeggen wat je doet voordat je iets betaalt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "de betrouwbaarheid en veiligheid te controleren van websites waar ze online aankopen doen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "de betrouwbaarheid en veiligheid van de digitale omgeving (websites, apps) te controleren bij online aankopen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  },
+  {
+   "doel": "In een huurcontract kale huur en servicekosten uit elkaar houden, de hoogste toegestane borg uitrekenen en zeggen wanneer de borg terug moet komen.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "de vaste lasten te benoemen waar je mee te maken krijgt als je zelfstandig woont (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "te benoemen welke financiële verantwoordelijkheden en verplichtingen ze hebben vanaf 18 (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "je rechten en plichten als consument te kennen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  },
+  {
+   "doel": "Zeggen bij welke gemeente en uiterlijk wanneer je een verhuizing doorgeeft, en waarom je adres in de BRP telt voor je studiefinanciering.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten waar, wanneer en hoe je studiefinanciering aanvraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "te benoemen welke financiële verantwoordelijkheden en verplichtingen ze hebben vanaf 18 (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo en vwo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    }
+   ]
+  },
+  {
+   "doel": "Uitleggen waarom je voor een gewone studentenkamer meestal geen huurtoeslag krijgt, en wanneer het soms wel kan.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten welke toeslagen er bestaan en waar je die kunt aanvragen na je 18e",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "toeslagen, tegemoetkomingen en andere subsidies (landelijk en gemeentelijk) aan te vragen en zo nodig aan te passen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "H3 Ongelijkheid en herverdeling: toeslagen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 21"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "H4 Ongelijkheid en herverdeling: uitkeringen en toeslagen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 19-20"
+    },
+    {
+     "vak": "Maatschappijleer",
+     "onderdeel": "D2 Sociale rechten en plichten (deels)",
+     "niveau": "havo en vwo",
+     "bron": [
+      "mlHavo",
+      "mlVwo"
+     ],
+     "pagina": "pdf p. 3"
+    }
+   ]
+  }
+ ],
+ "noot": "Huren, borg en oplichting bij een kamer staan in geen van de vak-bronnen. De CE-syllabi economie hebben geen onderdeel over wonen. De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "bronnen": {
+  "burgerschapWvo": {
+   "titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)",
+   "url": "https://wetten.overheid.nl/BWBR0044212/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-04"
+  },
+  "mlHavo": {
+   "titel": "Examenprogramma maatschappijleer havo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/examenprogramma-maatschappijleer-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "mlVwo": {
+   "titel": "Examenprogramma maatschappijleer vwo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-maatschappijleer-vwo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

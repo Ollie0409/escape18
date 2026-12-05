@@ -116,13 +116,16 @@ test('the old project address escape18nl@outlook.com is gone from pages and PDFs
   expect(hits).toEqual([]);
 });
 
-test('CSP hashes match the inline scripts and styles of every page (e18lang/tools/csp.py)', () => {
+test('CSP hashes match the inline scripts and styles of every page (tools/csp.py); every les/ page has a CSP', () => {
   const withCsp = HTML.filter(f => fs.readFileSync(f, 'utf8').includes('http-equiv="Content-Security-Policy"'));
   let out = '', code = 0;
-  try { out = execFileSync('python3', ['/home/claude/e18lang/tools/csp.py', ...withCsp], { encoding: 'utf8' }); } catch (e) { out = String(e.stdout || ''); code = e.status; }
+  try { out = execFileSync('python3', [path.join(REPO, 'tools', 'csp.py'), ...withCsp], { encoding: 'utf8' }); } catch (e) { out = String(e.stdout || ''); code = e.status; }
   const bad = out.split('\n').filter(l => /^(BAD|SKIP)/.test(l));
   test.info().annotations.push({ type: 'csp', description: `${withCsp.length} pages with a CSP meta tag` });
   expect(bad).toEqual([]); expect(code).toBe(0);
+  const les = HTML.filter(f => /[\\/]les[\\/][^\\/]+\.html$/.test(f));
+  expect(les.length).toBeGreaterThan(20);
+  expect(les.filter(f => !withCsp.includes(f)).map(rel)).toEqual([]);
 });
 
 test('rendered links on lesson start, teacher screen and class report resolve (no 404)', async ({ page, request }) => {
