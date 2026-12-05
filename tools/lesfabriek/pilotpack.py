@@ -575,6 +575,13 @@ def main():
                    header_template='<div></div>', footer_template=FOOT.format(title=e(L.title)) if foot else '<div></div>')
             return fn
         # 2. generated sections (lesplan length is needed in the checklist text: render twice)
+        # 5 Dec 2026 (overzichtschat 4 Dec 22:00): the next pack build takes docenten/bij-storing.pdf (PR #60) and, once PR #66 is in
+        # (signal: docenten/klasstrook.pdf exists), its class strip, 3-question exit ticket and evaluation sheet instead of the
+        # generated 06 and 09. All after section 05, so the answer sheet (04) stays on page 9 (Lesdag link #page=9).
+        repo_pdf = lambda n: f'{REPO}/docenten/{n}' if os.path.exists(f'{REPO}/docenten/{n}') else None
+        extra = {'bij-storing.pdf': repo_pdf('bij-storing.pdf')}
+        has66 = bool(repo_pdf('klasstrook.pdf'))
+        paper66 = {n: (repo_pdf(n) if has66 else None) for n in ('klasstrook.pdf', 'exit-ticket.pdf', 'evaluatie-docent.pdf')}
         lp = render('01-lesplan', sec_lesplan(L))
         nlp = len(PdfReader(lp).pages)
         parts = [
@@ -584,18 +591,21 @@ def main():
             ('03', render('03-gids', sec_gids(L))),
             ('04', eng['print']),
             ('05', eng['print-paper-key']),
-            ('06', render('06-eval', sec_eval(L))),
+            ('06', paper66['evaluatie-docent.pdf'] or render('06-eval', sec_eval(L))),
             ('07', render('07-priv', sec_priv(L))),
+        ] + ([('07b', extra['bij-storing.pdf'])] if extra['bij-storing.pdf'] else []) + (
+            [('07c', paper66['klasstrook.pdf'])] if paper66['klasstrook.pdf'] else []) + [
             ('divB', render('divB', sec_divider('B'))),
             ('08', render('08-info', sec_info(L))),
-            ('09', render('09-exit', sec_exit(L), foot=False)),
+            ('09', paper66['exit-ticket.pdf'] or render('09-exit', sec_exit(L), foot=False)),
         ] + ([('10', eng['print-slips'])] if 'print-slips' in eng else []) + [
             ('11', eng['print-paper']),
         ]
         names = {'01': f'Lesplan ({L.total} minuten' + (' en 30 minuten)' if L.short else ')'), '02': 'Checklist voor de dag zelf', '03': 'Docentengids',
                  '04': 'Antwoordblad met lesplan en code (uit het docentenscherm)', '05': 'Antwoorden bij Kamers op papier (uit het docentenscherm)',
                  '06': 'Evaluatie voor de docent', '07': 'Privacy in het kort, voor de school (FG)', '08': 'Informatiebrief voor leerlingen en ouders',
-                 '09': 'Exit tickets (4 per A4, zonder naam)',
+                 '09': 'Exit tickets (zonder naam)' if paper66['exit-ticket.pdf'] else 'Exit tickets (4 per A4, zonder naam)',
+                 '07b': 'Bij storing: wat u doet als de les niet laadt', '07c': 'Klasstrook: de klasgetallen op papier',
                  '10': f'Papiertjes "{(L.d.get("slip") or {}).get("title", "")}", één per leerling (uit het docentenscherm)', '11': 'Kamers op papier, één per tweetal (uit het docentenscherm)'}
         toc = [('part', 'Deel A: voor u (met antwoorden)')]; pno = 2; partB = None; spans = {}
         for k, fn in parts:
@@ -604,6 +614,7 @@ def main():
             if k in names: toc.append((k, names[k], pno, pno + n - 1)); spans[k] = (pno, pno + n - 1)
             pno += n
         N = pno - 1
+        if spans.get('04', (9,))[0] != 9: print(f'WARNING: answer sheet starts on page {spans["04"][0]}, Lesdag links to page 9', file=sys.stderr)
         cover = render('00-cover', sec_cover(L, toc, partB, N, date))
         br.close()
     if srv: srv.terminate()
