@@ -78,7 +78,9 @@ def main():
         chk = render('chk', CHECK, foot=False)
         n = lambda f: len(PdfReader(f).pages)
         A_head = [('divA', render('divA', P.sec_divider('A'))), ('01', f'{REPO}/{SLUG}/docent.pdf'), ('02', chk), ('03', eng['t-print'])]
-        fill = [('05', render('eval', P.sec_eval(L))), ('06', render('priv', P.sec_priv(L)))]
+        has = lambda nm: f'{REPO}/docenten/{nm}' if os.path.exists(f'{REPO}/docenten/{nm}') else None
+        p66 = bool(has('klasstrook.pdf'))  # PR #66 in: its evaluation, exit ticket and class strip replace the generated ones
+        fill = [('05', (has('evaluatie-docent.pdf') if p66 else None) or render('eval', P.sec_eval(L))), ('06', render('priv', P.sec_priv(L)))]
         def fit(head):
             used = 1 + sum(n(f) for _, f in head); before, after = [], []
             for k, f in fill:  # fill up to page 8 so the antwoordblad starts on page 9
@@ -89,12 +91,13 @@ def main():
         if used != 8:  # 03 behind the answers
             used, before, after = fit(A_head[:3]); after = [('03', eng['t-print'])] + after; A_head = A_head[:3]
         assert used == 8, f'antwoordblad would start on page {used + 1}'
+        after += ([('06b', has('bij-storing.pdf'))] if has('bij-storing.pdf') else []) + ([('06c', has('klasstrook.pdf'))] if p66 else [])
         parts = A_head + before + [('04', eng['t-sheet-print'])] + after + [
-            ('divB', render('divB', P.sec_divider('B'))), ('07', render('info', P.sec_info(L))), ('08', render('exit', P.sec_exit(L), foot=False)),
+            ('divB', render('divB', P.sec_divider('B'))), ('07', render('info', P.sec_info(L))), ('08', (has('exit-ticket.pdf') if p66 else None) or render('exit', P.sec_exit(L), foot=False)),
             ('09', eng['t-home-print']), ('10', eng['t-paper-print'])]
         names = {'01': 'Docentblad: lesplan, kamers en gespreksvragen', '02': 'Checklist voor de dag zelf', '03': 'Lesplan en antwoorden (uit het docentenscherm)',
                  '04': 'Antwoordblad met de code (uit het docentenscherm)', '05': 'Evaluatie voor de docent', '06': 'Privacy in het kort, voor de school (FG)',
-                 '07': 'Informatiebrief voor leerlingen en ouders', '08': 'Exit tickets (4 per A4, zonder naam)', '09': 'Kaart voor thuis (uit het docentenscherm)',
+                 '07': 'Informatiebrief voor leerlingen en ouders', '08': 'Exit tickets (zonder naam)' if p66 else 'Exit tickets (4 per A4, zonder naam)', '06b': 'Bij storing: wat u doet als de les niet laadt', '06c': 'Klasstrook: de klasgetallen op papier', '09': 'Kaart voor thuis (uit het docentenscherm)',
                  '10': 'Kamers op papier, één per tweetal (uit het docentenscherm)'}
         toc = [('part', 'Deel A: voor u (met antwoorden)')]; pno = 2; partB = None; spans = {}
         for k, f in parts:
