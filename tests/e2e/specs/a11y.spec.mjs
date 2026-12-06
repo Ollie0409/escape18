@@ -45,6 +45,7 @@ for (const [label, url, prep] of [
     'toegankelijkheid.html', 'ict-en-privacy.html', // added 4 Dec 2026 (waarde3)
     'voorwaarden.html', 'ict-test.html', // added 4 Dec 2026 (audit-site)
     'jongerenwerk.html', 'docenten/begeleidersblad-jongerenwerk.html', // added 4 Dec 2026 (jongerenwerk)
+    'gemeenten.html', // municipalities page (growth plan, 6 Dec 2026)
     'mbo.html', // added 4 Dec 2026 (mbo)
     ...JSON.parse(fs.readFileSync(new URL('../../../lessons.json', import.meta.url), 'utf8')).lessons.map(l => 'les/' + l.slug + '.html')
   ].map(u => [u, u, null])
