@@ -403,9 +403,10 @@ test('18-check gemeente-editie and agenda: still no request to another host, not
   expect(html).not.toMatch(/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|importScripts)\b|import\(/);
   expect(html).not.toMatch(/<script[^>]+src=/i);
   expect(html).toContain("connect-src 'none'");
-  // the gemeente-editie is a demo by link only: not in the sitemap and not linked from any other page
+  // the gemeente-editie is reached by link only: not in the sitemap, and only the gemeente versions of the lessons (under g/) may link to it
   expect(fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8')).not.toMatch(/[?&#]g=/);
   const walk = (d, out = []) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'tests') continue; const f = path.join(d, e.name); if (e.isDirectory()) walk(f, out); else if (/\.(html|xml|json)$/.test(e.name)) out.push(f); } return out; };
-  const mentions = walk(REPO).filter(f => /Voorne aan Zee|voorne-aan-zee/i.test(fs.readFileSync(f, 'utf8'))).map(f => path.relative(REPO, f));
-  expect(mentions).toEqual(['18-check.html']);
+  const linking = walk(REPO).map(f => path.relative(REPO, f).split(path.sep).join('/'))
+    .filter(f => f !== '18-check.html' && !f.startsWith('g/') && /18-check\.html[?#]g=/.test(fs.readFileSync(path.join(REPO, f), 'utf8')));
+  expect(linking).toEqual([]);
 });
