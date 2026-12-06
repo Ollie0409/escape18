@@ -552,13 +552,18 @@ test('jongerenwerk: sitemap, footer link on every Dutch page, same status bar, h
 });
 
 // Pilot report 1 (S4): the paper Terugblik uses Route 18 form A plus XA word for word, so the follow-up measures the same items.
-test('terugblik-route-18 matches the Route 18 check (prompts, options, answers)', () => {
-  const tpl = fs.readFileSync(REPO + '/tools/terugblik-route-18.html', 'utf8').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-  const les = fs.readFileSync(REPO + '/route-18/index.html', 'utf8');
-  for (const id of ['C2', 'C4', 'C1', 'C3', 'XA']) {
-    const m = les.match(new RegExp('\\{"id":"' + id + '","prompt":"(.*?)","options":(\\[\\[.*?\\]\\]),"correct":"(\\w)"'));
-    expect(m, 'question ' + id + ' in route-18').toBeTruthy();
-    expect(tpl, 'prompt ' + id).toContain(JSON.parse('"' + m[1] + '"'));
-    for (const [, t] of JSON.parse(m[2])) expect(tpl, 'option of ' + id).toContain(t);
-  }
-});
+for (const [slug, dir, ids] of [['route-18', 'route-18', ['C2', 'C4', 'C1', 'C3', 'XA']], ['zorgpremie-achterstand', 'zorgpremie-achterstand', ['C2', 'C4', 'C1', 'C3', 'XA-2']]]) {
+  test('terugblik-' + slug + ' matches the lesson check (prompts, options, answer key)', () => {
+    const tpl = fs.readFileSync(REPO + '/tools/terugblik-' + slug + '.html', 'utf8').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    const les = fs.readFileSync(REPO + '/' + dir + '/index.html', 'utf8');
+    const key = [...tpl.matchAll(/<tr><td>(\d)<\/td><td><b>(\w)<\/b><\/td>/g)].map((k) => k[2]);
+    expect(key.length, 'answer key rows').toBe(ids.length);
+    ids.forEach((id, n) => {
+      const m = les.match(new RegExp('\\{"id":"' + id + '","prompt":"(.*?)","options":(\\[\\[.*?\\]\\]),"correct":"(\\w)"'));
+      expect(m, 'question ' + id + ' in ' + dir).toBeTruthy();
+      expect(tpl, 'prompt ' + id).toContain(JSON.parse('"' + m[1] + '"'));
+      for (const [, t] of JSON.parse(m[2])) expect(tpl, 'option of ' + id).toContain(t);
+      expect(key[n], 'answer key for question ' + (n + 1) + ' (' + id + ')').toBe(m[3]);
+    });
+  });
+}
