@@ -2,6 +2,10 @@
 // Checks: the right items for three profiles, every item has a plain sentence, a when, an official link and a lesson of lessons.json,
 // the sources section lists every linked source with the check date, print, mailto with only the page link, no request to another host,
 // nothing stored, links from ouders.html and lessen.html and the sitemap, phone width without sideways scroll.
+// Added 6 Dec 2026 (je-18-plan, the pupil side of the 18-aanpak for gemeenten): the gemeente-editie (?g=voorne-aan-zee or #g=, a demo
+// with local help from the JSON block in the page; an unknown g gives the national version) and "Zet in mijn agenda" (an .ics file made
+// in the page: one all-day VEVENT per item with a date after today, a 7-day VALARM, CRLF, lines of at most 75 octets). Still no request
+// to another host.
 import { test, expect, SITE } from '../lib/fixtures.mjs';
 import { PROFILES, openCheck, fillCheck, makeList } from '../lib/check18.mjs';
 import fs from 'node:fs';
@@ -115,7 +119,9 @@ test('18-check: print button calls print, and the print layout shows only the li
   await expect(page.locator('header.top')).toBeHidden();
   await expect(page.locator('#ck-print')).toBeHidden();
   await expect(page.locator('#ck-mail')).toBeHidden();
+  await expect(page.locator('#ck-ics')).toBeHidden();
   await expect(page.locator('.ck-print-head')).toBeVisible();
+  await expect(page.locator('.ck-print-head')).not.toContainText('Editie');
   await expect(page.locator('#ck-groups li.ck-item').first()).toBeVisible();
   await expect(page.locator('#bronnen')).toBeHidden();
   expect(await page.locator('li[data-id="digid"] .ck-src a').first().evaluate(a => getComputedStyle(a, '::after').content)).toContain('https://www.digid.nl/');
@@ -199,6 +205,207 @@ test.describe('18-check on a phone', () => {
     expect(await over()).toBeLessThanOrEqual(1);
     const wide = await page.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('main *')].filter(e => e.getBoundingClientRect().right > W + 1).map(e => e.tagName + '.' + e.className).slice(0, 5); });
     expect(wide).toEqual([]);
-    for (const id of ['#ck-print', '#ck-mail', '#ck-opnieuw']) { const b = await page.locator(id).boundingBox(); expect(b.height).toBeGreaterThanOrEqual(44); expect(b.x + b.width).toBeLessThanOrEqual(391); }
+    for (const id of ['#ck-print', '#ck-ics', '#ck-mail', '#ck-opnieuw']) { const b = await page.locator(id).boundingBox(); expect(b.height).toBeGreaterThanOrEqual(44); expect(b.x + b.width).toBeLessThanOrEqual(391); }
   });
+  test('gemeente-editie: no sideways scroll with the edition line and the help block', async ({ page }) => {
+    await openCheck(page, '?g=voorne-aan-zee');
+    const over = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    await expect(page.locator('#ck-editie')).toBeVisible();
+    expect(await over()).toBeLessThanOrEqual(1);
+    await fillCheck(page, PROFILES.april);
+    await page.locator('#ck-maak').tap();
+    await expect(page.locator('#ck-hulp')).toBeVisible();
+    expect(await over()).toBeLessThanOrEqual(1);
+    const wide = await page.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('main *')].filter(e => e.getBoundingClientRect().right > W + 1).map(e => e.tagName + '.' + e.className).slice(0, 5); });
+    expect(wide).toEqual([]);
+  });
+});
+
+// ---------- gemeente-editie (6 Dec 2026) ----------
+const DEMO = 'Voorbeeld van een gemeente-editie. Niet gemaakt in opdracht van de gemeente Voorne aan Zee.';
+const GEMEENTEN = () => JSON.parse(fs.readFileSync(path.join(REPO, '18-check.html'), 'utf8').match(/<script type="application\/json" id="ck-gemeenten">([\s\S]*?)<\/script>/)[1]);
+const listIds = page => page.$$eval('#ck-resultaat li.ck-item', ls => ls.map(l => l.getAttribute('data-id')));
+const mailBody = async page => { const h = await page.locator('#ck-mail').getAttribute('href'); const q = new URLSearchParams(h.slice('mailto:?'.length)); expect([...q.keys()].sort()).toEqual(['body', 'subject']); return q.get('body'); };
+
+for (const q of ['?g=voorne-aan-zee', '#g=voorne-aan-zee']) {
+  test(`18-check gemeente-editie (${q}): edition line, help block with the five organisations and the demo sentence, also in print`, async ({ page }) => {
+    await openCheck(page, q);
+    await expect(page.locator('#ck-editie')).toBeVisible();
+    await expect(page.locator('#ck-editie b')).toHaveText('Editie Voorne aan Zee');
+    await expect(page.locator('#ck-editie')).toContainText(DEMO);
+    await fillCheck(page, PROFILES.april);
+    await page.locator('#ck-maak').click();
+    await expect(page.locator('#ck-hulp')).toBeVisible();
+    await expect(page.locator('#ck-hulp h3')).toHaveText('Hulp in Voorne aan Zee');
+    await expect(page.locator('#ck-hulp')).toContainText(DEMO);
+    await expect(page.locator('#ck-hulp')).toContainText('Gecontroleerd op 6 december 2026.');
+    // every organisation with who, what, how, a tel: link, e-mail (where there is one) and the website, exactly as in the data block
+    const G = GEMEENTEN()['voorne-aan-zee'];
+    expect(G.naam).toBe('Voorne aan Zee');
+    expect(G.demo).toBe(true);
+    expect(G.hulp.map(h => h.id)).toEqual(['sociaal-gebiedsteam', 'preventieteam', 'ido', 'ik-word-18', 'jongerenwerk']);
+    const got = await page.$$eval('#ck-hulp li', ls => ls.map(l => ({
+      id: l.getAttribute('data-id'), who: l.querySelector('h4').textContent, text: l.innerText,
+      tel: [...l.querySelectorAll('a[href^="tel:"]')].map(a => [a.getAttribute('href'), a.textContent]),
+      mail: [...l.querySelectorAll('a[href^="mailto:"]')].map(a => [a.getAttribute('href'), a.textContent]),
+      web: [...l.querySelectorAll('a[href^="http"]')].map(a => a.getAttribute('href'))
+    })));
+    expect(got.map(h => h.id)).toEqual(G.hulp.map(h => h.id));
+    G.hulp.forEach((h, i) => {
+      const r = got[i];
+      expect(r.who, h.id).toBe(h.who);
+      expect(r.text, h.id).toContain(h.what);
+      expect(r.text, h.id).toContain('Hoe: ' + h.how);
+      expect(r.tel, h.id).toEqual([['tel:' + h.phone.replace(/[^0-9+]/g, ''), h.phone]]);
+      expect(r.mail, h.id).toEqual(h.email ? [['mailto:' + h.email, h.email]] : []);
+      expect(r.web, h.id).toEqual([h.url]);
+    });
+    expect(got.map(h => h.tel[0][0])).toEqual(['tel:140181', 'tel:140181', 'tel:0880067500', 'tel:140181', 'tel:0181316688']);
+    // the national list itself is the same with or without the edition
+    const p = PROFILES.april;
+    expect(await listIds(page)).toEqual([...p.groups[1], ...p.groups[2], ...p.groups[3], ...p.parents]);
+    // the shared link keeps the edition and nothing else
+    expect(await mailBody(page)).toMatch(/https:\/\/ollie0409\.github\.io\/escape18\/18-check\.html\?g=voorne-aan-zee$/);
+    const body = await page.locator('main').innerText();
+    expect(body).not.toMatch(/[–—]/);
+    // print: the edition line in the print head (once), the help block with all five organisations and the demo sentence
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('#ck-print-editie')).toBeVisible();
+    await expect(page.locator('#ck-print-editie')).toHaveText('Editie Voorne aan Zee. ' + DEMO);
+    await expect(page.locator('#ck-editie')).toBeHidden();
+    await expect(page.locator('#ck-hulp')).toBeVisible();
+    await expect(page.locator('#ck-hulp .ck-hulp-note').first()).toHaveText(DEMO);
+    await expect(page.locator('#ck-hulp li')).toHaveCount(5);
+    for (const li of await page.locator('#ck-hulp li').all()) { await expect(li).toBeVisible(); await expect(li.locator('a[href^="tel:"]')).toBeVisible(); }
+    await expect(page.locator('#ck-ics')).toBeHidden();
+    const pdf = await page.pdf({ format: 'A4' });
+    expect(pdf.length).toBeGreaterThan(5000);
+  });
+}
+
+test('18-check: an unknown or odd g gives the national version (no edition line, no help block, plain share link)', async ({ page }) => {
+  for (const q of ['?g=rotterdam', '?g=constructor', '?g=__proto__', '?g=', '?g=Voorne-aan-Zee', '#g=toString']) {
+    await makeList(page, PROFILES.april, q);
+    await expect(page.locator('#ck-editie'), q).toBeHidden();
+    await expect(page.locator('#ck-hulp'), q).toBeHidden();
+    expect(await page.locator('#ck-hulp').innerHTML(), q).toBe('');
+    expect(await page.locator('#ck-print-editie').getAttribute('hidden'), q).not.toBeNull();
+    expect(await page.locator('main').innerText(), q).not.toContain('Voorne');
+    expect(await mailBody(page), q).toMatch(/https:\/\/ollie0409\.github\.io\/escape18\/18-check\.html$/);
+    expect(await listIds(page), q).toEqual([...PROFILES.april.groups[1], ...PROFILES.april.groups[2], ...PROFILES.april.groups[3], ...PROFILES.april.parents]);
+  }
+});
+
+// ---------- agenda (.ics, 6 Dec 2026) ----------
+const unesc = s => s.replace(/\\([\;,nN])/g, (m, c) => (c === 'n' || c === 'N' ? '\n' : c));
+async function downloadIcs(page) {
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('#ck-ics').click()]);
+  expect(dl.suggestedFilename()).toBe('mijn-18-check.ics');
+  return fs.readFileSync(await dl.path(), 'utf8');
+}
+function checkFrame(raw) {
+  // CRLF only, every physical line at most 75 octets, folding never splits a character
+  expect(raw.endsWith('\r\n')).toBe(true);
+  expect(raw.replace(/\r\n/g, '')).not.toMatch(/[\r\n]/);
+  expect(raw).not.toContain('�');
+  const phys = raw.slice(0, -2).split('\r\n');
+  for (const l of phys) expect(Buffer.byteLength(l, 'utf8'), l).toBeLessThanOrEqual(75);
+  const lines = raw.replace(/\r\n[ \t]/g, '').slice(0, -2).split('\r\n');
+  expect(lines[0]).toBe('BEGIN:VCALENDAR');
+  expect(lines[lines.length - 1]).toBe('END:VCALENDAR');
+  expect(lines).toContain('VERSION:2.0');
+  expect(lines.filter(l => l.startsWith('PRODID:'))).toHaveLength(1);
+  // BEGIN/END pairs nest as VCALENDAR > VEVENT > VALARM; every other line is NAME[;PARAM=VALUE]:value
+  const stack = [], parent = { VCALENDAR: undefined, VEVENT: 'VCALENDAR', VALARM: 'VEVENT' };
+  for (const l of lines) {
+    if (l.startsWith('BEGIN:')) { const c = l.slice(6); expect(Object.keys(parent), l).toContain(c); expect(stack[stack.length - 1], l).toBe(parent[c]); stack.push(c); }
+    else if (l.startsWith('END:')) expect(stack.pop(), l).toBe(l.slice(4));
+    else expect(l).toMatch(/^[A-Z][A-Z-]*(;[A-Z-]+=[^:;]+)*:./);
+  }
+  expect(stack).toEqual([]);
+  const events = [];
+  lines.forEach((l, i) => { if (l === 'BEGIN:VEVENT') events.push(lines.slice(i, lines.indexOf('END:VEVENT', i) + 1)); });
+  return { phys, lines, events };
+}
+
+for (const [name, p] of Object.entries(PROFILES)) {
+  test(`18-check agenda (${name}): one all-day VEVENT per item with a date after today, 7-day alarm, none for items without a date`, async ({ page }) => {
+    await makeList(page, p);
+    const raw = await downloadIcs(page);
+    const { phys, events } = checkFrame(raw);
+    if (name === 'april') expect(phys.some(l => l.startsWith(' ')), 'long lines are folded').toBe(true);
+    const onScreen = await page.$$eval('#ck-resultaat li.ck-item', ls => ls.map(l => ({ id: l.getAttribute('data-id'), title: l.querySelector('h4').textContent, text: l.querySelector('.ck-do').textContent, when: l.querySelector('.ck-when').textContent })));
+    expect(events).toHaveLength(Object.keys(p.agenda).length);
+    const got = {}, uids = new Set();
+    for (const ev of events) {
+      const prop = k => { const l = ev.find(x => x.startsWith(k)); return l === undefined ? undefined : l.slice(k.length); };
+      const uid = prop('UID:');
+      expect(uid).toMatch(/^[a-z-]+-\d{8}@escape18-18-check$/);
+      uids.add(uid);
+      const id = uid.replace(/-\d{8}@escape18-18-check$/, '');
+      const item = onScreen.find(i => i.id === id);
+      expect(item, id + ' is on the list').toBeTruthy();
+      const start = prop('DTSTART;VALUE=DATE:'), end = prop('DTEND;VALUE=DATE:');
+      got[id] = start;
+      expect(start > '20261204', id + ' is after today').toBe(true);
+      const next = new Date(Date.UTC(+start.slice(0, 4), +start.slice(4, 6) - 1, +start.slice(6) + 1)).toISOString().slice(0, 10).replace(/-/g, '');
+      expect(end, id + ' is one whole day').toBe(next);
+      expect(prop('DTSTAMP:')).toMatch(/^\d{8}T\d{6}Z$/);
+      expect(unesc(prop('SUMMARY:'))).toContain(item.title);
+      expect(unesc(prop('DESCRIPTION:'))).toContain(item.text);
+      expect(unesc(prop('DESCRIPTION:'))).toContain(item.when.replace(/^Wanneer: /, ''));
+      const a = ev.indexOf('BEGIN:VALARM'), b = ev.indexOf('END:VALARM');
+      expect(a, id + ' has an alarm').toBeGreaterThan(0);
+      expect(ev.slice(a, b)).toEqual(expect.arrayContaining(['ACTION:DISPLAY', 'TRIGGER:-P7D']));
+    }
+    expect(uids.size, 'one UID per item').toBe(events.length);
+    expect(got).toEqual(p.agenda);
+    for (const it of onScreen) if (!(it.id in p.agenda)) expect(got[it.id], it.id + ' has no date, so no event').toBeUndefined();
+    await expect(page.locator('#ck-ics-status')).toHaveText(`In het bestand mijn-18-check.ics staan ${events.length} afspraken. Open het bestand om ze in je agenda te zetten.`);
+    if (name === 'april') expect(unesc(raw.replace(/\r\n[ \t]/g, ''))).toContain('€ 385 in 2026 en € 400 vanaf 2027');
+  });
+}
+
+test('18-check agenda: with no date after today there is no file, only a short message', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-06-01T10:00:00+02:00'));
+  await page.goto(SITE() + '18-check.html');
+  await fillCheck(page, { ...PROFILES.al18, datum: '2027-01-15', bijbaan: 'nee' });
+  await page.locator('#ck-maak').click();
+  await expect(page.locator('#ck-resultaat')).toBeVisible();
+  let downloads = 0;
+  page.on('download', () => downloads++);
+  await page.locator('#ck-ics').click();
+  await expect(page.locator('#ck-ics-status')).toContainText('Er is dus niets om in je agenda te zetten.');
+  await page.waitForTimeout(500);
+  expect(downloads).toBe(0);
+});
+
+test('18-check gemeente-editie and agenda: still no request to another host, nothing stored, no network code in the page', async ({ page, context, mock }) => {
+  const urls = [];
+  context.on('request', r => urls.push(r.url()));
+  await makeList(page, PROFILES.april, '?g=voorne-aan-zee');
+  await expect(page.locator('#ck-hulp')).toBeVisible();
+  await downloadIcs(page);
+  await page.locator('#ck-print').evaluate(b => { window.print = () => {}; b.click(); });
+  await page.emulateMedia({ media: 'print' });
+  await page.pdf({ format: 'A4' });
+  const port = new URL(SITE()).port;
+  const hosts = new Set(urls.filter(u => !/^(blob|data):/.test(u)).map(u => new URL(u).host));
+  expect([...hosts]).toEqual(['127.0.0.1:' + port]);
+  // the only other URL is the agenda file, made inside the page itself
+  expect(urls.filter(u => /^(blob|data):/.test(u)).filter(u => !u.startsWith('blob:http://127.0.0.1:' + port + '/'))).toEqual([]);
+  expect(mock.posts()).toHaveLength(0);
+  const st = await page.evaluate(() => ({ local: Object.keys(localStorage), session: Object.keys(sessionStorage), cookie: document.cookie }));
+  expect(st.local.filter(k => k !== 'e18-theme')).toEqual([]);
+  expect(st.session).toEqual([]);
+  expect(st.cookie).toBe('');
+  const html = fs.readFileSync(path.join(REPO, '18-check.html'), 'utf8');
+  expect(html).not.toMatch(/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|importScripts)\b|import\(/);
+  expect(html).not.toMatch(/<script[^>]+src=/i);
+  expect(html).toContain("connect-src 'none'");
+  // the gemeente-editie is a demo by link only: not in the sitemap and not linked from any other page
+  expect(fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8')).not.toMatch(/[?&#]g=/);
+  const walk = (d, out = []) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'tests') continue; const f = path.join(d, e.name); if (e.isDirectory()) walk(f, out); else if (/\.(html|xml|json)$/.test(e.name)) out.push(f); } return out; };
+  const mentions = walk(REPO).filter(f => /Voorne aan Zee|voorne-aan-zee/i.test(fs.readFileSync(f, 'utf8'))).map(f => path.relative(REPO, f));
+  expect(mentions).toEqual(['18-check.html']);
 });
