@@ -20,7 +20,7 @@ Wat het controleert, per les en per modus:
 6. Geen JavaScript- of consolefouten en geen verzoeken naar een andere host.
 
 Met de hand, 5 minuten (niet te automatiseren):
-- [ ] Backend live (schrijft niets): GET op de `/exec`-URL uit `config.js` geeft "Escape 18 results endpoint"; POST met body `[]` geeft `"ok":true` en de verwachte versie (`"v":"2.10"`).
+- [ ] Backend live (schrijft niets): GET op de `/exec`-URL uit `config.js` geeft "Escape 18 results endpoint v2.10" (zonder versienummer: de oude versie draait nog); POST met body `[]` geeft `"ok":true` en de verwachte versie (`"v":"2.10"`).
 - [ ] Pakket-pdf geopend: juiste les, "Pakket gemaakt op" na de laatste lesbuild.
 - [ ] `ict-test.html` op een laptop of Chromebook in een schoolnetwerk: ollie0409.github.io groen.
 - [ ] Docentenscherm op 1366x768 en 1280x800: Ja en Nee zichtbaar zonder scrollen, klascode na Start in beeld.
