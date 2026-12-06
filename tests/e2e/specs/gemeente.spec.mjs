@@ -15,7 +15,8 @@ test('Voorne aan Zee: five lessons, demo, every help item checked with a source'
   expect(G.edition.funded).toBe(false);
   for (const it of [...G.edition.items, ...G.edition.teacherOnly]) {
     expect(it.source, it.id).toBeTruthy();
-    expect(it.checked, it.id).toMatch(/^2026-12-0\d$/);
+    expect(it.checked, it.id).toMatch(/^20\d\d-\d\d-\d\d$/);
+    expect(Date.parse(it.checked), it.id).toBeGreaterThan(Date.now() - 366 * 864e5);
   }
 });
 
@@ -28,6 +29,8 @@ for (const slug of SLUGS) {
     expect(lesson).not.toMatch(/Rotterdam|Dorpsveen/);
     await page.goto(SITE() + `g/voorne-aan-zee/${slug}/`);
     expect(await page.evaluate(() => [window.E18_EDITION.edition, window.E18_EDITION.gemeente, window.E18_EDITION.demo])).toEqual(['voorne-aan-zee', 'Voorne aan Zee', true]);
+    // examiner review PR #78, M4: the professionals' address is not on the pupils' help card
+    expect(await page.evaluate(() => window.E18_EDITION.items.map(i => i.email || ''))).not.toContain('info@sociaalgebiedsteam.nl');
     await page.goto(SITE() + `g/voorne-aan-zee/${slug}/#docent`);
     await expect(page.getByText('Gemeente-editie Voorne aan Zee').first()).toBeVisible();
   });

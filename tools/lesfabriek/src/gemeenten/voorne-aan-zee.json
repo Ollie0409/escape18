@@ -14,16 +14,14 @@
     "for": "iedereen",
     "who": "Sociaal gebiedsteam van de gemeente Voorne aan Zee",
     "what": "Vragen over geld, zorg of problemen thuis. Ze zoeken met je naar de juiste hulp of sturen je door.",
-    "how": "Bel de gemeente en vraag naar het sociaal gebiedsteam. Of loop binnen: elke donderdag, 10.00 tot 12.00 uur, in de bibliotheek in winkelcentrum Stuytse Hoeck.",
+    "how": "Bel de gemeente en vraag naar het sociaal gebiedsteam. Of loop binnen: elke donderdag, 10.00 tot 12.00 uur, in de bibliotheek in winkelcentrum De Struytse Hoeck in Hellevoetsluis.",
     "phone": "14 0181",
-    "email": "info@sociaalgebiedsteam.nl",
     "url": "https://www.voorneaanzee.nl/sociaal-gebiedsteam",
     "source": "https://www.voorneaanzee.nl/sociaal-gebiedsteam",
     "checked": "2026-12-06"
    },
    {
     "id": "preventieteam",
-    "for": "vanaf 18",
     "who": "Preventieteam geldzaken van de gemeente",
     "what": "Nog geen schulden, maar moeite om rond te komen? Ze helpen met je budget, met betalingsachterstanden voorkomen en met toeslagen aanvragen.",
     "how": "Bel maandag tot en met vrijdag, 8.00 tot 17.00 uur, of mail. De gemeente werkt op afspraak.",
@@ -149,7 +147,7 @@
     },
     {
      "old": "Vraag het na bij je verhuurder.\"",
-     "new": "Vraag het na bij je verhuurder. Hulp bij het aanvragen? In Voorne aan Zee helpt het Informatiepunt Digitale Overheid in de bibliotheek.\""
+     "new": "Vraag het na bij je verhuurder. Hulp nodig met DigiD of de website van Dienst Toeslagen? In Voorne aan Zee kun je naar het Informatiepunt Digitale Overheid in de bibliotheek.\""
     }
    ],
    "sources": {

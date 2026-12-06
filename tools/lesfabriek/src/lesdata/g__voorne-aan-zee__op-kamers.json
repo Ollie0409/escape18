@@ -945,7 +945,7 @@
                     },
                     "retry": "Kijk naar de laatste regel over je kamer. Welk jaar staat daar?",
                     "hint": "Lees wat 'aangewezen' betekent.",
-                    "explain": "Is je kamer voor 1 juli 1997 aangewezen? Dan kun je soms toch huurtoeslag krijgen. Je moet dan ook aan de andere voorwaarden voldoen. Vraag het na bij je verhuurder. Hulp bij het aanvragen? In Voorne aan Zee helpt het Informatiepunt Digitale Overheid in de bibliotheek.",
+                    "explain": "Is je kamer voor 1 juli 1997 aangewezen? Dan kun je soms toch huurtoeslag krijgen. Je moet dan ook aan de andere voorwaarden voldoen. Vraag het na bij je verhuurder. Hulp nodig met DigiD of de website van Dienst Toeslagen? In Voorne aan Zee kun je naar het Informatiepunt Digitale Overheid in de bibliotheek.",
                     "sources": [
                         "bdStudent",
                         "bdWoningen",
