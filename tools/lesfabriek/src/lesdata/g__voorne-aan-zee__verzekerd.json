@@ -1,0 +1,1579 @@
+{
+    "slug": "verzekerd",
+    "title": "Verzekerd na je 18e",
+    "lead": "Wat moet je verzekeren, wat kies je zelf en wat betaalt je polis? Reken met eigen risico en meld schade goed.",
+    "fictional": "Verzonnen zijn de mensen, Zeestad, de verzekeraars, de polissen en hun bedragen. De wet is echt, en bij elke uitleg staat de bron.",
+    "minutes": 22,
+    "variant": "g-voorne-aan-zee",
+    "checked": "2026-12-01",
+    "validUntil": "2027-12-31",
+    "check": {
+        "A": [
+            {
+                "id": "C1",
+                "prompt": "Je bent 19. Je hebt een brommer op je naam en rijdt er elke dag mee. Je hebt geen vrijstelling. Welke verzekering moet je voor de brommer hebben?",
+                "options": [
+                    [
+                        "a",
+                        "Een WA-verzekering"
+                    ],
+                    [
+                        "b",
+                        "Een cascoverzekering"
+                    ],
+                    [
+                        "c",
+                        "Geen: dat kies je zelf"
+                    ],
+                    [
+                        "d",
+                        "Een inboedelverzekering"
+                    ]
+                ],
+                "correct": "a"
+            },
+            {
+                "id": "C2",
+                "prompt": "Je hebt een aansprakelijkheidsverzekering. Je laat je eigen laptop vallen. Betaalt die verzekering de schade?",
+                "options": [
+                    [
+                        "a",
+                        "Ja, want het was per ongeluk"
+                    ],
+                    [
+                        "b",
+                        "Nee, want alleen schade aan mensen telt"
+                    ],
+                    [
+                        "c",
+                        "Nee, want het zijn je eigen spullen"
+                    ],
+                    [
+                        "d",
+                        "Ja, want je betaalt er zelf premie voor"
+                    ]
+                ],
+                "correct": "c"
+            },
+            {
+                "id": "C3",
+                "prompt": "Je bent 20. Het verplicht eigen risico is in 2027 € 400. Je kiest € 300 vrijwillig extra. Hoeveel eigen risico heb je dan in totaal?",
+                "options": [
+                    [
+                        "a",
+                        "€ 100"
+                    ],
+                    [
+                        "b",
+                        "€ 700"
+                    ],
+                    [
+                        "c",
+                        "€ 300"
+                    ],
+                    [
+                        "d",
+                        "€ 400"
+                    ]
+                ],
+                "correct": "b"
+            },
+            {
+                "id": "C4",
+                "prompt": "Je fiets is gestolen. Om meer geld te krijgen, verzin je expres dat er ook een dure fietstas aan hing. Wat zegt de wet?",
+                "options": [
+                    [
+                        "a",
+                        "Een kleine leugen mag, want de fiets is echt gestolen"
+                    ],
+                    [
+                        "b",
+                        "Dat is misleiden. Je kunt je recht op geld verliezen"
+                    ],
+                    [
+                        "c",
+                        "De verzekeraar moet de fiets dan toch altijd betalen"
+                    ],
+                    [
+                        "d",
+                        "Dat mag, als je de bon later laat zien"
+                    ]
+                ],
+                "correct": "b"
+            },
+            {
+                "id": "XA",
+                "prompt": "Lisa wil weten hoeveel studiepunten ze moet halen voor haar bsa. Waar kijkt ze?",
+                "options": [
+                    [
+                        "a",
+                        "In de OER van haar opleiding"
+                    ],
+                    [
+                        "b",
+                        "Op de website van DUO, onder je gegevens"
+                    ],
+                    [
+                        "c",
+                        "In haar rooster van de eerste weken"
+                    ],
+                    [
+                        "d",
+                        "In Studielink, bij haar aanmelding"
+                    ]
+                ],
+                "correct": "a",
+                "control": true
+            }
+        ],
+        "B": [
+            {
+                "id": "B1",
+                "prompt": "Je bent 18, woont in Nederland en zit op school. Voor jou geldt geen uitzondering. Je hebt geen scooter, brommer, motor of auto. Welke verzekering moet je hebben?",
+                "options": [
+                    [
+                        "a",
+                        "Een aansprakelijkheidsverzekering"
+                    ],
+                    [
+                        "b",
+                        "Een basisverzekering voor zorg"
+                    ],
+                    [
+                        "c",
+                        "Een inboedelverzekering"
+                    ],
+                    [
+                        "d",
+                        "Een reisverzekering"
+                    ]
+                ],
+                "correct": "b"
+            },
+            {
+                "id": "B2",
+                "prompt": "Je stoot per ongeluk de telefoon van een vriendin van tafel. Je bent aansprakelijk. Volgens je polis is schade aan spullen van anderen verzekerd, zonder uitsluiting hiervoor. Betaalt je aansprakelijkheidsverzekering?",
+                "options": [
+                    [
+                        "a",
+                        "Nee, want je had moeten opletten"
+                    ],
+                    [
+                        "b",
+                        "Ja, want de telefoon is van een ander"
+                    ],
+                    [
+                        "c",
+                        "Ja, maar alleen als je vriendin het niet zelf kan betalen"
+                    ],
+                    [
+                        "d",
+                        "Nee, want schade aan een telefoon wordt nooit betaald"
+                    ]
+                ],
+                "correct": "b"
+            },
+            {
+                "id": "B3",
+                "prompt": "Je bent 22. Het verplicht eigen risico is in 2027 € 400. Je kiest € 100 vrijwillig extra. Hoeveel eigen risico heb je dan in totaal?",
+                "options": [
+                    [
+                        "a",
+                        "€ 500"
+                    ],
+                    [
+                        "b",
+                        "€ 100"
+                    ],
+                    [
+                        "c",
+                        "€ 300"
+                    ],
+                    [
+                        "d",
+                        "€ 400"
+                    ]
+                ],
+                "correct": "a"
+            },
+            {
+                "id": "B4",
+                "prompt": "Je telefoon is kapot gevallen. Alleen diefstal is verzekerd. Daarom zeg je expres dat hij gestolen is. Wat zegt de wet?",
+                "options": [
+                    [
+                        "a",
+                        "Een kleine leugen mag, want de telefoon is echt kapot"
+                    ],
+                    [
+                        "b",
+                        "De verzekeraar moet de telefoon dan toch betalen"
+                    ],
+                    [
+                        "c",
+                        "Je misleidt de verzekeraar. Je kunt je geld verliezen"
+                    ],
+                    [
+                        "d",
+                        "Je krijgt dan meer geld van de verzekeraar"
+                    ]
+                ],
+                "correct": "c"
+            },
+            {
+                "id": "XB",
+                "prompt": "Een stemhulp zegt dat een partij het best bij Pien past. Wat betekent dat?",
+                "options": [
+                    [
+                        "a",
+                        "Pien moet op die partij stemmen"
+                    ],
+                    [
+                        "b",
+                        "Het is een suggestie, Pien kiest zelf"
+                    ],
+                    [
+                        "c",
+                        "Pien mag niet op een andere partij stemmen"
+                    ],
+                    [
+                        "d",
+                        "Het is een advies van de gemeente"
+                    ]
+                ],
+                "correct": "b",
+                "control": true
+            }
+        ]
+    },
+    "rooms": [
+        {
+            "id": "moet",
+            "title": "Moet of mag?",
+            "where": "woensdag 14 april 2027",
+            "intro": "Noor is sinds oktober 18. Ze woont nog thuis in Zeestad, op de Duinweg 8. Sinds maart heeft ze een scooter op haar naam. Daar rijdt ze elke dag mee naar school. In september gaat ze op kamers. Haar moeder legt zes soorten verzekeringen op tafel. Sommige moet je hebben, andere kies je zelf.",
+            "docs": {
+                "tafel": {
+                    "type": "table",
+                    "title": "Soorten verzekeringen",
+                    "from": "Thuis bij Noor (verzonnen voorbeeld)",
+                    "head": [
+                        "Verzekering",
+                        "Waarvoor is die?"
+                    ],
+                    "rows": [
+                        [
+                            "t1",
+                            "Aanvullende zorgverzekering",
+                            "Zorg die de basisverzekering niet betaalt"
+                        ],
+                        [
+                            "t2",
+                            "Aansprakelijkheidsverzekering",
+                            "Schade die je per ongeluk bij een ander maakt"
+                        ],
+                        [
+                            "t3",
+                            "Inboedelverzekering",
+                            "Schade aan de spullen in je huis"
+                        ],
+                        [
+                            "t4",
+                            "Telefoonverzekering",
+                            "Schade aan je telefoon"
+                        ],
+                        [
+                            "t5",
+                            "Basisverzekering zorg",
+                            "Zorg uit het basispakket, zoals de huisarts en het ziekenhuis"
+                        ],
+                        [
+                            "t6",
+                            "WA-verzekering scooter",
+                            "Schade die je met je scooter bij anderen maakt"
+                        ]
+                    ],
+                    "plain": "Polis: het papier waarop staat wat je verzekering betaalt. WA: wettelijke aansprakelijkheid. Verplicht: de wet zegt dat je het moet hebben. Vrijwillig: je kiest het zelf. Inboedel: de spullen in je huis."
+                }
+            },
+            "rules": {
+                "title": "Regels",
+                "lines": [
+                    [
+                        "r1",
+                        "Altijd verplicht: woon of werk je in Nederland? Dan moet je een basisverzekering voor zorg hebben, op elke leeftijd."
+                    ],
+                    [
+                        "r2",
+                        "Verplicht in één situatie: staat er een scooter, brommer, motor of auto op je naam? Dan moet je een WA-verzekering hebben."
+                    ],
+                    [
+                        "r3",
+                        "Vrijwillig: aanvullende zorg, aansprakelijkheid, inboedel, reis en telefoon. Die verzekeringen kies je meestal zelf."
+                    ],
+                    [
+                        "r4",
+                        "Uitzonderingen op regel 1 en regel 2 zijn zeldzaam. Voor de mensen in deze les gelden ze niet."
+                    ]
+                ]
+            },
+            "questions": [
+                {
+                    "id": "verplicht",
+                    "short": "Verplicht voor Noor",
+                    "type": "multi",
+                    "docs": [
+                        "tafel"
+                    ],
+                    "prompt": "Welke verzekeringen moet Noor volgens de wet hebben?",
+                    "legend": "Tik alle verplichte verzekeringen aan.",
+                    "options": [
+                        [
+                            "b",
+                            "Aansprakelijkheidsverzekering"
+                        ],
+                        [
+                            "e",
+                            "Basisverzekering zorg"
+                        ],
+                        [
+                            "d",
+                            "Telefoonverzekering"
+                        ],
+                        [
+                            "a",
+                            "Aanvullende zorgverzekering"
+                        ],
+                        [
+                            "f",
+                            "WA-verzekering scooter"
+                        ],
+                        [
+                            "c",
+                            "Inboedelverzekering"
+                        ]
+                    ],
+                    "correct": [
+                        "e",
+                        "f"
+                    ],
+                    "pointTo": {
+                        "rules": [
+                            "r1",
+                            "r2"
+                        ]
+                    },
+                    "retry": "Lees regel 1 en regel 2. Wat weet je uit de intro over Noor?",
+                    "hint": "Waar woont Noor? En wat staat er op haar naam?",
+                    "explain": "Noor woont in Nederland. Dus moet ze een basisverzekering hebben. Ze heeft ook een scooter op haar naam. Daarvoor moet ze een WA-verzekering hebben. Een uitzondering heeft ze niet. De andere verzekeringen kiest ze zelf.",
+                    "sources": [
+                        "roVerplicht",
+                        "zvw2",
+                        "cakGemoed",
+                        "roMis",
+                        "roWA",
+                        "wam",
+                        "stcrt40148",
+                        "wig"
+                    ]
+                },
+                {
+                    "id": "wa",
+                    "short": "WA voor Sem",
+                    "type": "single",
+                    "docs": [
+                        "tafel"
+                    ],
+                    "prompt": "Moet Sem een WA-verzekering hebben?",
+                    "situ": "Sem, de broer van Noor, is 20. Hij heeft geen scooter, brommer, motor of auto.",
+                    "options": [
+                        [
+                            "c",
+                            "Nee, want die kies je altijd zelf"
+                        ],
+                        [
+                            "a",
+                            "Ja, want iedereen vanaf 18 moet die hebben"
+                        ],
+                        [
+                            "d",
+                            "Nee, want hij heeft geen voertuig"
+                        ],
+                        [
+                            "b",
+                            "Ja, want die hoort bij de basisverzekering"
+                        ]
+                    ],
+                    "correct": "d",
+                    "pointTo": {
+                        "rule": "r2"
+                    },
+                    "retry": "Lees regel 2. Wanneer moet je een WA-verzekering hebben?",
+                    "hint": "Wat staat er op Sems naam?",
+                    "explain": "Een WA-verzekering moet je hebben als er een scooter, brommer, motor of auto op je naam staat. Sem heeft geen voertuig. Dus hoeft hij geen WA-verzekering. Koopt hij later een scooter? Dan moet het wel.",
+                    "sources": [
+                        "roWA",
+                        "wam"
+                    ]
+                },
+                {
+                    "id": "inboedel",
+                    "short": "Spullen op kamers",
+                    "type": "single",
+                    "docs": [
+                        "tafel"
+                    ],
+                    "prompt": "Welke verzekering is dat, en moet Noor die hebben?",
+                    "situ": "In september gaat Noor op kamers. Ze wil dat haar spullen daar verzekerd zijn.",
+                    "options": [
+                        [
+                            "b",
+                            "Een aansprakelijkheidsverzekering, en die kiest ze zelf"
+                        ],
+                        [
+                            "d",
+                            "Een inboedelverzekering, en die kiest ze zelf"
+                        ],
+                        [
+                            "c",
+                            "De basisverzekering zorg, en die is verplicht"
+                        ],
+                        [
+                            "a",
+                            "Een inboedelverzekering, en die is verplicht op kamers"
+                        ]
+                    ],
+                    "correct": "d",
+                    "pointTo": [
+                        {
+                            "doc": "tafel",
+                            "line": "t3"
+                        },
+                        {
+                            "rule": "r3"
+                        }
+                    ],
+                    "retry": "Zoek in de tabel welke verzekering over je spullen gaat. Lees dan regel 3.",
+                    "hint": "Staat die verzekering bij wat je moet hebben, of bij wat je kiest?",
+                    "explain": "Een inboedelverzekering is voor de spullen in je huis. Die is niet verplicht: Noor kiest hem zelf. Gaat ze op kamers? Dan checkt ze of haar spullen daar verzekerd zijn.",
+                    "sources": [
+                        "wig"
+                    ]
+                }
+            ],
+            "digit": "2",
+            "clue": "Het 1e cijfer van het slot: op tafel liggen 6 soorten verzekeringen. Noor woont in Nederland en heeft een scooter op haar naam. Hoeveel daarvan moet ze volgens de regels hebben?",
+            "clueFull": true,
+            "clueDocs": [
+                "tafel",
+                "rules"
+            ],
+            "clueRetry": "Lees regel 1 en regel 2. Tel de verzekeringen die bij Noor passen.",
+            "remember": "Altijd verplicht: de basisverzekering voor zorg. Verplicht met een voertuig op je naam: de WA. De rest kies je zelf.",
+            "teacherNote": "Drie soorten: altijd verplicht (basisverzekering zorg), verplicht in één situatie (WA bij een voertuig op je naam) en vrijwillig (de rest). Uitzonderingen zijn zeldzaam en gelden niet voor Noor. Vraag wie straks op kamers gaat en wat er dan verandert.",
+            "teacherDetail": "Basisverzekering verplicht voor wie in Nederland woont of werkt (Rijksoverheid; Zvw art. 2 lid 1), op elke leeftijd; voor een minderjarige zorgt de ouder met gezag ervoor (Zvw art. 2 lid 3). Uitzonderingen: militaire ambtenaar in werkelijke dienst en wie van de SVB een ontheffing wegens gemoedsbezwaren heeft (Zvw art. 2 lid 2; Rijksoverheid). Zonder ontheffing van de SVB ben je niet gemoedsbezwaard; de ontheffing is persoonlijk en geldt per gezinslid; je betaalt dan een bijdragevervangende belasting en het CAK vergoedt zorgkosten uit je saldo (CAK). Rijksoverheid noemt ook mensen die via een Europese instelling (GSZV) of een internationale organisatie verzekerd zijn: zij hebben geen recht op een Nederlandse basisverzekering. Voor buitenlandse studenten hangt het af van waar ze vandaan komen en wat ze naast hun studie doen. Aanvullende verzekering niet verplicht (Rijksoverheid). WA-verzekering verplicht voor de bezitter en voor wie op het kenteken staat, als het motorrijtuig op de weg staat of rijdt, of op naam staat (WAM art. 2 lid 1); ook bij duurzaam gebruik zonder eigendom (Rijksoverheid; WAM art. 2 lid 2); niet zolang het voertuig bij de RDW geschorst is (WAM art. 2 lid 3). Wie gemoedsbezwaren heeft tegen elke verzekering, kan een vrijstelling krijgen van de minister van Financiën. Je krijgt dan per voertuig een bewijs dat hoogstens een jaar geldt (WAM art. 18 en 19; Stcrt. 2025, 40148). Rijksoverheid noemt auto, motor, scooter, brommer, speedpedelec en snorfiets. Aansprakelijkheid, inboedel en reis zijn niet verplicht (Wijzer in geldzaken, secundair). Bijzondere gevallen met een verplichte aansprakelijkheidsverzekering (bijvoorbeeld bij een jachtakte) zijn niet gecontroleerd. Uitwonende kinderen op de polis van de ouders: per verzekeraar anders; vaak genoemde voorwaarden zijn voltijd studeren, ongehuwd, ingeschreven in Nederland en soms een leeftijdsgrens (twee commerciële pagina's, alleen ter controle gelezen, niet genoemd in de les). Sinds 13 november 2026 noemt de regelbox de uitzonderingen niet meer bij naam: alleen dat ze zeldzaam zijn en niet voor de mensen in de les gelden.",
+            "discuss": [
+                "Wat verandert er aan je verzekeringen als je op kamers gaat?"
+            ]
+        },
+        {
+            "id": "polis",
+            "title": "Valt het onder de polis?",
+            "where": "zaterdag 12 juni 2027",
+            "intro": "Het is juni. Noor woont nog thuis. Ze is verzekerd via de aansprakelijkheidsverzekering van haar ouders. Deze week ging er van alles mis.",
+            "docs": {
+                "avp": {
+                    "type": "contract",
+                    "title": "Voorwaarden aansprakelijkheid, Gezinspakket",
+                    "parties": "Zeelicht Verzekeringen (verzonnen)",
+                    "articles": [
+                        [
+                            "n1",
+                            "Artikel 1. Wat is verzekerd?",
+                            "Ben je aansprakelijk voor schade aan een ander? Dan betalen wij die schade. Het gaat om schade aan mensen en aan spullen van een ander."
+                        ],
+                        [
+                            "n2",
+                            "Artikel 2. Wie is verzekerd?",
+                            "Jij en je partner. Je kinderen die bij je wonen. Je kinderen die niet meer bij je wonen, als ze voltijd studeren. Ze mogen dan niet getrouwd zijn en geen geregistreerd partner hebben."
+                        ],
+                        [
+                            "n3",
+                            "Artikel 3a. Niet verzekerd",
+                            "Schade aan je eigen spullen."
+                        ],
+                        [
+                            "n4",
+                            "Artikel 3b. Niet verzekerd",
+                            "Schade die je met opzet maakt."
+                        ],
+                        [
+                            "n6",
+                            "Artikel 3c. Niet verzekerd",
+                            "Schade die je maakt met een motorvoertuig, zoals een scooter of auto."
+                        ],
+                        [
+                            "n7",
+                            "Artikel 4. Hoeveel betalen wij?",
+                            "Tot € 1.250.000 per gebeurtenis. Je hebt geen eigen risico."
+                        ]
+                    ],
+                    "plain": "Uitsluiting: schade die niet verzekerd is. Opzet: je doet het expres. Per gebeurtenis: per keer dat er iets gebeurt. Motorvoertuig: een voertuig met een motor, zoals een scooter of auto. Casco: een verzekering voor schade aan je eigen voertuig. Eigen risico: het bedrag dat je zelf betaalt als je schade hebt. Voltijd studeren: een studie die de hele week duurt. Geregistreerd partner: een officieel vastgelegde partner, bijna zoals bij een huwelijk."
+                }
+            },
+            "rules": {
+                "title": "Regels",
+                "lines": [
+                    [
+                        "r1",
+                        "Een aansprakelijkheidsverzekering is vrijwillig: je kiest hem zelf. Hij betaalt schade die jij bij een ander maakt. Alleen als jij aansprakelijk bent."
+                    ],
+                    [
+                        "r2",
+                        "Lees ook altijd wat niet verzekerd is. Staat de schade daar? Dan betaalt de verzekering niet."
+                    ],
+                    [
+                        "r3",
+                        "Maak je met een scooter of auto schade bij een ander? Dan betaalt meestal de WA-verzekering van dat voertuig."
+                    ],
+                    [
+                        "r4",
+                        "De WA-verzekering betaalt niet voor je eigen voertuig. Wil je dat verzekeren? Dan kies je ook casco."
+                    ]
+                ]
+            },
+            "questions": [
+                {
+                    "id": "betaalt",
+                    "short": "Wat betaalt de verzekering",
+                    "type": "multi",
+                    "docs": [
+                        "avp"
+                    ],
+                    "prompt": "Voor welke schade betaalt de aansprakelijkheidsverzekering?",
+                    "situ": "In alle vier de gevallen is het Noors schuld.",
+                    "legend": "Tik alles aan wat de verzekering betaalt.",
+                    "options": [
+                        [
+                            "c",
+                            "Noor stoot bij Daan thuis zijn laptop van tafel. Ze lette niet op."
+                        ],
+                        [
+                            "a",
+                            "Noor laat haar telefoon vallen. Het scherm van die telefoon breekt."
+                        ],
+                        [
+                            "d",
+                            "Noor fietst tegen een geparkeerde auto. De auto krijgt een deuk."
+                        ],
+                        [
+                            "b",
+                            "Noor schopt uit boosheid tegen de fiets van Daan. Ze doet het expres."
+                        ]
+                    ],
+                    "correct": [
+                        "c",
+                        "d"
+                    ],
+                    "pointTo": {
+                        "doc": "avp",
+                        "lines": [
+                            "n1",
+                            "n3",
+                            "n4"
+                        ]
+                    },
+                    "retry": "Lees artikel 1. Ga dan bij elk geval na: staat het ook in artikel 3?",
+                    "hint": "Leg elk geval naast artikel 3a, 3b en 3c. Past het ergens bij?",
+                    "explain": "De laptop en de auto zijn van een ander. Noor is aansprakelijk, dus betaalt de verzekering. Haar telefoon valt onder artikel 3a. De fiets schopte ze expres: artikel 3b. In de wet staat ook een regel over opzet. Die schade hoeft een verzekeraar niet te vergoeden, tenzij de polis iets anders zegt.",
+                    "sources": [
+                        "bw6162",
+                        "bw7952",
+                        "wig"
+                    ]
+                },
+                {
+                    "id": "daan",
+                    "short": "Daan zonder verzekering",
+                    "type": "single",
+                    "docs": [],
+                    "prompt": "Wat klopt?",
+                    "situ": "Daan is 19 en woont op kamers. Hij heeft geen aansprakelijkheidsverzekering. Hij stoot per ongeluk de telefoon van zijn huisgenoot kapot. Het is zijn schuld.",
+                    "options": [
+                        [
+                            "c",
+                            "De huisgenoot betaalt zelf: Daan is niet verzekerd"
+                        ],
+                        [
+                            "d",
+                            "Daan betaalt zelf: die verzekering is vrijwillig"
+                        ],
+                        [
+                            "a",
+                            "Daan krijgt een boete: die verzekering is verplicht"
+                        ],
+                        [
+                            "b",
+                            "De zorgverzekering van Daan betaalt de schade"
+                        ]
+                    ],
+                    "correct": "d",
+                    "pointTo": {
+                        "rule": "r1"
+                    },
+                    "retry": "Lees regel 1. Moet Daan die verzekering hebben? En wie maakte de schade?",
+                    "hint": "Wie is aansprakelijk? En wie betaalt als er geen verzekering is?",
+                    "explain": "Een aansprakelijkheidsverzekering is niet verplicht, en Daan heeft er geen. Hij is aansprakelijk. Dus betaalt hij de schade zelf.",
+                    "sources": [
+                        "bw6162",
+                        "wig"
+                    ]
+                },
+                {
+                    "id": "scooter",
+                    "short": "Scooter tegen auto",
+                    "type": "single",
+                    "docs": [
+                        "avp"
+                    ],
+                    "prompt": "Welke verzekering betaalt de schade aan de auto?",
+                    "situ": "Noor rijdt met haar scooter tegen een geparkeerde auto. Het is haar schuld.",
+                    "options": [
+                        [
+                            "b",
+                            "De inboedelverzekering van haar ouders"
+                        ],
+                        [
+                            "d",
+                            "De WA-verzekering van haar scooter"
+                        ],
+                        [
+                            "c",
+                            "Geen verzekering: Noor betaalt alles zelf"
+                        ],
+                        [
+                            "a",
+                            "De aansprakelijkheidsverzekering van haar ouders"
+                        ]
+                    ],
+                    "correct": "d",
+                    "pointTo": [
+                        {
+                            "doc": "avp",
+                            "line": "n6"
+                        },
+                        {
+                            "rule": "r3"
+                        }
+                    ],
+                    "retry": "Waarmee rijdt Noor? Zoek dat woord in artikel 3 en in de regels.",
+                    "hint": "Zoek in de regels: wat staat er over schade met een scooter of auto?",
+                    "explain": "Schade met een scooter staat in artikel 3c. Die schade betaalt de WA-verzekering van de scooter. De schade aan haar eigen scooter betaalt Noor zelf. Of een cascoverzekering, als ze die heeft.",
+                    "sources": [
+                        "roWA",
+                        "wam",
+                        "wig"
+                    ]
+                }
+            ],
+            "digit": "3",
+            "clue": "Het 2e cijfer van het slot: welk artikelnummer staat voor 'Niet verzekerd'? Typ alleen het cijfer.",
+            "clueFull": true,
+            "clueDocs": [
+                "avp"
+            ],
+            "clueRetry": "Zoek de stukken die met 'Niet verzekerd' beginnen. Welk artikelnummer staat ervoor?",
+            "remember": "Lees altijd twee dingen: wat is verzekerd, en wat is niet verzekerd. Een aansprakelijkheidsverzekering is voor schade bij een ander. Je kiest hem zelf.",
+            "teacherNote": "Vraag waarom een uitsluiting in artikel 3 voorgaat op artikel 1.",
+            "teacherDetail": "Een aansprakelijkheidsverzekering betaalt alleen als je aansprakelijk bent: bij een onrechtmatige daad die je kan worden toegerekend (BW 6:162). Is niemand iets te verwijten, dan hoeft niemand te betalen en betaalt ook de verzekering niet. Vanaf 14 jaar kun je zelf aansprakelijk zijn (BW 6:164); voor 14- en 15-jarigen zijn de ouders ook aansprakelijk, tenzij hun niets te verwijten is (BW 6:169 lid 2). Opzet: \"De verzekeraar vergoedt geen schade aan de verzekerde die de schade met opzet of door roekeloosheid heeft veroorzaakt\" (BW 7:952); dit is regelend recht, dus een polis kan het anders regelen. Schade met een motorrijtuig valt onder de WA (WAM art. 3 lid 1); schade aan de bestuurder zelf hoeft de WA niet te dekken (WAM art. 4 lid 1). Eigen schade: casco (Wijzer in geldzaken). Echte polissen dekken geleende of gehuurde spullen soms wel, soms tot een bedrag: dat is niet gecontroleerd en staat daarom niet in de les.",
+            "discuss": [
+                "Je leent iets van een vriend en het gaat kapot. Wie betaalt, en hoe spreek je dat af?"
+            ]
+        },
+        {
+            "id": "risico",
+            "title": "Eigen risico rekenen",
+            "where": "maandag 6 september 2027",
+            "intro": "Noor woont nu op haar kamer aan de Kadeweg. Ze kijkt in Mijn Wadlicht naar haar zorgkosten van 2027. Ze heeft alleen het verplicht eigen risico. Ook koopt ze een nieuwe telefoon.",
+            "docs": {
+                "zorg": {
+                    "type": "table",
+                    "title": "Mijn Wadlicht: je zorgkosten in 2027 tot nu toe",
+                    "from": "Zorgverzekeraar Wadlicht (verzonnen)",
+                    "head": [
+                        "Datum",
+                        "Zorg",
+                        "Kosten"
+                    ],
+                    "rows": [
+                        [
+                            "z1",
+                            "9 februari",
+                            "Huisarts: consult",
+                            "€ 13"
+                        ],
+                        [
+                            "z2",
+                            "3 april",
+                            "Spoedeisende hulp in het ziekenhuis: gebroken pols",
+                            "€ 260"
+                        ],
+                        [
+                            "z3",
+                            "22 juni",
+                            "Ziekenhuis: afspraak bij de huidspecialist",
+                            "€ 210"
+                        ],
+                        [
+                            "z4",
+                            "17 juli",
+                            "Huisartsenpost: oorontsteking",
+                            "€ 95"
+                        ]
+                    ],
+                    "note": "Alle zorg was nodig, met een verwijzing als dat moest. Alles komt uit de basisverzekering. Wadlicht rekent beide ziekenhuisbehandelingen volledig mee voor het eigen risico. Er gelden voor deze behandelingen geen extra uitzonderingen. De kosten zijn het hele bedrag per keer.",
+                    "plain": "Eigen risico: het deel van je zorgkosten dat je zelf betaalt. Premie: wat je verzekering kost. Spoedeisende hulp: de afdeling van het ziekenhuis voor spoed. Huisartsenpost: de huisarts 's avonds, 's nachts en in het weekend. Huidspecialist: een arts in het ziekenhuis voor je huid."
+                },
+                "tel": {
+                    "type": "listing",
+                    "site": "telefoonwinkel-zeestad.example (verzonnen)",
+                    "title": "Telefoonverzekering bij je nieuwe telefoon",
+                    "price": "€ 100 per jaar",
+                    "facts": [
+                        [
+                            "f1",
+                            "Wat is verzekerd?",
+                            "Schade aan je telefoon, zoals een kapot scherm"
+                        ],
+                        [
+                            "f2",
+                            "Diefstal",
+                            "niet verzekerd"
+                        ],
+                        [
+                            "f3",
+                            "Eigen risico",
+                            "geen"
+                        ]
+                    ],
+                    "plain": "Verwacht schadebedrag: de kans op schade keer het bedrag van de schade."
+                }
+            },
+            "rules": {
+                "title": "Regels",
+                "lines": [
+                    [
+                        "r1",
+                        "Ben je 18 of ouder? Dan betaal je de eerste zorgkosten uit de basisverzekering zelf: het verplicht eigen risico."
+                    ],
+                    [
+                        "r2",
+                        "In 2027 is het verplicht eigen risico € 400 per jaar."
+                    ],
+                    [
+                        "r3",
+                        "Voor een bezoek aan de huisarts of de huisartsenpost betaal je geen eigen risico. Ook niet voor verloskundige en kraamzorg."
+                    ],
+                    [
+                        "r4",
+                        "Voor zorg in het ziekenhuis betaal je meestal wel eigen risico, zoals bij de spoedeisende hulp of een specialist."
+                    ],
+                    [
+                        "r5",
+                        "Je kunt € 100 tot € 500 vrijwillig eigen risico erbij kiezen, in stappen van € 100. Dan krijg je premiekorting."
+                    ]
+                ]
+            },
+            "questions": [
+                {
+                    "id": "wadlicht",
+                    "short": "Wadlicht betaalt",
+                    "type": "number",
+                    "unit": "€",
+                    "docs": [
+                        "zorg"
+                    ],
+                    "prompt": "Hoeveel betaalt Wadlicht van de twee ziekenhuisrekeningen?",
+                    "correct": 70,
+                    "pointTo": {
+                        "rules": [
+                            "r2",
+                            "r3",
+                            "r4"
+                        ]
+                    },
+                    "retry": "Welke rijen vallen onder regel 4? Tel die op. Hoeveel daarvan betaalt Noor zelf volgens regel 2?",
+                    "hint": "Eerst: hoeveel kosten de rijen onder regel 4 samen?",
+                    "explain": "Voor de huisarts en de huisartsenpost betaalt Noor geen eigen risico. Het ziekenhuis kost € 260 + € 210 = € 470. Daarvan betaalt Noor zelf € 400, haar verplicht eigen risico. De rest, € 70, betaalt Wadlicht.",
+                    "sources": [
+                        "stcrt34372",
+                        "roPrins",
+                        "zvw19",
+                        "bzv217",
+                        "roER",
+                        "roMis"
+                    ]
+                },
+                {
+                    "id": "vrijwillig",
+                    "short": "Vrijwillig eigen risico",
+                    "type": "single",
+                    "docs": [
+                        "zorg"
+                    ],
+                    "prompt": "Wat betaalt ze dan in 2027 in totaal meer of minder dan nu? Tel eigen risico en premie mee.",
+                    "situ": "Stel: Noor had € 500 vrijwillig extra gekozen en kreeg € 20 korting per maand. Haar ziekenhuisrekeningen zijn samen € 470. Die tellen ook mee voor het vrijwillig eigen risico. Er komt in 2027 geen zorg meer bij.",
+                    "options": [
+                        [
+                            "b",
+                            "€ 240 minder"
+                        ],
+                        [
+                            "c",
+                            "€ 310 minder"
+                        ],
+                        [
+                            "d",
+                            "€ 170 minder"
+                        ],
+                        [
+                            "a",
+                            "€ 70 meer"
+                        ]
+                    ],
+                    "correct": "d",
+                    "pointTo": [
+                        {
+                            "rule": "r5"
+                        },
+                        {
+                            "situ": "kreeg € 20 korting per maand"
+                        }
+                    ],
+                    "retry": "Reken twee dingen uit: hoeveel meer eigen risico, en hoeveel korting in 12 maanden.",
+                    "hint": "Stap 1: met € 900 eigen risico betaalt Noor de € 470 zelf. Dat is € 70 meer dan nu. Stap 2: de korting is 12 keer € 20.",
+                    "explain": "Met € 900 eigen risico betaalt Noor de € 470 helemaal zelf: € 70 meer dan nu. De korting is 12 × € 20 = € 240. Samen betaalt ze € 170 minder. Met een grote ziekenhuisrekening betaal je tot € 900. Dan is het € 260 duurder.",
+                    "sources": [
+                        "zvw20",
+                        "roER",
+                        "sylG1",
+                        "sylVwo"
+                    ]
+                },
+                {
+                    "id": "verwacht",
+                    "short": "Verwacht schadebedrag",
+                    "type": "number",
+                    "unit": "€",
+                    "docs": [
+                        "tel"
+                    ],
+                    "prompt": "Wat is het verwachte schadebedrag per jaar, zonder verzekering?",
+                    "situ": "Stel: de kans dat Noors telefoon in een jaar kapotgaat, is 1 op 10. Een reparatie kost dan € 250.",
+                    "correct": 25,
+                    "pointTo": {
+                        "plain": "de kans op schade keer het bedrag van de schade"
+                    },
+                    "retry": "Lees bij Moeilijke woorden wat een verwacht schadebedrag is.",
+                    "hint": "1 op 10 is hetzelfde als 10 procent.",
+                    "explain": "10 procent van € 250 is € 25 per jaar. De premie is € 100: meer dan de verwachte schade. Bij echte verzekeringen kan dat verschil anders zijn. Met een verzekering betaal je voor zekerheid. Of je dat wilt, hangt af van hoe erg jij risico vindt. En of je € 250 zelf kunt betalen.",
+                    "sources": [
+                        "sylG1",
+                        "wig"
+                    ]
+                }
+            ],
+            "digit": "4",
+            "clue": "Het 3e cijfer van het slot: de telefoonverzekering kost € 100 per jaar. Het verwachte schadebedrag is € 25 per jaar. Hoeveel keer zo hoog is de premie?",
+            "clueFull": true,
+            "clueDocs": [
+                "tel"
+            ],
+            "clueRetry": "Deel de premie door het verwachte schadebedrag.",
+            "remember": "Voor een bezoek aan de huisarts betaal je geen eigen risico, voor het ziekenhuis meestal wel. Een hoger eigen risico geeft korting, maar je loopt meer risico.",
+            "teacherNote": "Laat een tweetal zijn som hardop voorrekenen. Het verplicht eigen risico 2027 is € 400. De bedragen zijn klein gehouden, zodat het rekenen eenvoudig blijft. Een echte ziekenhuisrekening is vaak hoger dan het hele eigen risico.",
+            "teacherDetail": "Antwoord op de extra rekenvraag: € 640. Zonder vrijwillig eigen risico betaal je hoogstens € 400. Met € 500 extra betaal je tot € 900, min € 240 korting. Bij € 640 zorgkosten is dat € 640 min € 240 = € 400: even duur. Bij meer zorgkosten is het vrijwillig eigen risico duurder, bij minder goedkoper. Verplicht eigen risico vanaf 18 jaar per kalenderjaar (Zvw art. 19 lid 1); voor 2027 vastgesteld op € 400 (Stcrt. 2026, 34372); in 2026 € 385. Plannen voor latere jaren staan nog niet vast. Buiten het verplicht eigen risico (Bzv art. 2.17 lid 1): verloskundige zorg en kraamzorg, de NIPT, huisartsenzorg (ook de huisartsenpost, Rijksoverheid), multidisciplinaire eerstelijnszorg met huisartsenzorg (ketenzorg), advies dat de huisarts vraagt, de gecombineerde leefstijlinterventie, zorg aan donoren na de periode van art. 2.5, vervoer bij donatie, wijkverpleging (art. 2.10). Onderzoek in een lab na een huisartsbezoek kan wel van je eigen risico af gaan (Rijksoverheid). De spoedeisende hulp valt vanaf 18 onder het eigen risico; zonder noodzaak of verwijzing betaal je de kosten zelf (Rijksoverheid). De verzekeraar kan zorgaanbieders, programma's, medicijnen en hulpmiddelen uitsluiten van het eigen risico (Bzv art. 2.17 lid 2). Rekeningen tellen mee als de verzekeraar ze vóór 31 december van het jaar erna ontvangt (Zvw art. 19 lid 4; Bzv art. 2.17 lid 3). Vrijwillig eigen risico € 100 tot € 500 in stappen van € 100, met premiekorting die de verzekeraar in zijn modelovereenkomst zet (Zvw art. 20). Begint of eindigt je verzekering niet op 1 januari, dan geldt een deel van het eigen risico naar het aantal dagen (Zvw art. 22). Je kunt bij je verzekeraar een betalingsregeling vragen om het eigen risico in termijnen te betalen (Rijksoverheid). Onder 18 geen eigen risico (Rijksoverheid). Waarom een eigen risico: de premie blijft lager en je wordt bewuster van de kosten (Rijksoverheid), in economietaal: een middel tegen moral hazard (syllabus G2.3).",
+            "discuss": [
+                "Extra rekenvraag voor snelle tweetallen: Noor kiest € 500 vrijwillig eigen risico en krijgt € 240 korting per jaar. Bij welke zorgkosten is dat even duur als niet kiezen?"
+            ]
+        },
+        {
+            "id": "melden",
+            "title": "Schade melden",
+            "where": "vrijdag 1 oktober 2027",
+            "intro": "Noor heeft sinds 1 september een eigen inboedelverzekering voor haar kamer. Op vrijdag 1 oktober komt ze terug op haar kamer aan de Kadeweg. Haar kamerdeur is opengebroken. Haar laptop is weg.",
+            "docs": {
+                "blad": {
+                    "type": "table",
+                    "title": "Polisblad Kamerpolis",
+                    "from": "Zeelicht Verzekeringen (verzonnen)",
+                    "rows": [
+                        [
+                            "b1",
+                            "Verzekerd adres",
+                            "Kadeweg 21, Zeestad"
+                        ],
+                        [
+                            "b2",
+                            "Ingangsdatum",
+                            "1 september 2027"
+                        ],
+                        [
+                            "b3",
+                            "Eigen risico",
+                            "€ 50 per schade"
+                        ]
+                    ],
+                    "plain": "Ingangsdatum: de dag waarop je verzekering begint."
+                },
+                "kvw": {
+                    "type": "contract",
+                    "title": "Voorwaarden Kamerpolis (stukje)",
+                    "parties": "Zeelicht Verzekeringen (verzonnen)",
+                    "articles": [
+                        [
+                            "k1",
+                            "Artikel 1. Wat is verzekerd?",
+                            "Je spullen op het verzekerde adres op het polisblad."
+                        ],
+                        [
+                            "k2",
+                            "Artikel 2. Diefstal",
+                            "Wij betalen bij diefstal als de dief is binnengekomen door braak. Bijvoorbeeld: je deur of raam is opengebroken."
+                        ],
+                        [
+                            "k3",
+                            "Artikel 3. Schade melden",
+                            "Meld schade zo snel als je kunt. Doe het uiterlijk 7 dagen na de dag waarop je de schade ontdekt."
+                        ],
+                        [
+                            "k4",
+                            "Artikel 4. Wat stuur je mee bij diefstal?",
+                            "Een kopie van je aangifte bij de politie. Foto's van de braakschade. De aankoopbon. Heb je die niet meer? Stuur dan een bankafschrift van de aankoop."
+                        ]
+                    ],
+                    "plain": "Braak: iemand breekt een deur of raam open om binnen te komen. Aangifte: je meldt bij de politie dat er iets strafbaars is gebeurd. Bankafschrift: een overzicht van je bank waarop de betaling staat. Uiterlijk: niet later dan."
+                },
+                "formulier": {
+                    "type": "table",
+                    "title": "Schadeformulier, ingevuld door Noor",
+                    "from": "Zeelicht Verzekeringen (verzonnen)",
+                    "rows": [
+                        [
+                            "s1",
+                            "Ontdekt op",
+                            "vrijdag 1 oktober 2027"
+                        ],
+                        [
+                            "s2",
+                            "Wat is er gebeurd?",
+                            "Mijn kamerdeur was opengebroken. Mijn laptop is weg."
+                        ],
+                        [
+                            "s3",
+                            "Wat is weg?",
+                            "Laptop, gekocht in augustus 2027 voor € 650"
+                        ],
+                        [
+                            "s4",
+                            "Aangifte bij de politie",
+                            "nog niet gedaan"
+                        ],
+                        [
+                            "s5",
+                            "Foto's van de braakschade",
+                            "ja, 3 foto's van de deur"
+                        ],
+                        [
+                            "s6",
+                            "Aankoopbon",
+                            "kwijt. Ik betaalde met mijn bankpas."
+                        ]
+                    ],
+                    "plain": "Misleiden: iemand expres iets laten geloven dat niet waar is."
+                }
+            },
+            "rules": {
+                "title": "Regels",
+                "lines": [
+                    [
+                        "r1",
+                        "In de wet staat: meld schade zo snel als je redelijkerwijs kunt. Dat is zo snel als iemand dat van jou mag verwachten. Je polis kan een termijn noemen."
+                    ],
+                    [
+                        "r2",
+                        "Geef je verzekeraar ook de informatie en papieren die hij nodig heeft."
+                    ],
+                    [
+                        "r3",
+                        "Meld je te laat, of stuur je iets niet? Dan kan de verzekeraar minder betalen als hij daardoor schade heeft. Soms krijg je dan niets."
+                    ],
+                    [
+                        "r4",
+                        "Lieg je om de verzekeraar te misleiden? Dan kun je je recht op geld voor die schade verliezen."
+                    ]
+                ]
+            },
+            "questions": [
+                {
+                    "id": "termijn",
+                    "short": "Uiterlijk melden",
+                    "type": "single",
+                    "docs": [
+                        "kvw"
+                    ],
+                    "prompt": "Uiterlijk wanneer meldt Noor de schade, volgens haar polis?",
+                    "options": [
+                        [
+                            "d",
+                            "Vrijdag 8 oktober 2027"
+                        ],
+                        [
+                            "a",
+                            "Vrijdag 1 oktober 2027, de dag zelf"
+                        ],
+                        [
+                            "c",
+                            "Maandag 1 november 2027"
+                        ],
+                        [
+                            "b",
+                            "Donderdag 7 oktober 2027"
+                        ]
+                    ],
+                    "correct": "d",
+                    "pointTo": {
+                        "doc": "kvw",
+                        "line": "k3"
+                    },
+                    "retry": "Lees artikel 3. Vanaf welke dag tel je de 7 dagen?",
+                    "hint": "Op 1 oktober ontdekt Noor de schade. Tel vanaf die dag 7 dagen verder.",
+                    "explain": "Artikel 3 zegt: uiterlijk 7 dagen na de dag waarop je de schade ontdekt. Dat is vrijdag 8 oktober. Dit is de termijn van deze polis. Ben je te laat? Dan verlies je niet vanzelf je geld. Wacht toch niet tot de laatste dag. De wet zegt: zo snel als je redelijkerwijs kunt.",
+                    "sources": [
+                        "bw7941"
+                    ]
+                },
+                {
+                    "id": "bewijs",
+                    "short": "Wat moet nog",
+                    "type": "multi",
+                    "docs": [
+                        "kvw",
+                        "formulier"
+                    ],
+                    "prompt": "Wat moet Noor nog doen voordat ze het formulier opstuurt?",
+                    "legend": "Tik alles aan wat nog moet.",
+                    "options": [
+                        [
+                            "d",
+                            "Een bankafschrift van de aankoop meesturen"
+                        ],
+                        [
+                            "b",
+                            "Een brief van haar ouders meesturen"
+                        ],
+                        [
+                            "c",
+                            "Aangifte doen bij de politie en een kopie meesturen"
+                        ],
+                        [
+                            "a",
+                            "Foto's maken van de opengebroken deur"
+                        ]
+                    ],
+                    "correct": [
+                        "c",
+                        "d"
+                    ],
+                    "pointTo": [
+                        {
+                            "doc": "kvw",
+                            "line": "k4"
+                        },
+                        {
+                            "doc": "formulier",
+                            "lines": [
+                                "s4",
+                                "s5",
+                                "s6"
+                            ]
+                        }
+                    ],
+                    "retry": "Leg artikel 4 naast het formulier. Wat vraagt artikel 4 dat Noor nog niet heeft?",
+                    "hint": "Ga artikel 4 punt voor punt langs.",
+                    "explain": "Artikel 4 vraagt om drie dingen. De foto's heeft Noor al. De aangifte moet ze nog doen. De bon is kwijt, dus stuurt ze een bankafschrift. Een brief van haar ouders is niet nodig.",
+                    "sources": [
+                        "bw7941"
+                    ]
+                },
+                {
+                    "id": "eerlijk",
+                    "short": "Hoger bedrag opschrijven",
+                    "type": "single",
+                    "docs": [
+                        "formulier"
+                    ],
+                    "prompt": "Mag Noor dat doen?",
+                    "situ": "Een vriend zegt: 'Schrijf op dat je laptop € 1.200 kostte. Dan krijg je meer.' Hij kostte € 650.",
+                    "options": [
+                        [
+                            "a",
+                            "Ja, want een verzekeraar betaalt toch nooit alles"
+                        ],
+                        [
+                            "c",
+                            "Nee, maar als het uitkomt, krijgt ze alles vergoed"
+                        ],
+                        [
+                            "b",
+                            "Ja, als Noor het later aan de verzekeraar vertelt"
+                        ],
+                        [
+                            "d",
+                            "Nee, want dan kan ze haar recht op geld verliezen"
+                        ]
+                    ],
+                    "correct": "d",
+                    "pointTo": {
+                        "rule": "r4"
+                    },
+                    "retry": "Lees regel 4. Waarom wil de vriend een hoger bedrag opschrijven?",
+                    "hint": "Wat betekent misleiden bij Moeilijke woorden?",
+                    "explain": "Een hoger bedrag opschrijven om meer geld te krijgen, is misleiden. Dan kan je hele recht op geld voor die schade vervallen. Hoeveel je dan nog krijgt, hangt af van hoe erg de leugen is. Vul dus altijd de echte prijs in. Bij een eerlijke melding haalt Zeelicht er € 50 eigen risico af.",
+                    "sources": [
+                        "bw7941",
+                        "bw7943"
+                    ]
+                }
+            ],
+            "digit": "8",
+            "clue": "Het 4e cijfer van het slot: stel, je ontdekt schade op 1 augustus. Je moet melden uiterlijk 7 dagen na de dag van ontdekken. Welke dag in augustus is dat?",
+            "clueFull": true,
+            "clueDocs": [
+                "kvw"
+            ],
+            "clueRetry": "Tel 7 dagen op bij 1 augustus.",
+            "remember": "Meld schade snel, stuur het bewijs mee en vul alles eerlijk in.",
+            "teacherNote": "Vraag waarom de polis een termijn noemt, terwijl de wet zegt: zo snel als redelijkerwijs kan.",
+            "teacherDetail": "Meldingsplicht: \"zo spoedig als redelijkerwijs mogelijk is\" (BW 7:941 lid 1); inlichtingen en bescheiden geven \"binnen redelijke termijn\" (lid 2). Niet nagekomen: de verzekeraar kan de uitkering verminderen met de schade die hij daardoor lijdt (lid 3); verval van het hele recht kan alleen worden bedongen als de verzekeraar \"daardoor in een redelijk belang is geschaad\" (lid 4). Misleiden met opzet: het recht vervalt, behalve voor zover de misleiding dat niet rechtvaardigt (lid 5). Dat geldt ook als je met dat opzet te laat meldt of iets niet stuurt (lid 5 verwijst naar lid 1 en 2). Van lid 1, 2, 4 en 5 mag een polis niet ten nadele van de verzekerde afwijken (BW 7:943 lid 2). Een vordering op de verzekeraar verjaart na drie jaar (BW 7:942 lid 1). Bij het afsluiten moet je eerlijk zijn over feiten die de verzekeraar wil weten (mededelingsplicht, BW 7:928); met een vragenlijst gaat het om de gestelde vragen (lid 6); de gevolgen staan in BW 7:930. De bereddingsplicht: doe wat redelijk is om schade te beperken (BW 7:957). Klachten over een verzekeraar: de pagina's van Kifid en de politie konden niet worden gelezen (zie Onzeker); daarom noemt de les geen klachtroute en geen aangifteprocedure.",
+            "discuss": [
+                "Waarom is eerlijk invullen ook in je eigen belang?"
+            ]
+        }
+    ],
+    "debrief": [
+        "Welke verzekering verraste je: omdat hij verplicht is, of juist niet?",
+        "Wat zou jij op een polis van thuis willen nakijken?",
+        "Wanneer zou jij een hoger eigen risico kiezen, en wanneer niet?",
+        "Extra rekenvraag: Noor kiest € 500 vrijwillig eigen risico en krijgt € 240 korting per jaar. Bij welke zorgkosten is dat even duur als niet kiezen?"
+    ],
+    "plan": {
+        "intro": "Kies één ding dat je gaat checken. Zet er een moment bij.",
+        "when": [
+            "ik vandaag thuis ben",
+            "het weekend is",
+            "ik 18 word"
+        ],
+        "then": [
+            "vraag ik of ik via de aansprakelijkheidsverzekering van thuis verzekerd ben",
+            "lees ik op een polis van thuis wat er bij 'Wie is verzekerd' staat",
+            "zoek ik op hoe hoog het verplicht eigen risico is"
+        ],
+        "within": [
+            "een dag",
+            "een week",
+            "twee weken"
+        ]
+    },
+    "slip": {
+        "title": "Mijn verzekeringscheck",
+        "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+        "fields": [
+            {
+                "label": "Ik woon nu:",
+                "hint": "thuis / op kamers / anders (omcirkel)",
+                "lines": 0
+            },
+            {
+                "label": "Ik ben 18, of ik word 18 in de maand:",
+                "lines": 1
+            },
+            {
+                "label": "Ben ik verzekerd via de aansprakelijkheidsverzekering van thuis?",
+                "hint": "ja / nee / weet ik niet (omcirkel). Zo check ik dat:",
+                "lines": 1
+            },
+            {
+                "label": "Ga ik op kamers? Dan check ik of mijn spullen daar verzekerd zijn:",
+                "hint": "ja / nee / nog niet nodig (omcirkel)",
+                "lines": 0
+            },
+            {
+                "label": "Staat er straks een scooter, brommer, motor of auto op mijn naam? Dan is een WA-verzekering bijna altijd verplicht:",
+                "hint": "geregeld / nog regelen (omcirkel)",
+                "lines": 0
+            },
+            {
+                "label": "Eén vraag die ik stel aan iemand thuis of aan mijn mentor:",
+                "lines": 2
+            }
+        ],
+        "footer": "Regels: Rijksoverheid.nl (zorgverzekering, WA-verzekering). Bij je eigen polis: lees 'Wie is verzekerd' en 'Wat is niet verzekerd'."
+    },
+    "teacher": {
+        "audience": [
+            "Voor havo 4 en 5 en vwo 5 en 6. Kamer 3 oefent economie (domein G, Risico en informatie). De andere kamers gaan over wat je regelt als je 18 wordt.",
+            "Gecontroleerd op 1 december 2026. Het verplicht eigen risico voor 2027 is € 400 (Staatscourant, 30 september 2026). Het verhaal speelt in 2027: gebruik de les in het schooljaar 2026-2027.",
+            "Deze les raadt geen verzekering en geen verzekeraar aan. Wat je verzekert, kies je zelf."
+        ],
+        "goal": "1. De leerling kan drie soorten verzekeringen uit elkaar houden: altijd verplicht (de basisverzekering voor zorg), verplicht in één situatie (een WA-verzekering voor een scooter, brommer, motor of auto op je naam) en vrijwillig (zoals aansprakelijkheid, inboedel en reis), en kan zeggen waarvoor zo'n verzekering is. 2. De leerling kan in voorwaarden opzoeken wat verzekerd is en wat niet, en zo zeggen of schade gedekt is. 3. De leerling kan uitrekenen wat de verzekeraar betaalt boven het verplicht eigen risico van 2027, een vrijwillig eigen risico afwegen tegen premiekorting, en een verwacht schadebedrag berekenen. 4. De leerling weet hoe je schade meldt: op tijd, met bewijs en eerlijk.",
+        "plan": [
+            {
+                "from": 0,
+                "to": 2,
+                "title": "Klassikale start",
+                "text": "Laat de tweetallen hun apparaat aanzetten en de link openen vóór de bel. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Welke verzekeringen ken je? Welke moet je hebben, en welke kies je zelf? Schrijf kort op het bord wat de klas al weet. Zo begint iedereen met dezelfde basis. De startcheck gaat daarna snel. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+            },
+            {
+                "from": 2,
+                "to": 4,
+                "title": "Uitleg en inloggen",
+                "text": "Zet de link vooraf in Magister, Teams of Classroom (dat is echt nodig) en zet de klascode op het bord voordat de les begint. Zeg: de verhalen, de polissen en de bedragen zijn verzonnen. De wet is echt. In een echte polis kan het anders staan. Deze les raadt geen verzekering aan. Leerlingen werken met z’n tweeën op één scherm. Deel de papiertjes \"Mijn verzekeringscheck\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+            },
+            {
+                "from": 4,
+                "to": 6,
+                "title": "Startcheck",
+                "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+            },
+            {
+                "from": 6,
+                "to": 28,
+                "title": "Escape",
+                "text": "Start de klastimer. Hebt u 50 minuten of meer? Kies dan de timer van 30 minuten. Leg rekenmachines klaar of sta de rekenmachine op het apparaat toe. Tweetallen spelen alle vier kamers (minder kamers kiezen kan niet) en schrijven elk cijfer op. Klaar vóór de tijd? Laat ze de vragen op hun eindscherm bespreken, met de extra rekenvraag (antwoord: € 640). Zeg niet wat slim is."
+            },
+            {
+                "at": 28,
+                "title": "Stop",
+                "text": "Op minuut 28 (met de timer van 30 minuten: minuut 36) stopt iedereen, ook wie nog niet klaar is. Niet elk tweetal haalt kamer 4; dat is niet erg. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Later begonnen? Stop toch op die minuut, ook als de klastimer nog loopt."
+            },
+            {
+                "from": 28,
+                "to": 31,
+                "title": "Eindcheck",
+                "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+            },
+            {
+                "from": 31,
+                "to": 39,
+                "title": "Nabespreken",
+                "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Haalde de klas kamer 4 niet? Doe kamer 4 samen op het bord (Naar het leerlingscherm), daarna het papiertje."
+            },
+            {
+                "from": 39,
+                "to": 44,
+                "title": "Mijn verzekeringscheck",
+                "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+            },
+            {
+                "from": 44,
+                "to": 45,
+                "title": "Reserve",
+                "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28 (timer 30 minuten: minuut 36)."
+            }
+        ],
+        "materials": [
+            "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+            "pen en papier voor de cijfers",
+            "een digibord of beamer",
+            "een rekenmachine voor kamer 3 (mag)",
+            "één papiertje \"Mijn verzekeringscheck\" per leerling (vooraf geprint, als u het gebruikt)"
+        ],
+        "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+        "care": [
+            "Niet iedereen woont bij ouders of heeft thuis verzekeringen. Niet elk gezin heeft een aansprakelijkheids- of inboedelverzekering. Dat is geen fout. Laat niemand vertellen hoe het thuis zit. Het papiertje is van de leerling: niet inleveren.",
+            "Deze les raadt geen verzekering en geen verzekeraar aan. Zeg niet wat slim is. Of je je verzekert, hangt af van je geld en van hoe erg je een risico vindt.",
+            "Vraag niet naar zorgkosten of ziektes van leerlingen. Kamer 3 gaat over Noor.",
+            "Veel leerlingen zijn nog geen 18. Voor hen geldt nog geen eigen risico. Zeg erbij dat kamer 3 vooruitkijkt.",
+            "Alleen voor de economiedocent: kamer 3 oefent het verwachte schadebedrag en de afweging tussen eigen risico en premiekorting. Het eigen risico is ook een middel tegen moral hazard. Kamer 1 past bij averechtse selectie: een verplichte verzekering gaat die tegen. Havo 2027: G1.1, G1.4, G2.2 en G2.3. Vwo 2027 (conceptsyllabus): G4.1, G4.2, G4.4 en G4.5. Bij vwo 6 is de winst tussen startcheck en eindcheck vaak klein. Kijk vooral naar vraag 3.",
+            "Kamer 4 gaat over een inbraak. Heeft een leerling dat meegemaakt? Laat die leerling zelf kiezen of hij meedoet."
+        ],
+        "faq": [
+            {
+                "q": "Ik lees ergens nog € 385. Wat klopt?",
+                "a": "De officiële regeling in de Staatscourant zegt € 400 voor 2027 (Stcrt. 2026, 34372). Die geldt. € 385 was het bedrag van 2026. In 2027 is het hoogste eigen risico € 400 + € 500 = € 900. Ook het kabinet schreef op Prinsjesdag 2026: van € 385 naar € 400."
+            },
+            {
+                "q": "Ben ik nog via mijn ouders verzekerd als ik op kamers ga?",
+                "a": "Voor aansprakelijkheid en inboedel verschilt dat per polis. Kijk in de voorwaarden bij \"Wie is verzekerd\". Of vraag het de verzekeraar. Voor zorg heb je vanaf 18 altijd een eigen basisverzekering."
+            },
+            {
+                "q": "Ben je pas vanaf 18 zelf aansprakelijk?",
+                "a": "Nee. Vanaf 14 jaar kun je zelf aansprakelijk zijn. Tot je 16e kunnen ook je ouders aansprakelijk zijn."
+            },
+            {
+                "q": "Wat is het verschil tussen WA en een aansprakelijkheidsverzekering?",
+                "a": "WA is voor schade met je scooter of auto bij een ander. De aansprakelijkheidsverzekering is voor andere schade die je bij een ander veroorzaakt."
+            },
+            {
+                "q": "Moet ik als 17-jarige al een zorgverzekering hebben?",
+                "a": "Ja. Een basisverzekering is er voor elke leeftijd. Onder 18 regelt een ouder die. Vanaf de eerste dag van de maand na je 18e verjaardag betaal je premie, en vanaf dan geldt ook het eigen risico. Word je in 2027 18? Dan betaal je dat jaar maar een deel van de € 400: alleen voor de tijd vanaf de maand na je verjaardag."
+            },
+            {
+                "q": "Mijn ouders hebben geen aansprakelijkheidsverzekering. Wat nu?",
+                "a": "Die is niet verplicht. Veroorzaak je schade en ben je aansprakelijk, dan betaal je die zelf. Wil je dat verzekeren, dan kies je zelf een polis."
+            },
+            {
+                "q": "Kan ik het eigen risico in delen betalen?",
+                "a": "Ja, vraag je zorgverzekeraar om een betalingsregeling."
+            },
+            {
+                "q": "Is een telefoonverzekering slim?",
+                "a": "Dat kies je zelf. Vraag je eerst af of je de kosten zelf kunt betalen. Lees daarna de voorwaarden goed. Kijk ook of je telefoon al onder een andere polis valt."
+            },
+            {
+                "q": "Wat gebeurt er als je te laat meldt?",
+                "a": "De verzekeraar kan minder betalen als hij daardoor schade heeft. Niets krijgen kan in twee gevallen: de polis zegt het en de verzekeraar heeft echt nadeel. Of je meldt te laat om de verzekeraar te misleiden."
+            },
+            {
+                "q": "Moet een speedpedelec ook een WA-verzekering hebben?",
+                "a": "Ja. De Rijksoverheid noemt de speedpedelec bij de voertuigen met een verplichte WA-verzekering. Uitzonderingen zijn zeldzaam."
+            }
+        ],
+        "closing": "Noem één verzekering die verplicht is en één die je zelf kiest. Wat check jij deze week?",
+        "answers": {
+            "head": [
+                "Kamer",
+                "Vraag",
+                "Goed antwoord"
+            ],
+            "rows": [
+                [
+                    "1",
+                    "Verplicht voor Noor",
+                    "Basisverzekering zorg; WA-verzekering scooter"
+                ],
+                [
+                    "1",
+                    "WA voor Sem",
+                    "Nee, want hij heeft geen voertuig"
+                ],
+                [
+                    "1",
+                    "Spullen op kamers",
+                    "Een inboedelverzekering, en die kiest ze zelf"
+                ],
+                [
+                    "1",
+                    "**Cijfer**",
+                    "**2** (basisverzekering en WA)"
+                ],
+                [
+                    "2",
+                    "Wat betaalt de verzekering",
+                    "Noor stoot bij Daan thuis zijn laptop van tafel. Ze lette niet op.; Noor fietst tegen een geparkeerde auto. De auto krijgt een deuk."
+                ],
+                [
+                    "2",
+                    "Daan zonder verzekering",
+                    "Daan betaalt zelf: die verzekering is vrijwillig"
+                ],
+                [
+                    "2",
+                    "Scooter tegen auto",
+                    "De WA-verzekering van haar scooter"
+                ],
+                [
+                    "2",
+                    "**Cijfer**",
+                    "**3** (artikel 3)"
+                ],
+                [
+                    "3",
+                    "Wadlicht betaalt",
+                    "€ 70 (€ 470 min € 400)"
+                ],
+                [
+                    "3",
+                    "Vrijwillig eigen risico",
+                    "€ 170 minder"
+                ],
+                [
+                    "3",
+                    "Verwacht schadebedrag",
+                    "€ 25"
+                ],
+                [
+                    "3",
+                    "**Cijfer**",
+                    "**4** (€ 100 / € 25)"
+                ],
+                [
+                    "4",
+                    "Uiterlijk melden",
+                    "Vrijdag 8 oktober 2027"
+                ],
+                [
+                    "4",
+                    "Wat moet nog",
+                    "Aangifte doen bij de politie en een kopie meesturen; Een bankafschrift van de aankoop meesturen"
+                ],
+                [
+                    "4",
+                    "Hoger bedrag opschrijven",
+                    "Nee, want dan kan ze haar recht op geld verliezen"
+                ],
+                [
+                    "4",
+                    "**Cijfer**",
+                    "**8** (1 + 7 augustus)"
+                ],
+                [
+                    "",
+                    "**Code**",
+                    "**2348**"
+                ]
+            ],
+            "after": "Start- en eindcheck vorm A: A1 Een WA-verzekering; A2 Nee, want het zijn je eigen spullen; A3 € 700; A4 Dat is misleiden. Je kunt je recht op geld verliezen. Vorm B: B1 Een basisverzekering voor zorg; B2 Ja, want de telefoon is van een ander; B3 € 500; B4 Je misleidt de verzekeraar. Je kunt je geld verliezen.",
+            "format": "text"
+        }
+    },
+    "sources": {
+        "roVerplicht": {
+            "name": "Rijksoverheid, Ben ik verplicht een zorgverzekering af te sluiten?",
+            "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "zvw2": {
+            "name": "Zorgverzekeringswet art. 2, versie van 1 januari 2026",
+            "url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "cakGemoed": {
+            "name": "CAK, Regeling gemoedsbezwaarden",
+            "url": "https://www.hetcak.nl/regelingen/gemoedsbezwaarden",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "roMis": {
+            "name": "Rijksoverheid, Misverstanden zorgverzekering",
+            "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/misverstanden-zorgverzekering",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "roAanv": {
+            "name": "Rijksoverheid, Heb ik een aanvullende zorgverzekering nodig?",
+            "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/heb-ik-een-aanvullende-zorgverzekering-nodig",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "stcrt40148": {
+            "name": "Stcrt. 2025, 40148: vrijstelling en bijdragen gemoedsbezwaarden 2026",
+            "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-40148.html",
+            "checked": "2026-11-07",
+            "until": "No set date (the bijdrage is set each year)"
+        },
+        "roWA": {
+            "name": "Rijksoverheid, WA-verzekering voertuig",
+            "url": "https://www.rijksoverheid.nl/themas/verkeer-en-vervoer/voertuigen-op-de-weg/vraag-en-antwoord/auto/wa-verzekering-voertuig",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "wam": {
+            "name": "Wet aansprakelijkheidsverzekering motorrijtuigen art. 2 tot 4 en 18 tot 19, versie van 24 juli 2025",
+            "url": "https://wetten.overheid.nl/BWBR0002415/2025-07-24",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "wig": {
+            "name": "Wijzer in geldzaken, Alles over verzekeringen (achtergrond)",
+            "url": "https://www.wijzeringeldzaken.nl/verzekering/alles-over-verzekeringen/alles-over-verzekeringen.pdf",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "bw6162": {
+            "name": "Burgerlijk Wetboek Boek 6, art. 6:162, 6:164 en 6:169",
+            "url": "https://wetten.overheid.nl/BWBR0005289/2026-07-16",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "bw7952": {
+            "name": "Burgerlijk Wetboek Boek 7, art. 7:952",
+            "url": "https://wetten.overheid.nl/BWBR0005290/2026-10-08",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "stcrt34372": {
+            "name": "Stcrt. 2026, 34372: verplicht eigen risico 2027",
+            "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-34372.html",
+            "checked": "2026-11-07",
+            "until": "31 Dec 2027; re-check 2 Jan 2027"
+        },
+        "zvw19": {
+            "name": "Zorgverzekeringswet art. 19, versie van 1 januari 2026",
+            "url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01",
+            "checked": "2026-11-07",
+            "until": "31 Dec 2027 (2028 amount still to be set)"
+        },
+        "roPrins": {
+            "name": "Rijksoverheid, Kabinet zet in op gezondheid en op zorg die klaar is voor de toekomst (15 september 2026)",
+            "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/09/15/kabinet-zet-in-op-gezondheid-en-op-zorg-die-klaar-is-voor-de-toekomst",
+            "checked": "2026-11-07",
+            "until": "31 Dec 2027; re-check 2 Jan 2027"
+        },
+        "roER": {
+            "name": "Rijksoverheid, Wanneer betaal ik een eigen risico voor mijn zorg?",
+            "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
+            "checked": "2026-11-19",
+            "until": "Geen vaste datum (noemt € 400 vanaf 2027, pagina bijgewerkt 17 nov 2026)"
+        },
+        "bzv217": {
+            "name": "Besluit zorgverzekering art. 2.17, versie van 1 juli 2026",
+            "url": "https://wetten.overheid.nl/BWBR0018492/2026-07-01",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "zvw20": {
+            "name": "Zorgverzekeringswet art. 20, versie van 1 januari 2026",
+            "url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "sylG1": {
+            "name": "Examenblad, Syllabus economie havo 2027 (domein G)",
+            "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+            "checked": "2026-11-07",
+            "until": "Exam year 2027"
+        },
+        "sylVwo": {
+            "name": "Examenblad, Syllabus economie vwo 2027, concept (domein G4)",
+            "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+            "checked": "2026-11-07",
+            "until": "Exam year 2027"
+        },
+        "bw7941": {
+            "name": "Burgerlijk Wetboek Boek 7, art. 7:941",
+            "url": "https://wetten.overheid.nl/BWBR0005290/2026-10-08",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "bw7943": {
+            "name": "Burgerlijk Wetboek Boek 7, art. 7:943",
+            "url": "https://wetten.overheid.nl/BWBR0005290/2026-10-08",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        },
+        "ro18": {
+            "name": "Rijksoverheid, 18 jaar: regelzaken op een rij",
+            "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+            "checked": "2026-11-07",
+            "until": "No set date"
+        }
+    },
+    "readAid": true,
+    "fast": {
+        "q": "Eva gaat eerst naar de huisarts en daarna naar de spoedeisende hulp. Voor welk bezoek betaalt ze meestal eigen risico?",
+        "a": "Voor de huisarts betaalt ze geen eigen risico. Voor de spoedeisende hulp betaalt ze meestal wel eigen risico, want dat is zorg in het ziekenhuis."
+    }
+}
