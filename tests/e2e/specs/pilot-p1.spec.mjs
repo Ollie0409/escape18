@@ -70,3 +70,18 @@ test('Nee: no Delen status line, typed-code note, no report link mail', async ({
   await expect(page.locator('#ttyped')).toContainText('Wie de klascode typt');
   await expect(page.locator('#trepmail')).toHaveCount(0);
 });
+
+// Added 6 Dec 2026 (overzichtschat): Zorgpremie niet betaald is the second pilot lesson after Route 18, so it is v1.0 too, and its
+// control question may not be taught in Route 18 (the old XA about mbo exceptions was Route 18 rule r5; XA-2 is about pauses).
+test('Zorgpremie v1.0: lesson version, XA-2 control question not taught in Route 18', async ({ page }) => {
+  await teacherStart(page, 'zorgpremie-achterstand');
+  await expect(page.locator('#tdisc')).toContainText('Lesversie 1.0.');
+  expect(await page.evaluate(() => window.E18_BUILD.version)).toMatch(/^zorgpremie-achterstand-v1\.0-20261218-[0-9a-f]{7}$/);
+  const Z = await lessonData(page);
+  const ctl = ['A', 'B'].map(f => Z.check[f].filter(q => q.control));
+  expect(ctl.map(c => c.map(q => q.id))).toEqual([['XA-2'], ['XB']]);
+  expect(JSON.stringify(Z.check)).not.toContain('"XA"');
+  await page.goto(SITE() + 'route-18/');
+  const R = JSON.stringify(await lessonData(page)).toLowerCase();
+  for (const w of ['pauze', 'incassokosten']) expect(R, w).not.toContain(w);
+});

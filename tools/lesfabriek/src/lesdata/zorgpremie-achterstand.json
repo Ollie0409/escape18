@@ -5,6 +5,14 @@
  "fictional": "Jade, Milan, de bedrijven, de brieven en de bedragen zijn verzonnen. De regels zijn echt. Een achterstand kan iedereen overkomen.",
  "minutes": 22,
  "variant": "basis",
+ "lessonVersion": "1.0",
+ "changes": [
+  {
+   "v": "1.0",
+   "date": "2026-12-18",
+   "text": "Eerste pilotversie: het slot gaat pas open met alle cijfers, Snel klaar?-vraag, een controlevraag in de start- en eindcheck (nieuw: XA-2 over pauze, uit Je rechten op je werk), 22 minuten escape en 8 minuten nabespreken."
+  }
+ ],
  "checked": "2026-12-04",
  "validUntil": "2027-08-31",
  "check": {
@@ -102,27 +110,27 @@
     "correct": "b"
    },
    {
-    "id": "XA",
-    "prompt": "Jesse is 17 en meldt zich laat aan voor het mbo. Bij wie vraagt hij of er een uitzondering is?",
+    "id": "XA-2",
+    "prompt": "Noor is 17 en werkt op zaterdag 6 uur in een winkel. Hoeveel pauze krijgt ze volgens de wet in totaal minstens?",
     "options": [
      [
       "a",
-      "Bij Studielink"
+      "Minstens 10 minuten"
      ],
      [
       "b",
-      "Bij de gemeente waar hij woont"
+      "Minstens 30 minuten"
      ],
      [
       "c",
-      "Bij de mbo-school"
+      "Minstens 1 uur"
      ],
      [
       "d",
-      "Bij DUO, in Mijn DUO"
+      "Geen, pauze is niet verplicht"
      ]
     ],
-    "correct": "c",
+    "correct": "b",
     "control": true
    }
   ],
@@ -1173,7 +1181,7 @@
    {
     "at": 28,
     "title": "Stop",
-    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de gratis hulp: Geldfit (0800-8115) en de gemeente, ook voor wie kamer 4 niet haalde. Alle tweetallen doen daarna de eindcheck."
+    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Niet elk tweetal haalt kamer 4; dat is niet erg. Later begonnen? Stop toch op die minuut, ook als de klastimer nog loopt. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de gratis hulp: Geldfit (0800-8115) en de gemeente, ook voor wie kamer 4 niet haalde. Alle tweetallen doen daarna de eindcheck."
    },
    {
     "from": 28,
@@ -1185,7 +1193,7 @@
     "from": 31,
     "to": 39,
     "title": "Nabespreken",
-    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen. Dit is het belangrijkste deel van de les. Kort het nooit in tot minder dan 5 minuten."
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen. Haalde de klas kamer 4 niet? Doe kamer 4 samen op het bord (Naar het leerlingscherm), daarna het papiertje. Dit is het belangrijkste deel van de les. Kort het nooit in tot minder dan 5 minuten."
    },
    {
     "from": 39,
@@ -1197,7 +1205,7 @@
     "from": 44,
     "to": 45,
     "title": "Reserve",
-    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28."
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28. Loopt de les uit? Schrap eerst de klassikale start, nooit de nabespreking."
    }
   ],
   "materials": [
@@ -1346,7 +1354,7 @@
      "**6265**"
     ]
    ],
-   "after": "Start- en eindcheck vorm A: A1 Premie vanaf 1 april, zorgtoeslag vraag je zelf aan; A2 Een aanbod voor een betalingsregeling; A3 De premie wordt van je loon aan het CAK betaald; A4 Door een betalingsregeling met je verzekeraar. Vorm B: B1 Premie vanaf 1 oktober, zorgtoeslag vraag je zelf aan; B2 Een voorstel voor een betalingsregeling; B3 De premie wordt van zijn loon aan het CAK betaald; B4 Als hij een regeling afspreekt met de verzekeraar.",
+   "after": "Start- en eindcheck vorm A: A1 Premie vanaf 1 april, zorgtoeslag vraag je zelf aan; A2 Een aanbod voor een betalingsregeling; A3 De premie wordt van je loon aan het CAK betaald; A4 Door een betalingsregeling met je verzekeraar. Vorm B: B1 Premie vanaf 1 oktober, zorgtoeslag vraag je zelf aan; B2 Een voorstel voor een betalingsregeling; B3 De premie wordt van zijn loon aan het CAK betaald; B4 Als hij een regeling afspreekt met de verzekeraar. Controlevragen: XA-2 minstens 30 minuten (Rijksoverheid, Hoeveel pauze moet ik krijgen als ik 16 of 17 jaar ben?); XB er kunnen incassokosten bijkomen.",
    "format": "text"
   }
  },
@@ -1440,6 +1448,12 @@
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
    "checked": "2026-12-04",
    "until": "Re-check before each school year"
+  },
+  "roPauze1617": {
+   "name": "Rijksoverheid, Hoeveel pauze moet ik krijgen als ik 16 of 17 jaar ben?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/bijbaan-vakantiewerk-en-stage-door-jongeren/vraag-en-antwoord/hoeveel-pauze-16-17-jaar",
+   "checked": "2026-12-06",
+   "until": "Re-check each January"
   }
  },
  "readAid": true,
