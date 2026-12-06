@@ -653,8 +653,8 @@
         {
             "id": "zes-maanden",
             "title": "Zes maanden achter: het CAK",
-            "where": "maandag 17 mei 2027",
-            "intro": "Het is maandag 17 mei 2027. Jade tekende de regeling. Haar vriend Milan (20) zit dieper in de problemen. Hij laat haar twee papieren zien.",
+            "where": "dinsdag 18 mei 2027",
+            "intro": "Het is dinsdag 18 mei 2027. Jade tekende de regeling. Haar vriend Milan (20) zit dieper in de problemen. Hij laat haar twee papieren zien.",
             "docs": {
                 "brief6": {
                     "type": "letter",
@@ -742,7 +742,7 @@
                     "docs": [
                         "brief6"
                     ],
-                    "prompt": "Aan wie betaalt Milan sinds maart zijn premie?",
+                    "prompt": "Aan wie betaalt Milan vanaf april zijn premie?",
                     "options": [
                         [
                             "b",
@@ -765,7 +765,7 @@
                     "pointTo": {
                         "rule": "r2"
                     },
-                    "retry": "Lees regel 1 en 2. Wat gebeurde er op 1 maart?",
+                    "retry": "Lees regel 1 en 2. Wat stond er in de brief van 1 maart?",
                     "hint": "Lees de laatste zin van de brief.",
                     "explain": "Milan is aangemeld bij het CAK. Zijn premie betaalt hij nu aan het CAK, niet aan Heelvast Zorg.",
                     "sources": [
@@ -1082,7 +1082,7 @@
             },
             "remember": "Je komt eruit met een betalingsregeling of via schuldhulp. Hulp vragen is slim, geen schande.",
             "teacherNote": "Noem altijd de gratis hulp: Geldfit (0800-8115) en de gemeente. Gespreksvraag: schaamte houdt mensen vaak tegen. Wat kun je zeggen tegen een vriend als Milan?",
-            "teacherDetail": "Alleen de verzekeraar kan je afmelden bij het CAK. Dat gebeurt op drie manieren: je spreekt een betalingsregeling af met je verzekeraar, je sluit met schuldhulp een schuldenregeling af, of je betaalt de achterstand in één keer (CAK, Hoe kan ik worden afgemeld?; Rijksoverheid). Na de afmelding betaal je weer de normale premie aan je verzekeraar. Volgens het Juridisch Loket is de afmelding bij een betalingsregeling voorlopig: houd je je niet aan de afspraken, dan kan de verzekeraar je opnieuw aanmelden. De gemeente geeft gratis hulp bij schulden. Geldfit is gratis en anoniem, via chat, app of 0800-8115 (Rijksoverheid, Hoe kom ik van mijn schulden af?; Rijksoverheid, Campagne helpt jongeren met geldzorgen; CAK, Hulp bij schulden). De regeling van € 55 is verzonnen.",
+            "teacherDetail": "Alleen de verzekeraar kan je afmelden bij het CAK. Dat gebeurt op drie manieren: je spreekt een betalingsregeling af met je verzekeraar, je sluit met schuldhulp een schuldenregeling af, of je betaalt de achterstand in één keer (CAK, Hoe kan ik worden afgemeld?; Rijksoverheid). Na de afmelding betaal je weer de normale premie aan je verzekeraar. Volgens het Juridisch Loket is de afmelding bij een betalingsregeling voorlopig: houd je je niet aan de afspraken, dan kan de verzekeraar je opnieuw aanmelden. De gemeente geeft gratis hulp bij schulden. Geldfit is gratis en anoniem, via chat, app of 0800-8115 (Rijksoverheid, Hoe kom ik van mijn schulden af?; Rijksoverheid, Campagne helpt jongeren met geldzorgen; CAK, Hulp bij schulden). De regeling van € 55 is verzonnen. Let op: Milan betaalt hier de hele schuld af in termijnen. Dat is een betalingsregeling. Bij een schuldregeling via de gemeente los je een tijd een deel af, en kan de rest worden kwijtgescholden.",
             "discuss": [
                 "Wat kun je zeggen tegen een vriend die zich schaamt voor een schuld?"
             ]
@@ -1170,7 +1170,7 @@
                 "from": 4,
                 "to": 6,
                 "title": "Startcheck",
-                "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+                "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints. Deed de klas eerder Je eerste bijbaan, Je eerste baan (mbo), Je rechten op je werk of Mag ik werken? Of Nu kopen, later betalen, De rekening die blijft liggen of Kopen onder druk? Dan telt vraag 5 niet als controle; zet dat in het docentformulier."
             },
             {
                 "from": 6,

@@ -1,6 +1,9 @@
 // Added 5 Dec 2026 (pilot werkorder P1, Route 18 v1.0): control question, chosen option, answer.right and room.clue, lesson version,
 // fair lock (no digits in the bar, no code field in the stop window), class strip, pupil "lastigst", Delen status line, report link.
 import { test, expect, SITE, teacherStart, playLesson, lessonData, waitQueueEmpty } from '../lib/fixtures.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 test('Route 18 v1.0: version, control question, choice and ctl, right and clue, class strip, lastigst @cross', async ({ page, context, mock }) => {
   const t = await teacherStart(page, 'route-18');
@@ -84,4 +87,20 @@ test('Zorgpremie v1.0: lesson version, XA-2 control question not taught in Route
   await page.goto(SITE() + 'route-18/');
   const R = JSON.stringify(await lessonData(page)).toLowerCase();
   for (const w of ['pauze', 'incassokosten']) expect(R, w).not.toContain(w);
+});
+
+// Added 6 Dec 2026 (examiner review of PR #76, M2): XA-2 (pause) and XB (incassokosten at a betaaldienst) are taught in other lessons.
+// The teacher plan names every lesson that teaches them, so the class's earlier lessons decide whether question 5 counts as a control.
+test('Zorgpremie v1.0: the startcheck plan names every lesson that teaches the topic of XA-2 or XB', () => {
+  const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../tools/lesfabriek/src/lesdata');
+  const Z = JSON.parse(fs.readFileSync(path.join(dir, 'zorgpremie-achterstand.json'), 'utf8'));
+  const plan = Z.teacher.plan.find(p => p.title === 'Startcheck').text;
+  const teach = [];
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json') && !/^(en__|g__)/.test(f) && f !== 'zorgpremie-achterstand.json')) {
+    const L = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const rooms = JSON.stringify(L.rooms || []).toLowerCase();
+    if (/\bpauze\b/.test(rooms) || rooms.includes('incassokosten')) teach.push(L.title);
+  }
+  expect(teach.length).toBeGreaterThan(0);
+  for (const t of teach) expect(plan, t).toContain(t);
 });
