@@ -36,7 +36,7 @@ function env(nowIso) {
     console
   };
   vm.createContext(ctx);
-  vm.runInContext(src + '\nthis.__ = { doPost, computeClass_, purgeText_, newAcc_, addEvent_, digest_, cleanEvent_, CLASS_DAYS, TEXT_DAYS, BACKEND_V };', ctx);
+  vm.runInContext(src + '\nthis.__ = { doPost, doGet, computeClass_, purgeText_, newAcc_, addEvent_, digest_, cleanEvent_, CLASS_DAYS, TEXT_DAYS, BACKEND_V };', ctx);
   let now = new Date(nowIso);
   ctx.now_ = () => new Date(now);
   return { B: ctx.__, rows, setNow: iso => { now = new Date(iso); } };
@@ -162,4 +162,9 @@ test('v2.10: check items keep choice and ctl; tally is stored under a Nee code a
   assert.equal(it[0].choice, 'b'); assert.equal(it[1].ctl, true); assert.ok(!('choice' in it[1]), 'a choice that is not an option id is dropped');
   const tl = data('tally');
   assert.equal(tl.length, 1, 'only the valid tally is stored'); assert.equal(tl[0].post3, 9); assert.equal(tl[0].pairs, 12);
+});
+
+test('a plain GET names the backend version, so a deploy can be checked by opening the /exec URL', () => {
+  const { B } = env('2026-12-14T10:00:00Z');
+  assert.equal(B.doGet({ parameter: {} }).getContent(), 'Escape 18 results endpoint v' + B.BACKEND_V);
 });

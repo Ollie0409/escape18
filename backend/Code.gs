@@ -713,7 +713,8 @@ function purgeInterest_() {
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  if (p.action !== 'class') return ContentService.createTextOutput('Escape 18 results endpoint');
+  // The version in the plain GET lets anyone check a deploy by opening the /exec URL (it reads and writes nothing).
+  if (p.action !== 'class') return ContentService.createTextOutput('Escape 18 results endpoint v' + BACKEND_V);
   return json_(classResult_(p.code, p.product));
 }
 
