@@ -301,11 +301,14 @@ def sec_checklist(L):
     h += it('Print het antwoordblad (blad 04, of de knop Print het antwoordblad op het docentenscherm). Niet op het bord zetten.')
     h += it(f'Test de link op een computer van school, via het schoolnetwerk: {L.url}/#docent. Ziet u het docentenscherm? Dan werkt het.')
     h += it(f'Reserve op papier (aanrader bij de eerste keer): Kamers op papier (leerlingen) (blad 11), {P} A4 per tweetal. Voor 15 tweetallen is dat {15*P} A4, dubbelzijdig de helft. Te veel? Print één set en kopieer alleen als de test van de link mislukt. Tweetallen schrijven op een eigen blaadje. Antwoorden (docent) (blad 05) één keer voor uzelf.')
-    h += it('<b>Dit moet:</b> zet de link in Magister, Teams of Classroom. Dan hoeft niemand hem over te typen. Let op: in "ollie0409" staat een nul.')
+    h += it(f'<b>Dit moet:</b> zet vooraf alleen de korte link zonder klascode in Magister, Teams of Classroom: {L.url}/. Let op: in "ollie0409" staat een nul. Tik pas in het lokaal op Start de les.')
     if _has('klasstrook.pdf'):
         h += it('<b>Dit moet:</b> print de exit tickets (blad 09, 2 per A4: 15 A4 voor 30 leerlingen), de klasstrook (blad 07c) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven.')
     else:
         h += it('<b>Dit moet:</b> print de exit tickets (blad 09, 8 A4 voor 30 leerlingen) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven.')
+    slip = (L.d.get('slip') or {}).get('title')  # 6 Dec 2026 (leerlingtest Route 18): the lesson needs the slips, so Dit moet
+    if slip:
+        h += it(f'<b>Dit moet:</b> print de papiertjes "{e(slip)}" (blad 10), één per leerling.')
     h += '<h2>Vlak voor de les<small>5 minuten</small></h2>'
     h += it(f'Open {L.url}/#docent op het digibord. Laat de tweetallen hun apparaat aanzetten en de link openen vóór de bel.')
     h += it('Kies Ja of Nee bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Twijfelt u? Kies Nee. De les werkt dan volledig.')
@@ -328,6 +331,8 @@ def sec_checklist(L):
     h += '</table>'
     if any('kamer 4 samen' in p.get('text', '') for p in L.plan):
         h += '<p class="small">De klas speelt alle 4 kamers; minder kamers kiezen kan niet. Haalt de klas kamer 4 niet? Doe kamer 4 bij het nabespreken samen op het bord (Naar het leerlingscherm).</p>'
+    elif any('Lees kamer 4 voor uit Kamers op papier' in p.get('text', '') for p in L.plan):  # 6 Dec 2026 (leerlingtest Route 18)
+        h += '<p class="small">De klas speelt alle 4 kamers; minder kamers kiezen kan niet. Haalt de klas kamer 4 niet? Lees kamer 4 bij het nabespreken voor uit Kamers op papier (leerlingen) (blad 11) en doe daarna het papiertje.</p>'
     h += '<h2>Na de les</h2>'
     h += it(f'Vul Hoe ging de les? in op het docentenscherm en tik op Verstuur feedback. Of gebruik de papieren evaluatie (blad 06): maak een foto en stuur die naar {EVAL}.')
     if _has('klasstrook.pdf'):

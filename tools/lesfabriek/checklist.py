@@ -107,12 +107,12 @@ def build(slug, short_care=0):
 {it(f"<b>Lees het docentblad.</b> {WORD[npg]}: {url}/docent.pdf")}
 {it("<b>Print het antwoordblad</b> (knop Print het antwoordblad op het docentenscherm). Zet het niet op het bord.")}
 {it(f"<b>Test de link op een computer van school.</b> Open {url}/#docent via het netwerk van school. Zie je het docentenscherm? Dan werkt het.")}
-{it("<b>Zet de link vooraf in Magister, Teams of Classroom.</b>")}
+{it("<b>Zet vooraf alleen de korte link zonder klascode in Magister, Teams of Classroom.</b> Start de les pas in het lokaal.")}
 {it(f"<b>Print de exit tickets en de evaluatie</b> (8 A4 voor 30 leerlingen, evaluatie 1 A4): {BASE}/docenten/. Ook als je Ja kiest.")}
+{it(f'<b>Print de papiertjes "{e(slip)}"</b>, één per leerling: knop Print de papiertjes op het docentenscherm.') if slip else ''}
 <div class="note">Nodig: een opgeladen laptop of Chromebook per tweetal (telefoon alleen als de school dat toestaat), een digibord of beamer, pen en papier.</div>
 <h2>Dit mag <small>extra zekerheid, als je tijd hebt</small></h2>
 {it("<b>Print Kamers op papier (leerlingen) als reserve</b>, één per tweetal (9 tot 13 A4 per tweetal). Antwoorden (docent) één keer voor jezelf.")}
-{it(f'<b>Print de papiertjes "{e(slip)}"</b>, één per leerling: knop Print de papiertjes op het docentenscherm.') if slip else ''}
 {"".join(extra)}
 {it("<b>Probeer je de les vooraf uit?</b> Tik daarna voor je echte klas op Nieuwe klascode (nieuwe klas).")}
 <div class="note">Blokkeert het schoolnetwerk het versturen van antwoorden? Dan werkt de les hetzelfde, maar de antwoorden komen niet aan. Daarom de exit tickets.</div>
