@@ -816,8 +816,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     loading: 'Laden…',
     // v3 (7 Nov 2026): Klasresultaten (backend-v2/CLIENT_SPEC.md section 2), this device's record (section 3)
     resH: 'Klasresultaten', resWait: 'Klasresultaten laden...', resStart: (n, title) => `Begin bij kamer ${n}, ${title}: daar ging het minst vaak in één keer goed.`,
-    resDone: (a, b) => `${a} van ${b} tweetallen klaar.`, resHard: 'Lastigste vraag:', resHardPct: p => `${p}% had het in één keer goed.`,
-    resWrong: 'Meest gekozen fout antwoord:', resWrongN: n => n === 1 ? '(1 tweetal)' : `(${n} tweetallen)`, resEmpty: 'Nog geen antwoorden.',
+    resDone: (a, b) => `${a == null ? 'Minder dan 3' : a} van ${b} tweetallen klaar.`, resFewRoom: 'Minder dan 3 tweetallen begonnen aan deze kamer.', resHard: 'Lastigste vraag:', resHardPct: p => `${p}% had het in één keer goed.`,
+    resWrong: 'Meest gekozen fout antwoord:', resWrongN: n => n == null ? '(minder dan 3 tweetallen)' : n === 1 ? '(1 tweetal)' : `(${n} tweetallen)`, resEmpty: 'Nog geen antwoorden.',
     resCheck: (s, e, max) => `Startcheck gemiddeld ${s} van ${max}. Eindcheck gemiddeld ${e} van ${max}.`,
     resFoot: time => `Alleen de hele klas samen, nooit per tweetal. Bijgewerkt om ${time}.`,
     resFew: 'Nog te weinig tweetallen voor een samenvatting. Er zijn er minstens 3 nodig. Dit scherm probeert het elke 20 seconden opnieuw.',
@@ -860,8 +860,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     vsDate: 'Datum', vsGroup: 'Klas of niveau', vsGroupHelp: x => `Bijvoorbeeld ${x || 'havo 5'}`, vsPupils: 'Aantal leerlingen', vsPrep: 'Voorbereiding in minuten', vsHard: 'Lastig volgens handopsteken', vsHardHelp: 'Aantal leerlingen per kamer. Niet verplicht.', vsNote: 'Wat viel u op?', vsNoteHelp: 'Eén of twee zinnen, zonder namen.',
     vsPrint: 'Print het lesverslag', vsPreview: 'Zo ziet het verslag eruit', vsResOn: 'In het verslag staan de klasresultaten hierboven: de hele klas samen, zonder antwoorden.', vsResOff: 'Nog geen klasresultaten op dit scherm. Ze komen na de stop, als u Ja koos en het delen lukt. Lukt dat niet? Tel dan met handopsteken.', vsResNee: 'U koos Nee bij delen, dus er komen geen klasresultaten. Tel met handopsteken.', vsResNone: 'Delen is niet ingesteld, dus er komen geen klasresultaten. Tel met handopsteken.',
     vsTitle: t => `Lesverslag Escape 18: ${t}`, vsLDate: d => `Datum: ${d}.`, vsLGroup: g => `Klas: ${g}.`, vsLPupils: n => `Leerlingen: ${n}.`, vsLPrep: n => `Voorbereiding: ${n} ${n === 1 ? 'minuut' : 'minuten'}.`,
-    vsLRes: 'Klasresultaten (zonder namen, de hele klas samen):', vsLPairs: (p, e) => `Tweetallen: ${p}, aan het eind: ${e}.`, vsLLock: (o, r) => `Slot open: ${o} van ${r} tweetallen bij het slot.`,
-    vsLRoom: (n, title, a, b) => `Kamer ${n}, ${title}: ${a} van ${b} tweetallen klaar.`, vsLHard: (q, p) => `Lastigste vraag: ${q} (${p}% in één keer goed).`,
+    vsLRes: 'Klasresultaten (zonder namen, de hele klas samen):', vsLPairs: (p, e) => `Tweetallen: ${p}, aan het eind: ${e == null ? 'minder dan 3' : e}.`, vsLLock: (o, r) => `Slot open: ${o == null ? 'minder dan 3' : o} van ${r} tweetallen bij het slot.`, vsLLockFew: 'Bij het slot: minder dan 3 tweetallen.',
+    vsLRoom: (n, title, a, b) => b == null ? `Kamer ${n}, ${title}: minder dan 3 tweetallen begonnen.` : `Kamer ${n}, ${title}: ${a == null ? 'minder dan 3' : a} van ${b} tweetallen klaar.`, vsLHard: (q, p) => `Lastigste vraag: ${q} (${p}% in één keer goed).`,
     vsLHands: 'Lastig volgens handopsteken:', vsLHand: (n, title, k) => `Kamer ${n}, ${title}: ${k} ${k === 1 ? 'leerling' : 'leerlingen'}.`, vsLNoHands: 'Lastig volgens handopsteken: niet geteld.',
     vsLNote: x => `Wat de docent zag: "${x}"`, vsLEnd: 'Er staan geen namen of antwoorden van leerlingen in dit verslag. Het is op dit apparaat gemaakt en niet verstuurd.',
     vsErrPupils: 'Vul bij het aantal leerlingen een getal van 1 tot en met 60 in.', vsErrPrep: 'Vul bij de voorbereiding 1 tot en met 120 minuten in.', vsErrHand: (title, max) => `Bij ${title}: vul 0 tot en met ${max} in.`,
@@ -1006,8 +1006,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     keyGate: 'This is for the teacher. Do not show it to pupils.', keyGateBtn: 'I am the teacher: show the answers', keyGateLabel: 'For the teacher only',
     loading: 'Loading…',
     resH: 'Class results', resWait: 'Loading class results...', resStart: (n, title) => `Start with room ${n}, ${title}: fewest pairs got it right first time there.`,
-    resDone: (a, b) => `${a} of ${b} pairs finished.`, resHard: 'Hardest question:', resHardPct: p => `${p}% got it right first time.`,
-    resWrong: 'Most chosen wrong answer:', resWrongN: n => n === 1 ? '(1 pair)' : `(${n} pairs)`, resEmpty: 'No answers yet.',
+    resDone: (a, b) => `${a == null ? 'Fewer than 3' : a} of ${b} pairs finished.`, resFewRoom: 'Fewer than 3 pairs started this room.', resHard: 'Hardest question:', resHardPct: p => `${p}% got it right first time.`,
+    resWrong: 'Most chosen wrong answer:', resWrongN: n => n == null ? '(fewer than 3 pairs)' : n === 1 ? '(1 pair)' : `(${n} pairs)`, resEmpty: 'No answers yet.',
     resCheck: (s, e, max) => `Start check average ${s} of ${max}. End check average ${e} of ${max}.`,
     resFoot: time => `Only the whole class together, never per pair. Updated at ${time}.`,
     resFew: 'Not enough pairs for a summary yet. At least 3 are needed. This screen tries again every 20 seconds.',
@@ -1046,8 +1046,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     vsDate: 'Date', vsGroup: 'Class or level', vsGroupHelp: x => `For example ${x || 'havo 5'}`, vsPupils: 'Number of pupils', vsPrep: 'Preparation in minutes', vsHard: 'Hard by show of hands', vsHardHelp: 'Number of pupils per room. Not required.', vsNote: 'What did you see?', vsNoteHelp: 'One or two sentences, without names.',
     vsPrint: 'Print the lesson report', vsPreview: 'This is how the report looks', vsResOn: 'The report has the class results above: the whole class together, without answers.', vsResOff: 'No class results on this screen yet. They come after the stop, if you chose Yes and sharing works. If it does not, count with a show of hands.', vsResNee: 'You chose No for sharing, so there are no class results. Count with a show of hands.', vsResNone: 'Sharing is not set up, so there are no class results. Count with a show of hands.',
     vsTitle: t => `Lesson report Escape 18: ${t}`, vsLDate: d => `Date: ${d}.`, vsLGroup: g => `Class: ${g}.`, vsLPupils: n => `Pupils: ${n}.`, vsLPrep: n => `Preparation: ${n} ${n === 1 ? 'minute' : 'minutes'}.`,
-    vsLRes: 'Class results (without names, the whole class together):', vsLPairs: (p, e) => `Pairs: ${p}, at the end: ${e}.`, vsLLock: (o, r) => `Lock open: ${o} of ${r} pairs at the lock.`,
-    vsLRoom: (n, title, a, b) => `Room ${n}, ${title}: ${a} of ${b} pairs finished.`, vsLHard: (q, p) => `Hardest question: ${q} (${p}% right first time).`,
+    vsLRes: 'Class results (without names, the whole class together):', vsLPairs: (p, e) => `Pairs: ${p}, at the end: ${e == null ? 'fewer than 3' : e}.`, vsLLock: (o, r) => `Lock open: ${o == null ? 'fewer than 3' : o} of ${r} pairs at the lock.`, vsLLockFew: 'At the lock: fewer than 3 pairs.',
+    vsLRoom: (n, title, a, b) => b == null ? `Room ${n}, ${title}: fewer than 3 pairs started.` : `Room ${n}, ${title}: ${a == null ? 'fewer than 3' : a} of ${b} pairs finished.`, vsLHard: (q, p) => `Hardest question: ${q} (${p}% right first time).`,
     vsLHands: 'Hard by show of hands:', vsLHand: (n, title, k) => `Room ${n}, ${title}: ${k} ${k === 1 ? 'pupil' : 'pupils'}.`, vsLNoHands: 'Hard by show of hands: not counted.',
     vsLNote: x => `What the teacher saw: "${x}"`, vsLEnd: 'This report has no names or answers of pupils. It was made on this device and not sent.',
     vsErrPupils: 'Fill in a number from 1 to 60 for the number of pupils.', vsErrPrep: 'Fill in 1 to 120 minutes for the preparation.', vsErrHand: (title, max) => `For ${title}: fill in 0 to ${max}.`,
@@ -1136,7 +1136,7 @@ window.E18_LESSON=@@E18_LESSON@@;
      the events stay queued (no reply), a repeat is dropped by eid. Offline: keep the queue and flush on the 'online' event. */
 (function (g) {
   'use strict';
-  const KEY = 'e18q', MAX_Q = 500, MAX_BATCH = 200, EVERY_MS = 15000, MAX_NUM = 10000000;
+  const KEY = 'e18q', MAX_Q = 500, MAX_BATCH = 50, EVERY_MS = 15000, MAX_NUM = 10000000; // MAX_BATCH = MAX_EVENTS of backend v2.9+ (more in one request: ok:false 'more')
   const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{5}$/;
   const ID_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/i;
@@ -2143,7 +2143,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       rooms[R.id] = { started: fin(r.started), finished: fin(r.finished), firstRight: fin(r.firstRight), hardest: R.questions.some(Q => Q.id === r.hardest) ? r.hardest : null, qs };
     });
     const ck = k => x.check && x.check[k] && typeof x.check[k] === 'object' ? { mean: fin(x.check[k].mean), max: fin(x.check[k].max) } : { mean: null, max: null };
-    const lock = x.lock && typeof x.lock === 'object' ? { reached: fin(x.lock.reached), opened: fin(x.lock.opened) } : { reached: null, opened: null };
+    const lock = x.lock && typeof x.lock === 'object' ? { reached: fin(x.lock.reached), opened: fin(x.lock.opened), few: x.lock.reached === null } : { reached: null, opened: null, few: false };
     return { enough: true, updated: typeof x.updated === 'string' ? x.updated : '', pairs: fin(x.pairs), ended: fin(x.ended), lock, start: ck('start'), end: ck('end'),
       startWith: L.rooms.some(R => R.id === x.startWith) ? x.startWith : null, rooms };
   }
@@ -2162,12 +2162,13 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (!D || !D.enough) return '';
     const lead = D.startWith ? (() => { const i = L.rooms.findIndex(R => R.id === D.startWith); return `<p class="t-res-lead">${esc(t('resStart', i + 1, L.rooms[i].title))}</p>`; })() : '';
     const rooms = L.rooms.map((R, i) => { const x = D.rooms[R.id], head = `<h3><span class="t-k">${t('roomN', i + 1)}</span> ${esc(R.title)}</h3>`;
-      if (!x || !x.started) return `<article class="t-room">${head}<p class="note">${t('resEmpty')}</p></article>`;
+      // Backend v2.9+ sends every count under 3 as null (privacy): null is "minder dan 3", never 0. The older backend sends numbers; both work.
+      if (!x || x.started === 0) return `<article class="t-room">${head}<p class="note">${t('resEmpty')}</p></article>`;
       const Q = x.hardest ? R.questions.find(y => y.id === x.hardest) : null, q = Q ? x.qs[Q.id] : null;
       const hard = Q && q && q.firstRight != null ? `<p><b>${t('resHard')}</b> ${esc(resQText(Q))} ${esc(t('resHardPct', Math.round(q.firstRight)))}</p>` : '';
-      const wt = Q && q && q.wrong && q.wrong.n != null ? wrongText(Q, q.wrong.choice) : null;
+      const wt = Q && q && q.wrong ? wrongText(Q, q.wrong.choice) : null;
       const wrong = wt ? `<p><b>${t('resWrong')}</b> ${esc(wt)} ${esc(t('resWrongN', q.wrong.n))}</p>` : '';
-      return `<article class="t-room">${head}<p>${esc(t('resDone', x.finished == null ? 0 : x.finished, x.started))}</p>${hard}${wrong}</article>`; }).join('');
+      return `<article class="t-room">${head}<p>${esc(x.started == null ? t('resFewRoom') : t('resDone', x.finished, x.started))}</p>${hard}${wrong}</article>`; }).join('');
     const max = D.start.max || D.end.max;
     const chk = D.start.mean != null && D.end.mean != null && max ? `<p>${esc(t('resCheck', dec(D.start.mean), dec(D.end.mean), max))}</p>` : '';
     return `${lead}<div class="t-rooms">${rooms}</div>${chk}`;
@@ -2291,10 +2292,10 @@ window.E18_LESSON=@@E18_LESSON@@;
     const D = RES.data && RES.data.enough && T.stopped ? RES.data : null;
     if (D) {
       lines.push(t('vsLRes'));
-      if (D.pairs != null) lines.push('- ' + t('vsLPairs', D.pairs, D.ended == null ? 0 : D.ended));
-      if (D.lock.reached != null) lines.push('- ' + t('vsLLock', D.lock.opened == null ? 0 : D.lock.opened, D.lock.reached));
+      if (D.pairs != null) lines.push('- ' + t('vsLPairs', D.pairs, D.ended)); // null counts: "minder dan 3" (backend v2.9+)
+      if (D.lock.reached != null) lines.push('- ' + t('vsLLock', D.lock.opened, D.lock.reached)); else if (D.lock.few) lines.push('- ' + t('vsLLockFew'));
       const max = D.start.max || D.end.max; if (D.start.mean != null && D.end.mean != null && max) lines.push('- ' + t('resCheck', dec(D.start.mean), dec(D.end.mean), max));
-      L.rooms.forEach((R, i) => { const x = D.rooms[R.id]; if (!x || !x.started) return; lines.push('- ' + t('vsLRoom', i + 1, R.title, x.finished == null ? 0 : x.finished, x.started));
+      L.rooms.forEach((R, i) => { const x = D.rooms[R.id]; if (!x || x.started === 0) return; lines.push('- ' + t('vsLRoom', i + 1, R.title, x.finished, x.started));
         const Q = x.hardest && R.questions.find(y => y.id === x.hardest), q = Q && x.qs[Q.id]; if (q && q.firstRight != null) lines.push('  ' + t('vsLHard', (Q.short || Q.prompt).replace(/[.:]$/, ''), Math.round(q.firstRight))); });
     }
     const hands = L.rooms.map((R, i) => { const v = whole('h-' + R.id, 0, pupils || 60); if (v === null) errs.push(t('vsErrHand', R.title, pupils || 60)); return v == null ? null : t('vsLHand', i + 1, R.title, v); }).filter(Boolean);
