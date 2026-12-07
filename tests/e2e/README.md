@@ -1,6 +1,6 @@
 # Escape 18 end-to-end tests
 
-Playwright tests for the whole product: teacher screen, pupil screens, all 17 lessons, class report, network and storage failures,
+Playwright tests for the whole product: teacher screen, pupil screens, all 21 lessons, class report, network and storage failures,
 devices and zoom, accessibility, links and content, English pages. Nothing is ever sent to Google.
 
 ## Run
@@ -30,7 +30,7 @@ Backend unit tests (no browser): from the repo root, `node --test backend/tests/
   `navigator.sendBeacon` to Google is recorded in `localStorage['e18-test-beacons']` instead of sent (Chromium does not route beacons
   sent on `pagehide`). Helpers: `teacherStart`, `playLesson` (plays any topic lesson from its `window.E18_LESSON` data: right, wrong first,
   wrong twice, hints, wrong lock codes, stop early), `playOldEngine` (eerste-maand, build E18-D39), `decodeQr` (jsQR on the QR shown).
-- Scenarios: `teacher`, `pupil`, `class` (12 pairs at once), `lessons` (all 17), `network`, `storage`, `report` (klasrapport),
+- Scenarios: `teacher`, `pupil`, `class` (12 pairs at once), `lessons` (all 21), `network`, `storage`, `report` (klasrapport),
   `viewports` (digibord, projector, Chromebook, phone, tablet, 200 % zoom), `a11y` (axe-core from node_modules, keyboard only, focus ring,
   dark mode), `content` (links, lessons.json, 15 januari, contact address, CSP hashes, print), `english`.
 - Tests tagged `@cross` also run in Firefox and WebKit.

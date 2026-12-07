@@ -7,7 +7,7 @@
     "test": "playwright test",
     "test:chromium": "playwright test --project=chromium",
     "test:all-browsers": "playwright test --project=chromium --project=firefox --project=webkit",
-    "links": "node content/check-links.mjs"
+    "links": "python3 ../../tools/lesfabriek/linkcheck.py"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
