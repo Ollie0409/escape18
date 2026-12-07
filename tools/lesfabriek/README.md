@@ -27,8 +27,9 @@ spec `tests/e2e/specs/lesfabriek.spec.mjs` runs it too.
 | `validate.py` | Static checks for new lessons (4 options, one control question, option shapes, sentence length, unique lock code, sources). |
 | `docentpdf.py`, `checklist.py`, `pilotpack.py` | Docentblad, checklist dag 1 and pilot pack (Python Playwright with Chromium). |
 | `stamp.py` | Build stamp on page 1 of every lesson PDF ("Les-build ... · slotcode ... · gecontroleerd ..."); `dates.spec.mjs` checks it. |
-| `make_vmbo_eerste_maand.py`, `make_a2_eerste_maand.py`, `vmbo_docentpdf.py`, `vmbo_pack_2026_12_05.py` | Older engine: the vmbo and A2 versions of Je eerste maand are made from `eerste-maand/index.html` (edited in place). |
+| `make_vmbo_eerste_maand.py`, `make_a2_eerste_maand.py`, `vmbo_docentpdf.py`, `vmbo_pack_2026_12_05.py` | Older engine: the vmbo and A2 versions of Je eerste maand are made from `eerste-maand/index.html` (edited in place). The vmbo pack opens the lesson at its site address, served from the repository by Playwright routing (no local server, no local address in the prints). |
 | `eerste_maand_brief_2026_12_07.py` | One-off (7 Dec 2026): the handmade pack `pilotpakket/eerste-maand.pdf` has no build script; this re-renders only its information letter (page 18) and splices it in. |
+| `eerste_maand_pakket_2026_12_07.py` | One-off (7 Dec 2026): same pack, blad 07 (privacy) with the fields this engine sends, and the header "bladzijde n van N" redrawn with the real number of pages. |
 | `linkcheck.py` | Static link check of the site (runtime links are covered by the e2e link specs). |
 | `../csp.py` | CSP check; `--write` sets the hashes of a page (or adds a default policy to a page without one). |
 
