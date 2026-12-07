@@ -62,6 +62,10 @@ test('tools/catalogus.py is repeatable: run on a copy, it writes exactly the com
   fs.mkdirSync(path.join(tmp, 'les'));
   const files = ['lessons.json', 'index.html', 'lessen.html', ...LIVE.map(l => 'les/' + l.slug + '.html')];
   for (const f of files) fs.copyFileSync(path.join(REPO, f), path.join(tmp, f));
+  for (const l of LIVE) { // the hreflang of a lesson page lists en/<slug>/ when that page exists
+    if (!fs.existsSync(path.join(REPO, 'en', l.slug, 'index.html'))) continue;
+    fs.mkdirSync(path.join(tmp, 'en', l.slug), { recursive: true }); fs.writeFileSync(path.join(tmp, 'en', l.slug, 'index.html'), '');
+  }
   execFileSync('python3', [path.join(REPO, 'tools/catalogus.py'), tmp], { stdio: 'pipe' });
   const diff = files.filter(f => fs.readFileSync(path.join(tmp, f), 'utf8') !== fs.readFileSync(path.join(REPO, f), 'utf8'));
   fs.rmSync(tmp, { recursive: true, force: true });
