@@ -608,6 +608,35 @@ test('terugblik-route-18 matches the Route 18 check (prompts, options, answers)'
   }
 });
 
+// Terugblik Verzekerd na je 18e: the five questions come word for word from the lesson data (check form A plus XA), the key holds the answers,
+// the pdf is A4, tagged and Dutch, and the answer to the control question 5 is not given in the teacher steps (it is tested in Route 18).
+test('terugblik-verzekerd matches the Verzekerd check, key, A4 and tagged pdf', () => {
+  const tpl = fs.readFileSync(REPO + '/tools/terugblik-verzekerd.html', 'utf8').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  const data = JSON.parse(fs.readFileSync(REPO + '/tools/lesfabriek/src/lesdata/verzekerd.json', 'utf8'));
+  const A = Object.fromEntries(data.check.A.map(q => [q.id, q]));
+  const key = tpl.split('<h2>Antwoorden</h2>')[1].split('<h2>Getallen')[0];
+  ['C1', 'C2', 'C3', 'C4', 'XA'].forEach((id, i) => {
+    const q = A[id];
+    expect(q, 'question ' + id + ' in the lesson data').toBeTruthy();
+    expect(tpl, 'prompt ' + id).toContain(q.prompt);
+    for (const [, t] of q.options) expect(tpl, 'option of ' + id).toContain(t);
+    const row = key.split('<tr>').find(r => r.startsWith('<td>' + (i + 1) + '</td>'));
+    expect(row, 'key row ' + (i + 1)).toContain('<b>' + q.correct + '</b>');
+    expect(row, 'key text ' + (i + 1)).toContain(q.options.find(o => o[0] === q.correct)[1]);
+  });
+  expect(tpl).toContain('@page{size:A4');
+  expect(tpl).not.toMatch(/[\u2013\u2014]/);
+  expect(tpl).not.toMatch(/15 januari/);
+  expect(tpl).toMatch(/Het antwoord op vraag 5 geeft u niet/);
+  expect(tpl).toContain('komt terug in Route 18; antwoord niet geven');
+  const pdf = path.join(REPO, 'docenten/terugblik-verzekerd.pdf');
+  const info = execFileSync('pdfinfo', [pdf], { encoding: 'utf8' });
+  expect(info).toMatch(/^Tagged:\s+yes$/m);
+  expect(info).toMatch(/^Page size:.*\(A4\)/m);
+  expect(fs.readFileSync(pdf).toString('latin1')).toMatch(/\/Lang \(nl\)/);
+  expect(fs.readFileSync(REPO + '/docenten/index.html', 'utf8')).toContain('docenten/terugblik-verzekerd.pdf');
+});
+
 // Punt 10 (STAND-7dec): ouders-thuis.pdf and the 21 leerdoelenkaarten are tagged, Dutch, A4 and carry the licence line in the page footer.
 test('ouders-thuis.pdf and the leerdoelenkaarten are tagged, A4 and carry the licence line', () => {
   const files = ['ouders-thuis.pdf', ...fs.readdirSync(path.join(REPO, 'docenten')).filter(f => /^leerdoelenkaart-.*\.pdf$/.test(f)).map(f => 'docenten/' + f)];
