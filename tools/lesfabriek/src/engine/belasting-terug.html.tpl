@@ -799,7 +799,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     // answers hidden from the board, stopping the escape, recap on the digit screen
     keyWarn: 'Niet tonen op het bord', keyWarnLong: 'Niet tonen op het bord. Open dit alleen op uw eigen scherm, of als het bord uit staat.', allAnswersH: 'Alle antwoorden en de code van het slot',
     formN: f => 'Vorm ' + f, perRoomH: 'Per kamer: kern en antwoorden', withinCard: w => `Dat doe ik binnen ${w}.`,
-    stopBtn: 'Stop de escape', stopUndo: 'Verder met de escape', stopH: 'De escape is gestopt',
+    stopBtn: 'Stop de escape', stopUndo: 'Verder met de escape', stopNote: 'De schermen van de leerlingen stoppen niet vanzelf. Zeg: tik op We stoppen.', stopH: 'De escape is gestopt',
     stopBoard: ['Tik op We stoppen, onderaan je scherm.', 'Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar de eindcheck.', 'Maak daarna de eindcheck en je plan.'],
     stopBoardNoCheck: ['Tik op We stoppen, onderaan je scherm.', 'Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar het eindscherm.', 'Maak daarna je plan.'],
     stopTeacher: 'Lees de code van het slot niet voor, anders kan een volgende klas het slot openen zonder te spelen.',
@@ -990,7 +990,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     noscript: 'This lesson only works with JavaScript turned on.',
     keyWarn: 'Do not show on the board', keyWarnLong: 'Do not show on the board. Only open this on your own screen, or when the board is off.', allAnswersH: 'All answers and the lock code',
     formN: f => 'Form ' + f, perRoomH: 'Per room: key point and answers', withinCard: w => `I will do that within ${w}.`,
-    stopBtn: 'Stop the escape', stopUndo: 'Go on with the escape', stopH: 'The escape has stopped',
+    stopBtn: 'Stop the escape', stopUndo: 'Go on with the escape', stopNote: 'The pupils\' screens do not stop by themselves. Say: tap We stop.', stopH: 'The escape has stopped',
     stopBoard: ['Tap We stop, at the bottom of your screen.', 'Do you have all the digits? Type them in. If not: tap Go to the end check.', 'Then do the end check and your plan.'],
     stopBoardNoCheck: ['Tap We stop, at the bottom of your screen.', 'Do you have all the digits? Type them in. If not: tap Go to the end screen.', 'Then make your plan.'],
     stopTeacher: 'Do not read out the code of the lock, or a next class can open the lock without playing.',
@@ -1910,7 +1910,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<section class="t-card t-timer${T.left <= 0 ? ' over' : ''}" aria-label="${t('timer')}"><h2>${t('timer')}</h2><p class="t-clock" id="tclock" role="timer">${mmss(T.left)}</p>${overNote()}
       <div class="t-durs" role="group" aria-label="${t('chooseTime')}">${durs.map(d => `<button class="t-dur" data-act="t-dur" data-v="${d}" aria-pressed="${T.dur === d}">${t('min', d)}</button>`).join('')}</div>
       <div class="row">${runBtn()}<button class="btn ghost" data-act="t-reset">${t('reset')}</button></div>
-      <div class="row"><button class="btn t-stopbtn" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${T.stopped ? t('stopUndo') : t('stopBtn')}</button></div></section>`;
+      <div class="row"><button class="btn t-stopbtn" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${T.stopped ? t('stopUndo') : t('stopBtn')}</button></div><p id="tstopnote">${t('stopNote')}</p></section>`;
   }
   // Share line after the feedback (4 Dec 2026): the lesson page for teachers (les/<slug>.html) for a listed Dutch lesson, else the lesson address;
   // never the class code (?klas=) or the teacher route (#docent).

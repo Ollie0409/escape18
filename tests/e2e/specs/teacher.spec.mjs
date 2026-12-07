@@ -26,6 +26,11 @@ for (const slug of PILOTS) {
       await expect(page.locator('#tlook')).toHaveCount(0);
     });
 
+    test(`stop note under Stop de escape: pupil screens do not stop by themselves`, async ({ page, mock }) => {
+      await teacherStart(page, slug, { share: 'nee' });
+      await expect(page.locator('#tstopnote')).toHaveText('De schermen van de leerlingen stoppen niet vanzelf. Zeg: tik op We stoppen.');
+    });
+
     test(`Ja: letter code, QR, link without log=0, teacher_start stored @cross`, async ({ page, mock }) => {
       const t = await teacherStart(page, slug, { share: 'ja' });
       expect(t.code).toMatch(JA); expect(digits(t.code)).toBeLessThan(4);
