@@ -6,12 +6,13 @@ Every live lesson page les/<slug>.html (7 Dec 2026) gets the block "Wilt u deze 
 same dialog, filled in for that lesson, with paths from les/ (../) and the two scripts it needs (../config.js, ../assets/catalogus.js):
   <!-- lesmeer:start --> ... <!-- lesmeer:end -->  (after the links-note of the hero)  and  <!-- meerweten:start --> ... <!-- meerweten:end -->
   (just before </main>). The dialog posts to the backend, so the CSP of a lesson page needs connect-src for the Google Apps Script
-  origins; this tool sets that directive on the lesson pages (nothing else in their policy).
+  origins; this tool sets that directive on the lesson pages (nothing else in their policy). It also writes the absolute hreflang links
+(nl, en when en/<slug>/ exists, x-default) after the canonical link of every lesson page.
 Run from the repo root: python3 tools/catalogus.py
   then: python3 tools/csp.py --write index.html lessen.html les/*.html   (and check: python3 tools/csp.py index.html lessen.html les/*.html)
 Images: assets/img/lessen/<slug>.webp (600x375) and <slug>@2x.webp (1200x750), room 1 of the pupil screen.
 Behaviour lives in assets/catalogus.js, styles in assets/e18.css (section "Lesson catalogue") and assets/les.css (block lesmeer)."""
-import html, json, re, sys, urllib.parse
+import html, json, os, re, sys, urllib.parse
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 CONTACT = 'olivierrunge@gmail.com'
@@ -172,6 +173,22 @@ def les_connect(path):
     if csp != m.group(1): open(path, 'w', encoding='utf-8').write(s[:m.start(1)] + csp + s[m.end(1):])
 
 
+def hreflang(path, slug):
+    """Absolute hreflang links on les/<slug>.html (audit techniek-seo 8, 7 Dec 2026): nl (itself), en when en/<slug>/ exists, and
+    x-default (the Dutch page). Written right after the canonical link; earlier hreflang links of the page are replaced.
+    The English play pages en/<slug>/ come from the lesson factory; their return tags are set there, not here."""
+    s = open(path, encoding='utf-8').read()
+    url = SITE + 'les/' + slug + '.html'
+    tags = [('nl', url)]
+    if os.path.exists(ROOT + '/en/' + slug + '/index.html'): tags.append(('en', SITE + 'en/' + slug + '/'))
+    tags.append(('x-default', url))
+    block = ''.join(f'<link rel="alternate" hreflang="{l}" href="{h}">\n' for l, h in tags)
+    s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', s)
+    m = re.search(r'<link rel="canonical" href="[^"]*">\n', s)
+    if not m: sys.exit(f'{path}: no canonical link')
+    open(path, 'w', encoding='utf-8').write(s[:m.end()] + block + s[m.end():])
+
+
 def put(path, marker, block):
     s = open(path, encoding='utf-8').read()
     a, b = f'<!-- {marker}:start -->', f'<!-- {marker}:end -->'
@@ -194,4 +211,5 @@ if __name__ == '__main__':
         put(p, 'lesmeer', lesmeer(L))
         put(p, 'meerweten', les_dialog())
         les_connect(p)
+        hreflang(p, L['slug'])
     print('catalogus: ' + str(len(lessons)) + ' lessen in index.html en lessen.html; blok en venster op ' + str(len(lessons)) + ' lespagina\'s')

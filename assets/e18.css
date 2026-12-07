@@ -484,6 +484,7 @@ details.more>summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--a
 .tp-card .tp-go{margin-top:auto;min-height:46px;width:100%;justify-content:center;text-align:center;padding:8px 12px;font-size:15.5px;white-space:normal}
 .tp-pdf{font-size:14px;align-self:flex-start}
 .tp-soon{margin-top:auto;font-size:14px;color:var(--muted)}
+.tp-all{margin:20px 0 0;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .tp-need{margin:16px 0 0;font-size:15px}
 .tp-links{margin:6px 0 0;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 22px}
 .tp-stand{margin:0;font-size:var(--step-1);max-width:60ch}
