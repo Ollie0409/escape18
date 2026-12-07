@@ -94,11 +94,13 @@ test('valid request: one row, one mail in u-form, titles and links from lessons.
   assert.match(m.body, /^Beste docent,/);
   assert.match(m.body, /Dank u voor uw interesse in de les Verzekerd na je 18e\./);
   assert.match(m.body, /https:\/\/ollie0409\.github\.io\/escape18\/les\/verzekerd\.html/);
-  assert.match(m.body, /https:\/\/ollie0409\.github\.io\/escape18\/verzekerd\/#docent/);
+  assert.match(m.body, /https:\/\/ollie0409\.github\.io\/escape18\/les\/verzekerd\.html/);
+  assert.doesNotMatch(m.body, /#docent/); // 7 Dec: teachers who do not know the lesson yet go to the lesson page, not the classroom screen
   assert.match(m.body, /https:\/\/ollie0409\.github\.io\/escape18\/docenten\//);
   assert.match(m.body, /Start de les/);
   assert.match(m.body, /laptop of Chromebook per tweetal/);
   assert.match(m.body, /Beantwoord deze mail/);
+  assert.match(m.body, /Antwoord met de week en de klas/); // one question that turns the autoreply into a conversation
   assert.match(m.body, /Verder krijgt u geen mail van mij\./);
   assert.doesNotMatch(m.body + m.subject, /Gratis iPad|evil/);
   const rows = E.rows();
