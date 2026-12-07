@@ -1,1450 +1,1464 @@
 {
- "slug": "zorgpremie-achterstand",
- "title": "Zorgpremie niet betaald",
- "lead": "Vanaf je 18e betaal je zelf zorgpremie. Wat gebeurt er als je die niet betaalt? En hoe kom je eruit?",
- "fictional": "Jade, Milan, de bedrijven, de brieven en de bedragen zijn verzonnen. De regels zijn echt. Een achterstand kan iedereen overkomen.",
- "minutes": 22,
- "variant": "basis",
- "checked": "2026-12-04",
- "validUntil": "2027-08-31",
- "check": {
-  "A": [
-   {
-    "id": "C1",
-    "prompt": "Je wordt 18 op 3 maart. Wat klopt?",
-    "options": [
-     [
-      "a",
-      "Premie vanaf 3 maart, zorgtoeslag krijg je vanzelf"
-     ],
-     [
-      "b",
-      "Premie vanaf 1 april, zorgtoeslag vraag je zelf aan"
-     ],
-     [
-      "c",
-      "Premie vanaf 1 april, zorgtoeslag komt van je verzekeraar"
-     ],
-     [
-      "d",
-      "Premie vanaf 3 maart, zorgtoeslag vraag je zelf aan"
-     ]
+    "slug": "zorgpremie-achterstand",
+    "title": "Zorgpremie niet betaald",
+    "lead": "Vanaf je 18e betaal je zelf zorgpremie. Wat gebeurt er als je die niet betaalt? En hoe kom je eruit?",
+    "fictional": "Jade, Milan, de bedrijven, de brieven en de meeste bedragen zijn verzonnen. De regels zijn echt. Een achterstand kan iedereen overkomen.",
+    "minutes": 22,
+    "variant": "basis",
+    "lessonVersion": "1.0",
+    "changes": [
+        {
+            "v": "1.0",
+            "date": "2026-12-18",
+            "text": "Eerste pilotversie: het slot gaat pas open met alle cijfers, Snel klaar?-vraag, een controlevraag in de start- en eindcheck (nieuw: XA-2 over pauze, uit Je rechten op je werk), 22 minuten escape en 8 minuten nabespreken."
+        }
     ],
-    "correct": "b"
-   },
-   {
-    "id": "C2",
-    "prompt": "Je hebt 2 maanden zorgpremie niet betaald. Wat moet je verzekeraar je sturen?",
-    "options": [
-     [
-      "a",
-      "Een brief dat je basisverzekering nu stopt"
-     ],
-     [
-      "b",
-      "Een boete van € 100 extra"
-     ],
-     [
-      "c",
-      "Een aanbod voor een betalingsregeling"
-     ],
-     [
-      "d",
-      "Een brief dat je naar het CAK moet"
-     ]
-    ],
-    "correct": "c"
-   },
-   {
-    "id": "C3",
-    "prompt": "Je hebt 6 maanden premie niet betaald en een bijbaan. Wat gebeurt er meestal?",
-    "options": [
-     [
-      "a",
-      "De werkgever betaalt de achterstand in één keer zelf"
-     ],
-     [
-      "b",
-      "De premie blijft naar je verzekeraar gaan"
-     ],
-     [
-      "c",
-      "De premie wordt van je loon aan het CAK betaald"
-     ],
-     [
-      "d",
-      "De premie wordt van je loon aan de gemeente betaald"
-     ]
-    ],
-    "correct": "c"
-   },
-   {
-    "id": "C4",
-    "prompt": "Je zit in de regeling van het CAK. Hoe kom je daar weer uit?",
-    "options": [
-     [
-      "a",
-      "Door te wachten tot je 21 jaar wordt"
-     ],
-     [
-      "b",
-      "Door een betalingsregeling met je verzekeraar"
-     ],
-     [
-      "c",
-      "Door over te stappen naar een andere zorgverzekeraar"
-     ],
-     [
-      "d",
-      "Door je oude schuld te laten vervallen na een jaar"
-     ]
-    ],
-    "correct": "b"
-   },
-   {
-    "id": "XA",
-    "prompt": "Jesse is 17 en meldt zich laat aan voor het mbo. Bij wie vraagt hij of er een uitzondering is?",
-    "options": [
-     [
-      "a",
-      "Bij Studielink"
-     ],
-     [
-      "b",
-      "Bij de gemeente waar hij woont"
-     ],
-     [
-      "c",
-      "Bij de mbo-school"
-     ],
-     [
-      "d",
-      "Bij DUO, in Mijn DUO"
-     ]
-    ],
-    "correct": "c",
-    "control": true
-   }
-  ],
-  "B": [
-   {
-    "id": "B1",
-    "prompt": "Je zus wordt 18 op 25 september. Wat klopt?",
-    "options": [
-     [
-      "a",
-      "Premie vanaf 1 oktober, zorgtoeslag vraag je zelf aan"
-     ],
-     [
-      "b",
-      "Premie vanaf 25 september, zorgtoeslag krijg je vanzelf"
-     ],
-     [
-      "c",
-      "Premie vanaf 1 oktober, zorgtoeslag komt van de verzekeraar"
-     ],
-     [
-      "d",
-      "Premie vanaf 25 september, zorgtoeslag vraag je zelf aan"
-     ]
-    ],
-    "correct": "a"
-   },
-   {
-    "id": "B2",
-    "prompt": "Een vriend heeft 2 maanden zorgpremie achterstand. Wat krijgt hij van zijn verzekeraar?",
-    "options": [
-     [
-      "a",
-      "Een melding bij het CAK, meteen"
-     ],
-     [
-      "b",
-      "Een voorstel voor een betalingsregeling"
-     ],
-     [
-      "c",
-      "Een brief dat zijn basisverzekering stopt"
-     ],
-     [
-      "d",
-      "Een brief dat hij naar het CAK moet"
-     ]
-    ],
-    "correct": "b"
-   },
-   {
-    "id": "B3",
-    "prompt": "Een vriend heeft 6 maanden premie achterstand en een baan. Wat gebeurt er meestal?",
-    "options": [
-     [
-      "a",
-      "De premie blijft naar zijn verzekeraar gaan"
-     ],
-     [
-      "b",
-      "De premie wordt van zijn loon aan het CAK betaald"
-     ],
-     [
-      "c",
-      "De werkgever betaalt de achterstand in één keer zelf"
-     ],
-     [
-      "d",
-      "De premie wordt van zijn loon aan de gemeente betaald"
-     ]
-    ],
-    "correct": "b"
-   },
-   {
-    "id": "B4",
-    "prompt": "Een vriend zit bij het CAK. Wanneer betaalt hij weer gewoon aan zijn verzekeraar?",
-    "options": [
-     [
-      "a",
-      "Na precies één jaar"
-     ],
-     [
-      "b",
-      "Als hij een regeling afspreekt met de verzekeraar"
-     ],
-     [
-      "c",
-      "Als hij overstapt naar een andere zorgverzekeraar"
-     ],
-     [
-      "d",
-      "Als hij 21 jaar wordt"
-     ]
-    ],
-    "correct": "b"
-   },
-   {
-    "id": "XB",
-    "prompt": "Mia betaalt een rekening van een betaaldienst te laat. Welk gevolg kan dat hebben?",
-    "options": [
-     [
-      "a",
-      "Er komt een korting op je volgende aankoop"
-     ],
-     [
-      "b",
-      "Er kunnen incassokosten bijkomen"
-     ],
-     [
-      "c",
-      "De schuld verdwijnt na een maand"
-     ],
-     [
-      "d",
-      "Er verandert niets aan het bedrag"
-     ]
-    ],
-    "correct": "b",
-    "control": true
-   }
-  ]
- },
- "rooms": [
-  {
-   "id": "eerste-premie",
-   "title": "De eerste premie",
-   "where": "maandag 15 februari 2027",
-   "intro": "Het is maandag 15 februari 2027. Jade werd op woensdag 3 februari 18 jaar. Er ligt een brief van haar zorgverzekeraar.",
-   "docs": {
-    "brief18": {
-     "type": "letter",
-     "kind": "Brief (verzonnen)",
-     "from": "Heelvast Zorg (verzonnen)",
-     "place": "maandag 15 februari 2027",
-     "greeting": "Beste Jade,",
-     "lines": [
-      [
-       "b1",
-       "Gefeliciteerd, je bent 18 jaar!"
-      ],
-      [
-       "b2",
-       "Je zorgverzekering loopt gewoon door. Hij staat nu op je eigen naam."
-      ],
-      [
-       "b3",
-       "Binnenkort betaal je zelf je premie, elke maand."
-      ],
-      [
-       "b4",
-       "Basisverzekering: € 160 per maand."
-      ],
-      [
-       "b5",
-       "Aanvullende tandartsverzekering: € 15 per maand."
-      ],
-      [
-       "b6",
-       "Je betaalt elke maand vooraf, uiterlijk op de 1e."
-      ]
-     ],
-     "sign": "Klantenservice Heelvast Zorg",
-     "note": "Verzonnen. De bedragen zijn verzonnen.",
-     "plain": "Premie: wat je elke maand betaalt voor je verzekering. Basisverzekering: de zorgverzekering die iedereen moet hebben. Aanvullende verzekering: extra verzekering die je zelf kiest."
+    "checked": "2026-12-04",
+    "validUntil": "2027-08-31",
+    "check": {
+        "A": [
+            {
+                "id": "C1",
+                "prompt": "Je wordt 18 op 3 maart. Wat klopt?",
+                "options": [
+                    [
+                        "a",
+                        "Premie vanaf 3 maart, zorgtoeslag krijg je vanzelf"
+                    ],
+                    [
+                        "b",
+                        "Premie vanaf 1 april, zorgtoeslag vraag je zelf aan"
+                    ],
+                    [
+                        "c",
+                        "Premie vanaf 1 april, zorgtoeslag komt van je verzekeraar"
+                    ],
+                    [
+                        "d",
+                        "Premie vanaf 3 maart, zorgtoeslag vraag je zelf aan"
+                    ]
+                ],
+                "correct": "b"
+            },
+            {
+                "id": "C2",
+                "prompt": "Je hebt 2 maanden zorgpremie niet betaald. Wat moet je verzekeraar je sturen?",
+                "options": [
+                    [
+                        "a",
+                        "Een brief dat je basisverzekering nu stopt"
+                    ],
+                    [
+                        "b",
+                        "Een boete van € 100 extra"
+                    ],
+                    [
+                        "c",
+                        "Een aanbod voor een betalingsregeling"
+                    ],
+                    [
+                        "d",
+                        "Een brief dat je naar het CAK moet"
+                    ]
+                ],
+                "correct": "c"
+            },
+            {
+                "id": "C3",
+                "prompt": "Je hebt 6 maanden premie niet betaald en een bijbaan. Wat gebeurt er meestal?",
+                "options": [
+                    [
+                        "a",
+                        "De werkgever betaalt de achterstand in één keer zelf"
+                    ],
+                    [
+                        "b",
+                        "De premie blijft naar je verzekeraar gaan"
+                    ],
+                    [
+                        "c",
+                        "De premie wordt van je loon aan het CAK betaald"
+                    ],
+                    [
+                        "d",
+                        "De premie wordt van je loon aan de gemeente betaald"
+                    ]
+                ],
+                "correct": "c"
+            },
+            {
+                "id": "C4",
+                "prompt": "Je zit in de regeling van het CAK. Hoe kom je daar weer uit?",
+                "options": [
+                    [
+                        "a",
+                        "Door te wachten tot je 21 jaar wordt"
+                    ],
+                    [
+                        "b",
+                        "Door een betalingsregeling met je verzekeraar"
+                    ],
+                    [
+                        "c",
+                        "Door over te stappen naar een andere zorgverzekeraar"
+                    ],
+                    [
+                        "d",
+                        "Door je oude schuld te laten vervallen na een jaar"
+                    ]
+                ],
+                "correct": "b"
+            },
+            {
+                "id": "XA-2",
+                "prompt": "Noor is 17 en werkt op zaterdag 6 uur in een winkel. Hoeveel pauze krijgt ze volgens de wet in totaal minstens?",
+                "options": [
+                    [
+                        "a",
+                        "Minstens 10 minuten"
+                    ],
+                    [
+                        "b",
+                        "Minstens 30 minuten"
+                    ],
+                    [
+                        "c",
+                        "Minstens 1 uur"
+                    ],
+                    [
+                        "d",
+                        "Geen, pauze is niet verplicht"
+                    ]
+                ],
+                "correct": "b",
+                "control": true
+            }
+        ],
+        "B": [
+            {
+                "id": "B1",
+                "prompt": "Je zus wordt 18 op 25 september. Wat klopt?",
+                "options": [
+                    [
+                        "a",
+                        "Premie vanaf 1 oktober, zorgtoeslag vraag je zelf aan"
+                    ],
+                    [
+                        "b",
+                        "Premie vanaf 25 september, zorgtoeslag krijg je vanzelf"
+                    ],
+                    [
+                        "c",
+                        "Premie vanaf 1 oktober, zorgtoeslag komt van de verzekeraar"
+                    ],
+                    [
+                        "d",
+                        "Premie vanaf 25 september, zorgtoeslag vraag je zelf aan"
+                    ]
+                ],
+                "correct": "a"
+            },
+            {
+                "id": "B2",
+                "prompt": "Een vriend heeft 2 maanden zorgpremie achterstand. Wat krijgt hij van zijn verzekeraar?",
+                "options": [
+                    [
+                        "a",
+                        "Een melding bij het CAK, meteen"
+                    ],
+                    [
+                        "b",
+                        "Een voorstel voor een betalingsregeling"
+                    ],
+                    [
+                        "c",
+                        "Een brief dat zijn basisverzekering stopt"
+                    ],
+                    [
+                        "d",
+                        "Een brief dat hij naar het CAK moet"
+                    ]
+                ],
+                "correct": "b"
+            },
+            {
+                "id": "B3",
+                "prompt": "Een vriend heeft 6 maanden premie achterstand en een baan. Wat gebeurt er meestal?",
+                "options": [
+                    [
+                        "a",
+                        "De premie blijft naar zijn verzekeraar gaan"
+                    ],
+                    [
+                        "b",
+                        "De premie wordt van zijn loon aan het CAK betaald"
+                    ],
+                    [
+                        "c",
+                        "De werkgever betaalt de achterstand in één keer zelf"
+                    ],
+                    [
+                        "d",
+                        "De premie wordt van zijn loon aan de gemeente betaald"
+                    ]
+                ],
+                "correct": "b"
+            },
+            {
+                "id": "B4",
+                "prompt": "Een vriend zit bij het CAK. Wanneer betaalt hij weer gewoon aan zijn verzekeraar?",
+                "options": [
+                    [
+                        "a",
+                        "Na precies één jaar"
+                    ],
+                    [
+                        "b",
+                        "Als hij een regeling afspreekt met de verzekeraar"
+                    ],
+                    [
+                        "c",
+                        "Als hij overstapt naar een andere zorgverzekeraar"
+                    ],
+                    [
+                        "d",
+                        "Als hij 21 jaar wordt"
+                    ]
+                ],
+                "correct": "b"
+            },
+            {
+                "id": "XB",
+                "prompt": "Mia betaalt een rekening van een betaaldienst te laat. Welk gevolg kan dat hebben?",
+                "options": [
+                    [
+                        "a",
+                        "Er komt een korting op je volgende aankoop"
+                    ],
+                    [
+                        "b",
+                        "Er kunnen incassokosten bijkomen"
+                    ],
+                    [
+                        "c",
+                        "De schuld verdwijnt na een maand"
+                    ],
+                    [
+                        "d",
+                        "Er verandert niets aan het bedrag"
+                    ]
+                ],
+                "correct": "b",
+                "control": true
+            }
+        ]
     },
-    "chat18": {
-     "type": "chat",
-     "name": "Milan (verzonnen)",
-     "sub": "app",
-     "selfName": "Jade",
-     "messages": [
-      [
-       "c1",
-       "them",
-       "Gefeliciteerd! Nu betaal jij ook zorgpremie, haha.",
-       "16:01"
-      ],
-      [
-       "c2",
-       "me",
-       "Kan ik zorgtoeslag krijgen? Ik verdien niet veel.",
-       "16:03"
-      ],
-      [
-       "c3",
-       "them",
-       "Misschien. Maar die trekt je verzekeraar vanzelf van je premie af.",
-       "16:05"
-      ],
-      [
-       "c4",
-       "me",
-       "Echt? Dan hoef ik dus niks te doen?",
-       "16:06"
-      ]
-     ],
-     "note": "Verzonnen.",
-     "plain": "Zorgtoeslag: geld van de overheid voor je zorgpremie, als je weinig verdient. Dienst Toeslagen: de dienst die toeslagen regelt."
+    "rooms": [
+        {
+            "id": "eerste-premie",
+            "title": "De eerste premie",
+            "where": "maandag 15 februari 2027",
+            "intro": "Het is maandag 15 februari 2027. Jade werd op woensdag 3 februari 18 jaar. Er ligt een brief van haar zorgverzekeraar.",
+            "docs": {
+                "brief18": {
+                    "type": "letter",
+                    "kind": "Brief (verzonnen)",
+                    "from": "Heelvast Zorg (verzonnen)",
+                    "place": "maandag 15 februari 2027",
+                    "greeting": "Beste Jade,",
+                    "lines": [
+                        [
+                            "b1",
+                            "Gefeliciteerd, je bent 18 jaar!"
+                        ],
+                        [
+                            "b2",
+                            "Je zorgverzekering loopt gewoon door. Hij staat nu op je eigen naam."
+                        ],
+                        [
+                            "b3",
+                            "Binnenkort betaal je zelf je premie, elke maand."
+                        ],
+                        [
+                            "b4",
+                            "Basisverzekering: € 160 per maand."
+                        ],
+                        [
+                            "b5",
+                            "Aanvullende tandartsverzekering: € 15 per maand."
+                        ],
+                        [
+                            "b6",
+                            "Je betaalt elke maand vooraf, uiterlijk op de 1e."
+                        ]
+                    ],
+                    "sign": "Klantenservice Heelvast Zorg",
+                    "note": "Verzonnen. De bedragen zijn verzonnen.",
+                    "plain": "Premie: wat je elke maand betaalt voor je verzekering. Basisverzekering: de zorgverzekering die iedereen moet hebben. Aanvullende verzekering: extra verzekering die je zelf kiest."
+                },
+                "chat18": {
+                    "type": "chat",
+                    "name": "Milan (verzonnen)",
+                    "sub": "app",
+                    "selfName": "Jade",
+                    "messages": [
+                        [
+                            "c1",
+                            "them",
+                            "Gefeliciteerd! Nu betaal jij ook zorgpremie, haha.",
+                            "16:01"
+                        ],
+                        [
+                            "c2",
+                            "me",
+                            "Kan ik zorgtoeslag krijgen? Ik verdien niet veel.",
+                            "16:03"
+                        ],
+                        [
+                            "c3",
+                            "them",
+                            "Misschien. Maar die trekt je verzekeraar vanzelf van je premie af.",
+                            "16:05"
+                        ],
+                        [
+                            "c4",
+                            "me",
+                            "Echt? Dan hoef ik dus niks te doen?",
+                            "16:06"
+                        ]
+                    ],
+                    "note": "Verzonnen.",
+                    "plain": "Zorgtoeslag: geld van de overheid voor je zorgpremie, als je weinig verdient. Dienst Toeslagen: de dienst die toeslagen regelt."
+                }
+            },
+            "rules": {
+                "title": "Regels",
+                "lines": [
+                    [
+                        "r1",
+                        "Tot je 18e betaal je geen premie voor je basisverzekering."
+                    ],
+                    [
+                        "r2",
+                        "Je betaalt zelf premie vanaf de 1e dag van de maand na je 18e verjaardag."
+                    ],
+                    [
+                        "r3",
+                        "Zorgtoeslag vraag je zelf aan bij Dienst Toeslagen. Het gaat niet vanzelf."
+                    ]
+                ]
+            },
+            "questions": [
+                {
+                    "id": "start",
+                    "short": "Eerste premie",
+                    "type": "single",
+                    "docs": [
+                        "brief18"
+                    ],
+                    "prompt": "Vanaf welke dag betaalt Jade zelf premie?",
+                    "options": [
+                        [
+                            "a",
+                            "Vanaf 3 februari 2027"
+                        ],
+                        [
+                            "c",
+                            "Vanaf 1 januari 2028"
+                        ],
+                        [
+                            "d",
+                            "Vanaf 1 maart 2027"
+                        ],
+                        [
+                            "b",
+                            "Vanaf 1 februari 2027"
+                        ]
+                    ],
+                    "correct": "d",
+                    "pointTo": {
+                        "rule": "r2"
+                    },
+                    "retry": "Lees regel 2. In welke maand werd Jade 18?",
+                    "hint": "Zoek de maand van haar verjaardag. Welke maand komt daarna?",
+                    "explain": "Jade werd 18 in februari. Dus betaalt ze premie vanaf 1 maart 2027, de maand erna.",
+                    "sources": [
+                        "zvw",
+                        "ro18"
+                    ]
+                },
+                {
+                    "id": "permaand",
+                    "short": "Premie per maand",
+                    "type": "number",
+                    "unit": "€",
+                    "docs": [
+                        "brief18"
+                    ],
+                    "situ": "Jade houdt de basisverzekering en de tandartsverzekering.",
+                    "prompt": "Hoeveel premie betaalt Jade per maand in totaal?",
+                    "correct": 175,
+                    "pointTo": {
+                        "doc": "brief18",
+                        "line": "b5"
+                    },
+                    "retry": "Lees de brief nog eens. Er staan twee premies in.",
+                    "hint": "Tel de basisverzekering en de aanvullende verzekering op.",
+                    "explain": "€ 160 + € 15 = € 175 per maand. Tot haar 18e betaalde Jade geen premie voor de basis.",
+                    "sources": [
+                        "zvw",
+                        "ro18"
+                    ]
+                },
+                {
+                    "id": "toeslag",
+                    "short": "Zorgtoeslag",
+                    "type": "single",
+                    "docs": [
+                        "chat18"
+                    ],
+                    "prompt": "Klopt wat Milan om 16:05 zegt over zorgtoeslag?",
+                    "options": [
+                        [
+                            "b",
+                            "Ja, de verzekeraar regelt dat vanzelf"
+                        ],
+                        [
+                            "a",
+                            "Nee, Jade vraagt het zelf aan"
+                        ],
+                        [
+                            "c",
+                            "Ja, maar pas na een jaar"
+                        ],
+                        [
+                            "d",
+                            "Nee, onder de 21 krijg je niets"
+                        ]
+                    ],
+                    "correct": "a",
+                    "pointTo": {
+                        "rule": "r3"
+                    },
+                    "retry": "Lees regel 3. Wie vraagt zorgtoeslag aan?",
+                    "hint": "Vergelijk het bericht van Milan met de regels.",
+                    "explain": "Zorgtoeslag komt niet vanzelf. Jade vraagt het zelf aan bij Dienst Toeslagen, als ze er recht op heeft.",
+                    "sources": [
+                        "roZorgtoeslag"
+                    ]
+                }
+            ],
+            "digit": "6",
+            "clue": "Het 1e cijfer: iemand wordt 18 op 20 mei. In welke maand betaalt die voor het eerst zelf premie? Geef het nummer van die maand.",
+            "clueFull": true,
+            "clueDocs": [
+                "rules"
+            ],
+            "clueRetry": "Mei is maand 5. Welke maand komt daarna?",
+            "clueWrong": {
+                "5": "Dat is de maand van de verjaardag. Neem de maand erna."
+            },
+            "remember": "Vanaf de maand na je 18e verjaardag betaal je zelf premie. Zorgtoeslag vraag je zelf aan.",
+            "teacherNote": "Zeg erbij: de premie in de brief is verzonnen. Gespreksvraag: zet de premie in je maandoverzicht, als vaste uitgave, vóór je ander geld uitgeeft.",
+            "teacherDetail": "Voor een verzekerde jonger dan 18 jaar is geen premie verschuldigd. De premie begint op de eerste dag van de maand na de maand waarin iemand 18 wordt (Zorgverzekeringswet art. 16; Rijksoverheid, 18 jaar: regelzaken op een rij). Meestal zet de verzekeraar van de ouder de verzekering om naar het kind zelf; dat verschilt per verzekeraar. Vergeten? Zorgtoeslag over 2026 kun je nog aanvragen tot en met 31 december 2027 (Belastingdienst, Tot wanneer kan ik een toeslag aanvragen?). Zorgtoeslag vraag je aan bij Dienst Toeslagen, vanaf 18 jaar, als je inkomen en vermogen laag genoeg zijn (Rijksoverheid, Kan ik zorgtoeslag krijgen?). De les noemt geen bedrag voor de zorgtoeslag. De bedragen in de brieven zijn verzonnen. Alleen de € 186,82 op de loonstrook is echt.",
+            "discuss": [
+                "Waarom is het slim om de zorgpremie als eerste vaste uitgave te zien?"
+            ]
+        },
+        {
+            "id": "twee-maanden",
+            "title": "Twee maanden achter",
+            "where": "maandag 19 april 2027",
+            "intro": "Het is maandag 19 april 2027. Jade had te weinig geld. Ze betaalde de premie van maart en april niet. Nu ligt er een brief.",
+            "docs": {
+                "brief2": {
+                    "type": "letter",
+                    "kind": "Brief (verzonnen)",
+                    "from": "Heelvast Zorg (verzonnen)",
+                    "place": "dinsdag 13 april 2027",
+                    "greeting": "Beste Jade,",
+                    "lines": [
+                        [
+                            "h1",
+                            "Onderwerp: je hebt 2 maanden premie niet betaald"
+                        ],
+                        [
+                            "h2",
+                            "Je moet nog € 350 betalen: de premie van maart en april."
+                        ],
+                        [
+                            "h6",
+                            "Je hebt bij ons een basisverzekering en een aanvullende tandartsverzekering."
+                        ],
+                        [
+                            "h3",
+                            "Wij bieden je een betalingsregeling aan: € 50 per maand, 7 maanden lang."
+                        ],
+                        [
+                            "h4",
+                            "Wil je dat? Stuur het formulier binnen 4 weken terug."
+                        ],
+                        [
+                            "h5",
+                            "Let op: je gewone premie van € 175 betaal je ook elke maand."
+                        ]
+                    ],
+                    "sign": "Klantenservice Heelvast Zorg",
+                    "note": "Verzonnen. De bedragen zijn verzonnen.",
+                    "plain": "Achterstand: geld dat je had moeten betalen, maar nog niet betaald hebt. Betalingsregeling: een schuld in delen betalen. Basisverzekering: de zorgverzekering die iedereen moet hebben. Aanvullende verzekering: extra verzekering die je zelf kiest."
+                }
+            },
+            "rules": {
+                "title": "Regels",
+                "lines": [
+                    [
+                        "r1",
+                        "Heb je 2 maanden premie niet betaald? Dan stuurt je verzekeraar een brief."
+                    ],
+                    [
+                        "r2",
+                        "In die brief staat een aanbod voor een betalingsregeling. Je gewone premie betaal je ook."
+                    ],
+                    [
+                        "r3",
+                        "Je blijft verzekerd voor de basisverzekering, bijvoorbeeld voor huisarts en ziekenhuis. Je kunt dus gewoon zorg krijgen."
+                    ],
+                    [
+                        "r4",
+                        "Je aanvullende verzekering kan de verzekeraar wel stoppen."
+                    ]
+                ]
+            },
+            "questions": [
+                {
+                    "id": "regeling",
+                    "short": "Per maand met regeling",
+                    "type": "number",
+                    "unit": "€",
+                    "docs": [
+                        "brief2"
+                    ],
+                    "situ": "Jade tekent het formulier. Ze betaalt de regeling én haar gewone premie.",
+                    "prompt": "Hoeveel euro betaalt ze dan per maand aan Heelvast Zorg?",
+                    "correct": 225,
+                    "pointTo": {
+                        "doc": "brief2",
+                        "line": "h5"
+                    },
+                    "retry": "Lees regel 2. Wat betaalt Jade naast de regeling?",
+                    "hint": "Tel het bedrag van de regeling en de gewone premie op.",
+                    "explain": "€ 50 + € 175 = € 225 per maand. Zo lost Jade haar achterstand af en komt er geen nieuwe bij.",
+                    "sources": [
+                        "zvw",
+                        "roWanbetaler",
+                        "cakRegeling",
+                        "stb2009"
+                    ]
+                },
+                {
+                    "id": "huisarts",
+                    "short": "Nog verzekerd?",
+                    "type": "single",
+                    "docs": [
+                        "brief2"
+                    ],
+                    "situ": "Jade moet volgende week naar de huisarts. Ze is bang dat ze niet meer verzekerd is.",
+                    "prompt": "Klopt dat?",
+                    "options": [
+                        [
+                            "c",
+                            "Ja, haar zorgverzekering is nu helemaal gestopt"
+                        ],
+                        [
+                            "a",
+                            "Nee, haar basisverzekering loopt door"
+                        ],
+                        [
+                            "d",
+                            "Ja, tot ze alles heeft betaald"
+                        ],
+                        [
+                            "b",
+                            "Nee, want ze is pas 18"
+                        ]
+                    ],
+                    "correct": "a",
+                    "pointTo": {
+                        "rule": "r3"
+                    },
+                    "retry": "Lees regel 3.",
+                    "hint": "De huisarts valt onder de basisverzekering.",
+                    "explain": "Jade blijft verzekerd voor de basisverzekering. Ze kan gewoon naar de huisarts.",
+                    "sources": [
+                        "roWanbetaler",
+                        "zwWanbetalers"
+                    ]
+                },
+                {
+                    "id": "tandarts",
+                    "short": "Wat kan stoppen",
+                    "type": "single",
+                    "docs": [
+                        "brief2"
+                    ],
+                    "prompt": "Welke verzekering kan Heelvast Zorg wel stoppen als Jade niet betaalt?",
+                    "options": [
+                        [
+                            "b",
+                            "Haar basisverzekering"
+                        ],
+                        [
+                            "d",
+                            "Haar verzekering voor het ziekenhuis"
+                        ],
+                        [
+                            "c",
+                            "Haar tandartsverzekering"
+                        ],
+                        [
+                            "a",
+                            "Haar verzekering voor de huisarts"
+                        ]
+                    ],
+                    "correct": "c",
+                    "pointTo": {
+                        "rule": "r4"
+                    },
+                    "retry": "Lees regel 3 en 4. Welke verzekering is extra?",
+                    "hint": "Kijk in de brief: welke twee verzekeringen heeft Jade?",
+                    "explain": "De tandartsverzekering is aanvullend. Die kan de verzekeraar stoppen, maar voor de basisverzekering blijf je verzekerd.",
+                    "sources": [
+                        "roWanbetaler",
+                        "zwWanbetalers"
+                    ]
+                }
+            ],
+            "digit": "2",
+            "clue": "Het 2e cijfer: iemand betaalt € 140 premie per maand. Die heeft nu € 280 achterstand. Hoeveel maanden premie is dat?",
+            "clueFull": true,
+            "clueDocs": [
+                "rules"
+            ],
+            "clueRetry": "Deel € 280 door € 140.",
+            "clueWrong": {
+                "1": "Dat is één maand. Deel € 280 door € 140."
+            },
+            "remember": "Na 2 maanden achterstand krijg je een aanbod voor een betalingsregeling. Je basisverzekering blijft.",
+            "teacherNote": "Zeg erbij: reageren op de brief is de belangrijkste stap. Gespreksvraag: wie de regeling tekent, betaalt tijdelijk meer per maand. Dat moet in je overzicht passen.",
+            "teacherDetail": "Is er een achterstand van ten minste twee maandpremies, dan stelt de verzekeraar een betalingsregeling voor, met een termijn van vier weken om te reageren (Zorgverzekeringswet art. 18a; Rijksoverheid, Wat gebeurt er als ik de premie van mijn zorgverzekering niet betaal?). Na 2, 4 en 6 maanden achterstand stuurt de verzekeraar een brief met de gevolgen en een oplossing, zoals een betalingsregeling (Juridisch Loket). Je blijft verzekerd voor de basisverzekering bij je eigen verzekeraar; een aanvullende verzekering kan de verzekeraar wel beëindigen (Rijksoverheid; Juridisch Loket). Zolang je een premieachterstand hebt, kun je je verzekering niet opzeggen en dus niet overstappen (Rijksoverheid). De regeling van € 50 per maand is verzonnen.",
+            "discuss": [
+                "Waarom is het slim om op zo'n brief te reageren, ook als je het geld nog niet hebt?"
+            ]
+        },
+        {
+            "id": "zes-maanden",
+            "title": "Zes maanden achter: het CAK",
+            "where": "dinsdag 18 mei 2027",
+            "intro": "Het is dinsdag 18 mei 2027. Jade tekende de regeling. Haar vriend Milan (20) zit dieper in de problemen. Hij laat haar twee papieren zien.",
+            "docs": {
+                "brief6": {
+                    "type": "letter",
+                    "kind": "Brief (verzonnen)",
+                    "from": "Heelvast Zorg (verzonnen)",
+                    "place": "maandag 1 maart 2027",
+                    "greeting": "Beste Milan,",
+                    "lines": [
+                        [
+                            "m1",
+                            "Onderwerp: aanmelding bij het CAK"
+                        ],
+                        [
+                            "m2",
+                            "Je hebt 6 maanden premie niet betaald. Je schuld bij ons is € 990."
+                        ],
+                        [
+                            "m3",
+                            "Je hebt niet gereageerd op ons aanbod voor een betalingsregeling."
+                        ],
+                        [
+                            "m4",
+                            "Daarom hebben we je aangemeld bij het CAK."
+                        ]
+                    ],
+                    "sign": "Klantenservice Heelvast Zorg",
+                    "note": "Verzonnen. De bedragen zijn verzonnen.",
+                    "plain": "CAK: een overheidsorganisatie. Het CAK haalt de premie op als je 6 maanden achterloopt. Aanmelden: je naam doorgeven aan het CAK. Bestuursrechtelijke premie: de premie die je dan aan het CAK betaalt."
+                },
+                "loon": {
+                    "type": "table",
+                    "title": "Loonstrook april 2027 (stukje)",
+                    "from": "Fietsenzaak Spaakwiel (verzonnen)",
+                    "head": [
+                        "Wat",
+                        "Bedrag"
+                    ],
+                    "rows": [
+                        [
+                            "s1",
+                            "Loon na belasting",
+                            "€ 1.150"
+                        ],
+                        [
+                            "s2",
+                            "Inhouding zorgpremie voor het CAK",
+                            "€ 186,82"
+                        ],
+                        [
+                            "s3",
+                            "Op je rekening",
+                            "€ 963,18"
+                        ]
+                    ],
+                    "note": "Verzonnen loonstrook. De inhouding is de echte premie van het CAK in 2027.",
+                    "plain": "Loonstrook: een overzicht van je loon. Inhouding: geld dat je werkgever van je loon afhaalt en doorbetaalt."
+                }
+            },
+            "rules": {
+                "title": "Regels",
+                "lines": [
+                    [
+                        "r1",
+                        "Heb je 6 maanden premie niet betaald? Dan meldt je verzekeraar je aan bij het CAK."
+                    ],
+                    [
+                        "r2",
+                        "Je betaalt je premie dan aan het CAK. Dat heet de bestuursrechtelijke premie."
+                    ],
+                    [
+                        "r3",
+                        "Heb je werk of een uitkering? Dan wordt die premie meestal ingehouden op je loon of uitkering."
+                    ],
+                    [
+                        "r4",
+                        "Je oude schuld bij de verzekeraar blijft bestaan. Die moet je ook nog betalen."
+                    ]
+                ]
+            },
+            "questions": [
+                {
+                    "id": "wie",
+                    "short": "Aan wie betalen",
+                    "type": "single",
+                    "docs": [
+                        "brief6"
+                    ],
+                    "prompt": "Aan wie betaalt Milan vanaf april zijn premie?",
+                    "options": [
+                        [
+                            "b",
+                            "Aan Heelvast Zorg, net als eerst"
+                        ],
+                        [
+                            "d",
+                            "Aan het CAK"
+                        ],
+                        [
+                            "a",
+                            "Aan de Belastingdienst"
+                        ],
+                        [
+                            "c",
+                            "Aan een incassobureau"
+                        ]
+                    ],
+                    "correct": "d",
+                    "pointTo": {
+                        "rule": "r2"
+                    },
+                    "retry": "Lees regel 1 en 2. Wat stond er in de brief van 1 maart?",
+                    "hint": "Lees de laatste zin van de brief.",
+                    "explain": "Milan is aangemeld bij het CAK. Zijn premie betaalt hij nu aan het CAK, niet aan Heelvast Zorg.",
+                    "sources": [
+                        "zvw",
+                        "roWanbetaler",
+                        "cakLoon",
+                        "stb2009"
+                    ]
+                },
+                {
+                    "id": "inhouding",
+                    "short": "Inhouding op loon",
+                    "type": "single",
+                    "docs": [
+                        "loon"
+                    ],
+                    "prompt": "Waarom staat er een inhouding van € 186,82 op Milans loonstrook?",
+                    "options": [
+                        [
+                            "b",
+                            "Spaakwiel spaart dat geld voor hem op een spaarrekening"
+                        ],
+                        [
+                            "a",
+                            "Spaakwiel betaalt zo zijn premie aan het CAK"
+                        ],
+                        [
+                            "c",
+                            "Spaakwiel geeft hem een boete"
+                        ],
+                        [
+                            "d",
+                            "Het is de loonbelasting die iedereen betaalt"
+                        ]
+                    ],
+                    "correct": "a",
+                    "pointTo": {
+                        "rule": "r3"
+                    },
+                    "retry": "Lees regel 3. Milan heeft werk.",
+                    "hint": "Lees de tweede regel van de loonstrook.",
+                    "explain": "Het CAK laat de premie inhouden op Milans loon. Zijn werkgever betaalt die door aan het CAK.",
+                    "sources": [
+                        "cakLoon",
+                        "roWanbetaler"
+                    ]
+                },
+                {
+                    "id": "schuld",
+                    "short": "Oude schuld",
+                    "type": "single",
+                    "docs": [
+                        "brief6"
+                    ],
+                    "situ": "Milan denkt: nu betaal ik het CAK, dus mijn schuld bij Heelvast Zorg is weg.",
+                    "prompt": "Klopt dat?",
+                    "options": [
+                        [
+                            "c",
+                            "Ja, het CAK betaalt die schuld voor hem"
+                        ],
+                        [
+                            "d",
+                            "Ja, na 6 maanden vervalt elke schuld"
+                        ],
+                        [
+                            "b",
+                            "Nee, die schuld moet hij nog betalen"
+                        ],
+                        [
+                            "a",
+                            "Nee, het CAK verdubbelt de schuld"
+                        ]
+                    ],
+                    "correct": "b",
+                    "pointTo": {
+                        "rule": "r4"
+                    },
+                    "retry": "Lees regel 4.",
+                    "hint": "Kijk in de brief hoeveel schuld Milan bij Heelvast Zorg heeft.",
+                    "explain": "De € 990 bij Heelvast Zorg blijft staan. Milan betaalt dus het CAK én moet zijn oude schuld nog afbetalen.",
+                    "sources": [
+                        "roWanbetaler",
+                        "cakAfmelden"
+                    ]
+                }
+            ],
+            "digit": "6",
+            "clue": "Het 3e cijfer: iemand betaalt € 100 premie per maand en betaalt niets meer. Hoeveel euro achterstand is er bij de aanmelding bij het CAK? Neem het eerste cijfer.",
+            "clueFull": true,
+            "clueDocs": [
+                "rules"
+            ],
+            "clueRetry": "Lees regel 1. Reken 6 keer € 100.",
+            "clueWrong": {
+                "2": "Dat is het moment van het aanbod voor een regeling. Wanneer komt het CAK?",
+                "4": "Bij 4 maanden komt een waarschuwing. Lees regel 1."
+            },
+            "remember": "Na 6 maanden achterstand betaal je je premie aan het CAK, vaak via je loon. Je oude schuld blijft.",
+            "teacherNote": "Leg uit: het CAK is geen incassobureau, maar een overheidsorganisatie. De € 186,82 op de loonstrook is de echte premie van het CAK in 2027 (Stcrt. 2026, 41699). De loonstrook zelf is verzonnen.",
+            "teacherDetail": "Is er een achterstand van ten minste zes maandpremies, dan meldt de verzekeraar de verzekeringnemer aan bij het CAK. Vanaf dan betaal je geen premie meer aan de verzekeraar, maar een bestuursrechtelijke premie aan het CAK (Zorgverzekeringswet art. 18c; Rijksoverheid). Het CAK laat die premie inhouden op loon of uitkering; de werkgever is dat verplicht. Wie geen loon of uitkering heeft, krijgt betaalverzoeken van het CJIB. Wie zorgtoeslag krijgt, ontvangt die niet meer zelf: daarmee wordt de premie aan het CAK betaald (CAK, Betalen via loon of uitkering; Rijksoverheid). De schuld bij de verzekeraar blijft bestaan. Over de hoogte: in 2026 is de premie van het CAK € 172,70 per maand, met een verhoging van 10%. In 2027 is de premie van het CAK € 186,82 per maand, nog steeds met de opslag van 10% (Stcrt. 2026, 41699). Het kabinet wil de opslag afschaffen; een datum is er nog niet. De les vraagt niet naar het bedrag. De loonstrook is verzonnen, de € 186,82 is het echte bedrag voor 2027.",
+            "discuss": [
+                "Waarom kiest de overheid ervoor om de premie direct van het loon af te halen?"
+            ]
+        },
+        {
+            "id": "eruit",
+            "title": "Eruit komen",
+            "where": "maandag 7 juni 2027",
+            "intro": "Het is maandag 7 juni 2027. Milan wil van de regeling van het CAK af. Hij appt met Jade.",
+            "docs": {
+                "chat6": {
+                    "type": "chat",
+                    "name": "Milan (verzonnen)",
+                    "sub": "app",
+                    "selfName": "Jade",
+                    "messages": [
+                        [
+                            "e1",
+                            "them",
+                            "Ik wil van dat CAK af. Hoe doe ik dat?",
+                            "20:10"
+                        ],
+                        [
+                            "e2",
+                            "me",
+                            "Ik denk: je schuld bij Heelvast Zorg in één keer betalen.",
+                            "20:12"
+                        ],
+                        [
+                            "e3",
+                            "them",
+                            "Die € 990 heb ik niet. En ik heb nog meer schulden.",
+                            "20:13"
+                        ],
+                        [
+                            "e4",
+                            "them",
+                            "Ik schaam me. Ik durf niemand te bellen.",
+                            "20:15"
+                        ]
+                    ],
+                    "note": "Verzonnen.",
+                    "plain": "Schuldhulp: gratis hulp van de gemeente als je schulden hebt. Anoniem: zonder je naam te geven. Geldfit: gratis hulp bij geldzorgen. Schuldregeling: een plan om je schulden af te betalen. Afmelden: het CAK stopt en je betaalt weer aan je verzekeraar. Deurwaarder: iemand die schulden komt ophalen."
+                },
+                "schulden": {
+                    "type": "table",
+                    "title": "Mijn schulden",
+                    "from": "Notitie van Milan (verzonnen)",
+                    "head": [
+                        "Bij wie",
+                        "Bedrag"
+                    ],
+                    "rows": [
+                        [
+                            "t1",
+                            "Heelvast Zorg, premie",
+                            "€ 990"
+                        ],
+                        [
+                            "t2",
+                            "Telefoonabonnement",
+                            "€ 240"
+                        ],
+                        [
+                            "t3",
+                            "Geleend van mijn broer",
+                            "€ 100"
+                        ]
+                    ],
+                    "note": "Verzonnen.",
+                    "plain": "Schuld: geld dat je nog moet betalen aan iemand."
+                }
+            },
+            "rules": {
+                "title": "Regels",
+                "lines": [
+                    [
+                        "r1",
+                        "Spreek je een betalingsregeling af met je verzekeraar? Dan meldt die je af bij het CAK. Betaal je de regeling niet, dan kom je weer bij het CAK."
+                    ],
+                    [
+                        "r2",
+                        "Meerdere schulden? Ga naar schuldhulp van je gemeente. Daar maken ze een plan met je."
+                    ],
+                    [
+                        "r3",
+                        "Ook met een schuldregeling via schuldhulp meldt je verzekeraar je af bij het CAK."
+                    ],
+                    [
+                        "r4",
+                        "Gratis hulp: je gemeente en Geldfit (0800-8115). Bij Geldfit kan het anoniem."
+                    ],
+                    [
+                        "r5",
+                        "Veel mensen hebben een achterstand. Hulp vragen is slim. Je hoeft je niet te schamen."
+                    ]
+                ]
+            },
+            "questions": [
+                {
+                    "id": "stoppen",
+                    "short": "Van het CAK af",
+                    "type": "single",
+                    "docs": [
+                        "chat6"
+                    ],
+                    "prompt": "Milan kan de € 990 niet in één keer betalen. Hoe komt hij toch van het CAK af?",
+                    "options": [
+                        [
+                            "a",
+                            "Wachten tot hij 21 jaar wordt"
+                        ],
+                        [
+                            "d",
+                            "Een regeling afspreken met Heelvast Zorg"
+                        ],
+                        [
+                            "b",
+                            "Een jaar lang elke maand premie betalen aan het CAK"
+                        ],
+                        [
+                            "c",
+                            "Overstappen naar een andere zorgverzekeraar"
+                        ]
+                    ],
+                    "correct": "d",
+                    "pointTo": {
+                        "rule": "r1"
+                    },
+                    "retry": "Lees regel 1.",
+                    "hint": "Zoek in de regels wanneer de verzekeraar je afmeldt.",
+                    "explain": "Met een betalingsregeling meldt Heelvast Zorg Milan af bij het CAK. Hij betaalt dan weer de gewone premie, plus de regeling.",
+                    "sources": [
+                        "cakAfmelden",
+                        "roWanbetaler",
+                        "jlZorgpremie"
+                    ]
+                },
+                {
+                    "id": "stap",
+                    "short": "Eerste stap",
+                    "type": "single",
+                    "docs": [
+                        "chat6",
+                        "schulden"
+                    ],
+                    "prompt": "Milan heeft meer schulden en durft niet te bellen. Wat is een goede eerste stap?",
+                    "options": [
+                        [
+                            "b",
+                            "Een snelle lening afsluiten en alles meteen betalen"
+                        ],
+                        [
+                            "d",
+                            "Een andere verzekeraar zoeken, dan is de schuld weg"
+                        ],
+                        [
+                            "c",
+                            "Een hulpvraag bij schuldhulp van de gemeente"
+                        ],
+                        [
+                            "a",
+                            "Wachten tot er een deurwaarder komt"
+                        ]
+                    ],
+                    "correct": "c",
+                    "pointTo": {
+                        "rule": "r2"
+                    },
+                    "retry": "Lees regel 2 en 3. Hoeveel schulden heeft Milan?",
+                    "hint": "Tel de regels in Milans notitie.",
+                    "explain": "Milan heeft drie schulden. Schuldhulp van de gemeente is gratis en maakt een plan voor alles samen.",
+                    "sources": [
+                        "roHoeKom",
+                        "roGeldfit",
+                        "cakStabilisatie",
+                        "jlZorgpremie"
+                    ]
+                },
+                {
+                    "id": "maanden",
+                    "short": "Maanden aflossen",
+                    "type": "number",
+                    "unit": "maanden",
+                    "docs": [
+                        "schulden"
+                    ],
+                    "situ": "Via schuldhulp spreekt Milan af: € 55 per maand voor zijn schuld bij Heelvast Zorg.",
+                    "prompt": "Na hoeveel maanden is de schuld bij Heelvast Zorg weg?",
+                    "correct": 18,
+                    "pointTo": {
+                        "doc": "schulden",
+                        "line": "t1"
+                    },
+                    "retry": "Kijk in de notitie hoeveel Milan Heelvast Zorg schuldig is.",
+                    "hint": "Deel de schuld door het bedrag per maand.",
+                    "explain": "€ 990 gedeeld door € 55 is 18 maanden. Door de afspraak kan Heelvast Zorg Milan afmelden bij het CAK.",
+                    "sources": [
+                        "roHoeKom",
+                        "cakAfmelden"
+                    ]
+                }
+            ],
+            "digit": "5",
+            "clue": "Het 4e cijfer: Sem heeft € 150 schuld bij zijn zorgverzekeraar. Hij spreekt af dat hij elke maand € 30 aflost. Na hoeveel maanden is die schuld weg?",
+            "clueFull": true,
+            "clueDocs": [
+                "rules"
+            ],
+            "clueRetry": "Deel 150 door 30.",
+            "clueWrong": {
+                "0": "Neem het laatste cijfer, niet het eerste."
+            },
+            "remember": "Je komt eruit met een betalingsregeling of via schuldhulp. Hulp vragen is slim, geen schande.",
+            "teacherNote": "Noem altijd de gratis hulp: Geldfit (0800-8115) en de gemeente. Gespreksvraag: schaamte houdt mensen vaak tegen. Wat kun je zeggen tegen een vriend als Milan?",
+            "teacherDetail": "Alleen de verzekeraar kan je afmelden bij het CAK. Dat gebeurt op drie manieren: je spreekt een betalingsregeling af met je verzekeraar, je sluit met schuldhulp een schuldenregeling af, of je betaalt de achterstand in één keer (CAK, Hoe kan ik worden afgemeld?; Rijksoverheid). Na de afmelding betaal je weer de normale premie aan je verzekeraar. Volgens het Juridisch Loket is de afmelding bij een betalingsregeling voorlopig: houd je je niet aan de afspraken, dan kan de verzekeraar je opnieuw aanmelden. De gemeente geeft gratis hulp bij schulden. Geldfit is gratis en anoniem, via chat, app of 0800-8115 (Rijksoverheid, Hoe kom ik van mijn schulden af?; Rijksoverheid, Campagne helpt jongeren met geldzorgen; CAK, Hulp bij schulden). De regeling van € 55 is verzonnen. Let op: Milan betaalt hier de hele schuld af in termijnen. Dat is een betalingsregeling. Bij een schuldregeling via de gemeente los je een tijd een deel af, en kan de rest worden kwijtgescholden.",
+            "discuss": [
+                "Wat kun je zeggen tegen een vriend die zich schaamt voor een schuld?"
+            ]
+        }
+    ],
+    "debrief": [
+        "Waarom is de zorgpremie een rekening die je niet wilt laten liggen?",
+        "Wat kun je doen als je je premie een keer niet kunt betalen?",
+        "Waarom is hulp vragen bij schulden slim, en geen schande?"
+    ],
+    "plan": {
+        "intro": "Kies één ding. Zet er een moment bij.",
+        "when": [
+            "ik 18 word",
+            "ik mijn premie een keer niet kan betalen",
+            "ik een brief van mijn verzekeraar krijg"
+        ],
+        "then": [
+            "zet ik mijn premie in mijn maandoverzicht",
+            "check ik of ik zorgtoeslag kan krijgen",
+            "chat of bel ik met Geldfit of mijn gemeente"
+        ],
+        "within": [
+            "een dag",
+            "een week",
+            "twee weken"
+        ]
+    },
+    "slip": {
+        "title": "Mijn zorgpremie",
+        "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+        "fields": [
+            {
+                "label": "Vanaf deze maand betaal ik zelf premie:",
+                "lines": 1
+            },
+            {
+                "label": "Ik check of ik zorgtoeslag kan krijgen:",
+                "hint": "ja / nee / weet ik niet (omcirkel)",
+                "lines": 0
+            },
+            {
+                "label": "Mijn premie gaat elke maand vanzelf van mijn rekening:",
+                "hint": "ja / nee / regel ik nog (omcirkel)",
+                "lines": 0
+            },
+            {
+                "label": "Als ik een brief over een achterstand krijg, doe ik dit:",
+                "lines": 2
+            },
+            {
+                "label": "Ik weet hoe ik Geldfit bereik:",
+                "hint": "ja / nee (omcirkel)",
+                "lines": 0
+            },
+            {
+                "label": "Eén vraag aan iemand die ik vertrouw:",
+                "lines": 2
+            }
+        ],
+        "footer": "Gratis hulp: je gemeente en Geldfit (geldfit.nl, 0800-8115)."
+    },
+    "teacher": {
+        "level": "havo, vwo en mbo",
+        "audience": [
+            "Voor havo 5, vwo 6 en mbo niveau 3 en 4: leerlingen rond hun 18e. Voor het mentoruur, LOB, burgerschap of economie. Het gaat over de zorgpremie die je vanaf 18 zelf betaalt, en wat er gebeurt als dat niet lukt.",
+            "De les is gecontroleerd op 4 december 2026. Het verhaal speelt in 2027. De regels over 2 en 6 maanden achterstand stonden toen vast. Het kabinet wil de hogere premie van het CAK afschaffen; in 2027 geldt de opslag nog (€ 186,82 per maand, Stcrt. 2026, 41699). Kijk vóór gebruik op hetcak.nl.",
+            "Deze les zegt niet wie schuld heeft aan een achterstand. Ze laat zien wat er gebeurt en hoe je eruit komt."
+        ],
+        "goal": "1. De leerling weet dat je vanaf de maand na je 18e verjaardag zelf premie betaalt en dat je zorgtoeslag zelf aanvraagt. 2. De leerling weet dat de verzekeraar na 2 maanden achterstand een betalingsregeling aanbiedt, en dat de basisverzekering doorloopt maar een aanvullende verzekering kan stoppen. 3. De leerling weet dat je na 6 maanden achterstand bij het CAK komt, dat de premie dan vaak via je loon gaat en dat de oude schuld blijft. 4. De leerling weet dat je met een betalingsregeling of schuldhulp uit de regeling van het CAK komt en waar gratis hulp is. Past bij de Nibud-leerdoelen en -competenties (thema's Geldzaken organiseren en Voorbereid zijn op (on)voorziene gebeurtenissen) en bij LOB (loopbaancompetentie netwerken: weten wie je om hulp kunt vragen). Bij economie past het onderwerp schulden, zonder verwijzing naar examenstof. De les bouwt voort op de nieuwe kerndoelen mens en maatschappij van de onderbouw (financiële educatie: inkomen, uitgaven, sparen, schulden en financiële risico's). Die kerndoelen gelden voor po en onderbouw vo, niet voor de bovenbouw of het mbo. De les claimt geen kerndoel en geen examenonderdeel. Burgerschap (voorstel): de les kan bijdragen aan de burgerschapsopdracht van de school, het deel over sociale en maatschappelijke competenties, want leerlingen leren hun rechten en plichten als verzekerde. Financiële educatie zelf staat in de kerndoelen mens en maatschappij van de onderbouw; de school bepaalt of ze de les ook voor burgerschap inzet.",
+        "plan": [
+            {
+                "from": 0,
+                "to": 2,
+                "title": "Klassikale start",
+                "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat verandert er aan je zorgverzekering als je 18 wordt? Wat is het CAK? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet."
+            },
+            {
+                "from": 2,
+                "to": 4,
+                "title": "Uitleg en inloggen",
+                "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Vraag niemand naar schulden thuis. Deel de papiertjes \"Mijn zorgpremie\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+            },
+            {
+                "from": 4,
+                "to": 6,
+                "title": "Startcheck",
+                "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints. Deed de klas eerder Je eerste bijbaan, Je eerste baan (mbo), Je rechten op je werk of Mag ik werken? Of Nu kopen, later betalen, De rekening die blijft liggen of Kopen onder druk? Dan telt vraag 5 niet als controle; zet dat in het docentformulier."
+            },
+            {
+                "from": 6,
+                "to": 28,
+                "title": "Escape",
+                "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord. Is een tweetal eerder klaar? Dan doet het de vraag Snel klaar? op het eindscherm en vult het alvast het papiertje in."
+            },
+            {
+                "at": 28,
+                "title": "Stop",
+                "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Niet elk tweetal haalt kamer 4; dat is niet erg. Later begonnen? Stop toch op die minuut, ook als de klastimer nog loopt. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de gratis hulp: Geldfit (0800-8115) en de gemeente, ook voor wie kamer 4 niet haalde. Alle tweetallen doen daarna de eindcheck."
+            },
+            {
+                "from": 28,
+                "to": 31,
+                "title": "Eindcheck",
+                "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+            },
+            {
+                "from": 31,
+                "to": 39,
+                "title": "Nabespreken",
+                "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen. Haalde de klas kamer 4 niet? Doe kamer 4 samen op het bord (Naar het leerlingscherm), daarna het papiertje. Dit is het belangrijkste deel van de les. Kort het nooit in tot minder dan 5 minuten."
+            },
+            {
+                "from": 39,
+                "to": 44,
+                "title": "Mijn zorgpremie",
+                "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+            },
+            {
+                "from": 44,
+                "to": 45,
+                "title": "Reserve",
+                "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28. Loopt de les uit? Schrap eerst de klassikale start, nooit de nabespreking."
+            }
+        ],
+        "materials": [
+            "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+            "pen en papier voor de cijfers",
+            "een digibord of beamer",
+            "1 papiertje \"Mijn zorgpremie\" per leerling (vooraf geprint, als u het gebruikt)"
+        ],
+        "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+        "care": [
+            "Sommige leerlingen of hun ouders hebben een achterstand bij de zorgverzekeraar of zitten bij het CAK. Vraag niet naar eigen ervaringen of naar het geld thuis. Praat alleen over Jade en Milan.",
+            "Vertelt een leerling toch iets over schulden? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor, de zorgcoördinator of Geldfit. Is het dringend, zoals geen eten of stroom? Meld het dezelfde dag bij de zorgcoördinator.",
+            "Maak er geen verhaal van over 'wanbetalers'. Het woord komt in de les niet voor. Een achterstand kan ontstaan door ziekte, een gemiste baan of een fout in een toeslag.",
+            "De verzekeraar, de werkgever en bijna alle bedragen zijn verzonnen. Noem geen echte verzekeraar als slecht voorbeeld. Alleen de € 186,82 op de loonstrook is echt: de premie van het CAK in 2027.",
+            "Kamer 2 en 4 vragen om rekenen. Een rekenmachine mag."
+        ],
+        "faq": [
+            {
+                "q": "Moet je zelf een zorgverzekering afsluiten als je 18 wordt?",
+                "a": "Je moet vanaf 18 een eigen zorgverzekering hebben (Rijksoverheid). Vaak zet de verzekeraar van je ouder de verzekering op jouw naam. Of dat vanzelf gaat, verschilt per verzekeraar, dus kijk de brief na. De premie begint altijd op de 1e van de maand na je 18e verjaardag. Je mag ook zelf een andere verzekeraar kiezen."
+            },
+            {
+                "q": "Gaat de zorgtoeslag vanzelf naar de verzekeraar?",
+                "a": "Nee. Je vraagt zorgtoeslag zelf aan bij Dienst Toeslagen en krijgt hem op je eigen rekening. Zit je bij het CAK? Dan krijg je je zorgtoeslag niet meer zelf: daarmee wordt de premie aan het CAK betaald (Rijksoverheid)."
+            },
+            {
+                "q": "Ben je nog verzekerd als je de premie niet betaalt?",
+                "a": "Ja. Je blijft verzekerd voor de basisverzekering bij je eigen verzekeraar. Een aanvullende verzekering kan de verzekeraar wel stoppen. Zolang je een premieachterstand hebt, kun je niet overstappen naar een andere verzekeraar (Rijksoverheid)."
+            },
+            {
+                "q": "Wat is het CAK?",
+                "a": "Het CAK is een uitvoeringsorganisatie van de overheid. Bij 6 maanden premieachterstand int het CAK de premie, de bestuursrechtelijke premie. Het CAK is geen incassobureau en geen deurwaarder. Wie de premie van het CAK niet betaalt, krijgt wel post van het CJIB."
+            },
+            {
+                "q": "Hoe hoog is de premie van het CAK?",
+                "a": "In 2026 is die € 172,70 per maand, in 2027 € 186,82 per maand (Staatscourant 2026, 41699). Daar zit een opslag van 10% in. Het kabinet kondigde op Prinsjesdag 2026 aan die opslag te willen afschaffen; in 2027 geldt hij nog. Kijk op hetcak.nl."
+            },
+            {
+                "q": "Wat gebeurt er bij 4 maanden achterstand?",
+                "a": "Dan krijg je weer een brief van je verzekeraar, met de gevolgen en een oplossing zoals een betalingsregeling. De les slaat die stap over, om tijd te sparen."
+            },
+            {
+                "q": "Wanneer stopt de premie van het CAK?",
+                "a": "Als de verzekeraar je afmeldt. Dat gebeurt als je een betalingsregeling afspreekt met je verzekeraar, een schuldenregeling sluit via schuldhulp of de achterstand in één keer betaalt (CAK). Houd je je niet aan de afspraak, dan kun je opnieuw worden aangemeld."
+            },
+            {
+                "q": "Een leerling vertelt over schulden thuis. Wat nu?",
+                "a": "Luister, maar vraag niet door in de klas. Praat na de les apart. Wijs op de mentor, de zorgcoördinator of Geldfit."
+            },
+            {
+                "q": "Wat zijn goede antwoorden bij het nabespreken?",
+                "a": "Vraag 1: zonder betaling loopt de schuld snel op en bij 6 maanden komt het CAK. Vraag 2: meteen contact opnemen met de verzekeraar en een betalingsregeling vragen; dat kan ook nog als je al bij het CAK zit. Vraag 3: een klein probleem blijft dan klein, en veel mensen hebben een achterstand."
+            }
+        ],
+        "closing": "Noem één ding dat Milan had kunnen doen toen de eerste brief kwam.",
+        "answers": {
+            "head": [
+                "Kamer",
+                "Vraag",
+                "Goed antwoord"
+            ],
+            "rows": [
+                [
+                    "1",
+                    "Eerste premie",
+                    "Vanaf 1 maart 2027"
+                ],
+                [
+                    "1",
+                    "Premie per maand",
+                    "€ 175"
+                ],
+                [
+                    "1",
+                    "Zorgtoeslag",
+                    "Nee, Jade vraagt het zelf aan"
+                ],
+                [
+                    "1",
+                    "**Cijfer**",
+                    "**6** (verjaardag in mei, premie vanaf juni)"
+                ],
+                [
+                    "2",
+                    "Per maand met regeling",
+                    "€ 225"
+                ],
+                [
+                    "2",
+                    "Nog verzekerd?",
+                    "Nee, haar basisverzekering loopt door"
+                ],
+                [
+                    "2",
+                    "Wat kan stoppen",
+                    "Haar tandartsverzekering"
+                ],
+                [
+                    "2",
+                    "**Cijfer**",
+                    "**2** (€ 280 gedeeld door € 140)"
+                ],
+                [
+                    "3",
+                    "Aan wie betalen",
+                    "Aan het CAK"
+                ],
+                [
+                    "3",
+                    "Inhouding op loon",
+                    "Spaakwiel betaalt zo zijn premie aan het CAK"
+                ],
+                [
+                    "3",
+                    "Oude schuld",
+                    "Nee, die schuld moet hij nog betalen"
+                ],
+                [
+                    "3",
+                    "**Cijfer**",
+                    "**6** (6 keer € 100 = € 600)"
+                ],
+                [
+                    "4",
+                    "Van het CAK af",
+                    "Een regeling afspreken met Heelvast Zorg"
+                ],
+                [
+                    "4",
+                    "Eerste stap",
+                    "Een hulpvraag bij schuldhulp van de gemeente"
+                ],
+                [
+                    "4",
+                    "Maanden aflossen",
+                    "18 maanden"
+                ],
+                [
+                    "4",
+                    "**Cijfer**",
+                    "**5** (150 : 30)"
+                ],
+                [
+                    "",
+                    "**Code**",
+                    "**6265**"
+                ]
+            ],
+            "after": "Start- en eindcheck vorm A: A1 Premie vanaf 1 april, zorgtoeslag vraag je zelf aan; A2 Een aanbod voor een betalingsregeling; A3 De premie wordt van je loon aan het CAK betaald; A4 Door een betalingsregeling met je verzekeraar. Vorm B: B1 Premie vanaf 1 oktober, zorgtoeslag vraag je zelf aan; B2 Een voorstel voor een betalingsregeling; B3 De premie wordt van zijn loon aan het CAK betaald; B4 Als hij een regeling afspreekt met de verzekeraar. Controlevragen: XA-2 minstens 30 minuten (Rijksoverheid, Hoeveel pauze moet ik krijgen als ik 16 of 17 jaar ben?); XB er kunnen incassokosten bijkomen.",
+            "format": "text"
+        }
+    },
+    "sources": {
+        "zvw": {
+            "name": "Zorgverzekeringswet, art. 16 (geen premie onder 18) en art. 18a tot en met 18d (betalingsachterstand)",
+            "url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01/",
+            "checked": "2026-11-19",
+            "until": "Law shows changes planned for 1 January 2027; re-check on 2 January 2027"
+        },
+        "ro18": {
+            "name": "Rijksoverheid, Direct regelen voor je 18e",
+            "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+            "checked": "2026-11-19",
+            "until": "No set date"
+        },
+        "roWanbetaler": {
+            "name": "Rijksoverheid, Wat gebeurt er als ik de premie van mijn zorgverzekering niet betaal?",
+            "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/wat-gebeurt-er-als-ik-de-premie-van-mijn-zorgverzekering-niet-betaal",
+            "checked": "2026-11-19",
+            "until": "Re-check on 1 January 2027 (announced change to the CAK premium)"
+        },
+        "roZorgtoeslag": {
+            "name": "Rijksoverheid, Kan ik zorgtoeslag krijgen?",
+            "url": "https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/kan-ik-zorgtoeslag-krijgen",
+            "checked": "2026-11-19",
+            "until": "Re-check on 1 January 2027"
+        },
+        "cakLoon": {
+            "name": "CAK, Betalen via loon of uitkering",
+            "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/zorgpremie-betalen-cak/betalen-via-loon-uitkering/",
+            "checked": "2026-11-19",
+            "until": "Re-check on 1 January 2027"
+        },
+        "cakAfmelden": {
+            "name": "CAK, Hoe kan ik worden afgemeld?",
+            "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/afmelden/hoe-afgemeld-worden/",
+            "checked": "2026-11-19",
+            "until": "Re-check on 1 January 2027"
+        },
+        "cakStabilisatie": {
+            "name": "CAK, Hulp bij schulden",
+            "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/hulp-schulden/",
+            "checked": "2026-11-19",
+            "until": "Re-check on 1 January 2027"
+        },
+        "cakRegeling": {
+            "name": "CAK, Regeling betalingsachterstand zorgpremie (met nieuws van 17 september 2026 en bedrag 2026)",
+            "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/",
+            "checked": "2026-11-19",
+            "until": "Re-check on 1 January 2027: premium 2027 and date the 10% surcharge ends"
+        },
+        "jlZorgpremie": {
+            "name": "Juridisch Loket, Wat doe ik bij achterstand op zorgpremie?",
+            "url": "https://www.juridischloket.nl/schulden-en-incasso/incasso-en-betalingsachterstand/zorgpremie-achterstand/",
+            "checked": "2026-11-19",
+            "until": "Re-check on 1 January 2027"
+        },
+        "roHoeKom": {
+            "name": "Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?",
+            "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoe-kom-ik-van-mijn-schulden-af",
+            "checked": "2026-11-19",
+            "until": "No set date"
+        },
+        "roGeldfit": {
+            "name": "Rijksoverheid, Campagne helpt jongeren met geldzorgen (14 oktober 2026)",
+            "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+            "checked": "2026-11-19",
+            "until": "Re-check the Geldfit number before each school year"
+        },
+        "stb2009": {
+            "name": "Staatsblad 2009, 356 (wet die de regeling voor premieachterstand in de Zorgverzekeringswet invoerde; Kamerstuk 31736)",
+            "url": "https://zoek.officielebekendmakingen.nl/dossier/stb-2009-356.pdf",
+            "checked": "2026-11-19",
+            "until": "Historic law text; check the current Zvw for later changes"
+        },
+        "zwWanbetalers": {
+            "name": "Zorgwijzer, Regeling wanbetalers (tweede bron, geen overheid)",
+            "url": "https://www.zorgwijzer.nl/faq/regeling-wanbetalers",
+            "checked": "2026-11-19",
+            "until": "Second source only"
+        },
+        "svmOpslag": {
+            "name": "Staatscourant 2026, 41699: Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2027 (27 november 2026)",
+            "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41699.html",
+            "checked": "2026-12-04",
+            "until": "Re-check on 1 January 2028"
+        },
+        "bdAanvraagTermijn": {
+            "name": "Belastingdienst, Tot wanneer kan ik een toeslag aanvragen?",
+            "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
+            "checked": "2026-12-04",
+            "until": "Re-check before each school year"
+        },
+        "roPauze1617": {
+            "name": "Rijksoverheid, Hoeveel pauze moet ik krijgen als ik 16 of 17 jaar ben?",
+            "url": "https://www.rijksoverheid.nl/onderwerpen/bijbaan-vakantiewerk-en-stage-door-jongeren/vraag-en-antwoord/hoeveel-pauze-16-17-jaar",
+            "checked": "2026-12-06",
+            "until": "Re-check each January"
+        }
+    },
+    "readAid": true,
+    "fast": {
+        "q": "Lotte wordt 18 op 30 april. Ze betaalt de premie van juni en juli niet. Wat stuurt haar verzekeraar haar, en wat doet ze het best?",
+        "a": "Ze betaalt zelf premie vanaf 1 mei. Na 2 maanden achterstand stuurt de verzekeraar een brief met een aanbod voor een betalingsregeling. Het best tekent ze de regeling en betaalt ze haar gewone premie door. Ze blijft verzekerd voor de basisverzekering."
     }
-   },
-   "rules": {
-    "title": "Regels",
-    "lines": [
-     [
-      "r1",
-      "Tot je 18e betaal je geen premie voor je basisverzekering."
-     ],
-     [
-      "r2",
-      "Je betaalt zelf premie vanaf de 1e dag van de maand na je 18e verjaardag."
-     ],
-     [
-      "r3",
-      "Zorgtoeslag vraag je zelf aan bij Dienst Toeslagen. Het gaat niet vanzelf."
-     ]
-    ]
-   },
-   "questions": [
-    {
-     "id": "start",
-     "short": "Eerste premie",
-     "type": "single",
-     "docs": [
-      "brief18"
-     ],
-     "prompt": "Vanaf welke dag betaalt Jade zelf premie?",
-     "options": [
-      [
-       "a",
-       "Vanaf 3 februari 2027"
-      ],
-      [
-       "c",
-       "Vanaf 1 januari 2028"
-      ],
-      [
-       "d",
-       "Vanaf 1 maart 2027"
-      ],
-      [
-       "b",
-       "Vanaf 1 februari 2027"
-      ]
-     ],
-     "correct": "d",
-     "pointTo": {
-      "rule": "r2"
-     },
-     "retry": "Lees regel 2. In welke maand werd Jade 18?",
-     "hint": "Zoek de maand van haar verjaardag. Welke maand komt daarna?",
-     "explain": "Jade werd 18 in februari. Dus betaalt ze premie vanaf 1 maart 2027, de maand erna.",
-     "sources": [
-      "zvw",
-      "ro18"
-     ]
-    },
-    {
-     "id": "permaand",
-     "short": "Premie per maand",
-     "type": "number",
-     "unit": "€",
-     "docs": [
-      "brief18"
-     ],
-     "situ": "Jade houdt de basisverzekering en de tandartsverzekering.",
-     "prompt": "Hoeveel premie betaalt Jade per maand in totaal?",
-     "correct": 175,
-     "pointTo": {
-      "doc": "brief18",
-      "line": "b5"
-     },
-     "retry": "Lees de brief nog eens. Er staan twee premies in.",
-     "hint": "Tel de basisverzekering en de aanvullende verzekering op.",
-     "explain": "€ 160 + € 15 = € 175 per maand. Tot haar 18e betaalde Jade geen premie voor de basis.",
-     "sources": [
-      "zvw",
-      "ro18"
-     ]
-    },
-    {
-     "id": "toeslag",
-     "short": "Zorgtoeslag",
-     "type": "single",
-     "docs": [
-      "chat18"
-     ],
-     "prompt": "Klopt wat Milan om 16:05 zegt over zorgtoeslag?",
-     "options": [
-      [
-       "b",
-       "Ja, de verzekeraar regelt dat vanzelf"
-      ],
-      [
-       "a",
-       "Nee, Jade vraagt het zelf aan"
-      ],
-      [
-       "c",
-       "Ja, maar pas na een jaar"
-      ],
-      [
-       "d",
-       "Nee, onder de 21 krijg je niets"
-      ]
-     ],
-     "correct": "a",
-     "pointTo": {
-      "rule": "r3"
-     },
-     "retry": "Lees regel 3. Wie vraagt zorgtoeslag aan?",
-     "hint": "Vergelijk het bericht van Milan met de regels.",
-     "explain": "Zorgtoeslag komt niet vanzelf. Jade vraagt het zelf aan bij Dienst Toeslagen, als ze er recht op heeft.",
-     "sources": [
-      "roZorgtoeslag"
-     ]
-    }
-   ],
-   "digit": "6",
-   "clue": "Het 1e cijfer: iemand wordt 18 op 20 mei. In welke maand betaalt die voor het eerst zelf premie? Geef het nummer van die maand.",
-   "clueFull": true,
-   "clueDocs": [
-    "rules"
-   ],
-   "clueRetry": "Mei is maand 5. Welke maand komt daarna?",
-   "clueWrong": {
-    "5": "Dat is de maand van de verjaardag. Neem de maand erna."
-   },
-   "remember": "Vanaf de maand na je 18e verjaardag betaal je zelf premie. Zorgtoeslag vraag je zelf aan.",
-   "teacherNote": "Zeg erbij: de premie in de brief is verzonnen. Gespreksvraag: zet de premie in je maandoverzicht, als vaste uitgave, vóór je ander geld uitgeeft.",
-   "teacherDetail": "Voor een verzekerde jonger dan 18 jaar is geen premie verschuldigd. De premie begint op de eerste dag van de maand na de maand waarin iemand 18 wordt (Zorgverzekeringswet art. 16; Rijksoverheid, 18 jaar: regelzaken op een rij). Meestal zet de verzekeraar van de ouder de verzekering om naar het kind zelf; dat verschilt per verzekeraar. Vergeten? Zorgtoeslag over 2026 kun je nog aanvragen tot en met 31 december 2027 (Belastingdienst, Tot wanneer kan ik een toeslag aanvragen?). Zorgtoeslag vraag je aan bij Dienst Toeslagen, vanaf 18 jaar, als je inkomen en vermogen laag genoeg zijn (Rijksoverheid, Kan ik zorgtoeslag krijgen?). De les noemt geen bedrag voor de zorgtoeslag of de premie van 2027: alle bedragen zijn verzonnen.",
-   "discuss": [
-    "Waarom is het slim om de zorgpremie als eerste vaste uitgave te zien?"
-   ]
-  },
-  {
-   "id": "twee-maanden",
-   "title": "Twee maanden achter",
-   "where": "maandag 19 april 2027",
-   "intro": "Het is maandag 19 april 2027. Jade had te weinig geld. Ze betaalde de premie van maart en april niet. Nu ligt er een brief.",
-   "docs": {
-    "brief2": {
-     "type": "letter",
-     "kind": "Brief (verzonnen)",
-     "from": "Heelvast Zorg (verzonnen)",
-     "place": "dinsdag 13 april 2027",
-     "greeting": "Beste Jade,",
-     "lines": [
-      [
-       "h1",
-       "Onderwerp: je hebt 2 maanden premie niet betaald"
-      ],
-      [
-       "h2",
-       "Je moet nog € 350 betalen: de premie van maart en april."
-      ],
-      [
-       "h6",
-       "Je hebt bij ons een basisverzekering en een aanvullende tandartsverzekering."
-      ],
-      [
-       "h3",
-       "Wij bieden je een betalingsregeling aan: € 50 per maand, 7 maanden lang."
-      ],
-      [
-       "h4",
-       "Wil je dat? Stuur het formulier binnen 4 weken terug."
-      ],
-      [
-       "h5",
-       "Let op: je gewone premie van € 175 betaal je ook elke maand."
-      ]
-     ],
-     "sign": "Klantenservice Heelvast Zorg",
-     "note": "Verzonnen. De bedragen zijn verzonnen.",
-     "plain": "Achterstand: geld dat je had moeten betalen, maar nog niet betaald hebt. Betalingsregeling: een schuld in delen betalen. Basisverzekering: de zorgverzekering die iedereen moet hebben. Aanvullende verzekering: extra verzekering die je zelf kiest."
-    }
-   },
-   "rules": {
-    "title": "Regels",
-    "lines": [
-     [
-      "r1",
-      "Heb je 2 maanden premie niet betaald? Dan stuurt je verzekeraar een brief."
-     ],
-     [
-      "r2",
-      "In die brief staat een aanbod voor een betalingsregeling. Je gewone premie betaal je ook."
-     ],
-     [
-      "r3",
-      "Je blijft verzekerd voor de basisverzekering, bijvoorbeeld voor huisarts en ziekenhuis. Je kunt dus gewoon zorg krijgen."
-     ],
-     [
-      "r4",
-      "Je aanvullende verzekering kan de verzekeraar wel stoppen."
-     ]
-    ]
-   },
-   "questions": [
-    {
-     "id": "regeling",
-     "short": "Per maand met regeling",
-     "type": "number",
-     "unit": "€",
-     "docs": [
-      "brief2"
-     ],
-     "situ": "Jade tekent het formulier. Ze betaalt de regeling én haar gewone premie.",
-     "prompt": "Hoeveel euro betaalt ze dan per maand aan Heelvast Zorg?",
-     "correct": 225,
-     "pointTo": {
-      "doc": "brief2",
-      "line": "h5"
-     },
-     "retry": "Lees regel 2. Wat betaalt Jade naast de regeling?",
-     "hint": "Tel het bedrag van de regeling en de gewone premie op.",
-     "explain": "€ 50 + € 175 = € 225 per maand. Zo lost Jade haar achterstand af en komt er geen nieuwe bij.",
-     "sources": [
-      "zvw",
-      "roWanbetaler",
-      "cakRegeling",
-      "stb2009"
-     ]
-    },
-    {
-     "id": "huisarts",
-     "short": "Nog verzekerd?",
-     "type": "single",
-     "docs": [
-      "brief2"
-     ],
-     "situ": "Jade moet volgende week naar de huisarts. Ze is bang dat ze niet meer verzekerd is.",
-     "prompt": "Klopt dat?",
-     "options": [
-      [
-       "c",
-       "Ja, haar zorgverzekering is nu helemaal gestopt"
-      ],
-      [
-       "a",
-       "Nee, haar basisverzekering loopt door"
-      ],
-      [
-       "d",
-       "Ja, tot ze alles heeft betaald"
-      ],
-      [
-       "b",
-       "Nee, want ze is pas 18"
-      ]
-     ],
-     "correct": "a",
-     "pointTo": {
-      "rule": "r3"
-     },
-     "retry": "Lees regel 3.",
-     "hint": "De huisarts valt onder de basisverzekering.",
-     "explain": "Jade blijft verzekerd voor de basisverzekering. Ze kan gewoon naar de huisarts.",
-     "sources": [
-      "roWanbetaler",
-      "zwWanbetalers"
-     ]
-    },
-    {
-     "id": "tandarts",
-     "short": "Wat kan stoppen",
-     "type": "single",
-     "docs": [
-      "brief2"
-     ],
-     "prompt": "Welke verzekering kan Heelvast Zorg wel stoppen als Jade niet betaalt?",
-     "options": [
-      [
-       "b",
-       "Haar basisverzekering"
-      ],
-      [
-       "d",
-       "Haar verzekering voor het ziekenhuis"
-      ],
-      [
-       "c",
-       "Haar tandartsverzekering"
-      ],
-      [
-       "a",
-       "Haar verzekering voor de huisarts"
-      ]
-     ],
-     "correct": "c",
-     "pointTo": {
-      "rule": "r4"
-     },
-     "retry": "Lees regel 3 en 4. Welke verzekering is extra?",
-     "hint": "Kijk in de brief: welke twee verzekeringen heeft Jade?",
-     "explain": "De tandartsverzekering is aanvullend. Die kan de verzekeraar stoppen, maar voor de basisverzekering blijf je verzekerd.",
-     "sources": [
-      "roWanbetaler",
-      "zwWanbetalers"
-     ]
-    }
-   ],
-   "digit": "2",
-   "clue": "Het 2e cijfer: iemand betaalt € 140 premie per maand. Die heeft nu € 280 achterstand. Hoeveel maanden premie is dat?",
-   "clueFull": true,
-   "clueDocs": [
-    "rules"
-   ],
-   "clueRetry": "Deel € 280 door € 140.",
-   "clueWrong": {
-    "1": "Dat is één maand. Deel € 280 door € 140."
-   },
-   "remember": "Na 2 maanden achterstand krijg je een aanbod voor een betalingsregeling. Je basisverzekering blijft.",
-   "teacherNote": "Zeg erbij: reageren op de brief is de belangrijkste stap. Gespreksvraag: wie de regeling tekent, betaalt tijdelijk meer per maand. Dat moet in je overzicht passen.",
-   "teacherDetail": "Is er een achterstand van ten minste twee maandpremies, dan stelt de verzekeraar een betalingsregeling voor, met een termijn van vier weken om te reageren (Zorgverzekeringswet art. 18a; Rijksoverheid, Wat gebeurt er als ik de premie van mijn zorgverzekering niet betaal?). Na 2, 4 en 6 maanden achterstand stuurt de verzekeraar een brief met de gevolgen en een oplossing, zoals een betalingsregeling (Juridisch Loket). Je blijft verzekerd voor de basisverzekering bij je eigen verzekeraar; een aanvullende verzekering kan de verzekeraar wel beëindigen (Rijksoverheid; Juridisch Loket). Zolang je een premieachterstand hebt, kun je je verzekering niet opzeggen en dus niet overstappen (Rijksoverheid). De regeling van € 50 per maand is verzonnen.",
-   "discuss": [
-    "Waarom is het slim om op zo'n brief te reageren, ook als je het geld nog niet hebt?"
-   ]
-  },
-  {
-   "id": "zes-maanden",
-   "title": "Zes maanden achter: het CAK",
-   "where": "maandag 17 mei 2027",
-   "intro": "Het is maandag 17 mei 2027. Jade tekende de regeling. Haar vriend Milan (20) zit dieper in de problemen. Hij laat haar twee papieren zien.",
-   "docs": {
-    "brief6": {
-     "type": "letter",
-     "kind": "Brief (verzonnen)",
-     "from": "Heelvast Zorg (verzonnen)",
-     "place": "maandag 1 maart 2027",
-     "greeting": "Beste Milan,",
-     "lines": [
-      [
-       "m1",
-       "Onderwerp: aanmelding bij het CAK"
-      ],
-      [
-       "m2",
-       "Je hebt 6 maanden premie niet betaald. Je schuld bij ons is € 990."
-      ],
-      [
-       "m3",
-       "Je hebt niet gereageerd op ons aanbod voor een betalingsregeling."
-      ],
-      [
-       "m4",
-       "Daarom hebben we je aangemeld bij het CAK."
-      ]
-     ],
-     "sign": "Klantenservice Heelvast Zorg",
-     "note": "Verzonnen. De bedragen zijn verzonnen.",
-     "plain": "CAK: een overheidsorganisatie. Het CAK haalt de premie op als je 6 maanden achterloopt. Aanmelden: je naam doorgeven aan het CAK. Bestuursrechtelijke premie: de premie die je dan aan het CAK betaalt."
-    },
-    "loon": {
-     "type": "table",
-     "title": "Loonstrook april 2027 (stukje)",
-     "from": "Fietsenzaak Spaakwiel (verzonnen)",
-     "head": [
-      "Wat",
-      "Bedrag"
-     ],
-     "rows": [
-      [
-       "s1",
-       "Loon na belasting",
-       "€ 1.150"
-      ],
-      [
-       "s2",
-       "Inhouding zorgpremie voor het CAK",
-       "€ 186,82"
-      ],
-      [
-       "s3",
-       "Op je rekening",
-       "€ 963,18"
-      ]
-     ],
-     "note": "Verzonnen loonstrook. De inhouding is de echte premie van het CAK in 2027.",
-     "plain": "Loonstrook: een overzicht van je loon. Inhouding: geld dat je werkgever van je loon afhaalt en doorbetaalt."
-    }
-   },
-   "rules": {
-    "title": "Regels",
-    "lines": [
-     [
-      "r1",
-      "Heb je 6 maanden premie niet betaald? Dan meldt je verzekeraar je aan bij het CAK."
-     ],
-     [
-      "r2",
-      "Je betaalt je premie dan aan het CAK. Dat heet de bestuursrechtelijke premie."
-     ],
-     [
-      "r3",
-      "Heb je werk of een uitkering? Dan wordt die premie meestal ingehouden op je loon of uitkering."
-     ],
-     [
-      "r4",
-      "Je oude schuld bij de verzekeraar blijft bestaan. Die moet je ook nog betalen."
-     ]
-    ]
-   },
-   "questions": [
-    {
-     "id": "wie",
-     "short": "Aan wie betalen",
-     "type": "single",
-     "docs": [
-      "brief6"
-     ],
-     "prompt": "Aan wie betaalt Milan sinds maart zijn premie?",
-     "options": [
-      [
-       "b",
-       "Aan Heelvast Zorg, net als eerst"
-      ],
-      [
-       "d",
-       "Aan het CAK"
-      ],
-      [
-       "a",
-       "Aan de Belastingdienst"
-      ],
-      [
-       "c",
-       "Aan een incassobureau"
-      ]
-     ],
-     "correct": "d",
-     "pointTo": {
-      "rule": "r2"
-     },
-     "retry": "Lees regel 1 en 2. Wat gebeurde er op 1 maart?",
-     "hint": "Lees de laatste zin van de brief.",
-     "explain": "Milan is aangemeld bij het CAK. Zijn premie betaalt hij nu aan het CAK, niet aan Heelvast Zorg.",
-     "sources": [
-      "zvw",
-      "roWanbetaler",
-      "cakLoon",
-      "stb2009"
-     ]
-    },
-    {
-     "id": "inhouding",
-     "short": "Inhouding op loon",
-     "type": "single",
-     "docs": [
-      "loon"
-     ],
-     "prompt": "Waarom staat er een inhouding van € 186,82 op Milans loonstrook?",
-     "options": [
-      [
-       "b",
-       "Spaakwiel spaart dat geld voor hem op een spaarrekening"
-      ],
-      [
-       "a",
-       "Spaakwiel betaalt zo zijn premie aan het CAK"
-      ],
-      [
-       "c",
-       "Spaakwiel geeft hem een boete"
-      ],
-      [
-       "d",
-       "Het is de loonbelasting die iedereen betaalt"
-      ]
-     ],
-     "correct": "a",
-     "pointTo": {
-      "rule": "r3"
-     },
-     "retry": "Lees regel 3. Milan heeft werk.",
-     "hint": "Lees de tweede regel van de loonstrook.",
-     "explain": "Het CAK laat de premie inhouden op Milans loon. Zijn werkgever betaalt die door aan het CAK.",
-     "sources": [
-      "cakLoon",
-      "roWanbetaler"
-     ]
-    },
-    {
-     "id": "schuld",
-     "short": "Oude schuld",
-     "type": "single",
-     "docs": [
-      "brief6"
-     ],
-     "situ": "Milan denkt: nu betaal ik het CAK, dus mijn schuld bij Heelvast Zorg is weg.",
-     "prompt": "Klopt dat?",
-     "options": [
-      [
-       "c",
-       "Ja, het CAK betaalt die schuld voor hem"
-      ],
-      [
-       "d",
-       "Ja, na 6 maanden vervalt elke schuld"
-      ],
-      [
-       "b",
-       "Nee, die schuld moet hij nog betalen"
-      ],
-      [
-       "a",
-       "Nee, het CAK verdubbelt de schuld"
-      ]
-     ],
-     "correct": "b",
-     "pointTo": {
-      "rule": "r4"
-     },
-     "retry": "Lees regel 4.",
-     "hint": "Kijk in de brief hoeveel schuld Milan bij Heelvast Zorg heeft.",
-     "explain": "De € 990 bij Heelvast Zorg blijft staan. Milan betaalt dus het CAK én moet zijn oude schuld nog afbetalen.",
-     "sources": [
-      "roWanbetaler",
-      "cakAfmelden"
-     ]
-    }
-   ],
-   "digit": "6",
-   "clue": "Het 3e cijfer: iemand betaalt € 100 premie per maand en betaalt niets meer. Hoeveel euro achterstand is er bij de aanmelding bij het CAK? Neem het eerste cijfer.",
-   "clueFull": true,
-   "clueDocs": [
-    "rules"
-   ],
-   "clueRetry": "Lees regel 1. Reken 6 keer € 100.",
-   "clueWrong": {
-    "2": "Dat is het moment van het aanbod voor een regeling. Wanneer komt het CAK?",
-    "4": "Bij 4 maanden komt een waarschuwing. Lees regel 1."
-   },
-   "remember": "Na 6 maanden achterstand betaal je je premie aan het CAK, vaak via je loon. Je oude schuld blijft.",
-   "teacherNote": "Leg uit: het CAK is geen incassobureau, maar een overheidsorganisatie. Noem geen bedrag voor de premie van het CAK: dat bedrag is in de les verzonnen.",
-   "teacherDetail": "Is er een achterstand van ten minste zes maandpremies, dan meldt de verzekeraar de verzekeringnemer aan bij het CAK. Vanaf dan betaal je geen premie meer aan de verzekeraar, maar een bestuursrechtelijke premie aan het CAK (Zorgverzekeringswet art. 18c; Rijksoverheid). Het CAK laat die premie inhouden op loon of uitkering; de werkgever is dat verplicht. Wie geen loon of uitkering heeft, krijgt betaalverzoeken van het CJIB. Wie zorgtoeslag krijgt, ontvangt die niet meer zelf: daarmee wordt de premie aan het CAK betaald (CAK, Betalen via loon of uitkering; Rijksoverheid). De schuld bij de verzekeraar blijft bestaan. Over de hoogte: in 2026 is de premie van het CAK € 172,70 per maand, met een verhoging van 10%. In 2027 is de premie van het CAK € 186,82 per maand, nog steeds met de opslag van 10% (Stcrt. 2026, 41699). Het kabinet wil de opslag afschaffen; een datum is er nog niet. De les vraagt niet naar het bedrag. De loonstrook is verzonnen, de € 186,82 is het echte bedrag voor 2027.",
-   "discuss": [
-    "Waarom kiest de overheid ervoor om de premie direct van het loon af te halen?"
-   ]
-  },
-  {
-   "id": "eruit",
-   "title": "Eruit komen",
-   "where": "maandag 7 juni 2027",
-   "intro": "Het is maandag 7 juni 2027. Milan wil van de regeling van het CAK af. Hij appt met Jade.",
-   "docs": {
-    "chat6": {
-     "type": "chat",
-     "name": "Milan (verzonnen)",
-     "sub": "app",
-     "selfName": "Jade",
-     "messages": [
-      [
-       "e1",
-       "them",
-       "Ik wil van dat CAK af. Hoe doe ik dat?",
-       "20:10"
-      ],
-      [
-       "e2",
-       "me",
-       "Ik denk: je schuld bij Heelvast Zorg in één keer betalen.",
-       "20:12"
-      ],
-      [
-       "e3",
-       "them",
-       "Die € 990 heb ik niet. En ik heb nog meer schulden.",
-       "20:13"
-      ],
-      [
-       "e4",
-       "them",
-       "Ik schaam me. Ik durf niemand te bellen.",
-       "20:15"
-      ]
-     ],
-     "note": "Verzonnen.",
-     "plain": "Schuldhulp: gratis hulp van de gemeente als je schulden hebt. Anoniem: zonder je naam te geven. Geldfit: gratis hulp bij geldzorgen. Schuldregeling: een plan om je schulden af te betalen. Afmelden: het CAK stopt en je betaalt weer aan je verzekeraar. Deurwaarder: iemand die schulden komt ophalen."
-    },
-    "schulden": {
-     "type": "table",
-     "title": "Mijn schulden",
-     "from": "Notitie van Milan (verzonnen)",
-     "head": [
-      "Bij wie",
-      "Bedrag"
-     ],
-     "rows": [
-      [
-       "t1",
-       "Heelvast Zorg, premie",
-       "€ 990"
-      ],
-      [
-       "t2",
-       "Telefoonabonnement",
-       "€ 240"
-      ],
-      [
-       "t3",
-       "Geleend van mijn broer",
-       "€ 100"
-      ]
-     ],
-     "note": "Verzonnen.",
-     "plain": "Schuld: geld dat je nog moet betalen aan iemand."
-    }
-   },
-   "rules": {
-    "title": "Regels",
-    "lines": [
-     [
-      "r1",
-      "Spreek je een betalingsregeling af met je verzekeraar? Dan meldt die je af bij het CAK. Betaal je de regeling niet, dan kom je weer bij het CAK."
-     ],
-     [
-      "r2",
-      "Meerdere schulden? Ga naar schuldhulp van je gemeente. Daar maken ze een plan met je."
-     ],
-     [
-      "r3",
-      "Ook met een schuldregeling via schuldhulp meldt je verzekeraar je af bij het CAK."
-     ],
-     [
-      "r4",
-      "Gratis hulp: je gemeente en Geldfit (0800-8115). Bij Geldfit kan het anoniem."
-     ],
-     [
-      "r5",
-      "Veel mensen hebben een achterstand. Hulp vragen is slim. Je hoeft je niet te schamen."
-     ]
-    ]
-   },
-   "questions": [
-    {
-     "id": "stoppen",
-     "short": "Van het CAK af",
-     "type": "single",
-     "docs": [
-      "chat6"
-     ],
-     "prompt": "Milan kan de € 990 niet in één keer betalen. Hoe komt hij toch van het CAK af?",
-     "options": [
-      [
-       "a",
-       "Wachten tot hij 21 jaar wordt"
-      ],
-      [
-       "d",
-       "Een regeling afspreken met Heelvast Zorg"
-      ],
-      [
-       "b",
-       "Een jaar lang elke maand premie betalen aan het CAK"
-      ],
-      [
-       "c",
-       "Overstappen naar een andere zorgverzekeraar"
-      ]
-     ],
-     "correct": "d",
-     "pointTo": {
-      "rule": "r1"
-     },
-     "retry": "Lees regel 1.",
-     "hint": "Zoek in de regels wanneer de verzekeraar je afmeldt.",
-     "explain": "Met een betalingsregeling meldt Heelvast Zorg Milan af bij het CAK. Hij betaalt dan weer de gewone premie, plus de regeling.",
-     "sources": [
-      "cakAfmelden",
-      "roWanbetaler",
-      "jlZorgpremie"
-     ]
-    },
-    {
-     "id": "stap",
-     "short": "Eerste stap",
-     "type": "single",
-     "docs": [
-      "chat6",
-      "schulden"
-     ],
-     "prompt": "Milan heeft meer schulden en durft niet te bellen. Wat is een goede eerste stap?",
-     "options": [
-      [
-       "b",
-       "Een snelle lening afsluiten en alles meteen betalen"
-      ],
-      [
-       "d",
-       "Een andere verzekeraar zoeken, dan is de schuld weg"
-      ],
-      [
-       "c",
-       "Een hulpvraag bij schuldhulp van de gemeente"
-      ],
-      [
-       "a",
-       "Wachten tot er een deurwaarder komt"
-      ]
-     ],
-     "correct": "c",
-     "pointTo": {
-      "rule": "r2"
-     },
-     "retry": "Lees regel 2 en 3. Hoeveel schulden heeft Milan?",
-     "hint": "Tel de regels in Milans notitie.",
-     "explain": "Milan heeft drie schulden. Schuldhulp van de gemeente is gratis en maakt een plan voor alles samen.",
-     "sources": [
-      "roHoeKom",
-      "roGeldfit",
-      "cakStabilisatie",
-      "jlZorgpremie"
-     ]
-    },
-    {
-     "id": "maanden",
-     "short": "Maanden aflossen",
-     "type": "number",
-     "unit": "maanden",
-     "docs": [
-      "schulden"
-     ],
-     "situ": "Via schuldhulp spreekt Milan af: € 55 per maand voor zijn schuld bij Heelvast Zorg.",
-     "prompt": "Na hoeveel maanden is de schuld bij Heelvast Zorg weg?",
-     "correct": 18,
-     "pointTo": {
-      "doc": "schulden",
-      "line": "t1"
-     },
-     "retry": "Kijk in de notitie hoeveel Milan Heelvast Zorg schuldig is.",
-     "hint": "Deel de schuld door het bedrag per maand.",
-     "explain": "€ 990 gedeeld door € 55 is 18 maanden. Door de afspraak kan Heelvast Zorg Milan afmelden bij het CAK.",
-     "sources": [
-      "roHoeKom",
-      "cakAfmelden"
-     ]
-    }
-   ],
-   "digit": "5",
-   "clue": "Het 4e cijfer: Sem heeft € 150 schuld bij zijn zorgverzekeraar. Hij spreekt af dat hij elke maand € 30 aflost. Na hoeveel maanden is die schuld weg?",
-   "clueFull": true,
-   "clueDocs": [
-    "rules"
-   ],
-   "clueRetry": "Deel 150 door 30.",
-   "clueWrong": {
-    "0": "Neem het laatste cijfer, niet het eerste."
-   },
-   "remember": "Je komt eruit met een betalingsregeling of via schuldhulp. Hulp vragen is slim, geen schande.",
-   "teacherNote": "Noem altijd de gratis hulp: Geldfit (0800-8115) en de gemeente. Gespreksvraag: schaamte houdt mensen vaak tegen. Wat kun je zeggen tegen een vriend als Milan?",
-   "teacherDetail": "Alleen de verzekeraar kan je afmelden bij het CAK. Dat gebeurt op drie manieren: je spreekt een betalingsregeling af met je verzekeraar, je sluit met schuldhulp een schuldenregeling af, of je betaalt de achterstand in één keer (CAK, Hoe kan ik worden afgemeld?; Rijksoverheid). Na de afmelding betaal je weer de normale premie aan je verzekeraar. Volgens het Juridisch Loket is de afmelding bij een betalingsregeling voorlopig: houd je je niet aan de afspraken, dan kan de verzekeraar je opnieuw aanmelden. De gemeente geeft gratis hulp bij schulden. Geldfit is gratis en anoniem, via chat, app of 0800-8115 (Rijksoverheid, Hoe kom ik van mijn schulden af?; Rijksoverheid, Campagne helpt jongeren met geldzorgen; CAK, Hulp bij schulden). De regeling van € 55 is verzonnen.",
-   "discuss": [
-    "Wat kun je zeggen tegen een vriend die zich schaamt voor een schuld?"
-   ]
-  }
- ],
- "debrief": [
-  "Waarom is de zorgpremie een rekening die je niet wilt laten liggen?",
-  "Wat kun je doen als je je premie een keer niet kunt betalen?",
-  "Waarom is hulp vragen bij schulden slim, en geen schande?"
- ],
- "plan": {
-  "intro": "Kies één ding. Zet er een moment bij.",
-  "when": [
-   "ik 18 word",
-   "ik mijn premie een keer niet kan betalen",
-   "ik een brief van mijn verzekeraar krijg"
-  ],
-  "then": [
-   "zet ik mijn premie in mijn maandoverzicht",
-   "check ik of ik zorgtoeslag kan krijgen",
-   "chat of bel ik met Geldfit of mijn gemeente"
-  ],
-  "within": [
-   "een dag",
-   "een week",
-   "twee weken"
-  ]
- },
- "slip": {
-  "title": "Mijn zorgpremie",
-  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
-  "fields": [
-   {
-    "label": "Vanaf deze maand betaal ik zelf premie:",
-    "lines": 1
-   },
-   {
-    "label": "Ik check of ik zorgtoeslag kan krijgen:",
-    "hint": "ja / nee / weet ik niet (omcirkel)",
-    "lines": 0
-   },
-   {
-    "label": "Mijn premie gaat elke maand vanzelf van mijn rekening:",
-    "hint": "ja / nee / regel ik nog (omcirkel)",
-    "lines": 0
-   },
-   {
-    "label": "Als ik een brief over een achterstand krijg, doe ik dit:",
-    "lines": 2
-   },
-   {
-    "label": "Ik weet hoe ik Geldfit bereik:",
-    "hint": "ja / nee (omcirkel)",
-    "lines": 0
-   },
-   {
-    "label": "Eén vraag aan iemand die ik vertrouw:",
-    "lines": 2
-   }
-  ],
-  "footer": "Gratis hulp: je gemeente en Geldfit (geldfit.nl, 0800-8115)."
- },
- "teacher": {
-  "level": "havo, vwo en mbo",
-  "audience": [
-   "Voor havo 5, vwo 6 en mbo niveau 3 en 4: leerlingen rond hun 18e. Voor het mentoruur, LOB, burgerschap of economie. Het gaat over de zorgpremie die je vanaf 18 zelf betaalt, en wat er gebeurt als dat niet lukt.",
-   "De les is gecontroleerd op 4 december 2026. Het verhaal speelt in 2027. De regels over 2 en 6 maanden achterstand stonden toen vast. Het kabinet wil de hogere premie van het CAK afschaffen; in 2027 geldt de opslag nog (€ 186,82 per maand, Stcrt. 2026, 41699). Kijk vóór gebruik op hetcak.nl.",
-   "Deze les zegt niet wie schuld heeft aan een achterstand. Ze laat zien wat er gebeurt en hoe je eruit komt."
-  ],
-  "goal": "1. De leerling weet dat je vanaf de maand na je 18e verjaardag zelf premie betaalt en dat je zorgtoeslag zelf aanvraagt. 2. De leerling weet dat de verzekeraar na 2 maanden achterstand een betalingsregeling aanbiedt, en dat de basisverzekering doorloopt maar een aanvullende verzekering kan stoppen. 3. De leerling weet dat je na 6 maanden achterstand bij het CAK komt, dat de premie dan vaak via je loon gaat en dat de oude schuld blijft. 4. De leerling weet dat je met een betalingsregeling of schuldhulp uit de regeling van het CAK komt en waar gratis hulp is. Past bij de Nibud-leerdoelen en -competenties (thema's Geldzaken organiseren en Voorbereid zijn op (on)voorziene gebeurtenissen) en bij LOB (loopbaancompetentie netwerken: weten wie je om hulp kunt vragen). Bij economie past het onderwerp schulden, zonder verwijzing naar examenstof. De les bouwt voort op de nieuwe kerndoelen mens en maatschappij van de onderbouw (financiële educatie: inkomen, uitgaven, sparen, schulden en financiële risico's). Die kerndoelen gelden voor po en onderbouw vo, niet voor de bovenbouw of het mbo. De les claimt geen kerndoel en geen examenonderdeel. Burgerschap (voorstel): de les kan bijdragen aan de burgerschapsopdracht van de school, het deel over sociale en maatschappelijke competenties, want leerlingen leren hun rechten en plichten als verzekerde. Financiële educatie zelf staat in de kerndoelen mens en maatschappij van de onderbouw; de school bepaalt of ze de les ook voor burgerschap inzet.",
-  "plan": [
-   {
-    "from": 0,
-    "to": 2,
-    "title": "Klassikale start",
-    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat verandert er aan je zorgverzekering als je 18 wordt? Wat is het CAK? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet."
-   },
-   {
-    "from": 2,
-    "to": 4,
-    "title": "Uitleg en inloggen",
-    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Vraag niemand naar schulden thuis. Deel de papiertjes \"Mijn zorgpremie\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
-   },
-   {
-    "from": 4,
-    "to": 6,
-    "title": "Startcheck",
-    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
-   },
-   {
-    "from": 6,
-    "to": 28,
-    "title": "Escape",
-    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord. Is een tweetal eerder klaar? Dan doet het de vraag Snel klaar? op het eindscherm en vult het alvast het papiertje in."
-   },
-   {
-    "at": 28,
-    "title": "Stop",
-    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de gratis hulp: Geldfit (0800-8115) en de gemeente, ook voor wie kamer 4 niet haalde. Alle tweetallen doen daarna de eindcheck."
-   },
-   {
-    "from": 28,
-    "to": 31,
-    "title": "Eindcheck",
-    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
-   },
-   {
-    "from": 31,
-    "to": 39,
-    "title": "Nabespreken",
-    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen. Dit is het belangrijkste deel van de les. Kort het nooit in tot minder dan 5 minuten."
-   },
-   {
-    "from": 39,
-    "to": 44,
-    "title": "Mijn zorgpremie",
-    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
-   },
-   {
-    "from": 44,
-    "to": 45,
-    "title": "Reserve",
-    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28."
-   }
-  ],
-  "materials": [
-   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
-   "pen en papier voor de cijfers",
-   "een digibord of beamer",
-   "1 papiertje \"Mijn zorgpremie\" per leerling (vooraf geprint, als u het gebruikt)"
-  ],
-  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
-  "care": [
-   "Sommige leerlingen of hun ouders hebben een achterstand bij de zorgverzekeraar of zitten bij het CAK. Vraag niet naar eigen ervaringen of naar het geld thuis. Praat alleen over Jade en Milan.",
-   "Vertelt een leerling toch iets over schulden? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor, de zorgcoördinator of Geldfit. Is het dringend, zoals geen eten of stroom? Meld het dezelfde dag bij de zorgcoördinator.",
-   "Maak er geen verhaal van over 'wanbetalers'. Het woord komt in de les niet voor. Een achterstand kan ontstaan door ziekte, een gemiste baan of een fout in een toeslag.",
-   "De verzekeraar, de werkgever en alle bedragen zijn verzonnen. Noem geen echte verzekeraar als slecht voorbeeld. Noem geen echt bedrag voor de premie van het CAK.",
-   "Kamer 2 en 4 vragen om rekenen. Een rekenmachine mag."
-  ],
-  "faq": [
-   {
-    "q": "Moet je zelf een zorgverzekering afsluiten als je 18 wordt?",
-    "a": "Je moet vanaf 18 een eigen zorgverzekering hebben (Rijksoverheid). Vaak zet de verzekeraar van je ouder de verzekering op jouw naam. Of dat vanzelf gaat, verschilt per verzekeraar, dus kijk de brief na. De premie begint altijd op de 1e van de maand na je 18e verjaardag. Je mag ook zelf een andere verzekeraar kiezen."
-   },
-   {
-    "q": "Gaat de zorgtoeslag vanzelf naar de verzekeraar?",
-    "a": "Nee. Je vraagt zorgtoeslag zelf aan bij Dienst Toeslagen en krijgt hem op je eigen rekening. Zit je bij het CAK? Dan krijg je je zorgtoeslag niet meer zelf: daarmee wordt de premie aan het CAK betaald (Rijksoverheid)."
-   },
-   {
-    "q": "Ben je nog verzekerd als je de premie niet betaalt?",
-    "a": "Ja. Je blijft verzekerd voor de basisverzekering bij je eigen verzekeraar. Een aanvullende verzekering kan de verzekeraar wel stoppen. Zolang je een premieachterstand hebt, kun je niet overstappen naar een andere verzekeraar (Rijksoverheid)."
-   },
-   {
-    "q": "Wat is het CAK?",
-    "a": "Het CAK is een uitvoeringsorganisatie van de overheid. Bij 6 maanden premieachterstand int het CAK de premie, de bestuursrechtelijke premie. Het CAK is geen incassobureau en geen deurwaarder. Wie de premie van het CAK niet betaalt, krijgt wel post van het CJIB."
-   },
-   {
-    "q": "Hoe hoog is de premie van het CAK?",
-    "a": "In 2026 is die € 172,70 per maand, in 2027 € 186,82 per maand (Staatscourant 2026, 41699). Daar zit een opslag van 10% in. Het kabinet kondigde op Prinsjesdag 2026 aan die opslag te willen afschaffen; in 2027 geldt hij nog. Kijk op hetcak.nl."
-   },
-   {
-    "q": "Wat gebeurt er bij 4 maanden achterstand?",
-    "a": "Dan krijg je weer een brief van je verzekeraar, met de gevolgen en een oplossing zoals een betalingsregeling. De les slaat die stap over, om tijd te sparen."
-   },
-   {
-    "q": "Wanneer stopt de premie van het CAK?",
-    "a": "Als de verzekeraar je afmeldt. Dat gebeurt als je een betalingsregeling afspreekt met je verzekeraar, een schuldenregeling sluit via schuldhulp of de achterstand in één keer betaalt (CAK). Houd je je niet aan de afspraak, dan kun je opnieuw worden aangemeld."
-   },
-   {
-    "q": "Een leerling vertelt over schulden thuis. Wat nu?",
-    "a": "Luister, maar vraag niet door in de klas. Praat na de les apart. Wijs op de mentor, de zorgcoördinator of Geldfit."
-   },
-   {
-    "q": "Wat zijn goede antwoorden bij het nabespreken?",
-    "a": "Vraag 1: zonder betaling loopt de schuld snel op en bij 6 maanden komt het CAK. Vraag 2: meteen contact opnemen met de verzekeraar en een betalingsregeling vragen; dat kan ook nog als je al bij het CAK zit. Vraag 3: een klein probleem blijft dan klein, en veel mensen hebben een achterstand."
-   }
-  ],
-  "closing": "Noem één ding dat Milan had kunnen doen toen de eerste brief kwam.",
-  "answers": {
-   "head": [
-    "Kamer",
-    "Vraag",
-    "Goed antwoord"
-   ],
-   "rows": [
-    [
-     "1",
-     "Eerste premie",
-     "Vanaf 1 maart 2027"
-    ],
-    [
-     "1",
-     "Premie per maand",
-     "€ 175"
-    ],
-    [
-     "1",
-     "Zorgtoeslag",
-     "Nee, Jade vraagt het zelf aan"
-    ],
-    [
-     "1",
-     "**Cijfer**",
-     "**6** (verjaardag in mei, premie vanaf juni)"
-    ],
-    [
-     "2",
-     "Per maand met regeling",
-     "€ 225"
-    ],
-    [
-     "2",
-     "Nog verzekerd?",
-     "Nee, haar basisverzekering loopt door"
-    ],
-    [
-     "2",
-     "Wat kan stoppen",
-     "Haar tandartsverzekering"
-    ],
-    [
-     "2",
-     "**Cijfer**",
-     "**2** (€ 280 gedeeld door € 140)"
-    ],
-    [
-     "3",
-     "Aan wie betalen",
-     "Aan het CAK"
-    ],
-    [
-     "3",
-     "Inhouding op loon",
-     "Spaakwiel betaalt zo zijn premie aan het CAK"
-    ],
-    [
-     "3",
-     "Oude schuld",
-     "Nee, die schuld moet hij nog betalen"
-    ],
-    [
-     "3",
-     "**Cijfer**",
-     "**6** (6 keer € 100 = € 600)"
-    ],
-    [
-     "4",
-     "Van het CAK af",
-     "Een regeling afspreken met Heelvast Zorg"
-    ],
-    [
-     "4",
-     "Eerste stap",
-     "Een hulpvraag bij schuldhulp van de gemeente"
-    ],
-    [
-     "4",
-     "Maanden aflossen",
-     "18 maanden"
-    ],
-    [
-     "4",
-     "**Cijfer**",
-     "**5** (150 : 30)"
-    ],
-    [
-     "",
-     "**Code**",
-     "**6265**"
-    ]
-   ],
-   "after": "Start- en eindcheck vorm A: A1 Premie vanaf 1 april, zorgtoeslag vraag je zelf aan; A2 Een aanbod voor een betalingsregeling; A3 De premie wordt van je loon aan het CAK betaald; A4 Door een betalingsregeling met je verzekeraar. Vorm B: B1 Premie vanaf 1 oktober, zorgtoeslag vraag je zelf aan; B2 Een voorstel voor een betalingsregeling; B3 De premie wordt van zijn loon aan het CAK betaald; B4 Als hij een regeling afspreekt met de verzekeraar.",
-   "format": "text"
-  }
- },
- "sources": {
-  "zvw": {
-   "name": "Zorgverzekeringswet, art. 16 (geen premie onder 18) en art. 18a tot en met 18d (betalingsachterstand)",
-   "url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01/",
-   "checked": "2026-11-19",
-   "until": "Law shows changes planned for 1 January 2027; re-check on 2 January 2027"
-  },
-  "ro18": {
-   "name": "Rijksoverheid, Direct regelen voor je 18e",
-   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
-   "checked": "2026-11-19",
-   "until": "No set date"
-  },
-  "roWanbetaler": {
-   "name": "Rijksoverheid, Wat gebeurt er als ik de premie van mijn zorgverzekering niet betaal?",
-   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/wat-gebeurt-er-als-ik-de-premie-van-mijn-zorgverzekering-niet-betaal",
-   "checked": "2026-11-19",
-   "until": "Re-check on 1 January 2027 (announced change to the CAK premium)"
-  },
-  "roZorgtoeslag": {
-   "name": "Rijksoverheid, Kan ik zorgtoeslag krijgen?",
-   "url": "https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/kan-ik-zorgtoeslag-krijgen",
-   "checked": "2026-11-19",
-   "until": "Re-check on 1 January 2027"
-  },
-  "cakLoon": {
-   "name": "CAK, Betalen via loon of uitkering",
-   "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/zorgpremie-betalen-cak/betalen-via-loon-uitkering/",
-   "checked": "2026-11-19",
-   "until": "Re-check on 1 January 2027"
-  },
-  "cakAfmelden": {
-   "name": "CAK, Hoe kan ik worden afgemeld?",
-   "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/afmelden/hoe-afgemeld-worden/",
-   "checked": "2026-11-19",
-   "until": "Re-check on 1 January 2027"
-  },
-  "cakStabilisatie": {
-   "name": "CAK, Hulp bij schulden",
-   "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/hulp-schulden/",
-   "checked": "2026-11-19",
-   "until": "Re-check on 1 January 2027"
-  },
-  "cakRegeling": {
-   "name": "CAK, Regeling betalingsachterstand zorgpremie (met nieuws van 17 september 2026 en bedrag 2026)",
-   "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/",
-   "checked": "2026-11-19",
-   "until": "Re-check on 1 January 2027: premium 2027 and date the 10% surcharge ends"
-  },
-  "jlZorgpremie": {
-   "name": "Juridisch Loket, Wat doe ik bij achterstand op zorgpremie?",
-   "url": "https://www.juridischloket.nl/schulden-en-incasso/incasso-en-betalingsachterstand/zorgpremie-achterstand/",
-   "checked": "2026-11-19",
-   "until": "Re-check on 1 January 2027"
-  },
-  "roHoeKom": {
-   "name": "Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?",
-   "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoe-kom-ik-van-mijn-schulden-af",
-   "checked": "2026-11-19",
-   "until": "No set date"
-  },
-  "roGeldfit": {
-   "name": "Rijksoverheid, Campagne helpt jongeren met geldzorgen (14 oktober 2026)",
-   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
-   "checked": "2026-11-19",
-   "until": "Re-check the Geldfit number before each school year"
-  },
-  "stb2009": {
-   "name": "Staatsblad 2009, 356 (wet die de regeling voor premieachterstand in de Zorgverzekeringswet invoerde; Kamerstuk 31736)",
-   "url": "https://zoek.officielebekendmakingen.nl/dossier/stb-2009-356.pdf",
-   "checked": "2026-11-19",
-   "until": "Historic law text; check the current Zvw for later changes"
-  },
-  "zwWanbetalers": {
-   "name": "Zorgwijzer, Regeling wanbetalers (tweede bron, geen overheid)",
-   "url": "https://www.zorgwijzer.nl/faq/regeling-wanbetalers",
-   "checked": "2026-11-19",
-   "until": "Second source only"
-  },
-  "svmOpslag": {
-   "name": "Staatscourant 2026, 41699: Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2027 (27 november 2026)",
-   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41699.html",
-   "checked": "2026-12-04",
-   "until": "Re-check on 1 January 2028"
-  },
-  "bdAanvraagTermijn": {
-   "name": "Belastingdienst, Tot wanneer kan ik een toeslag aanvragen?",
-   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
-   "checked": "2026-12-04",
-   "until": "Re-check before each school year"
-  }
- },
- "readAid": true,
- "fast": {
-  "q": "Lotte wordt 18 op 30 april. Ze betaalt de premie van juni en juli niet. Wat stuurt haar verzekeraar haar, en wat doet ze het best?",
-  "a": "Ze betaalt zelf premie vanaf 1 mei. Na 2 maanden achterstand stuurt de verzekeraar een brief met een aanbod voor een betalingsregeling. Het best tekent ze de regeling en betaalt ze haar gewone premie door. Ze blijft verzekerd voor de basisverzekering."
- }
 }
