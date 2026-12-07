@@ -341,10 +341,10 @@ test('ouders: Privacy section says "zonder antwoorden per tweetal", the chosen l
 });
 
 // Added 7 Dec 2026 (audit): docenten/ict-en-privacy.pdf is built from tools/ict-en-privacy.html (A4, tagged, nl) and says what the page says.
-test('ict-en-privacy.pdf: one A4, tagged, lang nl, with the teacher e-mail, the chosen letter, the key tries and the filter advice', () => {
+test('ict-en-privacy.pdf: A4 at 10.5 pt (two pages), tagged, lang nl, with the teacher e-mail, the chosen letter, the key tries and the filter advice', () => {
   const f = path.join(REPO, 'docenten/ict-en-privacy.pdf');
   const info = execFileSync('pdfinfo', [f], { encoding: 'utf8' });
-  expect(info).toMatch(/Pages:\s+1\n/);
+  expect(info).toMatch(/Pages:\s+2\n/); // 7 Dec: two pages at 10.5 pt instead of one at 8.7 pt
   expect(info).toMatch(/Page size:\s+59[45]\.\d+ x 841\.\d+ pts \(A4\)/);
   expect(info).toMatch(/Tagged:\s+yes/);
   const raw = fs.readFileSync(f).toString('latin1');
