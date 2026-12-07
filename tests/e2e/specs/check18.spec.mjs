@@ -410,3 +410,12 @@ test('18-check gemeente-editie and agenda: still no request to another host, not
     .filter(f => f !== '18-check.html' && !f.startsWith('g/') && /18-check\.html[?#]g=/.test(fs.readFileSync(path.join(REPO, f), 'utf8')));
   expect(linking).toEqual([]);
 });
+
+test('18-check: one line under the result says it is information, not advice, with a free helpline (legal audit 4 Dec, item 9)', async () => {
+  const html = fs.readFileSync(path.join(REPO, '18-check.html'), 'utf8');
+  const m = html.match(/<p class="muted small" id="ck-advies">([^<]*)<\/p>/);
+  expect(m, 'the advice line exists inside the result block').toBeTruthy();
+  expect(html.indexOf('id="ck-advies"')).toBeGreaterThan(html.indexOf('id="ck-resultaat"'));
+  expect(m[1]).toContain('geen persoonlijk advies');
+  expect(m[1]).toContain('0800-8115');
+});
