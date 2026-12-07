@@ -42,7 +42,7 @@ test('every live lesson page: the block under the hero buttons and the dialog, e
     if (!hero.includes('<p class="muted small links-note">') || !/links-note">[^<]*<\/p>\n<!-- lesmeer:start -->/.test(hero)) problems.push(slug + ': block not right under the hero buttons');
     if (!block.includes(`data-meer="${slug}" data-title="${esc(title)}">Ik wil meer weten</a>`)) problems.push(slug + ': button');
     if (!block.includes('<h2>Wilt u deze les geven?</h2>')) problems.push(slug + ': heading');
-    if (!block.includes('Laat uw e-mailadres achter, dan krijgt u binnen enkele minuten de informatie en het pakket voor deze les.')) problems.push(slug + ': text');
+    if (!block.includes('Laat uw e-mailadres achter, dan krijgt u binnen enkele minuten de informatie over deze les en hoe u start.')) problems.push(slug + ': text');
     if (!block.includes(`Liever eerst kijken? <a href="https://ollie0409.github.io/escape18/${slug}/">Probeer het leerlingscherm</a>. Tik pas in de klas op Start de les.`)) problems.push(slug + ': small text');
     if (!hero.includes(`<a class="ext" href="https://ollie0409.github.io/escape18/${slug}/"`)) problems.push(slug + ': the small text links somewhere else than Leerlingscherm proberen');
     if (!/<div class="links"><a href="\.\.\/[a-z0-9-]+\/#docent"[^>]*>Open voor de klas/.test(hero)) problems.push(slug + ': Open voor de klas is no longer the first hero button');

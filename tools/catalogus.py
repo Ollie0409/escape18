@@ -154,7 +154,7 @@ def lesmeer(L):
     s, t = L['slug'], L['title']
     return (f'<div class="lesmeer noprint">'
             f'<h2>Wilt u deze les geven?</h2>'
-            f'<p>Laat uw e-mailadres achter, dan krijgt u binnen enkele minuten de informatie en het pakket voor deze les.</p>'
+            f'<p>Laat uw e-mailadres achter, dan krijgt u binnen enkele minuten de informatie over deze les en hoe u start.</p>'
             f'<p class="lesmeer-btn"><a class="btn btn-primary" href="{e(mailto(t))}" data-meer="{s}" data-title="{e(t)}">Ik wil meer weten</a></p>'
             f'<p class="small muted">Liever eerst kijken? <a href="{SITE}{s}/">Probeer het leerlingscherm</a>. Tik pas in de klas op Start de les.</p>'
             f'</div>')
