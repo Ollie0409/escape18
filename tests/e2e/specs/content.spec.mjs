@@ -79,7 +79,12 @@ test('lessons.json parses and matches the lesson folders, sheets and checklists'
   expect(problems).toEqual([]);
 });
 
-function pdfText(f) { try { return execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }); } catch { return ''; } }
+// A missing pdftotext must fail the run: an empty string would let every "pdf does not contain X" check pass for the wrong reason.
+function pdfText(f) { return execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }); }
+test.beforeAll(() => {
+  try { execFileSync('pdftotext', ['-v'], { stdio: 'pipe' }); }
+  catch (e) { throw new Error('pdftotext (poppler-utils) is not installed or does not run; the pdf checks in this file cannot be trusted without it. ' + e.message); }
+});
 const TEXT_FILES = FILES.filter(f => /\.(html|js|json|md|txt|xml|webmanifest)$/.test(f) && !rel(f).startsWith('backend/'));
 
 const RE15 = /v[oó]{2}r\s+15\s+januari/gi;
@@ -322,6 +327,45 @@ test('ouders: the A4 for parents (ouders-thuis.pdf) is linked, one A4 page with 
   for (const q of questions) expect(pdf, q).toContain(norm(q));
   for (const t of ['Route 18', 'Verzekerd na je 18e', 'Je eerste maand als 18-jarige', 'ollie0409.github.io/escape18']) expect(pdf).toContain(t);
   expect(pdf).not.toMatch(/@/);
+});
+
+// Added 7 Dec 2026 (audit): the parents page says what the class summary is and is not, without a threshold the backend does not have live yet,
+// and names the new pupil fields (chosen letter per check question, hardest part).
+test('ouders: Privacy section says "zonder antwoorden per tweetal", the chosen letter and the hardest part, no "vanaf 3 tweetallen"', async ({ page }) => {
+  await page.goto(SITE() + 'ouders.html');
+  const t = (await page.locator('#privacy').innerText()).replace(/\s+/g, ' ');
+  expect(t).toContain('na de les alleen een samenvatting van de hele klas, zonder namen en zonder antwoorden per tweetal. In een kleine klas kan een docent soms afleiden hoe één tweetal scoorde.');
+  expect(t).toContain('Ook welke letter ze bij elke checkvraag kozen en, als het tweetal wil, wat het lastigst was (uit een vaste lijst).');
+  expect(t).not.toContain('nooit wat één tweetal antwoordde');
+  expect(t).not.toMatch(/vanaf 3 tweetallen/);
+});
+
+// Added 7 Dec 2026 (audit): docenten/ict-en-privacy.pdf is built from tools/ict-en-privacy.html (A4, tagged, nl) and says what the page says.
+test('ict-en-privacy.pdf: A4 at 10.5 pt (two pages), tagged, lang nl, with the teacher e-mail, the chosen letter, the key tries and the filter advice', () => {
+  const f = path.join(REPO, 'docenten/ict-en-privacy.pdf');
+  const info = execFileSync('pdfinfo', [f], { encoding: 'utf8' });
+  expect(info).toMatch(/Pages:\s+2\n/); // 7 Dec: two pages at 10.5 pt instead of one at 8.7 pt
+  expect(info).toMatch(/Page size:\s+59[45]\.\d+ x 841\.\d+ pts \(A4\)/);
+  expect(info).toMatch(/Tagged:\s+yes/);
+  const raw = fs.readFileSync(f).toString('latin1');
+  expect(raw).toContain('/StructTreeRoot');
+  expect(raw).toMatch(/\/Lang\s*\(nl/);
+  const pdf = pdfText(f).replace(/\s+/g, ' ');
+  for (const s of ['e-mailadres van een docent', 'decaan of mentor die Olivier zelf benadert', 'de gekozen letter', 'de extra vraag is die niet in de les zit',
+    'hoe vaak de kamersleutel is geprobeerd (0 tot 2)', 'wat het lastigst was', 'Personal Websites and Blogs', 'ollie0409.github.io toe te staan',
+    'buiten de EER', 'zonder antwoorden per tweetal', 'Stand: 7 december 2026', 'Je eerste maand als 18-jarige (ook de vmbo-versie)']) expect(pdf, s).toContain(s);
+  expect(pdf).not.toMatch(/vanaf 3 tweetallen|minstens 3 tweetallen|minder dan 3/);
+  expect(pdf).not.toMatch(/[\u2013\u2014]/);
+});
+
+// Added 7 Dec 2026 (audit): the ICT page names the pupil fields of the code and the feedback list of privacy.html, and the filter advice.
+test('ict-en-privacy.html: new pupil fields, the full feedback list, the Je eerste maand pay question and the web filter advice', async ({ page }) => {
+  await page.goto(SITE() + 'ict-en-privacy.html');
+  const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+  for (const s of ['per checkvraag de gekozen letter en of het de extra vraag is die niet in de les zit', 'of het antwoord uiteindelijk goed was',
+    'hoe vaak het tweetal de kamersleutel probeerde (0 tot 2)', 'wat het lastigst was', 'wat de docent nodig heeft om de les een tweede keer te geven',
+    'of Olivier later per e-mail mag vragen om een zin als citaat te gebruiken', 'Je eerste maand als 18-jarige (ook de vmbo-versie) vraagt nog of de school voor extra\'s zou willen betalen',
+    'Personal Websites and Blogs', 'Bij Nee is alleen dat domein nodig']) expect(t, s).toContain(s);
 });
 
 // Added 4 Dec 2026 (waarde3): toegankelijkheid.html and ict-en-privacy.html. In the sitemap; Toegankelijkheid
