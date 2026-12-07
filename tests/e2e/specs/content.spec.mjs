@@ -607,3 +607,17 @@ test('terugblik-route-18 matches the Route 18 check (prompts, options, answers)'
     for (const [, t] of JSON.parse(m[2])) expect(tpl, 'option of ' + id).toContain(t);
   }
 });
+
+// Punt 10 (STAND-7dec): ouders-thuis.pdf and the 21 leerdoelenkaarten are tagged, Dutch, A4 and carry the licence line in the page footer.
+test('ouders-thuis.pdf and the leerdoelenkaarten are tagged, A4 and carry the licence line', () => {
+  const files = ['ouders-thuis.pdf', ...fs.readdirSync(path.join(REPO, 'docenten')).filter(f => /^leerdoelenkaart-.*\.pdf$/.test(f)).map(f => 'docenten/' + f)];
+  expect(files.length).toBe(22);
+  const problems = [];
+  for (const f of files) {
+    const info = execFileSync('pdfinfo', [path.join(REPO, f)], { encoding: 'utf8' });
+    if (!/^Tagged:\s+yes$/m.test(info)) problems.push(f + ': not tagged');
+    if (!/^Page size:.*\(A4\)/m.test(info)) problems.push(f + ': not A4');
+    if (!/CC BY-NC-SA 4\.0/.test(pdfText(path.join(REPO, f)).replace(/\s+/g, ' '))) problems.push(f + ': no licence line');
+  }
+  expect(problems).toEqual([]);
+});
