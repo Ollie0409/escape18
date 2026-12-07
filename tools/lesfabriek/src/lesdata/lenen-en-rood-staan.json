@@ -15,19 +15,19 @@
     "options": [
      [
       "a",
-      "€ 48: de rente van een jaar"
+      "€ 48"
      ],
      [
       "b",
-      "€ 4: een twaalfde deel"
+      "€ 4"
      ],
      [
       "c",
-      "€ 0: rood staan kost niets"
+      "€ 0"
      ],
      [
       "d",
-      "€ 24: de rente van een half jaar"
+      "€ 24"
      ]
     ],
     "correct": "b"
@@ -133,19 +133,19 @@
     "options": [
      [
       "a",
-      "€ 0: rood staan kost niets"
+      "€ 0"
      ],
      [
       "b",
-      "€ 96: de rente van een jaar"
+      "€ 96"
      ],
      [
       "c",
-      "€ 8: een twaalfde deel"
+      "€ 8"
      ],
      [
       "d",
-      "€ 48: de rente van een half jaar"
+      "€ 48"
      ]
     ],
     "correct": "c"
@@ -1201,7 +1201,7 @@
     "from": 0,
     "to": 2,
     "title": "Klassikale start",
-    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is rood staan? Wat kost een lening? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet."
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is rood staan? Wat kost een lening? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
    },
    {
     "from": 2,
@@ -1399,7 +1399,7 @@
      "**6474**"
     ]
    ],
-   "after": "Start- en eindcheck vorm A: A1 € 4: een twaalfde deel; A2 Lening Y: het JKP is lager dan bij X; A3 Je kunt minder lenen voor een huis; A4 De aanbieder meteen bellen of mailen. Vorm B: B1 € 8: een twaalfde deel; B2 Lening X: het JKP is lager dan bij Y; B3 Ze kan minder lenen voor een huis; B4 De aanbieder meteen bellen of mailen.",
+   "after": "Start- en eindcheck vorm A: A1 € 4; A2 Lening Y: het JKP is lager dan bij X; A3 Je kunt minder lenen voor een huis; A4 De aanbieder meteen bellen of mailen. Vorm B: B1 € 8; B2 Lening X: het JKP is lager dan bij Y; B3 Ze kan minder lenen voor een huis; B4 De aanbieder meteen bellen of mailen.",
    "format": "text"
   }
  },
