@@ -68,7 +68,7 @@ function env(opts = {}) {
     __T: Date.parse('2026-12-03T10:00:00Z')
   };
   vm.createContext(ctx);
-  vm.runInContext(src + '\nnow_ = function () { return new Date(__T); };\nthis.__ = { doPost, purgeInterest_, interestMail_, lessonMap_, canonEmail_, INTEREST_PER_HOUR, INTEREST_PER_DAY, INTEREST_REPEAT_H };', ctx);
+  vm.runInContext(src + '\nnow_ = function () { return new Date(__T); };\nthis.__ = { doPost, purgeInterest_, interestMail_, interestCounts_, lessonMap_, canonEmail_, INTEREST_PER_HOUR, INTEREST_PER_DAY, INTEREST_REPEAT_H };', ctx);
   const post = body => JSON.parse(ctx.__.doPost({ postData: { contents: JSON.stringify(body) } }).getContent());
   return {
     B: ctx.__, post, mails, fetches, cache, props, sheets,
@@ -303,4 +303,18 @@ test('lesson events still go to the events tab as before', () => {
   assert.equal(E.sheets.events.rows.length, 3);
   assert.equal(E.rows().length, 0);
   assert.equal(E.mails.length, 0);
+});
+
+test('interestCounts_ for the weekly digest: per lesson, since a date, failed mails not counted, no addresses', () => {
+  const E = env();
+  assert.equal(E.post(ask({ email: 'a@school.nl', lesson: 'verzekerd', newsletter: true })).sent, true);
+  assert.equal(E.post(ask({ email: 'b@school.nl', lesson: 'route-18' })).sent, true);
+  assert.equal(E.post(ask({ email: 'b@school.nl', lesson: 'verzekerd' })).today, true); // within 24 h: stored as overgeslagen, counted
+  E.sheets.interesse.rows.push([new Date('2000-01-01T00:00:00Z'), 'c@school.nl', '', 'route-18', 'nee', 'ja']); // too old
+  E.sheets.interesse.rows.push([new Date(E.rows()[0][0]), 'd@school.nl', '', 'route-18', 'nee', 'nee']); // mail failed
+  const c = E.B.interestCounts_(new Date('2020-01-01T00:00:00Z'));
+  assert.equal(c.total, 3);
+  assert.equal(c.newsletter, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(c.byLesson)), { verzekerd: 2, 'route-18': 1 });
+  assert.doesNotMatch(JSON.stringify(c), /@/);
 });

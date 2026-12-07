@@ -652,6 +652,26 @@ function interestRecent_(sh, canon, slug) {
   return res;
 }
 
+// For the weekly digest: how many requests via Ik wil meer weten came in since a date, per lesson. Counts only, never addresses.
+// Rows whose mail failed (mail_sent nee) are not counted; a request within 24 h of an earlier info mail (overgeslagen) is.
+function interestCounts_(since) {
+  const res = { total: 0, newsletter: 0, byLesson: {} };
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(INTEREST_SHEET);
+  if (!sh) return res;
+  const last = sh.getLastRow();
+  if (last < 2) return res;
+  const vals = sh.getRange(2, 1, last - 1, INTEREST_HEAD.length).getValues();
+  vals.forEach(function (r) {
+    const d = toDate_(r[0]);
+    if (!d || d < since || (r[5] !== 'ja' && r[5] !== INTEREST_SKIPPED)) return;
+    const slug = String(r[3]);
+    res.total++;
+    res.byLesson[slug] = (res.byLesson[slug] || 0) + 1;
+    if (r[4] === 'ja') res.newsletter++;
+  });
+  return res;
+}
+
 function interestMail_(slug, L, newsletter) {
   const lines = [
     'Beste docent,',
@@ -1119,13 +1139,13 @@ function sendDigest_(test) {
   let to = props.getProperty('DIGEST_TO');
   if (!to) { to = Session.getEffectiveUser().getEmail(); if (to) props.setProperty('DIGEST_TO', to); }
   if (!to) throw new Error('Geen e-mailadres voor het weekoverzicht. Draai installTriggers opnieuw.');
-  const D = digest_(A, since, nowD, test, readIgnored_(props, nowD), wipeStatus_(props));
+  const D = digest_(A, since, nowD, test, readIgnored_(props, nowD), wipeStatus_(props), interestCounts_(since));
   MailApp.sendEmail({ to: to, subject: D.subject, body: D.body, name: 'Escape 18' });
   if (!test) props.setProperty('lastDigest', nowD.toISOString());
   return D;
 }
 
-function digest_(A, since, nowD, test, ignored, wipes) {
+function digest_(A, since, nowD, test, ignored, wipes, interest) {
   const short = function (p) { return String(p).replace(/^escape18-/, ''); };
   const L = [], newClasses = [], isNew = function (t) { return t >= since; };
   A.classes.forEach(function (C) { if (C.cls !== 'GEEN' && isNew(C.first)) newClasses.push(C); });
@@ -1146,6 +1166,11 @@ function digest_(A, since, nowD, test, ignored, wipes) {
   const tallyNew = A.tallies.filter(function (x) { return isNew(x.t); });
   if (tallyNew.length) L.push('- ' + tallyNew.length + ' klasstro' + (tallyNew.length === 1 ? 'ok' : 'ken') + ' (' + MOMENTS.map(function (m) { return tallyNew.filter(function (x) { return x.d.moment === m; }).length; }).join('/') + ' les/terugblik/voormeting).');
   L.push('- ' + fbNew.length + ' docentfeedback, ' + plansNew.length + ' keer "Ik ga dit geven", ' + reuseNew.length + ' keer een les opnieuw gestart.');
+  if (interest) L.push('- ' + interest.total + ' ' + (interest.total === 1 ? 'aanvraag' : 'aanvragen') + ' via "Ik wil meer weten"' +
+    (interest.total ? ' (' + Object.keys(interest.byLesson).sort(function (a, b) { return interest.byLesson[b] - interest.byLesson[a] || (a < b ? -1 : 1); })
+      .map(function (k) { return k + ' ' + interest.byLesson[k]; }).join(', ') + ')' : '') + (interest.newsletter ? ', ' + interest.newsletter + ' met nieuwsbrief' : '') + '.');
+  const looked = newClasses.filter(function (C) { return classStats_(C).pairs === 0; }).length;
+  if (looked) L.push('- ' + looked + ' van de nieuwe klassen zonder leerlingen: meestal een docent die rondkeek en op Start tikte.');
   L.push('');
   if (newClasses.length) {
     L.push('NIEUWE KLASSEN');
