@@ -17,7 +17,7 @@ test('ux 5: the hero of the homepage has a direct route to start a lesson', asyn
   expect(hero).toContain('<a class="btn btn-primary" href="docenten/#lesdag">Kies een les en start</a>');
   expect(hero).toContain('href="#probeer">Probeer zelf een kamer</a>');
   expect(hero).not.toContain('Kies een geldles');
-  await page.goto(SITE + 'index.html');
+  await page.goto(SITE() + 'index.html');
   await page.locator('.hero .btn-primary').click();
   await expect(page).toHaveURL(/\/docenten\/#lesdag$/);
   await expect(page.locator('#lesdag')).toBeVisible();
@@ -33,7 +33,7 @@ test('ux 8: docenten/index.html says it shows 4 of the 21 lessons and links to t
   const l = read('lessen.html');
   expect(l).toContain('id="catalogus"');
   for (const x of lessons) expect(l, x.slug).toContain('id="cat-t-' + x.slug + '"');
-  await page.goto(SITE + 'docenten/');
+  await page.goto(SITE() + 'docenten/');
   await page.locator('#alle-lessen a').click();
   await expect(page).toHaveURL(/\/lessen\.html#catalogus$/);
   await expect(page.locator('#catalogus .cat-card')).toHaveCount(21);
