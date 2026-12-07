@@ -107,6 +107,8 @@ if __name__ == '__main__':
     w = PdfWriter()
     for p in pages: w.add_page(p)
     P.stamp(w, TITLE)  # "Pilotpakket <title> · bladzijde n van N" on every page, N = the real number of pages
+    for p in w.pages: p.compress_content_streams()  # set_data and merge_page leave the content uncompressed
+    w.compress_identical_objects(remove_duplicates=True, remove_unreferenced=True)  # and the replaced streams would stay in the file (7 MB instead of 2)
     w.add_metadata({k: v for k, v in (r.metadata or {}).items()})
     with open(pack + '.new', 'wb') as fh: w.write(fh)
     os.replace(pack + '.new', pack)
