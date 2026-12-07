@@ -101,6 +101,8 @@ test('valid request: one row, one mail in u-form, titles and links from lessons.
   assert.match(m.body, /laptop of Chromebook per tweetal/);
   assert.match(m.body, /Beantwoord deze mail/);
   assert.match(m.body, /Antwoord met de week en de klas/); // one question that turns the autoreply into a conversation
+  assert.match(m.body, /pilotpakket\/verzekerd\.pdf/); // the lesson page links the pakket too (audit 7 Dec)
+  assert.match(m.body, /Niet zelf aangevraagd\? Antwoord met stop/); // why this mail, and how to stop it (Juridisch 11)
   assert.match(m.body, /Verder krijgt u geen mail van mij\./);
   assert.doesNotMatch(m.body + m.subject, /Gratis iPad|evil/);
   const rows = E.rows();
