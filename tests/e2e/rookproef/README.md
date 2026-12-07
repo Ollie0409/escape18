@@ -19,6 +19,8 @@ Wat het controleert, per les en per modus:
 5. Backend werkt: alle events komen aan. Backend geblokkeerd: de les gaat gewoon door.
 6. Geen JavaScript- of consolefouten en geen verzoeken naar een andere host.
 
+Google krijgt nooit een verzoek: de browser stuurt script.google.com en googleusercontent.com via een PAC-bestand naar een dode proxy (127.0.0.1:9). Een verzoek dat de mock mist (fetch keepalive bij het sluiten van een pagina) faalt dus, in plaats van een echte teacher_start in de live Sheet te schrijven (gebeurde op 7 december bij elke run in modus 'blocked').
+
 Met de hand, 5 minuten (niet te automatiseren):
 - [ ] Backend live (schrijft niets): GET op de `/exec`-URL uit `config.js` geeft "Escape 18 results endpoint v2.10" (zonder versienummer: de oude versie draait nog); POST met body `[]` geeft `"ok":true` en de verwachte versie (`"v":"2.10"`).
 - [ ] Pakket-pdf geopend: juiste les, "Pakket gemaakt op" na de laatste lesbuild.
