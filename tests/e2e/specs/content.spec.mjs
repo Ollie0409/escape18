@@ -96,8 +96,8 @@ test('one contact address everywhere (olivierrunge@gmail.com), no unfilled {CONT
   const other = new Map(), placeholders = [];
   const ok = new Set(['olivierrunge@gmail.com', 'noreply@anthropic.com']);
   // Not contact addresses: placeholders in forms, fictional senders in the lessons (*.example, the fake Belastingdienst address of the
-  // phishing room) and the Rotterdam Jongerenloket on the municipal pages. The old project address is checked in its own test below.
-  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl)$|^valse-email@belastingdienst\.nl$|^escape18nl@outlook\.com$/;
+  // phishing room) and the help addresses on the municipal pages (Rotterdam Jongerenloket; Voorne aan Zee gemeente, sociaal gebiedsteam and Stichting PUSH). The old project address is checked in its own test below.
+  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl|voorneaanzee\.nl|sociaalgebiedsteam\.nl|stichting-push\.nl)$|^valse-email@belastingdienst\.nl$|^escape18nl@outlook\.com$/;
   const scan = (name, s) => {
     for (const m of s.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)) { const a = m[0].toLowerCase().replace(/^u003c/, ''); if (!ok.has(a) && !allowExample.test(a) && !/\.(png|jpg|svg|webp)$/.test(a)) other.set(a, (other.get(a) || []).concat(name)); }
     if (/\{CONTACT\}/.test(s)) placeholders.push(name);
