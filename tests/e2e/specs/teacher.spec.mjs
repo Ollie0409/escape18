@@ -14,6 +14,23 @@ for (const slug of PILOTS) {
       expect(mock.requests.length, 'nothing sent before the teacher chose').toBe(0);
     });
 
+    test(`rondkijken: before Start one line links to the lesson page, gone after Start @cross`, async ({ page, mock }) => {
+      await page.goto(SITE() + slug + '/#docent');
+      const look = page.locator('#tlook');
+      await expect(look).toContainText('Eerst rondkijken?');
+      await expect(look).toContainText('Tik pas in de klas op Start de les.');
+      await expect(look.locator('a')).toHaveAttribute('href', `../les/${slug}.html`);
+      await look.locator('a').click();
+      await expect(page).toHaveURL(SITE() + `les/${slug}.html`);
+      await teacherStart(page, slug, { share: 'nee' });
+      await expect(page.locator('#tlook')).toHaveCount(0);
+    });
+
+    test(`stop note under Stop de escape: pupil screens do not stop by themselves`, async ({ page, mock }) => {
+      await teacherStart(page, slug, { share: 'nee' });
+      await expect(page.locator('#tstopnote')).toHaveText('De schermen van de leerlingen stoppen niet vanzelf. Zeg: tik op We stoppen.');
+    });
+
     test(`Ja: letter code, QR, link without log=0, teacher_start stored @cross`, async ({ page, mock }) => {
       const t = await teacherStart(page, slug, { share: 'ja' });
       expect(t.code).toMatch(JA); expect(digits(t.code)).toBeLessThan(4);

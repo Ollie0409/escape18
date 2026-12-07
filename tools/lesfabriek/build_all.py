@@ -90,7 +90,7 @@ def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
     out = f'{out_dir}/{page}/index.html'
     os.makedirs(os.path.dirname(out), exist_ok=True)
     html_out = render(template, lesson, version)
-    if '/' not in page and os.path.exists(f'{site_root or out_dir}/les/{page}.html') and 'rel="canonical"' not in html_out:  # audit 4 Dec block 2: canonical to the les page
+    if '/' not in page and os.path.exists(f'{site_root or out_dir}/les/{page}.html') and '<link rel="canonical"' not in html_out:  # audit 4 Dec block 2: canonical to the les page
         i = html_out.index('\n', html_out.index('<meta name="description"')) + 1
         html_out = html_out[:i] + f'<link rel="canonical" href="https://ollie0409.github.io/escape18/les/{page}.html">\n' + html_out[i:]
     open(out, 'w', encoding='utf-8', newline='').write(html_out)
