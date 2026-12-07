@@ -1,7 +1,9 @@
 /* Escape 18 lesson catalogue (index.html, lessen.html): filter chips, a swipe rail with buttons and arrow keys, a grid view on
    lessen.html, and the dialog "Ik wil meer weten". The dialog posts {action:'interest'} as text/plain to the endpoint in config.js
    (backend/Code.gs v2.7). Only an answer with action:'interest' counts: anything else (older backend, error, offline, timeout) shows
-   a mail link with the lesson in the subject. Without JavaScript every "Ik wil meer weten" button is that mail link. No dependencies. */
+   a mail link with the lesson in the subject. Without JavaScript every "Ik wil meer weten" button is that mail link. No dependencies.
+   Since 7 Dec 2026 the lesson pages les/<slug>.html load this too (no catalogue there, only the dialog): their dialog carries
+   data-base="../", the way to the site root, for the paths set here (tools/catalogus.py writes both). */
 (function () {
   'use strict';
   var CONTACT = 'olivierrunge@gmail.com';
@@ -103,6 +105,8 @@
   var send = one('[data-send]', dlg), img = one('[data-meer-img]', dlg), mailto = one('[data-mailto]', dlg);
   var cur = null, opener = null, busy = false, noteTimer = 0;
   var SEND = send.textContent;
+  var BASE = dlg.getAttribute('data-base') || '';
+  if (!/^(\.\.\/){0,3}$/.test(BASE)) BASE = '';
 
   function panel(name) {
     all('[data-panel]', dlg).forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
@@ -125,8 +129,8 @@
     cur = { slug: slug, title: a.getAttribute('data-title') || 'deze les' };
     opener = a;
     all('[data-meer-title]', dlg).forEach(function (el) { el.textContent = cur.title; });
-    img.src = 'assets/img/lessen/' + slug + '.webp';
-    img.srcset = 'assets/img/lessen/' + slug + '.webp 1x, assets/img/lessen/' + slug + '@2x.webp 2x';
+    img.src = BASE + 'assets/img/lessen/' + slug + '.webp';
+    img.srcset = BASE + 'assets/img/lessen/' + slug + '.webp 1x, ' + BASE + 'assets/img/lessen/' + slug + '@2x.webp 2x';
     idle();
     err.textContent = '';
     mail.removeAttribute('aria-invalid');
@@ -149,8 +153,11 @@
   function done(kind) {
     all('[data-done]', dlg).forEach(function (el) { el.hidden = (' ' + el.getAttribute('data-done') + ' ').indexOf(' ' + kind + ' ') < 0; });
     var les = one('[data-meer-les]', dlg), doc = one('[data-meer-docent]', dlg);
-    if (les) les.href = 'les/' + cur.slug + '.html';
-    if (doc) doc.href = cur.slug + '/#docent';
+    if (les) {
+      les.href = BASE + 'les/' + cur.slug + '.html';
+      les.hidden = les.pathname === location.pathname; // on that lesson page itself the link would only reload it
+    }
+    if (doc) doc.href = BASE + cur.slug + '/#docent';
     idle();
     panel('done');
   }

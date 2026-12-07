@@ -627,6 +627,7 @@ html:has(.dlg[open]){overflow:hidden}
 .dlg-privacy{font-size:var(--step--1);color:var(--muted);margin:0 0 22px}
 .dlg-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .dlg-btns .btn[disabled]{opacity:.7;cursor:progress}
+.dlg-btns>[hidden]{display:none}
 .dlg [data-panel]>h2:focus{outline:0}
 .dlg .mail-inline{font-weight:650;user-select:all;-webkit-user-select:all;white-space:nowrap}
 .dlg-btns+p{margin-top:16px}
