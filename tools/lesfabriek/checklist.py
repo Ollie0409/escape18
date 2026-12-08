@@ -94,7 +94,10 @@ def build(slug, short_care=0):
                 if p['title'] == 'Uitleg en inloggen': txt = txt.replace('Zeg: de verhalen', 'Zeg: de verhalen')
             else: txt = p['text']
             body = f'<b>{e(p["title"])}.</b> {e(txt.strip())}'
+        if p is plan[-1] and 'at' not in p:  # Didactiek 15 (audit 7 Dec 2026): the exit tickets get a minute, the last row of the lesson plan
+            body += ' <b>Exit tickets:</b> iedereen vult er één in.'
         rows.append(f'<tr{cls}><td class="c">{cb}</td><td class="m">{m}</td><td>{body}</td></tr>')
+    exit_at = f'minuut {plan[-1]["from"]} tot {plan[-1]["to"]}' if 'at' not in plan[-1] else 'de laatste minuut'  # the row that names the exit tickets
     rows.append(f'<tr class="fb"><td class="c">{cb}</td><td class="m">na de les</td><td><b>Feedback.</b> Vul Hoe ging de les? in op het docentenscherm (een minuut). Papieren evaluatie? Stuur een foto naar {CONTACT}.</td></tr>')
     care = ''
     if t.get('care'):
@@ -108,14 +111,14 @@ def build(slug, short_care=0):
 {it("<b>Print het antwoordblad</b> (knop Print het antwoordblad op het docentenscherm). Zet het niet op het bord.")}
 {it(f"<b>Test de link op een computer van school.</b> Open {url}/#docent via het netwerk van school. Zie je het docentenscherm? Dan werkt het.")}
 {it("<b>Zet vooraf alleen de korte link zonder klascode in Magister, Teams of Classroom.</b> Start de les pas in het lokaal.")}
-{it(f"<b>Print de exit tickets en de evaluatie</b> (8 A4 voor 30 leerlingen, evaluatie 1 A4): {BASE}/docenten/. Ook als je Ja kiest.")}
+{it(f"<b>Print de evaluatie</b> (1 A4): {BASE}/docenten/. Ook als je Ja kiest.")}
 {it(f'<b>Print de papiertjes "{e(slip)}"</b>, één per leerling: knop Print de papiertjes op het docentenscherm.') if slip else ''}
 <div class="note">Nodig: een opgeladen laptop of Chromebook per tweetal (telefoon alleen als de school dat toestaat), een digibord of beamer, pen en papier.</div>
 <h2>Dit mag <small>extra zekerheid, als je tijd hebt</small></h2>
 {it("<b>Print Kamers op papier (leerlingen) als reserve</b>, één per tweetal (9 tot 13 A4 per tweetal). Antwoorden (docent) één keer voor jezelf.")}
 {"".join(extra)}
 {it("<b>Probeer je de les vooraf uit?</b> Tik daarna voor je echte klas op Nieuwe klascode (nieuwe klas).")}
-<div class="note">Blokkeert het schoolnetwerk het versturen van antwoorden? Dan werkt de les hetzelfde, maar de antwoorden komen niet aan. Daarom de exit tickets.</div>
+<div class="note"><b>Exit tickets</b> (8 A4 voor 30 leerlingen, {BASE}/docenten/): voor {exit_at}, en als het schoolnetwerk antwoorden blokkeert.</div>  <!-- Didactiek 15: out of Dit moet, with a minute -->
 <h2>Vlak voor de les <small>5 minuten</small></h2>
 {it(f"Open <b>{url}/#docent</b> op het digibord. Laat de tweetallen hun apparaat aanzetten en de link openen vóór de bel.")}
 {it("Kies Ja of Nee bij delen en tik op Start de les. Dan zie je de klascode van 5 tekens, de korte link en een QR-code. Twijfel je bij delen? Kies Nee.")}

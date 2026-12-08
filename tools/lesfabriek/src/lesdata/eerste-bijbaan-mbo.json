@@ -883,13 +883,18 @@
      ]
     }
    ],
-   "clue": "Het 3e cijfer van het slot: hoeveel uur mag Jesse dinsdag nog werken?",
+   "clue": "Het 3e cijfer van het slot: Noor is 16 en doet ook bbl. Donderdag heeft ze 5 uur school. Hoeveel uur mag ze die dag nog werken?",
    "clueFull": true,
    "clueDocs": [
-    "rooster",
     "regels"
    ],
-   "digit": "2",
+   "clueRetry": "Kijk in de rij Per dienst. Haal de schooluren van Noor eraf.",
+   "clueWrong": {
+    "2": "Dat is het antwoord voor Jesse. Noor heeft 5 uur school.",
+    "9": "Dat is het maximum met school erbij. Haal de 5 uur school eraf.",
+    "5": "Dat is de schooltijd van Noor. Hoeveel uur blijft er over van de 9?"
+   },
+   "digit": "4",
    "remember": "Onder de 18 geen nachtwerk, ook niet in de zorg. Vanaf 18 wel.",
    "teacherNote": "Onder de 18: ook in de zorg nooit werk tussen 23:00 en 06:00, en school telt mee voor de 9 uur per dienst. Vanaf 18 mag nachtwerk.",
    "teacherDetail": "De regels voor 16 en 17 jaar gelden ook in de zorg. Er is één uitzondering voor het mbo: wie voor bakker leert, mag soms 's nachts werken als een collectieve regeling dat regelt. Onder de 18 telt schooltijd mee als arbeidstijd, ook de pauzes. Onder de 18 heb je elke 24 uur minstens 12 uur rust, met daarin 23:00 tot 06:00. Begint school de volgende dag om 08:30? Dan moet het werk om 20:30 klaar zijn. Vanaf 18 jaar: maximaal 12 uur per dienst en 60 uur per week. Elke 24 uur minstens 11 uur rust; 1 keer per week mag dat 8 uur zijn, alleen als het werk dat nodig maakt. Een nachtdienst duurt maximaal 10 uur. Af en toe mag het 12 uur zijn, maar niet vaak. Eindigt een nachtdienst na 02:00? Dan volgt minstens 14 uur rust. Ook die mag 1 keer per week 8 uur zijn, alleen als het werk dat nodig maakt. In de zorg kan een cao voor 18 jaar en ouder van deze rusttijden afwijken. Wie twee banen heeft, telt de uren van beide banen bij elkaar op, voor de werktijd en de rust. Antwoord op de vraag voor snelle tweetallen: ja, beide banen tellen mee; samen 10 uur. Voor 15-jarigen gelden strengere regels: op een schooldag hooguit 2 uur, in een schoolweek hooguit 12 uur, werken tussen 07:00 en 19:00 (onder strikte voorwaarden tot 20:00, in de vakantie tot 21:00), en alleen licht werk (Rijksoverheid, hoeveel uur mogen kinderen van 15 jaar werken). Ben je 13 of 14? Dan mag je alleen klusjes en licht werk doen, en er is geen officieel minimumloon (Rijksoverheid, wat voor werk mag ik doen als ik 13 of 14 jaar ben). Onder de 16 mag je niet werken in een ruimte met klanten waar alcohol wordt of kan worden geschonken, zoals een café of restaurant; in de keuken zonder klantcontact mag het wel (regel sinds 18 november 2024).",
@@ -1070,13 +1075,18 @@
      ]
     }
    ],
-   "clue": "Het 4e cijfer van het slot: hoeveel uur loon krijg je voor zaterdag?",
+   "clue": "Het 4e cijfer van het slot: Kevin roept je deze week twee keer op. Dinsdag werk je 1 uur, vrijdag 2 uur. Voor hoeveel uur krijg je in totaal loon?",
    "clueFull": true,
    "clueDocs": [
-    "app",
     "rules"
    ],
-   "digit": "3",
+   "clueRetry": "Lees regel 2. Reken per oproep, en tel dan op.",
+   "clueWrong": {
+    "3": "Dat is het loon voor één oproep. Kevin roept je twee keer op.",
+    "2": "Dat is wat je vrijdag werkt. Lees regel 2.",
+    "4": "Dat is 1 uur plus 3 uur. Lees regel 2 ook voor dinsdag."
+   },
+   "digit": "6",
    "remember": "Te laat gevraagd? Je mag nee zeggen. Per oproep minstens 3 uur loon. Korting bij één werkgever.",
    "teacherNote": "Oproep minder dan 4 dagen van tevoren: je mag nee zeggen. Per oproep minstens 3 uur loon. Loonheffingskorting bij één werkgever.",
    "teacherDetail": "In een cao kan de oproeptermijn korter zijn, maar nooit korter dan 24 uur. Een te late oproep mag je ook gewoon aannemen. De regel van minstens 3 uur loon per oproep kan een cao niet afschaffen. Vanaf 1 januari 2028 verdwijnt het nulurencontract voor de meeste werknemers. Een oproepcontract mag dan nog wel voor jongeren onder de 18, scholieren en studenten met een bijbaan en mensen met AOW, ook mbo-studenten (Ondernemersplein). Werk je bij werkgevers na elkaar, niet tegelijk? Dan mag je de korting bij elke werkgever laten toepassen. Belasting terugvragen met een aangifte zit niet in deze les.",
@@ -1213,8 +1223,8 @@
     [
      "",
      "**Cijfer 3**",
-     "**2**",
-     "9 min 7"
+     "**4**",
+     "Noor, 16: 9 min 5 uur school"
     ],
     [
      "4 Bijbaan erbij",
@@ -1237,13 +1247,13 @@
     [
      "",
      "**Cijfer 4**",
-     "**3**",
-     "3 uur"
+     "**6**",
+     "3 + 3 uur: per oproep minstens 3 uur loon"
     ],
     [
      "",
      "**Code**",
-     "**5423**",
+     "**5446**",
      ""
     ]
    ]

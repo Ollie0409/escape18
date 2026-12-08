@@ -11,8 +11,8 @@
   python3 tools/lesfabriek/make.py build [page ...]   build topic-engine pages from src into the repository (all pages if none
                                                       given), then run the CSP check on them.
   python3 tools/lesfabriek/make.py pdf <slug> ...     rebuild docent.pdf, and for a listed lesson also the checklist dag 1 and the
-                                                      pilot pack, then stamp them (stamp.py). Needs Python Playwright with Chromium,
-                                                      pypdf and reportlab. Older-engine lessons (eerste-maand, je-eerste-maand-vmbo,
+                                                      pilot pack, then stamp them (stamp.py) and compress the pack with qpdf
+                                                      (squeeze below). Needs Python Playwright with Chromium, pypdf, reportlab and qpdf. Older-engine lessons (eerste-maand, je-eerste-maand-vmbo,
                                                       je-eerste-maand-a2) have their own scripts here: make_vmbo_eerste_maand.py,
                                                       make_a2_eerste_maand.py, vmbo_docentpdf.py, vmbo_pack_2026_12_05.py.
 
@@ -93,7 +93,39 @@ def pdf(slugs):
             rc |= run([PY, f'{F}/checklist.py', s], env={'CL_REPO': REPO, 'CL_OUT': f'{REPO}/docenten'})
             rc |= run([PY, f'{F}/pilotpack.py', s, '--out', f'{REPO}/pilotpakket/{s}.pdf'], env={'PP_REPO': REPO})
         rc |= run([PY, f'{F}/stamp.py', REPO, s])
+        if s in listed: rc |= squeeze(f'{REPO}/pilotpakket/{s}.pdf')
     return rc
+
+
+def squeeze(pack):
+    """PR #100 (8 Dec 2026): a pilot pack rewritten by qpdf (object streams, flate level 9) is less than half the size, with the same text and
+    look. Runs after stamp.py, so the stamp is inside; the new file replaces the pack only if the page count and the stamp
+    (/Keywords e18stamp=...) are unchanged, else the pack stays as it was and the run fails."""
+    import shutil
+    from pypdf import PdfReader
+    name = os.path.relpath(pack, REPO)
+    if not os.path.exists(pack): return 0
+    if not shutil.which('qpdf'):
+        print(f'{name}: qpdf not found (apt install qpdf or brew install qpdf); the pack is not compressed'); return 1
+    tmp = pack + '.qpdf.tmp'
+    r = subprocess.run(['qpdf', '--object-streams=generate', '--compression-level=9', '--recompress-flate', pack, tmp], capture_output=True, text=True)
+    if r.returncode not in (0, 3) or not os.path.exists(tmp):  # 3: qpdf wrote the file, with warnings
+        print(f'{name}: qpdf failed: {(r.stdout + r.stderr).strip()[-300:]}')
+        if os.path.exists(tmp): os.remove(tmp)
+        return 1
+    def info(f):
+        R = PdfReader(f)
+        return len(R.pages), str((R.metadata or {}).get('/Keywords', ''))
+    before, after = info(pack), info(tmp)
+    if not before[1].startswith('e18stamp=') or after != before:
+        print(f'{name}: qpdf output differs (pages, stamp) {before} -> {after}; pack left as it was')
+        os.remove(tmp); return 1
+    a, b = os.path.getsize(pack), os.path.getsize(tmp)
+    if b >= a:
+        os.remove(tmp); print(f'{name}: qpdf {a // 1024} KB, already compressed'); return 0
+    os.replace(tmp, pack)
+    print(f'{name}: qpdf {a // 1024} KB -> {b // 1024} KB, {before[0]} pages, stamp kept')
+    return 0
 
 
 if __name__ == '__main__':

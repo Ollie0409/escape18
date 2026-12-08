@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-QZ+ea4JbzoKkvRlZq7w/bH4vlUoztsd64f9UHKRUKVA=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-NGIvsLSKwcCGCfiVWKpqsT0I9k2IC2UahK6YAKf+pLQ=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -82,6 +82,18 @@ label.opt:has(input:checked){border-color:var(--teal);background:var(--teal-soft
 .consent{font-size:15px;color:var(--muted)}
 /* HUD */
 .esc-hud{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 18px;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 18px}
+/* Didactiek 1 (audit 7 Dec 2026): each room has its own calm accent colour on the pupil screen, as a thick bar on top of the room header, so a teacher who
+   walks around sees from a distance which room a pair is in. Never the only signal: room number and title stay in the header. The teacher screen names the
+   colours (rcLegend). Colours: 1 green, 2 blue, 3 purple, 4 orange; lighter in dark mode. */
+:root{--rc1:#2e7d4f;--rc2:#2f6db3;--rc3:#7a52b3;--rc4:#c0661f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rc1:#5cc98a;--rc2:#74a8ea;--rc3:#b394e6;--rc4:#eb9a52}}
+:root[data-theme="dark"]{--rc1:#5cc98a;--rc2:#74a8ea;--rc3:#b394e6;--rc4:#eb9a52}
+body[data-room="1"]{--rc:var(--rc1)}body[data-room="2"]{--rc:var(--rc2)}body[data-room="3"]{--rc:var(--rc3)}body[data-room="4"]{--rc:var(--rc4)}
+:root body[data-room] header.esc-hud{border-top:12px solid var(--rc)} /* header: wins over the dark-mode border rule, which has the same specificity otherwise */
+.rc-sw{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-.1em;margin-right:.3em;border:1px solid var(--line)}
+.rc-sw.rc1{background:var(--rc1)}.rc-sw.rc2{background:var(--rc2)}.rc-sw.rc3{background:var(--rc3)}.rc-sw.rc4{background:var(--rc4)}
+.rc-i{white-space:nowrap}
+@media print{.t-rcleg{display:none!important}}
 .esc-hud-t{min-width:0}
 .esc-kicker{font:600 14px/1.3 var(--body);opacity:.85}
 .esc-h1{font:800 clamp(22px,3vw,32px)/1.05 var(--display);font-stretch:112%;margin-top:2px;hyphens:auto;overflow-wrap:break-word}
@@ -406,6 +418,7 @@ details.esc-recap dd{margin:0;font-weight:700;overflow-wrap:anywhere}
   body.print-slips .wrap>*:not(.slips){display:none!important}
   body.print-slips .slips{display:grid!important;height:266mm;width:100%;break-inside:avoid;font-size:12pt;line-height:1.3;color:#000;background:#fff}
   .slips-n1{grid-template-rows:1fr}.slips-n2{grid-template-rows:repeat(2,1fr)}.slips-n3{grid-template-rows:repeat(3,1fr)}.slips-n4{grid-template-rows:repeat(4,1fr)}
+  .slips-z95 .slip-cell{zoom:.95}.slips-z90 .slip-cell{zoom:.9}.slips-z85 .slip-cell{zoom:.85}
   .slip-cell{box-sizing:border-box;padding:5mm 6mm 4mm;min-height:0;display:block}
   .slip-cell:not(:last-child){border-bottom:.4mm dashed #444}
   .slip-h{font:700 16pt/1.2 var(--body);margin:0}
@@ -798,7 +811,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     noscript: 'Deze les werkt alleen met JavaScript aan.',
     // answers hidden from the board, stopping the escape, recap on the digit screen
     keyWarn: 'Niet tonen op het bord', keyWarnLong: 'Niet tonen op het bord. Open dit alleen op uw eigen scherm, of als het bord uit staat.', allAnswersH: 'Alle antwoorden en de code van het slot',
-    formN: f => 'Vorm ' + f, perRoomH: 'Per kamer: kern en antwoorden', withinCard: w => `Dat doe ik binnen ${w}.`,
+    formN: f => 'Vorm ' + f, perRoomH: 'Per kamer: kern en antwoorden', rcLegend: 'Kleur per kamer op de leerlingschermen (de balk boven de kamer), zodat u van afstand ziet in welke kamer een tweetal is:', rcItem: (n, c) => `Kamer ${n} ${c}`, rcNames: ['groen', 'blauw', 'paars', 'oranje'], withinCard: w => `Dat doe ik binnen ${w}.`,
     stopBtn: 'Stop de escape', stopUndo: 'Verder met de escape', stopH: 'De escape is gestopt',
     stopBoard: ['Tik op We stoppen, onderaan je scherm.', 'Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar de eindcheck.', 'Maak daarna de eindcheck en je plan.'],
     stopBoardNoCheck: ['Tik op We stoppen, onderaan je scherm.', 'Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar het eindscherm.', 'Maak daarna je plan.'],
@@ -989,7 +1002,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     showAnswers: 'Show answers', lockCode: 'Code of the lock:', closeH: 'Closing', debriefNote: 'The pairs see these questions on their end screen:', teacherTitle: 'For the teacher: ',
     noscript: 'This lesson only works with JavaScript turned on.',
     keyWarn: 'Do not show on the board', keyWarnLong: 'Do not show on the board. Only open this on your own screen, or when the board is off.', allAnswersH: 'All answers and the lock code',
-    formN: f => 'Form ' + f, perRoomH: 'Per room: key point and answers', withinCard: w => `I will do that within ${w}.`,
+    formN: f => 'Form ' + f, perRoomH: 'Per room: key point and answers', rcLegend: 'Colour per room on the pupil screens (the bar above the room), so you can see from a distance which room a pair is in:', rcItem: (n, c) => `Room ${n} ${c}`, rcNames: ['green', 'blue', 'purple', 'orange'], withinCard: w => `I will do that within ${w}.`,
     stopBtn: 'Stop the escape', stopUndo: 'Go on with the escape', stopH: 'The escape has stopped',
     stopBoard: ['Tap We stop, at the bottom of your screen.', 'Do you have all the digits? Type them in. If not: tap Go to the end check.', 'Then do the end check and your plan.'],
     stopBoardNoCheck: ['Tap We stop, at the bottom of your screen.', 'Do you have all the digits? Type them in. If not: tap Go to the end screen.', 'Then make your plan.'],
@@ -1370,7 +1383,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // How many slips fit one A4 (0 when even one does not).
   const perPage = S => Math.min(MAX_PER_PAGE, Math.floor(PAGE_MM / heightMm(S)));
-  g.E18Slip = { heightMm, perPage, hintBelow, choiceInline, PAGE_MM };
+  // Didactiek 15 (audit 7 Dec 2026): one slip per A4 is 30 sheets for a class. When two fit at 85 % or more of the size, print two per A4, scaled.
+  const fit = S => { const n = perPage(S); if (n !== 1) return { n, z: 0 }; const z = PAGE_MM / 2 / heightMm(S), step = [95, 90, 85].find(p => z >= p / 100); return step ? { n: 2, z: step } : { n: 1, z: 0 }; };
+  g.E18Slip = { heightMm, perPage, fit, hintBelow, choiceInline, PAGE_MM };
   if (typeof module === 'object' && module.exports) module.exports = g.E18Slip;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2071,7 +2086,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       + (!screen && TP.care && TP.care.length ? `<div class="t-care"><p class="t-care-h">${t('careH')}</p><ul>${TP.care.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '');
   }
   // Print-only slips for the teacher: one A4 portrait page with as many slips as fit cleanly (2 for a normal slip), cut lines between them. Printing logs and stores nothing.
-  const SLIPS_N = () => Math.max(1, E18Slip.perPage(L.slip));
+  const SLIPS_N = () => Math.max(1, E18Slip.fit(L.slip).n);
   // Optional circle rows of a slip field (`choices: [[label, choice, choice, ...], ...]`, default off): one row per scale, each choice in its own box.
   const slipChoices = (f, from, to) => !Array.isArray(f.choices) ? '' : f.choices.slice(from || 0, to).map(c => `<div class="slip-c${to ? ' slip-ci' : ''}">${c[0] ? `<span class="slip-cl">${esc(c[0])}</span>` : ''}${c.slice(1).map(x => `<span class="slip-o">${esc(x)}</span>`).join('')}</div>`).join('');
   const choiceText = f => !Array.isArray(f.choices) ? '' : ' ' + f.choices.map(c => (c[0] ? c[0] + ' ' : '') + c.slice(1).join(' / ')).join('. ');
@@ -2086,7 +2101,8 @@ window.E18_LESSON=@@E18_LESSON@@;
         return `<div class="slip-f${inl ? ' slip-fc' : ''}"><div class="slip-r"><span class="slip-l">${i + 1}. ${esc(f.label)}${f.hint && !below ? ' ' + hint(f) : ''}</span>${inl ? slipChoices(f, 0, 1) : ''}${slipLines(f) ? '<span class="slip-w"></span>' : ''}</div>`
           + `${below ? `<p class="slip-hb">${hint(f)}</p>` : ''}${slipChoices(f, inl ? 1 : 0)}${'<span class="slip-x"></span>'.repeat(Math.max(0, slipLines(f) - 1))}</div>`; }).join('')
       + `${S.footer ? `<p class="slip-foot">${esc(S.footer)}</p>` : ''}</article>`;
-    return `<section class="slips slips-n${n}" aria-hidden="true">${one.repeat(n)}</section>`;
+    const z = E18Slip.fit(S).z;
+    return `<section class="slips slips-n${n}${z ? ' slips-z' + z : ''}" aria-hidden="true">${one.repeat(n)}</section>`;
   }
   // Beroepenblad (optional lesson data `beroepenblad: { button, title, intro, note }`, default off): a print-only A4 for pairs on paper, one per pair,
   // with per room its title and the reveal (remText), the lesson's revealNote and each room's source line. No answers, no digits, no code. Nothing is logged.
@@ -2362,7 +2378,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       ${careTop(TP)}${T.code ? audienceBlock(TP) : ''}${pendLine()}${resBlock()}${qsBlock()}
       <section class="t-card"><h2>${t('planH')}</h2>${TP.goal ? `<p><b>${t('goal')}</b> ${esc(TP.goal)}</p>` : ''}<div class="esc-tscroll" role="region" tabindex="0" aria-label="${esc(t('planH'))}">${planTable(plan, 't-plan')}</div>
         ${planExtras(TP, true)}<div class="row"><button class="btn ghost" data-act="print">${t('print')}</button><button class="btn ghost" data-act="print-paper">${t('paperBtn')}</button><button class="btn ghost" data-act="print-paper-key">${t('paperKeyBtn')}</button>${BB() ? `<button class="btn ghost" data-act="print-bblad">${bbBtn()}</button>` : ''}${L.slip ? `<button class="btn ghost" data-act="print-slips">${esc(L.slip.button || t('slipBtn'))}</button>` : ''}</div><p class="note">${t('paperNote')}</p>${BB() ? `<p class="note" id="bbnote">${esc(BB().note || t('bbNote', BB().button || t('bbBtn')))}</p>` : ''}${L.slip ? `<p class="note" id="slipnote">${SLIPS_N() === 1 ? t('slipNote1', L.slip.button || t('slipBtn'), 30) : t('slipNote', SLIPS_N(), Math.ceil(30 / SLIPS_N()))}</p>` : ''}</section>
-      ${probBlock()}${mboBlock(TP)}${faqBlock(TP)}<section class="t-card"><h2>${anyDiscuss ? t('discussH') : t('perRoomH')}</h2><div class="t-rooms">${L.rooms.map((R, i) => `<article class="t-room"><h3><span class="t-k">${t('roomN', i + 1)}</span> ${esc(R.title)}</h3>
+      ${probBlock()}${mboBlock(TP)}${faqBlock(TP)}<section class="t-card"><h2>${anyDiscuss ? t('discussH') : t('perRoomH')}</h2><p class="note t-rcleg" id="trc">${t('rcLegend')} ${L.rooms.map((R, i) => `<span class="rc-i"><span class="rc-sw rc${i % 4 + 1}" aria-hidden="true"></span>${esc(t('rcItem', i + 1, t('rcNames')[i % 4]))}</span>`).join(', ')}.</p><div class="t-rooms">${L.rooms.map((R, i) => `<article class="t-room"><h3><span class="t-k">${t('roomN', i + 1)}</span> ${esc(R.title)}</h3>
         ${R.discuss && R.discuss.length ? `<ul class="esc-talk">${R.discuss.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${remText(R) ? (TP.hideKern ? `<details class="t-detail t-kern"><summary>${t('hideKernH')}</summary><p class="esc-plain"><b>${t('core')}</b>${esc(remText(R))}</p></details>` : `<p class="esc-plain"><b>${t('core')}</b>${esc(remText(R))}</p>`) : ''}${R.teacherNote ? `<p class="esc-plain"><b>${t('teacherNoteH')}</b>${esc(R.teacherNote)}</p>` : ''}${roomSrcBlock(R)}
         <details class="t-key t-secret">${keySum}${keyBody(AS() ? ansTable(i + 1) : `<dl>${R.questions.map(Q => `<div><dt>${esc(Q.short || Q.prompt)}</dt><dd>${ansHtml(Q)}</dd></div>`).join('')}<div><dt>${t('digitForLock')}</dt><dd>${esc(R.digit)}</dd></div></dl>`)}</details></article>`).join('')}</div>
         ${allKey}</section>
@@ -2401,6 +2417,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     app.innerHTML = (outdated() ? `<p class="banner" role="note" id="outdated">${esc(L.staleText || t('outdated'))}</p>` : '') + html + (ESCAPE_VIEWS.includes(v) && S.run ? stopBar() : '');
     keepEuro(app); pointCheck(); gateTick();
     document.body.dataset.view = v === 'teacher' ? 'teacher' : v === 'proj' ? 'proj' : 'pupil';
+    if ((v === 'intro' || v === 'q' || v === 'clue') && S.run) document.body.dataset.room = String(S.run.ri % 4 + 1); else delete document.body.dataset.room; // Didactiek 1: colour per room
     ss.set('view', v === 'teacher' || v === 'proj' ? v : null); // a teacher reload comes back here (init); any pupil screen clears it
     document.title = (v === 'teacher' || v === 'proj' ? t('teacherTitle') : '') + L.title + ' · Escape 18';
     if (!keepScroll) window.scrollTo(0, 0);
