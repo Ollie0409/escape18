@@ -79,7 +79,12 @@ test('lessons.json parses and matches the lesson folders, sheets and checklists'
   expect(problems).toEqual([]);
 });
 
-function pdfText(f) { try { return execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }); } catch { return ''; } }
+// A missing pdftotext must fail the run: an empty string would let every "pdf does not contain X" check pass for the wrong reason.
+function pdfText(f) { return execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }); }
+test.beforeAll(() => {
+  try { execFileSync('pdftotext', ['-v'], { stdio: 'pipe' }); }
+  catch (e) { throw new Error('pdftotext (poppler-utils) is not installed or does not run; the pdf checks in this file cannot be trusted without it. ' + e.message); }
+});
 const TEXT_FILES = FILES.filter(f => /\.(html|js|json|md|txt|xml|webmanifest)$/.test(f) && !rel(f).startsWith('backend/'));
 
 const RE15 = /v[oó]{2}r\s+15\s+januari/gi;
@@ -97,7 +102,8 @@ test('one contact address everywhere (olivierrunge@gmail.com), no unfilled {CONT
   const ok = new Set(['olivierrunge@gmail.com', 'noreply@anthropic.com']);
   // Not contact addresses: placeholders in forms, fictional senders in the lessons (*.example, the fake Belastingdienst address of the
   // phishing room) and the Rotterdam Jongerenloket on the municipal pages. The old project address is checked in its own test below.
-  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl)$|^valse-email@belastingdienst\.nl$|^escape18nl@outlook\.com$/;
+  // Added 6 Dec 2026: the local help in the demo gemeente-editie of the 18-check (18-check.html?g=voorne-aan-zee): the gemeente and Stichting PUSH.
+  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl|voorneaanzee\.nl|stichting-push\.nl)$|^valse-email@belastingdienst\.nl$|^escape18nl@outlook\.com$/;
   const scan = (name, s) => {
     for (const m of s.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)) { const a = m[0].toLowerCase().replace(/^u003c/, ''); if (!ok.has(a) && !allowExample.test(a) && !/\.(png|jpg|svg|webp)$/.test(a)) other.set(a, (other.get(a) || []).concat(name)); }
     if (/\{CONTACT\}/.test(s)) placeholders.push(name);
@@ -323,6 +329,45 @@ test('ouders: the A4 for parents (ouders-thuis.pdf) is linked, one A4 page with 
   expect(pdf).not.toMatch(/@/);
 });
 
+// Added 7 Dec 2026 (audit): the parents page says what the class summary is and is not, without a threshold the backend does not have live yet,
+// and names the new pupil fields (chosen letter per check question, hardest part).
+test('ouders: Privacy section says "zonder antwoorden per tweetal", the chosen letter and the hardest part, no "vanaf 3 tweetallen"', async ({ page }) => {
+  await page.goto(SITE() + 'ouders.html');
+  const t = (await page.locator('#privacy').innerText()).replace(/\s+/g, ' ');
+  expect(t).toContain('na de les alleen een samenvatting van de hele klas, zonder namen en zonder antwoorden per tweetal. In een kleine klas kan een docent soms afleiden hoe één tweetal scoorde.');
+  expect(t).toContain('Ook welke letter ze bij elke checkvraag kozen en, als het tweetal wil, wat het lastigst was (uit een vaste lijst).');
+  expect(t).not.toContain('nooit wat één tweetal antwoordde');
+  expect(t).not.toMatch(/vanaf 3 tweetallen/);
+});
+
+// Added 7 Dec 2026 (audit): docenten/ict-en-privacy.pdf is built from tools/ict-en-privacy.html (A4, tagged, nl) and says what the page says.
+test('ict-en-privacy.pdf: A4 at 10.5 pt (two pages), tagged, lang nl, with the teacher e-mail, the chosen letter, the key tries and the filter advice', () => {
+  const f = path.join(REPO, 'docenten/ict-en-privacy.pdf');
+  const info = execFileSync('pdfinfo', [f], { encoding: 'utf8' });
+  expect(info).toMatch(/Pages:\s+2\n/); // 7 Dec: two pages at 10.5 pt instead of one at 8.7 pt
+  expect(info).toMatch(/Page size:\s+59[45]\.\d+ x 841\.\d+ pts \(A4\)/);
+  expect(info).toMatch(/Tagged:\s+yes/);
+  const raw = fs.readFileSync(f).toString('latin1');
+  expect(raw).toContain('/StructTreeRoot');
+  expect(raw).toMatch(/\/Lang\s*\(nl/);
+  const pdf = pdfText(f).replace(/\s+/g, ' ');
+  for (const s of ['e-mailadres van een docent', 'decaan of mentor die Olivier zelf benadert', 'de gekozen letter', 'de extra vraag is die niet in de les zit',
+    'hoe vaak de kamersleutel is geprobeerd (0 tot 2)', 'wat het lastigst was', 'Personal Websites and Blogs', 'ollie0409.github.io toe te staan',
+    'buiten de EER', 'zonder antwoorden per tweetal', 'Stand: 7 december 2026', 'Je eerste maand als 18-jarige (ook de vmbo-versie)']) expect(pdf, s).toContain(s);
+  expect(pdf).not.toMatch(/vanaf 3 tweetallen|minstens 3 tweetallen|minder dan 3/);
+  expect(pdf).not.toMatch(/[\u2013\u2014]/);
+});
+
+// Added 7 Dec 2026 (audit): the ICT page names the pupil fields of the code and the feedback list of privacy.html, and the filter advice.
+test('ict-en-privacy.html: new pupil fields, the full feedback list, the Je eerste maand pay question and the web filter advice', async ({ page }) => {
+  await page.goto(SITE() + 'ict-en-privacy.html');
+  const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+  for (const s of ['per checkvraag de gekozen letter en of het de extra vraag is die niet in de les zit', 'of het antwoord uiteindelijk goed was',
+    'hoe vaak het tweetal de kamersleutel probeerde (0 tot 2)', 'wat het lastigst was', 'wat de docent nodig heeft om de les een tweede keer te geven',
+    'of Olivier later per e-mail mag vragen om een zin als citaat te gebruiken', 'Je eerste maand als 18-jarige (ook de vmbo-versie) vraagt nog of de school voor extra\'s zou willen betalen',
+    'Personal Websites and Blogs', 'Bij Nee is alleen dat domein nodig']) expect(t, s).toContain(s);
+});
+
 // Added 4 Dec 2026 (waarde3): toegankelijkheid.html and ict-en-privacy.html. In the sitemap; Toegankelijkheid
 // in the footer of every Dutch site page; ICT en privacy linked from docenten/ and privacy.html; every link on the three pages resolves.
 test('waarde3: toegankelijkheid, ICT en privacy and pers are linked, in the sitemap, and their links resolve', async ({ page, request }) => {
@@ -464,7 +509,8 @@ test('audit-site: voorwaarden.html and ict-test.html are in the sitemap, linked,
 });
 
 test('audit-site: hreflang is absolute, has x-default and is reciprocal', async () => {
-  const pages = HTML.filter(f => /<link rel="alternate" hreflang=/.test(fs.readFileSync(f, 'utf8')));
+  // les/<slug>.html (7 Dec 2026) is checked in audit-seo.spec.mjs: its en partner en/<slug>/ comes from the lesson factory and has no return tags yet
+  const pages = HTML.filter(f => !rel(f).startsWith('les/') && /<link rel="alternate" hreflang=/.test(fs.readFileSync(f, 'utf8')));
   expect(pages.length).toBe(14);
   const alt = f => Object.fromEntries([...fs.readFileSync(f, 'utf8').matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]));
   const toFile = u => path.join(REPO, u.slice(LIVE.length) + (u.endsWith('/') || u === LIVE ? 'index.html' : ''));
@@ -561,4 +607,47 @@ test('terugblik-route-18 matches the Route 18 check (prompts, options, answers)'
     expect(tpl, 'prompt ' + id).toContain(JSON.parse('"' + m[1] + '"'));
     for (const [, t] of JSON.parse(m[2])) expect(tpl, 'option of ' + id).toContain(t);
   }
+});
+
+// Terugblik Verzekerd na je 18e: the five questions come word for word from the lesson data (check form A plus XA), the key holds the answers,
+// the pdf is A4, tagged and Dutch, and the answer to the control question 5 is not given in the teacher steps (it is tested in Route 18).
+test('terugblik-verzekerd matches the Verzekerd check, key, A4 and tagged pdf', () => {
+  const tpl = fs.readFileSync(REPO + '/tools/terugblik-verzekerd.html', 'utf8').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  const data = JSON.parse(fs.readFileSync(REPO + '/tools/lesfabriek/src/lesdata/verzekerd.json', 'utf8'));
+  const A = Object.fromEntries(data.check.A.map(q => [q.id, q]));
+  const key = tpl.split('<h2>Antwoorden</h2>')[1].split('<h2>Getallen')[0];
+  ['C1', 'C2', 'C3', 'C4', 'XA'].forEach((id, i) => {
+    const q = A[id];
+    expect(q, 'question ' + id + ' in the lesson data').toBeTruthy();
+    expect(tpl, 'prompt ' + id).toContain(q.prompt);
+    for (const [, t] of q.options) expect(tpl, 'option of ' + id).toContain(t);
+    const row = key.split('<tr>').find(r => r.startsWith('<td>' + (i + 1) + '</td>'));
+    expect(row, 'key row ' + (i + 1)).toContain('<b>' + q.correct + '</b>');
+    expect(row, 'key text ' + (i + 1)).toContain(q.options.find(o => o[0] === q.correct)[1]);
+  });
+  expect(tpl).toContain('@page{size:A4');
+  expect(tpl).not.toMatch(/[\u2013\u2014]/);
+  expect(tpl).not.toMatch(/15 januari/);
+  expect(tpl).toMatch(/Het antwoord op vraag 5 geeft u niet/);
+  expect(tpl).toContain('komt terug in Route 18; antwoord niet geven');
+  const pdf = path.join(REPO, 'docenten/terugblik-verzekerd.pdf');
+  const info = execFileSync('pdfinfo', [pdf], { encoding: 'utf8' });
+  expect(info).toMatch(/^Tagged:\s+yes$/m);
+  expect(info).toMatch(/^Page size:.*\(A4\)/m);
+  expect(fs.readFileSync(pdf).toString('latin1')).toMatch(/\/Lang \(nl\)/);
+  expect(fs.readFileSync(REPO + '/docenten/index.html', 'utf8')).toContain('docenten/terugblik-verzekerd.pdf');
+});
+
+// Punt 10 (STAND-7dec): ouders-thuis.pdf and the 21 leerdoelenkaarten are tagged, Dutch, A4 and carry the licence line in the page footer.
+test('ouders-thuis.pdf and the leerdoelenkaarten are tagged, A4 and carry the licence line', () => {
+  const files = ['ouders-thuis.pdf', ...fs.readdirSync(path.join(REPO, 'docenten')).filter(f => /^leerdoelenkaart-.*\.pdf$/.test(f)).map(f => 'docenten/' + f)];
+  expect(files.length).toBe(22);
+  const problems = [];
+  for (const f of files) {
+    const info = execFileSync('pdfinfo', [path.join(REPO, f)], { encoding: 'utf8' });
+    if (!/^Tagged:\s+yes$/m.test(info)) problems.push(f + ': not tagged');
+    if (!/^Page size:.*\(A4\)/m.test(info)) problems.push(f + ': not A4');
+    if (!/CC BY-NC-SA 4\.0/.test(pdfText(path.join(REPO, f)).replace(/\s+/g, ' '))) problems.push(f + ': no licence line');
+  }
+  expect(problems).toEqual([]);
 });

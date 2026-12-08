@@ -31,16 +31,16 @@ Address: `https://ollie0409.github.io/escape18/lessons.json`. One JSON object, U
 | `walkthrough_video` | string (URL) | The explainer video (mp4). |
 | `nibud_themes_note` | string | What `nibud_status` values mean. |
 | `curriculum_status_note` | string | What `curriculum[].status` values mean. |
-| `lessons` | array | 17 lesson objects, below. |
+| `lessons` | array | 21 lesson objects, below. |
 
 ### One lesson (`lessons[]`)
 
-All 17 lessons have every field.
+All 21 lessons have every field.
 
 | Field | Type | Meaning |
 |---|---|---|
 | `slug` | string | Id of the lesson, `[a-z0-9-]`. Folder name on the site; also in the results id `escape18-<slug>`. |
-| `status` | string | `live` for all 17. |
+| `status` | string | `live` for all 21. |
 | `title` | string | Title as shown to pupils and teachers. |
 | `url` | string (URL) | The lesson: `<site><slug>/`. Pupil start screen; see section 3 for the teacher screen. |
 | `teacher_sheet_pdf` | string (URL) | Teacher sheet: `<site><slug>/docent.pdf`. |
@@ -68,7 +68,7 @@ All 17 lessons have every field.
 
 ### Files per lesson that `lessons.json` does not list
 
-Derived from `slug`; every one exists for all 17 lessons unless stated.
+Derived from `slug`; every one exists for all 21 lessons unless stated.
 
 | Path | What |
 |---|---|

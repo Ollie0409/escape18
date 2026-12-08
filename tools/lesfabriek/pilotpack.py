@@ -301,11 +301,14 @@ def sec_checklist(L):
     h += it('Print het antwoordblad (blad 04, of de knop Print het antwoordblad op het docentenscherm). Niet op het bord zetten.')
     h += it(f'Test de link op een computer van school, via het schoolnetwerk: {L.url}/#docent. Ziet u het docentenscherm? Dan werkt het.')
     h += it(f'Reserve op papier (aanrader bij de eerste keer): Kamers op papier (leerlingen) (blad 11), {P} A4 per tweetal. Voor 15 tweetallen is dat {15*P} A4, dubbelzijdig de helft. Te veel? Print één set en kopieer alleen als de test van de link mislukt. Tweetallen schrijven op een eigen blaadje. Antwoorden (docent) (blad 05) één keer voor uzelf.')
-    h += it('<b>Dit moet:</b> zet de link in Magister, Teams of Classroom. Dan hoeft niemand hem over te typen. Let op: in "ollie0409" staat een nul.')
+    h += it(f'<b>Dit moet:</b> zet vooraf alleen de korte link zonder klascode in Magister, Teams of Classroom: {L.url}/. Let op: in "ollie0409" staat een nul. Tik pas in het lokaal op Start de les.')
     if _has('klasstrook.pdf'):
         h += it('<b>Dit moet:</b> print de exit tickets (blad 09, 2 per A4: 15 A4 voor 30 leerlingen), de klasstrook (blad 07c) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven.')
     else:
         h += it('<b>Dit moet:</b> print de exit tickets (blad 09, 8 A4 voor 30 leerlingen) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven.')
+    slip = (L.d.get('slip') or {}).get('title')  # 6 Dec 2026 (leerlingtest Route 18): the lesson needs the slips, so Dit moet
+    if slip:
+        h += it(f'<b>Dit moet:</b> print de papiertjes "{e(slip)}" (blad 10), één per leerling.')
     h += '<h2>Vlak voor de les<small>5 minuten</small></h2>'
     h += it(f'Open {L.url}/#docent op het digibord. Laat de tweetallen hun apparaat aanzetten en de link openen vóór de bel.')
     h += it('Kies Ja of Nee bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Twijfelt u? Kies Nee. De les werkt dan volledig.')
@@ -328,6 +331,8 @@ def sec_checklist(L):
     h += '</table>'
     if any('kamer 4 samen' in p.get('text', '') for p in L.plan):
         h += '<p class="small">De klas speelt alle 4 kamers; minder kamers kiezen kan niet. Haalt de klas kamer 4 niet? Doe kamer 4 bij het nabespreken samen op het bord (Naar het leerlingscherm).</p>'
+    elif any('Lees kamer 4 voor uit Kamers op papier' in p.get('text', '') for p in L.plan):  # 6 Dec 2026 (leerlingtest Route 18)
+        h += '<p class="small">De klas speelt alle 4 kamers; minder kamers kiezen kan niet. Haalt de klas kamer 4 niet? Lees kamer 4 bij het nabespreken voor uit Kamers op papier (leerlingen) (blad 11) en doe daarna het papiertje.</p>'
     h += '<h2>Na de les</h2>'
     h += it(f'Vul Hoe ging de les? in op het docentenscherm en tik op Verstuur feedback. Of gebruik de papieren evaluatie (blad 06): maak een foto en stuur die naar {EVAL}.')
     if _has('klasstrook.pdf'):
@@ -449,23 +454,51 @@ def sec_eval(L):
     return doc(L.pupil(h, 'eval'))
 
 
+# 7 Dec 2026 (audit stand 7 Dec, privacy 4): blad 07 names what is kept in the words of privacy.html#bewaart, per engine. The topic engine
+# sends the v2.10 fields (chosen letter per check question and the extra question, right in the end, room-key tries, hardest part, and the
+# teacher's second-lesson need, roles and quote question). The older engine (Je eerste maand and vmbo) sends none of those, no language, and
+# its feedback form still asks about paying (pay, decider). "Ik ga dit geven" is left out: no page sends it and privacy.html does not list it.
+# Who sees the data ("Alleen ik zie alle gegevens") and the role at Ja stay as they were (decision Olivier).
+PRIV_BEWAARD_TOPIC = ('<ul><li>Welke les, welke versie en taal; de klascode (5 tekens); een willekeurige code voor één keer spelen; het tijdstip waarop een regel binnenkomt.</li>'
+    '<li>Per vraag: het eerst gekozen antwoord (een letter of getal), goed in één keer, aantal pogingen, hint, seconden, en of het antwoord uiteindelijk goed was. '
+    'Per kamer: seconden en hoe vaak het tweetal de kamersleutel probeerde (0 tot 2). Bij het slot: seconden, slot open.</li>'
+    '<li>Start- en eindcheck: vorm A of B, welke vragen goed, de score; per vraag welke optie het tweetal koos (een letter) en of het de extra vraag is die niet in de les zit; '
+    'als het tweetal wil per vraag hoe zeker het was.</li>'
+    '<li>Als het tweetal wil: twee tikken van 1 tot 5, een onderwerp en wat het lastigst was, gekozen uit een vaste lijst.</li>'
+    '<li>Docent, alleen als die het verstuurt: het feedbackformulier (opnieuw geven, hoeveel gebruikt, aantal leerlingen, minuten, twee vakken vrije tekst, wat de docent nodig heeft om de les '
+    'een tweede keer te geven en welke functies op school de les ook zouden willen, allebei uit een vaste lijst, en of Olivier later per e-mail mag vragen om een zin als citaat te gebruiken; '
+    'e-mailadressen en telefoonnummers worden weggehaald) met de klascode erbij, ook na Nee. Bij Ja ook dat de les start en of die op hetzelfde apparaat al eerder gestart is.</li></ul>')
+PRIV_BEWAARD_OLD = ('<ul><li>Welke les en welke versie; de klascode (5 tekens); een willekeurige code voor één keer spelen; het tijdstip waarop een regel binnenkomt.</li>'
+    '<li>Per vraag: het eerst gekozen antwoord (een letter of getal), goed in één keer, aantal pogingen, hint, seconden. Per kamer en bij het slot: seconden, slot open.</li>'
+    '<li>Start- en eindcheck: vorm A of B, welke vragen goed, de score; als het tweetal wil per vraag hoe zeker het was.</li>'
+    '<li>Als het tweetal wil: twee tikken van 1 tot 5 en een onderwerp uit een vaste lijst.</li>'
+    '<li>Docent, alleen als die het verstuurt: het feedbackformulier (opnieuw geven, hoeveel gebruikt, aantal leerlingen, minuten, twee vakken vrije tekst, of de school voor extra\'s zou willen '
+    'betalen en wie dat beslist, en of Olivier later per e-mail mag vragen om een zin als citaat te gebruiken; e-mailadressen en telefoonnummers worden weggehaald) met de klascode erbij, ook na Nee. '
+    'Bij Ja ook dat de klastimer start, met de gekozen kamers, en of de les op hetzelfde apparaat al eerder gestart is.</li></ul>')
 PRIV = '''<p>Een docent van uw school gaat de les {T} van Escape 18 geven. Hieronder staat wat er wel en niet wordt verzameld. Het volgt de privacyverklaring op {S}/privacy.html. Dit is geen juridisch advies. Punten met <span class="fg">FG CHECK</span> zijn voor uw privacy officer om te controleren.</p>
 <h2>Wat het is</h2><p>Een gratis online les van {M} minuten (een escape room) in de browser. Geen account, geen inlog, geen namen. Gemaakt door mij, Olivier Runge, student aan de Erasmus Universiteit Rotterdam, met hulp van AI (Claude). Escape 18 is geen bedrijf of stichting. Verwerkingsverantwoordelijke (AVG art. 4 lid 7) ben ik als persoon. <span class="fg">FG CHECK</span></p>
 <h2>De docent kiest Ja of Nee</h2><p>Op het docentenscherm kiest de docent bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Ja of Nee. Er is geen standaardkeuze. Nee: er wordt niets verstuurd uit die klas; de les werkt volledig. De klascode is dan 5 cijfers. Een leerlingscherm met zo'n code stuurt niets. Zonder klascode en op papier wordt ook niets verstuurd.</p>
-<h2>Wat bij Ja wordt bewaard</h2><ul><li>Welke les, welke versie en taal; de klascode (5 tekens); een willekeurige code voor één keer spelen; het tijdstip waarop een regel binnenkomt.</li><li>Per vraag: het eerst gekozen antwoord (een letter of getal), goed in één keer, aantal pogingen, hint, seconden. Per kamer en bij het slot: seconden, slot open.</li><li>Start- en eindcheck: vorm A of B, welke vragen goed, de score; als het tweetal wil per vraag hoe zeker het was.</li><li>Als het tweetal wil: twee tikken van 1 tot 5 en een onderwerp uit een vaste lijst.</li><li>Docent, alleen als die het verstuurt: het feedbackformulier (opnieuw geven, hoeveel gebruikt, aantal leerlingen, minuten en twee vakken vrije tekst; e-mailadressen en telefoonnummers worden weggehaald) met de klascode erbij, ook na Nee. En "Ik ga dit geven" (les, wanneer ongeveer, niveau). Bij Ja ook dat de les start en of die op hetzelfde apparaat al eerder gestart is.</li></ul>
+<h2>Wat bij Ja wordt bewaard</h2>{BEWAARD}
 <h2>Wat nooit wordt bewaard</h2><p>Namen of e-mailadressen van leerlingen, tekst die leerlingen typen, IP-adres, soort apparaat of browser.</p>
 <h2>Waar, wie, hoe lang</h2><ul><li>In een Google Sheet in mijn gratis, persoonlijke Google-account (Olivier Runge), niet in een betaald zakelijk account (Google Workspace). Voor zo'n gratis account sluit Google geen verwerkersovereenkomst; Google houdt zich daarbij aan zijn eigen privacyverklaring. Alleen ik zie alle gegevens. Ik krijg elke week een mail met aantallen, de lastigste vragen en de feedback van docenten. Google is de host en krijgt bij het versturen technisch het IP-adres van de verbinding, en wat een browser bij elk verzoek meestuurt; ik bewaar en zie dat niet. Waar Google de gegevens opslaat, heb ik niet vastgesteld. De website staat op GitHub Pages; GitHub ziet het IP-adres van wie een pagina opent. <span class="fg">FG CHECK</span></li><li>Verwijderd uiterlijk op 31 augustus 2027. Ik verwijder met de hand; het gaat niet automatisch. <span class="fg">FG CHECK</span></li><li>De samenvatting van een klas kan iedereen opvragen die de klascode kent. Er staat geen naam in en niets over één leerling.</li><li>Op het apparaat van een tweetal blijft de voortgang tot een uur bruikbaar, zodat het verder kan na een storing. Dat wordt niet verstuurd. Bij Ja staat wat nog niet verstuurd is in de browser, tot het verstuurd is. Het apparaat van de docent onthoudt bij Ja welke les is gestart en wanneer; wissen kan met de knop Vergeet dit apparaat. Het docentenscherm onthoudt ook 3 uur lang de klascode, de keuze Ja of Nee en de klastimer; Nieuwe klascode wist dat.</li><li>Op papier: exit tickets en de evaluatie hebben geen naam. Stuurt de docent een foto van de evaluatie per mail, dan zie ik wel van wie de mail komt.</li></ul>
 <div class="box"><b>Voor uw privacy officer</b> <span class="fg">FG CHECK</span><ol><li>De privacyverklaring zegt: Escape 18 (Olivier Runge) is zelf verwerkingsverantwoordelijke voor de antwoorden die een klas deelt (AVG art. 4 lid 7): Escape 18 bepaalt welke gegevens, waarvoor (de lessen verbeteren) en hoe lang (tot uiterlijk 31 augustus 2027). De school geeft geen opdracht en levert geen gegevens. Bewaard worden alleen antwoorden met een willekeurige klascode, een willekeurige code per tweetal en het tijdstip. Dat zijn gepseudonimiseerde gegevens; Escape 18 behandelt ze als persoonsgegevens. Escape 18 is dus geen verwerker van de school en sluit geen verwerkersovereenkomst; het Privacyconvenant geldt hier niet (convenant 4.0, art. 2 lid 3). Bij Nee wordt er niets verstuurd. Klopt dat voor uw school?</li><li>Grondslag: gerechtvaardigd belang (de lessen beter maken), zo staat het in de privacyverklaring. Verwerkingsverantwoordelijke is Olivier Runge. Er wordt geen toestemming per leerling gevraagd; de docent kiest voor de hele klas.</li><li>Is een informatiebrief aan leerlingen en ouders nodig of genoeg? In dit pakket zit een voorbeeld (blad 08). Wil een leerling niet delen, dan is Nee voor de hele klas de enige manier.</li><li>Gebruik van Google als host (mogelijk opslag buiten de EU), en de bewaartermijn hierboven.</li><li>Inzage en wissen: er staat geen naam bij de gegevens, dus ik kan niet opzoeken wat van één leerling is. De regels van één klas kan ik wel opzoeken en wissen met de klascode. Bewaar de klascode als u dat wilt kunnen vragen. Klachten kunnen naar de Autoriteit Persoonsgegevens.</li><li>Contact voor privacyvragen: {P}.</li></ol></div>
 <p><b>Twijfelt u?</b> Laat de docent Nee kiezen. Dan wordt er niets verstuurd en werkt de les hetzelfde.</p><p>Olivier Runge, Escape 18</p>'''
 
+# 7 Dec 2026 (audit stand 7 Dec, privacy 3 and 4): the letter (blad 08) says "zonder namen en zonder antwoorden per tweetal" and, for the topic
+# engine, names the pupil fields of privacy.html#bewaart in its words: per check question the chosen letter and whether it is the extra
+# question, whether the answer was right in the end, the room-key tries (0 to 2) and the hardest part. The older engine (Je eerste maand and
+# its vmbo version, built from a stand-in Lesson) does not send those fields, so its letter keeps the old list. "Alleen ik kan alle gegevens
+# zien" is unchanged (decision Olivier, privacy 11).
+INFO_JA_OLD = '<p><b>Ja:</b> ik krijg per tweetal, zonder naam: welk antwoord jullie eerst kozen (een letter of een getal), of het in één keer goed was, hoe vaak jullie het probeerden, of jullie een hint namen, hoeveel seconden een vraag en een kamer duurden, of het slot openging, en welke vragen van de start- en eindcheck goed waren. Als jullie willen ook: twee tikken van 1 tot 5 (hoe leuk, hoeveel geleerd), een onderwerp voor een volgende les en hoe zeker jullie waren. Daarbij staan de naam van de les, de klascode en een willekeurige code voor die ene keer spelen.</p>'
+INFO_JA_TOPIC = '<p><b>Ja:</b> ik krijg per tweetal, zonder naam: welk antwoord jullie eerst kozen (een letter of een getal), of het in één keer goed was, hoe vaak jullie het probeerden, of jullie een hint namen, of het antwoord uiteindelijk goed was, hoeveel seconden een vraag en een kamer duurden, hoe vaak jullie de kamersleutel probeerden (0 tot 2), of het slot openging, en welke vragen van de start- en eindcheck goed waren. Per checkvraag ook welke optie jullie kozen (een letter) en of het de extra vraag is die niet in de les zit. Als jullie willen ook: twee tikken van 1 tot 5 (hoe leuk, hoeveel geleerd), een onderwerp voor een volgende les en wat het lastigst was (allebei gekozen uit een vaste lijst), en hoe zeker jullie waren. Daarbij staan de naam van de les, de klascode en een willekeurige code voor die ene keer spelen.</p>'
 INFO = '''<div class="meta"><div>School:</div><div>Klas:</div><div>Datum van de les:</div></div>
 <p>Binnenkort krijg je in de klas de les {T}. {LEAD} Het is een escape room van {M} minuten. Je werkt met een klasgenoot op één scherm. De mensen en documenten zijn verzonnen. De regels zijn echt.</p>
 <p>Ik ben Olivier Runge, student aan de Erasmus Universiteit Rotterdam. Ik heb de les gemaakt, met hulp van AI (Claude). De les is gratis. De eerste scholen geven de lessen in december en januari. Er is nog geen onderzoek naar het effect.</p>
 <h2>Geen account, geen naam</h2><p>Je logt nergens in. Je typt geen naam in. Je docent geeft een klascode van 5 tekens. Die staat op het bord.</p>
-<h2>Je docent kiest: Ja of Nee</h2><p><b>Nee:</b> er wordt niets verstuurd uit de klas. De les werkt precies hetzelfde.</p><p><b>Ja:</b> ik krijg per tweetal, zonder naam: welk antwoord jullie eerst kozen (een letter of een getal), of het in één keer goed was, hoe vaak jullie het probeerden, of jullie een hint namen, hoeveel seconden een vraag en een kamer duurden, of het slot openging, en welke vragen van de start- en eindcheck goed waren. Als jullie willen ook: twee tikken van 1 tot 5 (hoe leuk, hoeveel geleerd), een onderwerp voor een volgende les en hoe zeker jullie waren. Daarbij staan de naam van de les, de klascode en een willekeurige code voor die ene keer spelen.</p>
+<h2>Je docent kiest: Ja of Nee</h2><p><b>Nee:</b> er wordt niets verstuurd uit de klas. De les werkt precies hetzelfde.</p>{JA}
 <h2>Wat ik nooit krijg</h2><ul><li>Namen of e-mailadressen.</li><li>Tekst die je zelf typt, zoals je plan aan het eind. Dat blijft op het scherm.</li><li>Je IP-adres, je soort apparaat of je browser.</li></ul>
 <h2>Waar en hoe lang</h2><p>De gegevens staan in een Google Sheet in mijn gratis, persoonlijke Google-account. Alleen ik kan alle gegevens zien. Google is de host en krijgt bij het versturen technisch het IP-adres van de verbinding. Ik bewaar dat adres niet en zie het ook niet. De website staat op GitHub Pages; GitHub ziet het IP-adres van wie een pagina opent. Ik verwijder alles uiterlijk op 31 augustus 2027.</p>
-<p>Je docent ziet na de les alleen een samenvatting van de hele klas, nooit wat één tweetal antwoordde. Wie de klascode kent, kan die samenvatting ook opvragen. Er staat geen naam in. Het apparaat onthoudt tijdens de les waar jullie waren, zodat je verder kunt na een storing. Dat wordt niet verstuurd.</p>
+<p>Je docent ziet na de les alleen een samenvatting van de hele klas, zonder namen en zonder antwoorden per tweetal. Wie de klascode kent, kan die samenvatting ook opvragen. Er staat geen naam in. Het apparaat onthoudt tijdens de les waar jullie waren, zodat je verder kunt na een storing. Dat wordt niet verstuurd.</p>
 <p>Wil je zien wat er van je klas bewaard is, iets laten verbeteren of wissen, of bezwaar maken? Mail mij met de klascode en de datum van de les (vraag die aan je docent). Een klacht kan ook bij de Autoriteit Persoonsgegevens.</p>
 <p>Vul je op papier een exit ticket in? Daar staat geen naam op. Het blijft bij je docent. Je docent telt de kruisjes en kan alleen de aantallen aan mij doorgeven.</p>
 <div class="box"><b>Liever niet delen?</b> Zeg het tegen de docent vóór de les. Dan kan de docent Nee kiezen voor de klas. Je doet gewoon mee.</div>
@@ -474,12 +507,14 @@ INFO = '''<div class="meta"><div>School:</div><div>Klas:</div><div>Datum van de 
 
 def sec_priv(L):
     h = head('Voor de school', 'Privacy in het kort', f'Voor de schoolleiding en de privacy officer (FG) · les {e(L.title)}', None)
-    return doc('<style>body{font-size:8.9pt;line-height:1.25}</style>' + h + PRIV.format(T=e(L.title), S=SITE, M=L.total, C=CONTACT, P=PCONTACT))
+    bw = PRIV_BEWAARD_TOPIC if isinstance(L, Lesson) else PRIV_BEWAARD_OLD  # only the topic engine sends the v2.10 fields
+    return doc('<style>body{font-size:8.7pt;line-height:1.25}</style>' + h + PRIV.format(T=e(L.title), S=SITE, M=L.total, C=CONTACT, P=PCONTACT, BEWAARD=bw))
 
 
 def sec_info(L):
     h = head('Informatie', 'Informatie over de les', f'{e(L.title)} · voor leerlingen en hun ouders of verzorgers', None)
-    return doc(L.pupil(h, 'info') + INFO.format(T=e(L.title), LEAD=e(L.d['lead']), S=SITE, M=L.total, C=CONTACT, P=PCONTACT))
+    ja = INFO_JA_TOPIC if isinstance(L, Lesson) else INFO_JA_OLD  # only the topic engine sends the v2.10 fields
+    return doc(L.pupil(h, 'info') + INFO.format(T=e(L.title), LEAD=e(L.d['lead']), S=SITE, M=L.total, C=CONTACT, P=PCONTACT, JA=ja))
 
 
 def sec_exit(L):

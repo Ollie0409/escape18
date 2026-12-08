@@ -11,7 +11,12 @@ let BASE = local ? 'http://127.0.0.1:8590/escape18/' : args.shift(); const slugs
 if (local) { const { startServer } = await import('./lib.mjs'); await startServer(8590); }
 const ALLOWED = new RegExp('^' + BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/escape18\\\/$/, '') );
 const fails = [], notes = []; const bad = (s, m) => { fails.push(`[${s}] ${m}`); console.log('NO-GO', s, m); }; const ok = (s, m) => console.log('ok   ', s, m);
-const b = await chromium.launch({ channel: 'chrome' });
+// Google never gets a request from this browser. The mock answers routed requests; a request the routes miss (fetch keepalive on
+// pagehide is not intercepted by Playwright) goes through this PAC file to a dead proxy instead of the live backend. 7 Dec 2026: every
+// 'blocked' run wrote a real teacher_start to the live Sheet. Other hosts keep the usual way (the https_proxy of the machine, or DIRECT).
+const up = (process.env.https_proxy || process.env.HTTPS_PROXY || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^.*@/, '');
+const pac = 'function FindProxyForURL(u,h){if(h==="script.google.com"||dnsDomainIs(h,".googleusercontent.com"))return "PROXY 127.0.0.1:9";return "' + (up ? 'PROXY ' + up : 'DIRECT') + '";}';
+const b = await chromium.launch({ channel: 'chrome', args: ['--proxy-pac-url=data:application/x-ns-proxy-autoconfig;base64,' + Buffer.from(pac).toString('base64')] });
 async function ctx(mode, backend = newBackend()) { const c = await b.newContext({ viewport: { width: 1366, height: 768 }, locale: 'nl-NL' }); const mock = await installGoogleMock(c, { backend, mode });
   const foreign = []; await c.route(u => !u.href.startsWith(BASE.replace(/escape18\/$/, '')) && !GOOGLE.test(u.href) && !/^(data|blob|about):/.test(u.href), r => { foreign.push(r.request().url()); r.abort(); });
   const errs = []; c.on('page', p => { p.on('pageerror', e => errs.push(e.message.slice(0, 150))); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) errs.push(m.text().slice(0, 150)); }); });
