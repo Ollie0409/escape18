@@ -220,5 +220,40 @@
   "build": "veilig-op-stage-20261207-98fa6f8-e28afa1",
   "data_sha1": "98fa6f8e4af92027e6add42bc0a0b72ca38ec85d",
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
+ },
+ "g/voorne-aan-zee/eerste-bijbaan-mbo": {
+  "engine": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+  "edition": "voorne-aan-zee",
+  "build": "eerste-bijbaan-mbo-20261206-f40ab04-e35296c",
+  "data_sha1": "f40ab04c54c71910db8280867f92f18bee60e9f9",
+  "engine_sha1": "35296c5d3148fc3a2d12aae5d7f23bcd7724cd5a"
+ },
+ "g/voorne-aan-zee/op-kamers": {
+  "engine": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+  "edition": "voorne-aan-zee",
+  "build": "op-kamers-20261206-6f56a92-e35296c",
+  "data_sha1": "6f56a92bde4717e1a1127030ac9f6971ae4d6045",
+  "engine_sha1": "35296c5d3148fc3a2d12aae5d7f23bcd7724cd5a"
+ },
+ "g/voorne-aan-zee/rekening-blijft-liggen": {
+  "engine": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+  "edition": "voorne-aan-zee",
+  "build": "rekening-blijft-liggen-20261206-7618267-e35296c",
+  "data_sha1": "7618267d49931536c98a18fc198cdf19d47e40f8",
+  "engine_sha1": "35296c5d3148fc3a2d12aae5d7f23bcd7724cd5a"
+ },
+ "g/voorne-aan-zee/studiefinanciering-mbo": {
+  "engine": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+  "edition": "voorne-aan-zee",
+  "build": "studiefinanciering-mbo-20261206-2101e56-e35296c",
+  "data_sha1": "2101e562e5d832a21f3a063f1fab45aa2a0ff60c",
+  "engine_sha1": "35296c5d3148fc3a2d12aae5d7f23bcd7724cd5a"
+ },
+ "g/voorne-aan-zee/verzekerd": {
+  "engine": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+  "edition": "voorne-aan-zee",
+  "build": "verzekerd-20261206-7de0538-e35296c",
+  "data_sha1": "7de0538f082c3488c3897b7a586433abec16b395",
+  "engine_sha1": "35296c5d3148fc3a2d12aae5d7f23bcd7724cd5a"
  }
 }
