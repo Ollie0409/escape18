@@ -15,19 +15,19 @@
     "options": [
      [
       "a",
-      "€ 48: de rente van een jaar"
+      "€ 48"
      ],
      [
       "b",
-      "€ 4: een twaalfde deel"
+      "€ 4"
      ],
      [
       "c",
-      "€ 0: rood staan kost niets"
+      "€ 0"
      ],
      [
       "d",
-      "€ 24: de rente van een half jaar"
+      "€ 24"
      ]
     ],
     "correct": "b"
@@ -133,19 +133,19 @@
     "options": [
      [
       "a",
-      "€ 0: rood staan kost niets"
+      "€ 0"
      ],
      [
       "b",
-      "€ 96: de rente van een jaar"
+      "€ 96"
      ],
      [
       "c",
-      "€ 8: een twaalfde deel"
+      "€ 8"
      ],
      [
       "d",
-      "€ 48: de rente van een half jaar"
+      "€ 48"
      ]
     ],
     "correct": "c"
@@ -1201,13 +1201,13 @@
     "from": 0,
     "to": 2,
     "title": "Klassikale start",
-    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is rood staan? Wat kost een lening? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet."
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is rood staan? Wat kost een lening? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
    },
    {
     "from": 2,
     "to": 4,
     "title": "Uitleg en inloggen",
-    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Vraag niemand of hij rood staat of leent. Deel de papiertjes \"Mijn leencheck\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+    "text": "Zet vooraf de link in Magister. Start de les pas in het lokaal. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Vraag niemand of hij rood staat of leent. Deel de papiertjes \"Mijn leencheck\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
    },
    {
     "from": 4,
@@ -1258,7 +1258,7 @@
    "een digibord of beamer",
    "1 papiertje \"Mijn leencheck\" per leerling (vooraf geprint, als u het gebruikt)"
   ],
-  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "tip": "Na twee foute antwoorden gaan de antwoorden op slot: de les stuurt het tweetal terug naar de tekst en geeft het goede antwoord pas na 8 seconden vrij. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
   "care": [
    "Sommige leerlingen of hun ouders hebben schulden of geldzorgen. Vraag niet naar eigen ervaringen of naar het geld thuis. Praat alleen over het verhaal van Jesse.",
    "Vertelt een leerling toch iets over schulden? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor, de zorgcoördinator of Geldfit. Is het dringend, zoals geen eten of stroom? Meld het dezelfde dag bij de zorgcoördinator.",
@@ -1399,7 +1399,7 @@
      "**6474**"
     ]
    ],
-   "after": "Start- en eindcheck vorm A: A1 € 4: een twaalfde deel; A2 Lening Y: het JKP is lager dan bij X; A3 Je kunt minder lenen voor een huis; A4 De aanbieder meteen bellen of mailen. Vorm B: B1 € 8: een twaalfde deel; B2 Lening X: het JKP is lager dan bij Y; B3 Ze kan minder lenen voor een huis; B4 De aanbieder meteen bellen of mailen.",
+   "after": "Start- en eindcheck vorm A: A1 € 4; A2 Lening Y: het JKP is lager dan bij X; A3 Je kunt minder lenen voor een huis; A4 De aanbieder meteen bellen of mailen. Vorm B: B1 € 8; B2 Lening X: het JKP is lager dan bij Y; B3 Ze kan minder lenen voor een huis; B4 De aanbieder meteen bellen of mailen.",
    "format": "text"
   }
  },

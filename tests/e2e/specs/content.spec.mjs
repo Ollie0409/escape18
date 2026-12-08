@@ -448,6 +448,38 @@ test('mbo: page lists exactly the mbo-tagged lessons, is in the sitemap and link
 });
 
 // Added 4 Dec 2026: the counts in the lessons-page lede must match the audience tags (it said 7 overlap while 10 lessons had both tags).
+// 7 Dec 2026 (audit Doelgroepen 7, 8, 11, 12, 14, 19): honest niveau 2 claim, blokplan, law link, OER.
+test('mbo: niveau 2 zin, blokplan, wetlink, jaartal en OER in de faq', async ({ page, request }) => {
+  await page.goto(SITE() + 'mbo.html');
+  const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+  expect(t).toContain('De Leeshulp maakt de letters groter en leest voor; de tekst zelf wordt er niet eenvoudiger van.');
+  expect(t).not.toContain('bruikbaar op niveau 2');
+  const J = JSON.parse(fs.readFileSync(path.join(REPO, 'lessons.json'), 'utf8')).lessons;
+  for (const s of ['maandbudget', 'bankzaken', 'kopen-onder-druk']) {
+    const l = J.find(x => x.slug === s);
+    expect(l.leerjaren, s).toContain('mbo niveau 2-4');
+    expect(t, s).toContain(l.title);
+  }
+  expect(t).toContain('Voor entree zijn de lessen niet bedoeld.');
+  expect(t).toContain('Escape 18 dekt vooral de economische dimensie');
+  // blokplan: the escape is 22 minutes and stops at minute 28 in the mbo lessons
+  for (const s of ['eerste-bijbaan-mbo', 'studiefinanciering-mbo']) {
+    const h = fs.readFileSync(path.join(REPO, s, 'index.html'), 'utf8');
+    expect(h, s).toContain('"minutes":22');
+    expect(h, s).toMatch(/"from":6,"to":28,"title":"Escape"/);
+  }
+  expect(t).toContain('De escape zelf duurt 22 minuten');
+  expect(t).toContain('50 minuten');
+  expect(t).toContain('90 minuten');
+  expect(t).toContain('Bbl: één les in de eerste en één in de laatste schoolweek.');
+  expect(t).toContain('het wetsvoorstel gaat uit van 2027-2028');
+  await expect(page.locator('main a[href="https://wetten.overheid.nl/BWBR0027963"]')).toHaveCount(1);
+  await page.goto(SITE() + 'faq.html');
+  const q = page.locator('details', { has: page.locator('summary', { hasText: 'Past het in het PTA of het LOB-plan?' }) });
+  await expect(q).toContainText('PTA of het OER');
+  for (const f of ['mbo.html', 'faq.html']) expect(fs.readFileSync(path.join(REPO, f), 'utf8'), f).not.toMatch(/[\u2013\u2014]/);
+});
+
 test('lessen: lede counts match the havo/vwo and mbo tags', async ({ page }) => {
   await page.goto(SITE() + 'lessen.html');
   const tags = await page.$$eval('li.cat-card', cs => cs.map(c => ' ' + c.getAttribute('data-doel') + ' '));
@@ -509,7 +541,8 @@ test('audit-site: voorwaarden.html and ict-test.html are in the sitemap, linked,
 });
 
 test('audit-site: hreflang is absolute, has x-default and is reciprocal', async () => {
-  const pages = HTML.filter(f => /<link rel="alternate" hreflang=/.test(fs.readFileSync(f, 'utf8')));
+  // les/<slug>.html (7 Dec 2026) is checked in audit-seo.spec.mjs: its en partner en/<slug>/ comes from the lesson factory and has no return tags yet
+  const pages = HTML.filter(f => !rel(f).startsWith('les/') && /<link rel="alternate" hreflang=/.test(fs.readFileSync(f, 'utf8')));
   expect(pages.length).toBe(14);
   const alt = f => Object.fromEntries([...fs.readFileSync(f, 'utf8').matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]));
   const toFile = u => path.join(REPO, u.slice(LIVE.length) + (u.endsWith('/') || u === LIVE ? 'index.html' : ''));
@@ -606,4 +639,47 @@ test('terugblik-route-18 matches the Route 18 check (prompts, options, answers)'
     expect(tpl, 'prompt ' + id).toContain(JSON.parse('"' + m[1] + '"'));
     for (const [, t] of JSON.parse(m[2])) expect(tpl, 'option of ' + id).toContain(t);
   }
+});
+
+// Terugblik Verzekerd na je 18e: the five questions come word for word from the lesson data (check form A plus XA), the key holds the answers,
+// the pdf is A4, tagged and Dutch, and the answer to the control question 5 is not given in the teacher steps (it is tested in Route 18).
+test('terugblik-verzekerd matches the Verzekerd check, key, A4 and tagged pdf', () => {
+  const tpl = fs.readFileSync(REPO + '/tools/terugblik-verzekerd.html', 'utf8').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  const data = JSON.parse(fs.readFileSync(REPO + '/tools/lesfabriek/src/lesdata/verzekerd.json', 'utf8'));
+  const A = Object.fromEntries(data.check.A.map(q => [q.id, q]));
+  const key = tpl.split('<h2>Antwoorden</h2>')[1].split('<h2>Getallen')[0];
+  ['C1', 'C2', 'C3', 'C4', 'XA'].forEach((id, i) => {
+    const q = A[id];
+    expect(q, 'question ' + id + ' in the lesson data').toBeTruthy();
+    expect(tpl, 'prompt ' + id).toContain(q.prompt);
+    for (const [, t] of q.options) expect(tpl, 'option of ' + id).toContain(t);
+    const row = key.split('<tr>').find(r => r.startsWith('<td>' + (i + 1) + '</td>'));
+    expect(row, 'key row ' + (i + 1)).toContain('<b>' + q.correct + '</b>');
+    expect(row, 'key text ' + (i + 1)).toContain(q.options.find(o => o[0] === q.correct)[1]);
+  });
+  expect(tpl).toContain('@page{size:A4');
+  expect(tpl).not.toMatch(/[\u2013\u2014]/);
+  expect(tpl).not.toMatch(/15 januari/);
+  expect(tpl).toMatch(/Het antwoord op vraag 5 geeft u niet/);
+  expect(tpl).toContain('komt terug in Route 18; antwoord niet geven');
+  const pdf = path.join(REPO, 'docenten/terugblik-verzekerd.pdf');
+  const info = execFileSync('pdfinfo', [pdf], { encoding: 'utf8' });
+  expect(info).toMatch(/^Tagged:\s+yes$/m);
+  expect(info).toMatch(/^Page size:.*\(A4\)/m);
+  expect(fs.readFileSync(pdf).toString('latin1')).toMatch(/\/Lang \(nl\)/);
+  expect(fs.readFileSync(REPO + '/docenten/index.html', 'utf8')).toContain('docenten/terugblik-verzekerd.pdf');
+});
+
+// Punt 10 (STAND-7dec): ouders-thuis.pdf and the 21 leerdoelenkaarten are tagged, Dutch, A4 and carry the licence line in the page footer.
+test('ouders-thuis.pdf and the leerdoelenkaarten are tagged, A4 and carry the licence line', () => {
+  const files = ['ouders-thuis.pdf', ...fs.readdirSync(path.join(REPO, 'docenten')).filter(f => /^leerdoelenkaart-.*\.pdf$/.test(f)).map(f => 'docenten/' + f)];
+  expect(files.length).toBe(22);
+  const problems = [];
+  for (const f of files) {
+    const info = execFileSync('pdfinfo', [path.join(REPO, f)], { encoding: 'utf8' });
+    if (!/^Tagged:\s+yes$/m.test(info)) problems.push(f + ': not tagged');
+    if (!/^Page size:.*\(A4\)/m.test(info)) problems.push(f + ': not A4');
+    if (!/CC BY-NC-SA 4\.0/.test(pdfText(path.join(REPO, f)).replace(/\s+/g, ' '))) problems.push(f + ': no licence line');
+  }
+  expect(problems).toEqual([]);
 });

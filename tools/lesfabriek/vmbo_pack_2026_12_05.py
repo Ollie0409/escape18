@@ -3,16 +3,18 @@
 Deel A: cover, divider, 01 lesplan (= the docentblad, vmbo_docentpdf.py), 02 checklist, 03 lesplan from the teacher screen (t-print),
 04 antwoordblad (t-sheet-print, always on page 9 as the Lesdag link expects; evaluation and privacy fill up to it), 05 evaluatie,
 06 privacy; Deel B: divider, 07 informatiebrief, 08 exit tickets, 09 kaart voor thuis (t-home-print), 10 Kamers op papier (t-paper-print).
-Generic sections come from pilotpack.py with a small stand-in for its Lesson class. Needs the repo served at BASE.
+Generic sections come from pilotpack.py with a small stand-in for its Lesson class. The lesson page is opened at its site address
+(BASE, https://ollie0409.github.io/escape18/...) and served from the repo by Playwright routing, so nothing leaves the machine and the
+engine prints show the site address, not a local one (7 Dec 2026: the 4 Dec pack printed the address of the local build server on its answer sheet).
 Usage: vmbo_pack_2026_12_05.py <repo>"""
-import sys, os, json, tempfile, types, html
+import sys, os, json, tempfile, types, html, urllib.parse
 from pypdf import PdfReader, PdfWriter
 from playwright.sync_api import sync_playwright
 import pilotpack as P
 import checklist as C
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BASE = os.environ.get('PP_BASE', 'http://127.0.0.1:8766')
+BASE = 'https://' + P.SITE  # the site address; requests to it are answered from REPO (serve below), every other request is refused
 SLUG = 'je-eerste-maand-vmbo'
 URL = f'{P.SITE}/{SLUG}'
 e = lambda s: html.escape(str(s), quote=False)
@@ -55,10 +57,23 @@ CHECK = f'''<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Ch
 </body></html>'''
 
 
+
+def serve(route):
+    """Answer a request to the site address with the file from the repository (index.html for a folder), 404 when there is none."""
+    path = urllib.parse.unquote(urllib.parse.urlsplit(route.request.url).path)
+    rel = path[len('/escape18'):] if path.startswith('/escape18') else path
+    f = os.path.normpath(os.path.join(os.path.abspath(REPO), rel.lstrip('/') + ('index.html' if rel.endswith('/') or rel == '' else '')))
+    if f.startswith(os.path.abspath(REPO) + os.sep) and os.path.isfile(f): route.fulfill(path=f)
+    else: route.fulfill(status=404, body='')
+
+
 def main():
     td = tempfile.mkdtemp(prefix='pp-vmbo-')
     with sync_playwright() as pw:
-        br = pw.chromium.launch(); pg = br.new_page(viewport={'width': 1280, 'height': 900})
+        br = pw.chromium.launch(); ctx = br.new_context(viewport={'width': 1280, 'height': 900})
+        ctx.route('**/*', lambda r: r.abort())  # registered first, so it only handles what serve does not
+        ctx.route(BASE + '/**', serve)
+        pg = ctx.new_page()
         pg.add_init_script('window.E18_TEST_NO_READ_GATE=true')
         pg.goto(f'{BASE}/{SLUG}/#docent'); pg.wait_for_timeout(1500)
         pg.evaluate('window.print=()=>{}')

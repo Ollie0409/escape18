@@ -1098,13 +1098,13 @@
     "from": 0,
     "to": 2,
     "title": "Klassikale start",
-    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is een BSN? Waarvoor heb je DigiD nodig? Vraag niet naar eigen papieren of verblijfsstatus. Schrijf kort op het bord wat de klas al weet."
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is een BSN? Waarvoor heb je DigiD nodig? Vraag niet naar eigen papieren of verblijfsstatus. Schrijf kort op het bord wat de klas al weet. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
    },
    {
     "from": 2,
     "to": 4,
     "title": "Uitleg en inloggen",
-    "text": "Zet de link en de klascode al op het bord voordat de les begint. Zeg: de mensen, de gemeente, de bank en de nummers zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Wijs op de knop Leeshulp. Deel de papiertjes \"Mijn papieren\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+    "text": "Zet vooraf de link in Magister. Start de les pas in het lokaal. Zeg: de mensen, de gemeente, de bank en de nummers zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Wijs op de knop Leeshulp. Deel de papiertjes \"Mijn papieren\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
    },
    {
     "from": 4,
@@ -1154,7 +1154,7 @@
    "een digibord of beamer",
    "1 papiertje \"Mijn papieren\" per leerling (vooraf geprint, als u het gebruikt)"
   ],
-  "tip": "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller. Geef bij de ISK gerust meer tijd of laat tweetallen na 2 kamers stoppen.",
+  "tip": "Na twee foute antwoorden gaan de antwoorden op slot: de les stuurt het tweetal terug naar de tekst en geeft het goede antwoord pas na 8 seconden vrij. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller. Geef bij de ISK gerust meer tijd of laat tweetallen na 2 kamers stoppen.",
   "care": [
    "Niet elke leerling heeft al een BSN, een adres bij de gemeente of een verblijfsdocument. Vraag niet naar papieren of verblijfsstatus. Praat alleen over Amir.",
    "Asielzoekers in een COA-locatie staan niet altijd al in de BRP. Dan hebben ze nog geen BSN en kunnen ze nog geen DigiD aanvragen. Zeg: dit is voor later, of vraag het aan je begeleider.",

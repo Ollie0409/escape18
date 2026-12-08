@@ -404,7 +404,7 @@ EN += [  # frame and UI lines of the lesson (coverage run 4 Dec)
  ["^Kamer (\\d)$", "Room {1}"], ["^Kamer (\\d) · jouw cijfer (\\d)$", "Room {1} · your digit {2}"], ["^(\\d) aangetikt$", "{1} tapped"],
  ["(al geprobeerd)", "(already tried)"], ["Je eerste maand als 18-jarige", "Your first month at 18"],
  ["^De les · met z'n tweeën · ongeveer (\\d+) minuten$", "The lesson · in pairs · about {1} minutes"],
- ["Het slot is open!. De klok staat stil. Nog de eindcheck: dezelfde vragen als bij de start.", "The lock is open! The clock has stopped. Now the end check: the same questions as at the start."],
+ ["Het slot is open!. De klok staat stil. Nog de eindcheck: nieuwe vragen over dezelfde regels.", "The lock is open! The clock has stopped. Now the end check: new questions about the same rules."],
  ["Zin met een opdracht", "Sentence with a task"], ["Doorgeven hoe je betaalt", "Saying how you pay"], ["Eerst regelen", "Arrange first"],
  ["Zelf premie vanaf", "Paying the premium yourself from"], ["Ontbrekende dienst", "Missing shift"], ["Goed brutoloon", "Correct gross pay"],
  ["Goed vakantiegeld", "Correct holiday pay"], ["Goed nettoloon", "Correct net pay"], ["Signalen van oplichting", "Signs of fraud"], ["Wat je doet", "What you do"],
