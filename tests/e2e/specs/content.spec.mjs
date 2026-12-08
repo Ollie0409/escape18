@@ -448,6 +448,38 @@ test('mbo: page lists exactly the mbo-tagged lessons, is in the sitemap and link
 });
 
 // Added 4 Dec 2026: the counts in the lessons-page lede must match the audience tags (it said 7 overlap while 10 lessons had both tags).
+// 7 Dec 2026 (audit Doelgroepen 7, 8, 11, 12, 14, 19): honest niveau 2 claim, blokplan, law link, OER.
+test('mbo: niveau 2 zin, blokplan, wetlink, jaartal en OER in de faq', async ({ page, request }) => {
+  await page.goto(SITE() + 'mbo.html');
+  const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+  expect(t).toContain('De Leeshulp maakt de letters groter en leest voor; de tekst zelf wordt er niet eenvoudiger van.');
+  expect(t).not.toContain('bruikbaar op niveau 2');
+  const J = JSON.parse(fs.readFileSync(path.join(REPO, 'lessons.json'), 'utf8')).lessons;
+  for (const s of ['maandbudget', 'bankzaken', 'kopen-onder-druk']) {
+    const l = J.find(x => x.slug === s);
+    expect(l.leerjaren, s).toContain('mbo niveau 2-4');
+    expect(t, s).toContain(l.title);
+  }
+  expect(t).toContain('Voor entree zijn de lessen niet bedoeld.');
+  expect(t).toContain('Escape 18 dekt vooral de economische dimensie');
+  // blokplan: the escape is 22 minutes and stops at minute 28 in the mbo lessons
+  for (const s of ['eerste-bijbaan-mbo', 'studiefinanciering-mbo']) {
+    const h = fs.readFileSync(path.join(REPO, s, 'index.html'), 'utf8');
+    expect(h, s).toContain('"minutes":22');
+    expect(h, s).toMatch(/"from":6,"to":28,"title":"Escape"/);
+  }
+  expect(t).toContain('De escape zelf duurt 22 minuten');
+  expect(t).toContain('50 minuten');
+  expect(t).toContain('90 minuten');
+  expect(t).toContain('Bbl: één les in de eerste en één in de laatste schoolweek.');
+  expect(t).toContain('het wetsvoorstel gaat uit van 2027-2028');
+  await expect(page.locator('main a[href="https://wetten.overheid.nl/BWBR0027963"]')).toHaveCount(1);
+  await page.goto(SITE() + 'faq.html');
+  const q = page.locator('details', { has: page.locator('summary', { hasText: 'Past het in het PTA of het LOB-plan?' }) });
+  await expect(q).toContainText('PTA of het OER');
+  for (const f of ['mbo.html', 'faq.html']) expect(fs.readFileSync(path.join(REPO, f), 'utf8'), f).not.toMatch(/[\u2013\u2014]/);
+});
+
 test('lessen: lede counts match the havo/vwo and mbo tags', async ({ page }) => {
   await page.goto(SITE() + 'lessen.html');
   const tags = await page.$$eval('li.cat-card', cs => cs.map(c => ' ' + c.getAttribute('data-doel') + ' '));
