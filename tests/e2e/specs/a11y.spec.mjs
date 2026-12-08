@@ -29,6 +29,8 @@ for (const [label, url, prep] of [
   ['route-18 start', 'route-18/', null],
   ['route-18 question', 'route-18/', async page => { const L = await lessonData(page); await playLesson(page, L, { stopAt: 'q' }); }],
   ['route-18 teacher', 'route-18/#docent', async page => { await page.locator('[data-act="t-share"][data-v="ja"]').click(); await page.locator('[data-act="t-start"]').click(); }],
+  ['verzekerd-a2 start', 'verzekerd-a2/', null], // concept A2 (8 Dec 2026), unlisted
+  ['verzekerd-a2 question', 'verzekerd-a2/', async page => { const L = await lessonData(page); await playLesson(page, L, { stopAt: 'q' }); }],
   ['verzekerd board', 'verzekerd/#docent', async page => { await page.locator('[data-act="t-share"][data-v="ja"]').click(); await page.locator('[data-act="t-start"]').click(); await page.locator('#tproj').click(); }],
   ['eerste-maand hub', 'eerste-maand/', null],
   ['eerste-maand teacher', 'eerste-maand/#docent', async page => { await page.click('[data-action="t-share:ja"]'); await page.click('[data-action="t-key"]'); await page.click('[data-action="t-key-ok"]'); }],
