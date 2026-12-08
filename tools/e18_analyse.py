@@ -372,9 +372,13 @@ def analyse(a):
         if T and rij.get('bron') == 'logboek':  # validatie: handopsteken tegen het logboek
             rij['val'] = (T.get('voor3'), T.get('na3'), T.get('tweetallen'))
         klassen.append(rij)
+    overlap = []
+    if getattr(a, 'overlap', None):
+        for r in lees_csv(a.overlap):
+            overlap.append((r.get('les', '').replace('escape18-', ''), r.get('klas', '').upper(), r.get('vraag', '')))
     if aangenomen:
         log.append(f'Aantal antwoordopties onbekend voor {len(aangenomen)} checkvragen; aangenomen: {a.k} (geef --lessen mee).')
-    return {'klassen': klassen, 'items': items, 'kamers': kamers, 'keys': keys, 'log': log, 'events': ev}
+    return {'klassen': klassen, 'items': items, 'kamers': kamers, 'keys': keys, 'log': log, 'events': ev, 'overlap': overlap}
 
 
 def waarde_p1(rij, rng):
@@ -509,6 +513,174 @@ def eerlijke_tekst(S, wat):
     return t
 
 
+# ---------- aanvullende uitkomsten volgens de voor-registratie (secundair; H1-oordeel en klassen.csv blijven ongemoeid) ----------
+NIET_VASTGELEGD = 'niet vooraf vastgelegd: alleen beschrijvend'
+H2_BEWIJS_KLASSEN, H3_MIN_WINST, H3_MIN_KLASSEN, H4_DEEL = 6, 0.15, 2, 2 / 3
+
+
+def h2_uitsluiting(R, log):
+    """Klassen die niet meetellen voor H2: (les, klas) -> reden. Voor-registratie 2: een les met 3 antwoordopties telt niet mee;
+    bij een overlappende controlevraag telt de klas niet mee."""
+    uit = {}
+    keys = R['keys']
+    for r in R['klassen']:
+        K = keys.get(r['les'])
+        if K and any(v.get('k') == 3 for v in K.values()):
+            uit[(r['les'], r['klas'])] = 'de les heeft 3 antwoordopties'
+    if not keys:
+        log.append('Let op: aantal opties per les onbekend (geen --lessen): de uitsluiting van lessen met 3 antwoordopties voor H2 is niet toegepast.')
+    for les, klas, vraag in R.get('overlap', []):
+        if is_controle(vraag, (keys.get(les) or {}).get(vraag)):
+            uit[(les, klas)] = f'overlappende controlevraag {vraag}'
+    return uit
+
+
+def h2_regel(groep, S, uit, a):
+    ja = [r for r in groep if r.get('bron') == 'logboek' and (r['les'], r['klas']) not in uit]
+    weg = [r for r in groep if r.get('bron') == 'logboek' and (r['les'], r['klas']) in uit]
+    cs = [r for r in ja if r.get('contrast') is not None]
+    if not cs:
+        return 'H2: geen Ja-klassen met een controlevraag die meetellen voor H2.'
+    if weg:
+        rng2 = random.Random(a.seed)
+        waarden = [100 * r['contrast'] for r in cs]
+        m = gem(waarden)
+        ci = omhul(boot(cs, waarde_contrast, a.trekkingen, rng2), t_interval(waarden))
+    else:
+        m, ci = S.get('contrast'), S.get('ci_contrast')
+    t = f'H2: verschil in winst tussen lesvragen en controlevraag {pp(m)} in {len(cs)} {"Ja-klas" if len(cs) == 1 else "Ja-klassen"}'
+    t += f' (interval {pp(ci[0])} tot {pp(ci[1])})' if ci else ' (geen interval)'
+    if weg:
+        t += '; niet meegeteld voor H2: ' + ', '.join(f'{r["klas"]} ({uit[(r["les"], r["klas"])]})' for r in weg)
+    t += '. Verschil boven 0: ' + ('ja' if m is not None and m > 0 else 'nee') + '. '
+    if len(ja) != len(cs):
+        return t + f'{len(ja)} Ja-klas(sen), waarvan {len(cs)} met controlevraag in beide checks; of de grens van {H2_BEWIJS_KLASSEN} Ja-klassen dan voor alle Ja-klassen of alleen voor die met controlevraag geldt: {NIET_VASTGELEGD}.'
+    if len(ja) < H2_BEWIJS_KLASSEN:
+        return t + f'Bewijskrachtig pas bij {H2_BEWIJS_KLASSEN} Ja-klassen met de ondergrens boven 0; nu {len(ja)}: beschrijvend.'
+    if ci and ci[0] > 0:
+        return t + f'{len(ja)} Ja-klassen en ondergrens boven 0: bewijskrachtig volgens de voor-registratie.'
+    return t + f'{len(ja)} Ja-klassen, maar de ondergrens ligt niet boven 0: beschrijvend.'
+
+
+def h3_regels(groep):
+    tel = [r for r in groep if r.get('bron')]
+    tb = [r for r in tel if r.get('terugblik') and (r['terugblik'].get('tweetallen') or 0) >= MIN_PAREN and r['terugblik'].get('na3') is not None
+          and (r['n3'] - r['v3']) >= H3_MIN_WINST]
+    if len(tb) < H3_MIN_KLASSEN:
+        return [f'H3: geen uitspraak: minstens {H3_MIN_KLASSEN} klassen met een terugblik en minstens +{100 * H3_MIN_WINST:.0f} pp winst nodig, nu {len(tb)}.']
+    L, rest = [], []
+    for r in tb:
+        T = r['terugblik']
+        rv = (T['na3'] / T['tweetallen'] - r['v3']) / (r['n3'] - r['v3'])
+        rest.append(rv)
+        L.append(f'  - {r["klas"]}: van de winst bleef {pct(rv)} over ({"minstens" if rv >= 0.5 else "minder dan"} de helft).')
+    return [f'H3: {len(tb)} klassen met een terugblik en minstens +{100 * H3_MIN_WINST:.0f} pp winst; in {sum(x >= 0.5 for x in rest)} van deze klassen bleef minstens de helft '
+            f'van de winst over, gemiddeld {pct(gem(rest))}. Of "minstens de helft" per klas of gemiddeld telt: {NIET_VASTGELEGD}.'] + L
+
+
+def h4_regel(groep, S):
+    c = Counter(f.get('again') for r in groep for f in r['fb'] if f.get('again'))
+    n = sum(c.values())
+    if not n:
+        return 'H4: nog geen antwoorden van docenten.'
+    t = f'H4: {c.get("ja", 0)} van {n} antwoorden van docenten is "ja" ({pct(c.get("ja", 0) / n)}; twijfel {c.get("twijfel", 0)}, nee {c.get("nee", 0)}). '
+    if S['niveau'] == 'te weinig':
+        return t + 'Te weinig klassen voor een uitkomst over leren.'
+    w = 'voorlopig: ' if S['niveau'] == 'voorlopig' else ''
+    return t + w + ('minstens twee derde zegt ja.' if 3 * c.get('ja', 0) >= 2 * n else 'minder dan twee derde zegt ja.') + \
+        ' Of dit per docent of per klas geteld wordt en of alle klassen of alleen meetellende klassen tellen: ' + NIET_VASTGELEGD + '.'
+
+
+def gewogen_regel(groep, S):
+    tel = [r for r in groep if r.get('bron')]
+    w = sum(r['n'] for r in tel)
+    gew = sum(r['n'] * r['delta3'] for r in tel) / w
+    return (f'H1 gewogen naar tweetallen (alleen ter controle, niet voor de drempels): {pp(gew)} tegen {pp(S["p1"])} met elke klas even zwaar '
+            f'(verschil {pp(gew - S["p1"])}, {w} tweetallen). Drempel of interval voor deze controle: {NIET_VASTGELEGD}.')
+
+
+def volgorde_regels(groep):
+    ja = [r for r in groep if r.get('bron') == 'logboek']
+    if not ja:
+        return ['H1 per volgorde van de vormen: geen Ja-klassen, dus geen logboek per tweetal.']
+    uit, ov = {}, 0
+    for r in ja:
+        per = defaultdict(list)
+        for p in r['paren_lijst']:
+            per[p['orde']].append(p)
+        ov += sum(len(v) for o, v in per.items() if o not in ('A>B', 'B>A'))
+        for o in ('A>B', 'B>A'):
+            if per.get(o):
+                uit.setdefault(o, []).append((len(per[o]), 100 * (gem([p['drie1'] for p in per[o]]) - gem([p['drie0'] for p in per[o]]))))
+    t = 'H1 per volgorde van de vormen (alleen ter controle, niet voor de drempels; elke klas even zwaar, alleen Ja-klassen): '
+    t += '; '.join(f'{o.replace(">", "-")}: {pp(gem([d for _, d in v]))} in {len(v)} {"klas" if len(v) == 1 else "klassen"} ({sum(n for n, _ in v)} tweetallen)' if o in uit else f'{o.replace(">", "-")}: geen tweetallen'
+                   for o, v in [(o, uit.get(o)) for o in ('A>B', 'B>A')])
+    if ov:
+        t += f'; {ov} tweetallen met een andere volgorde zijn hier niet in opgenomen'
+    return [t + f'. Vergelijking of drempel tussen de volgordes: {NIET_VASTGELEGD}.']
+
+
+def overlap_regels(R, a):
+    ov = R.get('overlap') or []
+    keys = R['keys']
+    L = ['**Overlap (voor-registratie 2)**', '']
+    if not ov:
+        return L + ['Geen overlap opgegeven (--overlap). Het script kan zelf niet zien welke vragen een klas al kende uit een eerdere les of terugblik; zonder opgave telt niets als overlap.', '']
+    L += ['Opgegeven overlap, vragen apart gemeld. De H1-uitkomst hierboven is niet aangepast; de waarde met de overlapregel staat hieronder ernaast.', '']
+    for les, klas, vraag in ov:
+        r = next((x for x in R['klassen'] if x['les'] == les and x['klas'] == klas), None)
+        ctl = is_controle(vraag, (keys.get(les) or {}).get(vraag))
+        soort = 'controlevraag' if ctl else 'lesvraag'
+        if r is None or not r.get('bron'):
+            L.append(f'- {les} {klas} {vraag} ({soort}): klas telt niet mee of is onbekend; geen cijfers.')
+            continue
+        if r['bron'] != 'logboek':
+            L.append(f'- {les} {klas} {vraag} ({soort}): klas heeft alleen een klasstrook, geen cijfers per vraag; apart melden en H1 met 2 van 3 uitrekenen: {NIET_VASTGELEGD}.')
+            continue
+        v0 = [i[1] for p in r['paren_lijst'] for i in p['s0']['items'] if i[0] == vraag]
+        v1 = [i[1] for p in r['paren_lijst'] for i in p['s1']['items'] if i[0] == vraag]
+        if not v0 or not v1:
+            L.append(f'- {les} {klas} {vraag}: vraag niet gevonden in de checks van deze klas.')
+            continue
+        t = f'- {les} {klas} {vraag} ({soort}): vraag apart: start {pct(gem(v0))}, eind {pct(gem(v1))} ({len(v1)} tweetallen).'
+        if ctl:
+            t += ' Klas telt niet mee voor H2.'
+        else:
+            mark = {q for l, k, q in ov if l == les and k == klas and not is_controle(q, (keys.get(l) or {}).get(q))}
+            def rest(sc):
+                return [i for i in sc['items'] if not is_controle(i[0], (keys.get(les) or {}).get(i[0])) and i[0] not in mark]
+            if any(len(rest(p['s0'])) != 3 or len(rest(p['s1'])) != 3 for p in r['paren_lijst']):
+                t += f' H1 met 2 van 3: de overlapregel noemt alleen het geval van 4 lesvragen waarvan 1 overlapt; hier anders: {NIET_VASTGELEGD}.'
+            else:
+                a0 = gem([sum(i[1] for i in rest(p['s0'])) >= 2 for p in r['paren_lijst']])
+                a1 = gem([sum(i[1] for i in rest(p['s1'])) >= 2 for p in r['paren_lijst']])
+                t += f' H1 met minstens 2 van 3 (zonder deze vraag): start {pct(a0)}, eind {pct(a1)}, verschil {pp(100 * (a1 - a0))} (H1 hierboven: {pp(r["delta3"])}).'
+        L.append(t)
+    return L + ['']
+
+
+def secundair(R, a, S_les, S_all):
+    log = R['log']
+    uit = h2_uitsluiting(R, log)
+    L = ['', '## Aanvullende uitkomsten volgens de voor-registratie (secundair)', '',
+         'Deze sectie is secundair en verandert het H1-oordeel hierboven en klassen.csv niet. Per onderdeel staat wat de voor-registratie vastlegt; '
+         f'waar zij zwijgt of dubbelzinnig is, staat er "{NIET_VASTGELEGD}".', '']
+    groepen = [(f'Les {slug}', [r for r in R['klassen'] if r['les'] == slug], S) for slug, S in sorted(S_les.items()) if S['k']]
+    groepen.append(('Alle lessen samen', R['klassen'], S_all))
+    for naam, groep, S in groepen:
+        L += [f'**{naam}**', '']
+        if S['niveau'] == 'te weinig':
+            L += [f'{S["k"]} meetellende klassen: Te weinig klassen voor een uitkomst over leren.']
+            fb = h4_regel(groep, S)
+            L += ['', fb, '']
+            continue
+        h3 = h3_regels(groep)
+        L += ['- ' + h2_regel(groep, S, uit, a), '- ' + h3[0], *h3[1:], '- ' + h4_regel(groep, S),
+              '- ' + gewogen_regel(groep, S), '- ' + volgorde_regels(groep)[0], '']
+    L += overlap_regels(R, a)
+    return L
+
+
 # ---------- rapport ----------
 def rapport(R, a):
     rng = random.Random(a.seed)
@@ -520,8 +692,10 @@ def rapport(R, a):
          f'. Periode: {a.van or "begin"} tot {a.tot or "nu"}. Seed {a.seed}, {a.trekkingen} trekkingen. Voor-registratie: 8 december 2026.', '']
     tel_ja, tel_nee = sum(r['bron'] == 'logboek' for r in tel), sum(r['bron'] == 'klasstrook' for r in tel)
     L += ['## Kerncijfers per les', '', f'Meetellende klassen: {len(tel)} ({tel_ja} met Ja, uit het logboek; {tel_nee} met Nee, uit de klasstrook).', '']
+    S_les = {}
     for slug in sorted({r['les'] for r in R['klassen']}):
         S = samenvat([r for r in R['klassen'] if r['les'] == slug], a.trekkingen, rng)
+        S_les[slug] = S
         if not S['k']:
             continue
         L += [f'### {slug}', '', eerlijke_tekst(S, 'Les ' + slug)]
@@ -606,6 +780,7 @@ def rapport(R, a):
     fb = [p['fb'] for r in tel if r['bron'] == 'logboek' for p in r['paren_lijst'] if p.get('fb')]
     if len(fb) >= MIN_PAREN:
         L.append(f'- Tweetallen (Ja): plezier {num(gem([f["fun"] for f in fb]), 1)} en geleerd {num(gem([f["learned"] for f in fb]), 1)} op 1 tot 5 (n={len(fb)}).')
+    L += secundair(R, a, S_les, S_all)
     L += ['', '## Verantwoording', ''] + [f'- {x}' for x in R['log']] + [
         f'- Klas telt mee bij minstens {MIN_PAREN} tweetallen met beide checks (Ja: logboek; Nee: klasstrook). Elke klas weegt even zwaar.',
         '- Interval: het ruimste van twee methodes, een twee-traps bootstrap (klassen, dan tweetallen) en een t-interval op de klasgemiddelden. '
@@ -629,6 +804,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('events')
     p.add_argument('--strook'); p.add_argument('--scholen')
+    p.add_argument('--overlap', help='optioneel csv met kolommen klas,les,vraag: vragen die ook in een les of terugblik zaten die de klas al had (voor-registratie 2)')
     p.add_argument('--lessen', action='append', help='map met een kopie van de site; mag vaker (oude en nieuwe lesversie)')
     p.add_argument('--van', default='2026-12-14'); p.add_argument('--tot', default='2027-02-12')
     p.add_argument('--terugblik-tot', dest='terugblik_tot', default=None, help='JJJJ-MM-DD; terugblikrijen tellen tot dan mee, alleen voor H3. Alleen met vooraf vastgelegde afwijking.')
