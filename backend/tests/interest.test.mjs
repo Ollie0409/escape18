@@ -68,7 +68,7 @@ function env(opts = {}) {
     __T: Date.parse('2026-12-03T10:00:00Z')
   };
   vm.createContext(ctx);
-  vm.runInContext(src + '\nnow_ = function () { return new Date(__T); };\nthis.__ = { doPost, purgeInterest_, interestMail_, lessonMap_, canonEmail_, INTEREST_PER_HOUR, INTEREST_PER_DAY, INTEREST_REPEAT_H };', ctx);
+  vm.runInContext(src + '\nnow_ = function () { return new Date(__T); };\nthis.__ = { doPost, purgeInterest_, interestMail_, interestCounts_, lessonMap_, canonEmail_, INTEREST_PER_HOUR, INTEREST_PER_DAY, INTEREST_REPEAT_H };', ctx);
   const post = body => JSON.parse(ctx.__.doPost({ postData: { contents: JSON.stringify(body) } }).getContent());
   return {
     B: ctx.__, post, mails, fetches, cache, props, sheets,
@@ -94,11 +94,15 @@ test('valid request: one row, one mail in u-form, titles and links from lessons.
   assert.match(m.body, /^Beste docent,/);
   assert.match(m.body, /Dank u voor uw interesse in de les Verzekerd na je 18e\./);
   assert.match(m.body, /https:\/\/ollie0409\.github\.io\/escape18\/les\/verzekerd\.html/);
-  assert.match(m.body, /https:\/\/ollie0409\.github\.io\/escape18\/verzekerd\/#docent/);
+  assert.match(m.body, /https:\/\/ollie0409\.github\.io\/escape18\/les\/verzekerd\.html/);
+  assert.doesNotMatch(m.body, /#docent/); // 7 Dec: teachers who do not know the lesson yet go to the lesson page, not the classroom screen
   assert.match(m.body, /https:\/\/ollie0409\.github\.io\/escape18\/docenten\//);
   assert.match(m.body, /Start de les/);
   assert.match(m.body, /laptop of Chromebook per tweetal/);
   assert.match(m.body, /Beantwoord deze mail/);
+  assert.match(m.body, /Antwoord met de week en de klas/); // one question that turns the autoreply into a conversation
+  assert.match(m.body, /pilotpakket\/verzekerd\.pdf/); // the lesson page links the pakket too (audit 7 Dec)
+  assert.match(m.body, /Niet zelf aangevraagd\? Antwoord met stop/); // why this mail, and how to stop it (Juridisch 11)
   assert.match(m.body, /Verder krijgt u geen mail van mij\./);
   assert.doesNotMatch(m.body + m.subject, /Gratis iPad|evil/);
   const rows = E.rows();
@@ -301,4 +305,18 @@ test('lesson events still go to the events tab as before', () => {
   assert.equal(E.sheets.events.rows.length, 3);
   assert.equal(E.rows().length, 0);
   assert.equal(E.mails.length, 0);
+});
+
+test('interestCounts_ for the weekly digest: per lesson, since a date, failed mails not counted, no addresses', () => {
+  const E = env();
+  assert.equal(E.post(ask({ email: 'a@school.nl', lesson: 'verzekerd', newsletter: true })).sent, true);
+  assert.equal(E.post(ask({ email: 'b@school.nl', lesson: 'route-18' })).sent, true);
+  assert.equal(E.post(ask({ email: 'b@school.nl', lesson: 'verzekerd' })).today, true); // within 24 h: stored as overgeslagen, counted
+  E.sheets.interesse.rows.push([new Date('2000-01-01T00:00:00Z'), 'c@school.nl', '', 'route-18', 'nee', 'ja']); // too old
+  E.sheets.interesse.rows.push([new Date(E.rows()[0][0]), 'd@school.nl', '', 'route-18', 'nee', 'nee']); // mail failed
+  const c = E.B.interestCounts_(new Date('2020-01-01T00:00:00Z'));
+  assert.equal(c.total, 3);
+  assert.equal(c.newsletter, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(c.byLesson)), { verzekerd: 2, 'route-18': 1 });
+  assert.doesNotMatch(JSON.stringify(c), /@/);
 });

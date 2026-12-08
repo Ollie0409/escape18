@@ -1,0 +1,1087 @@
+{
+ "slug": "studiefinanciering",
+ "title": "Student finance",
+ "lead": "Applying for studiefinanciering at DUO, living at home or in a rented room, extra money or a loan, and what you pay back later.",
+ "fictional": "Everything is made up: the people, the school and the messages. The rules and the amounts of DUO are real; each explanation gives its source.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-11-06",
+ "validUntil": "2027-12-31",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "Your brother goes to hbo (higher professional education) after the summer. He wants studiefinanciering. Where does he apply for it?",
+    "options": [
+     [
+      "c",
+      "At DUO, in Mijn DUO"
+     ],
+     [
+      "a",
+      "At the hogeschool, when he enrols"
+     ],
+     [
+      "b",
+      "In Studielink, when he signs up"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C2",
+    "prompt": "Sara has a rental contract for a room. The municipality still has her registered at her parents' address. Is she usually uitwonend (living away from home) for DUO?",
+    "options": [
+     [
+      "b",
+      "Yes, if she sleeps in her room more than half the week"
+     ],
+     [
+      "c",
+      "No, because she is still registered at her parents' address"
+     ],
+     [
+      "a",
+      "Yes, because she has a rental contract"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C3",
+    "prompt": "You borrow money from DUO every month. After four years you get your diploma. What applies to that loan then?",
+    "options": [
+     [
+      "a",
+      "It becomes a gift, just like the basisbeurs"
+     ],
+     [
+      "c",
+      "You pay it back, with interest"
+     ],
+     [
+      "b",
+      "You only pay back half"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C4",
+    "prompt": "Noor does a 4-year hbo course. She gets her diploma after 9 years. Does her basisbeurs (basic grant) become a gift?",
+    "options": [
+     [
+      "b",
+      "No, because she took longer than 7 years"
+     ],
+     [
+      "a",
+      "No, because she took longer than 4 years"
+     ],
+     [
+      "c",
+      "Yes, because she got her diploma within 10 years"
+     ]
+    ],
+    "correct": "c"
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Your sister starts at university next year. She wants to travel to lectures by train cheaply. Where does she apply for the studentenreisproduct (student travel product)?",
+    "options": [
+     [
+      "a",
+      "At the university, when she enrols"
+     ],
+     [
+      "c",
+      "At DUO, in Mijn DUO"
+     ],
+     [
+      "b",
+      "In Studielink, when she signs up"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B2",
+    "prompt": "Your friend Lisa sleeps in her student room four nights a week. The municipality still has her registered at her parents' address. Is she usually uitwonend for DUO?",
+    "options": [
+     [
+      "c",
+      "No, because she is still registered at her parents' address"
+     ],
+     [
+      "a",
+      "Yes, because she sleeps in her student room more than half the week"
+     ],
+     [
+      "b",
+      "Yes, if she has a rental contract"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "You borrow collegegeldkrediet (tuition fee loan) every month. You get your diploma on time. What applies to that collegegeldkrediet then?",
+    "options": [
+     [
+      "b",
+      "You only pay back half"
+     ],
+     [
+      "a",
+      "It becomes a gift, just like the basisbeurs"
+     ],
+     [
+      "c",
+      "You pay it back, with interest"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "Tom does a 4-year course. He takes longer and gets his diploma after 8 years. Does his basisbeurs become a gift?",
+    "options": [
+     [
+      "a",
+      "No, because he took longer than 4 years"
+     ],
+     [
+      "c",
+      "Yes, because he got his diploma within 10 years"
+     ],
+     [
+      "b",
+      "No, because he took longer than 7 years"
+     ]
+    ],
+    "correct": "c"
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "aanvragen",
+   "title": "Applying",
+   "where": "Monday 10 May 2027",
+   "intro": "You have signed up for Communication at Hogeschool Zeestad. You start on 1 September 2027. Today you get an email and a leaflet.",
+   "docs": {
+    "mail": {
+     "type": "letter",
+     "kind": "Email",
+     "from": "Hogeschool Zeestad, Student Affairs",
+     "place": "Zeestad, 10 May 2027",
+     "greeting": "Dear student,",
+     "lines": [
+      [
+       "s1",
+       "Your sign-up in Studielink for Communication has come in."
+      ],
+      [
+       "s2",
+       "You start on Wednesday 1 September 2027."
+      ],
+      [
+       "s3",
+       "Arrange the payment of your collegegeld (tuition fees) on time. Follow our instructions for this."
+      ],
+      [
+       "s4",
+       "Do you want studiefinanciering or an ov-kaart (public transport card) for students? We do not arrange that."
+      ],
+      [
+       "s5",
+       "Kind regards, Student Affairs"
+      ]
+     ],
+     "plain": "Studiefinanciering (student finance): money from the government for your studies. Collegegeld (tuition fees): what you pay the hogeschool to study. Ophaalautomaat (pick-up machine): a machine, for example at the station. There you put a travel product on your OV-chipkaart, or you stop it."
+    },
+    "folder": {
+     "type": "letter",
+     "kind": "Leaflet",
+     "from": "Hogeschool Zeestad",
+     "place": "Travelling to Zeestad",
+     "lines": [
+      [
+       "f1",
+       "Do you get studiefinanciering? Then you travel free or with a discount by train, tram and bus."
+      ],
+      [
+       "f2",
+       "At DUO you choose reisrecht (right to travel) for weekdays, or reisrecht for the weekend."
+      ],
+      [
+       "f3",
+       "After your application you enter the details of your personal OV-chipkaart on studentenreisproduct.nl. Then you put the travel product on your card at an ophaalautomaat."
+      ]
+     ]
+    }
+   },
+   "questions": [
+    {
+     "id": "waar",
+     "short": "Where to apply",
+     "type": "single",
+     "docs": [
+      "mail"
+     ],
+     "prompt": "Where do you apply for studiefinanciering?",
+     "options": [
+      [
+       "c",
+       "At DUO, in Mijn DUO"
+      ],
+      [
+       "a",
+       "In Studielink, when you sign up"
+      ],
+      [
+       "b",
+       "At Hogeschool Zeestad"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "mail",
+      "line": "s4"
+     },
+     "retry": "Read the sentence about studiefinanciering in the email. The hogeschool does not do it. Who does?",
+     "hint": "Read the first sentence and the sentence about studiefinanciering in the email. What do you arrange in Studielink? What does the hogeschool not do?",
+     "explain": "You apply for studiefinanciering at DUO. You log in to Mijn DUO with DigiD.",
+     "sources": [
+      "duoAanvragen",
+      "nlwwAanvragen"
+     ]
+    },
+    {
+     "id": "reizen",
+     "short": "Cheap travel",
+     "type": "single",
+     "docs": [
+      "mail"
+     ],
+     "prompt": "What else do you apply for at DUO to travel cheaply by train and bus?",
+     "options": [
+      [
+       "b",
+       "An ordinary public transport card with credit on it"
+      ],
+      [
+       "c",
+       "The studentenreisproduct"
+      ],
+      [
+       "a",
+       "A discount from the hogeschool"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "mail",
+      "line": "s4"
+     },
+     "retry": "Read the sentence about an ov-kaart in the email. At DUO, a public transport card for students has its own name.",
+     "hint": "Read the three answers. Which answer is something you apply for at DUO?",
+     "explain": "At DUO you also apply for the studentenreisproduct (student travel product). With it you travel free or with a discount. After your application you enter the details of your personal OV-chipkaart on studentenreisproduct.nl. Then you put the travel product on your card at an ophaalautomaat.",
+     "sources": [
+      "roReis",
+      "duoOv",
+      "duoReisAanvragen"
+     ]
+    },
+    {
+     "id": "soorten",
+     "short": "Kinds of travel product",
+     "type": "multi",
+     "docs": [
+      "folder"
+     ],
+     "prompt": "Which kinds of studentenreisproduct are there?",
+     "legend": "Tick all the kinds.",
+     "options": [
+      [
+       "c",
+       "A week subscription"
+      ],
+      [
+       "a",
+       "A day subscription"
+      ],
+      [
+       "d",
+       "A weekend subscription"
+      ],
+      [
+       "b",
+       "A month subscription"
+      ]
+     ],
+     "correct": [
+      "c",
+      "d"
+     ],
+     "pointTo": {
+      "doc": "folder",
+      "line": "f2"
+     },
+     "retry": "Read line 2 of the leaflet. Which days does each subscription go with?",
+     "hint": "Look in the leaflet. Which line is about what you choose at DUO?",
+     "explain": "You choose a week subscription (for weekdays) or a weekend subscription. With it you travel free or with a discount.",
+     "sources": [
+      "roReis",
+      "duoOv"
+     ]
+    }
+   ],
+   "clue": "The 1st digit of the lock is the number of kinds of reisrecht you can choose. Look at line 2 of the leaflet.",
+   "clueFull": true,
+   "digit": "2",
+   "remember": "You apply for studiefinanciering and your travel product at DUO, in Mijn DUO. Get a DigiD in good time.",
+   "teacherNote": "You apply for studiefinanciering and the travel product in Mijn DUO, with DigiD. DUO advises doing this \"preferably at least 8 weeks\" before the start. For 1 September 2027 that is 7 July 2027. That is advice, not a hard deadline. Studiefinanciering can be backdated for the current study year; the travel product cannot. Not passed yet? Apply anyway for the course you want to do. For hbo and university there is no minimum age. For mbo you must be 18 for a grant or loan. You link the travel product to a personal OV-chipkaart, on studentenreisproduct.nl. For this you first get a welcome email from studentenreisproduct.nl. Then you put the travel product on the card at an ophaalautomaat. Note: the OV-chipkaart is being replaced by OVpay. According to studentenreisproduct.nl you cannot travel with the studentenreisproduct via OVpay yet. Check studentenreisproduct.nl before the lesson whether that is still the case."
+  },
+  {
+   "id": "thuis-uit",
+   "title": "At home or away?",
+   "where": "Monday 7 June 2027",
+   "intro": "From 1 September 2027 you rent a room in Zeestad. You will also register there with the municipality. How much basisbeurs do you get from September?",
+   "docs": {
+    "tabel": {
+     "type": "table",
+     "title": "Basisbeurs (basic grant) hbo and university, per month, in 2027",
+     "from": "Real amounts from DUO",
+     "rows": [
+      [
+       "thuis",
+       "Thuiswonend",
+       "€ 134.45"
+      ],
+      [
+       "uit",
+       "Uitwonend",
+       "€ 335.10"
+      ]
+     ],
+     "plain": "Basisbeurs (basic grant): money from DUO for students who are entitled to studiefinanciering. Thuiswonend (living at home): you live with your parents. Uitwonend (living away from home): you do not live with your parents."
+    }
+   },
+   "questions": [
+    {
+     "id": "uitbedrag",
+     "short": "Basisbeurs uitwonend 2027",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "tabel"
+     ],
+     "prompt": "From September you are uitwonend. How much basisbeurs do you then get per month?",
+     "correct": 335.1,
+     "pointTo": {
+      "doc": "tabel",
+      "line": "uit"
+     },
+     "retry": "The table has two amounts. Which amount goes with living in a student room?",
+     "hint": "Read in Hard words what uitwonend means. Find that word in the table.",
+     "explain": "Uitwonend, you get € 335.10 basisbeurs per month in 2027.",
+     "sources": [
+      "duoBedragen"
+     ]
+    },
+    {
+     "id": "verschil",
+     "short": "Difference with thuiswonend",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "tabel"
+     ],
+     "prompt": "How much more per month is that than thuiswonend?",
+     "correct": 200.65,
+     "pointTo": {
+      "doc": "tabel",
+      "lines": [
+       "thuis",
+       "uit"
+      ]
+     },
+     "retry": "Take the amount for thuiswonend away from the amount for uitwonend.",
+     "hint": "You need both lines of the table. Which sum goes with 'more than'?",
+     "explain": "€ 335.10 minus € 134.45 = € 200.65. So uitwonend you get quite a lot more every month.",
+     "sources": [
+      "duoBedragen"
+     ]
+    },
+    {
+     "id": "wanneer",
+     "short": "When uitwonend",
+     "type": "single",
+     "docs": [],
+     "prompt": "When are you usually uitwonend for DUO?",
+     "options": [
+      [
+       "c",
+       "If the municipality has you registered at a different address and you live there"
+      ],
+      [
+       "a",
+       "If you have a rental contract for a room in another town"
+      ],
+      [
+       "b",
+       "If you sleep in your own room more than half the week"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "intro": "You will also register there with the municipality."
+     },
+     "retry": "DUO looks at your address with the municipality. And at one more thing.",
+     "hint": "Read the intro of this room again. What do you do at the municipality?",
+     "explain": "You are usually uitwonend if the municipality has you registered at a different address from your parents. And you really live there too. There are a few exceptions. For example, if the municipality will not register you. DUO gets your address from the municipality.",
+     "sources": [
+      "duoUitwonend",
+      "wsf15"
+     ]
+    }
+   ],
+   "clue": "The 2nd digit of the lock is the last digit of the amount you get extra as uitwonend. Work it out with the table. Look only at the whole euros.",
+   "clueFull": true,
+   "digit": "0",
+   "remember": "Moving into a student room? Register with your new municipality and state in Mijn DUO that you are uitwonend. Only then do you get the basisbeurs for uitwonend students.",
+   "teacherNote": "Uitwonend = registered at a different address from your parents and living there. There are exceptions, for example if the municipality refuses to register you. You enter your living situation yourself in Mijn DUO; DUO looks at the 1st of the month. DUO checks the living situation. For all of 2027 the basisbeurs is € 335.10 uitwonend and € 134.45 thuiswonend per month."
+  },
+  {
+   "id": "extra-geld",
+   "title": "Extra money or borrowing?",
+   "where": "Monday 5 July 2027",
+   "intro": "Your mother sends you a message about money for your studies.",
+   "docs": {
+    "app": {
+     "type": "chat",
+     "name": "Mum",
+     "messages": [
+      [
+       "m1",
+       "them",
+       "Dad and I do not earn that much.",
+       "19:40"
+      ],
+      [
+       "m2",
+       "them",
+       "Can you get extra money from DUO?"
+      ],
+      [
+       "m3",
+       "them",
+       "Or do you have to borrow then? You have to pay that back, right?"
+      ]
+     ]
+    },
+    "tabel": {
+     "type": "table",
+     "title": "Hbo and university, per month, September to December 2027",
+     "from": "Real amounts from DUO",
+     "rows": [
+      [
+       "aanv",
+       "Aanvullende beurs (supplementary grant), maximum",
+       "€ 507.10"
+      ],
+      [
+       "lening",
+       "Ordinary loan, maximum",
+       "€ 325.44"
+      ],
+      [
+       "krediet",
+       "Collegegeldkrediet with wettelijk collegegeld",
+       "€ 230.92"
+      ]
+     ],
+     "note": "Do you get less or no aanvullende beurs? Then you can borrow the difference extra. That comes on top of the ordinary loan.",
+     "plain": "Aanvullende beurs (supplementary grant): extra money from DUO if your parents can contribute little. Lening (loan): money you pay back later, with interest. Collegegeldkrediet (tuition fee loan): a loan to pay your collegegeld. Wettelijk collegegeld (statutory tuition fees): the normal collegegeld. Do you pay more collegegeld? Then you can also get more collegegeldkrediet."
+    }
+   },
+   "questions": [
+    {
+     "id": "ouders",
+     "short": "What the aanvullende beurs depends on",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "What does the aanvullende beurs mainly depend on?",
+     "options": [
+      [
+       "a",
+       "On what you earn yourself with your part-time job"
+      ],
+      [
+       "c",
+       "On the income of your parents"
+      ],
+      [
+       "b",
+       "On your final exam grades"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "app",
+      "line": "m1"
+     },
+     "retry": "Read the first message from your mother again.",
+     "hint": "Read in Hard words what an aanvullende beurs is.",
+     "explain": "The aanvullende beurs mainly depends on the income of your parents. The number of brothers and sisters also counts. DUO advises you to always apply for it.",
+     "sources": [
+      "duoAanvullend",
+      "roHo"
+     ]
+    },
+    {
+     "id": "hoogstens",
+     "short": "Highest aanvullende beurs from September 2027",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "tabel"
+     ],
+     "prompt": "What is the most aanvullende beurs you can get per month from September 2027?",
+     "correct": 507.1,
+     "pointTo": {
+      "doc": "tabel",
+      "line": "aanv"
+     },
+     "retry": "Find the line in the table with the word aanvullende.",
+     "hint": "Read in Hard words which word goes with extra money from DUO. Find that word in the table.",
+     "explain": "From September 2027 the aanvullende beurs is at most € 507.10 per month. How much you get depends on your parents.",
+     "sources": [
+      "duoBedragen"
+     ]
+    },
+    {
+     "id": "lening",
+     "short": "Always pay back",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "What must you always pay back, even if you get your diploma?",
+     "options": [
+      [
+       "c",
+       "The loan"
+      ],
+      [
+       "a",
+       "The basisbeurs"
+      ],
+      [
+       "b",
+       "The aanvullende beurs"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "app",
+      "line": "m3"
+     },
+     "retry": "A grant can become a gift. What never does?",
+     "hint": "Read in Hard words which money you pay back later.",
+     "explain": "You always pay back a loan and collegegeldkrediet, with interest. So do not borrow more than you need.",
+     "sources": [
+      "duoGift",
+      "roHo"
+     ]
+    }
+   ],
+   "clue": "The 3rd digit of the lock is the last digit of the highest aanvullende beurs in the table. Look only at the whole euros.",
+   "clueFull": true,
+   "digit": "7",
+   "remember": "Always apply for the aanvullende beurs. Borrowing is possible too, but you always pay that back.",
+   "teacherNote": "The aanvullende beurs depends on the income of the parents and the number of brothers and sisters. Apply once; DUO works it out again every year. Less or no aanvullende beurs? Then you can borrow the difference extra. Do you pay instellingscollegegeld (institutional tuition fees)? Then the collegegeldkrediet from September to December 2027 is at most € 1,154.60 per month. You always pay back the loan and collegegeldkrediet, with interest from the moment you borrow. Interest 2027: 2.70% for most students (SF35), 3.28% for a smaller group (SF15). In 2026 it was 2.33% and 2.29%."
+  },
+  {
+   "id": "gift",
+   "title": "Gift or pay back?",
+   "where": "Monday 7 February 2028",
+   "intro": "You have been studying for half a year now. Your friend Mila started in September 2027, just like you. It was her first course, after secondary school. Now she has stopped. She sends you a message.",
+   "docs": {
+    "app": {
+     "type": "chat",
+     "name": "Mila",
+     "messages": [
+      [
+       "a1",
+       "them",
+       "I stopped my course on 20 December.",
+       "21:05"
+      ],
+      [
+       "a2",
+       "them",
+       "On 21 December I stopped my studiefinanciering in Mijn DUO."
+      ],
+      [
+       "a3",
+       "them",
+       "I still just use my ov-kaart. That is allowed, right?"
+      ]
+     ]
+    },
+    "overzicht": {
+     "type": "table",
+     "title": "Prestatiebeurs (performance-related grant) hbo and university (rules of DUO)",
+     "rows": [
+      [
+       "p1",
+       "Basisbeurs",
+       "diploma within 10 years? Then it becomes a gift. Otherwise you pay it back."
+      ],
+      [
+       "p2",
+       "Aanvullende beurs",
+       "the first 5 months are always a gift. The rest becomes a gift with a diploma within 10 years."
+      ],
+      [
+       "p3",
+       "Studentenreisproduct",
+       "diploma within 10 years? Then it becomes a gift. Otherwise you pay it back."
+      ],
+      [
+       "p4",
+       "Loan and collegegeldkrediet",
+       "always pay back, with interest."
+      ],
+      [
+       "p5",
+       "Stopping in your 1st year?",
+       "Does your studiefinanciering stop before 1 February? Then you usually do not pay back the grant and the travel product of that year. Conditions apply."
+      ]
+     ],
+     "plain": "Prestatiebeurs (performance-related grant): money that is a loan at first. Get your diploma on time, and you do not have to pay it back. Gift: money you do not pay back. Ov-schuld (public transport debt): money you must pay DUO if you travel without the right to your travel product."
+    }
+   },
+   "questions": [
+    {
+     "id": "gift",
+     "short": "Gift with diploma",
+     "type": "single",
+     "docs": [
+      "overzicht"
+     ],
+     "prompt": "You get your diploma within 10 years. What becomes a gift then?",
+     "options": [
+      [
+       "c",
+       "The basisbeurs, the aanvullende beurs and the studentenreisproduct"
+      ],
+      [
+       "a",
+       "Everything, including the loan"
+      ],
+      [
+       "b",
+       "Only the studentenreisproduct"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "overzicht",
+      "lines": [
+       "p1",
+       "p2",
+       "p3",
+       "p4"
+      ]
+     },
+     "retry": "Look at which lines have the word gift. Which line does not?",
+     "hint": "Read lines 1 to 4 of the overview. Where is the word gift?",
+     "explain": "Basisbeurs, aanvullende beurs and travel product become a gift with a diploma within 10 years. The first 5 months of aanvullende beurs are always a gift.",
+     "sources": [
+      "duoGift",
+      "roHo",
+      "roReis"
+     ]
+    },
+    {
+     "id": "mila",
+     "short": "Mila and her ov",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "Mila still travels with her studentenreisproduct. Is that allowed?",
+     "options": [
+      [
+       "a",
+       "Yes, until the end of the study year"
+      ],
+      [
+       "c",
+       "No. She had to stop it in January already. Now she gets an ov-schuld"
+      ],
+      [
+       "b",
+       "Yes, as long as her ov-kaart works"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "app",
+      "lines": [
+       "a1",
+       "a3"
+      ]
+     },
+     "retry": "The travel product belongs to your studiefinanciering. Mila has stopped that.",
+     "hint": "Read in Hard words what an ov-schuld is.",
+     "explain": "Mila stopped on 20 December. From 1 January she was no longer allowed to travel with her travel product. She had to stop it by 10 January at an ophaalautomaat, for example at the station. She still travels anyway. That is why she gets an ov-schuld. She may not have to pay back her grant and travel product of this year. Look at line 5 of the overview.",
+     "sources": [
+      "duoStop",
+      "duoOvschuld",
+      "duoEerstejaars"
+     ]
+    },
+    {
+     "id": "termijn",
+     "short": "Sem, diploma after 11 years",
+     "type": "single",
+     "docs": [
+      "overzicht"
+     ],
+     "prompt": "Sem does a 4-year hbo course. He only gets his diploma after 11 years. He had no special reason for the delay, such as an illness. What applies to his basisbeurs then?",
+     "options": [
+      [
+       "c",
+       "He pays it back, with interest, because it took longer than 10 years"
+      ],
+      [
+       "a",
+       "It becomes a gift, because he has a diploma"
+      ],
+      [
+       "b",
+       "It becomes a gift, because his course takes 4 years"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "overzicht",
+      "line": "p1"
+     },
+     "retry": "Read line 1 of the overview. Did Sem get his diploma on time?",
+     "hint": "Compare the 11 years of Sem with the number in line 1 of the overview.",
+     "explain": "A diploma only counts within 10 years. Sem took 11 years. Then he pays back his basisbeurs, with interest. Are you delayed by an illness or disability? Then DUO can sometimes make an exception.",
+     "sources": [
+      "duoGift",
+      "roHo",
+      "roReis",
+      "duoHoelang"
+     ]
+    }
+   ],
+   "clue": "The 4th digit of the lock is the number of lines in the overview with the word gift.",
+   "clueFull": true,
+   "digit": "3",
+   "remember": "Your grant is a loan at first. Get your diploma within 10 years, then it becomes a gift. Stopping? Stop your travel product in time.",
+   "teacherNote": "Prestatiebeurs: a gift with a diploma within 10 years; the first 5 months of aanvullende beurs are always a gift. The ten-year diploma period starts in the first month in which you receive studiefinanciering for hbo or university. A studentenreisproduct also counts as studiefinanciering. Special circumstances, such as illness or a disability, can make the period longer. Eerstejaarsregeling (first-year rule): do you get prestatiebeurs for hbo or university for the first time, and does your studiefinanciering stop before 1 February? Then you do not pay back the basisbeurs, aanvullende beurs and travel product of that year. You may not get prestatiebeurs for hbo or university again in the same study year. Other dates apply if you come from mbo (DUO). This is possible once for hbo or university. Mila stopped on 20 December 2027; her studiefinanciering stops on 1 January 2028. Mila meets the eerstejaarsregeling, provided she does not get prestatiebeurs for hbo or university again in the same study year. She does have to pay back any ordinary loan. Travel product: no more travel from the 1st of the month after deregistering, stop it by the 10th at the latest. Ov-schuld in 2026: € 96.09 per half month in the 1st month, then € 192.21 per half month. The amounts for 2027 are on duo.nl from January. The amount goes up every year on 1 January; check duo.nl for 2027 and 2028."
+  }
+ ],
+ "debrief": [
+  "Will you study after this school? Will you stay living at home or move into a student room? What matters most to you?",
+  "Borrowing for your studies: when do you think that is smart, and when not? What would you use the money for?",
+  "Who can help you with DUO and Mijn DUO? What do you want to learn to arrange yourself?"
+ ],
+ "plan": {
+  "intro": "Make your own if-then plan and tell your neighbour. Choose a situation and an action. Set a reminder on your phone.",
+  "when": [
+   "I have signed up for a course",
+   "I move into a student room",
+   "I stop my studies"
+  ],
+  "then": [
+   "I apply in Mijn DUO for studiefinanciering, the aanvullende beurs and my travel product",
+   "I register with my new municipality and enter my living situation in Mijn DUO",
+   "I stop my travel product at an ophaalautomaat at the station"
+  ]
+ },
+ "teacher": {
+  "answers": {
+   "format": "text",
+   "head": [
+    "Room",
+    "Question",
+    "Right answer"
+   ],
+   "rows": [
+    [
+     "1",
+     "Where to apply",
+     "At DUO, in Mijn DUO"
+    ],
+    [
+     "1",
+     "Cheap travel",
+     "The studentenreisproduct"
+    ],
+    [
+     "1",
+     "Kinds of travel product",
+     "A week subscription; a weekend subscription"
+    ],
+    [
+     "1",
+     "**Digit**",
+     "**2**"
+    ],
+    [
+     "2",
+     "Basisbeurs uitwonend 2027",
+     "€ 335.10"
+    ],
+    [
+     "2",
+     "Difference with thuiswonend",
+     "€ 200.65"
+    ],
+    [
+     "2",
+     "When uitwonend",
+     "A different address from your parents with the municipality, and really living there"
+    ],
+    [
+     "2",
+     "**Digit**",
+     "**0**"
+    ],
+    [
+     "3",
+     "What the aanvullende beurs depends on",
+     "The income of your parents"
+    ],
+    [
+     "3",
+     "Highest aanvullende beurs from September 2027",
+     "€ 507.10"
+    ],
+    [
+     "3",
+     "Always pay back",
+     "The loan"
+    ],
+    [
+     "3",
+     "**Digit**",
+     "**7**"
+    ],
+    [
+     "4",
+     "Gift with diploma",
+     "The basisbeurs, the aanvullende beurs and the studentenreisproduct"
+    ],
+    [
+     "4",
+     "Mila and her ov",
+     "No. She had to stop it in January already. Now she gets an ov-schuld"
+    ],
+    [
+     "4",
+     "Sem, diploma after 11 years",
+     "He pays it back, with interest, because it took longer than 10 years"
+    ],
+    [
+     "4",
+     "**Digit**",
+     "**3**"
+    ],
+    [
+     "",
+     "**Code**",
+     "**2073**"
+    ]
+   ],
+   "after": "Start and end check form A: C1 At DUO, in Mijn DUO. C2 No, because she is still registered at her parents' address. C3 You pay it back, with interest. C4 Yes, because she got her diploma within 10 years. Form B: B1 At DUO, in Mijn DUO. B2 No, because she is still registered at her parents' address. B3 You pay it back, with interest. B4 Yes, because he got his diploma within 10 years."
+  },
+  "goal": "1. The pupil knows that you apply for studiefinanciering and the studentenreisproduct at DUO, and which two kinds of travel product there are. 2. The pupil can read the basisbeurs for thuiswonend and uitwonend in a table, work out the difference and say when you are usually uitwonend for DUO. 3. The pupil can say what the aanvullende beurs mainly depends on and that you always pay back a loan. 4. The pupil can explain what a prestatiebeurs is (a gift with a diploma within 10 years) and that you stop your travel product when you stop studying.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Start with the whole class",
+    "text": "Let the pairs switch on their device now. Then the screen goes dark for a moment. Ask the class one or two open questions, for example: What do you already know about studiefinanciering? What must you arrange yourself at DUO? Write briefly on the board what the class already knows. That way everyone starts with the same base. The start check is then a quick check."
+   },
+   {
+    "from": 2,
+    "to": 5,
+    "title": "Explanation and logging in",
+    "text": "Show the teacher screen. Pupils open the link and work in pairs on one screen. Agree who reads out and who taps. Swap every room."
+   },
+   {
+    "from": 5,
+    "to": 7,
+    "title": "Start check",
+    "text": "Each pair answers four questions (form A or B) before the clock starts. Give no hints."
+   },
+   {
+    "from": 7,
+    "to": 29,
+    "title": "Escape",
+    "text": "Start the class timer. Pairs play four rooms and write down each digit. Finished before time? Let the pair talk about the discussion questions on the end screen."
+   },
+   {
+    "at": 29,
+    "title": "Stop",
+    "text": "Say: stop. Do not read out the code of the lock. Pairs that are still busy stop too: they tap We stop and then Go to the end check. Everyone goes on with the end check and the if-then plan. Started later? Still stop at minute 29, even if the class timer is still running."
+   },
+   {
+    "from": 29,
+    "to": 32,
+    "title": "End check",
+    "text": "The other form: four questions about the same rules. Then each pair sees what it got right, before and after."
+   },
+   {
+    "from": 32,
+    "to": 39,
+    "title": "Discussion",
+    "text": "Ask by show of hands: who had 3 or 4 right in the start check? And in the end check? Ask which room was hardest and begin there. Use the discussion questions. Ask about experiences, not about amounts at home."
+   },
+   {
+    "from": 39,
+    "to": 41,
+    "title": "Closing",
+    "text": "Let two or three pupils say their if-then plan out loud. Then ask the closing question."
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "title": "Spare time",
+    "text": "4 minutes of slack. Use them if logging in or the discussion takes longer."
+   }
+  ],
+  "materials": [
+   "one device per pair",
+   "pen and paper for the digits",
+   "a smartboard or projector"
+  ],
+  "care": [
+   "Room 3 is about the income of parents. Do not ask pupils in class about the money of their own family.",
+   "The lock code is on the answer sheet. Do not show the code on the board before minute 29.",
+   "A wrong answer is crossed out. After a mistake a pair gets a tip and one more try; after that the pair sees the right answer. The end screen shows how many questions were right first time."
+  ],
+  "closing": "Name two things you arrange at DUO before you start studying, and one thing you do when you stop.",
+  "level": "upper secondary",
+  "groupExample": "Year 12"
+ },
+ "sources": {
+  "duoAanvragen": {
+   "name": "DUO, applying for studiefinanciering (in Dutch)",
+   "url": "https://duo.nl/particulier/studiefinanciering/aanvragen.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "nlwwAanvragen": {
+   "name": "Netherlands Worldwide (Ministry of Foreign Affairs), how to apply for student finance",
+   "url": "https://netherlandsworldwide.nl/student-finance-abroad/how-apply",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "roReis": {
+   "name": "Rijksoverheid (Dutch government), right to a travel product for students (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/themas/onderwijs/studiefinanciering/vraag-en-antwoord/studiefinanciering/recht-reisproduct-studenten",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoOv": {
+   "name": "DUO, public transport (ov) (in Dutch)",
+   "url": "https://duo.nl/particulier/studiefinanciering/ov.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoBedragen": {
+   "name": "DUO, amounts of studiefinanciering (in Dutch)",
+   "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+   "checked": "2026-11-06",
+   "until": "31 Dec 2027 (all amounts used; collegegeldkrediet € 230,92 is for Sep to Dec 2027)"
+  },
+  "duoReisAanvragen": {
+   "name": "DUO, applying for the studentenreisproduct (in Dutch)",
+   "url": "https://duo.nl/particulier/ov-en-reizen/aanvragen.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027 (DUO announces a move to OVpay)"
+  },
+  "duoVoorwaarden": {
+   "name": "DUO, conditions (in Dutch)",
+   "url": "https://duo.nl/particulier/studiefinanciering/voorwaarden.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoUitwonend": {
+   "name": "DUO, uitwonend (living away from home) (in Dutch)",
+   "url": "https://duo.nl/particulier/studiefinanciering/uitwonend.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "wsf15": {
+   "name": "Wet studiefinanciering 2000 (Student Finance Act), art. 1.5 para. 1 (in Dutch)",
+   "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0011453&hoofdstuk=1&artikel=1.5",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoAanvullend": {
+   "name": "DUO, aanvullende beurs (supplementary grant) (in Dutch)",
+   "url": "https://duo.nl/particulier/studiefinanciering/aanvullende-beurs.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoAanvullendHoeveel": {
+   "name": "DUO, aanvullende beurs studiefinanciering (in Dutch)",
+   "url": "https://duo.nl/particulier/aanvullende-beurs-studiefinanciering/index.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "roHo": {
+   "name": "Rijksoverheid, studiefinanciering for hbo and university (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/themas/onderwijs/studiefinanciering/studiefinanciering-hbo-universiteit",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoGift": {
+   "name": "DUO, gift or pay back (in Dutch)",
+   "url": "https://duo.nl/particulier/studiefinanciering/gift-of-terugbetalen.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; interest rate changes yearly (1 Jan)"
+  },
+  "duoHoelang": {
+   "name": "DUO, how long you are entitled to the studentenreisproduct (in Dutch)",
+   "url": "https://duo.nl/particulier/ov-en-reizen/hoelang-recht.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoEerstejaars": {
+   "name": "DUO, stopping in your 1st year (in Dutch)",
+   "url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/stoppen-in-je-eerste-jaar.jsp",
+   "checked": "2026-11-06",
+   "until": "No set date; check Jan 2027"
+  },
+  "duoStop": {
+   "name": "DUO, stopping the studentenreisproduct (in Dutch)",
+   "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp",
+   "checked": "2026-11-06",
+   "until": "Rule: no set date"
+  },
+  "duoOvschuld": {
+   "name": "DUO, what is an ov-schuld (in Dutch)",
+   "url": "https://duo.nl/particulier/ov-schuld-terugbetalen/index.jsp",
+   "checked": "2026-11-06",
+   "until": "Rule: no set date. Ov-schuld amounts (teacher only) valid for 2026"
+  }
+ },
+ "lang": "en"
+}

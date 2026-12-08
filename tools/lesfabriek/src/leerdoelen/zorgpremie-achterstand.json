@@ -1,0 +1,267 @@
+{
+ "slug": "zorgpremie-achterstand",
+ "titel": "Zorgpremie niet betaald",
+ "niveau": "havo 5, vwo 6, mbo niveau 3 en 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: wat je regelt als je 18 wordt en bij wie je hulp vraagt (Nibud). Mentoruur heeft geen eigen programma."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: havo E1 (schulden), G2.2 (verplichte verzekering); vwo E1 en G4.4."
+  },
+  "maatschappijleer": {
+   "past": true,
+   "tekst": "Deels: D2 Sociale rechten en plichten, met de zorgplicht als voorbeeld."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: de algemene burgerschapsopdracht (WVO art. 2.2); die noemt geen geldzaken. Mbo: economische dimensie (deels)."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Weten dat je vanaf de maand na je 18e verjaardag zelf zorgpremie betaalt en dat je zorgtoeslag zelf aanvraagt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten welke toeslagen er bestaan en waar je die kunt aanvragen na je 18e",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten met welke wet- en regelgeving (tegemoetkomingen, uitkeringen, verzekeringen) je te maken kunt krijgen als je 18 bent",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "benoemen welke financiële verantwoordelijkheden en verplichtingen je hebt vanaf je 18e",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "toeslagen, tegemoetkomingen en andere subsidies aanvragen en zo nodig aanpassen",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "G2.2 verplichte verzekering (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 19"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "G4.4 verplichte verzekering (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 17"
+    },
+    {
+     "vak": "Maatschappijleer",
+     "onderdeel": "D2 Sociale rechten en plichten (deels)",
+     "niveau": "havo en vwo",
+     "bron": [
+      "mlHavo",
+      "mlVwo"
+     ],
+     "pagina": "pdf p. 3"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "dimensie 2.2 Economisch, budgettering en financiële speelruimte (deels)",
+     "niveau": "mbo",
+     "bron": "burgerschapMbo",
+     "pagina": "bijlage 1, par. 2.2"
+    }
+   ]
+  },
+  {
+   "doel": "Weten dat de verzekeraar na 2 maanden achterstand een betalingsregeling aanbiedt, dat de basisverzekering doorloopt en dat een aanvullende verzekering kan stoppen.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "begrijpen dat er een schuld of boete ontstaat als je een rekening te laat betaalt",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "beoordelen of een verzekering verplicht, noodzakelijk, wenselijk of optioneel is (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 24"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "tekorten aanpakken als ze zich voordoen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd, schulden (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "G2.2 verplichte verzekering (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 19"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "G4.4 verplichte verzekering (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 17"
+    }
+   ]
+  },
+  {
+   "doel": "Weten dat je na 6 maanden achterstand bij het CAK komt, dat de premie dan vaak via je loon gaat en dat de oude schuld blijft.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "begrijpen dat er een schuld of boete ontstaat als je een rekening te laat betaalt",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "verschillende vormen van schulden benoemen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 23"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "een overzicht maken van bezittingen, betalingsachterstanden en andere schulden (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Gezinnen ruilen over de tijd, schulden (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 16"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "E1 Intertemporele ruil (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 13"
+    }
+   ]
+  },
+  {
+   "doel": "Weten hoe je uit de regeling van het CAK komt (schuld aflossen, schuldhulp) en waar gratis hulp is.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "gebruik maken van instanties of organisaties bij geldvragen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "uitzoeken bij welke instanties of organisaties je terecht kunt met geldvragen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 24"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "hulp inschakelen als je er zelf niet uitkomt",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "gebruik maken van organisaties die ondersteuning bieden bij financiële vragen",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 11"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  }
+ ],
+ "noot": "CAK, betalingsregeling en schuldhulp staan in geen van de bronnen letterlijk. Het vakonderdeel Economie koppelt alleen aan verplichte verzekering en schulden in het algemeen. \"(deels)\" betekent: de bron dekt een deel van het leerdoel. De mbo-kwalificatie-eisen zijn gelezen via de geciteerde tekst in het adviesrapport Burgerschapsonderwijs (2023), niet rechtstreeks in de wettenbank. De eisen worden naar verwachting herijkt per studiejaar 2027-2028.",
+ "noot_bronnen": [
+  "burgerschapMbo"
+ ],
+ "bronnen": {
+  "burgerschapMbo": {
+   "titel": "Examen- en kwalificatiebesluit beroepsopleidingen WEB, bijlage 1 bij art. 17a lid 3: Generieke kwalificatie-eisen loopbaan en burgerschap",
+   "url": "https://wetten.overheid.nl/BWBR0027963/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-04"
+  },
+  "mlHavo": {
+   "titel": "Examenprogramma maatschappijleer havo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/examenprogramma-maatschappijleer-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "mlVwo": {
+   "titel": "Examenprogramma maatschappijleer vwo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-maatschappijleer-vwo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

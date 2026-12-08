@@ -31,16 +31,16 @@ Address: `https://ollie0409.github.io/escape18/lessons.json`. One JSON object, U
 | `walkthrough_video` | string (URL) | The explainer video (mp4). |
 | `nibud_themes_note` | string | What `nibud_status` values mean. |
 | `curriculum_status_note` | string | What `curriculum[].status` values mean. |
-| `lessons` | array | 17 lesson objects, below. |
+| `lessons` | array | 21 lesson objects, below. |
 
 ### One lesson (`lessons[]`)
 
-All 17 lessons have every field.
+All 21 lessons have every field.
 
 | Field | Type | Meaning |
 |---|---|---|
 | `slug` | string | Id of the lesson, `[a-z0-9-]`. Folder name on the site; also in the results id `escape18-<slug>`. |
-| `status` | string | `live` for all 17. |
+| `status` | string | `live` for all 21. |
 | `title` | string | Title as shown to pupils and teachers. |
 | `url` | string (URL) | The lesson: `<site><slug>/`. Pupil start screen; see section 3 for the teacher screen. |
 | `teacher_sheet_pdf` | string (URL) | Teacher sheet: `<site><slug>/docent.pdf`. |
@@ -68,7 +68,7 @@ All 17 lessons have every field.
 
 ### Files per lesson that `lessons.json` does not list
 
-Derived from `slug`; every one exists for all 17 lessons unless stated.
+Derived from `slug`; every one exists for all 21 lessons unless stated.
 
 | Path | What |
 |---|---|
@@ -79,7 +79,7 @@ Derived from `slug`; every one exists for all 17 lessons unless stated.
 | `en/<slug>/` | English version, only for `belasting-terug`, `eerste-bijbaan`, `op-kamers`, `rekening-blijft-liggen`, `studiefinanciering`, `verzekerd`. `en/<slug>/teacher.pdf` exists for four of them (not `op-kamers`, `studiefinanciering`). |
 
 The lesson content itself (rooms, questions, documents, sources, teacher notes) is inline in each lesson page as `window.E18_LESSON`
-(top-level keys such as `slug`, `title`, `lead`, `minutes`, `checked`, `validUntil`, `check`, `rooms`, `debrief`, `teacher`, `sources`).
+(top-level keys such as `slug`, `title`, `lead`, `minutes`, `checked`, `validUntil`, `check`, `rooms`, `debrief`, `teacher`, `sources`; optional `fast` {q, a} for Snel klaar?, `lessonVersion` and `changes` [{v, date, text}]; with `lessonVersion` the version in every event is `<slug>-v<lessonVersion>-<yyyymmdd>-<hash>`).
 That format is internal to the engine and not described here.
 
 ## 2. Two engines
@@ -174,14 +174,14 @@ teacher can still send under Nee after ticking a box.
 |---|---|---|
 | `teacher_start` | teacher screen, at start (Ja only) | `variant`, `rooms` (number), `lang` |
 | `reuse` | teacher screen, when the same device starts the lesson again on another day (Ja only) | `product`, `times` (2 to 5), `since` (`week`, `maand`, `langer`) |
-| `feedback` | teacher form | `again` (`ja`, `twijfel`, `nee`), `used` (`heel`, `kort`, `deels`), `pupils`, `minutes`, `worked` and `notworked` (teacher free text, at most 500 characters) |
+| `feedback` | teacher form | `again` (`ja`, `twijfel`, `nee`) and `used` (`heel`, `kort`, `deels`), the only required fields; optional `pupils`, `minutes`, `worked` and `notworked` (teacher free text, at most 500 characters), `second` (what the teacher needs for a second lesson: `niets`, `tijd`, `ict`, `aanpassing`, `akkoord`, `anders`), `colleague` (a role, never a name: `mentoren`, `vak`, `lob`, `sectie`, `niemand`, `weetniet`), `quote` |
 | `start` | pupil, at start | `variant`, `lang` |
-| `check` | pupil, start and end check | `phase` (`start`, `end`), `form` (`A`, `B`), `score`, `max`, `items` (per question: id, right or not, optional confidence 1 to 3), `ceil` (start check only) |
-| `answer` | pupil, per question | `room`, `q` (ids), `choice` (first answer: an option id, ids, or a typed number; a number above 10,000,000 is never sent), `first` (right the first time), `tries`, `hint`, `sec` |
-| `room` | pupil, room done | `room`, `sec` |
+| `check` | pupil, start and end check | `phase` (`start`, `end`), `form` (`A`, `B`), `score`, `max`, `items` (per question: id, right or not, `choice` (the chosen option id), optional confidence 1 to 3, `ctl: true` for the control question), `ceil` (start check only). A check question with `control: true` in the lesson data (id XA or XB, always last) is a rule from outside the lesson: it is logged as an item, but `score`, `max` and `ceil` count only the lesson questions |
+| `answer` | pupil, per question | `room`, `q` (ids), `choice` (first answer: an option id, ids, or a typed number; a number above 10,000,000 is never sent), `first` (right the first time), `tries`, `hint`, `sec`, `right` (final verdict: false when the answer was shown) |
+| `room` | pupil, room done | `room`, `sec`, `clue` (tries at the room's digit: 1 or 2, 0 when it was not found) |
 | `lock` | pupil, final lock (or stopped early) | `opened`, `sec` |
 | `end` | pupil, end | `sec` |
-| `pupil_feedback` | pupil, optional taps | `fun` (1 to 5), `learned` (1 to 5), `wish` (optional topic id from a fixed list) |
+| `pupil_feedback` | pupil, optional taps | `fun` (1 to 5), `learned` (1 to 5), `wish` (optional topic id from a fixed list), `hard` (optional: `uitleg`, `regels`, `rekenen`, `samen`, `techniek`, `niets`) |
 
 `plan` is in both whitelists; the topic engine does not send it.
 

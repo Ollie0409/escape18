@@ -35,7 +35,8 @@ test('new lessons of 4 Dec: listed (lessons.json, sitemap, catalogue, les page),
   const lessen = fs.readFileSync(REPO + '/lessen.html', 'utf8');
   for (const slug of NEW_LISTED) {
     expect(LESSONS).toContain(slug);
-    expect(sitemap).toContain('/' + slug + '/</loc>');
+    expect(sitemap).not.toContain('/' + slug + '/</loc>');  // audit 4 Dec block 2: play pages leave the sitemap, the les page is canonical
+    expect(fs.readFileSync(REPO + '/' + slug + '/index.html', 'utf8')).toContain('<link rel="canonical" href="https://ollie0409.github.io/escape18/les/' + slug + '.html">');
     expect(sitemap).toContain('/les/' + slug + '.html</loc>');
     expect(lessen).toContain('id="cat-t-' + slug + '"');
     expect(fs.existsSync(REPO + '/les/' + slug + '.html')).toBe(true);
@@ -55,8 +56,8 @@ test('review fixes of 4 Dec: wording, help numbers, time plan, parallel checks, 
     data[slug] = await lessonData(page);
     const L = data[slug], plan = L.teacher.plan;
     expect(plan.find(p => p.title === 'Startcheck')).toMatchObject({ from: 4, to: 7 });
-    expect(plan.find(p => p.title === 'Escape')).toMatchObject({ from: 7, to: 32 });
-    expect(L.check.A).toHaveLength(4); expect(L.check.B).toHaveLength(4);
+    expect(plan.find(p => p.title === 'Escape')).toMatchObject({ from: 7, to: 29 });  // audit 4 Dec block 2: escape 22 minutes
+    expect(L.check.A.filter(q => !q.control)).toHaveLength(4); expect(L.check.B.filter(q => !q.control)).toHaveLength(4);
     expect(pdf(slug + '/docent.pdf')).toContain('Vragen of een fout gevonden? olivierrunge@gmail.com');
   }
   const all = slug => JSON.stringify(data[slug]);
@@ -219,7 +220,7 @@ test.describe('je-eerste-maand-vmbo (trial, older engine)', () => {
     expect(X.CODE).toBe('1724');
     const lessons = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
     expect(lessons.lessons.map(l => l.slug)).toContain('je-eerste-maand-vmbo');
-    expect(fs.readFileSync(REPO + '/sitemap.xml', 'utf8')).toContain('/je-eerste-maand-vmbo/</loc>');
+    expect(fs.readFileSync(REPO + '/sitemap.xml', 'utf8')).toContain('/les/je-eerste-maand-vmbo.html</loc>');
     const { execFileSync } = await import('node:child_process');
     const p9 = execFileSync('pdftotext', ['-q', '-f', '9', '-l', '9', REPO + '/pilotpakket/je-eerste-maand-vmbo.pdf', '-'], { encoding: 'utf8' });
     expect(p9).toContain('antwoordblad voor de docent'); // the Lesdag link opens the pack on page 9
@@ -263,7 +264,7 @@ test.describe('je-eerste-maand-a2 (ISK, older engine)', () => {
   test('noindex, not listed, own product; pupil plays every room, lock 1724, end check', async ({ page, mock }) => {
     await page.goto(SITE() + A2 + '/');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-    await expect(page).toHaveTitle(/\(A2\)/);
+    await expect(page).toHaveTitle(/eenvoudig Nederlands/);
     const html = fs.readFileSync(REPO + '/' + A2 + '/index.html', 'utf8');
     expect(html).toContain("const PRODUCT = 'escape18-je-eerste-maand-a2';");
     for (const f of ['lessons.json', 'sitemap.xml', 'lessen.html', 'index.html', 'docenten/index.html', 'leerlijn.html']) expect(fs.readFileSync(REPO + '/' + f, 'utf8'), f).not.toContain(A2);
@@ -297,6 +298,23 @@ test.describe('je-eerste-maand-a2 (ISK, older engine)', () => {
     await page.locator('#e18-en-toggle').click();
     await expect(page.locator('.en-help')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.classList.contains('e18-en'))).toBe(false);
+  });
+
+  test('blok 3 (audit doelgroepen): word list, no clock, no hint cost, ISK note and Korte les by default for the teacher', async ({ page }) => {
+    await page.goto(SITE() + A2 + '/');
+    const words = page.locator('details.e18-words');
+    await expect(words.locator('summary')).toHaveText('Woordenlijst: lees dit eerst');
+    await words.locator('summary').click();
+    await expect(words.locator('dd').first()).toContainText('inlog voor websites van de overheid');
+    expect(await page.evaluate(() => window.E18.escaperun.HINT_MS)).toBe(0);
+    const html = fs.readFileSync(REPO + '/' + A2 + '/index.html', 'utf8');
+    for (const t of ['Je logt in met DigiD.', 'Soms betaalt iemand anders, bijvoorbeeld je ouders.', 'Code van het bord (niet verplicht)', 'Nettoloon: het geld dat op je rekening komt.']) expect(html, t).toContain(t);
+    await page.click('[data-action="start:ESC-MAAND:basis"]');
+    await expect(page.locator('.esc-clock')).toBeHidden();
+    await page.goto('about:blank');
+    await page.goto(SITE() + A2 + '/#docent');
+    await expect(page.locator('.t-isk')).toContainText('asielzoekers');
+    await expect(page.locator('[data-action="t-les:short"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('English help knows the room texts, check items and dynamic lines', async ({ page }) => {

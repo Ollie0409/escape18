@@ -1,0 +1,1271 @@
+{
+ "slug": "kopen-onder-druk",
+ "title": "Kopen onder druk",
+ "lead": "Een influencer, een afteltimer, je vrienden en een knop Later betalen. Herken de druk en beslis zelf.",
+ "fictional": "Lotte, Yusuf, Sanne, Glimwinkel en de bedragen zijn verzonnen. De regels en adviezen zijn echt.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-04",
+ "validUntil": "2027-08-31",
+ "readAid": true,
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Een influencer kreeg een product gratis en laat het zien. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Het is haar eigen mening, geen reclame"
+     ],
+     [
+      "b",
+      "Ze moet duidelijk zeggen dat het reclame is"
+     ],
+     [
+      "c",
+      "Ze hoeft alleen iets te zeggen als ze geld kreeg"
+     ],
+     [
+      "d",
+      "Ze hoeft niets te zeggen als het een klein product is"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A2",
+    "prompt": "Je broek komt op 10 juni. Tot en met wanneer kun je meestal laten weten dat je van de koop af wilt?",
+    "options": [
+     [
+      "a",
+      "17 juni"
+     ],
+     [
+      "b",
+      "24 juni"
+     ],
+     [
+      "c",
+      "24 juli"
+     ],
+     [
+      "d",
+      "27 juni"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A3",
+    "prompt": "Je wilt iets kopen. Welke vraag raadt het Nibud aan?",
+    "options": [
+     [
+      "a",
+      "Hebben mijn vrienden het al?"
+     ],
+     [
+      "b",
+      "Kan ik het betalen?"
+     ],
+     [
+      "c",
+      "Kan ik het met korting krijgen?"
+     ],
+     [
+      "d",
+      "Past het bij wat influencers dragen?"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A4",
+    "prompt": "Wat is achteraf betalen?",
+    "options": [
+     [
+      "a",
+      "Je betaalt met je spaargeld, net als met pinnen"
+     ],
+     [
+      "b",
+      "Je koopt nu en hebt een schuld tot je betaalt"
+     ],
+     [
+      "c",
+      "Je krijgt korting omdat je later betaalt"
+     ],
+     [
+      "d",
+      "Je koopt nu en je hebt geen schuld tot je betaalt"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Milan verdient € 2.000 en Kiki verdient € 800. Ze willen de vaste lasten delen. Wanneer past ieder de helft?",
+    "options": [
+     [
+      "a",
+      "Altijd, want ieder betaalt evenveel"
+     ],
+     [
+      "b",
+      "Nooit, want hun inkomens verschillen"
+     ],
+     [
+      "c",
+      "Als Kiki na het betalen genoeg overhoudt"
+     ],
+     [
+      "d",
+      "Als Milan na het betalen genoeg overhoudt"
+     ]
+    ],
+    "correct": "c",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Een influencer geeft een kortingscode met haar eigen naam. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Het is haar eigen mening, geen reclame"
+     ],
+     [
+      "b",
+      "Ze moet duidelijk zeggen dat het reclame is"
+     ],
+     [
+      "c",
+      "Ze hoeft alleen iets te zeggen als ze geld kreeg"
+     ],
+     [
+      "d",
+      "Ze hoeft niets te zeggen over haar eigen kortingscode"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je jas komt op 3 mei. Tot en met wanneer kun je meestal laten weten dat je van de koop af wilt?",
+    "options": [
+     [
+      "a",
+      "10 mei"
+     ],
+     [
+      "b",
+      "17 mei"
+     ],
+     [
+      "c",
+      "17 juni"
+     ],
+     [
+      "d",
+      "24 mei"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je wilt nieuwe oortjes. Welke vraag raadt het Nibud aan?",
+    "options": [
+     [
+      "a",
+      "Wat moet ik ervoor laten?"
+     ],
+     [
+      "b",
+      "Wat vinden mijn vrienden ervan?"
+     ],
+     [
+      "c",
+      "Zijn ze nu in de aanbieding?"
+     ],
+     [
+      "d",
+      "Heeft de influencer ze ook?"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je bestelt schoenen en kiest achteraf betalen. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Je hebt een schuld tot je betaalt"
+     ],
+     [
+      "b",
+      "Je hebt de schoenen gratis tot je betaalt"
+     ],
+     [
+      "c",
+      "Je betaalt pas als je dat zelf wilt"
+     ],
+     [
+      "d",
+      "Je hebt geen schuld, want je betaalt later"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XB",
+    "prompt": "Joris is 22 en heeft niet het juiste diploma. Hij wil toch een hbo-opleiding doen. Wat kan hij soms doen?",
+    "options": [
+     [
+      "a",
+      "Zich pas na 1 mei aanmelden zonder diploma"
+     ],
+     [
+      "b",
+      "Een open dag volgen en dan toegelaten worden"
+     ],
+     [
+      "c",
+      "Een toelatingsonderzoek doen"
+     ],
+     [
+      "d",
+      "Een meeloopdag volgen als bewijs"
+     ]
+    ],
+    "correct": "c",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "influencer",
+   "title": "Reclame of mening?",
+   "where": "maandag 8 maart 2027",
+   "intro": "Het is maandag 8 maart 2027. Lotte (18) volgt influencer Sanne. Sanne laat een jas zien van webshop Glimwinkel.",
+   "docs": {
+    "post": {
+     "type": "chat",
+     "name": "Sanne (influencer, verzonnen)",
+     "sub": "post op social media",
+     "selfName": "Lotte",
+     "messages": [
+      [
+       "s1",
+       "them",
+       "Mijn nieuwe lievelingsjas! Deze kreeg ik van Glimwinkel.",
+       "09:00"
+      ],
+      [
+       "s2",
+       "them",
+       "Met mijn code SANNE20 krijg je 20 procent korting. Je steunt mij ermee!",
+       "09:00"
+      ],
+      [
+       "s3",
+       "them",
+       "De jas kost € 80.",
+       "09:01"
+      ]
+     ],
+     "note": "Verzonnen. Er staat geen #ad en geen \"reclame\" bij de post.",
+     "plain": "Influencer: iemand met veel volgers op social media. Kortingscode: een code die korting geeft. Vaak verdient de influencer aan elke aankoop met haar code."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Krijgt een influencer geld, korting of een gratis product? Dan moet duidelijk zijn dat het reclame is."
+     ],
+     [
+      "r2",
+      "Een kortingscode met de naam van de influencer betekent vaak dat zij verdient aan jouw aankoop."
+     ],
+     [
+      "r3",
+      "Reclame is pas duidelijk als je het meteen ziet. Bijvoorbeeld met #ad of het woord reclame."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "isreclame",
+     "short": "Is het reclame?",
+     "type": "single",
+     "docs": [
+      "post"
+     ],
+     "prompt": "Is de post van Sanne reclame?",
+     "options": [
+      [
+       "a",
+       "Nee, het is haar eigen mening over de jas"
+      ],
+      [
+       "b",
+       "Ja, ze kreeg de jas en heeft een eigen kortingscode"
+      ],
+      [
+       "c",
+       "Nee, want er staat geen prijs bij"
+      ],
+      [
+       "d",
+       "Ja, maar alleen als ze meer dan 1 miljoen volgers heeft"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Wat kreeg Sanne?",
+     "hint": "Kijk naar bericht s1 en s2.",
+     "explain": "Ja. Sanne kreeg de jas en heeft een eigen kortingscode. Dan is het reclame en moet ze dat duidelijk vermelden.",
+     "sources": [
+      "opReclame",
+      "srcRegels"
+     ]
+    },
+    {
+     "id": "ontbreekt",
+     "short": "Wat ontbreekt?",
+     "type": "single",
+     "docs": [
+      "post"
+     ],
+     "prompt": "Wat ontbreekt er aan de post?",
+     "options": [
+      [
+       "a",
+       "Een link naar de webshop"
+      ],
+      [
+       "b",
+       "De maat van de jas"
+      ],
+      [
+       "c",
+       "Dat ze de jas zelf heeft betaald"
+      ],
+      [
+       "d",
+       "Dat het reclame is"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3 en de notitie onder de post.",
+     "hint": "Ziet een volger meteen dat het reclame is?",
+     "explain": "Een duidelijke vermelding dat het reclame is, zoals #ad of het woord reclame. \"Je steunt mij ermee\" is niet genoeg.",
+     "sources": [
+      "srcRegels",
+      "opReclame"
+     ]
+    },
+    {
+     "id": "prijs",
+     "short": "Prijs met code",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "post"
+     ],
+     "prompt": "Hoeveel kost de jas met de code SANNE20?",
+     "correct": 64,
+     "pointTo": {
+      "doc": "post",
+      "lines": [
+       "s2",
+       "s3"
+      ]
+     },
+     "retry": "20 procent van € 80 gaat eraf.",
+     "hint": "20 procent van € 80 is € 16.",
+     "explain": "20 procent van € 80 is € 16. € 80 - € 16 = € 64. Een korting betekent niet dat je de jas nodig hebt.",
+     "sourceNone": true
+    }
+   ],
+   "digit": "3",
+   "clue": "Het 1e cijfer: hoeveel euro korting geeft 10 procent op € 30?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "10 procent is een tiende. Deel € 30 door 10.",
+   "clueWrong": {
+    "7": "Dat is wat je betaalt, niet de korting. Neem 10 procent van € 30."
+   },
+   "remember": "Gratis product of eigen kortingscode? Dan is het reclame, ook als het niet zo voelt.",
+   "teacherNote": "Gespreksvraag: waarom werkt reclame van een influencer beter dan een gewone advertentie? Noem geen echte influencers.",
+   "teacherDetail": "Volgens de Reclamecode Social Media & Influencer Marketing moet reclame herkenbaar zijn en moet een influencer duidelijk maken dat hij of zij een vergoeding krijgt, zoals geld, korting of een gratis product (Ondernemersplein). Ook een kortingscode met de naam van de influencer, waarmee die commissie krijgt, is een relevante relatie die duidelijk en ondubbelzinnig vermeld moet worden; \"je support mij\" is niet genoeg (Stichting Reclame Code, Tussen de regels). De Reclamecode is zelfregulering; daarnaast gelden de Mediawet en de wet tegen misleiding.",
+   "discuss": [
+    "Waar kun je zien of een post reclame is?"
+   ]
+  },
+  {
+   "id": "timer",
+   "title": "De afteltimer",
+   "where": "dinsdag 9 maart 2027",
+   "intro": "Het is dinsdag 9 maart 2027. Lotte kijkt op de site van Glimwinkel. Er loopt een timer.",
+   "docs": {
+    "site": {
+     "type": "listing",
+     "site": "glimwinkel.example (verzonnen)",
+     "title": "Jas Duinwind",
+     "price": "€ 79 (van € 120)",
+     "facts": [
+      [
+       "w1",
+       "Aanbieding",
+       "Nog 00:09:58 voor deze prijs!"
+      ],
+      [
+       "w2",
+       "Voorraad",
+       "Nog maar 2 op voorraad"
+      ],
+      [
+       "w3",
+       "Woensdag 10 maart",
+       "Nog 00:09:59 voor deze prijs! (zelfde jas, zelfde prijs)"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Afteltimer: een klok die aftelt tot een aanbieding stopt. Bedenktijd: de tijd waarin je een online aankoop nog terug kunt sturen. Misleiding: iets laten zien dat niet klopt."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Een afteltimer mag alleen als de aanbieding echt stopt als de timer op nul staat."
+     ],
+     [
+      "r2",
+      "Online gekocht? Dan heb je meestal 14 dagen bedenktijd na de levering. Zo lang kun je laten weten dat je van de koop af wilt. Daarna heb je nog 14 dagen om het terug te sturen."
+     ],
+     [
+      "r3",
+      "Het Nibud raadt aan: koop niet meteen, maar wacht een dag. Wil je het dan nog?"
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "mag",
+     "short": "Mag die timer?",
+     "type": "single",
+     "docs": [
+      "site"
+     ],
+     "prompt": "Op woensdag loopt dezelfde timer weer, met dezelfde prijs. Mag dat?",
+     "options": [
+      [
+       "a",
+       "Ja, een timer mag altijd"
+      ],
+      [
+       "b",
+       "Ja, want de voorraad is laag"
+      ],
+      [
+       "c",
+       "Nee, de aanbieding stopte niet: dat is misleiding"
+      ],
+      [
+       "d",
+       "Nee, timers zijn in Nederland helemaal verboden voor webshops"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Stopte de aanbieding toen de timer op nul stond?",
+     "hint": "Kijk naar regel w3 op de site.",
+     "explain": "Nee. De aanbieding stopte niet. Dan is de timer misleidend en verboden. De ACM pakt webwinkels daarop aan.",
+     "sources": [
+      "acmTimer"
+     ]
+    },
+    {
+     "id": "bedenktijd",
+     "short": "Bedenktijd tot",
+     "type": "number",
+     "docs": [
+      "site"
+     ],
+     "prompt": "Lotte bestelt toch. De jas komt op vrijdag 12 maart. Tot en met welke dag kan ze de winkel laten weten dat ze van de koop af wil?",
+     "correct": 26,
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Tel 14 dagen bij 12 maart op.",
+     "hint": "12 + 14.",
+     "explain": "12 + 14 = 26. Tot en met 26 maart kan Lotte laten weten dat ze van de koop af wil; daarna heeft ze nog 14 dagen om de jas terug te sturen.",
+     "sources": [
+      "cwBedenktijd",
+      "acmBedenktijd",
+      "roAfstand"
+     ],
+     "unit": "maart"
+    },
+    {
+     "id": "beter",
+     "short": "Wat doe je bij een timer?",
+     "type": "single",
+     "docs": [
+      "site"
+     ],
+     "prompt": "Wat doet Lotte het best als ze een timer ziet?",
+     "options": [
+      [
+       "a",
+       "Een dag wachten en dan beslissen"
+      ],
+      [
+       "b",
+       "Snel bestellen voor de tijd op is"
+      ],
+      [
+       "c",
+       "Een tweede jas kopen, voor de zekerheid dat het lukt"
+      ],
+      [
+       "d",
+       "Achteraf betalen kiezen"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3.",
+     "hint": "Wie bepaalt het tempo: jij of de timer?",
+     "explain": "Wachten en een nacht erover slapen. Wil ze de jas dan nog, dan kan ze nadenken of ze hem echt nodig heeft en kan betalen.",
+     "sources": [
+      "nibudVerleiding",
+      "acmKorting"
+     ]
+    }
+   ],
+   "digit": "2",
+   "clue": "Het 2e cijfer: hoeveel weken bedenktijd heb je meestal als je online koopt?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 2. Hoeveel weken is 14 dagen?",
+   "clueWrong": {
+    "1": "Een week is 7 dagen. Hoeveel weken is 14 dagen?"
+   },
+   "remember": "Een timer is druk. Wacht een dag. Online heb je meestal 14 dagen bedenktijd.",
+   "teacherNote": "Gespreksvraag: waar zie je nog meer druk in een webshop of app? Denk aan \"nog 2 op voorraad\" of \"12 mensen bekijken dit\".",
+   "teacherDetail": "Een afteltimer is niet verboden, maar het aanbod moet dan echt beperkt zijn en verdwijnen als de timer afloopt; anders is het misleiding (ACM, onderzoek naar afteltimers). Bij een korting moet de van-prijs de laagste prijs zijn die de winkel in de 30 dagen ervoor vroeg; anders is de korting misleidend (ACM, 20 november 2025). '€ 79 (van € 120)' mag dus alleen als de jas de hele maand ervoor minstens € 120 kostte. Bij kopen op afstand heb je meestal 14 dagen bedenktijd, tot en met 14 dagen na levering: binnen die tijd laat je de verkoper weten dat je van de koop af wilt, daarna heb je nog 14 dagen om terug te sturen; de verkoper betaalt binnen 14 dagen terug (ACM ConsuWijzer; Rijksoverheid). Er zijn uitzonderingen, zoals kaartjes voor een evenement op een vaste datum en producten op maat. Het Nibud geeft scholieren de tip: koop niet meteen, maar wacht een dag.",
+   "discuss": [
+    "Waarom gebruiken webshops timers als ze daar zo voorzichtig mee moeten zijn?"
+   ]
+  },
+  {
+   "id": "groep",
+   "title": "Iedereen heeft ze",
+   "where": "vrijdag 19 maart 2027",
+   "intro": "Het is vrijdag 19 maart 2027. In de groepsapp gaat het over nieuwe sneakers. Lotte heeft deze maand nog € 60 over.",
+   "docs": {
+    "groep": {
+     "type": "chat",
+     "name": "Groepsapp vrienden (verzonnen)",
+     "sub": "5 leden",
+     "selfName": "Lotte",
+     "messages": [
+      [
+       "v1",
+       "them",
+       "Yusuf: Iedereen koopt de nieuwe sneakers. € 140, maar wel echt nodig voor zaterdag!",
+       "16:10"
+      ],
+      [
+       "v2",
+       "them",
+       "Yusuf: Lotte, jij ook toch? Anders sta je er zo stom bij.",
+       "16:11"
+      ],
+      [
+       "v3",
+       "me",
+       "Ik heb deze maand nog € 60...",
+       "16:14"
+      ],
+      [
+       "v4",
+       "them",
+       "Yusuf: Gewoon achteraf betalen joh.",
+       "16:15"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Groepsdruk: je voelt dat je iets moet doen omdat de anderen het doen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Het Nibud geeft vier vragen voor je koopt. Waarom wil ik dit nu? Wat gebeurt er als ik het niet koop? Kan ik het betalen? Wat moet ik ervoor laten?"
+     ],
+     [
+      "r2",
+      "Je kunt je geld maar één keer uitgeven. Jij bepaalt waaraan."
+     ],
+     [
+      "r3",
+      "Nee zeggen mag. Je kunt ook iets anders voorstellen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "tekort",
+     "short": "Hoeveel tekort",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "groep"
+     ],
+     "prompt": "Hoeveel geld komt Lotte tekort voor de sneakers?",
+     "correct": 80,
+     "pointTo": {
+      "doc": "groep",
+      "lines": [
+       "v1",
+       "v3"
+      ]
+     },
+     "retry": "Wat kosten de sneakers en wat heeft Lotte?",
+     "hint": "€ 140 min € 60.",
+     "explain": "€ 140 - € 60 = € 80. Lotte kan de sneakers deze maand niet betalen.",
+     "sources": [
+      "nibudVerleiding"
+     ]
+    },
+    {
+     "id": "vragen",
+     "short": "Vragen voor je koopt",
+     "type": "multi",
+     "docs": [
+      "groep"
+     ],
+     "prompt": "Welke vragen helpen Lotte om zelf te kiezen?",
+     "legend": "Tik alle vragen aan die helpen.",
+     "options": [
+      [
+       "a",
+       "Waarom wil ik dit nu?"
+      ],
+      [
+       "b",
+       "Wat vinden de anderen als ik nee zeg?"
+      ],
+      [
+       "c",
+       "Kan ik het betalen?"
+      ],
+      [
+       "d",
+       "Wat moet ik ervoor laten?"
+      ]
+     ],
+     "correct": [
+      "a",
+      "c",
+      "d"
+     ],
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Welke vragen staan daar?",
+     "hint": "Er is één vraag die over de anderen gaat, niet over Lotte.",
+     "explain": "Waarom wil ik dit nu, kan ik het betalen en wat moet ik ervoor laten. De vraag wat anderen van je vinden, helpt niet bij een eigen keuze.",
+     "sources": [
+      "nibudVerleiding"
+     ]
+    },
+    {
+     "id": "antwoord",
+     "short": "Een goed antwoord",
+     "type": "single",
+     "docs": [
+      "groep"
+     ],
+     "prompt": "Welk antwoord in de groepsapp past het best bij de regels?",
+     "options": [
+      [
+       "a",
+       "Oké, ik betaal ze achteraf."
+      ],
+      [
+       "b",
+       "Ik koop ze niet, maar ik kom wel."
+      ],
+      [
+       "c",
+       "Ik leen het geld wel van mijn broer."
+      ],
+      [
+       "d",
+       "Ik zeg niets en ga zaterdag niet."
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3.",
+     "hint": "Welk antwoord is eerlijk en houdt Lotte erbij?",
+     "explain": "Eerlijk nee zeggen en toch meedoen. Zo houdt Lotte haar geld en blijft ze erbij.",
+     "sourceNone": true
+    }
+   ],
+   "digit": "4",
+   "clue": "Het 3e cijfer: hoeveel vragen geeft het Nibud om jezelf te stellen voor je iets koopt?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 1 en tel de vragen.",
+   "clueWrong": {
+    "3": "Tel nog eens: er staan vier vraagtekens in regel 1."
+   },
+   "remember": "Stel jezelf vier vragen voor je koopt. Nee zeggen mag.",
+   "teacherNote": "Gespreksvraag: hoe zeg je nee zonder dat het ongemakkelijk wordt? Laat leerlingen een antwoord bedenken, niet over zichzelf vertellen.",
+   "teacherDetail": "De vier vragen en de tip dat je je geld maar één keer kunt uitgeven komen van het Nibud voor scholieren (Verleidingen). Volgens het Nibud vindt 30 procent van de jongvolwassenen het lastig om impulsaankopen te weerstaan, zeker online (Nibud, nieuwsbericht over het Programma Financiële educatie voor mbo-docenten). Regel 3 is een tip van de les, geen wet.",
+   "discuss": [
+    "Wanneer is het lastig om nee te zeggen tegen vrienden?"
+   ]
+  },
+  {
+   "id": "later",
+   "title": "Later betalen in de app",
+   "where": "donderdag 1 april 2027",
+   "intro": "Het is donderdag 1 april 2027. Lotte bestelt in een app. Bij afrekenen staat \"Later betalen\" al aangevinkt. Ze heeft al twee open rekeningen.",
+   "docs": {
+    "kassa": {
+     "type": "table",
+     "title": "Open rekeningen in april",
+     "from": "App van Lotte (verzonnen)",
+     "rows": [
+      [
+       "k1",
+       "Oortjes, later betalen",
+       "€ 39"
+      ],
+      [
+       "k2",
+       "Hoesje, later betalen",
+       "€ 25"
+      ],
+      [
+       "k3",
+       "Nieuw: trui, later betalen (al aangevinkt)",
+       "€ 64"
+      ],
+      [
+       "k4",
+       "Lotte heeft in april nog vrij te besteden",
+       "€ 60"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Later betalen of achteraf betalen: nu kopen, later betalen. Aangevinkt: de keuze staat al aan. Incassokosten: extra geld dat je betaalt als je te laat bent."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Bij achteraf betalen koop je nu en betaal je later. Tot je betaalt, heb je een schuld. Het voelt als betalen, maar lijkt op lenen."
+     ],
+     [
+      "r2",
+      "Tel alle open rekeningen op. Dan zie je wat je echt moet betalen."
+     ],
+     [
+      "r3",
+      "Betaal je te laat? Dan kunnen er incassokosten bijkomen."
+     ],
+     [
+      "r4",
+      "Achteraf betalen kan pas vanaf 18 jaar. Dat vragen de aanbieders."
+     ],
+     [
+      "r5",
+      "Staat een manier van betalen al aan? Kies zelf."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "lenen",
+     "short": "Wat is later betalen?",
+     "type": "single",
+     "docs": [
+      "kassa"
+     ],
+     "prompt": "Wat doet Lotte eigenlijk als ze later betaalt?",
+     "options": [
+      [
+       "a",
+       "Ze koopt nu en heeft een schuld tot ze betaalt"
+      ],
+      [
+       "b",
+       "Ze betaalt met haar spaargeld"
+      ],
+      [
+       "c",
+       "Ze krijgt korting"
+      ],
+      [
+       "d",
+       "Ze hoeft nooit te betalen als ze het betalen vergeet"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1.",
+     "hint": "Heeft Lotte het geld nu?",
+     "explain": "Ze krijgt de trui nu en heeft een schuld tot ze betaalt. Veel jongeren zien later betalen als een pinpas, maar het lijkt meer op lenen.",
+     "sources": [
+      "afmBnpl",
+      "nibudBnpl"
+     ]
+    },
+    {
+     "id": "samen",
+     "short": "Samen te betalen",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "kassa"
+     ],
+     "prompt": "Lotte kiest toch later betalen. Hoeveel moet ze in april samen betalen?",
+     "correct": 128,
+     "pointTo": {
+      "doc": "kassa",
+      "lines": [
+       "k1",
+       "k2",
+       "k3"
+      ]
+     },
+     "retry": "Tel alle open rekeningen op, ook de nieuwe.",
+     "hint": "€ 39 + € 25 + € 64.",
+     "explain": "€ 39 + € 25 + € 64 = € 128. Lotte heeft maar € 60. Ze komt € 68 tekort.",
+     "sources": [
+      "wigBnpl"
+     ]
+    },
+    {
+     "id": "telaat",
+     "short": "Te laat",
+     "type": "single",
+     "docs": [
+      "kassa"
+     ],
+     "prompt": "Lotte kan niet alles op tijd betalen. Wat kan er gebeuren?",
+     "options": [
+      [
+       "a",
+       "Niets, het is een app"
+      ],
+      [
+       "b",
+       "De rekening vervalt na een maand"
+      ],
+      [
+       "c",
+       "Er kunnen extra kosten bijkomen"
+      ],
+      [
+       "d",
+       "Er komt automatisch uitstel van de winkel"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3.",
+     "hint": "Wat gebeurt er met een rekening die te laat is?",
+     "explain": "Er kunnen incassokosten bijkomen. Daarom: tel eerst wat je al moet betalen, en kies zelf hoe je betaalt.",
+     "sources": [
+      "roIncasso",
+      "afmBnpl"
+     ]
+    }
+   ],
+   "digit": "8",
+   "clue": "Het 4e cijfer: welke leeftijd vragen aanbieders van achteraf betalen? Neem het laatste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Achteraf betalen mag vanaf 18 jaar. Wat is het laatste cijfer van 18?",
+   "clueWrong": {
+    "1": "Neem het laatste cijfer van 18."
+   },
+   "remember": "Later betalen is een schuld tot je betaalt. Tel je open rekeningen op en kies zelf hoe je betaalt.",
+   "teacherNote": "Gespreksvraag: waarom staat later betalen in sommige apps al aangevinkt? Strikt gezien is betalen binnen de termijn geen krediet, maar het blijft een schuld tot je betaalt. De les Nu kopen, later betalen gaat hier verder op in.",
+   "teacherDetail": "De AFM rekent achteraf betalen tot het thema lenen: bij Betaal gespreid is het een krediet; bij Betaal later betaal je binnen een termijn voor wat je al hebt (AFM, Achteraf betalen). Nibud-onderzoek: veel jongeren van 18 tot 27 die achteraf betalen, zien het als betaalmiddel zoals een pinpas, niet als lening (Nibud, Jongere gebruikt achteraf betalen als pinpas). Bij te laat betalen kunnen incassokosten bijkomen (Rijksoverheid, Hoeveel betaal ik voor incassokosten?). Aanbieders vragen een leeftijd van 18 jaar (zie de les Nu kopen, later betalen). Wetsvoorstel 36.924 (implementatie herziene richtlijn consumentenkrediet) is op 6 oktober 2026 door de Tweede Kamer aangenomen en ligt bij de Eerste Kamer (stand 4 december 2026). Kijk vóór gebruik wat er geldt. Regel 5 is een tip van de les.",
+   "discuss": [
+    "Waarom voelt later betalen niet als een schuld?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Welke druk van vandaag herken je het meest: reclame, een timer, vrienden of later betalen?",
+  "Waarom werkt druk zo goed bij kopen?",
+  "Wat helpt jou om zelf te kiezen?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik online iets wil kopen",
+   "een influencer iets aanprijst",
+   "later betalen al aanstaat"
+  ],
+  "then": [
+   "wacht ik een dag",
+   "zoek ik of het reclame is",
+   "kies ik zelf hoe ik betaal"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "een maand"
+  ]
+ },
+ "slip": {
+  "title": "Mijn keuze",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Een soort druk die ik laatst zag (reclame, timer, vrienden of later betalen):",
+    "lines": 1
+   },
+   {
+    "label": "De vraag van het Nibud die mij het meest helpt:",
+    "lines": 1
+   },
+   {
+    "label": "Zo zeg ik nee tegen vrienden, zonder gedoe:",
+    "lines": 2
+   }
+  ],
+  "footer": "Gratis hulp: je gemeente en Geldfit (geldfit.nl, 0800-8115). Vragen over een aankoop: ConsuWijzer (consuwijzer.nl)."
+ },
+ "teacher": {
+  "level": "havo, vwo en mbo",
+  "audience": [
+   "Voor havo 4-5, vwo 5-6 en mbo niveau 2 tot en met 4. Voor het mentoruur, economie, maatschappijleer of burgerschap. Het gaat over reclame van influencers, druk in webshops, groepsdruk en later betalen.",
+   "De les is gecontroleerd op 4 december 2026. De influencer, de webshop en de bedragen zijn verzonnen; de les noemt geen echte influencers, webshops of betaaldiensten.",
+   "De les is nieuw en nog niet in een klas gegeven. De les Nu kopen, later betalen gaat dieper in op achteraf betalen."
+  ],
+  "goal": "1. De leerling weet dat een influencer moet laten zien dat iets reclame is als hij of zij geld, korting of een gratis product krijgt, en herkent een kortingscode als verdienmodel. 2. De leerling weet dat een afteltimer alleen mag als de aanbieding echt stopt, en dat je bij online kopen meestal 14 dagen bedenktijd hebt. 3. De leerling kan de vier Nibud-vragen gebruiken om zelf te kiezen, ook onder groepsdruk. 4. De leerling weet dat achteraf betalen een schuld is tot je betaalt en dat te laat betalen extra kosten kan geven.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Waar zie je reclame die niet op reclame lijkt? Wat is later betalen? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet vooraf de link in Magister. Start de les pas in het lokaal. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Deel de papiertjes \"Mijn keuze\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 7,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 7,
+    "to": 29,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 29,
+    "title": "Stop",
+    "text": "Op minuut 29 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de gratis hulp, ook voor wie kamer 4 niet haalde: Geldfit (0800-8115), de gemeente, en bij vragen over een aankoop ConsuWijzer (consuwijzer.nl). Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 29,
+    "to": 32,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 32,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn keuze",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 29."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn keuze\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden gaan de antwoorden op slot: de les stuurt het tweetal terug naar de tekst en geeft het goede antwoord pas na 8 seconden vrij. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige leerlingen hebben thuis weinig geld of schulden. Vraag niet naar eigen ervaringen of naar het geld thuis. Praat alleen over de mensen in de les.",
+   "Vertelt een leerling toch iets over geldzorgen? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor, de zorgcoördinator of Geldfit (geldfit.nl, 0800-8115).",
+   "Vraag niet wie welke influencers volgt of wat leerlingen kopen. Praat alleen over Lotte."
+  ],
+  "faq": [
+   {
+    "q": "Is de Reclamecode een wet?",
+    "a": "Nee, het is zelfregulering van de reclamebranche (Stichting Reclame Code). Daarnaast gelden de Mediawet en de wet tegen misleiding. Het Ondernemersplein van de overheid legt de regels uit."
+   },
+   {
+    "q": "Geldt bedenktijd altijd?",
+    "a": "Niet altijd. Bij kopen op afstand meestal wel, tot en met 14 dagen na levering. Uitzonderingen zijn onder meer kaartjes voor een evenement op een vaste datum en producten op maat (ConsuWijzer)."
+   },
+   {
+    "q": "Mag een webshop een afteltimer gebruiken?",
+    "a": "Ja, als het aanbod echt verdwijnt als de timer afloopt. Begint de timer opnieuw met hetzelfde aanbod, dan is het misleiding (ACM)."
+   },
+   {
+    "q": "Wat verandert er aan achteraf betalen?",
+    "a": "Wetsvoorstel 36.924 (herziene richtlijn consumentenkrediet) is op 6 oktober 2026 door de Tweede Kamer aangenomen en ligt bij de Eerste Kamer (stand 4 december 2026). Of en wanneer het voor achteraf betalen geldt, staat in de les Nu kopen, later betalen. Kijk vóór gebruik wat er geldt."
+   },
+   {
+    "q": "Waarom noemt de les geen echte merken?",
+    "a": "De lessen maken geen reclame en noemen geen echte influencers, webshops of betaaldiensten. Alles in de les is verzonnen, behalve de regels."
+   }
+  ],
+  "closing": "Noem één truc van vandaag die je deze week in een app of webshop gaat zien.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Is het reclame?",
+     "Ja, ze kreeg de jas en heeft een eigen kortingscode"
+    ],
+    [
+     "1",
+     "Wat ontbreekt?",
+     "Dat het reclame is"
+    ],
+    [
+     "1",
+     "Prijs met code",
+     "€ 64"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**3** (10 procent van € 30 is € 3)"
+    ],
+    [
+     "2",
+     "Mag die timer?",
+     "Nee, de aanbieding stopte niet: dat is misleiding"
+    ],
+    [
+     "2",
+     "Bedenktijd tot",
+     "26"
+    ],
+    [
+     "2",
+     "Wat doe je bij een timer?",
+     "Een dag wachten en dan beslissen"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**2** (14 dagen is 2 weken)"
+    ],
+    [
+     "3",
+     "Hoeveel tekort",
+     "€ 80"
+    ],
+    [
+     "3",
+     "Vragen voor je koopt",
+     "Waarom wil ik dit nu? + Kan ik het betalen? + Wat moet ik ervoor laten?"
+    ],
+    [
+     "3",
+     "Een goed antwoord",
+     "Ik koop ze niet, maar ik kom wel."
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**4** (het Nibud geeft vier vragen)"
+    ],
+    [
+     "4",
+     "Wat is later betalen?",
+     "Ze koopt nu en heeft een schuld tot ze betaalt"
+    ],
+    [
+     "4",
+     "Samen te betalen",
+     "€ 128"
+    ],
+    [
+     "4",
+     "Te laat",
+     "Er kunnen extra kosten bijkomen"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**8** (18, het laatste cijfer is 8)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**3248**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 Ze moet duidelijk zeggen dat het reclame is; A2 24 juni; A3 Kan ik het betalen?; A4 Je koopt nu en hebt een schuld tot je betaalt. Vorm B: B1 Ze moet duidelijk zeggen dat het reclame is; B2 17 mei; B3 Wat moet ik ervoor laten?; B4 Je hebt een schuld tot je betaalt.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "opReclame": {
+   "name": "Ondernemersplein (KVK en RVO), Reclameregels voor social media (influencer marketing)",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/reclameregels-voor-social-media-influencer-marketing/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "srcRegels": {
+   "name": "Stichting Reclame Code, Tussen de regels: influencers en reclame",
+   "url": "https://www.reclamecode.nl/nieuws-agenda/nieuws/tussen-de-regels-influencers-en-reclame/",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "acmTimer": {
+   "name": "ACM, Webwinkels misleiden met afteltimers",
+   "url": "https://www.acm.nl/nl/node/23837",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "acmKorting": {
+   "name": "ACM, ACM ziet nog veel misleidende kortingen en adviseert: eerst checken, dan bestellen",
+   "url": "https://www.acm.nl/nl/publicaties/acm-ziet-nog-veel-misleidende-kortingen-en-adviseert-eerst-checken-dan-bestellen",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "cwBedenktijd": {
+   "name": "ACM ConsuWijzer, Bedenktijd",
+   "url": "https://consument.acm.nl/aankoop-dienst-annuleren/bedenktijd",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "roAfstand": {
+   "name": "Rijksoverheid, Wat zijn mijn rechten bij kopen op afstand?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/kopen-op-afstand-wat-is-belangrijk-om-te-weten",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "nibudVerleiding": {
+   "name": "Nibud voor scholieren, Verleidingen",
+   "url": "https://scholieren.nibud.nl/artikel/verleidingen/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "nibudBnpl": {
+   "name": "Nibud, Jongere gebruikt achteraf betalen als pinpas",
+   "url": "https://www.nibud.nl/nieuws/jongere-gebruikt-achteraf-betalen-als-pinpas/",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "nibudMbo": {
+   "name": "Nibud, Nibud en Wijzer in geldzaken lanceren Programma Financiële educatie voor mbo-docenten",
+   "url": "https://www.nibud.nl/nieuws/nibud-en-wijzer-in-geldzaken-lanceren-programma-financiele-educatie-voor-mbo-docenten/",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "acmBedenktijd": {
+   "name": "ACM, Bedenktijd",
+   "url": "https://www.acm.nl/nl/verkoop-aan-consumenten/klantenservice/bedenktijd",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "srcAd": {
+   "name": "Stichting Reclame Code, Campagne #Ad roept influencers op open te zijn over reclame",
+   "url": "https://www.reclamecode.nl/nieuws-agenda/nieuws/campagne-ad-roept-influencers-op-open-te-zijn-over-reclame/",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "afmBnpl": {
+   "name": "AFM, Achteraf betalen: Buy Now, Pay Later",
+   "url": "https://www.afm.nl/nl-nl/consumenten/themas/lenen/achteraf-betalen",
+   "checked": "2026-11-19",
+   "until": "Re-check after the law is in force"
+  },
+  "wigBnpl": {
+   "name": "Wijzer in geldzaken, Verstandig omgaan met buy now, pay later",
+   "url": "https://www.wijzeringeldzaken.nl/lenen/buy-now-pay-later/",
+   "checked": "2026-11-19",
+   "until": "Page text predates the new law; re-check"
+  },
+  "roIncasso": {
+   "name": "Rijksoverheid, Hoeveel betaal ik voor incassokosten?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  }
+ },
+ "fast": {
+  "q": "Sem ziet een influencer met een kortingscode met haar eigen naam, maar er staat geen woord reclame bij. Wat is hier mis?",
+  "a": "Een kortingscode met haar naam betekent vaak dat zij verdient aan jouw aankoop. Dan moet duidelijk zijn dat het reclame is, bijvoorbeeld met #ad of het woord reclame."
+ }
+}

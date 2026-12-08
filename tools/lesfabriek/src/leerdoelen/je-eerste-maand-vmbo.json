@@ -1,0 +1,169 @@
+{
+ "slug": "je-eerste-maand-vmbo",
+ "titel": "Je eerste maand als 18-jarige (vmbo)",
+ "niveau": "vmbo 3 en 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Past goed: alle kamers gaan over wat je regelt als je 18 wordt; kamer 4 is LOB (loopbaansturing)."
+  },
+  "economie": {
+   "past": false,
+   "tekst": "Niet van toepassing: een les voor het vmbo."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Niet van toepassing: een les voor het vmbo."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: de algemene burgerschapsopdracht (WVO art. 2.2); die noemt geen geldzaken."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "Kamer 1. De leerling kan in een brief van de zorgverzekeraar de opdracht met de uiterste datum aanwijzen en zeggen vanaf welke maand premie verschuldigd is.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "financiële brieven en e-mails openen en afhandelen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten met welke regels je te maken krijgt als je 18 bent",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "benoemen welke financiële verantwoordelijkheden en verplichtingen je hebt vanaf je 18e",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "financiële (digitale) brieven openen en afhandelen",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo, vwo en vmbo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    }
+   ]
+  },
+  {
+   "doel": "Kamer 2. De leerling kan een loonstrook naast het rooster leggen, de ontbrekende uren vinden en het goede brutoloon, vakantiegeld en nettoloon uitrekenen.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "je loonstrookje kunnen lezen",
+     "niveau": "12 t/m 14 jaar",
+     "bron": "nibud",
+     "pagina": "p. 18"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "je op de hoogte stellen van de geldende arbeidsvoorwaarden en daar gebruik van maken als dat nodig is (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "bij- en afschrijvingen en rekeningen controleren op juistheid (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt je financiële rechten, plichten en verantwoordelijkheden kennen en daarnaar handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  },
+  {
+   "doel": "Kamer 3. De leerling kan in een sms over een telefoonabonnement twee waarschuwingssignalen aanwijzen en zeggen hoe je zelf nagaat of het bericht echt is.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "weten wanneer een online omgeving (website, e-mail, apps, sms/whatsapp) veilig en betrouwbaar is; gevaren kennen zoals phishing",
+     "niveau": "12 t/m 14 jaar",
+     "bron": "nibud",
+     "pagina": "p. 18"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "de betrouwbaarheid en veiligheid controleren van websites waar je online aankopen doet (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "de betrouwbaarheid en veiligheid van de digitale omgeving (websites en apps) controleren (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  },
+  {
+   "doel": "Kamer 4. De leerling weet dat je je voor het mbo uiterlijk 1 april aanmeldt, bij de school van de opleiding, en wat je dan hebt: recht op toelating als je aan de eisen voldoet en er plek is.",
+   "nibud": [],
+   "nibud_leeg": "Geen Nibud-leerdoel over aanmelddata.",
+   "past_in": [
+    {
+     "vak": "Mentoruur en LOB",
+     "onderdeel": "loopbaancompetentie loopbaansturing (handreiking is voor havo en vwo, deels)",
+     "niveau": "vmbo",
+     "bron": "lob",
+     "pagina": "p. 23"
+    }
+   ]
+  }
+ ],
+ "noot": "De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "bronnen": {
+  "burgerschapWvo": {
+   "titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)",
+   "url": "https://wetten.overheid.nl/BWBR0044212/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "lob": {
+   "titel": "SLO en Expertisepunt LOB, Van kiezen naar leren kiezen, handreiking LOB havo/vwo (2019)",
+   "url": "https://www.slo.nl/publish/pages/14886/van_kiezen_naar_leren_kiezen_-_expertisepunt_lob.pdf",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

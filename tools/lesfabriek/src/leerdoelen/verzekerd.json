@@ -1,0 +1,228 @@
+{
+ "slug": "verzekerd",
+ "titel": "Verzekerd na je 18e",
+ "niveau": "havo 4 en 5, vwo 5 en 6 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-03",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: wat je regelt als je 18 wordt (Nibud, competentie 1). Mentoruur heeft geen eigen programma."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Past goed: havo G1.1 en G1.4 (risico, eigen risico tegen premiekorting); vwo G1 en G4 deels. Ook bedrijfseconomie B1 (11.2.1)."
+  },
+  "maatschappijleer": {
+   "past": true,
+   "tekst": "Deels: D2 Sociale rechten en plichten, met de zorgplicht als voorbeeld."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: de algemene burgerschapsopdracht (WVO art. 2.2); die noemt geen geldzaken."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "De leerling kan drie soorten verzekeringen uit elkaar houden: altijd verplicht (basisverzekering), verplicht in één situatie (WA voor een voertuig op je naam) en vrijwillig, en zeggen waarvoor zo'n verzekering is.",
+   "nibud": [
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "beoordelen of een verzekering verplicht, noodzakelijk, wenselijk of optioneel is; vormen van verzekeringen",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 24"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "weten met welke regels (ook verzekeringen) je te maken krijgt als je 18 bent",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "G2.2 verplicht verzekeren tegen averechtse selectie (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 19"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "G4.4 verplicht voorschrijven van een verzekering (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 17"
+    },
+    {
+     "vak": "Maatschappijleer",
+     "onderdeel": "D2 Sociale rechten en plichten (deels)",
+     "niveau": "havo en vwo",
+     "bron": [
+      "mlHavo",
+      "mlVwo"
+     ],
+     "pagina": "pdf p. 3"
+    },
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo en vwo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    }
+   ]
+  },
+  {
+   "doel": "De leerling kan in voorwaarden opzoeken wat verzekerd is en wat niet, en zo zeggen of schade gedekt is.",
+   "nibud": [
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "bij een verzekering ook letten op risico, looptijd en voorwaarden",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "A1 Informatievaardigheden (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 8"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "A1 Informatievaardigheden (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 7"
+    }
+   ]
+  },
+  {
+   "doel": "De leerling kan uitrekenen wat de verzekeraar betaalt boven het verplicht eigen risico van 2027, een vrijwillig eigen risico afwegen tegen premiekorting, en een verwacht schadebedrag berekenen.",
+   "nibud": [
+    {
+     "competentie": "Competentie 4 Voorbereid zijn op (on)voorziene gebeurtenissen",
+     "leerdoel": "beslissen of je een optionele verzekering afsluit (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 24"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "geld opzijzetten voor het eigen risico van de zorgverzekering",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "G1.1 verwacht schadebedrag; G1.4 eigen risico tegen premiekorting; A2 rekenen",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 8 en 19"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "G1.1, G4.2 en G4.5 (deels); A2 rekenen",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 8, 16 en 17"
+    }
+   ]
+  },
+  {
+   "doel": "De leerling weet hoe je schade meldt: op tijd, met bewijs en eerlijk.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "belangrijke documenten bewaren; brieven en e-mails afhandelen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "G2.1 en G2.3 moral hazard (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 19"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "G2.2 informatieachterstand (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 16"
+    }
+   ]
+  }
+ ],
+ "noot": "Schade melden staat in geen van de bronnen letterlijk. Ook bedrijfseconomie havo en vwo, subdomein B1 Persoonlijke financiële zelfredzaamheid, sluit aan (11.2.1, wel of niet verzekeren). De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "noot_bronnen": [
+  "beHavo",
+  "beVwo",
+  "kerndoelenBurgerschap"
+ ],
+ "bronnen": {
+  "beHavo": {
+   "titel": "CvTE, Bedrijfseconomie havo, conceptsyllabus centraal examen 2027 (versie 2)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-bedrijfseconomie-havo",
+   "gecontroleerd": "2026-12-03"
+  },
+  "beVwo": {
+   "titel": "CvTE, Bedrijfseconomie vwo, syllabus centraal examen 2027 (versie 2)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-bedrijfseconomie-vwo-2027",
+   "gecontroleerd": "2026-12-03"
+  },
+  "burgerschapWvo": {
+   "titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)",
+   "url": "https://wetten.overheid.nl/BWBR0044212/",
+   "gecontroleerd": "2026-12-03"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-03"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-03"
+  },
+  "kerndoelenBurgerschap": {
+   "titel": "SLO, Definitieve conceptkerndoelen burgerschap (juli 2025), nog niet in werking",
+   "url": "https://www.eerstekamer.nl/overig/20250901/definitieve_conceptkerndoelen/document",
+   "gecontroleerd": "2026-12-03"
+  },
+  "mlHavo": {
+   "titel": "Examenprogramma maatschappijleer havo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/examenprogramma-maatschappijleer-havo",
+   "gecontroleerd": "2026-12-03"
+  },
+  "mlVwo": {
+   "titel": "Examenprogramma maatschappijleer vwo (geldt voor examenjaar 2027)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/examenprogramma-maatschappijleer-vwo",
+   "gecontroleerd": "2026-12-03"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-03"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-03"
+  }
+ }
+}

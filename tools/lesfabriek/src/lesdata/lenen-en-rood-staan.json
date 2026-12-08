@@ -1,0 +1,1509 @@
+{
+ "slug": "lenen-en-rood-staan",
+ "title": "Rood staan en lenen",
+ "lead": "Rood staan of een lening? Reken de kosten uit, vergelijk het JKP en weet wat je kunt doen.",
+ "fictional": "Jesse, de bedrijven, de brieven en de bedragen zijn verzonnen. De regels zijn echt. De les zegt niet of lenen goed of slecht is.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-04",
+ "validUntil": "2027-08-31",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "Je staat een hele maand € 600 rood. De rente is 8% per jaar. Hoeveel rente betaal je die maand?",
+    "options": [
+     [
+      "a",
+      "€ 48"
+     ],
+     [
+      "b",
+      "€ 4"
+     ],
+     [
+      "c",
+      "€ 0"
+     ],
+     [
+      "d",
+      "€ 24"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C2",
+    "prompt": "Je vergelijkt twee leningen van hetzelfde bedrag. X: € 80 per maand, JKP 9%. Y: € 95 per maand, JKP 6%. Welke lening is per jaar het goedkoopst?",
+    "options": [
+     [
+      "a",
+      "Lening X: het bedrag per maand is lager"
+     ],
+     [
+      "b",
+      "Lening Y: het JKP is lager dan bij X"
+     ],
+     [
+      "c",
+      "Dat weet je pas na een jaar"
+     ],
+     [
+      "d",
+      "Lening X: de reclame zegt dat X goedkoper is"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C3",
+    "prompt": "Je hebt een lening van € 3.000 bij BKR. Je vraagt later een hypotheek aan. Wat betekent dat?",
+    "options": [
+     [
+      "a",
+      "Je kunt minder lenen voor een huis"
+     ],
+     [
+      "b",
+      "Je krijgt een lagere rente op de hypotheek"
+     ],
+     [
+      "c",
+      "Je mag nooit meer een huis kopen"
+     ],
+     [
+      "d",
+      "Je kunt meer lenen voor een huis"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "C4",
+    "prompt": "Je kunt een termijn van je lening niet betalen. Wat doe je het eerst?",
+    "options": [
+     [
+      "a",
+      "De aanbieder meteen bellen of mailen"
+     ],
+     [
+      "b",
+      "De volgende brief afwachten"
+     ],
+     [
+      "c",
+      "Een nieuwe lening nemen bij een ander bedrijf"
+     ],
+     [
+      "d",
+      "De aanbieder bellen als er een boete komt"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XA",
+    "prompt": "Marta komt uit Spanje en woont in Nederland. Voor welke stemming mag ze als EU-burger ook stemmen?",
+    "options": [
+     [
+      "a",
+      "Voor het waterschap"
+     ],
+     [
+      "b",
+      "Voor geen enkele stemming in Nederland"
+     ],
+     [
+      "c",
+      "Voor het waterschap en de Provinciale Staten"
+     ],
+     [
+      "d",
+      "Voor de Provinciale Staten"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je staat een hele maand € 1.200 rood. De rente is 8% per jaar. Hoeveel rente betaal je die maand?",
+    "options": [
+     [
+      "a",
+      "€ 0"
+     ],
+     [
+      "b",
+      "€ 96"
+     ],
+     [
+      "c",
+      "€ 8"
+     ],
+     [
+      "d",
+      "€ 48"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je vergelijkt twee leningen van hetzelfde bedrag. X: € 120 per maand, JKP 4%. Y: € 100 per maand, JKP 7%. Welke lening is per jaar het goedkoopst?",
+    "options": [
+     [
+      "a",
+      "Dat weet je pas na een jaar"
+     ],
+     [
+      "b",
+      "Lening Y: het bedrag per maand is lager"
+     ],
+     [
+      "c",
+      "Lening X: het JKP is lager dan bij Y"
+     ],
+     [
+      "d",
+      "Lening Y: de reclame zegt dat Y goedkoper is"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je zus heeft een lening van € 5.000 bij BKR. Ze wil over drie jaar een huis kopen. Wat betekent dat?",
+    "options": [
+     [
+      "a",
+      "Ze mag geen huis meer kopen"
+     ],
+     [
+      "b",
+      "Ze krijgt juist een hogere hypotheek"
+     ],
+     [
+      "c",
+      "Ze kan minder lenen voor een huis"
+     ],
+     [
+      "d",
+      "Ze kan meer lenen voor een huis"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je vriend kan een termijn van zijn lening niet betalen. Wat raad je hem eerst aan?",
+    "options": [
+     [
+      "a",
+      "De aanbieder pas na drie brieven bellen"
+     ],
+     [
+      "b",
+      "De aanbieder meteen bellen of mailen"
+     ],
+     [
+      "c",
+      "Snel een nieuwe lening nemen bij een ander bedrijf"
+     ],
+     [
+      "d",
+      "De aanbieder bellen als er een boete komt"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XB",
+    "prompt": "Je jaarloon is € 5.000 bruto. Hoeveel vakantiegeld hoort daar minstens bij?",
+    "options": [
+     [
+      "a",
+      "€ 250"
+     ],
+     [
+      "b",
+      "€ 800"
+     ],
+     [
+      "c",
+      "€ 40"
+     ],
+     [
+      "d",
+      "€ 400"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "rood",
+   "title": "Rood staan",
+   "where": "maandag 1 maart 2027",
+   "intro": "Het is maandag 1 maart 2027. Jesse (18) kijkt naar zijn bankapp. Hij staat al een maand rood.",
+   "docs": {
+    "afschrift": {
+     "type": "table",
+     "kind": "Bankafschrift (verzonnen)",
+     "title": "Rekeningoverzicht februari 2027",
+     "from": "Muntbaai (verzonnen bank)",
+     "head": [
+      "Datum",
+      "Omschrijving",
+      "Bij of af",
+      "Saldo"
+     ],
+     "rows": [
+      [
+       "s1",
+       "1 feb",
+       "Beginsaldo",
+       "",
+       "€ 20"
+      ],
+      [
+       "s2",
+       "1 feb",
+       "Reparatie laptop",
+       "af € 420",
+       "€ 400 rood"
+      ],
+      [
+       "s3",
+       "28 feb",
+       "Geen andere betalingen",
+       "",
+       "€ 400 rood"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Saldo: het geld op je rekening. Rood staan: je saldo is lager dan nul. Je hebt dan geld van de bank gebruikt."
+    },
+    "voorwaarden": {
+     "type": "contract",
+     "title": "Rood staan bij Muntbaai (stukje)",
+     "parties": "Muntbaai (verzonnen) en Jesse",
+     "articles": [
+      [
+       "a1",
+       "Hoeveel?",
+       "Je mag tot € 500 rood staan. Dat is je limiet."
+      ],
+      [
+       "a2",
+       "Rente",
+       "Je betaalt 9% rente per jaar over het bedrag dat je rood staat."
+      ],
+      [
+       "a3",
+       "Wanneer?",
+       "We halen de rente elke maand van je rekening. De rente over februari halen we op 1 maart."
+      ],
+      [
+       "a4",
+       "Terugbetalen",
+       "Komt er geld op je rekening? Dan gaat dat eerst naar je roodstand."
+      ]
+     ],
+     "note": "Korter gemaakt en verzonnen. De 9% is verzonnen.",
+     "plain": "Limiet: het hoogste bedrag dat je rood mag staan. Rente: wat je betaalt voor geleend geld."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Rood staan: je geeft meer uit dan er op je rekening staat. Je leent dan geld van de bank."
+     ],
+     [
+      "r2",
+      "Over het bedrag dat je rood staat, betaal je rente."
+     ],
+     [
+      "r3",
+      "Rente per maand: reken de rente per jaar uit en deel die door 12."
+     ],
+     [
+      "r4",
+      "De bank beslist of je rood mag staan, en tot welk bedrag."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "lenen",
+     "short": "Wat gebeurde er",
+     "type": "single",
+     "docs": [
+      "afschrift"
+     ],
+     "prompt": "Jesse had € 20 en betaalde € 420. Wat gebeurde er eigenlijk?",
+     "options": [
+      [
+       "a",
+       "Hij kreeg € 400 korting"
+      ],
+      [
+       "b",
+       "Hij kreeg € 400 cadeau van de bank"
+      ],
+      [
+       "c",
+       "Hij leende € 400 van de bank"
+      ],
+      [
+       "d",
+       "Hij spaarde € 400 bij de bank"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Van wie kwam de € 400?",
+     "hint": "Kijk naar het saldo na de reparatie.",
+     "explain": "Jesse gaf € 400 meer uit dan hij had. Dat geld leende hij van de bank.",
+     "sources": [
+      "bkrRood",
+      "roRisico"
+     ]
+    },
+    {
+     "id": "rente",
+     "short": "Rente over februari",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "afschrift",
+      "voorwaarden"
+     ],
+     "prompt": "Hoeveel euro rente betaalt Jesse over februari?",
+     "correct": 3,
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Reken eerst de rente voor een heel jaar.",
+     "hint": "Zoek bij 'Rente' het percentage. Kijk in het overzicht hoeveel hij rood stond.",
+     "explain": "9% van € 400 is € 36 per jaar. Gedeeld door 12 is dat € 3 per maand.",
+     "sources": [
+      "bkrRood",
+      "roRisico"
+     ]
+    },
+    {
+     "id": "saldo",
+     "short": "Saldo na het loon",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "afschrift",
+      "voorwaarden"
+     ],
+     "situ": "Op 1 maart haalt Muntbaai de rente over februari af. Daarna krijgt Jesse zijn loon van € 450. Hij koopt niets.",
+     "prompt": "Wat is zijn saldo daarna, in euro?",
+     "correct": 47,
+     "pointTo": {
+      "doc": "voorwaarden",
+      "line": "a4"
+     },
+     "retry": "Lees 'Terugbetalen'. Waar gaat het loon eerst naartoe?",
+     "hint": "Reken: € 450 min € 400 min de rente.",
+     "explain": "€ 450 min € 400 min € 3 is € 47. Het loon betaalt eerst de lening en de rente terug.",
+     "sources": [
+      "bkrRood"
+     ]
+    }
+   ],
+   "digit": "6",
+   "clue": "Het 1e cijfer: iemand staat een hele maand € 800 rood. De rente is 9% per jaar. Hoeveel euro rente is dat in die maand?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken 9% van € 800. Deel dat door 12.",
+   "clueWrong": {
+    "7": "Dat is het eerste cijfer van de rente per jaar. Deel nog door 12."
+   },
+   "remember": "Rood staan is lenen. Je betaalt rente over het bedrag dat je rood staat.",
+   "teacherNote": "Rekenmachine mag. Goed antwoord op de gespreksvraag: er komt geen rekening, de rente gaat stil van je saldo af.",
+   "teacherDetail": "Rood staan is een vorm van krediet: een doorlopend krediet op je betaalrekening (BKR, Rood staan). Over het bedrag dat je rood staat betaal je rente (Rijksoverheid, risico's van een lening). De bank beslist of je rood mag staan en hoeveel; de les noemt geen leeftijdsregel. De 9% is verzonnen. Het wettelijke maximum is sinds 1 januari 2026 12%: de wettelijke rente (4%) plus 8 procentpunt (Rijksoverheid, Wat is de maximale rente die ik betaal voor een lening?). De wettelijke rente kan elk half jaar veranderen; controleer het maximum voor 2027 op rijksoverheid.nl. Bij meer dan € 250 limiet meldt de bank de roodstand bij BKR. Echte banken rekenen soms per dag; de les rekent met een hele maand om het simpel te houden. Alle bedragen zijn verzonnen.",
+   "discuss": [
+    "Waarom merk je rood staan soms minder dan een gewone lening?"
+   ]
+  },
+  {
+   "id": "vergelijken",
+   "title": "Een lening vergelijken",
+   "where": "zaterdag 13 maart 2027",
+   "intro": "Het is zaterdag 13 maart 2027. Jesse wil € 1.200 lenen voor een scooter. Zo komt hij bij zijn werk. Hij vindt twee aanbiedingen.",
+   "docs": {
+    "leendak": {
+     "type": "listing",
+     "kind": "Aanbieding (verzonnen)",
+     "site": "leendak.example (verzonnen)",
+     "title": "Lening van € 1.200 bij Leendak",
+     "price": "€ 104 per maand",
+     "facts": [
+      [
+       "d1",
+       "Je leent",
+       "€ 1.200"
+      ],
+      [
+       "d2",
+       "Looptijd",
+       "12 maanden"
+      ],
+      [
+       "d3",
+       "Per maand",
+       "€ 104"
+      ],
+      [
+       "d4",
+       "JKP",
+       "7,6%"
+      ]
+     ],
+     "lines": [
+      [
+       "l1",
+       "Let op! Geld lenen kost geld."
+      ]
+     ],
+     "note": "Verzonnen aanbieding.",
+     "plain": "Looptijd: hoe lang je terugbetaalt. JKP: jaarlijks kostenpercentage."
+    },
+    "anker": {
+     "type": "listing",
+     "kind": "Aanbieding (verzonnen)",
+     "site": "ankerkrediet.example (verzonnen)",
+     "title": "Lening van € 1.200 bij Ankerkrediet",
+     "price": "€ 55 per maand",
+     "facts": [
+      [
+       "e1",
+       "Je leent",
+       "€ 1.200"
+      ],
+      [
+       "e2",
+       "Looptijd",
+       "24 maanden"
+      ],
+      [
+       "e3",
+       "Per maand",
+       "€ 55"
+      ],
+      [
+       "e4",
+       "JKP",
+       "9,7%"
+      ]
+     ],
+     "lines": [
+      [
+       "m1",
+       "Laag bedrag per maand!"
+      ],
+      [
+       "m2",
+       "Let op! Geld lenen kost geld."
+      ]
+     ],
+     "note": "Verzonnen aanbieding.",
+     "plain": "Aanbieder: het bedrijf dat je het geld leent."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Totale kosten: alles wat je terugbetaalt, min het bedrag dat je leent."
+     ],
+     [
+      "r2",
+      "JKP: rente en andere kosten samen, per jaar, in procent."
+     ],
+     [
+      "r3",
+      "Vergelijk leningen voor hetzelfde bedrag met het JKP en de totale kosten. Een laag bedrag per maand zegt niet alles: hoe langer je terugbetaalt, hoe meer je in totaal betaalt."
+     ],
+     [
+      "r4",
+      "Reclame voor een lening moet de zin 'Let op! Geld lenen kost geld.' tonen."
+     ],
+     [
+      "r5",
+      "De wet bepaalt hoe hoog de rente op een lening maximaal mag zijn."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "kosten",
+     "short": "Kosten Ankerkrediet",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "anker"
+     ],
+     "prompt": "Hoeveel euro kost de lening van Ankerkrediet in totaal?",
+     "correct": 120,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Hoeveel betaalt Jesse in 24 maanden terug?",
+     "hint": "Reken: 24 keer € 55. Trek daar € 1.200 van af.",
+     "explain": "24 keer € 55 is € 1.320. Min € 1.200 geleend is € 120 kosten.",
+     "sources": [
+      "roRisico",
+      "euKrediet"
+     ]
+    },
+    {
+     "id": "goedkoop",
+     "short": "Welke is goedkoper",
+     "type": "single",
+     "docs": [
+      "leendak",
+      "anker"
+     ],
+     "prompt": "Hoe ziet Jesse het snelst welke lening per jaar goedkoper is?",
+     "options": [
+      [
+       "a",
+       "Aan het laagste bedrag per maand"
+      ],
+      [
+       "b",
+       "Aan het laagste JKP"
+      ],
+      [
+       "c",
+       "Aan de langste looptijd"
+      ],
+      [
+       "d",
+       "Aan de leukste reclame"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Wat zegt een laag bedrag per maand?",
+     "hint": "Zoek een getal dat in elke aanbieding staat en alle kosten telt.",
+     "explain": "Het JKP telt rente en kosten samen. Leendak heeft het laagste JKP en kost € 48, Ankerkrediet € 120.",
+     "sources": [
+      "euKrediet",
+      "roRisico"
+     ]
+    },
+    {
+     "id": "zin",
+     "short": "De waarschuwing",
+     "type": "single",
+     "docs": [
+      "leendak",
+      "anker"
+     ],
+     "prompt": "Waarom staat 'Let op! Geld lenen kost geld.' in elke aanbieding?",
+     "options": [
+      [
+       "a",
+       "Die zin betekent dat de lening gratis is"
+      ],
+      [
+       "b",
+       "Die zin is een grapje van de reclamemaker"
+      ],
+      [
+       "c",
+       "Die zin staat er alleen voor jongeren onder de 18"
+      ],
+      [
+       "d",
+       "Die zin is verplicht bij reclame voor lenen"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4.",
+     "hint": "Kijk naar het woord 'moet' in de regels.",
+     "explain": "Die zin is verplicht in reclame voor een lening. Hij herinnert je eraan dat lenen geld kost.",
+     "sources": [
+      "roRisico",
+      "opReclame",
+      "afmKw"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "Het 2e cijfer: iemand leent € 1.000. Die betaalt 10 keer € 104 terug. Hoeveel euro kost de lening? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken 10 keer € 104. Trek daar € 1.000 van af.",
+   "clueWrong": {
+    "1": "Dat is het totaal dat je terugbetaalt. Trek er € 1.000 van af."
+   },
+   "remember": "Vergelijk leningen met het JKP en de totale kosten, niet alleen het bedrag per maand.",
+   "teacherNote": "Gespreksvraag: een laag bedrag per maand voelt goedkoop, maar je betaalt langer. Leendak kost € 48, Ankerkrediet € 120. Let op: met een veel langere looptijd kan een lening met een lager JKP toch meer kosten in totaal.",
+   "teacherDetail": "Het jaarlijks kostenpercentage (JKP) geeft de totale kosten van een krediet per jaar als percentage. Aanbieders moeten het noemen, zodat je aanbiedingen kunt vergelijken (Your Europe, Consumentenkredieten en leningen; Rijksoverheid, risico's van een lening). Reclame voor krediet moet de waarschuwing 'Let op! Geld lenen kost geld' tonen (Ondernemersplein, Reclame voor financiële producten; AFM, Rapport kredietwaarschuwing). Voor de rente op consumptief krediet geldt een wettelijk maximum, de maximale kredietvergoeding (Rijksoverheid, Wat is kredietvergoeding). Het percentage kan veranderen; daarom noemt de les het niet. De JKP's in deze kamer zijn berekend uit de verzonnen bedragen en liggen onder 10%, dus onder het maximum van 12% dat sinds 1 januari 2026 geldt.",
+   "discuss": [
+    "Waarom kiezen mensen soms toch het laagste bedrag per maand?"
+   ]
+  },
+  {
+   "id": "check",
+   "title": "Kredietcheck en BKR",
+   "where": "donderdag 1 april 2027",
+   "intro": "Het is donderdag 1 april 2027. Jesse vraagt de lening aan bij Leendak. Hij krijgt antwoord.",
+   "docs": {
+    "aanvraag": {
+     "type": "table",
+     "kind": "Aanvraag (verzonnen)",
+     "title": "Jouw aanvraag (stukje)",
+     "from": "Leendak (verzonnen)",
+     "head": [
+      "Vraag",
+      "Antwoord van Jesse"
+     ],
+     "rows": [
+      [
+       "v1",
+       "Je wilt lenen",
+       "€ 1.200"
+      ],
+      [
+       "v2",
+       "Netto inkomen per maand",
+       "€ 650"
+      ],
+      [
+       "v3",
+       "Vaste lasten per maand",
+       "€ 260"
+      ],
+      [
+       "v4",
+       "Rood staan bij je bank",
+       "limiet € 500"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Netto inkomen: wat je echt op je rekening krijgt. Vaste lasten: wat je elke maand moet betalen."
+    },
+    "antwoord": {
+     "type": "letter",
+     "kind": "Mail van 1 april (verzonnen)",
+     "from": "Leendak (verzonnen)",
+     "place": "donderdag 1 april 2027",
+     "greeting": "Beste Jesse,",
+     "lines": [
+      [
+       "b1",
+       "Onderwerp: je aanvraag"
+      ],
+      [
+       "b2",
+       "We keken naar je inkomen, je vaste lasten en BKR."
+      ],
+      [
+       "b3",
+       "Je kunt € 800 lenen, niet € 1.200."
+      ],
+      [
+       "b4",
+       "Je betaalt 12 keer € 70."
+      ],
+      [
+       "b5",
+       "Deze lening melden we bij BKR."
+      ]
+     ],
+     "sign": "Leendak",
+     "note": "Verzonnen.",
+     "plain": "BKR: een stichting die bijhoudt welke leningen mensen hebben. Aflossen: een lening helemaal terugbetalen. Hypotheek: een lening om een huis te kopen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Een aanbieder moet eerst checken of je een lening kunt betalen. Dat staat in de wet."
+     ],
+     [
+      "r2",
+      "Daarvoor kijkt hij naar je inkomen, je vaste lasten en BKR."
+     ],
+     [
+      "r3",
+      "Leen je meer dan € 250 voor langer dan een maand? Dan staat dat meestal bij BKR."
+     ],
+     [
+      "r4",
+      "Wil je later een huis kopen? Dan kijkt de bank ook bij BKR. Met een lening kun je minder lenen voor een huis."
+     ],
+     [
+      "r5",
+      "Na het aflossen blijft een lening meestal nog 5 jaar zichtbaar bij BKR."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "waarom",
+     "short": "Waarom de check",
+     "type": "single",
+     "docs": [
+      "antwoord"
+     ],
+     "prompt": "Waarom kijkt Leendak naar het inkomen van Jesse en BKR?",
+     "options": [
+      [
+       "a",
+       "Hij moet checken of Jesse kan betalen"
+      ],
+      [
+       "b",
+       "Hij wil weten of Jesse korting krijgt"
+      ],
+      [
+       "c",
+       "Hij mag alleen lenen aan mensen met werk"
+      ],
+      [
+       "d",
+       "Hij wil de gegevens van Jesse verkopen"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Wat moet een aanbieder eerst doen?",
+     "hint": "Kijk naar het verschil tussen € 1.200 en € 800 in de mail.",
+     "explain": "Een aanbieder moet eerst checken of je een lening kunt betalen. Daarom kreeg Jesse € 800 en geen € 1.200.",
+     "sources": [
+      "bkrFaq",
+      "bkrRood",
+      "wft434"
+     ]
+    },
+    {
+     "id": "huis",
+     "short": "Later een huis",
+     "type": "single",
+     "docs": [
+      "antwoord"
+     ],
+     "situ": "Jesse wil over twee jaar een huis kopen. De lening loopt dan nog.",
+     "prompt": "Wat kan zijn lening bij BKR dan doen?",
+     "options": [
+      [
+       "a",
+       "Hij mag dan nooit een huis kopen"
+      ],
+      [
+       "b",
+       "Hij krijgt dan juist meer hypotheek"
+      ],
+      [
+       "c",
+       "Hij kan dan minder lenen voor een huis"
+      ],
+      [
+       "d",
+       "Hij betaalt dan een boete aan BKR voor zijn huis"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Wat ziet de bank bij BKR?",
+     "hint": "Een lening moet je elke maand terugbetalen. Wat betekent dat voor nog een lening?",
+     "explain": "De bank ziet de lening bij BKR. Daardoor kan Jesse minder lenen voor een huis.",
+     "sources": [
+      "bkrRood",
+      "wigLenen",
+      "bkrFaq"
+     ]
+    },
+    {
+     "id": "eind",
+     "short": "Hoe lang bij BKR",
+     "type": "single",
+     "docs": [
+      "antwoord"
+     ],
+     "situ": "Stel: Jesse lost de lening af in april 2028. Hij betaalde alles op tijd.",
+     "prompt": "Tot wanneer blijft de lening meestal zichtbaar bij BKR?",
+     "options": [
+      [
+       "a",
+       "Tot hij 21 jaar wordt"
+      ],
+      [
+       "b",
+       "Tot april 2033"
+      ],
+      [
+       "c",
+       "Tot april 2028, als hij aflost"
+      ],
+      [
+       "d",
+       "Voor altijd: BKR haalt het nooit weg"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r5"
+     },
+     "retry": "Lees regel 5. Tel vanaf het aflossen.",
+     "hint": "Reken: april 2028 plus 5 jaar.",
+     "explain": "Na het aflossen blijft een lening meestal nog 5 jaar zichtbaar. Dat is tot april 2033.",
+     "sources": [
+      "bkrFaq",
+      "bkrRood"
+     ]
+    }
+   ],
+   "digit": "7",
+   "clue": "Het 3e cijfer: iemand lost een lening af in 2032, zonder achterstand. Die blijft meestal nog 5 jaar zichtbaar bij BKR. Tot welk jaar? Neem het laatste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Tel 5 jaar bij 2032.",
+   "clueWrong": {
+    "2": "Dat is het jaar van aflossen. Tel er 5 jaar bij."
+   },
+   "remember": "Een aanbieder checkt eerst of je kunt betalen. Een lening blijft na het aflossen nog jaren zichtbaar.",
+   "teacherNote": "Zeg erbij: BKR is geen zwarte lijst. Er staan ook leningen zonder problemen in. Gespreksvraag: de check beschermt de lener en de aanbieder.",
+   "teacherDetail": "Een kredietaanbieder moet vóór een krediet informatie inwinnen over de financiële positie van de consument en een stelsel van kredietregistratie (BKR) raadplegen. Hij mag geen krediet geven als dat onverantwoord is (Wft, art. 4:32 en 4:34; Rijksoverheid, risico's van een lening). Een krediet van meer dan € 250 dat langer dan een maand loopt, bij een aanbieder die bij BKR is aangesloten, staat bij BKR. Na aflossing blijven de gegevens nog 5 jaar zichtbaar (BKR, Uw kredietregistratie bij BKR; Kopen op afbetaling). De les zegt 'meestal', want niet elke lening of aanbieder valt eronder, en na schuldhulp gelden soms andere termijnen. Bij een hypotheek kijkt de geldverstrekker naar BKR; lopende leningen verlagen wat je kunt lenen (Wijzer in geldzaken, Voordat je gaat lenen). De verzonnen aanvraag geeft geen echte leennorm; de € 800 is verzonnen.",
+   "discuss": [
+    "Waarom is een kredietcheck ook goed voor de lener?"
+   ]
+  },
+  {
+   "id": "lukt",
+   "title": "Wat als het niet lukt",
+   "where": "maandag 7 juni 2027",
+   "intro": "Het is maandag 7 juni 2027. Jesse werkt minder uren. Zijn termijn van 1 juni kon hij niet betalen.",
+   "docs": {
+    "brief": {
+     "type": "letter",
+     "kind": "Brief van 4 juni (verzonnen)",
+     "from": "Leendak (verzonnen)",
+     "place": "vrijdag 4 juni 2027",
+     "greeting": "Beste Jesse,",
+     "lines": [
+      [
+       "w1",
+       "Onderwerp: je termijn van 1 juni"
+      ],
+      [
+       "w2",
+       "Je termijn van € 70 is niet betaald."
+      ],
+      [
+       "w3",
+       "Kun je niet betalen? Bel of mail ons. Dan zoeken we samen een oplossing."
+      ],
+      [
+       "w4",
+       "Lukt betalen niet? Dan kunnen we de achterstand melden bij BKR."
+      ]
+     ],
+     "sign": "Leendak",
+     "note": "Verzonnen.",
+     "plain": "Termijn: het bedrag dat je elke maand terugbetaalt. Achterstand: een termijn die je niet op tijd betaalde. Hersteld: de achterstand is ingehaald."
+    },
+    "chat": {
+     "type": "chat",
+     "name": "Sem (verzonnen)",
+     "sub": "app",
+     "messages": [
+      [
+       "c1",
+       "them",
+       "Leen toch bij Ankerkrediet? Dan betaal je Leendak meteen.",
+       "18:40"
+      ],
+      [
+       "c2",
+       "me",
+       "Dan heb ik twee leningen.",
+       "18:42"
+      ],
+      [
+       "c3",
+       "them",
+       "Mijn zus vroeg hulp bij de gemeente. Ze zei dat het niks kostte.",
+       "18:44"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Betalingsregeling: een afspraak om een schuld in delen te betalen. Geldfit: gratis hulp bij geldzorgen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Kun je een termijn niet betalen? Neem meteen contact op met de aanbieder."
+     ],
+     [
+      "r2",
+      "Vraag een betalingsregeling. Dan betaal je de achterstand in delen."
+     ],
+     [
+      "r3",
+      "Een nieuwe lening om een oude te betalen kost weer rente."
+     ],
+     [
+      "r4",
+      "Haal je een gemelde achterstand in? Dan meldt de aanbieder bij BKR dat die hersteld is."
+     ],
+     [
+      "r5",
+      "Gratis hulp: je gemeente en Geldfit (0800-8115, ook anoniem)."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "eerst",
+     "short": "Na de brief",
+     "type": "single",
+     "docs": [
+      "brief",
+      "chat"
+     ],
+     "prompt": "Wat doet Jesse het best na deze brief?",
+     "options": [
+      [
+       "a",
+       "Hij sluit snel een lening bij Ankerkrediet af"
+      ],
+      [
+       "b",
+       "Hij wacht tot de volgende brief komt"
+      ],
+      [
+       "c",
+       "Hij belt Leendak voor een regeling"
+      ],
+      [
+       "d",
+       "Hij zegt zijn betaalrekening op"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1 en 2.",
+     "hint": "Lees zin 3 van de brief.",
+     "explain": "Jesse belt Leendak en vraagt een regeling. Een tweede lening kost weer rente.",
+     "sources": [
+      "roHoeKom",
+      "roRisico"
+     ]
+    },
+    {
+     "id": "hersteld",
+     "short": "Achterstand ingehaald",
+     "type": "single",
+     "docs": [
+      "brief"
+     ],
+     "situ": "Stel: Leendak meldde de achterstand al bij BKR. Daarna haalt Jesse de achterstand helemaal in.",
+     "prompt": "Wat meldt Leendak dan bij BKR?",
+     "options": [
+      [
+       "a",
+       "Niets: BKR haalt de melding zelf weg"
+      ],
+      [
+       "b",
+       "Dat Jesse nooit meer mag lenen"
+      ],
+      [
+       "c",
+       "Dat Jesse een boete moet betalen"
+      ],
+      [
+       "d",
+       "Dat de achterstand hersteld is"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4.",
+     "hint": "Wat betekent 'hersteld' bij de moeilijke woorden?",
+     "explain": "Leendak meldt dat de achterstand hersteld is. Dan ziet een volgende aanbieder dat Jesse alles inhaalde.",
+     "sources": [
+      "cki",
+      "bkrFaq"
+     ]
+    },
+    {
+     "id": "gratis",
+     "short": "Hulp van de gemeente",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Wat kost hulp van de gemeente bij geldzorgen?",
+     "options": [
+      [
+       "a",
+       "Niets, de hulp is gratis"
+      ],
+      [
+       "b",
+       "€ 40 voor een eerste gesprek"
+      ],
+      [
+       "c",
+       "Niets, maar alleen onder de 18"
+      ],
+      [
+       "d",
+       "15% van je schuld"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r5"
+     },
+     "retry": "Lees regel 5.",
+     "hint": "Lees wat Sem om 18:44 schrijft. Klopt dat met de regels?",
+     "explain": "Hulp van de gemeente is gratis. Ook Geldfit is gratis, en daar kan het anoniem.",
+     "sources": [
+      "roHoeKom",
+      "roGeldstress"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "Het 4e cijfer: iemand heeft 2 termijnen van € 70 achterstand. Die spreekt af: elke maand € 35 extra. Na hoeveel maanden is de achterstand weg?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken eerst de hele achterstand uit: 2 keer € 70.",
+   "clueWrong": {
+    "2": "Dat is voor één termijn. Het zijn er twee."
+   },
+   "remember": "Lukt betalen niet? Neem meteen contact op en vraag een regeling. Hulp van de gemeente en Geldfit is gratis.",
+   "teacherNote": "Noem de gratis hulp: Geldfit (0800-8115) en de gemeente. Zeg erbij: de les zegt niet dat lenen slecht is. Het gaat om weten wat het kost en wat je kunt doen.",
+   "teacherDetail": "Kun je een schuld niet in één keer betalen, dan kun je de schuldeiser een betalingsregeling voorstellen. De gemeente geeft gratis advies en hulp bij schulden (Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?). Geldfit is gratis en anoniem, via chat, app of 0800-8115 (Rijksoverheid, Campagne helpt jongeren met geldzorgen). Een aanbieder moet je vooraf schriftelijk waarschuwen voordat hij een achterstand meldt. Een ingehaalde achterstand meldt hij als hersteld, met de code H, zolang het krediet nog loopt (BKR, Wat betekenen de bijzonderheden op mijn kredietoverzicht?). Dat doet hij direct en uiterlijk binnen 21 dagen (BKR, Algemeen Reglement CKI, art. 12 lid 2). Wanneer een achterstand gemeld mag worden, staat in de les De rekening die blijft liggen; deze les vraagt daar niet naar.",
+   "discuss": [
+    "Waarom is meteen bellen beter dan wachten?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Waarom is rood staan ook een lening?",
+  "Waar kijk je naar als je twee leningen vergelijkt?",
+  "Wat kan iemand doen die een termijn niet kan betalen?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik rood sta",
+   "ik geld wil lenen",
+   "ik een termijn niet kan betalen"
+  ],
+  "then": [
+   "reken ik uit wat het per maand kost",
+   "vergelijk ik het JKP en de totale kosten",
+   "bel ik de aanbieder of app ik Geldfit"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "twee weken"
+  ]
+ },
+ "slip": {
+  "title": "Mijn leencheck",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Ik weet of ik rood mag staan, en tot hoeveel:",
+    "hint": "ja / nee / weet ik niet (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Hier kijk ik hoeveel rente rood staan kost:",
+    "lines": 1
+   },
+   {
+    "label": "Voor ik leen, vergelijk ik het JKP en de totale kosten:",
+    "hint": "ja / nee / vanaf nu (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik weet dat een lening bij BKR kan komen:",
+    "hint": "ja / nee (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik weet hoe ik Geldfit bereik:",
+    "hint": "ja / nee (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Eén vraag aan iemand die ik vertrouw:",
+    "lines": 2
+   }
+  ],
+  "footer": "Gratis hulp: je gemeente en Geldfit (geldfit.nl, 0800-8115)."
+ },
+ "teacher": {
+  "level": "havo, vwo en mbo",
+  "audience": [
+   "Voor havo 5, vwo 6 en mbo niveau 3 en 4. Voor het mentoruur, LOB, economie of burgerschap. Het gaat over wat lenen kost en wat er later van te zien is.",
+   "De les is gecontroleerd op 4 december 2026. Het verhaal speelt in 2027. Een nieuwe wet voor consumentenkrediet (wetsvoorstel 36.924) gold op die dag nog niet. Controleer vóór gebruik op afm.nl en bkr.nl of de regels zijn veranderd. Pas de les zo nodig aan.",
+   "Deze les zegt niet of lenen goed of slecht is. Ze laat zien wat lenen kost, wat een aanbieder checkt en wat je kunt doen als betalen niet lukt.",
+   "Volgt op de lessen Nu kopen, later betalen en De rekening die blijft liggen. Die zijn niet nodig vooraf."
+  ],
+  "goal": "1. De leerling weet dat rood staan een lening is en kan de rente over een maand rood staan uitrekenen. 2. De leerling kan de totale kosten van een lening uitrekenen, vergelijkt leningen met het JKP en weet waarom 'Let op! Geld lenen kost geld' in reclame staat. 3. De leerling weet dat een aanbieder eerst moet checken of je kunt betalen, dat een lening bij BKR kan komen en wat dat later betekent, bijvoorbeeld bij een hypotheek. 4. De leerling weet dat je bij betaalproblemen meteen contact opneemt, een betalingsregeling vraagt en waar gratis hulp is. Aansluiting: Nibud-leerdoelen en -competenties (thema's Verantwoord besteden en Geldzaken organiseren), LOB (loopbaancompetentie loopbaansturing: keuzes voor later) en bij economie het onderwerp lenen en rente, zonder verwijzing naar syllabus of examenstof. De les bouwt voort op de nieuwe kerndoelen mens en maatschappij van de onderbouw (financiële educatie: inkomen, uitgaven, sparen, schulden en financiële risico's). Die kerndoelen gelden voor po en onderbouw vo, niet voor de bovenbouw of het mbo. De les claimt geen kerndoel en geen examenonderdeel. Burgerschap (voorstel): de les kan bijdragen aan de burgerschapsopdracht van de school, het deel over sociale en maatschappelijke competenties, want leerlingen leren hun rechten en plichten als klant van een bank of kredietgever. Financiële educatie zelf staat in de kerndoelen mens en maatschappij van de onderbouw; de school bepaalt of ze de les ook voor burgerschap inzet.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is rood staan? Wat kost een lening? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet vooraf de link in Magister. Start de les pas in het lokaal. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Vraag niemand of hij rood staat of leent. Deel de papiertjes \"Mijn leencheck\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord. Een rekenmachine mag."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem altijd de gratis hulp: Geldfit (0800-8115) en de gemeente, ook voor wie kamer 4 niet haalde. Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn leencheck",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een rekenmachine mag (of de telefoon)",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn leencheck\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden gaan de antwoorden op slot: de les stuurt het tweetal terug naar de tekst en geeft het goede antwoord pas na 8 seconden vrij. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige leerlingen of hun ouders hebben schulden of geldzorgen. Vraag niet naar eigen ervaringen of naar het geld thuis. Praat alleen over het verhaal van Jesse.",
+   "Vertelt een leerling toch iets over schulden? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor, de zorgcoördinator of Geldfit. Is het dringend, zoals geen eten of stroom? Meld het dezelfde dag bij de zorgcoördinator.",
+   "De les zegt niet dat lenen slecht is. Lenen kan een goede keuze zijn, als je weet wat het kost en het kunt terugbetalen.",
+   "De bedrijven, brieven en bedragen zijn verzonnen. Noem geen echte bank of kredietaanbieder als slecht voorbeeld.",
+   "De nieuwe wet voor consumentenkrediet gold op 3 december 2026 nog niet. Zeg niet dat nieuwe regels al gelden.",
+   "Kamer 1, 2 en 4 vragen om rekenen. Een rekenmachine mag."
+  ],
+  "faq": [
+   {
+    "q": "Mag je onder de 18 rood staan?",
+    "a": "Dat beslist de bank. De les noemt geen leeftijdsregel, want die is niet voor elke bank gelijk. Kijk bij de voorwaarden van de bank."
+   },
+   {
+    "q": "Wat is het wettelijke maximum voor de rente?",
+    "a": "Dat heet de maximale kredietvergoeding: de wettelijke rente plus 8 procentpunt. Sinds 1 januari 2026 is dat 12% (was 14%). Controleer het percentage voor 2027 op rijksoverheid.nl. De wettelijke rente kan elk half jaar veranderen, dus het maximum ook. Daarom noemt de leerlingtekst geen percentage. Kijk voor 2027 op rijksoverheid.nl."
+   },
+   {
+    "q": "Waarom rekent de les met 9%?",
+    "a": "Dat is een verzonnen, rond percentage onder het wettelijke maximum (12% sinds 1 januari 2026). Zo blijft het rekenen simpel. Echte banken rekenen vaak per dag; de les rekent met een hele maand."
+   },
+   {
+    "q": "Wat is het JKP precies?",
+    "a": "Het jaarlijks kostenpercentage: alle kosten van een lening per jaar, in procent. Dus rente en andere kosten samen. Aanbieders moeten het noemen, zodat je kunt vergelijken."
+   },
+   {
+    "q": "Staat rood staan bij BKR?",
+    "a": "Ja, als je meer dan € 250 rood mag staan, bij een bank die bij BKR is aangesloten. Een achterstand komt na 3 maanden bij de registratie te staan. Na het opzeggen en terugbetalen blijft de registratie nog 5 jaar staan. Kijk voor de details op bkr.nl."
+   },
+   {
+    "q": "Hoe lang blijft een lening bij BKR?",
+    "a": "Meestal tot 5 jaar na het aflossen, ook zonder achterstand. Er zijn uitzonderingen, bijvoorbeeld na schuldhulp. Kijk op bkr.nl. BKR is geen zwarte lijst: de aanbieder beslist over een nieuwe lening."
+   },
+   {
+    "q": "Verandert er iets door de nieuwe wet voor consumentenkrediet?",
+    "a": "Wetsvoorstel 36.924 brengt onder meer nieuwe regels voor achteraf betalen en kleine kredieten. Achteraf betalen wordt verboden onder de 18; ander krediet aan minderjarigen mag alleen met toestemming van de ouders, na een leeftijdscontrole (nieuw art. 4:34b Wft). De Tweede Kamer nam het aan op 6 oktober 2026. Op 3 december 2026 had de Eerste Kamer nog niet gestemd; de datum van ingaan is nog niet bekend. De les vraagt alleen naar regels die al gelden. Kijk vóór de les op afm.nl."
+   },
+   {
+    "q": "Een leerling vertelt over schulden thuis. Wat nu?",
+    "a": "Luister, maar vraag niet door in de klas. Praat na de les apart. Wijs op de mentor, de zorgcoördinator of Geldfit."
+   },
+   {
+    "q": "Wat zijn goede antwoorden bij het nabespreken?",
+    "a": "Vraag 1: je gebruikt geld van de bank en betaalt er rente over. Vraag 2: het JKP en de totale kosten, niet alleen het bedrag per maand. Vraag 3: meteen de aanbieder bellen, een betalingsregeling vragen, Geldfit of de gemeente vragen."
+   }
+  ],
+  "closing": "Noem één ding dat je checkt voordat je geld leent.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Wat gebeurde er",
+     "Hij leende € 400 van de bank"
+    ],
+    [
+     "1",
+     "Rente over februari",
+     "€ 3"
+    ],
+    [
+     "1",
+     "Saldo na het loon",
+     "€ 47"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**6** (9% van € 800 = € 72 per jaar, € 6 per maand)"
+    ],
+    [
+     "2",
+     "Kosten Ankerkrediet",
+     "€ 120"
+    ],
+    [
+     "2",
+     "Welke is goedkoper",
+     "Aan het laagste JKP"
+    ],
+    [
+     "2",
+     "De waarschuwing",
+     "Die zin is verplicht bij reclame voor lenen"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**4** (10 keer € 104 = € 1.040, kosten € 40)"
+    ],
+    [
+     "3",
+     "Waarom de check",
+     "Hij moet checken of Jesse kan betalen"
+    ],
+    [
+     "3",
+     "Later een huis",
+     "Hij kan dan minder lenen voor een huis"
+    ],
+    [
+     "3",
+     "Hoe lang bij BKR",
+     "Tot april 2033"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**7** (2032 + 5 = 2037)"
+    ],
+    [
+     "4",
+     "Na de brief",
+     "Hij belt Leendak voor een regeling"
+    ],
+    [
+     "4",
+     "Achterstand ingehaald",
+     "Dat de achterstand hersteld is"
+    ],
+    [
+     "4",
+     "Hulp van de gemeente",
+     "Niets, de hulp is gratis"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**4** (€ 140 achterstand, € 35 per maand)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**6474**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 € 4; A2 Lening Y: het JKP is lager dan bij X; A3 Je kunt minder lenen voor een huis; A4 De aanbieder meteen bellen of mailen. Vorm B: B1 € 8; B2 Lening X: het JKP is lager dan bij Y; B3 Ze kan minder lenen voor een huis; B4 De aanbieder meteen bellen of mailen.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "bkrFaq": {
+   "name": "BKR, Uw kredietregistratie bij BKR (veelgestelde vragen)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/uw-kredietregistratie-bij-bkr",
+   "checked": "2026-11-19",
+   "until": "Re-check after the consumer-credit law"
+  },
+  "bkrRood": {
+   "name": "BKR, Rood staan",
+   "url": "https://www.mijnkredietregistratie.nl/nl/mijn-situatie/rood-staan",
+   "checked": "2026-11-19",
+   "until": "Re-check after the consumer-credit law"
+  },
+  "bkrAfbet": {
+   "name": "BKR, Kopen op afbetaling",
+   "url": "https://www.mijnkredietregistratie.nl/nl/mijn-situatie/kopen-op-afbetaling",
+   "checked": "2026-11-19",
+   "until": "Re-check after the consumer-credit law"
+  },
+  "cki": {
+   "name": "BKR, Algemeen Reglement CKI (per 20 november 2026), art. 12 en 14",
+   "url": "https://www.bkr.nl/nl/algemeen-reglement-cki",
+   "checked": "2026-11-19",
+   "until": "Re-check when a new reglement is published"
+  },
+  "roKv": {
+   "name": "Rijksoverheid, Wat is de maximale rente die ik betaal voor een lening? (12% per 1 januari 2026)",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/bescherming-van-consumenten/vraag-en-antwoord/wat-is-kredietvergoeding-en-wat-is-het-maximale-kredietvergoedingspercentage",
+   "checked": "2026-11-19",
+   "until": "Re-check in January and July 2027; the maximum follows the wettelijke rente"
+  },
+  "roRisico": {
+   "name": "Rijksoverheid, Hoe kan ik verantwoord geld lenen?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/bescherming-van-consumenten/hoe-kom-ik-te-weten-welke-risico-s-ik-loop-bij-het-afsluiten-van-een-lening",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "opReclame": {
+   "name": "Ondernemersplein (RVO), Waarschuwing bij reclame lenen en beleggen",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/reclame-voor-financiele-dienstverlening/",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "afmKw": {
+   "name": "AFM, Rapport kredietwaarschuwing (2016)",
+   "url": "https://www.afm.nl/~/profmedia/files/rapporten/2016/rapport-kredietwaarschuwing-veldkamp.pdf",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "euKrediet": {
+   "name": "Europese Unie, Your Europe: Consumentenkredieten en leningen",
+   "url": "https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/consumer-credits-and-loans/index_nl.htm",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "wft434": {
+   "name": "Wet op het financieel toezicht, art. 4:32 en 4:34 (kredietregistratie en kredietwaardigheid)",
+   "url": "https://wetten.overheid.nl/BWBR0020368/",
+   "checked": "2026-11-19",
+   "until": "Changes when wetsvoorstel 36.924 is in force"
+  },
+  "wigLenen": {
+   "name": "Wijzer in geldzaken, Voordat je gaat lenen",
+   "url": "https://www.wijzeringeldzaken.nl/lenen/voordat-je-gaat-lenen/voordat-je-gaat-lenen.pdf",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roHoeKom": {
+   "name": "Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?",
+   "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/schulden/vraag-en-antwoord/schulden/hoe-kom-ik-van-mijn-schulden-af",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roGeldstress": {
+   "name": "Rijksoverheid, Campagne helpt jongeren met geldzorgen (14 oktober 2026)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "ek36924": {
+   "name": "Eerste Kamer, Implementatiewet herziene richtlijn consumentenkrediet (36.924): TK aangenomen 6 oktober 2026, EK verslag 3 november 2026",
+   "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene",
+   "checked": "2026-11-19",
+   "until": "Re-check weekly until in force"
+  },
+  "sylE1": {
+   "name": "Examenblad, Syllabus economie havo 2027 (domein E1)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "basisvisie": {
+   "name": "Wijzer in geldzaken, Leerplankader basisvisie financiële educatie in het onderwijs",
+   "url": "https://www.wijzeringeldzaken.nl/platform-wijzeringeldzaken/publicaties/Leerplankader_basisvisie_Financi%C3%ABle_educatie_in_het_onderwijs.pdf",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  }
+ },
+ "readAid": true,
+ "fast": {
+  "q": "Ravi kan een termijn van zijn lening niet betalen. Wat doet hij eerst, en wat vraagt hij?",
+  "a": "Hij neemt meteen contact op met de aanbieder en vraagt een betalingsregeling. Dan betaalt hij de achterstand in delen. Een nieuwe lening om de oude te betalen kost weer rente."
+ }
+}

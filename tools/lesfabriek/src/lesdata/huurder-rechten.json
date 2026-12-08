@@ -1,0 +1,1509 @@
+{
+ "slug": "huurder-rechten",
+ "title": "Huren: borg, huurprijs en huurtoeslag",
+ "lead": "Je huurt al. Check je borg, je huurprijs en je servicekosten, en vraag huurtoeslag op tijd aan.",
+ "fictional": "Yara, Jesse, de verhuurders, de brieven en de bedragen zijn verzonnen. De regels zijn echt. De les zegt niet welke verhuurder goed of slecht is.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-04",
+ "validUntil": "2027-06-30",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "Je gaat uit je huurhuis. De vloer is versleten door gewoon lopen. Mag de verhuurder dat van je borg afhalen?",
+    "options": [
+     [
+      "a",
+      "Dat is schade, dus wel"
+     ],
+     [
+      "b",
+      "Dat is gewone slijtage, dus niet"
+     ],
+     [
+      "c",
+      "Dat mag als het in een brief staat"
+     ],
+     [
+      "d",
+      "Dat mag voor de helft van de kosten"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C2",
+    "prompt": "Een zelfstandige woning heeft 160 punten. Welke soort huur is het?",
+    "options": [
+     [
+      "a",
+      "Het is sociale huur"
+     ],
+     [
+      "b",
+      "Het is middenhuur"
+     ],
+     [
+      "c",
+      "Het is vrije sector, zonder maximum"
+     ],
+     [
+      "d",
+      "Het is huur met een eigen puntenstelsel, zoals een kamer"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C3",
+    "prompt": "Je betaalde 12 keer € 40 voorschot servicekosten. De echte kosten zijn € 400. Hoeveel krijg je terug?",
+    "options": [
+     [
+      "a",
+      "€ 40: één maand voorschot"
+     ],
+     [
+      "b",
+      "€ 80: het verschil"
+     ],
+     [
+      "c",
+      "€ 0: een voorschot is weg"
+     ],
+     [
+      "d",
+      "€ 480: wat je in totaal betaalde"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C4",
+    "prompt": "Je krijgt huurtoeslag. Je gaat meer verdienen. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Niets, dat gaat vanzelf goed"
+     ],
+     [
+      "b",
+      "Binnen een jaar doorgeven aan je verhuurder"
+     ],
+     [
+      "c",
+      "Binnen 4 weken doorgeven"
+     ],
+     [
+      "d",
+      "Pas doorgeven na afloop van het jaar"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "XA",
+    "prompt": "Lina wil zich dit jaar aanmelden voor drie opleidingen met een numerus fixus. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Ze mag zich voor elke opleiding aanmelden die ze wil"
+     ],
+     [
+      "b",
+      "Ze mag zich voor 3 opleidingen aanmelden, maar niet meer"
+     ],
+     [
+      "c",
+      "Ze mag zich voor 1 opleiding aanmelden, met toestemming"
+     ],
+     [
+      "d",
+      "Ze mag zich hoogstens voor 2 opleidingen aanmelden"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je gaat uit je kamer. De verf is na jaren wat dof. Mag de verhuurder nieuwe verf van je borg afhalen?",
+    "options": [
+     [
+      "a",
+      "Dat mag als het in een brief staat"
+     ],
+     [
+      "b",
+      "Dat is schade, dus wel"
+     ],
+     [
+      "c",
+      "Dat is gewone slijtage, dus niet"
+     ],
+     [
+      "d",
+      "Dat mag voor de helft van de kosten"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B2",
+    "prompt": "Een zelfstandige woning heeft 130 punten. Welke soort huur is het?",
+    "options": [
+     [
+      "a",
+      "Het is middenhuur"
+     ],
+     [
+      "b",
+      "Het is vrije sector, zonder maximum"
+     ],
+     [
+      "c",
+      "Het is sociale huur"
+     ],
+     [
+      "d",
+      "Het is huur zonder punten, de verhuurder bepaalt"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je betaalde 12 keer € 25 voorschot servicekosten. De echte kosten zijn € 240. Hoeveel krijg je terug?",
+    "options": [
+     [
+      "a",
+      "€ 60: het verschil"
+     ],
+     [
+      "b",
+      "€ 25: één maand voorschot"
+     ],
+     [
+      "c",
+      "€ 0: een voorschot is weg"
+     ],
+     [
+      "d",
+      "€ 300: wat je in totaal betaalde"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je krijgt huurtoeslag. Je huisgenoot staat op je adres ingeschreven en gaat meer verdienen. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Binnen 4 weken doorgeven"
+     ],
+     [
+      "b",
+      "Niets, dat gaat vanzelf goed"
+     ],
+     [
+      "c",
+      "Binnen een jaar doorgeven aan je verhuurder"
+     ],
+     [
+      "d",
+      "Pas doorgeven bij je volgende aangifte"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XB",
+    "prompt": "Thuis merk je dat je bankpas weg is. Wat is je eerste stap?",
+    "options": [
+     [
+      "a",
+      "Je vraagt een nieuwe pas aan en blokkeert de oude later"
+     ],
+     [
+      "b",
+      "Je meldt het eerst bij de politie en wacht dan af"
+     ],
+     [
+      "c",
+      "Je wacht een dag, misschien vind je hem terug"
+     ],
+     [
+      "d",
+      "Je laat hem meteen blokkeren bij je bank"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "borg",
+   "title": "De borg terug",
+   "where": "maandag 8 maart 2027",
+   "intro": "Het is maandag 8 maart 2027. Yara (19) woonde vanaf januari 2026 op kamers. Op 28 februari stopte haar huurcontract. Nu krijgt ze een brief over haar borg.",
+   "docs": {
+    "brief": {
+     "type": "letter",
+     "kind": "Brief (verzonnen)",
+     "from": "Kamerhaven Verhuur (verzonnen)",
+     "place": "maandag 8 maart 2027",
+     "greeting": "Beste Yara,",
+     "lines": [
+      [
+       "b1",
+       "Onderwerp: je borg"
+      ],
+      [
+       "b2",
+       "Je huurcontract stopte op zondag 28 februari 2027. Je borg was € 900."
+      ],
+      [
+       "b3",
+       "Wij halen deze kosten van je borg af:"
+      ],
+      [
+       "b4",
+       "Gat in de muur van je kamer: € 80."
+      ],
+      [
+       "b5",
+       "Sleutel kwijt, nieuw slot: € 40."
+      ],
+      [
+       "b6",
+       "Gordijnen verkleurd door de zon: € 150."
+      ],
+      [
+       "b7",
+       "Je krijgt € 630 terug. Vragen? Mail info@kamerhaven.example."
+      ]
+     ],
+     "sign": "Kamerhaven Verhuur",
+     "note": "Verzonnen.",
+     "plain": "Borg: geld dat je bij de start betaalt. Je krijgt het terug als je weggaat. Verkleurd: de kleur is lichter geworden."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Is er schade, of heb je nog niet alles betaald? Dan mag de verhuurder die kosten van je borg afhalen."
+     ],
+     [
+      "r2",
+      "Gewone slijtage door ouderdom of normaal gebruik betaal je niet. Die kosten zijn voor de verhuurder."
+     ],
+     [
+      "r3",
+      "Gaan er kosten van je borg af? Dan krijg je de rest binnen 30 dagen na het einde van je contract."
+     ],
+     [
+      "r4",
+      "De verhuurder moet schriftelijk uitleggen welke kosten eraf gaan."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "slijtage",
+     "short": "Mag dit eraf",
+     "type": "single",
+     "docs": [
+      "brief"
+     ],
+     "prompt": "Welke kosten mag Kamerhaven niet van Yara's borg afhalen?",
+     "options": [
+      [
+       "b",
+       "Het slot, want Yara verloor de sleutel"
+      ],
+      [
+       "a",
+       "De muur met het gat"
+      ],
+      [
+       "c",
+       "De gordijnen die verkleurd zijn"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Wat is gewone slijtage?",
+     "hint": "Vraag bij elke post: kwam dit door Yara, of door de tijd?",
+     "explain": "Verkleuren door de zon is gewone slijtage. Die kosten zijn voor de verhuurder, niet voor Yara.",
+     "sources": [
+      "bw7224",
+      "roBorg"
+     ]
+    },
+    {
+     "id": "terug",
+     "short": "Borg terug",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "brief"
+     ],
+     "situ": "Kamerhaven schrapt de kosten voor de gordijnen. De andere kosten kloppen.",
+     "prompt": "Hoeveel euro borg krijgt Yara terug?",
+     "correct": 780,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Welke kosten mogen er nog af?",
+     "hint": "Begin bij € 900. Haal alleen de kosten af die blijven staan.",
+     "explain": "€ 900 min € 80 min € 40 is € 780. De gordijnen tellen niet meer mee.",
+     "sources": [
+      "roBorg",
+      "wgv261b"
+     ]
+    },
+    {
+     "id": "termijn",
+     "short": "Binnen hoeveel dagen",
+     "type": "number",
+     "unit": "dagen",
+     "docs": [
+      "brief"
+     ],
+     "prompt": "Binnen hoeveel dagen na het einde van het contract moet Yara haar geld hebben?",
+     "correct": 30,
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Gaan er kosten van Yara's borg af?",
+     "hint": "Kijk in de regels welke termijn hoort bij een borg met kosten eraf.",
+     "explain": "Er gaan kosten van de borg af. Dan moet Yara de rest binnen 30 dagen na 28 februari hebben.",
+     "sources": [
+      "roBorg",
+      "wgv261b",
+      "vhnWgv"
+     ]
+    }
+   ],
+   "digit": "6",
+   "clue": "Het 1e cijfer: iemand heeft € 800 borg. Er is € 200 schade. Hoeveel euro borg krijgt die terug? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken € 800 min € 200.",
+   "clueWrong": {
+    "2": "Dat is de schade. Hoeveel blijft er over?",
+    "8": "Haal de schade nog van de borg af."
+   },
+   "remember": "Schade mag van je borg af, gewone slijtage niet. Gaan er kosten af? Dan krijg je de rest binnen 30 dagen.",
+   "teacherNote": "Gespreksvraag, goed antwoord: maak foto's bij de start en bij het einde. Dan kun je laten zien wat er al was.",
+   "teacherDetail": "Voor contracten vanaf 1 juli 2023 is de borg hoogstens 2 maanden kale huur. De verhuurder betaalt binnen 14 dagen na het einde van de huur terug. Hij mag alleen vier soorten kosten verrekenen: achterstallige huur, servicekosten, schade die voor rekening van de huurder is en de energieprestatievergoeding. Verrekent hij iets, dan krijgt de huurder de rest binnen 30 dagen na het einde van de huur, met een volledige kostenspecificatie op schrift. Gewone slijtage mag niet van de borg af (Rijksoverheid, waarborgsom; art. 7:261b en 7:224 BW). Andere kosten, zoals administratiekosten, mogen ook niet van de borg af. De les Op kamers vraagt al naar de hoogte van de borg en de 14 dagen; deze kamer gaat over kosten aftrekken. Alle bedragen zijn verzonnen.",
+   "discuss": [
+    "Hoe kun je bij het weggaan laten zien wat al kapot was toen je kwam?"
+   ]
+  },
+  {
+   "id": "punten",
+   "title": "Is de huur te hoog?",
+   "where": "maandag 12 april 2027",
+   "intro": "Het is maandag 12 april 2027. Yara huurt sinds 1 maart een studio van Lindewerf Wonen. Ze betaalt € 820 kale huur. Is dat te veel?",
+   "docs": {
+    "telling": {
+     "type": "table",
+     "title": "Mijn puntentelling (stukje)",
+     "from": "Notitie van Yara (verzonnen getallen)",
+     "head": [
+      "Wat",
+      "Uitkomst"
+     ],
+     "rows": [
+      [
+       "p1",
+       "Soort woning",
+       "Zelfstandig: eigen toegangsdeur, keuken, wc en douche"
+      ],
+      [
+       "p2",
+       "Punten van de studio",
+       "120 punten"
+      ],
+      [
+       "p3",
+       "Maximale kale huur bij 120 punten",
+       "€ 690"
+      ],
+      [
+       "p4",
+       "Kale huur nu",
+       "€ 820"
+      ]
+     ],
+     "note": "Verzonnen getallen. De echte maximale huur reken je uit met de huurprijscheck van de Huurcommissie.",
+     "plain": "Kale huur: huur zonder servicekosten. Punten: een woning krijgt punten, bijvoorbeeld voor de grootte en het energielabel. Sociale huur: lage huur met een maximum. Huurcommissie: wie beslist bij ruzie over huur."
+    },
+    "grenzen": {
+     "type": "table",
+     "title": "Soort huur volgens de punten",
+     "from": "Wet betaalbare huur, sinds 1 juli 2024",
+     "head": [
+      "Punten",
+      "Soort huur",
+      "Maximale huur?"
+     ],
+     "rows": [
+      [
+       "g1",
+       "143 of minder",
+       "Sociale huur",
+       "Ja, volgens de punten"
+      ],
+      [
+       "g2",
+       "144 tot en met 186",
+       "Middenhuur",
+       "Ja, volgens de punten"
+      ],
+      [
+       "g3",
+       "187 of meer",
+       "Vrije sector",
+       "Nee"
+      ]
+     ],
+     "note": "Voor zelfstandige woningen. Voor een kamer is er een eigen puntenstelsel.",
+     "plain": "Middenhuur: huur tussen sociale huur en vrije sector. Zelfstandig: je woning heeft een eigen toegangsdeur, keuken, wc en douche of bad. Die deel je met niemand."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Elke huurwoning krijgt punten. De punten bepalen het soort huur."
+     ],
+     [
+      "r2",
+      "Bij sociale huur en middenhuur hoort bij de punten een maximale kale huur."
+     ],
+     [
+      "r3",
+      "Betaal je meer? Vraag de verhuurder eerst om minder huur. Lukt dat niet? Dan kun je naar de Huurcommissie."
+     ],
+     [
+      "r4",
+      "Voor een kamer is er een eigen puntenstelsel."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "soort",
+     "short": "Soort huur",
+     "type": "single",
+     "docs": [
+      "telling",
+      "grenzen"
+     ],
+     "prompt": "Welke soort huur is Yara's studio?",
+     "options": [
+      [
+       "b",
+       "Het is middenhuur"
+      ],
+      [
+       "d",
+       "Het is sociale huur"
+      ],
+      [
+       "a",
+       "Het is vrije sector, zonder maximum"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Hoeveel punten heeft de studio?",
+     "hint": "Zoek de punten in Yara's notitie. Zoek dan de goede rij in de tabel.",
+     "explain": "De studio heeft 120 punten. Dat is 143 of minder, dus sociale huur.",
+     "sources": [
+      "vhnWbh",
+      "roWbh"
+     ]
+    },
+    {
+     "id": "teveel",
+     "short": "Te veel per maand",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "telling"
+     ],
+     "prompt": "Hoeveel euro betaalt Yara per maand te veel?",
+     "correct": 130,
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Wat is de maximale kale huur?",
+     "hint": "Reken: de kale huur nu min de maximale kale huur.",
+     "explain": "Yara betaalt € 820, maar hoogstens € 690 mag. Dat is € 130 per maand te veel.",
+     "sources": [
+      "roMaxHuur",
+      "hcCheckZ"
+     ]
+    },
+    {
+     "id": "wie",
+     "short": "Wie beslist",
+     "type": "single",
+     "docs": [
+      "telling"
+     ],
+     "situ": "Yara vraagt Lindewerf om minder huur. Lindewerf zegt nee.",
+     "prompt": "Wie kan dan een uitspraak doen over haar huur?",
+     "options": [
+      [
+       "a",
+       "De Dienst Toeslagen"
+      ],
+      [
+       "c",
+       "De Huurcommissie"
+      ],
+      [
+       "b",
+       "De Belastingdienst"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Wat doe je als de verhuurder nee zegt?",
+     "hint": "Zoek in de regels wie over huurprijzen gaat.",
+     "explain": "Zegt de verhuurder nee? Dan kan de Huurcommissie een uitspraak doen over de huurprijs.",
+     "sources": [
+      "vhnHc",
+      "roMaxHuur"
+     ]
+    }
+   ],
+   "digit": "1",
+   "clue": "Het 2e cijfer: een studio kost € 750 kale huur. Volgens de punten mag hoogstens € 600. Hoeveel euro is dat per maand te veel? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Reken € 750 min € 600.",
+   "clueWrong": {
+    "6": "Dat is de maximale huur. Hoeveel is het verschil?",
+    "7": "Dat is de huur nu. Hoeveel is het verschil?"
+   },
+   "remember": "Punten bepalen het soort huur en de maximale huur. Te hoog? Vraag eerst je verhuurder, dan de Huurcommissie.",
+   "teacherNote": "Laat de huurprijscheck van de Huurcommissie op het bord zien. Gespreksvraag, goed antwoord: angst voor ruzie met de verhuurder, of niet weten dat het kan.",
+   "teacherDetail": "Sinds 1 juli 2024 (Wet betaalbare huur): tot en met 143 punten sociale huur, 144 tot en met 186 punten middenhuur, beide met een maximale huur volgens de punten; vanaf 187 punten vrije sector zonder maximale huur (Volkshuisvesting Nederland, Over de Wet betaalbare huur). Het maximum bij middenhuur geldt voor contracten die op of na 1 juli 2024 zijn getekend. Voor kamers (onzelfstandige woonruimte) is er een eigen puntenstelsel en een eigen huurprijscheck. Is de huur te hoog? Vraag eerst de verhuurder om verlaging. Werkt die niet mee, dan kan de Huurcommissie de huurprijs beoordelen. Ook de gemeente kan helpen en een boete geven (Rijksoverheid, Hoeveel huur betaal ik maximaal voor mijn woning?). De 120 punten en de € 690 zijn verzonnen; de echte bedragen per punt veranderen elk jaar. Bij middenhuur kan voor nieuwbouw een opslag gelden; dat speelt hier niet.",
+   "discuss": [
+    "Waarom gaat niet iedereen naar de Huurcommissie, ook als de huur te hoog is?"
+   ]
+  },
+  {
+   "id": "kosten",
+   "title": "Huurverhoging en servicekosten",
+   "where": "maandag 10 mei 2027",
+   "intro": "Het is maandag 10 mei 2027. Yara leest twee brieven die ze heeft gekregen. De ene gaat over de huur van haar studio, de andere over haar oude kamer.",
+   "docs": {
+    "verhoging": {
+     "type": "letter",
+     "kind": "Brief (verzonnen)",
+     "from": "Lindewerf Wonen (verzonnen)",
+     "place": "maandag 19 april 2027",
+     "greeting": "Beste Yara,",
+     "lines": [
+      [
+       "v1",
+       "Onderwerp: huurverhoging per 1 juli 2027"
+      ],
+      [
+       "v2",
+       "Je kale huur gaat omhoog. Wij houden ons aan het maximum voor 2027."
+      ],
+      [
+       "v3",
+       "Het nieuwe bedrag staat in de bijlage."
+      ]
+     ],
+     "sign": "Lindewerf Wonen",
+     "note": "Verzonnen.",
+     "plain": "Huurverhoging: de huur gaat omhoog. Maximum: het hoogste percentage dat mag."
+    },
+    "tabel2026": {
+     "type": "table",
+     "title": "Maximale huurverhoging in 2026",
+     "from": "Rijksoverheid, 15 december 2025",
+     "head": [
+      "Soort huur",
+      "Hoogstens omhoog"
+     ],
+     "rows": [
+      [
+       "h1",
+       "Sociale huur",
+       "4,1%"
+      ],
+      [
+       "h2",
+       "Middenhuur",
+       "6,1%"
+      ],
+      [
+       "h3",
+       "Vrije sector",
+       "4,4%"
+      ]
+     ],
+     "note": "Echte cijfers voor 2026. Sociale huur: 4,1% geldt tot 1 juli 2027. Middenhuur en vrije sector: vanaf 1 januari 2027 geldt een nieuw maximum. Kijk op rijksoverheid.nl.",
+     "plain": "Percentage: een deel van 100. 4,1% van € 100 is € 4,10."
+    },
+    "overzicht": {
+     "type": "table",
+     "title": "Jaaroverzicht servicekosten 2026",
+     "from": "Kamerhaven Verhuur (verzonnen)",
+     "head": [
+      "Post",
+      "Bedrag"
+     ],
+     "rows": [
+      [
+       "s1",
+       "Betaald voorschot: 12 keer € 35",
+       "€ 420"
+      ],
+      [
+       "s2",
+       "Echte kosten: schoonmaak gang en trap",
+       "€ 150"
+      ],
+      [
+       "s3",
+       "Echte kosten: energie gedeelde ruimtes",
+       "€ 120"
+      ],
+      [
+       "s4",
+       "Echte kosten: internet",
+       "€ 90"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Servicekosten: kosten voor extra's, zoals schoonmaak of internet. Voorschot: een bedrag dat je alvast elke maand betaalt."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Het maximum voor huurverhoging is elk jaar anders. Het hangt ook af van het soort huur."
+     ],
+     [
+      "r2",
+      "Servicekosten betaal je vaak als voorschot. Eén keer per jaar krijg je een overzicht van de echte kosten."
+     ],
+     [
+      "r3",
+      "Betaalde je meer dan de echte kosten? Dan krijg je het verschil terug."
+     ],
+     [
+      "r4",
+      "Het overzicht over een jaar moet er uiterlijk 6 maanden na dat jaar zijn. Dat is uiterlijk 1 juli."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "maximum",
+     "short": "Waar hangt het van af",
+     "type": "single",
+     "docs": [
+      "verhoging",
+      "tabel2026"
+     ],
+     "prompt": "Waar hangt het maximum voor Yara's huurverhoging van af?",
+     "options": [
+      [
+       "d",
+       "Van het jaar en het soort huur"
+      ],
+      [
+       "a",
+       "Van wat de verhuurder wil vragen"
+      ],
+      [
+       "b",
+       "Van de huur die de buren betalen"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Kijk dan naar de tabel.",
+     "hint": "Vergelijk de rijen in de tabel. Is het maximum overal gelijk?",
+     "explain": "Elk jaar komt er een nieuw maximum. Sociale huur, middenhuur en vrije sector hebben elk een eigen maximum.",
+     "sources": [
+      "roHv2026",
+      "roHvSoc"
+     ]
+    },
+    {
+     "id": "terugservice",
+     "short": "Servicekosten terug",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "overzicht"
+     ],
+     "prompt": "Hoeveel euro krijgt Yara terug van Kamerhaven?",
+     "correct": 60,
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Tel eerst de echte kosten op.",
+     "hint": "Tel de echte kosten op. Haal dat af van het voorschot.",
+     "explain": "De echte kosten zijn € 150 + € 120 + € 90 = € 360. Yara betaalde € 420, dus ze krijgt € 60 terug.",
+     "sources": [
+      "roService",
+      "bw7259",
+      "jlService"
+     ]
+    },
+    {
+     "id": "uiterlijk",
+     "short": "Overzicht op tijd",
+     "type": "single",
+     "docs": [
+      "overzicht"
+     ],
+     "prompt": "Uiterlijk wanneer moet het overzicht over 2026 bij Yara zijn?",
+     "options": [
+      [
+       "b",
+       "Uiterlijk 1 juli 2027"
+      ],
+      [
+       "c",
+       "Uiterlijk 1 februari 2027"
+      ],
+      [
+       "a",
+       "Uiterlijk 1 januari 2028"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Wanneer eindigt het jaar 2026?",
+     "hint": "Tel 6 maanden vanaf het einde van 2026.",
+     "explain": "Het overzicht over 2026 moet uiterlijk op 1 juli 2027 bij Yara zijn. Dat is binnen een half jaar na het einde van 2026.",
+     "sources": [
+      "roService",
+      "bw7259"
+     ]
+    }
+   ],
+   "digit": "5",
+   "clue": "Het 3e cijfer: iemand betaalt 12 keer € 30 voorschot servicekosten. De echte kosten zijn € 310. Hoeveel euro krijgt die terug? Neem het eerste cijfer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "12 keer € 30 is € 360. Haal € 310 eraf.",
+   "clueWrong": {
+    "3": "Dat is het voorschot of de echte kosten. Reken het verschil."
+   },
+   "remember": "Het maximum voor huurverhoging verschilt per jaar en per soort huur. Reken je jaaroverzicht servicekosten na.",
+   "teacherNote": "Het maximum voor 2027 stond op 3 december 2026 nog niet vast. Zoek het samen op als het bekend is. Gespreksvraag, goed antwoord: zo zie je of je geld terugkrijgt.",
+   "teacherDetail": "Bij sociale huur moet het voorstel minstens 2 maanden voor de ingangsdatum bij de huurder zijn (Rijksoverheid, Welke regels gelden er voor een huurverhoging?). Maximale huurverhoging 2026: sociale huur 4,1% (vanaf 1 juli 2026 tot 1 juli 2027), middenhuur 6,1% en vrije sector 4,4% (beide vanaf 1 januari 2026) (Rijksoverheid, 15 december 2025). Bij sociale huur gelden ook vaste bedragen: hoogstens € 25 bij een huur onder € 350, en € 50 of € 100 bij een hoger inkomen. De maxima voor 2027 waren op 3 december 2026 nog niet gepubliceerd; de les noemt daarom geen getal voor 2027. De huur mag door een verhoging niet boven de maximale huur volgens de punten komen. Servicekosten: de huurder krijgt elk jaar een overzicht van de kosten en moet dat uiterlijk op 1 juli ontvangen (Rijksoverheid; art. 7:259 BW). Komt het niet of klopt het niet, dan kan de huurder naar het meldpunt van de gemeente of naar de Huurcommissie. Nieuw: voor huurcontracten die op of na 1 januari 2027 zijn gesloten, mogen verhuurders nog maar 8 soorten servicekosten rekenen (Rijksoverheid). De oude kamer van Yara had een contract uit 2026; daarvoor geldt die regel niet. Het Juridisch Loket heeft een voorbeeldbrief voor wie het er niet mee eens is. Alle bedragen van Kamerhaven en Lindewerf zijn verzonnen. Yara huurt pas sinds 1 maart 2027. Toch mag de huur per 1 juli omhoog: de verhuurder mag de huur 1 keer in de 12 maanden verhogen, en een contract dat vóór 1 juli ingaat mag op 1 juli al omhoog (Rijksoverheid, Welke regels gelden er voor een huurverhoging?).",
+   "discuss": [
+    "Waarom is het slim om elk jaar je overzicht van de servicekosten na te rekenen?"
+   ]
+  },
+  {
+   "id": "toeslag",
+   "title": "Huurtoeslag in 2027",
+   "where": "maandag 7 juni 2027",
+   "intro": "Het is maandag 7 juni 2027. Yara woont zelfstandig. Ze wil huurtoeslag aanvragen. Haar vriend Jesse twijfelt nog.",
+   "docs": {
+    "chat": {
+     "type": "chat",
+     "name": "Jesse",
+     "selfName": "Yara",
+     "messages": [
+      [
+       "j1",
+       "them",
+       "Jesse: Ik ben 22. Mijn studio kost € 980 kale huur.",
+       "19:10"
+      ],
+      [
+       "j2",
+       "them",
+       "Jesse: Vroeger kreeg je onder de 23 jaar geen huurtoeslag bij zo'n hoge huur.",
+       "19:11"
+      ],
+      [
+       "j3",
+       "me",
+       "Yara: Ik heb nog niks aangevraagd. Ik woon hier sinds 1 maart.",
+       "19:13"
+      ],
+      [
+       "j4",
+       "me",
+       "Yara: En ik krijg in juni een baan. Dan verdien ik meer.",
+       "19:14"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Huurtoeslag: geld van de overheid voor je huur. Dienst Toeslagen: de dienst die toeslagen regelt."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Sinds 1 januari 2026 is er geen maximale huur meer voor huurtoeslag. Dat geldt ook voor jongeren."
+     ],
+     [
+      "r2",
+      "Je krijgt wel toeslag over een deel van je huur. Boven een grens krijg je niet meer."
+     ],
+     [
+      "r3",
+      "Je kunt huurtoeslag ook achteraf aanvragen, tot in het jaar erna. Vraag je op tijd aan? Dan krijg je elke maand geld."
+     ],
+     [
+      "r4",
+      "Verandert er iets, zoals je inkomen? Geef het binnen 4 weken door aan Dienst Toeslagen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "jesse",
+     "short": "Kan Jesse het krijgen",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "situ": "Jesse voldoet aan de andere voorwaarden, zoals inkomen en een zelfstandige woning.",
+     "prompt": "Kan Jesse in 2027 huurtoeslag krijgen?",
+     "options": [
+      [
+       "c",
+       "Ja, er is geen maximale huur meer"
+      ],
+      [
+       "a",
+       "Nee, zijn huur is te hoog"
+      ],
+      [
+       "b",
+       "Nee, pas vanaf 23 jaar"
+      ],
+      [
+       "d",
+       "Ja, maar pas na een jaar in de studio"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. In welk jaar leven Yara en Jesse?",
+     "hint": "Jesse noemt een regel van vroeger. Kijk wat sinds 2026 geldt.",
+     "explain": "Sinds 2026 is er geen maximale huur meer, ook niet voor jongeren. Jesse krijgt alleen toeslag over een deel van zijn huur.",
+     "sources": [
+      "bd2026",
+      "roHt2026",
+      "jlHt2026",
+      "vhnWijzHt"
+     ]
+    },
+    {
+     "id": "aanvragen",
+     "short": "Nog aanvragen",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "situ": "Yara woont sinds 1 maart in de studio. Het is nu juni.",
+     "prompt": "Kan Yara nu nog huurtoeslag over 2027 aanvragen?",
+     "options": [
+      [
+       "a",
+       "Nee, alleen vóór je verhuisdag"
+      ],
+      [
+       "d",
+       "Ja, aanvragen kan ook achteraf"
+      ],
+      [
+       "b",
+       "Ja, maar alleen als Lindewerf het aanvraagt"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Mag je ook later aanvragen?",
+     "hint": "Zoek in de regels wanneer je mag aanvragen.",
+     "explain": "Huurtoeslag kun je ook achteraf aanvragen, tot in het jaar erna. Vraag het toch snel aan, dan krijg je elke maand geld.",
+     "sources": [
+      "bdTermijn",
+      "bdVoorw"
+     ]
+    },
+    {
+     "id": "baan",
+     "short": "Meer inkomen",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Yara gaat in juni meer verdienen. Wat moet ze doen?",
+     "options": [
+      [
+       "a",
+       "Binnen een jaar doorgeven aan haar verhuurder Lindewerf"
+      ],
+      [
+       "b",
+       "Binnen 4 weken doorgeven aan Dienst Toeslagen"
+      ],
+      [
+       "c",
+       "Niets, inkomen telt niet voor huurtoeslag"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Telt inkomen mee?",
+     "hint": "Zoek in de regels wat je doet als er iets verandert.",
+     "explain": "Je inkomen telt mee voor huurtoeslag. Geef het binnen 4 weken door, anders moet je later misschien terugbetalen.",
+     "sources": [
+      "bdWijz",
+      "bdInkomen"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "Het 4e cijfer: iemand krijgt huurtoeslag. Op 1 juni gaat die meer verdienen. Binnen hoeveel weken geeft die dat door aan Dienst Toeslagen?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 4.",
+   "clueWrong": {
+    "1": "Kijk in regel 4: hoeveel weken?",
+    "6": "Dat is te lang. Kijk in regel 4."
+   },
+   "remember": "Sinds 2026 is er geen maximale huur voor huurtoeslag. Achteraf aanvragen kan, en veranderingen geef je binnen 4 weken door.",
+   "teacherNote": "Laat zien waar je huurtoeslag aanvraagt: Mijn toeslagen op toeslagen.nl, met DigiD. Gespreksvraag, goed antwoord: ze denken dat ze er geen recht op hebben.",
+   "teacherDetail": "Sinds 1 januari 2026 is er geen maximale huurgrens meer voor huurtoeslag. De toeslag wordt wel berekend tot een maximale huur: in 2026 € 932,93, en € 498,20 voor jongeren tot 21 jaar. De leeftijdsgrens voor jongeren ging in 2026 van 23 naar 21 jaar. Servicekosten tellen sinds 2026 niet meer mee (Dienst Toeslagen, Huurtoeslag verandert vanaf 2026). Jesse is 22 en valt dus onder de hogere grens; Yara is 19 en valt onder de lagere grens. Voor 2027 meldt Volkshuisvesting Nederland alleen een wijziging voor gasthuishoudens van Oekraïense ontheemden. Aanvragen kan ook achteraf: huurtoeslag over 2025 tot en met 31 december 2026, en daarna steeds tot en met 31 december van het volgende jaar (Dienst Toeslagen, Tot wanneer kan ik toeslag aanvragen?). Wijzigingen geef je binnen 4 weken door (Dienst Toeslagen, Wijzigingen doorgeven). Voor 2027 rekent de toeslag tot een maximale huur van € 959,71, en € 517,14 voor jongeren tot 21 jaar (Regeling huurtoeslaggrenzen 2027, Staatscourant 2026, 39507); de les noemt die bedragen niet. Kamer of zelfstandige woning: zie de les Op kamers.",
+   "discuss": [
+    "Waarom vragen sommige jongeren geen huurtoeslag aan, terwijl ze er recht op hebben?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Wat doe je als je verhuurder te veel van je borg afhaalt?",
+  "Hoe kom je erachter of je huur te hoog is?",
+  "Welke veranderingen geef je door aan Dienst Toeslagen?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik een kamer of studio ga huren",
+   "ik uit mijn huurwoning ga",
+   "ik huurtoeslag krijg"
+  ],
+  "then": [
+   "maak ik foto's van de woning",
+   "doe ik de huurprijscheck van de Huurcommissie",
+   "zet ik een herinnering om veranderingen door te geven"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "een maand"
+  ]
+ },
+ "slip": {
+  "title": "Mijn huurlijstje",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Ik maak foto's als ik ga wonen en als ik wegga:",
+    "hint": "ja / nee / weet ik niet (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik weet waar ik de huurprijscheck vind:",
+    "hint": "ja / nee (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Ik reken mijn jaaroverzicht servicekosten na:",
+    "hint": "ja / nee / vanaf nu (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Een verandering voor huurtoeslag geef ik door binnen:",
+    "lines": 1
+   },
+   {
+    "label": "Eén vraag aan iemand die ik vertrouw:",
+    "lines": 2
+   }
+  ],
+  "footer": "Hulp: het Juridisch Loket (gratis bij een laag inkomen, juridischloket.nl, 0800 80 20) en de Huurcommissie (huurcommissie.nl)."
+ },
+ "teacher": {
+  "level": "havo, vwo en mbo",
+  "audience": [
+   "Voor havo 5, vwo 6 en mbo niveau 3 en 4. Voor het mentoruur, LOB, burgerschap of economie. Het is de stap na de les Op kamers: je woont, en dan?",
+   "De les is gecontroleerd op 4 december 2026. Het verhaal speelt in 2027. De maximale huurverhoging voor 2027 was toen nog niet bekend. De bedragen voor huurtoeslag in 2027 staan inmiddels vast (Staatscourant 2026, 39507); de les noemt ze niet. Op 1 juli 2027 komt er een nieuw maximum voor sociale huur. Controleer vóór gebruik rijksoverheid.nl en toeslagen.nl.",
+   "Deze les zegt niet welke verhuurder goed of slecht is. Ze laat zien welke regels er zijn en waar je hulp krijgt."
+  ],
+  "goal": "1. De leerling weet welke kosten een verhuurder van de borg mag afhalen, kan uitrekenen hoeveel borg terugkomt en kent de termijn van 30 dagen. 2. De leerling kan in een puntenoverzicht het soort huur aflezen, uitrekenen hoeveel huur te veel is en weet dat de Huurcommissie kan beslissen. 3. De leerling weet dat het maximum voor huurverhoging per jaar en per soort huur verschilt, en kan een jaaroverzicht servicekosten narekenen. 4. De leerling kent de huurtoeslagregels sinds 2026 voor jongeren, weet dat je ook achteraf kunt aanvragen en dat je veranderingen binnen 4 weken doorgeeft. Koppeling: Nibud-leerdoelen en -competenties (thema's Geldzaken organiseren en Voldoende inkomsten verwerven) en LOB (loopbaancompetentie loopbaansturing: keuzes voor de tijd na school, zoals zelfstandig wonen). Bij economie past het onderwerp woningmarkt en overheidsbeleid. De les bouwt voort op de nieuwe kerndoelen mens en maatschappij van de onderbouw (financiële educatie: inkomen, uitgaven, sparen, schulden en financiële risico's). Die kerndoelen gelden voor po en onderbouw vo, niet voor de bovenbouw of het mbo. De les claimt geen kerndoel en geen examenonderdeel. Burgerschap (voorstel): de les kan bijdragen aan de burgerschapsopdracht van de school, het deel over sociale en maatschappelijke competenties, want leerlingen leren hun rechten en plichten als huurder. Financiële educatie zelf staat in de kerndoelen mens en maatschappij van de onderbouw; de school bepaalt of ze de les ook voor burgerschap inzet.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat is een borg? Wat zijn servicekosten? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet. De startcheck gaat daarna snel. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet vooraf de link in Magister. Start de les pas in het lokaal. Zeg: Yara, de verhuurders en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z’n tweeën op één scherm. Deel de papiertjes \"Mijn huurlijstje\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "Op minuut 28 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem de hulp: het Juridisch Loket (gratis bij een laag inkomen, 0800 80 20) en de Huurcommissie. Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn huurlijstje",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 28."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn huurlijstje\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden gaan de antwoorden op slot: de les stuurt het tweetal terug naar de tekst en geeft het goede antwoord pas na 8 seconden vrij. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige leerlingen wonen al zelfstandig of hebben thuis woonproblemen. Vraag niet naar eigen huur of naar het geld thuis. Praat alleen over het verhaal van Yara.",
+   "Vertelt een leerling over ruzie met een verhuurder? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op het Juridisch Loket of de mentor.",
+   "De verhuurders, brieven en bedragen zijn verzonnen. Noem geen echte verhuurder als slecht voorbeeld.",
+   "Noem geen maximum voor huurverhoging in 2027 zolang dat niet officieel bekend is.",
+   "Kamer 1, 2 en 3 vragen om rekenen. Een rekenmachine mag."
+  ],
+  "faq": [
+   {
+    "q": "Hoe hoog mag de borg zijn?",
+    "a": "Voor huurcontracten vanaf 1 juli 2023 hoogstens 2 maanden kale huur. Dat oefent de les Op kamers. Deze les gaat over wat er bij het weggaan van de borg af mag: alleen achterstallige huur, servicekosten, schade door de huurder en de energieprestatievergoeding (Rijksoverheid)."
+   },
+   {
+    "q": "Wat als de verhuurder de borg niet op tijd terugbetaalt?",
+    "a": "Stuur eerst een brief of mail met de termijn van 14 of 30 dagen. Lukt het niet? Vraag advies bij het Juridisch Loket (0800 80 20), gratis bij een laag inkomen."
+   },
+   {
+    "q": "Geldt het puntenstelsel ook voor een kamer?",
+    "a": "Ja. Voor kamers is er een eigen puntenstelsel en een eigen huurprijscheck van de Huurcommissie."
+   },
+   {
+    "q": "Lindewerf verhoogt een huur die al boven het maximum van de punten ligt. Mag dat?",
+    "a": "Nee. Een verhoging mag de huur niet boven de maximale huur volgens de punten brengen. Yara betaalt € 820 en mag hoogstens € 690, dus ze kan eerst Lindewerf om verlaging vragen en daarna naar de Huurcommissie (kamer 2). De les vraagt in kamer 3 alleen naar het maximum per jaar en soort huur."
+   },
+   {
+    "q": "Wat is het maximum voor de huurverhoging in 2027?",
+    "a": "Dat stond op 3 december 2026 nog niet vast. Kijk op rijksoverheid.nl. In 2026 was het 4,1% voor sociale huur (dat geldt tot 1 juli 2027), 6,1% voor middenhuur en 4,4% voor de vrije sector."
+   },
+   {
+    "q": "Tot wanneer kun je huurtoeslag over 2027 aanvragen, en hoeveel krijg je?",
+    "a": "Achteraf aanvragen kan. Over 2025 kan dat tot en met 31 december 2026, over 2026 tot en met 31 december 2027 (Dienst Toeslagen). De termijn voor 2027 staat nog niet op toeslagen.nl; kijk daar. Voor 2027 rekent de toeslag tot een maximale huur van € 959,71, en € 517,14 voor jongeren tot 21 jaar. Doe een proefberekening op toeslagen.nl."
+   },
+   {
+    "q": "Wat veranderde er in 2026 aan de huurtoeslag?",
+    "a": "De maximale huurgrens verviel. De toeslag wordt wel berekend tot een maximale huur: in 2026 € 932,93, en € 498,20 voor jongeren tot 21 jaar. Die leeftijdsgrens was eerst 23 jaar. Servicekosten tellen niet meer mee (Dienst Toeslagen)."
+   },
+   {
+    "q": "Een leerling heeft nu al problemen met een verhuurder. Wat nu?",
+    "a": "Luister, maar vraag niet door in de klas. Praat na de les apart. Wijs op het Juridisch Loket (gratis bij een laag inkomen) en de Huurcommissie."
+   },
+   {
+    "q": "Wat zijn goede antwoorden bij het nabespreken?",
+    "a": "Vraag 1: vraag uitleg, wijs op gewone slijtage en de termijn, vraag advies bij het Juridisch Loket. Vraag 2: tel de punten met de huurprijscheck. Vraag 3: inkomen (ook van een huisgenoot) en een andere huur. Een verhuizing of een nieuwe huisgenoot geef je door aan de gemeente; die geeft het door aan Toeslagen. Kijk daarna in Mijn toeslagen of alles klopt."
+   },
+   {
+    "q": "Mag een huurcontract tijdelijk zijn?",
+    "a": "Sinds 1 juli 2024 is een huurcontract meestal voor onbepaalde tijd (Wet vaste huurcontracten). Een tijdelijk contract mag alleen in uitzonderingen, bijvoorbeeld voor studenten (Rijksoverheid)."
+   }
+  ],
+  "closing": "Noem één ding dat Yara bij haar volgende huis meteen anders doet.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Mag dit eraf",
+     "De gordijnen die verkleurd zijn"
+    ],
+    [
+     "1",
+     "Borg terug",
+     "€ 780"
+    ],
+    [
+     "1",
+     "Binnen hoeveel dagen",
+     "30 dagen"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**6** (€ 800 min € 200 = € 600)"
+    ],
+    [
+     "2",
+     "Soort huur",
+     "Het is sociale huur"
+    ],
+    [
+     "2",
+     "Te veel per maand",
+     "€ 130"
+    ],
+    [
+     "2",
+     "Wie beslist",
+     "De Huurcommissie"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**1** (€ 750 min € 600 = € 150)"
+    ],
+    [
+     "3",
+     "Waar hangt het van af",
+     "Van het jaar en het soort huur"
+    ],
+    [
+     "3",
+     "Servicekosten terug",
+     "€ 60"
+    ],
+    [
+     "3",
+     "Overzicht op tijd",
+     "Uiterlijk 1 juli 2027"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**5** (€ 360 min € 310 = € 50)"
+    ],
+    [
+     "4",
+     "Kan Jesse het krijgen",
+     "Ja, er is geen maximale huur meer"
+    ],
+    [
+     "4",
+     "Nog aanvragen",
+     "Ja, aanvragen kan ook achteraf"
+    ],
+    [
+     "4",
+     "Meer inkomen",
+     "Binnen 4 weken doorgeven aan Dienst Toeslagen"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**4** (binnen 4 weken)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**6154**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 Dat is gewone slijtage, dus niet; A2 Het is middenhuur; A3 € 80: het verschil; A4 Binnen 4 weken doorgeven. Vorm B: B1 Dat is gewone slijtage, dus niet; B2 Het is sociale huur; B3 € 60: het verschil; B4 Binnen 4 weken doorgeven.",
+   "format": "text"
+  },
+  "mbo": {
+   "title": "Voor het mbo (burgerschap)",
+   "fit": "Past bij de economische dimensie van burgerschap (rondkomen, wonen) en de politiek-juridische dimensie (je rechten als huurder en waar je hulp vraagt).",
+   "cases": [
+    {
+     "title": "Huren voor je opleiding",
+     "text": "Ga je voor je opleiding of je bpv op kamers? Kijk dan of het een kamer of een zelfstandige woning is. Dat bepaalt welke regels uit de les gelden, ook voor huurtoeslag."
+    },
+    {
+     "title": "Bbl",
+     "text": "Een bbl-student heeft loon. Dat inkomen telt mee als je huurtoeslag aanvraagt voor een zelfstandige woning. Verdien je meer, geef dat dan door in Mijn toeslagen."
+    },
+    {
+     "title": "Stage in een andere stad",
+     "text": "Huur je kort iets in de buurt van je stage? Lees je contract voor je tekent en vraag bij twijfel gratis advies bij het Juridisch Loket, net als in de les."
+    }
+   ],
+   "ask": "Wie woont al op zichzelf of gaat dat doen voor school of werk? Waar let je op voordat je tekent?",
+   "note": "Stand 4 december 2026: in het mbo gelden voor burgerschap de vier dimensies uit het Examen- en kwalificatiebesluit. Nieuwe kwalificatie-eisen en een examen burgerschap zijn in voorbereiding; kijk bij je eigen opleiding wat er dit jaar geldt.",
+   "sources": [
+    {
+     "title": "Examen- en kwalificatiebesluit WEB: burgerschap in vier dimensies (Burgerschapsagenda mbo, MBO Raad en OCW)",
+     "url": "https://zoek.officielebekendmakingen.nl/blg-818006.pdf"
+    },
+    {
+     "title": "Belastingdienst: wat verandert er voor je toeslagen als je gaat werken",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-stop-met-mijn-opleiding"
+    }
+   ]
+  }
+ },
+ "sources": {
+  "roBorg": {
+   "name": "Rijksoverheid, Mag mijn verhuurder een waarborgsom vragen als ik een woning wil huren?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "vhnWgv": {
+   "name": "Volkshuisvesting Nederland, Landelijke regels van goed verhuurderschap",
+   "url": "https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/wet-goed-verhuurderschap/landelijke-regels-van-goed-verhuurderschap",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "wgv261b": {
+   "name": "Wet goed verhuurderschap, Stb. 2023, 103 (art. 7:261b BW)",
+   "url": "https://zoek.officielebekendmakingen.nl/dossier/stb-2023-103.pdf",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bw7224": {
+   "name": "Burgerlijk Wetboek Boek 7, art. 7:224 (opleveren bij einde huur, ouderdom uitgezonderd)",
+   "url": "https://wetten.overheid.nl/BWBR0005290/",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "vhnWbh": {
+   "name": "Volkshuisvesting Nederland, Over de Wet betaalbare huur",
+   "url": "https://www.volkshuisvestingnederland.nl/wat-betekent-de-wet-betaalbare-huur-voor-mij/info/over-de-wet-betaalbare-huur",
+   "checked": "2026-11-19",
+   "until": "Re-check each 1 July"
+  },
+  "roWbh": {
+   "name": "Rijksoverheid, Wet betaalbare huur aangenomen en van kracht vanaf 1 juli (25 juni 2024)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2024/06/25/wet-betaalbare-huur-aangenomen-en-van-kracht-vanaf-1-juli",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roMaxHuur": {
+   "name": "Rijksoverheid, Hoeveel huur betaal ik maximaal voor mijn woning?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/hoeveel-huur-betaal-ik-maximaal-voor-mijn-woning",
+   "checked": "2026-11-19",
+   "until": "Re-check each 1 July"
+  },
+  "hcCheckZ": {
+   "name": "Huurcommissie, Huurprijscheck zelfstandige woonruimte",
+   "url": "https://checkjeprijs.huurcommissie.nl/onderwerpen/huurprijs-en-punten/nieuwe-huurprijscheck/huurprijscheck-zelfstandige-woonruimte",
+   "checked": "2026-11-19",
+   "until": "Re-check each 1 July"
+  },
+  "hcCheckO": {
+   "name": "Huurcommissie, Huurprijscheck onzelfstandige woonruimte",
+   "url": "https://checkjeprijs.huurcommissie.nl/onderwerpen/huurprijs-en-punten/nieuwe-huurprijscheck/huurprijscheck-onzelfstandige-woonruimte",
+   "checked": "2026-11-19",
+   "until": "Re-check each 1 July"
+  },
+  "vhnKamer": {
+   "name": "Volkshuisvesting Nederland, Ik huur een kamer",
+   "url": "https://www.volkshuisvestingnederland.nl/wat-betekent-de-wet-betaalbare-huur-voor-mij/situaties/ik-huur/ik-huur-een-kamer",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "vhnHc": {
+   "name": "Volkshuisvesting Nederland, Huurcommissie",
+   "url": "https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/huurbescherming-en-huurcontracten/huurcommissie",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "roHv2026": {
+   "name": "Rijksoverheid, Maximale huurverhoging 2026 in sociale sector 4,1%, middenhuur 6,1% en vrije sector 4,4% (15 december 2025)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2025/12/15/maximale-huurverhoging-2026-in-sociale-sector-41-middenhuur-61-en-vrije-sector-44",
+   "checked": "2026-11-19",
+   "until": "Superseded when the 2027 maxima are published"
+  },
+  "roHvSoc": {
+   "name": "Rijksoverheid, Wat is de maximale huurverhoging voor een sociale huurwoning in 2026?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/wat-is-de-maximale-huurverhoging-voor-een-sociale-huurwoning-in-2026",
+   "checked": "2026-11-19",
+   "until": "Sociale huur maximum 4,1% holds until 1 July 2027"
+  },
+  "roService": {
+   "name": "Rijksoverheid, Wat valt er onder de servicekosten van mijn huurwoning?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/waarom-betaal-ik-servicekosten-en-kosten-voor-gas-water-en-elektriciteit",
+   "checked": "2026-11-19",
+   "until": "New servicekosten rules for contracts from 1 January 2027; re-check January 2027"
+  },
+  "bw7259": {
+   "name": "Burgerlijk Wetboek Boek 7, art. 7:259 (jaarlijks overzicht servicekosten)",
+   "url": "https://wetten.overheid.nl/BWBR0005290/",
+   "checked": "2026-11-19",
+   "until": "No set date; new servicekosten rules apply to contracts from 1 January 2027"
+  },
+  "jlService": {
+   "name": "Juridisch Loket, Voorbeeldbrief: oneens met de servicekosten",
+   "url": "https://www.juridischloket.nl/voorbeeldbrieven/oneens-servicekosten/",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bd2026": {
+   "name": "Dienst Toeslagen, Huurtoeslag verandert vanaf 2026: meer mensen krijgen recht op deze toeslag",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
+   "checked": "2026-11-19",
+   "until": "Re-check January 2027"
+  },
+  "roHt2026": {
+   "name": "Rijksoverheid, Meer mensen in aanmerking voor huurtoeslag (24 november 2025)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2025/11/24/meer-mensen-in-aanmerking-huurtoeslag",
+   "checked": "2026-11-19",
+   "until": "Re-check January 2027"
+  },
+  "jlHt2026": {
+   "name": "Juridisch Loket, Nieuwe regels huurtoeslag in 2026",
+   "url": "https://www.juridischloket.nl/actueel/huurtoeslag-2026/",
+   "checked": "2026-11-19",
+   "until": "Re-check January 2027"
+  },
+  "bdWijz": {
+   "name": "Belastingdienst, Wijzigingen doorgeven voor uw toeslag",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "bdInfo": {
+   "name": "Belastingdienst, Informatieblad huurtoeslag (pdf)",
+   "url": "https://download.belastingdienst.nl/toeslagen/docs/informatieblad_huurtoeslag_tg7201z41pl.pdf",
+   "checked": "2026-11-19",
+   "until": "Re-check for the 2027 version"
+  },
+  "bdInkomen": {
+   "name": "Belastingdienst, Mijn inkomen verandert: moet ik dat doorgeven?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/mijn-inkomen-verandert-moet-ik-dat-doorgeven",
+   "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "vhnWijzHt": {
+   "name": "Volkshuisvesting Nederland, Wijzigingen huurtoeslag",
+   "url": "https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/huurtoeslag/wijzigingen-huurtoeslag",
+   "checked": "2026-11-19",
+   "until": "Re-check January 2027 (plans in Rijksbegroting 2027)"
+  },
+  "bdVoorw": {
+   "name": "Belastingdienst, Voorwaarden voor huurtoeslag",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/huurtoeslag/voorwaarden",
+   "checked": "2026-11-19",
+   "until": "Re-check January 2027"
+  },
+  "bdTermijn": {
+   "name": "Dienst Toeslagen, Tot wanneer kan ik een toeslag aanvragen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
+   "checked": "2026-11-19",
+   "until": "Re-check January 2027"
+  },
+  "roHuurRegels": {
+   "name": "Rijksoverheid, Welke regels gelden er voor een huurverhoging?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/woning-huren/vraag-en-antwoord/welke-regels-gelden-er-voor-een-huurverhoging",
+   "checked": "2026-11-19",
+   "until": "Re-check before 1 July 2027"
+  },
+  "roVastHuur": {
+   "name": "Rijksoverheid, Wet vaste huurcontracten vanaf 1 juli 2024 van kracht (7 juni 2024)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2024/06/07/wet-vaste-huurcontracten-vanaf-1-juli-2024-van-kracht",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "roHuurverhoging": {
+   "name": "Rijksoverheid, Welke regels gelden er voor een huurverhoging?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/woning-huren/vraag-en-antwoord/welke-regels-gelden-er-voor-een-huurverhoging",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  }
+ },
+ "readAid": true,
+ "fast": {
+  "q": "De verhuurder van Dani houdt geld van de borg in en zegt het enkel mondeling. Wat mag Dani van hem eisen, en wanneer krijgt hij de rest van de borg?",
+  "a": "De verhuurder moet schriftelijk uitleggen welke kosten eraf gaan. De rest van de borg krijgt Dani binnen 30 dagen na het einde van het contract."
+ }
+}

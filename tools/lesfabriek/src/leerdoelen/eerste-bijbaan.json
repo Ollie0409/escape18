@@ -1,0 +1,251 @@
+{
+ "slug": "eerste-bijbaan",
+ "titel": "Je eerste bijbaan",
+ "niveau": "havo 4 en 5, vwo 4, 5 en 6 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: rechten en plichten bij je eerste baan (Nibud, competentie 1). Mentoruur heeft geen eigen programma."
+  },
+  "economie": {
+   "past": true,
+   "tekst": "Deels: havo D9 (minimumloon, contracten) en H3 (heffingskortingen); vwo H5 en H4."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: de algemene burgerschapsopdracht (WVO art. 2.2); die noemt geen geldzaken."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "In een contract zien of een proeftijd mag.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "zich op de hoogte te stellen van de geldende arbeidsvoorwaarden (als ze werken) en daar gebruik van te maken als de situatie erom vraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker, zelfstandig ondernemer) je financiële rechten, plichten en verantwoordelijkheden te kennen en daarnaar te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "D9 Arbeidsmarkt: vaste en flexibele contracten (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 15"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "H5 Arbeidsmarkt en werkloosheid: flexwerk (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 20"
+    }
+   ]
+  },
+  {
+   "doel": "Zeggen wanneer een oproep te laat is, en hoeveel loon er komt als de werkgever afzegt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "zich op de hoogte te stellen van de geldende arbeidsvoorwaarden (als ze werken) en daar gebruik van te maken als de situatie erom vraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker, zelfstandig ondernemer) je financiële rechten, plichten en verantwoordelijkheden te kennen en daarnaar te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "D9 Arbeidsmarkt: vaste en flexibele contracten (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 15"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "H5 Arbeidsmarkt en werkloosheid: flexwerk (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 20"
+    }
+   ]
+  },
+  {
+   "doel": "Het minimumloon voor de eigen leeftijd opzoeken en op een loonstrook zien welke rij niet klopt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "te controleren of ze minimaal het minimumjeugdloon krijgen als ze werken",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker, zelfstandig ondernemer) je financiële rechten, plichten en verantwoordelijkheden te kennen en daarnaar te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "D9 Arbeidsmarkt: minimumloon",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 15"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "H5 Arbeidsmarkt en werkloosheid (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 20"
+    }
+   ]
+  },
+  {
+   "doel": "De stappen noemen als de werkgever te weinig betaalt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "zich op de hoogte te stellen van de geldende arbeidsvoorwaarden (als ze werken) en daar gebruik van te maken als de situatie erom vraagt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 3 Verantwoord besteden",
+     "leerdoel": "gebruik te maken van instanties of organisaties bij geldvragen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker, zelfstandig ondernemer) je financiële rechten, plichten en verantwoordelijkheden te kennen en daarnaar te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo en vwo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    }
+   ]
+  },
+  {
+   "doel": "Een rooster nakijken op de regels voor werken onder de 18: 's nachts, rust, een schooldag en pauze.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "zich op de hoogte te stellen van wet- en regelgeving over arbeidstijden en toegestane werkzaamheden (als ze werken)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "als je werkt (loondienst, flexwerker, zelfstandig ondernemer) je financiële rechten, plichten en verantwoordelijkheden te kennen en daarnaar te handelen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  },
+  {
+   "doel": "De loonheffingskorting bij één werkgever tegelijk laten toepassen en zeggen hoe en tot wanneer belasting terugvragen kan.",
+   "nibud": [
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "belastingaangifte te doen als ze hebben gewerkt (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 1 Inkomsten verwerven",
+     "leerdoel": "de belastingaangifte in te vullen (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Economie",
+     "onderdeel": "H3 Ongelijkheid en herverdeling: heffingskortingen (deels)",
+     "niveau": "havo",
+     "bron": "ecoHavo",
+     "pagina": "p. 21"
+    },
+    {
+     "vak": "Economie",
+     "onderdeel": "H4 Ongelijkheid en herverdeling: belasting, heffingskortingen (deels)",
+     "niveau": "vwo",
+     "bron": "ecoVwo",
+     "pagina": "p. 19-20"
+    }
+   ]
+  }
+ ],
+ "noot": "Het rooster (regels voor werken onder de 18) staat in geen van de vak-bronnen. \"(deels)\" betekent: de bron dekt een deel van het leerdoel. De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart.",
+ "bronnen": {
+  "burgerschapWvo": {
+   "titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)",
+   "url": "https://wetten.overheid.nl/BWBR0044212/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoHavo": {
+   "titel": "CvTE, Economie havo, syllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/havo/documenten/syllabus-economie-havo",
+   "gecontroleerd": "2026-12-04"
+  },
+  "ecoVwo": {
+   "titel": "CvTE, Economie vwo, conceptsyllabus centraal examen 2027 (versie 2, juli 2025)",
+   "url": "https://www.examenblad.nl/2027/vwo/documenten/syllabus-economie-vwo-2027",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}

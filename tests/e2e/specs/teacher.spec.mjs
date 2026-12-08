@@ -14,6 +14,23 @@ for (const slug of PILOTS) {
       expect(mock.requests.length, 'nothing sent before the teacher chose').toBe(0);
     });
 
+    test(`rondkijken: before Start one line links to the lesson page, gone after Start @cross`, async ({ page, mock }) => {
+      await page.goto(SITE() + slug + '/#docent');
+      const look = page.locator('#tlook');
+      await expect(look).toContainText('Eerst rondkijken?');
+      await expect(look).toContainText('Tik pas in de klas op Start de les.');
+      await expect(look.locator('a')).toHaveAttribute('href', `../les/${slug}.html`);
+      await look.locator('a').click();
+      await expect(page).toHaveURL(SITE() + `les/${slug}.html`);
+      await teacherStart(page, slug, { share: 'nee' });
+      await expect(page.locator('#tlook')).toHaveCount(0);
+    });
+
+    test(`stop note under Stop de escape: pupil screens do not stop by themselves`, async ({ page, mock }) => {
+      await teacherStart(page, slug, { share: 'nee' });
+      await expect(page.locator('#tstopnote')).toHaveText('De schermen van de leerlingen stoppen niet vanzelf. Zeg: tik op We stoppen.');
+    });
+
     test(`Ja: letter code, QR, link without log=0, teacher_start stored @cross`, async ({ page, mock }) => {
       const t = await teacherStart(page, slug, { share: 'ja' });
       expect(t.code).toMatch(JA); expect(digits(t.code)).toBeLessThan(4);
@@ -176,25 +193,27 @@ for (const slug of PILOTS) {
 
     // 4 Dec 2026 (overzichtschat): question 5 asks whether the school would pay for extras, who decides and whether the answer may be quoted;
     // after sending, a share line mails the lesson page to a colleague, without the class code. Backend v2.8 keeps pay, decider (cleaned) and quote.
-    test(`teacher feedback: pay, decider and quote are stored; the share line has no class code`, async ({ page, mock }) => {
+    test(`teacher feedback: only again and used required; second, colleague and quote are stored; the share line has no class code`, async ({ page, mock }) => {
       const t = await teacherStart(page, slug, { share: 'ja' });
       const form = page.locator('form[data-form="fb"]');
+      await expect(form.locator('input[name="pay"]')).toHaveCount(0);  // pilot P1 (R2 2): pay and decider go to the mail of week 4
+      await expect(form.locator('[name="decider"]')).toHaveCount(0);
       await form.locator('input[name="again"]').first().check();
       await form.locator('input[name="used"]').first().check();
-      await form.locator('[name="pupils"]').fill('24');
-      await form.locator('[name="minutes"]').fill('45');
-      await form.locator('input[name="pay"][value="150"]').check();
-      await form.locator('[name="decider"]').fill('De teamleider, t.jansen@school.nl');
+      await form.locator('[name="second"]').selectOption('tijd');
+      await form.locator('[name="colleague"]').selectOption('mentoren');
       await form.locator('input[name="quote"]').check();
       await form.locator('button[type="submit"]').click();
       await expect(page.locator('#tfb')).toBeVisible();
       await waitQueueEmpty(page);
       const fb = mock.backend.events().filter(e => e.type === 'feedback');
       expect(fb).toHaveLength(1);
-      expect(fb[0].data.pay).toBe('150');
+      expect(fb[0].data.second).toBe('tijd');
+      expect(fb[0].data.colleague).toBe('mentoren');
       expect(fb[0].data.quote).toBe(true);
-      expect(fb[0].data.decider).toContain('De teamleider');
-      expect(fb[0].data.decider).not.toContain('@school.nl');
+      expect(fb[0].data.pay).toBeUndefined();
+      expect(fb[0].data.decider).toBeUndefined();
+      expect(fb[0].data.pupils).toBeUndefined();
       const href = await page.locator('#fbshare a').getAttribute('href');
       expect(href.startsWith('mailto:?subject=')).toBe(true);
       const body = decodeURIComponent(href.split('body=')[1]);

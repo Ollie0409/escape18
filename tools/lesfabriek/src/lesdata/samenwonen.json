@@ -1,0 +1,1297 @@
+{
+ "slug": "samenwonen",
+ "title": "Samenwonen en kosten delen",
+ "lead": "Je gaat samenwonen of iemand trekt bij je in. Wat zegt je huurcontract en hoe verdeel je de kosten? Wat gebeurt er met je toeslagen, en hoe maak je afspraken met de buren?",
+ "fictional": "Noor, Jesse, Ans, de woonstichting en de bedragen zijn verzonnen. De regels komen van de Belastingdienst, de Rijksoverheid en het Nibud.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-04",
+ "validUntil": "2027-08-31",
+ "readAid": true,
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Je verhuist op zaterdag 4 september 2027. Uiterlijk wanneer geef je je nieuwe adres door aan de gemeente?",
+    "options": [
+     [
+      "a",
+      "9 september"
+     ],
+     [
+      "b",
+      "9 oktober"
+     ],
+     [
+      "c",
+      "30 september"
+     ],
+     [
+      "d",
+      "11 september"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A2",
+    "prompt": "Jullie vaste lasten zijn samen € 900. Jij verdient € 1.000, je huisgenoot € 2.000. Jullie delen naar verhouding van inkomen. Hoeveel betaal jij?",
+    "options": [
+     [
+      "a",
+      "€ 300"
+     ],
+     [
+      "b",
+      "€ 450"
+     ],
+     [
+      "c",
+      "€ 600"
+     ],
+     [
+      "d",
+      "€ 500"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A3",
+    "prompt": "Je huisgenoot staat op jouw adres ingeschreven. Jullie zijn geen toeslagpartners. Voor welke toeslag van jou telt zijn inkomen meestal mee?",
+    "options": [
+     [
+      "a",
+      "Voor de huurtoeslag"
+     ],
+     [
+      "b",
+      "Voor de zorgtoeslag"
+     ],
+     [
+      "c",
+      "Voor geen enkele toeslag"
+     ],
+     [
+      "d",
+      "Voor de kinderopvangtoeslag"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A4",
+    "prompt": "Je buurman zegt dat jullie muziek te hard is. Wat doe je eerst?",
+    "options": [
+     [
+      "a",
+      "Met hem praten en iets afspreken"
+     ],
+     [
+      "b",
+      "Meteen de gemeente bellen"
+     ],
+     [
+      "c",
+      "Met de verhuurder praten over hem"
+     ],
+     [
+      "d",
+      "Met de politie praten over hem"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XA",
+    "prompt": "Sam is 19 en werkt 5 uur achter elkaar in een winkel. Heeft hij recht op een pauze van 30 minuten?",
+    "options": [
+     [
+      "a",
+      "Nee, vanaf 18 jaar pas bij meer dan 5,5 uur"
+     ],
+     [
+      "b",
+      "Ja, bij meer dan 4,5 uur heeft iedereen recht op pauze"
+     ],
+     [
+      "c",
+      "Nee, een pauze is er pas bij meer dan 8 uur"
+     ],
+     [
+      "d",
+      "Ja, bij elke dienst van 4 uur of meer"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je verhuist op maandag 10 mei 2027. Uiterlijk wanneer geef je je nieuwe adres door aan de gemeente?",
+    "options": [
+     [
+      "a",
+      "15 mei"
+     ],
+     [
+      "b",
+      "15 juni"
+     ],
+     [
+      "c",
+      "10 juni"
+     ],
+     [
+      "d",
+      "17 mei"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "Jullie vaste lasten zijn samen € 1.200. Jij verdient € 2.000, je partner € 1.000. Jullie delen naar verhouding van inkomen. Hoeveel betaal jij?",
+    "options": [
+     [
+      "a",
+      "€ 600"
+     ],
+     [
+      "b",
+      "€ 800"
+     ],
+     [
+      "c",
+      "€ 400"
+     ],
+     [
+      "d",
+      "€ 1.000"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je vriendin komt bij je wonen in je huurhuis en staat ingeschreven op jouw adres. Jullie zijn geen toeslagpartners. Voor welke toeslag van jou telt haar inkomen meestal mee?",
+    "options": [
+     [
+      "a",
+      "Voor de zorgtoeslag"
+     ],
+     [
+      "b",
+      "Voor de huurtoeslag"
+     ],
+     [
+      "c",
+      "Voor geen enkele toeslag"
+     ],
+     [
+      "d",
+      "Voor de kinderopvangtoeslag"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je bovenburen maken elke avond laat lawaai. Wat doe je eerst?",
+    "options": [
+     [
+      "a",
+      "Meteen naar de rechter stappen"
+     ],
+     [
+      "b",
+      "Met ze praten en iets afspreken"
+     ],
+     [
+      "c",
+      "Met een klacht naar de gemeente gaan"
+     ],
+     [
+      "d",
+      "De politie bellen zodra het lawaai begint"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XB",
+    "prompt": "Jesse kan zijn lening niet betalen. Hij neemt een tweede lening om de eerste af te lossen. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "De tweede lening is gratis, want het is een oplossing"
+     ],
+     [
+      "b",
+      "De tweede lening kost geen rente, want de eerste is betaald"
+     ],
+     [
+      "c",
+      "De tweede lening kost weer rente"
+     ],
+     [
+      "d",
+      "De tweede lening kost enkel rente over het eerste jaar"
+     ]
+    ],
+    "correct": "c",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "contract",
+   "title": "Het huurcontract",
+   "where": "maandag 1 maart 2027",
+   "intro": "Het is maandag 1 maart 2027. Noor (20) huurt al een jaar een appartement. Haar vriend Jesse (21) wil bij haar komen wonen. Noor pakt haar huurcontract erbij.",
+   "docs": {
+    "contract": {
+     "type": "contract",
+     "title": "Huurcontract (stukje)",
+     "parties": "Woonstichting Havenlicht (verzonnen) en Noor Bakker",
+     "articles": [
+      [
+       "h1",
+       "Huurder",
+       "Noor Bakker. Alleen haar naam staat op dit contract."
+      ],
+      [
+       "h2",
+       "Huurprijs",
+       "€ 780 per maand, te betalen vóór de 1e van de maand aan Woonstichting Havenlicht."
+      ],
+      [
+       "h3",
+       "Iemand erbij",
+       "Wil er iemand bij u komen wonen? Vraag dan eerst toestemming aan de verhuurder."
+      ],
+      [
+       "h4",
+       "Gebruik",
+       "U woont zelf in de woning."
+      ]
+     ],
+     "note": "Verzonnen en korter gemaakt. Elk huurcontract is anders.",
+     "plain": "Huurder: wie het contract met de verhuurder heeft. Verhuurder: de eigenaar die de woning verhuurt. Toestemming: dat iemand zegt dat het mag."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Woont een van jullie in een huurwoning en trekt de ander in? Kijk dan eerst in het huurcontract of dat mag."
+     ],
+     [
+      "r2",
+      "Verhuis je? Geef je nieuwe adres uiterlijk 5 dagen na je verhuizing door aan de gemeente."
+     ],
+     [
+      "r3",
+      "Woon je bij iemand in? Dan kan de hoofdbewoner een toestemmingsverklaring geven. Daarmee laat je de gemeente zien dat je er woont."
+     ],
+     [
+      "r4",
+      "Een partner of huisgenoot heeft huurbescherming zolang de huurder zelf in de woning woont. Huurbescherming betekent dat de verhuurder je niet zomaar uit huis mag zetten."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "eerst",
+     "short": "Eerst regelen",
+     "type": "single",
+     "docs": [
+      "contract"
+     ],
+     "prompt": "Jesse wil bij Noor komen wonen. Wat doet Noor eerst?",
+     "options": [
+      [
+       "a",
+       "Jesse meteen laten intrekken, het is haar huis"
+      ],
+      [
+       "b",
+       "In het contract kijken en de verhuurder om toestemming vragen"
+      ],
+      [
+       "c",
+       "Jesse zelf een nieuw huurcontract laten tekenen bij de gemeente"
+      ],
+      [
+       "d",
+       "In het contract kijken en daarna niets vragen"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Waar kijk je eerst?",
+     "hint": "Kijk naar artikel h3 van het contract.",
+     "explain": "Noor kijkt eerst in haar contract: daar staat dat ze toestemming moet vragen. Dus vraagt ze het de verhuurder.",
+     "sources": [
+      "roSamenwonen"
+     ]
+    },
+    {
+     "id": "dagen",
+     "short": "Adres doorgeven",
+     "type": "single",
+     "docs": [],
+     "situ": "Jesse woont nu nog bij zijn ouders.",
+     "prompt": "De verhuurder zegt ja. Jesse verhuist op zaterdag 6 maart 2027. Uiterlijk wanneer geeft hij zijn nieuwe adres door aan de gemeente?",
+     "options": [
+      [
+       "a",
+       "Zaterdag 6 maart 2027"
+      ],
+      [
+       "b",
+       "Donderdag 11 maart 2027"
+      ],
+      [
+       "c",
+       "Donderdag 1 april 2027"
+      ],
+      [
+       "d",
+       "Donderdag 25 maart 2027"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Hoeveel dagen heb je?",
+     "hint": "Tel 5 dagen verder vanaf 6 maart.",
+     "explain": "Uiterlijk 5 dagen na de verhuizing: donderdag 11 maart 2027. Jesse woont bij Noor in, dus zij kan een toestemmingsverklaring geven.",
+     "sources": [
+      "roVerhuizing"
+     ]
+    },
+    {
+     "id": "huur",
+     "short": "Wie betaalt de huur",
+     "type": "single",
+     "docs": [
+      "contract"
+     ],
+     "prompt": "Volgens het contract: wie betaalt de huur aan de verhuurder?",
+     "options": [
+      [
+       "a",
+       "Noor, want zij is de huurder"
+      ],
+      [
+       "b",
+       "Jesse, want hij woont er nu ook"
+      ],
+      [
+       "c",
+       "Noor en Jesse, elk de helft aan de verhuurder"
+      ],
+      [
+       "d",
+       "De gemeente, want Jesse staat daar ingeschreven"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "doc": "contract",
+      "lines": [
+       "h1",
+       "h2"
+      ]
+     },
+     "retry": "Wie staat er als huurder op het contract?",
+     "hint": "Kijk naar artikel h1 en h2.",
+     "explain": "Alleen Noor staat als huurder op het contract, dus zij betaalt de huur aan de woonstichting. Hoe Noor en Jesse de kosten onderling delen, is een afspraak tussen hen.",
+     "sourceNone": true
+    }
+   ],
+   "digit": "5",
+   "clue": "Het 1e cijfer: hoeveel dagen na je verhuizing heb je om je nieuwe adres door te geven?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 2 nog eens.",
+   "clueWrong": {
+    "4": "Kijk naar regel 2: uiterlijk hoeveel dagen?",
+    "7": "Het is geen week. Lees regel 2."
+   },
+   "remember": "Eerst het huurcontract en de verhuurder. Daarna binnen 5 dagen je adres doorgeven aan de gemeente.",
+   "teacherNote": "Zeg erbij: Noor, Jesse en de woonstichting zijn verzonnen. Elk huurcontract is anders; de les gebruikt alleen wat in het contract van Noor staat. Gespreksvraag: wat kan er misgaan als je iemand laat intrekken zonder het de verhuurder te vragen?",
+   "teacherDetail": "Rijksoverheid (Samenwonen: maak een overzicht) zegt: trekt iemand in bij een huurder, kijk dan eerst in het huurcontract of dat mag. Verhuizing doorgeven aan de gemeente: uiterlijk 5 dagen na de verhuizing, of al tot 4 weken ervoor; bij inwonen kan een toestemmingsverklaring van de hoofdbewoner het bewijs zijn (Rijksoverheid, Hoe kan ik mijn verhuizing doorgeven aan de gemeente?). Huurbescherming: zolang de huurder in de woning woont, hebben medebewoners zoals een partner of huisgenoot ook huurbescherming (Rijksoverheid, Heb ik recht op huurbescherming?). Wat er gebeurt als de huurder vertrekt en wanneer iemand medehuurder kan worden, laat de les weg: dat staat niet in de bronnen. Verwijs bij vragen naar de verhuurder.",
+   "discuss": [
+    "Waarom is het handig dat de verhuurder weet wie er in de woning woont?"
+   ]
+  },
+  {
+   "id": "kosten",
+   "title": "Kosten delen",
+   "where": "zondag 7 maart 2027",
+   "intro": "Het is zondag 7 maart 2027. Jesse woont nu bij Noor. Ze maken een lijst van de vaste lasten. Hoe verdelen ze die?",
+   "docs": {
+    "lasten": {
+     "type": "table",
+     "title": "Onze vaste lasten per maand",
+     "from": "Noor en Jesse (verzonnen)",
+     "rows": [
+      [
+       "l1",
+       "Huur",
+       "€ 780"
+      ],
+      [
+       "l2",
+       "Energie",
+       "€ 110"
+      ],
+      [
+       "l3",
+       "Internet",
+       "€ 45"
+      ],
+      [
+       "l4",
+       "Water",
+       "€ 25"
+      ],
+      [
+       "l5",
+       "Netto inkomen Noor",
+       "€ 1.200"
+      ],
+      [
+       "l6",
+       "Netto inkomen Jesse",
+       "€ 1.800"
+      ]
+     ],
+     "note": "Verzonnen bedragen.",
+     "plain": "Vaste lasten: kosten die elke maand terugkomen. Netto inkomen: wat er echt op je rekening komt. Naar verhouding: wie meer verdient, betaalt een groter deel."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Je kunt kosten samen verdelen, bijvoorbeeld ieder de helft, naar verhouding van jullie inkomen of een vast bedrag."
+     ],
+     [
+      "r2",
+      "Ieder de helft past alleen als degene met het laagste inkomen genoeg overhoudt."
+     ],
+     [
+      "r3",
+      "Je hoeft niet alle kosten te verdelen. Spreek af welke kosten jullie samen betalen en zet het op papier."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "samen",
+     "short": "Vaste lasten samen",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "lasten"
+     ],
+     "prompt": "Hoeveel zijn de vaste lasten samen per maand?",
+     "correct": 960,
+     "pointTo": {
+      "doc": "lasten",
+      "lines": [
+       "l1",
+       "l2",
+       "l3",
+       "l4"
+      ]
+     },
+     "retry": "Tel alleen de kosten op, niet het inkomen.",
+     "hint": "Huur, energie, internet en water.",
+     "explain": "€ 780 + € 110 + € 45 + € 25 = € 960.",
+     "sourceNone": true
+    },
+    {
+     "id": "helft",
+     "short": "Ieder de helft",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "lasten"
+     ],
+     "prompt": "Stel: ze betalen ieder de helft. Hoeveel betaalt ieder per maand?",
+     "correct": 480,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Deel de vaste lasten door 2.",
+     "hint": "€ 960 gedeeld door 2.",
+     "explain": "€ 960 : 2 = € 480. Voor Noor is dat 40 procent van haar inkomen, voor Jesse ruim een kwart.",
+     "sources": [
+      "nibudSamen"
+     ]
+    },
+    {
+     "id": "verhouding",
+     "short": "Naar verhouding van inkomen",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "lasten"
+     ],
+     "prompt": "Ze kiezen voor naar verhouding van inkomen. Samen verdienen ze € 3.000. Noor verdient € 1.200, dat is 2 van de 5 delen. Hoeveel betaalt Noor?",
+     "correct": 384,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Deel € 960 eerst in 5 gelijke delen.",
+     "hint": "€ 960 : 5 = € 192. Noor betaalt 2 delen.",
+     "explain": "€ 960 : 5 = € 192 per deel, dus Noor betaalt 2 delen: € 384. Jesse betaalt 3 delen: € 576.",
+     "sources": [
+      "nibudSamen"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "Het 2e cijfer: hoeveel van de 5 delen betaalt Jesse als ze naar verhouding van inkomen delen?",
+   "clueFull": true,
+   "clueDocs": [
+    "lasten"
+   ],
+   "clueRetry": "Noor betaalt 2 van de 5 delen. Hoeveel blijven er over voor Jesse?",
+   "clueWrong": {
+    "2": "Dat is het deel van Noor.",
+    "5": "Dat zijn alle delen samen."
+   },
+   "remember": "Ieder de helft of naar verhouding van inkomen: kies wat past, en zet de afspraak op papier.",
+   "teacherNote": "Zeg erbij: de bedragen zijn verzonnen en de les zegt niet welke verdeling beter is. Het Nibud raadt aan afspraken bij voorkeur in een samenlevingscontract vast te leggen; let op: een samenlevingscontract bij de notaris maakt je toeslagpartners (Belastingdienst). Gespreksvraag: welke kosten zou je juist níet samen betalen?",
+   "teacherDetail": "Het Nibud (Geldzaken samen) noemt manieren om kosten te verdelen: naar verhouding van inkomen; ieder de helft, als degene met het laagste inkomen genoeg overhoudt; een vast bedrag; of een restverdeling. Je hoeft niet alle kosten te verdelen. Het Nibud raadt aan de afspraken op papier te zetten en ze elk jaar te bekijken, en noemt een gezamenlijke rekening als mogelijkheid. Die pagina is geschreven voor stellen; voor huisgenoten staat er geen Nibud-advies op die pagina. De les rekent alleen met Noor en Jesse.",
+   "discuss": [
+    "Wat zou jij eerlijk vinden: ieder de helft of naar verhouding van inkomen? Waarom?"
+   ]
+  },
+  {
+   "id": "toeslagen",
+   "title": "Huurtoeslag en zorgtoeslag",
+   "where": "maandag 15 maart 2027",
+   "intro": "Het is maandag 15 maart 2027. Noor krijgt huurtoeslag en zorgtoeslag. Jesse staat sinds maandag 8 maart ingeschreven op haar adres. Verandert er iets?",
+   "docs": {
+    "situatie": {
+     "type": "table",
+     "title": "Noor en Jesse op een rij",
+     "from": "verzonnen",
+     "rows": [
+      [
+       "s1",
+       "Ingeschreven op hetzelfde adres",
+       "ja, Jesse sinds 8 maart 2027"
+      ],
+      [
+       "s2",
+       "Getrouwd of geregistreerd partner",
+       "nee"
+      ],
+      [
+       "s3",
+       "Samenlevingscontract bij de notaris",
+       "nee"
+      ],
+      [
+       "s4",
+       "Samen een kind",
+       "nee"
+      ],
+      [
+       "s5",
+       "Samen een koophuis",
+       "nee, een huurhuis"
+      ],
+      [
+       "s6",
+       "Elkaars partner in de pensioenregeling",
+       "nee"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Toeslag: geld van de overheid als hulp bij de kosten. Toeslagpartner: de partner met wie je samen een toeslag krijgt. Medebewoner: iemand die op jouw adres staat ingeschreven."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Staat er iemand op jouw adres ingeschreven die niet je toeslagpartner is? Dan is dat een medebewoner. Het inkomen van een medebewoner telt meestal mee voor je huurtoeslag."
+     ],
+     [
+      "r2",
+      "Een medebewoner telt mee vanaf de 1e van de maand na de inschrijving."
+     ],
+     [
+      "r3",
+      "Woon je samen zonder te trouwen? Dan zijn jullie toeslagpartners als jullie allebei 18 of ouder zijn, op hetzelfde adres staan ingeschreven én er een van deze vier dingen geldt: een samenlevingscontract bij de notaris, samen een kind, samen een koophuis waar jullie allebei wonen, of elkaars partner in de pensioenregeling."
+     ],
+     [
+      "r4",
+      "Voor zorgtoeslag telt jouw inkomen en dat van je toeslagpartner. Een toeslagpartner telt niet als medebewoner."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "partner",
+     "short": "Toeslagpartner of niet",
+     "type": "single",
+     "docs": [
+      "situatie"
+     ],
+     "prompt": "Zijn Noor en Jesse nu toeslagpartners?",
+     "options": [
+      [
+       "a",
+       "Ja, want ze wonen samen op één adres sinds maart"
+      ],
+      [
+       "b",
+       "Nee, want niets uit regel 3 geldt voor hen"
+      ],
+      [
+       "c",
+       "Ja, want ze zijn een stel"
+      ],
+      [
+       "d",
+       "Nee, want Jesse heeft een eigen inkomen"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Geldt een van de vier dingen?",
+     "hint": "Kijk naar s3 tot en met s6.",
+     "explain": "Nee: ze staan op hetzelfde adres ingeschreven, maar niets uit regel 3 geldt voor hen. Jesse is dus geen toeslagpartner, maar een medebewoner.",
+     "sources": [
+      "btToeslagpartner",
+      "btSamenwonen"
+     ]
+    },
+    {
+     "id": "welke",
+     "short": "Welke toeslag verandert",
+     "type": "single",
+     "docs": [
+      "situatie"
+     ],
+     "prompt": "Jesse is een medebewoner. Bij welke toeslag van Noor telt zijn inkomen mee?",
+     "options": [
+      [
+       "a",
+       "Bij de huurtoeslag"
+      ],
+      [
+       "b",
+       "Bij de zorgtoeslag"
+      ],
+      [
+       "c",
+       "Bij de huurtoeslag en de zorgtoeslag"
+      ],
+      [
+       "d",
+       "Bij de huurtoeslag en de kinderopvangtoeslag"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1 en regel 4. Voor welke toeslag telt een medebewoner?",
+     "hint": "Jesse is geen toeslagpartner.",
+     "explain": "Bij de huurtoeslag, want daar telt het inkomen van een medebewoner meestal mee. Voor zorgtoeslag telt alleen een toeslagpartner, en dat is Jesse niet.",
+     "sources": [
+      "btMedebewoner",
+      "btInkomen",
+      "btSamenwonen"
+     ]
+    },
+    {
+     "id": "vanaf",
+     "short": "Vanaf wanneer",
+     "type": "single",
+     "docs": [
+      "situatie"
+     ],
+     "prompt": "Vanaf wanneer telt Jesse mee voor de huurtoeslag van Noor?",
+     "options": [
+      [
+       "a",
+       "6 maart 2027"
+      ],
+      [
+       "b",
+       "8 maart 2027"
+      ],
+      [
+       "c",
+       "1 april 2027"
+      ],
+      [
+       "d",
+       "1 januari 2028"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Wanneer schreef Jesse zich in?",
+     "hint": "Jesse schreef zich in op 8 maart.",
+     "explain": "Jesse staat sinds 8 maart ingeschreven, dus hij telt mee vanaf 1 april 2027. De gemeente geeft de inschrijving door aan Toeslagen.",
+     "sources": [
+      "btMedebewoner",
+      "btIemandBij"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "Het 3e cijfer: het nummer van de maand vanaf wanneer Jesse meetelt voor de huurtoeslag. Maart is bijvoorbeeld 3.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 2: de 1e van de maand na de inschrijving.",
+   "clueWrong": {
+    "3": "In maart schreef Jesse zich in. Hij telt mee vanaf de maand daarna."
+   },
+   "remember": "Een huisgenoot op je adres telt meestal mee voor je huurtoeslag. Voor zorgtoeslag telt alleen een toeslagpartner.",
+   "teacherNote": "Zeg erbij: de les noemt geen bedragen voor toeslagen. Hoeveel er verandert, hangt af van het inkomen. Gespreksvraag: waarom is het slim om te weten wie je toeslagpartner is voordat je gaat samenwonen?",
+   "teacherDetail": "Belastingdienst, Wie is mijn toeslagpartner?: niet getrouwd en geen geregistreerd partner, dan ben je toeslagpartners als je allebei 18 of ouder bent, allebei op het adres staat ingeschreven en een van deze dingen geldt: een samenlevingscontract bij de notaris, samen een kind (of het kind van de ander erkend), samen eigenaar van de koopwoning waar je allebei woont, of elkaars partner in een pensioenregeling. Je kunt maar 1 toeslagpartner hebben. Zonder samenlevingscontract word je meestal geen toeslagpartners (Belastingdienst, Ik ga trouwen of samenwonen). Een oudere regel over samenwonen met een minderjarig kind op het adres stopt na 2026. Medebewoner (Belastingdienst, Wie telt als medebewoner?): iedereen die op je adres staat ingeschreven, behalve je toeslagpartner; het inkomen en vermogen tellen meestal mee voor de huurtoeslag; een onderhuurder telt niet mee. Iemand die erbij komt wonen, telt mee vanaf de 1e van de maand na de inschrijving. De nieuwe bewoner geeft de verhuizing zo snel mogelijk door aan de gemeente; de gemeente geeft het door aan Toeslagen (Belastingdienst, Er komt iemand bij mij wonen). Zorgtoeslag: je eigen inkomen en dat van je toeslagpartner tellen mee (Belastingdienst, Welk inkomen telt mee?).",
+   "discuss": [
+    "Wat zou er veranderen als Noor en Jesse een samenlevingscontract bij de notaris sluiten?"
+   ]
+  },
+  {
+   "id": "afspraken",
+   "title": "Afspraken in huis",
+   "where": "woensdag 17 maart 2027",
+   "intro": "Het is woensdag 17 maart 2027. In de app van Noor staan twee betaalverzoeken. En er ligt een briefje van de buurvrouw op de mat.",
+   "docs": {
+    "chat": {
+     "type": "chat",
+     "name": "Jesse (verzonnen)",
+     "sub": "app",
+     "selfName": "Noor",
+     "messages": [
+      [
+       "c1",
+       "them",
+       "Boodschappen voor deze week: € 86,40. Zoals afgesproken delen we die door twee. Ik stuur je een betaalverzoek.",
+       "18:02"
+      ],
+      [
+       "c2",
+       "me",
+       "Oké, ik betaal hem zo.",
+       "18:05"
+      ],
+      [
+       "c3",
+       "them",
+       "Ik kreeg net ook een sms: \"Huur maart niet betaald, betaal binnen 2 uur via havenlicht-betaal.example\". Jij betaalt de huur toch al?",
+       "18:20"
+      ]
+     ],
+     "note": "Verzonnen. De link werkt niet.",
+     "plain": "Betaalverzoek: een bericht waarmee iemand je vraagt om geld over te maken."
+    },
+    "briefje": {
+     "type": "letter",
+     "kind": "Briefje (verzonnen)",
+     "from": "Ans, buurvrouw van nummer 14",
+     "place": "dinsdag 16 maart 2027",
+     "greeting": "Beste bewoners van nummer 12,",
+     "lines": [
+      [
+       "b1",
+       "Sinds een paar weken hoor ik 's avonds laat harde muziek bij jullie."
+      ],
+      [
+       "b2",
+       "Ik moet vroeg op voor mijn werk. Kunnen we er even over praten?"
+      ]
+     ],
+     "sign": "Groet, Ans",
+     "note": "Verzonnen.",
+     "plain": "Overlast: last hebben van iets, zoals lawaai van de buren."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Krijg je een bericht dat je moet betalen? Neem eerst 3 tellen om na te denken of het klopt. Bij twijfel: klik weg."
+     ],
+     [
+      "r2",
+      "Last van de buren, of hebben de buren last van jou? Praat eerst met elkaar."
+     ],
+     [
+      "r3",
+      "Komen jullie er samen niet uit? Vraag dan hulp van buiten. Bij ernstige overlast kun je de verhuurder vragen om maatregelen. Blijft de overlast? Dan kun je een buurtbemiddelaar, de gemeente of de politie inschakelen."
+     ],
+     [
+      "r4",
+      "Buren moeten normale leefgeluiden van elkaar accepteren, zoals hoesten, spelende kinderen of overdag stofzuigen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "verzoek",
+     "short": "Betaalverzoek boodschappen",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Hoeveel vraagt Jesse in zijn betaalverzoek aan Noor?",
+     "correct": 43.2,
+     "pointTo": {
+      "doc": "chat",
+      "lines": [
+       "c1"
+      ]
+     },
+     "retry": "Ze delen de boodschappen door twee.",
+     "hint": "€ 86,40 gedeeld door 2.",
+     "explain": "€ 86,40 : 2 = € 43,20. Klopt het bedrag met jullie afspraak, dan betaal je het verzoek.",
+     "sourceNone": true
+    },
+    {
+     "id": "sms",
+     "short": "De sms over de huur",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Wat doet Noor met de sms over de huur?",
+     "options": [
+      [
+       "a",
+       "Snel betalen via de link, het moet binnen 2 uur"
+      ],
+      [
+       "b",
+       "De link doorsturen aan Jesse, zodat hij betaalt"
+      ],
+      [
+       "c",
+       "Niet tikken en eerst nadenken of het klopt"
+      ],
+      [
+       "d",
+       "Niet reageren en de link later toch openen"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Wat doe je bij twijfel?",
+     "hint": "Noor betaalt de huur zelf aan de woonstichting.",
+     "explain": "Noor tikt niet op de link. Eerst 3 tellen nadenken, bij twijfel: klik weg. Ze weet dat ze de huur zelf aan de woonstichting betaalt (artikel h2).",
+     "sources": [
+      "roPhishing"
+     ]
+    },
+    {
+     "id": "buren",
+     "short": "Het briefje van Ans",
+     "type": "single",
+     "docs": [
+      "briefje"
+     ],
+     "prompt": "Wat is de eerste stap voor Noor en Jesse?",
+     "options": [
+      [
+       "a",
+       "Meteen buurtbemiddeling inschakelen"
+      ],
+      [
+       "b",
+       "Met Ans praten en samen iets afspreken"
+      ],
+      [
+       "c",
+       "Niets doen, buren moeten muziek accepteren"
+      ],
+      [
+       "d",
+       "Met de verhuurder praten over Ans"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Wat doe je eerst?",
+     "hint": "Ans vraagt het zelf al in haar briefje.",
+     "explain": "Eerst praten met elkaar, en daar vraagt Ans ook om. Komen ze er samen niet uit, dan kunnen ze hulp van buiten vragen, bijvoorbeeld een buurtbemiddelaar.",
+     "sources": [
+      "roBuren"
+     ]
+    }
+   ],
+   "digit": "2",
+   "clue": "Het 4e cijfer: stap 1 is praten met elkaar. De hoeveelste stap is hulp van buiten vragen?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 2 en 3. Wat komt eerst, wat daarna?",
+   "clueWrong": {
+    "1": "De eerste stap is praten met elkaar.",
+    "3": "Eerst praten, dan hulp van buiten. Tel nog eens."
+   },
+   "remember": "Check een betaalverzoek eerst. Last van de buren of zij van jou? Eerst praten.",
+   "teacherNote": "Zeg erbij: de app, de sms en het briefje zijn verzonnen. Gespreksvraag: welke huisafspraken zou je op papier zetten, behalve geld?",
+   "teacherDetail": "Rijksoverheid (Wat moet ik doen bij burenoverlast?): eerst praten; bij ernstige overlast de verhuurder of woningcorporatie (bij een koophuis de VvE); blijft de overlast, dan de gemeente, de politie of een buurtbemiddelaar; als laatste stap de civiele rechter. Buren moeten normale leefgeluiden van elkaar accepteren. Vaste nachturen voor geluid staan niet op rijksoverheid.nl; veel gemeenten hebben regels in de APV. Betaalverzoek en sms: Rijksoverheid (blog JenV over cybercrime en phishing) zegt: geef jezelf eerst 3 tellen om na te denken of het klopt, bij twijfel klik weg. Meer over nepberichten staat in de les Je eigen bankrekening.",
+   "discuss": [
+    "Welke afspraak over geluid zou jij maken met huisgenoten?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Wat regel je voordat iemand bij je komt wonen?",
+  "Wat is het verschil tussen een medebewoner en een toeslagpartner?",
+  "Welke afspraken zet je op papier?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik ga samenwonen of iemand trekt bij mij in",
+   "we samen kosten gaan delen",
+   "de buren last hebben van ons"
+  ],
+  "then": [
+   "kijk ik eerst in het huurcontract en vraag ik de verhuurder",
+   "zetten we de afspraak op papier",
+   "praat ik eerst met ze"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "een maand"
+  ]
+ },
+ "slip": {
+  "title": "Mijn huisafspraken",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Kosten die we samen betalen:",
+    "lines": 2
+   },
+   {
+    "label": "Zo verdelen we ze:",
+    "hint": "ieder de helft / naar verhouding van inkomen / anders (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Wat ik nakijk voor mijn toeslagen:",
+    "lines": 1
+   },
+   {
+    "label": "Eén afspraak over geluid of schoonmaken:",
+    "lines": 2
+   }
+  ],
+  "footer": "Hulp: je verhuurder (contract), de BelastingTelefoon (toeslagen) en je gemeente."
+ },
+ "teacher": {
+  "level": "mbo, havo en vwo",
+  "audience": [
+   "Voor mbo niveau 3 en 4 (burgerschap, sociaal-maatschappelijke dimensie) en havo 5 en vwo 6 (mentoruur of maatschappijleer): leerlingen rond hun 18e tot 20e die gaan samenwonen of op kamers willen. Het gaat over het huurcontract, kosten delen, huurtoeslag en zorgtoeslag, en afspraken met huisgenoten en buren.",
+   "Alle regels komen van de Belastingdienst, de Rijksoverheid en het Nibud, gecontroleerd op 4 december 2026. De les noemt geen bedragen voor toeslagen; de andere bedragen zijn verzonnen.",
+   "De les is nieuw en nog niet in een klas gegeven."
+  ],
+  "goal": "1. De leerling weet dat je eerst in het huurcontract kijkt en de verhuurder vraagt voordat iemand intrekt, en dat je je nieuwe adres uiterlijk 5 dagen na de verhuizing doorgeeft aan de gemeente. 2. De leerling kan vaste lasten verdelen: ieder de helft of naar verhouding van inkomen. 3. De leerling weet wanneer je toeslagpartners bent en dat het inkomen van een medebewoner meetelt voor de huurtoeslag, niet voor de zorgtoeslag. 4. De leerling weet dat je bij overlast eerst met de buren praat en een betaalverzoek eerst checkt. De les past bij burgerschap in het mbo (sociaal-maatschappelijke dimensie) en bij het mentoruur.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat moet je regelen als je gaat samenwonen? Hoe verdeel je de kosten eerlijk? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet vooraf de link in Magister. Start de les pas in het lokaal. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Deel de papiertjes \"Mijn huisafspraken\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 7,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 7,
+    "to": 29,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 29,
+    "title": "Stop",
+    "text": "Op minuut 29 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem bij vragen over toeslagen de BelastingTelefoon, bij vragen over het contract de verhuurder, en op school de mentor. Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 29,
+    "to": 32,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 32,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn huisafspraken",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 29."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn huisafspraken\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden gaan de antwoorden op slot: de les stuurt het tweetal terug naar de tekst en geeft het goede antwoord pas na 8 seconden vrij. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige leerlingen hebben thuis weinig geld of schulden. Vraag niet naar eigen ervaringen of naar het geld thuis. Praat alleen over de mensen in de les.",
+   "Vertelt een leerling toch iets over geldzorgen? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs dan op de mentor of de zorgcoördinator.",
+   "Niet iedereen woont thuis, heeft een partner of wil samenwonen. Zeg: je kunt het ook doen met Noor en Jesse."
+  ],
+  "faq": [
+   {
+    "q": "Wordt een huisgenoot ook toeslagpartner?",
+    "a": "Meestal niet. Je bent alleen toeslagpartners als jullie allebei op het adres staan ingeschreven en er ook een van deze vier dingen geldt: een samenlevingscontract bij de notaris, samen een kind, samen een koophuis of elkaars partner in de pensioenregeling (Belastingdienst, Wie is mijn toeslagpartner?)."
+   },
+   {
+    "q": "Telt een onderhuurder mee voor de huurtoeslag?",
+    "a": "Nee. Een onderhuurder telt niet als medebewoner (Belastingdienst). De les gaat over iemand die inwoont, niet over onderhuur."
+   },
+   {
+    "q": "Moet Noor zelf iets doorgeven aan Toeslagen?",
+    "a": "De nieuwe bewoner geeft de verhuizing door aan de gemeente; de gemeente geeft dat door aan Toeslagen, en Toeslagen stuurt Noor een brief met wat ze moet doen (Belastingdienst, Er komt iemand bij mij wonen). Bij twijfel: bel de BelastingTelefoon."
+   },
+   {
+    "q": "Wat gebeurt er met Jesse als Noor vertrekt?",
+    "a": "Zolang de huurder in de woning woont, heeft een partner of huisgenoot huurbescherming (Rijksoverheid). Wat er gebeurt als de huurder vertrekt, staat niet in de bronnen van de les. Vraag het de verhuurder."
+   },
+   {
+    "q": "Moet ik me echt inschrijven op het nieuwe adres?",
+    "a": "Ja. Geef je verhuizing uiterlijk 5 dagen erna door aan de gemeente; het mag ook al tot 4 weken ervoor (Rijksoverheid). Woon je bij iemand in, dan kan een toestemmingsverklaring van de hoofdbewoner het bewijs zijn."
+   },
+   {
+    "q": "Welke verdeling raadt het Nibud aan?",
+    "a": "Geen vaste. Het Nibud noemt ieder de helft (als de laagste verdiener genoeg overhoudt), naar verhouding van inkomen, een vast bedrag of een restverdeling, en raadt aan de afspraken op papier te zetten (Nibud, Geldzaken samen)."
+   }
+  ],
+  "closing": "Noem één ding dat Noor en Jesse hadden moeten regelen voordat Jesse kwam.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Eerst regelen",
+     "In het contract kijken en de verhuurder om toestemming vragen"
+    ],
+    [
+     "1",
+     "Adres doorgeven",
+     "Donderdag 11 maart 2027"
+    ],
+    [
+     "1",
+     "Wie betaalt de huur",
+     "Noor, want zij is de huurder"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**5** (uiterlijk 5 dagen na de verhuizing)"
+    ],
+    [
+     "2",
+     "Vaste lasten samen",
+     "€ 960"
+    ],
+    [
+     "2",
+     "Ieder de helft",
+     "€ 480"
+    ],
+    [
+     "2",
+     "Naar verhouding van inkomen",
+     "€ 384"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**3** (Jesse betaalt 3 van de 5 delen)"
+    ],
+    [
+     "3",
+     "Toeslagpartner of niet",
+     "Nee, want niets uit regel 3 geldt voor hen"
+    ],
+    [
+     "3",
+     "Welke toeslag verandert",
+     "Bij de huurtoeslag"
+    ],
+    [
+     "3",
+     "Vanaf wanneer",
+     "1 april 2027"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**4** (april: de maand na de inschrijving)"
+    ],
+    [
+     "4",
+     "Betaalverzoek boodschappen",
+     "€ 43,20"
+    ],
+    [
+     "4",
+     "De sms over de huur",
+     "Niet tikken en eerst nadenken of het klopt"
+    ],
+    [
+     "4",
+     "Het briefje van Ans",
+     "Met Ans praten en samen iets afspreken"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**2** (eerst praten, dan hulp van buiten)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**5342**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 9 september; A2 € 300; A3 Voor de huurtoeslag; A4 Met hem praten en iets afspreken. Vorm B: B1 15 mei; B2 € 800; B3 Voor de huurtoeslag; B4 Met ze praten en iets afspreken.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "roSamenwonen": {
+   "name": "Rijksoverheid, Samenwonen: maak een overzicht van wat u moet weten en regelen",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/trouwen-samenlevingscontract-en-geregistreerd-partnerschap/vraag-en-antwoord/checklist-samenwonen",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "roVerhuizing": {
+   "name": "Rijksoverheid, Hoe kan ik mijn verhuizing doorgeven aan de gemeente?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/gemeenten/hoe-kan-ik-mijn-verhuizing-doorgeven-aan-de-gemeente",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "roHuurbescherming": {
+   "name": "Rijksoverheid, Heb ik recht op huurbescherming?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/woning-huren/vraag-en-antwoord/heb-ik-recht-op-huurbescherming",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "nibudSamen": {
+   "name": "Nibud, Geldzaken samen",
+   "url": "https://www.nibud.nl/onderwerpen/rondkomen/geldzaken-samen/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "btMedebewoner": {
+   "name": "Belastingdienst, Wie telt als medebewoner? (huurtoeslag)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/wie-telt-als-medebewoner",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "btIemandBij": {
+   "name": "Belastingdienst, Er komt iemand bij mij wonen",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/welke_wijzigingen_moet_ik_doorgeven/gezin_en_huishouden/er_komt_iemand_bij_mij_wonen/er-komt-iemand-bij-mij-wonen",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "btToeslagpartner": {
+   "name": "Belastingdienst, Wie is mijn toeslagpartner?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/toeslagpartner",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "btSamenwonen": {
+   "name": "Belastingdienst, Ik ga trouwen of samenwonen: wat verandert er voor mijn toeslag?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/ik-ga-trouwen-of-samenwonen-wat-verandert-er-voor-mijn-toeslag",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "btInkomen": {
+   "name": "Belastingdienst, Welk inkomen telt mee voor toeslagen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/hoe_werken_toeslagen/kan_ik_toeslag_krijgen/inkomen/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "roBuren": {
+   "name": "Rijksoverheid, Wat moet ik doen bij burenoverlast?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/leefbaarheid/wat-moet-ik-doen-bij-burenoverlast",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "roPhishing": {
+   "name": "Rijksoverheid (JenV), Hoe kan jij jezelf beter beschermen tegen cybercrime en phishing?",
+   "url": "https://www.rijksoverheid.nl/actueel/weblogs/jenv-verhalen/2026/hoe-kan-jij-jezelf-beter-beschermen-tegen-cybercrime-en-phishing",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  }
+ },
+ "fast": {
+  "q": "Anna verdient veel minder dan Tim en ze willen de kosten van hun huis eerlijk verdelen. Welke verdelingen kunnen ze kiezen, en wat doen ze met hun afspraak?",
+  "a": "Ieder de helft past alleen als Anna na het betalen genoeg overhoudt. Anders kiezen ze naar verhouding van hun inkomen of een vast bedrag. Hun afspraak zetten ze op papier."
+ }
+}

@@ -1,0 +1,1586 @@
+{
+ "slug": "belasting-terug",
+ "title": "Money back from the Belastingdienst (Dutch tax office)",
+ "lead": "Do you get money back from your part-time job? Know whether you must or may file, read your annual statements, check your tax return and log in safely.",
+ "fictional": "The people, the employers, the annual statements, the screens, the email and the amounts in them are made up. The rules are real, and every explanation gives its source.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-11-07",
+ "validUntil": "2027-12-31",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "You got no aangiftebrief (letter asking you to file a tax return) for 2026. You see that you get money back. You send your return only in 2028. Are you on time?",
+    "options": [
+     [
+      "a",
+      "Yes, that is possible up to 5 years after the end of 2026"
+     ],
+     [
+      "b",
+      "No, without a letter it had to be before 1 May 2027"
+     ],
+     [
+      "c",
+      "Yes, but only if you first ask for a letter"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "C2",
+    "prompt": "From March to May you work at a bakery. From April to June you work at a hairdresser. In April and May, may you have the loonheffingskorting (payroll tax credit) applied at the bakery and the hairdresser at the same time?",
+    "options": [
+     [
+      "a",
+      "Yes, that is allowed at every employer"
+     ],
+     [
+      "b",
+      "No, because you worked two months at the same time"
+     ],
+     [
+      "c",
+      "No, because you had two employers in one year"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C3",
+    "prompt": "Your jaaropgaaf (annual statement) says € 3,200 taxable wage. Your pre-filled tax return says € 2,300. Your employer says: the annual statement is right. What do you do?",
+    "options": [
+     [
+      "a",
+      "You leave it: the Belastingdienst knows better"
+     ],
+     [
+      "b",
+      "You wait until your employer corrects it on Mijn Belastingdienst"
+     ],
+     [
+      "c",
+      "You change the amount on Mijn Belastingdienst"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C4",
+    "prompt": "You get a text message: 'Your refund is ready. Confirm via this link.' What do you do?",
+    "options": [
+     [
+      "a",
+      "You go to the Belastingdienst site through the link"
+     ],
+     [
+      "b",
+      "You text the Belastingdienst to ask if it is right"
+     ],
+     [
+      "c",
+      "You go to Mijn Belastingdienst and log in there"
+     ]
+    ],
+    "correct": "c"
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "In February you got an aangiftebrief for 2026. The letter says your return must be in before 1 May 2027. You did not ask for an extension. You get money back. You only send your return in July. Are you on time?",
+    "options": [
+     [
+      "a",
+      "Yes, because you get money back"
+     ],
+     [
+      "b",
+      "No, the date in the letter was earlier"
+     ],
+     [
+      "c",
+      "No, because you cannot file in July"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "From January to June you work at a bakery. From July to December you work at a hairdresser. May you first have the loonheffingskorting applied at the bakery and then at the hairdresser?",
+    "options": [
+     [
+      "a",
+      "No, that is only allowed at one employer per year"
+     ],
+     [
+      "b",
+      "Yes, because you worked one after the other, not at the same time"
+     ],
+     [
+      "c",
+      "Yes, but only if you worked at the bakery for a short time"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "An employer is missing in your pre-filled tax return. You do have the annual statement of that employer. What do you do?",
+    "options": [
+     [
+      "a",
+      "You add the employer on Mijn Belastingdienst"
+     ],
+     [
+      "b",
+      "You leave it: the Belastingdienst adds it later"
+     ],
+     [
+      "c",
+      "You ask your employer to do it on Mijn Belastingdienst"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "You get an email with a button 'Log in with DigiD'. It says: 'Your refund expires tomorrow.' What do you do?",
+    "options": [
+     [
+      "a",
+      "You go to Mijn Belastingdienst and log in there"
+     ],
+     [
+      "b",
+      "You go to the site through the button and check whether it looks real"
+     ],
+     [
+      "c",
+      "You email the sender back and ask if it is right"
+     ]
+    ],
+    "correct": "a"
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "moet",
+   "title": "Must or may?",
+   "where": "Monday 1 March 2027",
+   "intro": "It is Monday 1 March 2027. From today you can file a tax return (aangifte) for 2026. Yara is 18 and had two part-time jobs in 2026. She is texting her friend Jesse. He is 19.",
+   "docs": {
+    "app": {
+     "type": "chat",
+     "name": "Jesse",
+     "sub": "chat on Yara's phone",
+     "messages": [
+      [
+       "j1",
+       "them",
+       "I got an aangiftebrief from the Belastingdienst in February. For 2026.",
+       "10:02"
+      ],
+      [
+       "j2",
+       "them",
+       "The letter says: your return must be in before 1 May 2027.",
+       "10:02"
+      ],
+      [
+       "j3",
+       "them",
+       "But I will get money back for sure. So I do not have to, right?",
+       "10:03"
+      ],
+      [
+       "y1",
+       "me",
+       "I got no letter. I looked in the Belastingdienst app.",
+       "10:05"
+      ],
+      [
+       "y2",
+       "me",
+       "There I saw: I get money back. I have not sent anything yet.",
+       "10:05"
+      ]
+     ],
+     "plain": "Tax return (aangifte): you tell the Belastingdienst your income of one year. Aangiftebrief: a letter or message from the Belastingdienst that says you must file a return. Pay extra (bijbetalen): you still have to pay tax. Threshold (aanslaggrens): a small amount. For 2026 it is € 58. Did you get no letter and do you have to pay less than that? Then you do not have to file a return. Result (uitkomst): what you have to pay extra or get back."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "Did you get an aangiftebrief from the Belastingdienst? Then you must file a return. Even if you get money back."
+     ],
+     [
+      "r2",
+      "Your return must then be in before the date in the letter. Often that is 1 May."
+     ],
+     [
+      "r3",
+      "Did you get no letter? Do you have to pay more than the aanslaggrens (threshold)? Then you must also file a return, as soon as possible."
+     ],
+     [
+      "r4",
+      "Did you get no letter and do you get money back? Then you may file a return. You do not have to."
+     ],
+     [
+      "r5",
+      "Did you get no letter and do you get money back? Then you can file up to 5 years after the end of the year."
+     ],
+     [
+      "r6",
+      "Do you not know if you must pay extra? Fill in your return and look at the result. Only then send it."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "jesse",
+     "short": "Must Jesse?",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "Must Jesse file a return for 2026?",
+     "options": [
+      [
+       "b",
+       "No, because he only has part-time jobs"
+      ],
+      [
+       "d",
+       "Yes, because he got an aangiftebrief"
+      ],
+      [
+       "a",
+       "No, because he will probably get money back"
+      ],
+      [
+       "c",
+       "Yes, because he is older than 18"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Read rule 1. Then look in the chat for what Jesse got.",
+     "hint": "Does it matter for rule 1 whether you get money back? Read the rule to the end.",
+     "explain": "Jesse got an aangiftebrief. Then he must file a return, even if he gets money back. His age and his kind of work do not matter.",
+     "sources": [
+      "awr8",
+      "bdMoet"
+     ]
+    },
+    {
+     "id": "datum",
+     "short": "Jesse's date",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "By when must Jesse's return be in, according to his letter?",
+     "options": [
+      [
+       "d",
+       "Before 1 May 2027"
+      ],
+      [
+       "a",
+       "Before 1 April 2027"
+      ],
+      [
+       "c",
+       "Before 31 December 2031"
+      ],
+      [
+       "b",
+       "Before 1 July 2027"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Read rule 2. Where is the date that applies to Jesse?",
+     "hint": "Read Jesse's messages again. What does his letter say?",
+     "explain": "With an aangiftebrief, the date in the letter applies. For Jesse that is before 1 May 2027. That is no later than Friday 30 April, because 1 May is a Saturday. So do not wait until the last moment.",
+     "sources": [
+      "bdWanneer",
+      "awr9",
+      "opIB"
+     ]
+    },
+    {
+     "id": "yara",
+     "short": "Yara",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "What applies to Yara?",
+     "situ": "Yara got no aangiftebrief. In the app she saw: she gets money back.",
+     "options": [
+      [
+       "c",
+       "She may only send the return after a letter"
+      ],
+      [
+       "a",
+       "She must send the return before 1 May 2027"
+      ],
+      [
+       "d",
+       "She may send the return, even after 1 May"
+      ],
+      [
+       "b",
+       "She must first ask for an aangiftebrief"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r4",
+       "r5"
+      ]
+     },
+     "retry": "Read rule 4 and rule 5. Did Yara get a letter?",
+     "hint": "Rule 4 says what Yara may do. Rule 5 says until when. Which option fits that?",
+     "explain": "Yara got no letter and gets money back. Then she may file a return, but she does not have to. She can do that up to 5 years after the end of 2026. If you wait longer, you also get your money later.",
+     "sources": [
+      "bdMoet",
+      "bdJaren",
+      "urib45",
+      "awr9"
+     ]
+    }
+   ],
+   "digit": "2",
+   "clueWrong": {
+    "1": "That is 2031: 5 years after 2026. You are looking for the oldest year that is still possible in 2027."
+   },
+   "clue": "The 1st digit of the lock: did you get no letter and do you get money back? Then you can file up to 5 years after the end of a year. It is now 2027. What is the oldest year for which that is still possible? Take the last digit.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "You are looking for the oldest year that is still possible. That year plus 5 years is 2027. Which year is that?",
+   "remember": "An aangiftebrief? Then you must file, before the date in the letter. No letter and money back? Then you may, up to 5 years later.",
+   "teacherNote": "Ask who has filed a return before. Did they get a letter, or did they do it themselves?",
+   "teacherDetail": "When must you? With an aangiftebrief you must file, before the date in the letter, often 1 May (Algemene wet inzake rijksbelastingen art. 8 and 9; Belastingdienst, When must my return be in?). You ask for an extension before that date; you then get 4 months extra, usually with tax interest. If you are late, a reminder, an aanmaning (formal demand) and sometimes a fine follow. 1 May 2027 is a Saturday. With a letter the date in the letter counts; so file before Friday 30 April. Without a letter: you must file if you have to pay more than € 58 extra (Wet inkomstenbelasting 2001 art. 9.4). Do you have to pay less than € 58 extra for 2026? Then you normally do not have to pay that, not even after a voluntary return. With earlier provisional assessments other rules can apply. If you have to pay extra and got no letter, file as soon as possible; under the rules before 14 July 2027 (Uitvoeringsregeling AWR 1994 art. 2). If you get money back without a letter, you may file up to 5 years after the year (Uitvoeringsregeling inkomstenbelasting 2001 art. 45; Belastingdienst, How many years back can I still file?). A refund of € 18 or less is normally not paid out. Not sure whether you must file? Fill in the return and look at the outcome, or call the BelastingTelefoon. The letter usually comes in February; the return opens on 1 March (Rijksoverheid, Turning 18: things to arrange at a glance).",
+   "discuss": [
+    "Jesse thought: I get money back, so I do not have to. Why do people think that?"
+   ]
+  },
+  {
+   "id": "jaaropgaven",
+   "title": "Two annual statements",
+   "where": "Wednesday 3 March 2027",
+   "intro": "Yara puts her two annual statements for 2026 side by side. She worked at Supermarket Kwelderhof all year. In July and August she also worked at Ice cream parlour Golfkoel. Jesse sends a photo of his annual statements.",
+   "docs": {
+    "kw": {
+     "type": "table",
+     "title": "Annual statement (jaaropgaaf) 2026",
+     "from": "Supermarket Kwelderhof (made up)",
+     "rows": [
+      [
+       "k1",
+       "Name",
+       "Yara"
+      ],
+      [
+       "k2",
+       "Period",
+       "1 January to 31 December 2026"
+      ],
+      [
+       "k3",
+       "Taxable wage (fiscaal loon)",
+       "€ 4,860"
+      ],
+      [
+       "k4",
+       "Payroll tax withheld (ingehouden loonheffing)",
+       "€ 0"
+      ],
+      [
+       "k5",
+       "Payroll tax credit applied (loonheffingskorting)",
+       "yes"
+      ]
+     ],
+     "note": "Shortened and made up. A real jaaropgaaf has more lines, sometimes with other names.",
+     "plain": "Jaaropgaaf (annual statement): an overview of your wage and your tax over a year, at one employer. Fiscaal loon (taxable wage): the wage on which you pay tax. Sometimes it is called 'loon voor de loonheffing'. Loonheffing (payroll tax): tax and contributions, for example for the AOW (state pension). Your employer takes it off your wage. Ingehouden (withheld): taken off your wage."
+    },
+    "gk": {
+     "type": "table",
+     "title": "Annual statement (jaaropgaaf) 2026",
+     "from": "Ice cream parlour Golfkoel (made up)",
+     "rows": [
+      [
+       "g1",
+       "Name",
+       "Yara"
+      ],
+      [
+       "g2",
+       "Period",
+       "1 July to 31 August 2026"
+      ],
+      [
+       "g3",
+       "Taxable wage (fiscaal loon)",
+       "€ 2,140"
+      ],
+      [
+       "g4",
+       "Payroll tax withheld (ingehouden loonheffing)",
+       "€ 765"
+      ],
+      [
+       "g5",
+       "Payroll tax credit applied (loonheffingskorting)",
+       "no"
+      ]
+     ],
+     "note": "Shortened and made up. A real jaaropgaaf has more lines, sometimes with other names.",
+     "plain": "Loonheffingskorting (payroll tax credit): a discount on your payroll tax. You choose yourself at which employer. Applied (toegepast): used."
+    },
+    "jesse": {
+     "type": "table",
+     "title": "Jesse's annual statements for 2026 (extract)",
+     "from": "Photo from Jesse (made up)",
+     "head": [
+      "Employer",
+      "Period in 2026",
+      "Credit applied"
+     ],
+     "rows": [
+      [
+       "d1",
+       "Delivery service Duinrit",
+       "1 January to 31 December",
+       "yes"
+      ],
+      [
+       "d2",
+       "Supermarket Kwelderhof",
+       "1 September to 31 December",
+       "yes"
+      ]
+     ],
+     "plain": "Period: from which day to which day."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "Under 'Payroll tax withheld' it says how much tax and contributions your employer took off your wage."
+     ],
+     [
+      "r2",
+      "With loonheffingskorting your employer withholds less payroll tax."
+     ],
+     [
+      "r3",
+      "Do you work at two employers at the same time? Then have the credit applied at one of them."
+     ],
+     [
+      "r4",
+      "Did you get the credit at two employers at the same time? Then you got too much credit. You may have to pay extra. With a small total wage often not."
+     ],
+     [
+      "r5",
+      "Do you work at two employers one after the other? Then you may have the credit applied at each employer."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "totaal",
+     "short": "Total withheld",
+     "type": "number",
+     "docs": [
+      "kw",
+      "gk"
+     ],
+     "prompt": "How much payroll tax was withheld in total from Yara's wage in 2026?",
+     "unit": "€",
+     "correct": 765,
+     "pointTo": [
+      {
+       "doc": "kw",
+       "line": "k4"
+      },
+      {
+       "doc": "gk",
+       "line": "g4"
+      }
+     ],
+     "retry": "On each annual statement find the line 'Payroll tax withheld'. Add them up.",
+     "hint": "Taxable wage is something else: that is the wage itself.",
+     "explain": "At Kwelderhof € 0 was withheld and at Golfkoel € 765. Together that is € 765. You need this amount to check your return.",
+     "sources": [
+      "bdJaaropgaaf",
+      "bdTerug"
+     ]
+    },
+    {
+     "id": "waarom",
+     "short": "Reason according to rule 2",
+     "type": "single",
+     "docs": [
+      "kw",
+      "gk"
+     ],
+     "prompt": "According to rule 2, what is the reason that payroll tax was withheld at Golfkoel?",
+     "options": [
+      [
+       "b",
+       "At Golfkoel she only worked in the summer holiday"
+      ],
+      [
+       "d",
+       "At Golfkoel she had no loonheffingskorting"
+      ],
+      [
+       "c",
+       "At Golfkoel she was already 18 years old"
+      ],
+      [
+       "a",
+       "Golfkoel is an ice cream parlour and not a supermarket"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Read rule 2. On each annual statement find the word from that rule.",
+     "hint": "What is different on the two annual statements, besides the wage and the period?",
+     "explain": "At Kwelderhof the loonheffingskorting was on, at Golfkoel it was not. Without the credit an employer withholds more payroll tax. The size of the wage counts too, but this question is about the credit.",
+     "sources": [
+      "bdLhkBijbaan",
+      "wlb23",
+      "bdTerug"
+     ]
+    },
+    {
+     "id": "dubbel",
+     "short": "Jesse's months",
+     "type": "single",
+     "docs": [
+      "jesse",
+      "gk"
+     ],
+     "prompt": "In which months of 2026 did Jesse get the credit at two employers at the same time?",
+     "options": [
+      [
+       "a",
+       "January to August"
+      ],
+      [
+       "c",
+       "The whole year, from January to December"
+      ],
+      [
+       "b",
+       "No month, he worked one after the other"
+      ],
+      [
+       "d",
+       "September to December"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "doc": "jesse",
+      "lines": [
+       "d1",
+       "d2"
+      ]
+     },
+     "retry": "At each employer, read the period. When did Jesse work at the two at the same time?",
+     "hint": "At each employer, read the first date.",
+     "explain": "From 1 September Jesse worked at two employers at the same time. At each of the two the credit was on. So in four months he got too much credit. Because of that he may have to pay extra.",
+     "sources": [
+      "bdLhkBijbaan",
+      "bdLhkMeer",
+      "wlb23"
+     ]
+    }
+   ],
+   "digit": "7",
+   "clueWrong": {
+    "6": "Count June too. That month is also part of it."
+   },
+   "clue": "The 2nd digit of the lock: say someone works at employer A all year. From 1 June to 31 December he also works at employer B. At each of the two the credit is on. How many months did he get too much credit?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Count the months from June to December. Count June and December too.",
+   "remember": "Your employer gives you a jaaropgaaf every year. On it you see the payroll tax withheld. Do you work at two employers at the same time? Then have the credit applied at one.",
+   "teacherNote": "Extra question: € 765 divided by € 2,140 is about 36 percent. Ask who knows at which employer their credit is on.",
+   "teacherDetail": "Credit: with loonheffingskorting the employer withholds less payroll tax. If you work at two employers at the same time, the credit may only be applied at one; one after the other it may be applied at each employer (Wet op de loonbelasting 1964 art. 23; Belastingdienst, Payroll tax credit with a part-time job). You pay back too much credit with the assessment. Whether that really happens depends on your total wage (Belastingdienst, Payroll tax credit with several employers); that is why the lesson says \"maybe\". Jaaropgaaf: it shows at least your wage and the payroll tax withheld. A line \"loonheffingskorting yes/no\" is not compulsory; otherwise look at your payslip (Uitvoeringsregeling loonbelasting 2011 art. 7.4). Fiscaal loon is sometimes called \"loon voor de loonheffing\", as in Je eerste bijbaan. The amounts: they are made up, but fit 2026. Without the credit an employer withholds about 35.75%: of € 2,140 that is about € 765. Yara earned € 7,000 in total in 2026. The general tax credit (algemene heffingskorting) of € 3,115 is higher than the tax on that, so in this example the € 765 comes back in full. Do not say that as a rule.",
+   "discuss": [
+    "You start a second part-time job. What do you tell your new employer about the credit? Extra for fast pairs: what percentage of the wage at Golfkoel was withheld?"
+   ]
+  },
+  {
+   "id": "aangifte",
+   "title": "Is your return right?",
+   "where": "Saturday 6 March 2027",
+   "intro": "Yara started in the app. Now she logs in to Mijn Belastingdienst with her DigiD. She opens her return for 2026 and also looks at 'Mijn gegevens' (My details). She puts her annual statements next to it.",
+   "docs": {
+    "via": {
+     "type": "table",
+     "title": "Mijn Belastingdienst > Return 2026 > Wage (practice screen)",
+     "from": "Shortened and made up. This is not a screen of the Belastingdienst.",
+     "head": [
+      "Item",
+      "Pre-filled"
+     ],
+     "rows": [
+      [
+       "v1",
+       "Golfkoel, taxable wage",
+       "€ 2,140"
+      ],
+      [
+       "v2",
+       "Golfkoel, payroll tax withheld",
+       "€ 675"
+      ],
+      [
+       "v3",
+       "Kwelderhof, taxable wage",
+       "€ 4,860"
+      ],
+      [
+       "v4",
+       "Kwelderhof, payroll tax withheld",
+       "€ 0"
+      ]
+     ],
+     "plain": "Pre-filled (vooraf ingevuld): the Belastingdienst has already filled it in for you. Change (aanpassen): change something that is not right. Add (aanvullen): add something that is missing. Mijn Belastingdienst: your own page on the Belastingdienst site. You log in with your DigiD."
+    },
+    "gegevens": {
+     "type": "table",
+     "title": "Mijn Belastingdienst > Mijn gegevens (practice screen)",
+     "from": "Shortened and made up. This is not a screen of the Belastingdienst.",
+     "rows": [
+      [
+       "n1",
+       "Name",
+       "Yara"
+      ],
+      [
+       "n2",
+       "Bank account number for your refund",
+       "ends in 4821"
+      ],
+      [
+       "n3",
+       "Change",
+       "[ Pass on my bank account number ]"
+      ]
+     ],
+     "plain": "Bank account number (rekeningnummer): the number of your bank account. Current account (betaalrekening): the account you pay with. Youth account (jeugdrekening): a bank account for children and teenagers. Pass on (doorgeven): let someone know."
+    },
+    "kw": {
+     "type": "table",
+     "title": "Annual statement (jaaropgaaf) 2026",
+     "from": "Supermarket Kwelderhof (made up)",
+     "rows": [
+      [
+       "k1",
+       "Name",
+       "Yara"
+      ],
+      [
+       "k2",
+       "Period",
+       "1 January to 31 December 2026"
+      ],
+      [
+       "k3",
+       "Taxable wage (fiscaal loon)",
+       "€ 4,860"
+      ],
+      [
+       "k4",
+       "Payroll tax withheld (ingehouden loonheffing)",
+       "€ 0"
+      ],
+      [
+       "k5",
+       "Payroll tax credit applied (loonheffingskorting)",
+       "yes"
+      ]
+     ],
+     "note": "Shortened and made up. A real jaaropgaaf has more lines, sometimes with other names."
+    },
+    "gk": {
+     "type": "table",
+     "title": "Annual statement (jaaropgaaf) 2026",
+     "from": "Ice cream parlour Golfkoel (made up)",
+     "rows": [
+      [
+       "g1",
+       "Name",
+       "Yara"
+      ],
+      [
+       "g2",
+       "Period",
+       "1 July to 31 August 2026"
+      ],
+      [
+       "g3",
+       "Taxable wage (fiscaal loon)",
+       "€ 2,140"
+      ],
+      [
+       "g4",
+       "Payroll tax withheld (ingehouden loonheffing)",
+       "€ 765"
+      ],
+      [
+       "g5",
+       "Payroll tax credit applied (loonheffingskorting)",
+       "no"
+      ]
+     ],
+     "note": "Shortened and made up. A real jaaropgaaf has more lines, sometimes with other names."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "A lot of data in your return is already filled in. Check all of it anyway. Put your annual statements next to it."
+     ],
+     [
+      "r2",
+      "Is an amount wrong? Or is something missing? Then you change it or add it yourself."
+     ],
+     [
+      "r3",
+      "In the app you cannot change pre-filled data. That is only possible in your return on Mijn Belastingdienst."
+     ],
+     [
+      "r4",
+      "Your money goes to the account number under 'Mijn gegevens' on Mijn Belastingdienst. That must be a current account (betaalrekening) in your own name. Is it not right? Then pass on the right number straight away."
+     ],
+     [
+      "r5",
+      "Already sent and still a mistake? You can still change your return up to 5 years after the year."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "fout",
+     "short": "Wrong amount",
+     "type": "single",
+     "docs": [
+      "via",
+      "kw",
+      "gk"
+     ],
+     "prompt": "Which amount in the practice screen does not match Yara's annual statements?",
+     "options": [
+      [
+       "a",
+       "Golfkoel, taxable wage: € 2,140"
+      ],
+      [
+       "b",
+       "Golfkoel, payroll tax withheld: € 675"
+      ],
+      [
+       "c",
+       "Kwelderhof, taxable wage: € 4,860"
+      ],
+      [
+       "d",
+       "Kwelderhof, payroll tax withheld: € 0"
+      ]
+     ],
+     "correct": "b",
+     "keepOrder": true,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Compare each amount with the same line on the annual statement of that employer.",
+     "hint": "Read the digits of each amount one by one. Watch the order of the digits.",
+     "explain": "The Golfkoel annual statement says € 765 payroll tax withheld. In the practice screen it says € 675. The other three amounts are right.",
+     "sources": [
+      "bdVIA",
+      "bdDirect"
+     ]
+    },
+    {
+     "id": "waar",
+     "short": "Where to correct",
+     "type": "single",
+     "docs": [
+      "via"
+     ],
+     "prompt": "Where does Yara correct the amount?",
+     "situ": "Yara calls Golfkoel. They say: your annual statement is right.",
+     "options": [
+      [
+       "d",
+       "On Mijn Belastingdienst: she changes it there"
+      ],
+      [
+       "b",
+       "At Golfkoel: the ice cream parlour changes her return"
+      ],
+      [
+       "a",
+       "In the app: she taps the amount and changes it"
+      ],
+      [
+       "c",
+       "Nowhere: the Belastingdienst sees the mistake itself"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Read rule 3. Where is it possible, and where not?",
+     "hint": "Who changes pre-filled data: Yara herself or someone else?",
+     "explain": "In the app you cannot change pre-filled data. So Yara corrects the amount herself, in her return on Mijn Belastingdienst.",
+     "sources": [
+      "bdVIA",
+      "bdApp",
+      "bdFout"
+     ]
+    },
+    {
+     "id": "iban",
+     "short": "Bank account number",
+     "type": "single",
+     "docs": [
+      "gegevens"
+     ],
+     "prompt": "What does Yara do with the account number under 'Mijn gegevens'?",
+     "situ": "Since January 2027 Yara has her own current account. It ends in 7306. Her old youth account ended in 4821. The old account no longer exists.",
+     "options": [
+      [
+       "b",
+       "She leaves it: the money then comes by post"
+      ],
+      [
+       "d",
+       "She passes on the new number straight away"
+      ],
+      [
+       "a",
+       "She leaves it: the new number is already known"
+      ],
+      [
+       "c",
+       "She passes on the new number only if the money does not come"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": [
+      {
+       "rule": "r4"
+      },
+      {
+       "doc": "gegevens",
+       "line": "n2"
+      }
+     ],
+     "retry": "Read rule 4. Which number is under 'Mijn gegevens'?",
+     "hint": "Does the account that ends in 4821 still exist?",
+     "explain": "The money goes to the number under 'Mijn gegevens'. That is her old account, and it no longer exists. So Yara passes on her new current account straight away.",
+     "sources": [
+      "bdGeld",
+      "bdRek",
+      "bdInlog"
+     ]
+    }
+   ],
+   "digit": "9",
+   "clueWrong": {
+    "5": "The difference of 95 is right. Now take the first digit."
+   },
+   "clue": "The 3rd digit of the lock: say a pre-filled return says € 1,150 payroll tax. The annual statement says € 1,245. How many euros is the difference? Take the first digit.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Subtract the small amount from the big amount.",
+   "remember": "Put your annual statements next to your return. Is something wrong? Correct it on Mijn Belastingdienst. Also check your account number under 'Mijn gegevens'.",
+   "teacherNote": "Extra question: if Yara leaves € 675, she gets € 90 less back in this example. Read the amounts out loud if needed.",
+   "teacherDetail": "Checking your return: compare the pre-filled return with the annual statements. If something is wrong, you change it or add it yourself, on Mijn Belastingdienst; in the app that is not possible (Belastingdienst, The pre-filled data in my return are wrong; Can I use the tax return app?). A mistake after sending can be corrected up to 5 years after the year (Belastingdienst, I made a mistake). Account number: the bank accounts in the return are a list of what you own, not the number for your money. That number is under Mijn gegevens and you change it with \"Mijn rekeningnummer doorgeven\". It must be a current account in your own name. You get a confirmation within 3 weeks, and sometimes the Belastingdienst still pays once to the old number (Belastingdienst, Passing on or changing your account number). Money sent to a wrong number cannot be reversed by the Belastingdienst (Belastingdienst, When do I get my money?). More material: the free lesson \"Laat geen geld liggen\" (\"Don't leave money behind\") by the Belastingdienst (belastingles.nl, in Dutch), with a practice tool for filling in a return, also as a guest lesson.",
+   "discuss": [
+    "What do you do if your jaaropgaaf and your return do not say the same? Extra for fast pairs: what does Yara notice if she leaves € 675?"
+   ]
+  },
+  {
+   "id": "veilig",
+   "title": "Logging in safely and your money",
+   "where": "Tuesday 16 March 2027",
+   "intro": "Yara corrected her return and sent it on Saturday 6 March. On Tuesday 16 March she gets an email. It looks like an email from the Belastingdienst.",
+   "docs": {
+    "mail": {
+     "type": "letter",
+     "kind": "Fake email (made-up example)",
+     "from": "Belastingdienst Refund <teruggaaf@bd-teruggaaf.example>",
+     "place": "Tuesday 16 March 2027, 09:14",
+     "greeting": "Dear Yara,",
+     "lines": [
+      [
+       "m1",
+       "Your refund (teruggaaf) for 2026 is ready."
+      ],
+      [
+       "m2",
+       "Log in within 24 hours using the button below. Otherwise your refund expires."
+      ],
+      [
+       "m3",
+       "[ Log in with DigiD ]"
+      ],
+      [
+       "m4",
+       "Keep your bank card at hand."
+      ]
+     ],
+     "sign": "Kind regards, Belastingdienst",
+     "note": "This is a made-up fake email. The address does not exist.",
+     "plain": "Fake email (nepmail): an email from scammers that looks real. They want your data or your money. Refund (teruggaaf): money you get back from the Belastingdienst. Expire (vervallen): no longer valid. Message (bericht): the aanslag or a letter with the result of your return. Aanslag (assessment): the message with what you get back or have to pay. Provisional assessment (voorlopige aanslag): a first calculation. The final assessment comes later. Condition (voorwaarde): something that must be true first. No later than (uiterlijk): not later than."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "The Belastingdienst never sends you an email with a button or link that you have to click. Not about money back either."
+     ],
+     [
+      "r2",
+      "The Belastingdienst never asks you for personal data by email, text, WhatsApp or phone."
+     ],
+     [
+      "r3",
+      "In doubt? Do not click. Log in yourself on Mijn Belastingdienst. There you know for sure that messages are real."
+     ],
+     [
+      "r4",
+      "Did you file before 1 April? Then you get a message before 1 July. Did you file later? Then the Belastingdienst tries within 3 months. Sometimes it takes longer."
+     ],
+     [
+      "r5",
+      "Do you get money back? Then it is usually in your account within 1 week after the date on the assessment."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "echt",
+     "short": "Real or fake",
+     "type": "single",
+     "docs": [
+      "mail"
+     ],
+     "prompt": "The email has Yara's name and the year 2026 in it. Does that make the email real?",
+     "options": [
+      [
+       "a",
+       "Yes, because a scammer does not know her name"
+      ],
+      [
+       "c",
+       "No, because the Belastingdienst never emails in March"
+      ],
+      [
+       "d",
+       "No, because the email has a button to log in"
+      ],
+      [
+       "b",
+       "Yes, because the email is about her own return"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Read rule 1. Find something in the email that fits it.",
+     "hint": "Scammers sometimes know your name. What can you look at instead?",
+     "explain": "The Belastingdienst never sends an email with a button to log in. Your name and the year say nothing: scammers sometimes know those too. So do not click.",
+     "sources": [
+      "bdVoorbeelden",
+      "bdVals",
+      "digidVals"
+     ]
+    },
+    {
+     "id": "zelf",
+     "short": "Being sure",
+     "type": "single",
+     "docs": [
+      "mail"
+     ],
+     "prompt": "Yara wants to know if there really is a message for her. What does she do?",
+     "options": [
+      [
+       "c",
+       "She forwards the email to Jesse"
+      ],
+      [
+       "d",
+       "She logs in to Mijn Belastingdienst"
+      ],
+      [
+       "a",
+       "She clicks the button in the email"
+      ],
+      [
+       "b",
+       "She emails back to the Belastingdienst"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Read rule 3. Where do you know for sure that a message is real?",
+     "hint": "Which place does rule 3 name?",
+     "explain": "On Mijn Belastingdienst you know for sure that messages are real. Type belastingdienst.nl yourself and log in there. Use nothing from the email.",
+     "sources": [
+      "bdVals",
+      "bdInlog"
+     ]
+    },
+    {
+     "id": "bericht",
+     "short": "Message",
+     "type": "single",
+     "docs": [],
+     "prompt": "Before which date does Yara get a message about her return, under rule 4?",
+     "situ": "Yara sent her return on Saturday 6 March 2027.",
+     "options": [
+      [
+       "a",
+       "1 April 2027"
+      ],
+      [
+       "b",
+       "1 May 2027"
+      ],
+      [
+       "d",
+       "1 July 2027"
+      ],
+      [
+       "c",
+       "6 June 2027"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Read rule 4. When did Yara send her return?",
+     "hint": "In rule 4, 1 April is the condition. What do you get if you meet it?",
+     "explain": "Yara filed before 1 April. Then she gets a message before 1 July under rule 4. Sometimes that is first a provisional assessment. The final assessment comes later.",
+     "sources": [
+      "bdHoren",
+      "bdVA"
+     ]
+    }
+   ],
+   "digit": "7",
+   "clueWrong": {
+    "5": "You do not count working days here. Count all the days of a week."
+   },
+   "clue": "The 4th digit of the lock: say you get money back. The date on your assessment is Friday 14 May. Within how many days is the money usually in your account? Count all days, including the weekend.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Read rule 5. How many days does a week have?",
+   "remember": "Do not click a button in an email about tax. Log in yourself. Filed before 1 April? Then a message before 1 July.",
+   "teacherNote": "Ask where pupils read messages from the Belastingdienst themselves. New for those who played Eerste maand (First month): rule 1 and rule 4.",
+   "teacherDetail": "Fake messages: the Belastingdienst does not email a button or link to log in. It never asks for personal data by email, text, WhatsApp or phone. In doubt, log in yourself on Mijn Belastingdienst. You forward a fake message to valse-email@belastingdienst.nl (Belastingdienst, Fake messages; Examples of fake messages). Real names sometimes appear in fake messages. DigiD never sends messages with a link or QR code, but it does send automatic messages when your account changes (DigiD, Recognise a fake message). From age 14 your DigiD is yours alone; if someone wants to help, use DigiD Machtigen (authorisation). MijnOverheid emails when there is post in your Berichtenbox (message box). Message and money: if you file before 1 April, you get a message before 1 July; later, the Belastingdienst tries within 3 months, sometimes it takes longer (Belastingdienst, I filed my return: when do I hear something?). Sometimes a provisional assessment comes first. The final assessment comes no later than 3 years after the year, for 2026 so end of 2029, and later with an extension (Algemene wet inzake rijksbelastingen art. 11). Money back is usually in your account within 1 week after the date on the assessment.",
+   "discuss": [
+    "Why do scammers put your name in a fake email? And where do you read a message from the Belastingdienst?"
+   ]
+  }
+ ],
+ "debrief": [
+  "What surprised you: that you sometimes must, or that you often may?",
+  "Why do many young people leave money unclaimed? What would help to do it anyway?",
+  "How do you check whether an email about money is real?"
+ ],
+ "plan": {
+  "intro": "Choose one thing that you will check. Add a moment.",
+  "when": [
+   "it is 1 March again",
+   "I get my jaaropgaaf",
+   "I get an email about tax"
+  ],
+  "then": [
+   "I look whether I got an aangiftebrief",
+   "I put my jaaropgaven next to my return",
+   "I log in myself on Mijn Belastingdienst"
+  ],
+  "within": [
+   "a day",
+   "a week",
+   "two weeks"
+  ]
+ },
+ "slip": {
+  "title": "My tax check",
+  "intro": "This is yours. You do not have to show it to anyone.",
+  "fields": [
+   {
+    "label": "I have a part-time job:",
+    "hint": "yes / no / I had one last year (circle)",
+    "lines": 0
+   },
+   {
+    "label": "I keep my annual statements here:",
+    "lines": 1
+   },
+   {
+    "label": "Did I get an aangiftebrief?",
+    "hint": "yes / no / I do not know (circle)",
+    "lines": 0
+   },
+   {
+    "label": "I have my own DigiD:",
+    "hint": "yes / no / I am applying for it (circle)",
+    "lines": 0
+   },
+   {
+    "label": "In March I put my annual statements next to my return:",
+    "hint": "yes / no / not needed yet (circle)",
+    "lines": 0
+   },
+   {
+    "label": "One question that I ask someone at home or my tutor (mentor):",
+    "lines": 2
+   }
+  ],
+  "footer": "Rules: belastingdienst.nl/jongeren (for young people, in Dutch). In doubt about an email or text? Do not click and log in yourself."
+ },
+ "teacher": {
+  "audience": [
+   "For pupils aged about 15 to 18 at international and Dutch schools (havo 4 and 5, vwo 4 to 6, IB, IGCSE), especially those with a part-time job. For tutor time, life skills or economics. It is about filing a return, not exam content. For strong groups the lesson is light: give fast pairs the extra questions of rooms 2 and 3.",
+   "Checked on 3 December 2026. The story is set in March 2027 and is about tax year 2026. Use the lesson between 1 March and 30 June 2027. For example in the Week van het geld (Money Week) in March 2027.",
+   "This lesson promises no amount. You only see in your own return whether you get money back."
+  ],
+  "goal": "1. The pupil can say when you must file a return (an aangiftebrief, or paying extra above the aanslaggrens) and when you may (no letter and money back, up to 5 years later). With a letter, the date in the letter applies. 2. The pupil can find the wage, the payroll tax withheld and the loonheffingskorting on two annual statements, and see in which period someone got the credit twice. 3. The pupil can put the pre-filled return next to the annual statements, find a wrong amount and say where you correct it. The pupil knows where the account number for the refund is. 4. The pupil recognises a fake email about a refund, knows where messages are certain to be real, and knows when the message and the money come.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Start with the whole class",
+    "text": "Let the pairs switch on their device now. Then the screen goes dark for a moment. Ask the class one or two open questions, for example: When does tax come off your wage? How can you get tax back? Write briefly on the board what the class already knows. That way everyone starts with the same base. The start check is then a quick check."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Explanation and logging in",
+    "text": "Put the link and the class code on the board before the lesson starts. Say: the people, the employers and the amounts are made up. The rules are real. Nobody really logs in to the Belastingdienst in the lesson. Pupils work in pairs on one screen. Hand out the \"My tax check\" slips if you use them. Agree who reads out and who taps. Swap every room."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Start check",
+    "text": "Each pair answers four questions (form A or B) before the clock starts. Give no hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start the class timer. Pairs play four rooms and write down each digit. Finished before time? Give the extra questions of rooms 2 and 3. Is a pair behind? Point to the rule, not to the answer. Do not name an amount that someone gets back."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "At minute 28 everyone stops, including those who are not finished. Not every pair reaches room 4; that is fine. Do not read out the code: have everyone tap We stop and then Go to the end check. All pairs then do the end check."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Stop and end check",
+    "text": "The other form: four questions about the same rules. Then each pair sees what it got right, before and after."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Discussion",
+    "text": "Ask by show of hands: who had 3 or 4 right in the start check? And in the end check? Ask which room was hardest and begin there."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "My tax check",
+    "text": "Everyone chooses their own plan or fills in the slip. Nobody has to read anything out. Then ask the closing question."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Spare time",
+    "text": "Extra time in case logging in takes longer. The escape always stops at minute 28."
+   }
+  ],
+  "materials": [
+   "one device per pair (laptop, Chromebook or phone)",
+   "pen and paper for the digits",
+   "a smartboard or projector",
+   "1 slip \"My tax check\" per pupil (printed beforehand, if you use it)"
+  ],
+  "tip": "After two wrong answers the lesson shows the right answer. So a pair can click on without reading. That does not count for \"Right first time\". Say: reading well is faster.",
+  "care": [
+   "Not everyone has a part-time job or gets money back. Do not ask anyone to say what they earn or got back. The slip belongs to the pupil: do not collect it.",
+   "Promise no amount. Only a person's own return shows whether they get money back.",
+   "Let nobody really log in during the lesson. Never ask for DigiD details, not even as an example.",
+   "Many pupils are not 18 yet. Even at 16 or 17 you file your own return for your part-time job. Your DigiD is yours alone from age 14.",
+   "Room 4 is about a fake email. Has a pupil lost money through a scam? Let that pupil choose whether to take part.",
+   "For the economics teacher only: the lesson does not practise exam content. You can use room 2 in a lesson about taxes and tax credits.",
+   "The amounts € 675 and € 765 in room 3 look alike. Does a pupil have dyslexia or dyscalculia? Then read the amounts out loud.",
+   "Did you already give 'Je eerste bijbaan' (Your first part-time job) or 'Eerste maand' (First month)? Room 2 builds on the loonheffingskorting. In room 4 rule 1 and rule 4 are new."
+  ],
+  "faq": [
+   {
+    "q": "How much do I get back?",
+    "a": "You only see that in your own return. Fill it in and look at the result. You only have to send it after that."
+   },
+   {
+    "q": "What is loonheffingskorting?",
+    "a": "A discount on the payroll tax. Your employer then withholds less tax. You ask your employer to apply the credit."
+   },
+   {
+    "q": "At which employer do I turn the credit on?",
+    "a": "You choose that yourself. Do you work at two employers at the same time? Then at one of them. Do you work one after the other? Then it may be at each employer."
+   },
+   {
+    "q": "What if I set the credit up wrongly?",
+    "a": "In the end you get the credit that you have a right to. You see the difference in your return."
+   },
+   {
+    "q": "Do I really have to pay extra if I got the credit twice?",
+    "a": "Maybe. It depends on your total wage. With a low total wage, like Yara, often not."
+   },
+   {
+    "q": "I do not have my jaaropgaaf. What now?",
+    "a": "Your employer must give you a jaaropgaaf, usually in January or February. Look in your email or the app of your work. Otherwise ask for it."
+   },
+   {
+    "q": "Why does the pre-filled return show a different amount?",
+    "a": "You do not always know. The Belastingdienst says: check it and change it yourself if it is not right."
+   },
+   {
+    "q": "I am 16. Must or may I already file a return?",
+    "a": "The same rules apply. If you have a part-time job, you file your own return. Online you do that with your own DigiD."
+   },
+   {
+    "q": "May my parent file my return?",
+    "a": "Never give your DigiD to someone else. Does a parent want to help? Then arrange an authorisation through DigiD Machtigen. Under 14 a parent may help with your DigiD."
+   },
+   {
+    "q": "I got an email from MijnOverheid that there is post. Is that fake?",
+    "a": "MijnOverheid emails when there is post in your Berichtenbox. Still do not click: log in yourself on MijnOverheid or Mijn Belastingdienst."
+   },
+   {
+    "q": "Where do I report a fake email?",
+    "a": "Forward the email to valse-email@belastingdienst.nl. Then delete it."
+   },
+   {
+    "q": "What if you are late with an aangiftebrief?",
+    "a": "First you get a reminder, then an aanmaning. If you are still late after that, you can get a fine. You ask for an extension before the date in the letter."
+   },
+   {
+    "q": "Do I also get a small amount back?",
+    "a": "For 2026 you normally only get money back if it is more than € 18. Did you get a provisional assessment earlier? Then it can be different."
+   },
+   {
+    "q": "What is the difference between a provisional and a final assessment?",
+    "a": "A provisional assessment is a first calculation. The final assessment usually comes no later than 3 years after the year. Did you get an extension for your return? Then that period is longer. The amount can still change in the final assessment."
+   },
+   {
+    "q": "I got no letter, but I have to pay extra. What now?",
+    "a": "Do you have to pay the aanslaggrens or more? Then file as soon as possible. Under the rules that must be before 14 July 2027. In doubt? Call the BelastingTelefoon."
+   },
+   {
+    "q": "Is there more teaching material about filing a return?",
+    "a": "Yes. The Belastingdienst has the free lesson 'Laat geen geld liggen' on belastingles.nl (in Dutch; as of November 2026, check before the lesson that it is still there). In it pupils practise filling in a return with a practice tool. You can also ask for a guest lesson. This escape practises reading the papers and checking. You can give the two lessons one after the other."
+   }
+  ],
+  "closing": "Name one thing that you check in March, even if you do not have a part-time job yet.",
+  "answers": {
+   "head": [
+    "Room",
+    "Question",
+    "Right answer"
+   ],
+   "rows": [
+    [
+     "1",
+     "Must Jesse?",
+     "Yes, because he got an aangiftebrief"
+    ],
+    [
+     "1",
+     "Jesse's date",
+     "Before 1 May 2027"
+    ],
+    [
+     "1",
+     "Yara",
+     "She may send the return, even after 1 May"
+    ],
+    [
+     "1",
+     "**Digit**",
+     "**2** (2022)"
+    ],
+    [
+     "2",
+     "Total withheld",
+     "€ 765"
+    ],
+    [
+     "2",
+     "Reason according to rule 2",
+     "At Golfkoel she had no loonheffingskorting"
+    ],
+    [
+     "2",
+     "Jesse's months",
+     "September to December"
+    ],
+    [
+     "2",
+     "**Digit**",
+     "**7** (June to December)"
+    ],
+    [
+     "3",
+     "Wrong amount",
+     "Golfkoel, payroll tax withheld: € 675"
+    ],
+    [
+     "3",
+     "Where to correct",
+     "On Mijn Belastingdienst: she changes it there"
+    ],
+    [
+     "3",
+     "Bank account number",
+     "She passes on the new number straight away"
+    ],
+    [
+     "3",
+     "**Digit**",
+     "**9** (€ 1,245 minus € 1,150 = € 95)"
+    ],
+    [
+     "4",
+     "Real or fake",
+     "No, because the email has a button to log in"
+    ],
+    [
+     "4",
+     "Being sure",
+     "She logs in to Mijn Belastingdienst"
+    ],
+    [
+     "4",
+     "Message",
+     "1 July 2027"
+    ],
+    [
+     "4",
+     "**Digit**",
+     "**7** (1 week)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**2797**"
+    ]
+   ],
+   "after": "Start and end check form A: A1 Yes, that is possible up to 5 years after the end of 2026; A2 No, because you worked two months at the same time; A3 You change the amount on Mijn Belastingdienst; A4 You go to Mijn Belastingdienst and log in there. Form B: B1 No, the date in the letter was earlier; B2 Yes, because you worked one after the other, not at the same time; B3 You add the employer on Mijn Belastingdienst; B4 You go to Mijn Belastingdienst and log in there. Extra questions: room 2 about 36 percent; room 3 € 90 less back.",
+   "format": "text"
+  },
+  "level": "upper secondary",
+  "groupExample": "Year 12"
+ },
+ "sources": {
+  "awr8": {
+   "name": "Algemene wet inzake rijksbelastingen (General Act on State Taxes) art. 8, version of 1 January 2026 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0002320/2026-01-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "awr9": {
+   "name": "Algemene wet inzake rijksbelastingen art. 9, version of 1 January 2026 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0002320/2026-01-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "urib45": {
+   "name": "Uitvoeringsregeling inkomstenbelasting 2001 art. 45, version of 1 January 2026 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0012031/2026-01-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdMoet": {
+   "name": "Belastingdienst, How do I know if I have to file a return? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/moet_ik_aangifte_doen",
+   "checked": "2026-11-07",
+   "until": "Page for 2025: re-read for 2026"
+  },
+  "bdWanneer": {
+   "name": "Belastingdienst, When must my return be in? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "opIB": {
+   "name": "Ondernemersplein, Filing an income tax return (in Dutch)",
+   "url": "https://ondernemersplein.overheid.nl/geldzaken-en-belastingen/alles-over-aangifte-doen/aangifte-inkomstenbelasting-doen/",
+   "checked": "2026-11-07",
+   "until": "Confirm the 2027 opening"
+  },
+  "bdJaren": {
+   "name": "Belastingdienst, How many years back can I still file? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdJaaropgaaf": {
+   "name": "Belastingdienst jongeren (young people), What is on a jaaropgaaf? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/wat-staat-er-in-een-jaaropgaaf",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdTerug": {
+   "name": "Belastingdienst jongeren, Can I claim tax back? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/kan-ik-belasting-terugvragen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdLhkBijbaan": {
+   "name": "Belastingdienst jongeren, Payroll tax credit with a part-time job (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/loonheffingskorting-met-een-bijbaan",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "wlb23": {
+   "name": "Wet op de loonbelasting 1964 art. 23, version of 1 January 2026 (in Dutch)",
+   "url": "https://wetten.overheid.nl/BWBR0002471/2026-01-01",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdLhkMeer": {
+   "name": "Belastingdienst, Payroll tax credit with several employers (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/loonheffingskorting-meerdere-inkomens",
+   "checked": "2026-11-07",
+   "until": "Amounts: 2026"
+  },
+  "bdVIA": {
+   "name": "Belastingdienst, The pre-filled data in my return are wrong (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/vooraf-ingevulde-gegevens-kloppen-niet",
+   "checked": "2026-11-07",
+   "until": "Re-read for 2026"
+  },
+  "bdApp": {
+   "name": "Belastingdienst, Can I use the tax return app? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/kan-ik-de-app-aangifte-gebruiken",
+   "checked": "2026-11-07",
+   "until": "Re-read for 2026"
+  },
+  "bdDirect": {
+   "name": "Belastingdienst jongeren, How do I file a return? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/direct-aangifte-doen",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdFout": {
+   "name": "Belastingdienst, I made a mistake (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/ik-heb-een-foutje-ontdekt",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdGeld": {
+   "name": "Belastingdienst, When do I get my money? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/ik-heb-bericht-gekregen-over-mijn-aangifte-wanneer-krijg-ik-mijn-geld",
+   "checked": "2026-11-07",
+   "until": "Old page date: re-read"
+  },
+  "bdRek": {
+   "name": "Belastingdienst, Passing on or changing your account number (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/betalenenontvangen/content/rekeningnummer-doorgeven-zo-doet-u-dat",
+   "checked": "2026-11-07",
+   "until": "Re-read for 2027"
+  },
+  "bdInlog": {
+   "name": "Belastingdienst, Logging in to Mijn Belastingdienst (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/inloggen-mijn-belastingdienst",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdVoorbeelden": {
+   "name": "Belastingdienst, Examples of fake messages (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/voorbeelden-van-valse-whatsapp-berichten-sms-berichten-mails-en-brieven",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdVals": {
+   "name": "Belastingdienst, Fake messages, emails and phone calls (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/valse-whatsapp-berichten-sms-berichten-mails-apps-brieven-of-telefoontjes",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "digidVals": {
+   "name": "DigiD, Recognise a fake message (in Dutch)",
+   "url": "https://www.digid.nl/veiligheid/herken-een-vals-bericht",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  },
+  "bdHoren": {
+   "name": "Belastingdienst, I filed my return: when do I hear something? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-hoor-ik-iets",
+   "checked": "2026-11-07",
+   "until": "Re-read for 2027"
+  },
+  "bdVA": {
+   "name": "Belastingdienst, What is a provisional assessment? (in Dutch)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wat-is-een-voorlopige-aanslag",
+   "checked": "2026-11-07",
+   "until": "No set date"
+  }
+ },
+ "lang": "en"
+}

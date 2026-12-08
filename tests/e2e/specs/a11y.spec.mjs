@@ -36,10 +36,12 @@ for (const [label, url, prep] of [
   ['homepage dialog Ik wil meer weten', '', async page => { await page.locator('a[data-meer="verzekerd"]').first().click(); await expect(page.locator('#meer')).toBeVisible(); }],
   ['18-check form', '18-check.html', null],
   ['18-check list', '18-check.html', async page => { await fillCheck(page, PROFILES.april); await page.locator('#ck-maak').click(); await expect(page.locator('#ck-resultaat')).toBeVisible(); }],
+  ['18-check gemeente-editie list', '18-check.html?g=voorne-aan-zee', async page => { await fillCheck(page, PROFILES.april); await page.locator('#ck-maak').click(); await expect(page.locator('#ck-hulp')).toBeVisible(); }], // demo edition (6 Dec 2026)
   // every other page the site serves (added 4 Dec 2026)
   ...['leerlijn.html', 'curriculum.html', 'pilot.html', 'privacy.html', 'onderbouwing.html', 'ouders.html', 'over.html', 'team.html', 'faq.html', 'fondsen.html', '404.html',
     ...fs.readdirSync(new URL('../../../docenten/', import.meta.url)).filter(f => /^leerdoelenkaart-.*\.html$/.test(f)).map(f => 'docenten/' + f), // all cards (21 since 4 Dec 2026)
     'docenten/observatiekaart.html', // observation card (pilot feedback, 4 Dec 2026)
+    'docenten/bij-storing.html', // troubleshooting sheet (pilot lesson day, 4 Dec 2026)
     'en/lessons.html', 'en/teachers.html', 'en/pilot.html', 'en/privacy.html', 'en/faq.html', 'en/evidence.html', 'en/verzekerd/',
     'toegankelijkheid.html', 'ict-en-privacy.html', // added 4 Dec 2026 (waarde3)
     'voorwaarden.html', 'ict-test.html', // added 4 Dec 2026 (audit-site)
@@ -74,9 +76,9 @@ async function focusVisible(page) {
     return { ok: false, what: el.tagName + (el.dataset.act ? '[' + el.dataset.act + ']' : '') + (el.id ? '#' + el.id : '') };
   });
 }
-async function tabTo(page, selector, max = 80) {
+async function tabTo(page, selector, max = 80, key = 'Tab') {
   for (let i = 0; i < max; i++) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(key);
     if (await page.evaluate(s => document.activeElement && document.activeElement.matches(s), selector)) return true;
   }
   throw new Error('Tab never reached ' + selector);
@@ -92,7 +94,8 @@ test('keyboard only: teacher chooses Ja and starts; every stop has a visible foc
   f = await focusVisible(page); if (!f.ok) misses.push(f.what);
   await page.keyboard.press('Enter');
   await expect(page.locator('#tcode')).toHaveText(/^[A-Z2-9]{5}$/);
-  await tabTo(page, '#tproj'); await page.keyboard.press('Enter');
+  await expect(page.locator('#tcode')).toBeFocused();  // pilot P1 (R3 F-03): after Start the focus and the view go to the class code
+  await tabTo(page, '#tproj', 80, 'Shift+Tab'); await page.keyboard.press('Enter');
   await expect(page.locator('#pcode')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#tproj')).toBeVisible();

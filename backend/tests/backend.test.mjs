@@ -54,3 +54,15 @@ test('delete reminder only in the last two weeks, with the steps', () => {
   assert.match(b, /removeTriggers.*hele Sheet.*Escape 18 weekoverzicht.*statusdoc/);
   assert.match(at('2027-09-06T07:00:00Z'), /^LET OP: de bewaartermijn is voorbij/m);
 });
+
+test('digest: requests via Ik wil meer weten and classes without pupils (7 Dec, counts only)', () => {
+  const A = B.newAcc_(new Date('2027-01-01T00:00:00Z'));
+  const since = new Date('2027-01-01T00:00:00Z'), now = new Date('2027-01-08T08:00:00Z');
+  const none = B.digest_(A, since, now, false, {}, undefined, { total: 0, newsletter: 0, byLesson: {} }).body;
+  assert.match(none, /^- 0 aanvragen via "Ik wil meer weten"\.$/m);
+  const some = B.digest_(A, since, now, false, {}, undefined, { total: 3, newsletter: 1, byLesson: { 'verzekerd': 1, 'route-18': 2 } }).body;
+  assert.match(some, /^- 3 aanvragen via "Ik wil meer weten" \(route-18 2, verzekerd 1\), 1 met nieuwsbrief\.$/m);
+  assert.doesNotMatch(some, /@/); // never an address
+  const old = B.digest_(A, since, now, false, {}).body; // older callers without counts: no line
+  assert.doesNotMatch(old, /Ik wil meer weten/);
+});

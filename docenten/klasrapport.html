@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kTpiVGPsNTClFdBKBjAEglAJj9f8HZdPjGri56hlm2I='; style-src 'self' 'sha256-Ibrb8aokLQRYK7psM9bhCfCdAsP3bZ1tuAmbAWWyiFE='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-AzTd5gbt3cYLQNevJCujtqpmCMjtW/Dq8ovBXktNfu0='; style-src 'self' 'sha256-Ibrb8aokLQRYK7psM9bhCfCdAsP3bZ1tuAmbAWWyiFE='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -85,7 +85,7 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var pct = function (n, d) { return d ? Math.round(100 * n / d) : 0; };
   // Backend v2.9 sends no count under 3 (null): shown as "minder dan 3", so no number is about one or two pairs.
-  var FEW = 'minder dan 3', cnt = function (n) { return n == null ? FEW : n; };
+  var FEW = 'minder dan 3', cnt = function (n) { return n == null ? FEW : Number(n); };
   var num = function (x) { return String(Math.round(x * 10) / 10).replace('.', ','); };
   var mins = function (s) { if (s == null) return '-'; s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + ' min'; };
   // Pages without E18_LESSON (the Je eerste maand engine) still give their own title, never the raw product id.
@@ -123,21 +123,26 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
     if (L && L.rooms) L.rooms.forEach(function (R, i) { R0[R.id] = { t: R.title, i: i + 1, d: R.discuss }; (R.questions || []).forEach(function (Q) { Q0[R.id + '/' + Q.id] = Q; }); });
     var rn = function (id) { var m = R0[id]; return m ? m.i + '. ' + esc(m.t) : esc(id); };
     var h = '<section class="kr-card"><h2>' + esc(title) + ', klas ' + esc(S.code) + '</h2><ul class="kr-kpi">' +
-      '<li><b>' + S.pairs + '</b> tweetallen gestart</li><li><b>' + cnt(S.ended) + '</b> tot het einde' + (S.ended != null ? ' (' + pct(S.ended, S.pairs) + '%)' : '') + '</li>' +
-      (S.lock && S.lock.reached ? '<li><b>' + cnt(S.lock.opened) + '</b> van ' + S.lock.reached + ' openden het eindslot</li>' :
+      '<li><b>' + Number(S.pairs) + '</b> tweetallen gestart</li><li><b>' + cnt(S.ended) + '</b> tot het einde' + (S.ended != null ? ' (' + pct(S.ended, Number(S.pairs)) + '%)' : '') + '</li>' +
+      (S.lock && S.lock.reached ? '<li><b>' + cnt(S.lock.opened) + '</b> van ' + Number(S.lock.reached) + ' openden het eindslot</li>' :
         S.lock && S.lock.reached === null ? '<li><b>' + FEW + '</b> tweetallen bereikten het eindslot</li>' : '') +
       (S.endMedianSec != null ? '<li><b>' + Math.round(S.endMedianSec / 60) + ' min</b> speeltijd (mediaan)</li>' : '') + '</ul>';
     var c = S.check || {};
     h += '<h3>Start- en eindcheck</h3>';
     if (c.start || c.end) {
-      h += '<p>' + (c.start ? 'Startcheck: gemiddeld <b>' + num(c.start.mean) + ' van ' + c.start.max + '</b> goed (' + c.start.n + ' tweetallen). ' : '') +
-        (c.end ? 'Eindcheck: gemiddeld <b>' + num(c.end.mean) + ' van ' + c.end.max + '</b> goed (' + c.end.n + ' tweetallen). ' : '') +
-        (c.gain ? 'Verschil bij tweetallen die beide deden: <b>' + (c.gain.mean >= 0 ? '+' : '') + num(c.gain.mean) + '</b> vragen (' + c.gain.n + ' tweetallen).' : '') + '</p>';
+      h += '<p>' + (c.start ? 'Startcheck: gemiddeld <b>' + num(c.start.mean) + ' van ' + Number(c.start.max) + '</b> goed (' + Number(c.start.n) + ' tweetallen). ' : '') +
+        (c.end ? 'Eindcheck: gemiddeld <b>' + num(c.end.mean) + ' van ' + Number(c.end.max) + '</b> goed (' + Number(c.end.n) + ' tweetallen). ' : '') +
+        (c.gain ? 'Verschil bij tweetallen die beide deden: <b>' + (c.gain.mean >= 0 ? '+' : '') + num(c.gain.mean) + '</b> vragen (' + Number(c.gain.n) + ' tweetallen).' : '') + '</p>' +
+        '<p class="kr-small" id="indicatie">Dit is een indicatie, geen toets: ' + (Number((c.end || c.start).max) || 4) + ' vragen per tweetal, direct voor en na de les, vorm A en B door elkaar.</p>';
+      // Pilot report 6 (4 Dec 2026): a short paragraph the teacher can copy for the school leadership; class numbers only.
+      if (c.start && c.end && c.gain && c.gain.n) h += '<div class="kr-tip" id="intern"><b>Voor intern gebruik (kopieer gerust):</b> In deze klas speelden ' + Number(c.gain.n) +
+        ' tweetallen de les ' + esc(title) + ' van Escape 18. Bij de startcheck hadden ze gemiddeld ' + num(c.start.mean) + ' van ' + Number(c.start.max) +
+        ' vragen goed, bij de eindcheck ' + num(c.end.mean) + ' van ' + Number(c.end.max) + '. Dit is een aanwijzing, geen bewijs: een korte check direct na de les, zonder vergelijkingsklas.</div>';
     } else h += '<p>Nog niet genoeg checks ingevuld (minimaal 3 tweetallen).</p>';
     h += '<h3>Per kamer</h3><table class="kr-t"><thead><tr><th>Kamer</th><th>Voltooid</th><th>Tijd (mediaan)</th><th>Eerste keer goed</th></tr></thead><tbody>';
     (S.rooms || []).forEach(function (R) {
       h += '<tr><td>' + rn(R.room) + '</td><td>' + cnt(R.finished) + ' van ' + cnt(R.started) + (R.started && R.finished != null ? ' (' + pct(R.finished, R.started) + '%)' : '') + '</td><td>' +
-        mins(R.medianSec) + '</td><td>' + (R.firstRight == null ? '-' : R.firstRight + '%') + '</td></tr>';
+        mins(R.medianSec) + '</td><td>' + (R.firstRight == null ? '-' : Number(R.firstRight) + '%') + '</td></tr>';
     });
     h += '</tbody></table>';
     var all = [];
@@ -147,8 +152,8 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
     if (hard.length) {
       h += '<table class="kr-t"><thead><tr><th>Vraag</th><th>Eerste keer goed</th><th>Vaakst gekozen fout</th></tr></thead><tbody>';
       hard.forEach(function (x) {
-        h += '<tr><td>' + (x.Q ? esc(x.Q.prompt) : esc(x.q.q)) + '<br><span class="kr-small">Kamer ' + rn(x.r) + '</span></td><td>' + x.q.firstRight + '%</td><td>' +
-          (x.q.wrong ? esc(label(x.Q, x.q.wrong.choice)) + ' <span class="kr-small">(' + (x.q.wrong.n == null ? FEW + ' keer' : x.q.wrong.n + 'x') + ')</span>' : '-') + '</td></tr>';
+        h += '<tr><td>' + (x.Q ? esc(x.Q.prompt) : esc(x.q.q)) + '<br><span class="kr-small">Kamer ' + rn(x.r) + '</span></td><td>' + Number(x.q.firstRight) + '%</td><td>' +
+          (x.q.wrong ? esc(label(x.Q, x.q.wrong.choice)) + ' <span class="kr-small">(' + (x.q.wrong.n == null ? FEW + ' keer' : Number(x.q.wrong.n) + 'x') + ')</span>' : '-') + '</td></tr>';
       });
       h += '</tbody></table>';
     } else h += '<p>Geen vraag onder 80% eerste keer goed.</p>';
@@ -163,18 +168,18 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
     if (top) {
       var tw = top.q.wrong ? (typeof top.q.wrong.choice === 'number' ? String(top.q.wrong.choice).replace('.', ',') : label(top.Q, top.q.wrong.choice)) : '';
       h += '<h3 id="bespreek">Bespreek dit</h3><p>Deze vraag ging in de klas het vaakst de eerste keer mis: <b>' + esc((top.Q.situ ? top.Q.situ + ' ' : '') + top.Q.prompt) + '</b>' +
-        ' <span class="kr-small">(kamer ' + rn(top.r) + ', ' + top.q.firstRight + '% de eerste keer goed)</span></p>' +
+        ' <span class="kr-small">(kamer ' + rn(top.r) + ', ' + Number(top.q.firstRight) + '% de eerste keer goed)</span></p>' +
         '<p class="kr-tip" id="opening"><b>Openingsvraag voor de volgende les:</b> ' +
         (!tw ? 'Wie weet het antwoord op deze vraag nog, en hoe kom je erop?' : top.Q.type === 'multi' ?
-          'Vorige les was \u2018' + esc(tw) + '\u2019 hier de vaakst gekozen foute combinatie. Wat ontbreekt er, of wat hoort er niet bij?' :
-          'Vorige les was \u2018' + esc(tw) + '\u2019 hier het vaakst gekozen foute antwoord. Waarom klopt dat niet?') +
+          'Vorige les kozen de meeste tweetallen hier eerst \u2018' + esc(tw) + '\u2019. Wat ontbreekt er, of wat hoort er niet bij?' :
+          'Vorige les kozen de meeste tweetallen hier eerst \u2018' + esc(tw) + '\u2019. Waarom klopt dat niet?') +
         (top.Q.explain ? '<br><span class="kr-small">Uitleg uit de les: ' + esc(top.Q.explain) + '</span>' : '') + '</p>';
     }
-    if (S.feedback) h += '<h3>Wat vonden de leerlingen?</h3><p>Leuk: <b>' + num(S.feedback.fun) + '</b> van 5. Geleerd: <b>' + num(S.feedback.learned) + '</b> van 5 (' + S.feedback.n + ' tweetallen).</p>';
+    if (S.feedback) h += '<h3>Wat vonden de leerlingen?</h3><p>Leuk: <b>' + num(S.feedback.fun) + '</b> van 5. Geleerd: <b>' + num(S.feedback.learned) + '</b> van 5 (' + Number(S.feedback.n) + ' tweetallen).</p>';
     if (all.length) {
       h += '<details><summary>Alle vragen</summary><table class="kr-t"><thead><tr><th>Vraag</th><th>Tweetallen</th><th>Eerste keer goed</th><th>Hints</th><th>Tijd</th></tr></thead><tbody>';
       all.forEach(function (x) {
-        h += '<tr><td>' + (x.Q ? esc(x.Q.prompt) : esc(x.q.q)) + '</td><td>' + cnt(x.q.n) + '</td><td>' + x.q.firstRight + '%</td><td>' + cnt(x.q.hints) + '</td><td>' + mins(x.q.medianSec) + '</td></tr>';
+        h += '<tr><td>' + (x.Q ? esc(x.Q.prompt) : esc(x.q.q)) + '</td><td>' + cnt(x.q.n) + '</td><td>' + Number(x.q.firstRight) + '%</td><td>' + cnt(x.q.hints) + '</td><td>' + mins(x.q.medianSec) + '</td></tr>';
       });
       h += '</tbody></table></details>';
     }
@@ -196,9 +201,9 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
       '<p class="c-kicker">Klascertificaat</p>' +
       '<h2 class="c-main">' + (opened ? 'Deze klas heeft de escape gehaald' : 'Deze klas heeft de escape-les gedaan') + '</h2>' +
       '<p class="c-les">' + esc(title) + '</p>' +
-      (lk.reached && lk.opened != null ? '<p class="c-line">' + lk.opened + ' van de ' + lk.reached + ' tweetallen openden het eindslot.</p>' : '') +
+      (lk.reached && lk.opened != null ? '<p class="c-line">' + Number(lk.opened) + ' van de ' + Number(lk.reached) + ' tweetallen openden het eindslot.</p>' : '') +
       (g && Math.round(g.mean * 10) > 0 ? '<p class="c-line">In de eindcheck hadden de tweetallen gemiddeld <b>' + num(g.mean) + '</b> ' + (Math.round(g.mean * 10) === 10 ? 'vraag' : 'vragen') +
-        ' meer goed dan in de startcheck (' + g.n + ' tweetallen die beide checks deden).</p>' : '') +
+        ' meer goed dan in de startcheck (' + Number(g.n) + ' tweetallen die beide checks deden).</p>' : '') +
       '<p class="c-date">Uitgereikt op ' + esc(new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })) + '</p>' +
       '<p class="c-foot">Escape 18 · gratis escape-lessen over 18 worden · ollie0409.github.io/escape18</p></section>';
   }

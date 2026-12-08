@@ -1,0 +1,1324 @@
+{
+ "slug": "bankzaken",
+ "title": "Je eigen bankrekening",
+ "lead": "Je pas, je bank-app en je rekening: hoe houd je ze veilig? Herken nepberichten en zeg nee tegen geldezelklusjes.",
+ "fictional": "Ayla, Daan, Rick, Bank Duinhof en Kleinemarkt zijn verzonnen. De regels zijn echt.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-04",
+ "validUntil": "2027-08-31",
+ "readAid": true,
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Je bank belt en vraagt je pincode. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Ophangen en zelf je bank bellen"
+     ],
+     [
+      "b",
+      "Ophangen en de pincode per sms sturen"
+     ],
+     [
+      "c",
+      "De pincode geven, het is je bank"
+     ],
+     [
+      "d",
+      "De pincode geven als hij je naam kent"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A2",
+    "prompt": "Je betaalt in een winkel contactloos € 45. Wat gebeurt er meestal?",
+    "options": [
+     [
+      "a",
+      "Je moet je pincode intikken"
+     ],
+     [
+      "b",
+      "Je betaalt zonder pincode"
+     ],
+     [
+      "c",
+      "Je kunt alleen met je telefoon betalen"
+     ],
+     [
+      "d",
+      "Je moet eerst een handtekening zetten"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A3",
+    "prompt": "Je krijgt een bericht van \"je bank\" met een link. Je moet inloggen en je geld naar een veilige rekening zetten. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Inloggen via de link, het bericht komt van je bank"
+     ],
+     [
+      "b",
+      "Niet klikken: een bank vraagt dit nooit"
+     ],
+     [
+      "c",
+      "Niet inloggen, maar wel het geld overmaken"
+     ],
+     [
+      "d",
+      "Inloggen en de helft overmaken naar die rekening"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A4",
+    "prompt": "Iemand biedt geld als je je pas een dag uitleent. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Dat mag als je het geld niet zelf opneemt"
+     ],
+     [
+      "b",
+      "Je kunt geldezel worden en dat is strafbaar"
+     ],
+     [
+      "c",
+      "Je mag dat vanaf 18 jaar, met toestemming van je bank"
+     ],
+     [
+      "d",
+      "Dat mag, als je de pas na een dag terugkrijgt"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Sanne wil dat Mo voor haar stemt. Wie mag Mo vragen om dat te doen?",
+    "options": [
+     [
+      "a",
+      "Sanne of een vriend van Mo"
+     ],
+     [
+      "b",
+      "Sanne of haar moeder"
+     ],
+     [
+      "c",
+      "Een medewerker van de gemeente"
+     ],
+     [
+      "d",
+      "Sanne zelf"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Iemand belt namens je bank en vraagt je inlogcode. Wat doe je?",
+    "options": [
+     [
+      "a",
+      "Ophangen en de code per sms sturen"
+     ],
+     [
+      "b",
+      "De code geven, het is je bank"
+     ],
+     [
+      "c",
+      "Ophangen en zelf je bank bellen"
+     ],
+     [
+      "d",
+      "De code geven als je het nummer herkent"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je betaalt in een winkel contactloos € 65. Wat gebeurt er?",
+    "options": [
+     [
+      "a",
+      "Je moet je pincode intikken"
+     ],
+     [
+      "b",
+      "Je betaalt zonder pincode"
+     ],
+     [
+      "c",
+      "Je kunt alleen met je telefoon betalen"
+     ],
+     [
+      "d",
+      "Je moet eerst een handtekening zetten"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je bank belt. Het nummer van je bank staat in beeld. Je moet je geld naar een veilige rekening overmaken. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Doen, want het nummer van je bank staat in beeld"
+     ],
+     [
+      "b",
+      "Ophangen: een bank vraagt dit nooit"
+     ],
+     [
+      "c",
+      "Ophangen en eerst de helft overmaken"
+     ],
+     [
+      "d",
+      "Overmaken, want de bank belt zelf"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B4",
+    "prompt": "Een bekende vraagt of hij je rekening mag gebruiken om geld door te sturen. Je krijgt € 100. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Dat mag als je het geld niet zelf opneemt"
+     ],
+     [
+      "b",
+      "Je kunt geldezel worden en dat is strafbaar"
+     ],
+     [
+      "c",
+      "Je mag dat vanaf 18 jaar, met toestemming van je bank"
+     ],
+     [
+      "d",
+      "Dat mag als je het geld binnen een dag terugstuurt"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XB",
+    "prompt": "Noor gaat naar de huisarts voor een kleine controle. Betaalt ze daar eigen risico?",
+    "options": [
+     [
+      "a",
+      "Nee, voor de huisarts betaal je geen eigen risico"
+     ],
+     [
+      "b",
+      "Ja, voor elk bezoek aan een arts betaal je eigen risico"
+     ],
+     [
+      "c",
+      "Nee, maar wel voor de huisartsenpost"
+     ],
+     [
+      "d",
+      "Ja, maar pas na het eerste bezoek van het jaar"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "pas",
+   "title": "Je nieuwe pas",
+   "where": "maandag 1 maart 2027",
+   "intro": "Het is maandag 1 maart 2027. Ayla (18) heeft een nieuwe betaalrekening en een pas. Er zit een brief bij.",
+   "docs": {
+    "brief": {
+     "type": "letter",
+     "kind": "Brief (verzonnen)",
+     "from": "Bank Duinhof (verzonnen)",
+     "place": "maandag 1 maart 2027",
+     "greeting": "Beste Ayla,",
+     "lines": [
+      [
+       "b1",
+       "Hierbij uw nieuwe betaalpas. Uw pincode komt in een aparte brief."
+      ],
+      [
+       "b2",
+       "Houd uw pincode en inlogcodes geheim. Ook voor ons: wij vragen er nooit om."
+      ],
+      [
+       "b3",
+       "Laat nooit iemand anders uw pas gebruiken."
+      ],
+      [
+       "b4",
+       "Kijk regelmatig of de betalingen op uw rekening kloppen."
+      ],
+      [
+       "b5",
+       "Ziet u iets wat niet klopt, of bent u uw pas kwijt? Meld het meteen bij ons. Dan blokkeren we uw pas."
+      ]
+     ],
+     "sign": "Klantenservice Bank Duinhof",
+     "note": "Verzonnen. Echte banken geven dezelfde regels.",
+     "plain": "Betaalrekening: je rekening voor geld erin en eruit. Inlogcode: de code waarmee je in je bank-app komt. Blokkeren: je pas laten stopzetten."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Houd je pincode en inlogcodes geheim. Je bank vraagt er nooit om."
+     ],
+     [
+      "r2",
+      "Laat niemand anders je pas gebruiken. Ook geen vriend of familie."
+     ],
+     [
+      "r3",
+      "Check je rekening en meld iets wat niet klopt meteen bij je bank."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "uitlenen",
+     "short": "Pas uitlenen",
+     "type": "single",
+     "docs": [
+      "brief"
+     ],
+     "prompt": "Daan vraagt of hij Ayla's pas even mag gebruiken voor € 20. Wat zegt Ayla?",
+     "options": [
+      [
+       "a",
+       "Ja, als hij het geld teruggeeft"
+      ],
+      [
+       "b",
+       "Nee, niemand anders mag haar pas gebruiken"
+      ],
+      [
+       "c",
+       "Nee, alleen haar ouders mogen haar pas gebruiken"
+      ],
+      [
+       "d",
+       "Ja, onder de € 50 mag het"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2.",
+     "hint": "Mag een vriend je pas gebruiken?",
+     "explain": "Nee. Je pas is alleen voor jou. Ook een vriend mag hem niet gebruiken.",
+     "sources": [
+      "uvr"
+     ]
+    },
+    {
+     "id": "bellen",
+     "short": "Bank belt",
+     "type": "single",
+     "docs": [
+      "brief"
+     ],
+     "prompt": "Iemand belt en zegt dat hij van Bank Duinhof is. Hij vraagt Ayla's pincode. Wat doet Ayla?",
+     "options": [
+      [
+       "a",
+       "Ze geeft de pincode, het is haar bank"
+      ],
+      [
+       "b",
+       "Ze geeft alleen de eerste twee cijfers"
+      ],
+      [
+       "c",
+       "Ze hangt op en belt zelf haar bank"
+      ],
+      [
+       "d",
+       "Ze stuurt de pincode per sms"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "brief",
+      "line": "b2"
+     },
+     "retry": "Lees de brief nog eens. Vraagt de bank om je pincode?",
+     "hint": "Zoek de zin over geheimhouden.",
+     "explain": "Een bank vraagt nooit om je pincode. Ayla hangt op en belt zelf haar bank, op het nummer op haar pas of op de website van de bank.",
+     "sources": [
+      "uvr",
+      "fhdBank"
+     ]
+    },
+    {
+     "id": "vreemd",
+     "short": "Iets klopt niet",
+     "type": "single",
+     "docs": [
+      "brief"
+     ],
+     "prompt": "Ayla ziet een afschrijving van € 12,99 die ze niet kent. Wat doet ze eerst?",
+     "options": [
+      [
+       "a",
+       "Meteen melden bij haar bank"
+      ],
+      [
+       "b",
+       "Meteen haar pincode veranderen en verder niets"
+      ],
+      [
+       "c",
+       "Een maand wachten of het nog eens gebeurt"
+      ],
+      [
+       "d",
+       "Niets doen, het is een klein bedrag"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3.",
+     "hint": "Wie moet het weten als er iets niet klopt?",
+     "explain": "Ze meldt het meteen bij haar bank. Hoe sneller, hoe beter.",
+     "sources": [
+      "uvr"
+     ]
+    }
+   ],
+   "digit": "1",
+   "clue": "Het 1e cijfer: hoeveel van deze drie mag je doen? Je pincode aan de bank geven als die belt. Je pas uitlenen aan je broer. Elke week je rekening checken.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Leg elk ding naast de regels. Welke mag wel?",
+   "clueWrong": {
+    "2": "Je broer mag je pas ook niet gebruiken.",
+    "3": "De bank vraagt nooit om je pincode.",
+    "0": "Je rekening checken mag wel. Dat is zelfs slim."
+   },
+   "remember": "Je pincode is geheim, je pas is van jou alleen. Meld iets geks meteen bij je bank.",
+   "teacherNote": "Zeg erbij: Bank Duinhof is verzonnen, maar de regels in de brief horen bij de vijf uniforme veiligheidsregels van alle Nederlandse banken. Gespreksvraag: waarom is je pas uitlenen aan een vriend ook riskant?",
+   "teacherDetail": "De banken in Nederland hanteren dezelfde vijf uniforme veiligheidsregels voor particulieren: houd je beveiligingscodes geheim, zorg dat je pas nooit door een ander wordt gebruikt, zorg voor een veilig apparaat, controleer je rekening, meld incidenten direct aan de bank en volg haar aanwijzingen (Betaalvereniging Nederland, Uniforme veiligheidsregels particulieren). Betalingen die je niet zelf deed, moet de bank terugbetalen, tenzij je fraude pleegde of grof nalatig was, bijvoorbeeld door je pincode bij je pas te bewaren (BW art. 7:528 en 7:529). Maak je zelf geld over naar een oplichter, dan krijg je het meestal niet terug.",
+   "discuss": [
+    "Waarom vraagt een echte bank nooit om je pincode?"
+   ]
+  },
+  {
+   "id": "pinnen",
+   "title": "Pinnen en contactloos",
+   "where": "vrijdag 12 maart 2027",
+   "intro": "Het is vrijdag 12 maart 2027. Ayla is om 18:30 haar pas verloren in de stad. Om 19:20 kijkt ze in haar bank-app.",
+   "docs": {
+    "app": {
+     "type": "table",
+     "title": "Betalingen vrijdag 12 maart",
+     "from": "Bank-app Bank Duinhof (verzonnen)",
+     "rows": [
+      [
+       "t1",
+       "17:45, supermarkt, met pincode (Ayla zelf)",
+       "- € 14,20"
+      ],
+      [
+       "t2",
+       "18:40, kledingwinkel, contactloos",
+       "- € 23,50"
+      ],
+      [
+       "t3",
+       "18:52, elektronicazaak, contactloos",
+       "- € 41,00"
+      ],
+      [
+       "t4",
+       "19:05, drogist, contactloos",
+       "- € 35,50"
+      ],
+      [
+       "t5",
+       "19:11, kledingwinkel",
+       "geweigerd: pincode nodig"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Contactloos: betalen door je pas tegen de automaat te houden. Geweigerd: de betaling ging niet door."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Contactloos betalen zonder pincode kan tot en met € 50 per keer. Daarboven tik je je pincode in."
+     ],
+     [
+      "r2",
+      "Betaal je een paar keer achter elkaar zonder pincode, tot ongeveer € 100 samen? Dan vraagt de automaat toch je pincode."
+     ],
+     [
+      "r3",
+      "Pas kwijt? Laat hem meteen blokkeren bij je bank, in de app of door te bellen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "boven50",
+     "short": "Boven € 50",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "Ayla betaalt een jas van € 62. Moet ze haar pincode intikken?",
+     "options": [
+      [
+       "a",
+       "Nee, contactloos kan altijd"
+      ],
+      [
+       "b",
+       "Ja, het is meer dan € 50"
+      ],
+      [
+       "c",
+       "Nee, pas boven € 100"
+      ],
+      [
+       "d",
+       "Ja, maar alleen als de winkel erom vraagt"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Is € 62 meer dan € 50?",
+     "hint": "Kijk naar de grens van € 50.",
+     "explain": "Ja. Boven € 50 tik je altijd je pincode in.",
+     "sources": [
+      "pinContactloos"
+     ]
+    },
+    {
+     "id": "nietzelf",
+     "short": "Niet zelf betaald",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "app"
+     ],
+     "prompt": "Hoeveel is er na 18:30 van Ayla's rekening afgegaan?",
+     "correct": 100,
+     "pointTo": {
+      "doc": "app",
+      "lines": [
+       "t2",
+       "t3",
+       "t4"
+      ]
+     },
+     "retry": "Tel alleen de betalingen na 18:30.",
+     "hint": "€ 23,50 + € 41 + € 35,50.",
+     "explain": "€ 23,50 + € 41,00 + € 35,50 = € 100. Daarna wilde de automaat de pincode. Die had de vinder niet, dus ging de vierde betaling niet door.",
+     "sources": [
+      "pinContactloos",
+      "bvContactloos"
+     ]
+    },
+    {
+     "id": "blokkeren",
+     "short": "Pas kwijt",
+     "type": "single",
+     "docs": [
+      "app"
+     ],
+     "prompt": "Wat doet Ayla nu als eerste?",
+     "options": [
+      [
+       "a",
+       "Haar pas morgen in de stad gaan zoeken"
+      ],
+      [
+       "b",
+       "Een nieuwe pincode kiezen"
+      ],
+      [
+       "c",
+       "Wachten tot de vinder zich meldt"
+      ],
+      [
+       "d",
+       "Haar pas meteen laten blokkeren"
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3.",
+     "hint": "Hoe voorkomt ze dat er nog meer gebeurt?",
+     "explain": "Ze laat haar pas meteen blokkeren, in de app of door haar bank te bellen. Daarna meldt ze de betalingen die ze niet zelf deed.",
+     "sources": [
+      "uvr"
+     ]
+    }
+   ],
+   "digit": "5",
+   "clue": "Het 2e cijfer: tot en met hoeveel tientjes kun je per keer contactloos betalen zonder pincode?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 1. Hoeveel tientjes is € 50?",
+   "clueWrong": {
+    "1": "Kijk naar € 50, niet naar € 100."
+   },
+   "remember": "Tot € 50 zonder pincode. Pas kwijt? Meteen blokkeren.",
+   "teacherNote": "Gespreksvraag: weet jij hoe je je pas blokkeert? Laat leerlingen het niet in hun eigen app opzoeken tijdens de les.",
+   "teacherDetail": "Bij bedragen tot en met € 50 is meestal geen pincode nodig. Als opeenvolgende betalingen zonder pincode samen € 100 bereiken, vraagt de automaat de pincode (PIN.NL en Betaalvereniging Nederland). Sommige banken laten klanten zelf een andere limiet instellen; de les zegt daarom \"ongeveer € 100\". Wie zijn pas kwijt is, meldt dat direct aan de bank (uniforme veiligheidsregel 5).",
+   "discuss": [
+    "Waarom vraagt de automaat na een paar betalingen toch je pincode?"
+   ]
+  },
+  {
+   "id": "nep",
+   "title": "Een betaalverzoek van 1 cent",
+   "where": "woensdag 7 april 2027",
+   "intro": "Het is woensdag 7 april 2027. Ayla verkoopt haar oude fiets via Kleinemarkt (verzonnen). Een koper stuurt haar een bericht.",
+   "docs": {
+    "chat": {
+     "type": "chat",
+     "name": "Koper Rick (verzonnen)",
+     "sub": "onbekend nummer",
+     "selfName": "Ayla",
+     "messages": [
+      [
+       "m1",
+       "them",
+       "Ik wil je fiets kopen voor € 80. Ik betaal via de veilige koopservice.",
+       "20:02"
+      ],
+      [
+       "m2",
+       "them",
+       "Maak eerst 1 cent over ter controle. Dan weet ik dat je echt bent.",
+       "20:03"
+      ],
+      [
+       "m3",
+       "them",
+       "Klik hier: duinhof-betaalcheck.example/1cent",
+       "20:03"
+      ],
+      [
+       "m4",
+       "them",
+       "Snel graag, anders koop ik een andere fiets.",
+       "20:05"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Betaalverzoek: een link waarmee je iemand geld kunt betalen. Nepsite: een website die lijkt op die van je bank, maar van oplichters is."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Een betaalverzoek van iemand die je niet kent, kan nep zijn. De link gaat dan naar een nepsite die lijkt op je bank."
+     ],
+     [
+      "r2",
+      "Log nooit in via een link in een sms, mail of app. Open zelf je bank-app."
+     ],
+     [
+      "r3",
+      "Haast, een rare link en een klein bedrag \"ter controle\" zijn signalen van oplichting."
+     ],
+     [
+      "r4",
+      "Een bank vraagt nooit om geld over te maken naar een \"veilige rekening\". Zo'n rekening bestaat niet."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "signalen",
+     "short": "Signalen van nep",
+     "type": "multi",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Welke signalen van oplichting zie je in de berichten?",
+     "legend": "Tik alle signalen aan.",
+     "options": [
+      [
+       "a",
+       "1 cent ter controle"
+      ],
+      [
+       "b",
+       "Een link naar een vreemde site"
+      ],
+      [
+       "c",
+       "Een bod van € 80"
+      ],
+      [
+       "d",
+       "Haast: snel graag"
+      ]
+     ],
+     "correct": [
+      "a",
+      "b",
+      "d"
+     ],
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Zoek alle signalen.",
+     "hint": "Kijk naar het bedrag, de link en de toon.",
+     "explain": "Een klein bedrag ter controle, een rare link en haast. Dat de koper € 80 biedt, is op zich geen signaal.",
+     "sources": [
+      "fhd1cent",
+      "polBetaalverzoek"
+     ]
+    },
+    {
+     "id": "link",
+     "short": "Wat doe je met de link?",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Wat doet Ayla met de link?",
+     "options": [
+      [
+       "a",
+       "Ze klikt en logt in, het is maar 1 cent"
+      ],
+      [
+       "b",
+       "Ze klikt, maar vult alleen haar rekeningnummer in"
+      ],
+      [
+       "c",
+       "Ze klikt niet en kijkt zelf in haar bank-app"
+      ],
+      [
+       "d",
+       "Ze stuurt de link door naar haar moeder om te betalen"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2.",
+     "hint": "Waar log je wel veilig in?",
+     "explain": "Ze klikt niet. Wil de koper echt de fiets? Dan betaalt hij zelf, en ziet Ayla het geld in haar eigen bank-app.",
+     "sources": [
+      "fhd1cent",
+      "vbPhishing"
+     ]
+    },
+    {
+     "id": "veilig",
+     "short": "Veilige rekening",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Een dag later belt \"Bank Duinhof\". Ayla moet haar geld snel naar een \"veilige rekening\" overmaken. Wat klopt?",
+     "options": [
+      [
+       "a",
+       "Dit moet ze doen, want de bank belt zelf"
+      ],
+      [
+       "b",
+       "Dit is oplichting: een bank vraagt dat nooit"
+      ],
+      [
+       "c",
+       "Het mag als het nummer van de bank in beeld staat"
+      ],
+      [
+       "d",
+       "Ze maakt eerst de helft over"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Bestaat een veilige rekening bij een bank?",
+     "hint": "Denk aan de brief van kamer 1: wat vraagt een bank nooit?",
+     "explain": "Een bank vraagt nooit om geld over te maken naar een veilige rekening. Zo'n rekening bestaat niet. Ayla hangt op en belt zelf haar bank.",
+     "sources": [
+      "fhdBank",
+      "roFhd"
+     ]
+    }
+   ],
+   "digit": "1",
+   "clue": "Het 3e cijfer: hoeveel cent vraagt de nep-koper?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees bericht m2 nog eens.",
+   "clueWrong": {
+    "8": "Dat is het bod in euro. Het gaat om de cent."
+   },
+   "remember": "Geen link, geen inlog. Open zelf je bank-app. Een veilige rekening bestaat niet.",
+   "teacherNote": "Gespreksvraag: hoe kan een oplichter het nummer van je bank in beeld laten zien? Dat heet spoofing.",
+   "teacherDetail": "Bij betaalverzoekfraude vraagt een zogenaamde koper om een paar cent ter controle. De link gaat naar een nepsite; wie daar inlogt, geeft zijn gegevens aan de oplichter (Fraudehelpdesk, Ik krijg een betaalverzoek voor 1 cent). Ook de politie waarschuwt voor nep-betaalverzoeken met een link naar een nepsite (Politie, Wat is overige betaalverzoekfraude?). Bij bankhelpdeskfraude belt een oplichter, vaak met het nummer van de bank in beeld (spoofing), en vraagt om geld naar een veilige rekening over te maken. Een bank vraagt nooit om inloggegevens of pincodes en nooit om geld naar een veilige rekening te zetten (Fraudehelpdesk, Ik ben gebeld door mijn bank).",
+   "discuss": [
+    "Wat doet Ayla als ze toch op de link heeft geklikt?"
+   ]
+  },
+  {
+   "id": "geldezel",
+   "title": "Snel geld verdienen?",
+   "where": "zaterdag 15 mei 2027",
+   "intro": "Het is zaterdag 15 mei 2027. Daan ziet een bericht op social media. Hij stuurt het door naar Ayla.",
+   "docs": {
+    "post": {
+     "type": "chat",
+     "name": "Bericht op social media (verzonnen)",
+     "sub": "doorgestuurd door Daan",
+     "selfName": "Ayla",
+     "messages": [
+      [
+       "g1",
+       "them",
+       "Snel € 300 verdienen? Leen je pas en pincode 1 dag uit. Geen risico!",
+       "14:00"
+      ],
+      [
+       "g2",
+       "them",
+       "Wij zetten geld op je rekening en halen het er weer af. Jij houdt € 300.",
+       "14:00"
+      ],
+      [
+       "g3",
+       "me",
+       "Daan, dit klinkt niet goed.",
+       "14:20"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Geldezel: iemand die zijn rekening of pas laat gebruiken door criminelen. Witwassen: crimineel geld laten lijken op gewoon geld. Strafbaar: verboden door de wet."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Wie zijn rekening, pas of pincode aan een ander geeft, kan geldezel worden. Een geldezel is strafbaar."
+     ],
+     [
+      "r2",
+      "Een geldezel moet het geld vaak terugbetalen en kan een strafblad krijgen."
+     ],
+     [
+      "r3",
+      "De bank kan je rekening opzeggen en je tot 8 jaar in een fraudelijst van de banken zetten. Dan kan een bank je weigeren voor een rekening, lening of hypotheek. Een basisbankrekening kun je wel aanvragen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "watmis",
+     "short": "Wat is er mis?",
+     "type": "single",
+     "docs": [
+      "post"
+     ],
+     "prompt": "Wat is er mis met het bericht?",
+     "options": [
+      [
+       "a",
+       "Je wordt geldezel en dat is strafbaar"
+      ],
+      [
+       "b",
+       "Niets, het is maar 1 dag"
+      ],
+      [
+       "c",
+       "Je moet eerst 18 jaar zijn om mee te doen"
+      ],
+      [
+       "d",
+       "€ 300 is te weinig"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1.",
+     "hint": "Wat gebeurt er met het geld op je rekening?",
+     "explain": "Wie zijn pas en pincode uitleent, wordt geldezel. Via de rekening wordt crimineel geld witgewassen; dat is strafbaar, ook als je het had kunnen weten.",
+     "sources": [
+      "haltJong",
+      "polMules"
+     ]
+    },
+    {
+     "id": "terug",
+     "short": "Wie betaalt terug?",
+     "type": "single",
+     "docs": [
+      "post"
+     ],
+     "prompt": "Stel: Daan doet toch mee en leent zijn pas uit. De oplichters halen het geld van zijn rekening en verdwijnen. Wie moet het geld terugbetalen?",
+     "options": [
+      [
+       "a",
+       "Daan en de bank samen"
+      ],
+      [
+       "b",
+       "Niemand"
+      ],
+      [
+       "c",
+       "Daan zelf"
+      ],
+      [
+       "d",
+       "De mensen van het bericht"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2.",
+     "hint": "Op wiens rekening stond het geld?",
+     "explain": "Daan. Het geld liep via zijn rekening. Een geldezel moet het geld vaak terugbetalen en kan een strafblad krijgen.",
+     "sources": [
+      "haltJong",
+      "omGeldezel",
+      "nvbGeldezel"
+     ]
+    },
+    {
+     "id": "jaren",
+     "short": "Hoe lang in de fraudelijst",
+     "type": "number",
+     "docs": [
+      "post"
+     ],
+     "prompt": "Hoeveel jaar kan een geldezel maximaal in de fraudelijst van de banken staan?",
+     "correct": 8,
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3.",
+     "hint": "Het staat in de laatste regel.",
+     "explain": "Tot 8 jaar. Zo lang kan een bank je weigeren voor een lening of hypotheek. Een basisbankrekening kun je wel aanvragen.",
+     "sources": [
+      "jlBankfraude"
+     ],
+     "unit": "jaren"
+    }
+   ],
+   "digit": "8",
+   "clue": "Het 4e cijfer: hoeveel jaar kan een geldezel maximaal in de fraudelijst van de banken staan?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 3.",
+   "clueWrong": {
+    "4": "Lees regel 3. Hoe lang kan het maximaal zijn?"
+   },
+   "remember": "Leen nooit je pas, pincode of rekening uit. Ook niet voor 1 dag.",
+   "teacherNote": "Gespreksvraag: hoe herken je een ronselbericht? Wie kan je vertellen dat je benaderd bent? Vraag niet of iemand zelf benaderd is.",
+   "teacherDetail": "Geldezels laten hun rekening, pas of inloggegevens gebruiken door criminelen, die er geld van oplichting mee witwassen. Dat is strafbaar; geldezels kunnen een strafblad krijgen, moeten het geld vaak terugbetalen en banken kunnen hun rekening blokkeren en beëindigen (Halt, Informatieblad internetcriminaliteit voor jongeren; NVB, september 2024; Politie, december 2023). Banken kunnen een geldezel tot 8 jaar registreren in het Extern Verwijzingsregister; de duur moet per geval worden bepaald (Kifid 2022). Andere banken mogen dan een gewone rekening weigeren; een basisbankrekening kun je wel aanvragen (Juridisch Loket, Bankfraude). Uit NVB-onderzoek bleek dat bijna 1 op de 10 jongeren ooit is benaderd om geldezel te worden.",
+   "discuss": [
+    "Waarom kiezen criminelen juist jongeren als geldezel?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Welke regel van vandaag vergeet je het snelst, denk je?",
+  "Waarom zijn oplichters zo goed in haast maken?",
+  "Waarom is je rekening uitlenen geen klein dingetje?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik een link krijg om in te loggen",
+   "mijn pas kwijt is",
+   "iemand mijn pas wil lenen"
+  ],
+  "then": [
+   "open ik zelf mijn bank-app",
+   "laat ik hem meteen blokkeren",
+   "zeg ik nee en vertel ik het iemand die ik vertrouw"
+  ],
+  "within": [
+   "een minuut",
+   "een uur",
+   "een dag"
+  ]
+ },
+ "slip": {
+  "title": "Mijn bank, veilig",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Zo blokkeer ik mijn pas (app of telefoonnummer van mijn bank):",
+    "lines": 1
+   },
+   {
+    "label": "Ik log alleen in via mijn eigen bank-app:",
+    "hint": "ja / nee / ga ik doen (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Iemand die ik kan vertellen dat ik benaderd ben:",
+    "lines": 1
+   }
+  ],
+  "footer": "Hulp bij oplichting: je bank en de Fraudehelpdesk (fraudehelpdesk.nl, 088 786 73 72)."
+ },
+ "teacher": {
+  "level": "havo, vwo en mbo",
+  "audience": [
+   "Voor havo 4-5, vwo 5-6 en mbo niveau 2 tot en met 4: leerlingen die (bijna) een eigen rekening hebben. Voor het mentoruur, economie of burgerschap. Het gaat over de veiligheidsregels van de banken, contactloos betalen, nepberichten en geldezels.",
+   "De les is gecontroleerd op 4 december 2026. De bank in de les is verzonnen; de les noemt geen echte bank, betaalapp of bankmerk.",
+   "De les is nieuw en nog niet in een klas gegeven."
+  ],
+  "goal": "1. De leerling kent de veiligheidsregels: pincode en inlogcodes geheim, pas niet uitlenen, rekening checken, meteen melden. 2. De leerling weet dat contactloos betalen zonder pincode kan tot en met € 50 per keer en wat te doen als de pas kwijt is. 3. De leerling herkent signalen van een nep-betaalverzoek en weet dat een bank nooit om geld naar een veilige rekening vraagt. 4. De leerling weet wat een geldezel is en wat de gevolgen zijn.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat vraagt een bank nooit aan je? Wat is een geldezel? Vraag niet naar eigen ervaringen. Schrijf kort op het bord wat de klas al weet. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet vooraf de link in Magister. Start de les pas in het lokaal. Zeg: de mensen, de bedrijven en de bedragen zijn verzonnen. De regels zijn echt. Leerlingen werken met z'n tweeën op één scherm. Deel de papiertjes \"Mijn bank, veilig\" uit als u ze gebruikt. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 7,
+    "title": "Startcheck",
+    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 7,
+    "to": 29,
+    "title": "Escape",
+    "text": "Start de klastimer. Tweetallen spelen vier kamers en schrijven elk cijfer op. Loopt een tweetal achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 29,
+    "title": "Stop",
+    "text": "Op minuut 29 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem de hulp, ook voor wie kamer 4 niet haalde: je eigen bank en de Fraudehelpdesk (fraudehelpdesk.nl, 088 786 73 72). Al geld overgemaakt? Bel direct je bank en doe aangifte bij de politie (0900-8844). Alle tweetallen doen daarna de eindcheck."
+   },
+   {
+    "from": 29,
+    "to": 32,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+   },
+   {
+    "from": 32,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn bank, veilig",
+    "text": "Iedereen kiest zijn eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 29."
+   }
+  ],
+  "materials": [
+   "een apparaat per tweetal (laptop, Chromebook of telefoon)",
+   "pen en papier voor de cijfers",
+   "een digibord of beamer",
+   "1 papiertje \"Mijn bank, veilig\" per leerling (vooraf geprint, als u het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden gaan de antwoorden op slot: de les stuurt het tweetal terug naar de tekst en geeft het goede antwoord pas na 8 seconden vrij. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige leerlingen of hun familie zijn opgelicht of benaderd door ronselaars. Vraag niet naar eigen ervaringen. Praat alleen over Ayla en Daan.",
+   "Vertelt een leerling dat hij benaderd is of zijn pas al heeft uitgeleend? Zeg: dank dat je het zegt, we praten er straks apart over. Wijs op de mentor of zorgcoördinator. Laat de pas meteen blokkeren via de bank.",
+   "Laat leerlingen tijdens de les niet inloggen in hun eigen bank-app."
+  ],
+  "faq": [
+   {
+    "q": "Gelden de regels in de brief bij elke bank?",
+    "a": "Ja. Alle banken in Nederland gebruiken dezelfde vijf uniforme veiligheidsregels voor particulieren (Betaalvereniging Nederland). Bank Duinhof is verzonnen."
+   },
+   {
+    "q": "Is contactloos betalen veilig?",
+    "a": "Tot en met € 50 is meestal geen pincode nodig. Na opeenvolgende betalingen tot samen € 100 vraagt de automaat de pincode (PIN.NL). Een vinder kan dus niet onbeperkt betalen. De precieze grens kan per bank iets verschillen. Meld een kwijte pas direct."
+   },
+   {
+    "q": "Wat als iemand al op een nep-link heeft ingelogd?",
+    "a": "Meteen de eigen bank bellen, via het nummer op de website of de pas, niet via een nummer uit het bericht. Daarna melden bij de Fraudehelpdesk en aangifte doen bij de politie (0900-8844)."
+   },
+   {
+    "q": "Is een geldezel niet gewoon slachtoffer?",
+    "a": "Ronselaars maken misbruik van jongeren, maar wie zijn rekening of pas aan criminelen geeft, is strafbaar. Geldezels kunnen een strafblad krijgen en moeten het geld vaak terugbetalen (Halt; Openbaar Ministerie)."
+   },
+   {
+    "q": "Waarom noemt de les geen echte betaalapp?",
+    "a": "De lessen noemen geen merken van echte banken of betaaldiensten. Oplichters gebruiken alle bekende namen."
+   },
+   {
+    "q": "Krijgt Ayla de € 100 terug?",
+    "a": "Meestal wel. Betalingen die je niet zelf deed, moet de bank terugbetalen, tenzij je grof nalatig was, zoals je pincode bij je pas bewaren (BW art. 7:528 en 7:529). Meld het meteen en doe aangifte. Weigert de bank? Dien eerst een klacht in bij de bank en daarna bij Kifid. Maakte je zelf geld over naar een 'veilige rekening', dan krijg je het meestal niet terug."
+   }
+  ],
+  "closing": "Noem één regel van vandaag die je aan iemand thuis zou vertellen.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Pas uitlenen",
+     "Nee, niemand anders mag haar pas gebruiken"
+    ],
+    [
+     "1",
+     "Bank belt",
+     "Ze hangt op en belt zelf haar bank"
+    ],
+    [
+     "1",
+     "Iets klopt niet",
+     "Meteen melden bij haar bank"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**1** (alleen je rekening checken mag)"
+    ],
+    [
+     "2",
+     "Boven € 50",
+     "Ja, het is meer dan € 50"
+    ],
+    [
+     "2",
+     "Niet zelf betaald",
+     "€ 100"
+    ],
+    [
+     "2",
+     "Pas kwijt",
+     "Haar pas meteen laten blokkeren"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**5** (€ 50 is 5 tientjes)"
+    ],
+    [
+     "3",
+     "Signalen van nep",
+     "1 cent ter controle + Een link naar een vreemde site + Haast: snel graag"
+    ],
+    [
+     "3",
+     "Wat doe je met de link?",
+     "Ze klikt niet en kijkt zelf in haar bank-app"
+    ],
+    [
+     "3",
+     "Veilige rekening",
+     "Dit is oplichting: een bank vraagt dat nooit"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**1** (de koper vraagt 1 cent)"
+    ],
+    [
+     "4",
+     "Wat is er mis?",
+     "Je wordt geldezel en dat is strafbaar"
+    ],
+    [
+     "4",
+     "Wie betaalt terug?",
+     "Daan zelf"
+    ],
+    [
+     "4",
+     "Hoe lang in de fraudelijst",
+     "8"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**8** (tot 8 jaar in de fraudelijst)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**1518**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 Ophangen en zelf je bank bellen; A2 Je betaalt zonder pincode; A3 Niet klikken: een bank vraagt dit nooit; A4 Je kunt geldezel worden en dat is strafbaar. Vorm B: B1 Ophangen en zelf je bank bellen; B2 Je moet je pincode intikken; B3 Ophangen: een bank vraagt dit nooit; B4 Je kunt geldezel worden en dat is strafbaar.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "uvr": {
+   "name": "Betaalvereniging Nederland, Uniforme veiligheidsregels particulieren (2025)",
+   "url": "https://www.betaalvereniging.nl/wp-content/uploads/2025/09/Uniforme-veiligheidsregels-particulieren.pdf",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "pinContactloos": {
+   "name": "PIN.NL (Betaalvereniging Nederland), Hoe werkt contactloos betalen met een betaalpas?",
+   "url": "https://www.pin.nl/consument/contactloos-betalen-met-betaalpas-of-mobiele-telefoon/hoe-werkt-contactloos-betalen-met-een-betaalpas/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "bvContactloos": {
+   "name": "Betaalvereniging Nederland, Contactloos betalen",
+   "url": "https://www.betaalvereniging.nl/over-ons/voorlichtingsactiviteiten/contactloos-betalen/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "fhd1cent": {
+   "name": "Fraudehelpdesk, Ik krijg een betaalverzoek voor 1 cent",
+   "url": "https://www.fraudehelpdesk.nl/fraude/ik-krijg-een-betaalverzoek-voor-1-cent/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "polBetaalverzoek": {
+   "name": "Politie, Wat is overige betaalverzoekfraude?",
+   "url": "https://www.politie.nl/informatie/wat-is-overige-betaalverzoekfraude.html",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "vbPhishing": {
+   "name": "Veilig Bankieren, Phishing: alles wat u moet weten",
+   "url": "https://www.veiligbankieren.nl/fraude/phishing/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "fhdBank": {
+   "name": "Fraudehelpdesk, Ik ben gebeld door mijn bank",
+   "url": "https://www.fraudehelpdesk.nl/fraude/ik-ben-gebeld-door-mijn-bank/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "haltJong": {
+   "name": "Halt, Informatieblad internetcriminaliteit voor jongeren",
+   "url": "https://www.halt.nl/storage/uploads/a18413ca-9f02-441c-a00c-6968e123c46b/Informatieblad-internetcriminaliteit-voor-jongeren.pdf",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "haltOuders": {
+   "name": "Halt, Informatieblad internetcriminaliteit voor ouders",
+   "url": "https://www.halt.nl/storage/uploads/a18413ca-9f02-441c-a00c-6968e123c46b/Informatieblad-internetcriminaliteit-voor-ouders.pdf",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "nvbGeldezel": {
+   "name": "NVB, NVB: 7 op 10 jongeren onbekend met grote pakkans geldezels (2024)",
+   "url": "https://www.nvb.nl/nieuws-en-verhalen/nvb-7-op-10-jongeren-onbekend-met-grote-pakkans-geldezels/",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "omGeldezel": {
+   "name": "Openbaar Ministerie, Themazitting met geldezels: Beste mensen, trap er niet in! (28 januari 2022)",
+   "url": "https://www.om.nl/actueel/nieuws/2022/01/28/themazitting-met-geldezels-beste-mensen-trap-er-niet-in",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "roFhd": {
+   "name": "Rijksoverheid, Contactgids: Fraudehelpdesk",
+   "url": "https://www.rijksoverheid.nl/contact/contactgids/fraudehelpdesk",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "polMules": {
+   "name": "Politie, Aanhoudingen in 26 landen bij actie tegen money mules (5 december 2023)",
+   "url": "https://www.politie.nl/nieuws/2023/december/5/00-aanhoudingen-in-26-landen-bij-internationale-actie-tegen-money-mules.html",
+   "checked": "2026-12-04",
+   "until": "No set date"
+  },
+  "jlBankfraude": {
+   "name": "Juridisch Loket, Bankfraude (Extern Verwijzingsregister tot 8 jaar, basisbankrekening)",
+   "url": "https://www.juridischloket.nl/politie-en-justitie/justitie/bankfraude/",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  },
+  "kifid2026": {
+   "name": "Kifid, uitspraak 2026-0142 (11 februari 2026): BW art. 7:528 en 7:529, terugbetalen bij niet-toegestane betalingen",
+   "url": "https://www.kifid.nl/media/y3xhtjqs/uitspraak-2026-0142-bindend.pdf",
+   "checked": "2026-12-04",
+   "until": "Re-check before each school year"
+  }
+ },
+ "fast": {
+  "q": "Een onbekende biedt Jesse geld om zijn bankpas een dag te lenen. Wat zegt Jesse, en waarom?",
+  "a": "Jesse zegt nee. Wie zijn pas of rekening uitleent, kan geldezel worden en dat is strafbaar. Een geldezel moet het geld vaak terugbetalen en kan een strafblad krijgen."
+ }
+}

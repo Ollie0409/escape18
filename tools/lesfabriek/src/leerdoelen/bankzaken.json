@@ -1,0 +1,150 @@
+{
+ "slug": "bankzaken",
+ "titel": "Je eigen bankrekening",
+ "niveau": "havo 4 en 5, vwo 5 en 6, mbo niveau 2 tot en met 4 · Nibud-niveau 15 t/m 17 jaar, vanaf 18 de Nibud-competenties",
+ "duur": "45 minuten",
+ "gecontroleerd": "2026-12-04",
+ "past_in_samenvatting": {
+  "mentoruur": {
+   "past": true,
+   "tekst": "Kan: financiële zelfredzaamheid en veilig bankieren (Nibud, competentie 2). Mentoruur heeft geen eigen programma."
+  },
+  "economie": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "maatschappijleer": {
+   "past": false,
+   "tekst": "Geen passend onderdeel."
+  },
+  "burgerschap": {
+   "past": true,
+   "tekst": "Deels: alleen de algemene burgerschapsopdracht (WVO art. 2.2); die noemt geen geldzaken. Geen mbo-dimensie noemt bankzaken."
+  }
+ },
+ "doelen": [
+  {
+   "doel": "De veiligheidsregels kennen: pincode en inlogcodes geheim, pas niet uitlenen, rekening checken en meteen melden.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "bij- en afschrijvingen en rekeningen controleren op juistheid",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 22"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "op een veilige manier inloggen op online mijn-omgevingen (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "bij- en afschrijvingen, automatische incasso's, rekeningen en toekenningen controleren op juistheid",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 10"
+    }
+   ],
+   "past_in": [
+    {
+     "vak": "Burgerschap",
+     "onderdeel": "WVO art. 2.2 lid 1 onder b, deelnemen aan de samenleving (deels)",
+     "niveau": "havo, vwo en vmbo",
+     "bron": "burgerschapWvo",
+     "pagina": "Stb. 2021, 320, p. 5"
+    }
+   ]
+  },
+  {
+   "doel": "Weten dat contactloos betalen zonder pincode kan tot en met € 50 per keer en wat je doet als je pas kwijt is.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "betalingen doen via je eigen betaalrekening (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "op een veilige manier betalen (pinnen en contactloos) (deels)",
+     "niveau": "12 t/m 14 jaar",
+     "bron": "nibud",
+     "pagina": "p. 18"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "betaalmogelijkheden kiezen die passen bij de uitgave (pinbetaling) (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  },
+  {
+   "doel": "Signalen van een nep-betaalverzoek herkennen en weten dat een bank nooit om geld naar een veilige rekening vraagt.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "de betrouwbaarheid en veiligheid controleren van websites waar je online aankopen doet (deels)",
+     "niveau": "15 t/m 17 jaar",
+     "bron": "nibud",
+     "pagina": "p. 21"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "op de hoogte zijn van gevaren bij betalen, zoals phishing en bankrekeningfraude; weten wanneer een sms of e-mail betrouwbaar is",
+     "niveau": "12 t/m 14 jaar",
+     "bron": "nibud",
+     "pagina": "p. 18"
+    },
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "de betrouwbaarheid en veiligheid van de digitale omgeving (websites en apps) controleren (deels)",
+     "niveau": "vanaf 18 jaar",
+     "bron": "nibudCompetenties",
+     "pagina": "p. 9"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen passend vakonderdeel."
+  },
+  {
+   "doel": "Weten wat een geldezel is en wat de gevolgen zijn: strafbaar, terugbetalen en jaren geen rekening.",
+   "nibud": [
+    {
+     "competentie": "Competentie 2 De geldzaken organiseren",
+     "leerdoel": "op de hoogte zijn van gevaren bij betalen, zoals phishing, bankrekeningfraude, skimming en geldezel (deels)",
+     "niveau": "12 t/m 14 jaar",
+     "bron": "nibud",
+     "pagina": "p. 18"
+    }
+   ],
+   "past_in": [],
+   "past_in_leeg": "Geen examenprogramma noemt geldezels."
+  }
+ ],
+ "noot": "De SLO-kerndoelen burgerschap (definitieve concepten, juli 2025) gelden nog niet en straks alleen voor leerjaar 1 en 2; ze staan daarom niet op deze kaart. \"(deels)\" betekent: de bron dekt een deel van het leerdoel.",
+ "bronnen": {
+  "burgerschapWvo": {
+   "titel": "Wet voortgezet onderwijs 2020, art. 2.2 Actief burgerschap en sociale cohesie (Stb. 2021, 320)",
+   "url": "https://wetten.overheid.nl/BWBR0044212/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibud": {
+   "titel": "Nibud, Nibud-leerdoelen voor kinderen en jongeren, herziene uitgave 2023 (oktober 2023)",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudCompetenties": {
+   "titel": "Nibud, Nibud-competenties voor financiële redzaamheid, herziene uitgave 2023",
+   "url": "https://www.nibud.nl/leerdoelen-en-competenties/",
+   "gecontroleerd": "2026-12-04"
+  }
+ }
+}
