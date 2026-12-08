@@ -208,7 +208,7 @@ SCREEN = {  # kolom "wat het scherm laat zien", per rij van het lesplan (zoals i
     'Uitleg': 'Na Start de les: klascode (5 tekens), de korte link en een QR-code. Knop Projectiemodus: het bord groot, met klascode, link, QR en klok. Leerlingen zien: Klascode, dan Start.',
     'Startcheck': 'Leerlingenschermen: Startcheck, "Wat weet je al?" {N} vragen{C}, nog geen goed of fout.',
     'Escape': 'Klastimer: kies {m} min, dan Start de timer. Projectiemodus toont per kamer een richttijd. Leerlingenschermen tonen geen klok.',
-    'Stop': 'Tik op Stop de escape. Het bord toont: Tik op We stoppen, onderaan je scherm. Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar de eindcheck. Maak daarna de eindcheck en je plan.',
+    'Stop': 'Tik op Stop de escape. Het bord toont: Hebben jullie alle cijfers? Typ de code eerst in het slot. Tik daarna op We stoppen, onderaan je scherm. Niet alle cijfers? Tik dan meteen op We stoppen. Tik op Naar de eindcheck. Maak daarna de eindcheck en je plan.',
     'Eindcheck': 'Leerlingenschermen: Eindcheck, "Wat weet je nu?" Daarna het eindscherm met voor en na.',
     'Nabespreken': 'Bij Ja en minstens 3 tweetallen: Klasresultaten met "Begin bij kamer ..." Bij Nee: handopsteken. Gespreksvragen: Nabespreken per kamer.',
     'Afsluiten': 'Slotvraag onder Afsluiten. Leerlingenschermen: Mijn plan (als-dan-plan), niet verstuurd en niet bewaard.',
