@@ -1254,7 +1254,7 @@
                 "from": 0,
                 "to": 2,
                 "title": "Klassikale start",
-                "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat staat er op een loonstrook? Waar let je op bij je rooster? Schrijf kort op het bord wat de klas al weet. Zo begint iedereen met dezelfde basis. De startcheck gaat daarna snel."
+                "text": "Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen, bijvoorbeeld: Wat staat er op een loonstrook? Waar let je op bij je rooster? Schrijf kort op het bord wat de klas al weet. Zo begint iedereen met dezelfde basis. De startcheck gaat daarna snel. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
             },
             {
                 "from": 2,
@@ -1313,7 +1313,7 @@
         "care": [
             "Vraag niet wie te weinig loon krijgt. Studenten vertellen dat zelf als ze willen.",
             "Vertelt een student dat het werk niet klopt? Zeg: kom na de les even langs.",
-            "Na twee foute antwoorden laat de les het goede antwoord zien. Een tweetal kan dus doorklikken zonder te lezen. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller."
+            "Na twee foute antwoorden gaan de antwoorden op slot: de les stuurt het tweetal terug naar de tekst en geeft het goede antwoord pas na 8 seconden vrij. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller."
         ],
         "faq": [
             {

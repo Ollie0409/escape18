@@ -1,0 +1,103 @@
+{
+ "_about": "Gemeente-editie Goeree-Overflakkee (demo, niet in opdracht). Elke hulpverwijzing is op de datum bij het item opgehaald van de bron in het veld source; geen telefoonnummer of tijd staat erin die niet op die pagina stond. Bouwen: python3 tools/gemeente/edities.py build goeree-overflakkee.",
+ "edition": {
+  "edition": "goeree-overflakkee",
+  "gemeente": "Goeree-Overflakkee",
+  "website": "https://www.goeree-overflakkee.nl/",
+  "funded": false,
+  "demo": true,
+  "checked": "2026-12-08",
+  "validUntil": "2027-07-01",
+  "items": [
+   {
+    "id": "schuldhulp",
+    "for": "vanaf 18",
+    "who": "Schuldhulpverlening van de gemeente Goeree-Overflakkee",
+    "what": "Hulp bij schulden van de gemeente. Het is gratis. Je moet in Goeree-Overflakkee wonen, ouder zijn dan 18 jaar en een geldig identiteitsbewijs kunnen laten zien.",
+    "how": "Bel 14 0187 en kies 1 (Sociaalcontactpunt), of vul het aanvraagformulier voor een informatie- en adviesgesprek op de website in. Dan neemt de gemeente contact met je op. Bereikbaar van maandag tot en met vrijdag, 8.00 tot 17.00 uur.",
+    "phone": "14 0187",
+    "url": "https://www.goeree-overflakkee.nl/hulp-bij-geldzaken-en-schulden",
+    "source": "https://www.goeree-overflakkee.nl/hulp-bij-geldzaken-en-schulden",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "schuldhulpmaatje",
+    "for": "iedereen",
+    "who": "Schuldhulpmaatje Goeree-Overflakkee",
+    "what": "Vrijwilligers helpen inwoners die schulden hebben of schulden willen voorkomen.",
+    "how": "Loop binnen op het inloopspreekuur: elke eerste woensdagochtend van de maand, 10.00 tot 12.00 uur, in de bibliotheek in Middelharnis. Een afspraak is niet nodig.",
+    "url": "https://www.goeree-overflakkee.nl/schuldhulpmaatje",
+    "source": "https://www.goeree-overflakkee.nl/schuldhulpmaatje",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "startpunt-geldzaken",
+    "for": "iedereen",
+    "who": "Startpunt Geldzaken (online geldplannen)",
+    "what": "Online geldplannen voor verschillende situaties, waarmee je anoniem grip op je geld krijgt. De gemeente stelt ze beschikbaar aan inwoners.",
+    "how": "Open de website en kies het geldplan dat bij je past.",
+    "url": "https://www.goeree-overflakkee.nl/startpunt-geldzaken",
+    "source": "https://www.goeree-overflakkee.nl/startpunt-geldzaken",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "ido",
+    "for": "iedereen",
+    "who": "Informatiepunt Digitale Overheid in de bibliotheek",
+    "what": "Hulp met DigiD, toeslagen, zorg en andere zaken met de overheid op internet. Gratis, zonder afspraak en zonder lidmaatschap.",
+    "how": "Loop binnen in Middelharnis (dinsdag, woensdag en vrijdag 10.00 tot 17.00 uur, zaterdag 10.00 tot 16.00 uur), in Ouddorp (vrijdag 10.00 tot 11.00 uur) of in Oude-Tonge (vrijdag 15.00 tot 16.00 uur). Liever een bericht? Stuur een WhatsApp naar 06 36062212.",
+    "phone": "088 006 75 00",
+    "url": "https://www.goeree-overflakkee.nl/informatiepunt-digitale-overheid",
+    "source": "https://www.goeree-overflakkee.nl/informatiepunt-digitale-overheid",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "juridisch-loket",
+    "for": "iedereen",
+    "who": "Het Juridisch Loket",
+    "what": "Gratis juridisch advies voor mensen met een laag inkomen en weinig spaargeld.",
+    "how": "Bel gratis, maandag tot en met vrijdag van 9.00 tot 17.00 uur.",
+    "phone": "0800 8020",
+    "url": "https://www.juridischloket.nl/",
+    "source": "https://www.juridischloket.nl/",
+    "checked": "2026-12-08",
+    "national": true
+   }
+  ],
+  "teacherOnly": []
+ },
+ "lessons": [
+  "eerste-bijbaan-mbo",
+  "op-kamers",
+  "rekening-blijft-liggen",
+  "studiefinanciering-mbo",
+  "verzekerd"
+ ],
+ "template": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+ "local": {
+  "op-kamers": {
+   "replace": [
+    {
+     "old": "het huis van je ouders in Dorpsveen naar Zeestad.",
+     "new": "het huis van je ouders in Goeree-Overflakkee naar Zeestad."
+    },
+    {
+     "old": "Dorpsveen en Zeestad zijn verzonnen gemeenten.",
+     "new": "Zeestad is een verzonnen gemeente."
+    },
+    {
+     "old": "Bij de gemeente Dorpsveen, waar je vandaan komt",
+     "new": "Bij de gemeente Goeree-Overflakkee, waar je vandaan komt"
+    },
+    {
+     "old": ", \"rdamVerhuis\"]",
+     "new": "]",
+     "count": 2
+    }
+   ],
+   "dropSources": [
+    "rdamVerhuis"
+   ]
+  }
+ }
+}

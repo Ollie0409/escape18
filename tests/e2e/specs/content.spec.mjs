@@ -376,7 +376,7 @@ test('waarde3: toegankelijkheid, ICT en privacy and pers are linked, in the site
   expect(shells.length).toBeGreaterThan(30);
   const missing = [];
   for (const f of shells) {
-    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const pre = '../'.repeat(rel(f).split(path.sep).length - 1);
     const foot = (fs.readFileSync(f, 'utf8').match(/<footer class="foot">[\s\S]*?<\/footer>/) || [''])[0];
     for (const p of ['toegankelijkheid.html']) if (!foot.includes(`href="${pre}${p}"`)) missing.push(rel(f) + ' -> ' + p);
   }
@@ -501,7 +501,7 @@ test('audit-site: footer licence and disclaimer are correct on every Dutch page;
     if (!foot.includes('U mag de lessen gebruiken, delen en aanpassen, met naamsvermelding en onder dezelfde licentie.')) bad.push(rel(f) + ': licence line');
     if (!foot.includes('De personen, bedrijven en documenten in de lessen zijn verzonnen. Echte instanties zoals DUO en de Belastingdienst worden genoemd om de regels uit te leggen; zij werken niet mee aan Escape 18.')) bad.push(rel(f) + ': disclaimer');
     if (/Alle mensen, merken en documenten|niet commercieel|geen geld mee verdienen|niet om er geld mee te verdienen/.test(t)) bad.push(rel(f) + ': old wording');
-    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const pre = '../'.repeat(rel(f).split(path.sep).length - 1);
     const footer = (t.match(/<footer class="foot">[\s\S]*?<\/footer>/) || [''])[0];
     if (!footer.includes(`<li><a href="${pre}privacy.html">Privacy</a></li><li><a href="${pre}voorwaarden.html">Voorwaarden</a></li>`)) bad.push(rel(f) + ': Voorwaarden link next to Privacy');
   }
@@ -595,7 +595,7 @@ test('jongerenwerk: sitemap, footer link on every Dutch page, same status bar, h
   const bad = [];
   for (const f of NL_SHELLS()) {
     const t = fs.readFileSync(f, 'utf8');
-    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const pre = '../'.repeat(rel(f).split(path.sep).length - 1);
     const nav = (t.match(/<nav aria-label="Voor wie">[\s\S]*?<\/nav>/) || [''])[0];
     if (!nav.includes(`<li><a href="${pre}ouders.html">Ouders</a></li><li><a href="${pre}jongerenwerk.html">Jongerenwerk en bibliotheek</a></li>`)) bad.push(rel(f) + ': jongerenwerk footer link');
   }

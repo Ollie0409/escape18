@@ -1,0 +1,126 @@
+{
+ "_about": "Gemeente-editie Schiedam (demo, niet in opdracht). Elke hulpverwijzing is op de datum bij het item opgehaald van de bron in het veld source; geen telefoonnummer of tijd staat erin die niet op die pagina stond. Bouwen: python3 tools/gemeente/edities.py build schiedam.",
+ "edition": {
+  "edition": "schiedam",
+  "gemeente": "Schiedam",
+  "website": "https://www.schiedam.nl/",
+  "funded": false,
+  "demo": true,
+  "checked": "2026-12-08",
+  "validUntil": "2027-07-01",
+  "items": [
+   {
+    "id": "stroomopwaarts-jongeren",
+    "for": "vanaf 18",
+    "who": "Jongerenteam schuldhulp van Stroomopwaarts",
+    "what": "Gratis coaching om overzicht te krijgen over je geld, en hulp bij een schuldregeling. Voor jongeren vanaf 18 jaar die in Schiedam, Vlaardingen of Maassluis wonen.",
+    "how": "Meld je aan met het formulier op de website. Dreigt er op een bekende datum een uitzetting of afsluiting van gas, water of stroom? Bel dan 010 246 55 55 en vraag naar de jongerenconsulenten schuldhulpverlening.",
+    "phone": "010 246 55 55",
+    "url": "https://www.stroomopwaarts.nl/inwoners/schulden/jongeren-en-schulden",
+    "source": "https://www.stroomopwaarts.nl/inwoners/schulden/jongeren-en-schulden",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "geldzorgen",
+    "for": "iedereen",
+    "who": "Pagina Geldzorgen van de gemeente Schiedam",
+    "what": "Hulp als je moeite hebt om rond te komen, onder meer bij inkomen en werk, zorgkosten en het invullen van formulieren.",
+    "how": "Lees de pagina op de website. Vragen? Bel de gemeente.",
+    "phone": "14 010",
+    "url": "https://www.schiedam.nl/geldzorgen",
+    "source": "https://www.schiedam.nl/geldzorgen",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "wot",
+    "for": "iedereen",
+    "who": "Wijkondersteuningsteam (WOT) Schiedam",
+    "what": "Hulp bij vragen over geld, opvoeden, school, wonen en meer. Je betaalt er niets voor.",
+    "how": "Bel maandag tot en met vrijdag van 8.30 tot 17.00 uur.",
+    "phone": "010 316 00 99",
+    "url": "https://www.wotschiedam.nl/",
+    "source": "https://www.wotschiedam.nl/ en https://www.schiedam.nl/achttien-worden",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "ido",
+    "for": "iedereen",
+    "who": "Informatiepunt Digitale Overheid in de bibliotheek",
+    "what": "Hulp met DigiD, zorgtoeslag en andere zaken met de overheid op internet. Gratis.",
+    "how": "Loop binnen zonder afspraak in Bibliotheek Schiedam in de Korenbeurs. Er zijn ook wekelijks inloopmomenten in wijken. De tijden staan op de website van de bibliotheek. Vragen? Bel de gemeente.",
+    "phone": "14 010",
+    "url": "https://www.schiedam.nl/a-tot-z/informatiepunt-digitale-overheid",
+    "source": "https://www.schiedam.nl/a-tot-z/informatiepunt-digitale-overheid",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "jit",
+    "for": "iedereen",
+    "who": "JIT Schiedam, voor jongeren van 12 tot 23 jaar",
+    "what": "Een plek voor jongeren in Schiedam. Stroomopwaarts noemt JIT als hulp voor jongeren met geldzorgen.",
+    "how": "Kijk op de website voor het aanbod en de contactgegevens.",
+    "url": "https://www.dock.nl/schiedam/jongeren/",
+    "source": "https://www.stroomopwaarts.nl/inwoners/schulden/jongeren-en-schulden en https://www.dock.nl/schiedam/jongeren/",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "achttien-worden",
+    "for": "tot 18",
+    "who": "Pagina 'Achttien worden' van de gemeente Schiedam",
+    "what": "Een overzicht van wat je regelt rond je 18e: DigiD, zorgverzekering, zorgtoeslag, studiefinanciering en een bankrekening. Voor hulp bij geldzaken verwijst de pagina naar het WOT.",
+    "how": "Lees de pagina op de website. Vragen? Bel de gemeente.",
+    "phone": "14 010",
+    "url": "https://www.schiedam.nl/achttien-worden",
+    "source": "https://www.schiedam.nl/achttien-worden",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "juridisch-loket",
+    "for": "iedereen",
+    "who": "Het Juridisch Loket",
+    "what": "Gratis juridisch advies voor mensen met een laag inkomen en weinig spaargeld.",
+    "how": "Bel gratis, maandag tot en met vrijdag van 9.00 tot 17.00 uur.",
+    "phone": "0800 8020",
+    "url": "https://www.juridischloket.nl/",
+    "source": "https://www.juridischloket.nl/",
+    "checked": "2026-12-08",
+    "national": true
+   }
+  ],
+  "teacherOnly": []
+ },
+ "lessons": [
+  "eerste-bijbaan-mbo",
+  "op-kamers",
+  "rekening-blijft-liggen",
+  "studiefinanciering-mbo",
+  "verzekerd"
+ ],
+ "template": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+ "local": {
+  "op-kamers": {
+   "replace": [
+    {
+     "old": "het huis van je ouders in Dorpsveen naar Zeestad.",
+     "new": "het huis van je ouders in Schiedam naar Zeestad."
+    },
+    {
+     "old": "Dorpsveen en Zeestad zijn verzonnen gemeenten.",
+     "new": "Zeestad is een verzonnen gemeente."
+    },
+    {
+     "old": "Bij de gemeente Dorpsveen, waar je vandaan komt",
+     "new": "Bij de gemeente Schiedam, waar je vandaan komt"
+    },
+    {
+     "old": ", \"rdamVerhuis\"]",
+     "new": "]",
+     "count": 2
+    }
+   ],
+   "dropSources": [
+    "rdamVerhuis"
+   ]
+  }
+ }
+}

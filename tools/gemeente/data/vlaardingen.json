@@ -1,0 +1,127 @@
+{
+ "_about": "Gemeente-editie Vlaardingen (demo, niet in opdracht). Elke hulpverwijzing is op de datum bij het item opgehaald van de bron in het veld source; geen telefoonnummer of tijd staat erin die niet op die pagina stond. Bouwen: python3 tools/gemeente/edities.py build vlaardingen.",
+ "edition": {
+  "edition": "vlaardingen",
+  "gemeente": "Vlaardingen",
+  "website": "https://www.vlaardingen.nl/",
+  "funded": false,
+  "demo": true,
+  "checked": "2026-12-08",
+  "validUntil": "2027-07-01",
+  "items": [
+   {
+    "id": "werk-inkomen-schuldhulp",
+    "for": "iedereen",
+    "who": "Werk, inkomen en schuldhulpverlening van de gemeente Vlaardingen",
+    "what": "Stroomopwaarts helpt inwoners van Vlaardingen met tijdelijk inkomen, werk, schulden en extra hulp bij een laag inkomen.",
+    "how": "Bel de gemeente, maandag tot en met vrijdag van 8.00 tot 17.00 uur, of stuur een WhatsApp naar 06 30 81 54 13. De gemeente werkt alleen op afspraak.",
+    "phone": "010 248 4000",
+    "url": "https://www.vlaardingen.nl/Onderwerpen/Werk_en_inkomen/Werk_inkomen_en_schuldhulpverlening",
+    "source": "https://www.vlaardingen.nl/Onderwerpen/Werk_en_inkomen/Werk_inkomen_en_schuldhulpverlening",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "stroomopwaarts-jongeren",
+    "for": "vanaf 18",
+    "who": "Jongerenteam schuldhulp van Stroomopwaarts",
+    "what": "Gratis coaching om overzicht te krijgen over je geld, en hulp bij een schuldregeling. Voor jongeren vanaf 18 jaar die in Schiedam, Vlaardingen of Maassluis wonen.",
+    "how": "Meld je aan met het formulier op de website. Dreigt er op een bekende datum een uitzetting of afsluiting van gas, water of stroom? Bel dan 010 246 55 55 en vraag naar de jongerenconsulenten schuldhulpverlening.",
+    "phone": "010 246 55 55",
+    "url": "https://www.stroomopwaarts.nl/inwoners/schulden/jongeren-en-schulden",
+    "source": "https://www.stroomopwaarts.nl/inwoners/schulden/jongeren-en-schulden",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "wijkteams",
+    "for": "iedereen",
+    "who": "Wijkteams Vlaardingen",
+    "what": "Hulp bij vragen over zorg, opvoeden, relaties en geld. Voor jongeren tot 18 jaar werkt Mevis, voor volwassenen Minters.",
+    "how": "Kom langs of bel.",
+    "phone": "010 473 10 33",
+    "url": "https://www.wijkteamsvlaardingen.nl/",
+    "source": "https://www.wijkteamsvlaardingen.nl/ en https://www.vlaardingen.nl/Onderwerpen/Onderwijs_en_opgroeien/18_jaar",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "ido",
+    "for": "iedereen",
+    "who": "Informatiepunt Digitale Overheid in de bibliotheek",
+    "what": "Hulp met zaken met de overheid op internet, zoals DigiD en het invullen van online formulieren.",
+    "how": "Loop binnen: Bibliotheek Centrum dinsdag 11.00 tot 13.00 uur en donderdag 14.00 tot 16.00 uur, Bibliotheek Holy woensdag 11.00 tot 13.00 uur, Bibliotheek Westwijk woensdag 14.00 tot 16.00 uur, Buurtpunt Ambacht maandag 10.00 tot 12.00 uur.",
+    "phone": "010 248 4000",
+    "url": "https://www.vlaardingen.nl/Onderwerpen/Zorg_en_ondersteuning/Informatiepunt_Digitale_Overheid_IDO",
+    "source": "https://www.vlaardingen.nl/Onderwerpen/Zorg_en_ondersteuning/Informatiepunt_Digitale_Overheid_IDO",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "schuldhulpmaatje",
+    "for": "iedereen",
+    "who": "Schuldhulpmaatje Vlaardingen",
+    "what": "Gratis hulp van getrainde vrijwilligers bij geldproblemen en schulden, zonder oordeel.",
+    "how": "Vul het hulpformulier op de website in of bel gratis. Een coördinator neemt contact met je op en koppelt je aan een maatje.",
+    "phone": "071 2000 100",
+    "url": "https://www.schuldhulpmaatje.nl/vlaardingen",
+    "source": "https://www.schuldhulpmaatje.nl/vlaardingen",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "achttien-worden",
+    "for": "tot 18",
+    "who": "Pagina '18 jaar' van de gemeente Vlaardingen",
+    "what": "Wat je regelt als je 18 wordt: studiefinanciering, een bankrekening, een zorgverzekering, zorgtoeslag en huurtoeslag, en inschrijven voor een huurwoning.",
+    "how": "Lees de pagina op de website. Vragen? Bel de gemeente.",
+    "phone": "010 248 4000",
+    "url": "https://www.vlaardingen.nl/Onderwerpen/Onderwijs_en_opgroeien/18_jaar",
+    "source": "https://www.vlaardingen.nl/Onderwerpen/Onderwijs_en_opgroeien/18_jaar",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "juridisch-loket",
+    "for": "iedereen",
+    "who": "Het Juridisch Loket",
+    "what": "Gratis juridisch advies voor mensen met een laag inkomen en weinig spaargeld.",
+    "how": "Bel gratis, maandag tot en met vrijdag van 9.00 tot 17.00 uur.",
+    "phone": "0800 8020",
+    "url": "https://www.juridischloket.nl/",
+    "source": "https://www.juridischloket.nl/",
+    "checked": "2026-12-08",
+    "national": true
+   }
+  ],
+  "teacherOnly": []
+ },
+ "lessons": [
+  "eerste-bijbaan-mbo",
+  "op-kamers",
+  "rekening-blijft-liggen",
+  "studiefinanciering-mbo",
+  "verzekerd"
+ ],
+ "template": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+ "local": {
+  "op-kamers": {
+   "replace": [
+    {
+     "old": "het huis van je ouders in Dorpsveen naar Zeestad.",
+     "new": "het huis van je ouders in Vlaardingen naar Zeestad."
+    },
+    {
+     "old": "Dorpsveen en Zeestad zijn verzonnen gemeenten.",
+     "new": "Zeestad is een verzonnen gemeente."
+    },
+    {
+     "old": "Bij de gemeente Dorpsveen, waar je vandaan komt",
+     "new": "Bij de gemeente Vlaardingen, waar je vandaan komt"
+    },
+    {
+     "old": ", \"rdamVerhuis\"]",
+     "new": "]",
+     "count": 2
+    }
+   ],
+   "dropSources": [
+    "rdamVerhuis"
+   ]
+  }
+ }
+}
