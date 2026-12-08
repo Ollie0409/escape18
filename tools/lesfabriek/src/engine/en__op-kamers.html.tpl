@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-AUuSRP4MKzjS/jwi+8Ftp8CGtGXqsIijatAgjEVJIyw=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-ihgHPMVNXsZ8clXR4x2fVQRcjF4XtXthWBuy3RQirOk=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -363,6 +363,8 @@ details.t-secret[open]{border:2px solid var(--stop);border-radius:14px;padding:4
 .t-timer .btn.t-stopbtn{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
 .t-timer .btn.t-stopbtn[aria-pressed="true"]{background:transparent;color:inherit;border-color:currentColor}
 .esc-timeup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--teal-soft);border:2px solid var(--teal);border-radius:14px;padding:12px 16px;font-size:17px}
+.esc-stophint{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--teal-soft);border-radius:12px;padding:8px 14px;margin-top:10px;font-size:16px}
+.esc-stophint p{margin:0}
 .esc-stopbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 12px;color:var(--muted);font-size:14.5px;border-top:1px solid var(--line);padding-top:12px}
 details.esc-recap{border:1px solid var(--line);border-radius:12px;padding:6px 12px 10px;background:var(--sunk)}
 details.esc-recap summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
@@ -386,7 +388,7 @@ details.esc-recap dd{margin:0;font-weight:700;overflow-wrap:anywhere}
   .t-join .big{font-size:40px}
   .t-clock{font-size:180px}
 }
-@media print{.esc-stopbar,.esc-timeup{display:none!important}}
+@media print{.esc-stopbar,.esc-timeup,.esc-stophint{display:none!important}}
 /* Rule box ("Regels"): the room's rules next to every question. Not a document: no paper look, a teal frame and a "!" mark. */
 .esc-rules-box{background:var(--teal-soft);border:2px solid var(--teal);border-radius:12px;padding:10px 14px 12px;min-width:0;overflow-wrap:anywhere}
 .esc-rules-h{margin:0 0 6px;display:flex;align-items:center;gap:8px;font:700 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
@@ -814,8 +816,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     keyWarn: 'Niet tonen op het bord', keyWarnLong: 'Niet tonen op het bord. Open dit alleen op uw eigen scherm, of als het bord uit staat.', allAnswersH: 'Alle antwoorden en de code van het slot',
     formN: f => 'Vorm ' + f, perRoomH: 'Per kamer: kern en antwoorden', rcLegend: 'Kleur per kamer op de leerlingschermen (de balk boven de kamer), zodat u van afstand ziet in welke kamer een tweetal is:', rcItem: (n, c) => `Kamer ${n} ${c}`, rcNames: ['groen', 'blauw', 'paars', 'oranje'], withinCard: w => `Dat doe ik binnen ${w}.`,
     stopBtn: 'Stop de escape', stopUndo: 'Verder met de escape', stopH: 'De escape is gestopt',
-    stopBoard: ['Tik op We stoppen, onderaan je scherm.', 'Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar de eindcheck.', 'Maak daarna de eindcheck en je plan.'],
-    stopBoardNoCheck: ['Tik op We stoppen, onderaan je scherm.', 'Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar het eindscherm.', 'Maak daarna je plan.'],
+    stopBoard: ['Hebben jullie alle cijfers? Typ de code eerst in het slot.', 'Tik daarna op We stoppen, onderaan je scherm. Niet alle cijfers? Tik dan meteen op We stoppen.', 'Tik op Naar de eindcheck. Maak daarna de eindcheck en je plan.'],
+    stopBoardNoCheck: ['Hebben jullie alle cijfers? Typ de code eerst in het slot.', 'Tik daarna op We stoppen, onderaan je scherm. Niet alle cijfers? Tik dan meteen op We stoppen.', 'Tik op Naar het eindscherm. Maak daarna je plan.'],
     stopTeacher: 'Lees de code van het slot niet voor, anders kan een volgende klas het slot openen zonder te spelen.',
     weStop: 'We stoppen', weStopAsk: 'Zegt je docent dat de tijd om is?', weStopSure: 'Weet je het zeker? Je docent zegt wanneer je stopt.', weStopYes: 'Ja, we stoppen', weStopNo: 'Nee, we gaan door', timeUp: 'De tijd is om.', timeUpText: 'Rustig afronden. Tik op We stoppen als je docent dat zegt.',
     pStopH: 'Jullie stoppen met de escape', pStopLead: 'Goed gewerkt! Hebben jullie alle cijfers van het slot? Typ ze dan hieronder.',
@@ -860,7 +862,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       ['paper', 'Geen internet of geen laptops', ['Wie de les al open heeft, speelt gewoon door. Laat ze de pagina niet verversen.', 'Geen laptops? Print Kamers op papier (leerlingen), één per tweetal. Print Antwoorden (docent) één keer voor uzelf. Op papier wordt niets verstuurd.', 'Op papier is er geen tip bij een fout antwoord. Loop rond en help waar het nodig is.']],
       ['ready', 'Een tweetal is al klaar', ['Laat het de vraag Snel klaar? op het eindscherm doen. Het antwoord staat bij Antwoorden.', 'Daarna bespreekt het de vragen onder Praat erover met je buur en vult het alvast het papiertje in.', 'Laat het geen ander tweetal voorzeggen.']],
       ['timer', 'Timer kwijt of scherm dicht', ['Open het docentenscherm opnieuw met dezelfde link. Binnen 3 uur staan dezelfde klascode en een lopende timer er nog.', 'Tik niet op Nieuwe klascode.', 'Telt de timer niet meer? Zet hem opnieuw op de tijd die nog over is.']],
-      ['typo', 'Een tweetal typte de klascode verkeerd', ['Na Start ziet het tweetal de klascode op zijn scherm. Laat het die vergelijken met het bord.', 'Een tikfout geeft geen melding: de les werkt gewoon, maar de antwoorden tellen niet mee in de klasresultaten.', 'De klascode heeft geen letter O en geen cijfer 0. Typ hem in hoofdletters zonder spaties.']],
+      ['typo', 'Een tweetal typte de klascode verkeerd', ['Voor Start staat de klascode op het startscherm. Laat het tweetal die vergelijken met het bord. Na Start is de klascode niet meer te zien.', 'Een tikfout geeft geen melding: de les werkt gewoon, maar de antwoorden tellen niet mee in de klasresultaten.', 'De klascode heeft geen letter O en geen cijfer 0. Typ hem in hoofdletters zonder spaties.']],
       ['stuck', 'Een tweetal zit vast', ['Wijs op de knop Hint bij de vraag.', 'Fout? Het tweetal krijgt een tip, ziet waar het antwoord staat en mag het nog een keer proberen. Is het dan weer fout, dan leest het eerst de plek waar het staat; na 8 seconden kan het het goede antwoord zien, met uitleg.', 'Zet de antwoorden niet op het bord. Ze staan op uw geprinte antwoordblad.']],
       ['lock', 'Het slot gaat niet open', ['Het slot zegt dat het nog niet opengaat. Kijk of de cijfers in de volgorde van de kamers staan.', 'Na drie foute codes laat het slot per kamer het cijfer zien.']]],
     projBtn: 'Projectiemodus', projBack: 'Terug naar het docentenscherm', projEyebrow: m => `Projectiemodus · ${m} minuten`,
@@ -892,7 +894,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       teachersLead: 'Open een les met de docentlink (die eindigt op #docent). Daar vind je het lesplan, een klascode met QR-code, een klastimer, een antwoordblad om te printen en vragen voor het nabespreken.',
       steps: [['2 min', 'Klassikale start', 'Laat de tweetallen hun apparaat alvast aanzetten. Daarna gaat het scherm even dicht. Stel de klas een of twee open vragen over het onderwerp. Schrijf kort op het bord wat de klas al weet.'], ['2 min', 'Uitleg en inloggen', 'Zet het docentenscherm op het bord. Leerlingen openen de korte link of scannen de QR-code. Ze werken met z\'n tweeën op één scherm.'], ['2 min', 'Startcheck', 'Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp. Ze zien nog niet wat goed is.'],
         ['22 min', 'Escape', 'Start de klastimer. Tweetallen lossen de kamers op en schrijven per kamer een cijfer op. Met alle cijfers openen ze het slot.'],
-        ['minuut 28', 'Stop', 'Tik op Stop de escape. Iedereen stopt, ook wie nog niet klaar is. Lees de code van het slot niet voor. Tweetallen tikken op We stoppen.'],
+        ['minuut 28', 'Stop', 'Tik op Stop de escape. Iedereen stopt, ook wie nog niet klaar is. Lees de code van het slot niet voor. Tweetallen met alle cijfers typen de code eerst in het slot en tikken dan op We stoppen.'],
         ['3 min', 'Eindcheck', 'Andere vragen over dezelfde regels. Elk tweetal ziet wat het goed had, voor en na.'],
         ['8 min', 'Nabespreken', 'Begin bij de kamer die het lastigst was. Op het docentenscherm staan gespreksvragen en de antwoorden.'], ['5 min', 'Afsluiten', 'Laat twee of drie leerlingen hun als-dan-plan hardop zeggen. Stel daarna de slotvraag en vul het korte feedbackformulier in.'],
         ['1 min', 'Reserve', 'Voor inloggen dat uitloopt, of een gesprek dat langer duurt.']],
@@ -1006,8 +1008,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     keyWarn: 'Do not show on the board', keyWarnLong: 'Do not show on the board. Only open this on your own screen, or when the board is off.', allAnswersH: 'All answers and the lock code',
     formN: f => 'Form ' + f, perRoomH: 'Per room: key point and answers', rcLegend: 'Colour per room on the pupil screens (the bar above the room), so you can see from a distance which room a pair is in:', rcItem: (n, c) => `Room ${n} ${c}`, rcNames: ['green', 'blue', 'purple', 'orange'], withinCard: w => `I will do that within ${w}.`,
     stopBtn: 'Stop the escape', stopUndo: 'Go on with the escape', stopH: 'The escape has stopped',
-    stopBoard: ['Tap We stop, at the bottom of your screen.', 'Do you have all the digits? Type them in. If not: tap Go to the end check.', 'Then do the end check and your plan.'],
-    stopBoardNoCheck: ['Tap We stop, at the bottom of your screen.', 'Do you have all the digits? Type them in. If not: tap Go to the end screen.', 'Then make your plan.'],
+    stopBoard: ['Do you have all the digits? First type the code into the lock.', 'Then tap We stop, at the bottom of your screen. Not all the digits? Then tap We stop right away.', 'Tap Go to the end check. Then do the end check and your plan.'],
+    stopBoardNoCheck: ['Do you have all the digits? First type the code into the lock.', 'Then tap We stop, at the bottom of your screen. Not all the digits? Then tap We stop right away.', 'Tap Go to the end screen. Then make your plan.'],
     stopTeacher: 'Do not read out the code of the lock, or a next class can open the lock without playing.',
     weStop: 'We stop', weStopAsk: 'Does your teacher say time is up?', weStopSure: 'Are you sure? Your teacher says when you stop.', weStopYes: 'Yes, we stop', weStopNo: 'No, we go on', timeUp: 'Time is up.', timeUpText: 'Finish calmly. Tap We stop when your teacher says so.',
     pStopH: 'You stop the escape', pStopLead: 'Well done! Do you have all the digits of the lock? Then type them below.',
@@ -1077,7 +1079,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       teachersLead: 'Open a lesson with the teacher link (it ends in #docent). There you find the lesson plan, a class code with a QR code, a class timer, an answer sheet to print and questions for the discussion.',
       steps: [['2 min', 'Whole-class start', 'Pairs switch their device on, then close the screen for a moment. Ask the class one or two open questions about the topic. Write on the board what the class already knows.'], ['2 min', 'Explain and log in', 'Put the teacher screen on the board. Pupils open the short link or scan the QR code. They work in pairs on one screen.'], ['2 min', 'Start check', 'Each pair answers four questions and one control question on another topic. They do not see yet what is right.'],
         ['22 min', 'Escape', 'Start the class timer. Pairs solve the rooms and write down a digit per room. With all the digits they open the lock.'],
-        ['minute 28', 'Stop', 'Tap Stop de escape. Everyone stops, also pairs that are not done. Do not read out the code of the lock. Pairs tap We stoppen.'],
+        ['minute 28', 'Stop', 'Tap Stop de escape. Everyone stops, also pairs that are not done. Do not read out the code of the lock. Pairs with all digits first type the code into the lock, then tap We stoppen.'],
         ['3 min', 'End check', 'Other questions on the same rules. Each pair sees what it got right, before and after.'],
         ['8 min', 'Discussion', 'Start with the room that was hardest. The teacher screen has discussion questions and the answers.'], ['5 min', 'Closing', 'Ask two or three pupils to say their if-then plan out loud. Then ask the closing question and fill in the short feedback form.'],
         ['1 min', 'Buffer', 'For logging in that takes longer, or a talk that runs over.']],
@@ -1207,6 +1209,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
 
   let mem = [], timer = 0, wired = false, busy = false, fails = 0, nextAt = 0, retryT = 0;
+  const SEND_MS = 15000; // one send waits at most 15 s for a reply
   const BACKOFF = [15000, 30000, 60000]; // after 1, 2, 3 and more failed sends in a row
   const eidOk = v => typeof v === 'string' && /^[a-z0-9]{8}$/.test(v);
   const newEid = () => rand(8, 'abcdefghijklmnopqrstuvwxyz0123456789');
@@ -1240,7 +1243,10 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (Date.now() < nextAt) return; // waiting after a failed send (backoff)
     const batch = mem.slice(0, MAX_BATCH), ids = new Set(batch.map(x => x.eid)), json = JSON.stringify(batch.map(outOf));
     busy = true;
+    // A reply that never comes (pilot day 8 Dec 2026): after SEND_MS the request is aborted and counts as failed, so busy is released and the queue retries later.
+    let settled = false, killT = 0, ctrl = null;
     const done = ok => {
+      if (settled) return; settled = true; g.clearTimeout(killT);
       busy = false; lastOk = ok; try { g.dispatchEvent(new g.Event('e18log')); } catch (e) { /* no events */ } // E18-P1: the Delen status line
       if (ok) { mem = mem.filter(x => !ids.has(x.eid)); save(); fails = 0; nextAt = 0; if (mem.length) g.setTimeout(flush, 0); return; }
       const wait = BACKOFF[Math.min(fails, BACKOFF.length - 1)]; fails++; nextAt = Date.now() + wait;
@@ -1248,7 +1254,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     };
     // keepalive has a 64 kB budget per page; a larger batch goes without it rather than being refused.
     let p = null, small = true; try { small = new Blob([json]).size <= 60000; } catch (e) { /* no Blob: assume small */ }
-    try { p = typeof g.fetch === 'function' ? g.fetch(url, { method: 'POST', mode: 'cors', credentials: 'omit', keepalive: small, headers: { 'Content-Type': 'text/plain' }, body: json }) : null; } catch (e) { p = null; }
+    try { ctrl = typeof g.AbortController === 'function' ? new g.AbortController() : null; } catch (e) { ctrl = null; }
+    killT = g.setTimeout(() => { try { if (ctrl) ctrl.abort(); } catch (e) { /* nothing to abort */ } done(false); }, SEND_MS);
+    try { p = typeof g.fetch === 'function' ? g.fetch(url, { method: 'POST', mode: 'cors', credentials: 'omit', keepalive: small, headers: { 'Content-Type': 'text/plain' }, body: json, signal: ctrl ? ctrl.signal : undefined }) : null; } catch (e) { p = null; }
     if (!p || typeof p.then !== 'function') { done(false); return; }
     p.then(r => (r && r.ok ? r.json() : null)).then(j => done(!!(j && j.ok === true)), () => done(false));
   }
@@ -1518,11 +1526,12 @@ window.E18_LESSON=@@E18_LESSON@@;
   // One record per lesson in sessionStorage and in localStorage (60 minutes), every access in try/catch (private mode: memory only, as before).
   // Kept: the view, the room and question, the answer state of the open question, hints and time penalty, digits found, the start and end check,
   // the lock tries, the class code and the session id (so a restored pair logs on under the same session and is never counted twice).
-  // Never kept: names (there are none), the if-then plan, the plan-slip inputs and the circling gate tap. The end screen is not kept: a
-  // finished run is cleared, so the next pair on the same device starts clean.
+  // Never kept: names (there are none), the if-then plan, the plan-slip inputs and the circling gate tap. The end screen is kept in sessionStorage only
+  // (pilot day 8 Dec 2026: a reload on the end screen lost the klasstrook hand-raise), so a reload in the same tab brings it back; a new tab or the
+  // next pair on the same device starts clean (the localStorage record of a finished run is cleared).
   const RUN_LS = 'e18-run-' + RAW.slug, RUN_TTL = 60 * 60 * 1000; // 60 minutes (review 1 Dec 2026, R9): a shared device is clean by the next lesson period
   const RUN_FP = RAW.rooms.map(R => R.id + ':' + R.questions.length + ':' + String(R.digit).length).join('|') + '/' + (RAW.check ? (RAW.check.A ? 'AB' : 'Q') : '-');
-  const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop'];
+  const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'win'];
   let runSaved = '';
   function freshRun() {
     return { session: LOG.newSession(), klas: S.klas || 'GEEN', forms: ['A', hasB() ? 'B' : 'A'],
@@ -1535,22 +1544,23 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (x.clue) delete x.clue.gate;
     return { view: S.view, phase: S.phase, lang, klas: S.klas, run: x };
   }
-  function store(key, val) { // val null: remove
+  function store(key, val, sessionOnly) { // val null: remove
     try { if (val == null) sessionStorage.removeItem('e18-' + RAW.slug + '-run'); else sessionStorage.setItem('e18-' + RAW.slug + '-run', val); } catch (e) { /* blocked: memory only */ }
-    try { if (val == null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch (e) { /* blocked or full */ }
+    try { if (val == null || sessionOnly) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch (e) { /* blocked or full */ }
   }
   function saveRun() {
     const d = runSnap(); if (!d) return;
     const json = JSON.stringify(d); if (json === runSaved) return; // unchanged: no write (a tap that changes nothing stores nothing)
-    runSaved = json; store(RUN_LS, JSON.stringify({ v: 1, fp: RUN_FP, at: now(), d }));
+    runSaved = json; store(RUN_LS, JSON.stringify({ v: 1, fp: RUN_FP, at: now(), d }), d.view === 'win');
   }
   function clearRun() { runSaved = ''; S.resume = null; store(RUN_LS, null); }
   function loadRun() {
     let seen = false;
     const read = get => { try { const v = get(); if (v != null) seen = true; return JSON.parse(v || 'null'); } catch (e) { return null; } };
-    for (const x of [read(() => sessionStorage.getItem('e18-' + RAW.slug + '-run')), read(() => localStorage.getItem(RUN_LS))]) {
+    for (const [xi, x] of [read(() => sessionStorage.getItem('e18-' + RAW.slug + '-run')), read(() => localStorage.getItem(RUN_LS))].entries()) {
       if (!x || typeof x !== 'object' || x.v !== 1 || x.fp !== RUN_FP || !(now() - x.at < RUN_TTL && x.at <= now() + 60000)) continue;
       const d = x.d, r = d && d.run;
+      if (d && d.view === 'win' && xi === 1) continue; // the end screen comes back from this tab only (sessionStorage)
       if (LOG.validCode(urlCode) && (!d || d.klas !== urlCode)) continue; // R9: a link with another class code (the next class) is not this pair's run
       if (!r || typeof r !== 'object' || !SAVE_VIEWS.includes(d.view) || !/^[A-Za-z0-9]{10}$/.test(r.session || '')) continue;
       if (!(Number.isInteger(r.ri) && r.ri >= 0 && r.ri < RAW.rooms.length && Number.isInteger(r.qi) && r.qi >= 0 && r.qi < RAW.rooms[r.ri].questions.length)) continue;
@@ -1692,8 +1702,12 @@ window.E18_LESSON=@@E18_LESSON@@;
     const hideD = r.lockTries < 3; // E18-P1 (R5 1a): a tick per room, no digits in the bar until three wrong codes; the pair writes the digits down
     const slots = L.rooms.map((x, i) => `<li class="${r.digits[i] != null ? 'set' : ''}">${r.digits[i] != null ? (hideD ? `<span class="sr">${t('gotDigit')}</span><span aria-hidden="true">✓</span>` : esc(r.digits[i])) : `<span class="sr">${t('notYet')}</span>?`}</li>`).join('');
     return `<header class="esc-hud"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? ' · ' + esc(R.where) : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>
-      <ol class="esc-slots" aria-label="${t('digitsLabel')}">${slots}</ol></header>${r.timeUp && S.view !== 'stop' ? timeUpHtml() : ''}`;
+      <ol class="esc-slots" aria-label="${t('digitsLabel')}">${slots}</ol></header>${r.timeUp && S.view !== 'stop' ? timeUpHtml() : stopHintOn() ? stopHintHtml() : ''}`;
   }
+  // Stop window (pilot day 8 Dec 2026): from five minutes before the escape time (the default timer, or the one in the link) a short line with the button We stoppen
+  // sits under the header, so a pair finds it without scrolling to the bar at the bottom. It disappears when the timeUp notice takes over.
+  const stopHintOn = () => { const r = S.run; return !!(r && r.t0 && !r.timeUp && ESCAPE_VIEWS.includes(S.view) && elapsed() >= (LIMIT_MIN - 5) * 60); };
+  const stopHintHtml = () => `<div class="esc-stophint" id="stophint"><p>${t('weStopAsk')}</p><button class="btn small" data-act="we-stop" data-bar="1" id="westoptop">${t('weStop')}</button></div>`;
   const timeUpHtml = () => `<div class="esc-timeup" role="status" id="timeup"><p><b>${t('timeUp')}</b> ${t('timeUpText')}</p><button class="btn" data-act="we-stop">${t('weStop')}</button></div>`;
   // Always under the escape views: the teacher may stop the escape before the escape time is up.
   // Early in the escape (real time since the first room, not shown, before the escape time minus 5 minutes) the bar first asks "Weet je het zeker?", so a hasty pair does not stop at minute 2.
@@ -2583,7 +2597,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (S.view === 'teacher' && T.qs.run) { const q = document.getElementById('qstime'); if (q) q.textContent = mmss(qsMs() / 1000); }
     if (S.run && S.run.t0 && ESCAPE_VIEWS.includes(S.view)) {
       // Calm notice once the escape time is over (real time since the first room); no re-render, so typed input and focus stay.
-      if (TIME_IN_LINK && !S.run.timeUp && elapsed() >= LIMIT_MIN * 60) { /* E18-P1 (R3 F-06): only when the link carries the teacher's timer */ S.run.timeUp = true; const h = app.querySelector('.esc-hud'); if (h && !document.getElementById('timeup')) h.insertAdjacentHTML('afterend', timeUpHtml()); }
+      if (TIME_IN_LINK && !S.run.timeUp && elapsed() >= LIMIT_MIN * 60) { /* E18-P1 (R3 F-06): only when the link carries the teacher's timer */ S.run.timeUp = true; const h = app.querySelector('.esc-hud'); const o = document.getElementById('stophint'); if (o) o.remove(); if (h && !document.getElementById('timeup')) h.insertAdjacentHTML('afterend', timeUpHtml()); }
+      else if (stopHintOn() && !document.getElementById('stophint') && !document.getElementById('timeup')) { const h = app.querySelector('.esc-hud'); if (h) h.insertAdjacentHTML('afterend', stopHintHtml()); }
     }
   }
   setInterval(tick, 250);
@@ -2719,6 +2734,8 @@ window.E18_LESSON=@@E18_LESSON@@;
   // L-HASH (4 Dec 2026): #docent or #bord typed behind an open lesson opens the teacher screen or the board, as on a fresh load; without the
   // hash the R3 guard in render() goes back to the start screen. Never in a pupil link (?klas=).
   window.addEventListener('hashchange', () => { if (urlCode) return; if (location.hash === '#docent') { if (S.view !== 'teacher') { S.view = 'teacher'; render(); } } else if (location.hash === '#bord') { if (S.view !== 'proj') { S.view = 'proj'; render(); } } else if (S.view === 'teacher' || S.view === 'proj') render(); });
+  // A reload on the end screen brings the end screen back (same tab only, see saveRun); every other saved view waits behind the "Verder waar je was" card.
+  if (S.resume && S.resume.view === 'win') { if (S.view === 'start') restoreRun(S.resume); else S.resume = null; }
   render();
 })();
 
