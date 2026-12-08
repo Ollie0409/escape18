@@ -331,3 +331,58 @@ test.describe('je-eerste-maand-a2 (ISK, older engine)', () => {
     expect(r.euro).toContain('€ 11.75 per hour');
   });
 });
+
+// verzekerd-a2 (8 Dec 2026, concept): "Verzekerd na je 18e" in plain Dutch (A2) for praktijkonderwijs, vso and isk, on the topic engine.
+// Unlisted and noindex until review. Same four rooms and check forms as the B1 lesson; every amount comes from the B1 lesson data.
+test.describe('verzekerd-a2 (concept A2, unlisted)', () => {
+  const S = 'verzekerd-a2', CODE = '2347';
+  const data = f => JSON.parse(fs.readFileSync(`${REPO}/tools/lesfabriek/src/lesdata/${f}.json`, 'utf8'));
+
+  test('noindex, linked from no page, marked concept A2, Leeshulp; amounts and shared sources equal the B1 lesson', async ({ page }) => {
+    const html = fs.readFileSync(`${REPO}/${S}/index.html`, 'utf8');
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).not.toContain('<link rel="canonical"');
+    for (const f of ['lessons.json', 'sitemap.xml', 'lessen.html', 'index.html', 'mbo.html', 'docenten/index.html', 'leerlijn.html', 'curriculum.html', 'jongerenwerk.html'])
+      expect(fs.readFileSync(`${REPO}/${f}`, 'utf8'), f).not.toContain(S);
+    expect(fs.existsSync(`${REPO}/les/${S}.html`)).toBe(false);
+    await page.goto(SITE() + S + '/');
+    await expect(page).toHaveTitle(/concept A2/);
+    await expect(page.locator('#e18-ra-toggle')).toBeVisible();
+    const L = await lessonData(page), B = data('verzekerd');
+    expect(L.title).toBe('Verzekerd na je 18e (concept A2)');
+    expect(L.checked).toBe(B.checked);
+    const amounts = s => new Set([...JSON.stringify(s).matchAll(/€ ?[\d.]*\d(,\d+)?/g)].map(m => m[0]));
+    const b = amounts(B);
+    for (const a of amounts(L)) expect(b.has(a), a + ' not in the B1 lesson data').toBe(true);
+    for (const [k, v] of Object.entries(L.sources)) if (B.sources[k]) expect(v, k).toEqual(B.sources[k]);
+    for (const set of ['A', 'B']) { expect(L.check[set]).toHaveLength(5); expect(L.check[set][4].control).toBe(true); for (const q of L.check[set]) expect(q.options).toHaveLength(4); }
+    expect(L.check.A[2]).toEqual(B.check.A[2]);
+    expect(L.check.B[2]).toEqual(B.check.B[2]);
+    expect(L.rooms.map(R => R.id)).toEqual(B.rooms.map(R => R.id));
+    expect(L.rooms.every(R => R.questions.length === 3)).toBe(true);
+  });
+
+  test(`teacher Ja, a pair plays every room, lock ${CODE}, backend gets each answer once`, async ({ page, context, mock }) => {
+    const t = await teacherStart(page, S);
+    const p = await context.newPage();
+    await p.goto(t.link);
+    const L = await lessonData(p);
+    expect(L.rooms.map(R => R.digit).join('')).toBe(CODE);
+    const seen = await playLesson(p, L, { feedback: true });
+    expect(seen.filter(v => v === 'intro')).toHaveLength(L.rooms.length);
+    await waitQueueEmpty(p);
+    const ev = mock.backend.events().filter(e => e.session !== mock.backend.events()[0].session);
+    expect(ev.filter(e => e.type === 'answer')).toHaveLength(nQ(L));
+    expect(ev.filter(e => e.type === 'lock' && e.data.opened)).toHaveLength(1);
+    expect(new Set(ev.map(e => e.product))).toEqual(new Set(['escape18-' + S]));
+    expect(mock.posts().every(r => !/"ignored":[1-9]/.test(r.response || ''))).toBe(true);
+  });
+
+  test('docent.pdf has the title, the code, the newcomer note in formal u and the contact line', async () => {
+    const { execFileSync } = await import('node:child_process');
+    const t = execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', `${REPO}/${S}/docent.pdf`, '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
+    for (const s of ['Verzekerd na je 18e (concept A2)', CODE, 'Met nieuwkomers (isk): zet een leerling die net Nederlands leert naast een sterkere lezer',
+      'duurt uw les 50 minuten of langer', 'Regeling Medische Zorg Asielzoekers (RMA)', 'Vragen of een fout gevonden? olivierrunge@gmail.com']) expect(t, s).toContain(s);
+    expect(t).not.toMatch(/[\u2013\u2014]/);
+  });
+});
