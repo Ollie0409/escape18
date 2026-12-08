@@ -1,6 +1,7 @@
 // Added 8 Dec 2026 (audit STAND-7dec, PR "na-freeze-motor", to be merged after the pilots of 16 and 18 December): one test per point.
 // 1 Didactiek 1: colour per room on the pupil screen (room number and title stay), legend on the teacher screen, old engine unchanged.
-// 2 Didactiek 8: new digit tasks in eerste-bijbaan-mbo (rooms 3, 4) and Route 18 (rooms 2, 4); new slot codes in the lesson, docentblad, pack, checklist.
+// 2 Didactiek 8: new digit tasks in eerste-bijbaan-mbo (rooms 3, 4); new slot code in the lesson, docentblad, pack, checklist. Route 18 stays v1.0 with
+//   code 4379 in this PR (pilot freeze until the end of February); its new digit tasks are in a separate PR, merged after 26 February.
 // 3 Techniek 4 and 8: en/<slug>/ has its own canonical and absolute hreflang nl, en, x-default back to les/<slug>.html.
 // 4 Didactiek 15: exit tickets out of Dit moet, with a minute (the last row); slips that fit at 85% or more print 2 per A4.
 import { test, expect, SITE, lessonData, playLesson, teacherStart, lockCodeOf } from '../lib/fixtures.mjs';
@@ -66,7 +67,6 @@ test('Didactiek 1: every topic-engine page has the room colours and the legend; 
 });
 
 const NEW = [
-  { slug: 'route-18', code: '4574', was: '4379', rooms: { 1: ['27 maart', 'laatste aanmelddag', '5'], 3: ['Ravi', 'Informatica', '4'] } },
   { slug: 'eerste-bijbaan-mbo', code: '5446', was: '5423', rooms: { 2: ['Noor is 16', '5 uur school', '4'], 3: ['twee keer op', 'in totaal loon', '6'] } },
   { slug: 'g/rotterdam/eerste-bijbaan-mbo', code: '5446', was: '5423', rooms: { 2: ['Noor is 16', '5 uur school', '4'], 3: ['twee keer op', 'in totaal loon', '6'] } }
 ];
@@ -97,12 +97,14 @@ for (const n of NEW) {
   });
 }
 
-test('Didactiek 8: Route 18 is lesson version 1.1 with a change note', async () => {
+test('Pilot freeze: Route 18 stays lesson version 1.0 with code 4379 in this PR (only template-level changes)', async ({ page }) => {
   const d = JSON.parse(read('tools/lesfabriek/src/lesdata/route-18.json'));
-  expect(d.lessonVersion).toBe('1.1');
-  expect(d.changes.map(c => c.v)).toEqual(['1.0', '1.1']);
-  expect(d.changes[1].text).toContain('slotcode anders');
-  expect(PAGES['route-18'].build).toMatch(/^route-18-v1\.1-/);
+  expect(d.lessonVersion).toBe('1.0');
+  expect(d.changes.map(c => c.v)).toEqual(['1.0']);
+  expect(PAGES['route-18'].build).toMatch(/^route-18-v1\.0-20261211-[0-9a-f]{7}$/);
+  await page.goto(SITE() + 'route-18/');
+  expect(lockCodeOf(await lessonData(page))).toBe('4379');
+  for (const f of ['route-18/docent.pdf', 'pilotpakket/route-18.pdf', 'docenten/checklist-dag-1-route-18.pdf']) expect(pdf(f), f).toContain('slotcode 4379');
 });
 
 const EN = fs.readdirSync(path.join(REPO, 'en'), { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(REPO, 'en', d.name, 'index.html'))).map(d => d.name);

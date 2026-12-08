@@ -1,7 +1,5 @@
 # Escape "Route 18" (content spec, ID voorstel: ESC-ROUTE)
 
-**Revision 5 (8 Dec 2026, audit Didactiek 8, lesson version 1.1, to be merged after the pilots of 16 and 18 December).** The digit tasks of room 2 and room 4 repeated an answer the pair had just given. Room 2 is now a new sum on rule r3 (mbo: tot en met 1 april; sources roMboAanmelden, kmAanmelden): "stel dat Noor naar een mbo-opleiding wil. Het is 27 maart. Hoeveel dagen na 27 maart is haar laatste aanmelddag?", digit 5. Room 4 applies the page rule of question 4.3 (aanmelden uiterlijk 1 week van tevoren) to Informatica (meeloopdag donderdag 11 maart): digit 4. Code **4574** (was 4379). The code lines below are the old version.
-
 Regels geldig voor: aanmelden voor studiejaar 2027-2028 (de havo 5- en vwo 6-leerlingen van 2026-2027) en het eerste jaar 2027-2028; gecontroleerd op 7 november 2026; validUntil: 31 juli 2027 (the story's "now" is school year 2026-2027; for a class of 2027-2028 every story date moves one year, see "Voor een nieuw schooljaar"). The lesson names no amount of money, so no amount has to be kept up to date.
 
 Doelgroep en moment: havo 5 en vwo 6 (2026-2027). Havo 4 en vwo 5 kunnen meedoen; voor hen gelden de data van kamer 2 een jaar later. Lesduur 45 minuten, escape 26 minuten, stop op minuut 32.

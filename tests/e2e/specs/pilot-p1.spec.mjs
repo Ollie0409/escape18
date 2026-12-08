@@ -6,9 +6,9 @@ test('Route 18 v1.0: version, control question, choice and ctl, right and clue, 
   const t = await teacherStart(page, 'route-18');
   await expect(page.locator('#tcode')).toBeFocused();
   await expect(page.locator('#tsync')).toHaveText(/Delen: verbonden\./, { timeout: 15000 });
-  await expect(page.locator('#tdisc')).toContainText('Lesversie 1.1.');
-  await expect(page.locator('#tchanges')).toContainText('1.0'); await expect(page.locator('#tchanges')).toContainText('1.1'); // 1.1: Didactiek 8 (audit 7 Dec 2026)
-  expect(await page.evaluate(() => window.E18_BUILD.version)).toMatch(/^route-18-v1\.1-20261219-[0-9a-f]{7}$/);
+  await expect(page.locator('#tdisc')).toContainText('Lesversie 1.0.');
+  await expect(page.locator('#tchanges')).toContainText('1.0');
+  expect(await page.evaluate(() => window.E18_BUILD.version)).toMatch(/^route-18-v1\.0-20261211-[0-9a-f]{7}$/);
   expect(await page.locator('#trepmail a').getAttribute('href')).toContain(encodeURIComponent('docenten/klasrapport.html?klas=' + t.code));
 
   const p = await context.newPage();
