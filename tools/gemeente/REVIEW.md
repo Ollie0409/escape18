@@ -71,3 +71,22 @@ and as 0181 31 66 88 in the file (same number). The item dates stay 6 Dec.
 
 ## Shared by Schiedam, Vlaardingen and Maassluis
 Stroomopwaarts serves all three. The youth item (jongerenteam schuldhulp, from 18 years) is the same text in each file; its page was opened on 8 Dec 2026.
+
+## Prijsmodel en inwonertallen (8 december 2026)
+Prijsmodel goedgekeurd door Olivier op 8 december 2026, exclusief eventuele btw. Inwoneraantallen: CBS, Regionale kerncijfers Nederland (70072NED, TotaleBevolking_1),
+stand 1 januari 2026, tabel gewijzigd 16 oktober 2026, opgehaald via opendata.cbs.nl op 8 december 2026. Opgeslagen in `population` in elk databestand.
+
+| Gemeente | Inwoners 1-1-2026 | Categorie | Opzet | Per jaar | Totaal 3 jaar | Met introductieaanbod |
+|---|---|---|---|---|---|---|
+| Maassluis | 37.125 | onder 50.000 | 750 | 1.500 | 5.250 | 4.500 |
+| Middelburg | 50.439 | 50.000 tot 150.000 | 1.500 | 3.000 | 10.500 | 9.000 |
+| Goeree-Overflakkee | 52.798 | 50.000 tot 150.000 | 1.500 | 3.000 | 10.500 | 9.000 |
+| Barneveld | 63.926 | 50.000 tot 150.000 | 1.500 | 3.000 | 10.500 | 9.000 |
+| Veenendaal | 70.779 | 50.000 tot 150.000 | 1.500 | 3.000 | 10.500 | 9.000 |
+| Voorne aan Zee | 75.012 | 50.000 tot 150.000 | 1.500 | 3.000 | 10.500 | 9.000 |
+| Vlaardingen | 77.480 | 50.000 tot 150.000 | 1.500 | 3.000 | 10.500 | 9.000 |
+| Schiedam | 81.931 | 50.000 tot 150.000 | 1.500 | 3.000 | 10.500 | 9.000 |
+
+- Middelburg zit 439 inwoners boven de grens van 50.000: de categorie kan bij een volgend CBS-cijfer veranderen.
+- "Totaal over drie jaar" is gelezen als opzet plus drie keer het jaarlijkse tarief; met introductieaanbod vervalt alleen de opzet. Olivier kan dit overrulen.
+

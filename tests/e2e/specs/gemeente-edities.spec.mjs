@@ -1,7 +1,7 @@
 // Gemeente-edities (generator tools/gemeente, 8 Dec 2026): one data file per municipality in tools/gemeente/data, the demo pages built from it
 // (g/<id>/index.html, g/<id>/18-check/, the five lessons) and the one-page voorstel (tools/gemeente/voorstellen/<id>.pdf).
 // Checks: every help item has a source URL and a fresh date, every page loads without CSP errors, console errors or 404s, the pages are noindex,
-// not in the sitemap and not linked from the site, the voorstel has [PRIJS] and no price, and no school name appears anywhere.
+// not in the sitemap and not linked from the site, the voorstel shows the price tier of the population, and no school name appears anywhere.
 // Real school names are never written in the repository: put them in the environment for a local run,
 // E18_SCHOOLNAMES="Naam een,Naam twee" npx playwright test gemeente-edities, and the spec fails if one of them appears in any generated file.
 import { test, expect, SITE } from '../lib/fixtures.mjs';
@@ -73,16 +73,23 @@ for (const id of IDS) {
     expect(linking, `files outside g/ that mention g/${id}`).toEqual([]);
   });
 
-  test(`${id}: voorstel is one A4 with [PRIJS], the demo link and no price`, () => {
+  test(`${id}: voorstel is one A4 with the price tier, the introduction offer, a 3-year total and the demo link`, () => {
     const p = path.join(ROOT, `tools/gemeente/voorstellen/${id}.pdf`);
     expect(fs.existsSync(p), p).toBe(true);
     expect(execFileSync('qpdf', ['--show-npages', p], { encoding: 'utf8' }).trim()).toBe('1');
     expect(execFileSync('pdfinfo', [p], { encoding: 'utf8' })).toMatch(/Page size:\s+59\d(\.\d+)? x 84\d(\.\d+)? pts \(A4\)/);
     const t = pdfText(id), naam = data(id).edition.gemeente;
     expect(t).toContain(naam);
-    expect((t.match(/\[PRIJS\]/g) || []).length).toBeGreaterThanOrEqual(3);
+    expect(t).not.toContain('[PRIJS]');
+    const pop = data(id).population.value, [setup, year] = pop < 50000 ? [750, 1500] : pop < 150000 ? [1500, 3000] : [3000, 6000];
+    const eur = n => '\u20ac ' + n.toLocaleString('nl-NL');
+    const flat = t.replace(/\s+/g, ' ');
+    expect(flat).toContain(eur(setup)); expect(flat).toContain(`${eur(year)} per jaar`);
+    expect(flat).toContain(eur(setup + 3 * year)); expect(flat).toContain(eur(3 * year));
+    expect(flat).toContain('exclusief eventuele btw');
+    expect(flat).toContain('Voor de eerste drie gemeenten vervalt de opzet');
+    expect(flat).toContain('gepland voor het voorjaar van 2027');
     expect(t).toContain(`ollie0409.github.io/escape18/g/${id}/`);
-    expect(t, 'no price in a voorstel').not.toMatch(/€|\beuro\b|\d+\s?(,|\.)\d{2}\s?(per|p\.)/i);
     expect(t).toContain('26 februari 2027');
     expect(DASH.test(t), 'no em dash or en dash').toBe(false);
     expect(t).not.toMatch(SCHOOL);

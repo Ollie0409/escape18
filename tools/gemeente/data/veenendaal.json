@@ -1,5 +1,11 @@
 {
  "_about": "Gemeente-editie Veenendaal (demo, niet in opdracht). Elke hulpverwijzing is op de datum bij het item opgehaald van de bron in het veld source; geen telefoonnummer of tijd staat erin die niet op die pagina stond. Bouwen: python3 tools/gemeente/edities.py build veenendaal.",
+ "population": {
+  "value": 70779,
+  "date": "2026-01-01",
+  "source": "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=Perioden eq '2026JJ00' (CBS Regionale kerncijfers Nederland 70072NED, TotaleBevolking_1, gewijzigd 2026-10-16)",
+  "retrieved": "2026-12-08"
+ },
  "edition": {
   "edition": "veenendaal",
   "gemeente": "Veenendaal",

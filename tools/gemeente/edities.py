@@ -15,7 +15,7 @@ What "build" makes per municipality (all noindex, linked from nowhere, not in th
   g/<id>/<lesson>/index.html                 the five lessons with the help card (via tools/lesfabriek/gemeente.py)
   g/<id>/18-check/index.html                 the 18-check with the help of this municipality (made from 18-check.html, which is not changed)
   g/<id>/index.html                          overview page with the demo links and the sources
-  tools/gemeente/voorstellen/<id>.pdf        one A4: what the local edition is, what the municipality gets, demo link, [PRIJS]
+  tools/gemeente/voorstellen/<id>.pdf        one A4: what the local edition is, what the municipality gets, demo link, price tier by population
 Needs Python Playwright with Chrome (html2pdf.py) and qpdf for the PDF; use --no-pdf to skip it."""
 import sys, os, re, json, html, shutil, subprocess, datetime
 
@@ -26,6 +26,20 @@ DATA = f'{HERE}/data'
 LIVE = 'https://ollie0409.github.io/escape18/'
 MONTHS = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
 LESSONS = ['eerste-bijbaan-mbo', 'op-kamers', 'rekening-blijft-liggen', 'studiefinanciering-mbo', 'verzekerd']
+# Price tiers, excl. btw (approved by Olivier 8 Dec 2026): (upper bound of the population, label, setup EUR, yearly EUR).
+TIERS = [(50000, 'onder 50.000 inwoners', 750, 1500), (150000, '50.000 tot 150.000 inwoners', 1500, 3000), (None, 'boven 150.000 inwoners', 3000, 6000)]
+
+
+def tier(pop):
+    for top, label, setup, year in TIERS:
+        if top is None or pop < top:
+            return label, setup, year
+
+
+def eur(n):
+    return '\u20ac ' + f'{n:,}'.replace(',', '.')
+
+
 ID_RE = re.compile(r'^[a-z][a-z0-9-]*$')
 DATE_RE = re.compile(r'^20\d\d-\d\d-\d\d$')
 # No banks or insurers as help (plan, point 2). Matched on the name and on the host of the url.
@@ -78,6 +92,9 @@ def validate(gid, g):
         p.append('gemeente and website (https) are required')
     if g.get('lessons') != LESSONS:
         p.append('lessons must be the five of the Rotterdam edition: ' + ', '.join(LESSONS))
+    pop = g.get('population') or {}
+    if not (isinstance(pop.get('value'), int) and pop['value'] > 0 and DATE_RE.match(str(pop.get('date', ''))) and str(pop.get('source', '')).startswith('https://')):
+        p.append('population needs value (int), date (YYYY-MM-DD, the reference date) and source (https url)')
     items = e.get('items') or []
     if len(items) < 3:
         p.append(f'{len(items)} help items; a demo needs at least 3 verified ones (skipped items belong in REVIEW.md)')
@@ -180,7 +197,11 @@ def pdf(gid, g):
     e = g['edition']
     t = open(f'{HERE}/voorstel.html.tpl', encoding='utf-8').read()
     logo = re.search(r'<svg viewBox="0 -0.63 156.46 41.00".*?</svg>', open(f'{REPO}/tools/ouders-thuis.html', encoding='utf-8').read(), re.S).group(0)
-    vals = {'NAAM': html.escape(e['gemeente']), 'LOGO': logo, 'N': str(len(e['items'])), 'GECHECKT': nl_date(e['checked']), 'GELDIG': nl_date(e['validUntil']),
+    pop = g['population']['value']
+    label, setup, year = tier(pop)
+    total = setup + 3 * year
+    price = {'INWONERS': f'{pop:,}'.replace(',', '.'), 'CATEGORIE': label, 'OPZET': eur(setup), 'JAAR': eur(year), 'TOTAAL': eur(total), 'TOTAAL_INTRO': eur(total - setup)}
+    vals = {**price, 'NAAM': html.escape(e['gemeente']), 'LOGO': logo, 'N': str(len(e['items'])), 'GECHECKT': nl_date(e['checked']), 'GELDIG': nl_date(e['validUntil']),
             'LINK': f'ollie0409.github.io/escape18/g/{gid}/', 'MAILSUBJECT': 'Escape%20voor%20gemeenten%3A%20' + gid}
     for k, v in vals.items():
         t = t.replace(f'@@{k}@@', v)

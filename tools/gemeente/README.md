@@ -22,11 +22,13 @@ cd tests/e2e && npx playwright test gemeente-edities --project=chromium         
 | `g/<id>/<lesson>/index.html` (5) | the lessons with the "Hulp in <gemeente>" card, built by `tools/lesfabriek/gemeente.py` (also writes `src/lesdata/g__<id>__*.json` and `pages.json`) |
 | `g/<id>/18-check/index.html` | the 18-check with this municipality's help, made from `18-check.html` at build time (that file is not changed) |
 | `g/<id>/index.html` | overview page with the demo links and the sources, from `overzicht.html.tpl` |
-| `tools/gemeente/voorstellen/<id>.pdf` | one A4 "voorstel" from `voorstel.html.tpl` via `tools/html2pdf.py`, then `qpdf --object-streams=generate --compression-level=9 --recompress-flate`; prices are `[PRIJS]` |
+| `tools/gemeente/voorstellen/<id>.pdf` | one A4 "voorstel" from `voorstel.html.tpl` via `tools/html2pdf.py`, then `qpdf --object-streams=generate --compression-level=9 --recompress-flate`; the price tier follows from `population` in the data file (below 50.000: 750 setup and 1.500 a year; 50.000 to 150.000: 1.500 and 3.000; above 150.000: 3.000 and 6.000; excl. btw; 3-year total and the introduction offer are printed) |
 
 `build --all` does every file in `data/`. `build <id> --no-pdf` skips the PDF (no Chrome needed). `check --all` validates and compares the
 generated files with what the build makes now (the spec runs it). All generated pages are `noindex`, linked from nowhere, and not in
 `sitemap.xml`. They are still reachable by URL; do not give the link to anyone but the municipality it is made for.
+
+`population` (value, date, source, retrieved) is a required top-level field of each data file (CBS, 1 January of the latest published year); the lesson build ignores it.
 
 ## The research step (about 45 minutes per municipality)
 
