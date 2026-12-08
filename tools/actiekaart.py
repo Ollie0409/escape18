@@ -96,7 +96,9 @@ def check():
             if any(d in t for d in DASHES):
                 probs.append('%s: dash in %r' % (slug, t[:40]))
         for a in c['acties']:
-            if norm(a['basis']) not in src:
+            if len(norm(a.get('basis', ''))) < 15:
+                probs.append('%s: action without a verbatim basis quote: %r' % (slug, a['tekst'][:40]))
+            elif norm(a['basis']) not in src:
                 probs.append('%s: basis not in lesson: %r' % (slug, a['basis'][:60]))
         for t in card_text(c):
             for n in NUM.findall(t):

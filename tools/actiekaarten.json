@@ -89,7 +89,7 @@
       "titel": "Laat geen rekening liggen",
       "acties": [
         {"tekst": "Betaal je weleens achteraf? Zet bij elke rekening de laatste betaaldag in je agenda.", "basis": "zet ik de laatste dag in mijn agenda"},
-        {"tekst": "Lees je mail en je post elke week. Zet er een vaste dag voor in je agenda.", "basis": "Ik lees mijn mail elke week"},
+        {"tekst": "Lees je mail elke week.", "basis": "Ik lees mijn mail elke week"},
         {"tekst": "Snap je een brief niet? Zoek de datum en de kosten in de brief. Kom je er niet uit? Vraag een betalingsregeling of app Geldfit.", "basis": "vraag ik een betalingsregeling of app ik Geldfit"}
       ],
       "hulp": "roHoeKom"
@@ -98,9 +98,9 @@
       "slug": "studiefinanciering-mbo",
       "titel": "Studiefinanciering in het mbo",
       "acties": [
-        {"tekst": "Ben je nog geen 18? Dan krijg je alleen het reisproduct. Zet in je agenda dat je studiefinanciering aanvraagt vanaf het kwartaal na je 18e.", "basis": "Voor je 18e: alleen het reisproduct. Vanaf het kwartaal na je 18e: studiefinanciering."},
-        {"tekst": "Ben je 18 of word je 18? Vraag in Mijn DUO studiefinanciering en de aanvullende beurs aan. Doe je bbl? Dan krijg je geen studiefinanciering.", "basis": "vraag ik studiefinanciering en de aanvullende beurs aan in Mijn DUO"},
-        {"tekst": "Twijfel je over je opleiding? Praat eerst met je loopbaanbegeleider, voordat je stopt.", "basis": "praat ik eerst met mijn loopbaanbegeleider"}
+        {"tekst": "Ben je jonger dan 18: je krijgt alleen het reisproduct. Studiefinanciering komt vanaf het kwartaal na je 18e.", "basis": "Voor je 18e: alleen het reisproduct. Vanaf het kwartaal na je 18e: studiefinanciering."},
+        {"tekst": "Doe je bbl: dan krijg je geen studiefinanciering.", "basis": "In de bbl krijg je geen studiefinanciering."},
+        {"tekst": "Ben je 18 of ouder: vraag in Mijn DUO studiefinanciering en de aanvullende beurs aan.", "basis": "vraag ik studiefinanciering en de aanvullende beurs aan in Mijn DUO"}
       ],
       "hulp": "duoAanvragen"
     },
@@ -158,7 +158,7 @@
       "slug": "studieschuld",
       "titel": "DUO: lenen met overzicht",
       "acties": [
-        {"tekst": "Ga je lenen bij DUO? Reken eerst uit wat je echt nodig hebt.", "basis": "reken ik uit wat ik echt nodig heb"},
+        {"tekst": "Ga je lenen? Reken eerst uit wat je echt nodig hebt.", "basis": "reken ik uit wat ik echt nodig heb"},
         {"tekst": "Krijg je een vreemd bericht van DUO? Klik niet op de link. Log zelf in via duo.nl.", "basis": "Klik nooit op een link in een vreemd DUO-bericht."},
         {"tekst": "Zoek op waar je in Mijn DUO je schuld en je rente ziet.", "basis": "Ik weet waar ik later mijn schuld en rente zie"}
       ],
@@ -188,7 +188,7 @@
       "slug": "bankzaken",
       "titel": "Houd je bankrekening veilig",
       "acties": [
-        {"tekst": "Zoek op hoe je je pas blokkeert, in de app of met het telefoonnummer van je bank. Bewaar dat nummer in je telefoon.", "basis": "Zo blokkeer ik mijn pas (app of telefoonnummer van mijn bank)"},
+        {"tekst": "Zoek op hoe je je pas blokkeert, in de app of met het telefoonnummer van je bank.", "basis": "Zo blokkeer ik mijn pas (app of telefoonnummer van mijn bank)"},
         {"tekst": "Krijg je een link om in te loggen? Klik niet. Open zelf je bank-app.", "basis": "Geen link, geen inlog. Open zelf je bank-app."},
         {"tekst": "Kies iemand die je vertrouwt. Vertel die persoon het als iemand je vraagt om je pas, pincode of rekening te lenen.", "basis": "Iemand die ik kan vertellen dat ik benaderd ben"}
       ],
