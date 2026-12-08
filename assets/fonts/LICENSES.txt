@@ -1,34 +1,38 @@
 Escape 18: lettertypen en hun licentie / fonts and their licence
 
 Nederlands
-Deze map bevat de lettertypen die Escape 18 gebruikt. Alle drie vallen onder de
-SIL Open Font License, Versie 1.1 (hieronder volledig opgenomen). De bestanden in
-deze map en de lettertypen die in de lespagina's zijn ingebouwd (als base64) zijn
-gesubset: alleen de tekens die de site nodig heeft. Dat is een aangepaste versie
-van de oorspronkelijke lettertypen, onder dezelfde licentie.
+Escape 18 gebruikt drie lettertypen. Alle drie vallen onder de SIL Open Font
+License, Versie 1.1 (hieronder volledig opgenomen). Archivo, Atkinson Hyperlegible
+en IBM Plex Mono zitten als base64 in de lespagina's. In deze map staan alleen de
+twee bestanden van Atkinson Hyperlegible, voor het afdrukken van de pdf's uit
+tools/. De ingebouwde lettertypen en de bestanden in deze map zijn gesubset:
+alleen de tekens die de site nodig heeft. Dat is een aangepaste versie van de
+oorspronkelijke lettertypen, onder dezelfde licentie.
 
 English
-This folder contains the fonts used by Escape 18. All three are licensed under the
-SIL Open Font License, Version 1.1 (reproduced in full below). The files in this
-folder and the fonts embedded in the lesson pages (as base64) are subsets: only
-the characters the site needs. These are modified versions of the original fonts,
-under the same licence.
+Escape 18 uses three fonts. All three are licensed under the SIL Open Font
+License, Version 1.1 (reproduced in full below). Archivo, Atkinson Hyperlegible and
+IBM Plex Mono are embedded in the lesson pages (as base64). This folder only holds
+the two Atkinson Hyperlegible files, used to print the PDFs from tools/. The
+embedded fonts and the files in this folder are subsets: only the characters the
+site needs. These are modified versions of the original fonts, under the same
+licence.
 
 =====================================================================
-1. Archivo (Archivo-100_900-normal-0.woff2)
+1. Archivo (ingebouwd in de lespagina's / embedded in the lesson pages)
 =====================================================================
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 Bron / source: https://github.com/Omnibus-Type/Archivo
 
 =====================================================================
 2. Atkinson Hyperlegible
-   (AtkinsonHyperlegible-400-normal-1.woff2, AtkinsonHyperlegible-700-normal-2.woff2)
+   (AtkinsonHyperlegible-400-normal-1.woff2, AtkinsonHyperlegible-700-normal-2.woff2; ook ingebouwd / also embedded)
 =====================================================================
 Copyright 2020 Braille Institute of America, Inc.
 Bron / source: https://github.com/googlefonts/atkinson-hyperlegible
 
 =====================================================================
-3. IBM Plex Mono (IBMPlexMono-400-normal-3.woff2, IBMPlexMono-600-normal-4.woff2)
+3. IBM Plex Mono (ingebouwd in de lespagina's / embedded in the lesson pages)
 =====================================================================
 Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex"
 Bron / source: https://github.com/IBM/plex
