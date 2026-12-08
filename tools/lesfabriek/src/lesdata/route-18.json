@@ -684,11 +684,16 @@
      ]
     }
    ],
-   "digit": "3",
-   "clue": "Het 2e cijfer van het slot: Ravi meldt zich vandaag aan, op 12 januari. Voor Fysiotherapie kan dat tot en met 15 januari. Hoeveel dagen na 12 januari is 15 januari?",
+   "digit": "5",
+   "clue": "Het 2e cijfer van het slot: stel dat Noor naar een mbo-opleiding wil. Het is 27 maart. Hoeveel dagen na 27 maart is haar laatste aanmelddag?",
    "clueFull": true,
+   "clueRetry": "Welke datum geldt voor het mbo? Lees regel 3. Maart heeft 31 dagen.",
+   "clueWrong": {
+    "4": "Maart heeft 31 dagen. Tel 28, 29, 30 en 31 maart, en dan 1 april.",
+    "6": "Tel 27 maart zelf niet mee: hoeveel dagen na 27 maart?",
+    "3": "Dat is het aantal dagen voor Ravi. Noor wil naar het mbo: lees regel 3."
+   },
    "remember": "15 januari voor een numerus fixus, 1 april voor het mbo, 1 mei voor andere bachelors. Zet ze nu in je agenda. 1 mei 2027 is een zaterdag. Meld je voor de zekerheid uiterlijk vrijdag 30 april aan.",
-   "clueRetry": "Tel de dagen na 12 januari, tot en met 15 januari.",
    "teacherNote": "Laat leerlingen nu de aanmelddatum die voor hen geldt in hun agenda zetten.",
    "teacherDetail": "Fixus: tot en met 15 januari, hoogstens 2 fixusopleidingen per studiejaar. Voor geneeskunde, tandheelkunde, fysiotherapie, verloskunde en mondzorgkunde kies je maar 1 instelling (Rijksoverheid). Hoogstens 4 aanmeldingen tegelijk (Studiekeuze123). Andere bachelors en associate degrees met start in september: tot en met 1 mei; selectieopleidingen soms eerder. Voor instroom in februari is er geen landelijke datum. Voor private opleidingen meld je je niet via Studielink aan; ze mogen andere data gebruiken en geven geen recht op een studiekeuzecheck (Studiekeuze123). Bij de Open Universiteit kun je bij de meeste bachelors vanaf 18 jaar zonder diploma beginnen; voor de bachelor Lerarenopleiding gelden vooropleidingseisen. Kijk voor het aanmelden bij de OU zelf (ou.nl). Na 1 mei: bij een aantal opleidingen kan het nog, zonder recht op toelating; de opleiding kan je weigeren of een studiekeuzecheck verplichten (WHW 7.31d). Wie zich uiterlijk 1 mei aanmeldt voor een opleiding die niet selecteert, heeft recht op een studiekeuzecheck (Rijksoverheid; WHW 7.31b, Stb. 2013, 298); een opleiding kan die verplicht maken en je weigeren als je niet meedoet; het advies is niet bindend. Bij een numerus fixus gelden 1 mei en de studiekeuzecheck niet; ook bij andere opleidingen met selectie is er geen recht op een studiekeuzecheck. 1 mei 2027 is een zaterdag: raad leerlingen aan om zich uiterlijk vrijdag 30 april aan te melden. Of de datum naar maandag 3 mei schuift, is niet gecontroleerd; reken er niet op. Mbo: tot en met 1 april (WEB 8.0.1 \"Uiterlijk op 1 april\"), op de site van de school, met DigiD. Extra eisen van een mbo-opleiding staan uiterlijk 1 februari op de site van de school. Ook het mbo kent opleidingen met een vast aantal plekken. De weigergrond \"te laat aangemeld\" geldt alleen voor wie niet meer kwalificatieplichtig is (WEB 8.1.1c lid 3). Kwalificatieplichtig ben je van 16 tot 18 zonder startkwalificatie (havo, vwo of mbo 2) (Rijksoverheid). Vraag je DigiD op tijd aan: dat kan 5 werkdagen duren.",
    "discuss": [
@@ -1158,14 +1163,18 @@
      "sourceNone": "Dit staat op de pagina van de school. Elke school heeft eigen regels."
     }
    ],
-   "digit": "9",
-   "clue": "Het 4e cijfer van het slot: Lina gaat meelopen bij Software developer. Op welke dag in maart is die meeloopdag?",
+   "digit": "4",
+   "clue": "Het 4e cijfer van het slot: Ravi wil meelopen bij Informatica. Op welke dag in maart moet hij zich uiterlijk aanmelden?",
    "clueFull": true,
    "clueDocs": [
-    "mbo"
+    "wo"
    ],
+   "clueRetry": "Zoek de meeloopdag van Informatica. Tel een week terug.",
+   "clueWrong": {
+    "9": "Dat is de meeloopdag van Software developer. Kijk bij Informatica.",
+    "2": "Dat is de aanmelddag voor Software developer. Kijk bij Informatica."
+   },
    "remember": "Kiezen doe je door te kijken en te doen. Zoek één meeloopdag, open dag of proefstudeerdag, en zet de datum in je agenda.",
-   "clueRetry": "Kijk op de pagina van Golfbreker College bij Meeloopdag.",
    "teacherNote": "Vraag wie al een open dag of meeloopdag heeft gepland, en wanneer.",
    "teacherDetail": "Neutrale informatie zonder reclame: Studiekeuze123 is een onafhankelijke stichting, volledig betaald door het ministerie van OCW. Er staan alle erkende hbo- en wo-opleidingen op, met een kalender van open dagen, meeloopdagen en proefstuderen (filter \"Type activiteit\"). KiesMBO is gemaakt door SBB in opdracht van OCW, voor het mbo. Je vindt er open dagen van mbo-scholen; je zoekt op periode en afstand. Meeloopdagen staan niet apart op die KiesMBO-pagina (7 november 2026); kijk daarvoor op de site van de mbo-school. De regels zelf staan op Rijksoverheid.nl en, voor geld, op DUO.nl. Kijk bij een test wie hem heeft gemaakt en wat die ermee wil. Een interessetest is het begin van een gesprek, geen uitslag (onderzoeksdossier). Deze les raadt geen betaalde methode of test aan.",
    "discuss": [
@@ -1378,7 +1387,7 @@
     [
      "2",
      "**Cijfer**",
-     "**3** (15 min 12)"
+     "**5** (27 maart tot en met 1 april: 1 april is 5 dagen later)"
     ],
     [
      "3",
@@ -1418,12 +1427,12 @@
     [
      "4",
      "**Cijfer**",
-     "**9** (9 maart)"
+     "**4** (meeloopdag Informatica 11 maart, een week ervoor)"
     ],
     [
      "",
      "**Code**",
-     "**4379**"
+     "**4574**"
     ]
    ],
    "after": "Start- en eindcheck vorm A: vraag 1 Naar het mbo, het hbo of de universiteit; vraag 2 15 januari; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Een open dag. Vorm B: vraag 1 Verder in het mbo of op het hbo; vraag 2 1 april; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Proefstuderen.",
@@ -1611,12 +1620,17 @@
   "q": "Noor zit in havo 5. Ze twijfelt tussen Sport en bewegen (mbo 4) en HBO-ICT (hbo) van de routekaart. Ze meldt zich voor allebei aan. Welke datum komt eerst, waar meldt ze zich dan aan, en welke datum komt daarna?",
   "a": "Eerst Sport en bewegen: tot en met 1 april, op de website van de mbo-school. Daarna HBO-ICT: tot en met 1 mei, via Studielink. 1 mei 2027 is een zaterdag: meld je uiterlijk vrijdag 30 april aan."
  },
- "lessonVersion": "1.0",
+ "lessonVersion": "1.1",
  "changes": [
   {
    "v": "1.0",
    "date": "2026-12-11",
    "text": "Eerste pilotversie: het slot gaat pas open met alle cijfers, Snel klaar?-vraag, een controlevraag in de start- en eindcheck, 24 minuten escape en 7 minuten nabespreken."
+  },
+  {
+   "v": "1.1",
+   "date": "JJJJ-MM-DD",
+   "text": "Cijfer 2 en 4 zijn nieuwe kleine rekenvragen over de regel van de kamer, in plaats van een antwoord dat het tweetal al gaf. Daardoor is de slotcode anders."
   }
  ]
 }

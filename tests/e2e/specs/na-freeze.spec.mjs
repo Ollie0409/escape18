@@ -97,15 +97,7 @@ for (const n of NEW) {
   });
 }
 
-test('Pilot freeze: Route 18 stays lesson version 1.0 with code 4379 in this PR (only template-level changes)', async ({ page }) => {
-  const d = JSON.parse(read('tools/lesfabriek/src/lesdata/route-18.json'));
-  expect(d.lessonVersion).toBe('1.0');
-  expect(d.changes.map(c => c.v)).toEqual(['1.0']);
-  expect(PAGES['route-18'].build).toMatch(/^route-18-v1\.0-20261211-[0-9a-f]{7}$/);
-  await page.goto(SITE() + 'route-18/');
-  expect(lockCodeOf(await lessonData(page))).toBe('4379');
-  for (const f of ['route-18/docent.pdf', 'pilotpakket/route-18.pdf', 'docenten/checklist-dag-1-route-18.pdf']) expect(pdf(f), f).toContain('slotcode 4379');
-});
+// Route 18 v1.1 (new digit tasks, code 4574) is tested in route18-v11.spec.mjs.
 
 const EN = fs.readdirSync(path.join(REPO, 'en'), { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(REPO, 'en', d.name, 'index.html'))).map(d => d.name);
 test('Techniek 4 and 8: en/<slug>/ is its own canonical, with absolute hreflang nl, en and x-default back to les/<slug>.html', async () => {

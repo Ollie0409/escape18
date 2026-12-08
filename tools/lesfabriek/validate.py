@@ -3,7 +3,7 @@
 import sys, json, re, glob, os, datetime
 F = os.path.dirname(os.path.abspath(__file__))
 EXAMPLE = json.load(open(f'{F}/src/lesdata/nu-kopen-later-betalen.json', encoding='utf-8'))
-BRIEF_CODES = {'2797','5423','3521','2783','2331','4825','2824','9623','4379','4029','2073','2348','3231','5446'}  # 5446 eerste-bijbaan-mbo (Didactiek 8); the old code stays reserved
+BRIEF_CODES = {'2797','5423','3521','2783','2331','4825','2824','9623','4379','4029','2073','2348','3231','4574','5446'}  # 4574 Route 18 v1.1, 5446 eerste-bijbaan-mbo (Didactiek 8); the old codes stay reserved
 DOCKEYS = {'listing': {'facts','kind','lines','note','plain','price','site','title','type'},
            'chat': {'kind','messages','name','note','plain','selfName','sub','type'},
            'letter': {'from','greeting','kind','lines','note','place','plain','sign','type'},
