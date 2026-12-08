@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Template for onderzoek/voorregistratie-v1.pdf (pre-registration of the pilot measurement, 1 A4). Build from the repo root:
+     python3 tools/html2pdf.py tools/voorregistratie.html onderzoek/voorregistratie-v1.pdf -->
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Escape 18 voor-registratie pilot</title>
+<style>
+@page{size:A4;margin:12mm 14mm 12mm 14mm}
+body{font:8.6pt/1.32 Arial,Helvetica,sans-serif;color:#111;margin:0}
+h1{font-size:12.5pt;margin:0 0 2pt}
+.sub{margin:0 0 5pt;color:#333}
+h2{font-size:9.2pt;margin:5pt 0 1.5pt}
+p{margin:0 0 2.5pt}
+ul{margin:0 0 2.5pt;padding-left:12pt}
+li{margin:0 0 1pt}
+table{border-collapse:collapse;width:100%;font-size:8pt}
+td,th{border:1px solid #999;padding:1.5pt 3pt;text-align:left;vertical-align:top}
+</style></head><body>
+<h1>Escape 18: voor-registratie van de pilotmeting, december 2026 tot februari 2027</h1>
+<p class="sub">Versie 1.0, vastgelegd in december 2026, vóór de eerste les (16 december 2026). De datum van de commit op GitHub is het openbare tijdstempel. Dit document vervangt alle eerdere drempels op deze site en in eerdere meetplannen. Wijzigingen staan onderaan, met datum en reden.</p>
+
+<h2>1. Vraag</h2>
+<p>Hebben tweetallen na één Escape 18-les vaker de regels van die les goed dan ervoor? Is die winst groter dan op een vraag die niet in de les zat? En weten ze het na 3 tot 5 weken nog?</p>
+
+<h2>2. Opzet</h2>
+<p>Eén groep, voor en na, in 3 tot 10 klassen van scholen die zich zelf meldden. Elke klas maakt in tweetallen een startcheck en een eindcheck: 4 lesvragen en 1 extra vraag die niet in de les zit (de controlevraag), elk met 4 antwoordopties. Heeft een les nog 3 opties of geen controlevraag, dan corrigeren we voor 3 opties en telt die les niet mee voor H2. Overlap: staat een vraag ook in een les of terugblik die de klas al had (zoals zorgpremie vanaf 1 april in Route 18), dan rapporteren we die vraag apart; H1 wordt dan minstens 2 van 3, en bij een overlappende controlevraag telt de klas niet mee voor H2. Er zijn twee vormen, A en B; per tweetal bepaalt het toeval de volgorde. Kiest de docent Ja, dan komen de antwoorden per tweetal binnen, zonder namen. Kiest de docent Nee, dan komt er niets van leerlingen binnen; de docent telt na de les met handopsteken vijf klasgetallen (de klasstrook). Waar het kan: een terugblik van 5 minuten na 3 tot 5 weken (vorm A, op papier) en een parallelklas die de les een week later krijgt en in de week ervoor alleen de vijf vragen maakt (wachtklas).</p>
+
+<h2>3. Uitkomstmaten</h2>
+<ul>
+<li><b>Primair, alle klassen:</b> het aandeel tweetallen met minstens 3 van de 4 lesvragen goed, aan het eind min aan het begin, in procentpunten (pp).</li>
+<li><b>Secundair, alleen Ja-klassen:</b> aantal gekende lesvragen, gecorrigeerd voor gokken (goed min fout gedeeld door 3); aandeel tweetallen met 4 van 4 bij de start; per vraag het aandeel goed en, waar vastgelegd, de meest gekozen fout.</li>
+<li><b>Controle:</b> verandering op de extra vraag. <b>Onthouden:</b> aandeel met minstens 3 van 4 bij de terugblik. <b>Docenten:</b> zou de les opnieuw geven (ja, twijfel, nee). <b>Uitval:</b> tweetallen zonder eindcheck.</li>
+</ul>
+
+<h2>4. Hypotheses en drempels</h2>
+<table>
+<tr><th>Nr</th><th>Wat we verwachten</th><th>Drempel</th></tr>
+<tr><td>H1</td><td>Het aandeel met minstens 3 van 4 stijgt.</td><td>Doel: gemiddeld +25 pp of meer en ondergrens van het interval boven 0. Stopsignaal: +10 pp of minder in de klassen die vooraf onder 80% zaten. Daartussen: aanpassen en opnieuw meten. Zat elke klas vooraf op 80% of meer, dan is de check te makkelijk: geen oordeel over de les.</td></tr>
+<tr><td>H2</td><td>De winst per lesvraag is groter dan de winst op de controlevraag.</td><td>Verschil boven 0. Bewijskrachtig pas bij 6 Ja-klassen met de ondergrens boven 0; anders beschrijvend.</td></tr>
+<tr><td>H3</td><td>Bij de terugblik is minstens de helft van de winst er nog.</td><td>Alleen in klassen met een terugblik en minstens +15 pp winst; uitspraak vanaf 2 zulke klassen.</td></tr>
+<tr><td>H4</td><td>Docenten willen de les opnieuw geven.</td><td>Minstens twee derde van de docenten antwoordt "ja".</td></tr>
+</table>
+
+<h2>5. Wanneer we iets zeggen</h2>
+<ul>
+<li>Een klas telt mee bij minstens 3 tweetallen met beide checks (Ja: uit het logboek; Nee: uit de klasstrook). Testklassen tellen niet mee.</li>
+<li>Minder dan 3 meetellende klassen van een les: alleen cijfers per klas en de zin "Te weinig klassen voor een uitkomst over leren."</li>
+<li>Eerste, voorlopige uitspraak over één les: minstens 3 meetellende klassen van die les, van minstens 2 scholen.</li>
+<li>Uitspraak over alle lessen samen: minstens 6 meetellende klassen van minstens 3 scholen.</li>
+<li>5 echte klassen is een mijlpaal voor fondsen, geen drempel voor een uitspraak over leren. De stopregel blijft: minder dan 3 echte klassen op 1 april 2027 betekent stoppen met het benaderen van scholen.</li>
+</ul>
+
+<h2>6. Analyse</h2>
+<p>De klas is de eenheid; elke klas weegt even zwaar. Interval: 95%, het ruimste van twee methodes: een bootstrap over klassen en daarbinnen tweetallen (10.000 trekkingen, seed 20261211) en een t-interval op de klasgemiddelden. Ja-klassen: logboek per tweetal. Nee-klassen: klasstrook. Heeft een Ja-klas ook een klasstrook, dan leggen we beide naast elkaar. Correctie voor gokken: per vraag, met het aantal opties van de lesversie die de klas gebruikte. Alleen ter controle, niet voor de drempels: zonder klassen die vooraf op 80% of meer zaten; per volgorde A-B en B-A; gewogen naar tweetallen. Geen klas of tweetal wordt achteraf weggelaten om een andere reden dan in dit document. Data tot en met vrijdag 12 februari 2027. Het analysescript staat openbaar op GitHub.</p>
+
+<h2>7. Wat we publiceren, ook als het tegenvalt</h2>
+<p>Uiterlijk vrijdag 26 februari 2027 een rapport van 2 pagina's op deze site: alle meetellende klassen, ook met lage of negatieve uitkomst; het aantal Ja- en Nee-klassen; de uitval; de uitkomst op elke drempel; elke afwijking van dit document. Geen woorden als "effectief" of "bewezen" en geen oorzakelijke claim: er is geen loting tussen klassen, de eindcheck volgt direct op de les en tweetallen antwoorden samen. Geen schoolnamen zonder toestemming. Ik vraag een onafhankelijke lezer (docent of onderzoeker) om het rapport vóór publicatie te lezen; lukt dat niet, dan staat dat erin.</p>
+
+<h2>8. Wijzigingen</h2>
+<table><tr><th>Datum</th><th>Wat</th><th>Waarom</th></tr><tr><td>december 2026</td><td>Versie 1.0</td><td>Eerste versie, vóór de eerste les</td></tr></table>
+</body></html>
