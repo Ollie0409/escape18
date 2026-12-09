@@ -633,6 +633,8 @@ def overlap_regels(R, a):
     ov = R.get('overlap') or []
     keys = R['keys']
     L = ['**Overlap (voor-registratie 2)**', '']
+    if not ov and getattr(a, 'overlap', None):
+        return L + ['Overlaplijst gelezen, maar voor geen enkele klas geldt een regel (bijvoorbeeld omdat de klas de genoemde andere les niet eerder kreeg). Niets telt als overlap.', '']
     if not ov:
         return L + ['Geen overlap opgegeven (--overlap). Het script kan zelf niet zien welke vragen een klas al kende uit een eerdere les of terugblik; zonder opgave telt niets als overlap.', '']
     L += ['Opgegeven overlap, vragen apart gemeld. De H1-uitkomst hierboven is niet aangepast; de waarde met de overlapregel staat hieronder ernaast.', '']
@@ -644,7 +646,7 @@ def overlap_regels(R, a):
             L.append(f'- {les} {klas} {vraag} ({soort}): klas telt niet mee of is onbekend; geen cijfers.')
             continue
         if r['bron'] != 'logboek':
-            L.append(f'- {les} {klas} {vraag} ({soort}): klas heeft alleen een klasstrook, geen cijfers per vraag; apart melden en H1 met 2 van 3 uitrekenen: {NIET_VASTGELEGD}.')
+            L.append(f'- {les} {klas} {vraag} ({soort}): klas heeft alleen een klasstrook, geen cijfers per vraag; 2 van 3 is voor deze klas niet te berekenen en wordt niet berekend (verduidelijking 2).')
             continue
         v0 = [i[1] for p in r['paren_lijst'] for i in p['s0']['items'] if i[0] == vraag]
         v1 = [i[1] for p in r['paren_lijst'] for i in p['s1']['items'] if i[0] == vraag]
