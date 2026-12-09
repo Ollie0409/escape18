@@ -1,0 +1,121 @@
+{
+ "_about": "Gemeente-editie Veenendaal (demo, niet in opdracht). Elke hulpverwijzing is op de datum bij het item opgehaald van de bron in het veld source; geen telefoonnummer of tijd staat erin die niet op die pagina stond. Bouwen: python3 tools/gemeente/edities.py build veenendaal.",
+ "population": {
+  "value": 70779,
+  "date": "2026-01-01",
+  "source": "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=Perioden eq '2026JJ00' (CBS Regionale kerncijfers Nederland 70072NED, TotaleBevolking_1, gewijzigd 2026-10-16)",
+  "retrieved": "2026-12-08"
+ },
+ "edition": {
+  "edition": "veenendaal",
+  "gemeente": "Veenendaal",
+  "website": "https://www.veenendaal.nl/",
+  "funded": false,
+  "demo": true,
+  "checked": "2026-11-12",
+  "validUntil": "2027-07-01",
+  "items": [
+   {
+    "id": "budgetloket",
+    "for": "iedereen",
+    "who": "Budgetloket van de gemeente Veenendaal",
+    "what": "Zorgen over geld, een betaalachterstand of beginnende schulden? Het Budgetloket helpt je op weg. Voor inwoners van Veenendaal, Rhenen en Renswoude.",
+    "how": "Bel of vul het aanmeldformulier op de website in. Telefonisch bereikbaar: maandag 10.00 tot 12.00 en 13.00 tot 16.00 uur, dinsdag tot en met donderdag 9.00 tot 12.00 en 13.00 tot 16.00 uur, vrijdag 9.00 tot 12.00 uur. Dreigt er een uitzetting of afsluiting van gas, water of stroom? Bel meteen.",
+    "phone": "(0318) 538 830",
+    "url": "https://www.veenendaal.nl/hulp-en-ondersteuning/financiele-ondersteuning/budgetloket/hulp-bij-schulden-en-geldzaken",
+    "source": "https://www.veenendaal.nl/hulp-en-ondersteuning/financiele-ondersteuning/budgetloket/hulp-bij-schulden-en-geldzaken en https://www.veenendaal.nl/hulp-en-ondersteuning/financiele-ondersteuning/budgetloket",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "ido",
+    "for": "iedereen",
+    "who": "Informatiepunt Digitale Overheid in de bibliotheek",
+    "what": "Hulp met DigiD en andere zaken met de overheid op internet. Voor jongeren van 14 tot 21 jaar ook met onder meer zorgtoeslag, huurtoeslag en studiefinanciering. Gratis, en je hoeft geen lid te zijn.",
+    "how": "Loop binnen in De Cultuurfabriek (Kees Stipplein 74): dinsdag en woensdag 10.00 tot 12.30 uur, donderdag 13.30 tot 16.00 uur. Of vrijdag 9.15 tot 11.30 uur in Huis van de Wijk de Binnenronde (Willem Dreeshof 2). In de zomervakantie kan het rooster anders zijn.",
+    "phone": "0318 58 26 48",
+    "url": "https://www.bibliotheekveenendaal.nl/de-cultuurfabriek/informatiepunt-digitale-overheid.html",
+    "source": "https://www.bibliotheekveenendaal.nl/de-cultuurfabriek/informatiepunt-digitale-overheid.html",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "achttien-worden",
+    "for": "tot 18",
+    "who": "Pagina 'Achttien worden' van de gemeente Veenendaal",
+    "what": "Een lijst van wat je regelt als je 18 wordt: DigiD, zorgverzekering, toeslagen, studiefinanciering en een bankrekening. Ook staat er waar je hulp bij geldzorgen vindt.",
+    "how": "Lees de lijst op de website. Vragen? Bel de gemeente.",
+    "phone": "(0318) 538 538",
+    "url": "https://www.veenendaal.nl/opvoeding-en-onderwijs/18-jaar-worden",
+    "source": "https://www.veenendaal.nl/opvoeding-en-onderwijs/18-jaar-worden",
+    "checked": "2026-11-12"
+   },
+   {
+    "id": "jongerenwerk",
+    "for": "iedereen",
+    "who": "Jongerenwerk van Veens Welzijn",
+    "what": "Jongerenwerkers op scholen, in de wijken, op straat en in buurthuizen, met inloopmomenten en activiteiten.",
+    "how": "Kijk op de website van Veens Welzijn voor de activiteiten en de contactpersonen.",
+    "url": "https://veens-welzijn.nl/jongeren/",
+    "source": "https://veens-welzijn.nl/jongeren/",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "schuldhulpmaatje",
+    "for": "iedereen",
+    "who": "Schuldhulpmaatje Veenendaal",
+    "what": "Gratis hulp van vrijwilligers bij geldvragen, geldzorgen en schulden, zonder oordeel.",
+    "how": "Bel, of vul het aanmeldformulier op de website in.",
+    "phone": "06 1855 5808",
+    "url": "https://www.shm-veenendaal.nl/",
+    "source": "https://www.shm-veenendaal.nl/ en https://www.veenendaal.nl/hulp-en-ondersteuning/financiele-ondersteuning/budgetloket/hulp-bij-schulden-en-geldzaken",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "juridisch-loket",
+    "for": "iedereen",
+    "who": "Het Juridisch Loket",
+    "what": "Gratis juridisch advies voor mensen met een laag inkomen en weinig spaargeld.",
+    "how": "Bel gratis, maandag tot en met vrijdag van 9.00 tot 17.00 uur.",
+    "phone": "0800 8020",
+    "url": "https://www.juridischloket.nl/",
+    "source": "https://www.juridischloket.nl/",
+    "checked": "2026-12-08",
+    "national": true
+   }
+  ],
+  "teacherOnly": []
+ },
+ "lessons": [
+  "eerste-bijbaan-mbo",
+  "op-kamers",
+  "rekening-blijft-liggen",
+  "studiefinanciering-mbo",
+  "verzekerd"
+ ],
+ "template": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+ "local": {
+  "op-kamers": {
+   "replace": [
+    {
+     "old": "het huis van je ouders in Dorpsveen naar Zeestad.",
+     "new": "het huis van je ouders in Veenendaal naar Zeestad."
+    },
+    {
+     "old": "Dorpsveen en Zeestad zijn verzonnen gemeenten.",
+     "new": "Zeestad is een verzonnen gemeente."
+    },
+    {
+     "old": "Bij de gemeente Dorpsveen, waar je vandaan komt",
+     "new": "Bij de gemeente Veenendaal, waar je vandaan komt"
+    },
+    {
+     "old": ", \"rdamVerhuis\"]",
+     "new": "]",
+     "count": 2
+    }
+   ],
+   "dropSources": [
+    "rdamVerhuis"
+   ]
+  }
+ }
+}
