@@ -374,8 +374,19 @@ def analyse(a):
         klassen.append(rij)
     overlap = []
     if getattr(a, 'overlap', None):
+        gezien = defaultdict(dict)  # klas -> {les: datum eerste event of strookrij}
+        for (s_, c_), C_ in K.items():
+            if C_['first'] and c_ != 'GEEN':
+                gezien[c_][s_] = C_['first']
         for r in lees_csv(a.overlap):
-            overlap.append((r.get('les', '').replace('escape18-', ''), r.get('klas', '').upper(), r.get('vraag', '')))
+            les_, vraag_ = r.get('les', '').replace('escape18-', ''), r.get('vraag', '')
+            eerder = [x.replace('escape18-', '').strip() for x in r.get('alleen_als_klas_eerder_had', '').split('|') if x.strip()]
+            klas_ = r.get('klas', '').strip().upper()
+            for c_ in sorted({c for (s, c) in K if s == les_ and c != 'GEEN'} if klas_ in ('', '*') else [klas_]):
+                t0 = gezien.get(c_, {}).get(les_)
+                if eerder and not any(x in gezien.get(c_, {}) and (t0 is None or gezien[c_][x] < t0) for x in eerder):
+                    continue  # de klas had geen van de genoemde lessen voor deze les: geen overlap
+                overlap.append((les_, c_, vraag_))
     if aangenomen:
         log.append(f'Aantal antwoordopties onbekend voor {len(aangenomen)} checkvragen; aangenomen: {a.k} (geef --lessen mee).')
     return {'klassen': klassen, 'items': items, 'kamers': kamers, 'keys': keys, 'log': log, 'events': ev, 'overlap': overlap}
@@ -465,10 +476,6 @@ def ja_regels(S):
         L.append(f'Per lesvraag steeg het aandeel goed van {pct(S["les_p0"])} naar {pct(S["les_p1"])}; bij de extra vraag (niet in de les) '
                  f'van {pct(S["x0_ja"])} naar {pct(S["x1_ja"])}. Verschil in winst: {pp(S["contrast"])}' +
                  (f' (interval {pp(S["ci_contrast"][0])} tot {pp(S["ci_contrast"][1])}; één controlevraag per tweetal, dus grof)' if S.get('ci_contrast') else '') + '.')
-    if S.get('orde') and len(S['orde']) == 2:
-        (o1, (n1, m1)), (o2, (n2, m2)) = sorted(S['orde'].items())
-        L.append(f'Volgorde van de vormen: {o1} winst {num(m1)} (n={n1}), {o2} winst {num(m2)} (n={n2})' +
-                 ('. Verschil groter dan 0,5: de vormen lijken niet even moeilijk.' if m1 is not None and m2 is not None and abs(m1 - m2) > 0.5 else '.'))
     return L
 
 
@@ -540,7 +547,8 @@ def h2_regel(groep, S, uit, a):
     weg = [r for r in groep if r.get('bron') == 'logboek' and (r['les'], r['klas']) in uit]
     cs = [r for r in ja if r.get('contrast') is not None]
     if not cs:
-        return 'H2: geen Ja-klassen met een controlevraag die meetellen voor H2.'
+        return 'H2: geen Ja-klassen met een controlevraag die meetellen voor H2' + \
+            (('; niet meegeteld voor H2: ' + ', '.join(f'{r["klas"]} ({uit[(r["les"], r["klas"])]})' for r in weg)) if weg else '') + '.'
     if weg:
         rng2 = random.Random(a.seed)
         waarden = [100 * r['contrast'] for r in cs]
@@ -567,7 +575,8 @@ def h3_regels(groep):
     tb = [r for r in tel if r.get('terugblik') and (r['terugblik'].get('tweetallen') or 0) >= MIN_PAREN and r['terugblik'].get('na3') is not None
           and (r['n3'] - r['v3']) >= H3_MIN_WINST]
     if len(tb) < H3_MIN_KLASSEN:
-        return [f'H3: geen uitspraak: minstens {H3_MIN_KLASSEN} klassen met een terugblik en minstens +{100 * H3_MIN_WINST:.0f} pp winst nodig, nu {len(tb)}.']
+        return [f'H3: geen uitspraak: minstens {H3_MIN_KLASSEN} klassen met een terugblik en minstens +{100 * H3_MIN_WINST:.0f} pp winst nodig, nu {len(tb)}. '
+                f'Alleen terugblikken met minstens {MIN_PAREN} tweetallen zijn meegeteld: {NIET_VASTGELEGD}.']
     L, rest = [], []
     for r in tb:
         T = r['terugblik']
@@ -575,7 +584,7 @@ def h3_regels(groep):
         rest.append(rv)
         L.append(f'  - {r["klas"]}: van de winst bleef {pct(rv)} over ({"minstens" if rv >= 0.5 else "minder dan"} de helft).')
     return [f'H3: {len(tb)} klassen met een terugblik en minstens +{100 * H3_MIN_WINST:.0f} pp winst; in {sum(x >= 0.5 for x in rest)} van deze klassen bleef minstens de helft '
-            f'van de winst over, gemiddeld {pct(gem(rest))}. Of "minstens de helft" per klas of gemiddeld telt: {NIET_VASTGELEGD}.'] + L
+            f'van de winst over, gemiddeld {pct(gem(rest))}. Of "minstens de helft" per klas of gemiddeld telt, en het minimum van {MIN_PAREN} tweetallen bij de terugblik: {NIET_VASTGELEGD}.'] + L
 
 
 def h4_regel(groep, S):
@@ -804,7 +813,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('events')
     p.add_argument('--strook'); p.add_argument('--scholen')
-    p.add_argument('--overlap', help='optioneel csv met kolommen klas,les,vraag: vragen die ook in een les of terugblik zaten die de klas al had (voor-registratie 2)')
+    p.add_argument('--overlap', help='optioneel csv met kolommen klas,les,vraag (klas mag * zijn; optioneel alleen_als_klas_eerder_had met lessen gescheiden door |): vragen die ook in een les of terugblik zaten die de klas al had (voor-registratie 2)')
     p.add_argument('--lessen', action='append', help='map met een kopie van de site; mag vaker (oude en nieuwe lesversie)')
     p.add_argument('--van', default='2026-12-14'); p.add_argument('--tot', default='2027-02-12')
     p.add_argument('--terugblik-tot', dest='terugblik_tot', default=None, help='JJJJ-MM-DD; terugblikrijen tellen tot dan mee, alleen voor H3. Alleen met vooraf vastgelegde afwijking.')
