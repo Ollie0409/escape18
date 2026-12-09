@@ -541,9 +541,10 @@ test('audit-site: voorwaarden.html and ict-test.html are in the sitemap, linked,
 });
 
 test('audit-site: hreflang is absolute, has x-default and is reciprocal', async () => {
-  // les/<slug>.html (7 Dec 2026) is checked in audit-seo.spec.mjs: its en partner en/<slug>/ comes from the lesson factory and has no return tags yet
+  // les/<slug>.html (7 Dec 2026) is checked in audit-seo.spec.mjs. Since Techniek 4 and 8 (audit 7 Dec 2026) its en partner en/<slug>/ (6 pages,
+  // from build_all.py) has the return tags too, so those 6 are checked here, both ways: 14 + 6 = 20.
   const pages = HTML.filter(f => !rel(f).startsWith('les/') && /<link rel="alternate" hreflang=/.test(fs.readFileSync(f, 'utf8')));
-  expect(pages.length).toBe(14);
+  expect(pages.length).toBe(20);
   const alt = f => Object.fromEntries([...fs.readFileSync(f, 'utf8').matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]));
   const toFile = u => path.join(REPO, u.slice(LIVE.length) + (u.endsWith('/') || u === LIVE ? 'index.html' : ''));
   for (const f of pages) {
