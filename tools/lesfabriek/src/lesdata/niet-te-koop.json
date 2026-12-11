@@ -2,7 +2,7 @@
  "slug": "niet-te-koop",
  "title": "Niet te koop",
  "lead": "Snel geld voor je pas? Herken het ronselbericht, weet wat er daarna kan gebeuren en hoe je eruit komt.",
- "fictional": "Mo, Noah, Lina, Sem, tante Eva, Bank Rijnstroom, Kleinemarkt, Snelshoes en Groeifonds Direct zijn verzonnen. De regels zijn echt.",
+ "fictional": "Mo, Noah, Lina, Sem, Sven, tante Eva en Duinstad zijn verzonnen. Bank Rijnstroom, Kleinemarkt, Snelshoes en Dubbelgeld Direct zijn ook verzonnen. De regels zijn echt.",
  "minutes": 22,
  "variant": "basis",
  "checked": "2026-12-11",
@@ -16,7 +16,7 @@
     "options": [
      [
       "a",
-      "Een poging om je geldezel te maken"
+      "Een poging om een geldezel van je te maken"
      ],
      [
       "b",
@@ -39,11 +39,11 @@
     "options": [
      [
       "a",
-      "De rekening gratis houden en niets doen"
+      "De rekening nooit stoppen, dat mag een bank niet"
      ],
      [
       "b",
-      "Alleen de pas opsturen"
+      "Niets, als de geldezel jonger is dan 18"
      ],
      [
       "c",
@@ -51,7 +51,7 @@
      ],
      [
       "d",
-      "Er extra geld op storten"
+      "Alleen stoppen als je ouders dat goed vinden"
      ]
     ],
     "correct": "c"
@@ -104,11 +104,11 @@
    },
    {
     "id": "XA",
-    "prompt": "Sanne wil dat Mo voor haar stemt. Wie mag Mo vragen om dat te doen?",
+    "prompt": "Sanne wil dat Tim voor haar stemt. Wie mag Tim vragen om dat te doen?",
     "options": [
      [
       "a",
-      "Sanne of een vriend van Mo"
+      "Sanne of een vriend van Tim"
      ],
      [
       "b",
@@ -138,7 +138,7 @@
      ],
      [
       "b",
-      "Een poging om je geldezel te maken"
+      "Een poging om een geldezel van je te maken"
      ],
      [
       "c",
@@ -146,7 +146,7 @@
      ],
      [
       "d",
-      "Een gewone klus, want het is maar één dag"
+      "Een gewone klus, want het is maar één dag werk"
      ]
     ],
     "correct": "b"
@@ -161,22 +161,22 @@
      ],
      [
       "b",
-      "Je krijgt van de bank een mooi cadeau"
+      "Je krijgt geen straf, alleen de oplichters worden gestraft"
      ],
      [
       "c",
-      "Je rekening krijgt een extra beloning van de bank"
+      "Niets, als je het geld niet zelf hield"
      ],
      [
       "d",
-      "Er gebeurt niets, want je bent nog jong genoeg"
+      "Niets, als je jonger bent dan 18 jaar"
      ]
     ],
     "correct": "a"
    },
    {
     "id": "B3",
-    "prompt": "Een koper stuurt je een link om te betalen. Wat doe je?",
+    "prompt": "Je verkoopt iets online. De koper stuurt een link. Daar moet jij eerst iets betalen. Wat doe je?",
     "options": [
      [
       "a",
@@ -199,15 +199,15 @@
    },
    {
     "id": "B4",
-    "prompt": "Waar kun je anoniem melden dat iemand geldezels zoekt?",
+    "prompt": "Je wilt melden dat iemand geldezels zoekt. Je wilt je naam niet geven. Waar kan dat?",
     "options": [
      [
       "a",
-      "In een openbare groepschat, dan weet iedereen het"
+      "Bij 112, dat nummer is voor alle meldingen"
      ],
      [
       "b",
-      "Dat kan nergens anoniem, alleen met je naam"
+      "Bij Halt, daar hoef je geen naam te geven"
      ],
      [
       "c",
@@ -215,7 +215,7 @@
      ],
      [
       "d",
-      "Bij de oplichters zelf, die willen het vast weten"
+      "Bij je bank, want die kent je naam niet"
      ]
     ],
     "correct": "c"
@@ -299,7 +299,7 @@
     "lines": [
      [
       "r1",
-      "Geef je bankpas, pincode of rekening aan niemand. Ook niet aan iemand die aardig doet."
+      "Laat niemand je bankpas, pincode of rekening gebruiken. Ook geen vriend of bekende."
      ],
      [
       "r2",
@@ -307,7 +307,7 @@
      ],
      [
       "r3",
-      "Haast is ook een waarschuwingssignaal. Wie haast maakt, wil niet dat jij nadenkt."
+      "Haast is vaak een waarschuwingssignaal. Wie haast maakt, wil niet dat jij nadenkt."
      ],
      [
       "r4",
@@ -477,7 +477,7 @@
       ],
       [
        "b4",
-       "Wij melden dit bij de politie en het Openbaar Ministerie."
+       "Wij melden dit bij politie en justitie."
       ],
       [
        "b5",
@@ -486,7 +486,7 @@
      ],
      "sign": "Bank Rijnstroom (verzonnen)",
      "note": "De bank en de brief zijn verzonnen. Een echte brief is langer.",
-     "plain": "Blokkeren: je kunt je rekening niet meer gebruiken. Beëindigen: de bank stopt de overeenkomst met jou. Waarschuwingsregister: een lijst van banken met mensen die een risico zijn voor een bank."
+     "plain": "Witwassen: crimineel geld laten lijken op gewoon geld. Halt: een organisatie voor jongeren die iets strafbaars deden. Strafblad: een lijst bij justitie met de straffen die je kreeg. Blokkeren: je kunt je rekening niet meer gebruiken. Beëindigen: de bank stopt de overeenkomst met jou. Waarschuwingsregister: een lijst waarmee banken elkaar waarschuwen voor fraude."
     }
    },
    "rules": {
@@ -494,7 +494,7 @@
     "lines": [
      [
       "r1",
-      "Wie zijn rekening of pas laat gebruiken voor crimineel geld, pleegt een strafbaar feit. Dat heet witwassen."
+      "Wie zijn rekening of pas laat gebruiken voor crimineel geld, pleegt een strafbaar feit. Je kunt vervolgd worden voor witwassen."
      ],
      [
       "r2",
@@ -510,7 +510,7 @@
      ],
      [
       "r5",
-      "Ben je 12 tot 18 jaar? Dan kan de politie je naar Halt sturen."
+      "Ben je 12 tot 18 jaar? Dan kan de politie je naar Halt sturen. Dat is niet zeker. Ben je 18 of ouder? Dan is Halt niet voor jou."
      ],
      [
       "r6",
@@ -534,11 +534,11 @@
       ],
       [
        "b",
-       "Strafbaar: hij helpt mee aan witwassen"
+       "Strafbaar: ook Noah pleegt een strafbaar feit"
       ],
       [
        "c",
-       "Strafbaar, maar alleen voor de oplichters"
+       "Strafbaar, maar alleen voor de oplichters zelf"
       ],
       [
        "d",
@@ -606,35 +606,32 @@
      "docs": [
       "brief"
      ],
-     "prompt": "Noah is 17. Wat kan de politie met hem doen?",
+     "prompt": "Noah is 17. De politie stuurt hem naar Halt. Hij rondt Halt goed af. Wat klopt?",
      "options": [
       [
        "a",
-       "Hem naar Halt sturen"
+       "Hij krijgt hiervoor geen strafblad"
       ],
       [
        "b",
-       "Niets, want hij is te jong"
+       "Hij krijgt toch een strafblad voor 5 jaar"
       ],
       [
        "c",
-       "Hem meteen een strafblad geven"
+       "Er staat nergens meer iets over hem"
       ],
       [
        "d",
-       "Hem alleen een waarschuwing geven"
+       "Hij krijgt zijn rekening bij de bank terug"
       ]
      ],
      "correct": "a",
      "pointTo": {
-      "rules": [
-       "r5",
-       "r6"
-      ]
+      "rule": "r6"
      },
-     "retry": "Lees regel 5 en 6.",
-     "hint": "Halt is voor jongeren van 12 tot 18 jaar.",
-     "explain": "Een jongere van 12 tot 18 jaar kan naar Halt. Rondt hij Halt goed af, dan krijgt hij geen strafblad.",
+     "retry": "Lees regel 6.",
+     "hint": "Wat gebeurt er als je Halt goed afrondt? En wat blijft er staan?",
+     "explain": "Rondt Noah Halt goed af, dan krijgt hij geen strafblad. De verwijzing blijft wel 5 jaar in de politieregisters.",
      "sources": [
       "haltWanneer",
       "haltGevolgen"
@@ -654,7 +651,7 @@
    },
    "remember": "Een geldezel kan een blokkade, een schuld en een strafblad krijgen. Dat gaat niet vanzelf weg.",
    "teacherNote": "Gespreksvraag: wat verandert er voor iemand van 17 als hij geen rekening meer heeft? Praat alleen over Noah.",
-   "teacherDetail": "Geldezels kunnen vervolgd worden voor onder meer witwassen, een ernstig misdrijf (Politie, 27 maart 2024). Ook het OM kent schuldwitwassen, strafbaar zonder opzet, met een lager strafmaximum van 2 jaar (OM, Richtlijn witwassen 2021R004); de les gebruikt de term niet, omdat de wettekst niet is gecontroleerd. De bank meldt geldezels bij politie en justitie, kan de rekening blokkeren en beëindigen, en de geldezel moet het geld vaak terugbetalen (Veilig Bankieren; NVB 2024). Tot 8 jaar: de banken gebruiken het Protocol Incidentenwaarschuwingssysteem; sinds 1 april 2026 geldt acht jaar, was vijf (NVB, 2 april 2026). Het Extern Verwijzingsregister is het gedeelde register voor ernstige gevallen zoals witwassen (NVB). Of een bank iemand registreert, bepaalt de bank per geval. Halt: jongeren van 12 tot 18 jaar; rond je Halt goed af, dan geen strafblad; de verwijzing blijft 5 jaar in de politieregisters; een strafblad kan een VOG (bijbaan, stage) moeilijker maken, per geval beoordeeld (Halt, gelezen 11 december 2026).",
+   "teacherDetail": "Geldezels kunnen vervolgd worden voor onder meer witwassen, een ernstig misdrijf (Politie, 27 maart 2024). De OM-richtlijn witwassen noemt ook schuldwitwassen, met een lager strafmaximum van 2 jaar (OM, 2021R004). Wat daar precies onder valt, is niet gecontroleerd in de wettekst; de les gebruikt de term daarom niet. Leg dit voor aan de jurist. De bank meldt geldezels bij politie en justitie, kan de rekening blokkeren en beëindigen, en de geldezel moet het geld vaak terugbetalen (Veilig Bankieren; NVB 2024). Tot 8 jaar: banken kunnen een geldezel opnemen in het incidentenwaarschuwingssysteem; volgens Veilig Bankieren en de politie kan dat tot acht jaar duren (Veilig Bankieren; Politie, 27 maart 2024). De regels staan in het Protocol Incidentenwaarschuwingssysteem Financiële Instellingen; sinds 1 april 2026 geldt een nieuw protocol (NVB, 2 april 2026). Het Extern Verwijzingsregister is het gedeelde register voor ernstige gevallen zoals witwassen (NVB). Of een bank iemand registreert, bepaalt de bank per geval. Halt: jongeren van 12 tot 18 jaar; rond je Halt goed af, dan geen strafblad; de verwijzing blijft 5 jaar in de politieregisters; een strafblad kan een VOG (bijbaan, stage) moeilijker maken, per geval beoordeeld (Halt, gelezen 11 december 2026).",
    "discuss": [
     "Waarom is een brief van de bank niet het einde van de zaak?"
    ]
@@ -663,7 +660,7 @@
    "id": "oplichting",
    "title": "Oplichters in je telefoon",
    "where": "dinsdag 6 april 2027",
-   "intro": "Het is dinsdag 6 april 2027. Lina (16) krijgt drie berichten in één dag. Een bericht van tante Eva, een koper en een webshop.",
+   "intro": "Het is dinsdag 6 april 2027. Lina (16) ziet op één dag vier dingen op haar telefoon. Een appje van tante Eva, een koper, een webshop en een tip om te beleggen.",
    "docs": {
     "eva": {
      "type": "chat",
@@ -750,7 +747,7 @@
     },
     "belegging": {
      "type": "chat",
-     "name": "Groeifonds Direct (verzonnen)",
+     "name": "Dubbelgeld Direct (verzonnen)",
      "sub": "bericht op social media",
      "selfName": "Lina",
      "messages": [
@@ -856,7 +853,7 @@
      "options": [
       [
        "a",
-       "Hij zegt dat Lina haar geld direct krijgt na betaling"
+       "Hij biedt minder geld dan Lina voor de jas vraagt"
       ],
       [
        "b",
@@ -891,7 +888,7 @@
       "shop",
       "belegging"
      ],
-     "prompt": "Wat hebben Snelshoes en Groeifonds Direct gemeen?",
+     "prompt": "Wat hebben Snelshoes en Dubbelgeld Direct gemeen?",
      "options": [
       [
        "a",
@@ -899,7 +896,7 @@
       ],
       [
        "b",
-       "Ze zijn gemaakt door dezelfde bank, zegt Lina"
+       "Ze zijn van de bank van Lina"
       ],
       [
        "c",
@@ -938,8 +935,8 @@
     "2": "Dat is het aantal paar op voorraad. Zoek de uren.",
     "8": "Dat is een deel van de korting. Zoek de uren."
    },
-   "remember": "Haast en te mooie aanbiedingen horen bij oplichting. Check eerst, betaal daarna.",
-   "teacherNote": "Gespreksvraag: welk van de drie berichten zou jij het laatst doorhebben, en waarom? Vraag niet wie het zelf kreeg.",
+   "remember": "Haast en een te mooi aanbod zijn waarschuwingssignalen. Check eerst, betaal daarna.",
+   "teacherNote": "Gespreksvraag: welk van de vier voorbeelden zou jij het laatst doorhebben, en waarom? Vraag niet wie het zelf kreeg.",
    "teacherDetail": "Hulpvraagfraude (ook WhatsAppfraude of vriend-in-noodfraude): iemand vraagt in naam van een bekende om geld; de Fraudehelpdesk adviseert het nummer uit je contacten te bellen (Fraudehelpdesk; Politie, gelezen 11 december 2026). In het dagelijks taalgebruik heet het \"hoi mam\"-fraude; de officiële pagina's gebruiken die term niet. Handelssites: klik niet op betaallinks van koper of verkoper, blijf in de chat van de site; een link voor een verzendlabel en een betaalverzoek van 1 cent zijn bekende trucs (Fraudehelpdesk). De les noemt geen echte merken; de officiële pagina's noemen Marktplaats en Vinted. Beleggingsfraude: veel winst, klein risico, vaag product, snel beslissen (Fraudehelpdesk); crypto is daar een van de verpakkingen, geen bewijs op zich. Valse en nagemaakte webshops bestaan (Fraudehelpdesk). Een lage prijs of een tijdslimiet bewijst op zichzelf niets; het zijn kenmerken van de verzonnen voorbeelden.",
    "discuss": [
     "Waarom werkt haast zo goed bij oplichters?"
@@ -993,7 +990,7 @@
      ],
      [
       "r3",
-      "Stap 3: Bel je bank. Zeg dat je pas of rekening is gebruikt."
+      "Stap 3: Bel je bank. Vertel eerlijk wat er is gebeurd."
      ],
      [
       "r4",
@@ -1005,7 +1002,7 @@
      ],
      [
       "r6",
-      "Opgelicht of twijfel je? Bel de Fraudehelpdesk: 088 786 7372."
+      "Opgelicht of twijfel je? Bel de Fraudehelpdesk: 088 786 7372. Wil je stoppen als geldezel? Slachtofferhulp Nederland helpt je verder."
      ]
     ]
    },
@@ -1097,31 +1094,31 @@
      "docs": [
       "chatsem"
      ],
-     "prompt": "Waar kan Sem melden, ook zonder zijn naam te geven?",
+     "prompt": "Sem wil de mensen melden die zijn pas leenden. Hij wil zijn naam niet geven. Welk nummer belt hij?",
      "options": [
       [
        "a",
-       "Bij de oplichters zelf, dan stopt het vanzelf"
+       "Bel 112"
       ],
       [
        "b",
-       "Bij een vriend, in een openbare groepschat"
+       "Bel 0900-8844"
       ],
       [
        "c",
-       "Bij niemand, want anoniem melden kan niet"
+       "Bel 088 786 7372"
       ],
       [
        "d",
-       "Bij Meld Misdaad Anoniem, 0800-7000"
+       "Bel 0800-7000"
       ]
      ],
      "correct": "d",
      "pointTo": {
       "rule": "r5"
      },
-     "retry": "Lees regel 5.",
-     "hint": "Welk nummer begint met 0800?",
+     "retry": "Lees de regel over anoniem melden.",
+     "hint": "Zoek het woord anoniem.",
      "explain": "Anoniem melden kan bij Meld Misdaad Anoniem via 0800-7000. De politie bel je op 0900-8844.",
      "sources": [
       "vbGeldezels",
@@ -1143,7 +1140,7 @@
    },
    "remember": "Je kunt er nog uit. Stop, vertel het iemand en meld het.",
    "teacherNote": "Gespreksvraag: wie zou je kunnen vertellen dat je benaderd bent? Vraag niet wie al meedeed. Praat alleen over Sem.",
-   "teacherDetail": "Meldt het bij de bank en bij de politie (0900-8844, bij nood 112); anoniem melden kan op 0800-7000 of via meldmisdaadanoniem.nl (Veilig Bankieren, gelezen 11 december 2026; de pagina van Meld Misdaad Anoniem zelf is niet gecontroleerd). Fraudehelpdesk: 088 786 7372 (Fraudehelpdesk, Contact; de openingstijden staan op die pagina). Wie al geldezel is en wil stoppen, kan terecht bij Slachtofferhulp Nederland (Veilig Bankieren). De les belooft niet dat er geen gevolgen komen: alleen dat stoppen en melden nog kan.",
+   "teacherDetail": "Melden kan bij de bank en bij de politie (0900-8844, bij nood 112); is het goed om een minderjarige die al meedeed eerst met een ouder of jurist te laten praten voor de aangifte? Leg dit voor aan de jurist; anoniem melden kan op 0800-7000 of via meldmisdaadanoniem.nl (Veilig Bankieren, gelezen 11 december 2026; de pagina van Meld Misdaad Anoniem zelf is niet gecontroleerd). Fraudehelpdesk: 088 786 7372 (Fraudehelpdesk, Contact; de openingstijden staan op die pagina). Wie al geldezel is en wil stoppen, kan terecht bij Slachtofferhulp Nederland (Veilig Bankieren). De les belooft niet dat er geen gevolgen komen: alleen dat stoppen en melden nog kan.",
    "discuss": [
     "Wie kan jij vertellen dat je benaderd bent?"
    ]
@@ -1151,8 +1148,8 @@
  ],
  "debrief": [
   "Welk waarschuwingssignaal zie jij het snelst, denk je?",
-  "Waarom werkt haast zo goed bij oplichters?",
-  "Wie kun jij vertellen dat je benaderd bent?"
+  "Wat doe jij als je twijfelt over een bericht?",
+  "Welke stap uit kamer 4 vind jij het moeilijkst, en waarom?"
  ],
  "plan": {
   "intro": "Kies één ding. Zet er een moment bij.",
@@ -1190,7 +1187,7 @@
     "lines": 0
    }
   ],
-  "footer": "Hulp: je bank, de politie (0900-8844), Meld Misdaad Anoniem (0800-7000) en de Fraudehelpdesk (088 786 7372)."
+  "footer": "Hulp: je bank, de politie (0900-8844), Meld Misdaad Anoniem (0800-7000) en de Fraudehelpdesk (088 786 7372). Wil je stoppen als geldezel? Slachtofferhulp Nederland helpt je verder."
  },
  "teacher": {
   "level": "havo, vwo en mbo",
@@ -1264,10 +1261,10 @@
   "tip": "Na twee foute antwoorden gaan de antwoorden op slot: de les stuurt het tweetal terug naar de tekst en geeft het goede antwoord pas na 8 seconden vrij. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
   "care": [
    "Sommige leerlingen of hun familie zijn opgelicht of benaderd door ronselaars. Vraag niet naar eigen ervaringen. Praat alleen over de personen in de les. Geef geen schuld en straf niemand af: het gaat om herkennen en eruit komen.",
-   "Vertelt een leerling dat hij benaderd is of zijn pas al heeft uitgeleend? Blijf rustig. Zeg: dank dat je het zegt, we praten er straks apart over. Praat na de les onder vier ogen met de leerling, of laat de mentor of zorgcoördinator dat doen. Volg het protocol van uw school. Bespreek het niet voor de klas.",
+   "Vertelt een leerling dat hij benaderd is of zijn pas al heeft uitgeleend? Blijf rustig. Zeg: dank dat je het zegt, we praten er straks apart over. Praat na de les onder vier ogen met de leerling, of laat de mentor of zorgcoördinator dat doen. Volg het protocol van uw school. Bespreek het niet voor de klas. Beloof geen geheimhouding: zeg dat u het met de mentor of zorgcoördinator deelt. Wordt de leerling bedreigd? Bel bij direct gevaar 112.",
    "Zeg de leerling wat de stappen zijn: stoppen, de eigen bank bellen, melden bij de politie (0900-8844; bij nood 112). Anoniem melden kan op 0800-7000. Vraag niet naar details in de groep. Beloof niet dat er geen gevolgen komen: zeg dat stoppen en melden nog altijd kan.",
    "Hulp: bank, politie 0900-8844 (bij nood 112), Meld Misdaad Anoniem 0800-7000, Fraudehelpdesk 088 786 7372. Wie al geldezel is en wil stoppen, kan terecht bij Slachtofferhulp Nederland. Halt geeft ook een geldezel-les voor mbo; boek die via het regionale Halt-team.",
-   "Laat leerlingen tijdens de les niet inloggen in hun eigen bank-app."
+   "Laat leerlingen tijdens de les niet inloggen in hun eigen bank-app. De Fraudehelpdesk is niet altijd open; de openingstijden staan op fraudehelpdesk.nl."
   ],
   "faq": [
    {
@@ -1284,11 +1281,11 @@
    },
    {
     "q": "Waarom staat er \"tot 8 jaar\" en geen vaste duur?",
-    "a": "8 jaar is het maximum van de banken (NVB, 2026). De bank beslist per geval. Banken noemen het een waarschuwingsregister; het externe register heet Extern Verwijzingsregister."
+    "a": "8 jaar is het maximum dat Veilig Bankieren en de politie noemen. De bank beslist per geval. Banken noemen het een waarschuwingsregister; het externe register heet Extern Verwijzingsregister."
    },
    {
     "q": "Geldt Halt voor iedereen in de klas?",
-    "a": "Halt is voor jongeren van 12 tot 18 jaar. Voor wie 18 of ouder is, noemt de les Halt niet. Voor vragen over de gevolgen: de politie of een jurist."
+    "a": "Halt is voor jongeren van 12 tot 18 jaar. Voor wie 18 of ouder is, zegt de les dat Halt niet voor hen is. Voor vragen over de gevolgen: de politie of een jurist."
    },
    {
     "q": "Waarom noemt de les geen echte merken?",
@@ -1334,7 +1331,7 @@
     [
      "2",
      "Strafbaar?",
-     "Strafbaar: hij helpt mee aan witwassen"
+     "Strafbaar: ook Noah pleegt een strafbaar feit"
     ],
     [
      "2",
@@ -1344,7 +1341,7 @@
     [
      "2",
      "Halt",
-     "Hem naar Halt sturen"
+     "Hij krijgt hiervoor geen strafblad"
     ],
     [
      "2",
@@ -1384,7 +1381,7 @@
     [
      "4",
      "Waar melden?",
-     "Bij Meld Misdaad Anoniem, 0800-7000"
+     "Bel 0800-7000 (Meld Misdaad Anoniem)"
     ],
     [
      "4",
@@ -1397,7 +1394,7 @@
      "**5832**"
     ]
    ],
-   "after": "Start- en eindcheck vorm A: A1 Een poging om je geldezel te maken; A2 De rekening blokkeren en beëindigen; A3 Je belt op het nummer dat je al had; A4 Je belt je bank en meldt het. Vorm B: B1 Een poging om je geldezel te maken; B2 Je kunt een schuld en een strafblad krijgen; B3 Je klikt niet en blijft in de chat; B4 Bij Meld Misdaad Anoniem, 0800-7000.",
+   "after": "Start- en eindcheck vorm A: A1 Een poging om een geldezel van je te maken; A2 De rekening blokkeren en beëindigen; A3 Je belt op het nummer dat je al had; A4 Je belt je bank en meldt het. Vorm B: B1 Een poging om een geldezel van je te maken; B2 Je kunt een schuld en een strafblad krijgen; B3 Je klikt niet en blijft in de chat; B4 Bij Meld Misdaad Anoniem, 0800-7000.",
    "format": "text"
   }
  },
