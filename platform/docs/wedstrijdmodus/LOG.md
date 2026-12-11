@@ -29,3 +29,6 @@ Kopie in de branch: platform/docs/wedstrijdmodus/LOG.md (dit pad verdwijnt met d
   - Keuze (omkeerbaar): bij "Top 3" staan de punten ook in de race (op naam), zonder plek. "Alle teams" zet de race op volgorde van de stand.
   - Keuze (omkeerbaar): bij timer 0 dekt de speelapp de les af tot de docent tijd bijgeeft of afrondt; de relay beëindigt de klas niet zelf.
 - Open na 2b: score vertrouwt nog steeds de events van de client; de top 3 kort lange namen af op twee regels; het bord rekent op de catalogus in de browser (een nieuwe les zonder catalogusupdate geeft 0 kamers); niet getest in Firefox, Safari en op een echt digibord.
+- 23.58 UTC, review 2b (Sonnet): eigen punten van een leerling kwamen alleen uit sessionStorage (nieuw tabblad gaf 0); welcome brengt nu de scorestand van het team mee. Offline start na mislukte wedstrijdstart zet de modus terug op les. 78 node-tests en 40 e2e (wedstrijd plus teacher) groen; axe zonder fouten; padbewaker groen.
+- Open na 2b: top 3 toont bij gelijke stand maximaal 3 teams; vorige naam staat even op bezet; niet getest in Firefox, Safari en op een echt digibord.
+- Volgende: fase 3 (terugval): long-polling op dezelfde Worker als WebSockets geblokkeerd zijn, relaycheck op het docentenscherm vóór de start, resultaatcodes in het scorebord (codes kloppen met de score).
