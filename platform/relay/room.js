@@ -2,12 +2,16 @@
    No Cloudflare imports here, so Node tests can drive it with a fake ctx (see test/room.test.mjs); worker.js wraps it.
    - Sockets use the hibernation API: ctx.acceptWebSocket, and an attachment {conn, code, role, key|team, hello} per socket.
      After a wake-up the constructor rebuilds relay-core conns from those attachments (connect with resume: true).
-   - State: persisted in the same turn as every state-changing frame, before any reply is sent (so a reply, an ack included, never
-     outruns its write; DO SQLite writes within one turn are coalesced and atomic). Layout: table relay_state with one row 'meta'
-     (class, key, team order, timer, state) and one row 'team:<id>' per team (team state + its seq dedup list). A frame writes
-     only the rows it touched: normally one row per events frame. Eviction at any moment therefore loses nothing, and a batch
-     that was acked is never counted again after the wake-up, because its seq is stored together with its counts.
-     No timers: nothing here keeps the object awake.
+   - State lives in memory and is stored as ONE row (key 'class': the whole relay-core dump, seq dedup included) in table
+     relay_state. Budget: at most 250 rows written per class (15 teams, 45 minutes; see test/storage.test.mjs). So:
+       * a change (relay-core rev) is flushed at most every FLUSH_MS (12 s); the first change after a quiet period goes at once;
+       * state and timer changes (start, pause, end, ...) are flushed at once, before the reply leaves;
+       * an ack for an events frame is held back until the flush that stored it. A client keeps every unacked frame and sends it
+         again (after a reconnect, or 45 s later: core/transport.js), and relay-core dedups by seq, which is stored in the same
+         row as the counts. An eviction before a flush therefore loses nothing that was acked and counts nothing twice;
+       * welcomes, team updates for the teacher and names go out at once: after an eviction before the flush, a team that was
+         not stored yet is closed on wake-up (4012) and says hello again.
+     The pending flush timer also keeps the object from hibernating while it holds unstored changes.
    - One alarm: hard TTL at creation, moved to "ended + 10 min" when the teacher ends the lesson. The alarm sweeps the class,
      closes the sockets and deletes all storage.
    Nothing here logs frames, keys or team ids. */
@@ -16,45 +20,49 @@ import RC from '../core/relay-core.js';
 import { makeRouter, errorFrame } from './shared.js';
 
 export const MAX_SOCKETS = 2 * P.MAX_TEAMS + 20; // per class object: teams may have two tabs, plus teachers
+export const FLUSH_MS = 12000; // 45 minutes of constant changes = 225 rows, plus the immediate state and timer flushes
+const ROW = 'class';
 
-// Rebuild the relay-core dump from the rows, or null (no table yet, or no class).
+// The stored relay-core dump, or null (no table yet, or no class).
 export function readState(sql) {
   let rows;
   try { rows = sql.exec('SELECT k, v FROM relay_state').toArray(); } catch (e) { return null; } // no table yet: a fresh object
-  let meta = null;
-  const teams = {}, seqs = {};
-  for (const r of rows) {
-    let v;
-    try { v = JSON.parse(r.v); } catch (e) { continue; }
-    if (r.k === 'meta') meta = v;
-    else if (r.k.startsWith('team:') && v && v.team) { teams[r.k.slice(5)] = v.team; seqs[r.k.slice(5)] = Array.isArray(v.seqs) ? v.seqs : []; }
-  }
-  if (!meta || !meta.cls) return null;
-  const order = (meta.order || []).filter((id) => teams[id]); // a row that never made it would be a torn write: drop the id
-  return { v: 1, classes: { [meta.cls.code]: Object.assign({}, meta, { order, teams, seqs }) } };
-}
-
-function put(sql, k, obj) {
-  sql.exec('CREATE TABLE IF NOT EXISTS relay_state (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
-  sql.exec('INSERT OR REPLACE INTO relay_state (k, v) VALUES (?, ?)', k, JSON.stringify(obj));
+  const r = rows.find((x) => x.k === ROW);
+  if (!r) return null;
+  let v;
+  try { v = JSON.parse(r.v); } catch (e) { return null; }
+  return v && v.v === 1 && v.classes && Object.keys(v.classes).length ? v : null;
 }
 
 function attachment(ws) { try { return ws.deserializeAttachment() || null; } catch (e) { return null; } }
 
 export class Room {
-  // cat: {rooms(slug), known(slug)} from shared.catalogIndex. opts: {now, setTimer, clearTimer, teamIntervalMs} (tests).
+  // cat: {rooms(slug), known(slug), wedstrijd(slug)} from shared.catalogIndex.
+  // opts: {now, setTimer, clearTimer, teamIntervalMs, flushMs} (tests; flushMs also comes from the Worker var FLUSH_MS).
   constructor(ctx, cat, opts) {
     opts = opts || {};
     this.ctx = ctx;
     this.now = opts.now || (() => Date.now());
-    this.core = RC.create({ rooms: cat.rooms, known: cat.known, now: this.now });
+    this.setT = opts.setTimer || ((f, ms) => setTimeout(f, ms));
+    this.clearT = opts.clearTimer || ((t) => clearTimeout(t));
+    const fm = opts.flushMs === '' || opts.flushMs == null ? NaN : Number(opts.flushMs);
+    this.flushMs = isFinite(fm) && fm >= 0 ? fm : FLUSH_MS;
+    this.core = RC.create({ rooms: cat.rooms, known: cat.known, wedstrijd: cat.wedstrijd, now: this.now });
     this.socks = new Map(); // relay-core conn id -> WebSocket
     this.code = null;
-    this.orderN = 0; // teams already in the meta row
+    this.savedRev = 0;          // relay-core rev of the stored row
+    this.lastFlush = -Infinity; // when the row was last written
+    this.flushT = null;
+    this.held = [];             // ack outputs waiting for the flush that stores their frames
+    this.table = false;
     this.route = makeRouter(this.core, (c, text) => this.send(c, text), (c) => this.closeConn(c),
       { now: this.now, setTimer: opts.setTimer, clearTimer: opts.clearTimer, intervalMs: opts.teamIntervalMs });
     const saved = readState(ctx.storage.sql);
-    if (saved && this.core.load(saved)) { this.code = Object.keys(saved.classes)[0] || null; this.orderN = this.code ? saved.classes[this.code].order.length : 0; }
+    if (saved && this.core.load(saved)) {
+      this.code = Object.keys(saved.classes)[0] || null;
+      this.savedRev = this.code ? this.core.rev(this.code) : 0;
+      this.table = true;
+    }
     for (const ws of ctx.getWebSockets()) this.rehydrate(ws);
   }
 
@@ -80,15 +88,15 @@ export class Room {
     this.socks.set(r.conn, ws);
   }
 
-  // Called by the Worker over RPC. args: {code, lesson, minutes, research}. Returns {code, key, expiresAt} or {err}.
+  // Called by the Worker over RPC. args: {code, lesson, minutes, research, mode}. Returns {code, key, expiresAt} or {err}.
   async createClass(args) {
     args = args || {};
     if (this.code && this.core.hasClass(this.code)) return { err: 'taken' };
     let r;
-    try { r = this.core.createClass({ code: args.code, lesson: args.lesson, minutes: args.minutes, research: args.research === true }); }
-    catch (e) { return { err: e && e.message === 'les' ? 'les' : 'code' }; }
+    try { r = this.core.createClass({ code: args.code, lesson: args.lesson, minutes: args.minutes, research: args.research === true, mode: args.mode }); }
+    catch (e) { const m = e && e.message; return { err: m === 'les' || m === 'mode' || m === 'wedstrijd' ? m : 'code' }; }
     this.code = r.code;
-    this.writeMeta();
+    this.flush();
     await this.ctx.storage.setAlarm(this.dueAt());
     return { code: r.code, key: r.key, expiresAt: r.expiresAt };
   }
@@ -116,45 +124,51 @@ export class Room {
       a.hello = true;
       ws.serializeAttachment(a);
     }
-    this.persist(outs, a); // before any reply leaves: an ack is only sent for state that is stored
-    this.route(outs);
+    const rest = [];
+    for (const o of outs) (o.msg.t === 'ack' ? this.held : rest).push(o);
+    if (rest.some((o) => o.msg.t === 'state' || o.msg.t === 'timer')) this.flush(); // stored before the reply leaves
+    this.route(rest);
+    this.settle();
     if (outs.some((o) => o.msg.t === 'state' && o.msg.state === 'ended')) await this.ctx.storage.setAlarm(this.dueAt());
   }
 
-  writeMeta() {
-    const m = this.code && this.core.dumpMeta(this.code);
-    if (!m) return;
-    put(this.ctx.storage.sql, 'meta', m);
-    this.orderN = m.order.length;
+  // Nothing unstored: release held acks now. Otherwise make sure a flush is coming (at once after a quiet period).
+  settle() {
+    if (!this.code || !this.core.hasClass(this.code)) { this.held = []; return; }
+    if (this.core.rev(this.code) === this.savedRev) { this.releaseAcks(); return; }
+    if (this.flushT != null) return;
+    const wait = this.lastFlush + this.flushMs - this.now();
+    if (wait <= 0) { this.flush(); return; }
+    this.flushT = this.setT(() => { this.flushT = null; this.flush(); }, wait);
   }
 
-  writeTeam(id) {
-    const t = this.code && this.core.dumpTeam(this.code, id);
-    if (t) put(this.ctx.storage.sql, 'team:' + id, t);
-  }
-
-  // Write what this frame's outputs say changed. Pings, teacher hellos and rejected frames produce none of these and write nothing.
-  persist(outs, a) {
-    if (!this.code) return;
-    let meta = false;
-    const teams = new Set();
-    for (const o of outs) {
-      const t = o.msg.t;
-      if (t === 'state' || t === 'timer' || t === 'lesson') meta = true;
-      else if (t === 'welcome') { if (a.team) teams.add(a.team); }
-      else if (t === 'team' && o.msg.team) teams.add(o.msg.team.team);
-      else if (t === 'ack' && a.role === 'pupil' && a.team) teams.add(a.team); // a resent batch still moved the dedup list
+  // Write the class row (one row) when something changed, then send the acks it covers.
+  flush() {
+    if (this.flushT != null) { this.clearT(this.flushT); this.flushT = null; }
+    if (!this.code || !this.core.hasClass(this.code)) { this.held = []; return; }
+    const rev = this.core.rev(this.code);
+    if (rev !== this.savedRev) {
+      const sql = this.ctx.storage.sql;
+      if (!this.table) { sql.exec('CREATE TABLE IF NOT EXISTS relay_state (k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID'); this.table = true; }
+      sql.exec('INSERT OR REPLACE INTO relay_state (k, v) VALUES (?, ?)', ROW, JSON.stringify(this.core.dump()));
+      this.savedRev = rev;
+      this.lastFlush = this.now();
     }
-    if (!meta && a.role === 'pupil' && a.team && teams.has(a.team) && this.core.dumpMeta(this.code).order.length !== this.orderN) meta = true; // a new team
-    if (meta) this.writeMeta();
-    for (const id of teams) this.writeTeam(id);
+    this.releaseAcks();
+  }
+
+  releaseAcks() {
+    if (!this.held.length) return;
+    const h = this.held;
+    this.held = [];
+    this.route(h);
   }
 
   closed(ws) {
     const a = attachment(ws);
     if (!a || !this.socks.has(a.conn)) return;
     this.socks.delete(a.conn);
-    this.route(this.core.disconnect(a.conn)); // online flag only: not persisted (load() marks every team offline anyway)
+    this.route(this.core.disconnect(a.conn)); // online flag only: no rev change, nothing to store (load() marks every team offline)
   }
 
   // When the class must go: the earlier of the hard TTL and "ended + 10 min", plus a second of slack.
@@ -172,6 +186,11 @@ export class Room {
       return;
     }
     this.route.stop();
+    if (this.flushT != null) { this.clearT(this.flushT); this.flushT = null; }
+    this.held = [];
+    this.savedRev = 0;
+    this.lastFlush = -Infinity;
+    this.table = false;
     for (const ws of this.ctx.getWebSockets()) { try { ws.close(1000, 'einde'); } catch (e) { /* gone */ } }
     this.socks.clear();
     this.code = null;

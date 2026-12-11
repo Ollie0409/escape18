@@ -23,15 +23,18 @@
   var HOST = null;
   function LocalHost(opts) {
     opts = opts || {};
-    var self = this, KEY = 'e18p.localhost', roomMap = {};
+    var self = this, KEY = 'e18p.localhost', roomMap = {}, contestMap = {};
     function setCatalog(c) {
       if (!c || !c.lessons) return;
-      c.lessons.forEach(function (l) { roomMap[l.slug] = (l.rooms || []).map(function (r) { return r.id; }); });
+      c.lessons.forEach(function (l) { roomMap[l.slug] = (l.rooms || []).map(function (r) { return r.id; }); contestMap[l.slug] = l.wedstrijd === true; });
       ssSet(KEY + '.rooms', JSON.stringify(roomMap));
+      ssSet(KEY + '.wedstrijd', JSON.stringify(contestMap));
     }
     try { roomMap = JSON.parse(ssGet(KEY + '.rooms') || '{}') || {}; } catch (e) { roomMap = {}; }
+    try { contestMap = JSON.parse(ssGet(KEY + '.wedstrijd') || '{}') || {}; } catch (e) { contestMap = {}; }
     setCatalog(opts.catalog);
-    var core = RC.create({ rooms: function (slug) { return roomMap[slug] || []; }, known: function (slug) { return !Object.keys(roomMap).length || Object.prototype.hasOwnProperty.call(roomMap, slug); } });
+    var core = RC.create({ rooms: function (slug) { return roomMap[slug] || []; }, known: function (slug) { return !Object.keys(roomMap).length || Object.prototype.hasOwnProperty.call(roomMap, slug); },
+      wedstrijd: function (slug) { return contestMap[slug] === true; } });
     // A reloaded teacher tab gets its classes back (sessionStorage of this tab only).
     try { var saved = JSON.parse(ssGet(KEY) || 'null'); if (saved) core.load(saved); } catch (e) { /* fresh */ }
     var links = {};   // core conn -> {deliver(msg)}
@@ -131,6 +134,9 @@
     queue.forEach(function (f) { if (f.seq > seq) seq = f.seq; });
     var link = null; // {send(msg), close()}
     var ws = isWs(o.relay), PING_MS = ws ? 20000 : 4000, DEAD_MS = ws ? 60000 : 12000;
+    // The relay acks an events frame only once it is stored (relay/room.js stores at most every ~12 s). A frame still unacked
+    // RESEND_MS after it was last sent is sent again on the next ping tick; the relay dedups by seq, so this never counts twice.
+    var RESEND_MS = 45000, sentAt = {};
 
     function emit(type, data) { (handlers[type] || []).slice().forEach(function (fn) { try { fn(data); } catch (e) { setTimeout(function () { throw e; }); } }); }
     function setStatus(s) { if (s !== status) { status = s; emit('status', s); } }
@@ -145,14 +151,15 @@
         if (rtt <= bestRtt * 1.5 || bestRtt === Infinity) { bestRtt = Math.min(bestRtt, rtt); offset = msg.now - (t1 - rtt / 2); }
       }
       if ((msg.t === 'welcome' || msg.t === 'snapshot') && typeof msg.now === 'number' && bestRtt === Infinity) offset = msg.now - Date.now();
-      if (msg.t === 'ack') { var n = queue.length; queue = queue.filter(function (f) { return f.seq !== msg.seq; }); if (queue.length !== n) persist(); }
+      if (msg.t === 'ack') { var n = queue.length; queue = queue.filter(function (f) { return f.seq !== msg.seq; }); delete sentAt[msg.seq]; if (queue.length !== n) persist(); }
       if (msg.t === 'welcome' || msg.t === 'snapshot') { attempt = 0; flushQueue(); }
       if (msg.t === 'error' && FATAL.indexOf(msg.code) >= 0) { fatal = true; }
       emit(msg.t, msg);
       if (fatal) { stop(); setStatus('offline'); }
     }
+    function sendFrame(f) { var ok = rawSend(f); if (ok) sentAt[f.seq] = Date.now(); return ok; }
     function flushQueue() {
-      queue.forEach(function (f) { rawSend(f); });
+      queue.forEach(function (f) { sendFrame(f); });
       var o2 = other; other = []; o2.forEach(function (f) { if (!rawSend(f)) other.push(f); });
     }
     function onOpen() {
@@ -163,6 +170,8 @@
       pingT = setInterval(function () {
         if (Date.now() - lastRx > DEAD_MS) { drop(); return; }
         ping();
+        var t = Date.now();
+        queue.forEach(function (f) { if (t - (sentAt[f.seq] || 0) > RESEND_MS) sendFrame(f); });
       }, PING_MS);
     }
     function drop() { // connection lost: go offline and retry
@@ -249,7 +258,7 @@
           if (f.seq > seq) seq = f.seq;
           queue.push(f); if (queue.length > 500) queue = queue.slice(-500);
           persist();
-          return rawSend(f);
+          return sendFrame(f);
         }
         if (rawSend(msg)) return true;
         if (msg.t !== 'ping') other.push(msg);

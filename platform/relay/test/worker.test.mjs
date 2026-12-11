@@ -15,7 +15,8 @@ else {
     const { unstable_startWorker } = await import('wrangler');
     W = await unstable_startWorker({
       config: CONFIG,
-      bindings: { JURISDICTION: { type: 'plain_text', value: '' } },
+      // FLUSH_MS low: acks wait for the store (room.js), and the shared scenario expects them within seconds.
+      bindings: { JURISDICTION: { type: 'plain_text', value: '' }, FLUSH_MS: { type: 'plain_text', value: '50' } },
       dev: { server: { hostname: '127.0.0.1', port: 0 }, inspector: false, logLevel: 'error', persist: false }
     });
     await W.ready;
@@ -98,4 +99,28 @@ test('worker: a body over the limit is refused even without Content-Length (stre
   const r = await fetch(httpBase + '/api/class', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.20' }, body, duplex: 'half' });
   assert.equal(r.status, 400);
   assert.deepEqual(await r.json(), { error: 'les' });
+});
+
+test('worker: wedstrijd mode through the Durable Object (flag check, names, acks after the store)', { skip }, async () => {
+  const post = (body) => fetch(httpBase + '/api/class', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.30' }, body: JSON.stringify(body) });
+  let r = await post({ lesson: 'verzekerd', mode: 'wedstrijd' });
+  assert.equal(r.status, 400);
+  assert.deepEqual(await r.json(), { error: 'wedstrijd' });
+  r = await post({ lesson: 'eerste-bijbaan', mode: 'race' });
+  assert.deepEqual(await r.json(), { error: 'mode' });
+  r = await post({ lesson: 'eerste-bijbaan', mode: 'wedstrijd', research: true });
+  assert.equal(r.status, 200);
+  const { code, key } = await r.json();
+  const T = await teacher(wsBase, code, key);
+  assert.equal(T.snapshot.cls.mode, 'wedstrijd');
+  assert.equal(T.snapshot.cls.research, false);
+  const p = await pupil(wsBase, code, 'TeamAAAA01');
+  assert.equal(p.welcome.label, 'De Toeslagtijgers');
+  p.send({ t: 'name', i: 4 });
+  assert.deepEqual(await p.take('name'), { t: 'name', i: 4, label: 'De Loonleeuwen' });
+  p.send({ t: 'events', seq: 1, batch: [ev('answer', { room: 'contract', q: 'proeftijd', first: true }, code, 'eerste-bijbaan')] });
+  assert.equal((await p.take('ack')).seq, 1);
+  const up = await T.take((m) => m.t === 'team' && m.team.answers.n === 1);
+  assert.equal(up.team.label, 'De Loonleeuwen');
+  await Promise.all([T.close(), p.close()]);
 });

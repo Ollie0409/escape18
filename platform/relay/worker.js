@@ -1,6 +1,7 @@
 /* Escape 18 relay on Cloudflare: a Worker plus one SQLite-backed Durable Object per class (EU jurisdiction, WebSocket Hibernation).
    Routes (what core/transport.js expects for relay = 'wss://<host>'):
-   - POST /api/class {lesson, minutes, research} -> {code, key, expiresAt}. The Worker picks a free class code; the code is the
+   - POST /api/class {lesson, minutes, research, mode} -> {code, key, expiresAt}. mode 'wedstrijd' only for lessons with
+     wedstrijd: true in the catalog (else 400 {error: 'wedstrijd'}); a mode other than 'les' or 'wedstrijd' gives 400 {error: 'mode'}. The Worker picks a free class code; the code is the
      Durable Object's name, so every socket of a class reaches the same object.
    - GET /ws?code=..&role=teacher&key=..  or  /ws?code=..&role=pupil&team=..  -> WebSocket, forwarded to the class object.
    - GET /health -> "ok" (for an ICT check before a lesson).
@@ -78,13 +79,15 @@ async function createClass(req, env, origin, allowed) {
   if (wait) return json({ error: 'rate' }, 429, Object.assign({ 'Retry-After': String(wait) }, cors));
   const body = parseCreateBody(await readBody(req));
   if (!body || !CAT.known(body.lesson)) return json({ error: 'les' }, 400, cors);
+  if (body.mode !== undefined && P.MODES.indexOf(body.mode) < 0) return json({ error: 'mode' }, 400, cors);
+  if (body.mode === 'wedstrijd' && !CAT.wedstrijd(body.lesson)) return json({ error: 'wedstrijd' }, 400, cors);
   for (let i = 0; i < CREATE_TRIES; i++) {
     const code = P.newClassCode();
     let r;
-    try { r = await stubFor(env, code).createClass({ code, lesson: body.lesson, minutes: body.minutes, research: body.research }); }
+    try { r = await stubFor(env, code).createClass({ code, lesson: body.lesson, minutes: body.minutes, research: body.research, mode: body.mode }); }
     catch (e) { return json({ error: 'relay' }, 503, cors); }
     if (r && r.code) return json({ code: r.code, key: r.key, expiresAt: r.expiresAt }, 200, cors);
-    if (!r || r.err !== 'taken') return json({ error: (r && r.err) || 'relay' }, r && r.err === 'les' ? 400 : 500, cors);
+    if (!r || r.err !== 'taken') return json({ error: (r && r.err) || 'relay' }, r && ['les', 'mode', 'wedstrijd'].indexOf(r.err) >= 0 ? 400 : 500, cors);
   }
   return json({ error: 'busy' }, 503, cors);
 }
@@ -117,7 +120,8 @@ export class ClassRoom extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('{"t":"ping"}', '{"t":"pong"}'));
-    this.room = new Room(ctx, CAT);
+    // FLUSH_MS (optional var, ms): how often a class with changes is stored; default room.FLUSH_MS. Tests set it low.
+    this.room = new Room(ctx, CAT, { flushMs: env.FLUSH_MS });
   }
 
   // RPC from the Worker.
