@@ -68,7 +68,7 @@ test('all three start pages are accepted, anything else is refused', () => {
   const E = env();
   for (const page of E.B.START_PAGES) assert.equal(E.post({ action: 'start', page, lesson: 'verzekerd' }).ok, true, page);
   assert.deepEqual([...E.B.START_PAGES], ['/start/havo-vwo.html', '/start/vmbo.html', '/start/mbo.html']);
-  for (const page of ['/', '/docenten/', '/start/', '/start/jaarplan-blad.html', '/start/havo-vwo', 'https://evil.example/', '', null, undefined, 5, ['/start/mbo.html']])
+  for (const page of ['/', '/docenten/', '/start/', '/start/havo-vwo', 'https://evil.example/', '', null, undefined, 5, ['/start/mbo.html']])
     assert.deepEqual(E.post({ action: 'start', page, lesson: 'verzekerd' }), { ok: false, error: 'page', action: 'start' }, JSON.stringify(page));
   assert.equal(E.rows().length, 3);
 });

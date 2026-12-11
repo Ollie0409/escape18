@@ -1,5 +1,5 @@
 // Start in 60 seconden (11 Dec 2026): three start pages (havo/vwo, vmbo, mbo), one recommended lesson and one big button per page, the
-// set of three lessons from lessons.json (live lessons only), the Jaarplan-blad, the click count (action start, Code.gs v2.12: day, page
+// set of three lessons from lessons.json (live lessons only), the link to docenten/planvel.html (PR #118), the click count (action start, Code.gs v2.12: day, page
 // and lesson slug only) and the two links from the homepage and the teacher page. No lesson page is touched by this change.
 import { test, expect, SITE } from '../lib/fixtures.mjs';
 import fs from 'node:fs';
@@ -11,10 +11,12 @@ const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe
 const LESSONS = JSON.parse(fs.readFileSync(path.join(REPO, 'lessons.json'), 'utf8')).lessons;
 const BY = Object.fromEntries(LESSONS.map(l => [l.slug, l]));
 const SETS = {
-  'havo-vwo': { niveau: 'havo', slugs: ['eerste-maand', 'studiefinanciering', 'belasting-terug'] },
-  vmbo: { niveau: 'vmbo', slugs: ['je-eerste-maand-vmbo', 'eerste-bijbaan-mbo', 'werk-rechten'] },
-  mbo: { niveau: 'mbo', slugs: ['eerste-bijbaan-mbo', 'studiefinanciering-mbo', 'zorgpremie-achterstand'] }
+  'havo-vwo': { niveau: 'havo', slugs: ['eerste-bijbaan', 'maandbudget', 'belasting-terug'] },
+  vmbo: { niveau: 'vmbo', slugs: ['eerste-bijbaan-mbo', 'werk-rechten', 'je-eerste-maand-vmbo'] },
+  mbo: { niveau: 'mbo', slugs: ['eerste-bijbaan-mbo', 'zorgpremie-achterstand', 'lenen-en-rood-staan'] }
 };
+// Second set on the mbo page (mbo niveau 2), same order as docenten/planvel.html (PR #118).
+const MBO2 = ['maandbudget', 'bankzaken', 'kopen-onder-druk'];
 const read = f => fs.readFileSync(path.join(REPO, f), 'utf8');
 const starts = mock => mock.backend.starts.slice(1).map(r => [...r]);
 const startPosts = mock => mock.posts().filter(r => { try { return JSON.parse(r.body).action === 'start'; } catch { return false; } });
@@ -34,7 +36,7 @@ test('the sets: three live lessons per level, in lessons.json, matching the leve
 });
 
 test('no em dash or en dash in the new pages or the new script', () => {
-  for (const f of ['start/havo-vwo.html', 'start/vmbo.html', 'start/mbo.html', 'start/jaarplan-blad.html', 'assets/start.js']) expect(read(f), f).not.toMatch(/[–—]/);
+  for (const f of ['start/havo-vwo.html', 'start/vmbo.html', 'start/mbo.html', 'assets/start.js']) expect(read(f), f).not.toMatch(/[–—]/);
 });
 
 for (const [key, set] of Object.entries(SETS)) {
@@ -54,7 +56,7 @@ for (const [key, set] of Object.entries(SETS)) {
     const storing = page.locator('.st-help a[href="../docenten/bij-storing.html"]'), ict = page.locator('.st-help a[href="../ict-test.html"]');
     await expect(storing).toBeVisible(); await expect(ict).toBeVisible();
     expect((await storing.boundingBox()).y).toBeLessThan(1400);
-    const next = page.locator('.st-next li');
+    const next = page.locator('.st-next:not(.st-alt) li');
     await expect(next).toHaveCount(2);
     for (let i = 0; i < 2; i++) {
       const l = BY[set.slugs[i + 1]];
@@ -62,7 +64,10 @@ for (const [key, set] of Object.entries(SETS)) {
       await expect(next.nth(i).locator('a')).toHaveAttribute('href', `../${l.slug}/#docent`);
       await expect(next.nth(i)).toContainText(moment(l));
     }
-    await expect(page.locator('a[href="jaarplan-blad.html"]')).toBeVisible();
+    const plan = page.locator('a[href="../docenten/planvel.html"]');
+    await expect(plan).toHaveCount(1);
+    await expect(plan).toHaveText('Plan alle lessen per leerjaar met het planvel');
+    await expect(page.locator('a[href*="jaarplan-blad"]')).toHaveCount(0);
     // no claim of curriculum coverage, no effect claim
     const text = await page.locator('main').innerText();
     expect(text).not.toMatch(/dekt (het|de) kerndoel|voldoet aan|bewezen|effectief/i);
@@ -73,7 +78,8 @@ for (const [key, set] of Object.entries(SETS)) {
     await page.goto(SITE() + `start/${key}.html`);
     const hrefs = await page.locator('main a[href]').evaluateAll(a => a.map(x => x.href));
     expect(hrefs.length).toBeGreaterThan(6);
-    for (const h of new Set(hrefs.map(x => x.split('#')[0]))) expect((await request.get(h)).status(), h).toBe(200);
+    // docenten/planvel.html comes with PR #118 (merge #118 before this PR), so it is not fetched here
+    for (const h of new Set(hrefs.map(x => x.split('#')[0]).filter(x => !x.endsWith('/docenten/planvel.html')))) expect((await request.get(h)).status(), h).toBe(200);
   });
 
   test(`${key}: a tap on the big button counts one start (page and lesson only) and still opens the lesson`, async ({ page, mock }) => {
@@ -133,35 +139,33 @@ test.describe('storage blocked', () => {
   });
 });
 
-test('Jaarplan-blad: three sets, blank fields for the school, sentences from lessons.json, one A4 page in print, no script', async ({ page }) => {
-  await page.goto(SITE() + 'start/jaarplan-blad.html');
-  await expect(page.locator('h1')).toHaveText('Escape 18 in uw LOB-plan of jaarplan');
-  await expect(page.locator('table')).toHaveCount(3);
-  const all = [...new Set(Object.values(SETS).flatMap(s => s.slugs))];
-  const body = await page.locator('body').innerText();
-  for (const [key, set] of Object.entries(SETS)) for (const s of set.slugs) {
-    expect(body, s).toContain(BY[s].title);
-    expect(body, s).toContain(moment(BY[s]));
+test('mbo page: mbo niveau 3 en 4 is the default set, mbo niveau 2 is a labelled second set with its own three lessons', async ({ page }) => {
+  await page.goto(SITE() + 'start/mbo.html');
+  await expect(page.locator('#st-mbo2')).toHaveText('Tweede set: mbo niveau 2');
+  const alt = page.locator('.st-alt li');
+  await expect(alt).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    const l = BY[MBO2[i]];
+    expect(l.status).toBe('live');
+    expect(l.leerjaren).toMatch(/mbo niveau 2/);
+    await expect(alt.nth(i).locator('h3')).toContainText(l.title);
+    await expect(alt.nth(i).locator('a')).toHaveAttribute('href', `../${l.slug}/#docent`);
   }
-  expect(all.length).toBeGreaterThan(6);
-  const inputs = page.locator('input.fill');
-  expect(await inputs.count()).toBe(9 * 3 + 6);
-  for (const v of await inputs.evaluateAll(a => a.map(x => x.value))) expect(v).toBe('');
-  for (const l of await inputs.evaluateAll(a => a.map(x => x.getAttribute('aria-label')))) expect(l).toBeTruthy();
-  expect(await page.locator('script').count()).toBe(0);
-  expect(body).toContain('geen onderdeel van het PTA');
-  expect(body).toContain('nog geen effectonderzoek');
-  expect(body).not.toMatch(/dekt (het|de) kerndoel|voldoet aan|bewezen|effectief/i);
-  await page.emulateMedia({ media: 'print' });
-  await expect(page.locator('.noprint')).toBeHidden();
-  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
-  expect((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length).toBe(1);
+  await expect(page.locator('a[data-start-lesson]')).toHaveCount(1);
+  await expect(page.locator('a[data-start-lesson]')).toHaveAttribute('data-start-lesson', 'eerste-bijbaan-mbo');
 });
 
-test('Jaarplan-blad has no network request of its own and no CSP violation (fixtures fail the test otherwise)', async ({ page, mock }) => {
-  await page.goto(SITE() + 'start/jaarplan-blad.html');
-  await page.waitForTimeout(300);
-  expect(mock.posts()).toHaveLength(0);
+test('the start pages use the same sets and order as docenten/planvel.html when that page exists (PR #118)', () => {
+  const f = path.join(REPO, 'docenten/planvel.html');
+  if (!fs.existsSync(f)) return;
+  const rows = [...read('docenten/planvel.html').matchAll(/<th scope="row" class="rh">([^<]+)<[\s\S]*?<\/tr>/g)];
+  const want = { 'Havo en vwo': SETS['havo-vwo'].slugs, 'Vmbo': SETS.vmbo.slugs, 'Mbo niveau 3 en 4': SETS.mbo.slugs, 'Mbo niveau 2': MBO2 };
+  for (const [name, slugs] of Object.entries(want)) {
+    const row = rows.find(r => r[1].trim() === name);
+    expect(row, name).toBeTruthy();
+    const titles = [...row[0].matchAll(/<td><b>([^<]+)<\/b>/g)].map(m => m[1].replace(/&amp;/g, '&'));
+    expect(titles, name).toEqual(slugs.map(x => BY[x].title));
+  }
 });
 
 test('linked from the homepage and the teacher page, one place each', async ({ page }) => {
@@ -189,7 +193,7 @@ test('this change leaves lessons and engines alone: lesson pages are not in the 
 
 test.describe('axe', () => {
   test.use({ bypassCSP: true });
-  for (const [label, url] of [['havo-vwo', 'start/havo-vwo.html'], ['vmbo', 'start/vmbo.html'], ['mbo', 'start/mbo.html'], ['jaarplan-blad', 'start/jaarplan-blad.html']]) {
+  for (const [label, url] of [['havo-vwo', 'start/havo-vwo.html'], ['vmbo', 'start/vmbo.html'], ['mbo', 'start/mbo.html']]) {
     for (const scheme of ['light', 'dark']) {
       test(`axe ${label} ${scheme}`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme });
