@@ -1,7 +1,7 @@
 {
  "slug": "studiefinanciering-mbo",
  "title": "Studiefinanciering in het mbo",
- "lead": "Bijna 18 in de bol: wanneer begint je studiefinanciering, en wat krijg je? Doe je bbl? Dan lees je in kamer 1 wat voor jou geldt.",
+ "lead": "Rond je 18e in de bol: wanneer begint je studiefinanciering, en wat krijg je? Doe je bbl? Dan lees je in kamer 1 wat voor jou geldt.",
  "fictional": "Alles is verzonnen: mensen, school en berichten. De regels en de bedragen van DUO zijn echt.",
  "minutes": 22,
  "variant": "mbo_g-rotterdam",
@@ -248,7 +248,7 @@
  "rooms": [
   {
    "id": "bijna18",
-   "title": "Bijna 18",
+   "title": "Rond je 18e",
    "where": "januari 2027",
    "intro": "Het is januari 2027. Je bent 17 en doet een bol-opleiding. Je vriendin Fenna doet bbl.",
    "docs": {
@@ -1082,7 +1082,7 @@
  "plan": {
   "intro": "Wat ga jij echt regelen na deze les? Maak er een als-dan-plan van. Ieder maakt een eigen plan.",
   "when": [
-   "ik bijna 18 word",
+   "ik 18 word",
    "ik lesgeld moet betalen",
    "ik twijfel over mijn opleiding",
    "ik stop met mijn opleiding",
@@ -1134,7 +1134,7 @@
    ],
    "rows": [
     [
-     "1 Bijna 18",
+     "1 Rond je 18e",
      "1.1 Nu al",
      "Alleen het studentenreisproduct",
      "Bol onder de 18: alleen het reisproduct."
