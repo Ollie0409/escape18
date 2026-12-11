@@ -10,6 +10,10 @@ Invoer (alles zonder namen):
                   moment = les | terugblik | voormeting. voor3/na3 = tweetallen met minstens 3 van 4 lesvragen goed.
                   xvoor/xna = tweetallen met de extra vraag (controlevraag) goed.
   --scholen       Optioneel. klas,school (labels zoals S1, S2; geen schoolnamen nodig).
+  --terugblik-tot Optioneel, datum (JJJJ-MM-DD). Standaard gelijk aan --tot: dan verandert er niets. Een latere datum laat
+                  terugblikrijen (moment = terugblik, uit het scherm of de strook) tot en met die dag meetellen, alleen voor H3
+                  (onthouden). Al het andere blijft eindigen op --tot. Alleen gebruiken als de afwijking is vastgelegd
+                  vóór de eerste pilotgegevens (zie de afwijking van de voor-registratie); het rapport meldt het dan.
   --lessen        Optioneel, mag vaker. Map met een kopie van de site: leest per les het aantal antwoordopties per checkvraag.
                   Verandert een checkvraag, dan krijgt hij een nieuw id; geef dan de oude en de nieuwe kopie mee.
 Gebruik:
@@ -20,7 +24,7 @@ import argparse, csv, json, math, os, random, re, statistics, sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-DOEL_PP, STOP_PP = 25.0, 10.0           # vooraf vastgelegd (voor-registratie, 11 december 2026)
+DOEL_PP, STOP_PP = 25.0, 10.0           # vooraf vastgelegd (voor-registratie, gemerged op 8 december 2026)
 PLAFOND = 0.80                          # klas met 80% of meer al 3 van 4 vooraf: telt mee, maar niet voor het stopsignaal
 MIN_PAREN, MIN_KLASSEN, MIN_SCHOLEN = 3, 3, 2
 VOL_KLASSEN, VOL_SCHOLEN = 6, 3
@@ -50,7 +54,7 @@ def lees_datum(s, us=False):
     return None
 
 
-def lees_events(pad, us, van, tot, testcodes, log):
+def lees_events(pad, us, van, tot, testcodes, log, tb_tot=None):
     out, seen, n_dup, n_test, n_bad = [], set(), 0, 0, 0
     with open(pad, newline='', encoding='utf-8-sig') as f:
         rows = list(csv.reader(f))
@@ -69,9 +73,15 @@ def lees_events(pad, us, van, tot, testcodes, log):
         if not t or not typ:
             n_bad += 1
             continue
-        if cls.startswith('TST') or cls in testcodes or (van and t < van) or (tot and t > tot):
+        if cls.startswith('TST') or cls in testcodes or (van and t < van):
             n_test += 1
             continue
+        laat_tb = False
+        if tot and t > tot:  # na de einddatum telt alleen een terugblikrij mee, en alleen tot --terugblik-tot
+            if not (tb_tot and t <= tb_tot and typ == 'tally'):
+                n_test += 1
+                continue
+            laat_tb = True
         eid = get(r, 'eid')
         if eid:
             if eid in seen:
@@ -83,7 +93,10 @@ def lees_events(pad, us, van, tot, testcodes, log):
         except json.JSONDecodeError:
             n_bad += 1
             continue
-        out.append({'t': t, 'type': typ, 'slug': get(r, 'product').replace('escape18-', ''), 'version': get(r, 'version'),
+        if laat_tb and not (isinstance(data, dict) and data.get('moment') == 'terugblik'):
+            n_test += 1
+            continue
+        out.append({'t': t, 'type': typ, 'laat_tb': laat_tb, 'slug': get(r, 'product').replace('escape18-', ''), 'version': get(r, 'version'),
                     'cls': cls or 'GEEN', 'session': get(r, 'session'), 'data': data if isinstance(data, dict) else {}})
     out.sort(key=lambda e: e['t'])
     log.append(f'Events gelezen: {len(out)} (dubbel op eid: {n_dup}, test of buiten de periode: {n_test}, onleesbaar: {n_bad}).')
@@ -225,7 +238,13 @@ def analyse(a):
     van = lees_datum(a.van) if a.van else None
     tot = lees_datum(a.tot + ' 23:59:59') if a.tot else None
     testcodes = {c.strip().upper() for c in (a.testcodes or '').split(',') if c.strip()}
-    ev = lees_events(a.events, a.us, van, tot, testcodes, log)
+    tb_tot = lees_datum(a.terugblik_tot + ' 23:59:59') if a.terugblik_tot else None
+    if tb_tot and tot and tb_tot <= tot:
+        tb_tot = None  # niet later dan --tot: geen verschil
+    if tb_tot:
+        log.append(f'Let op: terugblikrijen tellen mee tot en met {a.terugblik_tot} (--terugblik-tot), alle andere gegevens tot en met {a.tot}. '
+                   'Dit mag alleen als de afwijking is vastgelegd vóór de eerste pilotgegevens; vermeld het in het rapport onder Afwijkingen.')
+    ev = lees_events(a.events, a.us, van, tot, testcodes, log, tb_tot)
     keys = {}
     for repo in a.lessen or []:  # meer kopieën mogen (oude en nieuwe versie); de eerste die een vraag-id kent, telt
         for slug, ks in lees_sleutels(repo, {e['slug'] for e in ev}, log).items():
@@ -243,6 +262,11 @@ def analyse(a):
     for e in ev:
         k = (e['slug'], e['cls'])
         C = K[k]
+        if e.get('laat_tb'):  # na --tot: alleen de terugblikrij zelf, niets anders (geen versie, geen eerste datum)
+            d = e['data']
+            C['tally'][d['moment']] = {'tweetallen': d.get('pairs'), 'voor3': d.get('pre3'), 'na3': d.get('post3'),
+                                       'xvoor': d.get('xpre'), 'xna': d.get('xpost'), 'bron': 'scherm'}
+            continue
         C['versions'][e['version']] += 1
         C['first'] = C['first'] or e['t']
         d = e['data']
@@ -266,12 +290,20 @@ def analyse(a):
         laat = []
         for r in lees_csv(a.strook):
             dt = lees_datum(r.get('datum'), a.us)
-            if dt and ((van and dt < van) or (tot and dt > tot)):
+            mom = r.get('moment') or 'les'
+            tot_rij = tb_tot if (mom == 'terugblik' and tb_tot) else tot
+            if dt and ((van and dt < van) or (tot_rij and dt > tot_rij)):
                 laat.append(f"{r.get('les')} {r.get('klas')} {r.get('moment')} {r.get('datum')}")
                 continue
             k = (r.get('les', '').replace('escape18-', ''), r.get('klas', '').upper())
             C = K[k]
-            C['tally'][r.get('moment') or 'les'] = {'tweetallen': int_of_none(r.get('tweetallen')), 'voor3': int_of_none(r.get('voor3')),
+            if mom in C['tally']:
+                vorig = C['tally'][mom].get('bron')
+                waarsch = (f'WAARSCHUWING: klasstrookrij voor {k[0]} {k[1]} ({mom}) vervangt het eerder ingelezen getal ({"van het scherm" if vorig == "scherm" else "uit een eerdere strookrij"}). '
+                           'Het getal van de strook telt; controleer dat dit de bedoeling is en voer een klas niet twee keer in.')
+                log.append(waarsch)
+                print(waarsch, file=sys.stderr)
+            C['tally'][mom] = {'tweetallen': int_of_none(r.get('tweetallen')), 'voor3': int_of_none(r.get('voor3')),
                                                     'na3': int_of_none(r.get('na3')), 'xvoor': int_of_none(r.get('xvoor')),
                                                     'xna': int_of_none(r.get('xna')), 'bron': 'papier of mail'}
             if r.get('school'):
@@ -448,6 +480,9 @@ def oordeel(S):
     if S['p1_ruimte'] <= STOP_PP:
         return w + (f'stopsignaal (gemiddeld {pp(S["p1_ruimte"])} in de {S["k_ruimte"]} klassen met ruimte om te stijgen, stopsignaal was '
                     f'+{STOP_PP:.0f} pp of minder): les en check herzien vóór nieuwe scholen.')
+    if S['p1'] >= DOEL_PP:  # gemiddelde haalt het doel, maar de ondergrens ligt niet boven 0
+        return w + (f'doel niet gehaald: gemiddelde haalt +{DOEL_PP:.0f} pp ({pp(S["p1"])}), maar de ondergrens ligt niet boven 0'
+                    + (f' ({pp(lo)})' if lo is not None else '') + ': aanpassen en opnieuw meten.')
     return w + f'tussen stopsignaal en doel ({pp(S["p1"])}): aanpassen en opnieuw meten.'
 
 
@@ -479,8 +514,10 @@ def rapport(R, a):
     rng = random.Random(a.seed)
     tel = [r for r in R['klassen'] if r.get('bron')]
     L = [f'# Escape 18: resultaten pilot (analyse {datetime.now().strftime("%Y-%m-%d %H:%M")})', '',
+         '> WAARSCHUWING: dit bestand bevat klascodes en is alleen voor intern gebruik. Niet publiceren en niet delen; '
+         'het rapport gebruikt labels (klas 1, klas 2).', '',
          f'Bron: {os.path.basename(a.events)}' + (f', {os.path.basename(a.strook)}' if a.strook else '') +
-         f'. Periode: {a.van or "begin"} tot {a.tot or "nu"}. Seed {a.seed}, {a.trekkingen} trekkingen. Voor-registratie: 11 december 2026.', '']
+         f'. Periode: {a.van or "begin"} tot {a.tot or "nu"}. Seed {a.seed}, {a.trekkingen} trekkingen. Voor-registratie: 8 december 2026.', '']
     tel_ja, tel_nee = sum(r['bron'] == 'logboek' for r in tel), sum(r['bron'] == 'klasstrook' for r in tel)
     L += ['## Kerncijfers per les', '', f'Meetellende klassen: {len(tel)} ({tel_ja} met Ja, uit het logboek; {tel_nee} met Nee, uit de klasstrook).', '']
     for slug in sorted({r['les'] for r in R['klassen']}):
@@ -594,6 +631,7 @@ def main(argv=None):
     p.add_argument('--strook'); p.add_argument('--scholen')
     p.add_argument('--lessen', action='append', help='map met een kopie van de site; mag vaker (oude en nieuwe lesversie)')
     p.add_argument('--van', default='2026-12-14'); p.add_argument('--tot', default='2027-02-12')
+    p.add_argument('--terugblik-tot', dest='terugblik_tot', default=None, help='JJJJ-MM-DD; terugblikrijen tellen tot dan mee, alleen voor H3. Alleen met vooraf vastgelegde afwijking.')
     p.add_argument('--testcodes', default=''); p.add_argument('--us', action='store_true', help='datums als maand/dag/jaar')
     p.add_argument('--k', type=int, default=4, help='aantal opties als de lesdata ontbreken')
     p.add_argument('--seed', type=int, default=20261211); p.add_argument('--trekkingen', type=int, default=10000)
