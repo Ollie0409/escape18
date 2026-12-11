@@ -66,7 +66,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 **Date:** maandag 31 augustus tot maandag 7 september 2026 (on screen: "september 2026"). **Where:** Zorgcentrum Zeestad en Installatiebedrijf Zeestad.
 
-**Intro:** "Je bent 17 en begint met de bbl bij Zorgcentrum Zeestad. Je vriendin Amira doet bol en loopt stage."
+**Intro:** "In dit verhaal ben je 17 en begin je met de bbl bij Zorgcentrum Zeestad. Je vriendin Amira doet bol en loopt stage."
 
 ### Document 1 `pok` (type: letter, kind "Praktijkovereenkomst", lines p1 to p4 and p6)
 
@@ -154,7 +154,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 **Date:** maandag 1 februari 2027 (on screen: "februari 2027"). **Where:** thuis, met je loonoverzicht van Zorgcentrum Zeestad.
 
-**Intro:** "Op 12 december 2026 ben je 18 geworden. Het is 1 februari 2027. Je kijkt naar je loon van januari."
+**Intro:** "In dit verhaal ben je op 12 december 2026 18 geworden. Het is 1 februari 2027. Je kijkt naar je loon van januari."
 
 ### Document 1 `strook` (type: table without header, title "Loonoverzicht januari 2027")
 
@@ -205,7 +205,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 - **Retry points to:** tabel row "18 jaar: € 9,56"
 - **Nudge:** "Hoe oud ben je in januari 2027?"
 - **Hint (30 s):** "Zoek je leeftijd in de tabel."
-- **Explanation:** "Je bent 18: minstens € 9,56. Een lager bbl-loon bestaat niet meer."
+- **Explanation:** "In dit verhaal ben je 18: minstens € 9,56. Een lager bbl-loon bestaat niet meer."
 - **Rules:** wml-2027, bbl-2027, wml-leeftijd
 
 ### Vraag 2.2 `tekort` (number, euro, docs: strook, tabel, regel)
@@ -246,7 +246,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 **Date:** donderdag 11 maart 2027, rooster voor week 11 (15 tot en met 21 maart) (on screen: "maart 2027"). **Where:** Zorgcentrum Zeestad.
 
-**Intro:** "Je bent 18. Je collega Jesse is 17 en doet ook bbl. Jesse vraagt: klopt mijn rooster?"
+**Intro:** "In dit verhaal ben je 18. Je collega Jesse is 17 en doet ook bbl. Jesse vraagt: klopt mijn rooster?"
 
 ### Document 1 `rooster` (type: table with header, title "Rooster van Jesse"; also the options of 3.1, keepOrder)
 
@@ -332,7 +332,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 **Date:** donderdag 1 april tot zaterdag 10 april 2027 (on screen: "april 2027"). **Where:** Snackbar Zeestad.
 
-**Intro:** "Je bent 18. Naast je bbl werk je vanaf 1 april bij Snackbar Zeestad. Je hebt daar een nulurencontract."
+**Intro:** "In dit verhaal ben je 18. Naast je bbl werk je vanaf 1 april bij Snackbar Zeestad. Je hebt daar een nulurencontract."
 
 ### Document 1 `app` (type: chat, title "Berichten van Kevin")
 

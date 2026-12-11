@@ -250,7 +250,7 @@
    "id": "leren",
    "title": "Leren en werken",
    "where": "september 2026",
-   "intro": "Je bent 17 en begint met de bbl bij Zorgcentrum Zeestad. Je vriendin Amira doet bol en loopt stage.",
+   "intro": "In dit verhaal ben je 17 en begin je met de bbl bij Zorgcentrum Zeestad. Je vriendin Amira doet bol en loopt stage.",
    "docs": {
     "pok": {
      "type": "letter",
@@ -450,7 +450,7 @@
    "id": "loon",
    "title": "Je loon",
    "where": "februari 2027",
-   "intro": "Op 12 december 2026 ben je 18 geworden. Het is 1 februari 2027. Je kijkt naar je loon van januari.",
+   "intro": "In dit verhaal ben je op 12 december 2026 18 geworden. Het is 1 februari 2027. Je kijkt naar je loon van januari.",
    "docs": {
     "strook": {
      "type": "table",
@@ -583,7 +583,7 @@
      },
      "retry": "Hoe oud ben je in januari 2027?",
      "hint": "Zoek je leeftijd in de tabel.",
-     "explain": "Je bent 18: minstens € 9,56. Een lager bbl-loon bestaat niet meer.",
+     "explain": "In dit verhaal ben je 18: minstens € 9,56. Een lager bbl-loon bestaat niet meer.",
      "sources": [
       "roWml2027",
       "roBblIdx"
@@ -623,7 +623,7 @@
      },
      "retry": "Leg elke rij naast de tabel. Hoe oud ben je in januari 2027?",
      "hint": "Reken niets uit. Vergelijk de bedragen per uur.",
-     "explain": "Je bent 18: minstens € 9,56 per uur. Op je loonoverzicht staat € 6,82. Die rij klopt niet.",
+     "explain": "In dit verhaal ben je 18: minstens € 9,56 per uur. Op je loonoverzicht staat € 6,82. Die rij klopt niet.",
      "sources": [
       "roWml2027",
       "roBblIdx"
@@ -688,7 +688,7 @@
    "id": "rooster",
    "title": "Je rooster",
    "where": "maart 2027",
-   "intro": "Je bent 18. Je collega Jesse is 17 en doet ook bbl. Jesse vraagt: klopt mijn rooster?",
+   "intro": "In dit verhaal ben je 18. Je collega Jesse is 17 en doet ook bbl. Jesse vraagt: klopt mijn rooster?",
    "docs": {
     "rooster": {
      "type": "table",
@@ -901,7 +901,7 @@
    "id": "bijbaan",
    "title": "Een bijbaan erbij",
    "where": "april 2027",
-   "intro": "Je bent 18. Naast je bbl werk je vanaf 1 april bij Snackbar Zeestad. Je hebt daar een nulurencontract.",
+   "intro": "In dit verhaal ben je 18. Naast je bbl werk je vanaf 1 april bij Snackbar Zeestad. Je hebt daar een nulurencontract.",
    "docs": {
     "app": {
      "type": "chat",

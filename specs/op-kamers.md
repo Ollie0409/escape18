@@ -11,7 +11,7 @@ Fiction line (shown once at the start):
 
 Fictional on purpose: the city Zeestad (as in ESC-MAAND), Zeestad Kamers, verhuurder "Mark", Woonhuis Zeestad BV, Lindelaan 8, Havenstraat 12, the friends Daan, Sem and Noor, the bank account (ES00 0000 ...). Every rent amount is invented.
 
-Story time: summer 2027, the summer before the pupil starts studying in Zeestad (havo 5 / vwo 6 pupils of 2026/27 start in September 2027, as in ESC-MAAND room 4). The pupil is 18 in the story ("Je bent inmiddels 18 jaar.", room 1 intro), so signing a lease alone fits the story.
+Story time: summer 2027, the summer before the pupil starts studying in Zeestad (havo 5 / vwo 6 pupils of 2026/27 start in September 2027, as in ESC-MAAND room 4). The pupil is 18 in the story ("In dit verhaal ben je inmiddels 18 jaar.", room 1 intro), so signing a lease alone fits the story.
 
 Code: **2824** (teacher screen: show it only inside the closed Antwoordblad, not on the projected part; G3 all lessons, row 5).
 
@@ -26,7 +26,7 @@ Code: **2824** (teacher screen: show it only inside the closed Antwoordblad, not
 
 ## Kamer 1. De advertentie (maandag 14 juni 2027)
 
-**Intro:** "Je bent inmiddels 18 jaar. Je zoekt een kamer in Zeestad voor september. Op Zeestad Kamers zie je een leuke kamer. Je stuurt de verhuurder een bericht."
+**Intro:** "In dit verhaal ben je inmiddels 18 jaar. Je zoekt een kamer in Zeestad voor september. Op Zeestad Kamers zie je een leuke kamer. Je stuurt de verhuurder een bericht."
 
 ### Document 1a: advertentie (type: list, id: advert)
 Title: "Zeestad Kamers: Kamer Havenstraat 12"
@@ -251,7 +251,7 @@ Title: "Lindelaan 8, kamer 3 (uit je contract)"
 ### Vraag 4.1 (id: kamer, kind: pick, docs: kamer)
 - Prompt: "Kun jij huurtoeslag krijgen voor kamer 3?"
 - Options:
-  - a "Ja, want je bent 18 en je betaalt huur"
+  - a "Ja, want je betaalt huur"
   - b "Ja, want Noor krijgt het ook"
   - c "Nee, want je deelt de keuken, wc en douche"
   - d "Ja, want je kamer heeft een eigen slot"
@@ -467,7 +467,7 @@ Round 2 (ChatGPT, 7 Nov):
 - B12 (RISK, V3.1 nudge "oude gemeente hoeft niets te doen"): applied in own wording, "Je geeft het door aan één gemeente. Waar woon je straks?" No claim about the old municipality.
 - B13 (RISK, V4.2 definition): confirmed on Belastingdienst "voor welke woningen" (door lockable from inside and outside; own woon-/slaapkamer; shared voordeur, gang, trappenhuis allowed). Item c and Noor's n2 now say "eigen deur ... met slot"; explanation adds "van binnen en buiten" and the woon- of slaapkamer; the shared building door is in the teacher note. Answer and digit unchanged (4 items).
 - B14 (RISK, V4.3 stem): applied. Prompt now "Je deelt de keuken, wc en douche. Wanneer kun je voor zo'n kamer soms toch huurtoeslag krijgen?"; "andere voorwaarden" in the explanation, not in the option.
-- B15 (RISK, age) and brief: added "Je bent inmiddels 18 jaar." to the room 1 intro and the story line. The claim about parental consent for minors was not checked; the line is added on the brief's instruction.
+- B15 (RISK, age) and brief: added "In dit verhaal ben je inmiddels 18 jaar." to the room 1 intro and the story line. The claim about parental consent for minors was not checked; the line is added on the brief's instruction.
 - B16 (RISK, 2026 amounts): applied. Teacher note Kamer 4 and the source table say the values hold for 2026 only and must be checked for 2027 at Dienst Toeslagen. Not applied: the claim that toeslagpartner rules change on 1 January 2027; not verified on an official page.
 - G3 OK 3: nudge V1.1 "Lees bericht 3 en 4 van Mark nog eens. Wat kan niet, en wat moet je wel?"
 - G3 OK 4 and A1: V1.1 docs now advert and chat; prompt says "in de advertentie en het gesprek".

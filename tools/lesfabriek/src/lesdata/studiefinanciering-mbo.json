@@ -1,7 +1,7 @@
 {
  "slug": "studiefinanciering-mbo",
  "title": "Studiefinanciering in het mbo",
- "lead": "Bijna 18 in de bol: wanneer begint je studiefinanciering, en wat krijg je? Doe je bbl? Dan lees je in kamer 1 wat voor jou geldt.",
+ "lead": "Rond je 18e in de bol: wanneer begint je studiefinanciering, en wat krijg je? Doe je bbl? Dan lees je in kamer 1 wat voor jou geldt.",
  "fictional": "Alles is verzonnen: mensen, school en berichten. De regels en de bedragen van DUO zijn echt.",
  "minutes": 22,
  "variant": "mbo",
@@ -248,9 +248,9 @@
  "rooms": [
   {
    "id": "bijna18",
-   "title": "Bijna 18",
+   "title": "Rond je 18e",
    "where": "januari 2027",
-   "intro": "Het is januari 2027. Je bent 17 en doet een bol-opleiding. Je vriendin Fenna doet bbl.",
+   "intro": "Het is januari 2027. In dit verhaal ben je 17 en doe je een bol-opleiding. Je vriendin Fenna doet bbl.",
    "docs": {
     "gegevens": {
      "type": "table",
@@ -334,7 +334,7 @@
      "docs": [
       "gegevens"
      ],
-     "prompt": "Je bent nu 17. Wat kun je nu al krijgen van DUO?",
+     "prompt": "In dit verhaal ben je nu 17. Wat kun je nu al krijgen van DUO?",
      "options": [
       [
        "c",
@@ -405,7 +405,7 @@
      ],
      "retry": "In welk kwartaal word je 18? Welk kwartaal komt daarna?",
      "hint": "Lees bij Moeilijke woorden wat een kwartaal is.",
-     "explain": "Je wordt 18 in het eerste kwartaal. Het kwartaal daarna begint op 1 april 2027.",
+     "explain": "In dit verhaal word je 18 in het eerste kwartaal. Het kwartaal daarna begint op 1 april 2027.",
      "sources": [
       "duoVoorw",
       "wsf23"
@@ -458,7 +458,7 @@
    ],
    "digit": "4",
    "clueWrong": {
-    "2": "In februari word je 18. Neem de eerste maand van het kwartaal daarna.",
+    "2": "Stel: je wordt in februari 18. Neem de eerste maand van het kwartaal daarna.",
     "3": "Maart hoort nog bij het kwartaal van je verjaardag."
    },
    "remember": "Voor je 18e: alleen het reisproduct. Vanaf het kwartaal na je 18e: studiefinanciering. In de bbl krijg je geen studiefinanciering.",
@@ -472,7 +472,7 @@
    "id": "geld",
    "title": "Je eerste geld",
    "where": "april 2027",
-   "intro": "Op 20 februari ben je 18 geworden. Het is april 2027. Je woont bij je ouders.",
+   "intro": "In dit verhaal ben je op 20 februari 18 geworden. Het is april 2027. Je woont bij je ouders.",
    "docs": {
     "tabel": {
      "type": "table",
@@ -626,7 +626,7 @@
      },
      "retry": "Hoe oud was je op 1 augustus 2026?",
      "hint": "Een schooljaar in het mbo begint op 1 augustus.",
-     "explain": "Op 1 augustus 2026 was je 17. Op 1 augustus 2027 ben je 18: dan betaal je lesgeld.",
+     "explain": "In dit verhaal was je op 1 augustus 2026 17. Op 1 augustus 2027 ben je 18: dan betaal je lesgeld.",
      "sources": [
       "duoLesgeld",
       "roLesgeld",
@@ -1082,7 +1082,7 @@
  "plan": {
   "intro": "Wat ga jij echt regelen na deze les? Maak er een als-dan-plan van. Ieder maakt een eigen plan.",
   "when": [
-   "ik bijna 18 word",
+   "ik 18 word",
    "ik lesgeld moet betalen",
    "ik twijfel over mijn opleiding",
    "ik stop met mijn opleiding",
@@ -1134,7 +1134,7 @@
    ],
    "rows": [
     [
-     "1 Bijna 18",
+     "1 Rond je 18e",
      "1.1 Nu al",
      "Alleen het studentenreisproduct",
      "Bol onder de 18: alleen het reisproduct."

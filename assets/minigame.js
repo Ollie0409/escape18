@@ -6,7 +6,7 @@
   var root = document.getElementById('mini');
   if (!root) return;
   var POOL = [
-    { q: 'Je wordt 18 op 12 maart. Vanaf wanneer betaal je zelf zorgpremie?',
+    { q: 'Stel je voor: je wordt 18 op 12 maart. Vanaf wanneer betaal je zelf zorgpremie?',
       a: ['Op 1 april', 'Op 12 maart', 'Op 1 januari van het jaar erna'],
       th: 4, until: '2027-08-31', why: 'De premie begint op de eerste dag van de maand na de maand waarin je 18 wordt.', les: 'zorgpremie-achterstand', t: 'Zorgpremie niet betaald' },
     { q: 'Er staat een scooter op jouw naam. Welke verzekering moet je dan hebben?',

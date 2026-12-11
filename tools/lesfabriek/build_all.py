@@ -39,6 +39,35 @@ def norm_page(p):
     return p.replace('__', '/')
 
 
+# Age-neutral audience line (11 Dec 2026): the hub text names who the lessons are for, per lesson level (lessons.json leerjaren).
+# Pages not listed (route-18, verzekerd: pilot lessons in #124) keep the template text until #124 is merged.
+_VO, _MBO, _MIX = ('Leerlingen uit de bovenbouw', 'Pupils in the upper years of secondary school'), \
+    ('Studenten in het mbo', 'Students in vocational education (mbo)'), \
+    ('Leerlingen en studenten van ongeveer 15 tot 20 jaar', 'Pupils and students aged about 15 to 20')
+AUDIENCE = {}
+for _p in ('belasting-terug', 'eerste-bijbaan', 'op-kamers', 'studiefinanciering', 'en/belasting-terug', 'en/verzekerd', 'en/eerste-bijbaan',
+           'en/op-kamers', 'en/studiefinanciering', 'g/rotterdam/verzekerd', 'g/rotterdam/op-kamers'):
+    AUDIENCE[_p] = _VO
+for _p in ('studiefinanciering-mbo', 'g/rotterdam/studiefinanciering-mbo', 'veilig-op-stage'):
+    AUDIENCE[_p] = _MBO
+for _p in ('eerste-bijbaan-mbo', 'g/rotterdam/eerste-bijbaan-mbo', 'rekening-blijft-liggen', 'en/rekening-blijft-liggen', 'g/rotterdam/rekening-blijft-liggen',
+           'je-eerste-stem', 'zorgpremie-achterstand', 'lenen-en-rood-staan', 'huurder-rechten', 'toeslag-terugbetalen', 'studieschuld',
+           'werk-rechten', 'maandbudget', 'bankzaken', 'kopen-onder-druk', 'je-eerste-contract', 'nu-kopen-later-betalen', 'samenwonen',
+           'mag-ik-werken', 'je-eerste-papieren', 'werkproef-1'):
+    AUDIENCE[_p] = _MIX
+_OLD_NL = ('Leerlingen uit de bovenbouw oefenen', 'Leerlingen van 16 tot 18 jaar oefenen')
+_OLD_EN = ('Pupils in the upper years of secondary school practise', 'Pupils aged 16 to 18 practise')
+
+
+def audience(html_text, page):
+    a = AUDIENCE.get(page)
+    if not a:
+        return html_text
+    for o in _OLD_NL: html_text = html_text.replace(o, a[0] + ' oefenen')
+    for o in _OLD_EN: html_text = html_text.replace(o, a[1] + ' practise')
+    return html_text
+
+
 def manifest():
     return json.load(open(f'{SRC}/pages.json', encoding='utf-8'))
 
@@ -59,7 +88,8 @@ def version_for(lesson, entry=None, engine_sha=None):
     return f"{lesson['slug']}-{time.strftime('%Y%m%d')}-{sha[:7]}" + (f'-e{engine_sha[:6]}' if engine_sha else ''), True
 
 
-def render(template, lesson, version):
+def render(template, lesson, version, page=None):
+    template = audience(template, page)
     for k, n in PH_COUNT.items():
         c = template.count(PH[k])
         assert c == n, f'template has {c}x {PH[k]}, expected {n}'
@@ -81,7 +111,7 @@ def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
     entry = man[page]
     lesson = json.load(open(f'{SRC}/lesdata/{page_key(page)}.json', encoding='utf-8'))
     template = open(f"{SRC}/engine/{entry['engine']}", encoding='utf-8', newline='').read()
-    esha = hashlib.sha1(template.encode('utf-8')).hexdigest()
+    esha = hashlib.sha1((template + ('|'.join(AUDIENCE.get(page, ())))).encode('utf-8')).hexdigest()
     version, changed = version_for(lesson, entry, esha)
     if changed:
         print(f'note: {page}: lesson data or engine changed, E18_BUILD -> {version}', file=sys.stderr)
@@ -89,7 +119,7 @@ def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
         man['_dirty'] = True
     out = f'{out_dir}/{page}/index.html'
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    html_out = render(template, lesson, version)
+    html_out = render(template, lesson, version, page)
     if '/' not in page and os.path.exists(f'{site_root or out_dir}/les/{page}.html') and '<link rel="canonical"' not in html_out:  # audit 4 Dec block 2: canonical to the les page
         i = html_out.index('\n', html_out.index('<meta name="description"')) + 1
         html_out = html_out[:i] + f'<link rel="canonical" href="https://ollie0409.github.io/escape18/les/{page}.html">\n' + html_out[i:]
