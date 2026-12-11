@@ -46,7 +46,7 @@ test('de-auf-eigenen-beinen: noindex, not listed anywhere, German page, official
     'Die Familienversicherung endet dann', 'Sie ist kostenlos. Du brauchst keinen Grund', 'muss die Schufa den Eintrag sperren', 'Bei der Verbraucherzentrale NRW ist sie kostenlos',
     'Du hast dafür 14 Tage Zeit', 'Dieser Tag zählt nicht mit', 'kein gesetzliches Widerrufsrecht', 'höchstens 24 Monate', '2,9 %']) expect(txt, s).toContain(s);
   // German, no Dutch or Flemish terms, no dashes
-  for (const bad of ['DigiD', 'DUO', 'zorgverzekering', 'leerling', 'docent', 'havo', 'mbo', 'Groeipakket', '—', '–']) expect(txt, bad).not.toContain(bad);
+  for (const bad of ['DigiD', 'DUO', 'zorgverzekering', 'leerling', 'docent', 'havo', 'mbo', 'Groeipakket', '\u2014', '\u2013']) expect(txt, bad).not.toContain(bad);
   // fictional documents carry "(erfunden)" or "Erfunden"
   for (const [ri, d, k] of [[0, 'vertrag', 'parties'], [0, 'chat', 'name'], [1, 'abrechnung', 'from'], [1, 'chat', 'name'], [2, 'angebot', 'site'], [2, 'datenkopie', 'from'], [3, 'versand', 'from'], [3, 'mobil', 'parties']])
     expect(L.rooms[ri].docs[d][k], d).toMatch(/\(erfunden|erfundenes Beispiel/);

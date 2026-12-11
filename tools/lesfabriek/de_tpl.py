@@ -209,7 +209,7 @@ def main():
     de_keys = keys_of(DE)
     miss = sorted(en_keys - de_keys)
     assert not miss, f'de table misses keys: {miss}'
-    assert '—' not in DE and '–' not in DE, 'dash in de table'
+    assert '\u2014' not in DE and '\u2013' not in DE, 'dash in de table'
     end = s.index('  const TABLE = { nl, en };')
     s = s[:end] + DE + '  };\n' + s[end:]
     for old, new, n in CODE:
