@@ -25,7 +25,7 @@ PLAN = L['teacher']['plan']
 STOP = next(p['at'] for p in PLAN if 'at' in p)
 CHECKED = '11 december 2026'
 UNTIL = '31 december 2027'
-assert (CODE, STOP) == ('5437', 29), (CODE, STOP)  # the texts below quote the lesson; fail loudly when the lesson changes
+assert (CODE, STOP) == ('5431', 29), (CODE, STOP)  # the texts below quote the lesson; fail loudly when the lesson changes
 
 CSS = FONTS + '''
 *{box-sizing:border-box}
@@ -71,37 +71,38 @@ def head(title, eyebrow, sub=''):
 def mentor():
     P = []
     P.append(head('Mentorblad: Je eerste maand als student', 'Voor de studentmentor',
-                  'Een gratis les van ongeveer 45 minuten voor een groep van ongeveer 15 eerstejaars, in teams van 3 of 4 op hun eigen telefoon.'))
+                  'Een gratis les van ongeveer 45 minuten voor een groep van ongeveer 15 eerstejaars, in teams van 3 of 4 (2 mag ook) met een telefoon of laptop per team. Dit mentorblad is het hoofdblad voor mentoren; het docentblad van de les is de algemene versie voor docenten.'))
     P.append(f'''<div class="card"><h3>Wat is de les?</h3>
 <p>Een escape in vier kamers. Teams lezen echte soorten teksten (een advertentie, een chat, een brief) en beantwoorden vragen. Elke kamer geeft een cijfer; samen vormen die het slot van vier cijfers. De onderwerpen: een kamer en de gemeente, zorgverzekering en zorgtoeslag, DUO en een budget, en de bsa met de studieadviseur.</p>
-<p class="small">De personen, Kamerplein, Zorgzaam, de opleiding en de meeste bedragen zijn verzonnen. De regels komen van de Rijksoverheid, DUO, de Belastingdienst en de Fraudehelpdesk. De bedragen van DUO en het eigen risico zijn echt. Je geeft geen les: je start, bewaakt de tijd en leidt de nabespreking. Dit scherm heet in de les "docent": dat ben jij.</p></div>''')
+<p class="small">De personen, Kamerplein, de brief van de zorgverzekeraar, de opleiding en de meeste bedragen zijn verzonnen. De regels komen van de Rijksoverheid, DUO, de Belastingdienst en de Fraudehelpdesk. De bedragen van DUO en het eigen risico zijn echt. Je geeft geen les: je start, bewaakt de tijd en leidt de nabespreking vanaf het mentorscherm.</p></div>''')
     P.append('<h2>Voorbereiding in 5 stappen</h2><ol class="steps">'
              '<li><b>Print</b> dit blad, de mentorkaart, het scorebord en de turflijst. Neem pen en papier mee. Speel de les als je kunt een keer zelf door op je telefoon (de timer is 22 minuten).</li>'
-             f'<li><b>Open het mentorscherm.</b> Dat is de lesadres met <b>#docent</b> erachter ({e(MENTORURL)}). Het scherm zegt "docent": dat ben jij, ook al ben je geen docent. Open het op je telefoon of laptop; zet het op een scherm of beamer als er een is.</li>'
+             f'<li><b>Open het mentorscherm.</b> Dat is het lesadres met <b>#docent</b> erachter ({e(MENTORURL)}). Open het op je telefoon of laptop; zet het op een scherm of beamer als er een is. Daar staat ook <i>Projectiemodus</i>: groot, met de code, de QR-code en de timer.</li>'
              '<li><b>Kies Ja of Nee</b> bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Twijfel je? De les zegt: kies Nee. Tik dan op <b>Start de les</b>. Je ziet de klascode, de korte link en een QR-code voor de teams.</li>'
-             '<li><b>Vorm de teams</b> van 3 of 4 (de les staat 2 tot 4 toe), met een telefoon per team. Laat elk team een naam kiezen en schrijf die op het scorebord. Zet de link vooraf alleen in de groepsapp en start de les pas in de zaal.</li>'
+             '<li><b>Vorm de teams</b> van 3 of 4 (2 mag ook), met een telefoon of laptop per team. Laat elk team een naam kiezen en schrijf die op het scorebord. Zet de link vooraf alleen in de groepsapp en start de les pas in de zaal.</li>'
              '<li><b>Leg uit</b> (twee minuten). Zeg: de mensen, de opleiding en de meeste bedragen zijn verzonnen, de regels zijn echt. Spreek af wie voorleest en wie tikt, en wissel per kamer. Toon de slotcode nooit en lees hem niet voor.</li></ol>')
     rows = ''
     for p in PLAN:
         if 'at' in p:
-            rows += f'<tr class="stoprow"><td><b>{p["at"]}</b></td><td class="n"></td><td><b>Stop.</b> Iedereen stopt, ook wie niet klaar is. Laat iedereen op <i>We stoppen</i> tikken en dan op <i>Naar de eindcheck</i>.</td></tr>'
+            rows += f'<tr class="stoprow"><td><b>{p["at"]}</b></td><td class="n"></td><td><b>Stop.</b> Tik op het mentorscherm op <i>Stop de escape</i>. Iedereen stopt, ook wie niet klaar is. Laat iedereen op <i>We stoppen</i> tikken en dan op <i>Naar de eindcheck</i>.</td></tr>'
         else:
             what = {
                 'Klassikale start': 'Laat de teams hun telefoon pakken. Een of twee open vragen aan de groep, bijvoorbeeld: wat moet je in je eerste maand regelen? Geen vragen over eigen ervaringen. Loopt het inloggen nog? Sla dit dan over.',
                 'Uitleg en inloggen': 'Uitleg en teams, zie stap 4 en 5.',
-                'Startcheck': 'Elk team beantwoordt vier vragen en een controlevraag. <b>Geen hints.</b> Turf per onderwerp op de turflijst.',
-                'Escape': 'Start de timer. Teams spelen vier kamers en schrijven elk cijfer op. Loopt een team achter? Wijs naar de regel, niet naar het antwoord. Noteer op het scorebord welke kamer een team bereikt.',
-                'Eindcheck': 'De andere vorm, over dezelfde regels. Daarna ziet elk team wat het voor en na goed had. Turf weer.',
-                'Nabespreken': 'Zie hieronder. Begin bij de kamer die het lastigst was.',
+                'Startcheck': 'Elk team beantwoordt vier vragen en een controlevraag. <b>Geen hints.</b> Teams zien nu nog niet wat goed is: turf nog niet.',
+                'Escape': 'Start de timer (in de Projectiemodus als er een scherm is). Teams spelen vier kamers en schrijven elk cijfer op. Loopt een team achter? Wijs naar de regel, niet naar het antwoord. Noteer op het scorebord welke kamer een team bereikt.',
+                'Eindcheck': 'De andere vorm, over dezelfde regels. Daarna ziet elk team op het eindscherm per vraag goed of fout, voor en na.',
+                'Turven': 'Loop langs de teams. Op het eindscherm staat een blok <i>Voor</i> en een blok <i>Na</i>, elk met vier vragen in dezelfde volgorde. Turf rij 1, 2 en 4 van beide blokken op de turflijst. Deze 2 minuten gaan van het nabespreken af. Geen turflijst? Begin dan meteen met nabespreken.',
+                'Nabespreken': 'Zie blad 2. Begin bij de kamer die het lastigst was.',
                 'Mijn eerste maand': 'Iedereen kiest een eigen plan of vult het papiertje in. Niemand hoeft voor te lezen. Daarna de slotvraag: <i>Noem één ding dat je deze week regelt.</i>',
                 'Reserve': 'Voor inloggen dat uitloopt.'}[p['title']]
             rows += f'<tr><td><b>{p["from"]} tot {p["to"]}</b></td><td class="n">{p["to"]-p["from"]}</td><td><b>{e(p["title"])}.</b> {what}</td></tr>'
     P.append('<h2>Tijdplan voor een blok van 45 minuten</h2><table><tr><th style="width:15%">Minuut</th><th style="width:7%">Min.</th><th>Wat je doet</th></tr>' + rows + '</table>')
     # page 2
     P.append('<div class="pb"></div>' + head('Nabespreking, noodplan en hulp', 'Mentorblad, blad 2'))
-    P.append('<h2>Nabespreking per kamer</h2><p class="small">Je hebt 7 minuten: kies 1 of 2 kamers en begin bij de lastigste. Vraag met handopsteken welk team bij de startcheck 3 of 4 goed had, en bij de eindcheck.</p>')
+    P.append('<h2>Nabespreking per kamer</h2><p class="small">Je hebt 5 minuten (na 2 minuten turven): kies 1 of 2 kamers en begin bij de lastigste.</p>')
     say = {'kamer': ['Zeg erbij: Sam, Mark en Kamerplein zijn verzonnen. Veel eerstejaars zoeken een kamer via groepsapps; daar gelden dezelfde signalen.', 'Hoe check je een verhuurder die je niet kent?', 'Waarom vraagt een oplichter vaak om vandaag nog te betalen?'],
-           'zorg': ['Zeg erbij: Lina en Zorgzaam zijn verzonnen; het eigen risico van € 400 in 2027 is echt. Geef geen advies over een verzekeraar.', 'Wat kan er misgaan als je een nieuwe bijbaan niet doorgeeft?', 'Waar check je of je zorgtoeslag kunt krijgen?'],
+           'zorg': ['Zeg erbij: Lina en de brief zijn verzonnen; het eigen risico van € 400 in 2027 is echt. Geef geen advies over een verzekeraar.', 'Wat kan er misgaan als je een nieuwe bijbaan niet doorgeeft?', 'Waar check je of je zorgtoeslag kunt krijgen?'],
            'geld': ['Zeg erbij: het budget van Sam is verzonnen; de bedragen van DUO zijn echt (2027). Geef geen advies over een bank of over lenen.', 'Hoe zorg je dat je in de introductieweek niet je hele budget uitgeeft?', 'Wat doe je als je aan het eind van de maand geld tekortkomt?'],
            'bsa': ['Zeg erbij: de OER en de norm van 45 punten zijn verzonnen. De echte norm verschilt per opleiding; kijk in de OER van je eigen opleiding.', 'Wat zou jou tegenhouden om naar een studieadviseur te gaan?', 'Waar vind je de studieadviseur van je eigen opleiding?']}
     tr = ''
@@ -115,7 +116,7 @@ def mentor():
              '<li><b>Eén telefoon valt uit:</b> het team kijkt mee op het scherm van een ander team. De les staat 2 tot 4 per scherm toe.</li>'
              '<li><b>Geen of trage wifi:</b> vraag teams om mobiele data. Loopt het inloggen op minuut 4 nog? Sla de klassikale start over.</li>'
              '<li><b>Het scherm van een team hangt:</b> laad de pagina opnieuw met dezelfde link en klascode. Het mentorscherm opnieuw openen met dezelfde link kan ook; binnen 3 uur staan dezelfde klascode en keuze er weer.</li>'
-             '<li><b>Lukt het helemaal niet:</b> sla het spel over en doe alleen de nabespreking met de vragen hierboven en de slotvraag. Een papieren reserve voor de kamers bestaat nog niet.</li></ul></div>'
+             '<li><b>Lukt het helemaal niet:</b> op het mentorscherm staat <i>Kamers op papier (studenten)</i>, zonder antwoorden en zonder code. Print die vooraf als reserve. Geen papier? Doe dan alleen de nabespreking met de vragen hierboven en de slotvraag.</li></ul></div>'
              '<div class="card"><h3>Hulp en doorverwijzen</h3><p>Dit zijn de hulpplekken die de les zelf noemt:</p><ul class="bul"><li>Inschrijven: je gemeente</li><li>Studiefinanciering: Mijn DUO</li><li>Toeslagen: de BelastingTelefoon</li><li>De studie en de bsa: je studieadviseur (en een studentendecaan bij zorgen)</li></ul>'
              '<p class="small" style="margin-top:4px">Over deze les of een fout gevonden: ' + MAIL + '.</p></div></div>')
     P.append('<div class="card stop"><h3>Let op</h3><ul class="bul">'
@@ -139,12 +140,12 @@ def kaart():
     css = '<style>body{font-size:9.2pt;line-height:1.33}h1{font-size:16pt}.steps li{margin-bottom:4px}.pb{break-before:page}</style>'
     P = [css, head('Mentorkaart', 'Je eerste maand als student'),
          '<ol class="steps">'
-         f'<li><b>Open het mentorscherm:</b> de les met <b>#docent</b> erachter ({e(MENTORURL)}). Het scherm zegt "docent": dat ben jij.</li>'
-         '<li><b>Start de les.</b> Delen met Escape 18? Twijfel je: kies Nee. Tik op Start de les en laat de klascode of QR-code zien. Teams van 3 of 4, een telefoon per team, teamnaam op het scorebord.</li>'
+         f'<li><b>Open het mentorscherm:</b> de les met <b>#docent</b> erachter ({e(MENTORURL)}).</li>'
+         '<li><b>Start de les.</b> Delen met Escape 18? Twijfel je: kies Nee. Tik op Start de les en laat de klascode of QR-code zien (Projectiemodus). Teams van 3 of 4 (2 mag ook), een telefoon of laptop per team, teamnaam op het scorebord.</li>'
          '<li><b>Leg uit (minuut 2 tot 4).</b> Mensen, opleiding en de meeste bedragen zijn verzonnen, de regels zijn echt. Wie leest voor, wie tikt: wissel per kamer.</li>'
-         '<li><b>Startcheck (minuut 4 tot 7).</b> Vier vragen per team, geen hints. Turf op de turflijst.</li>'
-         '<li><b>Spelen (minuut 7 tot 29).</b> Wijs naar de regel, niet naar het antwoord. Scorebord bijhouden. <b>Minuut 29: stop.</b> Alle teams op <i>We stoppen</i>, dan <i>Naar de eindcheck</i>. Slotcode niet voorlezen.</li>'
-         '<li><b>Eindcheck en nabespreken (minuut 29 tot 39).</b> Eindcheck turven. Daarna 1 of 2 vragen per kamer, begin bij de lastigste. Minuut 39 tot 44: iedereen kiest een plan. Slotvraag: <i>Noem één ding dat je deze week regelt.</i></li></ol>',
+         '<li><b>Startcheck (minuut 4 tot 7).</b> Vier vragen per team, geen hints. Nog niet turven: teams zien nog niet wat goed is.</li>'
+         '<li><b>Spelen (minuut 7 tot 29).</b> Wijs naar de regel, niet naar het antwoord. Scorebord bijhouden. <b>Minuut 29: stop.</b> Tik op <i>Stop de escape</i>. Alle teams op <i>We stoppen</i>, dan <i>Naar de eindcheck</i>. Slotcode niet voorlezen.</li>'
+         '<li><b>Eindcheck, turven, nabespreken (minuut 29 tot 39).</b> Na de eindcheck: loop langs de teams en turf rij 1, 2 en 4 van <i>Voor</i> en <i>Na</i> op het eindscherm (2 minuten). Daarna 1 of 2 vragen per kamer, begin bij de lastigste. Minuut 39 tot 44: iedereen kiest een plan. Slotvraag: <i>Noem één ding dat je deze week regelt.</i></li></ol>',
          '<div class="pb"></div>', head('Achterkant', 'Mentorkaart'),
          '<div class="card"><h3>Vragen per kamer</h3><ul class="bul">'
          '<li><b>1 Kamer:</b> Waarom vraagt een oplichter vaak om vandaag nog te betalen?</li>'
@@ -159,25 +160,26 @@ def kaart():
 
 # ---------------------------------------------------------------- scorebord.pdf (A4 landscape)
 def scorebord():
-    rows = ''.join('<tr style="height:15mm"><td></td><td class="n">' + ' '.join(f'<span style="display:inline-block;width:9mm;height:9mm;border:1.3px solid #10262f;border-radius:50%;text-align:center;line-height:9mm;font-weight:700">{k}</span>' for k in range(1, 5)) + '</td><td></td><td class="n"><span class="box"></span>Ja &nbsp; <span class="box"></span>Nee</td></tr>' for _ in range(8))
+    rows = ''.join('<tr style="height:15mm"><td></td><td class="n">' + ' '.join(f'<span style="display:inline-block;width:9mm;height:9mm;border:1.3px solid #10262f;border-radius:50%;text-align:center;line-height:9mm;font-weight:700">{k}</span>' for k in range(1, 5)) + '</td><td class="n"><span class="box"></span>Ja &nbsp; <span class="box"></span>Nee</td></tr>' for _ in range(8))
     h = head('Scorebord', 'Je eerste maand als student', 'Groepsnummer: ............ &nbsp;&nbsp; Datum: ............ &nbsp;&nbsp; Alleen teamnamen, geen namen van studenten.')
-    t = ('<table style="font-size:10.5pt"><tr><th style="width:30%">Teamnaam</th><th style="width:26%">Kamer bereikt (omcirkel de laatste)</th>'
-         '<th style="width:22%">Tijd (min:sec)</th><th>Slot open?</th></tr>' + rows + '</table>')
-    n = f'<p class="small muted" style="margin-top:6px">Tijd: de tijd die het team op het scherm ziet, of de minuut waarop het slot openging (de les stopt op minuut {STOP}). Het slot opent met een code van vier cijfers, een cijfer per kamer.</p>'
+    t = ('<table style="font-size:10.5pt"><tr><th style="width:38%">Teamnaam</th><th style="width:34%">Kamer bereikt (omcirkel de laatste)</th>'
+         '<th>Slot open?</th></tr>' + rows + '</table>')
+    n = f'<p class="small muted" style="margin-top:6px">Het slot opent met een code van vier cijfers, een cijfer per kamer. Het telt hoeveel vragen een team in één keer goed heeft, niet hoe snel het is; daarom staat er geen tijd op dit bord. De les stopt op minuut {STOP}.</p>'
     return h + t + n + foot(), 'A4 landscape', True
 
 # ---------------------------------------------------------------- turflijst.pdf
 def turflijst():
     A, B = L['check']['A'], L['check']['B']
     pick = [0, 1, 3]  # verhuizing, premie, studieadviseur (question 3, toeslag, and the control question are not tallied)
-    topics = ['Verhuizing doorgeven', 'Vanaf wanneer eigen premie', 'Wanneer naar de studieadviseur']
+    topics = ['Verhuizing doorgeven (rij 1)', 'Vanaf wanneer eigen premie (rij 2)', 'Wanneer naar de studieadviseur (rij 4)']
     cell = '<td style="height:17mm"></td>'
     rows = ''.join(f'<tr><td><b>{i+1}. {t}</b><br><span class="small muted">Vorm A: {e(A[k]["prompt"])}<br>Vorm B: {e(B[k]["prompt"])}</span></td>{cell}{cell}</tr>' for i, (t, k) in enumerate(zip(topics, pick)))
-    h = head('Turflijst', 'Start- en eindcheck', 'Een lijst per groep. Tel <b>teams</b>, geen personen. Zet nergens een naam.')
+    h = head('Turflijst', 'Start- en eindcheck', 'Een lijst per groep. Turf <b>na de eindcheck</b>. Tel <b>teams</b>, geen personen. Zet nergens een naam.')
     meta = '<table style="margin-bottom:8px"><tr><td style="width:34%">Groepsnummer: </td><td style="width:33%">Aantal teams: </td><td>Teams met slot open: </td></tr></table>'
     t = ('<table><tr><th>Vraag (tel het aantal teams dat het goed had)</th><th style="width:22%">Startcheck: aantal teams goed</th><th style="width:22%">Eindcheck: aantal teams goed</th></tr>' + rows + '</table>')
-    note = ('<p class="small" style="margin-top:8px">Elk team ziet na de eindcheck zelf wat het goed had, voor en na. Vorm A en vorm B hebben dezelfde onderwerpen: turf per onderwerp, ook als de vorm verschilt. '
-            'De vraag over zorgtoeslag en de controlevraag turf je niet. Schrijf alleen aantallen op en geef de lijst af zoals met de organisatie is afgesproken.</p>')
+    note = ('<p class="small" style="margin-top:8px"><b>Zo turf je.</b> Bij de startcheck ziet een team nog niet wat goed is. Pas na de eindcheck staat op het eindscherm van elk team een blok <i>Voor</i> (startcheck) en een blok <i>Na</i> (eindcheck), '
+            'elk met vier vragen in dezelfde volgorde en per vraag goed of fout. Loop langs de teams en turf rij 1, 2 en 4 van <i>Voor</i> in de kolom startcheck en van <i>Na</i> in de kolom eindcheck. '
+            'Vorm A en vorm B hebben dezelfde onderwerpen in dezelfde volgorde, dus de vorm maakt niet uit. Rij 3 (zorgtoeslag) en de extra vraag turf je niet. Schrijf alleen aantallen op en geef de lijst af zoals met de organisatie is afgesproken.</p>')
     return h + meta + t + note + foot(), 'A4', False
 
 # ---------------------------------------------------------------- organisatoren.pdf
@@ -185,10 +187,10 @@ def organisatoren():
     h = head('Je eerste maand als student', 'Voor organisatoren van een introductieweek', 'Een gratis les voor eerstejaars, geleid door een studentmentor.')
     body = f'''
 <h2>Wat is het?</h2>
-<p>Een spel van 45 minuten in teams van 3 of 4 op de eigen telefoon, in de browser, zonder account. Teams lezen echte soorten teksten en lossen vier kamers op over een kamer en de gemeente, zorgverzekering en zorgtoeslag, DUO en een budget, en de bsa met de studieadviseur. Een start- en eindcheck laat zien wat de groep erbij heeft geleerd. De les is gratis.</p>
+<p>Een spel van 45 minuten in teams van 3 of 4 (2 mag ook) op een telefoon of laptop, in de browser, zonder account. Teams lezen echte soorten teksten en lossen vier kamers op over een kamer en de gemeente, zorgverzekering en zorgtoeslag, DUO en een budget, en de bsa met de studieadviseur. Een start- en eindcheck laat zien wat de groep erbij heeft geleerd. De les is gratis.</p>
 <div class="cols"><div>
 <h2>Wat jullie nodig hebben</h2><ul class="bul"><li>Een ruimte per groep van ongeveer 15 studenten, voor 45 minuten.</li><li>Een scherm of beamer voor de mentor, als dat er is.</li><li>Per groep een studentmentor met een telefoon, en wifi of mobiele data voor de teams.</li><li>Printwerk: mentorblad, mentorkaart, scorebord en turflijst, een setje per groep.</li></ul></div>
-<div><h2>Wat mentors krijgen</h2><ul class="bul"><li>Een mentorblad van 3 pagina\'s met voorbereiding, tijdplan, nabespreking en antwoorden.</li><li>Een mentorkaart (A5) met de 6 stappen.</li><li>Een scorebord en een turflijst voor start- en eindcheck, per groep.</li><li>Geen docent nodig: het scherm heet "docent", dat is de mentor.</li></ul></div></div>
+<div><h2>Wat mentors krijgen</h2><ul class="bul"><li>Een mentorblad van 3 pagina\'s met voorbereiding, tijdplan, nabespreking en antwoorden. Dat is hun hoofdblad.</li><li>Een mentorkaart (A5) met de 6 stappen.</li><li>Een scorebord en een turflijst voor start- en eindcheck, per groep.</li><li>Geen docent nodig: de mentor leidt de les vanaf het mentorscherm.</li></ul></div></div>
 <h2>Privacy in een regel</h2>
 <p>Geen account en geen namen: de les bewaart alleen welke antwoorden een groep kiest, nooit wie het was, en alleen als de mentor Ja kiest. De mentor mag altijd Nee kiezen.</p>
 <h2>Waar staat de les nu?</h2>

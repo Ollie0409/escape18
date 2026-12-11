@@ -2,7 +2,7 @@
  "slug": "studentstart",
  "title": "Je eerste maand als student",
  "lead": "Je gaat studeren en zoekt een kamer. Hoe herken je een nepkamer, en wanneer schrijf je je in? Wat regel je voor je zorgverzekering, DUO en je budget? En wanneer ga je naar je studieadviseur?",
- "fictional": "Sam, Lina, Mark en de opleiding van Sam zijn verzonnen. Ook Kamerplein, Zorgzaam en de meeste bedragen zijn verzonnen. De bedragen van DUO en het eigen risico zijn echt. De regels komen van de Rijksoverheid, DUO, de Belastingdienst en de Fraudehelpdesk.",
+ "fictional": "Sam, Lina, Mark en de opleiding van Sam zijn verzonnen. Ook Kamerplein, de brief van de zorgverzekeraar en de meeste bedragen zijn verzonnen. De bedragen van DUO en het eigen risico zijn echt. De regels komen van de Rijksoverheid, DUO, de Belastingdienst en de Fraudehelpdesk.",
  "minutes": 22,
  "variant": "basis",
  "checked": "2026-12-11",
@@ -58,46 +58,46 @@
    },
    {
     "id": "A3",
-    "prompt": "Je krijgt zorgtoeslag en gaat meer verdienen. Waar geef je dat door?",
+    "prompt": "Je krijgt zorgtoeslag en gaat meer verdienen. Binnen hoeveel tijd geef je dat door?",
     "options": [
      [
       "a",
-      "Bij de gemeente"
+      "Binnen 1 week"
      ],
      [
       "b",
-      "In Mijn toeslagen"
+      "Binnen 4 weken"
      ],
      [
       "c",
-      "In Mijn DUO"
+      "Binnen 3 maanden"
      ],
      [
       "d",
-      "Bij je zorgverzekeraar"
+      "Pas bij de definitieve berekening"
      ]
     ],
     "correct": "b"
    },
    {
     "id": "A4",
-    "prompt": "Na blok 1 heb je veel minder punten dan je wilde. Wanneer maak je een afspraak met je studieadviseur?",
+    "prompt": "In jouw OER staat: minder dan de helft van je punten na een blok? Ga dan meteen naar je studieadviseur. Na blok 1 heb je 6 van de 15 punten. Na blok 2 heb je er 18 van de 30. Wanneer maak je een afspraak?",
     "options": [
      [
       "a",
-      "Na het bsa in de zomer"
+      "Na blok 2"
      ],
      [
       "b",
-      "Na het laatste advies"
+      "Na het bsa in de zomer"
      ],
      [
       "c",
-      "Na de herkansingen"
+      "Na blok 3"
      ],
      [
       "d",
-      "Na blok 1, dus meteen"
+      "Na blok 1"
      ]
     ],
     "correct": "d"
@@ -176,49 +176,49 @@
    },
    {
     "id": "B3",
-    "prompt": "Je hebt zorgtoeslag. Je inkomen gaat omhoog door een nieuwe baan. Waar geef je dat door?",
+    "prompt": "Je hebt zorgtoeslag. Je inkomen gaat omhoog door een nieuwe baan. Binnen hoeveel tijd geef je dat door?",
     "options": [
      [
       "a",
-      "In Mijn DUO"
+      "Binnen 3 maanden"
      ],
      [
       "b",
-      "Bij je zorgverzekeraar"
+      "Pas bij de definitieve berekening"
      ],
      [
       "c",
-      "In Mijn toeslagen"
+      "Binnen 4 weken"
      ],
      [
       "d",
-      "Bij de gemeente"
+      "Binnen 1 week"
      ]
     ],
     "correct": "c"
    },
    {
     "id": "B4",
-    "prompt": "Je eerste tussentijdse advies is slecht. Wanneer praat je met je studieadviseur?",
+    "prompt": "In jouw OER staat: minder dan de helft van je punten na een blok? Ga dan meteen naar je studieadviseur. Na blok 1 heb je 8 van de 15 punten. Na blok 2 heb je er 14 van de 30. Wanneer maak je een afspraak?",
     "options": [
      [
       "a",
-      "Na dat advies, dus meteen"
+      "Na blok 1"
      ],
      [
       "b",
-      "Na het laatste advies van het jaar"
+      "Na blok 2"
      ],
      [
       "c",
-      "Na het bsa in de zomer"
+      "Na blok 3"
      ],
      [
       "d",
-      "Na de herkansingen"
+      "Na het bsa in de zomer"
      ]
     ],
-    "correct": "a"
+    "correct": "b"
    },
    {
     "id": "XB",
@@ -493,7 +493,7 @@
     "brief": {
      "type": "letter",
      "kind": "Brief (verzonnen)",
-     "from": "Zorgverzekeraar Zorgzaam",
+     "from": "De zorgverzekeraar van Lina",
      "place": "25 augustus 2027",
      "greeting": "Beste Lina,",
      "lines": [
@@ -518,8 +518,8 @@
        "Misschien kun je zorgtoeslag krijgen. Kijk op toeslagen.nl."
       ]
      ],
-     "sign": "Met vriendelijke groet, Zorgzaam",
-     "note": "Verzonnen brief en verzekeraar. Het eigen risico van € 400 in 2027 is echt.",
+     "sign": "Met vriendelijke groet, je zorgverzekeraar",
+     "note": "Verzonnen brief. Het eigen risico van € 400 in 2027 is echt.",
      "plain": "Premie: wat je elke maand betaalt voor je verzekering. Eigen risico: het deel van je zorgkosten dat je eerst zelf betaalt. Zorgtoeslag: geld van de overheid als hulp bij je premie."
     }
    },
@@ -536,7 +536,7 @@
      ],
      [
       "r3",
-      "Voor zorgtoeslag ben je 18 of ouder en heb je een Nederlandse zorgverzekering. Je hebt de Nederlandse nationaliteit of een verblijfsvergunning. Je inkomen en vermogen zijn niet te hoog. Je vraagt het aan in Mijn toeslagen."
+      "Voor zorgtoeslag ben je 18 of ouder en heb je een Nederlandse zorgverzekering. Je bent Nederlander, of je mag hier wonen, bijvoorbeeld als EU-burger of met een verblijfsvergunning. Je inkomen en vermogen zijn niet te hoog. Je vraagt het aan in Mijn toeslagen."
      ],
      [
       "r4",
@@ -614,10 +614,11 @@
       "rule": "r3"
      },
      "retry": "Lees regel 3 en de eerste zin van de brief.",
-     "hint": "Lina heeft al een verzekering bij Zorgzaam.",
+     "hint": "Lina heeft al een zorgverzekering.",
      "explain": "Voor zorgtoeslag ben je 18 of ouder, en Lina wordt pas op 3 september 18. Een bijbaan of een eigen woning is geen voorwaarde.",
      "sources": [
-      "roZorgtoeslag"
+      "roZorgtoeslag",
+      "bdNat"
      ]
     },
     {
@@ -625,8 +626,7 @@
      "short": "Nieuwe bijbaan",
      "type": "single",
      "docs": [],
-     "situ": "Sam krijgt zorgtoeslag. Deze week begint Sam aan een bijbaan van 12 uur per week.",
-     "prompt": "Wat doet Sam nu voor de zorgtoeslag?",
+     "prompt": "Sam krijgt zorgtoeslag en begint deze week aan een bijbaan. Wat doet Sam nu voor de zorgtoeslag?",
      "options": [
       [
        "a",
@@ -670,8 +670,8 @@
     "1": "Je hebt meer tijd dan een week. Lees regel 4."
    },
    "remember": "Premie betaal je vanaf de maand na je 18e verjaardag. Verandert je inkomen? Geef het binnen 4 weken door.",
-   "teacherNote": "Zeg erbij: Lina en Zorgzaam zijn verzonnen; het eigen risico van € 400 in 2027 is echt. Geef geen advies over een verzekeraar. Gespreksvraag: wat kan er misgaan als je een nieuwe bijbaan niet doorgeeft?",
-   "teacherDetail": "Rijksoverheid (Ben ik verplicht een zorgverzekering af te sluiten?): wie in Nederland woont of werkt, moet een basisverzekering hebben; onder de 18 geen premie en geen eigen risico; premie vanaf de 1e maand nadat je 18 bent geworden, dan geldt ook het eigen risico. Rijksoverheid (eigen risico): € 385 in 2026, € 400 in 2027, niet voor de huisarts. Rijksoverheid (Kan ik zorgtoeslag krijgen?): 18 of ouder, Nederlandse zorgverzekering, Nederlandse nationaliteit of verblijfsvergunning, inkomen en vermogen niet te hoog, aanvragen via Mijn toeslagen. Belastingdienst: toeslag is een voorschot; wijzigingen zoals een ander inkomen geef je binnen 4 weken door in Mijn toeslagen; een verhuizing geef je alleen aan de gemeente door. Bedragen en inkomensgrens van de zorgtoeslag 2027 noemt de les niet: die waren nog niet definitief.",
+   "teacherNote": "Zeg erbij: Lina en de brief zijn verzonnen; het eigen risico van € 400 in 2027 is echt. Geef geen advies over een verzekeraar. Gespreksvraag: wat kan er misgaan als je een nieuwe bijbaan niet doorgeeft?",
+   "teacherDetail": "Rijksoverheid (Ben ik verplicht een zorgverzekering af te sluiten?): wie in Nederland woont of werkt, moet een basisverzekering hebben; onder de 18 geen premie en geen eigen risico; premie vanaf de 1e maand nadat je 18 bent geworden, dan geldt ook het eigen risico. Rijksoverheid (eigen risico): € 385 in 2026, € 400 in 2027, niet voor de huisarts. Rijksoverheid (Kan ik zorgtoeslag krijgen?): 18 of ouder, Nederlandse zorgverzekering, Nederlandse nationaliteit of verblijfsvergunning, inkomen en vermogen niet te hoog, aanvragen via Mijn toeslagen. Belastingdienst (Kan ik zorgtoeslag krijgen met een andere nationaliteit?): burgers van de EU, de EER en Zwitserland hebben een geldige verblijfsstatus nodig die recht geeft op toeslag; anderen een geldige verblijfsvergunning die recht geeft op toeslagen. Belastingdienst: toeslag is een voorschot; wijzigingen zoals een ander inkomen geef je binnen 4 weken door in Mijn toeslagen; een verhuizing geef je alleen aan de gemeente door. Bedragen en inkomensgrens van de zorgtoeslag 2027 noemt de les niet: die waren nog niet definitief.",
    "discuss": [
     "Waar check je of je zorgtoeslag kunt krijgen?"
    ]
@@ -831,8 +831,7 @@
      "docs": [
       "duo"
      ],
-     "situ": "Lina wil elke maand € 150 extra lenen bij DUO, alleen om uit te gaan.",
-     "prompt": "Wat gebeurt er later met die lening van Lina?",
+     "prompt": "Lina leent elke maand € 150 extra bij DUO om uit te gaan. Wat gebeurt er later met die lening?",
      "options": [
       [
        "a",
@@ -864,15 +863,16 @@
     }
    ],
    "digit": "3",
-   "clue": "Het 3e cijfer: hoeveel tientjes per week heeft Sam om uit te gaan?",
+   "clue": "Het 3e cijfer: hoeveel van de vier bedragen van DUO zijn een beurs en geen lening?",
    "clueFull": true,
    "clueDocs": [
-    "budget"
+    "duo",
+    "rules"
    ],
-   "clueRetry": "Kijk naar je antwoord over uitgaan. Hoeveel keer € 10 is dat?",
+   "clueRetry": "Kijk in de tabel van DUO. Welk bedrag is een lening?",
    "clueWrong": {
-    "1": "Die € 120 is per maand. Reken het om naar een week.",
-    "2": "Tel nog eens: € 120 gedeeld door 4."
+    "4": "Een lening is geen beurs: die betaal je terug, met rente. Lees regel 2.",
+    "2": "Tel elk bedrag in de tabel apart. Welke zijn geen lening?"
    },
    "remember": "Een lening betaal je terug, met rente. Weet per week wat je kunt uitgeven.",
    "teacherNote": "Zeg erbij: het budget van Sam is verzonnen; de bedragen van DUO zijn echt (2027). Geef geen advies over een bank of over lenen. Gespreksvraag: hoe zorg je dat je in de introductieweek niet je hele budget uitgeeft?",
@@ -1015,8 +1015,7 @@
      "docs": [
       "oer"
      ],
-     "situ": "In blok 2 wordt de vader van Sam ernstig ziek. Sam mist daardoor veel colleges.",
-     "prompt": "Wat doet Sam het best volgens de OER?",
+     "prompt": "In blok 2 wordt de vader van Sam ernstig ziek. Sam mist daardoor veel colleges. Wat doet Sam het best volgens de OER?",
      "options": [
       [
        "a",
@@ -1086,16 +1085,16 @@
      ]
     }
    ],
-   "digit": "7",
-   "clue": "Het 4e cijfer: hoeveel punten kwam Sam tekort voor de norm van 45?",
+   "digit": "1",
+   "clue": "Het 4e cijfer: aan het eind van welk studiejaar krijg je een studieadvies?",
    "clueFull": true,
    "clueDocs": [
-    "oer"
+    "rules"
    ],
-   "clueRetry": "Reken 45 min 38.",
+   "clueRetry": "Lees regel 2 nog eens.",
    "clueWrong": {
-    "6": "Tel nog eens: 45 min 38.",
-    "8": "Tel nog eens: 45 min 38."
+    "2": "Lees regel 2 nog eens. Welk studiejaar?",
+    "3": "Na blok 1, 2 en 3 hoor je hoe je ervoor staat. Het studieadvies komt aan het eind van een jaar."
    },
    "remember": "De bsa-regels staan in de OER van je eigen opleiding. Gaat het mis? Ga meteen naar je studieadviseur.",
    "teacherNote": "Zeg erbij: de OER en de norm van 45 punten zijn verzonnen. De echte norm verschilt per opleiding, ook binnen één universiteit; kijk in de OER van je eigen opleiding. Gespreksvraag: wat zou jou tegenhouden om naar een studieadviseur te gaan?",
@@ -1150,12 +1149,12 @@
     "lines": 2
    }
   ],
-  "footer": "Hulp: je gemeente (inschrijven), Mijn DUO (studiefinanciering), de BelastingTelefoon (toeslagen) en je studieadviseur."
+  "footer": "Hulp: je gemeente (inschrijven), Mijn DUO (studiefinanciering), de BelastingTelefoon (toeslagen) en je studieadviseur. Opgelicht? Neem contact op met de Fraudehelpdesk."
  },
  "teacher": {
   "level": "Eerstejaars studenten (hbo en wo)",
   "audience": [
-   "Eerstejaars studenten (hbo en wo), in een introductieweek zoals de Eurekaweek of in de eerste collegeweken. Een studentmentor of begeleider geeft de les; er is geen docent nodig. Het gaat over een kamer en de gemeente, zorgverzekering en zorgtoeslag, DUO en een budget, en het bsa.",
+   "Eerstejaars studenten (hbo en wo), in een introductieweek zoals de Eurekaweek of in de eerste collegeweken. Een studentmentor of begeleider geeft de les; er is geen docent nodig. Mentoren gebruiken het mentorblad (mentor.pdf bij deze les), niet het docentblad. Het gaat over een kamer en de gemeente, zorgverzekering en zorgtoeslag, DUO en een budget, en het bsa.",
    "De regels komen van de Rijksoverheid, DUO, de Belastingdienst en de Fraudehelpdesk, gecontroleerd op 11 december 2026. De OER in kamer 4, de personen en de meeste bedragen zijn verzonnen; de bedragen van DUO en het eigen risico zijn echt.",
    "De les is nieuw, nog niet getest en niet openbaar. Hij is bedoeld voor na de schoolpilot."
   ],
@@ -1171,7 +1170,7 @@
     "from": 2,
     "to": 4,
     "title": "Uitleg en inloggen",
-    "text": "Zet vooraf alleen de link in de groepsapp. Start de les pas in de zaal. Zeg: de mensen, de opleiding en de meeste bedragen zijn verzonnen. De regels zijn echt. Speel in teams van 2 tot 4 op één scherm. Spreek af: wie leest voor, wie tikt. Wissel per kamer."
+    "text": "Zet vooraf alleen de link in de groepsapp. Start de les pas in de zaal. Zeg: de mensen, de opleiding en de meeste bedragen zijn verzonnen. De regels zijn echt. Speel in teams van 3 of 4 op één scherm (2 mag ook). Spreek af: wie leest voor, wie tikt. Wissel per kamer."
    },
    {
     "from": 4,
@@ -1198,9 +1197,15 @@
    },
    {
     "from": 32,
+    "to": 34,
+    "title": "Turven",
+    "text": "Loop langs de teams. Op het eindscherm staat per vraag goed of fout, voor en na. Turf vraag 1, 2 en 4 op de turflijst. Geen turflijst? Begin dan meteen met nabespreken."
+   },
+   {
+    "from": 34,
     "to": 39,
     "title": "Nabespreken",
-    "text": "Vraag met handopsteken: welk team had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+    "text": "Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
    },
    {
     "from": 39,
@@ -1216,7 +1221,7 @@
    }
   ],
   "materials": [
-   "een telefoon of laptop per team van 2 tot 4",
+   "een telefoon of laptop per team van 3 of 4 (2 mag ook)",
    "pen en papier voor de cijfers",
    "een scherm of beamer voor de timer, als die er is",
    "1 papiertje \"Mijn eerste maand\" per student (vooraf geprint, als je het gebruikt)"
@@ -1324,7 +1329,7 @@
     [
      "3",
      "**Cijfer**",
-     "**3** (€ 30 per week is 3 tientjes)"
+     "**3** (3 bedragen zijn een beurs, 1 is een lening)"
     ],
     [
      "4",
@@ -1344,17 +1349,21 @@
     [
      "4",
      "**Cijfer**",
-     "**7** (45 min 38 punten)"
+     "**1** (het studieadvies komt aan het eind van het 1e jaar)"
     ],
     [
      "",
      "**Code**",
-     "**5437**"
+     "**5431**"
     ]
    ],
-   "after": "Start- en eindcheck vorm A: A1 Op 28 augustus; A2 Vanaf 1 december 2027; A3 In Mijn toeslagen; A4 Na blok 1, dus meteen. Vorm B: B1 Op 15 september; B2 Vanaf 1 april 2027; B3 In Mijn toeslagen; B4 Na dat advies, dus meteen.",
+   "after": "Start- en eindcheck vorm A: A1 Op 28 augustus; A2 Vanaf 1 december 2027; A3 Binnen 4 weken; A4 Na blok 1 (6 van de 15 is minder dan de helft). Vorm B: B1 Op 15 september; B2 Vanaf 1 april 2027; B3 Binnen 4 weken; B4 Na blok 2 (8 van de 15 is meer dan de helft, 14 van de 30 minder).",
    "format": "text"
-  }
+  },
+  "noun": [
+   "student",
+   "studenten"
+  ]
  },
  "sources": {
   "fhdHuur": {
@@ -1420,6 +1429,12 @@
   "roBsa": {
    "name": "Rijksoverheid, Wat is het bindend studieadvies (bsa) in het hoger onderwijs?",
    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/wat-is-het-bindend-studieadvies-bsa-in-het-hoger-onderwijs-ho",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "bdNat": {
+   "name": "Belastingdienst, Kan ik zorgtoeslag krijgen met een andere nationaliteit?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/zorgtoeslag-andere-nationaliteit",
    "checked": "2026-12-11",
    "until": "Re-check in July 2027"
   }

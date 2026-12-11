@@ -31,6 +31,7 @@ spec `tests/e2e/specs/lesfabriek.spec.mjs` runs it too.
 | `eerste_maand_brief_2026_12_07.py` | One-off (7 Dec 2026): the handmade pack `pilotpakket/eerste-maand.pdf` has no build script; this re-renders only its information letter (page 18) and splices it in. |
 | `eerste_maand_pakket_2026_12_07.py` | One-off (7 Dec 2026): same pack, blad 07 (privacy) with the fields this engine sends, and the header "bladzijde n van N" redrawn with the real number of pages. |
 | `linkcheck.py` | Static link check of the site (runtime links are covered by the e2e link specs). |
+| `studentstart_tpl.py`, `studentstart_mentor.py` | Hidden lesson studentstart: its own template `src/engine/studentstart.html.tpl` (a copy of nu-kopen-later-betalen with only the interface strings for teams and a mentor changed; rerun after a change to that template) and the mentor kit PDFs. |
 | `../csp.py` | CSP check; `--write` sets the hashes of a page (or adds a default policy to a page without one). |
 
 Requirements: Python 3.10+, `pypdf`, `reportlab`, Python `playwright` with Chromium (only for `pdf`). The stamp uses Liberation Sans when
