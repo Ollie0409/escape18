@@ -220,5 +220,11 @@
   "build": "veilig-op-stage-20261207-98fa6f8-e28afa1",
   "data_sha1": "98fa6f8e4af92027e6add42bc0a0b72ca38ec85d",
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
+ },
+ "de-auf-eigenen-beinen": {
+  "engine": "de-auf-eigenen-beinen.html.tpl",
+  "build": "de-auf-eigenen-beinen-20261211-2c7e205-eedfdce",
+  "data_sha1": "2c7e2053de974fba7755307d10a0bb8e8433d7be",
+  "engine_sha1": "edfdce55ffce12d2344079a74fc4916c8ba8d357"
  }
 }
