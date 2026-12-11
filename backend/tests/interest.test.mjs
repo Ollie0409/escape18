@@ -109,7 +109,7 @@ test('valid request: one row, one mail in u-form, titles and links from lessons.
   assert.equal(rows.length, 1);
   assert.equal(Object.prototype.toString.call(rows[0][0]), '[object Date]');
   assert.deepEqual([...rows[0].slice(1)], ['docent@school.nl', 'Het Lyceum', 'verzekerd', 'nee', 'ja']);
-  assert.deepEqual([...E.sheets.interesse.rows[0]], ['received', 'email', 'school', 'lesson', 'newsletter', 'mail_sent']);
+  assert.deepEqual([...E.sheets.interesse.rows[0]], ['received', 'email', 'school', 'lesson', 'newsletter', 'mail_sent', 'code']);
 });
 
 test('every lesson: mail of 120 to 180 words, no exclamation marks, no em-dashes, no jij-form to the teacher', () => {

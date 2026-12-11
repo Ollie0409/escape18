@@ -1,5 +1,14 @@
 /** @OnlyCurrentDoc */
-/* Escape 18 results endpoint, v2.10 (4 Dec 2026, pilot feedback; one deploy brings v2.8, v2.9 and v2.10 live):
+/* Escape 18 results endpoint, v2.11 (11 Dec 2026, counting letter links for the March 2027 postal mailing; one deploy brings v2.8 to v2.11 live):
+   - doPost {action:'visit', s:'<CODE>', page:'<path>'}: someone came in through the code (?s=CODE) in a letter to a school or school
+     board. Stores one row in the new tab "brieven" with only the day (Europe/Amsterdam, no time), the code (5 capitals or digits) and
+     the page (short allow-list VISIT_PAGES). No IP address, no user agent, no free text, no person; a code names a school or board,
+     never a person. Rows are deleted VISIT_KEEP_MONTHS (12) months after that day by dailyJob (its own wipe, like purgeInterest_).
+     At most VISIT_PER_DAY rows per day for everyone together; a filled honeypot (website) is answered like a success and not stored.
+     Answers always carry action:'visit', so the website can tell an older backend (ok:true, ignored:1) from this one.
+   - doPost interest: optional field s (same code check); a valid code is stored in the new 7th column "code" of the tab interesse
+     (a row without a code keeps its 6 cells). An invalid s is ignored, the request itself is handled as before.
+   v2.10 (4 Dec 2026, pilot feedback; one deploy brings v2.8, v2.9 and v2.10 live):
    - Optional fixed choices, never text: feedback.second (what the teacher needs for a second lesson), feedback.colleague (which roles
      at the school might also use it), pupil_feedback.hard (the hardest part). Tabs Feedback and Lessen and the weekly digest show them.
      Older engines that do not send them keep working; pay and decider stay valid.
@@ -77,7 +86,7 @@ const GET_PER_MIN = 600, GET_COMPUTES_PER_MIN = 60;
 const LOW_PCT = 40, LOW_MIN_N = 5, ROOM_LOW_PCT = 30;
 const DELETE_BY = '2027-08-31', DELETE_BY_IF_CONTINUED = '2027-08-31'; // as promised on privacy.html (B5, Olivier 1 Dec 2026: one date)
 const REMIND_DAYS = 14; // the weekly digest shows the delete reminder from two weeks before DELETE_BY
-const BACKEND_V = '2.10';  // in every doPost receipt, so the platform chat can see which version is deployed
+const BACKEND_V = '2.11';  // in every doPost receipt, so the platform chat can see which version is deployed
 const CLASS_DAYS = 30;   // v2.7: the class summary can be requested up to 30 days after the last row of that class, then not
 const TEXT_DAYS = 90;    // v2.7: teacher free text (feedback worked/notworked, v2.8 also decider) is wiped 90 days after receipt (dailyJob)
 const PAY = ['150', '300', 'niet', 'weetniet'];
@@ -296,6 +305,7 @@ function doPost(e) {
   let body;
   try { body = JSON.parse(raw); } catch (err) { return json_({ ok: false, error: 'bad json' }); }
   if (body && typeof body === 'object' && !Array.isArray(body) && body.action === 'interest') return json_(interest_(body)); // v2.7
+  if (body && typeof body === 'object' && !Array.isArray(body) && body.action === 'visit') return json_(visit_(body)); // v2.11
   const list = (Array.isArray(body) ? body : [body]).slice(0, MAX_IN);
   const t = now_(), rows = [], ignored = {}, notes = {};
   const refuse = function (r, n) { ignored[r] = (ignored[r] || 0) + (n || 1); };
@@ -497,7 +507,7 @@ const SITE = 'https://ollie0409.github.io/escape18/';
 const LESSONS_URL = SITE + 'lessons.json';
 const LESSONS_KEY = 'lessons:v1';                  // CacheService key for the whitelist (6 h); script property LESSONS_JSON keeps a backup
 const INTEREST_SHEET = 'interesse';
-const INTEREST_HEAD = ['received', 'email', 'school', 'lesson', 'newsletter', 'mail_sent']; // mail_sent: ja | nee (failed) | overgeslagen
+const INTEREST_HEAD = ['received', 'email', 'school', 'lesson', 'newsletter', 'mail_sent', 'code']; // mail_sent: ja | nee (failed) | overgeslagen; code (v2.11): letter code, only when the browser had one
 const INTEREST_PER_HOUR = 20;                      // info mails per hour, for everyone together
 const INTEREST_PER_DAY = 40;                       // info mails per 24 h, for everyone together (counted in the tab interesse)
 const INTEREST_REPEAT_H = 24;                      // one info mail per address per 24 h, whatever the lesson
@@ -519,6 +529,7 @@ function interest_(x) {
   if (!lessons) return out({ ok: false, error: 'lessons' });
   if (!Object.prototype.hasOwnProperty.call(lessons, slug)) return out({ ok: false, error: 'lesson' });
   const L = lessons[slug], school = cleanSchool_(x.school), newsletter = x.newsletter === true;
+  const code = (typeof x.s === 'string' && LETTER_CODE_RE.test(x.s)) ? x.s : ''; // v2.11: letter code, optional
   // Abuse limits (v2.7, 4 Dec 2026), so the form cannot be used to mail-bomb someone or to wear out the owner's Gmail:
   // - per recipient: at most one info mail per INTEREST_REPEAT_H hours, whatever the lesson. The address is compared in a canonical
   //   form (canonEmail_: no +tag, no dots in a Gmail name), so naam+1@... or n.a.a.m@gmail.com count as the same inbox. The mail
@@ -542,13 +553,13 @@ function interest_(x) {
     if (seen.sameMailed) { cache.put(key, '1', EID_TTL); return repeat(); }
     if (seen.mailed) { // within 24 h of an info mail to this inbox: store once per lesson, never mail (no cache: the window may end sooner)
       if (seen.sameSkipped) return repeat();
-      sh.appendRow([now_(), safeCell_(email), safeCell_(school), slug, newsletter ? 'ja' : 'nee', INTEREST_SKIPPED]);
+      sh.appendRow([now_(), safeCell_(email), safeCell_(school), slug, newsletter ? 'ja' : 'nee', INTEREST_SKIPPED].concat(code ? [code] : []));
       return out({ ok: true, sent: false, today: true });
     }
     const hourKey = 'im:' + Math.floor(now_().getTime() / 3600000), n = Number(cache.get(hourKey) || 0);
     if (n >= INTEREST_PER_HOUR || seen.sentDay >= INTEREST_PER_DAY || MailApp.getRemainingDailyQuota() < INTEREST_MIN_QUOTA) return out({ ok: false, error: 'busy' });
     cache.put(hourKey, String(n + 1), 3700);
-    sh.appendRow([now_(), safeCell_(email), safeCell_(school), slug, newsletter ? 'ja' : 'nee', 'nee']);
+    sh.appendRow([now_(), safeCell_(email), safeCell_(school), slug, newsletter ? 'ja' : 'nee', 'nee'].concat(code ? [code] : []));
     const row = sh.getLastRow(); // safe: only code under this lock writes to the tab interesse
     let sent = false;
     try {
@@ -618,6 +629,45 @@ function lessonMap_(j) {
   return out;
 }
 
+// ---------- v2.11: letter links (?s=CODE) ----------
+// Body: {action:'visit', s:'<CODE>', page:'<path>', website:''}. Counts which letters lead to a visit. Stored per row: the day, the code
+// and the page, nothing else (no IP address, no user agent, no free text). The code names a school or a school board, never a person.
+const VISIT_SHEET = 'brieven';
+const VISIT_HEAD = ['date', 'code', 'page'];
+const VISIT_PAGES = ['/', '/docenten/', '/lessen.html', '/pilot.html']; // paths on the site; the website sends the path without /escape18
+const VISIT_KEEP_MONTHS = 12;                      // rows in the tab brieven are deleted after this (dailyJob), as on privacy.html
+const VISIT_PER_DAY = 3000;                        // rows per day for everyone together (CacheService counter), against a flooded Sheet
+const LETTER_CODE_RE = /^[A-Z0-9]{5}$/;               // letter code (not the class code CODE_RE)
+
+function visit_(x) {
+  const out = function (o) { o.action = 'visit'; return o; };
+  if (x.website != null && String(x.website).trim() !== '') return out({ ok: true }); // honeypot
+  if (typeof x.s !== 'string' || !LETTER_CODE_RE.test(x.s)) return out({ ok: false, error: 'code' });
+  if (typeof x.page !== 'string' || VISIT_PAGES.indexOf(x.page) < 0) return out({ ok: false, error: 'page' });
+  const day = Utilities.formatDate(now_(), TZ, 'yyyy-MM-dd');
+  const cache = CacheService.getScriptCache(), key = 'vd:' + day;
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return out({ ok: false, error: 'busy' });
+  try {
+    const n = Number(cache.get(key) || 0);
+    if (n >= VISIT_PER_DAY) return out({ ok: true, counted: false });
+    cache.put(key, String(n + 1), EID_TTL);
+    visitSheet_().appendRow([day, x.s, x.page]);
+  } finally { lock.releaseLock(); }
+  return out({ ok: true, counted: true });
+}
+function visitSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(VISIT_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(VISIT_SHEET);
+    sh.getRange(1, 1, 1, VISIT_HEAD.length).setValues([VISIT_HEAD]);
+    sh.setFrozenRows(1);
+    sh.getRange('A:C').setNumberFormat('@'); // the day stays text yyyy-mm-dd
+  }
+  return sh;
+}
+
 function interestSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(INTEREST_SHEET);
@@ -625,7 +675,9 @@ function interestSheet_() {
     sh = ss.insertSheet(INTEREST_SHEET);
     sh.getRange(1, 1, 1, INTEREST_HEAD.length).setValues([INTEREST_HEAD]);
     sh.setFrozenRows(1);
-    sh.getRange('B:F').setNumberFormat('@');
+    sh.getRange('B:G').setNumberFormat('@');
+  } else if (sh.getRange(1, 7).getValue() === '') { // v2.11: sheet from before the column code
+    sh.getRange(1, 7).setValue('code');
   }
   return sh;
 }
@@ -707,8 +759,12 @@ function interestMail_(slug, L, newsletter) {
 }
 
 // dailyJob: delete rows in the tab interesse older than INTEREST_KEEP_MONTHS months. Returns the number of rows deleted.
-function purgeInterest_() {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(INTEREST_SHEET);
+function purgeInterest_() { return purgeOld_(INTEREST_SHEET, INTEREST_KEEP_MONTHS); }
+// v2.11: the same for the tab brieven (VISIT_KEEP_MONTHS).
+function purgeVisits_() { return purgeOld_(VISIT_SHEET, VISIT_KEEP_MONTHS); }
+// Deletes rows whose first cell (a date, or text yyyy-mm-dd) is older than `months` months.
+function purgeOld_(sheetName, months) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(sheetName);
   if (!sh) return 0;
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
@@ -716,7 +772,7 @@ function purgeInterest_() {
     const last = sh.getLastRow();
     if (last < 2) return 0;
     const cut = new Date(now_().getTime());
-    cut.setMonth(cut.getMonth() - INTEREST_KEEP_MONTHS);
+    cut.setMonth(cut.getMonth() - months);
     const vals = sh.getRange(2, 1, last - 1, 1).getValues();
     let n = 0, i = vals.length - 1;
     while (i >= 0) { // from the bottom, in runs, so row numbers above stay valid
@@ -972,6 +1028,7 @@ function dailyJob() {
   const props = PropertiesService.getScriptProperties();
   wipe_(props, 'wipeText', purgeText_);
   wipe_(props, 'wipeInterest', purgeInterest_);
+  wipe_(props, 'wipeVisits', purgeVisits_); // v2.11
   const A = readAll_(null);
   writeTabs_(A);
   props.setProperty('lastDaily', now_().toISOString());
@@ -992,7 +1049,7 @@ function wipe_(props, name, fn) {
 // The wipe status for the digest: { text: {ok, err}, interest: {ok, err} } from the script properties.
 function wipeStatus_(props) {
   const one = function (name) { return { ok: props.getProperty(name + 'Ok') || '', err: props.getProperty(name + 'Err') || '' }; };
-  return { text: one('wipeText'), interest: one('wipeInterest') };
+  return { text: one('wipeText'), interest: one('wipeInterest'), visits: one('wipeVisits') };
 }
 
 function writeTabs_(A) {
@@ -1253,7 +1310,7 @@ function digest_(A, since, nowD, test, ignored, wipes, interest) {
     const split = function (x) { const v = String(x || ''), i = v.indexOf(' '), d = toDate_(i < 0 ? v : v.slice(0, i)); return { d: d, rest: i < 0 ? '' : v.slice(i + 1) }; };
     const when = function (x) { const o = split(x); return o.d ? 'op ' + dateNl_(o.d) + ' (' + (o.rest || '0') + ' gewist)' : 'nog nooit'; };
     L.push('- Automatisch wissen, laatst gelukt: tekst ouder dan ' + TEXT_DAYS + ' dagen ' + when(wipes.text.ok) + '; tab interesse ouder dan ' + INTEREST_KEEP_MONTHS + ' maanden ' + when(wipes.interest.ok) + '.');
-    [['de tekst', wipes.text.err], ['de tab interesse', wipes.interest.err]].forEach(function (x) {
+    [['de tekst', wipes.text.err], ['de tab interesse', wipes.interest.err], ['de tab brieven', wipes.visits && wipes.visits.err]].forEach(function (x) {
       if (!x[1]) return;
       const o = split(x[1]);
       L.push('- LET OP: wissen van ' + x[0] + ' mislukte' + (o.d ? ' op ' + dateNl_(o.d) : '') + ': ' + (o.rest || x[1]) + '. Draai dailyJob in Apps Script en kijk bij Uitvoeringen.');
