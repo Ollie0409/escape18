@@ -226,3 +226,18 @@ test('HTTP: mode on POST /api/class (dev-server and the Durable Object)', async 
   assert.deepEqual(await room.createClass({ code: 'ABCDE', lesson: WLES, mode: 'x' }), { err: 'mode' });
   assert.equal((await room.createClass({ code: 'ABCDE', lesson: WLES, mode: 'wedstrijd' })).code, 'ABCDE');
 });
+
+test('review: seq 0 is refused (it would be forgotten on overflow and counted twice); seqs shuffled within 40 places count once', () => {
+  const { core } = setup();
+  const w = core.createClass({ lesson: WLES });
+  const a = join(core, w.code, tid(1));
+  assert.equal(rx(core, a.conn, { t: 'events', seq: 0, batch: [ev('room', { room: 'contract' }, w.code, WLES)] })[0].msg.code, 'bad-frame');
+  assert.deepEqual(core.exportClass(w.code).teams[0].roomsDone, []);
+  const N = 150, order = Array.from({ length: N }, (_, i) => i + 1);
+  let seed = 7; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
+  const key = new Map(order.map((s) => [s, s + rnd() * 40]));
+  order.sort((x, y) => key.get(x) - key.get(y));
+  const seqs = []; order.forEach((s) => { seqs.push(s); if (rnd() < 0.4) seqs.push(s); });
+  for (const s of seqs) rx(core, a.conn, { t: 'events', seq: s, batch: [ev('answer', { room: 'contract', q: 'q' + s, first: true }, w.code, WLES)] });
+  assert.equal(core.exportClass(w.code).teams[0].answers.n, N);
+});

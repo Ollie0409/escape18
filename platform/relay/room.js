@@ -5,7 +5,7 @@
    - State lives in memory and is stored as ONE row (key 'class': the whole relay-core dump, seq dedup included) in table
      relay_state. Budget: at most 250 rows written per class (15 teams, 45 minutes; see test/storage.test.mjs). So:
        * a change (relay-core rev) is flushed at most every FLUSH_MS (12 s); the first change after a quiet period goes at once;
-       * state and timer changes (start, pause, end, ...) are flushed at once, before the reply leaves;
+       * state, timer and lesson changes (start, pause, end, ...) are flushed at once, before the reply leaves;
        * an ack for an events frame is held back until the flush that stored it. A client keeps every unacked frame and sends it
          again (after a reconnect, or 45 s later: core/transport.js), and relay-core dedups by seq, which is stored in the same
          row as the counts. An eviction before a flush therefore loses nothing that was acked and counts nothing twice;
@@ -126,7 +126,7 @@ export class Room {
     }
     const rest = [];
     for (const o of outs) (o.msg.t === 'ack' ? this.held : rest).push(o);
-    if (rest.some((o) => o.msg.t === 'state' || o.msg.t === 'timer')) this.flush(); // stored before the reply leaves
+    if (rest.some((o) => o.msg.t === 'state' || o.msg.t === 'timer' || o.msg.t === 'lesson')) this.flush(); // stored before the reply leaves
     this.route(rest);
     this.settle();
     if (outs.some((o) => o.msg.t === 'state' && o.msg.state === 'ended')) await this.ctx.storage.setAlarm(this.dueAt());

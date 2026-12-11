@@ -114,10 +114,10 @@
   function createClass(o) {
     o = o || {};
     if (isWs(o.relay)) {
-      return fetch(httpBase(o.relay) + '/api/class', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lesson: o.lesson, minutes: o.minutes, research: o.research === true }) })
+      return fetch(httpBase(o.relay) + '/api/class', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lesson: o.lesson, minutes: o.minutes, research: o.research === true, mode: o.mode }) })
         .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status); return r.json(); });
     }
-    try { return Promise.resolve(hostLocal({ catalog: o.catalog }).createClass({ lesson: o.lesson, minutes: o.minutes, research: o.research === true })); }
+    try { return Promise.resolve(hostLocal({ catalog: o.catalog }).createClass({ lesson: o.lesson, minutes: o.minutes, research: o.research === true, mode: o.mode })); }
     catch (e) { return Promise.reject(e); }
   }
 

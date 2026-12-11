@@ -205,7 +205,7 @@
       if (m.t === 'name') return nameFrame(conn, c, C, T2, m);
       if (m.t === 'events') {
         var seq = m.seq;
-        if (typeof seq !== 'number' || Math.floor(seq) !== seq || seq < 0 || seq > 1e15) return [out(conn, code, { t: 'error', code: 'bad-frame' })];
+        if (typeof seq !== 'number' || Math.floor(seq) !== seq || seq < 1 || seq > 1e15) return [out(conn, code, { t: 'error', code: 'bad-frame' })];
         var seen = C.seqs[c.team] = seqState(C.seqs[c.team]);
         if (seqSeen(seen, seq)) return [out(conn, code, { t: 'ack', seq: seq })];
         seqAdd(seen, seq); C.rev++; // the dedup state is part of the stored class, so a new seq always changes it

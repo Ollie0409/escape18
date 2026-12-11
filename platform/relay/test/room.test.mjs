@@ -260,3 +260,13 @@ test('binary frames get bad-frame; unknown sockets are closed', async () => {
   await room.message(stray, '{"t":"ping"}');
   assert.equal(stray.closedWith.code, 4012);
 });
+
+test('review: a lesson change by the teacher in the lobby is stored at once (an eviction must not undo what the class saw)', async () => {
+  const { ctx, room } = setup();
+  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
+  const t = await open(room, { code: c.code, role: 'teacher', key: c.key });
+  const before = ctx.storage.sql.writes;
+  await room.message(t.ws, JSON.stringify({ t: 'lesson', slug: 'verzekerd', minutes: 25 }));
+  assert.equal(ctx.storage.sql.writes, before + 1);
+  assert.equal(readState(ctx.storage.sql).classes.ABCDE.cls.lesson, 'verzekerd');
+});
