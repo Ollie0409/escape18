@@ -17,12 +17,17 @@
   var QS0 = new URLSearchParams(location.search);
   var CODES_MODE = !CFG.relay && !QS0.get('attach') && QS0.get('lokaal') !== '1';
   var CODES_NOTE = 'Live meekijken staat nog uit. Leerlingen spelen de les en geven aan het eind hun resultaatcode.';
+  // Wedstrijdmodus: offered only when E18P_CONFIG.wedstrijd is true, or with ?wedstrijd=1 in the URL (testing before the launch),
+  // and only for lessons with wedstrijd: true in catalog.json (the relay checks the flag as well).
+  var WEDSTRIJD_ON = CFG.wedstrijd === true || QS0.get('wedstrijd') === '1';
+  var Score = window.E18P_Score, Board = window.E18P_Board, BoardView = window.E18P_BoardView;
   var STUCK_MS = 4 * 60 * 1000;
 
   var S = {
     catalog: null, lesson: null, mode: 'pick', research: false,
     code: null, key: null, conn: null, cls: null, teams: {}, offset: 0,
-    minutes: 45, track: {}, roomStats: {}, offline: [], attached: false, net: 'idle'
+    minutes: 45, track: {}, roomStats: {}, offline: [], attached: false, net: 'idle',
+    classMode: 'les', boardView: 'top3'
   };
 
   /* ---------- small helpers ---------- */
@@ -94,6 +99,15 @@
     return '<span class="swatch" aria-hidden="true"><svg viewBox="0 0 30 30" focusable="false"><rect width="30" height="30" fill="' + HEX[i] + '"/>' + PATTERNS[i] + '</svg></span>';
   }
 
+  // Board marker: the swatch (colour + pattern) with the team number on a white disc, so the colour is never the only cue.
+  function marker(n) {
+    var i = colourIdx(n), num = Number(n) || 0;
+    return '<svg class="mk" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect width="30" height="30" rx="7" fill="' + HEX[i] + '"/>' + PATTERNS[i] +
+      '<circle cx="15" cy="15" r="9.5" fill="#fff" stroke="#10262f" stroke-width="1.5"/><text x="15" y="15" dy=".36em" text-anchor="middle" font-size="' + (num > 9 ? 10.5 : 12.5) +
+      '" font-weight="800" font-family="system-ui,sans-serif" fill="#10262f">' + num + '</text></svg>';
+  }
+  function isContest() { return S.cls ? S.cls.mode === 'wedstrijd' : S.classMode === 'wedstrijd'; }
+
   /* ---------- QR ---------- */
   function qrSvg(text) {
     try {
@@ -135,6 +149,7 @@
         '<p class="muted">' + esc(l.lead || '') + '</p>' +
         '<div class="meta"><span class="badge">' + esc(l.minutes) + ' minuten</span><span class="badge">' + (l.rooms || []).length + ' kamers</span>' + test + '</div>' +
         (pdf ? '<p class="small">' + pdf + '</p>' : '') +
+        modeChoice(l) +
         '<div class="actions">' +
         (CODES_MODE
           ? '<button type="button" class="btn" data-offline="' + esc(l.slug) + '">Zonder internet<span class="sr">: ' + esc(l.title) + '</span></button>' +
@@ -145,18 +160,33 @@
     }).join('');
   }
 
+  // "Gewone les" or "Wedstrijd": only with the global switch (config or ?wedstrijd=1) and the lesson's catalog flag.
+  function modeChoice(l) {
+    if (!WEDSTRIJD_ON || l.wedstrijd !== true) return '';
+    var n = 'mode-' + esc(l.slug);
+    return '<fieldset class="modepick"><legend>Soort les</legend>' +
+      '<label class="check inline"><input type="radio" name="' + n + '" value="les" checked><span>Gewone les</span></label>' +
+      '<label class="check inline"><input type="radio" name="' + n + '" value="wedstrijd"><span>Wedstrijd <span class="hint">(teams spelen om punten, met een bord voor de klas)</span></span></label>' +
+      '</fieldset>';
+  }
+  function chosenMode(slug) {
+    var r = document.querySelector('input[name="mode-' + (window.CSS && CSS.escape ? CSS.escape(slug) : slug) + '"]:checked');
+    return r && r.value === 'wedstrijd' ? 'wedstrijd' : 'les';
+  }
+
   /* ---------- network adapter (core/transport.js) ---------- */
   function T() { return window.E18P_Transport; }
 
   function netCreate(lesson, minutes) {
     var tr = T();
     if (!tr || typeof tr.createClass !== 'function') return Promise.reject(new Error('geen transport'));
-    var args = { relay: CFG.relay, lesson: lesson.slug, minutes: minutes, catalog: S.catalog, research: S.research };
+    var mode = S.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
+    var args = { relay: CFG.relay, lesson: lesson.slug, minutes: minutes, catalog: S.catalog, research: S.research && mode === 'les', mode: mode };
     if (!CFG.relay && typeof tr.findHost === 'function') {
       // Local mode: reuse a host that already runs in a parent or sibling frame (demo page) instead of starting a second one.
       var h = null; try { h = tr.findHost(); } catch (e) { h = null; }
       if (h && typeof h.createClass === 'function') {
-        try { if (h.setCatalog) h.setCatalog(S.catalog); return Promise.resolve(h.createClass({ lesson: lesson.slug, minutes: minutes, research: S.research })); }
+        try { if (h.setCatalog) h.setCatalog(S.catalog); return Promise.resolve(h.createClass({ lesson: lesson.slug, minutes: minutes, research: args.research, mode: mode })); }
         catch (e) { return Promise.reject(e); }
       }
     }
@@ -202,6 +232,7 @@
     if (!m || typeof m !== 'object') return;
     if (m.t === 'snapshot') {
       S.cls = m.cls || S.cls;
+      if (S.cls) { if (!S.cls.mode) S.cls.mode = 'les'; S.classMode = S.cls.mode; }
       if (S.cls && S.cls.lesson && (!S.lesson || S.lesson.slug !== S.cls.lesson)) S.lesson = lessonBySlug(S.cls.lesson) || S.lesson;
       if (S.cls && S.cls.minutes && S.cls.state === 'lobby') S.minutes = S.cls.minutes;
       var fresh = {};
@@ -282,6 +313,7 @@
     }
     var st = state === 'ended' ? 'Afgerond' : state === 'lobby' ? 'Wachten op start' : (ms <= 0 ? 'Tijd is om' : t.running ? 'Bezig' : 'Gepauzeerd');
     if ($('timerState').textContent !== st) { $('timerState').textContent = st; $('pjState').textContent = st; }
+    if (boardOn() && !$('projector').hidden) BoardView.clock($('board'), txt, boardState(), boardPaused());
     if (state === 'running' && t.running) {
       var m = Math.ceil(ms / 60000);
       if (lastMin !== null && m !== lastMin) announce(ms <= 0 ? 'De tijd is om.' : 'Nog ' + m + (m === 1 ? ' minuut.' : ' minuten.'));
@@ -323,15 +355,54 @@
     renderSummary();
     renderResults();
     renderProjectorBar();
+    renderContest();
     renderTimerButtons();
     tick();
   }
+
+  /* ---------- wedstrijd: labels in the dashboard, and the board in the projector view ---------- */
+  function renderContest() {
+    var on = isContest();
+    show('clsMode', on);
+    $('btnProjectorTxt').textContent = on ? 'Bord voor de klas' : 'Projectorweergave';
+    $('lobbyLead').textContent = on
+      ? 'Teams verschijnen hier zodra ze meedoen. Elk team krijgt een naam uit de lijst en mag in de wachtruimte nog een andere vrije naam kiezen.'
+      : 'Teams verschijnen hier zodra ze meedoen. Elk team ziet zijn eigen naam en kleur groot op het scherm.';
+    renderBoard();
+  }
+  function boardOn() { return isContest() && !!Board && !!BoardView && !!S.cls && S.cls.state !== 'lobby'; }
+  function boardPaused() { var t = (S.cls && S.cls.timer) || {}; return !!(S.cls && S.cls.state === 'running' && !t.running && leftMs() > 0); }
+  function boardState() {
+    var st = S.cls && S.cls.state, t = (S.cls && S.cls.timer) || {};
+    if (st === 'ended') return 'Afgelopen';
+    if (leftMs() <= 0) return 'Tijd is om';
+    return t.running ? 'Bezig' : 'Pauze';
+  }
+  function renderBoard() {
+    var on = boardOn(), lobbyOn = isContest() && !!S.cls && S.cls.state === 'lobby';
+    show('pjView', on);
+    show('board', on);
+    document.querySelector('#projector .pj-body').hidden = on;
+    show('pjLobby', lobbyOn);
+    var js = $('pjJoinSmall');
+    js.hidden = !on || S.cls.state === 'ended';
+    if (S.code) js.textContent = 'Meedoen: ' + shortUrl(joinUrl(S.code)) + ', code ' + S.code;
+    Array.prototype.forEach.call(document.querySelectorAll('#pjView [data-view]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === S.boardView)); });
+    if (lobbyOn) {
+      $('pjLobby').innerHTML = teamList().map(function (t) { return '<li data-team="' + esc(t.team) + '"><span class="b-mark">' + marker(t.n) + '</span><span>' + esc(t.label) + '</span></li>'; }).join('');
+    }
+    if (!on || $('projector').hidden) return;
+    var m = Board.model(teamList(), rooms(), { view: S.boardView });
+    BoardView.render($('board'), { model: m, layout: Board.layout(m.rows.length, window.innerWidth), ended: S.cls.state === 'ended',
+      clock: mmss(leftMs()), stateText: boardState(), paused: boardPaused(), mark: marker });
+  }
+  function teamPoints(t) { return Score ? Score.score(t, rooms()).points : null; }
 
   function renderLobby() {
     var ts = teamList();
     $('lobbyCount').textContent = ts.length + (ts.length === 1 ? ' team' : ' teams');
     $('lobbyTeams').innerHTML = ts.length ? ts.map(function (t) {
-      return '<li class="' + (t.online ? '' : 'off') + '">' + swatch(t.n) + '<span>' + esc(t.label) + '</span>' + (t.online ? '' : '<span class="badge muted">offline</span>') + '</li>';
+      return '<li class="' + (t.online ? '' : 'off') + '" data-team="' + esc(t.team) + '">' + (isContest() ? '<span class="b-mark">' + marker(t.n) + '</span>' : swatch(t.n)) + '<span>' + esc(t.label) + '</span>' + (t.online ? '' : '<span class="badge muted">offline</span>') + '</li>';
     }).join('') : '<li class="off">Nog geen teams. Laat de leerlingen de code invoeren.</li>';
   }
 
@@ -362,6 +433,7 @@
         '<div class="badges">' + badges.join('') + '</div>' +
         '<div><div class="segs" aria-hidden="true">' + segs + '</div><p class="prog-text">' + done + ' van ' + total + ' kamers klaar</p></div>' +
         '<dl>' +
+        (isContest() ? '<dt>Punten</dt><dd>' + teamPoints(t) + '</dd>' : '') +
         '<dt>Nu in</dt><dd>' + esc(cur) + '</dd>' +
         '<dt>Eerste keer goed</dt><dd>' + (p === null ? '-' : p + '%') + (a.n ? ' <span class="muted">(' + a.n + ' vragen)</span>' : '') + '</dd>' +
         '<dt>Hints</dt><dd>' + (a.hints || 0) + '</dd>' +
@@ -436,7 +508,7 @@
     });
     var total = rooms().length, cm = (S.lesson && S.lesson.checkMax) || 4;
     return teamList().map(function (t) {
-      return { team: 'Team ' + t.n, kleur: COLOURS[colourIdx(t.n)], n: t.n, roomsDone: (t.roomsDone || []).length, roomsTotal: total, pct: pct(t),
+      return { team: isContest() ? t.label : 'Team ' + t.n, kleur: COLOURS[colourIdx(t.n)], n: t.n, points: isContest() ? teamPoints(t) : null, roomsDone: (t.roomsDone || []).length, roomsTotal: total, pct: pct(t),
         hints: (t.answers && t.answers.hints) || 0, pre: t.pre ? t.pre.score : null, post: t.post ? t.post.score : null,
         max: (t.pre && t.pre.max) || (t.post && t.post.max) || cm, finished: !!t.finished, minutes: t.finished ? Math.max(1, Math.round((t.sec || 0) / 60)) : null };
     });
@@ -444,14 +516,14 @@
   function nz(v) { return v === null || v === undefined ? '' : v; }
 
   function renderResults() {
-    var rows = resultRows(), off = S.mode === 'offline';
-    var head = '<tr><th scope="col">Team</th>' + (off ? '<th scope="col">Code</th>' : '<th scope="col">Kleur</th>') +
+    var rows = resultRows(), off = S.mode === 'offline', pc = !off && isContest();
+    var head = '<tr><th scope="col">Team</th>' + (off ? '<th scope="col">Code</th>' : '<th scope="col">Kleur</th>') + (pc ? '<th scope="col" class="num">Punten</th>' : '') +
       '<th scope="col" class="num">Kamers</th><th scope="col" class="num">Eerste keer goed</th><th scope="col" class="num">Hints</th>' +
       '<th scope="col" class="num">Voortoets</th><th scope="col" class="num">Natoets</th><th scope="col">Klaar</th><th scope="col" class="num">Minuten</th>' +
       (off ? '<th scope="col"><span class="sr">Verwijderen</span></th>' : '') + '</tr>';
     var body = rows.length ? rows.map(function (r, i) {
       return '<tr><th scope="row">' + (off ? '' : swatch(r.n)) + esc(r.team) + '</th>' +
-        '<td>' + esc(off ? r.code : r.kleur) + '</td>' +
+        '<td>' + esc(off ? r.code : r.kleur) + '</td>' + (pc ? '<td class="num">' + r.points + '</td>' : '') +
         '<td class="num">' + r.roomsDone + ' van ' + r.roomsTotal + '</td>' +
         '<td class="num">' + (r.pct === null ? '-' : r.pct + '%') + '</td>' +
         '<td class="num">' + r.hints + '</td>' +
@@ -461,21 +533,24 @@
         '<td class="num">' + (r.minutes === null ? '-' : r.minutes) + '</td>' +
         (off ? '<td><button type="button" class="btn ghost small row-del" data-del="' + i + '">Verwijder<span class="sr"> ' + esc(r.team) + '</span></button></td>' : '') +
         '</tr>';
-    }).join('') : '<tr><td colspan="' + (off ? 10 : 9) + '" class="muted">' + (off ? 'Nog geen codes ingevoerd.' : 'Nog geen teams.') + '</td></tr>';
+    }).join('') : '<tr><td colspan="' + (off || pc ? 10 : 9) + '" class="muted">' + (off ? 'Nog geen codes ingevoerd.' : 'Nog geen teams.') + '</td></tr>';
     $('resWrap').innerHTML = '<table class="table"><caption class="sr">Resultaten per team</caption><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
     var none = !rows.length;
     $('btnCsv').disabled = none; $('btnCopy').disabled = none;
   }
 
   var CSV_COLS = ['team', 'kleur', 'kamers_klaar', 'kamers_totaal', 'eerste_poging_goed_pct', 'hints', 'voortoets', 'natoets', 'klaar', 'minuten'];
+  function csvCols() { return S.mode !== 'offline' && isContest() ? CSV_COLS.concat(['punten']) : CSV_COLS; }
   function tableData() {
+    var pc = S.mode !== 'offline' && isContest();
     return resultRows().map(function (r) {
-      return [r.team, r.kleur, r.roomsDone, r.roomsTotal, nz(r.pct), r.hints, nz(r.pre), nz(r.post), r.finished ? 'ja' : 'nee', nz(r.minutes)];
+      var a = [r.team, r.kleur, r.roomsDone, r.roomsTotal, nz(r.pct), r.hints, nz(r.pre), nz(r.post), r.finished ? 'ja' : 'nee', nz(r.minutes)];
+      return pc ? a.concat([nz(r.points)]) : a;
     });
   }
   function csvCell(v) { var s = String(v); return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
   function downloadCsv() {
-    var lines = [CSV_COLS.join(';')].concat(tableData().map(function (r) { return r.map(csvCell).join(';'); }));
+    var lines = [csvCols().join(';')].concat(tableData().map(function (r) { return r.map(csvCell).join(';'); }));
     var blob = new Blob(['﻿' + lines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
     var d = new Date(), ds = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     var name = 'escape18-' + (S.lesson ? S.lesson.slug : 'les') + '-' + (S.mode === 'offline' ? 'offline' : (S.code || 'klas')) + '-' + ds + '.csv';
@@ -501,7 +576,7 @@
     } catch (e) { fail(); }
   }
   function copyTable() {
-    var tsv = [CSV_COLS.join('\t')].concat(tableData().map(function (r) { return r.join('\t'); })).join('\n');
+    var tsv = [csvCols().join('\t')].concat(tableData().map(function (r) { return r.join('\t'); })).join('\n');
     copyText(tsv, $('resMsg'), 'Tabel gekopieerd. Plak hem in Excel of een document.');
   }
 
@@ -518,7 +593,7 @@
 
   function goPick(note) {
     if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } }
-    S.conn = null; S.cls = null; S.teams = {}; S.track = {}; S.roomStats = {}; S.code = null; S.key = null; S.offline = [];
+    S.conn = null; S.cls = null; S.teams = {}; S.track = {}; S.roomStats = {}; S.code = null; S.key = null; S.offline = []; S.classMode = 'les'; S.boardView = 'top3';
     setView('pick');
     var n = $('pickNote'); n.hidden = !note; n.textContent = note || '';
     if (!note && CODES_MODE) showCodesNote();
@@ -540,7 +615,7 @@
       if (!r || !r.code || !r.key) throw new Error('geen code');
       n.hidden = true; n.className = 'note warn';
       S.code = r.code; S.key = r.key;
-      store({ mode: 'live', code: S.code, key: S.key, lesson: lesson.slug, research: S.research });
+      store({ mode: 'live', code: S.code, key: S.key, lesson: lesson.slug, research: S.research, classMode: S.classMode });
       enterLive();
     }).catch(function (e) {
       n.hidden = true; n.className = 'note warn';
@@ -553,7 +628,7 @@
 
   function enterLive() {
     setView('live');
-    S.cls = S.cls || { code: S.code, lesson: S.lesson && S.lesson.slug, minutes: S.minutes, state: 'lobby', timer: { running: false, endsAt: null, leftMs: S.minutes * 60000 } };
+    S.cls = S.cls || { code: S.code, lesson: S.lesson && S.lesson.slug, mode: S.classMode, minutes: S.minutes, state: 'lobby', timer: { running: false, endsAt: null, leftMs: S.minutes * 60000 } };
     var url = joinUrl(S.code);
     $('classCode').innerHTML = codeHtml(S.code);
     $('pjCode').innerHTML = codeHtml(S.code);
@@ -625,7 +700,7 @@
     pjReturn = document.activeElement;
     show('projector', true);
     document.body.style.overflow = 'hidden';
-    renderProjectorBar(); lastClock = ''; tick();
+    renderProjectorBar(); renderBoard(); lastClock = ''; tick();
     $('pjClose').focus();
     try { var el = document.documentElement; if (el.requestFullscreen && !document.fullscreenElement) { var p = el.requestFullscreen(); if (p && p.catch) p.catch(function () { /* not allowed */ }); } } catch (e) { /* ignore */ }
   }
@@ -665,7 +740,8 @@
       var b = e.target.closest('button'); if (!b) return;
       var slug = b.getAttribute('data-start') || b.getAttribute('data-offline'), l = lessonBySlug(slug);
       if (!l) return;
-      if (b.hasAttribute('data-start')) startLive(l); else startOffline(l, CODES_MODE ? CODES_NOTE : '');
+      if (b.hasAttribute('data-start')) { S.classMode = WEDSTRIJD_ON && l.wedstrijd === true ? chosenMode(l.slug) : 'les'; startLive(l); }
+      else startOffline(l, CODES_MODE ? CODES_NOTE : '');
     });
     var setMin = function (d) {
       S.minutes = Math.max(5, Math.min(90, S.minutes + d));
@@ -696,9 +772,21 @@
     $('fltStuck').addEventListener('change', renderGrid);
     $('btnProjector').addEventListener('click', openProjector);
     $('pjClose').addEventListener('click', closeProjector);
+    $('pjView').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-view]'); if (!b) return;
+      S.boardView = b.getAttribute('data-view');
+      renderBoard();
+    });
+    window.addEventListener('resize', function () { if (!$('projector').hidden) renderBoard(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !$('projector').hidden) { e.preventDefault(); closeProjector(); }
-      if (e.key === 'Tab' && !$('projector').hidden) { e.preventDefault(); $('pjClose').focus(); }
+      if (e.key === 'Tab' && !$('projector').hidden) {
+        // Focus stays inside the projector view: cycle through its visible buttons.
+        e.preventDefault();
+        var f = Array.prototype.filter.call($('projector').querySelectorAll('button'), function (b) { return !b.disabled && b.offsetParent !== null; });
+        var i = f.indexOf(document.activeElement);
+        (f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length] || $('pjClose')).focus();
+      }
     });
     $('btnCopyUrl').addEventListener('click', function () { copyText(joinUrl(S.code), $('copyUrlMsg'), 'Link gekopieerd.'); });
     $('btnCopyOffUrl').addEventListener('click', function () { copyText(offlineUrl(S.lesson.slug), $('copyOffMsg'), 'Link gekopieerd.'); });
@@ -759,7 +847,7 @@
       }
       var saved = loadStore();
       if (saved && saved.mode === 'live' && saved.code && saved.key) {
-        S.code = saved.code; S.key = saved.key; S.research = !!saved.research;
+        S.code = saved.code; S.key = saved.key; S.research = !!saved.research; S.classMode = saved.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
         S.lesson = lessonBySlug(saved.lesson);
         if (S.lesson) S.minutes = S.lesson.minutes || 45;
         enterLive();

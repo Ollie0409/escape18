@@ -6,5 +6,7 @@
    catalog: lesson catalog, relative to the platform root.
    research: the existing Google Apps Script endpoint, used only when the teacher ticks research logging (off by default).
    wedstrijd: global switch for wedstrijdmodus in the UI (off until launch). Lessons also need wedstrijd: true in catalog.json,
-   which the relay checks as well; route-18 and verzekerd stay false until after the pilot report of 26 February. */
+   which the relay checks as well; route-18 and verzekerd stay false until after the pilot report of 26 February.
+   For testing while wedstrijd is false: docent/?wedstrijd=1 shows the choice "Gewone les" or "Wedstrijd" anyway (catalog flag
+   still required, the relay still checks it). */
 window.E18P_CONFIG = { relay: '', wedstrijd: false, lessonBase: '../', catalog: 'catalog.json', research: 'https://script.google.com/macros/s/AKfycbxSxoV_mnLENuquB2RGu6px43ZQEJlyOMVR4aRqy1jpWkYm7PMKyoJhFdkMbFN3h8A4/exec' };
