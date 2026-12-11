@@ -13,11 +13,12 @@ sit in a static <template id="e18-mat"> in the page body (so linkcheck.py checks
 Only the engine strings of the nl and en tables change (not the site and privacy texts, not the code). The existing templates are
 never edited. Run it again after a change to nu-kopen-later-betalen.html.tpl, then make.py build studentstart en/studentstart.
 --list prints every string that changed (for the explainer videos)."""
-import os, re, sys
+import os, re, sys, base64, hashlib
 
 F = os.path.dirname(os.path.abspath(__file__))
 SRC = f'{F}/src/engine/nu-kopen-later-betalen.html.tpl'
 OUT = f'{F}/src/engine/studentstart.html.tpl'
+OUT_EN = f'{F}/src/engine/en__studentstart.html.tpl'
 
 # (old, new) in order; plain substrings inside the engine part of each language table
 NL = [
@@ -61,6 +62,11 @@ MAT = {
                docs=[('mentor.pdf', 'Mentorblad'), ('mentorkaart.pdf', 'Mentorkaart'), ('scorebord.pdf', 'Scorebord'), ('turflijst.pdf', 'Turflijst'),
                      ('kamers-op-papier.pdf', 'Kamers op papier (reserve, pagina 6 alleen voor de mentor)'), ('organisatoren.pdf', 'Blad voor organisatoren')],
                vids=[('mentorvideo.mp4', 'Mentorvideo'), ('opbouwvideo.mp4', 'Opbouwvideo'), ('groepsvideo.mp4', 'Groepsvideo')], hd='Bladen (pdf)', hv="Video's (mp4)"),
+    'en': dict(up='../../', vid='assets/video/lessen/studentstart/en/', h='Mentor materials',
+               lead="Print the sheets beforehand. The videos open in your browser's own video player, in a new tab.",
+               docs=[('mentor.pdf', 'Mentor sheet'), ('mentorkaart.pdf', 'Mentor card'), ('scorebord.pdf', 'Scoreboard'), ('turflijst.pdf', 'Tally sheet'),
+                     ('organisers.pdf', 'Sheet for organisers')],
+               vids=[('mentorvideo.mp4', 'Mentor video'), ('opbouwvideo.mp4', 'Setup video'), ('groepsvideo.mp4', 'Group video')], hd='Sheets (pdf)', hv='Videos (mp4)'),
 }
 
 
@@ -82,6 +88,30 @@ def add_materials(s, lang):
                        "  const matBlock = () => { const m = document.getElementById('e18-mat'); return m ? m.innerHTML : ''; };\n" + old, 1)
     assert s.count('${qsBlock()}') == 1
     return s.replace('${qsBlock()}', '${qsBlock()}${matBlock()}', 1)
+
+
+def style_hashes(s):
+    return ["'sha256-" + base64.b64encode(hashlib.sha256(b.encode('utf-8')).digest()).decode() + "'" for b in re.findall(r'<style>(.*?)</style>', s, re.S)]
+
+
+def english(nl):
+    """en__studentstart.html.tpl: the studentstart template for the English page. Differences: <html lang="en">, the highlight label "Look here"
+    (a CSS ::before in the first <style> block, so its CSP hash is recomputed), the English loading and noscript text, and the English mentor materials."""
+    s = nl.replace('<html lang="nl">', '<html lang="en">', 1)
+    assert s.count('content:"Kijk hier"') == 3
+    s = s.replace('content:"Kijk hier"', 'content:"Look here"')
+    old_h, new_h = style_hashes(nl), style_hashes(s)
+    for o, n in zip(old_h, new_h):
+        if o != n:
+            assert s.count(o) == 1, o
+            s = s.replace(o, n)
+    i = s.index('<main id="app"'); j = s.index('<template id="e18-mat">')
+    s = s[:i] + ('<main id="app" class="wrap"><p class="e18-loading" role="status">Loading…</p><p class="e18-slow">Not working? Use Chrome or Edge. Still not working? '
+                 '<a href="https://ollie0409.github.io/escape18/docenten/">The teacher page</a> has a paper version of each lesson (in Dutch).</p></main>\n'
+                 '<noscript><p class="wrap">This lesson only works with JavaScript on. Not working? <a href="https://ollie0409.github.io/escape18/docenten/">The teacher page</a> '
+                 'has a paper version of each lesson (in Dutch).</p></noscript>\n') + s[j:]
+    a, b = s.index('<template id="e18-mat">'), s.index('</template>\n') + len('</template>\n')
+    return s[:a] + mat_html('en') + s[b:]
 
 
 def region(s, name):
@@ -115,6 +145,8 @@ def main():
     s = s.replace(old_meta, '<meta name="e18-stop" content="29">')
     s = add_materials(s, 'nl')
     open(OUT, 'w', encoding='utf-8', newline='').write(s)
+    open(OUT_EN, 'w', encoding='utf-8', newline='').write(english(s))
+    print(f'{OUT_EN}: lang en, Look here, English mentor materials')
     print(f'{OUT}: {len(changed)} strings changed, e18-stop 29')
     if '--list' in sys.argv:
         for name, x, y in sorted(changed):

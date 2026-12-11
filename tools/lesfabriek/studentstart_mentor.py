@@ -32,7 +32,7 @@ MENTORURL = URL + '#docent'
 PAPERURL = URL + 'kamers-op-papier.pdf'
 MAIL = 'olivierrunge@gmail.com'
 SITE = 'https://ollie0409.github.io/escape18/'
-VIDEOS = [(SITE + 'assets/video/lessen/studentstart/' + f) for f in ('mentorvideo.mp4', 'opbouwvideo.mp4', 'groepsvideo.mp4')]
+VIDEOS = [(SITE + 'assets/video/lessen/studentstart/' + ('en/' if EN else '') + f) for f in ('mentorvideo.mp4', 'opbouwvideo.mp4', 'groepsvideo.mp4')]
 ROOMS = L['rooms']
 CODE = ''.join(r['digit'] for r in ROOMS)
 PLAN = L['teacher']['plan']
@@ -287,6 +287,8 @@ def mentor_en():
     if an.get('after'): P.append(f'<p class="small" style="margin-top:6px">{b(an["after"])}</p>')
     P.append(f'<div class="card sun"><h3>Lock code</h3><div class="code">{CODE}</div><p class="small">Do not read it out and do not show it. Teams write down the digits themselves. For questions, name the municipality, the Belastingdienst (healthcare allowance), DUO (student finance), the IND (permit) and the study adviser. The Dutch edition has its own code.</p></div>')
     P.append(f'<div class="card"><h3>Done early?</h3><p><b>Question:</b> {e(L["fast"]["q"])}</p><p><b>Answer:</b> {e(L["fast"]["a"])}</p></div>')
+    names = ('Mentor video', 'Setup video', 'Group video')
+    P.append('<div class="card"><h3>Explainer videos</h3><ul class="bul">' + ''.join(f'<li>{n}: <a href="{u}">{u}</a></li>' for n, u in zip(names, VIDEOS)) + '</ul></div>')
     P.append(foot_en('New and not yet tested.'))
     return ''.join(P), 'A4', False
 
