@@ -66,3 +66,28 @@ test('studentstart: mentor kit (review 11 Dec 2026): code, no insurer brand, tal
   expect(tl).toContain('na de eindcheck');
   expect(sb).not.toContain('Tijd (min:sec)');
 });
+
+test('studentstart: Kamers op papier (backup PDF): rooms, questions, lock digits, mentor-only answer page, linked from the mentor screen', async ({ page }) => {
+  const pdf = (f, a, z) => execFileSync('pdftotext', ['-q', ...(a ? ['-f', String(a), '-l', String(z)] : []), REPO + '/' + SLUG + '/' + f, '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
+  const L = JSON.parse(fs.readFileSync(REPO + '/tools/lesfabriek/src/lesdata/' + SLUG + '.json', 'utf8'));
+  const n = L.rooms.length;
+  expect(execFileSync('pdfinfo', [REPO + '/' + SLUG + '/kamers-op-papier.pdf'], { encoding: 'utf8' })).toMatch(new RegExp('Pages:\\s+' + (n + 2)));
+  const student = pdf('kamers-op-papier.pdf', 1, n + 1), key = pdf('kamers-op-papier.pdf', n + 2, n + 2);
+  expect(student).toContain('Kamers op papier');
+  for (const R of L.rooms) {
+    expect(student, R.title).toContain(R.title);
+    for (const Q of R.questions) { expect(student, Q.prompt).toContain(Q.prompt); for (const o of Q.options || []) expect(student, o[1]).toContain(o[1]); }
+  }
+  // the student pages never show the code or a "niet uitdelen" answer sheet; the last page does, marked for the mentor only
+  expect(student).not.toContain('5431');
+  expect(student).not.toContain('NIET UITDELEN');
+  expect(key).toContain('NIET UITDELEN');
+  expect(key).toContain('5431');
+  expect(key).toContain('Donderdag 2 september 2027');
+  expect(key).toContain('€ 200,65');
+  for (const t of [student, key]) for (const bad of ['—', '–']) expect(t, bad).not.toContain(bad);
+  expect(pdf('mentor.pdf')).toContain('kamers-op-papier.pdf');
+  expect(pdf('mentor.pdf')).not.toContain('Kamers op papier (studenten)');
+  const t = await teacherStart(page, SLUG);
+  await expect(page.locator('#tmat a[href="kamers-op-papier.pdf"]')).toHaveCount(1);
+});

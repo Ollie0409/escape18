@@ -8,7 +8,7 @@ visible interface strings change (review 11 Dec 2026, M2 and S17):
   - pairs (tweetallen, z'n tweeen, je buur, je maatje) -> teams (of 2 to 4); docent/teacher -> mentor;
   - "laptop of Chromebook" -> "telefoon of laptop"; the plan text no longer asks students to tell their plan to someone;
   - the inert meta e18-stop says 29, the stop minute of the lesson plan (the engine itself stops on the mentor's tap).
-Polish 11 Dec 2026: the mentor screen gets a block "Materiaal voor de mentor" with links to the kit PDFs and the three explainer videos. The links
+Polish 11 Dec 2026: the mentor screen gets a block "Materiaal voor de mentor" with links to the kit PDFs (including the paper backup kamers-op-papier.pdf) and the three explainer videos. The links
 sit in a static <template id="e18-mat"> in the page body (so linkcheck.py checks them); matBlock() copies it into the mentor screen.
 Only the engine strings of the nl and en tables change (not the site and privacy texts, not the code). The existing templates are
 never edited. Run it again after a change to nu-kopen-later-betalen.html.tpl, then make.py build studentstart en/studentstart.
@@ -59,7 +59,7 @@ MAT = {
     'nl': dict(up='../', vid='assets/video/lessen/studentstart/', h='Materiaal voor de mentor',
                lead="Print de bladen vooraf. De video's openen in de videospeler van je browser, in een nieuw tabblad.",
                docs=[('mentor.pdf', 'Mentorblad'), ('mentorkaart.pdf', 'Mentorkaart'), ('scorebord.pdf', 'Scorebord'), ('turflijst.pdf', 'Turflijst'),
-                     ('organisatoren.pdf', 'Blad voor organisatoren')],
+                     ('kamers-op-papier.pdf', 'Kamers op papier (reserve, pagina 6 alleen voor de mentor)'), ('organisatoren.pdf', 'Blad voor organisatoren')],
                vids=[('mentorvideo.mp4', 'Mentorvideo'), ('opbouwvideo.mp4', 'Opbouwvideo'), ('groepsvideo.mp4', 'Groepsvideo')], hd='Bladen (pdf)', hv="Video's (mp4)"),
 }
 

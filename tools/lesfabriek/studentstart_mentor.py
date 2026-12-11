@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""studentstart_mentor.py [outdir]: write mentor.pdf, mentorkaart.pdf, scorebord.pdf, turflijst.pdf and organisatoren.pdf
-for the hidden lesson studentstart (default outdir: studentstart/ in this repository).
+"""studentstart_mentor.py [outdir]: write mentor.pdf, mentorkaart.pdf, scorebord.pdf, turflijst.pdf, organisatoren.pdf and kamers-op-papier.pdf
+(the paper backup rooms, body in studentstart_papier.py) for the hidden lesson studentstart (default outdir: studentstart/ in this repository).
 
 Facts come from tools/lesfabriek/src/lesdata/studentstart.json (lesson, plan, answers, check forms). Fonts and colours come from
 studentstart/index.html (Archivo and Atkinson Hyperlegible are embedded there as woff2). Needs Python Playwright with Chromium
@@ -8,6 +8,8 @@ studentstart/index.html (Archivo and Atkinson Hyperlegible are embedded there as
 import sys, os, re, json, html
 os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/opt/pw-browsers')
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import studentstart_papier
 
 F = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(F))
@@ -18,6 +20,7 @@ e = lambda x: html.escape(str(x), quote=False)
 b = lambda x: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', e(x))
 URL = 'https://ollie0409.github.io/escape18/studentstart/'
 MENTORURL = URL + '#docent'
+PAPERURL = URL + 'kamers-op-papier.pdf'
 MAIL = 'olivierrunge@gmail.com'
 SITE = 'https://ollie0409.github.io/escape18/'
 VIDEOS = [(SITE + 'assets/video/lessen/studentstart/' + f) for f in ('mentorvideo.mp4', 'opbouwvideo.mp4', 'groepsvideo.mp4')]
@@ -78,7 +81,7 @@ def mentor():
 <p>Een escape in vier kamers. Teams lezen echte soorten teksten (een advertentie, een chat, een brief) en beantwoorden vragen. Elke kamer geeft een cijfer; samen vormen die het slot van vier cijfers. De onderwerpen: een kamer en de gemeente, zorgverzekering en zorgtoeslag, DUO en een budget, en de bsa met de studieadviseur.</p>
 <p class="small">De personen, Kamerplein, de brief van de zorgverzekeraar, de opleiding en de meeste bedragen zijn verzonnen. De regels komen van de Rijksoverheid, DUO, de Belastingdienst en de Fraudehelpdesk. De bedragen van DUO en het eigen risico zijn echt. Je geeft geen les: je start, bewaakt de tijd en leidt de nabespreking vanaf het mentorscherm.</p></div>''')
     P.append('<h2>Voorbereiding in 5 stappen</h2><ol class="steps">'
-             '<li><b>Print</b> dit blad, de mentorkaart, het scorebord en de turflijst. Neem pen en papier mee. Speel de les als je kunt een keer zelf door op je telefoon (de timer is 22 minuten).</li>'
+             '<li><b>Print</b> dit blad, de mentorkaart, het scorebord en de turflijst. Print als reserve ook <b>Kamers op papier</b> (pagina 1 tot en met 5, een set per team). Neem pen mee. Speel de les als je kunt een keer zelf door op je telefoon (de timer is 22 minuten).</li>'
              f'<li><b>Open het mentorscherm.</b> Dat is het lesadres met <b>#docent</b> erachter ({e(MENTORURL)}). Open het op je telefoon of laptop; zet het op een scherm of beamer als er een is. Daar staat ook <i>Projectiemodus</i>: groot, met de code, de QR-code en de timer.</li>'
              '<li><b>Kies Ja of Nee</b> bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Twijfel je? De les zegt: kies Nee. Tik dan op <b>Start de les</b>. Je ziet de klascode, de korte link en een QR-code voor de teams.</li>'
              '<li><b>Vorm de teams</b> van 3 of 4 (2 mag ook), met een telefoon of laptop per team. Laat elk team een naam kiezen en schrijf die op het scorebord. Zet de link vooraf alleen in de groepsapp en start de les pas in de zaal.</li>'
@@ -118,7 +121,7 @@ def mentor():
              '<li><b>Eén telefoon valt uit:</b> het team kijkt mee op het scherm van een ander team. De les staat 2 tot 4 per scherm toe.</li>'
              '<li><b>Geen of trage wifi:</b> vraag teams om mobiele data. Loopt het inloggen op minuut 4 nog? Sla de klassikale start over.</li>'
              '<li><b>Het scherm van een team hangt:</b> laad de pagina opnieuw met dezelfde link en klascode. Het mentorscherm opnieuw openen met dezelfde link kan ook; binnen 3 uur staan dezelfde klascode en keuze er weer.</li>'
-             '<li><b>Lukt het helemaal niet:</b> op het mentorscherm staat <i>Kamers op papier (studenten)</i>, zonder antwoorden en zonder code. Print die vooraf als reserve. Geen papier? Doe dan alleen de nabespreking met de vragen hierboven en de slotvraag.</li></ul></div>'
+             '<li><b>Lukt het helemaal niet:</b> speel <i>Kamers op papier</i> (kamers-op-papier.pdf): pagina 1 tot en met 5 voor de teams, pagina 6 alleen voor jou. Loop rond, want op papier is er geen tip. Startcheck en eindcheck vallen weg.</li></ul></div>'
              '<div class="card"><h3>Hulp en doorverwijzen</h3><p>Dit zijn de hulpplekken die de les zelf noemt:</p><ul class="bul"><li>Inschrijven: je gemeente</li><li>Studiefinanciering: Mijn DUO</li><li>Toeslagen: de BelastingTelefoon</li><li>De studie en de bsa: je studieadviseur (en een studentendecaan bij zorgen)</li></ul>'
              '<p class="small" style="margin-top:4px">Over deze les of een fout gevonden: ' + MAIL + '.</p></div></div>')
     P.append('<div class="card stop"><h3>Let op</h3><ul class="bul">'
@@ -135,7 +138,7 @@ def mentor():
     P.append(f'<div class="card sun"><h3>Slotcode</h3><div class="code">{CODE}</div><p class="small">Niet voorlezen en niet tonen. Teams schrijven de cijfers zelf op. Noem bij vragen over toeslagen de BelastingTelefoon, over studiefinanciering Mijn DUO en over de studie de studieadviseur.</p></div>')
     P.append(f'<div class="card"><h3>Snel klaar?</h3><p><b>Vraag:</b> {e(L["fast"]["q"])}</p><p><b>Antwoord:</b> {e(L["fast"]["a"])}</p></div>')
     names = ('Mentorvideo', 'Opbouwvideo', 'Groepsvideo')
-    P.append('<div class="card"><h3>Uitlegvideo\'s</h3><ul class="bul">' + ''.join(f'<li>{n}: <a href="{u}">{u}</a></li>' for n, u in zip(names, VIDEOS)) + '</ul></div>')
+    P.append(f'<div class="card"><h3>Reserve en uitlegvideo\'s</h3><ul class="bul"><li>Kamers op papier (pagina 6 niet uitdelen): <a href="{PAPERURL}">{PAPERURL}</a></li>' + ''.join(f'<li>{n}: <a href="{u}">{u}</a></li>' for n, u in zip(names, VIDEOS)) + '</ul></div>')
     P.append(foot('Nieuw en nog niet getest.'))
     return ''.join(P), 'A4', False
 
@@ -158,7 +161,7 @@ def kaart():
          '<li><b>4 Bsa:</b> Wat zou jou tegenhouden om naar een studieadviseur te gaan?</li></ul></div>'
          '<div class="card stop"><h3>Wat je niet doet</h3><ul class="bul"><li>Niet vragen naar eigen ervaringen of geld. Praat over Sam en Lina.</li><li>Geen advies over een verzekeraar, een bank of een studiekeuze.</li><li>De slotcode niet voorlezen of tonen.</li></ul></div>'
          '<div class="card"><h3>Hulp</h3><p>Inschrijven: je gemeente. Studiefinanciering: Mijn DUO. Toeslagen: de BelastingTelefoon. De studie en de bsa: je studieadviseur. Zorgen: de studentendecaan.</p></div>'
-         '<div class="card"><h3>Telefoon werkt niet?</h3><p>Kijk mee bij een ander team, gebruik mobiele data, of laad de pagina opnieuw met dezelfde link. Lukt niets: doe alleen de nabespreking.</p></div>',
+         '<div class="card"><h3>Telefoon werkt niet?</h3><p>Kijk mee bij een ander team, gebruik mobiele data, of laad de pagina opnieuw met dezelfde link. Lukt niets: speel Kamers op papier (kamers-op-papier.pdf, pagina 1 tot en met 5 voor de teams, pagina 6 alleen voor jou).</p></div>',
          foot()]
     return ''.join(P), 'A5', False
 
@@ -204,7 +207,10 @@ def organisatoren():
     f = f'<div class="foot"><span>Educatief materiaal, geen financieel of juridisch advies. Met steun van het RSM Hummingbird Fund.</span><span><b>{URL}</b> · {MAIL}</span></div>'
     return h + body + f, 'A4', False
 
-DOCS = {'mentor.pdf': mentor, 'mentorkaart.pdf': kaart, 'scorebord.pdf': scorebord, 'turflijst.pdf': turflijst, 'organisatoren.pdf': organisatoren}
+def papier():
+    return studentstart_papier.papier(L, 'nl', dict(head=head, foot=foot, code=CODE))
+
+DOCS = {'mentor.pdf': mentor, 'mentorkaart.pdf': kaart, 'scorebord.pdf': scorebord, 'turflijst.pdf': turflijst, 'organisatoren.pdf': organisatoren, 'kamers-op-papier.pdf': papier}
 
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
@@ -217,6 +223,7 @@ def main(outdir):
             pg.set_content(doc, wait_until='load'); pg.evaluate('document.fonts.ready')
             pg.pdf(path=os.path.join(outdir, name), format='A5' if size == 'A5' else 'A4', landscape=land, print_background=True, tagged=True, outline=True,
                    margin={'top': '11mm' if size == 'A5' else '13mm', 'bottom': '15mm', 'left': '10mm' if size == 'A5' else '15mm', 'right': '10mm' if size == 'A5' else '15mm'})
+            if name == 'kamers-op-papier.pdf': studentstart_papier.check_pages(os.path.join(outdir, name), L, 'nl')
             print(os.path.join(outdir, name))
         br.close()
 
