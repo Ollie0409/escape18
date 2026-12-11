@@ -14,14 +14,24 @@ Een klassikale live-modus: tweetallen spelen als team tegelijk dezelfde escape-l
 ## Wat er al staat (main)
 `platform/core` heeft protocol, een pure relay-state-machine (`relay-core.js`), transport (ws en lokaal), docent- en speelapp met teams, timer en live raster. Lokale modus werkt alleen binnen één apparaat. De echte relay (`relay/worker.js`) bestaat nog niet; er zijn geen platformtests.
 
-## Keuzes
+## Bijgewerkt 11 december 23.40 (brief ontvangen als projectdoc)
+De echte brief (projectdoc claude/escape18-wedstrijdmodus-brief.md) gaat voor. Waar die afwijkt van de keuzes hieronder:
+- Score: tijd alleen als tiebreak, geen tijdbonus (gokken mag niet lonen). Punten per kamer voor goed in één keer, minder na hint, vaste bonus voor finish.
+- Flags in plaats van een lijst: `wedstrijd: false` in platform/core/config.js en per les `wedstrijd: true/false` in catalog.json; route-18 en verzekerd `false` tot na 26 februari. Pilotklassen krijgen de modus ook met andere lessen niet vóór 26 februari.
+- Namen: vaste lijst van 40, toegekend door de relay; een team mag in de lobby wisselen naar een andere vrije naam uit de lijst (alleen een index, geen tekst).
+- Bord: race per team (kamers open) en top 3 als standaard; docent kan de ranglijst verbergen. Start, pauze en einde als overlay in de shell, zonder enginewijziging.
+- Opslag: hooguit 250 geschreven rijen per klas (15 teams, 45 minuten), zonder verlies of dubbeltelling.
+- Padbewaker `tools/padbewaker.py`: faalt bij wijziging in lesmappen, les/, root-config.js, backend/ of tools/lesfabriek/src/.
+- Keuze (omkeerbaar): de relay staat in platform/relay/ in plaats van relay/ op het hoogste niveau.
+
+## Keuzes (eerste versie)
 1. **Klasmodus** `mode: 'les' | 'wedstrijd'` als optioneel veld bij `createClass`, opgeslagen in `cls.mode` en meegestuurd in `welcome` en `snapshot`. Protocolversie blijft 1; oude clients negeren het veld.
 2. **Teamnamen**: in wedstrijdmodus wordt `label` een naam uit `P.TEAM_NAMES` (60 neutrale dier- en natuurnamen, geen woordgrappen over mensen). Kleur blijft zoals nu.
 3. **Score** in één pure functie `core/score.js`, gebruikt door docent, bord en speelapp (zelfde getal overal):
    - kamer opgelost: 100
    - vraag in één keer goed: 25
    - hint: min 10 (nooit onder 0 per vraag)
-   - klaar: 50 plus 2 per minuut die nog op de timer stond
+   - klaar: vaste bonus (zie bijgewerkt: geen tijdbonus)
    - begin- en eindcheck en feedback tellen nooit mee
    - gelijke stand: meer kamers, dan eerder klaar of eerder laatste voortgang
 4. **Bordweergave** in de docentapp (knop en sneltoets B), schermvullend, groot lettertype, hoog contrast. Toont timer, voortgang per team en de stand. Verbergt docentinformatie (vastgelopen teams, checkscores). Docent kiest: top 3, top 5 (standaard), iedereen of geen stand. Teams buiten de top staan op naam met alleen voortgang, zonder plek. Optie "stand bevriezen" in de laatste minuten; aan het eind een podium voor de top 3.
