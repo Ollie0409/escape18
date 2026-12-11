@@ -353,9 +353,9 @@
      "docs": [
       "kaart"
      ],
-     "prompt": "Voor welke opleidingen op de kaart heeft Lina dan het juiste diploma?",
-     "situ": "Lina haalt dit schooljaar haar havodiploma.",
-     "legend": "Tik alle opleidingen aan waarvoor Lina het juiste diploma heeft.",
+     "prompt": "Voor welke opleidingen op de kaart heeft Lina het juiste diploma?",
+     "situ": "Lina haalt dit schooljaar haar havodiploma. Het gaat nu niet om wat ze leuk vindt, maar om haar diploma.",
+     "legend": "Tik alle opleidingen aan waar Lina met haar havodiploma mag beginnen, ook als ze niets met apps te maken hebben.",
      "options": [
       [
        "e",
@@ -674,7 +674,7 @@
      },
      "retry": "10 mei is na 1 mei. Lees regel 4.",
      "hint": "Te laat betekent niet altijd nee. Wie beslist dan?",
-     "explain": "Bij een aantal opleidingen kun je je na 1 mei nog aanmelden. Maar je hebt geen recht meer op toelating. De opleiding kan je weigeren. Je hebt ook geen recht meer op een studiekeuzecheck. De opleiding kan je wel verplichten om er een te doen.",
+     "explain": "Bij een aantal opleidingen kun je je na 1 mei nog aanmelden. Maar je hebt geen recht meer op toelating. De opleiding kan je weigeren. Je hebt ook geen recht meer op een studiekeuzecheck. Dat is een check of de opleiding bij je past, zoals een gesprek of proefstuderen. De opleiding kan je wel verplichten om er een te doen.",
      "sources": [
       "roAanmelden",
       "roDeadline",
@@ -687,7 +687,7 @@
    "digit": "3",
    "clue": "Het 2e cijfer van het slot: Ravi meldt zich vandaag aan, op 12 januari. Voor Fysiotherapie kan dat tot en met 15 januari. Hoeveel dagen na 12 januari is 15 januari?",
    "clueFull": true,
-   "remember": "15 januari voor een numerus fixus, 1 april voor het mbo, 1 mei voor andere bachelors. Zet ze nu in je agenda. 1 mei 2027 is een zaterdag. Meld je voor de zekerheid uiterlijk vrijdag 30 april aan.",
+   "remember": "15 januari voor een numerus fixus, 1 april voor het mbo, 1 mei voor andere bachelors. Zet ze nu in je agenda. 1 mei 2027 is een zaterdag. Meld je voor de zekerheid uiterlijk vrijdag 30 april aan. Doe je dit schooljaar nog geen eindexamen? Dan gelden dezelfde data in je examenjaar.",
    "clueRetry": "Tel de dagen na 12 januari, tot en met 15 januari.",
    "teacherNote": "Laat leerlingen nu de aanmelddatum die voor hen geldt in hun agenda zetten.",
    "teacherDetail": "Fixus: tot en met 15 januari, hoogstens 2 fixusopleidingen per studiejaar. Voor geneeskunde, tandheelkunde, fysiotherapie, verloskunde en mondzorgkunde kies je maar 1 instelling (Rijksoverheid). Hoogstens 4 aanmeldingen tegelijk (Studiekeuze123). Andere bachelors en associate degrees met start in september: tot en met 1 mei; selectieopleidingen soms eerder. Voor instroom in februari is er geen landelijke datum. Voor private opleidingen meld je je niet via Studielink aan; ze mogen andere data gebruiken en geven geen recht op een studiekeuzecheck (Studiekeuze123). Bij de Open Universiteit kun je bij de meeste bachelors vanaf 18 jaar zonder diploma beginnen; voor de bachelor Lerarenopleiding gelden vooropleidingseisen. Kijk voor het aanmelden bij de OU zelf (ou.nl). Na 1 mei: bij een aantal opleidingen kan het nog, zonder recht op toelating; de opleiding kan je weigeren of een studiekeuzecheck verplichten (WHW 7.31d). Wie zich uiterlijk 1 mei aanmeldt voor een opleiding die niet selecteert, heeft recht op een studiekeuzecheck (Rijksoverheid; WHW 7.31b, Stb. 2013, 298); een opleiding kan die verplicht maken en je weigeren als je niet meedoet; het advies is niet bindend. Bij een numerus fixus gelden 1 mei en de studiekeuzecheck niet; ook bij andere opleidingen met selectie is er geen recht op een studiekeuzecheck. 1 mei 2027 is een zaterdag: raad leerlingen aan om zich uiterlijk vrijdag 30 april aan te melden. Of de datum naar maandag 3 mei schuift, is niet gecontroleerd; reken er niet op. Mbo: tot en met 1 april (WEB 8.0.1 \"Uiterlijk op 1 april\"), op de site van de school, met DigiD. Extra eisen van een mbo-opleiding staan uiterlijk 1 februari op de site van de school. Ook het mbo kent opleidingen met een vast aantal plekken. De weigergrond \"te laat aangemeld\" geldt alleen voor wie niet meer kwalificatieplichtig is (WEB 8.1.1c lid 3). Kwalificatieplichtig ben je van 16 tot 18 zonder startkwalificatie (havo, vwo of mbo 2) (Rijksoverheid). Vraag je DigiD op tijd aan: dat kan 5 werkdagen duren.",
@@ -786,8 +786,8 @@
      "docs": [
       "voortgang"
      ],
-     "prompt": "Lina leest de regels over het bsa. Wat klopt?",
-     "legend": "Tik alles aan wat klopt.",
+     "prompt": "Lina leest de regels over het bsa. Welke twee zinnen kloppen?",
+     "legend": "Tik twee zinnen aan.",
      "options": [
       [
        "b",
@@ -823,7 +823,7 @@
       }
      ],
      "retry": "Lees regel 1 en 2. Waar staan de regels, en wat mag je na een negatief bsa?",
-     "hint": "Het zijn er twee. Kijk ook in Lina's overzicht bij Bsa-norm.",
+     "hint": "Kijk in Lina's overzicht bij Bsa-norm. Lees ook regel 1 en regel 2.",
      "explain": "De regels en de norm staan in de OER van je opleiding. Ze verschillen per opleiding. Met een negatief bsa moet je meestal stoppen met die opleiding. Je mag je wel aanmelden voor een andere opleiding.",
      "sources": [
       "roBsa",
@@ -922,7 +922,7 @@
    "digit": "7",
    "clue": "Het 3e cijfer van het slot: stel dat Ravi in maart stopt. Dan kreeg hij studiefinanciering van september 2027 tot en met maart 2028. Hoeveel maanden zijn dat?",
    "clueFull": true,
-   "remember": "Twijfel je in jaar 1? Praat er vroeg over. Stoppen voor 1 februari scheelt geld, maar die maanden tellen wel mee. Een lening betaal je altijd terug.",
+   "remember": "Twijfel je in jaar 1? Praat er vroeg over. Stoppen voor 1 februari scheelt geld. De maanden studiefinanciering die je al had, krijg je later niet nog een keer. Een lening betaal je altijd terug.",
    "clueRetry": "Tel september en maart allebei mee.",
    "teacherNote": "Leg uit: stopt je studiefinanciering in jaar 1 voor 1 februari, dan hoef je je basisbeurs niet terug te betalen.",
    "teacherDetail": "Bsa: de hogeschool of universiteit bepaalt zelf of het advies bindend is; de regels staan in de OER; de opleiding moet rekening houden met persoonlijke omstandigheden; bezwaar staat in het studentenstatuut. Een negatief bsa kan ook gelden voor opleidingen aan dezelfde instelling met dezelfde propedeuse (WHW 7.8b lid 3). Eerstejaarsregeling (Wsf 2000 art. 5.10, DUO): voor het eerst prestatiebeurs (basisbeurs, aanvullende beurs en studentenreisproduct) voor hbo of universiteit, studiefinanciering stopt vóór 1 februari, in hetzelfde studiejaar geen nieuwe studiefinanciering voor hbo of universiteit; dan hoef je basisbeurs, aanvullende beurs en reisproduct van dat jaar niet terug te betalen. Met een mbo-diploma geldt sinds studiejaar 2023-2024 ook een ruimere regel (Wsf 2000 art. 5.11a, Stb. 2023, 186; DUO): begon je op 1 september, dan moet je studiefinanciering uiterlijk op 31 augustus van dat studiejaar zijn gestopt (begon je op 1 februari: uiterlijk 31 januari). Daarna krijg je een tijd geen nieuwe prestatiebeurs voor hbo of universiteit (DUO). Begon je op 1 september: stop je vóór 1 februari, dan tot de volgende 1 september; stop je van 1 februari tot en met 31 augustus, dan tot de volgende 1 februari. Begon je op 1 februari: stop je vóór 1 september, dan tot de volgende 1 februari; stop je van 1 september tot en met 31 januari, dan tot de volgende 1 september. Zonder mbo-diploma geldt de gewone regel. Een lening betaal je altijd terug. De regeling kan 1 keer voor mbo en 1 keer voor hbo of universiteit. De maanden tellen wel mee als gebruikte maanden: elke maand studiefinanciering voor hbo of universiteit krijg je later niet nog een keer (DUO). Studiejaar hbo en universiteit: 1 september tot en met 31 augustus (DUO). Voor een studie van 4 jaar krijg je 4 jaar basisbeurs. Ga je van het mbo naar het hbo, dan begint je recht opnieuw (DUO). Zet je studiefinanciering uiterlijk op de 1e van de maand stop; geld dat je door te laat stoppen krijgt, betaal je terug (DUO). Soms krijg je een deel van je collegegeld terug (Studiekeuze123, één bron; komt niet voor in de vragen). Het mbo-studiejaar begint op 1 augustus (DUO). Mbo-scholen geven in het eerste jaar een studieadvies (WEB 8.1.7a, gelezen door factcheck A; niet in de les). Meer over de prestatiebeurs en de diplomatermijn van 10 jaar: de les Studiefinanciering.",
@@ -1608,7 +1608,7 @@
  },
  "readAid": true,
  "fast": {
-  "q": "Noor zit in havo 5. Ze twijfelt tussen Sport en bewegen (mbo 4) en HBO-ICT (hbo) van de routekaart. Ze meldt zich voor allebei aan. Welke datum komt eerst, waar meldt ze zich dan aan, en welke datum komt daarna?",
+  "q": "Mila zit in havo 5. Ze twijfelt tussen Sport en bewegen (mbo 4) en HBO-ICT (hbo) van de routekaart. Ze meldt zich voor allebei aan. Welke datum komt eerst, waar meldt ze zich dan aan, en welke datum komt daarna?",
   "a": "Eerst Sport en bewegen: tot en met 1 april, op de website van de mbo-school. Daarna HBO-ICT: tot en met 1 mei, via Studielink. 1 mei 2027 is een zaterdag: meld je uiterlijk vrijdag 30 april aan."
  },
  "lessonVersion": "1.0",
@@ -1616,7 +1616,7 @@
   {
    "v": "1.0",
    "date": "2026-12-11",
-   "text": "Eerste pilotversie: het slot gaat pas open met alle cijfers, Snel klaar?-vraag, een controlevraag in de start- en eindcheck, 24 minuten escape en 7 minuten nabespreken."
+   "text": "Eerste pilotversie: het slot gaat pas open met alle cijfers, Snel klaar?-vraag, een controlevraag in de start- en eindcheck, 24 minuten escape en 7 minuten nabespreken. Op 10 december, voor de eerste les, duidelijker gemaakt na docentfeedback: kamer 1 (Lina), kamer 2 (studiekeuzecheck, wie nog geen eindexamen doet), kamer 3 (bsa: twee zinnen; maanden studiefinanciering) en de Snel klaar?-vraag (Mila). Start- en eindcheck, antwoorden en slot zijn niet veranderd."
   }
  ]
 }
