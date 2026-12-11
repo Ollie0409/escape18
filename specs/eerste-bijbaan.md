@@ -45,7 +45,7 @@ De leerling kan:
 
 **Date:** vrijdag 28 augustus tot donderdag 17 september 2026. **Where:** Buurtsuper Zeezicht.
 
-**Intro:** "Je bent 16. Op vrijdag 28 augustus krijg je je contract van Buurtsuper Zeezicht."
+**Intro:** "In dit verhaal ben je 16. Op vrijdag 28 augustus krijg je je contract van Buurtsuper Zeezicht."
 
 ### Document 1 `contract` (type: letter, sentences c1 to c7)
 
@@ -137,7 +137,7 @@ De leerling kan:
 
 **Date:** dinsdag 20 oktober (je verjaardag) tot maandag 30 november 2026. **Where:** Buurtsuper Zeezicht.
 
-**Intro:** "Op 20 oktober ben je 17 geworden. Het is maandag 30 november. Je kijkt naar je uren van november."
+**Intro:** "In dit verhaal ben je op 20 oktober 17 geworden. Het is maandag 30 november. Je kijkt naar je uren van november."
 
 ### Document 1 `uren` (type: rows)
 
@@ -265,7 +265,7 @@ De leerling kan:
 
 **Date:** donderdag 3 december 2026, rooster voor week 50 (7 tot en met 13 december). **Where:** Buurtsuper Zeezicht.
 
-**Intro:** "Je bent 17. Het is donderdag 3 december. Ilse stuurt je rooster voor week 50. Vrijdag 11 december is een studiedag: geen les."
+**Intro:** "In dit verhaal ben je 17. Het is donderdag 3 december. Ilse stuurt je rooster voor week 50. Vrijdag 11 december is een studiedag: geen les."
 
 ### Document 1 `app` (type: chat)
 

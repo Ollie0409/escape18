@@ -23,7 +23,7 @@ R = [  # (old, new, min count); every old must occur at least min times; all occ
  ('In deze vmbo-versie oefenen leerlingen alleen het mbo.', 'In deze A2-versie oefenen leerlingen alleen het mbo.', 1),
  # room 1
  ('intro:"Stel je voor: je bent op 14 december 18 geworden. De dag erna krijg je een brief van Wadlicht. Dat is je zorgverzekeraar."',
-  'intro:"Je bent op 14 december 18 jaar geworden. De dag erna krijg je een brief. De brief is van Wadlicht. Wadlicht is je zorgverzekeraar."', 1),
+  'intro:"Stel je voor: je bent op 14 december 18 jaar geworden. De dag erna krijg je een brief. De brief is van Wadlicht. Wadlicht is je zorgverzekeraar."', 1),
  ('plain:"Premie: wat de verzekering per maand kost. Uiterlijk: op zijn laatst."',
   'plain:"Premie: het geld dat je elke maand betaalt voor de verzekering. Uiterlijk: op zijn laatst. Doorgeven: laten weten."', 1),
  ('prompt:"Kies de zin die jou vraagt iets te doen."', 'prompt:"Welke zin zegt wat jij moet doen? Tik op die zin."', 1),
@@ -178,7 +178,7 @@ EN = [
   "A free 45-minute lesson for the ISK, in simple Dutch (A2). Help in English? Tap English."],
  # room 1
  ["De brief en je DigiD", "The letter and your DigiD"],
- ["Je bent op 14 december 18 jaar geworden. De dag erna krijg je een brief. De brief is van Wadlicht. Wadlicht is je zorgverzekeraar.",
+ ["Stel je voor: je bent op 14 december 18 jaar geworden. De dag erna krijg je een brief. De brief is van Wadlicht. Wadlicht is je zorgverzekeraar.",
   "You turned 18 on 14 December. The next day you get a letter. The letter is from Wadlicht. Wadlicht is your health insurer."],
  ["Gefeliciteerd met je 18e verjaardag!", "Happy 18th birthday!"],
  ["Vanaf nu staat je verzekering bij Wadlicht op jouw naam.", "From now on, your insurance at Wadlicht is in your name."],

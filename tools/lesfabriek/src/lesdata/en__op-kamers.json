@@ -170,7 +170,7 @@
    "id": "advertentie",
    "title": "The advert",
    "where": "Monday 14 June 2027",
-   "intro": "You are 18 now. You are looking for a room in Zeestad for September. On Zeestad Kamers you see a nice room. You send the landlord a message.",
+   "intro": "In this story you are 18 now. You are looking for a room in Zeestad for September. On Zeestad Kamers you see a nice room. You send the landlord a message.",
    "docs": {
     "advert": {
      "type": "listing",

@@ -186,7 +186,7 @@
    "id": "contract",
    "title": "Your contract",
    "where": "Friday 28 August to Thursday 17 September 2026",
-   "intro": "You are 16. On Friday 28 August you get your contract from Buurtsuper Zeezicht.",
+   "intro": "In this story you are 16. On Friday 28 August you get your contract from Buurtsuper Zeezicht.",
    "docs": {
     "contract": {
      "type": "letter",
@@ -398,7 +398,7 @@
    "id": "uurloon",
    "title": "Your hourly wage",
    "where": "Tuesday 20 October (your birthday) to Monday 30 November 2026",
-   "intro": "On 20 October you turned 17. It is Monday 30 November. You look at your hours for November.",
+   "intro": "In this story you turned 17 on 20 October. It is Monday 30 November. You look at your hours for November.",
    "docs": {
     "uren": {
      "type": "table",
@@ -625,7 +625,7 @@
      },
      "retry": "Put each row next to the table. How old are you in November?",
      "hint": "Do not calculate anything. Compare the amounts per hour.",
-     "explain": "You are 17, so you get at least € 5.92 per hour. Your hours overview says € 5.17: that row is wrong.",
+     "explain": "In this story you are 17, so you get at least € 5.92 per hour. Your hours overview says € 5.17: that row is wrong.",
      "sources": [
       "rMinimumloon2026",
       "govMinimumWage"
@@ -725,7 +725,7 @@
    "id": "rooster",
    "title": "Your work schedule",
    "where": "Thursday 3 December 2026, schedule for week 50 (7 to 13 December inclusive)",
-   "intro": "You are 17. It is Thursday 3 December. Ilse sends you your schedule for week 50. Friday 11 December is a study day: no lessons.",
+   "intro": "In this story you are 17. It is Thursday 3 December. Ilse sends you your schedule for week 50. Friday 11 December is a study day: no lessons.",
    "docs": {
     "app": {
      "type": "chat",
