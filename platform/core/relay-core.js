@@ -33,7 +33,14 @@
       var lesson = String(args.lesson || '');
       if (!P.SLUG_RE.test(lesson) || !known(lesson)) throw new Error('les');
       var code;
-      do code = P.newClassCode(rand); while (classes[code]);
+      // Optional fixed code (Durable Object host: the Worker picks the code first, because the code names the object).
+      // Without args.code nothing changes. A given code must be a valid, unused platform code.
+      if (args.code !== undefined) {
+        code = P.normCode(args.code);
+        if (!P.isClassCode(code) || classes[code]) throw new Error('code');
+      } else {
+        do code = P.newClassCode(rand); while (classes[code]);
+      }
       var t = now();
       var minutes = clampMin(args.minutes);
       var C = {
@@ -54,7 +61,15 @@
       else return { ok: false, err: 'role', conn: null };
       var conn = 'c' + (++connN);
       conns[conn] = { code: code, role: o.role, team: o.role === 'pupil' ? o.team : null, hello: false };
-      return { ok: true, err: null, conn: conn };
+      // Optional resume (Durable Object host waking from hibernation): the socket already said hello to an earlier instance,
+      // so mark it greeted again without a new welcome/snapshot. A pupil whose team is unknown stays un-greeted (resumed: false).
+      var resumed = false;
+      if (o.resume === true) {
+        if (o.role === 'teacher') resumed = true;
+        else if (C.teams[o.team]) { resumed = true; C.teams[o.team].online = true; }
+        conns[conn].hello = resumed;
+      }
+      return { ok: true, err: null, conn: conn, resumed: resumed };
     }
 
     function teamConnCount(code, team) {
