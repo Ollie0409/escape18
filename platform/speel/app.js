@@ -152,8 +152,11 @@
     timer: null, offset: 0, lastMin: null, paused: false,
     conn: null, online: false, welcomed: false, everOnline: false,
     loaded: '',              // slug currently loaded in the iframe
-    catalog: null, slowTimer: 0, seq: 0, outbox: [], lostClass: false
+    catalog: null, slowTimer: 0, seq: 0, outbox: [], lostClass: false,
+    // Wedstrijdmodus (class mode 'wedstrijd'): own name index, names taken by other teams, name switches left, time is up.
+    contest: false, nameI: null, taken: [], left: 0, timeUp: false
   };
+  var Score = window.E18P_Score || null;
   var T = null; // progress tracker (same mapping as SPEC TeamState)
 
   function screen(id) {
@@ -201,18 +204,21 @@
   function trackKey() { return 'e18p.track.' + (P.mode === 'offline' ? 'off.' + P.lesson : P.code); }
   function newTrack() {
     return { slug: P.lesson, t0: null, room: null, roomsDone: [], answers: { n: 0, firstRight: 0, hints: 0, tries: 0 },
-      lock: null, pre: null, post: null, finished: false, sec: 0, fun: null, learned: null };
+      lock: null, pre: null, post: null, finished: false, sec: 0, fun: null, learned: null, sc: Score ? Score.newState() : null };
   }
   function loadTrack() {
     T = null;
     try { T = JSON.parse(ss(trackKey()) || 'null'); } catch (e) { T = null; }
     if (!T || typeof T !== 'object' || T.slug !== P.lesson) T = newTrack();
+    if (Score && (!T.sc || typeof T.sc !== 'object')) T.sc = Score.newState();
   }
   function saveTrack() { ss(trackKey(), JSON.stringify(T)); }
   function track(ev) {
     if (!ev || typeof ev !== 'object' || !T) return;
     var d = ev.data && typeof ev.data === 'object' ? ev.data : {};
     var rooms = roomIds(P.lesson);
+    // Own points (wedstrijd): the same rules as the board (core/score.js), from this team's own events.
+    if (Score && T.sc) { Score.track(T.sc, ev, Date.now()); if (P.contest) setTimeout(renderPoints, 0); }
     switch (ev.type) {
       case 'start':
         if (!T.t0) T.t0 = Date.now();
@@ -275,6 +281,67 @@
     } catch (e) { return ''; }
   }
 
+  // ---------- wedstrijd: own points and team name ----------
+  function points() {
+    if (!Score || !T || !T.sc) return 0;
+    var m = lessonMeta(P.lesson);
+    return Score.score(T.sc, m && Array.isArray(m.rooms) ? m.rooms : null).points;
+  }
+  function ptsText(n) { return n + (n === 1 ? ' punt' : ' punten'); }
+  function renderPoints() {
+    var on = P.contest && P.mode === 'online';
+    show($('bar-pts'), on);
+    if (!on) return;
+    var n = points();
+    $('bar-pts-n').textContent = String(n);
+    $('time-pts').textContent = 'Jullie hebben ' + ptsText(n) + '.';
+    $('pause-pts').textContent = 'Jullie hebben nu ' + ptsText(n) + '.';
+  }
+  function teamFull() { return P.contest ? P.label : teamText(P.n, P.label).full; }
+  var NAMES = (window.E18P_Protocol && window.E18P_Protocol.TEAM_NAMES) || [];
+  function renderNames() {
+    var box = $('name-pick');
+    var on = P.contest && P.welcomed && P.state === 'lobby' && NAMES.length > 0;
+    show(box, on);
+    if (!on) return;
+    $('name-left').textContent = P.left > 0 ? 'Jullie kunnen nog ' + P.left + ' keer wisselen.' : 'Jullie kunnen niet meer wisselen. Deze naam blijft.';
+    var html = '';
+    for (var i = 0; i < NAMES.length; i++) {
+      var own = i === P.nameI, taken = !own && P.taken.indexOf(i) >= 0;
+      html += '<li><button type="button" class="btn ghost name-opt' + (own ? ' is-own' : '') + '" data-i="' + i + '"' + (own || taken || P.left <= 0 ? ' disabled' : '') +
+        (own ? ' aria-current="true"' : '') + '>' + esc(NAMES[i]) + (own ? '<span class="name-tag">jullie naam</span>' : taken ? '<span class="name-tag">bezet</span>' : '') + '</button></li>';
+    }
+    var list = $('name-list');
+    if (list.__html !== html) {
+      var had = document.activeElement && list.contains(document.activeElement) ? document.activeElement.getAttribute('data-i') : null;
+      list.innerHTML = html; list.__html = html;
+      // Keep the keyboard position: the same button again, or the summary when that button is now disabled (own or taken name).
+      if (had !== null) { var btn = list.querySelector('[data-i="' + had + '"]'); if (btn && !btn.disabled) btn.focus(); else box.querySelector('summary').focus(); }
+    }
+  }
+  function pickName(i) {
+    if (!P.conn || !P.contest || P.state !== 'lobby') return;
+    $('name-msg').textContent = 'Even wachten...';
+    try { P.conn.send({ t: 'name', i: i }); } catch (e) { /* transport */ }
+  }
+  function onName(m) {
+    if (typeof m.i !== 'number') return;
+    P.nameI = m.i; if (m.label) P.label = m.label;
+    if (typeof m.left === 'number') P.left = m.left;
+    if (P.taken.indexOf(m.i) < 0) P.taken.push(m.i);
+    $('name-msg').textContent = 'Jullie heten nu ' + P.label + '.';
+    renderWait(); renderBar();
+  }
+  function onNames(m) {
+    if (!Array.isArray(m.taken)) return;
+    P.taken = m.taken.filter(function (x) { return typeof x === 'number'; });
+    renderNames();
+  }
+  function onNameRefused() {
+    $('name-msg').textContent = P.left > 0 ? 'Die naam is net gekozen door een ander team. Kies een andere naam.' : 'Jullie kunnen niet meer wisselen. Deze naam blijft.';
+    renderNames();
+  }
+
   // ---------- end overlay ----------
   function renderSummary() {
     var f = resultFields(), rows = [];
@@ -308,8 +375,12 @@
     var o = $('o-end');
     renderSummary();
     $('h-end').textContent = kind === 'ended' ? 'De les is afgelopen' : (T && T.finished ? 'Goed gedaan, de les is klaar' : 'Jullie resultaat tot nu toe');
-    $('end-team').textContent = P.mode === 'online' && P.n ? teamText(P.n, P.label).full : '';
+    $('end-team').textContent = P.mode === 'online' && P.n ? teamFull() : '';
     show($('end-team'), !!$('end-team').textContent);
+    var contest = P.contest && P.mode === 'online';
+    if (contest && kind === 'ended') $('h-end').textContent = 'Tijd is om';
+    $('end-pts').textContent = contest ? 'Jullie hebben ' + ptsText(points()) + '.' : '';
+    show($('end-pts'), contest);
     if (P.mode === 'offline' || P.lostClass || (kind === 'done' && !P.online)) showCode();
     else { show($('end-code-box'), false); show($('btn-show-code'), true); }
     show($('btn-end-close'), kind !== 'ended');
@@ -404,7 +475,7 @@
     var c = P.conn;
     if (!c || typeof c.on !== 'function') { show($('wait-slow'), true); return; }
     // The transport sends hello itself on every (re)connect.
-    ['welcome', 'error', 'state', 'timer', 'lesson'].forEach(function (t) { c.on(t, onMsg); });
+    ['welcome', 'error', 'state', 'timer', 'lesson', 'name', 'names'].forEach(function (t) { c.on(t, onMsg); });
     c.on('error', function () { P.replied = true; });
     c.on('status', function (s) { setOnline(s === 'online'); if (local && s === 'offline' && !P.welcomed) autoOffline(); });
   }
@@ -425,6 +496,8 @@
     switch (m.t) {
       case 'welcome': onWelcome(m); break;
       case 'error': onError(m); break;
+      case 'name': onName(m); break;
+      case 'names': onNames(m); break;
       case 'state': setState(m.state); break;
       case 'timer': setTimer(m.timer); break;
       case 'lesson':
@@ -448,6 +521,16 @@
     if (m.minutes) P.minutes = m.minutes;
     var cls = m.cls || {};
     P.research = !!(m.research || m.r || cls.research || cls.r);
+    P.contest = (m.mode || cls.mode) === 'wedstrijd';
+    if (P.contest) {
+      P.nameI = typeof m.name === 'number' ? m.name : null;
+      P.taken = Array.isArray(m.taken) ? m.taken.filter(function (x) { return typeof x === 'number'; }) : [];
+      P.left = typeof m.left === 'number' ? m.left : 0;
+      document.body.classList.add('is-contest');
+      $('h-pause').textContent = 'Pauze';
+      $('pause-text').textContent = 'De tijd staat stil. Kijk naar voren. Zodra je docent verder gaat, kunnen jullie weer spelen.';
+      show($('pause-pts'), true);
+    }
     loadCatalog().then(function () {
       if (!T || T.slug !== P.lesson) loadTrack();
       setTimer(m.timer || cls.timer || null, true);
@@ -456,6 +539,7 @@
   }
   function onError(m) {
     var code = m && typeof m === 'object' ? (m.code || m.err) : m;
+    if (code === 'name') { onNameRefused(); return; } // a refused name switch: the lobby stays
     clearTimeout(P.slowTimer);
     if (P.state === 'ended') return;
     if (code === 'ended' && P.loaded) { setState('ended'); return; }
@@ -478,6 +562,7 @@
   function setState(st, initial) {
     if (!st) return;
     P.state = st;
+    renderNames();
     if (st === 'lobby') {
       renderWait();
     } else if (st === 'running') {
@@ -485,23 +570,25 @@
       loadLesson();
       updatePause(initial);
     } else if (st === 'ended') {
-      setPause(false);
+      setPause(false); setTimeUp(false);
       if (P.loaded) openEnd('ended');
       else { $('h-error').textContent = 'De les is afgelopen'; $('error-text').textContent = 'Je docent heeft de les gestopt.'; screen('s-error'); show($('btn-retry'), false); }
     }
   }
   function renderWait() {
-    var tt = teamText(P.n, P.label);
+    var full = teamFull();
     show($('wait-connecting'), !P.welcomed);
     show($('wait-team'), P.welcomed);
     if (P.welcomed) {
       $('wait-swatch').innerHTML = swatchSvg(P.n, 72);
-      $('wait-label').textContent = tt.full;
+      $('wait-label').textContent = full;
+      $('wait-eyebrow').textContent = P.contest ? 'Jullie teamnaam in de wedstrijd' : 'Jullie zijn';
       var meta = lessonMeta(P.lesson);
       $('wait-lesson').textContent = meta ? 'Les: ' + meta.title : '';
-      var st = P.state === 'running' && !P.lesson ? 'Even wachten op de les.' : 'Wacht tot je docent start.';
-      $('wait-status').innerHTML = '<span class="sr">Jullie zijn ' + esc(tt.full) + '. </span>' + esc(st);
+      var st = P.state === 'running' && !P.lesson ? 'Even wachten op de les.' : P.contest ? 'Wacht op de start.' : 'Wacht tot je docent start.';
+      $('wait-status').innerHTML = '<span class="sr">Jullie zijn ' + esc(full) + '. </span>' + esc(st);
     }
+    renderNames();
     if (!$('s-wait').hidden) return;
     screen('s-wait');
   }
@@ -543,7 +630,8 @@
     if (!o || P.paused === on) return;
     P.paused = on;
     o.hidden = !on;
-    $('lesson').inert = on;
+    syncInert();
+    if (on) renderPoints();
     if (on) {
       try { $('h-pause').focus({ preventScroll: true }); } catch (e) { $('h-pause').focus(); }
     } else {
@@ -552,9 +640,29 @@
     }
     renderTimer(true);
   }
+  function syncInert() { $('lesson').inert = !!(P.paused || P.timeUp); }
+  // Wedstrijd: when the class timer reaches 0 the lesson is covered ("Tijd is om", own points) until the teacher adds time
+  // or ends the class. The lesson engine itself is not touched.
+  function setTimeUp(on) {
+    if (P.timeUp === on) return;
+    P.timeUp = on;
+    show($('o-time'), on);
+    syncInert();
+    if (on) {
+      renderPoints();
+      try { $('h-time').focus({ preventScroll: true }); } catch (e) { $('h-time').focus(); }
+    } else if (P.state === 'running') {
+      try { $('lesson').focus(); } catch (e) { /* ignore */ }
+      say('Er is tijd bij. Jullie kunnen weer spelen.');
+    }
+  }
+  function checkTimeUp(ms) {
+    setTimeUp(!!(P.contest && P.mode === 'online' && P.state === 'running' && P.loaded && !P.paused && P.timer && P.timer.running && ms !== null && ms <= 0));
+  }
   function renderTimer(force) {
     var wrap = $('bar-timer');
     var ms = leftMs();
+    checkTimeUp(ms);
     if (P.mode !== 'online' || ms === null || P.state !== 'running') { show(wrap, false); return; }
     show(wrap, true);
     var txt = mmss(ms);
@@ -595,7 +703,7 @@
       var tt = teamText(P.n, P.label);
       show($('bar-swatch'), !!P.n);
       if (P.n && $('bar-swatch').getAttribute('data-n') !== String(P.n)) { $('bar-swatch').innerHTML = swatchSvg(P.n, 22); $('bar-swatch').setAttribute('data-n', String(P.n)); }
-      teamTxt.innerHTML = esc(tt.base) + '<span class="bar-colour"> · ' + esc(tt.colour) + '</span>';
+      teamTxt.innerHTML = P.contest ? esc(P.label) : esc(tt.base) + '<span class="bar-colour"> · ' + esc(tt.colour) + '</span>';
       var conn = $('bar-conn');
       show(conn, true);
       var on = P.online && !P.lostClass;
@@ -604,6 +712,7 @@
         : ICON.offline + (P.lostClass ? '<span>geen klas</span>' : '<span>offline<span class="bar-more">, wordt bewaard</span></span>');
       show($('bar-done'), P.lostClass);
     }
+    renderPoints();
     renderTimer(true);
   }
 
@@ -651,6 +760,10 @@
   $('bar-done').addEventListener('click', function () { openEnd('done'); });
   $('btn-show-code').addEventListener('click', function () { showCode(); try { $('end-code').focus(); } catch (e) { /* ignore */ } });
   $('btn-end-close').addEventListener('click', closeEnd);
+  $('name-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-i]'); if (!b || b.disabled) return;
+    pickName(Number(b.getAttribute('data-i')));
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !$('o-end').hidden && !$('btn-end-close').hidden) closeEnd();
   });
@@ -681,5 +794,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
   // Test hook (no data leaves the page).
-  window.E18P_Pupil = { state: function () { return { mode: P.mode, code: P.code, team: P.team, n: P.n, state: P.state, lesson: P.lesson, online: P.online, paused: P.paused, track: T }; }, resultCode: resultCode };
+  window.E18P_Pupil = { state: function () { return { mode: P.mode, code: P.code, team: P.team, n: P.n, label: P.label, state: P.state, lesson: P.lesson, online: P.online, paused: P.paused,
+    contest: P.contest, name: P.nameI, left: P.left, timeUp: P.timeUp, points: points(), track: T }; }, resultCode: resultCode };
 })();
