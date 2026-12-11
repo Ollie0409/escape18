@@ -53,7 +53,7 @@ CSS = '''<style>
 .pp{break-before:page}
 .pp h1{font-size:16pt}.pp h2{margin:6px 0 3px}
 .pp .intro{font-size:9.6pt;margin:0 0 4px}
-.docs2{display:flex;gap:8px;align-items:flex-start}.docs2>*{flex:1}
+.docs2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;align-items:start}.docs2>.doc:last-child:nth-child(odd){grid-column:1/-1}
 .doc{border:1.2px solid #52666d;border-radius:6px;padding:4px 8px;margin:4px 0;break-inside:avoid;font-size:9pt;line-height:1.3}.doc p{margin:0 0 3px}
 .doc .dh{font:800 8pt 'Archivo',Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#52666d;margin-bottom:3px}
 .doc .dt{font:800 10.5pt 'Archivo',Arial,sans-serif;margin-bottom:3px}
@@ -156,7 +156,7 @@ def papier(L, lang, ctx):
         out.append(ctx['head'](f'{tt["room"]} {i}: {R["title"]}', f'{tt["title"]} · {R["where"]}', ''))
         out.append(f'<p class="intro">{e(R["intro"])}</p>')
         docs = [doc_html(d, tt) for d in R['docs'].values()]
-        out.append('<div class="docs2">' + ''.join(docs) + '</div>' if len(docs) == 2 else ''.join(docs))
+        out.append('<div class="docs2">' + ''.join(docs) + '</div>' if len(docs) > 1 else ''.join(docs))
         out.append(f'<div class="rules"><h3>{R["rules"].get("title") or tt["rules"]}</h3><ol>' + ''.join(f'<li>{e(x[1])}</li>' for x in R['rules']['lines']) + '</ol></div>')
         gl = ' '.join(d['plain'] for d in R['docs'].values() if d.get('plain'))
         if gl: out.append(f'<p class="gl"><b>{tt["words"]}.</b> {e(gl)}</p>')
