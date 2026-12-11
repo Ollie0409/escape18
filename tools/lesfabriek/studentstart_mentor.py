@@ -19,6 +19,8 @@ b = lambda x: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', e(x))
 URL = 'https://ollie0409.github.io/escape18/studentstart/'
 MENTORURL = URL + '#docent'
 MAIL = 'olivierrunge@gmail.com'
+SITE = 'https://ollie0409.github.io/escape18/'
+VIDEOS = [(SITE + 'assets/video/lessen/studentstart/' + f) for f in ('mentorvideo.mp4', 'opbouwvideo.mp4', 'groepsvideo.mp4')]
 ROOMS = L['rooms']
 CODE = ''.join(r['digit'] for r in ROOMS)
 PLAN = L['teacher']['plan']
@@ -132,6 +134,8 @@ def mentor():
     if an.get('after'): P.append(f'<p class="small" style="margin-top:6px">{b(an["after"])}</p>')
     P.append(f'<div class="card sun"><h3>Slotcode</h3><div class="code">{CODE}</div><p class="small">Niet voorlezen en niet tonen. Teams schrijven de cijfers zelf op. Noem bij vragen over toeslagen de BelastingTelefoon, over studiefinanciering Mijn DUO en over de studie de studieadviseur.</p></div>')
     P.append(f'<div class="card"><h3>Snel klaar?</h3><p><b>Vraag:</b> {e(L["fast"]["q"])}</p><p><b>Antwoord:</b> {e(L["fast"]["a"])}</p></div>')
+    names = ('Mentorvideo', 'Opbouwvideo', 'Groepsvideo')
+    P.append('<div class="card"><h3>Uitlegvideo\'s</h3><ul class="bul">' + ''.join(f'<li>{n}: <a href="{u}">{u}</a></li>' for n, u in zip(names, VIDEOS)) + '</ul></div>')
     P.append(foot('Nieuw en nog niet getest.'))
     return ''.join(P), 'A4', False
 

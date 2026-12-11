@@ -8,6 +8,8 @@ visible interface strings change (review 11 Dec 2026, M2 and S17):
   - pairs (tweetallen, z'n tweeen, je buur, je maatje) -> teams (of 2 to 4); docent/teacher -> mentor;
   - "laptop of Chromebook" -> "telefoon of laptop"; the plan text no longer asks students to tell their plan to someone;
   - the inert meta e18-stop says 29, the stop minute of the lesson plan (the engine itself stops on the mentor's tap).
+Polish 11 Dec 2026: the mentor screen gets a block "Materiaal voor de mentor" with links to the kit PDFs and the three explainer videos. The links
+sit in a static <template id="e18-mat"> in the page body (so linkcheck.py checks them); matBlock() copies it into the mentor screen.
 Only the engine strings of the nl and en tables change (not the site and privacy texts, not the code). The existing templates are
 never edited. Run it again after a change to nu-kopen-later-betalen.html.tpl, then make.py build studentstart en/studentstart.
 --list prints every string that changed (for the explainer videos)."""
@@ -51,6 +53,36 @@ EN = [
 ]
 LEFT = {'nl': re.compile(r"tweeën|tweetal|[Dd]ocent|buur|maatje|Chromebook"), 'en': re.compile(r"\b[Pp]airs?\b|[Tt]eacher|partner|neighbour|Chromebook")}
 
+# Mentor materials: plain links (the CSP has no media-src, so a video link opens in the browser's own player). Paths are relative to the page
+# (studentstart/ and en/studentstart/), which resolves the same on GitHub Pages and on a local server.
+MAT = {
+    'nl': dict(up='../', vid='assets/video/lessen/studentstart/', h='Materiaal voor de mentor',
+               lead="Print de bladen vooraf. De video's openen in de videospeler van je browser, in een nieuw tabblad.",
+               docs=[('mentor.pdf', 'Mentorblad'), ('mentorkaart.pdf', 'Mentorkaart'), ('scorebord.pdf', 'Scorebord'), ('turflijst.pdf', 'Turflijst'),
+                     ('organisatoren.pdf', 'Blad voor organisatoren')],
+               vids=[('mentorvideo.mp4', 'Mentorvideo'), ('opbouwvideo.mp4', 'Opbouwvideo'), ('groepsvideo.mp4', 'Groepsvideo')], hd='Bladen (pdf)', hv="Video's (mp4)"),
+}
+
+
+def mat_html(lang):
+    m = MAT[lang]
+    a = lambda href, name: f'<li><a href="{href}" target="_blank" rel="noopener">{name} ({href.rsplit("/", 1)[-1]})</a></li>'
+    docs = ''.join(a(f, n) for f, n in m['docs'])
+    vids = ''.join(a(m['up'] + m['vid'] + f, n) for f, n in m['vids'])
+    return (f'<template id="e18-mat"><section class="t-card" id="tmat" aria-labelledby="tmat-h"><h2 id="tmat-h">{m["h"]}</h2><p>{m["lead"]}</p>'
+            f'<h3 class="h3">{m["hd"]}</h3><ul class="esc-talk">{docs}</ul><h3 class="h3">{m["hv"]}</h3><ul class="esc-talk">{vids}</ul></section></template>\n')
+
+
+def add_materials(s, lang):
+    i = s.index('</noscript>\n') + len('</noscript>\n')
+    s = s[:i] + mat_html(lang) + s[i:]
+    old = '  function qsBlock() {'
+    assert s.count(old) == 1
+    s = s.replace(old, '  // Mentor materials: the links live in the static <template id="e18-mat"> of the page (linkcheck.py reads them there); mentor screen only.\n'
+                       "  const matBlock = () => { const m = document.getElementById('e18-mat'); return m ? m.innerHTML : ''; };\n" + old, 1)
+    assert s.count('${qsBlock()}') == 1
+    return s.replace('${qsBlock()}', '${qsBlock()}${matBlock()}', 1)
+
 
 def region(s, name):
     a = s.index(f'  const {name} = {{')
@@ -81,6 +113,7 @@ def main():
     old_meta = '<meta name="e18-stop" content="32">'
     assert s.count(old_meta) == 1
     s = s.replace(old_meta, '<meta name="e18-stop" content="29">')
+    s = add_materials(s, 'nl')
     open(OUT, 'w', encoding='utf-8', newline='').write(s)
     print(f'{OUT}: {len(changed)} strings changed, e18-stop 29')
     if '--list' in sys.argv:
