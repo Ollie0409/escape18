@@ -32,7 +32,9 @@ Backend unit tests (no browser): from the repo root, `node --test backend/tests/
   wrong twice, hints, wrong lock codes, stop early), `playOldEngine` (eerste-maand, build E18-D39), `decodeQr` (jsQR on the QR shown).
 - Scenarios: `teacher`, `pupil`, `class` (12 pairs at once), `lessons` (all 21), `network`, `storage`, `report` (klasrapport),
   `viewports` (digibord, projector, Chromebook, phone, tablet, 200 % zoom), `a11y` (axe-core from node_modules, keyboard only, focus ring,
-  dark mode), `content` (links, lessons.json, 15 januari, contact address, CSP hashes, print), `english`.
+  dark mode), `content` (links, lessons.json, 15 januari, contact address, CSP hashes, print), `english`,
+  `wedstrijd` (platform/: starts platform/relay/dev-server.mjs in the test on a free port, 13 headless bot teams from
+  `lib/relay-bots.mjs` plus 2 pupil pages, board, name choice, overlays, relay stopped mid-lesson, axe; needs `npm ci` in platform/relay).
 - Tests tagged `@cross` also run in Firefox and WebKit.
 - Known bugs that are not fixed yet are tests marked `test.fail(true, '<ID>')` (IDs as in the test report). When a fix lands, Playwright
   reports "expected to fail but passed": then remove the marker.
