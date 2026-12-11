@@ -15,6 +15,7 @@
   var ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/;
   var VERSION_RE = /^[A-Za-z0-9._-]{1,60}$/;
   var MAX_FRAME = 65536, MAX_TEAMS = 60, MAX_BATCH = 200;
+  var MAX_NAME_SWITCHES = 5; // wedstrijd lobby: name switches per team (each one is a stored change); the first name is free
   var ENDED_TTL_MS = 10 * 60 * 1000, HARD_TTL_MS = 12 * 60 * 60 * 1000;
   var COLOURS = ['Oranje', 'Blauw', 'Groen', 'Paars', 'Geel', 'Rood', 'Turquoise', 'Roze', 'Grijs', 'Bruin'];
   var STATES = ['lobby', 'running', 'ended'];
@@ -158,7 +159,7 @@
 
   return {
     V: V, ALPH: ALPH, B62: B62, CODE_RE: CODE_RE, TEAM_RE: TEAM_RE, KEY_RE: KEY_RE, SLUG_RE: SLUG_RE, PRODUCT_RE: PRODUCT_RE,
-    MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_BATCH: MAX_BATCH, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
+    MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_BATCH: MAX_BATCH, MAX_NAME_SWITCHES: MAX_NAME_SWITCHES, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
     COLOURS: COLOURS, MODES: MODES, TEAM_NAMES: TEAM_NAMES, STATES: STATES, TIMER_ACTIONS: TIMER_ACTIONS, WISHES: WISHES, MSG: MSG, ERRORS: ERRORS,
     EVENT_TYPES: Object.keys(TYPES), cleanEvent: cleanEvent, scrubText: scrubText,
     randomString: randomString, isClassCode: isClassCode, newClassCode: newClassCode, newTeamId: newTeamId, newKey: newKey,

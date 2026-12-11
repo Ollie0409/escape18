@@ -114,6 +114,7 @@ test('names: the relay gives the first free name; label becomes the name for the
   assert.equal(a.welcome.name, 0);
   assert.equal(a.welcome.label, 'De Toeslagtijgers');
   assert.deepEqual(a.welcome.taken, [0]);
+  assert.equal(a.welcome.left, P.MAX_NAME_SWITCHES);
   const teamUp = to(core, a.outs, t).find((m) => m.t === 'team');
   assert.equal(teamUp.team.label, 'De Toeslagtijgers');
   assert.equal(teamUp.team.name, 0);
@@ -121,7 +122,7 @@ test('names: the relay gives the first free name; label becomes the name for the
   assert.equal(b.welcome.label, 'De Budgetbevers');
   assert.deepEqual(to(core, b.outs, a.conn), [{ t: 'names', taken: [0, 1] }], 'others in the lobby learn which names are taken');
   // team 1 leaves its name: the next team gets it (first free)
-  assert.deepEqual(to(core, rx(core, a.conn, { t: 'name', i: 7 }), a.conn)[0], { t: 'name', i: 7, label: P.TEAM_NAMES[7] });
+  assert.deepEqual(to(core, rx(core, a.conn, { t: 'name', i: 7 }), a.conn)[0], { t: 'name', i: 7, label: P.TEAM_NAMES[7], left: 4 });
   assert.equal(join(core, w.code, tid(3)).welcome.name, 0);
   // reconnect keeps the name
   assert.equal(join(core, w.code, tid(1)).welcome.label, P.TEAM_NAMES[7]);
@@ -147,11 +148,11 @@ test('name switch: lobby only, wedstrijd only, a free valid index only, never te
   const rev = core.rev(w.code);
   // extra fields are ignored: only the index counts
   const ok = rx(core, a.conn, { t: 'name', i: 3, label: 'Mijn eigen naam' });
-  assert.deepEqual(to(core, ok, a.conn)[0], { t: 'name', i: 3, label: 'De Huurhazen' });
+  assert.deepEqual(to(core, ok, a.conn)[0], { t: 'name', i: 3, label: 'De Huurhazen', left: 4 });
   assert.equal(to(core, ok, t)[0].team.label, 'De Huurhazen');
   assert.deepEqual(to(core, ok, b.conn), [{ t: 'names', taken: [1, 3] }]);
   assert.ok(core.rev(w.code) > rev, 'a name change is stored');
-  assert.deepEqual(rx(core, a.conn, { t: 'name', i: 3 }).map((o) => o.msg), [{ t: 'name', i: 3, label: 'De Huurhazen' }], 'own name: no-op');
+  assert.deepEqual(rx(core, a.conn, { t: 'name', i: 3 }).map((o) => o.msg), [{ t: 'name', i: 3, label: 'De Huurhazen', left: 4 }], 'own name: no-op');
   assert.equal(JSON.stringify(core.exportClass(w.code)).includes('Mijn eigen naam'), false);
   // after the start: no more switching
   rx(core, t, { t: 'state', state: 'running' });
@@ -240,4 +241,40 @@ test('review: seq 0 is refused (it would be forgotten on overflow and counted tw
   const seqs = []; order.forEach((s) => { seqs.push(s); if (rnd() < 0.4) seqs.push(s); });
   for (const s of seqs) rx(core, a.conn, { t: 'events', seq: s, batch: [ev('answer', { room: 'contract', q: 'q' + s, first: true }, w.code, WLES)] });
   assert.equal(core.exportClass(w.code).teams[0].answers.n, N);
+});
+
+test('name switches are limited per team (P.MAX_NAME_SWITCHES); the limit survives dump/load; own name is no switch', () => {
+  const { core, clock } = setup();
+  const w = core.createClass({ lesson: WLES, mode: 'wedstrijd' });
+  const t = core.connect(w.code, { role: 'teacher', key: w.key }).conn;
+  rx(core, t, { t: 'hello' });
+  const a = join(core, w.code, tid(1)), b = join(core, w.code, tid(2));
+  assert.equal(P.MAX_NAME_SWITCHES, 5);
+  const lefts = [];
+  for (let k = 0; k < P.MAX_NAME_SWITCHES; k++) {
+    const m = to(core, rx(core, a.conn, { t: 'name', i: 10 + k }), a.conn)[0];
+    assert.equal(m.t, 'name'); lefts.push(m.left);
+  }
+  assert.deepEqual(lefts, [4, 3, 2, 1, 0]);
+  // own name again: a no-op, answered without an error and without counting
+  assert.deepEqual(rx(core, a.conn, { t: 'name', i: 14 }).map((o) => o.msg), [{ t: 'name', i: 14, label: P.TEAM_NAMES[14], left: 0 }]);
+  const rev = core.rev(w.code);
+  const outs = rx(core, a.conn, { t: 'name', i: 30 });
+  assert.deepEqual(outs.map((o) => o.msg), [{ t: 'error', code: 'name' }], 'error code name is reused for the limit');
+  assert.equal(core.rev(w.code), rev, 'a refused switch is not stored');
+  assert.equal(core.exportClass(w.code).teams[0].label, P.TEAM_NAMES[14]);
+  // the other team still has all its switches, and the freed names are free again
+  assert.equal(to(core, rx(core, b.conn, { t: 'name', i: 10 }), b.conn)[0].left, 4);
+  // the count is stored: a reload (dump/load) and a reconnect keep the limit
+  const core2 = RC.create({ now: () => clock.t, rooms: CAT.rooms, known: CAT.known, wedstrijd: CAT.wedstrijd });
+  assert.ok(core2.load(JSON.parse(JSON.stringify(core.dump()))));
+  const again = join(core2, w.code, tid(1));
+  assert.equal(again.welcome.left, 0);
+  assert.deepEqual(rx(core2, again.conn, { t: 'name', i: 31 }).map((o) => o.msg), [{ t: 'error', code: 'name' }]);
+  // a stored team from before fase 2b (no renames field) gets the full budget
+  const old = core.dump();
+  delete old.classes[w.code].teams[tid(2)].renames;
+  const core3 = RC.create({ now: () => clock.t, rooms: CAT.rooms, known: CAT.known, wedstrijd: CAT.wedstrijd });
+  core3.load(old);
+  assert.equal(join(core3, w.code, tid(2)).welcome.left, P.MAX_NAME_SWITCHES);
 });

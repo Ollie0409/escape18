@@ -14,8 +14,9 @@
   // Team state. Fields added in fase 2a (backward compatible, filled in by fixTeam for stored teams): name (index into
   // P.TEAM_NAMES or null), answers.firstHint (right at first try with a hint), qs ('room/q' -> 2 first try, 1 first try with
   // a hint, 0 otherwise; only the first answer per question), finishedAt and lastProgressAt (relay time, for score tiebreaks).
+  // Fase 2b: renames (name switches used in the lobby, at most P.MAX_NAME_SWITCHES).
   function newTeam(team, n, t) {
-    return { team: team, n: n, label: P.teamLabel(n), colour: P.teamColour(n), name: null, online: true, joinedAt: t, lastSeen: t, room: null, roomsDone: [],
+    return { team: team, n: n, label: P.teamLabel(n), colour: P.teamColour(n), name: null, renames: 0, online: true, joinedAt: t, lastSeen: t, room: null, roomsDone: [],
       answers: { n: 0, firstRight: 0, firstHint: 0, hints: 0, tries: 0 }, perRoom: {}, qs: {}, lock: null, pre: null, post: null, finished: false,
       finishedAt: null, lastProgressAt: null, sec: 0, fun: null, learned: null };
   }
@@ -23,6 +24,7 @@
     if (!T.qs || typeof T.qs !== 'object') T.qs = {};
     if (T.answers && typeof T.answers.firstHint !== 'number') T.answers.firstHint = 0;
     if (T.name === undefined) T.name = null;
+    if (typeof T.renames !== 'number') T.renames = 0;
     if (T.finishedAt === undefined) T.finishedAt = null;
     if (T.lastProgressAt === undefined) T.lastProgressAt = null;
     return T;
@@ -167,15 +169,17 @@
     }
     function setName(T, i) { T.name = i; T.label = P.TEAM_NAMES[i]; }
 
+    function renamesLeft(T) { return Math.max(0, P.MAX_NAME_SWITCHES - (T.renames || 0)); }
     // {t:'name', i}: switch to another free name from P.TEAM_NAMES. Wedstrijd classes in the lobby only; an index, never text.
+    // At most P.MAX_NAME_SWITCHES switches per team (each one is a stored change); the reply says how many are left.
     function nameFrame(conn, c, C, T, m) {
       var code = C.cls.code, i = m.i;
       var bad = [out(conn, code, { t: 'error', code: 'name' })];
       if (!isWedstrijd(C) || C.cls.state !== 'lobby' || P.teamName(i) === null) return bad;
-      if (T.name === i) return [out(conn, code, { t: 'name', i: i, label: T.label })];
-      if (takenNames(C).indexOf(i) >= 0) return bad;
-      setName(T, i); C.rev++;
-      return [out(conn, code, { t: 'name', i: i, label: T.label }), teamMsg(C, T.team), out('pupils', code, { t: 'names', taken: takenNames(C) })];
+      if (T.name === i) return [out(conn, code, { t: 'name', i: i, label: T.label, left: renamesLeft(T) })];
+      if (takenNames(C).indexOf(i) >= 0 || renamesLeft(T) <= 0) return bad;
+      setName(T, i); T.renames = (T.renames || 0) + 1; C.rev++;
+      return [out(conn, code, { t: 'name', i: i, label: T.label, left: renamesLeft(T) }), teamMsg(C, T.team), out('pupils', code, { t: 'names', taken: takenNames(C) })];
     }
 
     function pupilFrame(conn, c, C, m) {
@@ -192,7 +196,7 @@
         }
         c.hello = true; T.online = true; T.lastSeen = t;
         var w = { t: 'welcome', team: T.team, n: T.n, label: T.label, colour: T.colour, lesson: C.cls.lesson, mode: C.cls.mode || 'les', minutes: C.cls.minutes, research: !!C.cls.research, timer: clone(C.cls.timer), state: C.cls.state, now: t };
-        if (isWedstrijd(C)) { w.name = T.name; w.taken = takenNames(C); }
+        if (isWedstrijd(C)) { w.name = T.name; w.taken = takenNames(C); w.left = renamesLeft(T); }
         res.push(out(conn, code, w));
         res.push(teamMsg(C, c.team));
         if (isNew && isWedstrijd(C) && C.cls.state === 'lobby') res.push(out('pupils', code, { t: 'names', taken: takenNames(C) }));
