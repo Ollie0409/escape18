@@ -1,0 +1,1594 @@
+{
+ "slug": "studentstart",
+ "title": "Your first month as a student",
+ "lead": "You are new in the Netherlands and start your studies. How do you spot a fake landlord, and when do you register? What do you arrange for health insurance, student finance and your budget? And when do you see your study adviser?",
+ "fictional": "Ana, Ravi, Leo, Sara, Tom and their programme are made up. So are Kamerplein, the café, the budget and the TER in room 4. The DUO amounts are real. The rules come from Dutch government bodies, Rotterdam, Erasmus University and Study in NL.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-11",
+ "validUntil": "2027-12-31",
+ "readAid": false,
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "You arrive in the Netherlands on Monday 23 August 2027. You will study here for 3 years. By when must you register at the latest?",
+    "options": [
+     [
+      "a",
+      "On 28 August"
+     ],
+     [
+      "b",
+      "On 23 September"
+     ],
+     [
+      "c",
+      "On 30 August"
+     ],
+     [
+      "d",
+      "On 20 September"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A2",
+    "prompt": "You are an EU student with an EHIC from home. Next week you start a paid part-time job. Which insurance do you need then?",
+    "options": [
+     [
+      "a",
+      "Dutch basic health insurance"
+     ],
+     [
+      "b",
+      "Dutch supplementary insurance only"
+     ],
+     [
+      "c",
+      "Only your EHIC from home"
+     ],
+     [
+      "d",
+      "Only private student insurance"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A3",
+    "prompt": "Your friend from Greece works 10 hours a week, 4 weeks a month. Is that enough for the DUO work rule?",
+    "options": [
+     [
+      "a",
+      "No, she needs 56 hours a month"
+     ],
+     [
+      "b",
+      "Yes, 40 hours is at least 32"
+     ],
+     [
+      "c",
+      "No, 10 hours a week is too little"
+     ],
+     [
+      "d",
+      "Yes, but only after a year of work"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A4",
+    "prompt": "After block 1 you have far fewer credits than you wanted. When do you make an appointment with your study adviser?",
+    "options": [
+     [
+      "a",
+      "After the BSA in the summer"
+     ],
+     [
+      "b",
+      "After the last advice"
+     ],
+     [
+      "c",
+      "After the resits"
+     ],
+     [
+      "d",
+      "After block 1, so now"
+     ]
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "XA",
+    "prompt": "A fire in your room destroys your laptop and your clothes. Which insurance is meant for the things in your home?",
+    "options": [
+     [
+      "a",
+      "Insurance for liability (aansprakelijkheid)"
+     ],
+     [
+      "b",
+      "Insurance for a scooter (WA)"
+     ],
+     [
+      "c",
+      "Insurance for contents (inboedel)"
+     ],
+     [
+      "d",
+      "Insurance for travel (reis)"
+     ]
+    ],
+    "correct": "c",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "You arrive in the Netherlands on Friday 10 September 2027. You will study here for 2 years. By when must you register at the latest?",
+    "options": [
+     [
+      "a",
+      "On 10 October"
+     ],
+     [
+      "b",
+      "On 15 September"
+     ],
+     [
+      "c",
+      "On 17 September"
+     ],
+     [
+      "d",
+      "On 13 September"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "Your friend from Spain only studies and has an EHIC. Next month she starts a paid job. Which insurance does she need then?",
+    "options": [
+     [
+      "a",
+      "Only her EHIC from Spain"
+     ],
+     [
+      "b",
+      "Only private student insurance"
+     ],
+     [
+      "c",
+      "Dutch basic health insurance"
+     ],
+     [
+      "d",
+      "Dutch supplementary insurance only"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "Your friend from Italy works 9 hours a week, 4 weeks a month. Is that enough for the DUO work rule?",
+    "options": [
+     [
+      "a",
+      "Yes, but only after a year of work"
+     ],
+     [
+      "b",
+      "No, 9 hours a week is too little"
+     ],
+     [
+      "c",
+      "Yes, 36 hours is at least 32"
+     ],
+     [
+      "d",
+      "No, she needs 56 hours a month"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "Your first interim advice is bad. When do you talk to your study adviser?",
+    "options": [
+     [
+      "a",
+      "After that advice, so now"
+     ],
+     [
+      "b",
+      "After the last advice of the year"
+     ],
+     [
+      "c",
+      "After the BSA in the summer"
+     ],
+     [
+      "d",
+      "After the resits"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XB",
+    "prompt": "At a friend's home, you knock their laptop off the table by accident. Which insurance is meant for damage you cause to others?",
+    "options": [
+     [
+      "a",
+      "Insurance for contents (inboedel)"
+     ],
+     [
+      "b",
+      "Insurance for liability (aansprakelijkheid)"
+     ],
+     [
+      "c",
+      "Insurance for travel (reis)"
+     ],
+     [
+      "d",
+      "Insurance for a scooter or a car (WA-verzekering)"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "arrive",
+   "title": "A room and registration",
+   "where": "Monday 2 August 2027",
+   "intro": "It is Monday 2 August 2027. Ana is from Portugal. In September she starts a bachelor in Rotterdam. She is still looking for a room. On Kamerplein she finds a room that looks good. She sends the landlord a message.",
+   "docs": {
+    "advert": {
+     "type": "listing",
+     "site": "Kamerplein (fictional)",
+     "title": "Kamerplein: room in Rotterdam-Noord",
+     "lines": [
+      [
+       "a1",
+       "Room of 16 m², shared kitchen and bathroom"
+      ],
+      [
+       "a2",
+       "Rent: € 390 a month, all included"
+      ],
+      [
+       "a3",
+       "Free from 1 September 2027"
+      ],
+      [
+       "a4",
+       "Landlord: Tom"
+      ]
+     ],
+     "note": "The site, the room and the landlord are made up.",
+     "plain": "Landlord: the person who rents out the room. Deposit: money you pay in advance as security. You get it back when you leave. Viewing: a visit to the room before you rent it."
+    },
+    "chat": {
+     "type": "chat",
+     "name": "Tom (landlord, fictional)",
+     "sub": "app",
+     "selfName": "Ana",
+     "messages": [
+      [
+       "m1",
+       "them",
+       "Hi Ana! The room is still free.",
+       "20:14"
+      ],
+      [
+       "m2",
+       "them",
+       "I live abroad now, so a viewing is not possible.",
+       "20:15"
+      ],
+      [
+       "m3",
+       "them",
+       "A video call does not work for me either. Let's keep in touch via this app.",
+       "20:15"
+      ],
+      [
+       "m4",
+       "them",
+       "First pay € 780 deposit. Then I send you the contract and the key by post.",
+       "20:16"
+      ],
+      [
+       "m5",
+       "me",
+       "Can a friend of mine view the room first?",
+       "20:21"
+      ],
+      [
+       "m6",
+       "them",
+       "No, 10 other people want it. Pay today and it is yours.",
+       "20:22"
+      ]
+     ],
+     "note": "Made-up chat.",
+     "plain": "Warning sign: something that shows that something may be wrong."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "Signs of a fake landlord: no viewing, not even by video. Pressure to pay fast. A rent far below similar rooms. Payment before a signed contract."
+     ],
+     [
+      "r2",
+      "Pay only after you sign a contract and check the landlord. Never pay via MoneyGram or Western Union."
+     ],
+     [
+      "r3",
+      "Staying longer than about 4 months? Register as a resident with your municipality (BRP) within 5 days after you arrive. You then get your BSN (citizen service number)."
+     ],
+     [
+      "r4",
+      "In Rotterdam you can start the registration online up to 4 weeks before you arrive. Book a 'Studentenafspraak gemeente' to get your BSN at once."
+     ],
+     [
+      "r5",
+      "Staying shorter, but you need a BSN for a job or a bank account? Register as a non-resident (RNI) at an RNI desk."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "signs",
+     "short": "Warning signs",
+     "type": "multi",
+     "docs": [
+      "advert",
+      "chat"
+     ],
+     "prompt": "Which two warning signs do you see in the chat with Tom?",
+     "legend": "Choose two.",
+     "options": [
+      [
+       "a",
+       "You cannot view the room, not even by video"
+      ],
+      [
+       "b",
+       "Tom answers fast and is friendly"
+      ],
+      [
+       "c",
+       "You must pay before you sign a contract"
+      ],
+      [
+       "d",
+       "Tom says when the room is free"
+      ]
+     ],
+     "correct": [
+      "a",
+      "c"
+     ],
+     "pointTo": {
+      "doc": "chat",
+      "lines": [
+       "m2",
+       "m3",
+       "m4"
+      ]
+     },
+     "retry": "Read what Tom writes about a viewing and about paying. Then read rule 1 again.",
+     "hint": "A fast or friendly answer proves nothing.",
+     "explain": "No viewing, not even by video, and paying before a contract are warning signs. A friendly answer proves nothing.",
+     "sources": [
+      "eurHousing"
+     ]
+    },
+    {
+     "id": "register",
+     "short": "Register on time",
+     "type": "single",
+     "docs": [],
+     "situ": "Ana pays Tom nothing. Later she finds a real room and signs a contract. She will study in Rotterdam for 3 years.",
+     "prompt": "Ana arrives in the Netherlands on Saturday 21 August 2027. By when must she register at the latest?",
+     "options": [
+      [
+       "a",
+       "Saturday 21 August 2027"
+      ],
+      [
+       "b",
+       "Thursday 26 August 2027"
+      ],
+      [
+       "c",
+       "Saturday 28 August 2027"
+      ],
+      [
+       "d",
+       "Thursday 23 September 2027"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Read rule 3. How many days after you arrive do you have?",
+     "hint": "Count 5 days on from 21 August.",
+     "explain": "The last day is Thursday 26 August 2027, 5 days after she arrives. In Rotterdam she could start online up to 4 weeks before.",
+     "sources": [
+      "gnMoving",
+      "eurFirstReg"
+     ]
+    },
+    {
+     "id": "rni",
+     "short": "Short stay and a BSN",
+     "type": "single",
+     "docs": [],
+     "situ": "Ana's cousin Leo comes to Rotterdam for a summer course of 2 months. He wants a job there, so he needs a BSN.",
+     "prompt": "What does Leo do?",
+     "options": [
+      [
+       "a",
+       "Register as a non-resident (RNI)"
+      ],
+      [
+       "b",
+       "Register as a resident (BRP), like Ana"
+      ],
+      [
+       "c",
+       "Ask his employer to give him a BSN"
+      ],
+      [
+       "d",
+       "Nothing, a short stay needs no BSN"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r5"
+     },
+     "retry": "Read rule 5. How long does Leo stay, and why does he need a BSN?",
+     "hint": "Leo stays only 2 months.",
+     "explain": "Leo stays only 2 months, but he needs a BSN for his job. So he registers as a non-resident (RNI) at an RNI desk.",
+     "sources": [
+      "eurFirstReg",
+      "rdamReg"
+     ]
+    }
+   ],
+   "digit": "5",
+   "clue": "The 1st digit: within how many days after you arrive must you register?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Read rule 3 again.",
+   "clueWrong": {
+    "4": "That is how many weeks before arrival you can start online in Rotterdam.",
+    "7": "It is not a week. Read rule 3."
+   },
+   "remember": "No viewing and no contract? Pay nothing. After you arrive, you have 5 days to register.",
+   "teacherNote": "Say: Ana, Tom and Kamerplein are made up. Many students look for a room via social media and group chats; the same warning signs apply there. EUR says scams target international students more often. Question for discussion: how do you check a landlord you do not know?",
+   "teacherDetail": "EUR (Housing contract): warning signs are a rent much lower than similar listings, pressure to decide or pay fast, a landlord who refuses a viewing in person or by video, payment before a signed contract, and photos that look too perfect or appear on several sites. Check the address on Google Maps, ask for a live viewing or a video call, never pay via MoneyGram or Western Union, and pay only after signing and checking the landlord. Help: Juridisch Loket, the Housing Hotline and Je Goed Recht (Rotterdam); report a scam to the police. EUR advises against subletting: registration at that address is not always allowed. Government.nl (moving to the Netherlands): staying more than 4 months, you register within 5 days of arrival and get a BSN. EUR (First registration): in Rotterdam you can start online up to 4 weeks (28 days) before arrival, upload your documents and book 'Studentenafspraak gemeente' to get the BSN at once. Documents: passport or ID card and a rental contract or a declaration by the main occupant, no older than 3 months, fully filled out and signed; non-EU students also bring their residence permit, MVV sticker or IND approval letter, and cannot register before they have a permit or a running application. Rotterdam (Registration): registration is free and is usually processed within 4 weeks after all documents are in; some streets need a housing permit (rules from 1 December 2025), check the list before you sign. Short stay: register as a non-resident (RNI) at an RNI desk (closest to Rotterdam: Breda and Venlo), free, BSN at once. Rotterdam words the threshold as at least 4 of the 6 months; the lesson avoids edge cases.",
+   "discuss": [
+    "Why does a scammer often ask you to pay today?"
+   ]
+  },
+  {
+   "id": "insure",
+   "title": "Health insurance and healthcare allowance",
+   "where": "Monday 13 September 2027",
+   "intro": "It is Monday 13 September 2027. Ana lives in her room now. She has found a job in a café. Her housemate Ravi is from India. He only studies. They talk about health insurance.",
+   "docs": {
+    "mail": {
+     "type": "letter",
+     "kind": "Email (fictional)",
+     "from": "Café Maaskant",
+     "place": "10 September 2027",
+     "greeting": "Dear Ana,",
+     "lines": [
+      [
+       "e1",
+       "Welcome to our team! Your first shift is on Wednesday 15 September 2027."
+      ],
+      [
+       "e2",
+       "You work about 8 to 10 hours a week. We pay you every month."
+      ],
+      [
+       "e3",
+       "Before your first shift, please send us your BSN and your bank account number."
+      ]
+     ],
+     "sign": "Kind regards, Café Maaskant",
+     "note": "Made-up email and café.",
+     "plain": "Shift: a period of work, for example from 17:00 to 22:00. BSN: your citizen service number."
+    },
+    "chat": {
+     "type": "chat",
+     "name": "Ravi (housemate, fictional)",
+     "sub": "app",
+     "selfName": "Ana",
+     "messages": [
+      [
+       "c1",
+       "me",
+       "I start my job on Wednesday! Is my EHIC from Portugal still enough then?",
+       "18:02"
+      ],
+      [
+       "c2",
+       "them",
+       "No idea. I only study, so I have private student insurance.",
+       "18:05"
+      ],
+      [
+       "c3",
+       "them",
+       "My friend says everyone here gets healthcare allowance. Is that true?",
+       "18:06"
+      ],
+      [
+       "c4",
+       "me",
+       "Let's check the rules.",
+       "18:07"
+      ]
+     ],
+     "note": "Made-up chat.",
+     "plain": "EHIC: European Health Insurance Card, for necessary care in another EU country. Healthcare allowance (zorgtoeslag): money from the Dutch government to help pay for Dutch health insurance."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "Do you only study here? Then you are not allowed to take Dutch basic insurance. You keep insurance from home or take private student insurance."
+     ],
+     [
+      "r2",
+      "EU/EEA student who only studies? Your EHIC may be enough for necessary care. Check with your insurer at home."
+     ],
+     [
+      "r3",
+      "Do you have a paid job in the Netherlands, even part-time? Then you must take Dutch basic insurance. Your EHIC is then not enough."
+     ],
+     [
+      "r4",
+      "Healthcare allowance is only for people with Dutch health insurance. You must be 18 or older. Your income and assets must not be too high."
+     ],
+     [
+      "r5",
+      "Must you be insured, but you are not? Then the CAK sends you a letter. You have 3 months to take insurance, or you get a fine."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "job",
+     "short": "A job and insurance",
+     "type": "single",
+     "docs": [
+      "mail",
+      "chat"
+     ],
+     "prompt": "Ana starts her job on Wednesday 15 September. What must she do for her health insurance?",
+     "options": [
+      [
+       "a",
+       "Take Dutch basic health insurance"
+      ],
+      [
+       "b",
+       "Keep only her EHIC from Portugal"
+      ],
+      [
+       "c",
+       "Take private student insurance, like Ravi"
+      ],
+      [
+       "d",
+       "Nothing, because the job is only part-time"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Read rule 3. What changes when Ana gets a paid job?",
+     "hint": "Her EHIC was fine while she only studied.",
+     "explain": "Ana now has a paid job in the Netherlands. So she must take Dutch basic insurance, and her EHIC is no longer enough.",
+     "sources": [
+      "eurIns",
+      "sinlIns"
+     ]
+    },
+    {
+     "id": "allowance",
+     "short": "Who gets healthcare allowance",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "situ": "Ana now has Dutch basic insurance. Ravi still only studies, with private student insurance. Ana and Ravi are over 18 and have a low income.",
+     "prompt": "Who can apply for healthcare allowance?",
+     "options": [
+      [
+       "a",
+       "Ana, because she has Dutch health insurance"
+      ],
+      [
+       "b",
+       "Ravi, because his student insurance is private"
+      ],
+      [
+       "c",
+       "Ravi, because he only studies here"
+      ],
+      [
+       "d",
+       "Ana, because she is a student from the EU"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Read rule 4. Which kind of insurance do you need?",
+     "hint": "Look at who has Dutch health insurance.",
+     "explain": "Healthcare allowance is only for people with Dutch health insurance. Ana has it now, but Ravi does not.",
+     "sources": [
+      "gnAllowance",
+      "bdStudy"
+     ]
+    },
+    {
+     "id": "cak",
+     "short": "A letter from the CAK",
+     "type": "single",
+     "docs": [],
+     "situ": "Ana's friend Sara works in a shop. She did not take Dutch insurance. Today the CAK sends her a letter.",
+     "prompt": "What happens if Sara still has no insurance 3 months later?",
+     "options": [
+      [
+       "a",
+       "She gets a fine from the CAK"
+      ],
+      [
+       "b",
+       "Nothing, because her EHIC covers her"
+      ],
+      [
+       "c",
+       "She gets a warning from the shop"
+      ],
+      [
+       "d",
+       "Nothing, because she is a student"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r5"
+     },
+     "retry": "Read rule 5. What happens after 3 months?",
+     "hint": "Sara works, so she must be insured.",
+     "explain": "Sara works, so she must have Dutch insurance. If she is still uninsured 3 months after the CAK letter, she gets a fine.",
+     "sources": [
+      "gnNoIns"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "The 2nd digit: how many months do you have to take insurance after a letter from the CAK?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Read rule 5 again.",
+   "clueWrong": {
+    "5": "Those 5 days are for registering. Read rule 5.",
+    "4": "Read rule 5 again. How many months?"
+   },
+   "remember": "Only studying? Insurance from home or private. A paid job? Dutch basic insurance. Healthcare allowance needs Dutch insurance.",
+   "teacherNote": "Say: Ana, Ravi, Sara and the café are made up. Do not give advice on an insurer, and do not ask who is insured in which way. Question for discussion: what can go wrong if you start a job and keep only your EHIC?",
+   "teacherDetail": "Study in NL and EUR (Health insurance): students who only study may not take Dutch basic insurance. They stay insured at home (EU/EEA: often the EHIC, check with the insurer at home) or take private international student insurance (non-EU). With a paid job in the Netherlands, also part-time, Dutch basic insurance is compulsory and the EHIC is no longer valid. EUR says from the first day of work; government.nl gives people who come to live or work 4 months to take it out. So the lesson names no exact day. You must be registered with a municipality (BSN) before you can take it out. Internships: the rules for EU/EEA students changed on 1 September 2025 and the sources differ; refer to the SVB. Belastingdienst and government.nl (healthcare benefit): 18 or older, Dutch health insurance, income and assets below the limits; study-only international students cannot get it; apply in Mijn toeslagen after taking out the insurance; it is an advance, so report changes such as income on time. Government.nl (People with no health insurance): the CAK sends a letter; you then have 3 months to insure or to show that you need not, otherwise a fine; after 2 fines the CAK registers you with an insurer and withholds the premium for 12 months. The lesson names no fine amount, no premium and no healthcare allowance amount for 2027: not verified on a government page. Deductible (eigen risico): € 385 in 2026, € 400 in 2027.",
+   "discuss": [
+    "Where do you check which insurance fits your situation?"
+   ]
+  },
+  {
+   "id": "money",
+   "title": "Student finance and your budget",
+   "where": "Monday 1 November 2027",
+   "intro": "It is Monday 1 November 2027. Ana wants student finance from DUO. As an EU student, she checks the work rule of DUO. She also wants money left to go out with new friends. She makes a budget.",
+   "docs": {
+    "hours": {
+     "type": "table",
+     "title": "Ana's working hours in October",
+     "from": "Café Maaskant (fictional)",
+     "rows": [
+      [
+       "h1",
+       "Week 1",
+       "9 hours"
+      ],
+      [
+       "h2",
+       "Week 2",
+       "7 hours"
+      ],
+      [
+       "h3",
+       "Week 3",
+       "10 hours"
+      ],
+      [
+       "h4",
+       "Week 4",
+       "8 hours"
+      ]
+     ],
+     "note": "Made up.",
+     "plain": "Migrant worker: a citizen of the EU or EEA who works in the Netherlands. Work rule: the number of hours you must work for student finance."
+    },
+    "duo": {
+     "type": "table",
+     "title": "Student finance for hbo and university, per month in 2027",
+     "from": "DUO (real amounts)",
+     "rows": [
+      [
+       "d1",
+       "Basic grant, living away from home",
+       "€ 335.10"
+      ],
+      [
+       "d2",
+       "Basic grant, living with parents",
+       "€ 134.45"
+      ],
+      [
+       "d3",
+       "Supplementary grant, at most",
+       "€ 507.10"
+      ],
+      [
+       "d4",
+       "Loan, at most",
+       "€ 325.44"
+      ]
+     ],
+     "note": "Amounts from duo.nl, updated on 9 November 2026. Only for students who qualify. Check them for your own year.",
+     "plain": "Basic grant: a monthly amount from DUO. Supplementary grant: an extra amount; how much differs per student. Loan: money that you pay back later."
+    },
+    "budget": {
+     "type": "table",
+     "title": "Ana's budget per month",
+     "from": "Ana (made up)",
+     "rows": [
+      [
+       "g1",
+       "In: basic grant from DUO, living away",
+       "€ 335.10"
+      ],
+      [
+       "g2",
+       "In: job at the café",
+       "€ 464.90"
+      ],
+      [
+       "g3",
+       "In: money from home",
+       "€ 400"
+      ],
+      [
+       "g4",
+       "Out: rent",
+       "€ 560"
+      ],
+      [
+       "g5",
+       "Out: insurance and phone",
+       "€ 150"
+      ],
+      [
+       "g6",
+       "Out: groceries",
+       "€ 250"
+      ],
+      [
+       "g7",
+       "Out: savings",
+       "€ 80"
+      ]
+     ],
+     "note": "Made-up amounts, except the basic grant.",
+     "plain": "Budget: a plan for what you get and spend each month. Fixed costs: costs that come back every month, such as rent."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "EU/EEA, Swiss or UK student? You can get student finance if you work at least 32 hours a month. The age and course conditions also apply."
+     ],
+     [
+      "r2",
+      "Non-EU student with a residence permit for study? Then you generally cannot get student finance."
+     ],
+     [
+      "r3",
+      "Make a budget. First take off fixed costs, groceries and savings. What is left, you can spend on going out."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "hours",
+     "short": "The work rule",
+     "type": "single",
+     "docs": [
+      "hours"
+     ],
+     "prompt": "Does Ana meet the work rule of DUO in October?",
+     "options": [
+      [
+       "a",
+       "Yes, she worked 34 hours, so at least 32"
+      ],
+      [
+       "b",
+       "No, she worked less than 10 hours a week"
+      ],
+      [
+       "c",
+       "Yes, any paid job is enough for DUO"
+      ],
+      [
+       "d",
+       "No, she needs at least 56 hours every month"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": [
+      {
+       "doc": "hours",
+       "lines": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+       ]
+      },
+      {
+       "rule": "r1"
+      }
+     ],
+     "retry": "Add up Ana's hours in October. Then read rule 1.",
+     "hint": "Work out 9 + 7 + 10 + 8.",
+     "explain": "Ana worked 9 + 7 + 10 + 8 = 34 hours in October. That is at least 32, so she meets the work rule.",
+     "sources": [
+      "duoEU"
+     ]
+    },
+    {
+     "id": "weekly",
+     "short": "Money for going out",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "budget"
+     ],
+     "prompt": "How many euros per week does Ana have left for going out? Count 4 weeks a month.",
+     "correct": 40,
+     "pointTo": {
+      "doc": "budget",
+      "lines": [
+       "g1",
+       "g2",
+       "g3",
+       "g4",
+       "g5",
+       "g6",
+       "g7"
+      ]
+     },
+     "retry": "Add up everything that comes in. Then take off everything that goes out.",
+     "hint": "€ 1,200 comes in and € 1,040 goes out. Divide what is left by 4.",
+     "explain": "€ 1,200 minus € 1,040 leaves € 160 a month. That is € 40 a week for going out.",
+     "sources": [
+      "duoAmounts"
+     ]
+    },
+    {
+     "id": "noneu",
+     "short": "Non-EU and DUO",
+     "type": "single",
+     "docs": [
+      "duo"
+     ],
+     "situ": "Ravi is from India. He has a residence permit for study.",
+     "prompt": "Can Ravi get student finance from DUO?",
+     "options": [
+      [
+       "a",
+       "Yes, if he works 32 hours a month"
+      ],
+      [
+       "b",
+       "Generally not, with a permit for study"
+      ],
+      [
+       "c",
+       "Yes, all students in the Netherlands can"
+      ],
+      [
+       "d",
+       "Generally yes, if he lives away from home"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Read rule 2. Which permit does Ravi have?",
+     "hint": "The 32-hour rule is for EU/EEA, Swiss and UK students.",
+     "explain": "With a residence permit for study, a non-EU student generally cannot get student finance. The 32-hour rule is only for EU/EEA, Swiss and UK students.",
+     "sources": [
+      "duoElig",
+      "sinlFin"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "The 3rd digit: how many tens of euros per week does Ana have for going out?",
+   "clueFull": true,
+   "clueDocs": [
+    "budget"
+   ],
+   "clueRetry": "Look at your answer about going out. How many times € 10 is that?",
+   "clueWrong": {
+    "1": "That € 160 is per month. Work it out per week.",
+    "3": "Count again: € 1,200 minus € 1,040, divided by 4."
+   },
+   "remember": "EU student with a job? Work at least 32 hours a month for DUO. Know per week what you can spend.",
+   "teacherNote": "Say: Ana's hours and budget are made up; the DUO amounts are real (2027). Many first-year international students do not get student finance; do not assume it. Do not give advice on a bank or on borrowing. Question for discussion: how do you make sure you do not spend your whole budget in the introduction week?",
+   "teacherDetail": "DUO (Student finance for citizens of the EU/EEA, Switzerland or the UK, eligibility): besides the age and course conditions you need one of these: you have lived in the Netherlands for 5 or more years in a row; or you are a migrant worker with paid work of at least 32 hours a month (or an income of at least 50 percent of the social security norm); or your partner or parent is such a migrant worker. Below 32 hours you often do not qualify; between 24 and 32 hours DUO assesses. UK students also need an Article 50 document. This replaces the older rule of 56 hours. DUO (Eligibility): under 30 on the day student finance starts, a full-time or dual accredited programme of at least 1 year. Non-EU students qualify with Dutch nationality or a residence permit type II, III, IV or V; type I may qualify (DUO has a check); a normal study permit generally does not. DUO (Amounts, updated 9 November 2026), hbo and university per month in 2027: basic grant € 335.10 living away and € 134.45 with parents, supplementary grant at most € 507.10, loan at most € 325.44. Amounts for 2028 and rules for 2027-2028 are not published yet; check in July 2027. DUO (Tuition fee loan): EEA and Swiss students without student finance can get a tuition fee loan. Ana's budget is made up and is not a norm.",
+   "discuss": [
+    "What do you do if you run short of money at the end of the month?"
+   ]
+  },
+  {
+   "id": "bsa",
+   "title": "BSA, residence permit and your study adviser",
+   "where": "Monday 22 November 2027",
+   "intro": "It is Monday 22 November 2027. Block 1 is over. Ana and Ravi read the Teaching and Examination Regulations (TER) of their programme. The rules on the BSA are there.",
+   "docs": {
+    "ter": {
+     "type": "letter",
+     "kind": "TER, part of it (fictional)",
+     "from": "Programme of Ana and Ravi (fictional)",
+     "place": "study year 2027 to 2028",
+     "lines": [
+      [
+       "o1",
+       "BSA norm: in your first year you get at least 45 of the 60 credits."
+      ],
+      [
+       "o2",
+       "Interim advice: after block 1, 2 and 3 you hear how you are doing."
+      ],
+      [
+       "o3",
+       "Study adviser: less than half of the credits after a block? Make an appointment straight away."
+      ],
+      [
+       "o4",
+       "Personal circumstances: are you ill, or does something serious happen at home? Tell your study adviser as soon as possible."
+      ],
+      [
+       "o5",
+       "Negative BSA: you do not reach the norm? Then you cannot continue this programme."
+      ]
+     ],
+     "note": "Made up and shortened. Real BSA rules differ per programme. They are in your own TER.",
+     "plain": "BSA: binding study advice (bindend studieadvies), the advice at the end of your first year. Credits (ECTS): points you get when you pass a course. TER: the rules of your programme."
+    },
+    "credits": {
+     "type": "table",
+     "title": "Ana's credits after block 1",
+     "from": "Student portal (fictional)",
+     "rows": [
+      [
+       "p1",
+       "Course 1 (5 credits)",
+       "passed"
+      ],
+      [
+       "p2",
+       "Course 2 (5 credits)",
+       "not passed"
+      ],
+      [
+       "p3",
+       "Course 3 (5 credits)",
+       "not passed"
+      ],
+      [
+       "p4",
+       "Credits after block 1",
+       "5 of 15"
+      ]
+     ],
+     "note": "Made up.",
+     "plain": "Block: a period of some weeks with its own courses and exams."
+    }
+   },
+   "rules": {
+    "title": "Rules",
+    "lines": [
+     [
+      "r1",
+      "The rules on the BSA are in the TER of your programme. The norm differs per programme."
+     ],
+     [
+      "r2",
+      "Non-EU student with a residence permit for study? Get at least 50 percent of your credits each study year."
+     ],
+     [
+      "r3",
+      "Below 50 percent without good reasons? Your university reports it to the IND. The IND can take away your permit."
+     ],
+     [
+      "r4",
+      "The BSA norm and the permit rule are separate. You can meet one and not the other."
+     ],
+     [
+      "r5",
+      "Tell your study adviser early about personal circumstances, such as illness or special family circumstances."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "adviser",
+     "short": "See the study adviser",
+     "type": "single",
+     "docs": [
+      "credits",
+      "ter"
+     ],
+     "prompt": "After block 1 Ana has only 5 of the 15 credits. When does she make an appointment with her study adviser?",
+     "options": [
+      [
+       "a",
+       "After block 3, after the last advice"
+      ],
+      [
+       "b",
+       "After the BSA in the summer"
+      ],
+      [
+       "c",
+       "After block 1, so right now"
+      ],
+      [
+       "d",
+       "After a second bad block"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "ter",
+      "line": "o3"
+     },
+     "retry": "Read the part about the study adviser in the TER. Does Ana have less than half?",
+     "hint": "Half of 15 is 7.5.",
+     "explain": "Ana has 5 of the 15 credits, less than half. So the TER says she makes an appointment straight away.",
+     "sources": [
+      "eseTer",
+      "eshccBsa",
+      "emcBsa"
+     ]
+    },
+    {
+     "id": "permit",
+     "short": "Permit rule and BSA norm",
+     "type": "single",
+     "docs": [
+      "ter"
+     ],
+     "situ": "Imagine: at the end of the year Ravi has 36 of the 60 credits. He has a residence permit for study.",
+     "prompt": "What is true for Ravi, with the TER in this room?",
+     "options": [
+      [
+       "a",
+       "He meets the permit rule, but not the BSA norm"
+      ],
+      [
+       "b",
+       "He meets the BSA norm, but not the permit rule"
+      ],
+      [
+       "c",
+       "He meets the permit rule and the BSA norm"
+      ],
+      [
+       "d",
+       "He meets neither the permit rule nor the BSA norm"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": [
+      {
+       "rule": "r2"
+      },
+      {
+       "doc": "ter",
+       "line": "o1"
+      }
+     ],
+     "retry": "Read rule 2 and the BSA norm in the TER. What is half of 60?",
+     "hint": "Half of 60 is 30. The norm in this TER is 45.",
+     "explain": "36 is more than 30, half of 60, so Ravi meets the permit rule. The BSA norm here is 45, so he is 9 credits short.",
+     "sources": [
+      "indStudy",
+      "eurProgress"
+     ]
+    },
+    {
+     "id": "circumstances",
+     "short": "Something serious at home",
+     "type": "single",
+     "docs": [
+      "ter"
+     ],
+     "situ": "In block 2 Ravi's father becomes seriously ill. Ravi misses many classes.",
+     "prompt": "What is the best thing Ravi can do, according to the TER?",
+     "options": [
+      [
+       "a",
+       "Report it only when the BSA turns out negative"
+      ],
+      [
+       "b",
+       "Report it to the study adviser straight away"
+      ],
+      [
+       "c",
+       "Tell only the teacher of one course"
+      ],
+      [
+       "d",
+       "Keep it to himself and catch up later"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "doc": "ter",
+      "line": "o4"
+     },
+     "retry": "Read the part about personal circumstances in the TER.",
+     "hint": "If you wait, it is harder to take your situation into account.",
+     "explain": "Ravi reports it to the study adviser straight away. Reported circumstances can count for the BSA and, for non-EU students, for the permit rule.",
+     "sources": [
+      "eseTer",
+      "eurProgress"
+     ]
+    }
+   ],
+   "digit": "9",
+   "clue": "The 4th digit: how many credits is Ravi short of the BSA norm of 45?",
+   "clueFull": true,
+   "clueDocs": [
+    "ter"
+   ],
+   "clueRetry": "Work out 45 minus 36.",
+   "clueWrong": {
+    "6": "That is how far Ravi is above the permit rule. Look at the BSA norm of 45.",
+    "8": "Count again: 45 minus 36."
+   },
+   "remember": "The BSA rules are in your own TER. Non-EU: at least half of your credits each year. Things going wrong? See your study adviser straight away.",
+   "teacherNote": "Say: the TER and the norm of 45 credits are made up. The real norm differs per programme, even within one university; check your own TER. Do not ask who has which permit. Question for discussion: what would stop you from going to a study adviser?",
+   "teacherDetail": "BSA norms at EUR differ. ESE (TER bachelor 2025-2026, art. 31): all first-year units by the end of year 1, rejection for 3 academic years; the double degree Economics and Law has its own norm. ESHCC: 60 EC, definitive BSA in early August, interim advice after terms 1, 2 and 3, a postponed BSA only for severe personal circumstances after timely contact with the student advisor. Erasmus MC, Bachelor of Medicine: 45 credits. Norms for 2027-2028 are not published yet. Personal circumstances at ESE: illness, disability, pregnancy, special family circumstances, board memberships and other statutory circumstances; tell the study adviser in time, at ESE within 4 weeks after the circumstance starts (ESHCC: also by 1 July at the latest). Deregister before 1 February and you get no BSA that year (ESE, ESHCC). IND and EUR (Study progress monitoring): non-EU students with a residence permit for study must get at least 50 percent of the credits each study year (1 September to 31 August); below that without valid personal circumstances reported, EUR reports to the IND, and the IND can revoke the permit. Exchange students staying a year or less are exempt. EUR's example: 30 of 60 credits is enough for the permit, but not for a BSA that needs 60. An exemption for the BSA and one for the permit rule are requested separately. IND: non-EU students may work up to 16 hours a week, or full-time in June, July and August; the employer needs a work permit (TWV).",
+   "discuss": [
+    "Where do you find the study adviser of your own programme?"
+   ]
+  }
+ ],
+ "debrief": [
+  "What do you arrange in your first week after you arrive?",
+  "When do you need Dutch health insurance, and when not?",
+  "Where are the BSA rules of your programme? And when do you see your study adviser?"
+ ],
+ "plan": {
+  "intro": "Choose one thing. Add a moment.",
+  "when": [
+   "I find a room",
+   "I start a paid job",
+   "a block goes badly"
+  ],
+  "then": [
+   "I pay nothing before a viewing and a signed contract",
+   "I take Dutch basic health insurance",
+   "I make an appointment with my study adviser straight away"
+  ],
+  "within": [
+   "a day",
+   "a week",
+   "a month"
+  ]
+ },
+ "slip": {
+  "title": "My first month",
+  "intro": "This is yours. You do not have to show it to anyone.",
+  "fields": [
+   {
+    "label": "My arrival day, and the last day to register:",
+    "lines": 1
+   },
+   {
+    "label": "My health insurance:",
+    "hint": "from home / private / Dutch, because I work (circle)",
+    "lines": 0
+   },
+   {
+    "label": "My budget for going out, per week:",
+    "hint": "€ ......",
+    "lines": 0
+   },
+   {
+    "label": "My study adviser, and where I find the TER:",
+    "lines": 2
+   }
+  ],
+  "footer": "Help: the municipality (registration), DUO (student finance) and the Belastingdienst (allowance). Also the IND (permit) and your study adviser."
+ },
+ "teacher": {
+  "level": "First-year international students (hbo and university)",
+  "audience": [
+   "First-year international students in the Netherlands (hbo and university), in an introduction week such as the Eurekaweek or in the first weeks of classes. A student mentor or facilitator runs the lesson; no teacher is needed. It covers registering and a BSN, a fake landlord, health insurance and healthcare allowance, student finance and a budget, the BSA and, for non-EU students, the residence permit progress rule.",
+   "The rules come from government.nl, the municipality of Rotterdam, Erasmus University Rotterdam, Study in NL, the Belastingdienst, DUO and the IND, checked on 11 December 2026. The people, the landlord, the café, the budget and the TER in room 4 are made up; the DUO amounts are real.",
+   "The lesson is new, not yet tested and not public. It is meant for after the school pilot. Room 1 follows the steps in Rotterdam; other cities have their own steps."
+  ],
+  "goal": "1. The student spots warning signs of a fake landlord and registers with the municipality within 5 days after arrival (BRP), or as a non-resident (RNI) for a short stay. 2. The student knows that a paid job means Dutch basic health insurance, that healthcare allowance needs Dutch health insurance, and what the CAK does. 3. The student knows the DUO work rule for EU/EEA students (32 hours a month) and that non-EU students are generally not eligible, and makes a budget with room for going out. 4. The student knows that the BSA rules are in the TER, that non-EU students must get 50 percent of their credits each year, and reports personal circumstances early to the study adviser.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Start with the whole group",
+    "text": "Let the teams take out their phone or laptop. Ask the group one or two open questions, for example: What must you arrange in your first month? What is a BSA? Do not ask about their own experiences. Is logging in still going on at minute 4? Then skip this start."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Explanation and logging in",
+    "text": "Before the session, only put the link in the group chat. Start the lesson in the room. Say: the people, the programme and most amounts are made up. The rules are real. Play in teams of 2 to 4 on one screen. Agree who reads out and who taps. Swap every room."
+   },
+   {
+    "from": 4,
+    "to": 7,
+    "title": "Start check",
+    "text": "Each team answers four questions and a control question on another topic (form A or B) before the timer starts. Give no hints."
+   },
+   {
+    "from": 7,
+    "to": 29,
+    "title": "Escape",
+    "text": "Start the timer. Teams play four rooms and write down each digit. Is a team falling behind? Point to the rule, not to the answer."
+   },
+   {
+    "at": 29,
+    "title": "Stop",
+    "text": "At minute 29 everyone stops, including teams that are not finished. Do not read out the code: have everyone tap We stop and then Go to the end check. For questions, name the municipality, the Belastingdienst (healthcare allowance), DUO (student finance), the IND (residence permit) and the study adviser. All teams then do the end check."
+   },
+   {
+    "from": 29,
+    "to": 32,
+    "title": "End check",
+    "text": "The other form: four questions about the same rules and a control question on another topic. Then each team sees what it got right, before and after."
+   },
+   {
+    "from": 32,
+    "to": 39,
+    "title": "Discussion",
+    "text": "Ask by show of hands: which team had 3 or 4 right in the start check? And in the end check? Ask which room was hardest and begin there. Do not ask about their own experiences."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "My first month",
+    "text": "Everyone chooses their own plan or fills in the slip. Nobody has to read anything out. Then ask the closing question."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Spare time",
+    "text": "For logging in that takes longer. The escape stops at minute 29."
+   }
+  ],
+  "materials": [
+   "a phone or laptop per team of 2 to 4",
+   "pen and paper for the digits",
+   "a screen or projector for the timer, if there is one",
+   "1 slip \"My first month\" per student (printed beforehand, if you use it)"
+  ],
+  "tip": "After two wrong answers the answers lock: the lesson sends the team back to the text and shows the right answer only after 8 seconds. That does not count for \"Right first time\". Say: reading well is faster.",
+  "care": [
+   "Some students have little money, debts or no support from home. Do not ask about their own experiences or about money. Only talk about Ana, Ravi and the others in the story.",
+   "Does someone still share worries about money, a permit or home? Say: thank you for telling me. After the lesson, point to the study adviser, the student counsellor or the international office.",
+   "Rules differ for EU/EEA and non-EU students. Do not ask who has which nationality, permit or insurance. Let everyone check their own situation on the official pages.",
+   "Do not give advice on an insurer, a bank, a permit or a study choice. Refer to the municipality, the IND, DUO, the Belastingdienst and the study adviser.",
+   "Room 1 follows the steps in Rotterdam. In another city, check the page of that municipality."
+  ],
+  "faq": [
+   {
+    "q": "I stay only a few months. Must I register?",
+    "a": "Staying shorter than about 4 months, you generally do not register as a resident. Do you need a BSN, for example for a job or a bank account? Then register as a non-resident (RNI) at an RNI desk; closest to Rotterdam are Breda and Venlo. It is free and you get the BSN at once (EUR, First registration in the Netherlands)."
+   },
+   {
+    "q": "Can I register before I arrive?",
+    "a": "In Rotterdam you can start online up to 4 weeks (28 days) before you arrive and upload your documents. Book the appointment type 'Studentenafspraak gemeente' to get your BSN at once. The municipality usually processes a registration within 4 weeks after it has all documents (EUR; Municipality of Rotterdam)."
+   },
+   {
+    "q": "Can my room stop me from registering?",
+    "a": "Yes, sometimes. Some Rotterdam streets need a housing permit, and the landlord must first complete a declaration. Check the street list on rotterdam.nl before you sign. EUR also advises against subletting: registration at that address is not always allowed (Municipality of Rotterdam; EUR, Housing contract)."
+   },
+   {
+    "q": "I come from outside the EU and only study. Which insurance do I need?",
+    "a": "Private international student insurance or good cover from home. You are not allowed to take Dutch basic insurance while you only study. Once you get a paid job, you must take Dutch basic insurance (EUR; Study in NL). The lesson names no insurer."
+   },
+   {
+    "q": "How high is the CAK fine?",
+    "a": "The lesson names no amount: we did not find it on a government page for 2027. After 2 fines the CAK registers you with an insurer and withholds the premium for 12 months (government.nl, People with no health insurance)."
+   },
+   {
+    "q": "I am from the EU and do not work. Can I get anything from DUO?",
+    "a": "Maybe a tuition fee loan (collegegeldkrediet): for EEA and Swiss students without student finance, under 30, in a full-time or dual accredited programme in the Netherlands. You apply with a DUO form (DUO, Tuition fee loan). Student finance itself needs one of the conditions in room 3."
+   },
+   {
+    "q": "Is 45 credits the real BSA norm?",
+    "a": "No, the TER in room 4 is made up. The norm differs per programme, even within one university: at ESE you must pass all first-year units, at ESHCC you need 60 credits, for Medicine at Erasmus MC 45 (study year 2025-2026). Check your own TER."
+   },
+   {
+    "q": "Is the permit rule the same as the BSA?",
+    "a": "No. The permit rule for non-EU students is at least 50 percent of the credits each study year; the BSA norm is in your TER. EUR's example: 30 of 60 credits is enough for the permit, but not for a BSA that needs 60. You request an exemption for each one separately (EUR, Study progress monitoring)."
+   },
+   {
+    "q": "Can I work next to my studies with a non-EU residence permit for study?",
+    "a": "Yes, up to 16 hours a week, or full-time in June, July and August. Your employer needs a work permit (TWV) for you (IND). You then also need Dutch basic health insurance."
+   }
+  ],
+  "closing": "Name one thing that you will arrange this week.",
+  "answers": {
+   "head": [
+    "Room",
+    "Question",
+    "Right answer"
+   ],
+   "rows": [
+    [
+     "1",
+     "Warning signs",
+     "You cannot view the room, not even by video; You must pay before you sign a contract"
+    ],
+    [
+     "1",
+     "Register on time",
+     "Thursday 26 August 2027"
+    ],
+    [
+     "1",
+     "Short stay and a BSN",
+     "Register as a non-resident (RNI)"
+    ],
+    [
+     "1",
+     "**Digit**",
+     "**5** (register within 5 days after you arrive)"
+    ],
+    [
+     "2",
+     "A job and insurance",
+     "Take Dutch basic health insurance"
+    ],
+    [
+     "2",
+     "Who gets healthcare allowance",
+     "Ana, because she has Dutch health insurance"
+    ],
+    [
+     "2",
+     "A letter from the CAK",
+     "She gets a fine from the CAK"
+    ],
+    [
+     "2",
+     "**Digit**",
+     "**3** (3 months after the CAK letter)"
+    ],
+    [
+     "3",
+     "The work rule",
+     "Yes, she worked 34 hours, so at least 32"
+    ],
+    [
+     "3",
+     "Money for going out",
+     "€ 40"
+    ],
+    [
+     "3",
+     "Non-EU and DUO",
+     "Generally not, with a permit for study"
+    ],
+    [
+     "3",
+     "**Digit**",
+     "**4** (€ 40 a week is 4 tens)"
+    ],
+    [
+     "4",
+     "See the study adviser",
+     "After block 1, so right now"
+    ],
+    [
+     "4",
+     "Permit rule and BSA norm",
+     "He meets the permit rule, but not the BSA norm"
+    ],
+    [
+     "4",
+     "Something serious at home",
+     "Report it to the study adviser straight away"
+    ],
+    [
+     "4",
+     "**Digit**",
+     "**9** (45 minus 36 credits)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**5349**"
+    ]
+   ],
+   "after": "Start and end check form A: A1 On 28 August; A2 Dutch basic health insurance; A3 Yes, 40 hours is at least 32; A4 After block 1, so now. Form B: B1 On 15 September; B2 Dutch basic health insurance; B3 Yes, 36 hours is at least 32; B4 After that advice, so now.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "eurHousing": {
+   "name": "Erasmus University Rotterdam, Housing contract (scams and contract types)",
+   "url": "https://www.eur.nl/en/education/practical-matters/student-life/housing-international-students/housing-contract",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "gnMoving": {
+   "name": "Government.nl, What do I need to arrange if I'm moving to the Netherlands?",
+   "url": "https://www.government.nl/faq/what-do-i-need-to-arrange-if-im-moving-to-the-netherlands",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "eurFirstReg": {
+   "name": "Erasmus University Rotterdam, First registration in the Netherlands",
+   "url": "https://www.eur.nl/en/education/practical-matters/orientation-arrival/first-registration-netherlands",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "rdamReg": {
+   "name": "Municipality of Rotterdam, Registration",
+   "url": "https://www.rotterdam.nl/loket/registration/",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "eurIns": {
+   "name": "Erasmus University Rotterdam (ESE), Health insurance",
+   "url": "https://www.eur.nl/en/ese/node/22545",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "sinlIns": {
+   "name": "Study in NL, Health insurance",
+   "url": "https://www.studyinnl.org/plan-your-stay/health-insurance",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "gnAllowance": {
+   "name": "Government.nl, Applying for healthcare benefit",
+   "url": "https://www.government.nl/topics/health-insurance/applying-for-healthcare-benefit",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "bdStudy": {
+   "name": "Belastingdienst, Healthcare benefit if you come to study in the Netherlands",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/individuals/benefits/moving_to_the_netherlands/i_have_dutch_healthcare_insurance/healthcare-benefit-if-you-come-to-study-in-the-netherlands",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "gnNoIns": {
+   "name": "Government.nl, People with no health insurance",
+   "url": "https://www.government.nl/topics/health-insurance/standard-health-insurance/people-with-no-health-insurance",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "duoEU": {
+   "name": "DUO, Student finance for citizens of the EU/EEA, Switzerland or the UK: eligibility",
+   "url": "https://duo.nl/particulier/student-finance-citizens-eu-eer-switzerland-or-uk/eligibility.jsp",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "duoAmounts": {
+   "name": "DUO, Student finance amounts (updated 9 November 2026)",
+   "url": "https://duo.nl/particulier/student-finance/amounts.jsp",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "duoElig": {
+   "name": "DUO, Student finance: eligibility",
+   "url": "https://duo.nl/particulier/student-finance/eligibility.jsp",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "sinlFin": {
+   "name": "Study in NL, Financing your studies",
+   "url": "https://www.studyinnl.org/finances/financing-your-studies",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "eseTer": {
+   "name": "Erasmus School of Economics, Teaching and Examination Regulations bachelor 2025-2026 (art. 31)",
+   "url": "https://www.eur.nl/en/ese/media/2025-10-ter-bachelor-programmes-2025-2026",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "eshccBsa": {
+   "name": "Erasmus School of History, Culture and Communication, Binding study advice",
+   "url": "https://www.eur.nl/en/eshcc/organisation/examination-board/binding-study-advice",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "emcBsa": {
+   "name": "Erasmus MC, Binding study advice (BSA)",
+   "url": "https://www.eur.nl/en/erasmusmc/campus/study-support/binding-study-advice-bsa",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "indStudy": {
+   "name": "IND, Student residence permit for university or higher professional education",
+   "url": "https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "eurProgress": {
+   "name": "Erasmus University Rotterdam, Study progress monitoring",
+   "url": "https://www.eur.nl/en/education/practical-matters/immigration/study-progress-monitoring",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  }
+ },
+ "fast": {
+  "q": "A friend arrives in Rotterdam on 1 September 2027 to study for 3 years. She also starts a paid job. Which two things does she arrange first?",
+  "a": "She registers with the municipality by 6 September and gets a BSN. And she takes Dutch basic health insurance for her job."
+ },
+ "lang": "en"
+}

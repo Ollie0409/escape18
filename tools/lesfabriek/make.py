@@ -24,7 +24,7 @@ F = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(F))
 PY = sys.executable
 # lessons whose data meet validate.py today; a regression here fails the check (the others are older and only listed)
-STRICT = {'bankzaken', 'g__rotterdam__rekening-blijft-liggen', 'huurder-rechten', 'je-eerste-papieren', 'je-eerste-stem', 'kopen-onder-druk',
+STRICT = {'bankzaken', 'en__studentstart', 'g__rotterdam__rekening-blijft-liggen', 'huurder-rechten', 'je-eerste-papieren', 'je-eerste-stem', 'kopen-onder-druk',
           'lenen-en-rood-staan', 'maandbudget', 'mag-ik-werken', 'nu-kopen-later-betalen', 'rekening-blijft-liggen', 'samenwonen',
           'studentstart', 'studieschuld', 'toeslag-terugbetalen', 'veilig-op-stage', 'zorgpremie-achterstand'}
 

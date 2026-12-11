@@ -226,5 +226,11 @@
   "build": "studentstart-20261211-5eb4656-e1fa58d",
   "data_sha1": "5eb46569bafb8fba73eace7cb5a7440969c152a2",
   "engine_sha1": "1fa58d1a14626d6a96a61cb5d4e607f1b8c84dce"
+ },
+ "en/studentstart": {
+  "engine": "nu-kopen-later-betalen.html.tpl",
+  "build": "studentstart-20261211-50e8fb8-e28afa1",
+  "data_sha1": "50e8fb86e15b326287aada758dd061a86c0d804e",
+  "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
  }
 }
