@@ -1,0 +1,22 @@
+{
+  "name": "escape18-relay",
+  "private": true,
+  "type": "module",
+  "description": "Escape 18 class relay: Cloudflare Worker + Durable Object (worker.js) and a Node dev server (dev-server.mjs), both around core/relay-core.js.",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "node --check shared.js && node --check room.js && node --check worker.js && node --check dev-server.mjs && node --check ../core/relay-core.js && node --check ../core/protocol.js",
+    "dev:worker": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test:fast": "E18_SKIP_WORKER=1 node --test \"test/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261208.1",
+    "wrangler": "4.173.1",
+    "ws": "8.23.2"
+  }
+}

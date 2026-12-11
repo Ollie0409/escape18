@@ -1,0 +1,177 @@
+#!/usr/bin/env node
+/* Escape 18 relay for local play and tests: Node + `ws`, around the same core/relay-core.js as worker.js.
+   Same routes as the Worker: POST /api/class, GET /ws?code=..&role=..&key=..|team=.., GET /health.
+   With static files on (default) it also serves the repo root, so http://localhost:8787/platform/docent/ works; the served
+   platform/core/config.js gets relay = 'ws://<this host>' (in memory only, the file on disk is not changed).
+   Classes live in memory: a restart forgets them. Nothing is logged except the start-up line.
+   Usage: node dev-server.mjs [--port 8787] [--host 127.0.0.1] [--no-static] [--origins http://192.168.1.5,...] */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { WebSocketServer } from 'ws';
+import P from '../core/protocol.js';
+import RC from '../core/relay-core.js';
+import { DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, jsonHeaders, makeRouter, MAX_BODY, originAllowed, originList, parseCreateBody, wsParams } from './shared.js';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const REPO_ROOT = path.resolve(HERE, '..', '..');
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ico': 'image/x-icon',
+  '.pdf': 'application/pdf', '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml', '.mp3': 'audio/mpeg', '.wav': 'audio/wav'
+};
+
+// Catalog with reload when the file changes (checked at most every 2 s).
+function catalogLoader(file) {
+  let idx = catalogIndex(null), mtime = -1, checked = 0;
+  function cur() {
+    const t = Date.now();
+    if (t - checked < 2000) return idx;
+    checked = t;
+    try {
+      const st = fs.statSync(file);
+      if (st.mtimeMs !== mtime) { idx = catalogIndex(JSON.parse(fs.readFileSync(file, 'utf8'))); mtime = st.mtimeMs; }
+    } catch (e) { /* keep the last good catalog */ }
+    return idx;
+  }
+  cur();
+  return { rooms: (s) => cur().rooms(s), known: (s) => cur().known(s), size: () => cur().size };
+}
+
+function send(res, status, body, headers) {
+  res.writeHead(status, Object.assign({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }, headers || {}));
+  res.end(body);
+}
+
+function readBody(req) {
+  return new Promise((resolve) => {
+    let size = 0, chunks = [], over = false;
+    req.on('data', (c) => { size += c.length; if (size > MAX_BODY) over = true; else chunks.push(c); });
+    req.on('end', () => resolve(over ? null : Buffer.concat(chunks).toString('utf8')));
+    req.on('error', () => resolve(null));
+  });
+}
+
+// Static file under root. Refuses dot segments (.git, .env), node_modules and anything outside root.
+function serveStatic(req, res, url, root, relayUrl) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed', { Allow: 'GET, HEAD' });
+  let rel;
+  try { rel = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, 'Bad request'); }
+  const parts = rel.split('/').filter(Boolean);
+  if (parts.some((s) => s.startsWith('.') || s === 'node_modules' || s.includes('\\') || s.includes('\0'))) return send(res, 404, 'Not found');
+  let file = path.resolve(root, ...parts);
+  if (file !== root && !file.startsWith(root + path.sep)) return send(res, 404, 'Not found');
+  let st;
+  try { st = fs.statSync(file); } catch (e) { return send(res, 404, 'Not found'); }
+  if (st.isDirectory()) {
+    if (!url.pathname.endsWith('/')) return send(res, 301, '', { Location: url.pathname + '/' + url.search });
+    file = path.join(file, 'index.html');
+    try { st = fs.statSync(file); } catch (e) { return send(res, 404, 'Not found'); }
+  }
+  const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
+  if (path.relative(root, file) === path.join('platform', 'core', 'config.js')) {
+    const src = fs.readFileSync(file, 'utf8').replace(/relay:\s*'[^']*'/, "relay: '" + relayUrl + "'");
+    return send(res, 200, req.method === 'HEAD' ? '' : src, { 'Content-Type': type });
+  }
+  res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, 'Cache-Control': 'no-cache' });
+  if (req.method === 'HEAD') return res.end();
+  fs.createReadStream(file).pipe(res);
+}
+
+// Start a relay. Resolves to {url, wsUrl, port, core, close()}.
+export function startDevServer(opts) {
+  opts = opts || {};
+  const root = path.resolve(opts.root || REPO_ROOT);
+  const cat = catalogLoader(opts.catalog || path.join(root, 'platform', 'catalog.json'));
+  const allowed = originList(opts.origins);
+  const core = RC.create({ rooms: cat.rooms, known: cat.known, now: opts.now });
+  const socks = new Map(); // conn -> ws
+  const route = makeRouter(core,
+    (c, text) => { const ws = socks.get(c); if (ws && ws.readyState === 1) ws.send(text); },
+    (c) => { const ws = socks.get(c); socks.delete(c); if (ws) ws.close(1000, 'einde'); });
+  const staticOn = opts.static !== false;
+
+  async function onCreate(req, res, origin) {
+    if (!originAllowed(origin, allowed)) return send(res, 403, 'Forbidden');
+    const cors = corsHeaders(origin);
+    if (req.method === 'OPTIONS') return send(res, 204, '', cors);
+    if (req.method !== 'POST') return send(res, 405, 'Method not allowed', Object.assign({ Allow: 'POST, OPTIONS' }, cors));
+    const body = parseCreateBody(await readBody(req));
+    if (!body || !cat.known(body.lesson)) return send(res, 400, JSON.stringify({ error: 'les' }), jsonHeaders(cors));
+    let r;
+    try { r = core.createClass(body); } catch (e) { return send(res, 400, JSON.stringify({ error: 'les' }), jsonHeaders(cors)); }
+    send(res, 200, JSON.stringify({ code: r.code, key: r.key, expiresAt: r.expiresAt }), jsonHeaders(cors));
+  }
+
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://localhost');
+    const origin = req.headers.origin || '';
+    if (url.pathname === '/api/class') { onCreate(req, res, origin); return; }
+    if (url.pathname === '/health') return send(res, 200, 'ok', originAllowed(origin, allowed) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {});
+    if (url.pathname === '/ws') return send(res, 426, 'Expected WebSocket');
+    if (!staticOn) return send(res, 404, 'Not found');
+    const host = String(req.headers.host || '').replace(/[^A-Za-z0-9.:\[\]-]/g, '') || 'localhost';
+    serveStatic(req, res, url, root, 'ws://' + host);
+  });
+
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 4 * P.MAX_FRAME });
+  server.on('upgrade', (req, socket, head) => {
+    const url = new URL(req.url, 'http://localhost');
+    const origin = req.headers.origin || '';
+    if (url.pathname !== '/ws' || (origin && !originAllowed(origin, allowed))) {
+      socket.end('HTTP/1.1 ' + (url.pathname !== '/ws' ? '404 Not Found' : '403 Forbidden') + '\r\nConnection: close\r\n\r\n');
+      return;
+    }
+    wss.handleUpgrade(req, socket, head, (ws) => onSocket(ws, wsParams(url.searchParams)));
+  });
+
+  function onSocket(ws, p) {
+    const r = core.connect(p.code, { role: p.role, key: p.key, team: p.team });
+    if (!r.ok) { ws.send(errorFrame(r.err)); ws.close(1000, 'geweigerd'); return; }
+    const conn = r.conn;
+    socks.set(conn, ws);
+    ws.on('message', (data, isBinary) => {
+      if (isBinary) { ws.send(errorFrame('bad-frame')); return; }
+      route(core.receive(conn, data.toString('utf8')));
+    });
+    ws.on('close', () => { if (socks.get(conn) === ws) socks.delete(conn); route(core.disconnect(conn)); });
+    ws.on('error', () => { /* close follows */ });
+  }
+
+  const sweepT = setInterval(() => route(core.sweep()), opts.sweepMs || 30000);
+  sweepT.unref();
+
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(opts.port == null ? 8787 : opts.port, opts.host || '127.0.0.1', () => {
+      const a = server.address();
+      const hostName = a.family === 'IPv6' ? '[' + a.address + ']' : a.address;
+      resolve({
+        port: a.port, url: 'http://' + hostName + ':' + a.port, wsUrl: 'ws://' + hostName + ':' + a.port, core,
+        sweep: () => route(core.sweep()),
+        close: () => new Promise((done) => {
+          clearInterval(sweepT);
+          for (const ws of wss.clients) ws.terminate();
+          wss.close();
+          server.close(() => done());
+          if (server.closeAllConnections) server.closeAllConnections();
+        })
+      });
+    });
+  });
+}
+
+function arg(name, def) { const i = process.argv.indexOf(name); return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : def; }
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const extra = arg('--origins', ''); // extra page origins (other devices on the LAN), on top of the defaults
+  startDevServer({ port: Number(arg('--port', process.env.PORT || 8787)), host: arg('--host', '127.0.0.1'), static: process.argv.indexOf('--no-static') < 0, origins: extra ? DEFAULT_ORIGINS.concat(extra.split(',')).join(',') : undefined })
+    .then((s) => {
+      console.log('Escape 18 relay (lokaal) op ' + s.wsUrl);
+      if (process.argv.indexOf('--no-static') < 0) console.log('Docent: ' + s.url + '/platform/docent/   Leerling: ' + s.url + '/platform/speel/');
+    })
+    .catch((e) => { console.error('Starten mislukt: ' + e.message); process.exit(1); });
+}
