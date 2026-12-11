@@ -56,7 +56,7 @@ test('valid visit: one row with day, code and page only', () => {
   assert.deepEqual([...E.sheets.brieven.rows[0]], ['date', 'code', 'page']);
   assert.deepEqual(E.rows().map(r => [...r]), [['2026-12-11', 'YWB82', '/']]);
   assert.equal(E.rows()[0].length, 3);
-  assert.equal(E.B.BACKEND_V, '2.11');
+  assert.equal(E.B.BACKEND_V, '2.12');
   assert.equal(E.sheets.events.rows.length, 1, 'no event stored');
 });
 
@@ -71,11 +71,11 @@ test('invalid codes are refused and nothing is stored', () => {
 
 test('page allow-list', () => {
   const E = env();
-  for (const page of ['/', '/docenten/', '/lessen.html', '/pilot.html']) assert.equal(E.post({ action: 'visit', s: 'AB123', page }).ok, true, page);
-  for (const page of ['/les/verzekerd.html', '/escape18/', 'https://evil.example/', '', null, undefined, '/docenten', '/../x', 5]) {
+  for (const page of ['/', '/docenten/', '/lessen.html', '/pilot.html', '/start/havo-vwo.html', '/start/vmbo.html', '/start/mbo.html']) assert.equal(E.post({ action: 'visit', s: 'AB123', page }).ok, true, page);
+  for (const page of ['/les/verzekerd.html', '/escape18/', 'https://evil.example/', '', null, undefined, '/docenten', '/../x', 5, '/start/', '/start/havo-vwo']) {
     assert.deepEqual(E.post({ action: 'visit', s: 'AB123', page }), { ok: false, error: 'page', action: 'visit' }, JSON.stringify(page));
   }
-  assert.equal(E.rows().length, 4);
+  assert.equal(E.rows().length, 7);
 });
 
 test('honeypot: answered like a success, nothing stored', () => {
