@@ -1,0 +1,1516 @@
+{
+ "slug": "de-auf-eigenen-beinen",
+ "title": "Auf eigenen Beinen",
+ "lead": "Ausbildungsvertrag, erste Abrechnung, Raten und Online-Kauf. Rechne nach, finde die Regel und erfahre, wo du Hilfe bekommst.",
+ "fictional": "Aylin, Lea, Emre, Jonas, Sophie und Herr Kaya sind erfunden. Auch die Firmen, die Verträge, die Abrechnung, die Datenkopie und die E-Mail sind erfunden. Die Regeln im Kasten Regeln sind echt. Sie kommen aus Gesetzen, von amtlichen Stellen und von der Verbraucherzentrale.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-11",
+ "validUntil": "2027-08-31",
+ "lang": "de",
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Ein Ausbildungsvertrag nennt 5 Monate Probezeit. Wie lang darf sie höchstens sein?",
+    "options": [
+     [
+      "a",
+      "Höchstens 6 Monate"
+     ],
+     [
+      "b",
+      "Höchstens 4 Monate"
+     ],
+     [
+      "c",
+      "Höchstens 3 Monate"
+     ],
+     [
+      "d",
+      "Höchstens 12 Monate"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A2",
+    "prompt": "Eine Abrechnung zeigt 900 € brutto und 190 € Abzüge. Wie viel wird ausgezahlt?",
+    "options": [
+     [
+      "a",
+      "Netto 1.090 €"
+     ],
+     [
+      "b",
+      "Netto 900 €"
+     ],
+     [
+      "c",
+      "Netto 710 €"
+     ],
+     [
+      "d",
+      "Netto 190 €"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "A3",
+    "prompt": "Was kostet die Datenkopie nach Art. 15 DSGVO bei der Schufa?",
+    "options": [
+     [
+      "a",
+      "Sie kostet 10 € im Jahr"
+     ],
+     [
+      "b",
+      "Sie kostet 25 € je Kopie"
+     ],
+     [
+      "c",
+      "Sie ist nur mit Grund kostenlos"
+     ],
+     [
+      "d",
+      "Sie ist kostenlos"
+     ]
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "A4",
+    "prompt": "Du hast online bestellt. Das Paket kommt am Montag, 1. Februar 2027. Bis wann kannst du widerrufen?",
+    "options": [
+     [
+      "a",
+      "Bis Montag, 8. Februar 2027"
+     ],
+     [
+      "b",
+      "Bis Montag, 15. Februar 2027"
+     ],
+     [
+      "c",
+      "Bis Montag, 22. Februar 2027"
+     ],
+     [
+      "d",
+      "Bis Montag, 1. März 2027"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Ab welchem Alter dürfen Deutsche bei der Bundestagswahl wählen?",
+    "options": [
+     [
+      "a",
+      "Ab 16 Jahren"
+     ],
+     [
+      "b",
+      "Ab 18 Jahren"
+     ],
+     [
+      "c",
+      "Ab 21 Jahren"
+     ],
+     [
+      "d",
+      "Ab 25 Jahren"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Ein Ausbildungsvertrag nennt 8 Monate Probezeit. Wie lang darf sie höchstens sein?",
+    "options": [
+     [
+      "a",
+      "Höchstens 4 Monate"
+     ],
+     [
+      "b",
+      "Höchstens 8 Monate"
+     ],
+     [
+      "c",
+      "Höchstens 2 Monate"
+     ],
+     [
+      "d",
+      "Höchstens 6 Monate"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "Eine Abrechnung zeigt 1.000 € brutto und 210 € Abzüge. Wie viel wird ausgezahlt?",
+    "options": [
+     [
+      "a",
+      "Netto 1.000 €"
+     ],
+     [
+      "b",
+      "Netto 790 €"
+     ],
+     [
+      "c",
+      "Netto 1.210 €"
+     ],
+     [
+      "d",
+      "Netto 210 €"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "Du willst wissen, was die Schufa über dich speichert. Was tust du?",
+    "options": [
+     [
+      "a",
+      "Ich kaufe online eine Schufa-Auskunft für 30 €"
+     ],
+     [
+      "b",
+      "Ich warte auf einen Brief der Schufa"
+     ],
+     [
+      "c",
+      "Ich fordere die kostenlose Datenkopie an"
+     ],
+     [
+      "d",
+      "Ich frage meine Bank nach meinem Score"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "Du hast online bestellt. Das Paket kommt am Mittwoch, 3. März 2027. Bis wann kannst du widerrufen?",
+    "options": [
+     [
+      "a",
+      "Bis Mittwoch, 10. März 2027"
+     ],
+     [
+      "b",
+      "Bis Mittwoch, 24. März 2027"
+     ],
+     [
+      "c",
+      "Bis Mittwoch, 31. März 2027"
+     ],
+     [
+      "d",
+      "Bis Mittwoch, 17. März 2027"
+     ]
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "XB",
+    "prompt": "Ab welchem Alter müssen Deutsche einen Ausweis haben?",
+    "options": [
+     [
+      "a",
+      "Ab 14 Jahren"
+     ],
+     [
+      "b",
+      "Ab 16 Jahren"
+     ],
+     [
+      "c",
+      "Ab 18 Jahren"
+     ],
+     [
+      "d",
+      "Ab 21 Jahren"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "vertrag",
+   "title": "Der Ausbildungsvertrag",
+   "where": "Montag, 7. Juni 2027",
+   "intro": "Es ist Montag, 7. Juni 2027. Aylin (19) beginnt im August eine Ausbildung als Mechatronikerin. Heute bekommt sie ihren Ausbildungsvertrag. Sie liest ihn, bevor sie unterschreibt.",
+   "docs": {
+    "vertrag": {
+     "type": "contract",
+     "title": "Berufsausbildungsvertrag (Auszug)",
+     "parties": "Rheinblick Technik GmbH (erfunden) und Aylin",
+     "articles": [
+      [
+       "a1",
+       "Beginn",
+       "1. August 2027."
+      ],
+      [
+       "a2",
+       "Probezeit",
+       "6 Monate."
+      ],
+      [
+       "a3",
+       "Vergütung",
+       "1. Ausbildungsjahr: 800 € brutto im Monat."
+      ],
+      [
+       "a4",
+       "Urlaub",
+       "26 Werktage im Jahr."
+      ],
+      [
+       "a5",
+       "Tarifvertrag",
+       "Für den Betrieb gilt kein Tarifvertrag."
+      ]
+     ],
+     "note": "Gekürzt und erfunden. Nicht alles in diesem Vertrag ist erlaubt.",
+     "plain": "Probezeit: die ersten Monate der Ausbildung. Azubi: kurz für Auszubildende. Brutto: der Betrag vor den Abzügen. Werktage: alle Tage außer Sonntagen und Feiertagen. Tarifvertrag: ein Vertrag über den Lohn zwischen Gewerkschaft und Arbeitgebern."
+    },
+    "chat": {
+     "type": "chat",
+     "name": "Herr Kaya, Ausbilder (erfunden)",
+     "sub": "Messenger",
+     "selfName": "Aylin",
+     "messages": [
+      [
+       "c1",
+       "them",
+       "Hallo Aylin, bring den Vertrag bitte bis Freitag unterschrieben mit.",
+       "16:02"
+      ],
+      [
+       "c2",
+       "me",
+       "Mache ich. Ist die Probezeit nicht sehr lang?",
+       "16:10"
+      ],
+      [
+       "c3",
+       "them",
+       "6 Monate machen wir bei allen so.",
+       "16:12"
+      ],
+      [
+       "c4",
+       "them",
+       "Und falls du kündigen willst: Eine kurze Nachricht hier reicht.",
+       "16:13"
+      ]
+     ],
+     "note": "Erfundener Chat.",
+     "plain": "Ausbilder: die Person im Betrieb, die dich ausbildet. Kündigen: einen Vertrag beenden."
+    }
+   },
+   "rules": {
+    "title": "Regeln",
+    "lines": [
+     [
+      "r1",
+      "Die Probezeit dauert mindestens 1 Monat und höchstens 4 Monate."
+     ],
+     [
+      "r2",
+      "In der Probezeit können Betrieb und Azubi jederzeit kündigen, ohne Frist."
+     ],
+     [
+      "r3",
+      "Eine Kündigung muss schriftlich sein: auf Papier, mit Unterschrift. E-Mail oder Chat reichen nicht."
+     ],
+     [
+      "r4",
+      "Mindestvergütung für eine Ausbildung mit Beginn 2027: 764 € im Monat im 1. Jahr. Gilt im Betrieb ein Tarifvertrag, zählt der Tarifvertrag."
+     ],
+     [
+      "r5",
+      "Urlaub: Ab 18 Jahren sind es mindestens 24 Werktage im Jahr."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "probezeit",
+     "short": "Was nicht erlaubt ist",
+     "type": "single",
+     "docs": [
+      "vertrag"
+     ],
+     "prompt": "Welcher Punkt in Aylins Vertrag verstößt gegen das Gesetz?",
+     "options": [
+      [
+       "a",
+       "Die Probezeit von 6 Monaten"
+      ],
+      [
+       "b",
+       "Die Vergütung von 800 € im Monat"
+      ],
+      [
+       "c",
+       "Der Urlaub von 26 Werktagen"
+      ],
+      [
+       "d",
+       "Der Beginn am 1. August 2027"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lies Regel 1. Wie lang darf die Probezeit höchstens sein?",
+     "hint": "Vergleiche Zeile a2 im Vertrag mit Regel 1.",
+     "explain": "Die Probezeit darf höchstens 4 Monate dauern. 6 Monate sind zu lang.",
+     "sources": [
+      "bbig20",
+      "burlg3"
+     ]
+    },
+    {
+     "id": "verguetung",
+     "short": "Über der Mindestvergütung",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "vertrag"
+     ],
+     "prompt": "Wie viel Euro liegt Aylins Vergütung über der Mindestvergütung im 1. Jahr?",
+     "correct": 36,
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lies Regel 4. Welcher Betrag gilt für das 1. Jahr?",
+     "hint": "Rechne 800 minus 764.",
+     "explain": "Im ersten Jahr sind mindestens 764 € vorgeschrieben. Aylin bekommt 800 €, also 36 € mehr.",
+     "sources": [
+      "bbig17",
+      "mindVerg2027",
+      "bibbMindVerg"
+     ]
+    },
+    {
+     "id": "kuendigung",
+     "short": "Kündigen in der Probezeit",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Aylin ist im 2. Monat der Probezeit. Wie kündigt sie richtig?",
+     "options": [
+      [
+       "a",
+       "Mit einem Brief mit Unterschrift, ohne Frist"
+      ],
+      [
+       "b",
+       "Mit einem Brief mit Unterschrift, mit 4 Wochen Frist"
+      ],
+      [
+       "c",
+       "Mit einer Nachricht im Chat, ohne Frist"
+      ],
+      [
+       "d",
+       "Mit einer E-Mail an den Betrieb, mit 4 Wochen Frist"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Lies Regel 2. Braucht Aylin in der Probezeit eine Frist?",
+     "hint": "Herr Kaya schreibt im Chat etwas Falsches. Lies Regel 3.",
+     "explain": "In der Probezeit gilt keine Frist. Die Kündigung muss aber schriftlich sein, mit Unterschrift.",
+     "sources": [
+      "bbig22"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "Das 1. Zeichen: Wie viele Monate darf eine Probezeit höchstens dauern?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lies Regel 1 noch einmal.",
+   "clueWrong": {
+    "6": "Das steht in Aylins Vertrag, und es ist zu lang. Lies Regel 1.",
+    "1": "Das ist die kürzeste Probezeit. Gesucht ist die längste."
+   },
+   "remember": "Lies den Ausbildungsvertrag vor der Unterschrift. Prüfe Probezeit, Vergütung und Urlaub. Kündigen geht nur schriftlich, mit Unterschrift.",
+   "teacherNote": "Fragen Sie nicht, wer schon einen Vertrag hat oder wie viel jemand verdient. Zusatzfrage für schnelle Gruppen: Wie viel muss Aylin im 2. Jahr mindestens bekommen? (902 € im Monat, Beginn 2027, ohne Tarifvertrag.)",
+   "teacherDetail": "BBiG § 20: Probezeit mindestens 1, höchstens 4 Monate. BBiG § 22: In der Probezeit jederzeit ohne Frist kündbar; danach nur aus wichtigem Grund oder durch die Auszubildenden mit 4 Wochen Frist, wenn sie die Ausbildung aufgeben oder einen anderen Beruf lernen wollen. Die Kündigung muss schriftlich sein, die elektronische Form ist ausgeschlossen; nach der Probezeit mit Angabe der Gründe. BBiG § 17 und Bekanntmachung zur Mindestvergütung 2027 (BGBl. 2026 I Nr. 287, 30. September 2026): Beginn 2027 im Monat 764 € (1. Jahr), 902 € (2. Jahr), 1.031 € (3. Jahr), 1.070 € (4. Jahr). Ein bindender Tarifvertrag geht vor, auch wenn er darunter liegt; ohne Tarifbindung darf die Vergütung in der Regel nicht mehr als 20 % unter dem Tarif liegen (§ 17 Abs. 3 und 4 BBiG). BUrlG § 3: mindestens 24 Werktage im Jahr; für Jugendliche unter 18 gilt das Jugendarbeitsschutzgesetz (in dieser Lektion nicht geprüft). Personen, Firma, Vertrag und Chat sind erfunden.",
+   "discuss": [
+    "Warum ist eine Probezeit für Betrieb und Azubi sinnvoll?"
+   ]
+  },
+  {
+   "id": "lohn",
+   "title": "Die erste Abrechnung",
+   "where": "Freitag, 29. Oktober 2027",
+   "intro": "Es ist Freitag, 29. Oktober 2027. Lea (20) macht eine Ausbildung zur Kauffrau für Büromanagement. Heute kommt ihre Abrechnung für Oktober. Vorher war sie über ihre Mutter familienversichert.",
+   "docs": {
+    "abrechnung": {
+     "type": "table",
+     "title": "Entgeltabrechnung Oktober 2027 (Auszug)",
+     "from": "Büro Lippe Service GmbH (erfunden)",
+     "head": [
+      "Posten",
+      "Betrag"
+     ],
+     "rows": [
+      [
+       "l1",
+       "Ausbildungsvergütung brutto",
+       "850 €"
+      ],
+      [
+       "l2",
+       "Lohnsteuer",
+       "0 €"
+      ],
+      [
+       "l3",
+       "Krankenversicherung",
+       "- 74 €"
+      ],
+      [
+       "l4",
+       "Pflegeversicherung",
+       "- 15 €"
+      ],
+      [
+       "l5",
+       "Rentenversicherung",
+       "- 79 €"
+      ],
+      [
+       "l6",
+       "Arbeitslosenversicherung",
+       "- 11 €"
+      ]
+     ],
+     "note": "Erfunden. Die Abzüge sind gerundete Beispielwerte. Echte Beiträge hängen auch von der Krankenkasse ab.",
+     "plain": "Brutto: der Betrag vor den Abzügen. Netto: das Geld, das auf dein Konto kommt. Abzug: Geld, das vom Lohn abgeht."
+    },
+    "chat": {
+     "type": "chat",
+     "name": "Mama (erfunden)",
+     "sub": "Messenger",
+     "selfName": "Lea",
+     "messages": [
+      [
+       "c1",
+       "them",
+       "Bist du jetzt eigentlich noch bei mir versichert?",
+       "19:20"
+      ],
+      [
+       "c2",
+       "me",
+       "Keine Ahnung. Ich bekomme jetzt ja Geld vom Betrieb.",
+       "19:24"
+      ],
+      [
+       "c3",
+       "them",
+       "Der Betrieb fragt bestimmt nach deiner Krankenkasse.",
+       "19:25"
+      ]
+     ],
+     "note": "Erfundener Chat.",
+     "plain": "Familienversichert: über ein Familienmitglied in dessen Krankenkasse mitversichert. Krankenkasse: die Versicherung, die Arzt und Krankenhaus bezahlt."
+    }
+   },
+   "rules": {
+    "title": "Regeln",
+    "lines": [
+     [
+      "r1",
+      "Brutto minus alle Abzüge ergibt netto. Netto kommt auf dein Konto."
+     ],
+     [
+      "r2",
+      "Die Sozialversicherung hat 5 Zweige: Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung."
+     ],
+     [
+      "r3",
+      "Die Beiträge zahlen Betrieb und Beschäftigte meist je zur Hälfte. Die Unfallversicherung zahlt der Betrieb allein."
+     ],
+     [
+      "r4",
+      "Wer gegen Vergütung eine Ausbildung macht, ist selbst Mitglied einer Krankenkasse. Die Familienversicherung endet dann."
+     ],
+     [
+      "r5",
+      "Du wählst die Krankenkasse selbst. Sag sie dem Betrieb sofort, spätestens 2 Wochen nach dem Start. Sonst meldet dich der Betrieb selbst an."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "netto",
+     "short": "Was ausgezahlt wird",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "abrechnung"
+     ],
+     "prompt": "Wie viel Euro bekommt Lea für Oktober ausgezahlt?",
+     "correct": 671,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lies Regel 1. Was ziehst du vom Brutto ab?",
+     "hint": "Zähle die vier Abzüge zusammen: 74, 15, 79 und 11 Euro.",
+     "explain": "Die Abzüge sind zusammen 179 €. 850 € minus 179 € sind 671 €.",
+     "sources": [
+      "bmgZusatz",
+      "gkvListe"
+     ]
+    },
+    {
+     "id": "zweig",
+     "short": "Keine Sozialversicherung",
+     "type": "single",
+     "docs": [
+      "abrechnung"
+     ],
+     "prompt": "Welcher Posten auf Leas Abrechnung gehört nicht zur Sozialversicherung?",
+     "options": [
+      [
+       "a",
+       "Die Lohnsteuer"
+      ],
+      [
+       "b",
+       "Die Pflegeversicherung"
+      ],
+      [
+       "c",
+       "Die Rentenversicherung"
+      ],
+      [
+       "d",
+       "Die Arbeitslosenversicherung"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lies Regel 2. Welche Zweige hat die Sozialversicherung?",
+     "hint": "Ein Posten ist eine Steuer, keine Versicherung.",
+     "explain": "Die Lohnsteuer ist eine Steuer, keine Versicherung. Auf Leas Abrechnung steht sie mit 0 €.",
+     "sources": [
+      "bmasSv",
+      "sgb4_20"
+     ]
+    },
+    {
+     "id": "versichert",
+     "short": "Krankenversichert in der Ausbildung",
+     "type": "single",
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Wie ist Lea in ihrer Ausbildung krankenversichert?",
+     "options": [
+      [
+       "a",
+       "Als eigenes Mitglied einer Krankenkasse ihrer Wahl"
+      ],
+      [
+       "b",
+       "Weiter familienversichert über ihre Mutter bis 25"
+      ],
+      [
+       "c",
+       "Als Mitglied der Krankenkasse, die der Betrieb wählt"
+      ],
+      [
+       "d",
+       "Über ihre Mutter, bis die Probezeit vorbei ist"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rules": [
+       "r4",
+       "r5"
+      ]
+     },
+     "retry": "Lies Regel 4. Was ändert sich durch die Vergütung?",
+     "hint": "Lea bekommt Geld vom Betrieb. Lies Regel 4 und 5.",
+     "explain": "Mit Vergütung in der Ausbildung ist Lea selbst Mitglied. Die Krankenkasse wählt sie selbst.",
+     "sources": [
+      "sgb5_5",
+      "sgb5_10",
+      "sgb5_175"
+     ]
+    }
+   ],
+   "digit": "2",
+   "clue": "Das 2. Zeichen: Wie viele Wochen hast du höchstens Zeit, dem Betrieb deine Krankenkasse zu nennen?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lies Regel 5 noch einmal.",
+   "clueWrong": {
+    "4": "4 Wochen sind die Frist für eine Kündigung nach der Probezeit. Lies Regel 5."
+   },
+   "remember": "Wähle vor dem Start eine Krankenkasse und sag sie dem Betrieb. Prüfe jede Abrechnung: brutto, Abzüge, netto.",
+   "teacherNote": "Fragen Sie nicht nach dem eigenen Lohn. Zusatzfrage: Welcher Zweig fehlt auf Leas Abrechnung? (Die Unfallversicherung: Sie zahlt der Betrieb allein, darum ist sie kein Abzug.)",
+   "teacherDetail": "BMAS (Seite vom 14. Januar 2021): fünf Zweige; die Beiträge zahlen Beschäftigte und Arbeitgeber in der Regel je zur Hälfte, die Unfallversicherung zahlt der Arbeitgeber allein. Die Abzüge im Dokument sind erfundene, gerundete Beispielwerte; die Lektion nennt keine Beitragssätze. Durchschnittlicher Zusatzbeitrag 2027: 2,9 % (BMG, 30. Oktober 2026); den genauen Satz legt jede Krankenkasse selbst fest (Krankenkassenliste des GKV-Spitzenverbands, Stand 11. Dezember 2026: 2,18 % bis 4,39 %). SGB V § 5 Abs. 1 Nr. 1: Wer zur Berufsausbildung gegen Arbeitsentgelt beschäftigt ist, ist versicherungspflichtig. § 10 Abs. 1 Nr. 2: Dann gibt es keine Familienversicherung (deren Altersgrenzen: 18, 23 ohne Erwerbstätigkeit, 25 in Schul- oder Berufsausbildung). § 175 Abs. 3: die Krankenkasse unverzüglich angeben, spätestens zwei Wochen nach Beginn der Versicherungspflicht; sonst meldet der Arbeitgeber bei der letzten Krankenkasse an. SGB IV § 20 Abs. 3: Bis 325 € im Monat trägt der Arbeitgeber bei Auszubildenden den Beitrag allein. Die Lohnsteuer von 0 € ist ein erfundenes Beispiel.",
+   "discuss": [
+    "Warum zahlen Beschäftigte und Betriebe in die Sozialversicherung ein?"
+   ]
+  },
+  {
+   "id": "kredit",
+   "title": "Raten, Schufa und Hilfe",
+   "where": "Montag, 15. November 2027",
+   "intro": "Es ist Montag, 15. November 2027. Emre (21) braucht einen Laptop für die Berufsschule. Er überlegt, auf Raten zu kaufen. Vorher schaut er in seine Schufa-Daten. Einen Kredit hatte Emre noch nie.",
+   "docs": {
+    "angebot": {
+     "type": "listing",
+     "kind": "Online-Shop",
+     "site": "technikbude.example/kasse (erfunden)",
+     "title": "Kasse bei Technikbude",
+     "price": "600 €",
+     "facts": [
+      [
+       "k1",
+       "Produkt",
+       "Laptop Nova 15"
+      ],
+      [
+       "k2",
+       "Sofort bezahlen",
+       "600 €"
+      ],
+      [
+       "k3",
+       "Ratenkauf über Zahlfix",
+       "12 Raten zu je 55 €"
+      ]
+     ],
+     "lines": [
+      [
+       "l1",
+       "Wähle deine Zahlungsart."
+      ]
+     ],
+     "note": "Erfundenes Beispiel. Technikbude und Zahlfix sind erfunden.",
+     "plain": "Rate: ein Teil, den du jeden Monat zahlst. Ratenkauf: Du bekommst die Ware jetzt und zahlst in Raten."
+    },
+    "datenkopie": {
+     "type": "table",
+     "title": "Datenkopie (Auszug)",
+     "from": "Auskunftei (erfundenes Beispiel, nicht das echte Layout der Schufa)",
+     "head": [
+      "Eintrag",
+      "Inhalt"
+     ],
+     "rows": [
+      [
+       "s1",
+       "Girokonto",
+       "Ruhrtal Bank, seit 2024, ohne Probleme"
+      ],
+      [
+       "s2",
+       "Handyvertrag",
+       "Funkwerk Mobil, seit 2025, ohne Probleme"
+      ],
+      [
+       "s3",
+       "Kredit",
+       "Kreditwerk, 2.000 €, Raten laufen"
+      ],
+      [
+       "s4",
+       "Anfrage",
+       "Zahlfix, 15. November 2027"
+      ]
+     ],
+     "note": "Erfunden. Ruhrtal Bank, Funkwerk Mobil, Kreditwerk und Zahlfix gibt es nicht.",
+     "plain": "Datenkopie: eine Kopie der Daten, die über dich gespeichert sind. Eintrag: Eine Firma meldet etwas über dich. Anfrage: Eine Firma hat nach deinen Daten gefragt."
+    }
+   },
+   "rules": {
+    "title": "Regeln",
+    "lines": [
+     [
+      "r1",
+      "Bei Raten zahlst du jede Rate. Zähle alle Raten zusammen. Vergleiche die Summe mit dem Preis bei Sofortzahlung."
+     ],
+     [
+      "r2",
+      "Bei der Schufa kannst du eine Datenkopie anfordern. Sie ist kostenlos. Du brauchst keinen Grund."
+     ],
+     [
+      "r3",
+      "Ein Eintrag ist falsch? Bitte die Schufa und die Firma, die ihn gemeldet hat, um Korrektur. Während der Prüfung muss die Schufa den Eintrag sperren."
+     ],
+     [
+      "r4",
+      "Du kannst Rechnungen nicht mehr zahlen? Geh früh zu einer Schuldnerberatung. Bei der Verbraucherzentrale NRW ist sie kostenlos."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "raten",
+     "short": "Aufpreis bei Raten",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "angebot"
+     ],
+     "prompt": "Wie viel Euro zahlt Emre mit Raten mehr als bei Sofortzahlung?",
+     "correct": 60,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lies Regel 1. Wie viel zahlt Emre mit allen Raten zusammen?",
+     "hint": "Rechne 12 mal 55. Ziehe dann 600 ab.",
+     "explain": "12 Raten zu je 55 € sind 660 €. Das sind 60 € mehr als 600 €.",
+     "sources": [
+      "bgb504a"
+     ]
+    },
+    {
+     "id": "eintrag",
+     "short": "Falscher Eintrag",
+     "type": "single",
+     "docs": [
+      "datenkopie"
+     ],
+     "prompt": "Welcher Eintrag in Emres Datenkopie ist falsch?",
+     "options": [
+      [
+       "a",
+       "Der Kredit über 2.000 € bei Kreditwerk"
+      ],
+      [
+       "b",
+       "Das Girokonto bei der Ruhrtal Bank seit 2024"
+      ],
+      [
+       "c",
+       "Der Handyvertrag bei Funkwerk Mobil"
+      ],
+      [
+       "d",
+       "Die Anfrage von Zahlfix im November"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "intro": "Einen Kredit hatte Emre noch nie."
+     },
+     "retry": "Lies die Einleitung noch einmal. Was hatte Emre noch nie?",
+     "hint": "Vergleiche jeden Eintrag mit dem, was Emre wirklich hat.",
+     "explain": "Emre hatte noch nie einen Kredit. Der Eintrag von Kreditwerk gehört nicht zu ihm.",
+     "sources": [
+      "vzSchufa",
+      "vzAuskunft"
+     ]
+    },
+    {
+     "id": "hilfe",
+     "short": "Kostenlose Hilfe bei Schulden",
+     "type": "single",
+     "docs": [
+      "angebot"
+     ],
+     "prompt": "Emre kann seine Raten nicht mehr zahlen. Wo bekommt er kostenlose Hilfe?",
+     "options": [
+      [
+       "a",
+       "Bei der Schuldnerberatung der Verbraucherzentrale"
+      ],
+      [
+       "b",
+       "Bei Zahlfix, mit einem weiteren Ratenkauf"
+      ],
+      [
+       "c",
+       "Bei einem Kreditvermittler aus der Online-Werbung"
+      ],
+      [
+       "d",
+       "Bei seiner Bank, mit einem zweiten Kredit"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lies Regel 4. Wer hilft bei Schulden?",
+     "hint": "Ein neuer Kredit bezahlt alte Raten nur mit neuen Schulden.",
+     "explain": "Die Schuldnerberatung der Verbraucherzentrale NRW ist kostenlos. Dort bekommt Emre Rat zu allen offenen Raten.",
+     "sources": [
+      "vzNrwSchulden"
+     ]
+    }
+   ],
+   "digit": "0",
+   "clue": "Das 3. Zeichen: Wie viel Euro kostet die Datenkopie bei der Schufa?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lies Regel 2 noch einmal.",
+   "clueWrong": {
+    "1": "Die Datenkopie kostet nichts. Lies Regel 2.",
+    "5": "Die Datenkopie kostet nichts. Lies Regel 2."
+   },
+   "remember": "Fordere deine kostenlose Datenkopie bei der Schufa an und prüfe jeden Eintrag. Rechne vor jedem Ratenkauf den Gesamtpreis aus. Schulden? Geh früh zur Schuldnerberatung.",
+   "teacherNote": "Fragen Sie nicht, wer Raten oder Schulden hat. Zusatzfrage: Welche zwei Stellen bittet Emre um Korrektur? (Die Schufa und Kreditwerk, die Firma, die den Eintrag gemeldet hat.)",
+   "teacherDetail": "Datenkopie nach Art. 15 DSGVO: kostenlos, formlos, ohne Begründung, möglichst ohne Kopie des Personalausweises. Die Verbraucherzentrale nennt keine feste Zahl pro Jahr und rät, mindestens einmal im Jahr nachzusehen; Vorsicht bei kostenpflichtigen Angeboten (Verbraucherzentrale, Stand 12. November 2026). Falscher Eintrag: Schufa und meldende Firma um Korrektur bitten; während der Prüfung muss die Schufa den Eintrag sperren; danach zur Kontrolle eine neue kostenlose Datenkopie (Verbraucherzentrale, Stand 16. März 2026). Die Datenkopie im Dokument ist erfunden und zeigt nicht das echte Layout. Schuldner- und Verbraucherinsolvenzberatung der Verbraucherzentrale NRW: kostenlos, derzeit nur an 13 Standorten (Aachen, Alsdorf, Bielefeld, Bochum, Dortmund, Düsseldorf, Essen, Gelsenkirchen, Hamm, Köln, Münster, Solingen, Wuppertal); Wartezeiten je nach Ort, Dringendes wie eine drohende Stromsperre sofort. Dispo: Nach § 504a BGB muss die Bank eine Beratung anbieten, wenn der Dispo 6 Monate ununterbrochen und im Durchschnitt zu mehr als 75 % genutzt wird. Ratenkauf und Preise im Dokument sind erfunden; die Lektion sagt nicht, ob Ratenkauf gut oder schlecht ist.",
+   "discuss": [
+    "Wann ist ein Ratenkauf eine vernünftige Wahl, wann nicht?"
+   ]
+  },
+  {
+   "id": "kauf",
+   "title": "Online kaufen und Handyvertrag",
+   "where": "Montag, 6. Dezember 2027",
+   "intro": "Es ist Montag, 6. Dezember 2027. Jonas (18) hat online Sneaker bestellt. Er hat auch einen neuen Handyvertrag. Seine Freundin Sophie hat im Laden Kopfhörer gekauft.",
+   "docs": {
+    "versand": {
+     "type": "letter",
+     "kind": "E-Mail (erfunden)",
+     "from": "Schuhwerk Online (erfunden)",
+     "place": "Donnerstag, 2. Dezember 2027",
+     "greeting": "Hallo Jonas,",
+     "lines": [
+      [
+       "b1",
+       "Betreff: Dein Paket ist da"
+      ],
+      [
+       "b2",
+       "Bestellt am Montag, 29. November 2027."
+      ],
+      [
+       "b3",
+       "Zugestellt am Donnerstag, 2. Dezember 2027."
+      ],
+      [
+       "b4",
+       "Du kannst die Bestellung widerrufen. Die Frist steht in den Regeln."
+      ]
+     ],
+     "sign": "Schuhwerk Online",
+     "note": "Erfundene E-Mail.",
+     "plain": "Widerruf: Du sagst dem Shop, dass du den Kauf rückgängig machst. Zugestellt: Das Paket ist bei dir angekommen."
+    },
+    "mobil": {
+     "type": "contract",
+     "title": "Mobilfunkvertrag (Auszug)",
+     "parties": "Funkwerk Mobil (erfunden) und Jonas",
+     "articles": [
+      [
+       "a1",
+       "Laufzeit",
+       "24 Monate."
+      ],
+      [
+       "a2",
+       "Monatlich",
+       "19 € pro Monat."
+      ],
+      [
+       "a3",
+       "Einmalig",
+       "Anschlusspreis 30 €."
+      ]
+     ],
+     "note": "Gekürzt und erfunden.",
+     "plain": "Laufzeit: so lange bist du an den Vertrag gebunden. Anschlusspreis: eine Gebühr, die du einmal zahlst."
+    }
+   },
+   "rules": {
+    "title": "Regeln",
+    "lines": [
+     [
+      "r1",
+      "Gesamtkosten: Rechne alle Zahlungen zusammen, jeden Monat und einmalig."
+     ],
+     [
+      "r2",
+      "Online gekauft? Du kannst den Kauf widerrufen. Du hast dafür 14 Tage Zeit."
+     ],
+     [
+      "r3",
+      "Die Frist beginnt, wenn du die Ware bekommst. Dieser Tag zählt nicht mit."
+     ],
+     [
+      "r4",
+      "Im Laden gekauft? Dann gibt es kein gesetzliches Widerrufsrecht. Ein Umtausch ist freiwillig. Bei kaputter Ware gilt die Gewährleistung."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "gesamt",
+     "short": "Gesamtkosten Handyvertrag",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "mobil"
+     ],
+     "prompt": "Wie viel Euro kostet der Handyvertrag von Jonas insgesamt?",
+     "correct": 486,
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lies Regel 1. Was zahlt Jonas jeden Monat, was nur einmal?",
+     "hint": "Rechne erst 24 mal 19. Dann kommt der Anschlusspreis dazu.",
+     "explain": "24 mal 19 € sind 456 €. Mit 30 € Anschlusspreis sind das 486 €.",
+     "sources": [
+      "tkg56"
+     ]
+    },
+    {
+     "id": "widerruf",
+     "short": "Letzter Tag für den Widerruf",
+     "type": "single",
+     "docs": [
+      "versand"
+     ],
+     "prompt": "Bis wann kann Jonas die Sneaker widerrufen?",
+     "options": [
+      [
+       "a",
+       "Bis Donnerstag, 16. Dezember 2027"
+      ],
+      [
+       "b",
+       "Bis Montag, 13. Dezember 2027"
+      ],
+      [
+       "c",
+       "Bis Donnerstag, 30. Dezember 2027"
+      ],
+      [
+       "d",
+       "Bis Donnerstag, 9. Dezember 2027"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Lies Regel 3. Ab welchem Tag zählt die Frist?",
+     "hint": "Das Paket kam am 2. Dezember. Zähle von dort die Tage aus Regel 2.",
+     "explain": "Die Frist zählt ab dem Tag nach dem Erhalt. Sie endet 14 Tage später, am Donnerstag, dem 16.12.2027.",
+     "sources": [
+      "bgb355",
+      "bgb356",
+      "bgb187",
+      "vzWiderruf"
+     ]
+    },
+    {
+     "id": "laden",
+     "short": "Kauf im Laden",
+     "type": "single",
+     "docs": [
+      "versand"
+     ],
+     "prompt": "Sophie hat im Laden Kopfhörer gekauft. Sie gefallen ihr nicht. Welches Recht hat sie?",
+     "options": [
+      [
+       "a",
+       "Kein Widerrufsrecht, nur einen freiwilligen Umtausch"
+      ],
+      [
+       "b",
+       "Ein Widerrufsrecht von 14 Tagen"
+      ],
+      [
+       "c",
+       "Ein Widerrufsrecht von 30 Tagen"
+      ],
+      [
+       "d",
+       "Kein Widerrufsrecht, aber Umtausch per Gesetz in 14 Tagen"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lies Regel 4. Gilt der Widerruf auch im Laden?",
+     "hint": "Der Widerruf aus Regel 2 gilt für Online-Käufe.",
+     "explain": "Für Käufe im Laden gibt es kein gesetzliches Widerrufsrecht. Ein Umtausch ist ein freiwilliges Angebot des Ladens.",
+     "sources": [
+      "vzWiderruf",
+      "bgb312g"
+     ]
+    }
+   ],
+   "digit": "1",
+   "clue": "Das 4. Zeichen: Wie viele Tage hast du für einen Widerruf nach einem Online-Kauf? Nimm die erste Ziffer.",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lies Regel 2 noch einmal.",
+   "clueWrong": {
+    "4": "Nimm die erste Ziffer, nicht die letzte.",
+    "3": "30 Tage gelten nicht. Lies Regel 2."
+   },
+   "remember": "Trag das Widerrufsdatum in deinen Kalender ein, sobald das Paket da ist. Rechne vor jedem Vertrag die Gesamtkosten aus.",
+   "teacherNote": "Fragen Sie nicht, wer selbst online bestellt oder welchen Handyvertrag jemand hat. Zusatzfrage: Ein Vertrag über 12 Monate kostet 22 € im Monat ohne Anschlusspreis. Was kostet er in 12 Monaten, und was kosten 12 Monate des Vertrags von Jonas? (264 € und 258 €: Der kurze Vertrag kostet 6 € mehr, bindet aber nur 12 Monate.)",
+   "teacherDetail": "Widerruf: 14 Tage (§ 355 Abs. 2 BGB), Beginn mit Erhalt der Ware (§ 356 Abs. 2 Nr. 1 a BGB), der Tag des Erhalts zählt nicht mit (§ 187 Abs. 1 BGB). Endet die Frist an einem Samstag, Sonntag oder Feiertag, endet sie erst am nächsten Werktag (Verbraucherzentrale, Stand 13. August 2026). Alle Daten in dieser Lektion sind Werktage. Ein Widerrufsrecht gibt es bei Fernabsatz und bei Verträgen außerhalb von Geschäftsräumen (§ 312g Abs. 1 BGB); für Käufe im Laden nicht, ein Umtausch ist dort Kulanz. Gewährleistung bei Mängeln gilt unabhängig vom Ort des Kaufs. Handyvertrag: Die erste Laufzeit darf höchstens 24 Monate sein; der Anbieter muss auch einen Vertrag mit höchstens 12 Monaten anbieten; nach der ersten Laufzeit ist der Vertrag mit einem Monat Frist kündbar (§ 56 Abs. 1 und 3 TKG). Die Klauseln im Dokument sind erfunden.",
+   "discuss": [
+    "Woran erkennst du, wie lange dich ein Vertrag bindet?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Warum fühlt sich später zahlen oft nicht wie Geld ausgeben an?",
+  "Wann ist ein Ratenkauf eine vernünftige Wahl, wann nicht? Wo gibt es keine eindeutige Antwort?",
+  "Was prüfst du, bevor du einen Vertrag unterschreibst?"
+ ],
+ "plan": {
+  "intro": "Wähle eine Sache. Setze einen Zeitpunkt.",
+  "when": [
+   "ich einen Vertrag unterschreiben soll",
+   "ich etwas auf Raten kaufen will",
+   "ich Rechnungen nicht mehr zahlen kann"
+  ],
+  "then": [
+   "lese ich zuerst Probezeit, Vergütung und Laufzeit",
+   "rechne ich zuerst den Gesamtpreis aus",
+   "gehe ich zu einer Schuldnerberatung"
+  ],
+  "within": [
+   "einem Tag",
+   "einer Woche",
+   "zwei Wochen"
+  ]
+ },
+ "slip": {
+  "title": "Mein Überblick",
+  "intro": "Das ist deins. Du musst es niemandem zeigen.",
+  "fields": [
+   {
+    "label": "Meine Krankenkasse heißt:",
+    "lines": 1
+   },
+   {
+    "label": "Ich kenne meine Probezeit und meine Vergütung:",
+    "hint": "ja / nein / ab jetzt (einkreisen)",
+    "lines": 0
+   },
+   {
+    "label": "Meine Datenkopie der Schufa habe ich angefordert:",
+    "hint": "ja / nein / mache ich (einkreisen)",
+    "lines": 0
+   },
+   {
+    "label": "Eine Frage an jemanden, dem ich vertraue:",
+    "lines": 2
+   }
+  ],
+  "footer": "Hilfe bei Schulden: Schuldnerberatung, zum Beispiel kostenlos bei der Verbraucherzentrale NRW (verbraucherzentrale.nrw)."
+ },
+ "teacher": {
+  "level": "Berufskolleg NRW, Fachklassen des dualen Systems",
+  "audience": [
+   "Für Berufskollegs in NRW, Fachklassen des dualen Systems: Auszubildende von etwa 16 bis 22 Jahren. Passt zu Wirtschafts- und Betriebslehre. Vier Situationen: Ausbildungsvertrag, erste Abrechnung, Raten und Schufa, Online-Kauf und Handyvertrag.",
+   "Die Regeln kommen aus Gesetzen (gesetze-im-internet.de), von amtlichen Stellen und von der Verbraucherzentrale, geprüft am 11. Dezember 2026. Alle Personen, Firmen, Verträge, Chats, die E-Mail, die Abrechnung und die Datenkopie sind erfunden.",
+   "Das ist eine deutsche Demofassung. Sie ist noch nicht in einer Klasse getestet und nicht öffentlich. Eine deutsche Lehrkraft prüft Sprache und Didaktik noch."
+  ],
+  "goal": "1. Die Lernenden prüfen einen Ausbildungsvertrag: Probezeit, Mindestvergütung und Kündigung in der Probezeit. 2. Sie lesen eine Entgeltabrechnung (brutto, Abzüge, netto), nennen die Zweige der Sozialversicherung und wissen, dass sie in der Ausbildung selbst Mitglied einer Krankenkasse sind. 3. Sie berechnen den Aufpreis eines Ratenkaufs, finden einen falschen Eintrag in einer Datenkopie und kennen die kostenlose Schuldnerberatung. 4. Sie berechnen die Gesamtkosten eines Handyvertrags, bestimmen das Ende der Widerrufsfrist und wissen, dass es beim Kauf im Laden kein gesetzliches Widerrufsrecht gibt. Bezug: Bildungspläne Wirtschafts- und Betriebslehre für die Fachklassen des dualen Systems (RdErl. vom 31.07.2023), Anforderungssituationen 2, 4 und 6.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Start im Plenum",
+    "text": "Die Gruppen nehmen schon Handy oder Laptop. Stellen Sie ein oder zwei offene Fragen, etwa: Was steht in einem Ausbildungsvertrag? Fragen Sie nicht nach eigenen Erfahrungen. Dauert die Anmeldung bei Minute 4 noch? Dann lassen Sie diesen Start weg."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Erklären und einloggen",
+    "text": "Stellen Sie den Link vorher in den Lernkanal oder zeigen Sie den QR-Code. Sagen Sie: Personen, Firmen und Dokumente sind erfunden, die Regeln sind echt. Gruppen von 2 oder 3 an einem Bildschirm: eine Person liest vor, eine tippt. Wechsel je Raum. Keine Anmeldung, keine Daten."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Jede Gruppe beantwortet vier Fragen und eine Kontrollfrage zu einem anderen Thema, bevor der Timer startet. Geben Sie keine Hinweise."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Starten Sie den Timer. Die Gruppen spielen vier Räume und schreiben jede Ziffer auf. Ist eine Gruppe langsam? Zeigen Sie auf die Regel, nicht auf die Antwort. Schnelle Gruppen bekommen die Zusatzfrage."
+   },
+   {
+    "at": 28,
+    "title": "Stopp",
+    "text": "Bei Minute 28 stoppen alle, auch wer noch nicht fertig ist. Lesen Sie den Code nicht vor: Alle tippen auf Wir stoppen und dann auf Zum Endcheck. Nennen Sie immer die Hilfe: Schuldnerberatung, zum Beispiel kostenlos bei der Verbraucherzentrale NRW."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Endcheck",
+    "text": "Die andere Form: vier Fragen zu denselben Regeln und eine Kontrollfrage. Danach sieht jede Gruppe, was sie vorher und nachher richtig hatte."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Nachbesprechung",
+    "text": "Fragen Sie, welcher Raum am schwierigsten war, und beginnen Sie dort. Nutzen Sie die Fragen der Nachbesprechung. Wo gibt es keine eindeutige Antwort, etwa beim Ratenkauf? Fragen Sie nicht nach eigenen Erfahrungen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mein Überblick",
+    "text": "Jede Person wählt einen eigenen Plan oder füllt den Zettel aus. Niemand muss etwas vorlesen. Stellen Sie danach die Schlussfrage."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Für eine Anmeldung oder ein Gespräch, das länger dauert. Der Escape endet immer bei Minute 28."
+   }
+  ],
+  "materials": [
+   "ein Handy oder Laptop je Gruppe",
+   "Stift und Papier für die Ziffern",
+   "Beamer oder digitale Tafel für den Timer",
+   "1 Zettel „Mein Überblick“ je Person (vorher drucken, wenn Sie ihn nutzen)"
+  ],
+  "tip": "Nach zwei falschen Antworten sperrt die Lektion kurz die Antworten: Sie schickt die Gruppe zurück zum Text und zeigt die richtige Antwort erst nach 8 Sekunden. Das zählt nicht als „beim ersten Versuch richtig“. Sagen Sie: Genau lesen geht schneller.",
+  "care": [
+   "Geld ist ein sensibles Thema. Manche Lernende oder ihre Familien haben Schulden. Fragen Sie nicht nach eigenen Erfahrungen, nach dem eigenen Lohn oder nach dem Geld zu Hause. Sprechen Sie nur über die Figuren.",
+   "Erzählt jemand von Schulden? Sagen Sie: Danke, dass du das sagst, wir sprechen gleich allein darüber. Verweisen Sie auf Klassenleitung, Schulsozialarbeit oder eine Schuldnerberatung. Bei Dringendem, etwa einer drohenden Stromsperre, beziehen Sie sofort die Schulsozialarbeit ein.",
+   "Nicht alle in der Klasse sind schon 18, und nicht alle haben schon einen Ausbildungsvertrag. Fragen Sie nicht, wer schon unterschrieben hat.",
+   "Alle Firmen und Dokumente sind erfunden. Nennen Sie keine echte Bank, keinen echten Shop und keinen echten Betrieb als schlechtes Beispiel. Ratenkauf und Dispo sind keine moralischen Fragen: Fragen Sie lieber, was zur eigenen Lage passt (Beutelsbacher Konsens)."
+  ],
+  "faq": [
+   {
+    "q": "Müssen die Lernenden ein Konto anlegen?",
+    "a": "Nein. Kein Konto, keine Anmeldung, keine Namen."
+   },
+   {
+    "q": "Werden Daten gesendet?",
+    "a": "Nein. Diese Fassung sendet nichts: keine Antworten und keine Rückmeldungen. Die Seite setzt keine Cookies und lädt keine Skripte von Dritten. Der Fortschritt einer Gruppe bleibt nur im Browser des Geräts."
+   },
+   {
+    "q": "Sind die Beträge aktuell?",
+    "a": "Jeder Betrag hat eine Quelle mit Datum (geprüft am 11. Dezember 2026). Die Mindestvergütung gilt für Ausbildungen mit Beginn 2027. Prüfen Sie nach dem 31. August 2027 alles neu."
+   },
+   {
+    "q": "Warum stehen auf der Abrechnung keine Beitragssätze?",
+    "a": "Die Abzüge sind erfundene, gerundete Beispielwerte. Echte Beiträge hängen unter anderem vom Zusatzbeitrag der Krankenkasse ab. Die Lektion übt das Lesen: brutto, Abzüge, netto."
+   },
+   {
+    "q": "Passt die Lektion zum Lehrplan?",
+    "a": "Ja, zu Wirtschafts- und Betriebslehre in den Fachklassen des dualen Systems (Bildungspläne 2023, RdErl. vom 31.07.2023): Anforderungssituation 2 (Kaufvertrag), 4 (Ausbildungsvertrag, Lohn- und Gehaltsabrechnung, Sozialversicherung) und 6 (Verschuldung beim Ratenkreditkauf). Gelesen in den Plänen der Fachbereiche Gestaltung (Heft 41586) und Gesundheit/Erziehung und Soziales (Heft 41566)."
+   },
+   {
+    "q": "Warum nennt die Lektion die Schufa und die Verbraucherzentrale?",
+    "a": "Das sind echte Auskunfts- und Hilfestellen. Alle Firmen in den Dokumenten sind erfunden."
+   },
+   {
+    "q": "Warum eine Kontrollfrage zu Wahlen oder zum Ausweis?",
+    "a": "Sie misst, wie viel eine Gruppe rät, unabhängig vom Lernstoff. Wahlalter bei der Bundestagswahl: 18 (Bundeswahlleiterin). Ausweispflicht für Deutsche: ab 16 (§ 1 PAuswG)."
+   },
+   {
+    "q": "Wer hat die Lektion gemacht?",
+    "a": "Das Projekt Escape 18. Kostenlos, ohne Werbung und ohne Sponsoren. Teile wurden mit KI erstellt. Die Prüfung durch eine deutsche Lehrkraft steht noch aus."
+   }
+  ],
+  "closing": "Welche Sache prüfst du vor deiner nächsten Unterschrift?",
+  "answers": {
+   "head": [
+    "Raum",
+    "Frage",
+    "Richtige Antwort"
+   ],
+   "rows": [
+    [
+     "1",
+     "Was nicht erlaubt ist",
+     "Die Probezeit von 6 Monaten"
+    ],
+    [
+     "1",
+     "Über der Mindestvergütung",
+     "36 €"
+    ],
+    [
+     "1",
+     "Kündigen in der Probezeit",
+     "Mit einem Brief mit Unterschrift, ohne Frist"
+    ],
+    [
+     "1",
+     "**Ziffer**",
+     "**4** (Probezeit höchstens 4 Monate)"
+    ],
+    [
+     "2",
+     "Was ausgezahlt wird",
+     "671 €"
+    ],
+    [
+     "2",
+     "Keine Sozialversicherung",
+     "Die Lohnsteuer"
+    ],
+    [
+     "2",
+     "Krankenversichert in der Ausbildung",
+     "Als eigenes Mitglied einer Krankenkasse ihrer Wahl"
+    ],
+    [
+     "2",
+     "**Ziffer**",
+     "**2** (Krankenkasse spätestens nach 2 Wochen nennen)"
+    ],
+    [
+     "3",
+     "Aufpreis bei Raten",
+     "60 €"
+    ],
+    [
+     "3",
+     "Falscher Eintrag",
+     "Der Kredit über 2.000 € bei Kreditwerk"
+    ],
+    [
+     "3",
+     "Kostenlose Hilfe bei Schulden",
+     "Bei der Schuldnerberatung der Verbraucherzentrale"
+    ],
+    [
+     "3",
+     "**Ziffer**",
+     "**0** (die Datenkopie kostet 0 €)"
+    ],
+    [
+     "4",
+     "Gesamtkosten Handyvertrag",
+     "486 €"
+    ],
+    [
+     "4",
+     "Letzter Tag für den Widerruf",
+     "Bis Donnerstag, 16. Dezember 2027"
+    ],
+    [
+     "4",
+     "Kauf im Laden",
+     "Kein Widerrufsrecht, nur einen freiwilligen Umtausch"
+    ],
+    [
+     "4",
+     "**Ziffer**",
+     "**1** (14 Tage, erste Ziffer)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**4201**"
+    ]
+   ],
+   "after": "Start- und Endcheck, Form A: A1 Höchstens 4 Monate; A2 Netto 710 €; A3 Sie ist kostenlos; A4 Bis Montag, 15. Februar 2027; XA Ab 18 Jahren. Form B: B1 Höchstens 4 Monate; B2 Netto 790 €; B3 Ich fordere die kostenlose Datenkopie an; B4 Bis Mittwoch, 17. März 2027; XB Ab 16 Jahren.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "bbig17": {
+   "name": "BBiG § 17, Vergütungsanspruch und Mindestvergütung",
+   "url": "https://www.gesetze-im-internet.de/bbig_2005/__17.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "bbig20": {
+   "name": "BBiG § 20, Probezeit",
+   "url": "https://www.gesetze-im-internet.de/bbig_2005/__20.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "bbig22": {
+   "name": "BBiG § 22, Kündigung",
+   "url": "https://www.gesetze-im-internet.de/bbig_2005/__22.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "mindVerg2027": {
+   "name": "Bekanntmachung zur Mindestvergütung 2027 (BGBl. 2026 I Nr. 287, 30. September 2026)",
+   "url": "https://www.gesetze-im-internet.de/bbimindvergfbek_2027/BJNR11F0A0026.html",
+   "checked": "2026-12-11",
+   "until": "Gilt für Ausbildungen mit Beginn 2027; vor dem 1. Januar 2028 die Werte für 2028 prüfen"
+  },
+  "bibbMindVerg": {
+   "name": "BIBB, Pressemitteilung 31/2026: Mindestausbildungsvergütung 2027 (7. Oktober 2026)",
+   "url": "https://www.bibb.de/de/pressemitteilung_229684.php",
+   "checked": "2026-12-11",
+   "until": "Vor dem 1. Januar 2028 neu prüfen"
+  },
+  "burlg3": {
+   "name": "BUrlG § 3, Dauer des Urlaubs",
+   "url": "https://www.gesetze-im-internet.de/burlg/__3.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "bmasSv": {
+   "name": "BMAS, Sozialversicherung (Seite vom 14. Januar 2021)",
+   "url": "https://www.bmas.de/DE/Soziales/Sozialversicherung/sozialversicherung-art.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "sgb5_5": {
+   "name": "SGB V § 5, Versicherungspflicht",
+   "url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "sgb5_10": {
+   "name": "SGB V § 10, Familienversicherung",
+   "url": "https://www.gesetze-im-internet.de/sgb_5/__10.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "sgb5_175": {
+   "name": "SGB V § 175, Ausübung des Wahlrechts",
+   "url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "sgb4_20": {
+   "name": "SGB IV § 20, Aufbringung der Mittel (325 € bei Auszubildenden)",
+   "url": "https://www.gesetze-im-internet.de/sgb_4/__20.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "bmgZusatz": {
+   "name": "BMG, Pressemitteilung: durchschnittlicher Zusatzbeitragssatz 2027 (30. Oktober 2026)",
+   "url": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt.html",
+   "checked": "2026-12-11",
+   "until": "Gilt für 2027"
+  },
+  "gkvListe": {
+   "name": "GKV-Spitzenverband, Krankenkassenliste (Stand 11. Dezember 2026)",
+   "url": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
+   "checked": "2026-12-11",
+   "until": "Wird laufend aktualisiert"
+  },
+  "vzAuskunft": {
+   "name": "Verbraucherzentrale, So verlangen Sie Auskunft bei Schufa und Co. (Stand 12. November 2026)",
+   "url": "https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/so-verlangen-sie-auskunft-bei-schufa-co-12756",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "vzSchufa": {
+   "name": "Verbraucherzentrale, Was tun bei einem Schufa-Eintrag? (Stand 16. März 2026)",
+   "url": "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/kredit-schulden-insolvenz/was-tun-bei-einem-SCHUFAeintrag-53209",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "vzNrwSchulden": {
+   "name": "Verbraucherzentrale NRW, Verschuldung und Privatinsolvenz (Schuldner- und Insolvenzberatung)",
+   "url": "https://www.verbraucherzentrale.nrw/as-inso",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "bgb504a": {
+   "name": "BGB § 504a, Beratungspflicht bei Überziehung",
+   "url": "https://www.gesetze-im-internet.de/bgb/__504a.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "vzWiderruf": {
+   "name": "Verbraucherzentrale, Von Widerruf bis Umtausch (Stand 13. August 2026)",
+   "url": "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/von-widerruf-bis-umtausch-wenn-sie-mit-der-ware-nicht-zufrieden-sind-5117",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "bgb355": {
+   "name": "BGB § 355, Widerrufsrecht und Widerrufsfrist",
+   "url": "https://www.gesetze-im-internet.de/bgb/__355.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "bgb356": {
+   "name": "BGB § 356, Beginn der Widerrufsfrist",
+   "url": "https://www.gesetze-im-internet.de/bgb/__356.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "bgb187": {
+   "name": "BGB § 187, Beginn einer Frist",
+   "url": "https://www.gesetze-im-internet.de/bgb/__187.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "bgb312g": {
+   "name": "BGB § 312g, Widerrufsrecht bei Fernabsatz",
+   "url": "https://www.gesetze-im-internet.de/bgb/__312g.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "tkg56": {
+   "name": "TKG § 56, Vertragslaufzeit und Kündigung",
+   "url": "https://www.gesetze-im-internet.de/tkg_2021/__56.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "bundeswahlleiterin": {
+   "name": "Bundeswahlleiterin, Wahlalter (Stand 13. Februar 2023)",
+   "url": "https://www.bundeswahlleiterin.de/service/glossar/w/wahlalter.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "pauswg1": {
+   "name": "PAuswG § 1, Ausweispflicht",
+   "url": "https://www.gesetze-im-internet.de/pauswg/__1.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  }
+ },
+ "readAid": true,
+ "fast": {
+  "q": "Emre hat drei kleine Ratenkäufe offen und weiß nicht, wie er zahlen soll. Was tut er zuerst, und wo bekommt er Hilfe?",
+  "a": "Er rechnet alle offenen Raten zusammen. Dann sieht er, was er wirklich zahlen muss. Hilfe bekommt er bei einer Schuldnerberatung, zum Beispiel kostenlos bei der Verbraucherzentrale NRW."
+ }
+}
