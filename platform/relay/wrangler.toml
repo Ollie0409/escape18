@@ -1,0 +1,25 @@
+# Escape 18 class relay (Cloudflare Worker + SQLite-backed Durable Object per class).
+# Deploy only after Olivier's approval, with his Cloudflare access: see README.md.
+name = "escape18-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# No request logs: the teacher key travels in the /ws query string, and the relay keeps no frame or IP log.
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "CLASSES"
+class_name = "ClassRoom"
+
+# Free plan: Durable Objects must use the SQLite storage backend.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ClassRoom"]
+
+[vars]
+# Pages that may create classes and open sockets. An entry also matches the same origin with any port (localhost dev).
+ALLOWED_ORIGINS = "https://ollie0409.github.io,http://localhost,http://127.0.0.1"
+# Every class object is created in the EU jurisdiction. Empty = no jurisdiction (only for a quick local test).
+JURISDICTION = "eu"
