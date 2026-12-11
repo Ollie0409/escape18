@@ -81,23 +81,23 @@
    },
    {
     "id": "A4",
-    "prompt": "After block 1 you have far fewer credits than you wanted. When do you make an appointment with your study adviser?",
+    "prompt": "Your TER says: less than half of your credits after a block? Then see your study adviser straight away. After block 1 you have 6 of 15 credits. After block 2 you have 18 of 30. When do you make an appointment?",
     "options": [
      [
       "a",
-      "After the BSA in the summer"
+      "After block 2"
      ],
      [
       "b",
-      "After the last advice"
+      "After the BSA in the summer"
      ],
      [
       "c",
-      "After the resits"
+      "After block 3"
      ],
      [
       "d",
-      "After block 1, so now"
+      "After block 1"
      ]
     ],
     "correct": "d"
@@ -199,26 +199,26 @@
    },
    {
     "id": "B4",
-    "prompt": "Your first interim advice is bad. When do you talk to your study adviser?",
+    "prompt": "Your TER says: less than half of your credits after a block? Then see your study adviser straight away. After block 1 you have 8 of 15 credits. After block 2 you have 14 of 30. When do you make an appointment?",
     "options": [
      [
       "a",
-      "After that advice, so now"
+      "After block 1"
      ],
      [
       "b",
-      "After the last advice of the year"
+      "After block 2"
      ],
      [
       "c",
-      "After the BSA in the summer"
+      "After block 3"
      ],
      [
       "d",
-      "After the resits"
+      "After the BSA in the summer"
      ]
     ],
-    "correct": "a"
+    "correct": "b"
    },
    {
     "id": "XB",
@@ -440,8 +440,7 @@
      "short": "Short stay and a BSN",
      "type": "single",
      "docs": [],
-     "situ": "Ana's cousin Leo comes to Rotterdam for a summer course of 2 months. He wants a job there, so he needs a BSN.",
-     "prompt": "What does Leo do?",
+     "prompt": "Ana's cousin Leo comes for a summer course of 2 months. He needs a BSN for a job there. What does Leo do?",
      "options": [
       [
        "a",
@@ -561,7 +560,7 @@
     "lines": [
      [
       "r1",
-      "Do you only study here? Then you are not allowed to take Dutch basic insurance. You keep insurance from home or take private student insurance."
+      "Did you come to the Netherlands only to study? Then you are not allowed to take Dutch basic insurance. You keep insurance from home or take private student insurance."
      ],
      [
       "r2",
@@ -577,7 +576,7 @@
      ],
      [
       "r5",
-      "Must you be insured, but you are not? Then the CAK sends you a letter. You have 3 months to take insurance, or you get a fine."
+      "Must you be insured? Take out insurance as soon as possible. Until then, you pay your care costs yourself. The CAK also sends a letter: no insurance within 3 months means a fine."
      ]
     ]
    },
@@ -614,7 +613,7 @@
       "rule": "r3"
      },
      "retry": "Read rule 3. What changes when Ana gets a paid job?",
-     "hint": "Her EHIC was fine while she only studied.",
+     "hint": "While she only studied, she was insured from home.",
      "explain": "Ana now has a paid job in the Netherlands. So she must take Dutch basic insurance, and her EHIC is no longer enough.",
      "sources": [
       "eurIns",
@@ -628,8 +627,8 @@
      "docs": [
       "chat"
      ],
-     "situ": "Ana now has Dutch basic insurance. Ravi still only studies, with private student insurance. Ana and Ravi are over 18 and have a low income.",
-     "prompt": "Who can apply for healthcare allowance?",
+     "situ": "Ana and Ravi are both over 18 and have a low income.",
+     "prompt": "Ana has Dutch basic insurance, Ravi private student insurance. Who can apply for healthcare allowance?",
      "options": [
       [
        "a",
@@ -691,14 +690,15 @@
      },
      "retry": "Read rule 5. What happens after 3 months?",
      "hint": "Sara works, so she must be insured.",
-     "explain": "Sara works, so she must have Dutch insurance. If she is still uninsured 3 months after the CAK letter, she gets a fine.",
+     "explain": "Sara works, so she must take out Dutch insurance as soon as possible. If she is still uninsured 3 months after the CAK letter, she gets a fine.",
      "sources": [
+      "roNoIns",
       "gnNoIns"
      ]
     }
    ],
    "digit": "3",
-   "clue": "The 2nd digit: how many months do you have to take insurance after a letter from the CAK?",
+   "clue": "The 2nd digit: the CAK letter says that no insurance within how many months means a fine?",
    "clueFull": true,
    "clueDocs": [
     "rules"
@@ -708,9 +708,9 @@
     "5": "Those 5 days are for registering. Read rule 5.",
     "4": "Read rule 5 again. How many months?"
    },
-   "remember": "Only studying? Insurance from home or private. A paid job? Dutch basic insurance. Healthcare allowance needs Dutch insurance.",
+   "remember": "Only studying? Insurance from home or private. A paid job? Dutch basic insurance. Healthcare allowance needs Dutch insurance. Must you be insured? Do not wait for a letter.",
    "teacherNote": "Say: Ana, Ravi, Sara and the café are made up. Do not give advice on an insurer, and do not ask who is insured in which way. Question for discussion: what can go wrong if you start a job and keep only your EHIC?",
-   "teacherDetail": "Study in NL and EUR (Health insurance): students who only study may not take Dutch basic insurance. They stay insured at home (EU/EEA: often the EHIC, check with the insurer at home) or take private international student insurance (non-EU). With a paid job in the Netherlands, also part-time, Dutch basic insurance is compulsory and the EHIC is no longer valid. EUR says from the first day of work; government.nl gives people who come to live or work 4 months to take it out. So the lesson names no exact day. You must be registered with a municipality (BSN) before you can take it out. Internships: the rules for EU/EEA students changed on 1 September 2025 and the sources differ; refer to the SVB. Belastingdienst and government.nl (healthcare benefit): 18 or older, Dutch health insurance, income and assets below the limits; study-only international students cannot get it; apply in Mijn toeslagen after taking out the insurance; it is an advance, so report changes such as income on time. Government.nl (People with no health insurance): the CAK sends a letter; you then have 3 months to insure or to show that you need not, otherwise a fine; after 2 fines the CAK registers you with an insurer and withholds the premium for 12 months. The lesson names no fine amount, no premium and no healthcare allowance amount for 2027: not verified on a government page. Deductible (eigen risico): € 385 in 2026, € 400 in 2027.",
+   "teacherDetail": "Study in NL and EUR (Health insurance): students who only study may not take Dutch basic insurance. They stay insured at home (EU/EEA: often the EHIC, check with the insurer at home) or take private international student insurance (non-EU). With a paid job in the Netherlands, also part-time, Dutch basic insurance is compulsory and the EHIC is no longer valid. EUR says from the first day of work; government.nl gives people who come to live or work 4 months to take it out. So the lesson names no exact day. You must be registered with a municipality (BSN) before you can take it out. Internships: the rules for EU/EEA students changed on 1 September 2025 and the sources differ; refer to the SVB. Belastingdienst and government.nl (healthcare benefit): 18 or older, Dutch health insurance, income and assets below the limits; study-only international students cannot get it; apply in Mijn toeslagen after taking out the insurance; it is an advance, so report changes such as income on time. Rijksoverheid (Wat gebeurt er als ik niet verzekerd ben voor de zorgverzekering?, Dutch page): if you need care while uninsured, you pay the costs yourself; the CAK sends a letter; you then have 3 months to insure or to show that you need not, otherwise a fine; after 2 fines the CAK registers you with an insurer; who comes to work in the Netherlands registers with an insurer as soon as possible. Government.nl (People with no health insurance): after 2 fines the CAK withholds the premium for 12 months; no premium is charged for the past, but care received while uninsured is paid by yourself. The lesson names no fine amount, no premium and no healthcare allowance amount for 2027: not verified on a government page. Deductible (eigen risico): € 385 in 2026, € 400 in 2027.",
    "discuss": [
     "Where do you check which insurance fits your situation?"
    ]
@@ -806,18 +806,18 @@
       ],
       [
        "g5",
-       "Out: insurance and phone",
-       "€ 150"
+       "Out: health insurance and phone",
+       "€ 190"
       ],
       [
        "g6",
        "Out: groceries",
-       "€ 250"
+       "€ 230"
       ],
       [
        "g7",
        "Out: savings",
-       "€ 80"
+       "€ 60"
       ]
      ],
      "note": "Made-up amounts, except the basic grant.",
@@ -959,16 +959,17 @@
      ]
     }
    ],
-   "digit": "4",
-   "clue": "The 3rd digit: how many tens of euros per week does Ana have for going out?",
+   "digit": "2",
+   "clue": "The 3rd digit: how many hours more than the DUO minimum did Ana work in October?",
    "clueFull": true,
    "clueDocs": [
-    "budget"
+    "hours",
+    "rules"
    ],
-   "clueRetry": "Look at your answer about going out. How many times € 10 is that?",
+   "clueRetry": "Add up Ana's hours in October. Then read rule 1.",
    "clueWrong": {
-    "1": "That € 160 is per month. Work it out per week.",
-    "3": "Count again: € 1,200 minus € 1,040, divided by 4."
+    "1": "Add up the four weeks again.",
+    "3": "Add up the four weeks again."
    },
    "remember": "EU student with a job? Work at least 32 hours a month for DUO. Know per week what you can spend.",
    "teacherNote": "Say: Ana's hours and budget are made up; the DUO amounts are real (2027). Many first-year international students do not get student finance; do not assume it. Do not give advice on a bank or on borrowing. Question for discussion: how do you make sure you do not spend your whole budget in the introduction week?",
@@ -1117,8 +1118,7 @@
      "docs": [
       "ter"
      ],
-     "situ": "Imagine: at the end of the year Ravi has 36 of the 60 credits. He has a residence permit for study.",
-     "prompt": "What is true for Ravi, with the TER in this room?",
+     "prompt": "Ravi has a residence permit for study. At the end of the year he has 36 of 60 credits. What is true for him, with this TER?",
      "options": [
       [
        "a",
@@ -1196,16 +1196,16 @@
      ]
     }
    ],
-   "digit": "9",
-   "clue": "The 4th digit: how many credits is Ravi short of the BSA norm of 45?",
+   "digit": "6",
+   "clue": "The 4th digit: Ravi has 36 of 60 credits. How many credits is he above the minimum of the permit rule?",
    "clueFull": true,
    "clueDocs": [
-    "ter"
+    "rules"
    ],
-   "clueRetry": "Work out 45 minus 36.",
+   "clueRetry": "Read rule 2. What is 50 percent of 60?",
    "clueWrong": {
-    "6": "That is how far Ravi is above the permit rule. Look at the BSA norm of 45.",
-    "8": "Count again: 45 minus 36."
+    "9": "That is how far he is below the BSA norm of 45. This digit is about the permit rule.",
+    "3": "Half of 60 is 30. Count again."
    },
    "remember": "The BSA rules are in your own TER. Non-EU: at least half of your credits each year. Things going wrong? See your study adviser straight away.",
    "teacherNote": "Say: the TER and the norm of 45 credits are made up. The real norm differs per programme, even within one university; check your own TER. Do not ask who has which permit. Question for discussion: what would stop you from going to a study adviser?",
@@ -1261,12 +1261,12 @@
     "lines": 2
    }
   ],
-  "footer": "Help: the municipality (registration), DUO (student finance) and the Belastingdienst (allowance). Also the IND (permit) and your study adviser."
+  "footer": "Help: the municipality (registration), DUO (student finance) and the Belastingdienst (allowance). Also the IND (permit) and your study adviser. Scammed? Contact the police and the Fraudehelpdesk."
  },
  "teacher": {
   "level": "First-year international students (hbo and university)",
   "audience": [
-   "First-year international students in the Netherlands (hbo and university), in an introduction week such as the Eurekaweek or in the first weeks of classes. A student mentor or facilitator runs the lesson; no teacher is needed. It covers registering and a BSN, a fake landlord, health insurance and healthcare allowance, student finance and a budget, the BSA and, for non-EU students, the residence permit progress rule.",
+   "First-year international students in the Netherlands (hbo and university), in an introduction week such as the Eurekaweek or in the first weeks of classes. A student mentor or facilitator runs the lesson; no teacher is needed. Mentors use the mentor sheet (mentor.pdf with this lesson). It covers registering and a BSN, a fake landlord, health insurance and healthcare allowance, student finance and a budget, the BSA and, for non-EU students, the residence permit progress rule.",
    "The rules come from government.nl, the municipality of Rotterdam, Erasmus University Rotterdam, Study in NL, the Belastingdienst, DUO and the IND, checked on 11 December 2026. The people, the landlord, the café, the budget and the TER in room 4 are made up; the DUO amounts are real.",
    "The lesson is new, not yet tested and not public. It is meant for after the school pilot. Room 1 follows the steps in Rotterdam; other cities have their own steps."
   ],
@@ -1282,7 +1282,7 @@
     "from": 2,
     "to": 4,
     "title": "Explanation and logging in",
-    "text": "Before the session, only put the link in the group chat. Start the lesson in the room. Say: the people, the programme and most amounts are made up. The rules are real. Play in teams of 2 to 4 on one screen. Agree who reads out and who taps. Swap every room."
+    "text": "Before the session, only put the link in the group chat. Start the lesson in the room. Say: the people, the programme and most amounts are made up. The rules are real. Play in teams of 3 or 4 on one screen (2 is fine too). Agree who reads out and who taps. Swap every room."
    },
    {
     "from": 4,
@@ -1309,9 +1309,15 @@
    },
    {
     "from": 32,
+    "to": 34,
+    "title": "Tally",
+    "text": "Walk past the teams. The end screen shows right or wrong for each question, before and after. Tally questions 1, 2 and 4 on the tally sheet. No tally sheet? Then start the discussion at once."
+   },
+   {
+    "from": 34,
     "to": 39,
     "title": "Discussion",
-    "text": "Ask by show of hands: which team had 3 or 4 right in the start check? And in the end check? Ask which room was hardest and begin there. Do not ask about their own experiences."
+    "text": "Ask which room was hardest and begin there. Do not ask about their own experiences."
    },
    {
     "from": 39,
@@ -1327,7 +1333,7 @@
    }
   ],
   "materials": [
-   "a phone or laptop per team of 2 to 4",
+   "a phone or laptop per team of 3 or 4 (2 is fine too)",
    "pen and paper for the digits",
    "a screen or projector for the timer, if there is one",
    "1 slip \"My first month\" per student (printed beforehand, if you use it)"
@@ -1424,7 +1430,7 @@
     [
      "2",
      "**Digit**",
-     "**3** (3 months after the CAK letter)"
+     "**3** (no insurance within 3 months after the CAK letter means a fine)"
     ],
     [
      "3",
@@ -1444,7 +1450,7 @@
     [
      "3",
      "**Digit**",
-     "**4** (€ 40 a week is 4 tens)"
+     "**2** (34 hours is 2 more than the 32 of the work rule)"
     ],
     [
      "4",
@@ -1464,17 +1470,21 @@
     [
      "4",
      "**Digit**",
-     "**9** (45 minus 36 credits)"
+     "**6** (36 credits is 6 above 30, half of 60)"
     ],
     [
      "",
      "**Code**",
-     "**5349**"
+     "**5326**"
     ]
    ],
-   "after": "Start and end check form A: A1 On 28 August; A2 Dutch basic health insurance; A3 Yes, 40 hours is at least 32; A4 After block 1, so now. Form B: B1 On 15 September; B2 Dutch basic health insurance; B3 Yes, 36 hours is at least 32; B4 After that advice, so now.",
+   "after": "Start and end check form A: A1 On 28 August; A2 Dutch basic health insurance; A3 Yes, 40 hours is at least 32; A4 After block 1 (6 of 15 is less than half). Form B: B1 On 15 September; B2 Dutch basic health insurance; B3 Yes, 36 hours is at least 32; B4 After block 2 (8 of 15 is more than half, 14 of 30 is less).",
    "format": "text"
-  }
+  },
+  "noun": [
+   "student",
+   "students"
+  ]
  },
  "sources": {
   "eurHousing": {
@@ -1582,6 +1592,12 @@
   "eurProgress": {
    "name": "Erasmus University Rotterdam, Study progress monitoring",
    "url": "https://www.eur.nl/en/education/practical-matters/immigration/study-progress-monitoring",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "roNoIns": {
+   "name": "Rijksoverheid, Wat gebeurt er als ik niet verzekerd ben voor de zorgverzekering? (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/wat-gebeurt-er-als-ik-niet-verzekerd-ben-voor-de-zorgverzekering",
    "checked": "2026-12-11",
    "until": "Re-check in July 2027"
   }

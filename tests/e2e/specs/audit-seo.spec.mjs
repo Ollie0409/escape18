@@ -62,7 +62,9 @@ test('techniek-seo 8: every lesson page les/<slug>.html has absolute hreflang wi
     expect(tags, x.slug).toEqual(want);
     expect(h, x.slug).toContain('<link rel="canonical" href="' + url + '">');
   }
-  expect(fs.readdirSync(path.join(REPO, 'en')).filter(d => fs.existsSync(path.join(REPO, 'en', d, 'index.html'))).length).toBe(6);
+  // public English lesson pages; hidden noindex lessons (en/studentstart, 11 Dec 2026) have no les/ page and no hreflang
+  expect(fs.readdirSync(path.join(REPO, 'en')).filter(d => fs.existsSync(path.join(REPO, 'en', d, 'index.html'))
+    && !read('en/' + d + '/index.html').includes('<meta name="robots" content="noindex">')).length).toBe(6);
 });
 
 test('techniek-seo 14: sitemap lastmod is a real date, never newer than the last git commit of the file, and not the same everywhere', () => {
