@@ -3,7 +3,7 @@
 
 Dutch (default, outdir studentstart/): mentor.pdf, mentorkaart.pdf, scorebord.pdf, turflijst.pdf, organisatoren.pdf and kamers-op-papier.pdf
 (the paper backup rooms, body in studentstart_papier.py).
-English (--en, outdir en/studentstart/): mentor.pdf, mentorkaart.pdf, scorebord.pdf, turflijst.pdf and organisers.pdf, with the
+English (--en, outdir en/studentstart/): mentor.pdf, mentorkaart.pdf, scorebord.pdf, turflijst.pdf, organisers.pdf and rooms-on-paper.pdf, with the
 English lesson's own lock code.
 
 Facts come from tools/lesfabriek/src/lesdata/studentstart.json or en__studentstart.json (lesson, plan, answers, check forms). Fonts
@@ -29,7 +29,7 @@ NLURL = 'https://ollie0409.github.io/escape18/studentstart/'
 ENURL = 'https://ollie0409.github.io/escape18/en/studentstart/'
 URL = ENURL if EN else NLURL
 MENTORURL = URL + '#docent'
-PAPERURL = URL + 'kamers-op-papier.pdf'
+PAPERURL = URL + ('rooms-on-paper.pdf' if EN else 'kamers-op-papier.pdf')
 MAIL = 'olivierrunge@gmail.com'
 SITE = 'https://ollie0409.github.io/escape18/'
 VIDEOS = [(SITE + 'assets/video/lessen/studentstart/' + ('en/' if EN else '') + f) for f in ('mentorvideo.mp4', 'opbouwvideo.mp4', 'groepsvideo.mp4')]
@@ -234,7 +234,7 @@ def mentor_en():
 <p>An escape in four rooms. Teams read real kinds of texts (an advert, a chat, an email, a letter) and answer questions. Each room gives a digit; together they open a lock of four digits. The topics: a room and registration, health insurance and healthcare allowance, student finance and a budget, and the BSA and the permit rule with the study adviser.</p>
 <p class="small">The people, Kamerplein, the café, the budget and the TER are made up. The rules come from government.nl, the Rijksoverheid, Rotterdam, Erasmus University Rotterdam, Study in NL, the Belastingdienst, DUO and the IND. The DUO amounts are real. Room 1 follows the steps in Rotterdam. You do not teach: you start the lesson, keep the time and lead the discussion from the mentor screen.</p></div>''')
     P.append('<h2>Preparation in 5 steps</h2><ol class="steps">'
-             '<li><b>Print</b> this sheet, the mentor card, the scoreboard and the tally sheet. Bring pens and paper. If you can, play the lesson once yourself on your phone (the timer is 22 minutes).</li>'
+             '<li><b>Print</b> this sheet, the mentor card, the scoreboard and the tally sheet. Also print <b>Rooms on paper</b> (rooms-on-paper.pdf, pages 1 to 5, one set per team) as a backup. Bring pens. If you can, play the lesson once yourself on your phone (the timer is 22 minutes).</li>'
              f'<li><b>Open the mentor screen.</b> That is the lesson address with <b>#docent</b> after it ({e(MENTORURL)}). Open it on your phone or laptop; put it on a screen or projector if there is one. It also has <i>Projection mode</i>: large, with the code, the QR code and the timer.</li>'
              '<li><b>Choose Yes or No</b> at "Share this class\'s answers without names with Escape 18?" In doubt? The lesson says: choose No. Then tap <b>Start the lesson</b>. You see the class code, the short link and a QR code for the teams.</li>'
              '<li><b>Form teams</b> of 3 or 4 (2 is fine too), with a phone or laptop per team. Let each team choose a name and write it on the scoreboard. Before the session, only put the link in the group chat; start the lesson in the room.</li>'
@@ -273,7 +273,7 @@ def mentor_en():
              '<li><b>One phone fails:</b> the team joins another team; 2 to 4 per screen is fine.</li>'
              '<li><b>No or slow wifi:</b> use mobile data. Still logging in at minute 4? Skip the start with the whole group.</li>'
              '<li><b>A screen hangs:</b> reload with the same link and class code. The mentor screen keeps its class code and choice for 3 hours.</li>'
-             '<li><b>Nothing works:</b> print <i>Rooms on paper (students)</i> from the mentor screen beforehand (no answers, no code), or only do the discussion and the closing question.</li></ul></div>'
+             '<li><b>Nothing works:</b> play <i>Rooms on paper</i> (rooms-on-paper.pdf): pages 1 to 5 for the teams, page 6 for you only (answers and lock code). Walk around: on paper there is no tip. The start check and the end check are skipped.</li></ul></div>'
              '<div class="card"><h3>Help and referral</h3><p>Registration: your municipality. Student finance: DUO. Healthcare allowance: the Belastingdienst. Permit: the IND. Studies and the BSA: your study adviser; for worries a student counsellor or the international office. Scammed: the police and the Fraudehelpdesk.</p>'
              '<p class="small" style="margin-top:4px">About this lesson or found a mistake: ' + MAIL + '.</p></div></div>')
     P.append('<div class="card stop"><h3>Take care</h3><ul class="bul">'
@@ -288,7 +288,7 @@ def mentor_en():
     P.append(f'<div class="card sun"><h3>Lock code</h3><div class="code">{CODE}</div><p class="small">Do not read it out and do not show it. Teams write down the digits themselves. For questions, name the municipality, the Belastingdienst (healthcare allowance), DUO (student finance), the IND (permit) and the study adviser. The Dutch edition has its own code.</p></div>')
     P.append(f'<div class="card"><h3>Done early?</h3><p><b>Question:</b> {e(L["fast"]["q"])}</p><p><b>Answer:</b> {e(L["fast"]["a"])}</p></div>')
     names = ('Mentor video', 'Setup video', 'Group video')
-    P.append('<div class="card"><h3>Explainer videos</h3><ul class="bul">' + ''.join(f'<li>{n}: <a href="{u}">{u}</a></li>' for n, u in zip(names, VIDEOS)) + '</ul></div>')
+    P.append(f'<div class="card"><h3>Backup and explainer videos</h3><ul class="bul"><li>Rooms on paper: <a href="{PAPERURL}">{PAPERURL}</a></li>' + ''.join(f'<li>{n}: <a href="{u}">{u}</a></li>' for n, u in zip(names, VIDEOS)) + '</ul></div>')
     P.append(foot_en('New and not yet tested.'))
     return ''.join(P), 'A4', False
 
@@ -311,7 +311,7 @@ def kaart_en():
          '<li><b>4 BSA:</b> What would stop you from going to a study adviser?</li></ul></div>'
          '<div class="card stop"><h3>What you do not do</h3><ul class="bul"><li>Do not ask about their own experiences, money, nationality, permit or insurance. Talk about Ana and Ravi.</li><li>No advice on an insurer, a bank, a permit or a study choice.</li><li>Do not read out or show the lock code.</li></ul></div>'
          '<div class="card"><h3>Help</h3><p>Registration: your municipality. Student finance: DUO. Healthcare allowance: the Belastingdienst. Permit: the IND. Studies and the BSA: your study adviser. Worries: a student counsellor or the international office. Scammed: the police and the Fraudehelpdesk.</p></div>'
-         '<div class="card"><h3>Phone not working?</h3><p>Look along with another team, use mobile data, or reload the page with the same link. Nothing works: only do the discussion.</p></div>',
+         '<div class="card"><h3>Phone not working?</h3><p>Look along with another team, use mobile data, or reload the page with the same link. Nothing works: play Rooms on paper (rooms-on-paper.pdf, pages 1 to 5 for the teams, page 6 for you only).</p></div>',
          foot_en()]
     return ''.join(P), 'A5', False
 
@@ -354,7 +354,10 @@ def organisers_en():
     f = f'<div class="foot"><span>Educational material, not financial or legal advice. With support from the RSM Hummingbird Fund.</span><span><b>{URL}</b> · {MAIL}</span></div>'
     return h + body + f, 'A4', False
 
-DOCS_EN = {'mentor.pdf': mentor_en, 'mentorkaart.pdf': kaart_en, 'scorebord.pdf': scorebord_en, 'turflijst.pdf': turflijst_en, 'organisers.pdf': organisers_en}
+def papier_en():
+    return studentstart_papier.papier(L, 'en', dict(head=head, foot=foot_en, code=CODE))
+
+DOCS_EN = {'mentor.pdf': mentor_en, 'mentorkaart.pdf': kaart_en, 'scorebord.pdf': scorebord_en, 'turflijst.pdf': turflijst_en, 'organisers.pdf': organisers_en, 'rooms-on-paper.pdf': papier_en}
 
 
 def main(outdir):
@@ -368,7 +371,7 @@ def main(outdir):
             pg.set_content(doc, wait_until='load'); pg.evaluate('document.fonts.ready')
             pg.pdf(path=os.path.join(outdir, name), format='A5' if size == 'A5' else 'A4', landscape=land, print_background=True, tagged=True, outline=True,
                    margin={'top': '11mm' if size == 'A5' else '13mm', 'bottom': '15mm', 'left': '10mm' if size == 'A5' else '15mm', 'right': '10mm' if size == 'A5' else '15mm'})
-            if name == 'kamers-op-papier.pdf': studentstart_papier.check_pages(os.path.join(outdir, name), L, 'nl')
+            if name in ('kamers-op-papier.pdf', 'rooms-on-paper.pdf'): studentstart_papier.check_pages(os.path.join(outdir, name), L, 'en' if EN else 'nl')
             print(os.path.join(outdir, name))
         br.close()
 

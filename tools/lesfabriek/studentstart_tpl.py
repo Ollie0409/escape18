@@ -65,7 +65,7 @@ MAT = {
     'en': dict(up='../../', vid='assets/video/lessen/studentstart/en/', h='Mentor materials',
                lead="Print the sheets beforehand. The videos open in your browser's own video player, in a new tab.",
                docs=[('mentor.pdf', 'Mentor sheet'), ('mentorkaart.pdf', 'Mentor card'), ('scorebord.pdf', 'Scoreboard'), ('turflijst.pdf', 'Tally sheet'),
-                     ('organisers.pdf', 'Sheet for organisers')],
+                     ('rooms-on-paper.pdf', 'Rooms on paper (backup, page 6 for the mentor only)'), ('organisers.pdf', 'Sheet for organisers')],
                vids=[('mentorvideo.mp4', 'Mentor video'), ('opbouwvideo.mp4', 'Setup video'), ('groepsvideo.mp4', 'Group video')], hd='Sheets (pdf)', hv='Videos (mp4)'),
 }
 

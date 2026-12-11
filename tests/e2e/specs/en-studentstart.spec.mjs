@@ -89,3 +89,26 @@ test('en/studentstart: English mentor kit with the English code; the Dutch kit n
     expect(t, f).toContain('Your first month as a student');
   }
 });
+
+test('en/studentstart: Rooms on paper (backup PDF) with the mentor-only answer page, linked from the mentor screen', async ({ page }) => {
+  const pdf = (f, a, z) => execFileSync('pdftotext', ['-q', ...(a ? ['-f', String(a), '-l', String(z)] : []), REPO + '/' + PAGE + '/' + f, '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
+  const L = JSON.parse(fs.readFileSync(REPO + '/tools/lesfabriek/src/lesdata/en__studentstart.json', 'utf8'));
+  const n = L.rooms.length;
+  expect(execFileSync('pdfinfo', [REPO + '/' + PAGE + '/rooms-on-paper.pdf'], { encoding: 'utf8' })).toMatch(new RegExp('Pages:\\s+' + (n + 2)));
+  const student = pdf('rooms-on-paper.pdf', 1, n + 1), key = pdf('rooms-on-paper.pdf', n + 2, n + 2);
+  expect(student).toContain('Rooms on paper');
+  for (const R of L.rooms) {
+    expect(student, R.title).toContain(R.title);
+    for (const Q of R.questions) { expect(student, Q.prompt).toContain(Q.prompt); for (const o of Q.options || []) expect(student, o[1]).toContain(o[1]); }
+  }
+  expect(student).not.toContain('5326');
+  expect(student).not.toContain('DO NOT HAND OUT');
+  expect(key).toContain('DO NOT HAND OUT');
+  expect(key).toContain('5326');
+  for (const t of [student, key]) for (const bad of ['—', '–', '5431']) expect(t, bad).not.toContain(bad);
+  const m = pdf('mentor.pdf');
+  expect(m).toContain('rooms-on-paper.pdf');
+  expect(m).not.toContain('Rooms on paper (students)');
+  const t = await teacherStart(page, PAGE);
+  await expect(page.locator('#tmat a[href="rooms-on-paper.pdf"]')).toHaveCount(1);
+});
