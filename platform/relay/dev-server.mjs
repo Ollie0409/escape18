@@ -91,7 +91,8 @@ export function startDevServer(opts) {
   const socks = new Map(); // conn -> ws
   const route = makeRouter(core,
     (c, text) => { const ws = socks.get(c); if (ws && ws.readyState === 1) ws.send(text); },
-    (c) => { const ws = socks.get(c); socks.delete(c); if (ws) ws.close(1000, 'einde'); });
+    (c) => { const ws = socks.get(c); socks.delete(c); if (ws) ws.close(1000, 'einde'); },
+    { intervalMs: opts.teamIntervalMs });
   const staticOn = opts.static !== false;
 
   async function onCreate(req, res, origin) {
@@ -154,6 +155,7 @@ export function startDevServer(opts) {
         sweep: () => route(core.sweep()),
         close: () => new Promise((done) => {
           clearInterval(sweepT);
+          route.stop();
           for (const ws of wss.clients) ws.terminate();
           wss.close();
           server.close(() => done());

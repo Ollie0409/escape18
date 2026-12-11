@@ -264,6 +264,15 @@
 
     // Persistence for a Durable Object or a reloading local host: plain JSON, conns are not kept.
     function dump() { return clone({ v: 1, classes: classes }); }
+    // Partial dumps for hosts that persist per frame (relay/room.js): class level fields, and one team with its seq dedup list.
+    function dumpMeta(code) {
+      var C = classes[P.normCode(code)];
+      return C ? clone({ cls: C.cls, key: C.key, order: C.order, endedAt: C.endedAt, counter: C.counter }) : null;
+    }
+    function dumpTeam(code, id) {
+      var C = classes[P.normCode(code)];
+      return C && C.teams[id] ? clone({ team: C.teams[id], seqs: C.seqs[id] || [] }) : null;
+    }
     function load(obj) {
       if (!obj || obj.v !== 1 || !obj.classes) return false;
       classes = clone(obj.classes);
@@ -275,7 +284,7 @@
       createClass: createClass, connect: connect, receive: receive, disconnect: disconnect, sweep: sweep, exportClass: exportClass,
       conns: conns_, classOf: function (conn) { return conns[conn] ? conns[conn].code : null; },
       roleOf: function (conn) { return conns[conn] ? conns[conn].role : null; },
-      hasClass: function (code) { return !!classes[P.normCode(code)]; }, dump: dump, load: load
+      hasClass: function (code) { return !!classes[P.normCode(code)]; }, dump: dump, dumpMeta: dumpMeta, dumpTeam: dumpTeam, load: load
     };
   }
 
