@@ -1,0 +1,424 @@
+received,type,product,version,class,session,data,eid
+2026-12-16T09:00:00Z,start,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,{},syn1
+2026-12-16T09:00:00Z,check,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": false}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": true}]}",syn2
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 43, ""right"": true}",syn3
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 32, ""right"": true}",syn4
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 46, ""right"": true}",syn5
+2026-12-16T09:00:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""kaart"", ""sec"": 120}",syn6
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 38, ""right"": true}",syn7
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 36, ""right"": true}",syn8
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 27, ""right"": true}",syn9
+2026-12-16T09:00:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""deadlines"", ""sec"": 120}",syn10
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""eerstejaar"", ""q"": ""bsa"", ""choice"": [""c"", ""d""], ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 31, ""right"": true}",syn11
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""eerstejaar"", ""q"": ""lina1feb"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 30, ""right"": true}",syn12
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""eerstejaar"", ""q"": ""ravi"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 32, ""right"": true}",syn13
+2026-12-16T09:00:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""eerstejaar"", ""sec"": 120}",syn14
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""volgendestap"", ""q"": ""soort"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 56, ""right"": true}",syn15
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""volgendestap"", ""q"": ""dag"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 51, ""right"": true}",syn16
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""volgendestap"", ""q"": ""aanmelden"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 39, ""right"": true}",syn17
+2026-12-16T09:00:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""volgendestap"", ""sec"": 120}",syn18
+2026-12-16T09:01:00Z,start,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,{},syn19
+2026-12-16T09:01:00Z,check,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn20
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 36, ""right"": true}",syn21
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 29, ""right"": true}",syn22
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 40, ""right"": true}",syn23
+2026-12-16T09:01:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""kaart"", ""sec"": 120}",syn24
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 57, ""right"": true}",syn25
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 37, ""right"": true}",syn26
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 34, ""right"": true}",syn27
+2026-12-16T09:01:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""deadlines"", ""sec"": 120}",syn28
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""eerstejaar"", ""q"": ""bsa"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 5, ""right"": true}",syn29
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""eerstejaar"", ""q"": ""lina1feb"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 52, ""right"": true}",syn30
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""eerstejaar"", ""q"": ""ravi"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 60, ""right"": true}",syn31
+2026-12-16T09:01:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""eerstejaar"", ""sec"": 120}",syn32
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""volgendestap"", ""q"": ""soort"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 4, ""right"": true}",syn33
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""volgendestap"", ""q"": ""dag"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 47, ""right"": true}",syn34
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""volgendestap"", ""q"": ""aanmelden"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 52, ""right"": true}",syn35
+2026-12-16T09:01:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""volgendestap"", ""sec"": 120}",syn36
+2026-12-16T09:02:00Z,start,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,{},syn37
+2026-12-16T09:02:00Z,check,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn38
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 21, ""right"": true}",syn39
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 27, ""right"": true}",syn40
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 54, ""right"": true}",syn41
+2026-12-16T09:02:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""kaart"", ""sec"": 120}",syn42
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 49, ""right"": true}",syn43
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 51, ""right"": true}",syn44
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 29, ""right"": true}",syn45
+2026-12-16T09:02:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""deadlines"", ""sec"": 120}",syn46
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""eerstejaar"", ""q"": ""bsa"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 30, ""right"": true}",syn47
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""eerstejaar"", ""q"": ""lina1feb"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 54, ""right"": true}",syn48
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""eerstejaar"", ""q"": ""ravi"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 60, ""right"": true}",syn49
+2026-12-16T09:02:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""eerstejaar"", ""sec"": 120}",syn50
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""volgendestap"", ""q"": ""soort"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 57, ""right"": true}",syn51
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""volgendestap"", ""q"": ""dag"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 48, ""right"": true}",syn52
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""volgendestap"", ""q"": ""aanmelden"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 28, ""right"": true}",syn53
+2026-12-16T09:02:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""volgendestap"", ""sec"": 120}",syn54
+2026-12-16T09:03:00Z,start,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,{},syn55
+2026-12-16T09:03:00Z,check,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": false}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn56
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 20, ""right"": true}",syn57
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 45, ""right"": true}",syn58
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 46, ""right"": true}",syn59
+2026-12-16T09:03:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""kaart"", ""sec"": 120}",syn60
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 45, ""right"": true}",syn61
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 43, ""right"": true}",syn62
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 41, ""right"": true}",syn63
+2026-12-16T09:03:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""deadlines"", ""sec"": 120}",syn64
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""eerstejaar"", ""q"": ""bsa"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 7, ""right"": true}",syn65
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""eerstejaar"", ""q"": ""lina1feb"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 28, ""right"": true}",syn66
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""eerstejaar"", ""q"": ""ravi"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 54, ""right"": true}",syn67
+2026-12-16T09:03:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""eerstejaar"", ""sec"": 120}",syn68
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""volgendestap"", ""q"": ""soort"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 7, ""right"": true}",syn69
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""volgendestap"", ""q"": ""dag"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 30, ""right"": true}",syn70
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""volgendestap"", ""q"": ""aanmelden"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 47, ""right"": true}",syn71
+2026-12-16T09:03:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""volgendestap"", ""sec"": 120}",syn72
+2026-12-16T09:04:00Z,start,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,{},syn73
+2026-12-16T09:04:00Z,check,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn74
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 50, ""right"": true}",syn75
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 49, ""right"": true}",syn76
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 20, ""right"": true}",syn77
+2026-12-16T09:04:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""kaart"", ""sec"": 120}",syn78
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 31, ""right"": true}",syn79
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 45, ""right"": true}",syn80
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 55, ""right"": true}",syn81
+2026-12-16T09:04:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""deadlines"", ""sec"": 120}",syn82
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""eerstejaar"", ""q"": ""bsa"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 41, ""right"": true}",syn83
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""eerstejaar"", ""q"": ""lina1feb"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 24, ""right"": true}",syn84
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""eerstejaar"", ""q"": ""ravi"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 31, ""right"": true}",syn85
+2026-12-16T09:04:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""eerstejaar"", ""sec"": 120}",syn86
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""volgendestap"", ""q"": ""soort"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 34, ""right"": true}",syn87
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""volgendestap"", ""q"": ""dag"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 25, ""right"": true}",syn88
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""volgendestap"", ""q"": ""aanmelden"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 49, ""right"": true}",syn89
+2026-12-16T09:04:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""volgendestap"", ""sec"": 120}",syn90
+2026-12-16T09:05:00Z,start,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,{},syn91
+2026-12-16T09:05:00Z,check,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": true}]}",syn92
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 48, ""right"": true}",syn93
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 33, ""right"": true}",syn94
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 24, ""right"": true}",syn95
+2026-12-16T09:05:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""kaart"", ""sec"": 120}",syn96
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 56, ""right"": true}",syn97
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 34, ""right"": true}",syn98
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 39, ""right"": true}",syn99
+2026-12-16T09:05:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""deadlines"", ""sec"": 120}",syn100
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""eerstejaar"", ""q"": ""bsa"", ""choice"": [""c"", ""d""], ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 43, ""right"": true}",syn101
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""eerstejaar"", ""q"": ""lina1feb"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 41, ""right"": true}",syn102
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""eerstejaar"", ""q"": ""ravi"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 37, ""right"": true}",syn103
+2026-12-16T09:05:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""eerstejaar"", ""sec"": 120}",syn104
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""volgendestap"", ""q"": ""soort"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 4, ""right"": true}",syn105
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""volgendestap"", ""q"": ""dag"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 46, ""right"": true}",syn106
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""volgendestap"", ""q"": ""aanmelden"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 6, ""right"": true}",syn107
+2026-12-16T09:05:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""volgendestap"", ""sec"": 120}",syn108
+2026-12-16T09:06:00Z,start,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,{},syn109
+2026-12-16T09:06:00Z,check,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": false}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn110
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 15, ""right"": true}",syn111
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 47, ""right"": true}",syn112
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 17, ""right"": true}",syn113
+2026-12-16T09:06:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""kaart"", ""sec"": 120}",syn114
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 45, ""right"": true}",syn115
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 33, ""right"": true}",syn116
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 43, ""right"": true}",syn117
+2026-12-16T09:06:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""deadlines"", ""sec"": 120}",syn118
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""eerstejaar"", ""q"": ""bsa"", ""choice"": [""c"", ""d""], ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 48, ""right"": true}",syn119
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""eerstejaar"", ""q"": ""lina1feb"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 40, ""right"": true}",syn120
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""eerstejaar"", ""q"": ""ravi"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 31, ""right"": true}",syn121
+2026-12-16T09:06:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""eerstejaar"", ""sec"": 120}",syn122
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""volgendestap"", ""q"": ""soort"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 50, ""right"": true}",syn123
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""volgendestap"", ""q"": ""dag"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 48, ""right"": true}",syn124
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""volgendestap"", ""q"": ""aanmelden"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 34, ""right"": true}",syn125
+2026-12-16T09:06:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""volgendestap"", ""sec"": 120}",syn126
+2026-12-16T09:07:00Z,start,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,{},syn127
+2026-12-16T09:07:00Z,check,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn128
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 44, ""right"": true}",syn129
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 35, ""right"": true}",syn130
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 25, ""right"": true}",syn131
+2026-12-16T09:07:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""kaart"", ""sec"": 120}",syn132
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 54, ""right"": true}",syn133
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 46, ""right"": true}",syn134
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 52, ""right"": true}",syn135
+2026-12-16T09:07:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""deadlines"", ""sec"": 120}",syn136
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""eerstejaar"", ""q"": ""bsa"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 6, ""right"": true}",syn137
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""eerstejaar"", ""q"": ""lina1feb"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 49, ""right"": true}",syn138
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""eerstejaar"", ""q"": ""ravi"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 7, ""right"": true}",syn139
+2026-12-16T09:07:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""eerstejaar"", ""sec"": 120}",syn140
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""volgendestap"", ""q"": ""soort"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 32, ""right"": true}",syn141
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""volgendestap"", ""q"": ""dag"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 33, ""right"": true}",syn142
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""volgendestap"", ""q"": ""aanmelden"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 45, ""right"": true}",syn143
+2026-12-16T09:07:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""volgendestap"", ""sec"": 120}",syn144
+2026-12-16T09:08:00Z,start,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,{},syn145
+2026-12-16T09:08:00Z,check,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn146
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 38, ""right"": true}",syn147
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 56, ""right"": true}",syn148
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 33, ""right"": true}",syn149
+2026-12-16T09:08:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""kaart"", ""sec"": 120}",syn150
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 28, ""right"": true}",syn151
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 40, ""right"": true}",syn152
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 28, ""right"": true}",syn153
+2026-12-16T09:08:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""deadlines"", ""sec"": 120}",syn154
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""eerstejaar"", ""q"": ""bsa"", ""choice"": [""c"", ""d""], ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 48, ""right"": true}",syn155
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""eerstejaar"", ""q"": ""lina1feb"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 53, ""right"": true}",syn156
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""eerstejaar"", ""q"": ""ravi"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 52, ""right"": true}",syn157
+2026-12-16T09:08:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""eerstejaar"", ""sec"": 120}",syn158
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""volgendestap"", ""q"": ""soort"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 46, ""right"": true}",syn159
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""volgendestap"", ""q"": ""dag"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 51, ""right"": true}",syn160
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""volgendestap"", ""q"": ""aanmelden"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 59, ""right"": true}",syn161
+2026-12-16T09:08:00Z,room,escape18-route-18,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""volgendestap"", ""sec"": 120}",syn162
+2026-12-16T09:00:00Z,start,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-0,{},syn163
+2026-12-16T09:00:00Z,check,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-0,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": false}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": true}]}",syn164
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-0,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 18, ""right"": true}",syn165
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-0,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 42, ""right"": true}",syn166
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-0,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 59, ""right"": true}",syn167
+2026-12-16T09:00:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-0,"{""room"": ""kaart"", ""sec"": 120}",syn168
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-0,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 38, ""right"": true}",syn169
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-0,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 59, ""right"": true}",syn170
+2026-12-16T09:00:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-0,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 60, ""right"": true}",syn171
+2026-12-16T09:00:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-0,"{""room"": ""deadlines"", ""sec"": 120}",syn172
+2026-12-16T09:01:00Z,start,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-1,{},syn173
+2026-12-16T09:01:00Z,check,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-1,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn174
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-1,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 28, ""right"": true}",syn175
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-1,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 39, ""right"": true}",syn176
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-1,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 30, ""right"": true}",syn177
+2026-12-16T09:01:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-1,"{""room"": ""kaart"", ""sec"": 120}",syn178
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-1,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 24, ""right"": true}",syn179
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-1,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 26, ""right"": true}",syn180
+2026-12-16T09:01:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-1,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 54, ""right"": true}",syn181
+2026-12-16T09:01:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-1,"{""room"": ""deadlines"", ""sec"": 120}",syn182
+2026-12-16T09:02:00Z,start,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-2,{},syn183
+2026-12-16T09:02:00Z,check,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-2,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn184
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-2,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 44, ""right"": true}",syn185
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-2,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 51, ""right"": true}",syn186
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-2,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 32, ""right"": true}",syn187
+2026-12-16T09:02:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-2,"{""room"": ""kaart"", ""sec"": 120}",syn188
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-2,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 35, ""right"": true}",syn189
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-2,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 47, ""right"": true}",syn190
+2026-12-16T09:02:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-2,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 32, ""right"": true}",syn191
+2026-12-16T09:02:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-2,"{""room"": ""deadlines"", ""sec"": 120}",syn192
+2026-12-16T09:03:00Z,start,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-3,{},syn193
+2026-12-16T09:03:00Z,check,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-3,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": false}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn194
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-3,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 36, ""right"": true}",syn195
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-3,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 55, ""right"": true}",syn196
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-3,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 43, ""right"": true}",syn197
+2026-12-16T09:03:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-3,"{""room"": ""kaart"", ""sec"": 120}",syn198
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-3,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 24, ""right"": true}",syn199
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-3,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 29, ""right"": true}",syn200
+2026-12-16T09:03:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-3,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 25, ""right"": true}",syn201
+2026-12-16T09:03:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-3,"{""room"": ""deadlines"", ""sec"": 120}",syn202
+2026-12-16T09:04:00Z,start,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-4,{},syn203
+2026-12-16T09:04:00Z,check,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-4,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn204
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-4,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 31, ""right"": true}",syn205
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-4,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 33, ""right"": true}",syn206
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-4,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 24, ""right"": true}",syn207
+2026-12-16T09:04:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-4,"{""room"": ""kaart"", ""sec"": 120}",syn208
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-4,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 24, ""right"": true}",syn209
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-4,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 20, ""right"": true}",syn210
+2026-12-16T09:04:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-4,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 32, ""right"": true}",syn211
+2026-12-16T09:04:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-4,"{""room"": ""deadlines"", ""sec"": 120}",syn212
+2026-12-16T09:05:00Z,start,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-5,{},syn213
+2026-12-16T09:05:00Z,check,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-5,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": true}]}",syn214
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-5,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 33, ""right"": true}",syn215
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-5,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 35, ""right"": true}",syn216
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-5,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 24, ""right"": true}",syn217
+2026-12-16T09:05:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-5,"{""room"": ""kaart"", ""sec"": 120}",syn218
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-5,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 60, ""right"": true}",syn219
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-5,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 57, ""right"": true}",syn220
+2026-12-16T09:05:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-5,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 55, ""right"": true}",syn221
+2026-12-16T09:05:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-5,"{""room"": ""deadlines"", ""sec"": 120}",syn222
+2026-12-16T09:06:00Z,start,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-6,{},syn223
+2026-12-16T09:06:00Z,check,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-6,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": false}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn224
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-6,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 35, ""right"": true}",syn225
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-6,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 18, ""right"": true}",syn226
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-6,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 30, ""right"": true}",syn227
+2026-12-16T09:06:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-6,"{""room"": ""kaart"", ""sec"": 120}",syn228
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-6,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 55, ""right"": true}",syn229
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-6,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 57, ""right"": true}",syn230
+2026-12-16T09:06:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-6,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 53, ""right"": true}",syn231
+2026-12-16T09:06:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-6,"{""room"": ""deadlines"", ""sec"": 120}",syn232
+2026-12-16T09:07:00Z,start,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-7,{},syn233
+2026-12-16T09:07:00Z,check,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-7,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn234
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-7,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 36, ""right"": true}",syn235
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-7,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 33, ""right"": true}",syn236
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-7,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 29, ""right"": true}",syn237
+2026-12-16T09:07:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-7,"{""room"": ""kaart"", ""sec"": 120}",syn238
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-7,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 38, ""right"": true}",syn239
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-7,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 43, ""right"": true}",syn240
+2026-12-16T09:07:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-7,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 22, ""right"": true}",syn241
+2026-12-16T09:07:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-7,"{""room"": ""deadlines"", ""sec"": 120}",syn242
+2026-12-16T09:08:00Z,start,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-8,{},syn243
+2026-12-16T09:08:00Z,check,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-8,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn244
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-8,"{""room"": ""kaart"", ""q"": ""havo"", ""choice"": [""a"", ""c"", ""e""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 24, ""right"": true}",syn245
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-8,"{""room"": ""kaart"", ""q"": ""vwo"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 33, ""right"": true}",syn246
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-8,"{""room"": ""kaart"", ""q"": ""propedeuse"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 34, ""right"": true}",syn247
+2026-12-16T09:08:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-8,"{""room"": ""kaart"", ""sec"": 120}",syn248
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-8,"{""room"": ""deadlines"", ""q"": ""fixus"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 32, ""right"": true}",syn249
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-8,"{""room"": ""deadlines"", ""q"": ""lina"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 36, ""right"": true}",syn250
+2026-12-16T09:08:00Z,answer,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-8,"{""room"": ""deadlines"", ""q"": ""laat"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 44, ""right"": true}",syn251
+2026-12-16T09:08:00Z,room,escape18-route-18,SYNTHETISCH,FAKE2,SYN-FAKE2-8,"{""room"": ""deadlines"", ""sec"": 120}",syn252
+2026-12-16T09:00:00Z,start,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,{},syn253
+2026-12-16T09:00:00Z,check,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": false}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": true}]}",syn254
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""moet"", ""q"": ""verplicht"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 37, ""right"": true}",syn255
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""moet"", ""q"": ""wa"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 46, ""right"": true}",syn256
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""moet"", ""q"": ""inboedel"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 38, ""right"": true}",syn257
+2026-12-16T09:00:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""moet"", ""sec"": 120}",syn258
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""polis"", ""q"": ""betaalt"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 39, ""right"": true}",syn259
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""polis"", ""q"": ""daan"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 29, ""right"": true}",syn260
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""polis"", ""q"": ""scooter"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 40, ""right"": true}",syn261
+2026-12-16T09:00:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""polis"", ""sec"": 120}",syn262
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""risico"", ""q"": ""wadlicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 58, ""right"": true}",syn263
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""risico"", ""q"": ""vrijwillig"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 42, ""right"": true}",syn264
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""risico"", ""q"": ""verwacht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 45, ""right"": true}",syn265
+2026-12-16T09:00:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""risico"", ""sec"": 120}",syn266
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""melden"", ""q"": ""termijn"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 19, ""right"": true}",syn267
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""melden"", ""q"": ""bewijs"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 37, ""right"": true}",syn268
+2026-12-16T09:00:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""melden"", ""q"": ""eerlijk"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 55, ""right"": true}",syn269
+2026-12-16T09:00:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""room"": ""melden"", ""sec"": 120}",syn270
+2026-12-16T09:00:00Z,lock,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-0,"{""opened"": true, ""sec"": 900}",syn271
+2026-12-16T09:01:00Z,start,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,{},syn272
+2026-12-16T09:01:00Z,check,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn273
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""moet"", ""q"": ""verplicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 47, ""right"": true}",syn274
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""moet"", ""q"": ""wa"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 49, ""right"": true}",syn275
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""moet"", ""q"": ""inboedel"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 35, ""right"": true}",syn276
+2026-12-16T09:01:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""moet"", ""sec"": 120}",syn277
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""polis"", ""q"": ""betaalt"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 48, ""right"": true}",syn278
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""polis"", ""q"": ""daan"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 24, ""right"": true}",syn279
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""polis"", ""q"": ""scooter"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 47, ""right"": true}",syn280
+2026-12-16T09:01:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""polis"", ""sec"": 120}",syn281
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""risico"", ""q"": ""wadlicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 36, ""right"": true}",syn282
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""risico"", ""q"": ""vrijwillig"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 40, ""right"": true}",syn283
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""risico"", ""q"": ""verwacht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 43, ""right"": true}",syn284
+2026-12-16T09:01:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""risico"", ""sec"": 120}",syn285
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""melden"", ""q"": ""termijn"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 57, ""right"": true}",syn286
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""melden"", ""q"": ""bewijs"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 5, ""right"": true}",syn287
+2026-12-16T09:01:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""melden"", ""q"": ""eerlijk"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 40, ""right"": true}",syn288
+2026-12-16T09:01:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""room"": ""melden"", ""sec"": 120}",syn289
+2026-12-16T09:01:00Z,lock,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-1,"{""opened"": false, ""sec"": 900}",syn290
+2026-12-16T09:02:00Z,start,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,{},syn291
+2026-12-16T09:02:00Z,check,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn292
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""moet"", ""q"": ""verplicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 32, ""right"": true}",syn293
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""moet"", ""q"": ""wa"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 35, ""right"": true}",syn294
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""moet"", ""q"": ""inboedel"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 51, ""right"": true}",syn295
+2026-12-16T09:02:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""moet"", ""sec"": 120}",syn296
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""polis"", ""q"": ""betaalt"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 39, ""right"": true}",syn297
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""polis"", ""q"": ""daan"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 24, ""right"": true}",syn298
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""polis"", ""q"": ""scooter"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 39, ""right"": true}",syn299
+2026-12-16T09:02:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""polis"", ""sec"": 120}",syn300
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""risico"", ""q"": ""wadlicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 37, ""right"": true}",syn301
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""risico"", ""q"": ""vrijwillig"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 46, ""right"": true}",syn302
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""risico"", ""q"": ""verwacht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 24, ""right"": true}",syn303
+2026-12-16T09:02:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""risico"", ""sec"": 120}",syn304
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""melden"", ""q"": ""termijn"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 40, ""right"": true}",syn305
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""melden"", ""q"": ""bewijs"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 59, ""right"": true}",syn306
+2026-12-16T09:02:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""melden"", ""q"": ""eerlijk"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 21, ""right"": true}",syn307
+2026-12-16T09:02:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""room"": ""melden"", ""sec"": 120}",syn308
+2026-12-16T09:02:00Z,lock,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-2,"{""opened"": true, ""sec"": 900}",syn309
+2026-12-16T09:03:00Z,start,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,{},syn310
+2026-12-16T09:03:00Z,check,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": false}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn311
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""moet"", ""q"": ""verplicht"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 50, ""right"": true}",syn312
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""moet"", ""q"": ""wa"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 30, ""right"": true}",syn313
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""moet"", ""q"": ""inboedel"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 20, ""right"": true}",syn314
+2026-12-16T09:03:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""moet"", ""sec"": 120}",syn315
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""polis"", ""q"": ""betaalt"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 28, ""right"": true}",syn316
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""polis"", ""q"": ""daan"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 48, ""right"": true}",syn317
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""polis"", ""q"": ""scooter"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 28, ""right"": true}",syn318
+2026-12-16T09:03:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""polis"", ""sec"": 120}",syn319
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""risico"", ""q"": ""wadlicht"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 7, ""right"": true}",syn320
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""risico"", ""q"": ""vrijwillig"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 46, ""right"": true}",syn321
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""risico"", ""q"": ""verwacht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 41, ""right"": true}",syn322
+2026-12-16T09:03:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""risico"", ""sec"": 120}",syn323
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""melden"", ""q"": ""termijn"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 57, ""right"": true}",syn324
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""melden"", ""q"": ""bewijs"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 6, ""right"": true}",syn325
+2026-12-16T09:03:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""melden"", ""q"": ""eerlijk"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 7, ""right"": true}",syn326
+2026-12-16T09:03:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""room"": ""melden"", ""sec"": 120}",syn327
+2026-12-16T09:03:00Z,lock,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-3,"{""opened"": false, ""sec"": 900}",syn328
+2026-12-16T09:04:00Z,start,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,{},syn329
+2026-12-16T09:04:00Z,check,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn330
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""moet"", ""q"": ""verplicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 33, ""right"": true}",syn331
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""moet"", ""q"": ""wa"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 40, ""right"": true}",syn332
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""moet"", ""q"": ""inboedel"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 44, ""right"": true}",syn333
+2026-12-16T09:04:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""moet"", ""sec"": 120}",syn334
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""polis"", ""q"": ""betaalt"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 25, ""right"": true}",syn335
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""polis"", ""q"": ""daan"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 58, ""right"": true}",syn336
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""polis"", ""q"": ""scooter"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 23, ""right"": true}",syn337
+2026-12-16T09:04:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""polis"", ""sec"": 120}",syn338
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""risico"", ""q"": ""wadlicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 37, ""right"": true}",syn339
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""risico"", ""q"": ""vrijwillig"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 28, ""right"": true}",syn340
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""risico"", ""q"": ""verwacht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 41, ""right"": true}",syn341
+2026-12-16T09:04:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""risico"", ""sec"": 120}",syn342
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""melden"", ""q"": ""termijn"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 22, ""right"": true}",syn343
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""melden"", ""q"": ""bewijs"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 23, ""right"": true}",syn344
+2026-12-16T09:04:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""melden"", ""q"": ""eerlijk"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 39, ""right"": true}",syn345
+2026-12-16T09:04:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""room"": ""melden"", ""sec"": 120}",syn346
+2026-12-16T09:04:00Z,lock,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-4,"{""opened"": true, ""sec"": 900}",syn347
+2026-12-16T09:05:00Z,start,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,{},syn348
+2026-12-16T09:05:00Z,check,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": true}]}",syn349
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""moet"", ""q"": ""verplicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 39, ""right"": true}",syn350
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""moet"", ""q"": ""wa"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 54, ""right"": true}",syn351
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""moet"", ""q"": ""inboedel"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 41, ""right"": true}",syn352
+2026-12-16T09:05:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""moet"", ""sec"": 120}",syn353
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""polis"", ""q"": ""betaalt"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 38, ""right"": true}",syn354
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""polis"", ""q"": ""daan"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 24, ""right"": true}",syn355
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""polis"", ""q"": ""scooter"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 59, ""right"": true}",syn356
+2026-12-16T09:05:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""polis"", ""sec"": 120}",syn357
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""risico"", ""q"": ""wadlicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 24, ""right"": true}",syn358
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""risico"", ""q"": ""vrijwillig"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 5, ""right"": true}",syn359
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""risico"", ""q"": ""verwacht"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 7, ""right"": true}",syn360
+2026-12-16T09:05:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""risico"", ""sec"": 120}",syn361
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""melden"", ""q"": ""termijn"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 55, ""right"": true}",syn362
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""melden"", ""q"": ""bewijs"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 52, ""right"": true}",syn363
+2026-12-16T09:05:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""melden"", ""q"": ""eerlijk"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 7, ""right"": true}",syn364
+2026-12-16T09:05:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""room"": ""melden"", ""sec"": 120}",syn365
+2026-12-16T09:05:00Z,lock,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-5,"{""opened"": false, ""sec"": 900}",syn366
+2026-12-16T09:06:00Z,start,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,{},syn367
+2026-12-16T09:06:00Z,check,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": false}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn368
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""moet"", ""q"": ""verplicht"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 22, ""right"": true}",syn369
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""moet"", ""q"": ""wa"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 24, ""right"": true}",syn370
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""moet"", ""q"": ""inboedel"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 27, ""right"": true}",syn371
+2026-12-16T09:06:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""moet"", ""sec"": 120}",syn372
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""polis"", ""q"": ""betaalt"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 31, ""right"": true}",syn373
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""polis"", ""q"": ""daan"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 23, ""right"": true}",syn374
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""polis"", ""q"": ""scooter"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 22, ""right"": true}",syn375
+2026-12-16T09:06:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""polis"", ""sec"": 120}",syn376
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""risico"", ""q"": ""wadlicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 33, ""right"": true}",syn377
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""risico"", ""q"": ""vrijwillig"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 32, ""right"": true}",syn378
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""risico"", ""q"": ""verwacht"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 45, ""right"": true}",syn379
+2026-12-16T09:06:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""risico"", ""sec"": 120}",syn380
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""melden"", ""q"": ""termijn"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 52, ""right"": true}",syn381
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""melden"", ""q"": ""bewijs"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 23, ""right"": true}",syn382
+2026-12-16T09:06:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""melden"", ""q"": ""eerlijk"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 42, ""right"": true}",syn383
+2026-12-16T09:06:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""room"": ""melden"", ""sec"": 120}",syn384
+2026-12-16T09:06:00Z,lock,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-6,"{""opened"": true, ""sec"": 900}",syn385
+2026-12-16T09:07:00Z,start,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,{},syn386
+2026-12-16T09:07:00Z,check,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""phase"": ""start"", ""form"": ""A"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn387
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""moet"", ""q"": ""verplicht"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 32, ""right"": true}",syn388
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""moet"", ""q"": ""wa"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 47, ""right"": true}",syn389
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""moet"", ""q"": ""inboedel"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 44, ""right"": true}",syn390
+2026-12-16T09:07:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""moet"", ""sec"": 120}",syn391
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""polis"", ""q"": ""betaalt"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 48, ""right"": true}",syn392
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""polis"", ""q"": ""daan"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 35, ""right"": true}",syn393
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""polis"", ""q"": ""scooter"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 58, ""right"": true}",syn394
+2026-12-16T09:07:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""polis"", ""sec"": 120}",syn395
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""risico"", ""q"": ""wadlicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 44, ""right"": true}",syn396
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""risico"", ""q"": ""vrijwillig"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 35, ""right"": true}",syn397
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""risico"", ""q"": ""verwacht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 44, ""right"": true}",syn398
+2026-12-16T09:07:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""risico"", ""sec"": 120}",syn399
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""melden"", ""q"": ""termijn"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 6, ""right"": true}",syn400
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""melden"", ""q"": ""bewijs"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 30, ""right"": true}",syn401
+2026-12-16T09:07:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""melden"", ""q"": ""eerlijk"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 4, ""right"": true}",syn402
+2026-12-16T09:07:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""room"": ""melden"", ""sec"": 120}",syn403
+2026-12-16T09:07:00Z,lock,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-7,"{""opened"": false, ""sec"": 900}",syn404
+2026-12-16T09:08:00Z,start,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,{},syn405
+2026-12-16T09:08:00Z,check,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""phase"": ""start"", ""form"": ""B"", ""score"": 3, ""max"": 4, ""items"": [{""q"": ""C1"", ""right"": true}, {""q"": ""C2"", ""right"": true}, {""q"": ""C3"", ""right"": true}, {""q"": ""C4"", ""right"": false}]}",syn406
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""moet"", ""q"": ""verplicht"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 34, ""right"": true}",syn407
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""moet"", ""q"": ""wa"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 35, ""right"": true}",syn408
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""moet"", ""q"": ""inboedel"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 39, ""right"": true}",syn409
+2026-12-16T09:08:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""moet"", ""sec"": 120}",syn410
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""polis"", ""q"": ""betaalt"", ""choice"": [""c""], ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 15, ""right"": true}",syn411
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""polis"", ""q"": ""daan"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 25, ""right"": true}",syn412
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""polis"", ""q"": ""scooter"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 59, ""right"": true}",syn413
+2026-12-16T09:08:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""polis"", ""sec"": 120}",syn414
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""risico"", ""q"": ""wadlicht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 44, ""right"": true}",syn415
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""risico"", ""q"": ""vrijwillig"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 22, ""right"": true}",syn416
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""risico"", ""q"": ""verwacht"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 38, ""right"": true}",syn417
+2026-12-16T09:08:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""risico"", ""sec"": 120}",syn418
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""melden"", ""q"": ""termijn"", ""choice"": ""b"", ""first"": false, ""tries"": 2, ""hint"": false, ""sec"": 36, ""right"": true}",syn419
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""melden"", ""q"": ""bewijs"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 35, ""right"": true}",syn420
+2026-12-16T09:08:00Z,answer,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""melden"", ""q"": ""eerlijk"", ""choice"": ""a"", ""first"": true, ""tries"": 1, ""hint"": false, ""sec"": 28, ""right"": true}",syn421
+2026-12-16T09:08:00Z,room,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""room"": ""melden"", ""sec"": 120}",syn422
+2026-12-16T09:08:00Z,lock,escape18-verzekerd,SYNTHETISCH,FAKE1,SYN-FAKE1-8,"{""opened"": true, ""sec"": 900}",syn423
