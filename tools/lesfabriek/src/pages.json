@@ -220,5 +220,11 @@
   "build": "veilig-op-stage-20261207-98fa6f8-e28afa1",
   "data_sha1": "98fa6f8e4af92027e6add42bc0a0b72ca38ec85d",
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
+ },
+ "studentstart": {
+  "engine": "studentstart.html.tpl",
+  "build": "studentstart-20261211-5eb4656-e009875",
+  "data_sha1": "5eb46569bafb8fba73eace7cb5a7440969c152a2",
+  "engine_sha1": "0098759d294b0b4b9e9516fa26babf69d5d24972"
  }
 }
