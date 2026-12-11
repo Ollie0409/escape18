@@ -1,0 +1,1431 @@
+{
+ "slug": "studentstart",
+ "title": "Je eerste maand als student",
+ "lead": "Je gaat studeren en zoekt een kamer. Hoe herken je een nepkamer, en wanneer schrijf je je in? Wat regel je voor je zorgverzekering, DUO en je budget? En wanneer ga je naar je studieadviseur?",
+ "fictional": "Sam, Lina, Mark en de opleiding van Sam zijn verzonnen. Ook Kamerplein, Zorgzaam en de meeste bedragen zijn verzonnen. De bedragen van DUO en het eigen risico zijn echt. De regels komen van de Rijksoverheid, DUO, de Belastingdienst en de Fraudehelpdesk.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-11",
+ "validUntil": "2027-12-31",
+ "readAid": true,
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Je verhuist op maandag 23 augustus 2027. Uiterlijk wanneer geef je dat door aan de gemeente?",
+    "options": [
+     [
+      "a",
+      "Op 28 augustus"
+     ],
+     [
+      "b",
+      "Op 23 september"
+     ],
+     [
+      "c",
+      "Op 30 augustus"
+     ],
+     [
+      "d",
+      "Op 20 september"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A2",
+    "prompt": "Mo wordt op 12 november 2027 18 jaar. Vanaf wanneer betaalt Mo zelf premie voor de zorgverzekering?",
+    "options": [
+     [
+      "a",
+      "Vanaf 12 november 2027"
+     ],
+     [
+      "b",
+      "Vanaf 1 november 2027"
+     ],
+     [
+      "c",
+      "Vanaf 1 december 2027"
+     ],
+     [
+      "d",
+      "Vanaf 1 januari 2028"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "A3",
+    "prompt": "Je krijgt zorgtoeslag en gaat meer verdienen. Waar geef je dat door?",
+    "options": [
+     [
+      "a",
+      "Bij de gemeente"
+     ],
+     [
+      "b",
+      "In Mijn toeslagen"
+     ],
+     [
+      "c",
+      "In Mijn DUO"
+     ],
+     [
+      "d",
+      "Bij je zorgverzekeraar"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A4",
+    "prompt": "Na blok 1 heb je veel minder punten dan je wilde. Wanneer maak je een afspraak met je studieadviseur?",
+    "options": [
+     [
+      "a",
+      "Na het bsa in de zomer"
+     ],
+     [
+      "b",
+      "Na het laatste advies"
+     ],
+     [
+      "c",
+      "Na de herkansingen"
+     ],
+     [
+      "d",
+      "Na blok 1, dus meteen"
+     ]
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "XA",
+    "prompt": "Daan is 19 en werkt 5 uur achter elkaar in een winkel. Heeft hij recht op een pauze van 30 minuten?",
+    "options": [
+     [
+      "a",
+      "Nee, vanaf 18 jaar pas bij meer dan 5,5 uur"
+     ],
+     [
+      "b",
+      "Ja, bij meer dan 4,5 uur heeft iedereen recht op pauze"
+     ],
+     [
+      "c",
+      "Nee, een pauze is er pas bij meer dan 8 uur"
+     ],
+     [
+      "d",
+      "Ja, bij elke dienst van 4 uur of meer"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je verhuist op vrijdag 10 september 2027. Uiterlijk wanneer geef je dat door aan de gemeente?",
+    "options": [
+     [
+      "a",
+      "Op 10 oktober"
+     ],
+     [
+      "b",
+      "Op 15 september"
+     ],
+     [
+      "c",
+      "Op 17 september"
+     ],
+     [
+      "d",
+      "Op 13 september"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je zus wordt op 20 maart 2027 18 jaar. Vanaf wanneer betaalt ze zelf premie voor de zorgverzekering?",
+    "options": [
+     [
+      "a",
+      "Vanaf 1 april 2027"
+     ],
+     [
+      "b",
+      "Vanaf 20 maart 2027"
+     ],
+     [
+      "c",
+      "Vanaf 1 maart 2027"
+     ],
+     [
+      "d",
+      "Vanaf 1 januari 2028"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je hebt zorgtoeslag. Je inkomen gaat omhoog door een nieuwe baan. Waar geef je dat door?",
+    "options": [
+     [
+      "a",
+      "In Mijn DUO"
+     ],
+     [
+      "b",
+      "Bij je zorgverzekeraar"
+     ],
+     [
+      "c",
+      "In Mijn toeslagen"
+     ],
+     [
+      "d",
+      "Bij de gemeente"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je eerste tussentijdse advies is slecht. Wanneer praat je met je studieadviseur?",
+    "options": [
+     [
+      "a",
+      "Na dat advies, dus meteen"
+     ],
+     [
+      "b",
+      "Na het laatste advies van het jaar"
+     ],
+     [
+      "c",
+      "Na het bsa in de zomer"
+     ],
+     [
+      "d",
+      "Na de herkansingen"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XB",
+    "prompt": "Bij een brand in je kamer gaan je laptop en kleren kapot. Welke verzekering is bedoeld voor de spullen in je huis?",
+    "options": [
+     [
+      "a",
+      "Een aansprakelijkheidsverzekering"
+     ],
+     [
+      "b",
+      "Een WA-verzekering"
+     ],
+     [
+      "c",
+      "Een inboedelverzekering"
+     ],
+     [
+      "d",
+      "Een reisverzekering"
+     ]
+    ],
+    "correct": "c",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "kamer",
+   "title": "Kamer vinden en inschrijven",
+   "where": "maandag 2 augustus 2027",
+   "intro": "Het is maandag 2 augustus 2027. Sam begint in september aan een opleiding in Rotterdam. Sam zoekt nog een kamer. Op Kamerplein staat een kamer die goed lijkt. Sam stuurt de verhuurder een bericht.",
+   "docs": {
+    "advert": {
+     "type": "listing",
+     "site": "Kamerplein (verzonnen)",
+     "title": "Kamerplein: kamer in Rotterdam-Noord",
+     "lines": [
+      [
+       "a1",
+       "Kamer van 16 m², gedeelde keuken en badkamer"
+      ],
+      [
+       "a2",
+       "Huur: € 390 per maand, alles inbegrepen"
+      ],
+      [
+       "a3",
+       "Vrij vanaf 1 september 2027"
+      ],
+      [
+       "a4",
+       "Verhuurder: Mark"
+      ]
+     ],
+     "note": "De site, de kamer en de verhuurder zijn verzonnen.",
+     "plain": "Borg: geld dat je vooraf betaalt als zekerheid voor de verhuurder. Je krijgt het terug als je weggaat. Verhuurder: de eigenaar die de kamer verhuurt."
+    },
+    "chat": {
+     "type": "chat",
+     "name": "Mark (verhuurder, verzonnen)",
+     "sub": "app",
+     "selfName": "Sam",
+     "messages": [
+      [
+       "m1",
+       "them",
+       "Hoi Sam! De kamer is nog vrij.",
+       "20:14"
+      ],
+      [
+       "m2",
+       "them",
+       "Ik woon nu in Spanje, dus bekijken kan helaas niet.",
+       "20:15"
+      ],
+      [
+       "m3",
+       "them",
+       "Bellen lukt ook niet. We houden contact via deze app.",
+       "20:15"
+      ],
+      [
+       "m4",
+       "them",
+       "Maak eerst € 780 borg over naar mijn Spaanse rekening. Dan stuur ik de sleutel per post.",
+       "20:16"
+      ],
+      [
+       "m5",
+       "me",
+       "Kan een vriend van mij de kamer eerst bekijken?",
+       "20:21"
+      ],
+      [
+       "m6",
+       "them",
+       "Nee, er zijn nog 10 anderen. Betaal vandaag, dan is hij van jou.",
+       "20:22"
+      ]
+     ],
+     "note": "Verzonnen gesprek.",
+     "plain": "Signaal: iets wat erop wijst dat er iets mis kan zijn."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Kun je de kamer niet vooraf bekijken? Ga dan niet met deze verhuurder in zee."
+     ],
+     [
+      "r2",
+      "Andere signalen van nep: een lage huur voor de plek en alleen online contact. Ook betalen naar een buitenlandse rekening is een signaal."
+     ],
+     [
+      "r3",
+      "Verhuis je? Geef je nieuwe adres uiterlijk 5 dagen na je verhuisdag door aan de gemeente. Dat mag al vanaf 4 weken ervoor."
+     ],
+     [
+      "r4",
+      "Woon je op een ander adres dan je ouders, en sta je daar ingeschreven? Dan ben je voor DUO uitwonend. Je adres krijgt DUO van de gemeente. Je woonsituatie pas je zelf aan in Mijn DUO."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "signalen",
+     "short": "Signalen van nep",
+     "type": "multi",
+     "docs": [
+      "advert",
+      "chat"
+     ],
+     "prompt": "Welke twee signalen van nep zie je in het gesprek met Mark?",
+     "legend": "Kies er twee.",
+     "options": [
+      [
+       "a",
+       "Je kunt de kamer niet vooraf bekijken"
+      ],
+      [
+       "b",
+       "Mark antwoordt snel en is vriendelijk"
+      ],
+      [
+       "c",
+       "Je moet naar een buitenlandse rekening betalen"
+      ],
+      [
+       "d",
+       "Mark noemt de datum waarop de kamer vrij is"
+      ]
+     ],
+     "correct": [
+      "a",
+      "c"
+     ],
+     "pointTo": {
+      "doc": "chat",
+      "lines": [
+       "m2",
+       "m4"
+      ]
+     },
+     "retry": "Lees bericht m2 en m4 van Mark en dan de regels nog eens.",
+     "hint": "Een snel of vriendelijk antwoord bewijst niets.",
+     "explain": "Niet kunnen kijken en betalen naar een buitenlandse rekening zijn signalen van nep. Een vriendelijk antwoord bewijst niets.",
+     "sources": [
+      "fhdHuur"
+     ]
+    },
+    {
+     "id": "datum",
+     "short": "Verhuizing doorgeven",
+     "type": "single",
+     "docs": [],
+     "situ": "Sam betaalt Mark niets. Later vindt Sam een echte kamer en tekent een huurcontract.",
+     "prompt": "Sam verhuist op zaterdag 28 augustus 2027. Uiterlijk wanneer geeft Sam de verhuizing door aan de gemeente?",
+     "options": [
+      [
+       "a",
+       "Zaterdag 28 augustus 2027"
+      ],
+      [
+       "b",
+       "Donderdag 2 september 2027"
+      ],
+      [
+       "c",
+       "Zaterdag 4 september 2027"
+      ],
+      [
+       "d",
+       "Donderdag 30 september 2027"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3. Hoeveel dagen na de verhuisdag heb je?",
+     "hint": "Tel 5 dagen verder vanaf 28 augustus. Augustus heeft 31 dagen.",
+     "explain": "De uiterlijke dag is donderdag 2 september 2027, 5 dagen na de verhuisdag. Doorgeven mocht al vanaf 4 weken ervoor.",
+     "sources": [
+      "roVerhuizing"
+     ]
+    },
+    {
+     "id": "duo",
+     "short": "Uitwonend voor DUO",
+     "type": "single",
+     "docs": [],
+     "situ": "Sam staat sinds maandag 30 augustus ingeschreven op het adres van de kamer.",
+     "prompt": "Wat moet Sam nog zelf doen om voor DUO uitwonend te zijn?",
+     "options": [
+      [
+       "a",
+       "Zelf de woonsituatie aanpassen in Mijn DUO"
+      ],
+      [
+       "b",
+       "Zelf het nieuwe adres doorgeven aan DUO"
+      ],
+      [
+       "c",
+       "Zelf het huurcontract naar de gemeente sturen"
+      ],
+      [
+       "d",
+       "Niets, want de gemeente regelt de beurs"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Wat krijgt DUO al van de gemeente?",
+     "hint": "Het adres gaat vanzelf van de gemeente naar DUO.",
+     "explain": "Het adres krijgt DUO van de gemeente. Je woonsituatie pas je zelf aan in Mijn DUO.",
+     "sources": [
+      "duoUitwonend"
+     ]
+    }
+   ],
+   "digit": "5",
+   "clue": "Het 1e cijfer: hoeveel dagen na je verhuisdag heb je uiterlijk om je adres door te geven?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 3 nog eens.",
+   "clueWrong": {
+    "4": "Dat is het aantal weken dat je het al eerder mag doorgeven.",
+    "7": "Het is geen week. Lees regel 3."
+   },
+   "remember": "Kun je de kamer niet bekijken? Betaal dan niets. Na je verhuizing heb je 5 dagen voor de gemeente.",
+   "teacherNote": "Zeg erbij: Sam, Mark en Kamerplein zijn verzonnen. Veel eerstejaars zoeken een kamer via groepsapps; daar gelden dezelfde signalen. Gespreksvraag: hoe check je een verhuurder die je niet kent?",
+   "teacherDetail": "Fraudehelpdesk (Een dak boven je hoofd of van je centen beroofd?): signalen zijn een lage huur voor de ruimte en de plek, alleen online contact met de verhuurder, en betalen naar een buitenlandse rekening. Kun je de woning niet vooraf bekijken, ga dan niet met de verhuurder in zee. Rijksoverheid (Hoe kan ik mijn verhuizing doorgeven aan de gemeente?): uiterlijk 5 dagen na de verhuizing, eerder kan tot 4 weken ervoor. DUO (Uitwonend): uitwonend als je bij de gemeente op een ander adres staat dan je ouders en daar ook woont; je woonsituatie wijzig je zelf in Mijn DUO, het adres komt vanzelf van de gemeente; DUO kijkt naar de situatie op de 1e van de maand. Studenten die uit het buitenland komen, doen een eerste inschrijving met andere stappen (afspraak, BSN). Die laat deze Nederlandse versie weg.",
+   "discuss": [
+    "Waarom vraagt een oplichter vaak om vandaag nog te betalen?"
+   ]
+  },
+  {
+   "id": "zorg",
+   "title": "Zorgverzekering en zorgtoeslag",
+   "where": "woensdag 1 september 2027",
+   "intro": "Het is woensdag 1 september 2027. Sam woont nu op kamers. Huisgenoot Lina wordt over twee dagen 18. Ze krijgt een brief van haar zorgverzekeraar.",
+   "docs": {
+    "brief": {
+     "type": "letter",
+     "kind": "Brief (verzonnen)",
+     "from": "Zorgverzekeraar Zorgzaam",
+     "place": "25 augustus 2027",
+     "greeting": "Beste Lina,",
+     "lines": [
+      [
+       "b1",
+       "Op 3 september 2027 is je 18e verjaardag. Gefeliciteerd!"
+      ],
+      [
+       "b2",
+       "Tot je 18e betaal je geen premie voor je basisverzekering."
+      ],
+      [
+       "b3",
+       "Daarna betaal je zelf premie. Die schrijven we elke maand af van je rekening."
+      ],
+      [
+       "b4",
+       "Vanaf dan geldt ook het verplicht eigen risico. In 2027 is dat € 400."
+      ],
+      [
+       "b5",
+       "Misschien kun je zorgtoeslag krijgen. Kijk op toeslagen.nl."
+      ]
+     ],
+     "sign": "Met vriendelijke groet, Zorgzaam",
+     "note": "Verzonnen brief en verzekeraar. Het eigen risico van € 400 in 2027 is echt.",
+     "plain": "Premie: wat je elke maand betaalt voor je verzekering. Eigen risico: het deel van je zorgkosten dat je eerst zelf betaalt. Zorgtoeslag: geld van de overheid als hulp bij je premie."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Woon of werk je in Nederland? Dan moet je een basisverzekering hebben."
+     ],
+     [
+      "r2",
+      "Onder de 18 betaal je geen premie. Je betaalt premie vanaf de 1e maand nadat je 18 bent geworden."
+     ],
+     [
+      "r3",
+      "Voor zorgtoeslag ben je 18 of ouder en heb je een Nederlandse zorgverzekering. Je hebt de Nederlandse nationaliteit of een verblijfsvergunning. Je inkomen en vermogen zijn niet te hoog. Je vraagt het aan in Mijn toeslagen."
+     ],
+     [
+      "r4",
+      "Zorgtoeslag is een voorschot. Verandert je inkomen? Geef dat binnen 4 weken door in Mijn toeslagen. Zo voorkom je zoveel mogelijk dat je later moet terugbetalen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "premie",
+     "short": "Vanaf wanneer premie",
+     "type": "single",
+     "docs": [
+      "brief"
+     ],
+     "prompt": "Vanaf wanneer betaalt Lina zelf premie voor haar basisverzekering?",
+     "options": [
+      [
+       "a",
+       "Vanaf 3 september 2027"
+      ],
+      [
+       "b",
+       "Vanaf 1 september 2027"
+      ],
+      [
+       "c",
+       "Vanaf 1 oktober 2027"
+      ],
+      [
+       "d",
+       "Vanaf 1 januari 2028"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Het gaat om de 1e maand ná de verjaardag.",
+     "hint": "Lina wordt 18 in september. Welke maand komt daarna?",
+     "explain": "Lina wordt 18 in september, dus ze betaalt premie vanaf 1 oktober 2027. Vanaf dan geldt ook het eigen risico.",
+     "sources": [
+      "roVerplicht",
+      "roER"
+     ]
+    },
+    {
+     "id": "voorwaarde",
+     "short": "Voorwaarde zorgtoeslag",
+     "type": "single",
+     "docs": [
+      "brief"
+     ],
+     "prompt": "Lina wil op 1 september al zorgtoeslag aanvragen. Welke voorwaarde haalt ze dan nog niet?",
+     "options": [
+      [
+       "a",
+       "Ze is op 1 september nog geen 18 jaar"
+      ],
+      [
+       "b",
+       "Ze heeft geen Nederlandse zorgverzekering"
+      ],
+      [
+       "c",
+       "Ze woont niet in een zelfstandige woning"
+      ],
+      [
+       "d",
+       "Ze heeft nog geen bijbaan met inkomen"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3 en de eerste zin van de brief.",
+     "hint": "Lina heeft al een verzekering bij Zorgzaam.",
+     "explain": "Voor zorgtoeslag ben je 18 of ouder, en Lina wordt pas op 3 september 18. Een bijbaan of een eigen woning is geen voorwaarde.",
+     "sources": [
+      "roZorgtoeslag"
+     ]
+    },
+    {
+     "id": "bijbaan",
+     "short": "Nieuwe bijbaan",
+     "type": "single",
+     "docs": [],
+     "situ": "Sam krijgt zorgtoeslag. Deze week begint Sam aan een bijbaan van 12 uur per week.",
+     "prompt": "Wat doet Sam nu voor de zorgtoeslag?",
+     "options": [
+      [
+       "a",
+       "Het nieuwe inkomen doorgeven aan de gemeente"
+      ],
+      [
+       "b",
+       "Het nieuwe inkomen doorgeven in Mijn toeslagen"
+      ],
+      [
+       "c",
+       "Wachten tot de definitieve berekening komt"
+      ],
+      [
+       "d",
+       "Het nieuwe inkomen doorgeven aan de zorgverzekeraar"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Waar geef je een nieuw inkomen door?",
+     "hint": "Toeslagen regel je bij de Belastingdienst, niet bij de gemeente.",
+     "explain": "Zorgtoeslag is een voorschot. Sam geeft het nieuwe inkomen binnen 4 weken door in Mijn toeslagen, zo voorkomt Sam zoveel mogelijk terugbetalen.",
+     "sources": [
+      "bdVoorschot",
+      "bdWijz"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "Het 2e cijfer: binnen hoeveel weken geef je een nieuw inkomen door voor je zorgtoeslag?",
+   "clueFull": true,
+   "clueDocs": [
+    "rules"
+   ],
+   "clueRetry": "Lees regel 4 nog eens.",
+   "clueWrong": {
+    "5": "Die 5 dagen gelden voor je verhuizing. Lees regel 4.",
+    "1": "Je hebt meer tijd dan een week. Lees regel 4."
+   },
+   "remember": "Premie betaal je vanaf de maand na je 18e verjaardag. Verandert je inkomen? Geef het binnen 4 weken door.",
+   "teacherNote": "Zeg erbij: Lina en Zorgzaam zijn verzonnen; het eigen risico van € 400 in 2027 is echt. Geef geen advies over een verzekeraar. Gespreksvraag: wat kan er misgaan als je een nieuwe bijbaan niet doorgeeft?",
+   "teacherDetail": "Rijksoverheid (Ben ik verplicht een zorgverzekering af te sluiten?): wie in Nederland woont of werkt, moet een basisverzekering hebben; onder de 18 geen premie en geen eigen risico; premie vanaf de 1e maand nadat je 18 bent geworden, dan geldt ook het eigen risico. Rijksoverheid (eigen risico): € 385 in 2026, € 400 in 2027, niet voor de huisarts. Rijksoverheid (Kan ik zorgtoeslag krijgen?): 18 of ouder, Nederlandse zorgverzekering, Nederlandse nationaliteit of verblijfsvergunning, inkomen en vermogen niet te hoog, aanvragen via Mijn toeslagen. Belastingdienst: toeslag is een voorschot; wijzigingen zoals een ander inkomen geef je binnen 4 weken door in Mijn toeslagen; een verhuizing geef je alleen aan de gemeente door. Bedragen en inkomensgrens van de zorgtoeslag 2027 noemt de les niet: die waren nog niet definitief.",
+   "discuss": [
+    "Waar check je of je zorgtoeslag kunt krijgen?"
+   ]
+  },
+  {
+   "id": "geld",
+   "title": "DUO en je budget",
+   "where": "vrijdag 1 oktober 2027",
+   "intro": "Het is vrijdag 1 oktober 2027. Sam krijgt studiefinanciering, zorgtoeslag en loon van de bijbaan. Sam wil ook geld houden om uit te gaan met nieuwe vrienden. Sam maakt een budget.",
+   "docs": {
+    "duo": {
+     "type": "table",
+     "title": "Studiefinanciering hbo en universiteit, per maand in 2027",
+     "from": "DUO (echte bedragen)",
+     "rows": [
+      [
+       "d1",
+       "Basisbeurs uitwonend",
+       "€ 335,10"
+      ],
+      [
+       "d2",
+       "Basisbeurs thuiswonend",
+       "€ 134,45"
+      ],
+      [
+       "d3",
+       "Aanvullende beurs, hoogstens",
+       "€ 507,10"
+      ],
+      [
+       "d4",
+       "Lening, hoogstens",
+       "€ 325,44"
+      ]
+     ],
+     "note": "Bedragen van duo.nl, bijgewerkt op 9 november 2026. Controleer ze voor je eigen jaar.",
+     "plain": "Basisbeurs: geld van DUO dat je niet terugbetaalt als je binnen 10 jaar je diploma haalt. Aanvullende beurs: een extra beurs; hoeveel je krijgt, verschilt per student. Lening: geld dat je later terugbetaalt, met rente."
+    },
+    "budget": {
+     "type": "table",
+     "title": "Budget van Sam per maand",
+     "from": "Sam (verzonnen)",
+     "rows": [
+      [
+       "g1",
+       "Binnen: studiefinanciering, bijbaan en zorgtoeslag",
+       "€ 1.150"
+      ],
+      [
+       "g2",
+       "Huur",
+       "€ 520"
+      ],
+      [
+       "g3",
+       "Zorgverzekering",
+       "€ 152"
+      ],
+      [
+       "g4",
+       "Telefoon en abonnementen",
+       "€ 33"
+      ],
+      [
+       "g5",
+       "Boodschappen",
+       "€ 225"
+      ],
+      [
+       "g6",
+       "Sparen",
+       "€ 100"
+      ]
+     ],
+     "note": "Verzonnen bedragen.",
+     "plain": "Budget: een plan voor wat je per maand krijgt en uitgeeft. Vaste lasten: kosten die elke maand terugkomen, zoals huur."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Ben je uitwonend? Dan krijg je een hogere basisbeurs dan thuiswonend."
+     ],
+     [
+      "r2",
+      "Een lening van DUO betaal je na je studie terug, met rente. Dat geldt ook als je je diploma haalt."
+     ],
+     [
+      "r3",
+      "Hoeveel je leent, bepaal je zelf. Je kunt je lening elke maand stopzetten of aanpassen."
+     ],
+     [
+      "r4",
+      "Trek eerst je vaste lasten, boodschappen en spaargeld af. Wat overblijft, kun je uitgeven aan leuke dingen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "verschil",
+     "short": "Uitwonend of thuiswonend",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "duo"
+     ],
+     "prompt": "Hoeveel basisbeurs krijgt een uitwonende student per maand meer dan een thuiswonende?",
+     "correct": 200.65,
+     "pointTo": {
+      "doc": "duo",
+      "lines": [
+       "d1",
+       "d2"
+      ]
+     },
+     "retry": "Trek de basisbeurs thuiswonend af van de basisbeurs uitwonend.",
+     "hint": "€ 335,10 min € 134,45.",
+     "explain": "€ 335,10 min € 134,45 is € 200,65 per maand. Dat krijg je alleen als je echt uitwonend bent.",
+     "sources": [
+      "duoBedragen",
+      "duoUitwonend"
+     ]
+    },
+    {
+     "id": "uitgaan",
+     "short": "Geld voor uitgaan",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "budget"
+     ],
+     "prompt": "Hoeveel euro per week houdt Sam over om uit te gaan? Reken met 4 weken per maand.",
+     "correct": 30,
+     "pointTo": {
+      "doc": "budget",
+      "lines": [
+       "g1",
+       "g2",
+       "g3",
+       "g4",
+       "g5",
+       "g6"
+      ]
+     },
+     "retry": "Trek eerst alle uitgaven en het sparen af van € 1.150.",
+     "hint": "€ 1.150 min € 1.030 is € 120 per maand. Deel dat door 4.",
+     "explain": "Er blijft € 120 per maand over, dat is € 30 per week. Zo weet Sam vooraf wat een avond uit mag kosten.",
+     "sourceNone": true
+    },
+    {
+     "id": "lenen",
+     "short": "Extra lenen",
+     "type": "single",
+     "docs": [
+      "duo"
+     ],
+     "situ": "Lina wil elke maand € 150 extra lenen bij DUO, alleen om uit te gaan.",
+     "prompt": "Wat gebeurt er later met die lening van Lina?",
+     "options": [
+      [
+       "a",
+       "Lina betaalt hem terug, maar zonder rente"
+      ],
+      [
+       "b",
+       "Lina betaalt hem na haar studie terug, met rente"
+      ],
+      [
+       "c",
+       "Lina hoeft hem niet terug te betalen met een diploma"
+      ],
+      [
+       "d",
+       "Lina betaalt hem terug, maar alleen zonder diploma"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r2"
+     },
+     "retry": "Lees regel 2. Wat geldt voor een lening, ook met een diploma?",
+     "hint": "Een lening is geen beurs.",
+     "explain": "Een lening van DUO betaal je na je studie terug, met rente, ook met een diploma. Hoeveel je leent, bepaal je zelf.",
+     "sources": [
+      "duoLenen"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "Het 3e cijfer: hoeveel tientjes per week heeft Sam om uit te gaan?",
+   "clueFull": true,
+   "clueDocs": [
+    "budget"
+   ],
+   "clueRetry": "Kijk naar je antwoord over uitgaan. Hoeveel keer € 10 is dat?",
+   "clueWrong": {
+    "1": "Die € 120 is per maand. Reken het om naar een week.",
+    "2": "Tel nog eens: € 120 gedeeld door 4."
+   },
+   "remember": "Een lening betaal je terug, met rente. Weet per week wat je kunt uitgeven.",
+   "teacherNote": "Zeg erbij: het budget van Sam is verzonnen; de bedragen van DUO zijn echt (2027). Geef geen advies over een bank of over lenen. Gespreksvraag: hoe zorg je dat je in de introductieweek niet je hele budget uitgeeft?",
+   "teacherDetail": "DUO (Bedragen, bijgewerkt 9 november 2026), hbo en universiteit per maand, januari tot en met december 2027: basisbeurs uitwonend € 335,10, thuiswonend € 134,45, aanvullende beurs hoogstens € 507,10, lening hoogstens € 325,44; collegegeldkrediet € 224,50 (januari tot en met augustus) en € 230,92 (september tot en met december). Bedragen vanaf januari 2028 zijn nog niet bekend. DUO (Lenen): de lening betaal je na je opleiding terug, met rente, ook met een diploma; rente vanaf de maand nadat je de lening krijgt; hoeveel je leent bepaal je zelf en je kunt het elke maand stopzetten of aanpassen. De aanvullende beurs wordt een gift als je binnen 10 jaar je diploma haalt. Het budget van Sam is verzonnen en is geen norm.",
+   "discuss": [
+    "Wat doe je als je aan het eind van de maand geld tekortkomt?"
+   ]
+  },
+  {
+   "id": "bsa",
+   "title": "Bsa en je studieadviseur",
+   "where": "maandag 15 november 2027",
+   "intro": "Het is maandag 15 november 2027. Blok 1 is voorbij. Sam kijkt in de onderwijs- en examenregeling (OER) van de opleiding. Daar staan de regels over het bsa.",
+   "docs": {
+    "oer": {
+     "type": "letter",
+     "kind": "OER, stukje (verzonnen)",
+     "from": "Opleiding van Sam (verzonnen)",
+     "place": "studiejaar 2027 tot 2028",
+     "lines": [
+      [
+       "o1",
+       "Bsa-norm: in het eerste jaar haal je minstens 45 van de 60 studiepunten."
+      ],
+      [
+       "o2",
+       "Tussentijds advies: na blok 1, 2 en 3 hoor je hoe je ervoor staat."
+      ],
+      [
+       "o3",
+       "Studieadviseur: heb je na een blok minder dan de helft van de punten? Maak dan meteen een afspraak met je studieadviseur."
+      ],
+      [
+       "o4",
+       "Persoonlijke omstandigheden: ben je ziek, of gebeurt er thuis iets ernstigs? Meld het zo snel mogelijk bij je studieadviseur."
+      ],
+      [
+       "o5",
+       "Negatief bsa: haal je de norm niet? Dan mag je niet verder met deze opleiding."
+      ]
+     ],
+     "note": "Verzonnen en korter gemaakt. De echte bsa-regels verschillen per opleiding en staan in je eigen OER.",
+     "plain": "Bsa: bindend studieadvies, het advies aan het eind van je eerste jaar. Studiepunten: punten die je krijgt als je een vak haalt. OER: onderwijs- en examenregeling, het reglement van je opleiding."
+    },
+    "punten": {
+     "type": "table",
+     "title": "Studiepunten van Sam na blok 1",
+     "from": "Studentenportaal (verzonnen)",
+     "rows": [
+      [
+       "p1",
+       "Vak 1 (5 punten)",
+       "gehaald"
+      ],
+      [
+       "p2",
+       "Vak 2 (5 punten)",
+       "niet gehaald"
+      ],
+      [
+       "p3",
+       "Vak 3 (5 punten)",
+       "niet gehaald"
+      ],
+      [
+       "p4",
+       "Punten na blok 1",
+       "5 van de 15"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Blok: een periode van een paar weken met eigen vakken en toetsen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Alle regels over het bsa staan in de onderwijs- en examenregeling (OER) van je opleiding."
+     ],
+     [
+      "r2",
+      "Iedere student krijgt aan het eind van het 1e jaar een studieadvies. Je moet op tijd gewaarschuwd worden als dat negatief kan worden."
+     ],
+     [
+      "r3",
+      "Bij een negatief bsa moet je soms stoppen met je opleiding. Dat hangt af van je hogeschool of universiteit."
+     ],
+     [
+      "r4",
+      "Je opleiding moet rekening houden met persoonlijke omstandigheden. Denk aan een handicap of bijzondere familieomstandigheden."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "adviseur",
+     "short": "Afspraak studieadviseur",
+     "type": "single",
+     "docs": [
+      "punten",
+      "oer"
+     ],
+     "prompt": "Sam heeft na blok 1 maar 5 van de 15 punten. Wanneer maakt Sam een afspraak met de studieadviseur?",
+     "options": [
+      [
+       "a",
+       "Na blok 3, na het laatste advies"
+      ],
+      [
+       "b",
+       "Na het bsa in de zomer"
+      ],
+      [
+       "c",
+       "Na blok 1, dus nu meteen"
+      ],
+      [
+       "d",
+       "Na een tweede slecht blok"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "doc": "oer",
+      "line": "o3"
+     },
+     "retry": "Lees in de OER het stuk over de studieadviseur. Heeft Sam minder dan de helft?",
+     "hint": "De helft van 15 is 7,5.",
+     "explain": "Sam heeft 5 van de 15 punten, minder dan de helft. Volgens de OER maakt Sam dus meteen een afspraak.",
+     "sources": [
+      "roBsa"
+     ]
+    },
+    {
+     "id": "omstandigheden",
+     "short": "Iets ernstigs thuis",
+     "type": "single",
+     "docs": [
+      "oer"
+     ],
+     "situ": "In blok 2 wordt de vader van Sam ernstig ziek. Sam mist daardoor veel colleges.",
+     "prompt": "Wat doet Sam het best volgens de OER?",
+     "options": [
+      [
+       "a",
+       "Het pas melden als het bsa negatief is"
+      ],
+      [
+       "b",
+       "Het meteen melden bij de studieadviseur"
+      ],
+      [
+       "c",
+       "Het alleen vertellen aan de docent van één vak"
+      ],
+      [
+       "d",
+       "Het voor zich houden en later alles inhalen"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "doc": "oer",
+      "line": "o4"
+     },
+     "retry": "Lees in de OER het stuk over persoonlijke omstandigheden.",
+     "hint": "Wachten maakt het lastiger om rekening te houden met je situatie.",
+     "explain": "Sam meldt het zo snel mogelijk bij de studieadviseur. De opleiding moet rekening houden met persoonlijke omstandigheden.",
+     "sources": [
+      "roBsa"
+     ]
+    },
+    {
+     "id": "norm",
+     "short": "De norm halen",
+     "type": "single",
+     "docs": [
+      "oer"
+     ],
+     "prompt": "Stel: Sam heeft aan het eind van het jaar 38 punten. Haalt Sam de norm uit deze OER?",
+     "options": [
+      [
+       "a",
+       "Ja, want Sam heeft meer dan de helft"
+      ],
+      [
+       "b",
+       "Nee, Sam komt 7 punten tekort"
+      ],
+      [
+       "c",
+       "Ja, want de norm geldt pas in jaar 2"
+      ],
+      [
+       "d",
+       "Nee, Sam komt 22 punten tekort"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "doc": "oer",
+      "line": "o1"
+     },
+     "retry": "Lees in de OER de bsa-norm. Hoeveel punten moet Sam minstens halen?",
+     "hint": "Reken 45 min 38.",
+     "explain": "De norm in deze OER is 45 punten. Sam heeft er 38 en komt dus 7 punten tekort.",
+     "sources": [
+      "roBsa"
+     ]
+    }
+   ],
+   "digit": "7",
+   "clue": "Het 4e cijfer: hoeveel punten kwam Sam tekort voor de norm van 45?",
+   "clueFull": true,
+   "clueDocs": [
+    "oer"
+   ],
+   "clueRetry": "Reken 45 min 38.",
+   "clueWrong": {
+    "6": "Tel nog eens: 45 min 38.",
+    "8": "Tel nog eens: 45 min 38."
+   },
+   "remember": "De bsa-regels staan in de OER van je eigen opleiding. Gaat het mis? Ga meteen naar je studieadviseur.",
+   "teacherNote": "Zeg erbij: de OER en de norm van 45 punten zijn verzonnen. De echte norm verschilt per opleiding, ook binnen één universiteit; kijk in de OER van je eigen opleiding. Gespreksvraag: wat zou jou tegenhouden om naar een studieadviseur te gaan?",
+   "teacherDetail": "Rijksoverheid (Wat is het bindend studieadvies (bsa) in het hoger onderwijs?): iedere student krijgt aan het eind van het 1e studiejaar een studieadvies; de universiteit of hogeschool bepaalt zelf of het bindend is; alle regels staan in de OER van de opleiding; je moet tijdig gewaarschuwd worden; bij een negatief bsa moet je, afhankelijk van het beleid, stoppen; de opleiding moet rekening houden met persoonlijke omstandigheden, zoals een handicap of bijzondere familieomstandigheden. Normen, tussentijdse adviezen en termijnen voor het melden van omstandigheden verschillen per opleiding. Daarom is de OER in deze kamer verzonnen. Voor een editie van één opleiding: vervang de OER door de echte regels, na controle door een studieadviseur.",
+   "discuss": [
+    "Waar vind je de studieadviseur van je eigen opleiding?"
+   ]
+  }
+ ],
+ "debrief": [
+  "Wat regel je in de eerste week na je verhuizing?",
+  "Wanneer betaal je zelf premie, en wat doe je als je inkomen verandert?",
+  "Waar vind je de bsa-regels van je opleiding, en wanneer ga je naar je studieadviseur?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik een kamer vind",
+   "mijn inkomen verandert",
+   "een blok slecht gaat"
+  ],
+  "then": [
+   "betaal ik niets voordat ik de kamer heb gezien",
+   "geef ik het binnen 4 weken door in Mijn toeslagen",
+   "maak ik meteen een afspraak met mijn studieadviseur"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "een maand"
+  ]
+ },
+ "slip": {
+  "title": "Mijn eerste maand",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Mijn verhuisdag, en uiterlijk doorgeven op:",
+    "lines": 1
+   },
+   {
+    "label": "Wat ik check voor mijn zorgverzekering en zorgtoeslag:",
+    "lines": 1
+   },
+   {
+    "label": "Mijn budget om uit te gaan, per week:",
+    "hint": "€ ......",
+    "lines": 0
+   },
+   {
+    "label": "Mijn studieadviseur en waar ik de OER vind:",
+    "lines": 2
+   }
+  ],
+  "footer": "Hulp: je gemeente (inschrijven), Mijn DUO (studiefinanciering), de BelastingTelefoon (toeslagen) en je studieadviseur."
+ },
+ "teacher": {
+  "level": "Eerstejaars studenten (hbo en wo)",
+  "audience": [
+   "Eerstejaars studenten (hbo en wo), in een introductieweek zoals de Eurekaweek of in de eerste collegeweken. Een studentmentor of begeleider geeft de les; er is geen docent nodig. Het gaat over een kamer en de gemeente, zorgverzekering en zorgtoeslag, DUO en een budget, en het bsa.",
+   "De regels komen van de Rijksoverheid, DUO, de Belastingdienst en de Fraudehelpdesk, gecontroleerd op 11 december 2026. De OER in kamer 4, de personen en de meeste bedragen zijn verzonnen; de bedragen van DUO en het eigen risico zijn echt.",
+   "De les is nieuw, nog niet getest en niet openbaar. Hij is bedoeld voor na de schoolpilot."
+  ],
+  "goal": "1. De student herkent signalen van een nepkamer en geeft een verhuizing uiterlijk 5 dagen erna door aan de gemeente. 2. De student weet vanaf wanneer je zelf premie betaalt en geeft een nieuw inkomen binnen 4 weken door voor de zorgtoeslag. 3. De student rekent met de bedragen van DUO, weet dat een lening terug moet met rente en maakt een budget met ruimte om uit te gaan. 4. De student weet dat de bsa-regels in de OER staan en gaat op tijd naar de studieadviseur.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de teams hun telefoon of laptop alvast pakken. Stel de groep een of twee open vragen, bijvoorbeeld: Wat moet je in je eerste maand regelen? Wat is een bsa? Vraag niet naar eigen ervaringen. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet vooraf alleen de link in de groepsapp. Start de les pas in de zaal. Zeg: de mensen, de opleiding en de meeste bedragen zijn verzonnen. De regels zijn echt. Speel in teams van 2 tot 4 op één scherm. Spreek af: wie leest voor, wie tikt. Wissel per kamer."
+   },
+   {
+    "from": 4,
+    "to": 7,
+    "title": "Startcheck",
+    "text": "Elk team beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+   },
+   {
+    "from": 7,
+    "to": 29,
+    "title": "Escape",
+    "text": "Start de timer. Teams spelen vier kamers en schrijven elk cijfer op. Loopt een team achter? Wijs naar de regel, niet naar het antwoord."
+   },
+   {
+    "at": 29,
+    "title": "Stop",
+    "text": "Op minuut 29 stopt iedereen, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Noem bij vragen over toeslagen de BelastingTelefoon, over studiefinanciering Mijn DUO, en over de studie de studieadviseur. Alle teams doen daarna de eindcheck."
+   },
+   {
+    "from": 29,
+    "to": 32,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk team wat het goed had, voor en na."
+   },
+   {
+    "from": 32,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Vraag met handopsteken: welk team had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag niet naar eigen ervaringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn eerste maand",
+    "text": "Iedereen kiest een eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt op minuut 29."
+   }
+  ],
+  "materials": [
+   "een telefoon of laptop per team van 2 tot 4",
+   "pen en papier voor de cijfers",
+   "een scherm of beamer voor de timer, als die er is",
+   "1 papiertje \"Mijn eerste maand\" per student (vooraf geprint, als je het gebruikt)"
+  ],
+  "tip": "Na twee foute antwoorden gaan de antwoorden op slot: de les stuurt het team terug naar de tekst en geeft het goede antwoord pas na 8 seconden vrij. Dat telt niet mee bij \"In één keer goed\". Zeg: goed lezen gaat sneller.",
+  "care": [
+   "Sommige studenten hebben weinig geld, schulden of geen steun van thuis. Vraag niet naar eigen ervaringen of naar geld. Praat alleen over Sam en Lina.",
+   "Vertelt iemand toch iets over geldzorgen of problemen thuis? Zeg: dank dat je het zegt. Wijs na de les op de studieadviseur of de studentendecaan.",
+   "Geef geen advies over een verzekeraar, een bank of een studiekeuze. Verwijs naar DUO, de Belastingdienst en de studieadviseur.",
+   "Studenten uit het buitenland hebben andere stappen, zoals een eerste inschrijving en een BSN. Deze Nederlandse versie behandelt die niet."
+  ],
+  "faq": [
+   {
+    "q": "Wat als iemand de verhuizing te laat doorgeeft?",
+    "a": "Doorgeven moet uiterlijk 5 dagen na de verhuizing (Rijksoverheid). Te laat? Geef het alsnog zo snel mogelijk door. Te laat doorgeven kan een boete opleveren (Rijksoverheid, How do I inform the municipality of a change of address?)."
+   },
+   {
+    "q": "Ik kom uit het buitenland. Gelden deze stappen ook voor mij?",
+    "a": "Niet allemaal. Voor een eerste inschrijving in Nederland, een BSN en je zorgverzekering gelden andere stappen. Kijk op de internationale pagina's van je hogeschool of universiteit. Een Engelse versie van deze les is er nog niet."
+   },
+   {
+    "q": "Wat gebeurt er als je niet verzekerd bent terwijl het moet?",
+    "a": "Dan stuurt het CAK een brief. Je hebt dan 3 maanden om je te verzekeren, anders volgen boetes (Rijksoverheid, Wat gebeurt er als ik niet verzekerd ben?)."
+   },
+   {
+    "q": "Hoeveel zorgtoeslag krijg je in 2027?",
+    "a": "Dat noemt de les niet: de bedragen en de inkomensgrens voor 2027 waren bij het maken nog niet definitief. Een proefberekening kan op toeslagen.nl."
+   },
+   {
+    "q": "Is 45 punten de echte bsa-norm?",
+    "a": "Nee, de OER in kamer 4 is verzonnen. De norm verschilt per opleiding, ook binnen één universiteit. De echte regels staan in de OER van je eigen opleiding (Rijksoverheid)."
+   },
+   {
+    "q": "Wanneer ben je uitwonend voor DUO?",
+    "a": "Als je bij de gemeente op een ander adres staat dan je ouders en daar ook woont. Je woonsituatie wijzig je zelf in Mijn DUO; DUO kijkt naar de situatie op de 1e van de maand (DUO, Uitwonend)."
+   },
+   {
+    "q": "Moet een lening van DUO terug als je je diploma haalt?",
+    "a": "Ja. Een lening betaal je na je studie terug, met rente. De aanvullende beurs wordt wel een gift als je binnen 10 jaar je diploma haalt (DUO, Lenen)."
+   }
+  ],
+  "closing": "Noem één ding dat je deze week regelt.",
+  "answers": {
+   "head": [
+    "Kamer",
+    "Vraag",
+    "Goed antwoord"
+   ],
+   "rows": [
+    [
+     "1",
+     "Signalen van nep",
+     "Je kunt de kamer niet vooraf bekijken; Je moet naar een buitenlandse rekening betalen"
+    ],
+    [
+     "1",
+     "Verhuizing doorgeven",
+     "Donderdag 2 september 2027"
+    ],
+    [
+     "1",
+     "Uitwonend voor DUO",
+     "Zelf de woonsituatie aanpassen in Mijn DUO"
+    ],
+    [
+     "1",
+     "**Cijfer**",
+     "**5** (uiterlijk 5 dagen na de verhuizing)"
+    ],
+    [
+     "2",
+     "Vanaf wanneer premie",
+     "Vanaf 1 oktober 2027"
+    ],
+    [
+     "2",
+     "Voorwaarde zorgtoeslag",
+     "Ze is op 1 september nog geen 18 jaar"
+    ],
+    [
+     "2",
+     "Nieuwe bijbaan",
+     "Het nieuwe inkomen doorgeven in Mijn toeslagen"
+    ],
+    [
+     "2",
+     "**Cijfer**",
+     "**4** (nieuw inkomen binnen 4 weken doorgeven)"
+    ],
+    [
+     "3",
+     "Uitwonend of thuiswonend",
+     "€ 200,65"
+    ],
+    [
+     "3",
+     "Geld voor uitgaan",
+     "€ 30"
+    ],
+    [
+     "3",
+     "Extra lenen",
+     "Lina betaalt hem na haar studie terug, met rente"
+    ],
+    [
+     "3",
+     "**Cijfer**",
+     "**3** (€ 30 per week is 3 tientjes)"
+    ],
+    [
+     "4",
+     "Afspraak studieadviseur",
+     "Na blok 1, dus nu meteen"
+    ],
+    [
+     "4",
+     "Iets ernstigs thuis",
+     "Het meteen melden bij de studieadviseur"
+    ],
+    [
+     "4",
+     "De norm halen",
+     "Nee, Sam komt 7 punten tekort"
+    ],
+    [
+     "4",
+     "**Cijfer**",
+     "**7** (45 min 38 punten)"
+    ],
+    [
+     "",
+     "**Code**",
+     "**5437**"
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 Op 28 augustus; A2 Vanaf 1 december 2027; A3 In Mijn toeslagen; A4 Na blok 1, dus meteen. Vorm B: B1 Op 15 september; B2 Vanaf 1 april 2027; B3 In Mijn toeslagen; B4 Na dat advies, dus meteen.",
+   "format": "text"
+  }
+ },
+ "sources": {
+  "fhdHuur": {
+   "name": "Fraudehelpdesk, Een dak boven je hoofd of van je centen beroofd?",
+   "url": "https://www.fraudehelpdesk.nl/campagnes/een-dak-boven-je-hoofd-of-van-je-centen-beroofd/",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "roVerhuizing": {
+   "name": "Rijksoverheid, Hoe kan ik mijn verhuizing doorgeven aan de gemeente?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/gemeenten/hoe-kan-ik-mijn-verhuizing-doorgeven-aan-de-gemeente",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "duoUitwonend": {
+   "name": "DUO, Uitwonend",
+   "url": "https://duo.nl/particulier/studiefinanciering/uitwonend.jsp",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "roVerplicht": {
+   "name": "Rijksoverheid, Ben ik verplicht een zorgverzekering af te sluiten?",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "roER": {
+   "name": "Rijksoverheid, Wanneer betaal ik een eigen risico voor mijn zorg?",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "roZorgtoeslag": {
+   "name": "Rijksoverheid, Kan ik zorgtoeslag krijgen?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/kan-ik-zorgtoeslag-krijgen",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "bdVoorschot": {
+   "name": "Belastingdienst, Ik krijg een voorschotbeschikking van toeslagen: wat is dat?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/voorschotbeschikking-toeslagen",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "bdWijz": {
+   "name": "Belastingdienst, Wijzigingen doorgeven voor uw toeslag",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "duoBedragen": {
+   "name": "DUO, Bedragen studiefinanciering (bijgewerkt 9 november 2026)",
+   "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "duoLenen": {
+   "name": "DUO, Lenen",
+   "url": "https://duo.nl/particulier/studiefinanciering/lenen.jsp",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  },
+  "roBsa": {
+   "name": "Rijksoverheid, Wat is het bindend studieadvies (bsa) in het hoger onderwijs?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/wat-is-het-bindend-studieadvies-bsa-in-het-hoger-onderwijs-ho",
+   "checked": "2026-12-11",
+   "until": "Re-check in July 2027"
+  }
+ },
+ "fast": {
+  "q": "Een vriend verhuist op 1 september 2027 naar een kamer. Welke twee dingen regelt hij in de eerste week?",
+  "a": "Hij geeft zijn verhuizing uiterlijk 6 september door aan de gemeente. En hij past zijn woonsituatie aan in Mijn DUO."
+ }
+}
