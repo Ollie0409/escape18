@@ -220,5 +220,11 @@
   "build": "veilig-op-stage-20261207-98fa6f8-e28afa1",
   "data_sha1": "98fa6f8e4af92027e6add42bc0a0b72ca38ec85d",
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
+ },
+ "niet-te-koop": {
+  "engine": "nu-kopen-later-betalen.html.tpl",
+  "build": "niet-te-koop-20261211-7a16cc4-e28afa1",
+  "data_sha1": "7a16cc41b8a81a9a19157395bf64430b7fe5ee10",
+  "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
  }
 }
