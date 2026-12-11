@@ -740,7 +740,7 @@
      "docs": [
       "zorg"
      ],
-     "prompt": "What does she pay in total in 2027 more or less than now? Count eigen risico and premium.",
+     "prompt": "Does Noor pay more or less in 2027 than without voluntary eigen risico, and how much? Count the eigen risico and the premium discount (premiekorting).",
      "situ": "Suppose Noor had chosen € 500 voluntary extra and got a € 20 discount per month. Her hospital bills are € 470 together. Those also count for the voluntary eigen risico. No more care comes in 2027.",
      "options": [
       [
@@ -770,8 +770,8 @@
       }
      ],
      "retry": "Work out two things: how much more eigen risico, and how much discount in 12 months.",
-     "hint": "With € 900 eigen risico: how much of the € 470 does Noor pay herself?",
-     "explain": "With € 900 eigen risico Noor pays the € 470 completely herself: € 70 more than now. The discount is 12 × € 20 = € 240. Together she pays € 170 less. With a big hospital bill you pay up to € 900. Then it is € 260 more expensive.",
+     "hint": "Step 1: with € 900 eigen risico Noor pays the € 470 herself. That is € 70 more than with € 400 eigen risico. Step 2: the premium discount is 12 times € 20.",
+     "explain": "With € 900 eigen risico Noor pays the € 470 completely herself: € 70 more than with € 400 eigen risico. The premium discount is 12 × € 20 = € 240. Together she pays € 170 less. With a big hospital bill you pay up to € 900. Then it is € 260 more expensive.",
      "sources": [
       "zvw20",
       "roER",
