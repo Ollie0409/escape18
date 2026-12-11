@@ -67,6 +67,8 @@ test('mode: default les; wedstrijd only for flagged lessons; research forced off
   const q = join(core, les.code, tid(2));
   assert.equal(q.welcome.mode, 'les');
   assert.equal(q.welcome.name, undefined);
+  assert.equal(q.welcome.sc, undefined);
+  assert.deepEqual(p.welcome.sc, { qs: {}, roomsDone: [], finished: false, finishedAt: null, lastProgressAt: null });
   assert.equal(q.welcome.label, 'Team 1 Oranje');
 });
 

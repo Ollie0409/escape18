@@ -196,7 +196,7 @@
         }
         c.hello = true; T.online = true; T.lastSeen = t;
         var w = { t: 'welcome', team: T.team, n: T.n, label: T.label, colour: T.colour, lesson: C.cls.lesson, mode: C.cls.mode || 'les', minutes: C.cls.minutes, research: !!C.cls.research, timer: clone(C.cls.timer), state: C.cls.state, now: t };
-        if (isWedstrijd(C)) { w.name = T.name; w.taken = takenNames(C); w.left = renamesLeft(T); }
+        if (isWedstrijd(C)) { w.name = T.name; w.taken = takenNames(C); w.left = renamesLeft(T); w.sc = { qs: clone(T.qs || {}), roomsDone: clone(T.roomsDone || []), finished: T.finished === true, finishedAt: T.finishedAt, lastProgressAt: T.lastProgressAt }; }
         res.push(out(conn, code, w));
         res.push(teamMsg(C, c.team));
         if (isNew && isWedstrijd(C) && C.cls.state === 'lobby') res.push(out('pupils', code, { t: 'names', taken: takenNames(C) }));

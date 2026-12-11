@@ -650,7 +650,7 @@
   }
 
   function startOffline(lesson, why) {
-    S.lesson = lesson; S.offline = [];
+    S.lesson = lesson; S.offline = []; S.classMode = 'les';
     if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } S.conn = null; }
     var saved = loadStore();
     if (saved && saved.mode === 'offline' && saved.lesson === lesson.slug && Array.isArray(saved.codes)) {

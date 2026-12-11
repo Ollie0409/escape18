@@ -287,6 +287,16 @@
     var m = lessonMeta(P.lesson);
     return Score.score(T.sc, m && Array.isArray(m.rooms) ? m.rooms : null).points;
   }
+  function adoptScore(sc) {
+    if (!Score || !sc) return;
+    if (!T || T.slug !== P.lesson) loadTrack();
+    if (!T || !T.sc) return;
+    var qs = sc.qs && typeof sc.qs === 'object' ? sc.qs : {};
+    Object.keys(qs).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(T.sc.qs, k) && (qs[k] === 0 || qs[k] === 1 || qs[k] === 2)) T.sc.qs[k] = qs[k]; });
+    (Array.isArray(sc.roomsDone) ? sc.roomsDone : []).forEach(function (r) { if (typeof r === 'string' && T.sc.roomsDone.indexOf(r) < 0) T.sc.roomsDone.push(r); });
+    if (sc.finished === true && !T.sc.finished) { T.sc.finished = true; T.sc.finishedAt = typeof sc.finishedAt === 'number' ? sc.finishedAt : Date.now(); }
+    saveTrack();
+  }
   function ptsText(n) { return n + (n === 1 ? ' punt' : ' punten'); }
   function renderPoints() {
     var on = P.contest && P.mode === 'online';
@@ -526,6 +536,8 @@
       P.nameI = typeof m.name === 'number' ? m.name : null;
       P.taken = Array.isArray(m.taken) ? m.taken.filter(function (x) { return typeof x === 'number'; }) : [];
       P.left = typeof m.left === 'number' ? m.left : 0;
+      // A pupil with empty session storage (new tab, app restart) takes over what the relay has scored, so the points match the board.
+      if (m.sc && typeof m.sc === 'object') adoptScore(m.sc);
       document.body.classList.add('is-contest');
       $('h-pause').textContent = 'Pauze';
       $('pause-text').textContent = 'De tijd staat stil. Kijk naar voren. Zodra je docent verder gaat, kunnen jullie weer spelen.';
