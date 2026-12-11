@@ -7,6 +7,13 @@
 (function () {
   'use strict';
   var CONTACT = 'olivierrunge@gmail.com';
+  // Letter code from the postal mailing (assets/brieflink.js keeps it 30 days): 5 capitals or digits, a school or board, never a person.
+  function letterCode() {
+    try {
+      var o = JSON.parse(window.localStorage.getItem('e18_s') || 'null');
+      return (o && typeof o.c === 'string' && /^[A-Z0-9]{5}$/.test(o.c) && typeof o.t === 'number' && o.t > Date.now()) ? o.c : '';
+    } catch (e) { return ''; }
+  }
   var PERSONAL = /^(gmail|googlemail|hotmail|outlook|live|msn|icloud|me|mac|yahoo|ymail|aol|gmx|proton|protonmail|pm|ziggo|kpnmail|kpnplanet|planet|home|hetnet|xs4all|telfort|chello|casema|upcmail|tele2|caiway|online)\.[a-z.]{2,}$/;
   var EMAIL = /^[^\s@<>(),;:"\\]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,24}$/i;
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
@@ -201,8 +208,10 @@
     send.textContent = 'Bezig met versturen';
     var endpoint = window.E18_CONFIG && window.E18_CONFIG.endpoint;
     if (!endpoint || !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint) || typeof window.fetch !== 'function') return fallback();
-    var body = JSON.stringify({ action: 'interest', lesson: cur.slug, email: email, school: school.value.trim().slice(0, 120),
-      newsletter: !!news.checked, website: web.value });
+    var req = { action: 'interest', lesson: cur.slug, email: email, school: school.value.trim().slice(0, 120),
+      newsletter: !!news.checked, website: web.value };
+    var lc = letterCode(); if (lc) req.s = lc; // letter code (assets/brieflink.js), 30 days; only the code, never a person
+    var body = JSON.stringify(req);
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
     window.fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, credentials: 'omit',

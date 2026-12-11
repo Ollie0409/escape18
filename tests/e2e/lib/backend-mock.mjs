@@ -40,14 +40,16 @@ export function newBackend() {
     getLastRow: () => rowsOf.length, setFrozenRows() {}, appendRow: r => { rowsOf.push(r.slice()); },
     getRange: (a, b, c, d) => typeof a === 'string' ? { setNumberFormat() {} } : {
       getValues: () => Array.from({ length: c || 1 }, (_, i) => Array.from({ length: d || 1 }, (_, j) => { const row = rowsOf[a - 1 + i] || []; return row[b - 1 + j] === undefined ? '' : row[b - 1 + j]; })),
+      getValue: () => { const row = rowsOf[a - 1] || []; return row[b - 1] === undefined ? '' : row[b - 1]; },
       setValue: v => { rowsOf[a - 1][b - 1] = v; }, setValues: v => { v.forEach((row, i) => { rowsOf[a - 1 + i] = row.slice(); }); }, setNumberFormat() {}
     }
   });
-  let interestTab = null;
+  const visits = [];
+  let interestTab = null, visitTab = null; // visitTab: tab brieven (action visit, Code.gs v2.11)
   const ctx = {
     SpreadsheetApp: { getActiveSpreadsheet: () => ({
-      getSheetByName: n => n === 'events' ? sheet : n === 'interesse' ? interestTab : null,
-      insertSheet: n => n === 'interesse' ? (interestTab = tab(interest)) : sheet, getUrl: () => 'x' }), flush() {} },
+      getSheetByName: n => n === 'events' ? sheet : n === 'interesse' ? interestTab : n === 'brieven' ? visitTab : null,
+      insertSheet: n => n === 'interesse' ? (interestTab = tab(interest)) : n === 'brieven' ? (visitTab = tab(visits)) : sheet, getUrl: () => 'x' }), flush() {} },
     LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
     UrlFetchApp: { fetch: () => ({ getResponseCode: () => 200, getContentText: () => fs.readFileSync(REPO + '/lessons.json', 'utf8') }) },
     MailApp: { getRemainingDailyQuota: () => 100, sendEmail: m => { mails.push(m); } },
@@ -66,7 +68,7 @@ export function newBackend() {
   vm.runInContext(SRC + '\nthis.__ = { doPost, doGet, readAll_ };', ctx);
   const B = ctx.__;
   return {
-    rows, cache, interest, mails,
+    rows, cache, interest, mails, visits,
     post: text => JSON.parse(B.doPost({ postData: { contents: text } }).getContent()),
     get: params => { const out = B.doGet({ parameter: params }).getContent(); try { return JSON.parse(out); } catch { return out; } },
     // Stored events as objects (data parsed)
