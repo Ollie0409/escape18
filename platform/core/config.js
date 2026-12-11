@@ -4,5 +4,7 @@
    (BroadcastChannel between tabs of one browser, postMessage to same-origin frames); no network at all.
    lessonBase: folder that holds <slug>/index.html, relative to the platform root ('lessons/' in the bundle, '../' on the live site).
    catalog: lesson catalog, relative to the platform root.
-   research: the existing Google Apps Script endpoint, used only when the teacher ticks research logging (off by default). */
-window.E18P_CONFIG = { relay: '', lessonBase: '../', catalog: 'catalog.json', research: 'https://script.google.com/macros/s/AKfycbxSxoV_mnLENuquB2RGu6px43ZQEJlyOMVR4aRqy1jpWkYm7PMKyoJhFdkMbFN3h8A4/exec' };
+   research: the existing Google Apps Script endpoint, used only when the teacher ticks research logging (off by default).
+   wedstrijd: global switch for wedstrijdmodus in the UI (off until launch). Lessons also need wedstrijd: true in catalog.json,
+   which the relay checks as well; route-18 and verzekerd stay false until after the pilot report of 26 February. */
+window.E18P_CONFIG = { relay: '', wedstrijd: false, lessonBase: '../', catalog: 'catalog.json', research: 'https://script.google.com/macros/s/AKfycbxSxoV_mnLENuquB2RGu6px43ZQEJlyOMVR4aRqy1jpWkYm7PMKyoJhFdkMbFN3h8A4/exec' };

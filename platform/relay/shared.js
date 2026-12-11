@@ -29,7 +29,8 @@ export function corsHeaders(origin) {
   };
 }
 
-// Body of POST /api/class -> {lesson, minutes, research} or null. Unknown fields are dropped.
+// Body of POST /api/class -> {lesson, minutes, research, mode} or null. Unknown fields are dropped.
+// mode is passed on only when it is a string (relay-core checks the value and refuses wedstrijd for lessons without the flag).
 export function parseCreateBody(text) {
   if (typeof text !== 'string' || text.length > MAX_BODY) return null; // body readers already cap the bytes
   let b;
@@ -39,6 +40,8 @@ export function parseCreateBody(text) {
   if (!P.SLUG_RE.test(lesson)) return null;
   const out = { lesson, research: b.research === true };
   if (typeof b.minutes === 'number' || typeof b.minutes === 'string') out.minutes = Number(b.minutes);
+  if (typeof b.mode === 'string') out.mode = b.mode.slice(0, 20);
+  else if (b.mode !== undefined && b.mode !== null) return null;
   return out;
 }
 
@@ -53,13 +56,17 @@ export function wsParams(searchParams) {
   };
 }
 
-// Catalog -> {rooms(slug), known(slug)}. Only slugs in the catalog are known (relay-core then refuses others).
+// Catalog -> {rooms(slug), known(slug), wedstrijd(slug)}. Only slugs in the catalog are known (relay-core then refuses others);
+// wedstrijd(slug) is true only for lessons with wedstrijd: true in the catalog.
 export function catalogIndex(cat) {
-  const map = new Map();
+  const map = new Map(), contest = new Set();
   ((cat && cat.lessons) || []).forEach((l) => {
-    if (l && typeof l.slug === 'string') map.set(l.slug, (l.rooms || []).map((r) => r.id));
+    if (l && typeof l.slug === 'string') {
+      map.set(l.slug, (l.rooms || []).map((r) => r.id));
+      if (l.wedstrijd === true) contest.add(l.slug);
+    }
   });
-  return { rooms: (slug) => map.get(slug) || [], known: (slug) => map.has(slug), size: map.size };
+  return { rooms: (slug) => map.get(slug) || [], known: (slug) => map.has(slug), wedstrijd: (slug) => contest.has(slug), size: map.size };
 }
 
 // Route relay-core outputs to sockets. send(conn, text) and close(conn) are host callbacks.

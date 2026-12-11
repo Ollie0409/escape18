@@ -19,14 +19,27 @@
   var COLOURS = ['Oranje', 'Blauw', 'Groen', 'Paars', 'Geel', 'Rood', 'Turquoise', 'Roze', 'Grijs', 'Bruin'];
   var STATES = ['lobby', 'running', 'ended'];
   var TIMER_ACTIONS = ['start', 'pause', 'resume', 'add'];
+  var MODES = ['les', 'wedstrijd']; // class mode; 'les' when absent (older clients and stored classes)
+  // Wedstrijdmodus team names: fixed list, assigned by the relay (first free one). A team may switch to another free name in the
+  // lobby by index only ({t:'name', i}); free text is never accepted. Order is part of the protocol: append only.
+  var TEAM_NAMES = [
+    'De Toeslagtijgers', 'De Budgetbevers', 'De Saldospechten', 'De Huurhazen', 'De Loonleeuwen',
+    'De Bonnetjesberen', 'De Polisuilen', 'De Rentereigers', 'De Belastingbuffels', "De Zorgzebra's",
+    'De Kassakraaien', 'De Pinpingu\u00efns', "De Contractcobra's", 'De Spaarmuizen', 'De Rekeningree\u00ebn',
+    'De Muntmarmotten', 'De Centenegels', 'De Begrotingsbijen', 'De Premiepanters', 'De Bankbuizerds',
+    'De Studieschildpadden', "De Factuurflamingo's", "De Aflossingsalpaca's", "De Kortingkoala's", 'De Huishoudhamsters',
+    'De Inkomensijsvogels', 'De Vakantiegeldvossen', 'De Stageooievaars', 'De Dossierdolfijnen', 'De Werkwolven',
+    'De Opslagotters', 'De Garantiegiraffen', 'De Kostenkangoeroes', 'De Valutavalken', 'De Buffereekhoorns',
+    'De Maandmieren', 'De Kluiskikkers', 'De Zakgeldzeehonden', 'De Pensioenpauwen', 'De Dekkingsdassen'
+  ];
   var WISHES = ['zorgverzekering', 'abonnementen', 'verzekeringen', 'belasting', 'budget', 'studiekeuze', 'studiefinanciering', 'wonen', 'werk', 'anders'];
   // Message types per direction (unknown types are ignored by both sides).
   var MSG = {
-    pupilToRelay: ['hello', 'events', 'ping'],
+    pupilToRelay: ['hello', 'events', 'name', 'ping'],
     teacherToRelay: ['hello', 'timer', 'state', 'lesson', 'ping'],
-    relayToClient: ['welcome', 'error', 'ack', 'pong', 'snapshot', 'team', 'timer', 'state', 'lesson']
+    relayToClient: ['welcome', 'error', 'ack', 'pong', 'snapshot', 'team', 'timer', 'state', 'lesson', 'name', 'names']
   };
-  var ERRORS = ['no-class', 'ended', 'full', 'key', 'team', 'role', 'bad-frame'];
+  var ERRORS = ['no-class', 'ended', 'full', 'key', 'team', 'role', 'bad-frame', 'name'];
 
   // ---------- validators (Code.gs) ----------
   function vInt(lo, hi) { return function (v) { return (typeof v === 'number' && Math.floor(v) === v && v >= lo && v <= hi) ? v : undefined; }; }
@@ -120,6 +133,8 @@
   function normCode(s) { return String(s == null ? '' : s).toUpperCase().replace(/[\s.-]/g, ''); }
   function teamLabel(n) { return 'Team ' + n + ' ' + COLOURS[(n - 1) % COLOURS.length]; }
   function teamColour(n) { return COLOURS[(n - 1) % COLOURS.length]; }
+  // Name for index i of TEAM_NAMES, or null for anything that is not a valid index (never coerces strings).
+  function teamName(i) { return (typeof i === 'number' && Math.floor(i) === i && i >= 0 && i < TEAM_NAMES.length) ? TEAM_NAMES[i] : null; }
 
   // ---------- frames ----------
   // Parse a text frame (string) or accept an object. Returns {ok, msg, err}.
@@ -144,9 +159,9 @@
   return {
     V: V, ALPH: ALPH, B62: B62, CODE_RE: CODE_RE, TEAM_RE: TEAM_RE, KEY_RE: KEY_RE, SLUG_RE: SLUG_RE, PRODUCT_RE: PRODUCT_RE,
     MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_BATCH: MAX_BATCH, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
-    COLOURS: COLOURS, STATES: STATES, TIMER_ACTIONS: TIMER_ACTIONS, WISHES: WISHES, MSG: MSG, ERRORS: ERRORS,
+    COLOURS: COLOURS, MODES: MODES, TEAM_NAMES: TEAM_NAMES, STATES: STATES, TIMER_ACTIONS: TIMER_ACTIONS, WISHES: WISHES, MSG: MSG, ERRORS: ERRORS,
     EVENT_TYPES: Object.keys(TYPES), cleanEvent: cleanEvent, scrubText: scrubText,
     randomString: randomString, isClassCode: isClassCode, newClassCode: newClassCode, newTeamId: newTeamId, newKey: newKey,
-    normCode: normCode, teamLabel: teamLabel, teamColour: teamColour, parseFrame: parseFrame, encodeFrame: encodeFrame, timerLeft: timerLeft
+    normCode: normCode, teamLabel: teamLabel, teamColour: teamColour, teamName: teamName, parseFrame: parseFrame, encodeFrame: encodeFrame, timerLeft: timerLeft
   };
 });

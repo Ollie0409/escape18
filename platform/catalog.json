@@ -49,7 +49,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../eerste-maand/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "verzekerd",
@@ -97,7 +98,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../verzekerd/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": false
   },
   {
    "slug": "eerste-bijbaan",
@@ -147,7 +149,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../eerste-bijbaan/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "op-kamers",
@@ -195,7 +198,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../op-kamers/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "studiefinanciering",
@@ -243,7 +247,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../studiefinanciering/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "route-18",
@@ -291,7 +296,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../route-18/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": false
   },
   {
    "slug": "belasting-terug",
@@ -339,7 +345,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../belasting-terug/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "eerste-bijbaan-mbo",
@@ -387,7 +394,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../eerste-bijbaan-mbo/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "rekening-blijft-liggen",
@@ -435,7 +443,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../rekening-blijft-liggen/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "studiefinanciering-mbo",
@@ -483,7 +492,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../studiefinanciering-mbo/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "je-eerste-stem",
@@ -531,7 +541,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../je-eerste-stem/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "zorgpremie-achterstand",
@@ -579,7 +590,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../zorgpremie-achterstand/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "lenen-en-rood-staan",
@@ -627,7 +639,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../lenen-en-rood-staan/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "huurder-rechten",
@@ -675,7 +688,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../huurder-rechten/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "toeslag-terugbetalen",
@@ -723,7 +737,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../toeslag-terugbetalen/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "studieschuld",
@@ -771,7 +786,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../studieschuld/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "werk-rechten",
@@ -819,7 +835,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../werk-rechten/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "maandbudget",
@@ -867,7 +884,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../maandbudget/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "bankzaken",
@@ -915,7 +933,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../bankzaken/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "kopen-onder-druk",
@@ -963,7 +982,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../kopen-onder-druk/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   },
   {
    "slug": "je-eerste-maand-vmbo",
@@ -1013,7 +1033,8 @@
    ],
    "checkMax": 4,
    "teacherPdf": "../je-eerste-maand-vmbo/docent.pdf",
-   "status": "live"
+   "status": "live",
+   "wedstrijd": true
   }
  ]
 }

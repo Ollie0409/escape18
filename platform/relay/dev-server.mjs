@@ -38,8 +38,11 @@ function catalogLoader(file) {
     return idx;
   }
   cur();
-  return { rooms: (s) => cur().rooms(s), known: (s) => cur().known(s), size: () => cur().size };
+  return { rooms: (s) => cur().rooms(s), known: (s) => cur().known(s), wedstrijd: (s) => cur().wedstrijd(s), size: () => cur().size };
 }
+
+// relay-core createClass errors -> API error codes: les (unknown lesson), mode (bad mode), wedstrijd (lesson without the flag).
+function createError(e) { const m = e && e.message; return m === 'mode' || m === 'wedstrijd' ? m : 'les'; }
 
 function send(res, status, body, headers) {
   res.writeHead(status, Object.assign({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }, headers || {}));
@@ -87,7 +90,7 @@ export function startDevServer(opts) {
   const root = path.resolve(opts.root || REPO_ROOT);
   const cat = catalogLoader(opts.catalog || path.join(root, 'platform', 'catalog.json'));
   const allowed = originList(opts.origins);
-  const core = RC.create({ rooms: cat.rooms, known: cat.known, now: opts.now });
+  const core = RC.create({ rooms: cat.rooms, known: cat.known, wedstrijd: cat.wedstrijd, now: opts.now });
   const socks = new Map(); // conn -> ws
   const route = makeRouter(core,
     (c, text) => { const ws = socks.get(c); if (ws && ws.readyState === 1) ws.send(text); },
@@ -103,7 +106,7 @@ export function startDevServer(opts) {
     const body = parseCreateBody(await readBody(req));
     if (!body || !cat.known(body.lesson)) return send(res, 400, JSON.stringify({ error: 'les' }), jsonHeaders(cors));
     let r;
-    try { r = core.createClass(body); } catch (e) { return send(res, 400, JSON.stringify({ error: 'les' }), jsonHeaders(cors)); }
+    try { r = core.createClass(body); } catch (e) { return send(res, 400, JSON.stringify({ error: createError(e) }), jsonHeaders(cors)); }
     send(res, 200, JSON.stringify({ code: r.code, key: r.key, expiresAt: r.expiresAt }), jsonHeaders(cors));
   }
 
