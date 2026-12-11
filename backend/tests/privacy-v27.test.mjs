@@ -1,6 +1,6 @@
 // Backend v2.7 privacy checks (3 Dec 2026), in-memory Sheet like class-sim.test.mjs. Run: node --test backend/tests/privacy-v27.test.mjs
 // (1) the class summary is only available up to CLASS_DAYS after the last row of that class; (2) dailyJob wipes teacher free text
-// TEXT_DAYS after receipt and leaves the rest; (3) the weekly digest carries no free text; (4) the receipt says v 2.11 (since 11 Dec 2026).
+// TEXT_DAYS after receipt and leaves the rest; (3) the weekly digest carries no free text; (4) the receipt says v 2.12 (since 11 Dec 2026).
 // v2.8 (4 Dec 2026): feedback pay, decider and quote are kept, checked, wiped (decider) and shown without the decider text in the digest.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -48,10 +48,10 @@ const post = (B, batch) => JSON.parse(B.doPost({ postData: { contents: JSON.stri
 
 const start = code => ({ type: 'teacher_start', product: 'escape18-route-18', version: 'v', class: code, session: 'Teacher001', eid: ('ts' + code + 'zzzz').slice(0, 8).toLowerCase(), data: { variant: 'basis', rooms: 3 } });
 
-test('receipt carries v 2.11', () => {
+test('receipt carries v 2.12', () => {
   const { B } = env('2026-12-14T10:00:00Z');
   const r = post(B, [start('KLASB'), ev(0, 0)]);
-  assert.equal(r.ok, true); assert.equal(r.stored, 2); assert.equal(r.v, '2.11'); assert.equal(B.BACKEND_V, '2.11');
+  assert.equal(r.ok, true); assert.equal(r.stored, 2); assert.equal(r.v, '2.12'); assert.equal(B.BACKEND_V, '2.12');
 });
 
 test('class summary until CLASS_DAYS after the last row, then expired', () => {

@@ -44,12 +44,12 @@ export function newBackend() {
       setValue: v => { rowsOf[a - 1][b - 1] = v; }, setValues: v => { v.forEach((row, i) => { rowsOf[a - 1 + i] = row.slice(); }); }, setNumberFormat() {}
     }
   });
-  const visits = [];
-  let interestTab = null, visitTab = null; // visitTab: tab brieven (action visit, Code.gs v2.11)
+  const visits = [], starts = [];
+  let interestTab = null, visitTab = null, startTab = null; // visitTab: tab brieven (action visit, Code.gs v2.11); startTab: tab start (action start, v2.12)
   const ctx = {
     SpreadsheetApp: { getActiveSpreadsheet: () => ({
-      getSheetByName: n => n === 'events' ? sheet : n === 'interesse' ? interestTab : n === 'brieven' ? visitTab : null,
-      insertSheet: n => n === 'interesse' ? (interestTab = tab(interest)) : n === 'brieven' ? (visitTab = tab(visits)) : sheet, getUrl: () => 'x' }), flush() {} },
+      getSheetByName: n => n === 'events' ? sheet : n === 'interesse' ? interestTab : n === 'brieven' ? visitTab : n === 'start' ? startTab : null,
+      insertSheet: n => n === 'interesse' ? (interestTab = tab(interest)) : n === 'brieven' ? (visitTab = tab(visits)) : n === 'start' ? (startTab = tab(starts)) : sheet, getUrl: () => 'x' }), flush() {} },
     LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
     UrlFetchApp: { fetch: () => ({ getResponseCode: () => 200, getContentText: () => fs.readFileSync(REPO + '/lessons.json', 'utf8') }) },
     MailApp: { getRemainingDailyQuota: () => 100, sendEmail: m => { mails.push(m); } },
@@ -68,7 +68,7 @@ export function newBackend() {
   vm.runInContext(SRC + '\nthis.__ = { doPost, doGet, readAll_ };', ctx);
   const B = ctx.__;
   return {
-    rows, cache, interest, mails, visits,
+    rows, cache, interest, mails, visits, starts,
     post: text => JSON.parse(B.doPost({ postData: { contents: text } }).getContent()),
     get: params => { const out = B.doGet({ parameter: params }).getContent(); try { return JSON.parse(out); } catch { return out; } },
     // Stored events as objects (data parsed)
