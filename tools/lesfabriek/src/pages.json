@@ -220,5 +220,11 @@
   "build": "veilig-op-stage-20261207-98fa6f8-e28afa1",
   "data_sha1": "98fa6f8e4af92027e6add42bc0a0b72ca38ec85d",
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
+ },
+ "vl-klaar-voor-18": {
+  "engine": "nu-kopen-later-betalen.html.tpl",
+  "build": "vl-klaar-voor-18-20261211-e677f88-e28afa1",
+  "data_sha1": "e677f884e0d9c5d9e95e90e234eb900b31365409",
+  "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
  }
 }
