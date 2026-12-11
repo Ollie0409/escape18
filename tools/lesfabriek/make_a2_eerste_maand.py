@@ -145,7 +145,7 @@ GLOSS = [('🔑', 'DigiD', 'je persoonlijke inlog voor websites van de overheid.
          ('🧑‍🏫', 'Mentor', 'de docent die jou helpt op school.', 'the teacher who helps you at school.')]
 WORDS = ('<details class="e18-words"><summary>Woordenlijst: lees dit eerst</summary><dl>'
          + ''.join(f'<div><dt><span aria-hidden="true">{i}</span> {w}</dt><dd>{d}</dd></div>' for i, w, d, _ in GLOSS) + '</dl></details>')
-ANCHOR = '<p class="front-lead">Je wordt 18. Ineens regel je alles zelf.</p></div>'
+ANCHOR = '<p class="front-lead">Als je 18 wordt, regel je ineens alles zelf.</p></div>'
 assert s.count(ANCHOR) == 1, 'front-lead anchor'
 if 'class="e18-words"' not in s:
     s = s.replace(ANCHOR, ANCHOR + '\n      ' + WORDS)
@@ -168,7 +168,7 @@ if '<meta name="robots"' not in s:
 # English help line. EN: [dutch text, english]; a key starting with ^ is a pattern on the whole normalised text, {n} = group n.
 EN = [
  # start screen and frame
- ["Je wordt 18. Ineens regel je alles zelf.", "You turn 18. Suddenly you arrange everything yourself."],
+ ["Als je 18 wordt, regel je ineens alles zelf.", "When you turn 18, you suddenly arrange everything yourself."],
  ["Start de les", "Start the lesson"],
  ["Verder met de les", "Continue the lesson"],
  ["Je eerste maand als 18-jarige. Vier kamers, één code.", "Your first month at 18. Four rooms, one code."],
@@ -352,7 +352,7 @@ EN = [
 ]
 
 EN += [  # frame and UI lines of the lesson (coverage run 4 Dec)
- ["Je bent net 18. Elke kamer geeft één cijfer; met vier cijfers open je het slot.", "You just turned 18. Each room gives one digit; with four digits you open the lock."],
+ ["Stel je voor: je bent net 18. Elke kamer geeft één cijfer; met vier cijfers open je het slot.", "Imagine you just turned 18. Each room gives one digit; with four digits you open the lock."],
  ["Zo werkt het", "How it works"], ["Eerst 4 korte vragen: de startcheck. Daarna start de klok.", "First 4 short questions: the start check. Then the clock starts."],
  ["Fout? Je krijgt één herkansing.", "Wrong? You get one more try."], ["Kom je er niet uit? Neem een hint.", "Stuck? Take a hint."],
  ["Sluit dit tabblad niet, anders begin je opnieuw.", "Do not close this tab, or you start again."],
