@@ -4,7 +4,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { classScenario, httpScenario, createClass, client, pupil, teacher, ev } from './helpers.mjs';
+import { classScenario, httpScenario, createClass, client, pupil, teacher, ev, ORIGIN } from './helpers.mjs';
 
 const CONFIG = fileURLToPath(new URL('../wrangler.toml', import.meta.url));
 let W = null, httpBase = '', wsBase = '', why = '';
@@ -78,4 +78,24 @@ test('worker: two classes are separate objects', { skip }, async () => {
   const wrongKey = client(wsBase, { code: b.code, role: 'teacher', key: a.key });
   assert.equal((await wrongKey.take('error')).code, 'key');
   await Promise.all([ta.close(), pb.close(), wrongKey.closed]);
+});
+
+test('worker: POST /api/class is rate limited per IP (429 + Retry-After), other IPs unaffected', { skip }, async () => {
+  const post = (ip) => fetch(httpBase + '/api/class', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': ip }, body: JSON.stringify({ lesson: 'bestaat-niet' }) });
+  let last;
+  for (let i = 0; i < 20; i++) { last = await post('198.51.100.7'); assert.equal(last.status, 400, 'request ' + (i + 1)); }
+  last = await post('198.51.100.7');
+  assert.equal(last.status, 429);
+  assert.deepEqual(await last.json(), { error: 'rate' });
+  assert.ok(Number(last.headers.get('retry-after')) >= 1);
+  assert.match(last.headers.get('access-control-allow-origin') || '', /localhost/, 'the browser can read the 429');
+  assert.equal((await post('198.51.100.8')).status, 400);
+});
+
+test('worker: a body over the limit is refused even without Content-Length (streamed)', { skip }, async () => {
+  const chunk = new TextEncoder().encode('{"lesson":"' + 'x'.repeat(1500));
+  const body = new ReadableStream({ start(c) { c.enqueue(chunk); c.enqueue(chunk); c.enqueue(chunk); c.close(); } });
+  const r = await fetch(httpBase + '/api/class', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.20' }, body, duplex: 'half' });
+  assert.equal(r.status, 400);
+  assert.deepEqual(await r.json(), { error: 'les' });
 });

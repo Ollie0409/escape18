@@ -23,3 +23,6 @@ new_sqlite_classes = ["ClassRoom"]
 ALLOWED_ORIGINS = "https://ollie0409.github.io,http://localhost,http://127.0.0.1"
 # Every class object is created in the EU jurisdiction. Empty = no jurisdiction (only for a quick local test).
 JURISDICTION = "eu"
+
+# Optional: classes per IP per 10 minutes on POST /api/class (default 20, best-effort per isolate).
+# CREATE_LIMIT = "20"
