@@ -8,7 +8,8 @@
   'use strict';
 
   var ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  var CODE_RE = /^[A-HJ-NP-Z2-9]{5}$/;
+  var CODE_RE = /^[A-HJ-NP-Z2-9]{5}$/;            // the lesson's own class code (5 characters; offline play)
+  var CLASS_RE = /^[A-HJKMNP-Z2-9]{7}$/;          // a live class code: 5 plus 2 check characters, no 0, O, 1, I or L (PLAN v3 LE1)
   var COLOURS = ['Oranje', 'Blauw', 'Groen', 'Paars', 'Geel', 'Rood', 'Turquoise', 'Roze', 'Grijs', 'Bruin'];
   var HEX = ['#d9660b', '#1f5fbf', '#1f7a4a', '#6b3fa0', '#e3ad1d', '#b3261e', '#0e8a8a', '#c2417f', '#69737a', '#7a4a24'];
   var SLOW_MS = 8000;
@@ -32,19 +33,22 @@
   }
   function normCode(v) { return String(v || '').toUpperCase().replace(/[\s\-_.]/g, ''); }
   function digitCount(c) { return (c.match(/[2-9]/g) || []).length; }
-  function codeOk(c) { return CODE_RE.test(c) && digitCount(c) < 4; }
+  function lessonCodeOk(c) { return CODE_RE.test(c) && digitCount(c) < 4; }
+  function codeOk(c) { return CLASS_RE.test(c) && digitCount(c.slice(0, 5)) < 4; }
+  // The class code that the lesson itself gets (?klas=): the first 5 characters of a live class code.
+  function lessonCode(c) { return String(c || '').length === 7 ? String(c).slice(0, 5) : String(c || ''); }
   function codeError(c) {
     if (!c) return 'Vul de klascode in.';
-    if (/[OI01]/.test(c)) return 'In een klascode staan geen O, I, 0 of 1. Kijk nog eens op het bord.';
+    if (/[OIL01]/.test(c)) return 'In een klascode staan geen O, I, L, 0 of 1. Kijk nog eens op het bord.';
     if (!/^[A-Z2-9]*$/.test(c)) return 'Een klascode heeft alleen letters en cijfers.';
-    if (c.length !== 5) return 'Een klascode heeft 5 tekens. Je hebt er nu ' + c.length + '.';
-    if (digitCount(c) >= 4) return 'Deze code bestaat niet. Kijk nog eens op het bord.';
+    if (c.length !== 7) return 'Een klascode heeft 7 tekens. Je hebt er nu ' + c.length + '.';
+    if (!codeOk(c)) return 'Deze code bestaat niet. Kijk nog eens op het bord.';
     return '';
   }
   function offlineCode() {
-    // Random code that satisfies the SPEC regex and has fewer than 4 digits (so the engine logs).
+    // Random lesson code that satisfies the SPEC regex and has fewer than 4 digits (so the engine logs).
     var c;
-    do { c = randStr(5, ALPH); } while (!codeOk(c));
+    do { c = randStr(5, ALPH); } while (!lessonCodeOk(c));
     return c;
   }
   function mmss(ms) {
@@ -432,7 +436,7 @@
     var frame = $('lesson');
     var mins = P.minutes || (meta && meta.minutes) || 45;
     if (P.loaded !== P.lesson) {
-      var url = new URL(lessonBase() + encodeURIComponent(P.lesson) + '/index.html', rootUrl()).href + '?klas=' + encodeURIComponent(P.code) + '&tijd=' + encodeURIComponent(mins) + (P.research ? '&r=1' : '');
+      var url = new URL(lessonBase() + encodeURIComponent(P.lesson) + '/index.html', rootUrl()).href + '?klas=' + encodeURIComponent(lessonCode(P.code)) + '&tijd=' + encodeURIComponent(mins) + (P.research ? '&r=1' : '');
       frame.title = 'Les: ' + ((meta && meta.title) || P.lesson);
       frame.src = url;
       P.loaded = P.lesson;
@@ -505,7 +509,7 @@
     var c = P.conn;
     if (!c || typeof c.on !== 'function') { show($('wait-slow'), true); return; }
     // The transport sends hello itself on every (re)connect.
-    ['welcome', 'error', 'state', 'timer', 'lesson', 'name', 'names'].forEach(function (t) { c.on(t, onMsg); });
+    ['welcome', 'error', 'state', 'timer', 'lesson', 'name', 'names', 'wait'].forEach(function (t) { c.on(t, onMsg); });
     c.on('error', function () { P.replied = true; });
     c.on('status', function (s) { setOnline(s === 'online'); if (local && s === 'offline' && !P.welcomed) autoOffline(); });
   }
@@ -525,6 +529,7 @@
     if (m.data && typeof m.data === 'string' && !m.t) { try { m = JSON.parse(m.data); } catch (e) { return; } }
     switch (m.t) {
       case 'welcome': onWelcome(m); break;
+      case 'wait': onWait(); break;
       case 'error': onError(m); break;
       case 'name': onName(m); break;
       case 'names': onNames(m); break;
@@ -572,6 +577,15 @@
       setState(m.state || cls.state || 'lobby', first);
     });
   }
+  // PLAN v3 VE2: the lesson started already; the teacher lets a new team in with one click.
+  function onWait() {
+    if (P.welcomed) return;
+    clearTimeout(P.slowTimer);
+    show($('wait-slow'), false);
+    P.waiting = true;
+    $('h-wait').textContent = 'Wacht op je docent';
+    $('wait-status').textContent = 'De les is al begonnen. Je docent laat jullie zo meedoen.';
+  }
   function onError(m) {
     var code = m && typeof m === 'object' ? (m.code || m.err) : m;
     if (code === 'name') { onNameRefused(); return; } // a refused name switch: the lobby stays
@@ -585,9 +599,10 @@
       return;
     }
     var title = 'Er ging iets mis', text = 'Probeer het opnieuw of vraag je docent om hulp.';
-    if (code === 'no-class') { title = 'Deze code bestaat niet'; text = 'Kijk nog eens naar de klascode op het bord en vul hem opnieuw in. Let op: geen O, I, 0 of 1.'; }
+    if (code === 'no-class') { title = 'Deze code bestaat niet'; text = 'Kijk nog eens naar de klascode op het bord en vul hem opnieuw in. Let op: geen O, I, L, 0 of 1.'; }
+    else if (code === 'gone') { title = 'Deze les bestaat niet meer'; text = 'De les is afgelopen en gewist. Vraag je docent om een nieuwe klascode.'; }
     else if (code === 'ended') { title = 'Deze les is al afgelopen'; text = 'Je docent heeft de les gestopt. Vraag je docent om een nieuwe klascode.'; }
-    else if (code === 'full') { title = 'Deze klas is vol'; text = 'Er doen al 60 teams mee. Speel samen met een ander team, of vraag je docent wat je kunt doen.'; }
+    else if (code === 'full') { title = 'Deze klas is vol'; text = 'Er doen al genoeg teams mee. Speel samen met een ander team, of vraag je docent wat je kunt doen.'; }
     $('h-error').textContent = title;
     $('error-text').textContent = text;
     try { if (P.conn && typeof P.conn.close === 'function') P.conn.close(); } catch (e) { /* ignore */ }
@@ -769,7 +784,7 @@
     clearTimeout(P.slowTimer);
     var key = 'e18p.offcode.' + slug;
     P.code = ss(key) || '';
-    if (!codeOk(P.code)) { P.code = offlineCode(); ss(key, P.code); }
+    if (!lessonCodeOk(P.code)) { P.code = offlineCode(); ss(key, P.code); }
     loadCatalog().then(function () {
       if (!lessonMeta(slug) && P.catalog.lessons.length) { showPicker('Deze les staat niet in de lijst. Kies een les.'); return; }
       var meta = lessonMeta(slug);

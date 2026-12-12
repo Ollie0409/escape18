@@ -1,37 +1,48 @@
 /* Origin: platform/core/transport.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/core/transport.js HEAD:live/core/transport.js` shows the live changes. */
-/* Escape 18 platform: browser transports (SPEC "Wire protocol", "Offline fallback" level 1).
+/* Escape 18 live mode: browser transports (PLAN v3 4.1, VE5, DO16, S5, S7, S8).
    Needs core/protocol.js and core/relay-core.js loaded first (globals E18P_Protocol, E18P_RelayCore).
-   - ws mode: relay = 'wss://host' -> POST https://host/api/class, socket wss://host/ws?code=..&role=..&key=..|team=..
-   - local mode: relay = '' -> the window that calls createClass (or hostLocal) runs a RelayCore and serves it to
-     same-origin windows: directly (same window, parent, top, sibling frames), over BroadcastChannel('e18p-local') (other tabs)
-     and over window.postMessage (frames whose host window cannot be reached directly).
-   - ws mode falls back to long-polling (fase 3): when the WebSocket cannot open, or keeps dropping before the relay greets it
-     (WS_FAILS times in a row), or WebSocket does not exist, the client uses POST/GET https://host/api/poll with the same frames
-     (relay/shared.js makePollHub). While on polling it checks every PROBE_MS whether /ws?probe=1 works again and then moves
-     back to the socket. Apps see no difference except client.via() ('ws', 'poll' or 'local') and the 'via' event.
-     o.via = 'poll' starts on polling (the teacher screen does this when its relay check found only the reserve channel).
-   - check(relay) -> Promise of 'ws' | 'poll' | 'none': the relay check for the teacher screen (probes, no class needed).
-   The client sends hello itself on every (re)connect; callers never send hello. Outgoing 'events' frames get a seq (when they have
-   none), are kept in memory + sessionStorage until the relay acks them, and are resent after a reconnect (backoff 1 to 15 s). */
+   - Relay mode: relay = 'wss://host' -> POST https://host/api/klas, socket wss://host/api/klas/{code}/ws. Nothing secret in a URL:
+     the teacher's first frame is {t:'sleutel', key}, a team's first frame is its hello.
+   - Fallback (VE5): when the socket does not open within WS_OPEN_MS, or drops twice in a row before the relay greets it, or
+     WebSocket does not exist, the client uses short requests only (no long polling, S7): POST /api/klas/{code}/zend with its
+     frames (answered at once with the replies and the class state), and GET /api/klas/{code}/stand when it has sent nothing
+     for POLL_PUPIL_MS (10 s) or, for the teacher, POLL_TEACHER_MS (3 s). The teacher key goes in the header X-Docentsleutel.
+     While on the fallback the client checks every PROBE_MS whether a socket works again (/api/netwerktest) and moves back.
+     Apps see no difference except client.via() ('ws', 'poll' or 'local') and the 'via' event.
+     o.via = 'poll' starts on the fallback (the teacher screen does this when its relay check found only the fallback).
+   - local mode: relay = '' -> the window that calls createClass (or hostLocal) runs a RelayCore and serves it to same-origin
+     windows: directly (same window, parent, top, sibling frames), over BroadcastChannel('e18p-local') (other tabs) and over
+     window.postMessage (frames whose host window cannot be reached directly).
+   - check(relay) -> Promise of 'ws' | 'poll' | 'none': the relay check for the teacher screen (network test, no class needed).
+   - S5: lesson events are bundled: at most one events frame per BUNDLE_MS (5 s), the first one after a quiet period at once.
+   - S8: an events frame stays in memory and sessionStorage until the relay acks it. The relay acks a frame once its checkpoint
+     holds it ({t:'ack', upto, s}: everything up to upto, plus the seqs in s; or {t:'ack', seq} for one frame). Unacked frames
+     are sent again after a reconnect, after RESEND_MS (just over two relay checkpoints of 90 s) on a socket, and with every request on the fallback (there the relay
+     keeps a team's newest state in memory only); the relay never counts a seq twice.
+   The client sends hello (and the key) itself on every (re)connect; callers never send hello. Reconnects back off 1 to 15 s. */
 (function (root) {
   'use strict';
   var P = root.E18P_Protocol, RC = root.E18P_RelayCore;
   var CHANNEL = 'e18p-local', ENV = 'e18pl';
-  var FATAL = ['no-class', 'ended', 'full', 'key', 'team', 'role'];
+  var FATAL = ['no-class', 'ended', 'full', 'key', 'team', 'role', 'gone', 'taken'];
 
   function jclone(o) { return JSON.parse(JSON.stringify(o)); }
   function ss() { try { return root.sessionStorage; } catch (e) { return null; } }
   function ssGet(k) { try { var s = ss(); return s ? s.getItem(k) : null; } catch (e) { return null; } }
   function ssSet(k, v) { try { var s = ss(); if (s) { if (v == null) s.removeItem(k); else s.setItem(k, v); } } catch (e) { /* private mode */ } }
   function isWs(relay) { return typeof relay === 'string' && /^wss?:\/\//i.test(relay); }
-  function httpBase(relay) { return relay.replace(/^ws/i, 'http').replace(/\/ws\/?$/, '').replace(/\/+$/, ''); }
-  function wsBase(relay) { return relay.replace(/\/+$/, '').replace(/\/ws$/, ''); }
-  var TEXT = { 'Content-Type': 'text/plain;charset=UTF-8' }; // a "simple" request: no CORS preflight per poll
-  var WS_FAILS = 2;            // socket failures in a row before switching to long-polling
-  var POLL_FAILS = 2;          // polling failures in a row before trying the socket again (the relay may simply be down)
-  var PROBE_MS = 120000;       // on polling: how often to check whether the socket works again
+  function httpBase(relay) { return relay.replace(/^ws/i, 'http').replace(/\/+$/, ''); }
+  function wsBase(relay) { return relay.replace(/\/+$/, ''); }
+  var TEXT = { 'Content-Type': 'text/plain;charset=UTF-8' }; // a "simple" request: no CORS preflight for a team's requests
+  var WS_FAILS = 2;            // socket failures in a row before switching to the fallback (VE5: "valt hij twee keer meteen weg")
+  var WS_OPEN_MS = 5000;       // a socket that has not opened within this time counts as a failure (VE5)
+  var POLL_FAILS = 2;          // fallback failures in a row before trying the socket again (the relay may simply be down)
+  var PROBE_MS = 120000;       // on the fallback: how often to check whether the socket works again
   var SHORT_MS = 10000;        // a socket that closes this soon after opening, before any welcome, counts as a failure
-  var POLL_TIMEOUT_MS = 35000; // a held GET answers within 20 s; no answer within this = the connection is gone
+  var POLL_PUPIL_MS = 10000, POLL_TEACHER_MS = 3000; // VE5: how often the fallback asks for the state when it sent nothing
+  var REQ_MS = 10000;          // a fallback request without an answer within this time counts as failed
+  var BUNDLE_MS = 5000;        // S5: at most one events frame per 5 s
+  var RESEND_MS = 185000;      // S8: an unacked frame goes again after this (just over two relay checkpoints of 90 s): its resend brings the checkpoint
 
   // fetch with a timeout; resolves to the JSON answer, rejects on network errors, timeouts, 429 and other HTTP errors.
   function fetchJson(url, init, ms, ctrls) {
@@ -51,22 +62,22 @@
       var finished = false, sock = null, t = 0;
       function fin(v) { if (finished) return; finished = true; clearTimeout(t); try { if (sock) sock.close(); } catch (e) { /* ignore */ } resolve(v); }
       t = setTimeout(function () { fin(false); }, ms);
-      try { sock = new root.WebSocket(wsBase(relay) + '/ws?probe=1'); } catch (e) { fin(false); return; }
+      try { sock = new root.WebSocket(wsBase(relay) + '/api/netwerktest'); } catch (e) { fin(false); return; }
       sock.onmessage = function () { fin(true); };
       sock.onerror = function () { fin(false); };
       sock.onclose = function () { fin(false); };
     });
   }
-  function probePoll(relay, ms) {
-    return fetchJson(httpBase(relay) + '/api/poll?probe=1', { method: 'GET' }, ms).then(function (j) { return !!(j && j.ok); }, function () { return false; });
+  function probeHttp(relay, ms) {
+    return fetchJson(httpBase(relay) + '/api/netwerktest', { method: 'GET' }, ms).then(function (j) { return !!(j && j.ok); }, function () { return false; });
   }
-  // Relay check for the teacher screen: 'ws' (live), 'poll' (live over the reserve channel), 'none' (no relay reachable).
+  // Relay check for the teacher screen: 'ws' (live), 'poll' (live over the fallback), 'none' (no relay reachable).
   function check(relay, opts) {
     opts = opts || {};
-    var ms = opts.timeoutMs || 5000;
+    var ms = opts.timeoutMs || WS_OPEN_MS;
     if (!isWs(relay)) return Promise.resolve('none');
     return probeWs(relay, ms).then(function (ok) {
-      return ok ? 'ws' : probePoll(relay, ms).then(function (ok2) { return ok2 ? 'poll' : 'none'; });
+      return ok ? 'ws' : probeHttp(relay, ms).then(function (ok2) { return ok2 ? 'poll' : 'none'; });
     });
   }
 
@@ -142,7 +153,7 @@
       var src = ev.source, d = ev.data;
       onEnvelope(d, function (m) { m[ENV] = 1; m.cid = d.cid; m.to = 'client'; try { src.postMessage(m, location.origin); } catch (e) { /* gone */ } });
     });
-    var sweepT = setInterval(function () { route(core.sweep()); }, 60000);
+    var sweepT = setInterval(function () { route(core.tick()); }, 30000); // hard stop and wipe (the relay's alarm does this there)
     this.stop = function () { clearInterval(sweepT); if (bc) bc.close(); };
     root.__E18P_LOCALHOST = this;
   }
@@ -162,41 +173,64 @@
   }
 
   // ---------------- createClass ----------------
+  // Resolves to {code, key, recovery, expiresAt}. o.proef: the test key (PLAN v3 VE7, before 26 February 2027).
   function createClass(o) {
     o = o || {};
     if (isWs(o.relay)) {
-      return fetch(httpBase(o.relay) + '/api/class', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lesson: o.lesson, minutes: o.minutes, research: o.research === true, mode: o.mode }) })
-        .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status); return r.json(); });
+      var h = { 'Content-Type': 'application/json' };
+      if (o.proef) h['X-Proefsleutel'] = String(o.proef);
+      return fetch(httpBase(o.relay) + '/api/klas', { method: 'POST', headers: h, body: JSON.stringify({ lesson: o.lesson, minutes: o.minutes, research: o.research === true, mode: o.mode }) })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok) { var e = new Error('relay ' + r.status); e.code = j && j.error; throw e; }
+            return j;
+          });
+        });
     }
     try { return Promise.resolve(hostLocal({ catalog: o.catalog }).createClass({ lesson: o.lesson, minutes: o.minutes, research: o.research === true, mode: o.mode })); }
     catch (e) { return Promise.reject(e); }
+  }
+
+  // DO16 "Les overnemen": the recovery code gives a new teacher key. Resolves to {key} or {error, left?, until?}.
+  function recover(relay, code, recovery) {
+    if (!isWs(relay)) return Promise.resolve({ error: 'no-class' });
+    return fetchJson(httpBase(relay) + '/api/klas/' + encodeURIComponent(P.normCode(code)) + '/herstel',
+      { method: 'POST', headers: TEXT, body: JSON.stringify({ herstel: P.normCode(recovery) }) }, REQ_MS);
   }
 
   // ---------------- client ----------------
   function connect(o) {
     o = o || {};
     var code = P.normCode(o.code), role = o.role === 'teacher' ? 'teacher' : 'pupil', team = o.team || null, key = o.key || null;
-    var qkey = 'e18p.q.' + code + '.' + (team || 'teacher'), skey = 'e18p.seq.' + code + '.' + (team || 'teacher');
+    var qkey = 'e18p.q.' + code + '.' + (team || 'teacher'), skey = 'e18p.seq.' + code + '.' + (team || 'teacher'), pkey = 'e18p.b.' + code + '.' + (team || 'teacher');
     var handlers = {}, closed = false, fatal = false, status = '', attempt = 0, retryT = 0, pingT = 0, lastRx = 0;
     var offset = 0, bestRtt = Infinity, pingAt = {};
     var queue = []; try { queue = JSON.parse(ssGet(qkey) || '[]'); if (!Array.isArray(queue)) queue = []; } catch (e) { queue = []; }
+    var pending = []; try { pending = JSON.parse(ssGet(pkey) || '[]'); if (!Array.isArray(pending)) pending = []; } catch (e) { pending = []; }
     var other = []; // non-event frames waiting for a connection (memory only)
     var seq = parseInt(ssGet(skey) || '0', 10) || 0;
     queue.forEach(function (f) { if (f.seq > seq) seq = f.seq; });
     var link = null; // {send(msg), close()}
     var ws = isWs(o.relay), PING_MS = ws ? 20000 : 4000, DEAD_MS = ws ? 60000 : 12000;
-    // Channel: 'local', or for a relay 'ws' (WebSocket) or 'poll' (long-polling); see WS_FAILS and PROBE_MS.
+    var bundleMs = typeof o.bundleMs === 'number' && o.bundleMs >= 0 ? o.bundleMs : BUNDLE_MS, bundleT = 0, lastBundle = 0;
+    // Channel: 'local', or for a relay 'ws' (WebSocket) or 'poll' (the fallback with short requests); see WS_FAILS and PROBE_MS.
     var via = !ws ? 'local' : (o.via === 'poll' || typeof root.WebSocket !== 'function') ? 'poll' : 'ws';
     var wsFails = 0, pollFails = 0, greeted = false, switchNow = false, switching = false, probeT = 0;
-    // The relay acks an events frame only once it is stored (relay/room.js stores at most every ~12 s). A frame still unacked
-    // RESEND_MS after it was last sent is sent again on the next ping tick; the relay dedups by seq, so this never counts twice.
-    var RESEND_MS = 45000, sentAt = {};
+    var sentAt = {};
 
     function emit(type, data) { (handlers[type] || []).slice().forEach(function (fn) { try { fn(data); } catch (e) { setTimeout(function () { throw e; }); } }); }
     function setStatus(s) { if (s !== status) { status = s; emit('status', s); } }
-    function persist() { ssSet(qkey, queue.length ? JSON.stringify(queue) : null); ssSet(skey, String(seq)); }
+    function persist() { ssSet(qkey, queue.length ? JSON.stringify(queue) : null); ssSet(skey, String(seq)); ssSet(pkey, pending.length ? JSON.stringify(pending) : null); }
     function rawSend(msg) { if (!link) return false; try { link.send(msg); return true; } catch (e) { return false; } }
     function ping() { var id = Date.now(); pingAt.last = id; rawSend({ t: 'ping' }); }
+    function acked(msg) {
+      var n = queue.length;
+      if (typeof msg.upto === 'number') {
+        var set = Array.isArray(msg.s) ? msg.s : [];
+        queue = queue.filter(function (f) { var done = f.seq <= msg.upto || set.indexOf(f.seq) >= 0; if (done) delete sentAt[f.seq]; return !done; });
+      } else { queue = queue.filter(function (f) { return f.seq !== msg.seq; }); delete sentAt[msg.seq]; }
+      if (queue.length !== n) persist();
+    }
     function onMsg(msg) {
       if (!msg || typeof msg.t !== 'string') return;
       lastRx = Date.now();
@@ -205,30 +239,52 @@
         if (rtt <= bestRtt * 1.5 || bestRtt === Infinity) { bestRtt = Math.min(bestRtt, rtt); offset = msg.now - (t1 - rtt / 2); }
       }
       if ((msg.t === 'welcome' || msg.t === 'snapshot') && typeof msg.now === 'number' && bestRtt === Infinity) offset = msg.now - Date.now();
-      if (msg.t === 'ack') { var n = queue.length; queue = queue.filter(function (f) { return f.seq !== msg.seq; }); delete sentAt[msg.seq]; if (queue.length !== n) persist(); }
+      if (msg.t === 'ack') acked(msg);
       if (msg.t === 'welcome' || msg.t === 'snapshot') { attempt = 0; greeted = true; if (via === 'ws') wsFails = 0; else pollFails = 0; flushQueue(); }
       if (msg.t === 'error' && FATAL.indexOf(msg.code) >= 0) { fatal = true; }
       emit(msg.t, msg);
       if (fatal) { stop(); setStatus('offline'); }
     }
     function sendFrame(f) { var ok = rawSend(f); if (ok) sentAt[f.seq] = Date.now(); return ok; }
-    function flushQueue() {
+    function flushQueue() { // after a (re)connect: everything unacked again, in order
+      if (pending.length) { clearTimeout(bundleT); bundleT = 0; pack(); }
       queue.forEach(function (f) { sendFrame(f); });
       var o2 = other; other = []; o2.forEach(function (f) { if (!rawSend(f)) other.push(f); });
+    }
+    // S5: everything pending becomes one events frame (more only when over MAX_BATCH events). Returns the new frames.
+    function pack() {
+      var fresh = [];
+      if (!pending.length) return fresh;
+      lastBundle = Date.now();
+      while (pending.length) { var f = { t: 'events', seq: ++seq, batch: pending.splice(0, P.MAX_BATCH) }; queue.push(f); fresh.push(f); }
+      if (queue.length > 500) queue = queue.slice(-500);
+      persist();
+      return fresh;
+    }
+    function bundle() { // at most once per bundleMs; sent at once when the relay greeted us, else after the next welcome
+      bundleT = 0;
+      var fresh = pack();
+      if (link && (greeted || !ws)) fresh.forEach(sendFrame);
+    }
+    function scheduleBundle() {
+      if (bundleT) return;
+      var wait = lastBundle + bundleMs - Date.now();
+      if (wait <= 0) bundle(); else bundleT = setTimeout(bundle, wait);
     }
     function setVia(v) { if (v !== via) { via = v; emit('via', v); } }
     function onOpen() {
       switching = false;
       setStatus('online'); lastRx = Date.now();
       emit('via', via);
+      if (role === 'teacher' && via === 'ws') rawSend({ t: 'sleutel', key: key || '' }); // DO16: the key in the first frame
       rawSend(role === 'pupil' ? { t: 'hello', team: team, v: P.V } : { t: 'hello', v: P.V });
-      if (via !== 'poll') ping(); // on polling the held GET is the heartbeat; a ping would only cost a request
+      if (via === 'ws') ping(); // on the fallback every request is the heartbeat; a ping would only cost a request
       clearInterval(pingT);
       clearInterval(probeT); probeT = 0;
       if (via === 'poll' && typeof root.WebSocket === 'function') probeT = setInterval(probeBack, PROBE_MS);
       pingT = setInterval(function () {
         if (Date.now() - lastRx > DEAD_MS) { drop(); return; }
-        if (via !== 'poll') ping();
+        if (via === 'ws') ping();
         var t = Date.now();
         queue.forEach(function (f) { if (t - (sentAt[f.seq] || 0) > RESEND_MS) sendFrame(f); });
       }, PING_MS);
@@ -244,9 +300,9 @@
       if (switchNow) { switchNow = false; clearTimeout(retryT); retryT = setTimeout(open, 50); return; } // other channel: at once
       schedule();
     }
-    function stop() { clearInterval(pingT); pingT = 0; clearInterval(probeT); probeT = 0; clearTimeout(retryT); var l = link; link = null; if (l) { try { l.close(); } catch (e) { /* ignore */ } } }
+    function stop() { clearInterval(pingT); pingT = 0; clearInterval(probeT); probeT = 0; clearTimeout(retryT); clearTimeout(bundleT); bundleT = 0; var l = link; link = null; if (l) { try { l.close(); } catch (e) { /* ignore */ } } }
     // A socket attempt ended. opened: it got as far as onopen; it counts as a failure when it never opened, or closed within
-    // SHORT_MS without a welcome (a proxy that accepts the upgrade and then kills it). WS_FAILS in a row: switch to polling.
+    // SHORT_MS without a welcome (a proxy that accepts the upgrade and then kills it). WS_FAILS in a row: the fallback.
     function wsEnded(opened, openedAt, hadWelcome) {
       if (!opened || (!hadWelcome && Date.now() - openedAt < SHORT_MS)) wsFails++; else wsFails = 0;
       if (wsFails >= WS_FAILS) { wsFails = 0; setVia('poll'); switchNow = true; }
@@ -255,10 +311,10 @@
       pollFails++;
       if (pollFails >= POLL_FAILS && typeof root.WebSocket === 'function') { pollFails = 0; setVia('ws'); }
     }
-    // On polling: does the socket work again? Then move over without going offline for the app.
+    // On the fallback: does the socket work again? Then move over without going offline for the app.
     function probeBack() {
       if (via !== 'poll' || !link || closed || fatal) return;
-      probeWs(o.relay, 5000).then(function (ok) {
+      probeWs(o.relay, WS_OPEN_MS).then(function (ok) {
         if (!ok || via !== 'poll' || !link || closed || fatal) return;
         clearInterval(pingT); pingT = 0; clearInterval(probeT); probeT = 0;
         var l = link; link = null;
@@ -278,75 +334,77 @@
       greeted = false;
       if (!ws) openLocal(); else if (via === 'poll') openPoll(); else openWs();
     }
-    function authQuery() { return 'code=' + encodeURIComponent(code) + '&role=' + role + (role === 'teacher' ? '&key=' + encodeURIComponent(key || '') : '&team=' + encodeURIComponent(team || '')); }
+    function classUrl(tail) { return '/api/klas/' + encodeURIComponent(code) + '/' + tail; }
     function openWs() {
-      var sock, opened = false, openedAt = 0;
+      var sock, opened = false, openedAt = 0, openT = 0;
       if (typeof root.WebSocket !== 'function') { setVia('poll'); openPoll(); return; }
-      try { sock = new root.WebSocket(wsBase(o.relay) + '/ws?' + authQuery()); } catch (e) { wsEnded(false, 0, false); drop(); return; }
+      try { sock = new root.WebSocket(wsBase(o.relay) + classUrl('ws')); } catch (e) { wsEnded(false, 0, false); drop(); return; }
       var mine = { send: function (m) { if (sock.readyState !== 1) throw new Error('closed'); sock.send(JSON.stringify(m)); }, close: function () { try { sock.close(); } catch (e) { /* ignore */ } } };
-      sock.onopen = function () { opened = true; openedAt = Date.now(); link = mine; onOpen(); };
+      openT = setTimeout(function () { if (!opened) { try { sock.close(); } catch (e) { /* ignore */ } } }, WS_OPEN_MS); // VE5: not open within 5 s
+      sock.onopen = function () { clearTimeout(openT); opened = true; openedAt = Date.now(); link = mine; onOpen(); };
       sock.onmessage = function (ev) { var p = P.parseFrame(String(ev.data)); if (p.ok) onMsg(p.msg); };
-      sock.onclose = function () { if (link === mine || !link) { wsEnded(opened, openedAt, greeted); link = null; drop(); } };
+      sock.onclose = function () { clearTimeout(openT); if (link === mine || !link) { wsEnded(opened, openedAt, greeted); link = null; drop(); } };
       sock.onerror = function () { /* onclose follows */ };
     }
-    // Long-polling link: POST sends frames (in order, at most 50 per request), one GET is always waiting for messages.
-    // Message ids grow per session; since = the last id delivered, sent with every request so the relay drops what we have.
+    // The fallback (VE5, S7): every request is answered at once. POST zend carries the frames waiting to go (at most 20), GET stand
+    // asks for the class state when nothing was sent for a while. Repeated equal state messages are passed to the app only once.
     function openPoll() {
-      var base = httpBase(o.relay) + '/api/poll?' + authQuery();
-      var alive = true, sid = null, since = 0, outq = [], posting = false, ctrls = [];
+      var alive = true, outq = [], busy = false, lastReq = 0, tickT = 0, ctrls = [], seen = {}, ended = false;
+      var every = role === 'teacher' ? POLL_TEACHER_MS : POLL_PUPIL_MS;
+      var headers = role === 'teacher' ? { 'Content-Type': 'text/plain;charset=UTF-8', 'X-Docentsleutel': key || '' } : TEXT;
       function abortAll() { ctrls.slice().forEach(function (c) { try { c.abort(); } catch (e) { /* ignore */ } }); ctrls = []; }
       var mine = {
         send: function (m) { if (!alive) throw new Error('closed'); outq.push(m); kick(); },
-        close: function () {
-          if (!alive) return;
-          alive = false; abortAll();
-          if (sid) { try { fetch(base + '&sid=' + sid, { method: 'POST', headers: TEXT, body: '{"close":true}', keepalive: true }).catch(function () { /* gone */ }); } catch (e) { /* ignore */ } }
-        }
+        close: function () { if (!alive) return; alive = false; clearInterval(tickT); abortAll(); }
       };
-      function lose() { if (!alive) return; alive = false; abortAll(); if (link === mine) { link = null; drop(); } }
+      function lose() { if (!alive) return; alive = false; clearInterval(tickT); abortAll(); pollFailed(); if (link === mine) { link = null; drop(); } }
       function deliver(res) {
         if (!alive) return;
-        lastRx = Date.now();
+        lastRx = Date.now(); pollFails = 0;
+        if (res && res.error) { onMsg({ t: 'error', code: res.error }); if (!fatal && res.error !== 'rate') lose(); return; }
         var list = (res && res.msgs) || [];
-        for (var i = 0; i < list.length && alive; i++) { var x = list[i]; if (x && typeof x.id === 'number' && x.id > since) { since = x.id; onMsg(x.m); } }
-        if (res && res.end) lose();
+        for (var i = 0; i < list.length && alive; i++) {
+          var m = list[i];
+          if (!m || typeof m.t !== 'string') continue;
+          if ((m.t === 'state' && m.state === 'ended') || (m.t === 'snapshot' && m.cls && m.cls.state === 'ended')) ended = true;
+          if (m.t === 'state' || m.t === 'timer' || m.t === 'lesson' || m.t === 'names' || m.t === 'snapshot') {
+            var c = jclone(m); delete c.now;
+            var k = JSON.stringify(c);
+            if (seen[m.t] === k) continue;
+            seen[m.t] = k;
+          }
+          onMsg(m);
+        }
+      }
+      function request(url, init) {
+        busy = true; lastReq = Date.now();
+        return fetchJson(url, init, REQ_MS, ctrls).then(function (res) { busy = false; deliver(res); if (alive) kick(); }, function () { busy = false; lose(); });
       }
       function kick() {
-        if (posting || !outq.length || !sid || !alive) return;
-        posting = true;
-        var frames = outq.splice(0, 50);
-        fetchJson(base + '&sid=' + sid, { method: 'POST', headers: TEXT, body: JSON.stringify({ frames: frames, since: since }) }, 20000, ctrls).then(function (res) {
-          posting = false;
-          if (!alive) return;
-          if (res.error) { lose(); return; } // 'sid': the relay forgot this session (restart, idle): start a new one
-          deliver(res); kick();
-        }, function () { posting = false; lose(); });
+        if (busy || !alive) return false;
+        // Not greeted yet (a new team, or one waiting for the teacher): every request carries the hello again.
+        if (!greeted && role === 'pupil' && !outq.some(function (m) { return m.t === 'hello'; })) outq.unshift({ t: 'hello', team: team, v: P.V });
+        var frames = outq.splice(0, 20);
+        // S8 on the fallback: between checkpoints the relay holds this team's newest state in memory only, so every request
+        // carries the frames that are not acked yet (a wake-up of the relay then loses nothing; it never counts one twice).
+        if (role === 'pupil' && greeted) queue.forEach(function (f) { if (frames.length < 20 && !frames.some(function (x) { return x.t === 'events' && x.seq === f.seq; })) frames.push(f); });
+        if (!frames.length) return false;
+        request(httpBase(o.relay) + classUrl('zend'), { method: 'POST', headers: headers, body: JSON.stringify(role === 'pupil' ? { team: team, frames: frames } : { frames: frames }) });
+        return true;
       }
-      function poll() {
-        if (!alive) return;
-        fetchJson(base + '&sid=' + sid + '&since=' + since, { method: 'GET' }, POLL_TIMEOUT_MS, ctrls).then(function (res) {
-          if (!alive) return;
-          if (res.error) { lose(); return; }
-          deliver(res); poll();
-        }, function () { lose(); });
+      function tick() {
+        if (busy || !alive || Date.now() - lastReq < every) return;
+        if (ended) return; // after the end nothing changes any more: no more polling (the teacher has the final state, DO7)
+        if (!greeted && role === 'pupil') { kick(); return; }
+        if (kick()) return; // unacked frames: the poll carries them
+        var url = httpBase(o.relay) + classUrl('stand') + (role === 'pupil' ? '?team=' + encodeURIComponent(team || '') : '');
+        request(url, role === 'teacher' ? { method: 'GET', headers: { 'X-Docentsleutel': key || '' } } : { method: 'GET' });
       }
-      fetchJson(base, { method: 'POST', headers: TEXT, body: '{"frames":[]}' }, 15000, ctrls).then(function (res) {
-        if (!alive) return;
-        if (closed || fatal) { alive = false; return; }
-        if (res.error) { alive = false; onMsg({ t: 'error', code: res.error }); if (!fatal) drop(); return; }
-        sid = res.sid;
-        link = mine;
-        onOpen();
-        deliver(res);
-        poll();
-      }, function () {
-        if (!alive) return;
-        alive = false;
-        pollFailed();
-        if (link === mine) link = null;
-        drop();
-      });
+      link = mine;
+      tickT = setInterval(tick, Math.min(1000, every));
+      onOpen(); // sends the hello: the first POST
     }
+
     function openLocal() {
       var params = { code: code, role: role, key: key, team: team };
       var h = findHost();
@@ -396,13 +454,19 @@
       code: code, role: role, team: team,
       on: function (type, fn) { (handlers[type] = handlers[type] || []).push(fn); return function () { handlers[type] = (handlers[type] || []).filter(function (f) { return f !== fn; }); }; },
       send: function (msg) {
-        if (!msg || typeof msg.t !== 'string' || msg.t === 'hello') return false;
+        if (!msg || typeof msg.t !== 'string' || msg.t === 'hello' || msg.t === 'sleutel') return false;
         if (msg.t === 'events') {
-          var f = { t: 'events', seq: typeof msg.seq === 'number' ? msg.seq : ++seq, batch: msg.batch || [] };
-          if (f.seq > seq) seq = f.seq;
-          queue.push(f); if (queue.length > 500) queue = queue.slice(-500);
+          if (typeof msg.seq === 'number') { // a frame with its own seq goes as it is (tests, bots)
+            var f = { t: 'events', seq: msg.seq, batch: msg.batch || [] };
+            if (f.seq > seq) seq = f.seq;
+            queue.push(f); if (queue.length > 500) queue = queue.slice(-500);
+            persist();
+            return sendFrame(f);
+          }
+          pending = pending.concat(Array.isArray(msg.batch) ? msg.batch : []);
           persist();
-          return sendFrame(f);
+          scheduleBundle();
+          return true;
         }
         if (rawSend(msg)) return true;
         if (msg.t !== 'ping') other.push(msg);
@@ -413,7 +477,7 @@
       serverNow: function () { return Date.now() + offset; },
       status: function () { return status; },
       via: function () { return via; },
-      pending: function () { return queue.length; }
+      pending: function () { return queue.length + (pending.length ? 1 : 0); }
     };
     // A dropped wifi leaves a half-open socket that the heartbeat only notices after DEAD_MS: react to the browser's own
     // offline/online events so the pupil sees the offline badge at once and reconnects (queue resent) as soon as it is back.
@@ -432,5 +496,5 @@
     return t;
   }
 
-  root.E18P_Transport = { createClass: createClass, connect: connect, check: check, hostLocal: hostLocal, LocalHost: LocalHost, findHost: findHost, teamId: teamId, isWs: isWs, httpBase: httpBase };
+  root.E18P_Transport = { createClass: createClass, recover: recover, connect: connect, check: check, hostLocal: hostLocal, LocalHost: LocalHost, findHost: findHost, teamId: teamId, isWs: isWs, httpBase: httpBase };
 })(typeof window !== 'undefined' ? window : this);

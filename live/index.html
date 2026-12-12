@@ -33,8 +33,8 @@
         <form id="join-form" class="stack" action="speel/" method="get" novalidate>
           <div class="field">
             <label for="join-code">Klascode</label>
-            <input id="join-code" class="codeinput" name="klas" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" pattern="[A-HJ-NP-Z2-9]{5}" maxlength="9" required aria-describedby="join-hint join-err">
-            <p id="join-hint" class="hint">5 tekens, bijvoorbeeld KX7TB. Spaties mogen.</p>
+            <input id="join-code" class="codeinput" name="klas" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" pattern="[A-HJKMNP-Z2-9]{7}" maxlength="11" required aria-describedby="join-hint join-err">
+            <p id="join-hint" class="hint">7 tekens, bijvoorbeeld KX7TBQ4. Spaties mogen.</p>
             <p id="join-err" class="err" role="alert" hidden></p>
           </div>
           <button class="btn big block" type="submit">Meedoen</button>

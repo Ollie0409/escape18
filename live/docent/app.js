@@ -30,7 +30,7 @@
 
   var S = {
     catalog: null, lesson: null, mode: 'pick', research: false,
-    code: null, key: null, conn: null, cls: null, teams: {}, offset: 0,
+    code: null, key: null, recovery: null, waiting: [], conn: null, cls: null, teams: {}, offset: 0,
     minutes: 45, track: {}, roomStats: {}, offline: [], attached: false, net: 'idle',
     classMode: 'les', boardView: 'top3',
     relayVia: null, relayCheckP: null, relayCheckAt: 0, liveCodes: []
@@ -188,6 +188,8 @@
     if (!tr || typeof tr.createClass !== 'function') return Promise.reject(new Error('geen transport'));
     var mode = S.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
     var args = { relay: CFG.relay, lesson: lesson.slug, minutes: minutes, catalog: S.catalog, research: S.research && mode === 'les', mode: mode };
+    // PLAN v3 VE7: before 26 February 2027 a class needs the test key (staging and trial lessons only; kept in this tab).
+    try { var proef = sessionStorage.getItem('e18p.proef'); if (proef) args.proef = proef; } catch (e) { /* storage blocked */ }
     if (!CFG.relay && typeof tr.findHost === 'function') {
       // Local mode: reuse a host that already runs in a parent or sibling frame (demo page) instead of starting a second one.
       var h = null; try { h = tr.findHost(); } catch (e) { h = null; }
@@ -214,7 +216,7 @@
     // The relay check found only the reserve channel: start there instead of trying the socket first.
     var c = tr.connect({ relay: CFG.relay, code: S.code, role: 'teacher', key: S.key, via: S.relayVia === 'poll' ? 'poll' : undefined });
     S.conn = c;
-    ['snapshot', 'team', 'timer', 'state', 'lesson', 'error'].forEach(function (t) { c.on(t, function (m) { if (S.conn === c) onMsg(m); }); });
+    ['snapshot', 'team', 'timer', 'state', 'lesson', 'error', 'waiting'].forEach(function (t) { c.on(t, function (m) { if (S.conn === c) onMsg(m); }); });
     c.on('status', function (st) { if (S.conn === c) onNet(st); });
     c.on('via', function () { if (S.conn === c) onNet(S.net); });
   }
@@ -276,6 +278,7 @@
       var fresh = {};
       (m.teams || []).forEach(function (t) { fresh[t.team] = t; trackTeam(t, true); });
       S.teams = fresh;
+      if (Array.isArray(m.waiting)) { S.waiting = m.waiting; renderWaiting(); }
       if (S.cls && S.cls.state === 'ended') onEnded(false);
       renderClass();
       return;
@@ -297,13 +300,23 @@
       }
       S.lesson = lessonBySlug(m.slug) || S.lesson; renderClass(); return;
     }
+    if (m.t === 'waiting') { S.waiting = Array.isArray(m.teams) ? m.teams : []; renderWaiting(); return; }
     if (m.t === 'error') { onRelayError(m.code); return; }
+  }
+
+  // PLAN v3 VE2: after the start a new team waits until the teacher lets it in (one click lets all waiting teams in).
+  function renderWaiting() {
+    var n = (S.waiting || []).length, box = $('waitNote');
+    if (!box) return;
+    box.hidden = !n || S.mode !== 'live';
+    $('waitTxt').textContent = n === 1 ? '1 team wacht om mee te doen.' : n + ' teams wachten om mee te doen.';
   }
 
   function onRelayError(code) {
     if (S.mode !== 'live') return;
-    if (code === 'no-class' || code === 'ended' || code === 'key' || code === 'role') {
-      var why = code === 'ended' ? 'Deze klas is al afgerond.' : 'Deze klas bestaat niet meer, of de link klopt niet.';
+    if (code === 'no-class' || code === 'ended' || code === 'key' || code === 'role' || code === 'gone' || code === 'taken') {
+      var why = code === 'ended' ? 'Deze klas is al afgerond.' : code === 'gone' ? 'Deze les bestaat niet meer. De gegevens zijn gewist.'
+        : code === 'taken' ? 'De les is overgenomen op een ander apparaat. Hier kunt u hem niet meer bedienen.' : 'Deze klas bestaat niet meer, of de link klopt niet.';
       if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } }
       S.conn = null; store(null);
       goPick(why);
@@ -392,15 +405,17 @@
   }
 
   /* ---------- class view rendering ---------- */
-  var renderPending = false;
+  // PLAN v3 S4: the relay sends a message per event; this page draws the class at most once per second.
+  var renderPending = false, lastRender = 0;
   function scheduleRender() {
     if (renderPending) return;
     renderPending = true;
-    setTimeout(function () { renderPending = false; renderClass(); }, 120);
+    setTimeout(function () { renderPending = false; renderClass(); }, Math.max(0, lastRender + 1000 - Date.now()));
   }
 
   function renderClass() {
     if (S.mode !== 'live') return;
+    lastRender = Date.now();
     var cls = S.cls || {}, state = cls.state || 'lobby', L = S.lesson;
     $('hClass').textContent = L ? L.title : 'Les';
     $('pjTitle').textContent = L ? L.title : 'Les';
@@ -664,7 +679,7 @@
 
   function goPick(note) {
     if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } }
-    S.conn = null; S.cls = null; S.teams = {}; S.track = {}; S.roomStats = {}; S.code = null; S.key = null; S.offline = []; S.classMode = 'les'; S.boardView = 'top3'; S.liveCodes = [];
+    S.conn = null; S.cls = null; S.teams = {}; S.track = {}; S.roomStats = {}; S.code = null; S.key = null; S.recovery = null; S.waiting = []; S.offline = []; S.classMode = 'les'; S.boardView = 'top3'; S.liveCodes = [];
     setView('pick');
     if (relayCheckOn()) relayCheck(false);
     var n = $('pickNote'); n.hidden = !note; n.textContent = note || '';
@@ -678,6 +693,7 @@
     if (lead) lead.textContent = 'Leerlingen spelen in teams op hun telefoon of Chromebook. Ze hebben geen account nodig en typen geen namen. Aan het eind typ je hier hun resultaatcodes in.';
   }
 
+  var FULL_NOTE = 'De live-modus is vandaag vol. Speel de les gewoon of gebruik de bordroute. Leerlingen laten aan het eind een resultaatcode zien, die u hier intypt.';
   var NO_RELAY_NOTE = 'Geen live verbinding: leerlingen krijgen aan het eind een resultaatcode. Ze spelen de les los op hun apparaat en jij typt hun codes hier in. Werkt de verbinding later wel? Klik dan op Andere les kiezen en start de klas opnieuw.';
   function startLive(lesson) {
     S.lesson = lesson; S.minutes = Math.max(5, Math.min(90, Number(lesson.minutes) || 45));
@@ -693,19 +709,19 @@
     }).then(function (r) {
       if (!r || !r.code || !r.key) throw new Error('geen code');
       n.hidden = true; n.className = 'note warn';
-      S.code = r.code; S.key = r.key; S.liveCodes = [];
+      S.code = r.code; S.key = r.key; S.recovery = r.recovery || null; S.liveCodes = [];
       saveLive();
       enterLive();
     }).catch(function (e) {
       n.hidden = true; n.className = 'note warn';
-      void e;
-      startOffline(lesson, NO_RELAY_NOTE);
+      // PLAN v3 VE10: the daily cap is reached (or the emergency switch is off): the lesson still works with result codes.
+      startOffline(lesson, e && (e.code === 'vol' || e.code === 'uit') ? FULL_NOTE : NO_RELAY_NOTE);
     }).then(function () {
       Array.prototype.forEach.call(btns, function (b) { b.disabled = false; });
     });
   }
   function saveLive() {
-    store({ mode: 'live', code: S.code, key: S.key, lesson: S.lesson && S.lesson.slug, research: S.research, classMode: S.classMode,
+    store({ mode: 'live', code: S.code, key: S.key, recovery: S.recovery, lesson: S.lesson && S.lesson.slug, research: S.research, classMode: S.classMode,
       via: S.relayVia, codes: S.liveCodes.map(function (d) { return d.code; }) });
   }
 
@@ -721,6 +737,9 @@
     lastClock = ''; lastMin = null;
     onNet('connecting');
     try { netConnect(); } catch (e) { onNet('closed'); }
+    $('recovery').hidden = !S.recovery || !CFG.relay;
+    $('recCode').hidden = true; $('recCode').textContent = '';
+    renderWaiting();
     renderClass();
     focusHeading('hClass');
   }
@@ -923,6 +942,7 @@
     $('liveCodeForm').addEventListener('submit', addLiveCode);
     $('liveCodeInput').addEventListener('input', function () { if ($('liveCodeErr').textContent) { $('liveCodeErr').textContent = ''; this.removeAttribute('aria-invalid'); } });
     $('btnRelayCheck').addEventListener('click', function () { relayCheck(true); });
+    wireRecovery();
     $('codeInput').addEventListener('input', function () { if ($('codeErr').textContent) { $('codeErr').textContent = ''; this.removeAttribute('aria-invalid'); } });
     $('resWrap').addEventListener('click', function (e) {
       var b = e.target.closest('[data-del]'); if (!b) return;
@@ -931,6 +951,49 @@
       $('resMsg').textContent = 'Rij verwijderd.'; $('codeInput').focus();
     });
     $('btnBackOff').addEventListener('click', function () { store(null); goPick(''); });
+  }
+
+  /* ---------- recovery code and "Les overnemen" (PLAN v3 DO16) ---------- */
+  // The recovery code is never shown by itself (the class may see this screen): copy it, or show it for 10 seconds.
+  function wireRecovery() {
+    var showT = 0;
+    $('btnCopyRec').addEventListener('click', function () {
+      var c = S.recovery || '', msg = $('recMsg');
+      var done = function () { msg.textContent = 'Herstelcode gekopieerd. Bewaar hem tot het einde van de les.'; };
+      try { navigator.clipboard.writeText(c).then(done, function () { msg.textContent = 'Kopieren lukt niet. Gebruik Toon 10 seconden.'; }); }
+      catch (e) { msg.textContent = 'Kopieren lukt niet. Gebruik Toon 10 seconden.'; }
+    });
+    $('btnShowRec').addEventListener('click', function () {
+      var el = $('recCode');
+      el.textContent = (S.recovery || '').replace(/^(.{4})(.{4})(.{2})$/, '$1 $2 $3');
+      el.hidden = false;
+      clearTimeout(showT);
+      showT = setTimeout(function () { el.hidden = true; el.textContent = ''; }, 10000);
+    });
+    $('btnAdmit').addEventListener('click', function () { send({ t: 'admit', all: true }); });
+    $('takeover').hidden = !CFG.relay || CODES_MODE;
+    $('takeoverForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var tr = T(), err = $('toErr');
+      var code = String($('toCode').value || '').toUpperCase().replace(/[\s.\-_]/g, ''), rec = String($('toRec').value || '').toUpperCase().replace(/[\s.\-_]/g, '');
+      var fail = function (t) { err.textContent = t; err.hidden = false; };
+      err.hidden = true;
+      if (!/^[A-HJKMNP-Z2-9]{7}$/.test(code)) { fail('Een klascode heeft 7 tekens.'); return; }
+      if (!/^[A-HJKMNP-Z2-9]{10}$/.test(rec)) { fail('Een herstelcode heeft 10 tekens.'); return; }
+      if (!tr || typeof tr.recover !== 'function') { fail('Overnemen lukt hier niet.'); return; }
+      tr.recover(CFG.relay, code, rec).then(function (r) {
+        if (r && r.key) {
+          S.code = code; S.key = r.key; S.recovery = rec; S.liveCodes = []; S.lesson = null; S.classMode = 'les';
+          saveLive();
+          enterLive();
+          return;
+        }
+        var why = r && r.error;
+        if (why === 'herstel') fail('Deze herstelcode klopt niet.' + (r.left ? ' Nog ' + r.left + (r.left === 1 ? ' poging.' : ' pogingen.') : ''));
+        else if (why === 'dicht') fail('Te vaak een verkeerde herstelcode. Probeer het over 10 minuten opnieuw, of start een nieuwe les.');
+        else fail('Deze les bestaat niet meer, of de klascode klopt niet.');
+      }, function () { fail('Geen verbinding. Probeer het opnieuw.'); });
+    });
   }
 
   /* ---------- boot ---------- */
@@ -955,7 +1018,7 @@
       }
       var saved = loadStore();
       if (saved && saved.mode === 'live' && saved.code && saved.key) {
-        S.code = saved.code; S.key = saved.key; S.research = !!saved.research; S.classMode = saved.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
+        S.code = saved.code; S.key = saved.key; S.recovery = saved.recovery || null; S.research = !!saved.research; S.classMode = saved.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
         S.relayVia = saved.via === 'poll' ? 'poll' : S.relayVia;
         S.lesson = lessonBySlug(saved.lesson);
         S.liveCodes = (Array.isArray(saved.codes) ? saved.codes : []).map(function (c) { return RC && RC.decode(c); }).filter(function (d) { return d && d.ok && d.score && S.lesson && d.slug === S.lesson.slug && !Score.countsFit(d, S.lesson.rooms); });

@@ -60,6 +60,18 @@
         <button type="button" class="btn ghost small" id="btnRelayCheck" hidden>Test opnieuw</button>
       </div>
       <div id="pickNote" class="note warn" role="status" hidden></div>
+      <details id="takeover" class="card flat" hidden>
+        <summary>Les overnemen van een ander apparaat</summary>
+        <form id="takeoverForm" class="stack" novalidate>
+          <p class="small">Is het tabblad met de les dicht of werkt de computer niet meer? Typ de klascode en de herstelcode. Dan gaat de les hier verder.</p>
+          <label for="toCode">Klascode</label>
+          <input id="toCode" class="codeinput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11">
+          <label for="toRec">Herstelcode</label>
+          <input id="toRec" class="codeinput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14">
+          <p id="toErr" class="err" role="alert" hidden></p>
+          <div class="row"><button type="submit" class="btn">Les overnemen</button></div>
+        </form>
+      </details>
       <div id="lessonList" class="grid" aria-busy="true">
         <p class="muted">Lessen laden...</p>
       </div>
@@ -97,6 +109,11 @@
           </div>
         </div>
         <div class="join-qr" id="joinQr" aria-hidden="true"></div>
+      </div>
+
+      <div id="waitNote" class="note row between" role="status" hidden>
+        <p id="waitTxt"></p>
+        <button type="button" class="btn small" id="btnAdmit">Toelaten</button>
       </div>
 
       <!-- Lobby -->
@@ -225,6 +242,18 @@
         <button type="button" class="btn ghost" id="btnNew" hidden>Nieuwe les kiezen</button>
       </div>
       <div id="endNote" class="note" role="status" hidden></div>
+      <details id="recovery" class="card flat" hidden>
+        <summary>Herstelcode</summary>
+        <div class="stack small">
+          <p>Met de herstelcode neemt u de les over op een ander apparaat, als dit tabblad dichtgaat. Laat de code niet aan de klas zien.</p>
+          <div class="row">
+            <button type="button" class="btn ghost small" id="btnCopyRec">Kopieer herstelcode</button>
+            <button type="button" class="btn ghost small" id="btnShowRec">Toon 10 seconden (alleen als de klas niet meekijkt)</button>
+          </div>
+          <p class="codebox" id="recCode" hidden></p>
+          <span id="recMsg" role="status"></span>
+        </div>
+      </details>
     </section>
   </main>
 </div>
