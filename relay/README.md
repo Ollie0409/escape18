@@ -13,7 +13,8 @@ De relay verbindt het docentenscherm met de teams in een klas: de docent maakt e
 | `bench/capacity.mjs` | De capaciteitspoort, lokaal gemeten in workerd |
 | `bench/s1-check.mjs` | Controle op regel S1: geen timers in `src/` |
 | `smoke.mjs` | Rooktest tegen een draaiende relay (lokaal of na deploy) |
-| `wrangler.toml` | Cloudflare-instellingen |
+| `bundle.mjs` | De deploybundel (F4): `live/` plus een byte-identieke kopie van de lessen met de wedstrijdvlag en de root-`config.js`, uit git (`origin/main`). Uitvoer in `dist/site/` (niet in git) |
+| `wrangler.toml` | Cloudflare-instellingen; het eigen domein is daar één regel |
 
 ## Routes (PLAN v3 4.1)
 
@@ -23,6 +24,8 @@ De relay verbindt het docentenscherm met de teams in een klas: de docent maakt e
 - `POST /api/klas/{code}/herstel` met `{herstel}` geeft een nieuwe docentsleutel ("Les overnemen"). De oude docentverbinding sluit (`taken`). Na 5 foute codes is overnemen 10 minuten dicht; dat tijdstip staat in SQLite, er loopt geen timer.
 - `GET /api/netwerktest`: `{ok: true}`, en als WebSocket één `{"t":"pong"}`. Raakt geen object. Dit is ook de relaycheck op het docentenscherm.
 - `GET /api/status`: plan en of nieuwe klassen kunnen starten; met `X-Beheersleutel` ook de telling van vandaag en de meldingen. `POST /api/beheer {nieuweKlassen: false|true}` met `X-Beheersleutel`: de noodknop met de hand.
+
+Pagina's (F4, VE8): de Worker serveert de deploybundel als statische bestanden op dezelfde oorsprong als de relay: `/live/` (docent, leerling, bordroute, netwerktest), de lesmappen en `config.js`. `/` en `/k` gaan naar `/live/`; de korte link `/k/<klascode>` gaat naar de leerlingpagina met die code (spaties, streepjes en kleine letters mogen). Een pagina van de Worker zelf mag altijd een klas maken, dus het domein hoeft niet in `ALLOWED_ORIGINS`.
 
 Een klascode met foute controletekens bereikt nooit een object en telt als mislukte poging (`CODE_LIMIET`). De oude routes (`/api/class`, `/ws?code=..&key=..`, `/api/poll`) bestaan niet meer.
 
@@ -82,7 +85,9 @@ Open daarna `http://localhost:8787/live/docent/` (docent) en in een ander venste
 - Andere poort: `--port 9000`. Alleen de relay, zonder site: `--no-static`. Vanaf een ander apparaat: `--host 0.0.0.0 --origins http://<ip>`.
 - Klassen staan alleen in het geheugen; na een herstart zijn ze weg. Er is geen pilotslot en geen rate-limit (dat doet Cloudflare).
 
-De echte Worker lokaal: `npx wrangler dev --var JURISDICTION: --var CODE_GEHEIM:lokaal --var OPEN_VANAF:2000-01-01 --var OPENBAAR:aan`, daarna `node smoke.mjs http://localhost:8787`.
+Ook: `http://localhost:8787/live/netwerktest/` (netwerktest, DO2), `http://localhost:8787/live/bordroute/?les=maandbudget` (alleen het bord, IF2) en de korte link `http://localhost:8787/k/<klascode>`.
+
+De echte Worker lokaal: eerst `npm run bundel` (wrangler wil de map `dist/site`), dan `npx wrangler dev --var JURISDICTION: --var CODE_GEHEIM:lokaal --var OPEN_VANAF:2000-01-01 --var OPENBAAR:aan`, daarna `node smoke.mjs http://localhost:8787`.
 
 ## Testen
 
@@ -98,13 +103,56 @@ npm run capaciteit  # de capaciteitspoort (ongeveer 3 minuten)
 - `test/storage.test.mjs`: 15 botteams en 40 minuten (`test/classsim.mjs`): rijenbudget, slechtste geval, herstarts met stand alleen in bijlagen, en het slaapharnas (bij elke gebeurtenis opnieuw opgebouwd) dat precies dezelfde klas en dezelfde berichten moet geven.
 - `test/worker.test.mjs`: `src/worker.js` in workerd: klasverloop, herstel, terugval, controletekens, rate-limitbinding, overspoelen, pilotslot, beheer.
 - `test/dev-server.test.mjs`: dezelfde scenario's tegen de dev-server (slapend), plus statische bestanden.
+- `test/f4.test.mjs`: de deploybundel (lessen, byte voor byte, nooit Route 18 of Verzekerd, pilotpoort regel 6), de korte link, dezelfde oorsprong, de helpers van de bordroute en een scan van `live/` op camera, sensoren en localStorage.
 - `test/shared.test.mjs`, `test/beheer.test.mjs`: routes, codes, hashes, pilotslot, Nederlandse datum, plafond en meldingen, de S1-check.
 - `test/relay-core.test.mjs`, `test/wedstrijd.test.mjs`, `test/score.test.mjs`, `test/resultcode.test.mjs`, `test/board.test.mjs`: spelregels, klasmodus, namen, score en resultaatcodes.
 
-## Wat Olivier doet voor de deploy (pas na akkoord)
+## Deploybundel (F4)
 
-1. Inloggen bij Cloudflare: `npx wrangler login`, of een API-token in `CLOUDFLARE_API_TOKEN` (plus `CLOUDFLARE_ACCOUNT_ID`).
-2. Geheimen zetten: `npx wrangler secret put CODE_GEHEIM`, `PROEF_SLEUTEL` en `BEHEER_SLEUTEL` (elk minstens 16 willekeurige tekens).
-3. `cd relay && npm install && npx wrangler deploy`, alleen vanaf de bouwbranch, met testsleutel; vóór 26 februari 2027 komt niets hiervan op main (PLAN v3 4.8). Staging op workers.dev mag met testsleutel en bots.
-4. Controleren: `PROEF_SLEUTEL=... node smoke.mjs https://escape18-relay.<subdomein>.workers.dev`, daarna de capaciteitsmeting op staging met de verbruiksanalyse van Cloudflare (v3 5.5). Meldt Cloudflare dat EU-jurisdictie niet kan op het gratis plan, dan is dat een besluit, geen technische fix.
-5. Nieuwe les in `live/catalog.json`? Dan opnieuw deployen; de Worker kent alleen de lessen van de deploy.
+```
+npm run bundel                                   # maakt dist/site/ en dist/bundel.json
+python3 ../tools/pilotpoort.py --bundle dist/site  # regel 6: lessenkopie byte-identiek aan main, verder alleen live/
+```
+
+- In de bundel: `live/` van deze branch (zonder `live/sim/`), de lessen met de wedstrijdvlag uit `live/catalog.json` (nu alleen `maandbudget`; de hele bundel is circa 1,25 MB), de root-`config.js` en `_headers` (nosniff, geen referrer, geen camera of sensoren). Route 18 en Verzekerd nooit, ook niet met `--lessen alle`.
+- De lessen en `config.js` komen blob voor blob uit git (`--ref`, standaard `origin/main`), dus precies zoals de pilotsite ze heeft. Twee bestanden worden gemaakt: `live/core/config.js` (relay = de eigen oorsprong van de pagina) en `live/catalog.json` (alleen de lessen in de bundel).
+- CI bouwt de bundel in de job `pilotpoort` en draait regel 6 erop. Er wordt niets gedeployd.
+- `npm run deploy` doet: bundel maken, pilotpoort met `--bundle`, `wrangler deploy`. Faalt een stap, dan gaat er niets online.
+
+## Draaiboek voor Olivier: staging en eigen domein (pas na akkoord)
+
+Claude deployt niets zonder akkoord, en heeft nooit een token of wachtwoord nodig. **Plak nooit een token, wachtwoord of geheim in een chat**, ook niet in een chat met Claude, en zet het nooit in de repo. Alles hieronder doe je op je eigen computer, in je eigen terminal of in het dashboard van Cloudflare. Is er per ongeluk toch een token ergens geplakt: trek hem meteen in (dashboard, My Profile, API Tokens, Roll of Delete).
+
+**A. Eenmalig: account en inloggen**
+
+1. Maak een Cloudflare-account op het projectadres (gratis plan). Zet tweestapsverificatie aan.
+2. Op je eigen computer, in deze map: `npm ci`, dan `npx wrangler login`. Dat opent de browser; je logt daar in. Er is dan geen API-token nodig.
+3. Wil je later toch een token (bijvoorbeeld voor een GitHub Action): maak in het dashboard een token met het sjabloon "Edit Cloudflare Workers", beperkt tot dit ene account en (als het domein er is) die ene zone. Haal de rechten voor KV en R2 weg; die gebruikt de relay niet. Voor de verbruiksbewaking (F6) een apart token met alleen "Account Analytics: Read". Zet een token alleen als geheim in GitHub (Settings, Secrets) of in je eigen terminal als `CLOUDFLARE_API_TOKEN`, nooit in een bestand in de repo.
+
+**B. Staging op workers.dev (met testsleutel, zonder domein)**
+
+1. Geheimen zetten. Elk commando vraagt de waarde in je terminal; met de pijp maakt de computer zelf een willekeurige waarde, die je niet hoeft te zien:
+   - `node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))" | npx wrangler secret put CODE_GEHEIM`
+   - idem voor `BEHEER_SLEUTEL`
+   - `npx wrangler secret put PROEF_SLEUTEL`: hier typ je zelf een sleutel van minstens 16 tekens en bewaar je hem in je wachtwoordbeheerder; die sleutel geef je alleen aan docenten van een proefles.
+2. `npm run deploy`, alleen vanaf de bouwbranch `claude/wedstrijdmodus`. Vóór 26 februari 2027 komt hiervan niets op main (PLAN v3 4.8). `OPENBAAR` blijft `uit`.
+3. Controleren, met het adres dat wrangler toont (`https://escape18-relay.<jouw-subdomein>.workers.dev`):
+   - `<adres>/api/netwerktest` geeft `{"ok":true}`;
+   - `<adres>/live/netwerktest/`: knop "Test het netwerk" geeft groen;
+   - `<adres>/k/ABCDE23` gaat naar de leerlingpagina; `<adres>/route-18/` en `<adres>/platform/` geven 404;
+   - `PROEF_SLEUTEL=... node smoke.mjs <adres>` (de sleutel alleen in je eigen terminal);
+   - daarna de capaciteitsmeting op staging met de verbruiksanalyse van Cloudflare (v3 5.5). Meldt Cloudflare dat EU-jurisdictie niet kan op het gratis plan, dan is dat een besluit, geen technische fix.
+
+**C. Het eigen korte domein (na het geldbesluit, circa 10 tot 15 euro per jaar)**
+
+1. Koop een korte, neutrale naam. Voeg hem in het dashboard toe als site (gratis plan) en zet bij de registrar de naamservers op die van Cloudflare. Wacht tot Cloudflare "Active" meldt.
+2. In `wrangler.toml` staat het domein op één regel. Haal het `#` weg en vul de naam in:
+   `routes = [{ pattern = "kort.nl", custom_domain = true }]`
+   Verder hoeft er niets te veranderen: pagina's, lessen en relay draaien op dezelfde oorsprong, dus `ALLOWED_ORIGINS`, de korte link en de QR volgen vanzelf.
+3. `npm run deploy`. Cloudflare maakt zelf de DNS-regel en het certificaat.
+4. Eén rate-limitregel in het dashboard (Security, WAF, Rate limiting rules): pad `/api/klas`, methode POST, 10 verzoeken per minuut per IP, actie Block. Het gratis plan heeft één regel.
+5. Controleren: `https://kort.nl/live/netwerktest/` geeft groen; een docent ziet op het bord `kort.nl/k/<code>` en de QR opent dezelfde pagina; `https://kort.nl/route-18/` geeft 404.
+6. Voor ICT: de domeinlijst is die ene naam, alleen poort 443 (HTTPS en WebSocket). De netwerktest toont die lijst ook.
+7. Als het domein werkt, kan `workers_dev = false` in `wrangler.toml` (dan is het workers.dev-adres weg). Wil je staging houden, laat het dan aan.
+
+**Nieuwe les met de wedstrijdvlag?** Opnieuw `npm run deploy`: de Worker en de bundel kennen alleen de lessen van die deploy.
