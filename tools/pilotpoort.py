@@ -334,7 +334,8 @@ def rule6(repo, ctx):
 
 
 BUNDLE_TOPS = ('live', 'config.js', '_headers')
-BUNDLE_OPTIONAL = ('live/sim/',)  # Node-only tools of live/ that a bundle leaves out
+BUNDLE_OPTIONAL = ('live/sim/', 'live/docs/architecture.html')  # Node-only tools and internal notes of live/ that a bundle leaves out
+BUNDLE_NEVER = ('live/docs/architecture.html',)  # internal notes: must not be served
 RELAY_RE = re.compile(r'relay:\s*(?:\'[^\']*\'|\(location\.protocol === \'https:\' \? \'wss://\' : \'ws://\'\) \+ location\.host)')
 
 
@@ -372,6 +373,8 @@ def bundle_shape(repo, bundle, lessons):
     want = set(walk(repo, 'live'))
     have = set('live/' + os.path.relpath(os.path.join(d, f), os.path.join(bundle, 'live')).replace(os.sep, '/')
                for d, _, files in os.walk(os.path.join(bundle, 'live')) for f in files)
+    for rel in sorted(have & set(BUNDLE_NEVER)):
+        bad.append(rel + ': interne notities horen niet in de bundel')
     for rel in sorted(have - want):
         bad.append(rel + ': staat niet in live/ van de werkboom')
     for rel in sorted(want - have):

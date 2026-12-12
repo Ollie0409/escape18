@@ -34,6 +34,7 @@ export const HEADERS = [
   ''
 ].join('\n');
 const SKIP_LIVE = ['sim']; // live/sim/ is the bot simulation for Node, never served
+const SKIP_LIVE_FILES = ['docs/architecture.html']; // internal notes (what Olivier must do, paths of platform/), never served
 
 function git(args, opts) {
   return execFileSync('git', ['-C', REPO].concat(args), Object.assign({ maxBuffer: 256 * 1024 * 1024 }, opts || {}));
@@ -77,13 +78,15 @@ function readBlobs(shas) {
   return out;
 }
 
-function copyDir(from, to, skip) {
+function copyDir(from, to, skip, skipFiles, rel) {
+  rel = rel || '';
   fs.mkdirSync(to, { recursive: true });
   for (const e of fs.readdirSync(from, { withFileTypes: true })) {
     if (skip && skip.indexOf(e.name) >= 0) continue;
     if (e.name.startsWith('.')) continue;
+    if (skipFiles && skipFiles.indexOf(rel + e.name) >= 0) continue;
     const a = path.join(from, e.name), b = path.join(to, e.name);
-    if (e.isDirectory()) copyDir(a, b);
+    if (e.isDirectory()) copyDir(a, b, null, skipFiles, rel + e.name + '/');
     else if (e.isFile()) fs.copyFileSync(a, b);
     else throw new Error('geen gewoon bestand in live/: ' + path.relative(REPO, a));
   }
@@ -123,7 +126,7 @@ export function buildBundle(opts) {
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   // live/ of this branch, then the two generated files
-  copyDir(path.join(REPO, 'live'), path.join(out, 'live'), SKIP_LIVE);
+  copyDir(path.join(REPO, 'live'), path.join(out, 'live'), SKIP_LIVE, SKIP_LIVE_FILES);
   const cfgFile = path.join(out, 'live', 'core', 'config.js');
   fs.writeFileSync(cfgFile, bundleConfig(fs.readFileSync(cfgFile, 'utf8')));
   const cat = Object.assign({}, catalog, { lessons: (catalog.lessons || []).filter((l) => slugs.indexOf(l.slug) >= 0) });

@@ -56,6 +56,8 @@ test('bundle: the lessons with the wedstrijd flag, never Route 18 or Verzekerd, 
     assert.deepEqual(tops, ['_headers', 'config.js', 'live'].concat(flagged).sort());
     for (const no of CLOSED_LESSONS) assert.equal(fs.existsSync(path.join(out, no)), false, no);
     assert.equal(fs.existsSync(path.join(out, 'live', 'sim')), false, 'live/sim is a Node tool');
+    assert.equal(fs.existsSync(path.join(out, 'live', 'docs', 'architecture.html')), false, 'internal notes are never served');
+    assert.equal(fs.existsSync(path.join(out, 'live', 'docs', 'privacy.html')), true, 'the privacy page is linked from the pages');
     const cfg = fs.readFileSync(path.join(out, 'live', 'core', 'config.js'), 'utf8');
     assert.ok(cfg.includes(SAME_ORIGIN_RELAY));
     assert.ok(/wedstrijd: false/.test(cfg));
@@ -79,6 +81,11 @@ test('bundle: the lessons with the wedstrijd flag, never Route 18 or Verzekerd, 
       const r = spawnSync('python3', [TOOL, '--repo', REPO, '--bundle', out, '--main-ref', REF, '--base', REF, '--target', 'claude/wedstrijdmodus', '--head-ref', 'claude/wedstrijdmodus'], { encoding: 'utf8', env: ENV });
       assert.equal(r.status, 0, r.stdout + r.stderr);
       assert.match(r.stdout, /regel 6 \([^)]*\): in orde/);
+      // the internal architecture note in a bundle fails rule 6
+      fs.copyFileSync(path.join(REPO, 'live', 'docs', 'architecture.html'), path.join(out, 'live', 'docs', 'architecture.html'));
+      const r2 = spawnSync('python3', [TOOL, '--repo', REPO, '--bundle', out, '--main-ref', REF, '--base', REF, '--target', 'claude/wedstrijdmodus', '--head-ref', 'claude/wedstrijdmodus'], { encoding: 'utf8', env: ENV });
+      assert.equal(r2.status, 1, r2.stdout + r2.stderr);
+      assert.match(r2.stderr + r2.stdout, /interne notities/);
     }
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
