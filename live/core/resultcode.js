@@ -2,11 +2,14 @@
 /* Escape 18 platform: offline result code (SPEC "Offline fallback" level 2).
    Short code (every lesson mode): 40 bits as 8 symbols from ALPH, shown XXXX-XXXX. 35 data bits (7 symbols) plus one checksum symbol.
    Data bits, MSB first: lessonIdx 5 | roomsDone 3 | roomsTotal 3 | firstRightPct10 4 | hints 4 | pre 3 | post 3 | checkMax 3 | minutes 6 | finished 1.
-   Long code (wedstrijdmodus, fase 3): the same 7 data symbols, then 4 extension symbols (20 bits), then one checksum symbol:
-   12 symbols shown XXXX-XXXX-XXXX. Extension bits, MSB first: ver 2 (= 1) | name 6 (index into TEAM_NAMES, 63 = none) |
-   firstRight 6 | firstHint 6. firstRight and firstHint are the counts core/score.js scores (right at the first try without and
-   with a hint, first answer per question, only questions of the lesson); with roomsDone and finished they give exactly the points
-   of core/score.js (see score.stateFromCounts). No personal data: a name index from a fixed list and counts only.
+   Long code (live wedstrijd): the same 7 data symbols, then 4 extension symbols (20 bits), then one checksum symbol:
+   12 symbols shown XXXX-XXXX-XXXX. Extension bits, MSB first (version 2, PLAN v3 SP1): ver 2 (= 2) | name 6 (index into
+   TEAM_NAMES, 63 = none) | n30 4 | n15 4 | n0 4. n30, n15 and n0 count the completed questions of the lesson that gave 30, 15
+   and 0 points (core/score.js): with them score() gives exactly the points and the care score of the pupil app, and with
+   roomsDone the class goal. 4 bits hold up to 15 per count; the longest lesson has 14 questions.
+   Version 1 (fase 3: firstRight 6 | firstHint 6, the old score) is refused with err 'oud': its counts cannot give a care
+   score. Version 1 was never deployed; the live page tells the teacher in plain words. No personal data: a name index from a
+   fixed list and counts only.
    Checksum: (sum over the data symbols of value * weight_i) mod 32, weights 1, 3, 5, ... (odd), so that every single-character
    substitution changes the checksum (an even weight would miss some changes, e.g. weight 2 with delta 16). Old 8 symbol codes
    decode exactly as before.
@@ -25,8 +28,8 @@
     // Lesson factory 4 Dec 2026 (04h, listed in PR #45).
     'je-eerste-maand-vmbo'];
   var FIELDS = [['lessonIdx', 5], ['roomsDone', 3], ['roomsTotal', 3], ['pct10', 4], ['hints', 4], ['pre', 3], ['post', 3], ['checkMax', 3], ['minutes', 6], ['finished', 1]];
-  var EXT = [['ver', 2], ['name', 6], ['firstRight', 6], ['firstHint', 6]];
-  var UNKNOWN = 7, NO_NAME = 63, EXT_VER = 1;
+  var EXT = [['ver', 2], ['name', 6], ['n30', 4], ['n15', 4], ['n0', 4]];
+  var UNKNOWN = 7, NO_NAME = 63, EXT_VER = 2, EXT_OLD = 1;
 
   function clampInt(v, lo, hi) { v = Math.round(Number(v)); if (!isFinite(v)) v = lo; return Math.max(lo, Math.min(hi, v)); }
   function checksum(vals, n) { var s = 0; for (var i = 0; i < (n || 7); i++) s += vals[i] * (2 * i + 1); return s % 32; }
@@ -47,7 +50,7 @@
   function scoreBits(v) { return (v === null || v === undefined || v === '' || !isFinite(Number(v))) ? UNKNOWN : clampInt(v, 0, 6); }
 
   // r: {slug, roomsDone, roomsTotal, firstRightPct, hints, pre, post, checkMax, minutes, finished}; with r.score =
-  // {firstRight, firstHint} (and optionally r.name, an index into TEAM_NAMES) the long wedstrijd code is made.
+  // {n30, n15, n0} (and optionally r.name, an index into TEAM_NAMES) the long wedstrijd code is made.
   function encode(r) {
     r = r || {};
     var idx = SLUGS.indexOf(r.slug);
@@ -69,7 +72,7 @@
     if (r.score && typeof r.score === 'object') {
       var nm = r.name;
       var x = { ver: EXT_VER, name: (typeof nm === 'number' && Math.floor(nm) === nm && nm >= 0 && nm < NO_NAME) ? nm : NO_NAME,
-        firstRight: clampInt(r.score.firstRight, 0, 63), firstHint: clampInt(r.score.firstHint, 0, 63) };
+        n30: clampInt(r.score.n30, 0, 15), n15: clampInt(r.score.n15, 0, 15), n0: clampInt(r.score.n0, 0, 15) };
       syms = syms.concat(pack(EXT, x, 4));
     }
     syms.push(checksum(syms, syms.length));
@@ -95,8 +98,9 @@
     };
     if (n === 11) {
       var x = unpack(EXT, syms.slice(7, 11));
+      if (x.ver === EXT_OLD) return { ok: false, err: 'oud' }; // the old score (fase 3): no care score possible
       if (x.ver !== EXT_VER) return { ok: false, err: 'versie' };
-      out.score = { firstRight: x.firstRight, firstHint: x.firstHint };
+      out.score = { n30: x.n30, n15: x.n15, n0: x.n0 };
       out.name = x.name === NO_NAME ? null : x.name;
     }
     return out;
