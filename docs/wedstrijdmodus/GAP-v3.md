@@ -22,9 +22,9 @@ Paden zonder map stonden bij het schrijven in `platform/`; "relay/" was `platfor
 | 2 | Geen banen, geen onderkant | WEG | Bord toont een race per team (kamers open) en de knop "Alle teams" met plekken 1e tot en met de laatste en punten. Moet weg; alleen klasdoel of top 3. | core/board.js, docent/bord.js, docent/bord.css |
 | 3 | Klasdoel standaard | NIEUW | Er is geen klasdoel. Standaard is nu de race met top 3. | |
 | 4 | Speeltijd uit eindtijd, 25 minuten | NIEUW | Docent kiest minuten, standaard 45; geen eindtijd, geen aftrek van 8 minuten, geen botcheck van 25 minuten per les. | docent/app.js (`minutes: 45`) |
-| 5 | Capaciteit, slaapveilig | AANPASSEN | Hibernation, automatisch ping-antwoord en één alarm staan er. Maar: een flushtimer van 12 s en een docenttimer van 0,5 s in het object, en long polling als terugval. Dagplafond, capaciteitspoort en het draaiboek Workers Paid ontbreken. | relay/room.js (`FLUSH_MS`), relay/shared.js, relay/worker.js |
-| 6 | Docentsleutel en herstel | AANPASSEN | Sleutel van 24 tekens (ongeveer 143 bits), leesbaar bewaard in de klas, verstuurd in de URL van `/ws` en `/api/poll`. Herladen in hetzelfde tabblad werkt al. Moet: 256 bits, alleen een hash in de relay, sleutel in het eerste bericht of een header. Herstelcode en "Les overnemen" ontbreken. | core/relay-core.js, core/protocol.js (`KEY_RE`), core/transport.js |
-| 7 | Klassen aanmaken begrensd | AANPASSEN | Teller per IP in het geheugen van één isolate (20 per 10 minuten, 300 per minuut), best-effort. Moet: rate-limitregel of -binding van Cloudflare, dagplafond van 60 in een beheerobject dat de noodknop omzet, melding bij 50 en 80 procent. | relay/shared.js (`makeRateLimiter`), relay/worker.js |
+| 5 | Capaciteit, slaapveilig | KLAAR (F1, lokaal) | Geen timers meer in het object (CI-check S1); deadlines via één alarm; teamstand in SQLite of socketbijlage; korte terugval in plaats van long polling; dagplafond met noodknop; capaciteitspoort lokaal in workerd gehaald (zie b2). Open: meting op Cloudflare zelf (staging), draaiboek Workers Paid (F6). | relay/src/room.js, relay/src/beheer.js, relay/bench/capacity.mjs |
+| 6 | Docentsleutel en herstel | KLAAR (F1) | Sleutel van 256 bits, alleen een hash in de klas, in het eerste bericht (socket) of de header `X-Docentsleutel` (terugval). Herstelcode van 8 plus 2 controletekens, "Kopieer herstelcode" en "Toon 10 seconden", "Les overnemen" in een nieuw tabblad, 5 pogingen dan 10 minuten dicht. E2e: herladen houdt de regie, nieuw tabblad neemt over. Open: bordvenster via BroadcastChannel (F2). | live/core/relay-core.js, relay/src/room.js, live/docent/app.js |
+| 7 | Klassen aanmaken begrensd | KLAAR (F1, bewaking F6) | IP-teller weg. Rate-limitbinding van Cloudflare (`KLAS_LIMIET`, 10 per minuut per IP; wij bewaren niets), dagplafond 60 (gratis) of 600 (betaald) in het beheerobject, noodknop gaat vanzelf om bij het plafond, meldingen bij 50 en 80 procent vastgelegd in het beheerobject. Open: de GitHub Action die meldt (F6). | relay/src/worker.js, relay/src/beheer.js |
 | 8 | Privacytekst exact | AANPASSEN | Paragraaf 8 in docs/privacy.html en privacy-site-concept.md zijn getoetst (compliancetoets.md), maar zeggen dingen die v3 anders wil: de relay telt IP-adressen in het werkgeheugen, er is een onderzoekslogboek in de gewone les, geen tellingen, geen GitHub-blok. Vervangen door de letterlijke tekst uit v3 6.2. | docs/privacy.html, docs/wedstrijdmodus/privacy-site-concept.md |
 | 9 | Tellingen per ISO-week, drempel 5 | NIEUW | Er zijn nog geen tellingen. | |
 | 10 | Nabespreking overleeft het wissen | AANPASSEN | Wissen 10 minuten na het einde en na 12 uur met `deleteAll` staat er. Eindstand één keer naar het docentapparaat en een lokale nabespreking ontbreken. | relay/room.js (`alarm`) |
@@ -60,24 +60,24 @@ Paden zonder map stonden bij het schrijven in `platform/`; "relay/" was `platfor
 | DO8 | Timer en harde stop | F2 | AANPASSEN | Timer in de relay met `endsAt`, klokverschil per bericht, +5 minuten: herbruikbaar. Moet: harde stop via het alarm (nu stopt de relay niet zelf), 30 s "Maak je vraag af", meldingen bij 5 en 1 minuut zonder seconden. | core/relay-core.js, relay/room.js |
 | DO9 | Teambeheer licht | F3 | NIEUW | Verwijderen bestaat alleen voor ingetypte codes. | |
 | DO10 | Docentuitleg van één A4 | F5 | AANPASSEN | docentuitleg.html bestaat en past op één A4. Herschrijven: nieuwe scoreregel, laptops eerst, "computer aan het bord", oneven klassen en laatkomers, voorleesfunctie, privacy in drie zinnen. | docs/wedstrijdmodus/docentuitleg.html |
-| DO16 | Docentsleutel en herstelcode | F1 | AANPASSEN | Zie punt 6. Ook: bordvenster apart via BroadcastChannel (nu een weergave in het docenttabblad), "Kopieer herstelcode", 5 pogingen dan 10 minuten dicht. | core/relay-core.js, core/transport.js, docent/app.js |
+| DO16 | Docentsleutel en herstelcode | F1 | KLAAR (F1) | Zie punt 6. Nog open: bordvenster apart via BroadcastChannel (nu een weergave in het docenttabblad); dat hoort bij het bord in F2. | core/relay-core.js, core/transport.js, docent/app.js, relay/src/room.js |
 | IF1 | Eén laptop per team | F4 | AANPASSEN | Werkt op laptopmaat in Chromium. Firefox, WebKit en een beheerde Chromebook in gastmodus niet getest (geen browsers in deze omgeving). | tests/e2e/ |
 | IF2 | Bordroute licht | F4 | NIEUW | | |
 | IF3 | Wedstrijdcheck per les | F5 | AANPASSEN | Vlag `wedstrijd` per les bestaat, maar staat voor 19 lessen aan. Moet: standaard uit, alleen de drie lessen van de eerste release na de vijf criteria, CI-test. | catalog.json, core/config.js |
 | IF4 | Vmbo- en mbo-varianten | F2 | AANPASSEN | Varianten zijn nu losse lessen in de catalogus (`eerste-bijbaan-mbo`, `je-eerste-maand-vmbo`). Moet: variantkeuze bij één les; klasdoel schaalt mee. | catalog.json |
-| VE1 | Geen vrije tekst | F1 | AANPASSEN | Witte lijst (`cleanEvent`) en naam als index staan er en zijn getest. Ontbreekt: fuzz-test; het veld `sec` (seconden) en check- en meningevents moet de shell niet meer versturen. | core/protocol.js |
-| VE2 | Klas op slot na de start | F1 | NIEUW | Teams kunnen nu tot het einde binnenkomen. | |
-| VE3 | Limieten per klas | F1 | AANPASSEN | Hooguit 60 teams en 140 sockets; limieten in de terugval. Moet: 20 teams (op te hogen tot 30), 1 bericht per seconde per verbinding, maximum foute codepogingen. | core/protocol.js (`MAX_TEAMS`), relay/room.js |
-| VE4 | Codes met controletekens | F1 | AANPASSEN | Willekeurige code van 5 tekens zonder controle; de Worker spreekt het object meteen aan. Moet: 2 controletekens met `CODE_GEHEIM`, controle vóór het object. | core/protocol.js, relay/worker.js |
-| VE5 | WebSocket plus korte terugval | F1 | AANPASSEN | WebSocket met hibernation, automatisch antwoord en herverbinden met oplopende wachttijd: klaar. De terugval is long polling (20 s open): moet korte POST en GET worden (teams elke 10 s, docent elke 3 s). | core/transport.js, relay/shared.js (`makePollHub`) |
+| VE1 | Geen vrije tekst | F1 | AANPASSEN | Witte lijst (`cleanEvent`) en naam als index staan er en zijn getest; docentopdrachten zijn een vaste lijst (`TEACHER_ONLY`). Nog open: fuzz-test; het veld `sec` (seconden) en check- en meningevents moet de shell niet meer versturen (F2, met de nieuwe score). | core/protocol.js |
+| VE2 | Klas op slot na de start | F1 | KLAAR (relay, F1) | De start zet de klas op slot; een nieuw team wacht (`wait`), de docent ziet "1 team wacht" en laat toe met één klik. Slot kan ook eerder aan (`lock`). Volledige teambeheerlaag in F3 (DO9). | core/relay-core.js, docent/app.js |
+| VE3 | Limieten per klas | F1 | KLAAR (F1) | 20 teams, door de docent op te hogen tot 30 (`teams`); 1 bericht per seconde per verbinding met pieken tot 10, overspoelen wordt geweigerd en de verbinding gesloten; mislukte codepogingen tellen tegen `CODE_LIMIET`. UI voor ophogen in F3. | core/protocol.js, relay/src/room.js |
+| VE4 | Codes met controletekens | F1 | KLAAR (F1) | 5 plus 2 controletekens (HMAC met `CODE_GEHEIM`), zonder 0, O, 1, I en L; de Worker controleert ze vóór een object. De les krijgt de eerste 5 tekens. | core/protocol.js, relay/src/worker.js, speel/app.js |
+| VE5 | WebSocket plus korte terugval | F1 | KLAAR (F1) | Long polling is weg. Terugval met korte verzoeken: `POST zend` en `GET stand`, teams elke 10 s, docent elke 3 s, na het einde niet meer; socket die niet binnen 5 s opent of twee keer meteen wegvalt: terugval; elke 2 minuten terug proberen. Gemeten: circa 3.500 verzoeken per terugvalklas. Afwijking: de pauze bereikt een team op de terugval pas bij zijn volgende verzoek (hooguit 10 s), DO5 vraagt 5 s. | core/transport.js, relay/src/room.js |
 | VE6 | Offline en resultaatcodes | F4 | AANPASSEN | Wedstrijdcode van 12 tekens die precies de punten geeft, met tests. Moet de nieuwe score dragen (pogingen per vraag in plaats van eerste goed, met hint); kopie naar `live/core/`. | core/resultcode.js, relay/test/resultcode.test.mjs |
-| VE7 | Pilotslot en pilotpoort | F0, F1 | AANPASSEN | Vlaggen en padbewaker staan er. Ontbreekt: runtime-slot met `PROEF_SLEUTEL`, `OPEN_VANAF`, `OPENBAAR`, `NIEUWE_KLASSEN`; CI-pilotpoort met de zes regels uit 4.8. | tools/padbewaker.py |
+| VE7 | Pilotslot en pilotpoort | F0, F1 | KLAAR (F1) | Runtime-slot in de Worker: vóór `OPEN_VANAF` (2027-02-26, Nederlandse datum) alleen met `PROEF_SLEUTEL` (header `X-Proefsleutel`), daarna `OPENBAAR` of de sleutel; Route 18 en Verzekerd altijd geweigerd; noodknop `NIEUWE_KLASSEN`. Getest in workerd. Open: invoerveld voor de testsleutel op de klaarzetpagina (DO1, F3); nu via sessionStorage `e18p.proef`. | relay/src/shared.js, relay/src/worker.js |
 | VE8 | Eigen kort domein | F4 | NIEUW | Geblokkeerd op het geldbesluit. | |
-| VE9 | Slaapveilig en capaciteitspoort | F1 | AANPASSEN | Zie b2. Timers en long polling eruit, CI-check op S1, evictietest bestaat al, lokale capaciteitsmeting uitbreiden met aanroepen en CPU. | relay/room.js, relay/shared.js |
-| VE10 | Rate-limit, dagplafond, bewaking | F1, F6 | AANPASSEN | Zie punt 7. Beheerobject, dagplafond, GitHub Action voor bewaking ontbreken. | relay/shared.js |
+| VE9 | Slaapveilig en capaciteitspoort | F1 | KLAAR (F1, lokaal) | S1-check in CI, alarmen, bijlagen, slaapharnas (object bij elke gebeurtenis opnieuw opgebouwd: zelfde klas, zelfde berichten), capaciteitspoort lokaal gehaald en in CI (zie b2). Open: meting op staging met de verbruiksanalyse van Cloudflare, vóór de dunne proefles. | relay/src/room.js, relay/bench/ |
+| VE10 | Rate-limit, dagplafond, bewaking | F1, F6 | KLAAR (F1-deel) | Zie punt 7. Open in F6: de geplande GitHub Action die verbruik leest en meldt. | relay/src/beheer.js, relay/src/worker.js |
 | VE11 | Overstap Workers Paid getest | F6 | NIEUW | Geen schakelaar `PLAN`. | |
 | DM1 | Nooit-opslaan-lijst als test | F5 | AANPASSEN | `observability` uit en geen logregels in worker.js, room.js en shared.js. Ontbreekt: test op alle sleutels in de objecten, Logpush, `console.log`-check. | relay/wrangler.toml |
-| DM2 | Wissen en "Nu wissen" | F1 | AANPASSEN | Alarm 10 minuten na einde en na 12 uur, `deleteAll`: klaar. Ontbreekt: "Nu wissen", verbindingen dicht, tellingenbijdrage vóór het wissen, melding "Deze les bestaat niet meer". | relay/room.js |
+| DM2 | Wissen en "Nu wissen" | F1 | KLAAR (F1, zonder tellingen) | Alarm 10 minuten na het einde en na 12 uur; "Nu wissen" (`wipe`); alle verbindingen dicht met `gone`; daarna nul tabellen en nul rijen (getest); de code zegt "Deze les bestaat niet meer". Open: tellingenbijdrage vóór het wissen (DM5, F5). | relay/src/room.js |
 | DM3 | Geen externe verzoeken | F5 | AANPASSEN | In een wedstrijd laadt de les zonder `r=1`. Maar de shell kent nog het onderzoekslogboek en `core/config.js` heeft het Google-adres. In `live/` moet dat er helemaal uit; CSP en verzoektest ontbreken. | speel/app.js (`&r=1`), core/config.js |
 | DM4 | Privacypagina en A4 voor ICT | F5 | AANPASSEN | Zie punt 8. A4 voor ICT en de test die pagina en code vergelijkt ontbreken. | docs/privacy.html |
 | DM5 | Anonieme tellingen licht | F5 | NIEUW | Tellingenobject ontbreekt. | |
@@ -91,22 +91,22 @@ Paden zonder map stonden bij het schrijven in `platform/`; "relay/" was `platfor
 |---|---|---|---|
 | Code in `live/` en `relay/`; `platform/` blijft gelijk aan main (4.8 regel 2) | KLAAR (F0) | Alles staat nu in `platform/` (relay, core, docent, speel, docs). Verhuizen naar `relay/` en `live/` (met `live/core/` als kopie met herkomstregel) en `platform/` terugzetten naar main. | platform/ (59 bestanden) |
 | Eén Worker met statische bestanden en byte-identieke lessenkopie | NIEUW | De dev-server serveert de repo lokaal; de Worker serveert niets statisch. Hashcontrole ontbreekt. | relay/dev-server.mjs |
-| Routes `/api/klas`, `/ws`, `/zend`, `/stand`, `/herstel`, `/netwerktest`, `/export`, `/status` | AANPASSEN | Nu `/api/class`, `/ws?code=..&key=..`, `/api/poll`, `/health`. | relay/worker.js |
+| Routes `/api/klas`, `/ws`, `/zend`, `/stand`, `/herstel`, `/netwerktest`, `/export`, `/status` | KLAAR (F1, behalve `/export`) | `POST /api/klas`, `GET /api/klas/{code}/ws`, `POST .../zend`, `GET .../stand`, `POST .../herstel`, `GET /api/netwerktest`, `GET /api/status`, `POST /api/beheer`. `/export` komt met de tellingen (F5). | relay/src/worker.js |
 | Klasobject: SQLite, jurisdictie `eu`, hibernation, alarm | KLAAR | Werkt en is in workerd getest (EU-jurisdictie lokaal niet te testen). | relay/worker.js, relay/room.js |
-| Beheerobject (dagteller, noodknop) | NIEUW | | |
+| Beheerobject (dagteller, noodknop) | KLAAR (F1) | `Beheer`: telling per UTC-dag (2 dagen bewaard), plafond, noodknop, meldingen. | relay/src/beheer.js |
 | Tellingenobject | NIEUW | | |
 | Bordvenster via BroadcastChannel, zonder bediening | AANPASSEN | Bord is nu een weergave in het docenttabblad (knop en sneltoets B). | docent/bord.js |
 | Vlaggen 4.7 (`LIVE_AAN`, `OPEN_VANAF`, `OPENBAAR`, `NIEUWE_KLASSEN`, `PLAN`, `STATISCH_VIA`, `TELLINGEN`, geheimen) | AANPASSEN | Alleen `wedstrijd` in core/config.js en per les in catalog.json. | core/config.js, catalog.json |
-| S1 geen timers of wachtende beloftes in de relay | AANPASSEN | `setTimeout` voor flush (12 s), docentupdates (0,5 s) en long polling (20 s, 40 ms bundelen, 45 s sessie). | relay/room.js r. 52 en 161, relay/shared.js r. 85, 119, 204, 250 |
-| S2 tijd uit alarmen, deadlines in SQLite | AANPASSEN | Eén alarm voor wissen; geen deadlinetabel, geen harde stop. | relay/room.js |
-| S3 toestand in SQLite of bijlage | AANPASSEN | Bijlage bevat alleen verbindingsgegevens; teamstand staat in het geheugen tot de flush. | relay/room.js |
-| S4 bijwerking per gebeurtenis, nooit op een tik | AANPASSEN | Docentupdates worden per 0,5 s samengevoegd met een timer. | relay/shared.js |
-| S5 teams bundelen, hooguit één bericht per 5 s | AANPASSEN | De lesbrug bundelt, maar er is geen grens van 5 s in de shell. | core/transport.js |
+| S1 geen timers of wachtende beloftes in de relay | KLAAR (F1) | Geen timers meer in `relay/src/`; `bench/s1-check.mjs` in `npm run check` en als eigen stap in CI. | relay/bench/s1-check.mjs |
+| S2 tijd uit alarmen, deadlines in SQLite | KLAAR (F1) | Eén alarm: harde stop 30 s na 0, wissen 10 minuten na het einde, vangnet 12 uur; deadlines volgen uit de klasrij. | relay/src/room.js |
+| S3 toestand in SQLite of bijlage | KLAAR (F1) | Klasrij plus één rij per team; nieuwere teamstand in de socketbijlage (onder 2 KB, getest). Slaapharnas bewijst het. | relay/src/room.js |
+| S4 bijwerking per gebeurtenis, nooit op een tik | KLAAR (F1) | Eén teambericht per verwerkt bericht; de docentpagina tekent hooguit één keer per seconde. | relay/src/room.js, docent/app.js |
+| S5 teams bundelen, hooguit één bericht per 5 s | KLAAR (F1) | De transportlaag bundelt lesgebeurtenissen per 5 s. | core/transport.js |
 | S6 hartslag via automatisch antwoord | KLAAR | `setWebSocketAutoResponse` ping en pong. | relay/worker.js r. 148 |
-| S7 geen long polling | WEG | Het hele reservekanaal met open GET-verzoeken. | relay/shared.js (`makePollHub`), relay/test/poll.test.mjs, room-poll.test.mjs |
-| S8 controlepunt met bevestigd volgnummer | AANPASSEN | Ack pas na de schrijfbeurt, opnieuw sturen, nooit dubbel: klaar en getest. Schrijfmoment moet zonder timer (zie b2). | relay/room.js, core/transport.js |
+| S7 geen long polling | KLAAR (F1) | Long polling en `makePollHub` verwijderd; de terugval geeft elk verzoek meteen antwoord (e2e: geen verzoek langer dan 1 s open). | relay/src/room.js, core/transport.js |
+| S8 controlepunt met bevestigd volgnummer | KLAAR (F1) | Teamrij hooguit eens per 90 s (S8 staat 60 toe; 90 houdt de rijen onder 5.2), bij een eigen bericht, het einde of sluiten; ack pas als de rij het bericht heeft; client stuurt opnieuw. Twee echte fouten gevonden en hersteld met het slaapharnas en de evictietest (gedeelde volgnummerlijst gaf te vroege acks). | relay/src/room.js, core/relay-core.js |
 | S9 top 3 en heatmap uit bijlagen en rijen | NIEUW | | |
-| S10 CPU onder 10 ms per aanroep, gemeten | NIEUW | Niet gemeten. | |
+| S10 CPU onder 10 ms per aanroep, gemeten | KLAAR (F1, lokaal) | Gemeten: 1,6 ms per aanroep (hele workerd-proces, bovengrens). Op Cloudflare opnieuw meten. | relay/bench/capacity.mjs |
 | Pilotpoort regel 1 (datum, `live/` en `relay/` naar main) | KLAAR (F0) | | |
 | Pilotpoort regel 2 (beschermde paden incl. `platform/`) | KLAAR (F0) | padbewaker dekt lesmappen, `les/`, root-`config.js`, `backend/`, `tools/lesfabriek/src/`, met tests. `platform/` toevoegen. | tools/padbewaker.py, relay/test/padbewaker.test.mjs |
 | Pilotpoort regels 3 tot en met 6 (vlaggen uit, Route 18 en Verzekerd, geen service worker, lessenkopie identiek) | KLAAR (F0; regel 6 n.v.t. tot de bundel er is) | | |
@@ -120,9 +120,9 @@ Paden zonder map stonden bij het schrijven in `platform/`; "relay/" was `platfor
 | "Alle teams" met plekken en punten, en alle teams bij het einde | WEG | BO2, BO6 | core/board.js (`view: 'alle'`), docent/bord.js |
 | Kamerpunten 50 en finishbonus 100 | WEG | SP1, punt 1 | core/score.js (`POINTS`) |
 | Tijd als tiebreak (eerder klaar, eerdere voortgang) | WEG | SP1 | core/score.js (`rank`), core/relay-core.js (`finishedAt`, `lastProgressAt`) |
-| Long polling als terugval | WEG | S7, VE5 | relay/shared.js (`makePollHub`), core/transport.js |
-| Flushtimer en docenttimer in het object | WEG | S1 | relay/room.js (`FLUSH_MS`, `flushT`), relay/shared.js |
-| IP-teller in het geheugen van de Worker | WEG | 6.2: "Wij zien en bewaren die adressen niet"; Cloudflare-regel of -binding in de plaats | relay/shared.js (`makeRateLimiter`), relay/worker.js |
+| Long polling als terugval | WEG (gedaan in F1) | S7, VE5 | relay/src/shared.js, core/transport.js, relay/test/poll*.test.mjs |
+| Flushtimer en docenttimer in het object | WEG (gedaan in F1) | S1 | relay/src/room.js, relay/src/shared.js |
+| IP-teller in het geheugen van de Worker | WEG (gedaan in F1) | 6.2: "Wij zien en bewaren die adressen niet"; rate-limitbinding in de plaats | relay/src/shared.js, relay/src/worker.js |
 | Naam wisselen in de lobby | WEG | LE2; staat als LE5 in de backlog | core/relay-core.js (`name`), core/protocol.js, speel/app.js |
 | Wijzigingen aan de service worker en precache van `platform/` | WEG (gedaan in F0) | 4.8 regels 2 en 5; pilotoorsprong | sw.js, precache-manifest.json |
 | Onderzoekslogboek (Google) en "gewone les" via de relay in de live-modus | WEG | DM3, 6.2 ("Google doet niet mee") | core/config.js, speel/app.js, docent/app.js |
@@ -134,7 +134,7 @@ Paden zonder map stonden bij het schrijven in `platform/`; "relay/" was `platfor
 | Fase (v3) | Dagen v3 | Status | Toelichting |
 |---|---|---|---|
 | F0 Fundament | 2,5 | AANPASSEN | Testbasis (node:test, Playwright, workerd, bots) staat. Ontbreekt: CI, pilotpoort, verhuizing naar `live/` en `relay/`, proef in drie browsers. |
-| F1 Relay | 5,5 | AANPASSEN | Grootste deel bestaat, maar slaapregels, sleutel, herstel, codes, slot, plafond en terugval moeten anders. |
+| F1 Relay | 5,5 | KLAAR (lokaal) | Gebouwd en getest; capaciteitspoort lokaal gehaald. Open: meting op staging, fuzz-test VE1, bordvenster, UI voor ophogen tot 30 teams en de testsleutel. |
 | F2 Wedstrijdkern | 6 | AANPASSEN | Score, bord, namen en statusbalk bestaan in v2-vorm; klasdoel en rustige stand ontbreken. |
 | F3 Docentregie | 6 | NIEUW | Alleen klaarzetten bestaat in eenvoudige vorm. |
 | F4 Zonder telefoon | 4 | AANPASSEN | Resultaatcodes en relaycheck herbruikbaar; bordroute en domein ontbreken. |
@@ -169,11 +169,11 @@ Over de tabellen a1 tot en met a5 (103 regels): **KLAAR 2**, **AANPASSEN 57**, *
 
 | Onderwerp | v3 neemt aan | Branch mat of bouwde | Oordeel |
 |---|---|---|---|
-| Geschreven rijen per klas | circa 340 normaal, 600 bovengrens; controlepunt per team per 60 s (S8) | 170 tot 180 met 15 teams en 45 minuten, 227 in het zwaarste geval, 176 met 4 evictions; de hele klas is één rij, flush hooguit elke 12 s | v3 is ruim. Met één klasrij passen op het gratis plan circa 550 klassen op de rijenlimiet in plaats van 290. Maar de branch haalt dat met een timer in het object, en dat mag niet (S1). Voorstel: één klasrij houden, schrijven bij een gebeurtenis als de vorige schrijfbeurt minstens 12 s oud is, en een vangnet via het alarm (deadline in SQLite) voor de laatste wijziging. Opnieuw meten. |
-| Timers in het object | geen (S1) | flushtimer 12 s en docenttimer 0,5 s; met 15 actieve teams staat er bijna altijd een timer klaar | Tegenspraak. Het object slaapt dan tijdens het spel waarschijnlijk niet, dus de duur gaat richting het slechte geval van v3 (circa 307 GB-s, circa 42 klassen per dag) in plaats van circa 6 GB-s. De branch heeft de duur over WebSocket nooit gemeten; README en architecture.html zeggen ten onrechte dat het object tussen berichten slaapt. v3 heeft gelijk. |
-| Terugval | korte verzoeken: circa 3.650 verzoeken, circa 23 GB-s, circa 27 klassen per dag | long polling gemeten: circa 2.900 verzoeken en circa 375 GB-s per klas, circa 34 klassen per dag | Bevestigt punt 5 van de review: long polling houdt het object wakker. De korte terugval kost iets meer verzoeken maar veel minder duur; beide zijn begrensd door verzoeken. Dagplafond en Workers Paid blijven nodig. |
-| Docentsleutel | in het eerste bericht, hash in de relay | in de URL, leesbaar in de klasrij | Tegenspraak; daarom staan logs nu uit. Na de wijziging blijven logs uit (DM1). |
-| Rate-limit | regel of binding van Cloudflare; "wij zien en bewaren die adressen niet" | IP-teller in het geheugen van de Worker | Tegenspraak met de privacytekst van v3. Vervangen. |
+| Geschreven rijen per klas | circa 340 normaal, 600 bovengrens; controlepunt per team per 60 s (S8) | F1 gemeten in workerd: 332 met 15 teams, 60 berichten per team, 40 minuten (controlepunt 90 s; met 60 s was het 392); terugvalklas 266 | Binnen 5.2. Rijen bepalen het aantal klassen per dag: circa 300 op het gratis plan. |
+| Timers in het object | geen (S1) | F1: geen; gemeten in workerd: na 12 s stilte slaapt het object (nieuwe constructor-aanroep), stand gelijk | Opgelost. Duur gemeten: 0,37 GB-s per klas (3 ms per aanroep), 6,1 GB-s als elke aanroep 50 ms duurt. |
+| Terugval | korte verzoeken: circa 3.650 verzoeken, circa 23 GB-s, circa 27 klassen per dag | F1 gemeten: 3.523 verzoeken, 266 rijen, circa 28 klassen per dag | Binnen VE9 (4.000). Verzoeken bepalen het aantal; dagplafond en Workers Paid blijven nodig bij veel terugval. |
+| Docentsleutel | in het eerste bericht, hash in de relay | F1: zo gebouwd | Opgelost; logs blijven uit (DM1). |
+| Rate-limit | regel of binding van Cloudflare; "wij zien en bewaren die adressen niet" | F1: rate-limitbinding `KLAS_LIMIET` en `CODE_LIMIET` | Opgelost; de regel op het eigen domein volgt bij de inrichting (F4). |
 | Lesgebeurtenissen (risico 1) | onbekend, proef op dag 1 | `answer` met kamer, vraag, eerste keer goed, pogingen, hint, keuze en seconden; kamer en einde komen door vanuit een iframe op dezelfde oorsprong (Chromium) | Grotendeels bevestigd. Nog te toetsen: is `choice` de eerste keuze (nodig voor "vaakst gekozen foute optie"), Firefox en WebKit, laden vanaf een eigen oorsprong. |
 | EU-jurisdictie op het gratis plan | werkt | niet te controleren zonder account | Open in beide; eerste punt bij de staging-deploy. |
 | Lessen vanaf dezelfde oorsprong als de shell | root-`config.js` vergelijkt `location.origin` | bevestigd: de shell laadt de les in een iframe op dezelfde oorsprong (`lessonBase: '../'`) | Bevestigt de keuze voor één eigen domein met lessenkopie. |
@@ -259,7 +259,24 @@ Niet gekopieerd: `sw.js`, `core/sw-register.js`, `precache-manifest.json`, `mani
 
 - De proef met twee echte lessen in drie browsers vanaf een eigen oorsprong (c1 stap 3): de live-specs draaien nu in CI groen in Chromium, Firefox en WebKit, maar sturen de lesgebeurtenissen nog zelf vanuit het lesframe. Of de les zelf `choice` als eerste keuze uitzendt, is daarmee niet getoetst.
 - `LIVE_AAN` in `live/config.js` (v3 4.7) bestaat nog niet; de UI-schakelaar heet nog `wedstrijd` in `live/core/config.js`. De pilotpoort controleert beide namen.
-- De slaapcheck S1 op `relay/src/` hoort bij F1: `src/room.js` en `src/shared.js` hebben nog timers en long polling.
+- De slaapcheck S1 op `relay/src/` hoort bij F1: in F1 gedaan (zie hoofdstuk f).
 - Regel 6 van de pilotpoort wacht op de deploybundel (F4).
 - WebKit kan een Escape missen die komt terwijl het bord nog naar volledig scherm gaat; de test drukt dan nog eens. Te controleren in echte Safari (F4).
 
+
+## f. F1 relay (12 december 2026)
+
+Gebouwd volgens PLAN v3 F1, met tests; niets gedeployd, niets naar main. Status per regel staat in de tabellen hierboven (KLAAR (F1)). Samengevat:
+
+- Slaapveilig klasobject: geen timers (CI-check S1), één alarm voor harde stop, wissen en vangnet, teamstand in SQLite of socketbijlage, controlepunten per team (90 s), acks pas na de schrijfbeurt. Een slaapharnas bouwt het object bij elke gebeurtenis opnieuw op uit opslag en bijlagen; de klas en alle berichten blijven gelijk. De dev-server en de e2e-tests draaien ook zo.
+- Long polling en de bijbehorende probes zijn weg; de terugval is korte verzoeken (`zend`, `stand`); de relaycheck gebruikt `/api/netwerktest`.
+- Docentsleutel van 256 bits (hash), herstelcode, klascodes van 7 tekens met controletekens, slot en toelaten, 20 tot 30 teams, 1 bericht per seconde per verbinding, rate-limitbinding, dagplafond 60 met noodknop, meldingen bij 50 en 80 procent, pilotslot, "Nu wissen".
+- Capaciteitspoort lokaal in workerd (`relay/bench/capacity.mjs`, ook in CI): 17 Worker-verzoeken, 66 Durable Object-verzoeken, 0,37 GB-s, 332 rijen, 1,6 ms CPU per aanroep, slapen bevestigd; terugvalklas 3.523 verzoeken. Circa 300 klassen per dag op het gratis plan via WebSocket, circa 28 als alles via de terugval gaat.
+
+Open na F1:
+- Meting op Cloudflare zelf (staging op workers.dev met testsleutel en bots) vóór de dunne proefles; EU-jurisdictie op het gratis plan controleren.
+- Pauze bij een team op de terugval: tot 10 s (poll van VE5) tegen 5 s in DO5. Te kiezen: korter pollen (meer verzoeken) of de eis aanpassen.
+- Fuzz-test op de witte lijst (VE1); `sec` en check- en meningevents uit de shell (F2).
+- Bordvenster via BroadcastChannel (DO16, F2); invoer testsleutel en ophogen tot 30 teams in de klaarzetpagina (F3); teambeheer (DO9, F3).
+- Bewaking met een GitHub Action (VE10, F6); tellingenbijdrage vóór het wissen (DM5, F5); `/api/export` (F5).
+- `live/docs/architecture.html` beschrijft nog de oude relay (gemarkeerd als verouderd); herschrijven in F5.

@@ -108,6 +108,7 @@ feedback 1-5), no text</td>
 <p>The relay stores no IP address, user agent or frame log. Static files
 on GitHub Pages hold no personal data. Dutch privacy text: <a href="privacy.html#8-wedstrijdmodus-en-live-verbinding">privacy.html, section 8</a> (concept, waits for Olivier).</p>
 <h2 id="2b-relay-as-built">2b. Relay as built (branch claude/wedstrijdmodus)</h2>
+<p class="note"><b>Out of date since F1 (PLAN v3, 12 December 2026).</b> Long polling (<code>/api/poll</code>), <code>/api/class</code>, <code>/ws?code=..&amp;key=..</code>, the flush timer and the teacher update timer are gone, and the claim below that the object sleeps between messages was not true for that design. The relay as it is now (routes, sleep-safe class object, teacher key and recovery code, checkpoints, fallback with short requests, daily cap, measured capacity) is described in <code>relay/README.md</code>. This page gets rewritten with the other texts in F5.</p>
 <p>Code: <code>platform/relay/worker.js</code> (Worker and Durable Object
 class), <code>room.js</code> (the logic of one class object, no Cloudflare
 imports, so Node tests drive it), <code>shared.js</code> (CORS, origin
