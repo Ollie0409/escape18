@@ -33,10 +33,14 @@ const test = base.extend({
   }
 });
 
-async function teacherWedstrijd(page, relay, { minutes } = {}) {
+async function teacherWedstrijd(page, relay, { minutes, mirror, max } = {}) {
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
   await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await page.locator(`[data-start="${SLUG}"]`).click();
+  await expect(page.locator('#vSetup')).toBeVisible(); // F3 (DO1): the set-up screen, with defaults everywhere
+  if (mirror) await page.locator(`input[name="suMirror"][value="${mirror}"]`).check();
+  if (max) await page.locator(`input[name="suMax"][value="${max}"]`).check();
+  await page.locator('#suGo').click();
   await expect(page.locator('#classCode')).toHaveText(/[A-HJKMNP-Z2-9]{7}/);
   const code = (await page.locator('#classCode span[aria-hidden]').textContent()).trim();
   expect(code).toMatch(P.CLASS_RE);
@@ -271,14 +275,16 @@ test('wedstrijd with 15 teams: class goal within 2 s, top 3 with one click, Bord
   bots.forEach((b) => b.close());
 });
 
-// BO1 test: 5 and 20 bots; in no board state a team name outside the top 3; readable at 1280x720, 1024x768 and 1920x1080.
-for (const n of [5, 20, 'gelijk']) {
+// BO1 test: 5, 20 and 30 bots (30 after "Tot 30 teams" in the set-up, F3); in no board state a team name outside the top 3;
+// readable at 1280x720, 1024x768 and 1920x1080.
+for (const n of [5, 20, 30, 'gelijk']) {
   test(`board with ${n === 'gelijk' ? '8 bot teams, 6 of them sharing 1e,' : n + ' bot teams:'} every view at three screen sizes, never a name outside the top 3`, async ({ page, relay }) => {
     test.setTimeout(90000);
     // This test is about the layout at each screen size. Without fullscreen the viewport can be set between the views (Firefox
     // leaves fullscreen when the window changes size, which closed the board in CI); fullscreen itself is covered above.
     await page.addInitScript(() => { Element.prototype.requestFullscreen = undefined; });
-    const code = await teacherWedstrijd(page, relay);
+    const code = await teacherWedstrijd(page, relay, { max: n === 30 ? 30 : undefined });
+    if (n === 30) await expect.poll(() => relay.exportClass(code).cls.maxTeams).toBe(30);
     const bots = [];
     for (let i = 1; i <= (n === 'gelijk' ? 8 : n); i++) bots.push(await bot(relay.wsUrl, code, teamId(i)));
     await page.locator('#btnStart').click();
@@ -472,6 +478,7 @@ test('relay check: live, live over the reserve channel, or no relay (then the cl
   await expect(q.locator('#relayCheckMsg')).toContainText('Live via reservekanaal (iets trager)');
   await q.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await q.locator(`[data-start="${SLUG}"]`).click();
+  await q.locator('#suGo').click();
   await expect(q.locator('#classCode')).toHaveText(/[A-HJKMNP-Z2-9]{7}/);
   await expect(q.locator('#netBadge')).toHaveText('Verbonden via reservekanaal');
   const code = (await q.locator('#classCode span[aria-hidden]').textContent()).trim();
@@ -501,7 +508,7 @@ test('relay check: live, live over the reserve channel, or no relay (then the cl
 // F1 (PLAN v3 DO16): the teacher key stays in the tab (reload keeps control, the teams notice nothing); a closed tab is taken
 // over in a new tab with the recovery code, which never shows on its own (the class may see the screen).
 test('teacher key and recovery code: a reload keeps control; a new tab takes over with the recovery code', async ({ page, context, relay }) => {
-  const code = await teacherWedstrijd(page, relay);
+  const code = await teacherWedstrijd(page, relay, { mirror: 'nee' }); // "Toon 10 seconden" only when the class does not see the screen
   const p1 = await pupilJoin(context, relay, code);
   await page.locator('#btnStart').click();
   await expect(p1.locator('#bar')).toBeVisible();
