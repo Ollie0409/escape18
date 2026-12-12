@@ -60,6 +60,7 @@ section{margin:1.5rem 0}
 .let-op{background:var(--warn-soft);border-radius:11px;padding:16px}
 .uitleg{background:var(--sunk);border-radius:11px;padding:14px}
 .begrip{text-decoration-style:dotted;text-decoration-thickness:2px}
+.tegels a{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}.tegels small{hyphens:manual;-webkit-hyphens:manual}
 .begrip:target{background:var(--warn-soft);scroll-margin-top:24px}
 .terug-tekst{display:inline-flex;align-items:center;min-height:44px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -91,7 +92,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 ol,ul{padding-left:1.4rem}li{margin:.3rem 0}
 blockquote{margin:.6rem 0;padding:10px 14px;border-radius:11px;background:var(--teal-soft)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after{content:" (" attr(href) ")";word-break:break-all}}
+@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after,#gratis-hulp a[href^="http"]::after,.kaart a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}#ck-form,#zk-form,.letters,.terug-tekst{display:none!important}}
 """
 
 
@@ -204,8 +205,9 @@ class Site:
                 'Zoek zelf de officiële site van de organisatie op, of vraag %s.</p></div>') % (esc(tot), esc(nl_datum(gec)), hulp)
         v = '?v=' + self.av if getattr(self, 'av', '') else ''
         stempel = '<span class="stempel">Voorbeeld: verzonnen tekst</span>' if self.voorbeeld else ''
-        nav = '<a href="%s" class="terug"><span aria-hidden="true">‹ </span>%s</a>' % (terug[0], esc(terug[1])) if terug else \
-            '<a href="%s" class="merk"><span aria-hidden="true">18</span>18 Hulp</a>' % (p or './')
+        nav = '<a href="%s" class="merk"><span aria-hidden="true">18</span>18 Hulp</a>' % (p or './')
+        if terug:
+            nav = '<a href="%s" class="terug"><span aria-hidden="true">\u2039\u00a0</span>%s</a>%s' % (terug[0], esc(terug[1]), nav)
         return '\n'.join([
             '<!doctype html>', '<html lang="nl">', '<head>', '<meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -219,8 +221,9 @@ class Site:
             '<header>%s%s</header>' % (nav, stempel),
             '<main id="inhoud">', balk_html, inhoud, '</main>',
             '<footer><p>Dit is geen overheidssite. Je leest algemene uitleg, geen advies over jouw situatie.</p>'
-            '<p>Wij bewaren niets over jou. Het bedrijf waar deze site op staat, ziet wel kort welk apparaat je gebruikt.</p>'
-            '<p>Zie je een fout? Mail naar <a href="mailto:%s">%s</a>.</p></footer>' % (CONTACT, CONTACT),
+            '<p>Wij bewaren niets over jou. Onze hostingpartij kan technische gegevens, zoals je IP-adres, kort bewaren.</p>'
+            '<p>Zie je een fout? Mail naar <a href="mailto:%s">%s</a>. Stuur geen foto of gegevens van je brief mee.</p>%s</footer>' % (
+                CONTACT, CONTACT, '<p><a href="%sroute/over/">Over 18 Hulp en privacy</a></p>' % p if 'over' in self.routes else ''),
             '</body>', '</html>', ''])
 
     def sectie(self, f, kop):
@@ -269,9 +272,12 @@ class Site:
             snel.append('<a class="knop" href="route/meerdere-brieven/">Ik heb meerdere brieven</a>')
         if self.checklist:
             snel.append('<a class="knop" href="checklist/">Bijna 18? Doe de 18-checklist</a>')
+        meer = [(rid, f) for rid, f in sorted(self.routes.items()) if rid not in ('echt-of-nep', 'meerdere-brieven')]
+        meer_html = '<section><h2>Meer uitleg</h2><ul class="lijst-links">%s</ul></section>' % ''.join(
+            '<li><a href="route/%s/">%s</a></li>' % (esc(rid), tekst_html(f.fm['h1'], self.diensten, 0).rstrip('.')) for rid, f in meer) if meer else ''
         inhoud = ('<h1>Je kreeg een brief. Wat nu?</h1><p class="lead">Kies van wie hij komt. Je ziet wat je moet doen '
-                  'en tot wanneer.</p>%s<section><h2>Van wie komt je brief?</h2><ul class="tegels">%s</ul></section>') % (
-                      ''.join(snel), tegels)
+                  'en tot wanneer.</p>%s<section><h2>Van wie komt je brief?</h2><ul class="tegels">%s</ul></section>%s') % (
+                      ''.join(snel), tegels, meer_html)
         return self.pagina('18 Hulp: je kreeg een brief, wat nu?', 0, inhoud, balk=self.geldig(self.brieven + list(self.routes.values())))
 
     def afzender(self, a):
@@ -285,7 +291,7 @@ class Site:
                   'organisatie zelf op. Gebruik niet de links of nummers uit een bericht.</p>%s</section>'
                   '<p>Staat jouw brief er niet bij? <a href="../../zoek/">Zoek op wat bovenaan je brief staat</a> of '
                   '<a href="../../gratis-hulp/">vraag gratis hulp</a>.</p>') % (esc(naam), kaarten, echtlink)
-        return self.pagina('18 Hulp: brieven van %s' % naam, 2, inhoud, ('../../', 'Terug naar start'), balk=self.geldig(lijst))
+        return self.pagina('18 Hulp: %s' % naam, 2, inhoud, ('../../', 'Terug naar start'), balk=self.geldig(lijst))
 
     def brief(self, f):
         fm, d = f.fm, self.diensten
@@ -306,7 +312,8 @@ class Site:
         inhoud = '\n'.join([
             '<p class="kicker">Brief van: %s</p>' % esc(AFZENDER_NAAM.get(fm['afzender'], fm['afzender'])),
             '<h1>%s</h1>' % tekst_html(fm['h1'], d, 2).rstrip('.'),
-            '<p class="klein">Gecontroleerd op %s</p>' % esc(nl_datum(fm['gecontroleerd'])),
+            '<p class="klein">Gecontroleerd op %s. Volgende controle uiterlijk %s.</p>' % (
+                esc(nl_datum(fm['gecontroleerd'])), esc(nl_datum(fm['geldig_tot']))),
             '<div class="kaart"><h2>Herken je hem?</h2>%s<p><a href="../../afzender/%s/">Dit is mijn brief niet</a></p></div>' % (
                 t('Herken je hem'), esc(fm['afzender'])),
             '<section class="snel" aria-labelledby="snel"><h2 id="snel">Snel antwoord</h2><h3>Tot wanneer</h3>'
@@ -315,14 +322,15 @@ class Site:
                 tekst_html(fm['termijn'], d, 2), tekst_html(fm['eerste_stap'], d, 2)),
             '<section><h2>Wat is dit?</h2>%s</section>' % t('Wat is dit'),
             '<section><h2>Wat moet je doen?</h2>%s</section>' % t('Wat moet je doen'),
-            begrip,
             '<section><h2>Wat als je niets doet?</h2>%s</section>' % t('Wat als je niets doet'),
             '<section class="let-op"><h2>Is de termijn al voorbij?</h2>%s</section>' % t('Termijn al voorbij'),
-            '<section><h2>Is hij echt?</h2>%s%s</section>' % (t('Is hij echt'), echt),
+            '<section><h2>Is hij echt?</h2>%s<p class="vast">Kenmerken bewijzen niets. Log zelf in via de officiële site.</p>%s</section>' % (
+                t('Is hij echt'), echt),
             '<section id="gratis-hulp"><h2>Gratis hulp</h2>%s%s<p><a href="../../gratis-hulp/">Alle hulp, ook bij jou in de buurt</a></p></section>' % (
                 t('Gratis hulp'), hulpkaarten),
-            meer_uitleg(self.sectie(f, 'Meer uitleg'), d), self.bronnenlijst(f), les])
-        inhoud = re.sub(r'<!--terug:([^>]+)-->', lambda m: '<p><a class="terug-tekst" href="#terug-%s">Terug naar de tekst</a></p>' % m.group(1)
+            meer_uitleg(self.sectie(f, 'Meer uitleg'), d), begrip, self.bronnenlijst(f), les])
+        inhoud = re.sub(r'<!--terug:([^>]+)-->', lambda m: '<p><a class="terug-tekst" href="#terug-%s">Terug naar de tekst<span class="vh"> bij %s</span></a></p>' % (
+                            m.group(1), esc(self.begrippen[m.group(1)].fm['woord'].lower()))
                         if m.group(1) in koppel.gekoppeld else '', inhoud)
         titel = '18 Hulp: %s' % fm['titel']
         gebruikt = [f] + [self.begrippen[g] for g in (fm.get('begrippen') or []) if g in self.begrippen]
@@ -339,22 +347,29 @@ class Site:
         if kaarten:
             delen.append('<section><h2>Hulp</h2>%s</section>' % kaarten)
         delen.append(self.bronnenlijst(f) if self.bronnen_van(f) else
-                     '<p class="klein">Gecontroleerd op %s.</p>' % esc(nl_datum(f.fm['gecontroleerd'])))
-        return self.pagina('18 Hulp: %s' % hb.TAG_RE.sub('', f.fm['h1']).strip(), 2, '\n'.join(delen), ('../../', 'Terug naar start'),
+                     '<p class="klein">Gecontroleerd op %s. Volgende controle uiterlijk %s.</p>' % (
+                         esc(nl_datum(f.fm['gecontroleerd'])), esc(nl_datum(f.fm['geldig_tot']))))
+        return self.pagina('18 Hulp: %s' % hb.TAG_RE.sub('', f.fm['h1']).strip().rstrip('.'), 2, '\n'.join(delen), ('../../', 'Terug naar start'),
                            balk=self.geldig([f]))
 
     def checklist_pagina(self):
         groepen = []
+        nummer = {}
+        for gid, _ in GROEPEN:
+            for f in self.checklist:
+                if f.fm.get('groep') == gid:
+                    nummer[f.fm['id']] = len(nummer) + 1
         for gid, naam in GROEPEN:
             punten = [f for f in self.checklist if f.fm.get('groep') == gid]
             if not punten:
                 continue
             items = ''.join(
-                '<li class="kaart" data-id="%s" data-titel="%s" data-herinnering="%s" data-herhaal="%s">'
+                '<li class="kaart" data-id="%s" data-nr="%d" data-titel="%s" data-herinnering="%s" data-herhaal="%s">'
+                '<p class="kicker">Punt %d</p>'
                 '<label class="vink"><input type="checkbox" class="ck-vink" value="%s" autocomplete="off"> <strong>%s</strong></label>%s'
                 '<p class="klein ck-datum"></p></li>' % (
-                    esc(f.fm['id']), esc(f.fm['titel']), esc(f.fm['herinnering']), esc(f.fm['herhaal']), esc(f.fm['id']),
-                    esc(f.fm['titel']), sectie_html(self.sectie(f, ''), self.diensten, 1)) for f in punten)
+                    esc(f.fm['id']), nummer[f.fm['id']], esc(f.fm['titel']), esc(f.fm['herinnering']), esc(f.fm['herhaal']),
+                    nummer[f.fm['id']], esc(f.fm['id']), esc(f.fm['titel']), sectie_html(self.sectie(f, ''), self.diensten, 1)) for f in punten)
             groepen.append('<section><h2>%s</h2><ul class="ck-lijst">%s</ul></section>' % (esc(naam), items))
         maanden = ''.join('<option value="%d">%s</option>' % (i + 1, m) for i, m in enumerate(MAAND_NAMEN))
         form = (
@@ -362,7 +377,7 @@ class Site:
             '<h2>Herinneringen in je agenda</h2>'
             '<p><label for="ck-maand">Maand waarin je 18 wordt</label><br><select id="ck-maand" autocomplete="off" aria-describedby="ck-status"><option value="">Kies een maand</option>%s</select></p>'
             '<p><label for="ck-jaar">Jaar waarin je 18 wordt</label><br><select id="ck-jaar" autocomplete="off" aria-describedby="ck-status"><option value="">Kies een jaar</option></select></p>'
-            '<p><label class="vink"><input type="checkbox" id="ck-neutraal" checked autocomplete="off"> Gewone titels in je agenda, zoals \u201eIets regelen\u201d, zodat niemand ziet waar het over gaat</label></p>'
+            '<p><label class="vink"><input type="checkbox" id="ck-neutraal" checked autocomplete="off"> Gewone titels in je agenda, zoals \u201eIets regelen (punt 2)\u201d, zodat niemand ziet waar het over gaat</label></p>'
             '<p><button type="button" class="bel breed" id="ck-ics">Download agendabestand</button></p>'
             '<p class="klein">Het bestand wordt op je eigen toestel gemaakt. Er gaat niets naar ons. Afgevinkte punten komen er niet in. '
             'Let op: de datums in het bestand laten zien in welke maand je 18 wordt.</p>'
@@ -577,6 +592,9 @@ def nl_datum(s):
 
 LETTERS = sorted(set(re.findall(r'url\((\.\./assets/fonts/[^)]+\.woff2)\)', CSS)))
 MIDDELEN = ('hulp.css', 'app.js', 'checklist.js', 'zoek.js')
+# Secties van een brief waarin uitgelegde woorden een link krijgen, in de volgorde van de pagina.
+GEKOPPELDE_KOPPEN = ('Herken je hem', 'Wat is dit', 'Wat moet je doen', 'Wat als je niets doet', 'Termijn al voorbij', 'Is hij echt',
+                     'Gratis hulp')
 
 
 def hash_van(bestanden):

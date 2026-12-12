@@ -91,8 +91,9 @@ class Rapport:
     def fout(self, code, plek, tekst):
         self.fouten.append((code, plek, tekst))
 
-    def waarschuw(self, code, plek, tekst):
-        (self.fouten if self.productie else self.waarschuwingen).append((code, plek, tekst))
+    def waarschuw(self, code, plek, tekst, blokkeert=True):
+        """Bij --productie wordt een waarschuwing een fout, behalve als blokkeert=False (P25: alleen opmaak)."""
+        (self.fouten if self.productie and blokkeert else self.waarschuwingen).append((code, plek, tekst))
 
     def codes(self):
         return {c for c, _, _ in self.fouten + self.waarschuwingen}
@@ -696,6 +697,40 @@ class Build:
             for bid in b.fm.get('begrippen', []) if isinstance(b.fm.get('begrippen'), list) else []:
                 if bid not in begrippen:
                     self.r.fout('P21', b.plek(b.fm_regel['begrippen']), 'onbekend begrip %s' % bid)
+        self.begrip_in_tekst()
+
+    def begrip_in_tekst(self):
+        """P25 (waarschuwing, blokkeert --productie niet): een begrip van een brief krijgt op de pagina geen link. Dezelfde
+        koppeling als de pagina (hulp_html.Koppelaar, zelfde volgorde van secties, hoogstens 6 links)."""
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import hulp_html
+        begrippen = {b.fm.get('id'): b for b in self.bestanden if b.fm.get('soort') == 'begrip'}
+        for b in self.bestanden:
+            lijst = b.fm.get('begrippen') if b.fm.get('soort') == 'brief' else None
+            if not isinstance(lijst, list):
+                continue
+            woorden = [(bid, begrippen[bid].fm['woord']) for bid in lijst if bid in begrippen and isinstance(begrippen[bid].fm.get('woord'), str)]
+            k = hulp_html.Koppelaar(woorden)
+            for kop in hulp_html.GEKOPPELDE_KOPPEN:
+                regels = next((r for kp, _, r in getattr(b, 'secties', []) if kp == kop), [])
+                k(hulp_html.sectie_html(regels, self.diensten, 2))
+            namen = [str(self.diensten.get(h, {}).get('naam', '')) for h in HULP_RE.findall(b.tekst)]
+            for bid, w in woorden:
+                if bid in k.gekoppeld:
+                    continue
+                if any(re.search(r'(?<!\w)%s(?!\w)' % re.escape(w), n, re.I) for n in namen):
+                    continue  # het woord is de naam van een hulpdienst in de tekst; die is al een link naar de hulpkaart
+                reden = 'al %d links op deze pagina' % k.MAX if bid in k.open and len(k.gekoppeld) >= k.MAX and self._staat_erin(b, w) \
+                    else 'staat niet in de tekst (of alleen in een naam of link)'
+                self.r.waarschuw('P25', b.plek(b.fm_regel['begrippen']), 'begrip %s (%s) krijgt geen link: %s' % (bid, w, reden),
+                                 blokkeert=False)
+
+    def _staat_erin(self, b, w):
+        import hulp_html
+        k = hulp_html.Koppelaar([('x', w)])
+        for kop in hulp_html.GEKOPPELDE_KOPPEN:
+            k(hulp_html.sectie_html(next((r for kp, _, r in getattr(b, 'secties', []) if kp == kop), []), self.diensten, 2))
+        return bool(k.gekoppeld)
 
     def draai(self):
         if not self.basis.is_dir():

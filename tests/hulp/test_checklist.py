@@ -76,6 +76,20 @@ class IcsTest(unittest.TestCase):
         self.assertEqual(u['geldig'], [True, False, False, False, False])
         self.assertEqual(u['jaarlijksVoorbij'], '2027-4-15')
 
+    def test_neutraal_met_puntnummer(self):
+        js = ("const C = require(process.argv[1]); const d = new Date(2027, 2, 1);"
+              "const r = C.maakIcs([{id: 'a', nr: '3', titel: 'DigiD', herinnering: 'maand+0 dag 1', herhaal: 'geen'}],"
+              "{start: d, vandaag: new Date(2026, 11, 12), neutraal: true, nu: new Date(Date.UTC(2026, 11, 12)), rnd: n => Array(n).fill(7)});"
+              "console.log(JSON.stringify(r.tekst));")
+        r = subprocess.run(['node', '-e', js, str(JS)], capture_output=True, text=True, timeout=60)
+        t = json.loads(r.stdout)
+        self.assertIn('SUMMARY:Iets regelen (punt 3)', t)
+        self.assertIn('Kijk bij punt 3 van je checklist.', t)
+        self.assertNotIn('DigiD', t)
+        pagina = PAGINA.read_text(encoding='utf-8')
+        nrs = [int(x) for x in re.findall(r'data-nr="(\d+)"', pagina)]
+        self.assertEqual(nrs, list(range(1, len(nrs) + 1)))
+
     def test_ics_vorm(self):
         for soort in ('neutraal', 'open'):
             ics = self.u[soort]

@@ -21,7 +21,7 @@ import hulp_build  # noqa: E402
 VOORBEELD = REPO / 'hulp' / 'voorbeeld-inhoud'
 KAPOT = REPO / 'tests' / 'hulp' / 'kapot'
 VANDAAG = '2026-12-12'
-WAARSCHUWINGEN = {'P20', 'P24'}
+WAARSCHUWINGEN = {'P20', 'P24', 'P25'}
 
 
 def draai(inhoud, extra=()):
@@ -48,7 +48,7 @@ class VoorbeeldTest(unittest.TestCase):
             self.assertIn('voorbeeld-incasso', uit.read_text(encoding='utf-8'))
 
     def test_alle_poorten_hebben_een_kapot_voorbeeld(self):
-        self.assertEqual(sorted(p.name for p in KAPOT.iterdir()), ['P%02d' % n for n in range(1, 25)])
+        self.assertEqual(sorted(p.name for p in KAPOT.iterdir()), ['P%02d' % n for n in range(1, 26)])
 
 
 class PoortTest(unittest.TestCase):
@@ -146,6 +146,18 @@ class RepoModusTest(unittest.TestCase):
 
 
 
+class P25Test(unittest.TestCase):
+    def test_p25_blokkeert_productie_niet(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doel = Path(tmp) / 'inhoud'
+            shutil.copytree(VOORBEELD, doel)
+            shutil.copytree(KAPOT / 'P25', doel, dirs_exist_ok=True)
+            b = hulp_build.Build(doel, productie=True, repo_modus=True, vandaag=hulp_build.datum(VANDAAG))
+            r = b.draai()
+            self.assertNotIn('P25', {c for c, _, _ in r.fouten})
+            self.assertIn('P25', {c for c, _, _ in r.waarschuwingen})
+
+
 class HtmlTest(unittest.TestCase):
     """De gecommitte pagina's in hulp/ zijn precies wat de build maakt, en elke interne link bestaat."""
     GEMAAKT = ['index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'zoek.js', 'zoek/index.html',
@@ -197,6 +209,10 @@ class HtmlTest(unittest.TestCase):
                     self.assertIn('id="%s"' % frag, bestand.read_text(encoding='utf-8'), '%s: %s' % (rel, href))
             for t in hulp_build.STREEPJES:
                 self.assertNotIn(t, s, rel)
+            self.assertIn('Onze hostingpartij kan technische gegevens, zoals je IP-adres, kort bewaren.', s, rel)
+            self.assertIn('Stuur geen foto of gegevens van je brief mee.', s, rel)
+            self.assertIn('class="merk"', s, rel)
+            self.assertNotRegex(re.search(r'<title>(.*?)</title>', s).group(1), r'\.$', rel)
 
 
 if __name__ == '__main__':

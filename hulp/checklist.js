@@ -71,8 +71,8 @@ var Checklist = (function () {
       var w = plan(datumVoor(pt.herinnering, o.start), pt.herhaal, o.vandaag);
       if (!w) return;
       var d = w.datum, eind = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-      var titel = o.neutraal ? 'Iets regelen' : '18 Hulp: ' + pt.titel + (w.laat ? ' (zo snel mogelijk)' : '');
-      var tekst = (o.neutraal ? '' : pt.titel + '. ') + SLOT;
+      var titel = o.neutraal ? 'Iets regelen' + (pt.nr ? ' (punt ' + pt.nr + ')' : '') : '18 Hulp: ' + pt.titel + (w.laat ? ' (zo snel mogelijk)' : '');
+      var tekst = (o.neutraal ? (pt.nr ? 'Kijk bij punt ' + pt.nr + ' van je checklist. ' : '') : pt.titel + '. ') + SLOT;
       L.push('BEGIN:VEVENT', 'UID:' + hex(o.rnd(16)) + '@herinnering', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(d),
         'DTEND;VALUE=DATE:' + ymd(eind));
       if (pt.herhaal === 'jaarlijks') L.push('RRULE:FREQ=YEARLY');
@@ -112,7 +112,7 @@ var Checklist = (function () {
     var items = [].slice.call(doc.querySelectorAll('[data-herinnering]'));
     var vinkjes = [].slice.call(doc.querySelectorAll('.ck-vink'));
     var nu = new Date();
-    for (var j = nu.getFullYear() - 1; j <= nu.getFullYear() + 4; j++) {
+    for (var j = nu.getFullYear() - 4; j <= nu.getFullYear() + 4; j++) {
       var opt = doc.createElement('option'); opt.value = String(j); opt.textContent = String(j); jaar.appendChild(opt);
     }
     form.hidden = false;
@@ -161,7 +161,7 @@ var Checklist = (function () {
         var v = li.querySelector('.ck-vink'); return !(v && v.checked);
       }).map(function (li) {
         return { id: li.getAttribute('data-id'), titel: li.getAttribute('data-titel'),
-          herinnering: li.getAttribute('data-herinnering'), herhaal: li.getAttribute('data-herhaal') };
+          herinnering: li.getAttribute('data-herinnering'), herhaal: li.getAttribute('data-herhaal'), nr: li.getAttribute('data-nr') };
       });
       try {
         var ics = maakIcs(punten, { start: s, vandaag: vandaag(), neutraal: neutraal.checked, nu: new Date(), rnd: willekeurig });

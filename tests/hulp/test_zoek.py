@@ -92,7 +92,10 @@ class ZoekPaginaTest(unittest.TestCase):
             self.assertIn('id="%s"' % doel, s)
         self.assertIn('class="begrip"', s)
         for bid in re.findall(r'class="begrip" id="terug-([^"]+)"', s):
-            self.assertIn('<a class="terug-tekst" href="#terug-%s">Terug naar de tekst</a>' % bid, s)
+            self.assertIn('<a class="terug-tekst" href="#terug-%s">Terug naar de tekst<span class="vh"> bij ' % bid, s)
+        # de uitleg van woorden staat na de hoofdtekst, vlak voor de bronnen
+        self.assertLess(s.index('id="woorden"'), s.index('class="bronnen"'))
+        self.assertGreater(s.index('id="woorden"'), s.index('id="gratis-hulp"'))
 
 
 def heeft_playwright():
