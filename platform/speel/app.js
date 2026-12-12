@@ -266,7 +266,8 @@
       return {
         slug: P.lesson, roomsDone: sc.roomsDone, roomsTotal: roomIds(P.lesson).length || sc.roomsDone,
         firstRightPct: a.n ? Math.round(100 * a.firstRight / a.n) : 0, hints: a.hints,
-        pre: T.pre ? T.pre.score : null, post: T.post ? T.post.score : null,
+        // No check scores in the wedstrijd code: they never count and the teacher view drops them there (compliancetoets fase 4a).
+        pre: null, post: null,
         checkMax: (T.pre && T.pre.max) || (T.post && T.post.max) || meta.checkMax || 4,
         minutes: minutes, finished: sc.finished, score: { firstRight: sc.firstRight, firstHint: sc.firstHint }, name: P.nameI
       };

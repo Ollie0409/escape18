@@ -14,6 +14,7 @@ const SLUG = 'eerste-bijbaan';
 const L = CAT.lessons.find((l) => l.slug === SLUG);
 const R = L.rooms;
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+const RCODE = createRequire(import.meta.url)('../../../platform/core/resultcode.js');
 
 // One relay per test (the offline test stops it).
 const test = base.extend({
@@ -268,7 +269,7 @@ test('relay stops mid-lesson: teams keep playing, their result codes typed by th
   await expect(p2.locator('#bar-pts-n')).toHaveText('110'); // 15 + 0 + 30 + 50 + 15
 
   // p1 finishes the lesson: the end screen shows the long code; p2 is not finished and opens its result with the bar button
-  await lessonEvents(p1, code, [['end', { sec: 600 }]]);
+  await lessonEvents(p1, code, [['check', { phase: 'end', score: 4, max: 4 }], ['end', { sec: 600 }]]);
   await expect(p1.locator('#o-end')).toBeVisible();
   await expect(p1.locator('#end-pts')).toHaveText('Jullie hebben 210 punten.'); // + finish bonus 100
   await p2.locator('#bar-done').click();
@@ -279,6 +280,8 @@ test('relay stops mid-lesson: teams keep playing, their result codes typed by th
   const c1 = (await p1.locator('#end-code').textContent()).trim(), c2 = (await p2.locator('#end-code').textContent()).trim();
   const pts1 = (await pupilState(p1)).points, pts2 = (await pupilState(p2)).points;
   expect([pts1, pts2]).toEqual([210, 110]);
+  // Compliancetoets: the wedstrijd code holds no check scores (they never count), only counts and the name index
+  expect(RCODE.decode(c1)).toMatchObject({ ok: true, pre: null, post: null });
 
   // The teacher ends the lesson without a relay and types both codes (one with spaces and lower case). Wrong codes are explained.
   await page.locator('#btnEnd').click();
