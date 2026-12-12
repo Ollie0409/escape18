@@ -57,11 +57,15 @@ async function lessonEvents(p, code, list) {
 }
 const row = (page, team) => page.locator(`#board .b-rows [data-team="${team}"]`);
 // The teacher closes the board with Escape. The teacher page is brought to the front first: with pupil pages opened later in the
-// same context, WebKit sends the key to the page in front (a teacher's own screen always is).
+// same context, WebKit sends the key to the page in front (a teacher's own screen always is). WebKit can also swallow an Escape
+// that comes while the board is still entering fullscreen (CI run 3); then a second Escape closes it, as a teacher would press
+// again. Open point for the real Safari check in F4.
 async function closeBoard(page) {
   await page.bringToFront();
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#projector')).toBeHidden();
+  await expect(async () => {
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#projector')).toBeHidden({ timeout: 1500 });
+  }).toPass({ timeout: 10000 });
 }
 
 test('mode choice: only with the switch (?wedstrijd=1) and the catalog flag; a les class looks as before', async ({ page, context, relay }) => {
