@@ -13,6 +13,7 @@ termijn: "14 dagen, vanaf de dag nadat je de brief kreeg. [c:vb-c2]"
 eerste_stap: "Kijk of je de rekening kent en of het bedrag klopt. [c:advies]"
 zoek: ["incasso", "incassobureau", "veertiendagenbrief", "grijsveld"]
 begrippen: ["incassokosten"]
+agenda: "ja"
 les: "rekening-blijft-liggen"
 ---
 

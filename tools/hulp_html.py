@@ -99,7 +99,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 ol,ul{padding-left:1.4rem}li{margin:.3rem 0}
 blockquote{margin:.6rem 0;padding:10px 14px;border-radius:11px;background:var(--teal-soft)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after,#gratis-hulp a[href^="http"]::after,.kaart a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}#ck-form,#zk-form,#zs-form,#ag-vak,#gm-kies,.letters,.terug-tekst{display:none!important}}
+@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after,#gratis-hulp a[href^="http"]::after,.kaart a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}#ck-form,#zk-form,#zs-form,#ag-vak,#gm-vak>p,#wis-vak,.letters,.terug-tekst{display:none!important}}
 """
 
 
@@ -295,7 +295,7 @@ class Site:
         kaarten = ''.join('<li><a href="../../brief/%s/"><span>%s</span><span class="vh">. </span><small>%s</small></a></li>' % (
             f.fm['id'], esc(f.fm['titel']), tekst_html(f.fm['tegel'], self.diensten, 2)) for f in lijst)
         naam = AFZENDER_NAAM.get(a, a)
-        echtlink = '<p><a href="../../route/echt-of-nep/">Check of het bericht echt is</a></p>' if 'echt-of-nep' in self.routes else ''
+        echtlink = '<p><a href="../../route/echt-of-nep/">Kijk of het bericht echt is</a></p>' if 'echt-of-nep' in self.routes else ''
         inhoud = ('<p class="kicker">%s</p><h1>Welke brief kreeg je?</h1><p>Kijk eerst naar de afzender bovenaan. Dat zegt '
                   'het meest.</p><ul class="tegels">%s</ul><section class="uitleg"><h2>Niet zeker?</h2><p>Zoek de '
                   'organisatie zelf op. Gebruik niet de links of nummers uit een bericht.</p>%s</section>'
@@ -329,7 +329,8 @@ class Site:
             '<section class="snel" aria-labelledby="snel"><h2 id="snel">Snel antwoord</h2><h3>Tot wanneer</h3>'
             '<p class="groot">%s</p><p class="vast">De datum op jouw brief gaat voor.</p><h3>Je eerste stap</h3><p>%s</p>'
             '<p><a class="bel breed" href="#gratis-hulp">Gratis hulp</a></p>%s</section>' % (
-                tekst_html(fm['termijn'], d, 2), tekst_html(fm['eerste_stap'], d, 2), agenda_html(fm['titel'])),
+                tekst_html(fm['termijn'], d, 2), tekst_html(fm['eerste_stap'], d, 2),
+                agenda_html(fm['titel']) if fm.get('agenda') == 'ja' and fm.get('afzender') != 'nep' else ''),
             '<section><h2>Wat is dit?</h2>%s</section>' % t('Wat is dit'),
             '<section><h2>Wat moet je doen?</h2>%s</section>' % t('Wat moet je doen'),
             '<section><h2>Wat als je niets doet?</h2>%s</section>' % t('Wat als je niets doet'),
@@ -345,7 +346,8 @@ class Site:
         titel = '18 Hulp: %s' % fm['titel']
         gebruikt = [f] + [self.begrippen[g] for g in (fm.get('begrippen') or []) if g in self.begrippen]
         return self.pagina(titel, 2, inhoud, ('../../afzender/%s/' % fm['afzender'], 'Andere brief kiezen'),
-                           script=('agenda.js', 'gemeente.js') if self.lokaal() else 'agenda.js',
+                           script=tuple(x for x in ('agenda.js' if fm.get('agenda') == 'ja' and fm.get('afzender') != 'nep' else '',
+                                                    'gemeente.js' if self.lokaal() else '') if x),
                            balk=self.geldig(gebruikt))
 
     def route(self, f):
@@ -357,6 +359,8 @@ class Site:
         kaarten = ''.join(dienst_html(i, self.diensten[i], False) for i in sorted(set(hb.HULP_RE.findall(f.tekst))) if i in self.diensten)
         if kaarten:
             delen.append('<section><h2>Hulp</h2>%s</section>' % kaarten)
+        if f.fm['id'] == 'over':
+            delen.append(PRIVACY)
         delen.append(self.bronnenlijst(f) if self.bronnen_van(f) else
                      '<p class="klein">Gecontroleerd op %s. Volgende controle uiterlijk %s.</p>' % (
                          esc(nl_datum(f.fm['gecontroleerd'])), esc(nl_datum(f.fm['geldig_tot']))))
@@ -446,7 +450,7 @@ class Site:
                   '<li>Kijk ook naar de titel boven de tekst. Zoek een woord daaruit in de lijst hieronder.</li>'
                   '<li>Staat er een nummer bij, zoals een kenmerk? Bewaar dat. Je hebt het nodig als je belt.</li>'
                   '<li>Vind je het niet? <a href="../gratis-hulp/">Vraag gratis hulp</a>. Neem de brief mee.</li></ol></section>'
-                  '<form id="zk-form" class="snel" role="search" hidden autocomplete="off"><p><label for="zk">Typ een woord van je brief'
+                  '<form id="zk-form" class="snel" role="search" hidden autocomplete="off"><p><label for="zk">Typ wat bovenaan je brief staat'
                   '</label><br><input id="zk" type="search" maxlength="100" autocomplete="off" spellcheck="false" ></p>'
                   '<p id="zk-status" role="status" aria-live="polite"></p></form>'
                   '<p id="zk-niets" class="uitleg" hidden>Niets gevonden. Probeer een ander woord, of <a href="../gratis-hulp/">vraag gratis hulp</a>.</p>'
@@ -541,6 +545,20 @@ ZOEK_START = ('<form id="zs-form" class="zoekstart" role="search" hidden autocom
               '<button type="submit" class="bel">Zoek</button></p></form>')
 
 
+# Vaste tekst op de pagina Over: wat 18 Hulp op je toestel kan zetten, en een knop om dat te wissen (app.js).
+PRIVACY = ('<section id="privacy"><h2>Wat 18 Hulp op je toestel zet</h2><ul>'
+           '<li>Niets, tenzij jij het kiest.</li>'
+           '<li>Vink je Onthoud aan bij de 18-checklist? Dan staan je maand, je jaar en je vinkjes in deze browser.</li>'
+           '<li>Vink je Onthoud aan bij je gemeente? Dan staat je gemeente in deze browser.</li>'
+           '<li>Je browser bewaart de pagina\u2019s van 18 Hulp, zodat je ze ook zonder internet kunt lezen.</li>'
+           '<li>Kies je een gemeente, dan staat die in het adres van de pagina. Zo komt hij in je browsergeschiedenis.</li>'
+           '<li>Een agendabestand dat je downloadt, staat bij je downloads.</li></ul>'
+           '<p>Wij krijgen hier niets van. Onze hostingpartij kan technische gegevens, zoals je IP-adres, kort bewaren.</p>'
+           '<div id="wis-vak" hidden><p><button type="button" class="bel" id="wis-alles">Wis alles van 18 Hulp op dit toestel</button></p>'
+           '<p id="wis-status" role="status" aria-live="polite"></p></div>'
+           '<p class="klein">Je browsergeschiedenis en je downloads wis je zelf in je browser.</p></section>')
+
+
 def gemeente_html(met_kop):
     """Gemeente kiezen: verborgen zonder JavaScript (dan blijft de lijst op Gratis hulp). Geen locatie, geen formulier."""
     kop = '<h3 id="gm-kop">Hulp bij jou in de buurt</h3>' if met_kop else ''
@@ -548,27 +566,29 @@ def gemeente_html(met_kop):
             '<p><label for="gm-kies">Kies je gemeente</label><br><select id="gm-kies" autocomplete="off">'
             '<option value="">Kies je gemeente</option></select></p>'
             '<p><label class="vink"><input type="checkbox" id="gm-onthoud" autocomplete="off"> Onthoud mijn gemeente op dit toestel</label></p>'
-            '<p class="klein">Standaard staat dit uit. Kies je zelf een gemeente, dan staat die in het adres van deze pagina en in '
-            'je browsergeschiedenis. Zet je Onthoud aan, dan staat hij ook op dit toestel. Zet je het uit, dan is hij daar weg. '
-            'Er gaat niets naar ons.</p>'
+            '<p class="klein">Onthouden staat standaard uit. Kies je een gemeente, dan staat die in het adres van deze pagina en in '
+            'je browsergeschiedenis. Vink je Onthoud aan, dan staat die gemeente ook op dit toestel. Haal je het vinkje weg, dan is '
+            'die daar weg. Er gaat niets naar ons.</p>'
             '<p id="gm-status" class="vh" role="status" aria-live="polite"></p><div id="gm-uit"></div></div>') % (
                 'aria-labelledby="gm-kop"' if met_kop else 'aria-label="Hulp bij jou in de buurt"', 'kicker' if met_kop else 'h3', kop)
 
 
 def agenda_html(titel):
-    """'Zet in mijn agenda' op een briefpagina: verborgen zonder JavaScript, agenda.js zet het aan. Geen formulier
-    (form-action 'none'); niets wordt opgeslagen of verstuurd."""
-    return ('<div id="ag-vak" class="agenda" role="group" aria-labelledby="ag-kop" data-titel="%s" hidden>'
-            '<h3 id="ag-kop">Zet in mijn agenda</h3>'
+    """'Zet in mijn agenda' op een briefpagina (alleen als de brief agenda: "ja" heeft). Zonder JavaScript verborgen;
+    met JavaScript eerst alleen een knop, die het veld opent. Geen formulier (form-action 'none'); niets wordt
+    opgeslagen of verstuurd."""
+    return ('<div id="ag-vak" class="agenda" data-titel="%s" hidden>'
+            '<p><button type="button" class="bel breed" id="ag-open" aria-expanded="false" aria-controls="ag-paneel">Zet in mijn agenda</button></p>'
+            '<div id="ag-paneel" role="group" aria-label="Zet in mijn agenda" hidden>'
             '<p><label for="ag-datum">Laatste dag op jouw brief</label><br>'
-            '<span class="klein" id="ag-hint">Staat er geen datum maar een aantal dagen? Tel dan zelf vanaf de dag dat je de brief kreeg.</span><br>'
+            '<span class="klein" id="ag-hint">Neem de laatste dag over die op je brief staat. Staat er geen datum? Vraag gratis hulp.</span><br>'
             '<input type="date" id="ag-datum" autocomplete="off" aria-describedby="ag-hint ag-status"></p>'
             '<p><label class="vink"><input type="checkbox" id="ag-neutraal" checked autocomplete="off"> Gewone titel in je agenda, '
             'zoals \u201eIets regelen (vandaag)\u201d, zodat niemand ziet waar het over gaat</label></p>'
             '<p><button type="button" class="bel breed" id="ag-ics">Download agendabestand</button></p>'
-            '<p class="klein">Je agenda zet het op 3 dagen ervoor en op de dag zelf. Check of je een melding krijgt. Het bestand '
-            'wordt op je eigen toestel gemaakt. We bewaren je datum niet en er gaat niets naar ons.</p>'
-            '<p id="ag-status" role="status" aria-live="polite"></p></div>') % esc(titel)
+            '<p class="klein">In het bestand staan 2 herinneringen: 3 dagen ervoor en op de dag zelf. Kijk of je agenda je een '
+            'melding geeft. Het bestand wordt op je eigen toestel gemaakt. We bewaren je datum niet en er gaat niets naar ons.</p>'
+            '<p id="ag-status" role="status" aria-live="polite"></p></div></div>') % esc(titel)
 
 
 def zonder_accent(s):

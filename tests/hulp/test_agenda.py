@@ -115,6 +115,9 @@ const {chromium} = require('playwright');
   const verzoeken = []; p.on('request', r => { if (!r.url().startsWith('file:') && !r.url().startsWith('blob:')) verzoeken.push(r.url()); });
   await p.goto(process.argv[2]);
   uit.metJs = await p.isVisible('#ag-vak');
+  uit.dicht = [await p.isVisible('#ag-paneel'), await p.getAttribute('#ag-open', 'aria-expanded')];
+  await p.click('#ag-open');
+  uit.paneelOpen = [await p.isVisible('#ag-paneel'), await p.getAttribute('#ag-open', 'aria-expanded'), await p.evaluate(() => document.activeElement.id)];
   await p.click('#ag-ics'); await p.waitForTimeout(200);
   uit.leeg = await p.textContent('#ag-status');
   uit.ongeldig = await p.getAttribute('#ag-datum', 'aria-invalid');
@@ -146,13 +149,15 @@ const {chromium} = require('playwright');
         u = json.loads(r.stdout.strip().splitlines()[-1])
         self.assertFalse(u['zonderJs'])
         self.assertTrue(u['metJs'])
+        self.assertEqual(u['dicht'], [False, 'false'])
+        self.assertEqual(u['paneelOpen'], [True, 'true', 'ag-datum'])
         self.assertEqual(u['leeg'], 'Vul de laatste dag in die op je brief staat, bijvoorbeeld 31-01-2027.')
         self.assertIsNone(u['naGoed'])
         self.assertEqual((u['min'] is not None, u['max'] is not None), (True, True))
         self.assertIn('Over: Brief van Incassobureau Grijsveld', u['open'].replace('\r\n ', ''))
         self.assertIn('SUMMARY:18 Hulp: laatste dag voor je brief', u['open'])
         self.assertEqual(u['ongeldig'], 'true')
-        self.assertIn('al voorbij', u['voorbij'])
+        self.assertIn('Is de termijn al voorbij?', u['voorbij'])
         self.assertEqual(u['naam'], 'herinnering.ics')
         self.assertEqual(u['inhoud'].count('BEGIN:VEVENT'), 2)
         self.assertIn('SUMMARY:Iets regelen (vandaag)', u['inhoud'])
@@ -162,3 +167,49 @@ const {chromium} = require('playwright');
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AgendaVlagTest(unittest.TestCase):
+    """Spec v1.6: het blok staat er alleen bij agenda: "ja", nooit bij nepberichten."""
+
+    def bouw(self, vervang):
+        import io
+        import sys
+        from contextlib import redirect_stderr, redirect_stdout
+        sys.path.insert(0, str(REPO / 'tools'))
+        import hulp_build
+        tmp = tempfile.mkdtemp()
+        inhoud = Path(tmp) / 'inhoud'
+        shutil.copytree(REPO / 'hulp' / 'voorbeeld-inhoud', inhoud)
+        f = inhoud / 'brieven' / 'voorbeeld-incasso.md'
+        t = f.read_text(encoding='utf-8')
+        for a, b in vervang:
+            assert a in t
+            t = t.replace(a, b)
+        f.write_text(t, encoding='utf-8')
+        uit = io.StringIO()
+        with redirect_stdout(uit), redirect_stderr(io.StringIO()):
+            code = hulp_build.main(['--inhoud', str(inhoud), '--repo-modus', '--vandaag', '2026-12-12', '--html', str(Path(tmp) / 'site')])
+        pagina = Path(tmp) / 'site' / 'brief' / 'voorbeeld-incasso' / 'index.html'
+        html = pagina.read_text(encoding='utf-8') if pagina.exists() else ''
+        shutil.rmtree(tmp)
+        return code, uit.getvalue(), html
+
+    def test_zonder_vlag_geen_agenda(self):
+        code, _, html = self.bouw([('agenda: "ja"\n', '')])
+        self.assertEqual(code, 0)
+        self.assertNotIn('id="ag-vak"', html)
+        self.assertNotIn('agenda.js', html)
+
+    def test_foute_waarde_en_nep(self):
+        code, uit, _ = self.bouw([('agenda: "ja"', 'agenda: "misschien"')])
+        self.assertEqual(code, 1)
+        self.assertIn('agenda moet', uit)
+        code, uit, _ = self.bouw([('afzender: "incassobureau"', 'afzender: "nep"')])
+        self.assertEqual(code, 1)
+        self.assertIn('geen agenda bij nepberichten', uit)
+
+    def test_met_vlag_wel(self):
+        html = (REPO / 'hulp' / 'brief' / 'voorbeeld-incasso' / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('id="ag-vak"', html)
+        self.assertIn('aria-expanded="false"', html)

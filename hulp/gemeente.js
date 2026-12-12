@@ -56,6 +56,12 @@ var Gemeente = (function () {
         uit.appendChild(kop);
         uit.insertAdjacentHTML('beforeend', DATA[slug].html); /* door de build gemaakt en ge-escaped */
       }
+      if (resultaat === 'h3') {  /* Gratis hulp: de gekozen gemeente niet ook nog in de lijst eronder */
+        Object.keys(DATA).forEach(function (k) {
+          var el = doc.getElementById(k);
+          if (el && el.tagName === 'SECTION') el.hidden = k === slug;
+        });
+      }
       if (!adres) return;
       try { win.history.replaceState(null, '', win.location.pathname + win.location.search + (slug ? '#g=' + slug : '')); }
       catch (e) { /* file:// of oude browser */ }
@@ -74,7 +80,7 @@ var Gemeente = (function () {
         meld(kies.value ? 'Je gemeente staat nu op dit toestel.' : 'Kies je gemeente. Dan onthouden we hem op dit toestel.');
       } else {
         bewaar(win, null);
-        meld('Je gemeente is gewist van dit toestel.');
+        meld('Je gemeente is gewist uit de opslag van dit toestel.');
       }
     });
     win.addEventListener('hashchange', function () {

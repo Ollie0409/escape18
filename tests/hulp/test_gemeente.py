@@ -41,6 +41,25 @@ class GemeenteLogicaTest(unittest.TestCase):
 
 
 class GemeenteHtmlTest(unittest.TestCase):
+    def test_privacyblok_op_de_pagina_over(self):
+        import sys
+        sys.path.insert(0, str(REPO / 'tools'))
+        import io
+        from contextlib import redirect_stderr, redirect_stdout
+        import hulp_build
+        import hulp_html
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            b = hulp_build.Build(HULP / 'voorbeeld-inhoud', repo_modus=True, vandaag=hulp_build.datum('2026-12-12'))
+            b.draai()
+        site = hulp_html.Site(b)
+        f = site.routes['echt-of-nep']
+        f.fm = dict(f.fm, id='over')
+        s = site.route(f)
+        self.assertIn('<section id="privacy">', s)
+        self.assertIn('id="wis-alles"', s)
+        self.assertRegex(s, r'<div id="wis-vak" hidden>')
+        self.assertNotIn('id="privacy"', (HULP / 'route' / 'echt-of-nep' / 'index.html').read_text(encoding='utf-8'))
+
     def test_vak_verborgen_en_geen_locatie(self):
         for rel in ('gratis-hulp/index.html', 'brief/voorbeeld-incasso/index.html'):
             s = (HULP / rel).read_text(encoding='utf-8')
@@ -97,6 +116,7 @@ const {chromium} = require('playwright');
   uit.naWissen = await p2.evaluate(() => localStorage.length);
   const p3 = await ctx.newPage(); await p3.goto(hulp + '#g=voorbeeldstad');
   uit.viaHash = await p3.inputValue('#gm-kies');
+  uit.lijstVerborgen = await p3.evaluate(() => document.getElementById('voorbeeldstad').hidden);
   // opgeslagen gemeente komt niet in het adres, en een binnenkomend anker blijft staan
   await p3.check('#gm-onthoud'); await p3.waitForTimeout(100);
   const p5 = await ctx.newPage(); await p5.goto(brief + '#gratis-hulp');
@@ -137,6 +157,7 @@ const {chromium} = require('playwright');
         self.assertEqual(u['geenAdres'], '')
         self.assertTrue(u['zelfde'])
         self.assertEqual(u['kapot'], ['', False])
+        self.assertEqual(u['lijstVerborgen'], True)
         self.assertEqual((u['fouten'], u['verzoeken']), ([], []))
 
 

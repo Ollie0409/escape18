@@ -2,7 +2,7 @@
    Alles gebeurt in de browser: er gaat niets naar ons. Elke afspraak krijgt een willekeurige UID. */
 var Ics = (function () {
   'use strict';
-  var SLOT = 'Algemene herinnering. Check de datum op je eigen brief of op de officiële site.';
+  var SLOT = 'Algemene herinnering. Kijk naar de datum op je eigen brief of op de officiële site.';
 
   function p2(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()); }

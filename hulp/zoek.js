@@ -7,13 +7,16 @@
     return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s;
   }
   /* Startpagina: het zoekveld stuurt je naar de zoekpagina, met het woord na # (gaat niet naar de server). */
+  var NAAM = '18hulp-zoek:';
   var start = document.getElementById('zs-form');
   if (start) {
     start.addEventListener('submit', function (e) {
       e.preventDefault();
       var w = document.getElementById('zs').value.trim().replace(/[\uD800-\uDFFF]/g, '').slice(0, 100);
-      /* Op een gewone site is zoek/ genoeg; vanaf schijf (file://) is index.html nodig. */
-      location.href = (location.protocol === 'file:' ? 'zoek/index.html' : 'zoek/') + (w ? '#q=' + encodeURIComponent(w) : '');
+      /* Het woord gaat mee in window.name, niet in het adres: zo komt het niet in je geschiedenis.
+         Op een gewone site is zoek/ genoeg; vanaf schijf (file://) is index.html nodig. */
+      window.name = w ? NAAM + w : '';
+      location.href = location.protocol === 'file:' ? 'zoek/index.html' : 'zoek/';
     });
     start.hidden = false;
   }
@@ -49,24 +52,12 @@
     }, 400);
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); filter(); });
-  veld.addEventListener('input', function () {
-    filter();
-    /* Het adres volgt wat je typt (zonder nieuwe stap in de geschiedenis), zodat terug en vooruit kloppen. */
-    try { history.replaceState(null, '', veld.value ? '#q=' + encodeURIComponent(veld.value) : location.pathname + location.search); }
-    catch (e) { /* file://, oude browser of een half teken */ }
-  });
+  veld.addEventListener('input', filter);
   form.hidden = false;
-  /* Woord uit de startpagina: zoek/#q=... */
-  function uitAdres() {
-    var m = /(?:^#|&)q=([^&]*)/.exec(location.hash || '');
-    if (!m) return false;
-    var w = '';
-    try { w = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { w = ''; }
-    veld.value = w.slice(0, 100);
-    filter();
-    return true;
-  }
-  window.addEventListener('hashchange', uitAdres);
-  if (uitAdres()) veld.focus(); /* van de startpagina: je hoort het woord en het aantal */
+  /* Woord van de startpagina: uit window.name, daarna meteen leeg. */
+  var w = '';
+  try { if (String(window.name).indexOf(NAAM) === 0) w = String(window.name).slice(NAAM.length, NAAM.length + 100); window.name = ''; }
+  catch (e) { w = ''; }
+  if (w) { veld.value = w; filter(); veld.focus(); }
   else if (veld.value) filter();
 })();

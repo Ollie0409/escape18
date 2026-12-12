@@ -11,7 +11,7 @@ herinnering: "maand-2 dag 1"
 herhaal: "geen"
 ---
 
-Met DigiD log je in bij websites van de overheid. [c:vb-c7] Check of inloggen lukt. [c:advies]
+Met DigiD log je in bij websites van de overheid. [c:vb-c7] Kijk of inloggen lukt. [c:advies]
 
 ## Claims
 | id | claim | status | bron | periode | noot | goedgekeurd |

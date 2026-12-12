@@ -118,10 +118,6 @@ const {chromium} = require('playwright');
   const uit = {form: await p.isVisible('#zk-form')};
   await p.fill('#zk', 'GRIJS'); await p.waitForTimeout(500);
   uit.zichtbaar = await p.$$eval('.zk-lijst > li', l => l.filter(x => !x.hidden).map(x => x.dataset.z));
-  uit.focus = await p.evaluate(() => document.activeElement.id);
-  uit.status = await p.textContent('#zk-status');
-  await p.fill('#zk', 'grijs'); await p.waitForTimeout(100);
-  uit.naTypen = await p.evaluate(() => location.hash);
   uit.status = await p.textContent('#zk-status');
   uit.letters = await p.isVisible('.letters');
   await p.fill('#zk', 'Centraal Justitieel Incassobureau'); await p.waitForTimeout(100);
@@ -173,16 +169,17 @@ const {chromium} = require('playwright');
   // alleen met toetsen: Tab tot het zoekveld, typen, Enter
   for (let i = 0; i < 60 && await p.evaluate(() => document.activeElement && document.activeElement.id) !== 'zs'; i++) await p.keyboard.press('Tab');
   await p.keyboard.type('Centraal Justitieel Incassobureau'); await p.keyboard.press('Enter');
-  await p.waitForURL(/zoek\/index\.html#q=|zoek\/#q=/); await p.waitForTimeout(600);
-  uit.adres = p.url().split('#')[1];
+  await p.waitForURL(/zoek\/index\.html$/); await p.waitForTimeout(600);
+  uit.adres = p.url();
+  uit.naam = await p.evaluate(() => window.name);
   uit.veld = await p.inputValue('#zk');
   uit.zichtbaar = await p.$$eval('.zk-lijst > li', l => l.filter(x => !x.hidden).map(x => x.dataset.z));
   uit.focus = await p.evaluate(() => document.activeElement.id);
   uit.status = await p.textContent('#zk-status');
   await p.fill('#zk', 'grijs'); await p.waitForTimeout(100);
   uit.naTypen = await p.evaluate(() => location.hash);
-  await p.goto(process.argv[3] + '#q=%E0%A4%A');  // kapotte codering: geen fout, leeg veld
-  uit.kapot = await p.inputValue('#zk');
+  await p.evaluate(() => { window.name = 'iets anders'; }); await p.goto(process.argv[3]);
+  uit.vreemdeNaam = await p.inputValue('#zk');
   uit.verzoeken = verzoeken;
   console.log(JSON.stringify(uit)); await b.close();
 })();
@@ -195,13 +192,14 @@ const {chromium} = require('playwright');
         self.assertEqual(r.returncode, 0, r.stderr)
         u = json.loads(r.stdout.strip().splitlines()[-1])
         self.assertEqual(u['zonderJs'], [False, True])
-        self.assertTrue(u['adres'].startswith('q=Centraal'))
+        self.assertNotIn('#', u['adres'])  # het woord staat niet in het adres of de geschiedenis
+        self.assertEqual(u['naam'], '')   # en window.name is meteen weer leeg
         self.assertEqual(u['veld'], 'Centraal Justitieel Incassobureau')
         self.assertEqual(u['zichtbaar'], ['incasso', 'incassobureau'])
         self.assertEqual(u['focus'], 'zk')
         self.assertEqual(u['status'], '2 woorden gevonden voor \u201eCentraal Justitieel Incassobureau\u201d.')
-        self.assertEqual(u['naTypen'], '#q=grijs')
-        self.assertEqual((u['kapot'], u['verzoeken']), ('', []))
+        self.assertEqual(u['naTypen'], '')
+        self.assertEqual((u['vreemdeNaam'], u['verzoeken']), ('', []))
 
 
 if __name__ == '__main__':

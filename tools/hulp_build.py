@@ -33,6 +33,7 @@ EXTRA = {
     'checklist': ['titel', 'groep', 'herinnering', 'herhaal'],
 }
 GETAGD = {'h1', 'tegel', 'termijn', 'eerste_stap'}
+OPTIONEEL = {'brief': ['agenda']}  # spec v1.6: agenda "ja" of "nee" (standaard nee)
 LIJSTEN = {'zoek', 'begrippen'}
 KOPPEN_BRIEF = ['Herken je hem', 'Wat is dit', 'Wat moet je doen', 'Wat als je niets doet', 'Termijn al voorbij',
                 'Is hij echt', 'Gratis hulp', 'Claims']
@@ -531,8 +532,13 @@ class Build:
             if veld not in fm:
                 self.r.fout('P15', b.plek(1), 'veld ontbreekt: %s' % veld)
         for veld in fm:
-            if veld not in verplicht:
+            if veld not in verplicht and veld not in OPTIONEEL.get(soort, []):
                 self.r.fout('P21', b.plek(b.fm_regel[veld]), 'onbekend veld: %s' % veld)
+        if 'agenda' in fm:
+            if fm['agenda'] not in ('ja', 'nee'):
+                self.r.fout('P21', b.plek(b.fm_regel['agenda']), 'agenda moet "ja" of "nee" zijn')
+            elif fm['agenda'] == 'ja' and fm.get('afzender') == 'nep':
+                self.r.fout('P21', b.plek(b.fm_regel['agenda']), 'geen agenda bij nepberichten')
         for veld in fm:
             if (veld in LIJSTEN) != isinstance(fm[veld], list):
                 self.r.fout('P21', b.plek(b.fm_regel[veld]), '%s heeft de verkeerde vorm' % veld)

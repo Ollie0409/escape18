@@ -47,7 +47,7 @@ var Agenda = (function () {
   /* Wat de pagina zegt na een klik: {fout: tekst} of {ok: true}. */
   function controleer(d, v) {
     if (!d) return { fout: 'Vul de laatste dag in die op je brief staat, bijvoorbeeld 31-01-2027.' };
-    if (d < v) return { fout: 'Die dag is al voorbij. Neem contact op met de afzender of vraag gratis hulp.' };
+    if (d < v) return { fout: 'Die dag is al voorbij. Lees verderop bij \u201eIs de termijn al voorbij?\u201d wat je nu kunt doen.' };
     if (d > new Date(v.getFullYear() + 2, v.getMonth(), v.getDate())) return { fout: 'Die dag is meer dan 2 jaar weg. Kijk nog eens naar het jaartal.' };
     return { ok: true };
   }
@@ -79,10 +79,17 @@ var Agenda = (function () {
         var vandaagIs = Ics.dag(d).getTime() === v.getTime();
         meld((vandaagIs ? 'Dat is vandaag. Regel het nu of vraag gratis hulp. ' : '') +
           (dagen.length === 1 ? 'In het bestand staat 1 dag: ' + dagen[0] + '.' : 'In het bestand staan 2 dagen: ' + dagen.join(' en ') + '.') +
-          ' Open het bestand om het in je agenda te zetten. Check of je agenda je een melding geeft.');
+          ' Open het bestand om het in je agenda te zetten. Kijk of je agenda je een melding geeft.');
       } catch (e) {
         meld('Het agendabestand maken lukte niet in deze browser.');
       }
+    });
+    var open = doc.getElementById('ag-open'), paneel = doc.getElementById('ag-paneel');
+    open.addEventListener('click', function () {
+      var dicht = paneel.hidden;
+      paneel.hidden = !dicht;
+      open.setAttribute('aria-expanded', dicht ? 'true' : 'false');
+      if (dicht) veld.focus();
     });
     vak.hidden = false;
   }
