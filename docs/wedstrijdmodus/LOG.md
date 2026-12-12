@@ -185,3 +185,4 @@ Kopie in de branch: docs/wedstrijdmodus/LOG.md (tot F0 platform/docs/wedstrijdmo
   - Gebruiksmelding (VE10): `relay/gebruiksmelding.mjs` en `.github/workflows/gebruiksmelding.yml`, uitgeschakeld (alleen met de hand, zonder geheimen meteen klaar). README-stap voor Olivier: token met alleen Account Analytics: Read. Overstaptest `PLAN` (`plan.test.mjs`): plafond 60 en 600.
   - Open voor F7 en staging: matrix op echte apparaten, belasting en chaos op Cloudflare zelf, oefening Workers Paid met gesimuleerde limietfout, token en geheimen, veldnamen van de analytics-datasets bevestigen.
 
+- 12 december 13.19 UTC: F6 af (F6a Opus, F6b Sonnet). Besluit controlekamer 13.10 gevolgd: bouw staat nu stil tot het Cloudflare-account er is (streefdatum 23 december) voor de stagingmeting; F7 pas na 26 februari met mensen. Geen nieuw vervolg gepland.
