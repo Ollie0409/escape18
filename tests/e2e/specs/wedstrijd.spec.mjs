@@ -269,6 +269,9 @@ test('wedstrijd with 15 teams: class goal within 2 s, top 3 with one click, Bord
 for (const n of [5, 20]) {
   test(`board with ${n} bot teams: every view at three screen sizes, never a name outside the top 3`, async ({ page, relay }) => {
     test.setTimeout(90000);
+    // This test is about the layout at each screen size. Without fullscreen the viewport can be set between the views (Firefox
+    // leaves fullscreen when the window changes size, which closed the board in CI); fullscreen itself is covered above.
+    await page.addInitScript(() => { Element.prototype.requestFullscreen = undefined; });
     const code = await teacherWedstrijd(page, relay);
     const bots = [];
     for (let i = 1; i <= n; i++) bots.push(await bot(relay.wsUrl, code, teamId(i)));
