@@ -51,7 +51,7 @@ function catalogLoader(file) {
     return idx;
   }
   cur();
-  return { rooms: (s) => cur().rooms(s), known: (s) => cur().known(s), wedstrijd: (s) => cur().wedstrijd(s), size: () => cur().size };
+  return { rooms: (s) => cur().rooms(s), questions: (s) => cur().questions(s), known: (s) => cur().known(s), wedstrijd: (s) => cur().wedstrijd(s), size: () => cur().size };
 }
 
 function send(res, status, body, headers) {

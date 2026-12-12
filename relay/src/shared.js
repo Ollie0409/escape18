@@ -49,14 +49,16 @@ export function parseCreateBody(text) {
 // Catalog -> {rooms(slug), known(slug), wedstrijd(slug)}. Only slugs in the catalog are known (relay-core then refuses others);
 // wedstrijd(slug) is true only for lessons with wedstrijd: true in the catalog.
 export function catalogIndex(cat) {
-  const map = new Map(), contest = new Set();
+  const map = new Map(), contest = new Set(), qmap = new Map();
   ((cat && cat.lessons) || []).forEach((l) => {
     if (l && typeof l.slug === 'string') {
       map.set(l.slug, (l.rooms || []).map((r) => r.id));
+      // F3: the questions of the lesson ('room/q'), so the relay keeps a first choice only for a real question (heatmap).
+      qmap.set(l.slug, (l.rooms || []).flatMap((r) => (Array.isArray(r.questions) ? r.questions : []).map((q) => r.id + '/' + q)));
       if (l.wedstrijd === true) contest.add(l.slug);
     }
   });
-  return { rooms: (slug) => map.get(slug) || [], known: (slug) => map.has(slug), wedstrijd: (slug) => contest.has(slug), size: map.size };
+  return { rooms: (slug) => map.get(slug) || [], questions: (slug) => qmap.get(slug) || [], known: (slug) => map.has(slug), wedstrijd: (slug) => contest.has(slug), size: map.size };
 }
 
 // One error frame as text (used when a connect is refused before relay-core has a conn).

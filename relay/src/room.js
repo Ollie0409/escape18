@@ -62,7 +62,7 @@ export function readStored(sql) {
 }
 
 export class Room {
-  // cat: {rooms(slug), known(slug), wedstrijd(slug)} from shared.catalogIndex.
+  // cat: {rooms(slug), questions(slug), known(slug), wedstrijd(slug)} from shared.catalogIndex.
   // opts: {now, checkpointMs, endedTtlMs, rateSpeed, stats} (tests and the bench; the first three also come from Worker vars;
   // rateSpeed multiplies the refill of the rate limit, only for the capacity measurement that runs time faster).
   // stats (optional): an object whose counters the room increases (wakes, rows written, events handled).
@@ -74,7 +74,7 @@ export class Room {
     this.checkpointMs = num(opts.checkpointMs, CHECKPOINT_MS);
     this.rateSpeed = num(opts.rateSpeed, 1) || 1;
     this.stats = opts.stats || null;
-    this.core = RC.create({ rooms: cat.rooms, known: cat.known, wedstrijd: cat.wedstrijd, now: this.now, endedTtlMs: num(opts.endedTtlMs, 0) || undefined, secret: typeof opts.secret === 'string' ? opts.secret : '' });
+    this.core = RC.create({ rooms: cat.rooms, questions: cat.questions, known: cat.known, wedstrijd: cat.wedstrijd, now: this.now, endedTtlMs: num(opts.endedTtlMs, 0) || undefined, secret: typeof opts.secret === 'string' ? opts.secret : '' });
     this.code = null;
     this.socks = new Map();   // relay-core conn -> WebSocket
     this.connOf = new Map();  // WebSocket -> relay-core conn (null while unbound)

@@ -21,6 +21,7 @@
   'use strict';
   var SEQ_SET_MAX = 64; // seq dedup per team: a high-water mark h (every seq 1..h seen) plus at most this many seqs above it
   var QS_MAX = 120;     // per team: questions remembered for the score (first answer per room/question only)
+  var CH_MAX = 20;      // per team: first choices kept for the heatmap when the host knows no question list
   var hasOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
@@ -74,6 +75,9 @@
     opts = opts || {};
     var now = opts.now || function () { return Date.now(); };
     var roomsOf = opts.rooms || function () { return []; };
+    // Optional: the questions of a lesson as 'room/q' keys (catalog). A first choice is kept only for those (F3 heatmap), so a
+    // client that makes up question ids cannot grow the team state; without the option at most CH_MAX choices are kept.
+    var questionsOf = opts.questions || null;
     var rand = opts.rand || P.randomString;
     // Optional catalog check: a slug is accepted only if known(slug) is true (the HTTP relay also checks this on create).
     var known = opts.known || function () { return true; };
@@ -221,7 +225,8 @@
               qs[qk] = S.toUnits(S.questionPoints(d));
               // DO3 and DO6: the first choice for the heatmap, in a wedstrijd only, with the points (first answer only).
               var cv = isWedstrijd(C) ? compactChoice(d.choice) : undefined;
-              if (cv !== undefined) (T.ch || (T.ch = {}))[qk] = cv;
+              var qlist = questionsOf ? questionsOf(C.cls.lesson) : null;
+              if (cv !== undefined && (qlist ? qlist.indexOf(qk) >= 0 : Object.keys(T.ch || {}).length < CH_MAX)) (T.ch || (T.ch = {}))[qk] = cv;
             }
           }
           break;
@@ -685,6 +690,16 @@
     return function (slug) { return map[slug] || []; };
   }
 
+  // questions option from a catalog object: (slug) => ['room/q', ...]
+  function questionsFromCatalog(cat) {
+    var map = {};
+    ((cat && cat.lessons) || []).forEach(function (l) {
+      map[l.slug] = [];
+      (l.rooms || []).forEach(function (r) { (r.questions || []).forEach(function (q) { map[l.slug].push(r.id + '/' + q); }); });
+    });
+    return function (slug) { return map[slug] || []; };
+  }
+
   // wedstrijd option from a catalog object: (slug) => true only for lessons with wedstrijd: true
   function wedstrijdFromCatalog(cat) {
     var ok = {};
@@ -692,5 +707,5 @@
     return function (slug) { return ok[slug] === true; };
   }
 
-  return { create: create, roomsFromCatalog: roomsFromCatalog, wedstrijdFromCatalog: wedstrijdFromCatalog };
+  return { create: create, roomsFromCatalog: roomsFromCatalog, questionsFromCatalog: questionsFromCatalog, wedstrijdFromCatalog: wedstrijdFromCatalog };
 });

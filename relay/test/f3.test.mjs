@@ -179,7 +179,7 @@ test('debrief: the three questions with the lowest share right at the first try 
 // ---------- relay: choices, final state, team management ----------
 function setup() {
   const clock = { t: 1_800_000_000_000 };
-  const core = RC.create({ now: () => clock.t, rooms: CAT.rooms, known: CAT.known, wedstrijd: CAT.wedstrijd });
+  const core = RC.create({ now: () => clock.t, rooms: CAT.rooms, questions: CAT.questions, known: CAT.known, wedstrijd: CAT.wedstrijd });
   return { core, clock };
 }
 const rx = (core, conn, msg) => core.receive(conn, JSON.stringify(msg));
@@ -209,6 +209,16 @@ test('relay keeps the first choice per question in a wedstrijd only (option ids,
   const T = core.exportClass(w.code).teams[0];
   assert.deepEqual(T.ch, { 'erin-eruit/vast': 'b', 'buffer/waarvoor': ['a', 'c'] });
   assert.equal(T.qs['erin-eruit/vast'], 1);
+  // made-up question ids keep no choice (the team state stays small enough for a socket attachment)
+  rx(core, a.conn, { t: 'events', seq: 2, batch: Array.from({ length: 30 }, (_, i) => evW('answer', { room: 'erin-eruit', q: 'nep' + i, choice: 'a', first: true, tries: 1 }, w.code)) });
+  assert.deepEqual(core.exportClass(w.code).teams[0].ch, T.ch);
+  // a host without a question list keeps at most 20
+  const bare = RC.create({ rooms: CAT.rooms, known: CAT.known, wedstrijd: CAT.wedstrijd });
+  const w2 = bare.createClass({ lesson: SLUG, mode: 'wedstrijd' });
+  const a2 = join(bare, w2.code, tid(5));
+  rx(bare, a2.conn, { t: 'events', seq: 1, batch: Array.from({ length: 30 }, (_, i) => evW('answer', { room: 'erin-eruit', q: 'nep' + i, choice: 'a', first: true, tries: 1 }, w2.code)) });
+  assert.equal(Object.keys(bare.exportClass(w2.code).teams[0].ch).length, 20);
+  assert.deepEqual(RC.questionsFromCatalog(catalog)(SLUG), KEYS.map((k) => k.join('/')));
   // a gewone les keeps no choices
   const les = core.createClass({ lesson: SLUG });
   const b = join(core, les.code, tid(2));
