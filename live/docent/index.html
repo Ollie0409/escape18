@@ -349,6 +349,12 @@
       <div class="pj-titles">
         <p id="pjTitle" class="pj-title">Les</p>
         <p id="pjJoinSmall" class="pj-join-small" hidden></p>
+        <!-- Buttons that come and go with the stage of the lesson: on their own row, so the tools on the right never move -->
+        <div class="pj-stage">
+          <button type="button" class="btn ghost small" id="pjSkip" hidden>Naar het klasresultaat</button>
+          <button type="button" class="btn ghost small" id="pjDeb" hidden>Nabespreking</button>
+          <button type="button" class="btn ghost small" id="pjSpotEnd" hidden>Klaar met uitlichten</button>
+        </div>
       </div>
       <div class="pj-tools">
         <div id="pjView" class="seg" role="group" aria-label="Spelvorm op het bord" hidden>
@@ -357,9 +363,6 @@
         </div>
         <button type="button" class="btn ghost small" id="pjBlank" aria-pressed="false" hidden>Bord leeg</button>
         <button type="button" class="btn ghost small" id="pjBlankTime" aria-pressed="false" hidden>Tijd ook weg</button>
-        <button type="button" class="btn ghost small" id="pjSkip" hidden>Naar het klasresultaat</button>
-        <button type="button" class="btn ghost small" id="pjDeb" hidden>Nabespreking</button>
-        <button type="button" class="btn ghost small" id="pjSpotEnd" hidden>Klaar met uitlichten</button>
         <button type="button" class="btn ghost" id="pjClose">Sluiten <span class="hint">(Esc)</span></button>
       </div>
     </div>

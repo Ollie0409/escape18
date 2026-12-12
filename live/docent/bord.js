@@ -127,7 +127,8 @@
     if (t && t.textContent !== text) t.textContent = text;
     if (s && s.textContent !== stateText) s.innerHTML = (paused ? PAUSE : '') + '<span>' + esc(stateText) + '</span>';
     if (c) c.classList.toggle('is-paused', !!paused);
-    el.__html = null; // the cached html no longer matches the DOM exactly
+    // The cached html is kept: render() builds its html with the same clock text, so when it equals the cache the DOM already
+    // shows it. Dropping the cache here made every class update rebuild the whole board (and replace elements under a reader).
   }
 
   root.E18P_BoardView = { render: render, clock: clock, html: html };

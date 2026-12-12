@@ -16,6 +16,9 @@
 
 /* Projector top bar */
 .pj-titles{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pj-top{align-items:flex-start}
+.pj-stage{display:flex;gap:10px;flex-wrap:wrap}
+.pj-stage:not(:has(button:not([hidden]))){display:none}
 .pj-join-small{font:700 clamp(15px,2.2vh,24px)/1.2 var(--mono);color:var(--muted)}
 .pj-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .seg{display:inline-flex;gap:0;border-radius:var(--radius-s)}
