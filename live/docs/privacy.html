@@ -233,15 +233,15 @@ van Cloudflare controleren als de relay aangaat; (b) juridische toets.</p>
 <tr><td>Klascode (5 tekens) en docentsleutel (24 willekeurige tekens)</td><td>Relay maakt ze, docentscherm gebruikt ze</td><td>Ja</td></tr>
 <tr><td>Les, speeltijd, soort les (gewone les of wedstrijd), of het onderzoekslogboek aan staat, de stand van de les (wachtruimte, bezig, afgerond), wanneer de klas is gemaakt en wanneer die vervalt</td><td>Docent en relay</td><td>Ja</td></tr>
 <tr><td>Willekeurige team-id (10 tekens), teamnummer en kleur</td><td>Leerlingscherm en relay</td><td>Ja</td></tr>
-<tr><td>Teamnaam: alleen het nummer van een naam uit een vaste lijst van 40 namen</td><td>De relay kiest de eerste vrije naam. Een team mag in de wachtruimte hooguit 5 keer wisselen, ook alleen met een nummer.</td><td>Ja, het nummer en hoe vaak het team wisselde</td></tr>
-<tr><td>Per vraag: of het eerste antwoord goed was en of er een hint bij was; het aantal pogingen</td><td>Leerlingscherm</td><td>Ja, per vraag alleen goed of fout bij de eerste poging en wel of geen hint; verder alleen tellingen, ook per kamer</td></tr>
+<tr><td>Teamnaam: alleen het nummer van een naam uit een vaste lijst van 40 namen</td><td>De relay kiest de eerste vrije naam. Een team kan niet wisselen.</td><td>Ja, het nummer</td></tr>
+<tr><td>Per vraag: of het eerste antwoord goed was, of het antwoord uiteindelijk goed was, of er een hint bij was; het aantal pogingen</td><td>Leerlingscherm</td><td>Ja, per vraag alleen de punten (30, 15 of 0); verder alleen tellingen, ook per kamer</td></tr>
 <tr><td>Huidige kamer, kamers klaar, slot open, les uitgespeeld, speeltijd in seconden</td><td>Leerlingscherm</td><td>Ja</td></tr>
 <tr><td>Score van de start- en eindcheck, bijvoorbeeld 3 van 4 (als de les die checks heeft)</td><td>Leerlingscherm</td><td>Gewone les: ja, alleen de score. Wedstrijd: nee, de relay gooit het weg</td></tr>
 <tr><td>Mening aan het eind: twee scores van 1 tot 5 (als het tweetal die geeft)</td><td>Leerlingscherm</td><td>Gewone les: ja. Wedstrijd: nee, de relay gooit het weg</td></tr>
-<tr><td>Welke optie het team koos, seconden per vraag, het onderwerp dat het tweetal nog wil leren, de willekeurige code van de les per keer spelen, de taal en versie van de les</td><td>Leerlingscherm (zit in het bericht van de les)</td><td>Nee, de relay gooit dit weg</td></tr>
+<tr><td>Welke optie het team koos, seconden per vraag (de relay laat die al bij binnenkomst vallen), het onderwerp dat het tweetal nog wil leren, de willekeurige code van de les per keer spelen, de taal en versie van de les</td><td>Leerlingscherm (zit in het bericht van de les)</td><td>Nee, de relay gooit dit weg</td></tr>
 <tr><td>Berichtnummers per team, zodat een bericht dat twee keer aankomt maar één keer telt</td><td>Leerlingscherm</td><td>Ja</td></tr>
 <tr><td>Timer, start, pauze en einde</td><td>Docent</td><td>Ja</td></tr>
-<tr><td>Tijdstippen: wanneer een team binnenkwam, voor het laatst iets stuurde, de laatste punten haalde en klaar was (klok van de relay), en of het team nu verbonden is</td><td>Relay</td><td>Ja, voor de rangorde bij een gelijke stand en voor het overzicht van de docent</td></tr>
+<tr><td>Tijdstippen: wanneer een team binnenkwam en voor het laatst iets stuurde (klok van de relay), en of het team nu verbonden is</td><td>Relay</td><td>Ja, voor het overzicht van de docent. Tijd telt niet mee voor de punten of de plek.</td></tr>
 </tbody>
 </table>
 <p>Bewaren betekent hier: één rij per klas in de database van het klasobject. De relay schrijft die rij hooguit eens per 12 seconden bij, en meteen als de timer, de les of de stand verandert (start, pauze, einde). Losse berichten bewaart de relay niet.</p>
