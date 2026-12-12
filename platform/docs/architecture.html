@@ -126,8 +126,8 @@ check, input checks, router, long-polling), <code>dev-server.mjs</code>
 <tr><td>Hibernation</td><td>WebSocket Hibernation API. Pings get <code>{"t":"pong"}</code> from the runtime (<code>setWebSocketAutoResponse</code>), so they never wake the object. Each socket carries an attachment; on wake-up the object rebuilds its connections from them. A team that never reached storage is closed with 4012 and says hello again</td></tr>
 <tr><td>Teacher updates</td><td>Coalesced per team, at most 2 per second per class; the first after a quiet period goes at once</td></tr>
 <tr><td>Alarm</td><td>One alarm per class: the earlier of 12 h after creation (<code>HARD_TTL_MS</code>) and 10 min after "ended" (<code>ENDED_TTL_MS</code>), plus 1 s. The alarm closes all sockets and runs <code>deleteAll()</code></td></tr>
-<tr><td>Limits</td><td>Create: 20 per IP per 10 min and 300 per minute in total (in memory per isolate, best-effort; IPs never stored or logged), body max 2 KB. Max 60 teams and 140 connections (sockets plus poll sessions) per class. Max 5 name switches per team. Frames max 64 KB, batches max 200 events</td></tr>
-<tr><td>Logging</td><td><code>observability</code> off in wrangler.toml (the teacher key travels in the <code>/ws</code> query string). The code logs no frames, keys, team ids or IPs</td></tr>
+<tr><td>Limits</td><td>Create: 20 per IP per 10 min and 300 per minute in total (in memory per isolate, best-effort; IPs never stored or logged, and an IP is dropped from memory at the first call after its 10 minute window; new poll sessions: 600 per IP per 10 min, same limiter), body max 2 KB. Max 60 teams and 140 connections (sockets plus poll sessions) per class. Max 5 name switches per team. Frames max 64 KB, batches max 200 events</td></tr>
+<tr><td>Logging</td><td><code>observability</code> off in wrangler.toml (the teacher key travels in the <code>/ws</code> and <code>/api/poll</code> query string). The code logs no frames, keys, team ids or IPs</td></tr>
 </tbody>
 </table>
 <h3 id="fallback-long-polling">Fallback channel: long-polling</h3>
@@ -185,6 +185,12 @@ switches to another wedstrijd lesson. The Worker knows the lessons that were
 in the catalog at deploy time (new lesson: redeploy).</li>
 <li>In wedstrijd the research log is always off (<code>research</code> is
 forced false in the class).</li>
+<li>In wedstrijd the relay keeps no start/end check scores and no 1 to 5
+ratings: relay-core acks <code>check</code> and <code>pupil_feedback</code>
+events but does not apply them. The teacher view hides the Voortoets and
+Natoets columns there, and the 12 character result code carries no check
+scores. Data minimisation from the compliancetoets (keuze, omkeerbaar; a gewone
+les is unchanged).</li>
 <li>Score in one pure function, <code>core/score.js</code>: 30 per question
 right at the first try, 15 with a hint, 50 per room, 100 for finishing; time
 only breaks ties.</li>
