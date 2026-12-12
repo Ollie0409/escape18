@@ -1,0 +1,124 @@
+# Live mode (wedstrijdmodus) CI on the build branch, PLAN v3 4.8 and 8.11. Not merged to main before 26 February 2027.
+#
+# Small and modular on purpose: every job stands alone (checkout, one runtime, one command), so each can later move as one
+# job or step into the shared workflow of the repo (make.py check, node tests, a Playwright subset; no secrets, no deploy).
+# Jobs: padbewaker (protected paths), pilotpoort (the six rules of 4.8), relay (node:test, syntax check),
+# e2e-live (the live specs in Chromium, Firefox and WebKit).
+name: wedstrijdmodus
+
+on:
+  push:
+    branches: ['claude/wedstrijdmodus']
+  # A pull request towards main runs the gate too; before 2027-02-26 pilotpoort rule 1 then fails on purpose.
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wedstrijdmodus-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  padbewaker:
+    name: padbewaker
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/padbewaker.py --base origin/main
+
+  pilotpoort:
+    name: pilotpoort
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # Target and source branch come from GITHUB_BASE_REF / GITHUB_HEAD_REF (pull request) or GITHUB_REF_NAME (push).
+      - run: python tools/pilotpoort.py --base origin/main --main-ref origin/main
+
+  relay:
+    name: relay (node:test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: relay/package-lock.json
+      - name: npm ci
+        working-directory: relay
+        run: npm ci
+      - name: Syntax check (relay and live/)
+        working-directory: relay
+        run: npm run check
+      - name: Tests (relay, workerd, padbewaker, pilotpoort)
+        working-directory: relay
+        run: npm test
+
+  e2e-live:
+    name: e2e live (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            relay/package-lock.json
+            tests/e2e/package-lock.json
+      - name: npm ci (relay, for the dev server and ws)
+        working-directory: relay
+        run: npm ci
+      - name: npm ci (e2e)
+        working-directory: tests/e2e
+        run: npm ci
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ matrix.browser }}-${{ hashFiles('tests/e2e/package-lock.json') }}
+      - name: Install ${{ matrix.browser }} with system dependencies
+        working-directory: tests/e2e
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Live specs
+        working-directory: tests/e2e
+        run: npx playwright test -c playwright.live.config.mjs --project=${{ matrix.browser }}
+        env:
+          CI: '1'
+      - name: Report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-live-${{ matrix.browser }}
+          path: |
+            tests/e2e/test-results/
+            tests/e2e/playwright-report/live/
+          retention-days: 7
