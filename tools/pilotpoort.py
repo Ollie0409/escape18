@@ -15,13 +15,14 @@ Rules (PLAN v3 4.8):
      tools/lesfabriek/src/ (same list and code as tools/padbewaker.py). Live work: the head branch starts with
      claude/wedstrijdmodus, or the change touches live/ or relay/. Any other change is n.v.t. here, so this gate can run in one
      shared workflow next to platform work (padbewaker itself stays the guard of the build branch).
-  3. The switches default off: LIVE_AAN and OPENBAAR are never set on (true, 1, "aan", "ja", "on", "true") in code or
-     configuration in live/ or relay/ (comments, tests and Markdown excluded), and the UI switch `wedstrijd` in
-     live/core/config.js is false. The production values only live in the Worker environment (PLAN v3 4.7).
-  4. route-18 and verzekerd never have the wedstrijd flag: no catalog (JSON with "lessons") in live/ or relay/ gives them a
-     truthy "wedstrijd".
-  5. No service worker in live/: no file named sw*.js or service-worker*.js, and no text serviceWorker, sw-register or E18P_SW
-     in any file there (PLAN v3 IF2 and 4.8 rule 5).
+  3. The switches default off: LIVE_AAN and OPENBAAR are never set on (true, 1, yes, "aan", "ja", "on", !0) in any text file
+     in live/ (test-named folders included: it is all served) or relay/ (relay/test fixtures, comments and Markdown excluded),
+     nor in any wrangler.*, .dev.vars or .env* file anywhere in the repo, and the UI switch `wedstrijd` in live/**/config*.js
+     is false. The production values only live in the Worker environment (PLAN v3 4.7).
+  4. route-18 and verzekerd never have the wedstrijd flag: no JSON in live/ or relay/, nor lessons.json or
+     platform/catalog.json, gives an object with that slug (any nesting, any case) a truthy "wedstrijd".
+  5. No service worker in live/: no file or folder named sw, sw-*, service-worker* or workbox*, and no text serviceWorker,
+     'service'+'Worker', sw-register, E18P_SW or workbox in any text file there (PLAN v3 IF2 and 4.8 rule 5).
   6. The lesson copy in the deploy bundle is byte-identical to main: with --bundle DIR, every lesson folder and the root
      config.js in DIR must hold exactly the files of the main tree (--main-ref), byte for byte. Without a bundle the rule is
      n.v.t. (the bundle comes with the own domain in F4).
@@ -49,13 +50,18 @@ LIVE_PREFIXES = ('live/', 'relay/')
 LIVE_BRANCH_PREFIX = 'claude/wedstrijdmodus'
 NEVER_CONTEST = ('route-18', 'verzekerd')
 DEPLOY_NAMES = ('wrangler.toml', 'wrangler.json', 'wrangler.jsonc')
-DEPLOY_WORKFLOW_RE = re.compile(r'wrangler\s+(deploy|publish)\b|wrangler-action', re.I)
-SWITCH_RE = re.compile(r'''["']?\b(LIVE_AAN|OPENBAAR)\b["']?\s*[:=]\s*(?:true\b|1\b|(["'])\s*(?:aan|ja|on|true|1)\s*\2)''', re.I)
+# `npx wrangler@4 deploy`, `wrangler pages deploy`, `wrangler versions upload`, the Cloudflare actions, `npm run deploy`
+DEPLOY_WORKFLOW_RE = re.compile(r'wrangler\S*(?:\s+[\w-]+){0,2}?\s+(?:deploy|publish|versions\s+upload)\b|wrangler-action|pages-action|(?:npm|pnpm|yarn)\s+(?:run\s+)?deploy\b', re.I)
+ON_WORDS = r'(?:true|1|yes|y|on|aan|ja|!0)'
+SWITCH_RE = re.compile(r'''["']?\b(LIVE_AAN|OPENBAAR)\b["']?\]?\s*[:=]\s*(?:(?<![\w"'])''' + ON_WORDS + r'''(?![\w"'])|(["'])\s*''' + ON_WORDS + r'''\s*\2)''', re.I)
 UI_SWITCH_RE = re.compile(r'\bwedstrijd\s*:\s*([^,}\s]+)')
-SW_NAME_RE = re.compile(r'(^|/)(sw|service-?worker)[^/]*\.(m?js|cjs)$', re.I)
-SW_TEXT_RE = re.compile(r'serviceWorker|sw-register|E18P_SW')
+# sw.js, sw-x.js, sw2.mjs, service-worker.js, serviceworker.ts, workbox-*.js (not switch.js or swipe.js), in any extension, or a folder of that name
+SW_NAME_RE = re.compile(r'(^|/)(sw\d*|service-?worker\w*|workbox\w*)([-_.][^/]*)?(/|$)', re.I)
+SW_TEXT_RE = re.compile(r'''service[-_]?worker|["']service["']\s*\+|sw-register|E18P_SW|workbox''', re.I)
 SCAN_EXT = ('.js', '.mjs', '.cjs', '.json', '.jsonc', '.toml', '.html', '.htm', '.yml', '.yaml', '.webmanifest', '.css', '.txt')
-SKIP_DIRS = {'node_modules', '.wrangler', '.git', 'test', 'tests', '__tests__'}
+SKIP_DIRS = {'node_modules', '.wrangler', '.git'}
+ENV_FILE_RE = re.compile(r'^(wrangler\.(toml|json|jsonc)|\.dev\.vars.*|\.env.*|.*\.vars)$', re.I)
+CATALOGS = ('lessons.json', 'platform/catalog.json')
 
 
 def git(repo, *args, check=True, binary=False):
@@ -127,14 +133,15 @@ def comment_kind(path):
     return ''
 
 
-def walk(repo, top, skip_tests=True):
-    """Relative paths of the files under top/ in the working tree (node_modules and friends skipped)."""
+def walk(repo, top):
+    """Relative paths of the files under top/ in the working tree (node_modules and friends skipped). Test folders are NOT
+    skipped: everything under live/ is served, whatever the folder is called."""
     base = os.path.join(repo, top)
     out = []
     if not os.path.isdir(base):
         return out
     for d, dirs, files in os.walk(base):
-        dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS or (not skip_tests and x not in ('node_modules', '.wrangler', '.git')))
+        dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS)
         for f in sorted(files):
             out.append(os.path.relpath(os.path.join(d, f), repo).replace(os.sep, '/'))
     return out
@@ -166,17 +173,18 @@ def rule1(repo, ctx):
         return 'n.v.t.', 'doel is ' + (target or '(onbekend)') + ', niet ' + main
     if ctx['today'] >= OPEN_VANAF:
         return 'in orde', 'datum ' + ctx['today'].isoformat() + ' is vanaf ' + OPEN_VANAF.isoformat()
-    bad = sorted(p for p in ctx['changed'] if p.startswith(LIVE_PREFIXES) or is_deploy_config(repo, p))
+    is_live = lambda p: p.lower().startswith(LIVE_PREFIXES)  # noqa: E731  (GitHub Pages is case-sensitive, a Live/ folder is live code too)
+    bad = sorted(p for p in ctx['changed'] if is_live(p) or is_deploy_config(repo, p))
     tree = [p for p in lines(git(repo, 'ls-tree', '-r', '--name-only', 'HEAD', check=False))]
     show = lambda p: git(repo, 'show', 'HEAD:' + p, check=False)  # noqa: E731
-    bad += sorted(p for p in tree if (p.startswith(LIVE_PREFIXES) or is_deploy_config(repo, p, show)) and p not in bad)
+    bad += sorted(p for p in tree if (is_live(p) or is_deploy_config(repo, p, show)) and p not in bad)
     if bad:
         return 'FOUT', ['live-code of deployconfiguratie naar ' + main + ' vóór ' + OPEN_VANAF.isoformat() + ':'] + bad
     return 'in orde', 'geen live-code richting ' + main
 
 
 def rule2(repo, ctx):
-    live_work = ctx['head_ref'].startswith(LIVE_BRANCH_PREFIX) or any(p.startswith(LIVE_PREFIXES) for p in ctx['changed'])
+    live_work = ctx['head_ref'].lower().startswith(LIVE_BRANCH_PREFIX) or any(p.lower().startswith(LIVE_PREFIXES) for p in ctx['changed'])
     if not live_work:
         return 'n.v.t.', 'geen live-werk (branch ' + (ctx['head_ref'] or '(onbekend)') + ', niets in live/ of relay/)'
     bad = padbewaker.forbidden(ctx['changed'], padbewaker.lesson_dirs(repo, ctx['base']))
@@ -185,42 +193,74 @@ def rule2(repo, ctx):
     return 'in orde', str(len(ctx['changed'])) + ' gewijzigde paden, geen beschermd pad'
 
 
+def env_files(repo):
+    """Deploy and environment files anywhere in the repo (a root wrangler.toml, .dev.vars, .env.production), as relative paths."""
+    out = []
+    for d, dirs, files in os.walk(repo):
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
+        for f in files:
+            if ENV_FILE_RE.match(f):
+                out.append(os.path.relpath(os.path.join(d, f), repo).replace(os.sep, '/'))
+    return sorted(out)
+
+
 def rule3(repo, ctx):
     bad = []
-    for top in ('live', 'relay'):
-        for rel in walk(repo, top):
-            if not rel.lower().endswith(SCAN_EXT) or '.test.' in rel:
-                continue
+    files = [r for top in ('live', 'relay') for r in walk(repo, top)] + env_files(repo)
+    for rel in sorted(set(files)):
+        low = rel.lower()
+        if low.endswith('.md'):
+            continue
+        # Test fixtures of the relay may switch things on; anything under live/ is served, so nothing there is skipped
+        if low.startswith('relay/test/') or (low.startswith('relay/') and '.test.' in low):
+            continue
+        text = read(repo, rel)
+        if text is None:
+            continue
+        code = strip_comments(text, comment_kind(rel))
+        for m in SWITCH_RE.finditer(code):
+            bad.append(rel + ': ' + m.group(0).strip())
+    for rel in walk(repo, 'live'):
+        if rel.lower().endswith('.js') and not rel.lower().endswith('.md'):
             text = read(repo, rel)
             if text is None:
                 continue
-            code = strip_comments(text, comment_kind(rel))
-            for m in SWITCH_RE.finditer(code):
-                bad.append(rel + ': ' + m.group(0).strip())
-    cfg = read(repo, 'live/core/config.js')
-    if cfg is not None:
-        for m in UI_SWITCH_RE.finditer(strip_comments(cfg, 'js')):
-            if m.group(1) != 'false':
-                bad.append('live/core/config.js: wedstrijd: ' + m.group(1) + ' (moet false zijn)')
+            for m in UI_SWITCH_RE.finditer(strip_comments(text, 'js')):
+                # the UI switch lives in live/core/config.js (and any other config*.js there); other files may use the word
+                if os.path.basename(rel).lower().startswith('config') and m.group(1) != 'false':
+                    bad.append(rel + ': wedstrijd: ' + m.group(1) + ' (moet false zijn)')
     if bad:
         return 'FOUT', ['schakelaar standaard aan:'] + bad
-    return 'in orde', 'LIVE_AAN, OPENBAAR en wedstrijd (live/core/config.js) staan uit'
+    return 'in orde', 'LIVE_AAN, OPENBAAR en wedstrijd (live/**/config*.js) staan uit'
+
+
+def never_contest(slug):
+    return isinstance(slug, str) and slug.strip().strip('/').lower() in NEVER_CONTEST
+
+
+def flagged(node, rel, bad):
+    """Walk any JSON value: every object with a slug of route-18 or verzekerd must not carry a truthy wedstrijd."""
+    if isinstance(node, dict):
+        if never_contest(node.get('slug')) and node.get('wedstrijd') not in (None, False, 0, '', 'false', 'uit'):
+            bad.append(rel + ': ' + node['slug'] + ' heeft wedstrijd = ' + json.dumps(node.get('wedstrijd')))
+        for v in node.values():
+            flagged(v, rel, bad)
+    elif isinstance(node, list):
+        for v in node:
+            flagged(v, rel, bad)
 
 
 def rule4(repo, ctx):
     bad = []
-    for top in ('live', 'relay'):
-        for rel in walk(repo, top, skip_tests=False):
-            if not rel.endswith('.json') or '/node_modules/' in rel:
-                continue
-            try:
-                data = json.loads(read(repo, rel) or '')
-            except ValueError:
-                continue
-            lessons = data.get('lessons') if isinstance(data, dict) else None
-            for l in lessons if isinstance(lessons, list) else []:
-                if isinstance(l, dict) and l.get('slug') in NEVER_CONTEST and l.get('wedstrijd') not in (None, False, 0, '', 'false', 'uit'):
-                    bad.append(rel + ': ' + l['slug'] + ' heeft wedstrijd = ' + json.dumps(l.get('wedstrijd')))
+    files = [r for top in ('live', 'relay') for r in walk(repo, top)] + [c for c in CATALOGS if os.path.isfile(os.path.join(repo, c))]
+    for rel in sorted(set(files)):
+        if not rel.lower().endswith(('.json', '.jsonc')):
+            continue
+        try:
+            data = json.loads(read(repo, rel) or '')
+        except ValueError:
+            continue
+        flagged(data, rel, bad)
     if bad:
         return 'FOUT', ['Route 18 of Verzekerd met de wedstrijdvlag:'] + bad
     return 'in orde', 'route-18 en verzekerd zonder wedstrijdvlag'
@@ -228,16 +268,16 @@ def rule4(repo, ctx):
 
 def rule5(repo, ctx):
     bad = []
-    for rel in walk(repo, 'live', skip_tests=False):
-        if SW_NAME_RE.search(rel):
-            bad.append(rel + ': bestandsnaam van een service worker')
+    for rel in walk(repo, 'live'):
+        if SW_NAME_RE.search(rel[len('live/'):]):
+            bad.append(rel + ': naam van een service worker')
             continue
-        if rel.lower().endswith(SCAN_EXT):
-            text = read(repo, rel) or ''
-            m = SW_TEXT_RE.search(text)
-            if m:
-                line = text.count('\n', 0, m.start()) + 1
-                bad.append(rel + ':' + str(line) + ': ' + m.group(0))
+        if rel.lower().endswith('.md'):
+            continue
+        text = read(repo, rel)  # any text file, whatever its extension
+        m = SW_TEXT_RE.search(text) if text else None
+        if m:
+            bad.append(rel + ':' + str(text.count('\n', 0, m.start()) + 1) + ': ' + m.group(0))
     if bad:
         return 'FOUT', ['service worker in live/:'] + bad
     return 'in orde', 'geen service worker in live/'

@@ -215,3 +215,87 @@ test('pilotpoort: the real repository passes on the build branch', { skip }, () 
   const r = spawnSync('python3', [TOOL, '--repo', repoRoot, '--target', 'claude/wedstrijdmodus', '--head-ref', 'claude/wedstrijdmodus'], { encoding: 'utf8', env: ENV });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
+
+// ---- hardening: ways around the gate that a first version let through ----
+test('pilotpoort rule 1: a Live/ folder (case), and deploy configuration written as wrangler@4 deploy, pages deploy or a Cloudflare action', { skip }, () => {
+  withRepo(repo, (dir) => {
+    write(dir, 'Live/app.js', 'x'); commit(dir);
+    fails(gate(dir, { target: 'main', head: 'feature/x' }), 1, 'Live/app.js');
+  });
+  for (const run of ['npx wrangler@4 deploy', 'npx wrangler pages deploy ./out', 'npx wrangler versions upload', 'npm run deploy']) {
+    withRepo(repo, (dir) => {
+      write(dir, '.github/workflows/d.yml', 'jobs:\n  d:\n    steps:\n      - run: ' + run + '\n'); commit(dir);
+      fails(gate(dir, { target: 'main', head: 'feature/x' }), 1, '.github/workflows/d.yml');
+    });
+  }
+  withRepo(repo, (dir) => {
+    write(dir, '.github/workflows/d.yml', 'jobs:\n  d:\n    steps:\n      - uses: cloudflare/wrangler-action@v3\n'); commit(dir);
+    fails(gate(dir, { target: 'main', head: 'feature/x' }), 1, '.github/workflows/d.yml');
+  });
+});
+
+test('pilotpoort rule 2: a rename out of a lesson folder and a branch name in other case are still live work on protected paths', { skip }, () => {
+  withRepo(liveRepo, (dir) => {
+    sh(dir, 'mv', 'maandbudget/img/a.svg', 'live/a.svg'); commit(dir);
+    fails(gate(dir), 2, 'maandbudget/img/a.svg');
+  });
+  withRepo(repo, (dir) => {
+    write(dir, 'platform/x.js', 'x'); commit(dir);
+    fails(gate(dir, { target: 'main', head: 'Claude/Wedstrijdmodus-x', today: OPEN }), 2, 'platform/x.js');
+  });
+});
+
+test('pilotpoort rule 3: switches on in other forms, other files and test-named folders under live/', { skip }, () => {
+  const cases = [
+    ['relay/wrangler.toml', '[vars]\nOPENBAAR = yes\n'],
+    ['live/x.js', "env['LIVE_AAN'] = true;"],
+    ['live/x.js', 'var c = { LIVE_AAN: !0 };'],
+    ['live/tests/x.js', 'var c = { LIVE_AAN: true };'],
+    ['live/x.test.js', 'var c = { OPENBAAR: "aan" };'],
+    ['live/x.ts', 'const c = { LIVE_AAN: true }'],
+    ['wrangler.toml', '[vars]\nLIVE_AAN = "true"\n'],
+    ['relay/.dev.vars', 'OPENBAAR=aan\n'],
+    ['.env.production', 'LIVE_AAN=1\n'],
+    ['live/docent/config.js', 'window.E18P_CONFIG = { wedstrijd: true };']
+  ];
+  for (const [file, text] of cases) {
+    withRepo(liveRepo, (dir) => {
+      write(dir, file, text); commit(dir);
+      fails(gate(dir), 3, file.split('/').pop());
+    });
+  }
+  // fixtures of the relay tests and Markdown stay allowed
+  withRepo(liveRepo, (dir) => {
+    write(dir, 'relay/test/y.mjs', "const env = { LIVE_AAN: true, OPENBAAR: 'aan' };"); commit(dir);
+    assert.equal(gate(dir).status, 0);
+  });
+});
+
+test('pilotpoort rule 4: the root catalogs and nested or oddly written slugs count too', { skip }, () => {
+  withRepo(liveRepo, (dir) => {
+    write(dir, 'lessons.json', JSON.stringify({ lessons: [{ slug: 'route-18', wedstrijd: true }] })); commit(dir);
+    fails(gate(dir), 4, 'lessons.json');
+  });
+  withRepo(liveRepo, (dir) => {
+    write(dir, 'live/more.json', JSON.stringify({ groups: [{ items: [{ slug: 'Verzekerd/', wedstrijd: 'ja' }] }] })); commit(dir);
+    fails(gate(dir), 4, 'live/more.json');
+  });
+});
+
+test('pilotpoort rule 5: a service worker under another name, in another folder or another file type fails; switch.js does not', { skip }, () => {
+  const cases = [
+    ['live/sw/index.js', 'x'], ['live/service-worker.js', 'x'], ['live/workbox-1.js', 'x'], ['live/sw2.mjs', 'x'],
+    ['live/speel/boot.js', "navigator['service'+'Worker'].register('/x.js')"], ['live/speel/boot.ts', 'navigator.serviceWorker.register("x")'],
+    ['live/speel/a.svg', '<svg><script>navigator.serviceWorker.register("x")</script></svg>'], ['live/tests/boot.js', 'navigator.serviceWorker.register("x")']
+  ];
+  for (const [file, text] of cases) {
+    withRepo(liveRepo, (dir) => {
+      write(dir, file, text); commit(dir);
+      fails(gate(dir), 5, file);
+    });
+  }
+  withRepo(liveRepo, (dir) => {
+    write(dir, 'live/speel/switch.js', 'var x = 1;'); commit(dir);
+    assert.equal(gate(dir).status, 0);
+  });
+});
