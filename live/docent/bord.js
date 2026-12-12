@@ -34,7 +34,7 @@
   }
   function placesHtml(top, mark, cls) {
     return '<ol class="' + cls + '">' + top.places.map(function (g) {
-      return '<li class="p' + g.place + '" data-place="' + g.place + '"><span class="b-place">' + g.place + 'e<span class="sr"> plek</span></span>' + teamsHtml(g, mark) +
+      return '<li class="p' + g.place + (g.teams.length > 2 ? ' is-many' : '') + '" data-place="' + g.place + '"><span class="b-place">' + g.place + 'e<span class="sr"> plek</span></span>' + teamsHtml(g, mark) +
         '<span class="b-care"><small>zorgscore</small> <b>' + g.care + '</b></span></li>';
     }).join('') + '</ol>' + (top.more ? '<p class="b-more">en nog ' + top.more + (top.more === 1 ? ' team' : ' teams') + '</p>' : '');
   }

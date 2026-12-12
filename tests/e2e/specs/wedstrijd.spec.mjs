@@ -266,18 +266,20 @@ test('wedstrijd with 15 teams: class goal within 2 s, top 3 with one click, Bord
 });
 
 // BO1 test: 5 and 20 bots; in no board state a team name outside the top 3; readable at 1280x720, 1024x768 and 1920x1080.
-for (const n of [5, 20]) {
-  test(`board with ${n} bot teams: every view at three screen sizes, never a name outside the top 3`, async ({ page, relay }) => {
+for (const n of [5, 20, 'gelijk']) {
+  test(`board with ${n === 'gelijk' ? '8 bot teams, 6 of them sharing 1e,' : n + ' bot teams:'} every view at three screen sizes, never a name outside the top 3`, async ({ page, relay }) => {
     test.setTimeout(90000);
     // This test is about the layout at each screen size. Without fullscreen the viewport can be set between the views (Firefox
     // leaves fullscreen when the window changes size, which closed the board in CI); fullscreen itself is covered above.
     await page.addInitScript(() => { Element.prototype.requestFullscreen = undefined; });
     const code = await teacherWedstrijd(page, relay);
     const bots = [];
-    for (let i = 1; i <= n; i++) bots.push(await bot(relay.wsUrl, code, teamId(i)));
+    for (let i = 1; i <= (n === 'gelijk' ? 8 : n); i++) bots.push(await bot(relay.wsUrl, code, teamId(i)));
     await page.locator('#btnStart').click();
-    const run = play(bots, L, code, 4);
-    await run.done;
+    if (n === 'gelijk') { // the most names a place can show: 6 teams with the same care score, then "en nog 1 team"
+      bots.forEach((b, i) => b.events([ev(L, code, b.team, 'answer', { room: R[0].id, q: R[0].questions[0], first: i < 7, tries: i < 7 ? 1 : 2, right: true }), ev(L, code, b.team, 'room', { room: R[0].id })]));
+      await expect.poll(() => relay.exportClass(code).teams.filter((t) => t.roomsDone.length).length).toBe(8);
+    } else await play(bots, L, code, 4).done;
     for (const size of [{ width: 1920, height: 1080 }, { width: 1280, height: 720 }, { width: 1024, height: 768 }]) {
       await page.setViewportSize(size); // not while the board is in fullscreen
       await page.locator('#btnProjector').click();
@@ -290,6 +292,10 @@ for (const n of [5, 20]) {
       await page.locator('#pjView [data-vorm="race"]').click();
       await expect(page.locator('#board .b-top-list > li').first()).toBeVisible();
       await neverABottom(page, relay, code);
+      if (n === 'gelijk') {
+        await expect(page.locator('#board .b-top-list > li.p1 .b-names > li')).toHaveCount(6);
+        await expect(page.locator('#board .b-more')).toHaveText('en nog 1 team');
+      }
       expect(await fits(), 'the race view fits the screen').toBe(true);
       // the important text is at least about 3 percent of the screen height (BO4)
       const fs = await page.locator('#board .b-goal-text').evaluate((e) => parseFloat(getComputedStyle(e).fontSize));

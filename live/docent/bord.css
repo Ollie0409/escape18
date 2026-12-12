@@ -51,6 +51,10 @@
 .b-goal-bar span{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--teal) 0 14px,#0a8a83 14px 22px);border-right:3px solid var(--ink)}
 .b-goal.is-reached{border-color:var(--ink)}
 .b-klasdoel .b-goal-text{font-size:clamp(34px,9vh,120px)}
+/* Race view: a smaller head, so the top 3 has room */
+.b-top3 .b-time{font-size:clamp(36px,7vh,90px)}
+.b-top3 .b-goal-text{font-size:clamp(24px,5vh,64px)}
+.b-top3 .b-goal-bar{height:clamp(18px,3.5vh,44px)}
 .b-klasdoel .b-goal-bar{height:clamp(30px,8vh,96px)}
 /* Class goal view: the goal fills the board, the time and the score rule below it */
 .b-main.b-klasdoel{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"pause pause" "goal goal" "clock rule";gap:clamp(12px,2.4vh,30px) clamp(14px,3vw,48px)}
@@ -65,7 +69,11 @@
 
 /* Top 3 on care score: places with their teams; ties share a place */
 .b-top{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1;min-height:0}
-.b-top-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);align-items:stretch}
+.b-top-list{list-style:none;margin:0;padding:0;display:flex;gap:clamp(8px,1.2vw,18px);align-items:stretch}
+/* A place shared by many teams gets more width and its names in two columns, so 6 names fit at 1024x768 (e2e). */
+.b-top-list>li,.podium>li{flex:1 1 0}
+.b-top-list>li.is-many,.podium>li.is-many{flex:2 1 0}
+.is-many .b-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
 .b-top-list>li,.podium>li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"place care" "names names";align-content:start;gap:8px 14px;
   background:var(--panel);border:3px solid var(--line);border-radius:var(--radius);padding:clamp(8px,1.4vh,16px) clamp(10px,1vw,18px);min-width:0}
 .b-top-list>li.p1,.podium>li.p1{border-color:var(--ink);background:var(--sun);color:var(--sun-ink)}
@@ -86,7 +94,7 @@
 /* End: podium (race, at most 20 s), then the class result */
 .b-end{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(10px,2vh,24px)}
 .b-end-title{font:800 clamp(30px,6vh,72px)/1.05 var(--display);text-align:center}
-.podium{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,24px);width:min(100%,1500px)}
+.podium{list-style:none;margin:0 auto;padding:0;display:flex;gap:clamp(10px,1.5vw,24px);width:min(100%,1500px)}
 .b-result{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vh,28px);text-align:center;margin:auto 0}
 .b-result-big{font:800 clamp(34px,8vh,100px)/1.1 var(--display);max-width:20ch}
 .b-result-goal{display:inline-flex;align-items:center;gap:.4em;font:800 clamp(22px,4vh,48px)/1.2 var(--display)}
@@ -94,7 +102,7 @@
 
 @media (max-width:820px){
   .b-head{grid-template-columns:1fr}
-  .b-top-list,.podium{grid-template-columns:1fr}
+  .b-top-list,.podium{flex-direction:column}
 }
 @media (forced-colors: active){
   .b-goal-bar span{background:CanvasText}
