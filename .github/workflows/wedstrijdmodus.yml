@@ -79,7 +79,7 @@ jobs:
       - name: npm ci
         working-directory: relay
         run: npm ci
-      - name: S1 (PLAN v3 4.3: no timers or waiting promises in relay/src)
+      - name: 'S1 (PLAN v3 4.3): no timers or waiting promises in relay/src'
         working-directory: relay
         run: npm run s1
       - name: Syntax check (relay and live/)
