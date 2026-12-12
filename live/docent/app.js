@@ -1012,6 +1012,7 @@
       var att = qs.get('attach'), key = qs.get('key');
       if (att && key) {
         S.attached = true; S.code = String(att).toUpperCase(); S.key = key;
+        try { qs.delete('key'); var rest = qs.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) { /* the key stays in the address bar of this old browser */ } // DO16: no key in the address bar or history
         S.lesson = lessonBySlug(qs.get('les')) || null;
         enterLive();
         return;
