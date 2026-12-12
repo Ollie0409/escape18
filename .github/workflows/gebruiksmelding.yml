@@ -1,0 +1,63 @@
+# Usage warning for the live mode relay (PLAN v3 VE10, F6): reads the usage TOTALS of the Cloudflare account and opens an issue at
+# 50 and 80 percent of a daily limit of the free plan (or above an estimated 10 dollars a month on Workers Paid).
+# DISABLED ON PURPOSE: there is no Cloudflare account yet. Only the manual trigger is on, and without the repository secrets
+# CF_API_TOKEN and CF_ACCOUNT_ID the job ends successfully without doing anything. To switch it on after the account exists:
+# add the two secrets (see relay/README.md, "Gebruiksmelding") and remove the comment marks from the schedule below.
+# The token needs ONE permission: Account Analytics: Read, for this one account. Nothing else, and no write rights.
+name: gebruiksmelding
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: 'Cloudflare plan: gratis or betaald (Workers Paid)'
+        default: gratis
+        type: choice
+        options: [gratis, betaald]
+  # Not active yet. School days, every hour from 07.00 to 16.00 Dutch time in winter (06 to 15 UTC); in summer time the hours are one later.
+  # schedule:
+  #   - cron: '7 6-15 * * 1-5'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: gebruiksmelding
+  cancel-in-progress: false
+
+jobs:
+  melding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Never in forks.
+    if: github.event.repository.fork == false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the usage totals
+        id: gebruik
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          PLAN: ${{ inputs.plan || 'gratis' }}
+        run: node relay/gebruiksmelding.mjs --uit "$RUNNER_TEMP/melding.md"
+      - name: Open an issue for the team (once per level per day)
+        if: steps.gebruik.outputs.niveau != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NIVEAU: ${{ steps.gebruik.outputs.niveau }}
+          DATUM: ${{ steps.gebruik.outputs.datum }}
+        run: |
+          title="Live-modus gebruik: niveau ${NIVEAU} op ${DATUM}"
+          open=$(gh api "repos/${GITHUB_REPOSITORY}/issues?state=open&per_page=100" --jq "[.[] | select(.title == \"${title}\")] | length")
+          if [ "$open" = "0" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="$title" -F body=@"$RUNNER_TEMP/melding.md" > /dev/null
+            echo "Issue opened: $title"
+          else
+            echo "Issue already open: $title"
+          fi

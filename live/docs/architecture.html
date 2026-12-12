@@ -38,8 +38,8 @@ names, cookies or free text.</p>
   RS[(Optional research log: Apps Script + Sheet)]
   ST --&gt;|HTML, JS, lessons| SH
   ST --&gt; TD
-  SH &lt;--&gt;|WebSocket frames, or long-polling /api/poll| RL
-  TD &lt;--&gt;|WebSocket or long-polling + POST /api/class| RL
+  SH &lt;--&gt;|WebSocket frames, or short requests (POST /zend, GET /stand)| RL
+  TD &lt;--&gt;|WebSocket or short requests + POST /api/klas| RL
   BR -.only if teacher ticks research.-&gt; RS</code></pre>
 <h2 id="2-data-flow-per-lesson">2. Data flow per lesson</h2>
 <table>
@@ -62,15 +62,14 @@ names, cookies or free text.</p>
 </tr>
 <tr class="even">
 <td>Pupil joins</td>
-<td>class code, random team id (10 chars); in wedstrijd an optional name switch as an index (<code>{t:'name', i}</code>)</td>
-<td>Pupil to relay (WebSocket or long-polling)</td>
+<td>class code, random team id (10 chars); no name choice (the relay assigns one from the fixed list)</td>
+<td>Pupil to relay (WebSocket or short requests)</td>
 <td>team id, number, colour, auto label "Team 3 Blauw"; in wedstrijd a name index into the fixed list of 40 names</td>
 <td>Same as class</td>
 </tr>
 <tr class="odd">
 <td>Play</td>
-<td>batches of engine events (answers, rooms, hints, check scores,
-feedback 1-5), no text</td>
+<td>batches of engine events (answers, rooms, hints), no text. Check scores and 1-5 ratings are dropped on the device and again by the relay (F6)</td>
 <td>Pupil to relay, relay to teacher</td>
 <td>Per-team counters only (TeamState), not the raw frames. For the score also, per question, whether the first answer was right and with a hint (0, 1 or 2). The chosen option, seconds per question and the engine session id are dropped</td>
 <td>Same as class</td>

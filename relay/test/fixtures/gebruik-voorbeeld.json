@@ -1,0 +1,12 @@
+{
+  "dag": { "data": { "viewer": { "accounts": [ {
+    "doVerzoeken": [ { "sum": { "requests": 52300 } } ],
+    "doPeriodiek": [ { "sum": { "duration": 1450.5, "rowsRead": 310000, "rowsWritten": 41200 } } ],
+    "workers": [ { "sum": { "requests": 18400 } } ]
+  } ] } }, "errors": null },
+  "maand": { "data": { "viewer": { "accounts": [ {
+    "doVerzoeken": [ { "sum": { "requests": 900000 } } ],
+    "doPeriodiek": [ { "sum": { "duration": 150000, "rowsRead": 9000000, "rowsWritten": 30000000 } } ],
+    "workers": [ { "sum": { "requests": 4000000 } } ]
+  } ] } }, "errors": null }
+}

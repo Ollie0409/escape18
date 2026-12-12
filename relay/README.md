@@ -68,8 +68,22 @@ De bench faalt als hij boven 5.2 of de VE9-poort uitkomt, of als het object niet
 
 - Het beheerobject telt nieuwe klassen per UTC-dag: 60 op het gratis plan, 600 op Workers Paid (`PLAN` in `wrangler.toml`). Bij het plafond gaat de knop voor nieuwe klassen vanzelf uit tot 00.00 uur UTC; lopende klassen spelen door. De docent ziet: "De live-modus is vandaag vol. Speel de les gewoon of gebruik de bordroute."
 - De noodknop kan ook uit met `NIEUWE_KLASSEN = "uit"` (bij deploy) of met `POST /api/beheer`.
-- Bij 50 en 80 procent van het plafond (of van een daglimiet van het gratis plan, gerekend met de gemeten kosten per klas) gaat er één melding per niveau per dag. Nu wordt die melding alleen in het beheerobject vastgelegd en via `GET /api/status` getoond; de GitHub Action die het team waarschuwt, komt in F6.
+- Bij 50 en 80 procent van het plafond (of van een daglimiet van het gratis plan, gerekend met de gemeten kosten per klas) gaat er één melding per niveau per dag. Nu wordt die melding alleen in het beheerobject vastgelegd en via `GET /api/status` getoond; de GitHub Action die het team waarschuwt staat klaar maar uit (zie "Gebruiksmelding" hieronder).
 - Het beheerobject bewaart alleen tellingen, en alleen van vandaag en gisteren.
+
+## Gebruiksmelding (VE10, F6): staat klaar, staat uit
+
+`gebruiksmelding.mjs` en `.github/workflows/gebruiksmelding.yml` waarschuwen het team vóórdat een daglimiet van het gratis plan vol is: een issue bij 50 procent en bij 80 procent van een van de daglimieten (Durable Object-verzoeken, duur, geschreven en gelezen rijen, Workers-verzoeken; per UTC-dag voor het hele account). Op Workers Paid vraagt hij in plaats daarvan of de geschatte maandrekening boven 10 dollar komt. Hij leest alleen totalen van het account; er zit geen klas- of leerlinggegeven in.
+
+Nu doet hij niets: er is nog geen Cloudflare-account, de workflow draait alleen met de hand (`workflow_dispatch`) en eindigt zonder geheimen meteen goed zonder iets te doen. Een test (`test/gebruiksmelding.test.mjs`) draait hem tegen een vast voorbeeldantwoord.
+
+**Wat Olivier doet, pas als het account er is (zie ook draaiboek A3):**
+
+1. Cloudflare-dashboard, My Profile, API Tokens, Create Token, Create Custom Token. Naam bijvoorbeeld `escape18-gebruik-lezen`.
+2. Rechten: precies één rij, **Account, Account Analytics, Read**. Geen Edit, geen Workers-rechten, geen zone-rechten. Account Resources: alleen dit ene account. Eventueel een eindatum en een IP-beperking (de runners van GitHub wisselen, dus laat IP leeg).
+3. GitHub, Settings, Secrets and variables, Actions, New repository secret: `CF_API_TOKEN` (de token) en `CF_ACCOUNT_ID` (het account-id uit het dashboard, rechts op de overzichtspagina). Plak de token nooit in een chat.
+4. Draai de workflow eenmaal met de hand (Actions, gebruiksmelding, Run workflow). Staat er een fout over een onbekend veld, dan hebben de datasets van Cloudflare een andere naam: laat Claude `query()` in `gebruiksmelding.mjs` aanpassen. Een lege dag geeft "Geen melding."
+5. Haal in de workflow de commentaartekens weg bij `schedule:` (op schooldagen elk uur van 06 tot en met 15 uur UTC, dus 07 tot 16 uur in de winter). Na de overstap naar Workers Paid: zet bij de run `plan` op `betaald`, of zet `PLAN` in de workflow vast.
 
 ## Lokaal draaien
 
@@ -104,7 +118,7 @@ npm run capaciteit  # de capaciteitspoort (ongeveer 3 minuten)
 - `test/worker.test.mjs`: `src/worker.js` in workerd: klasverloop, herstel, terugval, controletekens, rate-limitbinding, overspoelen, pilotslot, beheer.
 - `test/dev-server.test.mjs`: dezelfde scenario's tegen de dev-server (slapend), plus statische bestanden.
 - `test/f4.test.mjs`: de deploybundel (lessen, byte voor byte, nooit Route 18 of Verzekerd, pilotpoort regel 6), de korte link, dezelfde oorsprong, de helpers van de bordroute en een scan van `live/` op camera, sensoren en localStorage.
-- `test/shared.test.mjs`, `test/beheer.test.mjs`: routes, codes, hashes, pilotslot, Nederlandse datum, plafond en meldingen, de S1-check.
+- `test/gebruiksmelding.test.mjs`: de gebruiksmelding tegen een vast voorbeeldantwoord; `test/fuzz.test.mjs`: fuzztest van het protocol (zaad vast, `E18_FUZZ_SEED` om verder te zoeken); `test/shared.test.mjs`, `test/beheer.test.mjs`: routes, codes, hashes, pilotslot, Nederlandse datum, plafond en meldingen, de S1-check.
 - `test/relay-core.test.mjs`, `test/wedstrijd.test.mjs`, `test/score.test.mjs`, `test/resultcode.test.mjs`, `test/board.test.mjs`: spelregels, klasmodus, namen, score en resultaatcodes.
 
 ## Deploybundel (F4)

@@ -225,13 +225,16 @@
 
     function applyEvent(C, T, ev, t) {
       var d = ev.data, rooms = roomsOf(C.cls.lesson) || [];
+      // F6b (fuzz): a room id is any valid id, so only rooms of the lesson may add to a team's state (without a room list: at most 50).
+      // Otherwise a pupil client could make roomsDone and perRoom grow without end.
+      var roomOk = function (r) { return rooms.length ? rooms.indexOf(r) >= 0 : (T.roomsDone.length < 50 && Object.keys(T.perRoom || {}).length < 50); };
       switch (ev.type) {
         case 'start': T.room = rooms.length ? rooms[0] : null; break;
         case 'answer':
           T.answers.n++; if (d.first) T.answers.firstRight++; if (d.hint) T.answers.hints++; T.answers.tries += d.tries || 1;
           if (d.first && d.hint) T.answers.firstHint = (T.answers.firstHint || 0) + 1;
-          if (d.room && T.roomsDone.indexOf(d.room) < 0) T.room = d.room;
-          if (d.room) { // per room, for the hardest room by first-try %
+          if (d.room && T.roomsDone.indexOf(d.room) < 0 && roomOk(d.room)) T.room = d.room;
+          if (d.room && roomOk(d.room)) { // per room, for the hardest room by first-try %
             var pr = T.perRoom || (T.perRoom = {}), R = pr[d.room] || (pr[d.room] = { n: 0, firstRight: 0, hints: 0 });
             R.n++; if (d.first) R.firstRight++; if (d.hint) R.hints++;
             if (d.first && d.hint) R.firstHint = (R.firstHint || 0) + 1;
@@ -247,6 +250,7 @@
           }
           break;
         case 'room': {
+          if (!roomOk(d.room)) return false;
           if (T.roomsDone.indexOf(d.room) < 0) T.roomsDone.push(d.room);
           var next = null, i = rooms.indexOf(d.room);
           for (var j = (i < 0 ? 0 : i + 1); j < rooms.length; j++) if (T.roomsDone.indexOf(rooms[j]) < 0) { next = rooms[j]; break; }
