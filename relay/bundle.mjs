@@ -8,7 +8,8 @@
                             blob, so it is byte-identical to main whatever the working tree holds
      <out>/config.js        the root config.js from the same ref: the lessons load it and it recognises the shell only on the
                             same origin, which is why lessons and shell share one domain
-     <out>/_headers         response headers for Workers static assets (nosniff, no referrer, no camera or sensors)
+     <out>/_headers         response headers for Workers static assets (nosniff, no referrer, no camera or sensors; per
+                            lesson folder connect-src 'self', so a lesson never reaches Google, PLAN v3 DM3)
    and <out>/../bundel.json (not served): ref, commit, lessons, file count and bytes.
    Lessons: by default those with the wedstrijd flag in live/catalog.json (PLAN v3 4.1); --lessen alle takes every lesson of the
    live catalog. Route 18 and Verzekerd are never in a bundle (PLAN v3 0.1 punt 8), whatever the option.
@@ -33,6 +34,12 @@ export const HEADERS = [
   '  Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), usb=()',
   ''
 ].join('\n');
+// PLAN v3 DM3: a lesson in the bundle never reaches Google. The lesson copy stays byte-identical to main (its own CSP names the
+// Apps Script origin for the normal site), so the bundle adds a second policy per lesson folder: the browser enforces both,
+// and connect-src 'self' leaves only this domain. The shell never sends r=1, so the lesson bridge sends nothing anyway.
+export function headersFor(slugs) {
+  return HEADERS + slugs.map((s) => ['/' + s + '/*', "  Content-Security-Policy: connect-src 'self'; form-action 'none'", ''].join('\n')).join('');
+}
 const SKIP_LIVE = ['sim']; // live/sim/ is the bot simulation for Node, never served
 const SKIP_LIVE_FILES = ['docs/architecture.html']; // internal notes (what Olivier must do, paths of platform/), never served
 
@@ -141,7 +148,7 @@ export function buildBundle(opts) {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, blobs.get(f.sha));
   }
-  fs.writeFileSync(path.join(out, '_headers'), HEADERS);
+  fs.writeFileSync(path.join(out, '_headers'), headersFor(slugs));
   const size = walkFiles(out);
   const summary = { ref, commit, lessons: slugs, lessonFiles: files.length - 1, files: size.n, bytes: size.bytes, out: path.relative(REPO, out) };
   fs.writeFileSync(path.join(path.dirname(out), 'bundel.json'), JSON.stringify(summary, null, 2) + '\n');

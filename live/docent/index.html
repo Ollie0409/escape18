@@ -40,17 +40,12 @@
       </div>
 
       <div class="card flat options">
-        <label class="check" for="optResearch">
-          <input type="checkbox" id="optResearch">
-          <span><b>Resultaten zonder namen delen met Escape 18 om de lessen te verbeteren</b><br>
-          <span class="hint">Staat standaard uit. Als je dit aanzet, stuurt de les alleen antwoorden en tijden zonder namen naar het onderzoeksbestand van Escape 18. Zo worden de lessen beter.</span></span>
-        </label>
         <details class="privacy">
           <summary>Wat gebeurt er met de gegevens?</summary>
           <div class="stack small">
             <p>Er zijn geen accounts, geen namen en geen vrije tekst. <span id="privTeams">Teams heten Team 1, Team 2 en zo verder, met een kleur.</span></p>
-            <p>Zodra live meekijken aanstaat, staat de klas alleen tijdelijk op de server. Na het afronden van de les wordt alles na 10 minuten gewist, en uiterlijk na 12 uur.</p>
-            <p>Er worden geen cookies, geen IP-adressen en geen apparaatgegevens bewaard.</p>
+            <p>Tijdens de les staan de lesgegevens bij Cloudflare, opgeslagen in de EU. 10 minuten na het einde wissen we alles, of meteen met Nu wissen. Sluit niemand de les af? Dan wissen we alles na 12 uur. Daarna blijven alleen anonieme tellingen per week, als het tellen aanstaat.</p>
+            <p>Wij vragen en bewaren geen namen of andere gegevens waarmee wij een leerling kunnen herkennen. Er zijn geen cookies.</p>
             <p><a href="../docs/privacy.html">Lees de volledige privacynotitie voor scholen</a></p>
           </div>
         </details>
@@ -127,6 +122,12 @@
           <div class="choice-list">
             <label class="check"><input type="radio" name="suMax" value="20" checked><span><b>Tot 20 teams</b></span></label>
             <label class="check"><input type="radio" name="suMax" value="30"><span><b>Tot 30 teams</b> <span class="hint">Voor een grote klas of twee klassen samen.</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice" data-route="apparaten">
+          <legend>Tellen voor lesverbetering</legend>
+          <div class="choice-list">
+            <label class="check" for="suTellen"><input type="checkbox" id="suTellen" checked><span><b>Tel deze les mee</b> <span class="hint" id="suTellenHint">Na de les bewaren we alleen anonieme tellingen per week, zonder klascode, teamnamen, school of tijdstip. We gebruiken ze om de lessen te verbeteren.</span></span></label>
           </div>
         </fieldset>
         <div class="field" id="suProefWrap" hidden>

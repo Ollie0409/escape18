@@ -2,7 +2,7 @@
 #
 # Small and modular on purpose: every job stands alone (checkout, one runtime, one command), so each can later move as one
 # job or step into the shared workflow of the repo (make.py check, node tests, a Playwright subset; no secrets, no deploy).
-# Jobs: padbewaker (protected paths), pilotpoort (the six rules of 4.8, rule 6 on a freshly built deploy bundle), relay (S1 check, syntax check, node:test, the local
+# Jobs: padbewaker (protected paths), pilotpoort (the rules of 4.8 plus rule 7 for DM3; rules 6 and 7 on a freshly built deploy bundle), relay (S1 check, syntax check, node:test, the local
 # capacity gate of VE9 in workerd), e2e-live (the live specs in Chromium, Firefox and WebKit).
 name: wedstrijdmodus
 

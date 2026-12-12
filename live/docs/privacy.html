@@ -1,277 +1,105 @@
-<!DOCTYPE html><!-- Origin: platform/docs/privacy.html on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main. --><html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Escape
-18: privacy voor
-scholen</title><link rel="stylesheet" href="doc.css"></head><body><main><a class="back" href="../index.html">Terug naar Escape 18</a>
-<h1 id="escape-18-platform-privacynotitie-voor-scholen-dpia-lite">Escape
-18 platform: privacynotitie voor scholen (DPIA-lite)</h1>
-<p>Voor de privacy-coördinator of FG van een school en voor docenten.
-Versie: 1 december 2026. Dit is een prototype-notitie, geen juridisch
-advies.</p>
-<!-- CONCEPT: paragraaf 8 (wedstrijdmodus en live verbinding) wacht op akkoord van Olivier. -->
-<p class="concept"><strong>Concept, wacht op akkoord van Olivier:</strong> <a href="#8-wedstrijdmodus-en-live-verbinding">paragraaf 8 over de wedstrijdmodus en de live verbinding</a> is nieuw en nog niet goedgekeurd.</p>
-<h2 id="1-samenvatting">1. Samenvatting</h2>
-<ol type="1">
-<li>Escape 18 geeft gratis klassenlessen voor leerlingen van 16 tot 18
-jaar (havo, vwo, mbo), gegeven door de eigen docent.</li>
-<li>Er zijn geen accounts en geen namen. Leerlingen typen soms zelf tekst (als-dan-plan); die blijft op hun scherm en wordt nooit verstuurd. Teams krijgen een automatisch label, zoals "Team 3
-Oranje".</li>
-<li>Er is nog geen live relay. De tabel hieronder beschrijft het ontwerp; zolang de relay niet aanstaat, gaat er geen live voortgang naar een server.</li>
-<li>Antwoorden zonder namen (Google Sheet) gaan alleen naar Escape 18 als de docent dat
-zelf aanzet. Standaard staat dit uit. Google zet het tijdstip van ontvangst erbij.</li>
-<li>IP-adressen worden technisch verwerkt door de hostingpartijen.
-Escape 18 bewaart ze niet. Escape 18 schat het risico laag en een volledige
-DPIA niet nodig.</li>
-</ol>
-<h2 id="2-welke-gegevens-wel-en-niet">2. Welke gegevens wel en niet</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Gegeven</th>
-<th>Waar</th>
-<th>Hoe lang</th>
-<th>Waarom</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Klascode (5 tekens), geldt één les</td>
-<td>Relay-geheugen; docent- en leerlingscherm</td>
-<td>Tot 10 min na einde les, uiterlijk 12 uur</td>
-<td>Leerlingen laten aansluiten</td>
-</tr>
-<tr class="even">
-<td>Teamlabel (Team 3 Oranje) en een willekeurige team-id</td>
-<td>Relay-geheugen; sessionStorage in de browser van het apparaat</td>
-<td>Zelfde als klascode; browser wist bij sluiten tabblad</td>
-<td>Docent kan team herkennen; verder spelen na storing</td>
-</tr>
-<tr class="odd">
-<td>Voortgang: kamer, aantal antwoorden, hints, scores, tijd, 1 tot 5
-beoordeling</td>
-<td>Relay-geheugen</td>
-<td>Zelfde als klascode</td>
-<td>Live overzicht voor de docent</td>
-</tr>
-<tr class="even">
-<td>Resultaatcode voor offline gebruik (alleen getallen over
-voortgang)</td>
-<td>Scherm van leerling; docent typt in</td>
-<td>Niet opgeslagen op een server</td>
-<td>Werken zonder verbinding</td>
-</tr>
-<tr class="odd">
-<td>Optioneel onderzoekslogboek (zonder namen, met tijdstip van ontvangst, alleen na opt-in docent)</td>
-<td>Google Sheet in het gratis, persoonlijke Google-account van Olivier Runge (geen Google Workspace, dus geen verwerkersovereenkomst met Google)</td>
-<td>Uiterlijk 31 augustus 2027 (<a
-href="https://ollie0409.github.io/escape18/privacy.html">huidige
-privacypagina</a>)</td>
-<td>Lessen verbeteren</td>
-</tr>
-<tr class="even">
-<td>IP-adres, apparaat, browser</td>
-<td>Alleen bij hostingpartijen (GitHub, Cloudflare, bij opt-in ook
-Google)</td>
-<td>Volgens hun eigen beleid</td>
-<td>Technisch nodig om een pagina te laden of verbinding te openen</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Niet verwerkt door Escape 18:</strong> namen, e-mailadressen,
-accounts, cookies, analytics, tekst die leerlingen typen, IP-adressen,
-apparaatgegevens. Dit is de ontwerpregel in de specificatie van het
-platform. Het is een plan: het prototype is nog niet in gebruik.</p>
-<p><strong>IP-adressen, eerlijk gezegd.</strong> Elke website ziet het
-IP-adres van wie een pagina opent. GitHub Pages (statische bestanden) en
-Cloudflare (relay) ontvangen dat adres dus technisch. Escape 18 slaat het niet
-op en logt geen berichten. Wat die partijen zelf bewaren, valt onder
-hun beleid; dat is niet getoetst.</p>
-<p><strong>Is dit herleidbaar?</strong> Binnen één klas kan de docent
-een teamlabel koppelen aan een tweetal in de ruimte, dus klascode,
-teamlabel en tijdstip kunnen samen naar een persoon wijzen. Daarom
-behandelt Escape 18 de live gegevens voorzichtig als mogelijk
-persoonsgegevens in de zin van de <a
-href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679">AVG</a>
-(art. 4 lid 1: ook indirect identificeerbaar telt). Het risico is laag,
-want: de docent kent de leerlingen toch al en ziet alleen zijn eigen
-klas; de gegevens zijn alleen lesvoortgang; ze verdwijnen kort na de
-les; buiten de klas is de combinatie niet te koppelen aan een naam of
-school.</p>
-<h2 id="3-rollen">3. Rollen</h2>
-<p>Escape 18 (Olivier Runge) is zelfstandig verwerkingsverantwoordelijke voor het onderzoekslogboek (<a
-href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679">AVG</a> art. 4 lid 7): Escape 18 bepaalt doel, gegevens (zie tabel) en bewaartermijn (uiterlijk 31 augustus 2027). De school geeft geen opdracht en levert geen gegevens; de docent kiest alleen of de klas meedoet. GitHub en Google zien als host technisch het IP-adres. De Google Sheet staat in een gratis, persoonlijk Google-account; voor zo'n account sluit Google geen verwerkersovereenkomst en geldt de privacyverklaring van Google. Een verwerkersovereenkomst met de school is niet nodig (AVG art. 28 geldt alleen bij verwerking in opdracht) en het <a
-href="https://www.privacyconvenant.nl">Privacyconvenant</a> is niet van toepassing (art. 2 lid 3). Wil een school dat er niets gedeeld wordt? Kies Nee; de les werkt dan volledig. Er is nu geen live relay. Gaat die aan, dan beoordeelt Escape 18 de rol voor dat deel opnieuw.</p>
-<h2 id="4-dpia-lite">4. DPIA-lite</h2>
-<p><strong>Wanneer een volledige DPIA?</strong> Volgens <a
-href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679">art.
-35 AVG</a> bij een waarschijnlijk hoog risico. De Autoriteit
-Persoonsgegevens publiceerde een <a
-href="https://zoek.officielebekendmakingen.nl/stcrt-2019-64418.pdf">lijst
-met verplichte gevallen</a> (Staatscourant 2019), zoals grootschalige
-gezondheidsgegevens, locatiegegevens, camera's, en profilering waaronder
-het beoordelen van prestaties van leerlingen (zie ook <a
-href="https://www.dirkzwager.nl/kennis/artikelen/definitieve-nederlandse-lijst-verwerkingen-waarbij-dpia-gegevensbeschermingseffectbeoordeling-verplicht-is-gepubliceerd">samenvatting
-Dirkzwager</a>). Escape 18 verwerkt geen gezondheids-, locatie- of
-camerabeelden en maakt geen leerlingprofielen of beoordelingen met
-gevolgen. Leerlingen zijn wel een kwetsbare groep; dat telt mee, maar
-met korte bewaartermijn en zonder identiteit is een hoog risico niet
-waarschijnlijk. Dit is de inschatting van Escape 18, niet getoetst door de AP of een
-jurist. De AP-pagina zelf kon niet worden geopend; de lijst is gelezen via de
-Staatscourant en een samenvatting.</p>
-<table>
-<thead>
-<tr class="header">
-<th>Risico</th>
-<th>Kans</th>
-<th>Impact</th>
-<th>Maatregel</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Herleidbaarheid via teamlabel</td>
-<td>Middel (binnen klas)</td>
-<td>Laag</td>
-<td>Alleen voortgang; alleen docent van die klas ziet het; wissen binnen
-10 min na les</td>
-</tr>
-<tr class="even">
-<td>Onbedoeld typen van namen</td>
-<td>Zeer laag</td>
-<td>Laag</td>
-<td>Leerlingen typen soms zelf tekst (als-dan-plan); die blijft op hun scherm en wordt nooit verstuurd</td>
-</tr>
-<tr class="odd">
-<td>Doorgifte buiten de EER</td>
-<td>Middel</td>
-<td>Laag</td>
-<td>GitHub Pages (VS): alleen statische bestanden, geen leerlingdata.
-Cloudflare: opslag in jurisdictie EU (ingesteld in het ontwerp). Niet
-geverifieerd: edge-verwerking kan wereldwijd plaatsvinden, zodat
-IP-adressen buiten de EER kunnen langskomen. Dit is aangenomen, niet
-getest</td>
-</tr>
-<tr class="even">
-<td>Schoolnetwerk blokkeert verbinding</td>
-<td>Middel</td>
-<td>Geen privacy-impact</td>
-<td>Offline-modus met resultaatcode, zonder verbinding; papieren
-versie</td>
-</tr>
-<tr class="odd">
-<td>Datalek bij de relay</td>
-<td>Laag</td>
-<td>Laag</td>
-<td>Data minimaal en kortstondig; geen namen; geen opslag van berichten;
-klascode geldt één les</td>
-</tr>
-<tr class="even">
-<td>Onderzoekslogboek</td>
-<td>Laag</td>
-<td>Laag</td>
-<td>Opt-in per docent, standaard uit; zonder namen; bestaande whitelist in de
-Sheet; wissen uiterlijk 31 augustus 2027</td>
-</tr>
-</tbody>
-</table>
-<h2 id="5-rechten-van-betrokkenen">5. Rechten van betrokkenen</h2>
-<p>Inzage, correctie en verwijdering (<a
-href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679">art.
-15 tot 17 AVG</a>) werken lastig als er niets identificeerbaars is
-opgeslagen: Escape 18 kan niet zien wie bij een teamlabel hoort. <a
-href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679">Art.
-11 AVG</a> staat dit toe. Praktisch: live gegevens verdwijnen vanzelf na
-de les, en een docent kan de klas eerder beëindigen. Voor het
-onderzoekslogboek kan een docent vragen om verwijdering van een
-klascode; de leerling hoeft dan alleen de klascode te noemen. Verzoeken
-gaan via de school of direct naar het contactadres.</p>
-<h2 id="6-checklist-voor-de-school">6. Checklist voor de school</h2>
-<ol type="1">
-<li>Besluit of de school de les als verwerking via de docent registreert
-(verwerkingsregister).</li>
-<li>Er is geen verwerkersovereenkomst met Escape 18 nodig (zie 3). Wil de school niets laten delen, kies dan Nee.</li>
-<li>Laat de docent bewust kiezen voor wel of geen onderzoekslogboek;
-standaard is uit.</li>
-<li>Vertel leerlingen dat zij geen naam of persoonlijke gegevens hoeven
-in te vullen.</li>
-<li>Controleer of het schoolnetwerk de relay toelaat, of gebruik de
-offline-modus.</li>
-<li>Informeer leerlingen en ouders waar de school dat gebruikelijk
-vindt.</li>
-<li>Vraag Escape 18 om bevestiging van de actuele privacypagina voor
-gebruik.</li>
-</ol>
-<p><strong>Contact over privacy:</strong> Olivier Runge, <a
-href="mailto:olivierrunge@gmail.com">olivierrunge@gmail.com</a>. Algemeen projectadres (lessen, pilot): <a
-href="mailto:olivierrunge@gmail.com">olivierrunge@gmail.com</a>.</p>
-<h2 id="7-status">7. Status</h2>
-<p>Prototype, nog niet in gebruik genomen en door geen jurist
-beoordeeld. Besloten op 1 december 2026: Escape 18 is zelfstandig verwerkingsverantwoordelijke, sluit geen verwerkersovereenkomsten en treedt nu niet toe tot het Privacyconvenant (opnieuw bekijken als er een stichting met KvK is). Open punten: (a) hosting in EU en edge-gedrag
-van Cloudflare controleren als de relay aangaat; (b) juridische toets.</p>
-<!-- CONCEPT, wacht op akkoord van Olivier: paragraaf 8 (wedstrijdmodus en live verbinding). Geschreven in fase 4a op branch claude/wedstrijdmodus, 12 december 2026. Niet publiceren of aan scholen geven voor zijn akkoord. -->
-<h2 id="8-wedstrijdmodus-en-live-verbinding">8. Wedstrijdmodus en live verbinding</h2>
-<p class="concept"><strong>Concept, wacht op akkoord van Olivier.</strong> Deze paragraaf beschrijft wat de code op dit moment doet. De live verbinding staat nog niet online. Niets hiervan is nu in gebruik bij scholen. Nagelezen in de compliancetoets van 12 december 2026 (platform/docs/wedstrijdmodus/compliancetoets.md).</p>
-<h3 id="8-1-wat-is-het">8.1 Wat is het</h3>
-<p>In de wedstrijdmodus spelen tweetallen als team tegelijk dezelfde les. Op het digibord staat een scorebord: de timer, de kamers per team en de punten. Daarvoor sturen de schermen van de teams hun voortgang naar een kleine server, de relay. De relay geeft de stand door aan het scherm van de docent. Een gewone les gebruikt dezelfde relay voor live meekijken, zonder scorebord. In de wedstrijdmodus staat het onderzoekslogboek altijd uit: de relay zet het uit, ook als de docent het aanvinkt. Er gaat dan dus niets naar de Google Sheet.</p>
-<p>De leerlingen zijn meestal 15 tot 18 jaar, sommigen jonger dan 16. Ze zijn minderjarig. Daarom houdt de relay zo weinig mogelijk bij (zie 8.3) en verdwijnt alles kort na de les (zie 8.5).</p>
-<h3 id="8-2-waar">8.2 Waar staat het</h3>
+<!DOCTYPE html><!-- Live mode privacy page. Text: PLAN v3 6.2 (variant A, STATISCH_VIA = cloudflare), checked against the code by relay/test/f5.test.mjs (DM4). Replaces the copy of platform/docs/privacy.html (origin main f2da35f); platform/ stays as on main. -->
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Escape 18: privacy in de live-modus</title><link rel="stylesheet" href="doc.css"></head>
+<body><main data-statisch-via="cloudflare"><a class="back" href="../index.html">Terug naar de live-modus</a>
+<!-- CONCEPT: deze pagina wacht op akkoord van Olivier (PLAN v3 14 besluit 6) en op de juristvragen (6.6). Niet online zetten zonder dat akkoord. -->
+<p class="concept"><strong>Concept, wacht op akkoord.</strong> Deze tekst beschrijft wat de code nu doet. De live-modus staat nog niet online en wordt nog niet gebruikt door scholen. Vóór openbaar gebruik beantwoordt een jurist de vier vragen onderaan deze pagina.</p>
+
+<h1 id="privacy">Privacy in de live-modus</h1>
+<p>Kort gezegd: leerlingen maken geen account en typen geen naam. Tijdens de les bewaren we zo weinig mogelijk, opgeslagen in de EU. Na de les bewaren we alleen anonieme tellingen per week. Al het andere wissen we.</p>
+
+<h2 id="bedrijven">Welke bedrijven doen mee?</h2>
 <ul>
-<li>De relay draait bij Cloudflare: een Cloudflare Worker en per klas één Durable Object. Dat is een klein object met een eigen database, alleen voor die ene klas.</li>
-<li>De klasobjecten zijn ingesteld op de EU-jurisdictie. Cloudflare bewaart en verwerkt ze dan binnen de EU. Of dit op het gratis plan van Cloudflare werkt, is nog niet getest. Escape 18 controleert dat bij de eerste test, voordat een school de modus gebruikt. Werkt het niet, dan past Escape 18 deze tekst eerst aan.</li>
-<li>Een verbinding komt eerst binnen bij het netwerk van Cloudflare. Dat heeft datacentra over de hele wereld. Daar draait ook de Worker, die het verzoek doorstuurt naar het klasobject. Bij welk datacentrum een verbinding binnenkomt, legt Escape 18 niet vast. Dat kan ook buiten de EU zijn.</li>
-<li>Cloudflare is een Amerikaans bedrijf. Doorgifte buiten de EER is dus niet uit te sluiten. Hoe Cloudflare dat regelt (standaardcontractbepalingen in de verwerkersvoorwaarden, het EU-VS Data Privacy Framework), controleert Escape 18 voordat de relay online gaat.</li>
-<li>Cloudflare is verwerker: het bewaart en verwerkt de klas voor Escape 18. Welke verwerkersvoorwaarden van Cloudflare gelden voor een gratis account, controleert Escape 18 voordat de relay online gaat.</li>
+<li><strong>Cloudflare</strong> (een Amerikaans bedrijf). Cloudflare levert de pagina's van de live-modus en de lessen die u in de live-modus speelt. Cloudflare regelt ook de verbinding tussen de apparaten en bewaart de lesgegevens tijdens de les. Cloudflare doet dat voor ons.</li>
+<li><strong>GitHub</strong> (een Amerikaans bedrijf). GitHub host de gewone website van Escape 18. Opent u de live-modus via die website, dan laadt uw browser eerst een pagina van GitHub. Leerlingen die meedoen met de QR-code of de korte link, komen niet bij GitHub.</li>
+<li><strong>Google</strong> doet in de live-modus niet mee. Bij de gewone lessen kan een docent kiezen of de antwoorden zonder namen naar een Google Sheet van Escape 18 gaan. In de live-modus kan dat niet.</li>
+<li>Verder niemand: geen statistieken, geen advertenties, geen lettertypen of scripts van anderen.</li>
 </ul>
-<h3 id="8-3-wat-gaat-er-over-de-verbinding">8.3 Wat gaat er over de verbinding</h3>
+
+<h2 id="tijdens">Wat we tijdens de les gebruiken</h2>
+<ul>
+<li>Een klascode. Die maken wij. Er staat geen school of klas in.</li>
+<li>Teamnamen uit een vaste lijst, zoals "De Toeslagtijgers". Leerlingen kunnen nergens zelf tekst typen.</li>
+<li>Wat elk team in de les doet: welke kamer open is, welk antwoord het team kiest, hoe vaak het een vraag probeert, of het een hint gebruikt en hoeveel punten het heeft. Van het antwoord bewaren we per vraag alleen de eerste keuze, als code van de optie (bijvoorbeeld "b"), nooit getypte tekst. Hoe lang een team over een vraag doet, sturen we niet mee.</li>
+<li>Een willekeurige code op het apparaat van het team. Daarmee kan het team verder na herladen. Die code is weg als het tabblad sluit.</li>
+<li>Op het apparaat van de docent: de gekozen instellingen, een docentsleutel en een herstelcode. Met die sleutel kan alleen de docent de les bedienen. Ook die zijn weg als het tabblad sluit.</li>
+</ul>
+
+<h2 id="waar">Waar staan de gegevens?</h2>
+<p>De lesgegevens en de tellingen worden opgeslagen in de EU. Het verkeer loopt via het dichtstbijzijnde datacenter van Cloudflare. Welk datacenter dat is, kunnen wij niet vastleggen.</p>
+
+<h2 id="na-de-les">Wat we na de les bewaren</h2>
+<p>Alleen anonieme tellingen. Een telling is een getal: hoe vaak iets gebeurde in één les in één kalenderweek. Bijvoorbeeld: "In week 11 kozen bij vraag 4 van de les Maandbudget 23 teams eerst antwoord B." In een telling staat geen klascode, geen teamnaam, geen school, geen plaats, geen dag en geen tijdstip.</p>
+<p>We tellen alle live-lessen mee, behalve:</p>
+<ul>
+<li>lessen waarin de docent het tellen uitzette. Het tellen staat standaard aan. De docent kan het bij het klaarzetten met één klik uitzetten;</li>
+<li>lessen met minder dan <span data-telling="teams">5</span> teams;</li>
+<li>oefenlessen.</li>
+</ul>
+<p>In een rustige week kan een telling van één les uit één klas komen. Wij weten niet welke klas dat was. Daarom delen we buiten ons team alleen cijfers over minstens <span data-telling="export">5</span> lessen.</p>
+<p>We bewaren de tellingen <span data-telling="maanden">12</span> maanden. We gebruiken ze alleen om de lessen te verbeteren en te evalueren.</p>
+
+<h2 id="wanneer">Wanneer is "na de les"?</h2>
+<p>Als het spel eindigt, krijgt alleen het apparaat van de docent één keer de eindstand, voor de nabespreking. Die blijft in dat tabblad tot het sluit. <span data-telling="wissen">10</span> minuten na het einde wissen we alles bij Cloudflare, behalve de tellingen. De docent kan ook meteen op "Nu wissen" drukken. Sluit niemand de les af? Dan wissen we alles na <span data-telling="vangnet">12</span> uur.</p>
+
+<h2 id="bordroute">De bordroute</h2>
+<!-- Afwijking van PLAN v3 6.2 (letterlijk: "Aan het eind sturen we alleen de tellingen, als het tellen aanstaat."): de bordroute is één team, en DM5 telt alleen lessen met minstens 5 teams. De code stuurt dus niets; de tekst zegt dat. Ter beslissing bij het akkoord op deze tekst. -->
+<p>Speelt de klas samen op één computer aan het bord? Dan heeft die computer bij de start internet nodig. Tijdens en na het spel gaat er niets naar ons, ook geen tellingen: op het bord speelt de klas als één team, en we tellen alleen lessen met minstens 5 teams.</p>
+
+<h2 id="nooit">Wat we nooit vragen of bewaren</h2>
+<p>Wij vragen en bewaren geen namen of andere gegevens waarmee wij een leerling kunnen herkennen. Dus ook geen e-mailadressen, IP-adressen, gegevens over het apparaat, de plek waar iemand is of tekst die iemand typt.</p>
+
+<h2 id="misbruik">Misbruik voorkomen</h2>
+<p>Cloudflare telt kort hoe vaak één IP-adres een nieuwe les start. Zo kan niemand heel veel lessen tegelijk starten. Wij zien en bewaren die adressen niet.</p>
+
+<h2 id="niet-in-de-hand">Wat we niet zelf in de hand hebben</h2>
+<p>Om een verbinding te maken, ziet Cloudflare het IP-adres van elk apparaat. GitHub ziet het IP-adres van wie de gewone website opent. Wij slaan die adressen niet op. Cloudflare houdt voor de rekening een technisch nummer van elke les bij, ook buiten de EU. Dat nummer is willekeurig. Het zegt niets over de school, de klas of een leerling.</p>
+
+<h2 id="verwerkersovereenkomst">Verwerkersovereenkomst?</h2>
+<p>Wil uw school een verwerkersovereenkomst of meer uitleg over onze rol? Mail ons.</p>
+
+<h2 id="vragen">Vragen?</h2>
+<p>Mail naar [projectadres Escape 18].</p>
+
+<h2 id="details">Voor de school en de ICT-afdeling: de details</h2>
 <table>
-<thead>
-<tr class="header">
-<th>Gegeven</th>
-<th>Van wie</th>
-<th>Bewaart de relay het?</th>
-</tr>
-</thead>
+<caption>Wat waar staat en hoe lang</caption>
+<thead><tr><th scope="col">Gegeven</th><th scope="col">Waar</th><th scope="col">Hoe lang</th></tr></thead>
 <tbody>
-<tr><td>Klascode (5 tekens) en docentsleutel (24 willekeurige tekens)</td><td>Relay maakt ze, docentscherm gebruikt ze</td><td>Ja</td></tr>
-<tr><td>Les, speeltijd, soort les (gewone les of wedstrijd), of het onderzoekslogboek aan staat, de stand van de les (wachtruimte, bezig, afgerond), wanneer de klas is gemaakt en wanneer die vervalt</td><td>Docent en relay</td><td>Ja</td></tr>
-<tr><td>Willekeurige team-id (10 tekens), teamnummer en kleur</td><td>Leerlingscherm en relay</td><td>Ja</td></tr>
-<tr><td>Teamnaam: alleen het nummer van een naam uit een vaste lijst van 40 namen</td><td>De relay kiest de eerste vrije naam. Een team kan niet wisselen.</td><td>Ja, het nummer</td></tr>
-<tr><td>Per vraag: of het eerste antwoord goed was, of het antwoord uiteindelijk goed was, of er een hint bij was; het aantal pogingen</td><td>Leerlingscherm</td><td>Ja, per vraag alleen de punten (30, 15 of 0); verder alleen tellingen, ook per kamer</td></tr>
-<tr><td>Wedstrijd: per vraag welke antwoordoptie het team als eerste koos (alleen de code van de optie, nooit een getypt antwoord), voor de docent als overzicht per vraag</td><td>Leerlingscherm</td><td>Ja, bij het team, tot de klas wordt gewist. Leerlingen krijgen het niet te zien en het bord toont alleen afgeronde percentages van de klas</td></tr>
-<tr><td>Huidige kamer, kamers klaar, slot open, les uitgespeeld, speeltijd in seconden</td><td>Leerlingscherm</td><td>Ja</td></tr>
-<tr><td>Score van de start- en eindcheck, bijvoorbeeld 3 van 4 (als de les die checks heeft)</td><td>Leerlingscherm</td><td>Gewone les: ja, alleen de score. Wedstrijd: nee, de relay gooit het weg</td></tr>
-<tr><td>Mening aan het eind: twee scores van 1 tot 5 (als het tweetal die geeft)</td><td>Leerlingscherm</td><td>Gewone les: ja. Wedstrijd: nee, de relay gooit het weg</td></tr>
-<tr><td>Welke optie het team koos, seconden per vraag (de relay laat die al bij binnenkomst vallen), het onderwerp dat het tweetal nog wil leren, de willekeurige code van de les per keer spelen, de taal en versie van de les</td><td>Leerlingscherm (zit in het bericht van de les)</td><td>Nee, de relay gooit dit weg</td></tr>
-<tr><td>Berichtnummers per team, zodat een bericht dat twee keer aankomt maar één keer telt</td><td>Leerlingscherm</td><td>Ja</td></tr>
-<tr><td>Timer, start, pauze en einde</td><td>Docent</td><td>Ja</td></tr>
-<tr><td>Tijdstippen: wanneer een team binnenkwam en voor het laatst iets stuurde (klok van de relay), en of het team nu verbonden is</td><td>Relay</td><td>Ja, voor het overzicht van de docent. Tijd telt niet mee voor de punten of de plek.</td></tr>
+<tr><td>Klascode, les, spelvorm, instellingen, of het tellen aanstaat, start, eind en pauzes</td><td>Klasobject bij Cloudflare, opgeslagen in de EU</td><td>10 minuten na het einde, meteen bij "Nu wissen", anders na 12 uur</td></tr>
+<tr><td>Docentsleutel en herstelcode (alleen een hash)</td><td>Klasobject</td><td>Idem</td></tr>
+<tr><td>Teamnamen uit de lijst en een willekeurige teamcode</td><td>Klasobject</td><td>Idem</td></tr>
+<tr><td>Per team: kamer, punten, per vraag de punten (30, 15 of 0) en de eerste keuze als code van de optie, hints, pogingen</td><td>Klasobject</td><td>Idem</td></tr>
+<tr><td>Teamcode van het eigen team</td><td>Sessieopslag van het tabblad op het teamapparaat</td><td>Tot het tabblad sluit; na het einde wist de pagina het zelf</td></tr>
+<tr><td>Instellingen, docentsleutel en herstelcode</td><td>Sessieopslag van het tabblad op het docentapparaat</td><td>Tot het tabblad sluit</td></tr>
+<tr><td>Eindstand voor de nabespreking</td><td>Geheugen van het docenttabblad</td><td>Tot het tabblad sluit</td></tr>
+<tr><td>Bordroute</td><td>Geheugen van de browser aan het bord</td><td>Tot de pagina sluit</td></tr>
+<tr><td>Aantal nieuwe klassen per dag (alleen een getal)</td><td>Beheerobject bij Cloudflare, EU</td><td>2 dagen</td></tr>
+<tr><td>Anonieme tellingen per week</td><td>Tellingenobject bij Cloudflare, EU</td><td>12 maanden</td></tr>
+<tr><td>IP-adres en verbindingsgegevens</td><td>Netwerk van Cloudflare. Wij slaan niets op; logs en Logpush staan uit</td><td>Volgens Cloudflare</td></tr>
+<tr><td>Technisch nummer van elk object</td><td>Rekening van Cloudflare, ook buiten de EU</td><td>Volgens Cloudflare</td></tr>
+<tr><td>De gewone website</td><td>GitHub Pages; GitHub kan verzoeken bijhouden</td><td>Volgens GitHub</td></tr>
 </tbody>
 </table>
-<p>Bewaren betekent hier: één rij per klas in de database van het klasobject. De relay schrijft die rij hooguit eens per 12 seconden bij, en meteen als de timer, de les of de stand verandert (start, pauze, einde). Losse berichten bewaart de relay niet.</p>
-<p>Keuze (omkeerbaar), compliancetoets 12 december 2026: in de wedstrijd bewaart de relay de checkscores en de twee scores van 1 tot 5 niet. Ze tellen niet mee voor de punten en het docentscherm toont ze in een wedstrijd niet. In een gewone les blijft het zoals het was.</p>
-<p><strong>Nooit:</strong> namen, e-mailadressen, accounts, cookies, vrije tekst. De relay neemt voor een teamnaam alleen een nummer aan, nooit getypte tekst. De teamnamen zelf staan in de code van de site.</p>
-<h3 id="8-4-ip-adressen-en-logboek">8.4 IP-adressen en logboek</h3>
-<p>Elke webserver krijgt het IP-adres van het apparaat dat verbinding maakt, anders kan hij geen antwoord sturen. Cloudflare krijgt het dus ook, net als technische gegevens zoals de browser. De relay leest van een verzoek alleen het IP-adres en de herkomst van de pagina. Het IP-adres gebruikt de relay alleen in het werkgeheugen van de Worker, om te tellen hoeveel nieuwe klassen en verbindingen er per adres bijkomen. Dat is een grens tegen misbruik: hooguit 20 nieuwe klassen en 600 nieuwe verbindingen via het reservekanaal per 10 minuten per adres. Die tellers staan niet in de database. Een adres valt eruit bij het eerste verzoek nadat de 10 minuten voorbij zijn, en anders zodra Cloudflare het werkgeheugen opruimt. Escape 18 bewaart geen IP-adressen. Het logboek van de Worker (observability) staat uit. Dat is ook nodig omdat de docentsleutel in het adres van de verbinding staat. De code logt geen berichten, sleutels, team-id's of IP-adressen. Wat Cloudflare zelf technisch bijhoudt, valt onder het beleid van Cloudflare; dat is niet getoetst.</p>
-<h3 id="8-5-hoe-lang">8.5 Hoe lang</h3>
-<p>Elke klas heeft één wekker in het klasobject. Tien minuten nadat de docent op Les afronden drukt, wist de relay de hele klas met alle opslag. Rondt de docent niet af, dan wist de relay de klas 12 uur nadat die is aangemaakt. De wekker van Cloudflare kan iets later afgaan; dat kan Escape 18 niet sturen. Daarna bestaat de klascode niet meer. Verbindingen via het reservekanaal (voor netwerken die de gewone live verbinding blokkeren) staan alleen in het werkgeheugen en bewaren niets extra.</p>
-<h3 id="8-6-in-de-browser">8.6 In de browser</h3>
-<p>Het leerlingscherm bewaart in de sessieopslag van het tabblad (sessionStorage): de team-id, de les, of het een wedstrijd is, het nummer van de teamnaam, de eigen voortgang en punten, en de berichten van de les die de relay nog niet heeft bevestigd. Het docentscherm bewaart daar de klascode, de docentsleutel, de les, de soort les, het vinkje voor het onderzoekslogboek en de ingetypte resultaatcodes. Sessieopslag hoort bij één tabblad en verdwijnt als het tabblad sluit.</p>
-<p>De les zelf werkt in het leerlingscherm net als zonder platform. Ze bewaart de voortgang van het spel in de lokale opslag van de browser (localStorage) op het apparaat, zoals de privacypagina van de site beschrijft. Daarvan gaat niets naar de relay, behalve de berichten uit de tabel in 8.3. Er zijn geen cookies. Na het einde van de klas wist het leerlingscherm alles wat het zelf bewaarde (sessieopslag). De voortgang die de les zelf in de lokale opslag bewaart, wist het scherm niet: die blijft op het apparaat tot de les of de browser haar opruimt. Op een gedeeld apparaat kan de school de browsergegevens wissen.</p>
-<p>Kopieert of downloadt de docent de resultaten (CSV), dan staat dat bestand op de computer van de docent. Dat valt onder de school.</p>
-<h3 id="8-7-zonder-live-verbinding">8.7 Zonder live verbinding: resultaatcode</h3>
-<p>Werkt de verbinding niet, dan spelen de teams gewoon door. Aan het eind laat elk team een resultaatcode zien. Er staan alleen getallen in: de les, hoeveel kamers klaar en hoeveel er zijn, het percentage eerste keer goed (op tientallen), het aantal hints, de scores van de start- en eindcheck en het maximum, de speeltijd in minuten en of de les uitgespeeld is. Dat is de code van 8 tekens. In de wedstrijd heeft de code 12 tekens. Daar staan ook in: hoeveel vragen in één keer goed met en zonder hint, en het nummer van de teamnaam. De checkscores staan in de wedstrijdcode leeg. De docent typt de code over. De code gaat niet naar een server; hij blijft op het docentscherm.</p>
-<h3 id="8-8-rol-en-grondslag">8.8 Rol en grondslag (voorstel)</h3>
-<p>Voorstel, ter beslissing door Olivier, geen juridisch advies:</p>
+<p>De les zelf bewaart haar voortgang op het apparaat, net als zonder live-modus (lokale opslag van de browser). Daarvan gaat niets naar ons. Die voortgang blijft staan tot de les of de browser haar opruimt. Op een gedeeld apparaat kan de school de browsergegevens wissen.</p>
+<p><strong>Testversie: gewone les met live meekijken.</strong> Het docentenscherm kan in deze testversie ook een gewone les starten met live meekijken, zonder wedstrijd. Dan bewaart het klasobject tijdens de les ook de score van de start- en eindcheck en, als het tweetal die geeft, twee scores van 1 tot 5. Zo'n les telt niet mee in de tellingen en wordt net zo gewist. Deze mogelijkheid gaat uit de live-modus voordat die openbaar wordt.</p>
+<p>Meer voor ICT: het <a href="ict.html">A4 voor school-ICT</a> en de <a href="../netwerktest/">netwerktest</a>. Over toegankelijkheid: de <a href="toegankelijkheid.html">toegankelijkheidsverklaring</a>.</p>
+
+<h2 id="rollen">Rollen (voorstel voor de jurist)</h2>
+<p class="concept"><strong>Voorstel, geen juridisch advies.</strong> De jurist toetst dit met vraag 3 hieronder.</p>
 <ul>
-<li><strong>Persoonsgegevens?</strong> Voor Escape 18 zijn een team-id en een teamnaam niet aan een persoon te koppelen. Binnen de klas kan de docent dat wel, en het IP-adres in 8.4 is een persoonsgegeven. Daarom behandelt Escape 18 de live gegevens als mogelijk persoonsgegevens, zoals in paragraaf 2.</li>
-<li><strong>Rollen.</strong> Escape 18 bepaalt doel en middelen van de relay: welke gegevens, hoe lang, bij welke partij. Escape 18 is daarom ook voor de relay zelfstandig verwerkingsverantwoordelijke, zoals in paragraaf 3. Cloudflare is verwerker van Escape 18. De school kiest alleen of een docent de les gebruikt en levert geen gegevens aan. Wil een school de relay toch als eigen verwerking zien, met Escape 18 als verwerker, dan vraagt dat een verwerkersovereenkomst. Die sluit Escape 18 nu niet (besluit van 1 december 2026).</li>
-<li><strong>Grondslag.</strong> Gerechtvaardigd belang (AVG art. 6 lid 1 onder f): de docent kan de les live volgen en de klas kan een wedstrijd spelen. Bij kinderen weegt hun belang extra zwaar; dat staat in art. 6 lid 1 onder f zelf. Daarom: geen namen, geen vrije tekst, alleen wat nodig is, en wissen kort na de les. Toestemming is niet de grondslag; de leeftijdsgrens van 16 jaar voor toestemming (art. 8 AVG en art. 5 UAVG) speelt dan niet.</li>
-<li><strong>Risico.</strong> Laag, om dezelfde redenen als in paragraaf 2 en 4: binnen de klas kan de docent een teamnaam koppelen aan een tweetal, daarbuiten niet. Escape 18 maakt van de punten geen beoordeling of profiel; ze zijn er voor het spel in de klas.</li>
+<li>Escape 18 bepaalt doel en middelen van de live-modus: welke gegevens, hoe lang en bij welk bedrijf. Daarom is Escape 18 verwerkingsverantwoordelijke, zoals in het privacybesluit van 1 december 2026.</li>
+<li>Cloudflare verwerkt de gegevens voor Escape 18 (verwerker).</li>
+<li>De school kiest alleen of een docent de live-modus gebruikt en levert geen gegevens aan.</li>
+<li>Grondslag: gerechtvaardigd belang. De docent kan de klas samen laten spelen en de les nabespreken. Omdat de leerlingen minderjarig zijn, houden we zo weinig mogelijk bij en wissen we kort na de les.</li>
 </ul>
-<h3 id="8-9-nog-te-controleren">8.9 Nog te controleren voor livegang</h3>
-<ol type="a">
-<li>Of de EU-jurisdictie werkt op het gratis plan van Cloudflare.</li>
-<li>Welke verwerkersvoorwaarden van Cloudflare gelden voor een gratis account, en hoe Cloudflare doorgifte buiten de EER regelt.</li>
-<li>Wat Cloudflare zelf aan technische logs bijhoudt met het logboek van de Worker uit.</li>
-<li>Paragraaf 1, 2 en 3 bijwerken als de relay aangaat: daar staat nog "relay-geheugen", "Team 3 Oranje" als enige soort teamlabel, leeftijd 16 tot 18 en "geen live relay".</li>
-<li>Deze tekst en de tekst voor de privacypagina van de site: akkoord van Olivier.</li>
+
+<h2 id="juristvragen">Juristvragen: poort vóór openbaar gebruik</h2>
+<p class="concept"><strong>Concept, wacht op akkoord.</strong> De live-modus gaat pas open voor alle scholen als een jurist deze vier vragen heeft beantwoord en de tekst zo nodig is aangepast.</p>
+<ol>
+<li value="1">Is een IP-adres dat Cloudflare en GitHub technisch verwerken een persoonsgegeven waardoor wij of zij een rol krijgen tegenover de school, en volstaat het hen te noemen zoals op deze pagina?</li>
+<li value="2">Zijn teamnaam, klascode en voortgang tijdens de les pseudonieme gegevens (overweging 26 AVG) zolang de docent weet wie welk team is?</li>
+<li value="3">Moeten we scholen een verwerkersovereenkomst aanbieden, of volstaan de privacytekst en het aanbod "Mail ons"?</li>
+<li value="10">Zijn de weektellingen (ISO-week, les, variant, spelvorm, vraag; minimaal 5 teams per les) anonieme gegevens buiten de AVG, ook in een week met één klas?</li>
 </ol>
+<p>Nog te controleren bij de eerste deploy: of opslag in de EU werkt op het gratis plan van Cloudflare, welke verwerkersvoorwaarden van Cloudflare gelden, en wat Cloudflare zelf bijhoudt met de logs van de Worker uit.</p>
 </main></body></html>

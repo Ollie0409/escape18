@@ -419,7 +419,7 @@
     var frame = $('lesson');
     var mins = P.minutes || (meta && meta.minutes) || 45;
     if (P.loaded !== P.lesson) {
-      var url = new URL(lessonBase() + encodeURIComponent(P.lesson) + '/index.html', rootUrl()).href + '?klas=' + encodeURIComponent(lessonCode(P.code)) + '&tijd=' + encodeURIComponent(mins) + (P.research ? '&r=1' : '');
+      var url = new URL(lessonBase() + encodeURIComponent(P.lesson) + '/index.html', rootUrl()).href + '?klas=' + encodeURIComponent(lessonCode(P.code)) + '&tijd=' + encodeURIComponent(mins); // never r=1 (PLAN v3 DM3)
       frame.title = 'Les: ' + ((meta && meta.title) || P.lesson);
       frame.src = url;
       P.loaded = P.lesson;
@@ -540,7 +540,7 @@
     if (m.lesson) { P.lesson = m.lesson; ss('e18p.lesson.' + P.code, P.lesson); }
     if (m.minutes) P.minutes = m.minutes;
     var cls = m.cls || {};
-    P.research = !!(m.research || m.r || cls.research || cls.r);
+    P.research = false; // PLAN v3 DM3: no research logging in the live mode, whatever the relay says
     P.contest = (m.mode || cls.mode) === 'wedstrijd';
     // Kept for this tab, so a reload while the relay is gone still gives the long wedstrijd result code.
     ss('e18p.contest.' + P.code, P.contest ? '1' : '0');

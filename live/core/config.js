@@ -5,7 +5,8 @@
    (BroadcastChannel between tabs of one browser, postMessage to same-origin frames); no network at all.
    lessonBase: folder that holds <slug>/index.html, relative to the platform root ('lessons/' in the bundle, '../' on the live site).
    catalog: lesson catalog, relative to the platform root.
-   research: the existing Google Apps Script endpoint, used only when the teacher ticks research logging (off by default).
+   No research endpoint (PLAN v3 DM3): the live mode never sends answers to Google. The shell never opens a lesson with r=1,
+   so the lesson bridge in the root config.js keeps every batch in the browser (pilotpoort rule 7 checks live/ and the bundle).
    wedstrijd: global switch for wedstrijdmodus in the UI (off until launch). Lessons also need wedstrijd: true in catalog.json,
    which the relay checks as well; route-18 and verzekerd stay false until after the pilot report of 26 February.
    For testing while wedstrijd is false: docent/?wedstrijd=1 shows the choice "Gewone les" or "Wedstrijd" anyway (catalog flag
@@ -13,4 +14,4 @@
    kort: the join link on the board, QR and copy button is the short link <origin>/k/<class code> (PLAN v3 LE1, VE8). The Worker
    (relay/src/worker.js) and the dev server redirect it to speel/?klas=<code>. false: the long link speel/?klas=<code>.
    The deploy bundle (relay/bundle.mjs) replaces relay '' by the page's own origin: one domain for pages, lessons and relay. */
-window.E18P_CONFIG = { relay: '', wedstrijd: false, kort: true, lessonBase: '../', catalog: 'catalog.json', research: 'https://script.google.com/macros/s/AKfycbxSxoV_mnLENuquB2RGu6px43ZQEJlyOMVR4aRqy1jpWkYm7PMKyoJhFdkMbFN3h8A4/exec' };
+window.E18P_CONFIG = { relay: '', wedstrijd: false, kort: true, lessonBase: '../', catalog: 'catalog.json' };

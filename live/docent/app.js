@@ -43,7 +43,7 @@
   var STUCK_MS = 4 * 60 * 1000;
 
   var S = {
-    catalog: null, lesson: null, mode: 'pick', research: false,
+    catalog: null, lesson: null, mode: 'pick', tellen: true,
     code: null, key: null, recovery: null, waiting: [], conn: null, cls: null, teams: {}, offset: 0,
     minutes: 45, track: {}, roomStats: {}, offline: [], attached: false, net: 'idle',
     classMode: 'les', blank: false, blankTime: true, endStage: 'klas', podiumT: 0,
@@ -208,14 +208,15 @@
     var tr = T();
     if (!tr || typeof tr.createClass !== 'function') return Promise.reject(new Error('geen transport'));
     var mode = S.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
-    var args = { relay: CFG.relay, lesson: lesson.slug, minutes: minutes, catalog: S.catalog, research: S.research && mode === 'les', mode: mode };
+    // PLAN v3 DM3: no research flag; DM5 and DO1: counting is on unless the teacher switched it off in the set-up.
+    var args = { relay: CFG.relay, lesson: lesson.slug, minutes: minutes, catalog: S.catalog, mode: mode, tellen: S.tellen !== false };
     // PLAN v3 VE7: before 26 February 2027 a class needs the test key (staging and trial lessons only; kept in this tab).
     try { var proef = sessionStorage.getItem('e18p.proef'); if (proef) args.proef = proef; } catch (e) { /* storage blocked */ }
     if (!CFG.relay && typeof tr.findHost === 'function') {
       // Local mode: reuse a host that already runs in a parent or sibling frame (demo page) instead of starting a second one.
       var h = null; try { h = tr.findHost(); } catch (e) { h = null; }
       if (h && typeof h.createClass === 'function') {
-        try { if (h.setCatalog) h.setCatalog(S.catalog); return Promise.resolve(h.createClass({ lesson: lesson.slug, minutes: minutes, research: args.research, mode: mode })); }
+        try { if (h.setCatalog) h.setCatalog(S.catalog); return Promise.resolve(h.createClass({ lesson: lesson.slug, minutes: minutes, mode: mode })); }
         catch (e) { return Promise.reject(e); }
       }
     }
@@ -578,7 +579,7 @@
     return { model: m, ended: ended, stage: S.blank ? 'klas' : S.endStage, title: S.lesson ? S.lesson.title : '',
       clock: boardClock(), stateText: boardState(), paused: boardPaused(), noTime: S.blank && !S.blankTime, mark: marker,
       spot: S.spot && Regie && !S.blank ? Regie.spotlight(ts, rooms(), regieOpts(), S.spot.room, S.spot.q) : null,
-      debrief: ended && Regie ? Regie.debrief(ts, rooms(), { data: S.lessonData }) : null };
+      debrief: ended && Regie ? Regie.debrief(ts, rooms(), { data: S.lessonData, nab: S.nab }) : null };
   }
 
   /* ---------- board window over a BroadcastChannel (PLAN v3 DO16) ---------- */
@@ -694,13 +695,13 @@
     var on = isContest() && !!Regie && S.mode === 'live' && !!S.cls && S.cls.state === 'ended';
     show('deb', on);
     if (!on) return;
-    var db = Regie.debrief(teamList(), rooms(), { data: S.lessonData });
+    var db = Regie.debrief(teamList(), rooms(), { data: S.lessonData, nab: S.nab });
     $('hDeb').textContent = db.few ? 'Nabespreking: om nog even te bespreken' : 'Nabespreking: drie begrippen';
     $('debLead').textContent = db.few ? 'Minder dan 5 teams speelden mee. Deze vragen kunt u nog even bespreken.'
       : 'De drie vragen die de klas het minst vaak in één keer goed had. Per vraag een begrip, één zin uitleg en een bespreekvraag uit de les.';
     var html = db.items.map(function (it) {
       return '<li>' + (it.concept ? '<b>' + esc(it.concept) + '</b>' + (it.pct != null ? ' <span class="muted">(' + it.pct + '% in één keer goed)</span>' : '') : '') +
-        (it.explain ? '<br>' + esc(it.explain) : '') + '<br><i>Bespreek:</i> ' + esc(it.ask) + '</li>';
+        (it.explain ? '<br>' + esc(it.explain) : '') + '<br><i>Bespreek:</i> ' + esc(it.ask) + (it.bron ? '<br><span class="muted small">Bron: ' + esc(it.bron) + '</span>' : '') + '</li>';
     }).join('');
     if ($('debList').__html !== html) { $('debList').__html = html; $('debList').innerHTML = html; }
     show('btnWipe', !S.wiped && !!S.conn);
@@ -1030,7 +1031,7 @@
   }
   // DO1: the set-up choices live in this tab's sessionStorage only (with the key, as before), so a reload keeps them.
   function saveLive() {
-    store({ mode: 'live', code: S.code, key: S.key, recovery: S.recovery, lesson: S.lesson && S.lesson.slug, research: S.research, classMode: S.classMode,
+    store({ mode: 'live', code: S.code, key: S.key, recovery: S.recovery, lesson: S.lesson && S.lesson.slug, classMode: S.classMode,
       via: S.relayVia, codes: S.liveCodes.map(function (d) { return d.code; }), endTime: S.endTime || '', mirror: S.mirror, pending: S.pending });
   }
   // Settings the relay takes as commands once the teacher connection is there (board form, up to 30 teams).
@@ -1054,6 +1055,12 @@
       S.lessonData = d ? Object.defineProperty(d, '__slug', { value: l.slug }) : { rooms: [], __slug: l.slug };
       renderClass();
     }, function () { S.lessonDataP = null; });
+    // PLAN v3 IF3, DO7: the debrief file of the lesson (concept, one sentence, a discussion question and a source per question).
+    // Without it the debrief takes the text from the lesson file itself.
+    S.nab = null;
+    fetch(new URL('nabespreking/' + encodeURIComponent(l.slug) + '.json', baseUrl()).href, { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (S.lesson && S.lesson.slug === l.slug && j && j.les === l.slug) { S.nab = j; renderClass(); } }, function () { /* no file: lesson text */ });
   }
 
   function enterLive() {
@@ -1210,7 +1217,6 @@
 
   /* ---------- wiring ---------- */
   function wire() {
-    $('optResearch').addEventListener('change', function () { S.research = this.checked; });
     $('lessonList').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var slug = b.getAttribute('data-start') || b.getAttribute('data-offline') || b.getAttribute('data-invallen'), l = lessonBySlug(slug);
@@ -1321,6 +1327,7 @@
         (ok ? '' : ' <span class="hint">(kan nog niet als wedstrijd)</span>') + '</span></label>';
     }).join('');
     $('suEnd').value = S.endTime || '';
+    $('suTellen').checked = true; // DM5: counting is on by default for every new class
     $('suErr').textContent = ''; $('suNote').hidden = true;
     var proefOn = new Date() < OPEN_VANAF && !!CFG.relay;
     S.setup.proefOn = proefOn;
@@ -1358,6 +1365,7 @@
     S.endTime = Regie.playMinutes($('suEnd').value, Date.now()).raw == null ? '' : $('suEnd').value;
     S.mirror = radioVal('suMirror') !== 'nee';
     S.pending = { vorm: radioVal('suVorm') === 'race' ? 'race' : 'klasdoel', max: radioVal('suMax') === '30' ? 30 : 20 };
+    S.tellen = $('suTellen').checked; // DM5: on by default, one click to switch it off for this class
     if (!$('suProefWrap').hidden) { try { var k = $('suProef').value.trim(); if (k) sessionStorage.setItem('e18p.proef', k); } catch (e) { /* storage blocked */ } }
     S.classMode = 'wedstrijd';
     startLive(l);
@@ -1365,7 +1373,7 @@
   // SP2 and DO1 "Ik val in": for a substitute teacher. A wedstrijd with the class goal (the calm view: no team on the board),
   // the default play time, "the class sees my screen", 20 teams. No other choices.
   function invallen(l) {
-    S.endTime = ''; S.mirror = true; S.pending = { vorm: 'klasdoel', max: 20 }; S.classMode = 'wedstrijd';
+    S.endTime = ''; S.mirror = true; S.pending = { vorm: 'klasdoel', max: 20 }; S.classMode = 'wedstrijd'; S.tellen = true;
     startLive(l);
   }
 
@@ -1476,7 +1484,7 @@
       }
       var saved = loadStore();
       if (saved && saved.mode === 'live' && saved.code && saved.key) {
-        S.code = saved.code; S.key = saved.key; S.recovery = saved.recovery || null; S.research = !!saved.research; S.classMode = saved.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
+        S.code = saved.code; S.key = saved.key; S.recovery = saved.recovery || null; S.classMode = saved.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
         S.endTime = typeof saved.endTime === 'string' ? saved.endTime : ''; S.mirror = saved.mirror !== false; S.pending = saved.pending && typeof saved.pending === 'object' ? saved.pending : null;
         S.relayVia = saved.via === 'poll' ? 'poll' : S.relayVia;
         S.lesson = lessonBySlug(saved.lesson);

@@ -70,6 +70,9 @@
       var url = new URL(lessonBase() + encodeURIComponent(l.slug) + '/index.html', rootUrl());
       // The lesson data (questions, explanations, debrief questions) for the debrief, read once while there is network.
       fetch(url.href, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { S.data = Regie.lessonData(t); }, function () { S.data = null; });
+      // PLAN v3 IF3: the debrief file of the lesson, also read once while there is network.
+      fetch(new URL('../nabespreking/' + encodeURIComponent(l.slug) + '.json', location.href).href, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { S.nab = j && j.les === l.slug ? j : null; }, function () { S.nab = null; });
       var frame = $('lesson');
       frame.title = 'Les: ' + l.title;
       frame.inert = true;
@@ -187,10 +190,10 @@
     $('brRows').innerHTML = rows.map(function (r) {
       return '<tr data-q="' + esc(r.room + '/' + r.q) + '" data-state="' + r.state + '"><th scope="row">' + esc(r.label) + '</th><td>' + esc(r.roomTitle) + '</td><td>' + word[r.state] + '</td></tr>';
     }).join('');
-    var deb = Regie.boardDebrief(S.team, rooms(), S.data);
+    var deb = Regie.boardDebrief(S.team, rooms(), S.data, S.nab);
     $('hDeb').textContent = deb.title;
     $('brDeb').innerHTML = deb.items.length ? deb.items.map(function (it) {
-      return '<li>' + (it.concept ? '<b>' + esc(it.concept) + '</b>' : '') + (it.explain ? '<p>' + esc(it.explain) + '</p>' : '') + '<p class="br-ask">' + esc(it.ask) + '</p></li>';
+      return '<li>' + (it.concept ? '<b>' + esc(it.concept) + '</b>' : '') + (it.explain ? '<p>' + esc(it.explain) + '</p>' : '') + '<p class="br-ask">' + esc(it.ask) + '</p>' + (it.bron ? '<p class="br-src">Bron: ' + esc(it.bron) + '</p>' : '') + '</li>';
     }).join('') : '<li><p class="br-ask">Wat was voor jullie het lastigst, en waarom?</p></li>';
     $('brEnd').hidden = false;
     $('brPlay').hidden = true;

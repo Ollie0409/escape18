@@ -29,6 +29,11 @@ Rules (PLAN v3 4.8):
      verzekerd; the lesson folders are exactly the lessons of the bundle's live/catalog.json, whose entries equal those of
      live/catalog.json; every other file in live/ equals the working tree (live/sim/ may be left out), and
      live/core/config.js differs only in the relay value. Without a bundle the rule is n.v.t.
+  7. No Google in the live mode (PLAN v3 DM3, 6.2 "Google doet in de live-modus niet mee"): no text file in live/ names
+     script.google.com, script.googleusercontent.com or googleapis. With --bundle the same holds for every file of the bundle
+     except the byte-identical lesson copy and the root config.js (rule 6: they stay as on main, where the lesson's own CSP and
+     the bridge name the Apps Script origin); for those, _headers must give every lesson folder a Content-Security-Policy whose
+     connect-src is 'self' or 'none', so a lesson in the bundle can never reach Google, also not by mistake.
 
 Exit 0 = every rule in orde or n.v.t., 1 = a rule fails (details on stderr), 2 = git or usage error.
 
@@ -63,6 +68,8 @@ SW_NAME_RE = re.compile(r'(^|/)(sw\d*|service-?worker\w*|workbox\w*)([-_.][^/]*)
 SW_TEXT_RE = re.compile(r'''service[-_]?worker|["']service["']\s*\+|sw-register|E18P_SW|workbox''', re.I)
 SCAN_EXT = ('.js', '.mjs', '.cjs', '.json', '.jsonc', '.toml', '.html', '.htm', '.yml', '.yaml', '.webmanifest', '.css', '.txt')
 SKIP_DIRS = {'node_modules', '.wrangler', '.git'}
+GOOGLE_RE = re.compile(r'script\.google(?:usercontent)?\.com|googleapis', re.I)
+LESSON_CSP_RE = re.compile(r"connect-src\s+'(?:self|none)'\s*(?:;|$)", re.I)
 BUNDLE_DIR = 'relay/dist'  # output of relay/bundle.mjs (git-ignored), checked by rule 6 with --bundle, not scanned as source
 ENV_FILE_RE = re.compile(r'^(wrangler\.(toml|json|jsonc)|\.dev\.vars.*|\.env.*|.*\.vars)$', re.I)
 CATALOGS = ('lessons.json', 'platform/catalog.json')
@@ -397,6 +404,70 @@ def bundle_shape(repo, bundle, lessons):
     return bad
 
 
+def google_hits(base, rels):
+    bad = []
+    for rel in rels:
+        try:
+            with open(os.path.join(base, rel), 'rb') as f:
+                text = f.read().decode('utf-8', 'replace')
+        except OSError:
+            continue
+        m = GOOGLE_RE.search(text)
+        if m:
+            bad.append(rel + ':' + str(text.count('\n', 0, m.start()) + 1) + ': ' + m.group(0))
+    return bad
+
+
+def header_rules(text):
+    """_headers of Workers static assets -> {path pattern: [header lines]}."""
+    out, cur = {}, None
+    for line in (text or '').splitlines():
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        if not line[:1].isspace():
+            cur = line.strip()
+            out.setdefault(cur, [])
+        elif cur is not None:
+            out[cur].append(line.strip())
+    return out
+
+
+def rule7(repo, ctx):
+    live = walk(repo, 'live')
+    bad = google_hits(repo, live)
+    detail = 'geen Google-adres in live/ (' + str(len(live)) + ' bestanden)'
+    bundle = ctx['bundle']
+    if bundle and os.path.isdir(bundle):
+        lessons = set()
+        try:
+            with open(os.path.join(bundle, 'live', 'catalog.json'), encoding='utf-8') as f:
+                lessons = set(l.get('slug') for l in json.load(f).get('lessons', []) if isinstance(l, dict))
+        except (OSError, ValueError):
+            pass
+        rels = []
+        for d, _, files in os.walk(bundle):
+            for f in files:
+                rel = os.path.relpath(os.path.join(d, f), bundle).replace(os.sep, '/')
+                if rel == 'config.js' or rel.split('/')[0] in lessons:
+                    continue
+                rels.append(rel)
+        bad += ['bundel: ' + x for x in google_hits(bundle, sorted(rels))]
+        try:
+            with open(os.path.join(bundle, '_headers'), encoding='utf-8') as f:
+                rules = header_rules(f.read())
+        except OSError:
+            rules = {}
+        for slug in sorted(s for s in lessons if isinstance(s, str)):
+            lines_ = rules.get('/' + slug + '/*', [])
+            csp = [l for l in lines_ if l.lower().startswith('content-security-policy:')]
+            if not any(LESSON_CSP_RE.search(l) for l in csp):
+                bad.append("bundel: _headers geeft /" + slug + "/* geen Content-Security-Policy met connect-src 'self'")
+        detail += '; bundel zonder Google buiten de lessenkopie, ' + str(len(lessons)) + " les(sen) met connect-src 'self'"
+    if bad:
+        return 'FOUT', ['Google in de live-modus (PLAN v3 DM3):'] + bad
+    return 'in orde', detail
+
+
 RULES = [
     (1, 'geen live-code naar main vóór ' + OPEN_VANAF.isoformat(), rule1),
     (2, 'beschermde paden ongemoeid', rule2),
@@ -404,6 +475,7 @@ RULES = [
     (4, 'Route 18 en Verzekerd zonder wedstrijdvlag', rule4),
     (5, 'geen service worker in live/', rule5),
     (6, 'lessenkopie byte-identiek aan main', rule6),
+    (7, 'geen Google in de live-modus', rule7),
 ]
 
 
@@ -412,7 +484,7 @@ def lines(s):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Pilot gate for the live mode (PLAN v3 4.8): six rules, see the module docstring.')
+    ap = argparse.ArgumentParser(description='Pilot gate for the live mode (PLAN v3 4.8, DM3): seven rules, see the module docstring.')
     ap.add_argument('--base', default='origin/main', help='diff base for the changed paths (default origin/main)')
     ap.add_argument('--main-ref', default='origin/main', help='the main tree for rule 6 (default origin/main)')
     ap.add_argument('--main-branch', default='main')

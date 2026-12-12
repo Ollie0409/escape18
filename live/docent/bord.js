@@ -70,7 +70,7 @@
     return '<section class="b-debrief" aria-labelledby="bDebH"><h2 class="b-end-title" id="bDebH">' + esc(db.title) + '</h2><ol class="b-deb-list">' +
       db.items.map(function (it) {
         return '<li>' + (it.concept ? '<h3 class="b-deb-c">' + esc(it.concept) + '</h3>' : '') + (it.explain ? '<p class="b-deb-e">' + esc(it.explain) + '</p>' : '') +
-          '<p class="b-deb-q"><b>Bespreek:</b> ' + esc(it.ask) + '</p></li>';
+          '<p class="b-deb-q"><b>Bespreek:</b> ' + esc(it.ask) + '</p>' + (it.bron ? '<p class="b-deb-s">Bron: ' + esc(it.bron) + '</p>' : '') + '</li>';
       }).join('') + '</ol></section>';
   }
 

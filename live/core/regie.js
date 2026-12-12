@@ -157,27 +157,47 @@
     if ((words < 3 || out.split(/\s+/).length < 6) && parts[1]) out += ' ' + parts[1].trim();
     return out;
   }
-  // -> {title, few, items: [{room, q, label, pct, answered, concept, explain, ask}]}; items has at most 3 entries.
-  //    Without 3 questions with enough answers, the lesson's own debrief questions (data.debrief) fill the rest (no numbers).
+  // F5 (PLAN v3 IF3): the debrief file of the lesson (live/nabespreking/<slug>.json) gives per question a concept, one
+  // explanation sentence, one discussion question and a source. Without a file, or for a question it lacks, the text comes
+  // from the lesson file itself (short, explain, discuss). -> {concept, explain, ask, bron} or null.
+  function nabItem(nab, room, q) {
+    var v = nab && nab.vragen && typeof nab.vragen === 'object' ? nab.vragen[room + '/' + q] : null;
+    if (!v || typeof v.begrip !== 'string' || typeof v.uitleg !== 'string' || typeof v.vraag !== 'string') return null;
+    var b = nab.bronnen && typeof v.bron === 'string' ? nab.bronnen[v.bron] : null;
+    return { concept: v.begrip, explain: v.uitleg, ask: v.vraag, bron: b && typeof b.naam === 'string' ? b.naam.split(',')[0] : null };
+  }
+  function extraQuestions(data, nab) {
+    var src = nab && Array.isArray(nab.algemeen) ? nab.algemeen : data && Array.isArray(data.debrief) ? data.debrief : [];
+    return src.filter(function (x) { return typeof x === 'string'; });
+  }
+  function askFrom(used, extra) {
+    return function (meta, own) {
+      var pool = (own ? [own] : []).concat(meta.discuss ? [meta.discuss] : []).concat(extra);
+      for (var k = 0; k < pool.length; k++) if (used.indexOf(pool[k]) < 0) { used.push(pool[k]); return pool[k]; }
+      return 'Wat had je nodig om dit in één keer goed te hebben?';
+    };
+  }
+  function concept(r, opts, askFor) {
+    var meta = questionMeta(opts.data, r.room, r.q), nb = nabItem(opts.nab, r.room, r.q);
+    return { room: r.room, q: r.q, label: r.label, concept: nb ? nb.concept : meta.short || r.label,
+      explain: nb ? nb.explain : firstSentence(meta.explain), ask: askFor(meta, nb && nb.ask), bron: nb ? nb.bron : null };
+  }
+  // -> {title, few, items: [{room, q, label, pct, answered, concept, explain, ask, bron}]}; items has at most 3 entries.
+  //    Without 3 questions with enough answers, the general debrief questions (nab.algemeen, else data.debrief) fill the rest.
+  //    opts: {data (lesson file), nab (debrief file, F5)}.
   function debrief(teams, lessonRooms, opts) {
     opts = opts || {};
     var hm = heatmap(teams, lessonRooms, { data: opts.data, ended: true });
     var few = hm.teams < FEW_TEAMS;
     var rows = hm.rows.filter(function (r) { return r.first != null; });
     rows.sort(function (a, b) { return (a.first - b.first) || (a.nr - b.nr); });
-    var extra = opts.data && Array.isArray(opts.data.debrief) ? opts.data.debrief.filter(function (x) { return typeof x === 'string'; }) : [];
+    var extra = extraQuestions(opts.data, opts.nab);
     var used = [];
-    // The discussion question: the one of the question's room; when two concepts come from the same room, the next unused
-    // question from the lesson's own debrief list, so the board never shows the same question twice.
-    var askFor = function (meta) {
-      var pool = (meta.discuss ? [meta.discuss] : []).concat(extra);
-      for (var k = 0; k < pool.length; k++) if (used.indexOf(pool[k]) < 0) { used.push(pool[k]); return pool[k]; }
-      return 'Wat had je nodig om dit in één keer goed te hebben?';
-    };
+    // The discussion question: the one of the debrief file, else the one of the question's room; never the same twice, the
+    // general questions fill in.
+    var askFor = askFrom(used, extra);
     var items = rows.slice(0, 3).map(function (r) {
-      var meta = questionMeta(opts.data, r.room, r.q);
-      return { room: r.room, q: r.q, label: r.label, pct: r.first, answered: r.answered, concept: meta.short || r.label,
-        explain: firstSentence(meta.explain), ask: askFor(meta) };
+      return Object.assign(concept(r, opts, askFor), { pct: r.first, answered: r.answered });
     });
     for (var i = 0; items.length < 3 && i < extra.length; i++) if (used.indexOf(extra[i]) < 0) { used.push(extra[i]); items.push({ room: null, q: null, label: null, pct: null, answered: 0, concept: null, explain: null, ask: extra[i] }); }
     return { title: few ? 'Om nog even te bespreken' : 'Drie begrippen om te bespreken', few: few, items: items, teams: hm.teams };
@@ -202,17 +222,12 @@
   // The debrief of the board route: up to three questions the class did not have right at the first try, in lesson order,
   // each as a concept with one explanation sentence and one discussion question; the lesson's own debrief questions fill the
   // rest. Always "Om nog even te bespreken": one class is fewer than 5 teams (DO7). Never a percentage.
-  function boardDebrief(T, lessonRooms, data) {
-    var extra = data && Array.isArray(data.debrief) ? data.debrief.filter(function (x) { return typeof x === 'string'; }) : [];
+  function boardDebrief(T, lessonRooms, data, nab) {
+    var extra = extraQuestions(data, nab);
     var used = [];
-    var askFor = function (meta) {
-      var pool = (meta.discuss ? [meta.discuss] : []).concat(extra);
-      for (var k = 0; k < pool.length; k++) if (used.indexOf(pool[k]) < 0) { used.push(pool[k]); return pool[k]; }
-      return 'Wat had je nodig om dit in één keer goed te hebben?';
-    };
+    var askFor = askFrom(used, extra);
     var items = boardRows(T, lessonRooms, data).filter(function (r) { return r.state === 'nee'; }).slice(0, 3).map(function (r) {
-      var meta = questionMeta(data, r.room, r.q);
-      return { room: r.room, q: r.q, label: r.label, pct: null, answered: 1, concept: meta.short || r.label, explain: firstSentence(meta.explain), ask: askFor(meta) };
+      return Object.assign(concept(r, { data: data, nab: nab }, askFor), { pct: null, answered: 1 });
     });
     for (var i = 0; items.length < 3 && i < extra.length; i++) if (used.indexOf(extra[i]) < 0) { used.push(extra[i]); items.push({ room: null, q: null, label: null, pct: null, answered: 0, concept: null, explain: null, ask: extra[i] }); }
     return { title: 'Om nog even te bespreken', few: true, items: items, teams: 1 };
@@ -222,6 +237,6 @@
     boardRows: boardRows, boardDebrief: boardDebrief,
     DEBRIEF_MIN: DEBRIEF_MIN, PLAY_DEFAULT: PLAY_DEFAULT, PLAY_MIN: PLAY_MIN, PLAY_MAX: PLAY_MAX, PLAY_SHORT: PLAY_SHORT,
     MIN_ANSWERS: MIN_ANSWERS, OPEN_PCT: OPEN_PCT, FEW_TEAMS: FEW_TEAMS,
-    playMinutes: playMinutes, lessonData: lessonData, questionMeta: questionMeta, heatmap: heatmap, spotlight: spotlight, debrief: debrief, firstSentence: firstSentence
+    playMinutes: playMinutes, lessonData: lessonData, nabItem: nabItem, questionMeta: questionMeta, heatmap: heatmap, spotlight: spotlight, debrief: debrief, firstSentence: firstSentence
   };
 });

@@ -24,6 +24,7 @@ body.br{margin:0;background:var(--bg)}
 .br-deb{margin:0;padding-left:22px;display:grid;gap:12px}
 .br-deb p{margin:4px 0 0}
 .br-ask{font-style:italic}
+.br-src{font-size:.85em}
 @media (max-width:700px){.br-meter{width:90px}.br-title{flex-basis:100%}}
 @media (prefers-reduced-motion:no-preference){.br-meter span{transition:width .6s ease}}
 .br .label{font-weight:700}

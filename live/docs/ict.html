@@ -1,0 +1,60 @@
+<!DOCTYPE html><!-- A4 for school ICT (PLAN v3 6.4, DM4). Must print on one A4 page (tested in tests/e2e/specs/wedstrijd-f5.spec.mjs). The domain is filled in at the deploy (VE8). -->
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Escape 18: live-modus voor school-ICT</title><link rel="stylesheet" href="doc.css">
+<style>
+.a4 h2{margin-top:1.2em}
+@media print{
+  @page{size:A4;margin:12mm 13mm}
+  :root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#999;--teal:#000}
+  body{font-size:9.6pt;line-height:1.34;background:#fff;color:#000}
+  main{max-width:none;padding:0}
+  .back{display:none}
+  h1{font-size:15pt;margin:0 0 3pt}
+  h2,.a4 h2{font-size:10.5pt;margin:6pt 0 2pt}
+  p{margin:0 0 3pt}ul{margin:0 0 3pt;padding-left:1.2em}li{margin:0}
+  table{font-size:8.6pt}th,td{padding:1.5pt 4pt}
+  .concept{padding:3pt 6pt;border:1px solid #000}
+  a{color:#000;text-decoration:none}
+}
+</style></head>
+<body><main class="a4"><a class="back" href="../index.html">Terug naar de live-modus</a>
+<p class="concept"><strong>Concept, wacht op akkoord.</strong> De live-modus staat nog niet online.</p>
+<h1 id="ict">Escape 18 live-modus: informatie voor school-ICT</h1>
+<p>In de live-modus spelen teams van leerlingen tegelijk dezelfde escape-les. De docent bedient de les vanaf de computer aan het bord. Gratis, zonder accounts en zonder installatie. Leerlingen doen mee met een klascode van 7 tekens, een korte link of een QR-code.</p>
+
+<h2 id="netwerk">Wat het netwerk moet doorlaten</h2>
+<ul>
+<li><strong>Eén domein</strong> voor de pagina's, de lessen en de verbinding: <strong>[domein, in te vullen bij de deploy]</strong>. De netwerktest toont het precieze domein.</li>
+<li>Alleen <strong>HTTPS op poort 443</strong>. Geen andere poorten.</li>
+<li><strong>WebSocket</strong> (wss) over datzelfde domein. Lukt dat niet, dan valt de pagina vanzelf terug op gewone korte HTTPS-verzoeken. Dat is iets trager, maar de les werkt.</li>
+<li>Geen CDN, geen statistieken, geen externe scripts of lettertypen, en geen Google in de live-modus.</li>
+<li>De gewone website van Escape 18 staat op GitHub Pages. Leerlingen die meedoen met de QR-code of de korte link, hebben die niet nodig.</li>
+</ul>
+
+<h2 id="techniek">Techniek</h2>
+<ul>
+<li>Cloudflare Workers en Durable Objects, met opslag in de EU (jurisdictie EU). Logs van de Worker en Logpush staan uit.</li>
+<li>Geen accounts, geen cookies, geen apps. Alleen sessieopslag van het tabblad, die weg is als het tabblad sluit.</li>
+<li>Werkt in de browser van een laptop of Chromebook, ook in gastmodus op een beheerde Chromebook. Een telefoon kan ook, als de school dat toestaat.</li>
+<li>Open de live-modus op de computer aan het bord, niet in de browser van het digibord zelf.</li>
+</ul>
+
+<h2 id="gegevens">Gegevens</h2>
+<table>
+<thead><tr><th scope="col">Gegeven</th><th scope="col">Waar</th><th scope="col">Hoe lang</th></tr></thead>
+<tbody>
+<tr><td>Klascode, teamnamen uit een vaste lijst, punten en per vraag de eerste keuze (code van de optie)</td><td>Cloudflare, opgeslagen in de EU</td><td>10 minuten na het einde, of meteen met "Nu wissen"; anders na 12 uur</td></tr>
+<tr><td>Anonieme tellingen per week (geen klascode, teamnaam, school, dag of tijd)</td><td>Cloudflare, EU</td><td>12 maanden</td></tr>
+<tr><td>Teamcode, docentsleutel, instellingen</td><td>Sessieopslag van het tabblad</td><td>Tot het tabblad sluit</td></tr>
+</tbody>
+</table>
+<p><strong>Nooit bewaard:</strong> namen, e-mailadressen, IP-adressen, gegevens over het apparaat, locatie, tekst die iemand typt, berichtlogs. Cloudflare ziet technisch het IP-adres van elk apparaat; wij slaan het niet op.</p>
+<p>Wil uw school een verwerkersovereenkomst of meer uitleg over onze rol? Mail ons.</p>
+
+<h2 id="meer">Meer</h2>
+<ul>
+<li>Netwerktest: [domein]/live/netwerktest/ (groen, oranje of rood, met uitleg per onderdeel)</li>
+<li>Privacy: [domein]/live/docs/privacy.html</li>
+<li>Toegankelijkheid: [domein]/live/docs/toegankelijkheid.html</li>
+<li>Contact: [projectadres Escape 18]</li>
+</ul>
+</main></body></html>

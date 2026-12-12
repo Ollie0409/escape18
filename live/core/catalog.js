@@ -32,13 +32,13 @@
   }
   function rooms(cat, slug) { var l = bySlug(cat, slug); return l ? l.rooms.map(function (r) { return r.id; }) : []; }
   function roomsFn(cat) { return function (slug) { return rooms(cat, slug); }; }
-  // Pupil iframe URL, relative to the platform root: <lessonBase><slug>/index.html?klas=CODE&tijd=MIN[&r=1]
+  // Pupil iframe URL, relative to the platform root: <lessonBase><slug>/index.html?klas=CODE&tijd=MIN. Never r=1 in the live
+  // mode (PLAN v3 DM3): without it the lesson bridge in the root config.js sends nothing to Google.
   function lessonUrl(slug, o) {
     o = o || {};
     var q = [];
     if (o.code) q.push('klas=' + encodeURIComponent(o.code));
     if (o.minutes) q.push('tijd=' + encodeURIComponent(o.minutes));
-    if (o.research) q.push('r=1');
     if (o.lang) q.push('lang=' + encodeURIComponent(o.lang));
     return (o.base || '') + lessonBase() + slug + '/index.html' + (q.length ? '?' + q.join('&') : '');
   }

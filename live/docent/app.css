@@ -119,6 +119,7 @@ details.privacy[open] summary{margin-bottom:6px}
 .choice-list{display:flex;flex-direction:column}
 .choice-list .hint{display:block;font-weight:400}
 .time-in{max-width:10em;font:700 20px/1.2 var(--mono);padding:8px 10px;border:2px solid var(--line);border-radius:var(--radius-s);background:var(--panel)}
+.time-in:focus,.time-in:focus-within{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 6px var(--focus-halo)}
 .invallen-hint{color:var(--muted)}
 .table.heat th[scope="row"]{background:var(--panel);font-weight:700;min-width:12em}
 .heat-room{display:block;font-weight:400;font-size:13px;color:var(--muted)}

@@ -190,7 +190,7 @@ function makeBundle(dir) {
     fs.mkdirSync(path.dirname(path.join(bundle, rel)), { recursive: true });
     fs.copyFileSync(path.join(dir, rel), path.join(bundle, rel));
   }
-  write(bundle, '_headers', '/*\n  X-Content-Type-Options: nosniff\n');
+  write(bundle, '_headers', "/*\n  X-Content-Type-Options: nosniff\n/maandbudget/*\n  Content-Security-Policy: connect-src 'self'; form-action 'none'\n");
   return bundle;
 }
 
@@ -338,5 +338,36 @@ test('pilotpoort rule 5: a service worker under another name, in another folder 
   withRepo(liveRepo, (dir) => {
     write(dir, 'live/speel/switch.js', 'var x = 1;'); commit(dir);
     assert.equal(gate(dir).status, 0);
+  });
+});
+
+test('pilotpoort rule 7: no Google in live/ or in the bundle outside the lesson copy; every bundled lesson gets connect-src self', { skip }, () => {
+  withRepo(liveRepo, (dir) => {
+    let r = gate(dir);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /regel 7 \([^)]*\): in orde \(geen Google-adres in live\//);
+    write(dir, 'live/core/config.js', "window.E18P_CONFIG = { relay: '', wedstrijd: false, research: 'https://script.google.com/macros/s/x/exec' };");
+    fails(gate(dir), 7, 'live/core/config.js:1: script.google.com');
+    write(dir, 'live/core/config.js', "window.E18P_CONFIG = { relay: '', wedstrijd: false };");
+    write(dir, 'live/docs/x.html', '<link href="https://fonts.googleapis.com/css">');
+    fails(gate(dir), 7, 'live/docs/x.html:1: googleapis');
+    fs.rmSync(path.join(dir, 'live/docs/x.html'));
+    // the lesson copy may name Google (byte-identical to main), the rest of the bundle may not
+    write(dir, 'maandbudget/index.html', '<meta http-equiv="Content-Security-Policy" content="connect-src https://script.google.com">');
+    commit(dir, 'les op main met Google in de CSP');
+    sh(dir, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+    const bundle = makeBundle(dir);
+    try {
+      r = gate(dir, { bundle });
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.match(r.stdout, /regel 7 \([^)]*\): in orde \(.*1 les\(sen\) met connect-src 'self'\)/);
+      write(bundle, 'live/speel/extra.txt', 'https://script.googleusercontent.com/x');
+      fails(gate(dir, { bundle }), 7, 'bundel: live/speel/extra.txt:1: script.googleusercontent.com');
+      fs.rmSync(path.join(bundle, 'live/speel/extra.txt'));
+      write(bundle, '_headers', '/*\n  X-Content-Type-Options: nosniff\n');
+      fails(gate(dir, { bundle }), 7, "_headers geeft /maandbudget/* geen Content-Security-Policy met connect-src 'self'");
+      write(bundle, '_headers', "/maandbudget/*\n  Content-Security-Policy: connect-src https://script.google.com\n");
+      fails(gate(dir, { bundle }), 7, 'connect-src');
+    } finally { fs.rmSync(bundle, { recursive: true, force: true }); }
   });
 });

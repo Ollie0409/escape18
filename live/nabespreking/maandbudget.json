@@ -1,0 +1,107 @@
+{
+ "les": "maandbudget",
+ "titel": "Je eerste maandbudget",
+ "status": "concept, wacht op de inhoudscheck",
+ "gecontroleerd": "2026-12-12",
+ "opnieuwControleren": "voor elk schooljaar",
+ "uitleg": "Per vraag een begrip, een uitlegzin en een bespreekvraag voor de nabespreking (PLAN v3 IF3, DO7). De nabespreking kiest de drie vragen die de klas het minst vaak in één keer goed had. bron: de sleutel van een bron hieronder, of CONTROLEER als de bron niet geopend kon worden.",
+ "bronnen": {
+  "wigStappen": {
+   "naam": "Wijzer in geldzaken, 5 stappen om je inkomsten en uitgaven op een rij te zetten",
+   "url": "https://www.wijzeringeldzaken.nl/geldzaken-op-orde/5-stappen-om-je-inkomsten-en-uitgaven-op-een-rij-te-zetten/5-stappen-om-je-inkomsten-en-uitgaven-op-een-rij-te-zetten.pdf",
+   "gelezen": "2026-12-12",
+   "zegt": "Vaste lasten zijn bijvoorbeeld woonlasten, energie, zorgverzekering en abonnementen: vaak noodzakelijke uitgaven die meestal maandelijks terugkomen. Dagelijkse uitgaven zijn bijvoorbeeld boodschappen, kleding, vervoer en cadeaus. Houd je geld over? Dan kun je sparen."
+  },
+  "wigBuffer": {
+   "naam": "Wijzer in geldzaken, Sparen voor onverwachte uitgaven",
+   "url": "https://www.wijzeringeldzaken.nl/Sparen/sparen-voor-onverwachte-uitgaven/",
+   "gelezen": "2026-12-12",
+   "zegt": "Een buffer is geld voor onverwachte kosten, zoals een kapotte wasmachine. Zet de buffer op een spaarrekening. Heb je de buffer gebruikt, vul hem dan weer aan door maandelijks te sparen. Stel in dat er elke maand automatisch een bedrag naar je spaarrekening gaat."
+  },
+  "wigChecklist": {
+   "naam": "Wijzer in geldzaken, Checklist geldzaken op orde (financiële buffer)",
+   "url": "https://www.wijzeringeldzaken.nl/geldzaken-op-orde/financiele-buffer/",
+   "gelezen": "2026-12-12",
+   "zegt": "Het Nibud adviseert om maandelijks 10% van je netto-inkomen te sparen. Werk je administratie 1 keer per week bij. Met aparte spaardoelen is het leuker en makkelijker om te sparen."
+  }
+ },
+ "vragen": {
+  "erin-eruit/vast": {
+   "begrip": "Vaste last",
+   "uitleg": "Een vaste last komt elke maand terug en is ongeveer even hoog, zoals de zorgpremie of een abonnement.",
+   "vraag": "Hoe zie je aan een uitgave of het een vaste last is?",
+   "bron": "wigStappen"
+  },
+  "erin-eruit/totaalvast": {
+   "begrip": "Vaste lasten samen",
+   "uitleg": "Tel eerst alle vaste lasten op. Kleding, eten en cadeaus zijn dagelijkse uitgaven en tellen hier niet mee.",
+   "vraag": "Welke uitgave zette je bijna bij de vaste lasten, en waarom hoort die er niet bij?",
+   "bron": "wigStappen"
+  },
+  "erin-eruit/over": {
+   "begrip": "Over na vaste lasten",
+   "uitleg": "Wat overblijft na de vaste lasten, is geld voor dagelijkse uitgaven en om te sparen.",
+   "vraag": "Waarom reken je eerst de vaste lasten af en pas daarna de rest?",
+   "bron": "wigStappen"
+  },
+  "maandplan/tienprocent": {
+   "begrip": "Sparen per maand",
+   "uitleg": "Het Nibud adviseert om elke maand 10 procent van je netto inkomen te sparen. Minder sparen is ook een begin.",
+   "vraag": "Hoe reken je 10 procent van een bedrag snel uit?",
+   "bron": "wigChecklist"
+  },
+  "maandplan/check": {
+   "begrip": "Saldo checken",
+   "uitleg": "Kijk elke week naar je saldo en je uitgaven. Dan zie je op tijd als iets niet klopt.",
+   "vraag": "Wat kan er misgaan als je pas aan het eind van de maand kijkt?",
+   "bron": "CONTROLEER"
+  },
+  "maandplan/rest": {
+   "begrip": "Een plan dat klopt",
+   "uitleg": "Een plan klopt als je niet meer uitgeeft dan er binnenkomt.",
+   "vraag": "Wat doe je als je plan aan het eind van de maand niet uitkomt?",
+   "bron": "wigStappen"
+  },
+  "buffer/waarvoor": {
+   "begrip": "Waar een buffer voor is",
+   "uitleg": "Een buffer is geld voor onverwachte kosten die je wel moet betalen, zoals een reparatie.",
+   "vraag": "Welke onverwachte kosten kun je bedenken voor iemand van 18?",
+   "bron": "wigBuffer"
+  },
+  "buffer/nadien": {
+   "begrip": "Betalen uit de buffer",
+   "uitleg": "Met een buffer betaal je een reparatie meteen, zonder te lenen of later te betalen.",
+   "vraag": "Waarom is betalen uit je buffer beter dan achteraf betalen?",
+   "bron": "wigBuffer"
+  },
+  "buffer/aanvullen": {
+   "begrip": "Buffer weer aanvullen",
+   "uitleg": "Heb je de buffer gebruikt? Vul hem dan weer aan door elke maand een bedrag te sparen.",
+   "vraag": "Waarom is het slim om de buffer meteen weer aan te vullen?",
+   "bron": "wigBuffer"
+  },
+  "doel/permaand": {
+   "begrip": "Sparen voor een doel",
+   "uitleg": "Deel het bedrag van je doel door het aantal maanden. Dan weet je hoeveel je per maand opzij zet.",
+   "vraag": "Waarom helpt een apart spaardoel bij het sparen?",
+   "bron": "wigChecklist"
+  },
+  "doel/wanneer": {
+   "begrip": "Meteen apart zetten",
+   "uitleg": "Laat elke maand automatisch een bedrag naar je spaarrekening gaan. Wat aan het eind van de maand over is, is vaak op.",
+   "vraag": "Waarom is sparen aan het begin van de maand makkelijker dan aan het eind?",
+   "bron": "wigBuffer"
+  },
+  "doel/apart": {
+   "begrip": "Buffer en spaardoel apart",
+   "uitleg": "Houd de buffer apart van geld voor een doel. Anders is er niets meer als er iets kapotgaat.",
+   "vraag": "Hoe kun je je buffer en je spaardoel uit elkaar houden?",
+   "bron": "wigBuffer"
+  }
+ },
+ "algemeen": [
+  "Wat is het verschil tussen vaste lasten en dagelijkse uitgaven?",
+  "Waarom is een buffer handig, ook als je nog thuis woont?",
+  "Wat maakt sparen makkelijker?"
+ ]
+}
