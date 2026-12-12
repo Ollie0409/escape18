@@ -21,7 +21,7 @@ AFZENDER_NAAM = {
 CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; worker-src 'self'; "
        "manifest-src 'self'; base-uri 'none'; form-action 'none'")
 CONTACT = 'olivierrunge@gmail.com'
-GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
+GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'zoek.js', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
 GROEPEN = [('nu-al', 'Nu al'), ('maand-van-verjaardag', 'In de maand dat je 18 wordt'), ('daarna', 'Daarna'),
            ('jaarlijks', 'Elk jaar'), ('ouders', 'Voor je ouders')]
 MAAND_NAMEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
@@ -59,6 +59,14 @@ section{margin:1.5rem 0}
 .groot{font-weight:700;font-size:1.125rem}
 .let-op{background:var(--warn-soft);border-radius:11px;padding:16px}
 .uitleg{background:var(--sunk);border-radius:11px;padding:14px}
+.begrip{text-decoration-style:dotted;text-decoration-thickness:2px}
+.begrip:target{background:var(--warn-soft);scroll-margin-top:24px}
+.terug-tekst{display:inline-flex;align-items:center;min-height:44px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.woord:target{outline:3px solid var(--sun);outline-offset:4px;border-radius:4px;scroll-margin-top:24px}
+.letters{display:flex;flex-wrap:wrap;gap:6px}.letters a{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-weight:700}
+.zk-lijst{list-style:none;padding:0}.zk-lijst>li{padding:8px 0;border-bottom:1px solid var(--line)}.zk-lijst ul{margin:4px 0 0;padding-left:18px}
+#zk{width:100%;box-sizing:border-box;min-height:44px;font:inherit;padding:8px;border:2px solid var(--ink);border-radius:9px;background:var(--panel);color:var(--ink)}
 .balk{background:var(--warn-soft);border-left:6px solid var(--warn);padding:10px 16px;margin:0}
 .balk p{max-width:46rem;margin:0 auto}
 .tegels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -249,8 +257,10 @@ class Site:
         ondertitel = getattr(self.b, 'afzenders', {})
         tegels = ''.join('<li><a href="afzender/%s/">%s%s</a></li>' % (
             a, esc(AFZENDER_NAAM.get(a, a)),
-            '<small>%s</small>' % tekst_html(ondertitel[a], self.diensten, 0).rstrip('.') if ondertitel.get(a) else '')
+            '<span class="vh">. </span><small>%s</small>' % tekst_html(ondertitel[a], self.diensten, 0).rstrip('.') if ondertitel.get(a) else '')
             for a in afz)
+        if self.brieven:
+            tegels += '<li><a href="zoek/">Weet ik niet<span class="vh">. </span><small>Zoek op wat bovenaan je brief staat</small></a></li>'
         snel = []
         if 'echt-of-nep' in self.routes:
             snel.append('<a class="knop rood" href="route/echt-of-nep/">Is dit bericht echt?</a>')
@@ -266,28 +276,28 @@ class Site:
 
     def afzender(self, a):
         lijst = [f for f in self.brieven if f.fm['afzender'] == a]
-        kaarten = ''.join('<li><a href="../../brief/%s/"><span>%s</span><small>%s</small></a></li>' % (
+        kaarten = ''.join('<li><a href="../../brief/%s/"><span>%s</span><span class="vh">. </span><small>%s</small></a></li>' % (
             f.fm['id'], esc(f.fm['titel']), tekst_html(f.fm['tegel'], self.diensten, 2)) for f in lijst)
         naam = AFZENDER_NAAM.get(a, a)
         echtlink = '<p><a href="../../route/echt-of-nep/">Check of het bericht echt is</a></p>' if 'echt-of-nep' in self.routes else ''
         inhoud = ('<p class="kicker">%s</p><h1>Welke brief kreeg je?</h1><p>Kijk eerst naar de afzender bovenaan. Dat zegt '
                   'het meest.</p><ul class="tegels">%s</ul><section class="uitleg"><h2>Niet zeker?</h2><p>Zoek de '
                   'organisatie zelf op. Gebruik niet de links of nummers uit een bericht.</p>%s</section>'
-                  '<p>Staat jouw brief er niet bij? <a href="../../gratis-hulp/">Vraag gratis hulp</a>.</p>') % (esc(naam), kaarten, echtlink)
+                  '<p>Staat jouw brief er niet bij? <a href="../../zoek/">Zoek op wat bovenaan je brief staat</a> of '
+                  '<a href="../../gratis-hulp/">vraag gratis hulp</a>.</p>') % (esc(naam), kaarten, echtlink)
         return self.pagina('18 Hulp: brieven van %s' % naam, 2, inhoud, ('../../', 'Terug naar start'), balk=self.geldig(lijst))
 
     def brief(self, f):
         fm, d = f.fm, self.diensten
-        t = lambda kop: sectie_html(self.sectie(f, kop), d, 2)
+        gs = [(bid, self.begrippen[bid]) for bid in (fm.get('begrippen') or []) if bid in self.begrippen]
+        koppel = Koppelaar([(bid, g.fm['woord']) for bid, g in gs])
+        t = lambda kop: koppel(sectie_html(self.sectie(f, kop), d, 2))
         begrip = ''
-        if fm.get('begrippen'):
-            items = []
-            for bid in fm['begrippen']:
-                g = self.begrippen.get(bid)
-                if g:
-                    items.append('<p><strong>%s:</strong> %s</p>' % (esc(g.fm['woord']), ' '.join(
-                        tekst_html(x[1], d, 2) for x in hb.alineas(self.sectie(g, '')))))
-            begrip = '<section class="uitleg"><h2>Wat betekent dit woord?</h2>%s</section>' % ''.join(items)
+        if gs:
+            items = ''.join('<div id="woord-%s" class="woord"><p><strong>%s:</strong> %s</p><!--terug:%s--></div>' % (
+                esc(bid), esc(g.fm['woord']), ' '.join(tekst_html(x[1], d, 2) for x in hb.alineas(self.sectie(g, ''))), esc(bid))
+                for bid, g in gs)
+            begrip = '<section class="uitleg" id="woorden"><h2>Wat betekent dit woord?</h2>%s</section>' % items
         echt = '<p><a href="../../route/echt-of-nep/">Meer over nepberichten</a></p>' if 'echt-of-nep' in self.routes else ''
         hulpkaarten = ''.join(dienst_html(i, d[i], False) for i in sorted(set(hb.HULP_RE.findall(f.tekst))) if i in d)
         les = ''
@@ -312,6 +322,8 @@ class Site:
             '<section id="gratis-hulp"><h2>Gratis hulp</h2>%s%s<p><a href="../../gratis-hulp/">Alle hulp, ook bij jou in de buurt</a></p></section>' % (
                 t('Gratis hulp'), hulpkaarten),
             meer_uitleg(self.sectie(f, 'Meer uitleg'), d), self.bronnenlijst(f), les])
+        inhoud = re.sub(r'<!--terug:([^>]+)-->', lambda m: '<p><a class="terug-tekst" href="#terug-%s">Terug naar de tekst</a></p>' % m.group(1)
+                        if m.group(1) in koppel.gekoppeld else '', inhoud)
         titel = '18 Hulp: %s' % fm['titel']
         gebruikt = [f] + [self.begrippen[g] for g in (fm.get('begrippen') or []) if g in self.begrippen]
         return self.pagina(titel, 2, inhoud, ('../../afzender/%s/' % fm['afzender'], 'Andere brief kiezen'),
@@ -368,6 +380,54 @@ class Site:
         return self.pagina('18 Hulp: jouw 18-checklist', 1, inhoud, ('../', 'Terug naar start'), script='checklist.js',
                            balk=self.geldig(self.checklist))
 
+    def zoekwoorden(self):
+        """Woord van bovenaan een brief: zoekwoorden van de brief, de naam van de afzender en de woorden die hij uitlegt.
+        Schrijfwijze zoals in de bron; bij dubbele woorden wint een vorm met hoofdletters, daarna het zoekwoord, de afzender
+        en het begrip."""
+        woorden = {}
+        for f in self.brieven:
+            namen = [(0, w) for w in (f.fm.get('zoek') or [])] + [(1, AFZENDER_NAAM.get(f.fm['afzender'], f.fm['afzender']))] + [
+                (2, self.begrippen[b].fm['woord']) for b in (f.fm.get('begrippen') or []) if b in self.begrippen]
+            for rang, w in namen:
+                rang += 0 if any(c.isupper() for c in w) else 10  # hoofdletters (CJIB, Belastingdienst) winnen
+                x = woorden.setdefault(w.casefold(), [rang, w, []])
+                if rang < x[0]:
+                    x[0], x[1] = rang, w
+                if f not in x[2]:
+                    x[2].append(f)
+        return sorted(([w, lijst] for _, w, lijst in woorden.values()), key=lambda x: (zonder_accent(x[0].casefold()), x[0]))
+
+    def zoek(self):
+        groepen, letter, items = [], None, []
+        for w, lijst in self.zoekwoorden():
+            l = zonder_accent(w[0].upper()) if w[0].isalpha() else 'Overig'
+            if l != letter and items:
+                groepen.append((letter, items))
+                items = []
+            letter = l
+            items.append('<li data-z="%s"><strong>%s</strong><ul>%s</ul></li>' % (
+                esc(re.sub(r'\s+', ' ', zonder_accent(w.casefold()).replace('-', ' ')).strip()), esc(w), ''.join('<li><a href="../brief/%s/">%s</a> <small>(%s)</small></li>' % (
+                    esc(f.fm['id']), esc(f.fm['titel']), esc(AFZENDER_NAAM.get(f.fm['afzender'], f.fm['afzender']))) for f in lijst)))
+        if items:
+            groepen.append((letter, items))
+        letters = '<nav class="letters" aria-label="Spring naar letter">%s</nav>' % ' '.join(
+            '<a href="#letter-%s">%s</a>' % (esc(l.lower()), esc(l)) for l, _ in groepen)
+        lijst = ''.join('<section class="zk-groep" id="letter-%s"><h2>%s</h2><ul class="zk-lijst">%s</ul></section>' % (
+            esc(l.lower()), esc(l), ''.join(i)) for l, i in groepen)
+        inhoud = ('<h1>Van wie komt je brief?</h1><p class="lead">Weet je het niet? Kijk bovenaan je brief.</p>'
+                  '<section class="uitleg"><h2>Zo vind je het</h2><ol>'
+                  '<li>Bovenaan staat de naam of het logo van wie de brief stuurde.</li>'
+                  '<li>Kijk ook naar de titel boven de tekst. Zoek een woord daaruit in de lijst hieronder.</li>'
+                  '<li>Staat er een nummer bij, zoals een kenmerk? Bewaar dat. Je hebt het nodig als je belt.</li>'
+                  '<li>Vind je het niet? <a href="../gratis-hulp/">Vraag gratis hulp</a>. Neem de brief mee.</li></ol></section>'
+                  '<form id="zk-form" class="snel" role="search" hidden autocomplete="off"><p><label for="zk">Typ een woord van je brief'
+                  '</label><br><input id="zk" type="search" autocomplete="off" spellcheck="false" ></p>'
+                  '<p id="zk-status" role="status" aria-live="polite"></p></form>'
+                  '<p id="zk-niets" class="uitleg" hidden>Niets gevonden. Probeer een ander woord, of <a href="../gratis-hulp/">vraag gratis hulp</a>.</p>'
+                  '%s%s<p><a class="terug-tekst" href="#inhoud">Naar boven</a></p>') % (letters, lijst)
+        return self.pagina('18 Hulp: van wie komt je brief?', 1, inhoud, ('../', 'Terug naar start'), script='zoek.js',
+                           balk=self.geldig(self.brieven + list(self.begrippen.values())))
+
     def gratis_hulp(self):
         land = [(i, x) for i, x in sorted(self.diensten.items()) if x.get('bereik') == 'landelijk']
         gem = {}
@@ -400,6 +460,8 @@ class Site:
         hier = Path(__file__).resolve().parent
         middelen = {'hulp.css': CSS,
                     'app.js': (hier / 'hulp_app.js').read_text(encoding='utf-8').replace('__SW_AAN__', 'true' if sw_aan else 'false')}
+        if self.brieven:
+            middelen['zoek.js'] = (hier / 'hulp_zoek.js').read_text(encoding='utf-8')
         if self.checklist:
             middelen['checklist.js'] = (hier / 'hulp_checklist.js').read_text(encoding='utf-8')
         self.av = hash_van(middelen)[:10]
@@ -407,6 +469,8 @@ class Site:
                                       'manifest.webmanifest': MANIFEST, 'icoon.svg': ICOON})
         if self.checklist:
             bestanden['checklist/index.html'] = self.checklist_pagina()
+        if self.brieven:
+            bestanden['zoek/index.html'] = self.zoek()
         for a in sorted({f.fm['afzender'] for f in self.brieven}):
             bestanden['afzender/%s/index.html' % a] = self.afzender(a)
         for f in self.brieven:
@@ -419,6 +483,70 @@ class Site:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(tekst, encoding='utf-8')
         return sorted(bestanden)
+
+
+def zonder_accent(s):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c))
+
+
+class Koppelaar:
+    """Zet de eerste keer dat een uitgelegd woord in de tekst staat een link naar de uitleg (#woord-id), met een id
+    (terug-id) zodat de uitleg een link terug naar de tekst kan geven. Niet in links. Ook -en, -s, -n, -e, 's en
+    samenstellingen met een streepje (DigiD-code). Niet in een domeinnaam (cjib.nl) en niet in een eigennaam midden in
+    een zin (Dienst Toeslagen) als het woord zelf een gewoon woord is. Hoogstens MAX links per pagina."""
+    MAX = 6
+
+    def __init__(self, begrippen):
+        self.open = {}
+        self.gewoon = {}
+        for gid, w in begrippen:
+            self.open[gid] = re.compile(r"(?<![\w-])(%s(?:en|s|n|e|&#x27;s)?)(?!\w)(?!\.\w)" % re.escape(esc(w)), re.I)
+            self.gewoon[gid] = w[1:] == w[1:].lower()
+        self.gekoppeld = []
+
+    def goed(self, gid, tekst, m):
+        if not self.gewoon[gid]:
+            return True
+        voor = tekst[:m.start()]
+        naam = re.search(r'(?<![\w-])[A-Z][\w-]* $', voor)  # Mijn toeslagen, Dienst Toeslagen: deel van een naam
+        if naam:
+            ervoor = voor[:naam.start()].rstrip()
+            if ervoor and ervoor[-1] not in '.!?:':
+                return False
+        if m.group(1)[0].isupper():
+            voor = voor.rstrip()
+            return voor == '' or voor[-1] in '.!?:'
+        return True
+
+    def __call__(self, html_):
+        delen = re.split(r'(<[^>]+>)', html_)
+        in_a = 0
+        for i, d in enumerate(delen):
+            if d.startswith('<'):
+                if re.match(r'<a[\s>]', d):
+                    in_a += 1
+                elif re.match(r'</a\s*>', d):
+                    in_a = max(0, in_a - 1)
+                continue
+            if in_a or not d.strip():
+                continue
+            uit, rest = [], d
+            while self.open and len(self.gekoppeld) < self.MAX:
+                beste = None
+                for gid, pat in self.open.items():
+                    m = next((m for m in pat.finditer(rest) if self.goed(gid, rest, m)), None)
+                    if m and (beste is None or m.start() < beste[1].start()):
+                        beste = (gid, m)
+                if not beste:
+                    break
+                gid, m = beste
+                uit.append(rest[:m.start()] + '<a class="begrip" id="terug-%s" href="#woord-%s">%s</a>' % (esc(gid), esc(gid), m.group(1)))
+                rest = rest[m.end():]
+                del self.open[gid]
+                self.gekoppeld.append(gid)
+            delen[i] = ''.join(uit) + rest
+        return ''.join(delen)
 
 
 def meer_uitleg(regels, diensten):
@@ -448,7 +576,7 @@ def nl_datum(s):
 
 
 LETTERS = sorted(set(re.findall(r'url\((\.\./assets/fonts/[^)]+\.woff2)\)', CSS)))
-MIDDELEN = ('hulp.css', 'app.js', 'checklist.js')
+MIDDELEN = ('hulp.css', 'app.js', 'checklist.js', 'zoek.js')
 
 
 def hash_van(bestanden):

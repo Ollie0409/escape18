@@ -566,8 +566,8 @@ class Build:
             for veld in ('titel', 'woord'):
                 if isinstance(fm.get(veld), str) and (TAG_RE.search(fm[veld]) or HULP_RE.search(fm[veld])):
                     self.r.fout('P21', p(veld), '%s zonder tag of hulp-verwijzing' % veld)
-            if isinstance(fm.get('zoek'), list) and any(w != w.lower() or not w.strip() for w in fm['zoek']):
-                self.r.fout('P21', p('zoek'), 'zoekwoorden in kleine letters')
+            if isinstance(fm.get('zoek'), list) and any(not w.strip() or w != w.strip() for w in fm['zoek']):
+                self.r.fout('P21', p('zoek'), 'leeg zoekwoord of spaties eromheen')  # hoofdletters mogen sinds spec v1.5
             if isinstance(fm.get('zoek'), list) and not 3 <= len(fm['zoek']) <= 12:
                 self.r.fout('P21', p('zoek'), 'zoek moet 3 tot 12 woorden hebben')
             tegel = TAG_RE.sub('', fm.get('tegel', ''))

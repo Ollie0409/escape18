@@ -30,6 +30,14 @@ section{margin:1.5rem 0}
 .groot{font-weight:700;font-size:1.125rem}
 .let-op{background:var(--warn-soft);border-radius:11px;padding:16px}
 .uitleg{background:var(--sunk);border-radius:11px;padding:14px}
+.begrip{text-decoration-style:dotted;text-decoration-thickness:2px}
+.begrip:target{background:var(--warn-soft);scroll-margin-top:24px}
+.terug-tekst{display:inline-flex;align-items:center;min-height:44px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.woord:target{outline:3px solid var(--sun);outline-offset:4px;border-radius:4px;scroll-margin-top:24px}
+.letters{display:flex;flex-wrap:wrap;gap:6px}.letters a{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-weight:700}
+.zk-lijst{list-style:none;padding:0}.zk-lijst>li{padding:8px 0;border-bottom:1px solid var(--line)}.zk-lijst ul{margin:4px 0 0;padding-left:18px}
+#zk{width:100%;box-sizing:border-box;min-height:44px;font:inherit;padding:8px;border:2px solid var(--ink);border-radius:9px;background:var(--panel);color:var(--ink)}
 .balk{background:var(--warn-soft);border-left:6px solid var(--warn);padding:10px 16px;margin:0}
 .balk p{max-width:46rem;margin:0 auto}
 .tegels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
