@@ -91,6 +91,9 @@ jobs:
       - name: Capacity gate, measured locally in workerd (PLAN v3 VE9, 5.5)
         working-directory: relay
         run: npm run capaciteit
+      - name: Capacity gate with 30 teams (PLAN v3 VE3, F3; budgets scaled by 30 / 15)
+        working-directory: relay
+        run: npm run capaciteit -- --teams 30
 
   e2e-live:
     name: e2e live (${{ matrix.browser }})

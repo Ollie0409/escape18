@@ -16,7 +16,11 @@
    v3 4.3); also shown with v3's own 50 ms per invocation. Compared with v3 5.2 (about 85 requests, 36 Worker requests, 6 GB-s
    and 340 rows per class) and the VE9 gate (150 requests, 30 GB-s, 700 rows, CPU under 10 ms; fallback class at most 4000
    requests). Exit code 1 when over, or when the object did not hibernate.
-   Usage: node bench/capacity.mjs [--scale 30] [--idle 12] [--json out.json] [--quick] */
+   --teams N (15 to 30, default 15; PLAN v3 VE3 lets the teacher raise a class to 30): the teacher raises the limit first, and
+   the budgets of v3 5.2 and VE9 (made for 15 teams) are scaled by N / 15 for the counts that grow with the teams (requests,
+   rows, duration); CPU per invocation keeps its limit. Run it alone, not next to Playwright: the CPU measurement reads the
+   whole workerd process.
+   Usage: node bench/capacity.mjs [--scale 30] [--idle 12] [--teams 30] [--json out.json] [--quick] */
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -28,7 +32,8 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && proc
 const QUICK = process.argv.includes('--quick');
 const SCALE = Number(arg('--scale', 30));
 const IDLE_S = Number(arg('--idle', 12)); // workerd hibernates an idle object after about 10 s
-const TEAMS = 15, FRAMES = QUICK ? 20 : 60;
+const TEAMS = Math.max(15, Math.min(P.MAX_TEAMS_UP, Math.round(Number(arg('--teams', 15))) || 15)), FRAMES = QUICK ? 20 : 60;
+const SCALED = TEAMS / 15; // budgets below are for a class of 15 teams
 const MIN = 60000 / SCALE; // one class minute in real ms
 const JOIN_MIN = 5, PLAY_MIN = 25, AFTER_MIN = 10;
 const ORIGIN = 'http://localhost';
@@ -41,6 +46,8 @@ const QS = L.rooms.flatMap((r) => r.questions.map((q) => ({ room: r.id, q })));
 // v3 5.2 (normal case, WebSocket) and the VE9 gate.
 export const MODEL = { doRequests: 85, workerRequests: 36, gbs: 6, rowsWritten: 340 };
 export const GATE = { doRequests: 150, gbs: 30, rowsWritten: 700, cpuMs: 10, fallbackRequests: 4000 };
+const sc = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'cpuMs' ? v : Math.round(v * SCALED * 100) / 100]));
+const MODEL_N = sc(MODEL), GATE_N = sc(GATE);
 const FREE = { doRequests: 100000, workerRequests: 100000, gbs: 13000, rowsWritten: 100000 };
 const GB = 0.128;
 
@@ -87,14 +94,18 @@ async function newClass(base) {
   if (!j.code) throw new Error('no class: ' + JSON.stringify(j));
   return j;
 }
-const evt = (code, team, i) => { const x = QS[i % QS.length]; return { type: 'answer', product: 'escape18-' + LESSON, version: 'bench', class: P.lessonCode(code), session: team, data: { room: x.room, q: x.q + (i >= QS.length ? '-' + i : ''), first: i % 3 !== 0, tries: i % 3 === 0 ? 2 : 1 } }; };
+// One answer per frame. F3: with a choice (kept for the heatmap) and only the real question ids of the lesson: after the 12
+// questions a team answers them again (the relay counts the answer, but scores and keeps only the first per question), as a
+// replayed lesson does. Until F2 frame 13 and later used made-up ids ('vast-13'), which grew the team state past the size of a
+// socket attachment once choices were kept too (then every frame writes a row: 446 rows instead of about 320, LOG F3).
+const evt = (code, team, i) => { const x = QS[i % QS.length]; return { type: 'answer', product: 'escape18-' + LESSON, version: 'bench', class: P.lessonCode(code), session: team, data: { room: x.room, q: x.q, choice: 'abcd'[i % 4], first: i % 3 !== 0, tries: i % 3 === 0 ? 2 : 1 } }; };
 const covers = (m, s) => m.seq === s || (typeof m.upto === 'number' && (s <= m.upto || (m.s || []).indexOf(s) >= 0));
 
 // A socket client (teacher or team) like core/transport.js: unacked frames are resent after RESEND (65 s, scaled).
 function sockClient(wsBase, code, first, onMsg) {
   const ws = new WebSocket(wsBase + '/api/klas/' + code + '/ws', { origin: ORIGIN });
   const c = { ws, queue: new Map(), sentAt: new Map(), seq: 0, msgs: 0 };
-  c.ready = new Promise((ok, no) => { ws.on('open', () => { ws.send(JSON.stringify(first[0])); if (first[1]) ws.send(JSON.stringify(first[1])); ok(); }); ws.on('error', no); });
+  c.ready = new Promise((ok, no) => { ws.on('open', () => { first.forEach((f) => ws.send(JSON.stringify(f))); ok(); }); ws.on('error', no); });
   ws.on('message', (d) => {
     const m = JSON.parse(String(d));
     if (m.t === 'ack') for (const s of Array.from(c.queue.keys())) if (covers(m, s)) { c.queue.delete(s); c.sentAt.delete(s); }
@@ -115,7 +126,7 @@ async function socketClass(base) {
   const sentAt = new Map(); // team|n -> time
   const lat = [];
   const answers = {}; let teacherState = null;
-  const T = sockClient(wsBase, k.code, [{ t: 'sleutel', key: k.key }, { t: 'hello', v: 1 }], (m) => {
+  const T = sockClient(wsBase, k.code, [{ t: 'sleutel', key: k.key }, { t: 'hello', v: 1 }].concat(TEAMS > P.MAX_TEAMS ? [{ t: 'teams', max: TEAMS }] : []), (m) => {
     if (m.t === 'team') {
       const key = m.team.team + '|' + m.team.answers.n;
       if (sentAt.has(key)) { lat.push(Date.now() - sentAt.get(key)); sentAt.delete(key); }
@@ -147,9 +158,11 @@ async function socketClass(base) {
     const s = plan[i];
     if (i === half) { // silence: nobody sends anything, then one frame must wake a fresh object with the same state
       const before = await bench(base);
-      const snap = Object.assign({}, answers);
       const p0 = Date.now();
       await sleep(IDLE_S * 1000);
+      // The state the teacher had at the end of the silence (taken after it: with 30 teams the last updates of the frames sent
+      // just before the silence could still be on their way when it began).
+      const snap = Object.assign({}, answers);
       const c = s.c;
       sentAt.set(c.id + '|' + (c.sent + 1), Date.now());
       c.frame([evt(k.code, c.id, c.sent)]); c.sent++;
@@ -202,6 +215,7 @@ async function fallbackClass(base) {
   const at = (min) => Math.max(0, t0 + min * MIN - Date.now());
   const teacherH = { Origin: ORIGIN, 'X-Docentsleutel': k.key };
   const pupilH = { Origin: ORIGIN, 'Content-Type': 'text/plain' };
+  if (TEAMS > P.MAX_TEAMS) await req(url('zend'), { method: 'POST', headers: teacherH, body: JSON.stringify({ frames: [{ t: 'teams', max: TEAMS }] }) });
   const loops = [];
   // the teacher: a snapshot every 3 s until the end; commands at once
   loops.push((async () => {
@@ -254,7 +268,7 @@ function costs(B, perInvocationS) {
 }
 
 async function main() {
-  console.log('Capaciteitspoort (lokaal, workerd): 15 teams, 40 klasminuten, tijd x' + SCALE + (QUICK ? ', snel' : ''));
+  console.log('Capaciteitspoort (lokaal, workerd): ' + TEAMS + ' teams, 40 klasminuten, tijd x' + SCALE + (QUICK ? ', snel' : '') + (SCALED !== 1 ? ', grenzen van v3 5.2 en VE9 x' + SCALED.toFixed(2) + ' (gemaakt voor 15 teams)' : ''));
   const T0 = Date.now(); const step = (s) => { if (process.env.E18_BENCH_DEBUG) console.error('[' + ((Date.now() - T0) / 1000).toFixed(1) + ' s] ' + s); };
   const W = await startWorker();
   const base = (await W.url).origin;
@@ -279,45 +293,45 @@ async function main() {
     websocket: Object.assign({}, C, { gbs: +C.gbs.toFixed(3), gbsAt50ms: +C.gbsAt50ms.toFixed(2), latencyMsP50: p50, latencyMsP99: p99, cpuMsPerInvocation: cpuPer == null ? null : +cpuPer.toFixed(2),
       sentFrames: ws.sentFrames, countedAnswers: ws.counted, unackedAtEnd: ws.unacked, socketsClosedByWipe: ws.closed, classesPerDayFree: perDay(C), hibernation: ws.hib, counters: ws.B }),
     fallback: F ? Object.assign({}, F, { gbs: +F.gbs.toFixed(3), clientRequests: fb.requests, errors: fb.errors, counters: fb.B }) : null,
-    model: MODEL, gate: GATE
+    model: MODEL_N, gate: GATE_N, budgetScale: SCALED
   };
   const fails = [];
   const chk = (ok, why) => { if (!ok) fails.push(why); };
-  chk(C.doRequests <= MODEL.doRequests, 'Durable Object-verzoeken ' + C.doRequests + ' > ' + MODEL.doRequests + ' (v3 5.2)');
-  chk(C.workerRequests <= MODEL.workerRequests, 'Worker-verzoeken ' + C.workerRequests + ' > ' + MODEL.workerRequests + ' (v3 5.2)');
-  chk(C.gbs <= MODEL.gbs, 'duur ' + C.gbs.toFixed(2) + ' GB-s > ' + MODEL.gbs + ' (v3 5.2)');
-  chk(C.rowsWritten <= MODEL.rowsWritten, 'geschreven rijen ' + C.rowsWritten + ' > ' + MODEL.rowsWritten + ' (v3 5.2)');
-  chk(C.doRequests <= GATE.doRequests && C.rowsWritten <= GATE.rowsWritten, 'boven de capaciteitspoort VE9');
-  chk(C.gbsAt50ms <= GATE.gbs, 'duur bij 50 ms per aanroep ' + C.gbsAt50ms.toFixed(1) + ' GB-s > ' + GATE.gbs + ' (VE9)');
-  chk(cpuPer == null || cpuPer < GATE.cpuMs, 'CPU ' + (cpuPer || 0).toFixed(1) + ' ms per aanroep (VE9: onder 10)');
+  chk(C.doRequests <= MODEL_N.doRequests, 'Durable Object-verzoeken ' + C.doRequests + ' > ' + MODEL_N.doRequests + ' (v3 5.2)');
+  chk(C.workerRequests <= MODEL_N.workerRequests, 'Worker-verzoeken ' + C.workerRequests + ' > ' + MODEL_N.workerRequests + ' (v3 5.2)');
+  chk(C.gbs <= MODEL_N.gbs, 'duur ' + C.gbs.toFixed(2) + ' GB-s > ' + MODEL_N.gbs + ' (v3 5.2)');
+  chk(C.rowsWritten <= MODEL_N.rowsWritten, 'geschreven rijen ' + C.rowsWritten + ' > ' + MODEL_N.rowsWritten + ' (v3 5.2)');
+  chk(C.doRequests <= GATE_N.doRequests && C.rowsWritten <= GATE_N.rowsWritten, 'boven de capaciteitspoort VE9');
+  chk(C.gbsAt50ms <= GATE_N.gbs, 'duur bij 50 ms per aanroep ' + C.gbsAt50ms.toFixed(1) + ' GB-s > ' + GATE_N.gbs + ' (VE9)');
+  chk(cpuPer == null || cpuPer < GATE_N.cpuMs, 'CPU ' + (cpuPer || 0).toFixed(1) + ' ms per aanroep (VE9: onder 10)');
   chk(ws.hib && ws.hib.hibernated, 'het klasobject sliep niet na ' + IDLE_S + ' s stilte');
   chk(ws.hib && ws.hib.stateKept, 'stand na het wakker worden anders dan ervoor');
   chk(ws.counted === ws.sentFrames, 'getelde antwoorden ' + ws.counted + ' != verstuurde frames ' + ws.sentFrames);
   chk(ws.unacked === 0, ws.unacked + ' frames zonder ack na het einde');
   chk(ws.closed === TEAMS, 'het wisalarm sloot ' + ws.closed + ' van ' + TEAMS + ' verbindingen');
   if (F) {
-    chk(F.workerRequests <= GATE.fallbackRequests, 'terugvalklas ' + F.workerRequests + ' Worker-verzoeken > ' + GATE.fallbackRequests + ' (VE9)');
-    chk(F.doRequests <= GATE.fallbackRequests, 'terugvalklas ' + F.doRequests + ' Durable Object-verzoeken > ' + GATE.fallbackRequests + ' (VE9)');
+    chk(F.workerRequests <= GATE_N.fallbackRequests, 'terugvalklas ' + F.workerRequests + ' Worker-verzoeken > ' + GATE_N.fallbackRequests + ' (VE9)');
+    chk(F.doRequests <= GATE_N.fallbackRequests, 'terugvalklas ' + F.doRequests + ' Durable Object-verzoeken > ' + GATE_N.fallbackRequests + ' (VE9)');
     chk(fb.errors === 0, 'terugvalklas: ' + fb.errors + ' fouten');
   }
   const line = (k, v, m, g) => console.log('  ' + k.padEnd(34) + String(v).padStart(10) + (m != null ? '   v3 5.2: ' + m : '') + (g != null ? '   VE9: ' + g : ''));
   console.log('\nWebSocket-klas (' + TEAMS + ' teams x ' + FRAMES + ' frames):');
-  line('Worker-verzoeken', C.workerRequests, MODEL.workerRequests);
-  line('Durable Object-verzoeken', C.doRequests, MODEL.doRequests, GATE.doRequests);
+  line('Worker-verzoeken', C.workerRequests, MODEL_N.workerRequests);
+  line('Durable Object-verzoeken', C.doRequests, MODEL_N.doRequests, GATE_N.doRequests);
   line('  waarvan berichten (/20)', C.messages + ' / 20');
   line('aanroepen (wakker)', C.invocations);
   line('constructor-aanroepen (wakker worden)', C.wakes);
-  line('duur (GB-s, gemeten ' + p50 + ' ms per aanroep)', C.gbs.toFixed(2), MODEL.gbs);
-  line('duur (GB-s bij 50 ms per aanroep)', C.gbsAt50ms.toFixed(2), null, GATE.gbs);
-  line('geschreven rijen', C.rowsWritten, MODEL.rowsWritten, GATE.rowsWritten);
-  line('CPU per aanroep (ms, workerd totaal)', cpuPer == null ? 'onbekend' : cpuPer.toFixed(2), null, '< ' + GATE.cpuMs);
+  line('duur (GB-s, gemeten ' + p50 + ' ms per aanroep)', C.gbs.toFixed(2), MODEL_N.gbs);
+  line('duur (GB-s bij 50 ms per aanroep)', C.gbsAt50ms.toFixed(2), null, GATE_N.gbs);
+  line('geschreven rijen', C.rowsWritten, MODEL_N.rowsWritten, GATE_N.rowsWritten);
+  line('CPU per aanroep (ms, workerd totaal)', cpuPer == null ? 'onbekend' : cpuPer.toFixed(2), null, '< ' + GATE_N.cpuMs);
   line('frame tot docent (ms, p50 / p99)', p50 + ' / ' + p99);
   line('slaap na ' + IDLE_S + ' s stilte', ws.hib ? (ws.hib.hibernated ? 'ja' : 'NEE') + ', stand ' + (ws.hib.stateKept ? 'gelijk' : 'ANDERS') : '?');
   line('klassen per dag (gratis plan)', perDay(C));
   if (F) {
     console.log('\nTerugvalklas (alles via korte verzoeken):');
-    line('Worker-verzoeken', F.workerRequests, null, GATE.fallbackRequests);
-    line('Durable Object-verzoeken', F.doRequests, null, GATE.fallbackRequests);
+    line('Worker-verzoeken', F.workerRequests, null, GATE_N.fallbackRequests);
+    line('Durable Object-verzoeken', F.doRequests, null, GATE_N.fallbackRequests);
     line('geschreven rijen', F.rowsWritten);
     line('klassen per dag (gratis plan)', perDay(F));
   }
