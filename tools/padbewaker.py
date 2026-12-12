@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Path guard for platform branches (wedstrijdmodus): fail when a change touches paths this work must never touch.
+"""Path guard for the live mode (wedstrijdmodus) branch: fail when a change touches paths this work must never touch.
 
 Compares the branch to its base (default origin/main): committed changes (git diff --name-only BASE...HEAD), plus the working
 tree (staged, unstaged and untracked files). Exit 0 = clean, 1 = forbidden paths changed (listed on stderr), 2 = git error.
 
 Forbidden:
-  - lesson folders: every top-level folder named by a slug in lessons.json or platform/catalog.json (on the base or in the
-    working tree), plus every top-level folder whose index.html is an escape lesson (contains the engine event 'pupil_feedback')
-  - les/ (teacher lesson pages), the root config.js, backend/, tools/lesfabriek/src/
+  - lesson folders: every top-level folder named by a slug in lessons.json, platform/catalog.json or live/catalog.json (on the
+    base or in the working tree), plus every top-level folder whose index.html is an escape lesson (contains the engine event
+    'pupil_feedback')
+  - les/ (teacher lesson pages), the root config.js, platform/ (the pilot platform; the live mode keeps its own copy in live/),
+    backend/, tools/lesfabriek/src/
+These are the protected paths of PLAN v3 4.8 rule 2. tools/pilotpoort.py uses forbidden() and lesson_dirs() from here.
 
 Usage: python3 tools/padbewaker.py [--base origin/main] [--repo PATH]
 """
@@ -17,9 +20,10 @@ import os
 import subprocess
 import sys
 
-FIXED_PREFIXES = ('les/', 'backend/', 'tools/lesfabriek/src/')
+FIXED_PREFIXES = ('les/', 'platform/', 'backend/', 'tools/lesfabriek/src/')
 FIXED_FILES = ('config.js',)
 LESSON_MARKER = 'pupil_feedback'
+CATALOGS = ('lessons.json', 'platform/catalog.json', 'live/catalog.json')
 
 
 def git(repo, *args, check=True):
@@ -60,7 +64,7 @@ def read_work(repo, path):
 
 def lesson_dirs(repo, base):
     dirs = set()
-    for path in ('lessons.json', 'platform/catalog.json'):
+    for path in CATALOGS:
         for text in (read_base(repo, base, path), read_work(repo, path)):
             if text:
                 dirs |= slugs_from(text)
@@ -72,7 +76,7 @@ def lesson_dirs(repo, base):
             if text and LESSON_MARKER in text:
                 dirs.add(d)
                 break
-    dirs.discard('platform')
+    dirs -= {'platform', 'live', 'relay'}
     return dirs
 
 
@@ -93,7 +97,7 @@ def forbidden(paths, lessons):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Fail when the branch changes lesson folders, les/, root config.js, backend/ or tools/lesfabriek/src/.')
+    ap = argparse.ArgumentParser(description='Fail when the branch changes lesson folders, les/, root config.js, platform/, backend/ or tools/lesfabriek/src/.')
     ap.add_argument('--base', default='origin/main')
     ap.add_argument('--repo', default=None)
     a = ap.parse_args(argv)
