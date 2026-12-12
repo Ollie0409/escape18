@@ -367,9 +367,12 @@ trustworthy</td>
 <tbody>
 <tr class="odd">
 <td>School firewalls block WebSockets or <code>*.workers.dev</code></td>
-<td>Offline level 2: result codes typed into the dashboard; teacher can
-test the relay before the lesson (join check on dashboard). Idea, not
-built: HTTP long-polling fallback with the same frames. A custom domain
+<td>Level 1b (built, wedstrijdmodus fase 3): HTTP long-polling on the same
+Worker with the same frames (<code>/api/poll</code>); the transport switches
+by itself and back. The teacher screen checks the relay before the start
+(live, reserve channel, or none: then the result-code mode). Offline level
+2: result codes typed into the dashboard; in a wedstrijd the long code (12
+symbols) puts the team's exact points on the board. A custom domain
 (EUR 10-15/yr) on the Worker avoids <code>workers.dev</code> blocklists.
 Paper version as level 3</td>
 </tr>
