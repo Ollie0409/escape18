@@ -134,29 +134,31 @@ export function makeRouter(core, send, close, opts) {
   return route;
 }
 
-// Best-effort fixed-window rate limiter, in memory only (no persistence, so nothing about a caller outlives the isolate).
+// Best-effort fixed-window rate limiter, in memory only (no persistence, so nothing about a caller outlives the isolate). A key
+// (an IP) is dropped at the first call after its window is over, so it stays in memory about one window, not for the isolate's life.
 // check(key) -> 0 when allowed, else the seconds to wait. At most maxKeys keys are kept (oldest dropped first), so a flood of
 // different keys cannot grow memory. Keys are never logged. Each Worker isolate has its own map: a limit per isolate, not global.
 export function makeRateLimiter(opts) {
   const limit = opts.limit, windowMs = opts.windowMs, maxKeys = opts.maxKeys || 2000;
   const now = opts.now || (() => Date.now());
   const map = new Map();
-  return function check(key) {
+  check.size = () => map.size; // for tests: how many keys (IPs) are in memory now
+  return check;
+  function check(key) {
     const t = now();
+    // Forget every key whose window is over (an IP is then no longer in memory). The map is in order of start (a key is only
+    // ever inserted with start = now), so the expired ones are at the front: stop at the first one still running.
+    for (const [k, v] of map) { if (t - v.start >= windowMs) map.delete(k); else break; }
     let e = map.get(key);
-    if (e && t - e.start >= windowMs) { map.delete(key); e = null; }
     if (!e) {
-      if (map.size >= maxKeys) {
-        for (const [k, v] of map) { if (t - v.start >= windowMs) map.delete(k); }
-        if (map.size >= maxKeys) map.delete(map.keys().next().value);
-      }
+      if (map.size >= maxKeys) map.delete(map.keys().next().value);
       e = { start: t, count: 0 };
       map.set(key, e);
     }
     if (e.count >= limit) return Math.max(1, Math.ceil((e.start + windowMs - t) / 1000));
     e.count++;
     return 0;
-  };
+  }
 }
 
 // One error frame as text (used when a connect is refused before relay-core has a conn).

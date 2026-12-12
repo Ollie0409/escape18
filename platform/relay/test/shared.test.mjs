@@ -106,6 +106,19 @@ test('rate limiter: fixed window, retry-after, window reset, bounded memory', ()
   assert.equal(m('x'), 0, 'evicted key starts again, memory stays bounded');
 });
 
+test('rate limiter: a key (an IP) is forgotten at the first call after its window, not kept for the life of the isolate', () => {
+  const clock = { t: 0 };
+  const check = makeRateLimiter({ limit: 5, windowMs: 600000, now: () => clock.t });
+  check('198.51.100.1'); clock.t = 1000; check('198.51.100.2'); clock.t = 2000; check('198.51.100.3');
+  assert.equal(check.size(), 3);
+  clock.t = 600500; // window of .1 over, .2 and .3 still running
+  check('198.51.100.9');
+  assert.equal(check.size(), 3, '.1 dropped, .9 added');
+  clock.t = 2000 + 600000 + 1; // all three older windows over
+  check('198.51.100.9');
+  assert.equal(check.size(), 1, 'only the key whose window is still running stays');
+});
+
 test('poll hub: unconfirmed messages are capped by count and by bytes, the session is then dropped (memory stays bounded)', async () => {
   const { makePollHub } = await import('../shared.js');
   const log = { disc: 0 };
