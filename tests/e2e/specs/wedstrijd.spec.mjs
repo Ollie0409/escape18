@@ -50,19 +50,21 @@ async function pupilJoin(context, relay, code) {
 }
 const pupilState = (p) => p.evaluate(() => window.E18P_Pupil.state());
 function lessonFrame(p) { return p.frames().find((f) => f.url().includes('/' + SLUG + '/index.html')); }
-// The lesson frame through the iframe element itself (Firefox CI once listed a frame that loaded late, after a 10 s fallback poll,
-// too late in page.frames()).
-async function lessonFrameOf(p) {
-  const h = await p.locator('#lesson').elementHandle();
-  const f = h && await h.contentFrame();
-  return f && f.url().includes('/' + SLUG + '/index.html') ? f : lessonFrame(p);
-}
+// Lesson events come from the lesson frame, as the lesson bridge (root config.js) sends them: parent.postMessage from inside the
+// frame. Firefox did not list a lesson frame that loaded late (after a 10 s fallback poll) in Playwright's frame list; then the
+// same message is delivered to the shell as a MessageEvent whose source is the lesson window (the lesson's CSP forbids eval).
 async function lessonEvents(p, code, list) {
-  await expect.poll(async () => !!(await lessonFrameOf(p)), { timeout: 15000 }).toBe(true);
-  const f = await lessonFrameOf(p);
-  await f.waitForLoadState('domcontentloaded');
+  await p.waitForFunction((slug) => {
+    const fr = document.getElementById('lesson');
+    try { return !!(fr && fr.contentWindow && fr.contentWindow.location.href.includes('/' + slug + '/index.html') && fr.contentDocument.readyState !== 'loading'); } catch (e) { return false; }
+  }, SLUG, { timeout: 15000 });
   const batch = list.map(([type, data]) => ({ type, product: 'escape18-' + SLUG, version: 'test', class: P.lessonCode(code), session: 'Sess000001', data }));
-  await f.evaluate((b) => parent.postMessage({ e18p: 'events', batch: b }, location.origin), batch);
+  const f = process.env.E18_NO_FRAME_LIST ? null : lessonFrame(p); // E18_NO_FRAME_LIST=1 tests the second path in any browser
+  if (f) { await f.evaluate((b) => parent.postMessage({ e18p: 'events', batch: b }, location.origin), batch); return; }
+  await p.evaluate((b) => {
+    const w = document.getElementById('lesson').contentWindow;
+    window.dispatchEvent(new MessageEvent('message', { data: { e18p: 'events', batch: b }, origin: location.origin, source: w }));
+  }, batch);
 }
 const row = (page, team) => page.locator(`#board .b-rows [data-team="${team}"]`);
 // The teacher closes the board with Escape. The teacher page is brought to the front first: with pupil pages opened later in the
