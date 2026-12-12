@@ -3,8 +3,8 @@
    in tests, so this is where the wake-up path is checked. Fake clock and timers come from classsim.mjs. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import P from '../../core/protocol.js';
-import { Room, readState, MAX_SOCKETS, FLUSH_MS } from '../room.js';
+import P from '../../live/core/protocol.js';
+import { Room, readState, MAX_SOCKETS, FLUSH_MS } from '../src/room.js';
 import { ev, LESSON } from './helpers.mjs';
 import { CAT, FakeWs, fakeCtx, fakeTime } from './classsim.mjs';
 

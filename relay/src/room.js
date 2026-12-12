@@ -20,8 +20,8 @@
    - One alarm: hard TTL at creation, moved to "ended + 10 min" when the teacher ends the lesson. The alarm sweeps the class,
      closes the sockets and deletes all storage.
    Nothing here logs frames, keys or team ids. */
-import P from '../core/protocol.js';
-import RC from '../core/relay-core.js';
+import P from '../../live/core/protocol.js';
+import RC from '../../live/core/relay-core.js';
 import { makeRouter, makePollHub, errorFrame } from './shared.js';
 
 export const MAX_SOCKETS = 2 * P.MAX_TEAMS + 20; // per class object: teams may have two tabs, plus teachers

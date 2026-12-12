@@ -1,6 +1,6 @@
 /* Escape 18 relay: helpers shared by worker.js (Cloudflare) and dev-server.mjs (Node).
    Pure functions only: no I/O, no logging. Frame contents are never logged anywhere in the relay. */
-import P from '../core/protocol.js';
+import P from '../../live/core/protocol.js';
 
 export const MAX_BODY = 2048; // POST /api/class body limit (bytes)
 export const CREATE_LIMIT = 20, CREATE_WINDOW_MS = 10 * 60 * 1000; // classes per IP per window (best-effort, per isolate)

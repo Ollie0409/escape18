@@ -2,12 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import S from '../../core/score.js';
-import RC from '../../core/relay-core.js';
-import { catalogIndex } from '../shared.js';
+import S from '../../live/core/score.js';
+import RC from '../../live/core/relay-core.js';
+import { catalogIndex } from '../src/shared.js';
 import { ev } from './helpers.mjs';
 
-const catalog = JSON.parse(fs.readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8'));
+const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 const CAT = catalogIndex(catalog);
 const L = catalog.lessons.find((l) => l.slug === 'eerste-bijbaan'); // contract(3) uurloon(4) rooster(3) belasting(4)
 const e = (type, data) => ev(type, data, 'ABCDE', 'eerste-bijbaan');
@@ -135,7 +135,7 @@ test('relay-core keeps finishedAt and lastProgressAt in relay time; checks and f
 });
 
 test('score.js loads in a browser-like global (UMD) as E18P_Score', () => {
-  const src = fs.readFileSync(new URL('../../core/score.js', import.meta.url), 'utf8');
+  const src = fs.readFileSync(new URL('../../live/core/score.js', import.meta.url), 'utf8');
   const g = {};
   new Function('self', 'module', src)(g, undefined);
   assert.equal(typeof g.E18P_Score.rank, 'function');

@@ -3,8 +3,8 @@
    free-plan cost of a 15-team class that plays entirely over long-polling (numbers in README.md). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Room, readState, MAX_SOCKETS, FLUSH_MS } from '../room.js';
-import { POLL_HOLD_MS } from '../shared.js';
+import { Room, readState, MAX_SOCKETS, FLUSH_MS } from '../src/room.js';
+import { POLL_HOLD_MS } from '../src/shared.js';
 import { ev, LESSON } from './helpers.mjs';
 import { CAT, FakeWs, fakeCtx, fakeTime, runClass } from './classsim.mjs';
 

@@ -2,10 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import B from '../../core/board.js';
-import S from '../../core/score.js';
+import B from '../../live/core/board.js';
+import S from '../../live/core/score.js';
 
-const catalog = JSON.parse(fs.readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8'));
+const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 const L = catalog.lessons.find((l) => l.slug === 'eerste-bijbaan');
 const R = L.rooms.map((r) => r.id);
 const q = (ri, qi) => R[ri] + '/' + L.rooms[ri].questions[qi];

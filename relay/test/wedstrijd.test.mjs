@@ -3,15 +3,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import P from '../../core/protocol.js';
-import RC from '../../core/relay-core.js';
-import { catalogIndex, parseCreateBody } from '../shared.js';
+import P from '../../live/core/protocol.js';
+import RC from '../../live/core/relay-core.js';
+import { catalogIndex, parseCreateBody } from '../src/shared.js';
 import { startDevServer } from '../dev-server.mjs';
-import { Room } from '../room.js';
+import { Room } from '../src/room.js';
 import { createClass, ev } from './helpers.mjs';
 import { fakeCtx } from './classsim.mjs';
 
-const catalog = JSON.parse(fs.readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8'));
+const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 const CAT = catalogIndex(catalog);
 const WLES = 'eerste-bijbaan'; // wedstrijd: true
 
@@ -39,7 +39,7 @@ test('catalog: wedstrijd flag per lesson, false only for route-18 and verzekerd;
   assert.equal(CAT.wedstrijd('bestaat-niet'), false);
   assert.equal(RC.wedstrijdFromCatalog(catalog)('route-18'), false);
   assert.equal(RC.wedstrijdFromCatalog(catalog)(WLES), true);
-  const cfg = fs.readFileSync(new URL('../../core/config.js', import.meta.url), 'utf8');
+  const cfg = fs.readFileSync(new URL('../../live/core/config.js', import.meta.url), 'utf8');
   assert.match(cfg, /window\.E18P_CONFIG = \{ relay: '', wedstrijd: false,/);
 });
 

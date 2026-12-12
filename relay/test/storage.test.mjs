@@ -3,7 +3,7 @@
    events frame, plus meta rows): about 380 rows for this scenario. Now: one row per flush, at most every FLUSH_MS. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import S from '../../core/score.js';
+import S from '../../live/core/score.js';
 import { runClass } from './classsim.mjs';
 
 const BUDGET = 250;

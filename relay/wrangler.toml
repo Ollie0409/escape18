@@ -1,7 +1,7 @@
 # Escape 18 class relay (Cloudflare Worker + SQLite-backed Durable Object per class).
 # Deploy only after Olivier's approval, with his Cloudflare access: see README.md.
 name = "escape18-relay"
-main = "worker.js"
+main = "src/worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 

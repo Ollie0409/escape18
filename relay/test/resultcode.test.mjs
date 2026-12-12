@@ -5,13 +5,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import RCode from '../../core/resultcode.js';
-import S from '../../core/score.js';
+import RCode from '../../live/core/resultcode.js';
+import S from '../../live/core/score.js';
 import { prng } from './classsim.mjs';
 
 const require = createRequire(import.meta.url);
 const V1 = require('./fixtures-resultcode-v1.cjs');
-const catalog = JSON.parse(fs.readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8'));
+const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 
 function randomResult(rand, slug) {
   const r = (n) => Math.floor(rand() * n);

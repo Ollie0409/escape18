@@ -2,12 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import P from '../../core/protocol.js';
-import RC from '../../core/relay-core.js';
-import { makeRouter, makeRateLimiter, catalogIndex } from '../shared.js';
+import P from '../../live/core/protocol.js';
+import RC from '../../live/core/relay-core.js';
+import { makeRouter, makeRateLimiter, catalogIndex } from '../src/shared.js';
 import { ev, LESSON } from './helpers.mjs';
 
-const CAT = catalogIndex(JSON.parse(fs.readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8')));
+const CAT = catalogIndex(JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8')));
 
 function rig(intervalMs) {
   const clock = { t: 1_000_000 }, timers = [];
@@ -120,7 +120,7 @@ test('rate limiter: a key (an IP) is forgotten at the first call after its windo
 });
 
 test('poll hub: unconfirmed messages are capped by count and by bytes, the session is then dropped (memory stays bounded)', async () => {
-  const { makePollHub } = await import('../shared.js');
+  const { makePollHub } = await import('../src/shared.js');
   const log = { disc: 0 };
   const hub = makePollHub({ connect: () => ({ conn: 'c1' }), receive: () => {}, disconnect: () => { log.disc++; }, maxBytes: 1000, holdMs: 0 });
   const q = new URLSearchParams({ code: 'ABCDE', role: 'pupil', team: 'TeamAAAA01' });

@@ -2,11 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import P from '../../core/protocol.js';
-import RC from '../../core/relay-core.js';
+import P from '../../live/core/protocol.js';
+import RC from '../../live/core/relay-core.js';
 import { ev, LESSON } from './helpers.mjs';
 
-const catalog = JSON.parse(fs.readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8'));
+const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 
 function setup() {
   const clock = { t: 1_800_000_000_000 };

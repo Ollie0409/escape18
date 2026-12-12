@@ -2,11 +2,11 @@
   "name": "escape18-relay",
   "private": true,
   "type": "module",
-  "description": "Escape 18 class relay: Cloudflare Worker + Durable Object (worker.js) and a Node dev server (dev-server.mjs), both around core/relay-core.js.",
+  "description": "Escape 18 live mode relay: Cloudflare Worker + Durable Object (src/worker.js) and a Node dev server (dev-server.mjs), both around live/core/relay-core.js.",
   "scripts": {
     "dev": "node dev-server.mjs",
     "test": "node --test \"test/*.test.mjs\"",
-    "check": "node --check shared.js && node --check room.js && node --check worker.js && node --check dev-server.mjs && node --check ../core/relay-core.js && node --check ../core/protocol.js && node --check ../core/score.js && node --check ../core/board.js && node --check ../core/transport.js && node --check ../core/resultcode.js",
+    "check": "node --check src/shared.js && node --check src/room.js && node --check src/worker.js && node --check dev-server.mjs && node --check smoke.mjs && node --check ../live/core/relay-core.js && node --check ../live/core/protocol.js && node --check ../live/core/score.js && node --check ../live/core/board.js && node --check ../live/core/transport.js && node --check ../live/core/resultcode.js && node --check ../live/core/catalog.js && node --check ../live/core/config.js && node --check ../live/docent/app.js && node --check ../live/docent/bord.js && node --check ../live/speel/app.js",
     "dev:worker": "wrangler dev",
     "deploy": "wrangler deploy",
     "test:fast": "E18_SKIP_WORKER=1 node --test \"test/*.test.mjs\""

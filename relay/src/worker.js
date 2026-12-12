@@ -13,8 +13,8 @@
    Pings ({"t":"ping"}) are answered by the runtime ({"t":"pong"}, without server time) so they never wake a hibernating object;
    clients take their clock offset from welcome/snapshot instead. */
 import { DurableObject } from 'cloudflare:workers';
-import P from '../core/protocol.js';
-import catalog from '../catalog.json' with { type: 'json' };
+import P from '../../live/core/protocol.js';
+import catalog from '../../live/catalog.json' with { type: 'json' };
 import { Room } from './room.js';
 import { catalogIndex, corsHeaders, errorFrame, jsonHeaders, makeRateLimiter, MAX_BODY, CREATE_LIMIT, CREATE_WINDOW_MS, CREATE_GLOBAL, CREATE_GLOBAL_WINDOW_MS, originAllowed, originList, parseCreateBody, wsParams,
   readBodyCapped, POLL_BODY_MAX, POLL_OPEN_LIMIT, POLL_OPEN_WINDOW_MS } from './shared.js';

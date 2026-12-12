@@ -4,15 +4,15 @@
    after a reconnect (on welcome). Used by storage.test.mjs to count the SQLite rows a class writes, and to check that nothing is
    lost or counted twice across reconnects and evictions. Deterministic: a seeded PRNG replaces Math.random while plans are built. */
 import fs from 'node:fs';
-import P from '../../core/protocol.js';
-import RC from '../../core/relay-core.js';
-import { Room, readState } from '../room.js';
-import { catalogIndex } from '../shared.js';
+import P from '../../live/core/protocol.js';
+import RC from '../../live/core/relay-core.js';
+import { Room, readState } from '../src/room.js';
+import { catalogIndex } from '../src/shared.js';
 
-await import('../../demo/bots.js'); // browser script: sets globalThis.E18DemoBots
+await import('./bots.js'); // browser script: sets globalThis.E18DemoBots
 const Bots = globalThis.E18DemoBots;
 
-export const CATALOG = JSON.parse(fs.readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8'));
+export const CATALOG = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 export const CAT = catalogIndex(CATALOG);
 
 export function prng(seed) { // mulberry32

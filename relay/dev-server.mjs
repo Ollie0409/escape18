@@ -1,9 +1,12 @@
 #!/usr/bin/env node
-/* Escape 18 relay for local play and tests: Node + `ws`, around the same core/relay-core.js as worker.js.
+/* Escape 18 relay for local play and tests: Node + `ws`, around the same live/core/relay-core.js as src/worker.js.
    Same routes as the Worker: POST /api/class, GET /ws?code=..&role=..&key=..|team=.. (and ?probe=1), POST|GET /api/poll
    (long-polling, shared.js makePollHub), GET /health.
-   With static files on (default) it also serves the repo root, so http://localhost:8787/platform/docent/ works; the served
-   platform/core/config.js gets relay = 'ws://<this host>' (in memory only, the file on disk is not changed).
+   With static files on (default) it also serves, read-only, what the live mode needs and nothing else (like the Worker's static
+   assets in PLAN v3 4.1): live/ at /live/, the lesson folders named in live/catalog.json at /<slug>/ and the root config.js that
+   the lessons load. Everything else in the repo (platform/, backend/, docs/, .git) is 404; / redirects to /live/.
+   So http://localhost:8787/live/docent/ works; the served live/core/config.js gets relay = 'ws://<this host>' (in memory only,
+   the file on disk is not changed).
    Classes live in memory: a restart forgets them. Nothing is logged except the start-up line.
    Usage: node dev-server.mjs [--port 8787] [--host 127.0.0.1] [--no-static] [--origins http://192.168.1.5,...] */
 import http from 'node:http';
@@ -11,12 +14,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
-import P from '../core/protocol.js';
-import RC from '../core/relay-core.js';
-import { DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, jsonHeaders, makePollHub, makeRouter, MAX_BODY, originAllowed, originList, parseCreateBody, POLL_BODY_MAX, wsParams } from './shared.js';
+import P from '../live/core/protocol.js';
+import RC from '../live/core/relay-core.js';
+import { DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, jsonHeaders, makePollHub, makeRouter, MAX_BODY, originAllowed, originList, parseCreateBody, POLL_BODY_MAX, wsParams } from './src/shared.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const REPO_ROOT = path.resolve(HERE, '..', '..');
+export const REPO_ROOT = path.resolve(HERE, '..');
+const LIVE_CONFIG = path.join('live', 'core', 'config.js');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json',
@@ -60,13 +64,24 @@ function readBody(req, max) {
   });
 }
 
-// Static file under root. Refuses dot segments (.git, .env), node_modules and anything outside root.
-function serveStatic(req, res, url, root, relayUrl) {
+// Served paths: live/, the root config.js and lesson folders known to the live catalog (isLesson). Nothing else.
+export function staticAllowed(parts, isLesson) {
+  if (!parts.length) return false;
+  if (parts[0] === 'live') return true;
+  if (parts.length === 1 && parts[0] === 'config.js') return true;
+  return isLesson(parts[0]);
+}
+
+// Static file under root, read-only. Refuses dot segments (.git, .env), node_modules, anything outside root and every path
+// that staticAllowed() does not list.
+function serveStatic(req, res, url, root, relayUrl, isLesson) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed', { Allow: 'GET, HEAD' });
   let rel;
   try { rel = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, 'Bad request'); }
   const parts = rel.split('/').filter(Boolean);
+  if (!parts.length) return send(res, 302, '', { Location: '/live/' });
   if (parts.some((s) => s.startsWith('.') || s === 'node_modules' || s.includes('\\') || s.includes('\0'))) return send(res, 404, 'Not found');
+  if (!staticAllowed(parts, isLesson)) return send(res, 404, 'Not found');
   let file = path.resolve(root, ...parts);
   if (file !== root && !file.startsWith(root + path.sep)) return send(res, 404, 'Not found');
   let st;
@@ -77,7 +92,7 @@ function serveStatic(req, res, url, root, relayUrl) {
     try { st = fs.statSync(file); } catch (e) { return send(res, 404, 'Not found'); }
   }
   const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
-  if (path.relative(root, file) === path.join('platform', 'core', 'config.js')) {
+  if (path.relative(root, file) === LIVE_CONFIG) {
     const src = fs.readFileSync(file, 'utf8').replace(/relay:\s*'[^']*'/, "relay: '" + relayUrl + "'");
     return send(res, 200, req.method === 'HEAD' ? '' : src, { 'Content-Type': type });
   }
@@ -90,7 +105,7 @@ function serveStatic(req, res, url, root, relayUrl) {
 export function startDevServer(opts) {
   opts = opts || {};
   const root = path.resolve(opts.root || REPO_ROOT);
-  const cat = catalogLoader(opts.catalog || path.join(root, 'platform', 'catalog.json'));
+  const cat = catalogLoader(opts.catalog || path.join(root, 'live', 'catalog.json'));
   const allowed = originList(opts.origins);
   const core = RC.create({ rooms: cat.rooms, known: cat.known, wedstrijd: cat.wedstrijd, now: opts.now });
   const socks = new Map(); // conn -> ws
@@ -142,7 +157,7 @@ export function startDevServer(opts) {
     if (url.pathname === '/ws') return send(res, 426, 'Expected WebSocket');
     if (!staticOn) return send(res, 404, 'Not found');
     const host = String(req.headers.host || '').replace(/[^A-Za-z0-9.:\[\]-]/g, '') || 'localhost';
-    serveStatic(req, res, url, root, 'ws://' + host);
+    serveStatic(req, res, url, root, 'ws://' + host, cat.known);
   });
 
   const wss = new WebSocketServer({ noServer: true, maxPayload: 4 * P.MAX_FRAME });
@@ -203,7 +218,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   startDevServer({ port: Number(arg('--port', process.env.PORT || 8787)), host: arg('--host', '127.0.0.1'), static: process.argv.indexOf('--no-static') < 0, origins: extra ? DEFAULT_ORIGINS.concat(extra.split(',')).join(',') : undefined })
     .then((s) => {
       console.log('Escape 18 relay (lokaal) op ' + s.wsUrl);
-      if (process.argv.indexOf('--no-static') < 0) console.log('Docent: ' + s.url + '/platform/docent/   Leerling: ' + s.url + '/platform/speel/');
+      if (process.argv.indexOf('--no-static') < 0) console.log('Docent: ' + s.url + '/live/docent/   Leerling: ' + s.url + '/live/speel/');
     })
     .catch((e) => { console.error('Starten mislukt: ' + e.message); process.exit(1); });
 }

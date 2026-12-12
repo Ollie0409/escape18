@@ -1,18 +1,18 @@
-// Wedstrijdmodus e2e helpers: the platform relay (platform/relay/dev-server.mjs, in this process on a free port) and headless bot
-// teams (WebSocket clients) that play a lesson with the event timeline of platform/demo/bots.js. Bots are fake data.
+// Wedstrijdmodus e2e helpers: the live relay (relay/dev-server.mjs, in this process on a free port) and headless bot
+// teams (WebSocket clients) that play a lesson with the event timeline of relay/test/bots.js. Bots are fake data.
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { REPO } from './servers.mjs';
 
-const relayRequire = createRequire(path.join(REPO, 'platform', 'relay', 'package.json'));
+const relayRequire = createRequire(path.join(REPO, 'relay', 'package.json'));
 const { WebSocket } = relayRequire('ws');
-relayRequire(path.join(REPO, 'platform', 'demo', 'bots.js')); // sets globalThis.E18DemoBots
-const P = relayRequire(path.join(REPO, 'platform', 'core', 'protocol.js'));
+relayRequire(path.join(REPO, 'relay', 'test', 'bots.js')); // sets globalThis.E18DemoBots
+const P = relayRequire(path.join(REPO, 'live', 'core', 'protocol.js'));
 export const Bots = globalThis.E18DemoBots;
 export { P };
 
 export async function startRelay() {
-  const { startDevServer } = await import(path.join(REPO, 'platform', 'relay', 'dev-server.mjs'));
+  const { startDevServer } = await import(path.join(REPO, 'relay', 'dev-server.mjs'));
   return startDevServer({ port: 0, host: '127.0.0.1', sweepMs: 3600000 });
 }
 
@@ -43,7 +43,7 @@ export function ev(L, code, team, type, data) {
   return { type, product: 'escape18-' + L.slug, version: 'bot', class: code, session: team, data };
 }
 
-// Plays the plan of platform/demo/bots.js for each bot, compressed into about `seconds` seconds. Returns {stop(), done}.
+// Plays the plan of relay/test/bots.js for each bot, compressed into about `seconds` seconds. Returns {stop(), done}.
 export function play(bots, L, code, seconds) {
   let stopped = false;
   const timers = [];

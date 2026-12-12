@@ -8,7 +8,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const TOOL = fileURLToPath(new URL('../../../tools/padbewaker.py', import.meta.url));
+const TOOL = fileURLToPath(new URL('../../tools/padbewaker.py', import.meta.url));
 const has = (cmd) => spawnSync(cmd, ['--version']).status === 0;
 const skip = has('python3') && has('git') ? false : 'python3 or git missing';
 

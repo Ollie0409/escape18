@@ -1,6 +1,6 @@
-// Wedstrijdmodus (platform/, fase 2b) against the real relay: platform/relay/dev-server.mjs runs in this process on a free port and
-// serves the site with a config.js that points at itself. Teacher in wedstrijd mode (?wedstrijd=1), 13 headless bot teams
-// (platform/demo/bots.js timelines over WebSocket) plus 2 real pupil pages = 15 teams. Checks: names in the lobby (assigned,
+// Wedstrijdmodus (live/, fase 2b) against the real relay: relay/dev-server.mjs runs in this process on a free port and
+// serves live/ and the lesson folders with a config.js that points at itself. Teacher in wedstrijd mode (?wedstrijd=1), 13 headless
+// bot teams (relay/test/bots.js timelines over WebSocket) plus 2 real pupil pages = 15 teams. Checks: names in the lobby (assigned,
 // switched, taken names disabled live, switch limit), board updates within 2 s, ranking toggle, pause and time-up overlays,
 // end podium, and the same points on a pupil page and on the board. One test stops the relay mid-lesson; one runs axe.
 // Lesson events of the real pupils are posted from inside the lesson frame, exactly as the lesson bridge (root config.js) does.
@@ -9,12 +9,12 @@ import { createRequire } from 'node:module';
 import { test as base, expect } from '../lib/fixtures.mjs';
 import { startRelay, bot, teamId, ev, play, P } from '../lib/relay-bots.mjs';
 
-const CAT = JSON.parse(fs.readFileSync(new URL('../../../platform/catalog.json', import.meta.url), 'utf8'));
+const CAT = JSON.parse(fs.readFileSync(new URL('../../../live/catalog.json', import.meta.url), 'utf8'));
 const SLUG = 'eerste-bijbaan';
 const L = CAT.lessons.find((l) => l.slug === SLUG);
 const R = L.rooms;
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-const RCODE = createRequire(import.meta.url)('../../../platform/core/resultcode.js');
+const RCODE = createRequire(import.meta.url)('../../../live/core/resultcode.js');
 
 // One relay per test (the offline test stops it).
 const test = base.extend({
@@ -29,7 +29,7 @@ const test = base.extend({
 });
 
 async function teacherWedstrijd(page, relay, { minutes } = {}) {
-  await page.goto(relay.url + '/platform/docent/?wedstrijd=1');
+  await page.goto(relay.url + '/live/docent/?wedstrijd=1');
   await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await page.locator(`[data-start="${SLUG}"]`).click();
   await expect(page.locator('#classCode')).toHaveText(/[A-Z2-9]{5}/);
@@ -42,7 +42,7 @@ async function teacherWedstrijd(page, relay, { minutes } = {}) {
 }
 async function pupilJoin(context, relay, code) {
   const p = await context.newPage();
-  await p.goto(relay.url + '/platform/speel/?klas=' + code);
+  await p.goto(relay.url + '/live/speel/?klas=' + code);
   await expect(p.locator('#wait-team')).toBeVisible();
   return p;
 }
@@ -58,11 +58,11 @@ async function lessonEvents(p, code, list) {
 const row = (page, team) => page.locator(`#board .b-rows [data-team="${team}"]`);
 
 test('mode choice: only with the switch (?wedstrijd=1) and the catalog flag; a les class looks as before', async ({ page, context, relay }) => {
-  await page.goto(relay.url + '/platform/docent/');
+  await page.goto(relay.url + '/live/docent/');
   await expect(page.locator('[data-start]').first()).toBeVisible();
   await expect(page.locator('.modepick')).toHaveCount(0);
   await expect(page.locator('#privTeams')).toHaveText('Teams heten Team 1, Team 2 en zo verder, met een kleur.');
-  await page.goto(relay.url + '/platform/docent/?wedstrijd=1');
+  await page.goto(relay.url + '/live/docent/?wedstrijd=1');
   await expect(page.locator(`input[name="mode-${SLUG}"]`)).toHaveCount(2);
   // Privacy note: with the wedstrijd choice on it names both ways of naming teams (no "Team 1" promise for a wedstrijd)
   await expect(page.locator('#privTeams')).toContainText('In een gewone les heten teams Team 1');
@@ -327,7 +327,7 @@ test('WebSocket blocked: a pupil plays the whole class over long-polling, every 
   const code = await teacherWedstrijd(page, relay);
   const p = await context.newPage();
   await p.addInitScript(BLOCK_WS);
-  await p.goto(relay.url + '/platform/speel/?klas=' + code);
+  await p.goto(relay.url + '/live/speel/?klas=' + code);
   await expect(p.locator('#wait-team')).toBeVisible();
   const s = await pupilState(p);
   expect(s.via).toBe('poll');
@@ -383,14 +383,14 @@ test('WebSocket blocked: a pupil plays the whole class over long-polling, every 
 
 // Fase 3 (c): the relay check on the teacher screen, in its three states.
 test('relay check: live, live over the reserve channel, or no relay (then the class starts with result codes)', async ({ page, context, relay }) => {
-  await page.goto(relay.url + '/platform/docent/?wedstrijd=1');
+  await page.goto(relay.url + '/live/docent/?wedstrijd=1');
   await expect(page.locator('#relayCheck')).toHaveAttribute('data-state', 'ws');
   await expect(page.locator('#relayCheckMsg')).toHaveText('Live verbinding werkt.');
 
   // WebSockets blocked: the reserve channel; a class started here runs over long-polling for the teacher too
   const q = await context.newPage();
   await q.addInitScript(BLOCK_WS);
-  await q.goto(relay.url + '/platform/docent/?wedstrijd=1');
+  await q.goto(relay.url + '/live/docent/?wedstrijd=1');
   await expect(q.locator('#relayCheck')).toHaveAttribute('data-state', 'poll');
   await expect(q.locator('#relayCheckMsg')).toContainText('Live via reservekanaal (iets trager)');
   await q.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
@@ -406,7 +406,7 @@ test('relay check: live, live over the reserve channel, or no relay (then the cl
   const r = await context.newPage();
   await r.addInitScript(BLOCK_WS);
   await r.route('**/api/poll**', (route) => route.abort());
-  await r.goto(relay.url + '/platform/docent/?wedstrijd=1');
+  await r.goto(relay.url + '/live/docent/?wedstrijd=1');
   await expect(r.locator('#relayCheck')).toHaveAttribute('data-state', 'none');
   await expect(r.locator('#relayCheckMsg')).toContainText('Geen live verbinding: leerlingen krijgen aan het eind een resultaatcode');
   await expect(r.locator('#relayCheck')).toHaveClass(/warn/);
@@ -419,6 +419,23 @@ test('relay check: live, live over the reserve channel, or no relay (then the cl
   await r.locator('#btnBackOff').click();
   await r.locator('#btnRelayCheck').click();
   await expect(r.locator('#relayCheck')).toHaveAttribute('data-state', 'poll');
+});
+
+// F0 (PLAN v3 4.8 rule 5, IF2): the live app is its own app in live/. No service worker, no web app manifest, and every request of
+// the landing page, the teacher screen and the pupil shell stays on the one origin that serves live/ (the dev server here).
+test('live/ is a separate app: no service worker, no manifest, every request on its own origin', async ({ page, relay }) => {
+  const hosts = new Set();
+  page.on('request', (r) => hosts.add(new URL(r.url()).origin));
+  for (const path of ['/live/', '/live/docent/?wedstrijd=1', '/live/speel/']) {
+    await page.goto(relay.url + path);
+    await expect(page.locator('main')).toBeVisible();
+    expect(await page.locator('link[rel="manifest"]').count(), path).toBe(0);
+    const regs = await page.evaluate(async () => navigator.serviceWorker ? (await navigator.serviceWorker.getRegistrations()).length : 0);
+    expect(regs, path).toBe(0);
+  }
+  expect([...hosts]).toEqual([relay.url]);
+  // The pilot platform is not served by the live dev server
+  expect((await page.request.get(relay.url + '/platform/docent/')).status()).toBe(404);
 });
 
 test.describe('axe', () => {
@@ -435,7 +452,7 @@ test.describe('axe', () => {
   }
 
   test('teacher lobby, pupil lobby with the name list, board (running and end): no serious or critical violations', async ({ page, context, relay }) => {
-    await page.goto(relay.url + '/platform/docent/?wedstrijd=1');
+    await page.goto(relay.url + '/live/docent/?wedstrijd=1');
     await expect(page.locator('#relayCheck')).toHaveAttribute('data-state', 'ws');
     expect(await axe(page, 'docent lessen met relaycheck')).toEqual([]);
     const code = await teacherWedstrijd(page, relay);

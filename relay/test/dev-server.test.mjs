@@ -1,7 +1,7 @@
 /* Integration tests: dev-server.mjs with real WebSockets (teacher + 3 pupils), HTTP API, static files and sweep. */
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { startDevServer } from '../dev-server.mjs';
+import { startDevServer, staticAllowed } from '../dev-server.mjs';
 import { classScenario, httpScenario, createClass, teacher, pupil, client, ORIGIN, LESSON } from './helpers.mjs';
 
 const clock = { off: 0 };
@@ -47,27 +47,47 @@ test('sweep closes an ended class 10 minutes later and forgets it', async () => 
   } finally { clock.off = 0; }
 });
 
-test('static: repo root served, config.js points at this relay, dot folders and traversal refused', async () => {
-  const cfg = await (await fetch(S.url + '/platform/core/config.js')).text();
+test('static: live/, lesson folders and the root config.js only; config.js points at this relay; the rest is 404', async () => {
+  const cfg = await (await fetch(S.url + '/live/core/config.js')).text();
   assert.match(cfg, new RegExp("relay: 'ws://127\\.0\\.0\\.1:" + S.port + "'"));
-  const docent = await fetch(S.url + '/platform/docent/');
+  const docent = await fetch(S.url + '/live/docent/');
   assert.equal(docent.status, 200);
   assert.match(docent.headers.get('content-type'), /text\/html/);
-  assert.equal((await fetch(S.url + '/platform/docent', { redirect: 'manual' })).status, 301);
-  const cat = await (await fetch(S.url + '/platform/catalog.json')).json();
+  assert.equal((await fetch(S.url + '/live/docent', { redirect: 'manual' })).status, 301);
+  const root = await fetch(S.url + '/', { redirect: 'manual' });
+  assert.equal(root.status, 302);
+  assert.equal(root.headers.get('location'), '/live/');
+  const cat = await (await fetch(S.url + '/live/catalog.json')).json();
   assert.ok(cat.lessons.some((l) => l.slug === LESSON));
   assert.equal((await fetch(S.url + '/' + LESSON + '/index.html')).status, 200, 'lessons at the repo root (lessonBase ../)');
+  assert.equal((await fetch(S.url + '/config.js')).status, 200, 'root config.js, loaded by every lesson');
+  // Not part of the live mode: the pilot platform, the backend, docs, other root files, a folder that is no live lesson
+  for (const p of ['/platform/docent/', '/platform/core/config.js', '/backend/Code.gs', '/docs/lesson-schema.md', '/index.html', '/lessons.json', '/les/', '/tools/padbewaker.py']) {
+    assert.equal((await fetch(S.url + p)).status, 404, p);
+  }
   assert.equal((await fetch(S.url + '/.git/config')).status, 404);
-  assert.equal((await fetch(S.url + '/platform/relay/node_modules/ws/package.json')).status, 404);
+  assert.equal((await fetch(S.url + '/relay/node_modules/ws/package.json')).status, 404);
+  assert.equal((await fetch(S.url + '/live/../relay/package.json')).status, 404);
   assert.equal((await fetch(S.url + '/%2e%2e/%2e%2e/etc/passwd')).status, 404);
   assert.equal((await fetch(S.url + '/bestaat/niet.html')).status, 404);
-  assert.equal((await fetch(S.url + '/platform/docent/', { method: 'POST', headers: { Origin: ORIGIN } })).status, 405);
+  assert.equal((await fetch(S.url + '/live/docent/', { method: 'POST', headers: { Origin: ORIGIN } })).status, 405);
+});
+
+test('staticAllowed: live/, root config.js and catalog lessons only', () => {
+  const isLesson = (s) => s === LESSON;
+  assert.equal(staticAllowed(['live', 'docent', 'index.html'], isLesson), true);
+  assert.equal(staticAllowed(['config.js'], isLesson), true);
+  assert.equal(staticAllowed([LESSON, 'index.html'], isLesson), true);
+  assert.equal(staticAllowed([], isLesson), false);
+  assert.equal(staticAllowed(['platform', 'sw.js'], isLesson), false);
+  assert.equal(staticAllowed(['relay', 'config.js'], isLesson), false);
+  assert.equal(staticAllowed(['route-17', 'index.html'], isLesson), false);
 });
 
 test('dev server without static files serves only the relay', async () => {
   const s2 = await startDevServer({ port: 0, static: false });
   try {
-    assert.equal((await fetch(s2.url + '/platform/docent/')).status, 404);
+    assert.equal((await fetch(s2.url + '/live/docent/')).status, 404);
     assert.equal((await fetch(s2.url + '/health')).status, 200);
   } finally { await s2.close(); }
 });
