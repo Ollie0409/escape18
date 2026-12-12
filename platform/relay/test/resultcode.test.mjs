@@ -97,3 +97,17 @@ test('stateFromCounts keeps room ids the relay already knew as done', () => {
   assert.deepEqual(st.roomsDone, ['rooster', L.rooms[0].id]);
   assert.equal(S.score(st, L.rooms).points, 30 + 15 + 100);
 });
+
+test('a typed code cannot score more than the lesson holds: score() caps the counts, countsFit names the problem', () => {
+  const L = catalog.lessons.find((l) => l.slug === 'eerste-bijbaan');
+  const totalQ = L.rooms.reduce((n, r) => n + r.questions.length, 0);
+  const code = RCode.encode({ slug: L.slug, roomsDone: L.rooms.length, roomsTotal: L.rooms.length, finished: true, score: { firstRight: 63, firstHint: 63 } });
+  const d = RCode.decode(code);
+  assert.equal(S.countsFit(d, L.rooms), 'vragen');
+  const got = S.score(S.stateFromCounts(d, L.rooms), L.rooms);
+  assert.equal(got.points, totalQ * 30 + L.rooms.length * 50 + 100);
+  const ok = RCode.decode(RCode.encode({ slug: L.slug, roomsDone: 1, roomsTotal: L.rooms.length, score: { firstRight: 1, firstHint: 1 } }));
+  assert.equal(S.countsFit(ok, L.rooms), null);
+  const wrongTotal = RCode.decode(RCode.encode({ slug: L.slug, roomsDone: 1, roomsTotal: L.rooms.length + 1, score: { firstRight: 1, firstHint: 0 } }));
+  assert.equal(S.countsFit(wrongTotal, L.rooms), 'kamers');
+});

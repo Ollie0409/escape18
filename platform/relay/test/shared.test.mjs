@@ -105,3 +105,18 @@ test('rate limiter: fixed window, retry-after, window reset, bounded memory', ()
   m('x'); m('y'); m('z'); // x evicted
   assert.equal(m('x'), 0, 'evicted key starts again, memory stays bounded');
 });
+
+test('poll hub: unconfirmed messages are capped by count and by bytes, the session is then dropped (memory stays bounded)', async () => {
+  const { makePollHub } = await import('../shared.js');
+  const log = { disc: 0 };
+  const hub = makePollHub({ connect: () => ({ conn: 'c1' }), receive: () => {}, disconnect: () => { log.disc++; }, maxBytes: 1000, holdMs: 0 });
+  const q = new URLSearchParams({ code: 'ABCDE', role: 'pupil', team: 'TeamAAAA01' });
+  const r = JSON.parse((await hub.request('POST', q, '{"frames":[]}')).body);
+  assert.ok(r.sid);
+  hub.push('c1', JSON.stringify({ t: 'x', pad: 'a'.repeat(600) }));
+  hub.push('c1', JSON.stringify({ t: 'x', pad: 'a'.repeat(600) })); // over 1000 bytes unconfirmed
+  assert.equal(log.disc, 1);
+  const g = new URLSearchParams({ code: 'ABCDE', role: 'pupil', team: 'TeamAAAA01', sid: r.sid, hold: '0' });
+  assert.deepEqual(JSON.parse((await hub.request('GET', g)).body), { error: 'sid' });
+  hub.stop();
+});

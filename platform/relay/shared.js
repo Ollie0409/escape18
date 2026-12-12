@@ -183,6 +183,7 @@ export const POLL_HOLD_MS = 20000;   // a GET waits at most this long for a mess
 export const POLL_TTL_MS = 45000;    // a session without any request for this long is closed (the team goes offline)
 export const POLL_BATCH_MS = 40;     // a waiting GET collects messages for this long before it answers (fewer requests)
 export const POLL_MAX_OUT = 400;     // unconfirmed messages per session; more: the session is dropped and the client starts again
+export const POLL_MAX_BYTES = 1024 * 1024; // ... and at most this many bytes (a snapshot can be large); more: the session is dropped
 export const POLL_MAX_FRAMES = 50;   // frames per POST
 export const POLL_BODY_MAX = 256 * 1024; // POST body cap (bytes); a frame itself stays under P.MAX_FRAME
 export const POLL_RATE = 300, POLL_RATE_WINDOW_MS = 60 * 1000; // requests per session per window (a normal client needs < 60)
@@ -204,6 +205,7 @@ export function makePollHub(opts) {
   const ttl = opts.ttlMs == null ? POLL_TTL_MS : opts.ttlMs;
   const batch = opts.batchMs == null ? POLL_BATCH_MS : opts.batchMs;
   const maxOut = opts.maxOut || POLL_MAX_OUT;
+  const maxBytes = opts.maxBytes || POLL_MAX_BYTES;
   const rate = opts.rate || POLL_RATE;
   const sessions = new Map(); // sid -> session
   const byConn = new Map();   // relay-core conn -> session
@@ -211,7 +213,7 @@ export function makePollHub(opts) {
   let sweepT = null;
 
   const reply = (status, obj) => ({ status, body: typeof obj === 'string' ? obj : JSON.stringify(obj) });
-  function trim(S, since) { if (typeof since === 'number' && isFinite(since)) while (S.out.length && S.out[0].id <= since) S.out.shift(); }
+  function trim(S, since) { if (typeof since === 'number' && isFinite(since)) while (S.out.length && S.out[0].id <= since) S.bytes -= S.out.shift().text.length; }
   function body(S, end) {
     const list = S.out.map((e) => { e.handed = true; return '{"id":' + e.id + ',"m":' + e.text + '}'; });
     return '{"sid":"' + S.sid + '","msgs":[' + list.join(',') + ']' + (end ? ',"end":true' : '') + '}';
@@ -272,7 +274,7 @@ export function makePollHub(opts) {
       if (b.close === true) return reply(200, { ok: true });
       const r = opts.connect(p);
       if (!r || r.err) return reply(200, { error: (r && r.err) || 'no-class' });
-      S = { sid: P.randomString(24), conn: r.conn, auth: { code: p.code, role: p.role, key: p.key, team: p.team }, out: [], nextId: 1, waiter: null,
+      S = { sid: P.randomString(24), conn: r.conn, auth: { code: p.code, role: p.role, key: p.key, team: p.team }, out: [], bytes: 0, nextId: 1, waiter: null,
         closed: false, last: now(), rate: { start: now(), n: 0 } };
       sessions.set(S.sid, S);
       byConn.set(S.conn, S);
@@ -337,7 +339,8 @@ export function makePollHub(opts) {
     push(conn, text) {
       const S = byConn.get(conn);
       if (!S || S.closed) return;
-      if (S.out.length >= maxOut) { drop(S); return; }
+      if (S.out.length >= maxOut || S.bytes + text.length > maxBytes) { drop(S); return; }
+      S.bytes += text.length;
       S.out.push({ id: S.nextId++, text, handed: false });
       wake(S);
     },

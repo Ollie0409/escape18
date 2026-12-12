@@ -28,6 +28,17 @@
   function roomOk(L, room) { return !L.ids || L.ids.indexOf(room) >= 0; }
   function questionOk(L, room, q) { return roomOk(L, room) && (!L.qs || (hasOwn(L.qs, room) && L.qs[room].indexOf(q) >= 0)); }
 
+  function totalQuestions(L) { if (!L.qs) return null; var n = 0; Object.keys(L.qs).forEach(function (r) { n += L.qs[r].length; }); return n; }
+  // Does a decoded wedstrijd result code fit the lesson? null when it does, else 'kamers' or 'vragen'. The counts are 6 bits each,
+  // so a mistyped or made-up code could hold more than the lesson has; score() caps it too, this is for the teacher's message.
+  function countsFit(c, lessonRooms) {
+    var L = lessonIndex(lessonRooms), sc = (c && c.score) || c || {};
+    if (L.ids && (!(c.roomsDone <= L.ids.length) || (c.roomsTotal != null && c.roomsTotal !== L.ids.length))) return 'kamers';
+    var cap = totalQuestions(L);
+    if (cap != null && (Number(sc.firstRight) || 0) + (Number(sc.firstHint) || 0) > cap) return 'vragen';
+    return null;
+  }
+
   // Score of one team state (relay-core TeamState, or the state from track()).
   // -> {points, questionPoints, roomPoints, finishBonus, firstRight, firstHint, roomsDone, roomsTotal, finished, finishedAt, lastProgressAt}
   function score(T, lessonRooms) {
@@ -36,6 +47,8 @@
     var first = 0, firstHint = 0;
     if (T.rc && typeof T.rc === 'object') { // counts from a wedstrijd result code (core/resultcode.js), see stateFromCounts
       first = Math.max(0, Math.floor(Number(T.rc.firstRight) || 0)); firstHint = Math.max(0, Math.floor(Number(T.rc.firstHint) || 0));
+      var cap = totalQuestions(L); // a typed code can never score more questions than the lesson has
+      if (cap != null) { first = Math.min(first, cap); firstHint = Math.min(firstHint, cap - first); }
     } else if (T.qs && typeof T.qs === 'object') {
       Object.keys(T.qs).forEach(function (k) {
         var cut = k.indexOf('/');
@@ -129,5 +142,5 @@
     return { rc: { firstRight: sc.firstRight || 0, firstHint: sc.firstHint || 0 }, roomsDone: done, finished: c.finished === true, finishedAt: null, lastProgressAt: null };
   }
 
-  return { POINTS: POINTS, score: score, stateFromCounts: stateFromCounts, compare: compare, rank: rank, newState: newState, track: track };
+  return { POINTS: POINTS, score: score, countsFit: countsFit, stateFromCounts: stateFromCounts, compare: compare, rank: rank, newState: newState, track: track };
 });

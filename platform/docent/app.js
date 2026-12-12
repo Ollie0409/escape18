@@ -331,14 +331,21 @@
   function teamList() {
     var list = Object.keys(S.teams).map(function (k) { return S.teams[k]; }).sort(function (a, b) { return (a.n || 0) - (b.n || 0); });
     if (!S.liveCodes.length || !Score) return list;
-    var used = {}, extra = [], maxN = list.reduce(function (m, t) { return Math.max(m, t.n || 0); }, 0);
+    var extra = [], maxN = list.reduce(function (m, t) { return Math.max(m, t.n || 0); }, 0), best = {}, codes = [];
+    var pts = function (d) { return Score.score(Score.stateFromCounts(d, rooms()), rooms()).points; };
+    // One row per team: a second code with the same name index (the pupil asked for a new code later) never counts twice, the better one stays.
     S.liveCodes.forEach(function (d) {
+      if (d.name == null) { codes.push(d); return; }
+      if (!best[d.name] || pts(d) > pts(best[d.name])) best[d.name] = d;
+    });
+    Object.keys(best).forEach(function (k) { codes.push(best[k]); });
+    codes.forEach(function (d) {
       var hit = null;
-      if (d.name != null) for (var i = 0; i < list.length; i++) if (list[i].name === d.name && !used[list[i].team]) { hit = list[i]; break; }
+      if (d.name != null) for (var i = 0; i < list.length; i++) if (list[i].name === d.name) { hit = list[i]; break; }
       if (hit) {
-        used[hit.team] = true;
-        var idx = list.indexOf(hit);
-        list[idx] = Object.assign({}, hit, Score.stateFromCounts(d, rooms(), hit.roomsDone), { qs: null, byCode: d.code });
+        // The team is on the relay too: the code only counts when it holds more than the relay has (never double, never less).
+        var idx = list.indexOf(hit), fromCode = Score.stateFromCounts(d, rooms(), hit.roomsDone);
+        if (Score.score(fromCode, rooms()).points > Score.score(hit, rooms()).points) list[idx] = Object.assign({}, hit, fromCode, { qs: null, byCode: d.code });
       } else {
         var n = maxN + extra.length + 1, nm = d.name != null && P.TEAM_NAMES ? P.TEAM_NAMES[d.name] : null;
         extra.push(Object.assign({ team: 'code-' + d.code.replace(/-/g, ''), n: n, label: nm || ('Groep ' + n), colour: COLOURS[colourIdx(n)], name: d.name, online: false,
@@ -724,7 +731,7 @@
     if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } S.conn = null; }
     var saved = loadStore();
     if (saved && saved.mode === 'offline' && saved.lesson === lesson.slug && Array.isArray(saved.codes)) {
-      saved.codes.forEach(function (c) { var d = RC && RC.decode(c); if (d && d.ok && d.slug === lesson.slug) S.offline.push(d); });
+      saved.codes.forEach(function (c) { var d = RC && RC.decode(c); if (d && d.ok && d.slug === lesson.slug && !(d.score && Score && Score.countsFit(d, lesson.rooms))) S.offline.push(d); });
     }
     setView('offline');
     $('hOffline').textContent = lesson.title + ': zonder internet';
@@ -757,6 +764,7 @@
     var d = RC.decode(raw);
     if (!d.ok) return fail(ERR_TEXT[d.err] || 'Deze code klopt niet.');
     if (d.slug !== S.lesson.slug) { var o = lessonBySlug(d.slug); return fail('Deze code hoort bij een andere les: ' + (o ? o.title : d.slug) + '.'); }
+    if (d.score && Score && Score.countsFit(d, S.lesson.rooms)) return fail('Deze code past niet bij deze les. Controleer of je hem goed hebt overgetypt.');
     for (var i = 0; i < S.offline.length; i++) if (S.offline[i].code === d.code) return fail('Deze code is al ingevoerd (' + 'Groep ' + (i + 1) + ').');
     S.offline.push(d); saveOffline();
     inp.value = ''; inp.removeAttribute('aria-invalid');
@@ -775,6 +783,7 @@
     var d = RC.decode(raw);
     if (!d.ok) return fail(ERR_TEXT[d.err] || 'Deze code klopt niet.');
     if (!S.lesson || d.slug !== S.lesson.slug) { var o = lessonBySlug(d.slug); return fail('Deze code hoort bij een andere les: ' + (o ? o.title : d.slug) + '.'); }
+    if (d.score && Score && Score.countsFit(d, S.lesson.rooms)) return fail('Deze code past niet bij deze les. Controleer of je hem goed hebt overgetypt.');
     if (!d.score) return fail('Deze code heeft geen wedstrijdpunten. Vraag het team om de code van 12 tekens op het eindscherm.');
     for (var i = 0; i < S.liveCodes.length; i++) if (S.liveCodes[i].code === d.code) return fail('Deze code is al ingevoerd.');
     S.liveCodes.push(d);
@@ -948,7 +957,7 @@
         S.code = saved.code; S.key = saved.key; S.research = !!saved.research; S.classMode = saved.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
         S.relayVia = saved.via === 'poll' ? 'poll' : S.relayVia;
         S.lesson = lessonBySlug(saved.lesson);
-        S.liveCodes = (Array.isArray(saved.codes) ? saved.codes : []).map(function (c) { return RC && RC.decode(c); }).filter(function (d) { return d && d.ok && d.score && S.lesson && d.slug === S.lesson.slug; });
+        S.liveCodes = (Array.isArray(saved.codes) ? saved.codes : []).map(function (c) { return RC && RC.decode(c); }).filter(function (d) { return d && d.ok && d.score && S.lesson && d.slug === S.lesson.slug && !Score.countsFit(d, S.lesson.rooms); });
         if (S.lesson) S.minutes = S.lesson.minutes || 45;
         enterLive();
       } else if (saved && saved.mode === 'offline' && lessonBySlug(saved.lesson)) {
