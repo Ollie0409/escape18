@@ -2,7 +2,7 @@
 #
 # Small and modular on purpose: every job stands alone (checkout, one runtime, one command), so each can later move as one
 # job or step into the shared workflow of the repo (make.py check, node tests, a Playwright subset; no secrets, no deploy).
-# Jobs: padbewaker (protected paths), pilotpoort (the six rules of 4.8), relay (S1 check, syntax check, node:test, the local
+# Jobs: padbewaker (protected paths), pilotpoort (the six rules of 4.8, rule 6 on a freshly built deploy bundle), relay (S1 check, syntax check, node:test, the local
 # capacity gate of VE9 in workerd), e2e-live (the live specs in Chromium, Firefox and WebKit).
 name: wedstrijdmodus
 
@@ -53,8 +53,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Rule 6 (PLAN v3 4.8, VE8): the deploy bundle (live/, the lesson copy from origin/main, the root config.js) is built here
+      # exactly as `npm run deploy` builds it (no npm packages needed), then checked byte for byte against main. Nothing is deployed.
+      - name: Deploy bundle (relay/bundle.mjs), not deployed
+        run: node relay/bundle.mjs --ref origin/main --out relay/dist/site
       # Target and source branch come from GITHUB_BASE_REF / GITHUB_HEAD_REF (pull request) or GITHUB_REF_NAME (push).
-      - run: python tools/pilotpoort.py --base origin/main --main-ref origin/main
+      - run: python tools/pilotpoort.py --base origin/main --main-ref origin/main --bundle relay/dist/site
 
   relay:
     name: relay (node:test)

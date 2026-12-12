@@ -23,9 +23,12 @@ Rules (PLAN v3 4.8):
      platform/catalog.json, gives an object with that slug (any nesting, any case) a truthy "wedstrijd".
   5. No service worker in live/: no file or folder named sw, sw-*, service-worker* or workbox*, and no text serviceWorker,
      'service'+'Worker', sw-register, E18P_SW or workbox in any text file there (PLAN v3 IF2 and 4.8 rule 5).
-  6. The lesson copy in the deploy bundle is byte-identical to main: with --bundle DIR, every lesson folder and the root
-     config.js in DIR must hold exactly the files of the main tree (--main-ref), byte for byte. Without a bundle the rule is
-     n.v.t. (the bundle comes with the own domain in F4).
+  6. The lesson copy in the deploy bundle is byte-identical to main: with --bundle DIR (made by relay/bundle.mjs), every
+     lesson folder and the root config.js in DIR must hold exactly the files of the main tree (--main-ref), byte for byte.
+     The bundle also holds nothing else: only live/, the lesson folders, config.js and _headers at the top; never route-18 or
+     verzekerd; the lesson folders are exactly the lessons of the bundle's live/catalog.json, whose entries equal those of
+     live/catalog.json; every other file in live/ equals the working tree (live/sim/ may be left out), and
+     live/core/config.js differs only in the relay value. Without a bundle the rule is n.v.t.
 
 Exit 0 = every rule in orde or n.v.t., 1 = a rule fails (details on stderr), 2 = git or usage error.
 
@@ -60,6 +63,7 @@ SW_NAME_RE = re.compile(r'(^|/)(sw\d*|service-?worker\w*|workbox\w*)([-_.][^/]*)
 SW_TEXT_RE = re.compile(r'''service[-_]?worker|["']service["']\s*\+|sw-register|E18P_SW|workbox''', re.I)
 SCAN_EXT = ('.js', '.mjs', '.cjs', '.json', '.jsonc', '.toml', '.html', '.htm', '.yml', '.yaml', '.webmanifest', '.css', '.txt')
 SKIP_DIRS = {'node_modules', '.wrangler', '.git'}
+BUNDLE_DIR = 'relay/dist'  # output of relay/bundle.mjs (git-ignored), checked by rule 6 with --bundle, not scanned as source
 ENV_FILE_RE = re.compile(r'^(wrangler\.(toml|json|jsonc)|\.dev\.vars.*|\.env.*|.*\.vars)$', re.I)
 CATALOGS = ('lessons.json', 'platform/catalog.json')
 
@@ -141,7 +145,7 @@ def walk(repo, top):
     if not os.path.isdir(base):
         return out
     for d, dirs, files in os.walk(base):
-        dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS)
+        dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS and os.path.relpath(os.path.join(d, x), repo).replace(os.sep, '/') != BUNDLE_DIR)
         for f in sorted(files):
             out.append(os.path.relpath(os.path.join(d, f), repo).replace(os.sep, '/'))
     return out
@@ -197,7 +201,7 @@ def env_files(repo):
     """Deploy and environment files anywhere in the repo (a root wrangler.toml, .dev.vars, .env.production), as relative paths."""
     out = []
     for d, dirs, files in os.walk(repo):
-        dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS and os.path.relpath(os.path.join(d, x), repo).replace(os.sep, '/') != BUNDLE_DIR]
         for f in files:
             if ENV_FILE_RE.match(f):
                 out.append(os.path.relpath(os.path.join(d, f), repo).replace(os.sep, '/'))
@@ -290,7 +294,7 @@ def blob_sha(data):
 def rule6(repo, ctx):
     bundle = ctx['bundle']
     if not bundle:
-        return 'n.v.t.', 'geen deploybundel opgegeven (--bundle); komt met het eigen domein in F4'
+        return 'n.v.t.', 'geen deploybundel opgegeven (--bundle; maken met node relay/bundle.mjs)'
     if not os.path.isdir(bundle):
         return 'FOUT', ['deploybundel bestaat niet: ' + bundle]
     main_ref = ctx['main_ref']
@@ -313,7 +317,7 @@ def rule6(repo, ctx):
                 with open(full, 'rb') as fh:
                     have[rel] = blob_sha(fh.read())
     tops = set(p.split('/', 1)[0] for p in have)
-    bad = []
+    bad = bundle_shape(repo, bundle, lessons)
     for p in sorted(have):
         if p not in want:
             bad.append(p + ': staat niet op ' + main_ref)
@@ -324,8 +328,70 @@ def rule6(repo, ctx):
         if top in tops and p not in have:
             bad.append(p + ': ontbreekt in de bundel')
     if bad:
-        return 'FOUT', ['lessenkopie in de bundel niet byte-identiek aan ' + main_ref + ':'] + bad
-    return 'in orde', str(len(have)) + ' lesbestanden byte-identiek aan ' + main_ref
+        return 'FOUT', ['deploybundel klopt niet (lessenkopie niet byte-identiek aan ' + main_ref + ', of live/ anders dan de werkboom; opnieuw maken met node relay/bundle.mjs):'] + bad
+    return 'in orde', (str(len(have)) + ' lesbestanden byte-identiek aan ' + main_ref + ' (lessen: ' + (', '.join(sorted(tops - {'config.js'})) or 'geen')
+                       + '); live/ gelijk aan de werkboom')
+
+
+BUNDLE_TOPS = ('live', 'config.js', '_headers')
+BUNDLE_OPTIONAL = ('live/sim/',)  # Node-only tools of live/ that a bundle leaves out
+RELAY_RE = re.compile(r'relay:\s*(?:\'[^\']*\'|\(location\.protocol === \'https:\' \? \'wss://\' : \'ws://\'\) \+ location\.host)')
+
+
+def bundle_shape(repo, bundle, lessons):
+    """What a deploy bundle may hold besides the byte-identical lesson copy (rule 6). -> list of problems."""
+    bad = []
+    entries = sorted(os.listdir(bundle))
+    for top in entries:
+        if top.lower().strip('/') in NEVER_CONTEST:
+            bad.append(top + '/: Route 18 en Verzekerd horen nooit in de bundel')
+        elif top not in BUNDLE_TOPS and top not in lessons:
+            bad.append(top + ': hoort niet in de bundel (alleen live/, lesmappen, config.js en _headers)')
+    try:
+        with open(os.path.join(bundle, 'live', 'catalog.json'), encoding='utf-8') as f:
+            bcat = json.load(f)
+        with open(os.path.join(repo, 'live', 'catalog.json'), encoding='utf-8') as f:
+            scat = json.load(f)
+    except (OSError, ValueError) as e:
+        return bad + ['live/catalog.json in bundel of werkboom niet leesbaar: ' + str(e)]
+    src = {l.get('slug'): l for l in scat.get('lessons', []) if isinstance(l, dict)}
+    slugs = []
+    for l in bcat.get('lessons', []) if isinstance(bcat, dict) else []:
+        slug = l.get('slug') if isinstance(l, dict) else None
+        slugs.append(slug)
+        if never_contest(slug):
+            bad.append('live/catalog.json: ' + str(slug) + ' hoort nooit in de bundel')
+        elif src.get(slug) != l:
+            bad.append('live/catalog.json: ' + str(slug) + ' wijkt af van live/catalog.json in de werkboom')
+    lesson_tops = set(t for t in entries if t in lessons)
+    for slug in sorted(set(s for s in slugs if isinstance(s, str)) - lesson_tops):
+        bad.append(slug + '/: staat in de catalogus van de bundel, maar de lesmap ontbreekt')
+    for top in sorted(lesson_tops - set(slugs)):
+        bad.append(top + '/: lesmap zonder les in de catalogus van de bundel')
+    # live/: equal to the working tree, except the generated config.js (relay only) and catalog.json (checked above)
+    want = set(walk(repo, 'live'))
+    have = set('live/' + os.path.relpath(os.path.join(d, f), os.path.join(bundle, 'live')).replace(os.sep, '/')
+               for d, _, files in os.walk(os.path.join(bundle, 'live')) for f in files)
+    for rel in sorted(have - want):
+        bad.append(rel + ': staat niet in live/ van de werkboom')
+    for rel in sorted(want - have):
+        if not rel.startswith(BUNDLE_OPTIONAL):
+            bad.append(rel + ': ontbreekt in de bundel')
+    for rel in sorted(want & have):
+        if rel == 'live/catalog.json':
+            continue
+        with open(os.path.join(repo, rel), 'rb') as f:
+            a = f.read()
+        with open(os.path.join(bundle, rel), 'rb') as f:
+            b = f.read()
+        if rel == 'live/core/config.js':
+            na = RELAY_RE.sub('relay: X', a.decode('utf-8', 'replace'))
+            nb = RELAY_RE.sub('relay: X', b.decode('utf-8', 'replace'))
+            if na != nb or len(RELAY_RE.findall(b.decode('utf-8', 'replace'))) != 1:
+                bad.append(rel + ': wijkt meer af dan de relay (eigen oorsprong)')
+        elif a != b:
+            bad.append(rel + ': wijkt af van live/ in de werkboom')
+    return bad
 
 
 RULES = [

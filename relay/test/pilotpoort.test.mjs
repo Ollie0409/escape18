@@ -176,18 +176,31 @@ test('pilotpoort rule 5: a service worker in live/ fails (file name or registrat
   }
 });
 
+// A bundle as relay/bundle.mjs makes it from liveRepo(): live/ with the relay on the page's own origin and a catalog of the
+// bundled lessons, the lesson folders and config.js from main, and _headers.
+const SAME_ORIGIN = "relay: (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host";
+function makeBundle(dir) {
+  const bundle = fs.mkdtempSync(path.join(os.tmpdir(), 'bundel-'));
+  fs.cpSync(path.join(dir, 'live'), path.join(bundle, 'live'), { recursive: true });
+  const cfg = path.join(bundle, 'live/core/config.js');
+  fs.writeFileSync(cfg, fs.readFileSync(cfg, 'utf8').replace("relay: ''", SAME_ORIGIN));
+  const cat = JSON.parse(fs.readFileSync(path.join(dir, 'live/catalog.json'), 'utf8'));
+  write(bundle, 'live/catalog.json', JSON.stringify({ lessons: cat.lessons.filter((l) => l.slug === 'maandbudget') }));
+  for (const rel of ['maandbudget/index.html', 'maandbudget/img/a.svg', 'config.js']) {
+    fs.mkdirSync(path.dirname(path.join(bundle, rel)), { recursive: true });
+    fs.copyFileSync(path.join(dir, rel), path.join(bundle, rel));
+  }
+  write(bundle, '_headers', '/*\n  X-Content-Type-Options: nosniff\n');
+  return bundle;
+}
+
 test('pilotpoort rule 6: the lesson copy in a deploy bundle must be byte-identical to main', { skip }, () => {
   withRepo(liveRepo, (dir) => {
-    const bundle = fs.mkdtempSync(path.join(os.tmpdir(), 'bundel-'));
+    const bundle = makeBundle(dir);
     try {
-      for (const rel of ['maandbudget/index.html', 'maandbudget/img/a.svg', 'config.js']) {
-        fs.mkdirSync(path.dirname(path.join(bundle, rel)), { recursive: true });
-        fs.copyFileSync(path.join(dir, rel), path.join(bundle, rel));
-      }
-      write(bundle, 'live/docent/index.html', 'live files are not part of the lesson copy');
       let r = gate(dir, { bundle });
       assert.equal(r.status, 0, r.stdout + r.stderr);
-      assert.match(r.stdout, /regel 6 \([^)]*\): in orde \(3 lesbestanden/);
+      assert.match(r.stdout, /regel 6 \([^)]*\): in orde \(3 lesbestanden byte-identiek aan origin\/main \(lessen: maandbudget\)/);
       write(bundle, 'maandbudget/index.html', '<p>les maandbudget</p>\n'); // one byte more
       fails(gate(dir, { bundle }), 6, 'maandbudget/index.html: wijkt af');
       fs.copyFileSync(path.join(dir, 'maandbudget/index.html'), path.join(bundle, 'maandbudget/index.html'));
@@ -198,6 +211,34 @@ test('pilotpoort rule 6: the lesson copy in a deploy bundle must be byte-identic
       fails(gate(dir, { bundle }), 6, 'maandbudget/img/a.svg: ontbreekt');
       fails(gate(dir, { bundle: path.join(bundle, 'bestaat-niet') }), 6, 'bestaat niet');
     } finally { fs.rmSync(bundle, { recursive: true, force: true }); }
+  });
+});
+
+test('pilotpoort rule 6: a bundle holds nothing else (never Route 18 or Verzekerd, live/ as on the branch, config only with the own relay)', { skip }, () => {
+  withRepo(liveRepo, (dir) => {
+    const cases = [
+      // [what to change in a good bundle, text in the error]
+      [(b) => { fs.cpSync(path.join(dir, 'route-18'), path.join(b, 'route-18'), { recursive: true }); }, 'route-18/: Route 18 en Verzekerd horen nooit'],
+      [(b) => { fs.cpSync(path.join(dir, 'verzekerd'), path.join(b, 'verzekerd'), { recursive: true }); }, 'verzekerd/: Route 18 en Verzekerd horen nooit'],
+      [(b) => { fs.cpSync(path.join(dir, 'platform'), path.join(b, 'platform'), { recursive: true }); }, 'platform: hoort niet in de bundel'],
+      [(b) => { write(b, 'backend/Code.gs', 'x'); }, 'backend: hoort niet in de bundel'],
+      [(b) => { write(b, 'live/catalog.json', JSON.stringify({ lessons: [{ slug: 'maandbudget', wedstrijd: true }, { slug: 'route-18', wedstrijd: false }] })); }, 'route-18 hoort nooit in de bundel'],
+      [(b) => { write(b, 'live/catalog.json', JSON.stringify({ lessons: [{ slug: 'maandbudget', wedstrijd: true, extra: 1 }] })); }, 'maandbudget wijkt af van live/catalog.json'],
+      [(b) => { write(b, 'live/catalog.json', JSON.stringify({ lessons: [] })); }, 'maandbudget/: lesmap zonder les'],
+      [(b) => { write(b, 'live/speel/app.js', '// changed in the bundle'); }, 'live/speel/app.js: wijkt af'],
+      [(b) => { write(b, 'live/speel/extra.js', 'x'); }, 'live/speel/extra.js: staat niet in live/'],
+      [(b) => { fs.rmSync(path.join(b, 'live/config.js')); }, 'live/config.js: ontbreekt'],
+      [(b) => { const f = path.join(b, 'live/core/config.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('wedstrijd: false', 'wedstrijd: true')); }, 'live/core/config.js: wijkt meer af'],
+      [(b) => { const f = path.join(b, 'live/core/config.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(SAME_ORIGIN, "relay: 'wss://elders.example'")); }, null]
+    ];
+    for (const [change, text] of cases) {
+      const bundle = makeBundle(dir);
+      try {
+        change(bundle);
+        if (text) fails(gate(dir, { bundle }), 6, text);
+        else assert.equal(gate(dir, { bundle }).status, 0); // a fixed relay address is allowed (variant B, PLAN v3 4.1)
+      } finally { fs.rmSync(bundle, { recursive: true, force: true }); }
+    }
   });
 });
 
