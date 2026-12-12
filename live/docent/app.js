@@ -814,8 +814,17 @@
     $('pjClose').focus();
     try { var el = document.documentElement; if (el.requestFullscreen && !document.fullscreenElement) { var p = el.requestFullscreen(); if (p && p.catch) p.catch(function () { /* not allowed */ }); } } catch (e) { /* ignore */ }
   }
+  // Firefox and Safari use the first Escape to leave fullscreen and never pass the key to the page, so leaving the fullscreen of
+  // the projector view also closes it (one Escape in every browser; e2e in Chromium, Firefox and WebKit).
+  var pjFull = false;
+  function onFullscreenChange() {
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fs) { pjFull = !$('projector').hidden; return; }
+    if (pjFull) { pjFull = false; closeProjector(); }
+  }
   function closeProjector() {
     if ($('projector').hidden) return;
+    pjFull = false;
     show('projector', false);
     document.body.style.overflow = '';
     try { if (document.fullscreenElement && document.exitFullscreen) { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function () { }); } } catch (e) { /* ignore */ }
@@ -888,6 +897,8 @@
       renderBoard();
     });
     window.addEventListener('resize', function () { if (!$('projector').hidden) renderBoard(); });
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !$('projector').hidden) { e.preventDefault(); closeProjector(); }
       if (e.key === 'Tab' && !$('projector').hidden) {

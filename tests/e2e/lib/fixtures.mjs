@@ -77,7 +77,8 @@ export const test = base.extend({
     await w.collectCsp();
     // L-FAVICON (fixed 4 Dec 2026): every page with a CSP now has an icon link (lesson pages: the logo as a data: SVG), so Firefox no
     // longer asks for /favicon.ico; a favicon CSP violation counts as a failure again.
-    const real = w.console.filter(c => !/Failed to load resource|net::ERR_|NetworkError|blocked by|Cross-Origin Request Blocked|access control checks|Load failed|due to access control/i.test(c.text));
+    // A refused WebSocket is a network error like net::ERR_ in Chromium; Firefox and WebKit word it differently (live mode relay tests).
+    const real = w.console.filter(c => !/Failed to load resource|net::ERR_|NetworkError|blocked by|Cross-Origin Request Blocked|access control checks|Load failed|due to access control|can.t establish a connection to the server at wss?:|WebSocket connection to '[^']*' failed/i.test(c.text));
     if (w.csp.length || w.pageErrors.length || (!allowConsoleErrors && real.length) || w.external.length) {
       testInfo.annotations.push({ type: 'browser-errors', description: JSON.stringify({ csp: w.csp, pageErrors: w.pageErrors, console: real, external: w.external }).slice(0, 3000) });
     }
