@@ -23,6 +23,7 @@
   // Wedstrijdmodus: offered only when E18P_CONFIG.wedstrijd is true, or with ?wedstrijd=1 in the URL (testing before the launch),
   // and only for lessons with wedstrijd: true in catalog.json (the relay checks the flag as well).
   var WEDSTRIJD_ON = CFG.wedstrijd === true || QS0.get('wedstrijd') === '1';
+  var PRIV_TEAMS_CONTEST = 'In een gewone les heten teams Team 1, Team 2 en zo verder, met een kleur. In een wedstrijd krijgt elk team een naam uit een vaste lijst, zoals De Spaarmuizen. Een team kan geen eigen naam typen.';
   var Score = window.E18P_Score, Board = window.E18P_Board, BoardView = window.E18P_BoardView;
   var STUCK_MS = 4 * 60 * 1000;
 
@@ -500,8 +501,7 @@
         '<dt>Nu in</dt><dd>' + esc(cur) + '</dd>' +
         '<dt>Eerste keer goed</dt><dd>' + (p === null ? '-' : p + '%') + (a.n ? ' <span class="muted">(' + a.n + ' vragen)</span>' : '') + '</dd>' +
         '<dt>Hints</dt><dd>' + (a.hints || 0) + '</dd>' +
-        '<dt>Voortoets</dt><dd>' + score(t.pre) + '</dd>' +
-        '<dt>Natoets</dt><dd>' + score(t.post) + '</dd>' +
+        (isContest() ? '' : '<dt>Voortoets</dt><dd>' + score(t.pre) + '</dd>' + '<dt>Natoets</dt><dd>' + score(t.post) + '</dd>') +
         '</dl></li>';
     }).join('');
   }
@@ -581,9 +581,10 @@
 
   function renderResults() {
     var rows = resultRows(), off = S.mode === 'offline', pc = off ? rows.some(function (r) { return r.points != null; }) : isContest();
+    var ck = checksCol(), cols = 7 + (pc ? 1 : 0) + (ck ? 2 : 0) + (off ? 1 : 0);
     var head = '<tr><th scope="col">Team</th>' + (off ? '<th scope="col">Code</th>' : '<th scope="col">Kleur</th>') + (pc ? '<th scope="col" class="num">Punten</th>' : '') +
       '<th scope="col" class="num">Kamers</th><th scope="col" class="num">Eerste keer goed</th><th scope="col" class="num">Hints</th>' +
-      '<th scope="col" class="num">Voortoets</th><th scope="col" class="num">Natoets</th><th scope="col">Klaar</th><th scope="col" class="num">Minuten</th>' +
+      (ck ? '<th scope="col" class="num">Voortoets</th><th scope="col" class="num">Natoets</th>' : '') + '<th scope="col">Klaar</th><th scope="col" class="num">Minuten</th>' +
       (off ? '<th scope="col"><span class="sr">Verwijderen</span></th>' : '') + '</tr>';
     var body = rows.length ? rows.map(function (r, i) {
       return '<tr><th scope="row">' + (off ? '' : swatch(r.n)) + esc(r.team) + (r.byCode ? ' <span class="badge muted">code ' + esc(r.byCode) + '</span>' : '') + '</th>' +
@@ -591,13 +592,12 @@
         '<td class="num">' + r.roomsDone + ' van ' + r.roomsTotal + '</td>' +
         '<td class="num">' + (r.pct === null ? '-' : r.pct + '%') + '</td>' +
         '<td class="num">' + r.hints + '</td>' +
-        '<td class="num">' + (r.pre === null ? '-' : r.pre + '/' + r.max) + '</td>' +
-        '<td class="num">' + (r.post === null ? '-' : r.post + '/' + r.max) + '</td>' +
+        (ck ? '<td class="num">' + (r.pre === null ? '-' : r.pre + '/' + r.max) + '</td>' + '<td class="num">' + (r.post === null ? '-' : r.post + '/' + r.max) + '</td>' : '') +
         '<td>' + (r.finished ? 'Ja' : 'Nee') + '</td>' +
         '<td class="num">' + (r.minutes === null ? '-' : r.minutes) + '</td>' +
         (off ? '<td><button type="button" class="btn ghost small row-del" data-del="' + i + '">Verwijder<span class="sr"> ' + esc(r.team) + '</span></button></td>' : '') +
         '</tr>';
-    }).join('') : '<tr><td colspan="' + (off || pc ? 10 : 9) + '" class="muted">' + (off ? 'Nog geen codes ingevoerd.' : 'Nog geen teams.') + '</td></tr>';
+    }).join('') : '<tr><td colspan="' + cols + '" class="muted">' + (off ? 'Nog geen codes ingevoerd.' : 'Nog geen teams.') + '</td></tr>';
     $('resWrap').innerHTML = '<table class="table"><caption class="sr">Resultaten per team</caption><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
     var none = !rows.length;
     $('btnCsv').disabled = none; $('btnCopy').disabled = none;
@@ -605,11 +605,16 @@
 
   var CSV_COLS = ['team', 'kleur', 'kamers_klaar', 'kamers_totaal', 'eerste_poging_goed_pct', 'hints', 'voortoets', 'natoets', 'klaar', 'minuten'];
   function pointsCol() { return S.mode === 'offline' ? resultRows().some(function (r) { return r.points != null; }) : isContest(); }
-  function csvCols() { return pointsCol() ? CSV_COLS.concat(['punten']) : CSV_COLS; }
+  // Start and end check: not in a live wedstrijd (the relay does not keep them there; they never count for points).
+  function checksCol() { return S.mode === 'offline' || !isContest(); }
+  function csvCols() {
+    var c = checksCol() ? CSV_COLS : CSV_COLS.filter(function (k) { return k !== 'voortoets' && k !== 'natoets'; });
+    return pointsCol() ? c.concat(['punten']) : c;
+  }
   function tableData() {
-    var pc = pointsCol();
+    var pc = pointsCol(), ck = checksCol();
     return resultRows().map(function (r) {
-      var a = [r.team, r.kleur, r.roomsDone, r.roomsTotal, nz(r.pct), r.hints, nz(r.pre), nz(r.post), r.finished ? 'ja' : 'nee', nz(r.minutes)];
+      var a = [r.team, r.kleur, r.roomsDone, r.roomsTotal, nz(r.pct), r.hints].concat(ck ? [nz(r.pre), nz(r.post)] : []).concat([r.finished ? 'ja' : 'nee', nz(r.minutes)]);
       return pc ? a.concat([nz(r.points)]) : a;
     });
   }
@@ -936,6 +941,8 @@
   /* ---------- boot ---------- */
   function boot() {
     wire();
+    // Privacy note on the pick screen: with the wedstrijd choice on, say how teams are named in both modes.
+    if (WEDSTRIJD_ON && $('privTeams')) $('privTeams').textContent = PRIV_TEAMS_CONTEST;
     try { if (window.E18P_SW && window.E18P_SW.register) { var r = window.E18P_SW.register(); if (r && r.catch) r.catch(function () { }); } } catch (e) { /* ignore */ }
     setInterval(tick, 250);
     setInterval(function () { if (S.mode === 'live' && S.cls && S.cls.state === 'running') { renderGrid(); renderSummary(); } }, 15000);

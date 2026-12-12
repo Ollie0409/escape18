@@ -146,11 +146,15 @@
           break;
         }
         case 'lock': T.lock = { opened: !!d.opened }; break;
-        case 'check': if (d.phase === 'start') T.pre = { score: d.score, max: d.max }; else T.post = { score: d.score, max: d.max }; break;
+        // Wedstrijd: start and end check and the closing 1 to 5 ratings never count for points and the teacher view does not show
+        // them, so the relay does not keep them (data minimisation, compliancetoets fase 4a; Keuze, omkeerbaar). The ack still goes out.
+        case 'check':
+          if (isWedstrijd(C)) return false;
+          if (d.phase === 'start') T.pre = { score: d.score, max: d.max }; else T.post = { score: d.score, max: d.max }; break;
         case 'end':
           if (!T.finished) { T.finishedAt = t; T.lastProgressAt = t; }
           T.finished = true; T.room = null; T.sec = typeof d.sec === 'number' ? d.sec : T.sec; break;
-        case 'pupil_feedback': T.fun = d.fun; T.learned = d.learned; break;
+        case 'pupil_feedback': if (isWedstrijd(C)) return false; T.fun = d.fun; T.learned = d.learned; break;
         default: return false; // teacher_start: no team state
       }
       return true;

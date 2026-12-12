@@ -280,3 +280,35 @@ test('name switches are limited per team (P.MAX_NAME_SWITCHES); the limit surviv
   core3.load(old);
   assert.equal(join(core3, w.code, tid(2)).welcome.left, P.MAX_NAME_SWITCHES);
 });
+
+// Compliancetoets fase 4a, Keuze (omkeerbaar): in a wedstrijd the relay keeps no start/end check scores and no 1 to 5 ratings
+// (they never count for points and the teacher view does not show them). A gewone les keeps them as before. Events are still acked.
+test('data minimisation: a wedstrijd class keeps no check scores and no ratings; a les class does', () => {
+  const { core } = setup();
+  const batch = (code) => [
+    ev('check', { phase: 'start', score: 3, max: 4 }, code, WLES),
+    ev('room', { room: CAT.rooms(WLES)[0] }, code, WLES),
+    ev('check', { phase: 'end', score: 4, max: 4 }, code, WLES),
+    ev('pupil_feedback', { fun: 5, learned: 4, wish: 'wonen' }, code, WLES)
+  ];
+  const w = core.createClass({ lesson: WLES, mode: 'wedstrijd' });
+  const a = join(core, w.code, tid(1));
+  assert.deepEqual(to(core, rx(core, a.conn, { t: 'events', seq: 1, batch: batch(w.code) }), a.conn), [{ t: 'ack', seq: 1 }]);
+  let T = core.exportClass(w.code).teams[0];
+  assert.deepEqual(T.roomsDone, [CAT.rooms(WLES)[0]], 'the other events in the same batch still count');
+  assert.equal(T.pre, null); assert.equal(T.post, null); assert.equal(T.fun, null); assert.equal(T.learned, null);
+  assert.ok(!JSON.stringify(core.dump()).includes('"wish"'), 'the topic wish is never kept');
+  // only check/feedback events: nothing changes, so no team update for the teacher, but the frame is acked
+  const t = core.connect(w.code, { role: 'teacher', key: w.key }).conn;
+  rx(core, t, { t: 'hello' });
+  const outs = rx(core, a.conn, { t: 'events', seq: 2, batch: [batch(w.code)[0], batch(w.code)[3]] });
+  assert.deepEqual(to(core, outs, a.conn), [{ t: 'ack', seq: 2 }]);
+  assert.deepEqual(to(core, outs, t), []);
+
+  const l = core.createClass({ lesson: WLES, mode: 'les' });
+  const b = join(core, l.code, tid(2));
+  rx(core, b.conn, { t: 'events', seq: 1, batch: batch(l.code) });
+  T = core.exportClass(l.code).teams[0];
+  assert.deepEqual(T.pre, { score: 3, max: 4 }); assert.deepEqual(T.post, { score: 4, max: 4 });
+  assert.equal(T.fun, 5); assert.equal(T.learned, 4);
+});

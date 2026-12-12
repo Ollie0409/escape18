@@ -60,8 +60,12 @@ test('mode choice: only with the switch (?wedstrijd=1) and the catalog flag; a l
   await page.goto(relay.url + '/platform/docent/');
   await expect(page.locator('[data-start]').first()).toBeVisible();
   await expect(page.locator('.modepick')).toHaveCount(0);
+  await expect(page.locator('#privTeams')).toHaveText('Teams heten Team 1, Team 2 en zo verder, met een kleur.');
   await page.goto(relay.url + '/platform/docent/?wedstrijd=1');
   await expect(page.locator(`input[name="mode-${SLUG}"]`)).toHaveCount(2);
+  // Privacy note: with the wedstrijd choice on it names both ways of naming teams (no "Team 1" promise for a wedstrijd)
+  await expect(page.locator('#privTeams')).toContainText('In een gewone les heten teams Team 1');
+  await expect(page.locator('#privTeams')).toContainText('In een wedstrijd krijgt elk team een naam uit een vaste lijst');
   for (const off of CAT.lessons.filter((l) => !l.wedstrijd)) await expect(page.locator(`input[name="mode-${off.slug}"]`)).toHaveCount(0);
   await expect(page.locator(`input[name="mode-${SLUG}"][value="les"]`)).toBeChecked();
   // Gewone les: nothing of the wedstrijd shows, for the teacher or the pupil
@@ -292,6 +296,8 @@ test('relay stops mid-lesson: teams keep playing, their result codes typed by th
   await add(c1);
   await expect(page.locator('#liveCodeErr')).toContainText('al ingevoerd');
   await expect(page.locator('#resWrap')).toContainText('code ' + c1);
+  // Compliancetoets: no start/end check columns in a wedstrijd (the relay does not keep them there)
+  await expect(page.locator('#resWrap thead')).not.toContainText(/Voortoets|Natoets/);
 
   // The board: the two teams with their code points, the bots with what the relay had, the podium from the same ranking
   await page.locator('#btnProjector').click();
