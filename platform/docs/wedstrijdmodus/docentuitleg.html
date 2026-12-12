@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Escape 18: wedstrijdmodus voor docenten</title><link rel="stylesheet" href="../doc.css">
+<!-- Concept (fase 4a, 12 december 2026). Beschrijft de wedstrijdmodus zoals gebouwd op branch claude/wedstrijdmodus. De modus staat nog uit (wedstrijd: false in platform/core/config.js). Moet op één A4 passen: na elke wijziging opnieuw als pdf printen en pagina's tellen. -->
+<style>
+.cols{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.cols section h2{margin-top:1.1em}
+ol,ul{padding-left:1.3em}li{margin:2px 0}
+.pts{width:100%;font-size:15px}.pts td:last-child{text-align:right;white-space:nowrap;width:5.5em}
+.tip{border-left:6px solid var(--teal);background:var(--panel);padding:8px 12px}
+.foot{color:var(--muted);font-size:14px;margin-top:1.2em}
+@media print{
+  @page{size:A4;margin:11mm 12mm}
+  :root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#999;--teal:#000}
+  body{font-size:10.4pt;line-height:1.36;background:#fff;color:#000}
+  main{max-width:none;padding:0}
+  .back{display:none}
+  h1{font-size:17pt;margin:0 0 4pt}
+  h2{font-size:11.5pt;margin:8pt 0 2pt}
+  .cols section h2{margin-top:8pt}
+  p{margin:0 0 4pt}
+  ol,ul{margin:0 0 4pt}li{margin:1pt 0}
+  .cols{grid-template-columns:1fr 1fr;gap:0 7mm}
+  .pts{font-size:10pt}.pts td{padding:1.5pt 5pt}
+  .tip{border:1px solid #000;border-left:4pt solid #000;padding:4pt 7pt}
+  .foot{font-size:8.2pt;margin-top:5pt}
+  a{color:#000;text-decoration:none}
+  section{break-inside:avoid}
+}
+</style></head><body><main><a class="back" href="../../index.html">Terug naar Escape 18</a>
+<h1>Wedstrijdmodus: zo werkt het</h1>
+<p>In de wedstrijdmodus spelen tweetallen als team tegelijk dezelfde escape-les. Op het digibord staat een scorebord met de timer, de kamers per team en de punten. Leerlingen hebben geen account nodig en typen geen namen.</p>
+<div class="cols">
+<section>
+<h2>Starten</h2>
+<ol>
+<li>Kies op het docentscherm een les. Kies <b>Wedstrijd</b> en druk op <b>Start klas</b>. Het scherm test eerst de live verbinding.</li>
+<li>Klik op <b>Bord voor de klas</b> en laat het bord zien op het digibord. Daar staan de link, de QR-code en de klascode.</li>
+<li>Leerlingen werken in tweetallen op één apparaat. Ze scannen de QR-code, of openen de link en typen de klascode.</li>
+<li>Elk team krijgt een teamnaam uit een vaste lijst. In de wachtruimte mag een team nog een andere vrije naam kiezen.</li>
+<li>Staan alle teams op het bord? Druk op <b>Start de les</b>.</li>
+</ol>
+<h2>Het bord</h2>
+<ul>
+<li><b>Top 3</b> (standaard): per team de kamers die open zijn en de punten, plus de top 3.</li>
+<li><b>Alle teams</b>: alle teams op volgorde van de stand, met hun plek.</li>
+<li><b>Stand verbergen</b>: alleen de kamers per team, op naam, zonder punten.</li>
+<li>Het bord laat geen hints, checkscores of vastgelopen teams zien. Sluiten kan met <b>Sluiten</b> of Esc.</li>
+</ul>
+<h2>Pauze en einde</h2>
+<ul>
+<li>De knoppen voor de tijd staan op het docentscherm. Sluit het bord even met Esc. <b>Pauze</b> stopt de tijd. Op elk leerlingscherm staat dan dat je hebt gepauzeerd. <b>Verder</b> laat de tijd weer lopen. Met <b>-5 min</b> en <b>+5 min</b> pas je de tijd aan.</li>
+<li>Is de tijd om, dan dekken de leerlingschermen de les af. Geef je tijd bij, dan kunnen ze verder.</li>
+<li><b>Les afronden</b> sluit de wedstrijd. Het bord toont dan een podium en alle teams met hun punten. Staat de stand verborgen, dan blijven de punten weg.</li>
+</ul>
+</section>
+<section>
+<h2>Zo tellen de punten</h2>
+<table class="pts"><tbody>
+<tr><td>Vraag in één keer goed, zonder hint</td><td>30</td></tr>
+<tr><td>Vraag in één keer goed, met hint</td><td>15</td></tr>
+<tr><td>Niet in één keer goed</td><td>0</td></tr>
+<tr><td>Kamer klaar</td><td>50</td></tr>
+<tr><td>Les uitgespeeld</td><td>100 extra</td></tr>
+</tbody></table>
+<ul>
+<li>Alleen de eerste poging telt. Een fout antwoord kost niets, maar levert ook niets op. Gokken loont dus niet.</li>
+<li>Tijd telt alleen bij gelijke punten: eerst meer kamers klaar, dan eerder uitgespeeld, dan eerder de laatste punten.</li>
+<li>De start- en eindcheck en de mening aan het eind tellen niet mee.</li>
+</ul>
+<h2>Zonder live verbinding</h2>
+<ul>
+<li>Is er voor de start geen live verbinding, dan start de klas als gewone les met resultaatcodes, zonder bord. Soms werkt alleen het reservekanaal: dan gaat het iets trager, maar het bord werkt.</li>
+<li>Valt de verbinding weg tijdens de les? De teams spelen door. Aan het eind laat elk team een resultaatcode van 12 tekens zien.</li>
+<li>Typ die code bij <b>Resultaten</b> in, onder <b>Resultaatcode van een team</b>. De punten van dat team komen dan op het bord. Een team met een code staat bij gelijke punten achter de andere teams.</li>
+</ul>
+<h2>Na afloop</h2>
+<p class="tip">Bespreek na het podium de inhoud, niet alleen de punten. Bijvoorbeeld: welke vraag was lastig, en wat doe je als je dit zelf tegenkomt?</p>
+<h2>Goed om te weten</h2>
+<ul>
+<li><b>Route 18</b> en <b>Verzekerd na je 18e</b> zijn voorlopig niet als wedstrijd te spelen. Ze horen bij een lopende pilot.</li>
+<li>Geen namen, geen accounts, geen vrije tekst. Tien minuten na Les afronden wist de server de klas, en uiterlijk 12 uur nadat je de klas maakte. Meer in de <a href="../privacy.html">privacynotitie</a>.</li>
+</ul>
+</section>
+</div>
+<p class="foot">Escape 18. Concept, december 2026: de wedstrijdmodus staat nog niet aan voor scholen.</p>
+</main></body></html>
