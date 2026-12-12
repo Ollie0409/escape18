@@ -244,7 +244,11 @@
     function setName(T, i) { T.name = i; T.label = P.TEAM_NAMES[i]; }
 
     // SP2: the class goal for pupils (the teacher page computes it from the team states itself).
-    function openRooms(C) { var n = 0; C.order.forEach(function (id) { n += (C.teams[id].roomsDone || []).length; }); return n; }
+    function openRooms(C) {
+      var ids = roomsOf(C.cls.lesson) || [], n = 0; // only rooms of the lesson, like core/board.js classGoal (forged room ids give no goal)
+      C.order.forEach(function (id) { (C.teams[id].roomsDone || []).forEach(function (r) { if (ids.indexOf(r) >= 0) n++; }); });
+      return n;
+    }
     function goalMsg(to, C) {
       return out(to, C.cls.code, { t: 'doel', open: openRooms(C), goal: P.classGoal(C.order.length, (roomsOf(C.cls.lesson) || []).length) });
     }

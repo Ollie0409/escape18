@@ -26,7 +26,9 @@
   function questionPoints(d) {
     d = d || {};
     if (d.right === false) return 0;
-    var tries = typeof d.tries === 'number' && isFinite(d.tries) ? Math.max(1, Math.floor(d.tries)) : 1;
+    // Same reading as the relay's validator (protocol.js: tries is a whole number 1 to 20, else absent): the pupil app scores the
+    // raw engine event, the relay the cleaned one, and both must give the same points.
+    var tries = typeof d.tries === 'number' && Math.floor(d.tries) === d.tries && d.tries >= 1 && d.tries <= 20 ? d.tries : 1;
     var wrong = d.first === true ? 0 : Math.max(1, tries - 1);
     return Math.max(0, POINTS.right - POINTS.cost * wrong - (d.hint === true ? POINTS.cost : 0));
   }
