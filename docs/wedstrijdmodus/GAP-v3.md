@@ -280,3 +280,18 @@ Open na F1:
 - Bordvenster via BroadcastChannel (DO16, F2); invoer testsleutel en ophogen tot 30 teams in de klaarzetpagina (F3); teambeheer (DO9, F3).
 - Bewaking met een GitHub Action (VE10, F6); tellingenbijdrage vóór het wissen (DM5, F5); `/api/export` (F5).
 - `live/docs/architecture.html` beschrijft nog de oude relay (gemarkeerd als verouderd); herschrijven in F5.
+
+## g. F2 wedstrijdkern (12 december 2026)
+
+Gebouwd volgens PLAN v3 F2, met tests; niets gedeployd, niets naar main. Status per regel staat in de tabellen hierboven (KLAAR (F2) of deels). Samengevat:
+
+- Score en zorgscore (SP1), resultaatcode versie 2, botsimulatie over alle lessen met de drie SP1-toetsen en de 25-minutenregel (sim-uitkomst.md); wedstrijdvlag nu alleen voor Je eerste maandbudget.
+- Bord: klasdoel standaard, top 3 op zorgscore met één klik, "Bord leeg", scoreregel, pauze, podium en daarna het klasresultaat; nergens banen of een volledige ranglijst, ook niet op het docentenscherm (BO1, BO2, BO5, BO6).
+- Leerling: statusbalk met punten, zorgscore in de race, klasdoel en hele minuten; "Kijk even naar het bord"; 30 s "Maak je vraag af"; geen naamwissel (LE2, LE3, DO5, DO8).
+- Herstelcode met controletekens uit het geheim: willekeurige pogingen met alleen de klascode kosten geen poging (F1-review).
+
+Naar een latere fase, met reden:
+- "Ik val in", eindtijd met terugrekenen, variantkeuze, ophogen tot 30 teams: horen bij de klaarzetpagina (DO1, F3).
+- Bordvenster via BroadcastChannel: wat het venster toont, hangt af van "Ziet de klas uw scherm?" en de beheerlaag (DO9), beide F3.
+- Nabespreking na het klasresultaat (DO7, F3); korte link op het eigen domein (VE8, F4, geldbesluit); LE4-test na het einde (F4, met de offline-route).
+- Eerste release: de drie lessen uit v3 3.0 halen de 25 minuten in het model niet. Besluit van de controlekamer na of vóór de dunne proefles.
