@@ -139,5 +139,48 @@ class RepoModusTest(unittest.TestCase):
             self.assertEqual(codes, {'P18'}, regels)
 
 
+
+class HtmlTest(unittest.TestCase):
+    """De gecommitte pagina's in hulp/ zijn precies wat de build maakt, en elke interne link bestaat."""
+    GEMAAKT = ['index.html', 'hulp.css', 'gratis-hulp/index.html', 'afzender/incassobureau/index.html',
+               'brief/voorbeeld-incasso/index.html', 'route/echt-of-nep/index.html']
+
+    def test_opnieuw_bouwen_geeft_geen_verschil(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                code = hulp_build.main(['--inhoud', str(VOORBEELD), '--repo-modus', '--vandaag', VANDAAG, '--html', tmp])
+            self.assertEqual(code, 0)
+            nieuw = sorted(str(p.relative_to(tmp)) for p in Path(tmp).rglob('*') if p.is_file())
+            self.assertEqual(nieuw, sorted(self.GEMAAKT))
+            for rel in nieuw:
+                self.assertEqual((Path(tmp) / rel).read_text(encoding='utf-8'),
+                                 (REPO / 'hulp' / rel).read_text(encoding='utf-8'), rel)
+
+    def test_links_en_regels_van_de_paginas(self):
+        import re
+        for rel in self.GEMAAKT:
+            if not rel.endswith('.html'):
+                continue
+            pad = REPO / 'hulp' / rel
+            s = pad.read_text(encoding='utf-8')
+            self.assertIn('<html lang="nl">', s)
+            self.assertIn('<meta name="robots" content="noindex">', s)
+            self.assertIn('Voorbeeld: verzonnen tekst', s)
+            self.assertNotIn('<script', s)
+            self.assertIsNone(re.search(r'(src|href)="(https?:)?//(?!example\.org/)', s.replace('href="https://', 'href="X')), rel)
+            for href in re.findall(r'(?:href|src)="([^"]+)"', s):
+                if re.match(r'^(https?:|mailto:|tel:)', href):
+                    continue
+                doel, _, frag = href.partition('#')
+                bestand = (pad.parent / doel).resolve() if doel else pad
+                if bestand.is_dir():
+                    bestand = bestand / 'index.html'
+                self.assertTrue(bestand.exists(), '%s: %s' % (rel, href))
+                if frag:
+                    self.assertIn('id="%s"' % frag, bestand.read_text(encoding='utf-8'), '%s: %s' % (rel, href))
+            for t in hulp_build.STREEPJES:
+                self.assertNotIn(t, s, rel)
+
+
 if __name__ == '__main__':
     unittest.main()

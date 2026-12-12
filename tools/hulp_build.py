@@ -3,6 +3,7 @@
 
   python3 tools/hulp_build.py                                  controleer hulp/voorbeeld-inhoud (repo-modus)
   python3 tools/hulp_build.py --inhoud <map> --controleer      alleen controleren, foutcodes per regel
+  python3 tools/hulp_build.py --html hulp                      voorbeeldinhoud controleren en de pagina's in hulp/ bouwen
   python3 tools/hulp_build.py --inhoud <map> --uit data.json   controleren en de inhoud als JSON schrijven
   opties: --productie (waarschuwingen worden fouten, P17 actief), --repo-modus (P18 actief),
           --vandaag JJJJ-MM-DD (vaste datum voor tests)
@@ -715,6 +716,7 @@ def main(argv=None):
     ap.add_argument('--repo-modus', action='store_true')
     ap.add_argument('--vandaag')
     ap.add_argument('--uit')
+    ap.add_argument('--html', help='map voor de statische pagina\'s, bijvoorbeeld hulp')
     a = ap.parse_args(argv)
     repo_modus = a.repo_modus or Path(a.inhoud).resolve().is_relative_to(REPO)
     vandaag = dt.date.fromisoformat(a.vandaag) if a.vandaag else None
@@ -727,6 +729,10 @@ def main(argv=None):
         return 1
     if a.uit and not a.controleer:
         Path(a.uit).write_text(json.dumps(b.als_json(), ensure_ascii=False, indent=1), encoding='utf-8')
+    if a.html and not a.controleer:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import hulp_html
+        hulp_html.bouw(b, a.html)
     print('OK, %d waarschuwing(en)' % len(r.waarschuwingen), file=sys.stderr)
     return 0
 

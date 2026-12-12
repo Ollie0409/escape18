@@ -1,0 +1,342 @@
+"""18 Hulp: statische HTML uit gecontroleerde inhoud (fase 2, verticale plak, 12 december 2026).
+
+Wordt aangeroepen door tools/hulp_build.py --html <map>. Geen JavaScript nodig om te lezen, geen verzoek naar andere
+domeinen (alleen gewone links), CSP per pagina, noindex. De uitvoer is deterministisch: opnieuw bouwen geeft geen verschil.
+"""
+import html
+import re
+import shutil
+from pathlib import Path
+
+import hulp_build as hb
+
+AFZENDER_NAAM = {
+    'cak': 'CAK', 'zorgverzekeraar': 'Zorgverzekeraar', 'toeslagen': 'Toeslagen', 'belastingdienst': 'Belastingdienst',
+    'duo': 'DUO', 'cjib': 'CJIB', 'gemeente': 'Gemeente', 'incassobureau': 'Incassobureau', 'deurwaarder': 'Deurwaarder',
+    'energie-telecom': 'Energie of telefoon', 'svb': 'SVB', 'betaaldienst': 'Achteraf betalen', 'nep': 'Nepberichten',
+}
+CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'")
+CONTACT = 'olivierrunge@gmail.com'
+GEGENEREERD = ('index.html', 'hulp.css', 'brief', 'afzender', 'route', 'gratis-hulp')
+
+CSS = """/* 18 Hulp: gegenereerd door tools/hulp_html.py. Kleuren en maten uit het Escape 18-designsystem. */
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:100 900;font-display:swap;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format("woff2")}
+:root{--bg:#f3f6f5;--panel:#fff;--sunk:#e8efed;--ink:#10262f;--muted:#52666d;--line:#d0dcd9;--teal:#036b66;--teal-ink:#fff;--teal-soft:#d9efec;--sun:#f2b43c;--sun-ink:#2a1d00;--warn:#9a5b00;--warn-soft:#fbecd2;--stop:#a3313a;--stop-soft:#f8dfe1}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#0d191d;--panel:#132328;--sunk:#0f1e22;--ink:#e3eeec;--muted:#9db1b3;--line:#2a4047;--teal:#3db3a9;--teal-ink:#06201e;--teal-soft:#183a38;--warn:#f0b35a;--warn-soft:#3a2b12;--stop:#f08a90;--stop-soft:#3d1c20}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--teal);text-underline-offset:2px}
+a:focus-visible,.skip:focus{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--sun)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--panel);padding:8px;z-index:2}
+header,main,footer{max-width:40rem;margin:0 auto;padding:16px}
+header{background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.merk{display:flex;align-items:center;gap:10px;font:800 17px/1 Archivo,"Arial Narrow",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none;min-height:44px}
+.terug{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.merk span{display:inline-flex;width:34px;height:34px;border-radius:9px;background:var(--sun);color:var(--sun-ink);align-items:center;justify-content:center}
+.stempel{background:var(--sun);color:var(--sun-ink);font-weight:700;font-size:14px;padding:2px 10px;border-radius:99px}
+h1,h2{font-family:Archivo,"Arial Narrow",Arial,sans-serif;line-height:1.15}
+h1{font-size:1.9rem;font-weight:800;margin:.4rem 0}
+h2{font-size:1.35rem;font-weight:750;margin:0 0 .4rem}
+h3{font-size:1rem;margin:0 0 .2rem}
+.kicker,.klein{font-size:14px;line-height:1.5;color:var(--muted)}
+.kicker{font-weight:700;margin:0}
+.lead{font-size:1.125rem;color:var(--muted)}
+section{margin:1.5rem 0}
+.kaart{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:.6rem 0}
+.snel{background:var(--teal-soft);border-radius:11px;padding:16px}
+.snel p{margin:.2rem 0 .8rem}
+.groot{font-weight:700;font-size:1.125rem}
+.let-op{background:var(--warn-soft);border-radius:11px;padding:16px}
+.uitleg{background:var(--sunk);border-radius:11px;padding:14px}
+.tegels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tegels a,.knop{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:12px 34px 12px 12px;background:var(--panel);border:1px solid var(--muted);border-radius:11px;color:var(--ink);text-decoration:none;font-weight:700}
+.tegels small{font-weight:400;color:var(--muted);font-size:14px}
+.tegels a::after,.knop::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:translateY(-50%) rotate(45deg)}
+.knop{min-height:48px;margin:.5rem 0}
+.vast{color:var(--ink);font-weight:700;margin:0}
+.breed{display:flex;width:100%}
+.lijst-links a{display:inline-flex;align-items:center;min-height:44px}
+.knop.rood{background:var(--stop-soft)}
+.knop.groen{background:var(--teal-soft)}
+.bel{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid var(--teal);border-radius:9px;font-weight:700;text-decoration:none}
+ol,ul{padding-left:1.4rem}li{margin:.3rem 0}
+blockquote{margin:.6rem 0;padding:10px 14px;border-radius:11px;background:var(--teal-soft)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after{content:" (" attr(href) ")";word-break:break-all}}
+"""
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def tekst_html(tekst, diensten, diepte):
+    """Tags weg, {hulp:id} als link naar de hulpkaart, rest ge-escaped."""
+    tekst = hb.TAG_RE.sub('', tekst).strip()
+    delen, pos = [], 0
+    for m in hb.HULP_RE.finditer(tekst):
+        delen.append(esc(tekst[pos:m.start()]))
+        d = diensten.get(m.group(1), {})
+        delen.append('<a href="%sgratis-hulp/#%s">%s</a>' % ('../' * diepte, esc(m.group(1)), esc(d.get('naam', m.group(1)))))
+        pos = m.end()
+    delen.append(esc(tekst[pos:]))
+    return re.sub(r'\s+', ' ', ''.join(delen)).strip()
+
+
+def blokken(regels):
+    """Regels van een sectie als blokken: ('p'|'ol'|'ul'|'citaat', [teksten])."""
+    uit = []
+    for nr, tekst, citaat in hb.alineas(regels):
+        bron = next((r for n, r in regels if n == nr), '').strip()
+        soort = 'citaat' if citaat else 'ol' if re.match(r'^\d+\.\s', bron) else 'ul' if bron.startswith('- ') else 'p'
+        if uit and uit[-1][0] == soort and soort in ('ol', 'ul'):
+            uit[-1][1].append(tekst)
+        else:
+            uit.append((soort, [tekst]))
+    return uit
+
+
+def sectie_html(regels, diensten, diepte):
+    uit = []
+    for soort, teksten in blokken(regels):
+        t = [tekst_html(x, diensten, diepte) for x in teksten]
+        if soort == 'p':
+            uit.append('<p>%s</p>' % t[0])
+        elif soort == 'citaat':
+            uit.append('<blockquote><p>%s</p></blockquote>' % re.sub(r'^&quot;(.*)&quot;$', '\u201e\\1\u201d', t[0]))
+        else:
+            uit.append('<%s>%s</%s>' % (soort, ''.join('<li>%s</li>' % x for x in t), soort))
+    return '\n'.join(uit)
+
+
+def contact_html(c, naam=''):
+    k, w = c['kanaal'], c['waarde']
+    tijden = ' <span class="klein">%s</span>' % esc(c['tijden']) if c.get('tijden') else ''
+    nummer = re.sub(r'[^\d+]', '', w)
+    if k == 'telefoon':
+        return '<a class="bel" href="tel:%s">Bel %s</a>%s' % (nummer, esc(w), tijden)
+    if k == 'sms':
+        return '<a class="bel" href="sms:%s">Stuur een sms naar %s</a>%s' % (nummer, esc(w), tijden)
+    if k == 'whatsapp':
+        return 'WhatsApp: %s%s' % (esc(w), tijden)
+    if k == 'mail':
+        return '<a href="mailto:%s">%s</a>%s' % (esc(w), esc(w), tijden)
+    if k in ('chat', 'formulier'):
+        return '<a class="bel" href="%s">%s</a>%s' % (esc(w), ('Chat met ' + naam) if k == 'chat' else 'Naar het formulier', tijden)
+    return '%s%s' % (esc(w), tijden)
+
+
+def dienst_html(did, d, met_id, niveau=3):
+    kosten = ' Gratis.' if d.get('kosten') == 'gratis' else ' Lokaal tarief.' if d.get('kosten') == 'lokaal-tarief' else ''
+    lo, hi = d.get('leeftijd_min'), d.get('leeftijd_max')
+    leeftijd = (' Voor %s tot en met %s jaar.' % (lo, hi) if lo and hi else ' Vanaf %s jaar.' % lo if lo
+                else ' Tot en met %s jaar.' % hi if hi else '')
+    contact = ''.join('<p>%s</p>' % contact_html(c, d['naam']) for c in d.get('contact', []))
+    return '<div class="kaart"%s><h%d>%s</h%d><p>%s%s%s</p>%s</div>' % (
+        ' id="%s"' % esc(did) if met_id else '', niveau, esc(d['naam']), niveau, esc(d.get('wat', '')), kosten, leeftijd, contact)
+
+
+class Site:
+    def __init__(self, build):
+        self.b = build
+        self.voorbeeld = any(f.fm.get('voorbeeld') == 'ja' for f in build.bestanden)
+        self.diensten = {k: v for k, v in build.diensten.items() if v.get('status') == 'geverifieerd'}
+        per = {}
+        for f in build.bestanden:
+            per.setdefault(f.fm.get('soort'), []).append(f)
+        self.brieven = sorted(per.get('brief', []), key=lambda f: f.fm['id'])
+        self.routes = {f.fm['id']: f for f in per.get('route', [])}
+        self.begrippen = {f.fm['id']: f for f in per.get('begrip', [])}
+
+    def pagina(self, titel, diepte, inhoud, terug=None):
+        p = '../' * diepte
+        stempel = '<span class="stempel">Voorbeeld: verzonnen tekst</span>' if self.voorbeeld else ''
+        nav = '<a href="%s" class="terug"><span aria-hidden="true">\u2039\u00a0</span>%s</a>' % (terug[0], esc(terug[1])) if terug else \
+            '<a href="%s" class="merk"><span aria-hidden="true">18</span>18 Hulp</a>' % (p or './')
+        return '\n'.join([
+            '<!doctype html>', '<html lang="nl">', '<head>', '<meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
+            '<meta name="robots" content="noindex">', '<meta name="referrer" content="no-referrer">',
+            '<title>%s</title>' % esc(titel), '<link rel="stylesheet" href="%shulp.css">' % p, '</head>', '<body>',
+            '<a class="skip" href="#inhoud">Naar de inhoud</a>',
+            '<header>%s%s</header>' % (nav, stempel), '<main id="inhoud">', inhoud, '</main>',
+            '<footer><p>Dit is geen overheidssite. Je leest algemene uitleg, geen advies over jouw situatie.</p>'
+            '<p>Wij bewaren niets over jou. Het bedrijf waar deze site op staat, ziet wel kort welk apparaat je gebruikt.</p>'
+            '<p>Zie je een fout? Mail naar <a href="mailto:%s">%s</a>.</p></footer>' % (CONTACT, CONTACT),
+            '</body>', '</html>', ''])
+
+    def sectie(self, f, kop):
+        for k, nr, regels in getattr(f, 'secties', []):
+            if k == kop:
+                return regels
+        return []
+
+    def bronnen_van(self, f):
+        ids = set()
+        for k, nr, regels in getattr(f, 'secties', []):
+            if k == 'Claims':
+                continue
+            for tekst in [r for _, r in regels] + [v for v in f.fm.values() if isinstance(v, str)]:
+                for tag in hb.TAG_RE.findall(tekst):
+                    for cid in tag.split(','):
+                        c = self.b.claims.get(cid.strip())
+                        if c:
+                            ids.update(x.strip() for x in c['bron'].split(','))
+        return sorted(i for i in ids if i in self.b.bronnen)
+
+    def bronnenlijst(self, f):
+        rijen = []
+        for bid in self.bronnen_van(f):
+            br = self.b.bronnen[bid][0]
+            rijen.append('<li><a href="%s">%s</a>, %s. Gelezen op %s.</li>' % (
+                esc(br['url']), esc(br['titel']), esc(br['uitgever']), esc(nl_datum(br['gelezen']))))
+        return '<section class="bronnen"><h2>Bronnen</h2><ul class="klein">%s</ul><p class="klein">Gecontroleerd op %s. Algemene uitleg, ' \
+               'geen advies over jouw situatie. Kijk goed naar je eigen brief.</p></section>' % (
+                   ''.join(rijen), esc(nl_datum(f.fm['gecontroleerd'])))
+
+    def start(self):
+        afz = sorted({f.fm['afzender'] for f in self.brieven}, key=lambda a: AFZENDER_NAAM.get(a, a))
+        tegels = ''.join('<li><a href="afzender/%s/">%s</a></li>' % (a, esc(AFZENDER_NAAM.get(a, a))) for a in afz)
+        snel = []
+        if 'echt-of-nep' in self.routes:
+            snel.append('<a class="knop rood" href="route/echt-of-nep/">Is dit bericht echt?</a>')
+        snel.append('<a class="knop groen" href="gratis-hulp/">Ik snap het niet of durf niet</a>')
+        if 'meerdere-brieven' in self.routes:
+            snel.append('<a class="knop" href="route/meerdere-brieven/">Ik heb meerdere brieven</a>')
+        inhoud = ('<h1>Je kreeg een brief. Wat nu?</h1><p class="lead">Kies van wie hij komt. Je ziet wat je moet doen '
+                  'en tot wanneer.</p>%s<section><h2>Van wie komt je brief?</h2><ul class="tegels">%s</ul></section>') % (
+                      ''.join(snel), tegels)
+        return self.pagina('18 Hulp: je kreeg een brief, wat nu?', 0, inhoud)
+
+    def afzender(self, a):
+        lijst = [f for f in self.brieven if f.fm['afzender'] == a]
+        kaarten = ''.join('<li><a href="../../brief/%s/"><span>%s</span><small>%s</small></a></li>' % (
+            f.fm['id'], esc(f.fm['titel']), tekst_html(f.fm['tegel'], self.diensten, 2)) for f in lijst)
+        naam = AFZENDER_NAAM.get(a, a)
+        echtlink = '<p><a href="../../route/echt-of-nep/">Check of het bericht echt is</a></p>' if 'echt-of-nep' in self.routes else ''
+        inhoud = ('<p class="kicker">%s</p><h1>Welke brief kreeg je?</h1><p>Kijk eerst naar de afzender bovenaan. Dat zegt '
+                  'het meest.</p><ul class="tegels">%s</ul><section class="uitleg"><h2>Niet zeker?</h2><p>Zoek de '
+                  'organisatie zelf op. Gebruik niet de links of nummers uit een bericht.</p>%s</section>'
+                  '<p>Staat jouw brief er niet bij? <a href="../../gratis-hulp/">Vraag gratis hulp</a>.</p>') % (esc(naam), kaarten, echtlink)
+        return self.pagina('18 Hulp: brieven van %s' % naam, 2, inhoud, ('../../', 'Terug naar start'))
+
+    def brief(self, f):
+        fm, d = f.fm, self.diensten
+        t = lambda kop: sectie_html(self.sectie(f, kop), d, 2)
+        begrip = ''
+        if fm.get('begrippen'):
+            items = []
+            for bid in fm['begrippen']:
+                g = self.begrippen.get(bid)
+                if g:
+                    items.append('<p><strong>%s:</strong> %s</p>' % (esc(g.fm['woord']), ' '.join(
+                        tekst_html(x[1], d, 2) for x in hb.alineas(self.sectie(g, '')))))
+            begrip = '<section class="uitleg"><h2>Wat betekent dit woord?</h2>%s</section>' % ''.join(items)
+        echt = '<p><a href="../../route/echt-of-nep/">Meer over nepberichten</a></p>' if 'echt-of-nep' in self.routes else ''
+        hulpkaarten = ''.join(dienst_html(i, d[i], False) for i in sorted(set(hb.HULP_RE.findall(f.tekst))) if i in d)
+        les = ''
+        if fm.get('les') and (hb.REPO / fm['les'] / 'index.html').exists():
+            les = '<p><a class="knop" href="../../../%s/">Speel de les %s</a></p>' % (esc(fm['les']), esc(les_titel(fm['les'])))
+        inhoud = '\n'.join([
+            '<p class="kicker">Brief van: %s</p>' % esc(AFZENDER_NAAM.get(fm['afzender'], fm['afzender'])),
+            '<h1>%s</h1>' % tekst_html(fm['h1'], d, 2).rstrip('.'),
+            '<p class="klein">Gecontroleerd op %s</p>' % esc(nl_datum(fm['gecontroleerd'])),
+            '<div class="kaart"><h2>Herken je hem?</h2>%s<p><a href="../../afzender/%s/">Dit is mijn brief niet</a></p></div>' % (
+                t('Herken je hem'), esc(fm['afzender'])),
+            '<section class="snel" aria-labelledby="snel"><h2 id="snel">Snel antwoord</h2><h3>Tot wanneer</h3>'
+            '<p class="groot">%s</p><p class="vast">De datum op jouw brief gaat voor.</p><h3>Je eerste stap</h3><p>%s</p>'
+            '<p><a class="bel breed" href="#gratis-hulp">Gratis hulp</a></p></section>' % (
+                tekst_html(fm['termijn'], d, 2), tekst_html(fm['eerste_stap'], d, 2)),
+            '<section><h2>Wat is dit?</h2>%s</section>' % t('Wat is dit'),
+            '<section><h2>Wat moet je doen?</h2>%s</section>' % t('Wat moet je doen'),
+            begrip,
+            '<section><h2>Wat als je niets doet?</h2>%s</section>' % t('Wat als je niets doet'),
+            '<section class="let-op"><h2>Is de termijn al voorbij?</h2>%s</section>' % t('Termijn al voorbij'),
+            '<section><h2>Is hij echt?</h2>%s%s</section>' % (t('Is hij echt'), echt),
+            '<section id="gratis-hulp"><h2>Gratis hulp</h2>%s%s<p><a href="../../gratis-hulp/">Alle hulp, ook bij jou in de buurt</a></p></section>' % (
+                t('Gratis hulp'), hulpkaarten),
+            self.bronnenlijst(f), les])
+        titel = '18 Hulp: %s' % fm['titel']
+        return self.pagina(titel, 2, inhoud, ('../../afzender/%s/' % fm['afzender'], 'Andere brief kiezen'))
+
+    def route(self, f):
+        delen = ['<h1>%s</h1>' % tekst_html(f.fm['h1'], self.diensten, 2).rstrip('.')]
+        for kop, nr, regels in f.secties:
+            if kop in ('', 'Claims'):
+                continue
+            delen.append('<section><h2>%s</h2>%s</section>' % (esc(kop), sectie_html(regels, self.diensten, 2)))
+        kaarten = ''.join(dienst_html(i, self.diensten[i], False) for i in sorted(set(hb.HULP_RE.findall(f.tekst))) if i in self.diensten)
+        if kaarten:
+            delen.append('<section><h2>Hulp</h2>%s</section>' % kaarten)
+        delen.append(self.bronnenlijst(f) if self.bronnen_van(f) else
+                     '<p class="klein">Gecontroleerd op %s.</p>' % esc(nl_datum(f.fm['gecontroleerd'])))
+        return self.pagina('18 Hulp: %s' % hb.TAG_RE.sub('', f.fm['h1']).strip(), 2, '\n'.join(delen), ('../../', 'Terug naar start'))
+
+    def gratis_hulp(self):
+        land = [(i, x) for i, x in sorted(self.diensten.items()) if x.get('bereik') == 'landelijk']
+        gem = {}
+        for i, x in sorted(self.diensten.items()):
+            for code in x.get('gemeenten', []):
+                gem.setdefault(code, []).append((i, x))
+        volgorde = sorted(gem.items(), key=lambda kv: self.b.gemeenten[kv[0]]['naam'])
+        links = '<ul class="lijst-links">%s</ul>' % ''.join('<li><a href="#%s">%s</a></li>' % (
+            esc(self.b.gemeenten[c]['slug']), esc(self.b.gemeenten[c]['naam'])) for c, _ in volgorde)
+        lokaal = links + ''.join('<section id="%s"><h3>%s</h3>%s</section>' % (
+            esc(self.b.gemeenten[c]['slug']), esc(self.b.gemeenten[c]['naam']), ''.join(dienst_html(i, x, False, 4) for i, x in lijst))
+            for c, lijst in volgorde)
+        inhoud = ('<h1>Gratis hulp</h1><p class="lead">Je bent niet de enige. Bellen mag ook als je nog niet weet wat je '
+                  'wilt vragen.</p><section class="snel"><h2>Dit kun je zeggen als je belt</h2><blockquote><p>\u201eIk kreeg een brief en ik '
+                  'snap hem niet. Ik wil graag hulp.\u201d</p></blockquote></section><section><h2>Overal in Nederland</h2>%s</section><section><h2>Bij jou in de buurt</h2>'
+                  '<p class="klein">We vragen niet waar je bent. Kies je gemeente hieronder. Staat hij er niet bij? Zoek op '
+                  'de site van je gemeente naar schuldhulp.</p>%s</section>') % (
+                      ''.join(dienst_html(i, x, True) for i, x in land), lokaal)
+        return self.pagina('18 Hulp: gratis hulp', 1, inhoud, ('../', 'Terug naar start'))
+
+    def schrijf(self, uit):
+        uit = Path(uit)
+        uit.mkdir(parents=True, exist_ok=True)
+        for naam in GEGENEREERD:
+            p = uit / naam
+            if p.is_dir():
+                shutil.rmtree(p)
+            elif p.exists():
+                p.unlink()
+        bestanden = {'hulp.css': CSS, 'index.html': self.start(), 'gratis-hulp/index.html': self.gratis_hulp()}
+        for a in sorted({f.fm['afzender'] for f in self.brieven}):
+            bestanden['afzender/%s/index.html' % a] = self.afzender(a)
+        for f in self.brieven:
+            bestanden['brief/%s/index.html' % f.fm['id']] = self.brief(f)
+        for rid, f in sorted(self.routes.items()):
+            bestanden['route/%s/index.html' % rid] = self.route(f)
+        for rel, tekst in bestanden.items():
+            p = uit / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(tekst, encoding='utf-8')
+        return sorted(bestanden)
+
+
+def les_titel(slug):
+    try:
+        for les in __import__('json').loads((hb.REPO / 'lessons.json').read_text(encoding='utf-8')).get('lessons', []):
+            if les.get('slug') == slug:
+                return les.get('title') or les.get('titel') or slug
+    except (OSError, ValueError):
+        pass
+    return slug.replace('-', ' ')
+
+
+MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
+           'november', 'december']
+
+
+def nl_datum(s):
+    d = hb.datum(s)
+    return '%d %s %d' % (d.day, MAANDEN[d.month - 1], d.year) if d else s
+
+
+def bouw(build, uit):
+    return Site(build).schrijf(uit)
