@@ -492,7 +492,7 @@
     var c = P.conn;
     if (!c || typeof c.on !== 'function') { show($('wait-slow'), true); return; }
     // The transport sends hello itself on every (re)connect.
-    ['welcome', 'error', 'state', 'timer', 'lesson', 'wait', 'vorm', 'doel'].forEach(function (t) { c.on(t, onMsg); });
+    ['welcome', 'error', 'state', 'timer', 'lesson', 'wait', 'vorm', 'doel', 'weg', 'naam'].forEach(function (t) { c.on(t, onMsg); });
     c.on('error', function () { P.replied = true; });
     c.on('status', function (s) { setOnline(s === 'online'); if (local && s === 'offline' && !P.welcomed) autoOffline(); });
   }
@@ -516,6 +516,8 @@
       case 'error': onError(m); break;
       case 'vorm': onVorm(m.vorm); break;
       case 'doel': onDoel(m); break;
+      case 'weg': setWeg(m.on === true); break;
+      case 'naam': onNaam(m); break;
       case 'state': setState(m.state); break;
       case 'timer': setTimer(m.timer); break;
       case 'lesson':
@@ -549,6 +551,7 @@
       if (m.doel && typeof m.doel === 'object') P.doel = { open: +m.doel.open || 0, goal: +m.doel.goal || 1 };
       // A pupil with empty session storage (new tab, app restart) takes over what the relay has scored, so the points match the board.
       if (m.sc && typeof m.sc === 'object') adoptScore(m.sc);
+      P.weg = m.weg === true; // DO9: taken out by the teacher (the overlay comes with the lesson)
       document.body.classList.add('is-contest');
       // DO5: one plain message during a pause.
       $('h-pause').textContent = 'Kijk even naar het bord';
@@ -602,8 +605,9 @@
       if (!P.lesson) { renderWait(); return; }
       loadLesson();
       updatePause(initial);
+      if (P.weg) setWeg(true);
     } else if (st === 'ended') {
-      setPause(false); setTimeUp(false);
+      setPause(false); setTimeUp(false); setWeg(false);
       if (P.loaded) openEnd('ended');
       else { $('h-error').textContent = 'De les is afgelopen'; $('error-text').textContent = 'Je docent heeft de les gestopt.'; screen('s-error'); show($('btn-retry'), false); }
     }
@@ -678,7 +682,28 @@
     show($('btn-time-code'), !!(P.timeUp && noRelay));
     $('time-text').textContent = P.timeUp && noRelay ? 'Geen verbinding met het bord. Laat je docent jullie resultaatcode zien.' : 'Kijk naar het bord voor de stand.';
   }
-  function syncInert() { $('lesson').inert = !!(P.paused || P.timeUp); }
+  function syncInert() { $('lesson').inert = !!(P.paused || P.timeUp || P.wegShown); }
+  // DO9: the teacher took the team out of the class views ({t:'weg', on}). The lesson is covered until the teacher puts the
+  // team back; its points stay as they are.
+  function setWeg(on) {
+    P.weg = on;
+    var o = $('o-weg'), show_ = on && P.state === 'running';
+    if (!o || !!P.wegShown === show_) return;
+    P.wegShown = show_;
+    o.hidden = !show_;
+    syncInert();
+    if (show_) { try { $('h-weg').focus({ preventScroll: true }); } catch (e) { $('h-weg').focus(); } }
+    else if (P.state === 'running') { try { $('lesson').focus(); } catch (e) { /* ignore */ } say('Jullie doen weer mee.'); }
+  }
+  // DO9: a new name from the list, given by the teacher ({t:'naam', name, label}).
+  function onNaam(m) {
+    if (!P.contest || typeof m.label !== 'string' || typeof m.name !== 'number') return;
+    P.label = m.label; P.nameI = m.name;
+    ss('e18p.name.' + P.code, String(m.name));
+    renderBar();
+    if (P.welcomed && P.state === 'lobby') renderWait();
+    say('Jullie team heet nu ' + m.label + '.');
+  }
   // Wedstrijd: when the class timer reaches 0 the lesson is covered ("Tijd is om", own points) until the teacher adds time
   // or ends the class. The lesson engine itself is not touched.
   function setTimeUp(on) {
