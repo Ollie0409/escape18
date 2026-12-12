@@ -1,11 +1,11 @@
-# Escape 18 class relay (Cloudflare Worker + SQLite-backed Durable Object per class).
+# Escape 18 class relay (Cloudflare Worker + SQLite-backed Durable Objects: one per class, one admin object).
 # Deploy only after Olivier's approval, with his Cloudflare access: see README.md.
 name = "escape18-relay"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
-# No request logs: the teacher key travels in the /ws query string, and the relay keeps no frame or IP log.
+# No request logs (PLAN v3 DM1): the relay keeps no frame, key or IP log.
 [observability]
 enabled = false
 
@@ -13,16 +13,43 @@ enabled = false
 name = "CLASSES"
 class_name = "ClassRoom"
 
+# Admin object: new classes per UTC day (cap) and the emergency switch (PLAN v3 4.1, VE10).
+[[durable_objects.bindings]]
+name = "BEHEER"
+class_name = "Beheer"
+
 # Free plan: Durable Objects must use the SQLite storage backend.
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["ClassRoom"]
 
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Beheer"]
+
+# Rate-limit bindings (VE10, VE3): Cloudflare counts per key (the client IP); the Worker stores nothing.
+# With an own domain a Cloudflare rate-limit rule on POST /api/klas comes on top (one rule on the free plan).
+[[ratelimits]]
+name = "KLAS_LIMIET"
+namespace_id = "1801"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "CODE_LIMIET"
+namespace_id = "1802"
+simple = { limit = 30, period = 60 }
+
 [vars]
 # Pages that may create classes and open sockets. An entry also matches the same origin with any port (localhost dev).
 ALLOWED_ORIGINS = "https://ollie0409.github.io,http://localhost,http://127.0.0.1"
-# Every class object is created in the EU jurisdiction. Empty = no jurisdiction (only for a quick local test).
+# Every object is created in the EU jurisdiction. Empty = no jurisdiction (only for a quick local test).
 JURISDICTION = "eu"
-
-# Optional: classes per IP per 10 minutes on POST /api/class (default 20, best-effort per isolate).
-# CREATE_LIMIT = "20"
+# PLAN v3 4.7: plan (gratis: cap 60 new classes per UTC day; betaald: 600), pilot lock, emergency switch.
+PLAN = "gratis"
+OPEN_VANAF = "2027-02-26"
+OPENBAAR = "uit"
+NIEUWE_KLASSEN = "aan"
+# Secrets, set with `npx wrangler secret put <NAAM>` (never in this file):
+#   CODE_GEHEIM     check characters of class codes (required when JURISDICTION is set)
+#   PROEF_SLEUTEL   test key for classes before OPEN_VANAF (header X-Proefsleutel), at least 16 characters
+#   BEHEER_SLEUTEL  admin key for GET /api/status details and POST /api/beheer, at least 16 characters

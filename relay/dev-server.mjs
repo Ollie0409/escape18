@@ -1,22 +1,30 @@
 #!/usr/bin/env node
-/* Escape 18 relay for local play and tests: Node + `ws`, around the same live/core/relay-core.js as src/worker.js.
-   Same routes as the Worker: POST /api/class, GET /ws?code=..&role=..&key=..|team=.. (and ?probe=1), POST|GET /api/poll
-   (long-polling, shared.js makePollHub), GET /health.
+/* Escape 18 relay for local play and tests: Node + `ws`, around the SAME class object as the Worker (src/room.js, run by
+   node-host.mjs on node:sqlite) and the same admin object (src/beheer.js). Same routes as src/worker.js (PLAN v3 4.1):
+   POST /api/klas, GET /api/klas/{code}/ws, POST /api/klas/{code}/zend, GET /api/klas/{code}/stand, POST /api/klas/{code}/herstel,
+   GET /api/netwerktest (also as a socket), GET /api/status, POST /api/beheer, GET /health. Class codes carry check characters
+   made with this process's secret (opts.secret). There is no rate-limit binding here (that is Cloudflare's), and the pilot lock
+   is only on with opts.pilot (tests).
+   hibernate: 'always' (option --hibernate) rebuilds every class object from storage and socket attachments before each event:
+   the whole app then runs as if the object slept between all messages (PLAN v3 8.2). The e2e tests use it.
    With static files on (default) it also serves, read-only, what the live mode needs and nothing else (like the Worker's static
    assets in PLAN v3 4.1): live/ at /live/, the lesson folders named in live/catalog.json at /<slug>/ and the root config.js that
    the lessons load. Everything else in the repo (platform/, backend/, docs/, .git) is 404; / redirects to /live/.
    So http://localhost:8787/live/docent/ works; the served live/core/config.js gets relay = 'ws://<this host>' (in memory only,
    the file on disk is not changed).
    Classes live in memory: a restart forgets them. Nothing is logged except the start-up line.
-   Usage: node dev-server.mjs [--port 8787] [--host 127.0.0.1] [--no-static] [--origins http://192.168.1.5,...] */
+   Usage: node dev-server.mjs [--port 8787] [--host 127.0.0.1] [--no-static] [--hibernate] [--origins http://192.168.1.5,...] */
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import P from '../live/core/protocol.js';
-import RC from '../live/core/relay-core.js';
-import { DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, jsonHeaders, makePollHub, makeRouter, MAX_BODY, originAllowed, originList, parseCreateBody, POLL_BODY_MAX, wsParams } from './src/shared.js';
+import { CLOSED_LESSONS, DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, FALLBACK_BODY_MAX, jsonHeaders, MAX_BODY, originAllowed, originList,
+  parseCreateBody, parseFallbackBody, parsePath, pilotGate } from './src/shared.js';
+import { readStored } from './src/room.js';
+import { Beheer } from './src/beheer.js';
+import { ClassHost, FakeWs, NodeSql } from './node-host.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(HERE, '..');
@@ -45,9 +53,6 @@ function catalogLoader(file) {
   cur();
   return { rooms: (s) => cur().rooms(s), known: (s) => cur().known(s), wedstrijd: (s) => cur().wedstrijd(s), size: () => cur().size };
 }
-
-// relay-core createClass errors -> API error codes: les (unknown lesson), mode (bad mode), wedstrijd (lesson without the flag).
-function createError(e) { const m = e && e.message; return m === 'mode' || m === 'wedstrijd' ? m : 'les'; }
 
 function send(res, status, body, headers) {
   res.writeHead(status, Object.assign({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }, headers || {}));
@@ -108,60 +113,110 @@ function serveStatic(req, res, url, root, relayUrl, isLesson) {
   fs.createReadStream(file).pipe(res);
 }
 
-// Start a relay. Resolves to {url, wsUrl, port, core, hub, close()}. opts.poll: options for makePollHub (tests: holdMs, ttlMs).
+// Start a relay. Resolves to {url, wsUrl, port, classes, exportClass(code), secret, beheer, close()}.
+// opts: {port, host, root, catalog, origins, static, hibernate ('always'), checkpointMs, endedTtlMs, secret, now,
+//        pilot (env for pilotGate: {PROEF_SLEUTEL, OPEN_VANAF, OPENBAAR}), plan, switchOn, adminKey, stats}.
 export function startDevServer(opts) {
   opts = opts || {};
   const root = path.resolve(opts.root || REPO_ROOT);
   const cat = catalogLoader(opts.catalog || path.join(root, 'live', 'catalog.json'));
   const allowed = originList(opts.origins);
-  const core = RC.create({ rooms: cat.rooms, known: cat.known, wedstrijd: cat.wedstrijd, now: opts.now });
-  const socks = new Map(); // conn -> ws
-  const hub = makePollHub(Object.assign({
-    connect: (p) => { const r = core.connect(p.code, { role: p.role, key: p.key, team: p.team }); return r.ok ? { conn: r.conn } : { err: r.err }; },
-    receive: (c, text) => route(core.receive(c, text)),
-    disconnect: (c) => route(core.disconnect(c)),
-    now: opts.now
-  }, opts.poll || {}));
-  const route = makeRouter(core,
-    (c, text) => { if (hub.has(c)) { hub.push(c, text); return; } const ws = socks.get(c); if (ws && ws.readyState === 1) ws.send(text); },
-    (c) => { if (hub.has(c)) { hub.close(c); return; } const ws = socks.get(c); socks.delete(c); if (ws) ws.close(1000, 'einde'); },
-    { intervalMs: opts.teamIntervalMs });
-  let pollBlocked = false; // tests: stop answering /api/poll (as if a proxy drops it), see setPoll()
-
-  async function onPoll(req, res, url, origin) {
-    if (pollBlocked) { req.socket.destroy(); return; }
-    if (origin && !originAllowed(origin, allowed)) return send(res, 403, 'Forbidden');
-    const cors = origin ? corsHeaders(origin, 'GET, POST, OPTIONS') : {};
-    if (req.method === 'OPTIONS') return send(res, 204, '', cors);
-    if (req.method !== 'GET' && req.method !== 'POST') return send(res, 405, 'Method not allowed', Object.assign({ Allow: 'GET, POST, OPTIONS' }, cors));
-    let text = '';
-    if (req.method === 'POST') { text = await readBody(req, POLL_BODY_MAX); if (text === null) return send(res, 413, JSON.stringify({ error: 'bad-frame' }), jsonHeaders(cors)); }
-    let gone = false;
-    res.on('close', () => { gone = true; });
-    const r = await hub.request(req.method, url.searchParams, text);
-    if (!gone) send(res, r.status, r.body, jsonHeaders(cors));
-  }
+  const secret = opts.secret || P.randomString(32);
+  const now = opts.now || (() => Date.now());
+  const classes = new Map(); // code -> ClassHost
+  const beheer = new Beheer(new NodeSql(), { now });
   const staticOn = opts.static !== false;
+  let fallbackOn = true; // tests: stop answering the fallback (as if a proxy drops it), see setFallback()
+
+  function hostOf(code) { return classes.get(code) || null; }
+  // Run one event on a class (the host forgets the class once its storage is gone: wiped).
+  function on(code, fn) { const h = hostOf(code); return h ? h.run(fn) : Promise.resolve(undefined); }
+  function newHost(code) {
+    return new ClassHost({ cat, now: opts.now, hibernate: opts.hibernate, checkpointMs: opts.checkpointMs, endedTtlMs: opts.endedTtlMs, stats: opts.stats,
+      afterRun: (h) => { if (h.created && !readStored(h.ctx.storage.sql)) { h.stop(); if (classes.get(code) === h) classes.delete(code); } } });
+  }
 
   async function onCreate(req, res, origin) {
     if (!originAllowed(origin, allowed)) return send(res, 403, 'Forbidden');
-    const cors = corsHeaders(origin);
+    const cors = corsHeaders(origin, 'GET, POST, OPTIONS');
     if (req.method === 'OPTIONS') return send(res, 204, '', cors);
     if (req.method !== 'POST') return send(res, 405, 'Method not allowed', Object.assign({ Allow: 'POST, OPTIONS' }, cors));
     const body = parseCreateBody(await readBody(req));
-    if (!body || !cat.known(body.lesson)) return send(res, 400, JSON.stringify({ error: 'les' }), jsonHeaders(cors));
-    let r;
-    try { r = core.createClass(body); } catch (e) { return send(res, 400, JSON.stringify({ error: createError(e) }), jsonHeaders(cors)); }
-    send(res, 200, JSON.stringify({ code: r.code, key: r.key, expiresAt: r.expiresAt }), jsonHeaders(cors));
+    const J = (status, obj) => send(res, status, JSON.stringify(obj), jsonHeaders(cors));
+    if (!body || !cat.known(body.lesson) || CLOSED_LESSONS.indexOf(body.lesson) >= 0) return J(400, { error: 'les' });
+    if (body.mode !== undefined && P.MODES.indexOf(body.mode) < 0) return J(400, { error: 'mode' });
+    if (body.mode === 'wedstrijd' && !cat.wedstrijd(body.lesson)) return J(400, { error: 'wedstrijd' });
+    if (opts.pilot && pilotGate(opts.pilot, now(), req.headers['x-proefsleutel'])) return J(403, { error: 'pilot' });
+    const gate = beheer.reserve(opts.plan === 'betaald' ? 'betaald' : 'gratis', opts.switchOn !== false);
+    if (!gate.ok) return J(503, { error: gate.error });
+    let code;
+    do code = P.newClassCode(secret); while (classes.has(code));
+    const h = newHost(code);
+    classes.set(code, h);
+    const r = await h.run((room) => room.createClass({ code, lesson: body.lesson, minutes: body.minutes, research: body.research, mode: body.mode }));
+    h.created = true;
+    if (!r || !r.code) { classes.delete(code); h.stop(); return J(400, { error: (r && r.err) || 'les' }); }
+    J(200, { code: r.code, key: r.key, recovery: r.recovery, expiresAt: r.expiresAt });
+  }
+
+  async function onFallback(req, res, url, route, code, cors) {
+    if (!fallbackOn) { req.socket.destroy(); return; }
+    const J = (status, obj) => send(res, status, typeof obj === 'string' ? obj : JSON.stringify(obj), jsonHeaders(cors));
+    const want = route === 'zend' ? 'POST' : 'GET';
+    if (req.method !== want) return send(res, 405, 'Method not allowed', Object.assign({ Allow: want + ', OPTIONS' }, cors));
+    if (!P.checkClassCode(code, secret) || !hostOf(code)) return J(200, { error: 'no-class' });
+    const key = req.headers['x-docentsleutel'];
+    let team = null, frames = [];
+    if (route === 'zend') {
+      const b = parseFallbackBody(await readBody(req, FALLBACK_BODY_MAX));
+      if (!b) return J(400, { error: 'bad-frame' });
+      team = b.team; frames = b.frames;
+    } else team = url.searchParams.get('team');
+    let who;
+    if (key != null) { if (!P.KEY_RE.test(key)) return J(200, { error: 'key' }); who = { key }; }
+    else { if (!P.TEAM_RE.test(team || '')) return J(200, { error: 'team' }); who = { team }; }
+    const r = await on(code, (room) => room.fallback(route, who, frames));
+    if (!r) return J(200, { error: 'no-class' });
+    J(r.status, r.body);
+  }
+
+  async function onRecover(req, res, code, cors) {
+    const J = (status, obj) => send(res, status, JSON.stringify(obj), jsonHeaders(cors));
+    if (req.method !== 'POST') return send(res, 405, 'Method not allowed', Object.assign({ Allow: 'POST, OPTIONS' }, cors));
+    if (!P.checkClassCode(code, secret) || !hostOf(code)) return J(200, { error: 'no-class' });
+    let b = null;
+    try { b = JSON.parse((await readBody(req)) || 'null'); } catch (e) { b = null; }
+    const given = P.normCode(b && typeof b.herstel === 'string' ? b.herstel : '');
+    if (!P.checkRecoveryCode(given)) return J(200, { error: 'herstel' });
+    J(200, (await on(code, (room) => room.recover(given))) || { error: 'no-class' });
+  }
+
+  async function onApi(req, res, url, origin, r) {
+    if (origin && !originAllowed(origin, allowed)) return send(res, 403, 'Forbidden');
+    const cors = origin ? corsHeaders(origin, 'GET, POST, OPTIONS') : {};
+    if (req.method === 'OPTIONS') return send(res, 204, '', cors);
+    const J = (status, obj) => send(res, status, JSON.stringify(obj), jsonHeaders(cors));
+    if (r.route === 'netwerktest') return fallbackOn ? J(200, { ok: true }) : req.socket.destroy();
+    if (r.route === 'status') return J(200, Object.assign({ plan: opts.plan === 'betaald' ? 'betaald' : 'gratis' }, beheer.status(!!opts.adminKey && req.headers['x-beheersleutel'] === opts.adminKey)));
+    if (r.route === 'beheer') {
+      if (req.method !== 'POST' || !opts.adminKey || req.headers['x-beheersleutel'] !== opts.adminKey) return J(403, { error: 'beheer' });
+      let b = null; try { b = JSON.parse((await readBody(req)) || 'null'); } catch (e) { b = null; }
+      if (!b || typeof b.nieuweKlassen !== 'boolean') return J(400, { error: 'bad-frame' });
+      return J(200, beheer.setSwitch(b.nieuweKlassen));
+    }
+    if (r.route === 'klas') return onCreate(req, res, origin);
+    if (r.route === 'ws') return send(res, 426, 'Expected WebSocket');
+    if (r.route === 'herstel') return onRecover(req, res, r.code, cors);
+    return onFallback(req, res, url, r.route, r.code, cors);
   }
 
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const origin = req.headers.origin || '';
-    if (url.pathname === '/api/class') { onCreate(req, res, origin); return; }
-    if (url.pathname === '/api/poll') { onPoll(req, res, url, origin); return; }
     if (url.pathname === '/health') return send(res, 200, 'ok', originAllowed(origin, allowed) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {});
-    if (url.pathname === '/ws') return send(res, 426, 'Expected WebSocket');
+    const r = parsePath(url.pathname);
+    if (r) { onApi(req, res, url, origin, r).catch(() => { try { send(res, 500, '{"error":"relay"}', jsonHeaders()); } catch (e) { /* gone */ } }); return; }
+    if (url.pathname.startsWith('/api/')) return send(res, 404, 'Not found');
     if (!staticOn) return send(res, 404, 'Not found');
     const host = String(req.headers.host || '').replace(/[^A-Za-z0-9.:\[\]-]/g, '') || 'localhost';
     serveStatic(req, res, url, root, 'ws://' + host, cat.known);
@@ -171,29 +226,39 @@ export function startDevServer(opts) {
   server.on('upgrade', (req, socket, head) => {
     const url = new URL(req.url, 'http://localhost');
     const origin = req.headers.origin || '';
-    if (url.pathname !== '/ws' || (origin && !originAllowed(origin, allowed))) {
-      socket.end('HTTP/1.1 ' + (url.pathname !== '/ws' ? '404 Not Found' : '403 Forbidden') + '\r\nConnection: close\r\n\r\n');
+    const r = parsePath(url.pathname);
+    if (!r || (r.route !== 'ws' && r.route !== 'netwerktest') || (origin && !originAllowed(origin, allowed)) || (r.route === 'netwerktest' && !wsOn)) {
+      socket.end('HTTP/1.1 ' + (!r ? '404 Not Found' : '403 Forbidden') + '\r\nConnection: close\r\n\r\n');
       return;
     }
-    if (url.searchParams.get('probe') === '1') { wss.handleUpgrade(req, socket, head, (ws) => { ws.send('{"t":"pong"}'); ws.close(1000, 'check'); }); return; }
-    wss.handleUpgrade(req, socket, head, (ws) => onSocket(ws, wsParams(url.searchParams)));
+    if (r.route === 'netwerktest') { wss.handleUpgrade(req, socket, head, (ws) => { ws.send('{"t":"pong"}'); ws.close(1000, 'check'); }); return; }
+    wss.handleUpgrade(req, socket, head, (ws) => onSocket(ws, r.code));
   });
+  let wsOn = true; // tests: refuse every socket upgrade on the network test, as a proxy that blocks WebSockets would
 
-  function onSocket(ws, p) {
-    const r = core.connect(p.code, { role: p.role, key: p.key, team: p.team });
-    if (!r.ok) { ws.send(errorFrame(r.err)); ws.close(1000, 'geweigerd'); return; }
-    const conn = r.conn;
-    socks.set(conn, ws);
+  function refuse(ws, code) { ws.send(errorFrame(code)); ws.close(1000, 'geweigerd'); }
+  async function onSocket(ws, code) {
+    if (!P.checkClassCode(code, secret) || !hostOf(code)) return refuse(ws, 'no-class');
+    const h = hostOf(code);
+    const w = new FakeWs((text) => { if (ws.readyState === 1) ws.send(text); }, (c, why) => { try { ws.close(c >= 4000 || c === 1000 ? c : 1000, why); } catch (e) { /* gone */ } }, false);
+    const queue = [];
+    let ready = false;
     ws.on('message', (data, isBinary) => {
-      if (isBinary) { ws.send(errorFrame('bad-frame')); return; }
-      route(core.receive(conn, data.toString('utf8')));
+      const t = isBinary ? null : data.toString('utf8');
+      const go = () => on(code, (room) => room.message(w, isBinary ? new Uint8Array(data) : t));
+      if (ready) go(); else queue.push(go);
     });
-    ws.on('close', () => { if (socks.get(conn) === ws) socks.delete(conn); route(core.disconnect(conn)); });
+    ws.on('close', () => {
+      if (w.closedWith) { if (ready) on(code, (room) => room.closed(w)); return; }
+      w.closedWith = { code: 1006, reason: 'client' };
+      if (ready) on(code, (room) => room.closed(w));
+    });
     ws.on('error', () => { /* close follows */ });
+    const err = await on(code, (room) => room.accept(w, code));
+    if (err === undefined || err) { refuse(ws, err || 'no-class'); return; }
+    ready = true;
+    queue.splice(0).forEach((go) => go());
   }
-
-  const sweepT = setInterval(() => { route(core.sweep()); hub.sweep(); }, opts.sweepMs || 30000);
-  sweepT.unref();
 
   return new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -201,13 +266,14 @@ export function startDevServer(opts) {
       const a = server.address();
       const hostName = a.family === 'IPv6' ? '[' + a.address + ']' : a.address;
       resolve({
-        port: a.port, url: 'http://' + hostName + ':' + a.port, wsUrl: 'ws://' + hostName + ':' + a.port, core, hub,
-        setPoll: (on) => { pollBlocked = !on; },
-        sweep: () => route(core.sweep()),
+        port: a.port, url: 'http://' + hostName + ':' + a.port, wsUrl: 'ws://' + hostName + ':' + a.port, classes, secret, beheer,
+        // The class as relay-core has it ({cls, teams}), or null. Rebuilds the object from storage when it is hibernating.
+        exportClass: (code) => { const h = hostOf(P.normCode(code)); if (!h) return null; const room = h.get(); const out = room.core.exportClass(P.normCode(code)); if (opts.hibernate === 'always') h.hibernate(); return out; },
+        // tests: block the fallback and the socket probe like a strict proxy would
+        setFallback: (on_) => { fallbackOn = !!on_; },
+        setSockets: (on_) => { wsOn = !!on_; },
         close: () => new Promise((done) => {
-          clearInterval(sweepT);
-          route.stop();
-          hub.stop();
+          for (const h of classes.values()) h.stop();
           for (const ws of wss.clients) ws.terminate();
           wss.close();
           server.close(() => done());
@@ -222,7 +288,8 @@ function arg(name, def) { const i = process.argv.indexOf(name); return i >= 0 &&
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const extra = arg('--origins', ''); // extra page origins (other devices on the LAN), on top of the defaults
-  startDevServer({ port: Number(arg('--port', process.env.PORT || 8787)), host: arg('--host', '127.0.0.1'), static: process.argv.indexOf('--no-static') < 0, origins: extra ? DEFAULT_ORIGINS.concat(extra.split(',')).join(',') : undefined })
+  startDevServer({ port: Number(arg('--port', process.env.PORT || 8787)), host: arg('--host', '127.0.0.1'), static: process.argv.indexOf('--no-static') < 0,
+    hibernate: process.argv.indexOf('--hibernate') >= 0 ? 'always' : false, origins: extra ? DEFAULT_ORIGINS.concat(extra.split(',')).join(',') : undefined })
     .then((s) => {
       console.log('Escape 18 relay (lokaal) op ' + s.wsUrl);
       if (process.argv.indexOf('--no-static') < 0) console.log('Docent: ' + s.url + '/live/docent/   Leerling: ' + s.url + '/live/speel/');
