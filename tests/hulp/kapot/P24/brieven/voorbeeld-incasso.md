@@ -39,6 +39,9 @@ Een incassobureau hoort in een register te staan. Zoek het bureau daar zelf op. 
 ## Gratis hulp
 Twijfel je? Vraag advies bij {hulp:voorbeeldhulp}. [c:advies]
 
+## Meer uitleg
+Hoe hoger de rekening, hoe hoger de kosten. [c:vb-c9]
+
 ## Claims
 | id | claim | status | bron | periode | noot | goedgekeurd |
 |---|---|---|---|---|---|---|
@@ -49,3 +52,4 @@ Twijfel je? Vraag advies bij {hulp:voorbeeldhulp}. [c:advies]
 | vb-c5 | Incassobureaus horen in een register te staan | NUANCE | VB2 | tijdloos | voorbeeld van een NUANCE | voorbeeld, 2026-12-12 |
 | vb-c6 | Na de 14 dagen mogen incassokosten gerekend worden | KLOPT | VB1 | tijdloos | | |
 | vb-c8 | Een ongebruikte claim | KLOPT | VB1 | tijdloos | | |
+| vb-c9 | Incassokosten groeien mee met de hoogte van de rekening | KLOPT | VB1 | stand 2026-12-12 | verzonnen voorbeeldbron | |

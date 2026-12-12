@@ -35,6 +35,7 @@ GETAGD = {'h1', 'tegel', 'termijn', 'eerste_stap'}
 LIJSTEN = {'zoek', 'begrippen'}
 KOPPEN_BRIEF = ['Herken je hem', 'Wat is dit', 'Wat moet je doen', 'Wat als je niets doet', 'Termijn al voorbij',
                 'Is hij echt', 'Gratis hulp', 'Claims']
+KOPPEN_BRIEF_ALLE = KOPPEN_BRIEF[:-1] + ['Meer uitleg', 'Claims']  # Meer uitleg is optioneel (spec v1.2)
 CLAIMKOLOMMEN = ['id', 'claim', 'status', 'bron', 'periode', 'noot', 'goedgekeurd']
 STATUS = {'KLOPT', 'NUANCE', 'NIET TE VERIFIËREN'}
 GROEPEN = {'nu-al', 'maand-van-verjaardag', 'daarna', 'jaarlijks', 'ouders'}
@@ -588,9 +589,9 @@ class Build:
             for k in KOPPEN_BRIEF:
                 if k not in koppen:
                     self.r.fout('P15', b.plek(b.body_start + 1), 'kop ontbreekt: ## %s' % k)
-            aanwezig = [k for k in koppen if k in KOPPEN_BRIEF]
-            extra = [k for k in koppen if k not in KOPPEN_BRIEF]
-            if extra or aanwezig != [k for k in KOPPEN_BRIEF if k in aanwezig]:
+            aanwezig = [k for k in koppen if k in KOPPEN_BRIEF_ALLE]
+            extra = [k for k in koppen if k not in KOPPEN_BRIEF_ALLE]
+            if extra or aanwezig != [k for k in KOPPEN_BRIEF_ALLE if k in aanwezig] or len(set(aanwezig)) != len(aanwezig):
                 self.r.fout('P21', b.plek(b.body_start + 1), 'extra of verwisselde kop')
         else:
             if not koppen or koppen[-1] != 'Claims':
@@ -648,6 +649,44 @@ class Build:
             if cid not in self.gebruikt:
                 self.r.waarschuw('P24', plek, 'claim %s wordt nergens gebruikt' % cid)
 
+    def lees_afzenders(self):
+        """Optioneel afzenders.yaml (spec v1.2): per afzender een ondertitel voor de galerijtegel."""
+        self.afzenders = {}
+        pad = self.basis / 'afzenders.yaml'
+        if not pad.exists():
+            return
+
+        class Plek:
+            def plek(self, regel):
+                return 'afzenders.yaml:%d' % regel
+        huidig = None
+        for i, regel in enumerate(pad.read_text(encoding='utf-8').split('\n'), 1):
+            if not regel.strip() or regel.lstrip().startswith('#'):
+                continue
+            m = re.match(r'^(- |  )(id|ondertitel):\s?(.*)$', regel)
+            v, fout = onquote(m.group(3)) if m else (None, 'geen geldige regel')
+            if fout:
+                self.r.fout('P21', 'afzenders.yaml:%d' % i, fout)
+                continue
+            if m.group(1) == '- ':
+                if m.group(2) != 'id':
+                    self.r.fout('P21', 'afzenders.yaml:%d' % i, 'elk item begint met id')
+                    continue
+                if v not in AFZENDERS or v in self.afzenders:
+                    self.r.fout('P21', 'afzenders.yaml:%d' % i, 'onbekende of dubbele afzender %r' % v)
+                huidig = v
+                self.afzenders[v] = None
+            elif huidig is None or m.group(2) != 'ondertitel':
+                self.r.fout('P21', 'afzenders.yaml:%d' % i, 'ondertitel hoort onder een id')
+            else:
+                self.afzenders[huidig] = v
+                if len(TAG_RE.sub('', v).split()) > 8:
+                    self.r.fout('P21', 'afzenders.yaml:%d' % i, 'ondertitel langer dan 8 woorden')
+                self.segment(Plek(), i, v, False)
+        for a, v in self.afzenders.items():
+            if v is None:
+                self.r.fout('P15', 'afzenders.yaml', 'afzender %s zonder ondertitel' % a)
+
     def verwijzingen(self):
         begrippen = {b.fm.get('id') for b in self.bestanden if b.fm.get('soort') == 'begrip'}
         for b in self.bestanden:
@@ -663,7 +702,7 @@ class Build:
         self.controleer_bronnen()
         self.lees_hulp()
         onbekend = [p for p in self.basis.iterdir() if p.name not in
-                    ('brieven', 'routes', 'begrippen', 'checklist', 'bronnen.yaml', 'hulp.json')]
+                    ('brieven', 'routes', 'begrippen', 'checklist', 'bronnen.yaml', 'hulp.json', 'afzenders.yaml')]
         for p in onbekend:
             self.r.fout('P21', p.name, 'onbekend bestand of map')
         for map_, soort in (('brieven', 'brief'), ('routes', 'route'), ('begrippen', 'begrip'), ('checklist', 'checklist')):
@@ -680,6 +719,7 @@ class Build:
             for pad in sorted(d.glob('*.md')):
                 b = self.lees_bestand(pad, soort)
                 self.verwerk_body(b, soort)
+        self.lees_afzenders()
         self.verwijzingen()
         gezien = {}
         for b in self.bestanden:

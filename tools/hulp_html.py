@@ -62,6 +62,7 @@ section{margin:1.5rem 0}
 .knop.rood{background:var(--stop-soft)}
 .knop.groen{background:var(--teal-soft)}
 .bel{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid var(--teal);border-radius:9px;font-weight:700;text-decoration:none}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 ol,ul{padding-left:1.4rem}li{margin:.3rem 0}
 blockquote{margin:.6rem 0;padding:10px 14px;border-radius:11px;background:var(--teal-soft)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -200,7 +201,11 @@ class Site:
 
     def start(self):
         afz = sorted({f.fm['afzender'] for f in self.brieven}, key=lambda a: AFZENDER_NAAM.get(a, a))
-        tegels = ''.join('<li><a href="afzender/%s/">%s</a></li>' % (a, esc(AFZENDER_NAAM.get(a, a))) for a in afz)
+        ondertitel = getattr(self.b, 'afzenders', {})
+        tegels = ''.join('<li><a href="afzender/%s/">%s%s</a></li>' % (
+            a, esc(AFZENDER_NAAM.get(a, a)),
+            '<small>%s</small>' % tekst_html(ondertitel[a], self.diensten, 0).rstrip('.') if ondertitel.get(a) else '')
+            for a in afz)
         snel = []
         if 'echt-of-nep' in self.routes:
             snel.append('<a class="knop rood" href="route/echt-of-nep/">Is dit bericht echt?</a>')
@@ -259,7 +264,7 @@ class Site:
             '<section><h2>Is hij echt?</h2>%s%s</section>' % (t('Is hij echt'), echt),
             '<section id="gratis-hulp"><h2>Gratis hulp</h2>%s%s<p><a href="../../gratis-hulp/">Alle hulp, ook bij jou in de buurt</a></p></section>' % (
                 t('Gratis hulp'), hulpkaarten),
-            self.bronnenlijst(f), les])
+            meer_uitleg(self.sectie(f, 'Meer uitleg'), d), self.bronnenlijst(f), les])
         titel = '18 Hulp: %s' % fm['titel']
         return self.pagina(titel, 2, inhoud, ('../../afzender/%s/' % fm['afzender'], 'Andere brief kiezen'))
 
@@ -317,6 +322,13 @@ class Site:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(tekst, encoding='utf-8')
         return sorted(bestanden)
+
+
+def meer_uitleg(regels, diensten):
+    """Optionele sectie, ingeklapt zonder JavaScript (details en summary)."""
+    if not regels:
+        return ''
+    return '<details class="kaart"><summary>Meer uitleg</summary>%s</details>' % sectie_html(regels, diensten, 2)
 
 
 def les_titel(slug):

@@ -102,6 +102,9 @@ REGRESSIES = [
     ('u_bocht_is_geen_u_vorm', BRIEF, 'Klik niet op een betaallink. [c:advies]', 'Maak geen U-bocht bij een betaallink. [c:advies]', set()),
     ('eur_is_bedrag', BRIEF, '| vb-c4 | Minimaal 40 euro incassokosten | KLOPT | VB1 | stand 2026-12-12 |',
      '| vb-c4 | Minimaal EUR 40 incassokosten | KLOPT | VB1 | tijdloos |', {'P07'}),
+    ('afzender_ondertitel_te_lang', 'afzenders.yaml', 'Een bureau dat een rekening int.', 'Een bureau dat voor een ander bedrijf een open rekening int.', {'P21'}),
+    ('afzender_onbekend', 'afzenders.yaml', 'id: "incassobureau"', 'id: "bank"', {'P21'}),
+    ('meer_uitleg_op_verkeerde_plek', BRIEF, '## Meer uitleg', '## Claims\n\n## Meer uitleg', {'P21', 'P15'}),
     ('maand_in_advies', BRIEF, 'Klik niet op een betaallink. [c:advies]', 'Betaal voor eind januari. [c:advies]', {'P09'}),
 ]
 
