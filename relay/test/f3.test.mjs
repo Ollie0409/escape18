@@ -125,6 +125,27 @@ test('heatmap 80 percent rule: no options and no right answer while fewer than 8
   assert.equal(Rg.spotlight(teams2, L.rooms, { data: DATA, ended: true }, 'erin-eruit', 'vast').open, true);
 });
 
+test('heatmap 80 percent rule with 30 teams: 24 of 30 opens, 23 does not; taken-out teams do not count; a late joiner can close it again', () => {
+  const mk = (n) => { const t = []; for (let i = 1; i <= 30; i++) t.push(teamWith(i, i <= n ? [[K0, 2, 'c']] : [])); return t; };
+  assert.equal(Rg.heatmap(mk(23), L.rooms, { data: DATA }).rows[0].open, false, '23 of 30 is 76.7 percent');
+  assert.equal(Rg.heatmap(mk(24), L.rooms, { data: DATA }).rows[0].open, true, '24 of 30 is exactly 80 percent');
+  // 23 past, but 3 of the 7 others were taken out: 23 of 27 is 85 percent
+  const t = mk(23);
+  for (let i = 28; i <= 30; i++) t[i - 1].weg = true;
+  const hm = Rg.heatmap(t, L.rooms, { data: DATA });
+  assert.equal(hm.teams, 27);
+  assert.equal(hm.rows[0].open, true);
+  // a taken-out team's answers count for nothing either
+  const t2 = mk(24);
+  for (let i = 1; i <= 3; i++) t2[i - 1].weg = true;
+  assert.equal(Rg.heatmap(t2, L.rooms, { data: DATA }).rows[0].answered, 21);
+  // a late joiner without answers: 24 of 30 becomes 24 of 31 (77 percent): closed again, nothing shown
+  const late = mk(24); late.push(teamWith(31, []));
+  const h2 = Rg.heatmap(late, L.rooms, { data: DATA });
+  assert.equal(h2.rows[0].open, false);
+  assert.equal(h2.rows[0].options, null);
+});
+
 test('spotlight: a number question shows the right number once open; fewer than 3 choices show only the right option', () => {
   const k = 'erin-eruit/totaalvast', teams = [];
   for (let i = 1; i <= 5; i++) teams.push(teamWith(i, [[k, 2]], { roomsDone: ['erin-eruit'] }));

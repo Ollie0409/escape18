@@ -343,6 +343,27 @@ test('few teams (DO7): under 5 teams the debrief is "Om nog even te bespreken"; 
 
 // axe is injected as a script: the board window's own CSP would refuse it, so these run without CSP (the CSP of the window is
 // checked by the tests above, which fail on any violation).
+test('board window (DO16): a made-up message from another tab of this origin is cleaned (no links, forms, buttons, pictures or event attributes) and an oversized one is ignored', async ({ page, context, relay }) => {
+  test.setTimeout(90000);
+  await setup(page, relay);
+  const w = await boardWindow(page, context);
+  await expect(w.locator('#board .pj-code')).toBeVisible();
+  const other = await context.newPage();
+  await other.goto(relay.url + '/live/docent/bord.html');
+  await other.evaluate(() => {
+    window.__fired = 0;
+    const c = new BroadcastChannel('e18p-bord');
+    c.postMessage({ t: 'bord', title: 'Nep', join: '', html: '<p id="fake">Nepbord</p><a href="https://example.org/x" id="fa">klik</a><button id="fb" onclick="window.__fired=1">ok</button><img id="fi" src="x" onerror="window.__fired=1"><form id="ff"><input id="fin"></form><p id="fp" onmouseover="window.__fired=1">tekst</p>' });
+  });
+  await expect(w.locator('#fake')).toHaveText('Nepbord');
+  await expect(w.locator('#board a, #board button, #board img, #board form, #board input')).toHaveCount(0);
+  expect(await w.locator('#fp').getAttribute('onmouseover')).toBeNull();
+  await other.evaluate(() => { const c = new BroadcastChannel('e18p-bord'); c.postMessage({ t: 'bord', title: 'Groot', join: '', html: '<p id="big">' + 'x'.repeat(300000) + '</p>' }); });
+  await other.waitForTimeout(300);
+  await expect(w.locator('#big')).toHaveCount(0);
+  await expect(w.locator('#fake')).toHaveCount(1);
+});
+
 test.describe('axe', () => {
   test.use({ bypassCSP: true });
   test('set-up screen, lobby with end time, board window: lobby, klasdoel (light and dark), uitgelicht, nabespreking', async ({ page, context, relay }) => {
