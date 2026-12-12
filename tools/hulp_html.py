@@ -31,7 +31,7 @@ CSS = """/* 18 Hulp: gegenereerd door tools/hulp_html.py. Kleuren en maten uit h
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format("woff2")}
 @font-face{font-family:"Archivo";font-weight:100 900;font-display:swap;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format("woff2")}
-:root{--bg:#f3f6f5;--panel:#fff;--sunk:#e8efed;--ink:#10262f;--muted:#52666d;--line:#d0dcd9;--teal:#036b66;--teal-ink:#fff;--teal-soft:#d9efec;--sun:#f2b43c;--sun-ink:#2a1d00;--warn:#9a5b00;--warn-soft:#fbecd2;--stop:#a3313a;--stop-soft:#f8dfe1}
+:root{color-scheme:light dark;--bg:#f3f6f5;--panel:#fff;--sunk:#e8efed;--ink:#10262f;--muted:#52666d;--line:#d0dcd9;--teal:#036b66;--teal-ink:#fff;--teal-soft:#d9efec;--sun:#f2b43c;--sun-ink:#2a1d00;--warn:#9a5b00;--warn-soft:#fbecd2;--stop:#a3313a;--stop-soft:#f8dfe1}
 @media screen and (prefers-color-scheme:dark){:root{--bg:#0d191d;--panel:#132328;--sunk:#0f1e22;--ink:#e3eeec;--muted:#9db1b3;--line:#2a4047;--teal:#3db3a9;--teal-ink:#06201e;--teal-soft:#183a38;--warn:#f0b35a;--warn-soft:#3a2b12;--stop:#f08a90;--stop-soft:#3d1c20}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -71,6 +71,9 @@ section{margin:1.5rem 0}
 .agenda{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
 input[type=date]{min-width:12rem;min-height:44px;font:inherit;padding:6px 8px;border:2px solid var(--ink);border-radius:9px;background:var(--panel);color:var(--ink)}
 input[aria-invalid=true]{border-color:var(--stop)}
+.zoekstart #zs{min-height:44px;font:inherit;padding:8px;border:2px solid var(--ink);border-radius:9px;background:var(--panel);color:var(--ink);width:100%;max-width:22rem;box-sizing:border-box}
+.zoekstart .bel{margin-top:8px}
+::placeholder{color:var(--muted);opacity:1}
 .balk{background:var(--warn-soft);border-left:6px solid var(--warn);padding:10px 16px;margin:0}
 .balk p{max-width:46rem;margin:0 auto}
 .tegels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -95,7 +98,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 ol,ul{padding-left:1.4rem}li{margin:.3rem 0}
 blockquote{margin:.6rem 0;padding:10px 14px;border-radius:11px;background:var(--teal-soft)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after,#gratis-hulp a[href^="http"]::after,.kaart a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}#ck-form,#zk-form,#ag-vak,#gm-kies,.letters,.terug-tekst{display:none!important}}
+@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after,#gratis-hulp a[href^="http"]::after,.kaart a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}#ck-form,#zk-form,#zs-form,#ag-vak,#gm-kies,.letters,.terug-tekst{display:none!important}}
 """
 
 
@@ -280,9 +283,10 @@ class Site:
         meer_html = '<section><h2>Meer uitleg</h2><ul class="lijst-links">%s</ul></section>' % ''.join(
             '<li><a href="route/%s/">%s</a></li>' % (esc(rid), tekst_html(f.fm['h1'], self.diensten, 0).rstrip('.')) for rid, f in meer) if meer else ''
         inhoud = ('<h1>Je kreeg een brief. Wat nu?</h1><p class="lead">Kies van wie hij komt. Je ziet wat je moet doen '
-                  'en tot wanneer.</p>%s<section><h2>Van wie komt je brief?</h2><ul class="tegels">%s</ul></section>%s') % (
-                      ''.join(snel), tegels, meer_html)
-        return self.pagina('18 Hulp: je kreeg een brief, wat nu?', 0, inhoud, balk=self.geldig(self.brieven + list(self.routes.values())))
+                  'en tot wanneer.</p>%s<section><h2>Van wie komt je brief?</h2><ul class="tegels">%s</ul>%s</section>%s') % (
+                      ''.join(snel), tegels, ZOEK_START if self.brieven else '', meer_html)
+        return self.pagina('18 Hulp: je kreeg een brief, wat nu?', 0, inhoud, balk=self.geldig(self.brieven + list(self.routes.values())),
+                           script='zoek.js' if self.brieven else None)
 
     def afzender(self, a):
         lijst = [f for f in self.brieven if f.fm['afzender'] == a]
@@ -441,7 +445,7 @@ class Site:
                   '<li>Staat er een nummer bij, zoals een kenmerk? Bewaar dat. Je hebt het nodig als je belt.</li>'
                   '<li>Vind je het niet? <a href="../gratis-hulp/">Vraag gratis hulp</a>. Neem de brief mee.</li></ol></section>'
                   '<form id="zk-form" class="snel" role="search" hidden autocomplete="off"><p><label for="zk">Typ een woord van je brief'
-                  '</label><br><input id="zk" type="search" autocomplete="off" spellcheck="false" ></p>'
+                  '</label><br><input id="zk" type="search" maxlength="100" autocomplete="off" spellcheck="false" ></p>'
                   '<p id="zk-status" role="status" aria-live="polite"></p></form>'
                   '<p id="zk-niets" class="uitleg" hidden>Niets gevonden. Probeer een ander woord, of <a href="../gratis-hulp/">vraag gratis hulp</a>.</p>'
                   '%s%s<p><a class="terug-tekst" href="#inhoud">Naar boven</a></p>') % (letters, lijst)
@@ -520,6 +524,14 @@ class Site:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(tekst, encoding='utf-8')
         return sorted(bestanden)
+
+
+# Zoekveld op de start: verborgen zonder JavaScript (dan blijft de tegel 'Weet ik niet'). zoek.js stuurt je naar
+# zoek/#q=<woord>; dat deel na # gaat niet naar de server. Geen formulierverzending (form-action 'none').
+ZOEK_START = ('<form id="zs-form" class="zoekstart" role="search" hidden autocomplete="off">'
+              '<p><label for="zs">Of typ wat bovenaan je brief staat</label><br>'
+              '<input id="zs" type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="bijvoorbeeld: aanmaning"> '
+              '<button type="submit" class="bel">Zoek</button></p></form>')
 
 
 def gemeente_html(met_kop):

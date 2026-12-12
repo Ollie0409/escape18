@@ -6,6 +6,17 @@
     s = String(s || '').toLowerCase().replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
     return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s;
   }
+  /* Startpagina: het zoekveld stuurt je naar de zoekpagina, met het woord na # (gaat niet naar de server). */
+  var start = document.getElementById('zs-form');
+  if (start) {
+    start.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var w = document.getElementById('zs').value.trim().replace(/[\uD800-\uDFFF]/g, '').slice(0, 100);
+      /* Op een gewone site is zoek/ genoeg; vanaf schijf (file://) is index.html nodig. */
+      location.href = (location.protocol === 'file:' ? 'zoek/index.html' : 'zoek/') + (w ? '#q=' + encodeURIComponent(w) : '');
+    });
+    start.hidden = false;
+  }
   var form = document.getElementById('zk-form');
   var veld = document.getElementById('zk');
   var status = document.getElementById('zk-status');
@@ -33,11 +44,29 @@
     niets.hidden = !q || n > 0;
     clearTimeout(klok);
     klok = setTimeout(function () {
-      status.textContent = !q ? '' : n === 0 ? 'Niets gevonden.' : n === 1 ? '1 woord gevonden.' : n + ' woorden gevonden.';
+      var voor = ' voor \u201e' + veld.value.trim() + '\u201d';
+      status.textContent = !q ? '' : n === 0 ? 'Niets gevonden' + voor + '.' : n === 1 ? '1 woord gevonden' + voor + '.' : n + ' woorden gevonden' + voor + '.';
     }, 400);
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); filter(); });
-  veld.addEventListener('input', filter);
+  veld.addEventListener('input', function () {
+    filter();
+    /* Het adres volgt wat je typt (zonder nieuwe stap in de geschiedenis), zodat terug en vooruit kloppen. */
+    try { history.replaceState(null, '', veld.value ? '#q=' + encodeURIComponent(veld.value) : location.pathname + location.search); }
+    catch (e) { /* file://, oude browser of een half teken */ }
+  });
   form.hidden = false;
-  if (veld.value) filter();
+  /* Woord uit de startpagina: zoek/#q=... */
+  function uitAdres() {
+    var m = /(?:^#|&)q=([^&]*)/.exec(location.hash || '');
+    if (!m) return false;
+    var w = '';
+    try { w = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { w = ''; }
+    veld.value = w.slice(0, 100);
+    filter();
+    return true;
+  }
+  window.addEventListener('hashchange', uitAdres);
+  if (uitAdres()) veld.focus(); /* van de startpagina: je hoort het woord en het aantal */
+  else if (veld.value) filter();
 })();

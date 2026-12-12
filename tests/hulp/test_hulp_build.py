@@ -192,7 +192,8 @@ class HtmlTest(unittest.TestCase):
                 ['<script src="../checklist.js?v=%s" defer>' % av] if rel == 'checklist/index.html' else
                 ['<script src="../zoek.js?v=%s" defer>' % av] if rel == 'zoek/index.html' else
                 ['<script src="../../agenda.js?v=%s" defer>' % av, '<script src="../../gemeente.js?v=%s" defer>' % av]
-                if rel.startswith('brief/') else ['<script src="../gemeente.js?v=%s" defer>' % av] if rel == 'gratis-hulp/index.html' else [])
+                if rel.startswith('brief/') else ['<script src="../gemeente.js?v=%s" defer>' % av] if rel == 'gratis-hulp/index.html' else
+                ['<script src="zoek.js?v=%s" defer>' % av] if rel == 'index.html' else [])
             self.assertEqual(scripts, verwacht, rel)
             main = s[s.index('<main id="inhoud">'):]
             self.assertTrue(main.startswith('<main id="inhoud">\n<div class="balk" id="verouderd"'), rel)

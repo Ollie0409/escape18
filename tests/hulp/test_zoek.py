@@ -118,6 +118,10 @@ const {chromium} = require('playwright');
   const uit = {form: await p.isVisible('#zk-form')};
   await p.fill('#zk', 'GRIJS'); await p.waitForTimeout(500);
   uit.zichtbaar = await p.$$eval('.zk-lijst > li', l => l.filter(x => !x.hidden).map(x => x.dataset.z));
+  uit.focus = await p.evaluate(() => document.activeElement.id);
+  uit.status = await p.textContent('#zk-status');
+  await p.fill('#zk', 'grijs'); await p.waitForTimeout(100);
+  uit.naTypen = await p.evaluate(() => location.hash);
   uit.status = await p.textContent('#zk-status');
   uit.letters = await p.isVisible('.letters');
   await p.fill('#zk', 'Centraal Justitieel Incassobureau'); await p.waitForTimeout(100);
@@ -144,13 +148,60 @@ const {chromium} = require('playwright');
         u = json.loads(r.stdout.strip().splitlines()[-1])
         self.assertTrue(u['form'])
         self.assertEqual(u['zichtbaar'], ['grijsveld'])
-        self.assertEqual(u['status'], '1 woord gevonden.')
+        self.assertEqual(u['status'], '1 woord gevonden voor \u201eGRIJS\u201d.')
         self.assertFalse(u['letters'])
         self.assertTrue(u['niets'])
         self.assertEqual(u['lang'], ['incasso', 'incassobureau'])
         self.assertEqual(u['accent'], ['grijsveld'])
         self.assertEqual(u['alles'], u['totaal'])
         self.assertEqual((u['opslag'], u['fouten']), (0, []))
+
+
+    def test_zoekveld_op_de_start(self):
+        import json
+        import subprocess
+        import tempfile
+        js = r"""
+const {chromium} = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const uit = {};
+  const z = await b.newPage({javaScriptEnabled: false}); await z.goto(process.argv[2]);
+  uit.zonderJs = [await z.isVisible('#zs-form'), await z.isVisible('a[href="zoek/"]')];
+  const p = await b.newPage();
+  const verzoeken = []; p.on('request', r => { if (!r.url().startsWith('file:')) verzoeken.push(r.url()); });
+  await p.goto(process.argv[2]);
+  // alleen met toetsen: Tab tot het zoekveld, typen, Enter
+  for (let i = 0; i < 60 && await p.evaluate(() => document.activeElement && document.activeElement.id) !== 'zs'; i++) await p.keyboard.press('Tab');
+  await p.keyboard.type('Centraal Justitieel Incassobureau'); await p.keyboard.press('Enter');
+  await p.waitForURL(/zoek\/index\.html#q=|zoek\/#q=/); await p.waitForTimeout(600);
+  uit.adres = p.url().split('#')[1];
+  uit.veld = await p.inputValue('#zk');
+  uit.zichtbaar = await p.$$eval('.zk-lijst > li', l => l.filter(x => !x.hidden).map(x => x.dataset.z));
+  uit.focus = await p.evaluate(() => document.activeElement.id);
+  uit.status = await p.textContent('#zk-status');
+  await p.fill('#zk', 'grijs'); await p.waitForTimeout(100);
+  uit.naTypen = await p.evaluate(() => location.hash);
+  await p.goto(process.argv[3] + '#q=%E0%A4%A');  // kapotte codering: geen fout, leeg veld
+  uit.kapot = await p.inputValue('#zk');
+  uit.verzoeken = verzoeken;
+  console.log(JSON.stringify(uit)); await b.close();
+})();
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / 'z.js'
+            f.write_text(js)
+            r = subprocess.run(['node', str(f), (HULP / 'index.html').as_uri(), (HULP / 'zoek' / 'index.html').as_uri()],
+                               capture_output=True, text=True, timeout=60, cwd=tmp)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        u = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertEqual(u['zonderJs'], [False, True])
+        self.assertTrue(u['adres'].startswith('q=Centraal'))
+        self.assertEqual(u['veld'], 'Centraal Justitieel Incassobureau')
+        self.assertEqual(u['zichtbaar'], ['incasso', 'incassobureau'])
+        self.assertEqual(u['focus'], 'zk')
+        self.assertEqual(u['status'], '2 woorden gevonden voor \u201eCentraal Justitieel Incassobureau\u201d.')
+        self.assertEqual(u['naTypen'], '#q=grijs')
+        self.assertEqual((u['kapot'], u['verzoeken']), ('', []))
 
 
 if __name__ == '__main__':
