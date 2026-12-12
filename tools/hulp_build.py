@@ -59,7 +59,7 @@ HERINNERING_RE = re.compile(r'^(geen|maand[+-](\d{1,2}) dag (\d{1,2}))$')
 BEDRAG_RE = re.compile(r'(\beuro\b|\bEUR\b|€|\d\s*%|\bprocent\b)', re.I)
 VERBODEN_RE = re.compile(r'\b(altijd\w*|gegarandeerd\w*|garantie\w*|bewezen\w*|nooit)\b', re.I)
 UVORM_RE = re.compile(r'(?<!letter )\b(u|uw|uzelf)\b(?!-)', re.I)
-ADVIES_FEIT_RE = re.compile(r'(\d|\b(gratis|binnen|dag|dagen|week|weken|maand|maanden|jaar|euro|procent|uiterlijk|eind|deadline|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\b|€|%)', re.I)
+ADVIES_FEIT_RE = re.compile(r'(\d|\b(gratis|binnen|dagen|weken|maanden|euro|procent|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\b|€|%)', re.I)
 TELEFOON_RE = re.compile(r'(\b0\d(?:[ .-]?\d){6,}|\b14 ?0\d{2,3}\b|\+31)')
 STREEPJES = '‒–—―−'
 OPMAAK_RE = re.compile(r'(\*\*|__|(?<![\w*])\*(?=\w)|(?<!\w)_(?=\w)[^_]*_(?!\w))')
@@ -361,8 +361,9 @@ class Build:
             if d.get('kosten') == 'gratis' and not d.get('kosten_bron'):
                 self.r.fout('P19', plek, "'gratis' zonder kosten_bron")
             for veld in ('bron', 'kosten_bron'):
-                if d.get(veld) and d[veld] not in self.bronnen:
-                    self.r.fout('P16', plek, 'onbekende bron %s' % d[veld])
+                for bid in [x.strip() for x in str(d.get(veld) or '').split(',') if x.strip()]:
+                    if bid not in self.bronnen:
+                        self.r.fout('P16', plek, 'onbekende bron %s' % bid)
             if not d.get('bron'):
                 self.r.fout('P16', plek, 'dienst zonder bron')
             for veld in ('leeftijd_min', 'leeftijd_max'):
@@ -646,7 +647,7 @@ class Build:
             if c['periode'] == 'tijdloos' and BEDRAG_RE.search(seg):
                 self.r.fout('P07', plek, 'bedrag of percentage bij claim %s met periode tijdloos' % cid)
         for cid, plek in self.claim_herkomst.items():
-            if cid not in self.gebruikt:
+            if cid not in self.gebruikt and self.claims[cid]['status'] != 'NIET TE VERIFIËREN':
                 self.r.waarschuw('P24', plek, 'claim %s wordt nergens gebruikt' % cid)
 
     def lees_afzenders(self):

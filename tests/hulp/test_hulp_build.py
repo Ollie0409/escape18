@@ -105,6 +105,9 @@ REGRESSIES = [
     ('afzender_ondertitel_te_lang', 'afzenders.yaml', 'Een bureau dat een rekening int.', 'Een bureau dat voor een ander bedrijf een open rekening int.', {'P21'}),
     ('afzender_onbekend', 'afzenders.yaml', 'id: "incassobureau"', 'id: "bank"', {'P21'}),
     ('meer_uitleg_op_verkeerde_plek', BRIEF, '## Meer uitleg', '## Claims\n\n## Meer uitleg', {'P21', 'P15'}),
+    ('elke_week_is_advies', BRIEF, 'Klik niet op een betaallink. [c:advies]', 'Kijk elke week naar je post. [c:advies]', set()),
+    ('niet_te_verifieren_ongebruikt_mag', BRIEF, '| vb-c9 |', '| vb-c10 | Een open punt | NIET TE VERIFIËREN | VB1 | stand 2026-12-12 | | |\n| vb-c9 |', set()),
+    ('hulp_met_twee_bronnen', 'hulp.json', '"bron": "VB3",', '"bron": "VB3, VB1",', set()),
     ('maand_in_advies', BRIEF, 'Klik niet op een betaallink. [c:advies]', 'Betaal voor eind januari. [c:advies]', {'P09'}),
 ]
 

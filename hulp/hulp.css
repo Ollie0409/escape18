@@ -10,7 +10,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Atkinson Hype
 a{color:var(--teal);text-underline-offset:2px}
 a:focus-visible,.skip:focus{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--sun)}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--panel);padding:8px;z-index:2}
-header,main,footer{max-width:40rem;margin:0 auto;padding:16px}
+header,main,footer{max-width:40rem;margin:0 auto;padding:16px;overflow-wrap:anywhere}
 header{background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .merk{display:flex;align-items:center;gap:10px;font:800 17px/1 Archivo,"Arial Narrow",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none;min-height:44px}
 .terug{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
