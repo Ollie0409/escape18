@@ -1,0 +1,104 @@
+/* 18 Hulp: gemeente kiezen voor lokale hulp (bron voor hulp/gemeente.js; de build zet de gegevens GEMEENTEN ervoor).
+   We vragen niet waar je bent. Je keuze staat in het adres na een # (dat deel gaat niet naar de server), of op dit
+   toestel als je 'Onthoud' aanzet. Uitzetten wist hem. Er gaat niets naar ons. */
+var Gemeente = (function () {
+  'use strict';
+  var SLEUTEL = '18hulp-gemeente';
+  var DATA = typeof GEMEENTEN !== 'undefined' ? GEMEENTEN : {};
+
+  function bekend(slug) { return typeof slug === 'string' && Object.prototype.hasOwnProperty.call(DATA, slug) ? slug : null; }
+
+  /* '#g=rotterdam' (ook naast andere delen, gescheiden door &) geeft 'rotterdam', als die gemeente bestaat. */
+  function uitHash(hash) {
+    var m = /(?:^#|&)g=([a-z0-9-]+)(?:&|$)/.exec(hash || '');
+    return m ? bekend(m[1]) : null;
+  }
+
+  function opslag(win) { try { return win.localStorage; } catch (e) { return null; } }
+  function bewaard(win) {
+    try { var s = opslag(win); return s ? bekend(s.getItem(SLEUTEL)) : null; } catch (e) { return null; }
+  }
+  function bewaar(win, slug) {
+    try { var s = opslag(win); if (!s) return; if (slug) s.setItem(SLEUTEL, slug); else s.removeItem(SLEUTEL); } catch (e) { /* niets */ }
+  }
+
+  function namen() {
+    return Object.keys(DATA).sort(function (a, b) { return DATA[a].naam.localeCompare(DATA[b].naam, 'nl'); });
+  }
+
+  function start(doc, win) {
+    var vak = doc.getElementById('gm-vak');
+    if (!vak || vak.getAttribute('data-klaar')) return;
+    vak.setAttribute('data-klaar', '1');
+    var kies = doc.getElementById('gm-kies'), onthoud = doc.getElementById('gm-onthoud');
+    var uit = doc.getElementById('gm-uit'), status = doc.getElementById('gm-status');
+    var resultaat = vak.getAttribute('data-resultaat') || 'h3';
+    namen().forEach(function (slug) {
+      var o = doc.createElement('option'); o.value = slug; o.textContent = DATA[slug].naam; kies.appendChild(o);
+    });
+    /* Links naar de pagina Gratis hulp nemen je keuze mee in het adres. */
+    var links = Array.prototype.slice.call(doc.querySelectorAll('a[href]')).filter(function (a) {
+      return /(^|\/)gratis-hulp\/$/.test(a.getAttribute('href'));
+    });
+    links.forEach(function (a) { a.setAttribute('data-basis', a.getAttribute('href')); });
+
+    function meld(t) { status.textContent = ''; if (t) setTimeout(function () { status.textContent = t; }, 50); }
+    /* adres: alleen als de keuze uit de keuzelijst of het adres komt. Een keuze van dit toestel komt niet in het adres
+       of de geschiedenis, zodat een gedeelde link je gemeente niet laat zien. */
+    function toon(slug, zeg, adres) {
+      uit.innerHTML = '';
+      if (slug) {
+        var kop = doc.createElement(resultaat === 'kicker' ? 'p' : 'h3');
+        if (resultaat === 'kicker') kop.className = 'kicker';
+        kop.textContent = 'Hulp in ' + DATA[slug].naam;
+        uit.appendChild(kop);
+        uit.insertAdjacentHTML('beforeend', DATA[slug].html); /* door de build gemaakt en ge-escaped */
+      }
+      if (!adres) return;
+      try { win.history.replaceState(null, '', win.location.pathname + win.location.search + (slug ? '#g=' + slug : '')); }
+      catch (e) { /* file:// of oude browser */ }
+      links.forEach(function (a) { a.setAttribute('href', a.getAttribute('data-basis') + (slug ? '#g=' + slug : '')); });
+      if (zeg) meld(slug ? 'Hulp in ' + DATA[slug].naam + ' staat hieronder.' : 'Je hebt geen gemeente gekozen.');
+    }
+
+    kies.addEventListener('change', function () {
+      var slug = bekend(kies.value);
+      if (onthoud.checked) bewaar(win, slug);
+      toon(slug, true, true);
+    });
+    onthoud.addEventListener('change', function () {
+      if (onthoud.checked) {
+        bewaar(win, bekend(kies.value));
+        meld(kies.value ? 'Je gemeente staat nu op dit toestel.' : 'Kies je gemeente. Dan onthouden we hem op dit toestel.');
+      } else {
+        bewaar(win, null);
+        meld('Je gemeente is gewist van dit toestel.');
+      }
+    });
+    win.addEventListener('hashchange', function () {
+      var slug = uitHash(win.location.hash);
+      if (slug && slug !== kies.value) {
+        kies.value = slug; toon(slug, false, true);
+        if (onthoud.checked) bewaar(win, slug);
+      }
+    });
+
+    var eerst = uitHash(win.location.hash), oud = bewaard(win);
+    /* Een link met een andere gemeente wint voor deze pagina, maar verandert niet wat op dit toestel staat. */
+    onthoud.checked = !!oud && (!eerst || eerst === oud);
+    if (eerst) { kies.value = eerst; toon(eerst, false, true); }
+    else if (oud) { kies.value = oud; toon(oud, false, false); }
+    if (eerst && oud && eerst !== oud) {
+      meld('Op dit toestel staat ' + DATA[oud].naam + '. Deze link laat ' + DATA[eerst].naam + ' zien.');
+    }
+    vak.hidden = false;
+  }
+
+  return { uitHash: uitHash, bekend: bekend, namen: namen, start: start, SLEUTEL: SLEUTEL };
+})();
+
+if (typeof module !== 'undefined' && module.exports) module.exports = Gemeente;
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { Gemeente.start(document, window); });
+  else Gemeente.start(document, window);
+}

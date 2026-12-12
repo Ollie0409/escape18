@@ -21,7 +21,7 @@ AFZENDER_NAAM = {
 CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; worker-src 'self'; "
        "manifest-src 'self'; base-uri 'none'; form-action 'none'")
 CONTACT = 'olivierrunge@gmail.com'
-GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'zoek.js', 'agenda.js', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
+GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'zoek.js', 'agenda.js', 'gemeente.js', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
 GROEPEN = [('nu-al', 'Nu al'), ('maand-van-verjaardag', 'In de maand dat je 18 wordt'), ('daarna', 'Daarna'),
            ('jaarlijks', 'Elk jaar'), ('ouders', 'Voor je ouders')]
 MAAND_NAMEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
@@ -95,7 +95,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 ol,ul{padding-left:1.4rem}li{margin:.3rem 0}
 blockquote{margin:.6rem 0;padding:10px 14px;border-radius:11px;background:var(--teal-soft)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after,#gratis-hulp a[href^="http"]::after,.kaart a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}#ck-form,#zk-form,#ag-vak,.letters,.terug-tekst{display:none!important}}
+@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after,#gratis-hulp a[href^="http"]::after,.kaart a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}#ck-form,#zk-form,#ag-vak,#gm-kies,.letters,.terug-tekst{display:none!important}}
 """
 
 
@@ -219,7 +219,8 @@ class Site:
             '<title>%s</title>' % esc(titel), '<link rel="stylesheet" href="%shulp.css%s">' % (p, v),
             '<link rel="manifest" href="%smanifest.webmanifest">' % p, '<link rel="icon" href="%sicoon.svg" type="image/svg+xml">' % p,
             '<script src="%sapp.js%s" defer></script>' % (p, v),
-            '<script src="%s%s%s" defer></script>' % (p, script, v) if script else '', '</head>', '<body>',
+            ''.join('<script src="%s%s%s" defer></script>' % (p, x, v) for x in ((script,) if isinstance(script, str) else script or ())),
+            '</head>', '<body>',
             '<a class="skip" href="#inhoud">Naar de inhoud</a>',
             '<header>%s%s</header>' % (nav, stempel),
             '<main id="inhoud">', balk_html, inhoud, '</main>',
@@ -329,15 +330,16 @@ class Site:
             '<section class="let-op"><h2>Is de termijn al voorbij?</h2>%s</section>' % t('Termijn al voorbij'),
             '<section><h2>Is hij echt?</h2>%s<p class="vast">Kenmerken bewijzen niets. Log zelf in via de officiële site.</p>%s</section>' % (
                 t('Is hij echt'), echt),
-            '<section id="gratis-hulp"><h2>Gratis hulp</h2>%s%s<p><a href="../../gratis-hulp/">Alle hulp, ook bij jou in de buurt</a></p></section>' % (
-                t('Gratis hulp'), hulpkaarten),
+            '<section id="gratis-hulp"><h2>Gratis hulp</h2>%s%s%s<p><a href="../../gratis-hulp/">Alle hulp, ook bij jou in de buurt</a></p></section>' % (
+                t('Gratis hulp'), hulpkaarten, gemeente_html(True) if self.lokaal() else ''),
             meer_uitleg(self.sectie(f, 'Meer uitleg'), d), begrip, self.bronnenlijst(f), les])
         inhoud = re.sub(r'<!--terug:([^>]+)-->', lambda m: '<p><a class="terug-tekst" href="#terug-%s">Terug naar de tekst<span class="vh"> bij %s</span></a></p>' % (
                             m.group(1), esc(self.begrippen[m.group(1)].fm['woord'].lower()))
                         if m.group(1) in koppel.gekoppeld else '', inhoud)
         titel = '18 Hulp: %s' % fm['titel']
         gebruikt = [f] + [self.begrippen[g] for g in (fm.get('begrippen') or []) if g in self.begrippen]
-        return self.pagina(titel, 2, inhoud, ('../../afzender/%s/' % fm['afzender'], 'Andere brief kiezen'), script='agenda.js',
+        return self.pagina(titel, 2, inhoud, ('../../afzender/%s/' % fm['afzender'], 'Andere brief kiezen'),
+                           script=('agenda.js', 'gemeente.js') if self.lokaal() else 'agenda.js',
                            balk=self.geldig(gebruikt))
 
     def route(self, f):
@@ -446,13 +448,25 @@ class Site:
         return self.pagina('18 Hulp: van wie komt je brief?', 1, inhoud, ('../', 'Terug naar start'), script='zoek.js',
                            balk=self.geldig(self.brieven + list(self.begrippen.values())))
 
-    def gratis_hulp(self):
-        land = [(i, x) for i, x in sorted(self.diensten.items()) if x.get('bereik') == 'landelijk']
+    def lokaal(self):
+        """[(code, [(id, dienst)])] van gemeenten met geverifieerde lokale hulp, op naam."""
         gem = {}
         for i, x in sorted(self.diensten.items()):
             for code in x.get('gemeenten', []):
-                gem.setdefault(code, []).append((i, x))
-        volgorde = sorted(gem.items(), key=lambda kv: self.b.gemeenten[kv[0]]['naam'])
+                if code in self.b.gemeenten:
+                    gem.setdefault(code, []).append((i, x))
+        return sorted(gem.items(), key=lambda kv: self.b.gemeenten[kv[0]]['naam'])
+
+    def gemeente_js(self):
+        data = {self.b.gemeenten[c]['slug']: {'naam': self.b.gemeenten[c]['naam'],
+                                             'html': ''.join(dienst_html(i, x, False, 4) for i, x in lijst)}
+                for c, lijst in self.lokaal()}
+        return '/* Gegevens: gegenereerd door tools/hulp_html.py uit hulp.json (alleen geverifieerde hulp). */\nvar GEMEENTEN = %s;\n' % (
+            json.dumps(data, ensure_ascii=False, sort_keys=True).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
+
+    def gratis_hulp(self):
+        land = [(i, x) for i, x in sorted(self.diensten.items()) if x.get('bereik') == 'landelijk']
+        volgorde = self.lokaal()
         links = '<ul class="lijst-links">%s</ul>' % ''.join('<li><a href="#%s">%s</a></li>' % (
             esc(self.b.gemeenten[c]['slug']), esc(self.b.gemeenten[c]['naam'])) for c, _ in volgorde)
         lokaal = links + ''.join('<section id="%s"><h3>%s</h3>%s</section>' % (
@@ -462,9 +476,10 @@ class Site:
                   'wilt vragen.</p><section class="snel"><h2>Dit kun je zeggen als je belt</h2><blockquote><p>\u201eIk kreeg een brief en ik '
                   'snap hem niet. Ik wil graag hulp.\u201d</p></blockquote></section><section><h2>Overal in Nederland</h2>%s</section><section><h2>Bij jou in de buurt</h2>'
                   '<p class="klein">We vragen niet waar je bent. Kies je gemeente hieronder. Staat hij er niet bij? Zoek op '
-                  'de site van je gemeente naar schuldhulp.</p>%s</section>') % (
-                      ''.join(dienst_html(i, x, True) for i, x in land), lokaal)
-        return self.pagina('18 Hulp: gratis hulp', 1, inhoud, ('../', 'Terug naar start'), balk=self.geldig_hulp())
+                  'de site van je gemeente naar schuldhulp.</p>%s%s</section>') % (
+                      ''.join(dienst_html(i, x, True) for i, x in land), gemeente_html(False) if volgorde else '', lokaal)
+        return self.pagina('18 Hulp: gratis hulp', 1, inhoud, ('../', 'Terug naar start'), balk=self.geldig_hulp(),
+                           script='gemeente.js' if volgorde else None)
 
     def schrijf(self, uit, sw_aan=True):
         uit = Path(uit)
@@ -482,6 +497,8 @@ class Site:
         if self.brieven:
             middelen['zoek.js'] = (hier / 'hulp_zoek.js').read_text(encoding='utf-8')
             middelen['agenda.js'] = ics + '\n' + (hier / 'hulp_agenda.js').read_text(encoding='utf-8')
+        if self.lokaal():
+            middelen['gemeente.js'] = self.gemeente_js() + (hier / 'hulp_gemeente.js').read_text(encoding='utf-8')
         if self.checklist:
             middelen['checklist.js'] = ics + '\n' + (hier / 'hulp_checklist.js').read_text(encoding='utf-8')
         self.av = hash_van(middelen)[:10]
@@ -503,6 +520,20 @@ class Site:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(tekst, encoding='utf-8')
         return sorted(bestanden)
+
+
+def gemeente_html(met_kop):
+    """Gemeente kiezen: verborgen zonder JavaScript (dan blijft de lijst op Gratis hulp). Geen locatie, geen formulier."""
+    kop = '<h3 id="gm-kop">Hulp bij jou in de buurt</h3>' if met_kop else ''
+    return ('<div id="gm-vak" class="gemeente" role="group" %s data-resultaat="%s" hidden>%s'
+            '<p><label for="gm-kies">Kies je gemeente</label><br><select id="gm-kies" autocomplete="off">'
+            '<option value="">Kies je gemeente</option></select></p>'
+            '<p><label class="vink"><input type="checkbox" id="gm-onthoud" autocomplete="off"> Onthoud mijn gemeente op dit toestel</label></p>'
+            '<p class="klein">Standaard staat dit uit. Kies je zelf een gemeente, dan staat die in het adres van deze pagina en in '
+            'je browsergeschiedenis. Zet je Onthoud aan, dan staat hij ook op dit toestel. Zet je het uit, dan is hij daar weg. '
+            'Er gaat niets naar ons.</p>'
+            '<p id="gm-status" class="vh" role="status" aria-live="polite"></p><div id="gm-uit"></div></div>') % (
+                'aria-labelledby="gm-kop"' if met_kop else 'aria-label="Hulp bij jou in de buurt"', 'kicker' if met_kop else 'h3', kop)
 
 
 def agenda_html(titel):
@@ -612,7 +643,7 @@ def nl_datum(s):
 
 
 LETTERS = sorted(set(re.findall(r'url\((\.\./assets/fonts/[^)]+\.woff2)\)', CSS)))
-MIDDELEN = ('hulp.css', 'app.js', 'checklist.js', 'zoek.js', 'agenda.js')
+MIDDELEN = ('hulp.css', 'app.js', 'checklist.js', 'zoek.js', 'agenda.js', 'gemeente.js')
 # Secties van een brief waarin uitgelegde woorden een link krijgen, in de volgorde van de pagina.
 GEKOPPELDE_KOPPEN = ('Herken je hem', 'Wat is dit', 'Wat moet je doen', 'Wat als je niets doet', 'Termijn al voorbij', 'Is hij echt',
                      'Gratis hulp')

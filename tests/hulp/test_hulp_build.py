@@ -160,7 +160,7 @@ class P25Test(unittest.TestCase):
 
 class HtmlTest(unittest.TestCase):
     """De gecommitte pagina's in hulp/ zijn precies wat de build maakt, en elke interne link bestaat."""
-    GEMAAKT = ['index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'zoek.js', 'agenda.js', 'zoek/index.html',
+    GEMAAKT = ['index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'zoek.js', 'agenda.js', 'gemeente.js', 'zoek/index.html',
                'gratis-hulp/index.html', 'afzender/incassobureau/index.html',
                'brief/voorbeeld-incasso/index.html', 'route/echt-of-nep/index.html', 'checklist/index.html']
 
@@ -191,7 +191,8 @@ class HtmlTest(unittest.TestCase):
             verwacht = ['<script src="%sapp.js?v=%s" defer>' % (p, av)] + (
                 ['<script src="../checklist.js?v=%s" defer>' % av] if rel == 'checklist/index.html' else
                 ['<script src="../zoek.js?v=%s" defer>' % av] if rel == 'zoek/index.html' else
-                ['<script src="../../agenda.js?v=%s" defer>' % av] if rel.startswith('brief/') else [])
+                ['<script src="../../agenda.js?v=%s" defer>' % av, '<script src="../../gemeente.js?v=%s" defer>' % av]
+                if rel.startswith('brief/') else ['<script src="../gemeente.js?v=%s" defer>' % av] if rel == 'gratis-hulp/index.html' else [])
             self.assertEqual(scripts, verwacht, rel)
             main = s[s.index('<main id="inhoud">'):]
             self.assertTrue(main.startswith('<main id="inhoud">\n<div class="balk" id="verouderd"'), rel)
