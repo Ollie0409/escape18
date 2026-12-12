@@ -38,7 +38,6 @@ const test = base.extend({
 
 async function teacherWedstrijd(page, base) {
   await page.goto(base + '/live/docent/?wedstrijd=1');
-  await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await page.locator(`[data-start="${SLUG}"]`).click();
   await expect(page.locator('#vSetup')).toBeVisible();
 }

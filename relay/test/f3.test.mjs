@@ -217,7 +217,7 @@ function teacherConn(core, c) {
 }
 const evW = (type, data, code) => ev(type, data, code, SLUG);
 
-test('relay keeps the first choice per question in a wedstrijd only (option ids, never a typed number)', () => {
+test('relay keeps the first choice per question (option ids, never a typed number)', () => {
   const { core } = setup();
   const w = core.createClass({ lesson: SLUG, mode: 'wedstrijd' });
   const a = join(core, w.code, tid(1));
@@ -240,11 +240,6 @@ test('relay keeps the first choice per question in a wedstrijd only (option ids,
   rx(bare, a2.conn, { t: 'events', seq: 1, batch: Array.from({ length: 30 }, (_, i) => evW('answer', { room: 'erin-eruit', q: 'nep' + i, choice: 'a', first: true, tries: 1 }, w2.code)) });
   assert.equal(Object.keys(bare.exportClass(w2.code).teams[0].ch).length, 20);
   assert.deepEqual(RC.questionsFromCatalog(catalog)(SLUG), KEYS.map((k) => k.join('/')));
-  // a gewone les keeps no choices
-  const les = core.createClass({ lesson: SLUG });
-  const b = join(core, les.code, tid(2));
-  rx(core, b.conn, { t: 'events', seq: 1, batch: [evW('answer', { room: 'erin-eruit', q: 'vast', choice: 'b', first: true, tries: 1 }, les.code)] });
-  assert.equal(core.exportClass(les.code).teams[0].ch, undefined);
   // the choices survive a dump and a rebuild (row or socket attachment)
   const d = core.dumpTeam(w.code, tid(1));
   assert.deepEqual(d.team.ch, T.ch);
@@ -274,11 +269,6 @@ test('eindstand: at the end of a wedstrijd the final team states go once, only t
   rx(core, tc2, { t: 'timer', action: 'start' });
   clock.t += 60000 + P.STOP_GRACE_MS;
   assert.equal(core.tick().filter((o) => o.msg.t === 'eindstand' && o.code === w2.code).length, 1);
-  // a gewone les has no eindstand
-  const les = core.createClass({ lesson: SLUG });
-  const tc3 = teacherConn(core, les);
-  rx(core, tc3, { t: 'state', state: 'running' });
-  assert.equal(rx(core, tc3, { t: 'state', state: 'ended' }).filter((o) => o.msg.t === 'eindstand').length, 0);
 });
 
 test('DO9: take a team out and back (score unchanged, goal without it), a new name only from the list; pupils cannot', () => {
@@ -320,11 +310,6 @@ test('DO9: take a team out and back (score unchanged, goal without it), a new na
   rx(core, tc, { t: 'state', state: 'ended' });
   assert.deepEqual(rx(core, tc, { t: 'weg', team: tid(2), on: true }), []);
   assert.deepEqual(rx(core, tc, { t: 'hernoem', team: tid(2) }), []);
-  // a gewone les has no names to give
-  const les = core.createClass({ lesson: SLUG });
-  const tl = teacherConn(core, les);
-  join(core, les.code, tid(3));
-  assert.deepEqual(rx(core, tl, { t: 'hernoem', team: tid(3) }), []);
 });
 
 test('VE3: the teacher raises the limit to 30 teams; team 31 is refused; the board shows no taken-out team', () => {

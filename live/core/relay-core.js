@@ -19,6 +19,10 @@
    Just before a class is deleted (wipe() or the sweep of tick()), opts.onWipe(class) gets one copy of it ({cls, teams}), so
    the host can add its anonymous counts once (relay/src/tellingen.js decides what, if anything, is counted). A team that
    connects again on a new socket counts one reconnection (T.rc), for the reliability counter of DM5.
+   F6 (data minimisation, control room 12 December 2026): every class is a wedstrijd. The ordinary lesson with live viewing
+   ('les') is gone, and with it what only it kept: the start and end check scores (T.pre, T.post) and the closing 1 to 5
+   ratings (T.fun, T.learned). Those events no longer pass protocol.cleanEvent; a team or class stored by an older version
+   loses the fields when it is loaded (fixTeam, fixClass).
    Used by relay/worker.js (Durable Object), relay/dev-server.mjs and the local transport (core/transport.js).
    Every output is {to, code, msg[, close]}: to = a conn id | 'teacher' | 'pupils' | 'all' (within class `code`);
    core.conns(code, to) resolves it to conn ids. close: true means the host should close those sockets after sending. */
@@ -45,14 +49,14 @@
   // No times for a tiebreak (PLAN v3 SP1): fixTeam drops them from teams stored by an older version, and the name switch counter.
   function newTeam(team, n, t) {
     return { team: team, n: n, label: P.teamLabel(n), colour: P.teamColour(n), name: null, online: true, joinedAt: t, lastSeen: t, room: null, roomsDone: [],
-      answers: { n: 0, firstRight: 0, firstHint: 0, hints: 0, tries: 0 }, perRoom: {}, qs: {}, lock: null, pre: null, post: null, finished: false,
-      sec: 0, fun: null, learned: null };
+      answers: { n: 0, firstRight: 0, firstHint: 0, hints: 0, tries: 0 }, perRoom: {}, qs: {}, lock: null, finished: false, sec: 0 };
   }
   function fixTeam(T) {
     if (!T.qs || typeof T.qs !== 'object') T.qs = {};
     if (T.answers && typeof T.answers.firstHint !== 'number') T.answers.firstHint = 0;
     if (T.name === undefined) T.name = null;
     delete T.renames; delete T.finishedAt; delete T.lastProgressAt;
+    delete T.pre; delete T.post; delete T.fun; delete T.learned; // F6: kept only by the removed 'les' mode
     return T;
   }
 
@@ -114,9 +118,9 @@
       args = args || {};
       var lesson = String(args.lesson || '');
       if (!P.SLUG_RE.test(lesson) || !known(lesson)) throw new Error('les');
-      var mode = args.mode == null ? 'les' : args.mode;
+      var mode = args.mode == null ? 'wedstrijd' : args.mode; // F6: the wedstrijd is the only class mode
       if (P.MODES.indexOf(mode) < 0) throw new Error('mode');
-      if (mode === 'wedstrijd' && !wedstrijdOk(lesson)) throw new Error('wedstrijd');
+      if (!wedstrijdOk(lesson)) throw new Error('wedstrijd');
       var code;
       // Optional fixed code (Durable Object host: the Worker picks the code first, because the code names the object, and checks
       // the check characters with its secret). A given code must have the class code format and be unused.
@@ -235,8 +239,8 @@
             var qs = T.qs || (T.qs = {}), qk = d.room + '/' + d.q;
             if (!hasOwn(qs, qk) && (!rooms.length || rooms.indexOf(d.room) >= 0) && Object.keys(qs).length < QS_MAX) {
               qs[qk] = S.toUnits(S.questionPoints(d));
-              // DO3 and DO6: the first choice for the heatmap, in a wedstrijd only, with the points (first answer only).
-              var cv = isWedstrijd(C) ? compactChoice(d.choice) : undefined;
+              // DO3 and DO6: the first choice for the heatmap, with the points (first answer only).
+              var cv = compactChoice(d.choice);
               var qlist = questionsOf ? questionsOf(C.cls.lesson) : null;
               if (cv !== undefined && (qlist ? qlist.indexOf(qk) >= 0 : Object.keys(T.ch || {}).length < CH_MAX)) (T.ch || (T.ch = {}))[qk] = cv;
             }
@@ -250,20 +254,15 @@
           break;
         }
         case 'lock': T.lock = { opened: !!d.opened }; break;
-        // Wedstrijd: start and end check and the closing 1 to 5 ratings never count for points and the teacher view does not show
-        // them, so the relay does not keep them (data minimisation, compliancetoets fase 4a; Keuze, omkeerbaar). The ack still goes out.
-        case 'check':
-          if (isWedstrijd(C)) return false;
-          if (d.phase === 'start') T.pre = { score: d.score, max: d.max }; else T.post = { score: d.score, max: d.max }; break;
         case 'end':
           T.finished = true; T.room = null; T.sec = typeof d.sec === 'number' ? d.sec : T.sec; break;
-        case 'pupil_feedback': if (isWedstrijd(C)) return false; T.fun = d.fun; T.learned = d.learned; break;
-        default: return false; // teacher_start: no team state
+        // teacher_start: no team state. Start and end check and the closing 1 to 5 ratings never get here: protocol.cleanEvent
+        // drops them (F6, data minimisation); the ack still goes out.
+        default: return false;
       }
       return true;
     }
 
-    function isWedstrijd(C) { return C.cls.mode === 'wedstrijd'; }
     function takenNames(C) {
       var out_ = [];
       C.order.forEach(function (id) { var x = C.teams[id] && C.teams[id].name; if (typeof x === 'number') out_.push(x); });
@@ -290,7 +289,7 @@
 
     function addTeam(C, id, t) {
       var T = C.teams[id] = newTeam(id, ++C.counter, t); C.order.push(id); C.seqs[id] = { h: 0, s: [] };
-      if (isWedstrijd(C)) { var free = firstFreeName(C); if (free != null) setName(T, free); }
+      var free = firstFreeName(C); if (free != null) setName(T, free);
       markTeam(C, id);
       return T;
     }
@@ -299,16 +298,14 @@
       var res = [], t = now(), code = C.cls.code;
       c.hello = true; c.waiting = false; T.lastSeen = t;
       if (c.transient) { T.httpAt = t; if (isNew) T.online = false; } else T.online = true;
-      var w = { t: 'welcome', team: T.team, n: T.n, label: T.label, colour: T.colour, lesson: C.cls.lesson, mode: C.cls.mode || 'les', minutes: C.cls.minutes, research: !!C.cls.research, timer: clone(C.cls.timer), state: C.cls.state, now: t };
-      if (isWedstrijd(C)) {
-        w.name = T.name; w.vorm = C.cls.vorm || 'klasdoel'; w.sc = { qs: clone(T.qs || {}), roomsDone: clone(T.roomsDone || []), finished: T.finished === true };
-        if (T.weg === true) w.weg = true;
-        var g = goalMsg(conn, C).msg; w.doel = { open: g.open, goal: g.goal };
-      }
+      var w = { t: 'welcome', team: T.team, n: T.n, label: T.label, colour: T.colour, lesson: C.cls.lesson, mode: 'wedstrijd', minutes: C.cls.minutes, research: !!C.cls.research, timer: clone(C.cls.timer), state: C.cls.state, now: t };
+      w.name = T.name; w.vorm = C.cls.vorm || 'klasdoel'; w.sc = { qs: clone(T.qs || {}), roomsDone: clone(T.roomsDone || []), finished: T.finished === true };
+      if (T.weg === true) w.weg = true;
+      var g = goalMsg(conn, C).msg; w.doel = { open: g.open, goal: g.goal };
       res.push(out(conn, code, w));
       res.push(teamMsg(C, T.team));
       // A team that joins a running lesson (admitted) changes the goal: every pupil gets the new one.
-      if (isNew && isWedstrijd(C) && C.cls.state === 'running') res.push(goalMsg('pupils', C));
+      if (isNew && C.cls.state === 'running') res.push(goalMsg('pupils', C));
       return res;
     }
 
@@ -356,7 +353,7 @@
         }
         res.push(out(conn, code, { t: 'ack', seq: seq }));
         if (changed) res.push(teamMsg(C, c.team));
-        if (changed && isWedstrijd(C) && openRooms(C) !== open0) res.push(goalMsg('pupils', C));
+        if (changed && openRooms(C) !== open0) res.push(goalMsg('pupils', C));
         return res;
       }
       return [];
@@ -415,13 +412,13 @@
       if (m.t === 'weg') return setWeg(C, m);
       if (m.t === 'hernoem') return rename(C, m);
       if (m.t === 'vorm') { // SP2: klasdoel or race, one click, also during the lesson
-        if (!isWedstrijd(C) || P.VORMEN.indexOf(m.vorm) < 0 || C.cls.state === 'ended' || m.vorm === C.cls.vorm) return [];
+        if (P.VORMEN.indexOf(m.vorm) < 0 || C.cls.state === 'ended' || m.vorm === C.cls.vorm) return [];
         C.cls.vorm = m.vorm; markMeta(C);
         return [out('all', code, { t: 'vorm', vorm: m.vorm })];
       }
       if (m.t === 'lesson') {
         if (C.cls.state !== 'lobby' || !P.SLUG_RE.test(String(m.slug || '')) || !known(String(m.slug))) return [];
-        if (isWedstrijd(C) && !wedstrijdOk(String(m.slug))) return []; // a wedstrijd class only switches to another wedstrijd lesson
+        if (!wedstrijdOk(String(m.slug))) return []; // a class only switches to another wedstrijd lesson
         C.cls.lesson = m.slug; markMeta(C);
         if (m.minutes !== undefined) {
           C.cls.minutes = clampMin(m.minutes);
@@ -445,13 +442,13 @@
       markTeam(C, T.team);
       var res = [teamMsg(C, T.team)];
       pupilConns(C, T.team).forEach(function (k) { res.push(out(k, C.cls.code, { t: 'weg', on: on })); });
-      if (isWedstrijd(C)) res.push(goalMsg('pupils', C));
+      res.push(goalMsg('pupils', C));
       return res;
     }
     // DO9 "hernoemen", only from the list: the team gets the first free name (a name of a team in the class is never free).
     function rename(C, m) {
       var T = typeof m.team === 'string' && hasOwn(C.teams, m.team) ? C.teams[m.team] : null;
-      if (!T || !isWedstrijd(C) || C.cls.state === 'ended') return [];
+      if (!T || C.cls.state === 'ended') return [];
       var free = firstFreeName(C);
       if (free == null) return [];
       setName(T, free);
@@ -477,10 +474,10 @@
         // From then on podium, class result and debrief run there, also after the wipe. A teacher that reconnects before the
         // wipe gets the same teams in its snapshot.
         // Only what the debrief needs from each team: no connection state (online, lastSeen), which a rebuild would not keep.
-        if (isWedstrijd(C)) res.push(out('teacher', code, { t: 'eindstand', cls: clone(C.cls), teams: C.order.map(function (id) { var v = clone(C.teams[id]); delete v.online; delete v.lastSeen; delete v.httpAt; return v; }), now: t }));
+        res.push(out('teacher', code, { t: 'eindstand', cls: clone(C.cls), teams: C.order.map(function (id) { var v = clone(C.teams[id]); delete v.online; delete v.lastSeen; delete v.httpAt; return v; }), now: t }));
       }
       res.unshift(out('all', code, { t: 'state', state: state }));
-      if (state === 'running' && isWedstrijd(C)) res.push(goalMsg('pupils', C)); // the goal is fixed by the teams at the start
+      if (state === 'running') res.push(goalMsg('pupils', C)); // the goal is fixed by the teams at the start
       return res;
     }
     // VE2: {t:'admit', team} or {t:'admit', all: true}. The team is created at once; a waiting connection gets its welcome.
@@ -522,7 +519,7 @@
       if (c.role === 'teacher') return [snapshot(conn, C)];
       var code = C.cls.code, t = now(), res = [out(conn, code, { t: 'state', state: C.cls.state }), out(conn, code, { t: 'timer', timer: clone(C.cls.timer), now: t }),
         out(conn, code, { t: 'lesson', slug: C.cls.lesson, minutes: C.cls.minutes })];
-      if (isWedstrijd(C)) { res.push(out(conn, code, { t: 'vorm', vorm: C.cls.vorm || 'klasdoel' })); res.push(goalMsg(conn, C)); }
+      res.push(out(conn, code, { t: 'vorm', vorm: C.cls.vorm || 'klasdoel' })); res.push(goalMsg(conn, C));
       return res;
     }
     // When the alarm must run next for this class: hard stop (timer at 0 plus P.STOP_GRACE_MS), wipe after the end, hard TTL.
@@ -615,7 +612,7 @@
     }
 
     function fixClass(C) {
-      if (!C.cls.mode) C.cls.mode = 'les';
+      C.cls.mode = 'wedstrijd'; // F6: the only class mode (a class stored as 'les' by an older version plays on as a wedstrijd)
       if (typeof C.cls.locked !== 'boolean') C.cls.locked = false;
       if (typeof C.cls.maxTeams !== 'number') C.cls.maxTeams = P.MAX_TEAMS;
       if (P.VORMEN.indexOf(C.cls.vorm) < 0) C.cls.vorm = 'klasdoel';

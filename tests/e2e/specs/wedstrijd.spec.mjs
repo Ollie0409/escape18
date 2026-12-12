@@ -35,7 +35,6 @@ const test = base.extend({
 
 async function teacherWedstrijd(page, relay, { minutes, mirror, max } = {}) {
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
-  await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await page.locator(`[data-start="${SLUG}"]`).click();
   await expect(page.locator('#vSetup')).toBeVisible(); // F3 (DO1): the set-up screen, with defaults everywhere
   if (mirror) await page.locator(`input[name="suMirror"][value="${mirror}"]`).check();
@@ -101,36 +100,33 @@ async function closeBoard(page) {
   }).toPass({ timeout: 10000 });
 }
 
-test('mode choice: only with the switch (?wedstrijd=1) and the catalog flag; a les class looks as before', async ({ page, context, relay }) => {
+test('F6: no les mode. Without the switch only result codes; with it only flagged lessons start live, always as a wedstrijd', async ({ page, context, relay }) => {
   await page.goto(relay.url + '/live/docent/');
-  await expect(page.locator('[data-start]').first()).toBeVisible();
-  await expect(page.locator('.modepick')).toHaveCount(0);
-  await expect(page.locator('#privTeams')).toHaveText('Teams heten Team 1, Team 2 en zo verder, met een kleur.');
+  await expect(page.locator('[data-offline]').first()).toBeVisible();
+  await expect(page.locator('[data-start]')).toHaveCount(0);
+  await expect(page.locator('.modepick, input[name^="mode-"]')).toHaveCount(0);
+  await expect(page.locator('#privTeams')).toHaveText('Elk team krijgt een naam uit een vaste lijst, zoals De Spaarmuizen. Een team kan geen eigen naam typen.');
+  await expect(page.locator('#topActions a[href="../docs/docentuitleg.html"]')).toBeVisible();
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
-  await expect(page.locator(`input[name="mode-${SLUG}"]`)).toHaveCount(2);
-  await expect(page.locator('#privTeams')).toContainText('In een gewone les heten teams Team 1');
-  await expect(page.locator('#privTeams')).toContainText('In een wedstrijd krijgt elk team een naam uit een vaste lijst');
-  for (const off of CAT.lessons.filter((l) => !l.wedstrijd)) await expect(page.locator(`input[name="mode-${off.slug}"]`)).toHaveCount(0);
-  await expect(page.locator(`input[name="mode-${SLUG}"][value="les"]`)).toBeChecked();
-  // Gewone les: nothing of the wedstrijd shows, for the teacher or the pupil
-  await page.locator(`[data-start="${SLUG}"]`).click();
-  await expect(page.locator('#classCode')).toHaveText(/[A-HJKMNP-Z2-9]{7}/);
-  const code = (await page.locator('#classCode span[aria-hidden]').textContent()).trim();
-  expect(relay.exportClass(code).cls.mode).toBe('les');
-  await expect(page.locator('#clsMode')).toBeHidden();
-  await expect(page.locator('#btnProjectorTxt')).toHaveText('Projectorweergave');
+  await expect(page.locator(`[data-start="${SLUG}"]`)).toBeVisible();
+  await expect(page.locator('input[name^="mode-"]')).toHaveCount(0);
+  for (const off of CAT.lessons.filter((l) => !l.wedstrijd)) {
+    await expect(page.locator(`[data-start="${off.slug}"]`)).toHaveCount(0);
+    await expect(page.locator(`[data-offline="${off.slug}"]`)).toHaveCount(1);
+  }
+  // the old help address forwards to the teacher guide
+  const g = await context.newPage();
+  await g.goto(relay.url + '/live/docent/hulp.html');
+  await expect(g).toHaveURL(/\/live\/docs\/docentuitleg\.html$/);
+  await expect(g.locator('h1')).toHaveText('Live-modus: zo werkt het');
+  await g.close();
+  // a pupil in a class always gets a name from the list and the points bar
+  const code = await teacherWedstrijd(page, relay);
+  expect(relay.exportClass(code).cls.mode).toBe('wedstrijd');
+  await expect(page.locator('#clsMode')).toBeVisible();
+  await expect(page.locator('#fltStuck')).toHaveCount(0);
   const p = await pupilJoin(context, relay, code);
-  await expect(p.locator('#wait-label')).toHaveText('Team 1 · Oranje');
-  await expect(p.locator('#name-pick')).toHaveCount(0);
-  await page.locator('#btnStart').click();
-  await expect(p.locator('#bar')).toBeVisible();
-  await expect(p.locator('#bar-pts')).toBeHidden();
-  await expect(p.locator('#bar-goal')).toBeHidden();
-  await expect(p.locator('#bar-team-txt')).toContainText('Team 1');
-  await page.locator('#btnProjector').click();
-  await expect(page.locator('#board')).toBeHidden();
-  await expect(page.locator('#pjView')).toBeHidden();
-  await expect(page.locator('#projector .pj-body')).toBeVisible();
+  await expect(p.locator('#wait-label')).toHaveText(P.TEAM_NAMES[0]);
 });
 
 test('wedstrijd with 15 teams: class goal within 2 s, top 3 with one click, Bord leeg, never a bottom, pause, 30 s grace, podium then class result', async ({ page, context, relay }) => {
@@ -369,7 +365,8 @@ test('relay stops mid-lesson: teams keep playing, their result codes give the sa
   await expect(p1.locator('#end-code')).toHaveText(CODE12);
   await expect(p2.locator('#end-code')).toHaveText(CODE12);
   const c1 = (await p1.locator('#end-code').textContent()).trim(), c2 = (await p2.locator('#end-code').textContent()).trim();
-  expect(RCODE.decode(c1)).toMatchObject({ ok: true, pre: null, post: null, score: { n30: 2, n15: 0, n0: 0 }, roomsDone: 1, name: s1.name });
+  expect(RCODE.decode(c1)).toMatchObject({ ok: true, score: { n30: 2, n15: 0, n0: 0 }, roomsDone: 1, name: s1.name });
+  expect('pre' in RCODE.decode(c1) || 'post' in RCODE.decode(c1)).toBe(false); // F6: never a check score in a code
   expect(RCODE.decode(c2)).toMatchObject({ ok: true, score: { n30: 1, n15: 3, n0: 0 }, roomsDone: 1, name: s2.name });
 
   // The teacher types both codes while the lesson still runs (one with spaces and lower case). Wrong codes are explained.
@@ -476,7 +473,6 @@ test('relay check: live, live over the reserve channel, or no relay (then the cl
   await q.goto(relay.url + '/live/docent/?wedstrijd=1');
   await expect(q.locator('#relayCheck')).toHaveAttribute('data-state', 'poll');
   await expect(q.locator('#relayCheckMsg')).toContainText('Live via reservekanaal (iets trager)');
-  await q.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await q.locator(`[data-start="${SLUG}"]`).click();
   await q.locator('#suGo').click();
   await expect(q.locator('#classCode')).toHaveText(/[A-HJKMNP-Z2-9]{7}/);
@@ -495,6 +491,7 @@ test('relay check: live, live over the reserve channel, or no relay (then the cl
   await expect(r.locator('#relayCheckMsg')).toContainText('Geen live verbinding: leerlingen krijgen aan het eind een resultaatcode');
   await expect(r.locator('#relayCheck')).toHaveClass(/warn/);
   await r.locator(`[data-start="${SLUG}"]`).click();
+  await r.locator('#suGo').click(); // F6: every live start goes through the set-up (a wedstrijd)
   await expect(r.locator('#vOffline')).toBeVisible();
   await expect(r.locator('#offlineWhy')).toContainText('Geen live verbinding');
   await expect(r.locator('#codeForm')).toBeVisible();

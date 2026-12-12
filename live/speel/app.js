@@ -3,7 +3,9 @@
    Online: joins a class through E18P_Transport, shows the team label, runs the lesson in a
    same-origin iframe and forwards the lesson's events to the relay.
    Offline (speel/?les=<slug>&offline=1): runs the lesson without a relay, tracks progress
-   locally and shows a result code (E18P_ResultCode) for the teacher. */
+   locally and shows a result code (E18P_ResultCode) for the teacher.
+   F6 (data minimisation): every live class is a wedstrijd; the ordinary lesson with live viewing is gone. This page keeps no
+   start and end check scores and no 1 to 5 ratings, and the result code is always the long code with the points. */
 (function () {
   'use strict';
 
@@ -210,12 +212,13 @@
   function trackKey() { return 'e18p.track.' + (P.mode === 'offline' ? 'off.' + P.lesson : P.code); }
   function newTrack() {
     return { slug: P.lesson, t0: null, room: null, roomsDone: [], answers: { n: 0, firstRight: 0, hints: 0, tries: 0 },
-      lock: null, pre: null, post: null, finished: false, sec: 0, fun: null, learned: null, sc: Score ? Score.newState() : null };
+      lock: null, finished: false, sec: 0, sc: Score ? Score.newState() : null };
   }
   function loadTrack() {
     T = null;
     try { T = JSON.parse(ss(trackKey()) || 'null'); } catch (e) { T = null; }
     if (!T || typeof T !== 'object' || T.slug !== P.lesson) T = newTrack();
+    delete T.pre; delete T.post; delete T.fun; delete T.learned; // F6: a tracker saved by an older version
     if (Score && (!T.sc || typeof T.sc !== 'object')) T.sc = Score.newState();
   }
   function saveTrack() { ss(trackKey(), JSON.stringify(T)); }
@@ -244,16 +247,8 @@
       case 'lock':
         T.lock = { opened: !!d.opened };
         break;
-      case 'check':
-        if (d.phase === 'start') T.pre = { score: +d.score || 0, max: +d.max || 0 };
-        else if (d.phase === 'end') T.post = { score: +d.score || 0, max: +d.max || 0 };
-        break;
       case 'end':
         T.finished = true; T.sec = +d.sec || 0; T.room = null;
-        break;
-      case 'pupil_feedback':
-        if (d.fun) T.fun = d.fun;
-        if (d.learned) T.learned = d.learned;
         break;
       default: return;
     }
@@ -261,34 +256,20 @@
     saveTrack();
     if (ev.type === 'end') onLessonEnd();
   }
-  // Fields for the result code. In a wedstrijd (fase 3) the long code also carries the counts that core/score.js scores and the
-  // team name index, so the teacher can type it in and the board shows exactly the points this page shows.
+  // Fields for the result code: always the long code (fase 3, F6) with the counts that core/score.js scores and the team name
+  // index, so the teacher can type it in and the board shows exactly the points this page shows. Also offline (no name then).
+  // Never a check score or a rating (F6, data minimisation).
   function resultFields() {
     var meta = lessonMeta(P.lesson) || {};
     var a = T.answers;
     var minutes = T.finished && T.sec ? Math.round(T.sec / 60) : (T.t0 ? Math.round((Date.now() - T.t0) / 60000) : 0);
-    if (P.contest && Score && T.sc) {
-      var sc = Score.score(T.sc, meta && Array.isArray(meta.rooms) ? meta.rooms : null);
-      return {
-        slug: P.lesson, roomsDone: sc.roomsDone, roomsTotal: roomIds(P.lesson).length || sc.roomsDone,
-        firstRightPct: a.n ? Math.round(100 * a.firstRight / a.n) : 0, hints: a.hints,
-        // No check scores in the wedstrijd code: they never count and the teacher view drops them there (compliancetoets fase 4a).
-        pre: null, post: null,
-        checkMax: (T.pre && T.pre.max) || (T.post && T.post.max) || meta.checkMax || 4,
-        minutes: minutes, finished: sc.finished, score: { n30: sc.n30, n15: sc.n15, n0: sc.n0 }, name: P.nameI
-      };
-    }
+    var sc = Score && T.sc ? Score.score(T.sc, meta && Array.isArray(meta.rooms) ? meta.rooms : null) : null;
+    var done = sc ? sc.roomsDone : T.roomsDone.length;
     return {
-      slug: P.lesson,
-      roomsDone: T.roomsDone.length,
-      roomsTotal: roomIds(P.lesson).length || T.roomsDone.length,
-      firstRightPct: a.n ? Math.round(100 * a.firstRight / a.n) : 0,
-      hints: a.hints,
-      pre: T.pre ? T.pre.score : null,
-      post: T.post ? T.post.score : null,
-      checkMax: (T.pre && T.pre.max) || (T.post && T.post.max) || meta.checkMax || 4,
-      minutes: minutes,
-      finished: !!T.finished
+      slug: P.lesson, roomsDone: done, roomsTotal: roomIds(P.lesson).length || done,
+      firstRightPct: a.n ? Math.round(100 * a.firstRight / a.n) : 0, hints: a.hints,
+      minutes: minutes, finished: sc ? sc.finished : !!T.finished,
+      score: sc ? { n30: sc.n30, n15: sc.n15, n0: sc.n0 } : { n30: 0, n15: 0, n0: 0 }, name: P.mode === 'online' ? P.nameI : null
     };
   }
   function resultCode() {
@@ -360,8 +341,6 @@
     rows.push(['Kamers klaar', f.roomsDone + ' van ' + f.roomsTotal]);
     if (T.answers.n) rows.push(['In een keer goed', f.firstRightPct + '% van ' + T.answers.n + ' vragen']);
     rows.push(['Hints gebruikt', String(f.hints)]);
-    if (T.pre) rows.push(['Vragen aan het begin', T.pre.score + ' van ' + T.pre.max + ' goed']);
-    if (T.post) rows.push(['Vragen aan het eind', T.post.score + ' van ' + T.post.max + ' goed']);
     if (f.minutes) rows.push(['Speeltijd', f.minutes + (f.minutes === 1 ? ' minuut' : ' minuten')]);
     rows.push(['Les uitgespeeld', f.finished ? 'ja' : 'nog niet']);
     $('end-summary').innerHTML = rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
@@ -444,17 +423,15 @@
   // ---------- transport (core/transport.js: connect() -> {on, send, close, clockOffset, status}) ----------
   // PLAN v3 6.2 and DM1 (compliancetoets v3): only the fields the relay may keep leave this device. The lesson's raw events
   // carry more (seconds per question, the check items); protocol.js cleanEvent keeps only the allowed fields, exactly as the
-  // relay does, so "Hoe lang een team over een vraag doet, sturen we niet mee" holds on the wire too. In a wedstrijd the relay
-  // keeps no check scores and no 1 to 5 ratings, so those events are not sent at all. The own points (track) use the raw events.
+  // relay does, so "Hoe lang een team over een vraag doet, sturen we niet mee" holds on the wire too. Check scores and 1 to 5
+  // ratings are not in its whitelist (F6), so those events are not sent at all. The own points (track) use the raw events.
   function wireEvents(batch) {
     var Proto = window.E18P_Protocol; // transport.js needs it too, so it is always there when a connection exists
     if (!Proto || typeof Proto.cleanEvent !== 'function') return [];
     var out = [];
     for (var i = 0; i < batch.length; i++) {
       var e = Proto.cleanEvent(batch[i]);
-      if (!e) continue;
-      if (P.contest && (e.type === 'check' || e.type === 'pupil_feedback')) continue;
-      out.push(e);
+      if (e) out.push(e);
     }
     return out;
   }
@@ -559,9 +536,9 @@
     if (m.minutes) P.minutes = m.minutes;
     var cls = m.cls || {};
     P.research = false; // PLAN v3 DM3: no research logging in the live mode, whatever the relay says
-    P.contest = (m.mode || cls.mode) === 'wedstrijd';
-    // Kept for this tab, so a reload while the relay is gone still gives the long wedstrijd result code.
-    ss('e18p.contest.' + P.code, P.contest ? '1' : '0');
+    P.contest = true; // F6: every live class is a wedstrijd (the relay has no other mode)
+    // Kept for this tab, so a reload while the relay is gone still shows the points and the team name.
+    ss('e18p.contest.' + P.code, '1');
     if (P.contest) {
       P.nameI = typeof m.name === 'number' ? m.name : null;
       ss('e18p.name.' + P.code, P.nameI == null ? '' : String(P.nameI));

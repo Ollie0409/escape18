@@ -16,6 +16,9 @@
    final state once ({t:'eindstand'}) and the class result and the debrief of three concepts run here, also after the relay
    wiped the class ("Nu wissen" or the alarm). Nothing of that is stored: the final state lives in this tab's memory only.
    Light team management (DO9): take a team out of the class views and back, or give it the next free name from the list.
+   F6 (data minimisation, control room 12 December 2026): every live class is a wedstrijd. The ordinary lesson with live viewing
+   (the les mode) is gone, with its progress grid per team, the "stuck" filter and the start and end check in the tables. Only
+   lessons with the wedstrijd flag start live; every lesson can still be played without internet with result codes (12 tekens).
    Uses E18P_Transport (core/transport.js), E18P_ResultCode, E18P_Catalog, E18QR (qr.js). No external requests. */
 (function () {
   'use strict';
@@ -32,21 +35,21 @@
   // browser) stays available as "Demo op deze computer", and is the default inside the demo page (?attach=) or with ?lokaal=1.
   var QS0 = new URLSearchParams(location.search);
   var CODES_MODE = !CFG.relay && !QS0.get('attach') && QS0.get('lokaal') !== '1';
-  var CODES_NOTE = 'Live meekijken staat nog uit. Leerlingen spelen de les en geven aan het eind hun resultaatcode.';
-  // Wedstrijdmodus: offered only when E18P_CONFIG.wedstrijd is true, or with ?wedstrijd=1 in the URL (testing before the launch),
-  // and only for lessons with wedstrijd: true in catalog.json (the relay checks the flag as well).
+  var CODES_NOTE = 'De live-modus staat hier nog uit. Leerlingen spelen de les en geven aan het eind hun resultaatcode.';
+  // A live class (always a wedstrijd since F6) starts only when E18P_CONFIG.wedstrijd is true, or with ?wedstrijd=1 in the URL
+  // (testing before the launch), and only for lessons with wedstrijd: true in catalog.json (the relay checks the flag as well).
+  // Without it, or for another lesson, this page offers the result codes ("Zonder internet").
   var WEDSTRIJD_ON = CFG.wedstrijd === true || QS0.get('wedstrijd') === '1';
-  var PRIV_TEAMS_CONTEST = 'In een gewone les heten teams Team 1, Team 2 en zo verder, met een kleur. In een wedstrijd krijgt elk team een naam uit een vaste lijst, zoals De Spaarmuizen. Een team kan geen eigen naam typen.';
+  function liveOk(l) { return WEDSTRIJD_ON && !!l && l.wedstrijd === true; }
   var Score = window.E18P_Score, Board = window.E18P_Board, BoardView = window.E18P_BoardView, Regie = window.E18P_Regie;
   var OPEN_VANAF = new Date(2027, 1, 26); // PLAN v3 VE7: before 26 February 2027 a class needs the test key (local date)
   var BOARD_CHANNEL = 'e18p-bord';
-  var STUCK_MS = 4 * 60 * 1000;
 
   var S = {
     catalog: null, lesson: null, mode: 'pick', tellen: true,
     code: null, key: null, recovery: null, waiting: [], conn: null, cls: null, teams: {}, offset: 0,
     minutes: 45, track: {}, roomStats: {}, offline: [], attached: false, net: 'idle',
-    classMode: 'les', blank: false, blankTime: true, endStage: 'klas', podiumT: 0,
+    blank: false, blankTime: true, endStage: 'klas', podiumT: 0,
     relayVia: null, relayCheckP: null, relayCheckAt: 0, liveCodes: [],
     // F3 (memory only): set-up choices, lesson data for heatmap and debrief, the highlighted question, the final state.
     setup: null, endTime: '', mirror: true, pending: null, lessonData: null, spot: null, spotPaused: false, final: false, wiped: false, manage: false
@@ -117,10 +120,6 @@
     '<path d="M0 12l7.5-6 7.5 6 7.5-6 7.5 6M0 22l7.5-6 7.5 6 7.5-6 7.5 6" fill="none" stroke="#fff" stroke-width="3"/>',
     '<path d="M15 5l11 20H4z" fill="#fff"/>'
   ];
-  function swatch(n) {
-    var i = colourIdx(n);
-    return '<span class="swatch" aria-hidden="true"><svg viewBox="0 0 30 30" focusable="false"><rect width="30" height="30" fill="' + HEX[i] + '"/>' + PATTERNS[i] + '</svg></span>';
-  }
 
   // Board marker: the swatch (colour + pattern) with the team number on a white disc, so the colour is never the only cue.
   function marker(n) {
@@ -129,7 +128,6 @@
       '<circle cx="15" cy="15" r="9.5" fill="#fff" stroke="#10262f" stroke-width="1.5"/><text x="15" y="15" dy=".36em" text-anchor="middle" font-size="' + (num > 9 ? 10.5 : 12.5) +
       '" font-weight="800" font-family="system-ui,sans-serif" fill="#10262f">' + num + '</text></svg>';
   }
-  function isContest() { return S.cls ? S.cls.mode === 'wedstrijd' : S.classMode === 'wedstrijd'; }
   // DO9: teams the teacher took out count for nothing the class sees (goal, top 3, heatmap).
   function activeCount() { return Object.keys(S.teams).filter(function (k) { return S.teams[k] && S.teams[k].weg !== true; }).length; }
 
@@ -174,32 +172,19 @@
         '<p class="muted">' + esc(l.lead || '') + '</p>' +
         '<div class="meta"><span class="badge">' + esc(l.minutes) + ' minuten</span><span class="badge">' + (l.rooms || []).length + ' kamers</span>' + test + '</div>' +
         (pdf ? '<p class="small">' + pdf + '</p>' : '') +
-        modeChoice(l) +
-        (WEDSTRIJD_ON && l.wedstrijd === true && !CODES_MODE ? '<p class="small invallen-hint">Valt u in? <b>Ik val in</b> start meteen een wedstrijd met het klasdoel, zonder verdere keuzes.</p>' : '') +
+        (liveOk(l) && !CODES_MODE ? '<p class="small invallen-hint">Valt u in? <b>Ik val in</b> start meteen een wedstrijd met het klasdoel, zonder verdere keuzes.</p>' : '') +
+        (WEDSTRIJD_ON && !liveOk(l) ? '<p class="small muted">Deze les kan nog niet live. Leerlingen spelen hem los en geven aan het eind een resultaatcode.</p>' : '') +
         '<div class="actions">' +
         (CODES_MODE
           ? '<button type="button" class="btn" data-offline="' + esc(l.slug) + '">Zonder internet<span class="sr">: ' + esc(l.title) + '</span></button>' +
-            '<button type="button" class="btn ghost" data-start="' + esc(l.slug) + '">Demo op deze computer<span class="sr">: ' + esc(l.title) + '</span></button>'
-          : '<button type="button" class="btn" data-start="' + esc(l.slug) + '">Start klas<span class="sr">: ' + esc(l.title) + '</span></button>' +
-            (WEDSTRIJD_ON && l.wedstrijd === true ? '<button type="button" class="btn ghost" data-invallen="' + esc(l.slug) + '">Ik val in<span class="sr">: ' + esc(l.title) + ', wedstrijd met het klasdoel</span></button>' : '') +
-            '<button type="button" class="btn ghost" data-offline="' + esc(l.slug) + '">Zonder internet<span class="sr">: ' + esc(l.title) + '</span></button>') +
+            (liveOk(l) ? '<button type="button" class="btn ghost" data-start="' + esc(l.slug) + '">Demo op deze computer<span class="sr">: ' + esc(l.title) + '</span></button>' : '')
+          : (liveOk(l) ? '<button type="button" class="btn" data-start="' + esc(l.slug) + '">Start klas<span class="sr">: ' + esc(l.title) + '</span></button>' +
+              '<button type="button" class="btn ghost" data-invallen="' + esc(l.slug) + '">Ik val in<span class="sr">: ' + esc(l.title) + ', wedstrijd met het klasdoel</span></button>' : '') +
+            '<button type="button" class="btn' + (liveOk(l) ? ' ghost' : '') + '" data-offline="' + esc(l.slug) + '">Zonder internet<span class="sr">: ' + esc(l.title) + '</span></button>') +
         '</div></article>';
     }).join('');
   }
 
-  // "Gewone les" or "Wedstrijd": only with the global switch (config or ?wedstrijd=1) and the lesson's catalog flag.
-  function modeChoice(l) {
-    if (!WEDSTRIJD_ON || l.wedstrijd !== true) return '';
-    var n = 'mode-' + esc(l.slug);
-    return '<fieldset class="modepick"><legend>Soort les</legend>' +
-      '<label class="check inline"><input type="radio" name="' + n + '" value="les" checked><span>Gewone les</span></label>' +
-      '<label class="check inline"><input type="radio" name="' + n + '" value="wedstrijd"><span>Wedstrijd <span class="hint">(teams spelen om punten, met een bord voor de klas)</span></span></label>' +
-      '</fieldset>';
-  }
-  function chosenMode(slug) {
-    var r = document.querySelector('input[name="mode-' + (window.CSS && CSS.escape ? CSS.escape(slug) : slug) + '"]:checked');
-    return r && r.value === 'wedstrijd' ? 'wedstrijd' : 'les';
-  }
 
   /* ---------- network adapter (core/transport.js) ---------- */
   function T() { return window.E18P_Transport; }
@@ -207,7 +192,7 @@
   function netCreate(lesson, minutes) {
     var tr = T();
     if (!tr || typeof tr.createClass !== 'function') return Promise.reject(new Error('geen transport'));
-    var mode = S.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
+    var mode = 'wedstrijd'; // F6: the only class mode
     // PLAN v3 DM3: no research flag; DM5 and DO1: counting is on unless the teacher switched it off in the set-up.
     var args = { relay: CFG.relay, lesson: lesson.slug, minutes: minutes, catalog: S.catalog, mode: mode, tellen: S.tellen !== false };
     // PLAN v3 VE7: before 26 February 2027 a class needs the test key (staging and trial lessons only; kept in this tab).
@@ -294,16 +279,15 @@
     if (!m || typeof m !== 'object') return;
     if (m.t === 'snapshot') {
       S.cls = m.cls || S.cls;
-      if (S.cls) { if (!S.cls.mode) S.cls.mode = 'les'; S.classMode = S.cls.mode; }
       if (S.cls && S.cls.lesson && (!S.lesson || S.lesson.slug !== S.cls.lesson)) S.lesson = lessonBySlug(S.cls.lesson) || S.lesson;
-      if (S.cls && S.cls.mode === 'wedstrijd') loadLessonData();
+      if (S.cls) loadLessonData();
       if (S.cls && S.cls.minutes && S.cls.state === 'lobby') S.minutes = S.cls.minutes;
       var fresh = {};
       (m.teams || []).forEach(function (t) { fresh[t.team] = t; trackTeam(t, true); });
       S.teams = fresh;
       if (Array.isArray(m.waiting)) { S.waiting = m.waiting; renderWaiting(); }
       applyPending();
-      if (S.cls && S.cls.state === 'ended') { if (S.cls.mode === 'wedstrijd') S.final = true; onEnded(false); }
+      if (S.cls && S.cls.state === 'ended') { S.final = true; onEnded(false); }
       renderClass();
       return;
     }
@@ -355,7 +339,7 @@
   function onRelayError(code) {
     if (S.mode !== 'live') return;
     // DM2 and DO7: the class was wiped after the end. The debrief stays on this device; only the connection goes.
-    if (code === 'gone' && isContest() && S.cls && S.cls.state === 'ended' && S.final) {
+    if (code === 'gone' && S.cls && S.cls.state === 'ended' && S.final) {
       if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } }
       S.conn = null; S.wiped = true; store(null);
       $('netBadge').hidden = true;
@@ -371,7 +355,7 @@
     }
   }
 
-  /* ---------- per-team progress tracking (client side, for "stuck" and hardest room) ---------- */
+  /* ---------- per-team progress tracking (client side, for the hardest room) ---------- */
   function progKey(t) { return (t.roomsDone || []).length + '|' + ((t.answers && t.answers.n) || 0) + '|' + (t.finished ? 1 : 0) + '|' + (t.room || ''); }
   function trackTeam(t, first) {
     var k = progKey(t), tr = S.track[t.team];
@@ -382,11 +366,6 @@
       tr.room = t.room; tr.roomAt = now();
     }
     void first;
-  }
-  function isStuck(t) {
-    if (!S.cls || S.cls.state !== 'running' || t.finished) return false;
-    var tr = S.track[t.team];
-    return !!tr && now() - tr.at > STUCK_MS;
   }
   // Teams as the dashboard and the board show them: the relay's team states, where a team whose wedstrijd result code was typed
   // in gets the score of that code (it holds the pupil's own full count, also what the relay never received). A code is matched
@@ -414,7 +393,7 @@
       } else {
         var n = maxN + extra.length + 1, nm = d.name != null && P.TEAM_NAMES ? P.TEAM_NAMES[d.name] : null;
         extra.push(Object.assign({ team: 'code-' + d.code.replace(/-/g, ''), n: n, label: nm || ('Groep ' + n), colour: COLOURS[colourIdx(n)], name: d.name, online: false,
-          room: null, answers: { n: 0, firstRight: 0, hints: d.hints }, pre: null, post: null, sec: 0, byCode: d.code }, Score.stateFromCounts(d, rooms())));
+          room: null, answers: { n: 0, firstRight: 0, hints: d.hints }, sec: 0, byCode: d.code }, Score.stateFromCounts(d, rooms())));
       }
     });
     return list.concat(extra);
@@ -499,29 +478,19 @@
 
   /* ---------- wedstrijd: labels in the dashboard, and the board in the projector view ---------- */
   function renderContest() {
-    var on = isContest();
-    show('clsMode', on);
-    $('btnProjectorTxt').textContent = on ? 'Bord voor de klas' : 'Projectorweergave';
-    $('lobbyLead').textContent = on
-      ? 'Teams verschijnen hier zodra ze meedoen. Elk team krijgt een naam uit een vaste lijst.'
-      : 'Teams verschijnen hier zodra ze meedoen. Elk team ziet zijn eigen naam en kleur groot op het scherm.';
-    var stuck = document.querySelector('label[for="fltStuck"]');
-    if (stuck) stuck.hidden = on; // BO2: no "stuck" filter with team names in a wedstrijd
-    show('btnBoardWin', on && !!BoardView);
+    show('btnBoardWin', !!BoardView);
     var ended = !!S.cls && S.cls.state === 'ended';
     if (ended) S.manage = false;
-    show('btnManage', on && !ended);
+    show('btnManage', !ended);
     $('btnManage').setAttribute('aria-expanded', String(S.manage));
     $('btnManage').textContent = S.manage ? 'Klaar met beheren' : 'Teams beheren';
-    show('manageNote', on && S.manage);
-    $('teamGrid').setAttribute('aria-label', on ? 'Teams' : 'Voortgang per team');
+    show('manageNote', S.manage);
     // DO16: "Toon 10 seconden" only when the class does not see this screen.
-    show('btnShowRec', !(on && S.mirror));
-    if (on && $('fltStuck').checked) $('fltStuck').checked = false;
+    show('btnShowRec', !S.mirror);
     renderBoard();
   }
   function vorm() { return (S.cls && S.cls.vorm === 'race') ? 'race' : 'klasdoel'; }
-  function boardOn() { return isContest() && !!Board && !!BoardView && !!S.cls && S.cls.state !== 'lobby'; }
+  function boardOn() { return !!Board && !!BoardView && !!S.cls && S.cls.state !== 'lobby'; }
   function boardPaused() { var t = (S.cls && S.cls.timer) || {}; return !!(S.cls && S.cls.state === 'running' && !t.running && leftMs() > 0); }
   function boardState() {
     var st = S.cls && S.cls.state, t = (S.cls && S.cls.timer) || {};
@@ -544,7 +513,7 @@
     if (S.endStage === 'podium') S.podiumT = setTimeout(function () { S.endStage = 'klas'; renderBoard(); }, Board ? Board.PODIUM_MS : 20000);
   }
   function renderBoard() {
-    var on = boardOn(), lobbyOn = isContest() && !!S.cls && S.cls.state === 'lobby';
+    var on = boardOn(), lobbyOn = !!S.cls && S.cls.state === 'lobby';
     show('pjView', on);
     show('pjBlank', on);
     show('board', on);
@@ -604,7 +573,7 @@
   }
   function boardMessage() {
     var idle = { t: 'bord', html: '<p class="b-note">Wacht op het docentscherm. Laat het tabblad van de les open.</p>', title: 'Escape 18', join: '' };
-    if (S.mode !== 'live' || !S.cls || !isContest() || !BoardView || !Board) return idle;
+    if (S.mode !== 'live' || !S.cls || !BoardView || !Board) return idle;
     var title = S.lesson ? S.lesson.title : 'Les';
     if (S.cls.state === 'lobby') return { t: 'bord', html: lobbyBoardHtml(), title: title, join: '' };
     return { t: 'bord', html: BoardView.html(boardData()), title: title, join: S.cls.state === 'ended' || S.blank ? '' : 'Meedoen: ' + shortUrl(joinUrl(S.code)) + ', code ' + S.code };
@@ -642,7 +611,7 @@
     return '<span class="muted">-</span>';
   }
   function renderHeat() {
-    var on = isContest() && !!Regie && S.mode === 'live' && !!S.cls && S.cls.state !== 'lobby';
+    var on = !!Regie && S.mode === 'live' && !!S.cls && S.cls.state !== 'lobby';
     show('heat', on);
     if (!on) return;
     var ended = S.cls.state === 'ended', hm = Regie.heatmap(teamList(), rooms(), regieOpts());
@@ -692,7 +661,7 @@
 
   /* ---------- debrief (PLAN v3 DO7) ---------- */
   function renderDebrief() {
-    var on = isContest() && !!Regie && S.mode === 'live' && !!S.cls && S.cls.state === 'ended';
+    var on = !!Regie && S.mode === 'live' && !!S.cls && S.cls.state === 'ended';
     show('deb', on);
     if (!on) return;
     var db = Regie.debrief(teamList(), rooms(), { data: S.lessonData, nab: S.nab });
@@ -718,7 +687,7 @@
   /* ---------- end time and play time (PLAN v3 DO1) ---------- */
   function endTimeMinutes() { return Regie ? Regie.playMinutes(S.endTime, Date.now()) : { minutes: 25, raw: null, short: false, err: null }; }
   function renderEndTime() {
-    var on = isContest() && !!S.endTime && !!S.cls && S.cls.state === 'lobby', el = $('endTimeNote');
+    var on = !!S.endTime && !!S.cls && S.cls.state === 'lobby', el = $('endTimeNote');
     el.hidden = !on;
     if (!on) return;
     var r = endTimeMinutes();
@@ -740,15 +709,13 @@
 
   function renderLobby() {
     var ts = teamList();
-    if (isContest() && Board) ts = ts.slice().sort(Board.byName);
+    if (Board) ts = ts.slice().sort(Board.byName);
     $('lobbyCount').textContent = ts.length + (ts.length === 1 ? ' team' : ' teams');
     $('lobbyTeams').innerHTML = ts.length ? ts.map(function (t) {
-      return '<li class="' + (t.online ? '' : 'off') + '" data-team="' + esc(t.team) + '">' + (isContest() ? '<span class="b-mark">' + marker(t.n) + '</span>' : swatch(t.n)) + '<span>' + esc(t.label) + '</span>' + (t.online ? '' : '<span class="badge muted">offline</span>') + '</li>';
+      return '<li class="' + (t.online ? '' : 'off') + '" data-team="' + esc(t.team) + '">' + '<span class="b-mark">' + marker(t.n) + '</span>' + '<span>' + esc(t.label) + '</span>' + (t.online ? '' : '<span class="badge muted">offline</span>') + '</li>';
     }).join('') : '<li class="off">Nog geen teams. Laat de leerlingen de code invoeren.</li>';
   }
 
-  function pct(t) { var a = t.answers || {}; return a.n ? Math.round((a.firstRight || 0) / a.n * 100) : null; }
-  function score(x) { return x && typeof x.score === 'number' ? x.score + '/' + (x.max || (S.lesson && S.lesson.checkMax) || 4) : '-'; }
 
   // BO2: in a wedstrijd the team list is alphabetical with the connection only: no points, rooms, "stuck" or "Klaar" per team.
   // DO9 (light): with "Teams beheren" open, each team gets "Uit de les halen" (or "Terugzetten") and "Andere naam" (the next
@@ -773,41 +740,7 @@
     grid.__html = html; grid.innerHTML = html;
     if (keep) { var b = grid.querySelector(keep); if (b) b.focus(); }
   }
-  function renderGrid() {
-    if (isContest() && Board) { contestGrid(teamList()); return; }
-    var ts = teamList(), only = $('fltStuck').checked, R = rooms(), total = R.length;
-    var shown = ts.filter(function (t) { return !only || isStuck(t); });
-    var empty = $('gridEmpty');
-    if (!ts.length) { empty.hidden = false; empty.textContent = 'Nog geen teams.'; }
-    else if (!shown.length) { empty.hidden = false; empty.textContent = 'Geen enkel team zit vast. Goed bezig.'; }
-    else empty.hidden = true;
-    $('teamGrid').__html = null;
-    $('teamGrid').innerHTML = shown.map(function (t) {
-      var done = (t.roomsDone || []).length, stuck = isStuck(t), p = pct(t), a = t.answers || {};
-      var segs = R.map(function (r) {
-        var d = (t.roomsDone || []).indexOf(r.id) >= 0, c = !d && t.room === r.id;
-        return '<span class="' + (d ? 'done' : c ? 'cur' : '') + '"></span>';
-      }).join('');
-      var badges = [];
-      badges.push(t.online ? '<span class="badge ok"><span class="dot" aria-hidden="true"></span>online</span>' : '<span class="badge muted">offline</span>');
-      if (t.finished) badges.push('<span class="badge ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Klaar in ' + Math.max(1, Math.round((t.sec || 0) / 60)) + ' min</span>');
-      if (stuck) badges.push('<span class="badge warn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l7 12H1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6.5v3.5M8 11.5v1" stroke="currentColor" stroke-width="2"/></svg>Zit vast</span>');
-      var cur = t.finished ? 'Klaar' : t.room ? roomTitle(t.room) : 'Nog niet begonnen';
-      var c = colourIdx(t.n);
-      return '<li class="team' + (t.online ? '' : ' is-off') + (t.finished ? ' is-done' : '') + '" style="--tc:' + HEX[c] + '">' +
-        '<div class="team-head">' + swatch(t.n) + '<h3>' + esc(t.label) + '</h3></div>' +
-        '<div class="badges">' + badges.join('') + '</div>' +
-        '<div><div class="segs" aria-hidden="true">' + segs + '</div><p class="prog-text">' + done + ' van ' + total + ' kamers klaar</p></div>' +
-        '<dl>' +
-        '<dt>Nu in</dt><dd>' + esc(cur) + '</dd>' +
-        '<dt>Eerste keer goed</dt><dd>' + (p === null ? '-' : p + '%') + (a.n ? ' <span class="muted">(' + a.n + ' vragen)</span>' : '') + '</dd>' +
-        '<dt>Hints</dt><dd>' + (a.hints || 0) + '</dd>' +
-        (isContest() ? '' : '<dt>Voortoets</dt><dd>' + score(t.pre) + '</dd>' + '<dt>Natoets</dt><dd>' + score(t.post) + '</dd>') +
-        '</dl></li>';
-    }).join('');
-  }
-
-  function median(arr) { if (!arr.length) return 0; var s = arr.slice().sort(function (a, b) { return a - b; }); var m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function renderGrid() { if (Board) contestGrid(teamList()); }
 
   var HARD_MIN_N = 5;
   function hardestRoom() {
@@ -840,24 +773,13 @@
   }
 
   function renderSummary() {
-    var ts = teamList(), total = rooms().length;
+    if (!Board) return;
+    var ts = teamList().filter(function (t) { return t.weg !== true; }), hard = hardestRoom();
     var fin = ts.filter(function (t) { return t.finished; }).length;
-    var med = median(ts.map(function (t) { return (t.roomsDone || []).length; }));
-    var stuck = ts.filter(isStuck).length;
-    var hard = hardestRoom();
-    if (isContest() && Board) {
-      ts = ts.filter(function (t) { return t.weg !== true; }); fin = ts.filter(function (t) { return t.finished; }).length;
-      var g = Board.classGoal(ts, rooms(), activeCount() || ts.length);
-      $('summary').innerHTML =
-        '<div class="stat"><b>' + g.open + ' van ' + g.goal + '</b><span>kamers open voor het klasdoel</span></div>' +
-        '<div class="stat"><b>' + fin + ' van ' + ts.length + '</b><span>teams klaar</span></div>' +
-        '<div class="stat"><b>' + esc(hard || 'Nog te weinig gegevens') + '</b><span>lastigste kamer</span></div>';
-      return;
-    }
+    var g = Board.classGoal(ts, rooms(), activeCount() || ts.length);
     $('summary').innerHTML =
+      '<div class="stat"><b>' + g.open + ' van ' + g.goal + '</b><span>kamers open voor het klasdoel</span></div>' +
       '<div class="stat"><b>' + fin + ' van ' + ts.length + '</b><span>teams klaar</span></div>' +
-      '<div class="stat"><b>' + String(med).replace('.', ',') + ' van ' + total + '</b><span>kamers klaar (mediaan)</span></div>' +
-      '<div class="stat"><b>' + stuck + '</b><span>' + (stuck === 1 ? 'team zit vast' : 'teams zitten vast') + '</span></div>' +
       '<div class="stat"><b>' + esc(hard || 'Nog te weinig gegevens') + '</b><span>lastigste kamer</span></div>';
   }
 
@@ -873,17 +795,12 @@
       : done + ' van ' + max + ' kamers open. ' + fin + ' van ' + ts.length + ' teams klaar.';
   }
 
-  /* ---------- results (live + offline share rows) ---------- */
+  /* ---------- results: the live class result, or the table of typed codes (offline) ---------- */
+  // Only the offline table has rows per group (BO2: never per team in the live class). No check scores (F6).
   function resultRows() {
-    if (S.mode === 'offline') return S.offline.map(function (r, i) {
-      return { team: 'Groep ' + (i + 1), kleur: '', n: i + 1, points: null, roomsDone: r.roomsDone, roomsTotal: r.roomsTotal, pct: r.firstRightPct, hints: r.hints,
-        pre: r.pre, post: r.post, max: r.checkMax, finished: r.finished, minutes: r.minutes, code: r.code };
-    });
-    var total = rooms().length, cm = (S.lesson && S.lesson.checkMax) || 4;
-    return teamList().map(function (t) {
-      return { team: isContest() ? t.label : 'Team ' + t.n, kleur: COLOURS[colourIdx(t.n)], n: t.n, points: null, byCode: t.byCode || null, roomsDone: (t.roomsDone || []).length, roomsTotal: total, pct: pct(t),
-        hints: (t.answers && t.answers.hints) || 0, pre: t.pre ? t.pre.score : null, post: t.post ? t.post.score : null,
-        max: (t.pre && t.pre.max) || (t.post && t.post.max) || cm, finished: !!t.finished, minutes: t.finished ? Math.max(1, Math.round((t.sec || 0) / 60)) : null };
+    return S.offline.map(function (r, i) {
+      return { team: 'Groep ' + (i + 1), roomsDone: r.roomsDone, roomsTotal: r.roomsTotal, pct: r.firstRightPct, hints: r.hints,
+        finished: r.finished, minutes: r.minutes, code: r.code };
     });
   }
   function nz(v) { return v === null || v === undefined ? '' : v; }
@@ -899,44 +816,32 @@
   }
   function renderResults() {
     ['btnCsv', 'btnCopy', 'btnPrint'].forEach(function (id) { show(id, true); });
-    if (S.mode === 'live' && isContest() && Board) { contestResults(); return; }
-    var rows = resultRows(), off = S.mode === 'offline', pc = false;
-    var ck = checksCol(), cols = 7 + (pc ? 1 : 0) + (ck ? 2 : 0) + (off ? 1 : 0);
-    var head = '<tr><th scope="col">Team</th>' + (off ? '<th scope="col">Code</th>' : '<th scope="col">Kleur</th>') + (pc ? '<th scope="col" class="num">Punten</th>' : '') +
+    if (S.mode === 'live') { if (Board) contestResults(); return; }
+    var rows = resultRows();
+    var head = '<tr><th scope="col">Team</th><th scope="col">Code</th>' +
       '<th scope="col" class="num">Kamers</th><th scope="col" class="num">Eerste keer goed</th><th scope="col" class="num">Hints</th>' +
-      (ck ? '<th scope="col" class="num">Voortoets</th><th scope="col" class="num">Natoets</th>' : '') + '<th scope="col">Klaar</th><th scope="col" class="num">Minuten</th>' +
-      (off ? '<th scope="col"><span class="sr">Verwijderen</span></th>' : '') + '</tr>';
+      '<th scope="col">Klaar</th><th scope="col" class="num">Minuten</th><th scope="col"><span class="sr">Verwijderen</span></th></tr>';
     var body = rows.length ? rows.map(function (r, i) {
-      return '<tr><th scope="row">' + (off ? '' : swatch(r.n)) + esc(r.team) + (r.byCode ? ' <span class="badge muted">code ' + esc(r.byCode) + '</span>' : '') + '</th>' +
-        '<td>' + esc(off ? r.code : r.kleur) + '</td>' + (pc ? '<td class="num">' + r.points + '</td>' : '') +
+      return '<tr><th scope="row">' + esc(r.team) + '</th>' +
+        '<td>' + esc(r.code) + '</td>' +
         '<td class="num">' + r.roomsDone + ' van ' + r.roomsTotal + '</td>' +
         '<td class="num">' + (r.pct === null ? '-' : r.pct + '%') + '</td>' +
         '<td class="num">' + r.hints + '</td>' +
-        (ck ? '<td class="num">' + (r.pre === null ? '-' : r.pre + '/' + r.max) + '</td>' + '<td class="num">' + (r.post === null ? '-' : r.post + '/' + r.max) + '</td>' : '') +
         '<td>' + (r.finished ? 'Ja' : 'Nee') + '</td>' +
         '<td class="num">' + (r.minutes === null ? '-' : r.minutes) + '</td>' +
-        (off ? '<td><button type="button" class="btn ghost small row-del" data-del="' + i + '">Verwijder<span class="sr"> ' + esc(r.team) + '</span></button></td>' : '') +
+        '<td><button type="button" class="btn ghost small row-del" data-del="' + i + '">Verwijder<span class="sr"> ' + esc(r.team) + '</span></button></td>' +
         '</tr>';
-    }).join('') : '<tr><td colspan="' + cols + '" class="muted">' + (off ? 'Nog geen codes ingevoerd.' : 'Nog geen teams.') + '</td></tr>';
-    $('resWrap').innerHTML = '<table class="table"><caption class="sr">Resultaten per team</caption><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
+    }).join('') : '<tr><td colspan="8" class="muted">Nog geen codes ingevoerd.</td></tr>';
+    $('resWrap').innerHTML = '<table class="table"><caption class="sr">Resultaten per groep</caption><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
     var none = !rows.length;
     $('btnCsv').disabled = none; $('btnCopy').disabled = none;
   }
 
-  var CSV_COLS = ['team', 'kleur', 'kamers_klaar', 'kamers_totaal', 'eerste_poging_goed_pct', 'hints', 'voortoets', 'natoets', 'klaar', 'minuten'];
-  function pointsCol() { return false; } // BO2: never points per team in a table
-  // Start and end check: not in a live wedstrijd (the relay does not keep them there; they never count for points).
-  function checksCol() { return S.mode === 'offline' || !isContest(); }
-  function csvCols() {
-    var c = checksCol() ? CSV_COLS : CSV_COLS.filter(function (k) { return k !== 'voortoets' && k !== 'natoets'; });
-    return pointsCol() ? c.concat(['punten']) : c;
-  }
+  // BO2: never points per team in a table. F6: no start and end check.
+  var CSV_COLS = ['team', 'code', 'kamers_klaar', 'kamers_totaal', 'eerste_poging_goed_pct', 'hints', 'klaar', 'minuten'];
+  function csvCols() { return CSV_COLS; }
   function tableData() {
-    var pc = pointsCol(), ck = checksCol();
-    return resultRows().map(function (r) {
-      var a = [r.team, r.kleur, r.roomsDone, r.roomsTotal, nz(r.pct), r.hints].concat(ck ? [nz(r.pre), nz(r.post)] : []).concat([r.finished ? 'ja' : 'nee', nz(r.minutes)]);
-      return pc ? a.concat([nz(r.points)]) : a;
-    });
+    return resultRows().map(function (r) { return [r.team, r.code, r.roomsDone, r.roomsTotal, nz(r.pct), r.hints, r.finished ? 'ja' : 'nee', nz(r.minutes)]; });
   }
   function csvCell(v) { var s = String(v); return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
   function downloadCsv() {
@@ -984,7 +889,7 @@
 
   function goPick(note) {
     if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } }
-    S.conn = null; S.cls = null; S.teams = {}; S.track = {}; S.roomStats = {}; S.code = null; S.key = null; S.recovery = null; S.waiting = []; S.offline = []; S.classMode = 'les'; S.blank = false; S.blankTime = true; S.endStage = 'klas'; S.liveCodes = [];
+    S.conn = null; S.cls = null; S.teams = {}; S.track = {}; S.roomStats = {}; S.code = null; S.key = null; S.recovery = null; S.waiting = []; S.offline = []; S.blank = false; S.blankTime = true; S.endStage = 'klas'; S.liveCodes = [];
     S.setup = null; S.endTime = ''; S.mirror = true; S.pending = null; S.lessonData = null; S.spot = null; S.spotPaused = false; S.final = false; S.wiped = false; S.manage = false;
     clearTimeout(S.podiumT);
     setView('pick');
@@ -1005,7 +910,7 @@
   var NO_RELAY_NOTE = 'Geen live verbinding: leerlingen krijgen aan het eind een resultaatcode. Ze spelen de les los op hun apparaat en jij typt hun codes hier in. Werkt de verbinding later wel? Klik dan op Andere les kiezen en start de klas opnieuw.';
   function startLive(lesson) {
     // DO1 and DO8: a wedstrijd plays until 8 minutes before the end time of the lesson (15 to 30 minutes), 25 without one.
-    S.lesson = lesson; S.minutes = S.classMode === 'wedstrijd' ? endTimeMinutes().minutes : Math.max(5, Math.min(90, Number(lesson.minutes) || 45));
+    S.lesson = lesson; S.minutes = endTimeMinutes().minutes;
     var btns = document.querySelectorAll('[data-start],[data-offline],[data-invallen],#suGo');
     Array.prototype.forEach.call(btns, function (b) { b.disabled = true; });
     var n = S.mode === 'setup' ? $('suNote') : $('pickNote'); n.hidden = false; n.className = 'note';
@@ -1031,7 +936,7 @@
   }
   // DO1: the set-up choices live in this tab's sessionStorage only (with the key, as before), so a reload keeps them.
   function saveLive() {
-    store({ mode: 'live', code: S.code, key: S.key, recovery: S.recovery, lesson: S.lesson && S.lesson.slug, classMode: S.classMode,
+    store({ mode: 'live', code: S.code, key: S.key, recovery: S.recovery, lesson: S.lesson && S.lesson.slug,
       via: S.relayVia, codes: S.liveCodes.map(function (d) { return d.code; }), endTime: S.endTime || '', mirror: S.mirror, pending: S.pending });
   }
   // Settings the relay takes as commands once the teacher connection is there (board form, up to 30 teams).
@@ -1039,7 +944,7 @@
     var p = S.pending;
     if (!p || !S.cls || S.cls.state === 'ended') return;
     S.pending = null;
-    if (p.vorm === 'race' && S.cls.vorm !== 'race' && S.cls.mode === 'wedstrijd') { S.cls.vorm = 'race'; send({ t: 'vorm', vorm: 'race' }); }
+    if (p.vorm === 'race' && S.cls.vorm !== 'race') { S.cls.vorm = 'race'; send({ t: 'vorm', vorm: 'race' }); }
     if (p.max > (S.cls.maxTeams || P.MAX_TEAMS || 20)) send({ t: 'teams', max: Math.min(p.max, P.MAX_TEAMS_UP || 30) });
     saveLive();
   }
@@ -1065,7 +970,7 @@
 
   function enterLive() {
     setView('live');
-    S.cls = S.cls || { code: S.code, lesson: S.lesson && S.lesson.slug, mode: S.classMode, minutes: S.minutes, state: 'lobby', timer: { running: false, endsAt: null, leftMs: S.minutes * 60000 } };
+    S.cls = S.cls || { code: S.code, lesson: S.lesson && S.lesson.slug, mode: 'wedstrijd', minutes: S.minutes, state: 'lobby', timer: { running: false, endsAt: null, leftMs: S.minutes * 60000 } };
     var url = joinUrl(S.code);
     $('classCode').innerHTML = codeHtml(S.code);
     $('pjCode').innerHTML = codeHtml(S.code);
@@ -1073,7 +978,7 @@
     $('pjUrl').textContent = shortUrl(url);
     var q = qrSvg(url); $('joinQr').innerHTML = q; $('pjQr').innerHTML = q;
     lastClock = ''; lastMin = null;
-    if (S.classMode === 'wedstrijd') loadLessonData();
+    loadLessonData();
     onNet('connecting');
     try { netConnect(); } catch (e) { onNet('closed'); }
     $('recovery').hidden = !S.recovery || !CFG.relay;
@@ -1085,17 +990,16 @@
 
   function onEnded(local) {
     store(null);
-    if (isContest()) startEndStage();
+    startEndStage();
     var n = $('endNote'); n.hidden = false;
     S.manage = false;
     if (S.spotPaused) { S.spot = null; S.spotPaused = false; }
-    n.textContent = isContest() ? 'De les is afgerond. Teams zien nu het eindscherm. Hieronder staat de nabespreking; die blijft op dit scherm staan, ook als de server de klas wist.'
-      : 'De les is afgerond. Teams zien nu het eindscherm. De gegevens van deze klas worden over 10 minuten automatisch van de server gewist. Download de resultaten nu als je ze wilt bewaren.';
+    n.textContent = 'De les is afgerond. Teams zien nu het eindscherm. Hieronder staat de nabespreking; die blijft op dit scherm staan, ook als de server de klas wist.';
     if (local) setTimeout(function () { $('hResults').setAttribute('tabindex', '-1'); focusHeading('hResults'); }, 50);
   }
 
   function startOffline(lesson, why) {
-    S.lesson = lesson; S.offline = []; S.classMode = 'les';
+    S.lesson = lesson; S.offline = [];
     if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } S.conn = null; }
     var saved = loadStore();
     if (saved && saved.mode === 'offline' && saved.lesson === lesson.slug && Array.isArray(saved.codes)) {
@@ -1116,7 +1020,8 @@
   function saveOffline() { store({ mode: 'offline', lesson: S.lesson.slug, codes: S.offline.map(function (r) { return r.code; }) }); }
 
   var ERR_TEXT = {
-    lengte: 'Een code heeft 8 of 12 tekens, bijvoorbeeld ABCD-EFGH.',
+    lengte: 'Een code heeft 12 tekens, bijvoorbeeld ABCD-EFGH-JKLM.',
+    kort: 'Dit is een korte code van 8 tekens uit een oudere versie. Alleen de code van 12 tekens op het eindscherm telt. Vraag het team de les opnieuw te openen.',
     versie: 'Deze code klopt niet. Controleer of je hem goed hebt overgetypt.',
     teken: 'Deze code bevat een teken dat niet kan. Let op: de letters I en O en de cijfers 0 en 1 komen niet voor.',
     controle: 'Deze code klopt niet. Controleer of je hem goed hebt overgetypt.',
@@ -1153,7 +1058,6 @@
     if (!d.ok) return fail(ERR_TEXT[d.err] || 'Deze code klopt niet.');
     if (!S.lesson || d.slug !== S.lesson.slug) { var o = lessonBySlug(d.slug); return fail('Deze code hoort bij een andere les: ' + (o ? o.title : d.slug) + '.'); }
     if (d.score && Score && Score.countsFit(d, S.lesson.rooms)) return fail('Deze code past niet bij deze les. Controleer of je hem goed hebt overgetypt.');
-    if (!d.score) return fail('Deze code heeft geen wedstrijdpunten. Vraag het team om de code van 12 tekens op het eindscherm.');
     for (var i = 0; i < S.liveCodes.length; i++) if (S.liveCodes[i].code === d.code) return fail('Deze code is al ingevoerd.');
     S.liveCodes.push(d);
     if (S.mode === 'live' && S.cls && S.cls.state !== 'ended') saveLive();
@@ -1163,7 +1067,7 @@
     renderClass(); inp.focus();
   }
   function renderLiveCodes() {
-    var on = S.mode === 'live' && isContest() && !!S.cls && S.cls.state !== 'lobby';
+    var on = S.mode === 'live' && !!S.cls && S.cls.state !== 'lobby';
     show('liveCodeForm', on);
   }
 
@@ -1222,10 +1126,7 @@
       var slug = b.getAttribute('data-start') || b.getAttribute('data-offline') || b.getAttribute('data-invallen'), l = lessonBySlug(slug);
       if (!l) return;
       if (b.hasAttribute('data-invallen')) { invallen(l); return; }
-      if (b.hasAttribute('data-start')) {
-        S.classMode = WEDSTRIJD_ON && l.wedstrijd === true ? chosenMode(l.slug) : 'les';
-        if (S.classMode === 'wedstrijd' && Regie) openSetup(l); else startLive(l);
-      }
+      if (b.hasAttribute('data-start')) { if (!liveOk(l)) return; if (Regie) openSetup(l); else startLive(l); }
       else startOffline(l, CODES_MODE ? CODES_NOTE : '');
     });
     var setMin = function (d) {
@@ -1238,7 +1139,7 @@
     $('minUp').addEventListener('click', function () { setMin(5); });
     $('btnStart').addEventListener('click', function () {
       // DO1: with an end time, the play time is counted again at the start (end time minus now minus 8 minutes).
-      if (isContest() && S.endTime) S.minutes = endTimeMinutes().minutes;
+      if (S.endTime) S.minutes = endTimeMinutes().minutes;
       // Minutes were already sent with {t:'lesson'} while in the lobby; resend once in case that frame was lost.
       if (S.lesson && S.cls && S.cls.minutes !== S.minutes) send({ t: 'lesson', slug: S.lesson.slug, minutes: S.minutes });
       send({ t: 'state', state: 'running' });
@@ -1247,7 +1148,6 @@
         S.cls.state = 'running';
         S.cls.timer = { running: true, endsAt: serverNow() + S.minutes * 60000, leftMs: S.minutes * 60000 };
       }
-      Object.keys(S.track).forEach(function (k) { S.track[k].at = now(); });
       lastMin = null; renderClass();
       $('btnPause').focus();
     });
@@ -1257,7 +1157,6 @@
     });
     $('btnPlus').addEventListener('click', function () { send({ t: 'timer', action: 'add', sec: 300 }); });
     $('btnMinus').addEventListener('click', function () { send({ t: 'timer', action: 'add', sec: -300 }); });
-    $('fltStuck').addEventListener('change', renderGrid);
     $('btnProjector').addEventListener('click', openProjector);
     $('pjClose').addEventListener('click', closeProjector);
     $('pjView').addEventListener('click', function (e) {
@@ -1367,13 +1266,12 @@
     S.pending = { vorm: radioVal('suVorm') === 'race' ? 'race' : 'klasdoel', max: radioVal('suMax') === '30' ? 30 : 20 };
     S.tellen = $('suTellen').checked; // DM5: on by default, one click to switch it off for this class
     if (!$('suProefWrap').hidden) { try { var k = $('suProef').value.trim(); if (k) sessionStorage.setItem('e18p.proef', k); } catch (e) { /* storage blocked */ } }
-    S.classMode = 'wedstrijd';
     startLive(l);
   }
   // SP2 and DO1 "Ik val in": for a substitute teacher. A wedstrijd with the class goal (the calm view: no team on the board),
   // the default play time, "the class sees my screen", 20 teams. No other choices.
   function invallen(l) {
-    S.endTime = ''; S.mirror = true; S.pending = { vorm: 'klasdoel', max: 20 }; S.classMode = 'wedstrijd'; S.tellen = true;
+    S.endTime = ''; S.mirror = true; S.pending = { vorm: 'klasdoel', max: 20 }; S.tellen = true;
     startLive(l);
   }
 
@@ -1446,7 +1344,7 @@
       if (!tr || typeof tr.recover !== 'function') { fail('Overnemen lukt hier niet.'); return; }
       tr.recover(CFG.relay, code, rec).then(function (r) {
         if (r && r.key) {
-          S.code = code; S.key = r.key; S.recovery = rec; S.liveCodes = []; S.lesson = null; S.classMode = 'les';
+          S.code = code; S.key = r.key; S.recovery = rec; S.liveCodes = []; S.lesson = null;
           saveLive();
           enterLive();
           return;
@@ -1464,8 +1362,6 @@
   function boot() {
     wire();
     channel(); // a board window that reloads asks this tab for the board (DO16)
-    // Privacy note on the pick screen: with the wedstrijd choice on, say how teams are named in both modes.
-    if (WEDSTRIJD_ON && $('privTeams')) $('privTeams').textContent = PRIV_TEAMS_CONTEST;
     setInterval(tick, 250);
     setInterval(function () { if (S.mode === 'live' && S.cls && S.cls.state === 'running') { renderGrid(); renderSummary(); } }, 15000);
     var qs = new URLSearchParams(location.search);
@@ -1484,12 +1380,12 @@
       }
       var saved = loadStore();
       if (saved && saved.mode === 'live' && saved.code && saved.key) {
-        S.code = saved.code; S.key = saved.key; S.recovery = saved.recovery || null; S.classMode = saved.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
+        S.code = saved.code; S.key = saved.key; S.recovery = saved.recovery || null;
         S.endTime = typeof saved.endTime === 'string' ? saved.endTime : ''; S.mirror = saved.mirror !== false; S.pending = saved.pending && typeof saved.pending === 'object' ? saved.pending : null;
         S.relayVia = saved.via === 'poll' ? 'poll' : S.relayVia;
         S.lesson = lessonBySlug(saved.lesson);
         S.liveCodes = (Array.isArray(saved.codes) ? saved.codes : []).map(function (c) { return RC && RC.decode(c); }).filter(function (d) { return d && d.ok && d.score && S.lesson && d.slug === S.lesson.slug && !Score.countsFit(d, S.lesson.rooms); });
-        if (S.lesson) S.minutes = S.classMode === 'wedstrijd' ? endTimeMinutes().minutes : S.lesson.minutes || 45;
+        if (S.lesson) S.minutes = endTimeMinutes().minutes;
         enterLive();
       } else if (saved && saved.mode === 'offline' && lessonBySlug(saved.lesson)) {
         startOffline(lessonBySlug(saved.lesson), CODES_MODE ? CODES_NOTE : '');

@@ -45,15 +45,17 @@ test('catalog: wedstrijd flag per lesson, never for route-18 and verzekerd; glob
   assert.match(cfg, /window\.E18P_CONFIG = \{ relay: '', wedstrijd: false,/);
 });
 
-test('mode: default les; wedstrijd only for flagged lessons; research always off (DM3); mode in cls, welcome and snapshot', () => {
+test('mode: only wedstrijd (F6, no les mode), only for flagged lessons; research always off (DM3); mode in cls, welcome and snapshot', () => {
   const { core } = setup();
-  const les = core.createClass({ lesson: WLES, research: true });
-  assert.equal(core.exportClass(les.code).cls.mode, 'les');
-  assert.equal(core.exportClass(les.code).cls.research, false, 'PLAN v3 DM3: never research logging in the live mode');
+  const dflt = core.createClass({ lesson: WLES, research: true });
+  assert.equal(core.exportClass(dflt.code).cls.mode, 'wedstrijd', 'no mode given: a wedstrijd');
+  assert.equal(core.exportClass(dflt.code).cls.research, false, 'PLAN v3 DM3: never research logging in the live mode');
   assert.throws(() => core.createClass({ lesson: 'route-18', mode: 'wedstrijd' }), /wedstrijd/);
   assert.throws(() => core.createClass({ lesson: 'verzekerd', mode: 'wedstrijd' }), /wedstrijd/);
   assert.throws(() => core.createClass({ lesson: WLES, mode: 'race' }), /mode/);
-  assert.equal(core.exportClass(core.createClass({ lesson: 'route-18', mode: 'les' }).code).cls.mode, 'les');
+  assert.throws(() => core.createClass({ lesson: WLES, mode: 'les' }), /mode/, 'the les mode is gone (F6)');
+  assert.throws(() => core.createClass({ lesson: 'route-18' }), /wedstrijd/, 'a lesson without the flag never runs live');
+  assert.deepEqual(P.MODES, ['wedstrijd']);
   // Without the option nothing may run as a wedstrijd (safe default for other hosts).
   assert.throws(() => RC.create({ rooms: CAT.rooms, known: CAT.known }).createClass({ lesson: WLES, mode: 'wedstrijd' }), /wedstrijd/);
 
@@ -66,19 +68,17 @@ test('mode: default les; wedstrijd only for flagged lessons; research always off
   const p = join(core, w.code, tid(1));
   assert.equal(p.welcome.mode, 'wedstrijd');
   assert.equal(p.welcome.research, false);
-  const q = join(core, les.code, tid(2));
-  assert.equal(q.welcome.mode, 'les');
-  assert.equal(q.welcome.name, undefined);
-  assert.equal(q.welcome.sc, undefined);
+  const q = join(core, dflt.code, tid(2));
+  assert.equal(q.welcome.mode, 'wedstrijd');
+  assert.equal(q.welcome.name, 0);
   assert.deepEqual(p.welcome.sc, { qs: {}, roomsDone: [], finished: false });
   assert.equal(p.welcome.vorm, 'klasdoel', 'SP2: the class goal is the default game form');
   assert.deepEqual(p.welcome.doel, { open: 0, goal: P.classGoal(1, CAT.rooms(WLES).length) });
-  assert.equal(q.welcome.vorm, undefined);
   assert.equal(snap.cls.vorm, 'klasdoel');
-  assert.equal(q.welcome.label, 'Team 1 Oranje');
+  assert.equal(q.welcome.label, P.TEAM_NAMES[0]);
 });
 
-test('a wedstrijd class only switches to another wedstrijd lesson; a les class to any known lesson', () => {
+test('a class only switches to another wedstrijd lesson', () => {
   const { core } = setup();
   const w = core.createClass({ lesson: WLES, mode: 'wedstrijd' });
   const t = core.connect(w.code, { role: 'teacher', key: w.key }).conn;
@@ -88,10 +88,6 @@ test('a wedstrijd class only switches to another wedstrijd lesson; a les class t
   assert.deepEqual(rx(core, t, { t: 'lesson', slug: flagless.slug }), [], 'a lesson without the flag (live/sim) is refused');
   assert.equal(core.exportClass(w.code).cls.lesson, WLES);
   assert.equal(rx(core, t, { t: 'lesson', slug: WLES, minutes: 25 })[0].msg.minutes, 25);
-  const l = core.createClass({ lesson: WLES });
-  const t2 = core.connect(l.code, { role: 'teacher', key: l.key }).conn;
-  rx(core, t2, { t: 'hello' });
-  assert.equal(rx(core, t2, { t: 'lesson', slug: 'route-18' })[0].msg.slug, 'route-18');
 });
 
 test('TEAM_NAMES: 40 distinct names, at most 22 characters, "De " plus one word, no dashes', () => {
@@ -176,11 +172,6 @@ test('SP2 game form: klasdoel by default, race with one teacher click (also duri
   assert.equal(rx(core, t, { t: 'vorm', vorm: 'klasdoel' })[0].msg.vorm, 'klasdoel', 'switch back during the lesson');
   rx(core, t, { t: 'state', state: 'ended' });
   assert.deepEqual(rx(core, t, { t: 'vorm', vorm: 'race' }), [], 'not after the end');
-  // a les class has no game form
-  const l = core.createClass({ lesson: WLES });
-  const t2 = core.connect(l.code, { role: 'teacher', key: l.key }).conn;
-  rx(core, t2, { t: 'hello' });
-  assert.deepEqual(rx(core, t2, { t: 'vorm', vorm: 'race' }), []);
   // the form survives dump/load; an old stored class gets klasdoel
   const d = JSON.parse(JSON.stringify(core.dump()));
   const core2 = RC.create({ rooms: CAT.rooms, known: CAT.known, wedstrijd: CAT.wedstrijd });
@@ -279,14 +270,16 @@ test('names and mode survive dump/load; seq dedup is compact and still exact', (
   assert.deepEqual(core2.exportClass(w.code).teams[0].roomsDone, [], 'seen seqs are not applied again');
   rx(core2, b, { t: 'events', seq: 301, batch: [evW('room', { room: ROOM }, w.code)] });
   assert.deepEqual(core2.exportClass(w.code).teams[0].roomsDone, [ROOM]);
-  // an old stored class (no mode, seq list) still loads
+  // an old stored class (no mode or the removed les mode, seq list, check scores and ratings) loads as a wedstrijd without them
   const old = JSON.parse(JSON.stringify(dump));
-  delete old.classes[w.code].cls.mode;
+  old.classes[w.code].cls.mode = 'les';
   old.classes[w.code].seqs[tid(1)] = [1, 2, 3, 7];
   delete old.classes[w.code].teams[tid(1)].qs;
+  Object.assign(old.classes[w.code].teams[tid(1)], { pre: { score: 3, max: 4 }, post: null, fun: 5, learned: 4 });
   const core3 = RC.create({ now: () => clock.t, rooms: CAT.rooms, known: CAT.known });
   assert.ok(core3.load(old));
-  assert.equal(core3.exportClass(w.code).cls.mode, 'les');
+  assert.equal(core3.exportClass(w.code).cls.mode, 'wedstrijd');
+  assert.ok(!['pre', 'post', 'fun', 'learned'].some((k) => k in core3.exportClass(w.code).teams[0]), 'F6: the fields are dropped on load');
   assert.deepEqual(core3.dump().classes[w.code].seqs[tid(1)], { h: 3, s: [7] });
   assert.deepEqual(core3.exportClass(w.code).teams[0].qs, {});
 });
@@ -343,9 +336,10 @@ test('review: seq 0 is refused (it would be forgotten on overflow and counted tw
   assert.equal(core.exportClass(w.code).teams[0].answers.n, N);
 });
 
-// Compliancetoets fase 4a, Keuze (omkeerbaar): in a wedstrijd the relay keeps no start/end check scores and no 1 to 5 ratings
-// (they never count for points and the teacher view does not show them). A gewone les keeps them as before. Events are still acked.
-test('data minimisation: a wedstrijd class keeps no check scores and no ratings; a les class does', () => {
+// Compliancetoets fase 4a, and F6 (control room 12 December 2026): the relay keeps no start/end check scores and no 1 to 5
+// ratings (they never count for points and the teacher view does not show them). The les mode that kept them is gone; the
+// whitelist drops the events, the frame is still acked.
+test('data minimisation: no check scores and no ratings: the whitelist drops them, the frame is acked', () => {
   const { core } = setup();
   const batch = (code) => [
     ev('check', { phase: 'start', score: 3, max: 4 }, code, WLES),
@@ -356,21 +350,17 @@ test('data minimisation: a wedstrijd class keeps no check scores and no ratings;
   const w = core.createClass({ lesson: WLES, mode: 'wedstrijd' });
   const a = join(core, w.code, tid(1));
   assert.deepEqual(to(core, rx(core, a.conn, { t: 'events', seq: 1, batch: batch(w.code) }), a.conn), [{ t: 'ack', seq: 1 }, { t: 'doel', open: 1, goal: P.classGoal(1, CAT.rooms(WLES).length) }]);
-  let T = core.exportClass(w.code).teams[0];
+  const T = core.exportClass(w.code).teams[0];
   assert.deepEqual(T.roomsDone, [CAT.rooms(WLES)[0]], 'the other events in the same batch still count');
-  assert.equal(T.pre, null); assert.equal(T.post, null); assert.equal(T.fun, null); assert.equal(T.learned, null);
-  assert.ok(!JSON.stringify(core.dump()).includes('"wish"'), 'the topic wish is never kept');
+  assert.ok(!['pre', 'post', 'fun', 'learned'].some((k) => k in T), 'no fields for them in the team state');
+  assert.ok(!/"wish"|"fun"|"learned"|"pre"|"post"/.test(JSON.stringify(core.dump())), 'nothing of them is kept');
+  assert.deepEqual(P.EVENT_TYPES.filter((x) => x === 'check' || x === 'pupil_feedback'), [], 'not in the whitelist');
+  assert.equal(P.cleanEvent(batch(w.code)[0]), null);
+  assert.equal(P.cleanEvent(batch(w.code)[3]), null);
   // only check/feedback events: nothing changes, so no team update for the teacher, but the frame is acked
   const t = core.connect(w.code, { role: 'teacher', key: w.key }).conn;
   rx(core, t, { t: 'hello' });
   const outs = rx(core, a.conn, { t: 'events', seq: 2, batch: [batch(w.code)[0], batch(w.code)[3]] });
   assert.deepEqual(to(core, outs, a.conn), [{ t: 'ack', seq: 2 }]);
   assert.deepEqual(to(core, outs, t), []);
-
-  const l = core.createClass({ lesson: WLES, mode: 'les' });
-  const b = join(core, l.code, tid(2));
-  rx(core, b.conn, { t: 'events', seq: 1, batch: batch(l.code) });
-  T = core.exportClass(l.code).teams[0];
-  assert.deepEqual(T.pre, { score: 3, max: 4 }); assert.deepEqual(T.post, { score: 4, max: 4 });
-  assert.equal(T.fun, 5); assert.equal(T.learned, 4);
 });

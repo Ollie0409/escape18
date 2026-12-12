@@ -152,7 +152,7 @@ export function startDevServer(opts) {
     const J = (status, obj) => send(res, status, JSON.stringify(obj), jsonHeaders(cors));
     if (!body || !cat.known(body.lesson) || CLOSED_LESSONS.indexOf(body.lesson) >= 0) return J(400, { error: 'les' });
     if (body.mode !== undefined && P.MODES.indexOf(body.mode) < 0) return J(400, { error: 'mode' });
-    if (body.mode === 'wedstrijd' && !cat.wedstrijd(body.lesson)) return J(400, { error: 'wedstrijd' });
+    if (!cat.wedstrijd(body.lesson)) return J(400, { error: 'wedstrijd' }); // F6: every class is a wedstrijd
     if (opts.pilot && pilotGate(opts.pilot, now(), req.headers['x-proefsleutel'])) return J(403, { error: 'pilot' });
     const gate = beheer.reserve(opts.plan === 'betaald' ? 'betaald' : 'gratis', opts.switchOn !== false);
     if (!gate.ok) return J(503, { error: gate.error });

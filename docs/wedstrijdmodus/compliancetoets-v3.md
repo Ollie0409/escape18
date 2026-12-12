@@ -14,7 +14,7 @@ Code nagelezen: `live/core/protocol.js` (velden per event), `live/core/relay-cor
 | `docs/wedstrijdmodus/privacy-site-concept.md` | Akkoord na wijziging (gedaan). |
 | `live/docs/ict.html` (A4 voor school-ICT) | Akkoord na wijziging (gedaan). Past nog op één A4 (e2e). |
 | `live/docs/toegankelijkheid.html` | Akkoord. Wat er staat over tests klopt met CI (axe in drie browsers, ernstig of kritiek laat falen). |
-| `docs/wedstrijdmodus/docentuitleg.html` | Akkoord na wijziging (gedaan). Past nog op één A4 (e2e). |
+| `live/docs/docentuitleg.html` | Akkoord na wijziging (gedaan). Past nog op één A4 (e2e). |
 | `live/docent/hulp.html` (Hulp en ICT-checklist) | Was niet akkoord: onderzoek met Google, "Team 1, Team 2", "uiterlijk na 12 uur" en een knop die niet bestaat. De gegevensclaims zijn aangepast; de pagina als geheel is een verouderde kopie uit `platform/` (zie punt 5 onderaan). |
 | `live/docent/index.html` (privacyblok, tellen, dialogen) | Akkoord na wijziging (gedaan: dialoog "Nu wissen"). |
 | `live/index.html`, `live/speel/`, `live/bordroute/`, `live/netwerktest/` | Akkoord. |
@@ -69,6 +69,8 @@ Oordeel: met de nieuwe regel voldoende voor de export. Wat overblijft:
 
 De bordroute stuurt niets, ook geen tellingen (`live/bordroute/app.js`: geen relay, geen opslag; CSP `connect-src 'self'`). Plan 6.2 zegt letterlijk "Aan het eind sturen we alleen de tellingen". Aanbeveling: zo houden en de afwijking accepteren. Redenen: op het bord is de klas één team, onder de drempel van 5; een telling van de bordroute zou de keuzes van precies één klas per cel opslaan; en de route moet na het laden zonder netwerk werken. De tekst zegt het eerlijk. Wil Escape 18 later toch bordlessen tellen, dan als eigen soort cel die pas vanaf 5 bordlessen per week bestaat, met nieuw besluit.
 
+Besluit controlekamer 12 december 2026, 13.10: afwijking van 6.2 geaccepteerd. `live/docs/privacy.html` noemt het besluit bij de bordroute.
+
 ## De gewone les in `live/`
 
 Het docentenscherm kan in de testversie nog een gewone les met live meekijken starten. De relay bewaart dan ook de score van de start- en eindcheck en twee scores van 1 tot 5 (de wens bewaart hij niet). Die les telt niet mee en wordt net zo gewist. V3 eist dat hij weg is vóór `OPENBAAR` (GAP-v3, rij "Onderzoekslogboek en gewone les"). Weghalen raakt relay-core, het docentenscherm en veel tests: niet eenvoudig, dus niet gedaan. Aanbeveling: weghalen in F6, vóór `OPENBAAR`. Tot dan noemt `privacy.html` hem apart als testversie; dat is voldoende zolang alleen pilotklassen met de testsleutel spelen.
@@ -101,3 +103,11 @@ Het docentenscherm kan in de testversie nog een gewone les met live meekijken st
 4. Gewone les met live meekijken zit nog in `live/` en de relay; aanbeveling: weghalen in F6, vóór `OPENBAAR`.
 5. `live/docent/hulp.html` is een verouderde kopie uit `platform/`; aanbeveling: vervangen door de docentuitleg vóór `OPENBAAR`.
 6. Cloudflare-account: rol tot de stichting bestaat, DPA en doorgifte; aanbeveling: Olivier als verantwoordelijke, DPA-versie bewaren, alleen hij in het account met tweestapsverificatie.
+
+## Besluiten controlekamer 12 december 2026, 13.10 (verwerkt in F6a)
+
+1. Bordroute zonder tellingen: geaccepteerd als afwijking van 6.2. Genoteerd in `live/docs/privacy.html` (bij de bordroute) en hierboven.
+2. De zin over de klas is nu overal "Aan een telling is niet te zien welke klas dat was." (`live/docs/privacy.html`, `privacy-site-concept.md`; geen andere UI had de zin). `relay/test/f5.test.mjs` controleert dat de oude zin nergens in `live/` en de teksten staat.
+3. Gewone les met live meekijken weg uit `live/` en de relay (dataminimalisatie): geen klasmodus `les` meer (`MODES = ['wedstrijd']`), geen gebeurtenissen `check` en `pupil_feedback` in de whitelist, geen `pre`, `post`, `fun` en `learned` in de teamstatus, geen korte resultaatcode van 8 tekens (een code draagt nooit een checkscore), geen voortgangsraster, vastzitfilter en checkkolommen op het docentenscherm. De privacytekst zegt: "De live-modus kent alleen de wedstrijd."
+4. `live/docent/hulp.html` stuurt alleen nog door naar de docentuitleg, die naar `live/docs/docentuitleg.html` is verhuisd (in de bundel).
+5. Tellingen per ISO-week in Nederlandse tijd (Europe/Amsterdam, zomer- en wintertijd) in plaats van UTC; tests voor zondag 23.30 en de jaarwisseling in `relay/test/tellingen.test.mjs`.

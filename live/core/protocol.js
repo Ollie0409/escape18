@@ -1,7 +1,9 @@
 /* Origin: platform/core/protocol.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/core/protocol.js HEAD:live/core/protocol.js` shows the live changes. */
 /* Escape 18 platform: wire protocol constants, ids and the event whitelist (SPEC "Wire protocol").
    The event whitelist is ported from the repo backend/Code.gs (TYPES, validators, CODE_RE), restricted to the pupil types the relay
-   accepts. Teacher feedback types (feedback, plan, reuse) are dropped. Unknown fields are dropped; missing required fields drop the event. */
+   accepts. Teacher feedback types (feedback, plan, reuse) are dropped. Unknown fields are dropped; missing required fields drop the event.
+   F6 (data minimisation): the start and end check ('check') and the closing 1 to 5 ratings ('pupil_feedback') are no longer
+   accepted either: the lesson engines still send them, the relay acks the frame and drops the events unread. */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.E18P_Protocol = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   var V = 1;
@@ -37,7 +39,9 @@
   var COLOURS = ['Oranje', 'Blauw', 'Groen', 'Paars', 'Geel', 'Rood', 'Turquoise', 'Roze', 'Grijs', 'Bruin'];
   var STATES = ['lobby', 'running', 'ended'];
   var TIMER_ACTIONS = ['start', 'pause', 'resume', 'add'];
-  var MODES = ['les', 'wedstrijd']; // class mode; 'les' when absent (older clients and stored classes)
+  // Class mode. Only the wedstrijd (live class mode, PLAN v3) since F6: the ordinary lesson with live viewing ('les') was removed
+  // from live/ and the relay for data minimisation (control room 12 December 2026). A request without a mode means wedstrijd.
+  var MODES = ['wedstrijd'];
   // Wedstrijdmodus team names: fixed list, assigned by the relay (first free one). No free text and no switching (PLAN v3 LE2;
   // choosing a name is LE5 in the backlog). Order is part of the protocol: append only once deployed (the index is in the
   // wedstrijd result code). Reviewed in fase 4a (pupil voice and compliance): docs/wedstrijdmodus/teamnamen-toets.md.
@@ -51,7 +55,6 @@
     'De Opslagotters', 'De Garantiegiraffen', 'De Kostenkangoeroes', 'De Valutavalken', "De Bufferpanda's",
     'De Maandmieren', 'De Kluiskikkers', 'De Zakgeldzeehonden', 'De Pensioenpauwen', 'De Dekkingsdassen'
   ];
-  var WISHES = ['zorgverzekering', 'abonnementen', 'verzekeringen', 'belasting', 'budget', 'studiekeuze', 'studiefinanciering', 'wonen', 'werk', 'anders'];
   // Message types per direction (unknown types are ignored by both sides).
   // Teacher frames need the teacher key: on a socket the first frame is {t:'sleutel', key}, on the fallback a header.
   // Teacher commands (PLAN v3 4.4 'opdracht'): timer (pause, resume, add), state, lesson, lock {on}, admit {team | all},
@@ -76,7 +79,6 @@
 
   // ---------- validators (Code.gs) ----------
   function vInt(lo, hi) { return function (v) { return (typeof v === 'number' && Math.floor(v) === v && v >= lo && v <= hi) ? v : undefined; }; }
-  function vOneOf(list) { return function (v) { return list.indexOf(v) >= 0 ? v : undefined; }; }
   function vBool(v) { return typeof v === 'boolean' ? v : undefined; }
   function vId(v) { return (typeof v === 'string' && ID_RE.test(v)) ? v : undefined; }
   function vLang(v) { return (typeof v === 'string' && /^[a-z]{2}$/.test(v)) ? v : undefined; }
@@ -91,26 +93,14 @@
     if (Array.isArray(v) && v.length >= 1 && v.length <= 12 && v.every(function (x) { return vId(x) !== undefined; })) return v.slice();
     return undefined;
   }
-  function vItems(v) {
-    if (!Array.isArray(v) || v.length < 1 || v.length > 50) return undefined;
-    var out = [];
-    for (var i = 0; i < v.length; i++) {
-      var x = v[i];
-      if (!x || typeof x !== 'object' || vId(x.q) === undefined || typeof x.right !== 'boolean') return undefined;
-      out.push(x.conf === 1 || x.conf === 2 || x.conf === 3 ? { q: x.q, right: x.right, conf: x.conf } : { q: x.q, right: x.right });
-    }
-    return out;
-  }
   var SEC = vInt(0, 86400);
   var TYPES = {
     teacher_start: { f: { variant: vId, rooms: vRooms, lang: vLang }, need: [] },
     start: { f: { variant: vId, lang: vLang }, need: [] },
-    check: { f: { phase: vOneOf(['start', 'end']), form: vOneOf(['A', 'B']), score: vInt(0, 100), max: vInt(1, 100), items: vItems, ceil: vBool }, need: ['phase', 'score', 'max'] },
     // PLAN v3 4.2 and DM1: no seconds per question or per room; right (SP1) says whether the answer was right in the end.
     answer: { f: { room: vId, q: vId, choice: vChoice, first: vBool, tries: vInt(1, 20), hint: vBool, right: vBool }, need: ['room', 'q', 'first'] },
     room: { f: { room: vId }, need: ['room'] },
     lock: { f: { opened: vBool }, need: ['opened'] },
-    pupil_feedback: { f: { fun: vInt(1, 5), learned: vInt(1, 5), wish: vOneOf(WISHES) }, need: ['fun', 'learned'] },
     end: { f: { sec: SEC }, need: [] }
   };
 
@@ -145,7 +135,6 @@
       if (v !== undefined) data[k] = v;
     });
     for (var i = 0; i < T.need.length; i++) if (!Object.prototype.hasOwnProperty.call(data, T.need[i])) return no(type + ': ' + T.need[i]);
-    if (type === 'check' && data.score > data.max) return no('check: score > max');
     return { type: type, product: x.product, version: version, 'class': cls, session: session, data: data };
   }
 
@@ -283,7 +272,7 @@
     CODE_ALPH: CODE_ALPH, CLASS_RE: CLASS_RE, RECOVERY_RE: RECOVERY_RE,
     MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_TEAMS_UP: MAX_TEAMS_UP, MAX_BATCH: MAX_BATCH, VORMEN: VORMEN, GOAL_FACTOR: GOAL_FACTOR, classGoal: classGoal, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
     STOP_GRACE_MS: STOP_GRACE_MS, HTTP_ONLINE_MS: HTTP_ONLINE_MS, RECOVERY_TRIES: RECOVERY_TRIES, RECOVERY_LOCK_MS: RECOVERY_LOCK_MS,
-    COLOURS: COLOURS, MODES: MODES, TEAM_NAMES: TEAM_NAMES, STATES: STATES, TIMER_ACTIONS: TIMER_ACTIONS, WISHES: WISHES, MSG: MSG, ERRORS: ERRORS, TEACHER_ONLY: TEACHER_ONLY,
+    COLOURS: COLOURS, MODES: MODES, TEAM_NAMES: TEAM_NAMES, STATES: STATES, TIMER_ACTIONS: TIMER_ACTIONS, MSG: MSG, ERRORS: ERRORS, TEACHER_ONLY: TEACHER_ONLY,
     EVENT_TYPES: Object.keys(TYPES), cleanEvent: cleanEvent, scrubText: scrubText,
     sha256: sha256, hmac: hmac, hashKey: hashKey, sameHash: sameHash,
     randomString: randomString, isClassCode: isClassCode, checkClassCode: checkClassCode, newClassCode: newClassCode, lessonCode: lessonCode,

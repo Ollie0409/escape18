@@ -11,7 +11,7 @@ const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', im
 function setup() {
   const clock = { t: 1_800_000_000_000 };
   const known = new Set(catalog.lessons.map((l) => l.slug));
-  const core = RC.create({ now: () => clock.t, rooms: RC.roomsFromCatalog(catalog), known: (s) => known.has(s) });
+  const core = RC.create({ now: () => clock.t, rooms: RC.roomsFromCatalog(catalog), known: (s) => known.has(s), wedstrijd: RC.wedstrijdFromCatalog(catalog) });
   return { core, clock };
 }
 // Send a frame and return the outputs, with `to` resolved to conn ids.
@@ -77,7 +77,8 @@ test('teacher hello gets a snapshot; pupil hello gets welcome and the teacher a 
   const w = msgsTo(core, outs, conn)[0];
   assert.equal(w.t, 'welcome');
   assert.equal(w.n, 1);
-  assert.equal(w.label, 'Team 1 Oranje');
+  assert.equal(w.label, P.TEAM_NAMES[0], 'every class is a wedstrijd (F6): a name from the list');
+  assert.equal(w.mode, 'wedstrijd');
   assert.equal(w.lesson, LESSON);
   const tm = msgsTo(core, outs, tconn);
   assert.equal(tm.length, 1);
@@ -100,20 +101,20 @@ test('events: applied to team state, acked; duplicate seq acked without double c
   const { conn } = join(core, c.code, 'TeamAAAA01');
   const batch = [
     ev('start', {}, c.code),
-    ev('answer', { room: 'brief', q: 'actie', first: true, tries: 1 }, c.code),
-    ev('answer', { room: 'brief', q: 'datum', first: false, tries: 3, hint: true }, c.code),
-    ev('room', { room: 'brief', sec: 120 }, c.code),
-    ev('check', { phase: 'start', score: 3, max: 4 }, c.code)
+    ev('answer', { room: 'erin-eruit', q: 'vast', first: true, tries: 1 }, c.code),
+    ev('answer', { room: 'erin-eruit', q: 'totaalvast', first: false, tries: 3, hint: true }, c.code),
+    ev('room', { room: 'erin-eruit', sec: 120 }, c.code),
+    ev('check', { phase: 'start', score: 3, max: 4 }, c.code) // F6: dropped by the whitelist, never kept
   ];
   let outs = rx(core, conn, { t: 'events', seq: 7, batch });
-  assert.deepEqual(msgsTo(core, outs, conn), [{ t: 'ack', seq: 7 }]);
+  assert.deepEqual(msgsTo(core, outs, conn), [{ t: 'ack', seq: 7 }, { t: 'doel', open: 1, goal: 2 }], 'a room opened: the class goal goes to every pupil');
   const team = msgsTo(core, outs, tconn)[0].team;
-  assert.deepEqual(team.roomsDone, ['brief']);
-  assert.equal(team.room, 'loon');
+  assert.deepEqual(team.roomsDone, ['erin-eruit']);
+  assert.equal(team.room, 'maandplan');
   assert.deepEqual(team.answers, { n: 2, firstRight: 1, firstHint: 0, hints: 1, tries: 4 });
-  assert.deepEqual(team.qs, { 'brief/actie': 2, 'brief/datum': 0 }, 'score memory: the points of the first answer per question in units of 15 (SP1)');
-  assert.deepEqual(team.perRoom.brief, { n: 2, firstRight: 1, hints: 1 });
-  assert.deepEqual(team.pre, { score: 3, max: 4 });
+  assert.deepEqual(team.qs, { 'erin-eruit/vast': 2, 'erin-eruit/totaalvast': 0 }, 'score memory: the points of the first answer per question in units of 15 (SP1)');
+  assert.deepEqual(team.perRoom['erin-eruit'], { n: 2, firstRight: 1, hints: 1 });
+  assert.equal('pre' in team || 'post' in team, false, 'no check scores (F6)');
 
   outs = rx(core, conn, { t: 'events', seq: 7, batch });
   assert.deepEqual(outs.map((o) => o.msg), [{ t: 'ack', seq: 7 }]);
@@ -126,16 +127,16 @@ test('events: applied to team state, acked; duplicate seq acked without double c
 test('events: other class, other lesson and invalid events are dropped; end finishes the team', () => {
   const { core, c } = classWithTeacher();
   const { conn } = join(core, c.code, 'TeamAAAA01');
-  rx(core, conn, { t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, 'ZZZZZ'), ev('room', { room: 'brief' }, c.code, 'verzekerd'), ev('answer', { room: 'brief' }, c.code), { type: 'evil' }] });
+  rx(core, conn, { t: 'events', seq: 1, batch: [ev('room', { room: 'erin-eruit' }, 'ZZZZZ'), ev('room', { room: 'erin-eruit' }, c.code, 'verzekerd'), ev('answer', { room: 'erin-eruit' }, c.code), { type: 'evil' }] });
   assert.deepEqual(core.exportClass(c.code).teams[0].roomsDone, []);
   assert.equal(core.exportClass(c.code).teams[0].answers.n, 0);
-  rx(core, conn, { t: 'events', seq: 2, batch: [ev('room', { room: 'loon' }, 'GEEN'), ev('end', { sec: 1500 }, c.code), ev('pupil_feedback', { fun: 4, learned: 5 }, c.code)] });
+  rx(core, conn, { t: 'events', seq: 2, batch: [ev('room', { room: 'maandplan' }, 'GEEN'), ev('end', { sec: 1500 }, c.code), ev('pupil_feedback', { fun: 4, learned: 5 }, c.code)] });
   const T = core.exportClass(c.code).teams[0];
-  assert.deepEqual(T.roomsDone, ['loon']);
+  assert.deepEqual(T.roomsDone, ['maandplan']);
   assert.equal(T.finished, true);
   assert.equal(T.room, null);
   assert.equal(T.sec, 1500);
-  assert.equal(T.fun, 4);
+  assert.equal('fun' in T || 'learned' in T, false, 'no 1 to 5 ratings (F6)');
 });
 
 test('timer: start, pause, add, resume broadcast to all; refused after the end', () => {
@@ -167,7 +168,7 @@ test('state: lobby -> running -> ended; ending stops the timer; ended class refu
   rx(core, tconn, { t: 'timer', action: 'start' });
   clock.t += 5 * 60000;
   const outs = rx(core, tconn, { t: 'state', state: 'ended' });
-  assert.deepEqual(outs.map((o) => o.msg.t), ['state', 'timer']);
+  assert.deepEqual(outs.map((o) => o.msg.t), ['state', 'timer', 'eindstand']);
   assert.deepEqual(outs[1].msg.timer, { running: false, endsAt: null, leftMs: 15 * 60000 });
   assert.deepEqual(rx(core, tconn, { t: 'state', state: 'running' }), [], 'ended is final');
   const late = core.connect(c.code, { role: 'pupil', team: 'TeamBBBB02' }).conn;
@@ -176,11 +177,12 @@ test('state: lobby -> running -> ended; ending stops the timer; ended class refu
   assert.equal(rx(core, conn, { t: 'events', seq: 1, batch: [ev('end', {}, c.code)] })[0].msg.t, 'ack');
 });
 
-test('lesson change only in the lobby, only to a known lesson', () => {
+test('lesson change only in the lobby, only to a known wedstrijd lesson', () => {
   const { core, c, tconn } = classWithTeacher();
   assert.deepEqual(rx(core, tconn, { t: 'lesson', slug: 'bestaat-niet' }), []);
-  const outs = rx(core, tconn, { t: 'lesson', slug: 'verzekerd', minutes: 40 });
-  assert.deepEqual(outs[0].msg, { t: 'lesson', slug: 'verzekerd', minutes: 40 });
+  assert.deepEqual(rx(core, tconn, { t: 'lesson', slug: 'verzekerd', minutes: 40 }), [], 'no wedstrijd flag: refused (F6)');
+  const outs = rx(core, tconn, { t: 'lesson', slug: LESSON, minutes: 40 });
+  assert.deepEqual(outs[0].msg, { t: 'lesson', slug: LESSON, minutes: 40 });
   assert.equal(core.exportClass(c.code).cls.timer.leftMs, 40 * 60000);
   rx(core, tconn, { t: 'state', state: 'running' });
   assert.deepEqual(rx(core, tconn, { t: 'lesson', slug: LESSON }), []);
@@ -229,31 +231,31 @@ test('sweep: ended class goes 10 minutes after the end, any class after 12 hours
 test('dump/load: state survives, teams come back offline, the key still works', () => {
   const { core, c, clock } = classWithTeacher();
   const { conn } = join(core, c.code, 'TeamAAAA01');
-  rx(core, conn, { t: 'events', seq: 3, batch: [ev('room', { room: 'brief' }, c.code)] });
+  rx(core, conn, { t: 'events', seq: 3, batch: [ev('room', { room: 'erin-eruit' }, c.code)] });
   const saved = JSON.parse(JSON.stringify(core.dump()));
-  const core2 = RC.create({ now: () => clock.t, rooms: RC.roomsFromCatalog(catalog) });
+  const core2 = RC.create({ now: () => clock.t, rooms: RC.roomsFromCatalog(catalog), wedstrijd: RC.wedstrijdFromCatalog(catalog) });
   assert.equal(core2.load({ v: 2 }), false);
   assert.equal(core2.load(saved), true);
   const T = core2.exportClass(c.code).teams[0];
   assert.equal(T.online, false);
-  assert.deepEqual(T.roomsDone, ['brief']);
+  assert.deepEqual(T.roomsDone, ['erin-eruit']);
   assert.ok(core2.connect(c.code, { role: 'teacher', key: c.key }).ok);
   const p = join(core2, c.code, 'TeamAAAA01');
-  assert.equal(rx(core2, p.conn, { t: 'events', seq: 3, batch: [ev('room', { room: 'loon' }, c.code)] }).length, 1, 'seq 3 remembered: ack only');
+  assert.equal(rx(core2, p.conn, { t: 'events', seq: 3, batch: [ev('room', { room: 'maandplan' }, c.code)] }).length, 1, 'seq 3 remembered: ack only');
 });
 
 test('connect with resume (hibernation hook): greeted without a new welcome; unknown team not resumed', () => {
   const { core, c } = classWithTeacher();
   join(core, c.code, 'TeamAAAA01');
-  const core2 = RC.create({ rooms: RC.roomsFromCatalog(catalog) });
+  const core2 = RC.create({ rooms: RC.roomsFromCatalog(catalog), wedstrijd: RC.wedstrijdFromCatalog(catalog) });
   core2.load(core.dump());
   const t = core2.connect(c.code, { role: 'teacher', key: c.key, resume: true });
   assert.equal(t.resumed, true);
   const p = core2.connect(c.code, { role: 'pupil', team: 'TeamAAAA01', resume: true });
   assert.equal(p.resumed, true);
   assert.equal(core2.exportClass(c.code).teams[0].online, true);
-  const outs = rx(core2, p.conn, { t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, c.code)] });
-  assert.deepEqual(outs.map((o) => o.msg.t), ['ack', 'team']);
+  const outs = rx(core2, p.conn, { t: 'events', seq: 1, batch: [ev('room', { room: 'erin-eruit' }, c.code)] });
+  assert.deepEqual(outs.map((o) => o.msg.t), ['ack', 'team', 'doel']);
   assert.deepEqual(core2.conns(c.code, 'teacher'), [t.conn]);
   const u = core2.connect(c.code, { role: 'pupil', team: 'TeamNEW001', resume: true });
   assert.equal(u.ok, true);

@@ -14,7 +14,7 @@ const read = (rel) => fs.readFileSync(new URL('../../' + rel, import.meta.url), 
 const CATALOG = JSON.parse(read('live/catalog.json'));
 const text = (html) => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<script[\s\S]*?<\/script>/g, ' ')
   .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-const TEXTS = ['live/docs/privacy.html', 'live/docs/ict.html', 'live/docs/toegankelijkheid.html', 'docs/wedstrijdmodus/docentuitleg.html', 'docs/wedstrijdmodus/privacy-site-concept.md'];
+const TEXTS = ['live/docs/privacy.html', 'live/docs/ict.html', 'live/docs/toegankelijkheid.html', 'live/docs/docentuitleg.html', 'docs/wedstrijdmodus/privacy-site-concept.md'];
 
 test('DM3: no Google address and no research switch anywhere in live/', () => {
   const walk = (d) => fs.readdirSync(new URL('../../' + d, import.meta.url), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
@@ -46,7 +46,7 @@ test('DM4: the privacy page states the services, counts, thresholds and retentio
     'De lesgegevens en de tellingen worden opgeslagen in de EU.',
     'als code van de optie',
     'In een telling staat geen klascode, geen teamnaam, geen school, geen plaats, geen dag en geen tijdstip.',
-    'In een rustige week kan een telling van één les uit één klas komen. Wij weten niet welke klas dat was.',
+    'In een rustige week kan een telling van één les uit één klas komen. Aan een telling is niet te zien welke klas dat was.',
     'Wij vragen en bewaren geen namen of andere gegevens waarmee wij een leerling kunnen herkennen.',
     'Wil uw school een verwerkersovereenkomst of meer uitleg over onze rol? Mail ons.',
     'Rollen (voorstel voor de jurist)',
@@ -58,7 +58,24 @@ test('DM4: the privacy page states the services, counts, thresholds and retentio
   // The site concept says the same about services, counts and retention.
   const md = read('docs/wedstrijdmodus/privacy-site-concept.md');
   for (const s of ['Concept, wacht op akkoord', 'Wij vragen en bewaren geen namen of andere gegevens waarmee wij een leerling kunnen herkennen.', 'Google** doet in de live-modus niet mee',
-    'In een rustige week kan een telling van één les uit één klas komen.', 'We bewaren de tellingen 12 maanden', 'minder dan 5 teams', 'minstens 5 lessen', 'Juristvragen']) assert.ok(md.includes(s), 'privacy-site-concept.md misses: ' + s);
+    'In een rustige week kan een telling van één les uit één klas komen. Aan een telling is niet te zien welke klas dat was.', 'We bewaren de tellingen 12 maanden', 'minder dan 5 teams', 'minstens 5 lessen', 'Juristvragen']) assert.ok(md.includes(s), 'privacy-site-concept.md misses: ' + s);
+});
+
+test('F6 (control room 12 December 2026): the old sentence about the class is gone everywhere; no les mode in the texts', () => {
+  const walk = (d) => fs.readdirSync(new URL('../../' + d, import.meta.url), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
+  for (const f of walk('live').concat(TEXTS)) {
+    const s = read(f);
+    assert.ok(!s.includes('Wij weten niet welke klas dat was'), f + ': the old sentence');
+    assert.ok(!/Gewone les|gewone les met live meekijken/.test(s), f + ': the removed les mode');
+  }
+  const t = text(read('live/docs/privacy.html'));
+  assert.ok(t.includes('De live-modus kent alleen de wedstrijd.'), 'privacy.html says there is only the wedstrijd');
+  assert.ok(!t.includes('Testversie'), 'the paragraph about the test version is gone');
+  // the old help page only forwards to the teacher guide (no outdated copy)
+  const hulp = read('live/docent/hulp.html');
+  assert.match(hulp, /http-equiv="refresh" content="0; url=\.\.\/docs\/docentuitleg\.html"/);
+  assert.ok(text(hulp).length < 200, 'no help text of its own');
+  assert.match(read('live/docent/index.html'), /href="\.\.\/docs\/docentuitleg\.html"/);
 });
 
 test('DM4: the A4 for school ICT names the domain, port 443, WebSocket with fallback, no accounts and no personal data', () => {
@@ -90,7 +107,7 @@ test('text rules for the new Dutch texts: no em or en dash, no dash as thought b
 test('B1: short sentences in the teacher guide, the statement and the debrief file', () => {
   const sentences = (s) => s.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter((x) => /[a-z]/i.test(x));
   const words = (x) => x.split(/\s+/).filter((w) => /[A-Za-z0-9À-ɏ€]/.test(w)).length;
-  for (const [f, max] of [['docs/wedstrijdmodus/docentuitleg.html', 25], ['live/docs/toegankelijkheid.html', 25], ['live/docs/ict.html', 30], ['live/docs/privacy.html', 40]]) {
+  for (const [f, max] of [['live/docs/docentuitleg.html', 25], ['live/docs/toegankelijkheid.html', 25], ['live/docs/ict.html', 30], ['live/docs/privacy.html', 40]]) {
     // prose only: tables out, every list item, heading and paragraph ends a sentence
     const prose = text(read(f).replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/<\/(li|h1|h2|h3|p|summary|caption)>/g, '. </$1>')).replace(/([.!?:;])\s*\./g, '$1');
     const ss = sentences(prose);

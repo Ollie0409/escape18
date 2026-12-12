@@ -1,17 +1,14 @@
 /* core/resultcode.js: the long wedstrijd code (12 symbols, version 2, PLAN v3 SP1) carries what core/score.js counts (questions
    with 30, 15 and 0 points), so a code typed in by the teacher gives exactly the points and care score of the pupil app; a
-   version 1 code (the old score) is refused with err 'oud'; old 8 symbol codes still decode and encode as before (fixture = the
-   code of fase 2b, fixtures-resultcode-v1.cjs). */
+   version 1 code (the old score) is refused with err 'oud'. F6 (data minimisation): the short 8 symbol code of the removed les
+   mode is refused with err 'kort', and no code carries the start and end check. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
 import RCode from '../../live/core/resultcode.js';
 import S from '../../live/core/score.js';
 import { prng } from './classsim.mjs';
 
-const require = createRequire(import.meta.url);
-const V1 = require('./fixtures-resultcode-v1.cjs');
 const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 
 function randomResult(rand, slug) {
@@ -20,16 +17,25 @@ function randomResult(rand, slug) {
     post: rand() < 0.3 ? null : r(5), checkMax: 4, minutes: r(70), finished: rand() < 0.5 };
 }
 
-test('short codes: same encoding as fase 2b, and old codes decode as before', () => {
+test('F6: only the long code; an 8 symbol code (the removed les mode) is refused with "kort"; never a check score', () => {
   const rand = prng(42);
-  for (let i = 0; i < 500; i++) {
+  for (let i = 0; i < 200; i++) {
     const r = randomResult(rand);
-    const code = RCode.encode(r);
-    assert.equal(code, V1.encode(r));
-    assert.match(code, /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
-    const a = RCode.decode(code), b = V1.decode(code);
-    assert.deepEqual(a, Object.assign({}, b, { score: null, name: null }));
+    const code = RCode.encode(r); // without a score: the long code with no completed question
+    assert.match(code, /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+    const d = RCode.decode(code);
+    assert.deepEqual(d.score, { n30: 0, n15: 0, n0: 0 });
+    assert.ok(!('pre' in d) && !('post' in d) && !('checkMax' in d));
+    // the check score bits are always "unknown" (7) and checkMax 0, whatever the caller passes
+    const other = RCode.encode(Object.assign({}, r, { pre: null, post: null, checkMax: 0 }));
+    assert.equal(code, other, 'pre, post and checkMax do not change the code');
   }
+  // an 8 symbol code with a valid checksum (the old short code): refused, not misread
+  const syms = [2, 9, 17, 4, 30, 21, 6];
+  let sum = 0; for (let i = 0; i < 7; i++) sum += syms[i] * (2 * i + 1);
+  const short = syms.concat([sum % 32]).map((k) => RCode.ALPH[k]).join('');
+  assert.deepEqual(RCode.decode(short), { ok: false, err: 'kort' });
+  assert.deepEqual(RCode.decode(short.slice(0, 4) + '-' + short.slice(4)), { ok: false, err: 'kort' });
 });
 
 test('long codes: 12 symbols, round trip of counts and name index, no personal data', () => {
@@ -46,7 +52,7 @@ test('long codes: 12 symbols, round trip of counts and name index, no personal d
     assert.equal(d.name, r.name);
     assert.equal(d.slug, r.slug);
     assert.equal(d.finished, r.finished);
-    assert.equal(Object.keys(d).sort().join(','), 'checkMax,code,err,finished,firstRightPct,hints,minutes,name,ok,post,pre,roomsDone,roomsTotal,score,slug');
+    assert.equal(Object.keys(d).sort().join(','), 'code,err,finished,firstRightPct,hints,minutes,name,ok,roomsDone,roomsTotal,score,slug');
   }
   // counts above 15 are capped (the longest lesson has 14 questions), a name outside the list means no name
   const d = RCode.decode(RCode.encode({ slug: 'eerste-bijbaan', roomsTotal: 4, score: { n30: 99, n15: -3, n0: 4 }, name: 'De Huurhazen' }));

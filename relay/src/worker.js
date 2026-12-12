@@ -93,7 +93,7 @@ async function createClass(req, env, cors) {
   const body = parseCreateBody(await readBodyCapped(req, MAX_BODY));
   if (!body || !CAT.known(body.lesson) || CLOSED_LESSONS.indexOf(body.lesson) >= 0) return json({ error: 'les' }, 400, cors);
   if (body.mode !== undefined && P.MODES.indexOf(body.mode) < 0) return json({ error: 'mode' }, 400, cors);
-  if (body.mode === 'wedstrijd' && !CAT.wedstrijd(body.lesson)) return json({ error: 'wedstrijd' }, 400, cors);
+  if (!CAT.wedstrijd(body.lesson)) return json({ error: 'wedstrijd' }, 400, cors); // F6: every class is a wedstrijd
   if (pilotGate(env, Date.now(), req.headers.get('X-Proefsleutel'))) return json({ error: 'pilot' }, 403, cors);
   let gate;
   try { gate = await adminStub(env).reserve(planOf(env), env.NIEUWE_KLASSEN !== 'uit'); } catch (e) { return json({ error: 'relay' }, 503, cors); }

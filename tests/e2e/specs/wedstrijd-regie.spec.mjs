@@ -30,7 +30,6 @@ const test = base.extend({
 
 async function setup(page, relay, opts = {}) {
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
-  await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await page.locator(`[data-start="${SLUG}"]`).click();
   await expect(page.locator('#vSetup')).toBeVisible();
   if (opts.end) await page.locator('#suEnd').fill(opts.end);
@@ -75,7 +74,6 @@ test('set-up (DO1): QR within 60 s with a few clicks, play time from the end tim
   const t0 = Date.now();
   let clicks = 0;
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
-  await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check(); clicks++;
   await page.locator(`[data-start="${SLUG}"]`).click(); clicks++;
   await expect(page.locator('#vSetup')).toBeVisible();
   await expect(page.locator('#suVariant')).toBeHidden(); // this lesson has no variants
@@ -143,7 +141,6 @@ test('variant choice (IF4): the variants of a lesson in the set-up, a variant wi
     await route.fulfill({ response: res, json: cat });
   });
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
-  await page.locator('input[name="mode-eerste-bijbaan"][value="wedstrijd"]').check();
   await page.locator('[data-start="eerste-bijbaan"]').click();
   await expect(page.locator('#suVariant')).toBeVisible();
   await expect(page.locator('input[name="suVariant"]')).toHaveCount(2);
@@ -368,7 +365,6 @@ test.describe('axe', () => {
   test.use({ bypassCSP: true });
   test('set-up screen, lobby with end time, board window: lobby, klasdoel (light and dark), uitgelicht, nabespreking', async ({ page, context, relay }) => {
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
-  await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await page.locator(`[data-start="${SLUG}"]`).click();
   await expect(page.locator('#vSetup')).toBeVisible();
   const end = await clockPlus(page, 30);

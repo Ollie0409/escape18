@@ -105,7 +105,7 @@ test('worker: two classes are separate objects; a key opens only its own class',
   assert.notEqual(a.code, b.code);
   const ta = await teacher(wsBase, a.code, a.key);
   const pb = await pupil(wsBase, b.code, 'TeamAAAA01');
-  await pb.send({ t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, b.code)] });
+  await pb.send({ t: 'events', seq: 1, batch: [ev('room', { room: 'erin-eruit' }, b.code)] });
   assert.ok(covers(await pb.take('ack'), 1));
   assert.ok(await ta.none('team'), 'teacher A sees nothing of class B');
   const wrongKey = await teacher(wsBase, b.code, a.key);

@@ -35,14 +35,14 @@
 <li>lessen met minder dan <span data-telling="teams">5</span> teams;</li>
 <li>oefenlessen.</li>
 </ul>
-<p>In een rustige week kan een telling van één les uit één klas komen. Wij weten niet welke klas dat was. Daarom delen we buiten ons team alleen cijfers over minstens <span data-telling="export">5</span> lessen.</p>
+<p>In een rustige week kan een telling van één les uit één klas komen. Aan een telling is niet te zien welke klas dat was. Daarom delen we buiten ons team alleen cijfers over minstens <span data-telling="export">5</span> lessen.</p>
 <p>We bewaren de tellingen <span data-telling="maanden">12</span> maanden. We gebruiken ze alleen om de lessen te verbeteren en te evalueren.</p>
 
 <h2 id="wanneer">Wanneer is "na de les"?</h2>
 <p>Als het spel eindigt, krijgt alleen het apparaat van de docent één keer de eindstand, voor de nabespreking. Die blijft in dat tabblad tot het sluit. <span data-telling="wissen">10</span> minuten na het einde wissen we alles bij Cloudflare, behalve de tellingen. De docent kan ook meteen op "Nu wissen" drukken. Sluit niemand de les af? Dan wissen we alles na <span data-telling="vangnet">12</span> uur.</p>
 
 <h2 id="bordroute">De bordroute</h2>
-<!-- Afwijking van PLAN v3 6.2 (letterlijk: "Aan het eind sturen we alleen de tellingen, als het tellen aanstaat."): de bordroute is één team, en DM5 telt alleen lessen met minstens 5 teams. De code stuurt dus niets; de tekst zegt dat. Ter beslissing bij het akkoord op deze tekst. -->
+<!-- Afwijking van PLAN v3 6.2 (letterlijk: "Aan het eind sturen we alleen de tellingen, als het tellen aanstaat."): de bordroute is één team, en DM5 telt alleen lessen met minstens 5 teams. De code stuurt dus niets; de tekst zegt dat. Geaccepteerd door de controlekamer op 12 december 2026 (besluit 1). -->
 <p>Speelt de klas samen op één computer aan het bord? Dan heeft die computer bij de start internet nodig. Tijdens en na het spel gaat er niets naar ons, ook geen tellingen: op het bord speelt de klas als één team, en we tellen alleen lessen met minstens 5 teams.</p>
 
 <h2 id="nooit">Wat we nooit vragen of bewaren</h2>
@@ -81,7 +81,8 @@
 </tbody>
 </table>
 <p>De les zelf bewaart haar voortgang op het apparaat, net als zonder live-modus (lokale opslag van de browser). Daarvan gaat niets naar ons. Die voortgang blijft staan tot de les of de browser haar opruimt. Op een gedeeld apparaat kan de school de browsergegevens wissen.</p>
-<p><strong>Testversie: gewone les met live meekijken.</strong> Het docentenscherm kan in deze testversie ook een gewone les starten met live meekijken, zonder wedstrijd. Dan bewaart het klasobject tijdens de les ook de score van de start- en eindcheck en, als het tweetal die geeft, twee scores van 1 tot 5. Zo'n les telt niet mee in de tellingen en wordt net zo gewist. Deze mogelijkheid gaat uit de live-modus voordat die openbaar wordt.</p>
+<!-- F6 (besluit controlekamer 12 december 2026): de lesmodus zonder wedstrijd (live meekijken) is uit de live-modus gehaald (dataminimalisatie). Daarmee verviel de alinea over de testversie. -->
+<p>De live-modus kent alleen de wedstrijd. De vragen aan het begin en het eind van een les en de vragen naar een mening van 1 tot 5 gaan niet naar ons. Ze staan ook niet in de resultaatcode.</p>
 <p>Meer voor ICT: het <a href="ict.html">A4 voor school-ICT</a> en de <a href="../netwerktest/">netwerktest</a>. Over toegankelijkheid: de <a href="toegankelijkheid.html">toegankelijkheidsverklaring</a>.</p>
 
 <h2 id="rollen">Rollen (voorstel voor de jurist)</h2>

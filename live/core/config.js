@@ -7,10 +7,10 @@
    catalog: lesson catalog, relative to the platform root.
    No research endpoint (PLAN v3 DM3): the live mode never sends answers to Google. The shell never opens a lesson with r=1,
    so the lesson bridge in the root config.js keeps every batch in the browser (pilotpoort rule 7 checks live/ and the bundle).
-   wedstrijd: global switch for wedstrijdmodus in the UI (off until launch). Lessons also need wedstrijd: true in catalog.json,
-   which the relay checks as well; route-18 and verzekerd stay false until after the pilot report of 26 February.
-   For testing while wedstrijd is false: docent/?wedstrijd=1 shows the choice "Gewone les" or "Wedstrijd" anyway (catalog flag
-   still required, the relay still checks it).
+   wedstrijd: global switch for live classes in the UI (off until launch). Since F6 every live class is a wedstrijd (the ordinary
+   lesson with live viewing is gone); with the switch off the teacher page offers only the result codes. Lessons also need
+   wedstrijd: true in catalog.json, which the relay checks as well; route-18 and verzekerd stay false until after the pilot
+   report of 26 February. For testing while wedstrijd is false: docent/?wedstrijd=1 (catalog flag still required).
    kort: the join link on the board, QR and copy button is the short link <origin>/k/<class code> (PLAN v3 LE1, VE8). The Worker
    (relay/src/worker.js) and the dev server redirect it to speel/?klas=<code>. false: the long link speel/?klas=<code>.
    The deploy bundle (relay/bundle.mjs) replaces relay '' by the page's own origin: one domain for pages, lessons and relay. */

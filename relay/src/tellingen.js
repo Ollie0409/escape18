@@ -47,18 +47,32 @@ const QKEY_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}\/[A-Za-z0-9][A-Za-z0-9_-]{0,39}
 const OPTION_RE = /^[a-z]$/;
 const VORMEN = ['klasdoel', 'race'];
 
-// ISO 8601 week of a moment, in UTC: {week: 'YYYY-Www', start: Monday 00:00 UTC (ms), end: next Monday 00:00 UTC (ms)}.
+// Offset of Dutch time (Europe/Amsterdam) from UTC at a moment, in ms: CET (UTC+1), or CEST (UTC+2) from the last Sunday of
+// March 01:00 UTC to the last Sunday of October 01:00 UTC (the EU rule, in force since 1996). Plain arithmetic, so the result
+// does not depend on the time zone data of the runtime.
+const HOUR = 60 * 60 * 1000;
+function lastSunday(year, month) { const d = new Date(Date.UTC(year, month + 1, 0)); return Date.UTC(year, month, d.getUTCDate() - d.getUTCDay(), 1); }
+export function amsterdamOffset(ms) {
+  const y = new Date(ms).getUTCFullYear();
+  return ms >= lastSunday(y, 2) && ms < lastSunday(y, 9) ? 2 * HOUR : HOUR;
+}
+
+// ISO 8601 week of a moment in Dutch time (F6, control room 12 December 2026: a class on Sunday 23:30 in Amsterdam belongs to
+// that Sunday's week, not to the next one): {week: 'YYYY-Www', start: Monday 00:00 Dutch time, end: next Monday 00:00 Dutch
+// time}. start and end are real moments (UTC ms), so the cleanup and the closing of a week stay exact.
 export function isoWeek(ms) {
-  const d = new Date(ms);
-  const day = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
-  const dow = day.getUTCDay() || 7; // Monday 1 .. Sunday 7
-  const start = day.getTime() - (dow - 1) * DAY;
-  const thursday = new Date(start + 3 * DAY); // the ISO year is the year of the Thursday of the week
+  const d = new Date(ms + amsterdamOffset(ms)); // the Dutch calendar date, read with the UTC getters
+  const day = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  const dow = new Date(day).getUTCDay() || 7; // Monday 1 .. Sunday 7
+  const monday = day - (dow - 1) * DAY; // Monday 00:00 of that Dutch date, written as if it were UTC
+  const thursday = new Date(monday + 3 * DAY); // the ISO year is the year of the Thursday of the week
   const year = thursday.getUTCFullYear();
   const jan4 = Date.UTC(year, 0, 4), jan4dow = new Date(jan4).getUTCDay() || 7;
   const week1 = jan4 - (jan4dow - 1) * DAY;
-  const n = Math.round((start - week1) / (7 * DAY)) + 1;
-  return { week: year + '-W' + String(n).padStart(2, '0'), start, end: start + 7 * DAY };
+  const n = Math.round((monday - week1) / (7 * DAY)) + 1;
+  // Monday 00:00 in Amsterdam is about 22 hours after any clock change (Sunday 01:00 UTC), so the offset 3 hours earlier is right.
+  const real = (t) => t - amsterdamOffset(t - 3 * HOUR);
+  return { week: year + '-W' + String(n).padStart(2, '0'), start: real(monday), end: real(monday + 7 * DAY) };
 }
 
 // The moment before which a week must have ended to be deleted: KEEP_MONTHS calendar months before now (UTC).

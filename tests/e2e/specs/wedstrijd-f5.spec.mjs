@@ -44,7 +44,6 @@ async function axe(page, label, opts) {
 }
 async function setup(page, relay) {
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
-  await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await page.locator(`[data-start="${SLUG}"]`).click();
   await expect(page.locator('#vSetup')).toBeVisible();
 }
@@ -78,11 +77,7 @@ test('keyboard only: the teacher sets up a class and a pupil joins with the code
   // to buttons; Chromium and Firefox cover the keyboard route here.
   test.skip(browserName === 'webkit', 'Tab skips buttons in WebKit by default');
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
-  await tabTo(page, `input[name="mode-${SLUG}"]`);
-  // Radio group: the arrow keys move to "Wedstrijd"
-  for (let i = 0; i < 3 && !(await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).isChecked()); i++) await page.keyboard.press('ArrowDown');
-  await expect(page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`)).toBeChecked();
-  await tabTo(page, `[data-start="${SLUG}"]`);
+  await tabTo(page, `[data-start="${SLUG}"]`); // F6: no mode choice any more, every live class is a wedstrijd
   await page.keyboard.press('Enter');
   await expect(page.locator('#vSetup')).toBeVisible();
   await expect(page.locator('#suTellen')).toBeChecked();
@@ -207,7 +202,6 @@ test.describe('axe on every live page (F5)', () => {
     test.setTimeout(150000);
     await page.goto(relay.url + '/live/docent/?wedstrijd=1');
     expect(await axe(page, 'docent kies een les')).toEqual([]);
-    await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
     await page.locator(`[data-start="${SLUG}"]`).click();
     await expect(page.locator('#vSetup')).toBeVisible();
     expect(await axe(page, 'docent klaarzetten')).toEqual([]);
@@ -283,7 +277,7 @@ test.describe('axe on every live page (F5)', () => {
 // DO10 and v3 6.4: one A4 each. Rendered to a PDF in a temporary folder (never committed), pages counted.
 test('the teacher guide and the A4 for school ICT print on one A4 page each', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'page.pdf exists only in Chromium');
-  for (const rel of ['docs/wedstrijdmodus/docentuitleg.html', 'live/docs/ict.html']) {
+  for (const rel of ['live/docs/docentuitleg.html', 'live/docs/ict.html']) {
     // The page as it is, with its style sheet inlined (no file:// or server needed; the test fixture blocks other origins).
     const css = fs.readFileSync(path.join(REPO, 'live', 'docs', 'doc.css'), 'utf8');
     const html = fs.readFileSync(path.join(REPO, rel), 'utf8').replace(/<link rel="stylesheet" href="[^"]*doc\.css">/, () => '<style>' + css + '</style>');

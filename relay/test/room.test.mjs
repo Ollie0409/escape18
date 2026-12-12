@@ -34,7 +34,7 @@ function setup(hibernate, opts) {
 }
 const both = (name, fn) => { for (const h of [false, 'always']) test(name + (h ? ' (hibernating)' : ''), () => fn(h)); };
 const frame = (seq, batch) => ({ t: 'events', seq, batch });
-const answer = (q, first) => ev('answer', { room: 'brief', q, first: first !== false, tries: 1 }, CODE);
+const answer = (q, first) => ev('answer', { room: 'erin-eruit', q, first: first !== false, tries: 1 }, CODE);
 
 both('create: meta row and alarm at once; only hashes of the key and recovery code are stored', async (h) => {
   const S = setup(h);
@@ -79,20 +79,20 @@ both('S8: a new team is written at once; then at most one team row per CHECKPOIN
   assert.equal(p.take('welcome').n, 1);
   assert.equal(S.stored().teams.length, 1, 'joined: written');
   await S.advance(CHECKPOINT_MS);
-  await p.send(frame(1, [answer('actie')]));
+  await p.send(frame(1, [answer('vast')]));
   assert.ok(p.all('ack').some((m) => covers(m, 1)), 'a minute since the last row: written and acked at once');
   p.msgs.length = 0;
   const rows = S.stats.teamRows;
   await S.advance(5000);
-  await p.send(frame(2, [answer('datum')]));
+  await p.send(frame(2, [answer('totaalvast')]));
   assert.equal(p.all('ack').length, 0, 'not durable yet: no ack');
   assert.equal(S.stats.teamRows, rows, 'no row');
   assert.equal(T.all('team').at(-1).team.answers.n, 2, 'the teacher sees it at once (S4)');
   await S.advance(5000);
-  await p.send(frame(2, [answer('datum')])); // resent: still no row, no ack, not counted twice
+  await p.send(frame(2, [answer('totaalvast')])); // resent: still no row, no ack, not counted twice
   assert.equal(p.all('ack').length, 0);
   await S.advance(CHECKPOINT_MS);
-  await p.send(frame(2, [answer('datum')])); // the client's resend after RESEND_MS brings the checkpoint
+  await p.send(frame(2, [answer('totaalvast')])); // the client's resend after RESEND_MS brings the checkpoint
   assert.ok(p.msgs.some((m) => m.t === 'ack' && covers(m, 2)));
   assert.equal(S.stats.teamRows, rows + 1);
   assert.equal(S.stored().teams[0].team.answers.n, 2, 'counted once');
@@ -105,9 +105,9 @@ both('S8: the end writes every team and acks everything; a closing socket writes
   const a = await S.pupil('TeamAAAA01'), b = await S.pupil('TeamBBBB02');
   await T.send({ t: 'state', state: 'running' });
   await S.advance(CHECKPOINT_MS);
-  await a.send(frame(1, [answer('actie')])); await b.send(frame(1, [answer('actie')]));
+  await a.send(frame(1, [answer('vast')])); await b.send(frame(1, [answer('vast')]));
   await S.advance(1000);
-  await a.send(frame(2, [answer('datum')])); await b.send(frame(2, [answer('datum')]));
+  await a.send(frame(2, [answer('totaalvast')])); await b.send(frame(2, [answer('totaalvast')]));
   assert.ok(!a.msgs.some((m) => m.t === 'ack' && covers(m, 2)));
   await S.run((r) => r.closed(b.ws)); b.ws.closedWith = { code: 1006 };
   assert.equal(S.stored().teams.find((d) => d.team.team === 'TeamBBBB02').team.answers.n, 2, 'b written on close');
@@ -235,10 +235,10 @@ both('fallback: a team joins, plays and gets acks over short requests; the teach
   const F = (frames, kind) => S.run((r) => r.fallback(kind || 'zend', { team: 'TeamHTTP01' }, frames)).then((x) => Object.assign({ status: x.status }, JSON.parse(x.body)));
   let r = await F([{ t: 'hello', team: 'TeamHTTP01', v: 1 }]);
   assert.ok(r.msgs.some((m) => m.t === 'welcome'));
-  r = await F([frame(1, [answer('actie')])]);
+  r = await F([frame(1, [answer('vast')])]);
   assert.ok(r.msgs.some((m) => m.t === 'ack' && covers(m, 1)));
   r = await F([], 'stand');
-  assert.deepEqual(r.msgs.map((m) => m.t), ['state', 'timer', 'lesson', 'ack']);
+  assert.deepEqual(r.msgs.map((m) => m.t), ['state', 'timer', 'lesson', 'vorm', 'doel', 'ack']);
   const D = await S.run((x) => x.fallback('stand', { key: c.key }, []));
   const snap = JSON.parse(D.body).msgs[0];
   assert.equal(snap.t, 'snapshot');
@@ -331,7 +331,7 @@ both('durability: events held only in a socket attachment reach a row when that 
   const T = await S.teacher(c.key);
   const p = await S.pupil('TeamAAAA01');
   await T.send({ t: 'state', state: 'running' });
-  await p.send(frame(1, [answer('actie')]));
+  await p.send(frame(1, [answer('vast')]));
   await S.advance(10_000);
   await p.send(frame(2, [answer('rekening')]));
   assert.ok(!p.all('ack').some((m) => covers(m, 2)), 'seq 2 is not in a row yet: no ack');

@@ -5,7 +5,7 @@ import { WebSocket } from 'ws';
 import P from '../../live/core/protocol.js';
 
 export const ORIGIN = 'http://localhost:5173';
-export const LESSON = 'eerste-maand'; // rooms: brief, loon, sms, aanmeld
+export const LESSON = 'maandbudget'; // rooms: erin-eruit, maandplan, buffer, doel (F6: every live class is a wedstrijd, so a lesson with the wedstrijd flag)
 
 export function ev(type, data, code, lesson) {
   return { type, product: 'escape18-' + (lesson || LESSON), version: 'test', class: P.lessonCode(code), session: 'Sess000001', data: data || {} };
@@ -137,8 +137,8 @@ export async function classScenario(httpBase, wsBase, opts) {
       const tm = await T.take((m) => m.t === 'team' && m.team.team === ids[i]);
       assert.equal(tm.team.online, true);
     }
-    assert.equal(pupils[0].welcome.label, 'Team 1 Oranje');
-    assert.equal(pupils[2].welcome.label, 'Team 3 Groen');
+    assert.equal(pupils[0].welcome.label, P.TEAM_NAMES[0], 'every class is a wedstrijd (F6): names from the list');
+    assert.equal(pupils[2].welcome.label, P.TEAM_NAMES[2]);
 
     // DO16: a team that sends a teacher command is refused; nothing changes.
     await pupils[1].send({ t: 'state', state: 'running' });
@@ -157,12 +157,12 @@ export async function classScenario(httpBase, wsBase, opts) {
 
     // Events: ack (the checkpoint holds them), then a team update for the teacher.
     const [p1, p2, p3] = pupils;
-    const batch = [ev('start', {}, code), ev('answer', { room: 'brief', q: 'actie', first: true, tries: 1 }, code), ev('room', { room: 'brief', sec: 90 }, code)];
+    const batch = [ev('start', {}, code), ev('answer', { room: 'erin-eruit', q: 'vast', first: true, tries: 1 }, code), ev('room', { room: 'erin-eruit', sec: 90 }, code)];
     await p1.send({ t: 'events', seq: 1, batch });
     if (!opts.lazyAcks) assert.ok(covers(await p1.take('ack'), 1));
     let up = await T.take((m) => m.t === 'team' && m.team.team === ids[0]);
-    assert.deepEqual(up.team.roomsDone, ['brief']);
-    assert.equal(up.team.room, 'loon');
+    assert.deepEqual(up.team.roomsDone, ['erin-eruit']);
+    assert.equal(up.team.room, 'maandplan');
     assert.equal(up.team.answers.n, 1);
     assert.equal(up.team.answers.firstRight, 1);
 
@@ -172,7 +172,7 @@ export async function classScenario(httpBase, wsBase, opts) {
     assert.ok(await T.none((m) => m.t === 'team' && m.team.team === ids[0]), 'no team update for a duplicate seq');
 
     // Events of another class or another lesson are acked and ignored.
-    await p2.send({ t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, 'ZZZZZ'), ev('room', { room: 'brief' }, code, 'verzekerd')] });
+    await p2.send({ t: 'events', seq: 1, batch: [ev('room', { room: 'erin-eruit' }, 'ZZZZZ'), ev('room', { room: 'erin-eruit' }, code, 'verzekerd')] });
     if (!opts.lazyAcks) assert.ok(covers(await p2.take('ack'), 1));
     assert.ok(await T.none((m) => m.t === 'team' && m.team.team === ids[1] && m.team.roomsDone.length));
 
@@ -238,7 +238,7 @@ export async function classScenario(httpBase, wsBase, opts) {
     const T2 = await teacher(wsBase, code, key); all.push(T2);
     assert.equal(T2.snapshot.cls.state, 'ended');
     assert.equal(T2.snapshot.teams.length, 4);
-    assert.deepEqual(T2.snapshot.teams[0].roomsDone, ['brief']);
+    assert.deepEqual(T2.snapshot.teams[0].roomsDone, ['erin-eruit']);
     return { code, key, recovery };
   } finally {
     await Promise.all(all.map((c) => c.close()));
@@ -295,9 +295,9 @@ export async function fallbackScenario(httpBase, wsBase) {
   r = await F.stand();
   assert.ok(Date.now() - t0 < 1000, 'stand answers at once');
   assert.equal(r.msgs.find((m) => m.t === 'state').state, 'running');
-  r = await F.zend([{ t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, code)] }]);
+  r = await F.zend([{ t: 'events', seq: 1, batch: [ev('room', { room: 'erin-eruit' }, code)] }]);
   assert.ok(r.msgs.some((m) => m.t === 'ack' && covers(m, 1)), JSON.stringify(r.msgs));
-  assert.deepEqual((await T.take((m) => m.t === 'team' && m.team.roomsDone.length)).team.roomsDone, ['brief']);
+  assert.deepEqual((await T.take((m) => m.t === 'team' && m.team.roomsDone.length)).team.roomsDone, ['erin-eruit']);
   // a teacher command from the team: refused
   r = await F.zend([{ t: 'state', state: 'ended' }]);
   assert.ok(r.msgs.some((m) => m.t === 'error' && m.code === 'docent'));

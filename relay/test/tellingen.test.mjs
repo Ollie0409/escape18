@@ -10,7 +10,7 @@ import { ClassHost, FakeWs, NodeSql } from '../node-host.mjs';
 import { CAT, CATALOG, CODE } from './classsim.mjs';
 import { ev } from './helpers.mjs';
 import { startDevServer } from '../dev-server.mjs';
-import { bijdrage, cleanBijdrage, cutoff, isoWeek, optionCode, Tellingen, COLUMNS, EXPORT_MIN, LES_FIELDS, MIN_ANSWERS, MIN_TEAMS, SLUIT_MS, VRAAG_FIELDS } from '../src/tellingen.js';
+import { amsterdamOffset, bijdrage, cleanBijdrage, cutoff, isoWeek, optionCode, Tellingen, COLUMNS, EXPORT_MIN, LES_FIELDS, MIN_ANSWERS, MIN_TEAMS, SLUIT_MS, VRAAG_FIELDS } from '../src/tellingen.js';
 
 const WLES = 'maandbudget';
 const L = CATALOG.lessons.find((l) => l.slug === WLES);
@@ -29,15 +29,50 @@ function klas(n, extra, k) {
   return { cls: Object.assign({ code: CODE, lesson: WLES, mode: 'wedstrijd', state: 'ended', vorm: 'klasdoel', createdAt: T0, tellen: true, oefen: false }, extra || {}), teams };
 }
 
-test('isoWeek: ISO 8601 weeks in UTC (year boundaries included)', () => {
+test('isoWeek: ISO 8601 weeks in Dutch time (year boundaries included)', () => {
   assert.equal(isoWeek(T0).week, '2027-W11');
   assert.equal(isoWeek(Date.UTC(2027, 0, 1)).week, '2026-W53', 'Friday 1 January 2027 is in the last week of 2026');
   assert.equal(isoWeek(Date.UTC(2027, 0, 4)).week, '2027-W01');
   assert.equal(isoWeek(Date.UTC(2026, 11, 28, 23, 59)).week, '2026-W53');
   assert.equal(isoWeek(Date.UTC(2025, 11, 29)).week, '2026-W01');
   const w = isoWeek(T0);
-  assert.equal(new Date(w.start).toISOString(), '2027-03-15T00:00:00.000Z');
+  assert.equal(new Date(w.start).toISOString(), '2027-03-14T23:00:00.000Z', 'Monday 15 March 00:00 in Amsterdam (CET)');
   assert.equal(w.end - w.start, 7 * 86400000);
+});
+
+test('isoWeek: Sunday 23:30 and Monday 00:30 Dutch time, clock changes and new-year edges (F6, Europe/Amsterdam)', () => {
+  assert.equal(amsterdamOffset(Date.UTC(2027, 0, 15)), 3600000, 'winter: CET');
+  assert.equal(amsterdamOffset(Date.UTC(2027, 6, 15)), 7200000, 'summer: CEST');
+  assert.equal(amsterdamOffset(Date.UTC(2027, 2, 28, 0, 59)), 3600000, 'just before the spring change (28 March 2027 01:00 UTC)');
+  assert.equal(amsterdamOffset(Date.UTC(2027, 2, 28, 1, 0)), 7200000);
+  assert.equal(amsterdamOffset(Date.UTC(2027, 9, 31, 0, 59)), 7200000, 'just before the autumn change (31 October 2027 01:00 UTC)');
+  assert.equal(amsterdamOffset(Date.UTC(2027, 9, 31, 1, 0)), 3600000);
+  // Sunday 14 March 2027 23:30 CET = 22:30 UTC: still week 10. Monday 15 March 00:30 CET = Sunday 23:30 UTC: week 11 (UTC said 10).
+  assert.equal(isoWeek(Date.UTC(2027, 2, 14, 22, 30)).week, '2027-W10');
+  assert.equal(isoWeek(Date.UTC(2027, 2, 14, 23, 30)).week, '2027-W11');
+  // Summer (CEST): Sunday 20 June 2027 23:30 = 21:30 UTC is week 24; Monday 21 June 00:30 = Sunday 22:30 UTC is week 25.
+  assert.equal(isoWeek(Date.UTC(2027, 5, 20, 21, 30)).week, '2027-W24');
+  assert.equal(isoWeek(Date.UTC(2027, 5, 20, 22, 30)).week, '2027-W25');
+  // New year: Sunday 3 January 2027 23:30 CET is the last week of 2026; Monday 4 January 00:30 CET (Sunday 23:30 UTC) is 2027-W01.
+  assert.equal(isoWeek(Date.UTC(2027, 0, 3, 22, 30)).week, '2026-W53');
+  assert.equal(isoWeek(Date.UTC(2027, 0, 3, 23, 30)).week, '2027-W01');
+  // Thursday 31 December 2026 23:30 CET and Friday 1 January 2027 00:30 CET: both 2026-W53.
+  assert.equal(isoWeek(Date.UTC(2026, 11, 31, 22, 30)).week, '2026-W53');
+  assert.equal(isoWeek(Date.UTC(2026, 11, 31, 23, 30)).week, '2026-W53');
+  // Monday 29 December 2025 00:30 CET (Sunday 28 December 23:30 UTC) is 2026-W01; one hour earlier is 2025-W52.
+  assert.equal(isoWeek(Date.UTC(2025, 11, 28, 23, 30)).week, '2026-W01');
+  assert.equal(isoWeek(Date.UTC(2025, 11, 28, 22, 30)).week, '2025-W52');
+  const y1 = isoWeek(Date.UTC(2027, 0, 3, 23, 30));
+  assert.equal(new Date(y1.start).toISOString(), '2027-01-03T23:00:00.000Z', 'week 1 of 2027 starts on Monday 4 January 00:00 CET');
+  // The week of the spring change is one hour shorter; the week after starts at Monday 00:00 CEST.
+  const spring = isoWeek(Date.UTC(2027, 2, 25, 12));
+  assert.equal(spring.week, '2027-W12');
+  assert.equal(new Date(spring.start).toISOString(), '2027-03-21T23:00:00.000Z');
+  assert.equal(new Date(spring.end).toISOString(), '2027-03-28T22:00:00.000Z');
+  assert.equal(isoWeek(spring.end).start, spring.end);
+  assert.equal(isoWeek(spring.end - 1).week, '2027-W12');
+  const autumn = isoWeek(Date.UTC(2027, 9, 28, 12));
+  assert.equal(autumn.end - autumn.start, 7 * 86400000 + 3600000, 'the week of the autumn change is one hour longer');
 });
 
 test('bijdrage: only a started wedstrijd with counting on, not a practice class, with at least 5 teams', () => {
@@ -335,7 +370,7 @@ test('DM1: after a bot lesson the class, admin and counts objects hold only allo
   const g = await play(H, 6);
   const allowedMeta = ['cls', 'keyHash', 'recHash', 'recTry', 'endedAt', 'counter', 'waiting', 'refused', 'v'];
   const allowedCls = ['code', 'lesson', 'mode', 'minutes', 'research', 'state', 'timer', 'createdAt', 'expiresAt', 'locked', 'maxTeams', 'vorm', 'tellen', 'oefen'];
-  const allowedTeam = ['team', 'n', 'label', 'colour', 'name', 'joinedAt', 'room', 'roomsDone', 'answers', 'perRoom', 'qs', 'ch', 'lock', 'pre', 'post', 'finished', 'sec', 'fun', 'learned', 'httpAt', 'rc', 'weg'];
+  const allowedTeam = ['team', 'n', 'label', 'colour', 'name', 'joinedAt', 'room', 'roomsDone', 'answers', 'perRoom', 'qs', 'ch', 'lock', 'finished', 'sec', 'httpAt', 'rc', 'weg']; // F6: no pre, post, fun, learned
   await g.T.send({ t: 'state', state: 'ended' });
   const dump = H.h.ctx.storage.sql.dump();
   assert.deepEqual(Object.keys(dump).sort(), ['klas', 'team']);
@@ -349,8 +384,7 @@ test('DM1: after a bot lesson the class, admin and counts objects hold only allo
     const t = JSON.parse(row.v);
     assert.deepEqual(Object.keys(t).sort(), ['at', 'd']);
     for (const k of Object.keys(t.d.team)) assert.ok(allowedTeam.includes(k), 'team ' + k);
-    assert.equal(t.d.team.fun, null, 'no opinion kept in a wedstrijd');
-    assert.equal(t.d.team.learned, null);
+    for (const k of ['pre', 'post', 'fun', 'learned']) assert.ok(!(k in t.d.team), 'no check score or opinion: ' + k);
   }
   const s = JSON.stringify(dump);
   for (const bad of ['198.51', 'Mozilla', 'userAgent', 'ip"', '"sec":4']) assert.ok(!s.includes(bad), bad);
