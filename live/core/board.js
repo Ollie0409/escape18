@@ -32,20 +32,23 @@
   // SP2: rooms the whole class opened, and the goal: round(teams x rooms x factor), at least 1 (protocol.classGoal).
   // teamCount: the number of teams the goal is based on (default: all teams given).
   function classGoal(teams, lessonRooms, teamCount) {
-    var ids = roomIds(lessonRooms), open = 0, list = Array.isArray(teams) ? teams.filter(Boolean) : [];
+    var ids = roomIds(lessonRooms), open = 0, list = Array.isArray(teams) ? teams.filter(function (T) { return T && T.weg !== true; }) : [];
     list.forEach(function (T) { (Array.isArray(T.roomsDone) ? T.roomsDone : []).forEach(function (r, i, a) { if (ids.indexOf(r) >= 0 && a.indexOf(r) === i) open++; }); });
     var n = typeof teamCount === 'number' ? teamCount : list.length;
     var goal = P && P.classGoal ? P.classGoal(n, ids.length) : Math.max(1, Math.round(n * ids.length * 0.6));
     return { open: open, goal: goal, pct: Math.min(100, Math.round(open * 100 / goal)), reached: open >= goal, rooms: ids.length, teams: n };
   }
 
-  // BO1: places 1 to 3 of the care ranking, ties together, at most MAX_NAMES names. -> {ready, places:[{place, care, teams:[{team, n, label}]}], more}
+  // BO1: places 1 to 3 of the care ranking, ties together, at most MAX_NAMES names; teams taken out by the teacher (DO9,
+  // T.weg) are left out before ranking. -> {ready, places:[{place, care, teams:[{team, n, label}]}], more}
   function top3(teams, lessonRooms) {
-    var ranked = S.rank(teams, lessonRooms);
+    var ranked = S.rank((Array.isArray(teams) ? teams : []).filter(function (T) { return T && T.weg !== true; }), lessonRooms);
     var ready = ranked.length >= TOP_READY;
     var places = [], shown = 0, more = 0;
     if (ready) ranked.forEach(function (r) {
-      if (r.place > 3) return;
+      // BO2: no zero scores on the board. A team with care score 0 never shows in the top 3, also when fewer than 3 teams
+      // score more (then the top 3 simply shows fewer places).
+      if (r.place > 3 || !(r.care > 0)) return;
       if (shown >= MAX_NAMES) { more++; return; }
       var g = places.length && places[places.length - 1].place === r.place ? places[places.length - 1] : null;
       if (!g) { g = { place: r.place, care: r.care, teams: [] }; places.push(g); }

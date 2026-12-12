@@ -350,6 +350,7 @@
   },
   {
    "slug": "eerste-bijbaan-mbo",
+   "variantOf": "eerste-bijbaan",
    "title": "Je eerste baan (mbo)",
    "lead": "Leerbaan, stage of bijbaan: je loon nakijken, je rooster checken en een tweede baan goed regelen.",
    "minutes": 22,
@@ -448,6 +449,7 @@
   },
   {
    "slug": "studiefinanciering-mbo",
+   "variantOf": "studiefinanciering",
    "title": "Studiefinanciering in het mbo",
    "lead": "Bijna 18 in de bol: wanneer begint je studiefinanciering, en wat krijg je? Doe je bbl? Dan lees je in kamer 1 wat voor jou geldt.",
    "minutes": 26,
@@ -987,6 +989,7 @@
   },
   {
    "slug": "je-eerste-maand-vmbo",
+   "variantOf": "eerste-maand",
    "title": "Je eerste maand als 18-jarige (vmbo)",
    "lead": "Een brief van je zorgverzekeraar lezen, je loonstrook nakijken, een nepbericht over je telefoonabonnement herkennen en op tijd aanmelden bij het mbo.",
    "minutes": 28,

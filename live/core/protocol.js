@@ -55,15 +55,21 @@
   // Message types per direction (unknown types are ignored by both sides).
   // Teacher frames need the teacher key: on a socket the first frame is {t:'sleutel', key}, on the fallback a header.
   // Teacher commands (PLAN v3 4.4 'opdracht'): timer (pause, resume, add), state, lesson, lock {on}, admit {team | all},
-  // teams {max}, vorm {vorm} (klasdoel or race) and wipe ("Nu wissen"). On a pupil connection they are refused ('docent') and
-  // counted. 'Bord leeg' needs no relay: the board shows only what the teacher device draws.
-  // A wedstrijd ack carries the class goal ({t:'ack', ..., doel: [rooms open, goal]}), so pupils see it without a broadcast (S4).
+  // teams {max}, vorm {vorm} (klasdoel or race), weg {team, on} (DO9: take a team out of the class views, and back), hernoem
+  // {team} (DO9: the next free name from the list; never free text) and wipe
+  // ("Nu wissen"). On a pupil connection they are refused ('docent') and counted. 'Bord leeg' and 'uitlichten' (DO6) need no
+  // relay: the board shows only what the teacher device draws; uitlichten pauses the class with the timer command.
+  // The ack only confirms frames ({t:'ack', seq} or {t:'ack', upto, s}). The class goal goes to pupils as its own message
+  // ({t:'doel', open, goal}): in the welcome, with every fallback request, and as a broadcast only when the number of open
+  // rooms or of teams changes (S4).
+  // eindstand (DO7, DM2): at the end of a wedstrijd the relay sends the final team states once to the teacher device, which
+  // runs podium, class result and the debrief locally from then on, also after the class is wiped.
   var MSG = {
     pupilToRelay: ['hello', 'events', 'ping'],
-    teacherToRelay: ['sleutel', 'hello', 'timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'vorm', 'wipe', 'ping'],
-    relayToClient: ['welcome', 'error', 'ack', 'pong', 'snapshot', 'team', 'timer', 'state', 'lesson', 'wait', 'waiting', 'lock', 'teams', 'vorm', 'doel']
+    teacherToRelay: ['sleutel', 'hello', 'timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'vorm', 'weg', 'hernoem', 'wipe', 'ping'],
+    relayToClient: ['welcome', 'error', 'ack', 'pong', 'snapshot', 'team', 'timer', 'state', 'lesson', 'wait', 'waiting', 'lock', 'teams', 'vorm', 'doel', 'eindstand', 'weg', 'naam']
   };
-  var TEACHER_ONLY = ['timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'vorm', 'wipe'];
+  var TEACHER_ONLY = ['timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'vorm', 'weg', 'hernoem', 'wipe'];
   // gone: the class was wiped ("Deze les bestaat niet meer"); docent: a teacher frame without the key; rate: too many frames;
   // taken: another device took over the lesson with the recovery code.
   var ERRORS = ['no-class', 'ended', 'full', 'key', 'team', 'role', 'bad-frame', 'gone', 'docent', 'rate', 'taken'];
