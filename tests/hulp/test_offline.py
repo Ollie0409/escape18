@@ -221,7 +221,7 @@ class ServiceWorkerTest(unittest.TestCase):
         for p in HULP.rglob('*'):
             rel = p.relative_to(HULP).as_posix()
             if p.is_file() and not rel.startswith('voorbeeld-inhoud/') and rel != 'sw.js':
-                if rel in ('hulp.css', 'app.js', 'checklist.js', 'zoek.js'):
+                if rel in ('hulp.css', 'app.js', 'checklist.js', 'zoek.js', 'agenda.js'):
                     gebouwd.add('%s?v=%s' % (rel, av))
                 else:
                     gebouwd.add('./' if rel == 'index.html' else rel[:-10] if rel.endswith('/index.html') else rel)

@@ -21,7 +21,7 @@ AFZENDER_NAAM = {
 CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; worker-src 'self'; "
        "manifest-src 'self'; base-uri 'none'; form-action 'none'")
 CONTACT = 'olivierrunge@gmail.com'
-GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'zoek.js', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
+GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'zoek.js', 'agenda.js', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
 GROEPEN = [('nu-al', 'Nu al'), ('maand-van-verjaardag', 'In de maand dat je 18 wordt'), ('daarna', 'Daarna'),
            ('jaarlijks', 'Elk jaar'), ('ouders', 'Voor je ouders')]
 MAAND_NAMEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
@@ -68,6 +68,9 @@ section{margin:1.5rem 0}
 .letters{display:flex;flex-wrap:wrap;gap:6px}.letters a{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-weight:700}
 .zk-lijst{list-style:none;padding:0}.zk-lijst>li{padding:8px 0;border-bottom:1px solid var(--line)}.zk-lijst ul{margin:4px 0 0;padding-left:18px}
 #zk{width:100%;box-sizing:border-box;min-height:44px;font:inherit;padding:8px;border:2px solid var(--ink);border-radius:9px;background:var(--panel);color:var(--ink)}
+.agenda{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+input[type=date]{min-width:12rem;min-height:44px;font:inherit;padding:6px 8px;border:2px solid var(--ink);border-radius:9px;background:var(--panel);color:var(--ink)}
+input[aria-invalid=true]{border-color:var(--stop)}
 .balk{background:var(--warn-soft);border-left:6px solid var(--warn);padding:10px 16px;margin:0}
 .balk p{max-width:46rem;margin:0 auto}
 .tegels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -92,7 +95,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 ol,ul{padding-left:1.4rem}li{margin:.3rem 0}
 blockquote{margin:.6rem 0;padding:10px 14px;border-radius:11px;background:var(--teal-soft)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after,#gratis-hulp a[href^="http"]::after,.kaart a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}#ck-form,#zk-form,.letters,.terug-tekst{display:none!important}}
+@media print{:root{--ink:#000;--muted:#333;--teal:#000}body{background:#fff}.skip{display:none}header .stempel{border:1px solid #000}.snel,.let-op,.uitleg,.kaart{border:1px solid #000;break-inside:avoid}a{color:inherit}.bronnen a::after,#gratis-hulp a[href^="http"]::after,.kaart a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}#ck-form,#zk-form,#ag-vak,.letters,.terug-tekst{display:none!important}}
 """
 
 
@@ -318,8 +321,8 @@ class Site:
                 t('Herken je hem'), esc(fm['afzender'])),
             '<section class="snel" aria-labelledby="snel"><h2 id="snel">Snel antwoord</h2><h3>Tot wanneer</h3>'
             '<p class="groot">%s</p><p class="vast">De datum op jouw brief gaat voor.</p><h3>Je eerste stap</h3><p>%s</p>'
-            '<p><a class="bel breed" href="#gratis-hulp">Gratis hulp</a></p></section>' % (
-                tekst_html(fm['termijn'], d, 2), tekst_html(fm['eerste_stap'], d, 2)),
+            '<p><a class="bel breed" href="#gratis-hulp">Gratis hulp</a></p>%s</section>' % (
+                tekst_html(fm['termijn'], d, 2), tekst_html(fm['eerste_stap'], d, 2), agenda_html(fm['titel'])),
             '<section><h2>Wat is dit?</h2>%s</section>' % t('Wat is dit'),
             '<section><h2>Wat moet je doen?</h2>%s</section>' % t('Wat moet je doen'),
             '<section><h2>Wat als je niets doet?</h2>%s</section>' % t('Wat als je niets doet'),
@@ -334,7 +337,7 @@ class Site:
                         if m.group(1) in koppel.gekoppeld else '', inhoud)
         titel = '18 Hulp: %s' % fm['titel']
         gebruikt = [f] + [self.begrippen[g] for g in (fm.get('begrippen') or []) if g in self.begrippen]
-        return self.pagina(titel, 2, inhoud, ('../../afzender/%s/' % fm['afzender'], 'Andere brief kiezen'),
+        return self.pagina(titel, 2, inhoud, ('../../afzender/%s/' % fm['afzender'], 'Andere brief kiezen'), script='agenda.js',
                            balk=self.geldig(gebruikt))
 
     def route(self, f):
@@ -475,10 +478,12 @@ class Site:
         hier = Path(__file__).resolve().parent
         middelen = {'hulp.css': CSS,
                     'app.js': (hier / 'hulp_app.js').read_text(encoding='utf-8').replace('__SW_AAN__', 'true' if sw_aan else 'false')}
+        ics = (hier / 'hulp_ics.js').read_text(encoding='utf-8')
         if self.brieven:
             middelen['zoek.js'] = (hier / 'hulp_zoek.js').read_text(encoding='utf-8')
+            middelen['agenda.js'] = ics + '\n' + (hier / 'hulp_agenda.js').read_text(encoding='utf-8')
         if self.checklist:
-            middelen['checklist.js'] = (hier / 'hulp_checklist.js').read_text(encoding='utf-8')
+            middelen['checklist.js'] = ics + '\n' + (hier / 'hulp_checklist.js').read_text(encoding='utf-8')
         self.av = hash_van(middelen)[:10]
         bestanden = dict(middelen, **{'index.html': self.start(), 'gratis-hulp/index.html': self.gratis_hulp(),
                                       'manifest.webmanifest': MANIFEST, 'icoon.svg': ICOON})
@@ -498,6 +503,22 @@ class Site:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(tekst, encoding='utf-8')
         return sorted(bestanden)
+
+
+def agenda_html(titel):
+    """'Zet in mijn agenda' op een briefpagina: verborgen zonder JavaScript, agenda.js zet het aan. Geen formulier
+    (form-action 'none'); niets wordt opgeslagen of verstuurd."""
+    return ('<div id="ag-vak" class="agenda" role="group" aria-labelledby="ag-kop" data-titel="%s" hidden>'
+            '<h3 id="ag-kop">Zet in mijn agenda</h3>'
+            '<p><label for="ag-datum">Laatste dag op jouw brief</label><br>'
+            '<span class="klein" id="ag-hint">Staat er geen datum maar een aantal dagen? Tel dan zelf vanaf de dag dat je de brief kreeg.</span><br>'
+            '<input type="date" id="ag-datum" autocomplete="off" aria-describedby="ag-hint ag-status"></p>'
+            '<p><label class="vink"><input type="checkbox" id="ag-neutraal" checked autocomplete="off"> Gewone titel in je agenda, '
+            'zoals \u201eIets regelen (vandaag)\u201d, zodat niemand ziet waar het over gaat</label></p>'
+            '<p><button type="button" class="bel breed" id="ag-ics">Download agendabestand</button></p>'
+            '<p class="klein">Je agenda zet het op 3 dagen ervoor en op de dag zelf. Check of je een melding krijgt. Het bestand '
+            'wordt op je eigen toestel gemaakt. We bewaren je datum niet en er gaat niets naar ons.</p>'
+            '<p id="ag-status" role="status" aria-live="polite"></p></div>') % esc(titel)
 
 
 def zonder_accent(s):
@@ -591,7 +612,7 @@ def nl_datum(s):
 
 
 LETTERS = sorted(set(re.findall(r'url\((\.\./assets/fonts/[^)]+\.woff2)\)', CSS)))
-MIDDELEN = ('hulp.css', 'app.js', 'checklist.js', 'zoek.js')
+MIDDELEN = ('hulp.css', 'app.js', 'checklist.js', 'zoek.js', 'agenda.js')
 # Secties van een brief waarin uitgelegde woorden een link krijgen, in de volgorde van de pagina.
 GEKOPPELDE_KOPPEN = ('Herken je hem', 'Wat is dit', 'Wat moet je doen', 'Wat als je niets doet', 'Termijn al voorbij', 'Is hij echt',
                      'Gratis hulp')

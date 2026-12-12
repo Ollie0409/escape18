@@ -4,9 +4,9 @@
    Alleen eigen bestanden. Geen gegevens over de bezoeker. Noodknop: bouw met --sw-uit, dan wist deze worker
    alle 18 Hulp-caches en meldt hij zich af. Laat sw.js daarom altijd op de site staan. */
 'use strict';
-var VERSIE = '76cc31fc0f1a';
+var VERSIE = '11aeb3621a5a';
 var UIT = false;
-var BESTANDEN = ["afzender/incassobureau/", "app.js?v=517b7a4335", "brief/voorbeeld-incasso/", "checklist.js?v=517b7a4335", "checklist/", "gratis-hulp/", "hulp.css?v=517b7a4335", "icoon.svg", "./", "manifest.webmanifest", "route/echt-of-nep/", "zoek.js?v=517b7a4335", "zoek/"];
+var BESTANDEN = ["afzender/incassobureau/", "agenda.js?v=246ed49a5d", "app.js?v=246ed49a5d", "brief/voorbeeld-incasso/", "checklist.js?v=246ed49a5d", "checklist/", "gratis-hulp/", "hulp.css?v=246ed49a5d", "icoon.svg", "./", "manifest.webmanifest", "route/echt-of-nep/", "zoek.js?v=246ed49a5d", "zoek/"];
 var LETTERS = ["../assets/fonts/Archivo-100_900-normal-0.woff2", "../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2", "../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2"];
 var CACHE = '18hulp-' + VERSIE;
 var WACHT = 3000;
