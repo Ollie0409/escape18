@@ -562,6 +562,9 @@ test.describe('axe', () => {
   }
 
   test('teacher lobby, pupil lobby, every board view (class goal, top 3, Bord leeg, pause, podium, class result): no serious or critical violations', async ({ page, context, relay }) => {
+    // Without fullscreen: Firefox in CI sometimes left fullscreen while the board opened, which closed it before the next view.
+    // Fullscreen and closing with Escape are covered by the tests above.
+    await page.addInitScript(() => { Element.prototype.requestFullscreen = undefined; });
     await page.goto(relay.url + '/live/docent/?wedstrijd=1');
     await expect(page.locator('#relayCheck')).toHaveAttribute('data-state', 'ws');
     expect(await axe(page, 'docent lessen met relaycheck')).toEqual([]);
@@ -582,6 +585,8 @@ test.describe('axe', () => {
     await expect(goalText(page)).toBeVisible();
     expect(await axe(page, 'bord klasdoel')).toEqual([]);
     await page.locator('#pjView [data-vorm="race"]').click();
+    await expect(page.locator('#pjView [data-vorm="race"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => SCORE.rank(relay.exportClass(code).teams, L.rooms).length).toBeGreaterThanOrEqual(3);
     await expect(page.locator('#board .b-top-list > li').first()).toBeVisible();
     expect(await axe(page, 'bord top 3')).toEqual([]);
     await page.locator('#pjBlank').click();
