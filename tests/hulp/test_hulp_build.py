@@ -148,8 +148,8 @@ class RepoModusTest(unittest.TestCase):
 
 class HtmlTest(unittest.TestCase):
     """De gecommitte pagina's in hulp/ zijn precies wat de build maakt, en elke interne link bestaat."""
-    GEMAAKT = ['index.html', 'hulp.css', 'gratis-hulp/index.html', 'afzender/incassobureau/index.html',
-               'brief/voorbeeld-incasso/index.html', 'route/echt-of-nep/index.html']
+    GEMAAKT = ['index.html', 'hulp.css', 'checklist.js', 'gratis-hulp/index.html', 'afzender/incassobureau/index.html',
+               'brief/voorbeeld-incasso/index.html', 'route/echt-of-nep/index.html', 'checklist/index.html']
 
     def test_opnieuw_bouwen_geeft_geen_verschil(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -172,7 +172,8 @@ class HtmlTest(unittest.TestCase):
             self.assertIn('<html lang="nl">', s)
             self.assertIn('<meta name="robots" content="noindex">', s)
             self.assertIn('Voorbeeld: verzonnen tekst', s)
-            self.assertNotIn('<script', s)
+            scripts = re.findall(r'<script[^>]*>', s)
+            self.assertEqual(scripts, ['<script src="../checklist.js" defer>'] if rel == 'checklist/index.html' else [], rel)
             self.assertIsNone(re.search(r'(src|href)="(https?:)?//(?!example\.org/)', s.replace('href="https://', 'href="X')), rel)
             for href in re.findall(r'(?:href|src)="([^"]+)"', s):
                 if re.match(r'^(https?:|mailto:|tel:)', href):

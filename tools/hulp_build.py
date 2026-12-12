@@ -55,7 +55,7 @@ TAG_RE = re.compile(r'\[c:([^\]]*)\]')
 HULP_RE = re.compile(r'\{hulp:([^}]*)\}')
 PERIODE_RE = re.compile(r'^(tijdloos|\d{4}|(vanaf|tot|stand) \d{4}-\d{2}-\d{2})$')
 GOEDGEKEURD_RE = re.compile(r'^.+, \d{4}-\d{2}-\d{2}$')
-HERINNERING_RE = re.compile(r'^(geen|maand[+-](\d{1,2}) dag (\d{1,2}))$')
+HERINNERING_RE = re.compile(r'^(geen|maand[+-](\d{1,2}) dag (\d{1,2})|datum (\d{2})-(\d{2}))$')
 BEDRAG_RE = re.compile(r'(\beuro\b|\bEUR\b|€|\d\s*%|\bprocent\b)', re.I)
 VERBODEN_RE = re.compile(r'\b(altijd\w*|gegarandeerd\w*|garantie\w*|bewezen\w*|nooit)\b', re.I)
 UVORM_RE = re.compile(r'(?<!letter )\b(u|uw|uzelf)\b(?!-)', re.I)
@@ -580,8 +580,9 @@ class Build:
             if fm.get('herhaal') not in HERHAAL:
                 self.r.fout('P21', p('herhaal'), 'onbekende herhaling')
             m = HERINNERING_RE.match(fm.get('herinnering', ''))
-            if not m or (m.group(2) and (int(m.group(2)) > 12 or not 1 <= int(m.group(3)) <= 28)):
-                self.r.fout('P21', p('herinnering'), 'herinnering als "maand+N dag D" of "geen"')
+            if not m or (m.group(2) and (int(m.group(2)) > 12 or not 1 <= int(m.group(3)) <= 28)) or (
+                    m.group(4) and not (1 <= int(m.group(4)) <= 12 and 1 <= int(m.group(5)) <= 28)):
+                self.r.fout('P21', p('herinnering'), 'herinnering als "maand+N dag D", "datum MM-DD" of "geen"')
 
     def verwerk_body(self, b, soort):
         secties = lees_body(b)

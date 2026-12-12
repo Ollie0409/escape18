@@ -17,7 +17,11 @@ AFZENDER_NAAM = {
 }
 CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'")
 CONTACT = 'olivierrunge@gmail.com'
-GEGENEREERD = ('index.html', 'hulp.css', 'brief', 'afzender', 'route', 'gratis-hulp')
+GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
+GROEPEN = [('nu-al', 'Nu al'), ('maand-van-verjaardag', 'In de maand dat je 18 wordt'), ('daarna', 'Daarna'),
+           ('jaarlijks', 'Elk jaar'), ('ouders', 'Voor je ouders')]
+MAAND_NAMEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
+               'november', 'december']
 
 CSS = """/* 18 Hulp: gegenereerd door tools/hulp_html.py. Kleuren en maten uit het Escape 18-designsystem. */
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format("woff2")}
@@ -62,6 +66,13 @@ section{margin:1.5rem 0}
 .knop.rood{background:var(--stop-soft)}
 .knop.groen{background:var(--teal-soft)}
 .bel{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid var(--teal);border-radius:9px;font-weight:700;text-decoration:none}
+label.vink{display:flex;gap:10px;align-items:flex-start;min-height:44px}
+label.vink input{width:24px;height:24px;margin:0;flex-shrink:0}
+.ck-lijst{list-style:none;padding:0}
+select,input[type=number]{font:inherit;min-height:44px;padding:0 10px;border:2px solid var(--muted);border-radius:8px;background:var(--panel);color:var(--ink)}
+button.bel{background:var(--panel);color:var(--teal);font:inherit;font-weight:700;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--sun)}
+[hidden]{display:none!important}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 ol,ul{padding-left:1.4rem}li{margin:.3rem 0}
 blockquote{margin:.6rem 0;padding:10px 14px;border-radius:11px;background:var(--teal-soft)}
@@ -151,8 +162,9 @@ class Site:
         self.brieven = sorted(per.get('brief', []), key=lambda f: f.fm['id'])
         self.routes = {f.fm['id']: f for f in per.get('route', [])}
         self.begrippen = {f.fm['id']: f for f in per.get('begrip', [])}
+        self.checklist = sorted(per.get('checklist', []), key=lambda f: f.fm['id'])
 
-    def pagina(self, titel, diepte, inhoud, terug=None):
+    def pagina(self, titel, diepte, inhoud, terug=None, script=None):
         p = '../' * diepte
         stempel = '<span class="stempel">Voorbeeld: verzonnen tekst</span>' if self.voorbeeld else ''
         nav = '<a href="%s" class="terug"><span aria-hidden="true">\u2039\u00a0</span>%s</a>' % (terug[0], esc(terug[1])) if terug else \
@@ -160,9 +172,10 @@ class Site:
         return '\n'.join([
             '<!doctype html>', '<html lang="nl">', '<head>', '<meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width, initial-scale=1">',
-            '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
+            '<meta http-equiv="Content-Security-Policy" content="%s">' % (CSP + ("; script-src 'self'" if script else '')),
             '<meta name="robots" content="noindex">', '<meta name="referrer" content="no-referrer">',
-            '<title>%s</title>' % esc(titel), '<link rel="stylesheet" href="%shulp.css">' % p, '</head>', '<body>',
+            '<title>%s</title>' % esc(titel), '<link rel="stylesheet" href="%shulp.css">' % p,
+            '<script src="%s%s" defer></script>' % (p, script) if script else '', '</head>', '<body>',
             '<a class="skip" href="#inhoud">Naar de inhoud</a>',
             '<header>%s%s</header>' % (nav, stempel), '<main id="inhoud">', inhoud, '</main>',
             '<footer><p>Dit is geen overheidssite. Je leest algemene uitleg, geen advies over jouw situatie.</p>'
@@ -212,6 +225,8 @@ class Site:
         snel.append('<a class="knop groen" href="gratis-hulp/">Ik snap het niet of durf niet</a>')
         if 'meerdere-brieven' in self.routes:
             snel.append('<a class="knop" href="route/meerdere-brieven/">Ik heb meerdere brieven</a>')
+        if self.checklist:
+            snel.append('<a class="knop" href="checklist/">Bijna 18? Doe de 18-checklist</a>')
         inhoud = ('<h1>Je kreeg een brief. Wat nu?</h1><p class="lead">Kies van wie hij komt. Je ziet wat je moet doen '
                   'en tot wanneer.</p>%s<section><h2>Van wie komt je brief?</h2><ul class="tegels">%s</ul></section>') % (
                       ''.join(snel), tegels)
@@ -281,6 +296,42 @@ class Site:
                      '<p class="klein">Gecontroleerd op %s.</p>' % esc(nl_datum(f.fm['gecontroleerd'])))
         return self.pagina('18 Hulp: %s' % hb.TAG_RE.sub('', f.fm['h1']).strip(), 2, '\n'.join(delen), ('../../', 'Terug naar start'))
 
+    def checklist_pagina(self):
+        groepen = []
+        for gid, naam in GROEPEN:
+            punten = [f for f in self.checklist if f.fm.get('groep') == gid]
+            if not punten:
+                continue
+            items = ''.join(
+                '<li class="kaart" data-id="%s" data-titel="%s" data-herinnering="%s" data-herhaal="%s">'
+                '<label class="vink"><input type="checkbox" class="ck-vink" value="%s" autocomplete="off"> <strong>%s</strong></label>%s'
+                '<p class="klein ck-datum"></p></li>' % (
+                    esc(f.fm['id']), esc(f.fm['titel']), esc(f.fm['herinnering']), esc(f.fm['herhaal']), esc(f.fm['id']),
+                    esc(f.fm['titel']), sectie_html(self.sectie(f, ''), self.diensten, 1)) for f in punten)
+            groepen.append('<section><h2>%s</h2><ul class="ck-lijst">%s</ul></section>' % (esc(naam), items))
+        maanden = ''.join('<option value="%d">%s</option>' % (i + 1, m) for i, m in enumerate(MAAND_NAMEN))
+        form = (
+            '<form id="ck-form" class="snel" hidden autocomplete="off">'
+            '<h2>Herinneringen in je agenda</h2>'
+            '<p><label for="ck-maand">Maand waarin je 18 wordt</label><br><select id="ck-maand" autocomplete="off" aria-describedby="ck-status"><option value="">Kies een maand</option>%s</select></p>'
+            '<p><label for="ck-jaar">Jaar waarin je 18 wordt</label><br><select id="ck-jaar" autocomplete="off" aria-describedby="ck-status"><option value="">Kies een jaar</option></select></p>'
+            '<p><label class="vink"><input type="checkbox" id="ck-neutraal" checked autocomplete="off"> Gewone titels in je agenda, zoals \u201eIets regelen\u201d, zodat niemand ziet waar het over gaat</label></p>'
+            '<p><button type="button" class="bel breed" id="ck-ics">Download agendabestand</button></p>'
+            '<p class="klein">Het bestand wordt op je eigen toestel gemaakt. Er gaat niets naar ons. Afgevinkte punten komen er niet in. '
+            'Let op: de datums in het bestand laten zien in welke maand je 18 wordt.</p>'
+            '<p id="ck-status" role="status" aria-live="polite"></p>'
+            '<div class="uitleg"><p><label class="vink"><input type="checkbox" id="ck-onthoud" autocomplete="off"> <strong>Onthoud op dit toestel</strong></label></p>'
+            '<p class="klein">Staat uit. Zet je het aan, dan bewaart alleen deze browser je maand, je jaar en je vinkjes. '
+            'Er gaat niets naar ons. Deel je deze telefoon of laptop? Laat het dan uit.</p>'
+            '<p><button type="button" class="bel" id="ck-wis">Wis alles</button></p>'
+            '<div id="ck-wisvraag" role="group" aria-labelledby="ck-wistekst" hidden><p id="ck-wistekst">Weet je het zeker? Dan wis je je maand, je jaar en je vinkjes.</p>'
+            '<p><button type="button" class="bel" id="ck-wisja">Ja, wis alles</button> <button type="button" class="bel" id="ck-wisnee">Nee</button></p></div>'
+            '</div></form>') % maanden
+        inhoud = ('<h1>Jouw 18-checklist</h1><p class="lead">Dit regel je rond je 18e verjaardag, op volgorde. '
+                  'Vink af wat klaar is.</p><noscript><p class="uitleg">Herinneringen voor je agenda maken werkt alleen met '
+                  'JavaScript. De lijst hieronder kun je ook zo lezen of printen.</p></noscript>%s%s') % (form, ''.join(groepen))
+        return self.pagina('18 Hulp: jouw 18-checklist', 1, inhoud, ('../', 'Terug naar start'), script='checklist.js')
+
     def gratis_hulp(self):
         land = [(i, x) for i, x in sorted(self.diensten.items()) if x.get('bereik') == 'landelijk']
         gem = {}
@@ -311,6 +362,9 @@ class Site:
             elif p.exists():
                 p.unlink()
         bestanden = {'hulp.css': CSS, 'index.html': self.start(), 'gratis-hulp/index.html': self.gratis_hulp()}
+        if self.checklist:
+            bestanden['checklist/index.html'] = self.checklist_pagina()
+            bestanden['checklist.js'] = (Path(__file__).resolve().parent / 'hulp_checklist.js').read_text(encoding='utf-8')
         for a in sorted({f.fm['afzender'] for f in self.brieven}):
             bestanden['afzender/%s/index.html' % a] = self.afzender(a)
         for f in self.brieven:
