@@ -2,8 +2,8 @@
 #
 # Small and modular on purpose: every job stands alone (checkout, one runtime, one command), so each can later move as one
 # job or step into the shared workflow of the repo (make.py check, node tests, a Playwright subset; no secrets, no deploy).
-# Jobs: padbewaker (protected paths), pilotpoort (the six rules of 4.8), relay (node:test, syntax check),
-# e2e-live (the live specs in Chromium, Firefox and WebKit).
+# Jobs: padbewaker (protected paths), pilotpoort (the six rules of 4.8), relay (S1 check, syntax check, node:test, the local
+# capacity gate of VE9 in workerd), e2e-live (the live specs in Chromium, Firefox and WebKit).
 name: wedstrijdmodus
 
 on:
@@ -62,7 +62,7 @@ jobs:
     # The gates run first; a skipped padbewaker does not block the tests, a failed one or a failed pilotpoort does.
     if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,12 +79,18 @@ jobs:
       - name: npm ci
         working-directory: relay
         run: npm ci
+      - name: S1 (PLAN v3 4.3: no timers or waiting promises in relay/src)
+        working-directory: relay
+        run: npm run s1
       - name: Syntax check (relay and live/)
         working-directory: relay
         run: npm run check
-      - name: Tests (relay, workerd, padbewaker, pilotpoort)
+      - name: Tests (relay, workerd, hibernation harness, padbewaker, pilotpoort)
         working-directory: relay
         run: npm test
+      - name: Capacity gate, measured locally in workerd (PLAN v3 VE9, 5.5)
+        working-directory: relay
+        run: npm run capaciteit
 
   e2e-live:
     name: e2e live (${{ matrix.browser }})
