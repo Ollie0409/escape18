@@ -89,7 +89,9 @@ details.privacy[open] summary{margin-bottom:6px}
 
 /* Offline form */
 .code-row{flex-wrap:nowrap}
-.code-row input{font:700 22px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;max-width:15ch}
+.relay-check{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.relay-check p{margin:0}
+.code-row input{font:700 22px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;max-width:17ch}
 @media (max-width:380px){.code-row{flex-wrap:wrap}}
 
 /* Results table */

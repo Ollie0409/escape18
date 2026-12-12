@@ -1,5 +1,8 @@
 /* Escape 18 platform: teacher dashboard (docent/).
    Flow: pick lesson -> create class -> lobby -> running -> results -> end. Offline mode: type result codes.
+   Fase 3: before a start the relay check (transport.check) says whether the class can run live over a WebSocket, live over the
+   reserve channel (long-polling), or not at all; then the class starts in the result-code mode. In a wedstrijd the teacher can
+   type the long result code of a team that lost the relay: its points (core/score.js on the code's counts) replace the relay's.
    Uses E18P_Transport (core/transport.js), E18P_ResultCode, E18P_Catalog, E18QR (qr.js). No external requests. */
 (function () {
   'use strict';
@@ -27,7 +30,8 @@
     catalog: null, lesson: null, mode: 'pick', research: false,
     code: null, key: null, conn: null, cls: null, teams: {}, offset: 0,
     minutes: 45, track: {}, roomStats: {}, offline: [], attached: false, net: 'idle',
-    classMode: 'les', boardView: 'top3'
+    classMode: 'les', boardView: 'top3',
+    relayVia: null, relayCheckP: null, relayCheckAt: 0, liveCodes: []
   };
 
   /* ---------- small helpers ---------- */
@@ -205,10 +209,42 @@
     if (!tr || typeof tr.connect !== 'function') throw new Error('geen transport');
     if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } }
     if (!S.attached) ensureLocalHost();
-    var c = tr.connect({ relay: CFG.relay, code: S.code, role: 'teacher', key: S.key });
+    // The relay check found only the reserve channel: start there instead of trying the socket first.
+    var c = tr.connect({ relay: CFG.relay, code: S.code, role: 'teacher', key: S.key, via: S.relayVia === 'poll' ? 'poll' : undefined });
     S.conn = c;
     ['snapshot', 'team', 'timer', 'state', 'lesson', 'error'].forEach(function (t) { c.on(t, function (m) { if (S.conn === c) onMsg(m); }); });
     c.on('status', function (st) { if (S.conn === c) onNet(st); });
+    c.on('via', function () { if (S.conn === c) onNet(S.net); });
+  }
+
+  /* ---------- relay check (fase 3): live, live over the reserve channel, or result codes ---------- */
+  var CHECK_TEXT = {
+    busy: 'Live verbinding wordt getest...',
+    ws: 'Live verbinding werkt.',
+    poll: 'Live via reservekanaal (iets trager). Dit netwerk blokkeert de snelle verbinding, maar teams spelen gewoon live mee.',
+    none: 'Geen live verbinding: leerlingen krijgen aan het eind een resultaatcode. Die typ je hier in.'
+  };
+  function relayCheckOn() { return !!CFG.relay && !S.attached && !CODES_MODE; }
+  function renderRelayCheck(state) {
+    var box = $('relayCheck');
+    if (!box) return;
+    box.hidden = !relayCheckOn();
+    box.setAttribute('data-state', state);
+    box.className = 'note relay-check' + (state === 'none' ? ' warn' : '');
+    $('relayCheckMsg').textContent = CHECK_TEXT[state] || '';
+    $('btnRelayCheck').hidden = state === 'busy';
+  }
+  // Runs transport.check once (or again when force or the last answer is older than a minute). Resolves to 'ws' | 'poll' | 'none'.
+  function relayCheck(force) {
+    if (!relayCheckOn()) return Promise.resolve(CFG.relay ? 'ws' : 'none');
+    if (S.relayCheckP && !force && Date.now() - S.relayCheckAt < 60000) return S.relayCheckP;
+    var tr = T();
+    renderRelayCheck('busy');
+    S.relayCheckAt = Date.now();
+    S.relayCheckP = (tr && typeof tr.check === 'function' ? tr.check(CFG.relay) : Promise.resolve('ws')).then(function (v) {
+      S.relayVia = v; renderRelayCheck(v); return v;
+    }, function () { S.relayVia = 'none'; renderRelayCheck('none'); return 'none'; });
+    return S.relayCheckP;
   }
 
   function send(msg) {
@@ -222,8 +258,8 @@
     var b = $('netBadge');
     if (!b || S.mode !== 'live') { if (b) b.hidden = true; return; }
     b.hidden = false;
-    var local = !CFG.relay;
-    if (s === 'open' || s === 'online' || s === 'connected') { b.className = 'badge ok'; b.textContent = local ? 'Verbonden (lokaal)' : 'Verbonden'; }
+    var local = !CFG.relay, poll = !!(S.conn && S.conn.via && S.conn.via() === 'poll');
+    if (s === 'open' || s === 'online' || s === 'connected') { b.className = 'badge ok'; b.textContent = local ? 'Verbonden (lokaal)' : poll ? 'Verbonden via reservekanaal' : 'Verbonden'; }
     else if (s === 'connecting') { b.className = 'badge'; b.textContent = 'Verbinden...'; }
     else { b.className = 'badge warn'; b.textContent = 'Verbinding weg, opnieuw verbinden'; }
   }
@@ -289,8 +325,27 @@
     var tr = S.track[t.team];
     return !!tr && now() - tr.at > STUCK_MS;
   }
+  // Teams as the dashboard and the board show them: the relay's team states, where a team whose wedstrijd result code was typed
+  // in gets the score of that code (it holds the pupil's own full count, also what the relay never received). A code is matched
+  // to a team by its name index; a code without a matching team becomes its own row (n after the last team).
   function teamList() {
-    return Object.keys(S.teams).map(function (k) { return S.teams[k]; }).sort(function (a, b) { return (a.n || 0) - (b.n || 0); });
+    var list = Object.keys(S.teams).map(function (k) { return S.teams[k]; }).sort(function (a, b) { return (a.n || 0) - (b.n || 0); });
+    if (!S.liveCodes.length || !Score) return list;
+    var used = {}, extra = [], maxN = list.reduce(function (m, t) { return Math.max(m, t.n || 0); }, 0);
+    S.liveCodes.forEach(function (d) {
+      var hit = null;
+      if (d.name != null) for (var i = 0; i < list.length; i++) if (list[i].name === d.name && !used[list[i].team]) { hit = list[i]; break; }
+      if (hit) {
+        used[hit.team] = true;
+        var idx = list.indexOf(hit);
+        list[idx] = Object.assign({}, hit, Score.stateFromCounts(d, rooms(), hit.roomsDone), { qs: null, byCode: d.code });
+      } else {
+        var n = maxN + extra.length + 1, nm = d.name != null && P.TEAM_NAMES ? P.TEAM_NAMES[d.name] : null;
+        extra.push(Object.assign({ team: 'code-' + d.code.replace(/-/g, ''), n: n, label: nm || ('Groep ' + n), colour: COLOURS[colourIdx(n)], name: d.name, online: false,
+          room: null, answers: { n: 0, firstRight: 0, hints: d.hints }, pre: null, post: null, sec: 0, byCode: d.code }, Score.stateFromCounts(d, rooms())));
+      }
+    });
+    return list.concat(extra);
   }
 
   /* ---------- timer ---------- */
@@ -354,6 +409,7 @@
     renderGrid();
     renderSummary();
     renderResults();
+    renderLiveCodes();
     renderProjectorBar();
     renderContest();
     renderTimerButtons();
@@ -503,12 +559,13 @@
   /* ---------- results (live + offline share rows) ---------- */
   function resultRows() {
     if (S.mode === 'offline') return S.offline.map(function (r, i) {
-      return { team: 'Groep ' + (i + 1), kleur: '', n: i + 1, roomsDone: r.roomsDone, roomsTotal: r.roomsTotal, pct: r.firstRightPct, hints: r.hints,
+      var pts = r.score && Score && S.lesson ? Score.score(Score.stateFromCounts(r, S.lesson.rooms), S.lesson.rooms).points : null;
+      return { team: 'Groep ' + (i + 1), kleur: '', n: i + 1, points: pts, roomsDone: r.roomsDone, roomsTotal: r.roomsTotal, pct: r.firstRightPct, hints: r.hints,
         pre: r.pre, post: r.post, max: r.checkMax, finished: r.finished, minutes: r.minutes, code: r.code };
     });
     var total = rooms().length, cm = (S.lesson && S.lesson.checkMax) || 4;
     return teamList().map(function (t) {
-      return { team: isContest() ? t.label : 'Team ' + t.n, kleur: COLOURS[colourIdx(t.n)], n: t.n, points: isContest() ? teamPoints(t) : null, roomsDone: (t.roomsDone || []).length, roomsTotal: total, pct: pct(t),
+      return { team: isContest() ? t.label : 'Team ' + t.n, kleur: COLOURS[colourIdx(t.n)], n: t.n, points: isContest() ? teamPoints(t) : null, byCode: t.byCode || null, roomsDone: (t.roomsDone || []).length, roomsTotal: total, pct: pct(t),
         hints: (t.answers && t.answers.hints) || 0, pre: t.pre ? t.pre.score : null, post: t.post ? t.post.score : null,
         max: (t.pre && t.pre.max) || (t.post && t.post.max) || cm, finished: !!t.finished, minutes: t.finished ? Math.max(1, Math.round((t.sec || 0) / 60)) : null };
     });
@@ -516,13 +573,13 @@
   function nz(v) { return v === null || v === undefined ? '' : v; }
 
   function renderResults() {
-    var rows = resultRows(), off = S.mode === 'offline', pc = !off && isContest();
+    var rows = resultRows(), off = S.mode === 'offline', pc = off ? rows.some(function (r) { return r.points != null; }) : isContest();
     var head = '<tr><th scope="col">Team</th>' + (off ? '<th scope="col">Code</th>' : '<th scope="col">Kleur</th>') + (pc ? '<th scope="col" class="num">Punten</th>' : '') +
       '<th scope="col" class="num">Kamers</th><th scope="col" class="num">Eerste keer goed</th><th scope="col" class="num">Hints</th>' +
       '<th scope="col" class="num">Voortoets</th><th scope="col" class="num">Natoets</th><th scope="col">Klaar</th><th scope="col" class="num">Minuten</th>' +
       (off ? '<th scope="col"><span class="sr">Verwijderen</span></th>' : '') + '</tr>';
     var body = rows.length ? rows.map(function (r, i) {
-      return '<tr><th scope="row">' + (off ? '' : swatch(r.n)) + esc(r.team) + '</th>' +
+      return '<tr><th scope="row">' + (off ? '' : swatch(r.n)) + esc(r.team) + (r.byCode ? ' <span class="badge muted">code ' + esc(r.byCode) + '</span>' : '') + '</th>' +
         '<td>' + esc(off ? r.code : r.kleur) + '</td>' + (pc ? '<td class="num">' + r.points + '</td>' : '') +
         '<td class="num">' + r.roomsDone + ' van ' + r.roomsTotal + '</td>' +
         '<td class="num">' + (r.pct === null ? '-' : r.pct + '%') + '</td>' +
@@ -540,9 +597,10 @@
   }
 
   var CSV_COLS = ['team', 'kleur', 'kamers_klaar', 'kamers_totaal', 'eerste_poging_goed_pct', 'hints', 'voortoets', 'natoets', 'klaar', 'minuten'];
-  function csvCols() { return S.mode !== 'offline' && isContest() ? CSV_COLS.concat(['punten']) : CSV_COLS; }
+  function pointsCol() { return S.mode === 'offline' ? resultRows().some(function (r) { return r.points != null; }) : isContest(); }
+  function csvCols() { return pointsCol() ? CSV_COLS.concat(['punten']) : CSV_COLS; }
   function tableData() {
-    var pc = S.mode !== 'offline' && isContest();
+    var pc = pointsCol();
     return resultRows().map(function (r) {
       var a = [r.team, r.kleur, r.roomsDone, r.roomsTotal, nz(r.pct), r.hints, nz(r.pre), nz(r.post), r.finished ? 'ja' : 'nee', nz(r.minutes)];
       return pc ? a.concat([nz(r.points)]) : a;
@@ -593,8 +651,9 @@
 
   function goPick(note) {
     if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } }
-    S.conn = null; S.cls = null; S.teams = {}; S.track = {}; S.roomStats = {}; S.code = null; S.key = null; S.offline = []; S.classMode = 'les'; S.boardView = 'top3';
+    S.conn = null; S.cls = null; S.teams = {}; S.track = {}; S.roomStats = {}; S.code = null; S.key = null; S.offline = []; S.classMode = 'les'; S.boardView = 'top3'; S.liveCodes = [];
     setView('pick');
+    if (relayCheckOn()) relayCheck(false);
     var n = $('pickNote'); n.hidden = !note; n.textContent = note || '';
     if (!note && CODES_MODE) showCodesNote();
     focusHeading('hPick');
@@ -606,24 +665,35 @@
     if (lead) lead.textContent = 'Leerlingen spelen in teams op hun telefoon of Chromebook. Ze hebben geen account nodig en typen geen namen. Aan het eind typ je hier hun resultaatcodes in.';
   }
 
+  var NO_RELAY_NOTE = 'Geen live verbinding: leerlingen krijgen aan het eind een resultaatcode. Ze spelen de les los op hun apparaat en jij typt hun codes hier in. Werkt de verbinding later wel? Klik dan op Andere les kiezen en start de klas opnieuw.';
   function startLive(lesson) {
     S.lesson = lesson; S.minutes = Math.max(5, Math.min(90, Number(lesson.minutes) || 45));
     var btns = document.querySelectorAll('[data-start],[data-offline]');
     Array.prototype.forEach.call(btns, function (b) { b.disabled = true; });
-    var n = $('pickNote'); n.hidden = false; n.className = 'note'; n.textContent = 'Klas wordt aangemaakt...';
-    netCreate(lesson, S.minutes).then(function (r) {
+    var n = $('pickNote'); n.hidden = false; n.className = 'note';
+    n.textContent = 'Verbinding wordt getest...';
+    // Relay check first (again if the last one found nothing: the network may be back). No relay: the result-code mode.
+    relayCheck(S.relayVia === 'none').then(function (via) {
+      if (via === 'none') throw new Error('geen relay');
+      n.textContent = 'Klas wordt aangemaakt...';
+      return netCreate(lesson, S.minutes);
+    }).then(function (r) {
       if (!r || !r.code || !r.key) throw new Error('geen code');
       n.hidden = true; n.className = 'note warn';
-      S.code = r.code; S.key = r.key;
-      store({ mode: 'live', code: S.code, key: S.key, lesson: lesson.slug, research: S.research, classMode: S.classMode });
+      S.code = r.code; S.key = r.key; S.liveCodes = [];
+      saveLive();
       enterLive();
     }).catch(function (e) {
       n.hidden = true; n.className = 'note warn';
       void e;
-      startOffline(lesson, 'Er is nu geen verbinding met de klassenserver. Je kunt de les zonder internet geven: leerlingen spelen los en jij typt aan het eind hun resultaatcodes hier in. Werkt de verbinding later wel? Klik dan op Andere les kiezen en start de klas opnieuw.');
+      startOffline(lesson, NO_RELAY_NOTE);
     }).then(function () {
       Array.prototype.forEach.call(btns, function (b) { b.disabled = false; });
     });
+  }
+  function saveLive() {
+    store({ mode: 'live', code: S.code, key: S.key, lesson: S.lesson && S.lesson.slug, research: S.research, classMode: S.classMode,
+      via: S.relayVia, codes: S.liveCodes.map(function (d) { return d.code; }) });
   }
 
   function enterLive() {
@@ -671,7 +741,8 @@
   function saveOffline() { store({ mode: 'offline', lesson: S.lesson.slug, codes: S.offline.map(function (r) { return r.code; }) }); }
 
   var ERR_TEXT = {
-    lengte: 'Een code heeft 8 tekens, bijvoorbeeld ABCD-EFGH.',
+    lengte: 'Een code heeft 8 of 12 tekens, bijvoorbeeld ABCD-EFGH.',
+    versie: 'Deze code klopt niet. Controleer of je hem goed hebt overgetypt.',
     teken: 'Deze code bevat een teken dat niet kan. Let op: de letters I en O en de cijfers 0 en 1 komen niet voor.',
     controle: 'Deze code klopt niet. Controleer of je hem goed hebt overgetypt.',
     les: 'Deze code hoort bij een les die deze pagina niet kent.',
@@ -692,6 +763,30 @@
     err.textContent = '';
     $('resMsg').textContent = 'Code ' + d.code + ' toegevoegd als Groep ' + S.offline.length + '.';
     renderResults(); inp.focus();
+  }
+
+  // Wedstrijd: the long result code of a team that could not reach the relay at the end. Its points go on the board.
+  function addLiveCode(ev) {
+    ev.preventDefault();
+    var inp = $('liveCodeInput'), err = $('liveCodeErr'), raw = inp.value.trim();
+    var fail = function (msg) { err.textContent = msg; inp.setAttribute('aria-invalid', 'true'); inp.focus(); };
+    if (!raw) return fail('Typ eerst een resultaatcode.');
+    if (!RC || !Score) return fail('De resultaatcodes kunnen niet worden gelezen (bestand ontbreekt).');
+    var d = RC.decode(raw);
+    if (!d.ok) return fail(ERR_TEXT[d.err] || 'Deze code klopt niet.');
+    if (!S.lesson || d.slug !== S.lesson.slug) { var o = lessonBySlug(d.slug); return fail('Deze code hoort bij een andere les: ' + (o ? o.title : d.slug) + '.'); }
+    if (!d.score) return fail('Deze code heeft geen wedstrijdpunten. Vraag het team om de code van 12 tekens op het eindscherm.');
+    for (var i = 0; i < S.liveCodes.length; i++) if (S.liveCodes[i].code === d.code) return fail('Deze code is al ingevoerd.');
+    S.liveCodes.push(d);
+    if (S.mode === 'live' && S.cls && S.cls.state !== 'ended') saveLive();
+    inp.value = ''; inp.removeAttribute('aria-invalid'); err.textContent = '';
+    var t = teamList().filter(function (x) { return x.byCode === d.code; })[0];
+    $('resMsg').textContent = 'Code ' + d.code + ' toegevoegd' + (t ? ' voor ' + t.label + ': ' + teamPoints(t) + ' punten.' : '.');
+    renderClass(); inp.focus();
+  }
+  function renderLiveCodes() {
+    var on = S.mode === 'live' && isContest() && !!S.cls && S.cls.state !== 'lobby';
+    show('liveCodeForm', on);
   }
 
   /* ---------- projector ---------- */
@@ -799,6 +894,9 @@
     $('dlgEnd').addEventListener('cancel', function (e) { e.preventDefault(); closeEnd(); });
     $('btnNew').addEventListener('click', function () { store(null); goPick(''); });
     $('codeForm').addEventListener('submit', addCode);
+    $('liveCodeForm').addEventListener('submit', addLiveCode);
+    $('liveCodeInput').addEventListener('input', function () { if ($('liveCodeErr').textContent) { $('liveCodeErr').textContent = ''; this.removeAttribute('aria-invalid'); } });
+    $('btnRelayCheck').addEventListener('click', function () { relayCheck(true); });
     $('codeInput').addEventListener('input', function () { if ($('codeErr').textContent) { $('codeErr').textContent = ''; this.removeAttribute('aria-invalid'); } });
     $('resWrap').addEventListener('click', function (e) {
       var b = e.target.closest('[data-del]'); if (!b) return;
@@ -848,7 +946,9 @@
       var saved = loadStore();
       if (saved && saved.mode === 'live' && saved.code && saved.key) {
         S.code = saved.code; S.key = saved.key; S.research = !!saved.research; S.classMode = saved.classMode === 'wedstrijd' ? 'wedstrijd' : 'les';
+        S.relayVia = saved.via === 'poll' ? 'poll' : S.relayVia;
         S.lesson = lessonBySlug(saved.lesson);
+        S.liveCodes = (Array.isArray(saved.codes) ? saved.codes : []).map(function (c) { return RC && RC.decode(c); }).filter(function (d) { return d && d.ok && d.score && S.lesson && d.slug === S.lesson.slug; });
         if (S.lesson) S.minutes = S.lesson.minutes || 45;
         enterLive();
       } else if (saved && saved.mode === 'offline' && lessonBySlug(saved.lesson)) {
@@ -856,6 +956,7 @@
       } else {
         setView('pick');
         if (CODES_MODE) showCodesNote();
+        if (relayCheckOn()) relayCheck(false);
       }
     });
   }

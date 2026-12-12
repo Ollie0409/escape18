@@ -55,6 +55,10 @@
         </details>
       </div>
 
+      <div id="relayCheck" class="note relay-check" data-state="" hidden>
+        <p id="relayCheckMsg" role="status"></p>
+        <button type="button" class="btn ghost small" id="btnRelayCheck" hidden>Test opnieuw</button>
+      </div>
       <div id="pickNote" class="note warn" role="status" hidden></div>
       <div id="lessonList" class="grid" aria-busy="true">
         <p class="muted">Lessen laden...</p>
@@ -176,9 +180,9 @@
         <h2 class="h3">2. Typ de resultaatcodes in</h2>
         <div class="field">
           <label for="codeInput">Resultaatcode</label>
-          <span class="hint" id="codeHint">8 tekens, met of zonder streepje. Hoofdletters zijn niet nodig.</span>
+          <span class="hint" id="codeHint">8 of 12 tekens, met of zonder streepjes. Hoofdletters zijn niet nodig.</span>
           <div class="row code-row">
-            <input type="text" id="codeInput" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="12" aria-describedby="codeHint codeErr">
+            <input type="text" id="codeInput" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="18" aria-describedby="codeHint codeErr">
             <button type="submit" class="btn">Toevoegen</button>
           </div>
           <p id="codeErr" class="err" aria-live="assertive"></p>
@@ -203,6 +207,19 @@
       <p id="resMsg" class="small" role="status"></p>
       <p class="hint">Alleen teamnamen, kleuren en scores. Geen namen van leerlingen.</p>
       <div class="table-wrap" id="resWrap" role="region" aria-label="Resultaten per team" tabindex="0"></div>
+      <form id="liveCodeForm" class="card stack no-print" novalidate hidden>
+        <h3 class="h3">Resultaatcode van een team</h3>
+        <p class="small">Had een team aan het eind geen verbinding? Dan ziet het op het eindscherm een resultaatcode van 12 tekens. Typ die hier in. De punten uit de code komen dan op het bord en in deze tabel.</p>
+        <div class="field">
+          <label for="liveCodeInput">Resultaatcode</label>
+          <span class="hint" id="liveCodeHint">12 tekens, zoals ABCD-EFGH-JKLM. Hoofdletters zijn niet nodig.</span>
+          <div class="row code-row">
+            <input type="text" id="liveCodeInput" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="18" aria-describedby="liveCodeHint liveCodeErr">
+            <button type="submit" class="btn">Toevoegen</button>
+          </div>
+          <p id="liveCodeErr" class="err" aria-live="assertive"></p>
+        </div>
+      </form>
     </section>
 
     <!-- End -->
