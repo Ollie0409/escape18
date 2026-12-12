@@ -61,8 +61,88 @@ export function client(wsBase, query, origin) {
   return c;
 }
 
+// Long-polling client with the same interface as client(): POST /api/poll opens a session and sends frames (in order), a GET
+// loop collects messages. A refused open queues the error and resolves `closed`, like a refused socket. Origin header as a browser.
+export function pollClient(httpBase, query, origin) {
+  const base = httpBase + '/api/poll?' + new URLSearchParams(query).toString();
+  const headers = { 'Content-Type': 'text/plain', Origin: origin || ORIGIN };
+  const queue = [], waiters = [];
+  let sid = null, since = 0, alive = true, chain = Promise.resolve(), closedResolve, ctrl = new AbortController();
+  const closed = new Promise((r) => { closedResolve = r; });
+  const stats = { posts: 0, gets: 0 };
+  function deliver(res) {
+    for (const x of (res && res.msgs) || []) {
+      if (x.id <= since) continue;
+      since = x.id;
+      queue.push(x.m);
+    }
+    for (let i = 0; i < waiters.length; i++) if (waiters[i].check()) { waiters.splice(i, 1); i--; }
+  }
+  function finish() { if (!alive) return; alive = false; closedResolve(1000); }
+  async function post(body) {
+    stats.posts++;
+    const r = await fetch(base + (sid ? '&sid=' + sid : ''), { method: 'POST', headers, body: JSON.stringify(body), signal: ctrl.signal });
+    if (r.status === 403) throw new Error('forbidden');
+    return r.json();
+  }
+  async function loop() {
+    while (alive) {
+      let res;
+      try {
+        stats.gets++;
+        const r = await fetch(base + '&sid=' + sid + '&since=' + since, { headers: { Origin: headers.Origin }, signal: ctrl.signal });
+        res = await r.json();
+      } catch (e) { finish(); return; }
+      if (res.error) { queue.push({ t: 'error', code: res.error }); deliver(null); finish(); return; }
+      deliver(res);
+      if (res.end) { finish(); return; }
+    }
+  }
+  const opened = post({ frames: [] }).then((res) => {
+    if (res.error) { queue.push({ t: 'error', code: res.error }); deliver(null); finish(); return; }
+    sid = res.sid;
+    deliver(res);
+    loop();
+  });
+  opened.catch(() => finish());
+  const c = {
+    queue, opened, closed, stats, get sid() { return sid; },
+    send(m) {
+      const f = typeof m === 'string' ? m : m;
+      chain = chain.then(() => opened).then(() => (alive ? post({ frames: [f], since }).then((res) => { if (res.error) queue.push({ t: 'error', code: res.error }); deliver(res); }) : null)).catch(() => {});
+      return chain;
+    },
+    take(pred, ms) {
+      if (typeof pred === 'string') { const t = pred; pred = (m) => m.t === t; }
+      const grab = () => { const i = queue.findIndex(pred); return i < 0 ? undefined : queue.splice(i, 1)[0]; };
+      const now = grab();
+      if (now) return Promise.resolve(now);
+      return new Promise((resolve, reject) => {
+        const w = { check() { const m = grab(); if (m) { clearTimeout(timer); resolve(m); return true; } return false; } };
+        const timer = setTimeout(() => { const i = waiters.indexOf(w); if (i >= 0) waiters.splice(i, 1); reject(new Error('timeout waiting; queue=' + JSON.stringify(queue))); }, ms || 3000);
+        waiters.push(w);
+      });
+    },
+    async none(pred, ms) {
+      if (typeof pred === 'string') { const t = pred; pred = (m) => m.t === t; }
+      await sleep(ms || 200);
+      return !queue.some(pred);
+    },
+    async close() {
+      if (alive && sid) { try { await chain; await post({ close: true }); } catch (e) { /* gone */ } }
+      finish();
+      ctrl.abort();
+      return closed;
+    }
+  };
+  return c;
+}
+
+// mk: a ws base URL (string) or a function (query) -> client.
+function make(mk, query) { return typeof mk === 'function' ? mk(query) : client(mk, query); }
+
 export async function teacher(wsBase, code, key) {
-  const t = client(wsBase, { code, role: 'teacher', key });
+  const t = make(wsBase, { code, role: 'teacher', key });
   await t.opened;
   t.send({ t: 'hello', v: 1 });
   t.snapshot = await t.take('snapshot');
@@ -70,7 +150,7 @@ export async function teacher(wsBase, code, key) {
 }
 
 export async function pupil(wsBase, code, team) {
-  const p = client(wsBase, { code, role: 'pupil', team });
+  const p = make(wsBase, { code, role: 'pupil', team });
   await p.opened;
   p.send({ t: 'hello', team, v: 1 });
   p.welcome = await p.take((m) => m.t === 'welcome' || m.t === 'error');
@@ -78,8 +158,10 @@ export async function pupil(wsBase, code, team) {
 }
 
 // Full class flow; opts.pongHasNow: whether pong carries server time (dev-server yes, Worker auto-response no).
+// opts.poll: every client uses long-polling (pollClient) instead of a socket.
 export async function classScenario(httpBase, wsBase, opts) {
   opts = opts || {};
+  if (opts.poll) wsBase = (q) => pollClient(httpBase, q);
   const all = [];
   try {
     const cr = await createClass(httpBase, { lesson: LESSON, minutes: 20 });
@@ -161,13 +243,13 @@ export async function classScenario(httpBase, wsBase, opts) {
     assert.equal((await T.take((m) => m.t === 'team' && m.team.team === ids[2])).team.online, true);
 
     // Refusals: wrong key, unknown class, bad team id. Each gets one error frame, then the socket closes.
-    const bad = client(wsBase, { code, role: 'teacher', key: 'x'.repeat(24) }); all.push(bad);
+    const bad = make(wsBase, { code, role: 'teacher', key: 'x'.repeat(24) }); all.push(bad);
     assert.equal((await bad.take('error')).code, 'key');
     await bad.closed;
-    const none = client(wsBase, { code: code === 'ABCDE' ? 'ABCDF' : 'ABCDE', role: 'pupil', team: 'TeamZZZZ99' }); all.push(none);
+    const none = make(wsBase, { code: code === 'ABCDE' ? 'ABCDF' : 'ABCDE', role: 'pupil', team: 'TeamZZZZ99' }); all.push(none);
     assert.equal((await none.take('error')).code, 'no-class');
     await none.closed;
-    const badTeam = client(wsBase, { code, role: 'pupil', team: 'kort' }); all.push(badTeam);
+    const badTeam = make(wsBase, { code, role: 'pupil', team: 'kort' }); all.push(badTeam);
     assert.equal((await badTeam.take('error')).code, 'team');
     await badTeam.closed;
 

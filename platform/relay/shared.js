@@ -19,10 +19,10 @@ export function originAllowed(origin, list) {
   return list.some((e) => origin === e || (origin.startsWith(e + ':') && /^\d{1,5}$/.test(origin.slice(e.length + 1))));
 }
 
-export function corsHeaders(origin) {
+export function corsHeaders(origin, methods) {
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': methods || 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin'
@@ -163,3 +163,215 @@ export function makeRateLimiter(opts) {
 export function errorFrame(code) { return P.encodeFrame({ t: 'error', code }); }
 
 export function jsonHeaders(extra) { return Object.assign({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, extra || {}); }
+
+/* ---------- long-polling (fase 3): the same frames over plain HTTP, for networks that block WebSockets ----------
+   Routes (same host as /ws, same auth in the query: code + role + key | team, exactly as /ws):
+   - POST /api/poll?code=..&role=..&key=..|team=..[&sid=..]  body (text/plain, so no CORS preflight): {frames:[...], since?, close?}
+       Without sid a session is opened (relay-core connect: the same refusals as a socket, as {error}). The frames go through
+       relay-core one by one, exactly like socket frames (seq dedup, acks only after the store in room.js). Answer:
+       {sid, msgs:[{id, m}]}: every message for this session not yet confirmed. close: true ends the session at once.
+   - GET  /api/poll?code=..&role=..&key=..|team=..&sid=..&since=N[&hold=ms]
+       Confirms every message up to id N (they are dropped), then answers as soon as there is a new message (after a short batch
+       delay), or after hold ms (at most POLL_HOLD_MS) with an empty list. {end: true}: the relay closed the session (class gone).
+   - GET  /api/poll?probe=1 -> {ok: true}: reachability check for the teacher screen; never touches a class.
+   Errors are JSON {error}: 'sid' (unknown or foreign session: open a new one), 'rate' (429), and the socket refusals
+   (no-class, key, team, role, full). Message ids grow per session, so a lost answer is simply sent again on the next request
+   and the client drops ids it already has. Sessions live in memory only: after an eviction the client gets 'sid', opens a new
+   session and says hello again (the relay already stored everything it acked). Polls change no class state, so they never
+   write a row. Nothing here logs frames, keys or team ids. */
+export const POLL_HOLD_MS = 20000;   // a GET waits at most this long for a message
+export const POLL_TTL_MS = 45000;    // a session without any request for this long is closed (the team goes offline)
+export const POLL_BATCH_MS = 40;     // a waiting GET collects messages for this long before it answers (fewer requests)
+export const POLL_MAX_OUT = 400;     // unconfirmed messages per session; more: the session is dropped and the client starts again
+export const POLL_MAX_FRAMES = 50;   // frames per POST
+export const POLL_BODY_MAX = 256 * 1024; // POST body cap (bytes); a frame itself stays under P.MAX_FRAME
+export const POLL_RATE = 300, POLL_RATE_WINDOW_MS = 60 * 1000; // requests per session per window (a normal client needs < 60)
+export const POLL_OPEN_LIMIT = 600, POLL_OPEN_WINDOW_MS = 10 * 60 * 1000; // new sessions per IP (Worker front, a school shares one IP)
+
+function sameAuth(a, p) {
+  return a.code === p.code && a.role === p.role && (a.role === 'teacher' ? a.key === p.key : a.team === p.team);
+}
+
+// One hub per relay host (dev-server) or per class object (room.js).
+// opts: {connect(p) -> {conn} | {err}, receive(conn, text) -> void | Promise, disconnect(conn), now, setTimer, clearTimer,
+//        holdMs, ttlMs, batchMs, maxOut, rate}
+// The host's router sends to a poll conn with hub.push(conn, text) and closes it with hub.close(conn).
+export function makePollHub(opts) {
+  const now = opts.now || (() => Date.now());
+  const setT = opts.setTimer || ((f, ms) => setTimeout(f, ms));
+  const clearT = opts.clearTimer || ((t) => clearTimeout(t));
+  const holdMax = opts.holdMs == null ? POLL_HOLD_MS : opts.holdMs;
+  const ttl = opts.ttlMs == null ? POLL_TTL_MS : opts.ttlMs;
+  const batch = opts.batchMs == null ? POLL_BATCH_MS : opts.batchMs;
+  const maxOut = opts.maxOut || POLL_MAX_OUT;
+  const rate = opts.rate || POLL_RATE;
+  const sessions = new Map(); // sid -> session
+  const byConn = new Map();   // relay-core conn -> session
+  const stats = { requests: 0, gets: 0, posts: 0, opened: 0, held: 0 };
+  let sweepT = null;
+
+  const reply = (status, obj) => ({ status, body: typeof obj === 'string' ? obj : JSON.stringify(obj) });
+  function trim(S, since) { if (typeof since === 'number' && isFinite(since)) while (S.out.length && S.out[0].id <= since) S.out.shift(); }
+  function body(S, end) {
+    const list = S.out.map((e) => { e.handed = true; return '{"id":' + e.id + ',"m":' + e.text + '}'; });
+    return '{"sid":"' + S.sid + '","msgs":[' + list.join(',') + ']' + (end ? ',"end":true' : '') + '}';
+  }
+  function forget(S) {
+    sessions.delete(S.sid);
+    if (byConn.get(S.conn) === S) byConn.delete(S.conn);
+    const w = S.waiter;
+    S.waiter = null;
+    if (w) { clearT(w.holdT); if (w.wakeT != null) clearT(w.wakeT); }
+    return w;
+  }
+  // End a session from this side (idle, overflow, close: true): the team goes offline in relay-core like a closed socket.
+  function drop(S) {
+    const w = forget(S);
+    if (w) w.resolve(reply(200, { error: 'sid' }));
+    if (!S.closed) { S.closed = true; opts.disconnect(S.conn); }
+  }
+  function answer(S) {
+    const w = S.waiter;
+    if (!w) return;
+    S.waiter = null;
+    clearT(w.holdT);
+    if (w.wakeT != null) clearT(w.wakeT);
+    S.last = now();
+    w.resolve(reply(200, body(S, S.closed)));
+    if (S.closed) forget(S);
+  }
+  function wake(S) {
+    const w = S.waiter;
+    if (!w || w.wakeT != null) return;
+    w.wakeT = setT(() => { w.wakeT = null; if (S.waiter === w && (S.closed || S.out.some((e) => !e.handed))) answer(S); }, batch);
+  }
+  function limited(S) {
+    const t = now();
+    if (t - S.rate.start >= POLL_RATE_WINDOW_MS) S.rate = { start: t, n: 0 };
+    return ++S.rate.n > rate;
+  }
+  function sweep() {
+    const t = now();
+    for (const S of Array.from(sessions.values())) {
+      if (S.waiter) continue;
+      if (t - S.last >= ttl) { if (S.closed) forget(S); else drop(S); }
+    }
+  }
+  function arm() {
+    if (sweepT != null || !sessions.size) return;
+    sweepT = setT(() => { sweepT = null; sweep(); arm(); }, Math.max(1000, Math.round(ttl / 3)));
+  }
+
+  async function post(q, p, sid, text) {
+    stats.posts++;
+    let b = {};
+    if (text) { try { b = JSON.parse(text); } catch (e) { return reply(400, { error: 'bad-frame' }); } }
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return reply(400, { error: 'bad-frame' });
+    let S;
+    if (!sid) {
+      if (b.close === true) return reply(200, { ok: true });
+      const r = opts.connect(p);
+      if (!r || r.err) return reply(200, { error: (r && r.err) || 'no-class' });
+      S = { sid: P.randomString(24), conn: r.conn, auth: { code: p.code, role: p.role, key: p.key, team: p.team }, out: [], nextId: 1, waiter: null,
+        closed: false, last: now(), rate: { start: now(), n: 0 } };
+      sessions.set(S.sid, S);
+      byConn.set(S.conn, S);
+      stats.opened++;
+      arm();
+    } else {
+      S = sessions.get(sid);
+      if (!S || !sameAuth(S.auth, p)) return reply(200, { error: 'sid' });
+    }
+    if (limited(S)) return reply(429, { error: 'rate' });
+    S.last = now();
+    if (b.close === true) { drop(S); return reply(200, { ok: true }); }
+    trim(S, b.since);
+    const frames = Array.isArray(b.frames) ? b.frames.slice(0, POLL_MAX_FRAMES) : [];
+    for (const f of frames) {
+      if (S.closed) break;
+      await opts.receive(S.conn, typeof f === 'string' ? f : JSON.stringify(f));
+    }
+    if (!sessions.has(S.sid)) return reply(200, S.closed && S.out.length ? body(S, true) : { error: 'sid' });
+    const res = reply(200, body(S, S.closed));
+    if (S.closed && !S.waiter) forget(S);
+    return res;
+  }
+
+  function get(q, p, sid) {
+    stats.gets++;
+    const S = sessions.get(sid);
+    if (!S || !sameAuth(S.auth, p)) return reply(200, { error: 'sid' });
+    if (limited(S)) return reply(429, { error: 'rate' });
+    S.last = now();
+    trim(S, Number(q.get('since')));
+    if (S.closed) { const r = reply(200, body(S, true)); forget(S); return r; }
+    if (S.waiter) { const old = S.waiter; S.waiter = null; clearT(old.holdT); if (old.wakeT != null) clearT(old.wakeT); old.resolve(reply(200, '{"sid":"' + S.sid + '","msgs":[]}')); }
+    const h = Number(q.get('hold'));
+    const hold = q.has('hold') && isFinite(h) ? Math.max(0, Math.min(holdMax, h)) : holdMax;
+    if (hold === 0 || S.out.some((e) => !e.handed)) return reply(200, body(S, false));
+    stats.held++;
+    return new Promise((resolve) => {
+      const w = { resolve, wakeT: null, holdT: null };
+      S.waiter = w;
+      w.holdT = setT(() => { if (S.waiter === w) answer(S); }, hold);
+    });
+  }
+
+  // method: 'GET' | 'POST'; q: URLSearchParams of the request; text: the POST body (already capped by the host).
+  // Resolves to {status, body} (JSON text). The host adds CORS and content-type headers.
+  function request(method, q, text) {
+    stats.requests++;
+    if (method === 'GET' && q.get('probe') === '1') return Promise.resolve(reply(200, { ok: true }));
+    const p = wsParams(q);
+    const sid = String(q.get('sid') || '');
+    if (method === 'POST') return post(q, p, sid, text);
+    if (method === 'GET') return Promise.resolve(get(q, p, sid));
+    return Promise.resolve(reply(405, { error: 'method' }));
+  }
+
+  return {
+    request, stats,
+    has: (conn) => byConn.has(conn),
+    size: () => { let n = 0; for (const S of sessions.values()) if (!S.closed) n++; return n; },
+    waiting: () => { let n = 0; for (const S of sessions.values()) if (S.waiter) n++; return n; },
+    push(conn, text) {
+      const S = byConn.get(conn);
+      if (!S || S.closed) return;
+      if (S.out.length >= maxOut) { drop(S); return; }
+      S.out.push({ id: S.nextId++, text, handed: false });
+      wake(S);
+    },
+    // The relay closed this conn (class swept): a waiting GET gets the last messages with end: true.
+    close(conn) {
+      const S = byConn.get(conn);
+      if (!S || S.closed) return;
+      S.closed = true;
+      byConn.delete(conn);
+      if (S.waiter) answer(S);
+    },
+    sweep,
+    stop() {
+      if (sweepT != null) { clearT(sweepT); sweepT = null; }
+      for (const S of Array.from(sessions.values())) { const w = forget(S); if (w) w.resolve(reply(200, body(S, true))); }
+    }
+  };
+}
+
+// Read a request body as text with a byte cap; resolves null when over the cap. For a WHATWG Request (Worker, DO).
+export async function readBodyCapped(req, max) {
+  if (Number(req.headers.get('Content-Length') || 0) > max) return null;
+  if (!req.body) return '';
+  const reader = req.body.getReader(), chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) { try { await reader.cancel(); } catch (e) { /* ignore */ } return null; }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) { all.set(c, at); at += c.byteLength; }
+  return new TextDecoder().decode(all);
+}

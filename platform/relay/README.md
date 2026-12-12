@@ -7,11 +7,34 @@ De relay verbindt het docentdashboard met de teams in een klas: de docent maakt 
 | `worker.js` | Cloudflare Worker plus Durable Object `ClassRoom`: één object per klas (naam = klascode), EU-jurisdictie, WebSocket Hibernation, opslag in SQLite |
 | `room.js` | De logica van één klasobject (zonder Cloudflare-imports, zodat tests hem kunnen draaien) |
 | `dev-server.mjs` | Dezelfde relay in Node voor lokaal spelen en tests, plus de statische site |
-| `shared.js` | CORS, herkomstcheck, invoercontrole en doorsturen, gedeeld door beide |
+| `shared.js` | CORS, herkomstcheck, invoercontrole, doorsturen en long-polling (`makePollHub`), gedeeld door beide |
 | `smoke.mjs` | Rooktest tegen een draaiende relay (lokaal of na deploy) |
 | `wrangler.toml` | Cloudflare-instellingen |
 
-Routes (zoals `core/transport.js` ze verwacht): `POST /api/class`, `GET /ws?code=..&role=teacher&key=..` of `&role=pupil&team=..`, en `GET /health`.
+Routes (zoals `core/transport.js` ze verwacht): `POST /api/class`, `GET /ws?code=..&role=teacher&key=..` of `&role=pupil&team=..`, `POST` en `GET /api/poll` (reservekanaal, zie hieronder), en `GET /health`. Voor de relaycheck op het docentenscherm: `GET /ws?probe=1` (socket met één `pong`) en `GET /api/poll?probe=1` (`{"ok":true}`). Geen van beide raakt een klasobject.
+
+## Reservekanaal: long-polling
+
+Sommige schoolnetwerken blokkeren WebSockets. Dan schakelt `core/transport.js` vanzelf over op long-polling naar dezelfde Worker, met precies dezelfde berichten: dezelfde `seq` en ontdubbeling, acks pas na de schrijfbeurt, dezelfde controle op klascode plus sleutel of team, dezelfde herkomstcheck. De apps merken alleen een statuswaarde (`client.via()`: `ws` of `poll`).
+
+- `POST /api/poll?code=..&role=..&key=..|team=..` met body `{frames:[...]}` (als `text/plain`, zodat de browser geen extra preflight-verzoek stuurt). Zonder `sid` opent dit een sessie. Het antwoord bevat de sessie (`sid`) en alle berichten die er al klaarliggen, bijvoorbeeld de welkom en acks.
+- `GET /api/poll?...&sid=..&since=N` bevestigt alles tot bericht N en wacht tot er iets nieuws is (na 40 ms bundelen), of hooguit 20 seconden. Dan komt een lege lijst terug en vraagt de client opnieuw.
+- Een sessie zonder verzoek gedurende 45 seconden sluit; het team staat dan offline, zoals bij een gesloten socket. Sessies staan alleen in het geheugen. Na een herstart van het object krijgt de client `sid` als fout, opent een nieuwe sessie en stuurt zijn niet bevestigde events opnieuw.
+- Grenzen: 50 frames per POST, body hooguit 256 KB, 300 verzoeken per sessie per minuut (gewone client: minder dan 60), 400 onbevestigde berichten per sessie, 600 nieuwe sessies per IP per 10 minuten (een school deelt één IP). Sessies tellen mee voor het maximum van 140 verbindingen per klas.
+- Opslag: een poll verandert niets aan de klas en schrijft dus nooit een rij. Het budget van 250 rijen per klas blijft gelden (gemeten 169 met 15 teams over long-polling, 176 met 4 evictions; `test/room-poll.test.mjs`).
+- Terug naar WebSocket: de client probeert elke 2 minuten of `/ws?probe=1` weer werkt en stapt dan over.
+
+### Kosten op het gratis plan (15 teams, 45 minuten, alles via long-polling)
+
+Gratis plan (Cloudflare-documentatie, gelezen 11 december 2026): Workers 100.000 verzoeken per dag, Durable Objects 100.000 verzoeken per dag, 13.000 GB-s looptijd per dag (128 MB per object), 100.000 geschreven rijen per dag.
+
+| | per klas | klassen per dag |
+|---|---|---|
+| Verzoeken (gemeten in `test/room-poll.test.mjs`: 15 teams plus de docent) | ongeveer 2.900, dus 2.900 Worker-verzoeken plus 2.900 Durable Object-verzoeken (ongeveer 180 per client) | 100.000 / 2.900 = ongeveer 34 |
+| Looptijd: een openstaand GET-verzoek houdt het object wakker, dus de hele les plus wachtruimte, zo'n 50 minuten | 3.000 s x 0,125 GB = 375 GB-s | 13.000 / 375 = ongeveer 34 |
+| Geschreven rijen | 169 | ongeveer 590 |
+
+Dus: hooguit ongeveer 30 klassen per dag die (deels) via het reservekanaal spelen. Eén team op long-polling houdt het object al wakker; de looptijd telt dan voor de hele klas, de verzoeken per client. Ter vergelijking: met WebSockets slaapt het object tussen berichten (hibernation, pings kosten niets) en is de looptijd een fractie daarvan. Wordt het reservekanaal vaak gebruikt, dan is Workers Paid (5 dollar per maand) de uitweg; dat is een besluit voor Olivier.
 
 ## Lokaal draaien
 
@@ -50,6 +73,8 @@ npm run test:fast  # zonder de workerd-tests
 - `test/storage.test.mjs`: opslagbudget met 15 botteams en 45 minuten (`test/classsim.mjs`), ook met evictions vóór een schrijfbeurt.
 - `test/wedstrijd.test.mjs` en `test/score.test.mjs`: klasmodus, vlaggen, teamnamen en score (`../core/score.js`).
 - `test/padbewaker.test.mjs`: `../../tools/padbewaker.py` op een tijdelijke repo.
+- `test/poll.test.mjs`, `test/room-poll.test.mjs` en de laatste tests in `test/worker.test.mjs`: long-polling op de dev-server, in het nagebootste klasobject (ook de kostenmeting) en in workerd.
+- `test/resultcode.test.mjs`: de lange resultaatcode van de wedstrijd (12 tekens) geeft precies de punten van `../core/score.js`; oude codes van 8 tekens blijven werken.
 
 ## Keuzes voor het gratis plan
 

@@ -12,12 +12,17 @@
        * welcomes, team updates for the teacher and names go out at once: after an eviction before the flush, a team that was
          not stored yet is closed on wake-up (4012) and says hello again.
      The pending flush timer also keeps the object from hibernating while it holds unstored changes.
+   - Long-polling (fase 3, shared.makePollHub): HTTP sessions for networks that block WebSockets. A session is a relay-core conn
+     like a socket; its frames take the same path (handle()), so seq dedup, acks after the store and the flush rules are the
+     same. Sessions live in memory only (an eviction drops them; the client opens a new one). A held GET keeps the object
+     awake (no hibernation while a request is open): see README.md for the free-plan cost. Polls change no class state, so
+     they never write a row.
    - One alarm: hard TTL at creation, moved to "ended + 10 min" when the teacher ends the lesson. The alarm sweeps the class,
      closes the sockets and deletes all storage.
    Nothing here logs frames, keys or team ids. */
 import P from '../core/protocol.js';
 import RC from '../core/relay-core.js';
-import { makeRouter, errorFrame } from './shared.js';
+import { makeRouter, makePollHub, errorFrame } from './shared.js';
 
 export const MAX_SOCKETS = 2 * P.MAX_TEAMS + 20; // per class object: teams may have two tabs, plus teachers
 export const FLUSH_MS = 12000; // 45 minutes of constant changes = 225 rows, plus the immediate state and timer flushes
@@ -38,7 +43,8 @@ function attachment(ws) { try { return ws.deserializeAttachment() || null; } cat
 
 export class Room {
   // cat: {rooms(slug), known(slug), wedstrijd(slug)} from shared.catalogIndex.
-  // opts: {now, setTimer, clearTimer, teamIntervalMs, flushMs} (tests; flushMs also comes from the Worker var FLUSH_MS).
+  // opts: {now, setTimer, clearTimer, teamIntervalMs, flushMs, poll} (tests; flushMs also comes from the Worker var FLUSH_MS;
+  // poll: options for makePollHub, such as holdMs).
   constructor(ctx, cat, opts) {
     opts = opts || {};
     this.ctx = ctx;
@@ -55,7 +61,12 @@ export class Room {
     this.flushT = null;
     this.held = [];             // ack outputs waiting for the flush that stores their frames
     this.table = false;
-    this.route = makeRouter(this.core, (c, text) => this.send(c, text), (c) => this.closeConn(c),
+    this.hub = makePollHub(Object.assign({
+      connect: (p) => this.pollConnect(p), receive: (c, text) => this.handle(c, text), disconnect: (c) => this.route(this.core.disconnect(c)),
+      now: this.now, setTimer: opts.setTimer, clearTimer: opts.clearTimer
+    }, opts.poll || {}));
+    this.route = makeRouter(this.core, (c, text) => (this.hub.has(c) ? this.hub.push(c, text) : this.send(c, text)),
+      (c) => (this.hub.has(c) ? this.hub.close(c) : this.closeConn(c)),
       { now: this.now, setTimer: opts.setTimer, clearTimer: opts.clearTimer, intervalMs: opts.teamIntervalMs });
     const saved = readState(ctx.storage.sql);
     if (saved && this.core.load(saved)) {
@@ -103,7 +114,7 @@ export class Room {
 
   // Accept an upgraded server socket. Returns null, or an error code (no-class, key, team, role) for the caller to send.
   accept(ws, p) {
-    if (this.socks.size >= MAX_SOCKETS) return 'full';
+    if (this.socks.size + this.hub.size() >= MAX_SOCKETS) return 'full';
     const r = this.core.connect(p.code, { role: p.role, key: p.key, team: p.team });
     if (!r.ok) return r.err;
     this.ctx.acceptWebSocket(ws);
@@ -119,11 +130,19 @@ export class Room {
     if (!a || !this.socks.has(a.conn)) { try { ws.close(4012, 'opnieuw'); } catch (e) { /* gone */ } return; }
     this.socks.set(a.conn, ws);
     if (typeof data !== 'string') { try { ws.send(errorFrame('bad-frame')); } catch (e) { /* gone */ } return; }
-    const outs = this.core.receive(a.conn, data);
-    if (!a.hello && outs.some((o) => o.to === a.conn && (o.msg.t === 'welcome' || o.msg.t === 'snapshot'))) {
-      a.hello = true;
-      ws.serializeAttachment(a);
-    }
+    await this.handle(a.conn, data, (outs) => {
+      if (!a.hello && outs.some((o) => o.to === a.conn && (o.msg.t === 'welcome' || o.msg.t === 'snapshot'))) {
+        a.hello = true;
+        ws.serializeAttachment(a);
+      }
+    });
+  }
+
+  // One text frame from a conn (socket or poll session): relay-core, then acks held until the flush that stores them.
+  // seen(outs) (optional) runs before anything is sent.
+  async handle(conn, data, seen) {
+    const outs = this.core.receive(conn, data);
+    if (seen) seen(outs);
     const rest = [];
     for (const o of outs) (o.msg.t === 'ack' ? this.held : rest).push(o);
     if (rest.some((o) => o.msg.t === 'state' || o.msg.t === 'timer' || o.msg.t === 'lesson')) this.flush(); // stored before the reply leaves
@@ -157,6 +176,16 @@ export class Room {
     this.releaseAcks();
   }
 
+  // Long-polling: a new session (same checks and cap as accept()). Returns {conn} or {err}.
+  pollConnect(p) {
+    if (this.socks.size + this.hub.size() >= MAX_SOCKETS) return { err: 'full' };
+    const r = this.core.connect(p.code, { role: p.role, key: p.key, team: p.team });
+    return r.ok ? { conn: r.conn } : { err: r.err };
+  }
+
+  // Long-polling request: method 'GET' | 'POST', query URLSearchParams, text = POST body. Resolves to {status, body}.
+  poll(method, query, text) { return this.hub.request(method, query, text); }
+
   releaseAcks() {
     if (!this.held.length) return;
     const h = this.held;
@@ -186,6 +215,7 @@ export class Room {
       return;
     }
     this.route.stop();
+    this.hub.stop();
     if (this.flushT != null) { this.clearT(this.flushT); this.flushT = null; }
     this.held = [];
     this.savedRev = 0;

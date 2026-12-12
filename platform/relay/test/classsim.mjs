@@ -117,8 +117,65 @@ class SimPupil {
   drop() { if (!this.ws) return; const ws = this.ws; this.ws = null; ws.close(1006, 'weg'); this.sim.room.closed(ws); }
 }
 
+// The same team (or the teacher) over long-polling (fase 3): what core/transport.js does in poll mode. One GET is always
+// waiting (held up to the hub's hold time), every events frame is one POST. Counts every HTTP request (sim.requests).
+class SimPoll {
+  constructor(sim, team, role, key) { this.sim = sim; this.team = team; this.role = role || 'pupil'; this.key = key; this.sid = null; this.since = 0; this.getting = false;
+    this.inbox = []; this.seq = 0; this.queue = new Map(); this.welcome = null; this.acked = 0; this.sentFrames = 0; this.gen = 0; }
+  get online() { return !!this.sid; }
+  q(extra) { return new URLSearchParams(Object.assign({ code: this.sim.code, role: this.role }, this.role === 'teacher' ? { key: this.key } : { team: this.team }, extra || {})); }
+  async req(method, extra, body) {
+    this.sim.requests = (this.sim.requests || 0) + 1;
+    if (method === 'GET') this.sim.gets = (this.sim.gets || 0) + 1;
+    const r = await this.sim.room.poll(method, this.q(extra), body ? JSON.stringify(body) : '');
+    return JSON.parse(r.body);
+  }
+  take(res) {
+    if (!res || res.error) { if (res && res.error === 'sid') this.lost(); return; }
+    for (const x of res.msgs || []) if (x.id > this.since) { this.since = x.id; this.inbox.push(x.m); }
+    if (res.end) this.lost();
+  }
+  lost() { this.sid = null; this.getting = false; this.gen++; }
+  async connect() {
+    this.since = 0;
+    const res = await this.req('POST', {}, { frames: [this.role === 'pupil' ? { t: 'hello', team: this.team, v: 1 } : { t: 'hello', v: 1 }] });
+    if (res.error) throw new Error('connect refused: ' + res.error);
+    this.sid = res.sid;
+    this.take(res);
+    this.loop();
+    await this.pump();
+  }
+  loop() {
+    if (this.getting || !this.sid) return;
+    this.getting = true;
+    const gen = this.gen;
+    this.req('GET', { sid: this.sid, since: this.since }).then((res) => {
+      if (gen !== this.gen) return;
+      this.getting = false;
+      this.take(res);
+      this.loop();
+    });
+  }
+  async pump() {
+    const msgs = this.inbox.splice(0);
+    for (const m of msgs) {
+      if (m.t === 'ack') { if (this.queue.delete(m.seq)) this.acked++; }
+      else if (m.t === 'welcome') { this.welcome = m; for (const f of Array.from(this.queue.values())) await this.raw(f); }
+    }
+  }
+  async raw(f) { if (!this.sid) return; this.sentFrames++; const res = await this.req('POST', { sid: this.sid }, { frames: [f], since: this.since }); this.take(res); }
+  async send(batch) {
+    const f = { t: 'events', seq: ++this.seq, batch };
+    this.queue.set(f.seq, f);
+    await this.raw(f);
+    await this.pump();
+  }
+  drop() { this.lost(); } // the network is gone: the relay closes the session after its TTL
+}
+
 // Run one class. opts: {teams, minutes, lesson, seed, mode, evictAt:[ms from start], dropAt:[{at, team, back}], nameSwitches:[team idx],
-//   floodMs (replace the bot plans by one answer frame every floodMs), teacherActions, room: RoomClass, roomOpts}
+//   floodMs (replace the bot plans by one answer frame every floodMs), teacherActions, room: RoomClass, roomOpts,
+//   poll: true = every team and the teacher use long-polling (SimPoll) instead of sockets}
 // Returns {rows, keys, sim, pupils, expected, persisted, lesson, time}.
 export async function runClass(opts) {
   opts = opts || {};
@@ -137,9 +194,12 @@ export async function runClass(opts) {
   makeRoom();
   const created = await sim.room.createClass({ code: 'ABCDE', lesson: lessonSlug, minutes, mode: opts.mode });
   if (!created.code) throw new Error('create failed: ' + JSON.stringify(created));
-  const teacher = new FakeWs();
-  sim.room.accept(teacher, { code: 'ABCDE', role: 'teacher', key: created.key });
-  await sim.room.message(teacher, JSON.stringify({ t: 'hello', v: 1 }));
+  const teacher = opts.poll ? new SimPoll(sim, null, 'teacher', created.key) : new FakeWs();
+  if (opts.poll) await teacher.connect();
+  else {
+    sim.room.accept(teacher, { code: 'ABCDE', role: 'teacher', key: created.key });
+    await sim.room.message(teacher, JSON.stringify({ t: 'hello', v: 1 }));
+  }
 
   // Plans: bot timelines (seconds) stretched so the slowest team needs most of the lesson.
   const actions = []; // {at (ms from t0), kind, ...}
@@ -149,7 +209,7 @@ export async function runClass(opts) {
   try {
     for (let i = 0; i < nTeams; i++) {
       const id = 'Team' + String(i + 1).padStart(6, '0');
-      const p = new SimPupil(sim, id);
+      const p = opts.poll ? new SimPoll(sim, id) : new SimPupil(sim, id);
       pupils.push(p);
       const joinAt = 20000 + i * 4000 + Math.floor(rand() * 3000);
       actions.push({ at: joinAt, kind: 'join', p });
@@ -190,17 +250,23 @@ export async function runClass(opts) {
     if (a.kind === 'join') { if (!a.p.online) await a.p.connect(); }
     else if (a.kind === 'drop') a.p.drop();
     else if (a.kind === 'events') await a.p.send(a.batch); else if (a.kind === 'name') { if (a.p.online) await sim.room.message(a.p.ws, JSON.stringify({ t: 'name', i: a.i })); }
-    else if (a.kind === 'teacher') await sim.room.message(teacherWs, JSON.stringify(a.msg));
+    else if (a.kind === 'teacher') {
+      if (opts.poll) { if (!teacherWs.online) await teacherWs.connect(); await teacherWs.raw(a.msg); teacherWs.inbox.length = 0; }
+      else await sim.room.message(teacherWs, JSON.stringify(a.msg));
+    }
     else if (a.kind === 'evict') {
       // A runtime reset: the instance and its timers are gone, every socket is disconnected. Clients come back after a backoff.
       if (sim.room.core.rev('ABCDE') !== sim.room.savedRev) sim.dirtyEvictions = (sim.dirtyEvictions || 0) + 1; // unstored changes lost
       sim.timers.drop();
       for (const w of ctx.getWebSockets()) w.close(1012, 'reset');
-      for (const p of pupils) if (p.ws) p.ws = null;
+      for (const p of pupils) { if (p.ws) p.ws = null; if (p.lost) p.lost(); }
       makeRoom();
-      teacherWs = new FakeWs();
-      sim.room.accept(teacherWs, { code: 'ABCDE', role: 'teacher', key: created.key });
-      await sim.room.message(teacherWs, JSON.stringify({ t: 'hello', v: 1 }));
+      if (opts.poll) { teacherWs.lost(); await teacherWs.connect(); }
+      else {
+        teacherWs = new FakeWs();
+        sim.room.accept(teacherWs, { code: 'ABCDE', role: 'teacher', key: created.key });
+        await sim.room.message(teacherWs, JSON.stringify({ t: 'hello', v: 1 }));
+      }
       let k = 0;
       for (const p of pupils) if (p.welcome) actions.push({ at: a.at + 1000 + (k++ % 5) * 700, kind: 'join', p });
       actions.sort((x, y) => x.at - y.at);
@@ -209,8 +275,11 @@ export async function runClass(opts) {
   }
   // Everybody online again, then let pending flushes run.
   for (const p of pupils) if (!p.online && p.welcome) await p.connect();
+  sim.lessonEnd = time.clock.t - t0;
+  sim.requestsAtEnd = sim.requests || 0;
   await time.advance(time.clock.t + 60000);
   for (const p of pupils) await p.pump();
+  if (opts.poll) { for (const p of pupils) p.lost(); teacherWs.lost(); }
 
   const saved = readState(ctx.storage.sql);
   const core = RC.create({ rooms: CAT.rooms, known: CAT.known, wedstrijd: CAT.wedstrijd, now: () => time.clock.t });

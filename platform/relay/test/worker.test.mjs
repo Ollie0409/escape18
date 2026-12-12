@@ -4,7 +4,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { classScenario, httpScenario, createClass, client, pupil, teacher, ev, ORIGIN } from './helpers.mjs';
+import { classScenario, httpScenario, createClass, client, pupil, pollClient, teacher, ev, ORIGIN } from './helpers.mjs';
 
 const CONFIG = fileURLToPath(new URL('../wrangler.toml', import.meta.url));
 let W = null, httpBase = '', wsBase = '', why = '';
@@ -16,7 +16,7 @@ else {
     W = await unstable_startWorker({
       config: CONFIG,
       // FLUSH_MS low: acks wait for the store (room.js), and the shared scenario expects them within seconds.
-      bindings: { JURISDICTION: { type: 'plain_text', value: '' }, FLUSH_MS: { type: 'plain_text', value: '50' } },
+      bindings: { JURISDICTION: { type: 'plain_text', value: '' }, FLUSH_MS: { type: 'plain_text', value: '50' }, POLL_HOLD_MS: { type: 'plain_text', value: '1500' } },
       dev: { server: { hostname: '127.0.0.1', port: 0 }, inspector: false, logLevel: 'error', persist: false }
     });
     await W.ready;
@@ -123,4 +123,46 @@ test('worker: wedstrijd mode through the Durable Object (flag check, names, acks
   const up = await T.take((m) => m.t === 'team' && m.team.answers.n === 1);
   assert.equal(up.team.label, 'De Loonleeuwen');
   await Promise.all([T.close(), p.close()]);
+});
+
+test('worker: class flow over long-polling through the Durable Object (acks after the store)', { skip }, async () => {
+  await classScenario(httpBase, wsBase, { poll: true, pongHasNow: true });
+});
+
+test('worker: relay check probes (socket and polling) never need a class; poll refusals at the Worker', { skip }, async () => {
+  const c = client(wsBase, { probe: '1' });
+  assert.deepEqual(await c.take('pong'), { t: 'pong' });
+  await c.closed;
+  const pr = await fetch(httpBase + '/api/poll?probe=1', { headers: { Origin: ORIGIN } });
+  assert.deepEqual(await pr.json(), { ok: true });
+  assert.equal(pr.headers.get('access-control-allow-origin'), ORIGIN);
+  assert.equal((await fetch(httpBase + '/api/poll?probe=1', { headers: { Origin: 'https://evil.example' } })).status, 403);
+  for (const [q, code] of [
+    [{ code: 'A2345', role: 'pupil', team: 'TeamAAAA01' }, 'no-class'],
+    [{ code: 'ABCDE', role: 'boss', team: 'TeamAAAA01' }, 'role'],
+    [{ code: 'ABCDE', role: 'pupil', team: 'x' }, 'team'],
+    [{ code: 'ABCDE', role: 'teacher', key: 'short' }, 'key']
+  ]) {
+    const p = pollClient(httpBase, q);
+    assert.equal((await p.take('error')).code, code);
+    await p.closed;
+  }
+});
+
+test('worker: a pupil over polling and a teacher on a socket in one class; held GET wakes on the teacher\'s state', { skip }, async () => {
+  const { json } = await createClass(httpBase);
+  const T = await teacher(wsBase, json.code, json.key);
+  const p = await pupil((q) => pollClient(httpBase, q), json.code, 'TeamPOLL01');
+  assert.equal(p.welcome.t, 'welcome');
+  await T.take((m) => m.t === 'team' && m.team.team === 'TeamPOLL01');
+  const t0 = Date.now();
+  T.send({ t: 'state', state: 'running' });
+  assert.equal((await p.take('state')).state, 'running');
+  assert.ok(Date.now() - t0 < 1000, 'state after ' + (Date.now() - t0) + ' ms');
+  p.send({ t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, json.code)] });
+  assert.equal((await p.take('ack')).seq, 1);
+  assert.deepEqual((await T.take((m) => m.t === 'team' && m.team.roomsDone.length)).team.roomsDone, ['brief']);
+  await p.close();
+  assert.equal((await T.take((m) => m.t === 'team' && !m.team.online)).team.online, false);
+  await T.close();
 });

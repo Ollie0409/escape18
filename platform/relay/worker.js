@@ -4,6 +4,9 @@
      wedstrijd: true in the catalog (else 400 {error: 'wedstrijd'}); a mode other than 'les' or 'wedstrijd' gives 400 {error: 'mode'}. The Worker picks a free class code; the code is the
      Durable Object's name, so every socket of a class reaches the same object.
    - GET /ws?code=..&role=teacher&key=..  or  /ws?code=..&role=pupil&team=..  -> WebSocket, forwarded to the class object.
+   - GET /ws?probe=1 -> a WebSocket that gets one {"t":"pong"} and closes: the relay check on the teacher screen. No class object.
+   - POST|GET /api/poll?code=..&role=..&key=..|team=.. -> long-polling with the same frames (shared.js makePollHub), forwarded to the
+     class object. GET /api/poll?probe=1 -> {ok: true} without a class object. New sessions are rate limited per IP.
    - GET /health -> "ok" (for an ICT check before a lesson).
    POST /api/class is rate limited per IP and globally (best-effort, in memory per isolate; see limiters()) and capped at MAX_BODY bytes.
    CORS and the WebSocket Origin check use ALLOWED_ORIGINS (wrangler.toml). Nothing is logged: no frames, keys, team ids or IPs.
@@ -13,7 +16,8 @@ import { DurableObject } from 'cloudflare:workers';
 import P from '../core/protocol.js';
 import catalog from '../catalog.json' with { type: 'json' };
 import { Room } from './room.js';
-import { catalogIndex, corsHeaders, errorFrame, jsonHeaders, makeRateLimiter, MAX_BODY, CREATE_LIMIT, CREATE_WINDOW_MS, CREATE_GLOBAL, CREATE_GLOBAL_WINDOW_MS, originAllowed, originList, parseCreateBody, wsParams } from './shared.js';
+import { catalogIndex, corsHeaders, errorFrame, jsonHeaders, makeRateLimiter, MAX_BODY, CREATE_LIMIT, CREATE_WINDOW_MS, CREATE_GLOBAL, CREATE_GLOBAL_WINDOW_MS, originAllowed, originList, parseCreateBody, wsParams,
+  readBodyCapped, POLL_BODY_MAX, POLL_OPEN_LIMIT, POLL_OPEN_WINDOW_MS } from './shared.js';
 
 // Lessons known to this deployment (bundled at deploy time: redeploy after adding a lesson to platform/catalog.json).
 const CAT = catalogIndex(catalog);
@@ -36,28 +40,22 @@ function refuseSocket(code) {
 }
 
 // Body as text, never reading more than MAX_BODY bytes (Content-Length can be absent or a lie). null when over the limit.
-async function readBody(req) {
-  if (Number(req.headers.get('Content-Length') || 0) > MAX_BODY) return null;
-  if (!req.body) return '';
-  const reader = req.body.getReader(), chunks = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > MAX_BODY) { try { await reader.cancel(); } catch (e) { /* ignore */ } return null; }
-    chunks.push(value);
-  }
-  const all = new Uint8Array(size);
-  let at = 0;
-  for (const c of chunks) { all.set(c, at); at += c.byteLength; }
-  return new TextDecoder().decode(all);
+function readBody(req) { return readBodyCapped(req, MAX_BODY); }
+
+// The relay check (teacher screen): a socket that answers one pong and closes. Never reaches a class object.
+function probeSocket() {
+  const pair = new WebSocketPair();
+  const [client, server] = Object.values(pair);
+  server.accept();
+  server.send('{"t":"pong"}');
+  server.close(1000, 'check');
+  return new Response(null, { status: 101, webSocket: client });
 }
 
 // Rate limits for POST /api/class. Best-effort: counters live in this isolate's memory only (a new isolate starts at zero, and
 // several isolates each count separately), keyed by the client IP that Cloudflare puts in CF-Connecting-IP. IPs are never stored,
 // logged or sent anywhere. The real protection against a flood is the Cloudflare account's own limits and the free-plan quota.
-let perIp = null, global = null, limitsFor = null;
+let perIp = null, global = null, limitsFor = null, pollOpens = null;
 function limiters(env) {
   const n = Number(env.CREATE_LIMIT);
   const lim = n > 0 ? n : CREATE_LIMIT;
@@ -66,7 +64,11 @@ function limiters(env) {
     perIp = makeRateLimiter({ limit: lim, windowMs: CREATE_WINDOW_MS });
     global = makeRateLimiter({ limit: CREATE_GLOBAL, windowMs: CREATE_GLOBAL_WINDOW_MS, maxKeys: 1 });
   }
-  return { perIp, global };
+  if (!pollOpens) {
+    const m = Number(env.POLL_OPEN_LIMIT);
+    pollOpens = makeRateLimiter({ limit: m > 0 ? m : POLL_OPEN_LIMIT, windowMs: POLL_OPEN_WINDOW_MS });
+  }
+  return { perIp, global, pollOpens };
 }
 
 async function createClass(req, env, origin, allowed) {
@@ -95,6 +97,7 @@ async function createClass(req, env, origin, allowed) {
 function openSocket(req, env, url, origin, allowed) {
   if (!isUpgrade(req)) return text('Expected WebSocket', 426);
   if (origin && !originAllowed(origin, allowed)) return text('Forbidden', 403);
+  if (url.searchParams.get('probe') === '1') return probeSocket();
   const p = wsParams(url.searchParams);
   // Cheap checks here, so a bad link never wakes (or creates) a Durable Object.
   if (!P.isClassCode(p.code)) return refuseSocket('no-class');
@@ -104,6 +107,28 @@ function openSocket(req, env, url, origin, allowed) {
   return stubFor(env, p.code).fetch(req);
 }
 
+// Long-polling. Same origin rule as the socket (a page origin must be allowed; no Origin = not a browser, code and key still
+// needed), the same cheap checks before a class object is reached, then the class object answers (ClassRoom.fetch).
+async function poll(req, env, url, origin, allowed) {
+  if (origin && !originAllowed(origin, allowed)) return text('Forbidden', 403);
+  const cors = origin ? corsHeaders(origin, 'GET, POST, OPTIONS') : {};
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  if (req.method !== 'GET' && req.method !== 'POST') return text('Method not allowed', 405, Object.assign({ Allow: 'GET, POST, OPTIONS' }, cors));
+  if (req.method === 'GET' && url.searchParams.get('probe') === '1') return json({ ok: true }, 200, cors);
+  const p = wsParams(url.searchParams);
+  if (!P.isClassCode(p.code)) return json({ error: 'no-class' }, 200, cors);
+  if (p.role !== 'teacher' && p.role !== 'pupil') return json({ error: 'role' }, 200, cors);
+  if (p.role === 'pupil' && !P.TEAM_RE.test(p.team)) return json({ error: 'team' }, 200, cors);
+  if (p.role === 'teacher' && !P.KEY_RE.test(p.key)) return json({ error: 'key' }, 200, cors);
+  if (req.method === 'POST' && !url.searchParams.get('sid')) {
+    const wait = limiters(env).pollOpens(req.headers.get('CF-Connecting-IP') || 'unknown');
+    if (wait) return json({ error: 'rate' }, 429, Object.assign({ 'Retry-After': String(wait) }, cors));
+  }
+  let r;
+  try { r = await stubFor(env, p.code).fetch(req); } catch (e) { return json({ error: 'relay' }, 503, cors); }
+  return new Response(r.body, { status: r.status, headers: jsonHeaders(cors) });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -111,6 +136,7 @@ export default {
     const allowed = originList(env.ALLOWED_ORIGINS);
     if (url.pathname === '/api/class') return createClass(req, env, origin, allowed);
     if (url.pathname === '/ws') return openSocket(req, env, url, origin, allowed);
+    if (url.pathname === '/api/poll') return poll(req, env, url, origin, allowed);
     if (url.pathname === '/health') return text('ok', 200, originAllowed(origin, allowed) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {});
     return text('Not found', 404);
   }
@@ -121,14 +147,23 @@ export class ClassRoom extends DurableObject {
     super(ctx, env);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('{"t":"ping"}', '{"t":"pong"}'));
     // FLUSH_MS (optional var, ms): how often a class with changes is stored; default room.FLUSH_MS. Tests set it low.
-    this.room = new Room(ctx, CAT, { flushMs: env.FLUSH_MS });
+    // POLL_HOLD_MS (optional var, ms): how long a GET /api/poll waits; default shared.POLL_HOLD_MS. Tests set it low.
+    const hold = Number(env.POLL_HOLD_MS);
+    this.room = new Room(ctx, CAT, { flushMs: env.FLUSH_MS, poll: hold > 0 ? { holdMs: hold } : undefined });
   }
 
   // RPC from the Worker.
   createClass(args) { return this.room.createClass(args); }
 
   async fetch(req) {
-    if (!isUpgrade(req)) return text('Expected WebSocket', 426);
+    if (!isUpgrade(req)) {
+      const url = new URL(req.url);
+      if (url.pathname !== '/api/poll') return text('Expected WebSocket', 426);
+      let body = '';
+      if (req.method === 'POST') { body = await readBodyCapped(req, POLL_BODY_MAX); if (body === null) return json({ error: 'bad-frame' }, 413); }
+      const r = await this.room.poll(req.method, url.searchParams, body);
+      return new Response(r.body, { status: r.status, headers: jsonHeaders() });
+    }
     const p = wsParams(new URL(req.url).searchParams);
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);

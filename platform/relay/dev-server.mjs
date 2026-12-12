@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Escape 18 relay for local play and tests: Node + `ws`, around the same core/relay-core.js as worker.js.
-   Same routes as the Worker: POST /api/class, GET /ws?code=..&role=..&key=..|team=.., GET /health.
+   Same routes as the Worker: POST /api/class, GET /ws?code=..&role=..&key=..|team=.. (and ?probe=1), POST|GET /api/poll
+   (long-polling, shared.js makePollHub), GET /health.
    With static files on (default) it also serves the repo root, so http://localhost:8787/platform/docent/ works; the served
    platform/core/config.js gets relay = 'ws://<this host>' (in memory only, the file on disk is not changed).
    Classes live in memory: a restart forgets them. Nothing is logged except the start-up line.
@@ -12,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import P from '../core/protocol.js';
 import RC from '../core/relay-core.js';
-import { DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, jsonHeaders, makeRouter, MAX_BODY, originAllowed, originList, parseCreateBody, wsParams } from './shared.js';
+import { DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, jsonHeaders, makePollHub, makeRouter, MAX_BODY, originAllowed, originList, parseCreateBody, POLL_BODY_MAX, wsParams } from './shared.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(HERE, '..', '..');
@@ -49,10 +50,11 @@ function send(res, status, body, headers) {
   res.end(body);
 }
 
-function readBody(req) {
+function readBody(req, max) {
+  max = max || MAX_BODY;
   return new Promise((resolve) => {
     let size = 0, chunks = [], over = false;
-    req.on('data', (c) => { size += c.length; if (size > MAX_BODY) over = true; else chunks.push(c); });
+    req.on('data', (c) => { size += c.length; if (size > max) over = true; else chunks.push(c); });
     req.on('end', () => resolve(over ? null : Buffer.concat(chunks).toString('utf8')));
     req.on('error', () => resolve(null));
   });
@@ -84,7 +86,7 @@ function serveStatic(req, res, url, root, relayUrl) {
   fs.createReadStream(file).pipe(res);
 }
 
-// Start a relay. Resolves to {url, wsUrl, port, core, close()}.
+// Start a relay. Resolves to {url, wsUrl, port, core, hub, close()}. opts.poll: options for makePollHub (tests: holdMs, ttlMs).
 export function startDevServer(opts) {
   opts = opts || {};
   const root = path.resolve(opts.root || REPO_ROOT);
@@ -92,10 +94,31 @@ export function startDevServer(opts) {
   const allowed = originList(opts.origins);
   const core = RC.create({ rooms: cat.rooms, known: cat.known, wedstrijd: cat.wedstrijd, now: opts.now });
   const socks = new Map(); // conn -> ws
+  const hub = makePollHub(Object.assign({
+    connect: (p) => { const r = core.connect(p.code, { role: p.role, key: p.key, team: p.team }); return r.ok ? { conn: r.conn } : { err: r.err }; },
+    receive: (c, text) => route(core.receive(c, text)),
+    disconnect: (c) => route(core.disconnect(c)),
+    now: opts.now
+  }, opts.poll || {}));
   const route = makeRouter(core,
-    (c, text) => { const ws = socks.get(c); if (ws && ws.readyState === 1) ws.send(text); },
-    (c) => { const ws = socks.get(c); socks.delete(c); if (ws) ws.close(1000, 'einde'); },
+    (c, text) => { if (hub.has(c)) { hub.push(c, text); return; } const ws = socks.get(c); if (ws && ws.readyState === 1) ws.send(text); },
+    (c) => { if (hub.has(c)) { hub.close(c); return; } const ws = socks.get(c); socks.delete(c); if (ws) ws.close(1000, 'einde'); },
     { intervalMs: opts.teamIntervalMs });
+  let pollBlocked = false; // tests: stop answering /api/poll (as if a proxy drops it), see setPoll()
+
+  async function onPoll(req, res, url, origin) {
+    if (pollBlocked) { req.socket.destroy(); return; }
+    if (origin && !originAllowed(origin, allowed)) return send(res, 403, 'Forbidden');
+    const cors = origin ? corsHeaders(origin, 'GET, POST, OPTIONS') : {};
+    if (req.method === 'OPTIONS') return send(res, 204, '', cors);
+    if (req.method !== 'GET' && req.method !== 'POST') return send(res, 405, 'Method not allowed', Object.assign({ Allow: 'GET, POST, OPTIONS' }, cors));
+    let text = '';
+    if (req.method === 'POST') { text = await readBody(req, POLL_BODY_MAX); if (text === null) return send(res, 413, JSON.stringify({ error: 'bad-frame' }), jsonHeaders(cors)); }
+    let gone = false;
+    res.on('close', () => { gone = true; });
+    const r = await hub.request(req.method, url.searchParams, text);
+    if (!gone) send(res, r.status, r.body, jsonHeaders(cors));
+  }
   const staticOn = opts.static !== false;
 
   async function onCreate(req, res, origin) {
@@ -114,6 +137,7 @@ export function startDevServer(opts) {
     const url = new URL(req.url, 'http://localhost');
     const origin = req.headers.origin || '';
     if (url.pathname === '/api/class') { onCreate(req, res, origin); return; }
+    if (url.pathname === '/api/poll') { onPoll(req, res, url, origin); return; }
     if (url.pathname === '/health') return send(res, 200, 'ok', originAllowed(origin, allowed) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {});
     if (url.pathname === '/ws') return send(res, 426, 'Expected WebSocket');
     if (!staticOn) return send(res, 404, 'Not found');
@@ -129,6 +153,7 @@ export function startDevServer(opts) {
       socket.end('HTTP/1.1 ' + (url.pathname !== '/ws' ? '404 Not Found' : '403 Forbidden') + '\r\nConnection: close\r\n\r\n');
       return;
     }
+    if (url.searchParams.get('probe') === '1') { wss.handleUpgrade(req, socket, head, (ws) => { ws.send('{"t":"pong"}'); ws.close(1000, 'check'); }); return; }
     wss.handleUpgrade(req, socket, head, (ws) => onSocket(ws, wsParams(url.searchParams)));
   });
 
@@ -145,7 +170,7 @@ export function startDevServer(opts) {
     ws.on('error', () => { /* close follows */ });
   }
 
-  const sweepT = setInterval(() => route(core.sweep()), opts.sweepMs || 30000);
+  const sweepT = setInterval(() => { route(core.sweep()); hub.sweep(); }, opts.sweepMs || 30000);
   sweepT.unref();
 
   return new Promise((resolve, reject) => {
@@ -154,11 +179,13 @@ export function startDevServer(opts) {
       const a = server.address();
       const hostName = a.family === 'IPv6' ? '[' + a.address + ']' : a.address;
       resolve({
-        port: a.port, url: 'http://' + hostName + ':' + a.port, wsUrl: 'ws://' + hostName + ':' + a.port, core,
+        port: a.port, url: 'http://' + hostName + ':' + a.port, wsUrl: 'ws://' + hostName + ':' + a.port, core, hub,
+        setPoll: (on) => { pollBlocked = !on; },
         sweep: () => route(core.sweep()),
         close: () => new Promise((done) => {
           clearInterval(sweepT);
           route.stop();
+          hub.stop();
           for (const ws of wss.clients) ws.terminate();
           wss.close();
           server.close(() => done());
