@@ -255,10 +255,22 @@
     saveTrack();
     if (ev.type === 'end') onLessonEnd();
   }
+  // Fields for the result code. In a wedstrijd (fase 3) the long code also carries the counts that core/score.js scores and the
+  // team name index, so the teacher can type it in and the board shows exactly the points this page shows.
   function resultFields() {
     var meta = lessonMeta(P.lesson) || {};
     var a = T.answers;
     var minutes = T.finished && T.sec ? Math.round(T.sec / 60) : (T.t0 ? Math.round((Date.now() - T.t0) / 60000) : 0);
+    if (P.contest && Score && T.sc) {
+      var sc = Score.score(T.sc, meta && Array.isArray(meta.rooms) ? meta.rooms : null);
+      return {
+        slug: P.lesson, roomsDone: sc.roomsDone, roomsTotal: roomIds(P.lesson).length || sc.roomsDone,
+        firstRightPct: a.n ? Math.round(100 * a.firstRight / a.n) : 0, hints: a.hints,
+        pre: T.pre ? T.pre.score : null, post: T.post ? T.post.score : null,
+        checkMax: (T.pre && T.pre.max) || (T.post && T.post.max) || meta.checkMax || 4,
+        minutes: minutes, finished: sc.finished, score: { firstRight: sc.firstRight, firstHint: sc.firstHint }, name: P.nameI
+      };
+    }
     return {
       slug: P.lesson,
       roomsDone: T.roomsDone.length,
@@ -337,6 +349,7 @@
   function onName(m) {
     if (typeof m.i !== 'number') return;
     P.nameI = m.i; if (m.label) P.label = m.label;
+    ss('e18p.name.' + P.code, String(P.nameI));
     if (typeof m.left === 'number') P.left = m.left;
     if (P.taken.indexOf(m.i) < 0) P.taken.push(m.i);
     $('name-msg').textContent = 'Jullie heten nu ' + P.label + '.';
@@ -468,6 +481,11 @@
     }
     var known = ss('e18p.lesson.' + P.code);
     if (known && !P.lesson) P.lesson = known;
+    if (ss('e18p.contest.' + P.code) === '1') {
+      P.contest = true;
+      var nm = parseInt(ss('e18p.name.' + P.code) || '', 10);
+      P.nameI = isFinite(nm) && nm >= 0 ? nm : null;
+    }
     if (P.lesson) loadTrack(); // events may arrive before the welcome after a reload
     $('wait-code').textContent = 'Klas ' + P.code;
     screen('s-wait');
@@ -532,8 +550,11 @@
     var cls = m.cls || {};
     P.research = !!(m.research || m.r || cls.research || cls.r);
     P.contest = (m.mode || cls.mode) === 'wedstrijd';
+    // Kept for this tab, so a reload while the relay is gone still gives the long wedstrijd result code.
+    ss('e18p.contest.' + P.code, P.contest ? '1' : '0');
     if (P.contest) {
       P.nameI = typeof m.name === 'number' ? m.name : null;
+      ss('e18p.name.' + P.code, P.nameI == null ? '' : String(P.nameI));
       P.taken = Array.isArray(m.taken) ? m.taken.filter(function (x) { return typeof x === 'number'; }) : [];
       P.left = typeof m.left === 'number' ? m.left : 0;
       // A pupil with empty session storage (new tab, app restart) takes over what the relay has scored, so the points match the board.
@@ -652,6 +673,12 @@
     }
     renderTimer(true);
   }
+  // "Tijd is om" without a connection to the relay: the board cannot get the points, so offer the result code.
+  function renderTimeCode() {
+    var noRelay = P.lostClass || !P.online;
+    show($('btn-time-code'), !!(P.timeUp && noRelay));
+    $('time-text').textContent = P.timeUp && noRelay ? 'Geen verbinding met het bord. Laat je docent jullie resultaatcode zien.' : 'Kijk naar het bord voor de stand.';
+  }
   function syncInert() { $('lesson').inert = !!(P.paused || P.timeUp); }
   // Wedstrijd: when the class timer reaches 0 the lesson is covered ("Tijd is om", own points) until the teacher adds time
   // or ends the class. The lesson engine itself is not touched.
@@ -660,6 +687,7 @@
     P.timeUp = on;
     show($('o-time'), on);
     syncInert();
+    renderTimeCode();
     if (on) {
       renderPoints();
       try { $('h-time').focus({ preventScroll: true }); } catch (e) { $('h-time').focus(); }
@@ -722,8 +750,10 @@
       conn.className = 'badge bar-conn ' + (on ? 'ok' : 'warn');
       conn.innerHTML = on ? ICON.online + '<span>online</span>'
         : ICON.offline + (P.lostClass ? '<span>geen klas</span>' : '<span>offline<span class="bar-more">, wordt bewaard</span></span>');
-      show($('bar-done'), P.lostClass);
+      // Wedstrijd without a relay (fase 3): the team can show its result code at any time; the teacher types it in.
+      show($('bar-done'), P.lostClass || (P.contest && P.everOnline && !P.online));
     }
+    renderTimeCode();
     renderPoints();
     renderTimer(true);
   }
@@ -770,6 +800,7 @@
   $('btn-retry-slow').addEventListener('click', function () { location.reload(); });
   $('btn-retry').addEventListener('click', function () { location.reload(); });
   $('bar-done').addEventListener('click', function () { openEnd('done'); });
+  $('btn-time-code').addEventListener('click', function () { openEnd('done'); });
   $('btn-show-code').addEventListener('click', function () { showCode(); try { $('end-code').focus(); } catch (e) { /* ignore */ } });
   $('btn-end-close').addEventListener('click', closeEnd);
   $('name-list').addEventListener('click', function (e) {
@@ -807,5 +838,6 @@
 
   // Test hook (no data leaves the page).
   window.E18P_Pupil = { state: function () { return { mode: P.mode, code: P.code, team: P.team, n: P.n, label: P.label, state: P.state, lesson: P.lesson, online: P.online, paused: P.paused,
-    contest: P.contest, name: P.nameI, left: P.left, timeUp: P.timeUp, points: points(), track: T }; }, resultCode: resultCode };
+    contest: P.contest, name: P.nameI, left: P.left, timeUp: P.timeUp, points: points(), track: T,
+    via: P.conn && typeof P.conn.via === 'function' ? P.conn.via() : null }; }, resultCode: resultCode };
 })();
