@@ -20,6 +20,8 @@
   <div id="bar" class="bar" hidden>
     <span id="bar-team" class="bar-team"><span id="bar-swatch" class="bar-swatch" aria-hidden="true"></span><span id="bar-team-txt" class="bar-team-txt"></span></span>
     <span id="bar-pts" class="bar-pts" hidden><b id="bar-pts-n">0</b><span class="bar-pts-w"> punten</span><span class="sr bar-pts-sr"> punten</span></span>
+    <span id="bar-care" class="bar-pts bar-care" hidden><span class="bar-pts-w">zorgscore </span><span class="sr bar-pts-sr">zorgscore </span><b id="bar-care-n">0</b></span>
+    <span id="bar-goal" class="bar-goal" hidden><span class="bar-goal-w">Klasdoel: </span><span class="sr bar-goal-sr">Klasdoel: </span><b id="bar-goal-n"></b><span> kamers</span></span>
     <span id="bar-timer" class="bar-timer" role="timer" aria-label="Lestijd" hidden><span id="bar-timer-icon" class="bar-timer-icon" aria-hidden="true"></span><span id="bar-timer-txt">--:--</span><span id="bar-timer-sr" class="sr"></span></span>
     <span id="bar-conn" class="badge bar-conn" hidden></span>
     <button id="bar-done" class="btn small bar-done" type="button" hidden>Klaar, toon mijn code</button>
@@ -57,15 +59,6 @@
         <p id="wait-lesson" class="muted"></p>
       </div>
       <p id="wait-status" class="wait-status" role="status"></p>
-      <!-- Wedstrijd lobby: pick another free name from the fixed list (only an index goes to the relay) -->
-      <details id="name-pick" class="card namepick" hidden>
-        <summary>Andere naam kiezen</summary>
-        <div class="stack">
-          <p id="name-left" class="small muted"></p>
-          <p id="name-msg" class="name-msg" role="status"></p>
-          <ul id="name-list" class="namelist" aria-label="Vrije namen"></ul>
-        </div>
-      </details>
       <div id="wait-slow" class="note warn stack" hidden>
         <p><b>Er komt geen verbinding.</b> Misschien blokkeert het schoolnetwerk de verbinding, of is je docent nog niet gestart.</p>
         <div class="row">
@@ -147,10 +140,10 @@
 
 <script src="../core/config.js" defer></script>
 <script src="../core/protocol.js" defer></script>
+<script src="../core/score.js" defer></script>
 <script src="../core/relay-core.js" defer></script>
 <script src="../core/transport.js" defer></script>
 <script src="../core/resultcode.js" defer></script>
-<script src="../core/score.js" defer></script>
 <script src="../core/catalog.js" defer></script>
 <script src="app.js" defer></script>
 </body>

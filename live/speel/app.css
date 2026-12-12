@@ -89,24 +89,18 @@ body.is-playing .main{flex:1 1 auto;min-height:0;display:flex;flex-direction:col
 .code-instr{font-size:20px}
 .result-code{font-size:clamp(34px,11vw,56px)!important;letter-spacing:.12em!important;padding:.25em .2em .25em .32em!important;user-select:all}
 
-/* ---------- wedstrijd: name choice, own points, time is up ---------- */
-.namepick{padding:0;gap:0}
-.namepick>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:10px 18px;font-weight:700;color:var(--teal)}
-.namepick[open]>summary{border-bottom:1px solid var(--line)}
-.namepick>.stack{padding:12px 18px 18px}
-.name-msg{font-weight:700}
-.name-msg:empty{display:none}
-.namelist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
-.name-opt{width:100%;justify-content:space-between;text-align:left;font-size:16px}
-.name-opt:disabled{opacity:1;color:var(--muted);border-style:dashed;cursor:not-allowed}
-.name-opt.is-own{border:2px solid var(--teal);border-style:solid;color:var(--ink);background:var(--teal-soft)}
-.name-tag{font-size:13px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:0 8px;white-space:nowrap}
+/* ---------- wedstrijd: own points, care score, class goal, time is up ---------- */
 .bar-pts{display:inline-flex;align-items:baseline;gap:0;flex:none;padding:3px 8px;border-radius:var(--radius-s);background:var(--teal-soft);border:1.5px solid var(--teal);font-weight:700}
 .bar-pts b{font:800 16px/1 var(--mono);font-variant-numeric:tabular-nums}
 .bar-pts-sr{display:none}
+.bar-care{background:var(--sunk);border-color:var(--ink)}
+/* PLAN v3 SP2: the class goal in the bar (text, no bar graphic: the numbers carry it) */
+.bar-goal{display:inline-flex;align-items:baseline;gap:0;flex:none;padding:3px 8px;border-radius:var(--radius-s);background:var(--panel);border:1.5px solid var(--line);font-weight:700}
+.bar-goal b{font:800 16px/1 var(--mono);font-variant-numeric:tabular-nums}
+.bar-goal-sr{display:none}
 .ov-pts{font:800 clamp(24px,7vw,34px)/1.15 var(--display)}
 .ov-pts[hidden]{display:none}
-@media (max-width:520px){ .bar-pts-w{display:none} .bar-pts-sr{display:inline} .is-contest .bar-team-txt{max-width:40vw} }
+@media (max-width:520px){ .bar-pts-w,.bar-goal-w{display:none} .bar-pts-sr,.bar-goal-sr{display:inline} .is-contest .bar-team-txt{max-width:40vw} }
 
 /* ---------- landing ---------- */
 .landing .hero{display:flex;flex-direction:column;gap:10px}

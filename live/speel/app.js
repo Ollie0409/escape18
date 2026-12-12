@@ -158,8 +158,9 @@
     conn: null, online: false, welcomed: false, everOnline: false,
     loaded: '',              // slug currently loaded in the iframe
     catalog: null, slowTimer: 0, seq: 0, outbox: [], lostClass: false,
-    // Wedstrijdmodus (class mode 'wedstrijd'): own name index, names taken by other teams, name switches left, time is up.
-    contest: false, nameI: null, taken: [], left: 0, timeUp: false
+    // Wedstrijdmodus (class mode 'wedstrijd'): own name index, time is up, game form (klasdoel or race) and the class goal
+    // ({open, goal} from the relay). PLAN v3 LE3: name, room, own points, in the race also the own care score, the class goal.
+    contest: false, nameI: null, timeUp: false, vorm: 'klasdoel', doel: null
   };
   var Score = window.E18P_Score || null;
   var T = null; // progress tracker (same mapping as SPEC TeamState)
@@ -274,7 +275,7 @@
         // No check scores in the wedstrijd code: they never count and the teacher view drops them there (compliancetoets fase 4a).
         pre: null, post: null,
         checkMax: (T.pre && T.pre.max) || (T.post && T.post.max) || meta.checkMax || 4,
-        minutes: minutes, finished: sc.finished, score: { firstRight: sc.firstRight, firstHint: sc.firstHint }, name: P.nameI
+        minutes: minutes, finished: sc.finished, score: { n30: sc.n30, n15: sc.n15, n0: sc.n0 }, name: P.nameI
       };
     }
     return {
@@ -300,25 +301,31 @@
   }
 
   // ---------- wedstrijd: own points and team name ----------
-  function points() {
-    if (!Score || !T || !T.sc) return 0;
+  function ownScore() {
+    if (!Score || !T || !T.sc) return null;
     var m = lessonMeta(P.lesson);
-    return Score.score(T.sc, m && Array.isArray(m.rooms) ? m.rooms : null).points;
+    return Score.score(T.sc, m && Array.isArray(m.rooms) ? m.rooms : null);
   }
+  function points() { var s = ownScore(); return s ? s.points : 0; }
   function adoptScore(sc) {
     if (!Score || !sc) return;
     if (!T || T.slug !== P.lesson) loadTrack();
     if (!T || !T.sc) return;
     var qs = sc.qs && typeof sc.qs === 'object' ? sc.qs : {};
-    Object.keys(qs).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(T.sc.qs, k) && (qs[k] === 0 || qs[k] === 1 || qs[k] === 2)) T.sc.qs[k] = qs[k]; });
+    Object.keys(qs).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(T.sc.qs, k) && typeof qs[k] === 'number') T.sc.qs[k] = Score.toUnits(Score.asPoints(qs[k])); });
     (Array.isArray(sc.roomsDone) ? sc.roomsDone : []).forEach(function (r) { if (typeof r === 'string' && T.sc.roomsDone.indexOf(r) < 0) T.sc.roomsDone.push(r); });
-    if (sc.finished === true && !T.sc.finished) { T.sc.finished = true; T.sc.finishedAt = typeof sc.finishedAt === 'number' ? sc.finishedAt : Date.now(); }
+    if (sc.finished === true) T.sc.finished = true;
     saveTrack();
   }
   function ptsText(n) { return n + (n === 1 ? ' punt' : ' punten'); }
   function renderPoints() {
     var on = P.contest && P.mode === 'online';
     show($('bar-pts'), on);
+    var sc = on ? ownScore() : null, race = on && P.vorm === 'race';
+    // Race: the own care score too (never a place, PLAN v3 LE3). Shown once a question is done.
+    show($('bar-care'), race && !!sc && sc.care != null);
+    if (race && sc && sc.care != null) $('bar-care-n').textContent = String(sc.care);
+    renderGoal();
     if (!on) return;
     var n = points();
     $('bar-pts-n').textContent = String(n);
@@ -326,49 +333,25 @@
     $('pause-pts').textContent = 'Jullie hebben nu ' + ptsText(n) + '.';
   }
   function teamFull() { return P.contest ? P.label : teamText(P.n, P.label).full; }
-  var NAMES = (window.E18P_Protocol && window.E18P_Protocol.TEAM_NAMES) || [];
-  function renderNames() {
-    var box = $('name-pick');
-    var on = P.contest && P.welcomed && P.state === 'lobby' && NAMES.length > 0;
-    show(box, on);
+  // SP2: the class goal in the bar ("Klas: 12 van 30 kamers"), from the relay. Not during the lobby.
+  function renderGoal() {
+    var g = P.doel, on = !!(P.contest && P.mode === 'online' && g && P.state !== 'lobby');
+    show($('bar-goal'), on);
     if (!on) return;
-    $('name-left').textContent = P.left > 0 ? 'Jullie kunnen nog ' + P.left + ' keer wisselen.' : 'Jullie kunnen niet meer wisselen. Deze naam blijft.';
-    var html = '';
-    for (var i = 0; i < NAMES.length; i++) {
-      var own = i === P.nameI, taken = !own && P.taken.indexOf(i) >= 0;
-      html += '<li><button type="button" class="btn ghost name-opt' + (own ? ' is-own' : '') + '" data-i="' + i + '"' + (own || taken || P.left <= 0 ? ' disabled' : '') +
-        (own ? ' aria-current="true"' : '') + '>' + esc(NAMES[i]) + (own ? '<span class="name-tag">jullie naam</span>' : taken ? '<span class="name-tag">bezet</span>' : '') + '</button></li>';
-    }
-    var list = $('name-list');
-    if (list.__html !== html) {
-      var had = document.activeElement && list.contains(document.activeElement) ? document.activeElement.getAttribute('data-i') : null;
-      list.innerHTML = html; list.__html = html;
-      // Keep the keyboard position: the same button again, or the summary when that button is now disabled (own or taken name).
-      if (had !== null) { var btn = list.querySelector('[data-i="' + had + '"]'); if (btn && !btn.disabled) btn.focus(); else box.querySelector('summary').focus(); }
-    }
+    var txt = g.open + ' van ' + g.goal;
+    if ($('bar-goal-n').textContent !== txt) $('bar-goal-n').textContent = txt;
   }
-  function pickName(i) {
-    if (!P.conn || !P.contest || P.state !== 'lobby') return;
-    $('name-msg').textContent = 'Even wachten...';
-    try { P.conn.send({ t: 'name', i: i }); } catch (e) { /* transport */ }
+  function onDoel(m) {
+    if (typeof m.open !== 'number' || typeof m.goal !== 'number') return;
+    var was = P.doel;
+    P.doel = { open: m.open, goal: m.goal };
+    renderGoal();
+    if (was && was.open < was.goal && m.open >= m.goal) say('Het klasdoel is gehaald.');
   }
-  function onName(m) {
-    if (typeof m.i !== 'number') return;
-    P.nameI = m.i; if (m.label) P.label = m.label;
-    ss('e18p.name.' + P.code, String(P.nameI));
-    if (typeof m.left === 'number') P.left = m.left;
-    if (P.taken.indexOf(m.i) < 0) P.taken.push(m.i);
-    $('name-msg').textContent = 'Jullie heten nu ' + P.label + '.';
-    renderWait(); renderBar();
-  }
-  function onNames(m) {
-    if (!Array.isArray(m.taken)) return;
-    P.taken = m.taken.filter(function (x) { return typeof x === 'number'; });
-    renderNames();
-  }
-  function onNameRefused() {
-    $('name-msg').textContent = P.left > 0 ? 'Die naam is net gekozen door een ander team. Kies een andere naam.' : 'Jullie kunnen niet meer wisselen. Deze naam blijft.';
-    renderNames();
+  function onVorm(v) {
+    if (v !== 'race' && v !== 'klasdoel') return;
+    P.vorm = v;
+    renderPoints();
   }
 
   // ---------- end overlay ----------
@@ -509,7 +492,7 @@
     var c = P.conn;
     if (!c || typeof c.on !== 'function') { show($('wait-slow'), true); return; }
     // The transport sends hello itself on every (re)connect.
-    ['welcome', 'error', 'state', 'timer', 'lesson', 'name', 'names', 'wait'].forEach(function (t) { c.on(t, onMsg); });
+    ['welcome', 'error', 'state', 'timer', 'lesson', 'wait', 'vorm', 'doel'].forEach(function (t) { c.on(t, onMsg); });
     c.on('error', function () { P.replied = true; });
     c.on('status', function (s) { setOnline(s === 'online'); if (local && s === 'offline' && !P.welcomed) autoOffline(); });
   }
@@ -531,8 +514,8 @@
       case 'welcome': onWelcome(m); break;
       case 'wait': onWait(); break;
       case 'error': onError(m); break;
-      case 'name': onName(m); break;
-      case 'names': onNames(m); break;
+      case 'vorm': onVorm(m.vorm); break;
+      case 'doel': onDoel(m); break;
       case 'state': setState(m.state); break;
       case 'timer': setTimer(m.timer); break;
       case 'lesson':
@@ -562,13 +545,14 @@
     if (P.contest) {
       P.nameI = typeof m.name === 'number' ? m.name : null;
       ss('e18p.name.' + P.code, P.nameI == null ? '' : String(P.nameI));
-      P.taken = Array.isArray(m.taken) ? m.taken.filter(function (x) { return typeof x === 'number'; }) : [];
-      P.left = typeof m.left === 'number' ? m.left : 0;
+      P.vorm = m.vorm === 'race' ? 'race' : 'klasdoel';
+      if (m.doel && typeof m.doel === 'object') P.doel = { open: +m.doel.open || 0, goal: +m.doel.goal || 1 };
       // A pupil with empty session storage (new tab, app restart) takes over what the relay has scored, so the points match the board.
       if (m.sc && typeof m.sc === 'object') adoptScore(m.sc);
       document.body.classList.add('is-contest');
-      $('h-pause').textContent = 'Pauze';
-      $('pause-text').textContent = 'De tijd staat stil. Kijk naar voren. Zodra je docent verder gaat, kunnen jullie weer spelen.';
+      // DO5: one plain message during a pause.
+      $('h-pause').textContent = 'Kijk even naar het bord';
+      $('pause-text').textContent = 'De tijd staat stil. Zodra je docent verder gaat, kunnen jullie weer spelen.';
       show($('pause-pts'), true);
     }
     loadCatalog().then(function () {
@@ -588,7 +572,6 @@
   }
   function onError(m) {
     var code = m && typeof m === 'object' ? (m.code || m.err) : m;
-    if (code === 'name') { onNameRefused(); return; } // a refused name switch: the lobby stays
     clearTimeout(P.slowTimer);
     if (P.state === 'ended') return;
     if (code === 'ended' && P.loaded) { setState('ended'); return; }
@@ -612,7 +595,7 @@
   function setState(st, initial) {
     if (!st) return;
     P.state = st;
-    renderNames();
+    renderGoal();
     if (st === 'lobby') {
       renderWait();
     } else if (st === 'running') {
@@ -638,7 +621,6 @@
       var st = P.state === 'running' && !P.lesson ? 'Even wachten op de les.' : P.contest ? 'Wacht op de start.' : 'Wacht tot je docent start.';
       $('wait-status').innerHTML = '<span class="sr">Jullie zijn ' + esc(full) + '. </span>' + esc(st);
     }
-    renderNames();
     if (!$('s-wait').hidden) return;
     screen('s-wait');
   }
@@ -713,8 +695,22 @@
       say('Er is tijd bij. Jullie kunnen weer spelen.');
     }
   }
+  // DO8: at 0 the team gets 30 seconds "Maak je vraag af" (the bar says so), then the relay's alarm ends the lesson. The cover
+  // only comes when that end does not arrive (no connection): a few seconds after the grace time.
+  function overMs() {
+    var t = P.timer;
+    if (!t || !t.running || typeof t.endsAt !== 'number') return 0;
+    syncOffset();
+    return (Date.now() + P.offset) - t.endsAt;
+  }
+  var GRACE_MS = ((window.E18P_Protocol && window.E18P_Protocol.STOP_GRACE_MS) || 30000) + 5000;
   function checkTimeUp(ms) {
-    setTimeUp(!!(P.contest && P.mode === 'online' && P.state === 'running' && P.loaded && !P.paused && P.timer && P.timer.running && ms !== null && ms <= 0));
+    setTimeUp(!!(P.contest && P.mode === 'online' && P.state === 'running' && P.loaded && !P.paused && P.timer && P.timer.running && ms !== null && ms <= 0 && overMs() >= GRACE_MS));
+  }
+  // Pupil screens never show seconds (PLAN v3 T-eisen, DO8): whole minutes, rounded up.
+  function minText(ms) {
+    if (ms <= 0) return P.contest ? 'Maak je vraag af' : 'Tijd is om';
+    return 'Nog ' + Math.ceil(ms / 60000) + ' min';
   }
   function renderTimer(force) {
     var wrap = $('bar-timer');
@@ -722,7 +718,7 @@
     checkTimeUp(ms);
     if (P.mode !== 'online' || ms === null || P.state !== 'running') { show(wrap, false); return; }
     show(wrap, true);
-    var txt = mmss(ms);
+    var txt = minText(ms);
     var el = $('bar-timer-txt');
     if (el.textContent !== txt) el.textContent = txt;
     var running = P.timer.running;
@@ -739,10 +735,9 @@
     if (P.lastMin === null) { P.lastMin = mins; return; }
     if (mins !== P.lastMin) {
       P.lastMin = mins;
-      if (mins === 0 || ms === 0) say('De tijd is om.');
+      if (mins === 0 || ms === 0) say(P.contest ? 'De tijd is om. Maak je vraag af.' : 'De tijd is om.');
       else if (mins === 1) say('Nog 1 minuut.');
-      else if (mins === 5) say('Nog 5 minuten.');
-      else say('Nog ' + mins + ' minuten.');
+      else if (mins === 5) say('Nog 5 minuten.'); // DO8: a calm message at 5 and at 1 minute only
     }
   }
   setInterval(function () { if (P.timer && P.timer.running) renderTimer(false); }, 500);
@@ -820,10 +815,6 @@
   $('btn-time-code').addEventListener('click', function () { openEnd('done'); });
   $('btn-show-code').addEventListener('click', function () { showCode(); try { $('end-code').focus(); } catch (e) { /* ignore */ } });
   $('btn-end-close').addEventListener('click', closeEnd);
-  $('name-list').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-i]'); if (!b || b.disabled) return;
-    pickName(Number(b.getAttribute('data-i')));
-  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !$('o-end').hidden && !$('btn-end-close').hidden) closeEnd();
   });
@@ -854,6 +845,6 @@
 
   // Test hook (no data leaves the page).
   window.E18P_Pupil = { state: function () { return { mode: P.mode, code: P.code, team: P.team, n: P.n, label: P.label, state: P.state, lesson: P.lesson, online: P.online, paused: P.paused,
-    contest: P.contest, name: P.nameI, left: P.left, timeUp: P.timeUp, points: points(), track: T,
+    contest: P.contest, name: P.nameI, timeUp: P.timeUp, points: points(), care: ownScore() ? ownScore().care : null, vorm: P.vorm, doel: P.doel, track: T,
     via: P.conn && typeof P.conn.via === 'function' ? P.conn.via() : null }; }, resultCode: resultCode };
 })();
