@@ -73,7 +73,8 @@
   }
   function lessonFile(slug, file) { return new URL(lessonBase() + encodeURIComponent(slug || '') + '/' + file, baseUrl()).href; }
   function pdfUrl(l) { return l && l.teacherPdf ? lessonFile(l.slug, 'docent.pdf') : null; }
-  function joinUrl(code) { return new URL('speel/?klas=' + encodeURIComponent(code), baseUrl()).href; }
+  // PLAN v3 LE1, VE8: the short join link <origin>/k/<code> (the Worker and the dev server redirect it to speel/?klas=<code>).
+  function joinUrl(code) { return new URL(CFG.kort ? '../k/' + encodeURIComponent(code) : 'speel/?klas=' + encodeURIComponent(code), baseUrl()).href; }
   function offlineUrl(slug) { return new URL('speel/?les=' + encodeURIComponent(slug) + '&offline=1', baseUrl()).href; }
   function shortUrl(u) { return String(u).replace(/^https?:\/\//, ''); }
   function lessonPaperUrl(l) {
@@ -996,7 +997,7 @@
   function showCodesNote() {
     var n = $('pickNote'); n.className = 'note'; n.textContent = CODES_NOTE; n.hidden = false;
     var lead = document.querySelector('#vPick .lead');
-    if (lead) lead.textContent = 'Leerlingen spelen in teams op hun telefoon of Chromebook. Ze hebben geen account nodig en typen geen namen. Aan het eind typ je hier hun resultaatcodes in.';
+    if (lead) lead.textContent = 'Leerlingen spelen in teams op een laptop of Chromebook, één per team. Ze hebben geen account nodig en typen geen namen. Aan het eind typ je hier hun resultaatcodes in.';
   }
 
   var FULL_NOTE = 'De live-modus is vandaag vol. Speel de les gewoon of gebruik de bordroute. Leerlingen laten aan het eind een resultaatcode zien, die u hier intypt.';
@@ -1322,6 +1323,9 @@
     $('suEnd').value = S.endTime || '';
     $('suErr').textContent = ''; $('suNote').hidden = true;
     var proefOn = new Date() < OPEN_VANAF && !!CFG.relay;
+    S.setup.proefOn = proefOn;
+    var dev = document.querySelector('input[name="suRoute"][value="apparaten"]'); if (dev) dev.checked = true;
+    renderSetupRoute();
     $('suProefWrap').hidden = !proefOn;
     if (proefOn) { try { $('suProef').value = sessionStorage.getItem('e18p.proef') || ''; } catch (e) { /* storage blocked */ } }
     renderSetupPlay();
@@ -1334,11 +1338,23 @@
       : r.raw == null ? 'Speeltijd: 25 minuten.'
       : 'Speeltijd: ' + r.minutes + ' minuten. Daarna 8 minuten voor de nabespreking.' + (r.short ? ' Er is weinig tijd. Kies een kortere variant.' : '');
   }
+  // IF2: "Alleen het bord" (no pupil devices) needs no relay, no teams and no test key: those choices hide.
+  function renderSetupRoute() {
+    var board = radioVal('suRoute') === 'bord';
+    document.querySelectorAll('#setupForm [data-route="apparaten"]').forEach(function (el) { el.hidden = board; });
+    $('suProefWrap').hidden = board || !(S.setup && S.setup.proefOn);
+    $('suGo').textContent = board ? 'Naar het bord' : 'Klas aanmaken';
+  }
   function submitSetup(ev) {
     ev.preventDefault();
     var slug = radioVal('suVariant') || (S.setup && S.setup.slug), l = lessonBySlug(slug);
     if (!l || l.wedstrijd !== true) { $('suErr').textContent = 'Deze variant kan nog niet als wedstrijd. Kies een andere variant, of een gewone les.'; return; }
     $('suErr').textContent = '';
+    if (radioVal('suRoute') === 'bord') {
+      // The board route runs on its own page, without a relay (PLAN v3 IF2). Play time as in DO1.
+      location.href = new URL('bordroute/?les=' + encodeURIComponent(l.slug) + '&minuten=' + Regie.playMinutes($('suEnd').value, Date.now()).minutes, baseUrl()).href;
+      return;
+    }
     S.endTime = Regie.playMinutes($('suEnd').value, Date.now()).raw == null ? '' : $('suEnd').value;
     S.mirror = radioVal('suMirror') !== 'nee';
     S.pending = { vorm: radioVal('suVorm') === 'race' ? 'race' : 'klasdoel', max: radioVal('suMax') === '30' ? 30 : 20 };
@@ -1357,6 +1373,7 @@
   function wireRegie() {
     $('setupForm').addEventListener('submit', submitSetup);
     $('suEnd').addEventListener('input', renderSetupPlay);
+    document.querySelectorAll('input[name="suRoute"]').forEach(function (r) { r.addEventListener('change', renderSetupRoute); });
     $('suBack').addEventListener('click', function () { goPick(''); });
     $('btnBoardWin').addEventListener('click', openBoardWindow);
     $('heatWrap').addEventListener('click', function (e) { var b = e.target.closest('[data-spot]'); if (b) spotOn(b.getAttribute('data-spot')); });

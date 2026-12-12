@@ -9,6 +9,8 @@
    - debrief (DO7): the three questions with the lowest share right at the first try (from 3 answers), each as a concept with
      one explanation sentence and one discussion question from the lesson file. Under 5 teams the block is called "Om nog even
      te bespreken".
+   - boardRows, boardDebrief (IF2, F4): the board route, where the whole class plays one lesson on the board: per question
+     right at the first try or not, and up to three questions to discuss.
    - lessonData: the lesson data block (window.E18_LESSON = {...}) from the text of a lesson file, or null (an engine without
      that block). The teacher page reads it from the same origin when the class starts, so the debrief works without a relay.
    Team states are the relay's (core/relay-core.js): qs ('room/q' -> points in units of 15), ch ('room/q' -> first choice),
@@ -181,7 +183,43 @@
     return { title: few ? 'Om nog even te bespreken' : 'Drie begrippen om te bespreken', few: few, items: items, teams: hm.teams };
   }
 
+  // ---------- IF2 board route (one class, one shared lesson on the board) ----------
+  // Per question: right at the first try or not ('ja', 'nee'), or not done yet ('open'). One team: no percentages (IF2).
+  // T: a team state (score.js newState/track: qs 'room/q' -> points in units of 15, roomsDone, finished).
+  // -> [{room, q, nr, label, roomTitle, state}]
+  function boardRows(T, lessonRooms, data) {
+    var rows = [], nr = 0, qs = T && T.qs ? T.qs : {};
+    roomsOf(lessonRooms).forEach(function (R) {
+      R.questions.forEach(function (qid) {
+        nr++;
+        var k = R.id + '/' + qid, meta = questionMeta(data, R.id, qid);
+        rows.push({ room: R.id, q: qid, nr: nr, label: meta.short || ('Vraag ' + nr), roomTitle: meta.roomTitle || R.title || R.id,
+          state: hasOwn(qs, k) ? (S.asPoints(qs[k]) === 30 ? 'ja' : 'nee') : 'open' });
+      });
+    });
+    return rows;
+  }
+  // The debrief of the board route: up to three questions the class did not have right at the first try, in lesson order,
+  // each as a concept with one explanation sentence and one discussion question; the lesson's own debrief questions fill the
+  // rest. Always "Om nog even te bespreken": one class is fewer than 5 teams (DO7). Never a percentage.
+  function boardDebrief(T, lessonRooms, data) {
+    var extra = data && Array.isArray(data.debrief) ? data.debrief.filter(function (x) { return typeof x === 'string'; }) : [];
+    var used = [];
+    var askFor = function (meta) {
+      var pool = (meta.discuss ? [meta.discuss] : []).concat(extra);
+      for (var k = 0; k < pool.length; k++) if (used.indexOf(pool[k]) < 0) { used.push(pool[k]); return pool[k]; }
+      return 'Wat had je nodig om dit in één keer goed te hebben?';
+    };
+    var items = boardRows(T, lessonRooms, data).filter(function (r) { return r.state === 'nee'; }).slice(0, 3).map(function (r) {
+      var meta = questionMeta(data, r.room, r.q);
+      return { room: r.room, q: r.q, label: r.label, pct: null, answered: 1, concept: meta.short || r.label, explain: firstSentence(meta.explain), ask: askFor(meta) };
+    });
+    for (var i = 0; items.length < 3 && i < extra.length; i++) if (used.indexOf(extra[i]) < 0) { used.push(extra[i]); items.push({ room: null, q: null, label: null, pct: null, answered: 0, concept: null, explain: null, ask: extra[i] }); }
+    return { title: 'Om nog even te bespreken', few: true, items: items, teams: 1 };
+  }
+
   return {
+    boardRows: boardRows, boardDebrief: boardDebrief,
     DEBRIEF_MIN: DEBRIEF_MIN, PLAY_DEFAULT: PLAY_DEFAULT, PLAY_MIN: PLAY_MIN, PLAY_MAX: PLAY_MAX, PLAY_SHORT: PLAY_SHORT,
     MIN_ANSWERS: MIN_ANSWERS, OPEN_PCT: OPEN_PCT, FEW_TEAMS: FEW_TEAMS,
     playMinutes: playMinutes, lessonData: lessonData, questionMeta: questionMeta, heatmap: heatmap, spotlight: spotlight, debrief: debrief, firstSentence: firstSentence

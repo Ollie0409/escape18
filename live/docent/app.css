@@ -54,7 +54,7 @@ details.privacy[open] summary{margin-bottom:6px}
 /* Team grid */
 .team-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
 .team{background:var(--panel);border:1px solid var(--line);border-left:8px solid var(--tc,var(--teal));border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.team.is-off{opacity:.8;border-left-style:dashed}
+.team.is-off{border-left-style:dashed} /* no opacity: the muted "offline" badge must keep its contrast (axe, Firefox) */
 .team.is-done{background:var(--ok-soft)}
 .team-head{display:flex;align-items:center;gap:10px}
 .team-head h3{font-size:19px;flex:1;min-width:0}

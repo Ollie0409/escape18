@@ -1,0 +1,16 @@
+/* Voting cards: letter plus shape, black on white, one card per landscape A4 page when printed. */
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#000;background:#fff}
+.sk-intro{max-width:760px;margin:0 auto;padding:16px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:16px}
+.sk-card{display:flex;align-items:center;justify-content:center;gap:6%;border:3px solid #000;border-radius:12px;aspect-ratio:297/210;padding:4%}
+.sk-card svg{width:42%;height:auto;fill:none;stroke:#000;stroke-width:9}
+.sk-letter{font-weight:900;font-size:clamp(80px,14vw,200px);line-height:1}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  .sk-intro{display:none}
+  main{display:block;padding:0}
+  .sk-card{height:180mm;aspect-ratio:auto;border-width:4px;break-after:page;page-break-after:always}
+  .sk-card:last-child{break-after:auto;page-break-after:auto}
+  .sk-card svg{width:45%}
+  .sk-letter{font-size:150mm}
+}

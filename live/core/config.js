@@ -9,5 +9,8 @@
    wedstrijd: global switch for wedstrijdmodus in the UI (off until launch). Lessons also need wedstrijd: true in catalog.json,
    which the relay checks as well; route-18 and verzekerd stay false until after the pilot report of 26 February.
    For testing while wedstrijd is false: docent/?wedstrijd=1 shows the choice "Gewone les" or "Wedstrijd" anyway (catalog flag
-   still required, the relay still checks it). */
-window.E18P_CONFIG = { relay: '', wedstrijd: false, lessonBase: '../', catalog: 'catalog.json', research: 'https://script.google.com/macros/s/AKfycbxSxoV_mnLENuquB2RGu6px43ZQEJlyOMVR4aRqy1jpWkYm7PMKyoJhFdkMbFN3h8A4/exec' };
+   still required, the relay still checks it).
+   kort: the join link on the board, QR and copy button is the short link <origin>/k/<class code> (PLAN v3 LE1, VE8). The Worker
+   (relay/src/worker.js) and the dev server redirect it to speel/?klas=<code>. false: the long link speel/?klas=<code>.
+   The deploy bundle (relay/bundle.mjs) replaces relay '' by the page's own origin: one domain for pages, lessons and relay. */
+window.E18P_CONFIG = { relay: '', wedstrijd: false, kort: true, lessonBase: '../', catalog: 'catalog.json', research: 'https://script.google.com/macros/s/AKfycbxSxoV_mnLENuquB2RGu6px43ZQEJlyOMVR4aRqy1jpWkYm7PMKyoJhFdkMbFN3h8A4/exec' };

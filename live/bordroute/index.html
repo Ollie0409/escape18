@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Escape 18 live mode: board route, "Alleen het bord" (PLAN v3 IF2, F4). New in F4, no origin on main. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Alleen het bord · Escape 18 live</title>
+<link rel="stylesheet" href="../core/ui.css">
+<link rel="stylesheet" href="bordroute.css">
+</head>
+<body class="br">
+<a class="skip" href="#lesson">Naar de les</a>
+<div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+
+<div id="brPlay" class="br-play">
+  <header class="br-bar" aria-label="Klas">
+    <p class="br-title" id="brTitle">Escape 18</p>
+    <p class="br-goal" id="brGoal"><span class="br-goal-text" id="brGoalText">Klasdoel</span>
+      <span class="br-meter" aria-hidden="true"><span id="brGoalBar"></span></span></p>
+    <p class="br-time" id="brTime" aria-live="off"></p>
+    <div class="br-tools">
+      <button type="button" class="btn small" id="btnPause">Pauze</button>
+      <button type="button" class="btn small ghost" id="btnMore">5 minuten erbij</button>
+      <button type="button" class="btn small ghost" id="btnHideTime" aria-pressed="false">Verberg de tijd</button>
+      <button type="button" class="btn small sun" id="btnEnd">Les afronden</button>
+    </div>
+  </header>
+  <p class="br-timeup" id="brTimeUp" role="status" hidden>De tijd is om. Maak de vraag af.</p>
+  <iframe id="lesson" class="br-lesson" title="Les"></iframe>
+</div>
+
+<!-- Set-up: the lesson loads behind this cover, so it is there when the network goes away -->
+<section id="brSetup" class="br-cover" role="dialog" aria-modal="true" aria-labelledby="hSetup">
+  <div class="card stack br-card">
+    <p class="eyebrow">Noodroute</p>
+    <h1 id="hSetup" tabindex="-1">Alleen het bord</h1>
+    <p class="lead" id="brLesson"></p>
+    <p>Werkt zonder leerlingapparaten. Het bord heeft bij de start internet nodig.</p>
+    <ul class="br-how">
+      <li>De klas speelt samen één les op het bord.</li>
+      <li>De klas kiest een antwoord. U klikt het antwoord aan.</li>
+      <li>Wilt u stemmen? Laat leerlingen een stemkaart A, B, C of D opsteken.</li>
+    </ul>
+    <div class="field">
+      <span class="label" id="lMin">Speeltijd</span>
+      <div class="row br-min" role="group" aria-labelledby="lMin">
+        <button type="button" class="btn ghost small" id="minDown" aria-label="5 minuten minder">-5</button>
+        <output id="minVal" aria-live="polite">25 min</output>
+        <button type="button" class="btn ghost small" id="minUp" aria-label="5 minuten meer">+5</button>
+      </div>
+    </div>
+    <p id="brLoad" class="note" role="status">De les wordt geladen.</p>
+    <p id="brErr" class="err" role="alert" hidden></p>
+    <div class="row">
+      <button type="button" class="btn big" id="btnStart" disabled>Start de les</button>
+      <a class="btn ghost" href="stemkaarten.html" target="_blank" rel="noopener">Stemkaarten afdrukken</a>
+      <a class="btn ghost" href="../docent/">Terug</a>
+    </div>
+  </div>
+</section>
+
+<!-- Pause -->
+<section id="brPause" class="br-cover" role="dialog" aria-modal="true" aria-labelledby="hPause" hidden>
+  <div class="card stack br-card">
+    <h2 id="hPause" tabindex="-1">Pauze</h2>
+    <p>De tijd staat stil.</p>
+    <div class="row"><button type="button" class="btn big" id="btnResume">Verder spelen</button></div>
+  </div>
+</section>
+
+<!-- End: class result, per question, debrief. Only in the memory of this page (PLAN v3 4.6). -->
+<section id="brEnd" class="br-end" aria-labelledby="hEnd" hidden>
+  <div class="wrap stack">
+    <h1 id="hEnd" tabindex="-1">De les is klaar</h1>
+    <p class="br-result" id="brResult"></p>
+    <p id="brGoalEnd"></p>
+    <section class="card stack" aria-labelledby="hDeb">
+      <h2 id="hDeb">Om nog even te bespreken</h2>
+      <ol class="br-deb" id="brDeb"></ol>
+    </section>
+    <section class="card stack" aria-labelledby="hRows">
+      <h2 id="hRows">Per vraag: in één keer goed?</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr">Per vraag of de klas hem in één keer goed had</caption>
+          <thead><tr><th scope="col">Vraag</th><th scope="col">Kamer</th><th scope="col">In één keer goed</th></tr></thead>
+          <tbody id="brRows"></tbody>
+        </table>
+      </div>
+    </section>
+    <div class="row">
+      <button type="button" class="btn" id="btnBack">Terug naar de les</button>
+      <a class="btn ghost" href="../docent/">Nieuwe les</a>
+    </div>
+  </div>
+</section>
+
+<script src="../core/config.js"></script>
+<script src="../core/protocol.js"></script>
+<script src="../core/score.js"></script>
+<script src="../core/catalog.js"></script>
+<script src="../core/board.js"></script>
+<script src="../core/regie.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -444,7 +444,7 @@
   // ---------- transport (core/transport.js: connect() -> {on, send, close, clockOffset, status}) ----------
   function sendEvents(batch) {
     var c = P.conn;
-    if (!c || typeof c.send !== 'function') return;
+    if (!c || typeof c.send !== 'function' || P.wiped) return; // LE4: after the wipe nothing is sent (or queued in storage)
     // Chunk so a frame stays well under 64 KB. The transport adds seq, queues and resends until acked.
     for (var i = 0; i < batch.length; i += 40) {
       try { c.send({ t: 'events', batch: batch.slice(i, i + 40) }); } catch (e) { /* transport keeps the queue */ }
@@ -586,7 +586,7 @@
     }
     var title = 'Er ging iets mis', text = 'Probeer het opnieuw of vraag je docent om hulp.';
     if (code === 'no-class') { title = 'Deze code bestaat niet'; text = 'Kijk nog eens naar de klascode op het bord en vul hem opnieuw in. Let op: geen O, I, L, 0 of 1.'; }
-    else if (code === 'gone') { title = 'Deze les bestaat niet meer'; text = 'De les is afgelopen en gewist. Vraag je docent om een nieuwe klascode.'; }
+    else if (code === 'gone') { title = 'Deze les bestaat niet meer'; text = 'De les is afgelopen en gewist. Vraag je docent om een nieuwe klascode.'; wipeDevice(); }
     else if (code === 'ended') { title = 'Deze les is al afgelopen'; text = 'Je docent heeft de les gestopt. Vraag je docent om een nieuwe klascode.'; }
     else if (code === 'full') { title = 'Deze klas is vol'; text = 'Er doen al genoeg teams mee. Speel samen met een ander team, of vraag je docent wat je kunt doen.'; }
     $('h-error').textContent = title;
@@ -608,9 +608,28 @@
       if (P.weg) setWeg(true);
     } else if (st === 'ended') {
       setPause(false); setTimeUp(false); setWeg(false);
+      // LE4: the relay itself said the class ended, so everything reached it: after a short flush nothing stays on the device.
+      if (P.mode === 'online' && P.online && !P.lostClass) { clearTimeout(P.wipeT); P.wipeT = setTimeout(wipeDevice, WIPE_AFTER_MS); }
       if (P.loaded) openEnd('ended');
       else { $('h-error').textContent = 'De les is afgelopen'; $('error-text').textContent = 'Je docent heeft de les gestopt.'; screen('s-error'); show($('btn-retry'), false); }
     }
+  }
+  // LE4 (PLAN v3): after the end of a class nothing of it stays on this device. Unloads the lesson (the end overlay covers
+  // it and cannot be closed) and removes this tab's keys of the shell, the transport and the lesson bridge (e18p.*) and of the
+  // lesson itself (e18-*), plus the lesson's event queue in localStorage when it is empty (in the shell every event is answered
+  // at once). Nothing is sent after that. The connection stays open, so the teacher does not see every team go offline at the
+  // end; it stores nothing. What the end overlay shows stays in memory.
+  var WIPE_AFTER_MS = 3000;
+  function wipeDevice() {
+    if (P.wiped) return;
+    P.wiped = true;
+    try { var f = $('lesson'); if (f && P.loaded) f.src = 'about:blank'; } catch (e) { /* ignore */ }
+    try {
+      var keys = [];
+      for (var i = 0; i < sessionStorage.length; i++) keys.push(sessionStorage.key(i));
+      keys.forEach(function (k) { if (/^e18p\.|^e18-/.test(k || '')) sessionStorage.removeItem(k); });
+    } catch (e) { /* storage blocked: nothing was stored */ }
+    try { var q = localStorage.getItem('e18q'); if (q != null && JSON.parse(q).length === 0) localStorage.removeItem('e18q'); } catch (e) { /* ignore */ }
   }
   function renderWait() {
     var full = teamFull();
@@ -871,5 +890,5 @@
   // Test hook (no data leaves the page).
   window.E18P_Pupil = { state: function () { return { mode: P.mode, code: P.code, team: P.team, n: P.n, label: P.label, state: P.state, lesson: P.lesson, online: P.online, paused: P.paused,
     contest: P.contest, name: P.nameI, timeUp: P.timeUp, points: points(), care: ownScore() ? ownScore().care : null, vorm: P.vorm, doel: P.doel, track: T,
-    via: P.conn && typeof P.conn.via === 'function' ? P.conn.via() : null }; }, resultCode: resultCode };
+    via: P.conn && typeof P.conn.via === 'function' ? P.conn.via() : null, wiped: !!P.wiped }; }, resultCode: resultCode };
 })();

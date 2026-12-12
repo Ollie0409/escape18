@@ -21,6 +21,7 @@
     </a>
     <div class="row" id="topActions">
       <a class="btn ghost small" href="hulp.html">Hulp en ICT-checklist</a>
+      <a class="btn ghost small" href="../netwerktest/">Netwerktest</a>
       <span class="badge" id="netBadge" hidden></span>
     </div>
   </header>
@@ -35,7 +36,7 @@
       <div class="stack">
         <p class="eyebrow">Stap 1 van 3</p>
         <h1 id="hPick" tabindex="-1">Kies een les</h1>
-        <p class="lead">Leerlingen spelen in teams op hun telefoon of Chromebook. Ze hebben geen account nodig en typen geen namen. Live meekijken staat in deze testversie nog uit: aan het eind laat elk team een resultaatcode zien, die jij hier intypt.</p>
+        <p class="lead">Leerlingen spelen in teams op een laptop of Chromebook, één per team. Ze hebben geen account nodig en typen geen namen. Live meekijken staat in deze testversie nog uit: aan het eind laat elk team een resultaatcode zien, die jij hier intypt.</p>
       </div>
 
       <div class="card flat options">
@@ -101,20 +102,27 @@
           <p id="suPlay" class="note" role="status" aria-live="polite"></p>
         </div>
         <fieldset class="choice">
+          <legend>Hoe spelen de leerlingen?</legend>
+          <div class="choice-list">
+            <label class="check"><input type="radio" name="suRoute" value="apparaten" checked><span><b>Op laptops of Chromebooks</b> <span class="hint">Eén apparaat per team. Een telefoon kan ook, als de school dat toestaat.</span></span></label>
+            <label class="check"><input type="radio" name="suRoute" value="bord"><span><b>Alleen het bord</b> <span class="hint">Noodroute zonder leerlingapparaten: de klas speelt samen één les op het bord. Het bord heeft bij de start internet nodig.</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice" data-route="apparaten">
           <legend>Wat ziet de klas op het bord?</legend>
           <div class="choice-list">
             <label class="check"><input type="radio" name="suVorm" value="klasdoel" checked><span><b>Klasdoel</b> <span class="hint">Samen zoveel mogelijk kamers open. Geen team in beeld.</span></span></label>
             <label class="check"><input type="radio" name="suVorm" value="race"><span><b>Klasdoel en top 3</b> <span class="hint">Met de 3 zorgvuldigste teams. Kan ook later met één klik.</span></span></label>
           </div>
         </fieldset>
-        <fieldset class="choice">
+        <fieldset class="choice" data-route="apparaten">
           <legend>Ziet de klas uw scherm?</legend>
           <div class="choice-list">
             <label class="check"><input type="radio" name="suMirror" value="ja" checked><span><b>Ja</b> <span class="hint">Mijn scherm staat ook op het bord. Dan toont dit scherm niets wat een team aanwijst of een antwoord verklapt.</span></span></label>
             <label class="check"><input type="radio" name="suMirror" value="nee"><span><b>Nee</b> <span class="hint">Het bord staat in een eigen venster op het digibord.</span></span></label>
           </div>
         </fieldset>
-        <fieldset class="choice">
+        <fieldset class="choice" data-route="apparaten">
           <legend>Hoeveel teams?</legend>
           <div class="choice-list">
             <label class="check"><input type="radio" name="suMax" value="20" checked><span><b>Tot 20 teams</b></span></label>

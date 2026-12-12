@@ -1,0 +1,10 @@
+/* Escape 18 live mode: network test page (PLAN v3 DO2). Colour is never the only cue: every result has a word. */
+.stack.tight{gap:6px}
+.nw-table{width:100%}
+.nw-table th[scope="row"]{white-space:nowrap;padding-right:16px}
+.nw-ok{color:var(--ok)}
+.nw-bad{color:var(--stop)}
+.note.nw-green{background:var(--ok-soft);border-left-color:var(--ok)}
+.nw-domain{font:700 18px/1.5 var(--mono, monospace);background:var(--sunk);border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.nw-focus{outline:3px solid var(--warn);outline-offset:2px}
+@media (max-width:480px){.nw-table th[scope="row"]{white-space:normal}}
