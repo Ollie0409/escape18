@@ -173,13 +173,14 @@
   }
 
   // ---------------- createClass ----------------
-  // Resolves to {code, key, recovery, expiresAt}. o.proef: the test key (PLAN v3 VE7, before 26 February 2027).
+  // Resolves to {code, key, recovery, expiresAt}. o.proef: the test key (PLAN v3 VE7, before 26 February 2027). o.tellen: false
+  // when the teacher switched counting off for this class (PLAN v3 DM5, DO1); on by default. No research flag (DM3).
   function createClass(o) {
     o = o || {};
     if (isWs(o.relay)) {
       var h = { 'Content-Type': 'application/json' };
       if (o.proef) h['X-Proefsleutel'] = String(o.proef);
-      return fetch(httpBase(o.relay) + '/api/klas', { method: 'POST', headers: h, body: JSON.stringify({ lesson: o.lesson, minutes: o.minutes, research: o.research === true, mode: o.mode }) })
+      return fetch(httpBase(o.relay) + '/api/klas', { method: 'POST', headers: h, body: JSON.stringify({ lesson: o.lesson, minutes: o.minutes, mode: o.mode, tellen: o.tellen !== false }) })
         .then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (j) {
             if (!r.ok) { var e = new Error('relay ' + r.status); e.code = j && j.error; throw e; }
@@ -187,7 +188,7 @@
           });
         });
     }
-    try { return Promise.resolve(hostLocal({ catalog: o.catalog }).createClass({ lesson: o.lesson, minutes: o.minutes, research: o.research === true, mode: o.mode })); }
+    try { return Promise.resolve(hostLocal({ catalog: o.catalog }).createClass({ lesson: o.lesson, minutes: o.minutes, mode: o.mode })); }
     catch (e) { return Promise.reject(e); }
   }
 

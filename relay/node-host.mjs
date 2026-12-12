@@ -85,7 +85,7 @@ export class ClassHost {
     this.wakes = 0;
     this.chain = Promise.resolve();
   }
-  roomOpts() { return { now: this.opts.now, checkpointMs: this.opts.checkpointMs, endedTtlMs: this.opts.endedTtlMs, rateSpeed: this.opts.rateSpeed, stats: this.opts.stats, secret: this.opts.secret }; }
+  roomOpts() { return { now: this.opts.now, checkpointMs: this.opts.checkpointMs, endedTtlMs: this.opts.endedTtlMs, rateSpeed: this.opts.rateSpeed, stats: this.opts.stats, secret: this.opts.secret, tellingen: this.opts.tellingen }; }
   // The Room, built on demand (after a hibernation or a restart it is rebuilt from storage and attachments).
   get() { if (!this.room) { this.room = new Room(this.ctx, this.opts.cat, this.roomOpts()); this.wakes++; } return this.room; }
   // Run one event (one at a time, like the input gate of a Durable Object), then hibernate if asked.

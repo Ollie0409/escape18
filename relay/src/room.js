@@ -26,10 +26,15 @@
      connection that keeps flooding is closed. The bucket rides in the socket attachment (fallback clients: in memory).
    - DO16: a socket is unbound until its first frame: {t:'sleutel', key} makes it the teacher (the key must match the stored
      hash), {t:'hello', team} a team. A teacher command on any other socket is refused ('docent') and counted.
+   - DM5 (F5): just before relay-core deletes the class (wipe or sweep), its onWipe hook hands over one copy; bijdrage() in
+     tellingen.js turns that into the anonymous weekly counts (or nothing). erase() sends them once with opts.tellingen (an RPC
+     to the counts object in the Worker) and then wipes the storage. A failed send is dropped (v3 4.2 step 6); the wipe always
+     follows.
    Nothing here logs frames, keys or team ids. */
 import P from '../../live/core/protocol.js';
 import RC from '../../live/core/relay-core.js';
 import { errorFrame } from './shared.js';
+import { bijdrage } from './tellingen.js';
 
 // S8 allows at most one team row per team per 60 s. 90 s keeps a class of 15 teams within the rows of PLAN v3 5.2 (about 340,
 // measured with bench/capacity.mjs; 60 s gave about 390). Events are never lost by it: the client keeps them until acked.
@@ -74,7 +79,10 @@ export class Room {
     this.checkpointMs = num(opts.checkpointMs, CHECKPOINT_MS);
     this.rateSpeed = num(opts.rateSpeed, 1) || 1;
     this.stats = opts.stats || null;
-    this.core = RC.create({ rooms: cat.rooms, questions: cat.questions, known: cat.known, wedstrijd: cat.wedstrijd, now: this.now, endedTtlMs: num(opts.endedTtlMs, 0) || undefined, secret: typeof opts.secret === 'string' ? opts.secret : '' });
+    this.tellingen = typeof opts.tellingen === 'function' ? opts.tellingen : null; // DM5: async (contribution) => void
+    this.telling = null; // the contribution of the class being wiped, sent once by erase()
+    this.core = RC.create({ rooms: cat.rooms, questions: cat.questions, known: cat.known, wedstrijd: cat.wedstrijd, now: this.now, endedTtlMs: num(opts.endedTtlMs, 0) || undefined, secret: typeof opts.secret === 'string' ? opts.secret : '',
+      onWipe: (klas) => { const r = bijdrage(klas, cat); this.telling = r.b || null; this.count(r.b ? 'tellingKlaar' : 'tellingNiet'); } });
     this.code = null;
     this.socks = new Map();   // relay-core conn -> WebSocket
     this.connOf = new Map();  // WebSocket -> relay-core conn (null while unbound)
@@ -141,13 +149,13 @@ export class Room {
   live() { return !!(this.code && this.core.hasClass(this.code)); }
 
   // ---------- RPC from the Worker ----------
-  // args: {code, lesson, minutes, research, mode}. Returns {code, key, recovery, expiresAt} or {err}.
+  // args: {code, lesson, minutes, mode, tellen, oefen}. Returns {code, key, recovery, expiresAt} or {err}. No research flag (DM3).
   async createClass(args) {
     this.count('rpc');
     args = args || {};
     if (this.live()) return { err: 'taken' };
     let r;
-    try { r = this.core.createClass({ code: args.code, lesson: args.lesson, minutes: args.minutes, research: args.research === true, mode: args.mode }); }
+    try { r = this.core.createClass({ code: args.code, lesson: args.lesson, minutes: args.minutes, mode: args.mode, tellen: args.tellen !== false, oefen: args.oefen === true }); }
     catch (e) { const m = e && e.message; return { err: m === 'les' || m === 'mode' || m === 'wedstrijd' ? m : 'code' }; }
     this.code = r.code;
     for (const q of SCHEMA) this.sql(q);
@@ -443,7 +451,13 @@ export class Room {
   }
 
   // DM2: all storage gone, every socket closed. The class code then answers no-class ("Deze les bestaat niet meer").
+  // DM5: first the anonymous counts of this class, once, if relay-core handed them over (wipe or sweep) and they count.
   async erase() {
+    const t = this.telling;
+    this.telling = null;
+    if (t && this.tellingen) {
+      try { await this.tellingen(t); this.count('tellingVerstuurd'); } catch (e) { this.count('tellingMislukt'); /* lapses (v3 4.2) */ }
+    }
     for (const ws of this.ctx.getWebSockets()) this.closeWs(ws, 1000, 'einde');
     this.socks.clear();
     this.connOf.clear();

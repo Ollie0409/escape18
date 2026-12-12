@@ -134,6 +134,7 @@ Claude deployt niets zonder akkoord, en heeft nooit een token of wachtwoord nodi
 1. Geheimen zetten. Elk commando vraagt de waarde in je terminal; met de pijp maakt de computer zelf een willekeurige waarde, die je niet hoeft te zien:
    - `node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))" | npx wrangler secret put CODE_GEHEIM`
    - idem voor `BEHEER_SLEUTEL`
+   - idem voor `EXPORT_SLEUTEL` (de export van de anonieme tellingen, `GET /api/export`; alleen voor het team)
    - `npx wrangler secret put PROEF_SLEUTEL`: hier typ je zelf een sleutel van minstens 16 tekens en bewaar je hem in je wachtwoordbeheerder; die sleutel geef je alleen aan docenten van een proefles.
 2. `npm run deploy`, alleen vanaf de bouwbranch `claude/wedstrijdmodus`. Vóór 26 februari 2027 komt hiervan niets op main (PLAN v3 4.8). `OPENBAAR` blijft `uit`.
 3. Controleren, met het adres dat wrangler toont (`https://escape18-relay.<jouw-subdomein>.workers.dev`):

@@ -4,6 +4,8 @@ name = "escape18-relay"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+# PLAN v3 DM1: no Logpush of this Worker's requests.
+logpush = false
 # PLAN v3 VE8: the own short domain. Until Olivier buys it, the Worker runs on workers.dev only (staging, test key). Once the
 # domain exists at Cloudflare, this is the ONE line to change (remove the # and fill in the name, e.g. "kort.nl"):
 # routes = [{ pattern = "DOMEIN", custom_domain = true }]
@@ -17,7 +19,7 @@ binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "none"
 
-# No request logs (PLAN v3 DM1): the relay keeps no frame, key or IP log.
+# No request logs (PLAN v3 DM1): the relay keeps no frame, key or IP log (logpush, top of this file, is off too; tested).
 [observability]
 enabled = false
 
@@ -30,6 +32,11 @@ class_name = "ClassRoom"
 name = "BEHEER"
 class_name = "Beheer"
 
+# Anonymous weekly counts (PLAN v3 DM5, 4.5): one object, EU jurisdiction, reached only from class objects and /api/export.
+[[durable_objects.bindings]]
+name = "TELLINGEN_DO"
+class_name = "Tellingen"
+
 # Free plan: Durable Objects must use the SQLite storage backend.
 [[migrations]]
 tag = "v1"
@@ -38,6 +45,10 @@ new_sqlite_classes = ["ClassRoom"]
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["Beheer"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Tellingen"]
 
 # Rate-limit bindings (VE10, VE3): Cloudflare counts per key (the client IP); the Worker stores nothing.
 # With an own domain a Cloudflare rate-limit rule on POST /api/klas comes on top (one rule on the free plan).
@@ -61,7 +72,12 @@ PLAN = "gratis"
 OPEN_VANAF = "2027-02-26"
 OPENBAAR = "uit"
 NIEUWE_KLASSEN = "aan"
+# PLAN v3 4.7: anonymous weekly counts (DM5), "uit" stops every contribution. STATISCH_VIA: where the pages come from
+# ("cloudflare": variant A of the privacy text, v3 6.2; "github" only in variant B, 6.3). Tested against live/docs/privacy.html.
+TELLINGEN = "aan"
+STATISCH_VIA = "cloudflare"
 # Secrets, set with `npx wrangler secret put <NAAM>` (never in this file):
 #   CODE_GEHEIM     check characters of class codes (required when JURISDICTION is set)
 #   PROEF_SLEUTEL   test key for classes before OPEN_VANAF (header X-Proefsleutel), at least 16 characters
 #   BEHEER_SLEUTEL  admin key for GET /api/status details and POST /api/beheer, at least 16 characters
+#   EXPORT_SLEUTEL  export key for GET /api/export (the counts, only cells with at least 5 lessons), at least 16 characters

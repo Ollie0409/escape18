@@ -13,6 +13,7 @@ const CONFIG = fileURLToPath(new URL('../wrangler.toml', import.meta.url));
 const SECRET = 'test-geheim-voor-de-controletekens';
 const PROEF = 'proefsleutel-van-de-test-1234';
 const BEHEER = 'beheersleutel-van-de-test-1234';
+const EXPORT = 'exportsleutel-van-de-test-1234';
 let W = null, W2 = null, httpBase = '', wsBase = '', http2 = '', why = '';
 
 async function start(extra) {
@@ -21,7 +22,7 @@ async function start(extra) {
   const plain = (v) => ({ type: 'plain_text', value: v });
   const w = await unstable_startWorker({
     config: CONFIG,
-    bindings: Object.assign({ JURISDICTION: plain(''), CODE_GEHEIM: plain(SECRET), CHECKPOINT_MS: plain('0'), BEHEER_SLEUTEL: plain(BEHEER),
+    bindings: Object.assign({ JURISDICTION: plain(''), CODE_GEHEIM: plain(SECRET), CHECKPOINT_MS: plain('0'), BEHEER_SLEUTEL: plain(BEHEER), EXPORT_SLEUTEL: plain(EXPORT),
       OPEN_VANAF: plain('2000-01-01'), OPENBAAR: plain('aan') }, extra || {}),
     dev: { server: { hostname: '127.0.0.1', port: 0 }, inspector: false, logLevel: 'error', persist: false }
   });
@@ -213,4 +214,44 @@ test('worker: page routes of the own domain (VE8): / and /k to /live/, the short
   r = await fetch(httpBase + '/api/klas', { method: 'POST', headers: { Origin: httpBase, 'Content-Type': 'application/json' }, body: JSON.stringify({ lesson: 'maandbudget', minutes: 25, mode: 'wedstrijd' }) });
   assert.equal(r.status, 200);
   assert.match((await r.json()).code, P.CLASS_RE);
+});
+
+// PLAN v3 DM5 in workerd: five classes of five teams each add their counts to the one counts object just before their wipe
+// ("Nu wissen"); the export shows the cell only with the export key, and only from 5 lessons. A practice class (test key) is
+// never counted.
+test('worker: anonymous counts object (DM5): one contribution per class at the wipe, export from 5 lessons', { skip }, async () => {
+  const exp = async (key) => fetch(httpBase + '/api/export', { headers: key ? { 'X-Exportsleutel': key } : {} });
+  assert.equal((await exp()).status, 403);
+  assert.equal((await exp('nee-dat-is-hem-niet-1234')).status, 403);
+  const start = await (await exp(EXPORT)).json();
+  const before = start.lesWeek.length;
+  async function lesson(i) {
+    const r = await createClass(httpBase, { lesson: 'maandbudget', minutes: 25, mode: 'wedstrijd' });
+    assert.equal(r.status, 200);
+    const { code, key } = r.json;
+    const T = await teacher(wsBase, code, key);
+    const ps = [];
+    for (let j = 0; j < 5; j++) ps.push(await pupil(wsBase, code, 'Tel' + i + 'Team' + j + 'x'));
+    await T.send({ t: 'state', state: 'running' });
+    for (const p of ps) {
+      await p.send({ t: 'events', seq: 1, batch: [ev('answer', { room: 'erin-eruit', q: 'vast', first: true, tries: 1, choice: 'b' }, code, 'maandbudget')] });
+      await p.take((m) => m.t === 'ack' && covers(m, 1), 5000);
+    }
+    await T.send({ t: 'state', state: 'ended' });
+    await T.send({ t: 'wipe' });
+    await T.closed;
+    for (const p of ps) p.close();
+  }
+  for (let i = 0; i < 4; i++) await lesson(i);
+  let e = await (await exp(EXPORT)).json();
+  assert.equal(e.lesWeek.length, before, 'four lessons: the cell stays hidden');
+  await lesson(4);
+  e = await (await exp(EXPORT)).json();
+  const cell = e.lesWeek.find((c) => c.les === 'maandbudget' && c.vorm === 'klasdoel');
+  assert.ok(cell, JSON.stringify(e));
+  assert.ok(cell.lessen >= 5);
+  const q = e.vraagWeek.find((c) => c.vraag === 'erin-eruit/vast');
+  assert.ok(q && q.keuzes.b >= 25, JSON.stringify(e.vraagWeek));
+  const all = JSON.stringify(e);
+  assert.ok(!/Tel\dTeam/.test(all), 'no team id in the counts');
 });

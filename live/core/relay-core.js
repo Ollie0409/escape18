@@ -14,6 +14,11 @@
    option ids, never a typed number) for the teacher's heatmap; at the end the teacher device gets the final team states once
    ({t:'eindstand'}) and runs the debrief locally from then on; the teacher can take a team out of the class views and back
    ({t:'weg', team, on}: its score stays as it is) and give it the next free name from the list ({t:'hernoem', team}).
+   Live mode F5 (PLAN v3 DM3, DM5): research logging is always off (no r=1, nothing to Google). A class records whether the
+   teacher left counting on (cls.tellen, default true) and whether it is a practice class made with the test key (cls.oefen).
+   Just before a class is deleted (wipe() or the sweep of tick()), opts.onWipe(class) gets one copy of it ({cls, teams}), so
+   the host can add its anonymous counts once (relay/src/tellingen.js decides what, if anything, is counted). A team that
+   connects again on a new socket counts one reconnection (T.rc), for the reliability counter of DM5.
    Used by relay/worker.js (Durable Object), relay/dev-server.mjs and the local transport (core/transport.js).
    Every output is {to, code, msg[, close]}: to = a conn id | 'teacher' | 'pupils' | 'all' (within class `code`);
    core.conns(code, to) resolves it to conn ids. close: true means the host should close those sockets after sending. */
@@ -85,6 +90,7 @@
     var wedstrijdOk = opts.wedstrijd || function () { return false; };
     var secret = opts.secret || ''; // for class codes made here (local host); the Durable Object host passes its own code
     var endedTtl = opts.endedTtlMs > 0 ? opts.endedTtlMs : P.ENDED_TTL_MS;
+    var onWipe = typeof opts.onWipe === 'function' ? opts.onWipe : null; // DM5: the host's counts, once per class
     // code -> {cls, keyHash, recHash, recTry:{fails, until}, teams:{id:TeamState}, order:[ids], seqs:{id:{h, s}}, endedAt, counter,
     //          waiting:[team ids], refused, rev, mrev, trev:{id: n}}
     var classes = {};
@@ -124,9 +130,11 @@
       var minutes = clampMin(args.minutes);
       var key = P.newKey(rand), recovery = P.newRecoveryCode(rand, secret);
       var C = {
-        // Research logging is always off in wedstrijdmodus: competition changes the measuring situation.
-        cls: { code: code, lesson: lesson, mode: mode, minutes: minutes, research: mode === 'les' && args.research === true, state: 'lobby', timer: { running: false, endsAt: null, leftMs: minutes * 60000 }, createdAt: t, expiresAt: t + P.HARD_TTL_MS,
-          locked: false, maxTeams: P.MAX_TEAMS, vorm: P.VORMEN.indexOf(args.vorm) >= 0 ? args.vorm : 'klasdoel' },
+        // Research logging never runs in the live mode (PLAN v3 DM3: no request to Google, the shell never opens a lesson with
+        // r=1). The field stays false so older pages that read it keep working.
+        cls: { code: code, lesson: lesson, mode: mode, minutes: minutes, research: false, state: 'lobby', timer: { running: false, endsAt: null, leftMs: minutes * 60000 }, createdAt: t, expiresAt: t + P.HARD_TTL_MS,
+          locked: false, maxTeams: P.MAX_TEAMS, vorm: P.VORMEN.indexOf(args.vorm) >= 0 ? args.vorm : 'klasdoel',
+          tellen: args.tellen !== false, oefen: args.oefen === true },
         // Only hashes: the key and the recovery code go to the teacher device once and are never stored here.
         keyHash: P.hashKey(key), recHash: P.hashKey(recovery), recTry: { fails: 0, until: 0 },
         teams: {}, order: [], seqs: {}, endedAt: null, counter: 0, waiting: [], refused: 0, rev: 1, mrev: 1, trev: {}
@@ -189,6 +197,10 @@
           if (o.transient === true) C.teams[o.team].httpAt = now(); else C.teams[o.team].online = true;
         }
         conns[conn].hello = resumed;
+      } else if (o.role === 'pupil' && o.transient !== true && C.teams[o.team]) {
+        // DM5: a known team on a new socket (not a wake-up, not a fallback request) is a reconnection; only the count is kept.
+        C.teams[o.team].rc = (C.teams[o.team].rc || 0) + 1;
+        markTeam(C, o.team);
       }
       // A socket that was waiting for admission before a wake-up waits again (admit() then sends it the welcome).
       if (o.role === 'pupil' && !resumed && o.waiting === true && C.waiting.indexOf(o.team) >= 0) conns[conn].waiting = true;
@@ -575,6 +587,8 @@
     }
     var pendingClose = {};
     function resolveDelete(code) {
+      // DM5: the host gets the class once, just before it is gone. A failing host never stops the wipe.
+      if (onWipe && classes[code]) { try { onWipe(exportClass(code)); } catch (e) { /* the counts lapse, the wipe goes on */ } }
       // Keep conn ids resolvable for the close output of this sweep, then forget them.
       pendingClose[code] = Object.keys(conns).filter(function (k) { return conns[k].code === code; });
       pendingClose[code].forEach(function (k) { delete conns[k]; });

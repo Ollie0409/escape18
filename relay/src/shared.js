@@ -47,7 +47,8 @@ export function corsHeaders(origin, methods) {
   };
 }
 
-// Body of POST /api/class -> {lesson, minutes, research, mode} or null. Unknown fields are dropped.
+// Body of POST /api/class -> {lesson, minutes, mode, tellen} or null. Unknown fields are dropped (also an old research flag:
+// the live mode never logs to Google, PLAN v3 DM3). tellen: false only when the teacher switched counting off (DM5, DO1).
 // mode is passed on only when it is a string (relay-core checks the value and refuses wedstrijd for lessons without the flag).
 export function parseCreateBody(text) {
   if (typeof text !== 'string' || text.length > MAX_BODY) return null; // body readers already cap the bytes
@@ -56,7 +57,7 @@ export function parseCreateBody(text) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return null;
   const lesson = typeof b.lesson === 'string' ? b.lesson : '';
   if (!P.SLUG_RE.test(lesson)) return null;
-  const out = { lesson, research: b.research === true };
+  const out = { lesson, tellen: b.tellen !== false };
   if (typeof b.minutes === 'number' || typeof b.minutes === 'string') out.minutes = Number(b.minutes);
   if (typeof b.mode === 'string') out.mode = b.mode.slice(0, 20);
   else if (b.mode !== undefined && b.mode !== null) return null;
@@ -66,16 +67,18 @@ export function parseCreateBody(text) {
 // Catalog -> {rooms(slug), known(slug), wedstrijd(slug)}. Only slugs in the catalog are known (relay-core then refuses others);
 // wedstrijd(slug) is true only for lessons with wedstrijd: true in the catalog.
 export function catalogIndex(cat) {
-  const map = new Map(), contest = new Set(), qmap = new Map();
+  const map = new Map(), contest = new Set(), qmap = new Map(), base = new Map();
   ((cat && cat.lessons) || []).forEach((l) => {
     if (l && typeof l.slug === 'string') {
+      base.set(l.slug, typeof l.variantOf === 'string' ? l.variantOf : l.slug); // DM5: lesson and variant in the counts
       map.set(l.slug, (l.rooms || []).map((r) => r.id));
       // F3: the questions of the lesson ('room/q'), so the relay keeps a first choice only for a real question (heatmap).
       qmap.set(l.slug, (l.rooms || []).flatMap((r) => (Array.isArray(r.questions) ? r.questions : []).map((q) => r.id + '/' + q)));
       if (l.wedstrijd === true) contest.add(l.slug);
     }
   });
-  return { rooms: (slug) => map.get(slug) || [], questions: (slug) => qmap.get(slug) || [], known: (slug) => map.has(slug), wedstrijd: (slug) => contest.has(slug), size: map.size };
+  return { rooms: (slug) => map.get(slug) || [], questions: (slug) => qmap.get(slug) || [], known: (slug) => map.has(slug), wedstrijd: (slug) => contest.has(slug),
+    base: (slug) => base.get(slug) || slug, size: map.size };
 }
 
 // One error frame as text (used when a connect is refused before relay-core has a conn).
@@ -103,8 +106,9 @@ export async function readBodyCapped(req, max) {
 }
 
 // API paths (PLAN v3 4.1). -> {route, code} or null. route: 'klas' (POST, new class), 'ws', 'zend', 'stand', 'herstel'
-// (with the class code), 'netwerktest', 'status', 'beheer'. The code is normalised but not checked here.
+// (with the class code), 'netwerktest', 'status', 'beheer', 'export' (the counts, DM5). The code is normalised but not checked here.
 export function parsePath(pathname) {
+  if (pathname === '/api/export') return { route: 'export', code: null };
   if (pathname === '/api/klas') return { route: 'klas', code: null };
   if (pathname === '/api/netwerktest') return { route: 'netwerktest', code: null };
   if (pathname === '/api/status') return { route: 'status', code: null };
@@ -129,11 +133,16 @@ export function parseFallbackBody(text) {
 export const OPEN_VANAF = '2027-02-26';
 export function pilotGate(env, now, given) {
   env = env || {};
-  const secret = typeof env.PROEF_SLEUTEL === 'string' && env.PROEF_SLEUTEL.length >= 16 ? env.PROEF_SLEUTEL : '';
-  if (secret && typeof given === 'string' && P.sameHash(P.sha256(given), P.sha256(secret))) return null;
+  if (testKeyOk(env, given)) return null;
   const from = /^\d{4}-\d{2}-\d{2}$/.test(env.OPEN_VANAF || '') ? env.OPEN_VANAF : OPEN_VANAF;
   if (dutchDate(now) < from) return 'pilot';
   return env.OPENBAAR === 'aan' ? null : 'pilot';
+}
+// True when the request carries the valid test key. A class made with it is a practice class (oefenles): its counts are never
+// kept (PLAN v3 DM5), also after 26 February 2027.
+export function testKeyOk(env, given) {
+  const secret = env && typeof env.PROEF_SLEUTEL === 'string' && env.PROEF_SLEUTEL.length >= 16 ? env.PROEF_SLEUTEL : '';
+  return !!(secret && typeof given === 'string' && P.sameHash(P.sha256(given), P.sha256(secret)));
 }
 // YYYY-MM-DD in the Netherlands (CET/CEST: last Sunday of March and of October, 01:00 UTC).
 export function dutchDate(now) {

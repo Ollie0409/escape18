@@ -2,7 +2,8 @@
 /* Escape 18 relay for local play and tests: Node + `ws`, around the SAME class object as the Worker (src/room.js, run by
    node-host.mjs on node:sqlite) and the same admin object (src/beheer.js). Same routes as src/worker.js (PLAN v3 4.1):
    POST /api/klas, GET /api/klas/{code}/ws, POST /api/klas/{code}/zend, GET /api/klas/{code}/stand, POST /api/klas/{code}/herstel,
-   GET /api/netwerktest (also as a socket), GET /api/status, POST /api/beheer, GET /health, and the page routes '/', '/k' and
+   GET /api/netwerktest (also as a socket), GET /api/status, POST /api/beheer, GET /api/export (opts.exportKey), GET /health,
+   and the page routes '/', '/k' and
    the short join link '/k/<class code>' (PLAN v3 VE8). Class codes carry check characters
    made with this process's secret (opts.secret). There is no rate-limit binding here (that is Cloudflare's), and the pilot lock
    is only on with opts.pilot (tests).
@@ -13,7 +14,9 @@
    the lessons load. Everything else in the repo (platform/, backend/, docs/, .git) is 404; / redirects to /live/.
    So http://localhost:8787/live/docent/ works; the served live/core/config.js gets relay = 'ws://<this host>' (in memory only,
    the file on disk is not changed).
-   Classes live in memory: a restart forgets them. Nothing is logged except the start-up line.
+   The anonymous weekly counts (src/tellingen.js, DM5) live in one in-memory store (`tellingen` on the returned object);
+   opts.tellingen === false switches them off, like TELLINGEN = 'uit'. A class made with the test key (opts.pilot) is a
+   practice class and is never counted. Classes live in memory: a restart forgets them. Nothing is logged except the start-up line.
    Usage: node dev-server.mjs [--port 8787] [--host 127.0.0.1] [--no-static] [--hibernate] [--origins http://192.168.1.5,...] */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -22,9 +25,10 @@ import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import P from '../live/core/protocol.js';
 import { CLOSED_LESSONS, DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, FALLBACK_BODY_MAX, jsonHeaders, MAX_BODY, originAllowed, originList,
-  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate } from './src/shared.js';
+  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate, testKeyOk } from './src/shared.js';
 import { readStored } from './src/room.js';
 import { Beheer } from './src/beheer.js';
+import { Tellingen } from './src/tellingen.js';
 import { ClassHost, FakeWs, NodeSql } from './node-host.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -114,9 +118,9 @@ function serveStatic(req, res, url, root, relayUrl, isLesson) {
   fs.createReadStream(file).pipe(res);
 }
 
-// Start a relay. Resolves to {url, wsUrl, port, classes, exportClass(code), secret, beheer, close()}.
+// Start a relay. Resolves to {url, wsUrl, port, classes, exportClass(code), secret, beheer, tellingen, close()}.
 // opts: {port, host, root, catalog, origins, static, hibernate ('always'), checkpointMs, endedTtlMs, secret, now,
-//        pilot (env for pilotGate: {PROEF_SLEUTEL, OPEN_VANAF, OPENBAAR}), plan, switchOn, adminKey, stats}.
+//        pilot (env for pilotGate: {PROEF_SLEUTEL, OPEN_VANAF, OPENBAAR}), plan, switchOn, adminKey, exportKey, tellingen, stats}.
 export function startDevServer(opts) {
   opts = opts || {};
   const root = path.resolve(opts.root || REPO_ROOT);
@@ -126,6 +130,8 @@ export function startDevServer(opts) {
   const now = opts.now || (() => Date.now());
   const classes = new Map(); // code -> ClassHost
   const beheer = new Beheer(new NodeSql(), { now });
+  const tellingen = new Tellingen(new NodeSql(), { now }); // DM5; its daily cleanup is tested on the object itself
+  const addCounts = opts.tellingen === false ? null : async (b) => { tellingen.add(JSON.parse(JSON.stringify(b))); }; // as over RPC
   const staticOn = opts.static !== false;
   let fallbackOn = true; // tests: stop answering the fallback (as if a proxy drops it), see setFallback()
 
@@ -133,7 +139,7 @@ export function startDevServer(opts) {
   // Run one event on a class (the host forgets the class once its storage is gone: wiped).
   function on(code, fn) { const h = hostOf(code); return h ? h.run(fn) : Promise.resolve(undefined); }
   function newHost(code) {
-    return new ClassHost({ cat, now: opts.now, hibernate: opts.hibernate, checkpointMs: opts.checkpointMs, endedTtlMs: opts.endedTtlMs, stats: opts.stats, secret,
+    return new ClassHost({ cat, now: opts.now, hibernate: opts.hibernate, checkpointMs: opts.checkpointMs, endedTtlMs: opts.endedTtlMs, stats: opts.stats, secret, tellingen: addCounts,
       afterRun: (h) => { if (h.created && !readStored(h.ctx.storage.sql)) { h.stop(); if (classes.get(code) === h) classes.delete(code); } } });
   }
 
@@ -154,7 +160,8 @@ export function startDevServer(opts) {
     do code = P.newClassCode(secret); while (classes.has(code));
     const h = newHost(code);
     classes.set(code, h);
-    const r = await h.run((room) => room.createClass({ code, lesson: body.lesson, minutes: body.minutes, research: body.research, mode: body.mode }));
+    const oefen = !!opts.pilot && testKeyOk(opts.pilot, req.headers['x-proefsleutel']);
+    const r = await h.run((room) => room.createClass({ code, lesson: body.lesson, minutes: body.minutes, mode: body.mode, tellen: body.tellen, oefen }));
     h.created = true;
     if (!r || !r.code) { classes.delete(code); h.stop(); return J(400, { error: (r && r.err) || 'les' }); }
     J(200, { code: r.code, key: r.key, recovery: r.recovery, expiresAt: r.expiresAt });
@@ -204,6 +211,10 @@ export function startDevServer(opts) {
       let b = null; try { b = JSON.parse((await readBody(req)) || 'null'); } catch (e) { b = null; }
       if (!b || typeof b.nieuweKlassen !== 'boolean') return J(400, { error: 'bad-frame' });
       return J(200, beheer.setSwitch(b.nieuweKlassen));
+    }
+    if (r.route === 'export') {
+      if (req.method !== 'GET' || !opts.exportKey || req.headers['x-exportsleutel'] !== opts.exportKey) return J(403, { error: 'export' });
+      return J(200, tellingen.export());
     }
     if (r.route === 'klas') return onCreate(req, res, origin);
     if (r.route === 'ws') return send(res, 426, 'Expected WebSocket');
@@ -270,7 +281,7 @@ export function startDevServer(opts) {
       const a = server.address();
       const hostName = a.family === 'IPv6' ? '[' + a.address + ']' : a.address;
       resolve({
-        port: a.port, url: 'http://' + hostName + ':' + a.port, wsUrl: 'ws://' + hostName + ':' + a.port, classes, secret, beheer,
+        port: a.port, url: 'http://' + hostName + ':' + a.port, wsUrl: 'ws://' + hostName + ':' + a.port, classes, secret, beheer, tellingen,
         // The class as relay-core has it ({cls, teams}), or null. Rebuilds the object from storage when it is hibernating.
         exportClass: (code) => { const h = hostOf(P.normCode(code)); if (!h) return null; const room = h.get(); const out = room.core.exportClass(P.normCode(code)); if (opts.hibernate === 'always') h.hibernate(); return out; },
         // tests: block the fallback and the socket probe like a strict proxy would

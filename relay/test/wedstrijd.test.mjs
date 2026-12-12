@@ -45,11 +45,11 @@ test('catalog: wedstrijd flag per lesson, never for route-18 and verzekerd; glob
   assert.match(cfg, /window\.E18P_CONFIG = \{ relay: '', wedstrijd: false,/);
 });
 
-test('mode: default les; wedstrijd only for flagged lessons; research forced off; mode in cls, welcome and snapshot', () => {
+test('mode: default les; wedstrijd only for flagged lessons; research always off (DM3); mode in cls, welcome and snapshot', () => {
   const { core } = setup();
   const les = core.createClass({ lesson: WLES, research: true });
   assert.equal(core.exportClass(les.code).cls.mode, 'les');
-  assert.equal(core.exportClass(les.code).cls.research, true);
+  assert.equal(core.exportClass(les.code).cls.research, false, 'PLAN v3 DM3: never research logging in the live mode');
   assert.throws(() => core.createClass({ lesson: 'route-18', mode: 'wedstrijd' }), /wedstrijd/);
   assert.throws(() => core.createClass({ lesson: 'verzekerd', mode: 'wedstrijd' }), /wedstrijd/);
   assert.throws(() => core.createClass({ lesson: WLES, mode: 'race' }), /mode/);
@@ -302,7 +302,9 @@ test('seq dedup set stays small when a client skips many seqs (the high-water ma
 });
 
 test('HTTP: mode on POST /api/klas (dev-server and the class object)', async () => {
-  assert.deepEqual(parseCreateBody(JSON.stringify({ lesson: WLES, mode: 'wedstrijd' })), { lesson: WLES, research: false, mode: 'wedstrijd' });
+  assert.deepEqual(parseCreateBody(JSON.stringify({ lesson: WLES, mode: 'wedstrijd' })), { lesson: WLES, tellen: true, mode: 'wedstrijd' });
+  assert.equal(parseCreateBody(JSON.stringify({ lesson: WLES, research: true, tellen: false })).research, undefined, 'DM3: no research flag');
+  assert.equal(parseCreateBody(JSON.stringify({ lesson: WLES, tellen: false })).tellen, false);
   assert.equal(parseCreateBody(JSON.stringify({ lesson: WLES, mode: 5 })), null);
   assert.equal(parseCreateBody(JSON.stringify({ lesson: WLES })).mode, undefined);
   const S = await startDevServer({ port: 0, static: false });

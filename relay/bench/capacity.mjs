@@ -9,6 +9,8 @@
       (a new constructor call on the next frame, counted by the Worker's BENCH counters) and wake with the same state.
    2. Fallback class: the same class with every client on short requests (VE5): teams poll every 10 s, the teacher every 3 s,
       until the end.
+   F5 (DM5): the WebSocket class qualifies for the anonymous counts (15 teams, counting on, no test key), so its one
+   contribution to the counts object (one RPC, one les_week row and a row per question) is part of what is measured.
    Measured (BENCH = '1' counters in the Worker and the objects): Worker requests, Durable Object requests (socket upgrades, RPCs,
    alarms, incoming socket messages / 20, as Cloudflare counts them), invocations, wake-ups (constructor calls), rows written
    (cursor.rowsWritten), CPU of the workerd process per invocation, and the time from a team's frame to the teacher's update.
@@ -260,12 +262,13 @@ async function fallbackClass(base) {
 }
 
 function costs(B, perInvocationS) {
-  const R = B.room || {}, H = B.beheer || {};
+  const R = B.room || {}, H = B.beheer || {}, TL = B.tellingen || {};
   const messages = R.messages || 0;
-  const doRequests = (R.accepts || 0) + (R.rpc || 0) + (R.fallback || 0) + (R.alarms || 0) + (H.rpc || 0) + Math.ceil(messages / 20);
-  const invocations = (R.accepts || 0) + (R.rpc || 0) + (R.fallback || 0) + (R.alarms || 0) + messages + (R.closes || 0) + (H.rpc || 0);
+  const doRequests = (R.accepts || 0) + (R.rpc || 0) + (R.fallback || 0) + (R.alarms || 0) + (H.rpc || 0) + (TL.rpc || 0) + Math.ceil(messages / 20);
+  const invocations = (R.accepts || 0) + (R.rpc || 0) + (R.fallback || 0) + (R.alarms || 0) + messages + (R.closes || 0) + (H.rpc || 0) + (TL.rpc || 0);
   const workerRequests = (B.worker.requests || 0);
-  return { workerRequests, doRequests, invocations, wakes: R.wakes || 0, rowsWritten: (R.rowsWritten || 0) + (H.rowsWritten || 0),
+  return { workerRequests, doRequests, invocations, wakes: R.wakes || 0, rowsWritten: (R.rowsWritten || 0) + (H.rowsWritten || 0) + (TL.rowsWritten || 0),
+    countsRpc: TL.rpc || 0, countsRows: TL.rowsWritten || 0,
     gbs: invocations * perInvocationS * GB, gbsAt50ms: invocations * 0.05 * GB, messages };
 }
 
@@ -311,6 +314,7 @@ async function main() {
   chk(ws.counted === ws.sentFrames, 'getelde antwoorden ' + ws.counted + ' != verstuurde frames ' + ws.sentFrames);
   chk(ws.unacked === 0, ws.unacked + ' frames zonder ack na het einde');
   chk(ws.closed === TEAMS, 'het wisalarm sloot ' + ws.closed + ' van ' + TEAMS + ' verbindingen');
+  chk(C.countsRpc === 1 && C.countsRows > 0, 'tellingen: ' + C.countsRpc + ' bijdragen (verwacht 1, DM5)');
   if (F) {
     chk(F.workerRequests <= GATE_N.fallbackRequests, 'terugvalklas ' + F.workerRequests + ' Worker-verzoeken > ' + GATE_N.fallbackRequests + ' (VE9)');
     chk(F.doRequests <= GATE_N.fallbackRequests, 'terugvalklas ' + F.doRequests + ' Durable Object-verzoeken > ' + GATE_N.fallbackRequests + ' (VE9)');
@@ -326,6 +330,7 @@ async function main() {
   line('duur (GB-s, gemeten ' + p50 + ' ms per aanroep)', C.gbs.toFixed(2), MODEL_N.gbs);
   line('duur (GB-s bij 50 ms per aanroep)', C.gbsAt50ms.toFixed(2), null, GATE_N.gbs);
   line('geschreven rijen', C.rowsWritten, MODEL_N.rowsWritten, GATE_N.rowsWritten);
+  line('  waarvan tellingen (DM5)', C.countsRows + ' (' + C.countsRpc + ' bijdrage)');
   line('CPU per aanroep (ms, workerd totaal)', cpuPer == null ? 'onbekend' : cpuPer.toFixed(2), null, '< ' + GATE_N.cpuMs);
   line('frame tot docent (ms, p50 / p99)', p50 + ' / ' + p99);
   line('slaap na ' + IDLE_S + ' s stilte', ws.hib ? (ws.hib.hibernated ? 'ja' : 'NEE') + ', stand ' + (ws.hib.stateKept ? 'gelijk' : 'ANDERS') : '?');
