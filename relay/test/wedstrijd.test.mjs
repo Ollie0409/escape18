@@ -231,9 +231,11 @@ test('DO16 and the F1 review: random recovery codes from someone with the class 
   const w = core.createClass({ lesson: WLES, mode: 'wedstrijd' });
   assert.ok(P.checkRecoveryCode(w.recovery, 'geheim-van-de-relay'));
   assert.equal(P.checkRecoveryCode(w.recovery, ''), false, 'the public algorithm without the secret does not make it');
-  // 200 guesses with the right format (and check characters as anyone can compute them without the secret)
+  // 200 guesses with the right format (and check characters as anyone can compute them without the secret). About one in 961
+  // random codes passes the secret check by chance; those are tries (below), the rest never are.
   for (let i = 0; i < 200; i++) {
-    const g = core.recover(w.code, P.newRecoveryCode());
+    let x; do x = P.newRecoveryCode(); while (P.checkRecoveryCode(x, 'geheim-van-de-relay'));
+    const g = core.recover(w.code, x);
     assert.equal(g.ok, false);
     assert.equal(g.err, 'herstel');
     assert.equal(g.left, P.RECOVERY_TRIES, 'no try used');
@@ -247,6 +249,15 @@ test('DO16 and the F1 review: random recovery codes from someone with the class 
   assert.equal(core.recover(w2.code, w2.recovery).err, 'dicht');
   clock.t += P.RECOVERY_LOCK_MS + 1;
   assert.equal(core.recover(w2.code, w2.recovery).ok, true);
+  // wrong tries only add up within one window of 10 minutes: 4 lucky ones spread over an hour never close it
+  const w3 = core.createClass({ lesson: WLES, mode: 'wedstrijd' });
+  for (let i = 0; i < 8; i++) {
+    let x; do x = P.newRecoveryCode(undefined, 'geheim-van-de-relay'); while (x === w3.recovery);
+    const g = core.recover(w3.code, x);
+    assert.equal(g.err, 'herstel', 'try ' + i);
+    if (i % 4 === 3) clock.t += P.RECOVERY_LOCK_MS + 1;
+  }
+  assert.equal(core.recover(w3.code, w3.recovery).ok, true);
 });
 
 test('names and mode survive dump/load; seq dedup is compact and still exact', () => {

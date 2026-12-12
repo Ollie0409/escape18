@@ -254,7 +254,8 @@ export async function recoveryScenario(httpBase, wsBase, secret) {
   const post = (herstel) => fetch(httpBase + '/api/klas/' + json.code + '/herstel', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'text/plain' }, body: JSON.stringify({ herstel }) }).then((r) => r.json());
   assert.deepEqual(await post('ABCDEFGH'), { error: 'herstel' }, 'a typing error (wrong check characters) costs no try');
   for (let i = 0; i < 2 * P.RECOVERY_TRIES + 2; i++) {
-    let guess; do guess = P.newRecoveryCode(); while (guess === json.recovery); // the right format, check characters without the secret
+    // the right format, check characters without the secret (one in about 961 passes by chance: those are left out here)
+    let guess; do guess = P.newRecoveryCode(); while (guess === json.recovery || (secret && P.checkRecoveryCode(guess, secret)));
     const g = await post(guess);
     assert.ok(g.error === 'herstel' || g.error === 'rate', JSON.stringify(g));
   }

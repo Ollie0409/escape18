@@ -125,7 +125,9 @@
     // (a time in the class state, no timer). Returns {ok, key, outs} or {ok: false, err: 'no-class' | 'herstel' | 'dicht', left, until}.
     // Only a code whose check characters pass with the secret is a try (F1 review): someone who knows the class code but not
     // the secret cannot make one, so random tries are refused before the counter ('herstel', no try used) and cannot shut the
-    // teacher out. The hosts refuse those even before the class object (Worker: counted against CODE_LIMIET per IP).
+    // teacher out. The hosts refuse those even before the class object (Worker: counted against CODE_LIMIET per IP). A random
+    // code still passes the 2 check characters once in about 961 tries; so wrong tries only add up within one window of
+    // P.RECOVERY_LOCK_MS: 5 such lucky codes inside 10 minutes would take thousands of requests from many addresses.
     function recover(code, recovery) {
       code = P.normCode(code);
       var C = classes[code], t = now();
@@ -135,6 +137,7 @@
       if (!P.checkRecoveryCode(given, secret)) return { ok: false, err: 'herstel', left: R.until > t ? 0 : P.RECOVERY_TRIES - R.fails };
       if (R.until > t) return { ok: false, err: 'dicht', until: R.until };
       if (!P.sameHash(P.hashKey(given), C.recHash)) {
+        if (!R.since || t - R.since > P.RECOVERY_LOCK_MS) { R.fails = 0; R.since = t; } // a new window
         R.fails++;
         if (R.fails >= P.RECOVERY_TRIES) { R.fails = 0; R.until = t + P.RECOVERY_LOCK_MS; }
         markMeta(C);
