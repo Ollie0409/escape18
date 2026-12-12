@@ -4,6 +4,12 @@
    - local mode: relay = '' -> the window that calls createClass (or hostLocal) runs a RelayCore and serves it to
      same-origin windows: directly (same window, parent, top, sibling frames), over BroadcastChannel('e18p-local') (other tabs)
      and over window.postMessage (frames whose host window cannot be reached directly).
+   - ws mode falls back to long-polling (fase 3): when the WebSocket cannot open, or keeps dropping before the relay greets it
+     (WS_FAILS times in a row), or WebSocket does not exist, the client uses POST/GET https://host/api/poll with the same frames
+     (relay/shared.js makePollHub). While on polling it checks every PROBE_MS whether /ws?probe=1 works again and then moves
+     back to the socket. Apps see no difference except client.via() ('ws', 'poll' or 'local') and the 'via' event.
+     o.via = 'poll' starts on polling (the teacher screen does this when its relay check found only the reserve channel).
+   - check(relay) -> Promise of 'ws' | 'poll' | 'none': the relay check for the teacher screen (probes, no class needed).
    The client sends hello itself on every (re)connect; callers never send hello. Outgoing 'events' frames get a seq (when they have
    none), are kept in memory + sessionStorage until the relay acks them, and are resent after a reconnect (backoff 1 to 15 s). */
 (function (root) {
@@ -18,6 +24,50 @@
   function ssSet(k, v) { try { var s = ss(); if (s) { if (v == null) s.removeItem(k); else s.setItem(k, v); } } catch (e) { /* private mode */ } }
   function isWs(relay) { return typeof relay === 'string' && /^wss?:\/\//i.test(relay); }
   function httpBase(relay) { return relay.replace(/^ws/i, 'http').replace(/\/ws\/?$/, '').replace(/\/+$/, ''); }
+  function wsBase(relay) { return relay.replace(/\/+$/, '').replace(/\/ws$/, ''); }
+  var TEXT = { 'Content-Type': 'text/plain;charset=UTF-8' }; // a "simple" request: no CORS preflight per poll
+  var WS_FAILS = 2;            // socket failures in a row before switching to long-polling
+  var POLL_FAILS = 2;          // polling failures in a row before trying the socket again (the relay may simply be down)
+  var PROBE_MS = 120000;       // on polling: how often to check whether the socket works again
+  var SHORT_MS = 10000;        // a socket that closes this soon after opening, before any welcome, counts as a failure
+  var POLL_TIMEOUT_MS = 35000; // a held GET answers within 20 s; no answer within this = the connection is gone
+
+  // fetch with a timeout; resolves to the JSON answer, rejects on network errors, timeouts, 429 and other HTTP errors.
+  function fetchJson(url, init, ms, ctrls) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    if (ctrl) { init.signal = ctrl.signal; if (ctrls) ctrls.push(ctrl); }
+    init.cache = 'no-store';
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
+    function done() { clearTimeout(t); if (ctrl && ctrls) { var i = ctrls.indexOf(ctrl); if (i >= 0) ctrls.splice(i, 1); } }
+    return fetch(url, init).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (j) { done(); return j; }, function (e) { done(); throw e; });
+  }
+  function probeWs(relay, ms) {
+    return new Promise(function (resolve) {
+      if (typeof root.WebSocket !== 'function') { resolve(false); return; }
+      var finished = false, sock = null, t = 0;
+      function fin(v) { if (finished) return; finished = true; clearTimeout(t); try { if (sock) sock.close(); } catch (e) { /* ignore */ } resolve(v); }
+      t = setTimeout(function () { fin(false); }, ms);
+      try { sock = new root.WebSocket(wsBase(relay) + '/ws?probe=1'); } catch (e) { fin(false); return; }
+      sock.onmessage = function () { fin(true); };
+      sock.onerror = function () { fin(false); };
+      sock.onclose = function () { fin(false); };
+    });
+  }
+  function probePoll(relay, ms) {
+    return fetchJson(httpBase(relay) + '/api/poll?probe=1', { method: 'GET' }, ms).then(function (j) { return !!(j && j.ok); }, function () { return false; });
+  }
+  // Relay check for the teacher screen: 'ws' (live), 'poll' (live over the reserve channel), 'none' (no relay reachable).
+  function check(relay, opts) {
+    opts = opts || {};
+    var ms = opts.timeoutMs || 5000;
+    if (!isWs(relay)) return Promise.resolve('none');
+    return probeWs(relay, ms).then(function (ok) {
+      return ok ? 'ws' : probePoll(relay, ms).then(function (ok2) { return ok2 ? 'poll' : 'none'; });
+    });
+  }
 
   // ---------------- local host ----------------
   var HOST = null;
@@ -134,6 +184,9 @@
     queue.forEach(function (f) { if (f.seq > seq) seq = f.seq; });
     var link = null; // {send(msg), close()}
     var ws = isWs(o.relay), PING_MS = ws ? 20000 : 4000, DEAD_MS = ws ? 60000 : 12000;
+    // Channel: 'local', or for a relay 'ws' (WebSocket) or 'poll' (long-polling); see WS_FAILS and PROBE_MS.
+    var via = !ws ? 'local' : (o.via === 'poll' || typeof root.WebSocket !== 'function') ? 'poll' : 'ws';
+    var wsFails = 0, pollFails = 0, greeted = false, switchNow = false, switching = false, probeT = 0;
     // The relay acks an events frame only once it is stored (relay/room.js stores at most every ~12 s). A frame still unacked
     // RESEND_MS after it was last sent is sent again on the next ping tick; the relay dedups by seq, so this never counts twice.
     var RESEND_MS = 45000, sentAt = {};
@@ -152,7 +205,7 @@
       }
       if ((msg.t === 'welcome' || msg.t === 'snapshot') && typeof msg.now === 'number' && bestRtt === Infinity) offset = msg.now - Date.now();
       if (msg.t === 'ack') { var n = queue.length; queue = queue.filter(function (f) { return f.seq !== msg.seq; }); delete sentAt[msg.seq]; if (queue.length !== n) persist(); }
-      if (msg.t === 'welcome' || msg.t === 'snapshot') { attempt = 0; flushQueue(); }
+      if (msg.t === 'welcome' || msg.t === 'snapshot') { attempt = 0; greeted = true; if (via === 'ws') wsFails = 0; else pollFails = 0; flushQueue(); }
       if (msg.t === 'error' && FATAL.indexOf(msg.code) >= 0) { fatal = true; }
       emit(msg.t, msg);
       if (fatal) { stop(); setStatus('offline'); }
@@ -162,27 +215,57 @@
       queue.forEach(function (f) { sendFrame(f); });
       var o2 = other; other = []; o2.forEach(function (f) { if (!rawSend(f)) other.push(f); });
     }
+    function setVia(v) { if (v !== via) { via = v; emit('via', v); } }
     function onOpen() {
+      switching = false;
       setStatus('online'); lastRx = Date.now();
+      emit('via', via);
       rawSend(role === 'pupil' ? { t: 'hello', team: team, v: P.V } : { t: 'hello', v: P.V });
-      ping();
+      if (via !== 'poll') ping(); // on polling the held GET is the heartbeat; a ping would only cost a request
       clearInterval(pingT);
+      clearInterval(probeT); probeT = 0;
+      if (via === 'poll' && typeof root.WebSocket === 'function') probeT = setInterval(probeBack, PROBE_MS);
       pingT = setInterval(function () {
         if (Date.now() - lastRx > DEAD_MS) { drop(); return; }
-        ping();
+        if (via !== 'poll') ping();
         var t = Date.now();
         queue.forEach(function (f) { if (t - (sentAt[f.seq] || 0) > RESEND_MS) sendFrame(f); });
       }, PING_MS);
     }
     function drop() { // connection lost: go offline and retry
       clearInterval(pingT); pingT = 0;
+      clearInterval(probeT); probeT = 0;
+      switching = false;
       var l = link; link = null;
       if (l) { try { l.close(); } catch (e) { /* ignore */ } }
       if (closed || fatal) return;
       setStatus('offline');
+      if (switchNow) { switchNow = false; clearTimeout(retryT); retryT = setTimeout(open, 50); return; } // other channel: at once
       schedule();
     }
-    function stop() { clearInterval(pingT); pingT = 0; clearTimeout(retryT); var l = link; link = null; if (l) { try { l.close(); } catch (e) { /* ignore */ } } }
+    function stop() { clearInterval(pingT); pingT = 0; clearInterval(probeT); probeT = 0; clearTimeout(retryT); var l = link; link = null; if (l) { try { l.close(); } catch (e) { /* ignore */ } } }
+    // A socket attempt ended. opened: it got as far as onopen; it counts as a failure when it never opened, or closed within
+    // SHORT_MS without a welcome (a proxy that accepts the upgrade and then kills it). WS_FAILS in a row: switch to polling.
+    function wsEnded(opened, openedAt, hadWelcome) {
+      if (!opened || (!hadWelcome && Date.now() - openedAt < SHORT_MS)) wsFails++; else wsFails = 0;
+      if (wsFails >= WS_FAILS) { wsFails = 0; setVia('poll'); switchNow = true; }
+    }
+    function pollFailed() {
+      pollFails++;
+      if (pollFails >= POLL_FAILS && typeof root.WebSocket === 'function') { pollFails = 0; setVia('ws'); }
+    }
+    // On polling: does the socket work again? Then move over without going offline for the app.
+    function probeBack() {
+      if (via !== 'poll' || !link || closed || fatal) return;
+      probeWs(o.relay, 5000).then(function (ok) {
+        if (!ok || via !== 'poll' || !link || closed || fatal) return;
+        clearInterval(pingT); pingT = 0; clearInterval(probeT); probeT = 0;
+        var l = link; link = null;
+        try { l.close(); } catch (e) { /* ignore */ }
+        setVia('ws'); switching = true; attempt = 0;
+        open();
+      });
+    }
     function schedule() {
       clearTimeout(retryT);
       var d = Math.min(15000, 1000 * Math.pow(2, attempt++)) * (0.8 + Math.random() * 0.4);
@@ -190,18 +273,78 @@
     }
     function open() {
       if (closed || fatal) return;
-      setStatus('connecting');
-      if (ws) openWs(); else openLocal();
+      if (!switching) setStatus('connecting');
+      greeted = false;
+      if (!ws) openLocal(); else if (via === 'poll') openPoll(); else openWs();
     }
+    function authQuery() { return 'code=' + encodeURIComponent(code) + '&role=' + role + (role === 'teacher' ? '&key=' + encodeURIComponent(key || '') : '&team=' + encodeURIComponent(team || '')); }
     function openWs() {
-      var q = 'code=' + encodeURIComponent(code) + '&role=' + role + (role === 'teacher' ? '&key=' + encodeURIComponent(key || '') : '&team=' + encodeURIComponent(team || ''));
-      var sock;
-      try { sock = new WebSocket(o.relay.replace(/\/+$/, '').replace(/\/ws$/, '') + '/ws?' + q); } catch (e) { drop(); return; }
+      var sock, opened = false, openedAt = 0;
+      if (typeof root.WebSocket !== 'function') { setVia('poll'); openPoll(); return; }
+      try { sock = new root.WebSocket(wsBase(o.relay) + '/ws?' + authQuery()); } catch (e) { wsEnded(false, 0, false); drop(); return; }
       var mine = { send: function (m) { if (sock.readyState !== 1) throw new Error('closed'); sock.send(JSON.stringify(m)); }, close: function () { try { sock.close(); } catch (e) { /* ignore */ } } };
-      sock.onopen = function () { link = mine; onOpen(); };
+      sock.onopen = function () { opened = true; openedAt = Date.now(); link = mine; onOpen(); };
       sock.onmessage = function (ev) { var p = P.parseFrame(String(ev.data)); if (p.ok) onMsg(p.msg); };
-      sock.onclose = function () { if (link === mine || !link) { link = null; drop(); } };
+      sock.onclose = function () { if (link === mine || !link) { wsEnded(opened, openedAt, greeted); link = null; drop(); } };
       sock.onerror = function () { /* onclose follows */ };
+    }
+    // Long-polling link: POST sends frames (in order, at most 50 per request), one GET is always waiting for messages.
+    // Message ids grow per session; since = the last id delivered, sent with every request so the relay drops what we have.
+    function openPoll() {
+      var base = httpBase(o.relay) + '/api/poll?' + authQuery();
+      var alive = true, sid = null, since = 0, outq = [], posting = false, ctrls = [];
+      function abortAll() { ctrls.slice().forEach(function (c) { try { c.abort(); } catch (e) { /* ignore */ } }); ctrls = []; }
+      var mine = {
+        send: function (m) { if (!alive) throw new Error('closed'); outq.push(m); kick(); },
+        close: function () {
+          if (!alive) return;
+          alive = false; abortAll();
+          if (sid) { try { fetch(base + '&sid=' + sid, { method: 'POST', headers: TEXT, body: '{"close":true}', keepalive: true }).catch(function () { /* gone */ }); } catch (e) { /* ignore */ } }
+        }
+      };
+      function lose() { if (!alive) return; alive = false; abortAll(); if (link === mine) { link = null; drop(); } }
+      function deliver(res) {
+        if (!alive) return;
+        lastRx = Date.now();
+        var list = (res && res.msgs) || [];
+        for (var i = 0; i < list.length && alive; i++) { var x = list[i]; if (x && typeof x.id === 'number' && x.id > since) { since = x.id; onMsg(x.m); } }
+        if (res && res.end) lose();
+      }
+      function kick() {
+        if (posting || !outq.length || !sid || !alive) return;
+        posting = true;
+        var frames = outq.splice(0, 50);
+        fetchJson(base + '&sid=' + sid, { method: 'POST', headers: TEXT, body: JSON.stringify({ frames: frames, since: since }) }, 20000, ctrls).then(function (res) {
+          posting = false;
+          if (!alive) return;
+          if (res.error) { lose(); return; } // 'sid': the relay forgot this session (restart, idle): start a new one
+          deliver(res); kick();
+        }, function () { posting = false; lose(); });
+      }
+      function poll() {
+        if (!alive) return;
+        fetchJson(base + '&sid=' + sid + '&since=' + since, { method: 'GET' }, POLL_TIMEOUT_MS, ctrls).then(function (res) {
+          if (!alive) return;
+          if (res.error) { lose(); return; }
+          deliver(res); poll();
+        }, function () { lose(); });
+      }
+      fetchJson(base, { method: 'POST', headers: TEXT, body: '{"frames":[]}' }, 15000, ctrls).then(function (res) {
+        if (!alive) return;
+        if (closed || fatal) { alive = false; return; }
+        if (res.error) { alive = false; onMsg({ t: 'error', code: res.error }); if (!fatal) drop(); return; }
+        sid = res.sid;
+        link = mine;
+        onOpen();
+        deliver(res);
+        poll();
+      }, function () {
+        if (!alive) return;
+        alive = false;
+        pollFailed();
+        if (link === mine) link = null;
+        drop();
+      });
     }
     function openLocal() {
       var params = { code: code, role: role, key: key, team: team };
@@ -268,6 +411,7 @@
       clockOffset: function () { return offset; },
       serverNow: function () { return Date.now() + offset; },
       status: function () { return status; },
+      via: function () { return via; },
       pending: function () { return queue.length; }
     };
     // A dropped wifi leaves a half-open socket that the heartbeat only notices after DEAD_MS: react to the browser's own
@@ -287,5 +431,5 @@
     return t;
   }
 
-  root.E18P_Transport = { createClass: createClass, connect: connect, hostLocal: hostLocal, LocalHost: LocalHost, findHost: findHost, teamId: teamId, isWs: isWs, httpBase: httpBase };
+  root.E18P_Transport = { createClass: createClass, connect: connect, check: check, hostLocal: hostLocal, LocalHost: LocalHost, findHost: findHost, teamId: teamId, isWs: isWs, httpBase: httpBase };
 })(typeof window !== 'undefined' ? window : this);
