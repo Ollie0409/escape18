@@ -267,3 +267,34 @@ const {chromium} = require('playwright');
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BouwregelsV4Test(unittest.TestCase):
+    """Afspraken bij inhoud v4.2: een dienst nooit verbergen op leeftijd (leeftijd is alleen informatie), en
+    kosten_bron mag bij elke kostenwaarde."""
+
+    def test_leeftijd_verbergt_niets_en_kosten_bron_overal(self):
+        import io
+        import sys
+        from contextlib import redirect_stderr, redirect_stdout
+        sys.path.insert(0, str(REPO / 'tools'))
+        import hulp_build
+        with tempfile.TemporaryDirectory() as tmp:
+            inhoud = Path(tmp) / 'inhoud'
+            shutil.copytree(HULP / 'voorbeeld-inhoud', inhoud)
+            f = inhoud / 'hulp.json'
+            d = json.loads(f.read_text(encoding='utf-8'))
+            for x in d['diensten'].values():
+                x['leeftijd_min'], x['leeftijd_max'] = 40, 99  # niemand van 17 tot 21 valt erbinnen
+            lokaal = next(x for x in d['diensten'].values() if x['bereik'] == 'lokaal')
+            lokaal['kosten'], lokaal['kosten_bron'] = 'lokaal-tarief', 'VB3'
+            f.write_text(json.dumps(d), encoding='utf-8')
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                code = hulp_build.main(['--inhoud', str(inhoud), '--repo-modus', '--vandaag', '2026-12-12', '--html', str(Path(tmp) / 'site')])
+            self.assertEqual(code, 0)
+            g = (Path(tmp) / 'site' / 'gratis-hulp' / 'index.html').read_text(encoding='utf-8')
+            js = (Path(tmp) / 'site' / 'gemeente.js').read_text(encoding='utf-8')
+        for x in d['diensten'].values():
+            self.assertIn(x['naam'], g)
+        self.assertIn(lokaal['naam'], js)
+        self.assertIn('Voor 40 tot en met 99 jaar.', g)
