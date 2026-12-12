@@ -12,6 +12,7 @@ import shutil
 from pathlib import Path
 
 import hulp_build as hb
+import hulp_iconen
 
 AFZENDER_NAAM = {
     'cak': 'CAK', 'zorgverzekeraar': 'Zorgverzekeraar', 'toeslagen': 'Toeslagen', 'belastingdienst': 'Belastingdienst',
@@ -21,7 +22,7 @@ AFZENDER_NAAM = {
 CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; worker-src 'self'; "
        "manifest-src 'self'; base-uri 'none'; form-action 'none'")
 CONTACT = 'olivierrunge@gmail.com'
-GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'zoek.js', 'agenda.js', 'gemeente.js', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
+GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'icoon-192.png', 'icoon-512.png', 'icoon-maskable-512.png', 'apple-touch-icon.png', 'zoek.js', 'agenda.js', 'gemeente.js', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
 GROEPEN = [('nu-al', 'Nu al'), ('maand-van-verjaardag', 'In de maand dat je 18 wordt'), ('daarna', 'Daarna'),
            ('jaarlijks', 'Elk jaar'), ('ouders', 'Voor je ouders')]
 MAAND_NAMEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
@@ -221,6 +222,7 @@ class Site:
             '<meta name="robots" content="noindex">', '<meta name="referrer" content="no-referrer">',
             '<title>%s</title>' % esc(titel), '<link rel="stylesheet" href="%shulp.css%s">' % (p, v),
             '<link rel="manifest" href="%smanifest.webmanifest">' % p, '<link rel="icon" href="%sicoon.svg" type="image/svg+xml">' % p,
+            '<link rel="apple-touch-icon" href="%sapple-touch-icon.png">' % p,
             '<script src="%sapp.js%s" defer></script>' % (p, v),
             ''.join('<script src="%s%s%s" defer></script>' % (p, x, v) for x in ((script,) if isinstance(script, str) else script or ())),
             '</head>', '<body>',
@@ -518,11 +520,16 @@ class Site:
             bestanden['brief/%s/index.html' % f.fm['id']] = self.brief(f)
         for rid, f in sorted(self.routes.items()):
             bestanden['route/%s/index.html' % rid] = self.route(f)
+        for naam in hulp_iconen.GROOTTES:  # vastgelegde PNG's (tools/hulp_iconen.py)
+            bestanden[naam] = (hulp_iconen.MAP / naam).read_bytes()
         bestanden['sw.js'] = service_worker(bestanden, sw_aan, self.av)
         for rel, tekst in bestanden.items():
             p = uit / rel
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(tekst, encoding='utf-8')
+            if isinstance(tekst, bytes):
+                p.write_bytes(tekst)
+            else:
+                p.write_text(tekst, encoding='utf-8')
         return sorted(bestanden)
 
 
@@ -665,7 +672,8 @@ def hash_van(bestanden):
     """sha256 over de bestanden en de letterbestanden, zodat elke wijziging een nieuwe versie geeft."""
     h = hashlib.sha256()
     for rel in sorted(bestanden):
-        h.update(rel.encode('utf-8') + b'\0' + bestanden[rel].encode('utf-8') + b'\0')
+        data = bestanden[rel]
+        h.update(rel.encode('utf-8') + b'\0' + (data if isinstance(data, bytes) else data.encode('utf-8')) + b'\0')
     for rel in LETTERS:
         f = hb.REPO / 'hulp' / rel
         h.update(rel.encode('utf-8') + b'\0' + (f.read_bytes() if f.exists() else b'') + b'\0')
@@ -691,12 +699,13 @@ MANIFEST = json.dumps({
     'name': '18 Hulp', 'short_name': '18 Hulp', 'description': 'Uitleg over officiële brieven en een checklist voor als je 18 wordt.',
     'lang': 'nl', 'id': './', 'start_url': './', 'scope': './', 'display': 'standalone',
     'background_color': '#f3f6f5', 'theme_color': '#036b66',
-    'icons': [{'src': 'icoon.svg', 'sizes': 'any', 'type': 'image/svg+xml', 'purpose': 'any'}],
+    'icons': [{'src': 'icoon.svg', 'sizes': 'any', 'type': 'image/svg+xml', 'purpose': 'any'},
+              {'src': 'icoon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+              {'src': 'icoon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+              {'src': 'icoon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
 }, ensure_ascii=False, indent=1) + '\n'
 
-ICOON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#f2b43c"/>'
-         '<text x="256" y="338" text-anchor="middle" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="800" '
-         'font-size="250" fill="#2a1d00">18</text></svg>\n')
+ICOON = hulp_iconen.svg()  # zelfde vaste vorm als de PNG's, zonder lettertype
 
 
 def bouw(build, uit, sw_aan=True):

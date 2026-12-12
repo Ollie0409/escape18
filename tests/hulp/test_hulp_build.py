@@ -160,7 +160,7 @@ class P25Test(unittest.TestCase):
 
 class HtmlTest(unittest.TestCase):
     """De gecommitte pagina's in hulp/ zijn precies wat de build maakt, en elke interne link bestaat."""
-    GEMAAKT = ['index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'zoek.js', 'agenda.js', 'gemeente.js', 'zoek/index.html',
+    GEMAAKT = ['index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'icoon-192.png', 'icoon-512.png', 'icoon-maskable-512.png', 'apple-touch-icon.png', 'zoek.js', 'agenda.js', 'gemeente.js', 'zoek/index.html',
                'gratis-hulp/index.html', 'afzender/incassobureau/index.html',
                'brief/voorbeeld-incasso/index.html', 'route/echt-of-nep/index.html', 'checklist/index.html']
 
@@ -172,8 +172,7 @@ class HtmlTest(unittest.TestCase):
             nieuw = sorted(str(p.relative_to(tmp)) for p in Path(tmp).rglob('*') if p.is_file())
             self.assertEqual(nieuw, sorted(self.GEMAAKT))
             for rel in nieuw:
-                self.assertEqual((Path(tmp) / rel).read_text(encoding='utf-8'),
-                                 (REPO / 'hulp' / rel).read_text(encoding='utf-8'), rel)
+                self.assertEqual((Path(tmp) / rel).read_bytes(), (REPO / 'hulp' / rel).read_bytes(), rel)
 
     def test_links_en_regels_van_de_paginas(self):
         import re
