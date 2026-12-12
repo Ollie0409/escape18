@@ -56,6 +56,13 @@ async function lessonEvents(p, code, list) {
   await f.evaluate((b) => parent.postMessage({ e18p: 'events', batch: b }, location.origin), batch);
 }
 const row = (page, team) => page.locator(`#board .b-rows [data-team="${team}"]`);
+// The teacher closes the board with Escape. The teacher page is brought to the front first: with pupil pages opened later in the
+// same context, WebKit sends the key to the page in front (a teacher's own screen always is).
+async function closeBoard(page) {
+  await page.bringToFront();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#projector')).toBeHidden();
+}
 
 test('mode choice: only with the switch (?wedstrijd=1) and the catalog flag; a les class looks as before', async ({ page, context, relay }) => {
   await page.goto(relay.url + '/live/docent/');
@@ -188,7 +195,7 @@ test('wedstrijd with 15 teams: names, board within 2 s, ranking toggle, pause, t
   await expect(page.locator('#board .b-time')).toHaveText(/^0[0-5]:\d\d$/);
 
   // Pause: overlay on the pupil page, the lesson is inert; the board says Pauze
-  await page.keyboard.press('Escape');
+  await closeBoard(page);
   await page.locator('#btnPause').click();
   for (const p of [p1, p2]) {
     await expect(p.locator('#o-pause')).toBeVisible();
@@ -198,7 +205,7 @@ test('wedstrijd with 15 teams: names, board within 2 s, ranking toggle, pause, t
   }
   await page.locator('#btnProjector').click();
   await expect(page.locator('#board .b-state')).toHaveText('Pauze');
-  await page.keyboard.press('Escape');
+  await closeBoard(page);
   await page.locator('#btnPause').click();
   await expect(p1.locator('#o-pause')).toBeHidden();
   expect(await p1.locator('#lesson').evaluate((f) => f.inert)).toBe(false);
@@ -251,7 +258,7 @@ test('relay stops mid-lesson: teams keep playing, their result codes typed by th
   await expect(row(page, s1.team)).toHaveAttribute('data-points', '30');
   await expect(row(page, s2.team)).toHaveAttribute('data-points', '15');
   await expect(row(page, bots[0].team)).toHaveAttribute('data-points', '50');
-  await page.keyboard.press('Escape');
+  await closeBoard(page);
 
   await relay.close();
   for (const p of [p1, p2]) await expect(p.locator('#bar-conn')).toContainText('offline');
@@ -364,7 +371,7 @@ test('WebSocket blocked: a pupil plays the whole class over long-polling, every 
     await expect(p.locator('#bar-pts-n')).toHaveText(want);
   }
   // teacher controls reach the polling pupil: pause and resume, then the end with the same points as the board
-  await page.keyboard.press('Escape');
+  await closeBoard(page);
   await page.locator('#btnPause').click();
   await expect(p.locator('#o-pause')).toBeVisible({ timeout: 3000 });
   await page.locator('#btnPause').click();
@@ -472,7 +479,7 @@ test.describe('axe', () => {
     expect(await axe(page, 'bord top 3')).toEqual([]);
     await page.locator('#pjView [data-view="alle"]').click();
     expect(await axe(page, 'bord alle teams')).toEqual([]);
-    await page.keyboard.press('Escape');
+    await closeBoard(page);
     await page.locator('#btnEnd').click();
     await page.locator('#dlgEndYes').click();
     await page.locator('#btnProjector').click();
@@ -480,7 +487,7 @@ test.describe('axe', () => {
     expect(await axe(page, 'bord podium')).toEqual([]);
     await page.emulateMedia({ colorScheme: 'dark' });
     expect(await axe(page, 'bord podium donker')).toEqual([]);
-    await page.keyboard.press('Escape');
+    await closeBoard(page);
     await expect(page.locator('#liveCodeForm')).toBeVisible();
     await page.locator('#liveCodeInput').fill('ABCD');
     await page.locator('#liveCodeForm button[type=submit]').click();
