@@ -75,7 +75,7 @@
   // d: {model (core/board.js), ended, stage ('podium' | 'klas', at the end), title, clock, stateText, paused, noTime, mark(n) -> marker html}
   function render(el, d) {
     if (!el) return;
-    var html = d.ended ? endHtml(d) : runningHtml(d);
+    var html = d.ended && d.model.view !== 'leeg' ? endHtml(d) : runningHtml(d); // "Bord leeg" stays empty at the end too
     if (el.__html === html) return;
     el.__html = html;
     el.innerHTML = html;

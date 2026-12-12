@@ -257,6 +257,12 @@ test('wedstrijd with 15 teams: class goal within 2 s, top 3 with one click, Bord
   const open = relay.exportClass(code).teams.reduce((n, t) => n + t.roomsDone.length, 0);
   await expect(page.locator('#board .b-result-big')).toHaveText('Samen hebben jullie ' + open + ' kamers geopend.');
   await expect(page.locator('#board .podium, #board [data-team]')).toHaveCount(0);
+  // "Bord leeg" also holds at the end: no class result, no goal, only the lesson title; one click back
+  await page.locator('#pjBlank').click();
+  await expect(page.locator('#board .b-blank-title')).toHaveText(L.title);
+  await expect(page.locator('#board .b-result, #board .b-goal, #board [data-team]')).toHaveCount(0);
+  await page.locator('#pjBlank').click();
+  await expect(page.locator('#board .b-result-big')).toBeVisible();
   await closeBoard(page);
   await expect(page.locator('#resWrap table')).toHaveCount(0);
   await expect(page.locator('#resWrap')).toContainText('Samen ' + open + ' kamers open.');

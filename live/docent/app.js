@@ -499,7 +499,7 @@
       b.disabled = ended;
     });
     $('pjBlank').setAttribute('aria-pressed', String(S.blank));
-    show('pjBlankTime', on && S.blank && !ended);
+    show('pjBlankTime', on && S.blank);
     $('pjBlankTime').setAttribute('aria-pressed', String(!S.blankTime));
     show('pjSkip', on && ended && !S.blank && S.endStage === 'podium');
     if (lobbyOn) {
