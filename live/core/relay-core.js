@@ -153,7 +153,7 @@
       else return { ok: false, err: 'role', conn: null };
       var conn = 'c' + (++connN);
       // transient: one short HTTP request of the fallback (VE5). It never marks a team online or offline; the request time does.
-      conns[conn] = { code: code, role: o.role, team: o.role === 'pupil' ? o.team : null, hello: false, transient: o.transient === true, waiting: false };
+      conns[conn] = { code: code, role: o.role, team: o.role === 'pupil' ? o.team : null, hello: false, transient: o.transient === true, waiting: false, kh: o.role === 'teacher' ? C.keyHash : null };
       // Optional resume (Durable Object host waking from hibernation, or a fallback request): the client already said hello,
       // so mark it greeted again without a new welcome/snapshot. A pupil whose team is unknown stays un-greeted (resumed: false).
       var resumed = false;
@@ -467,6 +467,11 @@
       if (!C) return [];
       var p = P.parseFrame(frame);
       if (!p.ok) return [out(conn, c.code, { t: 'error', code: 'bad-frame' })];
+      if (c.role === 'teacher' && c.kh !== C.keyHash) { // DO16: the key was replaced by a takeover; a teacher socket that had not said hello yet is not in 'teacher' outputs
+        var gone = out(conn, c.code, { t: 'error', code: 'taken' });
+        gone.close = true;
+        return [gone];
+      }
       return c.role === 'teacher' ? teacherFrame(conn, c, C, p.msg) : pupilFrame(conn, c, C, p.msg);
     }
 

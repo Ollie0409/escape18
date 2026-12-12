@@ -37,6 +37,7 @@ export const CHECKPOINT_MS = 90000;
 export const MAX_SOCKETS = 2 * P.MAX_TEAMS_UP + 10; // per class object: teams may have two tabs, plus teacher tabs
 export const RATE = { burst: 10, perSec: 1, closeAfter: 30 }; // VE3: 1 frame per second on average, short bursts allowed
 export const ATTACHMENT_MAX = 1900;          // bytes; Cloudflare allows 2048 per socket attachment
+const MAX_BUCKETS = 200;
 export const FALLBACK_FRAMES = 20;           // frames per fallback request
 
 const SCHEMA = [
@@ -196,7 +197,10 @@ export class Room {
   // A fallback client has no socket: its bucket lives in memory (a fresh one after a wake-up; its requests are 3 s or more apart).
   allow(key) {
     let b = this.buckets.get(key);
-    if (!b) { b = this.fresh(); this.buckets.set(key, b); }
+    if (!b) {
+      if (this.buckets.size >= MAX_BUCKETS) this.buckets.clear(); // team ids are the client's choice: never let this map grow without end
+      b = this.fresh(); this.buckets.set(key, b);
+    }
     return this.take(b);
   }
 
@@ -390,11 +394,17 @@ export class Room {
     const reply = (status, obj) => ({ status, body: JSON.stringify(obj) });
     if (!this.live()) return reply(200, { error: 'no-class' });
     const teacher = typeof who.key === 'string';
-    if (!this.allow('h:' + (teacher ? 'docent' : who.team))) return reply(429, { error: 'rate' });
+    // The bucket is charged to whoever the request proves to be: a wrong key must not use up the teacher's bucket (anyone with
+    // the class code could then starve the teacher's fallback), so it goes into one shared bucket for refused keys.
     const r = teacher
       ? this.core.connect(this.code, { role: 'teacher', key: who.key, transient: true, resume: true })
       : this.core.connect(this.code, { role: 'pupil', team: who.team, transient: true, resume: true });
-    if (!r.ok) { if (r.err === 'key') this.count('keyRefused'); return reply(200, { error: r.err }); }
+    if (!r.ok) {
+      if (r.err === 'key') this.count('keyRefused');
+      if (!this.allow('h:fout')) return reply(429, { error: 'rate' });
+      return reply(200, { error: r.err });
+    }
+    if (!this.allow('h:' + (teacher ? 'docent' : who.team))) { this.core.drop(r.conn); return reply(429, { error: 'rate' }); }
     const H = this.http = { conn: r.conn, msgs: [] };
     try {
       if (kind === 'zend') {

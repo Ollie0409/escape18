@@ -285,3 +285,57 @@ both('fallback: a name switch is written at once (the client only resends events
   assert.equal(T.all('team').at(-1).team.answers.n, 3, 'counted once, also after a wake-up');
   assert.ok(!again.msgs.some((m) => m.t === 'error'));
 });
+
+// ---------- review of F1: security, durability ----------
+both('fallback: wrong keys from a pupil cannot use up the teacher bucket; a pupil cannot send teacher frames over /zend either', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  const bad = () => S.run((x) => x.fallback('stand', { key: 'q'.repeat(43) }, [])).then((x) => ({ status: x.status, ...JSON.parse(x.body) }));
+  let refused = 0;
+  for (let i = 0; i < 40; i++) { const r = await bad(); if (r.status === 429) refused++; }
+  if (!h) assert.ok(refused > 0, 'the wrong keys are limited themselves (the buckets are memory only: a rebuilt object starts fresh)');
+  const ok = await S.run((x) => x.fallback('stand', { key: c.key }, []));
+  assert.equal(ok.status, 200, 'the real teacher is not limited by them');
+  assert.equal(JSON.parse(ok.body).msgs[0].t, 'snapshot');
+  for (const f of [{ t: 'timer', action: 'start' }, { t: 'state', state: 'running' }, { t: 'lock', on: true }, { t: 'admit', all: true }, { t: 'teams', max: 30 }, { t: 'lesson', slug: LESSON }, { t: 'wipe' }]) {
+    const r = await S.run((x) => x.fallback('zend', { team: 'TeamHTTP01' }, [{ t: 'hello', team: 'TeamHTTP01', v: 1 }, f])).then((x) => JSON.parse(x.body));
+    assert.ok(r.msgs.some((m) => m.t === 'error' && m.code === 'docent'), f.t);
+  }
+  assert.equal(S.stored().meta.cls.state, 'lobby');
+  assert.ok(S.stored(), 'still there');
+});
+
+both('takeover: a teacher socket that had the old key but had not said hello yet is closed and cannot act after the takeover (DO16)', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  const old = await S.sock({ t: 'sleutel', key: c.key }); // key accepted, no hello yet
+  const r = await S.run((x) => x.recover(c.recovery));
+  assert.ok(r.key && r.key !== c.key);
+  await old.send({ t: 'hello', v: 1 });
+  await old.send({ t: 'state', state: 'running' });
+  assert.equal(old.take('error').code, 'taken');
+  assert.ok(old.ws.closedWith, 'closed');
+  assert.equal(old.take('snapshot'), undefined);
+  assert.equal(S.stored().meta.cls.state, 'lobby');
+  const fresh = await S.teacher(r.key);
+  assert.equal(fresh.take('snapshot').cls.state, 'lobby');
+  const viaFallback = await S.run((x) => x.fallback('stand', { key: c.key }, []));
+  assert.equal(JSON.parse(viaFallback.body).error, 'key');
+});
+
+both('durability: events held only in a socket attachment reach a row when that socket closes or errors, and are never acked before', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  const T = await S.teacher(c.key);
+  const p = await S.pupil('TeamAAAA01');
+  await T.send({ t: 'state', state: 'running' });
+  await p.send(frame(1, [answer('actie')]));
+  await S.advance(10_000);
+  await p.send(frame(2, [answer('rekening')]));
+  assert.ok(!p.all('ack').some((m) => covers(m, 2)), 'seq 2 is not in a row yet: no ack');
+  assert.ok(!JSON.stringify(S.stored().teams).includes('rekening'), 'not in the row yet');
+  await S.run((r) => r.closed(p.ws));
+  const row = S.stored().teams.find((t) => t.team.team === 'TeamAAAA01');
+  assert.ok(JSON.stringify(row).includes('rekening'), 'written when the socket closed');
+  assert.ok(covers(row.seqs, 2) || row.seqs.h >= 2);
+});
