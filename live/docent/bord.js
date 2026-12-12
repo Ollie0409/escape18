@@ -7,6 +7,9 @@
    At the end: in the race a podium of the top 3 (at most 20 seconds, the teacher can skip it), then always the class result.
    No race lanes, no full ranking, no team outside the top 3, no teacher-only information (BO2, P8).
    Not colour alone: every team in the top 3 has its name and a marker with a pattern and its team number.
+   F3 (PLAN v3 DO6, DO7, DO16): a highlighted question ("uitgelicht": the question and the discussion prompt; the distribution
+   per option and the right answer only when core/regie.js says the question is open), the debrief of three concepts after the
+   class result, and html() so the same board can go to a separate board window (bord.html, over a BroadcastChannel).
    app.js calls render() on every class update and clock() on every timer tick. */
 (function (root) {
   'use strict';
@@ -45,8 +48,38 @@
     return '<section class="b-top" aria-labelledby="bTopH"><h2 id="bTopH" class="b-h">Top 3 op zorgscore</h2>' + body + '</section>';
   }
 
+  // DO6: one highlighted question. sp from core/regie.js spotlight(): never who chose what; options only when open.
+  function spotHtml(sp) {
+    var out = '<section class="b-spot" aria-labelledby="bSpotH"><h2 class="b-h" id="bSpotH">Uitgelicht: ' + esc(sp.roomTitle) + '</h2>' +
+      '<p class="b-spot-q">' + esc(sp.prompt) + '</p>';
+    if (sp.open && sp.options) {
+      out += '<ul class="b-opts">' + sp.options.map(function (o) {
+        return '<li class="' + (o.right ? 'is-right' : '') + '"><span class="b-opt-l">' + esc(o.letter) + '</span><span class="b-opt-t">' + esc(o.text) +
+          (o.right ? ' <span class="b-opt-ok">' + FLAG + 'goed antwoord</span>' : '') + '</span>' +
+          '<span class="b-opt-bar" aria-hidden="true"><span style="width:' + o.pct + '%"></span></span><span class="b-opt-p">' + o.pct + '%</span></li>';
+      }).join('') + '</ul><p class="b-spot-note">Percentage van de teams, afgerond op 10.</p>';
+    } else if (sp.open && sp.answer) {
+      out += '<p class="b-spot-answer">' + FLAG + 'Goed antwoord: <b>' + esc(sp.answer) + '</b></p>';
+    }
+    if (sp.open && sp.explain) out += '<p class="b-spot-explain">' + esc(sp.explain) + '</p>';
+    if (!sp.open) out += '<p class="b-spot-ask">' + esc(sp.ask) + '</p>';
+    return out + '</section>';
+  }
+  // DO7: three concepts, each with one explanation sentence and one discussion question.
+  function debriefHtml(db) {
+    return '<section class="b-debrief" aria-labelledby="bDebH"><h2 class="b-end-title" id="bDebH">' + esc(db.title) + '</h2><ol class="b-deb-list">' +
+      db.items.map(function (it) {
+        return '<li>' + (it.concept ? '<h3 class="b-deb-c">' + esc(it.concept) + '</h3>' : '') + (it.explain ? '<p class="b-deb-e">' + esc(it.explain) + '</p>' : '') +
+          '<p class="b-deb-q"><b>Bespreek:</b> ' + esc(it.ask) + '</p></li>';
+      }).join('') + '</ol></section>';
+  }
+
   function runningHtml(d) {
     var m = d.model;
+    if (d.spot) {
+      var p = d.paused ? '<p class="b-pause" role="status">' + PAUSE + '<span>Pauze. Kijk even naar het bord.</span></p>' : '';
+      return '<div class="b-main b-spotlight">' + p + spotHtml(d.spot) + '</div>';
+    }
     if (m.view === 'leeg') {
       return '<div class="b-blank"><p class="b-blank-title">' + esc(d.title) + '</p>' + clockHtml(d) + '</div>';
     }
@@ -59,6 +92,8 @@
 
   function endHtml(d) {
     var m = d.model, g = m.goal, out = '<div class="b-end">';
+    if (d.spot) return out + spotHtml(d.spot) + '</div>'; // DO6: after the end a highlighted question is always open
+    if (d.stage === 'nabespreking' && d.debrief) return out + debriefHtml(d.debrief) + '</div>';
     out += '<h2 class="b-end-title" id="bEndH">Einde van de les</h2>';
     if (d.stage === 'podium' && m.podium) {
       out += '<section class="b-podium" aria-label="Top 3 op zorgscore">' + placesHtml(m.podium, d.mark, 'podium') + '</section>';
@@ -72,13 +107,18 @@
     return out + '</div>';
   }
 
-  // d: {model (core/board.js), ended, stage ('podium' | 'klas', at the end), title, clock, stateText, paused, noTime, mark(n) -> marker html}
+  // d: {model (core/board.js), ended, stage ('podium' | 'klas' | 'nabespreking', at the end), title, clock, stateText, paused,
+  //     noTime, mark(n) -> marker html, spot (core/regie.js spotlight or null), debrief (core/regie.js debrief or null)}
+  function html(d) {
+    if (d.model.view === 'leeg') return runningHtml({ model: d.model, title: d.title, clock: d.clock, stateText: d.stateText, paused: d.paused, noTime: d.noTime }); // "Bord leeg" stays empty, also at the end
+    return d.ended ? endHtml(d) : runningHtml(d);
+  }
   function render(el, d) {
     if (!el) return;
-    var html = d.ended && d.model.view !== 'leeg' ? endHtml(d) : runningHtml(d); // "Bord leeg" stays empty at the end too
-    if (el.__html === html) return;
-    el.__html = html;
-    el.innerHTML = html;
+    var html_ = html(d);
+    if (el.__html === html_) return;
+    el.__html = html_;
+    el.innerHTML = html_;
   }
   // Timer tick: only the clock and the state line, no full render.
   function clock(el, text, stateText, paused) {
@@ -90,5 +130,5 @@
     el.__html = null; // the cached html no longer matches the DOM exactly
   }
 
-  root.E18P_BoardView = { render: render, clock: clock };
+  root.E18P_BoardView = { render: render, clock: clock, html: html };
 })(window);

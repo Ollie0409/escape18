@@ -82,6 +82,59 @@
       </div>
     </section>
 
+    <!-- 1b. Wedstrijd set-up (PLAN v3 DO1): one screen, defaults everywhere, QR within 60 seconds -->
+    <section id="vSetup" class="view stack" aria-labelledby="hSetup" hidden>
+      <div class="stack tight">
+        <p class="eyebrow">Stap 1 van 3: klaarzetten</p>
+        <h1 id="hSetup" tabindex="-1">Wedstrijd klaarzetten</h1>
+        <p class="lead" id="suLesson"></p>
+      </div>
+      <form id="setupForm" class="card stack setup" novalidate>
+        <fieldset id="suVariant" class="choice" hidden>
+          <legend>Variant</legend>
+          <div id="suVariantList" class="choice-list"></div>
+        </fieldset>
+        <div class="field">
+          <label for="suEnd">Hoe laat eindigt de les?</label>
+          <span class="hint" id="suEndHint">Niet verplicht. Er blijven 8 minuten over voor de nabespreking. Zonder eindtijd speelt de klas 25 minuten.</span>
+          <input type="time" id="suEnd" class="time-in" aria-describedby="suEndHint suPlay">
+          <p id="suPlay" class="note" role="status" aria-live="polite"></p>
+        </div>
+        <fieldset class="choice">
+          <legend>Wat ziet de klas op het bord?</legend>
+          <div class="choice-list">
+            <label class="check"><input type="radio" name="suVorm" value="klasdoel" checked><span><b>Klasdoel</b> <span class="hint">Samen zoveel mogelijk kamers open. Geen team in beeld.</span></span></label>
+            <label class="check"><input type="radio" name="suVorm" value="race"><span><b>Klasdoel en top 3</b> <span class="hint">Met de 3 zorgvuldigste teams. Kan ook later met één klik.</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Ziet de klas uw scherm?</legend>
+          <div class="choice-list">
+            <label class="check"><input type="radio" name="suMirror" value="ja" checked><span><b>Ja</b> <span class="hint">Mijn scherm staat ook op het bord. Dan toont dit scherm niets wat een team aanwijst of een antwoord verklapt.</span></span></label>
+            <label class="check"><input type="radio" name="suMirror" value="nee"><span><b>Nee</b> <span class="hint">Het bord staat in een eigen venster op het digibord.</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Hoeveel teams?</legend>
+          <div class="choice-list">
+            <label class="check"><input type="radio" name="suMax" value="20" checked><span><b>Tot 20 teams</b></span></label>
+            <label class="check"><input type="radio" name="suMax" value="30"><span><b>Tot 30 teams</b> <span class="hint">Voor een grote klas of twee klassen samen.</span></span></label>
+          </div>
+        </fieldset>
+        <div class="field" id="suProefWrap" hidden>
+          <label for="suProef">Testsleutel</label>
+          <span class="hint" id="suProefHint">Alleen voor proeflessen tot 26 februari 2027. U krijgt hem van Escape 18.</span>
+          <input type="password" id="suProef" autocomplete="off" spellcheck="false" aria-describedby="suProefHint">
+        </div>
+        <p id="suErr" class="err" role="alert"></p>
+        <div id="suNote" class="note" role="status" hidden></div>
+        <div class="row">
+          <button type="submit" class="btn big" id="suGo">Klas aanmaken</button>
+          <button type="button" class="btn ghost" id="suBack">Andere les kiezen</button>
+        </div>
+      </form>
+    </section>
+
     <!-- 2/3. Class: lobby + running -->
     <section id="vClass" class="view stack" aria-labelledby="hClass" hidden>
       <div class="row between">
@@ -91,6 +144,10 @@
           <p id="clsMode" class="badge sun" hidden>Wedstrijd</p>
         </div>
         <div class="row no-print">
+          <button type="button" class="btn ghost" id="btnBoardWin" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9h18"/></svg>
+            <span>Bord in eigen venster</span>
+          </button>
           <button type="button" class="btn ghost" id="btnProjector" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>
             <span id="btnProjectorTxt">Projectorweergave</span>
@@ -124,6 +181,7 @@
         </div>
         <p class="muted" id="lobbyLead">Teams verschijnen hier zodra ze meedoen. Elk team ziet zijn eigen naam en kleur groot op het scherm.</p>
         <ul id="lobbyTeams" class="lobby-teams" aria-label="Teams in de wachtruimte"></ul>
+        <p id="endTimeNote" class="note" hidden></p>
         <div class="minutes row">
           <span class="label" id="minLabel">Speeltijd</span>
           <span class="stepper" role="group" aria-labelledby="minLabel">
@@ -154,14 +212,29 @@
         </div>
 
         <div class="summary" id="summary" aria-label="Samenvatting van de klas"></div>
+      </div>
 
+      <!-- Wedstrijd, PLAN v3 DO3 and DO6: per question, never per team -->
+      <section id="heat" class="card stack" aria-labelledby="hHeat" hidden>
+        <h2 id="hHeat">Welke vraag mist de klas?</h2>
+        <p class="small" id="heatLead">Per vraag: welk deel van de teams het in één keer goed had, na een hint of een tweede poging, of met 0 punten. Afgerond op 10 procent, vanaf 3 antwoorden. Hoe de teams kozen en het goede antwoord ziet u pas als 80 procent van de teams de vraag voorbij is.</p>
+        <div id="spotBar" class="note row between spot-bar" hidden>
+          <p id="spotTxt" role="status"></p>
+          <button type="button" class="btn small" id="btnSpotEnd">Klaar met uitlichten</button>
+        </div>
+        <div class="table-wrap" id="heatWrap" role="region" aria-labelledby="hHeat" tabindex="0"></div>
+      </section>
+
+      <div id="running2" class="stack" hidden>
         <div class="row between no-print">
           <h2>Teams</h2>
+          <button type="button" class="btn ghost small" id="btnManage" aria-expanded="false" aria-controls="teamGrid" hidden>Teams beheren</button>
           <label class="check inline" for="fltStuck">
             <input type="checkbox" id="fltStuck">
             <span>Alleen teams die vastzitten <span class="hint">(4 minuten geen voortgang)</span></span>
           </label>
         </div>
+        <p id="manageNote" class="note" hidden>Uit de les halen kunt u terugdraaien. Het team houdt zijn punten. Een andere naam komt uit de vaste lijst.</p>
         <p id="gridEmpty" class="muted" hidden></p>
         <ul id="teamGrid" class="team-grid" aria-label="Voortgang per team"></ul>
       </div>
@@ -242,6 +315,17 @@
         <button type="button" class="btn ghost" id="btnNew" hidden>Nieuwe les kiezen</button>
       </div>
       <div id="endNote" class="note" role="status" hidden></div>
+      <!-- Wedstrijd, PLAN v3 DO7: the debrief runs on this device from the final state, also after the class is wiped -->
+      <section id="deb" class="card stack" aria-labelledby="hDeb" hidden>
+        <h2 id="hDeb">Nabespreking</h2>
+        <p class="small" id="debLead"></p>
+        <ol id="debList" class="deb-list"></ol>
+        <div class="row">
+          <button type="button" class="btn" id="btnDebBoard">Toon de nabespreking op het bord</button>
+          <button type="button" class="btn ghost" id="btnWipe">Nu wissen</button>
+        </div>
+        <p id="wipeNote" class="small" role="status"></p>
+      </section>
       <details id="recovery" class="card flat" hidden>
         <summary>Herstelcode</summary>
         <div class="stack small">
@@ -274,6 +358,8 @@
         <button type="button" class="btn ghost small" id="pjBlank" aria-pressed="false" hidden>Bord leeg</button>
         <button type="button" class="btn ghost small" id="pjBlankTime" aria-pressed="false" hidden>Tijd ook weg</button>
         <button type="button" class="btn ghost small" id="pjSkip" hidden>Naar het klasresultaat</button>
+        <button type="button" class="btn ghost small" id="pjDeb" hidden>Nabespreking</button>
+        <button type="button" class="btn ghost small" id="pjSpotEnd" hidden>Klaar met uitlichten</button>
         <button type="button" class="btn ghost" id="pjClose">Sluiten <span class="hint">(Esc)</span></button>
       </div>
     </div>
@@ -309,6 +395,18 @@
   </div>
 </dialog>
 
+<!-- "Nu wissen" (PLAN v3 DM2): one confirmation -->
+<dialog id="dlgWipe" class="dialog" aria-labelledby="dlgWipeTitle">
+  <div class="dlg-body">
+    <h2 id="dlgWipeTitle">Nu wissen?</h2>
+    <p>Alles van deze les gaat nu van de server af. De nabespreking blijft op dit scherm staan tot u het tabblad sluit of een nieuwe les kiest.</p>
+    <div class="row">
+      <button type="button" class="btn stop" id="dlgWipeYes">Ja, wis nu</button>
+      <button type="button" class="btn ghost" id="dlgWipeNo">Nee, ga terug</button>
+    </div>
+  </div>
+</dialog>
+
 <script src="../core/config.js"></script>
 <script src="../core/protocol.js"></script>
 <script src="../core/score.js"></script>
@@ -316,6 +414,7 @@
 <script src="../core/resultcode.js"></script>
 <script src="../core/catalog.js"></script>
 <script src="../core/board.js"></script>
+<script src="../core/regie.js"></script>
 <script src="../core/transport.js"></script>
 <script src="qr.js"></script>
 <script src="bord.js"></script>

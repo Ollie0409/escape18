@@ -112,3 +112,32 @@ details.privacy[open] summary{margin-bottom:6px}
   .table th,.table td{border-bottom:1px solid #999;padding:5px 8px}
   body,.wrap{padding:0}
 }
+
+/* F3 teacher control (PLAN v3 DO1, DO3, DO6, DO7, DO9) */
+.setup .choice{border:1.5px solid var(--line);border-radius:var(--radius-s);padding:6px 14px 8px;margin:0}
+.setup .choice legend{font-weight:700;padding:0 4px}
+.choice-list{display:flex;flex-direction:column}
+.choice-list .hint{display:block;font-weight:400}
+.time-in{max-width:10em;font:700 20px/1.2 var(--mono);padding:8px 10px;border:2px solid var(--line);border-radius:var(--radius-s);background:var(--panel)}
+.invallen-hint{color:var(--muted)}
+.table.heat th[scope="row"]{background:var(--panel);font-weight:700;min-width:12em}
+.heat-room{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.heat-cell{font-weight:700;white-space:nowrap}
+.table.heat td.num{white-space:nowrap}
+.table.heat .btn{white-space:nowrap;overflow-wrap:normal}
+.heat-cell.is-none{color:var(--muted);font-weight:400}
+/* The share right at the first try as a heat colour; the number is always there too (not colour alone). */
+.h-low{background:#f8dfe1;color:#5e1219}
+.h-mid{background:#fbecd2;color:#4a2c00}
+.h-high{background:#dcf1e4;color:#0f3d24}
+.heat-opts{min-width:12em}
+.heat-opt{display:inline-block;white-space:nowrap;margin-right:6px}
+.heat-opt.is-right{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.table.heat tr.is-lit th,.table.heat tr.is-lit td{box-shadow:inset 0 3px 0 var(--sun),inset 0 -3px 0 var(--sun)}
+.heat-legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.heat-key{border-radius:6px;padding:2px 8px;font-weight:700}
+.spot-bar{align-items:center;gap:12px}
+.deb-list{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:10px}
+.team.is-weg{opacity:.75;border-style:dashed}
+.team-manage{gap:8px;flex-wrap:wrap}
+#suProef{min-height:44px;padding:9px 12px;border-radius:var(--radius-s);border:2px solid var(--line);background:var(--panel);color:var(--ink);width:100%;max-width:24em}

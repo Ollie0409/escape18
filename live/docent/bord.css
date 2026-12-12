@@ -100,11 +100,48 @@
 .b-result-goal{display:inline-flex;align-items:center;gap:.4em;font:800 clamp(22px,4vh,48px)/1.2 var(--display)}
 .b-result-goal svg{width:1.1em;height:1.1em}
 
+/* Highlighted question (DO6): the question, then the discussion prompt, or (from 80 percent past) the share per option.
+   The right option has a word and an icon, not colour alone; no team names, never who chose what. */
+.b-spotlight{justify-content:flex-start}
+.b-spot{display:flex;flex-direction:column;gap:clamp(10px,2.2vh,28px);background:var(--panel);border:3px solid var(--ink);border-radius:var(--radius);padding:clamp(14px,2.6vh,32px) clamp(16px,2.4vw,40px);min-height:0}
+.b-spot-q{font:800 clamp(26px,5.4vh,64px)/1.15 var(--display);max-width:32ch}
+.b-spot-ask{font:800 clamp(22px,4.2vh,50px)/1.2 var(--display);background:var(--sun);color:var(--sun-ink);border-radius:var(--radius-s);padding:.3em .6em;align-self:flex-start}
+.b-spot-answer{display:inline-flex;align-items:center;gap:.4em;font:800 clamp(22px,4.2vh,50px)/1.2 var(--display)}
+.b-spot-answer svg,.b-opt-ok svg{width:1em;height:1em;flex:none}
+.b-spot-explain{font:700 clamp(17px,2.8vh,32px)/1.35 var(--body);max-width:60ch;border-left:8px solid var(--teal);padding-left:.6em}
+.b-spot-note{font:700 clamp(14px,2vh,22px)/1.3 var(--body);color:var(--muted)}
+.b-opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px)}
+.b-opts li{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr) 4.2ch;gap:clamp(8px,1vw,18px);align-items:center;font:700 clamp(18px,3.2vh,38px)/1.2 var(--body);border:2px solid var(--line);border-radius:var(--radius-s);padding:.2em .4em}
+.b-opts li.is-right{border:3px solid var(--ink);background:var(--teal-soft)}
+.b-opt-l{font:800 1.1em/1 var(--display);width:1.6em;height:1.6em;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%}
+.b-opt-ok{display:inline-flex;align-items:center;gap:.25em;font-size:.7em;font-weight:800;white-space:nowrap}
+.b-opt-bar{height:.9em;border:2px solid var(--ink);border-radius:999px;background:var(--sunk);overflow:hidden}
+.b-opt-bar span{display:block;height:100%;background:var(--ink)}
+.b-opt-p{font:800 1em/1 var(--display);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Debrief (DO7): three concepts, each with one explanation sentence and one discussion question */
+.b-debrief{display:flex;flex-direction:column;gap:clamp(10px,2vh,24px);min-height:0}
+.b-deb-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,24px)}
+.b-deb-list>li{display:flex;flex-direction:column;gap:clamp(6px,1.4vh,16px);background:var(--panel);border:3px solid var(--line);border-top:10px solid var(--teal);border-radius:var(--radius);padding:clamp(10px,2vh,24px) clamp(12px,1.4vw,24px)}
+.b-deb-c{font:800 clamp(24px,4.4vh,54px)/1.1 var(--display)}
+.b-deb-e{font:700 clamp(16px,2.6vh,30px)/1.35 var(--body)}
+.b-deb-q{font:700 clamp(16px,2.6vh,30px)/1.35 var(--body);border-left:8px solid var(--sun);padding-left:.5em}
+
 @media (max-width:820px){
+  .b-deb-list{grid-template-columns:1fr}
+  .b-opts li{grid-template-columns:auto minmax(0,1fr) 4.2ch}
+  .b-opt-bar{display:none}
   .b-head{grid-template-columns:1fr}
   .b-top-list,.podium{flex-direction:column}
 }
 @media (forced-colors: active){
-  .b-goal-bar span{background:CanvasText}
+  .b-goal-bar span,.b-opt-bar span{background:CanvasText}
   .seg .btn[aria-pressed="true"]{outline:3px solid Highlight}
 }
+
+/* Board window (bord.html): the board fills the window; the lobby shows how to join */
+body.bw{min-height:100vh;display:flex}
+.bw-inner{flex:1;max-width:none;min-height:100vh}
+.bw-lobby{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,4vw,60px);align-items:center}
+.bw-lobby .pj-lobby{grid-column:1 / -1}
+@media (max-width:820px){.bw-lobby{grid-template-columns:1fr}}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Escape 18 live mode: the board window (PLAN v3 DO16, BO1). The teacher tab opens it for the projector; it gets what it shows
+     over a BroadcastChannel in the same browser and can control nothing. It never holds the teacher key. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bord: Escape 18</title>
+<link rel="stylesheet" href="../core/ui.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="bord.css">
+</head>
+<body class="bw">
+<main class="pj-inner bw-inner" id="main">
+  <h1 class="sr">Bord voor de klas</h1>
+  <div class="pj-top">
+    <div class="pj-titles">
+      <p id="bwTitle" class="pj-title">Escape 18</p>
+      <p id="bwJoin" class="pj-join-small" hidden></p>
+    </div>
+    <button type="button" class="btn ghost small" id="bwFull">Volledig scherm</button>
+  </div>
+  <div id="board" class="board"><p class="b-note">Wacht op het docentscherm. Laat het tabblad van de les open.</p></div>
+</main>
+<script src="bord-venster.js"></script>
+</body>
+</html>
