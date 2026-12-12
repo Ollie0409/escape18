@@ -148,7 +148,8 @@ class RepoModusTest(unittest.TestCase):
 
 class HtmlTest(unittest.TestCase):
     """De gecommitte pagina's in hulp/ zijn precies wat de build maakt, en elke interne link bestaat."""
-    GEMAAKT = ['index.html', 'hulp.css', 'checklist.js', 'gratis-hulp/index.html', 'afzender/incassobureau/index.html',
+    GEMAAKT = ['index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg',
+               'gratis-hulp/index.html', 'afzender/incassobureau/index.html',
                'brief/voorbeeld-incasso/index.html', 'route/echt-of-nep/index.html', 'checklist/index.html']
 
     def test_opnieuw_bouwen_geeft_geen_verschil(self):
@@ -173,12 +174,20 @@ class HtmlTest(unittest.TestCase):
             self.assertIn('<meta name="robots" content="noindex">', s)
             self.assertIn('Voorbeeld: verzonnen tekst', s)
             scripts = re.findall(r'<script[^>]*>', s)
-            self.assertEqual(scripts, ['<script src="../checklist.js" defer>'] if rel == 'checklist/index.html' else [], rel)
+            p = '../' * rel.count('/')
+            av = re.search(r'hulp\.css\?v=([0-9a-f]{10})"', s).group(1)
+            verwacht = ['<script src="%sapp.js?v=%s" defer>' % (p, av)] + (
+                ['<script src="../checklist.js?v=%s" defer>' % av] if rel == 'checklist/index.html' else [])
+            self.assertEqual(scripts, verwacht, rel)
+            main = s[s.index('<main id="inhoud">'):]
+            self.assertTrue(main.startswith('<main id="inhoud">\n<div class="balk" id="verouderd"'), rel)
+            self.assertIn("worker-src 'self'; manifest-src 'self'", s, rel)
+            self.assertEqual(len(re.findall(r'<div class="balk" id="verouderd" role="note" data-geldig-tot="\d{4}-\d{2}-\d{2}" hidden>', s)), 1, rel)
             self.assertIsNone(re.search(r'(src|href)="(https?:)?//(?!example\.org/)', s.replace('href="https://', 'href="X')), rel)
             for href in re.findall(r'(?:href|src)="([^"]+)"', s):
                 if re.match(r'^(https?:|mailto:|tel:)', href):
                     continue
-                doel, _, frag = href.partition('#')
+                doel, _, frag = href.split('?')[0].partition('#') if '?' in href else href.partition('#')
                 bestand = (pad.parent / doel).resolve() if doel else pad
                 if bestand.is_dir():
                     bestand = bestand / 'index.html'

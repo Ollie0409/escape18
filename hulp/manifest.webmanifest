@@ -1,0 +1,20 @@
+{
+ "name": "18 Hulp",
+ "short_name": "18 Hulp",
+ "description": "Uitleg over officiële brieven en een checklist voor als je 18 wordt.",
+ "lang": "nl",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f3f6f5",
+ "theme_color": "#036b66",
+ "icons": [
+  {
+   "src": "icoon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

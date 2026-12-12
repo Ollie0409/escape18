@@ -3,7 +3,10 @@
 Wordt aangeroepen door tools/hulp_build.py --html <map>. Geen JavaScript nodig om te lezen, geen verzoek naar andere
 domeinen (alleen gewone links), CSP per pagina, noindex. De uitvoer is deterministisch: opnieuw bouwen geeft geen verschil.
 """
+import datetime as dt
+import hashlib
 import html
+import json
 import re
 import shutil
 from pathlib import Path
@@ -15,9 +18,10 @@ AFZENDER_NAAM = {
     'duo': 'DUO', 'cjib': 'CJIB', 'gemeente': 'Gemeente', 'incassobureau': 'Incassobureau', 'deurwaarder': 'Deurwaarder',
     'energie-telecom': 'Energie of telefoon', 'svb': 'SVB', 'betaaldienst': 'Achteraf betalen', 'nep': 'Nepberichten',
 }
-CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'")
+CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; worker-src 'self'; "
+       "manifest-src 'self'; base-uri 'none'; form-action 'none'")
 CONTACT = 'olivierrunge@gmail.com'
-GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
+GEGENEREERD = ('index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'brief', 'afzender', 'route', 'gratis-hulp', 'checklist')
 GROEPEN = [('nu-al', 'Nu al'), ('maand-van-verjaardag', 'In de maand dat je 18 wordt'), ('daarna', 'Daarna'),
            ('jaarlijks', 'Elk jaar'), ('ouders', 'Voor je ouders')]
 MAAND_NAMEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
@@ -55,6 +59,8 @@ section{margin:1.5rem 0}
 .groot{font-weight:700;font-size:1.125rem}
 .let-op{background:var(--warn-soft);border-radius:11px;padding:16px}
 .uitleg{background:var(--sunk);border-radius:11px;padding:14px}
+.balk{background:var(--warn-soft);border-left:6px solid var(--warn);padding:10px 16px;margin:0}
+.balk p{max-width:46rem;margin:0 auto}
 .tegels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .tegels a,.knop{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:12px 34px 12px 12px;background:var(--panel);border:1px solid var(--muted);border-radius:11px;color:var(--ink);text-decoration:none;font-weight:700}
 .tegels small{font-weight:400;color:var(--muted);font-size:14px}
@@ -164,20 +170,46 @@ class Site:
         self.begrippen = {f.fm['id']: f for f in per.get('begrip', [])}
         self.checklist = sorted(per.get('checklist', []), key=lambda f: f.fm['id'])
 
-    def pagina(self, titel, diepte, inhoud, terug=None, script=None):
+    def geldig(self, bestanden, link=True):
+        """Balk voor verouderde uitleg: verborgen; app.js laat hem zien na de vroegste geldig_tot van de bestanden op de pagina."""
+        bestanden = [f for f in bestanden if f.fm.get('geldig_tot')]
+        if not bestanden:
+            return None
+        return min(f.fm['geldig_tot'] for f in bestanden), min(f.fm['gecontroleerd'] for f in bestanden), link
+
+    def geldig_hulp(self):
+        """Voor gratis-hulp: hulpgegevens gelden tot 6 maanden (183 dagen) na de vroegste controle, net als poort P20."""
+        data = sorted(d['gecontroleerd'] for d in self.diensten.values() if hb.datum(d.get('gecontroleerd', '')))
+        if not data:
+            return None
+        return (hb.datum(data[0]) + dt.timedelta(days=183)).isoformat(), data[0], False
+
+    def pagina(self, titel, diepte, inhoud, terug=None, script=None, balk=None):
         p = '../' * diepte
+        balk_html = ''
+        if balk:
+            tot, gec, link = balk
+            hulp = '<a href="%sgratis-hulp/">gratis hulp</a>' % p if link else 'gratis hulp'
+            balk_html = (
+                '<div class="balk" id="verouderd" role="note" data-geldig-tot="%s" hidden><p><strong>Let op: deze uitleg is misschien '
+                'oud.</strong> We hebben hem voor het laatst gecontroleerd op %s. Regels en bedragen kunnen sindsdien veranderd zijn. '
+                'Zoek zelf de officiële site van de organisatie op, of vraag %s.</p></div>') % (esc(tot), esc(nl_datum(gec)), hulp)
+        v = '?v=' + self.av if getattr(self, 'av', '') else ''
         stempel = '<span class="stempel">Voorbeeld: verzonnen tekst</span>' if self.voorbeeld else ''
-        nav = '<a href="%s" class="terug"><span aria-hidden="true">\u2039\u00a0</span>%s</a>' % (terug[0], esc(terug[1])) if terug else \
+        nav = '<a href="%s" class="terug"><span aria-hidden="true">‹ </span>%s</a>' % (terug[0], esc(terug[1])) if terug else \
             '<a href="%s" class="merk"><span aria-hidden="true">18</span>18 Hulp</a>' % (p or './')
         return '\n'.join([
             '<!doctype html>', '<html lang="nl">', '<head>', '<meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width, initial-scale=1">',
-            '<meta http-equiv="Content-Security-Policy" content="%s">' % (CSP + ("; script-src 'self'" if script else '')),
+            '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
             '<meta name="robots" content="noindex">', '<meta name="referrer" content="no-referrer">',
-            '<title>%s</title>' % esc(titel), '<link rel="stylesheet" href="%shulp.css">' % p,
-            '<script src="%s%s" defer></script>' % (p, script) if script else '', '</head>', '<body>',
+            '<title>%s</title>' % esc(titel), '<link rel="stylesheet" href="%shulp.css%s">' % (p, v),
+            '<link rel="manifest" href="%smanifest.webmanifest">' % p, '<link rel="icon" href="%sicoon.svg" type="image/svg+xml">' % p,
+            '<script src="%sapp.js%s" defer></script>' % (p, v),
+            '<script src="%s%s%s" defer></script>' % (p, script, v) if script else '', '</head>', '<body>',
             '<a class="skip" href="#inhoud">Naar de inhoud</a>',
-            '<header>%s%s</header>' % (nav, stempel), '<main id="inhoud">', inhoud, '</main>',
+            '<header>%s%s</header>' % (nav, stempel),
+            '<main id="inhoud">', balk_html, inhoud, '</main>',
             '<footer><p>Dit is geen overheidssite. Je leest algemene uitleg, geen advies over jouw situatie.</p>'
             '<p>Wij bewaren niets over jou. Het bedrijf waar deze site op staat, ziet wel kort welk apparaat je gebruikt.</p>'
             '<p>Zie je een fout? Mail naar <a href="mailto:%s">%s</a>.</p></footer>' % (CONTACT, CONTACT),
@@ -230,7 +262,7 @@ class Site:
         inhoud = ('<h1>Je kreeg een brief. Wat nu?</h1><p class="lead">Kies van wie hij komt. Je ziet wat je moet doen '
                   'en tot wanneer.</p>%s<section><h2>Van wie komt je brief?</h2><ul class="tegels">%s</ul></section>') % (
                       ''.join(snel), tegels)
-        return self.pagina('18 Hulp: je kreeg een brief, wat nu?', 0, inhoud)
+        return self.pagina('18 Hulp: je kreeg een brief, wat nu?', 0, inhoud, balk=self.geldig(self.brieven + list(self.routes.values())))
 
     def afzender(self, a):
         lijst = [f for f in self.brieven if f.fm['afzender'] == a]
@@ -242,7 +274,7 @@ class Site:
                   'het meest.</p><ul class="tegels">%s</ul><section class="uitleg"><h2>Niet zeker?</h2><p>Zoek de '
                   'organisatie zelf op. Gebruik niet de links of nummers uit een bericht.</p>%s</section>'
                   '<p>Staat jouw brief er niet bij? <a href="../../gratis-hulp/">Vraag gratis hulp</a>.</p>') % (esc(naam), kaarten, echtlink)
-        return self.pagina('18 Hulp: brieven van %s' % naam, 2, inhoud, ('../../', 'Terug naar start'))
+        return self.pagina('18 Hulp: brieven van %s' % naam, 2, inhoud, ('../../', 'Terug naar start'), balk=self.geldig(lijst))
 
     def brief(self, f):
         fm, d = f.fm, self.diensten
@@ -281,7 +313,9 @@ class Site:
                 t('Gratis hulp'), hulpkaarten),
             meer_uitleg(self.sectie(f, 'Meer uitleg'), d), self.bronnenlijst(f), les])
         titel = '18 Hulp: %s' % fm['titel']
-        return self.pagina(titel, 2, inhoud, ('../../afzender/%s/' % fm['afzender'], 'Andere brief kiezen'))
+        gebruikt = [f] + [self.begrippen[g] for g in (fm.get('begrippen') or []) if g in self.begrippen]
+        return self.pagina(titel, 2, inhoud, ('../../afzender/%s/' % fm['afzender'], 'Andere brief kiezen'),
+                           balk=self.geldig(gebruikt))
 
     def route(self, f):
         delen = ['<h1>%s</h1>' % tekst_html(f.fm['h1'], self.diensten, 2).rstrip('.')]
@@ -294,7 +328,8 @@ class Site:
             delen.append('<section><h2>Hulp</h2>%s</section>' % kaarten)
         delen.append(self.bronnenlijst(f) if self.bronnen_van(f) else
                      '<p class="klein">Gecontroleerd op %s.</p>' % esc(nl_datum(f.fm['gecontroleerd'])))
-        return self.pagina('18 Hulp: %s' % hb.TAG_RE.sub('', f.fm['h1']).strip(), 2, '\n'.join(delen), ('../../', 'Terug naar start'))
+        return self.pagina('18 Hulp: %s' % hb.TAG_RE.sub('', f.fm['h1']).strip(), 2, '\n'.join(delen), ('../../', 'Terug naar start'),
+                           balk=self.geldig([f]))
 
     def checklist_pagina(self):
         groepen = []
@@ -330,7 +365,8 @@ class Site:
         inhoud = ('<h1>Jouw 18-checklist</h1><p class="lead">Dit regel je rond je 18e verjaardag, op volgorde. '
                   'Vink af wat klaar is.</p><noscript><p class="uitleg">Herinneringen voor je agenda maken werkt alleen met '
                   'JavaScript. De lijst hieronder kun je ook zo lezen of printen.</p></noscript>%s%s') % (form, ''.join(groepen))
-        return self.pagina('18 Hulp: jouw 18-checklist', 1, inhoud, ('../', 'Terug naar start'), script='checklist.js')
+        return self.pagina('18 Hulp: jouw 18-checklist', 1, inhoud, ('../', 'Terug naar start'), script='checklist.js',
+                           balk=self.geldig(self.checklist))
 
     def gratis_hulp(self):
         land = [(i, x) for i, x in sorted(self.diensten.items()) if x.get('bereik') == 'landelijk']
@@ -350,9 +386,9 @@ class Site:
                   '<p class="klein">We vragen niet waar je bent. Kies je gemeente hieronder. Staat hij er niet bij? Zoek op '
                   'de site van je gemeente naar schuldhulp.</p>%s</section>') % (
                       ''.join(dienst_html(i, x, True) for i, x in land), lokaal)
-        return self.pagina('18 Hulp: gratis hulp', 1, inhoud, ('../', 'Terug naar start'))
+        return self.pagina('18 Hulp: gratis hulp', 1, inhoud, ('../', 'Terug naar start'), balk=self.geldig_hulp())
 
-    def schrijf(self, uit):
+    def schrijf(self, uit, sw_aan=True):
         uit = Path(uit)
         uit.mkdir(parents=True, exist_ok=True)
         for naam in GEGENEREERD:
@@ -361,16 +397,23 @@ class Site:
                 shutil.rmtree(p)
             elif p.exists():
                 p.unlink()
-        bestanden = {'hulp.css': CSS, 'index.html': self.start(), 'gratis-hulp/index.html': self.gratis_hulp()}
+        hier = Path(__file__).resolve().parent
+        middelen = {'hulp.css': CSS,
+                    'app.js': (hier / 'hulp_app.js').read_text(encoding='utf-8').replace('__SW_AAN__', 'true' if sw_aan else 'false')}
+        if self.checklist:
+            middelen['checklist.js'] = (hier / 'hulp_checklist.js').read_text(encoding='utf-8')
+        self.av = hash_van(middelen)[:10]
+        bestanden = dict(middelen, **{'index.html': self.start(), 'gratis-hulp/index.html': self.gratis_hulp(),
+                                      'manifest.webmanifest': MANIFEST, 'icoon.svg': ICOON})
         if self.checklist:
             bestanden['checklist/index.html'] = self.checklist_pagina()
-            bestanden['checklist.js'] = (Path(__file__).resolve().parent / 'hulp_checklist.js').read_text(encoding='utf-8')
         for a in sorted({f.fm['afzender'] for f in self.brieven}):
             bestanden['afzender/%s/index.html' % a] = self.afzender(a)
         for f in self.brieven:
             bestanden['brief/%s/index.html' % f.fm['id']] = self.brief(f)
         for rid, f in sorted(self.routes.items()):
             bestanden['route/%s/index.html' % rid] = self.route(f)
+        bestanden['sw.js'] = service_worker(bestanden, sw_aan, self.av)
         for rel, tekst in bestanden.items():
             p = uit / rel
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -404,5 +447,47 @@ def nl_datum(s):
     return '%d %s %d' % (d.day, MAANDEN[d.month - 1], d.year) if d else s
 
 
-def bouw(build, uit):
-    return Site(build).schrijf(uit)
+LETTERS = sorted(set(re.findall(r'url\((\.\./assets/fonts/[^)]+\.woff2)\)', CSS)))
+MIDDELEN = ('hulp.css', 'app.js', 'checklist.js')
+
+
+def hash_van(bestanden):
+    """sha256 over de bestanden en de letterbestanden, zodat elke wijziging een nieuwe versie geeft."""
+    h = hashlib.sha256()
+    for rel in sorted(bestanden):
+        h.update(rel.encode('utf-8') + b'\0' + bestanden[rel].encode('utf-8') + b'\0')
+    for rel in LETTERS:
+        f = hb.REPO / 'hulp' / rel
+        h.update(rel.encode('utf-8') + b'\0' + (f.read_bytes() if f.exists() else b'') + b'\0')
+    return h.hexdigest()
+
+
+def service_worker(bestanden, sw_aan, av):
+    """sw.js met de lijst van alle gebouwde bestanden en een versie (hash van de inhoud). Bij sw_aan=False: de noodknop."""
+    lijst = []
+    for rel in sorted(bestanden):
+        if rel in MIDDELEN:
+            lijst.append('%s?v=%s' % (rel, av))
+        else:
+            lijst.append('./' if rel == 'index.html' else rel[:-len('index.html')] if rel.endswith('/index.html') else rel)
+    versie = hash_van(dict(bestanden, _stand='aan' if sw_aan else 'uit'))[:12]
+    sjabloon = (Path(__file__).resolve().parent / 'hulp_sw.js').read_text(encoding='utf-8')
+    return (sjabloon.replace('__VERSIE__', versie).replace('__UIT__', 'false' if sw_aan else 'true')
+            .replace('__BESTANDEN__', json.dumps(lijst if sw_aan else []))
+            .replace('__LETTERS__', json.dumps(LETTERS if sw_aan else [])))
+
+
+MANIFEST = json.dumps({
+    'name': '18 Hulp', 'short_name': '18 Hulp', 'description': 'Uitleg over officiële brieven en een checklist voor als je 18 wordt.',
+    'lang': 'nl', 'id': './', 'start_url': './', 'scope': './', 'display': 'standalone',
+    'background_color': '#f3f6f5', 'theme_color': '#036b66',
+    'icons': [{'src': 'icoon.svg', 'sizes': 'any', 'type': 'image/svg+xml', 'purpose': 'any'}],
+}, ensure_ascii=False, indent=1) + '\n'
+
+ICOON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#f2b43c"/>'
+         '<text x="256" y="338" text-anchor="middle" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="800" '
+         'font-size="250" fill="#2a1d00">18</text></svg>\n')
+
+
+def bouw(build, uit, sw_aan=True):
+    return Site(build).schrijf(uit, sw_aan)

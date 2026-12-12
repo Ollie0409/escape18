@@ -7,6 +7,7 @@
   python3 tools/hulp_build.py --inhoud <map> --uit data.json   controleren en de inhoud als JSON schrijven
   opties: --productie (waarschuwingen worden fouten, P17 actief), --repo-modus (P18 actief),
           --vandaag JJJJ-MM-DD (vaste datum voor tests)
+          --sw-uit (noodknop: offline opslag bij bezoekers uitzetten en wissen; sw.js blijft staan)
 
 Alleen de standaardbibliotheek. Elke melding: '<code> <bestand>:<regel> <tekst>'. Exitcode 1 bij een fout.
 Echte inhoud hoort NIET in deze repo; die staat elders en wordt met --inhoud gelezen.
@@ -759,6 +760,7 @@ def main(argv=None):
     ap.add_argument('--vandaag')
     ap.add_argument('--uit')
     ap.add_argument('--html', help='map voor de statische pagina\'s, bijvoorbeeld hulp')
+    ap.add_argument('--sw-uit', action='store_true', help='noodknop: service worker wist zijn caches en meldt zich af')
     a = ap.parse_args(argv)
     repo_modus = a.repo_modus or Path(a.inhoud).resolve().is_relative_to(REPO)
     vandaag = dt.date.fromisoformat(a.vandaag) if a.vandaag else None
@@ -774,7 +776,7 @@ def main(argv=None):
     if a.html and not a.controleer:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import hulp_html
-        hulp_html.bouw(b, a.html)
+        hulp_html.bouw(b, a.html, sw_aan=not a.sw_uit)
     print('OK, %d waarschuwing(en)' % len(r.waarschuwingen), file=sys.stderr)
     return 0
 
