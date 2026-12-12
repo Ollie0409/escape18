@@ -1,0 +1,39 @@
+{
+ "versie": 2,
+ "diensten": {
+  "voorbeeldhulp": {
+   "naam": "Voorbeeldhulp (verzonnen)",
+   "bereik": "landelijk",
+   "gemeenten": [],
+   "soort": "geldhulp",
+   "wat": "Advies over welke hulp bij je past.",
+   "leeftijd_min": null,
+   "leeftijd_max": null,
+   "kosten": "gratis",
+   "kosten_bron": "VB3",
+   "contact": [{"kanaal": "chat", "waarde": "https://example.org/chat", "tijden": "maandag tot en met vrijdag"}],
+   "url": "https://example.org/voorbeeldhulp",
+   "status": "geverifieerd",
+   "bron": "VB3",
+   "gecontroleerd": "2026-12-12"
+  },
+  "voorbeeldloket": {
+   "naam": "Voorbeeldloket (verzonnen)",
+   "bereik": "lokaal",
+   "gemeenten": ["GM0000"],
+   "soort": "jongeren",
+   "wat": "Voor werk, school, inkomen en schulden.",
+   "leeftijd_min": 18,
+   "leeftijd_max": 26,
+   "kosten": "onbekend",
+   "contact": [{"kanaal": "formulier", "waarde": "https://example.org/formulier"}],
+   "url": "https://example.org/voorbeeldloket",
+   "status": "geverifieerd",
+   "bron": "VB3",
+   "gecontroleerd": "2026-12-12"
+  }
+ },
+ "gemeenten": {
+  "GM0000": {"naam": "Voorbeeldstad (verzonnen)", "slug": "voorbeeldstad", "site": "https://example.org/"}
+ }
+}

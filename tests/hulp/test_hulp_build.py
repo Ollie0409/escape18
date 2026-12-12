@@ -1,0 +1,143 @@
+"""Tests voor tools/hulp_build.py (18 Hulp, formaatspec v1.1).
+
+  python3 -m unittest discover -s tests/hulp -v
+
+Elke map tests/hulp/kapot/P<nr>/ bevat alleen de bestanden die afwijken van hulp/voorbeeld-inhoud/,
+plus soms args.txt met extra opties. De test legt die over een kopie van het voorbeeld en verwacht
+dat de build precies die ene code meldt (als fout of waarschuwing).
+"""
+import io
+import shutil
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / 'tools'))
+import hulp_build  # noqa: E402
+
+VOORBEELD = REPO / 'hulp' / 'voorbeeld-inhoud'
+KAPOT = REPO / 'tests' / 'hulp' / 'kapot'
+VANDAAG = '2026-12-12'
+WAARSCHUWINGEN = {'P20', 'P24'}
+
+
+def draai(inhoud, extra=()):
+    uit, fout = io.StringIO(), io.StringIO()
+    with redirect_stdout(uit), redirect_stderr(fout):
+        code = hulp_build.main(['--inhoud', str(inhoud), '--controleer', '--repo-modus', '--vandaag', VANDAAG, *extra])
+    regels = [r for r in uit.getvalue().splitlines() if r.strip()]
+    codes = {r.split()[1] if r.startswith('WAARSCHUWING') else r.split()[0] for r in regels}
+    return code, codes, regels
+
+
+class VoorbeeldTest(unittest.TestCase):
+    def test_voorbeeld_slaagt_zonder_meldingen(self):
+        code, codes, regels = draai(VOORBEELD)
+        self.assertEqual(code, 0, regels)
+        self.assertEqual(codes, set(), regels)
+
+    def test_json_uitvoer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            uit = Path(tmp) / 'data.json'
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                code = hulp_build.main(['--inhoud', str(VOORBEELD), '--repo-modus', '--vandaag', VANDAAG, '--uit', str(uit)])
+            self.assertEqual(code, 0)
+            self.assertIn('voorbeeld-incasso', uit.read_text(encoding='utf-8'))
+
+    def test_alle_poorten_hebben_een_kapot_voorbeeld(self):
+        self.assertEqual(sorted(p.name for p in KAPOT.iterdir()), ['P%02d' % n for n in range(1, 25)])
+
+
+class PoortTest(unittest.TestCase):
+    pass
+
+
+def maak_test(map_):
+    def test(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doel = Path(tmp) / 'inhoud'
+            shutil.copytree(VOORBEELD, doel)
+            extra = []
+            for bestand in map_.rglob('*'):
+                if bestand.is_file():
+                    if bestand.name == 'args.txt':
+                        extra = bestand.read_text().split()
+                        continue
+                    rel = bestand.relative_to(map_)
+                    (doel / rel).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(bestand, doel / rel)
+            code, codes, regels = draai(doel, extra)
+            self.assertEqual(codes, {map_.name}, regels)
+            self.assertEqual(code, 0 if map_.name in WAARSCHUWINGEN else 1, regels)
+    return test
+
+
+for _map in sorted(KAPOT.iterdir()):
+    setattr(PoortTest, 'test_%s' % _map.name, maak_test(_map))
+
+
+BRIEF = 'brieven/voorbeeld-incasso.md'
+BEGRIP = 'begrippen/incassokosten.md'
+ROUTE = 'routes/echt-of-nep.md'
+# Regressies uit de Opus-review van 12 december: (naam, bestand, oud, nieuw, verwachte codes).
+REGRESSIES = [
+    ('regelafbreking_in_begrip_mag', BEGRIP, 'rekening als je', 'rekening\nals je', set()),
+    ('citaat_lekt_niet', ROUTE, '> "Ik wil weten of uw bericht echt is." [c:advies]',
+     '> "Ik wil weten of uw bericht echt is." [c:advies]\nBel uw bank. [c:advies]', {'P13'}),
+    ('citaat_zonder_aanhalingstekens', ROUTE, '> "Ik wil weten of uw bericht echt is." [c:advies]',
+     '> Ik wil weten of het echt is. [c:advies]', {'P21'}),
+    ('lege_tag', BRIEF, 'Klik niet op een betaallink. [c:advies]', 'Klik niet op een betaallink. [c:]', {'P02'}),
+    ('alleen_een_tag', BRIEF, 'Twijfel je? Vraag advies bij {hulp:voorbeeldhulp}. [c:advies]', '[c:advies]', {'P01'}),
+    ('tag_midden_in_zin', BRIEF, 'Klik niet op een betaallink. [c:advies]', 'Klik niet [c:advies] op een betaallink. [c:advies]', {'P21'}),
+    ('hoofdletter_tag', BRIEF, 'Klik niet op een betaallink. [c:advies]', 'Klik niet op een betaallink. [C:advies]', {'P01', 'P21'}),
+    ('telefoon_met_streepjes', BRIEF, 'Het gaat over een rekening die nog openstaat. [c:vb-c1]',
+     'Bel 0800-8115 over een rekening die nog openstaat. [c:vb-c1]', {'P14'}),
+    ('jaartal_is_geen_telefoon', BRIEF, 'Die kosten zijn minimaal 40 euro. [c:vb-c4]', 'In 2026 zijn de kosten minimaal 40 euro. [c:vb-c4]', set()),
+    ('lege_sectie', BRIEF, 'Twijfel je? Vraag advies bij {hulp:voorbeeldhulp}. [c:advies]', '', {'P15'}),
+    ('ongeldige_stand_datum', BRIEF, 'stand 2026-12-12', 'stand 2026-02-30', {'P06'}),
+    ('vet_mag_niet', BRIEF, 'Klik niet op een betaallink. [c:advies]', 'Klik **niet** op een betaallink. [c:advies]', {'P21'}),
+    ('u_bocht_is_geen_u_vorm', BRIEF, 'Klik niet op een betaallink. [c:advies]', 'Maak geen U-bocht bij een betaallink. [c:advies]', set()),
+    ('eur_is_bedrag', BRIEF, '| vb-c4 | Minimaal 40 euro incassokosten | KLOPT | VB1 | stand 2026-12-12 |',
+     '| vb-c4 | Minimaal EUR 40 incassokosten | KLOPT | VB1 | tijdloos |', {'P07'}),
+    ('maand_in_advies', BRIEF, 'Klik niet op een betaallink. [c:advies]', 'Betaal voor eind januari. [c:advies]', {'P09'}),
+]
+
+
+class RegressieTest(unittest.TestCase):
+    pass
+
+
+def maak_regressie(bestand, oud, nieuw, verwacht):
+    def test(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doel = Path(tmp) / 'inhoud'
+            shutil.copytree(VOORBEELD, doel)
+            tekst = (doel / bestand).read_text(encoding='utf-8')
+            self.assertIn(oud, tekst)
+            (doel / bestand).write_text(tekst.replace(oud, nieuw, 1), encoding='utf-8')
+            code, codes, regels = draai(doel)
+            self.assertEqual(codes, verwacht, regels)
+    return test
+
+
+for _naam, _b, _o, _n, _v in REGRESSIES:
+    setattr(RegressieTest, 'test_%s' % _naam, maak_regressie(_b, _o, _n, _v))
+
+
+class RepoModusTest(unittest.TestCase):
+    def test_hulp_met_echt_nummer_in_repo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doel = Path(tmp) / 'inhoud'
+            shutil.copytree(VOORBEELD, doel)
+            p = doel / 'hulp.json'
+            p.write_text(p.read_text().replace('{"kanaal": "formulier", "waarde": "https://example.org/formulier"}',
+                                               '{"kanaal": "telefoon", "waarde": "0800 8115"}'))
+            code, codes, regels = draai(doel)
+            self.assertEqual(codes, {'P18'}, regels)
+
+
+if __name__ == '__main__':
+    unittest.main()
