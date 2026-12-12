@@ -1,0 +1,351 @@
+#!/usr/bin/env python3
+"""Pilot gate (pilotpoort) for the live mode (wedstrijdmodus): PLAN v3 4.8 and 8.8 as one CI check.
+
+The pilot runs on GitHub Pages, which publishes everything on main. Until the pilot report of 26 February 2027 no live code
+may reach main, and live work must never touch what pilot classes load. Every rule prints "in orde", "FOUT" or "n.v.t.".
+
+Rules (PLAN v3 4.8):
+  1. Before OPEN_VANAF (2027-02-26, calendar date in the Netherlands) nothing of the live mode reaches main. When the target is
+     main, it fails if the change touches live/, relay/ or deploy configuration, or if the resulting tree holds live/, relay/ or
+     deploy configuration at all (also catches a direct push to main). Deploy configuration: any wrangler.toml, wrangler.json or
+     wrangler.jsonc, and any workflow in .github/workflows/ that runs `wrangler deploy`, `wrangler publish` or wrangler-action.
+     Target: --target, else GITHUB_BASE_REF (pull_request), else GITHUB_REF_NAME (push), else the current branch.
+     On any other target (the build branch claude/wedstrijdmodus) the rule is n.v.t.
+  2. Live work never changes the protected paths: lesson folders, les/, the root config.js, platform/, backend/,
+     tools/lesfabriek/src/ (same list and code as tools/padbewaker.py). Live work: the head branch starts with
+     claude/wedstrijdmodus, or the change touches live/ or relay/. Any other change is n.v.t. here, so this gate can run in one
+     shared workflow next to platform work (padbewaker itself stays the guard of the build branch).
+  3. The switches default off: LIVE_AAN and OPENBAAR are never set on (true, 1, "aan", "ja", "on", "true") in code or
+     configuration in live/ or relay/ (comments, tests and Markdown excluded), and the UI switch `wedstrijd` in
+     live/core/config.js is false. The production values only live in the Worker environment (PLAN v3 4.7).
+  4. route-18 and verzekerd never have the wedstrijd flag: no catalog (JSON with "lessons") in live/ or relay/ gives them a
+     truthy "wedstrijd".
+  5. No service worker in live/: no file named sw*.js or service-worker*.js, and no text serviceWorker, sw-register or E18P_SW
+     in any file there (PLAN v3 IF2 and 4.8 rule 5).
+  6. The lesson copy in the deploy bundle is byte-identical to main: with --bundle DIR, every lesson folder and the root
+     config.js in DIR must hold exactly the files of the main tree (--main-ref), byte for byte. Without a bundle the rule is
+     n.v.t. (the bundle comes with the own domain in F4).
+
+Exit 0 = every rule in orde or n.v.t., 1 = a rule fails (details on stderr), 2 = git or usage error.
+
+Usage: python3 tools/pilotpoort.py [--base origin/main] [--main-ref origin/main] [--main-branch main] [--target REF]
+                                   [--head-ref NAME] [--today YYYY-MM-DD] [--bundle DIR] [--repo PATH]
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import padbewaker  # noqa: E402  (same folder; shares the protected paths of rule 2)
+
+OPEN_VANAF = datetime.date(2027, 2, 26)
+LIVE_PREFIXES = ('live/', 'relay/')
+LIVE_BRANCH_PREFIX = 'claude/wedstrijdmodus'
+NEVER_CONTEST = ('route-18', 'verzekerd')
+DEPLOY_NAMES = ('wrangler.toml', 'wrangler.json', 'wrangler.jsonc')
+DEPLOY_WORKFLOW_RE = re.compile(r'wrangler\s+(deploy|publish)\b|wrangler-action', re.I)
+SWITCH_RE = re.compile(r'''["']?\b(LIVE_AAN|OPENBAAR)\b["']?\s*[:=]\s*(?:true\b|1\b|(["'])\s*(?:aan|ja|on|true|1)\s*\2)''', re.I)
+UI_SWITCH_RE = re.compile(r'\bwedstrijd\s*:\s*([^,}\s]+)')
+SW_NAME_RE = re.compile(r'(^|/)(sw|service-?worker)[^/]*\.(m?js|cjs)$', re.I)
+SW_TEXT_RE = re.compile(r'serviceWorker|sw-register|E18P_SW')
+SCAN_EXT = ('.js', '.mjs', '.cjs', '.json', '.jsonc', '.toml', '.html', '.htm', '.yml', '.yaml', '.webmanifest', '.css', '.txt')
+SKIP_DIRS = {'node_modules', '.wrangler', '.git', 'test', 'tests', '__tests__'}
+
+
+def git(repo, *args, check=True, binary=False):
+    r = subprocess.run(['git', '-C', repo] + list(args), capture_output=True, text=not binary)
+    if check and r.returncode != 0:
+        err = r.stderr if not binary else r.stderr.decode('utf-8', 'replace')
+        raise RuntimeError('git ' + ' '.join(args) + ': ' + (err.strip() or 'exit ' + str(r.returncode)))
+    return r.stdout
+
+
+def short_ref(ref):
+    ref = (ref or '').strip()
+    for p in ('refs/heads/', 'refs/remotes/origin/', 'origin/'):
+        if ref.startswith(p):
+            return ref[len(p):]
+    return ref
+
+
+def today_nl():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo('Europe/Amsterdam')).date()
+    except Exception:  # no tz database: CET is UTC+1, which is right around 26 February
+        return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)).date()
+
+
+def current_branch(repo):
+    return git(repo, 'rev-parse', '--abbrev-ref', 'HEAD', check=False).strip()
+
+
+def strip_comments(text, kind):
+    """Drop comments so prose never trips a rule. kind: 'js' (// and /* */, quotes respected), 'hash' (# to end of line,
+    quotes respected), 'html' (<!-- -->), anything else: unchanged."""
+    if kind == 'html':
+        return re.sub(r'<!--.*?-->', '', text, flags=re.S)
+    if kind not in ('js', 'hash'):
+        return text
+    out, i, n, q = [], 0, len(text), None
+    while i < n:
+        c = text[i]
+        if q:
+            out.append(c)
+            if c == '\\' and i + 1 < n:
+                out.append(text[i + 1]); i += 2; continue
+            if c == q:
+                q = None
+            i += 1
+            continue
+        if c in ('"', "'", '`'):
+            q = c; out.append(c); i += 1; continue
+        if kind == 'js' and text.startswith('//', i):
+            j = text.find('\n', i); i = n if j < 0 else j; continue
+        if kind == 'js' and text.startswith('/*', i):
+            j = text.find('*/', i + 2); i = n if j < 0 else j + 2; continue
+        if kind == 'hash' and c == '#':
+            j = text.find('\n', i); i = n if j < 0 else j; continue
+        out.append(c); i += 1
+    return ''.join(out)
+
+
+def comment_kind(path):
+    ext = os.path.splitext(path)[1].lower()
+    if ext in ('.js', '.mjs', '.cjs', '.css', '.jsonc'):
+        return 'js'
+    if ext in ('.toml', '.yml', '.yaml'):
+        return 'hash'
+    if ext in ('.html', '.htm'):
+        return 'html'
+    return ''
+
+
+def walk(repo, top, skip_tests=True):
+    """Relative paths of the files under top/ in the working tree (node_modules and friends skipped)."""
+    base = os.path.join(repo, top)
+    out = []
+    if not os.path.isdir(base):
+        return out
+    for d, dirs, files in os.walk(base):
+        dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS or (not skip_tests and x not in ('node_modules', '.wrangler', '.git')))
+        for f in sorted(files):
+            out.append(os.path.relpath(os.path.join(d, f), repo).replace(os.sep, '/'))
+    return out
+
+
+def read(repo, rel):
+    try:
+        with open(os.path.join(repo, rel), encoding='utf-8') as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError):
+        return None
+
+
+def is_deploy_config(repo, rel, text_of=None):
+    name = rel.rsplit('/', 1)[-1]
+    if name in DEPLOY_NAMES:
+        return True
+    if rel.startswith('.github/workflows/') and rel.endswith(('.yml', '.yaml')):
+        text = text_of(rel) if text_of else read(repo, rel)
+        return bool(text and DEPLOY_WORKFLOW_RE.search(strip_comments(text, 'hash')))
+    return False
+
+
+# ---------- rules ----------
+
+def rule1(repo, ctx):
+    target, main = ctx['target'], ctx['main_branch']
+    if target != main:
+        return 'n.v.t.', 'doel is ' + (target or '(onbekend)') + ', niet ' + main
+    if ctx['today'] >= OPEN_VANAF:
+        return 'in orde', 'datum ' + ctx['today'].isoformat() + ' is vanaf ' + OPEN_VANAF.isoformat()
+    bad = sorted(p for p in ctx['changed'] if p.startswith(LIVE_PREFIXES) or is_deploy_config(repo, p))
+    tree = [p for p in lines(git(repo, 'ls-tree', '-r', '--name-only', 'HEAD', check=False))]
+    show = lambda p: git(repo, 'show', 'HEAD:' + p, check=False)  # noqa: E731
+    bad += sorted(p for p in tree if (p.startswith(LIVE_PREFIXES) or is_deploy_config(repo, p, show)) and p not in bad)
+    if bad:
+        return 'FOUT', ['live-code of deployconfiguratie naar ' + main + ' vóór ' + OPEN_VANAF.isoformat() + ':'] + bad
+    return 'in orde', 'geen live-code richting ' + main
+
+
+def rule2(repo, ctx):
+    live_work = ctx['head_ref'].startswith(LIVE_BRANCH_PREFIX) or any(p.startswith(LIVE_PREFIXES) for p in ctx['changed'])
+    if not live_work:
+        return 'n.v.t.', 'geen live-werk (branch ' + (ctx['head_ref'] or '(onbekend)') + ', niets in live/ of relay/)'
+    bad = padbewaker.forbidden(ctx['changed'], padbewaker.lesson_dirs(repo, ctx['base']))
+    if bad:
+        return 'FOUT', ['beschermde paden gewijzigd (lesmappen, les/, config.js, platform/, backend/, tools/lesfabriek/src/):'] + bad
+    return 'in orde', str(len(ctx['changed'])) + ' gewijzigde paden, geen beschermd pad'
+
+
+def rule3(repo, ctx):
+    bad = []
+    for top in ('live', 'relay'):
+        for rel in walk(repo, top):
+            if not rel.lower().endswith(SCAN_EXT) or '.test.' in rel:
+                continue
+            text = read(repo, rel)
+            if text is None:
+                continue
+            code = strip_comments(text, comment_kind(rel))
+            for m in SWITCH_RE.finditer(code):
+                bad.append(rel + ': ' + m.group(0).strip())
+    cfg = read(repo, 'live/core/config.js')
+    if cfg is not None:
+        for m in UI_SWITCH_RE.finditer(strip_comments(cfg, 'js')):
+            if m.group(1) != 'false':
+                bad.append('live/core/config.js: wedstrijd: ' + m.group(1) + ' (moet false zijn)')
+    if bad:
+        return 'FOUT', ['schakelaar standaard aan:'] + bad
+    return 'in orde', 'LIVE_AAN, OPENBAAR en wedstrijd (live/core/config.js) staan uit'
+
+
+def rule4(repo, ctx):
+    bad = []
+    for top in ('live', 'relay'):
+        for rel in walk(repo, top, skip_tests=False):
+            if not rel.endswith('.json') or '/node_modules/' in rel:
+                continue
+            try:
+                data = json.loads(read(repo, rel) or '')
+            except ValueError:
+                continue
+            lessons = data.get('lessons') if isinstance(data, dict) else None
+            for l in lessons if isinstance(lessons, list) else []:
+                if isinstance(l, dict) and l.get('slug') in NEVER_CONTEST and l.get('wedstrijd') not in (None, False, 0, '', 'false', 'uit'):
+                    bad.append(rel + ': ' + l['slug'] + ' heeft wedstrijd = ' + json.dumps(l.get('wedstrijd')))
+    if bad:
+        return 'FOUT', ['Route 18 of Verzekerd met de wedstrijdvlag:'] + bad
+    return 'in orde', 'route-18 en verzekerd zonder wedstrijdvlag'
+
+
+def rule5(repo, ctx):
+    bad = []
+    for rel in walk(repo, 'live', skip_tests=False):
+        if SW_NAME_RE.search(rel):
+            bad.append(rel + ': bestandsnaam van een service worker')
+            continue
+        if rel.lower().endswith(SCAN_EXT):
+            text = read(repo, rel) or ''
+            m = SW_TEXT_RE.search(text)
+            if m:
+                line = text.count('\n', 0, m.start()) + 1
+                bad.append(rel + ':' + str(line) + ': ' + m.group(0))
+    if bad:
+        return 'FOUT', ['service worker in live/:'] + bad
+    return 'in orde', 'geen service worker in live/'
+
+
+def blob_sha(data):
+    return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+
+
+def rule6(repo, ctx):
+    bundle = ctx['bundle']
+    if not bundle:
+        return 'n.v.t.', 'geen deploybundel opgegeven (--bundle); komt met het eigen domein in F4'
+    if not os.path.isdir(bundle):
+        return 'FOUT', ['deploybundel bestaat niet: ' + bundle]
+    main_ref = ctx['main_ref']
+    lessons = padbewaker.lesson_dirs(repo, main_ref)
+    want = {}
+    for row in lines(git(repo, 'ls-tree', '-r', main_ref)):
+        meta, path = row.split('\t', 1)
+        mode, kind, sha = meta.split()
+        top = path.split('/', 1)[0]
+        if kind == 'blob' and (path == 'config.js' or ('/' in path and top in lessons)):
+            want[path] = sha
+    have = {}
+    for d, dirs, files in os.walk(bundle):
+        dirs[:] = sorted(dirs)
+        for f in files:
+            full = os.path.join(d, f)
+            rel = os.path.relpath(full, bundle).replace(os.sep, '/')
+            top = rel.split('/', 1)[0]
+            if rel == 'config.js' or ('/' in rel and top in lessons):
+                with open(full, 'rb') as fh:
+                    have[rel] = blob_sha(fh.read())
+    tops = set(p.split('/', 1)[0] for p in have)
+    bad = []
+    for p in sorted(have):
+        if p not in want:
+            bad.append(p + ': staat niet op ' + main_ref)
+        elif have[p] != want[p]:
+            bad.append(p + ': wijkt af van ' + main_ref)
+    for p in sorted(want):
+        top = p.split('/', 1)[0] if '/' in p else p
+        if top in tops and p not in have:
+            bad.append(p + ': ontbreekt in de bundel')
+    if bad:
+        return 'FOUT', ['lessenkopie in de bundel niet byte-identiek aan ' + main_ref + ':'] + bad
+    return 'in orde', str(len(have)) + ' lesbestanden byte-identiek aan ' + main_ref
+
+
+RULES = [
+    (1, 'geen live-code naar main vóór ' + OPEN_VANAF.isoformat(), rule1),
+    (2, 'beschermde paden ongemoeid', rule2),
+    (3, 'LIVE_AAN, OPENBAAR en wedstrijd standaard uit', rule3),
+    (4, 'Route 18 en Verzekerd zonder wedstrijdvlag', rule4),
+    (5, 'geen service worker in live/', rule5),
+    (6, 'lessenkopie byte-identiek aan main', rule6),
+]
+
+
+def lines(s):
+    return [x for x in (s or '').splitlines() if x.strip()]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Pilot gate for the live mode (PLAN v3 4.8): six rules, see the module docstring.')
+    ap.add_argument('--base', default='origin/main', help='diff base for the changed paths (default origin/main)')
+    ap.add_argument('--main-ref', default='origin/main', help='the main tree for rule 6 (default origin/main)')
+    ap.add_argument('--main-branch', default='main')
+    ap.add_argument('--target', default=None, help='branch the change goes to (default: GITHUB_BASE_REF, GITHUB_REF_NAME, current branch)')
+    ap.add_argument('--head-ref', default=None, help='branch the change comes from (default: GITHUB_HEAD_REF, current branch)')
+    ap.add_argument('--today', default=None, help='YYYY-MM-DD, for tests (default: today in Europe/Amsterdam)')
+    ap.add_argument('--bundle', default=None, help='deploy bundle folder for rule 6')
+    ap.add_argument('--repo', default=None)
+    a = ap.parse_args(argv)
+    env = os.environ
+    try:
+        repo = a.repo or git(os.getcwd(), 'rev-parse', '--show-toplevel').strip()
+        git(repo, 'rev-parse', '--verify', a.base + '^{commit}')
+        branch = current_branch(repo)
+        target = short_ref(a.target or env.get('GITHUB_BASE_REF') or env.get('GITHUB_REF_NAME') or env.get('GITHUB_REF') or branch)
+        head_ref = short_ref(a.head_ref or env.get('GITHUB_HEAD_REF') or (env.get('GITHUB_REF_NAME') if not env.get('GITHUB_BASE_REF') else '') or branch)
+        try:
+            today = datetime.date.fromisoformat(a.today) if a.today else today_nl()
+        except ValueError:
+            print('pilotpoort: --today moet JJJJ-MM-DD zijn', file=sys.stderr)
+            return 2
+        if a.bundle:
+            git(repo, 'rev-parse', '--verify', a.main_ref + '^{commit}')
+        ctx = {'base': a.base, 'main_ref': a.main_ref, 'main_branch': a.main_branch, 'target': target, 'head_ref': head_ref,
+               'today': today, 'bundle': os.path.abspath(a.bundle) if a.bundle else None,
+               'changed': padbewaker.changed_paths(repo, a.base)}
+        results = [(n, title, fn(repo, ctx)) for n, title, fn in RULES]
+    except RuntimeError as e:
+        print('pilotpoort: ' + str(e), file=sys.stderr)
+        return 2
+    print('pilotpoort: doel ' + (target or '?') + ', bron ' + (head_ref or '?') + ', datum ' + today.isoformat() + ', basis ' + a.base)
+    failed = False
+    for n, title, (status, detail) in results:
+        if status == 'FOUT':
+            failed = True
+            print('  regel ' + str(n) + ' (' + title + '): FOUT')
+            for d in detail:
+                print('  regel ' + str(n) + ': ' + d, file=sys.stderr)
+        else:
+            print('  regel ' + str(n) + ' (' + title + '): ' + status + ' (' + detail + ')')
+    print('pilotpoort: ' + ('FOUT' if failed else 'in orde'))
+    return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
