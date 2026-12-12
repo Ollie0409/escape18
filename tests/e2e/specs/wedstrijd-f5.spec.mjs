@@ -163,9 +163,11 @@ test('live regions, the class goal as text, and reduced motion on the board and 
   await expect(w.locator('#board #bTime')).toHaveAttribute('role', 'timer');
   await expect(w.locator('#board #bGoalText')).toBeVisible();
   expect((await w.locator('#board #bGoalText').innerText()).trim().length).toBeGreaterThan(3);
+  await p.bringToFront();
   await page.locator('#btnPause').click();
   await expect(p.locator('#o-pause [role="alertdialog"]')).toBeVisible();
-  await expect(p.locator('#h-pause')).toBeFocused();
+  // The pupil tab is not the window in front here (Firefox then reports the focus as inactive): check where the focus went.
+  await expect.poll(() => p.evaluate(() => document.activeElement && document.activeElement.id)).toBe('h-pause');
   await expect(w.locator('#board .b-pause[role="status"]')).toBeVisible();
   for (const [pg, label] of [[w, 'bord'], [p, 'leerling'], [page, 'docent']]) {
     const slow = await pg.evaluate(() => {
