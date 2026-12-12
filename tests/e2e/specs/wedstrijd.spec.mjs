@@ -1,5 +1,6 @@
 // Wedstrijdmodus (live/, fase 2b) against the real relay: relay/dev-server.mjs runs in this process on a free port and
-// serves live/ and the lesson folders with a config.js that points at itself. Teacher in wedstrijd mode (?wedstrijd=1), 13 headless
+// serves live/ and the lesson folders with a config.js that points at itself. The class object hibernates between all events
+// (relay-bots startRelay), so every test here also runs the relay's rebuild from storage and socket attachments (PLAN v3 F1). Teacher in wedstrijd mode (?wedstrijd=1), 13 headless
 // bot teams (relay/test/bots.js timelines over WebSocket) plus 2 real pupil pages = 15 teams. Checks: names in the lobby (assigned,
 // switched, taken names disabled live, switch limit), board updates within 2 s, ranking toggle, pause and time-up overlays,
 // end podium, and the same points on a pupil page and on the board. One test stops the relay mid-lesson; one runs axe.
@@ -32,9 +33,10 @@ async function teacherWedstrijd(page, relay, { minutes } = {}) {
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
   await page.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await page.locator(`[data-start="${SLUG}"]`).click();
-  await expect(page.locator('#classCode')).toHaveText(/[A-Z2-9]{5}/);
+  await expect(page.locator('#classCode')).toHaveText(/[A-HJKMNP-Z2-9]{7}/);
   const code = (await page.locator('#classCode span[aria-hidden]').textContent()).trim();
-  expect(relay.core.exportClass(code).cls.mode).toBe('wedstrijd');
+  expect(code).toMatch(P.CLASS_RE);
+  expect(relay.exportClass(code).cls.mode).toBe('wedstrijd');
   if (minutes) {
     while ((await page.locator('#minVal').textContent()).trim() !== minutes + ' min') await page.locator('#minDown').click();
   }
@@ -52,7 +54,7 @@ async function lessonEvents(p, code, list) {
   await expect.poll(() => !!lessonFrame(p)).toBe(true);
   const f = lessonFrame(p);
   await f.waitForLoadState('domcontentloaded');
-  const batch = list.map(([type, data]) => ({ type, product: 'escape18-' + SLUG, version: 'test', class: code, session: 'Sess000001', data }));
+  const batch = list.map(([type, data]) => ({ type, product: 'escape18-' + SLUG, version: 'test', class: P.lessonCode(code), session: 'Sess000001', data }));
   await f.evaluate((b) => parent.postMessage({ e18p: 'events', batch: b }, location.origin), batch);
 }
 const row = (page, team) => page.locator(`#board .b-rows [data-team="${team}"]`);
@@ -82,9 +84,9 @@ test('mode choice: only with the switch (?wedstrijd=1) and the catalog flag; a l
   await expect(page.locator(`input[name="mode-${SLUG}"][value="les"]`)).toBeChecked();
   // Gewone les: nothing of the wedstrijd shows, for the teacher or the pupil
   await page.locator(`[data-start="${SLUG}"]`).click();
-  await expect(page.locator('#classCode')).toHaveText(/[A-Z2-9]{5}/);
+  await expect(page.locator('#classCode')).toHaveText(/[A-HJKMNP-Z2-9]{7}/);
   const code = (await page.locator('#classCode span[aria-hidden]').textContent()).trim();
-  expect(relay.core.exportClass(code).cls.mode).toBe('les');
+  expect(relay.exportClass(code).cls.mode).toBe('les');
   await expect(page.locator('#clsMode')).toBeHidden();
   await expect(page.locator('#btnProjectorTxt')).toHaveText('Projectorweergave');
   const p = await pupilJoin(context, relay, code);
@@ -234,7 +236,7 @@ test('wedstrijd with 15 teams: names, board within 2 s, ranking toggle, pause, t
   await expect(page.locator('#board .b-all-list li')).toHaveCount(15);
   await expect(page.locator(`#board .b-all-list [data-team="${s1.team}"]`)).toHaveAttribute('data-points', String((await pupilState(p1)).points));
   // the podium is the top of the ranking (core/score.js on the relay's team states)
-  expect(relay.core.exportClass(code).teams).toHaveLength(15);
+  expect(relay.exportClass(code).teams).toHaveLength(15);
   const firstPts = Number(await page.locator('#board .b-all-list li').first().getAttribute('data-points'));
   expect(await page.locator('#board .podium .pod1 .b-pts b').textContent()).toBe(String(firstPts));
   await page.locator('#pjView [data-view="uit"]').click();
@@ -324,7 +326,8 @@ test('relay stops mid-lesson: teams keep playing, their result codes typed by th
   bots.forEach((b) => b.close());
 });
 
-// Fase 3 (b): a pupil page on a network that blocks WebSockets plays the whole class over long-polling.
+// F1 (PLAN v3 VE5, S7): a pupil page on a network that blocks WebSockets plays the whole class over the fallback: short
+// requests only (POST zend with its frames, GET stand every 10 s), no long polling. Events go in bundles of at most one per 5 s (S5).
 const BLOCK_WS = () => {
   window.WebSocket = function BlockedWebSocket() {
     const o = { readyState: 3, send() { throw new Error('blocked'); }, close() {} };
@@ -333,72 +336,67 @@ const BLOCK_WS = () => {
   };
 };
 
-test('WebSocket blocked: a pupil plays the whole class over long-polling, every event on the board within 3 s', async ({ page, context, relay }) => {
-  test.setTimeout(90000);
+test('WebSocket blocked: a pupil plays the whole class over short requests, events on the board within 6 s', async ({ page, context, relay }) => {
+  test.setTimeout(120000);
   const code = await teacherWedstrijd(page, relay);
   const p = await context.newPage();
+  const longest = { ms: 0 };
+  p.on('requestfinished', async (r) => { if (/\/api\/klas\//.test(r.url())) { const t = r.timing(); longest.ms = Math.max(longest.ms, t.responseEnd); } });
   await p.addInitScript(BLOCK_WS);
   await p.goto(relay.url + '/live/speel/?klas=' + code);
   await expect(p.locator('#wait-team')).toBeVisible();
   const s = await pupilState(p);
   expect(s.via).toBe('poll');
-  expect(relay.hub.size()).toBe(1);
   await expect(page.locator(`#lobbyTeams [data-team="${s.team}"]`)).toContainText(P.TEAM_NAMES[s.name]);
-  // a name switch in the lobby over polling
+  // a name switch in the lobby over the fallback
   await p.locator('#name-pick summary').click();
   await p.locator('#name-list [data-i="25"]').click();
   await expect(p.locator('#wait-label')).toHaveText(P.TEAM_NAMES[25]);
   await expect(page.locator(`#lobbyTeams [data-team="${s.team}"]`)).toContainText(P.TEAM_NAMES[25]);
   const b1 = await bot(relay.wsUrl, code, teamId(1));
 
-  let t0 = Date.now();
+  // the start reaches the pupil with its next poll (every 10 s when it sends nothing, VE5)
   await page.locator('#btnStart').click();
-  await expect(p.locator('#bar')).toBeVisible();
-  expect(Date.now() - t0).toBeLessThan(3000);
+  await expect(p.locator('#bar')).toBeVisible({ timeout: 12000 });
   await expect(p.locator('#bar-conn')).toHaveText(/online/);
   await page.locator('#btnProjector').click();
   await expect(row(page, s.team)).toHaveAttribute('data-points', '0');
-  const steps = [
-    [['start', {}]],
-    [['answer', { room: R[0].id, q: R[0].questions[0], first: true, tries: 1 }], '30'],
-    [['answer', { room: R[0].id, q: R[0].questions[1], first: true, tries: 1, hint: true }], '45'],
-    [['answer', { room: R[0].id, q: R[0].questions[2], first: false, tries: 2 }], null],
-    [['room', { room: R[0].id }], '95'],
-    [['answer', { room: R[1].id, q: R[1].questions[0], first: true, tries: 1 }], '125']
-  ];
-  for (const [e, want] of steps) {
-    t0 = Date.now();
-    await lessonEvents(p, code, [e]);
-    if (!want) continue;
-    await expect(row(page, s.team)).toHaveAttribute('data-points', want, { timeout: 3000 });
-    expect(Date.now() - t0, e[0] + ' on the board').toBeLessThan(3000);
-    await expect(p.locator('#bar-pts-n')).toHaveText(want);
-  }
-  // teacher controls reach the polling pupil: pause and resume, then the end with the same points as the board
+  let t0 = Date.now();
+  await lessonEvents(p, code, [['start', {}], ['answer', { room: R[0].id, q: R[0].questions[0], first: true, tries: 1 }], ['answer', { room: R[0].id, q: R[0].questions[1], first: true, tries: 1, hint: true }]]);
+  await expect(row(page, s.team)).toHaveAttribute('data-points', '45', { timeout: 6000 });
+  expect(Date.now() - t0, 'first bundle on the board').toBeLessThan(6000);
+  await expect(p.locator('#bar-pts-n')).toHaveText('45');
+  t0 = Date.now();
+  await lessonEvents(p, code, [['answer', { room: R[0].id, q: R[0].questions[2], first: false, tries: 2 }], ['room', { room: R[0].id }], ['answer', { room: R[1].id, q: R[1].questions[0], first: true, tries: 1 }]]);
+  await expect(row(page, s.team)).toHaveAttribute('data-points', '125', { timeout: 7000 });
+  expect(Date.now() - t0, 'second bundle (waits for the 5 s bundle window) on the board').toBeLessThan(7000);
+  await expect(p.locator('#bar-pts-n')).toHaveText('125');
+  // teacher controls reach the pupil with its next poll: pause and resume, then the end with the same points as the board
   await closeBoard(page);
   await page.locator('#btnPause').click();
-  await expect(p.locator('#o-pause')).toBeVisible({ timeout: 3000 });
+  await expect(p.locator('#o-pause')).toBeVisible({ timeout: 12000 });
   await page.locator('#btnPause').click();
-  await expect(p.locator('#o-pause')).toBeHidden({ timeout: 3000 });
+  await expect(p.locator('#o-pause')).toBeHidden({ timeout: 12000 });
   await page.locator('#btnEnd').click();
   await page.locator('#dlgEndYes').click();
-  await expect(p.locator('#o-end')).toBeVisible({ timeout: 3000 });
+  await expect(p.locator('#o-end')).toBeVisible({ timeout: 12000 });
   await expect(p.locator('#h-end')).toHaveText('Tijd is om');
   await expect(p.locator('#end-pts')).toHaveText('Jullie hebben 125 punten.');
   await page.locator('#btnProjector').click();
   await expect(page.locator(`#board .b-all-list [data-team="${s.team}"]`)).toHaveAttribute('data-points', '125');
   expect((await pupilState(p)).via).toBe('poll');
-  expect(relay.core.exportClass(code).teams.find((t) => t.team === s.team).label).toBe(P.TEAM_NAMES[25]);
+  expect(relay.exportClass(code).teams.find((t) => t.team === s.team).label).toBe(P.TEAM_NAMES[25]);
+  expect(longest.ms, 'S7: no request is held open').toBeLessThan(1000);
   b1.close();
 });
 
-// Fase 3 (c): the relay check on the teacher screen, in its three states.
+// The relay check on the teacher screen, in its three states (PLAN v3: /api/netwerktest as a socket and as a short request).
 test('relay check: live, live over the reserve channel, or no relay (then the class starts with result codes)', async ({ page, context, relay }) => {
   await page.goto(relay.url + '/live/docent/?wedstrijd=1');
   await expect(page.locator('#relayCheck')).toHaveAttribute('data-state', 'ws');
   await expect(page.locator('#relayCheckMsg')).toHaveText('Live verbinding werkt.');
 
-  // WebSockets blocked: the reserve channel; a class started here runs over long-polling for the teacher too
+  // WebSockets blocked: the reserve channel; a class started here runs over the fallback for the teacher too (every 3 s)
   const q = await context.newPage();
   await q.addInitScript(BLOCK_WS);
   await q.goto(relay.url + '/live/docent/?wedstrijd=1');
@@ -406,17 +404,17 @@ test('relay check: live, live over the reserve channel, or no relay (then the cl
   await expect(q.locator('#relayCheckMsg')).toContainText('Live via reservekanaal (iets trager)');
   await q.locator(`input[name="mode-${SLUG}"][value="wedstrijd"]`).check();
   await q.locator(`[data-start="${SLUG}"]`).click();
-  await expect(q.locator('#classCode')).toHaveText(/[A-Z2-9]{5}/);
+  await expect(q.locator('#classCode')).toHaveText(/[A-HJKMNP-Z2-9]{7}/);
   await expect(q.locator('#netBadge')).toHaveText('Verbonden via reservekanaal');
   const code = (await q.locator('#classCode span[aria-hidden]').textContent()).trim();
   const b = await bot(relay.wsUrl, code, teamId(7));
-  await expect(q.locator(`#lobbyTeams [data-team="${b.team}"]`)).toBeVisible({ timeout: 3000 });
+  await expect(q.locator(`#lobbyTeams [data-team="${b.team}"]`)).toBeVisible({ timeout: 5000 });
   b.close();
 
   // No relay at all (socket blocked and the reserve channel dropped): the result-code mode
   const r = await context.newPage();
   await r.addInitScript(BLOCK_WS);
-  await r.route('**/api/poll**', (route) => route.abort());
+  await r.route('**/api/netwerktest**', (route) => route.abort());
   await r.goto(relay.url + '/live/docent/?wedstrijd=1');
   await expect(r.locator('#relayCheck')).toHaveAttribute('data-state', 'none');
   await expect(r.locator('#relayCheckMsg')).toContainText('Geen live verbinding: leerlingen krijgen aan het eind een resultaatcode');
@@ -426,10 +424,48 @@ test('relay check: live, live over the reserve channel, or no relay (then the cl
   await expect(r.locator('#offlineWhy')).toContainText('Geen live verbinding');
   await expect(r.locator('#codeForm')).toBeVisible();
   // the network is back: test again
-  await r.unroute('**/api/poll**');
+  await r.unroute('**/api/netwerktest**');
   await r.locator('#btnBackOff').click();
   await r.locator('#btnRelayCheck').click();
   await expect(r.locator('#relayCheck')).toHaveAttribute('data-state', 'poll');
+});
+
+// F1 (PLAN v3 DO16): the teacher key stays in the tab (reload keeps control, the teams notice nothing); a closed tab is taken
+// over in a new tab with the recovery code, which never shows on its own (the class may see the screen).
+test('teacher key and recovery code: a reload keeps control; a new tab takes over with the recovery code', async ({ page, context, relay }) => {
+  const code = await teacherWedstrijd(page, relay);
+  const p1 = await pupilJoin(context, relay, code);
+  await page.locator('#btnStart').click();
+  await expect(p1.locator('#bar')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#classCode span[aria-hidden]')).toHaveText(code);
+  await expect(page.locator('#netBadge')).toHaveText('Verbonden');
+  await page.locator('#btnPause').click();
+  await expect(p1.locator('#o-pause')).toBeVisible();
+  await page.locator('#btnPause').click();
+  await expect(p1.locator('#o-pause')).toBeHidden();
+  await expect(page.locator('#recCode')).toBeHidden();
+  await page.locator('#recovery summary').click();
+  await expect(page.locator('#recCode')).toBeHidden();
+  await page.locator('#btnShowRec').click();
+  await expect(page.locator('#recCode')).toBeVisible();
+  const rec = (await page.locator('#recCode').textContent()).replace(/\s/g, '');
+  expect(P.checkRecoveryCode(rec)).toBe(true);
+  await page.close();
+  const q = await context.newPage(); // a new tab: empty sessionStorage, no key
+  await q.goto(relay.url + '/live/docent/?wedstrijd=1');
+  await q.locator('#takeover summary').click();
+  await q.locator('#toCode').fill(code);
+  await q.locator('#toRec').fill(rec.slice(0, 9) + (rec[9] === 'A' ? 'B' : 'A'));
+  await q.locator('#takeoverForm button[type=submit]').click();
+  await expect(q.locator('#toErr')).toContainText('klopt niet');
+  await q.locator('#toRec').fill(rec.toLowerCase());
+  await q.locator('#takeoverForm button[type=submit]').click();
+  await expect(q.locator('#classCode span[aria-hidden]')).toHaveText(code);
+  await expect(q.locator('#clsMode')).toHaveText('Wedstrijd');
+  await q.locator('#btnPause').click();
+  await expect(p1.locator('#o-pause')).toBeVisible();
+  expect((await pupilState(p1)).team).toBeTruthy();
 });
 
 // F0 (PLAN v3 4.8 rule 5, IF2): the live app is its own app in live/. No service worker, no web app manifest, and every request of
