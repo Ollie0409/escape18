@@ -1,3 +1,4 @@
+/* Origin: platform/core/resultcode.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/core/resultcode.js HEAD:live/core/resultcode.js` shows the live changes. */
 /* Escape 18 platform: offline result code (SPEC "Offline fallback" level 2).
    Short code (every lesson mode): 40 bits as 8 symbols from ALPH, shown XXXX-XXXX. 35 data bits (7 symbols) plus one checksum symbol.
    Data bits, MSB first: lessonIdx 5 | roomsDone 3 | roomsTotal 3 | firstRightPct10 4 | hints 4 | pre 3 | post 3 | checkMax 3 | minutes 6 | finished 1.

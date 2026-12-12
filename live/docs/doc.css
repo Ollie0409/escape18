@@ -1,3 +1,4 @@
+/* Origin: platform/docs/doc.css on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/docs/doc.css HEAD:live/docs/doc.css` shows the live changes. */
 :root{color-scheme:light dark;--bg:#f3f6f5;--panel:#fff;--ink:#10262f;--muted:#52666d;--line:#d0dcd9;--teal:#036b66}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1d22;--panel:#132a31;--ink:#e6f0ee;--muted:#a8bcb8;--line:#2b464d;--teal:#5fd1c6}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif}

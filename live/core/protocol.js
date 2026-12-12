@@ -1,3 +1,4 @@
+/* Origin: platform/core/protocol.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/core/protocol.js HEAD:live/core/protocol.js` shows the live changes. */
 /* Escape 18 platform: wire protocol constants, ids and the event whitelist (SPEC "Wire protocol").
    The event whitelist is ported from the repo backend/Code.gs (TYPES, validators, CODE_RE), restricted to the pupil types the relay
    accepts. Teacher feedback types (feedback, plan, reuse) are dropped. Unknown fields are dropped; missing required fields drop the event. */

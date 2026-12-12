@@ -1,3 +1,4 @@
+/* Origin: platform/core/score.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/core/score.js HEAD:live/core/score.js` shows the live changes. */
 /* Escape 18 platform: wedstrijdmodus score (ONTWERP.md "Score (definitief, fase 2a)"). Pure functions, no I/O.
    Same number everywhere: the teacher dashboard and the board score the team states the relay sends (core/relay-core.js), the
    pupil app scores its own events through track(), which keeps the same fields with the same rules.

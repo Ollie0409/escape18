@@ -1,3 +1,4 @@
+/* Origin: platform/core/transport.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/core/transport.js HEAD:live/core/transport.js` shows the live changes. */
 /* Escape 18 platform: browser transports (SPEC "Wire protocol", "Offline fallback" level 1).
    Needs core/protocol.js and core/relay-core.js loaded first (globals E18P_Protocol, E18P_RelayCore).
    - ws mode: relay = 'wss://host' -> POST https://host/api/class, socket wss://host/ws?code=..&role=..&key=..|team=..

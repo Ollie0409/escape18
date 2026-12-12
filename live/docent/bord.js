@@ -1,3 +1,4 @@
+/* Origin: platform/docent/bord.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/docent/bord.js HEAD:live/docent/bord.js` shows the live changes. */
 /* Escape 18 platform: the wedstrijd board ("bord") inside the projector view of the teacher dashboard (fase 2b).
    Renders the model of core/board.js into #board: big timer, a race per team (rooms open out of the total), points and the
    top 3; at the end a podium and all teams. Shows no teacher-only information (stuck teams, check scores, hints).

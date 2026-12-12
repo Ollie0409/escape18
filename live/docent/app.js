@@ -1,3 +1,4 @@
+/* Origin: platform/docent/app.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/docent/app.js HEAD:live/docent/app.js` shows the live changes. */
 /* Escape 18 platform: teacher dashboard (docent/).
    Flow: pick lesson -> create class -> lobby -> running -> results -> end. Offline mode: type result codes.
    Fase 3: before a start the relay check (transport.check) says whether the class can run live over a WebSocket, live over the
@@ -918,24 +919,7 @@
       S.offline.splice(i, 1); saveOffline(); renderResults();
       $('resMsg').textContent = 'Rij verwijderd.'; $('codeInput').focus();
     });
-    $('btnPrecache').addEventListener('click', precache);
     $('btnBackOff').addEventListener('click', function () { store(null); goPick(''); });
-  }
-
-  function precache() {
-    var msg = $('precacheMsg'), b = $('btnPrecache');
-    if (!window.E18P_SW || typeof window.E18P_SW.precacheLessons !== 'function') { msg.textContent = 'Deze browser kan de lessen niet offline bewaren.'; return; }
-    b.disabled = true; msg.textContent = 'Lessen worden bewaard...';
-    var reg; try { reg = window.E18P_SW.register(); } catch (e) { reg = null; }
-    Promise.resolve(reg).then(function () {
-      return window.E18P_SW.precacheLessons(function (p) { if (p && p.total) msg.textContent = 'Bezig: ' + p.done + ' van ' + p.total + '...'; });
-    }).then(function (r) {
-      r = r || {};
-      if (!r.total) msg.textContent = 'Het platform werkt nu ook zonder internet op deze computer. De lessen zelf worden op deze site niet vooraf bewaard: zorg tijdens de les voor internet, of gebruik de papieren versie.';
-      else msg.textContent = r.failed ? 'Klaar, maar ' + r.failed + ' bestanden lukten niet. Probeer het later opnieuw.' : 'Klaar. Deze computer heeft alle lessen ook zonder internet.';
-    }).catch(function (e) {
-      msg.textContent = 'Offline bewaren lukte niet' + (e && e.message ? ': ' + e.message : '') + '.';
-    }).then(function () { b.disabled = false; });
   }
 
   /* ---------- boot ---------- */
@@ -943,7 +927,6 @@
     wire();
     // Privacy note on the pick screen: with the wedstrijd choice on, say how teams are named in both modes.
     if (WEDSTRIJD_ON && $('privTeams')) $('privTeams').textContent = PRIV_TEAMS_CONTEST;
-    try { if (window.E18P_SW && window.E18P_SW.register) { var r = window.E18P_SW.register(); if (r && r.catch) r.catch(function () { }); } } catch (e) { /* ignore */ }
     setInterval(tick, 250);
     setInterval(function () { if (S.mode === 'live' && S.cls && S.cls.state === 'running') { renderGrid(); renderSummary(); } }, 15000);
     var qs = new URLSearchParams(location.search);

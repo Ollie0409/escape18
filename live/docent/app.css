@@ -1,3 +1,4 @@
+/* Origin: platform/docent/app.css on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/docent/app.css HEAD:live/docent/app.css` shows the live changes. */
 /* Teacher dashboard styles (on top of core/ui.css). */
 .between{justify-content:space-between}
 .tight{gap:4px}

@@ -1,3 +1,4 @@
+/* Origin: platform/speel/app.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/speel/app.js HEAD:live/speel/app.js` shows the live changes. */
 /* Escape 18 platform: pupil shell (speel/) and the code field on the landing page.
    Online: joins a class through E18P_Transport, shows the team label, runs the lesson in a
    same-origin iframe and forwards the lesson's events to the relay.
@@ -813,7 +814,6 @@
   });
 
   function boot() {
-    try { if (window.E18P_SW && typeof window.E18P_SW.register === 'function') window.E18P_SW.register(); } catch (e) { /* ignore */ }
     attachCodeForm($('join-form'), $('join-code'), $('join-err'), function (c) { location.search = '?klas=' + encodeURIComponent(c); });
     var offline = params.get('offline') === '1';
     var klas = normCode(params.get('klas'));

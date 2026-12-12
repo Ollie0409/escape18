@@ -1,3 +1,4 @@
+/* Origin: platform/core/board.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/core/board.js HEAD:live/core/board.js` shows the live changes. */
 /* Escape 18 platform: wedstrijd board model (fase 2b). Pure functions, no DOM, no I/O.
    The teacher dashboard turns the team states from the relay into what the board ("bord", projector view) shows: a race per
    team (rooms open out of the total), points, and the ranking. Points and places come from core/score.js, so the board, the

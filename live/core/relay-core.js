@@ -1,3 +1,4 @@
+/* Origin: platform/core/relay-core.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/core/relay-core.js HEAD:live/core/relay-core.js` shows the live changes. */
 /* Escape 18 platform: pure relay state machine (SPEC "relay-core API"). No I/O, no timers, no logging of frames.
    Used by relay/worker.js (Durable Object), relay/dev-server.mjs and the local transport (core/transport.js).
    Every output is {to, code, msg[, close]}: to = a conn id | 'teacher' | 'pupils' | 'all' (within class `code`);

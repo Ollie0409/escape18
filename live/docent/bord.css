@@ -1,3 +1,4 @@
+/* Origin: platform/docent/bord.css on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/docent/bord.css HEAD:live/docent/bord.css` shows the live changes. */
 /* Wedstrijdmodus: lesson mode choice, dashboard labels and the board ("bord") in the projector view.
    Sizes follow the viewport height so the board reads from the back of a classroom at 1280x720 and 1920x1080. */
 
