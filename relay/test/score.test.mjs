@@ -18,7 +18,7 @@ function play(events, opts) {
   opts = opts || {};
   const clock = { t: 1_000_000 };
   const core = RC.create({ now: () => clock.t, rooms: CAT.rooms, known: CAT.known, wedstrijd: CAT.wedstrijd });
-  const c = core.createClass({ lesson: 'eerste-bijbaan', code: 'ABCDE', mode: 'wedstrijd' });
+  const c = core.createClass({ lesson: 'eerste-bijbaan', code: 'ABCDEFG', mode: 'wedstrijd' });
   const conn = core.connect(c.code, { role: 'pupil', team: 'TeamAAAA01' }).conn;
   core.receive(conn, JSON.stringify({ t: 'hello', team: 'TeamAAAA01' }));
   let st = S.newState(), seq = 0;

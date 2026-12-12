@@ -1,135 +1,117 @@
-/* shared.js: teacher update coalescing in makeRouter (fake clock and timers) and the rate limiter. */
+/* shared.js and protocol.js: routes, pilot lock (VE7), Dutch date, warnings at 50 and 80 percent (VE10), codes with check
+   characters (VE4), the recovery code and the teacher key (DO16), SHA-256 and HMAC against Node's crypto, and the S1 check. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import P from '../../live/core/protocol.js';
-import RC from '../../live/core/relay-core.js';
-import { makeRouter, makeRateLimiter, catalogIndex } from '../src/shared.js';
-import { ev, LESSON } from './helpers.mjs';
+import { dutchDate, parseFallbackBody, parsePath, pilotGate, usageWarning, utcDay, PLANS, PER_CLASS } from '../src/shared.js';
+import { check as s1 } from '../bench/s1-check.mjs';
 
-const CAT = catalogIndex(JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8')));
-
-function rig(intervalMs) {
-  const clock = { t: 1_000_000 }, timers = [];
-  const core = RC.create({ rooms: CAT.rooms, known: CAT.known, now: () => clock.t });
-  const sent = []; // {conn, msg}
-  const route = makeRouter(core, (c, text) => sent.push({ conn: c, msg: JSON.parse(text) }), () => {}, {
-    intervalMs, now: () => clock.t,
-    setTimer: (f, ms) => { const t = { f, at: clock.t + ms, dead: false }; timers.push(t); return t; },
-    clearTimer: (t) => { t.dead = true; }
-  });
-  const cls = core.createClass({ lesson: LESSON });
-  const teacher = core.connect(cls.code, { role: 'teacher', key: cls.key }).conn;
-  route(core.receive(teacher, '{"t":"hello"}'));
-  const advance = (ms) => { clock.t += ms; for (const t of timers.filter((x) => !x.dead && x.at <= clock.t)) { t.dead = true; t.f(); } };
-  const pupil = (team) => { const c = core.connect(cls.code, { role: 'pupil', team }).conn; route(core.receive(c, JSON.stringify({ t: 'hello', team }))); return c; };
-  const answer = (c, seq, code) => route(core.receive(c, JSON.stringify({ t: 'events', seq, batch: [ev('answer', { room: 'brief', q: 'actie', first: true }, code)] })));
-  const teamMsgs = () => sent.filter((s) => s.conn === teacher && s.msg.t === 'team').map((s) => s.msg.team);
-  return { core, cls, route, teacher, sent, timers, advance, pupil, answer, teamMsgs, clock };
-}
-
-test('router: the first team update goes out at once, a burst is coalesced to the latest state per team, flushed every 500 ms', () => {
-  const r = rig(500);
-  const a = r.pupil('TeamAAAA01');
-  assert.equal(r.teamMsgs().length, 1, 'first join: immediate');
-  const b = r.pupil('TeamBBBB02');
-  for (let i = 1; i <= 10; i++) { r.answer(a, i, r.cls.code); r.advance(10); }
-  r.answer(b, 1, r.cls.code);
-  assert.equal(r.teamMsgs().length, 1, 'inside the interval nothing more is sent');
-  r.advance(500);
-  const got = r.teamMsgs();
-  assert.equal(got.length, 3, 'one flush: latest of team A and of team B');
-  const A = got.filter((t) => t.team === 'TeamAAAA01').pop(), B = got.filter((t) => t.team === 'TeamBBBB02').pop();
-  assert.equal(A.answers.n, 10);
-  assert.equal(B.answers.n, 1);
-  r.advance(5000);
-  assert.equal(r.teamMsgs().length, 3, 'nothing pending, no stray timers firing');
-  r.answer(a, 11, r.cls.code);
-  assert.equal(r.teamMsgs().length, 4, 'after a quiet period the next update is immediate again');
-  assert.ok(r.timers.every((t) => t.dead), 'no live timers left');
+test('parsePath: the v3 routes only; the code normalised', () => {
+  assert.deepEqual(parsePath('/api/klas'), { route: 'klas', code: null });
+  assert.deepEqual(parsePath('/api/klas/abcdefg/ws'), { route: 'ws', code: 'ABCDEFG' });
+  for (const r of ['zend', 'stand', 'herstel']) assert.equal(parsePath('/api/klas/ABCDEFG/' + r).route, r);
+  assert.equal(parsePath('/api/netwerktest').route, 'netwerktest');
+  assert.equal(parsePath('/api/status').route, 'status');
+  for (const p of ['/api/poll', '/api/class', '/ws', '/api/klas/ABCDEFG', '/api/klas/ABCDEFG/x', '/api/klas/../ws', '/api/klas/AB%20CD/ws']) assert.equal(parsePath(p), null, p);
 });
 
-test('router: at most 2 flushes per second per class however many answers arrive', () => {
-  const r = rig(500);
-  const a = r.pupil('TeamAAAA01');
-  const base = r.teamMsgs().length;
-  for (let i = 1; i <= 100; i++) { r.answer(a, i, r.cls.code); r.advance(20); } // 2 s of answers, 50 per s
-  r.advance(600);
-  assert.ok(r.teamMsgs().length - base <= 5, 'sent ' + (r.teamMsgs().length - base) + ' updates for 100 answers in 2 s');
-  assert.equal(r.teamMsgs().pop().answers.n, 100, 'the last one is current');
+test('parseFallbackBody: frames must be objects with a type; team only as a string', () => {
+  assert.deepEqual(parseFallbackBody('{"team":"TeamAAAA01","frames":[{"t":"hello"},5,"x",[1],{"no":1}]}'), { team: 'TeamAAAA01', frames: [{ t: 'hello' }] });
+  assert.deepEqual(parseFallbackBody(''), { team: null, frames: [] });
+  assert.equal(parseFallbackBody('[1]'), null);
+  assert.equal(parseFallbackBody('{bad'), null);
 });
 
-test('router: other messages are never delayed, and a closed class drops what is pending', () => {
-  const r = rig(500);
-  const a = r.pupil('TeamAAAA01');
-  r.answer(a, 1, r.cls.code); r.answer(a, 2, r.cls.code);
-  const acks = r.sent.filter((s) => s.conn === a && s.msg.t === 'ack').length;
-  assert.equal(acks, 2, 'acks are immediate');
-  r.route(core_state(r, 'running'));
-  assert.ok(r.sent.some((s) => s.conn === r.teacher && s.msg.t === 'state'), 'state is immediate');
-  const before = r.teamMsgs().length;
-  r.clock.t += 20 * 60 * 60 * 1000; // past the hard TTL
-  r.route(r.core.sweep());
-  r.advance(1000);
-  assert.equal(r.teamMsgs().length, before, 'nothing flushed after the sweep');
-  assert.ok(r.timers.every((t) => t.dead));
-});
-function core_state(r, state) { return r.core.receive(r.teacher, JSON.stringify({ t: 'state', state })); }
-
-test('router: coalesce can be switched off, stop() cancels timers', () => {
-  const off = rig(0);
-  const a = off.pupil('TeamAAAA01');
-  const n = off.teamMsgs().length;
-  off.answer(a, 1, off.cls.code); off.answer(a, 2, off.cls.code);
-  assert.equal(off.teamMsgs().length, n + 2);
-  const r = rig(500);
-  const b = r.pupil('TeamAAAA01');
-  r.answer(b, 1, r.cls.code);
-  assert.ok(r.timers.some((t) => !t.dead));
-  r.route.stop();
-  assert.ok(r.timers.every((t) => t.dead));
+test('class codes: 7 characters, 2 check characters from a secret; no 0, O, 1, I or L (VE4, LE1)', () => {
+  for (let i = 0; i < 300; i++) {
+    const c = P.newClassCode('geheim');
+    assert.match(c, P.CLASS_RE);
+    assert.ok(!/[0O1IL]/.test(c));
+    assert.ok(P.checkClassCode(c, 'geheim'));
+    assert.match(P.lessonCode(c), P.CODE_RE, 'the lesson sees a valid 5 character code');
+  }
+  const c = P.newClassCode('geheim');
+  assert.equal(P.checkClassCode(c, 'ander'), false, 'another secret');
+  let wrong = 0;
+  for (const ch of P.CODE_ALPH) { const x = c.slice(0, 6) + ch; if (x !== c && P.checkClassCode(x, 'geheim')) wrong++; }
+  assert.equal(wrong, 0, 'one wrong check character is always caught');
+  // Guessing: of 5000 random 7 character codes about 1 in 961 passes the check characters, never many.
+  let pass = 0;
+  for (let i = 0; i < 5000; i++) if (P.checkClassCode(P.randomString(7, P.CODE_ALPH), 'geheim')) pass++;
+  assert.ok(pass < 20, pass + ' random codes passed');
+  assert.equal(P.isClassCode('A2345BC'), false, '4 digits in the lesson part');
+  assert.equal(P.normCode(' abc-de fg '), 'ABCDEFG');
 });
 
-test('rate limiter: fixed window, retry-after, window reset, bounded memory', () => {
-  const clock = { t: 0 };
-  const check = makeRateLimiter({ limit: 3, windowMs: 60000, maxKeys: 3, now: () => clock.t });
-  assert.deepEqual([check('a'), check('a'), check('a')], [0, 0, 0]);
-  assert.equal(check('a'), 60);
-  clock.t = 59000;
-  assert.equal(check('a'), 1);
-  assert.equal(check('b'), 0, 'other keys are independent');
-  clock.t = 60000;
-  assert.equal(check('a'), 0, 'window over');
-  for (const k of ['c', 'd', 'e', 'f']) check(k);
-  const m = makeRateLimiter({ limit: 1, windowMs: 1e9, maxKeys: 2, now: () => 0 });
-  m('x'); m('y'); m('z'); // x evicted
-  assert.equal(m('x'), 0, 'evicted key starts again, memory stays bounded');
+test('recovery code: 8 plus 2 check characters; teacher key 256 bits; only hashes compared (DO16)', () => {
+  const r = P.newRecoveryCode();
+  assert.match(r, P.RECOVERY_RE);
+  assert.ok(P.checkRecoveryCode(r));
+  assert.equal(P.checkRecoveryCode(r.slice(0, 9) + (r[9] === 'A' ? 'B' : 'A')), false);
+  const k = P.newKey();
+  assert.match(k, P.KEY_RE);
+  assert.ok(43 * Math.log2(62) >= 256);
+  assert.equal(P.hashKey(k).length, 64);
+  assert.notEqual(P.hashKey(k), P.hashKey(P.newKey()));
+  assert.ok(P.sameHash(P.hashKey(k), P.hashKey(k)));
+  assert.equal(P.sameHash(P.hashKey(k), P.hashKey(k).slice(1)), false);
+  // randomString: uniform (no modulo bias) over a 31 character alphabet
+  const n = {}; const s = P.randomString(31000, P.CODE_ALPH);
+  for (const ch of s) n[ch] = (n[ch] || 0) + 1;
+  assert.equal(Object.keys(n).length, 31);
+  for (const v of Object.values(n)) assert.ok(v > 800 && v < 1200, 'count ' + v);
 });
 
-test('rate limiter: a key (an IP) is forgotten at the first call after its window, not kept for the life of the isolate', () => {
-  const clock = { t: 0 };
-  const check = makeRateLimiter({ limit: 5, windowMs: 600000, now: () => clock.t });
-  check('198.51.100.1'); clock.t = 1000; check('198.51.100.2'); clock.t = 2000; check('198.51.100.3');
-  assert.equal(check.size(), 3);
-  clock.t = 600500; // window of .1 over, .2 and .3 still running
-  check('198.51.100.9');
-  assert.equal(check.size(), 3, '.1 dropped, .9 added');
-  clock.t = 2000 + 600000 + 1; // all three older windows over
-  check('198.51.100.9');
-  assert.equal(check.size(), 1, 'only the key whose window is still running stays');
+test('SHA-256 and HMAC-SHA256 in plain JS give what Node crypto gives', () => {
+  for (const m of ['', 'abc', 'é€😀', 'x'.repeat(55), 'x'.repeat(56), 'x'.repeat(64), 'x'.repeat(1000)]) {
+    assert.equal(P.sha256(m), crypto.createHash('sha256').update(m).digest('hex'));
+    assert.equal(P.hmac('sleutel', m), crypto.createHmac('sha256', 'sleutel').update(m).digest('hex'));
+  }
+  assert.equal(P.hmac('k'.repeat(100), 'm'), crypto.createHmac('sha256', 'k'.repeat(100)).update('m').digest('hex'));
 });
 
-test('poll hub: unconfirmed messages are capped by count and by bytes, the session is then dropped (memory stays bounded)', async () => {
-  const { makePollHub } = await import('../src/shared.js');
-  const log = { disc: 0 };
-  const hub = makePollHub({ connect: () => ({ conn: 'c1' }), receive: () => {}, disconnect: () => { log.disc++; }, maxBytes: 1000, holdMs: 0 });
-  const q = new URLSearchParams({ code: 'ABCDE', role: 'pupil', team: 'TeamAAAA01' });
-  const r = JSON.parse((await hub.request('POST', q, '{"frames":[]}')).body);
-  assert.ok(r.sid);
-  hub.push('c1', JSON.stringify({ t: 'x', pad: 'a'.repeat(600) }));
-  hub.push('c1', JSON.stringify({ t: 'x', pad: 'a'.repeat(600) })); // over 1000 bytes unconfirmed
-  assert.equal(log.disc, 1);
-  const g = new URLSearchParams({ code: 'ABCDE', role: 'pupil', team: 'TeamAAAA01', sid: r.sid, hold: '0' });
-  assert.deepEqual(JSON.parse((await hub.request('GET', g)).body), { error: 'sid' });
-  hub.stop();
+test('pilot lock (VE7): before 26 February 2027 (Dutch date) only with the test key; then OPENBAAR or the key', () => {
+  const env = { PROEF_SLEUTEL: 'een-lange-proefsleutel' };
+  const before = Date.parse('2027-02-25T22:59:00Z'), at = Date.parse('2027-02-25T23:00:00Z'); // 00.00 in the Netherlands (CET)
+  assert.equal(dutchDate(before), '2027-02-25');
+  assert.equal(dutchDate(at), '2027-02-26');
+  assert.equal(pilotGate(env, before, null), 'pilot');
+  assert.equal(pilotGate(env, before, 'fout'), 'pilot');
+  assert.equal(pilotGate(env, before, 'een-lange-proefsleutel'), null);
+  assert.equal(pilotGate(env, at, null), 'pilot', 'OPENBAAR is off');
+  assert.equal(pilotGate(Object.assign({ OPENBAAR: 'aan' }, env), at, null), null);
+  assert.equal(pilotGate(Object.assign({ OPENBAAR: 'aan' }, env), before, null), 'pilot', 'OPENBAAR does not open it early');
+  assert.equal(pilotGate({ PROEF_SLEUTEL: 'kort' }, before, 'kort'), 'pilot', 'a short test key never works');
+  assert.equal(pilotGate({}, before, ''), 'pilot');
+  assert.equal(dutchDate(Date.parse('2027-07-01T22:30:00Z')), '2027-07-02', 'summer time');
+});
+
+test('daily cap and warnings (VE10, 5.4): 60 free, 600 paid; 50 and 80 percent; the date turns at 00.00 UTC', () => {
+  assert.equal(PLANS.gratis.cap, 60);
+  assert.equal(PLANS.betaald.cap, 600);
+  assert.equal(usageWarning(29, 'gratis').level, 0);
+  assert.equal(usageWarning(30, 'gratis').level, 50);
+  assert.equal(usageWarning(48, 'gratis').level, 80);
+  assert.equal(usageWarning(300, 'betaald').level, 50);
+  // With more expensive classes a free plan limit can come first: then that limit is named.
+  const w = usageWarning(30, 'gratis', Object.assign({}, PER_CLASS, { rowsWritten: 2000 }));
+  assert.equal(w.why, 'rowsWritten');
+  assert.equal(w.level, 50);
+  assert.equal(utcDay(Date.parse('2027-03-01T23:59:59Z')), '2027-03-01');
+  assert.equal(utcDay(Date.parse('2027-03-02T00:00:00Z')), '2027-03-02');
+});
+
+test('S1: the check finds timers and waiting promises in code, not in comments or strings; relay/src is clean', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 's1-'));
+  fs.writeFileSync(path.join(dir, 'a.js'), "// setTimeout( in a comment\n/* setInterval(\n */ const s = 'new Promise(';\nconst t = setTimeout(f, 10);\n");
+  fs.writeFileSync(path.join(dir, 'b.js'), 'await new Promise((r) => r());\nctx.waitUntil(p);\n');
+  try {
+    const hits = s1(dir);
+    assert.deepEqual(hits.map((h) => h.split(':').slice(0, 2).join(':')), ['a.js:4', 'b.js:1', 'b.js:2']);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  assert.deepEqual(s1(new URL('../src', import.meta.url).pathname), []);
 });

@@ -7,9 +7,8 @@ import P from '../../live/core/protocol.js';
 import RC from '../../live/core/relay-core.js';
 import { catalogIndex, parseCreateBody } from '../src/shared.js';
 import { startDevServer } from '../dev-server.mjs';
-import { Room } from '../src/room.js';
 import { createClass, ev } from './helpers.mjs';
-import { fakeCtx } from './classsim.mjs';
+import { ClassHost } from '../node-host.mjs';
 
 const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 const CAT = catalogIndex(catalog);
@@ -107,7 +106,7 @@ test('TEAM_NAMES: 40 distinct names, at most 22 characters, "De " plus one word,
   assert.ok(P.MSG.relayToClient.includes('names'));
 });
 
-test('names: the relay gives the first free name; label becomes the name for the teacher; more teams than names keep "Team n"', () => {
+test('names: the relay gives the first free name; label becomes the name for the teacher; never more teams than names', () => {
   const { core } = setup();
   const w = core.createClass({ lesson: WLES, mode: 'wedstrijd' });
   const t = core.connect(w.code, { role: 'teacher', key: w.key }).conn;
@@ -128,11 +127,13 @@ test('names: the relay gives the first free name; label becomes the name for the
   assert.equal(join(core, w.code, tid(3)).welcome.name, 0);
   // reconnect keeps the name
   assert.equal(join(core, w.code, tid(1)).welcome.label, P.TEAM_NAMES[7]);
-  for (let i = 4; i <= 41; i++) join(core, w.code, tid(i));
+  // VE3: at most 30 teams (the teacher raised it from 20), so the 40 names are always enough
+  rx(core, t, { t: 'teams', max: P.MAX_TEAMS_UP });
+  for (let i = 4; i <= 31; i++) join(core, w.code, tid(i));
   const teams = core.exportClass(w.code).teams;
-  assert.equal(teams.filter((T) => T.name !== null).length, 40);
-  assert.equal(teams[40].name, null);
-  assert.equal(teams[40].label, 'Team 41 Oranje');
+  assert.equal(teams.length, P.MAX_TEAMS_UP, 'the 31st team is refused');
+  assert.equal(teams.filter((T) => T.name !== null).length, P.MAX_TEAMS_UP);
+  assert.ok(P.TEAM_NAMES.length >= P.MAX_TEAMS_UP);
   assert.equal(new Set(teams.map((T) => T.label)).size, teams.length);
 });
 
@@ -207,7 +208,7 @@ test('seq dedup set stays small when a client skips many seqs (the high-water ma
   assert.ok(D.h >= 70);
 });
 
-test('HTTP: mode on POST /api/class (dev-server and the Durable Object)', async () => {
+test('HTTP: mode on POST /api/klas (dev-server and the class object)', async () => {
   assert.deepEqual(parseCreateBody(JSON.stringify({ lesson: WLES, mode: 'wedstrijd' })), { lesson: WLES, research: false, mode: 'wedstrijd' });
   assert.equal(parseCreateBody(JSON.stringify({ lesson: WLES, mode: 5 })), null);
   assert.equal(parseCreateBody(JSON.stringify({ lesson: WLES })).mode, undefined);
@@ -215,19 +216,21 @@ test('HTTP: mode on POST /api/class (dev-server and the Durable Object)', async 
   try {
     const ok = await createClass(S.url, { lesson: WLES, mode: 'wedstrijd', research: true });
     assert.equal(ok.status, 200);
-    assert.equal(S.core.exportClass(ok.json.code).cls.mode, 'wedstrijd');
-    assert.equal(S.core.exportClass(ok.json.code).cls.research, false);
+    assert.equal(S.exportClass(ok.json.code).cls.mode, 'wedstrijd');
+    assert.equal(S.exportClass(ok.json.code).cls.research, false);
     const no = await createClass(S.url, { lesson: 'verzekerd', mode: 'wedstrijd' });
     assert.equal(no.status, 400);
-    assert.equal(no.json.error, 'wedstrijd');
+    assert.equal(no.json.error, 'les', 'Verzekerd never live (VE7)');
+    const flagless = catalog.lessons.find((l) => !l.wedstrijd && l.slug !== 'route-18' && l.slug !== 'verzekerd');
+    if (flagless) assert.equal((await createClass(S.url, { lesson: flagless.slug, mode: 'wedstrijd' })).json.error, 'wedstrijd');
     const bad = await createClass(S.url, { lesson: WLES, mode: 'race' });
     assert.equal(bad.status, 400);
     assert.equal(bad.json.error, 'mode');
   } finally { await S.close(); }
-  const room = new Room(fakeCtx(), CAT, { flushMs: 0 });
-  assert.deepEqual(await room.createClass({ code: 'ABCDE', lesson: 'route-18', mode: 'wedstrijd' }), { err: 'wedstrijd' });
-  assert.deepEqual(await room.createClass({ code: 'ABCDE', lesson: WLES, mode: 'x' }), { err: 'mode' });
-  assert.equal((await room.createClass({ code: 'ABCDE', lesson: WLES, mode: 'wedstrijd' })).code, 'ABCDE');
+  const room = new ClassHost({ cat: CAT, timers: false }).get();
+  assert.deepEqual(await room.createClass({ code: 'ABCDEFG', lesson: 'route-18', mode: 'wedstrijd' }), { err: 'wedstrijd' });
+  assert.deepEqual(await room.createClass({ code: 'ABCDEFG', lesson: WLES, mode: 'x' }), { err: 'mode' });
+  assert.equal((await room.createClass({ code: 'ABCDEFG', lesson: WLES, mode: 'wedstrijd' })).code, 'ABCDEFG');
 });
 
 test('review: seq 0 is refused (it would be forgotten on overflow and counted twice); seqs shuffled within 40 places count once', () => {

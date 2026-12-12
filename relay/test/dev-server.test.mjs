@@ -1,24 +1,33 @@
-/* Integration tests: dev-server.mjs with real WebSockets (teacher + 3 pupils), HTTP API, static files and sweep. */
+/* Integration tests: dev-server.mjs (the same class object as the Worker, on node:sqlite) with real WebSockets, the fallback,
+   recovery, the HTTP API and static files. Every class object hibernates between all events here (hibernate: 'always'). */
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { startDevServer, staticAllowed } from '../dev-server.mjs';
-import { classScenario, httpScenario, createClass, teacher, pupil, client, ORIGIN, LESSON } from './helpers.mjs';
+import { classScenario, httpScenario, recoveryScenario, fallbackScenario, createClass, teacher, pupil, client, ORIGIN, LESSON } from './helpers.mjs';
 
-const clock = { off: 0 };
 let S;
-before(async () => { S = await startDevServer({ port: 0, now: () => Date.now() + clock.off }); });
+before(async () => { S = await startDevServer({ port: 0, checkpointMs: 0, hibernate: 'always', endedTtlMs: 300 }); });
 after(async () => { await S.close(); });
 
-test('class flow: teacher + 3 pupils over real WebSockets', async () => {
-  await classScenario(S.url, S.wsUrl, { pongHasNow: true });
+test('class flow: teacher + 3 teams over real WebSockets, the object hibernating between all events', async () => {
+  await classScenario(S.url, S.wsUrl, { pongHasNow: true, secret: S.secret });
 });
 
-test('HTTP: CORS, origin check, body checks, health', async () => {
+test('HTTP: CORS, origin check, body checks, network test, no long polling', async () => {
   await httpScenario(S.url);
 });
 
+test('recovery code: another device takes over, the old teacher socket and key stop working', async () => {
+  await recoveryScenario(S.url, S.wsUrl);
+});
+
+test('fallback: short requests answered at once, for a team and for the teacher (key in a header)', async () => {
+  await fallbackScenario(S.url, S.wsUrl);
+});
+
 test('WebSocket from a foreign origin is refused at the upgrade', async () => {
-  const c = client(S.wsUrl, { code: 'ABCDE', role: 'pupil', team: 'TeamAAAA01' }, 'https://evil.example');
+  const { json } = await createClass(S.url);
+  const c = client(S.wsUrl, json.code, 'https://evil.example');
   await assert.rejects(c.opened);
 });
 
@@ -30,21 +39,29 @@ test('binary frames get bad-frame', async () => {
   await p.close();
 });
 
-test('sweep closes an ended class 10 minutes later and forgets it', async () => {
+test('the alarm wipes an ended class (WIS_NA_MS short here): every socket gets gone, the code then answers no-class', async () => {
   const { json } = await createClass(S.url);
   const T = await teacher(S.wsUrl, json.code, json.key);
   const p = await pupil(S.wsUrl, json.code, 'TeamAAAA01');
-  T.send({ t: 'state', state: 'ended' });
+  await T.send({ t: 'state', state: 'ended' });
   await p.take('state');
-  clock.off = 10 * 60 * 1000 + 1;
-  try {
-    S.sweep();
-    assert.equal((await p.take('error')).code, 'ended');
-    assert.equal((await T.take('error')).code, 'ended');
-    await p.closed;
-    await T.closed;
-    assert.equal(S.core.hasClass(json.code), false);
-  } finally { clock.off = 0; }
+  assert.equal((await p.take('error', 3000)).code, 'gone');
+  assert.equal((await T.take('error')).code, 'gone');
+  await p.closed;
+  await T.closed;
+  assert.equal(S.classes.has(json.code), false);
+  const again = client(S.wsUrl, json.code);
+  assert.equal((await again.take('error')).code, 'no-class');
+});
+
+test('"Nu wissen": the teacher wipes the class at once', async () => {
+  const { json } = await createClass(S.url);
+  const T = await teacher(S.wsUrl, json.code, json.key);
+  const p = await pupil(S.wsUrl, json.code, 'TeamAAAA01');
+  await T.send({ t: 'wipe' });
+  assert.equal((await p.take('error')).code, 'gone');
+  await p.closed;
+  assert.equal(S.classes.has(json.code), false);
 });
 
 test('static: live/, lesson folders and the root config.js only; config.js points at this relay; the rest is 404', async () => {

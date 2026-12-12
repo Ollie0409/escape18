@@ -1,272 +1,287 @@
-/* Durable Object logic (room.js) with a fake ctx: one stored row per class, flushed lazily with acks held until the flush,
-   waking from hibernation (a new Room on the same storage and sockets), and the cleanup alarm. workerd does not really hibernate
-   in tests, so this is where the wake-up path is checked. Fake clock and timers come from classsim.mjs. */
+/* The class object (src/room.js) in node-host.mjs with a fake clock: checkpoints and acks (S8), the alarm (S2, DO8, DM2), the
+   teacher key in the first frame and the recovery code (DO16), lock and admission (VE2), limits (VE3), the fallback (VE5) and
+   the wipe. Every test runs twice: awake, and hibernating between all events (the object rebuilt from storage and attachments). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import P from '../../live/core/protocol.js';
-import { Room, readState, MAX_SOCKETS, FLUSH_MS } from '../src/room.js';
+import { CHECKPOINT_MS, RATE, readStored } from '../src/room.js';
+import { ClassHost, FakeWs } from '../node-host.mjs';
+import { CAT, CODE, covers } from './classsim.mjs';
 import { ev, LESSON } from './helpers.mjs';
-import { CAT, FakeWs, fakeCtx, fakeTime } from './classsim.mjs';
 
-function setup() {
-  const time = fakeTime();
-  const ctx = fakeCtx();
-  const g = time.group();
-  const opts = { now: () => time.clock.t, teamIntervalMs: 0, setTimer: g.setTimer, clearTimer: g.clearTimer };
-  return { clock: time.clock, time, ctx, opts, timers: g, room: new Room(ctx, CAT, opts) };
+function setup(hibernate, opts) {
+  const clock = { t: 1_800_000_000_000 };
+  const stats = {};
+  const host = new ClassHost(Object.assign({ cat: CAT, now: () => clock.t, hibernate, timers: false, stats }, opts || {}));
+  const run = (fn) => host.run(fn);
+  async function sock(first) {
+    const msgs = [];
+    const ws = new FakeWs((t) => msgs.push(JSON.parse(t)));
+    const err = await run((r) => r.accept(ws, CODE));
+    if (err) return { err, ws, msgs };
+    const s = { ws, msgs, send: (m) => run((r) => r.message(ws, typeof m === 'string' ? m : JSON.stringify(m))), take: (t) => { const i = msgs.findIndex((m) => m.t === t); return i < 0 ? undefined : msgs.splice(i, 1)[0]; }, all: (t) => msgs.filter((m) => m.t === t) };
+    if (first) await s.send(first);
+    return s;
+  }
+  return {
+    clock, host, run, stats, sock,
+    async create(args) { return run((r) => r.createClass(Object.assign({ code: CODE, lesson: LESSON, minutes: 20 }, args || {}))); },
+    teacher: async (key) => { const s = await sock({ t: 'sleutel', key }); await s.send({ t: 'hello', v: 1 }); return s; },
+    pupil: (team) => sock({ t: 'hello', team, v: 1 }),
+    stored: () => readStored(host.ctx.storage.sql),
+    advance: async (ms) => { const to = clock.t + ms; while (host.ctx.alarm != null && host.ctx.alarm <= to) { clock.t = Math.max(clock.t, host.ctx.alarm); await host.fireAlarm(); } clock.t = to; }
+  };
 }
-async function open(room, p) {
-  const ws = new FakeWs();
-  const err = room.accept(ws, p);
-  if (err) return { ws, err };
-  await room.message(ws, JSON.stringify(p.role === 'pupil' ? { t: 'hello', team: p.team } : { t: 'hello' }));
-  return { ws, err: null };
-}
-const frame = (seq, batch) => JSON.stringify({ t: 'events', seq, batch });
-const acks = (ws) => ws.sent.filter((m) => m.t === 'ack').map((m) => m.seq);
+const both = (name, fn) => { for (const h of [false, 'always']) test(name + (h ? ' (hibernating)' : ''), () => fn(h)); };
+const frame = (seq, batch) => ({ t: 'events', seq, batch });
+const answer = (q, first) => ev('answer', { room: 'brief', q, first: first !== false, tries: 1 }, CODE);
 
-test('createClass: persisted at once, alarm at the hard TTL, a second create is refused', async () => {
-  const { ctx, room, clock } = setup();
-  const r = await room.createClass({ code: 'ABCDE', lesson: LESSON, minutes: 20 });
-  assert.equal(r.code, 'ABCDE');
-  assert.match(r.key, P.KEY_RE);
-  assert.equal(ctx.storage.sql.writes, 1);
-  assert.equal(ctx.alarm, clock.t + P.HARD_TTL_MS + 1000);
-  assert.deepEqual(await room.createClass({ code: 'ABCDE', lesson: LESSON }), { err: 'taken' });
-  const fresh = new Room(fakeCtx(), CAT);
-  assert.deepEqual(await fresh.createClass({ code: 'ABCDE', lesson: 'bestaat-niet' }), { err: 'les' });
+both('create: meta row and alarm at once; only hashes of the key and recovery code are stored', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  assert.equal(c.code, CODE);
+  assert.match(c.key, P.KEY_RE);
+  assert.ok(P.checkRecoveryCode(c.recovery));
+  const st = S.stored();
+  assert.equal(st.meta.cls.code, CODE);
+  assert.equal(st.alarm, st.meta.cls.expiresAt, '12 hours at most (DM2)');
+  assert.equal(S.host.ctx.alarm, st.alarm);
+  const all = JSON.stringify(S.host.ctx.storage.sql.dump());
+  assert.ok(!all.includes(c.key) && !all.includes(c.recovery), 'neither the key nor the recovery code is stored');
+  assert.ok(all.includes(P.hashKey(c.key)));
+  assert.deepEqual(await S.create(), { err: 'taken' });
 });
 
-test('a fresh object (unknown code) writes nothing and refuses sockets with no-class', () => {
-  const ctx = fakeCtx();
-  const room = new Room(ctx, CAT);
-  assert.equal(room.accept(new FakeWs(), { code: 'ABCDE', role: 'pupil', team: 'TeamAAAA01' }), 'no-class');
-  assert.equal(ctx.storage.sql.table, null);
-  assert.equal(ctx.alarm, null);
+both('teacher key in the first frame; a wrong key closes the socket; teacher commands without the key are refused (DO16)', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  const bad = await S.sock({ t: 'sleutel', key: 'x'.repeat(43) });
+  assert.equal(bad.take('error').code, 'key');
+  assert.ok(bad.ws.closedWith);
+  const anon = await S.sock({ t: 'state', state: 'running' });
+  assert.equal(anon.take('error').code, 'docent');
+  assert.ok(!anon.ws.closedWith, 'the socket stays; it can still say hello');
+  const p = await S.pupil('TeamAAAA01');
+  await p.send({ t: 'timer', action: 'start' });
+  assert.equal(p.take('error').code, 'docent');
+  const T = await S.teacher(c.key);
+  assert.equal(T.take('snapshot').cls.state, 'lobby', 'nothing changed');
+  assert.equal(S.stats.teacherRefused, 1);
+  assert.equal(S.stored().meta.refused, 0, 'counted on a pupil connection only after a meta write');
 });
 
-test('one row per class, at most every FLUSH_MS; acks wait for the flush; pings, hellos and duplicates write nothing', async () => {
-  const { ctx, room, time, clock } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  const sql = ctx.storage.sql;
-  assert.deepEqual(sql.keys, ['class']);
-  const t = await open(room, { code: c.code, role: 'teacher', key: c.key });
-  assert.ok(t.ws.take('snapshot'));
-  assert.equal(sql.writes, 1, 'teacher hello changes nothing');
-
-  const p = await open(room, { code: c.code, role: 'pupil', team: 'TeamAAAA01' });
-  assert.equal(p.ws.take('welcome').n, 1, 'welcome at once');
-  assert.equal(t.ws.take('team').team.team, 'TeamAAAA01', 'teacher update at once');
-  assert.equal(sql.writes, 1, 'the new team waits for the next flush');
-
-  await room.message(p.ws, frame(1, [ev('answer', { room: 'brief', q: 'actie', first: true }, c.code)]));
-  assert.equal(t.ws.take('team').team.answers.n, 1, 'the teacher sees the answer at once');
-  assert.deepEqual(acks(p.ws), [], 'no ack before the flush');
-  await room.message(p.ws, frame(2, [ev('answer', { room: 'brief', q: 'datum', first: false, tries: 2 }, c.code)]));
-  await room.message(p.ws, frame(2, [ev('answer', { room: 'brief', q: 'datum', first: false, tries: 2 }, c.code)])); // resent before the flush
-  await time.advance(clock.t + FLUSH_MS - 1);
-  assert.equal(sql.writes, 1);
-  await time.advance(clock.t + 1);
-  assert.equal(sql.writes, 2, 'one row for everything since the last flush');
-  assert.deepEqual(acks(p.ws), [1, 2, 2], 'acks released by the flush');
-  assert.equal(readState(sql).classes.ABCDE.teams.TeamAAAA01.answers.n, 2, 'the duplicate was not counted');
-  assert.deepEqual(readState(sql).classes.ABCDE.seqs.TeamAAAA01, { h: 2, s: [] }, 'seq dedup is stored with the counts, compact');
-
-  p.ws.sent.length = 0;
-  await room.message(p.ws, frame(2, [ev('answer', { room: 'brief', q: 'datum', first: false }, c.code)]));
-  assert.deepEqual(acks(p.ws), [2], 'a duplicate of a stored seq is acked at once');
-  await room.message(p.ws, JSON.stringify({ t: 'ping' }));
-  await room.message(t.ws, JSON.stringify({ t: 'ping' }));
-  await room.message(p.ws, 'not json');
-  await room.message(p.ws, frame(-1, []));
-  room.closed(p.ws);
-  await time.advance(clock.t + 5 * FLUSH_MS);
-  assert.equal(sql.writes, 2, 'pings, rejected frames, duplicates and closes never write');
-  assert.equal(time.pending(), 0, 'no timer left: the object can hibernate');
+both('S8: a new team is written at once; then at most one team row per CHECKPOINT_MS; acks only for what a row holds', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  const T = await S.teacher(c.key);
+  const p = await S.pupil('TeamAAAA01');
+  await T.send({ t: 'state', state: 'running' });
+  assert.equal(p.take('welcome').n, 1);
+  assert.equal(S.stored().teams.length, 1, 'joined: written');
+  await S.advance(CHECKPOINT_MS);
+  await p.send(frame(1, [answer('actie')]));
+  assert.ok(p.all('ack').some((m) => covers(m, 1)), 'a minute since the last row: written and acked at once');
+  p.msgs.length = 0;
+  const rows = S.stats.teamRows;
+  await S.advance(5000);
+  await p.send(frame(2, [answer('datum')]));
+  assert.equal(p.all('ack').length, 0, 'not durable yet: no ack');
+  assert.equal(S.stats.teamRows, rows, 'no row');
+  assert.equal(T.all('team').at(-1).team.answers.n, 2, 'the teacher sees it at once (S4)');
+  await S.advance(5000);
+  await p.send(frame(2, [answer('datum')])); // resent: still no row, no ack, not counted twice
+  assert.equal(p.all('ack').length, 0);
+  await S.advance(CHECKPOINT_MS);
+  await p.send(frame(2, [answer('datum')])); // the client's resend after RESEND_MS brings the checkpoint
+  assert.ok(p.msgs.some((m) => m.t === 'ack' && covers(m, 2)));
+  assert.equal(S.stats.teamRows, rows + 1);
+  assert.equal(S.stored().teams[0].team.answers.n, 2, 'counted once');
 });
 
-test('state and timer changes are stored at once, before the reply leaves', async () => {
-  const { ctx, room } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  const t = await open(room, { code: c.code, role: 'teacher', key: c.key });
-  const p = await open(room, { code: c.code, role: 'pupil', team: 'TeamAAAA01' });
-  await room.message(p.ws, frame(1, [ev('room', { room: 'brief' }, c.code)]));
-  const sql = ctx.storage.sql;
-  assert.equal(sql.writes, 1);
-  let seenRows = -1;
-  t.ws.send = function (text) { const m = JSON.parse(text); if (m.t === 'state') seenRows = sql.writes; this.sent.push(m); };
-  await room.message(t.ws, JSON.stringify({ t: 'state', state: 'running' }));
-  assert.equal(seenRows, 2, 'the state row was written before the state message went out');
-  assert.deepEqual(acks(p.ws), [1], 'the same flush released the pending ack');
-  await room.message(t.ws, JSON.stringify({ t: 'timer', action: 'start' }));
-  await room.message(t.ws, JSON.stringify({ t: 'timer', action: 'pause' }));
-  assert.equal(sql.writes, 4);
-  assert.equal(readState(sql).classes.ABCDE.cls.timer.running, false);
+both('S8: the end writes every team and acks everything; a closing socket writes its team', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  const T = await S.teacher(c.key);
+  const a = await S.pupil('TeamAAAA01'), b = await S.pupil('TeamBBBB02');
+  await T.send({ t: 'state', state: 'running' });
+  await S.advance(CHECKPOINT_MS);
+  await a.send(frame(1, [answer('actie')])); await b.send(frame(1, [answer('actie')]));
+  await S.advance(1000);
+  await a.send(frame(2, [answer('datum')])); await b.send(frame(2, [answer('datum')]));
+  assert.ok(!a.msgs.some((m) => m.t === 'ack' && covers(m, 2)));
+  await S.run((r) => r.closed(b.ws)); b.ws.closedWith = { code: 1006 };
+  assert.equal(S.stored().teams.find((d) => d.team.team === 'TeamBBBB02').team.answers.n, 2, 'b written on close');
+  await T.send({ t: 'state', state: 'ended' });
+  assert.ok(a.msgs.some((m) => m.t === 'ack' && covers(m, 2)), 'a acked at the end');
+  assert.equal(S.stored().teams.find((d) => d.team.team === 'TeamAAAA01').team.answers.n, 2);
 });
 
-test('eviction before the flush: no ack was sent, so the client resends after reconnecting and it counts exactly once', async () => {
-  const { ctx, room, opts, time, clock, timers } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  const p0 = await open(room, { code: c.code, role: 'pupil', team: 'TeamAAAA01' });
-  await time.advance(clock.t + FLUSH_MS); // the team is stored
-  const batch7 = [ev('answer', { room: 'brief', q: 'actie', first: true }, c.code), ev('answer', { room: 'brief', q: 'datum', first: false, tries: 2 }, c.code)];
-  const batch8 = [ev('room', { room: 'brief' }, c.code)];
-  await time.advance(clock.t + FLUSH_MS);
-  await room.message(p0.ws, frame(7, batch7)); // flushed at once (quiet period over), acked
-  assert.deepEqual(acks(p0.ws), [7]);
-  await room.message(p0.ws, frame(8, batch8)); // inside the window: waits
-  assert.deepEqual(acks(p0.ws), [7]);
-  // Evicted now (runtime reset): memory and timers are gone, the socket is dropped.
-  timers.drop(); // the old instance's flush timer dies with it
-  const rows = ctx.storage.sql.writes;
-  p0.ws.close(1012, 'reset');
-  const woke = new Room(ctx, CAT, opts);
-  const T0 = woke.core.exportClass('ABCDE').teams[0];
-  assert.equal(T0.answers.n, 2, 'the acked frame survived');
-  assert.deepEqual(T0.roomsDone, [], 'the unacked frame was lost with the instance');
-  // The client reconnects and resends everything unacked (seq 8) plus, as a stress, the acked seq 7 again.
-  const p1 = await open(woke, { code: c.code, role: 'pupil', team: 'TeamAAAA01' });
-  await woke.message(p1.ws, frame(8, batch8));
-  await woke.message(p1.ws, frame(7, batch7));
-  await time.advance(clock.t + FLUSH_MS);
-  assert.deepEqual(acks(p1.ws).sort(), [7, 8]);
-  const T = readState(ctx.storage.sql).classes.ABCDE.teams.TeamAAAA01;
-  assert.equal(T.answers.n, 2, 'seq 7 counted once');
-  assert.deepEqual(T.roomsDone, ['brief'], 'seq 8 counted once');
-  assert.ok(ctx.storage.sql.writes - rows <= 1);
-  // and the next seq still counts
-  await woke.message(p1.ws, frame(9, [ev('answer', { room: 'loon', q: 'bruto', first: true }, c.code)]));
-  await time.advance(clock.t + FLUSH_MS);
-  assert.equal(readState(ctx.storage.sql).classes.ABCDE.teams.TeamAAAA01.answers.n, 3);
+both('alarm: hard stop 30 s after the timer reaches 0 (DO8), wipe 10 minutes after the end (DM2): nothing left, gone', async (h) => {
+  const S = setup(h);
+  const c = await S.create({ minutes: 5 });
+  const T = await S.teacher(c.key);
+  const p = await S.pupil('TeamAAAA01');
+  await T.send({ t: 'state', state: 'running' });
+  await T.send({ t: 'timer', action: 'start' });
+  const endsAt = S.clock.t + 5 * 60000;
+  assert.equal(S.host.ctx.alarm, endsAt + P.STOP_GRACE_MS, 'the alarm moved to the hard stop');
+  await S.advance(5 * 60000 + P.STOP_GRACE_MS - 1);
+  assert.equal(S.stored().meta.cls.state, 'running');
+  await S.advance(1);
+  assert.equal(p.take('state').state, 'running');
+  assert.equal(p.take('state').state, 'ended', 'stopped by the alarm');
+  assert.equal(S.stored().meta.cls.state, 'ended');
+  assert.equal(S.host.ctx.alarm, S.clock.t + P.ENDED_TTL_MS, 'next: the wipe');
+  await S.advance(P.ENDED_TTL_MS);
+  assert.equal(p.take('error').code, 'gone');
+  assert.ok(p.ws.closedWith && T.ws.closedWith);
+  assert.equal(S.stored(), null);
+  assert.deepEqual(Object.keys(S.host.ctx.storage.sql.dump()), [], 'zero tables, zero rows');
+  assert.equal(S.host.ctx.alarm, null);
+  const again = await S.sock();
+  assert.equal(again.err, 'no-class');
 });
 
-test('eviction before the flush of a new team: its socket is closed on wake-up and the team joins again', async () => {
-  const { ctx, room, opts, time, clock } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  await time.advance(clock.t + 1000);
-  const p = await open(room, { code: c.code, role: 'pupil', team: 'TeamAAAA01' }); // welcome sent, not stored yet
-  assert.ok(p.ws.take('welcome'));
-  const woke = new Room(ctx, CAT, opts); // sockets kept (as after hibernation), memory lost
-  assert.deepEqual(p.ws.closedWith, { code: 4012, reason: 'opnieuw' });
-  assert.equal(woke.core.exportClass('ABCDE').teams.length, 0);
+both('pause moves no deadline; an early alarm sets itself again; 12 hours is the safety net', async (h) => {
+  const S = setup(h);
+  const c = await S.create({ minutes: 5 });
+  const T = await S.teacher(c.key);
+  await T.send({ t: 'state', state: 'running' });
+  await T.send({ t: 'timer', action: 'start' });
+  await T.send({ t: 'timer', action: 'pause' });
+  const created = S.stored().meta.cls.createdAt;
+  assert.equal(S.host.ctx.alarm, created + P.HARD_TTL_MS, 'paused: only the 12 hour net');
+  await S.host.fireAlarm(); // too early
+  assert.equal(S.host.ctx.alarm, created + P.HARD_TTL_MS);
+  assert.equal(S.stored().meta.cls.state, 'running');
+  await S.advance(P.HARD_TTL_MS);
+  assert.equal(S.stored(), null, 'wiped after 12 hours');
 });
 
-test('storage: team order, timer, state and names survive an eviction', async () => {
-  const { ctx, room, opts, time, clock } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  const t = await open(room, { code: c.code, role: 'teacher', key: c.key });
-  await open(room, { code: c.code, role: 'pupil', team: 'TeamAAAA01' });
-  await open(room, { code: c.code, role: 'pupil', team: 'TeamBBBB02' });
-  await room.message(t.ws, JSON.stringify({ t: 'state', state: 'running' }));
-  await room.message(t.ws, JSON.stringify({ t: 'timer', action: 'start' }));
-  await time.advance(clock.t + FLUSH_MS);
-  const woke = new Room(ctx, CAT, opts);
-  const ex = woke.core.exportClass('ABCDE');
-  assert.deepEqual(ex.teams.map((x) => x.team), ['TeamAAAA01', 'TeamBBBB02']);
-  assert.equal(ex.cls.state, 'running');
-  assert.equal(ex.cls.mode, 'les');
-  assert.equal(ex.cls.timer.running, true);
+both('"Nu wissen" by the teacher: everyone gets gone, storage empty (DM2)', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  const T = await S.teacher(c.key);
+  const p = await S.pupil('TeamAAAA01');
+  await T.send({ t: 'wipe' });
+  assert.equal(p.take('error').code, 'gone');
+  assert.equal(T.take('error').code, 'gone');
+  assert.equal(S.stored(), null);
+  assert.deepEqual(Object.keys(S.host.ctx.storage.sql.dump()), []);
 });
 
-test('socket cap per class object', async () => {
-  const { room } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  let last = null;
-  for (let i = 0; i < MAX_SOCKETS + 1; i++) last = room.accept(new FakeWs(), { code: c.code, role: 'pupil', team: 'Team' + String(i).padStart(6, '0') });
-  assert.equal(last, 'full');
+both('recovery: a new key, the old teacher socket closed (taken); 5 wrong codes close it for 10 minutes (DO16)', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  const T = await S.teacher(c.key);
+  let wrong; do wrong = P.newRecoveryCode(); while (wrong === c.recovery);
+  for (let i = 1; i <= 4; i++) assert.deepEqual(await S.run((r) => r.recover(wrong)), { error: 'herstel', left: 5 - i, until: undefined });
+  const locked = await S.run((r) => r.recover(wrong));
+  assert.equal(locked.error, 'dicht');
+  assert.equal(locked.until, S.clock.t + P.RECOVERY_LOCK_MS);
+  assert.equal((await S.run((r) => r.recover(c.recovery))).error, 'dicht', 'also the right code while closed');
+  await S.advance(P.RECOVERY_LOCK_MS);
+  const ok = await S.run((r) => r.recover(c.recovery));
+  assert.match(ok.key, P.KEY_RE);
+  assert.equal(T.take('error').code, 'taken');
+  assert.ok(T.ws.closedWith);
+  const T2 = await S.teacher(ok.key);
+  assert.ok(T2.take('snapshot'));
+  const old = await S.sock({ t: 'sleutel', key: c.key });
+  assert.equal(old.take('error').code, 'key');
 });
 
-test('wake from hibernation: state and sockets come back, no second welcome, events keep flowing', async () => {
-  const { ctx, room, opts, time, clock } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  const t = await open(room, { code: c.code, role: 'teacher', key: c.key });
-  const p = await open(room, { code: c.code, role: 'pupil', team: 'TeamAAAA01' });
-  await room.message(p.ws, JSON.stringify({ t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, c.code)] }));
-  await time.advance(clock.t + FLUSH_MS); // hibernation only happens once the flush timer is done
-  t.ws.sent.length = 0; p.ws.sent.length = 0;
-
-  const woke = new Room(ctx, CAT, opts); // what the runtime does after hibernation: a new instance, same storage and sockets
-  assert.equal(woke.code, 'ABCDE');
-  assert.equal(woke.socks.size, 2);
-  assert.deepEqual(p.ws.sent, [], 'nothing sent on wake-up');
-  assert.equal(woke.core.exportClass('ABCDE').teams[0].online, true);
-
-  await woke.message(p.ws, JSON.stringify({ t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, c.code)] }));
-  assert.deepEqual(p.ws.sent, [{ t: 'ack', seq: 1 }], 'seq 1 remembered across the wake-up');
-  await woke.message(p.ws, JSON.stringify({ t: 'events', seq: 2, batch: [ev('room', { room: 'loon' }, c.code)] }));
-  const up = t.ws.take('team');
-  await time.advance(clock.t + FLUSH_MS);
-  assert.deepEqual(acks(p.ws), [1, 2]);
-  assert.deepEqual(up.team.roomsDone, ['brief', 'loon']);
-
-  await woke.message(t.ws, JSON.stringify({ t: 'timer', action: 'start' }));
-  assert.equal(p.ws.take('timer').timer.running, true);
-  woke.closed(p.ws);
-  assert.equal(t.ws.take('team').team.online, false);
+both('VE2 and VE3: locked after the start, admit one or all; 20 teams, raised to 30 by the teacher', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  const T = await S.teacher(c.key);
+  const ids = Array.from({ length: 21 }, (_, i) => 'Team' + String(i).padStart(6, '0'));
+  for (let i = 0; i < 20; i++) assert.ok((await S.pupil(ids[i])).take('welcome'));
+  assert.equal((await S.pupil(ids[20])).take('error').code, 'full', 'the 21st team');
+  await T.send({ t: 'teams', max: 31 });
+  assert.equal(T.all('teams').length, 0, 'above 30: refused');
+  await T.send({ t: 'teams', max: 30 });
+  assert.equal(T.take('teams').max, 30);
+  await T.send({ t: 'state', state: 'running' });
+  const late = await S.pupil(ids[20]);
+  assert.ok(late.take('wait'), 'locked: waits');
+  assert.deepEqual(T.all('waiting').at(-1).teams, [ids[20]]);
+  const late2 = await S.pupil('TeamLATE02');
+  assert.ok(late2.take('wait'));
+  await T.send({ t: 'admit', all: true });
+  assert.equal(late.take('welcome').n, 21);
+  assert.equal(late2.take('welcome').n, 22);
+  await T.send({ t: 'lock', on: false });
+  assert.equal(T.take('lock').locked, false);
+  assert.ok((await S.pupil('TeamOPEN03')).take('welcome'), 'unlocked again: joins at once');
 });
 
-test('wake-up with a team missing from storage: that socket is closed so it reconnects', async () => {
-  const { ctx, room, opts } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  const p = await open(room, { code: c.code, role: 'pupil', team: 'TeamAAAA01' });
-  const woke = new Room(ctx, CAT, opts); // the team only ever lived in memory
-  assert.deepEqual(p.ws.closedWith, { code: 4012, reason: 'opnieuw' });
-  assert.equal(woke.socks.size, 0);
+both('VE3: a flood from one socket is refused and closed; the class plays on', async (h) => {
+  const S = setup(h);
+  const c = await S.create();
+  const T = await S.teacher(c.key);
+  const p = await S.pupil('TeamAAAA01'), q = await S.pupil('TeamBBBB02');
+  for (let i = 0; i < RATE.burst + RATE.closeAfter + 5; i++) await p.send({ t: 'name', i: 3 });
+  assert.ok(p.all('error').some((m) => m.code === 'rate'));
+  assert.equal(p.ws.closedWith.code, 4008);
+  await S.advance(1000);
+  await T.send({ t: 'state', state: 'running' });
+  assert.equal(q.take('state').state, 'running');
 });
 
-test('end moves the alarm to ended + 10 min; the alarm sweeps, closes sockets and wipes storage', async () => {
-  const { ctx, room, clock } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  const t = await open(room, { code: c.code, role: 'teacher', key: c.key });
-  const p = await open(room, { code: c.code, role: 'pupil', team: 'TeamAAAA01' });
-  await room.message(t.ws, JSON.stringify({ t: 'state', state: 'ended' }));
-  assert.equal(ctx.alarm, clock.t + P.ENDED_TTL_MS + 1000);
-
-  clock.t += 60000; // an early alarm reschedules
-  await room.alarm();
-  assert.equal(ctx.alarm, clock.t - 60000 + P.ENDED_TTL_MS + 1000);
-  assert.equal(p.ws.closedWith, null);
-
-  clock.t += P.ENDED_TTL_MS;
-  await room.alarm();
-  assert.deepEqual(p.ws.take('error'), { t: 'error', code: 'ended' });
-  assert.deepEqual(t.ws.take('error'), { t: 'error', code: 'ended' });
-  assert.ok(p.ws.closedWith && t.ws.closedWith);
-  assert.equal(ctx.deletedAll, true);
-  assert.equal(ctx.alarm, null);
-  assert.equal(readState(ctx.storage.sql), null);
-  assert.equal(room.code, null);
-  // The name can be used again later (a new class with the same code).
-  assert.equal((await room.createClass({ code: 'ABCDE', lesson: LESSON })).code, 'ABCDE');
+both('fallback: a team joins, plays and gets acks over short requests; the teacher with the key; refusals', async (h) => {
+  const S = setup(h, { checkpointMs: 0 });
+  const c = await S.create();
+  const F = (frames, kind) => S.run((r) => r.fallback(kind || 'zend', { team: 'TeamHTTP01' }, frames)).then((x) => Object.assign({ status: x.status }, JSON.parse(x.body)));
+  let r = await F([{ t: 'hello', team: 'TeamHTTP01', v: 1 }]);
+  assert.ok(r.msgs.some((m) => m.t === 'welcome'));
+  r = await F([frame(1, [answer('actie')])]);
+  assert.ok(r.msgs.some((m) => m.t === 'ack' && covers(m, 1)));
+  r = await F([], 'stand');
+  assert.deepEqual(r.msgs.map((m) => m.t), ['state', 'timer', 'lesson', 'ack']);
+  const D = await S.run((x) => x.fallback('stand', { key: c.key }, []));
+  const snap = JSON.parse(D.body).msgs[0];
+  assert.equal(snap.t, 'snapshot');
+  assert.equal(snap.teams[0].online, true, 'online for a while after its last request');
+  S.clock.t += P.HTTP_ONLINE_MS + 1;
+  assert.equal(JSON.parse((await S.run((x) => x.fallback('stand', { key: c.key }, []))).body).msgs[0].teams[0].online, false);
+  assert.equal(JSON.parse((await S.run((x) => x.fallback('stand', { key: 'z'.repeat(43) }, []))).body).error, 'key');
+  assert.equal((await F([{ t: 'wipe' }])).msgs[0].code, 'docent');
+  assert.ok(S.stored(), 'a team cannot wipe the class');
 });
 
-test('hard TTL: a class that never ended is removed with no-class', async () => {
-  const { ctx, room, clock } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  const p = await open(room, { code: c.code, role: 'pupil', team: 'TeamAAAA01' });
-  clock.t = ctx.alarm;
-  await room.alarm();
-  assert.deepEqual(p.ws.take('error'), { t: 'error', code: 'no-class' });
-  assert.equal(ctx.deletedAll, true);
+test('attachment size stays under 2048 bytes for a team that answered every question of the longest lesson', async () => {
+  const S = setup(false);
+  const c = await S.create();
+  const T = await S.teacher(c.key);
+  await T.send({ t: 'state', state: 'running' });
+  const p = await S.pupil('TeamAAAA01');
+  await S.advance(1000);
+  let seq = 0;
+  for (const room of CAT.rooms(LESSON)) for (let q = 0; q < 12; q++) { await p.send(frame(++seq, [ev('answer', { room, q: 'vraag' + q, first: q % 2 === 0, hint: q % 3 === 0, tries: 2 }, CODE)])); await S.advance(1100); }
+  const att = JSON.stringify(p.ws.deserializeAttachment());
+  assert.ok(att.length < 2048, att.length + ' bytes');
 });
 
-test('binary frames get bad-frame; unknown sockets are closed', async () => {
-  const { room } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  const p = await open(room, { code: c.code, role: 'pupil', team: 'TeamAAAA01' });
-  await room.message(p.ws, new ArrayBuffer(3));
-  assert.equal(p.ws.take('error').code, 'bad-frame');
-  const stray = new FakeWs();
-  await room.message(stray, '{"t":"ping"}');
-  assert.equal(stray.closedWith.code, 4012);
-});
-
-test('review: a lesson change by the teacher in the lobby is stored at once (an eviction must not undo what the class saw)', async () => {
-  const { ctx, room } = setup();
-  const c = await room.createClass({ code: 'ABCDE', lesson: LESSON });
-  const t = await open(room, { code: c.code, role: 'teacher', key: c.key });
-  const before = ctx.storage.sql.writes;
-  await room.message(t.ws, JSON.stringify({ t: 'lesson', slug: 'verzekerd', minutes: 25 }));
-  assert.equal(ctx.storage.sql.writes, before + 1);
-  assert.equal(readState(ctx.storage.sql).classes.ABCDE.cls.lesson, 'verzekerd');
+both('fallback: a name switch is written at once (the client only resends events frames); events wait in memory until due', async (h) => {
+  const S = setup(h);
+  const c = await S.run((r) => r.createClass({ code: CODE, lesson: 'eerste-bijbaan', minutes: 20, mode: 'wedstrijd' }));
+  const F = (frames) => S.run((r) => r.fallback('zend', { team: 'TeamHTTP01' }, frames)).then((x) => JSON.parse(x.body));
+  await F([{ t: 'hello', team: 'TeamHTTP01', v: 1 }]);
+  await F([{ t: 'name', i: 25 }]);
+  assert.equal(S.stored().teams[0].team.name, 25, 'stored at once');
+  const T = await S.teacher(c.key);
+  await T.send({ t: 'state', state: 'running' });
+  await S.advance(CHECKPOINT_MS);
+  const ans = (q) => ev('answer', { room: 'contract', q, first: true, tries: 1 }, CODE, 'eerste-bijbaan');
+  await F([frame(1, [ans('proeftijd')])]); // due: written
+  const rows = S.stats.teamRows;
+  await S.advance(5000);
+  const r = await F([frame(2, [ans('telaat')])]);
+  assert.equal(S.stats.teamRows, rows, 'not due: memory only');
+  assert.ok(!r.msgs.some((m) => m.t === 'ack' && covers(m, 2)), 'so no ack for it yet');
+  await S.advance(5000);
+  const again = await F([frame(2, [ans('telaat')]), frame(3, [ans('afgezegd')])]); // the client resends what is unacked
+  assert.equal(T.all('team').at(-1).team.answers.n, 3, 'counted once, also after a wake-up');
+  assert.ok(!again.msgs.some((m) => m.t === 'error'));
 });

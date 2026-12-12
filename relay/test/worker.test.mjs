@@ -1,94 +1,122 @@
-/* worker.js in workerd (wrangler unstable_startWorker: the real bundle, wrangler.toml, Durable Objects with SQLite storage).
-   workerd has no jurisdictions, so JURISDICTION is emptied here; production uses "eu" (wrangler.toml).
+/* worker.js in workerd (wrangler unstable_startWorker: the real bundle, wrangler.toml, Durable Objects with SQLite storage,
+   the rate-limit bindings). workerd has no jurisdictions, so JURISDICTION is emptied here; production uses "eu" (wrangler.toml).
+   CHECKPOINT_MS is 0 here, so every frame is acked at once (the checkpoint rules themselves are tested in room.test.mjs).
    Skipped with a message when workerd cannot start on this machine. Set E18_SKIP_WORKER=1 to skip on purpose. */
-import { test, before, after } from 'node:test';
+import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { classScenario, httpScenario, createClass, client, pupil, pollClient, teacher, ev, ORIGIN } from './helpers.mjs';
+import P from '../../live/core/protocol.js';
+import { classScenario, httpScenario, recoveryScenario, fallbackScenario, createClass, client, pupil, teacher, ev, covers, ORIGIN } from './helpers.mjs';
 
 const CONFIG = fileURLToPath(new URL('../wrangler.toml', import.meta.url));
-let W = null, httpBase = '', wsBase = '', why = '';
+const SECRET = 'test-geheim-voor-de-controletekens';
+const PROEF = 'proefsleutel-van-de-test-1234';
+const BEHEER = 'beheersleutel-van-de-test-1234';
+let W = null, W2 = null, httpBase = '', wsBase = '', http2 = '', why = '';
+
+async function start(extra) {
+  const { unstable_startWorker } = await import('wrangler');
+  const plain = (v) => ({ type: 'plain_text', value: v });
+  const w = await unstable_startWorker({
+    config: CONFIG,
+    bindings: Object.assign({ JURISDICTION: plain(''), CODE_GEHEIM: plain(SECRET), CHECKPOINT_MS: plain('0'), BEHEER_SLEUTEL: plain(BEHEER),
+      OPEN_VANAF: plain('2000-01-01'), OPENBAAR: plain('aan') }, extra || {}),
+    dev: { server: { hostname: '127.0.0.1', port: 0 }, inspector: false, logLevel: 'error', persist: false }
+  });
+  await w.ready;
+  return w;
+}
 
 if (process.env.E18_SKIP_WORKER === '1') why = 'E18_SKIP_WORKER=1';
 else {
   try {
-    const { unstable_startWorker } = await import('wrangler');
-    W = await unstable_startWorker({
-      config: CONFIG,
-      // FLUSH_MS low: acks wait for the store (room.js), and the shared scenario expects them within seconds.
-      bindings: { JURISDICTION: { type: 'plain_text', value: '' }, FLUSH_MS: { type: 'plain_text', value: '50' }, POLL_HOLD_MS: { type: 'plain_text', value: '1500' } },
-      dev: { server: { hostname: '127.0.0.1', port: 0 }, inspector: false, logLevel: 'error', persist: false }
-    });
-    await W.ready;
+    W = await start();
     const u = await W.url;
     httpBase = u.origin;
     wsBase = u.origin.replace(/^http/, 'ws');
+    // A second Worker with the real pilot dates (before 26 February 2027 only with the test key) and a daily cap of 2 classes.
+    W2 = await start({ OPEN_VANAF: { type: 'plain_text', value: '2027-02-26' }, OPENBAAR: { type: 'plain_text', value: 'uit' }, PROEF_SLEUTEL: { type: 'plain_text', value: PROEF } });
+    http2 = (await W2.url).origin;
   } catch (e) {
     why = 'workerd did not start: ' + (e && e.message ? e.message.split('\n')[0] : e);
-    if (W) { try { await W.dispose(); } catch (e2) { /* ignore */ } W = null; }
+    for (const w of [W, W2]) if (w) { try { await w.dispose(); } catch (e2) { /* ignore */ } }
+    W = null; W2 = null;
   }
 }
 const skip = W ? false : why;
 if (skip) console.log('# worker tests skipped: ' + skip);
 
-before(() => {});
-after(async () => { if (W) await W.dispose(); });
+after(async () => { for (const w of [W, W2]) if (w) await w.dispose(); });
 
-test('worker: class flow, teacher + 3 pupils through the Durable Object', { skip }, async () => {
-  await classScenario(httpBase, wsBase, { pongHasNow: false });
+test('worker: class flow, teacher + 3 teams through the Durable Object', { skip }, async () => {
+  await classScenario(httpBase, wsBase, { pongHasNow: false, secret: SECRET });
 });
 
-test('worker: HTTP API, CORS and origin checks', { skip }, async () => {
+test('worker: HTTP API, CORS, origin checks, network test, no long polling', { skip }, async () => {
   await httpScenario(httpBase);
 });
 
-test('worker: bad code, role, team and key are refused by the Worker itself', { skip }, async () => {
-  for (const [q, code] of [
-    [{ code: 'A2345', role: 'pupil', team: 'TeamAAAA01' }, 'no-class'],
-    [{ code: 'ABCDE', role: 'boss', team: 'TeamAAAA01' }, 'role'],
-    [{ code: 'ABCDE', role: 'pupil', team: 'x' }, 'team'],
-    [{ code: 'ABCDE', role: 'teacher', key: 'short' }, 'key']
-  ]) {
-    const c = client(wsBase, q);
-    assert.equal((await c.take('error')).code, code);
-    await c.closed;
-  }
+test('worker: recovery code (DO16) through the Durable Object', { skip }, async () => {
+  await recoveryScenario(httpBase, wsBase);
+});
+
+test('worker: the fallback (VE5) through the Durable Object', { skip }, async () => {
+  await fallbackScenario(httpBase, wsBase);
+});
+
+test('worker: a code with wrong check characters never reaches an object; refusals by the object', { skip }, async () => {
+  const forged = client(wsBase, 'ABCDEFG');
+  assert.equal((await forged.take('error')).code, 'no-class');
+  await forged.closed;
+  const r = await fetch(httpBase + '/api/klas/ABCDEFG/stand?team=TeamAAAA01', { headers: { Origin: ORIGIN } });
+  assert.deepEqual(await r.json(), { error: 'no-class' });
+  const valid = P.newClassCode(SECRET); // right check characters, but no class
+  const none = client(wsBase, valid);
+  assert.equal((await none.take('error')).code, 'no-class');
+  await none.closed;
+  const { json } = await createClass(httpBase);
+  const c = client(wsBase, json.code);
+  await c.send({ t: 'state', state: 'running' }); // a teacher command before any key: refused, the socket stays
+  assert.equal((await c.take('error')).code, 'docent');
+  await c.send({ t: 'boss' });
+  assert.equal((await c.take('error')).code, 'role');
+  await c.closed;
 });
 
 test('worker: foreign origin refused at the upgrade', { skip }, async () => {
-  const c = client(wsBase, { code: 'ABCDE', role: 'pupil', team: 'TeamAAAA01' }, 'https://evil.example');
+  const { json } = await createClass(httpBase);
+  const c = client(wsBase, json.code, 'https://evil.example');
   await assert.rejects(c.opened);
 });
 
-test('worker: ping answered by the runtime auto-response', { skip }, async () => {
+test('worker: ping answered by the runtime auto-response (never wakes the object)', { skip }, async () => {
   const { json } = await createClass(httpBase);
   const p = await pupil(wsBase, json.code, 'TeamAAAA01');
-  p.send('{"t":"ping"}');
+  await p.send('{"t":"ping"}');
   assert.deepEqual(await p.take('pong'), { t: 'pong' });
   await p.close();
 });
 
-test('worker: two classes are separate objects', { skip }, async () => {
+test('worker: two classes are separate objects; a key opens only its own class', { skip }, async () => {
   const a = (await createClass(httpBase)).json, b = (await createClass(httpBase)).json;
   assert.notEqual(a.code, b.code);
   const ta = await teacher(wsBase, a.code, a.key);
   const pb = await pupil(wsBase, b.code, 'TeamAAAA01');
-  pb.send({ t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, b.code)] });
-  await pb.take('ack');
+  await pb.send({ t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, b.code)] });
+  assert.ok(covers(await pb.take('ack'), 1));
   assert.ok(await ta.none('team'), 'teacher A sees nothing of class B');
-  const wrongKey = client(wsBase, { code: b.code, role: 'teacher', key: a.key });
-  assert.equal((await wrongKey.take('error')).code, 'key');
+  const wrongKey = await teacher(wsBase, b.code, a.key);
+  assert.equal(wrongKey.snapshot.code, 'key');
   await Promise.all([ta.close(), pb.close(), wrongKey.closed]);
 });
 
-test('worker: POST /api/class is rate limited per IP (429 + Retry-After), other IPs unaffected', { skip }, async () => {
-  const post = (ip) => fetch(httpBase + '/api/class', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': ip }, body: JSON.stringify({ lesson: 'bestaat-niet' }) });
-  let last;
-  for (let i = 0; i < 20; i++) { last = await post('198.51.100.7'); assert.equal(last.status, 400, 'request ' + (i + 1)); }
-  last = await post('198.51.100.7');
-  assert.equal(last.status, 429);
+test('worker: POST /api/klas has the rate-limit binding (10 per minute per IP), other IPs unaffected', { skip }, async () => {
+  const post = (ip) => fetch(httpBase + '/api/klas', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': ip }, body: JSON.stringify({ lesson: 'bestaat-niet' }) });
+  let last, n = 0;
+  for (let i = 0; i < 30; i++) { last = await post('198.51.100.7'); if (last.status === 429) break; n++; assert.equal(last.status, 400); }
+  assert.equal(last.status, 429, 'limited after ' + n);
+  assert.ok(n >= 10 && n < 30, n + ' requests before the limit');
   assert.deepEqual(await last.json(), { error: 'rate' });
-  assert.ok(Number(last.headers.get('retry-after')) >= 1);
   assert.match(last.headers.get('access-control-allow-origin') || '', /localhost/, 'the browser can read the 429');
   assert.equal((await post('198.51.100.8')).status, 400);
 });
@@ -96,16 +124,16 @@ test('worker: POST /api/class is rate limited per IP (429 + Retry-After), other 
 test('worker: a body over the limit is refused even without Content-Length (streamed)', { skip }, async () => {
   const chunk = new TextEncoder().encode('{"lesson":"' + 'x'.repeat(1500));
   const body = new ReadableStream({ start(c) { c.enqueue(chunk); c.enqueue(chunk); c.enqueue(chunk); c.close(); } });
-  const r = await fetch(httpBase + '/api/class', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.20' }, body, duplex: 'half' });
+  const r = await fetch(httpBase + '/api/klas', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.20' }, body, duplex: 'half' });
   assert.equal(r.status, 400);
   assert.deepEqual(await r.json(), { error: 'les' });
 });
 
-test('worker: wedstrijd mode through the Durable Object (flag check, names, acks after the store)', { skip }, async () => {
-  const post = (body) => fetch(httpBase + '/api/class', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.30' }, body: JSON.stringify(body) });
+test('worker: wedstrijd mode through the Durable Object (flag check, names, acks after the checkpoint)', { skip }, async () => {
+  const post = (body) => fetch(httpBase + '/api/klas', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.30' }, body: JSON.stringify(body) });
   let r = await post({ lesson: 'verzekerd', mode: 'wedstrijd' });
   assert.equal(r.status, 400);
-  assert.deepEqual(await r.json(), { error: 'wedstrijd' });
+  assert.deepEqual(await r.json(), { error: 'les' });
   r = await post({ lesson: 'eerste-bijbaan', mode: 'race' });
   assert.deepEqual(await r.json(), { error: 'mode' });
   r = await post({ lesson: 'eerste-bijbaan', mode: 'wedstrijd', research: true });
@@ -116,53 +144,49 @@ test('worker: wedstrijd mode through the Durable Object (flag check, names, acks
   assert.equal(T.snapshot.cls.research, false);
   const p = await pupil(wsBase, code, 'TeamAAAA01');
   assert.equal(p.welcome.label, 'De Tegoedtijgers');
-  p.send({ t: 'name', i: 4 });
+  await p.send({ t: 'name', i: 4 });
   assert.deepEqual(await p.take('name'), { t: 'name', i: 4, label: 'De Loonleeuwen', left: 4 });
-  p.send({ t: 'events', seq: 1, batch: [ev('answer', { room: 'contract', q: 'proeftijd', first: true }, code, 'eerste-bijbaan')] });
-  assert.equal((await p.take('ack')).seq, 1);
+  await p.send({ t: 'events', seq: 1, batch: [ev('answer', { room: 'contract', q: 'proeftijd', first: true }, code, 'eerste-bijbaan')] });
+  assert.ok(covers(await p.take('ack'), 1));
   const up = await T.take((m) => m.t === 'team' && m.team.answers.n === 1);
   assert.equal(up.team.label, 'De Loonleeuwen');
   await Promise.all([T.close(), p.close()]);
 });
 
-test('worker: class flow over long-polling through the Durable Object (acks after the store)', { skip }, async () => {
-  await classScenario(httpBase, wsBase, { poll: true, pongHasNow: true });
-});
-
-test('worker: relay check probes (socket and polling) never need a class; poll refusals at the Worker', { skip }, async () => {
-  const c = client(wsBase, { probe: '1' });
-  assert.deepEqual(await c.take('pong'), { t: 'pong' });
-  await c.closed;
-  const pr = await fetch(httpBase + '/api/poll?probe=1', { headers: { Origin: ORIGIN } });
-  assert.deepEqual(await pr.json(), { ok: true });
-  assert.equal(pr.headers.get('access-control-allow-origin'), ORIGIN);
-  assert.equal((await fetch(httpBase + '/api/poll?probe=1', { headers: { Origin: 'https://evil.example' } })).status, 403);
-  for (const [q, code] of [
-    [{ code: 'A2345', role: 'pupil', team: 'TeamAAAA01' }, 'no-class'],
-    [{ code: 'ABCDE', role: 'boss', team: 'TeamAAAA01' }, 'role'],
-    [{ code: 'ABCDE', role: 'pupil', team: 'x' }, 'team'],
-    [{ code: 'ABCDE', role: 'teacher', key: 'short' }, 'key']
-  ]) {
-    const p = pollClient(httpBase, q);
-    assert.equal((await p.take('error')).code, code);
-    await p.closed;
-  }
-});
-
-test('worker: a pupil over polling and a teacher on a socket in one class; held GET wakes on the teacher\'s state', { skip }, async () => {
+test('worker: flooding one socket is refused (rate) without touching the class (VE3)', { skip }, async () => {
   const { json } = await createClass(httpBase);
   const T = await teacher(wsBase, json.code, json.key);
-  const p = await pupil((q) => pollClient(httpBase, q), json.code, 'TeamPOLL01');
-  assert.equal(p.welcome.t, 'welcome');
-  await T.take((m) => m.t === 'team' && m.team.team === 'TeamPOLL01');
-  const t0 = Date.now();
-  T.send({ t: 'state', state: 'running' });
-  assert.equal((await p.take('state')).state, 'running');
-  assert.ok(Date.now() - t0 < 1000, 'state after ' + (Date.now() - t0) + ' ms');
-  p.send({ t: 'events', seq: 1, batch: [ev('room', { room: 'brief' }, json.code)] });
-  assert.equal((await p.take('ack')).seq, 1);
-  assert.deepEqual((await T.take((m) => m.t === 'team' && m.team.roomsDone.length)).team.roomsDone, ['brief']);
-  await p.close();
-  assert.equal((await T.take((m) => m.t === 'team' && !m.team.online)).team.online, false);
-  await T.close();
+  const p = await pupil(wsBase, json.code, 'TeamFLOOD1');
+  const q = await pupil(wsBase, json.code, 'TeamCALM01');
+  for (let i = 0; i < 40; i++) await p.send({ t: 'name', i: 1 });
+  assert.equal((await p.take((m) => m.t === 'error' && m.code === 'rate')).code, 'rate');
+  await p.closed; // a connection that keeps flooding is closed
+  await T.send({ t: 'state', state: 'running' });
+  assert.equal((await q.take('state')).state, 'running', 'the rest of the class plays on');
+  await Promise.all([T.close(), q.close()]);
+});
+
+test('worker: pilot lock (VE7) before 26 February 2027: only with the test key; daily cap and status (VE10)', { skip }, async () => {
+  const post = (headers, body) => createClass(http2, body, ORIGIN, Object.assign({ 'CF-Connecting-IP': '198.51.100.40' }, headers));
+  assert.equal((await post({})).json.error, 'pilot');
+  assert.equal((await post({ 'X-Proefsleutel': 'fout-fout-fout-fout' })).json.error, 'pilot');
+  const ok = await post({ 'X-Proefsleutel': PROEF });
+  assert.equal(ok.status, 200);
+  assert.match(ok.json.code, P.CLASS_RE);
+  assert.equal((await post({ 'X-Proefsleutel': PROEF }, { lesson: 'route-18', mode: 'les' })).json.error, 'les', 'Route 18 never, also with the key');
+  const st = await (await fetch(http2 + '/api/status', { headers: { 'X-Beheersleutel': BEHEER } })).json();
+  assert.equal(st.vandaag, 1, 'one class counted: refused ones do not count');
+  assert.equal((await (await fetch(http2 + '/api/status', { headers: { 'X-Beheersleutel': 'fout' } })).json()).vandaag, undefined, 'counts only with the admin key');
+  // the first worker has an admin key: counts, then the manual switch off and on again
+  const full = await (await fetch(httpBase + '/api/status', { headers: { 'X-Beheersleutel': BEHEER } })).json();
+  assert.equal(full.plan, 'gratis');
+  assert.ok(full.vandaag >= 1);
+  assert.equal((await fetch(httpBase + '/api/beheer', { method: 'POST', headers: { 'X-Beheersleutel': 'fout' }, body: '{"nieuweKlassen":false}' })).status, 403);
+  let r = await fetch(httpBase + '/api/beheer', { method: 'POST', headers: { 'X-Beheersleutel': BEHEER }, body: '{"nieuweKlassen":false}' });
+  assert.equal((await r.json()).nieuweKlassen, false);
+  const refused = await createClass(httpBase, undefined, ORIGIN, { 'CF-Connecting-IP': '198.51.100.41' });
+  assert.equal(refused.status, 503);
+  assert.equal(refused.json.error, 'uit');
+  r = await fetch(httpBase + '/api/beheer', { method: 'POST', headers: { 'X-Beheersleutel': BEHEER }, body: '{"nieuweKlassen":true}' });
+  assert.equal((await r.json()).nieuweKlassen, true);
 });

@@ -46,11 +46,12 @@ test('createClass: valid code, key and expiry; unknown lesson refused; minutes c
 
 test('createClass with a fixed code (Durable Object hook): used as given, invalid or taken codes refused', () => {
   const { core } = setup();
-  const c = core.createClass({ lesson: LESSON, code: 'abcde' });
-  assert.equal(c.code, 'ABCDE');
-  assert.throws(() => core.createClass({ lesson: LESSON, code: 'ABCDE' }), /code/);
-  assert.throws(() => core.createClass({ lesson: LESSON, code: 'A2345' }), /code/); // 4 digits = engine no-log code
-  assert.throws(() => core.createClass({ lesson: LESSON, code: 'ABC' }), /code/);
+  const c = core.createClass({ lesson: LESSON, code: 'abcde-fg' });
+  assert.equal(c.code, 'ABCDEFG');
+  assert.throws(() => core.createClass({ lesson: LESSON, code: 'ABCDEFG' }), /code/);
+  assert.throws(() => core.createClass({ lesson: LESSON, code: 'A2345BC' }), /code/); // 4 digits in the lesson part = engine no-log code
+  assert.throws(() => core.createClass({ lesson: LESSON, code: 'ABCDE' }), /code/, 'the old 5 character format');
+  assert.throws(() => core.createClass({ lesson: LESSON, code: 'ABCDELG' }), /code/, 'no L in a class code');
 });
 
 test('connect: no-class, wrong key, bad team id, bad role', () => {
@@ -152,7 +153,7 @@ test('timer: start, pause, add, resume broadcast to all; refused after the end',
   assert.deepEqual(rx(core, tconn, { t: 'timer', action: 'add', sec: 99999 }), []);
   outs = rx(core, tconn, { t: 'timer', action: 'resume' });
   assert.equal(outs[0].msg.timer.endsAt, clock.t + 21 * 60000);
-  assert.deepEqual(rx(core, conn, { t: 'timer', action: 'pause' }), [], 'pupils cannot change the timer');
+  assert.deepEqual(rx(core, conn, { t: 'timer', action: 'pause' }).map((o) => o.msg), [{ t: 'error', code: 'docent' }], 'pupils cannot change the timer (DO16)');
   rx(core, tconn, { t: 'state', state: 'ended' });
   assert.deepEqual(rx(core, tconn, { t: 'timer', action: 'start' }), []);
 });
@@ -185,7 +186,7 @@ test('lesson change only in the lobby, only to a known lesson', () => {
   assert.deepEqual(rx(core, tconn, { t: 'lesson', slug: LESSON }), []);
 });
 
-test('full class: the 61st team is refused, a known team may always reconnect', () => {
+test('full class: the 21st team is refused (VE3), a known team may always reconnect', () => {
   const { core, c } = classWithTeacher();
   for (let i = 0; i < P.MAX_TEAMS; i++) join(core, c.code, 'Team' + String(i).padStart(6, '0'));
   const extra = core.connect(c.code, { role: 'pupil', team: 'TeamXXXXXX' }).conn;
@@ -216,7 +217,7 @@ test('sweep: ended class goes 10 minutes after the end, any class after 12 hours
   const outs = core.sweep();
   assert.equal(outs.length, 1);
   assert.equal(outs[0].close, true);
-  assert.deepEqual(outs[0].msg, { t: 'error', code: 'ended' });
+  assert.deepEqual(outs[0].msg, { t: 'error', code: 'gone' });
   assert.deepEqual(core.conns(outs[0].code, outs[0].to).sort(), [tconn, conn].sort());
   assert.equal(core.hasClass(c.code), false);
   assert.equal(core.hasClass(other.code), true);
