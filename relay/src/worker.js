@@ -8,7 +8,8 @@
    - GET /api/klas/{code}/ws -> WebSocket. The first frame is {t:'sleutel', key} (teacher) or {t:'hello', team} (team).
    - POST /api/klas/{code}/zend {team?, frames} and GET /api/klas/{code}/stand?team=.. -> the fallback (VE5): short requests,
      answered at once (no long polling, S7). The teacher sends the key in the header X-Docentsleutel.
-   - POST /api/klas/{code}/herstel {herstel} -> {key}: "Les overnemen" with the recovery code (5 tries, then 10 minutes closed).
+   - POST /api/klas/{code}/herstel {herstel} -> {key}: "Les overnemen" with the recovery code (5 tries, then 10 minutes closed;
+     only a code with valid check characters, made with CODE_GEHEIM, is a try).
    - GET /api/netwerktest -> {ok: true}; as a WebSocket upgrade: one {"t":"pong"} and close. Never reaches an object.
    - GET /api/status -> {plan, nieuweKlassen}; with X-Beheersleutel also today's count and the 50 and 80 percent warnings.
      POST /api/beheer {nieuweKlassen: false|true} with X-Beheersleutel: the manual emergency switch.
@@ -121,7 +122,9 @@ async function recover(req, env, code, cors) {
   let b = null;
   try { b = JSON.parse((await readBodyCapped(req, MAX_BODY)) || 'null'); } catch (e) { b = null; }
   const given = P.normCode(b && typeof b.herstel === 'string' ? b.herstel : '');
-  if (!P.checkRecoveryCode(given)) return json({ error: 'herstel' }, 200, cors); // a typing error never costs a try
+  // A code that fails the check characters (a typo, or a guess without the secret) never reaches the class and never costs one of
+  // the teacher's tries; such guesses count against CODE_LIMIET per IP instead (F1 review).
+  if (!P.checkRecoveryCode(given, secretOf(env))) return json({ error: (await limited(env.CODE_LIMIET, 'code:' + ipKey(req))) ? 'rate' : 'herstel' }, 200, cors);
   let r;
   try { r = await classStub(env, code).recover(given); } catch (e) { return json({ error: 'relay' }, 503, cors); }
   return json(r, 200, cors);
@@ -181,7 +184,7 @@ export class ClassRoom extends DurableObject {
     // CHECKPOINT_MS and WIS_NA_MS (optional vars, ms): checkpoint interval (S8) and wipe after the end (DM2). Tests and the
     // capacity measurement set them low; production uses the defaults (60 s, 10 minutes).
     // SNELHEID: only for bench/capacity.mjs, which runs class time faster (the rate limit then refills faster too).
-    this.room = new Room(ctx, CAT, { checkpointMs: env.CHECKPOINT_MS, endedTtlMs: env.WIS_NA_MS, rateSpeed: env.BENCH === '1' ? env.SNELHEID : 1, stats: bench(env, 'room') });
+    this.room = new Room(ctx, CAT, { checkpointMs: env.CHECKPOINT_MS, endedTtlMs: env.WIS_NA_MS, rateSpeed: env.BENCH === '1' ? env.SNELHEID : 1, stats: bench(env, 'room'), secret: secretOf(env) });
   }
 
   // RPC from the Worker.

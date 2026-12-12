@@ -5,10 +5,15 @@
    teacher admits them; 20 teams by default (30 at most); wipe() for "Nu wissen"; tick() for the alarm (hard stop 30 s after
    the timer reaches 0, wipe 10 minutes after the end, 12 hours at most); per-class and per-team revisions (metaRev, teamRev)
    and partial dumps (dumpMeta, dumpTeam, loadClass) so a host can store the class meta and each team in its own row.
+   Live mode F2 (PLAN v3 SP1, SP2, LE2): every answer is scored when it arrives (core/score.js questionPoints: 30, 15 or 0 per
+   question, kept in T.qs); no times for a tiebreak; the class has a game form (cls.vorm: 'klasdoel' by default, or 'race')
+   that the teacher switches with {t:'vorm'}; pupils get the class goal ({t:'doel', open, goal}) in their welcome, on the
+   fallback, and as a broadcast only when the number of open rooms or of teams changes. Team names come from the list and
+   cannot be switched (the 'name' frame is gone).
    Used by relay/worker.js (Durable Object), relay/dev-server.mjs and the local transport (core/transport.js).
    Every output is {to, code, msg[, close]}: to = a conn id | 'teacher' | 'pupils' | 'all' (within class `code`);
    core.conns(code, to) resolves it to conn ids. close: true means the host should close those sockets after sending. */
-(function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(require('./protocol.js')); else root.E18P_RelayCore = f(root.E18P_Protocol); })(typeof self !== 'undefined' ? self : this, function (P) {
+(function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(require('./protocol.js'), require('./score.js')); else root.E18P_RelayCore = f(root.E18P_Protocol, root.E18P_Score); })(typeof self !== 'undefined' ? self : this, function (P, S) {
   'use strict';
   var SEQ_SET_MAX = 64; // seq dedup per team: a high-water mark h (every seq 1..h seen) plus at most this many seqs above it
   var QS_MAX = 120;     // per team: questions remembered for the score (first answer per room/question only)
@@ -17,22 +22,20 @@
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
   function clampMin(m) { m = Math.round(Number(m)); return isFinite(m) && m >= 1 && m <= 180 ? m : 30; }
 
-  // Team state. Fields added in fase 2a (backward compatible, filled in by fixTeam for stored teams): name (index into
-  // P.TEAM_NAMES or null), answers.firstHint (right at first try with a hint), qs ('room/q' -> 2 first try, 1 first try with
-  // a hint, 0 otherwise; only the first answer per question), finishedAt and lastProgressAt (relay time, for score tiebreaks).
-  // Fase 2b: renames (name switches used in the lobby, at most P.MAX_NAME_SWITCHES).
+  // Team state. name: index into P.TEAM_NAMES or null; answers.firstHint: right at first try with a hint (teacher counters);
+  // qs: 'room/q' -> points of that question in units of 15 (2, 1 or 0: core/score.js questionPoints and toUnits; only the
+  // first answer per question).
+  // No times for a tiebreak (PLAN v3 SP1): fixTeam drops them from teams stored by an older version, and the name switch counter.
   function newTeam(team, n, t) {
-    return { team: team, n: n, label: P.teamLabel(n), colour: P.teamColour(n), name: null, renames: 0, online: true, joinedAt: t, lastSeen: t, room: null, roomsDone: [],
+    return { team: team, n: n, label: P.teamLabel(n), colour: P.teamColour(n), name: null, online: true, joinedAt: t, lastSeen: t, room: null, roomsDone: [],
       answers: { n: 0, firstRight: 0, firstHint: 0, hints: 0, tries: 0 }, perRoom: {}, qs: {}, lock: null, pre: null, post: null, finished: false,
-      finishedAt: null, lastProgressAt: null, sec: 0, fun: null, learned: null };
+      sec: 0, fun: null, learned: null };
   }
   function fixTeam(T) {
     if (!T.qs || typeof T.qs !== 'object') T.qs = {};
     if (T.answers && typeof T.answers.firstHint !== 'number') T.answers.firstHint = 0;
     if (T.name === undefined) T.name = null;
-    if (typeof T.renames !== 'number') T.renames = 0;
-    if (T.finishedAt === undefined) T.finishedAt = null;
-    if (T.lastProgressAt === undefined) T.lastProgressAt = null;
+    delete T.renames; delete T.finishedAt; delete T.lastProgressAt;
     return T;
   }
 
@@ -104,11 +107,11 @@
       }
       var t = now();
       var minutes = clampMin(args.minutes);
-      var key = P.newKey(rand), recovery = P.newRecoveryCode(rand);
+      var key = P.newKey(rand), recovery = P.newRecoveryCode(rand, secret);
       var C = {
         // Research logging is always off in wedstrijdmodus: competition changes the measuring situation.
         cls: { code: code, lesson: lesson, mode: mode, minutes: minutes, research: mode === 'les' && args.research === true, state: 'lobby', timer: { running: false, endsAt: null, leftMs: minutes * 60000 }, createdAt: t, expiresAt: t + P.HARD_TTL_MS,
-          locked: false, maxTeams: P.MAX_TEAMS },
+          locked: false, maxTeams: P.MAX_TEAMS, vorm: P.VORMEN.indexOf(args.vorm) >= 0 ? args.vorm : 'klasdoel' },
         // Only hashes: the key and the recovery code go to the teacher device once and are never stored here.
         keyHash: P.hashKey(key), recHash: P.hashKey(recovery), recTry: { fails: 0, until: 0 },
         teams: {}, order: [], seqs: {}, endedAt: null, counter: 0, waiting: [], refused: 0, rev: 1, mrev: 1, trev: {}
@@ -120,14 +123,18 @@
     // DO16: take over a lesson from another device with the recovery code. A new teacher key replaces the old one; every open
     // teacher connection is closed ('taken'). After P.RECOVERY_TRIES wrong codes, taking over is closed for P.RECOVERY_LOCK_MS
     // (a time in the class state, no timer). Returns {ok, key, outs} or {ok: false, err: 'no-class' | 'herstel' | 'dicht', left, until}.
+    // Only a code whose check characters pass with the secret is a try (F1 review): someone who knows the class code but not
+    // the secret cannot make one, so random tries are refused before the counter ('herstel', no try used) and cannot shut the
+    // teacher out. The hosts refuse those even before the class object (Worker: counted against CODE_LIMIET per IP).
     function recover(code, recovery) {
       code = P.normCode(code);
       var C = classes[code], t = now();
       if (!C) return { ok: false, err: 'no-class' };
       var R = C.recTry || (C.recTry = { fails: 0, until: 0 });
-      if (R.until > t) return { ok: false, err: 'dicht', until: R.until };
       var given = P.normCode(recovery);
-      if (!P.checkRecoveryCode(given) || !P.sameHash(P.hashKey(given), C.recHash)) {
+      if (!P.checkRecoveryCode(given, secret)) return { ok: false, err: 'herstel', left: R.until > t ? 0 : P.RECOVERY_TRIES - R.fails };
+      if (R.until > t) return { ok: false, err: 'dicht', until: R.until };
+      if (!P.sameHash(P.hashKey(given), C.recHash)) {
         R.fails++;
         if (R.fails >= P.RECOVERY_TRIES) { R.fails = 0; R.until = t + P.RECOVERY_LOCK_MS; }
         markMeta(C);
@@ -194,16 +201,13 @@
             var pr = T.perRoom || (T.perRoom = {}), R = pr[d.room] || (pr[d.room] = { n: 0, firstRight: 0, hints: 0 });
             R.n++; if (d.first) R.firstRight++; if (d.hint) R.hints++;
             if (d.first && d.hint) R.firstHint = (R.firstHint || 0) + 1;
-            // Score: only the first answer per question counts (a replayed lesson earns nothing twice), only rooms of the lesson.
+            // Score (SP1): only the first answer per question counts (a replayed lesson earns nothing twice), only rooms of the lesson.
             var qs = T.qs || (T.qs = {}), qk = d.room + '/' + d.q;
-            if (!hasOwn(qs, qk) && (!rooms.length || rooms.indexOf(d.room) >= 0) && Object.keys(qs).length < QS_MAX) {
-              qs[qk] = d.first ? (d.hint ? 1 : 2) : 0;
-              if (qs[qk]) T.lastProgressAt = t;
-            }
+            if (!hasOwn(qs, qk) && (!rooms.length || rooms.indexOf(d.room) >= 0) && Object.keys(qs).length < QS_MAX) qs[qk] = S.toUnits(S.questionPoints(d));
           }
           break;
         case 'room': {
-          if (T.roomsDone.indexOf(d.room) < 0) { T.roomsDone.push(d.room); T.lastProgressAt = t; }
+          if (T.roomsDone.indexOf(d.room) < 0) T.roomsDone.push(d.room);
           var next = null, i = rooms.indexOf(d.room);
           for (var j = (i < 0 ? 0 : i + 1); j < rooms.length; j++) if (T.roomsDone.indexOf(rooms[j]) < 0) { next = rooms[j]; break; }
           T.room = next;
@@ -216,7 +220,6 @@
           if (isWedstrijd(C)) return false;
           if (d.phase === 'start') T.pre = { score: d.score, max: d.max }; else T.post = { score: d.score, max: d.max }; break;
         case 'end':
-          if (!T.finished) { T.finishedAt = t; T.lastProgressAt = t; }
           T.finished = true; T.room = null; T.sec = typeof d.sec === 'number' ? d.sec : T.sec; break;
         case 'pupil_feedback': if (isWedstrijd(C)) return false; T.fun = d.fun; T.learned = d.learned; break;
         default: return false; // teacher_start: no team state
@@ -237,17 +240,10 @@
     }
     function setName(T, i) { T.name = i; T.label = P.TEAM_NAMES[i]; }
 
-    function renamesLeft(T) { return Math.max(0, P.MAX_NAME_SWITCHES - (T.renames || 0)); }
-    // {t:'name', i}: switch to another free name from P.TEAM_NAMES. Wedstrijd classes in the lobby only; an index, never text.
-    // At most P.MAX_NAME_SWITCHES switches per team (each one is a stored change); the reply says how many are left.
-    function nameFrame(conn, c, C, T, m) {
-      var code = C.cls.code, i = m.i;
-      var bad = [out(conn, code, { t: 'error', code: 'name' })];
-      if (!isWedstrijd(C) || C.cls.state !== 'lobby' || P.teamName(i) === null) return bad;
-      if (T.name === i) return [out(conn, code, { t: 'name', i: i, label: T.label, left: renamesLeft(T) })];
-      if (takenNames(C).indexOf(i) >= 0 || renamesLeft(T) <= 0) return bad;
-      setName(T, i); T.renames = (T.renames || 0) + 1; markTeam(C, T.team);
-      return [out(conn, code, { t: 'name', i: i, label: T.label, left: renamesLeft(T) }), teamMsg(C, T.team), out('pupils', code, { t: 'names', taken: takenNames(C) })];
+    // SP2: the class goal for pupils (the teacher page computes it from the team states itself).
+    function openRooms(C) { var n = 0; C.order.forEach(function (id) { n += (C.teams[id].roomsDone || []).length; }); return n; }
+    function goalMsg(to, C) {
+      return out(to, C.cls.code, { t: 'doel', open: openRooms(C), goal: P.classGoal(C.order.length, (roomsOf(C.cls.lesson) || []).length) });
     }
 
     function addTeam(C, id, t) {
@@ -262,10 +258,14 @@
       c.hello = true; c.waiting = false; T.lastSeen = t;
       if (c.transient) { T.httpAt = t; if (isNew) T.online = false; } else T.online = true;
       var w = { t: 'welcome', team: T.team, n: T.n, label: T.label, colour: T.colour, lesson: C.cls.lesson, mode: C.cls.mode || 'les', minutes: C.cls.minutes, research: !!C.cls.research, timer: clone(C.cls.timer), state: C.cls.state, now: t };
-      if (isWedstrijd(C)) { w.name = T.name; w.taken = takenNames(C); w.left = renamesLeft(T); w.sc = { qs: clone(T.qs || {}), roomsDone: clone(T.roomsDone || []), finished: T.finished === true, finishedAt: T.finishedAt, lastProgressAt: T.lastProgressAt }; }
+      if (isWedstrijd(C)) {
+        w.name = T.name; w.vorm = C.cls.vorm || 'klasdoel'; w.sc = { qs: clone(T.qs || {}), roomsDone: clone(T.roomsDone || []), finished: T.finished === true };
+        var g = goalMsg(conn, C).msg; w.doel = { open: g.open, goal: g.goal };
+      }
       res.push(out(conn, code, w));
       res.push(teamMsg(C, T.team));
-      if (isNew && isWedstrijd(C) && C.cls.state === 'lobby') res.push(out('pupils', code, { t: 'names', taken: takenNames(C) }));
+      // A team that joins a running lesson (admitted) changes the goal: every pupil gets the new one.
+      if (isNew && isWedstrijd(C) && C.cls.state === 'running') res.push(goalMsg('pupils', C));
       return res;
     }
 
@@ -297,7 +297,6 @@
       var T2 = C.teams[c.team];
       if (!T2) return [];
       T2.lastSeen = t;
-      if (m.t === 'name') return nameFrame(conn, c, C, T2, m);
       if (m.t === 'events') {
         var seq = m.seq;
         if (typeof seq !== 'number' || Math.floor(seq) !== seq || seq < 1 || seq > 1e15) return [out(conn, code, { t: 'error', code: 'bad-frame' })];
@@ -305,7 +304,7 @@
         if (seqSeen(seen, seq)) return [out(conn, code, { t: 'ack', seq: seq })];
         seqAdd(seen, seq); markTeam(C, c.team); // the dedup state is stored with the team, so a new seq always changes it
         var batch = Array.isArray(m.batch) ? m.batch.slice(0, P.MAX_BATCH) : [];
-        var product = 'escape18-' + C.cls.lesson, changed = false;
+        var product = 'escape18-' + C.cls.lesson, changed = false, open0 = openRooms(C);
         for (var i = 0; i < batch.length; i++) {
           var ev = P.cleanEvent(batch[i]);
           if (!ev || ev.product !== product) continue;
@@ -314,6 +313,7 @@
         }
         res.push(out(conn, code, { t: 'ack', seq: seq }));
         if (changed) res.push(teamMsg(C, c.team));
+        if (changed && isWedstrijd(C) && openRooms(C) !== open0) res.push(goalMsg('pupils', C));
         return res;
       }
       return [];
@@ -369,6 +369,11 @@
         return [out('teacher', code, { t: 'teams', max: max })];
       }
       if (m.t === 'admit') return admit(C, m);
+      if (m.t === 'vorm') { // SP2: klasdoel or race, one click, also during the lesson
+        if (!isWedstrijd(C) || P.VORMEN.indexOf(m.vorm) < 0 || C.cls.state === 'ended' || m.vorm === C.cls.vorm) return [];
+        C.cls.vorm = m.vorm; markMeta(C);
+        return [out('all', code, { t: 'vorm', vorm: m.vorm })];
+      }
       if (m.t === 'lesson') {
         if (C.cls.state !== 'lobby' || !P.SLUG_RE.test(String(m.slug || '')) || !known(String(m.slug))) return [];
         if (isWedstrijd(C) && !wedstrijdOk(String(m.slug))) return []; // a wedstrijd class only switches to another wedstrijd lesson
@@ -397,6 +402,7 @@
         if (C.cls.timer.running) { C.cls.timer = { running: false, endsAt: null, leftMs: Math.max(0, C.cls.timer.endsAt - t) }; res.push(out('all', code, { t: 'timer', timer: clone(C.cls.timer), now: t })); }
       }
       res.unshift(out('all', code, { t: 'state', state: state }));
+      if (state === 'running' && isWedstrijd(C)) res.push(goalMsg('pupils', C)); // the goal is fixed by the teams at the start
       return res;
     }
     // VE2: {t:'admit', team} or {t:'admit', all: true}. The team is created at once; a waiting connection gets its welcome.
@@ -438,7 +444,7 @@
       if (c.role === 'teacher') return [snapshot(conn, C)];
       var code = C.cls.code, t = now(), res = [out(conn, code, { t: 'state', state: C.cls.state }), out(conn, code, { t: 'timer', timer: clone(C.cls.timer), now: t }),
         out(conn, code, { t: 'lesson', slug: C.cls.lesson, minutes: C.cls.minutes })];
-      if (isWedstrijd(C) && C.cls.state === 'lobby') res.push(out(conn, code, { t: 'names', taken: takenNames(C) }));
+      if (isWedstrijd(C)) { res.push(out(conn, code, { t: 'vorm', vorm: C.cls.vorm || 'klasdoel' })); res.push(goalMsg(conn, C)); }
       return res;
     }
     // When the alarm must run next for this class: hard stop (timer at 0 plus P.STOP_GRACE_MS), wipe after the end, hard TTL.
@@ -532,6 +538,7 @@
       if (!C.cls.mode) C.cls.mode = 'les';
       if (typeof C.cls.locked !== 'boolean') C.cls.locked = false;
       if (typeof C.cls.maxTeams !== 'number') C.cls.maxTeams = P.MAX_TEAMS;
+      if (P.VORMEN.indexOf(C.cls.vorm) < 0) C.cls.vorm = 'klasdoel';
       if (typeof C.rev !== 'number') C.rev = 1;
       if (typeof C.mrev !== 'number') C.mrev = 1;
       if (!C.trev) C.trev = {};

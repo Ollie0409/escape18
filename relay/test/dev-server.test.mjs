@@ -18,7 +18,7 @@ test('HTTP: CORS, origin check, body checks, network test, no long polling', asy
 });
 
 test('recovery code: another device takes over, the old teacher socket and key stop working', async () => {
-  await recoveryScenario(S.url, S.wsUrl);
+  await recoveryScenario(S.url, S.wsUrl, S.secret);
 });
 
 test('fallback: short requests answered at once, for a team and for the teacher (key in a header)', async () => {

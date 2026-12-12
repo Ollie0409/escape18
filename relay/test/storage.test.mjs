@@ -24,7 +24,7 @@ function exact(r) {
 
 test('15 teams, 40 minutes, wedstrijd: at most 340 rows, exact counts, every frame acked, wiped after 10 minutes', async (t) => {
   for (const seed of [7, 11, 23]) {
-    const r = await runClass({ seed, nameSwitches: [0, 3, 5], dropAt: [{ at: 15 * 60000, team: 4 }, { at: 20 * 60000, team: 9, back: 20000 }] });
+    const r = await runClass({ seed, dropAt: [{ at: 15 * 60000, team: 4 }, { at: 20 * 60000, team: 9, back: 20000 }] });
     const frames = r.pupils.reduce((n, p) => n + p.seq, 0);
     t.diagnostic('seed ' + seed + ': ' + r.rows + ' rows (' + r.stats.teamRows + ' team, ' + r.stats.metaRows + ' meta) for ' + frames + ' events frames');
     assert.ok(r.rows <= ROWS_NORMAL, r.rows + ' rows');
@@ -33,7 +33,7 @@ test('15 teams, 40 minutes, wedstrijd: at most 340 rows, exact counts, every fra
     assert.equal(r.persisted.cls.locked, true, 'the start locked the class');
     const names = r.persisted.teams.map((T) => T.label);
     assert.equal(new Set(names).size, names.length, 'names are unique');
-    assert.equal(r.persisted.teams[0].label, 'De Dekkingsdassen', 'lobby switch to index 39 kept');
+    assert.equal(r.persisted.teams[0].label, 'De Tegoedtijgers', 'the first name of the list (no switching, LE2)');
     assert.ok(S.rank(r.persisted.teams, r.lesson.rooms)[0].points > 0);
     // S8: the teams were written at most once per minute per team, plus join, close and end
     assert.ok(r.stats.teamRows <= 15 * (25 + 3), r.stats.teamRows + ' team rows');
@@ -60,7 +60,7 @@ test('restarts (evictions) with team state only in attachments: clients resend, 
 
 test('hibernation harness: the object rebuilt from storage and attachments before EVERY event gives exactly the same class', async (t) => {
   for (const seed of [7, 31]) {
-    const opts = { seed, nameSwitches: [1], dropAt: [{ at: 12 * 60000, team: 6 }] };
+    const opts = { seed, dropAt: [{ at: 12 * 60000, team: 6 }] };
     const awake = await runClass(opts);
     const asleep = await runClass(Object.assign({ hibernate: 'always' }, opts));
     t.diagnostic('seed ' + seed + ': ' + asleep.stats.wakes + ' wakes (one per event), ' + asleep.rows + ' rows; awake ' + awake.stats.wakes + ' wake, ' + awake.rows + ' rows');
@@ -73,6 +73,6 @@ test('hibernation harness: the object rebuilt from storage and attachments befor
     assert.equal(asleep.rows, awake.rows);
     for (let i = 0; i < awake.pupils.length; i++) assert.deepEqual(asleep.pupils[i].log, awake.pupils[i].log, 'team ' + i + ' saw the same');
     assert.deepEqual(asleep.teacherLog, awake.teacherLog, 'the teacher saw the same');
-    assert.ok(awake.teacherLog.length > 300);
+    assert.ok(awake.teacherLog.length > 250);
   }
 });

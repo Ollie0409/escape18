@@ -33,7 +33,7 @@ const MIN = 60000 / SCALE; // one class minute in real ms
 const JOIN_MIN = 5, PLAY_MIN = 25, AFTER_MIN = 10;
 const ORIGIN = 'http://localhost';
 const SECRET = 'bench-geheim-' + P.randomString(8);
-const LESSON = 'eerste-bijbaan';
+const LESSON = 'maandbudget'; // a lesson with the wedstrijd flag (live/sim)
 const CAT = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 const L = CAT.lessons.find((l) => l.slug === LESSON);
 const QS = L.rooms.flatMap((r) => r.questions.map((q) => ({ room: r.id, q })));

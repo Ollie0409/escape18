@@ -132,7 +132,7 @@ export function startDevServer(opts) {
   // Run one event on a class (the host forgets the class once its storage is gone: wiped).
   function on(code, fn) { const h = hostOf(code); return h ? h.run(fn) : Promise.resolve(undefined); }
   function newHost(code) {
-    return new ClassHost({ cat, now: opts.now, hibernate: opts.hibernate, checkpointMs: opts.checkpointMs, endedTtlMs: opts.endedTtlMs, stats: opts.stats,
+    return new ClassHost({ cat, now: opts.now, hibernate: opts.hibernate, checkpointMs: opts.checkpointMs, endedTtlMs: opts.endedTtlMs, stats: opts.stats, secret,
       afterRun: (h) => { if (h.created && !readStored(h.ctx.storage.sql)) { h.stop(); if (classes.get(code) === h) classes.delete(code); } } });
   }
 
@@ -187,7 +187,7 @@ export function startDevServer(opts) {
     let b = null;
     try { b = JSON.parse((await readBody(req)) || 'null'); } catch (e) { b = null; }
     const given = P.normCode(b && typeof b.herstel === 'string' ? b.herstel : '');
-    if (!P.checkRecoveryCode(given)) return J(200, { error: 'herstel' });
+    if (!P.checkRecoveryCode(given, secret)) return J(200, { error: 'herstel' });
     J(200, (await on(code, (room) => room.recover(given))) || { error: 'no-class' });
   }
 

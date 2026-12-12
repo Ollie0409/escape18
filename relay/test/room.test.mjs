@@ -263,25 +263,27 @@ test('attachment size stays under 2048 bytes for a team that answered every ques
   assert.ok(att.length < 2048, att.length + ' bytes');
 });
 
-both('fallback: a name switch is written at once (the client only resends events frames); events wait in memory until due', async (h) => {
+both('fallback: a hello is written at once (the client only resends events frames); events wait in memory until due', async (h) => {
   const S = setup(h);
-  const c = await S.run((r) => r.createClass({ code: CODE, lesson: 'eerste-bijbaan', minutes: 20, mode: 'wedstrijd' }));
+  const c = await S.run((r) => r.createClass({ code: CODE, lesson: 'maandbudget', minutes: 20, mode: 'wedstrijd' }));
   const F = (frames) => S.run((r) => r.fallback('zend', { team: 'TeamHTTP01' }, frames)).then((x) => JSON.parse(x.body));
   await F([{ t: 'hello', team: 'TeamHTTP01', v: 1 }]);
-  await F([{ t: 'name', i: 25 }]);
-  assert.equal(S.stored().teams[0].team.name, 25, 'stored at once');
+  assert.equal(S.stored().teams[0].team.name, 0, 'stored at once, with the first name of the list');
+  const old = await F([{ t: 'name', i: 25 }]); // LE2: a name switch frame no longer exists; it changes nothing
+  assert.ok(!old.msgs.some((m) => m.t === 'name'));
+  assert.equal(S.stored().teams[0].team.name, 0);
   const T = await S.teacher(c.key);
   await T.send({ t: 'state', state: 'running' });
   await S.advance(CHECKPOINT_MS);
-  const ans = (q) => ev('answer', { room: 'contract', q, first: true, tries: 1 }, CODE, 'eerste-bijbaan');
-  await F([frame(1, [ans('proeftijd')])]); // due: written
+  const ans = (q) => ev('answer', { room: 'erin-eruit', q, first: true, tries: 1 }, CODE, 'maandbudget');
+  await F([frame(1, [ans('vast')])]); // due: written
   const rows = S.stats.teamRows;
   await S.advance(5000);
-  const r = await F([frame(2, [ans('telaat')])]);
+  const r = await F([frame(2, [ans('totaalvast')])]);
   assert.equal(S.stats.teamRows, rows, 'not due: memory only');
   assert.ok(!r.msgs.some((m) => m.t === 'ack' && covers(m, 2)), 'so no ack for it yet');
   await S.advance(5000);
-  const again = await F([frame(2, [ans('telaat')]), frame(3, [ans('afgezegd')])]); // the client resends what is unacked
+  const again = await F([frame(2, [ans('totaalvast')]), frame(3, [ans('over')])]); // the client resends what is unacked
   assert.equal(T.all('team').at(-1).team.answers.n, 3, 'counted once, also after a wake-up');
   assert.ok(!again.msgs.some((m) => m.t === 'error'));
 });

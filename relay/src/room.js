@@ -66,6 +66,7 @@ export class Room {
   // opts: {now, checkpointMs, endedTtlMs, rateSpeed, stats} (tests and the bench; the first three also come from Worker vars;
   // rateSpeed multiplies the refill of the rate limit, only for the capacity measurement that runs time faster).
   // stats (optional): an object whose counters the room increases (wakes, rows written, events handled).
+  // secret: CODE_GEHEIM, for the check characters of the recovery code (DO16).
   constructor(ctx, cat, opts) {
     opts = opts || {};
     this.ctx = ctx;
@@ -73,7 +74,7 @@ export class Room {
     this.checkpointMs = num(opts.checkpointMs, CHECKPOINT_MS);
     this.rateSpeed = num(opts.rateSpeed, 1) || 1;
     this.stats = opts.stats || null;
-    this.core = RC.create({ rooms: cat.rooms, known: cat.known, wedstrijd: cat.wedstrijd, now: this.now, endedTtlMs: num(opts.endedTtlMs, 0) || undefined });
+    this.core = RC.create({ rooms: cat.rooms, known: cat.known, wedstrijd: cat.wedstrijd, now: this.now, endedTtlMs: num(opts.endedTtlMs, 0) || undefined, secret: typeof opts.secret === 'string' ? opts.secret : '' });
     this.code = null;
     this.socks = new Map();   // relay-core conn -> WebSocket
     this.connOf = new Map();  // WebSocket -> relay-core conn (null while unbound)
@@ -276,7 +277,7 @@ export class Room {
       }
     }
     // On the fallback only events frames may wait in memory: the client sends those again until they are acked, but not a
-    // name switch or a hello. Those are written at once.
+    // hello. That is written at once.
     let held = false;
     if (fallback === true) { const p = P.parseFrame(data); held = p.ok && p.msg.t === 'events'; }
     await this.after(outs, { team, ws, fallback: held });

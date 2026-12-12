@@ -111,7 +111,7 @@ test('events: applied to team state, acked; duplicate seq acked without double c
   assert.deepEqual(team.roomsDone, ['brief']);
   assert.equal(team.room, 'loon');
   assert.deepEqual(team.answers, { n: 2, firstRight: 1, firstHint: 0, hints: 1, tries: 4 });
-  assert.deepEqual(team.qs, { 'brief/actie': 2, 'brief/datum': 0 }, 'score memory: first answer per question');
+  assert.deepEqual(team.qs, { 'brief/actie': 2, 'brief/datum': 0 }, 'score memory: the points of the first answer per question in units of 15 (SP1)');
   assert.deepEqual(team.perRoom.brief, { n: 2, firstRight: 1, hints: 1 });
   assert.deepEqual(team.pre, { score: 3, max: 4 });
 

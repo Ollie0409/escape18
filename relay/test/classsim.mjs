@@ -84,7 +84,7 @@ class SimPupil {
 // Run one class. Returns {rows, stats, sim, pupils, expected, persisted, stored, lesson, wiped, teacherLog}.
 export async function runClass(opts) {
   opts = opts || {};
-  const nTeams = opts.teams || 15, lessonSlug = opts.lesson || 'eerste-bijbaan', playMin = opts.playMinutes || 25;
+  const nTeams = opts.teams || 15, lessonSlug = opts.lesson || 'maandbudget', playMin = opts.playMinutes || 25;
   const rand = prng(opts.seed || 7);
   const lesson = CATALOG.lessons.find((l) => l.slug === lessonSlug);
   const clock = { t: 1_800_000_000_000 };
@@ -142,7 +142,6 @@ export async function runClass(opts) {
     [startAt + 12 * 60000, { t: 'timer', action: 'pause' }], [startAt + 13 * 60000, { t: 'timer', action: 'resume' }],
     [endAt, { t: 'state', state: 'ended' }]
   ]) actions.push({ at, kind: 'teacher', msg });
-  for (const n of opts.nameSwitches || []) actions.push({ at: 100000 + n * 100, kind: 'name', p: pupils[n], i: 39 - n });
   for (let at = 0; at < endAt + 5 * 60000; at += 5000) actions.push({ at, kind: 'tick' }); // client clocks (bundles, resends)
   actions.sort((a, b) => a.at - b.at || (a.kind === 'tick') - (b.kind === 'tick'));
 
@@ -157,7 +156,6 @@ export async function runClass(opts) {
     else if (a.kind === 'drop') await a.p.drop();
     else if (a.kind === 'events') await a.p.events(a.batch);
     else if (a.kind === 'tick') { for (const p of pupils) await p.tick(); }
-    else if (a.kind === 'name') { if (a.p.online) await host.run((r) => r.message(a.p.ws, JSON.stringify({ t: 'name', i: a.i }))); }
     else if (a.kind === 'teacher') await host.run((r) => r.message(teacherWs, JSON.stringify(a.msg)));
     else if (a.kind === 'evict') {
       // A restart: memory and every socket are gone; storage stays. Clients come back after a backoff.

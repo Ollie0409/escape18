@@ -57,7 +57,7 @@ test('worker: HTTP API, CORS, origin checks, network test, no long polling', { s
 });
 
 test('worker: recovery code (DO16) through the Durable Object', { skip }, async () => {
-  await recoveryScenario(httpBase, wsBase);
+  await recoveryScenario(httpBase, wsBase, SECRET);
 });
 
 test('worker: the fallback (VE5) through the Durable Object', { skip }, async () => {
@@ -129,14 +129,14 @@ test('worker: a body over the limit is refused even without Content-Length (stre
   assert.deepEqual(await r.json(), { error: 'les' });
 });
 
-test('worker: wedstrijd mode through the Durable Object (flag check, names, acks after the checkpoint)', { skip }, async () => {
+test('worker: wedstrijd mode through the Durable Object (flag check, names, game form, points, acks after the checkpoint)', { skip }, async () => {
   const post = (body) => fetch(httpBase + '/api/klas', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.30' }, body: JSON.stringify(body) });
   let r = await post({ lesson: 'verzekerd', mode: 'wedstrijd' });
   assert.equal(r.status, 400);
   assert.deepEqual(await r.json(), { error: 'les' });
-  r = await post({ lesson: 'eerste-bijbaan', mode: 'race' });
+  r = await post({ lesson: 'maandbudget', mode: 'race' });
   assert.deepEqual(await r.json(), { error: 'mode' });
-  r = await post({ lesson: 'eerste-bijbaan', mode: 'wedstrijd', research: true });
+  r = await post({ lesson: 'maandbudget', mode: 'wedstrijd', research: true });
   assert.equal(r.status, 200);
   const { code, key } = await r.json();
   const T = await teacher(wsBase, code, key);
@@ -144,12 +144,14 @@ test('worker: wedstrijd mode through the Durable Object (flag check, names, acks
   assert.equal(T.snapshot.cls.research, false);
   const p = await pupil(wsBase, code, 'TeamAAAA01');
   assert.equal(p.welcome.label, 'De Tegoedtijgers');
-  await p.send({ t: 'name', i: 4 });
-  assert.deepEqual(await p.take('name'), { t: 'name', i: 4, label: 'De Loonleeuwen', left: 4 });
-  await p.send({ t: 'events', seq: 1, batch: [ev('answer', { room: 'contract', q: 'proeftijd', first: true }, code, 'eerste-bijbaan')] });
+  assert.equal(p.welcome.vorm, 'klasdoel');
+  await T.send({ t: 'vorm', vorm: 'race' });
+  assert.deepEqual(await p.take('vorm'), { t: 'vorm', vorm: 'race' });
+  await p.send({ t: 'events', seq: 1, batch: [ev('answer', { room: 'erin-eruit', q: 'vast', first: true }, code, 'maandbudget')] });
   assert.ok(covers(await p.take('ack'), 1));
   const up = await T.take((m) => m.t === 'team' && m.team.answers.n === 1);
-  assert.equal(up.team.label, 'De Loonleeuwen');
+  assert.equal(up.team.label, 'De Tegoedtijgers');
+  assert.deepEqual(up.team.qs, { 'erin-eruit/vast': 2 }); // 30 points, in units of 15
   await Promise.all([T.close(), p.close()]);
 });
 

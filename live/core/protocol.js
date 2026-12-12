@@ -28,15 +28,19 @@
   var STOP_GRACE_MS = 30000;   // DO8: after the timer reaches 0, 30 s "Maak je vraag af", then the alarm stops the lesson
   var HTTP_ONLINE_MS = 25000;  // a team on the fallback counts as online this long after its last request
   var RECOVERY_TRIES = 5, RECOVERY_LOCK_MS = 10 * 60 * 1000; // DO16: 5 wrong recovery codes, then 10 minutes closed
-  var MAX_NAME_SWITCHES = 5; // wedstrijd lobby: name switches per team (each one is a stored change); the first name is free
+  // SP2: game forms. 'klasdoel' (default for everyone): one class goal, no team on the board. 'race': the class goal plus the
+  // top 3 on care score. The teacher switches with one click ({t:'vorm', vorm}), also during the lesson.
+  var VORMEN = ['klasdoel', 'race'];
+  // SP2: class goal = round(teams x rooms of the lesson x GOAL_FACTOR), at least 1. The factor is set again after the trial lessons.
+  var GOAL_FACTOR = 0.6;
   var ENDED_TTL_MS = 10 * 60 * 1000, HARD_TTL_MS = 12 * 60 * 60 * 1000;
   var COLOURS = ['Oranje', 'Blauw', 'Groen', 'Paars', 'Geel', 'Rood', 'Turquoise', 'Roze', 'Grijs', 'Bruin'];
   var STATES = ['lobby', 'running', 'ended'];
   var TIMER_ACTIONS = ['start', 'pause', 'resume', 'add'];
   var MODES = ['les', 'wedstrijd']; // class mode; 'les' when absent (older clients and stored classes)
-  // Wedstrijdmodus team names: fixed list, assigned by the relay (first free one). A team may switch to another free name in the
-  // lobby by index only ({t:'name', i}); free text is never accepted. Order is part of the protocol: append only once deployed
-  // (the index is in the wedstrijd result code). Reviewed in fase 4a (pupil voice and compliance): docs/wedstrijdmodus/teamnamen-toets.md.
+  // Wedstrijdmodus team names: fixed list, assigned by the relay (first free one). No free text and no switching (PLAN v3 LE2;
+  // choosing a name is LE5 in the backlog). Order is part of the protocol: append only once deployed (the index is in the
+  // wedstrijd result code). Reviewed in fase 4a (pupil voice and compliance): docs/wedstrijdmodus/teamnamen-toets.md.
   var TEAM_NAMES = [
     'De Tegoedtijgers', 'De Budgetbevers', 'De Saldospechten', 'De Huurhazen', 'De Loonleeuwen',
     'De Bonnetjesberen', 'De Polispelikanen', 'De Renterobben', 'De Belastingbizons', "De Zorgzebra's",
@@ -51,16 +55,18 @@
   // Message types per direction (unknown types are ignored by both sides).
   // Teacher frames need the teacher key: on a socket the first frame is {t:'sleutel', key}, on the fallback a header.
   // Teacher commands (PLAN v3 4.4 'opdracht'): timer (pause, resume, add), state, lesson, lock {on}, admit {team | all},
-  // teams {max} and wipe ("Nu wissen"). On a pupil connection they are refused ('docent') and counted.
+  // teams {max}, vorm {vorm} (klasdoel or race) and wipe ("Nu wissen"). On a pupil connection they are refused ('docent') and
+  // counted. 'Bord leeg' needs no relay: the board shows only what the teacher device draws.
+  // A wedstrijd ack carries the class goal ({t:'ack', ..., doel: [rooms open, goal]}), so pupils see it without a broadcast (S4).
   var MSG = {
-    pupilToRelay: ['hello', 'events', 'name', 'ping'],
-    teacherToRelay: ['sleutel', 'hello', 'timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'wipe', 'ping'],
-    relayToClient: ['welcome', 'error', 'ack', 'pong', 'snapshot', 'team', 'timer', 'state', 'lesson', 'name', 'names', 'wait', 'waiting', 'lock', 'teams']
+    pupilToRelay: ['hello', 'events', 'ping'],
+    teacherToRelay: ['sleutel', 'hello', 'timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'vorm', 'wipe', 'ping'],
+    relayToClient: ['welcome', 'error', 'ack', 'pong', 'snapshot', 'team', 'timer', 'state', 'lesson', 'wait', 'waiting', 'lock', 'teams', 'vorm', 'doel']
   };
-  var TEACHER_ONLY = ['timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'wipe'];
+  var TEACHER_ONLY = ['timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'vorm', 'wipe'];
   // gone: the class was wiped ("Deze les bestaat niet meer"); docent: a teacher frame without the key; rate: too many frames;
   // taken: another device took over the lesson with the recovery code.
-  var ERRORS = ['no-class', 'ended', 'full', 'key', 'team', 'role', 'bad-frame', 'name', 'gone', 'docent', 'rate', 'taken'];
+  var ERRORS = ['no-class', 'ended', 'full', 'key', 'team', 'role', 'bad-frame', 'gone', 'docent', 'rate', 'taken'];
 
   // ---------- validators (Code.gs) ----------
   function vInt(lo, hi) { return function (v) { return (typeof v === 'number' && Math.floor(v) === v && v >= lo && v <= hi) ? v : undefined; }; }
@@ -94,9 +100,10 @@
     teacher_start: { f: { variant: vId, rooms: vRooms, lang: vLang }, need: [] },
     start: { f: { variant: vId, lang: vLang }, need: [] },
     check: { f: { phase: vOneOf(['start', 'end']), form: vOneOf(['A', 'B']), score: vInt(0, 100), max: vInt(1, 100), items: vItems, ceil: vBool }, need: ['phase', 'score', 'max'] },
-    answer: { f: { room: vId, q: vId, choice: vChoice, first: vBool, tries: vInt(1, 20), hint: vBool, sec: SEC }, need: ['room', 'q', 'first'] },
-    room: { f: { room: vId, sec: SEC }, need: ['room'] },
-    lock: { f: { opened: vBool, sec: SEC }, need: ['opened'] },
+    // PLAN v3 4.2 and DM1: no seconds per question or per room; right (SP1) says whether the answer was right in the end.
+    answer: { f: { room: vId, q: vId, choice: vChoice, first: vBool, tries: vInt(1, 20), hint: vBool, right: vBool }, need: ['room', 'q', 'first'] },
+    room: { f: { room: vId }, need: ['room'] },
+    lock: { f: { opened: vBool }, need: ['opened'] },
     pupil_feedback: { f: { fun: vInt(1, 5), learned: vInt(1, 5), wish: vOneOf(WISHES) }, need: ['fun', 'learned'] },
     end: { f: { sec: SEC }, need: [] }
   };
@@ -230,8 +237,13 @@
   }
   // The class code that the lesson itself sees (?klas= and the 'class' field of its events): the first 5 characters.
   function lessonCode(c) { c = String(c || ''); return c.length === 7 ? c.slice(0, 5) : c; }
-  function newRecoveryCode(rand) { var b = (rand || randomString)(8, CODE_ALPH); return b + checkChars('herstel', b, ''); }
-  function checkRecoveryCode(c) { return typeof c === 'string' && RECOVERY_RE.test(c) && c.slice(8) === checkChars('herstel', c.slice(0, 8), ''); }
+  // Recovery code (DO16): 8 random characters plus 2 check characters made with the same secret as class codes. Without the
+  // secret nobody can make a code that passes the check, so random tries by someone who knows the class code are refused in
+  // the Worker before they reach the class and never use up the teacher's 5 tries (F1 review). A typo by the teacher is refused
+  // the same way and costs no try either.
+  function newRecoveryCode(rand, secret) { var b = (rand || randomString)(8, CODE_ALPH); return b + checkChars('herstel', b, secret || ''); }
+  function checkRecoveryCode(c, secret) { return typeof c === 'string' && RECOVERY_RE.test(c) && c.slice(8) === checkChars('herstel', c.slice(0, 8), secret || ''); }
+  function classGoal(teams, rooms) { var n = Math.round((teams || 0) * (rooms || 0) * GOAL_FACTOR); return n < 1 ? 1 : n; }
   function newTeamId(rand) { return (rand || randomString)(10, B62); }
   function newKey(rand) { return (rand || randomString)(43, B62); }
   function normCode(s) { return String(s == null ? '' : s).toUpperCase().replace(/[\s.-]/g, ''); }
@@ -263,7 +275,7 @@
   return {
     V: V, ALPH: ALPH, B62: B62, CODE_RE: CODE_RE, TEAM_RE: TEAM_RE, KEY_RE: KEY_RE, SLUG_RE: SLUG_RE, PRODUCT_RE: PRODUCT_RE,
     CODE_ALPH: CODE_ALPH, CLASS_RE: CLASS_RE, RECOVERY_RE: RECOVERY_RE,
-    MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_TEAMS_UP: MAX_TEAMS_UP, MAX_BATCH: MAX_BATCH, MAX_NAME_SWITCHES: MAX_NAME_SWITCHES, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
+    MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_TEAMS_UP: MAX_TEAMS_UP, MAX_BATCH: MAX_BATCH, VORMEN: VORMEN, GOAL_FACTOR: GOAL_FACTOR, classGoal: classGoal, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
     STOP_GRACE_MS: STOP_GRACE_MS, HTTP_ONLINE_MS: HTTP_ONLINE_MS, RECOVERY_TRIES: RECOVERY_TRIES, RECOVERY_LOCK_MS: RECOVERY_LOCK_MS,
     COLOURS: COLOURS, MODES: MODES, TEAM_NAMES: TEAM_NAMES, STATES: STATES, TIMER_ACTIONS: TIMER_ACTIONS, WISHES: WISHES, MSG: MSG, ERRORS: ERRORS, TEACHER_ONLY: TEACHER_ONLY,
     EVENT_TYPES: Object.keys(TYPES), cleanEvent: cleanEvent, scrubText: scrubText,

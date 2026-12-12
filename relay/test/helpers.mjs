@@ -112,7 +112,9 @@ export async function classScenario(httpBase, wsBase, opts) {
     assert.match(code, P.CLASS_RE);
     assert.ok(P.isClassCode(code));
     assert.match(key, P.KEY_RE);
-    assert.ok(P.checkRecoveryCode(recovery));
+    assert.match(recovery, P.RECOVERY_RE);
+    if (opts.secret) assert.ok(P.checkRecoveryCode(recovery, opts.secret), 'check characters made with the secret');
+    assert.equal(P.checkRecoveryCode(recovery, ''), false, 'without the secret nobody can make a code that passes');
 
     const T = await teacher(wsBase, code, key); all.push(T);
     assert.equal(T.snapshot.t, 'snapshot');
@@ -244,15 +246,22 @@ export async function classScenario(httpBase, wsBase, opts) {
 }
 
 // Recovery (DO16): a second device takes over with the recovery code; the old teacher socket is closed with 'taken'.
-export async function recoveryScenario(httpBase, wsBase) {
+// F1 review: someone who knows the class code but not the secret tries many recovery codes: none of them is a try, so the
+// teacher is never shut out. secret: the relay's CODE_GEHEIM, to make one wrong code that does pass the check characters.
+export async function recoveryScenario(httpBase, wsBase, secret) {
   const { json } = await createClass(httpBase);
   const T = await teacher(wsBase, json.code, json.key);
   const post = (herstel) => fetch(httpBase + '/api/klas/' + json.code + '/herstel', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'text/plain' }, body: JSON.stringify({ herstel }) }).then((r) => r.json());
   assert.deepEqual(await post('ABCDEFGH'), { error: 'herstel' }, 'a typing error (wrong check characters) costs no try');
-  let wrong; do wrong = P.newRecoveryCode(); while (wrong === json.recovery);
+  for (let i = 0; i < 2 * P.RECOVERY_TRIES + 2; i++) {
+    let guess; do guess = P.newRecoveryCode(); while (guess === json.recovery); // the right format, check characters without the secret
+    const g = await post(guess);
+    assert.ok(g.error === 'herstel' || g.error === 'rate', JSON.stringify(g));
+  }
+  let wrong; do wrong = P.newRecoveryCode(undefined, secret); while (wrong === json.recovery);
   const w = await post(wrong);
   assert.equal(w.error, 'herstel');
-  assert.equal(w.left, 4);
+  assert.equal(w.left, 4, 'only a code with the right check characters is a try: the guesses above used none');
   const r = await post(json.recovery.slice(0, 4) + '-' + json.recovery.slice(4).toLowerCase());
   assert.match(r.key, P.KEY_RE);
   assert.notEqual(r.key, json.key);
