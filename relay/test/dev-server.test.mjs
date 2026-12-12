@@ -91,3 +91,34 @@ test('dev server without static files serves only the relay', async () => {
     assert.equal((await fetch(s2.url + '/health')).status, 200);
   } finally { await s2.close(); }
 });
+
+// Raw requests (fetch normalizes dot segments before sending) and symlinks, on a throwaway root.
+test('static: raw traversal forms, backslashes and symlinks that lead out of live/ or a lesson folder are 404', async () => {
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path'), http = await import('node:http');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'devsrv-'));
+  const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'devsrv-out-'));
+  fs.writeFileSync(path.join(outside, 'secret.txt'), 'geheim');
+  const w = (rel, t) => { fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), t); };
+  w('live/index.html', 'live'); w('live/catalog.json', JSON.stringify({ lessons: [{ slug: 'les1', rooms: [{ id: 'a', questions: ['q'] }] }] }));
+  w('les1/index.html', 'les'); w('platform/secret.js', 'platform'); w('config.js', 'cfg');
+  fs.symlinkSync(outside, path.join(root, 'live/uit'), 'dir');
+  fs.symlinkSync(path.join(outside, 'secret.txt'), path.join(root, 'live/geheim.txt'));
+  fs.symlinkSync(path.join(root, 'platform/secret.js'), path.join(root, 'les1/p.js'));
+  fs.symlinkSync(path.join(root, 'platform'), path.join(root, 'live/platform'), 'dir');
+  const s = await startDevServer({ port: 0, root });
+  const raw = (p) => new Promise((resolve, reject) => {
+    http.get({ host: '127.0.0.1', port: s.port, path: p }, (r) => { r.resume(); r.on('end', () => resolve(r.statusCode)); }).on('error', reject);
+  });
+  try {
+    assert.equal(await raw('/live/index.html'), 200);
+    assert.equal(await raw('/les1/index.html'), 200);
+    assert.equal(await raw('/config.js'), 200);
+    for (const p of ['/live/uit/secret.txt', '/live/geheim.txt', '/les1/p.js', '/live/platform/secret.js', '/live/uit/',
+      '/live/../platform/secret.js', '/live/%2e%2e/platform/secret.js', '/live/%2E%2E/platform/secret.js', '/live/..%2fplatform/secret.js', '/live/%2e%2e%2fplatform/secret.js',
+      '/live/..%5cplatform%5csecret.js', '/live/..\\platform\\secret.js', '/%2e%2e/%2e%2e/etc/passwd', '/live/%00', '/live/%c0%ae%c0%ae/x', '/live//..//platform/secret.js',
+      '/config.js/../platform/secret.js', '/platform/secret.js', '//platform/secret.js', '/live/.%2e/platform/secret.js']) {
+      const code = await raw(p);
+      assert.ok(code === 404 || code === 400, p + ' gave ' + code);
+    }
+  } finally { await s.close(); fs.rmSync(root, { recursive: true, force: true }); fs.rmSync(outside, { recursive: true, force: true }); }
+});

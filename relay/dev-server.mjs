@@ -91,6 +91,13 @@ function serveStatic(req, res, url, root, relayUrl, isLesson) {
     file = path.join(file, 'index.html');
     try { st = fs.statSync(file); } catch (e) { return send(res, 404, 'Not found'); }
   }
+  // A symlink inside live/ or a lesson folder must not lead out of it (path.resolve does not follow links).
+  try {
+    const real = fs.realpathSync(file);
+    const top = parts.length === 1 && parts[0] === 'config.js' ? fs.realpathSync(path.join(root, 'config.js')) : fs.realpathSync(path.join(root, parts[0]));
+    if (real !== top && !real.startsWith(top + path.sep)) return send(res, 404, 'Not found');
+  } catch (e) { return send(res, 404, 'Not found'); }
+  if (!st.isFile()) return send(res, 404, 'Not found');
   const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
   if (path.relative(root, file) === LIVE_CONFIG) {
     const src = fs.readFileSync(file, 'utf8').replace(/relay:\s*'[^']*'/, "relay: '" + relayUrl + "'");
