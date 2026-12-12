@@ -50,9 +50,16 @@ async function pupilJoin(context, relay, code) {
 }
 const pupilState = (p) => p.evaluate(() => window.E18P_Pupil.state());
 function lessonFrame(p) { return p.frames().find((f) => f.url().includes('/' + SLUG + '/index.html')); }
+// The lesson frame through the iframe element itself (Firefox CI once listed a frame that loaded late, after a 10 s fallback poll,
+// too late in page.frames()).
+async function lessonFrameOf(p) {
+  const h = await p.locator('#lesson').elementHandle();
+  const f = h && await h.contentFrame();
+  return f && f.url().includes('/' + SLUG + '/index.html') ? f : lessonFrame(p);
+}
 async function lessonEvents(p, code, list) {
-  await expect.poll(() => !!lessonFrame(p)).toBe(true);
-  const f = lessonFrame(p);
+  await expect.poll(async () => !!(await lessonFrameOf(p)), { timeout: 15000 }).toBe(true);
+  const f = await lessonFrameOf(p);
   await f.waitForLoadState('domcontentloaded');
   const batch = list.map(([type, data]) => ({ type, product: 'escape18-' + SLUG, version: 'test', class: P.lessonCode(code), session: 'Sess000001', data }));
   await f.evaluate((b) => parent.postMessage({ e18p: 'events', batch: b }, location.origin), batch);
