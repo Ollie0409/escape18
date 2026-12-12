@@ -40,6 +40,7 @@ import re
 import subprocess
 import sys
 
+sys.dont_write_bytecode = True  # no tools/__pycache__ in the working tree (padbewaker counts untracked files)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import padbewaker  # noqa: E402  (same folder; shares the protected paths of rule 2)
 
