@@ -130,6 +130,8 @@ test('DM5 and DO1: counting is on by default and stays per class; DM3: every req
   const [w] = await Promise.all([context.waitForEvent('page'), page.locator('#btnBoardWin').click()]);
   await w.waitForLoadState('domcontentloaded');
   const p = await context.newPage();
+  const wire = []; // compliancetoets v3: what the pupil device sends over the socket
+  p.on('websocket', (ws) => ws.on('framesent', (f) => { if (typeof f.payload === 'string') wire.push(f.payload); }));
   await p.goto(relay.url + '/live/speel/?klas=' + code);
   await expect(p.locator('#wait-team')).toBeVisible();
   await page.locator('#btnStart').click();
@@ -140,6 +142,20 @@ test('DM5 and DO1: counting is on by default and stays per class; DM3: every req
   await p.waitForFunction(() => { try { return document.getElementById('lesson').contentWindow.E18P_BRIDGE != null; } catch (e) { return false; } }, null, { timeout: 15000 });
   expect(cspAdded, 'the lesson came with the extra CSP').toBeGreaterThan(0);
   await expect.poll(() => relay.exportClass(code).teams.length).toBe(1);
+  // v3 6.2 "Hoe lang een team over een vraag doet, sturen we niet mee": the shell sends only the fields the relay keeps, and in a
+  // wedstrijd no check scores or 1 to 5 ratings. A lesson event with seconds per question is cleaned before it leaves the device.
+  await p.frames().find((f) => f.parentFrame() === p.mainFrame()).evaluate((slug) => {
+    parent.postMessage({ e18p: 'events', batch: [
+      { type: 'answer', product: 'escape18-' + slug, session: 'Sessie0001', data: { room: 'erin-eruit', q: 'vast', first: true, tries: 1, choice: 'b', sec: 4242 } },
+      { type: 'pupil_feedback', product: 'escape18-' + slug, session: 'Sessie0001', data: { fun: 4, learned: 3, wish: 'wonen' } }
+    ] }, location.origin);
+  }, SLUG);
+  await expect.poll(() => wire.some((x) => x.includes('"answer"')), { timeout: 15000 }).toBe(true);
+  const sent = wire.filter((x) => x.includes('"events"')).join('\n');
+  expect(sent).not.toContain('4242');
+  expect(sent).not.toContain('"sec"');
+  expect(sent).not.toContain('pupil_feedback');
+  await expect.poll(() => (relay.exportClass(code).teams[0].ch || {})['erin-eruit/vast']).toBe('b');
   await p.waitForTimeout(1500);
   const foreign = seen.filter((u) => !u.startsWith(origin) && !/^(data|blob|about):/.test(u));
   expect(foreign, 'requests outside ' + origin).toEqual([]);

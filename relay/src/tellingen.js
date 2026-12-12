@@ -20,7 +20,10 @@
    with the ISO week ('2027-W11') and the end of that week (ms, UTC) as their own columns for the cleanup. One add() writes
    one les_week row and at most one row per question, in one synchronous run (one transaction in a Durable Object).
    sweep(now) deletes every row whose week ended more than KEEP_MONTHS (12) months ago; the object runs it from its alarm
-   once a day while it holds rows (no timers, S1). export() returns only cells with at least EXPORT_MIN (5) lessons. */
+   once a day while it holds rows (no timers, S1). export() returns only cells with at least EXPORT_MIN (5) lessons, and only
+   of closed weeks: a week closes SLUIT_MS (2 days) after it ended, and from then on add() refuses contributions to it. So a
+   cell never changes after it can be exported, and two exports cannot be subtracted to get the numbers of one class
+   (compliancetoets v3; a class contributes at its wipe, at most 12 hours after it was made). */
 
 export const MIN_TEAMS = 5;
 export const MIN_ANSWERS = 5;
@@ -28,6 +31,7 @@ export const EXPORT_MIN = 5;
 export const KEEP_MONTHS = 12;
 export const SWEEP_EVERY_MS = 24 * 60 * 60 * 1000;
 const DAY = 24 * 60 * 60 * 1000;
+export const SLUIT_MS = 2 * DAY; // a week is closed (exportable, no more contributions) 2 days after its end
 
 // The only fields a cell may hold (DM1, tested).
 export const LES_FIELDS = ['lessen', 'teams', 'finish', 'kamers', 'hints', 'einde', 'terugval', 'herverbindingen'];
@@ -173,6 +177,7 @@ export class Tellingen {
     const b = cleanBijdrage(raw);
     if (!b) return { ok: false };
     if (b.eind <= cutoff(this.now())) return { ok: false }; // already older than the retention: never stored
+    if (this.now() > b.eind + SLUIT_MS) return { ok: false }; // the week is closed: its cells may already have been exported
     const base = [b.week, b.les, b.variant, b.vorm].join('|');
     const L = this.read('les_week', base) || {};
     const nl = {};
@@ -202,13 +207,14 @@ export class Tellingen {
     return Number(a && a.n || 0) + Number(b && b.n || 0);
   }
 
-  // For the team only (GET /api/export with the export key): cells with at least EXPORT_MIN lessons, no other cells.
+  // For the team only (GET /api/export with the export key): cells of closed weeks with at least EXPORT_MIN lessons, no other
+  // cells. A cell of a week that is still open stays hidden, even from 5 lessons on (no differencing between two exports).
   export() {
-    const split = (k) => k.split('|');
-    const les = this.sql('SELECT k, v FROM les_week ORDER BY k').toArray().map((r) => ({ k: split(r.k), v: json(r.v) || {} }))
-      .filter((r) => int(r.v.lessen) >= EXPORT_MIN).map((r) => Object.assign({ week: r.k[0], les: r.k[1], variant: r.k[2], vorm: r.k[3] }, r.v));
-    const vragen = this.sql('SELECT k, v FROM vraag_week ORDER BY k').toArray().map((r) => ({ k: split(r.k), v: json(r.v) || {} }))
-      .filter((r) => int(r.v.lessen) >= EXPORT_MIN).map((r) => Object.assign({ week: r.k[0], les: r.k[1], variant: r.k[2], vorm: r.k[3], vraag: r.k[4] }, r.v));
-    return { minLessen: EXPORT_MIN, lesWeek: les, vraagWeek: vragen };
+    const split = (k) => k.split('|'), closed = this.now() - SLUIT_MS;
+    const rows = (table) => this.sql('SELECT k, eind, v FROM ' + table + ' WHERE eind <= ? ORDER BY k', closed).toArray()
+      .map((r) => ({ k: split(r.k), v: json(r.v) || {} })).filter((r) => int(r.v.lessen) >= EXPORT_MIN);
+    const les = rows('les_week').map((r) => Object.assign({ week: r.k[0], les: r.k[1], variant: r.k[2], vorm: r.k[3] }, r.v));
+    const vragen = rows('vraag_week').map((r) => Object.assign({ week: r.k[0], les: r.k[1], variant: r.k[2], vorm: r.k[3], vraag: r.k[4] }, r.v));
+    return { minLessen: EXPORT_MIN, alleenGeslotenWeken: true, lesWeek: les, vraagWeek: vragen };
   }
 }

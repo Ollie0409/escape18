@@ -10,7 +10,7 @@ import { ClassHost, FakeWs, NodeSql } from '../node-host.mjs';
 import { CAT, CATALOG, CODE } from './classsim.mjs';
 import { ev } from './helpers.mjs';
 import { startDevServer } from '../dev-server.mjs';
-import { bijdrage, cleanBijdrage, cutoff, isoWeek, optionCode, Tellingen, COLUMNS, EXPORT_MIN, LES_FIELDS, MIN_ANSWERS, MIN_TEAMS, VRAAG_FIELDS } from '../src/tellingen.js';
+import { bijdrage, cleanBijdrage, cutoff, isoWeek, optionCode, Tellingen, COLUMNS, EXPORT_MIN, LES_FIELDS, MIN_ANSWERS, MIN_TEAMS, SLUIT_MS, VRAAG_FIELDS } from '../src/tellingen.js';
 
 const WLES = 'maandbudget';
 const L = CATALOG.lessons.find((l) => l.slug === WLES);
@@ -114,14 +114,15 @@ test('Tellingen store: adds up per cell, schema exactly as allowed, export only 
   assert.deepEqual(S.export().vraagWeek, []);
   const r = S.add(bijdrage(klas(10), CAT).b);
   assert.deepEqual(r, { ok: true, rows: 1 + QS.length }, 'one les_week row and one row per question');
+  // A race class is its own cell (game form in the key).
+  S.add(bijdrage(klas(5, { vorm: 'race' }), CAT).b);
+  assert.deepEqual(S.export().lesWeek, [], 'week 11 is still open: hidden, also the cell with 5 lessons');
+  clock.t = isoWeek(T0).end + SLUIT_MS; // the week is closed
   const e = S.export();
-  assert.equal(e.lesWeek.length, 1);
+  assert.equal(e.lesWeek.length, 1, 'the race cell has 1 lesson: hidden');
   assert.deepEqual(e.lesWeek[0], { week: '2027-W11', les: WLES, variant: WLES, vorm: 'klasdoel', lessen: 5, teams: 5 + 6 + 7 + 8 + 10, finish: 5, kamers: 36, hints: 36, einde: 5, terugval: 0, herverbindingen: 0 });
   assert.equal(e.vraagWeek.length, QS.length);
   assert.equal(e.vraagWeek[0].lessen, 5);
-  // A race class is its own cell (game form in the key).
-  S.add(bijdrage(klas(5, { vorm: 'race' }), CAT).b);
-  assert.equal(S.export().lesWeek.length, 1, 'the race cell has 1 lesson: hidden');
   // DM1: tables, columns and fields exactly as allowed; nothing of a class in it.
   const dump = sql.dump();
   assert.deepEqual(Object.keys(dump).sort(), ['les_week', 'vraag_week']);
@@ -134,6 +135,24 @@ test('Tellingen store: adds up per cell, schema exactly as allowed, export only 
   }
   const all = JSON.stringify(dump);
   for (const bad of [CODE, tid(0), P.TEAM_NAMES[0], String(T0)]) assert.ok(!all.includes(bad), bad);
+});
+
+test('closed weeks (compliancetoets v3): no export of an open week, no contribution to a closed one, so two exports never differ by one class', () => {
+  const clock = { t: T0 };
+  const S = new Tellingen(new NodeSql(), { now: () => clock.t });
+  for (let i = 0; i < EXPORT_MIN; i++) assert.ok(S.add(bijdrage(klas(5), CAT).b).ok);
+  assert.deepEqual(S.export().lesWeek, [], 'open week');
+  const end = isoWeek(T0).end;
+  clock.t = end + 12 * 3600000; // the Monday after: a class of Sunday evening still adds at its wipe
+  assert.ok(S.add(bijdrage(klas(5), CAT).b).ok, 'late wipe within the 2 days');
+  assert.deepEqual(S.export().lesWeek, [], 'still open');
+  clock.t = end + SLUIT_MS;
+  const first = S.export();
+  assert.equal(first.lesWeek[0].lessen, EXPORT_MIN + 1);
+  assert.equal(first.alleenGeslotenWeken, true);
+  clock.t = end + SLUIT_MS + 1;
+  assert.deepEqual(S.add(bijdrage(klas(5), CAT).b), { ok: false }, 'the week is closed: refused');
+  assert.deepEqual(S.export(), first, 'a closed cell never changes');
 });
 
 test('retention: a week is deleted once it ended 12 months ago; the store refuses older weeks', () => {
@@ -244,7 +263,8 @@ test('relay-core: a team that reconnects on a new socket counts one reconnection
 // ---------- HTTP: the dev server (same Room and Tellingen as the Worker) ----------
 test('HTTP: tellen and the test key on POST /api/klas; /api/export only with the key and only cells from 5 lessons', async () => {
   const PROEF = 'proefsleutel-0123456789';
-  const S = await startDevServer({ port: 0, static: false, endedTtlMs: 50, exportKey: 'exportsleutel-0123456789', pilot: { PROEF_SLEUTEL: PROEF, OPEN_VANAF: '2000-01-01', OPENBAAR: 'aan' } });
+  const clock = { t: T0 + 3600000 }; // the classes and the counts in week 11 of 2027; the export after that week closed
+  const S = await startDevServer({ port: 0, static: false, endedTtlMs: 50, now: () => clock.t, exportKey: 'exportsleutel-0123456789', pilot: { PROEF_SLEUTEL: PROEF, OPEN_VANAF: '2000-01-01', OPENBAAR: 'aan' } });
   try {
     const mk = async (body, headers) => (await fetch(S.url + '/api/klas', { method: 'POST', headers: Object.assign({ Origin: 'http://localhost', 'Content-Type': 'application/json' }, headers || {}), body: JSON.stringify(body) })).json();
     const a = await mk({ lesson: WLES, mode: 'wedstrijd' });
@@ -262,6 +282,9 @@ test('HTTP: tellen and the test key on POST /api/klas; /api/export only with the
     let e = await (await fetch(S.url + '/api/export', { headers: { 'X-Exportsleutel': 'exportsleutel-0123456789' } })).json();
     assert.deepEqual(e.lesWeek, []);
     S.tellingen.add(bijdrage(klas(5), CAT).b);
+    e = await (await fetch(S.url + '/api/export', { headers: { 'X-Exportsleutel': 'exportsleutel-0123456789' } })).json();
+    assert.deepEqual(e.lesWeek, [], 'five lessons, but the week is still open');
+    clock.t = isoWeek(T0).end + SLUIT_MS;
     e = await (await fetch(S.url + '/api/export', { headers: { 'X-Exportsleutel': 'exportsleutel-0123456789' } })).json();
     assert.equal(e.lesWeek.length, 1);
     assert.equal(e.lesWeek[0].lessen, 5);

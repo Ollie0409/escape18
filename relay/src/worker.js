@@ -21,7 +21,7 @@
      the same own domain; '/' and '/k' redirect to /live/, '/k/<class code>' is the short join link (to /live/speel/?klas=).
      Pages of this Worker's own origin are always allowed, so the domain is one line in wrangler.toml and nowhere else.
    - GET /api/export with X-Exportsleutel (secret EXPORT_SLEUTEL, at least 16 characters): the anonymous counts, only cells
-     with at least 5 lessons (DM5). For the team only.
+     with at least 5 lessons, only of closed weeks (2 days after the week ended; DM5, compliancetoets v3). For the team only.
    - Tellingen (DM5): one object for the anonymous weekly counts (src/tellingen.js), EU jurisdiction, fixed meaningless name.
      A class object adds its contribution once, just before its wipe, unless TELLINGEN = 'uit'. The object cleans up from its
      own alarm once a day while it holds rows: cells older than 12 months are deleted.
@@ -262,6 +262,7 @@ export class Tellingen extends DurableObject {
   async add(b) {
     bump(this.env, 'tellingen', 'rpc');
     const r = this.core.add(b);
+    bump(this.env, 'tellingen', r.ok ? 'added' : 'refused');
     // The cleanup runs from the alarm (no timers, S1): once a day while the object holds rows.
     if (r.ok && (await this.ctx.storage.getAlarm()) == null) { await this.ctx.storage.setAlarm(Date.now() + SWEEP_EVERY_MS); bump(this.env, 'tellingen', 'alarmsSet'); }
     return { ok: r.ok };

@@ -33,7 +33,7 @@ async function start(extra) {
 if (process.env.E18_SKIP_WORKER === '1') why = 'E18_SKIP_WORKER=1';
 else {
   try {
-    W = await start();
+    W = await start({ BENCH: { type: 'plain_text', value: '1' } }); // BENCH: call counters (/__bench), read by the counts test
     const u = await W.url;
     httpBase = u.origin;
     wsBase = u.origin.replace(/^http/, 'ws');
@@ -217,9 +217,12 @@ test('worker: page routes of the own domain (VE8): / and /k to /live/, the short
 });
 
 // PLAN v3 DM5 in workerd: five classes of five teams each add their counts to the one counts object just before their wipe
-// ("Nu wissen"); the export shows the cell only with the export key, and only from 5 lessons. A practice class (test key) is
-// never counted.
-test('worker: anonymous counts object (DM5): one contribution per class at the wipe, export from 5 lessons', { skip }, async () => {
+// ("Nu wissen"); the export needs the export key. The cells of this week stay hidden, also from 5 lessons on: only closed weeks
+// are exported (compliancetoets v3, no differencing). That the contributions arrived shows in the call counters (BENCH); the
+// export of a closed week from 5 lessons is tested in tellingen.test.mjs with a clock. A practice class (test key) is never counted.
+test('worker: anonymous counts object (DM5): one contribution per class at the wipe, open week not exported', { skip }, async () => {
+  const bench = async () => (await (await fetch(httpBase + '/__bench')).json()).tellingen || {};
+  const added0 = (await bench()).added || 0;
   const exp = async (key) => fetch(httpBase + '/api/export', { headers: key ? { 'X-Exportsleutel': key } : {} });
   assert.equal((await exp()).status, 403);
   assert.equal((await exp('nee-dat-is-hem-niet-1234')).status, 403);
@@ -242,16 +245,12 @@ test('worker: anonymous counts object (DM5): one contribution per class at the w
     await T.closed;
     for (const p of ps) p.close();
   }
-  for (let i = 0; i < 4; i++) await lesson(i);
-  let e = await (await exp(EXPORT)).json();
-  assert.equal(e.lesWeek.length, before, 'four lessons: the cell stays hidden');
-  await lesson(4);
-  e = await (await exp(EXPORT)).json();
-  const cell = e.lesWeek.find((c) => c.les === 'maandbudget' && c.vorm === 'klasdoel');
-  assert.ok(cell, JSON.stringify(e));
-  assert.ok(cell.lessen >= 5);
-  const q = e.vraagWeek.find((c) => c.vraag === 'erin-eruit/vast');
-  assert.ok(q && q.keuzes.b >= 25, JSON.stringify(e.vraagWeek));
+  for (let i = 0; i < 5; i++) await lesson(i);
+  const e = await (await exp(EXPORT)).json();
+  assert.equal(e.alleenGeslotenWeken, true);
+  assert.equal(e.lesWeek.length, before, 'five lessons in this week: hidden while the week is open');
+  assert.equal(e.vraagWeek.length, start.vraagWeek.length);
+  assert.equal(((await bench()).added || 0) - added0, 5, 'five contributions stored in the counts object');
   const all = JSON.stringify(e);
   assert.ok(!/Tel\dTeam/.test(all), 'no team id in the counts');
 });

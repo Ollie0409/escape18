@@ -26,14 +26,14 @@
 <li><strong>Eén domein</strong> voor de pagina's, de lessen en de verbinding: <strong>[domein, in te vullen bij de deploy]</strong>. De netwerktest toont het precieze domein.</li>
 <li>Alleen <strong>HTTPS op poort 443</strong>. Geen andere poorten.</li>
 <li><strong>WebSocket</strong> (wss) over datzelfde domein. Lukt dat niet, dan valt de pagina vanzelf terug op gewone korte HTTPS-verzoeken. Dat is iets trager, maar de les werkt.</li>
-<li>Geen CDN, geen statistieken, geen externe scripts of lettertypen, en geen Google in de live-modus.</li>
+<li>Geen ander CDN, geen statistieken, geen externe scripts of lettertypen, en geen Google in de live-modus.</li>
 <li>De gewone website van Escape 18 staat op GitHub Pages. Leerlingen die meedoen met de QR-code of de korte link, hebben die niet nodig.</li>
 </ul>
 
 <h2 id="techniek">Techniek</h2>
 <ul>
 <li>Cloudflare Workers en Durable Objects, met opslag in de EU (jurisdictie EU). Logs van de Worker en Logpush staan uit.</li>
-<li>Geen accounts, geen cookies, geen apps. Alleen sessieopslag van het tabblad, die weg is als het tabblad sluit.</li>
+<li>Geen accounts, geen cookies, geen apps. De live-modus gebruikt alleen sessieopslag van het tabblad. De les zelf bewaart haar voortgang ook in de browser; daarvan gaat niets naar ons.</li>
 <li>Werkt in de browser van een laptop of Chromebook, ook in gastmodus op een beheerde Chromebook. Een telefoon kan ook, als de school dat toestaat.</li>
 <li>Open de live-modus op de computer aan het bord, niet in de browser van het digibord zelf.</li>
 </ul>

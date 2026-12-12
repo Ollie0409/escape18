@@ -18,9 +18,9 @@
 <h2 id="tijdens">Wat we tijdens de les gebruiken</h2>
 <ul>
 <li>Een klascode. Die maken wij. Er staat geen school of klas in.</li>
-<li>Teamnamen uit een vaste lijst, zoals "De Toeslagtijgers". Leerlingen kunnen nergens zelf tekst typen.</li>
-<li>Wat elk team in de les doet: welke kamer open is, welk antwoord het team kiest, hoe vaak het een vraag probeert, of het een hint gebruikt en hoeveel punten het heeft. Van het antwoord bewaren we per vraag alleen de eerste keuze, als code van de optie (bijvoorbeeld "b"), nooit getypte tekst. Hoe lang een team over een vraag doet, sturen we niet mee.</li>
-<li>Een willekeurige code op het apparaat van het team. Daarmee kan het team verder na herladen. Die code is weg als het tabblad sluit.</li>
+<li>Teamnamen uit een vaste lijst, zoals "De Tegoedtijgers". Leerlingen kunnen nergens zelf tekst typen.</li>
+<li>Wat elk team in de les doet: welke kamer open is, welk antwoord het team kiest, hoe vaak het een vraag probeert, of het een hint gebruikt en hoeveel punten het heeft. Is het team klaar, dan ook hoe lang het over de hele les deed. Van het antwoord bewaren we per vraag alleen de eerste keuze, als code van de optie (bijvoorbeeld "b"), nooit getypte tekst. Hoe lang een team over een vraag doet, sturen we niet mee.</li>
+<li>Een willekeurige code op het apparaat van het team. Daarmee kan het team verder na herladen. In hetzelfde tabblad staan ook de eigen punten en antwoorden die nog niet bij ons zijn aangekomen. Dat is allemaal weg als het tabblad sluit, en na het einde wist de pagina het zelf.</li>
 <li>Op het apparaat van de docent: de gekozen instellingen, een docentsleutel en een herstelcode. Met die sleutel kan alleen de docent de les bedienen. Ook die zijn weg als het tabblad sluit.</li>
 </ul>
 
@@ -49,7 +49,7 @@
 <p>Wij vragen en bewaren geen namen of andere gegevens waarmee wij een leerling kunnen herkennen. Dus ook geen e-mailadressen, IP-adressen, gegevens over het apparaat, de plek waar iemand is of tekst die iemand typt.</p>
 
 <h2 id="misbruik">Misbruik voorkomen</h2>
-<p>Cloudflare telt kort hoe vaak één IP-adres een nieuwe les start. Zo kan niemand heel veel lessen tegelijk starten. Wij zien en bewaren die adressen niet.</p>
+<p>Cloudflare telt kort hoe vaak één IP-adres een nieuwe les start of een verkeerde code gebruikt. Zo kan niemand heel veel lessen tegelijk starten of codes raden. Wij zien en bewaren die adressen niet.</p>
 
 <h2 id="niet-in-de-hand">Wat we niet zelf in de hand hebben</h2>
 <p>Om een verbinding te maken, ziet Cloudflare het IP-adres van elk apparaat. GitHub ziet het IP-adres van wie de gewone website opent. Wij slaan die adressen niet op. Cloudflare houdt voor de rekening een technisch nummer van elke les bij, ook buiten de EU. Dat nummer is willekeurig. Het zegt niets over de school, de klas of een leerling.</p>
@@ -68,8 +68,8 @@
 <tr><td>Klascode, les, spelvorm, instellingen, of het tellen aanstaat, start, eind en pauzes</td><td>Klasobject bij Cloudflare, opgeslagen in de EU</td><td>10 minuten na het einde, meteen bij "Nu wissen", anders na 12 uur</td></tr>
 <tr><td>Docentsleutel en herstelcode (alleen een hash)</td><td>Klasobject</td><td>Idem</td></tr>
 <tr><td>Teamnamen uit de lijst en een willekeurige teamcode</td><td>Klasobject</td><td>Idem</td></tr>
-<tr><td>Per team: kamer, punten, per vraag de punten (30, 15 of 0) en de eerste keuze als code van de optie, hints, pogingen</td><td>Klasobject</td><td>Idem</td></tr>
-<tr><td>Teamcode van het eigen team</td><td>Sessieopslag van het tabblad op het teamapparaat</td><td>Tot het tabblad sluit; na het einde wist de pagina het zelf</td></tr>
+<tr><td>Per team: kamer, punten, per vraag de punten (30, 15 of 0) en de eerste keuze als code van de optie, hints, pogingen, of het team klaar is en hoe lang het over de les deed, wanneer het meedeed, hoe vaak de verbinding opnieuw begon</td><td>Klasobject</td><td>Idem</td></tr>
+<tr><td>Teamcode, eigen punten, antwoorden die nog niet zijn aangekomen en, zonder verbinding, de resultaatcode</td><td>Sessieopslag van het tabblad op het teamapparaat</td><td>Tot het tabblad sluit; na het einde wist de pagina het zelf</td></tr>
 <tr><td>Instellingen, docentsleutel en herstelcode</td><td>Sessieopslag van het tabblad op het docentapparaat</td><td>Tot het tabblad sluit</td></tr>
 <tr><td>Eindstand voor de nabespreking</td><td>Geheugen van het docenttabblad</td><td>Tot het tabblad sluit</td></tr>
 <tr><td>Bordroute</td><td>Geheugen van de browser aan het bord</td><td>Tot de pagina sluit</td></tr>
@@ -91,6 +91,7 @@
 <li>Cloudflare verwerkt de gegevens voor Escape 18 (verwerker).</li>
 <li>De school kiest alleen of een docent de live-modus gebruikt en levert geen gegevens aan.</li>
 <li>Grondslag: gerechtvaardigd belang. De docent kan de klas samen laten spelen en de les nabespreken. Omdat de leerlingen minderjarig zijn, houden we zo weinig mogelijk bij en wissen we kort na de les.</li>
+<li>Doorgifte buiten de EER: de opslag staat in de EU, maar het verkeer kan via een datacenter van Cloudflare buiten de EER lopen. Cloudflare is een Amerikaans bedrijf. De basis daarvoor moet uit de voorwaarden van Cloudflare blijken (nog te controleren).</li>
 </ul>
 
 <h2 id="juristvragen">Juristvragen: poort vóór openbaar gebruik</h2>

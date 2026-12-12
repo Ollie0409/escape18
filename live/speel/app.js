@@ -442,9 +442,27 @@
   });
 
   // ---------- transport (core/transport.js: connect() -> {on, send, close, clockOffset, status}) ----------
+  // PLAN v3 6.2 and DM1 (compliancetoets v3): only the fields the relay may keep leave this device. The lesson's raw events
+  // carry more (seconds per question, the check items); protocol.js cleanEvent keeps only the allowed fields, exactly as the
+  // relay does, so "Hoe lang een team over een vraag doet, sturen we niet mee" holds on the wire too. In a wedstrijd the relay
+  // keeps no check scores and no 1 to 5 ratings, so those events are not sent at all. The own points (track) use the raw events.
+  function wireEvents(batch) {
+    var Proto = window.E18P_Protocol; // transport.js needs it too, so it is always there when a connection exists
+    if (!Proto || typeof Proto.cleanEvent !== 'function') return [];
+    var out = [];
+    for (var i = 0; i < batch.length; i++) {
+      var e = Proto.cleanEvent(batch[i]);
+      if (!e) continue;
+      if (P.contest && (e.type === 'check' || e.type === 'pupil_feedback')) continue;
+      out.push(e);
+    }
+    return out;
+  }
   function sendEvents(batch) {
     var c = P.conn;
     if (!c || typeof c.send !== 'function' || P.wiped) return; // LE4: after the wipe nothing is sent (or queued in storage)
+    batch = wireEvents(batch);
+    if (!batch.length) return;
     // Chunk so a frame stays well under 64 KB. The transport adds seq, queues and resends until acked.
     for (var i = 0; i < batch.length; i += 40) {
       try { c.send({ t: 'events', batch: batch.slice(i, i + 40) }); } catch (e) { /* transport keeps the queue */ }
