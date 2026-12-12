@@ -1,5 +1,10 @@
 /* Origin: platform/core/relay-core.js on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main; `git diff f2da35f:platform/core/relay-core.js HEAD:live/core/relay-core.js` shows the live changes. */
 /* Escape 18 platform: pure relay state machine (SPEC "relay-core API"). No I/O, no timers, no logging of frames.
+   Live mode F1 (PLAN v3 DO16, VE2, VE3, DM2, DO8, S2, S8): the class keeps only hashes of the teacher key and the recovery
+   code; a lost teacher tab takes over with recover(); after the start the class is locked and new teams wait until the
+   teacher admits them; 20 teams by default (30 at most); wipe() for "Nu wissen"; tick() for the alarm (hard stop 30 s after
+   the timer reaches 0, wipe 10 minutes after the end, 12 hours at most); per-class and per-team revisions (metaRev, teamRev)
+   and partial dumps (dumpMeta, dumpTeam, loadClass) so a host can store the class meta and each team in its own row.
    Used by relay/worker.js (Durable Object), relay/dev-server.mjs and the local transport (core/transport.js).
    Every output is {to, code, msg[, close]}: to = a conn id | 'teacher' | 'pupils' | 'all' (within class `code`);
    core.conns(code, to) resolves it to conn ids. close: true means the host should close those sockets after sending. */
@@ -60,12 +65,26 @@
     var known = opts.known || function () { return true; };
     // Lessons that may run as a wedstrijd (catalog flag wedstrijd: true). Default: none.
     var wedstrijdOk = opts.wedstrijd || function () { return false; };
-    var classes = {};   // code -> {cls, key, teams:{id:TeamState}, order:[ids], seqs:{id:{h, s}}, endedAt, counter, rev}
+    var secret = opts.secret || ''; // for class codes made here (local host); the Durable Object host passes its own code
+    var endedTtl = opts.endedTtlMs > 0 ? opts.endedTtlMs : P.ENDED_TTL_MS;
+    // code -> {cls, keyHash, recHash, recTry:{fails, until}, teams:{id:TeamState}, order:[ids], seqs:{id:{h, s}}, endedAt, counter,
+    //          waiting:[team ids], refused, rev, mrev, trev:{id: n}}
+    var classes = {};
     var conns = {};     // conn -> {code, role, team, hello}
     var connN = 0;
 
     function out(to, code, msg) { return { to: to, code: code, msg: msg }; }
-    function teamMsg(C, id) { return out('teacher', C.cls.code, { t: 'team', team: clone(C.teams[id]) }); }
+    // A team as the teacher sees it: a team on the fallback (short HTTP requests) is online for a while after each request.
+    function teamView(T) {
+      var v = clone(T);
+      if (!v.online && typeof T.httpAt === 'number' && now() - T.httpAt < P.HTTP_ONLINE_MS) v.online = true;
+      delete v.httpAt;
+      return v;
+    }
+    function teamMsg(C, id) { return out('teacher', C.cls.code, { t: 'team', team: teamView(C.teams[id]) }); }
+    // Changes that a host must store: class level (meta row) or one team (its own row).
+    function markMeta(C) { C.rev++; C.mrev = (C.mrev || 0) + 1; }
+    function markTeam(C, id) { C.rev++; C.trev[id] = (C.trev[id] || 0) + 1; }
 
     function createClass(args) {
       args = args || {};
@@ -75,23 +94,53 @@
       if (P.MODES.indexOf(mode) < 0) throw new Error('mode');
       if (mode === 'wedstrijd' && !wedstrijdOk(lesson)) throw new Error('wedstrijd');
       var code;
-      // Optional fixed code (Durable Object host: the Worker picks the code first, because the code names the object).
-      // Without args.code nothing changes. A given code must be a valid, unused platform code.
+      // Optional fixed code (Durable Object host: the Worker picks the code first, because the code names the object, and checks
+      // the check characters with its secret). A given code must have the class code format and be unused.
       if (args.code !== undefined) {
         code = P.normCode(args.code);
         if (!P.isClassCode(code) || classes[code]) throw new Error('code');
       } else {
-        do code = P.newClassCode(rand); while (classes[code]);
+        do code = P.newClassCode(secret, rand); while (classes[code]);
       }
       var t = now();
       var minutes = clampMin(args.minutes);
+      var key = P.newKey(rand), recovery = P.newRecoveryCode(rand);
       var C = {
         // Research logging is always off in wedstrijdmodus: competition changes the measuring situation.
-        cls: { code: code, lesson: lesson, mode: mode, minutes: minutes, research: mode === 'les' && args.research === true, state: 'lobby', timer: { running: false, endsAt: null, leftMs: minutes * 60000 }, createdAt: t, expiresAt: t + P.HARD_TTL_MS },
-        key: P.newKey(rand), teams: {}, order: [], seqs: {}, endedAt: null, counter: 0, rev: 1
+        cls: { code: code, lesson: lesson, mode: mode, minutes: minutes, research: mode === 'les' && args.research === true, state: 'lobby', timer: { running: false, endsAt: null, leftMs: minutes * 60000 }, createdAt: t, expiresAt: t + P.HARD_TTL_MS,
+          locked: false, maxTeams: P.MAX_TEAMS },
+        // Only hashes: the key and the recovery code go to the teacher device once and are never stored here.
+        keyHash: P.hashKey(key), recHash: P.hashKey(recovery), recTry: { fails: 0, until: 0 },
+        teams: {}, order: [], seqs: {}, endedAt: null, counter: 0, waiting: [], refused: 0, rev: 1, mrev: 1, trev: {}
       };
       classes[code] = C;
-      return { code: code, key: C.key, expiresAt: C.cls.expiresAt };
+      return { code: code, key: key, recovery: recovery, expiresAt: C.cls.expiresAt };
+    }
+
+    // DO16: take over a lesson from another device with the recovery code. A new teacher key replaces the old one; every open
+    // teacher connection is closed ('taken'). After P.RECOVERY_TRIES wrong codes, taking over is closed for P.RECOVERY_LOCK_MS
+    // (a time in the class state, no timer). Returns {ok, key, outs} or {ok: false, err: 'no-class' | 'herstel' | 'dicht', left, until}.
+    function recover(code, recovery) {
+      code = P.normCode(code);
+      var C = classes[code], t = now();
+      if (!C) return { ok: false, err: 'no-class' };
+      var R = C.recTry || (C.recTry = { fails: 0, until: 0 });
+      if (R.until > t) return { ok: false, err: 'dicht', until: R.until };
+      var given = P.normCode(recovery);
+      if (!P.checkRecoveryCode(given) || !P.sameHash(P.hashKey(given), C.recHash)) {
+        R.fails++;
+        if (R.fails >= P.RECOVERY_TRIES) { R.fails = 0; R.until = t + P.RECOVERY_LOCK_MS; }
+        markMeta(C);
+        return R.until > t ? { ok: false, err: 'dicht', until: R.until } : { ok: false, err: 'herstel', left: P.RECOVERY_TRIES - R.fails };
+      }
+      var key = P.newKey(rand);
+      C.keyHash = P.hashKey(key);
+      C.recTry = { fails: 0, until: 0 };
+      markMeta(C);
+      var o = out('teacher', code, { t: 'error', code: 'taken' });
+      o.close = true;
+      var outs = Object.keys(conns).some(function (k) { return conns[k].code === code && conns[k].role === 'teacher'; }) ? [o] : [];
+      return { ok: true, key: key, outs: outs };
     }
 
     function connect(code, o) {
@@ -99,21 +148,35 @@
       code = P.normCode(code);
       var C = classes[code];
       if (!C) return { ok: false, err: 'no-class', conn: null };
-      if (o.role === 'teacher') { if (typeof o.key !== 'string' || o.key !== C.key) return { ok: false, err: 'key', conn: null }; }
+      if (o.role === 'teacher') { if (!keyOk(C, o)) return { ok: false, err: 'key', conn: null }; }
       else if (o.role === 'pupil') { if (!P.TEAM_RE.test(String(o.team || ''))) return { ok: false, err: 'team', conn: null }; }
       else return { ok: false, err: 'role', conn: null };
       var conn = 'c' + (++connN);
-      conns[conn] = { code: code, role: o.role, team: o.role === 'pupil' ? o.team : null, hello: false };
-      // Optional resume (Durable Object host waking from hibernation): the socket already said hello to an earlier instance,
+      // transient: one short HTTP request of the fallback (VE5). It never marks a team online or offline; the request time does.
+      conns[conn] = { code: code, role: o.role, team: o.role === 'pupil' ? o.team : null, hello: false, transient: o.transient === true, waiting: false };
+      // Optional resume (Durable Object host waking from hibernation, or a fallback request): the client already said hello,
       // so mark it greeted again without a new welcome/snapshot. A pupil whose team is unknown stays un-greeted (resumed: false).
       var resumed = false;
       if (o.resume === true) {
         if (o.role === 'teacher') resumed = true;
-        else if (C.teams[o.team]) { resumed = true; C.teams[o.team].online = true; }
+        else if (C.teams[o.team]) {
+          resumed = true;
+          if (o.transient === true) C.teams[o.team].httpAt = now(); else C.teams[o.team].online = true;
+        }
         conns[conn].hello = resumed;
       }
-      return { ok: true, err: null, conn: conn, resumed: resumed };
+      // A socket that was waiting for admission before a wake-up waits again (admit() then sends it the welcome).
+      if (o.role === 'pupil' && !resumed && o.waiting === true && C.waiting.indexOf(o.team) >= 0) conns[conn].waiting = true;
+      return { ok: true, err: null, conn: conn, resumed: resumed, keyHash: o.role === 'teacher' ? C.keyHash : null };
     }
+    function keyOk(C, o) {
+      if (typeof o.key === 'string' && P.KEY_RE.test(o.key)) return P.sameHash(P.hashKey(o.key), C.keyHash);
+      // A host that rebuilds a teacher connection after hibernation passes the hash it stored in the socket attachment.
+      if (typeof o.keyHash === 'string') return P.sameHash(o.keyHash, C.keyHash);
+      return false;
+    }
+    // Forget a connection without any side effect (the end of one fallback request).
+    function drop(conn) { delete conns[conn]; }
 
     function teamConnCount(code, team) {
       var n = 0; for (var k in conns) if (conns[k].code === code && conns[k].team === team && conns[k].hello) n++; return n;
@@ -183,29 +246,52 @@
       if (!isWedstrijd(C) || C.cls.state !== 'lobby' || P.teamName(i) === null) return bad;
       if (T.name === i) return [out(conn, code, { t: 'name', i: i, label: T.label, left: renamesLeft(T) })];
       if (takenNames(C).indexOf(i) >= 0 || renamesLeft(T) <= 0) return bad;
-      setName(T, i); T.renames = (T.renames || 0) + 1; C.rev++;
+      setName(T, i); T.renames = (T.renames || 0) + 1; markTeam(C, T.team);
       return [out(conn, code, { t: 'name', i: i, label: T.label, left: renamesLeft(T) }), teamMsg(C, T.team), out('pupils', code, { t: 'names', taken: takenNames(C) })];
+    }
+
+    function addTeam(C, id, t) {
+      var T = C.teams[id] = newTeam(id, ++C.counter, t); C.order.push(id); C.seqs[id] = { h: 0, s: [] };
+      if (isWedstrijd(C)) { var free = firstFreeName(C); if (free != null) setName(T, free); }
+      markTeam(C, id);
+      return T;
+    }
+    function waitingMsg(C) { return out('teacher', C.cls.code, { t: 'waiting', n: C.waiting.length, teams: C.waiting.slice() }); }
+    function welcome(conn, c, C, T, isNew) {
+      var res = [], t = now(), code = C.cls.code;
+      c.hello = true; c.waiting = false; T.lastSeen = t;
+      if (c.transient) { T.httpAt = t; if (isNew) T.online = false; } else T.online = true;
+      var w = { t: 'welcome', team: T.team, n: T.n, label: T.label, colour: T.colour, lesson: C.cls.lesson, mode: C.cls.mode || 'les', minutes: C.cls.minutes, research: !!C.cls.research, timer: clone(C.cls.timer), state: C.cls.state, now: t };
+      if (isWedstrijd(C)) { w.name = T.name; w.taken = takenNames(C); w.left = renamesLeft(T); w.sc = { qs: clone(T.qs || {}), roomsDone: clone(T.roomsDone || []), finished: T.finished === true, finishedAt: T.finishedAt, lastProgressAt: T.lastProgressAt }; }
+      res.push(out(conn, code, w));
+      res.push(teamMsg(C, T.team));
+      if (isNew && isWedstrijd(C) && C.cls.state === 'lobby') res.push(out('pupils', code, { t: 'names', taken: takenNames(C) }));
+      return res;
     }
 
     function pupilFrame(conn, c, C, m) {
       var res = [], t = now(), code = C.cls.code;
+      if (c.transient && C.teams[c.team]) C.teams[c.team].httpAt = t;
       if (m.t === 'ping') return [out(conn, code, { t: 'pong', now: t })];
+      // DO16: a teacher command on a pupil connection is refused and counted (no class change).
+      if (P.TEACHER_ONLY.indexOf(m.t) >= 0) { C.refused = (C.refused || 0) + 1; return [out(conn, code, { t: 'error', code: 'docent' })]; }
       if (m.t === 'hello') {
         if (C.cls.state === 'ended') return [out(conn, code, { t: 'error', code: 'ended' })];
         var T = C.teams[c.team], isNew = false;
         if (!T) {
-          if (C.order.length >= P.MAX_TEAMS) return [out(conn, code, { t: 'error', code: 'full' })];
-          T = C.teams[c.team] = newTeam(c.team, ++C.counter, t); C.order.push(c.team); C.seqs[c.team] = { h: 0, s: [] };
-          if (isWedstrijd(C)) { var free = firstFreeName(C); if (free != null) setName(T, free); }
-          C.rev++; isNew = true;
+          if (C.order.length >= (C.cls.maxTeams || P.MAX_TEAMS)) return [out(conn, code, { t: 'error', code: 'full' })];
+          // VE2: after the start (or once the teacher locked the class) a new team waits until the teacher admits it.
+          if (C.cls.locked) {
+            c.waiting = true;
+            if (C.waiting.indexOf(c.team) < 0) {
+              if (C.waiting.length >= P.MAX_TEAMS_UP) return [out(conn, code, { t: 'error', code: 'full' })];
+              C.waiting.push(c.team); markMeta(C);
+            }
+            return [out(conn, code, { t: 'wait' }), waitingMsg(C)];
+          }
+          T = addTeam(C, c.team, t); isNew = true;
         }
-        c.hello = true; T.online = true; T.lastSeen = t;
-        var w = { t: 'welcome', team: T.team, n: T.n, label: T.label, colour: T.colour, lesson: C.cls.lesson, mode: C.cls.mode || 'les', minutes: C.cls.minutes, research: !!C.cls.research, timer: clone(C.cls.timer), state: C.cls.state, now: t };
-        if (isWedstrijd(C)) { w.name = T.name; w.taken = takenNames(C); w.left = renamesLeft(T); w.sc = { qs: clone(T.qs || {}), roomsDone: clone(T.roomsDone || []), finished: T.finished === true, finishedAt: T.finishedAt, lastProgressAt: T.lastProgressAt }; }
-        res.push(out(conn, code, w));
-        res.push(teamMsg(C, c.team));
-        if (isNew && isWedstrijd(C) && C.cls.state === 'lobby') res.push(out('pupils', code, { t: 'names', taken: takenNames(C) }));
-        return res;
+        return welcome(conn, c, C, T, isNew);
       }
       if (!c.hello) return [];
       var T2 = C.teams[c.team];
@@ -217,13 +303,13 @@
         if (typeof seq !== 'number' || Math.floor(seq) !== seq || seq < 1 || seq > 1e15) return [out(conn, code, { t: 'error', code: 'bad-frame' })];
         var seen = C.seqs[c.team] = seqState(C.seqs[c.team]);
         if (seqSeen(seen, seq)) return [out(conn, code, { t: 'ack', seq: seq })];
-        seqAdd(seen, seq); C.rev++; // the dedup state is part of the stored class, so a new seq always changes it
+        seqAdd(seen, seq); markTeam(C, c.team); // the dedup state is stored with the team, so a new seq always changes it
         var batch = Array.isArray(m.batch) ? m.batch.slice(0, P.MAX_BATCH) : [];
         var product = 'escape18-' + C.cls.lesson, changed = false;
         for (var i = 0; i < batch.length; i++) {
           var ev = P.cleanEvent(batch[i]);
           if (!ev || ev.product !== product) continue;
-          if (ev['class'] !== 'GEEN' && ev['class'] !== code) continue; // stale queue from another class
+          if (ev['class'] !== 'GEEN' && ev['class'] !== code && ev['class'] !== P.lessonCode(code)) continue; // stale queue from another class
           if (applyEvent(C, T2, ev, t)) changed = true;
         }
         res.push(out(conn, code, { t: 'ack', seq: seq }));
@@ -257,37 +343,121 @@
       if (m.t === 'ping') return [out(conn, code, { t: 'pong', now: t })];
       if (m.t === 'hello') {
         c.hello = true;
-        return [out(conn, code, { t: 'snapshot', cls: clone(C.cls), teams: C.order.map(function (id) { return clone(C.teams[id]); }), now: t })];
+        return [snapshot(conn, C)];
       }
       if (!c.hello) return [];
       if (m.t === 'timer') {
         // No timer changes once the lesson has ended.
         if (C.cls.state === 'ended' || P.TIMER_ACTIONS.indexOf(m.action) < 0 || !setTimer(C, m)) return [];
-        C.rev++;
+        markMeta(C);
         return [out('all', code, { t: 'timer', timer: clone(C.cls.timer), now: t })];
       }
       if (m.t === 'state') {
         if (P.STATES.indexOf(m.state) < 0 || C.cls.state === 'ended' || m.state === C.cls.state) return [];
-        C.cls.state = m.state; C.rev++;
-        var res = [];
-        if (m.state === 'ended') {
-          C.endedAt = t;
-          if (C.cls.timer.running) { C.cls.timer = { running: false, endsAt: null, leftMs: Math.max(0, C.cls.timer.endsAt - t) }; res.push(out('all', code, { t: 'timer', timer: clone(C.cls.timer), now: t })); }
-        }
-        res.unshift(out('all', code, { t: 'state', state: m.state }));
-        return res;
+        return setState(C, m.state);
       }
+      if (m.t === 'lock') {
+        var on = m.on === true;
+        if (C.cls.state === 'ended' || C.cls.locked === on) return [];
+        C.cls.locked = on; markMeta(C);
+        return [out('teacher', code, { t: 'lock', locked: on })];
+      }
+      if (m.t === 'teams') {
+        var max = Math.round(Number(m.max));
+        if (!isFinite(max) || max < P.MAX_TEAMS || max > P.MAX_TEAMS_UP || max === C.cls.maxTeams) return [];
+        C.cls.maxTeams = max; markMeta(C);
+        return [out('teacher', code, { t: 'teams', max: max })];
+      }
+      if (m.t === 'admit') return admit(C, m);
       if (m.t === 'lesson') {
         if (C.cls.state !== 'lobby' || !P.SLUG_RE.test(String(m.slug || '')) || !known(String(m.slug))) return [];
         if (isWedstrijd(C) && !wedstrijdOk(String(m.slug))) return []; // a wedstrijd class only switches to another wedstrijd lesson
-        C.cls.lesson = m.slug; C.rev++;
+        C.cls.lesson = m.slug; markMeta(C);
         if (m.minutes !== undefined) {
           C.cls.minutes = clampMin(m.minutes);
           if (!C.cls.timer.running) C.cls.timer = { running: false, endsAt: null, leftMs: C.cls.minutes * 60000 };
         }
         return [out('all', code, { t: 'lesson', slug: C.cls.lesson, minutes: C.cls.minutes })];
       }
+      if (m.t === 'wipe') return wipe(code);
       return [];
+    }
+
+    function snapshot(conn, C) {
+      return out(conn, C.cls.code, { t: 'snapshot', cls: clone(C.cls), teams: C.order.map(function (id) { return teamView(C.teams[id]); }), waiting: C.waiting.slice(), now: now() });
+    }
+    // State change by the teacher or by the alarm (hard stop). The start locks the class (VE2).
+    function setState(C, state) {
+      var code = C.cls.code, t = now(), res = [];
+      C.cls.state = state;
+      if (state === 'running') C.cls.locked = true;
+      markMeta(C);
+      if (state === 'ended') {
+        C.endedAt = t;
+        if (C.cls.timer.running) { C.cls.timer = { running: false, endsAt: null, leftMs: Math.max(0, C.cls.timer.endsAt - t) }; res.push(out('all', code, { t: 'timer', timer: clone(C.cls.timer), now: t })); }
+      }
+      res.unshift(out('all', code, { t: 'state', state: state }));
+      return res;
+    }
+    // VE2: {t:'admit', team} or {t:'admit', all: true}. The team is created at once; a waiting connection gets its welcome.
+    function admit(C, m) {
+      var code = C.cls.code, t = now(), res = [];
+      var ids = m.all === true ? C.waiting.slice() : (typeof m.team === 'string' && C.waiting.indexOf(m.team) >= 0 ? [m.team] : []);
+      if (!ids.length || C.cls.state === 'ended') return [];
+      ids.forEach(function (id) {
+        C.waiting = C.waiting.filter(function (x) { return x !== id; });
+        if (C.teams[id] || C.order.length >= (C.cls.maxTeams || P.MAX_TEAMS)) return;
+        var T = addTeam(C, id, t);
+        var first = true;
+        Object.keys(conns).forEach(function (k) {
+          var c = conns[k];
+          if (c.code === code && c.role === 'pupil' && c.team === id && c.waiting) { res = res.concat(welcome(k, c, C, T, first)); first = false; }
+        });
+        if (first) res.push(teamMsg(C, id));
+      });
+      markMeta(C);
+      res.push(waitingMsg(C));
+      return res;
+    }
+    // DM2: "Nu wissen", and the alarm 10 minutes after the end (or after 12 hours). Every connection gets 'gone' and is closed.
+    function wipe(code) {
+      code = P.normCode(code);
+      if (!classes[code]) return [];
+      var o = out('all', code, { t: 'error', code: 'gone' });
+      o.close = true;
+      var res = Object.keys(conns).some(function (k) { return conns[k].code === code; }) ? [o] : [];
+      resolveDelete(code);
+      return res;
+    }
+    // What a fallback request gets besides the answers to its own frames (VE5): pupils the class state, the teacher a snapshot.
+    function stand(conn) {
+      var c = conns[conn];
+      if (!c || !c.hello) return [];
+      var C = classes[c.code];
+      if (!C) return [];
+      if (c.role === 'teacher') return [snapshot(conn, C)];
+      var code = C.cls.code, t = now(), res = [out(conn, code, { t: 'state', state: C.cls.state }), out(conn, code, { t: 'timer', timer: clone(C.cls.timer), now: t }),
+        out(conn, code, { t: 'lesson', slug: C.cls.lesson, minutes: C.cls.minutes })];
+      if (isWedstrijd(C) && C.cls.state === 'lobby') res.push(out(conn, code, { t: 'names', taken: takenNames(C) }));
+      return res;
+    }
+    // When the alarm must run next for this class: hard stop (timer at 0 plus P.STOP_GRACE_MS), wipe after the end, hard TTL.
+    function deadline(code) {
+      var C = classes[P.normCode(code)];
+      if (!C) return null;
+      var d = C.cls.expiresAt;
+      if (C.endedAt != null) d = Math.min(d, C.endedAt + endedTtl);
+      else if (C.cls.state === 'running' && C.cls.timer.running && typeof C.cls.timer.endsAt === 'number') d = Math.min(d, C.cls.timer.endsAt + P.STOP_GRACE_MS);
+      return d;
+    }
+    // The alarm (S2): stops lessons whose time ran out, then wipes classes that are due (sweep).
+    function tick() {
+      var res = [], t = now();
+      Object.keys(classes).forEach(function (code) {
+        var C = classes[code];
+        if (C.cls.state === 'running' && C.cls.timer.running && typeof C.cls.timer.endsAt === 'number' && t >= C.cls.timer.endsAt + P.STOP_GRACE_MS) res = res.concat(setState(C, 'ended'));
+      });
+      return res.concat(sweep());
     }
 
     function receive(conn, frame) {
@@ -317,9 +487,9 @@
       var res = [], t = now();
       Object.keys(classes).forEach(function (code) {
         var C = classes[code];
-        var gone = t >= C.cls.expiresAt || (C.endedAt != null && t - C.endedAt >= P.ENDED_TTL_MS);
+        var gone = t >= C.cls.expiresAt || (C.endedAt != null && t - C.endedAt >= endedTtl);
         if (!gone) return;
-        var o = out('all', code, { t: 'error', code: C.cls.state === 'ended' ? 'ended' : 'no-class' });
+        var o = out('all', code, { t: 'error', code: 'gone' });
         o.close = true;
         if (conns && Object.keys(conns).some(function (k) { return conns[k].code === code; })) res.push(o);
         resolveDelete(code);
@@ -353,38 +523,85 @@
       return { cls: clone(C.cls), teams: C.order.map(function (id) { return clone(C.teams[id]); }) };
     }
 
-    // Persistence for a Durable Object or a reloading local host: plain JSON, conns are not kept.
+    function fixClass(C) {
+      if (!C.cls.mode) C.cls.mode = 'les';
+      if (typeof C.cls.locked !== 'boolean') C.cls.locked = false;
+      if (typeof C.cls.maxTeams !== 'number') C.cls.maxTeams = P.MAX_TEAMS;
+      if (typeof C.rev !== 'number') C.rev = 1;
+      if (typeof C.mrev !== 'number') C.mrev = 1;
+      if (!C.trev) C.trev = {};
+      if (!C.seqs) C.seqs = {};
+      if (!Array.isArray(C.waiting)) C.waiting = [];
+      if (!C.recTry) C.recTry = { fails: 0, until: 0 };
+      C.order.forEach(function (id) { fixTeam(C.teams[id]).online = false; C.seqs[id] = seqState(C.seqs[id]); });
+      return C;
+    }
+    // Persistence for a reloading local host: plain JSON, conns are not kept.
     function dump() { return clone({ v: 1, classes: classes }); }
-    // Partial dumps for hosts that persist per frame (relay/room.js): class level fields, and one team with its seq dedup list.
+    // Partial dumps for hosts that store the class meta and each team in its own row (relay/room.js, S3 and S8).
     function dumpMeta(code) {
       var C = classes[P.normCode(code)];
-      return C ? clone({ cls: C.cls, key: C.key, order: C.order, endedAt: C.endedAt, counter: C.counter }) : null;
+      return C ? clone({ cls: C.cls, keyHash: C.keyHash, recHash: C.recHash, recTry: C.recTry, endedAt: C.endedAt, counter: C.counter, waiting: C.waiting, refused: C.refused || 0, v: C.mrev }) : null;
     }
     function dumpTeam(code, id) {
       var C = classes[P.normCode(code)];
-      return C && C.teams[id] ? clone({ team: C.teams[id], seqs: seqState(C.seqs[id]) }) : null;
+      if (!C || !C.teams[id]) return null;
+      var T = clone(C.teams[id]);
+      delete T.online; delete T.lastSeen; // httpAt stays: a fallback team then still counts as online right after a wake-up
+      return { team: T, seqs: clone(seqState(C.seqs[id])), v: C.trev[id] || 0 };
     }
+    // Rebuild one class from dumpMeta and dumpTeam results (any order). Replaces a class with the same code.
+    function loadClass(meta, teamDumps) {
+      if (!meta || !meta.cls || !P.isClassCode(meta.cls.code)) return false;
+      var code = meta.cls.code, list = (teamDumps || []).filter(function (d) { return d && d.team && P.TEAM_RE.test(d.team.team); });
+      list.sort(function (a, b) { return a.team.n - b.team.n; });
+      var C = { cls: clone(meta.cls), keyHash: meta.keyHash, recHash: meta.recHash, recTry: clone(meta.recTry), endedAt: meta.endedAt == null ? null : meta.endedAt,
+        counter: meta.counter || 0, waiting: clone(meta.waiting) || [], refused: meta.refused || 0, teams: {}, order: [], seqs: {}, rev: 1, mrev: meta.v || 1, trev: {} };
+      list.forEach(function (d) {
+        var T = clone(d.team);
+        T.online = false; T.lastSeen = now(); if (typeof T.httpAt !== 'number') delete T.httpAt;
+        C.teams[T.team] = T; C.order.push(T.team); C.seqs[T.team] = seqState(clone(d.seqs)); C.trev[T.team] = d.v || 0;
+        if (T.n > C.counter) C.counter = T.n;
+      });
+      classes[code] = fixClass(C);
+      return true;
+    }
+    // One team from dumpTeam, when it is newer than what the class holds (a host that finds a newer copy in a socket attachment).
+    function loadTeam(code, d) {
+      var C = classes[P.normCode(code)];
+      if (!C || !d || !d.team || !P.TEAM_RE.test(d.team.team)) return false;
+      var id = d.team.team, old = C.teams[id];
+      if (old && (C.trev[id] || 0) >= (d.v || 0)) return false;
+      var T = clone(d.team);
+      T.online = old ? old.online : false; T.lastSeen = old ? old.lastSeen : now(); if (old && old.httpAt) T.httpAt = old.httpAt;
+      C.teams[id] = fixTeam(T); C.seqs[id] = seqState(clone(d.seqs)); C.trev[id] = d.v || 0;
+      if (!old) { C.order.push(id); C.order.sort(function (a, b) { return C.teams[a].n - C.teams[b].n; }); if (T.n > C.counter) C.counter = T.n; }
+      return true;
+    }
+    function countRefused(code) { var C = classes[P.normCode(code)]; if (C) C.refused = (C.refused || 0) + 1; }
     function load(obj) {
       if (!obj || obj.v !== 1 || !obj.classes) return false;
       classes = clone(obj.classes);
-      Object.keys(classes).forEach(function (code) {
-        var C = classes[code];
-        if (!C.cls.mode) C.cls.mode = 'les';
-        if (typeof C.rev !== 'number') C.rev = 1;
-        if (!C.seqs) C.seqs = {};
-        C.order.forEach(function (id) { fixTeam(C.teams[id]).online = false; C.seqs[id] = seqState(C.seqs[id]); });
-      });
+      Object.keys(classes).forEach(function (code) { fixClass(classes[code]); });
       return true;
     }
-    // Revision of a class: goes up on every change that must be stored (new team, accepted seq, name, timer, state, lesson).
-    // Online flags and lastSeen do not count. Hosts that persist lazily (relay/room.js) compare it with what they stored.
+    // Revisions: rev goes up on every change that must be stored; metaRev on class level changes (state, timer, lesson, lock,
+    // limits, waiting list, recovery tries), teamRev on changes of one team (new team, accepted seq, name). Online flags and
+    // lastSeen do not count. Hosts that persist lazily (relay/room.js) compare them with what they stored.
     function rev(code) { var C = classes[P.normCode(code)]; return C ? C.rev : 0; }
+    function metaRev(code) { var C = classes[P.normCode(code)]; return C ? C.mrev : 0; }
+    function teamRev(code, id) { var C = classes[P.normCode(code)]; return C ? (C.trev[id] || 0) : 0; }
+    function teamIds(code) { var C = classes[P.normCode(code)]; return C ? C.order.slice() : []; }
+    function seqsOf(code, id) { var C = classes[P.normCode(code)]; return C && C.seqs[id] ? clone(seqState(C.seqs[id])) : null; }
 
     return {
-      createClass: createClass, connect: connect, receive: receive, disconnect: disconnect, sweep: sweep, exportClass: exportClass,
+      createClass: createClass, connect: connect, receive: receive, disconnect: disconnect, drop: drop, sweep: sweep, tick: tick, wipe: wipe,
+      recover: recover, stand: stand, deadline: deadline, exportClass: exportClass,
       conns: conns_, classOf: function (conn) { return conns[conn] ? conns[conn].code : null; },
       roleOf: function (conn) { return conns[conn] ? conns[conn].role : null; },
-      hasClass: function (code) { return !!classes[P.normCode(code)]; }, dump: dump, dumpMeta: dumpMeta, dumpTeam: dumpTeam, load: load, rev: rev
+      teamOf: function (conn) { return conns[conn] ? conns[conn].team : null; },
+      hasClass: function (code) { return !!classes[P.normCode(code)]; }, dump: dump, dumpMeta: dumpMeta, dumpTeam: dumpTeam, load: load, loadClass: loadClass, loadTeam: loadTeam, countRefused: countRefused,
+      rev: rev, metaRev: metaRev, teamRev: teamRev, teamIds: teamIds, seqsOf: seqsOf, seqSeen: function (D, q) { return !!D && seqSeen(seqState(D), q); }
     };
   }
 

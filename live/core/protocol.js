@@ -9,13 +9,25 @@
   var B62 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
   var CODE_RE = /^[A-HJ-NP-Z2-9]{5}$/;
   var TEAM_RE = /^[A-Za-z0-9]{10}$/;
-  var KEY_RE = /^[A-Za-z0-9]{24}$/;
+  // PLAN v3 VE4 and DO16. Class code: 5 random characters plus 2 check characters made with a secret (the Worker checks them
+  // before a class object is reached). Recovery code: 8 random characters plus 2 check characters (typing errors). Both use
+  // CODE_ALPH: no 0, O, 1, I or L. The first 5 characters of a class code are the lesson's class code (CODE_RE, engine).
+  var CODE_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  var CLASS_RE = /^[A-HJKMNP-Z2-9]{7}$/;
+  var RECOVERY_RE = /^[A-HJKMNP-Z2-9]{10}$/;
+  // Teacher key: 43 characters from B62 = 256 bits. The relay keeps only hashKey(key).
+  var KEY_RE = /^[A-Za-z0-9]{43}$/;
   var SLUG_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
   var PRODUCT_RE = /^escape18-[a-z0-9-]{1,40}$/;
   var SESSION_RE = /^[A-Za-z0-9]{10}$/;
   var ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/;
   var VERSION_RE = /^[A-Za-z0-9._-]{1,60}$/;
-  var MAX_FRAME = 65536, MAX_TEAMS = 60, MAX_BATCH = 200;
+  var MAX_FRAME = 65536, MAX_BATCH = 200;
+  // VE3: 20 teams per class by default, the teacher can raise it to 30.
+  var MAX_TEAMS = 20, MAX_TEAMS_UP = 30;
+  var STOP_GRACE_MS = 30000;   // DO8: after the timer reaches 0, 30 s "Maak je vraag af", then the alarm stops the lesson
+  var HTTP_ONLINE_MS = 25000;  // a team on the fallback counts as online this long after its last request
+  var RECOVERY_TRIES = 5, RECOVERY_LOCK_MS = 10 * 60 * 1000; // DO16: 5 wrong recovery codes, then 10 minutes closed
   var MAX_NAME_SWITCHES = 5; // wedstrijd lobby: name switches per team (each one is a stored change); the first name is free
   var ENDED_TTL_MS = 10 * 60 * 1000, HARD_TTL_MS = 12 * 60 * 60 * 1000;
   var COLOURS = ['Oranje', 'Blauw', 'Groen', 'Paars', 'Geel', 'Rood', 'Turquoise', 'Roze', 'Grijs', 'Bruin'];
@@ -37,12 +49,18 @@
   ];
   var WISHES = ['zorgverzekering', 'abonnementen', 'verzekeringen', 'belasting', 'budget', 'studiekeuze', 'studiefinanciering', 'wonen', 'werk', 'anders'];
   // Message types per direction (unknown types are ignored by both sides).
+  // Teacher frames need the teacher key: on a socket the first frame is {t:'sleutel', key}, on the fallback a header.
+  // Teacher commands (PLAN v3 4.4 'opdracht'): timer (pause, resume, add), state, lesson, lock {on}, admit {team | all},
+  // teams {max} and wipe ("Nu wissen"). On a pupil connection they are refused ('docent') and counted.
   var MSG = {
     pupilToRelay: ['hello', 'events', 'name', 'ping'],
-    teacherToRelay: ['hello', 'timer', 'state', 'lesson', 'ping'],
-    relayToClient: ['welcome', 'error', 'ack', 'pong', 'snapshot', 'team', 'timer', 'state', 'lesson', 'name', 'names']
+    teacherToRelay: ['sleutel', 'hello', 'timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'wipe', 'ping'],
+    relayToClient: ['welcome', 'error', 'ack', 'pong', 'snapshot', 'team', 'timer', 'state', 'lesson', 'name', 'names', 'wait', 'waiting', 'lock', 'teams']
   };
-  var ERRORS = ['no-class', 'ended', 'full', 'key', 'team', 'role', 'bad-frame', 'name'];
+  var TEACHER_ONLY = ['timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'wipe'];
+  // gone: the class was wiped ("Deze les bestaat niet meer"); docent: a teacher frame without the key; rate: too many frames;
+  // taken: another device took over the lesson with the recovery code.
+  var ERRORS = ['no-class', 'ended', 'full', 'key', 'team', 'role', 'bad-frame', 'name', 'gone', 'docent', 'rate', 'taken'];
 
   // ---------- validators (Code.gs) ----------
   function vInt(lo, hi) { return function (v) { return (typeof v === 'number' && Math.floor(v) === v && v >= lo && v <= hi) ? v : undefined; }; }
@@ -118,21 +136,104 @@
     return { type: type, product: x.product, version: version, 'class': cls, session: session, data: data };
   }
 
+  // ---------- SHA-256 and HMAC (synchronous, plain JS: the same in the Worker, Node and a browser tab) ----------
+  var K256 = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01,
+    0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f,
+    0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70,
+    0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
+    0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+  function utf8(s) {
+    s = String(s);
+    if (typeof TextEncoder === 'function') return Array.prototype.slice.call(new TextEncoder().encode(s));
+    var b = [], e = unescape(encodeURIComponent(s));
+    for (var i = 0; i < e.length; i++) b.push(e.charCodeAt(i));
+    return b;
+  }
+  // bytes (array of 0..255) -> 32 bytes
+  function sha256Bytes(bytes) {
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var m = bytes.slice(), bitLen = bytes.length * 8;
+    m.push(0x80);
+    while (m.length % 64 !== 56) m.push(0);
+    for (var s = 7; s >= 0; s--) m.push(s >= 4 ? 0 : (bitLen >>> (s * 8)) & 0xff); // lengths below 2^32 bits
+    var W = new Array(64);
+    for (var off = 0; off < m.length; off += 64) {
+      for (var i = 0; i < 16; i++) W[i] = (m[off + 4 * i] << 24) | (m[off + 4 * i + 1] << 16) | (m[off + 4 * i + 2] << 8) | m[off + 4 * i + 3];
+      for (i = 16; i < 64; i++) {
+        var x = W[i - 15], y = W[i - 2];
+        var s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+        var s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var t1 = (h + S1 + ((e & f) ^ (~e & g)) + K256[i] + W[i]) | 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = [];
+    for (i = 0; i < 8; i++) out.push((H[i] >>> 24) & 0xff, (H[i] >>> 16) & 0xff, (H[i] >>> 8) & 0xff, H[i] & 0xff);
+    return out;
+  }
+  function hex(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16); return s; }
+  function sha256(str) { return hex(sha256Bytes(utf8(str))); }
+  function hmacBytes(key, msg) {
+    var k = utf8(key), b = 64;
+    if (k.length > b) k = sha256Bytes(k);
+    while (k.length < b) k.push(0);
+    var ipad = k.map(function (x) { return x ^ 0x36; }), opad = k.map(function (x) { return x ^ 0x5c; });
+    return sha256Bytes(opad.concat(sha256Bytes(ipad.concat(utf8(msg)))));
+  }
+  function hmac(key, msg) { return hex(hmacBytes(key, msg)); }
+  // What the relay stores instead of a teacher key or a recovery code.
+  function hashKey(s) { return sha256('e18-sleutel:' + String(s)); }
+  // Constant-time compare of two hex strings.
+  function sameHash(a, b) {
+    if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+    var d = 0; for (var i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return d === 0;
+  }
+
   // ---------- ids ----------
+  // Uniform random characters (rejection sampling, no modulo bias).
   function randomString(n, alphabet) {
     alphabet = alphabet || B62;
     var out = '', c = (typeof crypto !== 'undefined' && crypto && crypto.getRandomValues) ? crypto : null;
-    var a = new Uint8Array(n);
-    if (c) c.getRandomValues(a); else for (var i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256);
-    for (var j = 0; j < n; j++) out += alphabet[a[j] % alphabet.length];
+    var lim = 256 - (256 % alphabet.length);
+    while (out.length < n) {
+      var a = new Uint8Array(n * 2);
+      if (c) c.getRandomValues(a); else for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+      for (var j = 0; j < a.length && out.length < n; j++) if (a[j] < lim) out += alphabet[a[j] % alphabet.length];
+    }
     return out;
   }
   function digits(c) { return (String(c || '').match(/[2-9]/g) || []).length; }
-  // Valid platform class code: 5 ALPH chars with fewer than 4 digits (4+ digits = engine "no logging" code).
-  function isClassCode(c) { return typeof c === 'string' && CODE_RE.test(c) && digits(c) < 4; }
-  function newClassCode(rand) { rand = rand || randomString; var c; do c = rand(5, ALPH); while (!isClassCode(c)); return c; }
+  // Two check characters from CODE_ALPH for `base`: HMAC-SHA256 with `secret` (class code), or a plain hash (secret '').
+  function checkChars(kind, base, secret) {
+    var h = secret ? hmacBytes(secret, kind + ':' + base) : sha256Bytes(utf8(kind + ':' + base));
+    return CODE_ALPH[((h[0] << 8) | h[1]) % CODE_ALPH.length] + CODE_ALPH[((h[2] << 8) | h[3]) % CODE_ALPH.length];
+  }
+  // Valid class code format: 7 characters from CODE_ALPH; the first 5 have fewer than 4 digits (4+ digits = engine "no logging" code).
+  // Whether the check characters are right needs the secret: checkClassCode.
+  function isClassCode(c) { return typeof c === 'string' && CLASS_RE.test(c) && digits(c.slice(0, 5)) < 4; }
+  function checkClassCode(c, secret) { return isClassCode(c) && c.slice(5) === checkChars('klas', c.slice(0, 5), secret || ''); }
+  function newClassCode(secret, rand) {
+    rand = rand || randomString;
+    var b; do b = rand(5, CODE_ALPH); while (digits(b) >= 4);
+    return b + checkChars('klas', b, secret || '');
+  }
+  // The class code that the lesson itself sees (?klas= and the 'class' field of its events): the first 5 characters.
+  function lessonCode(c) { c = String(c || ''); return c.length === 7 ? c.slice(0, 5) : c; }
+  function newRecoveryCode(rand) { var b = (rand || randomString)(8, CODE_ALPH); return b + checkChars('herstel', b, ''); }
+  function checkRecoveryCode(c) { return typeof c === 'string' && RECOVERY_RE.test(c) && c.slice(8) === checkChars('herstel', c.slice(0, 8), ''); }
   function newTeamId(rand) { return (rand || randomString)(10, B62); }
-  function newKey(rand) { return (rand || randomString)(24, B62); }
+  function newKey(rand) { return (rand || randomString)(43, B62); }
   function normCode(s) { return String(s == null ? '' : s).toUpperCase().replace(/[\s.-]/g, ''); }
   function teamLabel(n) { return 'Team ' + n + ' ' + COLOURS[(n - 1) % COLOURS.length]; }
   function teamColour(n) { return COLOURS[(n - 1) % COLOURS.length]; }
@@ -161,10 +262,14 @@
 
   return {
     V: V, ALPH: ALPH, B62: B62, CODE_RE: CODE_RE, TEAM_RE: TEAM_RE, KEY_RE: KEY_RE, SLUG_RE: SLUG_RE, PRODUCT_RE: PRODUCT_RE,
-    MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_BATCH: MAX_BATCH, MAX_NAME_SWITCHES: MAX_NAME_SWITCHES, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
-    COLOURS: COLOURS, MODES: MODES, TEAM_NAMES: TEAM_NAMES, STATES: STATES, TIMER_ACTIONS: TIMER_ACTIONS, WISHES: WISHES, MSG: MSG, ERRORS: ERRORS,
+    CODE_ALPH: CODE_ALPH, CLASS_RE: CLASS_RE, RECOVERY_RE: RECOVERY_RE,
+    MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_TEAMS_UP: MAX_TEAMS_UP, MAX_BATCH: MAX_BATCH, MAX_NAME_SWITCHES: MAX_NAME_SWITCHES, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
+    STOP_GRACE_MS: STOP_GRACE_MS, HTTP_ONLINE_MS: HTTP_ONLINE_MS, RECOVERY_TRIES: RECOVERY_TRIES, RECOVERY_LOCK_MS: RECOVERY_LOCK_MS,
+    COLOURS: COLOURS, MODES: MODES, TEAM_NAMES: TEAM_NAMES, STATES: STATES, TIMER_ACTIONS: TIMER_ACTIONS, WISHES: WISHES, MSG: MSG, ERRORS: ERRORS, TEACHER_ONLY: TEACHER_ONLY,
     EVENT_TYPES: Object.keys(TYPES), cleanEvent: cleanEvent, scrubText: scrubText,
-    randomString: randomString, isClassCode: isClassCode, newClassCode: newClassCode, newTeamId: newTeamId, newKey: newKey,
+    sha256: sha256, hmac: hmac, hashKey: hashKey, sameHash: sameHash,
+    randomString: randomString, isClassCode: isClassCode, checkClassCode: checkClassCode, newClassCode: newClassCode, lessonCode: lessonCode,
+    newRecoveryCode: newRecoveryCode, checkRecoveryCode: checkRecoveryCode, newTeamId: newTeamId, newKey: newKey,
     normCode: normCode, teamLabel: teamLabel, teamColour: teamColour, teamName: teamName, parseFrame: parseFrame, encodeFrame: encodeFrame, timerLeft: timerLeft
   };
 });
