@@ -267,11 +267,13 @@
         <p id="pjJoinSmall" class="pj-join-small" hidden></p>
       </div>
       <div class="pj-tools">
-        <div id="pjView" class="seg" role="group" aria-label="Stand op het bord" hidden>
-          <button type="button" class="btn ghost small" data-view="top3" aria-pressed="true">Top 3</button>
-          <button type="button" class="btn ghost small" data-view="alle" aria-pressed="false">Alle teams</button>
-          <button type="button" class="btn ghost small" data-view="uit" aria-pressed="false">Stand verbergen</button>
+        <div id="pjView" class="seg" role="group" aria-label="Spelvorm op het bord" hidden>
+          <button type="button" class="btn ghost small" data-vorm="klasdoel" aria-pressed="true">Klasdoel</button>
+          <button type="button" class="btn ghost small" data-vorm="race" aria-pressed="false">Klasdoel en top 3</button>
         </div>
+        <button type="button" class="btn ghost small" id="pjBlank" aria-pressed="false" hidden>Bord leeg</button>
+        <button type="button" class="btn ghost small" id="pjBlankTime" aria-pressed="false" hidden>Tijd ook weg</button>
+        <button type="button" class="btn ghost small" id="pjSkip" hidden>Naar het klasresultaat</button>
         <button type="button" class="btn ghost" id="pjClose">Sluiten <span class="hint">(Esc)</span></button>
       </div>
     </div>
@@ -289,7 +291,7 @@
         <ul id="pjLobby" class="pj-lobby" aria-label="Teams die meedoen" hidden></ul>
       </div>
     </div>
-    <!-- Wedstrijd board (running and ended): rendered by bord.js; no teacher-only information (stuck teams, check scores) -->
+    <!-- Wedstrijd board (running and ended): rendered by bord.js; class goal, top 3 or empty; no teacher-only information -->
     <div id="board" class="board" hidden></div>
   </div>
 </div>
@@ -309,10 +311,10 @@
 
 <script src="../core/config.js"></script>
 <script src="../core/protocol.js"></script>
+<script src="../core/score.js"></script>
 <script src="../core/relay-core.js"></script>
 <script src="../core/resultcode.js"></script>
 <script src="../core/catalog.js"></script>
-<script src="../core/score.js"></script>
 <script src="../core/board.js"></script>
 <script src="../core/transport.js"></script>
 <script src="qr.js"></script>
