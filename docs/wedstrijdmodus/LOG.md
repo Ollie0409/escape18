@@ -1,6 +1,6 @@
 # Wedstrijdmodus: log
 
-Kopie in de branch: platform/docs/wedstrijdmodus/LOG.md (dit pad verdwijnt met de container; de branch is de bewaarde versie).
+Kopie in de branch: docs/wedstrijdmodus/LOG.md (tot F0 platform/docs/wedstrijdmodus/LOG.md; de branch is de bewaarde versie).
 
 ## 11 december 2026
 - 21.53 UTC: start bouwchat (geplande taak). Briefbestanden /home/claude/team/summit/BRIEF-wedstrijdmodus.md en groot-bouwproject.md bestaan niet in deze container; gewerkt vanuit de taakopdracht, projectdocs (controlekamer, masterplan) en platform/ op main.
@@ -65,3 +65,16 @@ Kopie in de branch: platform/docs/wedstrijdmodus/LOG.md (dit pad verdwijnt met d
 - Volgende: fase 5, eindreview (Fable) en concept-PR 'niet mergen vóór 10 januari'.
 - PLAN v3 (controlekamer, na Fable-review) gemerged in deze branch, alleen documentatie (docs/wedstrijdmodus-v3/). Verschilanalyse en volgorde van het herwerk in GAP-v3.md: KLAAR 2, AANPASSEN 57, NIEUW 30, WEG 14. Geen code verwijderd of herschreven. Belangrijkste bevinding: de flushtimer (12 s) en docenttimer (0,5 s) in het klasobject houden het object waarschijnlijk wakker tijdens het spel; v3 S1 verbiedt dat. Padbewaker groen.
 - 12 december 01.55 UTC: plan v3 (branch claude/wedstrijdmodus-plan-v3, controlekamer) gevonden; de controlekamer zegt dat deze chat v3 volgt. Fase 5 (eindreview en concept-PR 'niet mergen vóór 10 januari') niet uitgevoerd: v3 zet merges van live-code na 26 februari en verbiedt onder meer long-polling, racebanen en een volledige ranglijst. Gap-analyse in GAP-v3.md; 8 besluitvragen in het statusdoc onder 'Besluit gevraagd'. Wacht op antwoord van de controlekamer vóór de grote verhuizing.
+- 12 december 03.00 UTC: besluiten controlekamer, alle drie ja: (1) live-code naar `live/` en `relay/`, `platform/` terug naar main; (2) eigen CI-workflow op de bouwbranch, niet naar main; (3) heatmap zonder "vaakst gekozen foute optie" tot een engine-haak na de pilot; in een wedstrijd geen checkscores of beoordelingen bewaard.
+- F0 fundament en pilotpoort (PLAN v3 4.8): gebouwd en getest, niets gedeployd, niets naar main.
+  - Verhuisd met `git mv` (geschiedenis blijft): relay naar `relay/` (Worker-code in `relay/src/`), docent, bord, leerlingshell en core naar `live/`, documenten naar `docs/wedstrijdmodus/`. `platform/` staat weer precies op main: `git diff origin/main -- platform/` is leeg.
+  - `live/` is een eigen app: kopieën uit `platform/` met een herkomstregel per bestand, geen service worker, geen manifest, geen knop "Maak klaar voor offline". Dubbele code staat in GAP-v3.md, hoofdstuk e2.
+  - Dev-server serveert alleen `live/`, de lesmappen uit `live/catalog.json` en de root-`config.js`, alleen lezen; de rest van de repo geeft 404.
+  - Padbewaker: `platform/` is nu beschermd, lessen ook uit `live/catalog.json`; tests uitgebreid (5).
+  - Pilotpoort `tools/pilotpoort.py` met de zes regels uit 4.8 (datum en main, beschermde paden, schakelaars uit, Route 18 en Verzekerd, geen service worker, lessenkopie byte-identiek); 9 tests met een verboden wijziging per regel.
+  - CI `.github/workflows/wedstrijdmodus.yml` op de bouwbranch: padbewaker, pilotpoort, relaytests, live-specs in Chromium, Firefox en WebKit. Alleen leesrechten, geen geheimen, geen deploy; later samen te voegen tot één gedeelde workflow.
+  - Tests lokaal: 114 node-tests (was 102), 7 Playwright live-specs in Chromium, padbewaker en pilotpoort groen; `make.py check` en de content-specs van main ook groen.
+  - Keuze (omkeerbaar): de tests van padbewaker en pilotpoort draaien in `relay/test/` met node:test, zodat er één testcommando is.
+  - Keuze (omkeerbaar): pilotpoort regel 2 geldt alleen voor live-werk (branch `claude/wedstrijdmodus` of wijzigingen in `live/` of `relay/`), zodat dezelfde check later in een gedeelde workflow naast platformwerk kan draaien.
+- Open na F0: proef met twee echte lessen die zelf hun gebeurtenissen uitzenden (Firefox en WebKit via CI); `LIVE_AAN` in `live/config.js` ontbreekt nog (schakelaar heet `wedstrijd`); slaapcheck S1 en de rest van F1.
+

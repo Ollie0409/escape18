@@ -10,7 +10,7 @@ Statussen:
 - **NIEUW**: ontbreekt.
 - **WEG**: gebouwd, maar v3 verbiedt of schrapt het.
 
-Paden zonder map staan in `platform/`. "relay/" is `platform/relay/`.
+Paden zonder map stonden bij het schrijven in `platform/`; "relay/" was `platform/relay/`. Sinds F0 (hoofdstuk e) staan ze in `live/` en `relay/`: `core/x.js` is nu `live/core/x.js`, `docent/` is `live/docent/`, `speel/` is `live/speel/`, `catalog.json` is `live/catalog.json`, `relay/x.js` is `relay/src/x.js`, `docs/wedstrijdmodus/` is `docs/wedstrijdmodus/` in de root.
 
 ## a. Eisen van v3 tegenover de branch
 
@@ -89,7 +89,7 @@ Paden zonder map staan in `platform/`. "relay/" is `platform/relay/`.
 
 | Onderdeel (v3) | Status | Wat er staat en hoe het anders moet | Bestanden |
 |---|---|---|---|
-| Code in `live/` en `relay/`; `platform/` blijft gelijk aan main (4.8 regel 2) | AANPASSEN | Alles staat nu in `platform/` (relay, core, docent, speel, docs). Verhuizen naar `relay/` en `live/` (met `live/core/` als kopie met herkomstregel) en `platform/` terugzetten naar main. | platform/ (59 bestanden) |
+| Code in `live/` en `relay/`; `platform/` blijft gelijk aan main (4.8 regel 2) | KLAAR (F0) | Alles staat nu in `platform/` (relay, core, docent, speel, docs). Verhuizen naar `relay/` en `live/` (met `live/core/` als kopie met herkomstregel) en `platform/` terugzetten naar main. | platform/ (59 bestanden) |
 | Eén Worker met statische bestanden en byte-identieke lessenkopie | NIEUW | De dev-server serveert de repo lokaal; de Worker serveert niets statisch. Hashcontrole ontbreekt. | relay/dev-server.mjs |
 | Routes `/api/klas`, `/ws`, `/zend`, `/stand`, `/herstel`, `/netwerktest`, `/export`, `/status` | AANPASSEN | Nu `/api/class`, `/ws?code=..&key=..`, `/api/poll`, `/health`. | relay/worker.js |
 | Klasobject: SQLite, jurisdictie `eu`, hibernation, alarm | KLAAR | Werkt en is in workerd getest (EU-jurisdictie lokaal niet te testen). | relay/worker.js, relay/room.js |
@@ -107,10 +107,10 @@ Paden zonder map staan in `platform/`. "relay/" is `platform/relay/`.
 | S8 controlepunt met bevestigd volgnummer | AANPASSEN | Ack pas na de schrijfbeurt, opnieuw sturen, nooit dubbel: klaar en getest. Schrijfmoment moet zonder timer (zie b2). | relay/room.js, core/transport.js |
 | S9 top 3 en heatmap uit bijlagen en rijen | NIEUW | | |
 | S10 CPU onder 10 ms per aanroep, gemeten | NIEUW | Niet gemeten. | |
-| Pilotpoort regel 1 (datum, `live/` en `relay/` naar main) | NIEUW | | |
-| Pilotpoort regel 2 (beschermde paden incl. `platform/`) | AANPASSEN | padbewaker dekt lesmappen, `les/`, root-`config.js`, `backend/`, `tools/lesfabriek/src/`, met tests. `platform/` toevoegen. | tools/padbewaker.py, relay/test/padbewaker.test.mjs |
-| Pilotpoort regels 3 tot en met 6 (vlaggen uit, Route 18 en Verzekerd, geen service worker, lessenkopie identiek) | NIEUW | | |
-| CI op GitHub Actions | NIEUW | Tests draaien alleen lokaal. | |
+| Pilotpoort regel 1 (datum, `live/` en `relay/` naar main) | KLAAR (F0) | | |
+| Pilotpoort regel 2 (beschermde paden incl. `platform/`) | KLAAR (F0) | padbewaker dekt lesmappen, `les/`, root-`config.js`, `backend/`, `tools/lesfabriek/src/`, met tests. `platform/` toevoegen. | tools/padbewaker.py, relay/test/padbewaker.test.mjs |
+| Pilotpoort regels 3 tot en met 6 (vlaggen uit, Route 18 en Verzekerd, geen service worker, lessenkopie identiek) | KLAAR (F0; regel 6 n.v.t. tot de bundel er is) | | |
+| CI op GitHub Actions | KLAAR (F0) | `.github/workflows/wedstrijdmodus.yml` op de bouwbranch, zie e. | |
 
 ### a4. Wat weg moet (gebouwd, v3 verbiedt of schrapt het)
 
@@ -124,7 +124,7 @@ Paden zonder map staan in `platform/`. "relay/" is `platform/relay/`.
 | Flushtimer en docenttimer in het object | WEG | S1 | relay/room.js (`FLUSH_MS`, `flushT`), relay/shared.js |
 | IP-teller in het geheugen van de Worker | WEG | 6.2: "Wij zien en bewaren die adressen niet"; Cloudflare-regel of -binding in de plaats | relay/shared.js (`makeRateLimiter`), relay/worker.js |
 | Naam wisselen in de lobby | WEG | LE2; staat als LE5 in de backlog | core/relay-core.js (`name`), core/protocol.js, speel/app.js |
-| Wijzigingen aan de service worker en precache van `platform/` | WEG | 4.8 regels 2 en 5; pilotoorsprong | sw.js, precache-manifest.json |
+| Wijzigingen aan de service worker en precache van `platform/` | WEG (gedaan in F0) | 4.8 regels 2 en 5; pilotoorsprong | sw.js, precache-manifest.json |
 | Onderzoekslogboek (Google) en "gewone les" via de relay in de live-modus | WEG | DM3, 6.2 ("Google doet niet mee") | core/config.js, speel/app.js, docent/app.js |
 | "Zit vast" met teamnaam en per-team punten op het docentenscherm van de live-modus | WEG | BO2, backlog DO4 en groep C | docent/app.js (`isStuck`, rasters) |
 | Wedstrijdvlag aan voor 19 lessen | WEG | IF3: standaard uit | catalog.json |
@@ -217,3 +217,48 @@ Samen circa 12 dagen. Dat past in de kalender van v3 (F0 tot en met F2 vóór ha
 4. Komen Cloudflare-account en beperkt token vóór 23 december, of meten we F1 alleen lokaal en schuift de dunne proefles mee?
 5. Werkt de EU-jurisdictie niet op het gratis plan: meteen Workers Paid, of geen live-modus tot er een oplossing is?
 6. Mag staging op `workers.dev` draaien (alleen testsleutel en bots) als het eigen domein op 10 januari nog niet staat?
+
+Antwoorden van de controlekamer (12 december, 03.00): 1 ja, 2 ja, 3 ja (heatmap zonder "vaakst gekozen foute optie" tot een engine-haak na de pilot; in een wedstrijd worden geen checkscores of beoordelingen bewaard). Vragen 4 tot en met 6 staan nog open.
+
+## e. Stand na F0 (12 december 2026)
+
+### e1. Indeling
+
+| Map | Wat | Op main? |
+|---|---|---|
+| `live/` | eigen app: `index.html`, `docent/` (docentenscherm en bord), `speel/` (leerlingshell), `core/`, `catalog.json` (live-catalogus met de vlag `wedstrijd`), `docs/` (privacy- en architectuurconcept) | niet vóór 26 februari 2027 |
+| `relay/` | `src/` (Worker, klasobject, gedeelde code), `dev-server.mjs`, `smoke.mjs`, `test/`, `package.json`, `wrangler.toml`, README | niet vóór 26 februari 2027 |
+| `docs/wedstrijdmodus/` | ontwerp, log, deze analyse, toetsen, docentuitleg | documentatie |
+| `docs/wedstrijdmodus-v3/` | PLAN v3, review, onderzoek | documentatie |
+| `tools/padbewaker.py`, `tools/pilotpoort.py` | bewakers, met tests in `relay/test/` | kan mee na 26 februari |
+| `tests/e2e/playwright.live.config.mjs`, `specs/wedstrijd.spec.mjs`, `lib/relay-bots.mjs` | live-specs in drie browsers | kan mee na 26 februari |
+| `.github/workflows/wedstrijdmodus.yml` | CI van de bouwbranch | wordt later één gedeelde workflow |
+
+`git diff origin/main -- platform/` is leeg. De dev-server serveert alleen `live/`, de lesmappen uit `live/catalog.json` en de root-`config.js` (alleen lezen); `platform/` geeft daar 404. `live/` heeft geen service worker en geen manifest (e2e en pilotpoort regel 5).
+
+### e2. Dubbele code (tot backlog 22, samenvoegen na 26 februari en de testles)
+
+Elk bestand in `live/` noemt zijn herkomst op main (f2da35f) in de eerste regel; JSON kan geen commentaar, daarom staat de herkomst van `live/catalog.json` hier.
+
+| Kopie | Herkomst | Verschil met main |
+|---|---|---|
+| `live/core/protocol.js`, `relay-core.js`, `transport.js`, `resultcode.js`, `config.js` | `platform/core/` | wijzigingen van deze branch (fase 1 tot en met 4) |
+| `live/core/score.js`, `board.js` | nieuw op deze branch | bestaan niet in `platform/` |
+| `live/core/catalog.js`, `ui.css` | `platform/core/` | ongewijzigd, op de herkomstregel na |
+| `live/docent/app.js`, `app.css`, `index.html`, `bord.js`, `bord.css` | `platform/docent/` | wedstrijd, bord, relaycheck; geen knop "Maak klaar voor offline" en geen service worker |
+| `live/docent/hulp.html`, `qr.js` | `platform/docent/` | ongewijzigd |
+| `live/speel/app.js`, `app.css`, `index.html` | `platform/speel/` | wedstrijd, overlays, resultaatcode; geen service worker |
+| `live/index.html` | `platform/index.html` | geen manifest |
+| `live/catalog.json` | `platform/catalog.json` | vlag `wedstrijd` per les (19 aan, route-18 en verzekerd uit) |
+| `live/docs/privacy.html`, `architecture.html`, `doc.css` | `platform/docs/` | concepttekst paragraaf 8 en relay (2b); noindex |
+| `relay/test/bots.js` | `platform/demo/bots.js` | ongewijzigd |
+
+Niet gekopieerd: `sw.js`, `core/sw-register.js`, `precache-manifest.json`, `manifest.webmanifest`, `offline.html`, `icons/`, `demo/`.
+
+### e3. Wat F0 nog niet deed
+
+- De proef met twee echte lessen in drie browsers vanaf een eigen oorsprong (c1 stap 3): de live-specs draaien nu in CI in Chromium, Firefox en WebKit, maar sturen de lesgebeurtenissen nog zelf vanuit het lesframe. Of de les zelf `choice` als eerste keuze uitzendt, is daarmee niet getoetst.
+- `LIVE_AAN` in `live/config.js` (v3 4.7) bestaat nog niet; de UI-schakelaar heet nog `wedstrijd` in `live/core/config.js`. De pilotpoort controleert beide namen.
+- De slaapcheck S1 op `relay/src/` hoort bij F1: `src/room.js` en `src/shared.js` hebben nog timers en long polling.
+- Regel 6 van de pilotpoort wacht op de deploybundel (F4).
+
