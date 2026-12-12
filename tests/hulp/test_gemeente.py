@@ -41,6 +41,26 @@ class GemeenteLogicaTest(unittest.TestCase):
 
 
 class GemeenteHtmlTest(unittest.TestCase):
+    def test_slug_botst_niet_met_vaste_ids(self):
+        import io
+        import sys
+        from contextlib import redirect_stderr, redirect_stdout
+        sys.path.insert(0, str(REPO / 'tools'))
+        import hulp_build
+        with tempfile.TemporaryDirectory() as tmp:
+            inhoud = Path(tmp) / 'inhoud'
+            shutil.copytree(HULP / 'voorbeeld-inhoud', inhoud)
+            f = inhoud / 'hulp.json'
+            d = json.loads(f.read_text(encoding='utf-8'))
+            for g in d['gemeenten'].values():
+                g['slug'] = 'buurt'
+            f.write_text(json.dumps(d), encoding='utf-8')
+            uit = io.StringIO()
+            with redirect_stdout(uit), redirect_stderr(io.StringIO()):
+                code = hulp_build.main(['--inhoud', str(inhoud), '--repo-modus', '--vandaag', '2026-12-12', '--controleer'])
+        self.assertEqual(code, 1)
+        self.assertIn('botst met een vaste id', uit.getvalue())
+
     def test_privacyblok_op_de_pagina_over(self):
         import sys
         sys.path.insert(0, str(REPO / 'tools'))
@@ -195,6 +215,54 @@ const {chromium} = require('playwright');
         self.assertIn('Op dit toestel staat Voorbeeldstad', u['toont'][2])
         self.assertEqual(u['opslag'], 'voorbeeldstad')
         self.assertEqual(u['naHash'], ['voorbeeldstad', 'voorbeeldstad'])
+
+
+    def test_start_en_link_met_gemeente(self):
+        js = r"""
+const {chromium} = require('playwright');
+(async () => {
+  const [start] = process.argv.slice(2);
+  const b = await chromium.launch(); const ctx = await b.newContext(); const uit = {};
+  const p = await ctx.newPage();
+  await p.goto(start);
+  uit.zonder = await p.getAttribute('a.knop[href^="gratis-hulp/"]:not(.groen)', 'href');
+  await p.goto(start + '#g=voorbeeldstad'); await p.reload();
+  uit.metHash = await p.$$eval('a', a => a.map(x => x.getAttribute('href')).filter(h => /gratis-hulp\//.test(h)));
+  // file:// kent geen index.html bij een map: volg de link zelf
+  const volg = async (pg, h) => { await pg.goto(new URL(h.replace('gratis-hulp/', 'gratis-hulp/index.html'), pg.url()).href); await pg.waitForTimeout(200); };
+  await volg(p, await p.getAttribute('a.knop[href^="gratis-hulp/"]:not(.groen)', 'href'));
+  uit.daar = [await p.inputValue('#gm-kies'), await p.evaluate(() => location.hash)];
+  uit.focusBuurt = await p.evaluate(() => document.activeElement.id);
+  uit.opslagNaHash = await p.evaluate(() => localStorage.length);
+  const r = await ctx.newPage(); await r.goto(start.replace('index.html', 'brief/voorbeeld-incasso/index.html') + '#g=voorbeeldstad');
+  uit.briefLinks = await r.$$eval('a', a => a.map(x => x.getAttribute('href')).filter(h => /gratis-hulp\/(#g|$)/.test(h)));
+  const o = await ctx.newPage(); await o.goto(start + '#g=' + 'x'.repeat(80));
+  uit.teLang = await o.getAttribute('a.knop[href^="gratis-hulp/"]:not(.groen)', 'href');
+  // opgeslagen gemeente: de link op de start blijft zonder gemeente, Gratis hulp toont hem toch
+  await p.check('#gm-onthoud'); await p.waitForTimeout(100);
+  const q = await ctx.newPage(); await q.goto(start);
+  uit.opgeslagenLink = await q.getAttribute('a.knop[href^="gratis-hulp/"]:not(.groen)', 'href');
+  await volg(q, uit.opgeslagenLink);
+  uit.opgeslagenDaar = [await q.inputValue('#gm-kies'), await q.evaluate(() => location.hash)];
+  console.log(JSON.stringify(uit)); await b.close();
+})();
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / 'g.js'
+            f.write_text(js)
+            r = subprocess.run(['node', str(f), (HULP / 'index.html').as_uri()], capture_output=True, text=True, timeout=90, cwd=tmp)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        u = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertEqual(u['zonder'], 'gratis-hulp/#buurt')
+        self.assertIn('gratis-hulp/#g=voorbeeldstad', u['metHash'])
+        self.assertNotIn('gratis-hulp/#buurt', u['metHash'])
+        self.assertEqual(u['daar'], ['voorbeeldstad', '#g=voorbeeldstad'])
+        self.assertEqual(u['focusBuurt'], 'buurt')
+        self.assertEqual(u['opslagNaHash'], 0)
+        self.assertTrue(u['briefLinks'] and all(h.endswith('gratis-hulp/#g=voorbeeldstad') for h in u['briefLinks']), u['briefLinks'])
+        self.assertEqual(u['teLang'], 'gratis-hulp/#buurt')
+        self.assertEqual(u['opgeslagenLink'], 'gratis-hulp/#buurt')
+        self.assertEqual(u['opgeslagenDaar'], ['voorbeeldstad', '#buurt'])
 
 
 if __name__ == '__main__':

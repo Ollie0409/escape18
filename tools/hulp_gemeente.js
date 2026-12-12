@@ -38,9 +38,10 @@ var Gemeente = (function () {
     });
     /* Links naar de pagina Gratis hulp nemen je keuze mee in het adres. */
     var links = Array.prototype.slice.call(doc.querySelectorAll('a[href]')).filter(function (a) {
-      return /(^|\/)gratis-hulp\/$/.test(a.getAttribute('href'));
+      var h = a.getAttribute('href');
+      return !/:|^\/\//.test(h) && /(^|\/)gratis-hulp\/(#buurt)?$/.test(h);  /* zelfde regel als in app.js */
     });
-    links.forEach(function (a) { a.setAttribute('data-basis', a.getAttribute('href')); });
+    links.forEach(function (a) { a.setAttribute('data-basis', a.getAttribute('href').replace(/#buurt$/, '')); });
 
     function meld(t) { status.textContent = ''; if (t) setTimeout(function () { status.textContent = t; }, 50); }
     /* adres: alleen als de keuze uit de keuzelijst of het adres komt. Een keuze van dit toestel komt niet in het adres
@@ -92,7 +93,12 @@ var Gemeente = (function () {
     var eerst = uitHash(win.location.hash), oud = bewaard(win);
     /* Een link met een andere gemeente wint voor deze pagina, maar verandert niet wat op dit toestel staat. */
     onthoud.checked = !!oud && (!eerst || eerst === oud);
-    if (eerst) { kies.value = eerst; toon(eerst, false, true); }
+    if (eerst) {
+      kies.value = eerst; toon(eerst, false, true);
+      /* Gratis hulp via een link met #g=: meteen naar 'Bij jou in de buurt'. */
+      var buurt = doc.getElementById('buurt');
+      if (buurt && resultaat === 'h3') { buurt.setAttribute('tabindex', '-1'); buurt.scrollIntoView(); buurt.focus({ preventScroll: true }); }
+    }
     else if (oud) { kies.value = oud; toon(oud, false, false); }
     if (eerst && oud && eerst !== oud) {
       meld('Op dit toestel staat ' + DATA[oud].naam + '. Deze link laat ' + DATA[eerst].naam + ' zien.');

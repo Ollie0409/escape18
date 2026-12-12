@@ -277,6 +277,8 @@ class Site:
         if 'echt-of-nep' in self.routes:
             snel.append('<a class="knop rood" href="route/echt-of-nep/">Is dit bericht echt?</a>')
         snel.append('<a class="knop groen" href="gratis-hulp/">Ik snap het niet of durf niet</a>')
+        if self.lokaal():
+            snel.append('<a class="knop" href="gratis-hulp/#buurt">Hulp bij jou in de buurt</a>')
         if 'meerdere-brieven' in self.routes:
             snel.append('<a class="knop" href="route/meerdere-brieven/">Ik heb meerdere brieven</a>')
         if self.checklist:
@@ -484,7 +486,7 @@ class Site:
             for c, lijst in volgorde)
         inhoud = ('<h1>Gratis hulp</h1><p class="lead">Je bent niet de enige. Bellen mag ook als je nog niet weet wat je '
                   'wilt vragen.</p><section class="snel"><h2>Dit kun je zeggen als je belt</h2><blockquote><p>\u201eIk kreeg een brief en ik '
-                  'snap hem niet. Ik wil graag hulp.\u201d</p></blockquote></section><section><h2>Overal in Nederland</h2>%s</section><section><h2>Bij jou in de buurt</h2>'
+                  'snap hem niet. Ik wil graag hulp.\u201d</p></blockquote></section><section><h2>Overal in Nederland</h2>%s</section><section id="buurt"><h2>Bij jou in de buurt</h2>'
                   '<p class="klein">We vragen niet waar je bent. Kies je gemeente hieronder. Staat hij er niet bij? Zoek op '
                   'de site van je gemeente naar schuldhulp.</p>%s%s</section>') % (
                       ''.join(dienst_html(i, x, True) for i, x in land), gemeente_html(False) if volgorde else '', lokaal)

@@ -4,9 +4,9 @@
    Alleen eigen bestanden. Geen gegevens over de bezoeker. Noodknop: bouw met --sw-uit, dan wist deze worker
    alle 18 Hulp-caches en meldt hij zich af. Laat sw.js daarom altijd op de site staan. */
 'use strict';
-var VERSIE = 'aa27c51c6a68';
+var VERSIE = '9e2fe2e18b82';
 var UIT = false;
-var BESTANDEN = ["afzender/incassobureau/", "agenda.js?v=a2c6f51a65", "app.js?v=a2c6f51a65", "apple-touch-icon.png", "brief/voorbeeld-incasso/", "checklist.js?v=a2c6f51a65", "checklist/", "gemeente.js?v=a2c6f51a65", "gratis-hulp/", "hulp.css?v=a2c6f51a65", "icoon-192.png", "icoon-512.png", "icoon-maskable-512.png", "icoon.svg", "./", "manifest.webmanifest", "route/echt-of-nep/", "zoek.js?v=a2c6f51a65", "zoek/"];
+var BESTANDEN = ["afzender/incassobureau/", "agenda.js?v=12cc882c15", "app.js?v=12cc882c15", "apple-touch-icon.png", "brief/voorbeeld-incasso/", "checklist.js?v=12cc882c15", "checklist/", "gemeente.js?v=12cc882c15", "gratis-hulp/", "hulp.css?v=12cc882c15", "icoon-192.png", "icoon-512.png", "icoon-maskable-512.png", "icoon.svg", "./", "manifest.webmanifest", "route/echt-of-nep/", "zoek.js?v=12cc882c15", "zoek/"];
 var LETTERS = ["../assets/fonts/Archivo-100_900-normal-0.woff2", "../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2", "../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2"];
 var CACHE = '18hulp-' + VERSIE;
 var WACHT = 3000;

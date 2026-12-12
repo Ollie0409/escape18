@@ -12,6 +12,16 @@
     var nu = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
     if (nu > balk.getAttribute('data-geldig-tot')) balk.hidden = false;
   }
+  /* Kwam je hier met een gemeente in het adres (#g=..., bijvoorbeeld een link van je mentor)? Dan nemen de links naar
+     Gratis hulp die mee, één klik ver (bewust: zo blijft de gemeente niet in elk adres hangen). Een gemeente die alleen
+     op dit toestel staat, komt nooit in een adres. Links naar andere sites krijgen niets mee. */
+  var g = /(?:^#|&)g=([a-z0-9-]{1,60})(?:&|$)/.exec(location.hash || '');
+  if (g && !document.getElementById('gm-vak')) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      var h = a.getAttribute('href');
+      if (!/:|^\/\//.test(h) && /(^|\/)gratis-hulp\/(#buurt)?$/.test(h)) a.setAttribute('href', h.replace(/#buurt$/, '') + '#g=' + g[1]);
+    });
+  }
   /* Pagina Over: 'Wis alles van 18 Hulp op dit toestel'. */
   var wis = document.getElementById('wis-alles');
   if (wis) {

@@ -33,7 +33,10 @@ EXTRA = {
     'checklist': ['titel', 'groep', 'herinnering', 'herhaal'],
 }
 GETAGD = {'h1', 'tegel', 'termijn', 'eerste_stap'}
-OPTIONEEL = {'brief': ['agenda']}  # spec v1.6: agenda "ja" of "nee" (standaard nee)
+OPTIONEEL = {'brief': ['agenda']}
+# ids die de pagina's zelf gebruiken; een gemeente-slug mag daar niet op lijken (anker op Gratis hulp)
+GERESERVEERD = {'buurt', 'inhoud', 'verouderd', 'gratis-hulp', 'privacy', 'woorden', 'snel', 'overig'}
+GERESERVEERD_BEGIN = ('letter-', 'woord-', 'terug-', 'gm-', 'ag-', 'zk', 'zs', 'ck-', 'wis-')  # spec v1.6: agenda "ja" of "nee" (standaard nee)
 LIJSTEN = {'zoek', 'begrippen'}
 KOPPEN_BRIEF = ['Herken je hem', 'Wat is dit', 'Wat moet je doen', 'Wat als je niets doet', 'Termijn al voorbij',
                 'Is hij echt', 'Gratis hulp', 'Claims']
@@ -327,6 +330,8 @@ class Build:
         for code, g in self.gemeenten.items():
             if not re.match(r'^GM\d{4}$', code) or not isinstance(g, dict) or not g.get('naam') or not ID_RE.match(str(g.get('slug', ''))):
                 self.r.fout('P19', 'hulp.json:gemeente %s' % code, 'gemeente zonder geldige CBS-code, naam of slug')
+            elif g['slug'] in GERESERVEERD or g['slug'] in data.get('diensten', {}) or g['slug'].startswith(GERESERVEERD_BEGIN):
+                self.r.fout('P19', 'hulp.json:gemeente %s' % code, 'slug %s botst met een vaste id op de pagina' % g['slug'])
             elif self.repo_modus and not str(g.get('site', '')).startswith('https://example.org/'):
                 self.r.fout('P18', 'hulp.json:gemeente %s' % code, 'in de repo alleen sites op example.org')
         for did, d in data['diensten'].items():
