@@ -80,9 +80,10 @@ export class Room {
     this.rateSpeed = num(opts.rateSpeed, 1) || 1;
     this.stats = opts.stats || null;
     this.tellingen = typeof opts.tellingen === 'function' ? opts.tellingen : null; // DM5: async (contribution) => void
+    this.geteld = false; // set when the counts of this class were already sent (a marker row, so a crash before the wipe cannot count it twice)
     this.telling = null; // the contribution of the class being wiped, sent once by erase()
     this.core = RC.create({ rooms: cat.rooms, questions: cat.questions, known: cat.known, wedstrijd: cat.wedstrijd, now: this.now, endedTtlMs: num(opts.endedTtlMs, 0) || undefined, secret: typeof opts.secret === 'string' ? opts.secret : '',
-      onWipe: (klas) => { const r = bijdrage(klas, cat); this.telling = r.b || null; this.count(r.b ? 'tellingKlaar' : 'tellingNiet'); } });
+      onWipe: (klas) => { if (this.geteld) return; const r = bijdrage(klas, cat); this.telling = r.b || null; this.count(r.b ? 'tellingKlaar' : 'tellingNiet'); } });
     this.code = null;
     this.socks = new Map();   // relay-core conn -> WebSocket
     this.connOf = new Map();  // WebSocket -> relay-core conn (null while unbound)
@@ -123,6 +124,7 @@ export class Room {
     }
     if (!this.core.loadClass(st.meta, Array.from(best.values()))) return;
     this.code = st.meta.cls.code;
+    try { this.geteld = this.ctx.storage.sql.exec("SELECT 1 FROM klas WHERE k = 'geteld'").toArray().length > 0; } catch (e) { this.geteld = false; }
     this.metaV = this.core.metaRev(this.code);
     this.alarmAt = st.alarm;
     for (const ws of sockets) this.rehydrate(ws);
@@ -456,7 +458,9 @@ export class Room {
     const t = this.telling;
     this.telling = null;
     if (t && this.tellingen) {
-      try { await this.tellingen(t); this.count('tellingVerstuurd'); } catch (e) { this.count('tellingMislukt'); /* lapses (v3 4.2) */ }
+      try {
+        this.sql(UPSERT_KLAS, 'geteld', '1'); // the marker first: at most once, even when the wipe below is interrupted
+        await this.tellingen(t); this.count('tellingVerstuurd'); } catch (e) { this.count('tellingMislukt'); /* lapses (v3 4.2) */ }
     }
     for (const ws of this.ctx.getWebSockets()) this.closeWs(ws, 1000, 'einde');
     this.socks.clear();

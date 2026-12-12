@@ -177,7 +177,7 @@ export class Tellingen {
     const b = cleanBijdrage(raw);
     if (!b) return { ok: false };
     if (b.eind <= cutoff(this.now())) return { ok: false }; // already older than the retention: never stored
-    if (this.now() > b.eind + SLUIT_MS) return { ok: false }; // the week is closed: its cells may already have been exported
+    if (this.now() >= b.eind + SLUIT_MS) return { ok: false }; // the week is closed: its cells may already have been exported
     const base = [b.week, b.les, b.variant, b.vorm].join('|');
     const L = this.read('les_week', base) || {};
     const nl = {};

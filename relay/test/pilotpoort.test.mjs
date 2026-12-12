@@ -352,6 +352,11 @@ test('pilotpoort rule 7: no Google in live/ or in the bundle outside the lesson 
     write(dir, 'live/docs/x.html', '<link href="https://fonts.googleapis.com/css">');
     fails(gate(dir), 7, 'live/docs/x.html:1: googleapis');
     fs.rmSync(path.join(dir, 'live/docs/x.html'));
+    for (const u of ['https://fonts.gstatic.com/s/x.woff2', 'https://www.google.com/recaptcha/api.js', 'https://www.googletagmanager.com/gtm.js', 'https://docs.google.com/forms/d/x']) {
+      write(dir, 'live/docs/y.html', '<script src="' + u + '"></script>');
+      fails(gate(dir), 7, 'live/docs/y.html:1');
+    }
+    fs.rmSync(path.join(dir, 'live/docs/y.html'));
     // the lesson copy may name Google (byte-identical to main), the rest of the bundle may not
     write(dir, 'maandbudget/index.html', '<meta http-equiv="Content-Security-Policy" content="connect-src https://script.google.com">');
     commit(dir, 'les op main met Google in de CSP');

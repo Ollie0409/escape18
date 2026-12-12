@@ -241,6 +241,23 @@ test('class object: "Nu wissen" sends the contribution first; 4 teams, counting 
   }
 });
 
+test('class object: a wipe that breaks after the send never counts the class a second time (marker row)', async () => {
+  const H = host({ hibernate: 'always' });
+  const g = await play(H, 5);
+  const st = H.h.ctx.storage, del = st.deleteAll.bind(st);
+  let broke = false;
+  st.deleteAll = async () => { if (!broke) { broke = true; throw new Error('crash'); } return del(); };
+  await g.T.send({ t: 'wipe' }).catch(() => {});
+  assert.equal(H.sent.length, 1);
+  assert.ok(broke, 'the wipe broke once');
+  assert.ok(Object.keys(H.h.ctx.storage.sql.dump()).length > 0, 'the class is still stored');
+  // the object wakes up again (a socket), finds the class and ends it the normal way
+  const T2 = await H.sock({ t: 'sleutel', key: g.c.key });
+  await T2.send({ t: 'wipe' }).catch(() => {});
+  await H.advance(25 * 3600000).catch(() => {});
+  assert.equal(H.sent.length, 1, 'still one contribution');
+});
+
 test('class object: a failing counts object never stops the wipe', async () => {
   const H = host({ tellingen: async () => { throw new Error('down'); } });
   const g = await play(H, 5);
