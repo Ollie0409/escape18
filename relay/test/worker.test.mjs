@@ -6,6 +6,7 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import P from '../../live/core/protocol.js';
+import { ensureAssetsDir } from '../bundle.mjs';
 import { classScenario, httpScenario, recoveryScenario, fallbackScenario, createClass, client, pupil, teacher, ev, covers, ORIGIN } from './helpers.mjs';
 
 const CONFIG = fileURLToPath(new URL('../wrangler.toml', import.meta.url));
@@ -16,6 +17,7 @@ let W = null, W2 = null, httpBase = '', wsBase = '', http2 = '', why = '';
 
 async function start(extra) {
   const { unstable_startWorker } = await import('wrangler');
+  ensureAssetsDir(); // [assets] in wrangler.toml: the folder must exist (empty when no bundle was built)
   const plain = (v) => ({ type: 'plain_text', value: v });
   const w = await unstable_startWorker({
     config: CONFIG,
@@ -191,4 +193,24 @@ test('worker: pilot lock (VE7) before 26 February 2027: only with the test key; 
   assert.equal(refused.json.error, 'uit');
   r = await fetch(httpBase + '/api/beheer', { method: 'POST', headers: { 'X-Beheersleutel': BEHEER }, body: '{"nieuweKlassen":true}' });
   assert.equal((await r.json()).nieuweKlassen, true);
+});
+
+test('worker: page routes of the own domain (VE8): / and /k to /live/, the short link /k/<code>, other paths to the static assets', { skip }, async () => {
+  const get = (p, init) => fetch(httpBase + p, Object.assign({ redirect: 'manual' }, init || {}));
+  let r = await get('/');
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get('location'), httpBase + '/live/');
+  r = await get('/k/kx7-tbq4');
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get('location'), httpBase + '/live/speel/?klas=KX7TBQ4');
+  assert.equal((await get('/k/onzin')).headers.get('location'), httpBase + '/live/');
+  assert.equal((await get('/api/bestaat-niet')).status, 404);
+  assert.equal((await get('/k/KX7TBQ4', { method: 'POST' })).status, 405);
+  // A file that is in no bundle: the asset binding answers 404 (with or without a bundle in dist/site)
+  assert.equal((await get('/platform/docent/')).status, 404);
+  assert.equal((await get('/route-18/')).status, 404);
+  // A page on the Worker's own origin may create a class, whatever ALLOWED_ORIGINS says (the domain is one line in wrangler.toml)
+  r = await fetch(httpBase + '/api/klas', { method: 'POST', headers: { Origin: httpBase, 'Content-Type': 'application/json' }, body: JSON.stringify({ lesson: 'maandbudget', minutes: 25, mode: 'wedstrijd' }) });
+  assert.equal(r.status, 200);
+  assert.match((await r.json()).code, P.CLASS_RE);
 });

@@ -4,6 +4,18 @@ name = "escape18-relay"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+# PLAN v3 VE8: the own short domain. Until Olivier buys it, the Worker runs on workers.dev only (staging, test key). Once the
+# domain exists at Cloudflare, this is the ONE line to change (remove the # and fill in the name, e.g. "kort.nl"):
+# routes = [{ pattern = "DOMEIN", custom_domain = true }]
+
+# Static assets (PLAN v3 4.1): the deploy bundle of bundle.mjs (live/, the byte-identical lesson copy, the root config.js),
+# served on the same origin as the relay. Files are served before the Worker runs; '/', '/k' and the short link '/k/<code>'
+# reach the Worker (src/worker.js page routes). Build it first: npm run bundel (npm run deploy does that itself).
+[assets]
+directory = "./dist/site"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
 
 # No request logs (PLAN v3 DM1): the relay keeps no frame, key or IP log.
 [observability]

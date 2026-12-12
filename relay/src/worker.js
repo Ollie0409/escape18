@@ -16,6 +16,9 @@
    Every route with a class code checks the 2 check characters (secret CODE_GEHEIM) before any object is reached; a wrong code
    counts against CODE_LIMIET. Nothing is logged: no frames, keys, team ids or IPs (observability is off in wrangler.toml).
    Pings ({"t":"ping"}) are answered by the runtime ({"t":"pong"}) and never wake a hibernating object (S6).
+   - Pages (VE8): Workers static assets serve the deploy bundle (live/, the byte-identical lesson copy, the root config.js) on
+     the same own domain; '/' and '/k' redirect to /live/, '/k/<class code>' is the short join link (to /live/speel/?klas=).
+     Pages of this Worker's own origin are always allowed, so the domain is one line in wrangler.toml and nowhere else.
    BENCH = '1' (bench/capacity.mjs only, never in wrangler.toml) adds GET /__bench with call counters. */
 import { DurableObject } from 'cloudflare:workers';
 import P from '../../live/core/protocol.js';
@@ -23,7 +26,7 @@ import catalog from '../../live/catalog.json' with { type: 'json' };
 import { Room } from './room.js';
 import { Beheer as BeheerCore } from './beheer.js';
 import { catalogIndex, CLOSED_LESSONS, corsHeaders, errorFrame, FALLBACK_BODY_MAX, jsonHeaders, MAX_BODY, originAllowed, originList,
-  parseCreateBody, parseFallbackBody, parsePath, pilotGate, planOf, readBodyCapped } from './shared.js';
+  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate, planOf, readBodyCapped } from './shared.js';
 
 // Lessons known to this deployment (bundled at deploy time: redeploy after adding a lesson to live/catalog.json).
 const CAT = catalogIndex(catalog);
@@ -130,22 +133,36 @@ async function recover(req, env, code, cors) {
   return json(r, 200, cors);
 }
 
+// Everything that is not an API route (PLAN v3 4.1, VE8). Workers static assets serve the files of the deploy bundle
+// (bundle.mjs: live/, the lesson copy, the root config.js) before this Worker runs; a request reaches this function only when
+// no file matches. '/' and '/k' go to the start page, '/k/<code>' is the short join link. Anything else under /api/ is 404,
+// the rest goes to the asset binding (its own 404). Without a bundle (tests, `wrangler dev` before `npm run bundel`) 404.
+function page(req, env, url) {
+  if (url.pathname.startsWith('/api/')) return text('Not found', 404);
+  if (req.method !== 'GET' && req.method !== 'HEAD') return text('Method not allowed', 405, { Allow: 'GET, HEAD' });
+  const to = pageRedirect(url.pathname);
+  if (to) return new Response(null, { status: 302, headers: { Location: new URL(to, url).href, 'Cache-Control': 'no-store' } });
+  if (env.ASSETS && typeof env.ASSETS.fetch === 'function') return env.ASSETS.fetch(req);
+  return text('Not found', 404);
+}
+
 export default {
   async fetch(req, env) {
     bump(env, 'worker', 'requests');
     const url = new URL(req.url);
     const origin = req.headers.get('Origin') || '';
-    const allowed = originList(env.ALLOWED_ORIGINS);
-    if (url.pathname === '/health') return text('ok', 200, originAllowed(origin, allowed) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {});
+    const allowed = originList(env.ALLOWED_ORIGINS), self = url.origin; // VE8: this Worker's own pages are always allowed
+    if (url.pathname === '/health') return text('ok', 200, originAllowed(origin, allowed, self) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {});
     if (env.BENCH === '1' && url.pathname === '/__bench') {
       const out = JSON.parse(JSON.stringify(BENCH));
       if (url.searchParams.get('reset') === '1') { BENCH.worker = {}; BENCH.room = {}; BENCH.beheer = {}; }
       return json(out, 200);
     }
     const r = parsePath(url.pathname);
-    if (!r) return text('Not found', 404);
-    // A page origin must be on the list; no Origin = not a browser (a class code and a team or key are still needed).
-    if (origin && !originAllowed(origin, allowed)) return text('Forbidden', 403);
+    if (!r) return page(req, env, url);
+    // A page origin must be on the list (or be this Worker's own); no Origin = not a browser (a class code and a team or key
+    // are still needed).
+    if (origin && !originAllowed(origin, allowed, self)) return text('Forbidden', 403);
     const cors = origin ? corsHeaders(origin, 'GET, POST, OPTIONS') : {};
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (env.JURISDICTION && !secretOf(env)) return json({ error: 'config' }, 503, cors); // production needs its secret
@@ -164,7 +181,7 @@ export default {
       return json(Object.assign({ plan: planOf(env) }, await adminStub(env).setSwitch(b.nieuweKlassen)), 200, cors);
     }
     if (r.route === 'klas') {
-      if (!originAllowed(origin, allowed)) return text('Forbidden', 403); // a new class only from an allowed page
+      if (!originAllowed(origin, allowed, self)) return text('Forbidden', 403); // a new class only from an allowed page
       return createClass(req, env, cors);
     }
     if (r.route === 'ws') {

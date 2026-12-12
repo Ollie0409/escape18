@@ -15,9 +15,26 @@ export function originList(s) {
 }
 
 // An origin is allowed when it equals a list entry, or equals an entry plus a port (http://localhost -> http://localhost:5173).
-export function originAllowed(origin, list) {
+// self: the origin of the request URL itself. PLAN v3 VE8: pages, lessons and relay share one own domain, so a page of this
+// Worker is always allowed and the domain never has to be added to ALLOWED_ORIGINS (the domain stays one line in wrangler.toml).
+export function originAllowed(origin, list, self) {
   if (typeof origin !== 'string' || !origin) return false;
+  if (typeof self === 'string' && self && origin === self) return true;
   return list.some((e) => origin === e || (origin.startsWith(e + ':') && /^\d{1,5}$/.test(origin.slice(e.length + 1))));
+}
+
+// Page routes of the own domain (PLAN v3 VE8, LE1). -> a redirect target (path plus query) or null (a static file or an API
+// route). '/' and '/k' go to the start page of the live mode; the short join link '/k/<class code>' (spaces, dashes and lower
+// case allowed, as typed from a poster) goes to the pupil page with the code. A code with the wrong form lands on the start
+// page, never on an error page: the pupil types the code there. Check characters are tested by the pupil page and the relay.
+export const SHORT_PREFIX = '/k/';
+export function pageRedirect(pathname) {
+  if (pathname === '/' || pathname === '/k' || pathname === '/k/') return '/live/';
+  if (typeof pathname !== 'string' || !pathname.startsWith(SHORT_PREFIX)) return null;
+  let raw = pathname.slice(SHORT_PREFIX.length);
+  try { raw = decodeURIComponent(raw); } catch (e) { return '/live/'; }
+  const code = P.normCode(raw.replace(/\/+$/, ''));
+  return P.CLASS_RE.test(code) ? '/live/speel/?klas=' + code : '/live/';
 }
 
 export function corsHeaders(origin, methods) {

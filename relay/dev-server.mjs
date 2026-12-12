@@ -2,7 +2,8 @@
 /* Escape 18 relay for local play and tests: Node + `ws`, around the SAME class object as the Worker (src/room.js, run by
    node-host.mjs on node:sqlite) and the same admin object (src/beheer.js). Same routes as src/worker.js (PLAN v3 4.1):
    POST /api/klas, GET /api/klas/{code}/ws, POST /api/klas/{code}/zend, GET /api/klas/{code}/stand, POST /api/klas/{code}/herstel,
-   GET /api/netwerktest (also as a socket), GET /api/status, POST /api/beheer, GET /health. Class codes carry check characters
+   GET /api/netwerktest (also as a socket), GET /api/status, POST /api/beheer, GET /health, and the page routes '/', '/k' and
+   the short join link '/k/<class code>' (PLAN v3 VE8). Class codes carry check characters
    made with this process's secret (opts.secret). There is no rate-limit binding here (that is Cloudflare's), and the pilot lock
    is only on with opts.pilot (tests).
    hibernate: 'always' (option --hibernate) rebuilds every class object from storage and socket attachments before each event:
@@ -21,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import P from '../live/core/protocol.js';
 import { CLOSED_LESSONS, DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, FALLBACK_BODY_MAX, jsonHeaders, MAX_BODY, originAllowed, originList,
-  parseCreateBody, parseFallbackBody, parsePath, pilotGate } from './src/shared.js';
+  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate } from './src/shared.js';
 import { readStored } from './src/room.js';
 import { Beheer } from './src/beheer.js';
 import { ClassHost, FakeWs, NodeSql } from './node-host.mjs';
@@ -218,6 +219,9 @@ export function startDevServer(opts) {
     if (r) { onApi(req, res, url, origin, r).catch(() => { try { send(res, 500, '{"error":"relay"}', jsonHeaders()); } catch (e) { /* gone */ } }); return; }
     if (url.pathname.startsWith('/api/')) return send(res, 404, 'Not found');
     if (!staticOn) return send(res, 404, 'Not found');
+    // The short join link /k/<code> and '/' as on the own domain (src/worker.js page routes, PLAN v3 VE8).
+    const to = pageRedirect(url.pathname);
+    if (to && (req.method === 'GET' || req.method === 'HEAD')) return send(res, 302, '', { Location: to });
     const host = String(req.headers.host || '').replace(/[^A-Za-z0-9.:\[\]-]/g, '') || 'localhost';
     serveStatic(req, res, url, root, 'ws://' + host, cat.known);
   });

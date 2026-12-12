@@ -27,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { unstable_startWorker } from 'wrangler';
 import { WebSocket } from 'ws';
 import P from '../../live/core/protocol.js';
+import { ensureAssetsDir } from '../bundle.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
 const QUICK = process.argv.includes('--quick');
@@ -75,6 +76,7 @@ function workerdCpu() {
 }
 
 async function startWorker() {
+  ensureAssetsDir(); // [assets] in wrangler.toml: the folder must exist (empty when no bundle was built)
   const w = await unstable_startWorker({
     config: fileURLToPath(new URL('../wrangler.toml', import.meta.url)),
     bindings: {

@@ -1,3 +1,5 @@
 node_modules/
 .wrangler/
 .dev.vars
+# deploy bundle (bundle.mjs), built before every deploy
+dist/
