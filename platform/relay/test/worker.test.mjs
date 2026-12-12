@@ -115,7 +115,7 @@ test('worker: wedstrijd mode through the Durable Object (flag check, names, acks
   assert.equal(T.snapshot.cls.mode, 'wedstrijd');
   assert.equal(T.snapshot.cls.research, false);
   const p = await pupil(wsBase, code, 'TeamAAAA01');
-  assert.equal(p.welcome.label, 'De Toeslagtijgers');
+  assert.equal(p.welcome.label, 'De Tegoedtijgers');
   p.send({ t: 'name', i: 4 });
   assert.deepEqual(await p.take('name'), { t: 'name', i: 4, label: 'De Loonleeuwen', left: 4 });
   p.send({ t: 'events', seq: 1, batch: [ev('answer', { room: 'contract', q: 'proeftijd', first: true }, code, 'eerste-bijbaan')] });

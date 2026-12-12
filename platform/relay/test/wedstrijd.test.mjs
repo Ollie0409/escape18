@@ -99,7 +99,7 @@ test('TEAM_NAMES: 40 distinct names, at most 22 characters, "De " plus one word,
   // distinct at a glance: no two names share the word after "De " up to its first 6 letters
   const heads = N.map((n) => n.slice(3, 9).toLowerCase());
   assert.equal(new Set(heads).size, 40, 'prefixes ' + heads.join(','));
-  assert.equal(P.teamName(0), 'De Toeslagtijgers');
+  assert.equal(P.teamName(0), 'De Tegoedtijgers');
   assert.equal(P.teamName(40), null);
   assert.equal(P.teamName('1'), null);
   assert.equal(P.teamName(1.5), null);
@@ -114,11 +114,11 @@ test('names: the relay gives the first free name; label becomes the name for the
   rx(core, t, { t: 'hello' });
   const a = join(core, w.code, tid(1));
   assert.equal(a.welcome.name, 0);
-  assert.equal(a.welcome.label, 'De Toeslagtijgers');
+  assert.equal(a.welcome.label, 'De Tegoedtijgers');
   assert.deepEqual(a.welcome.taken, [0]);
   assert.equal(a.welcome.left, P.MAX_NAME_SWITCHES);
   const teamUp = to(core, a.outs, t).find((m) => m.t === 'team');
-  assert.equal(teamUp.team.label, 'De Toeslagtijgers');
+  assert.equal(teamUp.team.label, 'De Tegoedtijgers');
   assert.equal(teamUp.team.name, 0);
   const b = join(core, w.code, tid(2));
   assert.equal(b.welcome.label, 'De Budgetbevers');

@@ -22,15 +22,16 @@
   var TIMER_ACTIONS = ['start', 'pause', 'resume', 'add'];
   var MODES = ['les', 'wedstrijd']; // class mode; 'les' when absent (older clients and stored classes)
   // Wedstrijdmodus team names: fixed list, assigned by the relay (first free one). A team may switch to another free name in the
-  // lobby by index only ({t:'name', i}); free text is never accepted. Order is part of the protocol: append only.
+  // lobby by index only ({t:'name', i}); free text is never accepted. Order is part of the protocol: append only once deployed
+  // (the index is in the wedstrijd result code). Reviewed in fase 4a (pupil voice and compliance): docs/wedstrijdmodus/teamnamen-toets.md.
   var TEAM_NAMES = [
-    'De Toeslagtijgers', 'De Budgetbevers', 'De Saldospechten', 'De Huurhazen', 'De Loonleeuwen',
-    'De Bonnetjesberen', 'De Polisuilen', 'De Rentereigers', 'De Belastingbuffels', "De Zorgzebra's",
-    'De Kassakraaien', 'De Pinpingu\u00efns', "De Contractcobra's", 'De Spaarmuizen', 'De Rekeningree\u00ebn',
-    'De Muntmarmotten', 'De Centenegels', 'De Begrotingsbijen', 'De Premiepanters', 'De Bankbuizerds',
-    'De Studieschildpadden', "De Factuurflamingo's", "De Aflossingsalpaca's", "De Kortingkoala's", 'De Huishoudhamsters',
-    'De Inkomensijsvogels', 'De Vakantiegeldvossen', 'De Stageooievaars', 'De Dossierdolfijnen', 'De Werkwolven',
-    'De Opslagotters', 'De Garantiegiraffen', 'De Kostenkangoeroes', 'De Valutavalken', 'De Buffereekhoorns',
+    'De Tegoedtijgers', 'De Budgetbevers', 'De Saldospechten', 'De Huurhazen', 'De Loonleeuwen',
+    'De Bonnetjesberen', 'De Polispelikanen', 'De Renterobben', 'De Belastingbizons', "De Zorgzebra's",
+    'De Kassakraaien', 'De Pinpingu\u00efns', "De Bijbaanbeluga's", 'De Spaarmuizen', 'De Rekeningreigers',
+    'De Muntmarmotten', "De Centencavia's", 'De Begrotingsbijen', 'De Premiepanters', "De Banklama's",
+    'De Studiekameleons', "De Factuurflamingo's", "De Aflossingsalpaca's", "De Kortingskoala's", 'De Huishoudhamsters',
+    'De Fooienforellen', 'De Vakantiegeldvossen', 'De Stagestieren', 'De Dossierdolfijnen', 'De Werkwolven',
+    'De Opslagotters', 'De Garantiegiraffen', 'De Kostenkangoeroes', 'De Valutavalken', "De Bufferpanda's",
     'De Maandmieren', 'De Kluiskikkers', 'De Zakgeldzeehonden', 'De Pensioenpauwen', 'De Dekkingsdassen'
   ];
   var WISHES = ['zorgverzekering', 'abonnementen', 'verzekeringen', 'belasting', 'budget', 'studiekeuze', 'studiefinanciering', 'wonen', 'werk', 'anders'];
