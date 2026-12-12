@@ -34,7 +34,9 @@
     T = T || {};
     var L = lessonIndex(lessonRooms);
     var first = 0, firstHint = 0;
-    if (T.qs && typeof T.qs === 'object') {
+    if (T.rc && typeof T.rc === 'object') { // counts from a wedstrijd result code (core/resultcode.js), see stateFromCounts
+      first = Math.max(0, Math.floor(Number(T.rc.firstRight) || 0)); firstHint = Math.max(0, Math.floor(Number(T.rc.firstHint) || 0));
+    } else if (T.qs && typeof T.qs === 'object') {
       Object.keys(T.qs).forEach(function (k) {
         var cut = k.indexOf('/');
         if (cut < 0 || !questionOk(L, k.slice(0, cut), k.slice(cut + 1))) return;
@@ -114,5 +116,18 @@
     return S;
   }
 
-  return { POINTS: POINTS, score: score, compare: compare, rank: rank, newState: newState, track: track };
+  // A team state from the counts of a wedstrijd result code (core/resultcode.js decode: score.firstRight, score.firstHint,
+  // roomsDone, finished). score() of it gives the points the pupil app showed: the code holds exactly what score() counts.
+  // The rooms done are the first roomsDone rooms of the lesson (only their number counts); prefer = room ids already known
+  // as done (from the relay), so the board keeps them. Times are unknown (null): they only matter for a tie.
+  function stateFromCounts(c, lessonRooms, prefer) {
+    c = c || {};
+    var ids = lessonIndex(lessonRooms).ids || [], n = Math.max(0, Math.floor(Number(c.roomsDone) || 0)), done = [];
+    (Array.isArray(prefer) ? prefer : []).forEach(function (r) { if (done.length < n && ids.indexOf(r) >= 0 && done.indexOf(r) < 0) done.push(r); });
+    ids.forEach(function (r) { if (done.length < n && done.indexOf(r) < 0) done.push(r); });
+    var sc = c.score || c;
+    return { rc: { firstRight: sc.firstRight || 0, firstHint: sc.firstHint || 0 }, roomsDone: done, finished: c.finished === true, finishedAt: null, lastProgressAt: null };
+  }
+
+  return { POINTS: POINTS, score: score, stateFromCounts: stateFromCounts, compare: compare, rank: rank, newState: newState, track: track };
 });

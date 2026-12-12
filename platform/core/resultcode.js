@@ -1,8 +1,14 @@
 /* Escape 18 platform: offline result code (SPEC "Offline fallback" level 2).
-   40 bits as 8 symbols from ALPH, shown XXXX-XXXX. 35 data bits (7 symbols) plus one checksum symbol.
+   Short code (every lesson mode): 40 bits as 8 symbols from ALPH, shown XXXX-XXXX. 35 data bits (7 symbols) plus one checksum symbol.
    Data bits, MSB first: lessonIdx 5 | roomsDone 3 | roomsTotal 3 | firstRightPct10 4 | hints 4 | pre 3 | post 3 | checkMax 3 | minutes 6 | finished 1.
-   Checksum: (sum over the 7 data symbols of value * weight_i) mod 32. The weights are odd (1, 3, 5, ... 13) so that every
-   single-character substitution changes the checksum (an even weight would miss some changes, e.g. weight 2 with delta 16).
+   Long code (wedstrijdmodus, fase 3): the same 7 data symbols, then 4 extension symbols (20 bits), then one checksum symbol:
+   12 symbols shown XXXX-XXXX-XXXX. Extension bits, MSB first: ver 2 (= 1) | name 6 (index into TEAM_NAMES, 63 = none) |
+   firstRight 6 | firstHint 6. firstRight and firstHint are the counts core/score.js scores (right at the first try without and
+   with a hint, first answer per question, only questions of the lesson); with roomsDone and finished they give exactly the points
+   of core/score.js (see score.stateFromCounts). No personal data: a name index from a fixed list and counts only.
+   Checksum: (sum over the data symbols of value * weight_i) mod 32, weights 1, 3, 5, ... (odd), so that every single-character
+   substitution changes the checksum (an even weight would miss some changes, e.g. weight 2 with delta 16). Old 8 symbol codes
+   decode exactly as before.
    SLUGS is append-only: the index of a lesson is part of every code already handed out. */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.E18P_ResultCode = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -18,12 +24,29 @@
     // Lesson factory 4 Dec 2026 (04h, listed in PR #45).
     'je-eerste-maand-vmbo'];
   var FIELDS = [['lessonIdx', 5], ['roomsDone', 3], ['roomsTotal', 3], ['pct10', 4], ['hints', 4], ['pre', 3], ['post', 3], ['checkMax', 3], ['minutes', 6], ['finished', 1]];
-  var UNKNOWN = 7;
+  var EXT = [['ver', 2], ['name', 6], ['firstRight', 6], ['firstHint', 6]];
+  var UNKNOWN = 7, NO_NAME = 63, EXT_VER = 1;
 
   function clampInt(v, lo, hi) { v = Math.round(Number(v)); if (!isFinite(v)) v = lo; return Math.max(lo, Math.min(hi, v)); }
-  function checksum(vals) { var s = 0; for (var i = 0; i < 7; i++) s += vals[i] * (2 * i + 1); return s % 32; }
+  function checksum(vals, n) { var s = 0; for (var i = 0; i < (n || 7); i++) s += vals[i] * (2 * i + 1); return s % 32; }
+  function group(s) { var out = []; for (var i = 0; i < s.length; i += 4) out.push(s.slice(i, i + 4)); return out.join('-'); }
+  // Pack fields [[name, bits]] of v into 5-bit symbols (count symbols, MSB first). Every packing here fits in 53 bits.
+  function pack(fields, v, count) {
+    var bits = 0, syms = [];
+    fields.forEach(function (fd) { bits = bits * Math.pow(2, fd[1]) + v[fd[0]]; });
+    for (var i = count - 1; i >= 0; i--) { syms[i] = bits % 32; bits = Math.floor(bits / 32); }
+    return syms;
+  }
+  function unpack(fields, syms) {
+    var bits = 0, v = {};
+    for (var j = 0; j < syms.length; j++) bits = bits * 32 + syms[j];
+    for (var f = fields.length - 1; f >= 0; f--) { var p = Math.pow(2, fields[f][1]); v[fields[f][0]] = bits % p; bits = Math.floor(bits / p); }
+    return v;
+  }
   function scoreBits(v) { return (v === null || v === undefined || v === '' || !isFinite(Number(v))) ? UNKNOWN : clampInt(v, 0, 6); }
 
+  // r: {slug, roomsDone, roomsTotal, firstRightPct, hints, pre, post, checkMax, minutes, finished}; with r.score =
+  // {firstRight, firstHint} (and optionally r.name, an index into TEAM_NAMES) the long wedstrijd code is made.
   function encode(r) {
     r = r || {};
     var idx = SLUGS.indexOf(r.slug);
@@ -41,35 +64,41 @@
       minutes: clampInt(r.minutes, 0, 63),
       finished: r.finished ? 1 : 0
     };
-    var bits = 0; // 35 bits fit in a double exactly
-    FIELDS.forEach(function (fd) { bits = bits * Math.pow(2, fd[1]) + v[fd[0]]; });
-    var syms = [];
-    for (var i = 6; i >= 0; i--) { syms[i] = bits % 32; bits = Math.floor(bits / 32); }
-    syms.push(checksum(syms));
-    var s = syms.map(function (x) { return ALPH[x]; }).join('');
-    return s.slice(0, 4) + '-' + s.slice(4);
+    var syms = pack(FIELDS, v, 7); // 35 bits fit in a double exactly
+    if (r.score && typeof r.score === 'object') {
+      var nm = r.name;
+      var x = { ver: EXT_VER, name: (typeof nm === 'number' && Math.floor(nm) === nm && nm >= 0 && nm < NO_NAME) ? nm : NO_NAME,
+        firstRight: clampInt(r.score.firstRight, 0, 63), firstHint: clampInt(r.score.firstHint, 0, 63) };
+      syms = syms.concat(pack(EXT, x, 4));
+    }
+    syms.push(checksum(syms, syms.length));
+    return group(syms.map(function (k) { return ALPH[k]; }).join(''));
   }
 
   function normalise(str) { return String(str == null ? '' : str).toUpperCase().replace(/[\s-]/g, ''); }
 
   function decode(str) {
     var s = normalise(str);
-    if (s.length !== 8) return { ok: false, err: 'lengte' };
-    var syms = [];
-    for (var i = 0; i < 8; i++) { var k = ALPH.indexOf(s[i]); if (k < 0) return { ok: false, err: 'teken' }; syms.push(k); }
-    if (checksum(syms) !== syms[7]) return { ok: false, err: 'controle' };
-    var bits = 0;
-    for (var j = 0; j < 7; j++) bits = bits * 32 + syms[j];
-    var v = {};
-    for (var f = FIELDS.length - 1; f >= 0; f--) { var p = Math.pow(2, FIELDS[f][1]); v[FIELDS[f][0]] = bits % p; bits = Math.floor(bits / p); }
+    if (s.length !== 8 && s.length !== 12) return { ok: false, err: 'lengte' };
+    var syms = [], n = s.length - 1;
+    for (var i = 0; i < s.length; i++) { var k = ALPH.indexOf(s[i]); if (k < 0) return { ok: false, err: 'teken' }; syms.push(k); }
+    if (checksum(syms, n) !== syms[n]) return { ok: false, err: 'controle' };
+    var v = unpack(FIELDS, syms.slice(0, 7));
     if (v.lessonIdx >= SLUGS.length) return { ok: false, err: 'les' };
     if (v.roomsDone > v.roomsTotal || v.pct10 > 10) return { ok: false, err: 'waarde' };
-    return {
-      ok: true, err: null, code: s.slice(0, 4) + '-' + s.slice(4),
+    var out = {
+      ok: true, err: null, code: group(s),
       slug: SLUGS[v.lessonIdx], roomsDone: v.roomsDone, roomsTotal: v.roomsTotal, firstRightPct: v.pct10 * 10, hints: v.hints,
       pre: v.pre === UNKNOWN ? null : v.pre, post: v.post === UNKNOWN ? null : v.post, checkMax: v.checkMax,
-      minutes: v.minutes, finished: v.finished === 1
+      minutes: v.minutes, finished: v.finished === 1, score: null, name: null
     };
+    if (n === 11) {
+      var x = unpack(EXT, syms.slice(7, 11));
+      if (x.ver !== EXT_VER) return { ok: false, err: 'versie' };
+      out.score = { firstRight: x.firstRight, firstHint: x.firstHint };
+      out.name = x.name === NO_NAME ? null : x.name;
+    }
+    return out;
   }
 
   return { ALPH: ALPH, SLUGS: SLUGS, encode: encode, decode: decode, normalise: normalise };
