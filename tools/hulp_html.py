@@ -338,7 +338,7 @@ class Site:
             '<section><h2>Wat moet je doen?</h2>%s</section>' % t('Wat moet je doen'),
             '<section><h2>Wat als je niets doet?</h2>%s</section>' % t('Wat als je niets doet'),
             '<section class="let-op"><h2>Is de termijn al voorbij?</h2>%s</section>' % t('Termijn al voorbij'),
-            '<section><h2>Is hij echt?</h2>%s<p class="vast">Kenmerken bewijzen niets. Zoek de officiële site zelf op en check het daar.</p>%s</section>' % (
+            '<section><h2>Is hij echt?</h2>%s<p class="vast">Kenmerken bewijzen niets. Zoek de officiële site zelf op en kijk daar.</p>%s</section>' % (
                 t('Is hij echt'), echt),
             '<section id="gratis-hulp"><h2>Gratis hulp</h2>%s%s%s<p><a href="../../gratis-hulp/">Alle hulp, ook bij jou in de buurt</a></p></section>' % (
                 t('Gratis hulp'), hulpkaarten, gemeente_html(True) if self.lokaal() else ''),
