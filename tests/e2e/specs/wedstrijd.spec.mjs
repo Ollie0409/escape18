@@ -433,13 +433,13 @@ test('WebSocket blocked: a pupil plays the whole class over short requests, even
   let t0 = Date.now();
   await lessonEvents(p, code, [['start', {}], ['answer', { room: R[0].id, q: R[0].questions[0], first: true, tries: 1, right: true }],
     ['answer', { room: R[0].id, q: R[0].questions[1], first: true, tries: 1, hint: true, right: true }], ['room', { room: R[0].id }]]);
-  await expect(goalText(page)).toHaveText('Samen 1 van ' + goal + ' kamers open', { timeout: 6000 });
+  await expect.poll(() => goalText(page).textContent(), { intervals: [100], timeout: 6000 }).toBe('Samen 1 van ' + goal + ' kamers open'); // looks every 100 ms: the default, once per second, would add up to a second to the time measured below
   expect(Date.now() - t0, 'first bundle on the board').toBeLessThan(6000);
   await expect(p.locator('#bar-pts-n')).toHaveText('45');
   t0 = Date.now();
   await lessonEvents(p, code, [['answer', { room: R[1].id, q: R[1].questions[0], first: true, tries: 1, right: true }],
     ['answer', { room: R[1].id, q: R[1].questions[1], first: false, tries: 2, right: true }], ['room', { room: R[1].id }]]);
-  await expect(goalText(page)).toHaveText('Samen 2 van ' + goal + ' kamers open', { timeout: 7000 });
+  await expect.poll(() => goalText(page).textContent(), { intervals: [100], timeout: 7000 }).toBe('Samen 2 van ' + goal + ' kamers open');
   expect(Date.now() - t0, 'second bundle (waits for the 5 s bundle window) on the board').toBeLessThan(7000);
   await expect(p.locator('#bar-pts-n')).toHaveText('90');
   await expect(p.locator('#bar-goal-n')).toHaveText('2 van ' + goal, { timeout: 12000 });
