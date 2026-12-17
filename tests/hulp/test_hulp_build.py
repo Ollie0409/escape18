@@ -48,7 +48,7 @@ class VoorbeeldTest(unittest.TestCase):
             self.assertIn('voorbeeld-incasso', uit.read_text(encoding='utf-8'))
 
     def test_alle_poorten_hebben_een_kapot_voorbeeld(self):
-        self.assertEqual(sorted(p.name for p in KAPOT.iterdir()), ['P%02d' % n for n in range(1, 26)])
+        self.assertEqual(sorted(p.name for p in KAPOT.iterdir()), ['P%02d' % n for n in range(1, 27)])
 
 
 class PoortTest(unittest.TestCase):
@@ -176,11 +176,49 @@ class VooruitTest(unittest.TestCase):
             self.assertNotIn('VERLOOPT', ' '.join(kort))
 
 
+class EchteHulpTest(unittest.TestCase):
+    """P26: hulplijnen (113 en andere) staan alleen op de vaste pagina route/echte-hulp, en daar staat elke hulplijn."""
+
+    def bouw(self, wijzig):
+        with tempfile.TemporaryDirectory() as tmp:
+            doel = Path(tmp) / 'inhoud'
+            shutil.copytree(VOORBEELD, doel)
+            wijzig(doel)
+            return draai(doel, [])
+
+    @staticmethod
+    def vervang(rel, a, b):
+        def doe(doel):
+            p = doel / rel
+            s = p.read_text(encoding='utf-8')
+            assert a in s, a
+            p.write_text(s.replace(a, b, 1), encoding='utf-8')
+        return doe
+
+    def test_onderwerp_buiten_de_pagina(self):
+        for woord in ('Praat met 113.', 'Denk je aan zelfmoord? Praat erover.'):
+            _, codes, regels = self.bouw(self.vervang('routes/echt-of-nep.md', 'kijk daar. [c:advies]', 'kijk daar. [c:advies] %s [c:vb-c1]' % woord))
+            self.assertEqual(codes, {'P26'}, regels)
+        _, codes, regels = self.bouw(self.vervang('routes/echt-of-nep.md', 'kijk daar. [c:advies]', 'kijk daar. [c:advies] Dat kost 113 euro. [c:vb-c4]'))
+        self.assertEqual(codes, set(), regels)
+
+    def test_hulplijn_ontbreekt_op_de_pagina(self):
+        _, codes, regels = self.bouw(self.vervang('routes/echte-hulp.md', ' Praat met {hulp:voorbeeldlijn}. [c:advies]', ''))
+        self.assertEqual(codes, {'P26'}, regels)
+
+    def test_pagina(self):
+        s = (REPO / 'hulp' / 'route/echte-hulp/index.html').read_text(encoding='utf-8')
+        self.assertEqual(s.count('id="voorbeeldlijn"'), 1)
+        self.assertIn('href="../../route/echte-hulp/#voorbeeldlijn"', s)
+        for p in (REPO / 'hulp').rglob('index.html'):
+            self.assertIn('Kijk bij Echte hulp</a>', p.read_text(encoding='utf-8'), p)
+
+
 class HtmlTest(unittest.TestCase):
     """De gecommitte pagina's in hulp/ zijn precies wat de build maakt, en elke interne link bestaat."""
     GEMAAKT = ['index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'icoon-192.png', 'icoon-512.png', 'icoon-maskable-512.png', 'apple-touch-icon.png', 'zoek.js', 'agenda.js', 'gemeente.js', 'zoek/index.html',
                'gratis-hulp/index.html', 'afzender/incassobureau/index.html',
-               'brief/voorbeeld-incasso/index.html', 'route/echt-of-nep/index.html', 'checklist/index.html']
+               'brief/voorbeeld-incasso/index.html', 'route/echt-of-nep/index.html', 'route/echte-hulp/index.html', 'checklist/index.html']
 
     def test_opnieuw_bouwen_geeft_geen_verschil(self):
         with tempfile.TemporaryDirectory() as tmp:

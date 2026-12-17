@@ -115,7 +115,8 @@ def tekst_html(tekst, diensten, diepte):
     for m in hb.HULP_RE.finditer(tekst):
         delen.append(esc(tekst[pos:m.start()]))
         d = diensten.get(m.group(1), {})
-        delen.append('<a href="%sgratis-hulp/#%s">%s</a>' % ('../' * diepte, esc(m.group(1)), esc(d.get('naam', m.group(1)))))
+        pagina = 'route/echte-hulp/' if d.get('soort') == hb.ECHTE_HULP else 'gratis-hulp/'
+        delen.append('<a href="%s%s#%s">%s</a>' % ('../' * diepte, pagina, esc(m.group(1)), esc(d.get('naam', m.group(1)))))
         pos = m.end()
     delen.append(esc(tekst[pos:]))
     return re.sub(r'\s+', ' ', ''.join(delen)).strip()
@@ -230,9 +231,10 @@ class Site:
             '<a class="skip" href="#inhoud">Naar de inhoud</a>',
             '<header>%s%s</header>' % (nav, stempel),
             '<main id="inhoud">', balk_html, inhoud, '</main>',
-            '<footer><p>Dit is geen overheidssite. Je leest algemene uitleg, geen advies over jouw situatie.</p>'
+            '<footer>%s<p>Dit is geen overheidssite. Je leest algemene uitleg, geen advies over jouw situatie.</p>'
             '<p>Wij bewaren niets over jou. Onze hostingpartij kan technische gegevens, zoals je IP-adres, kort bewaren.</p>'
             '<p>Zie je een fout? Mail naar <a href="mailto:%s">%s</a>. Stuur geen foto of gegevens van je brief mee.</p>%s</footer>' % (
+                '<p><a href="%sroute/echte-hulp/">Gaat het niet goed met je? Kijk bij Echte hulp</a></p>' % p if hb.ECHTE_HULP in self.routes else '',
                 CONTACT, CONTACT, '<p><a href="%sroute/over/">Over 18 Hulp en privacy</a></p>' % p if 'over' in self.routes else ''),
             '</body>', '</html>', ''])
 
@@ -358,8 +360,13 @@ class Site:
         for kop, nr, regels in f.secties:
             if kop in ('', 'Claims'):
                 continue
-            delen.append('<section><h2>%s</h2>%s</section>' % (esc(kop), sectie_html(regels, self.diensten, 2)))
-        kaarten = ''.join(dienst_html(i, self.diensten[i], False) for i in sorted(set(hb.HULP_RE.findall(f.tekst))) if i in self.diensten)
+            # Echte hulp: de kaart met het nummer staat direct onder de tekst die hem noemt, niet onderaan.
+            lijnen = [i for i in dict.fromkeys(hb.HULP_RE.findall('\n'.join(t for _, t in regels)))
+                      if self.diensten.get(i, {}).get('soort') == hb.ECHTE_HULP]
+            delen.append('<section><h2>%s</h2>%s%s</section>' % (esc(kop), sectie_html(regels, self.diensten, 2), ''.join(
+                dienst_html(i, self.diensten[i], True) for i in lijnen)))
+        kaarten = ''.join(dienst_html(i, self.diensten[i], False) for i in sorted(set(hb.HULP_RE.findall(f.tekst)))
+                          if i in self.diensten and self.diensten[i].get('soort') != hb.ECHTE_HULP)
         if kaarten:
             delen.append('<section><h2>Hulp</h2>%s</section>' % kaarten)
         if f.fm['id'] == 'over':
@@ -478,7 +485,7 @@ class Site:
             json.dumps(data, ensure_ascii=False, sort_keys=True).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
 
     def gratis_hulp(self):
-        land = [(i, x) for i, x in sorted(self.diensten.items()) if x.get('bereik') == 'landelijk']
+        land = [(i, x) for i, x in sorted(self.diensten.items()) if x.get('bereik') == 'landelijk' and x.get('soort') != hb.ECHTE_HULP]
         volgorde = self.lokaal()
         links = '<ul class="lijst-links">%s</ul>' % ''.join('<li><a href="#%s">%s</a></li>' % (
             esc(self.b.gemeenten[c]['slug']), esc(self.b.gemeenten[c]['naam'])) for c, _ in volgorde)

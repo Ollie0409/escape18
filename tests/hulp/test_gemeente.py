@@ -295,6 +295,7 @@ class BouwregelsV4Test(unittest.TestCase):
             g = (Path(tmp) / 'site' / 'gratis-hulp' / 'index.html').read_text(encoding='utf-8')
             js = (Path(tmp) / 'site' / 'gemeente.js').read_text(encoding='utf-8')
         for x in d['diensten'].values():
-            self.assertIn(x['naam'], g)
+            # een hulplijn staat alleen op de vaste pagina Echte hulp (P26)
+            (self.assertNotIn if x['soort'] == 'echte-hulp' else self.assertIn)(x['naam'], g)
         self.assertIn(lokaal['naam'], js)
         self.assertIn('Voor 40 tot en met 99 jaar.', g)

@@ -17,6 +17,21 @@
    "bron": "VB3",
    "gecontroleerd": "2026-12-12"
   },
+  "voorbeeldlijn": {
+   "naam": "Voorbeeldlijn (verzonnen)",
+   "bereik": "landelijk",
+   "gemeenten": [],
+   "soort": "echte-hulp",
+   "wat": "Een luisterend oor.",
+   "leeftijd_min": null,
+   "leeftijd_max": null,
+   "kosten": "onbekend",
+   "contact": [{"kanaal": "chat", "waarde": "https://example.org/lijn", "tijden": "dag en nacht"}],
+   "url": "https://example.org/voorbeeldlijn",
+   "status": "geverifieerd",
+   "bron": "VB3",
+   "gecontroleerd": "2026-12-12"
+  },
   "voorbeeldloket": {
    "naam": "Voorbeeldloket (verzonnen)",
    "bereik": "lokaal",

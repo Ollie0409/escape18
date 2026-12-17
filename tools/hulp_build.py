@@ -47,7 +47,8 @@ CLAIMKOLOMMEN = ['id', 'claim', 'status', 'bron', 'periode', 'noot', 'goedgekeur
 STATUS = {'KLOPT', 'NUANCE', 'NIET TE VERIFIËREN'}
 GROEPEN = {'nu-al', 'maand-van-verjaardag', 'daarna', 'jaarlijks', 'ouders'}
 HERHAAL = {'geen', 'jaarlijks', 'wekelijks-zondag'}
-HULP_SOORT = {'schuldhulp', 'geldhulp', 'jongeren', 'sociaal-raadslieden', 'vrijwilligers', 'digitaal', 'instantie'}
+HULP_SOORT = {'schuldhulp', 'geldhulp', 'jongeren', 'sociaal-raadslieden', 'vrijwilligers', 'digitaal', 'instantie',
+              'echte-hulp'}  # echte-hulp: hulplijnen die alleen op de vaste pagina route/echte-hulp staan (spec v1.8, P26)
 HULP_STATUS = {'geverifieerd', 'deels', 'niet-te-lezen'}
 HULP_KOSTEN = {'gratis', 'lokaal-tarief', 'onbekend'}
 HULP_KANAAL = {'telefoon', 'whatsapp', 'sms', 'mail', 'chat', 'formulier', 'inloop'}
@@ -55,6 +56,8 @@ DIENST_VELDEN = {'naam', 'bereik', 'gemeenten', 'soort', 'wat', 'leeftijd_min', 
                  'contact', 'url', 'status', 'bron', 'gecontroleerd'}
 BRON_VELDEN = ['id', 'url', 'titel', 'uitgever', 'gelezen', 'kopie_van', 'geblokkeerd']
 
+ECHTE_HULP = 'echte-hulp'
+ECHT_RE = re.compile(r'\b113\b(?! euro)|zelfmoord|zelfdoding|suïcid', re.I)
 ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{1,39}$')
 BRON_ID_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9-]{0,39}$')
 DATUM_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
@@ -433,6 +436,10 @@ class Build:
         for hid in HULP_RE.findall(tekst):
             if hid not in self.diensten:
                 self.r.fout('P21', plek, 'onbekende hulp-id %s' % hid)
+            elif self.diensten[hid].get('soort') == ECHTE_HULP and not self._is_echte_hulp(b):
+                self.r.fout('P26', plek, 'hulplijn %s mag alleen op de route echte-hulp' % hid)
+        if not self._is_echte_hulp(b) and ECHT_RE.search(TAG_RE.sub('', tekst)):
+            self.r.fout('P26', plek, 'dit onderwerp staat alleen op de route echte-hulp')
         delen = segmenten(tekst)
         for i, (seg, tag) in enumerate(delen):
             if tag is None:
@@ -460,6 +467,28 @@ class Build:
                 self.r.fout('P21', plek, 'een citaat draagt alleen [c:advies]')
             for cid in ids:
                 self.segment_tags.append((cid, seg, plek))
+
+    @staticmethod
+    def _is_echte_hulp(b):
+        fm = getattr(b, 'fm', {})
+        return fm.get('soort') == 'route' and fm.get('id') == ECHTE_HULP
+
+    def controleer_echte_hulp(self):
+        """P26: elke hulplijn staat op de vaste pagina, en die pagina bestaat als er hulplijnen zijn."""
+        lijnen = {k for k, d in self.diensten.items() if d.get('soort') == ECHTE_HULP and d.get('status') == 'geverifieerd'}
+        pagina = [b for b in self.bestanden if self._is_echte_hulp(b)]
+        genoemd = set(HULP_RE.findall(pagina[0].tekst)) if pagina else set()
+        for k in sorted(lijnen - genoemd):
+            self.r.fout('P26', 'hulp.json:dienst %s' % k, 'hulplijn staat niet op de route echte-hulp')
+        for k in sorted(genoemd):
+            if k in self.diensten and self.diensten[k].get('soort') == ECHTE_HULP and k not in lijnen:
+                self.r.fout('P26', 'hulp.json:dienst %s' % k, 'hulplijn op de route echte-hulp is niet geverifieerd')
+        for k in sorted(self.diensten):
+            d = self.diensten[k]
+            if d.get('soort') != ECHTE_HULP and ECHT_RE.search('%s %s' % (d.get('naam'), d.get('wat'))):
+                self.r.fout('P26', 'hulp.json:dienst %s' % k, 'hulplijn zonder soort echte-hulp')
+            if d.get('soort') == ECHTE_HULP and d.get('bereik') != 'landelijk':
+                self.r.fout('P26', 'hulp.json:dienst %s' % k, 'een hulplijn is landelijk')
 
     # ---------- claims ----------
     def lees_claims(self, b, regels):
@@ -772,6 +801,7 @@ class Build:
                 self.verwerk_body(b, soort)
         self.lees_afzenders()
         self.verwijzingen()
+        self.controleer_echte_hulp()
         gezien = {}
         for b in self.bestanden:
             i = b.fm.get('id')
