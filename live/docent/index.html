@@ -132,7 +132,7 @@
         </fieldset>
         <div class="field" id="suProefWrap" hidden>
           <label for="suProef">Testsleutel</label>
-          <span class="hint" id="suProefHint">Alleen voor proeflessen tot 26 februari 2027. U krijgt hem van Escape 18.</span>
+          <span class="hint" id="suProefHint">Alleen voor proeflessen. U krijgt hem van Escape 18.</span>
           <input type="password" id="suProef" autocomplete="off" spellcheck="false" aria-describedby="suProefHint">
         </div>
         <p id="suErr" class="err" role="alert"></p>
@@ -200,6 +200,7 @@
           </span>
           <span class="hint">tussen 5 en 90 minuten</span>
         </div>
+        <p class="note warn" id="oldNote" role="alert" tabindex="-1" hidden>Deze klas is te lang geleden aangemaakt. Na 12 uur wist de server een klas, ook tijdens een les. Maak een nieuwe klas aan en laat de teams opnieuw meedoen.</p>
         <div class="row">
           <button type="button" class="btn big" id="btnStart">Start de les</button>
         </div>

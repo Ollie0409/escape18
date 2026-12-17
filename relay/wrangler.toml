@@ -51,7 +51,7 @@ tag = "v3"
 new_sqlite_classes = ["Tellingen"]
 
 # Rate-limit bindings (VE10, VE3): Cloudflare counts per key (the client IP); the Worker stores nothing.
-# With an own domain a Cloudflare rate-limit rule on POST /api/klas comes on top (one rule on the free plan).
+# No rate-limit rule in the dashboard on top: on the free plan it cannot filter on POST, and a rule on the path would hit a whole school behind one IP.
 [[ratelimits]]
 name = "KLAS_LIMIET"
 namespace_id = "1801"

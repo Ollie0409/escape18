@@ -27,6 +27,7 @@
   var MAX_FRAME = 65536, MAX_BATCH = 200;
   // VE3: 20 teams per class by default, the teacher can raise it to 30.
   var MAX_TEAMS = 20, MAX_TEAMS_UP = 30;
+  var LATE_MS = 60000;         // lesson events that arrive this long after the end still count (the last bundle, a paced resend)
   var STOP_GRACE_MS = 30000;   // DO8: after the timer reaches 0, 30 s "Maak je vraag af", then the alarm stops the lesson
   var HTTP_ONLINE_MS = 25000;  // a team on the fallback counts as online this long after its last request
   var RECOVERY_TRIES = 5, RECOVERY_LOCK_MS = 10 * 60 * 1000; // DO16: 5 wrong recovery codes, then 10 minutes closed
@@ -74,8 +75,9 @@
   };
   var TEACHER_ONLY = ['timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'vorm', 'weg', 'hernoem', 'wipe'];
   // gone: the class was wiped ("Deze les bestaat niet meer"); docent: a teacher frame without the key; rate: too many frames;
-  // taken: another device took over the lesson with the recovery code.
-  var ERRORS = ['no-class', 'ended', 'full', 'key', 'team', 'role', 'bad-frame', 'gone', 'docent', 'rate', 'taken'];
+  // taken: another device took over the lesson with the recovery code; druk: too many sockets for this class right now (not final:
+  // the client tries again or moves to the fallback).
+  var ERRORS = ['no-class', 'ended', 'full', 'key', 'team', 'role', 'bad-frame', 'gone', 'docent', 'rate', 'taken', 'druk'];
 
   // ---------- validators (Code.gs) ----------
   function vInt(lo, hi) { return function (v) { return (typeof v === 'number' && Math.floor(v) === v && v >= lo && v <= hi) ? v : undefined; }; }
@@ -271,7 +273,7 @@
     V: V, ALPH: ALPH, B62: B62, CODE_RE: CODE_RE, TEAM_RE: TEAM_RE, KEY_RE: KEY_RE, SLUG_RE: SLUG_RE, PRODUCT_RE: PRODUCT_RE,
     CODE_ALPH: CODE_ALPH, CLASS_RE: CLASS_RE, RECOVERY_RE: RECOVERY_RE,
     MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_TEAMS_UP: MAX_TEAMS_UP, MAX_BATCH: MAX_BATCH, VORMEN: VORMEN, GOAL_FACTOR: GOAL_FACTOR, classGoal: classGoal, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
-    STOP_GRACE_MS: STOP_GRACE_MS, HTTP_ONLINE_MS: HTTP_ONLINE_MS, RECOVERY_TRIES: RECOVERY_TRIES, RECOVERY_LOCK_MS: RECOVERY_LOCK_MS,
+    STOP_GRACE_MS: STOP_GRACE_MS, LATE_MS: LATE_MS, HTTP_ONLINE_MS: HTTP_ONLINE_MS, RECOVERY_TRIES: RECOVERY_TRIES, RECOVERY_LOCK_MS: RECOVERY_LOCK_MS,
     COLOURS: COLOURS, MODES: MODES, TEAM_NAMES: TEAM_NAMES, STATES: STATES, TIMER_ACTIONS: TIMER_ACTIONS, MSG: MSG, ERRORS: ERRORS, TEACHER_ONLY: TEACHER_ONLY,
     EVENT_TYPES: Object.keys(TYPES), cleanEvent: cleanEvent, scrubText: scrubText,
     sha256: sha256, hmac: hmac, hashKey: hashKey, sameHash: sameHash,

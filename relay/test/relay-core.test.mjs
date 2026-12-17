@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import P from '../../live/core/protocol.js';
 import RC from '../../live/core/relay-core.js';
-import { ev, LESSON } from './helpers.mjs';
+import { ev, LESSON, begin } from './helpers.mjs';
 
 const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 
@@ -99,6 +99,7 @@ test('frames before hello are ignored; bad JSON gives bad-frame', () => {
 test('events: applied to team state, acked; duplicate seq acked without double count', () => {
   const { core, c, tconn } = classWithTeacher();
   const { conn } = join(core, c.code, 'TeamAAAA01');
+  begin(core, c);
   const batch = [
     ev('start', {}, c.code),
     ev('answer', { room: 'erin-eruit', q: 'vast', first: true, tries: 1 }, c.code),
@@ -127,6 +128,7 @@ test('events: applied to team state, acked; duplicate seq acked without double c
 test('events: other class, other lesson and invalid events are dropped; end finishes the team', () => {
   const { core, c } = classWithTeacher();
   const { conn } = join(core, c.code, 'TeamAAAA01');
+  begin(core, c);
   rx(core, conn, { t: 'events', seq: 1, batch: [ev('room', { room: 'erin-eruit' }, 'ZZZZZ'), ev('room', { room: 'erin-eruit' }, c.code, 'verzekerd'), ev('answer', { room: 'erin-eruit' }, c.code), { type: 'evil' }] });
   assert.deepEqual(core.exportClass(c.code).teams[0].roomsDone, []);
   assert.equal(core.exportClass(c.code).teams[0].answers.n, 0);
@@ -231,6 +233,7 @@ test('sweep: ended class goes 10 minutes after the end, any class after 12 hours
 test('dump/load: state survives, teams come back offline, the key still works', () => {
   const { core, c, clock } = classWithTeacher();
   const { conn } = join(core, c.code, 'TeamAAAA01');
+  begin(core, c);
   rx(core, conn, { t: 'events', seq: 3, batch: [ev('room', { room: 'erin-eruit' }, c.code)] });
   const saved = JSON.parse(JSON.stringify(core.dump()));
   const core2 = RC.create({ now: () => clock.t, rooms: RC.roomsFromCatalog(catalog), wedstrijd: RC.wedstrijdFromCatalog(catalog) });
@@ -247,6 +250,7 @@ test('dump/load: state survives, teams come back offline, the key still works', 
 test('connect with resume (hibernation hook): greeted without a new welcome; unknown team not resumed', () => {
   const { core, c } = classWithTeacher();
   join(core, c.code, 'TeamAAAA01');
+  begin(core, c);
   const core2 = RC.create({ rooms: RC.roomsFromCatalog(catalog), wedstrijd: RC.wedstrijdFromCatalog(catalog) });
   core2.load(core.dump());
   const t = core2.connect(c.code, { role: 'teacher', key: c.key, resume: true });

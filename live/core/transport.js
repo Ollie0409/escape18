@@ -42,6 +42,8 @@
   var POLL_PUPIL_MS = 10000, POLL_TEACHER_MS = 3000; // VE5: how often the fallback asks for the state when it sent nothing
   var REQ_MS = 10000;          // a fallback request without an answer within this time counts as failed
   var BUNDLE_MS = 5000;        // S5: at most one events frame per 5 s
+  var FLUSH_BURST = 6;         // unacked frames sent at once after a reconnect; hello, key and ping use the rest of the relay's burst of 10 (VE3)
+  var FLUSH_PACE_MS = 1500;    // the others follow one by one, below the relay's 1 frame per second
   var RESEND_MS = 185000;      // S8: an unacked frame goes again after this (just over two relay checkpoints of 90 s): its resend brings the checkpoint
 
   // fetch with a timeout; resolves to the JSON answer, rejects on network errors, timeouts, 429 and other HTTP errors.
@@ -217,7 +219,7 @@
     // Channel: 'local', or for a relay 'ws' (WebSocket) or 'poll' (the fallback with short requests); see WS_FAILS and PROBE_MS.
     var via = !ws ? 'local' : (o.via === 'poll' || typeof root.WebSocket !== 'function') ? 'poll' : 'ws';
     var wsFails = 0, pollFails = 0, greeted = false, switchNow = false, switching = false, probeT = 0;
-    var sentAt = {};
+    var sentAt = {}, outbox = [], paceT = 0; // outbox: seqs still to go out, paced
 
     function emit(type, data) { (handlers[type] || []).slice().forEach(function (fn) { try { fn(data); } catch (e) { setTimeout(function () { throw e; }); } }); }
     function setStatus(s) { if (s !== status) { status = s; emit('status', s); } }
@@ -243,13 +245,32 @@
       if (msg.t === 'ack') acked(msg);
       if (msg.t === 'welcome' || msg.t === 'snapshot') { attempt = 0; greeted = true; if (via === 'ws') wsFails = 0; else pollFails = 0; flushQueue(); }
       if (msg.t === 'error' && FATAL.indexOf(msg.code) >= 0) { fatal = true; }
+      // Too many frames at once: the relay does not say which one it refused, so everything unacked goes again, slowly (it never counts a seq twice).
+      if (msg.t === 'error' && msg.code === 'rate' && via === 'ws' && link && queue.length) { outbox = queue.map(function (f) { return f.seq; }); clearTimeout(paceT); paceT = setTimeout(pace, 5 * FLUSH_PACE_MS); }
       emit(msg.t, msg);
       if (fatal) { stop(); setStatus('offline'); }
     }
     function sendFrame(f) { var ok = rawSend(f); if (ok) sentAt[f.seq] = Date.now(); return ok; }
+    // One paced frame, then the next after FLUSH_PACE_MS. Frames acked in the meantime are skipped.
+    function pace() {
+      paceT = 0;
+      var f = null;
+      while (outbox.length && !f) { var q = outbox.shift(); f = queue.filter(function (x) { return x.seq === q; })[0]; }
+      if (f && !sendFrame(f)) { outbox = []; return; }
+      if (outbox.length) paceT = setTimeout(pace, FLUSH_PACE_MS);
+    }
+    function unpace() { clearTimeout(paceT); paceT = 0; outbox = []; }
+    // Frames that go out now, in order: all at once, or on a socket FLUSH_BURST at once and the rest paced.
+    function sendAll(list) {
+      if (via !== 'ws') { list.forEach(sendFrame); return; }
+      unpace();
+      list.slice(0, FLUSH_BURST).forEach(sendFrame);
+      outbox = list.slice(FLUSH_BURST).map(function (f) { return f.seq; });
+      if (outbox.length) paceT = setTimeout(pace, FLUSH_PACE_MS);
+    }
     function flushQueue() { // after a (re)connect: everything unacked again, in order
       if (pending.length) { clearTimeout(bundleT); bundleT = 0; pack(); }
-      queue.forEach(function (f) { sendFrame(f); });
+      sendAll(queue);
       var o2 = other; other = []; o2.forEach(function (f) { if (!rawSend(f)) other.push(f); });
     }
     // S5: everything pending becomes one events frame (more only when over MAX_BATCH events). Returns the new frames.
@@ -264,8 +285,8 @@
     }
     function bundle() { // at most once per bundleMs; sent at once when the relay greeted us, else after the next welcome
       bundleT = 0;
-      var fresh = pack();
-      if (link && (greeted || !ws)) fresh.forEach(sendFrame);
+      if (!link || (!greeted && ws)) return; // no connection: the events stay in pending (stored), and go as one frame after the welcome
+      pack().forEach(function (f) { if (outbox.length) outbox.push(f.seq); else sendFrame(f); });
     }
     function scheduleBundle() {
       if (bundleT) return;
@@ -287,12 +308,13 @@
         if (Date.now() - lastRx > DEAD_MS) { drop(); return; }
         if (via === 'ws') ping();
         var t = Date.now();
-        queue.forEach(function (f) { if (t - (sentAt[f.seq] || 0) > RESEND_MS) sendFrame(f); });
+        if (!outbox.length) sendAll(queue.filter(function (f) { return t - (sentAt[f.seq] || 0) > RESEND_MS; }));
       }, PING_MS);
     }
     function drop() { // connection lost: go offline and retry
       clearInterval(pingT); pingT = 0;
       clearInterval(probeT); probeT = 0;
+      unpace();
       switching = false;
       var l = link; link = null;
       if (l) { try { l.close(); } catch (e) { /* ignore */ } }
@@ -301,7 +323,7 @@
       if (switchNow) { switchNow = false; clearTimeout(retryT); retryT = setTimeout(open, 50); return; } // other channel: at once
       schedule();
     }
-    function stop() { clearInterval(pingT); pingT = 0; clearInterval(probeT); probeT = 0; clearTimeout(retryT); clearTimeout(bundleT); bundleT = 0; var l = link; link = null; if (l) { try { l.close(); } catch (e) { /* ignore */ } } }
+    function stop() { unpace(); clearInterval(pingT); pingT = 0; clearInterval(probeT); probeT = 0; clearTimeout(retryT); clearTimeout(bundleT); bundleT = 0; var l = link; link = null; if (l) { try { l.close(); } catch (e) { /* ignore */ } } }
     // A socket attempt ended. opened: it got as far as onopen; it counts as a failure when it never opened, or closed within
     // SHORT_MS without a welcome (a proxy that accepts the upgrade and then kills it). WS_FAILS in a row: the fallback.
     function wsEnded(opened, openedAt, hadWelcome) {

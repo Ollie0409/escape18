@@ -8,7 +8,7 @@ import P from '../../live/core/protocol.js';
 import RC from '../../live/core/relay-core.js';
 import { catalogIndex, parseCreateBody } from '../src/shared.js';
 import { startDevServer } from '../dev-server.mjs';
-import { createClass, ev } from './helpers.mjs';
+import { createClass, ev, begin } from './helpers.mjs';
 import { ClassHost } from '../node-host.mjs';
 
 const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
@@ -256,6 +256,7 @@ test('names and mode survive dump/load; seq dedup is compact and still exact', (
   const w = core.createClass({ lesson: WLES, mode: 'wedstrijd' });
   const a = join(core, w.code, tid(1));
   join(core, w.code, tid(2));
+  begin(core, w);
   for (let s = 1; s <= 300; s++) rx(core, a.conn, { t: 'events', seq: s, batch: [evW('answer', { room: ROOM, q: Q, first: true }, w.code)] });
   rx(core, a.conn, { t: 'events', seq: 305, batch: [] }); // a gap
   const dump = core.dump();
@@ -325,6 +326,7 @@ test('review: seq 0 is refused (it would be forgotten on overflow and counted tw
   const { core } = setup();
   const w = core.createClass({ lesson: WLES });
   const a = join(core, w.code, tid(1));
+  begin(core, w);
   assert.equal(rx(core, a.conn, { t: 'events', seq: 0, batch: [evW('room', { room: ROOM }, w.code)] })[0].msg.code, 'bad-frame');
   assert.deepEqual(core.exportClass(w.code).teams[0].roomsDone, []);
   const N = 150, order = Array.from({ length: N }, (_, i) => i + 1);
@@ -349,6 +351,7 @@ test('data minimisation: no check scores and no ratings: the whitelist drops the
   ];
   const w = core.createClass({ lesson: WLES, mode: 'wedstrijd' });
   const a = join(core, w.code, tid(1));
+  begin(core, w);
   assert.deepEqual(to(core, rx(core, a.conn, { t: 'events', seq: 1, batch: batch(w.code) }), a.conn), [{ t: 'ack', seq: 1 }, { t: 'doel', open: 1, goal: P.classGoal(1, CAT.rooms(WLES).length) }]);
   const T = core.exportClass(w.code).teams[0];
   assert.deepEqual(T.roomsDone, [CAT.rooms(WLES)[0]], 'the other events in the same batch still count');

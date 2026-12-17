@@ -150,6 +150,8 @@ test('worker: wedstrijd mode through the Durable Object (flag check, names, game
   assert.equal(p.welcome.vorm, 'klasdoel');
   await T.send({ t: 'vorm', vorm: 'race' });
   assert.deepEqual(await p.take('vorm'), { t: 'vorm', vorm: 'race' });
+  await T.send({ t: 'state', state: 'running' }); // events count only while the lesson runs
+  await p.take('state');
   await p.send({ t: 'events', seq: 1, batch: [ev('answer', { room: 'erin-eruit', q: 'vast', first: true }, code, 'maandbudget')] });
   assert.ok(covers(await p.take('ack'), 1));
   const up = await T.take((m) => m.t === 'team' && m.team.answers.n === 1);

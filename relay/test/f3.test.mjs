@@ -11,7 +11,7 @@ import RC from '../../live/core/relay-core.js';
 import B from '../../live/core/board.js';
 import Rg from '../../live/core/regie.js';
 import { catalogIndex } from '../src/shared.js';
-import { ev } from './helpers.mjs';
+import { ev, begin } from './helpers.mjs';
 
 const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 const CAT = catalogIndex(catalog);
@@ -221,6 +221,7 @@ test('relay keeps the first choice per question (option ids, never a typed numbe
   const { core } = setup();
   const w = core.createClass({ lesson: SLUG, mode: 'wedstrijd' });
   const a = join(core, w.code, tid(1));
+  begin(core, w);
   rx(core, a.conn, { t: 'events', seq: 1, batch: [
     evW('answer', { room: 'erin-eruit', q: 'vast', choice: 'b', first: false, tries: 2, right: true }, w.code),
     evW('answer', { room: 'erin-eruit', q: 'vast', choice: 'c', first: true, tries: 1, right: true }, w.code), // replay: ignored
@@ -237,6 +238,7 @@ test('relay keeps the first choice per question (option ids, never a typed numbe
   const bare = RC.create({ rooms: CAT.rooms, known: CAT.known, wedstrijd: CAT.wedstrijd });
   const w2 = bare.createClass({ lesson: SLUG, mode: 'wedstrijd' });
   const a2 = join(bare, w2.code, tid(5));
+  begin(bare, w2);
   rx(bare, a2.conn, { t: 'events', seq: 1, batch: Array.from({ length: 30 }, (_, i) => evW('answer', { room: 'erin-eruit', q: 'nep' + i, choice: 'a', first: true, tries: 1 }, w2.code)) });
   assert.equal(Object.keys(bare.exportClass(w2.code).teams[0].ch).length, 20);
   assert.deepEqual(RC.questionsFromCatalog(catalog)(SLUG), KEYS.map((k) => k.join('/')));

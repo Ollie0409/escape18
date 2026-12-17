@@ -488,7 +488,7 @@
     if (!c || typeof c.on !== 'function') { show($('wait-slow'), true); return; }
     // The transport sends hello itself on every (re)connect.
     ['welcome', 'error', 'state', 'timer', 'lesson', 'wait', 'vorm', 'doel', 'weg', 'naam'].forEach(function (t) { c.on(t, onMsg); });
-    c.on('error', function () { P.replied = true; });
+    c.on('error', function (m) { if (!passing(m && m.code)) P.replied = true; });
     c.on('status', function (s) { setOnline(s === 'online'); if (local && s === 'offline' && !P.welcomed) autoOffline(); });
   }
   function autoOffline() {
@@ -568,8 +568,11 @@
     $('h-wait').textContent = 'Wacht op je docent';
     $('wait-status').textContent = 'De les is al begonnen. Je docent laat jullie zo meedoen.';
   }
+  // About one frame or one moment, not about the class: the transport sends the frame again or reconnects by itself.
+  function passing(code) { return ['rate', 'bad-frame', 'docent', 'druk'].indexOf(code) >= 0; }
   function onError(m) {
     var code = m && typeof m === 'object' ? (m.code || m.err) : m;
+    if (passing(code)) return;
     clearTimeout(P.slowTimer);
     if (P.state === 'ended') return;
     if (code === 'ended' && P.loaded) { setState('ended'); return; }

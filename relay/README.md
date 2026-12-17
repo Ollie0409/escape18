@@ -38,7 +38,9 @@ Een klascode met foute controletekens bereikt nooit een object en telt als mislu
 - **S5**: de leerlingshell bundelt lesgebeurtenissen: hooguit één bericht per 5 seconden.
 - **S6**: pings beantwoordt Cloudflare zelf; ze wekken het object niet.
 - **S8**: een nieuw team krijgt meteen een rij. Daarna schrijft de relay een teamrij hooguit eens per 90 seconden, bij een bericht van dat team zelf, en altijd bij het einde en als de socket sluit. S8 staat één schrijfbeurt per 60 seconden toe; 90 seconden houdt een klas binnen de rijen van 5.2. Tussendoor staat de nieuwste stand van het team in de bijlage van zijn socket, zodat slapen niets kost. Een ack (`{t:'ack', upto, s}`) komt pas als de teamrij het bericht bevat. De client houdt alles wat nog geen ack heeft en stuurt het opnieuw: na een nieuwe verbinding, na 185 seconden, en bij de terugval bij elk verzoek. De relay telt een volgnummer nooit twee keer. Een team op de terugval heeft geen socket: zijn gebeurtenissen wachten in het geheugen, een naamwissel gaat meteen naar SQLite.
-- Limieten (VE3): 20 teams per klas, door de docent op te hogen tot 30; 1 bericht per seconde per verbinding met pieken tot 10 (wie blijft overspoelen, wordt gesloten); na de start op slot, nieuwe teams wachten tot de docent ze toelaat (VE2).
+- Vol met verbindingen (70 per klas): een verbinding die nooit zei wie ze is, maakt plaats. Is er geen, dan is het antwoord `druk`: de client probeert het opnieuw en gaat anders naar de terugval. Na een netwerkstoring stuurt een team zijn wachtrij gespreid (6 berichten meteen, daarna één per 1,5 seconde), zodat de limiet niets weigert.
+- Lesgebeurtenissen tellen alleen tijdens de les en tot 1 minuut na het einde. De relay kan niet controleren of een antwoord echt is: de top 3 is niet bestand tegen vals spelen en staat zo in de docentuitleg.
+- Limieten (VE3): 20 teams per klas (een verwijderd team telt niet mee), door de docent op te hogen tot 30; 1 bericht per seconde per verbinding met pieken tot 10 (wie blijft overspoelen, wordt gesloten); na de start op slot, nieuwe teams wachten tot de docent ze toelaat (VE2).
 
 **Rechtzetting.** Deze README en `live/docs/architecture.html` zeiden vóór F1 dat het object tussen berichten sliep. Dat klopte niet: de flushtimer van 12 seconden, de docenttimer van 0,5 seconde en long polling hielden het object wakker. Nu is het gemeten: na stilte slaapt het object en wordt het met dezelfde stand weer wakker.
 
@@ -137,6 +139,13 @@ python3 ../tools/pilotpoort.py --bundle dist/site  # regel 6: lessenkopie byte-i
 
 Claude deployt niets zonder akkoord, en heeft nooit een token of wachtwoord nodig. **Plak nooit een token, wachtwoord of geheim in een chat**, ook niet in een chat met Claude, en zet het nooit in de repo. Alles hieronder doe je op je eigen computer, in je eigen terminal of in het dashboard van Cloudflare. Is er per ongeluk toch een token ergens geplakt: trek hem meteen in (dashboard, My Profile, API Tokens, Roll of Delete).
 
+**Vooraf: wat er op je computer moet staan**
+
+- Node.js versie 22 of hoger (nodejs.org, de LTS-versie) en Git (git-scm.com). Controle in een terminal: `node --version` en `git --version`.
+- Python 3 (python.org). Controle: `python3 --version`. Op Windows heet het vaak `python`; werkt `python3` daar niet, gebruik dan WSL of een Mac, want `npm run deploy` roept `python3` aan.
+- De code, eenmalig: `git clone https://github.com/Ollie0409/escape18.git`, dan `cd escape18`, dan `git checkout claude/wedstrijdmodus`.
+- Vóór elke deploy: `git pull` en `git fetch origin main` (de lessen in de bundel komen van `origin/main`), en dan `cd relay`.
+
 **A. Eenmalig: account en inloggen**
 
 1. Maak een Cloudflare-account op het projectadres (gratis plan). Zet tweestapsverificatie aan.
@@ -145,17 +154,19 @@ Claude deployt niets zonder akkoord, en heeft nooit een token of wachtwoord nodi
 
 **B. Staging op workers.dev (met testsleutel, zonder domein)**
 
-1. Geheimen zetten. Elk commando vraagt de waarde in je terminal; met de pijp maakt de computer zelf een willekeurige waarde, die je niet hoeft te zien:
-   - `node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))" | npx wrangler secret put CODE_GEHEIM`
-   - idem voor `BEHEER_SLEUTEL`
-   - idem voor `EXPORT_SLEUTEL` (de export van de anonieme tellingen, `GET /api/export`; alleen voor het team)
+1. Geheimen zetten. Cloudflare toont een geheim later nooit meer, dus wat je zelf nog nodig hebt, bewaar je eerst in je wachtwoordbeheerder. Vraagt wrangler of hij een nieuwe Worker mag maken: ja.
+   - `CODE_GEHEIM` heb je zelf nooit nodig. Dit commando maakt en zet hem zonder hem te tonen:
+     `node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))" | npx wrangler secret put CODE_GEHEIM`
+   - `BEHEER_SLEUTEL` (de noodknop en de telling van vandaag): laat je wachtwoordbeheerder een wachtwoord van 32 letters en cijfers maken en bewaar het. Dan `npx wrangler secret put BEHEER_SLEUTEL` en plak het wachtwoord als de terminal erom vraagt.
+   - `EXPORT_SLEUTEL` (de export van de anonieme tellingen, `GET /api/export`; alleen voor het team): op dezelfde manier.
    - `npx wrangler secret put PROEF_SLEUTEL`: hier typ je zelf een sleutel van minstens 16 tekens en bewaar je hem in je wachtwoordbeheerder; die sleutel geef je alleen aan docenten van een proefles.
 2. `npm run deploy`, alleen vanaf de bouwbranch `claude/wedstrijdmodus`. Vóór 26 februari 2027 komt hiervan niets op main (PLAN v3 4.8). `OPENBAAR` blijft `uit`.
 3. Controleren, met het adres dat wrangler toont (`https://escape18-relay.<jouw-subdomein>.workers.dev`):
    - `<adres>/api/netwerktest` geeft `{"ok":true}`;
    - `<adres>/live/netwerktest/`: knop "Test het netwerk" geeft groen;
    - `<adres>/k/ABCDE23` gaat naar de leerlingpagina; `<adres>/route-18/` en `<adres>/platform/` geven 404;
-   - `PROEF_SLEUTEL=... node smoke.mjs <adres>` (de sleutel alleen in je eigen terminal);
+   - een klas starten: open `<adres>/live/docent/?wedstrijd=1`. Zonder `?wedstrijd=1` toont de pagina alleen de route met resultaatcodes, want live staat standaard uit. Kies Je eerste maandbudget, vul de testsleutel in en druk op Klas aanmaken. Docenten van een proefles krijgen ook het adres mét `?wedstrijd=1`;
+   - `PROEF_SLEUTEL=... node smoke.mjs <adres>` (de sleutel alleen in je eigen terminal; dit werkt op Mac, Linux en WSL. In PowerShell: eerst `$env:PROEF_SLEUTEL="..."`, dan `node smoke.mjs <adres>`);
    - daarna de capaciteitsmeting op staging met de verbruiksanalyse van Cloudflare (v3 5.5). Meldt Cloudflare dat EU-jurisdictie niet kan op het gratis plan, dan is dat een besluit, geen technische fix.
 
 **C. Het eigen korte domein (na het geldbesluit, circa 10 tot 15 euro per jaar)**
@@ -165,9 +176,11 @@ Claude deployt niets zonder akkoord, en heeft nooit een token of wachtwoord nodi
    `routes = [{ pattern = "kort.nl", custom_domain = true }]`
    Verder hoeft er niets te veranderen: pagina's, lessen en relay draaien op dezelfde oorsprong, dus `ALLOWED_ORIGINS`, de korte link en de QR volgen vanzelf.
 3. `npm run deploy`. Cloudflare maakt zelf de DNS-regel en het certificaat.
-4. Eén rate-limitregel in het dashboard (Security, WAF, Rate limiting rules): pad `/api/klas`, methode POST, 10 verzoeken per minuut per IP, actie Block. Het gratis plan heeft één regel.
+4. Geen eigen rate-limitregel in het dashboard maken. Op het gratis plan kan zo'n regel niet op POST of per minuut filteren, en een regel op het pad `/api/klas` kan een hele school achter één IP-adres blokkeren. De Worker begrenst het aanmaken van klassen zelf (`KLAS_LIMIET`, 10 per minuut per IP).
 5. Controleren: `https://kort.nl/live/netwerktest/` geeft groen; een docent ziet op het bord `kort.nl/k/<code>` en de QR opent dezelfde pagina; `https://kort.nl/route-18/` geeft 404.
 6. Voor ICT: de domeinlijst is die ene naam, alleen poort 443 (HTTPS en WebSocket). De netwerktest toont die lijst ook.
 7. Als het domein werkt, kan `workers_dev = false` in `wrangler.toml` (dan is het workers.dev-adres weg). Wil je staging houden, laat het dan aan.
+
+**Deploy alleen buiten schooltijd.** Een deploy verbreekt alle open verbindingen. Teams komen vanzelf terug en er gaat geen antwoord verloren, maar het geeft onrust in de klas.
 
 **Nieuwe les met de wedstrijdvlag?** Opnieuw `npm run deploy`: de Worker en de bundel kennen alleen de lessen van die deploy.

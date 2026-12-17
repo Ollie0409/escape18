@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import S from '../../live/core/score.js';
 import RC from '../../live/core/relay-core.js';
 import { catalogIndex } from '../src/shared.js';
-import { ev } from './helpers.mjs';
+import { ev, begin } from './helpers.mjs';
 
 const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 const CAT = catalogIndex(catalog);
@@ -23,6 +23,7 @@ function play(events, opts) {
   const c = core.createClass({ lesson: 'eerste-bijbaan', code: 'ABCDEFG', mode: 'wedstrijd' });
   const conn = core.connect(c.code, { role: 'pupil', team: 'TeamAAAA01' }).conn;
   core.receive(conn, JSON.stringify({ t: 'hello', team: 'TeamAAAA01' }));
+  begin(core, c);
   let st = S.newState(), seq = 0;
   for (const x of events) {
     clock.t += opts.step || 1000;

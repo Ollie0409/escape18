@@ -163,6 +163,8 @@ test('fuzz: a few thousand random and mutated frames, pupil and teacher, WebSock
     const { code, key } = cr.json;
     const teams = Array.from({ length: 6 }, () => P.newTeamId());
     let sentAnswers = 0;
+    const T0 = await teacher(S.wsUrl, code, key); // the lesson runs (events count only then) and the class stays open for new teams
+    await T0.send({ t: 'state', state: 'running' }); await T0.send({ t: 'lock', on: false }); await T0.take('lock'); await T0.close();
     const T = await teacher(S.wsUrl, code, key); listen(T, received);
     // The teacher in this episode also sends mutated commands (never the valid wipe, so the class mostly survives).
     const teacherFrames = baseFrames(g, code, teams[0]).slice(3);
@@ -274,6 +276,7 @@ test('fuzz: no check scores, ratings, seconds per question or choices are kept (
   const p = client(S.wsUrl, code); await p.opened;
   await p.send({ t: 'hello', team, v: 1 });
   await p.take((m) => m.t === 'welcome');
+  await T.send({ t: 'state', state: 'running' }); await p.take('state');
   const base = { product: 'escape18-' + LESSON, version: 'x', class: P.lessonCode(code), session: 'Sess000001' };
   const batch = [
     Object.assign({ type: 'check', data: { pre: 2, post: 4, items: [1] } }, base),

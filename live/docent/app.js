@@ -339,7 +339,8 @@
   function onRelayError(code) {
     if (S.mode !== 'live') return;
     // DM2 and DO7: the class was wiped after the end. The debrief stays on this device; only the connection goes.
-    if (code === 'gone' && S.cls && S.cls.state === 'ended' && S.final) {
+    // After the wipe a connection that comes back hears 'no-class' instead of 'gone' (the reserve channel always does).
+    if ((code === 'gone' || code === 'no-class') && S.cls && S.cls.state === 'ended' && S.final) {
       if (S.conn) { try { S.conn.close(); } catch (e) { /* ignore */ } }
       S.conn = null; S.wiped = true; store(null);
       $('netBadge').hidden = true;
@@ -407,6 +408,12 @@
     if (t.running && t.endsAt) return Math.max(0, t.endsAt - serverNow());
     return Math.max(0, t.leftMs || 0);
   }
+  // The relay wipes a class 12 hours after it was made, also during a lesson (DM2). A class that is too old for the whole lesson
+  // and the debrief does not start: the teacher makes a new one.
+  function tooOld() {
+    return !!S.cls && S.cls.state === 'lobby' && typeof S.cls.expiresAt === 'number' && S.cls.expiresAt - serverNow() < (S.minutes + 20) * 60000;
+  }
+  function renderOld() { var el = $('oldNote'), on = tooOld(); if (el.hidden === on) el.hidden = !on; }
   var lastMin = null, lastClock = '', lastBoardKey = '';
   function tick() {
     if (S.mode !== 'live' || !S.cls) return;
@@ -421,6 +428,7 @@
     if ($('timerState').textContent !== st) { $('timerState').textContent = st; $('pjState').textContent = st; }
     if (boardOn() && !$('projector').hidden) BoardView.clock($('board'), boardClock(), boardState(), boardPaused());
     if (state === 'lobby' && S.endTime) renderEndTime();
+    renderOld();
     // The board window gets a new board when its text changes (whole minutes, pause): publishBoard sends nothing otherwise.
     if (boardOn()) { var bk = boardClock() + '|' + boardState(); if (bk !== lastBoardKey) { lastBoardKey = bk; publishBoard(); } }
     if (state === 'running' && t.running) {
@@ -928,6 +936,14 @@
       enterLive();
     }).catch(function (e) {
       n.hidden = true; n.className = 'note warn';
+      // The relay wants the test key (none typed, a wrong one, or the live mode is not open to everyone yet): back to the set-up screen.
+      if (e && e.code === 'pilot') {
+        S.needKey = true;
+        openSetup(lesson);
+        $('suErr').textContent = 'De testsleutel ontbreekt of klopt niet. Vul de sleutel in die u van Escape 18 kreeg, of kies Alleen het bord.';
+        $('suProef').focus();
+        return;
+      }
       // PLAN v3 VE10: the daily cap is reached (or the emergency switch is off): the lesson still works with result codes.
       startOffline(lesson, e && (e.code === 'vol' || e.code === 'uit') ? FULL_NOTE : NO_RELAY_NOTE);
     }).then(function () {
@@ -1138,6 +1154,7 @@
     $('minDown').addEventListener('click', function () { setMin(-5); });
     $('minUp').addEventListener('click', function () { setMin(5); });
     $('btnStart').addEventListener('click', function () {
+      if (tooOld()) { renderOld(); $('oldNote').focus(); return; }
       // DO1: with an end time, the play time is counted again at the start (end time minus now minus 8 minutes).
       if (S.endTime) S.minutes = endTimeMinutes().minutes;
       // Minutes were already sent with {t:'lesson'} while in the lobby; resend once in case that frame was lost.
@@ -1228,7 +1245,7 @@
     $('suEnd').value = S.endTime || '';
     $('suTellen').checked = true; // DM5: counting is on by default for every new class
     $('suErr').textContent = ''; $('suNote').hidden = true;
-    var proefOn = new Date() < OPEN_VANAF && !!CFG.relay;
+    var proefOn = (new Date() < OPEN_VANAF || S.needKey === true) && !!CFG.relay; // needKey: the relay asked for it (OPENBAAR still off)
     S.setup.proefOn = proefOn;
     var dev = document.querySelector('input[name="suRoute"][value="apparaten"]'); if (dev) dev.checked = true;
     renderSetupRoute();

@@ -357,3 +357,10 @@ export async function httpScenario(httpBase, headers) {
   assert.equal(st.nieuweKlassen, true);
   assert.equal(st.vandaag, undefined, 'counts only with the admin key');
 }
+
+// Start the lesson in a relay-core class (events only count from the start on). c: the result of createClass.
+export function begin(core, c) {
+  const r = core.connect(c.code, { role: 'teacher', key: c.key });
+  for (const m of [{ t: 'hello', v: 1 }, { t: 'state', state: 'running' }]) core.receive(r.conn, JSON.stringify(m));
+  core.disconnect(r.conn);
+}

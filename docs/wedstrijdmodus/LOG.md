@@ -186,3 +186,17 @@ Kopie in de branch: docs/wedstrijdmodus/LOG.md (tot F0 platform/docs/wedstrijdmo
   - Open voor F7 en staging: matrix op echte apparaten, belasting en chaos op Cloudflare zelf, oefening Workers Paid met gesimuleerde limietfout, token en geheimen, veldnamen van de analytics-datasets bevestigen.
 
 - 12 december 13.19 UTC: F6 af (F6a Opus, F6b Sonnet). Besluit controlekamer 13.10 gevolgd: bouw staat nu stil tot het Cloudflare-account er is (streefdatum 23 december) voor de stagingmeting; F7 pas na 26 februari met mensen. Geen nieuw vervolg gepland.
+
+- 17 en 18 december, hervat (Olivier 17 december 10.58), eindreview en herstel: niets gedeployd, geen PR.
+  - Main (interactielaag infopagina's) in de branch gemerged; droge deploy (`wrangler deploy --dry-run`) accepteert Worker, bindingen en bundel.
+  - Weergave: op 320 px en bij 200 procent zoom getest (wedstrijd-f7-weergave.spec.mjs). Hersteld: leerlingbalk viel op 320 px buiten beeld (tijd en verbinding), drie docs-pagina's scrolden opzij. Heatmap en bord zijn zonder kleur te lezen. `live/docs/architecture.html` opnieuw geschreven.
+  - Eindreview (Fable, over modulegrenzen en lespraktijk): geen dubbeltelling, geen docentrechten voor leerlingen, geen gegevens van andere teams zichtbaar. Wel 12 punten, alle verwerkt:
+    1. nabespreking verdween als de docent na het wissen opnieuw verbond (`no-class` telt nu als gewist);
+    2. na een wifi-uitval kon een team antwoorden kwijt zijn voor de eindstand en "geen klas" zien: offline antwoorden gaan nu in één bericht, de wachtrij gaat gespreid, en een `rate`-melding is geen verloren klas meer;
+    3. een klas van de avond ervoor werd midden in de les gewist (12 uur): het docentenscherm start zo'n klas niet en zegt waarom;
+    4. stille verbindingen konden de klas vol zetten: die maken plaats, en anders volgt `druk` (niet definitief) in plaats van `full`;
+    5. lesgebeurtenissen tellen alleen tijdens de les en tot 1 minuut erna. Geen plafond per minuut: dat zou eerlijke antwoorden na een storing weggooien. De docentuitleg zegt dat de top 3 niet bestand is tegen vals spelen;
+    6. een verwijderd team geeft zijn plek vrij (hooguit 60 teams in totaal);
+    7 tot 10 en 12. draaiboek: sleutels die Olivier nodig heeft eerst bewaren, geen dashboardregel op `/api/klas` (kan een school blokkeren), `?wedstrijd=1`, wat er op de computer moet staan, alleen buiten schooltijd deployen;
+    11. testsleutelveld komt ook na 26 februari terug als de relay erom vraagt, en een foute sleutel geeft een duidelijke melding.
+  - Tests: 223 relaytests, 43 live-specs in Chromium; nieuw `f7.test.mjs` en `wedstrijd-f7-praktijk.spec.mjs`.

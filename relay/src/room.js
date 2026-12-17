@@ -41,7 +41,7 @@ import { bijdrage } from './tellingen.js';
 export const CHECKPOINT_MS = 90000;
 export const MAX_SOCKETS = 2 * P.MAX_TEAMS_UP + 10; // per class object: teams may have two tabs, plus teacher tabs
 export const RATE = { burst: 10, perSec: 1, closeAfter: 30 }; // VE3: 1 frame per second on average, short bursts allowed
-export const ATTACHMENT_MAX = 1900;          // bytes; Cloudflare allows 2048 per socket attachment
+export const ATTACHMENT_MAX = 1900;          // bytes; Cloudflare allows 16,384 per socket attachment (docs, December 2026); small keeps every write cheap
 const MAX_BUCKETS = 200;
 export const FALLBACK_FRAMES = 20;           // frames per fallback request
 
@@ -179,9 +179,16 @@ export class Room {
   accept(ws, code) {
     this.count('accepts');
     if (!this.live() || P.normCode(code) !== this.code) return 'no-class';
-    if (this.ctx.getWebSockets().length >= MAX_SOCKETS) return 'full';
+    const open = this.ctx.getWebSockets().filter((w) => w.readyState === undefined || w.readyState === 1);
+    if (open.length >= MAX_SOCKETS) {
+      // A socket that never said who it is makes room first (the oldest one). None left: 'druk' is not final for the client, which
+      // tries again and then moves to the fallback; a known team or the teacher is never locked out of a running lesson.
+      const idle = open.map((w) => ({ w, a: attachment(w) })).filter((x) => !x.a || !x.a.role).sort((x, y) => ((x.a && x.a.at) || 0) - ((y.a && y.a.at) || 0))[0];
+      if (!idle) return 'druk';
+      this.closeWs(idle.w, 4013, 'plaats maken');
+    }
     this.ctx.acceptWebSocket(ws);
-    ws.serializeAttachment({ code: this.code, role: null });
+    ws.serializeAttachment({ code: this.code, role: null, at: this.now() });
     this.connOf.set(ws, null);
     return null;
   }

@@ -282,6 +282,10 @@
     // SP2: the class goal for pupils (the teacher page computes it from the team states itself).
     // DO9: a team the teacher took out (T.weg) counts for nothing the class sees: not for the goal, not on the board.
     function activeIds(C) { return C.order.filter(function (id) { return C.teams[id] && C.teams[id].weg !== true; }); }
+    // A team the teacher took out frees its place. In total a class never holds more than twice the largest class (storage stays bounded).
+    function isFull(C) { return activeIds(C).length >= (C.cls.maxTeams || P.MAX_TEAMS) || C.order.length >= 2 * P.MAX_TEAMS_UP; }
+    // Lesson events count while the lesson runs and P.LATE_MS after the end; before the start nobody can have answered anything.
+    function countsNow(C, t) { return C.cls.state === 'running' || (C.cls.state === 'ended' && C.endedAt != null && t - C.endedAt <= P.LATE_MS); }
     function openRooms(C) {
       var ids = roomsOf(C.cls.lesson) || [], n = 0; // only rooms of the lesson, like core/board.js classGoal (forged room ids give no goal)
       activeIds(C).forEach(function (id) { (C.teams[id].roomsDone || []).forEach(function (r) { if (ids.indexOf(r) >= 0) n++; }); });
@@ -323,7 +327,7 @@
         if (C.cls.state === 'ended') return [out(conn, code, { t: 'error', code: 'ended' })];
         var T = C.teams[c.team], isNew = false;
         if (!T) {
-          if (C.order.length >= (C.cls.maxTeams || P.MAX_TEAMS)) return [out(conn, code, { t: 'error', code: 'full' })];
+          if (isFull(C)) return [out(conn, code, { t: 'error', code: 'full' })];
           // VE2: after the start (or once the teacher locked the class) a new team waits until the teacher admits it.
           if (C.cls.locked) {
             c.waiting = true;
@@ -347,7 +351,7 @@
         var seen = C.seqs[c.team] = seqState(C.seqs[c.team]);
         if (seqSeen(seen, seq)) return [out(conn, code, { t: 'ack', seq: seq })];
         seqAdd(seen, seq); markTeam(C, c.team); // the dedup state is stored with the team, so a new seq always changes it
-        var batch = Array.isArray(m.batch) ? m.batch.slice(0, P.MAX_BATCH) : [];
+        var batch = countsNow(C, t) && Array.isArray(m.batch) ? m.batch.slice(0, P.MAX_BATCH) : [];
         var product = 'escape18-' + C.cls.lesson, changed = false, open0 = openRooms(C);
         for (var i = 0; i < batch.length; i++) {
           var ev = P.cleanEvent(batch[i]);
@@ -491,7 +495,7 @@
       if (!ids.length || C.cls.state === 'ended') return [];
       ids.forEach(function (id) {
         C.waiting = C.waiting.filter(function (x) { return x !== id; });
-        if (C.teams[id] || C.order.length >= (C.cls.maxTeams || P.MAX_TEAMS)) return;
+        if (C.teams[id] || isFull(C)) return;
         var T = addTeam(C, id, t);
         var first = true;
         Object.keys(conns).forEach(function (k) {
