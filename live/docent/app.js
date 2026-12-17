@@ -1099,18 +1099,27 @@
   }
   // Firefox and Safari use the first Escape to leave fullscreen and never pass the key to the page, so leaving the fullscreen of
   // the projector view also closes it (one Escape in every browser; e2e in Chromium, Firefox and WebKit).
-  var pjFull = false;
+  // Entering and leaving are slow in some browsers: an exit this page asked for (pjExits) may land after the board is open again and
+  // must not close it, and a fullscreen that only starts after the board was closed is left at once.
+  var pjFull = false, pjExits = 0;
+  function leaveFullscreen() {
+    try {
+      if (!document.fullscreenElement || !document.exitFullscreen) return;
+      var p = document.exitFullscreen(), done = function () { setTimeout(function () { pjExits--; }, 0); };
+      if (p && p.then) { pjExits++; p.then(done, done); }
+    } catch (e) { /* ignore */ }
+  }
   function onFullscreenChange() {
     var fs = document.fullscreenElement || document.webkitFullscreenElement;
-    if (fs) { pjFull = !$('projector').hidden; return; }
-    if (pjFull) { pjFull = false; closeProjector(); }
+    if (fs) { pjFull = !$('projector').hidden; if (!pjFull) leaveFullscreen(); return; }
+    if (pjFull) { pjFull = false; if (!pjExits) closeProjector(); }
   }
   function closeProjector() {
     if ($('projector').hidden) return;
     pjFull = false;
     show('projector', false);
     document.body.style.overflow = '';
-    try { if (document.fullscreenElement && document.exitFullscreen) { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function () { }); } } catch (e) { /* ignore */ }
+    leaveFullscreen();
     if (pjReturn && pjReturn.focus) pjReturn.focus();
   }
 

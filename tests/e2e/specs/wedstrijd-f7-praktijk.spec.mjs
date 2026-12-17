@@ -2,9 +2,10 @@
 // - the debrief stays on the teacher screen when the connection comes back after the wipe (the relay then says no-class);
 // - a class that is too old for a whole lesson does not start, with a clear text;
 // - the relay asks for the test key: the teacher stays on the set-up screen with the key field, also after 26 February;
+// - a slow fullscreen exit does not close the board that was opened again;
 // - a refusal of one frame (rate) is not a lost class on the pupil screen.
 import { test, expect } from '../lib/fixtures.mjs';
-import { startRelay, bot, teamId, ev, P } from '../lib/relay-bots.mjs';
+import { startRelay, bot, teamId, ev } from '../lib/relay-bots.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { REPO } from '../lib/servers.mjs';
@@ -94,4 +95,30 @@ test('a rate error on the pupil screen changes nothing: waiting stays waiting, p
     await expect(p.locator('#bar-conn')).toHaveText(/online/);
   });
 });
-void P;
+
+test('the board stays open when a slow exit from fullscreen lands after it was opened again', async ({ page }) => {
+  await page.addInitScript(() => { // a browser that needs 300 ms to enter or leave fullscreen
+    let el = null;
+    const later = (v) => new Promise((ok) => setTimeout(() => { el = v; document.dispatchEvent(new Event('fullscreenchange')); ok(); }, 300));
+    Object.defineProperty(document, 'fullscreenElement', { get: () => el });
+    Element.prototype.requestFullscreen = function () { return later(this); };
+    document.exitFullscreen = () => later(null);
+    window.__esc = () => later(null); // the browser leaves fullscreen by itself (Escape in Firefox)
+  });
+  await withRelay({}, async (relay) => {
+    await create(page, relay);
+    const open = () => page.locator('#btnProjector').click(), close = () => page.locator('#pjClose').click();
+    const full = () => page.evaluate(() => !!document.fullscreenElement);
+    await open(); await expect.poll(full).toBe(true);
+    await close(); await open(); // the exit of the first close is still on its way
+    await page.waitForTimeout(800);
+    await expect(page.locator('#projector')).toBeVisible();
+    await close(); await page.waitForTimeout(800);
+    await open(); await close(); // closed before fullscreen started: the page does not stay in fullscreen
+    await page.waitForTimeout(900);
+    expect(await full()).toBe(false);
+    await open(); await expect.poll(full).toBe(true);
+    await page.evaluate(() => window.__esc());
+    await expect(page.locator('#projector')).toBeHidden(); // one Escape still closes the board
+  });
+});

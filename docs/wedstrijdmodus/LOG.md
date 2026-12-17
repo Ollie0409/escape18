@@ -199,4 +199,5 @@ Kopie in de branch: docs/wedstrijdmodus/LOG.md (tot F0 platform/docs/wedstrijdmo
     6. een verwijderd team geeft zijn plek vrij (hooguit 60 teams in totaal);
     7 tot 10 en 12. draaiboek: sleutels die Olivier nodig heeft eerst bewaren, geen dashboardregel op `/api/klas` (kan een school blokkeren), `?wedstrijd=1`, wat er op de computer moet staan, alleen buiten schooltijd deployen;
     11. testsleutelveld komt ook na 26 februari terug als de relay erom vraagt, en een foute sleutel geeft een duidelijke melding.
-  - Tests: 223 relaytests, 43 live-specs in Chromium; nieuw `f7.test.mjs` en `wedstrijd-f7-praktijk.spec.mjs`.
+  - CI in Firefox vond daarna nog één race: het bord sloot als een trage "volledig scherm uit" pas binnenkwam nadat het opnieuw open was. Hersteld, met test.
+  - Tests: 223 relaytests, 44 live-specs in Chromium; nieuw `f7.test.mjs` en `wedstrijd-f7-praktijk.spec.mjs`.
