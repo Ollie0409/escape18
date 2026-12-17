@@ -357,12 +357,14 @@ class Site:
 
     def route(self, f):
         delen = ['<h1>%s</h1>' % tekst_html(f.fm['h1'], self.diensten, 2).rstrip('.')]
+        getoond = set()
         for kop, nr, regels in f.secties:
             if kop in ('', 'Claims'):
                 continue
             # Echte hulp: de kaart met het nummer staat direct onder de tekst die hem noemt, niet onderaan.
             lijnen = [i for i in dict.fromkeys(hb.HULP_RE.findall('\n'.join(t for _, t in regels)))
-                      if self.diensten.get(i, {}).get('soort') == hb.ECHTE_HULP]
+                      if i not in getoond and self.diensten.get(i, {}).get('soort') == hb.ECHTE_HULP]
+            getoond.update(lijnen)  # elke kaart één keer (unieke id)
             delen.append('<section><h2>%s</h2>%s%s</section>' % (esc(kop), sectie_html(regels, self.diensten, 2), ''.join(
                 dienst_html(i, self.diensten[i], True) for i in lijnen)))
         kaarten = ''.join(dienst_html(i, self.diensten[i], False) for i in sorted(set(hb.HULP_RE.findall(f.tekst)))

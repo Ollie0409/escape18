@@ -187,12 +187,14 @@ class EchteHulpTest(unittest.TestCase):
             return draai(doel, [])
 
     @staticmethod
-    def vervang(rel, a, b):
+    def vervang(rel, *paren):
         def doe(doel):
             p = doel / rel
             s = p.read_text(encoding='utf-8')
-            assert a in s, a
-            p.write_text(s.replace(a, b, 1), encoding='utf-8')
+            for a, b in zip(paren[::2], paren[1::2]):
+                assert a in s, a
+                s = s.replace(a, b, 1)
+            p.write_text(s, encoding='utf-8')
         return doe
 
     def test_onderwerp_buiten_de_pagina(self):
@@ -203,7 +205,7 @@ class EchteHulpTest(unittest.TestCase):
         self.assertEqual(codes, set(), regels)
 
     def test_hulplijn_ontbreekt_op_de_pagina(self):
-        _, codes, regels = self.bouw(self.vervang('routes/echte-hulp.md', ' Praat met {hulp:voorbeeldlijn}. [c:advies]', ''))
+        _, codes, regels = self.bouw(self.vervang('routes/echte-hulp.md', ' Praat met {hulp:voorbeeldlijn}. [c:advies]', '', 'Je mag ook eerst iets typen bij {hulp:voorbeeldlijn}. [c:advies]', 'Wacht niet. [c:advies]'))
         self.assertEqual(codes, {'P26'}, regels)
 
     def test_pagina(self):
