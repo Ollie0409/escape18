@@ -26,7 +26,8 @@ VOORBEELD = REPO / 'hulp' / 'voorbeeld-inhoud'
 
 AFZENDERS = {'cak', 'zorgverzekeraar', 'toeslagen', 'belastingdienst', 'duo', 'cjib', 'gemeente', 'incassobureau',
              'deurwaarder', 'energie-telecom', 'svb', 'betaaldienst', 'nep',
-             'rdw', 'donorregister', 'defensie'}  # spec v1.7
+             'rdw', 'donorregister', 'defensie',  # spec v1.7
+             'werkgever', 'school'}  # spec v1.9
 BASIS = ['soort', 'id', 'gecontroleerd', 'geldig_tot', 'extern_gereviewd', 'voorbeeld']
 EXTRA = {
     'brief': ['afzender', 'titel', 'h1', 'tegel', 'termijn', 'eerste_stap', 'zoek', 'begrippen', 'les'],

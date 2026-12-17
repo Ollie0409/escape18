@@ -18,7 +18,7 @@ AFZENDER_NAAM = {
     'cak': 'CAK', 'zorgverzekeraar': 'Zorgverzekeraar', 'toeslagen': 'Toeslagen', 'belastingdienst': 'Belastingdienst',
     'duo': 'DUO', 'cjib': 'CJIB', 'gemeente': 'Gemeente', 'incassobureau': 'Incassobureau', 'deurwaarder': 'Deurwaarder',
     'energie-telecom': 'Energie of telefoon', 'svb': 'SVB', 'betaaldienst': 'Achteraf betalen', 'rdw': 'RDW', 'donorregister': 'Donorregister',
-    'defensie': 'Defensie', 'nep': 'Nepberichten',
+    'defensie': 'Defensie', 'werkgever': 'Werkgever', 'school': 'School of stage', 'nep': 'Nepberichten',
 }
 CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; worker-src 'self'; "
        "manifest-src 'self'; base-uri 'none'; form-action 'none'")
