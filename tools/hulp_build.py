@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""18 Hulp: controle en build van de inhoud (formaatspec v1.1, 12 december 2026).
+"""18 Hulp: controle en build van de inhoud (formaatspec v1.7, 17 december 2026).
 
   python3 tools/hulp_build.py                                  controleer hulp/voorbeeld-inhoud (repo-modus)
   python3 tools/hulp_build.py --inhoud <map> --controleer      alleen controleren, foutcodes per regel
@@ -7,6 +7,7 @@
   python3 tools/hulp_build.py --inhoud <map> --uit data.json   controleren en de inhoud als JSON schrijven
   opties: --productie (waarschuwingen worden fouten, P17 actief), --repo-modus (P18 actief),
           --vandaag JJJJ-MM-DD (vaste datum voor tests)
+          --vooruit DAGEN (meld wat binnenkort verloopt; maandelijkse controle)
           --sw-uit (noodknop: offline opslag bij bezoekers uitzetten en wissen; sw.js blijft staan)
 
 Alleen de standaardbibliotheek. Elke melding: '<code> <bestand>:<regel> <tekst>'. Exitcode 1 bij een fout.
@@ -24,7 +25,8 @@ REPO = Path(__file__).resolve().parents[1]
 VOORBEELD = REPO / 'hulp' / 'voorbeeld-inhoud'
 
 AFZENDERS = {'cak', 'zorgverzekeraar', 'toeslagen', 'belastingdienst', 'duo', 'cjib', 'gemeente', 'incassobureau',
-             'deurwaarder', 'energie-telecom', 'svb', 'betaaldienst', 'nep'}
+             'deurwaarder', 'energie-telecom', 'svb', 'betaaldienst', 'nep',
+             'rdw', 'donorregister', 'defensie'}  # spec v1.7
 BASIS = ['soort', 'id', 'gecontroleerd', 'geldig_tot', 'extern_gereviewd', 'voorbeeld']
 EXTRA = {
     'brief': ['afzender', 'titel', 'h1', 'tegel', 'termijn', 'eerste_stap', 'zoek', 'begrippen', 'les'],
@@ -797,6 +799,11 @@ class Build:
         return out
 
 
+def verloopt(inhoud, straks, **kw):
+    """Regels die op de datum `straks` een fout P08 geven. Zo zie je ook claims met een periode, niet alleen geldig_tot."""
+    return [x for x in Build(inhoud, vandaag=straks, **kw).draai().regels() if x.startswith('P08 ')]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='18 Hulp: controle en build van de inhoud')
     ap.add_argument('--inhoud', default=str(VOORBEELD))
@@ -804,6 +811,8 @@ def main(argv=None):
     ap.add_argument('--productie', action='store_true')
     ap.add_argument('--repo-modus', action='store_true')
     ap.add_argument('--vandaag')
+    ap.add_argument('--vooruit', type=int, metavar='DAGEN',
+                    help='meld wat binnen zoveel dagen verloopt (geldig_tot en periodes), zonder de build te laten falen')
     ap.add_argument('--uit')
     ap.add_argument('--html', help='map voor de statische pagina\'s, bijvoorbeeld hulp')
     ap.add_argument('--sw-uit', action='store_true', help='noodknop: service worker wist zijn caches en meldt zich af')
@@ -817,6 +826,10 @@ def main(argv=None):
     if r.fouten:
         print('%d fout(en), %d waarschuwing(en)' % (len(r.fouten), len(r.waarschuwingen)), file=sys.stderr)
         return 1
+    if a.vooruit:
+        straks = b.vandaag + dt.timedelta(days=a.vooruit)
+        for regel in verloopt(a.inhoud, straks):
+            print('VERLOOPT voor %s: %s' % (straks, regel))
     if a.uit and not a.controleer:
         Path(a.uit).write_text(json.dumps(b.als_json(), ensure_ascii=False, indent=1), encoding='utf-8')
     if a.html and not a.controleer:

@@ -158,6 +158,24 @@ class P25Test(unittest.TestCase):
             self.assertIn('P25', {c for c, _, _ in r.waarschuwingen})
 
 
+class VooruitTest(unittest.TestCase):
+    """--vooruit ziet ook claims met een periode die afloopt, niet alleen geldig_tot (les van inhoud v4.5)."""
+
+    def test_claim_met_jaar_verloopt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doel = Path(tmp) / 'inhoud'
+            shutil.copytree(VOORBEELD, doel)
+            brief = doel / 'brieven' / 'voorbeeld-incasso.md'
+            tekst = brief.read_text(encoding='utf-8')
+            self.assertIn('| stand 2026-12-12 |', tekst)
+            brief.write_text(tekst.replace('| stand 2026-12-12 |', '| 2026 |', 1), encoding='utf-8')
+            code, _, regels = draai(doel, ['--vandaag', '2026-12-17', '--vooruit', '30'])
+            self.assertEqual(code, 0, regels)
+            self.assertIn('periode 2026 is voorbij', ' '.join(regels))
+            _, _, kort = draai(doel, ['--vandaag', '2026-12-17', '--vooruit', '5'])
+            self.assertNotIn('VERLOOPT', ' '.join(kort))
+
+
 class HtmlTest(unittest.TestCase):
     """De gecommitte pagina's in hulp/ zijn precies wat de build maakt, en elke interne link bestaat."""
     GEMAAKT = ['index.html', 'hulp.css', 'checklist.js', 'app.js', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'icoon-192.png', 'icoon-512.png', 'icoon-maskable-512.png', 'apple-touch-icon.png', 'zoek.js', 'agenda.js', 'gemeente.js', 'zoek/index.html',
