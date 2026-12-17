@@ -1,528 +1,66 @@
-<!DOCTYPE html><!-- Origin: platform/docs/architecture.html on main f2da35f, copied for the live mode (PLAN v3 4.8). platform/ stays as on main. --><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Escape
-18 platform:
-architecture</title><link rel="stylesheet" href="doc.css"></head><body><main><a class="back" href="../index.html">Terug naar Escape 18</a>
-<h1 id="escape-18-platform-architecture-and-hosting-costs">Escape 18
-platform: architecture and hosting costs</h1>
-<p>Status: prototype, nothing deployed. The relay is built and tested on
-branch <code>claude/wedstrijdmodus</code> (December 2026); section 2b
-describes it as built. Limits below were checked on the official pages on
-19 Nov 2026 (Workers and Durable Objects re-read 11 Dec 2026). Free tiers
-change, so re-check before going live.</p>
-<h2 id="1-summary-and-components">1. Summary and components</h2>
-<p>The platform is one static web app (teacher dashboard, pupil shell,
-landing page) that runs the existing Escape 18 lessons unchanged inside
-a same-origin iframe. A small bridge script
-(<code>lessons/config.js</code>) catches the events the lesson engine
-already sends and passes them to the pupil shell with
-<code>postMessage</code>. The shell sends them to a realtime class relay
-(a Cloudflare Worker plus one SQLite-backed Durable Object per class, EU
-jurisdiction, WebSocket Hibernation), which feeds the teacher's live
-view. Research logging to the existing Google Sheet stays optional and
-off by default. A service worker caches the app so pupils can still
-play, and get a result code, when the relay is unreachable. No accounts,
-names, cookies or free text.</p>
-<pre class="mermaid"><code>flowchart LR
-  subgraph Browser_pupil[Pupil device]
-    SW[Service worker + cache]
-    SH[Pupil shell speel/]
-    LI[Lesson iframe, unchanged]
-    BR[Bridge config.js]
-    LI --&gt; BR --&gt;|postMessage events| SH
-    SW -.serves offline.-&gt; SH
-  end
-  subgraph Browser_teacher[Teacher device]
-    TD[Dashboard docent/]
-  end
-  ST[(Static host: GitHub Pages)]
-  RL[Relay: Worker + Durable Object, EU]
-  RS[(Optional research log: Apps Script + Sheet)]
-  ST --&gt;|HTML, JS, lessons| SH
-  ST --&gt; TD
-  SH &lt;--&gt;|WebSocket frames, or short requests (POST /zend, GET /stand)| RL
-  TD &lt;--&gt;|WebSocket or short requests + POST /api/klas| RL
-  BR -.only if teacher ticks research.-&gt; RS</code></pre>
-<h2 id="2-data-flow-per-lesson">2. Data flow per lesson</h2>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Escape 18 live mode: architecture</title><link rel="stylesheet" href="doc.css"></head><body><main>
+<a class="back" href="../index.html">Back to the live mode</a>
+<h1>Escape 18 live mode: architecture</h1>
+<p>Internal note, not served: the deploy bundle leaves this file out (<code>relay/bundle.mjs</code>, pilot gate rule 6). It describes what is built on branch <code>claude/wedstrijdmodus</code>, as of December 2026. Nothing is deployed yet. The Dutch privacy text (<code>privacy.html</code>) is the authority on data; this page follows it. Details and test commands: <code>relay/README.md</code>.</p>
+
+<h2 id="components">1. Components</h2>
+<pre>
+Teacher tab  (live/docent)   --WebSocket-->  Worker  --> ClassRoom object   (one per class, SQLite)
+Board window (live/docent)   <-- same tab        |  \-> Beheer object        (new classes per UTC day, emergency switch)
+Pupil device (live/speel)    --WebSocket-->      |  \-> Tellingen object     (anonymous weekly counts, EU)
+  \- lesson in an iframe, events via postMessage   \---- static files: live/, lesson copies, config.js (same origin)
+Board route  (live/bordroute): no relay, runs in the browser at the board only
+</pre>
 <table>
-<thead>
-<tr class="header">
-<th>Step</th>
-<th>What travels</th>
-<th>Where</th>
-<th>Stored</th>
-<th>For how long</th>
-</tr>
-</thead>
+<thead><tr><th scope="col">Part</th><th scope="col">What it is</th></tr></thead>
 <tbody>
-<tr class="odd">
-<td>Teacher creates class</td>
-<td>lesson slug, minutes, mode (<code>les</code> or <code>wedstrijd</code>), research flag (forced off in wedstrijd)</td>
-<td>Teacher to Worker (HTTPS POST)</td>
-<td>class code, teacher key, lesson, mode, timer</td>
-<td>Deleted 10 min after "ended", hard stop 12 h</td>
-</tr>
-<tr class="even">
-<td>Pupil joins</td>
-<td>class code, random team id (10 chars); no name choice (the relay assigns one from the fixed list)</td>
-<td>Pupil to relay (WebSocket or short requests)</td>
-<td>team id, number, colour, auto label "Team 3 Blauw"; in wedstrijd a name index into the fixed list of 40 names</td>
-<td>Same as class</td>
-</tr>
-<tr class="odd">
-<td>Play</td>
-<td>batches of engine events (answers, rooms, hints), no text. Check scores and 1-5 ratings are dropped on the device and again by the relay (F6)</td>
-<td>Pupil to relay, relay to teacher</td>
-<td>Per-team counters only (TeamState), not the raw frames. For the score also, per question, whether the first answer was right and with a hint (0, 1 or 2). The chosen option, seconds per question and the engine session id are dropped</td>
-<td>Same as class</td>
-</tr>
-<tr class="even">
-<td>Timer</td>
-<td>timer state</td>
-<td>Teacher to relay to pupils</td>
-<td>In class state</td>
-<td>Same as class</td>
-</tr>
-<tr class="odd">
-<td>End</td>
-<td>result summary</td>
-<td>Teacher dashboard</td>
-<td>In the teacher's browser (CSV, print)</td>
-<td>Teacher decides</td>
-</tr>
-<tr class="even">
-<td>Offline</td>
-<td>result code XXXX-XXXX; in wedstrijd XXXX-XXXX-XXXX (adds the scored counts and the name index)</td>
-<td>Pupil reads it out, teacher types it in</td>
-<td>Nowhere (derived from play)</td>
-<td>None</td>
-</tr>
-<tr class="odd">
-<td>Research (optional)</td>
-<td>the lesson's usual anonymous events</td>
-<td>Pupil browser to Apps Script</td>
-<td>Google Sheet</td>
-<td>Per existing privacy page (delete by 31 Aug 2027)</td>
-</tr>
-</tbody>
-</table>
-<p>The relay stores no IP address, user agent or frame log. Static files
-on GitHub Pages hold no personal data. Dutch privacy text: <a href="privacy.html#8-wedstrijdmodus-en-live-verbinding">privacy.html, section 8</a> (concept, waits for Olivier).</p>
-<h2 id="2b-relay-as-built">2b. Relay as built (branch claude/wedstrijdmodus)</h2>
-<p class="note"><b>Out of date since F1 (PLAN v3, 12 December 2026).</b> Long polling (<code>/api/poll</code>), <code>/api/class</code>, <code>/ws?code=..&amp;key=..</code>, the flush timer and the teacher update timer are gone, and the claim below that the object sleeps between messages was not true for that design. The relay as it is now (routes, sleep-safe class object, teacher key and recovery code, checkpoints, fallback with short requests, daily cap, measured capacity) is described in <code>relay/README.md</code>. This page gets rewritten with the other texts in F5.</p>
-<p>Code: <code>platform/relay/worker.js</code> (Worker and Durable Object
-class), <code>room.js</code> (the logic of one class object, no Cloudflare
-imports, so Node tests drive it), <code>shared.js</code> (CORS, origin
-check, input checks, router, long-polling), <code>dev-server.mjs</code>
-(the same relay on Node for local play and tests). All rules live in
-<code>platform/core/relay-core.js</code>.</p>
-<table>
-<thead>
-<tr class="header"><th>Part</th><th>As built</th></tr>
-</thead>
-<tbody>
-<tr><td>Worker routes</td><td><code>POST /api/class</code> (create; picks a free 5-char code), <code>GET /ws</code> (WebSocket, forwarded to the class object), <code>POST</code> and <code>GET /api/poll</code> (long-polling), <code>GET /health</code>. Cheap checks (code, role, key or team format) run in the Worker, so a bad link never wakes or creates an object. Only pages from <code>ALLOWED_ORIGINS</code> (wrangler.toml: the GitHub Pages origin and localhost) may create classes or connect</td></tr>
-<tr><td>Durable Object</td><td>One SQLite-backed object per class, named by the class code (<code>idFromName(code)</code>), created with <code>.jurisdiction("eu")</code> when <code>JURISDICTION = "eu"</code> (the default in wrangler.toml)</td></tr>
-<tr><td>Storage</td><td>One row per class (table <code>relay_state</code>, key <code>class</code>): the whole relay-core dump, seq dedup included. A change is flushed at most every 12 s (<code>FLUSH_MS</code>); the first change after a quiet period goes at once; start, pause, resume, timer, lesson switch and end are flushed at once, before the reply leaves</td></tr>
-<tr><td>Acks after the write</td><td>An ack for an events frame is held back until the flush that stored it. The client keeps every unacked frame (memory and sessionStorage) and sends it again after a reconnect or 45 s without an ack; relay-core counts a seq only once. An eviction before a flush loses nothing that was acked and counts nothing twice</td></tr>
-<tr><td>Hibernation</td><td>WebSocket Hibernation API. Pings get <code>{"t":"pong"}</code> from the runtime (<code>setWebSocketAutoResponse</code>), so they never wake the object. Each socket carries an attachment; on wake-up the object rebuilds its connections from them. A team that never reached storage is closed with 4012 and says hello again</td></tr>
-<tr><td>Teacher updates</td><td>Coalesced per team, at most 2 per second per class; the first after a quiet period goes at once</td></tr>
-<tr><td>Alarm</td><td>One alarm per class: the earlier of 12 h after creation (<code>HARD_TTL_MS</code>) and 10 min after "ended" (<code>ENDED_TTL_MS</code>), plus 1 s. The alarm closes all sockets and runs <code>deleteAll()</code></td></tr>
-<tr><td>Limits</td><td>Create: 20 per IP per 10 min and 300 per minute in total (in memory per isolate, best-effort; IPs never stored or logged, and an IP is dropped from memory at the first call after its 10 minute window; new poll sessions: 600 per IP per 10 min, same limiter), body max 2 KB. Max 60 teams and 140 connections (sockets plus poll sessions) per class. Max 5 name switches per team. Frames max 64 KB, batches max 200 events</td></tr>
-<tr><td>Logging</td><td><code>observability</code> off in wrangler.toml (the teacher key travels in the <code>/ws</code> and <code>/api/poll</code> query string). The code logs no frames, keys, team ids or IPs</td></tr>
-</tbody>
-</table>
-<h3 id="fallback-long-polling">Fallback channel: long-polling</h3>
-<p>For networks that block WebSockets. Same Worker, same frames, same seq
-dedup, acks after the write, same auth and origin checks.
-<code>POST /api/poll</code> (body <code>{frames:[...]}</code> sent as
-<code>text/plain</code>, so no preflight) opens a session or sends frames;
-<code>GET /api/poll?sid=..&amp;since=N</code> confirms up to message N and
-waits for new messages (40 ms bundling, at most 20 s). A session without a
-request for 45 s closes; sessions live in memory only. Limits: 50 frames
-and 256 KB per POST, 300 requests per session per minute, 400 unconfirmed
-messages or 1 MB per session, 600 new sessions per IP per 10 minutes.
-Polls change no class state and never write a row. The client
-(<code>core/transport.js</code>) switches to polling when the WebSocket
-fails to open twice or keeps dropping before the welcome, and every 2
-minutes tries <code>/ws?probe=1</code> to switch back.</p>
-<h3 id="relay-check">Relay check</h3>
-<p>Before the start, the teacher screen probes <code>GET /ws?probe=1</code>
-(a socket that sends one pong and closes) and then
-<code>GET /api/poll?probe=1</code> (<code>{"ok":true}</code>). Neither
-touches a class object. Result: "Live verbinding werkt", "Live via
-reservekanaal (iets trager)" or "Geen live verbinding": then the class
-starts in the result-code mode, also when the teacher chose wedstrijd (no
-board).</p>
-<h3 id="measured">Measured (node tests, 15 teams plus teacher, 45 minutes)</h3>
-<table>
-<thead>
-<tr class="header"><th>What</th><th>Per class</th><th>Free limit per day</th><th>Classes per day</th></tr>
-</thead>
-<tbody>
-<tr><td>Rows written, WebSocket (<code>test/storage.test.mjs</code>)</td><td>about 175 (170 to 180; worst case 227, every team a frame every 2 s; budget 250)</td><td>100,000</td><td>about 570</td></tr>
-<tr><td>Rows written, all teams on long-polling (<code>test/room-poll.test.mjs</code>)</td><td>169 (176 with 4 evictions)</td><td>100,000</td><td>about 590</td></tr>
-<tr><td>Requests, all teams on long-polling</td><td>about 2,900 Worker plus 2,900 Durable Object requests (about 180 per client)</td><td>100,000 each</td><td>about 34</td></tr>
-<tr><td>Duration, all teams on long-polling: a held GET keeps the object awake for the whole lesson plus lobby, about 50 min</td><td>3,000 s x 0.125 GB = 375 GB-s</td><td>13,000 GB-s</td><td>about 34</td></tr>
-</tbody>
-</table>
-<p>One team on long-polling already keeps the object awake, so duration
-counts for the whole class. With WebSockets only, the object sleeps
-between messages and duration is a fraction of this (section 4). If the
-fallback is used often, Workers Paid ($5 per month) is the way out: a
-decision for Olivier. Details: <code>platform/relay/README.md</code>.</p>
-<h3 id="competition-flags">Competition mode flags</h3>
-<ul>
-<li><code>wedstrijd: false</code> in <code>platform/core/config.js</code>: the
-global UI switch, off until launch. For testing,
-<code>docent/?wedstrijd=1</code> shows the choice anyway.</li>
-<li>Per lesson <code>wedstrijd: true|false</code> in
-<code>platform/catalog.json</code>; <code>route-18</code> and
-<code>verzekerd</code> are <code>false</code> until after the pilot report
-of 26 February 2027.</li>
-<li>The relay checks the catalog flag itself: <code>mode: 'wedstrijd'</code>
-for a lesson without the flag gives 400 <code>{error: 'wedstrijd'}</code>,
-an unknown mode 400 <code>{error: 'mode'}</code>, and a wedstrijd class only
-switches to another wedstrijd lesson. The Worker knows the lessons that were
-in the catalog at deploy time (new lesson: redeploy).</li>
-<li>In wedstrijd the research log is always off (<code>research</code> is
-forced false in the class).</li>
-<li>In wedstrijd the relay keeps no start/end check scores and no 1 to 5
-ratings: relay-core acks <code>check</code> and <code>pupil_feedback</code>
-events but does not apply them. The teacher view hides the Voortoets and
-Natoets columns there, and the 12 character result code carries no check
-scores. Data minimisation from the compliancetoets (keuze, omkeerbaar; a gewone
-les is unchanged).</li>
-<li>Score in one pure function, <code>core/score.js</code>: 30 per question
-right at the first try, 15 with a hint, 50 per room, 100 for finishing; time
-only breaks ties.</li>
-</ul>
-<h2 id="3-hosting-options-and-free-tier-limits-checked-19-nov-2026">3.
-Hosting options and free-tier limits (checked 19 Nov 2026)</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Item</th>
-<th>Limit</th>
-<th>Source</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Workers Free: requests</td>
-<td>100,000 per day, reset 00:00 UTC</td>
-<td><a
-href="https://developers.cloudflare.com/workers/platform/limits/">https://developers.cloudflare.com/workers/platform/limits/</a></td>
-</tr>
-<tr class="even">
-<td>Workers Free: CPU</td>
-<td>10 ms per request (waiting on I/O not counted)</td>
-<td>same</td>
-</tr>
-<tr class="odd">
-<td>Workers Paid</td>
-<td>$5 per month minimum; 10 M requests/month included, then $0.30 per
-M; 30 M CPU ms included</td>
-<td><a
-href="https://developers.cloudflare.com/workers/platform/pricing/">https://developers.cloudflare.com/workers/platform/pricing/</a></td>
-</tr>
-<tr class="even">
-<td>Durable Objects Free: plan</td>
-<td>Only SQLite-backed objects on Free</td>
-<td><a
-href="https://developers.cloudflare.com/durable-objects/platform/pricing/">https://developers.cloudflare.com/durable-objects/platform/pricing/</a></td>
-</tr>
-<tr class="odd">
-<td>DO Free: requests</td>
-<td>100,000 per day; each new WebSocket connection counts as 1
-request</td>
-<td>same</td>
-</tr>
-<tr class="even">
-<td>DO Free: WebSocket messages</td>
-<td>Incoming messages billed 20:1 (100 messages = 5 requests); outgoing
-messages and protocol pings free. Still current.</td>
-<td>same</td>
-</tr>
-<tr class="odd">
-<td>DO Free: duration</td>
-<td>13,000 GB-s per day</td>
-<td>same</td>
-</tr>
-<tr class="even">
-<td>DO Free: SQLite rows</td>
-<td>5 M read per day, 100,000 written per day</td>
-<td>same</td>
-</tr>
-<tr class="odd">
-<td>DO Free: storage</td>
-<td>5 GB total</td>
-<td>same</td>
-</tr>
-<tr class="even">
-<td>DO jurisdiction <code>eu</code></td>
-<td>Available via <code>.jurisdiction("eu")</code>; page states no plan
-restriction (whether Free accounts can use it is not stated explicitly:
-unverified in practice, test at deploy)</td>
-<td><a
-href="https://developers.cloudflare.com/durable-objects/reference/data-location/">https://developers.cloudflare.com/durable-objects/reference/data-location/</a></td>
-</tr>
-<tr class="odd">
-<td>Cloudflare Pages Free</td>
-<td>500 builds/month, 20,000 files/site, 25 MiB per file. Bandwidth: not
-stated on the limits page (unverified)</td>
-<td><a
-href="https://developers.cloudflare.com/pages/platform/limits/">https://developers.cloudflare.com/pages/platform/limits/</a></td>
-</tr>
-<tr class="even">
-<td>GitHub Pages</td>
-<td>Site max 1 GB; soft bandwidth 100 GB/month; soft 10 builds/hour. Not
-allowed as free hosting for online businesses or SaaS; fine for a free
-non-commercial school project, but keep it that way. US-based host</td>
-<td><a
-href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits</a></td>
-</tr>
-<tr class="odd">
-<td>Apps Script (gmail.com)</td>
-<td>URL Fetch 20,000/day; 30 simultaneous executions per user; 1,000 per
-script; 6 min per execution; triggers 90 min/day. Web app executions per
-day: not found on the quota page (unverified)</td>
-<td><a
-href="https://developers.google.com/apps-script/guides/services/quotas">https://developers.google.com/apps-script/guides/services/quotas</a></td>
-</tr>
-<tr class="even">
-<td>Alt: Supabase Free (Realtime)</td>
-<td>200 concurrent connections, 100 messages/s, 2 M messages/month, 500
-MB DB; project pauses after 1 week of inactivity; EU regions exist
-(Ireland, Paris, Frankfurt). Pro from $25/month</td>
-<td><a
-href="https://supabase.com/docs/guides/realtime/limits">https://supabase.com/docs/guides/realtime/limits</a>
-, <a
-href="https://supabase.com/pricing">https://supabase.com/pricing</a> ,
-<a
-href="https://supabase.com/docs/guides/platform/regions">https://supabase.com/docs/guides/platform/regions</a></td>
-</tr>
-<tr class="odd">
-<td>Alt: Firebase Spark (RTDB)</td>
-<td>100 simultaneous connections, 1 GB stored, 10 GB/month download.
-europe-west1 availability: unverified (page links to a separate
-locations page I did not reach)</td>
-<td><a
-href="https://firebase.google.com/pricing">https://firebase.google.com/pricing</a></td>
-</tr>
-</tbody>
-</table>
-<p>Choice: Cloudflare Worker + Durable Object for the relay (hibernating
-WebSockets, no pausing, EU jurisdiction). Supabase is the fallback; its
-200-connection cap is ~12 classes at once and the 1-week pause would
-break a school that uses it once a month. Firebase's 100 connections is
-~6 classes.</p>
-<h2 id="4-capacity-estimate">4. Capacity estimate (first estimate, November 2026)</h2>
-<p>This is the estimate made before the relay was built. The write fix
-it proposes is built: one row per class, about 175 rows per class instead of
-about 650 (see section 2b for measured numbers).</p>
-<p>Assumptions: 1 class = 15 pairs (15 pupil devices) + 1 teacher = 16
-sockets. ~40 pupil frames per pair per lesson (batch about every 15 s
-plus room ends). ~1 teacher update per pupil frame. Each socket
-reconnects twice on average (flaky school wifi). Batches of 15 s are
-what the SPEC allows; relay coalesces teacher updates to max 2/s.</p>
-<p><strong>Per class</strong></p>
-<ul>
-<li>Incoming pupil frames: 15 x 40 = 600. Add 15 hello frames, ~15
-timer/state frames from the teacher, ~20 pings: about 650 incoming.</li>
-<li>DO requests: 650 / 20 = 33 (message billing) + 16 connections + 30
-reconnects = about 80.</li>
-<li>Worker requests: 1 create-class POST + 16 upgrades + 30 reconnects =
-about 47, call it 50.</li>
-<li>Outgoing frames (acks 600 + teacher updates 600 + timer broadcasts):
-about 1,300, free.</li>
-<li>SQLite rows written: one upsert per pupil frame = 600, plus class
-and team rows ~50: about 650. Rows read: small (well under 5 M).</li>
-<li>Duration: with hibernation, active time is short bursts. Assume 50
-ms per frame: 650 x 0.05 s x 0.128 GB = about 4 GB-s (estimate). Without
-hibernation, a 45 min lesson holds the object in memory: 2,700 s x 0.128
-GB = about 346 GB-s per class.</li>
-</ul>
-<p><strong>Per school day, 50 classes</strong></p>
-<table>
-<thead>
-<tr class="header">
-<th>Resource</th>
-<th>Use</th>
-<th>Free limit</th>
-<th>Headroom</th>
-<th>Max classes/day at limit</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Worker requests</td>
-<td>2,500</td>
-<td>100,000</td>
-<td>40x</td>
-<td>~2,000</td>
-</tr>
-<tr class="even">
-<td>DO requests</td>
-<td>4,000</td>
-<td>100,000</td>
-<td>25x</td>
-<td>~1,250</td>
-</tr>
-<tr class="odd">
-<td>DO rows written (naive upsert per frame)</td>
-<td>32,500</td>
-<td>100,000</td>
-<td>3x</td>
-<td>~150</td>
-</tr>
-<tr class="even">
-<td>DO duration with hibernation</td>
-<td>~200 GB-s</td>
-<td>13,000</td>
-<td>65x</td>
-<td>~3,000</td>
-</tr>
-<tr class="odd">
-<td>DO duration without hibernation</td>
-<td>~17,300 GB-s</td>
-<td>13,000</td>
-<td>none</td>
-<td>~37</td>
-</tr>
-</tbody>
-</table>
-<p>Findings: the binding limit is rows written, not requests. Fix is
-cheap: keep TeamState in memory and write to SQLite only on room change,
-join, end and every 30 s (about 10 to 15 writes per team, ~200 rows per
-class), giving ~500 classes/day. Hibernation is mandatory, not an
-optimisation. Whether index writes count as extra rows is unverified;
-leave 2x margin.</p>
-<p>Research log (only when ticked): ~30 events per pair per lesson,
-batched about every 15 s, so about 1 POST/s per class and 1 to 2
-concurrent executions per class. The 30-simultaneous limit allows
-roughly 15 research classes at the same moment. Fine for a pilot.</p>
-<p>A pilot (5 schools, 10 classes on a busy day) uses about 1% of the
-free limits.</p>
-<h2 id="5-costs">5. Costs</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Item</th>
-<th>Pilot</th>
-<th>When paid is needed</th>
-<th>Price</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>GitHub Pages (static)</td>
-<td>EUR 0</td>
-<td>Never at this size</td>
-<td>EUR 0</td>
-</tr>
-<tr class="even">
-<td>Cloudflare Worker + DO (EU)</td>
-<td>EUR 0</td>
-<td>As built: about 570 classes/day by rows written with WebSockets;
-about 34 classes/day when all teams use the long-polling fallback
-(requests and duration); or if a daily cap is hit (writes then fail)</td>
-<td>Workers Paid $5/month (covers DO too; DO then 1 M requests/month
-included, $0.15 per extra M)</td>
-</tr>
-<tr class="odd">
-<td>Apps Script + Sheet</td>
-<td>EUR 0</td>
-<td>Not expected</td>
-<td>EUR 0</td>
-</tr>
-<tr class="even">
-<td>Domain name (optional)</td>
-<td>EUR 0</td>
-<td>Only if schools block *.workers.dev or github.io; also looks more
-trustworthy</td>
-<td>about EUR 10 to 15 per year</td>
-</tr>
-<tr class="odd">
-<td>Supabase Pro (fallback only)</td>
-<td>EUR 0</td>
-<td>If relay moves there and exceeds 200 connections</td>
-<td>from $25/month</td>
-</tr>
-</tbody>
-</table>
-<p>Nothing needs paying now.</p>
-<h2 id="6-risks-and-mitigations">6. Risks and mitigations</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Risk</th>
-<th>Mitigation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>School firewalls block WebSockets or <code>*.workers.dev</code></td>
-<td>Level 1b (built, wedstrijdmodus fase 3): HTTP long-polling on the same
-Worker with the same frames (<code>/api/poll</code>); the transport switches
-by itself and back. The teacher screen checks the relay before the start
-(live, reserve channel, or none: then the result-code mode). Offline level
-2: result codes typed into the dashboard; in a wedstrijd the long code (12
-symbols) puts the team's exact points on the board. A custom domain
-(EUR 10-15/yr) on the Worker avoids <code>workers.dev</code> blocklists.
-Paper version as level 3</td>
-</tr>
-<tr class="even">
-<td>Vendor lock-in</td>
-<td><code>core/relay-core.js</code> is pure JS with no I/O;
-<code>relay/dev-server.mjs</code> already runs it on Node. Port to
-Supabase or any Node host by swapping the thin adapter</td>
-</tr>
-<tr class="odd">
-<td>Free-tier changes or daily cap hit</td>
-<td>Counters stay small; write-coalescing; one-line move to Workers Paid
-($5/month); re-check limits each term</td>
-</tr>
-<tr class="even">
-<td>Durable Object hits daily cap mid-lesson</td>
-<td>Pupils keep playing (lesson is local); frames queue and resend;
-result codes remain</td>
-</tr>
-<tr class="odd">
-<td>GitHub Pages is US-hosted</td>
-<td>Only static files; no personal data stored or sent there; relay and
-its data are EU jurisdiction. Keep the project non-commercial per GitHub
-terms</td>
-</tr>
-<tr class="even">
-<td>EU jurisdiction not available on a Free account</td>
-<td>Check at deploy with a test namespace; if refused, use Workers Paid
-($5) or note it in the privacy text</td>
-</tr>
-<tr class="odd">
-<td>Abuse of open class creation</td>
-<td>Random 5-char codes, max 60 teams and 140 connections per class, 12 h
-expiry, create limit 20 per IP per 10 min and 300 per minute in total, 600
-new poll sessions per IP per 10 min (in memory, not stored)</td>
-</tr>
-</tbody>
-</table>
-<h2 id="7-what-olivier-needs-to-do-to-go-live">7. What Olivier needs to
-do to go live</h2>
-<p>All steps need Olivier unless stated.</p>
-<ol type="1">
-<li>Create a Cloudflare account with a project email, enable Workers
-(free). Needs him: account and any payment details (none required on
-Free).</li>
-<li>Approve the relay deployment (<code>wrangler deploy</code>) and
-confirm the <code>eu</code> jurisdiction works on the Free plan.</li>
-<li>Approve publishing the platform bundle to GitHub Pages (his repo)
-and the relay URL in <code>core/config.js</code>.</li>
-<li>Decide on the optional domain (about EUR 10-15/yr): spending, his
-approval.</li>
-<li>Approve the Dutch privacy note (<code>platform/docs/privacy.html</code>,
-section 8 on the wedstrijdmodus and the relay) and the draft for the site's
-privacy page (<code>platform/docs/wedstrijdmodus/privacy-site-concept.md</code>)
-before any school sees it.</li>
-<li>Run one test class on a real school network before a pilot; he or a
-team member must attend.</li>
+<tr><td><code>live/</code></td><td>Plain static pages and scripts, no build step, no service worker. <code>core/</code> holds the shared rules (protocol, score, board model, class rules); <code>docent</code>, <code>speel</code>, <code>bordroute</code>, <code>netwerktest</code> and <code>docs</code> are the pages.</td></tr>
+<tr><td>Worker</td><td><code>relay/src/worker.js</code>: routes, origin check, input checks, pilot lock. No request log, no Logpush, <code>observability</code> off (<code>wrangler.toml</code>). Serves the bundle as static assets on the same origin as the relay.</td></tr>
+<tr><td>ClassRoom</td><td>Durable Object (SQLite backend) in the EU jurisdiction, one per class. Logic in <code>relay/src/room.js</code> without Cloudflare imports, so Node runs the same code (<code>node-host.mjs</code>, <code>dev-server.mjs</code>, the e2e tests).</td></tr>
+<tr><td>Beheer, Tellingen</td><td>Beheer keeps counts per day and the emergency switch. Tellingen keeps anonymous weekly counts, only cells of at least 5 lessons are exported.</td></tr>
+<tr><td>Fallback</td><td>If a school blocks WebSockets, short requests (<code>/zend</code>, <code>/stand</code>) carry the same messages. No long polling.</td></tr>
+</tbody></table>
+
+<h2 id="dataflow">2. Data flow per lesson</h2>
+<ol>
+<li>The teacher creates a class: <code>POST /api/klas</code> returns a 7-character code, a teacher key and a recovery code. Only hashes of key and recovery code are stored.</li>
+<li>Pupils open <code>/k/&lt;code&gt;</code>, get a random team code and a team name from a list. No names, no accounts.</li>
+<li>The pupil shell batches lesson events (at most one message per 5 seconds). The shell strips what the relay does not keep: seconds per question, 1 to 5 ratings and start or end questions never leave the device.</li>
+<li>The teacher tab gets at most one compact update per processed message, draws at most once per second, and builds heatmap, spotlight and debrief from the lesson data it loaded itself.</li>
 </ol>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Stored where</th><th scope="col">How long</th></tr></thead>
+<tbody>
+<tr><td>Class settings, state, times; key and recovery hashes; team codes and names; per team room, points, first choice per question, hints, tries, finished, reconnects</td><td>ClassRoom SQLite (EU)</td><td>Deleted 10 minutes after the end, at once on "Nu wissen", at most 12 hours (one alarm, no timers)</td></tr>
+<tr><td>Team code, own points, unsent answers, result code</td><td>Tab session storage on the pupil device</td><td>Until the tab closes</td></tr>
+<tr><td>Key, recovery code, settings; final state for the debrief</td><td>Session storage and memory of the teacher tab</td><td>Until the tab closes</td></tr>
+<tr><td>New classes per day (a number)</td><td>Beheer</td><td>2 days</td></tr>
+<tr><td>Anonymous weekly counts</td><td>Tellingen</td><td>12 months</td></tr>
+<tr><td>IP address, connection data</td><td>Cloudflare network only; we store nothing</td><td>Per Cloudflare</td></tr>
+</tbody></table>
+<p>Hosting: the pages come from Cloudflare (<code>STATISCH_VIA = "cloudflare"</code>). Route 18 and Verzekerd are never in the bundle.</p>
+
+<h2 id="limits">3. Limits and capacity</h2>
+<ul>
+<li>20 teams per class, raisable to 30 by the teacher. 1 message per second per connection, bursts to 10; flooding closes the socket. Locked after the start, the teacher admits late teams.</li>
+<li>Sleep-safe object: no <code>setTimeout</code> or <code>setInterval</code> in <code>src/</code> (<code>npm run s1</code>). One alarm per class. A team row is written at most every 90 seconds; the newest state sits in the socket attachment. After silence the object sleeps and wakes with the same state.</li>
+<li>Measured locally in workerd (<code>npm run capaciteit</code>, 15 bot teams, 40 class minutes, 12 December 2026): 17 Worker requests, 66 Durable Object requests, 332 rows written, 0.37 GB-s (6.1 GB-s if every call took 50 ms), 1.6 ms CPU per call, team to teacher 3 ms p50 and 8 ms p99. Fallback class: 3,523 requests and 266 rows.</li>
+<li>Free plan: rows bind at about 300 classes per day through WebSockets; about 28 per day if all play on the fallback; about 100 if a quarter does. This is workerd on one machine, not Cloudflare. A staging measurement comes before the first pilot lesson.</li>
+<li>Creating a class: 10 per minute per IP (rate-limit binding), wrong codes limited by a second binding, day cap of 60 new classes (600 on Workers Paid), emergency switch <code>NIEUWE_KLASSEN</code>. Notices at 50 and 80 percent are recorded; the GitHub workflow that would alert the team is ready but off.</li>
+</ul>
+
+<h2 id="gate">4. Pilot guards (<code>tools/pilotpoort.py</code>, also a CI job)</h2>
+<p>The pilot runs on GitHub Pages, which publishes everything on main. So until OPEN_VANAF (26 February 2027) no live code reaches main.</p>
+<ol>
+<li>Before OPEN_VANAF nothing of <code>live/</code>, <code>relay/</code> or deploy configuration is on main.</li>
+<li>Live work never touches lesson folders, <code>les/</code>, root <code>config.js</code>, <code>platform/</code>, <code>backend/</code> or <code>tools/lesfabriek/src</code>.</li>
+<li>Switches default off: <code>LIVE_AAN</code> and <code>OPENBAAR</code> are never on in the repo; production values live in the Worker environment.</li>
+<li>Route 18 and Verzekerd never get the wedstrijd flag.</li>
+<li>No service worker in <code>live/</code>.</li>
+<li>In the bundle the lesson copy and root <code>config.js</code> are byte-identical to main, and nothing else is in it. Lessons get a CSP with <code>connect-src 'self'</code>.</li>
+<li>No Google in the live mode, in <code>live/</code> or in the bundle.</li>
+</ol>
+
+<h2 id="deploy">5. Deploy path</h2>
+<p><code>cd relay; npm run deploy</code> runs <code>bundle.mjs</code> (lessons taken from git, <code>origin/main</code>, with the wedstrijd flag), then <code>pilotpoort.py --bundle dist/site</code>, then <code>wrangler deploy</code>. If a step fails, nothing goes online. Only Olivier deploys, from his own terminal after <code>wrangler login</code>; no token is pasted anywhere. Secrets (<code>CODE_GEHEIM</code>, <code>BEHEER_SLEUTEL</code>, <code>EXPORT_SLEUTEL</code>, <code>PROEF_SLEUTEL</code>) are set with <code>wrangler secret put</code>. Stage on workers.dev with the test key, then the own short domain (one line in <code>wrangler.toml</code>). A new lesson with the wedstrijd flag needs a new deploy. Steps: README, "Draaiboek voor Olivier".</p>
 </main></body></html>
