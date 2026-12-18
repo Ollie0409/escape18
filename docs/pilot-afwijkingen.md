@@ -66,6 +66,7 @@ De eerste lesdata zijn een signaal, geen bewijs. Deze afwijking gaat over plezie
 - **Plezier en "geleerd".** In de klassen met de kaart komt de feedback pas na de nabespreking, in 3 vaste minuten. Die cijfers zijn dus niet vergelijkbaar met de cijfers van december. We rapporteren plezier en "geleerd" alleen per versie en conditie, nooit samengevoegd en nooit als "voor en na de verbetering".
 - **Kamercijfers.** "In één keer goed", hints, pogingen en tijden per vraag en per kamer zijn tussen v1.0 en v1.1 niet vergelijkbaar: na één fout is "Toon waar het staat" nu een hint, en elke fout kost 10 seconden. De itemanalyse (`tools/itemanalyse.py`) en de klasresultaten rapporteren we per versie.
 - **H3 en H4** (terugblik en docentvraag) gebruiken geen invoer die verandert. We noteren wel per klas de conditie.
+- **Vervangen door afwijking 4** zodra die is gemerged: de lesschermen van v1.1 blijven bereikbaar op het reserveadres `route-18-v11/`. Sterren, leestijd, "Kijk hier" na een tik en de rangkaart zitten ook in v1.2; de drempels van de rang veranderen (afwijking 4).
 
 ## 3. Rustige stijl op de les/-infopagina's en een startzin voor docenten (januari 2027)
 
@@ -77,3 +78,65 @@ De eerste lesdata zijn een signaal, geen bewijs. Deze afwijking gaat over plezie
 - **Waarom:** de rustigere stijl maakt de infopagina's beter leesbaar (geen tekst die onzichtbaar is tot je scrolt) en is makkelijker te onderhouden. De startzin zegt leerlingen vooraf dat er aan het eind vergelijkbare vragen komen.
 - **Gevolg voor de meting en de analyse:** de startzin is een verandering in de docentinstructie bij een gemeten onderdeel (H1 en H2). Per les wordt in het pilotregister vastgelegd of de startzin is gebruikt. In het rapport worden de resultaten met en zonder startzin apart getoond. De vooraf vastgelegde maat en de drempels veranderen niet.
 - **Beperking:** de stijlwijziging op `les/` heeft geen gemeten onderdeel geraakt. Er wordt geen bewering gedaan over wat de startzin oplevert.
+
+## 4. Route 18 versie 1.2 "Het kantoor van de decaan" en één A4 voor de docent (besloten [datum], ingaand [datum])
+
+- **Wanneer:** besloten op [datum] door Olivier. Branch `claude/route18-v12`, concept-PR [nummer]. Gemerged: [datum]. Geldt voor alle pilotlessen Route 18 na de merge. Wordt er niet gemerged vóór een klas, dan speelt die klas v1.1 (afwijking 2). Een merge na 2 januari alleen als de tests minstens 4 schooldagen vóór de eerste les van een school groen zijn, de speeltest gedaan is en de docent het nieuwe materiaal minstens 3 schooldagen vóór de les heeft. Anders speelt die school v1.1. Dit ligt vast vóór de januaridata, zodat het geen keuze op uitkomst wordt.
+- **Versies in de logs:** tot nu `route-18-v1.0-...` en `route-18-v1.1-20261218-3151163`; vanaf deze afwijking `route-18-v1.2-[datum]-[hash]` (sleutel `route-18` in `tools/lesfabriek/src/pages.json`, veld `build`). Elk event draagt zijn versie in de kolom `version`.
+- **Reserveadres:** v1.1 blijft bereikbaar op `route-18-v11/`. Die pagina heeft precies de lesdata en de lesschermen van v1.1, dezelfde versie in de events (`route-18-v1.1-20261218-3151163`) en hetzelfde product (`escape18-route-18`). Ze staat niet in de sitemap, heeft geen link op de site en heeft `noindex`. Het adres staat op de achterkant van de A4 voor de docent.
+
+### Wat verandert
+
+**A. Route 18, lesschermen versie 1.2.** Het deel `rooms` van de lesdata is nieuw. De kamers heten zaken en hebben nieuwe ids, net als alle puzzels, zodat de tabellen per vraag van v1.0, v1.1 en v1.2 nooit mengen.
+1. Een korte proloog na de startcheck: het verhaal (het tweetal neemt het kantoor van de decaan over), het waartoe, de rollen (lezer en klikker, wissel per zaak) en het spel. Boven de startcheck staat de startzin van afwijking 3 nu ook op het scherm. De checkvragen zelf veranderen niet.
+2. Vier zaken in deze volgorde: de routekaart (diploma en vervolgopleiding), het archief (stoppen vóór 1 februari), de deadlines (aanmelddata) en kijken en proeven (open dag, meeloopdag, proefstuderen). De zaak over stoppen vóór 1 februari staat bewust vooraan, zodat bijna elk tweetal hem speelt.
+3. Elke zaak heeft twee puzzels voor iedereen en één bonuspuzzel. De puzzels hebben vier vormen: sorteren (elke regel in een vak), fouten aantikken in een document (het aantal fouten staat er altijd bij), een keuze met voorwaarden of een antwoord in een chat, en twee zinnen kiezen. De documenten komen van verzonnen afzenders; er is geen nagemaakt scherm van DUO, Studielink of de overheid.
+4. Na een fout ziet het tweetal hoeveel delen goed waren, een tip en een zin over het gevolg in het verhaal. De keuzes blijven staan. Daarna 10 seconden lezen, zoals in v1.1. Na twee fouten het goede antwoord, per regel.
+5. Een bonuspuzzel krijgt alleen een tweetal dat voor ligt op de richttijd. Een tweetal dat achter ligt, ziet hem niet. Een bonuspuzzel kan de rang alleen hoger maken, nooit lager.
+6. Elke zaak eindigt met een briefje met een cijfer en "Dit neem je mee", zonder invulveld. De archiefkast gaat open met de cijfers in de volgorde van een jaarplanner op de kast. De slotcode blijft 4379.
+7. Rang op nauwkeurigheid, per aantal gemaakte puzzels: goud vanaf 75 procent van de gemaakte puzzels in één keer goed (6 van 8), zilver vanaf 50 procent (4 van 8). Telt het met de bonuspuzzels hoger uit, dan telt dat. In v1.1 was dat goud vanaf 90 procent en zilver vanaf 75 procent. Gestopt voor de kast? Dan telt het aandeel van de gemaakte puzzels, als minstens de helft gemaakt is.
+8. Eén klastimer van 24 minuten (de keuze voor 20, 30 of 40 minuten is weg) en één stopmoment: staat de klastimer op 00:00, dan gaat elk tweetal via We stoppen naar de eindcheck. Op het bord een richttijd per zaak (klaar bij 19:00, 15:00, 11:00 en 07:00).
+9. Speeltestmodus (`?speeltest=1`): voor een speeltest buiten de pilot. Er wordt niets verstuurd of bewaard.
+
+**B. De docent: één A4.** `pilotpakket/route-18-spelleiderskaart.pdf` (bron `tools/spelleiderskaart-route-18.html`), voor en achter: de spelleiderskaart voor v1.2, het waartoe, de startzin, een haak aan LOB (een voorstel, geen koppeling aan een examenprogramma), een activiteit ervoor en erna, en wat de docent doet als de les uitvalt. Versie 1.2 is voor havo en vwo, niet voor vmbo-t. Docentblad, checklist dag 1 en pilotpakket zijn opnieuw gemaakt.
+
+### Wat gelijk blijft
+
+- De start- en eindcheck, vorm A en B (C1 tot C4, XA, B1 tot B4, XB): tekst, opties, sleutels en volgorde, byte voor byte. sha256 van het deel `check` zoals het in de pagina staat: `5b093514d1279705edb8d351f62da4661bc8968024bee3692c4503e5a440dcf8` (gelijk in v1.0, v1.1 en v1.2).
+- De vorm van de events: dezelfde types en alleen bestaande velden met hetzelfde type. De lijst met toegestane velden in het sjabloon is tekst voor tekst gelijk. Bij sorteren is `choice` een lijst korte codes (regel en vak), bij fouten aantikken een lijst regelcodes; dat paste al in het veld. Het optionele veld `clue` in het event `room` stuurt v1.2 niet, omdat er geen invulveld per zaak is.
+- `tools/e18_analyse.py`, de slotcode 4379, de leerdoelen, de terugblik en het feedbackblok.
+- De vijf andere lessen op `belasting-terug.html.tpl`: dezelfde bytes en versies.
+- Bewijs: `tests/e2e/specs/route18-v12.spec.mjs` (checks tegen een bevroren kopie van `main` en tegen `main` zelf, events, alle puzzelvormen, toetsenbord, axe, 360 px, beweging uit, trage processor) en `tests/e2e/specs/route18-v11.spec.mjs` op het reserveadres.
+
+### Geen les op de toets
+
+De puzzels oefenen dezelfde begrippen als de checks, maar nemen geen formuleringen, sleutels of afleiders van de checkvragen over. `tools/lesfabriek/checkoverlap.py` toont per checkvraag dat geen tekst die leerlingen in de les zien een woordgroep van 5 of meer woorden uit die vraag of zijn opties overneemt, plus een vaste lijst woordgroepen uit de review (zoals "sfeer proeven" en "speciaal voor"). `make.py check` draait die controle. De regel "na mbo 4 kun je ook verder in het mbo" is bewust niet toegevoegd: die zou de sleutel van B1 aanleren. Dezelfde controle vindt in de kamers van v1.0 en v1.1 wel woordgroepen uit zes checkvragen; dat geldt dus ook voor de klassen van december.
+
+### Gevolg voor de meting en hoe de analyse dit scheidt
+
+Deze regels liggen vast vóór de eerste gegevens van januari.
+
+- **Hoofduitkomst.** De vooraf vastgelegde analyse (`tools/e18_analyse.py`, H1 en H2) blijft de hoofduitkomst en draait ongewijzigd over alle klassen van Route 18, alle versies samen. Dat is "Route 18 in meer versies", niet één les; zo schrijven we het ook op.
+- **Per versie, beschrijvend.** Daarnaast rapporteren we per versie (v1.0, v1.1 als die gespeeld is, v1.2): de uitkomst op de checks, de uitval en de speeltijd. Een uitspraak over v1.2 apart doen we alleen bij minstens 3 meetellende klassen met v1.2 van minstens 2 scholen (dezelfde regel als in paragraaf 5 van de voorregistratie, nu per versie); anders alleen cijfers per klas. De regel "3 klassen van 2 scholen" voor een uitspraak over Route 18 als les blijft gelden over alle versies samen.
+- **Hoe de inhoud tot stand kwam.** De nieuwe puzzels zijn ontworpen nadat we de resultaten per checkvraag van december hadden gezien, en geven extra oefening bij de begrippen die toen het zwakst waren. Daarom vergelijken we de versies niet als effect, en zeggen we nergens dat v1.2 beter werkt of leuker is.
+- **Meer speeltijd, later meten.** De speeltijd tot het slot wordt naar verwachting ruim anderhalf keer zo lang als in v1.0. De eindcheck valt daardoor later in de les. Ook dat kan de uitkomst raken.
+- **Niet iedereen oefent alles.** De bonuspuzzels krijgt alleen wie voor ligt, en wie bij 00:00 niet klaar is, stopt. Uitval (tweetallen zonder eindcheck) en de tijd tot de eindcheck rapporteren we per versie. De maat rekent over tweetallen met beide checks; als in een versie meer tweetallen uitvallen, zeggen we dat erbij.
+- **v1.1 is misschien nergens gespeeld.** Gaat v1.2 live voor de eerste januariles, dan is v1.1 mogelijk in geen enkele klas gespeeld. Dat staat dan in het rapport.
+- **Rang.** De drempels zijn anders dan in v1.1 (zie A7). Sterren en rang zijn tussen versies niet vergelijkbaar.
+- **Startzin.** In v1.2 staat de startzin voor elke klas op het scherm. Een vergelijking met en zonder startzin is bij Route 18 v1.2 dus niet mogelijk.
+- **Plezier, "geleerd" en kamercijfers.** Alleen per versie, nooit samengevoegd, nooit als "voor en na de verbetering".
+- **H3 en H4.** De activiteit erna kan de terugblik raken. Per klas leggen we vast of die is gedaan; H3 rapporteren we per conditie.
+- **Geen wissel op uitkomst.** We wisselen niet van versie op basis van resultaten. Alleen bij een technische storing gaat een klas naar het reserveadres (v1.1) of naar papier; dat staat per klas in het pilotregister. Kiest Olivier ervoor om bij één school een deel van de klassen v1.1 en een deel v1.2 te laten spelen, dan gebeurt de verdeling door loting vóór de eerste les van die school, en staat dat hier en in het pilotregister.
+
+### Waarom
+
+Onderbouwd met de eerste lesdata van december, de exittickets en een docentmail: voor een deel van de tweetallen te makkelijk, weinig afwisseling, veel tijd over, een onduidelijke start. De cijfers staan in het interne pilotregister en komen in het rapport van 26 februari. Deze afwijking gaat over de manier van spelen. Ze is geen bewering over wat de les oplevert.
+
+### Beperking
+
+Versie 1.2 is vóór januari niet in een klas gespeeld. Wel getest met geautomatiseerde tests en een tijdmodel dat is afgesteld op de tijden van v1.0. De speeltest met jongeren buiten de pilot ([datum], zonder gegevens te bewaren) is een voorwaarde voor de merge.
+
+### Opnieuw draaien, per versie
+
+- Hoofdanalyse, ongewijzigd: `python3 -I tools/e18_analyse.py events.csv --us --lessen . --uit resultaten`.
+- Itemanalyse per versie: filter `events_iso.csv` op de kolom `version` (begint met `route-18-v1.0-`, `route-18-v1.1-` of `route-18-v1.2-`) en draai `tools/itemanalyse.py` met `--les` naar de pagina van die versie: v1.0 `git show 2b0b5e6:route-18/index.html`, v1.1 `route-18-v11/index.html`, v1.2 `route-18/index.html`.
