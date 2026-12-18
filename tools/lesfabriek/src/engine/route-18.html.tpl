@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-Lv5uOnxo7tUwHujiQnSvTpuvWJ5hss+Omrs8PrBDfec=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-2Qh0YU++W3SIlvcQAb+wuBYBZYI7hVApxlFNtGRmK14=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -840,7 +840,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .v12-bonus{border:3px dashed var(--sun)}.v12-bonus h2{margin:0}.v12-bonustag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:700}
 .v12-play{border:3px solid var(--teal)}.v12-play table{width:100%;border-collapse:collapse}.v12-play th,.v12-play td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
 @media (max-width:560px){.v12-note{grid-template-columns:auto 1fr}.v12-note p{grid-column:1/-1}.v12-dg{font-size:36px}.v12-item .opt{flex-basis:100%}}
-@media (prefers-reduced-motion:reduce){.v12-note,.v12-notes li,.v12-kastnote{transform:none}}
+@media (prefers-reduced-motion:reduce){.v12-note,.v12-notes li:nth-child(n),.v12-kastnote{transform:none}}
 .paper .v12-ptab{width:100%;border-collapse:collapse}.paper .v12-ptab th,.paper .v12-ptab td{border:1px solid #999;padding:3px 6px;text-align:left}.paper .v12-ptab td.c{text-align:center;width:5.5em}
 .paper .v12-plines{margin:4px 0;padding-left:1.6em}.paper .v12-plines li{margin:2px 0}
 </style>

@@ -432,3 +432,109 @@ test('content: no dashes, no control-question words in the rooms, sources everyw
   expect(add).not.toMatch(/\.at\(|Object\.hasOwn|structuredClone|findLast|\?\.\[/);
   expect(css).not.toMatch(/:has\(|@container|:is\(|text-wrap/);
 });
+
+// ---------- accessibility, small screens, reduced motion, slow devices ----------
+const settled = p => p.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
+test.describe('axe on the v1.2 screens', () => {
+  test.use({ bypassCSP: true }); // only so axe can be injected, as in a11y.spec.mjs; the CSP is checked in the tests above
+  for (const scheme of ['light', 'dark']) {
+    test(`axe (${scheme}): start line, prologue, intro, sort (ask, read time, answer), spot, chat with after messages, note with bonus, cabinet, rank card, end screen, teacher screen, board`, async ({ context }) => {
+      const a = await context.newPage();
+      await a.emulateMedia({ colorScheme: scheme });
+      await pin(a, 'E18_READ_MS', 60000); // the read time stays on while axe runs
+      await a.goto(SITE() + 'route-18/');
+      const L = await lessonData(a);
+      const check = async name => expect(await axe(a), name).toEqual([]);
+      await a.locator('form[data-form="start"] button[type="submit"]').click();
+      await check('start check with the start line');
+      await playLesson(a, L, { stopAt: 'pro' }); await check('prologue');
+      await a.locator('#progo').click(); await check('intro of case 1');
+      await a.locator('[data-act="go-q"]').click(); await check('sort');
+      await answerQ(a, await qOf(a, L), true);
+      await expect(a.locator('#nudge')).toHaveAttribute('data-read', 'wait'); await check('sort, read time after a wrong answer');
+      const b = await context.newPage();
+      await b.emulateMedia({ colorScheme: scheme });
+      await b.goto(SITE() + 'route-18/');
+      const cb = async name => expect(await axe(b), name).toEqual([]);
+      let Q = await toPuzzle(b, L, 'z1a-inbox'); await answerQ(b, Q, false); await cb('sort, right');
+      await b.locator('[data-act="next-q"]').click(); await answerQ(b, await qOf(b, L), false); await b.locator('[data-act="next-q"]').click();
+      await expect(b.locator('#bonus')).toBeVisible(); await cb('note with the bonus offer');
+      await b.locator('[data-act="bonus-go"]').click(); await cb('spot (bonus)');
+      Q = await qOf(b, L); await answerQ(b, Q, false); await cb('spot, right, with the results');
+      Q = await toPuzzle(b, L, 'z2b-fenna'); await cb('chat');
+      await answerQ(b, Q, false); await cb('chat with the after messages');
+      await playLesson(b, L, { stopAt: 'lock' }); await cb('cabinet');
+      await playLesson(b, L, { stopAt: 'open' }); await settled(b);
+      await b.evaluate(() => { const x = document.getElementById('opennext'); if (x) x.hidden = false; }); await cb('open cabinet with the rank card');
+      await b.locator('#opennext').click(); await playLesson(b, L, {}); await cb('end screen');
+      const c = await context.newPage();
+      await c.emulateMedia({ colorScheme: scheme });
+      await c.goto(SITE() + 'route-18/#docent');
+      await c.locator('[data-act="t-share"][data-v="ja"]').click(); await c.locator('[data-act="t-start"]').click();
+      expect(await axe(c), 'teacher screen').toEqual([]);
+      await c.locator('#tproj').click(); expect(await axe(c), 'board').toEqual([]);
+    });
+  }
+});
+
+test('360 px wide and 200 % zoom: no sideways scroll on any v1.2 screen; buttons at least 44 px high', async ({ page, context }) => {
+  const t = await teacherStart(page, 'route-18');
+  for (const vp of [{ width: 360, height: 740 }, { width: 683, height: 384 }]) {
+    const p = await context.newPage(); await p.setViewportSize(vp); await p.goto(t.link); const L = await lessonData(p);
+    const wide = async name => { const w = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); expect(w, name + ' at ' + vp.width).toBeLessThanOrEqual(0);
+      const small = await p.evaluate(() => [...document.querySelectorAll('#app button:not(.sr), #app .v12-item .opt')].filter(e => e.getClientRects().length && e.getBoundingClientRect().height < 44).map(e => (e.dataset.act || e.className) + ':' + Math.round(e.getBoundingClientRect().height)));
+      expect(small, name).toEqual([]); };
+    await playLesson(p, L, { stopAt: 'pro' }); await wide('prologue');
+    let Q = await toPuzzle(p, L, 'z1a-inbox'); await wide('sort');
+    await answerQ(p, Q, true); await wide('sort wrong');
+    Q = await toPuzzle(p, L, 'z3a-kalender'); await wide('sort as calendar');
+    Q = await toPuzzle(p, L, 'z3b-lijst'); await wide('spot');
+    await toPuzzle(p, L, 'z4b-meeloop'); await wide('choice with three conditions');
+    await playLesson(p, L, { stopAt: 'lock' }); await wide('cabinet');
+    await p.close();
+  }
+});
+
+test('reduced motion: no shake, no flying star, notes lie straight; the end state of the cabinet at once', async ({ page, context }) => {
+  const { p, L } = await pupil(page, context, { motion: 'reduce' });
+  const Q = await toPuzzle(p, L, 'z1a-inbox');
+  await answerQ(p, Q, true);
+  expect(await p.evaluate(() => document.getAnimations().length)).toBe(0);
+  await readOk(p); await answerQ(p, Q, false);
+  await p.locator('[data-act="next-q"]').click(); await answerQ(p, await qOf(p, L), false);
+  expect(await p.evaluate(() => document.querySelectorAll('.r18-fly').length)).toBe(0);
+  await p.locator('[data-act="next-q"]').click();
+  expect(await p.locator('#briefje').evaluate(e => getComputedStyle(e).transform)).toBe('none');
+  await playLesson(p, L, { stopAt: 'lock' });
+  expect(await p.evaluate(() => [...document.querySelectorAll('.v12-notes li, .v12-kastnote')].map(e => getComputedStyle(e).transform))).toEqual(['none', 'none', 'none', 'none', 'none']);
+});
+
+test('slow Chromebook (CPU 4x slower): from a tap to the new screen under 100 ms for sort, spot and the next puzzle; the extra code stays small', async ({ page, context }) => {
+  const { p, L } = await pupil(page, context);
+  const cdp = await context.newCDPSession(p);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  // the time from the tap to the end of the engine's work (render) for one action, measured in the page; the paint follows in the same frame
+  const timed = async (sel, how = 'click') => p.evaluate(([s, h]) => new Promise(ok => { const el = document.querySelector(s); const t0 = performance.now();
+    if (h === 'check') { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); } else el.click();
+    requestAnimationFrame(() => ok(performance.now() - t0)); }), [sel, how]);
+  let Q = await toPuzzle(p, L, 'z1a-inbox');
+  const ms = [];
+  for (const [i] of Q.items) ms.push(await timed(`input[data-sort="${i}"][value="${Q.correct[i]}"]`, 'check'));
+  ms.push(await timed('[data-act="sort-ok"]'));
+  ms.push(await timed('[data-act="next-q"]'));
+  Q = await toPuzzle(p, L, 'z3b-lijst');
+  for (const id of Q.correct) ms.push(await timed(`[data-act="spot"][data-v="${id}"]`));
+  ms.push(await timed('[data-act="spot-ok"]'));
+  test.info().annotations.push({ type: 'tap to render, ms (CPU 4x)', description: ms.map(x => Math.round(x)).join(', ') });
+  expect(Math.max(...ms)).toBeLessThan(100);
+  // the v1.2 additions to the engine (JS and CSS, gzip) against the v1.1 template
+  const zlib = await import('node:zlib');
+  const gz = s => zlib.gzipSync(Buffer.from(s, 'utf8')).length;
+  const part = (s, a, b) => s.slice(s.indexOf(a), s.indexOf(b));
+  const now = tpl('route-18.html.tpl'), old = tpl('route-18-v11.html.tpl');
+  const js = n => n.slice(n.indexOf('<script>window.E18_BUILD'), n.lastIndexOf('</script>')), css = n => part(n, '<style>', '</style>');
+  const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
+  test.info().annotations.push({ type: 'extra gzip bytes', description: `JS ${extraJs}, CSS ${extraCss}` });
+  expect(extraJs).toBeLessThan(25 * 1024);
+  expect(extraCss).toBeLessThan(8 * 1024);
+});
