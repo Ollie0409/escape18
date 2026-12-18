@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-xjyGuUzPcmKHmopMLPZyCFSGWSlc0JyAATBlnNLnvnk=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-mdsuC19u4t/b1dNcEUSZb/O8w9c5bfke7KLaP2HkXPg=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -769,6 +769,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .r18-dial i::before{z-index:1;background:none;box-shadow:inset 0 0 0 .22em var(--sun);opacity:0;animation:r18lit .25s var(--wl,1s) both}
 @keyframes r18lit{to{opacity:1}}
 .r18-dial b{display:block;white-space:pre-line;text-align:center;font:2.4em/2.25 sans-serif;color:var(--rk)}
+#opennext{scroll-margin-bottom:28px}.r18-open{padding-bottom:20px}
 @media (max-width:560px){.r18-lock{font-size:9px}.r18-vault{border-radius:22px;padding-inline:8px}.r18-vault .esc-open-h{font-size:26px}.r18-vault .lead{font-size:15.5px}.esc-rank{padding:14px 12px 16px;gap:6px}.esc-rank-top{font-size:11.5px;letter-spacing:.05em}.r18-medal{width:104px;height:130px}.r18-rays{transform:scale(.84)}.esc-rank-key{font-size:12.5px}.esc-rank-stars{gap:2px;--ss:clamp(16px,5.4vw,22px)}}
 /* scene (ms): wheels 150-1100, shackle and burst 1120, card 1640, stars 2280-3400 */
 .r18-open.play .r18-shk{animation:r18shk .56s 1.12s both}
@@ -916,7 +917,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     accProjRules: s => ['Speel met z\'n tweeën op één scherm.', 'In één keer goed? Dan krijg je een ster.', `Fout? Eerst ${s} seconden lezen, dan opnieuw kiezen.`, 'Vast? Neem een hint. Die kost de ster.', 'Schrijf elk cijfer op.'],
     accOf: (a, b) => `${a} van ${b}`, accStarsSub: 'in één keer goed', accStarsSr: (a, b) => `Sterren: ${a} van ${b} vragen in één keer goed.`,
     accStarGot: 'Een ster erbij!', accHintCost: 'Een hint kost de ster van deze vraag.', accSpotCost: 'Dit telt als hint.',
-    accRead: s => `Lees eerst de regel. Over ${s} seconden kies je opnieuw.`, accReadGo: 'Kies nu opnieuw.',
+    accRead: s => 'Lees eerst de regel.', accReadGo: 'Kies nu opnieuw.',
     accRankKicker: 'Escape 18 · slot gekraakt', accRankH: 'Rang', accRank: { goud: 'Goud', zilver: 'Zilver', brons: 'Brons' },
     accRankLine: (a, b) => `${a} van ${b} in één keer goed`, accRankLineStop: (a, b) => `${a} van ${b} gemaakte vragen in één keer goed`,
     accRankKey: (g, z) => `Goud vanaf ${g} sterren, zilver vanaf ${z}, anders brons.`,
@@ -1117,7 +1118,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     accProjRules: s => ['Play in pairs on one screen.', 'Right first time? Then you get a star.', `Wrong? Read for ${s} seconds first, then choose again.`, 'Stuck? Take a hint. It costs the star.', 'Write down every digit.'],
     accOf: (a, b) => `${a} of ${b}`, accStarsSub: 'right first time', accStarsSr: (a, b) => `Stars: ${a} of ${b} questions right first time.`,
     accStarGot: 'One more star!', accHintCost: 'A hint costs the star of this question.', accSpotCost: 'This counts as a hint.',
-    accRead: s => `First read the rule. In ${s} seconds you choose again.`, accReadGo: 'Choose again now.',
+    accRead: s => 'First read the rule.', accReadGo: 'Choose again now.',
     accRankKicker: 'Escape 18 · lock cracked', accRankH: 'Rank', accRank: { goud: 'Gold', zilver: 'Silver', brons: 'Bronze' },
     accRankLine: (a, b) => `${a} of ${b} right first time`, accRankLineStop: (a, b) => `${a} of ${b} questions done right first time`,
     accRankKey: (g, z) => `Gold from ${g} stars, silver from ${z}, else bronze.`,

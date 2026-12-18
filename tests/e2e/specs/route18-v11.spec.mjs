@@ -183,7 +183,7 @@ test('B3: after a wrong answer the pair first reads (status line, aria-live, no 
   const nudge = page.locator('#nudge'), st = page.locator('#readwait');
   await expect(nudge).toHaveAttribute('data-read', 'wait');
   await expect(nudge).toBeFocused();
-  await expect(st).toHaveText('Lees eerst de regel. Over 10 seconden kies je opnieuw.');
+  await expect(st).toHaveText('Lees eerst de regel.');
   await expect(st).toHaveAttribute('role', 'status');
   await expect(st).toHaveAttribute('aria-live', 'polite');
   await expect(page.locator('[data-act="tog"][aria-disabled="true"]')).toHaveCount(q.options.length);
@@ -403,6 +403,19 @@ for (const how of ['tap', 'key']) {
   });
 }
 
+test('fx on a phone of 360 x 640: after the finale the button has room above the bottom edge', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await pin(page, 'E18_OPEN_MS', undefined);
+  await page.goto(SITE() + 'route-18/');
+  const L = await lessonData(page);
+  await playLesson(page, L, { stopAt: 'open' });
+  await expect(page.locator('#opennext')).toBeVisible({ timeout: 8000 });
+  await expect(page.locator('#opennext')).toBeFocused();
+  await page.waitForTimeout(600);
+  const gap = await page.locator('#opennext').evaluate(e => innerHeight - e.getBoundingClientRect().bottom);
+  expect(gap, 'the button does not sit on the bottom edge').toBeGreaterThanOrEqual(16);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll').toBe(true);
+});
 test('fx: with prefers-reduced-motion the open lock shows its end state at once: no lock, no burst, nothing moves; the button comes and takes the focus', async ({ page }) => {
   await pin(page, 'E18_OPEN_MS', undefined); // the engine's own wait with reduced motion: 1.5 s
   await page.emulateMedia({ reducedMotion: 'reduce' });
