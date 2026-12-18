@@ -41,6 +41,10 @@ installed, otherwise Helvetica.
 - Any change to lesson data or a template changes the event version: run `pdf` for that lesson, or `dates.spec.mjs` fails.
 - Pilot freeze (overzichtschat, 4 Dec 2026): no engine-template changes on main from 12 to 17 December and from 2 to 9 January; Route 18
   stays v1.0 until the end of February apart from S1/S2 fixes.
+- Exception (Olivier, 18 Dec 2026; `docs/pilot-afwijkingen.md`, afwijking 2): Route 18 v1.1 "nauwkeurigheid telt" from the first January
+  lesson. Route 18 has its own engine variant `src/engine/route-18.html.tpl` (a copy of `belasting-terug.html.tpl` plus code that only runs
+  with the lesson fields `accuracy` and `guideMin`), so the five other lessons on `belasting-terug.html.tpl` keep their bytes and versions.
+  A fix to `belasting-terug.html.tpl` must be copied into `route-18.html.tpl` too (diff the two files: the difference is only the v1.1 code).
 - Unlisted lessons use the `nu-kopen-later-betalen.html.tpl` template (it carries `noindex`); listing a lesson needs lessons.json,
   catalogue, les page, sitemap, menus and counts, and the slug in the platform's SLUGS (see claude/platform-release-runbook.md).
 - Not here: the platform's precache manifest (`platform/precache-manifest.json`) is built by the platform chat's own tool.
