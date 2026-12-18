@@ -57,7 +57,8 @@ NODIG1 = [True]
 
 def render(L):
     t = L['teacher']; rooms = L['rooms']
-    code = ''.join(r['digit'] for r in rooms)
+    code = ''.join(next(str(r['digit']) for r in L['rooms'] if r['id'] == i) for i in L['kast']['order']) if L.get('kast') else ''.join(str(r['digit']) for r in L['rooms'])  # Route 18 v1.2: the cabinet's code follows the planner
+    noun = 'zaak' if L.get('prologue') else 'kamer'
     stop = next((p for p in t['plan'] if 'at' in p), None)  # audit 4 Dec block 2: the stop minute comes from the plan (28 since the 22-minute escape)
     stopm = stop['at'] if stop else 28
     parts = []
@@ -67,9 +68,9 @@ def render(L):
     more_aud = ' '.join(A[1:])  # audit 4 Dec (didactiek #9): curriculum and Nibud text goes to the end
     stop_text = e(stop['text']) if stop else f'Op minuut {stopm} stopt iedereen, ook wie nog niet klaar is.'
     t30 = ' (timer 30 minuten: minuut 36)' if stop and 'timer van 30 minuten' in stop['text'] else ''
-    digs = ' · '.join(f'kamer {i+1}: <b>{e(r["digit"])}</b>' for i, r in enumerate(rooms))
+    digs = ' · '.join(f'{noun} {i+1}: <b>{e(r["digit"])}</b>' for i, r in enumerate(rooms)) + ('. De code volgt de jaarplanner op de kast, niet de volgorde van de zaken' if L.get('kast') else '')
     parts.append(f'<div class="boxes"><div class="box stop"><h3>Stop de escape</h3><p>{stop_text}</p><p class="small">De escape stopt altijd op minuut {stopm}{t30}.</p></div>'
-                 f'<div class="box code"><h3>Code van het slot</h3><div class="digits">{e(code)}</div><p class="small">{digs}. Niet voorlezen en niet op het bord tonen.</p></div></div>')
+                 f'<div class="box code"><h3>{"Code van de archiefkast" if L.get("kast") else "Code van het slot"}</h3><div class="digits">{e(code)}</div><p class="small">{digs}. Niet voorlezen en niet op het bord tonen.</p></div></div>')
     # lesplan
     rows = []; tot = []
     for p in t['plan']:
@@ -93,7 +94,7 @@ def render(L):
     if nodig: parts.append(nodig)
     parts.append('<div class="card"><h3>Differentiëren</h3><ul class="bul">'
                  '<li><b>Leeshulp:</b> de knop bovenaan de les maakt de tekst groter. Met een Nederlandse stem op het apparaat leest Lees voor de tekst voor; geef dan een koptelefoon of splitter. Geen stem? Gebruik de voorleesfunctie van het apparaat (op een Chromebook: Select-to-speak).</li>'
-                 '<li><b>Tweetallen:</b> zet een zwakke lezer naast een sterke lezer en laat de zwakke lezer klikken. Wissel per kamer wie voorleest en wie klikt.</li>'
+                 '<li><b>Tweetallen:</b> zet een zwakke lezer naast een sterke lezer en laat de zwakke lezer klikken. Wissel per ' + noun + ' wie voorleest en wie klikt.</li>'
                  + (f'<li><b>Snel klaar?</b> Tweetallen die klaar zijn, doen de Snel klaar?-vraag op het eindscherm. Het antwoord staat hierboven.</li>' if L.get('fast') else '') + '</ul></div>')
     # page 3
     parts.append('<div class="pb"></div><div class="eyebrow">Escape 18 · Docentblad · Blad ' + ('3' if an.get('rows') else '2') + '</div><h1 style="font-size:17pt">' + e(L['title']) + '</h1>')

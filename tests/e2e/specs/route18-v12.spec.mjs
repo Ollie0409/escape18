@@ -538,3 +538,19 @@ test('slow Chromebook (CPU 4x slower): from a tap to the new screen under 100 ms
   expect(extraJs).toBeLessThan(25 * 1024);
   expect(extraCss).toBeLessThan(8 * 1024);
 });
+
+test('fallback in class: the teacher opens the v1.1 reserve on the same computer and keeps the class code; the A4 names the reserve address', async ({ page }) => {
+  const t = await teacherStart(page, 'route-18');
+  await page.goto(SITE() + 'route-18-v11/#docent');
+  await expect(page.locator('#tcode')).toHaveText(t.code);
+  await expect(page.locator('#tlink')).toContainText('route-18-v11/?klas=' + t.code);
+  const a4 = execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', path.join(REPO, 'pilotpakket', 'route-18-spelleiderskaart.pdf'), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
+  expect(a4).toContain('ollie0409.github.io/escape18/route-18-v11/#docent');
+  expect(a4).toContain('Niet voor vmbo-t');
+  expect(a4).toContain('De eerste vier vragen laten zien wat je nu al weet.');
+  expect(a4).toContain('Klastimer 00:00');
+  expect(a4).not.toContain('4379');
+  expect(a4).not.toMatch(/minuut 30|timer van 30/i);
+  const pages = execFileSync('pdfinfo', [path.join(REPO, 'pilotpakket', 'route-18-spelleiderskaart.pdf')], { encoding: 'utf8' }).match(/Pages:\s+(\d+)/)[1];
+  expect(Number(pages)).toBeLessThanOrEqual(2); // one A4, front and back
+});

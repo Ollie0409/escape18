@@ -23,7 +23,7 @@ def existing_codes(own=None):
     for f in [g for g in glob.glob(f'{F}/src/lesdata/*.json') if '__' not in os.path.basename(g)]:
         d = json.load(open(f, encoding='utf-8'))
         if d.get('slug') == own: continue
-        c.add(''.join(r['digit'] for r in d['rooms']))
+        L = d; c.add(''.join(next(str(r['digit']) for r in L['rooms'] if r['id'] == i) for i in L['kast']['order']) if L.get('kast') else ''.join(str(r['digit']) for r in L['rooms']))
     return c
 
 def used_codes(own):

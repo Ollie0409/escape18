@@ -4,7 +4,7 @@
 // Speelt als docent (Ja en Nee), 3 tweetallen (Ja), met script.google.com GEBLOKKEERD en daarna OK (gemockt).
 // Er gaat nooit iets naar Google. Exit 0 = GO, exit 1 = NO-GO. Eis: Playwright en Google Chrome op de machine.
 import fs from 'node:fs'; import { chromium } from 'playwright';
-import { playLesson, lessonData, waitQueueEmpty } from './play.mjs';
+import { playLesson, lessonData, waitQueueEmpty, lockCodeOf } from './play.mjs';
 import { installGoogleMock, newBackend, GOOGLE } from '../lib/backend-mock.mjs';
 const args = process.argv.slice(2); const local = args[0] === '--local'; if (local) args.shift();
 let BASE = local ? 'http://127.0.0.1:8590/escape18/' : args.shift(); const slugs = args;
@@ -37,7 +37,7 @@ for (const slug of slugs) {
       await t.locator('#tproj').click(); if (!(await t.locator('#pcode').isVisible())) bad(tag, 'projectiemodus toont geen code'); await t.keyboard.press('Escape');
       ok(tag, `docentenscherm klaar in ${Date.now() - t0} ms, code ${code}`);
       const L = await (async () => { const p = await c.newPage(); await p.goto(BASE + slug + '/?klas=' + code); await p.locator('form[data-form="start"]').waitFor({ timeout: 20000 }); const d = await lessonData(p); d.__build = await p.evaluate(() => (window.E18_BUILD || {}).version); await p.close(); return d; })();
-      const slot = L.rooms.map(r => r.digit).join(''); const ex = expected[slug] || {};
+      const slot = lockCodeOf(L); // Route 18 v1.2: the cabinet's code follows the planner const ex = expected[slug] || {};
       if (ex.code && ex.code !== slot) bad(tag, `slotcode ${slot} ≠ pakket ${ex.code}`); if (ex.checked && ex.checked !== L.checked) bad(tag, `controledatum ${L.checked} ≠ pakket ${ex.checked}`); if (ex.build && ex.build !== L.__build) bad(tag, `les-build ${L.__build} ≠ pakket ${ex.build}`);
       if (CAT[slug] && CAT[slug].last_checked !== L.checked) bad(tag, `lessons.json ${CAT[slug].last_checked} ≠ les ${L.checked}`);
       const extra = [0, 1, 2].map(() => null); const pages = await Promise.all(extra.map(async (_, i) => { const x = await ctx(mode, backend); extra[i] = x; foreignAll.push(x.foreign); errsAll.push(x.errs); const p = await x.c.newPage(); await p.goto(BASE + slug + '/?klas=' + code); await p.locator('form[data-form="start"]').waitFor({ timeout: 20000 }); return p; }));
