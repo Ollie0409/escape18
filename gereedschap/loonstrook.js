@@ -11,15 +11,17 @@
     periode: { h: 'Periode', p: ['De periode waarvoor je betaald krijgt, bijvoorbeeld de maand januari.', 'Veel werknemers krijgen elke maand een loonstrook, maar dat is niet verplicht. Je krijgt er in ieder geval een bij je eerste loon, en als er iets verandert in je loon of in de loonheffingen.'], src: [RO] },
     contract: { h: 'Contract', p: ['Op je loonstrook staat ook of je een schriftelijk contract hebt, of het contract voor onbepaalde tijd is en of het een oproepcontract is.', 'Sam heeft een schriftelijk oproepcontract. Dat staat hier.'], src: [RO] },
     uren: { h: 'Gewerkte uren', p: ['Het aantal uren dat je hebt gewerkt, staat op je loonstrook.', 'Leg je loonstrook naast je eigen rooster. Mist er een dienst? Dan krijg je te weinig loon.'], src: [RO] },
-    uurloon: { h: 'Uurloon', p: ['Wat Sam per uur verdient, bruto: € 10,20.', 'Vergelijk je uurloon met het minimumloon voor jouw leeftijd. € 10,20 is hoger dan € 9,56, dus dat is goed.'], src: [MIN] },
-    minimumloon: { h: 'Wettelijk minimumloon', p: ['Op je loonstrook moet het wettelijk minimumloon staan dat voor jou geldt.', 'Vanaf 1 januari 2027 is het minimumloon voor een 18-jarige € 9,56 bruto per uur. De tabel onder de loonstrook geeft alle leeftijden.'], src: [RO, MIN] },
-    bruto: { h: 'Brutoloon', p: ['Je brutoloon is je loon voordat er iets van af gaat. Op je loonstrook staat ook waaruit het bestaat.'], calc: [['40 uur × € 10,20', '€ 408,00'], ['Brutoloon', '€ 408,00', 't']], src: [RO] },
+    uurloon: { h: 'Uurloon', p: ['Wat Sam per uur verdient, bruto: € 10,20.', 'Vergelijk je uurloon met het minimumloon voor jouw leeftijd. € 10,20 is hoger dan € 9,56, dus dat is goed.'], src: [MIN] },
+    minimumloon: { h: 'Wettelijk minimumloon', p: ['Op je loonstrook moet het wettelijk minimumloon staan dat voor jou geldt.', 'Vanaf 1 januari 2027 is het minimumloon voor een 18-jarige € 9,56 bruto per uur. De tabel onder de loonstrook geeft alle leeftijden.'], src: [RO, MIN] },
+    bruto: { h: 'Brutoloon', p: ['Je brutoloon is je loon voordat er iets van af gaat. Op je loonstrook staat ook waaruit het bestaat.'], calc: [['40 uur × € 10,20', '€ 408,00'], ['Brutoloon', '€ 408,00', 't']], src: [RO] },
     pensioen: { h: 'Pensioenpremie', p: ['Bouw je pensioen op bij je werkgever? Dan staat op je loonstrook hoeveel je daarvoor betaalt. Dat gaat van je brutoloon af.', 'Het bedrag hier is verzonnen.'], src: [RO] },
-    loonheffing: { h: 'Loonheffing', p: ['Als je werkt, houdt je werkgever alvast belasting in op je loon. Dat heet loonheffing.', 'Bij Sam is de loonheffing deze maand € 0,00. In dit voorbeeld is de korting op de belasting groter dan de belasting zelf.'], src: [BD] },
+    loonheffing: { h: 'Loonheffing', p: ['Als je werkt, houdt je werkgever alvast belasting in op je loon. Dat heet loonheffing.', 'Bij Sam is de loonheffing deze maand € 0,00. In dit voorbeeld is de korting op de belasting groter dan de belasting zelf.'], src: [BD] },
     korting: { h: 'Loonheffingskorting', p: ['Je hebt recht op korting op de belasting: de loonheffingskorting. Je werkgever past die toe als je dat aangeeft.', 'Heb je tegelijk meer banen? Laat de korting dan maar bij 1 werkgever toepassen.'], src: [BD] },
-    netto: { h: 'Nettoloon', p: ['Dit bedrag krijgt Sam op zijn rekening: het brutoloon min alles wat eraf gaat.'], calc: [['Brutoloon', '€ 408,00'], ['Pensioenpremie', '- € 12,24'], ['Loonheffing', '- € 0,00'], ['Nettoloon', '€ 395,76', 't']], src: [] },
-    vakantiegeld: { h: 'Vakantiegeld', p: ['Je hebt recht op vakantiegeld van minimaal 8% van je brutoloon. Op je loonstrook staat hoeveel vakantiegeld je krijgt.', 'De meeste werknemers krijgen hun vakantiegeld in mei of juni.'], calc: [['8% van € 408,00', '€ 32,64', 't']], src: [VG] }
+    netto: { h: 'Nettoloon', p: ['Dit bedrag krijgt Sam op zijn rekening: het brutoloon min alles wat eraf gaat.'], calc: [['Brutoloon', '€ 408,00'], ['Pensioenpremie', '- € 12,24'], ['Loonheffing', '- € 0,00'], ['Nettoloon', '€ 395,76', 't']], src: [] },
+    vakantiegeld: { h: 'Vakantiegeld', p: ['Je hebt recht op vakantiegeld van minimaal 8% van je brutoloon. Op je loonstrook staat hoeveel vakantiegeld je krijgt.', 'De meeste werknemers krijgen hun vakantiegeld in mei of juni.'], calc: [['8% van € 408,00', '€ 32,64', 't']], src: [VG] }
   };
+  // Na 30 juni 2027 een zichtbare waarschuwing bij de tabel: de bedragen kunnen dan verouderd zijn
+  var stale = document.querySelector('[data-stale]'); if (stale && Date.now() >= Date.UTC(2027, 5, 30, 22)) stale.hidden = false;
   var rows = Array.prototype.slice.call(document.querySelectorAll('[data-row]'));
   var panel = document.getElementById('ls-panel'), nav = document.querySelector('[data-ls-nav]');
   if (!rows.length || !panel) return;

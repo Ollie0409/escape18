@@ -19,6 +19,7 @@ test('gereedschap: pages exist, keep the site shell, a CSP without inline styles
     expect(h, f).toMatch(/<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'[^"]*; style-src 'self'; /);
     expect(h, f).not.toMatch(/ style="/); // style-src without 'unsafe-inline': a style attribute would be blocked
     expect(h, f).not.toMatch(/[\u2013\u2014]/);
+    expect(h.replace(/<footer[\s\S]*<\/footer>/, ''), f + ': euro sign and amount must not break apart').not.toMatch(/€ \d/);
     expect(h, f).toContain('<nav aria-label="Over Escape 18"><h2>Over</h2><ul>');
     expect(h, f).toMatch(/<a href="\.\/" aria-current="(page|true)">Gereedschap<\/a>/);
     expect(sm, f).toContain('<loc>' + LIVE + 'gereedschap/' + (f === 'index.html' ? '' : f) + '</loc>');
@@ -29,6 +30,7 @@ test('gereedschap: pages exist, keep the site shell, a CSP without inline styles
     expect(t, f).not.toMatch(/[\u2013\u2014]/);
     expect(t, f).not.toMatch(/https?:\/\/(?!ollie0409\.github\.io|www\.|cjib\.nl)/); // only source links, no other hosts
     expect(t, f).not.toMatch(/document\.cookie|sessionStorage|indexedDB/);
+    expect(t, f + ': euro sign and amount must not break apart').not.toMatch(/€ \d/);
     if (f !== 'site.js') expect(t, f + ' stores nothing').not.toMatch(/localStorage/);
   }
   expect(read('index.html')).toContain('<li><a href="docenten/">Voor docenten</a></li><li><a href="gereedschap/">Gereedschap</a></li>');
@@ -39,22 +41,27 @@ test('gereedschap: pages exist, keep the site shell, a CSP without inline styles
   expect(fs.existsSync(path.join(REPO, 'docs/gereedschap-bronnen.md'))).toBe(true);
 });
 
-test('gereedschap: dated facts are still within their check date (minimumloon from 1 Jan 2027, eigen risico 2026 and 2027)', () => {
+test('gereedschap: dated facts (minimumloon from 1 Jan 2027, eigen risico 2026 and 2027) are on the page; a warning when a re-check is due', () => {
+  // Not a failure: the same commit must not turn red on a date. From the dates below the run carries a warning (annotation and console).
+  // Re-check at https://www.rijksoverheid.nl/onderwerpen/minimumloon/bedragen-minimumloon and the eigen risico page, then update
+  // loonstrook.html, begrippen.html, docs/gereedschap-bronnen.md and these dates.
   const now = new Date();
-  // Re-check the table at https://www.rijksoverheid.nl/onderwerpen/minimumloon/bedragen-minimumloon and update loonstrook.html,
-  // docs/gereedschap-bronnen.md and this date.
-  expect(now < new Date('2027-07-01T00:00:00+02:00'), 'minimumloon in gereedschap/loonstrook.html: check the amounts again').toBe(true);
-  expect(now < new Date('2028-01-01T00:00:00+01:00'), 'eigen risico in gereedschap/begrippen.html: check the amounts again').toBe(true);
+  for (const [due, what] of [['2027-06-01T00:00:00+02:00', 'minimumloon in gereedschap/loonstrook.html (valid from 1 Jan 2027)'], ['2027-12-01T00:00:00+01:00', 'eigen risico in gereedschap/begrippen.html (2026 and 2027)']]) {
+    if (now >= new Date(due)) { const msg = 'Re-check due: ' + what; test.info().annotations.push({ type: 'warning', description: msg }); console.warn(msg); }
+  }
   const h = read('gereedschap/loonstrook.html');
-  for (const [age, amt] of [['21 jaar en ouder', '15,29'], ['20 jaar', '13,38'], ['19 jaar', '11,47'], ['18 jaar (Sam)', '9,56'], ['17 jaar', '7,65'], ['16 jaar', '6,12'], ['15 jaar', '4,59']]) expect(h).toContain(`<td>${age}</td><td class="r">€ ${amt}</td>`);
-  expect(h).toContain('Geldig van 1 januari 2027');
+  for (const [age, amt] of [['21 jaar en ouder', '15,29'], ['20 jaar', '13,38'], ['19 jaar', '11,47'], ['18 jaar (Sam)', '9,56'], ['17 jaar', '7,65'], ['16 jaar', '6,12'], ['15 jaar', '4,59']]) expect(h).toContain(`<td>${age}</td><td class="r">€&nbsp;${amt}</td>`);
+  expect(h).toContain('<caption>Bedragen gecontroleerd op 18 december 2026, geldig vanaf 1 januari 2027</caption>');
+  expect(h).toContain('<p class="note" data-stale hidden>');
+  const b = read('gereedschap/begrippen.html');
+  expect(b).toContain('In 2026 is het eigen risico €&nbsp;385. Vanaf 2027 is het €&nbsp;400.');
 });
 
-test('nep of echt: twelve messages, feedback with a source after each choice, a score at the end', async ({ page }) => {
+test('nep of echt: a round of 10 in random order with 2 to 5 real messages; feedback with a source after each choice; a score', async ({ page }) => {
   await page.goto(G('nep-of-echt.html'));
   let fakes = 0;
-  for (let i = 1; i <= 12; i++) {
-    await expect(page.locator('#ne-pos')).toHaveText(`Bericht ${i} van 12`);
+  for (let i = 1; i <= 10; i++) {
+    await expect(page.locator('#ne-pos')).toHaveText(`Bericht ${i} van 10`);
     await expect(page.locator('.ne-stage .msg')).toBeVisible();
     await expect(page.locator('#ne-fb')).toBeHidden();
     await page.getByRole('button', { name: 'Nep', exact: true }).click();
@@ -69,11 +76,22 @@ test('nep of echt: twelve messages, feedback with a source after each choice, a 
     await expect(page.getByRole('button', { name: 'Echt', exact: true })).toBeDisabled();
     await page.locator('#ne-next').click();
   }
-  expect(fakes).toBe(8); // 8 fake, 4 real
+  expect(fakes).toBeGreaterThanOrEqual(5);
+  expect(fakes).toBeLessThanOrEqual(8);
   await expect(page.locator('#ne-end-h')).toBeFocused();
-  await expect(page.locator('.ne-score')).toHaveText('8 van 12 goed');
+  await expect(page.locator('.ne-score')).toHaveText(`${fakes} van 10 goed`);
+  await expect(page.locator('.ne-end')).toContainText(`In deze ronde waren ${fakes} berichten nep en ${10 - fakes} echt.`);
+  await expect(page.locator('.ne-end')).not.toContainText('oplichten');
   await page.locator('#ne-again').click();
-  await expect(page.locator('#ne-pos')).toHaveText('Bericht 1 van 12');
+  await expect(page.locator('#ne-pos')).toHaveText('Bericht 1 van 10');
+  // the order is not fixed: over a few loads the first message differs
+  const first = new Set();
+  for (let k = 0; k < 6; k++) { await page.goto(G('nep-of-echt.html')); first.add(await page.locator('.ne-sit').innerText()); }
+  expect(first.size).toBeGreaterThan(1);
+  // no fake sender uses the name or abbreviation of an existing organisation; fake links are on .example
+  const js = read('gereedschap/nep-of-echt.js');
+  expect(js).not.toMatch(/CBB|CBb/);
+  for (const m of js.matchAll(/class="msg-link">([^<]+)</g)) expect(m[1]).toMatch(/^[a-z0-9-]+\.example\//);
 });
 
 test('nep of echt: playable with the keyboard only', async ({ page }) => {
@@ -83,10 +101,10 @@ test('nep of echt: playable with the keyboard only', async ({ page }) => {
   expect(found).toBe(true);
   await page.keyboard.press('Enter');
   await expect(page.locator('#ne-fb-h')).toBeFocused();
-  await expect(page.locator('#ne-fb-h')).toHaveText('Niet goed. Dit bericht is nep.');
+  await expect(page.locator('#ne-fb-h')).toHaveText(/^(Goed gezien|Niet goed)\. Dit bericht is (nep|echt)\.$/);
   for (let i = 0; i < 20; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(() => document.activeElement && document.activeElement.id === 'ne-next')) break; }
   await page.keyboard.press('Enter');
-  await expect(page.locator('#ne-pos')).toHaveText('Bericht 2 van 12');
+  await expect(page.locator('#ne-pos')).toHaveText('Bericht 2 van 10');
 });
 
 test('loonstrook: every row explains itself with a source; the sums on the example add up', async ({ page }) => {
@@ -97,9 +115,9 @@ test('loonstrook: every row explains itself with a source; the sums on the examp
   await page.locator('[data-row="bruto"]').click();
   await expect(page.locator('[data-row="bruto"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#ls-h')).toHaveText('Brutoloon');
-  await expect(page.locator('.ls-calc')).toContainText('40 uur × € 10,20');
+  await expect(page.locator('.ls-calc')).toContainText('40 uur × €\u00a010,20');
   await page.locator('[data-row="netto"]').click();
-  await expect(page.locator('.ls-calc')).toContainText('€ 395,76');
+  await expect(page.locator('.ls-calc')).toContainText('€\u00a0395,76');
   expect(408.00 - 12.24 - 0).toBeCloseTo(395.76, 2);
   expect(408 * 0.08).toBeCloseTo(32.64, 2);
   expect(40 * 10.20).toBeCloseTo(408, 2);
@@ -187,27 +205,28 @@ test('qr: lists every live lesson from lessons.json; the code scans to the lesso
   await expect(page).toHaveURL(/qr\.html\?les=verzekerd$/);
 });
 
-test('goud-teller: per tweetal goud, zilver or brons; totals follow; tap again to undo', async ({ page }) => {
+test('goud-teller: only the number of pairs with gold (no ranks per pair, no silver or bronze, no names); +1 and -1 within the class size', async ({ page }) => {
   await page.goto(G('goud-teller.html?tweetallen=5'));
   await expect(page.locator('#gt-n')).toHaveValue('5');
-  await expect(page.locator('.gt-team')).toHaveCount(5);
-  const pick = (k, r) => page.locator(`.gt-team[data-k="${k}"] [data-r="${r}"]`).click();
-  await pick(0, 'goud'); await pick(1, 'zilver'); await pick(2, 'goud'); await pick(3, 'brons');
-  await expect(page.locator('[data-tot="goud"]')).toHaveText('2');
-  await expect(page.locator('[data-tot="zilver"]')).toHaveText('1');
-  await expect(page.locator('[data-tot="brons"]')).toHaveText('1');
-  await expect(page.locator('[data-tot="open"]')).toHaveText('1');
-  await expect(page.locator('.gt-team[data-k="0"] [data-r="goud"]')).toHaveAttribute('aria-pressed', 'true');
-  await pick(0, 'goud');
-  await expect(page.locator('[data-tot="goud"]')).toHaveText('1');
-  await pick(1, 'goud');
-  await expect(page.locator('[data-tot="zilver"]')).toHaveText('0');
-  await expect(page.locator('[data-live]')).toContainText('Tweetal 2: goud');
-  await page.locator('#gt-n').fill('8'); await page.locator('#gt-n').dispatchEvent('change');
-  await expect(page.locator('.gt-team')).toHaveCount(8);
-  await expect(page.locator('[data-tot="goud"]')).toHaveText('2'); // kept
+  await expect(page.locator('[data-gold]')).toHaveText('0');
+  await expect(page.locator('[data-of]')).toHaveText('van de 5');
+  const plus = page.locator('[data-step="1"]'), min = page.locator('[data-step="-1"]');
+  await expect(min).toBeDisabled();
+  for (let k = 0; k < 3; k++) await plus.click();
+  await expect(page.locator('[data-gold]')).toHaveText('3');
+  await expect(page.locator('[data-dots] i.on')).toHaveCount(3);
+  await expect(page.locator('[data-live]')).toHaveText('3 tweetallen met goud, van de 5.');
+  await min.click();
+  await expect(page.locator('[data-gold]')).toHaveText('2');
+  for (let k = 0; k < 5; k++) if (await plus.isEnabled()) await plus.click();
+  await expect(page.locator('[data-gold]')).toHaveText('5');
+  await expect(plus).toBeDisabled();
+  await page.locator('#gt-n').fill('4'); await page.locator('#gt-n').dispatchEvent('change');
+  await expect(page.locator('[data-gold]')).toHaveText('4');
   await page.locator('[data-reset]').click();
-  await expect(page.locator('[data-tot="open"]')).toHaveText('8');
+  await expect(page.locator('[data-gold]')).toHaveText('0');
+  const text = (await page.locator('main').innerText()).toLowerCase();
+  expect(text).not.toMatch(/zilver|brons|tweetal \d/);
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
 });
 
@@ -250,7 +269,7 @@ test.describe('gereedschap axe', () => {
     'budget.html': async p => { await p.locator('#in-0').fill('500'); await p.locator('#vast-0').fill('450'); await p.locator('#dag-0').fill('120'); await p.locator('[data-add="vast"]').click(); },
     'tweetallen.html': async p => { await p.locator('#tw-n').fill('9'); await p.locator('[data-make]').click(); await p.locator('[data-names-box] summary').click(); },
     'qr.html': async p => { await expect(p.locator('[data-code] svg')).toBeVisible(); },
-    'goud-teller.html': async p => { await p.locator('.gt-team[data-k="0"] [data-r="goud"]').click(); await p.locator('.gt-team[data-k="1"] [data-r="zilver"]').click(); await p.locator('.gt-team[data-k="2"] [data-r="brons"]').click(); },
+    'goud-teller.html': async p => { await p.locator('[data-step="1"]').click(); await p.locator('[data-step="1"]').click(); },
     'begrippen.html': async p => { await p.locator('#bg-q').fill('toe'); }
   };
   for (const f of PAGES) for (const scheme of ['light', 'dark']) {

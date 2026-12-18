@@ -2,21 +2,26 @@
 
 Bronnen voor de feiten op de pagina's onder `gereedschap/` (december 2026). Elke claim is gelezen op de bronpagina zelf.
 Gelezen op 18 december 2026, tenzij anders vermeld. Namen, bedragen en links in de voorbeeldberichten en op de voorbeeldloonstrook zijn verzonnen;
-de afzenders van de nepberichten (CBB-Boete, BankNoord, Belastingteruggave NL, @snelcash.kay, Mark_1994) bestaan niet.
+de afzenders van de nepberichten (Boetepunt, BankNoord, Belastingteruggave NL, @snelcash.kay, Mark_1994) zijn verzonnen; voor elke naam is
+gezocht of er een bestaande organisatie of afkorting zo heet (18 december 2026, niets gevonden). Nep-links staan op het gereserveerde domein `.example`
+en werken niet. (Eerder stond er "CBB-Boete"; CBb is de afkorting van het College van Beroep voor het bedrijfsleven, daarom vervangen.)
 
 ## Wanneer opnieuw controleren
 
-- Minimumloon (loonstrook.html): de tabel geldt vanaf 1 januari 2027. De bron noemt geen einddatum. Controleer vóór 1 juli 2027;
-  `tests/e2e/specs/gereedschap.spec.mjs` faalt vanaf die datum met de vraag om dat te doen.
-- Eigen risico (begrippen.html): bedragen voor 2026 en 2027. Controleer vóór 1 januari 2028 (zelfde spec).
+- Minimumloon (loonstrook.html): de tabel geldt vanaf 1 januari 2027 (gecontroleerd op 18 december 2026; de bron noemt geen einddatum).
+  `tests/e2e/specs/gereedschap.spec.mjs` geeft vanaf 1 juni 2027 een waarschuwing (annotatie en console), zonder te falen. Vanaf 1 juli 2027
+  toont de pagina zelf een zin dat de bedragen verouderd kunnen zijn.
+- Eigen risico (begrippen.html): bedragen voor 2026 en 2027. Zelfde spec: waarschuwing vanaf 1 december 2027.
 - Alle andere bronnen: vóór elk schooljaar.
 
 ## Nep of echt? (nep-of-echt.html)
 
+13 voorbeeldberichten: 8 nep en 5 echt. Elke ronde trekt 10 berichten, waarvan 2 tot 5 echt, in willekeurige volgorde.
+
 | Claim op de pagina | Bron | Gelezen |
 |---|---|---|
-| Mail, sms of appje over niet betaalde bedragen bij het CJIB is vals | https://www.cjib.nl/zoek-aliassen/spam ("Mail, sms of appje ontvangen over niet betaalde bedragen bij het CJIB? Deze is vals!", 6 juli 2025); ook https://cjib.nl/cjib-never-sends-fines-or-reminders-email | 18-12-2026 |
-| Een bericht dat bang maakt of haast geeft is een teken van een vals bericht; DigiD stuurt nooit berichten met een link of QR-code; medewerkers vragen nooit om inloggegevens; DigiD stuurt automatisch een bericht als er iets in je account wijzigt (zoals het activeren van de app) | https://www.digid.nl/veiligheid/herken-een-vals-bericht | 18-12-2026 |
+| Verkeersboetes int het CJIB; mail, sms of appje over niet betaalde bedragen bij het CJIB is vals | https://www.rechtspraak.nl/onderwerpen/verkeersovertredingen/procedures ("U kreeg een verkeersboete (Mulderbeschikking) van het Centraal Justitieel Incasso Bureau (CJIB)"); https://www.cjib.nl/zoek-aliassen/spam ("Mail, sms of appje ontvangen over niet betaalde bedragen bij het CJIB? Deze is vals!", 6 juli 2025); ook https://cjib.nl/cjib-never-sends-fines-or-reminders-email | 18-12-2026 |
+| Een bericht dat bang maakt of haast geeft is een teken van een vals bericht; DigiD stuurt nooit berichten met een link of QR-code; medewerkers vragen nooit om inloggegevens; DigiD stuurt automatisch een bericht als er iets in je account wijzigt (zoals een aanvraag of het activeren van de app) | https://www.digid.nl/veiligheid/herken-een-vals-bericht | 18-12-2026 |
 | Na de aanvraag komt binnen 5 werkdagen een brief met activeringscode naar het adres waarop je ingeschreven staat; gebruik de laatst ontvangen code | https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen | 18-12-2026 |
 | Klik nooit op links in een bericht dat je niet vertrouwt | https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/cybercrime-en-cybersecurity/phishing | 18-12-2026 |
 | Belastingdienst: nooit directe betaalverzoeken; vraagt nooit per WhatsApp, sms, mail of telefoon om persoonlijke gegevens; betalen gaat altijd naar een bankrekeningnummer, met een brief of aanslag met betaalinformatie; aanslagen staan altijd in Mijn Belastingdienst; log in om te controleren; controleer het rekeningnummer; al betaald aan een onbekend rekeningnummer: direct contact met je bank; "De afzender lijkt dan de Belastingdienst, maar is dat niet" | https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/valse-whatsapp-berichten-sms-berichten-mails-apps-brieven-of-telefoontjes | 18-12-2026 |
@@ -54,15 +59,17 @@ De rekenvoorbeelden (40 uur × € 10,20 = € 408,00; 8% = € 32,64; netto €
 | DigiD: Digitale Identiteit; laten zien wie je bent bij (semi)overheid, zoals Belastingdienst, onderwijs, zorg, pensioenfonds | https://www.rijksoverheid.nl/onderwerpen/digitale-overheid/vraag-en-antwoord/wat-is-digid; https://www.digid.nl/veiligheid/herken-een-vals-bericht | 18-12-2026 |
 | Eigen risico: verplicht bedrag; vanaf 18 jaar bij zorg uit het basispakket; 2026 € 385, vanaf 2027 € 400; huisartsenzorg (ook huisartsenpost) valt er niet onder | https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/eigen-risico-zorgverzekering (gewijzigd 17 november 2026) | 18-12-2026 |
 | Strafbeschikking: OM legt zelf een straf op voor veel voorkomende strafbare feiten, zoals geldboete, taakstraf of schadevergoeding; geen celstraf | https://www.om.nl/onderwerpen/strafbeschikking | 18-12-2026 |
-| Verzet: op tijd in verzet gaan; daarna beslist de officier van justitie | https://www.om.nl/onderwerpen/strafbeschikking/verzet (koppen "Ga op tijd in verzet" en "Beslissing van de officier van justitie op uw verzet") | 18-12-2026 |
+| Verzet: binnen 14 dagen nadat je van de strafbeschikking weet; niet betalen tot het verzet is behandeld; daarna beslist de officier van justitie | https://www.om.nl/onderwerpen/strafbeschikking/verzet ("U moet binnen 14 dagen nadat u op de hoogte bent van de strafbeschikking in verzet gaan."; "Betaal niet tot uw verzet is behandeld") | 18-12-2026 |
 | Toeslag: geld van de overheid voor huur, zorg en kinderopvang; elke maand als voorschot; na de definitieve berekening nog geld krijgen of terugbetalen | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/hoe_werken_toeslagen/wat-zijn-toeslagen | 18-12-2026 |
 
-De termijn voor verzet (aantal dagen) staat er bewust niet in: die kon niet op de OM-pagina worden gelezen. De pagina verwijst naar de
-strafbeschikking zelf.
+Correctie: eerder stond hier dat de termijn voor verzet niet op de OM-pagina te lezen was. Dat klopte niet: de OM-pagina noemt 14 dagen
+(en tot zes weken na toezending bij een strafbeschikking binnen vier maanden na de overtreding met een geldboete tot € 340). De begrippenlijst
+noemt nu de algemene termijn van 14 dagen.
 
 ## Klasgereedschap
 
-- Tweetallen en goud-teller bevatten geen feiten. De goud-teller volgt de klasuitdaging uit de spelleiderskaart (zo veel mogelijk tweetallen
-  met goud, zonder namen, zonder geld) en noemt geen drempels.
+- Tweetallen en goud-teller bevatten geen feiten. De goud-teller telt alleen het aantal tweetallen met goud, zoals de spelleiderskaart van
+  Route 18 (`tools/spelleiderskaart-route-18.html`) en afwijking 2 in `docs/pilot-afwijkingen.md` het vragen: "Handen omhoog: wie had goud?",
+  het aantal op het bord, geen vraag naar brons, geen namen bij de rang. Geen rang per tweetal, geen zilver of brons, geen geld, geen drempels.
 - QR-code: leest `lessons.json` (alleen lessen met status `live`) en maakt de code met `platform/docent/qr.js`, de eigen QR-code van
   Escape 18 (byte mode, foutcorrectie M, geschreven naar ISO/IEC 18004; valt onder de LICENSE van deze repository). Geen externe dienst.

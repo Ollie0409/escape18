@@ -19,9 +19,9 @@
   };
 
   var M = [
-    { kind: 'sms', fake: true, who: 'CBB-Boete', whoSub: 'Sms', sit: 'Je krijgt een sms.',
-      body: ['<s1>Laatste herinnering:</s1> uw verkeersboete van € 96,50 is nog niet betaald. <s2>Betaal vandaag</s2> via <s3><span class="msg-link">boete-betalen.example/cbb</span></s3>, <s2>anders volgt beslag.</s2>'], time: '09:14',
-      why: [[1, 'Boetes van de overheid int het CJIB. Het CJIB zegt zelf: krijg je een mail, sms of appje over niet betaalde bedragen bij het CJIB? Dan is die vals.', 'cjib'],
+    { kind: 'sms', fake: true, who: 'Boetepunt', whoSub: 'Sms', sit: 'Je krijgt een sms.',
+      body: ['<s1>Laatste herinnering:</s1> uw verkeersboete van € 96,50 is nog niet betaald. <s2>Betaal vandaag</s2> via <s3><span class="msg-link">boetepunt-betalen.example/nu</span></s3>, <s2>anders volgt beslag.</s2>'], time: '09:14',
+      why: [[1, 'Verkeersboetes int het CJIB. Het CJIB zegt zelf: krijg je een mail, sms of appje over niet betaalde bedragen bij het CJIB? Dan is die vals.', 'cjib'],
         [2, 'Het bericht maakt je bang en geeft je haast: vandaag betalen, anders beslag. Dat is een teken van een vals bericht.', 'digidVals'],
         [3, 'Klik nooit op een link in een bericht dat je niet vertrouwt.', 'rijk']] },
 
@@ -31,9 +31,15 @@
       why: [[1, 'DigiD stuurt automatisch een bericht als er iets in je account verandert, bijvoorbeeld als je de app activeert. Dat heb jij net gedaan.', 'digidVals'],
         [0, 'Er staat geen link en geen QR-code in. DigiD stuurt nooit berichten met een link of QR-code.', 'digidVals']] },
 
+    { kind: 'mail', fake: false, who: 'DigiD', whoSub: '', sit: 'Je hebt net op de website van DigiD zelf een DigiD aangevraagd. Even later krijg je deze mail.',
+      subject: 'Uw aanvraag voor DigiD', to: 'jij',
+      body: ['Beste heer of mevrouw,', '<s1>Wij hebben uw aanvraag voor DigiD ontvangen.</s1>', '<s2>U krijgt binnen 5 werkdagen een brief met een activeringscode</s2> op het adres waar u staat ingeschreven.', 'Met vriendelijke groet,<br>DigiD'],
+      why: [[1, 'DigiD stuurt automatisch een bericht als er iets in je account gebeurt, bijvoorbeeld bij een aanvraag. Jij hebt net zelf een aanvraag gedaan.', 'digidVals'],
+        [2, 'Na je aanvraag stuurt DigiD binnen 5 werkdagen een brief met een activeringscode naar het adres waar je staat ingeschreven. De mail vraagt je niets te doen en er staat geen link in.', 'digidAanvragen']] },
+
     { kind: 'chat', fake: true, who: 'Onbekend nummer', whoSub: 'Chat-app', sit: 'Je krijgt een appje van een nummer dat je niet kent.',
       bubbles: [['Hoi, ik ben het, je zus! <s1>Mijn telefoon is kapot, dit is mijn nieuwe nummer.</s1> Wil je het oude nummer verwijderen?', '18:02'],
-        ['<s2>Kun je snel € 480 voor me overmaken?</s2> Ik moet vandaag nog een rekening betalen en mijn bank-app doet het niet. Morgen krijg je het terug!', '18:03']],
+        ['<s2>Kun je snel € 480 voor me overmaken?</s2> Ik moet vandaag nog een rekening betalen en mijn bank-app doet het niet. Morgen krijg je het terug!', '18:03']],
       why: [[1, 'Oplichters sturen een appje uit naam van een bekende, vaak een familielid. Er staat in dat die persoon een nieuw nummer heeft en dat je het oude nummer kunt verwijderen.', 'fhdApp'],
         [2, 'Daarna vragen ze om geld, omdat er een probleem is dat snel opgelost moet worden.', 'fhdApp']],
       tip: 'Zoek het nummer van je zus op in je contacten en bel haar. Vraag of zij je echt een appje heeft gestuurd.' },
@@ -50,23 +56,23 @@
         [2, 'Berichten die zeggen dat er iets dringends is, zoals een blokkade van je rekening, zijn een teken van phishing.', 'vb']] },
 
     { kind: 'dm', fake: true, who: '@snelcash.kay', whoSub: 'Bericht op sociale media', sit: 'Iemand die je niet kent, stuurt je een privébericht.',
-      bubbles: [['Yo! <s1>Wil je € 300 verdienen in één week?</s1> Je hoeft niks te doen.', '22:31'],
-        ['<s2>Leen me je bankpas en je pincode.</s2> Ik zet er geld op en haal het er weer af. Volgende week krijg je je pas terug, plus € 300.', '22:31']],
+      bubbles: [['Yo! <s1>Wil je € 300 verdienen in één week?</s1> Je hoeft niks te doen.', '22:31'],
+        ['<s2>Leen me je bankpas en je pincode.</s2> Ik zet er geld op en haal het er weer af. Volgende week krijg je je pas terug, plus € 300.', '22:31']],
       why: [[1, 'Criminelen lokken jongeren met berichten op sociale media die snel geld beloven. Zo zoeken ze geldezels.', 'nvb'],
         [2, 'Een geldezel leent zijn bankrekening of pinpas uit aan criminelen. Die laten er geld van fraude op storten. De kans dat je gepakt wordt, is groot. Je kunt een strafblad krijgen, je moet soms de schade betalen en de bank kan je rekening blokkeren en opzeggen.', 'nvb'],
         [0, 'Geldezels zijn veroordeeld tot taakstraffen en moesten geld terugbetalen.', 'om']],
       tip: 'Zeg nee en geef je pas en pincode aan niemand.' },
 
     { kind: 'mail', fake: true, who: 'Belastingteruggave NL', from: 'service@teruggave-snel.example', sit: 'Je krijgt een mail.',
-      subject: 'U heeft recht op € 312,40 teruggave', to: 'jij',
-      body: ['Geachte heer of mevrouw,', 'Wij hebben uw aangifte gecontroleerd. U krijgt € 312,40 terug.', '<s2>Vul binnen 48 uur uw bankgegevens en BSN in</s2> via de knop hieronder.', '<s3><span class="msg-fakebtn">Geld terugvragen</span></s3>'],
+      subject: 'U heeft recht op € 312,40 teruggave', to: 'jij',
+      body: ['Geachte heer of mevrouw,', 'Wij hebben uw aangifte gecontroleerd. U krijgt € 312,40 terug.', '<s2>Vul binnen 48 uur uw bankgegevens en BSN in</s2> via de knop hieronder.', '<s3><span class="msg-fakebtn">Geld terugvragen</span></s3>'],
       fromSig: 1,
-      why: [[1, 'Kijk naar de afzender. Die lijkt de Belastingdienst, maar is dat niet. Naam en mailadres zijn van iemand anders.', 'bd'],
+      why: [[1, 'Kijk naar de afzender. Die lijkt de Belastingdienst, maar is dat niet. Naam en mailadres zijn niet van de Belastingdienst.', 'bd'],
         [2, 'De Belastingdienst vraagt je nooit per WhatsApp, sms, mail of telefoon om persoonlijke gegevens door te geven.', 'bd'],
         [3, 'Klik nooit op een link in een bericht dat je niet vertrouwt. Twijfel je over geld van de Belastingdienst? Log dan zelf in op Mijn Belastingdienst en kijk daar.', 'bd']] },
 
     { kind: 'brief', fake: false, who: 'Belastingdienst', sit: 'Er ligt een brief van de Belastingdienst op de mat. Je logt zelf in op Mijn Belastingdienst en ziet daar dezelfde aanslag staan.',
-      re: 'Aanslag: u moet € 84 betalen',
+      re: 'Aanslag: u moet € 84 betalen',
       body: ['Geachte heer of mevrouw,', 'Op deze aanslag ziet u hoeveel u moet betalen en wanneer. <s1>Maak het bedrag over naar het rekeningnummer en met het betalingskenmerk die op deze aanslag staan.</s1>', '<s2>Deze aanslag staat ook in Mijn Belastingdienst.</s2>', 'Met vriendelijke groet,<br>Belastingdienst'],
       why: [[1, 'Moet je de Belastingdienst betalen, dan krijg je een brief of aanslag met betaalinformatie. Je betaalt altijd op een bankrekeningnummer, niet via een betaallink. Controleer wel of het rekeningnummer echt van de Belastingdienst is.', 'bd'],
         [2, 'Je aanslagen kun je altijd terugvinden in Mijn Belastingdienst. Jij hebt zelf ingelogd en de aanslag daar gezien.', 'bd']] },
@@ -101,7 +107,16 @@
   ];
 
   var root = document.querySelector('[data-ne]'); if (!root) return;
-  var i = 0, answers = [];
+  var ROUND = 10, round = [], i = 0, answers = [];
+  // Willekeurig getal 0..n-1 (crypto als het kan)
+  function rnd(n) { try { var a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n, x; do { crypto.getRandomValues(a); x = a[0]; } while (x >= lim); return x % n; } catch (e) { return Math.floor(Math.random() * n); } }
+  function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = rnd(k + 1), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+  // Elke ronde: 10 berichten, waarvan 2 tot 5 echt (zo valt de verhouding niet te raden), in willekeurige volgorde
+  function newRound() {
+    var real = shuffle(M.filter(function (m) { return !m.fake; })), fake = shuffle(M.filter(function (m) { return m.fake; }));
+    var r = Math.min(real.length, 2 + rnd(4)), f = Math.min(fake.length, ROUND - r);
+    round = shuffle(real.slice(0, r).concat(fake.slice(0, f))); i = 0; answers = [];
+  }
   function sigs(h) { return h.replace(/<s(\d)>/g, '<span class="sig" data-n="$1">').replace(/<\/s\d>/g, '</span>'); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ini(w) { var t = w.replace(/^[@]|^Koper: /, ''); return t.charAt(0).toUpperCase(); }
@@ -123,14 +138,14 @@
 
   function dots() {
     var h = '';
-    for (var k = 0; k < M.length; k++) h += '<i class="' + (k < answers.length ? (answers[k] ? 'ok' : 'no') : (k === i ? 'now' : '')) + '"></i>';
+    for (var k = 0; k < round.length; k++) h += '<i class="' + (k < answers.length ? (answers[k] ? 'ok' : 'no') : (k === i ? 'now' : '')) + '"></i>';
     return '<span class="ne-dots" aria-hidden="true">' + h + '</span>';
   }
   function score() { return answers.filter(Boolean).length; }
 
   function show() {
-    var m = M[i];
-    root.innerHTML = '<div class="ne-top"><p class="ne-progress" id="ne-pos" tabindex="-1">Bericht ' + (i + 1) + ' van ' + M.length + '</p>' + dots() + '<span>' + score() + ' goed</span></div>' +
+    var m = round[i];
+    root.innerHTML = '<div class="ne-top"><p class="ne-progress" id="ne-pos" tabindex="-1">Bericht ' + (i + 1) + ' van ' + round.length + '</p>' + dots() + '<span>' + score() + ' goed</span></div>' +
       '<p class="ne-sit"><b>Situatie:</b> ' + esc(m.sit) + '</p>' +
       '<div class="ne-stage" id="ne-stage">' + render(m) + '<span class="ne-stamp" hidden aria-hidden="true"></span></div>' +
       '<div class="ne-choose" role="group" aria-label="Is dit bericht nep of echt?"><button type="button" class="btn ne-btn-nep" data-pick="nep" aria-pressed="false">Nep</button><button type="button" class="btn ne-btn-echt" data-pick="echt" aria-pressed="false">Echt</button></div>' +
@@ -139,14 +154,14 @@
   }
 
   function pick(saysFake) {
-    var m = M[i], good = saysFake === m.fake;
+    var m = round[i], good = saysFake === m.fake;
     answers.push(good);
     root.querySelectorAll('[data-pick]').forEach(function (b) { var mine = (b.getAttribute('data-pick') === 'nep') === saysFake; b.setAttribute('aria-pressed', mine ? 'true' : 'false'); b.disabled = true; });
     var stage = document.getElementById('ne-stage'); stage.classList.add('is-revealed');
     var st = stage.querySelector('.ne-stamp'); st.textContent = m.fake ? 'Nep' : 'Echt'; st.className = 'ne-stamp go ' + (m.fake ? 'nep' : 'echt'); st.hidden = false;
     var fb = document.getElementById('ne-fb');
     var why = m.why.map(function (w) { var s = SRC[w[2]]; return '<li><span class="n' + (w[0] ? '' : ' dot') + '" aria-hidden="true">' + (w[0] || '') + '</span><span>' + (w[0] ? '<span class="g-sr">Signaal ' + w[0] + ': </span>' : '') + esc(w[1]) + ' <span class="g-small">(Bron: <a href="' + s[1] + '">' + esc(s[0]) + '</a>)</span></span></li>'; }).join('');
-    var last = i === M.length - 1;
+    var last = i === round.length - 1;
     fb.innerHTML = '<h2 id="ne-fb-h" tabindex="-1">' + (good ? 'Goed gezien.' : 'Niet goed.') + ' Dit bericht is ' + (m.fake ? 'nep' : 'echt') + '.</h2>' +
       '<p class="ne-verdict">' + (m.fake ? 'Hierom is het nep:' : 'Hierom is het echt:') + '</p><ul class="ne-why">' + why + '</ul>' +
       (m.tip ? '<p class="ne-tip"><b>Wat doe je?</b> ' + esc(m.tip) + '</p>' : '') +
@@ -160,13 +175,15 @@
   function focusTop() { var p = document.getElementById('ne-pos'); if (p) { p.focus({ preventScroll: true }); p.scrollIntoView({ block: 'start', behavior: 'auto' }); window.scrollBy(0, -96); } }
 
   function end() {
-    var s = score(), n = M.length;
-    var msg = s === n ? 'Alles goed. Je laat je niet zomaar oplichten.' : s >= n - 2 ? 'Bijna alles goed. Lees de regels hieronder nog eens.' : 'Lastig, hè? Lees de vijf regels hieronder en probeer het nog een keer.';
+    var s = score(), n = round.length, nf = round.filter(function (m) { return m.fake; }).length;
+    var msg = s === n ? 'Alles goed. Kijk ook bij echte berichten zo goed.' : s >= n - 2 ? 'Bijna alles goed. Lees de regels hieronder nog eens.' : 'Lees de vijf regels hieronder en probeer het nog een keer.';
+    msg += ' In deze ronde waren ' + nf + ' berichten nep en ' + (n - nf) + ' echt. Speel je opnieuw, dan krijg je een andere mix.';
     root.innerHTML = '<section class="ne-end" aria-labelledby="ne-end-h"><h2 id="ne-end-h" tabindex="-1">Je score</h2><p class="ne-score">' + s + ' van ' + n + ' goed</p>' + dots() + '<p>' + msg + '</p>' +
       '<div class="g-btns"><button type="button" class="btn btn-primary" id="ne-again">Speel opnieuw</button><a class="btn btn-ghost" href="#regels">Naar de vijf regels</a></div></section>';
-    document.getElementById('ne-again').addEventListener('click', function () { i = 0; answers = []; show(); focusTop(); });
+    document.getElementById('ne-again').addEventListener('click', function () { newRound(); show(); focusTop(); });
     document.getElementById('ne-end-h').focus();
   }
 
+  newRound();
   show();
 })();

@@ -11,13 +11,13 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1c23" media="(prefers-color-scheme: dark)">
 <title>Goud-teller · Klasgereedschap · Escape 18</title>
-<meta name="description" content="Tel per tweetal goud, zilver of brons voor de klasuitdaging, groot op het digibord. Zonder namen en zonder opslag.">
+<meta name="description" content="Tel bij de klasuitdaging hoeveel tweetallen goud haalden, groot op het digibord. Alleen het aantal: geen namen, geen geld, niets opgeslagen.">
 <link rel="canonical" href="https://ollie0409.github.io/escape18/gereedschap/goud-teller.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Escape 18">
 <meta property="og:title" content="Goud-teller · Klasgereedschap · Escape 18">
-<meta property="og:description" content="Tel per tweetal goud, zilver of brons voor de klasuitdaging, groot op het digibord. Zonder namen en zonder opslag.">
+<meta property="og:description" content="Tel bij de klasuitdaging hoeveel tweetallen goud haalden, groot op het digibord. Alleen het aantal: geen namen, geen geld, niets opgeslagen.">
 <meta property="og:url" content="https://ollie0409.github.io/escape18/gereedschap/goud-teller.html">
 <meta property="og:image" content="https://ollie0409.github.io/escape18/assets/img/og-home.png">
 <meta property="og:image:width" content="1200">
@@ -45,28 +45,26 @@
 <section class="tp-hero"><div class="wrap">
 <p class="g-crumb"><a href="./#klas">Klasgereedschap</a></p>
 <h1>Goud-teller</h1>
-<p class="g-lede">Voor de klasuitdaging. Elk tweetal noemt zijn rang: goud, zilver of brons. Tik die aan bij het nummer van het tweetal. Het bord telt mee.</p>
-<p class="g-privacy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Geen namen en geen geld. Niets wordt opgeslagen of verstuurd. Ververst u de pagina, dan is het bord leeg.</span></p>
+<p class="g-lede">Voor de klasuitdaging: zo veel mogelijk tweetallen met goud. Vraag na de les: "Handen omhoog: wie had goud?" Tel de handen en zet het aantal op het bord.</p>
+<p class="g-privacy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Alleen het aantal tweetallen met goud. Geen namen, geen nummers van tweetallen, geen andere rangen en geen geld. Niets wordt opgeslagen of verstuurd.</span></p>
 </div></section>
 
 <div class="g-body"><div class="wrap kb" data-gt>
 <div class="kb-controls">
-<div class="g-field"><label for="gt-n">Aantal tweetallen</label><input class="g-input g-num" id="gt-n" type="number" min="1" max="30" step="1" value="12" inputmode="numeric"></div>
-<div class="g-btns"><button type="button" class="btn btn-primary" data-full>Groot op het bord</button><button type="button" class="btn btn-ghost" data-reset>Bord wissen</button></div>
+<div class="g-field"><label for="gt-n">Aantal tweetallen in de klas</label><input class="g-input g-num" id="gt-n" type="number" min="1" max="30" step="1" value="12" inputmode="numeric"></div>
+<div class="g-btns"><button type="button" class="btn btn-ghost" data-full>Groot op het bord</button><button type="button" class="btn btn-ghost" data-reset>Bord wissen</button></div>
 </div>
-<section class="kb-board" data-board aria-labelledby="gt-h">
-<h2 id="gt-h" class="gt-goal">Doel van de klas: zo veel mogelijk tweetallen met goud</h2>
-<div class="gt-sum" data-sum>
-<p class="gt-tot goud"><b data-tot="goud">0</b><span>goud</span></p>
-<p class="gt-tot zilver"><b data-tot="zilver">0</b><span>zilver</span></p>
-<p class="gt-tot brons"><b data-tot="brons">0</b><span>brons</span></p>
-<p class="gt-tot"><b data-tot="open">12</b><span>nog niet geteld</span></p>
+<section class="kb-board gt-board" data-board aria-labelledby="gt-h">
+<h2 id="gt-h" class="gt-goal">Klasdoel: zo veel mogelijk tweetallen met goud</h2>
+<div class="gt-big">
+<p class="gt-count"><b data-gold>0</b><span>tweetallen met goud</span><span class="gt-of" data-of>van de 12</span></p>
+<div class="gt-step"><button type="button" class="btn btn-sun gt-plus" data-step="1" aria-label="Eén tweetal met goud erbij">+ 1</button><button type="button" class="btn btn-ghost gt-min" data-step="-1" aria-label="Eén tweetal met goud eraf">- 1</button></div>
 </div>
+<p class="gt-dots" data-dots aria-hidden="true"></p>
 <p class="g-sr" data-live role="status"></p>
-<ol class="gt-grid" data-grid></ol>
 <button type="button" class="btn btn-ghost kb-exit" data-exit-full>Klein maken</button>
 </section>
-<p class="kb-note">Tik nog een keer op dezelfde rang om de keuze weg te halen. Tweetallen gemaakt met <a href="tweetallen.html">Tweetallen maken</a>? Dan kloppen de nummers.</p>
+<p class="kb-note">Zo staat het in de spelleiderskaart van Route 18: alleen het aantal tweetallen met goud op het bord, zonder namen. U kiest zelf of u er iets kleins aan toevoegt.</p>
 </div></div>
 </main>
 
