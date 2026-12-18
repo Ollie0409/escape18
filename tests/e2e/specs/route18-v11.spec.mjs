@@ -336,3 +336,120 @@ test.describe('axe on the v1.1 screens', () => {
     });
   }
 });
+
+// ---------- fx (18 Dec 2026): the game feel of v1.1. What is measured and the events stay as above; these tests cover the scene ----------
+const scene = p => p.locator('#r18scene');
+const running = p => p.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length);
+test('fx: the open lock plays a scene (wheels, card, stars that count), never shows the code as text, then the button takes the focus and the rank is announced', async ({ page }) => {
+  await pin(page, 'E18_OPEN_MS', undefined); // the engine's own wait: as long as the scene
+  await page.goto(SITE() + 'route-18/');
+  const L = await lessonData(page);
+  await playLesson(page, L, { stopAt: 'open' });
+  await expect(scene(page)).toHaveClass(/(^| )play( |$)/);
+  await expect(page.locator('.r18-lock')).toBeVisible();
+  await expect(page.locator('.r18-dial b')).toHaveCount(4);
+  expect(await page.locator('.r18-dial b').first().textContent(), 'a wheel holds 0 to 9, not the code').toBe('012345678901234567890123456789');
+  await expect(page.locator('#app')).not.toContainText('4379');
+  await expect(page.locator('#rankcard')).toHaveClass(/anim/);
+  await expect(page.locator('#rankcard .r18-medal svg')).toHaveCount(1);
+  await expect(page.locator('#rankcard .esc-rank-stars .on')).toHaveCount(12);
+  await expect(page.locator('#opennext')).toBeHidden();
+  expect(await running(page), 'the scene is moving').toBeGreaterThan(5);
+  await expect(page.locator('#opennext')).toBeVisible({ timeout: 8000 });
+  await expect(page.locator('#opennext')).toBeFocused();
+  await expect(page.locator('.r18-lock, .r18-fx')).toHaveCount(0); // gone after the scene: the end state has no code at all
+  await expect(page.locator('#app')).not.toContainText('4379');
+  expect(await page.locator('.r18-cnt').evaluate(e => e.style.getPropertyValue('--n')), 'the count reached the stars').toBe('12');
+  await expect(page.locator('#rankline')).toHaveText('12 van 12 in één keer goed');
+  await expect(page.locator('#rankann')).toHaveText('Jullie rang is goud, met 12 van 12 vragen in één keer goed.');
+  await expect(page.locator('#rankann')).toHaveAttribute('role', 'status');
+  await page.waitForTimeout(500);
+  expect(await running(page), 'nothing keeps moving').toBe(0);
+  expect(await page.evaluate(() => [...document.querySelectorAll('#app *')].filter(e => getComputedStyle(e).animationIterationCount === 'infinite').length)).toBe(0);
+  await page.locator('#opennext').click();
+  await expect(page.locator('form[data-form="check"]')).toBeVisible();
+});
+
+for (const how of ['tap', 'key']) {
+  test(`fx: a ${how === 'tap' ? 'tap on the screen' : 'press on Enter'} skips the scene to its end state, with the button in focus`, async ({ page }) => {
+    await pin(page, 'E18_OPEN_MS', undefined);
+    await page.goto(SITE() + 'route-18/');
+    const L = await lessonData(page);
+    await playLesson(page, L, { stopAt: 'open' });
+    await expect(scene(page)).toHaveClass(/(^| )play( |$)/);
+    const t0 = Date.now();
+    if (how === 'tap') await page.mouse.click(40, 400); else await page.keyboard.press('Enter');
+    await expect(scene(page)).toHaveClass(/(^| )done( |$)/);
+    await expect(page.locator('#opennext')).toBeVisible();
+    await expect(page.locator('#opennext')).toBeFocused();
+    expect(Date.now() - t0, 'at once, not after the scene').toBeLessThan(2500);
+    await expect(page.locator('.r18-lock, .r18-fx')).toHaveCount(0);
+    await expect(page.locator('#rankcard')).not.toHaveClass(/anim/);
+    await expect(page.locator('#rankline')).toHaveText('12 van 12 in één keer goed');
+    await expect(page.locator('#rankline .r18-n')).toBeVisible();
+    expect(await page.evaluate(() => [...document.querySelectorAll('#r18scene, #r18scene *')].filter(e => getComputedStyle(e).animationName !== 'none').length)).toBe(0);
+    await expect(page.locator('#app')).not.toContainText('4379');
+    await page.locator('#opennext').click();
+    await expect(page.locator('form[data-form="check"]')).toBeVisible();
+  });
+}
+
+test('fx: with prefers-reduced-motion the open lock shows its end state at once: no lock, no burst, nothing moves; the button comes and takes the focus', async ({ page }) => {
+  await pin(page, 'E18_OPEN_MS', undefined); // the engine's own wait with reduced motion: 1.5 s
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(SITE() + 'route-18/');
+  const L = await lessonData(page);
+  await playLesson(page, L, { stopAt: 'open' });
+  await expect(scene(page)).toHaveClass(/(^| )done( |$)/);
+  await expect(page.locator('.r18-lock, .r18-fx')).toHaveCount(0);
+  await expect(page.locator('#rankcard')).toBeVisible();
+  await expect(page.locator('#rankcard')).not.toHaveClass(/anim/);
+  expect(await running(page)).toBe(0);
+  expect(await page.evaluate(() => [...document.querySelectorAll('#app *')].filter(e => getComputedStyle(e).animationName !== 'none').length)).toBe(0);
+  await expect(page.locator('#opennext')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('#opennext')).toBeFocused();
+  await expect(page.locator('#rankann')).toHaveText('Jullie rang is goud, met 12 van 12 vragen in één keer goed.');
+});
+
+test('fx in the escape: a star flies to the counter, a wrong answer shakes (at most 300 ms, no red flash), the read ring counts the seconds, right after a wrong answer gets a calm check', async ({ page }) => {
+  await pin(page, 'E18_READ_MS', 3000);
+  await page.goto(SITE() + 'route-18/');
+  const L = await lessonData(page);
+  await playLesson(page, L, { stopAt: 'q' });
+  await answerQ(page, await qOf(page, L), false);
+  await expect(page.locator('#stargot .r18-st svg')).toHaveCount(1);
+  await expect(page.locator('.r18-fly')).toHaveCount(1); // the star on its way (outside #app)
+  await expect(page.locator('.r18-fly')).toHaveCount(0, { timeout: 3000 });
+  await expect(page.locator('#hudstars .r18-hn')).toHaveText('1 van 1');
+  await expect(page.locator('#hudstars')).toContainText('★ 1 van 1');
+  await page.locator('[data-act="next-q"]').click();
+  const q2 = await qOf(page, L);
+  await answerQ(page, q2, true);
+  const shook = await page.evaluate(() => document.getAnimations().map(a => a.effect && a.effect.getTiming().duration).filter(d => typeof d === 'number' && d <= 300));
+  expect(shook.length, 'a short shake').toBeGreaterThan(0);
+  await expect(page.locator('#readsec')).toHaveText(/^[1-3]$/);
+  await expect(page.locator('.r18-ring .esc-readbar i')).toHaveCount(2);
+  await readOk(page);
+  await expect(page.locator('.r18-read')).toHaveClass(/ok/);
+  await expect(page.locator('#readsec')).toHaveCount(0);
+  await answerQ(page, q2, false);
+  await expect(page.locator('#fb h2')).toHaveText('Goed, nu wel!');
+  await expect(page.locator('#fb h2 .r18-ok')).toHaveCount(1);
+  await expect(page.locator('#stargot')).toHaveCount(0);
+  await expect(page.locator('.r18-fly')).toHaveCount(0);
+  await expect(page.locator('#hudstars .r18-hn')).toHaveText('1 van 2');
+});
+
+test('fx with prefers-reduced-motion in the escape: no flying star and no shake; the counter has the new number at once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(SITE() + 'route-18/');
+  const L = await lessonData(page);
+  await playLesson(page, L, { stopAt: 'q' });
+  await answerQ(page, await qOf(page, L), false);
+  await expect(page.locator('#stargot')).toBeVisible();
+  await expect(page.locator('.r18-fly')).toHaveCount(0);
+  await expect(page.locator('#hudstars .r18-hn')).toHaveText('1 van 1');
+  await page.locator('[data-act="next-q"]').click();
+  await answerQ(page, await qOf(page, L), true);
+  expect(await running(page)).toBe(0);
+});

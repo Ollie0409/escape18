@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-CfziIVISrBOVAiKAZKfFTyYP82TlM4BlJLorhGkn6Ls=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-rdl0gcUpfq2ORluLCMzQfJhXJVI4reyjfqRFe+gBXy4=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -697,58 +697,103 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .e18-slow{margin:0;font:400 15px/1.4 var(--body);color:var(--muted);animation:e18-slow 5s step-end both}
 @keyframes e18-slow{from{visibility:hidden}to{visibility:visible}}
 /* E18-READAID2 leeshulp (5 Dec 2026) */html.e18-read #app{zoom:1.25}html.e18-read.e18-read2 #app{zoom:1.5}html.e18-read #app p,html.e18-read #app li,html.e18-read #app td,html.e18-read #app th,html.e18-read #app label,html.e18-read #app legend{line-height:1.75;letter-spacing:.015em;word-spacing:.08em}.e18-ra{display:flex;justify-content:flex-end;gap:6px;max-width:1200px;margin:0 auto;padding:8px 12px 0}.e18-ra[hidden]{display:none}.e18-ra button{font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--ink,#16323a);background:var(--panel,#fff);color:var(--ink,#16323a);cursor:pointer}.e18-ra button[aria-pressed="true"]{background:var(--ink,#16323a);color:var(--panel,#fff)}.e18-ra button[hidden]{display:none}.e18-ra button:focus-visible{outline:3px solid var(--teal,#0a7d74);outline-offset:2px}@media print{.e18-ra{display:none!important}}.e18-ra-note{flex-basis:100%;margin:2px 0 0;font-size:14px;color:var(--muted,#4d6168)}.e18-ra-note[hidden]{display:none}.esc-swap{margin:.6em 0 0;font-size:.95em}.esc-quick h2{margin-top:0}
-/* Route 18 v1.1 "nauwkeurigheid telt" (18 Dec 2026), only with the lesson field accuracy: stars in the HUD (B1), read time after a wrong
-   answer (B3), the rank card when the lock opens and on the end screen (B1, B10). No blinking; with prefers-reduced-motion no animation at all. */
+/* Route 18 v1.1 (18 Dec 2026), only with the lesson field accuracy: stars (B1), read time (B3), rank card (B1, B10), fx */
 .esc-hud.acc{grid-template-columns:minmax(0,1fr) auto auto}
-.esc-stars{display:flex;align-items:center;justify-content:center;min-width:104px;padding:6px 12px;border-radius:12px;background:var(--sun);color:var(--sun-ink);text-align:center}
+.esc-stars{position:relative;display:flex;align-items:center;justify-content:center;min-width:108px;padding:6px 12px;border-radius:12px;background:var(--sun);color:var(--sun-ink);text-align:center}
 .esc-stars>span[aria-hidden]{display:flex;flex-direction:column;align-items:center;line-height:1.15}
-.esc-stars b{font:700 21px/1.1 var(--mono);white-space:nowrap}
+.esc-stars b{font:700 21px/1.1 var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
 .esc-stars small{font:600 12px/1.2 var(--body);white-space:nowrap}
 @media (max-width:640px){.esc-hud.acc{grid-template-columns:minmax(0,1fr) auto}.esc-hud.acc .esc-slots{grid-column:1;grid-row:2}.esc-hud.acc .esc-stars{grid-column:2;grid-row:2}}
-.esc-star-got{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:5px 12px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:700}
+.r18-st{display:inline-block;width:.95em;height:.95em;vertical-align:-.1em}.r18-st i{display:none}.r18-st svg,.r18-fly svg{display:block;width:100%;height:100%;fill:currentColor}
+.esc-star-got{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 14px 6px 10px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:700;animation:r18pop .4s cubic-bezier(.3,1.6,.5,1) both}
+.esc-star-got .r18-st{width:1.3em;height:1.3em}
+.r18-ok{width:.78em;height:.78em;margin-right:.28em;animation:r18pop .32s ease-out both}.r18-ok circle{fill:var(--ok)}.r18-ok path{fill:none;stroke:var(--ok-soft);stroke-width:2.8;stroke-linecap:round}
+.r18-fly{position:fixed;z-index:60;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;pointer-events:none}
+.r18-fly i{display:block;height:100%;border-radius:50%;background:radial-gradient(closest-side,#f7c64e80,#f7c64e00)}.r18-fly svg{fill:#f7c64e;stroke:#a86f10;stroke-width:1.1}
+.esc-stars.r18-mini{position:fixed;z-index:59;top:10px;right:max(12px,calc(50vw - 574px));box-shadow:0 12px 26px -12px #000a}
+.r18-pop{animation:r18bump .38s cubic-bezier(.3,1.6,.5,1)}
+.r18-pop::after{content:"";position:absolute;inset:-3px;border-radius:15px;border:3px solid var(--sun);animation:r18ring .55s ease-out both}
+@keyframes r18bump{40%{transform:scale(1.17)}}
+@keyframes r18ring{to{opacity:0;transform:scale(1.3,1.55)}}
+@keyframes r18pop{from{opacity:0;transform:scale(.55)}}
+@keyframes r18up{from{opacity:0;transform:translateY(16px) scale(.97)}}
 .esc-spotrow{gap:6px 12px}.esc-spotrow small{font-size:14px;color:var(--muted)}
 .esc-readwait{font-weight:700}
-.esc-readbar{width:100%;max-width:360px;height:8px;border-radius:99px;background:rgba(0,0,0,.1);overflow:hidden}
-.esc-readbar i{display:block;width:100%;height:100%;background:var(--stop);transform-origin:left center;animation:e18read 10s linear both}
-@keyframes e18read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.esc-nudge[data-read="ok"] .esc-readbar{display:none}
+.r18-read{display:flex;align-items:center;gap:12px;align-self:stretch;max-width:440px;padding:7px 14px 7px 7px;border-radius:14px;background:var(--panel)}
+.r18-ring{position:relative;flex:none;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 4px var(--teal-soft);display:grid;place-items:center;font:700 17px/1 var(--mono);color:var(--teal)}
+.esc-readbar,.esc-readbar i{position:absolute;inset:0}.esc-readbar i{overflow:hidden;right:50%}.esc-readbar i+i{left:50%;right:0}
+.esc-readbar i::before{content:"";position:absolute;inset:0 auto 0 0;width:200%;box-sizing:border-box;border-radius:50%;border:4px solid;border-color:var(--teal) var(--teal) #0000 #0000;transform:rotate(45deg);animation:r18l var(--rd,10s) var(--rdl,0s) linear both}
+.esc-readbar i+i::before{left:-100%;border-color:#0000 #0000 var(--teal) var(--teal);animation-name:r18r}
+@keyframes r18l{0%,50%{transform:rotate(45deg);opacity:0}50.5%{opacity:1}to{transform:rotate(225deg);opacity:1}}
+@keyframes r18r{0%{transform:rotate(45deg);opacity:0}.5%{opacity:1}50%,to{transform:rotate(225deg);opacity:1}}
+.r18-read.ok .r18-ring{background:var(--teal);box-shadow:none;animation:r18pop .3s cubic-bezier(.3,1.6,.5,1)}
+.r18-read.ok .r18-ring::after{content:"";width:8px;height:15px;border:solid var(--teal-ink);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .esc-qv .esc-card[aria-disabled="true"]{cursor:not-allowed;opacity:.72}
 #opennext[hidden]{display:none}
-.esc-accopen{gap:18px}
-.esc-rank{--rk:#e8b330;width:min(100%,460px);border-radius:24px;padding:20px 22px 18px;background:#10262f;color:#f3f6f5;border:5px solid var(--rk);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;align-self:center}
-.esc-win .esc-rank{align-self:flex-start}.esc-accopen .esc-rank{align-self:center}
-.esc-rank.zilver{--rk:#b9c4ca}.esc-rank.brons{--rk:#c8814a}
+.esc-rank,.r18-goud{--rk:#f2b43c;--m1:#fff6d6;--m2:#f8d26a;--m3:#e3a82e;--m4:#a56d0e;--m5:#603d05;--rkl:#f6c75a;--rkg:#f2b43c80;--rkr:#f2b43c1f}
+.r18-zilver{--rk:#c3cdd3;--m1:#fff;--m2:#e8edf0;--m3:#b4bfc5;--m4:#76838a;--m5:#434d52;--rkl:#dde4e8;--rkg:#cdd8de66;--rkr:#cdd8de1a}
+.r18-brons{--rk:#d08a52;--m1:#ffe4cc;--m2:#eba872;--m3:#c77d43;--m4:#874a1c;--m5:#52290c;--rkl:#eca877;--rkg:#d08a527a;--rkr:#d08a521f}
+.esc-rank{position:relative;z-index:4;width:min(100%,430px);border-radius:26px;padding:16px 20px 18px;color:#f3f6f5;background:linear-gradient(#1a3c46,#10262f 44%,#0c1e25);border:3px solid var(--rk);box-shadow:inset 0 0 0 5px #10262f,inset 0 0 0 6px #ffffff17,0 28px 50px -24px #000;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;align-self:center}
 .esc-rank-top{display:flex;align-items:center;gap:8px;font:600 13px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .esc-rank-top .mark{width:30px;height:30px;font-size:16px;border-radius:7px}
-.esc-rank-title{font:800 clamp(32px,5vw,46px)/1 var(--display);font-stretch:118%;text-transform:uppercase;letter-spacing:.01em;color:#f3f6f5}
-.esc-medal{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 46%),var(--rk);color:#1b1300;font:800 22px/1 var(--display);font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 -7px 0 rgba(0,0,0,.2)}
-.esc-rank-line{font:700 19px/1.3 var(--body)}
-.esc-rank-stars{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 4px;font-size:clamp(17px,5vw,24px);line-height:1}
-.esc-rank-stars .on{color:var(--rk)}.esc-rank-stars .off{color:#5d7279}
-.esc-rank-key{font-size:13.5px;color:#c9d6d4}
-@keyframes e18cardin{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
-@keyframes e18pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
-@keyframes e18glow{from{box-shadow:inset 0 -7px 0 rgba(0,0,0,.2),0 0 0 0 var(--rk)}to{box-shadow:inset 0 -7px 0 rgba(0,0,0,.2),0 0 0 26px rgba(0,0,0,0)}}
-.esc-rank.anim{animation:e18cardin .5s ease-out both}
-.esc-rank.anim .esc-medal{animation:e18pop .6s .35s ease-out both,e18glow 1.1s .95s ease-out 1}
-.esc-rank.anim .esc-rank-stars span{animation:e18pop .35s ease-out both}
-.esc-rank.anim .esc-rank-stars span:nth-child(1){animation-delay:0.98s}
-.esc-rank.anim .esc-rank-stars span:nth-child(2){animation-delay:1.06s}
-.esc-rank.anim .esc-rank-stars span:nth-child(3){animation-delay:1.14s}
-.esc-rank.anim .esc-rank-stars span:nth-child(4){animation-delay:1.22s}
-.esc-rank.anim .esc-rank-stars span:nth-child(5){animation-delay:1.30s}
-.esc-rank.anim .esc-rank-stars span:nth-child(6){animation-delay:1.38s}
-.esc-rank.anim .esc-rank-stars span:nth-child(7){animation-delay:1.46s}
-.esc-rank.anim .esc-rank-stars span:nth-child(8){animation-delay:1.54s}
-.esc-rank.anim .esc-rank-stars span:nth-child(9){animation-delay:1.62s}
-.esc-rank.anim .esc-rank-stars span:nth-child(10){animation-delay:1.70s}
-.esc-rank.anim .esc-rank-stars span:nth-child(11){animation-delay:1.78s}
-.esc-rank.anim .esc-rank-stars span:nth-child(12){animation-delay:1.86s}
-.esc-rank.anim .esc-rank-stars span:nth-child(13){animation-delay:1.94s}
-.esc-rank.anim .esc-rank-stars span:nth-child(14){animation-delay:2.02s}
-.esc-rank.anim .esc-rank-stars span:nth-child(15){animation-delay:2.10s}
-.esc-rank.anim .esc-rank-stars span:nth-child(16){animation-delay:2.18s}
-@media (prefers-reduced-motion:reduce){.esc-rank.anim,.esc-rank.anim *{animation:none!important}.esc-readbar{display:none}}
+.esc-rank-title{font:800 clamp(30px,4.4vw,40px)/1 var(--display);font-stretch:118%;text-transform:uppercase;letter-spacing:.01em;color:#f3f6f5}
+.r18-award{position:relative;display:grid;place-items:center}
+.r18-rays{position:absolute;left:50%;top:60%;width:250px;height:250px;margin:-125px;border-radius:50%;background:repeating-conic-gradient(var(--rkr) 0 8deg,#0000 0 22.5deg);mask:radial-gradient(closest-side,#000 30%,#0000)}
+.r18-medal{position:relative;width:124px;height:155px}.r18-medal svg{display:block;width:100%;height:100%}
+.r18-medal b{position:absolute;left:6.7%;top:26.7%;width:86.6%;height:69.3%;border-radius:50%;overflow:hidden}
+.r18-medal b i{position:absolute;top:-10%;left:-45%;width:34%;height:120%;background:linear-gradient(90deg,#fff0,#fffb,#fff0);transform:translateX(460%) skewX(-16deg)}
+.r18-medal .m1{stop-color:var(--m1)}.r18-medal .m2{stop-color:var(--m2)}.r18-medal .m3{stop-color:var(--m3)}.r18-medal .m4{stop-color:var(--m4)}
+.r18-medal .lf{fill:var(--m4);opacity:.8}.r18-medal .rg{fill:none;stroke:var(--m4);stroke-width:1;opacity:.45}.r18-medal .st{fill:var(--m5);opacity:.55}.r18-medal .sh{fill:var(--m1)}
+.r18-rk{font:800 22px/1 var(--display);font-stretch:118%;letter-spacing:.14em;text-transform:uppercase;color:var(--rkl);margin-top:-2px}
+.esc-rank-line{font:700 19px/1.3 var(--body);font-variant-numeric:tabular-nums}
+.r18-cnt{counter-reset:r18n var(--n,0)}.r18-cnt::before{content:counter(r18n)}
+.esc-rank:not(.anim) .r18-cnt{display:none}.esc-rank.anim .r18-n{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.esc-rank-stars{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;--ss:clamp(19px,5.4vw,24px)}
+.esc-rank-stars i{position:relative;width:var(--ss);height:var(--ss)}
+.esc-rank-stars svg{display:block;width:100%;height:100%;fill:#ffffff0d;stroke:#ffffff4d;stroke-width:1.2;stroke-linejoin:round}
+.esc-rank-stars svg+svg{position:absolute;inset:0;fill:var(--rk);stroke:var(--m4);stroke-width:.9}
+.esc-rank-key{font-size:13.5px;color:#b9cac8;max-width:36ch}
+.r18-vault{position:relative;isolation:isolate;overflow:hidden;width:100%;border-radius:28px;padding:clamp(16px,2.4vw,22px) clamp(12px,3vw,28px) clamp(18px,2.6vw,24px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:#fff;background:radial-gradient(90% 70% at 50% 48%,#1d4550,#0f262e 55%,#081419)}
+.r18-glow{inset:-100%;margin:auto;width:540px;height:540px;border-radius:50%;background:radial-gradient(closest-side,var(--rkg),#0000);opacity:.6}
+.r18-vault>*{position:relative;z-index:4}.r18-vault .esc-open-h{font-size:clamp(28px,3.6vw,42px)}.r18-vault .lead{color:#c3d3d1}.r18-vault .row{justify-content:center}
+.r18-vault .btn.esc-go{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}.r18-vault .btn:focus-visible{outline-color:#fff}
+.r18-stack{display:grid;place-items:center;width:100%;z-index:auto}
+.r18-fx{position:absolute;z-index:3;left:50%;top:46%}.r18-fx i{position:absolute;margin:-4px;border-radius:1px}.r18-vault>i{position:absolute;z-index:-1;pointer-events:none}
+.r18-lock{position:absolute;z-index:1;inset:-100%;margin:auto;width:20em;height:24em;font-size:12px}
+.r18-shk,.r18-lock::before,.r18-lock::after{position:absolute;inset:0;width:100%;height:100%;transform-origin:72% 50%}
+.r18-lock::before,.r18-lock::after{content:"";inset:45% 8% 2.5%;width:auto;height:auto;border-radius:2.6em;background:linear-gradient(#ffd877,#f2b43c 55%,#c68714);box-shadow:inset 0 .3em #fff8}
+.r18-lock::after{inset:55% 15% 17.5%;border-radius:1.3em;background:#10262f;box-shadow:0 0 0 .3em #7a520880}
+.r18-dial{position:absolute;z-index:1;left:18%;top:57.5%;width:64%;height:22.5%;display:flex;gap:.45em}
+.r18-dial i{position:relative;flex:1;overflow:hidden;border-radius:.6em;background:linear-gradient(90deg,#aeb9be,#f3f6f7 48%,#aab5ba)}
+.r18-dial i::after,.r18-dial i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#10262fb3,#10262f00 34% 66%,#10262fb3)}
+.r18-dial i::before{z-index:1;background:none;box-shadow:inset 0 0 0 .22em var(--sun);opacity:0;animation:r18lit .25s var(--wl,1s) both}
+@keyframes r18lit{to{opacity:1}}
+.r18-dial b{display:block;width:1ch;margin:0 auto;word-break:break-all;font:600 3.2em/1.6875 var(--mono);color:#10262f}
+@media (max-width:560px){.r18-lock{font-size:9px}.r18-vault{border-radius:22px;padding-inline:8px}.r18-vault .esc-open-h{font-size:26px}.r18-vault .lead{font-size:15.5px}.esc-rank{padding:14px 12px 16px;gap:6px}.esc-rank-top{font-size:11.5px;letter-spacing:.05em}.r18-medal{width:104px;height:130px}.r18-rays{transform:scale(.84)}.esc-rank-key{font-size:12.5px}.esc-rank-stars{gap:2px;--ss:clamp(16px,5.4vw,22px)}}
+/* scene (ms): wheels 150-1100, shackle and burst 1120, card 1640, stars 2280-3400 */
+.r18-open.play .r18-shk{animation:r18shk .56s 1.12s both}
+@keyframes r18shk{0%{animation-timing-function:cubic-bezier(.2,.9,.3,1)}38%{transform:translateY(-3.6em) rotate(-8deg)}62%{transform:translateY(-2.5em) rotate(-4deg)}to{transform:translateY(-2.8em) rotate(-5deg)}}
+.r18-open.play .r18-lock{animation:r18out .3s 1.48s cubic-bezier(.5,0,.75,.3) both}
+@keyframes r18out{to{opacity:0;transform:translateY(-1.5em) scale(.86)}}
+.r18-open.play .r18-glow{animation:r18glow 1.1s 1.1s ease-out both}
+@keyframes r18glow{0%{opacity:0;transform:scale(.35)}28%{opacity:1;transform:scale(1.12)}}
+.r18-open.play .esc-open-h{animation:r18up .45s 1.18s cubic-bezier(.2,.9,.3,1.25) both}
+.r18-open.play .lead{animation:r18up .4s 2.95s ease-out both}
+.r18-vault #opennext{animation:r18up .35s ease-out both}
+@keyframes e18cardin{0%{opacity:0;transform:translateY(70px) scale(.55) rotate(-5deg)}12%{opacity:1}70%{transform:translateY(-4px) scale(1.02)}to{opacity:1;transform:none}}
+.esc-rank.anim{animation:e18cardin .58s 1.64s cubic-bezier(.25,.75,.35,1) both}
+.esc-rank.anim .r18-medal{animation:r18drop .5s 1.7s both}
+@keyframes r18drop{0%{opacity:0;transform:translateY(-14px) scale(.6);animation-timing-function:cubic-bezier(.5,0,.9,.6)}10%{opacity:1}45%{transform:translateY(4px) scale(1.06,.96);animation-timing-function:ease-out}70%{transform:translateY(-2px) scale(.99,1.01)}}
+.esc-rank.anim .r18-medal i{animation:r18glint .7s 2.25s ease-in-out both}
+@keyframes r18glint{from{transform:translateX(0) skewX(-16deg)}}
+.esc-rank.anim .r18-rk{animation:r18pop .4s 2s cubic-bezier(.3,1.6,.5,1) both}
+.esc-rank.anim .on svg+svg{animation:r18star .34s cubic-bezier(.3,1.7,.5,1) both;animation-delay:inherit}
+@keyframes r18star{from{opacity:0;transform:scale(0) rotate(-40deg)}55%{opacity:1}}
+.esc-rank.anim .on::after{content:"";position:absolute;inset:-35%;background:linear-gradient(#fff0,#fff,#fff0) 50%/2px 100% no-repeat,linear-gradient(90deg,#fff0,#fff,#fff0) 50%/100% 2px no-repeat;opacity:0;animation:r18spark .42s ease-out both;animation-delay:inherit}
+@keyframes r18spark{0%{transform:scale(.2) rotate(-30deg)}40%{opacity:1;transform:none}to{transform:scale(1.2) rotate(30deg)}}
+.r18-open.done *{animation:none!important}.r18-open.done .r18-lock,.r18-open.done .r18-fx{display:none}
+.r18-hero .esc-won{font:800 clamp(30px,4.6vw,50px)/1.05 var(--display);font-stretch:115%;text-transform:none;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){.r18-open,.r18-open *,.esc-rank.anim,.esc-rank.anim *,.esc-star-got,.r18-ok,.r18-ring{animation:none!important}.r18-lock,.r18-fx,.esc-readbar{display:none}}
 .p-rooms li.p-after .p-rn{background:var(--sun);color:var(--sun-ink)}
 </style>
 <script src="../config.js"></script>
@@ -875,7 +920,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     accRankKicker: 'Escape 18 · slot gekraakt', accRankH: 'Rang', accRank: { goud: 'Goud', zilver: 'Zilver', brons: 'Brons' },
     accRankLine: (a, b) => `${a} van ${b} in één keer goed`, accRankLineStop: (a, b) => `${a} van ${b} gemaakte vragen in één keer goed`,
     accRankKey: (g, z) => `Goud vanaf ${g} sterren, zilver vanaf ${z}, anders brons.`,
-    accOpenLead: 'Laat jullie kaart zien aan je docent. Daarna doen jullie de eindcheck.',
+    accOpenLead: 'Laat jullie kaart zien aan je docent. Daarna doen jullie de eindcheck.', accRankSay: (k, a, b) => `Jullie rang is ${k}, met ${a} van ${b} vragen in één keer goed.`,
     accStuck: s => ['Wijs op de knop Hint bij de vraag. Een hint kost de ster van die vraag.', `Fout? Het tweetal krijgt een tip en leest eerst ${s} seconden. Daarna kiest het opnieuw. Toon waar het staat wijst de plek aan en telt als hint.`, 'Weer fout? Dan leest het tweetal eerst de plek waar het staat. Na 8 seconden kan het het goede antwoord zien, met uitleg.', 'Zet de antwoorden niet op het bord. Ze staan op uw geprinte antwoordblad.'],
     accProjAfter: 'Eindcheck, daarna Snel klaar?', accProjNote: m => `Richttijd: ${m} minuten per kamer. Daarna de eindcheck en de vraag Snel klaar? op het eindscherm. De klastimer loopt door. Met Esc gaat u terug naar het docentenscherm.`,
     keyGate: 'Dit is voor de docent. Laat dit niet aan leerlingen zien.', keyGateBtn: 'Ik ben de docent: toon de antwoorden', keyGateLabel: 'Alleen voor de docent',
@@ -1076,7 +1121,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     accRankKicker: 'Escape 18 · lock cracked', accRankH: 'Rank', accRank: { goud: 'Gold', zilver: 'Silver', brons: 'Bronze' },
     accRankLine: (a, b) => `${a} of ${b} right first time`, accRankLineStop: (a, b) => `${a} of ${b} questions done right first time`,
     accRankKey: (g, z) => `Gold from ${g} stars, silver from ${z}, else bronze.`,
-    accOpenLead: 'Show your card to your teacher. Then you do the end check.',
+    accOpenLead: 'Show your card to your teacher. Then you do the end check.', accRankSay: (k, a, b) => `Your rank is ${k}, with ${a} of ${b} questions right first time.`,
     accStuck: s => ['Point to the Hint button at the question. A hint costs the star of that question.', `Wrong? The pair gets a tip and reads for ${s} seconds first. Then it chooses again. Show where it is points to the spot and counts as a hint.`, 'Wrong again? Then the pair first reads the spot; after 8 seconds it can see the right answer, with an explanation.', 'Do not put the answers on the board. They are on your printed answer sheet.'],
     accProjAfter: 'End check, then Done early?', accProjNote: m => `Guide time: ${m} minutes per room. Then the end check and the question Done early? on the end screen. The class timer keeps running. Esc takes you back to the teacher screen.`,
     keyGate: 'This is for the teacher. Do not show it to pupils.', keyGateBtn: 'I am the teacher: show the answers', keyGateLabel: 'For the teacher only',
@@ -1472,7 +1517,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const ACC = RAW.accuracy && typeof RAW.accuracy === 'object' ? RAW.accuracy : null;
   const READ_S = ACC && ACC.readSec > 0 ? ACC.readSec : 10;
   const READ_MS = (typeof window.E18_READ_MS === 'number' && window.E18_READ_MS >= 0) ? window.E18_READ_MS : READ_S * 1000;
-  const OPEN_MS_ACC = (typeof window.E18_OPEN_MS === 'number' && window.E18_OPEN_MS >= 0) ? window.E18_OPEN_MS : 2500;
+  const OPEN_MS_ACC = (typeof window.E18_OPEN_MS === 'number' && window.E18_OPEN_MS >= 0) ? window.E18_OPEN_MS : null; // null: as long as the scene
   const GUIDE = Number(RAW.guideMin) > 0 ? Number(RAW.guideMin) : 0;
   const params = new URLSearchParams(location.search);
   const urlCode = (params.get('klas') || '').trim().toUpperCase();
@@ -1758,7 +1803,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), R = room(), n = L.rooms.length, atLock = S.view === 'lock';
     const hideD = r.lockTries < 3; // E18-P1 (R5 1a): a tick per room, no digits in the bar until three wrong codes; the pair writes the digits down
     const slots = L.rooms.map((x, i) => `<li class="${r.digits[i] != null ? 'set' : ''}">${r.digits[i] != null ? (hideD ? `<span class="sr">${t('gotDigit')}</span><span aria-hidden="true">✓</span>` : esc(r.digits[i])) : `<span class="sr">${t('notYet')}</span>?`}</li>`).join('');
-    const stars = ACC ? `<p class="esc-stars" id="hudstars"><span aria-hidden="true"><b>★ ${esc(t('accOf', r.first, r.done))}</b><small>${t('accStarsSub')}</small></span><span class="sr">${esc(t('accStarsSr', r.first, r.done))}</span></p>` : '';
+    const stars = ACC ? `<p class="esc-stars" id="hudstars"><span aria-hidden="true"><b>${starTxt} <span class="r18-hn">${esc(t('accOf', r.first, r.done))}</span></b><small>${t('accStarsSub')}</small></span><span class="sr">${esc(t('accStarsSr', r.first, r.done))}</span></p>` : '';
     return `<header class="esc-hud${ACC ? ' acc' : ''}"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? ' · ' + esc(R.where) : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>${stars}
       <ol class="esc-slots" aria-label="${t('digitsLabel')}">${slots}</ol></header>${r.timeUp && S.view !== 'stop' ? timeUpHtml() : ''}`;
   }
@@ -1767,12 +1812,24 @@ window.E18_LESSON=@@E18_LESSON@@;
     return p >= (ACC.gold || 0.9) - 1e-9 ? 'goud' : p >= (ACC.silver || 0.75) - 1e-9 ? 'zilver' : 'brons'; };
   const rankMin = f => Math.ceil(f * nQ() - 1e-9);
   // The rank card (B1, B10): lesson title, rank and stars. Made to be shown or photographed: no names, no class code, no school and never the lock code.
+  // fx (18 Dec 2026): an SVG medal, coloured per rank by CSS variables.
+  const STAR = 'M12 2.4l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.1l-5.8 3.15 1.2-6.5-4.8-4.55 6.55-.85z', starSvg = `<svg viewBox="0 0 24 24"><path d="${STAR}"/></svg>`, starTxt = `<span class="r18-st"><i>★</i>${starSvg}</span>`;
+  function medalSvg() {
+    const P = (a, d, s = -1) => (60 + s * d * Math.sin(a / 57.3)).toFixed(1) + ' ' + (92 + d * Math.cos(a / 57.3)).toFixed(1), st = 'M' + Array.from({ length: 10 }, (_, i) => P(180 + 36 * i, i % 2 ? 7.4 : 17.5, 1)).join('L') + 'Z';
+    let lv = '<circle class="rg" cx="60" cy="92" r="38.5"/>';
+    for (const s of [-1, 1]) { lv += `<path class="rg" d="M${P(24, 33, s)}A33 33 0 0 ${s < 0 ? 1 : 0} ${P(140, 33, s)}"/>`;
+      for (let k = 0; k < 6; k++) { const a = 28 + 21 * k, l = k % 2 ? 38 : -38; lv += `<path class="lf" transform="translate(${P(a, 33, s)})rotate(${s < 0 ? a - 180 + l : -a - l})" d="M0 0c2.4-2.3 5.9-2.3 8.4 0-2.5 2.3-6 2.3-8.4 0z"/>`; } }
+    return `<svg viewBox="0 0 120 150"><linearGradient id="r18a" x2="1" y2="1"><stop class="m1"/><stop class="m2" offset=".4"/><stop class="m4" offset="1"/></linearGradient><linearGradient id="r18b" x2="1" y2="1"><stop class="m4"/><stop class="m2" offset="1"/></linearGradient>`
+      + `<radialGradient id="r18c" cx=".36" cy=".3" r=".85"><stop class="m1"/><stop class="m2" offset=".45"/><stop class="m3" offset="1"/></radialGradient><linearGradient id="r18d" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop stop-color="#fff" offset=".55"/></linearGradient><mask id="r18e"><path d="M0 0h120v80H0z" fill="url(#r18d)"/></mask>`
+      + `<g mask="url(#r18e)"><path d="M94 0H68L46 52l22 8z" fill="#02524e"/><path d="M84 0h-7L56 50l6 3z" fill="#d99a26"/><path d="M26 0h26l22 52-22 8z" fill="#036b66"/><path d="M36 0h7l21 50-6 3z" fill="#f2b43c"/></g><rect x="52" y="34" width="16" height="9" rx="3" fill="url(#r18a)"/>`
+      + `<g transform="translate(60 92)"><circle r="52" fill="url(#r18a)"/><circle r="45" fill="url(#r18b)"/><circle r="41.5" fill="url(#r18c)"/></g>${lv}<path class="st" transform="translate(1.2 1.8)" d="${st}"/><path class="sh" transform="translate(-.9 -1.1)" d="${st}"/><path fill="url(#r18a)" d="${st}"/></svg>`;
+  }
   function rankCard(r, anim) {
     const rk = rankOf(r.first, r.done); if (!rk) return '';
-    const stars = Array.from({ length: r.done }, (_, i) => `<span class="${i < r.first ? 'on' : 'off'}">${i < r.first ? '★' : '☆'}</span>`).join('');
-    return `<section class="esc-rank ${rk}${anim ? ' anim' : ''}" id="rankcard" aria-labelledby="rankh"><p class="esc-rank-top"><span class="mark" aria-hidden="true">18</span>${esc(r.stopped ? 'Escape 18' : t('accRankKicker'))}</p>
-      <h2 class="esc-rank-title" id="rankh">${esc(L.title)}</h2><p class="esc-medal" id="rankname"><span class="sr">${t('accRankH')}: </span>${esc(t('accRank')[rk])}</p>
-      <p class="esc-rank-line" id="rankline">${esc(t(r.stopped ? 'accRankLineStop' : 'accRankLine', r.first, r.done))}</p><p class="esc-rank-stars" aria-hidden="true">${stars}</p>
+    const stars = Array.from({ length: r.done }, (_, i) => i < r.first ? `<i class="on">${starSvg + starSvg}</i>` : `<i>${starSvg}</i>`).join('');
+    return `<section class="esc-rank r18-${rk}${anim ? ' anim' : ''}" id="rankcard" aria-labelledby="rankh"><p class="esc-rank-top"><span class="mark" aria-hidden="true">18</span>${esc(r.stopped ? 'Escape 18' : t('accRankKicker'))}</p>
+      <h2 class="esc-rank-title" id="rankh">${esc(L.title)}</h2><div class="r18-award" aria-hidden="true"><i class="r18-rays"></i><div class="r18-medal">${medalSvg()}<b><i></i></b></div></div><p class="r18-rk" id="rankname"><span class="sr">${t('accRankH')}: </span>${esc(t('accRank')[rk])}</p>
+      <p class="esc-rank-line" id="rankline"><span class="r18-cnt" aria-hidden="true"></span><span class="r18-n">${r.first}</span>${esc(t(r.stopped ? 'accRankLineStop' : 'accRankLine', r.first, r.done).slice(String(r.first).length))}</p><p class="esc-rank-stars" aria-hidden="true">${stars}</p>
       ${r.stopped ? '' : `<p class="esc-rank-key">${esc(t('accRankKey', rankMin(ACC.gold || 0.9), rankMin(ACC.silver || 0.75)))}</p>`}</section>`;
   }
   const timeUpHtml = () => `<div class="esc-timeup" role="status" id="timeup"><p><b>${t('timeUp')}</b> ${t('timeUpText')}</p><button class="btn" data-act="we-stop">${t('weStop')}</button></div>`;
@@ -1832,25 +1889,26 @@ window.E18_LESSON=@@E18_LESSON@@;
   let gateT = 0;
   // v1.1 (B3): after a wrong answer (state retry) the answers stay locked for READ_MS; the same lock as the gate (aria-disabled), opened in place by
   // readOpen(), so focus and scroll stay. The status line is a polite live region: "Lees eerst de regel ...", then "Kies nu opnieuw."
-  let readT = 0;
+  let readT = 0, readIv = 0;
   const readReady = q => !ACC || !q || q.state !== 'retry' || now() - (q.readAt || 0) >= READ_MS;
   const hintOf = q => ACC ? !!(q.hint || q.spot) : q.hint; // B2: "Toon waar het staat" after a wrong answer counts as a hint in the answer event
   const accNudge = (Q, q, point, showBtn) => { const ready = readReady(q);
     return `<div class="esc-nudge" id="nudge" tabindex="-1" data-read="${ready ? 'ok' : 'wait'}"><p><b>${t('notGood')}</b> ${esc(Q.retry)}</p>`
-      + `<p class="esc-readwait" id="readwait" role="status" aria-live="polite">${ready ? t('accReadGo') : esc(t('accRead', READ_S))}</p>${ready ? '' : '<div class="esc-readbar" aria-hidden="true"><i></i></div>'}`
+      + `<div class="r18-read${ready ? ' ok' : ''}"><span class="r18-ring" aria-hidden="true">${ready ? '' : '<span class="esc-readbar"><i></i><i></i></span><b id="readsec"></b>'}</span><p class="esc-readwait" id="readwait" role="status" aria-live="polite">${ready ? t('accReadGo') : esc(t('accRead', READ_S))}</p></div>`
       + (point ? `<div class="row esc-spotrow"><button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>${q.spot ? '' : `<small>${t('accSpotCost')}</small>`}</div>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : '') + '</div>'; };
   function readOpen() {
     const n = document.getElementById('nudge'); if (n) n.dataset.read = 'ok';
     const w = document.getElementById('readwait'); if (w) w.textContent = t('accReadGo');
-    app.querySelectorAll('.esc-readbar').forEach(x => x.remove());
+    clearInterval(readIv); app.querySelectorAll('.esc-readbar, #readsec').forEach(x => x.remove()); const rd = app.querySelector('.r18-read'); if (rd) rd.classList.add('ok');
     app.querySelectorAll('.esc-cards [aria-disabled="true"]').forEach(x => x.removeAttribute('aria-disabled'));
     app.querySelectorAll('[data-act="multi-ok"], #num').forEach(x => { x.disabled = false; });
   }
   function readTick() {
-    clearTimeout(readT); const q = S.run && S.run.q; if (!ACC || S.view !== 'q' || !q || q.state !== 'retry') return;
+    clearTimeout(readT); clearInterval(readIv); const q = S.run && S.run.q; if (!ACC || S.view !== 'q' || !q || q.state !== 'retry') return;
     if (q.readAt > now()) q.readAt = now();
-    const bar = app.querySelector('.esc-readbar i'); if (bar) { bar.style.animationDuration = READ_MS + 'ms'; bar.style.animationDelay = -(now() - (q.readAt || 0)) + 'ms'; } // CSSOM, allowed by the CSP
+    const bar = app.querySelector('.esc-readbar'); if (bar) { bar.style.setProperty('--rd', READ_MS + 'ms'); bar.style.setProperty('--rdl', (q.readAt || 0) - now() + 'ms'); } // CSSOM, allowed by the CSP
     if (readReady(q)) return;
+    const sec = () => { const e = $('readsec'); if (e) e.textContent = Math.max(1, Math.ceil((READ_MS - now() + q.readAt) / 1000)); }; sec(); readIv = setInterval(sec, 200);
     readT = setTimeout(() => { if (S.view === 'q' && S.run && S.run.q === q && q.state === 'retry' && readReady(q)) readOpen(); }, Math.max(0, READ_MS - (now() - q.readAt)) + 30);
   }
   const gateReady = q => (q.spotSeen || q.noSpot) && now() - (q.gateAt || 0) >= GATE_MS;
@@ -1878,7 +1936,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const jump = P.n ? `<div class="esc-jump"><button class="btn ghost small" data-act="to-docs" id="todocs">${t('toDocs', P.n)}</button></div>` : '';
     let b = '';
     if (q.state === 'done') {
-      b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>${ACC && q.right && q.tries === 1 && !q.hint ? `<p class="esc-star-got" id="stargot"><span aria-hidden="true">★</span> ${t('accStarGot')}</p>` : ''}
+      b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${ACC && q.right && (q.tries > 1 || q.hint) ? '<svg class="r18-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.6 3.6 7.2-7.4"/></svg>' : ''}${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>${ACC && q.right && q.tries === 1 && !q.hint ? `<p class="esc-star-got" id="stargot">${starTxt} ${t('accStarGot')}</p>` : ''}
         ${q.right ? '' : `<p class="esc-right"><b>${ansHtml(Q, Q.correct)}</b></p>`}<p class="esc-explain">${esc(Q.explain)}</p>${srcLine(Q)}
         <div class="row"><button class="btn esc-go" data-act="next-q">${last ? t('toDigit') : t('nextQ')}</button></div></section>`;
     } else {
@@ -1971,16 +2029,63 @@ window.E18_LESSON=@@E18_LESSON@@;
   let openTimer = 0;
   function viewOpen() {
     const code = lockCode();
-    // v1.1 (B10): a short moment with the rank card first; the button comes after OPEN_MS_ACC (openTick). The lock code is not on this screen.
-    if (ACC) return `<header class="top">${brand()}</header><section class="esc-win esc-opened esc-accopen"><h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1>${rankCard(run(), true)}
-      <p class="lead">${t('accOpenLead')}</p><div class="row" aria-live="polite"><button class="btn esc-go big" data-act="open-next" id="opennext" ${now() - (run().openAt || 0) >= OPEN_MS_ACC ? '' : 'hidden'}>${t('pStopSkip')}</button></div></section>`;
+    // v1.1 (B10): the rank card, the button after the scene (fx). The wheels hold 0 to 9, never the code as text; the lock goes, so the end shows no code.
+    if (ACC) { const r = run(), rk = rankOf(r.first, r.done) || 'brons', play = !RM() && fxFor !== r.openAt && now() - (r.openAt || 0) < 600;
+      const lock = play && /^\d{1,6}$/.test(code) ? `<div class="r18-lock" aria-hidden="true"><svg class="r18-shk" viewBox="0 0 200 240" fill="none"><path d="M56 122V76a44 44 0 0 1 88 0v46" stroke="#8e9ca2" stroke-width="21"/><path d="M50 118V76a50 50 0 0 1 50-50" stroke="#fff8" stroke-width="4"/></svg><div class="r18-dial">${'<i><b>012345678901234567890123456789</b></i>'.repeat(code.length)}</div></div>` : '';
+      return `<header class="top">${brand()}</header><section class="esc-win esc-opened esc-accopen r18-open ${play ? 'play' : 'done'}" id="r18scene"><div class="r18-vault r18-${rk}"><i class="r18-glow"></i>
+        <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div><p class="lead">${t('accOpenLead')}</p>
+        <div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${t('pStopSkip')}</button></div><p class="sr" role="status" id="rankann"></p></div></section>`; }
     return `<header class="top">${brand()}</header><section class="esc-win esc-opened"><div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>
       <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><p class="lead">${t('openLead')}</p><div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext">${t('pStopSkip')}</button></div></section>`;
   }
   function openTick() {
-    if (!ACC || S.view !== 'open' || !S.run) return; const b = document.getElementById('opennext'); if (!b || !b.hidden) return;
-    clearTimeout(openTimer); openTimer = setTimeout(() => { const x = document.getElementById('opennext'); if (S.view === 'open' && x) x.hidden = false; }, Math.max(0, OPEN_MS_ACC - (now() - (S.run.openAt || 0))));
+    if (S.view !== 'open') return fxStop(); if (!ACC || !S.run) return; const r = S.run, b = $('opennext'); sceneStart();
+    clearTimeout(annT); annT = setTimeout(() => { const a = $('rankann'), k = rankOf(r.first, r.done); if (a && k) a.textContent = t('accRankSay', t('accRank')[k].toLowerCase(), r.first, r.done); }, RM() ? 400 : 1300);
+    if (b && b.hidden) { clearTimeout(openTimer); openTimer = setTimeout(openShow, Math.max(0, openMs() - (now() - (r.openAt || 0)))); }
   }
+  function openShow() { const x = $('opennext'); if (S.view !== 'open' || !x || !x.hidden) return; x.hidden = false; x.focus({ preventScroll: true }); if (x.getBoundingClientRect().bottom > innerHeight) x.scrollIntoView({ block: 'nearest' }); }
+  // fx: only transform and opacity move, nothing loops; with prefers-reduced-motion nothing moves.
+  const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), SCENE_MS = 3450, openMs = () => OPEN_MS_ACC != null ? OPEN_MS_ACC : RM() ? 1500 : SCENE_MS, $ = id => document.getElementById(id);
+  let fx = null, fxFor = 0, annT = 0;
+  function fxStop() { if (fx) { cancelAnimationFrame(fx.raf); fx.t.forEach(clearTimeout); ['pointerdown', 'keydown'].forEach(e => document.removeEventListener(e, fx.skip)); fx = null; } }
+  // The scene (timeline in the CSS); the stars count on their animationstart. A tap, Enter, Space or Esc shows the end state.
+  function sceneStart() {
+    const sc = $('r18scene'); if (!sc || !sc.classList.contains('play')) return fxStop(); if (sc.dataset.on) return; sc.dataset.on = 1; fxStop();
+    const f = fx = { t: [] }, r = run(), code = lockCode(), cnt = sc.querySelector('.r18-cnt'); let n = 0;
+    sc.querySelectorAll('.r18-dial i').forEach((w, i) => { const k = 20 + +code[i], d = 520 + 90 * i, s = 150 + 60 * i; w.style.setProperty('--wl', s + d - 60 + 'ms');
+      w.firstChild.animate([{ transform: `translateY(${-1.6875 * (k - 8 - 2 * i)}em)` }, { transform: `translateY(${-1.6875 * k}em)` }], { duration: d, delay: s, easing: 'cubic-bezier(.2,.75,.3,1.06)', fill: 'both' }); });
+    sc.querySelectorAll('.esc-rank-stars .on').forEach((x, i) => { x.style.animationDelay = 2280 + 58 * i + 'ms'; });
+    sc.addEventListener('animationstart', e => { if (e.animationName === 'r18star' && cnt) cnt.style.setProperty('--n', ++n); });
+    burst(sc); f.t.push(setTimeout(() => { fxStop(); fxFor = r.openAt; sc.querySelectorAll('.r18-lock, .r18-fx').forEach(x => x.remove()); }, SCENE_MS));
+    f.skip = e => { if (fx !== f || (e.key && !['Enter', ' ', 'Escape'].includes(e.key)) || (e.target.closest && e.target.closest('#opennext'))) return; e.preventDefault(); sceneDone(); }; // no mousedown: the focus stays on the button
+    ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, f.skip));
+  }
+  function sceneDone() { // the end state at once
+    const sc = $('r18scene'), c = $('rankcard'); fxStop(); if (S.run) fxFor = S.run.openAt; if (!sc || !sc.classList.contains('play')) return;
+    sc.classList.replace('play', 'done'); sc.querySelectorAll('.r18-lock, .r18-fx').forEach(x => x.remove()); if (c) c.classList.remove('anim'); clearTimeout(openTimer); openShow();
+  }
+  // The burst: 20 pieces in the colours of the rank, each one compositor animation, over in 1.5 s.
+  function burst(sc) {
+    const b = sc.querySelector('.r18-fx'), cs = getComputedStyle(sc.firstChild), R = Math.random, C = ['--m1', '--m2', '--m4'].map(k => cs.getPropertyValue(k).trim()).concat('#fff'); if (!b) return;
+    for (let i = 0; i < 20; i++) { const e = document.createElement('i'), a = R() * 7, v = 110 + R() * 230, x = Math.cos(a) * v, y = Math.sin(a) * v * .8 - 70, s = 6 + R() * 7;
+      e.style.background = C[i % 4]; e.style.width = s + 'px'; e.style.height = s * 1.6 + 'px'; b.appendChild(e);
+      e.animate([{ transform: 'none', easing: 'cubic-bezier(.1,.8,.3,1)' }, { transform: `translate(${x}px,${y}px) rotate(${R() * 360}deg)`, opacity: 1, offset: .35, easing: 'cubic-bezier(.5,0,1,1)' }, { transform: `translate(${x * 1.3}px,${y + 240}px) rotate(${R() * 900}deg)`, opacity: 0 }], { duration: 800 + R() * 400, delay: 1150, fill: 'both' }); }
+  }
+  // A star flies from the pill to the counter in the bar (docked at the top while the bar is out of view), which pops and counts up.
+  function starFly() {
+    const r = run(), hs = $('hudstars'), src = document.querySelector('#stargot .r18-st'); if (!hs || !src) return;
+    const hn = hs.querySelector('.r18-hn'), sb = src.getBoundingClientRect(), hb = hs.getBoundingClientRect(), out = hb.bottom < 6 || hb.top > innerHeight, fly = document.createElement('div'), o = { duration: 640, delay: 220, fill: 'both' }, up = [{ transform: 'translateY(-160%)' }, { transform: 'none' }];
+    hn.textContent = t('accOf', r.first - 1, r.done); if (out) { hs.classList.add('r18-mini'); hs.animate(up, 300); }
+    const ti = hs.querySelector('.r18-st').getBoundingClientRect(), x = sb.left + sb.width / 2, y = sb.top + sb.height / 2;
+    fly.className = 'r18-fly'; fly.innerHTML = '<i>' + starSvg + '</i>'; fly.style.left = x + 'px'; fly.style.top = y + 'px'; document.body.appendChild(fly);
+    fly.animate([{ transform: 'none' }, { transform: `translateX(${ti.left + ti.width / 2 - x}px)` }], Object.assign({ easing: 'cubic-bezier(.5,0,.7,1)' }, o));
+    fly.firstChild.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: `translateY(${(ti.top + ti.height / 2 - y) * .55}px) scale(1.5) rotate(110deg)`, opacity: 1, offset: .45 }, { transform: `translateY(${ti.top + ti.height / 2 - y}px) scale(.8) rotate(216deg)`, opacity: 1 }], Object.assign({ easing: 'cubic-bezier(.3,.5,.5,1)' }, o)).finished.then(() => {
+      fly.remove(); hn.textContent = t('accOf', r.first, r.done); hs.classList.remove('r18-pop'); void hs.offsetWidth; hs.classList.add('r18-pop');
+      if (out) hs.animate(up.slice().reverse(), { duration: 280, delay: 1000 }).finished.then(() => hs.classList.remove('r18-mini'));
+    }, () => fly.remove());
+  }
+  // A wrong answer: a short shake, no red flash.
+  function shake(Q, v) { const el = Q.type === 'single' ? app.querySelector(`[data-act="pick"][data-v="${CSS.escape(String(v))}"]`) : app.querySelector(Q.type === 'multi' ? '.esc-cards' : '.esc-numrow'); if (el) el.animate([0, -7, 6, -4, 2, 0].map(x => ({ transform: `translateX(${x}px)` })), 280); }
   function openNext() { clearTimeout(openTimer); openTimer = 0; const r = run(); if (S.view !== 'open' || !r) return; S.view = 'check'; S.phase = 'end'; r.chkDraft = {}; render(); }
   function viewWin() {
     const r = run(), code = lockCode(), A = r.chk.start, Z = r.chk.end;
@@ -2012,8 +2117,9 @@ window.E18_LESSON=@@E18_LESSON@@;
           <div class="row"><button class="btn" data-act="send-pfb" ${r.fb.fun && r.fb.learned ? '' : 'disabled'}>${t('send')}</button></div><p class="note">${t('pfbNote')}</p></section>`;
     }
     const skipped = r.stopped === 'skip';
-    return `<header class="top">${brand()}</header><section class="esc-win">${skipped || ACC ? '' : `<div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>`}
-      <h1 class="esc-won" tabindex="-1">${skipped ? t('roomsDone', L.rooms.filter((x, i) => r.digits[i] != null).length, L.rooms.length) : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}${ACC ? rankCard(r, false) : ''}
+    const head = `<h1 class="esc-won" tabindex="-1">${skipped ? t('roomsDone', L.rooms.filter((x, i) => r.digits[i] != null).length, L.rooms.length) : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}`, rk = ACC && rankOf(r.first, r.done);
+    return `<header class="top">${brand()}</header><section class="esc-win">${ACC ? `<div class="r18-vault r18-hero r18-${rk || 'goud'}">${rk ? '<i class="r18-glow"></i>' : ''}${head}${rankCard(r, false)}</div>`
+      : (skipped ? '' : `<div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>`) + head}
       <dl class="esc-stats"><div><dt>${t('statHints')}</dt><dd>${r.hints}</dd></div><div><dt>${t('statFirst')} <small class="esc-stat-n">(${t('statFirstNote')})</small></dt><dd id="statfirst">${r.stopped ? t('statFirstOf', r.first, r.done) : r.first + '/' + nQ()}</dd></div></dl>
       ${chk}${strook}${talk}${L.fast && L.fast.q ? `<section class="card esc-wide esc-quick" id="quick"><h2 class="h3">${t('quickH')}</h2><p>${esc(L.fast.q)}</p><p class="note">${t('quickNote')}</p></section>` : ''}${take}${plan}${slipCard(r)}${fb}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}</section>`;
   }
@@ -2547,7 +2653,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const html = v === 'start' ? viewStart() : v === 'check' ? viewCheck(S.phase) : v === 'intro' ? viewRoomIntro() : v === 'q' ? viewQuestion()
       : v === 'clue' ? viewClue() : v === 'lock' ? viewLock() : v === 'open' ? viewOpen() : v === 'stop' ? viewStop() : v === 'win' ? viewWin() : v === 'proj' ? viewProj() : viewTeacher();
     app.innerHTML = (outdated() ? `<p class="banner" role="note" id="outdated">${esc(L.staleText || t('outdated'))}</p>` : '') + html + (ESCAPE_VIEWS.includes(v) && S.run ? stopBar() : '');
-    keepEuro(app); pointCheck(); gateTick(); readTick(); openTick();
+    keepEuro(app); pointCheck(); gateTick(); readTick(); openTick(); if (v !== 'q') document.querySelectorAll('.r18-fly').forEach(x => x.remove());
     document.body.dataset.view = v === 'teacher' ? 'teacher' : v === 'proj' ? 'proj' : 'pupil';
     ss.set('view', v === 'teacher' || v === 'proj' ? v : null); // a teacher reload comes back here (init); any pupil screen clears it
     document.title = (v === 'teacher' || v === 'proj' ? t('teacherTitle') : '') + L.title + ' · Escape 18';
@@ -2609,6 +2715,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (q.state === 'done') { const big = typeof q.first === 'number' && !(Math.abs(q.first) <= 10000000); // privacy item 7: a typed number above 10,000,000 (a phone number?) is never sent
       plog('answer', Object.assign({ room: R.id, q: Q.id }, big ? {} : { choice: q.first }, { first: q.right && q.tries === 1, tries: q.tries, hint: hintOf(q), sec: Math.round((now() - q.t0) / 1000), right: q.right === true })); }
     render(q.state === 'done' ? '#fb' : '#nudge', true); inView(q.state === 'done' ? '#fb' : '#nudge');
+    if (ACC && !RM()) { if (q.state !== 'done') shake(Q, v); else if (q.tries === 1 && !q.hint) requestAnimationFrame(starFly); }
   }
   function reveal() { // E18-GATE: the right answer after the reading time
     const r = run(), q = r.q, Q = ques(), R = room();
