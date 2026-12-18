@@ -12,7 +12,7 @@ DOCKEYS = {'listing': {'facts','kind','lines','note','plain','price','site','tit
 QKEYS = {'id','short','type','docs','prompt','legend','options','correct','pointTo','retry','hint','explain','sources','situ','unit','sourceNone','keepOrder',
          # Route 18 v1.2 (pilotafwijking 4): puzzle forms sort and spot, the task line, the consequence after a wrong answer, chat messages after the
          # right answer, the bonus flag, the layout of a sort puzzle, the document head of a spot puzzle and the readable key for the answer sheet
-         'task','consequence','after','afterLabel','bonus','buckets','items','layout','lines','sheet'}
+         'task','consequence','after','afterLabel','bonus','buckets','items','layout','lines','head','sheet'}
 ORDER_RE = re.compile(r'\b(beide|allebei|geen van|bovenstaande|optie)\b', re.I)
 MONTHS = {'januari':1,'februari':2,'maart':3,'april':4,'mei':5,'juni':6,'juli':7,'augustus':8,'september':9,'oktober':10,'november':11,'december':12}
 WD = ['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag']

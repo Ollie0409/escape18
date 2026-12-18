@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-0tq2FmFOSkg9bPB5gPWssG8yRLCE7ThtW5xE256BMMA=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-Lv5uOnxo7tUwHujiQnSvTpuvWJ5hss+Omrs8PrBDfec=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -797,7 +797,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.r18-open,.r18-open *,.esc-rank.anim,.esc-rank.anim *,.esc-star-got,.r18-ok,.r18-ring{animation:none!important}.r18-lock,.r18-fx,.esc-readbar{display:none}}
 .p-rooms li.p-after .p-rn{background:var(--sun);color:var(--sun-ink)}
 
-/* Route 18 v1.2 "Het kantoor van de decaan" (pilotafwijking 4), only with the lesson field prologue. No :has(), no container queries. */
+/* Route 18 v1.2 "Het kantoor van de decaan" (pilotafwijking 4), only with the lesson field prologue. No has-selector, no container queries (Chrome 90). */
 .v12-pro{display:flex;flex-direction:column;gap:12px;max-width:760px}.v12-pro h1{margin:0;font:800 clamp(28px,4vw,40px)/1.1 var(--display);font-stretch:112%}
 .v12-pro p{margin:0}.v12-pro dl{display:grid;gap:10px;margin:4px 0 0}.v12-pro dl div{padding:10px 14px;border-radius:12px;background:var(--sunk)}
 .v12-pro dt{font-weight:700}.v12-pro dd{margin:2px 0 0}
@@ -1637,7 +1637,8 @@ window.E18_LESSON=@@E18_LESSON@@;
       'Sorteren: laat de lezer per regel hardop zeggen welk vak het wordt en waarom.', 'Fouten aantikken: het aantal fouten staat in de opdracht. Laat het tweetal elke regel naast de regels of het document leggen.',
       'Weer fout? Dan leest het tweetal eerst de plek waar het staat. Na 8 seconden kan het het goede antwoord zien, met uitleg.', 'Zet de antwoorden niet op het bord. Ze staan op uw geprinte antwoordblad.'],
     accProjAfter: 'Archiefkast, eindcheck, daarna Snel klaar?', accProjNote: () => 'Richttijd per zaak, gelijk aan de spelleiderskaart. Om 00:00 gaat elk tweetal via We stoppen naar de eindcheck. Met Esc gaat u terug naar het docentenscherm.',
-    v12Task: 'Jouw opdracht:', v12SortNeed: 'Kies eerst voor elke regel een vak.', v12Of: (a, n) => `${a} van ${n} goed.`, v12Spot: n => `Tik de ${n} fouten aan.`,
+    v12Task: 'Jouw opdracht:', v12SortNeed: 'Kies eerst voor elke regel een vak.', v12Of: (a, n) => `${a} van ${n} goed.`, v12Spot: n => `Tik de ${n} fouten aan.`, v12SpotPaper: n => `Omcirkel de ${n} fouten.`,
+    paperIntro: 'Werk met z\'n tweeën. Lees de documenten, kruis het antwoord aan en schrijf bij elke zaak het cijfer van het briefje op. Je docent heeft de antwoorden.',
     v12SpotN: (a, n) => `${a} aangetikt, er zijn ${n} fouten.`, v12SpotNeed: 'Tik eerst minstens één regel aan.',
     v12SpotTally: (a, n, x) => `Je vond ${a} van de ${n} fouten.` + (x ? ` ${x} ${x === 1 ? 'tik was' : 'tikken waren'} geen fout.` : ''), v12Cons: 'Gevolg:',
     v12Bonus: 'Bonuspuzzel', v12BonusH: 'Bonuspuzzel', v12BonusText: 'Jullie liggen voor op schema. Doe een bonuspuzzel. In één keer goed? Dan een extra ster. Een fout kost jullie niets.',
@@ -2111,7 +2112,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const docHead = D => `<div class="v12-doc-h"><h3>${esc(D.title)}</h3>${D.from ? `<span>${esc(D.from)}</span>` : ''}</div>`;
   // The spot puzzle: the document's lines are toggle buttons (aria-pressed) with their number; the number of errors is always in view.
   function v12Spot(Q, q, lock) {
-    const D = Q.sheet || {}, picked = q.picked || [], n = Q.correct.length;
+    const D = Q.head || {}, picked = q.picked || [], n = Q.correct.length;
     const lines = Q.lines.map(([id, x], i) => `<button class="v12-line" data-act="spot" data-v="${esc(id)}" aria-pressed="${picked.includes(id)}" ${lock ? 'aria-disabled="true"' : ''}><span class="v12-ln">${i + 1}</span><span class="v12-tx">${esc(x)}</span></button>`).join('');
     return `<section class="v12-doc v12-${esc(D.kind || 'doc')}" aria-label="${esc(D.title || Q.prompt)}">${D.title ? docHead(D) : ''}<div class="v12-spot" role="group" aria-label="${esc(Q.prompt)}">${lines}</div>`
       + `<p class="v12-count" id="spotn" role="status">${esc(t('v12SpotN', picked.length, n))}</p></section>${q.spotErr ? `<p class="err" role="alert" id="spoterr">${t('v12SpotNeed')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="spot-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
@@ -2471,7 +2472,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function paper() {
     const q = (Q, i) => `<div class="pq">${Q.situ ? `<p>${esc(Q.situ)}</p>` : ''}<p><b>${V12 && Q.bonus ? t('v12Bonus') + ': ' : (i + 1) + '. '}${esc(Q.prompt)}</b></p>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p>${esc(Q.task)}</p>` : ''}${Q.type === 'sort' ? `<table class="v12-ptab"><thead><tr><th></th>${Q.buckets.map(b => `<th>${esc(b[1])}</th>`).join('')}</tr></thead><tbody>${Q.items.map(([id, x], n) => `<tr><td>${Q.layout === 'kaarten' ? n + 1 + '. ' : ''}${esc(x)}</td>${Q.buckets.map(() => '<td class="c">&#9744;</td>').join('')}</tr>`).join('')}</tbody></table>`
-      : Q.type === 'spot' ? `${Q.sheet && Q.sheet.title ? `<p><b>${esc(Q.sheet.title)}</b></p>` : ''}<ol class="v12-plines">${Q.lines.map(l => `<li>${esc(l[1])}</li>`).join('')}</ol><p>${esc(t('v12Spot', Q.correct.length)).replace('Tik', 'Omcirkel')}</p>`
+      : Q.type === 'spot' ? `${Q.head && Q.head.title ? `<p><b>${esc(Q.head.title)}</b></p>` : ''}<ol class="v12-plines">${Q.lines.map(l => `<li>${esc(l[1])}</li>`).join('')}</ol><p>${esc(t('v12SpotPaper', Q.correct.length))}</p>`
       : Q.type === 'number' ? `<p>${t('paperAnswer')}<span class="box">&nbsp;</span>${Q.unit ? ' ' + esc(Q.unit) : ''}</p>`
       : `<ul class="paper-opts">${Q.options.map(o => `<li>&#9744; ${esc(o[1])}</li>`).join('')}</ul>${Q.type === 'multi' ? `<p>${t('paperMulti')}</p>` : ''}`}</div>`;
     // Start check (form A) on the first page, end check (form B, or the same questions) on the last page.

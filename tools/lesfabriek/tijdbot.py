@@ -67,7 +67,7 @@ def q_shape(Q):
     elif t == 'sort':
         own += nw(*[i[1] for i in Q['items']]) + nw(*[b[1] for b in Q['buckets']]); d = len(Q['items']); k = len(Q['items']) + 1
     elif t == 'spot':
-        own += nw(*[l[1] for l in Q['lines']]) + nw((Q.get('sheet') or {}).get('title')); d = len(Q['lines']); k = len(Q['correct']) + 1
+        own += nw(*[l[1] for l in Q['lines']]) + nw((Q.get('head') or {}).get('title')); d = len(Q['lines']); k = len(Q['correct']) + 1
     return own, d, k
 
 

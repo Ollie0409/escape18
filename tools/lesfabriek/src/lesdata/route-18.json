@@ -477,7 +477,7 @@
      "docs": [],
      "prompt": "Welke berichten in de klassenapp kloppen niet?",
      "task": "In de klassenapp staan 2 fabels. Tik ze aan.",
-     "sheet": {
+     "head": {
       "kind": "app",
       "title": "Groepsapp Klas 5H",
       "from": "doorgestuurd aan mevrouw Bakker"
@@ -521,6 +521,7 @@
      "hint": "Kijk welke diploma's volgens de regels naar het hbo gaan.",
      "explain": "Via een hbo-propedeuse kun je met havo op de universiteit komen. Het hbo staat open voor havo, vwo en mbo 4.",
      "short": "Fabels in de klassenapp",
+     "sheet": "Fout: bericht 2 (havo en dan de uni kan nooit) en bericht 4 (hbo alleen voor havo).",
      "sources": [
       "roDiplomas",
       "skPropedeuse",
@@ -990,7 +991,7 @@
      ],
      "prompt": "Welke regels in Lina's lijst kloppen niet?",
      "task": "In Lina's lijst staan 2 fouten. Tik ze aan.",
-     "sheet": {
+     "head": {
       "kind": "notitie",
       "title": "Notities van Lina",
       "from": "aanmelden, nog doen"
@@ -1032,6 +1033,7 @@
      "hint": "Eén fout gaat over het mbo, één over te laat zijn.",
      "explain": "Software developer is mbo: aanmelden bij de school zelf, uiterlijk 1 april. Te laat betekent: geen recht meer op toelating. Een havodiploma verandert dat niet.",
      "short": "Lina's lijst",
+     "sheet": "Fout: regel 2 (Software developer: bij de school zelf, uiterlijk 1 april) en regel 5 (te laat: geen recht meer op toelating).",
      "sources": [
       "roMboAanmelden",
       "roAanmelden",
@@ -1357,7 +1359,7 @@
      ],
      "prompt": "Welke zinnen op de flyer kloppen niet?",
      "task": "Op de flyer staan 2 fouten. Tik ze aan.",
-     "sheet": {
+     "head": {
       "kind": "flyer",
       "title": "Flyer Hogeschool De Duinen",
       "from": "open dag en meer (verzonnen)"
@@ -1400,6 +1402,7 @@
      "hint": "Kijk op de site van De Duinen: wanneer kun je daar meelopen?",
      "explain": "Meelopen doe je op een meeloopdag, in de echte lessen. Op een open dag kijk je rond bij allerlei opleidingen.",
      "short": "Fouten op de flyer",
+     "sheet": "Fout: zin 2 (meelopen op de open dag) en zin 4 (meelopen alleen op de open dag).",
      "sourceNone": "Dit haal je uit de kieswijzer en de site. Er is geen regel voor nodig."
     }
    ],
