@@ -256,10 +256,6 @@
      "type": "table",
      "title": "Inbox van mevrouw Bakker",
      "from": "Decanaat Zeestad College (verzonnen)",
-     "head": [
-      "Van",
-      "Bericht"
-     ],
      "rows": [
       [
        "m1",
@@ -284,52 +280,38 @@
      "from": "Decanaat (verzonnen voorbeeld)",
      "head": [
       "Opleiding",
-      "Soort",
-      "Waar",
-      "Numerus fixus"
+      "Soort"
      ],
      "rows": [
       [
        "k1",
        "Software developer",
-       "mbo 4",
-       "Golfbreker College",
-       "nee"
+       "mbo 4"
       ],
       [
        "k2",
        "Sport en bewegen",
-       "mbo 4",
-       "Golfbreker College",
-       "nee"
+       "mbo 4"
       ],
       [
        "k3",
        "HBO-ICT",
-       "hbo-bachelor",
-       "Hogeschool De Duinen",
-       "nee"
+       "hbo-bachelor"
       ],
       [
        "k4",
        "Fysiotherapie",
-       "hbo-bachelor",
-       "Hogeschool De Duinen",
-       "ja"
+       "hbo-bachelor"
       ],
       [
        "k5",
        "Informatica",
-       "universiteit (wo-bachelor)",
-       "Universiteit van Zeestad",
-       "nee"
+       "universiteit (wo-bachelor)"
       ],
       [
        "k6",
        "Bewegingswetenschappen",
-       "universiteit (wo-bachelor)",
-       "Universiteit van Zeestad",
-       "nee"
+       "universiteit (wo-bachelor)"
       ]
      ],
      "note": "Op deze kaart stelt geen opleiding extra eisen, zoals een profiel. In het echt kan dat wel: kijk op de pagina van de opleiding. De volgorde zegt niets over goed of beter.",
@@ -1558,7 +1540,7 @@
    "één papiertje \"Mijn volgende stap\" per leerling, vooraf geprint",
    "de spelleiderskaart (één A4)"
   ],
-  "tip": "Elke zaak heeft twee puzzels in verschillende vormen: sorteren, fouten aantikken, een keuze met voorwaarden of een antwoord in een chat. Na een fout ziet het tweetal hoeveel er goed was, een tip en een gevolg in het verhaal, en leest het eerst 10 seconden. Na twee fouten ziet het het goede antwoord. Elke puzzel die in één keer goed is, zonder hint, geeft een ster. Een tweetal dat voorligt op de richttijd krijgt een bonuspuzzel voor een extra ster. Bij de open kast krijgt het tweetal een rang: brons, zilver of goud. Zeg tegen de klas: overleg eerst, dan pas tikken.",
+  "tip": "Elke zaak heeft twee puzzels in verschillende vormen: sorteren, fouten aantikken, een keuze met voorwaarden of een antwoord in een chat. Na een fout ziet het tweetal hoeveel er goed was, een tip en een gevolg in het verhaal, en leest het eerst 10 seconden. Na twee fouten ziet het het goede antwoord. Elke puzzel die in één keer goed is, zonder hint, geeft een ster. Een tweetal dat voorligt op de richttijd krijgt een bonuspuzzel; die kan de rang alleen hoger maken. Bij de open kast krijgt het tweetal een rang: brons, zilver of goud. Zeg tegen de klas: overleg eerst, dan pas tikken.",
   "care": [
    "Laat de leerlingen hun papiertje niet inleveren. Het is van hen. Wilt u het in het LOB-dossier? Vraag de leerling het zelf te laten zien of te fotograferen. Stel het niet verplicht.",
    "Zeg niet welke route beter is. Vraag wat bij de leerling past: hoe wil je leren, en wat wil je later doen? In zaak 2 stoppen oud-leerlingen met hun opleiding. Zeg erbij dat twijfelen bij elke route kan.",
@@ -1887,7 +1869,7 @@
   13,
   17
  ],
- "bonusLeadSec": 60,
+ "bonusLeadSec": 30,
  "prologue": {
   "kicker": "Route 18 · versie 1.2",
   "title": "Het kantoor van de decaan",
@@ -1907,7 +1889,7 @@
    ],
    [
     "Spel",
-    "Elke puzzel die je in één keer goed hebt, zonder hint, geeft een ster. Goud vanaf 6 sterren. Liggen jullie voor op schema? Dan krijg je een bonuspuzzel voor een extra ster."
+    "Elke puzzel die je in één keer goed hebt, zonder hint, geeft een ster. Goud vanaf 6 sterren van de 8 puzzels. Liggen jullie voor op schema? Dan krijg je een bonuspuzzel. Die kan je rang alleen hoger maken."
    ]
   ],
   "button": "Open zaak 1"
@@ -1964,7 +1946,7 @@
   {
    "v": "1.2",
    "date": "2026-12-18",
-   "text": "Het kantoor van de decaan (pilotafwijking 4): vier zaken met puzzels in vier vormen (sorteren, fouten aantikken, een keuze met voorwaarden, een antwoord in een chat), een proloog, een briefje met een cijfer per zaak en een archiefkast. Na een fout zie je hoeveel er goed was. Snelle tweetallen krijgen bonuspuzzels. Goud vanaf 6 sterren, zilver vanaf 4. Start- en eindcheck en slotcode 4379 zijn niet veranderd."
+   "text": "Het kantoor van de decaan (pilotafwijking 4): vier zaken met puzzels in vier vormen (sorteren, fouten aantikken, een keuze met voorwaarden, een antwoord in een chat), een proloog, een briefje met een cijfer per zaak en een archiefkast. Na een fout zie je hoeveel er goed was. Snelle tweetallen krijgen bonuspuzzels, die de rang alleen hoger kunnen maken. Goud vanaf 6 van de 8 puzzels in één keer goed, zilver vanaf 4. Start- en eindcheck en slotcode 4379 zijn niet veranderd."
   }
  ]
 }

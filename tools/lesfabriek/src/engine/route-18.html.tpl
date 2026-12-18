@@ -1625,14 +1625,14 @@ window.E18_LESSON=@@E18_LESSON@@;
     perRoomH: 'Per zaak: kern en antwoorden', recapH: 'Kijk terug: de puzzels van deze zaak', resFewRoom: 'Minder dan 3 tweetallen begonnen aan deze zaak.',
     projRoomsH: 'Zaken met richttijd', paperKeyH: 'Antwoorden per zaak', statFirstOf: (a, b) => `${a} van ${b} gemaakte puzzels`, paperDigit: () => 'Briefje van deze zaak',
     stopNotAll: 'De kast gaat pas open als jullie alle zaken gesloten hebben. Tik hieronder op de knop om verder te gaan.',
-    accRules: s => ['Speel met z\'n tweeën op één scherm. Overleg bij elke puzzel.', `In één keer goed, zonder hint? Dan krijg je een ster. Goud vanaf ${v12Gold()} sterren, zilver vanaf ${v12Silver()}.`,
-      `Fout? Je ziet hoeveel er goed was. Lees eerst ${s} seconden, dan probeer je het opnieuw. Je keuzes blijven staan.`, 'Liggen jullie voor op schema? Dan krijg je een bonuspuzzel voor een extra ster.',
+    accRules: s => ['Speel met z\'n tweeën op één scherm. Overleg bij elke puzzel.', `In één keer goed, zonder hint? Dan krijg je een ster. Goud vanaf ${v12Gold()} sterren van de ${nStd()} puzzels, zilver vanaf ${v12Silver()}.`,
+      `Fout? Je ziet hoeveel er goed was. Lees eerst ${s} seconden, dan probeer je het opnieuw. Je keuzes blijven staan.`, 'Liggen jullie voor op schema? Dan krijg je een bonuspuzzel. Die kan je rang alleen hoger maken.',
       'Elke zaak geeft een briefje met een cijfer. Met de vier cijfers open je de archiefkast.'],
     accProjRules: s => ['Speel met z\'n tweeën op één scherm.', 'In één keer goed, zonder hint? Een ster.', `Fout? Eerst ${s} seconden lezen.`, 'Voor op schema? Een bonuspuzzel.', 'Wissel bij elke zaak: wie las, klikt nu.'],
     accOf: a => String(a), accStarsSub: () => `sterren · goud vanaf ${v12Gold()}`, accStarsSr: a => `Sterren: ${a}. Goud vanaf ${v12Gold()} sterren.`,
     accHintCost: 'Een hint kost de ster van deze puzzel.', accRead: () => 'Lees eerst de regels en het document.', accReadGo: 'Probeer het nu opnieuw.',
     accRankKicker: 'Escape 18 · kast open', accRankLine: (a, b) => `${a} ${a === 1 ? 'ster' : 'sterren'} in ${b} puzzels`, accRankLineStop: (a, b) => `${a} ${a === 1 ? 'ster' : 'sterren'} in ${b} gemaakte puzzels`,
-    accRankKey: (g, z) => `Goud vanaf ${g} sterren, zilver vanaf ${z}. Bonussterren tellen mee.`, accRankSay: (k, a, b) => `Jullie rang is ${k}, met ${a} sterren in ${b} puzzels.`,
+    accRankKey: (g, z) => `Goud vanaf ${g} sterren, zilver vanaf ${z}. Een bonuspuzzel kan de rang alleen hoger maken.`, accRankSay: (k, a, b) => `Jullie rang is ${k}, met ${a} sterren in ${b} puzzels.`,
     accStuck: s => ['Wijs op de knop Hint bij de puzzel. Een hint kost de ster van die puzzel.', `Fout? Het tweetal ziet hoeveel er goed was, krijgt een tip en leest eerst ${s} seconden. Daarna probeert het opnieuw. De keuzes blijven staan. Toon waar het staat wijst de plek aan en telt als hint.`,
       'Sorteren: laat de lezer per regel hardop zeggen welk vak het wordt en waarom.', 'Fouten aantikken: het aantal fouten staat in de opdracht. Laat het tweetal elke regel naast de regels of het document leggen.',
       'Weer fout? Dan leest het tweetal eerst de plek waar het staat. Na 8 seconden kan het het goede antwoord zien, met uitleg.', 'Zet de antwoorden niet op het bord. Ze staan op uw geprinte antwoordblad.'],
@@ -1640,7 +1640,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     v12Task: 'Jouw opdracht:', v12SortNeed: 'Kies eerst voor elke regel een vak.', v12Of: (a, n) => `${a} van ${n} goed.`, v12Spot: n => `Tik de ${n} fouten aan.`,
     v12SpotN: (a, n) => `${a} aangetikt, er zijn ${n} fouten.`, v12SpotNeed: 'Tik eerst minstens één regel aan.',
     v12SpotTally: (a, n, x) => `Je vond ${a} van de ${n} fouten.` + (x ? ` ${x} ${x === 1 ? 'tik was' : 'tikken waren'} geen fout.` : ''), v12Cons: 'Gevolg:',
-    v12Bonus: 'Bonuspuzzel', v12BonusH: 'Bonuspuzzel', v12BonusText: 'Jullie liggen voor op schema. Doe een bonuspuzzel en verdien een extra ster. Een fout kost jullie niets.',
+    v12Bonus: 'Bonuspuzzel', v12BonusH: 'Bonuspuzzel', v12BonusText: 'Jullie liggen voor op schema. Doe een bonuspuzzel. In één keer goed? Dan een extra ster. Een fout kost jullie niets.',
     v12BonusGo: 'Doe de bonus', v12BonusSkip: 'Door zonder bonus', v12BonusBack: 'Terug naar het briefje', v12Right: 'Goed geplaatst', v12Wrong: x => `Hoort bij: ${x}`, v12Found: 'Fout gevonden', v12Missed: 'Deze fout zag je niet', v12NotErr: 'Klopt wel',
     v12Note: 'Briefje', v12Digit: d => `Cijfer ${d}`, v12Notes: 'Jullie briefjes, in de volgorde waarin jullie speelden', v12Kast: 'Op de kast plakt een briefje:',
     v12Roles1: 'Lezer: wie links zit, leest zacht voor. Klikker: wie rechts zit, tikt pas als jullie het eens zijn.',
@@ -1738,7 +1738,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return { session: LOG.newSession(), klas: S.klas || 'GEEN', forms: ['A', hasB() ? 'B' : 'A'],
       t0: 0, pen: 0, hints: 0, first: 0, done: 0, stopAsk: false, ri: 0, qi: 0, q: null, clue: null, digits: [], lockTries: 0, lockErr: false,
       chk: { start: null, end: null }, chkDraft: {}, slipDraft: {}, chkErr: false, plan: null, planErr: false, fb: { fun: 0, learned: 0, wish: '', sent: false }, confDraft: {}, endSec: 0, roomT0: 0,
-      bonus: {}, std: 0, roomSec: [], lockLast: '' };
+      bonus: {}, std: 0, bstars: 0, roomSec: [], lockLast: '' };
   }
   function runSnap() {
     const r = S.run; if (!r || !SAVE_VIEWS.includes(S.view)) return null;
@@ -1912,9 +1912,11 @@ window.E18_LESSON=@@E18_LESSON@@;
       <ol class="esc-slots" aria-label="${t('digitsLabel')}">${slots}</ol></header>${r.timeUp && S.view !== 'stop' ? timeUpHtml() : ''}`;
   }
   // B1 rank on accuracy: goud from ACC.gold, zilver from ACC.silver (shares of the questions done); none when fewer than half the questions were done.
-  // v1.2: stars (bonus stars too) against the standard puzzles made: goud from ceil(gold x made), zilver from ceil(silver x made); none below half of them.
-  const v12Rank = first => { const m = (S.run && S.run.std) || 0; if (m < Math.ceil(nStd() / 2)) return null; const g = Math.ceil((ACC.gold || 0.75) * m - 1e-9), z = Math.ceil((ACC.silver || 0.5) * m - 1e-9);
-    return first >= g ? 'goud' : first >= z ? 'zilver' : 'brons'; };
+  // v1.2: the rank on accuracy, per number of puzzles made: goud from ceil(gold x made) stars, zilver from ceil(silver x made). It is the best of the
+  // standard puzzles alone and all puzzles made (bonus too), so a bonus puzzle can only raise the rank; none below half of the standard puzzles.
+  const v12Rank = first => { const r = S.run || {}, m = r.std || 0, bs = r.bstars || 0, all = r.done || 0; if (m < Math.ceil(nStd() / 2)) return null;
+    const lv = (x, n) => x >= Math.ceil((ACC.gold || 0.75) * n - 1e-9) ? 2 : x >= Math.ceil((ACC.silver || 0.5) * n - 1e-9) ? 1 : 0;
+    return ['brons', 'zilver', 'goud'][Math.max(lv(first - bs, m), lv(first, all))]; };
   const rankOf = (first, done) => { if (ACC && V12) return v12Rank(first); if (!ACC || !done || done < Math.ceil(nQ() / 2)) return null; const p = first / done;
     return p >= (ACC.gold || 0.9) - 1e-9 ? 'goud' : p >= (ACC.silver || 0.75) - 1e-9 ? 'zilver' : 'brons'; };
   const rankMin = f => Math.ceil(f * (V12 ? ((S.run && S.run.std) || nStd()) : nQ()) - 1e-9);
@@ -2111,7 +2113,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function v12Spot(Q, q, lock) {
     const D = Q.sheet || {}, picked = q.picked || [], n = Q.correct.length;
     const lines = Q.lines.map(([id, x], i) => `<button class="v12-line" data-act="spot" data-v="${esc(id)}" aria-pressed="${picked.includes(id)}" ${lock ? 'aria-disabled="true"' : ''}><span class="v12-ln">${i + 1}</span><span class="v12-tx">${esc(x)}</span></button>`).join('');
-    return `<section class="v12-doc v12-${esc(D.kind || 'doc')}" aria-label="${esc(D.title || Q.prompt)}">${D.title ? docHead(D) : ''}<p class="v12-count">${t('v12Spot', n)}</p><div class="v12-spot" role="group" aria-label="${esc(Q.prompt)}">${lines}</div>`
+    return `<section class="v12-doc v12-${esc(D.kind || 'doc')}" aria-label="${esc(D.title || Q.prompt)}">${D.title ? docHead(D) : ''}<div class="v12-spot" role="group" aria-label="${esc(Q.prompt)}">${lines}</div>`
       + `<p class="v12-count" id="spotn" role="status">${esc(t('v12SpotN', picked.length, n))}</p></section>${q.spotErr ? `<p class="err" role="alert" id="spoterr">${t('v12SpotNeed')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="spot-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
   }
   // After the answer: every item or line with its result (right first time, right later or shown after two wrong answers).
@@ -2900,7 +2902,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), q = r.q, Q = ques(), R = room();
     if (q.state === 'done' || q.state === 'gate' || !readReady(q)) return; // v1.1: no new choice during the read time
     q.tries++; if (q.tries === 1) q.first = v;
-    if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (q.tries === 1 && !q.hint) r.first++; } // "In één keer goed": first try and no hint (stem G4 E4)
+    if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (q.tries === 1 && !q.hint) { r.first++; if (V12 && Q.bonus) r.bstars = (r.bstars || 0) + 1; } } // "In één keer goed": first try and no hint (stem G4 E4)
     else if (q.tries === 1) { q.state = 'retry'; if (Q.type === 'single') q.tried.push(v); if (ACC) q.readAt = now(); if (V12) q.tally = v12Tally(Q, q, v); }
     else { q.state = 'gate'; q.right = false; q.gateAt = now(); q.spotSeen = false; q.noSpot = false; } // E18-GATE: read before the answer shows
     if (q.state === 'done') { r.done++; if (V12 && !Q.bonus) r.std = (r.std || 0) + 1; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-AzTd5gbt3cYLQNevJCujtqpmCMjtW/Dq8ovBXktNfu0='; style-src 'self' 'sha256-Ibrb8aokLQRYK7psM9bhCfCdAsP3bZ1tuAmbAWWyiFE='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZC9oupfBCy+c5vEbZJRtGBYwxbuDG9ko+pyEl6VtGbQ='; style-src 'self' 'sha256-Ibrb8aokLQRYK7psM9bhCfCdAsP3bZ1tuAmbAWWyiFE='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -113,6 +113,11 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
     });
   }
   function label(Q, v) {
+    // Route 18 v1.2 (pilotafwijking 4): a sort puzzle logs item-bucket ids (only the wrong placements are shown), a spot puzzle the tapped line ids.
+    if (Q && Q.type === 'sort' && Array.isArray(v)) { var B = {}, I = {}; Q.buckets.forEach(function (x) { B[x[0]] = x[1]; }); Q.items.forEach(function (x) { I[x[0]] = x[1]; });
+      var bad = v.map(function (x) { var m = /^(.+)-([^-]+)$/.exec(String(x)); return m && I[m[1]] && Q.correct[m[1]] !== m[2] ? I[m[1]] + ': ' + (B[m[2]] || m[2]) : null; }).filter(Boolean);
+      return bad.length ? bad.join(' · ') : '(alles goed)'; }
+    if (Q && Q.type === 'spot' && Array.isArray(v)) { var N = {}; Q.lines.forEach(function (x, i) { N[x[0]] = 'regel ' + (i + 1); }); return v.length ? v.map(function (x) { return N[x] || String(x); }).join(' + ') : '(niets aangetikt)'; }
     var o = {}; ((Q && Q.options) || []).forEach(function (x) { o[x[0]] = x[1]; });
     var one = function (x) { return o[x] != null ? o[x] : String(x); };
     if (Array.isArray(v)) return v.length ? v.map(one).join(' + ') : '(niets aangetikt)';
@@ -123,6 +128,8 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
     var title = L && L.title ? L.title : (slug || 'Escape 18');
     var R0 = {}, Q0 = {};
     if (L && L.rooms) L.rooms.forEach(function (R, i) { R0[R.id] = { t: R.title, i: i + 1, d: R.discuss }; (R.questions || []).forEach(function (Q) { Q0[R.id + '/' + Q.id] = Q; }); });
+    // A class that played an earlier version of the lesson (Route 18 v1.0 or v1.1 since v1.2, pilotafwijking 4) has other room ids: say so, never a broken table.
+    var older = !!S.olderTitle || (S.rooms || []).some(function (R) { return !R0[R.room]; });
     var rn = function (id) { var m = R0[id]; return m ? m.i + '. ' + esc(m.t) : esc(id); };
     var h = '<section class="kr-card"><h2>' + esc(title) + ', klas ' + esc(S.code) + '</h2><ul class="kr-kpi">' +
       '<li><b>' + Number(S.pairs) + '</b> tweetallen gestart</li><li><b>' + cnt(S.ended) + '</b> tot het einde' + (S.ended != null ? ' (' + pct(S.ended, Number(S.pairs)) + '%)' : '') + '</li>' +
@@ -141,6 +148,7 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
         ' tweetallen de les ' + esc(title) + ' van Escape 18. Bij de startcheck hadden ze gemiddeld ' + num(c.start.mean) + ' van ' + Number(c.start.max) +
         ' vragen goed, bij de eindcheck ' + num(c.end.mean) + ' van ' + Number(c.end.max) + '. Dit is een aanwijzing, geen bewijs: een korte check direct na de les, zonder vergelijkingsklas.</div>';
     } else h += '<p>Nog niet genoeg checks ingevuld (minimaal 3 tweetallen).</p>';
+    if (older) h += '<p class="kr-tip" id="oudeversie"><b>Let op:</b> deze klas speelde een eerdere versie van deze les. ' + (S.olderTitle ? 'De kamers en vragen hieronder komen uit die versie.' : 'De namen van de kamers en vragen uit die versie zijn niet meer te laden; u ziet daarom hun code.') + '</p>';
     h += '<h3>Per kamer</h3><table class="kr-t"><thead><tr><th>Kamer</th><th>Voltooid</th><th>Tijd (mediaan)</th><th>Eerste keer goed</th></tr></thead><tbody>';
     (S.rooms || []).forEach(function (R) {
       h += '<tr><td>' + rn(R.room) + '</td><td>' + cnt(R.finished) + ' van ' + cnt(R.started) + (R.started && R.finished != null ? ' (' + pct(R.finished, R.started) + '%)' : '') + '</td><td>' +
@@ -241,7 +249,11 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
       if (S && S.expired) return msg('Het rapport van klas ' + esc(code) + ' is niet meer op te vragen. Een klasrapport kan tot 30 dagen na de les.');
       if (!S || !S.enough) return msg('Voor klas ' + esc(code) + ' zijn nog geen resultaten van minstens 3 tweetallen. Zo is niets naar een tweetal te herleiden. Resultaten komen alleen binnen als u bij het starten koos voor het delen van resultaten (de klascode met letters).');
       var slug = String(S.product || '').replace(/^escape18-/, '');
-      return (/^[a-z0-9-]+$/.test(slug) ? get('../' + slug + '/index.html', false).then(lessonOrTitle, function () { return null; }) : Promise.resolve(null)).then(function (L) { render(S, L); });
+      return (/^[a-z0-9-]+$/.test(slug) ? get('../' + slug + '/index.html', false).then(lessonOrTitle, function () { return null; }) : Promise.resolve(null)).then(function (L) {
+        // Route 18: a class of v1.0 or v1.1 (room ids of that version) reads its rooms and questions from the v1.1 reserve page (same rooms as v1.0).
+        var ids = (S.rooms || []).map(function (R) { return R.room; }), has = function (X) { return X && X.rooms && ids.every(function (id) { return X.rooms.some(function (R) { return R.id === id; }); }); };
+        if (slug === 'route-18' && ids.length && !has(L)) return get('../route-18-v11/index.html', false).then(lessonOrTitle, function () { return null; }).then(function (O) { if (has(O)) { S.olderTitle = true; render(S, O); } else render(S, L); });
+        render(S, L); });
     }).catch(function () {
       msg('De resultaten konden niet worden opgehaald. Blokkeert het schoolnetwerk script.google.com? Open deze pagina dan op uw telefoon of thuis.');
     });

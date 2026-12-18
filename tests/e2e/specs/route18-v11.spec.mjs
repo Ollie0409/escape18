@@ -500,7 +500,7 @@ test('reserve v1.1: noindex, not linked, not in the sitemap, same product and ve
   expect(html).not.toContain('rel="canonical"');
   expect(fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8')).not.toContain('route-18-v11');
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => ['.git', 'node_modules', 'tests', 'tools', 'route-18-v11'].includes(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : /\.html$/.test(e.name) ? [path.join(d, e.name)] : []);
-  for (const f of walk(REPO)) expect(fs.readFileSync(f, 'utf8'), path.relative(REPO, f)).not.toMatch(/route-18-v11/);
+  for (const f of walk(REPO)) expect(fs.readFileSync(f, 'utf8'), path.relative(REPO, f)).not.toMatch(/href="[^"]*route-18-v11/); // no link anywhere (klasrapport only reads it for v1.0 and v1.1 classes)
   expect(JSON.parse(fs.readFileSync(path.join(REPO, 'lessons.json'), 'utf8')).lessons.map(l => l.slug)).not.toContain('route-18-v11');
   // the lesson data is v1.1 byte for byte (the same data sha as on main d244070)
   const man = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'lesfabriek', 'src', 'pages.json'), 'utf8'));
