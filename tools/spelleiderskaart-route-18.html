@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Template for pilotpakket/route-18-spelleiderskaart.pdf: the game leader's card for Route 18 v1.1 (pilotafwijking 2, 18 Dec 2026,
+     docs/pilot-afwijkingen.md). One A4, to read aloud and follow. No school names, no new facts or rules of the lesson, no money prizes.
+     Build from the repo root: python3 tools/html2pdf.py tools/spelleiderskaart-route-18.html pilotpakket/route-18-spelleiderskaart.pdf -->
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Spelleiderskaart Route 18 (sjabloon) | Escape 18</title><style>
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:100 900;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}
+@page{size:A4;margin:11mm 13mm 12mm}*{box-sizing:border-box}
+body{margin:0;font:9.8pt/1.3 'Atkinson Hyperlegible',Arial,sans-serif;color:#10262f}
+.hd{display:flex;align-items:center;gap:8px;border-bottom:2px solid #036b66;padding-bottom:4px;margin-bottom:6px}
+.badge{width:24px;height:24px;border-radius:6px;background:#f2b43c;color:#2a1d00;font:700 11.5pt/24px Archivo,Arial,sans-serif;text-align:center;flex:none}
+.t{font:800 15.5pt/1.1 Archivo,Arial,sans-serif;letter-spacing:.01em}.r{margin-left:auto;font-size:8.4pt;color:#33474e;text-align:right}
+h2{font:700 8.6pt/1.2 Archivo,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#036b66;margin:7px 0 2px}
+p{margin:2px 0}ul,ol{margin:2px 0 2px 16px;padding:0}li{margin:1px 0}
+.board{display:grid;grid-template-columns:1.55fr 1fr;gap:8px;margin-top:3px}
+.bl{border:1.4px solid #10262f;border-radius:7px;padding:5px 8px;font-family:Archivo,Arial,sans-serif;font-size:9.1pt;line-height:1.35}
+.bl p{display:grid;grid-template-columns:74px 1fr;gap:4px;margin:1px 0}.bl b{color:#036b66}.br{border:1.4px dashed #10262f;border-radius:7px;padding:5px 8px;font-family:Archivo,Arial,sans-serif;font-size:9.1pt}
+.br p{margin:0 0 14px}.br p:last-child{margin:0}
+.say{background:#fdf1d8;border-left:4px solid #f2b43c;border-radius:5px;padding:4px 8px;margin:3px 0;font-style:italic}
+.m{font-weight:700;color:#036b66}.row{display:grid;grid-template-columns:24mm 1fr;gap:6px;margin:4px 0;align-items:start}
+.row>.m{font:700 8.8pt/1.3 Archivo,Arial,sans-serif;color:#036b66;padding-top:1px}
+.note{margin-top:6px;border:1.3px solid #036b66;border-radius:7px;padding:4px 8px}
+.no{margin-top:5px;border:1.3px solid #a3313a;background:#f8dfe1;border-radius:7px;padding:4px 8px}
+.small{font-size:8.2pt;color:#33474e}
+</style></head><body>
+<div class="hd"><div class="badge">18</div><div class="t">Spelleiderskaart Route 18</div><div class="r">Lesversie 1.1 · 45 minuten · klastimer 24 minuten<br>Lees voor en volg de kaart. Geen namen op het bord.</div></div>
+
+<h2>Vooraf op het bord</h2>
+<div class="board"><div class="bl">
+<p><b>MISSIE</b> kraak het slot van Route 18</p>
+<p><b>STERREN</b> elke vraag in één keer goed, zonder hint. Ze staan bovenaan je scherm.</p>
+<p><b>RANG</b> goud vanaf 11 van de 12 sterren, zilver vanaf 9, anders brons</p>
+<p><b>KLASDOEL</b> zo veel mogelijk tweetallen met goud</p>
+<p><b>DOELTIJD</b> slot open voordat de timer op 08:00 staat</p>
+<p><b>REGEL</b> overleg eerst. Wijs de regel aan, dan pas tikken.</p>
+</div><div class="br"><p><b>VALKUILEN</b></p><p>&nbsp;</p><p><b>GOUD:</b> ____ tweetallen</p></div></div>
+<p class="small">Leg per leerling een strookje "Mijn volgende stap" op tafel (of een blaadje). Zet het bord in Projectiemodus: daar staat per kamer een richttijd van 4 minuten.</p>
+
+<div class="row"><div class="m">Minuut 0 tot 1</div><div><b>Opening. Lees voor:</b>
+<p class="say">"Jullie zijn vandaag het adviesteam van Lina en Ravi. Ze zijn 17 en moeten kiezen wat ze na school gaan doen. Bij een paar keuzes kan een fout ze een plek of geld kosten. Elke kamer geeft een cijfer. Schrijf je cijfers op. Met vier cijfers kraak je het slot. Elke vraag die je in één keer goed hebt, geeft een ster. Je ziet je sterren bovenaan je scherm. Een hint kost de ster. Fout? Dan lees je eerst 10 seconden de regel. Met 11 of 12 sterren haal je goud. Ons klasdoel: zo veel mogelijk tweetallen met goud, en het slot open voordat de timer op 08:00 staat. Gokken kost tijd en sterren. Doe je dit jaar eindexamen? Let dan extra goed op in kamer 2."</p></div></div>
+
+<div class="row"><div class="m">Minuut 1 tot 6</div><div>Inloggen en startcheck zoals het lesplan, zonder hints. Zeg: "Wie leest voor, wie klikt? Wissel per kamer."</div></div>
+
+<div class="row"><div class="m">Minuut 6</div><div><b>Start de klastimer (24 minuten). Zeg:</b> "Overleg eerst. De lezer wijst de regel aan. Pas als jullie het eens zijn, tikt de klikker. Vast? Neem een hint. Beter een hint dan een gok."</div></div>
+
+<div class="row"><div class="m">Tijdens de escape</div><div><b>Loop rond.</b><ul>
+<li>Hoor je snel tikken of zie je doorgestreepte antwoorden? Vraag: "Welke regel?" Geef nooit het antwoord.</li>
+<li>Staat er "Lees eerst de regel"? Laat de lezer de regel hardop voorlezen. "Kijk hier" komt pas na een tik op Toon waar het staat. Dat mag, maar het telt als hint.</li>
+<li>Staat de timer op 12:00? Zeg hardop: "Nog 4 minuten tot de doeltijd."</li></ul></div></div>
+
+<div class="row"><div class="m">Klaar?</div><div><b>Slot open:</b> het tweetal laat de rangkaart aan u zien en doet dan de eindcheck. <b>Daarna deze opdrachten, op volgorde:</b><ol>
+<li>Schrijf jullie antwoord op de vraag "Snel klaar?" op een blaadje.</li>
+<li>Valkuil: kies de vraag waarbij jullie bijna fout gingen. Schrijf in het vak VALKUILEN: kamer, het foute antwoord dat logisch leek, en de regel met het goede antwoord. Alleen wat in de les staat.</li>
+<li>Expert: de docent geeft jullie een kamer. Maak twee zinnen uitleg met "Dit neem je mee" op het eindscherm.</li>
+<li>Vul je strookje in. Zoek één echte datum op Studiekeuze123 (hbo en universiteit) of KiesMBO (mbo).</li></ol>
+Zeg erbij: "'Wat vonden jullie ervan?' doen we samen aan het eind."</div></div>
+
+<div class="row"><div class="m">Minuut 30</div><div><b>Stop.</b> "Iedereen tikt op We stoppen en dan op Naar de eindcheck." Is iedereen al klaar? Ga dan meteen door.</div></div>
+
+<div class="row"><div class="m">Minuut 33 tot 35</div><div><b>Score.</b> "Handen omhoog: wie had goud? Wie zilver? Wie brons?" Schrijf het aantal tweetallen met goud in het vak GOUD. Vraag: "Wie haalde de doeltijd?" Lees de valkuilen op het bord voor.</div></div>
+
+<div class="row"><div class="m">Minuut 35 tot 40</div><div><b>Nabespreken (nooit korter dan 5 minuten).</b> Begin bij de valkuil die het vaakst op het bord staat. Laat de experts hun twee zinnen zeggen. Vraag: "Welke route op de kaart had je niet verwacht?"</div></div>
+
+<div class="row"><div class="m">Minuut 40 tot 42</div><div><b>Mijn volgende stap.</b> Iedereen vult het strookje in, met een datum. Twee leerlingen zeggen hun stap hardop.</div></div>
+
+<div class="row"><div class="m">Minuut 42 tot 45</div><div><b>Feedback, laptops open.</b> "Scroll op het eindscherm helemaal naar beneden naar 'Wat vonden jullie ervan?'. Kies samen en tik op Verstuur. Pas daarna gaat de laptop dicht." Koos u Nee? Dan is er geen feedbackblok: vul de klasstrook in.</div></div>
+
+<div class="note"><b>Klasuitdaging.</b> Het doel is zo veel mogelijk tweetallen met goud. Het aantal komt op het bord, zonder namen. U kiest zelf of u er iets kleins aan toevoegt.</div>
+<div class="no"><b>Niet doen:</b> geen nieuwe data of regels, de slotcode niet voorlezen, geen namen bij de rang.</div>
+</body></html>

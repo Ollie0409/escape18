@@ -17,3 +17,56 @@ Afwijkingen van de lessen ten opzichte van de voorregistratie (`tools/voorregist
 - **Gevolg voor de meting:** geen gevolg voor H1 tot H4. H1 en H2 gebruiken de start- en eindcheck, H3 gebruikt de terugblik en H4 gebruikt de docentvraag (`tools/voorregistratie.html`). De gewijzigde kamerteksten horen bij geen van die vier, dus er verandert geen invoer van een hypothese. De beschrijvende cijfers per kamervraag in het klasrapport (zoals "in één keer goed") horen bij deze tekst. Omdat de wijziging vóór de eerste les is gedaan, krijgen alle pilotklassen dezelfde versie.
 - **Versies in de logs:** `route-18-v1.0-20261211-6a96b40` en `verzekerd-20261210-c00fdb5-e700e45`. Docentblad, Kamers op papier, pilotpakket en checklist dag 1 van beide lessen zijn opnieuw gemaakt.
 - **Oude PDF's:** docenten kunnen sinds 7 december PDF's met de oude kamerteksten hebben ontvangen of geprint. Het verschil zit alleen in de woorden van de kamers, niet in antwoorden, codes of gemeten vragen. Het nieuwe pilotpakket en docent.pdf staan online op hetzelfde adres.
+
+## 2. Route 18 versie 1.1 "nauwkeurigheid telt" en de spelleiderskaart (18 december 2026, ingaand bij de eerste januariles)
+
+- **Wanneer:** besloten op 18 december 2026 door Olivier ("Build now, live in January"). Branch `claude/route18-v11`, concept-PR "Route 18 v1.1: nauwkeurigheid telt (pilotafwijking januari)". Geldt vanaf de eerste pilotles van januari 2027, voor alle januariklassen met Route 18.
+- Gemerged: [bij merge invullen: datum] (commit [bij merge invullen: sha]). Let op: `tools/lesfabriek/README.md` noemt een bevriezing van de lessjablonen van 2 tot en met 9 januari. Merge dus vóór 2 januari, of leg een uitzondering vast.
+- **Versies in de logs:** tot nu `route-18-v1.0-20261211-6a96b40`; vanaf deze afwijking `route-18-v1.1-20261218-<sha>` (de precieze waarde staat in `tools/lesfabriek/src/pages.json`, sleutel `route-18`, veld `build`). Elk event draagt zijn versie in de kolom `version`.
+
+### Wat verandert
+
+**A. De les (versie 1.1, alleen Route 18).** Route 18 heeft een eigen lessjabloon gekregen (`tools/lesfabriek/src/engine/route-18.html.tpl`, een kopie van `belasting-terug.html.tpl`). De nieuwe code werkt alleen met de velden `accuracy` en `guideMin` in de lesdata van Route 18. De vijf andere lessen op `belasting-terug.html.tpl` zijn byte voor byte gelijk gebleven, met dezelfde versie in de logs.
+
+1. **Sterren in beeld (B1).** Bovenaan in de balk staat "★ 7 van 9": vragen in één keer goed, zonder hint, van de gemaakte vragen. Een ster is dus hetzelfde als "In één keer goed (zonder hint)" op het eindscherm van v1.0. Na een goed antwoord in één keer staat er "Een ster erbij!". Bij de knop Hint staat "Een hint kost de ster van deze vraag."
+2. **Rang op nauwkeurigheid, nooit op tijd (B1).** Goud vanaf 90 procent van de vragen in één keer goed (bij 12 vragen: 11 of 12), zilver vanaf 75 procent (9 of 10), anders brons. Gestopt voor het slot? Dan telt het aandeel van de gemaakte vragen, en alleen als minstens de helft gemaakt is. Onderbouwing van de drempels: in de data van 18 december maakten 34 tweetallen alle 12 vragen. Mediaan 9,5 van 12 in één keer goed zonder hint (81 procent per vraag). Met deze drempels was dat 10 keer goud (29 procent), 14 keer zilver (41 procent) en 10 keer brons (29 procent). Goud is dus haalbaar, maar niet vanzelf.
+3. **"Kijk hier" pas na tikken (B2).** Na één fout verschijnt "Kijk hier" niet meer vanzelf. Pas na een tik op "Toon waar het staat", en dat telt als hint: `hint: true` in het event `answer` (bestaand veld, geen nieuw veld). Na twee fouten blijft alles zoals in v1.0: "Toon waar het staat", 8 seconden lezen, dan het goede antwoord. Die tik telt niet als hint, zoals in v1.0.
+4. **Een fout kost tijd (B3).** Na een fout leest het tweetal eerst 10 seconden ("Lees eerst de regel. Over 10 seconden kies je opnieuw."). De antwoorden zijn dan op slot, net als bij de bestaande wachtstap na twee fouten. Daarna: "Kies nu opnieuw." De statusregel is een `aria-live`-regio. Er knippert niets; bij `prefers-reduced-motion` is er geen balk, alleen tekst.
+5. **Richttijd op het bord (B9).** In de projectiemodus is de richttijd 4 minuten per kamer in plaats van 6: kamer 1 klaar bij 20:00, kamer 2 bij 16:00, kamer 3 bij 12:00, kamer 4 bij 08:00. Daarna de regel "Eindcheck, daarna Snel klaar?" tot 00:00. De klastimer blijft 24 minuten (met de timer van 30 minuten ook 4 minuten per kamer).
+6. **Een echt einde: de rangkaart (B10).** Gaat het slot open, dan komt eerst een kort feestmoment met een rangkaart: "Route 18", de rang (brons, zilver of goud) en het aantal sterren, bijvoorbeeld "11 van 12 in één keer goed". Na 2,5 seconden komt de knop "Naar de eindcheck". Bij `prefers-reduced-motion` zonder animatie. De kaart is gemaakt om aan de docent of aan elkaar te laten zien en past op een foto. Er staan geen namen, geen klascode, geen school en geen slotcode op. Er is geen deelknop en er zijn geen links. Het eindscherm toont dezelfde kaart, in plaats van de grote slotcijfers van v1.0.
+7. **Teksten.** "Zo werkt het" op het startscherm, de regels op het bord, "Probleem? Een tweetal zit vast" op het docentenscherm, de tip voor de docent (docentblad en pilotpakket) en de richttijd in het pilotpakket beschrijven nu v1.1. Docentblad, checklist dag 1 en pilotpakket van Route 18 zijn opnieuw gemaakt.
+
+**B. De docent: de spelleiderskaart.** Eén A4 om voor te lezen en te volgen: `pilotpakket/route-18-spelleiderskaart.pdf` (bron: `tools/spelleiderskaart-route-18.html`). Hij past de kaart uit de plezieranalyse van 18 december aan op v1.1:
+- missie, sterren en rang, doeltijd (slot open voordat de timer op 08:00 staat, gelijk aan de richttijd op het bord) en de regel "overleg eerst";
+- de sterren staan nu in beeld, dus de streepjes op papier zijn weg; "Kijk hier" komt pas na een tik;
+- taken voor snelle tweetallen (valkuil, expert, strookje) zonder nieuwe feiten;
+- **klasuitdaging zonder geld:** het doel is zo veel mogelijk tweetallen met goud. Bij "Score" gaan de handen omhoog voor goud, zilver en brons, en de docent schrijft het aantal tweetallen met goud op het bord, zonder namen. De docent kiest zelf of hij er iets kleins aan toevoegt. Geldprijzen horen niet bij deze afwijking (apart besluit van Olivier);
+- 3 vaste minuten feedback aan het eind, na de nabespreking, met laptops open;
+- niet doen: geen nieuwe data of regels, de slotcode niet voorlezen, geen namen bij de rang.
+
+### Waarom
+
+De data van 18 december (één school, twee groepen, havo 4-5 en vwo 5-6, 37 tweetallen, 27 met feedback), in het kort:
+- Plezier 3,1 op 1 tot 5 (n=27). 9 van de 27 tweetallen kozen "Niets, het was makkelijk".
+- Per vraag had mediaan 81 procent van de tweetallen het in één keer goed. Het slot ging open na mediaan 10,5 van de 24 minuten.
+- Gokken kostte bijna niets. Tweetallen met plezier 1 of 2 (n=5) deden gemiddeld 5,2 extra pogingen en hadden in de eindcheck 1,2 van 4 goed. Bij plezier 4 of 5 (n=9) was dat 2,8 extra pogingen en 2,7 van 4.
+- 21 van de 37 tweetallen lieten minstens één keer het goede antwoord tonen.
+- Tijd en score stonden niet in beeld, het bord gaf 6 minuten per kamer en een open slot leidde meteen naar een toets.
+
+Twee groepen van één school zijn een signaal, geen bewijs. Deze afwijking gaat over plezier en manier van spelen; ze is geen bewering over wat de les oplevert.
+
+### Wat gelijk blijft
+
+- De start- en eindcheck, vorm A en B (C1 tot C4, XA, B1 tot B4, XB): tekst, opties, sleutels en volgorde, byte voor byte.
+- De kamervragen: vraagteksten, antwoord-ids, opties, goede antwoorden, de slotcijfers en de slotcode 4379. Het hele deel `rooms` van de lesdata is byte voor byte gelijk.
+- De vorm van de events: dezelfde types en alleen bestaande velden met hetzelfde type. Er is geen veld bij gekomen.
+- De terugblik, Kamers op papier, het antwoordblad, de klastimer van 24 minuten en het lesplan.
+- Bewijs: `tests/e2e/specs/route18-v11.spec.mjs` vergelijkt de checks en de kamervragen van v1.1 met een bevroren kopie van `main` (2b0b5e6, `tests/e2e/lib/route-18-v1.0-frozen.json`) en, als de git-geschiedenis er is, met `main` zelf. sha256 van het deel `check` zoals het in de pagina staat: `5b093514d1279705edb8d351f62da4661bc8968024bee3692c4503e5a440dcf8`; van het deel `rooms`: `8b1c1fcf29e970f35cf5cacce870ac59328daad55c62cd9592ffbf40d674652a`. Beide zijn gelijk in v1.0 en v1.1.
+
+### Gevolg voor de meting en hoe de analyse dit scheidt
+
+- **Twee condities.** v1.0 zonder spelleiderskaart (de klassen van 18 december) en v1.1 met spelleiderskaart (de januariklassen). In januari komen de les en de kaart samen. Hun effecten zijn dus niet van elkaar te scheiden; we rapporteren ze als één conditie. Gebruikt een docent in januari de kaart niet, dan noteren we dat per klas in het pilotregister (kolom "spelleiderskaart: ja/nee") en wordt die klas een eigen conditie.
+- **Leren (H1 en H2).** De gemeten vragen zijn gelijk, maar de conditie kan het leren beïnvloeden ("overleg eerst", minder gokken). Het vooraf vastgelegde script (`tools/e18_analyse.py`) draait ongewijzigd over alle klassen; dat blijft de hoofdanalyse. Daarnaast rapporteren we beschrijvend per versie (kolom `version`: begint met `route-18-v1.0-` of `route-18-v1.1-`; het script toont al de versie per klas) en per conditie. Geen uitspraak op basis van alleen één conditie zonder dat te zeggen.
+- **Plezier en "geleerd".** In de klassen met de kaart komt de feedback pas na de nabespreking, in 3 vaste minuten. Die cijfers zijn dus niet vergelijkbaar met de 27 cijfers van 18 december. We rapporteren plezier en "geleerd" alleen per versie en conditie, nooit samengevoegd en nooit als "voor en na de verbetering".
+- **Kamercijfers.** "In één keer goed", hints, pogingen en tijden per vraag en per kamer zijn tussen v1.0 en v1.1 niet vergelijkbaar: na één fout is "Toon waar het staat" nu een hint, en elke fout kost 10 seconden. De itemanalyse (`tools/itemanalyse.py`) en de klasresultaten rapporteren we per versie.
+- **H3 en H4** (terugblik en docentvraag) gebruiken geen invoer die verandert. We noteren wel per klas de conditie.

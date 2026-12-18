@@ -79,7 +79,7 @@ Derived from `slug`; every one exists for all 21 lessons unless stated.
 | `en/<slug>/` | English version, only for `belasting-terug`, `eerste-bijbaan`, `op-kamers`, `rekening-blijft-liggen`, `studiefinanciering`, `verzekerd`. `en/<slug>/teacher.pdf` exists for four of them (not `op-kamers`, `studiefinanciering`). |
 
 The lesson content itself (rooms, questions, documents, sources, teacher notes) is inline in each lesson page as `window.E18_LESSON`
-(top-level keys such as `slug`, `title`, `lead`, `minutes`, `checked`, `validUntil`, `check`, `rooms`, `debrief`, `teacher`, `sources`; optional `fast` {q, a} for Snel klaar?, `lessonVersion` and `changes` [{v, date, text}]; with `lessonVersion` the version in every event is `<slug>-v<lessonVersion>-<yyyymmdd>-<hash>`).
+(top-level keys such as `slug`, `title`, `lead`, `minutes`, `checked`, `validUntil`, `check`, `rooms`, `debrief`, `teacher`, `sources`; optional `fast` {q, a} for Snel klaar?, `lessonVersion` and `changes` [{v, date, text}]; with `lessonVersion` the version in every event is `<slug>-v<lessonVersion>-<yyyymmdd>-<hash>`). Route 18 only (engine variant `route-18.html.tpl`, since v1.1 of 18 Dec 2026): optional `accuracy` {gold, silver, readSec} (stars in the HUD, a rank on the share right first time, `readSec` seconds of reading after a wrong answer, "Kijk hier" only after "Toon waar het staat", which counts as a hint) and `guideMin` (the board's guide time per room in minutes).
 That format is internal to the engine and not described here.
 
 ## 2. Two engines

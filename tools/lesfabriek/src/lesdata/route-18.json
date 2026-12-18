@@ -1297,7 +1297,7 @@
    "een digibord of beamer",
    "één papiertje \"Mijn volgende stap\" per leerling, vooraf geprint"
   ],
-  "tip": "Een fout antwoord wordt doorgestreept. Een tweetal krijgt na een fout een tip en nog één kans; daarna ziet het tweetal het goede antwoord. Dat telt niet mee bij \"In één keer goed\". Vertel de klas dat goed lezen sneller gaat.",
+  "tip": "Een fout antwoord wordt doorgestreept. Na een fout krijgt een tweetal een tip en leest het eerst 10 seconden. Daarna kiest het opnieuw. Toon waar het staat wijst de plek aan en telt als hint. Na twee fouten ziet het tweetal het goede antwoord. Elke vraag die in één keer goed is, zonder hint, geeft een ster. Bij het open slot krijgt het tweetal een rang: brons, zilver of goud. De rang gaat over nauwkeurigheid, niet over snelheid. Zeg tegen de klas: overleg eerst, dan pas tikken.",
   "care": [
    "Laat de leerlingen hun papiertje niet inleveren. Het is van hen. Wilt u het in het LOB-dossier? Vraag de leerling het zelf te laten zien of te fotograferen. Stel het niet verplicht.",
    "Zeg niet welke route beter is. Vraag wat bij de leerling past: hoe wil je leren, en wat wil je later doen? In kamer 3 stopt Lina met haar opleiding. Zeg erbij dat twijfelen bij elke route kan.",
@@ -1611,12 +1611,23 @@
   "q": "Mila zit in havo 5. Ze twijfelt tussen Sport en bewegen (mbo 4) en HBO-ICT (hbo) van de routekaart. Ze meldt zich voor allebei aan. Welke datum komt eerst, waar meldt ze zich dan aan, en welke datum komt daarna?",
   "a": "Eerst Sport en bewegen: tot en met 1 april, op de website van de mbo-school. Daarna HBO-ICT: tot en met 1 mei, via Studielink. 1 mei 2027 is een zaterdag: meld je uiterlijk vrijdag 30 april aan."
  },
- "lessonVersion": "1.0",
+ "accuracy": {
+  "gold": 0.9,
+  "silver": 0.75,
+  "readSec": 10
+ },
+ "guideMin": 4,
+ "lessonVersion": "1.1",
  "changes": [
   {
    "v": "1.0",
    "date": "2026-12-11",
    "text": "Eerste pilotversie: het slot gaat pas open met alle cijfers, Snel klaar?-vraag, een controlevraag in de start- en eindcheck, 24 minuten escape en 7 minuten nabespreken. Op 10 december, voor de eerste les, duidelijker gemaakt na docentfeedback: kamer 1 (Lina), kamer 2 (studiekeuzecheck, wie nog geen eindexamen doet), kamer 3 (bsa: twee zinnen; maanden studiefinanciering) en de Snel klaar?-vraag (Mila). Start- en eindcheck, antwoorden en slot zijn niet veranderd."
+  },
+  {
+   "v": "1.1",
+   "date": "2026-12-18",
+   "text": "Nauwkeurigheid telt (pilotafwijking vanaf januari 2027): bovenaan een ster voor elke vraag die in één keer goed is, zonder hint. Bij het open slot en op het eindscherm een rang op nauwkeurigheid: brons, zilver of goud. Na een fout eerst 10 seconden lezen. Kijk hier verschijnt pas na Toon waar het staat, en dat telt als hint. Op het bord een richttijd van 4 minuten per kamer. Start- en eindcheck, kamervragen, antwoorden en slot zijn niet veranderd."
   }
  ]
 }
