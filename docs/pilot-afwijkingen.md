@@ -41,6 +41,7 @@ Afwijkingen van de lessen ten opzichte van de voorregistratie (`tools/voorregist
 - de sterren staan nu in beeld, dus de streepjes op papier zijn weg; "Kijk hier" komt pas na een tik;
 - taken voor snelle tweetallen (valkuil, expert, strookje) zonder nieuwe feiten;
 - **klasuitdaging zonder geld:** het doel is zo veel mogelijk tweetallen met goud. Bij "Score" gaan de handen omhoog voor goud, zilver en brons, en de docent schrijft het aantal tweetallen met goud op het bord, zonder namen. De docent kiest zelf of hij er iets kleins aan toevoegt. Geldprijzen horen niet bij deze afwijking (apart besluit van Olivier);
+- bij de startcheck één zin over het waartoe van de beginvragen (toezegging van Olivier aan een docent): "De eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt.";
 - 3 vaste minuten feedback aan het eind, na de nabespreking, met laptops open;
 - niet doen: geen nieuwe data of regels, de slotcode niet voorlezen, geen namen bij de rang.
 
