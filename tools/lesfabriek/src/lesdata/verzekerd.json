@@ -250,7 +250,7 @@
             "id": "moet",
             "title": "Moet of mag?",
             "where": "woensdag 14 april 2027",
-            "intro": "Noor is sinds oktober 18. Ze woont nog thuis in Zeestad, op de Duinweg 8. Sinds maart heeft ze een scooter op haar naam. Daar rijdt ze elke dag mee naar school. In september gaat ze op kamers. Haar moeder legt zes soorten verzekeringen op tafel. Sommige moet je hebben, andere kies je zelf.",
+            "intro": "Noor is sinds oktober 18 en woont nog thuis in Zeestad. Sinds maart staat er een scooter op haar naam. Haar moeder legt zes soorten verzekeringen op tafel: sommige moet je hebben, andere kies je zelf.",
             "docs": {
                 "tafel": {
                     "type": "table",
@@ -325,7 +325,7 @@
                         "tafel"
                     ],
                     "prompt": "Welke verzekeringen moet Noor volgens de wet hebben?",
-                    "legend": "Tik alle verplichte verzekeringen aan.",
+                    "legend": "Tik er twee aan.",
                     "options": [
                         [
                             "b",
@@ -362,7 +362,7 @@
                             "r2"
                         ]
                     },
-                    "retry": "Lees regel 1 en regel 2. Wat weet je uit de intro over Noor?",
+                    "retry": "Te veel aangetikt? Alleen wat de wet verplicht, telt. Lees regel 1 en 2: waar woont Noor en wat staat er op haar naam?",
                     "hint": "Waar woont Noor? En wat staat er op haar naam?",
                     "explain": "Noor woont in Nederland. Dus moet ze een basisverzekering hebben. Ze heeft ook een scooter op haar naam. Daarvoor moet ze een WA-verzekering hebben. Een uitzondering heeft ze niet. De andere verzekeringen kiest ze zelf.",
                     "sources": [
@@ -479,7 +479,7 @@
             "id": "polis",
             "title": "Valt het onder de polis?",
             "where": "zaterdag 12 juni 2027",
-            "intro": "Het is juni. Noor woont nog thuis. Ze is verzekerd via de aansprakelijkheidsverzekering van haar ouders. Deze week ging er van alles mis.",
+            "intro": "In juni woont Noor nog thuis. Ze is verzekerd via de aansprakelijkheidsverzekering van haar ouders. Deze week ging er van alles mis.",
             "docs": {
                 "avp": {
                     "type": "contract",
@@ -551,7 +551,7 @@
                     ],
                     "prompt": "Voor welke schade betaalt de aansprakelijkheidsverzekering?",
                     "situ": "In alle vier de gevallen is het Noors schuld.",
-                    "legend": "Tik alles aan wat de verzekering betaalt.",
+                    "legend": "Tik er twee aan.",
                     "options": [
                         [
                             "c",
@@ -582,7 +582,7 @@
                             "n4"
                         ]
                     },
-                    "retry": "Lees artikel 1. Ga dan bij elk geval na: staat het ook in artikel 3?",
+                    "retry": "Gaat het om spullen van een ander? Kijk daarna bij elk geval of het in artikel 3 staat.",
                     "hint": "Leg elk geval naast artikel 3a, 3b en 3c. Past het ergens bij?",
                     "explain": "De laptop en de auto zijn van een ander. Noor is aansprakelijk, dus betaalt de verzekering. Haar telefoon valt onder artikel 3a. De fiets schopte ze expres: artikel 3b. In de wet staat ook een regel over opzet. Die schade hoeft een verzekeraar niet te vergoeden, tenzij de polis iets anders zegt.",
                     "sources": [
@@ -620,7 +620,7 @@
                     "pointTo": {
                         "rule": "r1"
                     },
-                    "retry": "Lees regel 1. Moet Daan die verzekering hebben? En wie maakte de schade?",
+                    "retry": "Daan maakte de schade. Wie betaalt als hij geen verzekering heeft?",
                     "hint": "Wie is aansprakelijk? En wie betaalt als er geen verzekering is?",
                     "explain": "Een aansprakelijkheidsverzekering is niet verplicht, en Daan heeft er geen. Hij is aansprakelijk. Dus betaalt hij de schade zelf.",
                     "sources": [
@@ -693,7 +693,7 @@
             "id": "risico",
             "title": "Eigen risico rekenen",
             "where": "maandag 6 september 2027",
-            "intro": "Noor woont nu op haar kamer aan de Kadeweg. Ze kijkt in Mijn Wadlicht naar haar zorgkosten van 2027. Ze heeft alleen het verplicht eigen risico. Ook koopt ze een nieuwe telefoon.",
+            "intro": "Noor woont nu op kamers en kijkt in Mijn Wadlicht naar haar zorgkosten van 2027. Ze heeft alleen het verplicht eigen risico. Ook koopt ze een nieuwe telefoon.",
             "docs": {
                 "zorg": {
                     "type": "table",
@@ -801,7 +801,7 @@
                             "r4"
                         ]
                     },
-                    "retry": "Welke rijen vallen onder regel 4? Tel die op. Hoeveel daarvan betaalt Noor zelf volgens regel 2?",
+                    "retry": "Kwam je op € 470? Dat kosten de ziekenhuisrekeningen samen. Het eerste deel betaalt Noor zelf. Welke regel zegt hoeveel?",
                     "hint": "Eerst: hoeveel kosten de rijen onder regel 4 samen?",
                     "explain": "Voor de huisarts en de huisartsenpost betaalt Noor geen eigen risico. Het ziekenhuis kost € 260 + € 210 = € 470. Daarvan betaalt Noor zelf € 400, haar verplicht eigen risico. De rest, € 70, betaalt Wadlicht.",
                     "sources": [
@@ -849,7 +849,7 @@
                             "situ": "kreeg € 20 korting per maand"
                         }
                     ],
-                    "retry": "Reken twee dingen uit: hoeveel meer eigen risico, en hoeveel korting in 12 maanden.",
+                    "retry": "Kwam je op € 240 minder? Dat is alleen de premiekorting. Noor betaalt ook meer eigen risico. Hoeveel meer?",
                     "hint": "Stap 1: met € 900 eigen risico betaalt Noor de € 470 zelf. Dat is € 70 meer dan met € 400 eigen risico. Stap 2: de premiekorting is 12 keer € 20.",
                     "explain": "Met € 900 eigen risico betaalt Noor de € 470 helemaal zelf: € 70 meer dan met € 400 eigen risico. De premiekorting is 12 × € 20 = € 240. Samen betaalt ze € 170 minder. Met een grote ziekenhuisrekening betaal je tot € 900. Dan is het € 260 duurder.",
                     "sources": [
@@ -873,7 +873,7 @@
                     "pointTo": {
                         "plain": "de kans op schade keer het bedrag van de schade"
                     },
-                    "retry": "Lees bij Moeilijke woorden wat een verwacht schadebedrag is.",
+                    "retry": "Eén reparatie kost € 250. De kans is 1 op 10. Welk deel van € 250 is dat?",
                     "hint": "1 op 10 is hetzelfde als 10 procent.",
                     "explain": "10 procent van € 250 is € 25 per jaar. De premie is € 100: meer dan de verwachte schade. Bij echte verzekeringen kan dat verschil anders zijn. Met een verzekering betaal je voor zekerheid. Of je dat wilt, hangt af van hoe erg jij risico vindt. En of je € 250 zelf kunt betalen.",
                     "sources": [
@@ -1045,7 +1045,7 @@
                         "doc": "kvw",
                         "line": "k3"
                     },
-                    "retry": "Lees artikel 3. Vanaf welke dag tel je de 7 dagen?",
+                    "retry": "Op de dag zelf mag, maar de vraag is: wat is de laatste dag? Tel 7 dagen vanaf 1 oktober.",
                     "hint": "Op 1 oktober ontdekt Noor de schade. Tel vanaf die dag 7 dagen verder.",
                     "explain": "Artikel 3 zegt: uiterlijk 7 dagen na de dag waarop je de schade ontdekt. Dat is vrijdag 8 oktober. Dit is de termijn van deze polis. Ben je te laat? Dan verlies je niet vanzelf je geld. Wacht toch niet tot de laatste dag. De wet zegt: zo snel als je redelijkerwijs kunt.",
                     "sources": [
@@ -1060,8 +1060,8 @@
                         "kvw",
                         "formulier"
                     ],
-                    "prompt": "Wat moet Noor nog doen voordat ze het formulier opstuurt?",
-                    "legend": "Tik alles aan wat nog moet.",
+                    "prompt": "Noor heeft al een paar dingen. Wat moet ze nog doen voordat ze het formulier opstuurt?",
+                    "legend": "Tik er twee aan. Kijk op het formulier wat ze al heeft.",
                     "options": [
                         [
                             "d",
@@ -1575,5 +1575,18 @@
     "fast": {
         "q": "Eva gaat eerst naar de huisarts en daarna naar de spoedeisende hulp. Voor welk bezoek betaalt ze meestal eigen risico?",
         "a": "Voor de huisarts betaalt ze geen eigen risico. Voor de spoedeisende hulp betaalt ze meestal wel eigen risico, want dat is zorg in het ziekenhuis."
-    }
+    },
+    "lessonVersion": "1.1",
+    "changes": [
+        {
+            "v": "1.0",
+            "date": "2026-12-10",
+            "text": "Pilotversie van december 2026, met de woordkeuze van 10 december (pilotafwijking 1)."
+        },
+        {
+            "v": "1.1",
+            "date": "2026-12-18",
+            "text": "Alleen teksten in de kamers: bij vragen met meer antwoorden staat hoeveel er goed zijn, de tip na een fout noemt de fout die het vaakst voorkwam, de vraag over het melden zegt dat Noor al een paar dingen heeft, en de intro van kamer 1 tot 3 is korter. Antwoorden, cijfers, slotcode en start- en eindcheck zijn gelijk (pilotafwijking 5)."
+        }
+    ]
 }

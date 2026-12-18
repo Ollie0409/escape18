@@ -1,0 +1,532 @@
+{
+ "source": {
+  "commit": "aae3ecd",
+  "file": "verzekerd/index.html",
+  "note": "Verzekerd na je 18e as on main before the room texts of version 1.1 (pilotafwijking 5)"
+ },
+ "checkRawSha256": "1cd74ce37b3246c20133652147eb664f299a733d1b67e7abefe35bb9a8b61507",
+ "check": {
+  "A": [
+   {
+    "id": "C1",
+    "prompt": "Je bent 19. Je hebt een brommer op je naam en rijdt er elke dag mee. Je hebt geen vrijstelling. Welke verzekering moet je voor de brommer hebben?",
+    "options": [
+     [
+      "a",
+      "Een WA-verzekering"
+     ],
+     [
+      "b",
+      "Een cascoverzekering"
+     ],
+     [
+      "c",
+      "Geen: dat kies je zelf"
+     ],
+     [
+      "d",
+      "Een inboedelverzekering"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "C2",
+    "prompt": "Je hebt een aansprakelijkheidsverzekering. Je laat je eigen laptop vallen. Betaalt die verzekering de schade?",
+    "options": [
+     [
+      "a",
+      "Ja, want het was per ongeluk"
+     ],
+     [
+      "b",
+      "Nee, want alleen schade aan mensen telt"
+     ],
+     [
+      "c",
+      "Nee, want het zijn je eigen spullen"
+     ],
+     [
+      "d",
+      "Ja, want je betaalt er zelf premie voor"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "C3",
+    "prompt": "Je bent 20. Het verplicht eigen risico is in 2027 € 400. Je kiest € 300 vrijwillig extra. Hoeveel eigen risico heb je dan in totaal?",
+    "options": [
+     [
+      "a",
+      "€ 100"
+     ],
+     [
+      "b",
+      "€ 700"
+     ],
+     [
+      "c",
+      "€ 300"
+     ],
+     [
+      "d",
+      "€ 400"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "C4",
+    "prompt": "Je fiets is gestolen. Om meer geld te krijgen, verzin je expres dat er ook een dure fietstas aan hing. Wat zegt de wet?",
+    "options": [
+     [
+      "a",
+      "Een kleine leugen mag, want de fiets is echt gestolen"
+     ],
+     [
+      "b",
+      "Dat is misleiden. Je kunt je recht op geld verliezen"
+     ],
+     [
+      "c",
+      "De verzekeraar moet de fiets dan toch altijd betalen"
+     ],
+     [
+      "d",
+      "Dat mag, als je de bon later laat zien"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Lisa wil weten hoeveel studiepunten ze moet halen voor haar bsa. Waar kijkt ze?",
+    "options": [
+     [
+      "a",
+      "In de OER van haar opleiding"
+     ],
+     [
+      "b",
+      "Op de website van DUO, onder je gegevens"
+     ],
+     [
+      "c",
+      "In haar rooster van de eerste weken"
+     ],
+     [
+      "d",
+      "In Studielink, bij haar aanmelding"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je bent 18, woont in Nederland en zit op school. Voor jou geldt geen uitzondering. Je hebt geen scooter, brommer, motor of auto. Welke verzekering moet je hebben?",
+    "options": [
+     [
+      "a",
+      "Een aansprakelijkheidsverzekering"
+     ],
+     [
+      "b",
+      "Een basisverzekering voor zorg"
+     ],
+     [
+      "c",
+      "Een inboedelverzekering"
+     ],
+     [
+      "d",
+      "Een reisverzekering"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je stoot per ongeluk de telefoon van een vriendin van tafel. Je bent aansprakelijk. Volgens je polis is schade aan spullen van anderen verzekerd, zonder uitsluiting hiervoor. Betaalt je aansprakelijkheidsverzekering?",
+    "options": [
+     [
+      "a",
+      "Nee, want je had moeten opletten"
+     ],
+     [
+      "b",
+      "Ja, want de telefoon is van een ander"
+     ],
+     [
+      "c",
+      "Ja, maar alleen als je vriendin het niet zelf kan betalen"
+     ],
+     [
+      "d",
+      "Nee, want schade aan een telefoon wordt nooit betaald"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je bent 22. Het verplicht eigen risico is in 2027 € 400. Je kiest € 100 vrijwillig extra. Hoeveel eigen risico heb je dan in totaal?",
+    "options": [
+     [
+      "a",
+      "€ 500"
+     ],
+     [
+      "b",
+      "€ 100"
+     ],
+     [
+      "c",
+      "€ 300"
+     ],
+     [
+      "d",
+      "€ 400"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je telefoon is kapot gevallen. Alleen diefstal is verzekerd. Daarom zeg je expres dat hij gestolen is. Wat zegt de wet?",
+    "options": [
+     [
+      "a",
+      "Een kleine leugen mag, want de telefoon is echt kapot"
+     ],
+     [
+      "b",
+      "De verzekeraar moet de telefoon dan toch betalen"
+     ],
+     [
+      "c",
+      "Je misleidt de verzekeraar. Je kunt je geld verliezen"
+     ],
+     [
+      "d",
+      "Je krijgt dan meer geld van de verzekeraar"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "XB",
+    "prompt": "Een stemhulp zegt dat een partij het best bij Pien past. Wat betekent dat?",
+    "options": [
+     [
+      "a",
+      "Pien moet op die partij stemmen"
+     ],
+     [
+      "b",
+      "Het is een suggestie, Pien kiest zelf"
+     ],
+     [
+      "c",
+      "Pien mag niet op een andere partij stemmen"
+     ],
+     [
+      "d",
+      "Het is een advies van de gemeente"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "moet",
+   "digit": "2",
+   "questions": [
+    {
+     "id": "verplicht",
+     "type": "multi",
+     "options": [
+      [
+       "b",
+       "Aansprakelijkheidsverzekering"
+      ],
+      [
+       "e",
+       "Basisverzekering zorg"
+      ],
+      [
+       "d",
+       "Telefoonverzekering"
+      ],
+      [
+       "a",
+       "Aanvullende zorgverzekering"
+      ],
+      [
+       "f",
+       "WA-verzekering scooter"
+      ],
+      [
+       "c",
+       "Inboedelverzekering"
+      ]
+     ],
+     "correct": [
+      "e",
+      "f"
+     ]
+    },
+    {
+     "id": "wa",
+     "type": "single",
+     "options": [
+      [
+       "c",
+       "Nee, want die kies je altijd zelf"
+      ],
+      [
+       "a",
+       "Ja, want iedereen vanaf 18 moet die hebben"
+      ],
+      [
+       "d",
+       "Nee, want hij heeft geen voertuig"
+      ],
+      [
+       "b",
+       "Ja, want die hoort bij de basisverzekering"
+      ]
+     ],
+     "correct": "d"
+    },
+    {
+     "id": "inboedel",
+     "type": "single",
+     "options": [
+      [
+       "b",
+       "Een aansprakelijkheidsverzekering, en die kiest ze zelf"
+      ],
+      [
+       "d",
+       "Een inboedelverzekering, en die kiest ze zelf"
+      ],
+      [
+       "c",
+       "De basisverzekering zorg, en die is verplicht"
+      ],
+      [
+       "a",
+       "Een inboedelverzekering, en die is verplicht op kamers"
+      ]
+     ],
+     "correct": "d"
+    }
+   ]
+  },
+  {
+   "id": "polis",
+   "digit": "3",
+   "questions": [
+    {
+     "id": "betaalt",
+     "type": "multi",
+     "options": [
+      [
+       "c",
+       "Noor stoot bij Daan thuis zijn laptop van tafel. Ze lette niet op."
+      ],
+      [
+       "a",
+       "Noor laat haar telefoon vallen. Het scherm van die telefoon breekt."
+      ],
+      [
+       "d",
+       "Noor fietst tegen een geparkeerde auto. De auto krijgt een deuk."
+      ],
+      [
+       "b",
+       "Noor schopt uit boosheid tegen de fiets van Daan. Ze doet het expres."
+      ]
+     ],
+     "correct": [
+      "c",
+      "d"
+     ]
+    },
+    {
+     "id": "daan",
+     "type": "single",
+     "options": [
+      [
+       "c",
+       "De huisgenoot betaalt zelf: Daan is niet verzekerd"
+      ],
+      [
+       "d",
+       "Daan betaalt zelf: die verzekering is vrijwillig"
+      ],
+      [
+       "a",
+       "Daan krijgt een boete: die verzekering is verplicht"
+      ],
+      [
+       "b",
+       "De zorgverzekering van Daan betaalt de schade"
+      ]
+     ],
+     "correct": "d"
+    },
+    {
+     "id": "scooter",
+     "type": "single",
+     "options": [
+      [
+       "b",
+       "De inboedelverzekering van haar ouders"
+      ],
+      [
+       "d",
+       "De WA-verzekering van haar scooter"
+      ],
+      [
+       "c",
+       "Geen verzekering: Noor betaalt alles zelf"
+      ],
+      [
+       "a",
+       "De aansprakelijkheidsverzekering van haar ouders"
+      ]
+     ],
+     "correct": "d"
+    }
+   ]
+  },
+  {
+   "id": "risico",
+   "digit": "4",
+   "questions": [
+    {
+     "id": "wadlicht",
+     "type": "number",
+     "correct": 70,
+     "unit": "€"
+    },
+    {
+     "id": "vrijwillig",
+     "type": "single",
+     "options": [
+      [
+       "b",
+       "€ 240 minder"
+      ],
+      [
+       "c",
+       "€ 310 minder"
+      ],
+      [
+       "d",
+       "€ 170 minder"
+      ],
+      [
+       "a",
+       "€ 70 meer"
+      ]
+     ],
+     "correct": "d"
+    },
+    {
+     "id": "verwacht",
+     "type": "number",
+     "correct": 25,
+     "unit": "€"
+    }
+   ]
+  },
+  {
+   "id": "melden",
+   "digit": "8",
+   "questions": [
+    {
+     "id": "termijn",
+     "type": "single",
+     "options": [
+      [
+       "d",
+       "Vrijdag 8 oktober 2027"
+      ],
+      [
+       "a",
+       "Vrijdag 1 oktober 2027, de dag zelf"
+      ],
+      [
+       "c",
+       "Maandag 1 november 2027"
+      ],
+      [
+       "b",
+       "Donderdag 7 oktober 2027"
+      ]
+     ],
+     "correct": "d"
+    },
+    {
+     "id": "bewijs",
+     "type": "multi",
+     "options": [
+      [
+       "d",
+       "Een bankafschrift van de aankoop meesturen"
+      ],
+      [
+       "b",
+       "Een brief van haar ouders meesturen"
+      ],
+      [
+       "c",
+       "Aangifte doen bij de politie en een kopie meesturen"
+      ],
+      [
+       "a",
+       "Foto's maken van de opengebroken deur"
+      ]
+     ],
+     "correct": [
+      "c",
+      "d"
+     ]
+    },
+    {
+     "id": "eerlijk",
+     "type": "single",
+     "options": [
+      [
+       "a",
+       "Ja, want een verzekeraar betaalt toch nooit alles"
+      ],
+      [
+       "c",
+       "Nee, maar als het uitkomt, krijgt ze alles vergoed"
+      ],
+      [
+       "b",
+       "Ja, als Noor het later aan de verzekeraar vertelt"
+      ],
+      [
+       "d",
+       "Nee, want dan kan ze haar recht op geld verliezen"
+      ]
+     ],
+     "correct": "d"
+    }
+   ]
+  }
+ ],
+ "lock": "2348"
+}
