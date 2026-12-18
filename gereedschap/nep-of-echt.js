@@ -20,7 +20,7 @@
 
   var M = [
     { kind: 'sms', fake: true, who: 'CBB-Boete', whoSub: 'Sms', sit: 'Je krijgt een sms.',
-      body: ['<s1>Laatste herinnering:</s1> uw verkeersboete van € 96,50 is nog niet betaald. <s2>Betaal vandaag</s2> via <s3><span class="msg-link">boete-betalen.info/cbb</span></s3>, <s2>anders volgt beslag.</s2>'], time: '09:14',
+      body: ['<s1>Laatste herinnering:</s1> uw verkeersboete van € 96,50 is nog niet betaald. <s2>Betaal vandaag</s2> via <s3><span class="msg-link">boete-betalen.example/cbb</span></s3>, <s2>anders volgt beslag.</s2>'], time: '09:14',
       why: [[1, 'Boetes van de overheid int het CJIB. Het CJIB zegt zelf: krijg je een mail, sms of appje over niet betaalde bedragen bij het CJIB? Dan is die vals.', 'cjib'],
         [2, 'Het bericht maakt je bang en geeft je haast: vandaag betalen, anders beslag. Dat is een teken van een vals bericht.', 'digidVals'],
         [3, 'Klik nooit op een link in een bericht dat je niet vertrouwt.', 'rijk']] },
@@ -45,7 +45,7 @@
         [2, 'De brief past bij wat jij zelf hebt gedaan: je hebt DigiD aangevraagd. Krijg je meer brieven? Gebruik dan de code van de laatste brief.', 'digidAanvragen']] },
 
     { kind: 'sms', fake: true, who: 'BankNoord', whoSub: 'Sms', sit: 'Je krijgt een sms. BankNoord is een verzonnen bank.',
-      body: ['BankNoord: uw betaalpas verloopt binnenkort. <s2>Voorkom blokkering</s2> en log vandaag in via <s1><span class="msg-link">banknoord-pas.com/inloggen</span></s1> om een nieuwe pas aan te vragen.'], time: '11:47',
+      body: ['BankNoord: uw betaalpas verloopt binnenkort. <s2>Voorkom blokkering</s2> en log vandaag in via <s1><span class="msg-link">banknoord-pas.example/inloggen</span></s1> om een nieuwe pas aan te vragen.'], time: '11:47',
       why: [[1, 'Een echte bank vraagt je nooit in een sms of mail om op een link te klikken waarmee je inlogt bij je bank.', 'vb'],
         [2, 'Berichten die zeggen dat er iets dringends is, zoals een blokkade van je rekening, zijn een teken van phishing.', 'vb']] },
 
@@ -57,7 +57,7 @@
         [0, 'Geldezels zijn veroordeeld tot taakstraffen en moesten geld terugbetalen.', 'om']],
       tip: 'Zeg nee en geef je pas en pincode aan niemand.' },
 
-    { kind: 'mail', fake: true, who: 'Belastingteruggave NL', from: 'service@teruggave-snel.net', sit: 'Je krijgt een mail.',
+    { kind: 'mail', fake: true, who: 'Belastingteruggave NL', from: 'service@teruggave-snel.example', sit: 'Je krijgt een mail.',
       subject: 'U heeft recht op € 312,40 teruggave', to: 'jij',
       body: ['Geachte heer of mevrouw,', 'Wij hebben uw aangifte gecontroleerd. U krijgt € 312,40 terug.', '<s2>Vul binnen 48 uur uw bankgegevens en BSN in</s2> via de knop hieronder.', '<s3><span class="msg-fakebtn">Geld terugvragen</span></s3>'],
       fromSig: 1,
@@ -73,7 +73,7 @@
 
     { kind: 'chat', fake: true, who: 'Koper: Mark_1994', whoSub: 'Chat op een verkoopsite', sit: 'Je verkoopt je fiets op een verkoopsite. Een koper stuurt dit.',
       bubbles: [['Hoi! Ik wil je fiets kopen voor de vraagprijs.', '15:20'],
-        ['<s1>Ik wil wel eerst checken of je echt bent.</s1> Wil je <s2>1 cent overmaken</s2> via deze link? Dan maak ik daarna meteen het geld over. <s3><span class="msg-link">bank-check-betalen.nl/1cent</span></s3>', '15:21']],
+        ['<s1>Ik wil wel eerst checken of je echt bent.</s1> Wil je <s2>1 cent overmaken</s2> via deze link? Dan maak ik daarna meteen het geld over. <s3><span class="msg-link">bank-check-betalen.example/1cent</span></s3>', '15:21']],
       why: [[1, 'De zogenaamde koper wil eerst weten of je te vertrouwen bent.', 'fhdCent'],
         [2, 'Om dat te checken vraagt hij je een cent over te maken. Ga niet in op een betaalverzoek van 1 cent.', 'fhdCent'],
         [3, 'Het betaallinkje brengt je naar een nepwebsite. Klik niet op een betaallinkje van de koper.', 'fhdCent']] },
