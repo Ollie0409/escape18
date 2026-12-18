@@ -348,13 +348,22 @@ test('fx: the open lock plays a scene (wheels, card, stars that count), never sh
   await expect(scene(page)).toHaveClass(/(^| )play( |$)/);
   await expect(page.locator('.r18-lock')).toBeVisible();
   await expect(page.locator('.r18-dial b')).toHaveCount(4);
-  expect(await page.locator('.r18-dial b').first().textContent(), 'a wheel holds 0 to 9, not the code').toBe('012345678901234567890123456789');
+  for (const w of await page.locator('.r18-dial b').allTextContents()) { expect(w, 'a wheel rolls shapes, never digits').not.toMatch(/\d/); expect(w).toContain('★'); }
   await expect(page.locator('#app')).not.toContainText('4379');
   await expect(page.locator('#rankcard')).toHaveClass(/anim/);
   await expect(page.locator('#rankcard .r18-medal svg')).toHaveCount(1);
   await expect(page.locator('#rankcard .esc-rank-stars .on')).toHaveCount(12);
   await expect(page.locator('#opennext')).toBeHidden();
   expect(await running(page), 'the scene is moving').toBeGreaterThan(5);
+  // Frame by frame through the finale (controlekamer, 18 Dec 2026): the code is never on the screen, not as text, not as SVG text, not on the lock.
+  for (let i = 0; i < 12; i++) {
+    const f = await page.evaluate(() => ({ app: document.getElementById('app').textContent, lock: (document.querySelector('.r18-lock') || {}).textContent || '',
+      svgText: [...document.querySelectorAll('#app svg text, #app svg tspan')].map(e => e.textContent).join('') }));
+    expect(f.app, `frame ${i}: no lock code in the page`).not.toContain('4379');
+    expect(f.lock, `frame ${i}: no digit on the lock`).not.toMatch(/\d/);
+    expect(f.svgText, `frame ${i}: no SVG text`).toBe('');
+    await page.waitForTimeout(300);
+  }
   await expect(page.locator('#opennext')).toBeVisible({ timeout: 8000 });
   await expect(page.locator('#opennext')).toBeFocused();
   await expect(page.locator('.r18-lock, .r18-fx')).toHaveCount(0); // gone after the scene: the end state has no code at all
@@ -452,4 +461,17 @@ test('fx with prefers-reduced-motion in the escape: no flying star and no shake;
   await page.locator('[data-act="next-q"]').click();
   await answerQ(page, await qOf(page, L), true);
   expect(await running(page)).toBe(0);
+});
+
+test('fx on a phone below 480 px: the counter never docks at the top; the star flies to the bar only when the bar is in view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(SITE() + 'route-18/');
+  const L = await lessonData(page);
+  await playLesson(page, L, { stopAt: 'q' });
+  await answerQ(page, await qOf(page, L), false);
+  await expect(page.locator('#stargot')).toBeVisible();
+  const barOut = await page.locator('#hudstars').evaluate(e => { const b = e.getBoundingClientRect(); return b.bottom < 6 || b.top > innerHeight; });
+  for (const ms of [100, 400, 800]) { await page.waitForTimeout(ms); await expect(page.locator('.r18-mini')).toHaveCount(0); }
+  if (barOut) await expect(page.locator('.r18-fly')).toHaveCount(0);
+  await expect(page.locator('#hudstars .r18-hn')).toHaveText('1 van 1');
 });

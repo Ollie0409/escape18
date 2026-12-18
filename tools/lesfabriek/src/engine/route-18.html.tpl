@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-rdl0gcUpfq2ORluLCMzQfJhXJVI4reyjfqRFe+gBXy4=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-xjyGuUzPcmKHmopMLPZyCFSGWSlc0JyAATBlnNLnvnk=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -758,17 +758,17 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .r18-vault>*{position:relative;z-index:4}.r18-vault .esc-open-h{font-size:clamp(28px,3.6vw,42px)}.r18-vault .lead{color:#c3d3d1}.r18-vault .row{justify-content:center}
 .r18-vault .btn.esc-go{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}.r18-vault .btn:focus-visible{outline-color:#fff}
 .r18-stack{display:grid;place-items:center;width:100%;z-index:auto}
-.r18-fx{position:absolute;z-index:3;left:50%;top:46%}.r18-fx i{position:absolute;margin:-4px;border-radius:1px}.r18-vault>i{position:absolute;z-index:-1;pointer-events:none}
+.r18-fx{position:absolute;z-index:3;left:50%;top:46%}.r18-fx i{position:absolute;margin:-4px;border-radius:1px;opacity:0}.r18-vault>i{position:absolute;z-index:-1;pointer-events:none}
 .r18-lock{position:absolute;z-index:1;inset:-100%;margin:auto;width:20em;height:24em;font-size:12px}
 .r18-shk,.r18-lock::before,.r18-lock::after{position:absolute;inset:0;width:100%;height:100%;transform-origin:72% 50%}
 .r18-lock::before,.r18-lock::after{content:"";inset:45% 8% 2.5%;width:auto;height:auto;border-radius:2.6em;background:linear-gradient(#ffd877,#f2b43c 55%,#c68714);box-shadow:inset 0 .3em #fff8}
 .r18-lock::after{inset:55% 15% 17.5%;border-radius:1.3em;background:#10262f;box-shadow:0 0 0 .3em #7a520880}
 .r18-dial{position:absolute;z-index:1;left:18%;top:57.5%;width:64%;height:22.5%;display:flex;gap:.45em}
-.r18-dial i{position:relative;flex:1;overflow:hidden;border-radius:.6em;background:linear-gradient(90deg,#aeb9be,#f3f6f7 48%,#aab5ba)}
+.r18-dial i{position:relative;flex:1;overflow:hidden;border-radius:.6em;background:linear-gradient(90deg,#08161b,#1e4049 48%,#08161b)}
 .r18-dial i::after,.r18-dial i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#10262fb3,#10262f00 34% 66%,#10262fb3)}
 .r18-dial i::before{z-index:1;background:none;box-shadow:inset 0 0 0 .22em var(--sun);opacity:0;animation:r18lit .25s var(--wl,1s) both}
 @keyframes r18lit{to{opacity:1}}
-.r18-dial b{display:block;width:1ch;margin:0 auto;word-break:break-all;font:600 3.2em/1.6875 var(--mono);color:#10262f}
+.r18-dial b{display:block;white-space:pre-line;text-align:center;font:2.4em/2.25 sans-serif;color:var(--rk)}
 @media (max-width:560px){.r18-lock{font-size:9px}.r18-vault{border-radius:22px;padding-inline:8px}.r18-vault .esc-open-h{font-size:26px}.r18-vault .lead{font-size:15.5px}.esc-rank{padding:14px 12px 16px;gap:6px}.esc-rank-top{font-size:11.5px;letter-spacing:.05em}.r18-medal{width:104px;height:130px}.r18-rays{transform:scale(.84)}.esc-rank-key{font-size:12.5px}.esc-rank-stars{gap:2px;--ss:clamp(16px,5.4vw,22px)}}
 /* scene (ms): wheels 150-1100, shackle and burst 1120, card 1640, stars 2280-3400 */
 .r18-open.play .r18-shk{animation:r18shk .56s 1.12s both}
@@ -2029,9 +2029,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   let openTimer = 0;
   function viewOpen() {
     const code = lockCode();
-    // v1.1 (B10): the rank card, the button after the scene (fx). The wheels hold 0 to 9, never the code as text; the lock goes, so the end shows no code.
+    // v1.1 (B10): the rank card, the button after the scene (fx). The wheels roll shapes to a star: no digits, never the code (pairs nearby can look).
     if (ACC) { const r = run(), rk = rankOf(r.first, r.done) || 'brons', play = !RM() && fxFor !== r.openAt && now() - (r.openAt || 0) < 600;
-      const lock = play && /^\d{1,6}$/.test(code) ? `<div class="r18-lock" aria-hidden="true"><svg class="r18-shk" viewBox="0 0 200 240" fill="none"><path d="M56 122V76a44 44 0 0 1 88 0v46" stroke="#8e9ca2" stroke-width="21"/><path d="M50 118V76a50 50 0 0 1 50-50" stroke="#fff8" stroke-width="4"/></svg><div class="r18-dial">${'<i><b>012345678901234567890123456789</b></i>'.repeat(code.length)}</div></div>` : '';
+      const lock = play && /^\d{1,6}$/.test(code) ? `<div class="r18-lock" aria-hidden="true"><svg class="r18-shk" viewBox="0 0 200 240" fill="none"><path d="M56 122V76a44 44 0 0 1 88 0v46" stroke="#8e9ca2" stroke-width="21"/><path d="M50 118V76a50 50 0 0 1 50-50" stroke="#fff8" stroke-width="4"/></svg><div class="r18-dial">${('<i><b>' + [...'●◆▲■✦●◆▲■✦●◆▲■✦●★●'].join('\n') + '</b></i>').repeat(code.length)}</div></div>` : '';
       return `<header class="top">${brand()}</header><section class="esc-win esc-opened esc-accopen r18-open ${play ? 'play' : 'done'}" id="r18scene"><div class="r18-vault r18-${rk}"><i class="r18-glow"></i>
         <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div><p class="lead">${t('accOpenLead')}</p>
         <div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${t('pStopSkip')}</button></div><p class="sr" role="status" id="rankann"></p></div></section>`; }
@@ -2051,9 +2051,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   // The scene (timeline in the CSS); the stars count on their animationstart. A tap, Enter, Space or Esc shows the end state.
   function sceneStart() {
     const sc = $('r18scene'); if (!sc || !sc.classList.contains('play')) return fxStop(); if (sc.dataset.on) return; sc.dataset.on = 1; fxStop();
-    const f = fx = { t: [] }, r = run(), code = lockCode(), cnt = sc.querySelector('.r18-cnt'); let n = 0;
-    sc.querySelectorAll('.r18-dial i').forEach((w, i) => { const k = 20 + +code[i], d = 520 + 90 * i, s = 150 + 60 * i; w.style.setProperty('--wl', s + d - 60 + 'ms');
-      w.firstChild.animate([{ transform: `translateY(${-1.6875 * (k - 8 - 2 * i)}em)` }, { transform: `translateY(${-1.6875 * k}em)` }], { duration: d, delay: s, easing: 'cubic-bezier(.2,.75,.3,1.06)', fill: 'both' }); });
+    const f = fx = { t: [] }, r = run(), cnt = sc.querySelector('.r18-cnt'); let n = 0;
+    sc.querySelectorAll('.r18-dial i').forEach((w, i) => { const k = 16, d = 520 + 90 * i, s = 150 + 60 * i; w.style.setProperty('--wl', s + d - 60 + 'ms');
+      w.firstChild.animate([{ transform: `translateY(${-2.25 * (k - 8 - 2 * i)}em)` }, { transform: `translateY(${-2.25 * k}em)` }], { duration: d, delay: s, easing: 'cubic-bezier(.2,.75,.3,1.06)', fill: 'both' }); });
     sc.querySelectorAll('.esc-rank-stars .on').forEach((x, i) => { x.style.animationDelay = 2280 + 58 * i + 'ms'; });
     sc.addEventListener('animationstart', e => { if (e.animationName === 'r18star' && cnt) cnt.style.setProperty('--n', ++n); });
     burst(sc); f.t.push(setTimeout(() => { fxStop(); fxFor = r.openAt; sc.querySelectorAll('.r18-lock, .r18-fx').forEach(x => x.remove()); }, SCENE_MS));
@@ -2069,12 +2069,13 @@ window.E18_LESSON=@@E18_LESSON@@;
     const b = sc.querySelector('.r18-fx'), cs = getComputedStyle(sc.firstChild), R = Math.random, C = ['--m1', '--m2', '--m4'].map(k => cs.getPropertyValue(k).trim()).concat('#fff'); if (!b) return;
     for (let i = 0; i < 20; i++) { const e = document.createElement('i'), a = R() * 7, v = 110 + R() * 230, x = Math.cos(a) * v, y = Math.sin(a) * v * .8 - 70, s = 6 + R() * 7;
       e.style.background = C[i % 4]; e.style.width = s + 'px'; e.style.height = s * 1.6 + 'px'; b.appendChild(e);
-      e.animate([{ transform: 'none', easing: 'cubic-bezier(.1,.8,.3,1)' }, { transform: `translate(${x}px,${y}px) rotate(${R() * 360}deg)`, opacity: 1, offset: .35, easing: 'cubic-bezier(.5,0,1,1)' }, { transform: `translate(${x * 1.3}px,${y + 240}px) rotate(${R() * 900}deg)`, opacity: 0 }], { duration: 800 + R() * 400, delay: 1150, fill: 'both' }); }
+      e.animate([{ transform: 'none', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' }, { transform: `translate(${x}px,${y}px) rotate(${R() * 360}deg)`, opacity: 1, offset: .35, easing: 'cubic-bezier(.5,0,1,1)' }, { transform: `translate(${x * 1.3}px,${y + 240}px) rotate(${R() * 900}deg)`, opacity: 0 }], { duration: 800 + R() * 400, delay: 1150, fill: 'forwards' }); }
   }
-  // A star flies from the pill to the counter in the bar (docked at the top while the bar is out of view), which pops and counts up.
+  // A star flies from the pill to the counter in the bar (from 480 px wide docked at the top while the bar is out of view), which pops and counts up.
   function starFly() {
     const r = run(), hs = $('hudstars'), src = document.querySelector('#stargot .r18-st'); if (!hs || !src) return;
     const hn = hs.querySelector('.r18-hn'), sb = src.getBoundingClientRect(), hb = hs.getBoundingClientRect(), out = hb.bottom < 6 || hb.top > innerHeight, fly = document.createElement('div'), o = { duration: 640, delay: 220, fill: 'both' }, up = [{ transform: 'translateY(-160%)' }, { transform: 'none' }];
+    if (out && innerWidth < 480) return; // a phone: no counter at the top; the pill pops and the bar already has the number
     hn.textContent = t('accOf', r.first - 1, r.done); if (out) { hs.classList.add('r18-mini'); hs.animate(up, 300); }
     const ti = hs.querySelector('.r18-st').getBoundingClientRect(), x = sb.left + sb.width / 2, y = sb.top + sb.height / 2;
     fly.className = 'r18-fly'; fly.innerHTML = '<i>' + starSvg + '</i>'; fly.style.left = x + 'px'; fly.style.top = y + 'px'; document.body.appendChild(fly);
