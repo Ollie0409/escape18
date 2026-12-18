@@ -101,9 +101,8 @@ test('one contact address everywhere (olivierrunge@gmail.com), no unfilled {CONT
   const other = new Map(), placeholders = [];
   const ok = new Set(['olivierrunge@gmail.com', 'noreply@anthropic.com']);
   // Not contact addresses: placeholders in forms, fictional senders in the lessons (*.example, the fake Belastingdienst address of the
-  // phishing room) and the Rotterdam Jongerenloket on the municipal pages. The old project address is checked in its own test below.
-  // Added 6 Dec 2026: the local help in the demo gemeente-editie of the 18-check (18-check.html?g=voorne-aan-zee): the gemeente and Stichting PUSH.
-  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl|voorneaanzee\.nl|stichting-push\.nl)$|^valse-email@belastingdienst\.nl$|^escape18nl@outlook\.com$/;
+  // phishing room) and the help addresses on the municipal pages (Rotterdam Jongerenloket; Voorne aan Zee gemeente, sociaal gebiedsteam and Stichting PUSH). The old project address is checked in its own test below.
+  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl|voorneaanzee\.nl|sociaalgebiedsteam\.nl|stichting-push\.nl)$|^valse-email@belastingdienst\.nl$|^escape18nl@outlook\.com$/;
   const scan = (name, s) => {
     for (const m of s.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)) { const a = m[0].toLowerCase().replace(/^u003c/, ''); if (!ok.has(a) && !allowExample.test(a) && !/\.(png|jpg|svg|webp)$/.test(a)) other.set(a, (other.get(a) || []).concat(name)); }
     if (/\{CONTACT\}/.test(s)) placeholders.push(name);
@@ -377,7 +376,7 @@ test('waarde3: toegankelijkheid, ICT en privacy and pers are linked, in the site
   expect(shells.length).toBeGreaterThan(30);
   const missing = [];
   for (const f of shells) {
-    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const pre = '../'.repeat(rel(f).split(path.sep).length - 1);
     const foot = (fs.readFileSync(f, 'utf8').match(/<footer class="foot">[\s\S]*?<\/footer>/) || [''])[0];
     for (const p of ['toegankelijkheid.html']) if (!foot.includes(`href="${pre}${p}"`)) missing.push(rel(f) + ' -> ' + p);
   }
@@ -502,7 +501,7 @@ test('audit-site: footer licence and disclaimer are correct on every Dutch page;
     if (!foot.includes('U mag de lessen gebruiken, delen en aanpassen, met naamsvermelding en onder dezelfde licentie.')) bad.push(rel(f) + ': licence line');
     if (!foot.includes('De personen, bedrijven en documenten in de lessen zijn verzonnen. Echte instanties zoals DUO en de Belastingdienst worden genoemd om de regels uit te leggen; zij werken niet mee aan Escape 18.')) bad.push(rel(f) + ': disclaimer');
     if (/Alle mensen, merken en documenten|niet commercieel|geen geld mee verdienen|niet om er geld mee te verdienen/.test(t)) bad.push(rel(f) + ': old wording');
-    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const pre = '../'.repeat(rel(f).split(path.sep).length - 1);
     const footer = (t.match(/<footer class="foot">[\s\S]*?<\/footer>/) || [''])[0];
     if (!footer.includes(`<li><a href="${pre}privacy.html">Privacy</a></li><li><a href="${pre}voorwaarden.html">Voorwaarden</a></li>`)) bad.push(rel(f) + ': Voorwaarden link next to Privacy');
   }
@@ -596,7 +595,7 @@ test('jongerenwerk: sitemap, footer link on every Dutch page, same status bar, h
   const bad = [];
   for (const f of NL_SHELLS()) {
     const t = fs.readFileSync(f, 'utf8');
-    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const pre = '../'.repeat(rel(f).split(path.sep).length - 1);
     const nav = (t.match(/<nav aria-label="Voor wie">[\s\S]*?<\/nav>/) || [''])[0];
     if (!nav.includes(`<li><a href="${pre}ouders.html">Ouders</a></li><li><a href="${pre}jongerenwerk.html">Jongerenwerk en bibliotheek</a></li>`)) bad.push(rel(f) + ': jongerenwerk footer link');
   }

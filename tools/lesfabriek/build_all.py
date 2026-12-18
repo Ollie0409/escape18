@@ -75,12 +75,25 @@ def render(template, lesson, version):
     return s[:ci] + h + s[ci + len(PH['csp']):]
 
 
+def with_edition(template, gid):
+    ed = json.load(open(f'{SRC}/gemeenten/{gid}.json', encoding='utf-8'))['edition']
+    lines = template.split('\n')
+    hit = [i for i, l in enumerate(lines) if l.startswith('window.E18_EDITION=')]
+    meta = [i for i, l in enumerate(lines) if l.startswith('<meta name="e18-edition" content="')]
+    assert len(hit) == 1 and len(meta) == 1, 'edition template needs one E18_EDITION line and one e18-edition meta'
+    lines[hit[0]] = 'window.E18_EDITION=' + serialize(ed) + ';'
+    lines[meta[0]] = f'<meta name="e18-edition" content="{gid}">'
+    return '\n'.join(lines)
+
+
 def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
     man = man or manifest()
     page = norm_page(page)
     entry = man[page]
     lesson = json.load(open(f'{SRC}/lesdata/{page_key(page)}.json', encoding='utf-8'))
     template = open(f"{SRC}/engine/{entry['engine']}", encoding='utf-8', newline='').read()
+    if entry.get('edition'):  # gemeente-editie from src/gemeenten/<id>.json (gemeente.py): its help card replaces the one in the template
+        template = with_edition(template, entry['edition'])
     esha = hashlib.sha1(template.encode('utf-8')).hexdigest()
     version, changed = version_for(lesson, entry, esha)
     if changed:

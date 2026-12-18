@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../../assets/img/site.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1c23" media="(prefers-color-scheme: dark)">
+<title>De 18-check: wat moet je regelen rond je 18e verjaardag? · Escape 18</title>
+<meta name="description" content="Een gratis check van 3 minuten voor leerlingen van 16 tot 18 jaar en hun ouders. Je krijgt een lijst om te printen: DigiD, zorgverzekering, zorgtoeslag, DUO, stemmen en meer.">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NHM4Xe1hPfq06bOjlXeVPM/fgKPrHiOTzljXH0QHlq8=' 'sha256-w2ZsL7EcUq66agMhrJA2RQL1PVXZfyrCeTj8SCF9TNo='; style-src 'self' 'sha256-CtWqvNc/vrOU0Nqq2xm4qoY8usRj19qgy2MOIX2Tr6w='; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+<script>(function(){try{var t=localStorage.getItem('e18-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="stylesheet" href="../../../assets/e18.css">
+<style>
+.ck-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-2,14px);padding:clamp(16px,3vw,28px);max-width:820px}
+.ck-q{border:0;margin:0 0 26px;padding:0;min-width:0}
+.ck-q legend{font-weight:750;font-size:var(--step-1);padding:0;margin:0 0 10px;line-height:1.3}
+.ck-q .ck-n{color:var(--muted);font-weight:650;margin-right:6px}
+.ck-opts{display:grid;gap:8px}
+.ck-opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--bg);cursor:pointer;line-height:1.35}
+.ck-opt input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
+.ck-opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.ck-opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.ck-date{font:inherit;font-size:17px;min-height:50px;padding:10px 14px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}
+.ck-date:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.ck-hint{margin:0 0 8px;color:var(--muted);font-size:var(--step--1)}
+.ck-err{margin:0 0 16px;padding:10px 14px;border-left:4px solid var(--alert,#b42318);background:var(--code-soft);border-radius:0 8px 8px 0;font-weight:650}
+.ck-row{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 0}
+.ck-privacy{margin:14px 0 20px;color:var(--muted);font-size:var(--step--1);max-width:62ch}
+.ck-list{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px;max-width:820px}
+.ck-item{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;break-inside:avoid;overflow-wrap:anywhere}
+.ck-item h4{margin:0 0 6px;font-size:var(--step-1);font-family:var(--font-display);line-height:1.25}
+.ck-item p{margin:0 0 6px}
+.ck-do{font-size:var(--step-0);font-weight:600}
+.ck-when,.ck-les,.ck-src{font-size:var(--step--1);color:var(--muted)}
+.ck-when b,.ck-les b,.ck-src b{color:var(--ink)}
+.ck-group{margin:26px 0 12px;font-size:var(--step-2)}
+.ck-sum{margin:0 0 6px;max-width:62ch}
+.ck-print-head{display:none}
+.ck-sources li{margin:0 0 10px;overflow-wrap:anywhere}
+.ck-sources .ck-fact{display:block;color:var(--muted);font-size:var(--step--1)}
+.ck-row+.ck-hint{margin-top:10px}
+.ck-editie{margin:0 0 14px;font-weight:700}
+.ck-editie span{display:block;margin-top:2px;font-weight:400;color:var(--muted);font-size:var(--step--1)}
+.ck-hulp{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:16px 18px;margin:0 0 28px;max-width:820px}
+.ck-hulp h3{margin:0 0 6px}
+.ck-hulp-note{margin:0 0 6px;color:var(--muted);font-size:var(--step--1)}
+.ck-hulp ul{list-style:none;margin:0;padding:0}
+.ck-hulp li{border-top:1px solid var(--line);padding:12px 0;break-inside:avoid;overflow-wrap:anywhere}
+.ck-hulp h4{margin:0 0 6px;font-size:var(--step-1);font-family:var(--font-display);line-height:1.25}
+.ck-hulp li p{margin:0 0 6px}
+.ck-contact{font-size:var(--step--1)}
+@media print{
+.ck-form,.ck-teacher,.noprint{display:none!important}
+.ck-print-head{display:block;margin:0 0 10pt}
+.ck-item{border:1px solid #777;padding:8pt 10pt;margin:0}
+.ck-item h4::before{content:"";display:inline-block;width:11pt;height:11pt;border:1.5px solid #000;margin-right:8pt;vertical-align:-1pt}
+.ck-item a{color:#000}
+.ck-item a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all}
+.ck-when,.ck-les,.ck-src{color:#000}
+.ck-group{font-size:13pt}
+.ck-sources{display:none}
+.ck-hulp{border:1px solid #777;padding:8pt 10pt}
+.ck-hulp-note{color:#000}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="top"><div class="wrap"><a class="brand" href="../../../index.html" aria-label="Escape 18, naar de homepage"><svg viewBox="0 -0.63 156.46 41.00" class="logo" aria-hidden="true" focusable="false"><path d="M2.4 28.5V7.2H20V11.5H7.9V15.5H18.4V19.8H7.9V24.2H20.2V28.5ZM30.2 28.9Q28.6 28.9 27.2 28.5Q25.8 28.2 24.7 27.5Q23.7 26.9 23 25.9Q22.4 25 22.4 23.7Q22.4 23.6 22.4 23.5Q22.4 23.4 22.5 23.3H27.3Q27.3 23.3 27.3 23.4Q27.3 23.5 27.3 23.5Q27.3 24.2 27.7 24.7Q28.1 25.1 28.8 25.3Q29.5 25.5 30.3 25.5Q30.9 25.5 31.6 25.4Q32.2 25.3 32.7 25Q33.2 24.7 33.2 24.1Q33.2 23.4 32.6 23.1Q32 22.7 31.1 22.5Q30.1 22.3 29 22.1Q28 21.8 26.9 21.5Q25.8 21.2 24.8 20.6Q23.9 20.1 23.4 19.2Q22.8 18.4 22.8 17Q22.8 15.6 23.4 14.6Q24 13.6 25.1 13Q26.1 12.3 27.5 12.1Q28.9 11.8 30.4 11.8Q31.9 11.8 33.2 12.1Q34.4 12.3 35.5 12.9Q36.5 13.5 37.1 14.4Q37.7 15.3 37.7 16.4Q37.7 16.6 37.7 16.8Q37.7 16.9 37.7 17H32.9V16.8Q32.9 16.2 32.5 15.9Q32.2 15.5 31.6 15.3Q31 15.1 30.3 15.1Q29.9 15.1 29.4 15.2Q29 15.3 28.6 15.4Q28.2 15.6 28 15.8Q27.7 16.1 27.7 16.4Q27.7 16.9 28.1 17.2Q28.6 17.5 29.2 17.7Q29.9 17.9 30.8 18.1Q31.9 18.3 33.2 18.6Q34.5 18.9 35.6 19.3Q36.7 19.8 37.4 20.8Q38.1 21.7 38.1 23.4Q38.1 24.9 37.5 26Q36.9 27 35.8 27.7Q34.7 28.3 33.3 28.6Q31.9 28.9 30.2 28.9ZM48.5 28.9Q45.8 28.9 43.9 27.9Q42 27 41 25.1Q40 23.2 40 20.3Q40 17.4 41 15.5Q42.1 13.6 44 12.7Q45.8 11.8 48.5 11.8Q50.3 11.8 51.7 12.2Q53.2 12.6 54.3 13.4Q55.4 14.2 56 15.5Q56.6 16.8 56.6 18.5H51.6Q51.6 17.5 51.2 16.8Q50.9 16.1 50.2 15.8Q49.5 15.4 48.5 15.4Q47.3 15.4 46.6 15.9Q45.8 16.4 45.5 17.4Q45.2 18.4 45.2 19.8V20.9Q45.2 22.3 45.5 23.3Q45.8 24.2 46.6 24.7Q47.4 25.2 48.6 25.2Q49.7 25.2 50.4 24.9Q51.1 24.5 51.4 23.8Q51.8 23.1 51.8 22.1H56.6Q56.6 23.8 56 25.1Q55.4 26.4 54.3 27.2Q53.2 28 51.7 28.5Q50.3 28.9 48.5 28.9ZM64 28.9Q62.9 28.9 62 28.7Q61 28.5 60.2 28Q59.4 27.4 58.9 26.5Q58.5 25.6 58.5 24.3Q58.5 22.5 59.2 21.4Q60 20.3 61.4 19.6Q62.8 19 64.8 18.8Q66.8 18.5 69.3 18.5V17.5Q69.3 16.8 69 16.3Q68.7 15.8 68.2 15.6Q67.6 15.3 66.7 15.3Q65.9 15.3 65.3 15.5Q64.7 15.7 64.4 16Q64.1 16.4 64.1 16.9V17.2H59.1Q59.1 17 59.1 16.9Q59.1 16.8 59.1 16.6Q59.1 15.1 60 14.1Q60.9 13 62.6 12.4Q64.3 11.8 66.7 11.8Q69 11.8 70.7 12.3Q72.4 12.9 73.4 14.1Q74.3 15.2 74.3 17.1V24Q74.3 24.6 74.6 24.9Q74.9 25.2 75.4 25.2H76.4V28.3Q76.1 28.5 75.3 28.7Q74.6 28.9 73.6 28.9Q72.5 28.9 71.7 28.6Q71 28.3 70.4 27.9Q69.9 27.4 69.8 26.7H69.5Q68.9 27.4 68.2 27.8Q67.4 28.3 66.3 28.6Q65.3 28.9 64 28.9ZM65.8 25.4Q66.6 25.4 67.2 25.2Q67.8 24.9 68.3 24.5Q68.7 24.2 69 23.6Q69.3 23 69.3 22.4V21.3Q67.5 21.3 66.2 21.6Q64.9 21.8 64.3 22.3Q63.6 22.9 63.6 23.7Q63.6 24.3 63.9 24.6Q64.2 25 64.7 25.2Q65.2 25.4 65.8 25.4ZM78.2 34.3V12.2H82.3L82.7 14.4H83Q83.8 13 85.1 12.4Q86.4 11.8 87.9 11.8Q90 11.8 91.5 12.7Q93 13.7 93.8 15.5Q94.6 17.4 94.6 20.3Q94.6 23.2 93.8 25.1Q93 27 91.5 27.9Q90.1 28.9 88 28.9Q87 28.9 86.2 28.7Q85.3 28.4 84.6 28Q83.9 27.5 83.4 26.8H83.2V34.3ZM86.4 24.9Q87.5 24.9 88.2 24.4Q88.9 24 89.2 23.1Q89.5 22.2 89.5 20.9V19.8Q89.5 18.5 89.2 17.6Q88.9 16.7 88.2 16.2Q87.5 15.8 86.4 15.8Q85.2 15.8 84.6 16.3Q83.9 16.8 83.5 17.7Q83.2 18.7 83.2 19.9V20.7Q83.2 21.6 83.4 22.4Q83.5 23.2 83.9 23.7Q84.3 24.3 84.9 24.6Q85.5 24.9 86.4 24.9ZM105.4 28.9Q102.6 28.9 100.6 28Q98.7 27 97.6 25.2Q96.6 23.3 96.6 20.3Q96.6 17.4 97.6 15.5Q98.6 13.7 100.6 12.7Q102.5 11.8 105.2 11.8Q107.8 11.8 109.7 12.7Q111.5 13.6 112.5 15.4Q113.5 17.3 113.5 20.3V21.3H101.7Q101.7 22.6 102.1 23.5Q102.5 24.4 103.3 24.9Q104 25.4 105.3 25.4Q106.1 25.4 106.7 25.2Q107.3 25 107.7 24.6Q108.1 24.3 108.3 23.8Q108.5 23.3 108.5 22.7H113.5Q113.5 24.2 112.9 25.3Q112.4 26.5 111.3 27.3Q110.3 28.1 108.8 28.5Q107.3 28.9 105.4 28.9ZM101.8 18.5H108.3Q108.3 17.7 108.1 17.1Q107.9 16.5 107.5 16.1Q107.1 15.7 106.6 15.5Q106 15.3 105.3 15.3Q104.2 15.3 103.4 15.7Q102.7 16 102.3 16.8Q101.9 17.5 101.8 18.5Z" fill="currentColor"/><rect x="120.46" y="-0.13" width="36" height="36" rx="7" fill="#f2b43c"/><path d="M120.46 7.79 138.46 20.03 156.46 7.79" fill="none" stroke="#10262f" stroke-opacity=".18" stroke-width="1.4"/><path d="M124.5 27.3V23.7H128.6V15.3H124.5V12.6Q125.6 12.5 126.8 12.1Q128.1 11.8 129.3 11.2Q130.5 10.6 131.5 10.1H133.1V23.7H137V27.3ZM145.4 27.6Q143.2 27.6 141.6 27Q140 26.4 139.2 25.2Q138.4 24.1 138.4 22.5Q138.4 21 139.1 20.1Q139.8 19.2 141.1 18.5Q139.9 17.6 139.4 16.8Q138.9 15.9 138.9 14.8Q138.9 13.2 139.8 12.1Q140.6 11 142.1 10.4Q143.5 9.8 145.4 9.8Q147.2 9.8 148.7 10.4Q150.1 11 151 12.1Q151.8 13.2 151.8 14.8Q151.8 15.9 151.4 16.8Q150.9 17.6 149.7 18.5Q151 19.2 151.7 20.1Q152.4 21 152.4 22.5Q152.4 24.1 151.6 25.2Q150.7 26.4 149.2 27Q147.6 27.6 145.4 27.6ZM145.4 24.4Q146.5 24.4 147.2 23.8Q147.9 23.3 147.9 22.2Q147.9 21.1 147.1 20.6Q146.4 20 145.4 20Q144.3 20 143.6 20.6Q142.9 21.1 142.9 22.2Q142.9 23.3 143.6 23.8Q144.3 24.4 145.4 24.4ZM145.4 17Q146.4 17 147.1 16.5Q147.8 16 147.8 15Q147.8 13.9 147.1 13.4Q146.4 12.9 145.4 12.9Q144.3 12.9 143.7 13.4Q143 13.9 143 15Q143 16 143.7 16.5Q144.4 17 145.4 17Z" fill="#10262f"/></svg></a>
+<nav class="nav" aria-label="Hoofdmenu"><ul><li><a href="../../../lessen.html">Lessen</a></li><li><a href="../../../docenten/">Voor docenten</a></li><li><a href="../../../pilot.html">Pilot</a></li><li><a href="../../../onderbouwing.html">Onderbouwing</a></li><li><a href="../../../ouders.html">Ouders</a></li><li><a href="../../../team.html">Team</a></li><li><a href="../../../over.html">Over</a></li></ul></nav>
+<div class="tools"><a class="iconbtn langlink" href="../../../en/index.html" lang="en" hreflang="en" aria-label="English: this page in English">EN</a><button type="button" class="iconbtn" id="themebtn" aria-pressed="false" aria-label="Donker thema gebruiken"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span class="tlabel sr">Donker</span></button>
+<details class="menu"><summary class="iconbtn" aria-label="Menu openen">Menu</summary><nav class="menu-panel" aria-label="Menu"><div class="wrap"><ul><li><a href="../../../index.html">Home<small>Start</small></a></li><li><a href="../../../lessen.html">Lessen<small>21 lessen</small></a></li><li><a href="../../../docenten/">Voor docenten<small>Zo gaat een les</small></a></li><li><a href="../../../pilot.html">Pilot<small>Gratis meedoen</small></a></li><li><a href="../../../onderbouwing.html">Onderbouwing<small>Stand en bewijs</small></a></li><li><a href="../../../ouders.html">Ouders<small>Wat leert mijn kind</small></a></li><li><a href="../../../team.html">Team<small>Wie zit erachter</small></a></li><li><a href="../../../over.html">Over Escape 18<small>Wie en hoe</small></a></li><li><a href="../../../en/index.html" lang="en" hreflang="en">English<small>This page in English</small></a></li></ul></div></nav></details></div>
+</div></header>
+<aside class="status" aria-label="Status van Escape 18"><div class="wrap"><b>Pilot</b><span class="st-long">Gratis. De eerste scholen geven de lessen in december en januari.</span><span class="st-short">Gratis. Eerste lessen in december en januari.</span><a href="../../../onderbouwing.html"><span class="st-long">Lees de stand</span><span class="st-short">Stand</span></a></div></aside>
+<main id="inhoud">
+<section class="page-hero"><div class="wrap"><p class="ck-editie noprint" id="ck-editie" hidden></p><p class="kenmerk"><span>Gratis</span><span>voor leerlingen van 16 tot 18 jaar en hun ouders</span></p><h1>De 18-check</h1><p class="lede">In 3 minuten weet je wat je rond je 18e verjaardag moet regelen. Je krijgt een lijst voor jezelf, met per punt wanneer je het doet en waar je het regelt. Die lijst kun je printen.</p></div></section>
+<section class="section tight"><div class="wrap">
+<div class="note ck-teacher"><p><b>Voor docenten.</b> Gebruik dit als huiswerk na de les. Leerlingen vullen het thuis in. Er is geen account en er wordt niets verzameld. Bij elk punt staat de les die erbij past.</p></div>
+<div class="ck-card ck-form">
+<h2 id="ck-vragen-h">8 korte vragen</h2>
+<p class="ck-privacy" id="ck-privacy">Wat je invult blijft in je browser. Er wordt niets opgeslagen of verstuurd, en je vult geen naam in. Ben je ouder? Lees dan overal &lsquo;je&rsquo; als &lsquo;uw kind&rsquo;.</p>
+<noscript><p class="ck-err">Deze check werkt alleen met JavaScript aan. De lijst met bronnen onderaan de pagina werkt wel.</p></noscript>
+<form id="ck-form" novalidate aria-labelledby="ck-vragen-h">
+<p id="ck-error" class="ck-err" role="alert" hidden></p>
+<div class="ck-q"><label for="ck-datum" class="ck-lbl"><b><span class="ck-n">1.</span>Op welke dag word of werd je 18?</b></label><p class="ck-hint" id="ck-datum-hint">Vul de datum van je 18e verjaardag in.</p><input class="ck-date" type="date" id="ck-datum" name="datum" min="2005-01-01" max="2032-12-31" aria-describedby="ck-datum-hint" required></div>
+<fieldset class="ck-q" data-q="wonen"><legend><span class="ck-n">2.</span>Woon je thuis?</legend><div class="ck-opts">
+<label class="ck-opt"><input type="radio" name="wonen" value="thuis"><span>Ja, bij mijn ouders of verzorgers</span></label>
+<label class="ck-opt"><input type="radio" name="wonen" value="kamers"><span>Nee, ik woon op kamers of ga binnenkort verhuizen</span></label></div></fieldset>
+<fieldset class="ck-q" data-q="nu"><legend><span class="ck-n">3.</span>Wat doe je nu?</legend><div class="ck-opts">
+<label class="ck-opt"><input type="radio" name="nu" value="vo"><span>Ik zit op school (vmbo, havo of vwo)</span></label>
+<label class="ck-opt"><input type="radio" name="nu" value="mbo"><span>Ik zit op het mbo (bol, dus op school)</span></label>
+<label class="ck-opt"><input type="radio" name="nu" value="anders"><span>Iets anders, bijvoorbeeld hbo, universiteit of werk</span></label></div></fieldset>
+<fieldset class="ck-q" data-q="daarna"><legend><span class="ck-n">4.</span>Wat wil je daarna doen?</legend><div class="ck-opts">
+<label class="ck-opt"><input type="radio" name="daarna" value="mbo"><span>Naar het mbo</span></label>
+<label class="ck-opt"><input type="radio" name="daarna" value="hbo"><span>Naar het hbo of de universiteit</span></label>
+<label class="ck-opt"><input type="radio" name="daarna" value="werk"><span>Gaan werken</span></label>
+<label class="ck-opt"><input type="radio" name="daarna" value="blijf"><span>Ik blijf in mijn huidige opleiding</span></label>
+<label class="ck-opt"><input type="radio" name="daarna" value="weetniet"><span>Dat weet ik nog niet</span></label></div></fieldset>
+<fieldset class="ck-q" data-q="bijbaan"><legend><span class="ck-n">5.</span>Heb je een bijbaan?</legend><div class="ck-opts">
+<label class="ck-opt"><input type="radio" name="bijbaan" value="ja"><span>Ja</span></label>
+<label class="ck-opt"><input type="radio" name="bijbaan" value="bijna"><span>Nee, maar ik ga er een zoeken</span></label>
+<label class="ck-opt"><input type="radio" name="bijbaan" value="nee"><span>Nee</span></label></div></fieldset>
+<fieldset class="ck-q" data-q="digid"><legend><span class="ck-n">6.</span>Heb je een DigiD?</legend><div class="ck-opts">
+<label class="ck-opt"><input type="radio" name="digid" value="ja"><span>Ja</span></label>
+<label class="ck-opt"><input type="radio" name="digid" value="nee"><span>Nee</span></label>
+<label class="ck-opt"><input type="radio" name="digid" value="weetniet"><span>Dat weet ik niet</span></label></div></fieldset>
+<fieldset class="ck-q" data-q="zorg"><legend><span class="ck-n">7.</span>Wie regelt en betaalt nu je zorgverzekering?</legend><div class="ck-opts">
+<label class="ck-opt"><input type="radio" name="zorg" value="ouders"><span>Mijn ouders of verzorgers</span></label>
+<label class="ck-opt"><input type="radio" name="zorg" value="zelf"><span>Ik zelf, ik heb een eigen verzekering</span></label>
+<label class="ck-opt"><input type="radio" name="zorg" value="weetniet"><span>Dat weet ik niet</span></label></div></fieldset>
+<fieldset class="ck-q" data-q="bank"><legend><span class="ck-n">8.</span>Heb je een eigen bankrekening?</legend><div class="ck-opts">
+<label class="ck-opt"><input type="radio" name="bank" value="ja"><span>Ja</span></label>
+<label class="ck-opt"><input type="radio" name="bank" value="nee"><span>Nee</span></label></div></fieldset>
+<div class="ck-row"><button type="submit" class="btn btn-primary" id="ck-maak">Maak mijn lijst</button></div>
+</form>
+</div>
+<div id="ck-resultaat" tabindex="-1" hidden>
+<div class="ck-print-head"><p><b>Escape 18, De 18-check.</b> Gecontroleerd op 4 december 2026. Bedragen en data kunnen veranderen; kijk altijd ook op de officiële link.</p><p id="ck-print-editie" hidden></p></div>
+<h2 id="ck-res-h">Jouw lijst</h2>
+<p class="ck-sum" id="ck-sum" aria-live="polite"></p>
+<p class="muted small" id="ck-advies">Deze lijst is informatie, geen persoonlijk advies over geld of verzekeringen. Datums en bedragen kunnen veranderen: kijk bij elk punt ook op de officiële link. Twijfel je? Vraag het je ouders of je mentor, of bel gratis met Geldfit: 0800-8115.</p>
+<div class="ck-row noprint"><button type="button" class="btn btn-primary" id="ck-print">Print mijn lijst</button><button type="button" class="btn btn-ghost" id="ck-ics">Zet in mijn agenda</button><a class="btn btn-ghost" id="ck-mail" href="mailto:?subject=De%2018-check%20van%20Escape%2018&amp;body=Kijk%20eens%20naar%20deze%20gratis%20check%20voor%20rond%20je%2018e%20verjaardag%3A%20https%3A%2F%2Follie0409.github.io%2Fescape18%2Fg%2Fmaassluis%2F18-check%2F">Deel met je ouders</a><button type="button" class="btn btn-ghost" id="ck-opnieuw">Opnieuw beginnen</button></div>
+<p class="ck-hint noprint">Met &lsquo;Zet in mijn agenda&rsquo; maak je een agendabestand van de punten met een datum, met een herinnering 7 dagen ervoor. Dat bestand maak je zelf en het blijft op je apparaat.</p>
+<p class="ck-hint noprint" id="ck-ics-status" role="status"></p>
+<div id="ck-groups"></div>
+<h3 class="ck-group" id="ck-ouders-h">Voor je ouders</h3>
+<ul class="ck-list" id="ck-ouders"></ul>
+<section class="ck-hulp" id="ck-hulp" aria-labelledby="ck-hulp-h" hidden></section>
+<p class="ck-privacy">Dit staat alleen op je scherm. Sluit je de pagina, dan is je lijst weg. Print je lijst of bewaar hem als pdf als je hem wilt houden.</p>
+</div>
+<section id="bronnen" class="ck-sources" aria-labelledby="ck-bronnen-h">
+<h2 id="ck-bronnen-h">Bronnen</h2>
+<p>Elk feit in de lijst is op <b>4 december 2026</b> gecontroleerd op de officiële pagina hieronder. De lijst is bedoeld voor schooljaar 2026-2027. Daarna kunnen bedragen en data veranderen.</p>
+<ul class="ck-sources" id="ck-bronnenlijst">
+<li><a href="https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten">Rijksoverheid: Is een zorgverzekering verplicht?</a><span class="ck-fact">Je betaalt premie vanaf de 1e maand nadat je 18 bent geworden. Onder de 18 is er geen premie en geen eigen risico. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/eigen-risico-zorgverzekering">Rijksoverheid: Eigen risico zorgverzekering</a><span class="ck-fact">Het verplichte eigen risico is € 385 in 2026 en € 400 vanaf 2027. Kinderen onder de 18 betalen het niet. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/kan-ik-zorgtoeslag-krijgen">Rijksoverheid: Kan ik zorgtoeslag krijgen?</a><span class="ck-fact">Je moet 18 zijn en een Nederlandse zorgverzekering hebben. Je vraagt het aan in Mijn toeslagen en kunt eerst een proefberekening doen. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-ben-18-geworden-heb-ik-recht-op-toeslagen">Belastingdienst: Ik ben 18 geworden, heb ik recht op toeslagen?</a><span class="ck-fact">Vanaf je 18e verjaardag kun je waarschijnlijk toeslag krijgen. Regel vóór je 18e verjaardag je zorgverzekering. Huurtoeslag kan soms ook als je op kamers woont. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-woon-bij-mijn-ouders">Belastingdienst: Ik woon bij mijn ouders, kan ik toeslag krijgen?</a><span class="ck-fact">Voor zorgtoeslag telt alleen je eigen inkomen, ook als je ouders je premie betalen. Je inkomen kan meetellen voor de huurtoeslag van je ouders. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/digitale-overheid/hoe-vraag-ik-digid-aan">Rijksoverheid: Hoe vraag ik DigiD aan?</a><span class="ck-fact">Je vraagt DigiD aan via digid.nl, je staat ingeschreven in de BRP, en je moet je DigiD binnen 21 dagen activeren. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://duo.nl/18-jaar-worden/je-doet-voortgezet-onderwijs.jsp">DUO: Je doet voortgezet onderwijs</a><span class="ck-fact">Tegemoetkoming scholieren vanaf het kwartaal na je 18e verjaardag, aanvragen in Mijn DUO vóór 31 juli, overbrugging, en je ouders krijgen dan geen kinderbijslag meer. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.duo.nl/18-jaar-worden/je-doet-mbo.jsp">DUO: Je doet mbo</a><span class="ck-fact">Studiefinanciering in het mbo (bol) vanaf het kwartaal nadat je 18 wordt, aanvragen vóór 31 juli. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://duo.nl/18-jaar-worden/je-doet-hbo-of-universiteit.jsp">DUO: Je doet hbo of universiteit</a><span class="ck-fact">Studiefinanciering gaat in als je gaat studeren, meestal per september. Aanvragen in Mijn DUO. Vraag de aanvullende beurs altijd aan. Een lening betaal je altijd terug. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/04/17/hoger-minimumjeugdloon-vanaf-2027">Rijksoverheid: Hoger minimumjeugdloon vanaf 2027</a><span class="ck-fact">Percentages van het minimumloon per leeftijd. Op 18 jaar 50% nu en 62,5% vanaf 1 januari 2027. Op 17 jaar 39,5% nu en 50% vanaf 1 januari 2027. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://ondernemersplein.overheid.nl/minimumjeugdloon-vanaf-2027-omhoog/">Ondernemersplein (overheid.nl): Minimumjeugdloon vanaf 2027 omhoog</a><span class="ck-fact">De wet is aangenomen en gaat in op 1 januari 2027. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij">Rijksoverheid: Direct regelen voor je 18e</a><span class="ck-fact">Een eigen zorgverzekering regel je binnen een maand na je verjaardag. Vanaf 18 regel je zelf je geldzaken. Doe vanaf 1 maart aangifte; met een bijbaan krijg je vaak belasting terug. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/kan-ik-nog-uitstel-aanvragen-belastingaangifte">Belastingdienst: Kan ik nog uitstel aanvragen voor de belastingaangifte?</a><span class="ck-fact">De uiterste datum voor aangifte is 1 mei, tenzij op je aangiftebrief een andere datum staat. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/verkiezingen/stemmen-bij-verkiezingen-hoe-werkt-dat">Rijksoverheid: Stemmen bij verkiezingen, hoe werkt dat?</a><span class="ck-fact">Op woensdag 17 maart 2027 kun je stemmen voor Provinciale Staten en het waterschap. Je krijgt 2 stempassen en neemt een geldig identiteitsbewijs mee. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.rijksoverheid.nl/onderwerpen/verkiezingen/vraag-en-antwoord/wie-mag-stemmen">Rijksoverheid: Wie mag stemmen?</a><span class="ck-fact">Je moet op 17 maart 2027 18 jaar of ouder zijn en voor Provinciale Staten de Nederlandse nationaliteit hebben. Je stempas komt uiterlijk 3 maart 2027. Gecontroleerd op 4 december 2026.</span></li>
+<li><a href="https://www.wijzeringeldzaken.nl/18-worden/10-dingen-die-je-moet-regelen-als-je-18-wordt/">Wijzer in geldzaken: 10 dingen die je moet regelen als je 18 wordt</a><span class="ck-fact">Een gratis jongerenrekening wordt een gewone betaalrekening. Check bij je verzekeraar de leeftijdsgrens van de aansprakelijkheidsverzekering van je ouders. Gecontroleerd op 4 december 2026.</span></li>
+</ul>
+<p>Deze links brengen je naar de uitvoerders zelf. Ze zijn geen bron voor een feit hierboven: <a href="https://www.digid.nl/">digid.nl</a>, <a href="https://www.toeslagen.nl/">toeslagen.nl</a> en <a href="https://www.belastingdienst.nl/">belastingdienst.nl</a>.</p>
+<h3>Wat we bewust niet zeggen</h3>
+<ul>
+<li>We noemen geen bedragen voor zorgtoeslag of studiefinanciering. Die hangen van je situatie af. Gebruik de proefberekening op toeslagen.nl en kijk in Mijn DUO.</li>
+<li>De pagina over de aansprakelijkheidsverzekering en de bankrekening komt van Wijzer in geldzaken, niet van een van de ministeries zelf. Daarom staat er alleen een tip, geen regel.</li>
+</ul>
+<p class="small">Escape 18 noemt geen banken of verzekeraars en krijgt geen geld van hen.</p>
+</section>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="../../../index.html" aria-label="Escape 18, naar de homepage"><svg viewBox="0 -0.63 156.46 41.00" class="logo" aria-hidden="true" focusable="false"><path d="M2.4 28.5V7.2H20V11.5H7.9V15.5H18.4V19.8H7.9V24.2H20.2V28.5ZM30.2 28.9Q28.6 28.9 27.2 28.5Q25.8 28.2 24.7 27.5Q23.7 26.9 23 25.9Q22.4 25 22.4 23.7Q22.4 23.6 22.4 23.5Q22.4 23.4 22.5 23.3H27.3Q27.3 23.3 27.3 23.4Q27.3 23.5 27.3 23.5Q27.3 24.2 27.7 24.7Q28.1 25.1 28.8 25.3Q29.5 25.5 30.3 25.5Q30.9 25.5 31.6 25.4Q32.2 25.3 32.7 25Q33.2 24.7 33.2 24.1Q33.2 23.4 32.6 23.1Q32 22.7 31.1 22.5Q30.1 22.3 29 22.1Q28 21.8 26.9 21.5Q25.8 21.2 24.8 20.6Q23.9 20.1 23.4 19.2Q22.8 18.4 22.8 17Q22.8 15.6 23.4 14.6Q24 13.6 25.1 13Q26.1 12.3 27.5 12.1Q28.9 11.8 30.4 11.8Q31.9 11.8 33.2 12.1Q34.4 12.3 35.5 12.9Q36.5 13.5 37.1 14.4Q37.7 15.3 37.7 16.4Q37.7 16.6 37.7 16.8Q37.7 16.9 37.7 17H32.9V16.8Q32.9 16.2 32.5 15.9Q32.2 15.5 31.6 15.3Q31 15.1 30.3 15.1Q29.9 15.1 29.4 15.2Q29 15.3 28.6 15.4Q28.2 15.6 28 15.8Q27.7 16.1 27.7 16.4Q27.7 16.9 28.1 17.2Q28.6 17.5 29.2 17.7Q29.9 17.9 30.8 18.1Q31.9 18.3 33.2 18.6Q34.5 18.9 35.6 19.3Q36.7 19.8 37.4 20.8Q38.1 21.7 38.1 23.4Q38.1 24.9 37.5 26Q36.9 27 35.8 27.7Q34.7 28.3 33.3 28.6Q31.9 28.9 30.2 28.9ZM48.5 28.9Q45.8 28.9 43.9 27.9Q42 27 41 25.1Q40 23.2 40 20.3Q40 17.4 41 15.5Q42.1 13.6 44 12.7Q45.8 11.8 48.5 11.8Q50.3 11.8 51.7 12.2Q53.2 12.6 54.3 13.4Q55.4 14.2 56 15.5Q56.6 16.8 56.6 18.5H51.6Q51.6 17.5 51.2 16.8Q50.9 16.1 50.2 15.8Q49.5 15.4 48.5 15.4Q47.3 15.4 46.6 15.9Q45.8 16.4 45.5 17.4Q45.2 18.4 45.2 19.8V20.9Q45.2 22.3 45.5 23.3Q45.8 24.2 46.6 24.7Q47.4 25.2 48.6 25.2Q49.7 25.2 50.4 24.9Q51.1 24.5 51.4 23.8Q51.8 23.1 51.8 22.1H56.6Q56.6 23.8 56 25.1Q55.4 26.4 54.3 27.2Q53.2 28 51.7 28.5Q50.3 28.9 48.5 28.9ZM64 28.9Q62.9 28.9 62 28.7Q61 28.5 60.2 28Q59.4 27.4 58.9 26.5Q58.5 25.6 58.5 24.3Q58.5 22.5 59.2 21.4Q60 20.3 61.4 19.6Q62.8 19 64.8 18.8Q66.8 18.5 69.3 18.5V17.5Q69.3 16.8 69 16.3Q68.7 15.8 68.2 15.6Q67.6 15.3 66.7 15.3Q65.9 15.3 65.3 15.5Q64.7 15.7 64.4 16Q64.1 16.4 64.1 16.9V17.2H59.1Q59.1 17 59.1 16.9Q59.1 16.8 59.1 16.6Q59.1 15.1 60 14.1Q60.9 13 62.6 12.4Q64.3 11.8 66.7 11.8Q69 11.8 70.7 12.3Q72.4 12.9 73.4 14.1Q74.3 15.2 74.3 17.1V24Q74.3 24.6 74.6 24.9Q74.9 25.2 75.4 25.2H76.4V28.3Q76.1 28.5 75.3 28.7Q74.6 28.9 73.6 28.9Q72.5 28.9 71.7 28.6Q71 28.3 70.4 27.9Q69.9 27.4 69.8 26.7H69.5Q68.9 27.4 68.2 27.8Q67.4 28.3 66.3 28.6Q65.3 28.9 64 28.9ZM65.8 25.4Q66.6 25.4 67.2 25.2Q67.8 24.9 68.3 24.5Q68.7 24.2 69 23.6Q69.3 23 69.3 22.4V21.3Q67.5 21.3 66.2 21.6Q64.9 21.8 64.3 22.3Q63.6 22.9 63.6 23.7Q63.6 24.3 63.9 24.6Q64.2 25 64.7 25.2Q65.2 25.4 65.8 25.4ZM78.2 34.3V12.2H82.3L82.7 14.4H83Q83.8 13 85.1 12.4Q86.4 11.8 87.9 11.8Q90 11.8 91.5 12.7Q93 13.7 93.8 15.5Q94.6 17.4 94.6 20.3Q94.6 23.2 93.8 25.1Q93 27 91.5 27.9Q90.1 28.9 88 28.9Q87 28.9 86.2 28.7Q85.3 28.4 84.6 28Q83.9 27.5 83.4 26.8H83.2V34.3ZM86.4 24.9Q87.5 24.9 88.2 24.4Q88.9 24 89.2 23.1Q89.5 22.2 89.5 20.9V19.8Q89.5 18.5 89.2 17.6Q88.9 16.7 88.2 16.2Q87.5 15.8 86.4 15.8Q85.2 15.8 84.6 16.3Q83.9 16.8 83.5 17.7Q83.2 18.7 83.2 19.9V20.7Q83.2 21.6 83.4 22.4Q83.5 23.2 83.9 23.7Q84.3 24.3 84.9 24.6Q85.5 24.9 86.4 24.9ZM105.4 28.9Q102.6 28.9 100.6 28Q98.7 27 97.6 25.2Q96.6 23.3 96.6 20.3Q96.6 17.4 97.6 15.5Q98.6 13.7 100.6 12.7Q102.5 11.8 105.2 11.8Q107.8 11.8 109.7 12.7Q111.5 13.6 112.5 15.4Q113.5 17.3 113.5 20.3V21.3H101.7Q101.7 22.6 102.1 23.5Q102.5 24.4 103.3 24.9Q104 25.4 105.3 25.4Q106.1 25.4 106.7 25.2Q107.3 25 107.7 24.6Q108.1 24.3 108.3 23.8Q108.5 23.3 108.5 22.7H113.5Q113.5 24.2 112.9 25.3Q112.4 26.5 111.3 27.3Q110.3 28.1 108.8 28.5Q107.3 28.9 105.4 28.9ZM101.8 18.5H108.3Q108.3 17.7 108.1 17.1Q107.9 16.5 107.5 16.1Q107.1 15.7 106.6 15.5Q106 15.3 105.3 15.3Q104.2 15.3 103.4 15.7Q102.7 16 102.3 16.8Q101.9 17.5 101.8 18.5Z" fill="currentColor"/><rect x="120.46" y="-0.13" width="36" height="36" rx="7" fill="#f2b43c"/><path d="M120.46 7.79 138.46 20.03 156.46 7.79" fill="none" stroke="#10262f" stroke-opacity=".18" stroke-width="1.4"/><path d="M124.5 27.3V23.7H128.6V15.3H124.5V12.6Q125.6 12.5 126.8 12.1Q128.1 11.8 129.3 11.2Q130.5 10.6 131.5 10.1H133.1V23.7H137V27.3ZM145.4 27.6Q143.2 27.6 141.6 27Q140 26.4 139.2 25.2Q138.4 24.1 138.4 22.5Q138.4 21 139.1 20.1Q139.8 19.2 141.1 18.5Q139.9 17.6 139.4 16.8Q138.9 15.9 138.9 14.8Q138.9 13.2 139.8 12.1Q140.6 11 142.1 10.4Q143.5 9.8 145.4 9.8Q147.2 9.8 148.7 10.4Q150.1 11 151 12.1Q151.8 13.2 151.8 14.8Q151.8 15.9 151.4 16.8Q150.9 17.6 149.7 18.5Q151 19.2 151.7 20.1Q152.4 21 152.4 22.5Q152.4 24.1 151.6 25.2Q150.7 26.4 149.2 27Q147.6 27.6 145.4 27.6ZM145.4 24.4Q146.5 24.4 147.2 23.8Q147.9 23.3 147.9 22.2Q147.9 21.1 147.1 20.6Q146.4 20 145.4 20Q144.3 20 143.6 20.6Q142.9 21.1 142.9 22.2Q142.9 23.3 143.6 23.8Q144.3 24.4 145.4 24.4ZM145.4 17Q146.4 17 147.1 16.5Q147.8 16 147.8 15Q147.8 13.9 147.1 13.4Q146.4 12.9 145.4 12.9Q144.3 12.9 143.7 13.4Q143 13.9 143 15Q143 16 143.7 16.5Q144.4 17 145.4 17Z" fill="#10262f"/></svg></a>
+<p class="owner">Escape 18 is een eigen project van Olivier Runge, student aan de Erasmus Universiteit Rotterdam, geen project van de universiteit.</p>
+<p>Escape 18 begon als studentenproject van team Klaar voor Later (Erasmus Universiteit Rotterdam). Ik zet het nu voort als gratis testversie. Bij het maken en controleren van de lessen gebruik ik AI (Claude). Bedragen en regels controleer ik bij officiële bronnen; de datum staat bij elke les.</p>
+<div class="contact"><span class="mail">olivierrunge@gmail.com</span><button type="button" class="copybtn" data-copy="olivierrunge@gmail.com">Kopieer adres</button><span class="copied" role="status" aria-live="polite"></span></div>
+</div>
+<nav aria-label="Voor wie"><h2>Voor wie</h2><ul>
+<li><a href="../../../docenten/">Docenten en mentoren</a></li><li><a href="../../../pilot.html">Scholen: pilot</a></li><li><a href="../../../ouders.html">Ouders</a></li><li><a href="../../../jongerenwerk.html">Jongerenwerk en bibliotheek</a></li></ul></nav>
+<nav aria-label="Over Escape 18"><h2>Over</h2><ul>
+<li><a href="../../../lessen.html">Alle lessen</a></li><li><a href="../../../onderbouwing.html">Onderbouwing</a></li><li><a href="../../../faq.html">Veelgestelde vragen</a></li><li><a href="../../../team.html">Team</a></li><li><a href="../../../over.html">Over Escape 18</a></li><li><a href="../../../privacy.html">Privacy</a></li><li><a href="../../../voorwaarden.html">Voorwaarden</a></li><li><a href="../../../ict-en-privacy.html">ICT en privacy</a></li><li><a href="../../../toegankelijkheid.html">Toegankelijkheid</a></li><li><a href="../../../en/index.html" lang="en" hreflang="en">English</a></li></ul></nav>
+</div>
+<div class="foot-bottom"><span>Lesmateriaal: CC BY-NC-SA 4.0. U mag de lessen gebruiken, delen en aanpassen, met naamsvermelding en onder dezelfde licentie. Verkopen of opnemen in een betaald product mag niet zonder schriftelijke toestemming.</span><span>De personen, bedrijven en documenten in de lessen zijn verzonnen. Echte instanties zoals DUO en de Belastingdienst worden genoemd om de regels uit te leggen; zij werken niet mee aan Escape 18.</span></div>
+</div></footer>
+<!-- Gemeente-edities van de 18-check (demo, 6 december 2026): bijvoorbeeld 18-check.html?g=voorne-aan-zee. Alleen gegevens, geen code; een nieuwe gemeente is een nieuwe sleutel in dit blok. -->
+<script type="application/json" id="ck-gemeenten">
+{
+ "maassluis": {
+  "naam": "Maassluis",
+  "demo": true,
+  "site": "https://www.maassluis.nl/",
+  "gecheckt": "2026-11-12",
+  "hulp": [
+   {
+    "id": "stroomopwaarts-schulden",
+    "who": "Stroomopwaarts, hulp bij schulden",
+    "what": "Budgetadvies, budgetcoaching en schuldregeling voor inwoners van Maassluis, Vlaardingen en Schiedam. Voor schuldhulp moet je 18 jaar of ouder zijn. Budgetadvies is gratis.",
+    "how": "Vul het aanvraagformulier op de website in. Binnen vier weken volgt een gesprek per telefoon. Kan je vraag niet wachten? Bel op werkdagen van 8.00 tot 16.30 uur.",
+    "phone": "010 246 55 55",
+    "url": "https://www.stroomopwaarts.nl/inwoners/schulden",
+    "source": "https://www.stroomopwaarts.nl/inwoners/schulden en https://www.stroomopwaarts.nl/contact",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "stroomopwaarts-jongeren",
+    "who": "Jongerenteam schuldhulp van Stroomopwaarts",
+    "what": "Gratis coaching om overzicht te krijgen over je geld, en hulp bij een schuldregeling. Voor jongeren vanaf 18 jaar die in Schiedam, Vlaardingen of Maassluis wonen.",
+    "how": "Meld je aan met het formulier op de website. Dreigt er op een bekende datum een uitzetting of afsluiting van gas, water of stroom? Bel dan 010 246 55 55 en vraag naar de jongerenconsulenten schuldhulpverlening.",
+    "phone": "010 246 55 55",
+    "url": "https://www.stroomopwaarts.nl/inwoners/schulden/jongeren-en-schulden",
+    "source": "https://www.stroomopwaarts.nl/inwoners/schulden/jongeren-en-schulden",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "vraagraak",
+    "who": "VraagRaak, het wijkteam van Maassluis",
+    "what": "Advies, informatie en praktische hulp voor inwoners van Maassluis, jong en oud. Geldzorgen en schulden zijn een van de onderwerpen.",
+    "how": "Loop binnen op het inloopspreekuur, maandag tot en met vrijdag van 9.00 tot 12.00 uur, op Haydnlaan 3. Een afspraak is niet nodig.",
+    "phone": "010 593 15 00",
+    "url": "https://www.vraagraakmaassluis.nl/",
+    "source": "https://www.vraagraakmaassluis.nl/",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "jongerenwerk",
+    "who": "Jongerenwerk van Welzijn E25 in Maassluis",
+    "what": "Jongerenwerkers met een vaste plek in InBlik, die ook met een gele Amerikaanse schoolbus naar de wijken komen.",
+    "how": "Loop binnen bij InBlik, Koningshoek 93.050. Bel je liever? Dat kan via de gemeente.",
+    "phone": "14 010",
+    "url": "https://www.maassluis.nl/jongerenwerk",
+    "source": "https://www.maassluis.nl/jongerenwerk",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "formulierenbrigade",
+    "who": "Formulierenbrigade van Stroomopwaarts",
+    "what": "Gratis hulp bij het invullen van (digitale) formulieren, bijvoorbeeld voor individuele inkomenstoeslag, bijzondere bijstand of kwijtschelding van gemeentelijke heffingen. Voor inwoners van Maassluis, Vlaardingen en Schiedam.",
+    "how": "Alleen op afspraak. Boek online of bel op werkdagen van 8.30 tot 16.00 uur.",
+    "phone": "010 246 55 55",
+    "url": "https://www.stroomopwaarts.nl/formulierenbrigade",
+    "source": "https://www.stroomopwaarts.nl/formulierenbrigade",
+    "checked": "2026-11-12"
+   },
+   {
+    "id": "juridisch-loket",
+    "who": "Het Juridisch Loket",
+    "what": "Gratis juridisch advies voor mensen met een laag inkomen en weinig spaargeld.",
+    "how": "Bel gratis, maandag tot en met vrijdag van 9.00 tot 17.00 uur.",
+    "phone": "0800 8020",
+    "url": "https://www.juridischloket.nl/",
+    "source": "https://www.juridischloket.nl/",
+    "checked": "2026-12-08"
+   }
+  ]
+ }
+}
+</script>
+<script>(function(){
+  var root=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var saved=get('e18-theme');
+  if(saved==='light'||saved==='dark'){root.setAttribute('data-theme',saved)}
+  function isDark(){var t=root.getAttribute('data-theme');if(t)return t==='dark';return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches}
+  function sync(){var b=document.getElementById('themebtn');if(!b)return;var d=isDark();b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Licht thema gebruiken':'Donker thema gebruiken');b.querySelector('.tlabel').textContent=d?'Licht':'Donker'}
+  document.addEventListener('DOMContentLoaded',function(){
+    sync();
+    var b=document.getElementById('themebtn');
+    if(b)b.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);set('e18-theme',n);sync()});
+    // copy buttons
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(btn){
+      btn.addEventListener('click',function(){
+        var txt=btn.getAttribute('data-copy');var out=btn.parentNode.querySelector('.copied');
+        function done(msg){if(out){out.textContent=msg}}
+        try{
+          if(navigator.clipboard&&navigator.clipboard.writeText){
+            navigator.clipboard.writeText(txt).then(function(){done('Gekopieerd')}).catch(function(){selectMail();done('Selecteer en kopieer het adres')});
+          }else{selectMail();done('Selecteer en kopieer het adres')}
+        }catch(e){selectMail();done('Selecteer en kopieer het adres')}
+        function selectMail(){var m=btn.parentNode.querySelector('.mail');if(!m)return;try{var r=document.createRange();r.selectNodeContents(m);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+      });
+    });
+    // close mobile menu on link click / escape
+    var menu=document.querySelector('.menu');
+    if(menu){menu.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))menu.removeAttribute('open')});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.hasAttribute('open')){menu.removeAttribute('open');menu.querySelector('summary').focus()}})}
+  });
+})();
+
+/* De 18-check: everything runs in this browser tab. Nothing is stored, sent or read from anywhere. */
+(function(){
+  var form=document.getElementById('ck-form');
+  if(!form)return;
+  var NL=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var ELECTION=new Date(2027,2,17), JEUGDLOON=new Date(2027,0,1);
+  var LES={
+    'studiefinanciering':'Studiefinanciering','studiefinanciering-mbo':'Studiefinanciering in het mbo','zorgpremie-achterstand':'Zorgpremie niet betaald',
+    'verzekerd':'Verzekerd na je 18e','toeslag-terugbetalen':'Je eerste belastingjaar: toeslag en aangifte','op-kamers':'Op kamers',
+    'eerste-bijbaan':'Je eerste bijbaan','eerste-bijbaan-mbo':'Je eerste baan (mbo)','belasting-terug':'Geld terug van de Belastingdienst',
+    'je-eerste-stem':'Je eerste stem','lenen-en-rood-staan':'Rood staan en lenen'
+  };
+  var U={
+    digid:'https://www.digid.nl/',
+    zvw:'https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten',
+    risico:'https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/eigen-risico-zorgverzekering',
+    toeslagen:'https://www.toeslagen.nl/',
+    toeslag18:'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-ben-18-geworden-heb-ik-recht-op-toeslagen',
+    toeslagOuders:'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-woon-bij-mijn-ouders',
+    duoVo:'https://duo.nl/18-jaar-worden/je-doet-voortgezet-onderwijs.jsp',
+    duoMbo:'https://www.duo.nl/18-jaar-worden/je-doet-mbo.jsp',
+    duoHbo:'https://duo.nl/18-jaar-worden/je-doet-hbo-of-universiteit.jsp',
+    jeugdloon:'https://www.rijksoverheid.nl/actueel/nieuws/2026/04/17/hoger-minimumjeugdloon-vanaf-2027',
+    regel18:'https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij',
+    belasting:'https://www.belastingdienst.nl/',
+    stemmen:'https://www.rijksoverheid.nl/onderwerpen/verkiezingen/vraag-en-antwoord/wie-mag-stemmen',
+    wijzer:'https://www.wijzeringeldzaken.nl/18-worden/10-dingen-die-je-moet-regelen-als-je-18-wordt/'
+  };
+  function fmt(d){return d.getDate()+' '+NL[d.getMonth()]+' '+d.getFullYear()}
+  function midnight(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+  function parse(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return d.getMonth()===+m[2]-1?d:null}
+  function val(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
+
+  function build(a,bday,today){
+    var past=bday<=today;
+    var prem=new Date(bday.getFullYear(),bday.getMonth()+1,1);
+    var kwartaal=new Date(bday.getFullYear(),(Math.floor(bday.getMonth()/3)+1)*3,1);
+    var voor=past?'Nu.':'Vóór je 18e verjaardag op '+fmt(bday)+'.';
+    var mbo=a.nu==='mbo';
+    var items=[],parents=[];
+    function add(g,id,title,text,when,links,les){items.push({g:g,id:id,title:title,text:text,when:when,links:links,les:les})}
+
+    /* 1. eerst regelen */
+    add(1,'digid',a.digid==='ja'?'DigiD controleren':'DigiD aanvragen',
+      a.digid==='ja'?'Check of je DigiD nog werkt: daarmee log je in op websites van de overheid, zoals Mijn DUO.'
+                    :'Vraag een DigiD aan: daarmee log je in op websites van de overheid, zoals Mijn DUO.',
+      a.digid==='ja'?'Nu, voordat je iets bij DUO of de Belastingdienst regelt.':'Nu. Je staat ingeschreven in de BRP en je activeert je DigiD binnen 21 dagen, anders moet je opnieuw aanvragen.',
+      [{t:'digid.nl',u:U.digid}],mbo?'studiefinanciering-mbo':'studiefinanciering');
+    if(a.zorg!=='zelf'){
+      add(1,'zorgverzekering','Eigen zorgverzekering regelen',
+        'Regel een eigen zorgverzekering, uiterlijk binnen een maand na je 18e verjaardag. Vanaf de maand nadat je 18 bent geworden betaal je zelf premie.',
+        voor+' Je premie begint op '+fmt(prem)+'.',[{t:'Rijksoverheid: zorgverzekering',u:U.zvw},{t:'Rijksoverheid: direct regelen voor je 18e',u:U.regel18}],'zorgpremie-achterstand');
+    }
+    add(1,'bank',a.bank==='ja'?'Je jongerenrekening controleren':'Een eigen bankrekening regelen',
+      a.bank==='ja'?'De bank zet je gratis jongerenrekening om in een gewone betaalrekening als je 18 wordt; die kan geld kosten, dus check of ze bij je past.'
+                    :'Vanaf je 18e regel je zelf je geldzaken, dus zorg voor een eigen bankrekening.',
+      voor,[{t:a.bank==='ja'?'Wijzer in geldzaken':'Rijksoverheid: 18 jaar worden',u:a.bank==='ja'?U.wijzer:U.regel18}],'lenen-en-rood-staan');
+    add(1,'aansprakelijkheid','Aansprakelijkheidsverzekering',
+      'Vraag je ouders of je nog op hun aansprakelijkheidsverzekering staat en tot welke leeftijd.',
+      voor+' Kijk in de polisvoorwaarden naar de leeftijdsgrens.',[{t:'Wijzer in geldzaken',u:U.wijzer}],'verzekerd');
+
+    /* 2. rond je verjaardag */
+    add(2,'zorgtoeslag','Zorgtoeslag',
+      'Doe de proefberekening voor zorgtoeslag en vraag die aan in Mijn toeslagen: alleen jouw eigen inkomen telt, niet dat van je ouders.',
+      past?'Nu, zodra je een Nederlandse zorgverzekering hebt.':'Vanaf je 18e verjaardag, als je een Nederlandse zorgverzekering hebt.',
+      [{t:'toeslagen.nl',u:U.toeslagen},{t:'Belastingdienst: toeslagen vanaf 18',u:U.toeslag18}],'toeslag-terugbetalen');
+    add(2,'eigen-risico','Eigen risico',
+      'Vanaf je 18e heb je een eigen risico: € 385 in 2026 en € 400 vanaf 2027.',
+      past?'Dit geldt al sinds je 18e verjaardag.':'Dit geldt vanaf je 18e verjaardag op '+fmt(bday)+'. Daarvoor betaal je het niet.',
+      [{t:'Rijksoverheid: eigen risico',u:U.risico}],'verzekerd');
+    if(a.nu==='vo'){
+      add(2,'tegemoetkoming','Tegemoetkoming scholieren (DUO)',
+        'Vraag in Mijn DUO de tegemoetkoming scholieren aan: dat is een gift die je niet terug hoeft te betalen.',
+        past?'Nu. Ben je al 18, dan kun je het ook voor eerdere maanden van dit schooljaar aanvragen. Doe het vóór 31 juli.'
+            :'Vraag het aan vóór het einde van het schooljaar (31 juli). Je krijgt geld vanaf '+fmt(kwartaal)+', het kwartaal na je 18e verjaardag.',
+        [{t:'DUO: je doet voortgezet onderwijs',u:U.duoVo}],'studiefinanciering');
+    }
+    if(a.nu==='mbo'||a.daarna==='mbo'){
+      add(2,'studiefinanciering-mbo','Studiefinanciering voor het mbo (DUO)',
+        'Vraag studiefinanciering aan in Mijn DUO: op het mbo (bol) kun je geld krijgen vanaf het kwartaal nadat je 18 wordt.',
+        'Vraag het aan vóór het einde van het schooljaar (31 juli). Je krijgt geld vanaf '+fmt(kwartaal)+'.',
+        [{t:'DUO: je doet mbo',u:U.duoMbo}],'studiefinanciering-mbo');
+    }
+    if(a.daarna==='hbo'){
+      add(2,'studiefinanciering-hbo','Studiefinanciering voor hbo of universiteit (DUO)',
+        'Vraag studiefinanciering aan in Mijn DUO en vraag de aanvullende beurs altijd aan; een lening moet je altijd terugbetalen.',
+        'Studiefinanciering gaat in als je gaat studeren, meestal per september.',
+        [{t:'DUO: je doet hbo of universiteit',u:U.duoHbo}],'studiefinanciering');
+    }
+    if(a.nu==='vo'&&(a.daarna==='mbo'||a.daarna==='hbo')){
+      add(2,'overbrugging','Overbrugging na school (DUO)',
+        'Ga je binnen vier maanden na school naar het mbo, hbo of de universiteit, dan kun je de tegemoetkoming scholieren ook voor de tussentijd krijgen.',
+        'Je regelt dit als je studiefinanciering aanvraagt, niet in Mijn DUO bij de tegemoetkoming.',
+        [{t:'DUO: je doet voortgezet onderwijs',u:U.duoVo}],'studiefinanciering');
+    }
+    if(a.wonen==='kamers'){
+      add(2,'huurtoeslag','Huurtoeslag',
+        'Doe de proefberekening voor huurtoeslag zodra je zelf huurt: dat kan soms ook als je op kamers woont.',
+        'Vanaf je 18e verjaardag, zodra je zelf een woning of kamer huurt.',
+        [{t:'toeslagen.nl',u:U.toeslagen},{t:'Belastingdienst: toeslagen vanaf 18',u:U.toeslag18}],'op-kamers');
+    }
+    if(a.bijbaan!=='nee'){
+      add(2,'minimumloon','Minimumjeugdloon bij je bijbaan',
+        'Check op je loonstrook dat je minstens het minimumjeugdloon voor jouw leeftijd krijgt.',
+        today>=JEUGDLOON?'Op 18 jaar krijg je minstens 62,5% van het minimumloon voor 21 jaar en ouder (tot 1 januari 2027 was dat 50%). Op 17 jaar is dat 50% (tot 1 januari 2027 was dat 39,5%).'
+          :'Op 18 jaar krijg je nu 50% van het minimumloon voor 21 jaar en ouder, en vanaf 1 januari 2027 62,5%. Op 17 jaar is dat nu 39,5% en vanaf 1 januari 2027 50%.',
+        [{t:'Rijksoverheid: minimumjeugdloon',u:U.jeugdloon}],mbo?'eerste-bijbaan-mbo':'eerste-bijbaan');
+    }
+
+    /* 3. op de agenda */
+    if(today<=ELECTION&&bday<=ELECTION){
+      add(3,'stemmen','Stemmen op 17 maart 2027',
+        'Je mag op 17 maart 2027 stemmen voor Provinciale Staten en het waterschap, als je dan 18 bent en de Nederlandse nationaliteit hebt.',
+        'Je stempas komt uiterlijk 3 maart 2027 thuis. Neem je stempas en een geldig identiteitsbewijs mee naar het stembureau.',
+        [{t:'Rijksoverheid: wie mag stemmen',u:U.stemmen}],'je-eerste-stem');
+    }else if(today<=ELECTION){
+      add(3,'stemmen','Stemmen',
+        'Op 17 maart 2027 ben je nog geen 18, dus dan mag je nog niet stemmen voor Provinciale Staten en het waterschap.',
+        'Vanaf je 18e mag je stemmen bij verkiezingen, zoals die voor de Tweede Kamer en de gemeenteraad.',
+        [{t:'Rijksoverheid: wie mag stemmen',u:U.stemmen}],'je-eerste-stem');
+    }else{
+      add(3,'stemmen','Stemmen',
+        'Vanaf je 18e mag je stemmen bij verkiezingen, zoals die voor de Tweede Kamer en de gemeenteraad.',
+        'Kijk op rijksoverheid.nl wanneer de volgende verkiezingen zijn.',
+        [{t:'Rijksoverheid: 18 jaar worden',u:U.regel18}],'je-eerste-stem');
+    }
+    if(a.bijbaan==='ja'){
+      add(3,'aangifte','Belastingaangifte doen',
+        'Doe aangifte over het jaar waarin je hebt gewerkt, want met een bijbaan krijg je vaak geld terug.',
+        'Je kunt vanaf 1 maart aangifte doen over het vorige jaar. De uiterste datum, meestal 1 mei, staat op je aangiftebrief.',
+        [{t:'Rijksoverheid: 18 jaar worden',u:U.regel18},{t:'belastingdienst.nl',u:U.belasting}],'belasting-terug');
+    }
+
+    /* ouders (u-vorm) */
+    parents.push({id:'ouders-kinderbijslag',title:'Kinderbijslag stopt',
+      text:'U krijgt geen kinderbijslag meer voor uw kind vanaf het kwartaal na de 18e verjaardag, dus vanaf '+fmt(kwartaal)+'.',
+      when:'Dit gaat vanzelf. Houd er rekening mee in uw maandbudget.',links:[{t:'DUO: je doet voortgezet onderwijs',u:U.duoVo},{t:'DUO: je doet mbo',u:U.duoMbo}]});
+    if(a.zorg!=='zelf'){
+      parents.push({id:'ouders-zorgpremie',title:'Afspraak over de zorgpremie',
+        text:'Spreek af wie de zorgpremie betaalt: ook als u die betaalt, kan uw kind zorgtoeslag krijgen.',
+        when:'Voor de 18e verjaardag.',links:[{t:'Belastingdienst: ik woon bij mijn ouders',u:U.toeslagOuders}]});
+    }
+    if(a.wonen==='thuis'&&a.bijbaan!=='nee'){
+      parents.push({id:'ouders-huurtoeslag',title:'Huurtoeslag en het inkomen van uw kind',
+        text:'Krijgt u huurtoeslag? Het inkomen van uw kind kan meetellen, dus geef een nieuwe bijbaan of een hoger inkomen op tijd door.',
+        when:'Zodra uw kind gaat werken of meer gaat verdienen.',links:[{t:'Belastingdienst: ik woon bij mijn ouders',u:U.toeslagOuders}]});
+    }
+
+    /* agenda: each item gets only a date that its own text already gives (the 18th birthday, the quarter after it,
+       1 January 2027, 17 March 2027, 1 March), and only if that date is after today. Items without such a date get none. */
+    var maart=new Date(today.getFullYear(),2,1);if(maart<=today)maart=new Date(today.getFullYear()+1,2,1);
+    var D={zorgverzekering:bday,bank:bday,aansprakelijkheid:bday,zorgtoeslag:bday,'eigen-risico':bday,huurtoeslag:bday,
+      tegemoetkoming:past?null:kwartaal,'studiefinanciering-mbo':kwartaal,minimumloon:JEUGDLOON,
+      stemmen:bday<=ELECTION?ELECTION:null,aangifte:maart,'ouders-kinderbijslag':kwartaal,'ouders-zorgpremie':bday};
+    items.concat(parents).forEach(function(i){var d=D[i.id];i.date=d&&d>today?d:null});
+    return {items:items,parents:parents,past:past};
+  }
+
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function para(cls,label,text){var p=el('p',cls);if(label){p.appendChild(el('b',null,label+' '))}p.appendChild(document.createTextNode(text));return p}
+  function card(it,withLes){
+    var li=el('li','ck-item');li.setAttribute('data-id',it.id);
+    li.appendChild(el('h4',null,it.title));
+    li.appendChild(el('p','ck-do',it.text));
+    li.appendChild(para('ck-when','Wanneer:',it.when));
+    var src=el('p','ck-src');src.appendChild(el('b',null,'Officieel: '));
+    it.links.forEach(function(l,i){if(i)src.appendChild(document.createTextNode(' en '));var a=el('a',null,l.t);a.href=l.u;src.appendChild(a)});
+    li.appendChild(src);
+    if(withLes&&it.les){var p=el('p','ck-les');p.appendChild(el('b',null,'Les voor de docent: '));var a=el('a',null,LES[it.les]);a.href='les/'+it.les+'.html';p.appendChild(a);li.appendChild(p)}
+    return li;
+  }
+  var GROUPS={1:['Eerst regelen'],2:['Rond je 18e verjaardag'],3:['Op de agenda']};
+
+  function render(r,bday,today){
+    var box=document.getElementById('ck-groups');box.textContent='';
+    [1,2,3].forEach(function(g){
+      var list=r.items.filter(function(i){return i.g===g});if(!list.length)return;
+      var h=el('h3','ck-group',g===1&&r.past?'Nu regelen':GROUPS[g][0]);box.appendChild(h);
+      var ul=el('ul','ck-list');ul.setAttribute('aria-label',h.textContent);
+      list.forEach(function(i){ul.appendChild(card(i,true))});box.appendChild(ul);
+    });
+    var po=document.getElementById('ck-ouders');po.textContent='';
+    r.parents.forEach(function(p){po.appendChild(card(p,false))});
+    var n=r.items.length;
+    document.getElementById('ck-sum').textContent=(r.past?'Je bent 18 geworden op ':'Je wordt 18 op ')+fmt(bday)+'. Dit zijn '+n+' dingen om te regelen of na te kijken, plus '+r.parents.length+' voor je ouders.';
+    var res=document.getElementById('ck-resultaat');res.hidden=false;res.focus();
+    if(res.scrollIntoView)res.scrollIntoView({block:'start'});
+  }
+  function fail(msg,target){var e=document.getElementById('ck-error');e.textContent=msg;e.hidden=false;if(target)target.focus()}
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var e=document.getElementById('ck-error');e.hidden=true;e.textContent='';
+    var inp=document.getElementById('ck-datum');
+    var bday=parse(inp.value);
+    if(!bday){fail('Vul bij vraag 1 de datum van je 18e verjaardag in.',inp);return}
+    if(bday.getFullYear()<2005||bday.getFullYear()>2032){fail('Vul bij vraag 1 een datum in tussen 2005 en 2032.',inp);return}
+    var a={wonen:val('wonen'),nu:val('nu'),daarna:val('daarna'),bijbaan:val('bijbaan'),digid:val('digid'),zorg:val('zorg'),bank:val('bank')};
+    var names=['wonen','nu','daarna','bijbaan','digid','zorg','bank'];
+    for(var i=0;i<names.length;i++){if(!a[names[i]]){fail('Beantwoord nog vraag '+(i+2)+'.',form.querySelector('input[name="'+names[i]+'"]'));return}}
+    var today=midnight(new Date()),r=build(a,bday,today);
+    last={r:r,bday:bday};document.getElementById('ck-ics-status').textContent='';
+    render(r,bday,today);
+  });
+  document.getElementById('ck-print').addEventListener('click',function(){window.print()});
+
+  /* Agenda: "Zet in mijn agenda" makes an .ics file in this tab from the list on screen: one all-day event per item with a date
+     after today, each with a reminder 7 days before. The file is only downloaded to this device; nothing is sent. */
+  var last=null;
+  function p2(n){return (n<10?'0':'')+n}
+  function ymd(d){return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())}
+  function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+  function fold(line){ /* at most 75 octets (UTF-8) per line, never inside a character */
+    var out='',n=0,i=0,c,ch,b;
+    while(i<line.length){
+      c=line.charCodeAt(i);
+      if(c>=0xD800&&c<=0xDBFF&&i+1<line.length){ch=line.substr(i,2);b=4}else{ch=line.charAt(i);b=c<0x80?1:c<0x800?2:3}
+      if(n+b>75){out+='\r\n ';n=1}
+      out+=ch;n+=b;i+=ch.length;
+    }
+    return out;
+  }
+  function ics(r,bday){
+    var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+    var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Escape 18//De 18-check//NL','CALSCALE:GREGORIAN','METHOD:PUBLISH'],n=0;
+    r.items.concat(r.parents).forEach(function(it){
+      if(!it.date)return;
+      var end=new Date(it.date.getFullYear(),it.date.getMonth(),it.date.getDate()+1);
+      var title=(it.id.indexOf('ouders-')===0?'18-check, voor je ouders: ':'18-check: ')+it.title;
+      var desc=it.text+'\nWanneer: '+it.when+'\nOfficieel: '+it.links.map(function(l){return l.u}).join(' en ');
+      L.push('BEGIN:VEVENT','UID:'+it.id+'-'+ymd(bday)+'@escape18-18-check','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(it.date),'DTEND;VALUE=DATE:'+ymd(end),
+        'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(desc),'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:-P7D','END:VALARM','END:VEVENT');
+      n++;
+    });
+    L.push('END:VCALENDAR');
+    return {n:n,text:L.map(fold).join('\r\n')+'\r\n'};
+  }
+  document.getElementById('ck-ics').addEventListener('click',function(){
+    if(!last)return;
+    var out=ics(last.r,last.bday),st=document.getElementById('ck-ics-status');
+    if(!out.n){st.textContent='In je lijst staat geen punt met een datum na vandaag. Er is dus niets om in je agenda te zetten.';return}
+    var u=URL.createObjectURL(new Blob([out.text],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');
+    a.href=u;a.download='mijn-18-check.ics';a.hidden=true;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(u);if(a.parentNode)a.parentNode.removeChild(a)},1000);
+    st.textContent=out.n===1?'In het bestand mijn-18-check.ics staat 1 afspraak. Open het bestand om die in je agenda te zetten.'
+      :'In het bestand mijn-18-check.ics staan '+out.n+' afspraken. Open het bestand om ze in je agenda te zetten.';
+  });
+
+  /* Gemeente-editie: 18-check.html?g=voorne-aan-zee (or #g=voorne-aan-zee) adds the local help of that municipality from the
+     JSON block #ck-gemeenten in this page. An unknown g gives the national version. Nothing is fetched. */
+  (function(){
+    var all,key,G;
+    try{all=JSON.parse(document.getElementById('ck-gemeenten').textContent)}catch(e){return}
+    try{key='maassluis'}catch(e){return}
+    if(!key||!Object.prototype.hasOwnProperty.call(all,key))return;
+    G=all[key];if(!G||!G.naam||!G.hulp||!G.hulp.length)return;
+    var demo=G.demo?'Voorbeeld van een gemeente-editie. Niet gemaakt in opdracht van de gemeente '+G.naam+'.':'';
+    var top=document.getElementById('ck-editie');top.appendChild(el('b',null,'Editie '+G.naam));if(demo)top.appendChild(el('span',null,demo));top.hidden=false;
+    var ph=document.getElementById('ck-print-editie');ph.appendChild(el('b',null,'Editie '+G.naam+'.'));if(demo)ph.appendChild(document.createTextNode(' '+demo));ph.hidden=false;
+    var box=document.getElementById('ck-hulp'),h=el('h3','ck-group','Hulp in '+G.naam);h.id='ck-hulp-h';box.appendChild(h);
+    if(demo)box.appendChild(el('p','ck-hulp-note',demo));
+    var ul=el('ul');
+    G.hulp.forEach(function(x){
+      var li=el('li');li.setAttribute('data-id',x.id);
+      li.appendChild(el('h4',null,x.who));
+      if(x.what)li.appendChild(el('p',null,x.what));
+      if(x.how)li.appendChild(para(null,'Hoe:',x.how));
+      var c=el('p','ck-contact');
+      function link(label,text,href){if(c.firstChild)c.appendChild(el('br'));c.appendChild(el('b',null,label+' '));var a=el('a',null,text);a.href=href;c.appendChild(a)}
+      if(x.phone)link('Telefoon:',x.phone,'tel:'+x.phone.replace(/[^0-9+]/g,''));
+      if(x.email)link('E-mail:',x.email,'mailto:'+x.email);
+      if(x.url&&/^https:\/\//.test(x.url))link('Website:',x.url.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''),x.url);
+      if(c.firstChild)li.appendChild(c);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    var d=parse(G.gecheckt);if(d)box.appendChild(el('p','ck-hulp-note','Gecontroleerd op '+fmt(d)+'.'));
+    box.hidden=false;
+    var mail=document.getElementById('ck-mail');mail.setAttribute('href',mail.getAttribute('href')+encodeURIComponent('?g='+key));
+  })();
+  document.getElementById('ck-opnieuw').addEventListener('click',function(){
+    document.getElementById('ck-resultaat').hidden=true;
+    var f=document.getElementById('ck-datum');f.scrollIntoView&&f.scrollIntoView({block:'center'});f.focus();
+  });
+})();
+</script>
+</body>
+</html>
