@@ -617,10 +617,9 @@ def main():
             # The product name "Kamers op papier" and the lesson "Op kamers" stay.
             if not d.get('prologue'): return htm
             for a_, b_ in [('Kijk of de cijfers in de volgorde van de kamers staan.', 'Kijk of de briefjes in de volgorde van de jaarplanner op de kast liggen, niet in de volgorde van de zaken.'),
-                           ('Na drie foute codes laat het slot per kamer het cijfer zien.', 'Na drie foute codes laat de kast de code zien.'),
-                           ('Per kamer: seconden en hoe vaak het tweetal de kamersleutel probeerde (0 tot 2).', 'Per zaak: seconden.')]:
+                           ('Na drie foute codes laat het slot per kamer het cijfer zien.', 'Na drie foute codes laat de kast de code zien.')]:
                 htm = htm.replace(a_, b_)
-            keep = {'Kamers op papier': '\x00A', 'op kamers': '\x00B', 'Op kamers': '\x00C'}
+            keep = {'Kamers op papier': '\x00A', 'op kamers': '\x00B', 'Op kamers': '\x00C', 'Per kamer: seconden en hoe vaak': '\x00D'}  # D: the words of privacy.html
             for k_, v_ in keep.items(): htm = htm.replace(k_, v_)
             htm = re.sub(r'\b([Kk])amer(s)?\b', lambda m: ('Z' if m.group(1) == 'K' else 'z') + ('aken' if m.group(2) else 'aak'), htm)
             for k_, v_ in keep.items(): htm = htm.replace(v_, k_)

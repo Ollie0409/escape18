@@ -2,7 +2,8 @@
 // The lesson, the teacher screen and (with Ja) sending must still work; the memory queue takes over.
 import { test, expect, SITE, teacherStart, playLesson, lessonData, playOldEngine } from '../lib/fixtures.mjs';
 
-const nQ = L => L.rooms.reduce((s, R) => s + R.questions.length, 0);
+// puzzles a pair plays without bonus (Route 18 v1.2: the bonus puzzles are only offered to pairs ahead of time; playLesson skips them)
+const nQ = L => L.rooms.reduce((s, R) => s + R.questions.filter(Q => !Q.bonus).length, 0);
 
 for (const storageMode of ['blocked', 'throwing-local', 'full']) {
   test.describe(`storage ${storageMode}`, () => {

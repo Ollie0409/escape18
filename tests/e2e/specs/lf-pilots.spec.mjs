@@ -61,7 +61,7 @@ for (const slug of ['route-18', 'zorgpremie-achterstand', 'en/verzekerd']) {
     await page.locator('#tstop').click();
     const rooms = page.locator('#tres-body .t-room');
     await expect(rooms).toHaveCount(L.rooms.length, { timeout: 15000 });
-    await expect(rooms.nth(0)).toContainText(en ? 'Fewer than 3 pairs started this room.' : 'Minder dan 3 tweetallen begonnen aan deze kamer.');
+    await expect(rooms.nth(0)).toContainText(en ? 'Fewer than 3 pairs started this room.' : 'Minder dan 3 tweetallen begonnen aan deze ' + (L.prologue ? 'zaak.' : 'kamer.')); // Route 18 v1.2: cases
     await expect(rooms.nth(1)).toContainText(en ? 'Fewer than 3 of 4 pairs finished.' : 'Minder dan 3 van 4 tweetallen klaar.');
     await expect(rooms.nth(2)).toContainText(en ? '3 of 4 pairs finished.' : '3 van 4 tweetallen klaar.');
     await expect(rooms.nth(2)).toContainText(en ? '(fewer than 3 pairs)' : '(minder dan 3 tweetallen)');
