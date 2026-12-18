@@ -1,3 +1,7 @@
+// Since Route 18 v1.2 (pilotafwijking 4) this spec runs on the reserve address route-18-v11/: Route 18 v1.1 as it was on main (d244070), with the
+// same version in the events (route-18-v1.1-20261218-3151163), the same product (escape18-route-18) and noindex. A teacher can fall back to it in
+// class, and it lets a school play v1.1 and v1.2 side by side. Not linked from any page and not in the sitemap. The spec itself is unchanged apart
+// from the address, so it proves the reserve still behaves as v1.1 did.
 // Route 18 v1.1 "nauwkeurigheid telt" (Olivier, 18 Dec 2026; docs/pilot-afwijkingen.md, afwijking 2). Five changes, only in Route 18:
 // B1 a star per question right first time (no hint) in the HUD and a rank on accuracy, B2 "Kijk hier" only after "Toon waar het staat" (logged
 // as hint), B3 first 10 seconds of reading after a wrong answer, B9 a guide time of 4 minutes per room on the board, B10 the rank card when the
@@ -16,8 +20,8 @@ const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const cut = (raw, a, b) => raw.slice(raw.indexOf(a) + a.length, raw.indexOf(b));
 const sha256 = s => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 const qParts = L => L.rooms.map(R => ({ id: R.id, digit: R.digit, questions: R.questions.map(Q => ({ id: Q.id, type: Q.type, prompt: Q.prompt, options: Q.options, correct: Q.correct })) }));
-const PAGE = () => fs.readFileSync(path.join(REPO, 'route-18', 'index.html'), 'utf8');
-const SRC = () => JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'lesfabriek', 'src', 'lesdata', 'route-18.json'), 'utf8'));
+const PAGE = () => fs.readFileSync(path.join(REPO, 'route-18-v11', 'index.html'), 'utf8');
+const SRC = () => JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'lesfabriek', 'src', 'lesdata', 'route-18-v11.json'), 'utf8'));
 const readOk = p => p.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]'), null, { timeout: 15000 });
 const qOf = async (p, L) => findQ(L, await p.locator('#qp').textContent(), await p.locator('.esc-hud .esc-h1').textContent()).Q;
 // The suite shortens the waits in a context init script (fixtures.mjs). The order of context and page init scripts is not defined, so a test
@@ -61,17 +65,17 @@ test('v1.1 keeps the start and end check, the room questions, the answer ids and
 });
 
 test('v1.1: version route-18-v1.1-<date>-<sha>; the shared engine of the other lessons is unchanged', async ({ page }) => {
-  await page.goto(SITE() + 'route-18/');
-  expect(await page.evaluate(() => window.E18_BUILD.version)).toMatch(/^route-18-v1\.1-20261218-[0-9a-f]{7}$/);
+  await page.goto(SITE() + 'route-18-v11/');
+  expect(await page.evaluate(() => window.E18_BUILD.version)).toBe('route-18-v1.1-20261218-3151163'); // exactly the version of the January v1.1 events
   const LF = path.join(REPO, 'tools', 'lesfabriek', 'src'), man = JSON.parse(fs.readFileSync(path.join(LF, 'pages.json'), 'utf8'));
-  expect(man['route-18'].engine).toBe('route-18.html.tpl');
-  expect(man['route-18'].build).toBe(await page.evaluate(() => window.E18_BUILD.version));
+  expect(man['route-18-v11'].engine).toBe('route-18-v11.html.tpl');
+  expect(man['route-18-v11'].build).toBe(await page.evaluate(() => window.E18_BUILD.version));
   const shared = crypto.createHash('sha1').update(fs.readFileSync(path.join(LF, 'engine', 'belasting-terug.html.tpl'), 'utf8'), 'utf8').digest('hex');
   const others = Object.entries(man).filter(([, v]) => v.engine === 'belasting-terug.html.tpl');
   expect(others.map(([k]) => k).sort()).toEqual(['belasting-terug', 'je-eerste-stem', 'rekening-blijft-liggen', 'studiefinanciering-mbo', 'verzekerd']);
   for (const [k, v] of others) expect(v.engine_sha1, k + ' keeps its engine (and so its version)').toBe(shared);
-  for (const f of fs.readdirSync(path.join(LF, 'engine')).filter(f => f !== 'route-18.html.tpl')) expect(fs.readFileSync(path.join(LF, 'engine', f), 'utf8'), f).not.toContain('accRankKicker');
-  for (const f of fs.readdirSync(path.join(LF, 'lesdata')).filter(f => f !== 'route-18.json')) {
+  for (const f of fs.readdirSync(path.join(LF, 'engine')).filter(f => !['route-18.html.tpl', 'route-18-v11.html.tpl'].includes(f))) expect(fs.readFileSync(path.join(LF, 'engine', f), 'utf8'), f).not.toContain('accRankKicker');
+  for (const f of fs.readdirSync(path.join(LF, 'lesdata')).filter(f => !['route-18.json', 'route-18-v11.json'].includes(f))) {
     const d = JSON.parse(fs.readFileSync(path.join(LF, 'lesdata', f), 'utf8'));
     expect(d.accuracy, f).toBeUndefined(); expect(d.guideMin, f).toBeUndefined();
   }
@@ -84,7 +88,7 @@ test('v1.1: version route-18-v1.1-<date>-<sha>; the shared engine of the other l
 
 // ---------- B1 and B2, with the events ----------
 test('B1 and B2: a star per question right first time; one wrong answer shows no "Kijk hier" until Toon waar het staat, which is logged as hint', async ({ page, context, mock }) => {
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, 'route-18-v11');
   const p = await context.newPage();
   await p.goto(t.link);
   const L = await lessonData(p);
@@ -148,7 +152,7 @@ test('B1 and B2: a star per question right first time; one wrong answer shows no
 });
 
 test('B2: after two wrong answers the flow of v1.0 stays (Toon waar het staat, 8 seconds, then the answer) and is not counted as a hint', async ({ page, context, mock }) => {
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, 'route-18-v11');
   const p = await context.newPage();
   await p.goto(t.link);
   const L = await lessonData(p);
@@ -175,7 +179,7 @@ test('B2: after two wrong answers the flow of v1.0 stays (Toon waar het staat, 8
 // ---------- B3 ----------
 test('B3: after a wrong answer the pair first reads (status line, aria-live, no blinking); the answers open after the read time', async ({ page }) => {
   await pin(page, 'E18_READ_MS', 6000);
-  await page.goto(SITE() + 'route-18/');
+  await page.goto(SITE() + 'route-18-v11/');
   const L = await lessonData(page);
   await playLesson(page, L, { stopAt: 'q' });
   const q = await qOf(page, L); // De routekaart, question 1 (choose more than one)
@@ -205,7 +209,7 @@ test('B3: after a wrong answer the pair first reads (status line, aria-live, no 
 test('B3: the read time is 10 seconds by default and keeps the bar still with prefers-reduced-motion', async ({ page }) => {
   await pin(page, 'E18_READ_MS', undefined); // the engine's own 10 seconds
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(SITE() + 'route-18/');
+  await page.goto(SITE() + 'route-18-v11/');
   const L = await lessonData(page);
   await playLesson(page, L, { stopAt: 'q' });
   const q = await qOf(page, L);
@@ -223,7 +227,7 @@ test('B3: the read time is 10 seconds by default and keeps the bar still with pr
 // ---------- B9 ----------
 test('B9: the board shows a guide time of 4 minutes per room; the class timer stays 24 minutes', async ({ page }) => {
   await page.clock.install();
-  await teacherStart(page, 'route-18');
+  await teacherStart(page, 'route-18-v11');
   await page.locator('#tproj').click();
   await expect(page.locator('#tclock')).toHaveText('24:00');
   await expect(page.locator('.p-rooms li .p-ru')).toHaveText(['klaar bij 20:00', 'klaar bij 16:00', 'klaar bij 12:00', 'klaar bij 08:00', 'klaar bij 00:00']);
@@ -255,7 +259,7 @@ test('B9 is Route 18 only: another lesson on the same engine keeps its board', a
 // ---------- B10 ----------
 for (const motion of ['no-preference', 'reduce']) {
   test(`B10: the lock opens with the rank card first, then Naar de eindcheck (motion ${motion})`, async ({ page, context }) => {
-    const t = await teacherStart(page, 'route-18');
+    const t = await teacherStart(page, 'route-18-v11');
     const p = await context.newPage();
     await p.emulateMedia({ reducedMotion: motion });
     await pin(p, 'E18_OPEN_MS', 1500);
@@ -289,7 +293,7 @@ for (const motion of ['no-preference', 'reduce']) {
 }
 
 test('B1: a pair that takes a hint at every question has no stars and gets brons; the Probleem? text on the teacher screen says what v1.1 does', async ({ page, context }) => {
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, 'route-18-v11');
   await page.locator('[data-act="goto-prob"]').click();
   await page.locator('details[data-pb="stuck"] summary').click();
   await expect(page.locator('details[data-pb="stuck"]')).toContainText('Toon waar het staat wijst de plek aan en telt als hint.');
@@ -311,7 +315,7 @@ test.describe('axe on the v1.1 screens', () => {
       const a = await context.newPage();
       await a.emulateMedia({ colorScheme: scheme });
       await pin(a, 'E18_READ_MS', 60000); // the read time stays on while axe runs
-      await a.goto(SITE() + 'route-18/');
+      await a.goto(SITE() + 'route-18-v11/');
       expect(await axe(a), 'start screen').toEqual([]);
       const L = await lessonData(a);
       await playLesson(a, L, { stopAt: 'q' });
@@ -324,7 +328,7 @@ test.describe('axe on the v1.1 screens', () => {
       const b = await context.newPage();
       await b.emulateMedia({ colorScheme: scheme });
       await pin(b, 'E18_OPEN_MS', 60000); // the rank card stays without the button while axe runs
-      await b.goto(SITE() + 'route-18/');
+      await b.goto(SITE() + 'route-18-v11/');
       await playLesson(b, L, { stopAt: 'open' });
       await settled(b);
       expect(await axe(b), 'open lock, rank card').toEqual([]);
@@ -342,7 +346,7 @@ const scene = p => p.locator('#r18scene');
 const running = p => p.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length);
 test('fx: the open lock plays a scene (wheels, card, stars that count), never shows the code as text, then the button takes the focus and the rank is announced', async ({ page }) => {
   await pin(page, 'E18_OPEN_MS', undefined); // the engine's own wait: as long as the scene
-  await page.goto(SITE() + 'route-18/');
+  await page.goto(SITE() + 'route-18-v11/');
   const L = await lessonData(page);
   await playLesson(page, L, { stopAt: 'open' });
   await expect(scene(page)).toHaveClass(/(^| )play( |$)/);
@@ -382,7 +386,7 @@ test('fx: the open lock plays a scene (wheels, card, stars that count), never sh
 for (const how of ['tap', 'key']) {
   test(`fx: a ${how === 'tap' ? 'tap on the screen' : 'press on Enter'} skips the scene to its end state, with the button in focus`, async ({ page }) => {
     await pin(page, 'E18_OPEN_MS', undefined);
-    await page.goto(SITE() + 'route-18/');
+    await page.goto(SITE() + 'route-18-v11/');
     const L = await lessonData(page);
     await playLesson(page, L, { stopAt: 'open' });
     await expect(scene(page)).toHaveClass(/(^| )play( |$)/);
@@ -406,7 +410,7 @@ for (const how of ['tap', 'key']) {
 test('fx on a phone of 360 x 640: after the finale the button has room above the bottom edge', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await pin(page, 'E18_OPEN_MS', undefined);
-  await page.goto(SITE() + 'route-18/');
+  await page.goto(SITE() + 'route-18-v11/');
   const L = await lessonData(page);
   await playLesson(page, L, { stopAt: 'open' });
   await expect(page.locator('#opennext')).toBeVisible({ timeout: 8000 });
@@ -419,7 +423,7 @@ test('fx on a phone of 360 x 640: after the finale the button has room above the
 test('fx: with prefers-reduced-motion the open lock shows its end state at once: no lock, no burst, nothing moves; the button comes and takes the focus', async ({ page }) => {
   await pin(page, 'E18_OPEN_MS', undefined); // the engine's own wait with reduced motion: 1.5 s
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(SITE() + 'route-18/');
+  await page.goto(SITE() + 'route-18-v11/');
   const L = await lessonData(page);
   await playLesson(page, L, { stopAt: 'open' });
   await expect(scene(page)).toHaveClass(/(^| )done( |$)/);
@@ -435,7 +439,7 @@ test('fx: with prefers-reduced-motion the open lock shows its end state at once:
 
 test('fx in the escape: a star flies to the counter, a wrong answer shakes (at most 300 ms, no red flash), the read ring counts the seconds, right after a wrong answer gets a calm check', async ({ page }) => {
   await pin(page, 'E18_READ_MS', 3000);
-  await page.goto(SITE() + 'route-18/');
+  await page.goto(SITE() + 'route-18-v11/');
   const L = await lessonData(page);
   await playLesson(page, L, { stopAt: 'q' });
   await answerQ(page, await qOf(page, L), false);
@@ -464,7 +468,7 @@ test('fx in the escape: a star flies to the counter, a wrong answer shakes (at m
 
 test('fx with prefers-reduced-motion in the escape: no flying star and no shake; the counter has the new number at once', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(SITE() + 'route-18/');
+  await page.goto(SITE() + 'route-18-v11/');
   const L = await lessonData(page);
   await playLesson(page, L, { stopAt: 'q' });
   await answerQ(page, await qOf(page, L), false);
@@ -478,7 +482,7 @@ test('fx with prefers-reduced-motion in the escape: no flying star and no shake;
 
 test('fx on a phone below 480 px: the counter never docks at the top; the star flies to the bar only when the bar is in view', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(SITE() + 'route-18/');
+  await page.goto(SITE() + 'route-18-v11/');
   const L = await lessonData(page);
   await playLesson(page, L, { stopAt: 'q' });
   await answerQ(page, await qOf(page, L), false);
@@ -487,4 +491,29 @@ test('fx on a phone below 480 px: the counter never docks at the top; the star f
   for (const ms of [100, 400, 800]) { await page.waitForTimeout(ms); await expect(page.locator('.r18-mini')).toHaveCount(0); }
   if (barOut) await expect(page.locator('.r18-fly')).toHaveCount(0);
   await expect(page.locator('#hudstars .r18-hn')).toHaveText('1 van 1');
+});
+
+// ---------- the reserve address itself ----------
+test('reserve v1.1: noindex, not linked, not in the sitemap, same product and version in the events as v1.1 on main', async ({ page, context, mock }) => {
+  const html = fs.readFileSync(path.join(REPO, 'route-18-v11', 'index.html'), 'utf8');
+  expect(html).toContain('<meta name="robots" content="noindex">');
+  expect(html).not.toContain('rel="canonical"');
+  expect(fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8')).not.toContain('route-18-v11');
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => ['.git', 'node_modules', 'tests', 'tools', 'route-18-v11'].includes(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : /\.html$/.test(e.name) ? [path.join(d, e.name)] : []);
+  for (const f of walk(REPO)) expect(fs.readFileSync(f, 'utf8'), path.relative(REPO, f)).not.toMatch(/route-18-v11/);
+  expect(JSON.parse(fs.readFileSync(path.join(REPO, 'lessons.json'), 'utf8')).lessons.map(l => l.slug)).not.toContain('route-18-v11');
+  // the lesson data is v1.1 byte for byte (the same data sha as on main d244070)
+  const man = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'lesfabriek', 'src', 'pages.json'), 'utf8'));
+  expect(man['route-18-v11'].data_sha1).toBe('71ef9c3a5d5a92fcc14d690fbc80ada0bc22d081');
+  // a pair on the reserve sends the same product and version as a v1.1 pair on main
+  const t = await teacherStart(page, 'route-18-v11');
+  const p = await context.newPage();
+  await p.goto(t.link);
+  const L = await lessonData(p);
+  expect(L.slug).toBe('route-18');
+  await playLesson(p, L, { feedback: true });
+  await waitQueueEmpty(p);
+  const ev = mock.backend.events().filter(e => e.cls === t.code);
+  expect(ev.length).toBeGreaterThan(10);
+  for (const e of ev) { expect(e.product).toBe('escape18-route-18'); expect(e.version).toBe('route-18-v1.1-20261218-3151163'); }
 });
