@@ -7,7 +7,7 @@
 var VERSIE = '9f05eb421dcc';
 var UIT = false;
 var BESTANDEN = ["afzender/incassobureau/", "agenda.js?v=12cc882c15", "app.js?v=12cc882c15", "apple-touch-icon.png", "brief/voorbeeld-incasso/", "checklist.js?v=12cc882c15", "checklist/", "gemeente.js?v=12cc882c15", "gratis-hulp/", "hulp.css?v=12cc882c15", "icoon-192.png", "icoon-512.png", "icoon-maskable-512.png", "icoon.svg", "./", "manifest.webmanifest", "route/echt-of-nep/", "route/echte-hulp/", "zoek.js?v=12cc882c15", "zoek/"];
-var LETTERS = ["../assets/fonts/Archivo-100_900-normal-0.woff2", "../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2", "../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2"];
+var LETTERS = ["../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2", "../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2"];
 var CACHE = '18hulp-' + VERSIE;
 var WACHT = 3000;
 

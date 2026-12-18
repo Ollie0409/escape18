@@ -84,7 +84,7 @@ const body = async x => { const a = await x; return a && (a.body || a); };
   const uit = {};
   // installeren: de startpagina komt via een doorverwijzing, en een letterbestand ontbreekt
   let w = sw({net: u => {
-    if (u.endsWith('/Archivo-100_900-normal-0.woff2')) return Promise.resolve(maakResp('404', {ok: false}));
+    if (u.endsWith('/AtkinsonHyperlegible-700-normal-2.woff2')) return Promise.resolve(maakResp('404', {ok: false}));
     return Promise.resolve(maakResp('net:' + u, u === ORIGIN + '/hulp/' ? {redirected: true} : {}));
   }, oud: [['18hulp-oud', new Map()], ['ander-cache', new Map()]]});
   await w.event('install').p;
@@ -230,7 +230,8 @@ class ServiceWorkerTest(unittest.TestCase):
             doel = (HULP / b.split('?')[0]).resolve()
             self.assertTrue((doel / 'index.html').exists() if b.endswith('/') else doel.exists(), b)
             self.assertNotRegex(b, r'^(https?:)?//')
-        self.assertEqual(len(letters), 3)
+        self.assertEqual(len(letters), 2)  # alleen de leesletter; de kopletter is te groot voor offline
+        self.assertFalse([b for b in letters if 'Archivo' in b])
         self.assertTrue(all(b.startswith('../assets/fonts/') for b in letters))
 
     def test_versie_volgt_de_inhoud(self):
@@ -255,7 +256,7 @@ class ServiceWorkerTest(unittest.TestCase):
         versie, bestanden, _, letters = lijst_en_versie((HULP / 'sw.js').read_text(encoding='utf-8'))
         self.assertEqual(r['naam'], '18hulp-' + versie)
         self.assertEqual(len(r['inCache']), len(bestanden) + len(letters) - 1, 'een letterbestand ontbrak en mag de rest niet tegenhouden')
-        self.assertNotIn('https://site.nl/assets/fonts/Archivo-100_900-normal-0.woff2', r['inCache'])
+        self.assertNotIn('https://site.nl/assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2', r['inCache'])
         self.assertEqual(r['startpagina'], 'schoon:net:https://site.nl/hulp/')
         self.assertTrue(r['skip'])
         self.assertEqual(r['naActiveren'], sorted(['ander-cache', '18hulp-' + versie]))

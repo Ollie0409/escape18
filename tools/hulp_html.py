@@ -694,6 +694,8 @@ def nl_datum(s):
 
 
 LETTERS = sorted(set(re.findall(r'url\((\.\./assets/fonts/[^)]+\.woff2)\)', CSS)))
+# De kopletter (90 kB) bewaren we niet offline: dat scheelt bijna een derde van de download. Koppen vallen dan terug op Arial.
+OFFLINE_LETTERS = [b for b in LETTERS if '/Archivo-' not in b]
 MIDDELEN = ('hulp.css', 'app.js', 'checklist.js', 'zoek.js', 'agenda.js', 'gemeente.js')
 # Secties van een brief waarin uitgelegde woorden een link krijgen, in de volgorde van de pagina.
 GEKOPPELDE_KOPPEN = ('Herken je hem', 'Wat is dit', 'Wat moet je doen', 'Wat als je niets doet', 'Termijn al voorbij', 'Is hij echt',
@@ -724,7 +726,7 @@ def service_worker(bestanden, sw_aan, av):
     sjabloon = (Path(__file__).resolve().parent / 'hulp_sw.js').read_text(encoding='utf-8')
     return (sjabloon.replace('__VERSIE__', versie).replace('__UIT__', 'false' if sw_aan else 'true')
             .replace('__BESTANDEN__', json.dumps(lijst if sw_aan else []))
-            .replace('__LETTERS__', json.dumps(LETTERS if sw_aan else [])))
+            .replace('__LETTERS__', json.dumps(OFFLINE_LETTERS if sw_aan else [])))
 
 
 MANIFEST = json.dumps({
