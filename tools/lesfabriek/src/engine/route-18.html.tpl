@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-mdsuC19u4t/b1dNcEUSZb/O8w9c5bfke7KLaP2HkXPg=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-0tq2FmFOSkg9bPB5gPWssG8yRLCE7ThtW5xE256BMMA=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -796,6 +796,53 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .r18-hero .esc-won{font:800 clamp(30px,4.6vw,50px)/1.05 var(--display);font-stretch:115%;text-transform:none;letter-spacing:-.01em}
 @media (prefers-reduced-motion:reduce){.r18-open,.r18-open *,.esc-rank.anim,.esc-rank.anim *,.esc-star-got,.r18-ok,.r18-ring{animation:none!important}.r18-lock,.r18-fx,.esc-readbar{display:none}}
 .p-rooms li.p-after .p-rn{background:var(--sun);color:var(--sun-ink)}
+
+/* Route 18 v1.2 "Het kantoor van de decaan" (pilotafwijking 4), only with the lesson field prologue. No :has(), no container queries. */
+.v12-pro{display:flex;flex-direction:column;gap:12px;max-width:760px}.v12-pro h1{margin:0;font:800 clamp(28px,4vw,40px)/1.1 var(--display);font-stretch:112%}
+.v12-pro p{margin:0}.v12-pro dl{display:grid;gap:10px;margin:4px 0 0}.v12-pro dl div{padding:10px 14px;border-radius:12px;background:var(--sunk)}
+.v12-pro dt{font-weight:700}.v12-pro dd{margin:2px 0 0}
+.v12-startline{margin:0 0 4px;padding:10px 14px;border-left:5px solid var(--sun);border-radius:8px;background:var(--panel);font-weight:600}
+.v12-task{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:var(--teal-soft);font-weight:600}.v12-task b{margin-right:4px}
+.v12-roles{margin:0;font-weight:600}
+.v12-sort,.v12-spot{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;border:0}
+.v12-item{margin:0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+.v12-item legend{float:left;width:100%;padding:4px 0 6px;font-weight:700;line-height:1.35}
+.v12-item .opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.v12-item .opt{flex:1 1 8.5em;min-height:46px;padding:8px 12px}
+.v12-item .opt.on{border-color:var(--teal);background:var(--teal-soft)}
+.v12-item.ok{border-color:var(--ok)}.v12-item.no{border-color:var(--stop)}
+.v12-res{display:block;margin-top:6px;font-weight:600}.v12-item.ok .v12-res{color:var(--ok)}.v12-item.no .v12-res{color:var(--stop)}
+.v12-kal .opt{flex-direction:column;align-items:stretch;gap:4px;padding:0 0 8px;overflow:hidden;text-align:center}
+.v12-kal .opt>span{display:block;padding:0 8px}.v12-kal .opt::before{content:"";display:block;height:8px;background:var(--stop)}
+.v12-kal .opt input{align-self:center}
+.v12-cards .v12-item legend{font-weight:600}.v12-cards .v12-item legend b{display:inline-block;min-width:1.6em;margin-right:4px;padding:1px 6px;border-radius:7px;background:var(--ink);color:var(--panel);text-align:center}
+.v12-doc{border:2px solid var(--line);border-radius:16px;background:var(--panel);padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.v12-doc-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}.v12-doc-h h3{margin:0;font-size:18px}.v12-doc-h span{color:var(--muted);font-size:14px}
+.v12-notitie{background:#fffbe9;border-color:#e8d48a}.v12-flyer{border-color:var(--teal);border-width:3px}.v12-app{background:var(--sunk)}
+.v12-line{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:400 17px/1.4 var(--body);text-align:left;cursor:pointer}
+.v12-line:hover{border-color:var(--teal)}.v12-line:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.v12-line .v12-ln{flex:none;min-width:1.7em;padding:1px 6px;border-radius:7px;background:var(--sunk);font:700 15px/1.4 var(--mono);text-align:center}
+.v12-line[aria-pressed="true"]{border-color:var(--stop);background:var(--stop-soft)}.v12-line[aria-pressed="true"] .v12-ln{background:var(--stop);color:#fff}
+.v12-line[aria-pressed="true"] .v12-tx{text-decoration:line-through;text-decoration-thickness:2px}
+.v12-line.ok{border-color:var(--ok)}.v12-line.no{border-color:var(--stop)}.v12-line[aria-disabled="true"]{cursor:not-allowed;opacity:.75}
+.v12-count{margin:0;color:var(--muted);font-weight:600}
+.v12-tally{font-weight:700}.v12-cons{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:var(--warn-soft);color:var(--ink)}
+.v12-after{display:flex;flex-direction:column;gap:6px;margin:6px 0 2px}.v12-after p{margin:0;max-width:85%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--sunk)}
+.v12-after p.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--teal-soft)}.v12-after b{display:block;font-size:13px;color:var(--muted)}
+.v12-note{position:relative;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:6px 14px;margin:8px 0;padding:14px 16px;border-radius:6px;background:#fff3b8;color:#2a1d00;box-shadow:0 10px 18px -12px #0007;transform:rotate(-1.2deg)}
+.v12-note p{margin:0;font-weight:600}.v12-dg{font:800 44px/1 var(--display)}
+.v12-ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#2a1d0014}.v12-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.v12-notes{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.v12-notes li{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:96px;padding:10px 12px;border-radius:6px;background:#fff3b8;color:#2a1d00;text-align:center;box-shadow:0 8px 14px -10px #0007}
+.v12-notes li:nth-child(odd){transform:rotate(-1.5deg)}.v12-notes li:nth-child(even){transform:rotate(1.2deg)}.v12-notes small{font-size:13px;line-height:1.2}
+.v12-planner ol{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}.v12-planner li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:var(--sunk)}
+.v12-planner .v12-ic{color:var(--ink)}.v12-kastnote{margin:0;padding:10px 14px;border-radius:6px;background:#fff3b8;color:#2a1d00;font-weight:600;transform:rotate(.6deg)}
+.v12-bonus{border:3px dashed var(--sun)}.v12-bonus h2{margin:0}.v12-bonustag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:700}
+.v12-play{border:3px solid var(--teal)}.v12-play table{width:100%;border-collapse:collapse}.v12-play th,.v12-play td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+@media (max-width:560px){.v12-note{grid-template-columns:auto 1fr}.v12-note p{grid-column:1/-1}.v12-dg{font-size:36px}.v12-item .opt{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.v12-note,.v12-notes li,.v12-kastnote{transform:none}}
+.paper .v12-ptab{width:100%;border-collapse:collapse}.paper .v12-ptab th,.paper .v12-ptab td{border:1px solid #999;padding:3px 6px;text-align:left}.paper .v12-ptab td.c{text-align:center;width:5.5em}
+.paper .v12-plines{margin:4px 0;padding-left:1.6em}.paper .v12-plines li{margin:2px 0}
 </style>
 <script src="../config.js"></script>
 </head>
@@ -1529,11 +1576,22 @@ window.E18_LESSON=@@E18_LESSON@@;
   // Never with &log=0, never without a class code (the plain lesson URL: no teacher consent), never under a Nee code (five digits, see
   // src/log.js), and never in a tab whose teacher screen has not chosen Ja ("Naar het leerlingscherm"). The paper version sends nothing.
   let pupilMayLog = params.get('log') !== '0';
+  // Route 18 v1.2 "Het kantoor van de decaan" (pilotafwijking 4): only with the lesson fields `prologue` and `accuracy`. Four cases (rooms) with
+  // puzzles in four forms: `sort` (every item into a bucket, native radio groups), `spot` (tap the wrong lines of a document; the number of errors is
+  // always given), `single` (a choice or a chat answer, optional `after` messages) and `multi`. A wrong answer shows how many parts were right and a
+  // `consequence` line; the choices stay. A question with `bonus: true` is offered only to a pair ahead of the guide time (`guideAt`, minutes from
+  // the start of the escape, minus `bonusLeadSec`) and never lowers the rank: the rank compares all stars with ceil(gold x the standard puzzles
+  // made). Each case ends with a note (digit, drawing, line) and the cabinet asks the digits in the order of the planner (`kast.order`).
+  // Events: the same types and fields as v1.1; `choice` is an id, a list of at most 20 ids (sort: item-bucket, spot: line ids) or a number.
+  // ?speeltest=1 (play test): nothing is logged and the end screen shows a card for the supervisor (time per case, stars, hints, bonus).
+  const V12 = !!(RAW.prologue && RAW.accuracy);
+  const SPEELTEST = V12 && params.get('speeltest') === '1';
+  if (SPEELTEST) pupilMayLog = false;
   // Escape time in minutes for the pupil's calm "time is up" notice: the teacher's timer choice when the link carries it (&tijd=), else the lesson's.
   const tijdParam = parseInt(params.get('tijd'), 10);
   const TIME_IN_LINK = tijdParam >= 5 && tijdParam <= 90;
   const LIMIT_MIN = TIME_IN_LINK ? tijdParam : (RAW.minutes || 30);
-  const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock'];
+  const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro'];
   // A lesson page offers only the languages its data has (Dutch always); the site index keeps its own switch.
   const LESSON_LANGS = I.LANGS.filter(x => x === 'nl' || I.hasLang(RAW, x));
   let lang = LESSON_LANGS.includes(params.get('lang')) ? params.get('lang') : 'nl';
@@ -1549,10 +1607,48 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   let t = nounT(I.t(lang), lang), L = I.localise(RAW, lang);
   function setLang(x) {
-    lang = LESSON_LANGS.includes(x) ? x : 'nl'; t = nounT(I.t(lang), lang); L = I.localise(RAW, lang);
+    lang = LESSON_LANGS.includes(x) ? x : 'nl'; t = nounT(I.t(lang), lang); if (V12) t = v12t(t); L = I.localise(RAW, lang);
     document.documentElement.lang = lang;
     try { const u = new URL(location.href); if (lang === 'nl') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); history.replaceState(null, '', u.href); } catch (e) { /* file:// in some browsers */ }
   }
+
+  // v1.2: the rooms are cases ("zaken"), the questions puzzles and the lock the cabinet ("archiefkast"). Dutch only (the lesson has no other language).
+  const v12Gold = () => Math.ceil((RAW.accuracy.gold || 0.75) * nStd() - 1e-9), v12Silver = () => Math.ceil((RAW.accuracy.silver || 0.5) * nStd() - 1e-9);
+  const V12S = {
+    roomOf: (i, n) => `Zaak ${i} van ${n}`, roomN: i => 'Zaak ' + i, roomItem: (i, x) => `Zaak ${i}: ${x}`, qOf: (i, n) => `Puzzel ${i} van ${n}`,
+    firstQ: 'Naar de eerste puzzel', nextQ: 'Volgende puzzel', toDigit: 'Zaak sluiten', allDone: 'Alle zaken gesloten', roomsList: 'De zaken',
+    introAgain: 'Lees de intro van deze zaak nog eens', nextRoom: 'Naar de volgende zaak', roomDone: 'Zaak gesloten!', toLock: 'Naar de archiefkast',
+    lockTitle: 'Open de archiefkast', hudLock: 'De archiefkast', lockGroup: 'Code van de archiefkast', lockOpen: 'Open de kast', won: 'De kast is open!',
+    lockItem: n => `De archiefkast, met ${n} cijfers`, eyebrowStart: (n, m) => `Escape 18 · ${n} zaken · ongeveer ${m} minuten`, digitsLabel: 'Briefjes voor de archiefkast',
+    roomsDone: (k, n) => `Jullie sloten ${k} van de ${n} zaken.`, resumeAtRoom: (n, x) => `in zaak ${n}, ${x}`, resumeAtQ: (n, x, q) => `in zaak ${n}, ${x}, puzzel ${q}`,
+    resumeAtLock: 'bij de archiefkast', swap: 'Wissel: wie las, klikt nu.', detailH: 'Achtergrond en bronnen bij deze zaak', discussH: 'Nabespreken per zaak',
+    perRoomH: 'Per zaak: kern en antwoorden', recapH: 'Kijk terug: de puzzels van deze zaak', resFewRoom: 'Minder dan 3 tweetallen begonnen aan deze zaak.',
+    projRoomsH: 'Zaken met richttijd', paperKeyH: 'Antwoorden per zaak', statFirstOf: (a, b) => `${a} van ${b} gemaakte puzzels`, paperDigit: () => 'Briefje van deze zaak',
+    stopNotAll: 'De kast gaat pas open als jullie alle zaken gesloten hebben. Tik hieronder op de knop om verder te gaan.',
+    accRules: s => ['Speel met z\'n tweeën op één scherm. Overleg bij elke puzzel.', `In één keer goed, zonder hint? Dan krijg je een ster. Goud vanaf ${v12Gold()} sterren, zilver vanaf ${v12Silver()}.`,
+      `Fout? Je ziet hoeveel er goed was. Lees eerst ${s} seconden, dan probeer je het opnieuw. Je keuzes blijven staan.`, 'Liggen jullie voor op schema? Dan krijg je een bonuspuzzel voor een extra ster.',
+      'Elke zaak geeft een briefje met een cijfer. Met de vier cijfers open je de archiefkast.'],
+    accProjRules: s => ['Speel met z\'n tweeën op één scherm.', 'In één keer goed, zonder hint? Een ster.', `Fout? Eerst ${s} seconden lezen.`, 'Voor op schema? Een bonuspuzzel.', 'Wissel bij elke zaak: wie las, klikt nu.'],
+    accOf: a => String(a), accStarsSub: () => `sterren · goud vanaf ${v12Gold()}`, accStarsSr: a => `Sterren: ${a}. Goud vanaf ${v12Gold()} sterren.`,
+    accHintCost: 'Een hint kost de ster van deze puzzel.', accRead: () => 'Lees eerst de regels en het document.', accReadGo: 'Probeer het nu opnieuw.',
+    accRankKicker: 'Escape 18 · kast open', accRankLine: (a, b) => `${a} ${a === 1 ? 'ster' : 'sterren'} in ${b} puzzels`, accRankLineStop: (a, b) => `${a} ${a === 1 ? 'ster' : 'sterren'} in ${b} gemaakte puzzels`,
+    accRankKey: (g, z) => `Goud vanaf ${g} sterren, zilver vanaf ${z}. Bonussterren tellen mee.`, accRankSay: (k, a, b) => `Jullie rang is ${k}, met ${a} sterren in ${b} puzzels.`,
+    accStuck: s => ['Wijs op de knop Hint bij de puzzel. Een hint kost de ster van die puzzel.', `Fout? Het tweetal ziet hoeveel er goed was, krijgt een tip en leest eerst ${s} seconden. Daarna probeert het opnieuw. De keuzes blijven staan. Toon waar het staat wijst de plek aan en telt als hint.`,
+      'Sorteren: laat de lezer per regel hardop zeggen welk vak het wordt en waarom.', 'Fouten aantikken: het aantal fouten staat in de opdracht. Laat het tweetal elke regel naast de regels of het document leggen.',
+      'Weer fout? Dan leest het tweetal eerst de plek waar het staat. Na 8 seconden kan het het goede antwoord zien, met uitleg.', 'Zet de antwoorden niet op het bord. Ze staan op uw geprinte antwoordblad.'],
+    accProjAfter: 'Archiefkast, eindcheck, daarna Snel klaar?', accProjNote: () => 'Richttijd per zaak, gelijk aan de spelleiderskaart. Om 00:00 gaat elk tweetal via We stoppen naar de eindcheck. Met Esc gaat u terug naar het docentenscherm.',
+    v12Task: 'Jouw opdracht:', v12SortNeed: 'Kies eerst voor elke regel een vak.', v12Of: (a, n) => `${a} van ${n} goed.`, v12Spot: n => `Tik de ${n} fouten aan.`,
+    v12SpotN: (a, n) => `${a} aangetikt, er zijn ${n} fouten.`, v12SpotNeed: 'Tik eerst minstens één regel aan.',
+    v12SpotTally: (a, n, x) => `Je vond ${a} van de ${n} fouten.` + (x ? ` ${x} ${x === 1 ? 'tik was' : 'tikken waren'} geen fout.` : ''), v12Cons: 'Gevolg:',
+    v12Bonus: 'Bonuspuzzel', v12BonusH: 'Bonuspuzzel', v12BonusText: 'Jullie liggen voor op schema. Doe een bonuspuzzel en verdien een extra ster. Een fout kost jullie niets.',
+    v12BonusGo: 'Doe de bonus', v12BonusSkip: 'Door zonder bonus', v12BonusBack: 'Terug naar het briefje', v12Right: 'Goed geplaatst', v12Wrong: x => `Hoort bij: ${x}`, v12Found: 'Fout gevonden', v12Missed: 'Deze fout zag je niet', v12NotErr: 'Klopt wel',
+    v12Note: 'Briefje', v12Digit: d => `Cijfer ${d}`, v12Notes: 'Jullie briefjes, in de volgorde waarin jullie speelden', v12Kast: 'Op de kast plakt een briefje:',
+    v12Roles1: 'Lezer: wie links zit, leest zacht voor. Klikker: wie rechts zit, tikt pas als jullie het eens zijn.',
+    v12PlayH: 'Speeltest: kaart voor de begeleider', v12PlayNote: 'Er is niets verstuurd of bewaard. Schrijf deze getallen over op de begeleiderskaart.', v12PlayZaak: 'Zaak', v12PlayMin: 'Minuten',
+    v12PlayKast: 'Kast open na', v12PlayStars: 'Sterren', v12PlayHints: 'Hints', v12PlayBonus: 'Bonus gedaan', v12PlayWrong: 'Fout bij de kast'
+  };
+  const v12t = tt => (k, ...a) => Object.prototype.hasOwnProperty.call(V12S, k) ? (typeof V12S[k] === 'function' ? V12S[k](...a) : V12S[k]) : tt(k, ...a);
+  if (V12) t = v12t(t);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const now = () => Date.now();
   const mmss = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
@@ -1619,9 +1715,11 @@ window.E18_LESSON=@@E18_LESSON@@;
     return LOG.send({ type, product: PRODUCT, version: B.version, cls: T.code || 'GEEN', session: T.session, data });
   }
   const run = () => S.run, room = () => L.rooms[S.run.ri], ques = () => room().questions[S.run.qi];
-  const lockCode = () => L.rooms.map(r => r.digit).join('');
+  // v1.2: the cabinet's code is the digits in the order of the planner (kast.order), not in the order of play. Route 18 v1.2: 4379.
+  const lockCode = () => V12 && L.kast && Array.isArray(L.kast.order) ? L.kast.order.map(id => (L.rooms.find(R => R.id === id) || { digit: '' }).digit).join('') : L.rooms.map(r => r.digit).join('');
   const elapsed = () => S.run && S.run.t0 ? Math.round((now() - S.run.t0) / 1000) : 0;
   const nQ = () => L.rooms.reduce((s, r) => s + r.questions.length, 0);
+  const stdQs = R => R.questions.filter(Q => !Q.bonus), nStd = () => L.rooms.reduce((s, R) => s + stdQs(R).length, 0), bonusIdx = R => R.questions.findIndex(Q => Q.bonus);
   // Check forms: A and B (parallel, equal length) or one list used for both phases (form A).
   const formQs = f => !L.check ? [] : L.check.A ? L.check[f] : L.check.questions;
   const hasB = () => !!(L.check && L.check.B);
@@ -1634,12 +1732,13 @@ window.E18_LESSON=@@E18_LESSON@@;
   // finished run is cleared, so the next pair on the same device starts clean.
   const RUN_LS = 'e18-run-' + RAW.slug, RUN_TTL = 60 * 60 * 1000; // 60 minutes (review 1 Dec 2026, R9): a shared device is clean by the next lesson period
   const RUN_FP = RAW.rooms.map(R => R.id + ':' + R.questions.length + ':' + String(R.digit).length).join('|') + '/' + (RAW.check ? (RAW.check.A ? 'AB' : 'Q') : '-');
-  const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop'];
+  const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro'];
   let runSaved = '';
   function freshRun() {
     return { session: LOG.newSession(), klas: S.klas || 'GEEN', forms: ['A', hasB() ? 'B' : 'A'],
       t0: 0, pen: 0, hints: 0, first: 0, done: 0, stopAsk: false, ri: 0, qi: 0, q: null, clue: null, digits: [], lockTries: 0, lockErr: false,
-      chk: { start: null, end: null }, chkDraft: {}, slipDraft: {}, chkErr: false, plan: null, planErr: false, fb: { fun: 0, learned: 0, wish: '', sent: false }, confDraft: {}, endSec: 0, roomT0: 0 };
+      chk: { start: null, end: null }, chkDraft: {}, slipDraft: {}, chkErr: false, plan: null, planErr: false, fb: { fun: 0, learned: 0, wish: '', sent: false }, confDraft: {}, endSec: 0, roomT0: 0,
+      bonus: {}, std: 0, roomSec: [], lockLast: '' };
   }
   function runSnap() {
     const r = S.run; if (!r || !SAVE_VIEWS.includes(S.view)) return null;
@@ -1677,6 +1776,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = d.run, R = L.rooms[r.ri];
     if (d.view === 'check') return d.phase === 'start' ? t('resumeAtCheckStart') : t('resumeAtCheckEnd');
     if (d.view === 'lock' || d.view === 'open') return t('resumeAtLock');
+    if (d.view === 'pro') return t('resumeAtRoom', 1, R.title);
     if (d.view === 'q') return t('resumeAtQ', r.ri + 1, R.title, r.qi + 1);
     return t('resumeAtRoom', r.ri + 1, R.title);
   }
@@ -1786,10 +1886,13 @@ window.E18_LESSON=@@E18_LESSON@@;
   const answerParts = (Q, v) => { const tx = id => (Q.options.find(o => o[0] === id) || [id, id])[1]; return [].concat(v).map(tx); };
   const answerLabel = (Q, v) => {
     if (Q.type === 'number') return withUnit(v, Q);
+    if (Q.type === 'sort') return Q.sheet || Q.items.map(([i, x]) => x + ': ' + bucketLabel(Q, Q.correct[i])).join('; ');
+    if (Q.type === 'spot') return Q.sheet || Q.correct.map(id => Q.lines.find(l => l[0] === id)[1]).join('; ');
     return Array.isArray(v) ? joinParts(answerParts(Q, v)) : answerParts(Q, v)[0];
   };
   // The right answer as HTML: the lesson's own sheet text, or one line per part when there are two or more.
   const ansHtml = (Q, v) => { if (v === undefined && Q.sheet) return esc(Q.sheet); const val = v === undefined ? Q.correct : v;
+    if (Q.type === 'sort' || Q.type === 'spot') return `<span class="esc-parts">${(Q.type === 'sort' ? Q.items.map(([i, x]) => x + ': ' + bucketLabel(Q, Q.correct[i])) : Q.correct.map(id => Q.lines.find(l => l[0] === id)[1])).map(x => `<span class="esc-part">${esc(x)}</span>`).join('<span class="sr">; </span>')}</span>`;
     if (Q.type === 'number' || !Array.isArray(val) || val.length < 2) return esc(answerLabel(Q, val));
     return `<span class="esc-parts">${answerParts(Q, val).map(x => `<span class="esc-part">${esc(x)}</span>`).join('<span class="sr">; </span>')}</span>`; };
 
@@ -1804,14 +1907,17 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), R = room(), n = L.rooms.length, atLock = S.view === 'lock';
     const hideD = r.lockTries < 3; // E18-P1 (R5 1a): a tick per room, no digits in the bar until three wrong codes; the pair writes the digits down
     const slots = L.rooms.map((x, i) => `<li class="${r.digits[i] != null ? 'set' : ''}">${r.digits[i] != null ? (hideD ? `<span class="sr">${t('gotDigit')}</span><span aria-hidden="true">✓</span>` : esc(r.digits[i])) : `<span class="sr">${t('notYet')}</span>?`}</li>`).join('');
-    const stars = ACC ? `<p class="esc-stars" id="hudstars"><span aria-hidden="true"><b>${starTxt} <span class="r18-hn">${esc(t('accOf', r.first, r.done))}</span></b><small>${t('accStarsSub')}</small></span><span class="sr">${esc(t('accStarsSr', r.first, r.done))}</span></p>` : '';
+    const stars = ACC ? `<p class="esc-stars" id="hudstars"><span aria-hidden="true"><b>${starTxt} <span class="r18-hn">${esc(t('accOf', r.first, r.done))}</span></b><small>${esc(t('accStarsSub'))}</small></span><span class="sr">${esc(t('accStarsSr', r.first, r.done))}</span></p>` : '';
     return `<header class="esc-hud${ACC ? ' acc' : ''}"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? ' · ' + esc(R.where) : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>${stars}
       <ol class="esc-slots" aria-label="${t('digitsLabel')}">${slots}</ol></header>${r.timeUp && S.view !== 'stop' ? timeUpHtml() : ''}`;
   }
   // B1 rank on accuracy: goud from ACC.gold, zilver from ACC.silver (shares of the questions done); none when fewer than half the questions were done.
-  const rankOf = (first, done) => { if (!ACC || !done || done < Math.ceil(nQ() / 2)) return null; const p = first / done;
+  // v1.2: stars (bonus stars too) against the standard puzzles made: goud from ceil(gold x made), zilver from ceil(silver x made); none below half of them.
+  const v12Rank = first => { const m = (S.run && S.run.std) || 0; if (m < Math.ceil(nStd() / 2)) return null; const g = Math.ceil((ACC.gold || 0.75) * m - 1e-9), z = Math.ceil((ACC.silver || 0.5) * m - 1e-9);
+    return first >= g ? 'goud' : first >= z ? 'zilver' : 'brons'; };
+  const rankOf = (first, done) => { if (ACC && V12) return v12Rank(first); if (!ACC || !done || done < Math.ceil(nQ() / 2)) return null; const p = first / done;
     return p >= (ACC.gold || 0.9) - 1e-9 ? 'goud' : p >= (ACC.silver || 0.75) - 1e-9 ? 'zilver' : 'brons'; };
-  const rankMin = f => Math.ceil(f * nQ() - 1e-9);
+  const rankMin = f => Math.ceil(f * (V12 ? ((S.run && S.run.std) || nStd()) : nQ()) - 1e-9);
   // The rank card (B1, B10): lesson title, rank and stars. Made to be shown or photographed: no names, no class code, no school and never the lock code.
   // fx (18 Dec 2026): an SVG medal, coloured per rank by CSS variables.
   const STAR = 'M12 2.4l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.1l-5.8 3.15 1.2-6.5-4.8-4.55 6.55-.85z', starSvg = `<svg viewBox="0 0 24 24"><path d="${STAR}"/></svg>`, starTxt = `<span class="r18-st"><i>★</i>${starSvg}</span>`;
@@ -1870,13 +1976,13 @@ window.E18_LESSON=@@E18_LESSON@@;
       + ordered(Q).map(([id, x]) => `<label class="opt"><input type="radio" name="c-${esc(Q.id)}" value="${esc(id)}" ${mine[Q.id] === id ? 'checked' : ''}><span>${esc(x)}</span></label>`).join('') + `</div>${confRow(Q)}</fieldset>`).join('');
     return `<header class="top">${brand()}</header>
       <section class="esc-a"><p class="eyebrow">${phase === 'start' ? t('checkStart') : t('checkEnd')}</p><h1 class="t2" tabindex="-1">${phase === 'start' ? t('checkStartH') : t('checkEndH')}</h1>
-      <p class="lead">${phase === 'start' ? t('checkStartLead') : t(hasB() ? 'checkEndLeadB' : 'checkEndLead')}</p></section>
+      <p class="lead">${phase === 'start' ? t('checkStartLead') : t(hasB() ? 'checkEndLeadB' : 'checkEndLead')}</p>${V12 && phase === 'start' && L.startLine ? `<p class="v12-startline" id="startline">${esc(L.startLine)}</p>` : ''}</section>
       <form data-form="check" data-phase="${phase}" data-f="${form}" class="esc-b" novalidate>${body}${r.chkErr ? `<p class="err" role="alert" id="chkerr" tabindex="-1">${t('chkErr')}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${t('done')}</button></div></form>`;
   }
 
   function viewRoomIntro() {
     const R = room(), P = stageParts(R, null, null);
-    return hud() + `<div class="esc-stage${P.docs ? '' : ' nodocs'}"><section class="esc-a card"><p class="eyebrow">${t('roomN', run().ri + 1)}</p><h2 tabindex="-1" id="rt">${esc(R.title)}</h2><p class="esc-cluetext">${esc(R.intro)}</p><p class="esc-swap"><b>${t('swap')}</b></p></section>
+    return hud() + `<div class="esc-stage${P.docs ? '' : ' nodocs'}"><section class="esc-a card"><p class="eyebrow">${t('roomN', run().ri + 1)}</p><h2 tabindex="-1" id="rt">${esc(R.title)}</h2><p class="esc-cluetext">${esc(R.intro)}</p><p class="esc-swap"><b>${V12 && run().ri === 0 ? t('v12Roles1') : t('swap')}</b></p></section>
       ${P.docs ? `<div class="esc-docs">${P.docs}</div>` : ''}<div class="esc-b">${P.left}<div class="row"><button class="btn esc-go" data-act="go-q">${t('firstQ')}</button></div></div></div>`;
   }
 
@@ -1894,7 +2000,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const readReady = q => !ACC || !q || q.state !== 'retry' || now() - (q.readAt || 0) >= READ_MS;
   const hintOf = q => ACC ? !!(q.hint || q.spot) : q.hint; // B2: "Toon waar het staat" after a wrong answer counts as a hint in the answer event
   const accNudge = (Q, q, point, showBtn) => { const ready = readReady(q);
-    return `<div class="esc-nudge" id="nudge" tabindex="-1" data-read="${ready ? 'ok' : 'wait'}"><p><b>${t('notGood')}</b> ${esc(Q.retry)}</p>`
+    return `<div class="esc-nudge" id="nudge" tabindex="-1" data-read="${ready ? 'ok' : 'wait'}"><p><b>${t('notGood')}</b> ${V12 && q.tally ? `<span class="v12-tally">${esc(q.tally)}</span> ` : ''}${esc(Q.retry)}</p>${V12 && Q.consequence ? `<p class="v12-cons"><b>${t('v12Cons')}</b> ${esc(Q.consequence)}</p>` : ''}`
       + `<div class="r18-read${ready ? ' ok' : ''}"><span class="r18-ring" aria-hidden="true">${ready ? '' : '<span class="esc-readbar"><i></i><i></i></span><b id="readsec"></b>'}</span><p class="esc-readwait" id="readwait" role="status" aria-live="polite">${ready ? t('accReadGo') : esc(t('accRead', READ_S))}</p></div>`
       + (point ? `<div class="row esc-spotrow"><button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>${q.spot ? '' : `<small>${t('accSpotCost')}</small>`}</div>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : '') + '</div>'; };
   function readOpen() {
@@ -1902,7 +2008,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     const w = document.getElementById('readwait'); if (w) w.textContent = t('accReadGo');
     clearInterval(readIv); app.querySelectorAll('.esc-readbar, #readsec').forEach(x => x.remove()); const rd = app.querySelector('.r18-read'); if (rd) rd.classList.add('ok');
     app.querySelectorAll('.esc-cards [aria-disabled="true"]').forEach(x => x.removeAttribute('aria-disabled'));
-    app.querySelectorAll('[data-act="multi-ok"], #num').forEach(x => { x.disabled = false; });
+    app.querySelectorAll('[data-act="multi-ok"], #num, [data-act="sort-ok"], [data-act="spot-ok"], .v12-sort input').forEach(x => { x.disabled = false; });
+    app.querySelectorAll('.v12-spot [aria-disabled="true"]').forEach(x => x.removeAttribute('aria-disabled'));
   }
   function readTick() {
     clearTimeout(readT); clearInterval(readIv); const q = S.run && S.run.q; if (!ACC || S.view !== 'q' || !q || q.state !== 'retry') return;
@@ -1924,7 +2031,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       Math.max(0, GATE_MS - (now() - q.gateAt)) + 30);
   }
   function viewQuestion() {
-    const R = room(), Q = ques(), q = run().q, last = run().qi === R.questions.length - 1;
+    const R = room(), Q = ques(), q = run().q, last = V12 ? (!!Q.bonus || run().qi === stdQs(R).length - 1) : run().qi === R.questions.length - 1;
     // v1.1 (B2): after one wrong answer the spot keeps its anchor (for "Toon waar het staat") but no "Kijk hier" mark until the pair taps the button.
     markCls = ACC && q.state === 'retry' && !q.spot ? 'pt' : 'point';
     const pts = (q.state === 'retry' || q.state === 'gate') ? pointsOf(Q.pointTo) : [], P = stageParts(R, Q.docs, pts), docs = P.docs;
@@ -1938,8 +2045,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     let b = '';
     if (q.state === 'done') {
       b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${ACC && q.right && (q.tries > 1 || q.hint) ? '<svg class="r18-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.6 3.6 7.2-7.4"/></svg>' : ''}${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>${ACC && q.right && q.tries === 1 && !q.hint ? `<p class="esc-star-got" id="stargot">${starTxt} ${t('accStarGot')}</p>` : ''}
-        ${q.right ? '' : `<p class="esc-right"><b>${ansHtml(Q, Q.correct)}</b></p>`}<p class="esc-explain">${esc(Q.explain)}</p>${srcLine(Q)}
-        <div class="row"><button class="btn esc-go" data-act="next-q">${last ? t('toDigit') : t('nextQ')}</button></div></section>`;
+        ${q.right || v12Kind(Q) ? '' : `<p class="esc-right"><b>${ansHtml(Q, Q.correct)}</b></p>`}${v12Kind(Q) ? v12Result(Q, q) : ''}${V12 && Q.after ? v12After(Q) : ''}<p class="esc-explain">${esc(Q.explain)}</p>${srcLine(Q)}
+        <div class="row"><button class="btn esc-go" data-act="next-q">${V12 && Q.bonus ? t('v12BonusBack') : last ? t('toDigit') : t('nextQ')}</button></div></section>`;
     } else {
       const nudge = q.state === 'gate' ? gateNudge(Q, q, point, showBtn) : q.state === 'retry' && ACC ? accNudge(Q, q, point, showBtn) : q.state === 'retry' ? `<div class="esc-nudge" id="nudge" tabindex="-1"><p><b>${t('notGood')}</b> ${esc(Q.retry)}</p>${point ? `<button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : ''}</div>` : '';
       const hint = q.hint ? `<p class="esc-hint" id="hint" tabindex="-1"><b>${t('hint')}</b> ${esc(Q.hint)}</p>` : `<div class="row"><button class="btn ghost" data-act="hint">${t('hintBtn')}</button></div>${ACC && q.tries === 0 ? `<p class="note esc-hintcost">${t('accHintCost')}</p>` : ''}`;
@@ -1949,10 +2056,12 @@ window.E18_LESSON=@@E18_LESSON@@;
       if (Q.type === 'multi') ans = `<div class="esc-cards" role="group" aria-label="${t('answersMulti')}">` + ordered(Q).map(([id, x]) => `<button class="esc-card tog" data-act="tog" data-v="${esc(id)}" aria-pressed="${q.picked.includes(id)}" ${lock ? 'aria-disabled="true"' : ''}><span class="box" aria-hidden="true"></span><span class="esc-card-t">${esc(x)}</span></button>`).join('')
         + `</div>${q.multiErr ? `<p class="err" role="alert">${t('multiErr')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="multi-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
       if (Q.type === 'number') ans = `<form data-form="num" class="esc-num" novalidate><label for="num" class="h3">${t('yourAnswer')}${Q.unit && Q.unit !== '€' ? t('inUnit', esc(Q.unit)) : ''}</label><div class="esc-numrow">${Q.unit === '€' ? '<span aria-hidden="true">€</span>' : ''}<input id="num" inputmode="decimal" autocomplete="off" value="${esc(q.raw || '')}" ${lock ? 'disabled' : ''} ${q.numErr ? 'aria-invalid="true" aria-describedby="numerr"' : ''}><button class="btn esc-go" type="submit">${t('check')}</button></div>${q.numErr ? `<p class="err" id="numerr" role="alert">${t('numErr')}</p>` : ''}</form>`;
+      if (Q.type === 'sort') ans = v12Sort(Q, q, lock);
+      if (Q.type === 'spot') ans = v12Spot(Q, q, lock);
       // The nudge goes under the answers (sfmbo G4 E3): a wrong tap never moves the options down, so a second tap on the same spot lands on an option.
       b = ans + nudge + hint;
     }
-    const html = hud() + `<div class="esc-stage esc-qv${docs ? '' : ' nodocs'}"><section class="esc-a"><p class="eyebrow">${t('qOf', run().qi + 1, R.questions.length)}</p>${introP ? `<p class="esc-situ esc-introline">${markIn(R.intro, introP.line, introP.id)}</p>` : `<details class="esc-introre"><summary>${t('introAgain')}</summary><p class="esc-situ">${esc(R.intro)}</p></details>`}${Q.situ ? `<p class="esc-situ">${situP ? markIn(Q.situ, situP.line, situP.id) : esc(Q.situ)}</p>` : ''}<h2 class="esc-prompt" id="qp" tabindex="-1">${esc(Q.prompt)}</h2>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${jump}</section>
+    const html = hud() + `<div class="esc-stage esc-qv${docs ? '' : ' nodocs'}"><section class="esc-a"><p class="eyebrow">${V12 && Q.bonus ? `<span class="v12-bonustag">${t('v12Bonus')}</span>` : t('qOf', run().qi + 1, V12 ? stdQs(R).length : R.questions.length)}</p>${introP ? `<p class="esc-situ esc-introline">${markIn(R.intro, introP.line, introP.id)}</p>` : `<details class="esc-introre"><summary>${t('introAgain')}</summary><p class="esc-situ">${esc(R.intro)}</p></details>`}${Q.situ ? `<p class="esc-situ">${situP ? markIn(Q.situ, situP.line, situP.id) : esc(Q.situ)}</p>` : ''}<h2 class="esc-prompt" id="qp" tabindex="-1">${esc(Q.prompt)}</h2>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p class="v12-task" id="qtask"><b>${t('v12Task')}</b>${esc(Q.task)}</p>` : ''}${jump}</section>
       ${docs ? `<div class="esc-docs" id="qdocs" tabindex="-1">${docs}${P.n ? `<div class="esc-jumpback"><button class="btn ghost small" data-act="to-q" id="toq">${t('toQ')}</button></div>` : ''}</div>` : ''}<div class="esc-b">${b}${P.left}</div></div>`;
     markCls = 'point';
     return html;
@@ -1971,6 +2080,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // Digit-specific nudge (optional room data `clueWrong: { typed: 'text', ... }`): the text for exactly what the pair typed, e.g. '274' or '5'.
   const clueWrongText = (R, v) => v != null && R.clueWrong && Object.prototype.hasOwnProperty.call(R.clueWrong, v) ? R.clueWrong[v] : '';
   function viewClue() {
+    if (V12) return viewNote();
     const R = room(), c = run().clue, last = run().ri === L.rooms.length - 1;
     if (c.state === 'done' && R.reveal) return hud() + `<div class="esc-stage nodocs esc-revealv"><div class="esc-a">${revealCard(R, c, last)}</div></div>`;
     const b = c.state !== 'done' && L.clueGate && !c.gate ? gateCard() : c.state === 'done' ? `<section class="card esc-fb ok" id="cluefb" tabindex="-1"><h2>${c.right ? t('found') : t('thisDigit')}</h2><p class="esc-cluetext">${t('writeDown')} <b class="t-url">${esc(R.digit)}</b></p>
@@ -1983,7 +2093,82 @@ window.E18_LESSON=@@E18_LESSON@@;
       <div class="esc-docs">${docsFor(R, R.clueDocs, null, !R.clueDocs || R.clueDocs.includes('rules'))}</div><div class="esc-b">${b}</div></div>`;
   }
 
+
+  // ----- Route 18 v1.2 puzzles (only with V12) -----
+  const v12Kind = Q => V12 && (Q.type === 'sort' || Q.type === 'spot');
+  const bucketLabel = (Q, b) => (Q.buckets.find(x => x[0] === b) || [b, b])[1];
+  const sortWant = Q => Q.items.map(([i]) => i + '-' + Q.correct[i]).sort();
+  const sortVal = q => Object.keys(q.sorted || {}).sort().map(i => i + '-' + q.sorted[i]).sort();
+  // The sort puzzle: one native radio group per item (arrow keys inside a group, Tab between groups); the choices stay after a wrong answer.
+  function v12Sort(Q, q, lock) {
+    const cls = Q.layout === 'kalender' ? ' v12-kal' : Q.layout === 'kaarten' ? ' v12-cards' : '';
+    const items = Q.items.map(([id, x], n) => `<fieldset class="v12-item" id="si-${esc(id)}"><legend>${Q.layout === 'kaarten' ? `<b>${n + 1}</b>` : ''}${esc(x)}</legend><div class="opts">`
+      + Q.buckets.map(([b, lab]) => { const on = (q.sorted || {})[id] === b; return `<label class="opt${on ? ' on' : ''}"><input type="radio" name="s-${esc(id)}" value="${esc(b)}" data-sort="${esc(id)}" ${on ? 'checked' : ''} ${lock ? 'disabled' : ''}><span>${esc(lab)}</span></label>`; }).join('') + '</div></fieldset>').join('');
+    return `<div class="v12-sort${cls}" role="group" aria-label="${esc(Q.prompt)}">${items}</div>${q.sortErr ? `<p class="err" role="alert" id="sorterr">${t('v12SortNeed')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="sort-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
+  }
+  const docHead = D => `<div class="v12-doc-h"><h3>${esc(D.title)}</h3>${D.from ? `<span>${esc(D.from)}</span>` : ''}</div>`;
+  // The spot puzzle: the document's lines are toggle buttons (aria-pressed) with their number; the number of errors is always in view.
+  function v12Spot(Q, q, lock) {
+    const D = Q.sheet || {}, picked = q.picked || [], n = Q.correct.length;
+    const lines = Q.lines.map(([id, x], i) => `<button class="v12-line" data-act="spot" data-v="${esc(id)}" aria-pressed="${picked.includes(id)}" ${lock ? 'aria-disabled="true"' : ''}><span class="v12-ln">${i + 1}</span><span class="v12-tx">${esc(x)}</span></button>`).join('');
+    return `<section class="v12-doc v12-${esc(D.kind || 'doc')}" aria-label="${esc(D.title || Q.prompt)}">${D.title ? docHead(D) : ''}<p class="v12-count">${t('v12Spot', n)}</p><div class="v12-spot" role="group" aria-label="${esc(Q.prompt)}">${lines}</div>`
+      + `<p class="v12-count" id="spotn" role="status">${esc(t('v12SpotN', picked.length, n))}</p></section>${q.spotErr ? `<p class="err" role="alert" id="spoterr">${t('v12SpotNeed')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="spot-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
+  }
+  // After the answer: every item or line with its result (right first time, right later or shown after two wrong answers).
+  function v12Result(Q, q) {
+    if (Q.type === 'sort') return `<ul class="v12-sort v12-resl">${Q.items.map(([id, x]) => { const want = Q.correct[id], had = (q.sorted || {})[id], ok = had === want;
+      return `<li class="v12-item ${ok ? 'ok' : 'no'}"><b>${esc(x)}</b>: ${esc(bucketLabel(Q, want))}${ok ? '' : `<span class="v12-res">${esc(t('v12Wrong', bucketLabel(Q, want)))}</span>`}</li>`; }).join('')}</ul>`;
+    const picked = q.picked || [];
+    return `<ol class="v12-spot v12-resl">${Q.lines.map(([id, x]) => { const err = Q.correct.includes(id), tap = picked.includes(id);
+      return err || tap ? `<li class="v12-line ${err === tap ? 'ok' : 'no'}"><span class="v12-tx">${esc(x)}</span><span class="v12-res">${esc(err ? (tap ? t('v12Found') : t('v12Missed')) : t('v12NotErr'))}</span></li>` : ''; }).join('')}</ol>`;
+  }
+  const v12After = Q => `<div class="v12-after" aria-label="${esc(Q.afterLabel || 'Chat')}">${Q.after.map(([who, name, x]) => `<p class="${who === 'me' ? 'me' : ''}">${name ? `<b>${esc(name)}</b>` : ''}${esc(x)}</p>`).join('')}</div>`;
+  // The tally after a wrong answer: how many items are right (sort), or which part of the errors was found (spot).
+  function v12Tally(Q, q, v) {
+    if (Q.type === 'sort') { const want = sortWant(Q); return t('v12Of', v.filter(x => want.includes(x)).length, Q.items.length); }
+    if (Q.type === 'spot') { const hit = v.filter(x => Q.correct.includes(x)).length; return t('v12SpotTally', hit, Q.correct.length, v.length - hit); }
+    return '';
+  }
+  // Ahead of the guide time for this case? Then the bonus puzzle is offered. guideAt: minutes from the start of the escape (the prologue).
+  const v12Ahead = () => { const g = L.guideAt && L.guideAt[run().ri]; return !!g && elapsed() <= g * 60 - (L.bonusLeadSec || 0); };
+  const ICONS = { wegwijzer: '<path d="M12 21V3M12 5h7l2 2.5L19 10h-7M12 12H5l-2 2.5L5 17h7"/>', oog: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    pen: '<path d="M4 20l1.2-4.6L16.5 4.1a2.1 2.1 0 0 1 3 3L8.2 18.4z"/><path d="M14.5 6.1l3 3M4 20h16"/>', pet: '<path d="M2 9l10-4.5L22 9l-10 4.5z"/><path d="M6 11v4.5c3.5 2.6 8.5 2.6 12 0V11M22 9v5.5"/>' };
+  const ICON_NL = { wegwijzer: 'wegwijzer', oog: 'oog', pen: 'pen', pet: 'studentenpet' };
+  const icon = k => `<span class="v12-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg><span class="sr">tekening: ${esc(ICON_NL[k] || k)}</span></span>`;
+  function viewPro() {
+    const P = L.prologue;
+    return `<header class="top">${brand()}</header><section class="card v12-pro"><p class="eyebrow">${esc(P.kicker || '')}</p><h1 id="proh" tabindex="-1">${esc(P.title)}</h1>${P.story.map(x => `<p>${esc(x)}</p>`).join('')}
+      <dl>${P.blocks.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl><div class="row"><button class="btn esc-go big" data-act="pro-go" id="progo">${esc(P.button)}</button></div></section>`;
+  }
+  // The end of a case: the note (digit, drawing, line), "Dit neem je mee" and, for a pair ahead of the guide time, the bonus puzzle.
+  function viewNote() {
+    const r = run(), R = room(), i = r.ri, last = i === L.rooms.length - 1, b = r.bonus[i];
+    const note = `<div class="v12-note" id="briefje" role="img" aria-label="${esc(t('v12Note') + ': ' + t('v12Digit', R.digit) + '. ' + R.note)}">${icon(R.icon)}<b class="v12-dg" aria-hidden="true">${esc(R.digit)}</b><p aria-hidden="true">${esc(R.note)}</p></div>`;
+    const offer = b === 'offer' ? `<section class="card v12-bonus" id="bonus" aria-labelledby="bonush"><h2 class="h3" id="bonush">${t('v12BonusH')}</h2><p>${t('v12BonusText')}</p><div class="row"><button class="btn esc-go" data-act="bonus-go" id="bonusgo">${t('v12BonusGo')}</button><button class="btn ghost" data-act="bonus-skip">${t('v12BonusSkip')}</button></div></section>` : '';
+    return hud() + `<div class="esc-stage nodocs"><section class="esc-a card v12-closed"><p class="esc-open" tabindex="-1" id="ct">${t('roomDone')}</p>${note}${R.remember ? `<p class="esc-plain"><b>${t('remember')}</b>${esc(R.remember)}</p>` : ''}${offer}
+      ${b === 'offer' ? '' : `<div class="row"><button class="btn esc-go" data-act="next-room" id="nextroom">${last ? t('toLock') : t('nextRoom')}</button></div>`}</section></div>`;
+  }
+  // The cabinet: the notes in the order of play, the planner of the decanaat and the note on the cabinet; the wheels are the lock's own fields.
+  function viewKast() {
+    const r = run(), K = L.kast, code = lockCode(), kept = r.lockVals || [];
+    const notes = `<ul class="v12-notes" aria-label="${t('v12Notes')}">${L.rooms.map((R, i) => `<li>${icon(R.icon)}<b class="v12-dg">${r.digits[i] != null ? esc(R.digit) : '?'}</b><small>${esc(R.title)}</small></li>`).join('')}</ul>`;
+    const plan = `<section class="v12-doc v12-planner" aria-label="${esc(K.planner.title)}">${docHead(K.planner)}<ol>${K.planner.rows.map(([ic, x]) => `<li>${icon(ic)}<span>${esc(x)}</span></li>`).join('')}</ol></section>`;
+    const inputs = code.split('').map((x, i) => `<label class="esc-digit" for="d${i}">${t('digitN', i + 1)}<input id="d${i}" inputmode="numeric" maxlength="2" autocomplete="off" data-dial="${i}" value="${esc(kept[i] || '')}"></label>`).join('');
+    const playOrder = L.rooms.map(R => R.digit).join(''), err = r.lockErr ? (r.lockLast === playOrder ? K.wrongPlay : K.wrongOther) : '';
+    return hud() + `<div class="esc-stage"><section class="esc-a card"><h2 tabindex="-1" id="lt">${t('lockTitle')}</h2><p class="esc-cluetext">${esc(K.intro)}</p>${notes}<p class="v12-kastnote">${esc(t('v12Kast'))} ${esc(K.note)}</p>
+      <form data-form="lock" novalidate><div class="esc-dial" role="group" aria-label="${t('lockGroup')}">${inputs}</div>${err ? `<p class="err" role="alert" id="lockerr">${esc(err)}</p>` : ''}<div class="row"><button class="btn esc-go big" type="submit">${t('lockOpen')}</button></div></form>
+      ${r.lockTries >= 3 ? `<p>${esc(K.found)} <b class="t-url">${esc(code)}</b></p>` : ''}</section><div class="esc-docs">${plan}</div></div>`;
+  }
+  // ?speeltest=1: a card for the supervisor of the play test. Nothing of it is sent or stored.
+  function playCard(r) {
+    const mins = s => s == null ? '-' : (Math.round(s / 6) / 10).toString().replace('.', ',');
+    return `<section class="card esc-wide v12-play" id="speeltest"><h2 class="h3">${t('v12PlayH')}</h2><p class="note">${t('v12PlayNote')}</p><table><thead><tr><th scope="col">${t('v12PlayZaak')}</th><th scope="col">${t('v12PlayMin')}</th><th scope="col">${t('v12PlayBonus')}</th></tr></thead><tbody>`
+      + L.rooms.map((R, i) => `<tr><td>${i + 1}. ${esc(R.title)}</td><td>${mins(r.roomSec[i])}</td><td>${r.bonus[i] === 'done' ? 'ja' : r.bonus[i] === 'skip' ? 'overgeslagen' : r.bonus[i] === 'offer' ? 'aangeboden' : 'niet aangeboden'}</td></tr>`).join('')
+      + `</tbody></table><p>${t('v12PlayKast')}: <b>${mins(r.kastSec)}</b> min · ${t('v12PlayStars')}: <b>${r.first}</b> in ${r.done} · ${t('v12PlayHints')}: <b>${r.hints}</b> · ${t('v12PlayWrong')}: <b>${Math.max(0, (r.lockTries || 0) - (r.kastSec != null ? 1 : 0))}</b></p></section>`;
+  }
+
   function viewLock() {
+    if (V12 && L.kast) return viewKast();
     const r = run(), code = lockCode();
     const kept = r.lockVals || [];
     const inputs = code.split('').map((x, i) => `<label class="esc-digit" for="d${i}">${t('digitN', i + 1)}<input id="d${i}" inputmode="numeric" maxlength="2" autocomplete="off" data-dial="${i}" value="${esc(kept[i] || '')}"></label>`).join('');
@@ -2087,7 +2272,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     }, () => fly.remove());
   }
   // A wrong answer: a short shake, no red flash.
-  function shake(Q, v) { const el = Q.type === 'single' ? app.querySelector(`[data-act="pick"][data-v="${CSS.escape(String(v))}"]`) : app.querySelector(Q.type === 'multi' ? '.esc-cards' : '.esc-numrow'); if (el) el.animate([0, -7, 6, -4, 2, 0].map(x => ({ transform: `translateX(${x}px)` })), 280); }
+  function shake(Q, v) { const el = Q.type === 'single' ? app.querySelector(`[data-act="pick"][data-v="${CSS.escape(String(v))}"]`) : app.querySelector(Q.type === 'multi' ? '.esc-cards' : Q.type === 'sort' ? '.v12-sort' : Q.type === 'spot' ? '.v12-spot' : '.esc-numrow'); if (el) el.animate([0, -7, 6, -4, 2, 0].map(x => ({ transform: `translateX(${x}px)` })), 280); }
   function openNext() { clearTimeout(openTimer); openTimer = 0; const r = run(); if (S.view !== 'open' || !r) return; S.view = 'check'; S.phase = 'end'; r.chkDraft = {}; render(); }
   function viewWin() {
     const r = run(), code = lockCode(), A = r.chk.start, Z = r.chk.end;
@@ -2122,8 +2307,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     const head = `<h1 class="esc-won" tabindex="-1">${skipped ? t('roomsDone', L.rooms.filter((x, i) => r.digits[i] != null).length, L.rooms.length) : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}`, rk = ACC && rankOf(r.first, r.done);
     return `<header class="top">${brand()}</header><section class="esc-win">${ACC ? `<div class="r18-vault r18-hero r18-${rk || 'goud'}">${rk ? '<i class="r18-glow"></i>' : ''}${head}${rankCard(r, false)}</div>`
       : (skipped ? '' : `<div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>`) + head}
-      <dl class="esc-stats"><div><dt>${t('statHints')}</dt><dd>${r.hints}</dd></div><div><dt>${t('statFirst')} <small class="esc-stat-n">(${t('statFirstNote')})</small></dt><dd id="statfirst">${r.stopped ? t('statFirstOf', r.first, r.done) : r.first + '/' + nQ()}</dd></div></dl>
-      ${chk}${strook}${talk}${L.fast && L.fast.q ? `<section class="card esc-wide esc-quick" id="quick"><h2 class="h3">${t('quickH')}</h2><p>${esc(L.fast.q)}</p><p class="note">${t('quickNote')}</p></section>` : ''}${take}${plan}${slipCard(r)}${fb}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}</section>`;
+      <dl class="esc-stats"><div><dt>${t('statHints')}</dt><dd>${r.hints}</dd></div><div><dt>${t('statFirst')} <small class="esc-stat-n">(${t('statFirstNote')})</small></dt><dd id="statfirst">${V12 ? esc(t('accRankLine', r.first, r.done)) : r.stopped ? t('statFirstOf', r.first, r.done) : r.first + '/' + nQ()}</dd></div></dl>
+      ${SPEELTEST ? playCard(r) : ''}${chk}${strook}${talk}${L.fast && L.fast.q ? `<section class="card esc-wide esc-quick" id="quick"><h2 class="h3">${t('quickH')}</h2><p>${esc(L.fast.q)}</p><p class="note">${t('quickNote')}</p></section>` : ''}${take}${plan}${slipCard(r)}${fb}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}</section>`;
   }
 
   // ----- teacher view -----
@@ -2283,13 +2468,15 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<p class="p-digit"><b>${esc(t('paperDigit', at, R.digit.length))}:</b> ${esc(t('paperClue', String(R.clue || '')))} <span class="box">&nbsp;</span></p>`;
   }
   function paper() {
-    const q = (Q, i) => `<div class="pq">${Q.situ ? `<p>${esc(Q.situ)}</p>` : ''}<p><b>${i + 1}. ${esc(Q.prompt)}</b></p>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${Q.type === 'number' ? `<p>${t('paperAnswer')}<span class="box">&nbsp;</span>${Q.unit ? ' ' + esc(Q.unit) : ''}</p>`
+    const q = (Q, i) => `<div class="pq">${Q.situ ? `<p>${esc(Q.situ)}</p>` : ''}<p><b>${V12 && Q.bonus ? t('v12Bonus') + ': ' : (i + 1) + '. '}${esc(Q.prompt)}</b></p>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p>${esc(Q.task)}</p>` : ''}${Q.type === 'sort' ? `<table class="v12-ptab"><thead><tr><th></th>${Q.buckets.map(b => `<th>${esc(b[1])}</th>`).join('')}</tr></thead><tbody>${Q.items.map(([id, x], n) => `<tr><td>${Q.layout === 'kaarten' ? n + 1 + '. ' : ''}${esc(x)}</td>${Q.buckets.map(() => '<td class="c">&#9744;</td>').join('')}</tr>`).join('')}</tbody></table>`
+      : Q.type === 'spot' ? `${Q.sheet && Q.sheet.title ? `<p><b>${esc(Q.sheet.title)}</b></p>` : ''}<ol class="v12-plines">${Q.lines.map(l => `<li>${esc(l[1])}</li>`).join('')}</ol><p>${esc(t('v12Spot', Q.correct.length)).replace('Tik', 'Omcirkel')}</p>`
+      : Q.type === 'number' ? `<p>${t('paperAnswer')}<span class="box">&nbsp;</span>${Q.unit ? ' ' + esc(Q.unit) : ''}</p>`
       : `<ul class="paper-opts">${Q.options.map(o => `<li>&#9744; ${esc(o[1])}</li>`).join('')}</ul>${Q.type === 'multi' ? `<p>${t('paperMulti')}</p>` : ''}`}</div>`;
     // Start check (form A) on the first page, end check (form B, or the same questions) on the last page.
     const chk = (f, h) => !L.check ? '' : `<section class="room"><h2>${h}</h2>${formQs(f).map((Q, i) => q(Q, i)).join('')}</section>`;
     return `<section class="paper" aria-hidden="true"><h1>${esc(L.title)}</h1><p>${esc(L.fictional)}</p><p>${t('paperIntro')}</p>${chk('A', t('checkStart'))}`
       + L.rooms.map((R, i) => `<section class="room"><h2>${esc(t('roomItem', i + 1, R.title))}</h2><p>${esc(R.intro)}</p>${docsFor(R, null, null, true)}${R.questions.map((Q, n) => n === R.questions.length - 1 ? q(Q, n).replace(/<\/div>$/, () => paperDigit(R, i) + '</div>') : q(Q, n)).join('')}</section>`).join('')
-      + `<section class="lockp"><h2>${t('lockTitle')}</h2><p>${esc((L.lock && L.lock.intro) || t('lockIntro'))}</p><p>${lockCode().split('').map(() => '<span class="box">&nbsp;</span>').join(' ')}</p></section>${chk(hasB() ? 'B' : 'A', t('checkEnd'))}</section>`;
+      + `<section class="lockp"><h2>${t('lockTitle')}</h2><p>${esc(V12 && L.kast ? L.kast.paper : (L.lock && L.lock.intro) || t('lockIntro'))}</p>${V12 && L.kast ? `<p><b>${esc(L.kast.planner.title)}</b></p><ol>${L.kast.planner.rows.map(r => `<li>${esc(r[1])} (${esc(L.rooms.find(R => R.icon === r[0]).title)})</li>`).join('')}</ol><p>${esc(t('v12Kast'))} ${esc(L.kast.note)}</p>` : ''}<p>${lockCode().split('').map(() => '<span class="box">&nbsp;</span>').join(' ')}</p></section>${chk(hasB() ? 'B' : 'A', t('checkEnd'))}</section>`;
   }
   // Teacher answer page of Kamers op papier: a separate section (never inside .paper), printed after the rooms. Answers as on the pupil screen, no option letters.
   function paperKey() {
@@ -2392,6 +2579,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (Q.type === 'number') return Number.isFinite(c) ? withUnit(c, Q) : null;
     const lab = id => { const o = typeof id === 'string' && Q.options.find(x => x[0] === id); return o ? o[1] : null; };
     if (Q.type === 'multi') { if (!Array.isArray(c) || !c.length) return null; const ls = c.map(lab); return ls.every(Boolean) ? ls.join(' + ') : null; }
+    if (Q.type === 'sort') { if (!Array.isArray(c) || !c.length) return null; const bad = c.map(x => /^(.+)-([^-]+)$/.exec(String(x))).filter(m => m && Q.correct[m[1]] && Q.correct[m[1]] !== m[2]);
+      const ls = bad.map(m => { const it = Q.items.find(x => x[0] === m[1]); return it ? it[1] + ': ' + bucketLabel(Q, m[2]) : null; }); return ls.length && ls.every(Boolean) ? ls.join(' · ') : null; }
+    if (Q.type === 'spot') { if (!Array.isArray(c) || !c.length) return null; const ls = c.map(id => { const i = Q.lines.findIndex(l => l[0] === id); return i < 0 ? null : t('ruleN', i + 1).replace(/:$/, ''); }); return ls.every(Boolean) ? ls.join(' + ') : null; }
     return lab(c);
   }
   const dec = n => { const r = Math.round(n * 10) / 10; return lang === 'nl' ? String(r).replace('.', ',') : String(r); };
@@ -2565,7 +2755,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return { k, list: L.rooms.map((R, i) => ({ R, until: mmss(dur - ends[i]) })) }; };
   // v1.1 (B9): `guideMin` minutes per room from the start of the timer (Route 18: 4, so 24:00 shows 20:00, 16:00, 12:00, 08:00), then one line for the
   // end check and Snel klaar? until 00:00. The class timer itself is unchanged.
-  const projRoomsG = () => { const n = L.rooms.length, dur = T.dur * 60, used = dur - T.left, ends = L.rooms.map((R, i) => Math.min(dur, (i + 1) * GUIDE * 60)), at = ends.findIndex(e => used < e);
+  const projRoomsG = () => { const n = L.rooms.length, dur = T.dur * 60, used = dur - T.left, ends = L.rooms.map((R, i) => Math.min(dur, (V12 && L.guideAt ? L.guideAt[i] : (i + 1) * GUIDE) * 60)), at = ends.findIndex(e => used < e);
     const k = T.left <= 0 ? n + 1 : used <= 0 ? -1 : at < 0 ? n : at;
     return { k, after: true, list: L.rooms.map((R, i) => ({ R, until: mmss(dur - ends[i]) })) }; };
   function projNow() { const P = GUIDE ? projRoomsG() : projRooms(); document.querySelectorAll('.p-rooms li').forEach((li, i) => { li.classList.toggle('now', i === P.k); li.classList.toggle('past', i < P.k); if (i === P.k) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); }
@@ -2652,7 +2842,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function render(focus, keepScroll) {
     if ((S.view === 'teacher' || S.view === 'proj') && !teacherRoute()) S.view = 'start'; // R3: no teacher screen, board or answers without #docent or #bord
     const v = S.view;
-    const html = v === 'start' ? viewStart() : v === 'check' ? viewCheck(S.phase) : v === 'intro' ? viewRoomIntro() : v === 'q' ? viewQuestion()
+    const html = v === 'start' ? viewStart() : v === 'check' ? viewCheck(S.phase) : v === 'intro' ? viewRoomIntro() : v === 'q' ? viewQuestion() : v === 'pro' ? viewPro()
       : v === 'clue' ? viewClue() : v === 'lock' ? viewLock() : v === 'open' ? viewOpen() : v === 'stop' ? viewStop() : v === 'win' ? viewWin() : v === 'proj' ? viewProj() : viewTeacher();
     app.innerHTML = (outdated() ? `<p class="banner" role="note" id="outdated">${esc(L.staleText || t('outdated'))}</p>` : '') + html + (ESCAPE_VIEWS.includes(v) && S.run ? stopBar() : '');
     keepEuro(app); pointCheck(); gateTick(); readTick(); openTick(); if (v !== 'q') document.querySelectorAll('.r18-fly').forEach(x => x.remove());
@@ -2675,7 +2865,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // Mid-escape (start check to end check): leaving the page asks first. A reload restores the run (saveRun), but Back or a tap on the logo leaves the lesson.
   // Also on the teacher screen and the board while the timer runs: a reload keeps it (saveT), and since 1 Dec 2026 (R10) a closed tab too, for 3 hours.
-  const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop'];
+  const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro'];
   window.addEventListener('beforeunload', e => { if ((S.run && MID_VIEWS.includes(S.view)) || ((S.view === 'teacher' || S.view === 'proj') && T.running)) { e.preventDefault(); e.returnValue = ''; return ''; } });
 
   // ----- pupil actions -----
@@ -2687,7 +2877,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (L.check) { S.view = 'check'; S.phase = 'start'; render(); } else enterRoom(0);
   }
   function enterRoom(i) { const r = run(); if (!r.t0) r.t0 = now(); r.ri = i; r.qi = 0; r.roomT0 = now(); S.view = 'intro'; render('#rt'); }
-  function showQ(i) { const r = run(); r.qi = i; r.q = { t0: now(), tries: 0, first: undefined, hint: false, state: 'ask', right: false, tried: [], picked: [], raw: '', numErr: false, multiErr: false }; S.view = 'q'; render('#qp'); firstSpot(); }
+  function showQ(i) { const r = run(); r.qi = i; r.q = { t0: now(), tries: 0, first: undefined, hint: false, state: 'ask', right: false, tried: [], picked: [], raw: '', numErr: false, multiErr: false, sorted: {} }; S.view = 'q'; render('#qp'); firstSpot(); }
   // Chromebook fold (stem G4 E5): at 1366 x 768 a long rule box or document can end below the screen, so the line a question needs is cut off. On the
   // first view of a question with a pointer to a rule or document line, the page scrolls just enough to bring that line (all of them for a list) into
   // view, never past the top of the question block, so the prompt stays on screen. Nothing is marked. The scroll is made in the same task as the render,
@@ -2703,7 +2893,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (dy > 0) window.scrollTo(window.scrollX, window.scrollY + Math.ceil(dy));
   }
   const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
-  const isRight = (Q, v) => Q.type === 'number' ? Math.abs(v - Q.correct) <= (Q.tolerance || 0) + 1e-9 : Q.type === 'multi' ? same(v, Q.correct) : v === Q.correct;
+  const isRight = (Q, v) => Q.type === 'sort' ? same(v, sortWant(Q)) : Q.type === 'spot' ? same(v, Q.correct) : Q.type === 'number' ? Math.abs(v - Q.correct) <= (Q.tolerance || 0) + 1e-9 : Q.type === 'multi' ? same(v, Q.correct) : v === Q.correct;
   let fbAt = 0; // L-DOUBLETAP: time of the last answer; links in the feedback card ignore taps for 500 ms after it
   function answer(v) {
     fbAt = now();
@@ -2711,9 +2901,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (q.state === 'done' || q.state === 'gate' || !readReady(q)) return; // v1.1: no new choice during the read time
     q.tries++; if (q.tries === 1) q.first = v;
     if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (q.tries === 1 && !q.hint) r.first++; } // "In één keer goed": first try and no hint (stem G4 E4)
-    else if (q.tries === 1) { q.state = 'retry'; if (Q.type === 'single') q.tried.push(v); if (ACC) q.readAt = now(); }
+    else if (q.tries === 1) { q.state = 'retry'; if (Q.type === 'single') q.tried.push(v); if (ACC) q.readAt = now(); if (V12) q.tally = v12Tally(Q, q, v); }
     else { q.state = 'gate'; q.right = false; q.gateAt = now(); q.spotSeen = false; q.noSpot = false; } // E18-GATE: read before the answer shows
-    if (q.state === 'done') r.done++;
+    if (q.state === 'done') { r.done++; if (V12 && !Q.bonus) r.std = (r.std || 0) + 1; }
     if (q.state === 'done') { const big = typeof q.first === 'number' && !(Math.abs(q.first) <= 10000000); // privacy item 7: a typed number above 10,000,000 (a phone number?) is never sent
       plog('answer', Object.assign({ room: R.id, q: Q.id }, big ? {} : { choice: q.first }, { first: q.right && q.tries === 1, tries: q.tries, hint: hintOf(q), sec: Math.round((now() - q.t0) / 1000), right: q.right === true })); }
     render(q.state === 'done' ? '#fb' : '#nudge', true); inView(q.state === 'done' ? '#fb' : '#nudge');
@@ -2722,7 +2912,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function reveal() { // E18-GATE: the right answer after the reading time
     const r = run(), q = r.q, Q = ques(), R = room();
     if (!q || q.state !== 'gate' || !gateReady(q)) return;
-    fbAt = now(); q.state = 'done'; r.done++;
+    fbAt = now(); q.state = 'done'; r.done++; if (V12 && !Q.bonus) r.std = (r.std || 0) + 1;
     const big = typeof q.first === 'number' && !(Math.abs(q.first) <= 10000000);
     plog('answer', Object.assign({ room: R.id, q: Q.id }, big ? {} : { choice: q.first }, { first: false, tries: q.tries, hint: hintOf(q), sec: Math.round((now() - q.t0) / 1000), right: false }));
     render('#fb', true); inView('#fb');
@@ -2734,9 +2924,15 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = S.run; if (r.clue) r.clue.gate = false;
     if (d.view === 'open') { S.view = 'check'; S.phase = 'end'; r.chkDraft = {}; render(); return; }
     S.view = d.view;
-    render(d.view === 'q' ? (r.q.state === 'done' ? '#fb' : r.q.state === 'retry' ? '#nudge' : '#qp') : d.view === 'clue' ? (r.clue.state === 'done' ? '#cluefb' : '#ct') : d.view === 'stop' ? '#stoph' : FOCUS[d.view]);
+    render(d.view === 'q' ? (r.q.state === 'done' ? '#fb' : r.q.state === 'retry' ? '#nudge' : '#qp') : d.view === 'clue' ? (V12 || r.clue.state !== 'done' ? '#ct' : '#cluefb') : d.view === 'stop' ? '#stoph' : FOCUS[d.view]);
   }
-  function nextQ() { const r = run(); if (r.qi < room().questions.length - 1) showQ(r.qi + 1); else { r.clue = { tries: 0, state: 'ask', right: false, raw: '' }; S.view = 'clue'; render('#ct'); } }
+  // v1.2: after the standard puzzles (or the bonus) the case closes with its note; the room event is logged once, when the note first shows.
+  function toNote() { const r = run(), R = room(), i = r.ri; r.clue = r.clue || { state: 'done', right: true };
+    if (r.digits[i] == null) { r.digits[i] = R.digit; r.roomSec[i] = Math.round((now() - r.roomT0) / 1000); plog('room', { room: R.id, sec: r.roomSec[i] }); LOG.flush();
+      if (bonusIdx(R) >= 0 && r.bonus[i] == null) r.bonus[i] = v12Ahead() ? 'offer' : 'none'; }
+    S.view = 'clue'; render('#ct'); }
+  function nextQ() { const r = run(); if (V12) { const R = room(), Q = ques(); if (Q.bonus) { r.bonus[r.ri] = 'done'; toNote(); } else if (r.qi < stdQs(R).length - 1) showQ(r.qi + 1); else toNote(); return; }
+    if (r.qi < room().questions.length - 1) showQ(r.qi + 1); else { r.clue = { tries: 0, state: 'ask', right: false, raw: '' }; S.view = 'clue'; render('#ct'); } }
   function clueTry(raw) {
     const R = room(), c = run().clue, v = String(raw || '').replace(/\s/g, '');
     c.raw = v; if (!v) { c.long = false; render('#digit', true); return; }
@@ -2755,8 +2951,8 @@ window.E18_LESSON=@@E18_LESSON@@;
       if (!(all && code === lockCode())) { r.lockErr = all ? true : 'rooms'; r.lockVals = code.split(''); render('#d0', true); inView('#lockerr'); return; }
       S.view = 'lock';
     }
-    r.lockTries++;
-    const opened = code === lockCode();
+    r.lockTries++; r.lockLast = code;
+    const opened = code === lockCode(); if (opened && V12) r.kastSec = elapsed();
     plog('lock', { opened, sec: elapsed() });
     if (opened) { r.lockErr = false; r.endSec = elapsed(); if (L.check) { S.view = 'open'; r.openAt = now(); render('#openh'); clearTimeout(openTimer); openTick(); /* audit 4 Dec: no jump after 2 s, the button moves on */ } else finish(); }
     else { r.lockErr = true; render('#d0', true); inView('#lockerr'); }
@@ -2767,7 +2963,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     plog('lock', { opened: false, sec: elapsed() }); r.endSec = elapsed();
     if (L.check) { S.view = 'check'; S.phase = 'end'; r.chkDraft = {}; render(); } else finish();
   }
-  const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0' };
+  const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0', pro: '#proh' };
   function finish() { const r = run(); r.endSec = elapsed(); plog('end', { sec: r.endSec }); LOG.flush(); clearRun(); S.view = 'win'; render(); }
   function checkDone(form) {
     const r = run(), phase = form.dataset.phase, f = form.dataset.f, qs = formQs(f), ans = {};
@@ -2783,7 +2979,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     // Measurement hygiene: forms are A/B or B/A at random per pair (startRun), never the same form twice; `ceil` flags a start check
     // that is already all right (no room left to show learning).
     plog('check', Object.assign({ phase, form: f, score, max: nmax, items }, phase === 'start' ? { ceil: score === nmax } : {}));
-    if (phase === 'start') enterRoom(0); else finish();
+    if (phase === 'start') { if (V12) { r.t0 = now(); S.view = 'pro'; render('#proh'); } else enterRoom(0); } else finish();
   }
 
   // ----- teacher actions -----
@@ -2842,6 +3038,14 @@ window.E18_LESSON=@@E18_LESSON@@;
     }
     else if (act === 'lang') { setLang(b.dataset.v); render(`[data-act="lang"][data-v="${lang}"]`, true); }
     else if (act === 'go-q') showQ(0);
+    else if (act === 'pro-go' && S.view === 'pro') enterRoom(0);
+    else if (act === 'bonus-go' && S.view === 'clue' && r.bonus[r.ri] === 'offer') { r.bonus[r.ri] = 'doing'; showQ(bonusIdx(room())); }
+    else if (act === 'bonus-skip' && S.view === 'clue') { r.bonus[r.ri] = 'skip'; render('#nextroom', true); }
+    else if (act === 'spot') { const q = r.q, v = b.dataset.v; if (!q || q.state === 'gate' || q.state === 'done' || !readReady(q) || b.getAttribute('aria-disabled') === 'true') return;
+      q.picked = q.picked.includes(v) ? q.picked.filter(x => x !== v) : q.picked.concat(v); q.spotErr = false; b.setAttribute('aria-pressed', q.picked.includes(v));
+      const c = document.getElementById('spotn'); if (c) c.textContent = t('v12SpotN', q.picked.length, ques().correct.length); saveRun(); }
+    else if (act === 'spot-ok') { const q = r.q; if (!q.picked.length) { q.spotErr = true; render('[data-act="spot-ok"]', true); return; } answer(q.picked.slice().sort()); }
+    else if (act === 'sort-ok') { const q = r.q, Q = ques(); if (Q.items.some(([i]) => !(q.sorted || {})[i])) { q.sortErr = true; render('[data-act="sort-ok"]', true); return; } q.sortErr = false; answer(sortVal(q)); }
     else if (act === 'pick') answer(b.dataset.v);
     else if (act === 'tog') { const q = r.q, v = b.dataset.v; if (q.state !== 'gate' && readReady(q)) q.picked = q.picked.includes(v) ? q.picked.filter(x => x !== v) : q.picked.concat(v); q.multiErr = false; b.setAttribute('aria-pressed', q.picked.includes(v)); saveRun(); }
     else if (act === 'resume') { if (S.resume) restoreRun(S.resume); }
@@ -2905,6 +3109,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   app.addEventListener('click', e => { const a = e.target.closest('a[data-qs-link]'); if (!a) return; qsTick('link'); // no re-render: the link must stay in the page while it opens
     const c = document.getElementById('qs-link'); if (c) { c.checked = true; c.closest('li').classList.add('done'); }
     const st = document.getElementById('qsstatus'); if (st) { const n = t('qsSteps').filter(x => T.qs.done.has(x[0])).length; st.textContent = T.qs.fin ? t('qsFin', qsMin()) : t('qsStatus', n, t('qsSteps').length); } });
+  app.addEventListener('change', e => { const x = e.target; if (!x || !x.dataset || !x.dataset.sort || !S.run || !S.run.q || S.view !== 'q') return; const q = S.run.q;
+    if (q.state === 'gate' || q.state === 'done' || !readReady(q)) return; q.sorted = Object.assign({}, q.sorted, { [x.dataset.sort]: x.value }); q.sortErr = false;
+    x.closest('.opts').querySelectorAll('.opt').forEach(l => l.classList.toggle('on', l.contains(x))); const er = document.getElementById('sorterr'); if (er) er.remove(); saveRun(); });
   app.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.pb) { if (d.open) T.pbOpen.add(d.dataset.pb); else T.pbOpen.delete(d.dataset.pb); } }, true);
   app.addEventListener('submit', e => {
     const f = e.target.closest('form[data-form]'); if (!f) return;

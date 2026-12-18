@@ -3,7 +3,8 @@ const SITE = () => S;
 // ---------- lesson data ----------
 export async function lessonData(page) { return page.evaluate(() => window.E18_LESSON); }
 const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
-export const lockCodeOf = L => L.rooms.map(R => R.digit).join('');
+// Route 18 v1.2: the cabinet's code follows the planner (kast.order), not the order of play.
+export const lockCodeOf = L => L.kast && L.kast.order ? L.kast.order.map(id => L.rooms.find(R => R.id === id).digit).join('') : L.rooms.map(R => R.digit).join('');
 // Prompts are not unique across rooms ("Klopt dat?" in zorgpremie-achterstand): pass the room title from the HUD when known.
 export const findQ = (L, prompt, roomTitle) => { for (const R of L.rooms) { if (roomTitle && norm(R.title) !== norm(roomTitle)) continue; for (const Q of R.questions) if (norm(Q.prompt) === norm(prompt)) return { R, Q }; } return null; };
 export const checkQ = (L, id) => [].concat((L.check && (L.check.A || [])), (L.check && (L.check.B || [])), (L.check && (L.check.questions || []))).find(q => q.id === id);
@@ -37,6 +38,7 @@ export async function playLesson(page, L, opts = {}) {
       if ($('#opennext')) return 'open';
       if ($('#pskip')) return 'stop';
       if ($('form[data-form="lock"]')) return 'lock';
+      if ($('#progo')) return 'pro';
       if ($('[data-act="go-q"]')) return 'intro';
       if ($('#qp')) return 'q';
       if ($('#ct')) return 'clue';
@@ -57,6 +59,8 @@ export async function playLesson(page, L, opts = {}) {
         await page.locator(`form[data-form="check"] input[name="${n}"][value="${v}"]`).check();
       }
       await page.locator('form[data-form="check"] button[type="submit"]').click();
+    } else if (view === 'pro') {
+      await page.locator('#progo').click();
     } else if (view === 'intro') {
       await page.locator('[data-act="go-q"]').click();
     } else if (view === 'q') {
@@ -69,6 +73,8 @@ export async function playLesson(page, L, opts = {}) {
       const wrong = (opts.wrongTwice && tries < 2) || (opts.wrongFirst && tries === 0);
       await answerQ(page, Q, wrong);
     } else if (view === 'clue') {
+      // Route 18 v1.2: the note of a case; a pair ahead of the guide time is offered a bonus puzzle (opts.bonus: take it, else skip it)
+      if (await page.locator('[data-act="bonus-go"]').count()) { await page.locator(opts.bonus ? '[data-act="bonus-go"]' : '[data-act="bonus-skip"]').click(); continue; }
       if (await page.locator('[data-act="next-room"]').count()) { await page.locator('[data-act="next-room"]').click(); continue; }
       if (await page.locator('#cluegatebtn').count()) { await page.locator('#cluegatebtn').click(); continue; }
       const title = norm(await page.locator('.esc-hud .esc-h1').textContent());
@@ -111,6 +117,15 @@ export async function answerQ(page, Q, wrong) {
   } else if (Q.type === 'number') {
     await page.locator('#num').fill(String(wrong ? Q.correct + 1 + (Q.tolerance || 0) * 2 : Q.correct).replace('.', ','));
     await page.locator('form[data-form="num"] button[type="submit"]').click();
+  } else if (Q.type === 'sort') { // Route 18 v1.2: one radio group per item; wrong = the first item in another bucket
+    for (const [i] of Q.items) { const want = wrong && i === Q.items[0][0] ? Q.buckets.find(b => b[0] !== Q.correct[i])[0] : Q.correct[i];
+      const r = page.locator(`input[data-sort="${i}"][value="${want}"]`); if (!(await r.isChecked())) await r.check(); }
+    await page.locator('[data-act="sort-ok"]').click();
+  } else if (Q.type === 'spot') { // Route 18 v1.2: tap the wrong lines; wrong = one line that is no error
+    const want = wrong ? [Q.lines.find(l => !Q.correct.includes(l[0]))[0]] : Q.correct;
+    const pressed = await page.$$eval('[data-act="spot"][aria-pressed="true"]', els => els.map(e => e.dataset.v));
+    for (const v of new Set([...pressed, ...want])) if (pressed.includes(v) !== want.includes(v)) await page.locator(`[data-act="spot"][data-v="${v}"]`).click();
+    await page.locator('[data-act="spot-ok"]').click();
   } else throw new Error('question type ' + Q.type);
 }
 

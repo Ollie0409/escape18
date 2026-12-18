@@ -9,7 +9,10 @@ DOCKEYS = {'listing': {'facts','kind','lines','note','plain','price','site','tit
            'letter': {'from','greeting','kind','lines','note','place','plain','sign','type'},
            'table': {'from','head','kind','note','plain','rows','title','type'},
            'contract': {'articles','note','parties','plain','title','type'}}
-QKEYS = {'id','short','type','docs','prompt','legend','options','correct','pointTo','retry','hint','explain','sources','situ','unit','sourceNone','keepOrder'}
+QKEYS = {'id','short','type','docs','prompt','legend','options','correct','pointTo','retry','hint','explain','sources','situ','unit','sourceNone','keepOrder',
+         # Route 18 v1.2 (pilotafwijking 4): puzzle forms sort and spot, the task line, the consequence after a wrong answer, chat messages after the
+         # right answer, the bonus flag, the layout of a sort puzzle, the document head of a spot puzzle and the readable key for the answer sheet
+         'task','consequence','after','afterLabel','bonus','buckets','items','layout','lines','sheet'}
 ORDER_RE = re.compile(r'\b(beide|allebei|geen van|bovenstaande|optie)\b', re.I)
 MONTHS = {'januari':1,'februari':2,'maart':3,'april':4,'mei':5,'juni':6,'juli':7,'augustus':8,'september':9,'oktober':10,'november':11,'december':12}
 WD = ['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag']
@@ -54,7 +57,7 @@ def option_checks(opts, correct, label, add, multi=False):
     cs = correct if isinstance(correct, list) else [correct]
     for c in cs:
         if c not in d: add('ERROR', f'{label}: correct option {c!r} not in options'); return
-    if len(opts) not in (3, 4): add('ERROR', f'{label}: {len(opts)} options (need 3 or 4)')
+    if len(opts) not in (3, 4, 5) or (len(opts) == 5 and not label.startswith('room')): add('ERROR', f'{label}: {len(opts)} options (need 3 or 4)')
     letters = [o[0] for o in opts]
     if len(set(letters)) != len(letters): add('ERROR', f'{label}: duplicate option letters')
     for l, t in d.items():
@@ -152,6 +155,18 @@ def validate(path):
                             if not (isinstance(q.get('correct'), list) and len(q['correct']) >= 2): add('ERROR', f'{ql}: multi needs correct as a list of 2 or more letters')
                             else: option_checks(opts, q['correct'], ql, add, multi=True)
                             if 'legend' not in q: add('WARN', f'{ql}: multi without legend')
+            elif t == 'sort':  # Route 18 v1.2: every item into one bucket
+                B = [b[0] for b in q.get('buckets', [])]; I = [i[0] for i in q.get('items', [])]; C = q.get('correct', {})
+                if not 2 <= len(B) <= 4: add('ERROR', f'{ql}: sort needs 2 to 4 buckets')
+                if not 3 <= len(I) <= 8: add('ERROR', f'{ql}: sort needs 3 to 8 items')
+                if not isinstance(C, dict) or set(C) != set(I) or any(v not in B for v in C.values()): add('ERROR', f'{ql}: sort correct must give every item one bucket')
+                elif len(set(C.values())) < 2: add('ERROR', f'{ql}: sort with every item in one bucket')
+                if not q.get('task'): add('ERROR', f'{ql}: sort without task')
+            elif t == 'spot':  # Route 18 v1.2: tap the wrong lines; the task says how many
+                I = [i[0] for i in q.get('lines', [])]; C = q.get('correct', [])
+                if not 4 <= len(I) <= 8: add('ERROR', f'{ql}: spot needs 4 to 8 lines')
+                if not (isinstance(C, list) and C and set(C) <= set(I) and len(C) < len(I)): add('ERROR', f'{ql}: spot correct must be some of the lines')
+                elif not re.search(r'\b' + str(len(C)) + r'\b', q.get('task', '')): add('ERROR', f'{ql}: spot task does not say the number of errors ({len(C)})')
             elif t == 'number':
                 if not isinstance(q.get('correct'), (int, float)) or isinstance(q.get('correct'), bool): add('ERROR', f'{ql}: number needs numeric correct')
                 if 'unit' not in q: add('ERROR', f'{ql}: number without unit')

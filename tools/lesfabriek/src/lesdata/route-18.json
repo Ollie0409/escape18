@@ -1,7 +1,7 @@
 {
  "slug": "route-18",
  "title": "Route 18",
- "lead": "Je route na school: welk diploma waarheen leidt, tot wanneer je je aanmeldt en welke dag je gaat meelopen.",
+ "lead": "Neem een middag het kantoor van de decaan over. Welk diploma leidt waarheen, wanneer sluit de aanmelding, wat kost stoppen in jaar 1, en hoe leer je een opleiding kennen?",
  "fictional": "Verzonnen zijn de mensen, de stad, de scholen, het aantal plekken en de data. De soorten opleidingen bestaan echt. De regels zijn echt; bij elke uitleg staat de bron.",
  "minutes": 24,
  "variant": "basis",
@@ -247,21 +247,46 @@
  },
  "rooms": [
   {
-   "id": "kaart",
+   "id": "z1-kiezen",
    "title": "De routekaart",
-   "where": "woensdag 25 november 2026",
-   "intro": "Lina zit in havo 5 en Ravi in vwo 6. Ze zijn allebei 17. Lina wil later apps bouwen. Ravi wil iets met sport en gezondheid. Bij de decaan pakken ze de routekaart van Zeestad.",
+   "where": "dinsdag 12 januari 2027, 14.10 uur",
+   "intro": "In de inbox van mevrouw Bakker staan vragen over routes. Zoek uit wie welk diploma heeft en waar dat diploma heen leidt.",
    "docs": {
+    "inbox": {
+     "type": "table",
+     "title": "Inbox van mevrouw Bakker",
+     "from": "Decanaat Zeestad College (verzonnen)",
+     "head": [
+      "Van",
+      "Bericht"
+     ],
+     "rows": [
+      [
+       "m1",
+       "Ravi, vwo 6",
+       "Ik doe dit jaar eindexamen vwo. Mag ik daarna naar Fysiotherapie? En naar Sport en bewegen?"
+      ],
+      [
+       "m2",
+       "Lina, havo 5",
+       "In juni haal ik mijn havodiploma. Ik wil iets met apps: Informatica of Software developer?"
+      ],
+      [
+       "m3",
+       "Sami, broer van Lina",
+       "Ik zit in mijn laatste jaar Software developer op het Golfbreker College. Kan ik daarna naar HBO-ICT of naar Bewegingswetenschappen?"
+      ]
+     ]
+    },
     "kaart": {
      "type": "table",
-     "title": "Routekaart Zeestad: 6 opleidingen",
+     "title": "Routekaart Zeestad",
      "from": "Decanaat (verzonnen voorbeeld)",
      "head": [
       "Opleiding",
       "Soort",
       "Waar",
-      "Numerus fixus",
-      "Werk later, bijvoorbeeld"
+      "Numerus fixus"
      ],
      "rows": [
       [
@@ -269,52 +294,46 @@
        "Software developer",
        "mbo 4",
        "Golfbreker College",
-       "nee",
-       "app-bouwer"
+       "nee"
       ],
       [
        "k2",
        "Sport en bewegen",
        "mbo 4",
        "Golfbreker College",
-       "nee",
-       "sportleider"
+       "nee"
       ],
       [
        "k3",
        "HBO-ICT",
        "hbo-bachelor",
        "Hogeschool De Duinen",
-       "nee",
-       "app-bouwer"
+       "nee"
       ],
       [
        "k4",
        "Fysiotherapie",
        "hbo-bachelor",
        "Hogeschool De Duinen",
-       "ja",
-       "fysiotherapeut"
+       "ja"
       ],
       [
        "k5",
        "Informatica",
        "universiteit (wo-bachelor)",
        "Universiteit van Zeestad",
-       "nee",
-       "app-bouwer of onderzoeker"
+       "nee"
       ],
       [
        "k6",
        "Bewegingswetenschappen",
        "universiteit (wo-bachelor)",
        "Universiteit van Zeestad",
-       "nee",
-       "onderzoeker of adviseur"
+       "nee"
       ]
      ],
-     "note": "De kaart zet mbo, hbo en universiteit naast elkaar. De volgorde zegt niets over goed of beter. In het echt hebben sommige opleidingen extra eisen, zoals een profiel. Kijk altijd op de pagina van de opleiding.",
-     "plain": "Bachelor: een opleiding aan het hbo of de universiteit. Wo: de universiteit. Propedeuse: het eerste jaar van een hbo-bachelor, als je alles hebt gehaald. Dat zijn 60 studiepunten. Numerus fixus: de opleiding heeft maar een vast aantal plekken."
+     "note": "Op deze kaart stelt geen opleiding extra eisen, zoals een profiel. In het echt kan dat wel: kijk op de pagina van de opleiding. De volgorde zegt niets over goed of beter.",
+     "plain": "Bachelor: een opleiding op hbo of universiteit. Wo: de universiteit. Propedeuse: het eerste jaar van een hbo-bachelor, als je alles hebt gehaald. Numerus fixus: de opleiding heeft maar een vast aantal plekken."
     }
    },
    "rules": {
@@ -322,472 +341,437 @@
     "lines": [
      [
       "r1",
-      "Met een havodiploma kun je naar het mbo en naar het hbo."
+      "Havodiploma: je mag naar het mbo en naar het hbo."
      ],
      [
       "r2",
-      "Met een vwo-diploma kun je naar het mbo, het hbo en de universiteit."
+      "Vwo-diploma: mbo, hbo en universiteit staan alle drie open."
      ],
      [
       "r3",
-      "Met een mbo 4-diploma kun je naar het hbo."
+      "Mbo 4-diploma: je mag naar het hbo."
      ],
      [
       "r4",
-      "Met een hbo-propedeuse kun je naar de universiteit. Vaak moet je dan eerst nog extra vakken halen. Dat verschilt per opleiding."
+      "Hbo-propedeuse gehaald? Dan mag je naar de universiteit. Vaak moet je eerst extra vakken halen. Dat verschilt per opleiding."
      ],
      [
       "r5",
-      "Let op: sommige opleidingen hebben extra eisen, zoals een profiel. Op deze kaart stelt geen enkele opleiding extra eisen bij een havo-, vwo- of mbo 4-diploma."
-     ],
-     [
-      "r6",
-      "Heb je niet het juiste diploma en ben je 21 of ouder? Dan kun je soms een toelatingsonderzoek doen."
+      "Ben je 21 of ouder en heb je niet het juiste diploma? Dan kun je soms een toelatingsonderzoek doen."
      ]
     ]
    },
    "questions": [
     {
-     "id": "havo",
-     "type": "multi",
+     "id": "z1a-inbox",
+     "type": "sort",
+     "layout": "inbox",
      "docs": [
+      "inbox",
       "kaart"
      ],
-     "prompt": "Voor welke opleidingen op de kaart heeft Lina het juiste diploma?",
-     "situ": "Lina haalt dit schooljaar haar havodiploma. Het gaat nu niet om wat ze leuk vindt, maar om haar diploma.",
-     "legend": "Tik alle opleidingen aan waar Lina met haar havodiploma mag beginnen, ook als ze niets met apps te maken hebben.",
-     "options": [
+     "prompt": "Mag deze leerling met dat diploma meteen beginnen?",
+     "task": "Zoek in de inbox welk diploma iemand straks heeft. Zoek op de kaart welke soort opleiding het is. Kies dan per regel.",
+     "buckets": [
       [
-       "e",
-       "HBO-ICT (hbo)"
+       "ja",
+       "Mag meteen beginnen"
       ],
       [
-       "a",
-       "Informatica (universiteit)"
-      ],
-      [
-       "f",
-       "Fysiotherapie (hbo)"
-      ],
-      [
-       "b",
-       "Bewegingswetenschappen (universiteit)"
-      ],
-      [
-       "d",
-       "Sport en bewegen (mbo 4)"
-      ],
-      [
-       "c",
-       "Software developer (mbo 4)"
+       "om",
+       "Eerst een omweg"
       ]
      ],
-     "correct": [
-      "c",
-      "d",
-      "e",
-      "f"
+     "items": [
+      [
+       "i1",
+       "Ravi: Fysiotherapie"
+      ],
+      [
+       "i2",
+       "Ravi: Sport en bewegen"
+      ],
+      [
+       "i3",
+       "Lina: Informatica"
+      ],
+      [
+       "i4",
+       "Lina: Software developer"
+      ],
+      [
+       "i5",
+       "Sami: HBO-ICT"
+      ],
+      [
+       "i6",
+       "Sami: Bewegingswetenschappen"
+      ]
      ],
-     "pointTo": {
-      "rule": "r1"
+     "correct": {
+      "i1": "ja",
+      "i2": "ja",
+      "i3": "om",
+      "i4": "ja",
+      "i5": "ja",
+      "i6": "om"
      },
-     "retry": "Lees regel 1. Naar welke twee soorten opleidingen kun je met havo?",
-     "hint": "Kijk in de kolom Soort. Welke soorten staan in regel 1?",
-     "explain": "Met een havodiploma kun je naar het mbo en het hbo. Voor de universiteit heb je een vwo-diploma of een hbo-propedeuse nodig.",
+     "pointTo": [
+      {
+       "doc": "inbox",
+       "line": "m3"
+      },
+      {
+       "rules": [
+        "r1",
+        "r2",
+        "r3"
+       ]
+      }
+     ],
+     "retry": "Zoek eerst per persoon welk diploma die straks heeft. Kijk dan op de kaart welke soort opleiding het is, en welke regel past.",
+     "consequence": "Een verkeerd ja kost iemand een jaar: wie zich aanmeldt zonder het juiste diploma, wordt niet toegelaten.",
+     "hint": "Sami zit in het laatste jaar van Software developer. Welke soort opleiding is dat op de kaart?",
+     "explain": "Ravi krijgt een vwo-diploma: mbo, hbo en universiteit staan open. Lina krijgt een havodiploma: mbo en hbo wel, de universiteit niet meteen. Sami krijgt een mbo 4-diploma: het hbo wel, de universiteit niet meteen.",
+     "short": "Inbox: mag meteen beginnen?",
+     "sheet": "Meteen: Ravi Fysiotherapie, Ravi Sport en bewegen, Lina Software developer, Sami HBO-ICT. Omweg: Lina Informatica, Sami Bewegingswetenschappen.",
      "sources": [
       "roDiplomas",
       "roMboNiveaus",
       "kmHavoVwo",
-      "skToelatingseisen"
+      "skToelatingseisen",
+      "skRoutes"
      ]
     },
     {
-     "id": "vwo",
+     "id": "z1b-route",
      "type": "single",
      "docs": [
       "kaart"
      ],
-     "prompt": "Heeft de oom van Ravi gelijk?",
-     "situ": "Ravi twijfelt tussen Fysiotherapie en Bewegingswetenschappen. Zijn oom zegt: 'Met vwo is hbo zonde. Je moet naar de universiteit.'",
+     "prompt": "Welke route past bij Lina?",
+     "situ": "Lina mailt nog een keer: 'Uiteindelijk wil ik Informatica aan de universiteit doen. Maar in september wil ik al ergens beginnen. En wachten tot ik 21 ben, wil ik niet.'",
+     "task": "Kies de route die past bij alle wensen van Lina én bij de regels.",
      "options": [
       [
-       "b",
-       "Ja, want het hbo is alleen voor havo en mbo"
-      ],
-      [
-       "c",
-       "Nee, met een vwo-diploma kun je naar het mbo, het hbo en de universiteit"
-      ],
-      [
        "a",
-       "Ja, met een vwo-diploma kun je alleen naar de universiteit"
-      ]
-     ],
-     "correct": "c",
-     "pointTo": {
-      "rule": "r2"
-     },
-     "retry": "Lees regel 2. Hoeveel soorten opleidingen noemt die regel?",
-     "hint": "Kijk naar regel 2. Welke woorden staan na 'vwo-diploma'?",
-     "explain": "Met een vwo-diploma kun je naar het mbo, het hbo en de universiteit. Ravi kiest dus zelf wat bij hem past.",
-     "sources": [
-      "roDiplomas",
-      "skRoutes",
-      "roMboNiveaus"
-     ]
-    },
-    {
-     "id": "propedeuse",
-     "type": "single",
-     "docs": [
-      "kaart"
-     ],
-     "prompt": "Kan dat?",
-     "situ": "Lina kiest HBO-ICT. Na een jaar haalt ze haar propedeuse. Daarna wil ze Informatica doen aan de universiteit.",
-     "options": [
-      [
-       "c",
-       "Ja. Na haar propedeuse kan ze naar de universiteit, maar waarschijnlijk met extra vakken."
-      ],
-      [
-       "a",
-       "Nee, met een havodiploma kom je nooit op de universiteit"
+       "Juni havodiploma. In september meteen Informatica aan de universiteit, zonder omweg."
       ],
       [
        "b",
-       "Ja, maar pas als ze 21 is en een toelatingsonderzoek doet"
+       "Juni havodiploma. September HBO-ICT. Na de propedeuse Informatica, vaak met extra vakken."
+      ],
+      [
+       "c",
+       "Juni havodiploma. Werken tot ze 21 is. Dan een toelatingsonderzoek voor Informatica aan de universiteit."
+      ],
+      [
+       "d",
+       "Juni havodiploma. September Software developer. Met dat mbo 4-diploma door naar Informatica."
       ]
      ],
-     "correct": "c",
+     "correct": "b",
      "pointTo": {
-      "rule": "r4"
+      "rules": [
+       "r1",
+       "r4"
+      ]
      },
-     "retry": "Lees regel 4. Wat heeft Lina na een jaar HBO-ICT?",
-     "hint": "Wat heeft Lina na een jaar HBO-ICT? Zoek dat in regel 4.",
-     "explain": "Met een hbo-propedeuse kun je naar de universiteit. Vaak moet je eerst extra vakken halen. Je kunt ook eerst je hbo-bachelor afmaken.",
+     "retry": "Mag Lina met havo meteen naar de universiteit? Welke regel gaat over een propedeuse?",
+     "consequence": "Met die route klopt een wens van Lina niet, of een regel.",
+     "hint": "Streep eerst de routes door die niet mogen. Kijk daarna naar haar wensen.",
+     "explain": "Met havo mag Lina niet meteen naar de universiteit. Met een hbo-propedeuse wel, vaak met extra vakken. Een toelatingsonderzoek kan pas vanaf 21. Met mbo 4 kom je op het hbo, niet meteen op de universiteit.",
+     "short": "Route van Lina naar Informatica",
      "sources": [
       "roDiplomas",
       "roToelating",
       "skPropedeuse"
      ]
+    },
+    {
+     "id": "z1c-fabels",
+     "type": "spot",
+     "bonus": true,
+     "docs": [],
+     "prompt": "Welke berichten in de klassenapp kloppen niet?",
+     "task": "In de klassenapp staan 2 fabels. Tik ze aan.",
+     "sheet": {
+      "kind": "app",
+      "title": "Groepsapp Klas 5H",
+      "from": "doorgestuurd aan mevrouw Bakker"
+     },
+     "lines": [
+      [
+       "t1",
+       "Noa: Met vwo mag je gewoon ook naar het mbo hoor."
+      ],
+      [
+       "t2",
+       "Jesse: Havo en dan de uni? Dat kan nooit."
+      ],
+      [
+       "t3",
+       "Fatima: Een hbo-propedeuse kan je naar de uni brengen. Vaak wel met extra vakken."
+      ],
+      [
+       "t4",
+       "Tim: Hbo is alleen voor wie havo heeft."
+      ],
+      [
+       "t5",
+       "Noa: Ben je 21 zonder het juiste diploma? Soms mag je dan een toelatingsonderzoek doen."
+      ]
+     ],
+     "correct": [
+      "t2",
+      "t4"
+     ],
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2",
+       "r3",
+       "r4"
+      ]
+     },
+     "retry": "Leg elk bericht naast de regels. Let op woorden als nooit en alleen.",
+     "consequence": "Wie deze fabels gelooft, laat een route liggen die wel kan.",
+     "hint": "Kijk welke diploma's volgens de regels naar het hbo gaan.",
+     "explain": "Via een hbo-propedeuse kun je met havo op de universiteit komen. Het hbo staat open voor havo, vwo en mbo 4.",
+     "short": "Fabels in de klassenapp",
+     "sources": [
+      "roDiplomas",
+      "skPropedeuse",
+      "roToelating"
+     ]
     }
    ],
    "digit": "4",
-   "clue": "Het 1e cijfer van het slot: met een havodiploma kun je naar het mbo en het hbo. De kaart heeft 2 mbo-opleidingen, 2 hbo-opleidingen en 2 universiteitsopleidingen. Voor hoeveel opleidingen heeft Lina het juiste diploma?",
-   "clueFull": true,
-   "remember": "Havo, vwo en mbo 4 openen elk meer dan één route. Een omweg via mbo 4 of een propedeuse kan ook.",
-   "clueRetry": "Lina mag naar het mbo en het hbo. Tel die opleidingen op de kaart.",
-   "teacherNote": "Vraag wie de route via mbo 4 of een propedeuse nog niet kende.",
+   "icon": "wegwijzer",
+   "note": "4 van de 6 aanvragen mogen meteen beginnen.",
+   "clue": "Tel bij puzzel 1 hoeveel aanvragen meteen mogen beginnen. Schrijf dat cijfer op.",
+   "remember": "Havo, vwo en mbo 4 openen elk meer dan één route. Een omweg via een propedeuse kan ook.",
+   "teacherNote": "Vraag wie de route via een propedeuse nog niet kende.",
    "teacherDetail": "Havo geeft toegang tot mbo en hbo; vwo tot mbo, hbo en universiteit; mbo 4 tot hbo; een hbo-propedeuse tot de universiteit, vaak met extra vakken (Studiekeuze123; WHW 7.28 lid 1a: de universiteit kan extra kennis eisen). Sommige opleidingen vragen een bepaald profiel of stellen extra eisen; bij de pabo gelden strengere eisen voor havo- en mbo-studenten. Ben je 21 of ouder zonder de juiste vooropleiding, dan kun je soms een toelatingsonderzoek doen; bij kunstopleidingen soms jonger. Bij de meeste bachelors van de Open Universiteit kun je vanaf 18 jaar zonder diploma beginnen; voor de bachelor Lerarenopleiding gelden vooropleidingseisen (ou.nl; Rijksoverheid). Daarom zeggen de foute opties van check B1 \"alleen\". Met een associate degree kun je doorstromen naar een verwante hbo-bachelor, die dan meestal nog ongeveer twee jaar duurt (Studiekeuze123, één bron; komt niet voor in de vragen). Na de hbo-bachelor kun je naar een wo-master; vaak doe je eerst een schakelprogramma.",
    "discuss": [
     "Ken je iemand die via een omweg bij zijn werk kwam? Hoe ging dat?"
    ]
   },
   {
-   "id": "deadlines",
-   "title": "De deadlines",
-   "where": "dinsdag 12 januari 2027",
-   "intro": "Het is januari. Lina wordt in maart 18. Ravi en Lina appen over hun aanmelding.",
+   "id": "z2-beginnen",
+   "title": "Het archief",
+   "where": "dinsdag 12 januari 2027, 14.25 uur",
+   "intro": "In de map Oud-leerlingen zitten berichten van leerlingen in hun eerste studiejaar. Sommigen stoppen. Zoek uit voor wie de 1-februariregel geldt.",
    "docs": {
-    "app": {
-     "type": "chat",
-     "name": "Ravi",
-     "sub": "app op de telefoon van Lina",
-     "selfName": "Lina",
-     "messages": [
+    "infoblad": {
+     "type": "letter",
+     "from": "Studieadviseur Hogeschool De Duinen (verzonnen)",
+     "place": "Infoblad: twijfel in je eerste jaar",
+     "lines": [
       [
-       "v1",
-       "them",
-       "Ik meld me vandaag aan voor Fysiotherapie bij De Duinen.",
-       "16:40"
+       "b1",
+       "Twijfel je of je doorgaat? Praat er vroeg over met je studieadviseur."
       ],
       [
-       "v2",
-       "them",
-       "Daar is een numerus fixus. Er zijn maar 120 plekken."
+       "b2",
+       "De 1-februariregel: stop je in je eerste jaar, en kloppen de drie punten hieronder? Dan wordt je basisbeurs een gift."
       ],
       [
-       "v3",
-       "them",
-       "Voor de zekerheid meld ik me ook aan voor Bewegingswetenschappen. Daar is geen numerus fixus."
+       "b3",
+       "Punt 1. Het is je eerste studiejaar met een prestatiebeurs voor hbo of universiteit."
       ],
       [
-       "v4",
-       "me",
-       "Ik twijfel nog tussen Software developer en HBO-ICT."
+       "b4",
+       "Punt 2. Je studiefinanciering stopt vóór 1 februari."
       ],
       [
-       "v5",
-       "me",
-       "Die hebben geen numerus fixus en geen selectie."
+       "b5",
+       "Punt 3. Je krijgt in hetzelfde studiejaar niet opnieuw studiefinanciering voor hbo of universiteit."
+      ],
+      [
+       "b6",
+       "Een lening betaal je altijd terug. Heb je een mbo-diploma? Dan geldt een ruimere regel. Kijk op DUO.nl."
       ]
      ],
-     "plain": "Studielink: de website waar je je aanmeldt voor de meeste bachelors aan het hbo of de universiteit. Recht op toelating: de opleiding moet je toelaten als je aan de eisen voldoet. Selectie: de opleiding kiest wie er mag beginnen. Tot en met 1 mei: 1 mei telt nog mee. Studiekeuzecheck: een check of de opleiding bij je past. Bijvoorbeeld een gesprek of proefstuderen."
-    }
-   },
-   "rules": {
-    "title": "Regels",
-    "lines": [
-     [
-      "r1",
-      "Bachelor met een numerus fixus: meld je aan via Studielink, tot en met 15 januari."
-     ],
-     [
-      "r2",
-      "Andere bachelor via Studielink, met start in september: meld je aan tot en met 1 mei. Heeft de opleiding selectie, zoals bij kunst of sport? Dan is de datum soms eerder."
-     ],
-     [
-      "r3",
-      "Mbo-opleiding: meld je aan tot en met 1 april, op de website van de mbo-school."
-     ],
-     [
-      "r4",
-      "Is het je eerste aanmelding en ben je te laat? Dan heb je geen recht meer op toelating. De opleiding kan je weigeren."
-     ],
-     [
-      "r5",
-      "Ben je nog geen 18? Dan gelden bij het mbo soms uitzonderingen. Vraag het de mbo-school."
+     "plain": "Prestatiebeurs: je basisbeurs, aanvullende beurs en studentenreisproduct samen. Gift: geld dat je niet terug hoeft te betalen. Studiejaar: van 1 september tot en met 31 augustus."
+    },
+    "fenna": {
+     "type": "chat",
+     "name": "Fenna",
+     "sub": "oud-leerling, jaar 1 universiteit",
+     "messages": [
+      [
+       "f1",
+       "them",
+       "Hoi mevrouw Bakker! Ik zit nu een paar maanden op de universiteit. Ik twijfel of ik stop.",
+       "wo 16 dec"
+      ],
+      [
+       "f2",
+       "them",
+       "Maakt het uit wanneer ik beslis? Ik wil eigenlijk tot de zomer wachten."
+      ]
      ]
-    ]
+    },
+    "oer": {
+     "type": "letter",
+     "from": "OER HBO-ICT, Hogeschool De Duinen (verzonnen)",
+     "place": "Uit de regels over het bsa",
+     "lines": [
+      [
+       "o1",
+       "In deze OER staan de regels voor het bsa van HBO-ICT. Andere opleidingen hebben een eigen OER, met eigen regels."
+      ],
+      [
+       "o2",
+       "Haal je in jaar 1 minder dan 45 van de 60 studiepunten? Dan krijg je een negatief bsa."
+      ],
+      [
+       "o3",
+       "Met een negatief bsa mag je niet verder met HBO-ICT. Aanmelden voor een andere opleiding mag wel."
+      ]
+     ],
+     "plain": "Bsa: bindend studieadvies. Je hoort aan het eind van jaar 1 of je door mag. OER: de onderwijs- en examenregeling van je opleiding."
+    }
    },
    "questions": [
     {
-     "id": "fixus",
-     "type": "single",
+     "id": "z2a-kaartjes",
+     "type": "sort",
+     "layout": "kaarten",
      "docs": [
-      "app"
+      "infoblad"
      ],
-     "prompt": "Tot en met wanneer kan Ravi zich aanmelden voor Fysiotherapie?",
-     "options": [
+     "prompt": "Geldt de 1-februariregel?",
+     "task": "Leg elk kaartje naast de drie punten van het infoblad. Klopt er één punt niet? Dan geldt de regel niet.",
+     "buckets": [
       [
-       "b",
-       "Tot en met 1 mei 2027"
+       "wel",
+       "Regel geldt"
       ],
       [
-       "a",
-       "Tot en met 1 april 2027"
-      ],
-      [
-       "d",
-       "Tot en met 15 januari 2027"
-      ],
-      [
-       "c",
-       "Tot en met 1 september 2027"
+       "niet",
+       "Regel geldt niet"
       ]
      ],
-     "correct": "d",
-     "pointTo": [
-      {
-       "doc": "app",
-       "line": "v2"
-      },
-      {
-       "rule": "r1"
-      }
-     ],
-     "retry": "Lees bericht 2 van Ravi. Welke regel past bij die opleiding?",
-     "hint": "Zoek in het gesprek het woord numerus fixus. Welke regel hoort erbij?",
-     "explain": "Voor een opleiding met een numerus fixus meld je je aan tot en met 15 januari. Je mag je per studiejaar voor hoogstens 2 fixusopleidingen aanmelden.",
-     "sources": [
-      "roFixus",
-      "roDeadline",
-      "skAanmelden"
-     ]
-    },
-    {
-     "id": "lina",
-     "type": "single",
-     "docs": [
-      "app"
-     ],
-     "prompt": "Tot en met wanneer kan ze zich aanmelden met recht op toelating?",
-     "situ": "Lina twijfelt nog. Software developer is een mbo-opleiding. HBO-ICT is een hbo-opleiding. Ze beginnen in september. Voor HBO-ICT meld je je aan via Studielink.",
-     "options": [
+     "items": [
       [
-       "c",
-       "Software developer tot en met 1 mei, HBO-ICT tot en met 1 april"
+       "k1",
+       "Ilias: jaar 1 universiteit. Stopt in maart. Zijn studiefinanciering stopt per 1 april."
       ],
       [
-       "a",
-       "Software developer en HBO-ICT: tot en met 1 mei"
+       "k2",
+       "Mo: jaar 1 hbo. Studiefinanciering stopt per 1 december. Op 1 februari begint hij aan een andere hbo-opleiding, weer met studiefinanciering."
       ],
       [
-       "b",
-       "Software developer en HBO-ICT: tot en met 15 januari"
+       "k3",
+       "Sanne: jaar 2 hbo. Ze had in jaar 1 ook al studiefinanciering. Die stopt nu per 1 december."
       ],
       [
-       "d",
-       "Software developer tot en met 1 april, HBO-ICT tot en met 1 mei"
+       "k4",
+       "Joep: HBO-ICT, zijn eerste jaar met studiefinanciering. Die stopt per 1 januari. In september begint hij aan iets anders."
+      ],
+      [
+       "k5",
+       "Bo: universiteit, haar eerste jaar met studiefinanciering. Die stopt per 1 oktober. Daarna gaat ze werken."
       ]
      ],
-     "correct": "d",
-     "pointTo": [
-      {
-       "situ": "Software developer is een mbo-opleiding."
-      },
-      {
-       "rules": [
-        "r2",
-        "r3"
-       ]
-      }
-     ],
-     "retry": "Welke regel hoort bij een mbo-opleiding, en welke bij een hbo-bachelor?",
-     "hint": "Lees regel 2 en regel 3. Zoek in elke regel de datum.",
-     "explain": "Voor het mbo meld je je aan tot en met 1 april, bij de school zelf. Voor HBO-ICT is dat tot en met 1 mei, via Studielink. Lina is op 1 april al 18, dus regel 5 speelt voor haar geen rol.",
-     "sources": [
-      "roMboAanmelden",
-      "kmAanmelden",
-      "stb2016362",
-      "roAanmelden",
-      "skAanmelden"
-     ]
-    },
-    {
-     "id": "laat",
-     "type": "single",
-     "docs": [],
-     "prompt": "Wat klopt?",
-     "situ": "Stel: Lina vergeet het. Ze meldt zich pas op maandag 10 mei 2027 aan voor HBO-ICT. Het is haar eerste aanmelding.",
-     "options": [
-      [
-       "b",
-       "Het maakt niet uit: met een havodiploma word je altijd toegelaten"
-      ],
-      [
-       "d",
-       "Ze heeft geen recht meer op toelating. De opleiding kan haar weigeren."
-      ],
-      [
-       "a",
-       "Ze kan nergens meer beginnen dit jaar"
-      ],
-      [
-       "c",
-       "Ze moet een jaar wachten voordat ze zich weer mag aanmelden"
-      ]
-     ],
-     "correct": "d",
-     "pointTo": {
-      "rule": "r4"
+     "correct": {
+      "k1": "niet",
+      "k2": "niet",
+      "k3": "niet",
+      "k4": "wel",
+      "k5": "wel"
      },
-     "retry": "10 mei is na 1 mei. Lees regel 4.",
-     "hint": "Te laat betekent niet altijd nee. Wie beslist dan?",
-     "explain": "Bij een aantal opleidingen kun je je na 1 mei nog aanmelden. Maar je hebt geen recht meer op toelating. De opleiding kan je weigeren. Je hebt ook geen recht meer op een studiekeuzecheck. Dat is een check of de opleiding bij je past, zoals een gesprek of proefstuderen. De opleiding kan je wel verplichten om er een te doen.",
+     "pointTo": {
+      "doc": "infoblad",
+      "lines": [
+       "b3",
+       "b4",
+       "b5"
+      ]
+     },
+     "retry": "Loop per kaartje de drie punten langs. Eén punt dat niet klopt, is genoeg.",
+     "consequence": "Wie denkt dat de regel geldt terwijl dat niet zo is, krijgt later een rekening van DUO.",
+     "hint": "Kijk bij Sanne naar het jaar.",
+     "explain": "Bij Joep en Bo kloppen alle drie de punten. Ilias stopt na 1 februari. Sanne zit in haar tweede jaar met studiefinanciering. Mo krijgt in hetzelfde studiejaar opnieuw studiefinanciering voor een hbo-opleiding.",
+     "short": "Kaartjes: geldt de regel?",
+     "sheet": "Regel geldt: kaartje 4 (Joep) en 5 (Bo). Niet: 1 Ilias (na 1 februari), 2 Mo (zelfde studiejaar weer studiefinanciering), 3 Sanne (jaar 2).",
      "sources": [
-      "roAanmelden",
-      "roDeadline",
-      "skAanmelden",
-      "roSkc",
-      "stb2013298"
+      "duoEerstejaars",
+      "skFeb",
+      "wsf510"
      ]
-    }
-   ],
-   "digit": "3",
-   "clue": "Het 2e cijfer van het slot: Ravi meldt zich vandaag aan, op 12 januari. Voor Fysiotherapie kan dat tot en met 15 januari. Hoeveel dagen na 12 januari is 15 januari?",
-   "clueFull": true,
-   "remember": "15 januari voor een numerus fixus, 1 april voor het mbo, 1 mei voor andere bachelors. Zet ze nu in je agenda. 1 mei 2027 is een zaterdag. Meld je voor de zekerheid uiterlijk vrijdag 30 april aan. Doe je dit schooljaar nog geen eindexamen? Dan gelden dezelfde data in je examenjaar.",
-   "clueRetry": "Tel de dagen na 12 januari, tot en met 15 januari.",
-   "teacherNote": "Laat leerlingen nu de aanmelddatum die voor hen geldt in hun agenda zetten.",
-   "teacherDetail": "Fixus: tot en met 15 januari, hoogstens 2 fixusopleidingen per studiejaar. Voor geneeskunde, tandheelkunde, fysiotherapie, verloskunde en mondzorgkunde kies je maar 1 instelling (Rijksoverheid). Hoogstens 4 aanmeldingen tegelijk (Studiekeuze123). Andere bachelors en associate degrees met start in september: tot en met 1 mei; selectieopleidingen soms eerder. Voor instroom in februari is er geen landelijke datum. Voor private opleidingen meld je je niet via Studielink aan; ze mogen andere data gebruiken en geven geen recht op een studiekeuzecheck (Studiekeuze123). Bij de Open Universiteit kun je bij de meeste bachelors vanaf 18 jaar zonder diploma beginnen; voor de bachelor Lerarenopleiding gelden vooropleidingseisen. Kijk voor het aanmelden bij de OU zelf (ou.nl). Na 1 mei: bij een aantal opleidingen kan het nog, zonder recht op toelating; de opleiding kan je weigeren of een studiekeuzecheck verplichten (WHW 7.31d). Wie zich uiterlijk 1 mei aanmeldt voor een opleiding die niet selecteert, heeft recht op een studiekeuzecheck (Rijksoverheid; WHW 7.31b, Stb. 2013, 298); een opleiding kan die verplicht maken en je weigeren als je niet meedoet; het advies is niet bindend. Bij een numerus fixus gelden 1 mei en de studiekeuzecheck niet; ook bij andere opleidingen met selectie is er geen recht op een studiekeuzecheck. 1 mei 2027 is een zaterdag: raad leerlingen aan om zich uiterlijk vrijdag 30 april aan te melden. Of de datum naar maandag 3 mei schuift, is niet gecontroleerd; reken er niet op. Mbo: tot en met 1 april (WEB 8.0.1 \"Uiterlijk op 1 april\"), op de site van de school, met DigiD. Extra eisen van een mbo-opleiding staan uiterlijk 1 februari op de site van de school. Ook het mbo kent opleidingen met een vast aantal plekken. De weigergrond \"te laat aangemeld\" geldt alleen voor wie niet meer kwalificatieplichtig is (WEB 8.1.1c lid 3). Kwalificatieplichtig ben je van 16 tot 18 zonder startkwalificatie (havo, vwo of mbo 2) (Rijksoverheid). Vraag je DigiD op tijd aan: dat kan 5 werkdagen duren.",
-   "discuss": [
-    "Welke van de drie data komt voor jou het eerst? Wat doe je er deze week mee?"
-   ]
-  },
-  {
-   "id": "eerstejaar",
-   "title": "Het eerste jaar",
-   "where": "Vooruitblik: december 2027",
-   "intro": "Stel je voor: het is december 2027. Lina zit in jaar 1 van HBO-ICT. Ravi doet Bewegingswetenschappen. Ze kwamen van de havo en het vwo. Ze krijgen voor het eerst een basisbeurs, zonder lening.",
-   "docs": {
-    "voortgang": {
-     "type": "table",
-     "title": "Hogeschool De Duinen, HBO-ICT: jouw voortgang",
-     "from": "Overzicht van de opleiding (verzonnen)",
-     "rows": [
-      [
-       "s1",
-       "Studiepunten gehaald",
-       "12 van 30"
-      ],
-      [
-       "s2",
-       "Bsa-norm in jaar 1 (uit de OER)",
-       "45 van 60 studiepunten"
-      ]
-     ],
-     "plain": "Studiepunt: je krijgt studiepunten als je een vak haalt. Een jaar heeft 60 studiepunten. Bsa: bindend studieadvies. Je hoort aan het einde van jaar 1 of je mag doorgaan. Negatief bsa: het advies is dat je moet stoppen met de opleiding. OER: de onderwijs- en examenregeling van je opleiding."
     },
-    "app3": {
-     "type": "chat",
-     "name": "Ravi",
-     "sub": "app op de telefoon van Lina",
-     "selfName": "Lina",
-     "messages": [
+    {
+     "id": "z2b-fenna",
+     "type": "single",
+     "docs": [
+      "fenna",
+      "infoblad"
+     ],
+     "prompt": "Wat antwoord je Fenna?",
+     "task": "Kies het antwoord dat Fenna echt helpt.",
+     "options": [
       [
-       "w1",
-       "me",
-       "Ik vind ICT toch niet leuk. Ik stop.",
-       "19:05"
+       "a",
+       "Wacht rustig tot de zomer. Dan weet je het zeker. Voor je geld maakt het niet uit wanneer je precies stopt met je studie."
       ],
       [
-       "w2",
-       "me",
-       "De hogeschool schrijft me uit per 15 december. Mijn studiefinanciering stopt op 1 januari."
+       "b",
+       "Praat deze week met je studieadviseur. Stop je vóór 1 februari en klopt de rest? Dan wordt je basisbeurs een gift."
       ],
       [
-       "w3",
-       "me",
-       "In september 2028 begin ik aan een nieuwe opleiding."
+       "c",
+       "Praat er maar niet over. Als je stopt, moet je altijd alles terugbetalen. Maak je jaar dus af."
       ],
       [
-       "w4",
-       "them",
-       "Ik twijfel ook. Maar ik ga eerst praten met mijn studieadviseur."
+       "d",
+       "Stop je vóór 1 februari? Dan wordt ook je lening een gift, en hoef je niets terug te betalen."
       ]
      ],
-     "plain": "Basisbeurs: geld van DUO voor studenten. Prestatiebeurs: je basisbeurs, aanvullende beurs en studentenreisproduct samen. Gift: geld dat je niet terug hoeft te betalen. Uitschrijven: je staat niet meer ingeschreven bij je opleiding."
-    }
-   },
-   "rules": {
-    "title": "Regels",
-    "lines": [
-     [
-      "r1",
-      "De regels voor het bsa staan in de OER van je opleiding. Daar staat ook hoeveel studiepunten je moet halen."
+     "correct": "b",
+     "pointTo": {
+      "doc": "infoblad",
+      "lines": [
+       "b2",
+       "b4",
+       "b6"
+      ]
+     },
+     "retry": "Lees punt 2 en de laatste regel van het infoblad. Wat gebeurt er als Fenna tot de zomer wacht?",
+     "consequence": "Wacht Fenna tot de zomer, dan stopt haar studiefinanciering na 1 februari. Dan geldt de regel niet meer.",
+     "hint": "Kijk naar de datum in punt 2 en naar wat er over een lening staat.",
+     "after": [
+      [
+       "them",
+       "Fenna",
+       "En als ik ook had geleend?"
+      ],
+      [
+       "me",
+       "Jullie",
+       "Een lening betaal je altijd terug."
+      ]
      ],
-     [
-      "r2",
-      "Krijg je een negatief bsa? Dan mag je je wel aanmelden voor een andere opleiding."
-     ],
-     [
-      "r3",
-      "Stopt je studiefinanciering in je eerste jaar voor 1 februari? Dan hoef je je basisbeurs van dat jaar niet terug te betalen. Een lening wel."
-     ],
-     [
-      "r4",
-      "Regel 3 geldt als je voor het eerst een prestatiebeurs krijgt voor hbo of universiteit."
-     ],
-     [
-      "r5",
-      "Nog een voorwaarde voor regel 3: je krijgt in hetzelfde studiejaar niet opnieuw studiefinanciering voor hbo of universiteit."
-     ],
-     [
-      "r6",
-      "Heb je een mbo-diploma? Dan geldt een ruimere regel. Kijk op DUO.nl."
+     "afterLabel": "Chat met Fenna",
+     "explain": "Fenna zit in haar eerste jaar. Stopt haar studiefinanciering vóór 1 februari, en kloppen de andere punten, dan wordt haar basisbeurs een gift. Wacht ze tot de zomer, dan niet. Een lening betaal je altijd terug.",
+     "short": "Antwoord aan Fenna",
+     "sources": [
+      "duoEerstejaars",
+      "skFeb",
+      "wsf510"
      ]
-    ]
-   },
-   "questions": [
+    },
     {
-     "id": "bsa",
+     "id": "z2c-bsa",
      "type": "multi",
+     "bonus": true,
      "docs": [
-      "voortgang"
+      "oer"
      ],
-     "prompt": "Lina leest de regels over het bsa. Welke twee zinnen kloppen?",
-     "legend": "Tik twee zinnen aan.",
+     "prompt": "Joep las eerst de OER van HBO-ICT. Welke twee zinnen kloppen?",
+     "legend": "Tik er twee aan.",
      "options": [
       [
        "b",
@@ -803,139 +787,401 @@
       ],
       [
        "c",
-       "De regels voor Lina's bsa staan in de OER van haar opleiding"
+       "De regels voor Joeps bsa staan in de OER van zijn opleiding"
       ]
      ],
      "correct": [
       "c",
       "d"
      ],
-     "pointTo": [
-      {
-       "rules": [
-        "r1",
-        "r2"
-       ]
-      },
-      {
-       "doc": "voortgang",
-       "line": "s2"
-      }
-     ],
-     "retry": "Lees regel 1 en 2. Waar staan de regels, en wat mag je na een negatief bsa?",
-     "hint": "Kijk in Lina's overzicht bij Bsa-norm. Lees ook regel 1 en regel 2.",
+     "pointTo": {
+      "doc": "oer",
+      "lines": [
+       "o1",
+       "o3"
+      ]
+     },
+     "retry": "Lees de eerste en de laatste regel uit de OER. Waar staan de regels, en wat mag na een negatief bsa?",
+     "consequence": "Wie denkt dat een negatief bsa het einde is, zoekt geen nieuwe opleiding.",
+     "hint": "Lees de eerste regel uit de OER goed: geldt die voor elke opleiding?",
      "explain": "De regels en de norm staan in de OER van je opleiding. Ze verschillen per opleiding. Met een negatief bsa moet je meestal stoppen met die opleiding. Je mag je wel aanmelden voor een andere opleiding.",
+     "short": "Bsa in de OER",
      "sources": [
       "roBsa",
       "skBsa",
       "roDeadline"
      ]
-    },
-    {
-     "id": "lina1feb",
-     "type": "single",
-     "docs": [
-      "app3"
-     ],
-     "prompt": "Moet Lina haar basisbeurs van september tot en met december 2027 terugbetalen?",
-     "situ": "Lina's studiefinanciering stopt op 1 januari 2028. In september 2028 begint ze aan iets nieuws. Dat is een nieuw studiejaar.",
-     "options": [
-      [
-       "a",
-       "Ja, want ze heeft geen diploma gehaald en ze stopt in het eerste jaar"
-      ],
-      [
-       "c",
-       "Nee, want haar studiefinanciering stopt voor 1 februari"
-      ],
-      [
-       "b",
-       "Ja, maar alleen de helft, want ze heeft een half jaar gestudeerd"
-      ]
-     ],
-     "correct": "c",
-     "pointTo": [
-      {
-       "doc": "app3",
-       "line": "w2"
-      },
-      {
-       "rules": [
-        "r3",
-        "r4",
-        "r5"
-       ]
-      }
-     ],
-     "retry": "Wanneer stopt Lina's studiefinanciering? Lees regel 3, 4 en 5.",
-     "hint": "Vergelijk de datum in Lina's bericht met de datum in regel 3.",
-     "explain": "Lina's studiefinanciering stopt voor 1 februari, en ze voldoet aan regel 4 en 5. Dan hoeft ze haar basisbeurs van dit jaar niet terug te betalen. Een lening moet je altijd terugbetalen, maar Lina heeft er geen.",
-     "sources": [
-      "duoEerstejaars",
-      "skFeb",
-      "wsf510"
-     ]
-    },
-    {
-     "id": "ravi",
-     "type": "single",
-     "docs": [
-      "app3"
-     ],
-     "prompt": "Zou de regel over stoppen voor 1 februari dan voor Ravi gelden?",
-     "situ": "Ravi twijfelt, maar hij stopt niet. Hij vraagt zich af wat er zou gebeuren als hij in maart stopt. Zijn studiefinanciering zou dan stoppen op 1 april 2028.",
-     "options": [
-      [
-       "b",
-       "Ja, want hij heeft geen lening gehad"
-      ],
-      [
-       "a",
-       "Ja, want hij zit nog in zijn eerste jaar"
-      ],
-      [
-       "c",
-       "Nee, want zijn studiefinanciering zou na 1 februari stoppen"
-      ]
-     ],
-     "correct": "c",
-     "pointTo": [
-      {
-       "situ": "Zijn studiefinanciering zou dan stoppen op 1 april 2028."
-      },
-      {
-       "rule": "r3"
-      }
-     ],
-     "retry": "Lees regel 3. Stopt Ravi's studiefinanciering dan voor of na 1 februari?",
-     "hint": "Kijk naar de datum waarop Ravi's studiefinanciering zou stoppen.",
-     "explain": "Dan stopt Ravi's studiefinanciering na 1 februari. De regel geldt dus niet. Zijn basisbeurs wordt een gift als hij op tijd een diploma haalt. Meestal is dat binnen 10 jaar. Haalt hij geen diploma, dan betaalt hij de basisbeurs meestal terug.",
-     "sources": [
-      "duoEerstejaars",
-      "skFeb",
-      "wsf510",
-      "duoGift",
-      "duoHoelang"
-     ]
     }
    ],
-   "digit": "7",
-   "clue": "Het 3e cijfer van het slot: stel dat Ravi in maart stopt. Dan kreeg hij studiefinanciering van september 2027 tot en met maart 2028. Hoeveel maanden zijn dat?",
-   "clueFull": true,
-   "remember": "Twijfel je in jaar 1? Praat er vroeg over. Stoppen voor 1 februari scheelt geld. De maanden studiefinanciering die je al had, krijg je later niet nog een keer. Een lening betaal je altijd terug.",
-   "clueRetry": "Tel september en maart allebei mee.",
-   "teacherNote": "Leg uit: stopt je studiefinanciering in jaar 1 voor 1 februari, dan hoef je je basisbeurs niet terug te betalen.",
+   "digit": "9",
+   "icon": "pet",
+   "note": "De regel geldt voor kaartje 4 en 5. 4 + 5 = 9.",
+   "clue": "Tel de nummers op van de twee kaartjes waarvoor de regel geldt. Schrijf dat cijfer op.",
+   "remember": "Twijfel je in jaar 1? Praat er vroeg over. Stoppen vóór 1 februari scheelt geld. Een lening betaal je altijd terug.",
+   "teacherNote": "Leg uit: stopt je studiefinanciering in jaar 1 vóór 1 februari, en kloppen de andere punten, dan wordt de basisbeurs een gift.",
    "teacherDetail": "Bsa: de hogeschool of universiteit bepaalt zelf of het advies bindend is; de regels staan in de OER; de opleiding moet rekening houden met persoonlijke omstandigheden; bezwaar staat in het studentenstatuut. Een negatief bsa kan ook gelden voor opleidingen aan dezelfde instelling met dezelfde propedeuse (WHW 7.8b lid 3). Eerstejaarsregeling (Wsf 2000 art. 5.10, DUO): voor het eerst prestatiebeurs (basisbeurs, aanvullende beurs en studentenreisproduct) voor hbo of universiteit, studiefinanciering stopt vóór 1 februari, in hetzelfde studiejaar geen nieuwe studiefinanciering voor hbo of universiteit; dan hoef je basisbeurs, aanvullende beurs en reisproduct van dat jaar niet terug te betalen. Met een mbo-diploma geldt sinds studiejaar 2023-2024 ook een ruimere regel (Wsf 2000 art. 5.11a, Stb. 2023, 186; DUO): begon je op 1 september, dan moet je studiefinanciering uiterlijk op 31 augustus van dat studiejaar zijn gestopt (begon je op 1 februari: uiterlijk 31 januari). Daarna krijg je een tijd geen nieuwe prestatiebeurs voor hbo of universiteit (DUO). Begon je op 1 september: stop je vóór 1 februari, dan tot de volgende 1 september; stop je van 1 februari tot en met 31 augustus, dan tot de volgende 1 februari. Begon je op 1 februari: stop je vóór 1 september, dan tot de volgende 1 februari; stop je van 1 september tot en met 31 januari, dan tot de volgende 1 september. Zonder mbo-diploma geldt de gewone regel. Een lening betaal je altijd terug. De regeling kan 1 keer voor mbo en 1 keer voor hbo of universiteit. De maanden tellen wel mee als gebruikte maanden: elke maand studiefinanciering voor hbo of universiteit krijg je later niet nog een keer (DUO). Studiejaar hbo en universiteit: 1 september tot en met 31 augustus (DUO). Voor een studie van 4 jaar krijg je 4 jaar basisbeurs. Ga je van het mbo naar het hbo, dan begint je recht opnieuw (DUO). Zet je studiefinanciering uiterlijk op de 1e van de maand stop; geld dat je door te laat stoppen krijgt, betaal je terug (DUO). Soms krijg je een deel van je collegegeld terug (Studiekeuze123, één bron; komt niet voor in de vragen). Het mbo-studiejaar begint op 1 augustus (DUO). Mbo-scholen geven in het eerste jaar een studieadvies (WEB 8.1.7a, gelezen door factcheck A; niet in de les). Meer over de prestatiebeurs en de diplomatermijn van 10 jaar: de les Studiefinanciering.",
    "discuss": [
     "Met wie zou jij praten als je in je eerste jaar twijfelt?"
    ]
   },
   {
-   "id": "volgendestap",
-   "title": "Je volgende stap",
-   "where": "Terug naar dit schooljaar: februari 2027",
-   "intro": "Terug naar nu. Lina twijfelt nog tussen Software developer en HBO-ICT. Haar mentor zegt: 'Ga het zelf beleven. Kies één dag en zet die in je agenda.'",
+   "id": "z3-aanmelden",
+   "title": "De deadlines",
+   "where": "dinsdag 12 januari 2027, 14.40 uur",
+   "intro": "Vrijdag 15 januari sluit de aanmelding voor opleidingen met een numerus fixus. Zet alle aanmeldingen op de goede datum, voordat iemand te laat is.",
    "docs": {
+    "overzicht": {
+     "type": "table",
+     "title": "Opleidingen in Zeestad",
+     "from": "Decanaat Zeestad College (verzonnen)",
+     "head": [
+      "Opleiding",
+      "Soort",
+      "Numerus fixus"
+     ],
+     "rows": [
+      [
+       "o1",
+       "Software developer",
+       "mbo 4",
+       "nee"
+      ],
+      [
+       "o2",
+       "Sport en bewegen",
+       "mbo 4",
+       "nee"
+      ],
+      [
+       "o3",
+       "HBO-ICT",
+       "hbo-bachelor",
+       "nee"
+      ],
+      [
+       "o4",
+       "Fysiotherapie",
+       "hbo-bachelor",
+       "ja"
+      ],
+      [
+       "o5",
+       "Informatica",
+       "universiteit (wo-bachelor)",
+       "nee"
+      ],
+      [
+       "o6",
+       "Bewegingswetenschappen",
+       "universiteit (wo-bachelor)",
+       "nee"
+      ]
+     ],
+     "plain": "Studielink: de website waar je je aanmeldt voor de meeste bachelors op hbo en universiteit. Recht op toelating: de opleiding moet je toelaten als je aan de eisen voldoet. Uiterlijk 1 mei: 1 mei telt nog mee."
+    },
+    "sami": {
+     "type": "chat",
+     "name": "Sami",
+     "sub": "broer van Lina",
+     "messages": [
+      [
+       "s1",
+       "them",
+       "Help! Het is maandag 10 mei. Ik ben vergeten me aan te melden voor HBO-ICT.",
+       "08:12"
+      ],
+      [
+       "s2",
+       "them",
+       "Kan ik in september nog beginnen?"
+      ]
+     ]
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Opleiding met een numerus fixus: aanmelden via Studielink, uiterlijk 15 januari."
+     ],
+     [
+      "r2",
+      "Andere bachelor die in september begint: aanmelden via Studielink, uiterlijk 1 mei. Met selectie is de datum soms eerder."
+     ],
+     [
+      "r3",
+      "Mbo-opleiding: aanmelden bij de mbo-school zelf, uiterlijk 1 april."
+     ],
+     [
+      "r4",
+      "Eerste aanmelding te laat? Dan heb je geen recht meer op toelating. De opleiding mag je weigeren."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "z3a-kalender",
+     "type": "sort",
+     "layout": "kalender",
+     "docs": [
+      "overzicht"
+     ],
+     "prompt": "Welke datum hoort bij welke aanmelding?",
+     "task": "Zoek in het overzicht welke soort opleiding het is en of er een numerus fixus is. Zet elke aanmelding op de laatste dag waarop het nog met recht op toelating kan.",
+     "buckets": [
+      [
+       "jan",
+       "15 januari"
+      ],
+      [
+       "apr",
+       "1 april"
+      ],
+      [
+       "mei",
+       "1 mei"
+      ]
+     ],
+     "items": [
+      [
+       "i1",
+       "Ravi: Fysiotherapie"
+      ],
+      [
+       "i2",
+       "Lina: Software developer"
+      ],
+      [
+       "i3",
+       "Lina: HBO-ICT"
+      ],
+      [
+       "i4",
+       "Yara: Sport en bewegen"
+      ],
+      [
+       "i5",
+       "Ravi: Bewegingswetenschappen"
+      ]
+     ],
+     "correct": {
+      "i1": "jan",
+      "i2": "apr",
+      "i3": "mei",
+      "i4": "apr",
+      "i5": "mei"
+     },
+     "pointTo": [
+      {
+       "doc": "overzicht",
+       "lines": [
+        "o1",
+        "o2"
+       ]
+      },
+      {
+       "rule": "r3"
+      }
+     ],
+     "retry": "Kijk in het overzicht: welke opleidingen zijn mbo? Welke regel hoort bij het mbo?",
+     "consequence": "Wie het mbo op 1 mei zet, is te laat voor recht op toelating.",
+     "hint": "Twee opleidingen in deze puzzel zijn mbo 4. Lees regel 3.",
+     "explain": "Fysiotherapie heeft een numerus fixus: 15 januari. Software developer en Sport en bewegen zijn mbo: 1 april, bij de school zelf. HBO-ICT en Bewegingswetenschappen zijn bachelors zonder numerus fixus: 1 mei.",
+     "short": "Kalender: welke datum?",
+     "sheet": "15 januari: Ravi Fysiotherapie. 1 april: Lina Software developer, Yara Sport en bewegen. 1 mei: Lina HBO-ICT, Ravi Bewegingswetenschappen.",
+     "sources": [
+      "roFixus",
+      "roDeadline",
+      "roMboAanmelden",
+      "kmAanmelden",
+      "stb2016362",
+      "roAanmelden",
+      "skAanmelden"
+     ]
+    },
+    {
+     "id": "z3b-lijst",
+     "type": "spot",
+     "docs": [
+      "overzicht"
+     ],
+     "prompt": "Welke regels in Lina's lijst kloppen niet?",
+     "task": "In Lina's lijst staan 2 fouten. Tik ze aan.",
+     "sheet": {
+      "kind": "notitie",
+      "title": "Notities van Lina",
+      "from": "aanmelden, nog doen"
+     },
+     "lines": [
+      [
+       "t1",
+       "15 januari: niet voor mij. Mijn opleidingen hebben geen numerus fixus."
+      ],
+      [
+       "t2",
+       "Software developer: aanmelden via Studielink, uiterlijk 1 mei."
+      ],
+      [
+       "t3",
+       "HBO-ICT: aanmelden via Studielink, uiterlijk 1 mei."
+      ],
+      [
+       "t4",
+       "Software developer is mbo 4. HBO-ICT is een hbo-bachelor."
+      ],
+      [
+       "t5",
+       "Te laat? Maakt niet uit. Met een havodiploma moeten ze me toch nemen."
+      ]
+     ],
+     "correct": [
+      "t2",
+      "t5"
+     ],
+     "pointTo": {
+      "rules": [
+       "r3",
+       "r4"
+      ]
+     },
+     "retry": "Leg elke regel van de lijst naast het overzicht en de regels. Waar gaat de aanmelding voor het mbo naartoe, en tot welke datum?",
+     "consequence": "Met deze lijst was Lina te laat voor Software developer.",
+     "hint": "Eén fout gaat over het mbo, één over te laat zijn.",
+     "explain": "Software developer is mbo: aanmelden bij de school zelf, uiterlijk 1 april. Te laat betekent: geen recht meer op toelating. Een havodiploma verandert dat niet.",
+     "short": "Lina's lijst",
+     "sources": [
+      "roMboAanmelden",
+      "roAanmelden",
+      "roDeadline"
+     ]
+    },
+    {
+     "id": "z3c-sami",
+     "type": "single",
+     "bonus": true,
+     "docs": [
+      "sami"
+     ],
+     "prompt": "Wat antwoord je Sami?",
+     "task": "Kies het antwoord dat klopt met regel 4.",
+     "options": [
+      [
+       "a",
+       "Geen paniek. Met een mbo 4-diploma word je altijd toegelaten, ook na 1 mei. Meld je gewoon nu aan."
+      ],
+      [
+       "b",
+       "Je hebt geen recht meer op toelating. Bel de opleiding: soms kan het nog, maar ze mogen nee zeggen."
+      ],
+      [
+       "c",
+       "Je bent te laat, dus je kunt dit jaar nergens meer beginnen. Probeer het volgend studiejaar gewoon opnieuw."
+      ],
+      [
+       "d",
+       "Je moet nu een jaar wachten voordat je je weer mag aanmelden. Dat is de regel na 1 mei."
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "10 mei is na 1 mei. Lees regel 4.",
+     "consequence": "Met dat antwoord belt Sami niet, en mist hij misschien een plek die er nog was.",
+     "hint": "Te laat betekent niet altijd nee. Wie beslist dan?",
+     "after": [
+      [
+       "them",
+       "Sami",
+       "Oké, ik bel morgen meteen."
+      ]
+     ],
+     "afterLabel": "Chat met Sami",
+     "explain": "Bij een aantal opleidingen kun je je na 1 mei nog aanmelden. Maar je hebt geen recht meer op toelating. De opleiding mag je weigeren.",
+     "short": "Sami is te laat",
+     "sources": [
+      "roAanmelden",
+      "roDeadline",
+      "skAanmelden"
+     ]
+    }
+   ],
+   "digit": "7",
+   "icon": "pen",
+   "note": "Regel 2 en regel 5 van Lina's lijst waren fout. 2 + 5 = 7.",
+   "clue": "Tel de nummers op van de twee foute regels in Lina's lijst. Schrijf dat cijfer op.",
+   "remember": "15 januari voor een numerus fixus, 1 april voor het mbo, 1 mei voor andere bachelors. 1 mei 2027 is een zaterdag: meld je uiterlijk vrijdag 30 april aan. Doe je dit jaar nog geen eindexamen? Dan gelden dezelfde data in je examenjaar.",
+   "teacherNote": "Laat leerlingen nu de aanmelddatum die voor hen geldt in hun agenda zetten.",
+   "teacherDetail": "Fixus: tot en met 15 januari, hoogstens 2 fixusopleidingen per studiejaar. Voor geneeskunde, tandheelkunde, fysiotherapie, verloskunde en mondzorgkunde kies je maar 1 instelling (Rijksoverheid). Hoogstens 4 aanmeldingen tegelijk (Studiekeuze123). Andere bachelors en associate degrees met start in september: tot en met 1 mei; selectieopleidingen soms eerder. Voor instroom in februari is er geen landelijke datum. Voor private opleidingen meld je je niet via Studielink aan; ze mogen andere data gebruiken en geven geen recht op een studiekeuzecheck (Studiekeuze123). Bij de Open Universiteit kun je bij de meeste bachelors vanaf 18 jaar zonder diploma beginnen; voor de bachelor Lerarenopleiding gelden vooropleidingseisen. Kijk voor het aanmelden bij de OU zelf (ou.nl). Na 1 mei: bij een aantal opleidingen kan het nog, zonder recht op toelating; de opleiding kan je weigeren of een studiekeuzecheck verplichten (WHW 7.31d). Wie zich uiterlijk 1 mei aanmeldt voor een opleiding die niet selecteert, heeft recht op een studiekeuzecheck (Rijksoverheid; WHW 7.31b, Stb. 2013, 298); een opleiding kan die verplicht maken en je weigeren als je niet meedoet; het advies is niet bindend. Bij een numerus fixus gelden 1 mei en de studiekeuzecheck niet; ook bij andere opleidingen met selectie is er geen recht op een studiekeuzecheck. 1 mei 2027 is een zaterdag: raad leerlingen aan om zich uiterlijk vrijdag 30 april aan te melden. Of de datum naar maandag 3 mei schuift, is niet gecontroleerd; reken er niet op. Mbo: tot en met 1 april (WEB 8.0.1 \"Uiterlijk op 1 april\"), op de site van de school, met DigiD. Extra eisen van een mbo-opleiding staan uiterlijk 1 februari op de site van de school. Ook het mbo kent opleidingen met een vast aantal plekken. De weigergrond \"te laat aangemeld\" geldt alleen voor wie niet meer kwalificatieplichtig is (WEB 8.1.1c lid 3). Kwalificatieplichtig ben je van 16 tot 18 zonder startkwalificatie (havo, vwo of mbo 2) (Rijksoverheid). Vraag je DigiD op tijd aan: dat kan 5 werkdagen duren.",
+   "discuss": [
+    "Welke van de drie data komt voor jou het eerst? Wat doe je er deze week mee?"
+   ]
+  },
+  {
+   "id": "z4-kijken",
+   "title": "Kijken en proeven",
+   "where": "dinsdag 12 januari 2027, 14.55 uur",
+   "intro": "Je kiest beter als je het zelf ziet. Help vier leerlingen aan de goede manier om een opleiding te leren kennen.",
+   "docs": {
+    "kieswijzer": {
+     "type": "letter",
+     "from": "Decanaat Zeestad College (verzonnen)",
+     "place": "Kieswijzer: zo leer je een opleiding kennen",
+     "lines": [
+      [
+       "w1",
+       "Open dag: de hele school zet de deuren open. Je loopt langs allerlei opleidingen en praat met studenten en docenten."
+      ],
+      [
+       "w2",
+       "Meeloopdag: je loopt een gewone lesdag mee met een student van één opleiding. Je zit in de echte lessen."
+      ],
+      [
+       "w3",
+       "Proefstuderen: je volgt een minicollege en maakt een opdracht, samen met andere scholieren. Het is geen gewone lesdag."
+      ],
+      [
+       "w4",
+       "Voor elke activiteit meld je je vooraf aan, op de site van de school."
+      ]
+     ]
+    },
+    "agenda": {
+     "type": "table",
+     "title": "Agenda Lina, maart 2027",
+     "head": [
+      "Dag",
+      "Wat"
+     ],
+     "rows": [
+      [
+       "a1",
+       "di 9 maart",
+       "gewone lesdag"
+      ],
+      [
+       "a2",
+       "wo 10 maart",
+       "toets wiskunde: ik moet er zijn"
+      ],
+      [
+       "a3",
+       "do 11 maart",
+       "excursie met de klas: ik moet mee"
+      ],
+      [
+       "a4",
+       "di 16 maart",
+       "gewone lesdag"
+      ],
+      [
+       "a5",
+       "za 20 maart",
+       "vrij"
+      ]
+     ]
+    },
     "mbo": {
      "type": "listing",
      "site": "golfbreker-college.example (verzonnen)",
@@ -944,21 +1190,20 @@
       [
        "f1",
        "Meeloopdag",
-       "dinsdag 9 maart 2027, 9.00 tot 14.00 uur"
+       "dinsdag 9 maart 2027: VOL"
       ],
       [
        "f2",
-       "Open dag",
-       "zaterdag 6 februari 2027"
+       "Extra meeloopdag",
+       "dinsdag 16 maart 2027"
       ],
       [
        "f3",
-       "Aanmelden voor de meeloopdag",
+       "Aanmelden",
        "uiterlijk 1 week van tevoren"
       ]
      ],
-     "note": "Echte data vind je op de site van de school.",
-     "plain": "Open dag: je krijgt informatie over opleidingen. Je praat met studenten en docenten en proeft de sfeer. Meeloopdag: je loopt een dag mee met een student. Je volgt dezelfde lessen. Proefstuderen: je volgt lessen die de school voor bezoekers heeft gemaakt."
+     "note": "Echte data vind je op de site van de school."
     },
     "hbo": {
      "type": "listing",
@@ -974,11 +1219,6 @@
        "g2",
        "Proefstuderen",
        "zaterdag 20 maart 2027"
-      ],
-      [
-       "g3",
-       "Aanmelden",
-       "uiterlijk 1 week van tevoren"
       ]
      ]
     },
@@ -996,91 +1236,78 @@
        "u2",
        "Open dag",
        "zaterdag 13 maart 2027"
-      ],
-      [
-       "u3",
-       "Aanmelden",
-       "uiterlijk 1 week van tevoren"
-      ]
-     ]
-    },
-    "agenda": {
-     "type": "table",
-     "title": "Agenda Lina, maart 2027",
-     "head": [
-      "Dag",
-      "Wat"
-     ],
-     "rows": [
-      [
-       "a1",
-       "di 9 maart",
-       "gewone lesdag, geen toets"
-      ],
-      [
-       "a2",
-       "wo 10 maart",
-       "toets wiskunde: ik moet er zijn"
-      ],
-      [
-       "a3",
-       "do 11 maart",
-       "excursie met de klas: ik moet mee"
-      ],
-      [
-       "a4",
-       "za 13 maart",
-       "vrij"
-      ],
-      [
-       "a5",
-       "za 20 maart",
-       "vrij"
       ]
      ]
     }
    },
    "questions": [
     {
-     "id": "soort",
-     "type": "single",
+     "id": "z4a-wensen",
+     "type": "sort",
+     "layout": "inbox",
      "docs": [
-      "mbo",
-      "hbo",
-      "wo"
+      "kieswijzer"
      ],
-     "prompt": "Lina wil een gewone lesdag meemaken, samen met een student. Wat past daar het best bij?",
-     "options": [
+     "prompt": "Welke activiteit past bij welke wens?",
+     "task": "Lees de wensen. Zoek in de kieswijzer welke activiteit erbij past.",
+     "buckets": [
       [
-       "d",
-       "Een meeloopdag"
+       "open",
+       "Open dag"
       ],
       [
-       "b",
+       "mee",
+       "Meeloopdag"
+      ],
+      [
+       "proef",
        "Proefstuderen"
-      ],
-      [
-       "c",
-       "Nog een interessetest doen"
-      ],
-      [
-       "a",
-       "Een open dag"
       ]
      ],
-     "correct": "d",
-     "pointTo": {
-      "plain": "Meeloopdag: je loopt een dag mee met een student."
+     "items": [
+      [
+       "i1",
+       "Ravi: 'Ik wil de hele universiteit zien. Welke opleidingen zijn er, en hoe ziet het gebouw eruit?'"
+      ],
+      [
+       "i2",
+       "Lina: 'Ik wil een gewone dag in de lessen zitten, naast een student.'"
+      ],
+      [
+       "i3",
+       "Sami: 'Ik wil een minicollege volgen en een opdracht maken, samen met andere scholieren.'"
+      ],
+      [
+       "i4",
+       "Yara: 'Ik twijfel tussen vijf opleidingen. Ik wil ze allemaal even zien en vragen stellen.'"
+      ]
+     ],
+     "correct": {
+      "i1": "open",
+      "i2": "mee",
+      "i3": "proef",
+      "i4": "open"
      },
-     "retry": "Lees de moeilijke woorden. Bij welke activiteit ben je samen met een student?",
-     "hint": "Bij twee activiteiten staan studenten. Bij welke volg je samen met één student de lessen?",
-     "explain": "Bij een meeloopdag loop je mee met een student en volg je dezelfde lessen. Bij proefstuderen volg je lessen voor bezoekers. Een open dag geeft je informatie en sfeer.",
+     "pointTo": {
+      "doc": "kieswijzer",
+      "lines": [
+       "w1",
+       "w2",
+       "w3"
+      ]
+     },
+     "retry": "Bij welke activiteit zit je in de echte lessen? Bij welke doe je iets samen met andere scholieren?",
+     "consequence": "Met de verkeerde activiteit ziet Yara maar één opleiding, of zit Lina niet in een echte les.",
+     "hint": "Twee wensen gaan over veel opleidingen tegelijk.",
+     "explain": "Ravi en Yara willen veel opleidingen zien: een open dag. Lina wil een echte lesdag: een meeloopdag. Sami wil een minicollege en een opdracht met andere scholieren: proefstuderen.",
+     "short": "Wensen: welke activiteit?",
+     "sheet": "Open dag: Ravi en Yara. Meeloopdag: Lina. Proefstuderen: Sami (wens 3).",
      "sources": [
       "skActiviteiten"
      ]
     },
     {
-     "id": "dag",
+     "id": "z4b-meeloop",
      "type": "single",
      "docs": [
       "agenda",
@@ -1089,83 +1316,116 @@
       "wo"
      ],
      "prompt": "Op welke dag gaat Lina meelopen?",
-     "situ": "Lina wil meelopen. Kijk in haar agenda: op een dag met een toets of een excursie kan ze niet weg.",
+     "situ": "Lina wil meelopen. Op een dag met een toets of een excursie kan ze niet weg.",
+     "task": "Zoek een dag die echt een meeloopdag is, die nog niet vol is, en die in Lina's agenda past.",
      "options": [
       [
-       "b",
-       "Donderdag 11 maart, Informatica"
-      ],
-      [
-       "c",
-       "Zaterdag 13 maart, Informatica"
-      ],
-      [
        "a",
+       "Dinsdag 9 maart, Software developer"
+      ],
+      [
+       "b",
        "Woensdag 10 maart, HBO-ICT"
       ],
       [
+       "c",
+       "Donderdag 11 maart, Informatica aan de universiteit"
+      ],
+      [
        "d",
-       "Dinsdag 9 maart, Software developer"
+       "Dinsdag 16 maart, Software developer"
+      ],
+      [
+       "e",
+       "Zaterdag 20 maart, HBO-ICT"
       ]
      ],
      "correct": "d",
-     "pointTo": {
-      "doc": "agenda",
-      "lines": [
-       "a1",
-       "a2",
-       "a3"
-      ]
-     },
-     "retry": "Zoek eerst de drie meeloopdagen. Kijk dan in Lina's agenda.",
-     "hint": "Kijk in de agenda naar 9, 10 en 11 maart.",
-     "explain": "Er zijn drie meeloopdagen. Op 10 maart heeft Lina een toets en op 11 maart een excursie. Op 13 maart is er een open dag, geen meeloopdag. Dus gaat ze op 9 maart. Welke dag past, hangt van je agenda af.",
-     "sourceNone": "Dit haal je uit de pagina's en de agenda. Er is geen regel voor nodig."
+     "keepOrder": true,
+     "pointTo": [
+      {
+       "doc": "mbo",
+       "lines": [
+        "f1",
+        "f2"
+       ]
+      },
+      {
+       "doc": "agenda",
+       "lines": [
+        "a2",
+        "a3"
+       ]
+      }
+     ],
+     "retry": "Zoek eerst alle meeloopdagen. Streep dan door wat vol is of niet in Lina's agenda past.",
+     "consequence": "Op die dag kan Lina niet: de dag is vol, ze moet naar school, of het is geen meeloopdag.",
+     "hint": "Op 20 maart is er proefstuderen, geen meeloopdag.",
+     "explain": "Op 9 maart is de meeloopdag vol. Op 10 maart heeft Lina een toets en op 11 maart een excursie. Op 20 maart is er proefstuderen. Dus gaat ze op 16 maart. Meld je uiterlijk een week van tevoren aan.",
+     "short": "Lina's meeloopdag",
+     "sourceNone": "Dit haal je uit de sites en de agenda. Er is geen regel voor nodig."
     },
     {
-     "id": "aanmelden",
-     "type": "single",
+     "id": "z4c-flyer",
+     "type": "spot",
+     "bonus": true,
      "docs": [
-      "mbo"
+      "kieswijzer",
+      "hbo"
      ],
-     "prompt": "De meeloopdag is op dinsdag 9 maart. Uiterlijk wanneer meldt Lina zich aan?",
-     "options": [
+     "prompt": "Welke zinnen op de flyer kloppen niet?",
+     "task": "Op de flyer staan 2 fouten. Tik ze aan.",
+     "sheet": {
+      "kind": "flyer",
+      "title": "Flyer Hogeschool De Duinen",
+      "from": "open dag en meer (verzonnen)"
+     },
+     "lines": [
       [
-       "c",
-       "Dinsdag 16 maart"
+       "l1",
+       "Zaterdag 13 februari: open dag. Alle opleidingen zijn er."
       ],
       [
-       "b",
-       "Dinsdag 9 maart, op de dag zelf"
+       "l2",
+       "Op de open dag loop je een hele lesdag mee met een student."
       ],
       [
-       "d",
-       "Dinsdag 2 maart"
+       "l3",
+       "Proefstuderen op 20 maart: een minicollege en een opdracht, samen met andere scholieren."
       ],
       [
-       "a",
-       "Maandag 1 maart"
+       "l4",
+       "Meelopen kan alleen op de open dag."
+      ],
+      [
+       "l5",
+       "Op de open dag kun je vragen stellen aan studenten en docenten."
       ]
      ],
-     "correct": "d",
+     "correct": [
+      "l2",
+      "l4"
+     ],
      "pointTo": {
-      "doc": "mbo",
-      "line": "f3"
+      "doc": "kieswijzer",
+      "lines": [
+       "w1",
+       "w2"
+      ]
      },
-     "retry": "Lees wat er bij Aanmelden staat. Tel een week terug vanaf 9 maart.",
-     "hint": "Tel zeven dagen terug op de kalender.",
-     "explain": "Je meldt je uiterlijk 1 week van tevoren aan. Dat is dinsdag 2 maart. Mis je les? Vraag dan ook toestemming aan je school. Zet die twee dingen in je agenda.",
-     "sourceNone": "Dit staat op de pagina van de school. Elke school heeft eigen regels."
+     "retry": "Leg elke zin naast de kieswijzer en de site van De Duinen.",
+     "consequence": "Wie deze flyer gelooft, gaat naar een open dag om een les mee te lopen.",
+     "hint": "Kijk op de site van De Duinen: wanneer kun je daar meelopen?",
+     "explain": "Meelopen doe je op een meeloopdag, in de echte lessen. Op een open dag kijk je rond bij allerlei opleidingen.",
+     "short": "Fouten op de flyer",
+     "sourceNone": "Dit haal je uit de kieswijzer en de site. Er is geen regel voor nodig."
     }
    ],
-   "digit": "9",
-   "clue": "Het 4e cijfer van het slot: Lina gaat meelopen bij Software developer. Op welke dag in maart is die meeloopdag?",
-   "clueFull": true,
-   "clueDocs": [
-    "mbo"
-   ],
-   "remember": "Kiezen doe je door te kijken en te doen. Zoek één meeloopdag, open dag of proefstudeerdag, en zet de datum in je agenda.",
-   "clueRetry": "Kijk op de pagina van Golfbreker College bij Meeloopdag.",
+   "digit": "3",
+   "icon": "oog",
+   "note": "Wens 3 past bij proefstuderen.",
+   "clue": "Schrijf het nummer op van de wens die bij proefstuderen past.",
+   "remember": "Open dag: rondkijken bij allerlei opleidingen. Meeloopdag: een gewone lesdag met een student. Proefstuderen: een minicollege en een opdracht met andere scholieren. Zet één dag in je agenda.",
    "teacherNote": "Vraag wie al een open dag of meeloopdag heeft gepland, en wanneer.",
    "teacherDetail": "Neutrale informatie zonder reclame: Studiekeuze123 is een onafhankelijke stichting, volledig betaald door het ministerie van OCW. Er staan alle erkende hbo- en wo-opleidingen op, met een kalender van open dagen, meeloopdagen en proefstuderen (filter \"Type activiteit\"). KiesMBO is gemaakt door SBB in opdracht van OCW, voor het mbo. Je vindt er open dagen van mbo-scholen; je zoekt op periode en afstand. Meeloopdagen staan niet apart op die KiesMBO-pagina (7 november 2026); kijk daarvoor op de site van de mbo-school. De regels zelf staan op Rijksoverheid.nl en, voor geld, op DUO.nl. Kijk bij een test wie hem heeft gemaakt en wat die ermee wil. Een interessetest is het begin van een gesprek, geen uitslag (onderzoeksdossier). Deze les raadt geen betaalde methode of test aan.",
    "discuss": [
@@ -1174,9 +1434,10 @@
   }
  ],
  "debrief": [
-  "Welke route op de kaart had je niet verwacht? Waarom niet?",
-  "Wat zou jij willen weten over een opleiding voordat je begint?",
-  "Wat weet je nog niet over de opleiding die je leuk vindt? Hoe kom je daarachter?"
+  "Welke route op de routekaart had je niet verwacht? Waarom niet?",
+  "Welke datum geldt voor jou, en wat doe je er deze week mee?",
+  "Met wie zou jij praten als je in je eerste jaar twijfelt?",
+  "Wat wil je op een meeloopdag zien dat je niet op een website ziet?"
  ],
  "plan": {
   "intro": "Maak je eigen plan. Kies één ding dat je gaat doen, en zet er een datum bij. Zeg je plan tegen je buur.",
@@ -1231,9 +1492,9 @@
  },
  "teacher": {
   "audience": [
-   "Voor havo 5 en vwo 6. Geef de les wanneer het u uitkomt. Havo 4 en vwo 5 kunnen ook meedoen: de data in kamer 2 gelden voor hen een jaar later.",
+   "Voor havo 5 en vwo 6. Havo 4 en vwo 5 kunnen ook: de data in zaak 3 gelden voor hen een jaar later. Versie 1.2 is niet bedoeld voor vmbo-t.",
    "Gecontroleerd op 1 december 2026. Geldt voor aanmelding voor studiejaar 2027-2028.",
-   "De kaart zet mbo, hbo en universiteit naast elkaar. De volgorde zegt niets over goed of beter."
+   "De routekaart zet mbo, hbo en universiteit naast elkaar. De volgorde zegt niets over goed of beter."
   ],
   "goal": "1. De leerling kan zeggen met welk diploma je naar het mbo, het hbo of de universiteit kunt, en dat je via mbo 4 of een hbo-propedeuse verder kunt. 2. De leerling kent de uiterste aanmelddata: 15 januari (numerus fixus), 1 april (mbo) en 1 mei (andere bachelors), en weet wat er gebeurt als je te laat bent. 3. De leerling kan uitleggen wat een bindend studieadvies is, en waarom stoppen voor 1 februari in het eerste jaar uitmaakt voor je studiefinanciering. 4. De leerling kiest één activiteit om een opleiding te beleven (open dag, meeloopdag of proefstuderen) en zet er een datum bij.",
   "plan": [
@@ -1247,24 +1508,24 @@
     "from": 2,
     "to": 4,
     "title": "Uitleg en inloggen",
-    "text": "Zet vooraf alleen de korte link zonder klascode in Magister, Teams of Classroom: ollie0409.github.io/escape18/route-18/. Tik pas in het lokaal, op de computer van het digibord, op Start de les en zet de klascode op het bord. Zeg: de verhalen zijn verzonnen, de regels zijn echt. Leerlingen werken met z’n tweeën op één scherm. Deel de papiertjes \"Mijn volgende stap\" uit, één per leerling. Spreek af: wie leest voor, wie klikt. Wissel per kamer."
+    "text": "Zet vooraf alleen de korte link zonder klascode in Magister, Teams of Classroom: ollie0409.github.io/escape18/route-18/. Tik pas in het lokaal, op de computer van het digibord, op Start de les en zet de klascode op het bord. Zeg: de verhalen zijn verzonnen, de regels zijn echt. Leerlingen werken met z’n tweeën op één scherm. Deel de papiertjes \"Mijn volgende stap\" uit, één per leerling. Spreek af: wie leest voor, wie klikt. Wissel per zaak."
    },
    {
     "from": 4,
     "to": 6,
     "title": "Startcheck",
-    "text": "Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
+    "text": "Zeg bij de start: de eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt. Elk tweetal beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B) voordat de timer start. Geef geen hints."
    },
    {
     "from": 6,
     "to": 30,
     "title": "Escape",
-    "text": "Start de klastimer (24 minuten). Hebt u 50 minuten of meer? Kies dan de timer van 30 minuten. Tweetallen spelen alle vier kamers (minder kamers kiezen kan niet) en schrijven elk cijfer op. Is een tweetal eerder klaar? Dan doet het de vraag Snel klaar? op het eindscherm en vult het alvast het papiertje in."
+    "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast. Op het bord staat per zaak een richttijd. Is een tweetal snel? Dan krijgt het vanzelf bonuspuzzels, en na de eindcheck de vraag Snel klaar?"
    },
    {
     "at": 30,
     "title": "Stop",
-    "text": "Op minuut 30 (met de timer van 30 minuten: minuut 36) stopt iedereen, ook wie nog niet klaar is. Niet elk tweetal haalt kamer 4; dat is niet erg. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op Naar de eindcheck. Later begonnen? Stop toch op die minuut, ook als de klastimer nog loopt."
+    "text": "Staat de klastimer op 00:00? Dan gaat elk tweetal via We stoppen naar de eindcheck, ook wie nog niet klaar is. Lees de code niet voor. Later begonnen? Stop toch als de klastimer op 00:00 staat."
    },
    {
     "from": 30,
@@ -1276,7 +1537,7 @@
     "from": 33,
     "to": 40,
     "title": "Nabespreken",
-    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke kamer het lastigst was en begin daar. Vraag naar ervaringen, niet naar punten. Haalde de klas kamer 4 niet? Lees kamer 4 voor uit Kamers op papier (leerlingen) en doe daarna het papiertje. Dit is het belangrijkste deel van de les. Kort het nooit in tot minder dan 5 minuten."
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke zaak het lastigst was en begin daar. Vraag naar ervaringen, niet naar punten. Haalde de klas zaak 4 niet? Lees zaak 4 voor uit Kamers op papier (leerlingen) en doe daarna het papiertje. Dit is het belangrijkste deel van de les. Kort het nooit in tot minder dan 5 minuten."
    },
    {
     "from": 40,
@@ -1288,22 +1549,22 @@
     "from": 44,
     "to": 45,
     "title": "Reserve",
-    "text": "Voor inloggen dat uitloopt. De escape stopt altijd op minuut 30 (timer 30 minuten: minuut 36). Loopt de les uit? Schrap eerst de klassikale start, nooit de nabespreking."
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd als de klastimer op 00:00 staat. Loopt de les uit? Schrap eerst de klassikale start, nooit de nabespreking."
    }
   ],
   "materials": [
    "een apparaat per tweetal (laptop, Chromebook of telefoon)",
-   "pen en papier voor de cijfers",
    "een digibord of beamer",
-   "één papiertje \"Mijn volgende stap\" per leerling, vooraf geprint"
+   "één papiertje \"Mijn volgende stap\" per leerling, vooraf geprint",
+   "de spelleiderskaart (één A4)"
   ],
-  "tip": "Een fout antwoord wordt doorgestreept. Na een fout krijgt een tweetal een tip en leest het eerst 10 seconden. Daarna kiest het opnieuw. Toon waar het staat wijst de plek aan en telt als hint. Na twee fouten ziet het tweetal het goede antwoord. Elke vraag die in één keer goed is, zonder hint, geeft een ster. Bij het open slot krijgt het tweetal een rang: brons, zilver of goud. De rang gaat over nauwkeurigheid, niet over snelheid. Zeg tegen de klas: overleg eerst, dan pas tikken.",
+  "tip": "Elke zaak heeft twee puzzels in verschillende vormen: sorteren, fouten aantikken, een keuze met voorwaarden of een antwoord in een chat. Na een fout ziet het tweetal hoeveel er goed was, een tip en een gevolg in het verhaal, en leest het eerst 10 seconden. Na twee fouten ziet het het goede antwoord. Elke puzzel die in één keer goed is, zonder hint, geeft een ster. Een tweetal dat voorligt op de richttijd krijgt een bonuspuzzel voor een extra ster. Bij de open kast krijgt het tweetal een rang: brons, zilver of goud. Zeg tegen de klas: overleg eerst, dan pas tikken.",
   "care": [
    "Laat de leerlingen hun papiertje niet inleveren. Het is van hen. Wilt u het in het LOB-dossier? Vraag de leerling het zelf te laten zien of te fotograferen. Stel het niet verplicht.",
-   "Zeg niet welke route beter is. Vraag wat bij de leerling past: hoe wil je leren, en wat wil je later doen? In kamer 3 stopt Lina met haar opleiding. Zeg erbij dat twijfelen bij elke route kan.",
-   "Kamer 3 is een vooruitblik op het eerste jaar. Zeg dat erbij: het gaat om volgend schooljaar.",
+   "Zeg niet welke route beter is. Vraag wat bij de leerling past: hoe wil je leren, en wat wil je later doen? In zaak 2 stoppen oud-leerlingen met hun opleiding. Zeg erbij dat twijfelen bij elke route kan.",
+   "Zaak 2 is een vooruitblik op het eerste jaar. Zeg dat erbij: het gaat om volgend schooljaar.",
    "Hoe past dit in uw LOB-programma? Na een interessetest leren leerlingen hier de regels en data. Voor open dagen: de kalender van Studiekeuze123 (hbo en universiteit) en KiesMBO (mbo).",
-   "Voor vwo 6: heeft een leerling al gekozen? Dan schrijft hij op wat hij nog controleert. Bijvoorbeeld aanmelding, selectie, studiekeuzecheck of DigiD. Kennen leerlingen in vwo 6 de aanmelddata al, dan kan de winst tussen startcheck en eindcheck klein zijn. Kijk dan vooral naar vraag 3.",
+   "Voor vwo 6: heeft een leerling al gekozen? Dan schrijft hij op wat hij nog controleert. Bijvoorbeeld aanmelding, selectie, studiekeuzecheck of DigiD. Kennen leerlingen in vwo 6 de aanmelddata al, dan kan de winst tussen startcheck en eindcheck klein zijn. Kijk dan vooral naar zaak 2.",
    "Geeft u later Zorgpremie niet betaald als tweede les? Doe dan eerst de Terugblik van Route 18, vóór de start van die les. De extra vraag in de start- en eindcheck (XA en XB) gaat over de zorgpremie; na die les is hij al behandeld."
   ],
   "faq": [
@@ -1335,100 +1596,103 @@
   "closing": "Noem één datum die je dit schooljaar niet mag missen. En noem één dag waarop je een opleiding gaat beleven.",
   "answers": {
    "head": [
-    "Kamer",
-    "Vraag",
+    "Zaak",
+    "Puzzel",
     "Goed antwoord"
    ],
+   "format": "text",
    "rows": [
     [
      "1",
-     "Juiste diploma met havo",
-     "Software developer (mbo 4); Sport en bewegen (mbo 4); HBO-ICT (hbo); Fysiotherapie (hbo)"
+     "Inbox: mag meteen beginnen?",
+     "Meteen: Ravi Fysiotherapie, Ravi Sport en bewegen, Lina Software developer, Sami HBO-ICT. Omweg: Lina Informatica, Sami Bewegingswetenschappen."
     ],
     [
      "1",
-     "Oom van Ravi",
-     "Nee, met een vwo-diploma kun je naar het mbo, het hbo en de universiteit"
+     "Route van Lina",
+     "Havodiploma, HBO-ICT, na de propedeuse Informatica (vaak met extra vakken)"
     ],
     [
      "1",
-     "Propedeuse",
-     "Ja. Na haar propedeuse kan ze naar de universiteit, maar waarschijnlijk met extra vakken."
+     "Bonus: fabels in de klassenapp",
+     "Fout: bericht 2 (havo en dan de uni kan nooit) en bericht 4 (hbo alleen voor havo)"
     ],
     [
      "1",
-     "**Cijfer**",
-     "**4** (2 mbo + 2 hbo)"
+     "**Briefje**",
+     "**4** (4 aanvragen mogen meteen beginnen)"
     ],
     [
      "2",
-     "Fysiotherapie",
-     "Tot en met 15 januari 2027"
+     "Kaartjes: geldt de regel?",
+     "Regel geldt: kaartje 4 (Joep) en 5 (Bo). Niet: 1 Ilias (na 1 februari), 2 Mo (zelfde studiejaar weer studiefinanciering), 3 Sanne (jaar 2)."
     ],
     [
      "2",
-     "Lina",
-     "Software developer tot en met 1 april, HBO-ICT tot en met 1 mei"
+     "Antwoord aan Fenna",
+     "Praat deze week met je studieadviseur. Stop je vóór 1 februari en klopt de rest? Dan wordt je basisbeurs een gift."
     ],
     [
      "2",
-     "Te laat",
-     "Ze heeft geen recht meer op toelating. De opleiding kan haar weigeren."
+     "Bonus: bsa in de OER",
+     "De regels voor Joeps bsa staan in de OER van zijn opleiding; met een negatief bsa mag je je aanmelden voor een andere opleiding"
     ],
     [
      "2",
-     "**Cijfer**",
-     "**3** (15 min 12)"
+     "**Briefje**",
+     "**9** (kaartje 4 + 5)"
     ],
     [
      "3",
-     "Bsa",
-     "De regels voor Lina's bsa staan in de OER van haar opleiding; Met een negatief bsa mag je je aanmelden voor een andere opleiding"
+     "Kalender: welke datum?",
+     "15 januari: Ravi Fysiotherapie. 1 april: Lina Software developer, Yara Sport en bewegen. 1 mei: Lina HBO-ICT, Ravi Bewegingswetenschappen."
     ],
     [
      "3",
-     "Lina stopt",
-     "Nee, want haar studiefinanciering stopt voor 1 februari"
+     "Lina's lijst",
+     "Fout: regel 2 (Software developer: bij de school zelf, uiterlijk 1 april) en regel 5 (te laat: geen recht meer op toelating)"
     ],
     [
      "3",
-     "Als Ravi in maart stopt",
-     "Nee, want zijn studiefinanciering zou na 1 februari stoppen"
+     "Bonus: Sami is te laat",
+     "Je hebt geen recht meer op toelating. Bel de opleiding: soms kan het nog, maar ze mogen nee zeggen."
     ],
     [
      "3",
-     "**Cijfer**",
-     "**7** (september tot en met maart)"
+     "**Briefje**",
+     "**7** (regel 2 + 5)"
     ],
     [
      "4",
-     "Soort dag",
-     "Een meeloopdag"
+     "Wensen: welke activiteit?",
+     "Open dag: Ravi en Yara. Meeloopdag: Lina. Proefstuderen: Sami (wens 3)."
     ],
     [
      "4",
-     "Welke dag",
-     "Dinsdag 9 maart, Software developer"
+     "Lina's meeloopdag",
+     "Dinsdag 16 maart, Software developer"
     ],
     [
      "4",
-     "Aanmelden",
-     "Dinsdag 2 maart"
+     "Bonus: fouten op de flyer",
+     "Fout: zin 2 (meelopen op de open dag) en zin 4 (meelopen alleen op de open dag)"
     ],
     [
      "4",
-     "**Cijfer**",
-     "**9** (9 maart)"
+     "**Briefje**",
+     "**3** (wens 3)"
     ],
     [
      "",
-     "**Code**",
-     "**4379**"
+     "**Code archiefkast**",
+     "**4379** (jaarplanner: wegwijzer 4, oog 3, pen 7, studentenpet 9)"
     ]
    ],
-   "after": "Start- en eindcheck vorm A: vraag 1 Naar het mbo, het hbo of de universiteit; vraag 2 15 januari; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Een open dag. Vorm B: vraag 1 Verder in het mbo of op het hbo; vraag 2 1 april; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Proefstuderen.",
-   "format": "text"
-  }
+   "after": "Start- en eindcheck vorm A: vraag 1 Naar het mbo, het hbo of de universiteit; vraag 2 15 januari; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Een open dag. Vorm B: vraag 1 Verder in het mbo of op het hbo; vraag 2 1 april; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Proefstuderen."
+  },
+  "timers": [
+   24
+  ]
  },
  "sources": {
   "roDiplomas": {
@@ -1608,16 +1872,84 @@
  },
  "readAid": true,
  "fast": {
-  "q": "Mila zit in havo 5. Ze twijfelt tussen Sport en bewegen (mbo 4) en HBO-ICT (hbo) van de routekaart. Ze meldt zich voor allebei aan. Welke datum komt eerst, waar meldt ze zich dan aan, en welke datum komt daarna?",
-  "a": "Eerst Sport en bewegen: tot en met 1 april, op de website van de mbo-school. Daarna HBO-ICT: tot en met 1 mei, via Studielink. 1 mei 2027 is een zaterdag: meld je uiterlijk vrijdag 30 april aan."
+  "q": "Yara zit in havo 5. Ze twijfelt tussen Sport en bewegen (mbo 4) en HBO-ICT (hbo) van de routekaart. Ze meldt zich voor allebei aan. Welke datum komt eerst, waar meldt ze zich dan aan, en welke datum komt daarna?",
+  "a": "Eerst Sport en bewegen: uiterlijk 1 april, bij de mbo-school zelf. Daarna HBO-ICT: uiterlijk 1 mei, via Studielink. 1 mei 2027 is een zaterdag: meld je uiterlijk vrijdag 30 april aan."
  },
  "accuracy": {
-  "gold": 0.9,
-  "silver": 0.75,
+  "gold": 0.75,
+  "silver": 0.5,
   "readSec": 10
  },
  "guideMin": 4,
- "lessonVersion": "1.1",
+ "guideAt": [
+  5,
+  9,
+  13,
+  17
+ ],
+ "bonusLeadSec": 60,
+ "prologue": {
+  "kicker": "Route 18 · versie 1.2",
+  "title": "Het kantoor van de decaan",
+  "story": [
+   "Dinsdag 12 januari 2027, 14.10 uur. Mevrouw Bakker, de decaan van het Zeestad College, is deze week op cursus.",
+   "Haar inbox loopt vol, en vrijdag sluit de aanmelding voor opleidingen met een numerus fixus.",
+   "Jullie nemen haar kantoor over. Los vier zaken op. Elke zaak geeft een briefje met een cijfer. Met de vier cijfers open je haar archiefkast."
+  ],
+  "blocks": [
+   [
+    "Waartoe",
+    "Over een paar maanden kies je een opleiding, meld je je aan en begin je misschien. Wie deze regels kent, mist geen plek en betaalt geen geld terug dat niet hoeft."
+   ],
+   [
+    "Rollen",
+    "Lezer: leest de documenten zacht voor. Klikker: tikt pas als jullie het eens zijn. Wissel bij elke zaak."
+   ],
+   [
+    "Spel",
+    "Elke puzzel die je in één keer goed hebt, zonder hint, geeft een ster. Goud vanaf 6 sterren. Liggen jullie voor op schema? Dan krijg je een bonuspuzzel voor een extra ster."
+   ]
+  ],
+  "button": "Open zaak 1"
+ },
+ "startLine": "De eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt.",
+ "kast": {
+  "order": [
+   "z1-kiezen",
+   "z4-kijken",
+   "z3-aanmelden",
+   "z2-beginnen"
+  ],
+  "intro": "Alle zaken zijn gesloten. De archiefkast heeft een cijferslot met vier wieltjes.",
+  "note": "'Mijn code: de vier briefjes in de volgorde van mijn jaarplanner. Mevrouw Bakker.'",
+  "planner": {
+   "title": "Jaarplanner van het decanaat",
+   "from": "voor eindexamenleerlingen",
+   "rows": [
+    [
+     "wegwijzer",
+     "Herfst: routes verkennen. Welk diploma, welke route?"
+    ],
+    [
+     "oog",
+     "November tot maart: open dagen en meeloopdagen"
+    ],
+    [
+     "pen",
+     "15 januari tot 1 mei: aanmelden"
+    ],
+    [
+     "pet",
+     "September: beginnen aan je opleiding"
+    ]
+   ]
+  },
+  "wrongPlay": "Dat is de volgorde waarin jullie de zaken deden. Lees het briefje op de kast nog eens.",
+  "wrongOther": "Welk briefje hoort bij welke stap op de jaarplanner? Kijk naar de tekeningen.",
+  "found": "De code van de kast, in de volgorde van de jaarplanner:",
+  "paper": "Leg de vier briefjes in de volgorde van de jaarplanner van het decanaat. Elk briefje heeft dezelfde tekening als een stap op de planner."
+ },
+ "lessonVersion": "1.2",
  "changes": [
   {
    "v": "1.0",
@@ -1628,6 +1960,11 @@
    "v": "1.1",
    "date": "2026-12-18",
    "text": "Nauwkeurigheid telt (pilotafwijking vanaf januari 2027): bovenaan een ster voor elke vraag die in één keer goed is, zonder hint. Bij het open slot en op het eindscherm een rang op nauwkeurigheid: brons, zilver of goud. Na een fout eerst 10 seconden lezen. Kijk hier verschijnt pas na Toon waar het staat, en dat telt als hint. Op het bord een richttijd van 4 minuten per kamer. Start- en eindcheck, kamervragen, antwoorden en slot zijn niet veranderd."
+  },
+  {
+   "v": "1.2",
+   "date": "2026-12-18",
+   "text": "Het kantoor van de decaan (pilotafwijking 4): vier zaken met puzzels in vier vormen (sorteren, fouten aantikken, een keuze met voorwaarden, een antwoord in een chat), een proloog, een briefje met een cijfer per zaak en een archiefkast. Na een fout zie je hoeveel er goed was. Snelle tweetallen krijgen bonuspuzzels. Goud vanaf 6 sterren, zilver vanaf 4. Start- en eindcheck en slotcode 4379 zijn niet veranderd."
   }
  ]
 }
