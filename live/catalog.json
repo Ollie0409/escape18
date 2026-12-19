@@ -258,39 +258,39 @@
    "product": "escape18-route-18",
    "rooms": [
     {
-     "id": "kaart",
+     "id": "z1-kiezen",
      "title": "De routekaart",
      "questions": [
-      "havo",
-      "vwo",
-      "propedeuse"
+      "z1a-inbox",
+      "z1b-route",
+      "z1c-fabels"
      ]
     },
     {
-     "id": "deadlines",
+     "id": "z2-beginnen",
+     "title": "Het archief",
+     "questions": [
+      "z2a-kaartjes",
+      "z2b-fenna",
+      "z2c-bsa"
+     ]
+    },
+    {
+     "id": "z3-aanmelden",
      "title": "De deadlines",
      "questions": [
-      "fixus",
-      "lina",
-      "laat"
+      "z3a-kalender",
+      "z3b-lijst",
+      "z3c-sami"
      ]
     },
     {
-     "id": "eerstejaar",
-     "title": "Het eerste jaar",
+     "id": "z4-kijken",
+     "title": "Kijken en proeven",
      "questions": [
-      "bsa",
-      "lina1feb",
-      "ravi"
-     ]
-    },
-    {
-     "id": "volgendestap",
-     "title": "Je volgende stap",
-     "questions": [
-      "soort",
-      "dag",
-      "aanmelden"
+      "z4a-doelen",
+      "z4b-meeloop",
+      "z4c-flyer"
      ]
     }
    ],

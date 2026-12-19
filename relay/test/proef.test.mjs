@@ -17,6 +17,7 @@ import { createClass, ev, pupil, teacher } from './helpers.mjs';
 const catalog = JSON.parse(fs.readFileSync(new URL('../../live/catalog.json', import.meta.url), 'utf8'));
 const CAT = catalogIndex(catalog);
 const R18 = catalog.lessons.find((l) => l.slug === 'route-18');
+const R18V11 = catalog.lessons.find((l) => l.slug === 'route-18-v11');
 const tid = (i) => 'Proef' + String(i).padStart(5, '0');
 const rx = (core, conn, msg) => core.receive(conn, JSON.stringify(msg));
 const to = (core, outs, conn) => outs.filter((o) => core.conns(o.code, o.to).includes(conn)).map((o) => o.msg);
@@ -89,7 +90,7 @@ test('relay-core: events of the reserve address count with the product of Route 
   const a = open(c, 'route-18-v11', { proef: true });
   const p = join(c, a.k.code, tid(1));
   rx(c.core, a.t, { t: 'state', state: 'running' });
-  const room = R18.rooms[0], mk = (product, q, first) => ({ type: 'answer', product, version: 'route-18-v1.1-test', class: P.lessonCode(a.k.code), session: 'Sess000001', data: { room: room.id, q, first, tries: first ? 1 : 3, right: first } });
+  const room = R18V11.rooms[0], mk = (product, q, first) => ({ type: 'answer', product, version: 'route-18-v1.1-test', class: P.lessonCode(a.k.code), session: 'Sess000001', data: { room: room.id, q, first, tries: first ? 1 : 3, right: first } });
   rx(c.core, p.conn, { t: 'events', seq: 1, batch: [mk('escape18-route-18', room.questions[0], true), mk('escape18-route-18-v11', room.questions[1], true)] });
   const T = c.core.exportClass(a.k.code).teams[0];
   assert.deepEqual(T.qs, { [room.id + '/' + room.questions[0]]: 2 });
@@ -97,9 +98,10 @@ test('relay-core: events of the reserve address count with the product of Route 
   const b = open(c, 'route-18', { proef: true, onderzoek: true, lescode: 'KLSAB' });
   const q = join(c, b.k.code, tid(2));
   rx(c.core, b.t, { t: 'state', state: 'running' });
-  const at = (cls, qid) => ({ type: 'answer', product: 'escape18-route-18', version: 'x', class: cls, session: 'Sess000002', data: { room: room.id, q: qid, first: true, tries: 1, right: true } });
-  rx(c.core, q.conn, { t: 'events', seq: 1, batch: [at('KLSAB', room.questions[0]), at('ZZZZZ', room.questions[1])] });
-  assert.deepEqual(Object.keys(c.core.exportClass(b.k.code).teams[0].qs), [room.id + '/' + room.questions[0]]);
+  const room2 = R18.rooms[0];
+  const at = (cls, qid) => ({ type: 'answer', product: 'escape18-route-18', version: 'x', class: cls, session: 'Sess000002', data: { room: room2.id, q: qid, first: true, tries: 1, right: true } });
+  rx(c.core, q.conn, { t: 'events', seq: 1, batch: [at('KLSAB', room2.questions[0]), at('ZZZZZ', room2.questions[1])] });
+  assert.deepEqual(Object.keys(c.core.exportClass(b.k.code).teams[0].qs), [room2.id + '/' + room2.questions[0]]);
 });
 
 test('tap question: one answer per team from the start, never per team to the teacher, the count from 5 answers, also after the end', () => {
@@ -223,4 +225,18 @@ test('bundle headers: a pilot lesson folder gets exactly the research origins of
   assert.ok(h.includes('/route-18/*\n  Content-Security-Policy: connect-src ' + RESEARCH_CONNECT + "; form-action 'none'"));
   assert.equal(RESEARCH_CONNECT, 'https://script.google.com https://script.googleusercontent.com');
   // the same two origins as the lesson's own CSP on main (the lesson file is not read here; f4.test.mjs checks the bundle)
+});
+
+test('class simulation, 15 teams on Route 18 v1.2 and on the reserve address (v1.1): every room and question counts, storage within budget, wiped after', async () => {
+  const { runClass } = await import('./classsim.mjs');
+  for (const lesson of ['route-18', 'route-18-v11']) {
+    const r = await runClass({ teams: 15, lesson, playMinutes: 25, hibernate: true, proef: true });
+    const T = r.persisted.teams, ids = r.lesson.rooms.map((x) => x.id);
+    assert.equal(T.length, 15, lesson);
+    assert.deepEqual(r.lesson.rooms.map((x) => x.id), lesson === 'route-18' ? ['z1-kiezen', 'z2-beginnen', 'z3-aanmelden', 'z4-kijken'] : ['kaart', 'deadlines', 'eerstejaar', 'volgendestap']);
+    assert.equal(Math.max(...T.map((t) => t.roomsDone.length)), 4, lesson + ': a team reaches the last room');
+    assert.ok(T.every((t) => t.roomsDone.every((x) => ids.indexOf(x) >= 0)), lesson + ': only rooms of this lesson count');
+    assert.ok(r.rows <= 250, lesson + ': rows ' + r.rows);
+    assert.equal(r.wiped, true, lesson);
+  }
 });

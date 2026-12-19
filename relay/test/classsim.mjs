@@ -92,7 +92,7 @@ export async function runClass(opts) {
   const stats = {};
   const host = new ClassHost({ cat: CAT, now: () => clock.t, hibernate: opts.hibernate, timers: false, checkpointMs: opts.checkpointMs, stats });
   const sim = { host, now: () => clock.t, evictions: 0, dirtyEvictions: 0 };
-  const created = await host.run((r) => r.createClass({ code: CODE, lesson: lessonSlug, minutes: playMin, mode: opts.mode || 'wedstrijd' }));
+  const created = await host.run((r) => r.createClass({ code: CODE, lesson: lessonSlug, minutes: playMin, mode: opts.mode || 'wedstrijd', proef: opts.proef === true }));
   if (!created.code) throw new Error('create failed: ' + JSON.stringify(created));
   const teacherLog = [];
   let teacherWs = null;
