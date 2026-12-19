@@ -44,7 +44,8 @@ test('build stamp: docent.pdf, pilot pack and checklist belong to the live lesso
     await page.goto(SITE() + slug + '/');
     const got = await page.evaluate(() => {
       const L = window.E18_LESSON, B = window.E18_BUILD;
-      if (L && B) return { version: B.version, code: L.rooms.map(r => String(r.digit)).join(''), checked: L.checked };
+      // Route 18 v1.2: the cabinet's code follows the planner (kast.order), not the order of play
+      if (L && B) return { version: B.version, code: L.kast && L.kast.order ? L.kast.order.map(id => String(L.rooms.find(r => r.id === id).digit)).join('') : L.rooms.map(r => String(r.digit)).join(''), checked: L.checked };
       const X = window.E18 && window.E18.escaperun;
       return X ? { code: String(X.CODE) } : null;
     });

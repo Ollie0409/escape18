@@ -3,7 +3,8 @@ import { test, expect, SITE, teacherStart, playLesson, lessonData, waitQueueEmpt
 
 const PILOTS = ['route-18', 'verzekerd'];
 const pupilEvents = m => m.backend.events().filter(e => e.type !== 'teacher_start' && e.type !== 'feedback');
-const nQ = L => L.rooms.reduce((s, R) => s + R.questions.length, 0);
+// puzzles a pair plays without bonus (Route 18 v1.2: the bonus puzzles are only offered to pairs ahead of time; playLesson skips them)
+const nQ = L => L.rooms.reduce((s, R) => s + R.questions.filter(Q => !Q.bonus).length, 0);
 
 // The events one pair must leave behind after a full play (start, 2 checks, every answer, every room, lock, end, feedback).
 function expectFullRun(ev, L, code) {
@@ -111,7 +112,8 @@ for (const slug of PILOTS) {
         await p.locator('form[data-form="lock"] button[type="submit"]').click();
         await expect(p.locator('#lockerr')).toBeVisible();
       }
-      for (const R of L.rooms) await expect(p.locator('.esc-found')).toContainText(R.digit);
+      if (L.kast) await expect(p.locator('#app')).toContainText(L.kast.found + ' ' + lockCodeOf(L)); // Route 18 v1.2: the cabinet shows the code
+      else for (const R of L.rooms) await expect(p.locator('.esc-found')).toContainText(R.digit);
       await playLesson(p, L, {});
       await waitQueueEmpty(p);
       const ev = pupilEvents(mock), ans = ev.filter(e => e.type === 'answer');
@@ -138,8 +140,13 @@ for (const slug of PILOTS) {
       await p.goto(t.link);
       const L = await lessonData(p);
       await playLesson(p, L, { stopAt: 'clue' }); // end of room 1
-      await p.locator('#digit').fill(L.rooms[0].digit); await p.locator('form[data-form="clue"] button[type="submit"]').click();
+      if (!L.prologue) { await p.locator('#digit').fill(L.rooms[0].digit); await p.locator('form[data-form="clue"] button[type="submit"]').click(); }
+      else if (await p.locator('[data-act="bonus-skip"]').count()) await p.locator('[data-act="bonus-skip"]').click(); // Route 18 v1.2: a note, maybe a bonus offer
       await p.locator('[data-act="next-room"]').click();
+      if (await p.locator('[data-act="recall"]').count()) { // Route 18 v1.2: Weet je nog? before case 2 (no star, nothing sent)
+        const rq = (await p.locator('#rcq').textContent()).trim(), RR = L.rooms.find(x => x.recall && x.recall.q === rq);
+        await p.locator(`[data-act="recall"][data-v="${RR.recall.correct}"]`).click();
+      }
       await p.locator('[data-act="go-q"]').click();
       const before = (await p.locator('#qp').textContent()).trim();
       p.on('dialog', d => d.accept());
@@ -202,6 +209,7 @@ for (const slug of PILOTS) {
       for (let guard = 0; guard < 200; guard++) {
         if (await p.locator('.esc-take').count()) break;
         if (await p.locator('[data-act="go-q"]').count()) { await p.locator('[data-act="go-q"]').dblclick(); continue; }
+        if (await p.locator('[data-act="recall"]').count()) { await p.locator('[data-act="recall"]').first().dblclick(); continue; } // Route 18 v1.2: Weet je nog?
         if (await p.locator('[data-act="next-q"]').count()) { await p.locator('[data-act="next-q"]').dblclick({ force: true }).catch(() => {}); continue; }
         if (await p.locator('#qp').count()) {
           const { Q } = findQ(L, await p.locator('#qp').textContent(), await p.locator('.esc-hud .esc-h1').textContent());
@@ -257,13 +265,14 @@ for (const slug of PILOTS) {
 test('time is up: the pupil sees a calm notice, the teacher timer stops at 00:00 (fake clock)', async ({ page, context, mock }) => {
   await context.clock.install();
   const t = await teacherStart(page, 'route-18');
-  await page.locator('[data-act="t-dur"][data-v="20"]').click();
+  // Route 18 v1.2 has one timer of 24 minutes (pilotafwijking 4); the link carries it when the teacher chose another time, here by hand
+  await expect(page.locator('.t-dur')).toHaveText(['24 min']);
   await page.locator('#trun').click();
   const p = await context.newPage();
-  await p.goto(t.link.replace(/&tijd=\d+/, '') + '&tijd=20');
+  await p.goto(t.link.replace(/&tijd=\d+/, '') + '&tijd=24');
   const L = await lessonData(p);
   await playLesson(p, L, { stopAt: 'q' });
-  await context.clock.fastForward('20:30');
+  await context.clock.fastForward('24:30');
   await context.clock.runFor(1000);
   await expect(p.locator('#timeup')).toBeVisible();
   await expect(page.locator('#tclock')).toHaveText('00:00');

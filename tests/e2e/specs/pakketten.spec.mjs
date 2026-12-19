@@ -68,7 +68,9 @@ test('blad 07 (privacy for the school) lists what is kept per engine, in the wor
       for (const s of NEW.filter(s => !OLD.includes(s))) expect(list, name + ' (older engine does not send it): ' + s).not.toContain(s);
       expect(list, name).not.toContain('en taal');
     } else {
-      for (const s of NEW) expect(list, name + ': ' + s).toContain(s);
+      // Route 18 v1.2 (factcheck 18 Dec 2026, E1): no room key; per case the seconds, at the cabinet whether it opened
+      for (const s of NEW) expect(list, name + ': ' + s).toContain(name === 'route-18.pdf' && s.includes('kamersleutel') ? 'Per zaak: seconden. Bij de archiefkast: seconden en of hij openging.' : s);
+      if (name === 'route-18.pdf') expect(list, name).not.toContain('kamersleutel');
       expect(list, name).not.toContain("extra's zou willen betalen");
     }
     expect(list, name).not.toContain('Ik ga dit geven');

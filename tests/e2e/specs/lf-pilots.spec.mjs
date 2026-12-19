@@ -61,13 +61,13 @@ for (const slug of ['route-18', 'zorgpremie-achterstand', 'en/verzekerd']) {
     await page.locator('#tstop').click();
     const rooms = page.locator('#tres-body .t-room');
     await expect(rooms).toHaveCount(L.rooms.length, { timeout: 15000 });
-    await expect(rooms.nth(0)).toContainText(en ? 'Fewer than 3 pairs started this room.' : 'Minder dan 3 tweetallen begonnen aan deze kamer.');
+    await expect(rooms.nth(0)).toContainText(en ? 'Fewer than 3 pairs started this room.' : 'Minder dan 3 tweetallen begonnen aan deze ' + (L.prologue ? 'zaak.' : 'kamer.')); // Route 18 v1.2: cases
     await expect(rooms.nth(1)).toContainText(en ? 'Fewer than 3 of 4 pairs finished.' : 'Minder dan 3 van 4 tweetallen klaar.');
     await expect(rooms.nth(2)).toContainText(en ? '3 of 4 pairs finished.' : '3 van 4 tweetallen klaar.');
     await expect(rooms.nth(2)).toContainText(en ? '(fewer than 3 pairs)' : '(minder dan 3 tweetallen)');
     const vs = page.locator('#vsout');
     await expect(vs).toContainText(en ? 'at the end: fewer than 3' : 'aan het eind: minder dan 3');
-    await expect(vs).toContainText(en ? 'At the lock: fewer than 3 pairs.' : 'Bij het slot: minder dan 3 tweetallen.');
+    await expect(vs).toContainText(en ? 'At the lock: fewer than 3 pairs.' : L.prologue ? 'Bij de kast: minder dan 3 tweetallen.' : 'Bij het slot: minder dan 3 tweetallen.'); // Route 18 v1.2: the cabinet
     await expect(vs).toContainText(en ? 'fewer than 3 pairs started' : 'minder dan 3 tweetallen begonnen');
     const txt = (await page.locator('#tres-body').textContent()) + (await vs.textContent());
     expect(txt).not.toMatch(/(^|\D)0 (van|of) \d|null|undefined|NaN/);
@@ -89,7 +89,8 @@ test('class results: the older backend (numbers, also 0, 1 and 2) still shows it
   await expect(rooms.nth(1)).toContainText('Nog geen antwoorden.');
   const vs = page.locator('#vsout');
   await expect(vs).toContainText('aan het eind: 1.');
-  await expect(vs).toContainText('Slot open: 2 van 3 tweetallen bij het slot.');
+  await expect(vs).toContainText(L.prologue ? 'Kast open: 2 van 3 tweetallen bij de kast.' : 'Slot open: 2 van 3 tweetallen bij het slot.'); // Route 18 v1.2: the cabinet
+  if (L.prologue) await expect(vs).toContainText('Zaak 1, ' + L.rooms[0].title + ': 2 van 4 tweetallen klaar.');
   expect(await vs.textContent()).not.toContain('minder dan 3');
 });
 
@@ -126,10 +127,13 @@ test('pilot packs: the letter says "zonder namen en zonder antwoorden per tweeta
     expect(t, f).toContain('Je docent ziet na de les alleen een samenvatting van de hele klas, zonder namen en zonder antwoorden per tweetal.');
     expect(t, f).not.toContain('nooit wat één tweetal antwoordde');
     expect(t, f).toContain('Alleen ik kan alle gegevens zien.'); // unchanged until Olivier decides (audit privacy 11)
-    for (const s of NEW) {
+    for (const s0 of NEW) {
+      // Route 18 v1.2 (factcheck 18 Dec 2026, E1): no room key; per case only the seconds, at the cabinet whether it opened
+      const s = f === 'route-18.pdf' && s0.includes('kamersleutel') ? 'hoeveel seconden een puzzel en een zaak duurden, of de archiefkast openging' : s0;
       if (OLD_ENG.has(f)) expect(t, f + ' (older engine does not send it): ' + s).not.toContain(s);
       else expect(t, f + ': ' + s).toContain(s);
     }
+    if (f === 'route-18.pdf') expect(t, f).not.toContain('kamersleutel');
   }
 });
 
