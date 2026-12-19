@@ -143,6 +143,10 @@ for (const slug of PILOTS) {
       if (!L.prologue) { await p.locator('#digit').fill(L.rooms[0].digit); await p.locator('form[data-form="clue"] button[type="submit"]').click(); }
       else if (await p.locator('[data-act="bonus-skip"]').count()) await p.locator('[data-act="bonus-skip"]').click(); // Route 18 v1.2: a note, maybe a bonus offer
       await p.locator('[data-act="next-room"]').click();
+      if (await p.locator('[data-act="recall"]').count()) { // Route 18 v1.2: Weet je nog? before case 2 (no star, nothing sent)
+        const rq = (await p.locator('#rcq').textContent()).trim(), RR = L.rooms.find(x => x.recall && x.recall.q === rq);
+        await p.locator(`[data-act="recall"][data-v="${RR.recall.correct}"]`).click();
+      }
       await p.locator('[data-act="go-q"]').click();
       const before = (await p.locator('#qp').textContent()).trim();
       p.on('dialog', d => d.accept());
@@ -205,6 +209,7 @@ for (const slug of PILOTS) {
       for (let guard = 0; guard < 200; guard++) {
         if (await p.locator('.esc-take').count()) break;
         if (await p.locator('[data-act="go-q"]').count()) { await p.locator('[data-act="go-q"]').dblclick(); continue; }
+        if (await p.locator('[data-act="recall"]').count()) { await p.locator('[data-act="recall"]').first().dblclick(); continue; } // Route 18 v1.2: Weet je nog?
         if (await p.locator('[data-act="next-q"]').count()) { await p.locator('[data-act="next-q"]').dblclick({ force: true }).catch(() => {}); continue; }
         if (await p.locator('#qp').count()) {
           const { Q } = findQ(L, await p.locator('#qp').textContent(), await p.locator('.esc-hud .esc-h1').textContent());

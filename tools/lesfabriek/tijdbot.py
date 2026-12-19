@@ -33,11 +33,11 @@ TAKE_BONUS = 0.9   # kans dat een tweetal het aanbod aanneemt
 STEPS = {'kaart/havo': 3, 'kaart/vwo': 1, 'kaart/propedeuse': 1.5, 'deadlines/fixus': 1.5, 'deadlines/lina': 3, 'deadlines/laat': 1.5,
          'eerstejaar/bsa': 3, 'eerstejaar/lina1feb': 2.5, 'eerstejaar/ravi': 2, 'volgendestap/soort': 1, 'volgendestap/dag': 3, 'volgendestap/aanmelden': 1.5,
          'z1a-inbox': 5, 'z1b-route': 3, 'z1c-fabels': 3, 'z2a-kaartjes': 6, 'z2b-fenna': 2.5, 'z2c-bsa': 3,
-         'z3a-kalender': 4, 'z3b-lijst': 3.5, 'z3c-sami': 1.5, 'z4a-wensen': 3, 'z4b-meeloop': 4, 'z4c-flyer': 3, 'kast': 2}
+         'z3a-kalender': 4, 'z3b-lijst': 3.5, 'z3c-sami': 1.5, 'z4a-doelen': 4, 'z4b-meeloop': 4, 'z4c-flyer': 3, 'kast': 2}
 WPM = (120, 260)   # grenzen voor de leessnelheid van een tweetal dat samen leest
 # Aanname per puzzel van v1.2: kans op in één keer goed bij een gemiddeld tweetal. Bonus 2c en 3c zijn vragen uit v1.0 (bsa en laat).
 PRIOR = {'z1a-inbox': .45, 'z1b-route': .75, 'z1c-fabels': .6, 'z2a-kaartjes': .4, 'z2b-fenna': .7, 'z2c-bsa': .69,
-         'z3a-kalender': .45, 'z3b-lijst': .6, 'z3c-sami': .86, 'z4a-wensen': .65, 'z4b-meeloop': .55, 'z4c-flyer': .65}
+         'z3a-kalender': .45, 'z3b-lijst': .6, 'z3c-sami': .86, 'z4a-doelen': .6, 'z4b-meeloop': .55, 'z4c-flyer': .65}
 
 
 def nw(*xs):

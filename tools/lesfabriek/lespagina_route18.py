@@ -23,6 +23,8 @@ def rooms_block(L):
            '<p>Na de startcheck lezen de tweetallen een korte proloog: ze nemen het kantoor van de decaan over. Daarna spelen ze vier zaken op één '
            'scherm. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van een jaarplanner. Een tweetal '
            'dat voorligt op de richttijd krijgt per zaak een bonuspuzzel. Antwoorden en de code staan alleen op het docentenscherm en in het docentblad.'
+           + (' Zaak 2, 3 en 4 beginnen met Weet je nog?: één vraag over de vorige zaak, zonder te kijken, zonder ster of straf (alleen als het tweetal niet ver achter ligt).'
+              if any(R.get('recall') for R in L['rooms']) else '')
            + (' Wie de kast opent, doet daarna de eindcheck en speelt dan de eindbaas: snelle vragen tegen de klok, met een nepmail om de tekens van nep '
               'aan te tikken. Elke ster uit de zaken geeft extra tijd. Van de eindbaas wordt niets verstuurd.' if L.get('boss') else '') + '</p>',
            '<ol class="rooms">']

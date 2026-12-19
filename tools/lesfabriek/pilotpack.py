@@ -241,6 +241,8 @@ def sec_lesplan(L):
             scr = scr.replace('Projectiemodus toont per kamer een richttijd. Leerlingenschermen tonen geen klok.',
                               f'Projectiemodus toont een richttijd van {L.guide} minuten per kamer. Leerlingenschermen tonen geen klok'
                               + (', wel hun sterren voor vragen die in één keer goed zijn.' if d.get('accuracy') else '.'))
+        if key == 'Nabespreken' and 'vier stellingen' in p['text']:  # Route 18 v1.2, leren en belang (19 Dec 2026)
+            scr = 'Leerlingenschermen: de vier stellingen onder Praat erover met je buur. Docentenscherm: dezelfde stellingen onder Afsluiten; de antwoorden op het antwoordblad.'
         if 'at' in p:
             skip = r'Stop op' if OPT.get('stop_prefix') else r'(Op|Stop op)'
             pre = '' if re.match(rf'{skip} minuut {p["at"]}\b', p['text']) else f'<b>Stop op minuut {p["at"]}.</b> '
@@ -332,6 +334,7 @@ def sec_checklist(L):
         if key == 'Reserve': continue
         txt = SHORT.get(key, sents(p['text'])[0]).format(n=n, c=' en een controlevraag' if L.nctl else '')
         if key == 'Klassikale start' and 'klasvideo' in p['text']: txt = 'schermen dicht, de klasvideo (of de tekst van de spelleiderskaart). Nog geen datum of regel.'  # Route 18 v1.2, 19 Dec 2026
+        if key == 'Nabespreken' and 'vier stellingen' in p['text']: txt = 'score, dan de vier stellingen van het eindscherm (stemmen met de vingers).'  # Route 18 v1.2, leren en belang, 19 Dec 2026
         label = key if key in SHORT and not OPT.get('title_label') else p['title']
         h += f'<tr><td style="width:19px">{cb}</td><td class="m">{p["from"]} tot {p["to"]}</td><td>{e(label)}: {e(txt)}</td></tr>'
     h += '</table>'

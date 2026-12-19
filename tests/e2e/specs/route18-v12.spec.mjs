@@ -30,12 +30,18 @@ async function axe(p) {
   return p.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] }))
     .violations.map(v => ({ id: v.id, impact: v.impact, where: v.nodes.slice(0, 3).map(n => n.target.join(' ')) })));
 }
+// Weet je nog? (ronde leren en belang, W9): tap the right answer (or a wrong one) of the question on screen.
+async function recallTap(p, L, right = true) {
+  const q = norm(await p.locator('#rcq').textContent()), R = L.rooms.find(x => x.recall && norm(x.recall.q) === q);
+  await p.locator(`[data-act="recall"][data-v="${right ? R.recall.correct : R.recall.options.find(o => o[0] !== R.recall.correct)[0]}"]`).click();
+}
 // Play until the given puzzle (id) is on screen, everything right first time.
 async function toPuzzle(p, L, id, opts = {}) {
   for (let i = 0; i < 80; i++) {
     if (await p.locator('#qp').count() && !(await p.locator('[data-act="next-q"]').count())) { const Q = await qOf(p, L); if (Q.id === id) return Q; await answerQ(p, Q, false); continue; }
     if (await p.locator('[data-act="next-q"]').count()) { await p.locator('[data-act="next-q"]').click(); continue; }
     if (await p.locator('#progo').count()) { await p.locator('#progo').click(); continue; }
+    if (await p.locator('[data-act="recall"]').count()) { await recallTap(p, L); continue; } // Weet je nog? (W9)
     if (await p.locator('[data-act="go-q"]').count()) { await p.locator('[data-act="go-q"]').click(); continue; }
     if (await p.locator('[data-act="bonus-go"]').count()) { await p.locator(opts.bonus ? '[data-act="bonus-go"]' : '[data-act="bonus-skip"]').click(); continue; }
     if (await p.locator('[data-act="next-room"]').count()) { await p.locator('[data-act="next-room"]').click(); continue; }
@@ -263,6 +269,7 @@ test('a case closes with a note (digit, drawing, line) and no input; the room ev
   await expect(p.locator('#bonus')).toHaveCount(0);
   await expect(p.locator('.v12-closed')).toContainText('Dit neem je mee' + L.rooms[0].remember);
   await p.locator('#nextroom').click();
+  await recallTap(p, L); // 6 minutes: within the 2 minutes behind case 1 that Weet je nog? allows
   await expect(p.locator('.esc-hud .esc-h1')).toHaveText('Het archief');
   await expect(p.locator('.esc-swap')).toHaveText('Wissel: nu leest rechts voor en klikt links. Overleg voor je tikt.');
   await waitQueueEmpty(p);
@@ -296,7 +303,7 @@ test('the bonus never lowers the rank: a pair with every standard puzzle right a
 // standard puzzles; the count includes the bonus. Now the top bar and the card name both thresholds once a bonus puzzle is made.
 test('MOET 2: 6 stars in 11 puzzles (4 and a half in the 8 standard ones) is zilver, and no line names 6 as the gold threshold for 11 puzzles', async ({ page, context }) => {
   const { p, L } = await pupil(page, context);
-  const plan = { 'z1a-inbox': 'right', 'z1b-route': 'right', 'z2a-kaartjes': 'right', 'z2b-fenna': 'right', 'z3a-kalender': 'half', 'z3b-lijst': 'hint', 'z4a-wensen': 'hint', 'z4b-meeloop': 'hint',
+  const plan = { 'z1a-inbox': 'right', 'z1b-route': 'right', 'z2a-kaartjes': 'right', 'z2b-fenna': 'right', 'z3a-kalender': 'half', 'z3b-lijst': 'hint', 'z4a-doelen': 'hint', 'z4b-meeloop': 'hint',
     'z1c-fabels': 'right', 'z2c-bsa': 'half', 'z3c-sami': 'hint' }; // std 4 + 0.5 = 4.5; bonus 1 + 0.5 = 1.5; zaak 4: no bonus
   for (let i = 0; i < 120; i++) {
     if (await p.locator('form[data-form="lock"]').count()) break;
@@ -498,9 +505,12 @@ test('beloning: half a star for right at the second try (not after the Hint butt
   if (await p.locator('[data-act="bonus-skip"]').count()) await p.locator('[data-act="bonus-skip"]').click();
   await expect(p.locator('.v12-locks li.just')).toHaveCount(0); // the lock animation plays once
   await p.locator('#nextroom').click();
-  await expect(p.locator('#v12next')).toHaveText('Lezer: rechtsZaak 2 van 4: 2 puzzels, dan gaat slot 2 open.');
+  await expect(p.locator('#v12next')).toHaveText('Lezer: rechtsEerst één vraag over zaak 1. Daarna zaak 2.'); // Weet je nog? first
   await expect(p.locator('.v12-prog i.done')).toHaveCount(1); await expect(p.locator('.v12-prog i.new')).toHaveCount(1);
   await expect(p.locator('.esc-stage.v12-enter')).toHaveCount(1);
+  await recallTap(p, L);
+  await expect(p.locator('#v12next')).toHaveText('Lezer: rechtsZaak 2 van 4: 2 puzzels, dan gaat slot 2 open.');
+  await expect(p.locator('.esc-stage.v12-enter')).toHaveCount(0); // the entry animation played once, with the question
   expect(await p.locator('.esc-slots').textContent()).not.toMatch(/\d/); // never a digit of the code in the bar
 });
 
@@ -698,7 +708,7 @@ test('slow Chromebook (CPU 4x slower): from a tap to the new screen under 100 ms
   const js = n => n.slice(n.indexOf('<script>window.E18_BUILD'), n.lastIndexOf('</script>')), css = n => part(n, '<style>', '</style>');
   const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
   test.info().annotations.push({ type: 'extra gzip bytes', description: `JS ${extraJs}, CSS ${extraCss}` });
-  expect(extraJs).toBeLessThan(25 * 1024);
+  expect(extraJs).toBeLessThan(26.5 * 1024); // 25 kB until 19 Dec 2026; Weet je nog? (ronde leren en belang, A14) adds about 0.9 kB gzip, the tap-to-render limit above is unchanged
   expect(extraCss).toBeLessThan(8 * 1024);
 });
 
@@ -716,4 +726,132 @@ test('fallback in class: the teacher opens the v1.1 reserve on the same computer
   expect(a4).not.toMatch(/minuut 30|timer van 30/i);
   const pages = execFileSync('pdfinfo', [path.join(REPO, 'pilotpakket', 'route-18-spelleiderskaart.pdf')], { encoding: 'utf8' }).match(/Pages:\s+(\d+)/)[1];
   expect(Number(pages)).toBeLessThanOrEqual(2); // one A4, front and back
+});
+
+// ---------- ronde leren en belang (19 Dec 2026; /home/claude/lessen-fun/leren-en-belang-v12.md, W1 tot W11; pilotafwijking 4 en 7) ----------
+// The checks, the event shapes, the lock code and the timer stay as they were (tests above). What changed: no test-wise cue in bonus 1c (W1),
+// the why in the explanations (W3), stopping yourself (W4), the two boss items that looked like C1 and C3 rewritten (W6), case 4 puzzle 1 on
+// purpose instead of words (W7), a worked example (W10), "Weet je nog?" before case 2, 3 and 4 (W9), goal 3 honest (W11), four statements in the
+// debrief (W2) and slip 2.0 (W5). Every new pupil sentence has its source in a `_bron` comment of the lesson data.
+const words = s => norm(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+const grams = (s, n) => { const w = words(s), o = new Set(); for (let i = 0; i + n <= w.length; i++) o.add(w.slice(i, i + n).join(' ')); return o; };
+test('leren en belang, data: no cue words in 1c, boss items no longer like C1 or C3, case 4 puzzle 1 not solvable by copying, stopping yourself, sources', () => {
+  const L = SRC(), R = Object.fromEntries(L.rooms.map(x => [x.id, x])), B = L.boss, item = id => B.items.find(x => x.id === id);
+  // W1: the retry text of 1c names no words to watch for; one true boss statement says "nooit"
+  const c = R['z1-kiezen'].questions.find(q => q.id === 'z1c-fabels');
+  expect(c.retry).not.toMatch(/nooit|alleen|altijd/i);
+  expect(JSON.stringify(L.rooms)).not.toMatch(/Let op woorden/);
+  expect(item('b-home')).toMatchObject({ answer: true }); expect(item('b-home').text).toMatch(/nooit/);
+  // W6: no boss item repeats the key of C1 (vwo also to mbo) or the case of C3 and B3 (year 1, stops before 1 February, rule applies)
+  expect(item('b-vwo')).toBeUndefined();
+  expect(JSON.stringify(B.items)).not.toMatch(/vwo-diploma mag je ook naar het mbo|stopt per 1 (december|november)/);
+  const feb = item('b-feb');
+  expect(feb.buckets.map(b => b[0])).toEqual(['na', 'eerder', 'zelfde']);
+  expect(Object.values(feb.correct).sort()).toEqual(['eerder', 'na', 'zelfde']); // every row is a reason why the rule does not help
+  // W4: stopping yourself, in the chat, the note and the boss; no amount in pupil text
+  const fenna = R['z2-beginnen'].questions.find(q => q.id === 'z2b-fenna');
+  expect(fenna.after.map(m => m[2]).join(' ')).toMatch(/Mijn DUO.*ophaalautomaat.*schuld/);
+  expect(R['z2-beginnen'].remember).toMatch(/Zet zelf je studiefinanciering stop in Mijn DUO, en je reisproduct bij een ophaalautomaat\./);
+  expect(item('b-ov')).toMatchObject({ type: 'tf', answer: false }); expect(item('b-stop')).toMatchObject({ type: 'tf', answer: true });
+  const pupilText = JSON.stringify([L.rooms.map(x => { const y = Object.assign({}, x); delete y.teacherDetail; delete y.teacherNote; delete y._bron; return y; }), B.items.map(x => [x.text, x.prompt, x.fix]), L.debrief, L.slip, L.plan]);
+  expect(pupilText).not.toMatch(/€|euro/);
+  expect(R['z2-beginnen'].teacherDetail).toMatch(/€ 96,09 per halve maand.*€ 192,21 per halve maand/);
+  // W7: case 4 puzzle 1 asks for the purpose; no 3 words in a row of a wish stand in the kieswijzer; wish 3 is still the proefstuderen digit
+  const z4 = R['z4-kijken'], a = z4.questions[0], kw = z4.docs.kieswijzer.lines.map(x => x[1]).join(' ');
+  expect(a.id).toBe('z4a-doelen');
+  const kw3 = grams(kw, 3);
+  for (const [id, x] of a.items) { const said = x.split(':').slice(1).join(':'); for (const g of grams(said, 3)) expect(kw3.has(g), id + ': ' + g).toBe(false); }
+  expect(a.correct).toEqual({ i1: 'open', i2: 'mee', i3: 'proef', i4: 'open' }); expect(z4.digit).toBe('3');
+  // W10: a worked example in which the rule does not hold (not like C3 or B3)
+  expect(R['z2-beginnen'].questions[0].example).toMatch(/^Lotte .*[Dd]us de regel geldt niet\.$/);
+  // W3: the why and the misconceptions of December, named
+  expect(R['z2-beginnen'].questions[0].explain).toMatch(/nieuw studiejaar.*hetzelfde studiejaar.*Waarom deze regel\?/);
+  expect(R['z3-aanmelden'].questions[0].explain).toMatch(/selectie of loting.*Dus niet alles gaat via Studielink tot 1 mei\./);
+  expect(a.explain).toMatch(/Een open dag is dus geen meeloopdag\./);
+  // W9: Weet je nog? before case 2, 3 and 4, never before case 1
+  expect(R['z1-kiezen'].recall).toBeUndefined();
+  for (const id of ['z2-beginnen', 'z3-aanmelden', 'z4-kijken']) { const rc = R[id].recall; expect(rc.options).toHaveLength(3); expect(rc.options.map(o => o[0])).toContain(rc.correct); expect(rc.fix).toBeTruthy(); for (const s of rc.sources) expect(L.sources[s], id + ' ' + s).toBeTruthy(); }
+  expect(L.recallLagSec).toBe(120);
+  // W11: goal 3 promises what everyone practises
+  expect(L.teacher.goal).toMatch(/weet wat een negatief bindend studieadvies \(bsa\) betekent/);
+  // sources: every new sentence has a comment with a quote; the DUO pages read on 19 December 2026
+  for (const R0 of L.rooms) expect(R0._bron, R0.id).toBeTruthy();
+  for (const id of ['b-prop', 'b-feb', 'b-home', 'b-ov', 'b-stop']) expect(item(id)._bron, id).toMatch(/gelezen 19 december 2026\): "/);
+  for (const k of ['duoStoppen', 'duoReisproduct']) expect(L.sources[k]).toMatchObject({ checked: '2026-12-19' });
+  expect(L.sources.duoReisproduct.url).toBe('https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp');
+  // W2 and W5: four statements to vote on (all four false, answers for the teacher), slip 2.0 with a date, a buddy and the why
+  expect(L.debrief.filter(x => /^Stelling \d\. /.test(x))).toHaveLength(4);
+  expect(L.teacher.plan.find(p => p.title === 'Nabespreken').text).toMatch(/vier stellingen.*Alle vier kloppen niet/);
+  expect(L.teacher.answers.rows.at(-1)[2]).toMatch(/^Alle vier kloppen niet\. 1: .* 2: .* 3: .* 4: /);
+  expect(L.teacher.plan.find(p => p.title === 'Mijn volgende stap').text).toContain('Hand op als je stap een datum heeft.');
+  expect(L.slip.fields.map(f => f.label)).toEqual(['Mijn jaar (omcirkel):', 'Mijn stap (omcirkel):', 'Bij welke opleiding en school:', 'Datum:', 'Mijn eigen aanmelddatum, in mijn examenjaar:', 'Wie vraagt wanneer of het gelukt is?', 'Voor wie is dit belangrijk, en waarom?']);
+  const s = tpl('route-18.html.tpl'), i0 = s.indexOf('/* Plan slip ("Mijn volgende stap")'), i1 = s.indexOf("})(typeof window !== 'undefined' ? window : globalThis);", i0);
+  const g = {}; new Function('globalThis', s.slice(i0, i1) + '})(globalThis);')(g); expect(g.E18Slip.perPage(L.slip)).toBe(2); // two slips on one A4, as before
+  const afw = fs.readFileSync(path.join(REPO, 'docs', 'pilot-afwijkingen.md'), 'utf8');
+  expect(afw).toMatch(/## 7\. /); expect(afw).toMatch(/stap met (een )?datum/i);
+});
+
+test('Weet je nog? before case 2: no documents or rules in view, no star and nothing sent; the answer and the why, then the case; kept on reload; skipped for a pair far behind', async ({ page, context, mock }) => {
+  const { t, p, L } = await pupil(page, context, { skew: true });
+  await toPuzzle(p, L, 'z1b-route'); await answerQ(p, await qOf(p, L), false); await p.locator('[data-act="next-q"]').click();
+  if (await p.locator('[data-act="bonus-skip"]').count()) await p.locator('[data-act="bonus-skip"]').click();
+  const stars = await p.locator('#hudstars .r18-hn').textContent();
+  await waitQueueEmpty(p); const n0 = mock.backend.events().filter(e => e.cls === t.code).length;
+  await p.locator('#nextroom').click();
+  const rc = L.rooms[1].recall;
+  await expect(p.locator('#rt')).toHaveText('Weet je nog?'); await expect(p.locator('#rt')).toBeFocused();
+  await expect(p.locator('#rcq')).toHaveText(rc.q);
+  await expect(p.locator('[data-act="recall"]')).toHaveCount(3);
+  await expect(p.locator('[data-act="go-q"]')).toHaveCount(0);
+  await expect(p.locator('.esc-docs, .esc-rules-box')).toHaveCount(0);
+  await expect(p.locator('#v12next')).toContainText('Eerst één vraag over zaak 1. Daarna zaak 2.');
+  // a reload asks it again (the question is part of the saved escape state, nothing else)
+  await p.reload(); await p.locator('#resumego').click();
+  await expect(p.locator('#rcq')).toHaveText(rc.q);
+  // wrong, with the keyboard: the right answer and the why, focus on it, then the case as usual
+  const wrong = rc.options.find(o => o[0] !== rc.correct);
+  const btn = p.locator(`[data-act="recall"][data-v="${wrong[0]}"]`); await btn.focus(); await p.keyboard.press('Enter');
+  await expect(p.locator('#rcfb')).toBeFocused();
+  await expect(p.locator('#rcfb')).toContainText('Niet helemaal. Het goede antwoord: ' + rc.options.find(o => o[0] === rc.correct)[1] + '.');
+  await expect(p.locator('#rcfb')).toContainText(rc.fix);
+  await expect(p.locator('#rt')).toHaveText(L.rooms[1].title);
+  await expect(p.locator('#hudstars .r18-hn')).toHaveText(stars);
+  await p.locator('[data-act="go-q"]').click(); await expect(p.locator('#qp')).toHaveText(L.rooms[1].questions[0].prompt);
+  await expect(p.locator('#qex')).toHaveText('Voorbeeld, al uitgewerkt: ' + L.rooms[1].questions[0].example); // W10, in its own box under the task
+  await waitQueueEmpty(p);
+  const ev = mock.backend.events().filter(e => e.cls === t.code).slice(n0);
+  expect(ev.filter(e => e.type !== 'room')).toEqual([]); // at most the room event of case 1: Weet je nog? sends nothing
+  expect(JSON.stringify(ev)).not.toMatch(/recall|rcq/);
+  // right answer before case 3; then a pair far behind the guide time gets no question before case 4
+  await toPuzzle(p, L, 'z2b-fenna'); await answerQ(p, await qOf(p, L), false); await p.locator('[data-act="next-q"]').click();
+  if (await p.locator('[data-act="bonus-skip"]').count()) await p.locator('[data-act="bonus-skip"]').click();
+  await p.locator('#nextroom').click();
+  await p.locator(`[data-act="recall"][data-v="${L.rooms[2].recall.correct}"]`).click();
+  await expect(p.locator('#rcfb.ok')).toContainText('Goed onthouden!');
+  await toPuzzle(p, L, 'z3b-lijst');
+  await p.evaluate(() => { window.__skew += 16 * 60000; }); // far behind: case 3 should be done at 13 minutes, the question needs at most 15
+  await answerQ(p, await qOf(p, L), false); await p.locator('[data-act="next-q"]').click(); await p.locator('#nextroom').click();
+  await expect(p.locator('[data-act="recall"]')).toHaveCount(0);
+  await expect(p.locator('#rt')).toHaveText(L.rooms[3].title);
+  await expect(p.locator('#rcfb')).toHaveCount(0);
+});
+
+test.describe('Weet je nog? on small screens and with axe', () => {
+  test.use({ bypassCSP: true });
+  test('360 px and 200 % zoom without sideways scroll, buttons 44 px; axe light and dark on the question and the answer', async ({ page, context }) => {
+    const t = await teacherStart(page, 'route-18');
+    for (const [vp, scheme] of [[{ width: 360, height: 740 }, 'light'], [{ width: 683, height: 384 }, 'dark']]) {
+      const p = await context.newPage(); await p.setViewportSize(vp); await p.emulateMedia({ colorScheme: scheme }); await p.goto(t.link); const L = await lessonData(p);
+      await toPuzzle(p, L, 'z1b-route'); await answerQ(p, await qOf(p, L), false); await p.locator('[data-act="next-q"]').click();
+      if (await p.locator('[data-act="bonus-skip"]').count()) await p.locator('[data-act="bonus-skip"]').click();
+      await p.locator('#nextroom').click(); await expect(p.locator('#rcq')).toBeVisible();
+      const check = async name => {
+        expect(await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), name).toBeLessThanOrEqual(0);
+        expect(await p.evaluate(() => [...document.querySelectorAll('#app button:not(.sr)')].filter(e => e.getClientRects().length && e.getBoundingClientRect().height < 44).map(e => e.dataset.act)), name).toEqual([]);
+        expect(await axe(p), name + ' ' + scheme).toEqual([]); };
+      await check('question ' + vp.width);
+      await p.locator('[data-act="recall"]').first().click(); await check('answer ' + vp.width);
+      await p.close();
+    }
+  });
 });

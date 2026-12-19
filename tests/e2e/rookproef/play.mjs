@@ -40,6 +40,7 @@ export async function playLesson(page, L, opts = {}) {
       if ($('#pskip')) return 'stop';
       if ($('form[data-form="lock"]')) return 'lock';
       if ($('#progo')) return 'pro';
+      if ($('[data-act="recall"]')) return 'recall'; // Route 18 v1.2 Weet je nog? (19 Dec 2026): one question before case 2, 3 and 4
       if ($('[data-act="go-q"]')) return 'intro';
       if ($('#qp')) return 'q';
       if ($('#ct')) return 'clue';
@@ -62,6 +63,12 @@ export async function playLesson(page, L, opts = {}) {
       await page.locator('form[data-form="check"] button[type="submit"]').click();
     } else if (view === 'pro') {
       await page.locator('#progo').click();
+    } else if (view === 'recall') { // no star, no penalty, nothing sent: opts.recallWrong taps a wrong option
+      const rc = await page.locator('#rcq').textContent();
+      const hit = L.rooms.find(x => x.recall && x.recall.q === rc.trim());
+      if (!hit) throw new Error('recall question not in lesson data: ' + rc);
+      const v = opts.recallWrong ? hit.recall.options.find(o => o[0] !== hit.recall.correct)[0] : hit.recall.correct;
+      await page.locator(`[data-act="recall"][data-v="${v}"]`).click();
     } else if (view === 'intro') {
       await page.locator('[data-act="go-q"]').click();
     } else if (view === 'q') {
