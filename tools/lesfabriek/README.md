@@ -32,6 +32,7 @@ spec `tests/e2e/specs/lesfabriek.spec.mjs` runs it too.
 | `eerste_maand_pakket_2026_12_07.py` | One-off (7 Dec 2026): same pack, blad 07 (privacy) with the fields this engine sends, and the header "bladzijde n van N" redrawn with the real number of pages. |
 | `linkcheck.py` | Static link check of the site (runtime links are covered by the e2e link specs). |
 | `checkoverlap.py` | No lesson on the test (Route 18 v1.2, pilotafwijking 4): per check question, no pupil text in the lesson takes over 5 or more words of the question or its options, plus a fixed list of phrases from the review. Step 5 of `make.py check`. |
+| `lespagina_route18.py` | The blocks "Wat leerlingen doen, zaak voor zaak" and "Wat u nodig hebt" of `les/route-18.html` from the lesson data of Route 18 v1.2 (review 18 Dec 2026); `--check` compares. `route18-v12.spec.mjs` runs the check. |
 | `tijdbot.py` | Time model for Route 18: calibrated on the real v1.0 times (`--data` the events csv, kept outside the repository), then a simulation of v1.2 per case, with the bonus offer and the rank. A model, not a measurement. |
 | `../csp.py` | CSP check; `--write` sets the hashes of a page (or adds a default policy to a page without one). |
 

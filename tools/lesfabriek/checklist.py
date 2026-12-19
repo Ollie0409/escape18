@@ -90,6 +90,8 @@ def build(slug, short_care=0):
             m = f'{p["from"]} tot {p["to"]}'; cls = ''
             if p['title'] in G:
                 g, keys = G[p['title']]
+                if p['title'] == 'Klassikale start' and 'klasvideo' in p['text']:  # Route 18 v1.2 (19 Dec 2026): the klasvideo, not open questions
+                    g, keys = 'Apparaten aan, daarna schermen even dicht. Speel de klasvideo, of lees de tekst van de spelleiderskaart voor.', ('Noem nog geen', 'Loopt het inloggen', 'Sla deze')
                 txt = g + ' ' + (pick(p['text'], *keys) if keys else '')
                 if p['title'] == 'Uitleg en inloggen': txt = txt.replace('Zeg: de verhalen', 'Zeg: de verhalen')
             else: txt = p['text']

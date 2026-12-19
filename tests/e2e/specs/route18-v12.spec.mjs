@@ -163,7 +163,7 @@ test('sort: right first time gives a star; wrong shows "x van n goed", the conse
   await expect(p.locator('#fb .v12-resl li')).toHaveCount(6);
   await expect(p.locator('#fb .v12-resl li.no')).toHaveCount(1);
   await expect(p.locator('#fb .v12-resl li.no')).toContainText('Ravi: Fysiotherapie');
-  await expect(p.locator('#fb .v12-resl li.no')).toContainText('Hoort bij: Mag meteen beginnen');
+  await expect(p.locator('#fb .v12-resl li.no')).toContainText('Hoort bij: Juiste diploma');
   await expect(p.locator('#hudstars .r18-hn')).toHaveText('0');
   // the next one right first time: a star
   await p.locator('[data-act="next-q"]').click();
@@ -263,7 +263,7 @@ test('a case closes with a note (digit, drawing, line) and no input; the room ev
   await expect(p.locator('.v12-closed')).toContainText('Dit neem je mee' + L.rooms[0].remember);
   await p.locator('#nextroom').click();
   await expect(p.locator('.esc-hud .esc-h1')).toHaveText('Het archief');
-  await expect(p.locator('.esc-swap')).toHaveText('Wissel: wie las, klikt nu.');
+  await expect(p.locator('.esc-swap')).toHaveText('Wissel: nu leest rechts voor en klikt links. Overleg voor je tikt.');
   await waitQueueEmpty(p);
   const room = mock.backend.events().filter(e => e.cls === t.code && e.type === 'room');
   expect(room).toHaveLength(1);
@@ -271,7 +271,7 @@ test('a case closes with a note (digit, drawing, line) and no input; the room ev
   expect(room[0].data.room).toBe('z1-kiezen');
 });
 
-test('the bonus never lowers the rank: a pair with every standard puzzle right and every bonus wrong is still goud', async ({ page, context }) => {
+test('the bonus never lowers the rank: a pair with every standard puzzle right and every bonus right only at the second try is still goud (a half star per bonus)', async ({ page, context }) => {
   const { p, L } = await pupil(page, context);
   for (const R of L.rooms) for (const Q of R.questions) {
     const got = await toPuzzle(p, L, Q.id, { bonus: true });
@@ -280,9 +280,14 @@ test('the bonus never lowers the rank: a pair with every standard puzzle right a
   }
   await playLesson(p, L, { stopAt: 'open' });
   await expect(p.locator('#rankname')).toContainText('Goud');
-  await expect(p.locator('#rankline')).toContainText('8 sterren in 12 puzzels');
+  await expect(p.locator('#rankline')).toContainText('10 sterren in 12 puzzels');
+  await expect(p.locator('.esc-rank-stars i.half')).toHaveCount(4);
   await expect(p.locator('#rankcard')).toContainText('Goud vanaf 6 sterren, zilver vanaf 4. Een bonuspuzzel kan de rang alleen hoger maken.');
   await expect(p.locator('#rankcard')).not.toContainText('4379');
+  // the score at the kast, ready for a later round after the kast: in the page, never sent
+  const sc = await p.evaluate(() => window.E18_ROUTE_SCORE);
+  expect(sc).toMatchObject({ pts: 10, made: 12, first: 8, half: 4, rank: 'goud' });
+  expect(sc.leftSec).toBeGreaterThan(0); expect(await p.evaluate(() => Object.isFrozen(window.E18_ROUTE_SCORE))).toBe(true);
 });
 
 test('the cabinet: the order of play gets its own tip, another code the planner tip, after 3 wrong codes the code shows; 4379 opens', async ({ page, context, mock }) => {
@@ -324,7 +329,7 @@ test('reload in the middle of a sort puzzle keeps the choices; a v1.1 run in the
   await expect(p.locator('#resume')).toHaveCount(0);
 });
 
-test('prologue and start line: the start line above the start check (the checks unchanged), the prologue with waartoe, roles and game', async ({ page, context }) => {
+test('prologue and start line: the start line above the start check (the checks unchanged), a short prologue (story and waartoe), the roles on case 1', async ({ page, context }) => {
   const { p, L } = await pupil(page, context);
   await p.locator('form[data-form="start"] button[type="submit"]').click();
   await expect(p.locator('#startline')).toHaveText(L.startLine);
@@ -334,11 +339,137 @@ test('prologue and start line: the start line above the start check (the checks 
   await playLesson(p, L, { stopAt: 'pro' });
   await expect(p.locator('#proh')).toBeFocused();
   await expect(p.locator('#proh')).toHaveText('Het kantoor van de decaan');
-  await expect(p.locator('.v12-pro dt')).toHaveText(['Waartoe', 'Rollen', 'Spel']);
+  await expect(p.locator('.v12-pro dt')).toHaveText(['Waartoe']); // review 18 Dec 2026: the roles are on case 1 and the game rules on the start screen
   await expect(p.locator('#progo')).toHaveText('Open zaak 1');
   await p.locator('#progo').click();
-  await expect(p.locator('.esc-swap')).toHaveText('Lezer: wie links zit, leest zacht voor. Klikker: wie rechts zit, tikt pas als jullie het eens zijn.');
+  await expect(p.locator('.esc-swap')).toHaveText('Lezer (links) leest zacht voor. Klikker (rechts) tikt als jullie het eens zijn.');
   await expect(p.locator('.esc-hud .esc-kicker')).toContainText('Zaak 1 van 4');
+});
+
+// ---------- review of 18 Dec 2026: layout, help when stuck, public texts ----------
+test('Chromebook 1366 x 768: in the sort puzzles of case 1 and 3 the rules head the document column, on the first screen, and Controleer is within one and a half screens; on a phone the rules come right before the answers (review MOET 1)', async ({ page, context }) => {
+  const t = await teacherStart(page, 'route-18');
+  for (const vp of [{ width: 1366, height: 768 }, { width: 360, height: 740 }]) {
+    const p = await context.newPage(); await p.setViewportSize(vp); await p.goto(t.link); const L = await lessonData(p);
+    for (const id of ['z1a-inbox', 'z3a-kalender']) {
+      await toPuzzle(p, L, id);
+      const m = await p.evaluate(() => { const y = e => e.getBoundingClientRect().top + scrollY, b = e => e.getBoundingClientRect().bottom + scrollY;
+        const rules = document.querySelector('.esc-qv .esc-rules-box'), sort = document.querySelector('.v12-sort'), go = document.querySelector('[data-act="sort-ok"]');
+        return { n: document.querySelectorAll('.esc-qv .esc-rules-box').length, inDocs: !!rules.closest('.esc-docs'), firstInDocs: !!rules.closest('.esc-docs') && rules.closest('.esc-docs').firstElementChild === rules,
+          beforeSort: !!(rules.compareDocumentPosition(sort) & Node.DOCUMENT_POSITION_FOLLOWING), rulesTop: y(rules), rulesBottom: b(rules), sortTop: y(sort), goTop: y(go), goBottom: b(go),
+          rows: getComputedStyle(document.querySelector('.v12-item')).display }; });
+      expect(m.n, id).toBe(1);
+      expect(m.rulesTop, id).toBeLessThan(m.goTop);
+      if (vp.width === 1366) {
+        expect(m.firstInDocs, id).toBe(true);
+        expect(m.rulesBottom, id).toBeLessThanOrEqual(768);
+        expect(m.goBottom, id).toBeLessThanOrEqual(1.5 * 768);
+        expect(m.rows, id).toBe('grid'); // name and buckets on one row
+      } else {
+        expect(m.inDocs, id).toBe(false);
+        expect(m.beforeSort, id).toBe(true);
+        expect(m.rulesBottom, id).toBeLessThanOrEqual(m.sortTop);
+      }
+    }
+    await p.close();
+  }
+});
+
+test('help when stuck: after one wrong answer "Toon wat nog niet klopt" marks only the rows of the first answer that were wrong (sort) or the wrong and found taps (spot); it counts as a hint; sources behind one tap, the list per row only after an error', async ({ page, context, mock }) => {
+  const { t, p, L } = await pupil(page, context);
+  let Q = await toPuzzle(p, L, 'z1a-inbox');
+  await answerQ(p, Q, true);
+  const btn = p.locator('#nudge [data-act="show-line"]');
+  await expect(btn).toHaveText('Toon wat nog niet klopt');
+  await expect(p.locator('#nudge')).toContainText('Telt als hint: geen halve ster.');
+  await expect(p.locator('.v12-sort .v12-item.no')).toHaveCount(0);
+  await btn.click();
+  await expect(p.locator('.v12-sort .v12-item.no')).toHaveCount(1);
+  await expect(p.locator('#si-i1')).toHaveClass(/\bno\b/);
+  await expect(p.locator('#si-i1 legend')).toContainText('Klopt nog niet');
+  // the marks follow the first answer, not the current choice
+  await readOk(p);
+  await p.locator('input[data-sort="i1"][value="ja"]').check();
+  await expect(p.locator('#si-i1')).toHaveClass(/\bno\b/);
+  await p.locator('[data-act="sort-ok"]').click();
+  await expect(p.locator('#fb .v12-resl li')).toHaveCount(6); // after an error: the list per row
+  await expect(p.locator('#stargot')).toHaveCount(0); // the help counts as a hint: no half star
+  await expect(p.locator('#fb details.v12-src')).toHaveCount(1);
+  await expect(p.locator('#fb details.v12-src')).not.toHaveAttribute('open', '');
+  await expect(p.locator('#fb summary')).toHaveText(/^Bronnen \(\d+\)$/);
+  // right first time: no list per row, the sources still one tap away
+  await p.locator('[data-act="next-q"]').click(); Q = await qOf(p, L); await answerQ(p, Q, false);
+  Q = await toPuzzle(p, L, 'z2a-kaartjes'); await answerQ(p, Q, false);
+  await expect(p.locator('#fb .v12-resl')).toHaveCount(0);
+  await expect(p.locator('#fb details.v12-src')).toHaveCount(1);
+  // spot: one found error and one tap that is no error
+  Q = await toPuzzle(p, L, 'z3b-lijst');
+  await p.locator('[data-act="spot"][data-v="t2"]').click(); await p.locator('[data-act="spot"][data-v="t3"]').click(); await p.locator('[data-act="spot-ok"]').click();
+  await p.locator('#nudge [data-act="show-line"]').click();
+  await expect(p.locator('#sl-t3')).toHaveClass(/\bno\b/); await expect(p.locator('#sl-t3')).toContainText('Geen fout');
+  await expect(p.locator('#sl-t2')).toHaveClass(/\bok\b/); await expect(p.locator('#sl-t2')).toContainText('Fout gevonden');
+  await expect(p.locator('#sl-t5')).not.toHaveClass(/\b(no|ok)\b/);
+  await waitQueueEmpty(p);
+  const a = mock.backend.events().filter(e => e.cls === t.code && e.type === 'answer' && e.data.q === 'z1a-inbox')[0];
+  expect(a.data).toMatchObject({ first: false, tries: 2, hint: true, right: true });
+});
+
+test('public texts follow v1.2: les/route-18.html from the lesson data; the privacy sentence on four places; bsa on the standard route; the factcheck wording', () => {
+  execFileSync('python3', [path.join(LF, 'lespagina_route18.py'), '--check'], { encoding: 'utf8' });
+  const les = fs.readFileSync(path.join(REPO, 'les', 'route-18.html'), 'utf8'), src = SRC();
+  for (const R of src.rooms) expect(les).toContain('<h3>' + R.title + '</h3>');
+  expect(les).toContain('zaak voor zaak');
+  expect(les).not.toMatch(/Kamer \d|kamer voor kamer|het slot/);
+  for (const f of ['privacy.html', 'ict-en-privacy.html']) expect(fs.readFileSync(path.join(REPO, f), 'utf8'), f).toContain('een lijstje korte codes');
+  for (const f of ['privacy.html', 'en/privacy.html']) expect(fs.readFileSync(path.join(REPO, f), 'utf8'), f).toContain('a short list of codes');
+  expect(tpl('route-18.html.tpl')).toContain('een lijstje korte codes. Bij sorteren is dat per regel het gekozen vak, bij fouten aantikken de aangetikte regels. Er staat nooit getypte tekst in.');
+  expect(tpl('route-18.html.tpl')).toContain('a short list of codes');
+  const R = Object.fromEntries(src.rooms.map(x => [x.id, x])), txt = JSON.stringify(src.rooms);
+  expect(R['z2-beginnen'].remember).toMatch(/Bsa: na jaar 1 hoor je of je door mag\. Negatief\? Een andere opleiding mag meestal wel\./);
+  expect(txt).not.toContain('basisbeurs een gift');
+  expect(txt).toContain('prestatiebeurs van dat jaar een gift');
+  expect(txt).toContain('Studiejaar op hbo en universiteit');
+  expect(R['z3-aanmelden'].rules.lines.find(l => l[0] === 'r4')[1]).toContain('meestal geen recht meer op toelating');
+  expect(R['z1-kiezen'].questions[0].buckets.map(b => b[1])).toEqual(['Juiste diploma', 'Eerst een omweg']);
+  expect(R['z4-kijken'].docs.hbo.facts.some(f => f[1] === 'Open dag' && f[2] === 'zaterdag 13 februari 2027')).toBe(true);
+  expect(JSON.stringify(src)).not.toMatch(/mist geen plek/);
+  expect(src.bonusLeadSec).toBe(90);
+});
+
+test('beloning: half a star for right at the second try (not after the Hint button or the help button); the cabinet locks open one by one; a line says where the pair is and what comes next; the reader swaps per case', async ({ page, context }) => {
+  const { p, L } = await pupil(page, context);
+  await playLesson(p, L, { stopAt: 'pro' });
+  await expect(p.locator('.v12-pro')).toContainText('Jullie doel: open haar archiefkast voordat de klastimer op 00:00 staat.');
+  await p.locator('#progo').click();
+  await expect(p.locator('#v12next')).toHaveText('Lezer: linksZaak 1 van 4: 2 puzzels, dan gaat slot 1 open.');
+  await expect(p.locator('.v12-locks li')).toHaveCount(4); await expect(p.locator('.v12-locks li.set')).toHaveCount(0);
+  await expect(p.locator('.v12-slotn')).toHaveText('0 van 4 open');
+  await p.locator('[data-act="go-q"]').click();
+  let Q = await qOf(p, L);
+  await expect(p.locator('#v12next')).toContainText('Puzzel 1 van 2. Daarna nog 1, dan slot 1.');
+  await answerQ(p, Q, true); await readOk(p); await answerQ(p, Q, false);
+  await expect(p.locator('#stargot.half')).toContainText('Een halve ster erbij!');
+  await expect(p.locator('#hudstars .r18-hn')).toHaveText('½');
+  await expect(p.locator('#hudstars .sr')).toHaveText('Sterren: een halve. Goud vanaf 6 sterren.');
+  await expect(p.locator('#v12next')).toContainText('Goed zo. Nog 1 puzzel, dan gaat slot 1 open.');
+  await p.locator('[data-act="next-q"]').click(); Q = await qOf(p, L);
+  // the Hint button before the answer: no half star at the second try
+  await p.locator('[data-act="hint"]').click(); await answerQ(p, Q, true); await readOk(p); await answerQ(p, Q, false);
+  await expect(p.locator('#stargot')).toHaveCount(0);
+  await expect(p.locator('#hudstars .r18-hn')).toHaveText('½');
+  await expect(p.locator('#v12next')).toContainText('Klaar! Tik op Zaak sluiten: slot 1 gaat open.');
+  await p.locator('[data-act="next-q"]').click();
+  await expect(p.locator('.v12-locks li.set')).toHaveCount(1); await expect(p.locator('.v12-locks li.just')).toHaveCount(1);
+  await expect(p.locator('.v12-slotn')).toHaveText('1 van 4 open');
+  await expect(p.locator('#briefje')).toHaveClass(/stamp/);
+  await expect(p.locator('#v12next')).toHaveText('Slot 1 van 4 is open. Volgende: zaak 2, ' + L.rooms[1].title + '.');
+  if (await p.locator('[data-act="bonus-skip"]').count()) await p.locator('[data-act="bonus-skip"]').click();
+  await expect(p.locator('.v12-locks li.just')).toHaveCount(0); // the lock animation plays once
+  await p.locator('#nextroom').click();
+  await expect(p.locator('#v12next')).toHaveText('Lezer: rechtsZaak 2 van 4: 2 puzzels, dan gaat slot 2 open.');
+  await expect(p.locator('.v12-prog i.done')).toHaveCount(1); await expect(p.locator('.v12-prog i.new')).toHaveCount(1);
+  await expect(p.locator('.esc-stage.v12-enter')).toHaveCount(1);
+  expect(await p.locator('.esc-slots').textContent()).not.toMatch(/\d/); // never a digit of the code in the bar
 });
 
 // ---------- teacher ----------
@@ -352,8 +483,8 @@ test('teacher: one timer of 24 minutes; the board shows the guide time per case;
   await expect(page.locator('details[data-pb="stuck"]')).toContainText('Sorteren: laat de lezer per regel hardop zeggen welk vak het wordt en waarom.');
   await expect(page.locator('details[data-pb="stuck"]')).toContainText('Fouten aantikken: het aantal fouten staat in de opdracht.');
   const sheet = await page.locator('.sheet').textContent();
-  expect(sheet).toContain('Code van het slot: 4379');
-  expect(sheet).toContain('Meteen: Ravi Fysiotherapie');
+  expect(sheet).toContain('Code van de archiefkast: 4379');
+  expect(sheet).toContain('Juiste diploma: Ravi Fysiotherapie');
   expect(sheet).toContain('Fout: regel 2 (Software developer: bij de school zelf, uiterlijk 1 april)');
   const paper = await page.locator('.paper').textContent();
   for (const R of (await lessonData(page)).rooms) for (const Q of R.questions) expect(paper, Q.id).toContain(Q.prompt);
@@ -363,7 +494,7 @@ test('teacher: one timer of 24 minutes; the board shows the guide time per case;
   expect(paper).not.toContain('4379');
   const key = await page.locator('.paper-key').textContent();
   expect(key).toContain('4379');
-  expect(key).toContain('Meteen: Ravi Fysiotherapie, Ravi Sport en bewegen');
+  expect(key).toContain('Juiste diploma: Ravi Fysiotherapie, Ravi Sport en bewegen');
   expect(key).toContain('Fout: bericht 2 (havo en dan de uni kan nooit)');
   expect(key).not.toContain('[object');
   await page.locator('#tproj').click();

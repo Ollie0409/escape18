@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-2Qh0YU++W3SIlvcQAb+wuBYBZYI7hVApxlFNtGRmK14=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-Jxkczx9+PY2X7yatQS0vIZn5m05D/X5dY80zSbUW67U=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -816,6 +816,31 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .v12-kal .opt>span{display:block;padding:0 8px}.v12-kal .opt::before{content:"";display:block;height:8px;background:var(--stop)}
 .v12-kal .opt input{align-self:center}
 .v12-cards .v12-item legend{font-weight:600}.v12-cards .v12-item legend b{display:inline-block;min-width:1.6em;margin-right:4px;padding:1px 6px;border-radius:7px;background:var(--ink);color:var(--panel);text-align:center}
+/* Review 18 Dec 2026 (MOET 1): from 861 px a sort puzzle with short rows (v12-rows: every row 40 characters or less) puts each row on one line, the
+   name left and the buckets right, so six rows, the rules above them and Controleer fit on a Chromebook screen. The fieldset is a grid; its legend is
+   floated, so it is an ordinary grid item and not drawn in the border. Long rows (cards, wishes) keep the stacked layout, a little tighter. */
+@media (min-width:861px){.v12-rows{gap:5px}.v12-rows .v12-item{display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr);align-items:center;column-gap:10px;padding:3px 8px 3px 12px}
+.v12-rows .v12-item legend{float:left;width:auto;padding:4px 0;hyphens:auto;overflow-wrap:anywhere}.v12-rows.v12-kal .v12-item{grid-template-columns:minmax(0,28%) minmax(0,1fr)}.v12-rows .v12-item .opts{clear:none;gap:6px}.v12-rows .v12-item .opt{flex:1 1 4em;min-height:44px;gap:6px;padding:4px 6px;font-size:16px}
+.v12-rows.v12-kal .opt{flex-direction:row;align-items:center;gap:6px;padding:2px 8px;border-top:5px solid var(--stop)}.v12-rows.v12-kal .opt::before{display:none}.v12-rows.v12-kal .opt>span{padding:0;white-space:nowrap;font-size:15px}.v12-sort:not(.v12-rows) .v12-item{padding:6px 12px 8px}.v12-sort:not(.v12-rows) .v12-item .opt{min-height:44px;padding:6px 12px}}
+.v12-locks li{min-width:34px;padding:0 4px}.v12-locks svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.v12-locks li.set svg rect{fill:currentColor;fill-opacity:.18}.v12-lockbox{display:flex;flex-direction:column;align-items:center;gap:2px}.v12-slotn{font:600 12px/1.2 var(--body);white-space:nowrap;opacity:.85}
+.v12-locks li.just{animation:r18bump .45s .1s cubic-bezier(.3,1.6,.5,1) both}.v12-locks li.just .sh{transform-origin:16px 10.5px;animation:v12shackle .5s .15s ease-out both}
+@keyframes v12shackle{from{transform:translateY(0) rotate(0)}to{transform:translateY(-3px) rotate(28deg)}}
+.v12-next{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:-4px 0 0;padding:6px 12px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);font-weight:600}
+.v12-role{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--teal-soft);font-size:14px}
+.v12-prog{display:flex;gap:5px;margin:2px 0 0;max-width:280px}.v12-prog i{flex:1;height:8px;border-radius:9px;background:var(--line)}.v12-prog i.done{background:var(--sun)}.v12-prog i.new{transform-origin:left;animation:v12fill .55s .1s ease-out both}
+@keyframes v12fill{from{transform:scaleX(0)}}
+.v12-enter{animation:v12in .28s ease-out both}@keyframes v12in{from{transform:translateY(12px)}}
+.v12-note.stamp{animation:v12stamp .45s cubic-bezier(.2,1.5,.4,1) both}@keyframes v12stamp{from{transform:scale(1.3) rotate(-7deg)}}
+.esc-star-got{position:relative}.v12-burst{position:absolute;left:22px;top:50%;width:0;height:0;pointer-events:none}.v12-burst i{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--sun);animation:v12dot .6s .05s ease-out both}
+.v12-burst i:nth-child(1){--d:translate(-26px,-22px)}.v12-burst i:nth-child(2){--d:translate(4px,-32px);background:var(--teal)}.v12-burst i:nth-child(3){--d:translate(30px,-18px)}.v12-burst i:nth-child(4){--d:translate(-30px,14px);background:var(--teal)}.v12-burst i:nth-child(5){--d:translate(2px,30px)}.v12-burst i:nth-child(6){--d:translate(28px,20px);background:var(--teal)}
+@keyframes v12dot{from{transform:none;opacity:1}to{transform:var(--d) scale(.4);opacity:0}}
+.r18-st.half{position:relative}.r18-st.half svg+svg{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}.r18-st.half svg:first-of-type{fill:none;stroke:currentColor;stroke-width:2}
+.esc-rank-stars i.half svg+svg{clip-path:inset(0 50% 0 0)}
+@media (prefers-reduced-motion:reduce){.v12-enter,.v12-note.stamp,.v12-prog i.new,.v12-locks li.just{animation:v12fade .2s both!important}.v12-locks li.just .sh{animation:none!important;transform:translateY(-3px) rotate(28deg)}.v12-burst{display:none}}
+@keyframes v12fade{from{opacity:0}}
+.v12-resl{list-style:none;padding:0}.v12-src summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.v12-src p{margin:2px 0 0}
+.v12-item .v12-res,.v12-line .v12-res{display:block;margin-top:2px;font-weight:700}.v12-line.no{border-color:var(--stop)}.v12-line.no .v12-res{color:var(--stop)}.v12-line.ok{border-color:var(--ok)}.v12-line.ok .v12-res{color:var(--ok)}
 .v12-doc{border:2px solid var(--line);border-radius:16px;background:var(--panel);padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
 .v12-doc-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}.v12-doc-h h3{margin:0;font-size:18px}.v12-doc-h span{color:var(--muted);font-size:14px}
 .v12-notitie{background:#fffbe9;border-color:#e8d48a}.v12-flyer{border-color:var(--teal);border-width:3px}.v12-app{background:var(--sunk)}
@@ -839,7 +864,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .v12-planner .v12-ic{color:var(--ink)}.v12-kastnote{margin:0;padding:10px 14px;border-radius:6px;background:#fff3b8;color:#2a1d00;font-weight:600;transform:rotate(.6deg)}
 .v12-bonus{border:3px dashed var(--sun)}.v12-bonus h2{margin:0}.v12-bonustag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:700}
 .v12-play{border:3px solid var(--teal)}.v12-play table{width:100%;border-collapse:collapse}.v12-play th,.v12-play td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
-@media (max-width:560px){.v12-note{grid-template-columns:auto 1fr}.v12-note p{grid-column:1/-1}.v12-dg{font-size:36px}.v12-item .opt{flex-basis:100%}}
+@media (max-width:560px){.v12-note{grid-template-columns:auto 1fr}.v12-note p{grid-column:1/-1}.v12-dg{font-size:36px}.v12-item .opt{flex:1 1 40%;min-width:0;padding:8px 10px}.v12-kal .opt{flex-basis:28%}}
 @media (prefers-reduced-motion:reduce){.v12-note,.v12-notes li:nth-child(n),.v12-kastnote{transform:none}}
 .paper .v12-ptab{width:100%;border-collapse:collapse}.paper .v12-ptab th,.paper .v12-ptab td{border:1px solid #999;padding:3px 6px;text-align:left}.paper .v12-ptab td.c{text-align:center;width:5.5em}
 .paper .v12-plines{margin:4px 0;padding-left:1.6em}.paper .v12-plines li{margin:2px 0}
@@ -1052,7 +1077,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       whoH: 'Wie is verantwoordelijk', who: 'Olivier Runge, voor Escape 18. Escape 18 begon als studentenproject van team Klaar voor Later (Erasmus Universiteit Rotterdam). Olivier Runge zet het nu voort als gratis testversie, geen bedrijf.',
       storedH: 'Wat Escape 18 bewaart', colWhat: 'Wat', colWhen: 'Wanneer', colData: 'Welke gegevens',
       rows: [['Start van de les', 'De docent start de les (alleen bij Ja)', 'Welke les het is, hoeveel kamers die heeft en in welke taal.'], ['Start', 'Een tweetal begint', 'Dat er een tweetal begint, welke versie van de les en in welke taal.'],
-        ['Start- en eindcheck', 'Na de check', 'Welke versie van de check (A of B), welke vragen goed waren en hoeveel, bijvoorbeeld 2 van de 3. Bij de startcheck ook of alles al goed was. Bij de eindcheck per vraag hoe zeker het tweetal was: gok, een beetje of heel zeker. Dat tikt het tweetal alleen aan als het wil.'], ['Antwoord', 'Na elke vraag', 'Welk antwoord het tweetal als eerste koos (een letter of een getal), of het in één keer goed was, hoe vaak ze het probeerden, of ze een hint namen en hoeveel seconden de vraag duurde.'],
+        ['Start- en eindcheck', 'Na de check', 'Welke versie van de check (A of B), welke vragen goed waren en hoeveel, bijvoorbeeld 2 van de 3. Bij de startcheck ook of alles al goed was. Bij de eindcheck per vraag hoe zeker het tweetal was: gok, een beetje of heel zeker. Dat tikt het tweetal alleen aan als het wil.'], ['Antwoord', 'Na elke vraag', 'Welk antwoord het tweetal als eerste koos: een letter, een getal of een lijstje korte codes. Bij sorteren is dat per regel het gekozen vak, bij fouten aantikken de aangetikte regels. Er staat nooit getypte tekst in. Verder of het in één keer goed was, hoe vaak ze het probeerden, of ze een hint namen en hoeveel seconden de vraag duurde.'],
         ['Kamer', 'Na elke kamer', 'Hoeveel seconden de kamer duurde.'], ['Slot', 'Bij het slot', 'Of het slot openging en na hoeveel seconden.'],
         ['Mening', 'Aan het eind, als het tweetal dat wil', 'Twee tikken van 1 tot 5: hoe leuk de les was en hoeveel ze leerden. Als het tweetal wil ook één tik: over welk onderwerp het hierna een les wil, gekozen uit een vaste lijst.'], ['Einde', 'Aan het eind', 'Hoe lang de escape duurde.'],
         ['Feedback van de docent', 'Als de docent het formulier verstuurt', 'Of je de les nog eens geeft, hoeveel je ervan gebruikte, het aantal leerlingen, het aantal minuten, wat werkte en wat je anders wilt, wat je nodig hebt voor een tweede les en wie op je school het ook zou willen gebruiken (twee keuzelijsten, een functie en geen naam), en of Olivier je later mag vragen om een zin te gebruiken. Wat werkte en wat je anders wilt schrijf je zelf, zonder namen. E-mailadressen en telefoonnummers in je tekst worden automatisch weggehaald. De tekst in de tekstvakken wordt 90 dagen na ontvangst automatisch gewist.'],
@@ -1247,7 +1272,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       whoH: 'Who is responsible', who: 'Olivier Runge, for Escape 18. Escape 18 began as a student project by team Klaar voor Later (Erasmus University Rotterdam). Olivier Runge now continues it as a free test version, not a company.',
       storedH: 'What Escape 18 keeps', colWhat: 'What', colWhen: 'When', colData: 'Which data',
       rows: [['Lesson start', 'The teacher starts the lesson', 'Which lesson it is, how many rooms it has and in which language.'], ['Start', 'A pair starts', 'That a pair starts, which version of the lesson and in which language.'],
-        ['Start and end check', 'After the check', 'Which version of the check (A or B), which questions were right and how many, for example 2 of 3. For the start check also whether everything was already right. For the end check, per question, how sure the pair was: a guess, a bit or very sure. The pair only taps this if it wants to.'], ['Answer', 'After each question', 'Which answer the pair chose first (a letter or a number), whether it was right first time, how often they tried, whether they took a hint and how many seconds the question took.'],
+        ['Start and end check', 'After the check', 'Which version of the check (A or B), which questions were right and how many, for example 2 of 3. For the start check also whether everything was already right. For the end check, per question, how sure the pair was: a guess, a bit or very sure. The pair only taps this if it wants to.'], ['Answer', 'After each question', 'Which answer the pair chose first: a letter, a number or a short list of codes. For sorting that is the chosen box per line, for spotting errors the lines that were tapped. It never contains typed text. Also whether it was right first time, how often they tried, whether they took a hint and how many seconds the question took.'],
         ['Room', 'After each room', 'How many seconds the room took.'], ['Lock', 'At the lock', 'Whether the lock opened and after how many seconds.'],
         ['Opinion', 'At the end, if the pair wants to', 'Two taps from 1 to 5: how much fun the lesson was and how much they learned. If the pair wants, also one tap: which topic it would like a lesson about next, chosen from a fixed list.'], ['End', 'At the end', 'How long the escape took.'],
         ['Teacher feedback', 'When the teacher sends the form', 'Whether you would teach the lesson again, how much you used, the number of pupils, the number of minutes, what worked and what you would change, what you need for a second lesson and who else at your school might use it (two choice lists, a role and never a name), and whether Olivier may ask you later to use a sentence. What worked and what you would change you write yourself, without names. E-mail addresses and phone numbers in your text are removed automatically. The text in the text boxes is deleted automatically 90 days after receipt.'],
@@ -1613,11 +1638,16 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
 
   // v1.2: the rooms are cases ("zaken"), the questions puzzles and the lock the cabinet ("archiefkast"). Dutch only (the lesson has no other language).
+  // v1.2 (review 18 Dec 2026, beloning): a star for right first time without a hint, half a star for right at the second try without the Hint button
+  // ("Toon wat nog niet klopt" after the first answer does not cost it). The HUD, the rank card and the rank count points; the events do not change.
+  const v12Pts = r => ((r && r.first) || 0) + ((r && r.half) || 0) / 2, v12BPts = r => ((r && r.bstars) || 0) + ((r && r.bhalf) || 0) / 2;
+  const fmtPts = x => { const w = Math.floor(x + 1e-9), h = x - w > .25; return h ? (w ? w + '½' : '½') : String(w); };
+  const srPts = x => { const w = Math.floor(x + 1e-9), h = x - w > .25; return h ? (w ? w + ' en een halve' : 'een halve') : String(w); };
   const v12Gold = () => Math.ceil((RAW.accuracy.gold || 0.75) * nStd() - 1e-9), v12Silver = () => Math.ceil((RAW.accuracy.silver || 0.5) * nStd() - 1e-9);
   const V12S = {
     roomOf: (i, n) => `Zaak ${i} van ${n}`, roomN: i => 'Zaak ' + i, roomItem: (i, x) => `Zaak ${i}: ${x}`, qOf: (i, n) => `Puzzel ${i} van ${n}`,
     firstQ: 'Naar de eerste puzzel', nextQ: 'Volgende puzzel', toDigit: 'Zaak sluiten', allDone: 'Alle zaken gesloten', roomsList: 'De zaken',
-    introAgain: 'Lees de intro van deze zaak nog eens', nextRoom: 'Naar de volgende zaak', roomDone: 'Zaak gesloten!', toLock: 'Naar de archiefkast',
+    introAgain: 'Intro van deze zaak', nextRoom: 'Naar de volgende zaak', roomDone: 'Zaak gesloten!', toLock: 'Naar de archiefkast',
     lockTitle: 'Open de archiefkast', hudLock: 'De archiefkast', lockGroup: 'Code van de archiefkast', lockOpen: 'Open de kast', won: 'De kast is open!',
     lockItem: n => `De archiefkast, met ${n} cijfers`, eyebrowStart: (n, m) => `Escape 18 · ${n} zaken · ongeveer ${m} minuten`, digitsLabel: 'Briefjes voor de archiefkast',
     roomsDone: (k, n) => `Jullie sloten ${k} van de ${n} zaken.`, resumeAtRoom: (n, x) => `in zaak ${n}, ${x}`, resumeAtQ: (n, x, q) => `in zaak ${n}, ${x}, puzzel ${q}`,
@@ -1625,15 +1655,15 @@ window.E18_LESSON=@@E18_LESSON@@;
     perRoomH: 'Per zaak: kern en antwoorden', recapH: 'Kijk terug: de puzzels van deze zaak', resFewRoom: 'Minder dan 3 tweetallen begonnen aan deze zaak.',
     projRoomsH: 'Zaken met richttijd', paperKeyH: 'Antwoorden per zaak', statFirstOf: (a, b) => `${a} van ${b} gemaakte puzzels`, paperDigit: () => 'Briefje van deze zaak',
     stopNotAll: 'De kast gaat pas open als jullie alle zaken gesloten hebben. Tik hieronder op de knop om verder te gaan.',
-    accRules: s => ['Speel met z\'n tweeën op één scherm. Overleg bij elke puzzel.', `In één keer goed, zonder hint? Dan krijg je een ster. Goud vanaf ${v12Gold()} sterren van de ${nStd()} puzzels, zilver vanaf ${v12Silver()}.`,
-      `Fout? Je ziet hoeveel er goed was. Lees eerst ${s} seconden, dan probeer je het opnieuw. Je keuzes blijven staan.`, 'Liggen jullie voor op schema? Dan krijg je een bonuspuzzel. Die kan je rang alleen hoger maken.',
-      'Elke zaak geeft een briefje met een cijfer. Met de vier cijfers open je de archiefkast.'],
-    accProjRules: s => ['Speel met z\'n tweeën op één scherm.', 'In één keer goed, zonder hint? Een ster.', `Fout? Eerst ${s} seconden lezen.`, 'Voor op schema? Een bonuspuzzel.', 'Wissel bij elke zaak: wie las, klikt nu.'],
-    accOf: a => String(a), accStarsSub: () => `sterren · goud vanaf ${v12Gold()}`, accStarsSr: a => `Sterren: ${a}. Goud vanaf ${v12Gold()} sterren.`,
+    accRules: s => ['Speel met z\'n tweeën op één scherm. Overleg bij elke puzzel.', `In één keer goed, zonder hint? Een ster. Bij de tweede poging goed, zonder hulp? Een halve ster. Goud vanaf ${v12Gold()} sterren van de ${nStd()} puzzels, zilver vanaf ${v12Silver()}.`,
+      `Fout? Je ziet hoeveel er goed was. Lees eerst ${s} seconden, dan probeer je het opnieuw. Je keuzes blijven staan. Vast? Tik op Toon wat nog niet klopt. Dat telt als hint.`, 'Liggen jullie voor op schema? Dan krijg je een bonuspuzzel. Die kan je rang alleen hoger maken.',
+      'Elke zaak geeft een briefje met een cijfer en opent een slot. Met de vier cijfers open je de archiefkast.'],
+    accProjRules: s => ['Speel met z\'n tweeën op één scherm.', 'In één keer goed, zonder hint? Een ster. Tweede poging goed, zonder hulp? Een halve.', `Fout? Eerst ${s} seconden lezen.`, 'Voor op schema? Een bonuspuzzel.', 'Wissel bij elke zaak: wie las, klikt nu.'],
+    accOf: a => fmtPts(a), accStarsSub: () => `sterren · goud vanaf ${v12Gold()}`, accStarsSr: a => `Sterren: ${srPts(a)}. Goud vanaf ${v12Gold()} sterren.`,
     accHintCost: 'Een hint kost de ster van deze puzzel.', accRead: () => 'Lees eerst de regels en het document.', accReadGo: 'Probeer het nu opnieuw.',
-    accRankKicker: 'Escape 18 · kast open', accRankLine: (a, b) => `${a} ${a === 1 ? 'ster' : 'sterren'} in ${b} puzzels`, accRankLineStop: (a, b) => `${a} ${a === 1 ? 'ster' : 'sterren'} in ${b} gemaakte puzzels`,
-    accRankKey: (g, z) => `Goud vanaf ${g} sterren, zilver vanaf ${z}. Een bonuspuzzel kan de rang alleen hoger maken.`, accRankSay: (k, a, b) => `Jullie rang is ${k}, met ${a} sterren in ${b} puzzels.`,
-    accStuck: s => ['Wijs op de knop Hint bij de puzzel. Een hint kost de ster van die puzzel.', `Fout? Het tweetal ziet hoeveel er goed was, krijgt een tip en leest eerst ${s} seconden. Daarna probeert het opnieuw. De keuzes blijven staan. Toon waar het staat wijst de plek aan en telt als hint.`,
+    accRankKicker: 'Escape 18 · kast open', accRankLine: (a, b) => `${fmtPts(a)} ${a === 1 ? 'ster' : 'sterren'} in ${b} puzzels`, accRankLineStop: (a, b) => `${fmtPts(a)} ${a === 1 ? 'ster' : 'sterren'} in ${b} gemaakte puzzels`,
+    accRankKey: (g, z) => `Goud vanaf ${g} sterren, zilver vanaf ${z}. Een bonuspuzzel kan de rang alleen hoger maken.`, accRankSay: (k, a, b) => `Jullie rang is ${k}, met ${srPts(a)} sterren in ${b} puzzels.`,
+    accStuck: s => ['Wijs op de knop Hint bij de puzzel. Een hint kost de ster van die puzzel.', `Fout? Het tweetal ziet hoeveel er goed was, krijgt een tip en leest eerst ${s} seconden. Daarna probeert het opnieuw. De keuzes blijven staan. Toon waar het staat en Toon wat nog niet klopt tellen als hint: dan geen halve ster.`,
       'Sorteren: laat de lezer per regel hardop zeggen welk vak het wordt en waarom.', 'Fouten aantikken: het aantal fouten staat in de opdracht. Laat het tweetal elke regel naast de regels of het document leggen.',
       'Weer fout? Dan leest het tweetal eerst de plek waar het staat. Na 8 seconden kan het het goede antwoord zien, met uitleg.', 'Zet de antwoorden niet op het bord. Ze staan op uw geprinte antwoordblad.'],
     accProjAfter: 'Archiefkast, eindcheck, daarna Snel klaar?', accProjNote: () => 'Richttijd per zaak, gelijk aan de spelleiderskaart. Om 00:00 gaat elk tweetal via We stoppen naar de eindcheck. Met Esc gaat u terug naar het docentenscherm.',
@@ -1641,11 +1671,29 @@ window.E18_LESSON=@@E18_LESSON@@;
     paperIntro: 'Werk met z\'n tweeën. Lees de documenten, kruis het antwoord aan en schrijf bij elke zaak het cijfer van het briefje op. Je docent heeft de antwoorden.',
     v12SpotN: (a, n) => `${a} aangetikt, er zijn ${n} fouten.`, v12SpotNeed: 'Tik eerst minstens één regel aan.',
     v12SpotTally: (a, n, x) => `Je vond ${a} van de ${n} fouten.` + (x ? ` ${x} ${x === 1 ? 'tik was' : 'tikken waren'} geen fout.` : ''), v12Cons: 'Gevolg:',
+    v12Sources: n => n === 1 ? 'Bron' : `Bronnen (${n})`, v12ShowWrong: 'Toon wat nog niet klopt', v12ShowCost: 'Telt als hint: geen halve ster.', v12NotYet: 'Klopt nog niet', v12NotErr2: 'Geen fout',
+    v12HalfGot: 'Een halve ster erbij!', v12LocksSr: (k, n) => `Sloten van de archiefkast: ${k} van ${n} open`, v12SlotN: (k, n) => `${k} van ${n} open`, v12Open: 'open', v12Shut: 'dicht',
+    v12Lezer: who => `Lezer: ${who}`, v12Swap: (a, b) => `Wissel: nu leest ${a} voor en klikt ${b}. Overleg voor je tikt.`, v12SideL: 'links', v12SideR: 'rechts',
+    v12NextIntro: (i, n) => (i === n ? 'Laatste zaak! ' : '') + `Zaak ${i} van ${n}: 2 puzzels, dan gaat slot ${i} open.`, v12NextQ1: i => `Puzzel 1 van 2. Daarna nog 1, dan slot ${i}.`, v12NextQ2: i => `Puzzel 2 van 2. Daarna gaat slot ${i} open.`,
+    v12NextDone1: i => `Goed zo. Nog 1 puzzel, dan gaat slot ${i} open.`, v12NextDone2: i => `Klaar! Tik op Zaak sluiten: slot ${i} gaat open.`, v12NextBonus: 'Bonuspuzzel: kans op een extra ster. Daarna verder.',
+    v12NextNote: (i, n, x) => `Slot ${i} van ${n} is open. Volgende: zaak ${i + 1}, ${x}.`, v12NextNoteLast: 'Alle sloten zijn open. Nu nog de code van de archiefkast.', v12NextLock: 'Laatste stap: de code. Dan gaat de archiefkast open.',
+    v12ProgSr: (k, n) => `${k} van ${n} zaken gesloten`,
     v12Bonus: 'Bonuspuzzel', v12BonusH: 'Bonuspuzzel', v12BonusText: 'Jullie liggen voor op schema. Doe een bonuspuzzel. In één keer goed? Dan een extra ster. Een fout kost jullie niets.',
     v12BonusGo: 'Doe de bonus', v12BonusSkip: 'Door zonder bonus', v12BonusBack: 'Terug naar het briefje', v12Right: 'Goed geplaatst', v12Wrong: x => `Hoort bij: ${x}`, v12Found: 'Fout gevonden', v12Missed: 'Deze fout zag je niet', v12NotErr: 'Klopt wel',
     v12Note: 'Briefje', v12Digit: d => `Cijfer ${d}`, v12Notes: 'Jullie briefjes, in de volgorde waarin jullie speelden', v12Kast: 'Op de kast plakt een briefje:',
-    v12Roles1: 'Lezer: wie links zit, leest zacht voor. Klikker: wie rechts zit, tikt pas als jullie het eens zijn.',
+    v12Roles1: 'Lezer (links) leest zacht voor. Klikker (rechts) tikt als jullie het eens zijn.',
     v12PlayH: 'Speeltest: kaart voor de begeleider', v12PlayNote: 'Er is niets verstuurd of bewaard. Schrijf deze getallen over op de begeleiderskaart.', v12PlayZaak: 'Zaak', v12PlayMin: 'Minuten',
+    sheetCode: c => `Escape 18. Code van de archiefkast: <b>${c}</b>`, digitForLock: 'Cijfer op het briefje',
+    // factcheck 18 Dec 2026 (section E): no rooms, room key or lock left next to cases and the cabinet
+    checkStartLead: 'Beantwoord deze vragen samen, voordat jullie aan de zaken beginnen. Jullie zien nog niet wat goed is. Gok gerust.',
+    allAnswersH: 'Alle antwoorden en de code van de archiefkast', stopTeacher: 'Lees de code van de kast niet voor, anders kan een volgende klas de kast openen zonder te spelen.',
+    pStopLead: 'Goed gewerkt! Hebben jullie alle cijfers voor de kast? Typ ze dan hieronder.',
+    resStart: (n, title) => `Begin bij zaak ${n}, ${title}: daar ging het minst vaak in één keer goed.`,
+    resErr: 'De klasresultaten zijn nu niet te laden. Gebruik de vragen bij Nabespreken per zaak hieronder.',
+    resNo: 'U koos Nee bij delen. Daarom zijn er geen klasresultaten. Gebruik de vragen bij Nabespreken per zaak hieronder.',
+    vsHardHelp: 'Aantal leerlingen per zaak. Niet verplicht.', vsLLock: (o, r) => `Kast open: ${o == null ? 'minder dan 3' : o} van ${r} tweetallen bij de kast.`,
+    vsLLockFew: 'Bij de kast: minder dan 3 tweetallen.', vsLRoom: (n, title, a, b) => b == null ? `Zaak ${n}, ${title}: minder dan 3 tweetallen begonnen.` : `Zaak ${n}, ${title}: ${a == null ? 'minder dan 3' : a} van ${b} tweetallen klaar.`, vsLHand: (n, title, k) => `Zaak ${n}, ${title}: ${k} ${k === 1 ? 'leerling' : 'leerlingen'}.`,
+    classRes: 'Na de stop ziet de docent op het docentenscherm een samenvatting van de hele klas. Per zaak: hoeveel tweetallen klaar waren, welke vraag het lastigst was en welk fout antwoord het vaakst gekozen werd. Dat kan alleen als de docent Ja koos en als minstens 3 tweetallen meededen. Je ziet nooit welk tweetal wat antwoordde. Iedereen die de klascode kent, kan deze samenvatting tot 30 dagen na de les opvragen. Daarna is ze niet meer op te vragen. Er staat geen naam in en niets over één leerling.', lockCode: 'Code van de archiefkast:', paperKeyCode: 'Code van de archiefkast',
     v12PlayKast: 'Kast open na', v12PlayStars: 'Sterren', v12PlayHints: 'Hints', v12PlayBonus: 'Bonus gedaan', v12PlayWrong: 'Fout bij de kast'
   };
   const v12t = tt => (k, ...a) => Object.prototype.hasOwnProperty.call(V12S, k) ? (typeof V12S[k] === 'function' ? V12S[k](...a) : V12S[k]) : tt(k, ...a);
@@ -1908,22 +1956,35 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), R = room(), n = L.rooms.length, atLock = S.view === 'lock';
     const hideD = r.lockTries < 3; // E18-P1 (R5 1a): a tick per room, no digits in the bar until three wrong codes; the pair writes the digits down
     const slots = L.rooms.map((x, i) => `<li class="${r.digits[i] != null ? 'set' : ''}">${r.digits[i] != null ? (hideD ? `<span class="sr">${t('gotDigit')}</span><span aria-hidden="true">✓</span>` : esc(r.digits[i])) : `<span class="sr">${t('notYet')}</span>?`}</li>`).join('');
-    const stars = ACC ? `<p class="esc-stars" id="hudstars"><span aria-hidden="true"><b>${starTxt} <span class="r18-hn">${esc(t('accOf', r.first, r.done))}</span></b><small>${esc(t('accStarsSub'))}</small></span><span class="sr">${esc(t('accStarsSr', r.first, r.done))}</span></p>` : '';
+    const sv = V12 ? v12Pts(r) : r.first;
+    const stars = ACC ? `<p class="esc-stars" id="hudstars"><span aria-hidden="true"><b>${starTxt} <span class="r18-hn">${esc(t('accOf', sv, r.done))}</span></b><small>${esc(t('accStarsSub'))}</small></span><span class="sr">${esc(t('accStarsSr', sv, r.done))}</span></p>` : '';
+    if (V12) { // the cabinet's four locks open one by one, a caption says how far; and a line with where the pair is and what comes next
+      const k = r.digits.filter(x => x != null).length;
+      const locks = L.rooms.map((x, i) => { const o = r.digits[i] != null; return `<li class="${o ? 'set' : ''}${o && S.view === 'clue' && i === r.ri && r.fx === 'note' ? ' just' : ''}"><span class="sr">${o ? t('v12Open') : t('v12Shut')}</span>${o ? LOCK_O : LOCK_C}</li>`; }).join('');
+      return `<header class="esc-hud acc"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? ' · ' + esc(R.where) : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>${stars}
+      <div class="v12-lockbox"><ol class="esc-slots v12-locks" aria-label="${esc(t('v12LocksSr', k, n))}">${locks}</ol><small class="v12-slotn" aria-hidden="true">${esc(t('v12SlotN', k, n))}</small></div></header>${v12NextLine()}${r.timeUp && S.view !== 'stop' ? timeUpHtml() : ''}`;
+    }
     return `<header class="esc-hud${ACC ? ' acc' : ''}"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? ' · ' + esc(R.where) : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>${stars}
       <ol class="esc-slots" aria-label="${t('digitsLabel')}">${slots}</ol></header>${r.timeUp && S.view !== 'stop' ? timeUpHtml() : ''}`;
   }
   // B1 rank on accuracy: goud from ACC.gold, zilver from ACC.silver (shares of the questions done); none when fewer than half the questions were done.
   // v1.2: the rank on accuracy, per number of puzzles made: goud from ceil(gold x made) stars, zilver from ceil(silver x made). It is the best of the
   // standard puzzles alone and all puzzles made (bonus too), so a bonus puzzle can only raise the rank; none below half of the standard puzzles.
-  const v12Rank = first => { const r = S.run || {}, m = r.std || 0, bs = r.bstars || 0, all = r.done || 0; if (m < Math.ceil(nStd() / 2)) return null;
+  const v12Rank = () => { const r = S.run || {}, m = r.std || 0, all = r.done || 0, p = v12Pts(r), bp = v12BPts(r); if (m < Math.ceil(nStd() / 2)) return null;
     const lv = (x, n) => x >= Math.ceil((ACC.gold || 0.75) * n - 1e-9) ? 2 : x >= Math.ceil((ACC.silver || 0.5) * n - 1e-9) ? 1 : 0;
-    return ['brons', 'zilver', 'goud'][Math.max(lv(first - bs, m), lv(first, all))]; };
-  const rankOf = (first, done) => { if (ACC && V12) return v12Rank(first); if (!ACC || !done || done < Math.ceil(nQ() / 2)) return null; const p = first / done;
+    return ['brons', 'zilver', 'goud'][Math.max(lv(p - bp, m), lv(p, all))]; }; // points: a star 1, a half star 0.5
+  const rankOf = (first, done) => { if (ACC && V12) return v12Rank(); if (!ACC || !done || done < Math.ceil(nQ() / 2)) return null; const p = first / done;
     return p >= (ACC.gold || 0.9) - 1e-9 ? 'goud' : p >= (ACC.silver || 0.75) - 1e-9 ? 'zilver' : 'brons'; };
+  // Score of the route at the kast (19 Dec 2026), the input for a later round after the kast (fast questions, start time from this score): points
+  // (a star 1, a half star 0.5), puzzles made, rank and seconds left of the lesson minutes. Kept in the run (r.score) and readable in the page as
+  // window.E18_ROUTE_SCORE. Nothing is sent: no new event and no new event field.
+  const routeScore = r => ({ pts: V12 ? v12Pts(r) : (r.first || 0), made: r.done || 0, first: r.first || 0, half: V12 ? (r.half || 0) : 0, rank: rankOf(r.first, r.done),
+    leftSec: Math.max(0, LIMIT_MIN * 60 - (r.endSec || 0)) });
   const rankMin = f => Math.ceil(f * (V12 ? ((S.run && S.run.std) || nStd()) : nQ()) - 1e-9);
   // The rank card (B1, B10): lesson title, rank and stars. Made to be shown or photographed: no names, no class code, no school and never the lock code.
   // fx (18 Dec 2026): an SVG medal, coloured per rank by CSS variables.
   const STAR = 'M12 2.4l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.1l-5.8 3.15 1.2-6.5-4.8-4.55 6.55-.85z', starSvg = `<svg viewBox="0 0 24 24"><path d="${STAR}"/></svg>`, starTxt = `<span class="r18-st"><i>★</i>${starSvg}</span>`;
+  const halfTxt = `<span class="r18-st half"><i>½</i>${starSvg + starSvg}</span>`, BURST = '<span class="v12-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
   function medalSvg() {
     const P = (a, d, s = -1) => (60 + s * d * Math.sin(a / 57.3)).toFixed(1) + ' ' + (92 + d * Math.cos(a / 57.3)).toFixed(1), st = 'M' + Array.from({ length: 10 }, (_, i) => P(180 + 36 * i, i % 2 ? 7.4 : 17.5, 1)).join('L') + 'Z';
     let lv = '<circle class="rg" cx="60" cy="92" r="38.5"/>';
@@ -1936,10 +1997,11 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function rankCard(r, anim) {
     const rk = rankOf(r.first, r.done); if (!rk) return '';
-    const stars = Array.from({ length: r.done }, (_, i) => i < r.first ? `<i class="on">${starSvg + starSvg}</i>` : `<i>${starSvg}</i>`).join('');
+    const half = V12 ? (r.half || 0) : 0, pts = V12 ? v12Pts(r) : r.first;
+    const stars = Array.from({ length: r.done }, (_, i) => i < r.first ? `<i class="on">${starSvg + starSvg}</i>` : i < r.first + half ? `<i class="on half">${starSvg + starSvg}</i>` : `<i>${starSvg}</i>`).join('');
     return `<section class="esc-rank r18-${rk}${anim ? ' anim' : ''}" id="rankcard" aria-labelledby="rankh"><p class="esc-rank-top"><span class="mark" aria-hidden="true">18</span>${esc(r.stopped ? 'Escape 18' : t('accRankKicker'))}</p>
       <h2 class="esc-rank-title" id="rankh">${esc(L.title)}</h2><div class="r18-award" aria-hidden="true"><i class="r18-rays"></i><div class="r18-medal">${medalSvg()}<b><i></i></b></div></div><p class="r18-rk" id="rankname"><span class="sr">${t('accRankH')}: </span>${esc(t('accRank')[rk])}</p>
-      <p class="esc-rank-line" id="rankline"><span class="r18-cnt" aria-hidden="true"></span><span class="r18-n">${r.first}</span>${esc(t(r.stopped ? 'accRankLineStop' : 'accRankLine', r.first, r.done).slice(String(r.first).length))}</p><p class="esc-rank-stars" aria-hidden="true">${stars}</p>
+      <p class="esc-rank-line" id="rankline"><span class="r18-cnt" aria-hidden="true"></span><span class="r18-n">${V12 ? fmtPts(pts) : r.first}</span>${esc(t(r.stopped ? 'accRankLineStop' : 'accRankLine', pts, r.done).slice(String(V12 ? fmtPts(pts) : r.first).length))}</p><p class="esc-rank-stars" aria-hidden="true">${stars}</p>
       ${r.stopped ? '' : `<p class="esc-rank-key">${esc(t('accRankKey', rankMin(ACC.gold || 0.9), rankMin(ACC.silver || 0.75)))}</p>`}</section>`;
   }
   const timeUpHtml = () => `<div class="esc-timeup" role="status" id="timeup"><p><b>${t('timeUp')}</b> ${t('timeUpText')}</p><button class="btn" data-act="we-stop">${t('weStop')}</button></div>`;
@@ -1985,8 +2047,11 @@ window.E18_LESSON=@@E18_LESSON@@;
 
   function viewRoomIntro() {
     const R = room(), P = stageParts(R, null, null);
-    return hud() + `<div class="esc-stage${P.docs ? '' : ' nodocs'}"><section class="esc-a card"><p class="eyebrow">${t('roomN', run().ri + 1)}</p><h2 tabindex="-1" id="rt">${esc(R.title)}</h2><p class="esc-cluetext">${esc(R.intro)}</p><p class="esc-swap"><b>${V12 && run().ri === 0 ? t('v12Roles1') : t('swap')}</b></p></section>
+    const fx = V12 && run().fx === 'intro' ? ' v12-enter' : '', rd = V12 ? v12Reader(run().ri) : null;
+    const html = hud() + `<div class="esc-stage${P.docs ? '' : ' nodocs'}${fx}"><section class="esc-a card"><p class="eyebrow">${t('roomN', run().ri + 1)}</p>${V12 ? v12Prog(run().ri) : ''}<h2 tabindex="-1" id="rt">${esc(R.title)}</h2><p class="esc-cluetext">${esc(R.intro)}</p><p class="esc-swap"><b>${V12 ? (run().ri === 0 ? t('v12Roles1') : t('v12Swap', rd[0], rd[1])) : t('swap')}</b></p></section>
       ${P.docs ? `<div class="esc-docs">${P.docs}</div>` : ''}<div class="esc-b">${P.left}<div class="row"><button class="btn esc-go" data-act="go-q">${t('firstQ')}</button></div></div></div>`;
+    if (V12) run().fx = ''; // the entry animation plays once, not on a later render of the same screen
+    return html;
   }
 
   // Sources (optional): L.sources = { key: { name, url, checked } }; a question lists its keys, or says in sourceNone why it has none.
@@ -2005,7 +2070,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const accNudge = (Q, q, point, showBtn) => { const ready = readReady(q);
     return `<div class="esc-nudge" id="nudge" tabindex="-1" data-read="${ready ? 'ok' : 'wait'}"><p><b>${t('notGood')}</b> ${V12 && q.tally ? `<span class="v12-tally">${esc(q.tally)}</span> ` : ''}${esc(Q.retry)}</p>${V12 && Q.consequence ? `<p class="v12-cons"><b>${t('v12Cons')}</b> ${esc(Q.consequence)}</p>` : ''}`
       + `<div class="r18-read${ready ? ' ok' : ''}"><span class="r18-ring" aria-hidden="true">${ready ? '' : '<span class="esc-readbar"><i></i><i></i></span><b id="readsec"></b>'}</span><p class="esc-readwait" id="readwait" role="status" aria-live="polite">${ready ? t('accReadGo') : esc(t('accRead', READ_S))}</p></div>`
-      + (point ? `<div class="row esc-spotrow"><button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>${q.spot ? '' : `<small>${t('accSpotCost')}</small>`}</div>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : '') + '</div>'; };
+      + (point ? `<div class="row esc-spotrow"><button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>${q.spot ? '' : `<small>${t(v12Kind(Q) ? 'v12ShowCost' : 'accSpotCost')}</small>`}</div>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : '') + '</div>'; };
   function readOpen() {
     const n = document.getElementById('nudge'); if (n) n.dataset.read = 'ok';
     const w = document.getElementById('readwait'); if (w) w.textContent = t('accReadGo');
@@ -2037,18 +2102,25 @@ window.E18_LESSON=@@E18_LESSON@@;
     const R = room(), Q = ques(), q = run().q, last = V12 ? (!!Q.bonus || run().qi === stdQs(R).length - 1) : run().qi === R.questions.length - 1;
     // v1.1 (B2): after one wrong answer the spot keeps its anchor (for "Toon waar het staat") but no "Kijk hier" mark until the pair taps the button.
     markCls = ACC && q.state === 'retry' && !q.spot ? 'pt' : 'point';
-    const pts = (q.state === 'retry' || q.state === 'gate') ? pointsOf(Q.pointTo) : [], P = stageParts(R, Q.docs, pts), docs = P.docs;
+    const pts = (q.state === 'retry' || q.state === 'gate') ? pointsOf(Q.pointTo) : [];
+    // v1.2 sort and spot (review 18 Dec 2026, MOET 1): from 861 px the rule box heads the document column, next to the question, so the rules, all rows
+    // and Controleer fit on a Chromebook screen; below 861 px it comes right before the answers (the documents follow them there).
+    const rulesTop = v12Kind(Q) && !!(window.matchMedia && window.matchMedia('(min-width:861px)').matches) && !!rulesFor(R, pts);
+    const P = rulesTop ? { docs: rulesFor(R, pts) + docsOnly(R, Q.docs, pts), left: '', n: docKeys(R, Q.docs, pts).length } : stageParts(R, Q.docs, pts), docs = P.docs;
     const lock = q.state === 'gate' || !readReady(q); // the gate (two wrong answers) or the read time (v1.1, one wrong answer)
     const situP = pts.find(p => p.doc === '@situ'), introP = pts.find(p => p.doc === '@intro');
     // The "Toon waar het staat" button (one label for every pointer) only when its first target is really on this screen (see pointCheck after render).
-    const point = pts[0] || null, showBtn = t('showSpot');
+    let point = pts[0] || null, showBtn = t('showSpot');
+    // v1.2 (review 18 Dec 2026, help when stuck): after one wrong answer in a sort or spot puzzle the button marks what does not fit yet (the rows of the
+    // first answer that were wrong, or the wrong and the found taps). It counts as a hint, like "Toon waar het staat"; the star was already gone.
+    if (v12Kind(Q) && q.state === 'retry') { const M0 = v12Marks(Q, q, true); if (M0) { point = { id: M0.target }; showBtn = t('v12ShowWrong'); } }
     // Phone and small screens (stem G4 E1): the documents come after the answers and the rules, so a jump button under the question and a way back at the
     // end of the documents. Hidden from 861 px, where the documents sit next to the question (CSS).
     const jump = P.n ? `<div class="esc-jump"><button class="btn ghost small" data-act="to-docs" id="todocs">${t('toDocs', P.n)}</button></div>` : '';
     let b = '';
     if (q.state === 'done') {
-      b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${ACC && q.right && (q.tries > 1 || q.hint) ? '<svg class="r18-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.6 3.6 7.2-7.4"/></svg>' : ''}${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>${ACC && q.right && q.tries === 1 && !q.hint ? `<p class="esc-star-got" id="stargot">${starTxt} ${t('accStarGot')}</p>` : ''}
-        ${q.right || v12Kind(Q) ? '' : `<p class="esc-right"><b>${ansHtml(Q, Q.correct)}</b></p>`}${v12Kind(Q) ? v12Result(Q, q) : ''}${V12 && Q.after ? v12After(Q) : ''}<p class="esc-explain">${esc(Q.explain)}</p>${srcLine(Q)}
+      b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${ACC && q.right && (q.tries > 1 || q.hint) ? '<svg class="r18-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.6 3.6 7.2-7.4"/></svg>' : ''}${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>${ACC && q.right && q.tries === 1 && !q.hint ? `<p class="esc-star-got" id="stargot">${V12 ? BURST : ''}${starTxt} ${t('accStarGot')}</p>` : V12 && q.halfStar ? `<p class="esc-star-got half" id="stargot">${BURST}${halfTxt} ${t('v12HalfGot')}</p>` : ''}
+        ${q.right || v12Kind(Q) ? '' : `<p class="esc-right"><b>${ansHtml(Q, Q.correct)}</b></p>`}${v12Kind(Q) && (q.tries > 1 || !q.right) ? v12Result(Q, q) : ''}${V12 && Q.after ? v12After(Q) : ''}<p class="esc-explain">${esc(Q.explain)}</p>${V12 ? v12Src(Q) : srcLine(Q)}
         <div class="row"><button class="btn esc-go" data-act="next-q">${V12 && Q.bonus ? t('v12BonusBack') : last ? t('toDigit') : t('nextQ')}</button></div></section>`;
     } else {
       const nudge = q.state === 'gate' ? gateNudge(Q, q, point, showBtn) : q.state === 'retry' && ACC ? accNudge(Q, q, point, showBtn) : q.state === 'retry' ? `<div class="esc-nudge" id="nudge" tabindex="-1"><p><b>${t('notGood')}</b> ${esc(Q.retry)}</p>${point ? `<button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : ''}</div>` : '';
@@ -2062,10 +2134,12 @@ window.E18_LESSON=@@E18_LESSON@@;
       if (Q.type === 'sort') ans = v12Sort(Q, q, lock);
       if (Q.type === 'spot') ans = v12Spot(Q, q, lock);
       // The nudge goes under the answers (sfmbo G4 E3): a wrong tap never moves the options down, so a second tap on the same spot lands on an option.
-      b = ans + nudge + hint;
+      // v1.2 (review 18 Dec 2026, MOET 1): in a sort or spot puzzle the rule box comes before the answers, so the rules and Controleer are both in view.
+      b = (v12Kind(Q) ? P.left : '') + ans + nudge + hint;
     }
-    const html = hud() + `<div class="esc-stage esc-qv${docs ? '' : ' nodocs'}"><section class="esc-a"><p class="eyebrow">${V12 && Q.bonus ? `<span class="v12-bonustag">${t('v12Bonus')}</span>` : t('qOf', run().qi + 1, V12 ? stdQs(R).length : R.questions.length)}</p>${introP ? `<p class="esc-situ esc-introline">${markIn(R.intro, introP.line, introP.id)}</p>` : `<details class="esc-introre"><summary>${t('introAgain')}</summary><p class="esc-situ">${esc(R.intro)}</p></details>`}${Q.situ ? `<p class="esc-situ">${situP ? markIn(Q.situ, situP.line, situP.id) : esc(Q.situ)}</p>` : ''}<h2 class="esc-prompt" id="qp" tabindex="-1">${esc(Q.prompt)}</h2>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p class="v12-task" id="qtask"><b>${t('v12Task')}</b>${esc(Q.task)}</p>` : ''}${jump}</section>
-      ${docs ? `<div class="esc-docs" id="qdocs" tabindex="-1">${docs}${P.n ? `<div class="esc-jumpback"><button class="btn ghost small" data-act="to-q" id="toq">${t('toQ')}</button></div>` : ''}</div>` : ''}<div class="esc-b">${b}${P.left}</div></div>`;
+    const qfx = V12 && run().fx === 'q' ? ' v12-enter' : ''; if (V12) run().fx = '';
+    const html = hud() + `<div class="esc-stage esc-qv${docs ? '' : ' nodocs'}${qfx}"><section class="esc-a"><p class="eyebrow">${V12 && Q.bonus ? `<span class="v12-bonustag">${t('v12Bonus')}</span>` : t('qOf', run().qi + 1, V12 ? stdQs(R).length : R.questions.length)}</p>${introP ? `<p class="esc-situ esc-introline">${markIn(R.intro, introP.line, introP.id)}</p>` : `<details class="esc-introre"><summary>${t('introAgain')}</summary><p class="esc-situ">${esc(R.intro)}</p></details>`}${Q.situ ? `<p class="esc-situ">${situP ? markIn(Q.situ, situP.line, situP.id) : esc(Q.situ)}</p>` : ''}<h2 class="esc-prompt" id="qp" tabindex="-1">${esc(Q.prompt)}</h2>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p class="v12-task" id="qtask"><b>${t('v12Task')}</b>${esc(Q.task)}</p>` : ''}${jump}</section>
+      ${docs ? `<div class="esc-docs" id="qdocs" tabindex="-1">${docs}${P.n ? `<div class="esc-jumpback"><button class="btn ghost small" data-act="to-q" id="toq">${t('toQ')}</button></div>` : ''}</div>` : ''}<div class="esc-b">${b}${v12Kind(Q) && q.state !== 'done' ? '' : P.left}</div></div>`;
     markCls = 'point';
     return html;
   }
@@ -2098,33 +2172,62 @@ window.E18_LESSON=@@E18_LESSON@@;
 
 
   // ----- Route 18 v1.2 puzzles (only with V12) -----
+  const LOCK_C = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+  const LOCK_O = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path class="sh" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+  const v12Reader = i => (i % 2 ? [t('v12SideR'), t('v12SideL')] : [t('v12SideL'), t('v12SideR')]); // the reader swaps every case: links, rechts, links, rechts
+  // Review 18 Dec 2026 (beloning en betrokkenheid): on every escape screen one short line says where the pair is, what it just reached and what comes next.
+  function v12NextLine() {
+    const r = run(), i = r.ri + 1, n = L.rooms.length, R = room(), v = S.view, role = `<span class="v12-role">${esc(t('v12Lezer', v12Reader(r.ri)[0]))}</span>`;
+    let x = '', withRole = false;
+    if (v === 'intro') { x = t('v12NextIntro', i, n); withRole = true; }
+    else if (v === 'q') { const Q = ques(), q = r.q, last = r.qi === stdQs(R).length - 1; withRole = true;
+      x = Q.bonus ? t('v12NextBonus') : q && q.state === 'done' ? (last ? t('v12NextDone2', i) : t('v12NextDone1', i)) : (r.qi === 0 ? t('v12NextQ1', i) : t('v12NextQ2', i)); }
+    else if (v === 'clue') x = r.ri === n - 1 ? t('v12NextNoteLast') : t('v12NextNote', i, n, L.rooms[r.ri + 1].title);
+    else if (v === 'lock') x = t('v12NextLock');
+    return x ? `<p class="v12-next" id="v12next">${withRole ? role : ''}<span>${esc(x)}</span></p>` : '';
+  }
+  const v12Prog = k => `<div class="v12-prog" role="img" aria-label="${esc(t('v12ProgSr', k, L.rooms.length))}">${L.rooms.map((x, i) => `<i class="${i < k ? 'done' : ''}${i === k - 1 && run().fx === 'intro' ? ' new' : ''}"></i>`).join('')}</div>`;
   const v12Kind = Q => V12 && (Q.type === 'sort' || Q.type === 'spot');
   const bucketLabel = (Q, b) => (Q.buckets.find(x => x[0] === b) || [b, b])[1];
   const sortWant = Q => Q.items.map(([i]) => i + '-' + Q.correct[i]).sort();
   const sortVal = q => Object.keys(q.sorted || {}).sort().map(i => i + '-' + q.sorted[i]).sort();
   // The sort puzzle: one native radio group per item (arrow keys inside a group, Tab between groups); the choices stay after a wrong answer.
+  // The marks of "Toon wat nog niet klopt" (only after one wrong answer, once the pair asked): from the first answer, never live, so changing a row
+  // shows nothing new. Sort: the rows that were wrong. Spot: the taps that were no error and the errors already found. `target`: the first marked part.
+  function v12Marks(Q, q, any) {
+    if (!(any || (q.state === 'retry' && q.spot)) || q.first === undefined) return null;
+    const first = [].concat(q.first), wrong = new Set(), found = new Set();
+    if (Q.type === 'sort') { const had = Object.fromEntries(first.map(c => { const i = String(c).lastIndexOf('-'); return [c.slice(0, i), c.slice(i + 1)]; })); Q.items.forEach(([i]) => { if (had[i] !== Q.correct[i]) wrong.add(i); }); }
+    else first.forEach(id => (Q.correct.includes(id) ? found : wrong).add(id));
+    const at = [...wrong][0] || [...found][0] || (Q.type === 'sort' ? Q.items[0][0] : Q.lines[0][0]);
+    return { wrong, found, target: (Q.type === 'sort' ? 'si-' : 'sl-') + at };
+  }
   function v12Sort(Q, q, lock) {
-    const cls = Q.layout === 'kalender' ? ' v12-kal' : Q.layout === 'kaarten' ? ' v12-cards' : '';
-    const items = Q.items.map(([id, x], n) => `<fieldset class="v12-item" id="si-${esc(id)}"><legend>${Q.layout === 'kaarten' ? `<b>${n + 1}</b>` : ''}${esc(x)}</legend><div class="opts">`
+    const cls = (Q.layout === 'kalender' ? ' v12-kal' : Q.layout === 'kaarten' ? ' v12-cards' : '') + (Q.layout !== 'kaarten' && Q.items.every(it => String(it[1]).length <= 40) ? ' v12-rows' : ''), M = v12Marks(Q, q);
+    const items = Q.items.map(([id, x], n) => `<fieldset class="v12-item${M && M.wrong.has(id) ? ' no' : ''}" id="si-${esc(id)}" tabindex="-1"><legend>${Q.layout === 'kaarten' ? `<b>${n + 1}</b>` : ''}${esc(x)}${M && M.wrong.has(id) ? `<span class="v12-res">${t('v12NotYet')}</span>` : ''}</legend><div class="opts">`
       + Q.buckets.map(([b, lab]) => { const on = (q.sorted || {})[id] === b; return `<label class="opt${on ? ' on' : ''}"><input type="radio" name="s-${esc(id)}" value="${esc(b)}" data-sort="${esc(id)}" ${on ? 'checked' : ''} ${lock ? 'disabled' : ''}><span>${esc(lab)}</span></label>`; }).join('') + '</div></fieldset>').join('');
     return `<div class="v12-sort${cls}" role="group" aria-label="${esc(Q.prompt)}">${items}</div>${q.sortErr ? `<p class="err" role="alert" id="sorterr">${t('v12SortNeed')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="sort-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
   }
   const docHead = D => `<div class="v12-doc-h"><h3>${esc(D.title)}</h3>${D.from ? `<span>${esc(D.from)}</span>` : ''}</div>`;
   // The spot puzzle: the document's lines are toggle buttons (aria-pressed) with their number; the number of errors is always in view.
   function v12Spot(Q, q, lock) {
-    const D = Q.head || {}, picked = q.picked || [], n = Q.correct.length;
-    const lines = Q.lines.map(([id, x], i) => `<button class="v12-line" data-act="spot" data-v="${esc(id)}" aria-pressed="${picked.includes(id)}" ${lock ? 'aria-disabled="true"' : ''}><span class="v12-ln">${i + 1}</span><span class="v12-tx">${esc(x)}</span></button>`).join('');
+    const D = Q.head || {}, picked = q.picked || [], n = Q.correct.length, M = v12Marks(Q, q);
+    const mk = id => !M ? ['', ''] : M.wrong.has(id) ? [' no', t('v12NotErr2')] : M.found.has(id) ? [' ok', t('v12Found')] : ['', ''];
+    const lines = Q.lines.map(([id, x], i) => { const [c, m] = mk(id); return `<button class="v12-line${c}" id="sl-${esc(id)}" data-act="spot" data-v="${esc(id)}" aria-pressed="${picked.includes(id)}" ${lock ? 'aria-disabled="true"' : ''}><span class="v12-ln">${i + 1}</span><span class="v12-tx">${esc(x)}${m ? `<span class="v12-res">${m}</span>` : ''}</span></button>`; }).join('');
     return `<section class="v12-doc v12-${esc(D.kind || 'doc')}" aria-label="${esc(D.title || Q.prompt)}">${D.title ? docHead(D) : ''}<div class="v12-spot" role="group" aria-label="${esc(Q.prompt)}">${lines}</div>`
       + `<p class="v12-count" id="spotn" role="status">${esc(t('v12SpotN', picked.length, n))}</p></section>${q.spotErr ? `<p class="err" role="alert" id="spoterr">${t('v12SpotNeed')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="spot-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
   }
   // After the answer: every item or line with its result (right first time, right later or shown after two wrong answers).
   function v12Result(Q, q) {
-    if (Q.type === 'sort') return `<ul class="v12-sort v12-resl">${Q.items.map(([id, x]) => { const want = Q.correct[id], had = (q.sorted || {})[id], ok = had === want;
-      return `<li class="v12-item ${ok ? 'ok' : 'no'}"><b>${esc(x)}</b>: ${esc(bucketLabel(Q, want))}${ok ? '' : `<span class="v12-res">${esc(t('v12Wrong', bucketLabel(Q, want)))}</span>`}</li>`; }).join('')}</ul>`;
+    // An item's optional third field is its short name for this list (a long card is not repeated in full: less to read after the answer).
+    if (Q.type === 'sort') return `<ul class="v12-sort v12-resl">${Q.items.map(([id, x, s]) => { const want = Q.correct[id], had = (q.sorted || {})[id], ok = had === want;
+      return `<li class="v12-item ${ok ? 'ok' : 'no'}"><b>${esc(s || x)}</b>: ${esc(bucketLabel(Q, want))}${ok ? '' : `<span class="v12-res">${esc(t('v12Wrong', bucketLabel(Q, want)))}</span>`}</li>`; }).join('')}</ul>`;
     const picked = q.picked || [];
     return `<ol class="v12-spot v12-resl">${Q.lines.map(([id, x]) => { const err = Q.correct.includes(id), tap = picked.includes(id);
       return err || tap ? `<li class="v12-line ${err === tap ? 'ok' : 'no'}"><span class="v12-tx">${esc(x)}</span><span class="v12-res">${esc(err ? (tap ? t('v12Found') : t('v12Missed')) : t('v12NotErr'))}</span></li>` : ''; }).join('')}</ol>`;
   }
+  // v1.2: after the answer the sources are one tap away (a closed "Bronnen"), so the card asks less reading; sourceNone stays a line.
+  const v12Src = Q => Q.sources && Q.sources.length ? `<details class="esc-src v12-src"><summary>${t('v12Sources', Q.sources.length)}</summary><p>${Q.sources.map(srcLink).filter(Boolean).join('; ')}</p></details>` : srcLine(Q);
   const v12After = Q => `<div class="v12-after" aria-label="${esc(Q.afterLabel || 'Chat')}">${Q.after.map(([who, name, x]) => `<p class="${who === 'me' ? 'me' : ''}">${name ? `<b>${esc(name)}</b>` : ''}${esc(x)}</p>`).join('')}</div>`;
   // The tally after a wrong answer: how many items are right (sort), or which part of the errors was found (spot).
   function v12Tally(Q, q, v) {
@@ -2146,10 +2249,11 @@ window.E18_LESSON=@@E18_LESSON@@;
   // The end of a case: the note (digit, drawing, line), "Dit neem je mee" and, for a pair ahead of the guide time, the bonus puzzle.
   function viewNote() {
     const r = run(), R = room(), i = r.ri, last = i === L.rooms.length - 1, b = r.bonus[i];
-    const note = `<div class="v12-note" id="briefje" role="img" aria-label="${esc(t('v12Note') + ': ' + t('v12Digit', R.digit) + '. ' + R.note)}">${icon(R.icon)}<b class="v12-dg" aria-hidden="true">${esc(R.digit)}</b><p aria-hidden="true">${esc(R.note)}</p></div>`;
+    const note = `<div class="v12-note${r.fx === 'note' ? ' stamp' : ''}" id="briefje" role="img" aria-label="${esc(t('v12Note') + ': ' + t('v12Digit', R.digit) + '. ' + R.note)}">${icon(R.icon)}<b class="v12-dg" aria-hidden="true">${esc(R.digit)}</b><p aria-hidden="true">${esc(R.note)}</p></div>`;
     const offer = b === 'offer' ? `<section class="card v12-bonus" id="bonus" aria-labelledby="bonush"><h2 class="h3" id="bonush">${t('v12BonusH')}</h2><p>${t('v12BonusText')}</p><div class="row"><button class="btn esc-go" data-act="bonus-go" id="bonusgo">${t('v12BonusGo')}</button><button class="btn ghost" data-act="bonus-skip">${t('v12BonusSkip')}</button></div></section>` : '';
-    return hud() + `<div class="esc-stage nodocs"><section class="esc-a card v12-closed"><p class="esc-open" tabindex="-1" id="ct">${t('roomDone')}</p>${note}${R.remember ? `<p class="esc-plain"><b>${t('remember')}</b>${esc(R.remember)}</p>` : ''}${offer}
+    const html = hud() + `<div class="esc-stage nodocs${r.fx === 'note' ? ' v12-enter' : ''}"><section class="esc-a card v12-closed"><p class="esc-open" tabindex="-1" id="ct">${t('roomDone')}</p>${note}${R.remember ? `<p class="esc-plain"><b>${t('remember')}</b>${esc(R.remember)}</p>` : ''}${offer}
       ${b === 'offer' ? '' : `<div class="row"><button class="btn esc-go" data-act="next-room" id="nextroom">${last ? t('toLock') : t('nextRoom')}</button></div>`}</section></div>`;
+    r.fx = ''; return html;
   }
   // The cabinet: the notes in the order of play, the planner of the decanaat and the note on the cabinet; the wheels are the lock's own fields.
   function viewKast() {
@@ -2167,7 +2271,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const mins = s => s == null ? '-' : (Math.round(s / 6) / 10).toString().replace('.', ',');
     return `<section class="card esc-wide v12-play" id="speeltest"><h2 class="h3">${t('v12PlayH')}</h2><p class="note">${t('v12PlayNote')}</p><table><thead><tr><th scope="col">${t('v12PlayZaak')}</th><th scope="col">${t('v12PlayMin')}</th><th scope="col">${t('v12PlayBonus')}</th></tr></thead><tbody>`
       + L.rooms.map((R, i) => `<tr><td>${i + 1}. ${esc(R.title)}</td><td>${mins(r.roomSec[i])}</td><td>${r.bonus[i] === 'done' ? 'ja' : r.bonus[i] === 'skip' ? 'overgeslagen' : r.bonus[i] === 'offer' ? 'aangeboden' : 'niet aangeboden'}</td></tr>`).join('')
-      + `</tbody></table><p>${t('v12PlayKast')}: <b>${mins(r.kastSec)}</b> min · ${t('v12PlayStars')}: <b>${r.first}</b> in ${r.done} · ${t('v12PlayHints')}: <b>${r.hints}</b> · ${t('v12PlayWrong')}: <b>${Math.max(0, (r.lockTries || 0) - (r.kastSec != null ? 1 : 0))}</b></p></section>`;
+      + `</tbody></table><p>${t('v12PlayKast')}: <b>${mins(r.kastSec)}</b> min · ${t('v12PlayStars')}: <b>${fmtPts(v12Pts(r))}</b> in ${r.done} · ${t('v12PlayHints')}: <b>${r.hints}</b> · ${t('v12PlayWrong')}: <b>${Math.max(0, (r.lockTries || 0) - (r.kastSec != null ? 1 : 0))}</b></p></section>`;
   }
 
   function viewLock() {
@@ -2229,7 +2333,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function openTick() {
     if (S.view !== 'open') return fxStop(); if (!ACC || !S.run) return; const r = S.run, b = $('opennext'); sceneStart();
-    clearTimeout(annT); annT = setTimeout(() => { const a = $('rankann'), k = rankOf(r.first, r.done); if (a && k) a.textContent = t('accRankSay', t('accRank')[k].toLowerCase(), r.first, r.done); }, RM() ? 400 : 1300);
+    clearTimeout(annT); annT = setTimeout(() => { const a = $('rankann'), k = rankOf(r.first, r.done); if (a && k) a.textContent = t('accRankSay', t('accRank')[k].toLowerCase(), V12 ? v12Pts(r) : r.first, r.done); }, RM() ? 400 : 1300);
     if (b && b.hidden) { clearTimeout(openTimer); openTimer = setTimeout(openShow, Math.max(0, openMs() - (now() - (r.openAt || 0)))); }
   }
   function openShow() { const x = $('opennext'); if (S.view !== 'open' || !x || !x.hidden) return; x.hidden = false; x.focus({ preventScroll: true }); if (x.getBoundingClientRect().bottom > innerHeight) x.scrollIntoView({ block: 'nearest' }); }
@@ -2244,7 +2348,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     sc.querySelectorAll('.r18-dial i').forEach((w, i) => { const k = 16, d = 520 + 90 * i, s = 150 + 60 * i; w.style.setProperty('--wl', s + d - 60 + 'ms');
       w.firstChild.animate([{ transform: `translateY(${-2.25 * (k - 8 - 2 * i)}em)` }, { transform: `translateY(${-2.25 * k}em)` }], { duration: d, delay: s, easing: 'cubic-bezier(.2,.75,.3,1.06)', fill: 'both' }); });
     sc.querySelectorAll('.esc-rank-stars .on').forEach((x, i) => { x.style.animationDelay = 2280 + 58 * i + 'ms'; });
-    sc.addEventListener('animationstart', e => { if (e.animationName === 'r18star' && cnt) cnt.style.setProperty('--n', ++n); });
+    let hh = 0; sc.addEventListener('animationstart', e => { if (e.animationName !== 'r18star' || !cnt) return; if (e.target.closest('.half') && ++hh % 2) return; cnt.style.setProperty('--n', ++n); }); // v1.2: two half stars count one up
     burst(sc); f.t.push(setTimeout(() => { fxStop(); fxFor = r.openAt; sc.querySelectorAll('.r18-lock, .r18-fx').forEach(x => x.remove()); }, SCENE_MS));
     f.skip = e => { if (fx !== f || (e.key && !['Enter', ' ', 'Escape'].includes(e.key)) || (e.target.closest && e.target.closest('#opennext'))) return; e.preventDefault(); sceneDone(); }; // no mousedown: the focus stays on the button
     ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, f.skip));
@@ -2265,12 +2369,12 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), hs = $('hudstars'), src = document.querySelector('#stargot .r18-st'); if (!hs || !src) return;
     const hn = hs.querySelector('.r18-hn'), sb = src.getBoundingClientRect(), hb = hs.getBoundingClientRect(), out = hb.bottom < 6 || hb.top > innerHeight, fly = document.createElement('div'), o = { duration: 640, delay: 220, fill: 'both' }, up = [{ transform: 'translateY(-160%)' }, { transform: 'none' }];
     if (out && innerWidth < 480) return; // a phone: no counter at the top; the pill pops and the bar already has the number
-    hn.textContent = t('accOf', r.first - 1, r.done); if (out) { hs.classList.add('r18-mini'); hs.animate(up, 300); }
+    const gain = V12 && r.q && r.q.halfStar ? .5 : 1; hn.textContent = t('accOf', (V12 ? v12Pts(r) : r.first) - gain, r.done); if (out) { hs.classList.add('r18-mini'); hs.animate(up, 300); }
     const ti = hs.querySelector('.r18-st').getBoundingClientRect(), x = sb.left + sb.width / 2, y = sb.top + sb.height / 2;
-    fly.className = 'r18-fly'; fly.innerHTML = '<i>' + starSvg + '</i>'; fly.style.left = x + 'px'; fly.style.top = y + 'px'; document.body.appendChild(fly);
+    fly.className = 'r18-fly'; fly.innerHTML = '<i>' + (gain < 1 ? '<span class="r18-st half">' + starSvg + starSvg + '</span>' : starSvg) + '</i>'; fly.style.left = x + 'px'; fly.style.top = y + 'px'; document.body.appendChild(fly);
     fly.animate([{ transform: 'none' }, { transform: `translateX(${ti.left + ti.width / 2 - x}px)` }], Object.assign({ easing: 'cubic-bezier(.5,0,.7,1)' }, o));
     fly.firstChild.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: `translateY(${(ti.top + ti.height / 2 - y) * .55}px) scale(1.5) rotate(110deg)`, opacity: 1, offset: .45 }, { transform: `translateY(${ti.top + ti.height / 2 - y}px) scale(.8) rotate(216deg)`, opacity: 1 }], Object.assign({ easing: 'cubic-bezier(.3,.5,.5,1)' }, o)).finished.then(() => {
-      fly.remove(); hn.textContent = t('accOf', r.first, r.done); hs.classList.remove('r18-pop'); void hs.offsetWidth; hs.classList.add('r18-pop');
+      fly.remove(); hn.textContent = t('accOf', V12 ? v12Pts(r) : r.first, r.done); hs.classList.remove('r18-pop'); void hs.offsetWidth; hs.classList.add('r18-pop');
       if (out) hs.animate(up.slice().reverse(), { duration: 280, delay: 1000 }).finished.then(() => hs.classList.remove('r18-mini'));
     }, () => fly.remove());
   }
@@ -2879,8 +2983,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     plog('start', { variant: L.variant || 'basis', lang });
     if (L.check) { S.view = 'check'; S.phase = 'start'; render(); } else enterRoom(0);
   }
-  function enterRoom(i) { const r = run(); if (!r.t0) r.t0 = now(); r.ri = i; r.qi = 0; r.roomT0 = now(); S.view = 'intro'; render('#rt'); }
-  function showQ(i) { const r = run(); r.qi = i; r.q = { t0: now(), tries: 0, first: undefined, hint: false, state: 'ask', right: false, tried: [], picked: [], raw: '', numErr: false, multiErr: false, sorted: {} }; S.view = 'q'; render('#qp'); firstSpot(); }
+  function enterRoom(i) { const r = run(); if (!r.t0) r.t0 = now(); r.ri = i; r.qi = 0; r.roomT0 = now(); S.view = 'intro'; if (V12) r.fx = 'intro'; render('#rt'); }
+  function showQ(i) { const r = run(); if (V12) r.fx = 'q'; r.qi = i; r.q = { t0: now(), tries: 0, first: undefined, hint: false, state: 'ask', right: false, tried: [], picked: [], raw: '', numErr: false, multiErr: false, sorted: {} }; S.view = 'q'; render('#qp'); firstSpot(); }
   // Chromebook fold (stem G4 E5): at 1366 x 768 a long rule box or document can end below the screen, so the line a question needs is cut off. On the
   // first view of a question with a pointer to a rule or document line, the page scrolls just enough to bring that line (all of them for a list) into
   // view, never past the top of the question block, so the prompt stays on screen. Nothing is marked. The scroll is made in the same task as the render,
@@ -2903,14 +3007,14 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), q = r.q, Q = ques(), R = room();
     if (q.state === 'done' || q.state === 'gate' || !readReady(q)) return; // v1.1: no new choice during the read time
     q.tries++; if (q.tries === 1) q.first = v;
-    if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (q.tries === 1 && !q.hint) { r.first++; if (V12 && Q.bonus) r.bstars = (r.bstars || 0) + 1; } } // "In één keer goed": first try and no hint (stem G4 E4)
+    if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (q.tries === 1 && !q.hint) { r.first++; if (V12 && Q.bonus) r.bstars = (r.bstars || 0) + 1; } else if (V12 && q.tries === 2 && !hintOf(q)) { q.halfStar = true; r.half = (r.half || 0) + 1; if (Q.bonus) r.bhalf = (r.bhalf || 0) + 1; } } // "In één keer goed": first try and no hint (stem G4 E4)
     else if (q.tries === 1) { q.state = 'retry'; if (Q.type === 'single') q.tried.push(v); if (ACC) q.readAt = now(); if (V12) q.tally = v12Tally(Q, q, v); }
     else { q.state = 'gate'; q.right = false; q.gateAt = now(); q.spotSeen = false; q.noSpot = false; } // E18-GATE: read before the answer shows
     if (q.state === 'done') { r.done++; if (V12 && !Q.bonus) r.std = (r.std || 0) + 1; }
     if (q.state === 'done') { const big = typeof q.first === 'number' && !(Math.abs(q.first) <= 10000000); // privacy item 7: a typed number above 10,000,000 (a phone number?) is never sent
       plog('answer', Object.assign({ room: R.id, q: Q.id }, big ? {} : { choice: q.first }, { first: q.right && q.tries === 1, tries: q.tries, hint: hintOf(q), sec: Math.round((now() - q.t0) / 1000), right: q.right === true })); }
     render(q.state === 'done' ? '#fb' : '#nudge', true); inView(q.state === 'done' ? '#fb' : '#nudge');
-    if (ACC && !RM()) { if (q.state !== 'done') shake(Q, v); else if (q.tries === 1 && !q.hint) requestAnimationFrame(starFly); }
+    if (ACC && !RM()) { if (q.state !== 'done') shake(Q, v); else if ((q.tries === 1 && !q.hint) || q.halfStar) requestAnimationFrame(starFly); }
   }
   function reveal() { // E18-GATE: the right answer after the reading time
     const r = run(), q = r.q, Q = ques(), R = room();
@@ -2930,7 +3034,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     render(d.view === 'q' ? (r.q.state === 'done' ? '#fb' : r.q.state === 'retry' ? '#nudge' : '#qp') : d.view === 'clue' ? (V12 || r.clue.state !== 'done' ? '#ct' : '#cluefb') : d.view === 'stop' ? '#stoph' : FOCUS[d.view]);
   }
   // v1.2: after the standard puzzles (or the bonus) the case closes with its note; the room event is logged once, when the note first shows.
-  function toNote() { const r = run(), R = room(), i = r.ri; r.clue = r.clue || { state: 'done', right: true };
+  function toNote() { const r = run(), R = room(), i = r.ri; r.fx = 'note'; r.clue = r.clue || { state: 'done', right: true };
     if (r.digits[i] == null) { r.digits[i] = R.digit; r.roomSec[i] = Math.round((now() - r.roomT0) / 1000); plog('room', { room: R.id, sec: r.roomSec[i] }); LOG.flush();
       if (bonusIdx(R) >= 0 && r.bonus[i] == null) r.bonus[i] = v12Ahead() ? 'offer' : 'none'; }
     S.view = 'clue'; render('#ct'); }
@@ -2957,7 +3061,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     r.lockTries++; r.lockLast = code;
     const opened = code === lockCode(); if (opened && V12) r.kastSec = elapsed();
     plog('lock', { opened, sec: elapsed() });
-    if (opened) { r.lockErr = false; r.endSec = elapsed(); if (L.check) { S.view = 'open'; r.openAt = now(); render('#openh'); clearTimeout(openTimer); openTick(); /* audit 4 Dec: no jump after 2 s, the button moves on */ } else finish(); }
+    if (opened) { r.lockErr = false; r.endSec = elapsed(); r.score = routeScore(r); try { window.E18_ROUTE_SCORE = Object.freeze(Object.assign({}, r.score)); } catch (e) { /* read-only window: the run keeps it */ } if (L.check) { S.view = 'open'; r.openAt = now(); render('#openh'); clearTimeout(openTimer); openTick(); /* audit 4 Dec: no jump after 2 s, the button moves on */ } else finish(); }
     else { r.lockErr = true; render('#d0', true); inView('#lockerr'); }
   }
   // Stopped before the lock opened (teacher's code typed in, or skipped): one lock event {opened:false}, then the end check and the end screen as normal.

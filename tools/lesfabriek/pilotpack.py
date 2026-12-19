@@ -331,6 +331,7 @@ def sec_checklist(L):
         key = {**ALIAS, **OPT.get('alias', {})}.get(p['title'], p['title'])
         if key == 'Reserve': continue
         txt = SHORT.get(key, sents(p['text'])[0]).format(n=n, c=' en een controlevraag' if L.nctl else '')
+        if key == 'Klassikale start' and 'klasvideo' in p['text']: txt = 'schermen dicht, de klasvideo (of de tekst van de spelleiderskaart). Nog geen datum of regel.'  # Route 18 v1.2, 19 Dec 2026
         label = key if key in SHORT and not OPT.get('title_label') else p['title']
         h += f'<tr><td style="width:19px">{cb}</td><td class="m">{p["from"]} tot {p["to"]}</td><td>{e(label)}: {e(txt)}</td></tr>'
     h += '</table>'
@@ -616,10 +617,22 @@ def main():
             # Route 18 v1.2 (pilotafwijking 4): the rooms are cases ("zaken") and the lock is the cabinet; the code follows the planner on the cabinet.
             # The product name "Kamers op papier" and the lesson "Op kamers" stay.
             if not d.get('prologue'): return htm
-            for a_, b_ in [('Kijk of de cijfers in de volgorde van de kamers staan.', 'Kijk of de briefjes in de volgorde van de jaarplanner op de kast liggen, niet in de volgorde van de zaken.'),
-                           ('Na drie foute codes laat het slot per kamer het cijfer zien.', 'Na drie foute codes laat de kast de code zien.')]:
+            # Factcheck 18 Dec 2026 (E1 to E7): v1.2 has no room key and no lock but a cabinet; per case only the seconds go out (event room: room, sec),
+            # at the cabinet whether it opened and after how many seconds (event lock). The answer of a sort or spot puzzle is a list of short codes.
+            for a_, b_ in [('Gaat het slot niet open? Kijk of de cijfers in de volgorde van de kamers staan.', 'Gaat de kast niet open? Leg de briefjes in de volgorde van de jaarplanner op de kast, niet in de volgorde van de zaken.'),
+                           ('Het slot zegt dat het nog niet opengaat. Kijk of de cijfers in de volgorde van de kamers staan.', 'De kast gaat niet open. Kijk of de briefjes in de volgorde van de jaarplanner op de kast liggen, niet in de volgorde van de zaken.'),
+                           ('Na drie foute codes laat het slot per kamer het cijfer zien.', 'Na drie foute codes laat de kast de code zien.'),
+                           ('<h3>Het slot gaat niet open</h3>', '<h3>De archiefkast gaat niet open</h3>'),
+                           ('Per kamer: seconden en hoe vaak het tweetal de kamersleutel probeerde (0 tot 2). Bij het slot: seconden, slot open.', 'Per zaak: seconden. Bij de archiefkast: seconden en of hij openging.'),
+                           ('het eerst gekozen antwoord (een letter of getal)', 'het eerst gekozen antwoord (een letter, een getal of een lijstje korte codes; nooit getypte tekst)'),
+                           ('welk antwoord jullie eerst kozen (een letter of een getal)', 'welk antwoord jullie eerst kozen (een letter, een getal of een lijstje korte codes, nooit getypte tekst)'),
+                           ('hoeveel seconden een vraag en een kamer duurden, hoe vaak jullie de kamersleutel probeerden (0 tot 2), of het slot openging,', 'hoeveel seconden een puzzel en een zaak duurden, of de archiefkast openging,'),
+                           ('Kamers, tips, slot, check en eindscherm werken bij Ja en bij Nee.', 'Zaken, tips, archiefkast, check en eindscherm werken bij Ja en bij Nee.'),
+                           ('<b>Code van het slot.</b>', '<b>Code van de archiefkast.</b>'), ('anders kan een volgende klas het slot openen zonder te spelen', 'anders kan een volgende klas de kast openen zonder te spelen'),
+                           ('Lees de code van het slot niet voor.', 'Lees de code van de kast niet voor.'), ('de antwoorden en de code van het slot', 'de antwoorden en de code van de archiefkast'),
+                           ('Kamers op papier, 1 per tweetal.', 'Kamers op papier (de papieren versie, blad 11), 1 per tweetal.'), ('Een set kamers op papier voor dit tweetal.', 'Kamers op papier (blad 11) voor dit tweetal.')]:
                 htm = htm.replace(a_, b_)
-            keep = {'Kamers op papier': '\x00A', 'op kamers': '\x00B', 'Op kamers': '\x00C', 'Per kamer: seconden en hoe vaak': '\x00D'}  # D: the words of privacy.html
+            keep = {'Kamers op papier': '\x00A', 'op kamers': '\x00B', 'Op kamers': '\x00C', '<span>Kamers</span>': '\x00D'}  # D: "Kamers" (wonen) on the evaluation sheet
             for k_, v_ in keep.items(): htm = htm.replace(k_, v_)
             htm = re.sub(r'\b([Kk])amer(s)?\b', lambda m: ('Z' if m.group(1) == 'K' else 'z') + ('aken' if m.group(2) else 'aak'), htm)
             for k_, v_ in keep.items(): htm = htm.replace(v_, k_)
@@ -644,6 +657,12 @@ def main():
         # generated 06 and 09. All after section 05, so the answer sheet (04) stays on page 9 (Lesdag link #page=9).
         repo_pdf = lambda n: f'{REPO}/docenten/{n}' if os.path.exists(f'{REPO}/docenten/{n}') else None
         extra = {'bij-storing.pdf': repo_pdf('bij-storing.pdf')}
+        if d.get('prologue') and extra['bij-storing.pdf'] and os.path.exists(f'{REPO}/docenten/bij-storing.html'):
+            # Route 18 v1.2 (factcheck 18 Dec 2026, E2 and E3): the static sheet speaks of rooms and the lock; this pack gets the same sheet in v1.2 words.
+            # On its own page: the sheet's CSP meta would stay on the shared page (set_content writes into the same document) and block the styles
+            # of every section rendered after it.
+            pg2 = br.new_page(); pg2.set_content(v12words(open(f'{REPO}/docenten/bij-storing.html', encoding='utf-8').read())); pg2.wait_for_timeout(150)
+            extra['bij-storing.pdf'] = f'{td}/07b-storing.pdf'; pg2.pdf(path=extra['bij-storing.pdf'], prefer_css_page_size=True, print_background=True); pg2.close()
         has66 = bool(repo_pdf('klasstrook.pdf'))
         paper66 = {n: (repo_pdf(n) if has66 else None) for n in ('klasstrook.pdf', 'exit-ticket.pdf', 'evaluatie-docent.pdf')}
         lp = render('01-lesplan', sec_lesplan(L))

@@ -8,7 +8,7 @@ for l in json.load(open(repo+'/lessons.json'))['lessons']:
     s=l['slug']; p=f'{repo}/pilotpakket/{s}.pdf'
     if not os.path.exists(p): continue
     t=re.sub(r'\s+',' ',subprocess.run(['pdftotext','-layout',p,'-'],capture_output=True,text=True).stdout)
-    c=re.search(r'Code van het slot: (\d{4})',t) or re.search(r'\bCode (\d{4})\b',t)
+    c=re.search(r'Code van (?:het slot|de archiefkast): (\d{4})',t) or re.search(r'\bCode (\d{4})\b',t)
     d=re.search(r'[Gg]econtroleerd op (\d{1,2}) ('+'|'.join(MONTHS)+r') (20\d\d)',t)
     # eerste datum na 'De les is gecontroleerd op' (lesdatum), niet de privacy-datum
     d2=re.search(r'De les is gecontroleerd op (\d{1,2}) ('+'|'.join(MONTHS)+r') (20\d\d)',t)
