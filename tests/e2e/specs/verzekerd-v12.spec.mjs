@@ -13,7 +13,7 @@ import { REPO } from '../lib/servers.mjs';
 
 const FROZEN = JSON.parse(fs.readFileSync(new URL('../lib/verzekerd-v1.0-frozen.json', import.meta.url), 'utf8'));
 const CHECK_SHA = '1cd74ce37b3246c20133652147eb664f299a733d1b67e7abefe35bb9a8b61507'; // afwijking 5: the check of v1.0 and v1.1
-const MAIN = 'd40b8da'; // main when this branch was made: Route 18 v1.2 and Verzekerd v1.1
+const MAIN = 'd53a966'; // main after the merge of #148 (19 Dec 2026): Route 18 v1.2 and Verzekerd v1.1; the branch was made on d40b8da, same files
 const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const cut = (raw, a, b) => raw.slice(raw.indexOf(a) + a.length, raw.indexOf(b));
 const sha256 = s => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
@@ -180,6 +180,50 @@ test('Weet je nog? before case 2, 3 and 4: no documents, no star, nothing sent; 
   for (const [i, d] of [...'2384'].entries()) await p.locator('#d' + i).fill(d);
   await p.locator('form[data-form="lock"] button[type="submit"]').click();
   await expect(p.locator('#lockerr')).toHaveText(L.kast.wrongPlay);
+  for (const [i, d] of [...'2348'].entries()) await p.locator('#d' + i).fill(d);
+  await p.locator('form[data-form="lock"] button[type="submit"]').click();
+  await expect(p.locator('#opennext')).toBeAttached();
+});
+
+// ---------- the review of 19 Dec 2026 (GO MET EISEN): MOET 1 to 5 ----------
+test('review MOET 1, 2 and 5: not insured, not "doing nothing"; no class video of v1.2 claimed; the boss sentence is whole', () => {
+  const L = SRC(), all = pupilTexts(L).join(' \n ');
+  expect(all).not.toMatch(/niks doe|Doe je niks|doe je niets|regel je niets|regelt geen zorgverzekering|regelt niets voor/i); // the source is about who is not insured
+  const z1b = L.rooms[0].questions.find(Q => Q.id === 'z1b-yara'), opt = Object.fromEntries(z1b.options);
+  expect(opt[z1b.correct]).toContain('Ben je niet verzekerd? Dan krijg je een brief van het CAK');
+  expect(opt[z1b.correct]).toContain('Kijk na of dat geregeld is.');
+  expect(opt.d).toBe('Klopt. Maar haast heeft het niet: voor de zorgverzekering bestaat geen boete.'); // wholly wrong now, not half true
+  expect(L.rooms[0].docs.yara.messages.find(m => m[0] === 'y2')[2]).toBe('En wat als ik straks niet verzekerd ben?');
+  expect(L.rooms[1].recall.q).toBe('Yara is 18 en blijkt niet verzekerd voor zorg. Wat gebeurt er?');
+  expect(L.boss.items.find(x => x.id === 'b-niet').prompt).toBe('Je bent 18 en niet verzekerd voor zorg. Wat gebeurt er?');
+  expect(L.debrief).toContain('Stelling 3. Ben je 18? Dan blijft je zorgverzekering gratis zolang je thuis woont.');
+  expect(L.teacher.faq.map(f => f.q)).toContain('Loopt mijn verzekering vanzelf door als ik 18 word?');
+  expect(L.boss.items.find(x => x.id === 'b-wie').rows.find(r => r[0] === 'r2')[1]).toBe('Je rijdt met je scooter de spiegel van een auto eraf.');
+  // MOET 2: there is no class video of v1.2; the A4 and the plan say so, and the video page says the Verzekerd videos belong to v1.1
+  const a4 = fs.readFileSync(path.join(REPO, 'tools', 'spelleiderskaart-verzekerd.html'), 'utf8'), plan0 = L.teacher.plan[0].text;
+  for (const x of [a4, plan0]) { expect(x).not.toContain('klasvideo van versie 1.2'); expect(x).toContain('nog geen video voor versie 1.2'); }
+  expect(fs.readFileSync(path.join(REPO, 'docenten', 'videos.html'), 'utf8')).toContain("deze drie video's horen bij versie 1.1");
+});
+
+test('review MOET 3: case 4 has two puzzels for everyone and the voluntary own risk as its one bonus; the guide line matches; Snel klaar? holds the expected loss', async ({ page, context }) => {
+  const L = SRC();
+  for (const R of L.rooms) { expect(R.questions.filter(Q => !Q.bonus), R.id).toHaveLength(2); expect(R.questions.filter(Q => Q.bonus), R.id).toHaveLength(1); } // the engine offers one bonus per case and says "2 puzzels"
+  expect(L.rooms[3].questions.map(Q => [Q.id, !!Q.bonus])).toEqual([['z4r-rijen', false], ['z4a-wadlicht', false], ['z4b-vrijwillig', true]]);
+  expect(L.rooms.flatMap(R => R.questions).map(Q => Q.id)).not.toContain('z4c-verwacht');
+  expect(L.fast.q).toContain('verwachte schadebedrag'); expect(L.fast.a).toContain('€ 25');
+  expect(L.guideAt).toEqual([5, 10, 15, 19]);
+  const { p, L: PL } = await pupil(page, context);
+  await toPuzzle(p, PL, 'z4r-rijen');
+  await expect(p.locator('.esc-a .eyebrow').first()).toHaveText('Puzzel 1 van 2'); await expect(p.locator('#v12next')).toContainText('Puzzel 1 van 2');
+  await answerQ(p, PL.rooms[3].questions[0], false); await p.locator('[data-act="next-q"]').click();
+  await expect(p.locator('.esc-a .eyebrow').first()).toHaveText('Puzzel 2 van 2');
+  await answerQ(p, PL.rooms[3].questions[1], false); await p.locator('[data-act="next-q"]').click();
+  await expect(p.locator('#briefje')).toBeVisible();
+  await p.locator('#bonusgo').click(); // a fast pair is ahead: the bonus of case 4 is the voluntary own risk
+  await expect(p.locator('.v12-bonustag')).toBeVisible();
+  expect((await qOf(p, PL)).id).toBe('z4b-vrijwillig');
+  await answerQ(p, PL.rooms[3].questions[2], false); await p.locator('[data-act="next-q"]').click();
+  await p.locator('[data-act="next-room"]').click();
   for (const [i, d] of [...'2348'].entries()) await p.locator('#d' + i).fill(d);
   await p.locator('form[data-form="lock"] button[type="submit"]').click();
   await expect(p.locator('#opennext')).toBeAttached();

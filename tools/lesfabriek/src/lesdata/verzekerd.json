@@ -308,7 +308,7 @@
                         [
                             "y2",
                             "them",
-                            "En wat gebeurt er als ik niks doe?"
+                            "En wat als ik straks niet verzekerd ben?"
                         ]
                     ]
                 },
@@ -454,7 +454,7 @@
                         ],
                         [
                             "b",
-                            "Klopt. Je regelt nu een eigen zorgverzekering, en daar hoort premie bij. Doe je niks? Dan krijg je een brief van het CAK, en later een boete."
+                            "Klopt. Je hebt nu een eigen zorgverzekering nodig, en daar hoort premie bij. Kijk na of dat geregeld is. Ben je niet verzekerd? Dan krijg je een brief van het CAK, en later een boete."
                         ],
                         [
                             "c",
@@ -462,7 +462,7 @@
                         ],
                         [
                             "d",
-                            "Klopt. Doe je niks, dan merk je pas iets als je ziek wordt. Dan betaal je de rekening van de dokter zelf."
+                            "Klopt. Maar haast heeft het niet: voor de zorgverzekering bestaat geen boete."
                         ]
                     ],
                     "correct": "b",
@@ -474,8 +474,8 @@
                             "i4"
                         ]
                     },
-                    "retry": "Lees de eerste twee regels van het infoblad. Wat verandert er als je 18 bent? En wat staat er over niks doen?",
-                    "consequence": "Met dat antwoord regelt Yara niets, en krijgt ze later een boete.",
+                    "retry": "Lees de eerste twee regels van het infoblad. Wat verandert er als je 18 bent? En wat staat er over niet verzekerd zijn?",
+                    "consequence": "Met dat antwoord kijkt Yara niets na. Is ze niet verzekerd, dan volgt een boete.",
                     "hint": "Kijk naar het woord 18 in het infoblad.",
                     "after": [
                         [
@@ -500,7 +500,7 @@
                         ]
                     ],
                     "afterLabel": "Chat met Yara",
-                    "explain": "Onder 18 betaal je geen premie. Ben je 18, dan regel je een eigen zorgverzekering. Doe je niets, dan stuurt het CAK een brief. Regel je het dan niet binnen 3 maanden, dan krijg je een boete.",
+                    "explain": "Onder 18 betaal je geen premie. Ben je 18, dan heb je een eigen zorgverzekering nodig: kijk na of die geregeld is. Ben je niet verzekerd, dan stuurt het CAK een brief, en zorg die je nodig hebt, betaal je zelf. Regel je het niet binnen 3 maanden, dan krijg je een boete.",
                     "short": "Antwoord aan Yara",
                     "sources": [
                         "roPremie",
@@ -570,9 +570,9 @@
             "icon": "wegwijzer",
             "note": "2 van de 6 verzekeringen moet Yara hebben.",
             "clue": "Tel bij puzzel 1 hoeveel verzekeringen Yara moet hebben. Schrijf dat cijfer op.",
-            "remember": "Woon je in Nederland? Dan moet je een basisverzekering voor zorg hebben. Staat er een auto, motor, scooter of brommer op je naam? Dan ook een WA. De rest kies je zelf. Ben je 18? Regel dan een eigen zorgverzekering, anders volgt een brief en later een boete.",
-            "teacherNote": "Drie soorten: altijd verplicht (basisverzekering zorg), verplicht in één situatie (WA bij een voertuig op je naam) en vrijwillig (de rest). Nieuw in v1.2: wat je regelt als je 18 wordt (eigen zorgverzekering, premie, brief van het CAK en boete). Vraag wie al 18 is en of dat geregeld is, zonder namen.",
-            "teacherDetail": "Basisverzekering verplicht voor wie in Nederland woont of werkt (Rijksoverheid; Zvw art. 2 lid 1), op elke leeftijd; voor een minderjarige zorgt de ouder met gezag ervoor (Zvw art. 2 lid 3). Uitzonderingen: militaire ambtenaar in werkelijke dienst en wie van de SVB een ontheffing wegens gemoedsbezwaren heeft (Zvw art. 2 lid 2; Rijksoverheid). Zonder ontheffing van de SVB ben je niet gemoedsbezwaard; de ontheffing is persoonlijk en geldt per gezinslid; je betaalt dan een bijdragevervangende belasting en het CAK vergoedt zorgkosten uit je saldo (CAK). Rijksoverheid noemt ook mensen die via een Europese instelling (GSZV) of een internationale organisatie verzekerd zijn: zij hebben geen recht op een Nederlandse basisverzekering. Voor buitenlandse studenten hangt het af van waar ze vandaan komen en wat ze naast hun studie doen. Aanvullende verzekering niet verplicht (Rijksoverheid). WA-verzekering verplicht voor de bezitter en voor wie op het kenteken staat, als het motorrijtuig op de weg staat of rijdt, of op naam staat (WAM art. 2 lid 1); ook bij duurzaam gebruik zonder eigendom (Rijksoverheid; WAM art. 2 lid 2); niet zolang het voertuig bij de RDW geschorst is (WAM art. 2 lid 3). Wie gemoedsbezwaren heeft tegen elke verzekering, kan een vrijstelling krijgen van de minister van Financiën. Je krijgt dan per voertuig een bewijs dat hoogstens een jaar geldt (WAM art. 18 en 19; Stcrt. 2025, 40148). Rijksoverheid noemt auto, motor, scooter, brommer, speedpedelec en snorfiets. Aansprakelijkheid, inboedel en reis zijn niet verplicht (Wijzer in geldzaken, secundair). Bijzondere gevallen met een verplichte aansprakelijkheidsverzekering (bijvoorbeeld bij een jachtakte) zijn niet gecontroleerd. Uitwonende kinderen op de polis van de ouders: per verzekeraar anders; vaak genoemde voorwaarden zijn voltijd studeren, ongehuwd, ingeschreven in Nederland en soms een leeftijdsgrens (twee commerciële pagina's, alleen ter controle gelezen, niet genoemd in de les). Sinds 13 november 2026 noemt de regelbox de uitzonderingen niet meer bij naam: alleen dat ze zeldzaam zijn en niet voor de mensen in de les gelden. Niet verzekerd: het CAK stuurt een brief; binnen 3 maanden afsluiten, anders een boete; na 2 boetes meldt het CAK je aan bij een zorgverzekeraar en houdt 12 maanden premie in (Rijksoverheid, gelezen 19 december 2026). Onder 18 geen premie (Rijksoverheid). De leerlingtekst noemt geen bedrag en geen precieze ingangsdatum van de premie.",
+            "remember": "Woon je in Nederland? Dan moet je een basisverzekering voor zorg hebben. Staat er een auto, motor, scooter of brommer op je naam? Dan ook een WA. De rest kies je zelf. Ben je 18? Kijk na of je een eigen zorgverzekering hebt, en reken op premie. Niet verzekerd: een brief van het CAK en later een boete.",
+            "teacherNote": "Drie soorten: altijd verplicht (basisverzekering zorg), verplicht in één situatie (WA bij een voertuig op je naam) en vrijwillig (de rest). Nieuw in v1.2: wat je regelt als je 18 wordt (eigen zorgverzekering en premie; wie niet verzekerd is, krijgt een brief van het CAK en later een boete). Vraag wie al 18 is en of dat geregeld is, zonder namen.",
+            "teacherDetail": "Basisverzekering verplicht voor wie in Nederland woont of werkt (Rijksoverheid; Zvw art. 2 lid 1), op elke leeftijd; voor een minderjarige zorgt de ouder met gezag ervoor (Zvw art. 2 lid 3). Uitzonderingen: militaire ambtenaar in werkelijke dienst en wie van de SVB een ontheffing wegens gemoedsbezwaren heeft (Zvw art. 2 lid 2; Rijksoverheid). Zonder ontheffing van de SVB ben je niet gemoedsbezwaard; de ontheffing is persoonlijk en geldt per gezinslid; je betaalt dan een bijdragevervangende belasting en het CAK vergoedt zorgkosten uit je saldo (CAK). Rijksoverheid noemt ook mensen die via een Europese instelling (GSZV) of een internationale organisatie verzekerd zijn: zij hebben geen recht op een Nederlandse basisverzekering. Voor buitenlandse studenten hangt het af van waar ze vandaan komen en wat ze naast hun studie doen. Aanvullende verzekering niet verplicht (Rijksoverheid). WA-verzekering verplicht voor de bezitter en voor wie op het kenteken staat, als het motorrijtuig op de weg staat of rijdt, of op naam staat (WAM art. 2 lid 1); ook bij duurzaam gebruik zonder eigendom (Rijksoverheid; WAM art. 2 lid 2); niet zolang het voertuig bij de RDW geschorst is (WAM art. 2 lid 3). Wie gemoedsbezwaren heeft tegen elke verzekering, kan een vrijstelling krijgen van de minister van Financiën. Je krijgt dan per voertuig een bewijs dat hoogstens een jaar geldt (WAM art. 18 en 19; Stcrt. 2025, 40148). Rijksoverheid noemt auto, motor, scooter, brommer, speedpedelec en snorfiets. Aansprakelijkheid, inboedel en reis zijn niet verplicht (Wijzer in geldzaken, secundair). Bijzondere gevallen met een verplichte aansprakelijkheidsverzekering (bijvoorbeeld bij een jachtakte) zijn niet gecontroleerd. Uitwonende kinderen op de polis van de ouders: per verzekeraar anders; vaak genoemde voorwaarden zijn voltijd studeren, ongehuwd, ingeschreven in Nederland en soms een leeftijdsgrens (twee commerciële pagina's, alleen ter controle gelezen, niet genoemd in de les). Sinds 13 november 2026 noemt de regelbox de uitzonderingen niet meer bij naam: alleen dat ze zeldzaam zijn en niet voor de mensen in de les gelden. Niet verzekerd: het CAK stuurt een brief; binnen 3 maanden afsluiten, anders een boete; na 2 boetes meldt het CAK je aan bij een zorgverzekeraar en houdt 12 maanden premie in (Rijksoverheid, gelezen 19 december 2026). Zonder verzekering betaal je zorg zelf (Rijksoverheid). Of de polis vanzelf doorloopt als je 18 wordt, verschilt per zorgverzekeraar; de les zegt daarom niet dat niets doen tot een boete leidt, maar: kijk na of het geregeld is. Onder 18 geen premie (Rijksoverheid). De leerlingtekst noemt geen bedrag en geen precieze ingangsdatum van de premie.",
             "discuss": [
                 "Wat moet jij regelen als je 18 wordt? Wie helpt je daarbij?"
             ],
@@ -581,12 +581,14 @@
                 "infoblad.i1, z1b.explain": "roPremie (gelezen 19 december 2026): \"Voor kinderen onder de 18 jaar betaalt u geen premie.\" en \"Het kan zijn dat u recht heeft op zorgtoeslag.\"",
                 "infoblad.i2, remember (eigen zorgverzekering)": "ro18 (gelezen 19 december 2026): onder \"Direct regelen\" staan \"Eigen zorgverzekering regelen\" en \"Zorgtoeslag aanvragen\".",
                 "infoblad.i3": "roER (gelezen 19 december 2026): \"U betaalt een eigen risico als u 18 jaar of ouder bent en gebruikmaakt van zorg uit het basispakket.\"",
-                "infoblad.i4, z1a.consequence, z1b.b, z1b.explain, remember (brief en boete)": "roNiet (gelezen 19 december 2026): \"Als u niet verzekerd bent, stuurt het CAK u daarover een brief.\" \"U moet dan binnen 3 maanden een zorgverzekering afsluiten\" \"Doet u dat niet, dan krijgt u een boete.\"",
                 "infoblad.i5, z1b.after (zorgtoeslag)": "roPremie (gelezen 19 december 2026): \"Voor kinderen onder de 18 jaar betaalt u geen premie.\" en \"Het kan zijn dat u recht heeft op zorgtoeslag.\" ro18 (gelezen 19 december 2026): onder \"Direct regelen\" staan \"Eigen zorgverzekering regelen\" en \"Zorgtoeslag aanvragen\".",
                 "z1b.after (huisarts)": "roER (gelezen 19 december 2026): \"Voor de volgende zorg uit het basispakket betaalt u geen eigen risico:\" ... \"huisartsenzorg (waaronder de huisartsenpost);\" Ziekenhuis meestal wel: regel r4 van zaak 4 (v1.1, roER en roMis).",
                 "z1a.explain (waarvoor de WA is)": "Geen nieuw feit: rij t6 van de tafel uit v1.1 (roWA).",
                 "rules.r2": "Geen nieuw feit: dezelfde regel als in v1.1 (roWA, wam), met de voertuigen in een andere volgorde.",
-                "z1c.l1": "Geen nieuw feit: roAanv (v1.1): een aanvullende verzekering is niet verplicht."
+                "z1c.l1": "Geen nieuw feit: roAanv (v1.1): een aanvullende verzekering is niet verplicht.",
+                "infoblad.i4, z1a.consequence, z1b.b, z1b.consequence, z1b.explain, remember (niet verzekerd: brief en boete)": "roNiet (gelezen 19 december 2026): \"Als u niet verzekerd bent, stuurt het CAK u daarover een brief.\" \"U moet dan binnen 3 maanden een zorgverzekering afsluiten\" \"Doet u dat niet, dan krijgt u een boete.\" Sinds de review van 19 december 2026 zegt de les dit over wie niet verzekerd is, niet over wie niets doet: wie 18 wordt en niets doet, is niet vanzelf onverzekerd.",
+                "z1b.explain (zorg zelf betalen), z1b.d (afleider)": "roNiet (gelezen 19 december 2026): \"Heeft u medische zorg nodig terwijl u nog geen verzekering heeft? Dan betaalt u de kosten zelf.\" Afleider d (\"voor de zorgverzekering bestaat geen boete\") is fout volgens dezelfde pagina: \"Doet u dat niet, dan krijgt u een boete.\"",
+                "z1b.b en remember (kijk na), teacher.faq (loopt de verzekering door?)": "ro18 (gelezen 19 december 2026): \"Iedereen vanaf 18 jaar moet (verplicht) een eigen zorgverzekering hebben.\" en \"Regel dit binnen een maand na je verjaardag.\" Of een polis vanzelf doorloopt, verschilt per zorgverzekeraar (review 19 december 2026, alleen ter controle gelezen: Consumentenbond en Univé); de les noemt geen verzekeraar."
             }
         },
         {
@@ -595,11 +597,11 @@
             "where": "maandag 4 oktober 2027, 13.15 uur",
             "intro": "In juni woonde Noor (18) nog thuis. Ze was verzekerd via de aansprakelijkheidsverzekering van haar ouders. Die week ging er van alles mis.",
             "recall": {
-                "q": "Yara is net 18 en regelt niets voor haar zorgverzekering. Wat gebeurt er?",
+                "q": "Yara is 18 en blijkt niet verzekerd voor zorg. Wat gebeurt er?",
                 "options": [
                     [
                         "a",
-                        "Niets. Ze blijft meeverzekerd bij haar ouders tot ze op kamers gaat."
+                        "Niets. Tot ze op kamers gaat, hoeft dat niet."
                     ],
                     [
                         "b",
@@ -1286,30 +1288,6 @@
                     ],
                     "note": "Alle zorg was nodig, met een verwijzing als dat moest. Alles komt uit de basisverzekering. Wadlicht rekent beide ziekenhuisbehandelingen volledig mee voor het eigen risico. Er gelden voor deze behandelingen geen extra uitzonderingen. De kosten zijn het hele bedrag per keer.",
                     "plain": "Eigen risico: het deel van je zorgkosten dat je zelf betaalt. Premie: wat je verzekering kost. Spoedeisende hulp: de afdeling van het ziekenhuis voor spoed. Huisartsenpost: de huisarts 's avonds, 's nachts en in het weekend. Huidspecialist: een arts in het ziekenhuis voor je huid."
-                },
-                "tel": {
-                    "type": "listing",
-                    "site": "telefoonwinkel-zeestad.example (verzonnen)",
-                    "title": "Telefoonverzekering bij je nieuwe telefoon",
-                    "price": "€ 100 per jaar",
-                    "facts": [
-                        [
-                            "f1",
-                            "Wat is verzekerd?",
-                            "Schade aan je telefoon, zoals een kapot scherm"
-                        ],
-                        [
-                            "f2",
-                            "Diefstal",
-                            "niet verzekerd"
-                        ],
-                        [
-                            "f3",
-                            "Eigen risico",
-                            "geen"
-                        ]
-                    ],
-                    "plain": "Verwacht schadebedrag: de kans op schade keer het bedrag van de schade."
                 }
             },
             "rules": {
@@ -1338,6 +1316,49 @@
                 ]
             },
             "questions": [
+                {
+                    "id": "z4r-rijen",
+                    "type": "single",
+                    "docs": [
+                        "zorg"
+                    ],
+                    "prompt": "Welke rijen van Mijn Wadlicht tellen mee voor het eigen risico?",
+                    "task": "Kijk per rij welke zorg het is. Lees dan regel 3 en regel 4.",
+                    "options": [
+                        [
+                            "a",
+                            "Alle vier de rijen: alles komt uit de basisverzekering"
+                        ],
+                        [
+                            "b",
+                            "Rij 1 en 3: de zorg in het ziekenhuis"
+                        ],
+                        [
+                            "c",
+                            "Rij 2 en 4: de huisarts en de huisartsenpost"
+                        ],
+                        [
+                            "d",
+                            "Alleen rij 1: de spoedeisende hulp"
+                        ]
+                    ],
+                    "correct": "b",
+                    "pointTo": {
+                        "rules": [
+                            "r3",
+                            "r4"
+                        ]
+                    },
+                    "retry": "Lees regel 3. Voor welke zorg betaal je geen eigen risico? Welke rijen zijn dat?",
+                    "consequence": "Wie de huisarts meetelt, denkt dat Noor meer zelf betaalt dan klopt.",
+                    "hint": "Regel 3 noemt de zorg zonder eigen risico. Welke rijen zijn dat?",
+                    "explain": "Voor de huisarts en de huisartsenpost betaal je geen eigen risico: rij 2 en 4 tellen niet mee. Rij 1 en 3 zijn zorg in het ziekenhuis. Die tellen wel mee.",
+                    "short": "Welke rijen tellen mee?",
+                    "sources": [
+                        "roER",
+                        "roMis"
+                    ]
+                },
                 {
                     "id": "z4a-wadlicht",
                     "type": "number",
@@ -1373,6 +1394,7 @@
                 {
                     "id": "z4b-vrijwillig",
                     "type": "single",
+                    "bonus": true,
                     "docs": [
                         "zorg"
                     ],
@@ -1411,36 +1433,12 @@
                     "consequence": "Wie alleen naar de korting kijkt, betaalt bij een grote rekening veel meer.",
                     "hint": "Stap 1: met € 900 eigen risico betaalt Noor de € 470 zelf. Dat is € 70 meer dan met € 400 eigen risico. Stap 2: de premiekorting is 12 keer € 20.",
                     "explain": "Met € 900 eigen risico betaalt Noor de € 470 helemaal zelf: € 70 meer dan met € 400 eigen risico. De premiekorting is 12 × € 20 = € 240. Samen betaalt ze € 170 minder. Met een grote ziekenhuisrekening betaal je tot € 900. Dan is het € 260 duurder.",
-                    "short": "Vrijwillig eigen risico",
+                    "short": "Bonus: vrijwillig eigen risico",
                     "sources": [
                         "zvw20",
                         "roER",
                         "sylG1",
                         "sylVwo"
-                    ]
-                },
-                {
-                    "id": "z4c-verwacht",
-                    "type": "number",
-                    "unit": "€",
-                    "bonus": true,
-                    "docs": [
-                        "tel"
-                    ],
-                    "prompt": "Wat is het verwachte schadebedrag per jaar, zonder verzekering?",
-                    "situ": "Stel: de kans dat Noors telefoon in een jaar kapotgaat, is 1 op 10. Een reparatie kost dan € 250. Het verwachte schadebedrag is de kans keer het bedrag.",
-                    "correct": 25,
-                    "pointTo": {
-                        "plain": "de kans op schade keer het bedrag van de schade"
-                    },
-                    "retry": "Eén reparatie kost € 250. De kans is 1 op 10. Welk deel van € 250 is dat?",
-                    "consequence": "Zonder deze som weet Noor niet wat ze met de premie koopt.",
-                    "hint": "1 op 10 is hetzelfde als 10 procent.",
-                    "explain": "10 procent van € 250 is € 25 per jaar. De premie is € 100: meer dan de verwachte schade. Bij echte verzekeringen kan dat verschil anders zijn. Met een verzekering betaal je voor zekerheid. Of je dat wilt, hangt af van hoe erg jij risico vindt. En of je € 250 zelf kunt betalen.",
-                    "short": "Bonus: verwacht schadebedrag",
-                    "sources": [
-                        "sylG1",
-                        "wig"
                     ]
                 }
             ],
@@ -1459,7 +1457,9 @@
                 "recall": "Geen nieuw feit: regel r1 van zaak 3 (BW 7:941 lid 1).",
                 "z4a.explain, remember (betalingsregeling)": "roER (gelezen 19 december 2026): \"Bij de zorgverzekeraar kunt u een betalingsregeling afspreken en het eigen risico in termijnen betalen.\"",
                 "z4a.example, z4b.example": "Geen nieuw feit: rekenvoorbeelden met dezelfde regels (r2, r4 en r5), andere bedragen.",
-                "zorg (rijen op datum)": "Verzonnen data: de spoedeisende hulp staat nu op 14 januari (was 3 april), zodat de ziekenhuisrijen rij 1 en 3 zijn. Bedragen en soorten zorg zijn gelijk aan v1.1."
+                "zorg (rijen op datum)": "Verzonnen data: de spoedeisende hulp staat nu op 14 januari (was 3 april), zodat de ziekenhuisrijen rij 1 en 3 zijn. Bedragen en soorten zorg zijn gelijk aan v1.1.",
+                "z4b (bonus)": "Geen nieuw feit. Sinds de review van 19 december 2026 een bonuspuzzel, zodat een gemiddeld tweetal de kast haalt; het vrijwillig eigen risico komt voor iedereen terug in stelling 4 van de nabespreking.",
+                "z4r (welke rijen tellen mee)": "Geen nieuw feit: regel r3 en r4 (v1.1, roER en roMis). De stap die z4a al vroeg (tel de rekeningen die meetellen), sinds de review van 19 december 2026 een eigen puzzel: zo heeft zaak 4 twee puzzels voor iedereen, zoals de motor zegt, nu het vrijwillig eigen risico een bonuspuzzel is."
             }
         }
     ],
@@ -1467,7 +1467,7 @@
         "Klopt het of klopt het niet? Bespreek het samen. In de klas stem je straks met je vingers: 1 is klopt, 2 is klopt niet.",
         "Stelling 1. Op kamers moet je een inboedelverzekering hebben.",
         "Stelling 2. Voor de huisarts betaal je eigen risico.",
-        "Stelling 3. Ben je 18 en regel je niets? Dan blijf je gewoon meeverzekerd bij je ouders.",
+        "Stelling 3. Ben je 18? Dan blijft je zorgverzekering gratis zolang je thuis woont.",
         "Stelling 4. Een hoger vrijwillig eigen risico is altijd voordeliger.",
         "Wat ga jij deze maand checken, en met wie?"
     ],
@@ -1545,13 +1545,13 @@
             "Deze les raadt geen verzekering en geen verzekeraar aan. Wat je verzekert, kies je zelf.",
             "Versie 1.2 is voor havo en vwo. Voor vmbo-t en mbo 2 is ze niet getest: gebruik daar het reserveadres verzekerd-v11/ (versie 1.1)."
         ],
-        "goal": "1. De leerling kan drie soorten verzekeringen uit elkaar houden: altijd verplicht (de basisverzekering voor zorg), verplicht in één situatie (een WA-verzekering voor een scooter, brommer, motor of auto op je naam) en vrijwillig (zoals aansprakelijkheid, inboedel en reis), en kan zeggen waarvoor zo'n verzekering is. 2. De leerling kan in voorwaarden opzoeken wat verzekerd is en wat niet, en zo zeggen of schade gedekt is. 3. De leerling kan uitrekenen wat de verzekeraar betaalt boven het verplicht eigen risico van 2027, en een vrijwillig eigen risico afwegen tegen premiekorting. Een verwacht schadebedrag berekenen oefent alleen de bonuspuzzel van zaak 4. 4. De leerling weet hoe je schade meldt: op tijd, met bewijs en eerlijk.",
+        "goal": "1. De leerling kan drie soorten verzekeringen uit elkaar houden: altijd verplicht (de basisverzekering voor zorg), verplicht in één situatie (een WA-verzekering voor een scooter, brommer, motor of auto op je naam) en vrijwillig (zoals aansprakelijkheid, inboedel en reis), en kan zeggen waarvoor zo'n verzekering is. 2. De leerling kan in voorwaarden opzoeken wat verzekerd is en wat niet, en zo zeggen of schade gedekt is. 3. De leerling kan uitrekenen wat de verzekeraar betaalt boven het verplicht eigen risico van 2027. Een vrijwillig eigen risico afwegen tegen premiekorting oefenen de bonuspuzzel van zaak 4 en stelling 4 van de nabespreking. Een verwacht schadebedrag berekenen staat alleen in Snel klaar? op het eindscherm. 4. De leerling weet hoe je schade meldt: op tijd, met bewijs en eerlijk.",
         "plan": [
             {
                 "from": 0,
                 "to": 2,
                 "title": "Klassikale start",
-                "text": "Laat de tweetallen hun apparaat aanzetten en de link openen vóór de bel. Daarna gaat het scherm even dicht. Speel de klasvideo van versie 1.2 (docenten/videos.html) of lees de tekst op de spelleiderskaart voor. Noem nog geen regel of bedrag: die komen na de startcheck. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+                "text": "Laat de tweetallen hun apparaat aanzetten en de link openen vóór de bel. Daarna gaat het scherm even dicht. Lees de tekst op de spelleiderskaart voor. Er is nog geen video voor versie 1.2; de video's van Verzekerd op docenten/videos.html horen bij versie 1.1. Noem nog geen regel of bedrag: die komen na de startcheck. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
             },
             {
                 "from": 2,
@@ -1586,7 +1586,7 @@
                 "from": 33,
                 "to": 40,
                 "title": "Nabespreken",
-                "text": "Score (1 minuut): wie had bij de start- en bij de eindcheck 3 of 4 goed? Het hoogste getal van de eindbaas gaat als klasrecord op het bord, zonder naam. Dan de vier stellingen van het eindscherm (5 minuten): iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geeft u het antwoord. Alle vier kloppen niet (antwoordblad en spelleiderskaart). Sluit af met: wat ga jij deze maand checken? Zaak 4 niet gehaald? Reken bij stelling 4 het voorbeeld van Mila voor. Kort de nabespreking nooit in tot minder dan 5 minuten."
+                "text": "Score (1 minuut): wie had bij de start- en bij de eindcheck 3 of 4 goed? Het hoogste getal van de eindbaas gaat als klasrecord op het bord, zonder naam. Dan de vier stellingen van het eindscherm (5 minuten): iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geeft u het antwoord. Alle vier kloppen niet (antwoordblad en spelleiderskaart). Sluit af met: wat ga jij deze maand checken? Zaak 4 niet gehaald, of de bonus van zaak 4 niet gedaan? Reken bij stelling 4 het voorbeeld van Mila voor. Kort de nabespreking nooit in tot minder dan 5 minuten."
             },
             {
                 "from": 40,
@@ -1614,7 +1614,7 @@
             "Deze les raadt geen verzekering en geen verzekeraar aan. Zeg niet wat slim is. Of je je verzekert, hangt af van je geld en van hoe erg je een risico vindt.",
             "Vraag niet naar zorgkosten of ziektes van leerlingen. Zaak 4 gaat over Noor.",
             "Veel leerlingen zijn nog geen 18. Voor hen geldt nog geen eigen risico. Zeg erbij dat zaak 4 vooruitkijkt.",
-            "Alleen voor de economiedocent: zaak 4 oefent het verwachte schadebedrag en de afweging tussen eigen risico en premiekorting. Het eigen risico is ook een middel tegen moral hazard. Zaak 1 past bij averechtse selectie: een verplichte verzekering gaat die tegen. Havo 2027: G1.1, G1.4, G2.2 en G2.3. Vwo 2027 (conceptsyllabus): G4.1, G4.2, G4.4 en G4.5. Bij vwo 6 is de winst tussen startcheck en eindcheck vaak klein. Kijk vooral naar vraag 3.",
+            "Alleen voor de economiedocent: zaak 4 oefent het eigen risico: welke zorg meetelt en wat de verzekeraar daarboven betaalt. De afweging tussen eigen risico en premiekorting is een bonuspuzzel van zaak 4 en komt voor iedereen terug in stelling 4; het verwachte schadebedrag staat in Snel klaar? op het eindscherm. Het eigen risico is ook een middel tegen moral hazard. Zaak 1 past bij averechtse selectie: een verplichte verzekering gaat die tegen. Havo 2027: G1.1, G1.4, G2.2 en G2.3. Vwo 2027 (conceptsyllabus): G4.1, G4.2, G4.4 en G4.5. Bij vwo 6 is de winst tussen startcheck en eindcheck vaak klein. Kijk vooral naar vraag 3.",
             "Zaak 3 gaat over een inbraak. Heeft een leerling dat meegemaakt? Laat die leerling zelf kiezen of hij meedoet."
         ],
         "faq": [
@@ -1637,6 +1637,10 @@
             {
                 "q": "Moet ik als 17-jarige al een zorgverzekering hebben?",
                 "a": "Ja. Een basisverzekering is er voor elke leeftijd. Onder 18 regelt een ouder die. Vanaf de eerste dag van de maand na je 18e verjaardag betaal je premie, en vanaf dan geldt ook het eigen risico. Word je in 2027 18? Dan betaal je dat jaar maar een deel van de € 400: alleen voor de tijd vanaf de maand na je verjaardag."
+            },
+            {
+                "q": "Loopt mijn verzekering vanzelf door als ik 18 word?",
+                "a": "Dat verschilt per zorgverzekeraar. Vraag het na. Reken in elk geval op premie vanaf de maand na je verjaardag."
             },
             {
                 "q": "Mijn ouders hebben geen aansprakelijkheidsverzekering. Wat nu?",
@@ -1676,7 +1680,7 @@
                 [
                     "1",
                     "Antwoord aan Yara",
-                    "Klopt. Je regelt nu een eigen zorgverzekering, en daar hoort premie bij. Doe je niks? Dan een brief van het CAK, en later een boete."
+                    "Klopt. Je hebt nu een eigen zorgverzekering nodig, en daar hoort premie bij. Kijk na of dat geregeld is. Ben je niet verzekerd? Dan krijg je een brief van het CAK, en later een boete."
                 ],
                 [
                     "1",
@@ -1730,18 +1734,18 @@
                 ],
                 [
                     "4",
+                    "Welke rijen tellen mee?",
+                    "Rij 1 en 3 (ziekenhuis). Niet: rij 2 en 4 (huisarts en huisartsenpost)."
+                ],
+                [
+                    "4",
                     "Wadlicht betaalt",
                     "€ 70 (€ 470 min € 400)"
                 ],
                 [
                     "4",
-                    "Vrijwillig eigen risico",
+                    "Bonus: vrijwillig eigen risico",
                     "€ 170 minder"
-                ],
-                [
-                    "4",
-                    "Bonus: verwacht schadebedrag",
-                    "€ 25"
                 ],
                 [
                     "4",
@@ -1756,7 +1760,7 @@
                 [
                     "",
                     "Nabespreking: vier stellingen",
-                    "Alle vier kloppen niet. 1: inboedel kies je zelf, ook op kamers. 2: voor de huisarts en de huisartsenpost betaal je geen eigen risico. 3: onder 18 betaal je geen premie; ben je 18, dan regel je een eigen zorgverzekering, anders een brief van het CAK en later een boete. 4: bij een grote rekening betaal je meer (tot € 900)."
+                    "Alle vier kloppen niet. 1: inboedel kies je zelf, ook op kamers. 2: voor de huisarts en de huisartsenpost betaal je geen eigen risico. 3: vanaf 18 heb je een eigen zorgverzekering nodig en betaal je premie. Niet verzekerd: een brief van het CAK en later een boete. 4: bij een grote rekening betaal je meer (tot € 900)."
                 ]
             ],
             "after": "Start- en eindcheck vorm A: A1 Een WA-verzekering; A2 Nee, want het zijn je eigen spullen; A3 € 700; A4 Dat is misleiden. Je kunt je recht op geld verliezen. Vorm B: B1 Een basisverzekering voor zorg; B2 Ja, want de telefoon is van een ander; B3 € 500; B4 Je misleidt de verzekeraar. Je kunt je geld verliezen."
@@ -1931,8 +1935,8 @@
     },
     "readAid": true,
     "fast": {
-        "q": "Noor kiest € 500 vrijwillig eigen risico en krijgt € 240 korting per jaar. Bij welke zorgkosten is dat even duur als niet kiezen?",
-        "a": "Bij € 640. Zonder vrijwillig eigen risico betaalt ze € 400 zelf. Met € 900 eigen risico betaalt ze € 640 zelf, min € 240 korting: ook € 400."
+        "q": "Noors telefoon gaat in een jaar met een kans van 1 op 10 kapot. Een reparatie kost dan € 250. Wat is het verwachte schadebedrag per jaar? Dat is de kans keer het bedrag. Een telefoonverzekering kost € 100 per jaar: is dat meer of minder dan de verwachte schade?",
+        "a": "€ 25 per jaar: 10 procent van € 250. De premie van € 100 is meer dan de verwachte schade. Met een verzekering betaal je voor zekerheid. Of je dat wilt, hangt af van hoe erg jij risico vindt, en of je € 250 zelf kunt betalen."
     },
     "lessonVersion": "1.2",
     "changes": [
@@ -1949,7 +1953,7 @@
         {
             "v": "1.2",
             "date": "2026-12-19",
-            "text": "Het kantoor van de geldcoach (concept-afwijking 8), op dezelfde motor als Route 18 v1.2: een proloog, vier zaken met twee puzzels en een bonuspuzzel, een briefje met een cijfer per zaak en een archiefkast. Vragen met meer antwoorden zijn nu sorteerpuzzels: per regel een vak. Rekenen met een uitgewerkt voorbeeld en stappen. Weet je nog? aan het begin van zaak 2, 3 en 4. Nieuw: wat je regelt als je 18 wordt (eigen zorgverzekering, brief van het CAK, boete), dat een verzekeraar bij fraude ook je polis kan stoppen, en een betalingsregeling voor het eigen risico. Na de eindcheck de eindbaas Het spreekuur, met een nepmail van een verzonnen zorgverzekeraar. Vier stellingen bij de nabespreking en een nieuw strookje. Zaak 3 (melden) komt nu vóór het rekenen. Start- en eindcheck en slotcode 2348 zijn niet veranderd."
+            "text": "Het kantoor van de geldcoach (concept-afwijking 8), op dezelfde motor als Route 18 v1.2: een proloog, vier zaken met twee puzzels en een bonuspuzzel, een briefje met een cijfer per zaak en een archiefkast. Vragen met meer antwoorden zijn nu sorteerpuzzels: per regel een vak. Rekenen met een uitgewerkt voorbeeld en stappen. Weet je nog? aan het begin van zaak 2, 3 en 4. Nieuw: wat je regelt als je 18 wordt (eigen zorgverzekering en premie; niet verzekerd: brief van het CAK en boete), dat een verzekeraar bij fraude ook je polis kan stoppen, en een betalingsregeling voor het eigen risico. Na de eindcheck de eindbaas Het spreekuur, met een nepmail van een verzonnen zorgverzekeraar. Vier stellingen bij de nabespreking en een nieuw strookje. Zaak 3 (melden) komt nu vóór het rekenen; in zaak 4 eerst welke zorg meetelt voor het eigen risico, dan de som; het vrijwillig eigen risico is een bonuspuzzel en het verwacht schadebedrag staat in Snel klaar?. Start- en eindcheck en slotcode 2348 zijn niet veranderd."
         }
     ],
     "accuracy": {
@@ -1962,7 +1966,7 @@
         5,
         10,
         15,
-        20
+        19
     ],
     "bonusLeadSec": 90,
     "prologue": {
@@ -2300,7 +2304,7 @@
             {
                 "id": "b-niet",
                 "type": "tap",
-                "prompt": "Je bent 18 en regelt geen zorgverzekering. Wat gebeurt er?",
+                "prompt": "Je bent 18 en niet verzekerd voor zorg. Wat gebeurt er?",
                 "n": 2,
                 "options": [
                     [
@@ -2421,7 +2425,7 @@
                     ],
                     [
                         "r2",
-                        "Je rijdt met je scooter een spiegel van een auto."
+                        "Je rijdt met je scooter de spiegel van een auto eraf."
                     ],
                     [
                         "r3",
@@ -2646,8 +2650,8 @@
     "_bron": {
         "_uitleg": "Bron per nieuwe zin buiten de zaken, gelezen 19 december 2026.",
         "prologue (Waartoe: boete)": "roNiet (gelezen 19 december 2026): \"Als u niet verzekerd bent, stuurt het CAK u daarover een brief.\" \"U moet dan binnen 3 maanden een zorgverzekering afsluiten\" \"Doet u dat niet, dan krijgt u een boete.\"",
-        "debrief en teacher.plan Nabespreken (antwoorden bij de stellingen)": "1: Wijzer in geldzaken en regel r3 van zaak 1 (v1.1): inboedel is vrijwillig. 2: roER (gelezen 19 december 2026): \"Voor de volgende zorg uit het basispakket betaalt u geen eigen risico:\" ... \"huisartsenzorg (waaronder de huisartsenpost);\" 3: roPremie (gelezen 19 december 2026): \"Voor kinderen onder de 18 jaar betaalt u geen premie.\" en \"Het kan zijn dat u recht heeft op zorgtoeslag.\" roNiet (gelezen 19 december 2026): \"Als u niet verzekerd bent, stuurt het CAK u daarover een brief.\" \"U moet dan binnen 3 maanden een zorgverzekering afsluiten\" \"Doet u dat niet, dan krijgt u een boete.\" 4: geen nieuw feit, puzzel z4b (zvw20): bij een grote rekening betaal je tot € 900, dan is het duurder.",
-        "fast": "Geen nieuw feit: de extra rekenvraag uit debrief en teacherDetail van v1.1 (antwoord € 640).",
+        "debrief en teacher.plan Nabespreken (antwoorden bij de stellingen)": "1: Wijzer in geldzaken en regel r3 van zaak 1 (v1.1): inboedel is vrijwillig. 2: roER (gelezen 19 december 2026): \"Voor de volgende zorg uit het basispakket betaalt u geen eigen risico:\" ... \"huisartsenzorg (waaronder de huisartsenpost);\" 3: ro18 (gelezen 19 december 2026): \"Iedereen vanaf 18 jaar moet (verplicht) een eigen zorgverzekering hebben.\" roPremie (gelezen 19 december 2026): \"Voor kinderen onder de 18 jaar betaalt u geen premie.\" en \"Het kan zijn dat u recht heeft op zorgtoeslag.\" roNiet (gelezen 19 december 2026): \"Als u niet verzekerd bent, stuurt het CAK u daarover een brief.\" \"U moet dan binnen 3 maanden een zorgverzekering afsluiten\" \"Doet u dat niet, dan krijgt u een boete.\" 4: geen nieuw feit, puzzel z4b (zvw20): bij een grote rekening betaal je tot € 900, dan is het duurder.",
+        "fast": "Geen nieuw feit: de bonuspuzzel z4c-verwacht van de eerste opzet van v1.2 (sylG1, wig), sinds de review van 19 december 2026 de vraag Snel klaar? op het eindscherm. De motor biedt per zaak één bonuspuzzel aan; in zaak 4 is dat nu het vrijwillig eigen risico. De rekenvraag met € 640 staat nog bij zaak 4 (discuss) voor de docent.",
         "slip en plan": "Geen nieuwe feiten: het strookje vraagt een eigen check, een datum, met wie, en een zin over waarom het belangrijk is (zoals strookje 2.0 bij Route 18, afwijking 7)."
     },
     "recallLagSec": 30

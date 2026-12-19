@@ -94,6 +94,8 @@ def build(slug, short_care=0):
                     g, keys = 'Score met handopsteken. Dan de vier stellingen van het eindscherm: iedereen stemt tegelijk (1 vinger klopt, 2 vingers klopt niet), een leerling zegt waarom, dan het antwoord. Alle vier kloppen niet; de antwoorden staan op het docentenscherm, het antwoordblad en de spelleiderskaart.', ('Zaak 4 niet gehaald', 'Kort de nabespreking')
                 if p['title'] == 'Klassikale start' and 'klasvideo' in p['text']:  # Route 18 v1.2 (19 Dec 2026): the klasvideo, not open questions
                     g, keys = 'Apparaten aan, daarna schermen even dicht. Speel de klasvideo, of lees de tekst van de spelleiderskaart voor.', ('Noem nog geen', 'Loopt het inloggen', 'Sla deze')
+                elif p['title'] == 'Klassikale start' and 'Lees de tekst op de spelleiderskaart voor' in p['text']:  # Verzekerd v1.2 (review 19 Dec 2026): no video yet, read aloud
+                    g, keys = 'Apparaten aan, daarna schermen even dicht. Lees de tekst van de spelleiderskaart voor; er is nog geen video voor deze versie.', ('Noem nog geen', 'Loopt het inloggen', 'Sla deze')
                 txt = g + ' ' + (pick(p['text'], *keys) if keys else '')
                 if p['title'] == 'Uitleg en inloggen': txt = txt.replace('Zeg: de verhalen', 'Zeg: de verhalen')
             else: txt = p['text']
