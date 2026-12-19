@@ -265,9 +265,11 @@ export function simulateAll(o) {
 }
 
 // Set the wedstrijd flag of every lesson to its simulation outcome (and never for Route 18 and Verzekerd). Returns the changes.
+// A pilot lesson marked 'proef' (the pilot trial, decision Olivier 19 December 2026) keeps that mark: it is no simulation outcome.
 export function writeFlags(catalog, results) {
   const changes = [];
   for (const l of catalog.lessons) {
+    if (l.wedstrijd === 'proef' && (NEVER.includes(l.slug) || l.variantOf === 'route-18')) continue;
     const r = results.find((x) => x.slug === l.slug);
     const want = !!(r && r.flag) && !NEVER.includes(l.slug);
     if (l.wedstrijd !== want) changes.push([l.slug, l.wedstrijd, want]);

@@ -10,6 +10,7 @@ import P from '../../live/core/protocol.js';
 import RC from '../../live/core/relay-core.js';
 import B from '../../live/core/board.js';
 import Rg from '../../live/core/regie.js';
+import Ca from '../../live/core/catalog.js';
 import { catalogIndex } from '../src/shared.js';
 import { ev, begin } from './helpers.mjs';
 
@@ -365,9 +366,14 @@ test('protocol: the comment about the class goal matches the code (the ack carri
 test('catalog: variants point at their base lesson; Route 18 and Verzekerd never; the base and the variant both exist', () => {
   const bySlug = Object.fromEntries(catalog.lessons.map((l) => [l.slug, l]));
   const variants = catalog.lessons.filter((l) => l.variantOf);
-  assert.deepEqual(variants.map((l) => [l.slug, l.variantOf]).sort(), [['eerste-bijbaan-mbo', 'eerste-bijbaan'], ['je-eerste-maand-vmbo', 'eerste-maand'], ['studiefinanciering-mbo', 'studiefinanciering']]);
+  assert.deepEqual(variants.map((l) => [l.slug, l.variantOf]).sort(), [['eerste-bijbaan-mbo', 'eerste-bijbaan'], ['je-eerste-maand-vmbo', 'eerste-maand'], ['route-18-v11', 'route-18'], ['studiefinanciering-mbo', 'studiefinanciering']]);
   for (const v of variants) { assert.ok(bySlug[v.variantOf], v.variantOf); assert.equal(bySlug[v.variantOf].variantOf, undefined, 'one level only'); }
-  for (const never of ['route-18', 'verzekerd']) assert.equal(bySlug[never].variantOf, undefined);
+  for (const base of ['route-18', 'verzekerd']) assert.equal(bySlug[base].variantOf, undefined);
+  // The reserve address of Route 18 (v1.1 at route-18-v11/, pilot trial 19 December 2026): a variant of Route 18 that sends the
+  // product of Route 18 itself, also a pilot trial lesson; only a reserve may carry the product of its base.
+  assert.deepEqual([bySlug['route-18-v11'].reserve, bySlug['route-18-v11'].product, bySlug['route-18-v11'].wedstrijd], [true, 'escape18-route-18', 'proef']);
+  assert.deepEqual(Ca.validate(catalog), []);
+  assert.ok(Ca.validate({ generated: 'x', lessons: [Object.assign({}, bySlug['route-18-v11'], { reserve: false })] }).some((e) => /product/.test(e)));
   // the class goal follows the variant's own rooms
   const base = bySlug['eerste-bijbaan'], mbo = bySlug['eerste-bijbaan-mbo'];
   assert.equal(B.classGoal([{ roomsDone: [] }, { roomsDone: [] }], mbo.rooms).goal, P.classGoal(2, mbo.rooms.length));

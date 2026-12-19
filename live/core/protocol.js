@@ -33,7 +33,19 @@
   var RECOVERY_TRIES = 5, RECOVERY_LOCK_MS = 10 * 60 * 1000; // DO16: 5 wrong recovery codes, then 10 minutes closed
   // SP2: game forms. 'klasdoel' (default for everyone): one class goal, no team on the board. 'race': the class goal plus the
   // top 3 on care score. The teacher switches with one click ({t:'vorm', vorm}), also during the lesson.
-  var VORMEN = ['klasdoel', 'race'];
+  // 'banen' (decision Olivier, 19 December 2026, replaces v3 "geen racebanen" for this form only): the race to the exit, one
+  // lane per team in a fixed name order (never sorted on the score, no place numbers in the lanes), a short animation on the
+  // board for a right answer and a calm other one for a wrong one; the top 3 can be shown or hidden with one click.
+  var VORMEN = ['klasdoel', 'race', 'banen'];
+  // Pilot trial (decision Olivier, 19 December 2026): these lessons may run live only as a documented trial in pilot classes
+  // whose teacher opts in, with a key (pilot key or test key), never as an ordinary live lesson. In the live catalog they carry
+  // wedstrijd: 'proef' (never true; tools/pilotpoort.py rule 4). The lesson files stay byte-identical to main.
+  var PROEF_LESSEN = ['route-18', 'route-18-v11', 'verzekerd'];
+  // After the lesson: one tap question per team, "Maakte de race de les leuker?" ({t:'mening', v}). Kept per team only until
+  // the class is wiped, never shown per team; the teacher sees the class count from MIN_MENING answers, the anonymous counts
+  // (relay/src/tellingen.js) keep it from 5 teams as well.
+  var MENING = ['ja', 'beetje', 'nee'];
+  var MIN_MENING = 5;
   // SP2: class goal = round(teams x rooms of the lesson x GOAL_FACTOR), at least 1. The factor is set again after the trial lessons.
   var GOAL_FACTOR = 0.6;
   var ENDED_TTL_MS = 10 * 60 * 1000, HARD_TTL_MS = 12 * 60 * 60 * 1000;
@@ -66,12 +78,15 @@
   // The ack only confirms frames ({t:'ack', seq} or {t:'ack', upto, s}). The class goal goes to pupils as its own message
   // ({t:'doel', open, goal}): in the welcome, with every fallback request, and as a broadcast only when the number of open
   // rooms or of teams changes (S4).
+  // mening (pupil, after the lesson): {t:'mening', v: 'ja' | 'beetje' | 'nee'}; the relay confirms it to that team only
+  // ({t:'mening', ok}) and gives the teacher only the class count ({t:'meningen', n, teams} and, from MIN_MENING answers, ja,
+  // beetje and nee). Never who chose what.
   // eindstand (DO7, DM2): at the end of a wedstrijd the relay sends the final team states once to the teacher device, which
   // runs podium, class result and the debrief locally from then on, also after the class is wiped.
   var MSG = {
-    pupilToRelay: ['hello', 'events', 'ping'],
+    pupilToRelay: ['hello', 'events', 'mening', 'ping'],
     teacherToRelay: ['sleutel', 'hello', 'timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'vorm', 'weg', 'hernoem', 'wipe', 'ping'],
-    relayToClient: ['welcome', 'error', 'ack', 'pong', 'snapshot', 'team', 'timer', 'state', 'lesson', 'wait', 'waiting', 'lock', 'teams', 'vorm', 'doel', 'eindstand', 'weg', 'naam']
+    relayToClient: ['welcome', 'error', 'ack', 'pong', 'snapshot', 'team', 'timer', 'state', 'lesson', 'wait', 'waiting', 'lock', 'teams', 'vorm', 'doel', 'eindstand', 'weg', 'naam', 'mening', 'meningen']
   };
   var TEACHER_ONLY = ['timer', 'state', 'lesson', 'lock', 'admit', 'teams', 'vorm', 'weg', 'hernoem', 'wipe'];
   // gone: the class was wiped ("Deze les bestaat niet meer"); docent: a teacher frame without the key; rate: too many frames;
@@ -272,7 +287,7 @@
   return {
     V: V, ALPH: ALPH, B62: B62, CODE_RE: CODE_RE, TEAM_RE: TEAM_RE, KEY_RE: KEY_RE, SLUG_RE: SLUG_RE, PRODUCT_RE: PRODUCT_RE,
     CODE_ALPH: CODE_ALPH, CLASS_RE: CLASS_RE, RECOVERY_RE: RECOVERY_RE,
-    MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_TEAMS_UP: MAX_TEAMS_UP, MAX_BATCH: MAX_BATCH, VORMEN: VORMEN, GOAL_FACTOR: GOAL_FACTOR, classGoal: classGoal, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
+    MAX_FRAME: MAX_FRAME, MAX_TEAMS: MAX_TEAMS, MAX_TEAMS_UP: MAX_TEAMS_UP, MAX_BATCH: MAX_BATCH, VORMEN: VORMEN, PROEF_LESSEN: PROEF_LESSEN, MENING: MENING, MIN_MENING: MIN_MENING, GOAL_FACTOR: GOAL_FACTOR, classGoal: classGoal, ENDED_TTL_MS: ENDED_TTL_MS, HARD_TTL_MS: HARD_TTL_MS,
     STOP_GRACE_MS: STOP_GRACE_MS, LATE_MS: LATE_MS, HTTP_ONLINE_MS: HTTP_ONLINE_MS, RECOVERY_TRIES: RECOVERY_TRIES, RECOVERY_LOCK_MS: RECOVERY_LOCK_MS,
     COLOURS: COLOURS, MODES: MODES, TEAM_NAMES: TEAM_NAMES, STATES: STATES, TIMER_ACTIONS: TIMER_ACTIONS, MSG: MSG, ERRORS: ERRORS, TEACHER_ONLY: TEACHER_ONLY,
     EVENT_TYPES: Object.keys(TYPES), cleanEvent: cleanEvent, scrubText: scrubText,

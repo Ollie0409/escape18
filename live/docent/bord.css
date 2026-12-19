@@ -30,7 +30,7 @@
 .pj-lobby{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;font:700 clamp(16px,2.4vh,26px)/1.2 var(--body)}
 .pj-lobby li{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border:2px solid var(--line);border-radius:999px;background:var(--panel)}
 
-/* Board (PLAN v3 BO1, BO2, BO4): class goal, top 3, "Bord leeg". No race lanes and no full ranking. Sizes follow the viewport
+/* Board (PLAN v3 BO1, BO2, BO4): class goal, top 3, "Bord leeg", and since 19 December 2026 the race lanes below. No full ranking. Sizes follow the viewport
    height, so the board reads from the back of a classroom at 1280x720 and 1920x1080. Text carries every value; colour and the
    bar only repeat it (not colour alone). Contrast: ink on panel or sun, panel on teal, all at least 4.5:1 (axe in the e2e). */
 .board{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(10px,2vh,24px);font-size:clamp(17px,2.9vh,34px)}
@@ -142,6 +142,101 @@
   .b-goal-bar span,.b-opt-bar span{background:CanvasText}
   .seg .btn[aria-pressed="true"]{outline:3px solid Highlight}
 }
+
+/* Race to the exit (game form 'banen', decision Olivier 19 December 2026). One lane per team in name order: marker and name,
+   a track with one stretch per room and a door at the end, the runner (the team marker) on the track, the rooms as text.
+   Right answer: the runner hops and a star pops up. Wrong answer: the runner sways a little and a circle arrow appears, in grey
+   (calm, never red, no shaking text). A symbol always comes with the movement, so neither colour nor movement is the only cue;
+   with reduced motion there is no movement at all, only the symbol. Sizes follow the number of rows, so 15 teams in two
+   columns read from the back of a classroom at 1920x1080. */
+.b-main.b-race{gap:clamp(8px,1.6vh,20px)}
+.b-race .b-time{font-size:clamp(30px,6vh,76px)}
+.b-race .b-state{font-size:clamp(15px,2.4vh,28px)}
+.b-race .b-goal{padding:clamp(6px,1.2vh,14px) clamp(12px,1.4vw,24px);gap:clamp(4px,.8vh,10px)}
+.b-race .b-goal-text{font-size:clamp(20px,4vh,50px)}
+.b-race .b-goal-bar{height:clamp(14px,2.6vh,32px)}
+.b-race .b-rule{font-size:clamp(15px,2.3vh,28px)}
+.r-body{flex:1;min-height:0;display:flex;flex-direction:column}
+/* The top 3 in the race: one compact row above the lanes (places side by side, names in one line each) */
+.b-race .b-top{flex:0 0 auto;gap:4px}
+.b-race .b-top .b-h{font-size:clamp(13px,1.8vh,20px)}
+.b-race .b-top-list>li,.b-race .b-top-list>li.is-many{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"place names care";align-items:center;padding:4px 12px;gap:4px 12px}
+.b-race .b-place{font-size:clamp(20px,3.4vh,40px)}
+.b-race .b-care b{font-size:clamp(18px,3vh,36px)}
+.b-race .b-names{flex-direction:row;flex-wrap:wrap;gap:2px 14px}
+.b-race .is-many .b-names{display:flex}
+.b-race .b-names .b-mark{font-size:clamp(16px,2.4vh,28px)}
+.b-race .b-name{font-size:clamp(16px,2.4vh,28px)}
+.b-race .b-top .b-note{font-size:clamp(14px,2vh,22px)}
+.r-race{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
+.r-key{display:flex;gap:1.4em;font:700 clamp(13px,1.8vh,20px)/1 var(--body);color:var(--ink)}
+.r-key span{display:inline-flex;align-items:center;gap:.35em}
+.r-key b{font-size:1.25em}
+.r-key svg{width:1.2em;height:1.2em}
+.r-lanes{--rows:8;list-style:none;margin:0;padding:0;flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:clamp(4px,.8vh,10px) clamp(10px,1.2vw,22px);
+  font-size:clamp(13px,calc(56vh / var(--rows) * .42),34px)}
+.r-race.with-top .r-lanes{font-size:clamp(13px,calc(48vh / var(--rows) * .42),32px)}
+.r-c1{grid-template-columns:minmax(0,1fr)}
+.r-c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.r-c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.r-lane{display:grid;grid-template-columns:minmax(0,12.5em) minmax(4em,1fr) auto;align-items:center;gap:.5em;min-height:0;min-width:0;
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius-s);padding:.15em .5em}
+.r-c3 .r-lane{grid-template-columns:minmax(0,10.5em) minmax(3em,1fr) auto}
+.r-lane.is-out{border-color:var(--ink);background:var(--teal-soft)}
+.r-who{display:flex;align-items:center;gap:.4em;min-width:0}
+.r-who .b-mark{font-size:1em}
+.r-name{font:800 1em/1.1 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.r-count{display:inline-flex;align-items:center;gap:.2em;font:800 .95em/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-count svg{width:1em;height:1em}
+/* The track: a line of room stretches, the door at the end, the runner placed by --p (0 start, 1 at the door). */
+.r-track{--tok:1.5em;position:relative;height:1.7em;min-width:0}
+.r-rooms{position:absolute;left:0;right:1.6em;top:50%;height:.5em;transform:translateY(-50%);display:flex;gap:3px}
+.r-rooms i{flex:1;border:2px solid var(--ink);border-radius:999px;background:var(--sunk)}
+.r-rooms i.on{background:var(--teal)}
+.r-door{position:absolute;right:0;top:50%;transform:translateY(-50%);width:1.4em;height:1.4em;color:var(--ink);line-height:0}
+.r-door svg{width:100%;height:100%}
+.r-runner{position:absolute;top:50%;left:calc(var(--p,0) * (100% - var(--tok)));width:var(--tok);height:var(--tok);margin-top:calc(var(--tok) / -2);
+  transition:left .9s cubic-bezier(.3,.8,.3,1)}
+.r-tok{display:block;line-height:0;filter:drop-shadow(0 2px 0 rgba(16,38,47,.35))}
+.r-tok .mk{width:var(--tok);height:var(--tok)}
+.r-fx{position:absolute;left:100%;top:50%;margin-left:.1em;transform:translateY(-50%);font:800 1.15em/1 var(--display);opacity:0;pointer-events:none;white-space:nowrap}
+.fx-goed .r-fx{color:var(--ink);text-shadow:0 0 .15em var(--sun),0 0 .3em var(--sun)}
+.fx-fout .r-fx{color:var(--muted)}
+/* Right answer: a hop and a star (two equal keyframe sets, so the next right answer of the same team starts it again) */
+.fx-goed .r-tok{animation:r-hop-a .9s cubic-bezier(.3,.7,.4,1) 1}
+.fx-goed.fx-odd .r-tok{animation-name:r-hop-b}
+.fx-goed .r-fx{animation:r-star-a 1.6s ease-out 1 forwards}
+.fx-goed.fx-odd .r-fx{animation-name:r-star-b}
+/* Wrong answer: a small slow sway and a circle arrow, no colour flash */
+.fx-fout .r-tok{animation:r-sway-a 1s ease-in-out 1}
+.fx-fout.fx-odd .r-tok{animation-name:r-sway-b}
+.fx-fout .r-fx{animation:r-think-a 1.6s ease-out 1 forwards}
+.fx-fout.fx-odd .r-fx{animation-name:r-think-b}
+@keyframes r-hop-a{0%{transform:translateY(0)}35%{transform:translateY(-45%) scale(1.15)}65%{transform:translateY(0) scale(.95,1.05)}100%{transform:none}}
+@keyframes r-hop-b{0%{transform:translateY(0)}35%{transform:translateY(-45%) scale(1.15)}65%{transform:translateY(0) scale(.95,1.05)}100%{transform:none}}
+@keyframes r-star-a{0%{opacity:0;transform:translateY(-50%) scale(.4) rotate(-30deg)}25%{opacity:1;transform:translateY(-50%) scale(1.4) rotate(0)}70%{opacity:1;transform:translateY(-50%) scale(1)}100%{opacity:0;transform:translateY(-50%) scale(.9)}}
+@keyframes r-star-b{0%{opacity:0;transform:translateY(-50%) scale(.4) rotate(-30deg)}25%{opacity:1;transform:translateY(-50%) scale(1.4) rotate(0)}70%{opacity:1;transform:translateY(-50%) scale(1)}100%{opacity:0;transform:translateY(-50%) scale(.9)}}
+@keyframes r-sway-a{0%,100%{transform:none}25%{transform:rotate(-9deg)}60%{transform:rotate(7deg)}}
+@keyframes r-sway-b{0%,100%{transform:none}25%{transform:rotate(-9deg)}60%{transform:rotate(7deg)}}
+@keyframes r-think-a{0%{opacity:0}20%,75%{opacity:1}100%{opacity:0}}
+@keyframes r-think-b{0%{opacity:0}20%,75%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  /* !important: the odd and even variants above are more specific, and ui.css would otherwise end the star at opacity 0 */
+  .r-lane .r-runner{transition:none!important}
+  .r-lane .r-tok,.r-lane .r-fx{animation:none!important}
+  .fx-goed .r-fx,.fx-fout .r-fx{opacity:1}
+}
+@media (forced-colors: active){
+  .r-rooms i.on{background:CanvasText}
+  .r-lane.is-out{outline:3px solid Highlight}
+}
+/* After the lesson: the tap question on the board (answered on the teams' own screens) */
+.b-mening{display:flex;flex-direction:column;align-items:center;gap:.3em;text-align:center;background:var(--panel);border:3px solid var(--ink);border-radius:var(--radius);padding:clamp(10px,2vh,22px) clamp(14px,2vw,32px);margin:0 auto;max-width:min(100%,1200px)}
+.b-mening-q{font:800 clamp(26px,5vh,60px)/1.15 var(--display)}
+.b-mening-how{font:700 clamp(17px,2.8vh,32px)/1.3 var(--body)}
+.b-mening-n{font:800 clamp(17px,2.8vh,32px)/1.3 var(--display);font-variant-numeric:tabular-nums}
+.b-end:has(.b-mening) .b-result{margin:0}
+.b-end:has(.b-mening){justify-content:center}
 
 /* Board window (bord.html): the board fills the window; the lobby shows how to join */
 body.bw{min-height:100vh;display:flex}

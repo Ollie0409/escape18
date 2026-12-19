@@ -162,7 +162,11 @@
     catalog: null, slowTimer: 0, seq: 0, outbox: [], lostClass: false,
     // Wedstrijdmodus (class mode 'wedstrijd'): own name index, time is up, game form (klasdoel or race) and the class goal
     // ({open, goal} from the relay). PLAN v3 LE3: name, room, own points, in the race also the own care score, the class goal.
-    contest: false, nameI: null, timeUp: false, vorm: 'klasdoel', doel: null
+    contest: false, nameI: null, timeUp: false, vorm: 'klasdoel', doel: null,
+    // Pilot trial (19 December 2026): proef = a race class with Route 18 or Verzekerd; the lesson then runs on after the race,
+    // so the team can do the end check as in every pilot lesson. onderzoek = the teacher chose to let the lesson send its own
+    // pilot research data (the lesson URL gets r=1, exactly as on the pilot site). mening: this team's tap answer after the lesson.
+    proef: false, onderzoek: false, lesCode: null, mening: null, meningSent: false, meningShown: false
   };
   var Score = window.E18P_Score || null;
   var T = null; // progress tracker (same mapping as SPEC TeamState)
@@ -302,7 +306,7 @@
   function renderPoints() {
     var on = P.contest && P.mode === 'online';
     show($('bar-pts'), on);
-    var sc = on ? ownScore() : null, race = on && P.vorm === 'race';
+    var sc = on ? ownScore() : null, race = on && (P.vorm === 'race' || P.vorm === 'banen');
     // Race: the own care score too (never a place, PLAN v3 LE3). Shown once a question is done.
     show($('bar-care'), race && !!sc && sc.care != null);
     if (race && sc && sc.care != null) $('bar-care-n').textContent = String(sc.care);
@@ -330,7 +334,7 @@
     if (was && was.open < was.goal && m.open >= m.goal) say('Het klasdoel is gehaald.');
   }
   function onVorm(v) {
-    if (v !== 'race' && v !== 'klasdoel') return;
+    if (v !== 'race' && v !== 'klasdoel' && v !== 'banen') return;
     P.vorm = v;
     renderPoints();
   }
@@ -374,7 +378,11 @@
     show($('end-pts'), contest);
     if (P.mode === 'offline' || P.lostClass || (kind === 'done' && !P.online)) showCode();
     else { show($('end-code-box'), false); show($('btn-show-code'), true); }
-    show($('btn-end-close'), kind !== 'ended');
+    // Pilot trial: after the race the lesson goes on (end check), so the end screen can be closed.
+    show($('btn-end-close'), kind !== 'ended' || (P.proef && P.mode === 'online'));
+    show($('end-proef'), kind === 'ended' && P.proef && P.mode === 'online');
+    if (contest && kind === 'ended' && P.proef) $('h-end').textContent = 'De race is voorbij';
+    renderMening();
     if (o.hidden) lastFocus = document.activeElement;
     o.hidden = false;
     $('shell').inert = true;
@@ -388,8 +396,42 @@
   }
   function onLessonEnd() {
     // Offline, or online without a connection to the class: hand the result over as a code.
-    if (P.mode === 'offline' || P.lostClass || !P.online) { setTimeout(function () { openEnd('done'); }, 600); }
+    if (P.mode === 'offline' || P.lostClass || !P.online) { setTimeout(function () { openEnd('done'); }, 600); return; }
+    // Online and the team finished the lesson before the class ended: the tap question now, under the lesson.
+    if (P.contest && P.mode === 'online') { P.meningShown = true; renderMening(); }
   }
+
+  // ---------- the tap question after the lesson (decision Olivier, 19 December 2026) ----------
+  // "Maakte de race de les leuker?" with three buttons. One answer per team; a new tap replaces it. It goes to the relay as
+  // {t:'mening', v}, which keeps it only until the class is wiped and gives the teacher only the class count (from 5 answers).
+  // Shown in the end screen, and under the lesson when the team finished before the end. Nothing is stored on this device.
+  var MENING = [['ja', 'Ja'], ['beetje', 'Een beetje'], ['nee', 'Nee']];
+  function meningBlock(id) {
+    return '<h3 class="mening-q" id="' + id + '-h">Maakte de race de les leuker?</h3><div class="row mening-btns" role="group" aria-labelledby="' + id + '-h">' +
+      MENING.map(function (o) { return '<button type="button" class="btn ' + (P.mening === o[0] ? '' : 'ghost') + '" data-mening="' + o[0] + '" aria-pressed="' + (P.mening === o[0]) + '">' + o[1] + '</button>'; }).join('') +
+      '</div><p class="small mening-note" role="status">' + (P.mening ? (P.meningSent ? 'Bedankt. Jullie antwoord telt mee in de telling van de klas.' : 'Wordt verstuurd...') : 'Eén tik per team. We tellen alleen de antwoorden van de hele klas.') + '</p>';
+  }
+  function renderMening() {
+    var on = P.contest && P.mode === 'online' && !P.lostClass && P.state !== 'lobby' && P.everOnline;
+    var endBox = $('end-mening'), bar = $('bar-mening');
+    if (endBox) { endBox.hidden = !on; if (on) endBox.innerHTML = meningBlock('em'); }
+    var inBar = on && P.meningShown && P.state === 'running' && $('o-end').hidden;
+    if (bar) { bar.hidden = !inBar; if (inBar) bar.innerHTML = meningBlock('bm') + '<button type="button" class="linkbtn" data-mening-weg="1">Verberg</button>'; }
+  }
+  function sendMening(v) {
+    if (MENING.map(function (o) { return o[0]; }).indexOf(v) < 0) return;
+    P.mening = v; P.meningSent = false;
+    var ok = false;
+    try { ok = !!(P.conn && typeof P.conn.send === 'function' && P.conn.send({ t: 'mening', v: v })); } catch (e) { ok = false; }
+    renderMening();
+    say(ok ? 'Gekozen: ' + MENING.filter(function (o) { return o[0] === v; })[0][1] + '.' : 'Nog geen verbinding. Jullie keuze gaat mee zodra er weer verbinding is.');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-mening],[data-mening-weg]') : null;
+    if (!b) return;
+    if (b.hasAttribute('data-mening-weg')) { P.meningShown = false; renderMening(); return; }
+    sendMening(b.getAttribute('data-mening'));
+  });
 
   // ---------- lesson iframe ----------
   function loadLesson() {
@@ -398,7 +440,10 @@
     var frame = $('lesson');
     var mins = P.minutes || (meta && meta.minutes) || 45;
     if (P.loaded !== P.lesson) {
-      var url = new URL(lessonBase() + encodeURIComponent(P.lesson) + '/index.html', rootUrl()).href + '?klas=' + encodeURIComponent(lessonCode(P.code)) + '&tijd=' + encodeURIComponent(mins); // never r=1 (PLAN v3 DM3)
+      // The live mode itself never sends to Google (PLAN v3 DM3): no r=1. One exception (pilot trial, 19 December 2026): in a
+      // pilot class whose teacher chose to share the pilot research data, r=1, so the lesson sends its own data exactly as on the
+      // pilot site (the bundle allows only the Apps Script origins of the lesson's own CSP for those lesson folders).
+      var url = new URL(lessonBase() + encodeURIComponent(P.lesson) + '/index.html', rootUrl()).href + '?klas=' + encodeURIComponent(P.lesCode || lessonCode(P.code)) + '&tijd=' + encodeURIComponent(mins) + (P.proef && P.onderzoek && P.lesCode ? '&r=1' : '');
       frame.title = 'Les: ' + ((meta && meta.title) || P.lesson);
       frame.src = url;
       P.loaded = P.lesson;
@@ -487,7 +532,7 @@
     var c = P.conn;
     if (!c || typeof c.on !== 'function') { show($('wait-slow'), true); return; }
     // The transport sends hello itself on every (re)connect.
-    ['welcome', 'error', 'state', 'timer', 'lesson', 'wait', 'vorm', 'doel', 'weg', 'naam'].forEach(function (t) { c.on(t, onMsg); });
+    ['welcome', 'error', 'state', 'timer', 'lesson', 'wait', 'vorm', 'doel', 'weg', 'naam', 'mening'].forEach(function (t) { c.on(t, onMsg); });
     c.on('error', function (m) { if (!passing(m && m.code)) P.replied = true; });
     c.on('status', function (s) { setOnline(s === 'online'); if (local && s === 'offline' && !P.welcomed) autoOffline(); });
   }
@@ -510,6 +555,7 @@
       case 'wait': onWait(); break;
       case 'error': onError(m); break;
       case 'vorm': onVorm(m.vorm); break;
+      case 'mening': if (m.ok === true && m.v === P.mening) { P.meningSent = true; renderMening(); } break;
       case 'doel': onDoel(m); break;
       case 'weg': setWeg(m.on === true); break;
       case 'naam': onNaam(m); break;
@@ -542,7 +588,13 @@
     if (P.contest) {
       P.nameI = typeof m.name === 'number' ? m.name : null;
       ss('e18p.name.' + P.code, P.nameI == null ? '' : String(P.nameI));
-      P.vorm = m.vorm === 'race' ? 'race' : 'klasdoel';
+      P.vorm = m.vorm === 'race' || m.vorm === 'banen' ? m.vorm : 'klasdoel';
+      P.proef = m.proef === true;
+      P.onderzoek = P.proef && m.onderzoek === true;
+      // The class code of the lesson's own teacher page (it logged the teacher_start of the pilot research): the lesson gets it.
+      P.lesCode = P.onderzoek && typeof m.lesCode === 'string' && CODE_RE.test(m.lesCode) ? m.lesCode : null;
+      ss('e18p.proef.' + P.code, P.proef ? (P.onderzoek ? 'r' : '1') : null);
+      if (typeof m.mening === 'string') { P.mening = m.mening; P.meningSent = true; }
       if (m.doel && typeof m.doel === 'object') P.doel = { open: +m.doel.open || 0, goal: +m.doel.goal || 1 };
       // A pupil with empty session storage (new tab, app restart) takes over what the relay has scored, so the points match the board.
       if (m.sc && typeof m.sc === 'object') adoptScore(m.sc);
@@ -607,7 +659,9 @@
     } else if (st === 'ended') {
       setPause(false); setTimeUp(false); setWeg(false);
       // LE4: the relay itself said the class ended, so everything reached it: after a short flush nothing stays on the device.
-      if (P.mode === 'online' && P.online && !P.lostClass) { clearTimeout(P.wipeT); P.wipeT = setTimeout(wipeDevice, WIPE_AFTER_MS); }
+      // Pilot trial: the lesson stays for the end check, so only the shell's own keys go (the lesson keeps what it keeps on
+      // the pilot site).
+      if (P.mode === 'online' && P.online && !P.lostClass) { clearTimeout(P.wipeT); P.wipeT = setTimeout(function () { wipeDevice(P.proef); }, WIPE_AFTER_MS); }
       if (P.loaded) openEnd('ended');
       else { $('h-error').textContent = 'De les is afgelopen'; $('error-text').textContent = 'Je docent heeft de les gestopt.'; screen('s-error'); show($('btn-retry'), false); }
     }
@@ -618,15 +672,20 @@
   // at once). Nothing is sent after that. The connection stays open, so the teacher does not see every team go offline at the
   // end; it stores nothing. What the end overlay shows stays in memory.
   var WIPE_AFTER_MS = 3000;
-  function wipeDevice() {
+  // keepLesson (pilot trial): the lesson runs on for the end check, so the frame, the lesson's own keys (e18-*), its event queue
+  // and the bridge's list of forwarded events (e18p.fwd) stay; only the shell's own keys go.
+  function wipeDevice(keepLesson) {
     if (P.wiped) return;
     P.wiped = true;
-    try { var f = $('lesson'); if (f && P.loaded) f.src = 'about:blank'; } catch (e) { /* ignore */ }
+    if (!keepLesson) { try { var f = $('lesson'); if (f && P.loaded) f.src = 'about:blank'; } catch (e) { /* ignore */ } }
     try {
       var keys = [];
       for (var i = 0; i < sessionStorage.length; i++) keys.push(sessionStorage.key(i));
-      keys.forEach(function (k) { if (/^e18p\.|^e18-/.test(k || '')) sessionStorage.removeItem(k); });
+      keys.forEach(function (k) {
+        if (keepLesson ? (/^e18p\./.test(k || '') && k !== 'e18p.fwd') : /^e18p\.|^e18-/.test(k || '')) sessionStorage.removeItem(k);
+      });
     } catch (e) { /* storage blocked: nothing was stored */ }
+    if (keepLesson) return;
     try { var q = localStorage.getItem('e18q'); if (q != null && JSON.parse(q).length === 0) localStorage.removeItem('e18q'); } catch (e) { /* ignore */ }
   }
   function renderWait() {
@@ -747,7 +806,8 @@
   }
   var GRACE_MS = ((window.E18P_Protocol && window.E18P_Protocol.STOP_GRACE_MS) || 30000) + 5000;
   function checkTimeUp(ms) {
-    setTimeUp(!!(P.contest && P.mode === 'online' && P.state === 'running' && P.loaded && !P.paused && P.timer && P.timer.running && ms !== null && ms <= 0 && overMs() >= GRACE_MS));
+    // Pilot trial: the lesson is never covered, the team goes on to the end check in the lesson itself.
+    setTimeUp(!!(P.contest && !P.proef && P.mode === 'online' && P.state === 'running' && P.loaded && !P.paused && P.timer && P.timer.running && ms !== null && ms <= 0 && overMs() >= GRACE_MS));
   }
   // Pupil screens never show seconds (PLAN v3 T-eisen, DO8): whole minutes, rounded up.
   function minText(ms) {

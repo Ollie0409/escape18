@@ -57,7 +57,8 @@
       if (typeof l.title !== 'string' || !l.title) errs.push(p + 'title');
       if (typeof l.lead !== 'string') errs.push(p + 'lead');
       if (!(l.minutes >= 5 && l.minutes <= 90)) errs.push(p + 'minutes');
-      if (l.product !== 'escape18-' + l.slug) errs.push(p + 'product');
+      // A reserve address (Route 18 v1.1 at route-18-v11/) sends the events of the lesson it is a variant of.
+      if (l.product !== 'escape18-' + l.slug && !(l.reserve === true && typeof l.variantOf === 'string' && l.product === 'escape18-' + l.variantOf)) errs.push(p + 'product');
       if (!Array.isArray(l.rooms)) errs.push(p + 'rooms');
       else l.rooms.forEach(function (r) { if (!r.id || typeof r.title !== 'string' || !Array.isArray(r.questions)) errs.push(p + 'room ' + r.id); });
       if (!(l.checkMax >= 0 && l.checkMax <= 7)) errs.push(p + 'checkMax');

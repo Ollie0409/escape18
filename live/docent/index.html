@@ -46,6 +46,8 @@
             <p>Er zijn geen accounts, geen namen en geen vrije tekst. <span id="privTeams">Elk team krijgt een naam uit een vaste lijst, zoals De Spaarmuizen. Een team kan geen eigen naam typen.</span></p>
             <p>Tijdens de les staan de lesgegevens bij Cloudflare, opgeslagen in de EU. 10 minuten na het einde wissen we alles, of meteen met Nu wissen. Sluit niemand de les af? Dan wissen we alles na 12 uur. Daarna blijven alleen anonieme tellingen per week, als het tellen aanstaat.</p>
             <p>Wij vragen en bewaren geen namen of andere gegevens waarmee wij een leerling kunnen herkennen. Er zijn geen cookies.</p>
+            <p>Na de les krijgt elk team één vraag: Maakte de race de les leuker? We tellen alleen de antwoorden van de hele klas, vanaf 5 teams.</p>
+            <p>Proef in de pilot (Route 18 en Verzekerd): kiest u bij de start voor de gegevens voor het pilotonderzoek, dan stuurt de les die zoals in elke pilotles. Er komt niets bij.</p>
             <p><a href="../docs/privacy.html">Lees de volledige privacynotitie voor scholen</a></p>
           </div>
         </details>
@@ -108,6 +110,26 @@
           <div class="choice-list">
             <label class="check"><input type="radio" name="suVorm" value="klasdoel" checked><span><b>Klasdoel</b> <span class="hint">Samen zoveel mogelijk kamers open. Geen team in beeld.</span></span></label>
             <label class="check"><input type="radio" name="suVorm" value="race"><span><b>Klasdoel en top 3</b> <span class="hint">Met de 3 zorgvuldigste teams. Kan ook later met één klik.</span></span></label>
+            <label class="check"><input type="radio" name="suVorm" value="banen"><span><b>Race naar de uitgang</b> <span class="hint">Elk team in een eigen baan, op volgorde van naam. Bij een goed antwoord een sprongetje, bij een fout een rustig ander teken. De top 3 verbergt u met één klik.</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice" id="suPilot" data-route="apparaten" hidden>
+          <legend>Proef in de pilot</legend>
+          <p class="small">Deze les hoort bij de pilot. Met de race doet uw klas mee aan een proef. U kiest dat zelf. Na de les krijgt elk team één vraag: Maakte de race de les leuker? <a href="../docs/race-proef.html" target="_blank" rel="noopener">Lees het A4 over de proef</a>.</p>
+          <div class="choice-list">
+            <label class="check" for="suPilotOk"><input type="checkbox" id="suPilotOk"><span><b>Mijn klas doet mee aan de proef met de race</b> <span class="hint">Zonder vinkje speelt u de les zoals altijd, via de gewone pilotpagina.</span></span></label>
+          </div>
+          <fieldset class="choice">
+            <legend>Gegevens voor het pilotonderzoek</legend>
+            <div class="choice-list">
+              <label class="check"><input type="radio" name="suOnderzoek" value="ja"><span><b>Ja, zoals in elke pilotles</b> <span class="hint">De les stuurt de antwoorden op de begin- en eindvragen anoniem naar het onderzoek, net als op de gewone pilotpagina.</span></span></label>
+              <label class="check"><input type="radio" name="suOnderzoek" value="nee"><span><b>Nee</b> <span class="hint">De les stuurt niets naar het onderzoek. Kies dit als uw school niet deelt.</span></span></label>
+            </div>
+          </fieldset>
+          <div class="field" id="suLesCodeWrap" hidden>
+            <label for="suLesCode">Klascode van de les</label>
+            <span class="hint" id="suLesCodeHint">Open de les zoals altijd via de docentenpagina van de pilot. Kies daar Delen: Ja en start. Typ hier de klascode van 5 tekens die u daar ziet. Dan komen de begin- en eindvragen bij het onderzoek, net als anders.</span>
+            <input type="text" id="suLesCode" class="code-in" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="suLesCodeHint">
           </div>
         </fieldset>
         <fieldset class="choice" data-route="apparaten">
@@ -131,8 +153,8 @@
           </div>
         </fieldset>
         <div class="field" id="suProefWrap" hidden>
-          <label for="suProef">Testsleutel</label>
-          <span class="hint" id="suProefHint">Alleen voor proeflessen. U krijgt hem van Escape 18.</span>
+          <label for="suProef" id="suProefLabel">Testsleutel</label>
+          <span class="hint" id="suProefHint">Voor proeflessen en voor de proef in de pilot. U krijgt hem van Escape 18.</span>
           <input type="password" id="suProef" autocomplete="off" spellcheck="false" aria-describedby="suProefHint">
         </div>
         <p id="suErr" class="err" role="alert"></p>
@@ -321,6 +343,12 @@
         <button type="button" class="btn ghost" id="btnNew" hidden>Nieuwe les kiezen</button>
       </div>
       <div id="endNote" class="note" role="status" hidden></div>
+      <!-- After the lesson: the tap question per team, only as a class count (from 5 answers), never per team -->
+      <section id="meningBox" class="card flat stack tight" aria-labelledby="hMening" hidden>
+        <h2 id="hMening" class="h3">Maakte de race de les leuker?</h2>
+        <p id="meningText" role="status"></p>
+        <p class="small muted">Elk team antwoordt op zijn eigen scherm. U ziet alleen de telling, nooit welk team wat koos.</p>
+      </section>
       <!-- Wedstrijd, PLAN v3 DO7: the debrief runs on this device from the final state, also after the class is wiped -->
       <section id="deb" class="card stack" aria-labelledby="hDeb" hidden>
         <h2 id="hDeb">Nabespreking</h2>
@@ -366,7 +394,9 @@
         <div id="pjView" class="seg" role="group" aria-label="Spelvorm op het bord" hidden>
           <button type="button" class="btn ghost small" data-vorm="klasdoel" aria-pressed="true">Klasdoel</button>
           <button type="button" class="btn ghost small" data-vorm="race" aria-pressed="false">Klasdoel en top 3</button>
+          <button type="button" class="btn ghost small" data-vorm="banen" aria-pressed="false">Race</button>
         </div>
+        <button type="button" class="btn ghost small" id="pjTop" aria-pressed="false" hidden>Top 3 verbergen</button>
         <button type="button" class="btn ghost small" id="pjBlank" aria-pressed="false" hidden>Bord leeg</button>
         <button type="button" class="btn ghost small" id="pjBlankTime" aria-pressed="false" hidden>Tijd ook weg</button>
         <button type="button" class="btn ghost" id="pjClose">Sluiten <span class="hint">(Esc)</span></button>
@@ -426,6 +456,7 @@
 <script src="../core/regie.js"></script>
 <script src="../core/transport.js"></script>
 <script src="qr.js"></script>
+<script src="bord-morph.js"></script>
 <script src="bord.js"></script>
 <script src="app.js"></script>
 </body>

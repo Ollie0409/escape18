@@ -329,7 +329,12 @@ export async function httpScenario(httpBase, headers) {
   const unknown = await createClass(httpBase, { lesson: 'bestaat-niet', minutes: 20 });
   assert.equal(unknown.status, 400);
   assert.equal(unknown.json.error, 'les');
-  for (const closed of ['route-18', 'verzekerd']) assert.equal((await createClass(httpBase, { lesson: closed, mode: 'les' })).json.error, 'les', closed + ' never live (VE7)');
+  // VE7, changed 19 December 2026: the pilot lessons run live only as the pilot trial, and then only with a key (none here).
+  for (const closed of ['route-18', 'verzekerd']) {
+    const r = await createClass(httpBase, { lesson: closed });
+    assert.equal(r.status, 403, closed);
+    assert.equal(r.json.error, 'pilot', closed + ' only as the pilot trial, with a key');
+  }
   assert.equal((await createClass(httpBase, { lesson: '../x' })).status, 400);
   const big = await fetch(httpBase + '/api/klas', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json' }, body: JSON.stringify({ lesson: LESSON, pad: 'x'.repeat(5000) }) });
   assert.equal(big.status, 400);

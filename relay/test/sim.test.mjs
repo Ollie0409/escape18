@@ -32,10 +32,12 @@ test('every lesson: guessing a, b, c, d never pays (per question, real options, 
 test('the wedstrijd flags in live/catalog.json are the simulation outcome; never Route 18 or Verzekerd', (t) => {
   t.diagnostic('\n' + table(results));
   for (const l of catalog.lessons) {
+    // The pilot lessons (Route 18, its reserve address, Verzekerd) run only as the pilot trial (decision Olivier, 19 December
+    // 2026): 'proef', outside the 25-minute rule, which is about the flag true for the open live mode.
+    if (NEVER.includes(l.slug) || l.slug === 'route-18-v11') { assert.ok(l.wedstrijd === false || l.wedstrijd === 'proef', l.slug); continue; }
     const r = results.find((x) => x.slug === l.slug);
     assert.equal(l.wedstrijd, r.flag, l.slug + ': median ' + r.medianMin.toFixed(1) + ' min');
     if (l.wedstrijd) assert.ok(r.medianMin <= LIMIT_MIN && r.sp1);
-    if (NEVER.includes(l.slug)) assert.equal(l.wedstrijd, false);
   }
   assert.ok(catalog.lessons.some((l) => l.wedstrijd), 'at least one lesson can run as a wedstrijd');
 });

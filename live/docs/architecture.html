@@ -38,7 +38,7 @@ Board route  (live/bordroute): no relay, runs in the browser at the board only
 <tr><td>Anonymous weekly counts</td><td>Tellingen</td><td>12 months</td></tr>
 <tr><td>IP address, connection data</td><td>Cloudflare network only; we store nothing</td><td>Per Cloudflare</td></tr>
 </tbody></table>
-<p>Hosting: the pages come from Cloudflare (<code>STATISCH_VIA = "cloudflare"</code>). Route 18 and Verzekerd are never in the bundle.</p>
+<p>Hosting: the pages come from Cloudflare (<code>STATISCH_VIA = "cloudflare"</code>). Route 18 (also its reserve address route-18-v11) and Verzekerd are in the bundle only with <code>wedstrijd: "proef"</code> (pilot trial, decision Olivier 19 December 2026), byte-identical to main; their lesson folders get the Apps Script origins of their own CSP, so the lesson can send its pilot research data when the teacher chose that.</p>
 
 <h2 id="limits">3. Limits and capacity</h2>
 <ul>
@@ -55,7 +55,7 @@ Board route  (live/bordroute): no relay, runs in the browser at the board only
 <li>Before OPEN_VANAF nothing of <code>live/</code>, <code>relay/</code> or deploy configuration is on main.</li>
 <li>Live work never touches lesson folders, <code>les/</code>, root <code>config.js</code>, <code>platform/</code>, <code>backend/</code> or <code>tools/lesfabriek/src</code>.</li>
 <li>Switches default off: <code>LIVE_AAN</code> and <code>OPENBAAR</code> are never on in the repo; production values live in the Worker environment.</li>
-<li>Route 18 and Verzekerd never get the wedstrijd flag.</li>
+<li>Route 18, route-18-v11 and Verzekerd never get <code>wedstrijd: true</code>; only <code>"proef"</code>, and then the relay asks a key (PILOT_SLEUTEL or PROEF_SLEUTEL), also after 26 February 2027.</li>
 <li>No service worker in <code>live/</code>.</li>
 <li>In the bundle the lesson copy and root <code>config.js</code> are byte-identical to main, and nothing else is in it. Lessons get a CSP with <code>connect-src 'self'</code>.</li>
 <li>No Google in the live mode, in <code>live/</code> or in the bundle.</li>

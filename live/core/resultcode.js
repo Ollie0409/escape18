@@ -29,7 +29,9 @@
     // Lesson factory 4 Dec 2026 (PR #35, listed in PR #41).
     'maandbudget', 'bankzaken', 'kopen-onder-druk',
     // Lesson factory 4 Dec 2026 (04h, listed in PR #45).
-    'je-eerste-maand-vmbo'];
+    'je-eerste-maand-vmbo',
+    // Pilot trial, 19 Dec 2026: the reserve address of Route 18 (version 1.1, route-18-v11/), for a result code in a race class.
+    'route-18-v11'];
   var FIELDS = [['lessonIdx', 5], ['roomsDone', 3], ['roomsTotal', 3], ['pct10', 4], ['hints', 4], ['pre', 3], ['post', 3], ['checkMax', 3], ['minutes', 6], ['finished', 1]];
   var EXT = [['ver', 2], ['name', 6], ['n30', 4], ['n15', 4], ['n0', 4]];
   var UNKNOWN = 7, NO_NAME = 63, EXT_VER = 2, EXT_OLD = 1;

@@ -79,7 +79,8 @@ test('podium only at the end of a race, only from the top 3; never a list of all
   const end = B.model(ts, L.rooms, { view: 'top3', ended: true });
   assert.ok(end.podium && end.podium.places.every((g) => g.place <= 3));
   assert.equal(B.model(ts, L.rooms, { view: 'klasdoel', ended: true }).podium, null, 'no podium in the class goal form');
-  assert.deepEqual(Object.keys(end).sort(), ['goal', 'podium', 'rule', 'top', 'view']);
+  assert.deepEqual(Object.keys(end).sort(), ['goal', 'lanes', 'podium', 'rule', 'top', 'view']);
+  assert.equal(end.lanes, null, 'lanes only in the race view');
 });
 
 // Property (PLAN v3 8.1): no sequence of events gives a place above 3 or a name outside the top 3 on the board.
@@ -100,9 +101,60 @@ test('property: random classes never show a place above 3, never more than 6 nam
         assert.ok(box.places.every((g) => g.place >= 1 && g.place <= 3));
         for (const x of names) assert.ok(ranked.find((r) => r.team === x.team).place <= 3);
       }
-      if (view !== 'top3') assert.equal(m.top, null);
+      if (view !== 'top3' && view !== 'race') assert.equal(m.top, null);
+      if (view === 'race') {
+        // The race (19 December 2026): every active team once, in name order, never a place or points in a lane.
+        assert.equal(m.lanes.length, ts.length);
+        assert.deepEqual(m.lanes.map((x) => x.team), ts.slice().sort(B.byName).map((t) => t.team));
+        for (const x of m.lanes) {
+          assert.deepEqual(Object.keys(x).sort(), ['finished', 'fx', 'label', 'n', 'pos', 'rooms', 'roomsTotal', 'team']);
+          assert.ok(x.pos >= 0 && x.pos <= 1);
+          assert.ok(x.rooms <= x.roomsTotal);
+        }
+        assert.equal(B.model(ts, L.rooms, { view, ended, top: false }).top, null, 'the teacher hides the top 3 with one click');
+      } else assert.equal(m.lanes, null);
     }
   }
+});
+
+// The race to the exit (decision Olivier, 19 December 2026; game form 'banen').
+test('race lanes: name order, progress in rooms with a step per completed question, the exit only after the end event', () => {
+  const ts = [
+    team(1, 'De Zorgzebra\'s', { roomsDone: [R[0]], qs: qsOf([30, 15, 0]) }),
+    team(2, 'De Budgetbevers', { qs: qsOf([30]) }),
+    team(3, 'De Aflossingsalpaca\'s', { roomsDone: R.slice(), finished: true }),
+    team(4, 'De Huurhazen', { roomsDone: R.slice() }),
+    team(5, 'De Weggestuurden', { weg: true, roomsDone: [R[0]] })
+  ];
+  const m = B.model(ts, L.rooms, { view: 'race' });
+  assert.deepEqual(m.lanes.map((x) => x.n), [3, 2, 4, 1], 'name order; a team taken out (DO9) has no lane');
+  const by = Object.fromEntries(m.lanes.map((x) => [x.n, x]));
+  assert.equal(by[3].pos, 1); assert.equal(by[3].finished, true);
+  assert.ok(by[4].pos < 1 && by[4].pos >= 0.9, 'every room open but no end event: just before the door');
+  const q0 = L.rooms[0].questions.length;
+  assert.equal(by[2].pos, Math.round(Math.min(0.8, 1 / q0) / R.length * 1000) / 1000, 'one question of the first room: a small step');
+  assert.equal(by[1].rooms, 1);
+  assert.ok(by[1].pos >= 1 / R.length && by[1].pos < 2 / R.length);
+  assert.ok(!JSON.stringify(m.lanes).match(/points|care|place/), 'no points, care score or place in a lane');
+  assert.ok(m.top && m.top.ready === false, 'top 3 shown by default in the race (fewer than 3 teams with a room here)');
+  assert.equal(m.rule, B.RULE.race);
+});
+
+test('race fx: right gives goed, no points gives fout, nothing new gives none; the animation lasts FX_MS and never at the end', () => {
+  const a = { qs: { 'x/1': 2 } };
+  assert.equal(B.answerFx(a, { qs: { 'x/1': 2, 'x/2': 1 } }), 'goed');
+  assert.equal(B.answerFx(a, { qs: { 'x/1': 2, 'x/2': 0 } }), 'fout');
+  assert.equal(B.answerFx(a, { qs: { 'x/1': 2, 'x/2': 0, 'x/3': 2 } }), 'goed', 'several at once: goed when any gave points');
+  assert.equal(B.answerFx(a, { qs: { 'x/1': 2 } }), null);
+  assert.equal(B.answerFx(null, { qs: {} }), null);
+  const ts = [team(1, 'A'), team(2, 'B')];
+  const t0 = 1000000;
+  const fx = { [ts[0].team]: { kind: 'goed', seq: 3, at: t0 }, [ts[1].team]: { kind: 'fout', seq: 4, at: t0 } };
+  const m = B.model(ts, L.rooms, { view: 'race', fx, now: t0 + 100 });
+  assert.deepEqual(m.lanes.map((x) => x.fx), [{ kind: 'goed', odd: true }, { kind: 'fout', odd: false }]);
+  assert.ok(B.model(ts, L.rooms, { view: 'race', fx, now: t0 + B.FX_MS + 1 }).lanes.every((x) => x.fx === null), 'gone after FX_MS');
+  assert.ok(B.model(ts, L.rooms, { view: 'race', fx, now: t0 + 100, ended: true }).lanes.every((x) => x.fx === null), 'no animation at the end');
+  assert.equal(B.model(ts, L.rooms, { view: 'race', fx: { [ts[0].team]: { kind: 'rood', seq: 1, at: t0 } }, now: t0 }).lanes[0].fx, null, 'only the two kinds');
 });
 
 test('byName: Dutch collation, join order as the tiebreak (teacher list, BO2)', () => {

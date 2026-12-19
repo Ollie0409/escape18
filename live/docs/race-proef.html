@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Escape 18: de race als proef in uw pilotklas</title><link rel="stylesheet" href="doc.css">
+<!-- Concept (19 december 2026), besluit Olivier: de race mag als gedocumenteerde proef in pilotklassen waarvan de docent kiest (opt-in). One A4 for pilot teachers, B1, u-vorm, no effect claims, no dashes as thought breaks (relay/test/f5.test.mjs). Must print on one A4 (tests/e2e/specs/wedstrijd-race.spec.mjs). Waits for Olivier's approval, like the privacy text. -->
+<style>
+.cols{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.cols section h2{margin-top:1.1em}
+ol,ul{padding-left:1.3em}li{margin:2px 0}
+.tip{border-left:6px solid var(--teal);background:var(--panel);padding:8px 12px}
+.foot{color:var(--muted);font-size:14px;margin-top:1.2em}
+@media print{
+  @page{size:A4;margin:9mm 10mm}
+  :root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#999;--teal:#000}
+  body{font-size:9.2pt;line-height:1.28;background:#fff;color:#000}
+  main{max-width:none;padding:0}
+  .back,.concept{display:none}
+  h1{font-size:15pt;margin:0 0 3pt}
+  h2,.cols section h2{font-size:10.4pt;margin:5pt 0 1.5pt}
+  p{margin:0 0 3pt}
+  ol,ul{margin:0 0 3pt}li{margin:0.5pt 0}
+  .cols{grid-template-columns:1fr 1fr;gap:0 6mm}
+  .tip{border:1px solid #000;border-left:4pt solid #000;padding:3pt 6pt}
+  .foot{font-size:7.8pt;margin-top:4pt}
+  a{color:#000;text-decoration:none}
+  section{break-inside:avoid}
+}
+</style></head><body><main><a class="back" href="../index.html">Terug naar de live-modus</a>
+<p class="concept"><strong>Concept, wacht op akkoord van Olivier.</strong> Deze tekst beschrijft wat de code nu doet.</p>
+<h1>De race in uw pilotklas: een proef</h1>
+<p>U geeft Route 18 of Verzekerd in de pilot. U kunt de les nu ook spelen met een race op het bord. Elk team ziet daar hoe ver het is op weg naar de uitgang. Dit is een proef. U kiest zelf of uw klas meedoet. Doet u niet mee? Dan geeft u de les zoals altijd.</p>
+<div class="cols">
+<section>
+<h2>Wat u nodig hebt</h2>
+<ul>
+<li>Eén laptop of Chromebook per team van twee.</li>
+<li>Een computer aan het digibord.</li>
+<li>De sleutel voor de proef. U krijgt die per mail van Escape 18.</li>
+<li>Het adres van de race. Dat staat ook in de mail.</li>
+</ul>
+<h2>Zo zet u het klaar</h2>
+<ol>
+<li>Open de les zoals altijd via de docentenpagina van de pilot. Kies Delen: Ja en start. Schrijf de klascode van 5 tekens op.</li>
+<li>Open in een tweede tabblad de race. Kies de les en klik op Start klas.</li>
+<li>Vink aan: Mijn klas doet mee aan de proef met de race.</li>
+<li>Kies Ja bij de gegevens voor het pilotonderzoek. Typ de klascode van stap 1 en de sleutel.</li>
+<li>Klik op Klas aanmaken. Zet het bord op het digibord. Teams doen mee met de QR-code of de korte link.</li>
+</ol>
+<p class="tip">Deelt uw school geen gegevens met het onderzoek? Kies dan Nee. Dan hebt u stap 1 niet nodig.</p>
+<h2>Wat de klas ziet</h2>
+<ul>
+<li>Per team een baan naar de uitgang. De teams staan op naam, van A tot Z. Nooit op volgorde van punten.</li>
+<li>Goed antwoord: het teken van het team springt en er komt een ster.</li>
+<li>Fout antwoord: het teken schommelt even en er komt een pijltje rond. Dat betekent: nog eens. Geen rood en geen geluid.</li>
+<li>Bovenaan het klasdoel. De top 3 verbergt u met één klik. Bord leeg kan altijd.</li>
+</ul>
+</section>
+<section>
+<h2>Na de race</h2>
+<ul>
+<li>De les gaat gewoon door. Teams tikken in de les op We stoppen en dan op Naar de eindcheck.</li>
+<li>Elk team krijgt één vraag op het eigen scherm: Maakte de race de les leuker? Ja, Een beetje of Nee.</li>
+<li>Daarna de nabespreking en de docentvraag op de docentenpagina van de les, zoals altijd.</li>
+<li>Na de les mailen wij u een paar korte vragen over de race.</li>
+</ul>
+<h2>Wat we bewaren</h2>
+<ul>
+<li>Tijdens de les staat alles bij Cloudflare, opgeslagen in de EU. Het gaat om teamnamen uit een vaste lijst, punten per vraag, kamers en de vraag na de les.</li>
+<li>10 minuten na het einde wissen we dat. Met Nu wissen gaat het meteen.</li>
+<li>Daarna blijven alleen tellingen per week, zonder klas, school of teamnaam. De vraag na de les tellen we alleen vanaf 5 teams.</li>
+<li>U ziet alleen hoeveel teams wat kozen. Nooit welk team wat koos.</li>
+<li>Kiest u Ja bij het onderzoek? Dan stuurt de les de begin- en eindvragen naar het pilotonderzoek, net als altijd. Er komt niets bij.</li>
+</ul>
+<h2>Wat we niet bewaren</h2>
+<p>Geen namen van leerlingen, geen accounts, geen getypte tekst, geen IP-adressen en geen cookies.</p>
+<h2>Netwerk geblokkeerd?</h2>
+<ul>
+<li>Doe vooraf de netwerktest op het adres van de race.</li>
+<li>Werkt de snelle verbinding niet? Dan gaat de race via een reserveverbinding. Dat is iets trager.</li>
+<li>Werkt er niets? Geef de les dan zoals altijd via de pilotpagina, zonder race. De les en de meting gaan dan gewoon door.</li>
+<li>Voor ICT: alleen het adres van de race, via poort 443.</li>
+</ul>
+</section>
+</div>
+<p class="foot">Dit is een proef. We vragen naar uw eerste indruk en die van de klas. Dat is geen bewijs dat de race beter werkt. Vragen? Mail naar [projectadres Escape 18].</p>
+</main></body></html>

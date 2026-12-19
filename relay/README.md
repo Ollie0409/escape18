@@ -18,7 +18,7 @@ De relay verbindt het docentenscherm met de teams in een klas: de docent maakt e
 
 ## Routes (PLAN v3 4.1)
 
-- `POST /api/klas` met `{lesson, minutes, mode}` geeft `{code, key, recovery, expiresAt}`. Eerst: herkomst, de rate-limitbinding `KLAS_LIMIET` (10 per minuut per IP; Cloudflare telt, wij bewaren niets), les (Route 18 en Verzekerd nooit), pilotslot, noodknop en dagplafond. Daarna een klascode van 7 tekens (5 plus 2 controletekens met het geheim `CODE_GEHEIM`), een docentsleutel van 256 bits en een herstelcode (8 plus 2 controletekens). Het klasobject bewaart van sleutel en herstelcode alleen een hash.
+- `POST /api/klas` met `{lesson, minutes, mode, tellen, onderzoek, lescode}` geeft `{code, key, recovery, expiresAt}`. Eerst: herkomst, de rate-limitbinding `KLAS_LIMIET` (10 per minuut per IP; Cloudflare telt, wij bewaren niets), les (Route 18, het reserveadres `route-18-v11` en Verzekerd alleen met `wedstrijd: "proef"` in de catalogus: de proef in pilotklassen, besluit Olivier 19 december 2026), pilotslot (een proefles vraagt altijd een sleutel, ook na 26 februari), noodknop en dagplafond. `onderzoek` en `lescode` gelden alleen in een proefles: de les stuurt dan haar eigen onderzoeksgegevens onder de klascode van haar eigen docentenpagina (`lescode`, 5 tekens), zoals in elke pilotles. Daarna een klascode van 7 tekens (5 plus 2 controletekens met het geheim `CODE_GEHEIM`), een docentsleutel van 256 bits en een herstelcode (8 plus 2 controletekens). Het klasobject bewaart van sleutel en herstelcode alleen een hash.
 - `GET /api/klas/{code}/ws`: de WebSocket. Er staat niets geheims in de URL. Het eerste bericht is `{t:'sleutel', key}` (docent) of `{t:'hello', team}` (team). Een docentopdracht zonder geldige sleutel wordt geweigerd (`docent`) en geteld.
 - `POST /api/klas/{code}/zend` en `GET /api/klas/{code}/stand`: de terugval (VE5). Alleen korte verzoeken die meteen antwoord krijgen; geen long polling meer (S7). De docent stuurt de sleutel in de header `X-Docentsleutel`.
 - `POST /api/klas/{code}/herstel` met `{herstel}` geeft een nieuwe docentsleutel ("Les overnemen"). De oude docentverbinding sluit (`taken`). Na 5 foute codes is overnemen 10 minuten dicht; dat tijdstip staat in SQLite, er loopt geen timer.
@@ -159,7 +159,8 @@ Claude deployt niets zonder akkoord, en heeft nooit een token of wachtwoord nodi
      `node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))" | npx wrangler secret put CODE_GEHEIM`
    - `BEHEER_SLEUTEL` (de noodknop en de telling van vandaag): laat je wachtwoordbeheerder een wachtwoord van 32 letters en cijfers maken en bewaar het. Dan `npx wrangler secret put BEHEER_SLEUTEL` en plak het wachtwoord als de terminal erom vraagt.
    - `EXPORT_SLEUTEL` (de export van de anonieme tellingen, `GET /api/export`; alleen voor het team): op dezelfde manier.
-   - `npx wrangler secret put PROEF_SLEUTEL`: hier typ je zelf een sleutel van minstens 16 tekens en bewaar je hem in je wachtwoordbeheerder; die sleutel geef je alleen aan docenten van een proefles.
+   - `npx wrangler secret put PROEF_SLEUTEL`: hier typ je zelf een sleutel van minstens 16 tekens en bewaar je hem in je wachtwoordbeheerder; die sleutel geef je alleen aan docenten van een proefles. Een klas met deze sleutel is een oefenklas en telt nooit mee.
+   - `npx wrangler secret put PILOT_SLEUTEL` (proef met de race in pilotklassen, 19 december 2026): een andere sleutel van minstens 16 tekens. Die geef je per mail aan docenten van pilotklassen die meedoen aan de proef. Een klas met deze sleutel telt wel mee (anonieme tellingen, ook de vraag na de les).
 2. `npm run deploy`, alleen vanaf de bouwbranch `claude/wedstrijdmodus`. Vóór 26 februari 2027 komt hiervan niets op main (PLAN v3 4.8). `OPENBAAR` blijft `uit`.
 3. Controleren, met het adres dat wrangler toont (`https://escape18-relay.<jouw-subdomein>.workers.dev`):
    - `<adres>/api/netwerktest` geeft `{"ok":true}`;
@@ -184,3 +185,5 @@ Claude deployt niets zonder akkoord, en heeft nooit een token of wachtwoord nodi
 **Deploy alleen buiten schooltijd.** Een deploy verbreekt alle open verbindingen. Teams komen vanzelf terug en er gaat geen antwoord verloren, maar het geeft onrust in de klas.
 
 **Nieuwe les met de wedstrijdvlag?** Opnieuw `npm run deploy`: de Worker en de bundel kennen alleen de lessen van die deploy.
+
+**Nieuwe versie van een les op main (zoals Route 18 versie 1.2)?** De relay telt alleen kamers en vragen uit `live/catalog.json`. `npm run deploy` stopt als de catalogus niet klopt met de les op `origin/main`. Draai dan `node lescheck.mjs --schrijf` (in deze map), controleer de wijziging in `live/catalog.json` en commit hem. Het reserveadres `route-18-v11` houdt de kamers van versie 1.1. Zonder `--schrijf` controleert `node lescheck.mjs` alleen.

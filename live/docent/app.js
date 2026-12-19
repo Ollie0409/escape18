@@ -40,7 +40,11 @@
   // (testing before the launch), and only for lessons with wedstrijd: true in catalog.json (the relay checks the flag as well).
   // Without it, or for another lesson, this page offers the result codes ("Zonder internet").
   var WEDSTRIJD_ON = CFG.wedstrijd === true || QS0.get('wedstrijd') === '1';
-  function liveOk(l) { return WEDSTRIJD_ON && !!l && l.wedstrijd === true; }
+  // Pilot trial (decision Olivier, 19 December 2026): Route 18 (also its reserve address) and Verzekerd carry wedstrijd: 'proef'.
+  // They run live only when the teacher opts in on the set-up screen (with ?wedstrijd=1 and the key from Escape 18), never
+  // through "Ik val in", and never in the local demo (no relay, so no key check).
+  function proefLes(l) { return !!l && l.wedstrijd === 'proef' && (P.PROEF_LESSEN || []).indexOf(l.slug) >= 0; }
+  function liveOk(l) { return WEDSTRIJD_ON && !!l && (l.wedstrijd === true || (proefLes(l) && !!CFG.relay)); }
   var Score = window.E18P_Score, Board = window.E18P_Board, BoardView = window.E18P_BoardView, Regie = window.E18P_Regie;
   var OPEN_VANAF = new Date(2027, 1, 26); // PLAN v3 VE7: before 26 February 2027 a class needs the test key (local date)
   var BOARD_CHANNEL = 'e18p-bord';
@@ -50,6 +54,9 @@
     code: null, key: null, recovery: null, waiting: [], conn: null, cls: null, teams: {}, offset: 0,
     minutes: 45, track: {}, roomStats: {}, offline: [], attached: false, net: 'idle',
     blank: false, blankTime: true, endStage: 'klas', podiumT: 0,
+    // The race (19 December 2026): the top 3 above the lanes (one click hides it), the last answer per team for the lane
+    // animation, and the class count of the tap question after the lesson. Memory only.
+    raceTop: true, fx: {}, fxSeq: 0, fxT: 0, mening: null, onderzoek: false, lesCode: null,
     relayVia: null, relayCheckP: null, relayCheckAt: 0, liveCodes: [],
     // F3 (memory only): set-up choices, lesson data for heatmap and debrief, the highlighted question, the final state.
     setup: null, endTime: '', mirror: true, pending: null, lessonData: null, spot: null, spotPaused: false, final: false, wiped: false, manage: false
@@ -172,14 +179,15 @@
         '<p class="muted">' + esc(l.lead || '') + '</p>' +
         '<div class="meta"><span class="badge">' + esc(l.minutes) + ' minuten</span><span class="badge">' + (l.rooms || []).length + ' kamers</span>' + test + '</div>' +
         (pdf ? '<p class="small">' + pdf + '</p>' : '') +
-        (liveOk(l) && !CODES_MODE ? '<p class="small invallen-hint">Valt u in? <b>Ik val in</b> start meteen een wedstrijd met het klasdoel, zonder verdere keuzes.</p>' : '') +
+        (proefLes(l) && liveOk(l) ? '<p class="small"><span class="badge sun">Proef in de pilot</span> De race kan alleen als u meedoet aan de proef. U kiest dat in de volgende stap.</p>' : '') +
+        (liveOk(l) && !CODES_MODE && !proefLes(l) ? '<p class="small invallen-hint">Valt u in? <b>Ik val in</b> start meteen een wedstrijd met het klasdoel, zonder verdere keuzes.</p>' : '') +
         (WEDSTRIJD_ON && !liveOk(l) ? '<p class="small muted">Deze les kan nog niet live. Leerlingen spelen hem los en geven aan het eind een resultaatcode.</p>' : '') +
         '<div class="actions">' +
         (CODES_MODE
           ? '<button type="button" class="btn" data-offline="' + esc(l.slug) + '">Zonder internet<span class="sr">: ' + esc(l.title) + '</span></button>' +
             (liveOk(l) ? '<button type="button" class="btn ghost" data-start="' + esc(l.slug) + '">Demo op deze computer<span class="sr">: ' + esc(l.title) + '</span></button>' : '')
           : (liveOk(l) ? '<button type="button" class="btn" data-start="' + esc(l.slug) + '">Start klas<span class="sr">: ' + esc(l.title) + '</span></button>' +
-              '<button type="button" class="btn ghost" data-invallen="' + esc(l.slug) + '">Ik val in<span class="sr">: ' + esc(l.title) + ', wedstrijd met het klasdoel</span></button>' : '') +
+              (proefLes(l) ? '' : '<button type="button" class="btn ghost" data-invallen="' + esc(l.slug) + '">Ik val in<span class="sr">: ' + esc(l.title) + ', wedstrijd met het klasdoel</span></button>') : '') +
             '<button type="button" class="btn' + (liveOk(l) ? ' ghost' : '') + '" data-offline="' + esc(l.slug) + '">Zonder internet<span class="sr">: ' + esc(l.title) + '</span></button>') +
         '</div></article>';
     }).join('');
@@ -195,6 +203,8 @@
     var mode = 'wedstrijd'; // F6: the only class mode
     // PLAN v3 DM3: no research flag; DM5 and DO1: counting is on unless the teacher switched it off in the set-up.
     var args = { relay: CFG.relay, lesson: lesson.slug, minutes: minutes, catalog: S.catalog, mode: mode, tellen: S.tellen !== false };
+    // Pilot trial: the teacher's choice to let the lesson send its own pilot research data (as on the pilot site), only here.
+    if (proefLes(lesson) && S.onderzoek === true) { args.onderzoek = true; args.lescode = S.lesCode || ''; }
     // PLAN v3 VE7: before 26 February 2027 a class needs the test key (staging and trial lessons only; kept in this tab).
     try { var proef = sessionStorage.getItem('e18p.proef'); if (proef) args.proef = proef; } catch (e) { /* storage blocked */ }
     if (!CFG.relay && typeof tr.findHost === 'function') {
@@ -223,7 +233,7 @@
     // The relay check found only the reserve channel: start there instead of trying the socket first.
     var c = tr.connect({ relay: CFG.relay, code: S.code, role: 'teacher', key: S.key, via: S.relayVia === 'poll' ? 'poll' : undefined });
     S.conn = c;
-    ['snapshot', 'team', 'timer', 'state', 'lesson', 'error', 'waiting', 'eindstand', 'teams', 'vorm'].forEach(function (t) { c.on(t, function (m) { if (S.conn === c) onMsg(m); }); });
+    ['snapshot', 'team', 'timer', 'state', 'lesson', 'error', 'waiting', 'eindstand', 'teams', 'vorm', 'meningen'].forEach(function (t) { c.on(t, function (m) { if (S.conn === c) onMsg(m); }); });
     c.on('status', function (st) { if (S.conn === c) onNet(st); });
     c.on('via', function () { if (S.conn === c) onNet(S.net); });
   }
@@ -303,6 +313,9 @@
     if (m.t === 'teams' && typeof m.max === 'number') { if (S.cls) S.cls.maxTeams = m.max; return; }
     if (m.t === 'team' && m.team) {
       var t = m.team, prev = S.teams[t.team];
+      // The race: what this update says about the team's last completed question (a short animation on the board).
+      var fx = prev && Board && Board.answerFx ? Board.answerFx(prev, t) : null;
+      if (fx) { S.fxSeq = (S.fxSeq || 0) + 1; S.fx[t.team] = { kind: fx, seq: S.fxSeq, at: now() }; scheduleFxEnd(); }
       S.teams[t.team] = t;
       trackTeam(t, !prev);
       if (!prev) announceJoin(t.label || ('Team ' + t.n));
@@ -325,6 +338,8 @@
     }
     if (m.t === 'waiting') { S.waiting = Array.isArray(m.teams) ? m.teams : []; renderWaiting(); return; }
     if (m.t === 'vorm' && P.VORMEN && P.VORMEN.indexOf(m.vorm) >= 0) { if (S.cls) S.cls.vorm = m.vorm; renderClass(); return; }
+    // The tap question after the lesson: only the class count (the distribution from 5 answers), never per team.
+    if (m.t === 'meningen' && typeof m.n === 'number') { S.mening = m; renderMening(); renderBoard(); return; }
     if (m.t === 'error') { onRelayError(m.code); return; }
   }
 
@@ -479,6 +494,7 @@
     renderContest();
     renderHeat();
     renderDebrief();
+    renderMening();
     renderEndTime();
     renderTimerButtons();
     tick();
@@ -497,7 +513,12 @@
     show('btnShowRec', !S.mirror);
     renderBoard();
   }
-  function vorm() { return (S.cls && S.cls.vorm === 'race') ? 'race' : 'klasdoel'; }
+  function vorm() { return (S.cls && (S.cls.vorm === 'race' || S.cls.vorm === 'banen')) ? S.cls.vorm : 'klasdoel'; }
+  // The lane animations last a moment: one redraw after the last one ends takes the symbol away (also with reduced motion).
+  function scheduleFxEnd() {
+    clearTimeout(S.fxT);
+    S.fxT = setTimeout(function () { S.fx = {}; renderBoard(); }, (Board && Board.FX_MS ? Board.FX_MS : 2200) + 80);
+  }
   function boardOn() { return !!Board && !!BoardView && !!S.cls && S.cls.state !== 'lobby'; }
   function boardPaused() { var t = (S.cls && S.cls.timer) || {}; return !!(S.cls && S.cls.state === 'running' && !t.running && leftMs() > 0); }
   function boardState() {
@@ -513,11 +534,11 @@
     if (ms <= 0) return 'Tijd is om';
     return 'Nog ' + Math.ceil(ms / 60000) + ' min';
   }
-  function boardView() { return S.blank ? 'leeg' : vorm() === 'race' ? 'top3' : 'klasdoel'; }
+  function boardView() { return S.blank ? 'leeg' : vorm() === 'race' ? 'top3' : vorm() === 'banen' ? 'race' : 'klasdoel'; }
   // BO6: at the end of a race the podium shows at most 20 seconds (the teacher can skip it), then the class result.
   function startEndStage() {
     clearTimeout(S.podiumT);
-    S.endStage = vorm() === 'race' ? 'podium' : 'klas';
+    S.endStage = vorm() === 'race' || (vorm() === 'banen' && S.raceTop) ? 'podium' : 'klas';
     if (S.endStage === 'podium') S.podiumT = setTimeout(function () { S.endStage = 'klas'; renderBoard(); }, Board ? Board.PODIUM_MS : 20000);
   }
   function renderBoard() {
@@ -536,6 +557,9 @@
       b.disabled = ended;
     });
     $('pjBlank').setAttribute('aria-pressed', String(S.blank));
+    // The race: the top 3 above the lanes, one click to hide it (and to show it again).
+    show('pjTop', on && vorm() === 'banen' && !S.blank && !ended);
+    $('pjTop').setAttribute('aria-pressed', String(!S.raceTop));
     show('pjBlankTime', on && S.blank);
     $('pjBlankTime').setAttribute('aria-pressed', String(!S.blankTime));
     show('pjSkip', on && ended && !S.blank && S.endStage === 'podium');
@@ -551,11 +575,13 @@
   // What the board shows (in this tab and in the board window).
   function boardData() {
     var ts = teamList(), ended = !!S.cls && S.cls.state === 'ended';
-    var m = Board.model(ts, rooms(), { view: boardView(), ended: ended });
+    var m = Board.model(ts, rooms(), { view: boardView(), ended: ended, top: S.raceTop, fx: S.fx, now: now() });
     m.goal = Board.classGoal(ts, rooms(), activeCount() || ts.filter(function (t) { return t.weg !== true; }).length); // the relay's goal counts the active teams on the relay
     return { model: m, ended: ended, stage: S.blank ? 'klas' : S.endStage, title: S.lesson ? S.lesson.title : '',
       clock: boardClock(), stateText: boardState(), paused: boardPaused(), noTime: S.blank && !S.blankTime, mark: marker,
       spot: S.spot && Regie && !S.blank ? Regie.spotlight(ts, rooms(), regieOpts(), S.spot.room, S.spot.q) : null,
+      fresh: !ts.some(function (t) { return t && t.qs && Object.keys(t.qs).length; }),
+      mening: ended ? { n: S.mening ? S.mening.n : 0, teams: S.mening && S.mening.teams ? S.mening.teams : ts.filter(function (t) { return t.weg !== true; }).length } : null,
       debrief: ended && Regie ? Regie.debrief(ts, rooms(), { data: S.lessonData, nab: S.nab }) : null };
   }
 
@@ -712,7 +738,19 @@
     S.blank = false;
     if (S.cls.vorm !== v) { S.cls.vorm = v; send({ t: 'vorm', vorm: v }); }
     renderBoard();
-    announce(v === 'race' ? 'Het bord toont het klasdoel en de top 3.' : 'Het bord toont het klasdoel.');
+    announce(v === 'race' ? 'Het bord toont het klasdoel en de top 3.' : v === 'banen' ? 'Het bord toont de race naar de uitgang.' : 'Het bord toont het klasdoel.');
+  }
+  // The tap question after the lesson, on this screen (not on the board): how many teams answered and, from 5 answers, the count
+  // per answer. Never which team chose what. Memory only.
+  function renderMening() {
+    var box = $('meningBox');
+    if (!box) return;
+    var m = S.mening, ended = !!(S.cls && S.cls.state === 'ended');
+    box.hidden = !ended || !m;
+    if (box.hidden) return;
+    var min = P.MIN_MENING || 5;
+    $('meningText').textContent = m.n + ' van ' + m.teams + (m.teams === 1 ? ' team heeft' : ' teams hebben') + ' geantwoord.' +
+      (typeof m.ja === 'number' ? ' Ja: ' + m.ja + '. Een beetje: ' + m.beetje + '. Nee: ' + m.nee + '.' : ' De telling komt vanaf ' + min + ' antwoorden.');
   }
 
   function renderLobby() {
@@ -937,10 +975,16 @@
     }).catch(function (e) {
       n.hidden = true; n.className = 'note warn';
       // The relay wants the test key (none typed, a wrong one, or the live mode is not open to everyone yet): back to the set-up screen.
+      if (e && e.code === 'lescode') {
+        openSetup(lesson);
+        $('suErr').textContent = 'De klascode van de les ontbreekt of klopt niet. Typ de 5 tekens van de docentenpagina van de les.';
+        return;
+      }
       if (e && e.code === 'pilot') {
         S.needKey = true;
         openSetup(lesson);
-        $('suErr').textContent = 'De testsleutel ontbreekt of klopt niet. Vul de sleutel in die u van Escape 18 kreeg, of kies Alleen het bord.';
+        $('suErr').textContent = proefLes(lesson) ? 'De sleutel voor de proef ontbreekt of klopt niet. Vul de sleutel in die u van Escape 18 kreeg, of speel de les zoals altijd.'
+          : 'De testsleutel ontbreekt of klopt niet. Vul de sleutel in die u van Escape 18 kreeg, of kies Alleen het bord.';
         $('suProef').focus();
         return;
       }
@@ -960,7 +1004,7 @@
     var p = S.pending;
     if (!p || !S.cls || S.cls.state === 'ended') return;
     S.pending = null;
-    if (p.vorm === 'race' && S.cls.vorm !== 'race') { S.cls.vorm = 'race'; send({ t: 'vorm', vorm: 'race' }); }
+    if ((p.vorm === 'race' || p.vorm === 'banen') && S.cls.vorm !== p.vorm) { S.cls.vorm = p.vorm; send({ t: 'vorm', vorm: p.vorm }); }
     if (p.max > (S.cls.maxTeams || P.MAX_TEAMS || 20)) send({ t: 'teams', max: Math.min(p.max, P.MAX_TEAMS_UP || 30) });
     saveLive();
   }
@@ -1192,6 +1236,7 @@
     // BO1 "Bord leeg": one click hides everything but the lesson title (and the time, which can go too); again to show it.
     $('pjBlank').addEventListener('click', function () { S.blank = !S.blank; renderBoard(); announce(S.blank ? 'Het bord is leeg.' : 'Het bord toont de stand weer.'); });
     $('pjBlankTime').addEventListener('click', function () { S.blankTime = !S.blankTime; renderBoard(); });
+    $('pjTop').addEventListener('click', function () { S.raceTop = !S.raceTop; renderBoard(); announce(S.raceTop ? 'De top 3 staat weer boven de race.' : 'De top 3 is verborgen.'); });
     $('pjSkip').addEventListener('click', function () { clearTimeout(S.podiumT); S.endStage = 'klas'; renderBoard(); $('pjClose').focus(); });
     window.addEventListener('resize', function () { if (!$('projector').hidden) renderBoard(); });
     document.addEventListener('fullscreenchange', onFullscreenChange);
@@ -1247,15 +1292,24 @@
     var vs = variantsOf(l);
     $('suVariant').hidden = vs.length < 2;
     $('suVariantList').innerHTML = vs.map(function (v) {
-      var ok = v.wedstrijd === true;
+      var ok = v.wedstrijd === true || (proefLes(v) && proefLes(l));
       return '<label class="check"><input type="radio" name="suVariant" value="' + esc(v.slug) + '"' + (v.slug === l.slug ? ' checked' : '') + (ok ? '' : ' disabled') + '><span><b>' + esc(v.title) + '</b>' +
         (ok ? '' : ' <span class="hint">(kan nog niet als wedstrijd)</span>') + '</span></label>';
     }).join('');
     $('suEnd').value = S.endTime || '';
     $('suTellen').checked = true; // DM5: counting is on by default for every new class
     $('suErr').textContent = ''; $('suNote').hidden = true;
-    var proefOn = (new Date() < OPEN_VANAF || S.needKey === true) && !!CFG.relay; // needKey: the relay asked for it (OPENBAAR still off)
+    // needKey: the relay asked for it (OPENBAAR still off). A pilot trial lesson always needs the key from Escape 18.
+    var proefOn = (new Date() < OPEN_VANAF || S.needKey === true || proefLes(l)) && !!CFG.relay;
     S.setup.proefOn = proefOn;
+    S.setup.pilot = proefLes(l);
+    $('suPilot').hidden = !proefLes(l);
+    $('suPilotOk').checked = false;
+    document.querySelectorAll('input[name="suOnderzoek"]').forEach(function (r) { r.checked = false; });
+    $('suLesCodeWrap').hidden = true; $('suLesCode').value = '';
+    // The race to the exit is the point of the trial: preselected there. Everywhere else the class goal stays the default.
+    var vr = document.querySelector('input[name="suVorm"][value="' + (proefLes(l) ? 'banen' : 'klasdoel') + '"]'); if (vr) vr.checked = true;
+    $('suProefLabel').textContent = proefLes(l) ? 'Sleutel voor de proef' : 'Testsleutel';
     var dev = document.querySelector('input[name="suRoute"][value="apparaten"]'); if (dev) dev.checked = true;
     renderSetupRoute();
     $('suProefWrap').hidden = !proefOn;
@@ -1275,13 +1329,30 @@
     var board = radioVal('suRoute') === 'bord';
     document.querySelectorAll('#setupForm [data-route="apparaten"]').forEach(function (el) { el.hidden = board; });
     $('suProefWrap').hidden = board || !(S.setup && S.setup.proefOn);
+    $('suPilot').hidden = board || !(S.setup && S.setup.pilot);
     $('suGo').textContent = board ? 'Naar het bord' : 'Klas aanmaken';
   }
   function submitSetup(ev) {
     ev.preventDefault();
     var slug = radioVal('suVariant') || (S.setup && S.setup.slug), l = lessonBySlug(slug);
-    if (!l || l.wedstrijd !== true) { $('suErr').textContent = 'Deze variant kan nog niet als wedstrijd. Kies een andere variant, of een gewone les.'; return; }
+    if (!l || !(l.wedstrijd === true || proefLes(l))) { $('suErr').textContent = 'Deze variant kan nog niet als wedstrijd. Kies een andere variant, of een gewone les.'; return; }
     $('suErr').textContent = '';
+    if (proefLes(l) && radioVal('suRoute') === 'bord') { $('suErr').textContent = 'De bordroute is er niet voor deze pilotles. Kies Op laptops of Chromebooks, of speel de les zoals altijd.'; return; }
+    if (proefLes(l)) {
+      // The trial runs only when the teacher opts in, chooses about the pilot data and has the key (decision 19 December 2026).
+      if (!$('suPilotOk').checked) { $('suErr').textContent = 'Vink aan dat uw klas meedoet aan de proef met de race. Wilt u dat niet, kies dan Andere les kiezen en speel de les zoals altijd.'; $('suPilotOk').focus(); return; }
+      var ondz = radioVal('suOnderzoek');
+      if (!ondz) { $('suErr').textContent = 'Kies of de les de gegevens voor het pilotonderzoek mag sturen, zoals in elke pilotles.'; var r0 = document.querySelector('input[name="suOnderzoek"]'); if (r0) r0.focus(); return; }
+      var lc = null;
+      if (ondz === 'ja') {
+        // The class code of the lesson's own teacher page: 5 characters, the research backend knows it from that page's start.
+        lc = String($('suLesCode').value || '').toUpperCase().replace(/[\s\-_.]/g, '');
+        if (!/^[A-HJ-NP-Z2-9]{5}$/.test(lc) || (lc.match(/[2-9]/g) || []).length >= 4) { $('suErr').textContent = 'Typ de klascode van 5 tekens van de docentenpagina van de les. Kies daar eerst Delen: Ja.'; $('suLesCode').focus(); return; }
+      }
+      if (!$('suProef').value.trim()) { $('suErr').textContent = 'Vul de sleutel voor de proef in. U krijgt hem van Escape 18.'; $('suProef').focus(); return; }
+      S.onderzoek = ondz === 'ja';
+      S.lesCode = lc;
+    } else { S.onderzoek = false; S.lesCode = null; }
     if (radioVal('suRoute') === 'bord') {
       // The board route runs on its own page, without a relay (PLAN v3 IF2). Play time as in DO1.
       location.href = new URL('bordroute/?les=' + encodeURIComponent(l.slug) + '&minuten=' + Regie.playMinutes($('suEnd').value, Date.now()).minutes, baseUrl()).href;
@@ -1289,7 +1360,9 @@
     }
     S.endTime = Regie.playMinutes($('suEnd').value, Date.now()).raw == null ? '' : $('suEnd').value;
     S.mirror = radioVal('suMirror') !== 'nee';
-    S.pending = { vorm: radioVal('suVorm') === 'race' ? 'race' : 'klasdoel', max: radioVal('suMax') === '30' ? 30 : 20 };
+    var vk = radioVal('suVorm');
+    S.pending = { vorm: vk === 'race' || vk === 'banen' ? vk : 'klasdoel', max: radioVal('suMax') === '30' ? 30 : 20 };
+    S.raceTop = true;
     S.tellen = $('suTellen').checked; // DM5: on by default, one click to switch it off for this class
     if (!$('suProefWrap').hidden) { try { var k = $('suProef').value.trim(); if (k) sessionStorage.setItem('e18p.proef', k); } catch (e) { /* storage blocked */ } }
     startLive(l);
@@ -1307,6 +1380,8 @@
     $('suEnd').addEventListener('input', renderSetupPlay);
     document.querySelectorAll('input[name="suRoute"]').forEach(function (r) { r.addEventListener('change', renderSetupRoute); });
     $('suBack').addEventListener('click', function () { goPick(''); });
+    // Pilot trial: the lesson's own class code is needed only when the lesson sends the pilot research data.
+    document.querySelectorAll('input[name="suOnderzoek"]').forEach(function (r) { r.addEventListener('change', function () { $('suLesCodeWrap').hidden = radioVal('suOnderzoek') !== 'ja'; }); });
     $('btnBoardWin').addEventListener('click', openBoardWindow);
     $('heatWrap').addEventListener('click', function (e) { var b = e.target.closest('[data-spot]'); if (b) spotOn(b.getAttribute('data-spot')); });
     $('btnSpotEnd').addEventListener('click', spotOff);

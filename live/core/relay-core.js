@@ -90,8 +90,14 @@
     var rand = opts.rand || P.randomString;
     // Optional catalog check: a slug is accepted only if known(slug) is true (the HTTP relay also checks this on create).
     var known = opts.known || function () { return true; };
-    // Lessons that may run as a wedstrijd (catalog flag wedstrijd: true). Default: none.
+    // Lessons that may run as a wedstrijd (catalog flag wedstrijd: true, or 'proef' for the pilot trial). Default: none.
     var wedstrijdOk = opts.wedstrijd || function () { return false; };
+    // Pilot trial (19 December 2026): lessons with wedstrijd: 'proef' in the catalog (and always P.PROEF_LESSEN). A class for
+    // such a lesson is made only when the host checked a key and passes proef: true. Default: P.PROEF_LESSEN.
+    var proefOf = opts.proef || function (slug) { return P.PROEF_LESSEN.indexOf(slug) >= 0; };
+    // The product of a lesson's events (catalog field product). The reserve address of Route 18 (route-18-v11) sends the
+    // product of Route 18 itself. Default: 'escape18-' + slug.
+    var productOf = opts.product || function (slug) { return 'escape18-' + slug; };
     var secret = opts.secret || ''; // for class codes made here (local host); the Durable Object host passes its own code
     var endedTtl = opts.endedTtlMs > 0 ? opts.endedTtlMs : P.ENDED_TTL_MS;
     var onWipe = typeof opts.onWipe === 'function' ? opts.onWipe : null; // DM5: the host's counts, once per class
@@ -107,7 +113,16 @@
       var v = clone(T);
       if (!v.online && typeof T.httpAt === 'number' && now() - T.httpAt < P.HTTP_ONLINE_MS) v.online = true;
       delete v.httpAt;
+      delete v.lk; // the tap question: never per team to the teacher, only the class count (meningen)
       return v;
+    }
+    // The tap question as the teacher sees it: how many teams answered, and from P.MIN_MENING answers the count per answer.
+    function meningen(C) {
+      var n = 0, c = { ja: 0, beetje: 0, nee: 0 };
+      activeIds(C).forEach(function (id) { var v = C.teams[id].lk; if (P.MENING.indexOf(v) >= 0) { n++; c[v]++; } });
+      var m = { t: 'meningen', n: n, teams: activeIds(C).length };
+      if (n >= P.MIN_MENING) { m.ja = c.ja; m.beetje = c.beetje; m.nee = c.nee; }
+      return m;
     }
     function teamMsg(C, id) { return out('teacher', C.cls.code, { t: 'team', team: teamView(C.teams[id]) }); }
     // Changes that a host must store: class level (meta row) or one team (its own row).
@@ -121,6 +136,12 @@
       var mode = args.mode == null ? 'wedstrijd' : args.mode; // F6: the wedstrijd is the only class mode
       if (P.MODES.indexOf(mode) < 0) throw new Error('mode');
       if (!wedstrijdOk(lesson)) throw new Error('wedstrijd');
+      var proef = proefOf(lesson) === true;
+      if (proef && args.proef !== true) throw new Error('proef'); // the host did not check a key for this pilot lesson
+      // Research in a pilot class: the lesson sends its data under the class code of its own teacher page (which logged the
+      // teacher_start the research backend needs). Without that code research would be lost, so it is refused.
+      var lesCode = typeof args.lescode === 'string' && P.CODE_RE.test(args.lescode) && (args.lescode.match(/[2-9]/g) || []).length < 4 ? args.lescode : null;
+      if (proef && args.onderzoek === true && !lesCode) throw new Error('lescode');
       var code;
       // Optional fixed code (Durable Object host: the Worker picks the code first, because the code names the object, and checks
       // the check characters with its secret). A given code must have the class code format and be unused.
@@ -143,6 +164,10 @@
         keyHash: P.hashKey(key), recHash: P.hashKey(recovery), recTry: { fails: 0, until: 0 },
         teams: {}, order: [], seqs: {}, endedAt: null, counter: 0, waiting: [], refused: 0, rev: 1, mrev: 1, trev: {}
       };
+      // Pilot trial: proef marks the class; onderzoek (only in a proef class, the teacher's choice) makes the pupil shell open
+      // the lesson with r=1 and lesCode, so the lesson sends its own pilot research data exactly as on the pilot site. Only
+      // a pilot class carries these fields (the meta row of every other class stays as small as before).
+      if (proef) { C.cls.proef = true; C.cls.onderzoek = args.onderzoek === true; if (C.cls.onderzoek) C.cls.lesCode = lesCode; }
       classes[code] = C;
       return { code: code, key: key, recovery: recovery, expiresAt: C.cls.expiresAt };
     }
@@ -307,6 +332,8 @@
       c.hello = true; c.waiting = false; T.lastSeen = t;
       if (c.transient) { T.httpAt = t; if (isNew) T.online = false; } else T.online = true;
       var w = { t: 'welcome', team: T.team, n: T.n, label: T.label, colour: T.colour, lesson: C.cls.lesson, mode: 'wedstrijd', minutes: C.cls.minutes, research: !!C.cls.research, timer: clone(C.cls.timer), state: C.cls.state, now: t };
+      if (C.cls.proef === true) { w.proef = true; w.onderzoek = C.cls.onderzoek === true; if (w.onderzoek && C.cls.lesCode) w.lesCode = C.cls.lesCode; }
+      if (P.MENING.indexOf(T.lk) >= 0) w.mening = T.lk; // this team's own answer (a reload shows it again)
       w.name = T.name; w.vorm = C.cls.vorm || 'klasdoel'; w.sc = { qs: clone(T.qs || {}), roomsDone: clone(T.roomsDone || []), finished: T.finished === true };
       if (T.weg === true) w.weg = true;
       var g = goalMsg(conn, C).msg; w.doel = { open: g.open, goal: g.goal };
@@ -352,17 +379,28 @@
         if (seqSeen(seen, seq)) return [out(conn, code, { t: 'ack', seq: seq })];
         seqAdd(seen, seq); markTeam(C, c.team); // the dedup state is stored with the team, so a new seq always changes it
         var batch = countsNow(C, t) && Array.isArray(m.batch) ? m.batch.slice(0, P.MAX_BATCH) : [];
-        var product = 'escape18-' + C.cls.lesson, changed = false, open0 = openRooms(C);
+        var product = productOf(C.cls.lesson), changed = false, open0 = openRooms(C);
         for (var i = 0; i < batch.length; i++) {
           var ev = P.cleanEvent(batch[i]);
           if (!ev || ev.product !== product) continue;
-          if (ev['class'] !== 'GEEN' && ev['class'] !== code && ev['class'] !== P.lessonCode(code)) continue; // stale queue from another class
+          if (ev['class'] !== 'GEEN' && ev['class'] !== code && ev['class'] !== P.lessonCode(code) && !(C.cls.lesCode && ev['class'] === C.cls.lesCode)) continue; // stale queue from another class
           if (applyEvent(C, T2, ev, t)) changed = true;
         }
         res.push(out(conn, code, { t: 'ack', seq: seq }));
         if (changed) res.push(teamMsg(C, c.team));
         if (changed && openRooms(C) !== open0) res.push(goalMsg('pupils', C));
         return res;
+      }
+      // The tap question after the lesson (decision Olivier, 19 December 2026): one answer per team, from the start until the
+      // class is wiped; a new tap replaces the old one. Only the three fixed values, never text.
+      if (m.t === 'mening') {
+        if (C.cls.state === 'lobby' || P.MENING.indexOf(m.v) < 0 || T2.weg === true) return [out(conn, code, { t: 'mening', ok: false })];
+        var res2 = [out(conn, code, { t: 'mening', ok: true, v: m.v })];
+        if (T2.lk !== m.v) {
+          T2.lk = m.v; markTeam(C, c.team);
+          res2.push(out('teacher', code, meningen(C)));
+        }
+        return res2;
       }
       return [];
     }
@@ -391,7 +429,9 @@
       if (m.t === 'ping') return [out(conn, code, { t: 'pong', now: t })];
       if (m.t === 'hello') {
         c.hello = true;
-        return [snapshot(conn, C)];
+        var hi = [snapshot(conn, C)];
+        if (C.cls.state !== 'lobby') hi.push(out(conn, code, meningen(C)));
+        return hi;
       }
       if (!c.hello) return [];
       if (m.t === 'timer') {
@@ -427,6 +467,9 @@
       if (m.t === 'lesson') {
         if (C.cls.state !== 'lobby' || !P.SLUG_RE.test(String(m.slug || '')) || !known(String(m.slug))) return [];
         if (!wedstrijdOk(String(m.slug))) return []; // a class only switches to another wedstrijd lesson
+        // A pilot trial class only switches to another pilot trial lesson (Route 18 to its reserve address), an ordinary class never
+        // to a pilot lesson: the key was checked for the kind of lesson the class was made for.
+        if ((proefOf(String(m.slug)) === true) !== (C.cls.proef === true)) return [];
         C.cls.lesson = m.slug; markMeta(C);
         if (m.minutes !== undefined) {
           C.cls.minutes = clampMin(m.minutes);
@@ -482,7 +525,7 @@
         // From then on podium, class result and debrief run there, also after the wipe. A teacher that reconnects before the
         // wipe gets the same teams in its snapshot.
         // Only what the debrief needs from each team: no connection state (online, lastSeen), which a rebuild would not keep.
-        res.push(out('teacher', code, { t: 'eindstand', cls: clone(C.cls), teams: C.order.map(function (id) { var v = clone(C.teams[id]); delete v.online; delete v.lastSeen; delete v.httpAt; return v; }), now: t }));
+        res.push(out('teacher', code, { t: 'eindstand', cls: clone(C.cls), teams: C.order.map(function (id) { var v = clone(C.teams[id]); delete v.online; delete v.lastSeen; delete v.httpAt; delete v.lk; return v; }), now: t }));
       }
       res.unshift(out('all', code, { t: 'state', state: state }));
       if (state === 'running') res.push(goalMsg('pupils', C)); // the goal is fixed by the teams at the start
@@ -624,6 +667,8 @@
       if (typeof C.cls.locked !== 'boolean') C.cls.locked = false;
       if (typeof C.cls.maxTeams !== 'number') C.cls.maxTeams = P.MAX_TEAMS;
       if (P.VORMEN.indexOf(C.cls.vorm) < 0) C.cls.vorm = 'klasdoel';
+      if (C.cls.proef !== true) { delete C.cls.proef; delete C.cls.onderzoek; delete C.cls.lesCode; }
+      else { C.cls.onderzoek = C.cls.onderzoek === true; if (!C.cls.onderzoek || typeof C.cls.lesCode !== 'string') delete C.cls.lesCode; }
       if (typeof C.rev !== 'number') C.rev = 1;
       if (typeof C.mrev !== 'number') C.mrev = 1;
       if (!C.trev) C.trev = {};
@@ -719,12 +764,26 @@
     return function (slug) { return map[slug] || []; };
   }
 
-  // wedstrijd option from a catalog object: (slug) => true only for lessons with wedstrijd: true
-  function wedstrijdFromCatalog(cat) {
+  // wedstrijd option from a catalog object: (slug) => true only for lessons with wedstrijd: true. withProef: also 'proef'
+  // (the relay hosts; the local host in a teacher browser has no key check, so it never runs a pilot lesson).
+  function wedstrijdFromCatalog(cat, withProef) {
     var ok = {};
-    ((cat && cat.lessons) || []).forEach(function (l) { if (l && l.wedstrijd === true) ok[l.slug] = true; });
+    ((cat && cat.lessons) || []).forEach(function (l) { if (l && (l.wedstrijd === true || (withProef === true && l.wedstrijd === 'proef'))) ok[l.slug] = true; });
     return function (slug) { return ok[slug] === true; };
   }
+  // proef option: (slug) => true for lessons with wedstrijd: 'proef', and always for P.PROEF_LESSEN.
+  function proefFromCatalog(cat) {
+    var ok = {};
+    ((cat && cat.lessons) || []).forEach(function (l) { if (l && l.wedstrijd === 'proef') ok[l.slug] = true; });
+    return function (slug) { return ok[slug] === true || P.PROEF_LESSEN.indexOf(slug) >= 0; };
+  }
+  // product option: (slug) => the catalog's product (the reserve address of Route 18 sends 'escape18-route-18').
+  function productFromCatalog(cat) {
+    var map = {};
+    ((cat && cat.lessons) || []).forEach(function (l) { if (l && typeof l.product === 'string' && P.PRODUCT_RE.test(l.product)) map[l.slug] = l.product; });
+    return function (slug) { return map[slug] || 'escape18-' + slug; };
+  }
 
-  return { create: create, roomsFromCatalog: roomsFromCatalog, questionsFromCatalog: questionsFromCatalog, wedstrijdFromCatalog: wedstrijdFromCatalog };
+  return { create: create, roomsFromCatalog: roomsFromCatalog, questionsFromCatalog: questionsFromCatalog, wedstrijdFromCatalog: wedstrijdFromCatalog,
+    proefFromCatalog: proefFromCatalog, productFromCatalog: productFromCatalog };
 });

@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import P from '../live/core/protocol.js';
 import { CLOSED_LESSONS, DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, FALLBACK_BODY_MAX, jsonHeaders, MAX_BODY, originAllowed, originList,
-  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate, testKeyOk } from './src/shared.js';
+  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate, keyKind } from './src/shared.js';
 import { readStored } from './src/room.js';
 import { Beheer } from './src/beheer.js';
 import { Tellingen } from './src/tellingen.js';
@@ -56,7 +56,8 @@ function catalogLoader(file) {
     return idx;
   }
   cur();
-  return { rooms: (s) => cur().rooms(s), questions: (s) => cur().questions(s), known: (s) => cur().known(s), wedstrijd: (s) => cur().wedstrijd(s), size: () => cur().size };
+  return { rooms: (s) => cur().rooms(s), questions: (s) => cur().questions(s), known: (s) => cur().known(s), wedstrijd: (s) => cur().wedstrijd(s),
+    proef: (s) => cur().proef(s), product: (s) => cur().product(s), base: (s) => cur().base(s), size: () => cur().size };
 }
 
 function send(res, status, body, headers) {
@@ -150,18 +151,21 @@ export function startDevServer(opts) {
     if (req.method !== 'POST') return send(res, 405, 'Method not allowed', Object.assign({ Allow: 'POST, OPTIONS' }, cors));
     const body = parseCreateBody(await readBody(req));
     const J = (status, obj) => send(res, status, JSON.stringify(obj), jsonHeaders(cors));
-    if (!body || !cat.known(body.lesson) || CLOSED_LESSONS.indexOf(body.lesson) >= 0) return J(400, { error: 'les' });
+    if (!body || !cat.known(body.lesson)) return J(400, { error: 'les' });
+    const proef = cat.proef(body.lesson); // pilot trial lesson (19 December 2026): 'proef' in the catalog, and a key when opts.pilot is set
+    if (CLOSED_LESSONS.indexOf(body.lesson) >= 0 && !proef) return J(400, { error: 'les' });
     if (body.mode !== undefined && P.MODES.indexOf(body.mode) < 0) return J(400, { error: 'mode' });
     if (!cat.wedstrijd(body.lesson)) return J(400, { error: 'wedstrijd' }); // F6: every class is a wedstrijd
-    if (opts.pilot && pilotGate(opts.pilot, now(), req.headers['x-proefsleutel'])) return J(403, { error: 'pilot' });
+    // A pilot trial lesson needs a key here too: without a pilot config (opts.pilot) there is no key, so it is refused.
+    if ((opts.pilot || proef) && pilotGate(opts.pilot || {}, now(), req.headers['x-proefsleutel'], proef)) return J(403, { error: 'pilot' });
     const gate = beheer.reserve(opts.plan === 'betaald' ? 'betaald' : 'gratis', opts.switchOn !== false);
     if (!gate.ok) return J(503, { error: gate.error });
     let code;
     do code = P.newClassCode(secret); while (classes.has(code));
     const h = newHost(code);
     classes.set(code, h);
-    const oefen = !!opts.pilot && testKeyOk(opts.pilot, req.headers['x-proefsleutel']);
-    const r = await h.run((room) => room.createClass({ code, lesson: body.lesson, minutes: body.minutes, mode: body.mode, tellen: body.tellen, oefen }));
+    const oefen = !!opts.pilot && keyKind(opts.pilot, req.headers['x-proefsleutel']) === 'test';
+    const r = await h.run((room) => room.createClass({ code, lesson: body.lesson, minutes: body.minutes, mode: body.mode, tellen: body.tellen, oefen, proef, onderzoek: proef && body.onderzoek === true, lescode: body.lescode }));
     h.created = true;
     if (!r || !r.code) { classes.delete(code); h.stop(); return J(400, { error: (r && r.err) || 'les' }); }
     J(200, { code: r.code, key: r.key, recovery: r.recovery, expiresAt: r.expiresAt });

@@ -32,15 +32,20 @@ function join(core, code, team) {
 const tid = (i) => 'Team' + String(i).padStart(6, '0');
 const evW = (type, data, code) => ev(type, data, code, WLES);
 
-test('catalog: wedstrijd flag per lesson, never for route-18 and verzekerd; global flag off in core/config.js', () => {
+test('catalog: wedstrijd flag per lesson; route-18, its reserve address and verzekerd only as "proef", never true; global flag off in core/config.js', () => {
   for (const l of catalog.lessons) {
-    assert.equal(typeof l.wedstrijd, 'boolean', l.slug);
-    assert.equal(CAT.wedstrijd(l.slug), l.wedstrijd);
+    if (P.PROEF_LESSEN.indexOf(l.slug) >= 0) assert.ok(l.wedstrijd === 'proef' || l.wedstrijd === false, l.slug + ': only the pilot trial (19 December 2026)');
+    else assert.equal(typeof l.wedstrijd, 'boolean', l.slug);
+    assert.equal(CAT.wedstrijd(l.slug), l.wedstrijd === true || l.wedstrijd === 'proef');
+    assert.equal(CAT.proef(l.slug), P.PROEF_LESSEN.indexOf(l.slug) >= 0);
   }
-  for (const never of ['route-18', 'verzekerd']) assert.equal(catalog.lessons.find((l) => l.slug === never).wedstrijd, false);
+  for (const pilot of ['route-18', 'route-18-v11', 'verzekerd']) assert.equal(catalog.lessons.find((l) => l.slug === pilot).wedstrijd, 'proef');
   assert.equal(CAT.wedstrijd('bestaat-niet'), false);
-  assert.equal(RC.wedstrijdFromCatalog(catalog)('route-18'), false);
+  assert.equal(RC.wedstrijdFromCatalog(catalog)('route-18'), false, 'the local host (no key check) never runs a pilot lesson');
+  assert.equal(RC.wedstrijdFromCatalog(catalog, true)('route-18'), true);
   assert.equal(RC.wedstrijdFromCatalog(catalog)(WLES), true);
+  // A pilot lesson with wedstrijd: true in a catalog stays closed: only 'proef' opens it (and then only with a key).
+  assert.equal(catalogIndex({ lessons: [{ slug: 'route-18', rooms: [], wedstrijd: true }] }).wedstrijd('route-18'), false);
   const cfg = fs.readFileSync(new URL('../../live/core/config.js', import.meta.url), 'utf8');
   assert.match(cfg, /window\.E18P_CONFIG = \{ relay: '', wedstrijd: false,/);
 });
@@ -50,11 +55,12 @@ test('mode: only wedstrijd (F6, no les mode), only for flagged lessons; research
   const dflt = core.createClass({ lesson: WLES, research: true });
   assert.equal(core.exportClass(dflt.code).cls.mode, 'wedstrijd', 'no mode given: a wedstrijd');
   assert.equal(core.exportClass(dflt.code).cls.research, false, 'PLAN v3 DM3: never research logging in the live mode');
-  assert.throws(() => core.createClass({ lesson: 'route-18', mode: 'wedstrijd' }), /wedstrijd/);
-  assert.throws(() => core.createClass({ lesson: 'verzekerd', mode: 'wedstrijd' }), /wedstrijd/);
+  assert.throws(() => core.createClass({ lesson: 'route-18', mode: 'wedstrijd' }), /proef/, 'a pilot lesson only when the host checked a key');
+  assert.throws(() => core.createClass({ lesson: 'verzekerd', mode: 'wedstrijd' }), /proef/);
   assert.throws(() => core.createClass({ lesson: WLES, mode: 'race' }), /mode/);
   assert.throws(() => core.createClass({ lesson: WLES, mode: 'les' }), /mode/, 'the les mode is gone (F6)');
-  assert.throws(() => core.createClass({ lesson: 'route-18' }), /wedstrijd/, 'a lesson without the flag never runs live');
+  const flagless0 = catalog.lessons.find((l) => l.wedstrijd === false);
+  assert.throws(() => core.createClass({ lesson: flagless0.slug }), /wedstrijd/, 'a lesson without the flag never runs live');
   assert.deepEqual(P.MODES, ['wedstrijd']);
   // Without the option nothing may run as a wedstrijd (safe default for other hosts).
   assert.throws(() => RC.create({ rooms: CAT.rooms, known: CAT.known }).createClass({ lesson: WLES, mode: 'wedstrijd' }), /wedstrijd/);
@@ -83,7 +89,7 @@ test('a class only switches to another wedstrijd lesson', () => {
   const w = core.createClass({ lesson: WLES, mode: 'wedstrijd' });
   const t = core.connect(w.code, { role: 'teacher', key: w.key }).conn;
   rx(core, t, { t: 'hello' });
-  assert.deepEqual(rx(core, t, { t: 'lesson', slug: 'route-18' }), []);
+  assert.deepEqual(rx(core, t, { t: 'lesson', slug: 'route-18' }), [], 'never from an ordinary class to a pilot trial lesson');
   const flagless = catalog.lessons.find((l) => !l.wedstrijd && l.slug !== 'route-18');
   assert.deepEqual(rx(core, t, { t: 'lesson', slug: flagless.slug }), [], 'a lesson without the flag (live/sim) is refused');
   assert.equal(core.exportClass(w.code).cls.lesson, WLES);
@@ -296,7 +302,8 @@ test('seq dedup set stays small when a client skips many seqs (the high-water ma
 });
 
 test('HTTP: mode on POST /api/klas (dev-server and the class object)', async () => {
-  assert.deepEqual(parseCreateBody(JSON.stringify({ lesson: WLES, mode: 'wedstrijd' })), { lesson: WLES, tellen: true, mode: 'wedstrijd' });
+  assert.deepEqual(parseCreateBody(JSON.stringify({ lesson: WLES, mode: 'wedstrijd' })), { lesson: WLES, tellen: true, onderzoek: false, mode: 'wedstrijd' });
+  assert.equal(parseCreateBody(JSON.stringify({ lesson: WLES, onderzoek: 'ja' })).onderzoek, false, 'only a real true');
   assert.equal(parseCreateBody(JSON.stringify({ lesson: WLES, research: true, tellen: false })).research, undefined, 'DM3: no research flag');
   assert.equal(parseCreateBody(JSON.stringify({ lesson: WLES, tellen: false })).tellen, false);
   assert.equal(parseCreateBody(JSON.stringify({ lesson: WLES, mode: 5 })), null);
@@ -308,8 +315,8 @@ test('HTTP: mode on POST /api/klas (dev-server and the class object)', async () 
     assert.equal(S.exportClass(ok.json.code).cls.mode, 'wedstrijd');
     assert.equal(S.exportClass(ok.json.code).cls.research, false);
     const no = await createClass(S.url, { lesson: 'verzekerd', mode: 'wedstrijd' });
-    assert.equal(no.status, 400);
-    assert.equal(no.json.error, 'les', 'Verzekerd never live (VE7)');
+    assert.equal(no.status, 403);
+    assert.equal(no.json.error, 'pilot', 'Verzekerd only as the pilot trial, with a key (19 December 2026)');
     const flagless = catalog.lessons.find((l) => !l.wedstrijd && l.slug !== 'route-18' && l.slug !== 'verzekerd');
     if (flagless) assert.equal((await createClass(S.url, { lesson: flagless.slug, mode: 'wedstrijd' })).json.error, 'wedstrijd');
     const bad = await createClass(S.url, { lesson: WLES, mode: 'race' });
@@ -317,7 +324,7 @@ test('HTTP: mode on POST /api/klas (dev-server and the class object)', async () 
     assert.equal(bad.json.error, 'mode');
   } finally { await S.close(); }
   const room = new ClassHost({ cat: CAT, timers: false }).get();
-  assert.deepEqual(await room.createClass({ code: 'ABCDEFG', lesson: 'route-18', mode: 'wedstrijd' }), { err: 'wedstrijd' });
+  assert.deepEqual(await room.createClass({ code: 'ABCDEFG', lesson: 'route-18', mode: 'wedstrijd' }), { err: 'proef' }, 'a pilot lesson only when the Worker checked a key');
   assert.deepEqual(await room.createClass({ code: 'ABCDEFG', lesson: WLES, mode: 'x' }), { err: 'mode' });
   assert.equal((await room.createClass({ code: 'ABCDEFG', lesson: WLES, mode: 'wedstrijd' })).code, 'ABCDEFG');
 });

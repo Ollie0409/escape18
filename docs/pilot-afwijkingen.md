@@ -77,3 +77,47 @@ De eerste lesdata zijn een signaal, geen bewijs. Deze afwijking gaat over plezie
 - **Waarom:** de rustigere stijl maakt de infopagina's beter leesbaar (geen tekst die onzichtbaar is tot je scrolt) en is makkelijker te onderhouden. De startzin zegt leerlingen vooraf dat er aan het eind vergelijkbare vragen komen.
 - **Gevolg voor de meting en de analyse:** de startzin is een verandering in de docentinstructie bij een gemeten onderdeel (H1 en H2). Per les wordt in het pilotregister vastgelegd of de startzin is gebruikt. In het rapport worden de resultaten met en zonder startzin apart getoond. De vooraf vastgelegde maat en de drempels veranderen niet.
 - **Beperking:** de stijlwijziging op `les/` heeft geen gemeten onderdeel geraakt. Er wordt geen bewering gedaan over wat de startzin oplevert.
+
+## 6. Proef met de race in klassen die daarvoor kiezen (concept, besloten 19 december 2026, ingaand vanaf half januari 2027)
+
+- **Status:** concept. De datum en de klassen staan nog open. De afwijking gaat pas in na akkoord van Olivier op de privacytekst en op de eerste deploy van de live-modus.
+- **Wanneer:** besloten op 19 december 2026 door Olivier. Branch `claude/wedstrijdmodus`. Geldt vanaf [datum, half januari 2027] in [klassen en scholen], alleen in klassen waarvan de docent ervoor kiest. Dit vervangt voor deze proef de afspraak dat pilotklassen de live-modus pas na 26 februari 2027 krijgen. Nummer 4 (Route 18 versie 1.2, PR #146) en nummer 5 (Verzekerd versie 1.1, PR #145) staan in eigen PR's. Wordt een daarvan niet gemerged, dan blijft dat nummer leeg en houdt deze afwijking nummer 6.
+- **Versies in de logs:** de lesversie verandert niet. De events dragen de versie van de les die de klas speelt (Route 18 v1.1, op het reserveadres v1.1 of na de merge v1.2; Verzekerd zoals op `main`).
+
+### Wat verandert
+
+1. **De docent kiest zelf.** De race kan alleen als de docent het zelf aanzet: het adres met `?wedstrijd=1`, een vinkje "Mijn klas doet mee aan de proef met de race" en een sleutel van Escape 18. Zonder die drie speelt de klas de les zoals altijd.
+2. **De race op het bord.** Teams spelen de les op een laptop of Chromebook in de live-modus. Op het bord staat per team een baan naar de uitgang, op naam van A tot Z. Bij een goed antwoord springt het teken van het team en komt er een ster. Bij een fout schommelt het teken even en komt er een pijltje rond. Bovenaan staat het klasdoel. De top 3 op zorgscore kan de docent met één klik verbergen. Punten: 30 voor goed in één keer, 15 na een hint of fout, anders 0.
+3. **De les blijft dezelfde.** De pagina's van de les zijn byte voor byte gelijk aan `main` (pilotpoort regel 6 en `tools/padbewaker.py` bewaken dat). De race leest alleen de events die de les al stuurt.
+4. **De meting loopt door zoals altijd.** Kiest de docent Ja bij de gegevens voor het pilotonderzoek, dan start de docent de les eerst op de docentenpagina van de pilot (Delen: Ja). De docent typt die klascode van 5 tekens in bij de race. De les stuurt haar events dan onder die code naar het pilotonderzoek, precies zoals in elke pilotles. Kiest de docent Nee, dan gaat er niets naar het onderzoek.
+5. **Na de race.** Staat de tijd van de race op 0 of rondt de docent af, dan stopt de race. De les gaat door: teams tikken op We stoppen en doen de eindcheck. De docentvraag vult de docent in op de docentenpagina van de les, zoals altijd.
+6. **Eén vraag na de les.** Elk team krijgt op het eigen scherm de vraag "Maakte de race de les leuker?" met Ja, Een beetje en Nee. De docent ziet alleen de telling van de klas, vanaf 5 antwoorden. Na de les blijft alleen een anonieme telling per week over, ook vanaf 5 teams.
+
+### Wat gelijk blijft
+
+- De start- en eindcheck, vorm A en B: tekst, opties, sleutels en volgorde.
+- De kamervragen, de antwoorden, de slotcijfers en de slotcodes (Route 18: 4379, Verzekerd: 2348).
+- De vorm van de events: dezelfde types en velden. De race voegt geen veld toe aan wat de les stuurt.
+- `tools/e18_analyse.py`, de terugblik en het feedbackblok.
+- Bewijs: `relay/test/proef.test.mjs`, `relay/test/f4.test.mjs` (bundel byte voor byte), `tests/e2e/specs/wedstrijd-race.spec.mjs` (een echte Route 18 in de race, met de onderzoeksgegevens via een nagebootste backend).
+
+### Gevolg voor de meting en hoe de analyse dit scheidt
+
+Deze regels liggen vast vóór de eerste les met de race.
+
+- **Conditie per klas.** In het pilotregister komt een kolom "race: ja/nee", met de klascode van de les. Klassen met de race zijn een eigen conditie.
+- **Hoofduitkomst (H1 en H2).** Het vooraf vastgelegde script (`tools/e18_analyse.py`) draait ongewijzigd over alle klassen. Daarnaast rapporteren we beschrijvend per conditie. We doen geen uitspraak over wat de race oplevert.
+- **Zelfselectie.** De docent kiest zelf voor de race. Klassen met en zonder race verschillen dus ook op andere punten. We rapporteren de race als eerste indruk, niet als effect.
+- **Plezier en "geleerd".** Alleen per conditie, nooit samengevoegd en nooit als "voor en na".
+- **Kamercijfers.** De punten van de race kunnen het spelen veranderen (minder gokken, ander tempo). "In één keer goed", hints en pogingen rapporteren we per conditie.
+- **De vraag na de les** hoort niet bij de voorregistratie. We melden hem als eerste indruk, met het aantal klassen en teams erbij.
+- **H3 en H4.** Per klas noteren we de conditie. De docentvraag (H4) komt van de docentenpagina van de les, zoals altijd.
+- **Klassen zonder onderzoeksgegevens.** Kiest een docent Nee, dan telt die klas niet mee voor H1 en H2. Dat staat per klas in het pilotregister.
+
+### Waarom
+
+Olivier wil weten of een race op het bord de klas samenbrengt en meer aanzet tot meedoen. De pilot is een goede plek om dat in een paar klassen te proberen en er achteraf naar te vragen.
+
+### Beperking
+
+De race is getest met geautomatiseerde tests en een simulatie met 15 teams, nog niet in een echte klas. Het aantal klassen met de race is klein. Een telling in de export verschijnt pas vanaf 5 lessen per week; in de pilot blijft die export waarschijnlijk leeg. De telling per klas op het docentenscherm en de vragen achteraf zijn dan de bron.

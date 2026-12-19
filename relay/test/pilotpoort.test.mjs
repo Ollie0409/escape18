@@ -151,13 +151,25 @@ test('pilotpoort rule 3: LIVE_AAN, OPENBAAR or the wedstrijd UI switch on by def
   }
 });
 
-test('pilotpoort rule 4: route-18 or verzekerd with the wedstrijd flag in a live or relay catalog fails', { skip }, () => {
-  for (const [rel, flags, needle] of [['live/catalog.json', { r18: true, ver: false }, 'route-18'], ['live/catalog.json', { r18: false, ver: 'ja' }, 'verzekerd'], ['relay/src/catalog.json', { r18: 1, ver: false }, 'route-18']]) {
+test('pilotpoort rule 4: route-18 or verzekerd with the wedstrijd flag in a live or relay catalog fails; only "proef" passes', { skip }, () => {
+  for (const [rel, flags, needle] of [['live/catalog.json', { r18: true, ver: false }, 'route-18'], ['live/catalog.json', { r18: false, ver: 'ja' }, 'verzekerd'], ['relay/src/catalog.json', { r18: 1, ver: false }, 'route-18'],
+    ['live/catalog.json', { r18: 'Proef', ver: false }, 'route-18'], ['live/catalog.json', { r18: false, ver: 'proef ' }, 'verzekerd']]) {
     withRepo(liveRepo, (dir) => {
       write(dir, rel, CATALOG(flags)); commit(dir);
       fails(gate(dir), 4, needle);
     });
   }
+  // The pilot trial (decision Olivier, 19 December 2026): exactly "proef" in the live catalog passes, also for the reserve address.
+  withRepo(liveRepo, (dir) => {
+    write(dir, 'live/catalog.json', JSON.stringify({ lessons: [{ slug: 'route-18', wedstrijd: 'proef' }, { slug: 'route-18-v11', wedstrijd: 'proef' }, { slug: 'verzekerd', wedstrijd: 'proef' }, { slug: 'maandbudget', wedstrijd: true }] })); commit(dir);
+    const r = gate(dir);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /regel 4 \([^)]*\): in orde/);
+  });
+  withRepo(liveRepo, (dir) => {
+    write(dir, 'live/catalog.json', JSON.stringify({ lessons: [{ slug: 'route-18-v11', wedstrijd: true }] })); commit(dir);
+    fails(gate(dir), 4, 'route-18-v11');
+  });
 });
 
 test('pilotpoort rule 5: a service worker in live/ fails (file name or registration)', { skip }, () => {
@@ -218,11 +230,11 @@ test('pilotpoort rule 6: a bundle holds nothing else (never Route 18 or Verzeker
   withRepo(liveRepo, (dir) => {
     const cases = [
       // [what to change in a good bundle, text in the error]
-      [(b) => { fs.cpSync(path.join(dir, 'route-18'), path.join(b, 'route-18'), { recursive: true }); }, 'route-18/: Route 18 en Verzekerd horen nooit'],
-      [(b) => { fs.cpSync(path.join(dir, 'verzekerd'), path.join(b, 'verzekerd'), { recursive: true }); }, 'verzekerd/: Route 18 en Verzekerd horen nooit'],
+      [(b) => { fs.cpSync(path.join(dir, 'route-18'), path.join(b, 'route-18'), { recursive: true }); }, 'route-18/: Route 18 en Verzekerd horen alleen als pilotproef'],
+      [(b) => { fs.cpSync(path.join(dir, 'verzekerd'), path.join(b, 'verzekerd'), { recursive: true }); }, 'verzekerd/: Route 18 en Verzekerd horen alleen als pilotproef'],
       [(b) => { fs.cpSync(path.join(dir, 'platform'), path.join(b, 'platform'), { recursive: true }); }, 'platform: hoort niet in de bundel'],
       [(b) => { write(b, 'backend/Code.gs', 'x'); }, 'backend: hoort niet in de bundel'],
-      [(b) => { write(b, 'live/catalog.json', JSON.stringify({ lessons: [{ slug: 'maandbudget', wedstrijd: true }, { slug: 'route-18', wedstrijd: false }] })); }, 'route-18 hoort nooit in de bundel'],
+      [(b) => { write(b, 'live/catalog.json', JSON.stringify({ lessons: [{ slug: 'maandbudget', wedstrijd: true }, { slug: 'route-18', wedstrijd: false }] })); }, 'route-18 hoort alleen als pilotproef'],
       [(b) => { write(b, 'live/catalog.json', JSON.stringify({ lessons: [{ slug: 'maandbudget', wedstrijd: true, extra: 1 }] })); }, 'maandbudget wijkt af van live/catalog.json'],
       [(b) => { write(b, 'live/catalog.json', JSON.stringify({ lessons: [] })); }, 'maandbudget/: lesmap zonder les'],
       [(b) => { write(b, 'live/speel/app.js', '// changed in the bundle'); }, 'live/speel/app.js: wijkt af'],
@@ -373,6 +385,49 @@ test('pilotpoort rule 7: no Google in live/ or in the bundle outside the lesson 
       fails(gate(dir, { bundle }), 7, "_headers geeft /maandbudget/* geen Content-Security-Policy met connect-src 'self'");
       write(bundle, '_headers', "/maandbudget/*\n  Content-Security-Policy: connect-src https://script.google.com\n");
       fails(gate(dir, { bundle }), 7, 'connect-src');
+    } finally { fs.rmSync(bundle, { recursive: true, force: true }); }
+  });
+});
+
+// Pilot trial (decision Olivier, 19 December 2026): a bundle may hold route-18 or verzekerd when the live catalog marks them
+// "proef", still byte-identical to main, and only their _headers line may name the two Apps Script origins (rules 6 and 7).
+function proefRepo() {
+  const dir = liveRepo();
+  write(dir, 'live/catalog.json', JSON.stringify({ lessons: [{ slug: 'route-18', wedstrijd: 'proef' }, { slug: 'verzekerd', wedstrijd: false }, { slug: 'maandbudget', wedstrijd: true }] }));
+  commit(dir, 'proef');
+  return dir;
+}
+const RESEARCH = "  Content-Security-Policy: connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'";
+function proefBundle(dir) {
+  const bundle = makeBundle(dir);
+  const cat = JSON.parse(fs.readFileSync(path.join(dir, 'live/catalog.json'), 'utf8'));
+  write(bundle, 'live/catalog.json', JSON.stringify({ lessons: cat.lessons.filter((l) => l.slug === 'maandbudget' || l.slug === 'route-18') }));
+  fs.cpSync(path.join(dir, 'route-18'), path.join(bundle, 'route-18'), { recursive: true });
+  write(bundle, '_headers', "/*\n  X-Content-Type-Options: nosniff\n/maandbudget/*\n  Content-Security-Policy: connect-src 'self'; form-action 'none'\n/route-18/*\n" + RESEARCH + '\n');
+  return bundle;
+}
+test('pilotpoort rules 6 and 7: a pilot trial lesson in a bundle passes only as "proef", byte-identical, with exactly the research CSP', { skip }, () => {
+  withRepo(proefRepo, (dir) => {
+    let bundle = proefBundle(dir);
+    try {
+      const r = gate(dir, { bundle });
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.match(r.stdout, /regel 6 \([^)]*\): in orde \(\d+ lesbestanden byte-identiek aan origin\/main \(lessen: maandbudget, route-18\)/);
+      assert.match(r.stdout, /regel 7 \([^)]*\): in orde .*1 pilotproef/);
+      const H = fs.readFileSync(path.join(bundle, '_headers'), 'utf8');
+      // a changed lesson file, a wider CSP, Google elsewhere in _headers, Google for a non-proef lesson: all fail
+      write(bundle, 'route-18/index.html', '<p>les</p>\n');
+      fails(gate(dir, { bundle }), 6, 'route-18/index.html: wijkt af');
+      fs.copyFileSync(path.join(dir, 'route-18/index.html'), path.join(bundle, 'route-18/index.html'));
+      write(bundle, '_headers', H.replace('script.googleusercontent.com;', 'script.googleusercontent.com https://example.com;'));
+      fails(gate(dir, { bundle }), 7, 'pilotproef');
+      write(bundle, '_headers', H + '/live/*\n  Content-Security-Policy: connect-src https://script.google.com\n');
+      fails(gate(dir, { bundle }), 7, '_headers');
+      write(bundle, '_headers', H.replace("/maandbudget/*\n  Content-Security-Policy: connect-src 'self'; form-action 'none'", '/maandbudget/*\n' + RESEARCH));
+      fails(gate(dir, { bundle }), 7, 'maandbudget');
+      write(bundle, '_headers', H);
+      write(bundle, 'live/catalog.json', JSON.stringify({ lessons: [{ slug: 'route-18', wedstrijd: true }, { slug: 'maandbudget', wedstrijd: true }] }));
+      fails(gate(dir, { bundle }), 6, 'route-18');
     } finally { fs.rmSync(bundle, { recursive: true, force: true }); }
   });
 });

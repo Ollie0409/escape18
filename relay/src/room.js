@@ -82,7 +82,7 @@ export class Room {
     this.tellingen = typeof opts.tellingen === 'function' ? opts.tellingen : null; // DM5: async (contribution) => void
     this.geteld = false; // set when the counts of this class were already sent (a marker row, so a crash before the wipe cannot count it twice)
     this.telling = null; // the contribution of the class being wiped, sent once by erase()
-    this.core = RC.create({ rooms: cat.rooms, questions: cat.questions, known: cat.known, wedstrijd: cat.wedstrijd, now: this.now, endedTtlMs: num(opts.endedTtlMs, 0) || undefined, secret: typeof opts.secret === 'string' ? opts.secret : '',
+    this.core = RC.create({ rooms: cat.rooms, questions: cat.questions, known: cat.known, wedstrijd: cat.wedstrijd, proef: cat.proef, product: cat.product, now: this.now, endedTtlMs: num(opts.endedTtlMs, 0) || undefined, secret: typeof opts.secret === 'string' ? opts.secret : '',
       onWipe: (klas) => { if (this.geteld) return; const r = bijdrage(klas, cat); this.telling = r.b || null; this.count(r.b ? 'tellingKlaar' : 'tellingNiet'); } });
     this.code = null;
     this.socks = new Map();   // relay-core conn -> WebSocket
@@ -151,14 +151,16 @@ export class Room {
   live() { return !!(this.code && this.core.hasClass(this.code)); }
 
   // ---------- RPC from the Worker ----------
-  // args: {code, lesson, minutes, mode, tellen, oefen}. Returns {code, key, recovery, expiresAt} or {err}. No research flag (DM3).
+  // args: {code, lesson, minutes, mode, tellen, oefen, proef, onderzoek, lescode}. Returns {code, key, recovery, expiresAt} or {err}.
+  // The live mode itself has no research flag (DM3). proef: the Worker checked a key for a pilot trial lesson; onderzoek: the
+  // teacher's choice to let the lesson send its own pilot research data (only in a proef class).
   async createClass(args) {
     this.count('rpc');
     args = args || {};
     if (this.live()) return { err: 'taken' };
     let r;
-    try { r = this.core.createClass({ code: args.code, lesson: args.lesson, minutes: args.minutes, mode: args.mode, tellen: args.tellen !== false, oefen: args.oefen === true }); }
-    catch (e) { const m = e && e.message; return { err: m === 'les' || m === 'mode' || m === 'wedstrijd' ? m : 'code' }; }
+    try { r = this.core.createClass({ code: args.code, lesson: args.lesson, minutes: args.minutes, mode: args.mode, tellen: args.tellen !== false, oefen: args.oefen === true, proef: args.proef === true, onderzoek: args.onderzoek === true, lescode: args.lescode }); }
+    catch (e) { const m = e && e.message; return { err: ['les', 'mode', 'wedstrijd', 'proef', 'lescode'].indexOf(m) >= 0 ? m : 'code' }; }
     this.code = r.code;
     for (const q of SCHEMA) this.sql(q);
     await this.writeMeta();

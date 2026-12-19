@@ -11,11 +11,13 @@
    - 'teams'  fewer than MIN_TEAMS (5) teams in the class (teams the teacher took out do not count)
    The contribution holds only the ISO week, the lesson, the variant, the game form and numbers. Never a class code, team
    name, team id, token, school, place, day or time. A question is in it only when at least MIN_ANSWERS (5) teams answered
-   it in this class. A first choice is counted only as a one-letter option code ('a' to 'z', or a sorted set such as 'a+c'
+   it in this class. The tap question after the lesson ("Maakte de race de les leuker?", 19 December 2026) adds three numbers
+   (leuk_ja, leuk_beetje, leuk_nee), only when at least MIN_ANSWERS (5) teams of the class answered it; never per team. A first choice is counted only as a one-letter option code ('a' to 'z', or a sorted set such as 'a+c'
    for a multiple choice question); anything else is dropped (no typed text can reach the counts).
 
    Tellingen (the store), two tables, one row per cell:
-     les_week   k = week|les|variant|vorm     v = {lessen, teams, finish, kamers, hints, einde, terugval, herverbindingen}
+     les_week   k = week|les|variant|vorm     v = {lessen, teams, finish, kamers, hints, einde, terugval, herverbindingen,
+                                                   leuk_ja, leuk_beetje, leuk_nee}
      vraag_week k = week|les|variant|vorm|q   v = {lessen, beantwoord, goed1, goedLater, nul, keuzes: {code: n}}
    with the ISO week ('2027-W11') and the end of that week (ms, UTC) as their own columns for the cleanup. One add() writes
    one les_week row and at most one row per question, in one synchronous run (one transaction in a Durable Object).
@@ -34,7 +36,7 @@ const DAY = 24 * 60 * 60 * 1000;
 export const SLUIT_MS = 2 * DAY; // a week is closed (exportable, no more contributions) 2 days after its end
 
 // The only fields a cell may hold (DM1, tested).
-export const LES_FIELDS = ['lessen', 'teams', 'finish', 'kamers', 'hints', 'einde', 'terugval', 'herverbindingen'];
+export const LES_FIELDS = ['lessen', 'teams', 'finish', 'kamers', 'hints', 'einde', 'terugval', 'herverbindingen', 'leuk_ja', 'leuk_beetje', 'leuk_nee'];
 export const VRAAG_FIELDS = ['lessen', 'beantwoord', 'goed1', 'goedLater', 'nul', 'keuzes'];
 export const COLUMNS = ['k', 'week', 'eind', 'v'];
 
@@ -45,7 +47,8 @@ const SCHEMA = [
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
 const QKEY_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}\/[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/;
 const OPTION_RE = /^[a-z]$/;
-const VORMEN = ['klasdoel', 'race'];
+const VORMEN = ['klasdoel', 'race', 'banen'];
+const MENING = ['ja', 'beetje', 'nee'];
 
 // Offset of Dutch time (Europe/Amsterdam) from UTC at a moment, in ms: CET (UTC+1), or CEST (UTC+2) from the last Sunday of
 // March 01:00 UTC to the last Sunday of October 01:00 UTC (the EU rule, in force since 1996). Plain arithmetic, so the result
@@ -111,8 +114,11 @@ export function bijdrage(klas, cat) {
   if (!isFinite(at)) return { why: 'tijd' };
   const W = isoWeek(at);
   const les = {
-    lessen: 1, teams: teams.length, finish: 0, kamers: 0, hints: 0, einde: cls.state === 'ended' ? 1 : 0, terugval: 0, herverbindingen: 0
+    lessen: 1, teams: teams.length, finish: 0, kamers: 0, hints: 0, einde: cls.state === 'ended' ? 1 : 0, terugval: 0, herverbindingen: 0,
+    leuk_ja: 0, leuk_beetje: 0, leuk_nee: 0
   };
+  const leuk = { ja: 0, beetje: 0, nee: 0 };
+  let leukN = 0;
   const perQ = new Map();
   for (const T of teams) {
     if (T.finished === true) les.finish++;
@@ -120,6 +126,7 @@ export function bijdrage(klas, cat) {
     les.hints += int(T.answers && T.answers.hints);
     if (typeof T.httpAt === 'number') les.terugval = 1;
     les.herverbindingen += int(T.rc);
+    if (MENING.indexOf(T.lk) >= 0) { leuk[T.lk]++; leukN++; }
     const qs = T.qs && typeof T.qs === 'object' ? T.qs : {};
     for (const q of Object.keys(qs)) {
       if (questions.indexOf(q) < 0 || !QKEY_RE.test(q)) continue;
@@ -132,6 +139,7 @@ export function bijdrage(klas, cat) {
       perQ.set(q, c);
     }
   }
+  if (leukN >= MIN_ANSWERS) { les.leuk_ja = leuk.ja; les.leuk_beetje = leuk.beetje; les.leuk_nee = leuk.nee; }
   const vragen = [];
   for (const q of questions) {
     const c = perQ.get(q);

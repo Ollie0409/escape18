@@ -14,6 +14,7 @@ const SECRET = 'test-geheim-voor-de-controletekens';
 const PROEF = 'proefsleutel-van-de-test-1234';
 const BEHEER = 'beheersleutel-van-de-test-1234';
 const EXPORT = 'exportsleutel-van-de-test-1234';
+const PILOT = 'pilotsleutel-van-de-test-12345';
 let W = null, W2 = null, httpBase = '', wsBase = '', http2 = '', why = '';
 
 async function start(extra) {
@@ -38,7 +39,7 @@ else {
     httpBase = u.origin;
     wsBase = u.origin.replace(/^http/, 'ws');
     // A second Worker with the real pilot dates (before 26 February 2027 only with the test key) and a daily cap of 2 classes.
-    W2 = await start({ OPEN_VANAF: { type: 'plain_text', value: '2027-02-26' }, OPENBAAR: { type: 'plain_text', value: 'uit' }, PROEF_SLEUTEL: { type: 'plain_text', value: PROEF } });
+    W2 = await start({ OPEN_VANAF: { type: 'plain_text', value: '2027-02-26' }, OPENBAAR: { type: 'plain_text', value: 'uit' }, PROEF_SLEUTEL: { type: 'plain_text', value: PROEF }, PILOT_SLEUTEL: { type: 'plain_text', value: PILOT } });
     http2 = (await W2.url).origin;
   } catch (e) {
     why = 'workerd did not start: ' + (e && e.message ? e.message.split('\n')[0] : e);
@@ -135,8 +136,8 @@ test('worker: a body over the limit is refused even without Content-Length (stre
 test('worker: wedstrijd mode through the Durable Object (flag check, names, game form, points, acks after the checkpoint)', { skip }, async () => {
   const post = (body) => fetch(httpBase + '/api/klas', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.30' }, body: JSON.stringify(body) });
   let r = await post({ lesson: 'verzekerd', mode: 'wedstrijd' });
-  assert.equal(r.status, 400);
-  assert.deepEqual(await r.json(), { error: 'les' });
+  assert.equal(r.status, 403, 'a pilot lesson only as the pilot trial, with a key, also when the live mode is open');
+  assert.deepEqual(await r.json(), { error: 'pilot' });
   r = await post({ lesson: 'maandbudget', mode: 'race' });
   assert.deepEqual(await r.json(), { error: 'mode' });
   r = await post({ lesson: 'maandbudget', mode: 'wedstrijd', research: true });
@@ -180,9 +181,18 @@ test('worker: pilot lock (VE7) before 26 February 2027: only with the test key; 
   const ok = await post({ 'X-Proefsleutel': PROEF });
   assert.equal(ok.status, 200);
   assert.match(ok.json.code, P.CLASS_RE);
-  assert.equal((await post({ 'X-Proefsleutel': PROEF }, { lesson: 'route-18', mode: 'les' })).json.error, 'les', 'Route 18 never, also with the key');
+  assert.equal((await post({ 'X-Proefsleutel': PROEF }, { lesson: 'route-18', mode: 'les' })).json.error, 'mode', 'never the old les mode');
   const st = await (await fetch(http2 + '/api/status', { headers: { 'X-Beheersleutel': BEHEER } })).json();
   assert.equal(st.vandaag, 1, 'one class counted: refused ones do not count');
+  // Pilot trial (decision Olivier, 19 December 2026): the pilot key opens Route 18 before 26 February 2027; a wrong key does not.
+  assert.equal((await post({ 'X-Proefsleutel': 'fout-fout-fout-fout' }, { lesson: 'route-18' })).json.error, 'pilot');
+  const pk = await post({ 'X-Proefsleutel': PILOT }, { lesson: 'route-18', onderzoek: true, lescode: 'KLSAB' });
+  assert.equal(pk.status, 200, JSON.stringify(pk.json));
+  const PT = await teacher(http2.replace(/^http/, 'ws'), pk.json.code, pk.json.key);
+  assert.deepEqual([PT.snapshot.cls.proef, PT.snapshot.cls.onderzoek, PT.snapshot.cls.oefen], [true, true, false], 'a real pilot class: counted, not a practice class');
+  const pp = await pupil(http2.replace(/^http/, 'ws'), pk.json.code, 'TeamPILOT1');
+  assert.deepEqual([pp.welcome.proef, pp.welcome.onderzoek, pp.welcome.lesCode], [true, true, 'KLSAB']);
+  await Promise.all([PT.close(), pp.close()]);
   assert.equal((await (await fetch(http2 + '/api/status', { headers: { 'X-Beheersleutel': 'fout' } })).json()).vandaag, undefined, 'counts only with the admin key');
   // the first worker has an admin key: counts, then the manual switch off and on again
   const full = await (await fetch(httpBase + '/api/status', { headers: { 'X-Beheersleutel': BEHEER } })).json();
@@ -211,7 +221,7 @@ test('worker: page routes of the own domain (VE8): / and /k to /live/, the short
   assert.equal((await get('/k/KX7TBQ4', { method: 'POST' })).status, 405);
   // A file that is in no bundle: the asset binding answers 404 (with or without a bundle in dist/site)
   assert.equal((await get('/platform/docent/')).status, 404);
-  assert.equal((await get('/route-18/')).status, 404);
+  assert.equal((await get('/op-kamers/')).status, 404);
   // A page on the Worker's own origin may create a class, whatever ALLOWED_ORIGINS says (the domain is one line in wrangler.toml)
   r = await fetch(httpBase + '/api/klas', { method: 'POST', headers: { Origin: httpBase, 'Content-Type': 'application/json' }, body: JSON.stringify({ lesson: 'maandbudget', minutes: 25, mode: 'wedstrijd' }) });
   assert.equal(r.status, 200);

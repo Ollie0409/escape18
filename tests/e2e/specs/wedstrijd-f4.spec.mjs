@@ -308,7 +308,8 @@ test('deploy bundle (VE8, 4.1): served as the Worker would, one origin for pages
   // main (padbewaker and pilotpoort rule 2 guard that), so the bundle is the same.
   const hasMain = spawnSync('git', ['-C', REPO, 'rev-parse', '--verify', '--quiet', 'origin/main^{commit}']).status === 0;
   const sum = buildBundle({ out, ref: process.env.E18_BUNDLE_REF || (hasMain ? 'origin/main' : 'HEAD') });
-  expect(sum.lessons).toEqual(CAT.lessons.filter((l) => l.wedstrijd === true).map((l) => l.slug));
+  // The lessons with the flag, plus the pilot lessons marked 'proef' whose folder is on the ref (pilot trial, 19 December 2026)
+  expect(sum.lessons).toEqual(CAT.lessons.filter((l) => l.wedstrijd === true || (l.wedstrijd === 'proef' && sum.notOnRef.indexOf(l.slug) < 0)).map((l) => l.slug));
   const relay = await startRelay({ root: out });
   try {
     const origins = new Set();
@@ -325,8 +326,11 @@ test('deploy bundle (VE8, 4.1): served as the Worker would, one origin for pages
     await expect(p.locator('#lesson')).toBeVisible();
     await p.waitForFunction(() => { try { return document.getElementById('lesson').contentWindow.E18P_BRIDGE != null; } catch (e) { return false; } }, null, { timeout: 15000 });
     expect([...origins]).toEqual([new URL(relay.url).host]);
-    // Only the bundled lessons: Route 18, Verzekerd, a lesson without the flag and the pilot platform are not there
-    for (const pth of ['/route-18/', '/verzekerd/', '/op-kamers/', '/platform/docent/', '/backend/']) expect((await page.request.get(relay.url + pth)).status(), pth).toBe(404);
+    // Only the bundled lessons: a lesson without the flag and the pilot platform are not there. Route 18 and Verzekerd are in the
+    // bundle only for the opt-in pilot trial (19 December 2026); the relay still asks a key before such a class starts.
+    for (const pth of ['/op-kamers/', '/platform/docent/', '/backend/']) expect((await page.request.get(relay.url + pth)).status(), pth).toBe(404);
+    for (const pth of ['/route-18/', '/verzekerd/']) expect((await page.request.get(relay.url + pth)).status(), pth).toBe(200);
+    expect((await page.request.post(relay.url + '/api/klas', { headers: { 'Content-Type': 'application/json', Origin: relay.url }, data: { lesson: 'route-18' } })).status()).toBe(403);
     expect((await page.request.get(relay.url + '/' + SLUG + '/')).status()).toBe(200);
     expect(fs.existsSync(path.join(out, 'live', 'sim'))).toBe(false);
   } finally {

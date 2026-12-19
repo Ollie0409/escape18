@@ -7,14 +7,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import P from '../../live/core/protocol.js';
 import Regie from '../../live/core/regie.js';
-import { EXPORT_MIN, KEEP_MONTHS, MIN_TEAMS } from '../src/tellingen.js';
+import { EXPORT_MIN, KEEP_MONTHS, MIN_ANSWERS, MIN_TEAMS } from '../src/tellingen.js';
 import { headersFor } from '../bundle.mjs';
 
 const read = (rel) => fs.readFileSync(new URL('../../' + rel, import.meta.url), 'utf8');
 const CATALOG = JSON.parse(read('live/catalog.json'));
 const text = (html) => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<script[\s\S]*?<\/script>/g, ' ')
   .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-const TEXTS = ['live/docs/privacy.html', 'live/docs/ict.html', 'live/docs/toegankelijkheid.html', 'live/docs/docentuitleg.html', 'docs/wedstrijdmodus/privacy-site-concept.md'];
+const TEXTS = ['live/docs/privacy.html', 'live/docs/ict.html', 'live/docs/toegankelijkheid.html', 'live/docs/docentuitleg.html', 'live/docs/race-proef.html', 'docs/wedstrijdmodus/privacy-site-concept.md', 'docs/wedstrijdmodus/privacy-pilotscholen-race.md'];
 
 test('DM3: no Google address and no research switch anywhere in live/', () => {
   const walk = (d) => fs.readdirSync(new URL('../../' + d, import.meta.url), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
@@ -37,7 +37,8 @@ test('DM4: the privacy page states the services, counts, thresholds and retentio
   assert.equal(via, 'cloudflare');
   assert.match(html, new RegExp('data-statisch-via="' + via + '"'), 'variant A of the text belongs to STATISCH_VIA = cloudflare');
   const nums = Object.fromEntries([...html.matchAll(/data-telling="(\w+)">(\d+)</g)].map((m) => [m[1], Number(m[2])]));
-  assert.deepEqual(nums, { teams: MIN_TEAMS, export: EXPORT_MIN, maanden: KEEP_MONTHS, wissen: P.ENDED_TTL_MS / 60000, vangnet: P.HARD_TTL_MS / 3600000 });
+  assert.deepEqual(nums, { mening: P.MIN_MENING, teams: MIN_TEAMS, export: EXPORT_MIN, maanden: KEEP_MONTHS, wissen: P.ENDED_TTL_MS / 60000, vangnet: P.HARD_TTL_MS / 3600000 });
+  assert.equal(P.MIN_MENING, MIN_ANSWERS, 'the tap question counts from the same 5 as a question in the counts');
   for (const s of [
     'Cloudflare (een Amerikaans bedrijf). Cloudflare levert de pagina\'s van de live-modus',
     'GitHub (een Amerikaans bedrijf). GitHub host de gewone website van Escape 18.',
@@ -107,7 +108,7 @@ test('text rules for the new Dutch texts: no em or en dash, no dash as thought b
 test('B1: short sentences in the teacher guide, the statement and the debrief file', () => {
   const sentences = (s) => s.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter((x) => /[a-z]/i.test(x));
   const words = (x) => x.split(/\s+/).filter((w) => /[A-Za-z0-9À-ɏ€]/.test(w)).length;
-  for (const [f, max] of [['live/docs/docentuitleg.html', 25], ['live/docs/toegankelijkheid.html', 25], ['live/docs/ict.html', 30], ['live/docs/privacy.html', 40]]) {
+  for (const [f, max] of [['live/docs/docentuitleg.html', 25], ['live/docs/toegankelijkheid.html', 25], ['live/docs/ict.html', 30], ['live/docs/privacy.html', 40], ['live/docs/race-proef.html', 25]]) {
     // prose only: tables out, every list item, heading and paragraph ends a sentence
     const prose = text(read(f).replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/<\/(li|h1|h2|h3|p|summary|caption)>/g, '. </$1>')).replace(/([.!?:;])\s*\./g, '$1');
     const ss = sentences(prose);

@@ -19,21 +19,28 @@ Rules (PLAN v3 4.8):
      in live/ (test-named folders included: it is all served) or relay/ (relay/test fixtures, comments and Markdown excluded),
      nor in any wrangler.*, .dev.vars or .env* file anywhere in the repo, and the UI switch `wedstrijd` in live/**/config*.js
      is false. The production values only live in the Worker environment (PLAN v3 4.7).
-  4. route-18 and verzekerd never have the wedstrijd flag: no JSON in live/ or relay/, nor lessons.json or
-     platform/catalog.json, gives an object with that slug (any nesting, any case) a truthy "wedstrijd".
+  4. route-18, its reserve address route-18-v11 and verzekerd never have the wedstrijd flag true: no JSON in live/ or relay/
+     gives an object with that slug (any nesting, any case) a "wedstrijd" other than false (or none) or exactly "proef", and
+     lessons.json and platform/catalog.json (the pilot site) never give them any truthy "wedstrijd". "proef" is the documented
+     pilot trial in opt-in classes (decision Olivier, 19 December 2026): the relay then needs a key, also after 26 February.
   5. No service worker in live/: no file or folder named sw, sw-*, service-worker* or workbox*, and no text serviceWorker,
      'service'+'Worker', sw-register, E18P_SW or workbox in any text file there (PLAN v3 IF2 and 4.8 rule 5).
   6. The lesson copy in the deploy bundle is byte-identical to main: with --bundle DIR (made by relay/bundle.mjs), every
      lesson folder and the root config.js in DIR must hold exactly the files of the main tree (--main-ref), byte for byte.
-     The bundle also holds nothing else: only live/, the lesson folders, config.js and _headers at the top; never route-18 or
-     verzekerd; the lesson folders are exactly the lessons of the bundle's live/catalog.json, whose entries equal those of
+     The bundle also holds nothing else: only live/, the lesson folders, config.js and _headers at the top; route-18,
+     route-18-v11 or verzekerd only when the bundle's catalog marks them "proef" (still byte-identical to main); the lesson
+     folders are exactly the lessons of the bundle's live/catalog.json, whose entries equal those of
      live/catalog.json; every other file in live/ equals the working tree (live/sim/ may be left out), and
      live/core/config.js differs only in the relay value. Without a bundle the rule is n.v.t.
   7. No Google in the live mode (PLAN v3 DM3, 6.2 "Google doet in de live-modus niet mee"): no text file in live/ names
      script.google.com, script.googleusercontent.com or googleapis. With --bundle the same holds for every file of the bundle
      except the byte-identical lesson copy and the root config.js (rule 6: they stay as on main, where the lesson's own CSP and
      the bridge name the Apps Script origin); for those, _headers must give every lesson folder a Content-Security-Policy whose
-     connect-src is 'self' or 'none', so a lesson in the bundle can never reach Google, also not by mistake.
+     connect-src is 'self' or 'none', so a lesson in the bundle can never reach Google, also not by mistake. One exception
+     (pilot trial, 19 December 2026): the folder of a lesson marked "proef" gets connect-src with exactly the two Apps Script
+     origins of the lesson's own CSP and nothing else, so the lesson can send its pilot research data as on the pilot site
+     (only when the teacher chose that; the shell then adds r=1). That CSP line is the only place in the bundle outside the
+     lesson copy that may name Google.
 
 Exit 0 = every rule in orde or n.v.t., 1 = a rule fails (details on stderr), 2 = git or usage error.
 
@@ -56,7 +63,9 @@ import padbewaker  # noqa: E402  (same folder; shares the protected paths of rul
 OPEN_VANAF = datetime.date(2027, 2, 26)
 LIVE_PREFIXES = ('live/', 'relay/')
 LIVE_BRANCH_PREFIX = 'claude/wedstrijdmodus'
-NEVER_CONTEST = ('route-18', 'verzekerd')
+NEVER_CONTEST = ('route-18', 'route-18-v11', 'verzekerd')
+PROEF = 'proef'
+RESEARCH_CSP_RE = re.compile(r"^content-security-policy:\s*connect-src https://script\.google\.com https://script\.googleusercontent\.com;\s*form-action 'none'\s*$", re.I)
 DEPLOY_NAMES = ('wrangler.toml', 'wrangler.json', 'wrangler.jsonc')
 # `npx wrangler@4 deploy`, `wrangler pages deploy`, `wrangler versions upload`, the Cloudflare actions, `npm run deploy`
 DEPLOY_WORKFLOW_RE = re.compile(r'wrangler\S*(?:\s+[\w-]+){0,2}?\s+(?:deploy|publish|versions\s+upload)\b|wrangler-action|pages-action|(?:npm|pnpm|yarn)\s+(?:run\s+)?deploy\b', re.I)
@@ -249,16 +258,18 @@ def never_contest(slug):
     return isinstance(slug, str) and slug.strip().strip('/').lower() in NEVER_CONTEST
 
 
-def flagged(node, rel, bad):
-    """Walk any JSON value: every object with a slug of route-18 or verzekerd must not carry a truthy wedstrijd."""
+def flagged(node, rel, bad, proef_ok=True):
+    """Walk any JSON value: every object with a slug of route-18, route-18-v11 or verzekerd must not carry a truthy wedstrijd,
+    except exactly "proef" when proef_ok (the live catalog; never in the catalogs of the pilot site)."""
     if isinstance(node, dict):
-        if never_contest(node.get('slug')) and node.get('wedstrijd') not in (None, False, 0, '', 'false', 'uit'):
-            bad.append(rel + ': ' + node['slug'] + ' heeft wedstrijd = ' + json.dumps(node.get('wedstrijd')))
+        w = node.get('wedstrijd')
+        if never_contest(node.get('slug')) and w not in (None, False, 0, '', 'false', 'uit') and not (proef_ok and w == PROEF):
+            bad.append(rel + ': ' + node['slug'] + ' heeft wedstrijd = ' + json.dumps(w))
         for v in node.values():
-            flagged(v, rel, bad)
+            flagged(v, rel, bad, proef_ok)
     elif isinstance(node, list):
         for v in node:
-            flagged(v, rel, bad)
+            flagged(v, rel, bad, proef_ok)
 
 
 def rule4(repo, ctx):
@@ -271,10 +282,10 @@ def rule4(repo, ctx):
             data = json.loads(read(repo, rel) or '')
         except ValueError:
             continue
-        flagged(data, rel, bad)
+        flagged(data, rel, bad, proef_ok=rel not in CATALOGS)
     if bad:
-        return 'FOUT', ['Route 18 of Verzekerd met de wedstrijdvlag:'] + bad
-    return 'in orde', 'route-18 en verzekerd zonder wedstrijdvlag'
+        return 'FOUT', ['Route 18 of Verzekerd met de wedstrijdvlag (alleen "proef" mag, en alleen in live/ of relay/):'] + bad
+    return 'in orde', 'route-18, route-18-v11 en verzekerd zonder wedstrijdvlag (hooguit "proef", de pilotproef met sleutel)'
 
 
 def rule5(repo, ctx):
@@ -350,11 +361,6 @@ def bundle_shape(repo, bundle, lessons):
     """What a deploy bundle may hold besides the byte-identical lesson copy (rule 6). -> list of problems."""
     bad = []
     entries = sorted(os.listdir(bundle))
-    for top in entries:
-        if top.lower().strip('/') in NEVER_CONTEST:
-            bad.append(top + '/: Route 18 en Verzekerd horen nooit in de bundel')
-        elif top not in BUNDLE_TOPS and top not in lessons:
-            bad.append(top + ': hoort niet in de bundel (alleen live/, lesmappen, config.js en _headers)')
     try:
         with open(os.path.join(bundle, 'live', 'catalog.json'), encoding='utf-8') as f:
             bcat = json.load(f)
@@ -362,13 +368,19 @@ def bundle_shape(repo, bundle, lessons):
             scat = json.load(f)
     except (OSError, ValueError) as e:
         return bad + ['live/catalog.json in bundel of werkboom niet leesbaar: ' + str(e)]
+    proef = proef_slugs(bcat)
+    for top in entries:
+        if top.lower().strip('/') in NEVER_CONTEST and top not in proef:
+            bad.append(top + '/: Route 18 en Verzekerd horen alleen als pilotproef ("proef") in de bundel')
+        elif top not in BUNDLE_TOPS and top not in lessons:
+            bad.append(top + ': hoort niet in de bundel (alleen live/, lesmappen, config.js en _headers)')
     src = {l.get('slug'): l for l in scat.get('lessons', []) if isinstance(l, dict)}
     slugs = []
     for l in bcat.get('lessons', []) if isinstance(bcat, dict) else []:
         slug = l.get('slug') if isinstance(l, dict) else None
         slugs.append(slug)
-        if never_contest(slug):
-            bad.append('live/catalog.json: ' + str(slug) + ' hoort nooit in de bundel')
+        if never_contest(slug) and not (isinstance(l, dict) and l.get('wedstrijd') == PROEF):
+            bad.append('live/catalog.json: ' + str(slug) + ' hoort alleen als pilotproef ("proef") in de bundel')
         elif src.get(slug) != l:
             bad.append('live/catalog.json: ' + str(slug) + ' wijkt af van live/catalog.json in de werkboom')
     lesson_tops = set(t for t in entries if t in lessons)
@@ -402,6 +414,15 @@ def bundle_shape(repo, bundle, lessons):
         elif a != b:
             bad.append(rel + ': wijkt af van live/ in de werkboom')
     return bad
+
+
+def proef_slugs(cat):
+    """Slugs of the pilot trial lessons in a catalog: route-18, route-18-v11 or verzekerd with wedstrijd exactly "proef"."""
+    out = set()
+    for l in (cat.get('lessons', []) if isinstance(cat, dict) else []):
+        if isinstance(l, dict) and never_contest(l.get('slug')) and l.get('wedstrijd') == PROEF:
+            out.add(l['slug'])
+    return out
 
 
 def google_hits(base, rels):
@@ -438,31 +459,49 @@ def rule7(repo, ctx):
     detail = 'geen Google-adres in live/ (' + str(len(live)) + ' bestanden)'
     bundle = ctx['bundle']
     if bundle and os.path.isdir(bundle):
-        lessons = set()
+        lessons, proef = set(), set()
         try:
             with open(os.path.join(bundle, 'live', 'catalog.json'), encoding='utf-8') as f:
-                lessons = set(l.get('slug') for l in json.load(f).get('lessons', []) if isinstance(l, dict))
-        except (OSError, ValueError):
+                bcat = json.load(f)
+            lessons = set(l.get('slug') for l in bcat.get('lessons', []) if isinstance(l, dict))
+            proef = proef_slugs(bcat)
+        except (OSError, ValueError, AttributeError):
             pass
         rels = []
         for d, _, files in os.walk(bundle):
             for f in files:
                 rel = os.path.relpath(os.path.join(d, f), bundle).replace(os.sep, '/')
-                if rel == 'config.js' or rel.split('/')[0] in lessons:
+                if rel == 'config.js' or rel.split('/')[0] in lessons or rel == '_headers':
                     continue
                 rels.append(rel)
         bad += ['bundel: ' + x for x in google_hits(bundle, sorted(rels))]
         try:
             with open(os.path.join(bundle, '_headers'), encoding='utf-8') as f:
-                rules = header_rules(f.read())
+                htext = f.read()
         except OSError:
-            rules = {}
+            htext = ''
+        rules = header_rules(htext)
+        # _headers: Google only in the research CSP line of a pilot trial lesson folder, nowhere else in the file
+        cur = None
+        for i, line in enumerate(htext.splitlines(), 1):
+            if line.strip() and not line[:1].isspace():
+                cur = line.strip()
+            m = GOOGLE_RE.search(line)
+            if not m:
+                continue
+            ok_line = cur is not None and cur.startswith('/') and cur.endswith('/*') and cur[1:-2] in proef and RESEARCH_CSP_RE.match(line.strip())
+            if not ok_line:
+                bad.append('bundel: _headers:' + str(i) + ': ' + m.group(0))
         for slug in sorted(s for s in lessons if isinstance(s, str)):
             lines_ = rules.get('/' + slug + '/*', [])
             csp = [l for l in lines_ if l.lower().startswith('content-security-policy:')]
-            if not any(LESSON_CSP_RE.search(l) for l in csp):
+            if slug in proef:
+                if len(csp) != 1 or not RESEARCH_CSP_RE.match(csp[0]):
+                    bad.append('bundel: _headers geeft /' + slug + '/* (pilotproef) niet precies connect-src met de twee Apps Script-adressen van de les zelf')
+            elif not any(LESSON_CSP_RE.search(l) for l in csp):
                 bad.append("bundel: _headers geeft /" + slug + "/* geen Content-Security-Policy met connect-src 'self'")
-        detail += '; bundel zonder Google buiten de lessenkopie, ' + str(len(lessons)) + " les(sen) met connect-src 'self'"
+        detail += ('; bundel zonder Google buiten de lessenkopie, ' + str(len(lessons - proef)) + " les(sen) met connect-src 'self'"
+                   + (', ' + str(len(proef)) + ' pilotproef met alleen de onderzoeksadressen van de les zelf' if proef else ''))
     if bad:
         return 'FOUT', ['Google in de live-modus (PLAN v3 DM3):'] + bad
     return 'in orde', detail
@@ -472,7 +511,7 @@ RULES = [
     (1, 'geen live-code naar main vóór ' + OPEN_VANAF.isoformat(), rule1),
     (2, 'beschermde paden ongemoeid', rule2),
     (3, 'LIVE_AAN, OPENBAAR en wedstrijd standaard uit', rule3),
-    (4, 'Route 18 en Verzekerd zonder wedstrijdvlag', rule4),
+    (4, 'Route 18 en Verzekerd zonder wedstrijdvlag, hooguit "proef"', rule4),
     (5, 'geen service worker in live/', rule5),
     (6, 'lessenkopie byte-identiek aan main', rule6),
     (7, 'geen Google in de live-modus', rule7),

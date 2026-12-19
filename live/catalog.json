@@ -99,7 +99,7 @@
    "checkMax": 4,
    "teacherPdf": "../verzekerd/docent.pdf",
    "status": "live",
-   "wedstrijd": false
+   "wedstrijd": "proef"
   },
   {
    "slug": "eerste-bijbaan",
@@ -297,7 +297,58 @@
    "checkMax": 4,
    "teacherPdf": "../route-18/docent.pdf",
    "status": "live",
-   "wedstrijd": false
+   "wedstrijd": "proef"
+  },
+  {
+   "slug": "route-18-v11",
+   "variantOf": "route-18",
+   "reserve": true,
+   "title": "Route 18 (reserveadres, versie 1.1)",
+   "lead": "Je route na school: welk diploma waarheen leidt, tot wanneer je je aanmeldt en welke dag je gaat meelopen.",
+   "minutes": 26,
+   "product": "escape18-route-18",
+   "rooms": [
+    {
+     "id": "kaart",
+     "title": "De routekaart",
+     "questions": [
+      "havo",
+      "vwo",
+      "propedeuse"
+     ]
+    },
+    {
+     "id": "deadlines",
+     "title": "De deadlines",
+     "questions": [
+      "fixus",
+      "lina",
+      "laat"
+     ]
+    },
+    {
+     "id": "eerstejaar",
+     "title": "Het eerste jaar",
+     "questions": [
+      "bsa",
+      "lina1feb",
+      "ravi"
+     ]
+    },
+    {
+     "id": "volgendestap",
+     "title": "Je volgende stap",
+     "questions": [
+      "soort",
+      "dag",
+      "aanmelden"
+     ]
+    }
+   ],
+   "checkMax": 4,
+   "teacherPdf": null,
+   "status": "live",
+   "wedstrijd": "proef"
   },
   {
    "slug": "belasting-terug",

@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Escape 18: privacy in de live-modus</title><link rel="stylesheet" href="doc.css"></head>
 <body><main data-statisch-via="cloudflare"><a class="back" href="../index.html">Terug naar de live-modus</a>
 <!-- CONCEPT: deze pagina wacht op akkoord van Olivier (PLAN v3 14 besluit 6) en op de juristvragen (6.6). Niet online zetten zonder dat akkoord. -->
-<p class="concept"><strong>Concept, wacht op akkoord.</strong> Deze tekst beschrijft wat de code nu doet. De live-modus staat nog niet online en wordt nog niet gebruikt door scholen. Vóór openbaar gebruik beantwoordt een jurist de vier vragen onderaan deze pagina.</p>
+<p class="concept"><strong>Concept, wacht op akkoord.</strong> Deze tekst beschrijft wat de code nu doet. De live-modus staat nog niet online en wordt nog niet gebruikt door scholen. Na akkoord van Olivier kan hij vanaf half januari 2027 als proef in pilotklassen waarvan de docent dat kiest. Vóór openbaar gebruik beantwoordt een jurist de vier vragen onderaan deze pagina.</p>
 
 <h1 id="privacy">Privacy in de live-modus</h1>
 <p>Kort gezegd: leerlingen maken geen account en typen geen naam. Tijdens de les bewaren we zo weinig mogelijk, opgeslagen in de EU. Na de les bewaren we alleen anonieme tellingen per week. Al het andere wissen we.</p>
@@ -11,7 +11,8 @@
 <ul>
 <li><strong>Cloudflare</strong> (een Amerikaans bedrijf). Cloudflare levert de pagina's van de live-modus en de lessen die u in de live-modus speelt. Cloudflare regelt ook de verbinding tussen de apparaten en bewaart de lesgegevens tijdens de les. Cloudflare doet dat voor ons.</li>
 <li><strong>GitHub</strong> (een Amerikaans bedrijf). GitHub host de gewone website van Escape 18. Opent u de live-modus via die website, dan laadt uw browser eerst een pagina van GitHub. Leerlingen die meedoen met de QR-code of de korte link, komen niet bij GitHub.</li>
-<li><strong>Google</strong> doet in de live-modus niet mee. Bij de gewone lessen kan een docent kiezen of de antwoorden zonder namen naar een Google Sheet van Escape 18 gaan. In de live-modus kan dat niet.</li>
+<li><strong>Google</strong> doet in de live-modus niet mee. Bij de gewone lessen kan een docent kiezen of de antwoorden zonder namen naar een Google Sheet van Escape 18 gaan. De live-modus zelf stuurt nooit iets naar Google.</li>
+<li><strong>Proef in pilotklassen.</strong> Route 18 en Verzekerd kunnen met de race alleen als proef in een pilotklas. De docent kiest daar zelf voor. Kiest de docent ook voor de gegevens voor het pilotonderzoek? Dan stuurt de les zelf de antwoorden op de begin- en eindvragen naar het pilotonderzoek. Dat gaat precies zoals in elke pilotles, met dezelfde Google Sheet. Er komt niets bij. Zie <a href="#proef">Proef in pilotklassen</a>.</li>
 <li>Verder niemand: geen statistieken, geen advertenties, geen lettertypen of scripts van anderen.</li>
 </ul>
 
@@ -20,6 +21,7 @@
 <li>Een klascode. Die maken wij. Er staat geen school of klas in.</li>
 <li>Teamnamen uit een vaste lijst, zoals "De Tegoedtijgers". Leerlingen kunnen nergens zelf tekst typen.</li>
 <li>Wat elk team in de les doet: welke kamer open is, welk antwoord het team kiest, hoe vaak het een vraag probeert, of het een hint gebruikt en hoeveel punten het heeft. Is het team klaar, dan ook hoe lang het over de hele les deed. Van het antwoord bewaren we per vraag alleen de eerste keuze, als code van de optie (bijvoorbeeld "b"), nooit getypte tekst. Hoe lang een team over een vraag doet, sturen we niet mee.</li>
+<li>Na de les één vraag per team: "Maakte de race de les leuker?" Het team tikt Ja, Een beetje of Nee. Dat antwoord bewaren we bij het team tot we de les wissen. De docent ziet alleen hoeveel teams wat kozen, vanaf 5 antwoorden, nooit welk team wat koos.</li>
 <li>Een willekeurige code op het apparaat van het team. Daarmee kan het team verder na herladen. In hetzelfde tabblad staan ook de eigen punten en antwoorden die nog niet bij ons zijn aangekomen. Dat is allemaal weg als het tabblad sluit, en na het einde wist de pagina het zelf.</li>
 <li>Op het apparaat van de docent: de gekozen instellingen, een docentsleutel en een herstelcode. Met die sleutel kan alleen de docent de les bedienen. Ook die zijn weg als het tabblad sluit.</li>
 </ul>
@@ -29,6 +31,7 @@
 
 <h2 id="na-de-les">Wat we na de les bewaren</h2>
 <p>Alleen anonieme tellingen. Een telling is een getal: hoe vaak iets gebeurde in één les in één kalenderweek. Bijvoorbeeld: "In week 11 kozen bij vraag 4 van de les Maandbudget 23 teams eerst antwoord B." In een telling staat geen klascode, geen teamnaam, geen school, geen plaats, geen dag en geen tijdstip.</p>
+<p>Ook de vraag na de les wordt zo'n telling: hoeveel teams Ja, Een beetje of Nee kozen. We tellen die alleen als minstens <span data-telling="mening">5</span> teams van de klas antwoordden.</p>
 <p>We tellen alle live-lessen mee, behalve:</p>
 <ul>
 <li>lessen waarin de docent het tellen uitzette. Het tellen staat standaard aan. De docent kan het bij het klaarzetten met één klik uitzetten;</li>
@@ -44,6 +47,17 @@
 <h2 id="bordroute">De bordroute</h2>
 <!-- Afwijking van PLAN v3 6.2 (letterlijk: "Aan het eind sturen we alleen de tellingen, als het tellen aanstaat."): de bordroute is één team, en DM5 telt alleen lessen met minstens 5 teams. De code stuurt dus niets; de tekst zegt dat. Geaccepteerd door de controlekamer op 12 december 2026 (besluit 1). -->
 <p>Speelt de klas samen op één computer aan het bord? Dan heeft die computer bij de start internet nodig. Tijdens en na het spel gaat er niets naar ons, ook geen tellingen: op het bord speelt de klas als één team, en we tellen alleen lessen met minstens 5 teams.</p>
+
+<h2 id="proef">Proef in pilotklassen</h2>
+<!-- Besluit Olivier 19 december 2026: de race mag als gedocumenteerde proef in pilotklassen waarvan de docent kiest (opt-in). Concept, wacht op akkoord van Olivier. -->
+<p>In de pilot van Escape 18 kunnen docenten Route 18 en Verzekerd met de race spelen. Dat is een proef. De docent kiest er zelf voor en krijgt daarvoor een sleutel van Escape 18.</p>
+<ul>
+<li>De les blijft precies dezelfde les. Ook de begin- en eindvragen blijven hetzelfde.</li>
+<li>Kiest de docent voor de gegevens voor het pilotonderzoek? Dan typt de docent de klascode van de les in. De les stuurt haar gegevens dan onder die code, net als in elke pilotles. De live-modus zelf stuurt niets naar Google.</li>
+<li>Kiest de docent daar niet voor? Dan stuurt de les niets naar het onderzoek.</li>
+<li>Voor de race bewaren we bij Cloudflare hetzelfde als in elke live-les, opgeslagen in de EU. Daarbij komt alleen of het een proefles is, of de docent voor het onderzoek koos en de klascode van de les. Ook dat wissen we 10 minuten na het einde.</li>
+<li>Na de race gaat de les door op het apparaat van het team, voor de eindvragen. Wat de les zelf op het apparaat bewaart, is hetzelfde als in elke pilotles.</li>
+</ul>
 
 <h2 id="nooit">Wat we nooit vragen of bewaren</h2>
 <p>Wij vragen en bewaren geen namen of andere gegevens waarmee wij een leerling kunnen herkennen. Dus ook geen e-mailadressen, IP-adressen, gegevens over het apparaat, de plek waar iemand is of tekst die iemand typt.</p>
@@ -69,6 +83,9 @@
 <tr><td>Docentsleutel en herstelcode (alleen een hash)</td><td>Klasobject</td><td>Idem</td></tr>
 <tr><td>Teamnamen uit de lijst en een willekeurige teamcode</td><td>Klasobject</td><td>Idem</td></tr>
 <tr><td>Per team: kamer, punten, per vraag de punten (30, 15 of 0) en de eerste keuze als code van de optie, hints, pogingen, of het team klaar is en hoe lang het over de les deed, wanneer het meedeed, hoe vaak de verbinding opnieuw begon</td><td>Klasobject</td><td>Idem</td></tr>
+<tr><td>Per team het antwoord op de vraag na de les (Ja, Een beetje of Nee). De docent ziet alleen de telling van de klas, vanaf 5 antwoorden</td><td>Klasobject</td><td>Idem; daarna alleen in de tellingen als minstens 5 teams antwoordden</td></tr>
+<tr><td>Proefles in de pilot: of het een proefles is, of de docent voor het pilotonderzoek koos, en de klascode van de les (5 tekens, zonder school of klas)</td><td>Klasobject</td><td>Idem</td></tr>
+<tr><td>Proefles met pilotonderzoek: de gegevens die de les zelf stuurt, zoals in elke pilotles</td><td>Google Sheet van het pilotonderzoek, net als bij de gewone pilotlessen</td><td>Zoals in de privacytekst van de pilot</td></tr>
 <tr><td>Teamcode, eigen punten, antwoorden die nog niet zijn aangekomen en, zonder verbinding, de resultaatcode</td><td>Sessieopslag van het tabblad op het teamapparaat</td><td>Tot het tabblad sluit; na het einde wist de pagina het zelf</td></tr>
 <tr><td>Instellingen, docentsleutel en herstelcode</td><td>Sessieopslag van het tabblad op het docentapparaat</td><td>Tot het tabblad sluit</td></tr>
 <tr><td>Eindstand voor de nabespreking</td><td>Geheugen van het docenttabblad</td><td>Tot het tabblad sluit</td></tr>

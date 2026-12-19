@@ -121,3 +121,14 @@ body.is-playing .main{flex:1 1 auto;min-height:0;display:flex;flex-direction:col
   .overlay{background:Canvas}
   .bar{border-bottom:2px solid CanvasText}
 }
+
+/* The tap question after the lesson (decision Olivier, 19 December 2026): in the end screen, and as a small card over the bottom
+   of the lesson when the team finished before the end of the class. Three big buttons, the chosen one filled (and pressed). */
+.mening{border-top:2px solid var(--line);padding-top:12px}
+.mening-q{font:800 clamp(18px,4.6vw,24px)/1.2 var(--display);margin:0}
+.mening-btns{gap:10px;flex-wrap:wrap}
+.mening-btns .btn{min-width:7.5em;min-height:48px}
+.mening-btns .btn[aria-pressed="true"]::before{content:"\2713\00a0"}
+.mening-bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:15;display:flex;flex-direction:column;gap:8px;max-width:640px;margin:0 auto;
+  border:3px solid var(--ink);box-shadow:0 6px 24px rgba(8,20,24,.35)}
+.mening-bar .linkbtn{align-self:flex-end;min-height:32px}

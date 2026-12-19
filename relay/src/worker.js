@@ -1,8 +1,9 @@
 /* Escape 18 relay on Cloudflare: a Worker, one SQLite-backed Durable Object per class (ClassRoom, EU jurisdiction, WebSocket
    Hibernation) and one admin object (Beheer: daily cap and emergency switch). Routes (PLAN v3 4.1):
-   - POST /api/klas {lesson, minutes, mode, tellen} -> {code, key, recovery, expiresAt}. In order: origin, rate-limit binding
-     KLAS_LIMIET (Cloudflare counts per IP; we store nothing), body and lesson (Route 18 and Verzekerd never), pilot lock (VE7:
-     test key in X-Proefsleutel before OPEN_VANAF, then OPENBAAR), admin object (switch NIEUWE_KLASSEN and daily cap, VE10),
+   - POST /api/klas {lesson, minutes, mode, tellen, onderzoek} -> {code, key, recovery, expiresAt}. In order: origin, rate-limit
+     binding KLAS_LIMIET (Cloudflare counts per IP; we store nothing), body and lesson (Route 18, its reserve address and
+     Verzekerd only as the pilot trial: wedstrijd 'proef' in the catalog and a key, 19 December 2026), pilot lock (VE7: test key
+     or pilot key in X-Proefsleutel before OPEN_VANAF, then OPENBAAR), admin object (switch NIEUWE_KLASSEN and daily cap, VE10),
      then a new class code with check characters (VE4) and the class object. key: the teacher key (256 bits); recovery: the
      recovery code (DO16). The relay keeps only hashes of both. tellen: false when the teacher switched the counts off; a
      class made with the test key is a practice class (oefen) and is never counted (DM5).
@@ -33,7 +34,7 @@ import { Room } from './room.js';
 import { Beheer as BeheerCore } from './beheer.js';
 import { Tellingen as TellingenCore, SWEEP_EVERY_MS } from './tellingen.js';
 import { catalogIndex, CLOSED_LESSONS, corsHeaders, errorFrame, FALLBACK_BODY_MAX, jsonHeaders, MAX_BODY, originAllowed, originList,
-  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate, planOf, readBodyCapped, testKeyOk } from './shared.js';
+  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate, planOf, readBodyCapped, keyKind } from './shared.js';
 
 // Lessons known to this deployment (bundled at deploy time: redeploy after adding a lesson to live/catalog.json).
 const CAT = catalogIndex(catalog);
@@ -91,20 +92,23 @@ async function createClass(req, env, cors) {
   if (req.method !== 'POST') return text('Method not allowed', 405, Object.assign({ Allow: 'POST, OPTIONS' }, cors));
   if (await limited(env.KLAS_LIMIET, 'klas:' + ipKey(req))) return json({ error: 'rate' }, 429, Object.assign({ 'Retry-After': '60' }, cors));
   const body = parseCreateBody(await readBodyCapped(req, MAX_BODY));
-  if (!body || !CAT.known(body.lesson) || CLOSED_LESSONS.indexOf(body.lesson) >= 0) return json({ error: 'les' }, 400, cors);
+  if (!body || !CAT.known(body.lesson)) return json({ error: 'les' }, 400, cors);
+  const proef = CAT.proef(body.lesson); // pilot trial lesson: never without 'proef' in the catalog, never without a key
+  if (CLOSED_LESSONS.indexOf(body.lesson) >= 0 && !proef) return json({ error: 'les' }, 400, cors);
   if (body.mode !== undefined && P.MODES.indexOf(body.mode) < 0) return json({ error: 'mode' }, 400, cors);
   if (!CAT.wedstrijd(body.lesson)) return json({ error: 'wedstrijd' }, 400, cors); // F6: every class is a wedstrijd
-  if (pilotGate(env, Date.now(), req.headers.get('X-Proefsleutel'))) return json({ error: 'pilot' }, 403, cors);
+  const sleutel = req.headers.get('X-Proefsleutel');
+  if (pilotGate(env, Date.now(), sleutel, proef)) return json({ error: 'pilot' }, 403, cors);
   let gate;
   try { gate = await adminStub(env).reserve(planOf(env), env.NIEUWE_KLASSEN !== 'uit'); } catch (e) { return json({ error: 'relay' }, 503, cors); }
   if (!gate || !gate.ok) return json({ error: (gate && gate.error) || 'relay' }, 503, cors);
   for (let i = 0; i < CREATE_TRIES; i++) {
     const code = P.newClassCode(secretOf(env));
     let r;
-    try { r = await classStub(env, code).createClass({ code, lesson: body.lesson, minutes: body.minutes, mode: body.mode, tellen: body.tellen, oefen: testKeyOk(env, req.headers.get('X-Proefsleutel')) }); }
+    try { r = await classStub(env, code).createClass({ code, lesson: body.lesson, minutes: body.minutes, mode: body.mode, tellen: body.tellen, oefen: keyKind(env, sleutel) === 'test', proef, onderzoek: proef && body.onderzoek === true, lescode: body.lescode }); }
     catch (e) { return json({ error: 'relay' }, 503, cors); }
     if (r && r.code) return json({ code: r.code, key: r.key, recovery: r.recovery, expiresAt: r.expiresAt }, 200, cors);
-    if (!r || r.err !== 'taken') return json({ error: (r && r.err) || 'relay' }, r && ['les', 'mode', 'wedstrijd'].indexOf(r.err) >= 0 ? 400 : 500, cors);
+    if (!r || r.err !== 'taken') return json({ error: (r && r.err) || 'relay' }, r && ['les', 'mode', 'wedstrijd', 'proef', 'lescode'].indexOf(r.err) >= 0 ? 400 : 500, cors);
   }
   return json({ error: 'busy' }, 503, cors);
 }

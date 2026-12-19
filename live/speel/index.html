@@ -95,6 +95,8 @@
     <section id="s-play" class="screen play" hidden aria-label="Les">
       <div id="frame-wrap" class="frame-wrap">
         <iframe id="lesson" class="lesson" title="Les" referrerpolicy="no-referrer"></iframe>
+        <!-- The tap question when the team finished before the end of the class (decision Olivier, 19 December 2026) -->
+        <section id="bar-mening" class="mening-bar card" aria-label="Vraag over de race" hidden></section>
         <div id="o-pause" class="overlay" hidden>
           <div class="overlay-card card" role="alertdialog" aria-modal="true" aria-labelledby="h-pause" aria-describedby="pause-text">
             <span class="pause-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg></span>
@@ -136,6 +138,8 @@
       <p id="end-code" class="codebox result-code"></p>
       <p id="end-code-note" class="small muted">Schrijf de code op of laat je scherm zien.</p>
     </div>
+    <section id="end-mening" class="mening stack" aria-label="Vraag over de race" hidden></section>
+    <p id="end-proef" class="note" hidden>Maak nu de les af: tik in de les op <b>We stoppen</b> en daarna op <b>Naar de eindcheck</b>.</p>
     <div class="row">
       <button id="btn-show-code" class="btn ghost" type="button" hidden>Toon reservecode voor je docent</button>
       <button id="btn-end-close" class="btn" type="button" hidden>Terug naar de les</button>

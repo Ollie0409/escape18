@@ -117,7 +117,25 @@ test('bijdrage: no class code, team, name, token, day or time in a contribution 
   for (const bad of [CODE, P.lessonCode(CODE), String(T0), new Date(T0).toISOString().slice(0, 10), '09:30', 'createdAt', '"team"', '"label"', '"sec"', '"code"']) assert.ok(!s.includes(bad), 'contains ' + bad);
   for (const t of k.teams) { assert.ok(!s.includes(t.team)); assert.ok(!s.includes(t.label)); }
   assert.equal(b.eind, isoWeek(T0).end, 'only the end of the week, never the day');
-  assert.deepEqual(b.les_week, { lessen: 1, teams: 8, finish: 1, kamers: 8, hints: 8, einde: 1, terugval: 0, herverbindingen: 0 });
+  assert.deepEqual(b.les_week, { lessen: 1, teams: 8, finish: 1, kamers: 8, hints: 8, einde: 1, terugval: 0, herverbindingen: 0, leuk_ja: 0, leuk_beetje: 0, leuk_nee: 0 });
+});
+
+// The tap question after the lesson (decision Olivier, 19 December 2026): three numbers per class, only from 5 answers.
+test('bijdrage: the tap question counts only from 5 answers in the class, as three numbers, never per team', () => {
+  const k = klas(8);
+  const set = (vals) => k.teams.forEach((t, i) => { if (vals[i]) t.lk = vals[i]; else delete t.lk; });
+  set(['ja', 'ja', 'beetje', 'nee']);
+  let b = bijdrage(k, CAT).b;
+  assert.deepEqual([b.les_week.leuk_ja, b.les_week.leuk_beetje, b.les_week.leuk_nee], [0, 0, 0], '4 answers: nothing counted');
+  set(['ja', 'ja', 'beetje', 'nee', 'ja', 'onzin']);
+  b = bijdrage(k, CAT).b;
+  assert.deepEqual([b.les_week.leuk_ja, b.les_week.leuk_beetje, b.les_week.leuk_nee], [3, 1, 1], '5 valid answers: counted; an unknown value never');
+  k.teams[0].weg = true;
+  b = bijdrage(k, CAT).b;
+  assert.deepEqual([b.les_week.leuk_ja, b.les_week.leuk_beetje, b.les_week.leuk_nee], [0, 0, 0], 'a team taken out does not count: 4 left');
+  const c = cleanBijdrage(Object.assign({}, bijdrage(klas(6), CAT).b, { les_week: Object.assign({}, b.les_week, { leuk_ja: 2, leuk_wie: 'De Spaarmuizen' }) }));
+  assert.equal(c.les_week.leuk_ja, 2);
+  assert.ok(!JSON.stringify(c).includes('Spaarmuizen'));
 });
 
 test('variant: the lesson is the base lesson, the variant its own slug', () => {
@@ -155,7 +173,7 @@ test('Tellingen store: adds up per cell, schema exactly as allowed, export only 
   clock.t = isoWeek(T0).end + SLUIT_MS; // the week is closed
   const e = S.export();
   assert.equal(e.lesWeek.length, 1, 'the race cell has 1 lesson: hidden');
-  assert.deepEqual(e.lesWeek[0], { week: '2027-W11', les: WLES, variant: WLES, vorm: 'klasdoel', lessen: 5, teams: 5 + 6 + 7 + 8 + 10, finish: 5, kamers: 36, hints: 36, einde: 5, terugval: 0, herverbindingen: 0 });
+  assert.deepEqual(e.lesWeek[0], { week: '2027-W11', les: WLES, variant: WLES, vorm: 'klasdoel', lessen: 5, teams: 5 + 6 + 7 + 8 + 10, finish: 5, kamers: 36, hints: 36, einde: 5, terugval: 0, herverbindingen: 0, leuk_ja: 0, leuk_beetje: 0, leuk_nee: 0 });
   assert.equal(e.vraagWeek.length, QS.length);
   assert.equal(e.vraagWeek[0].lessen, 5);
   // DM1: tables, columns and fields exactly as allowed; nothing of a class in it.
@@ -369,8 +387,9 @@ test('DM1: after a bot lesson the class, admin and counts objects hold only allo
   const H = host();
   const g = await play(H, 6);
   const allowedMeta = ['cls', 'keyHash', 'recHash', 'recTry', 'endedAt', 'counter', 'waiting', 'refused', 'v'];
-  const allowedCls = ['code', 'lesson', 'mode', 'minutes', 'research', 'state', 'timer', 'createdAt', 'expiresAt', 'locked', 'maxTeams', 'vorm', 'tellen', 'oefen'];
-  const allowedTeam = ['team', 'n', 'label', 'colour', 'name', 'joinedAt', 'room', 'roomsDone', 'answers', 'perRoom', 'qs', 'ch', 'lock', 'finished', 'sec', 'httpAt', 'rc', 'weg']; // F6: no pre, post, fun, learned
+  // proef and onderzoek: the pilot trial (19 December 2026); lk: the tap question after the lesson, one of three values.
+  const allowedCls = ['code', 'lesson', 'mode', 'minutes', 'research', 'state', 'timer', 'createdAt', 'expiresAt', 'locked', 'maxTeams', 'vorm', 'tellen', 'oefen', 'proef', 'onderzoek', 'lesCode'];
+  const allowedTeam = ['team', 'n', 'label', 'colour', 'name', 'joinedAt', 'room', 'roomsDone', 'answers', 'perRoom', 'qs', 'ch', 'lock', 'finished', 'sec', 'httpAt', 'rc', 'weg', 'lk']; // F6: no pre, post, fun, learned
   await g.T.send({ t: 'state', state: 'ended' });
   const dump = H.h.ctx.storage.sql.dump();
   assert.deepEqual(Object.keys(dump).sort(), ['klas', 'team']);

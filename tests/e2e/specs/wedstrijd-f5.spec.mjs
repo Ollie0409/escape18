@@ -277,7 +277,7 @@ test.describe('axe on every live page (F5)', () => {
 // DO10 and v3 6.4: one A4 each. Rendered to a PDF in a temporary folder (never committed), pages counted.
 test('the teacher guide and the A4 for school ICT print on one A4 page each', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'page.pdf exists only in Chromium');
-  for (const rel of ['live/docs/docentuitleg.html', 'live/docs/ict.html']) {
+  for (const rel of ['live/docs/docentuitleg.html', 'live/docs/ict.html', 'live/docs/race-proef.html']) { // race-proef: the A4 for the pilot trial (19 December 2026)
     // The page as it is, with its style sheet inlined (no file:// or server needed; the test fixture blocks other origins).
     const css = fs.readFileSync(path.join(REPO, 'live', 'docs', 'doc.css'), 'utf8');
     const html = fs.readFileSync(path.join(REPO, rel), 'utf8').replace(/<link rel="stylesheet" href="[^"]*doc\.css">/, () => '<style>' + css + '</style>');

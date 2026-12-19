@@ -34,7 +34,12 @@
     var j = typeof m.join === 'string' ? m.join : '';
     if (join.textContent !== j) join.textContent = j;
     join.hidden = !j;
-    if (board.__html !== m.html) { board.__html = m.html; board.innerHTML = clean(m.html); }
+    if (board.__html !== m.html) {
+      board.__html = m.html;
+      // In place (bord-morph.js), so the runners of the race move and their animations start once; else the whole board.
+      if (window.E18P_BoardMorph && board.querySelector('.b-main, .b-end')) window.E18P_BoardMorph.apply(board, clean(m.html));
+      else board.innerHTML = clean(m.html);
+    }
   }
   if (typeof BroadcastChannel !== 'function') {
     board.innerHTML = '<p class="b-note">Deze browser kan geen bordvenster tonen. Gebruik het bord in het tabblad van de les.</p>';

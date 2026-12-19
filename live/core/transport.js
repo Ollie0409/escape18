@@ -182,7 +182,10 @@
     if (isWs(o.relay)) {
       var h = { 'Content-Type': 'application/json' };
       if (o.proef) h['X-Proefsleutel'] = String(o.proef);
-      return fetch(httpBase(o.relay) + '/api/klas', { method: 'POST', headers: h, body: JSON.stringify({ lesson: o.lesson, minutes: o.minutes, mode: o.mode, tellen: o.tellen !== false }) })
+      // onderzoek: only in a pilot trial class (19 December 2026), the teacher's choice to let the lesson send its own pilot data.
+      var body = { lesson: o.lesson, minutes: o.minutes, mode: o.mode, tellen: o.tellen !== false };
+      if (o.onderzoek === true) { body.onderzoek = true; if (typeof o.lescode === 'string') body.lescode = o.lescode; }
+      return fetch(httpBase(o.relay) + '/api/klas', { method: 'POST', headers: h, body: JSON.stringify(body) })
         .then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (j) {
             if (!r.ok) { var e = new Error('relay ' + r.status); e.code = j && j.error; throw e; }

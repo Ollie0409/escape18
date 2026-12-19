@@ -9,7 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { buildBundle, bundleConfig, pickLessons, REPO, SAME_ORIGIN_RELAY } from '../bundle.mjs';
+import { buildBundle, bundleConfig, pickLessons, REPO, SAME_ORIGIN_RELAY, RESEARCH_CONNECT } from '../bundle.mjs';
 import { originAllowed, pageRedirect, CLOSED_LESSONS } from '../src/shared.js';
 import { startDevServer } from '../dev-server.mjs';
 
@@ -45,16 +45,25 @@ test('same origin (VE8): a page of the Worker itself is always allowed, so the d
   assert.equal(originAllowed('https://ollie0409.github.io', list, 'https://kort.nl'), true);
 });
 
-test('bundle: the lessons with the wedstrijd flag, never Route 18 or Verzekerd, live/ with the own-origin relay and a matching catalog', () => {
+test('bundle: the lessons with the wedstrijd flag, the pilot lessons only as "proef", live/ with the own-origin relay and a matching catalog', () => {
   const dir = tmp(), out = path.join(dir, 'site');
   try {
     const s = buildBundle({ out, ref: REF });
-    const flagged = CAT.lessons.filter((l) => l.wedstrijd === true && CLOSED_LESSONS.indexOf(l.slug) < 0).map((l) => l.slug);
+    const onRef = git('ls-tree', '--name-only', REF).stdout.split('\n');
+    // Pilot trial (19 December 2026): route-18, route-18-v11 and verzekerd only with wedstrijd 'proef', and only when the folder
+    // is on the ref (the reserve address arrives with PR #146).
+    const flagged = CAT.lessons.filter((l) => (l.wedstrijd === true && CLOSED_LESSONS.indexOf(l.slug) < 0) || (l.wedstrijd === 'proef' && CLOSED_LESSONS.indexOf(l.slug) >= 0 && onRef.indexOf(l.slug) >= 0)).map((l) => l.slug);
     assert.deepEqual(s.lessons, flagged);
     assert.ok(s.lessons.length >= 1);
     const tops = fs.readdirSync(out).sort();
     assert.deepEqual(tops, ['_headers', 'config.js', 'live'].concat(flagged).sort());
-    for (const no of CLOSED_LESSONS) assert.equal(fs.existsSync(path.join(out, no)), false, no);
+    for (const no of CLOSED_LESSONS) assert.equal(fs.existsSync(path.join(out, no)), s.proef.indexOf(no) >= 0, no);
+    // Only a pilot lesson folder may name the Apps Script origins, exactly those of the lesson's own CSP; the others 'self'.
+    const H = fs.readFileSync(path.join(out, '_headers'), 'utf8');
+    for (const slug of flagged) {
+      const line = H.split('\n/' + slug + '/*\n')[1].split('\n')[0];
+      assert.equal(line.trim(), 'Content-Security-Policy: connect-src ' + (s.proef.indexOf(slug) >= 0 ? RESEARCH_CONNECT : "'self'") + "; form-action 'none'", slug);
+    }
     assert.equal(fs.existsSync(path.join(out, 'live', 'sim')), false, 'live/sim is a Node tool');
     assert.equal(fs.existsSync(path.join(out, 'live', 'docs', 'architecture.html')), false, 'internal notes are never served');
     assert.equal(fs.existsSync(path.join(out, 'live', 'docs', 'privacy.html')), true, 'the privacy page is linked from the pages');
@@ -90,11 +99,12 @@ test('bundle: the lessons with the wedstrijd flag, never Route 18 or Verzekerd, 
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('bundle: --lessen alle takes every lesson of the live catalog but still never Route 18 or Verzekerd; unsafe output folders are refused', () => {
+test('bundle: --lessen alle takes every lesson of the live catalog, the pilot lessons only as "proef"; unsafe output folders are refused', () => {
   const all = pickLessons(CAT, 'alle').map((l) => l.slug);
   assert.ok(all.length > 2);
-  for (const no of CLOSED_LESSONS) assert.equal(all.indexOf(no), -1, no);
+  for (const no of CLOSED_LESSONS) assert.equal(all.indexOf(no) >= 0, CAT.lessons.find((l) => l.slug === no).wedstrijd === 'proef', no);
   assert.deepEqual(pickLessons({ lessons: [{ slug: 'route-18', wedstrijd: true }, { slug: 'verzekerd', wedstrijd: true }, { slug: '../x', wedstrijd: true }, { slug: 'maandbudget', wedstrijd: true }] }, 'wedstrijd').map((l) => l.slug), ['maandbudget']);
+  assert.deepEqual(pickLessons({ lessons: [{ slug: 'route-18', wedstrijd: 'proef' }, { slug: 'verzekerd', wedstrijd: false }, { slug: 'maandbudget', wedstrijd: 'proef' }] }, 'wedstrijd').map((l) => l.slug), ['route-18'], 'proef only opens a pilot lesson');
   assert.throws(() => buildBundle({ out: REPO, ref: REF }), /uitvoermap niet bruikbaar/);
   assert.throws(() => buildBundle({ out: path.join(REPO, 'live'), ref: REF }), /uitvoermap niet bruikbaar/);
   assert.throws(() => buildBundle({ out: path.dirname(REPO), ref: REF }), /uitvoermap niet bruikbaar/);
@@ -120,7 +130,10 @@ test('dev server serves a bundle like the Worker: short link, only the bundled l
     assert.equal((await get('/live/bordroute/')).status, 200);
     assert.equal((await get('/live/netwerktest/')).status, 200);
     assert.equal((await get('/maandbudget/')).status, 200);
-    for (const p of ['/route-18/', '/verzekerd/', '/op-kamers/', '/platform/', '/live/sim/sim.mjs']) assert.equal((await get(p)).status, 404, p);
+    for (const p of ['/op-kamers/', '/platform/', '/live/sim/sim.mjs']) assert.equal((await get(p)).status, 404, p);
+    // The pilot lessons are in the bundle only for the opt-in trial (the relay still asks a key before a class starts).
+    assert.equal((await get('/route-18/')).status, 200);
+    assert.equal((await get('/verzekerd/')).status, 200);
     const cfg = await (await get('/live/core/config.js')).text();
     assert.ok(cfg.includes(SAME_ORIGIN_RELAY), 'the bundle config is served unchanged (relay from location)');
     // POST /api/netwerktest answers like GET (the network test checks the fallback with a POST)

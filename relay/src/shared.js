@@ -5,8 +5,10 @@ import P from '../../live/core/protocol.js';
 export const MAX_BODY = 2048; // POST /api/klas body limit (bytes)
 export const FALLBACK_BODY_MAX = 64 * 1024; // POST /api/klas/{code}/zend body limit (bytes)
 export const DEFAULT_ORIGINS = ['https://ollie0409.github.io', 'http://localhost', 'http://127.0.0.1'];
-// VE7: never a live class for these lessons, whatever key or switch (pilot routes).
-export const CLOSED_LESSONS = ['route-18', 'verzekerd'];
+// VE7, changed by Olivier on 19 December 2026: the pilot lessons (Route 18, its reserve address v1.1 and Verzekerd) never run
+// as an ordinary live lesson. They run live only as the documented pilot trial: wedstrijd: 'proef' in the live catalog and a
+// key (the pilot key, or the test key), also after 26 February 2027. Without 'proef' in the catalog they stay closed.
+export const CLOSED_LESSONS = P.PROEF_LESSEN.slice();
 
 // Parse a comma separated origin list (wrangler var ALLOWED_ORIGINS). Falls back to DEFAULT_ORIGINS.
 export function originList(s) {
@@ -47,8 +49,10 @@ export function corsHeaders(origin, methods) {
   };
 }
 
-// Body of POST /api/class -> {lesson, minutes, mode, tellen} or null. Unknown fields are dropped (also an old research flag:
-// the live mode never logs to Google, PLAN v3 DM3). tellen: false only when the teacher switched counting off (DM5, DO1).
+// Body of POST /api/class -> {lesson, minutes, mode, tellen, onderzoek, lescode?} or null. Unknown fields are dropped (also an old research
+// flag: the live mode itself never logs to Google, PLAN v3 DM3). tellen: false only when the teacher switched counting off (DM5,
+// DO1). onderzoek: true only when the teacher chose to share the pilot research data in a pilot trial class (the lesson then
+// sends its own data as on the pilot site; relay-core keeps it only for a proef class).
 // mode is passed on only when it is a string (relay-core checks the value and refuses wedstrijd for lessons without the flag).
 export function parseCreateBody(text) {
   if (typeof text !== 'string' || text.length > MAX_BODY) return null; // body readers already cap the bytes
@@ -57,27 +61,36 @@ export function parseCreateBody(text) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return null;
   const lesson = typeof b.lesson === 'string' ? b.lesson : '';
   if (!P.SLUG_RE.test(lesson)) return null;
-  const out = { lesson, tellen: b.tellen !== false };
+  const out = { lesson, tellen: b.tellen !== false, onderzoek: b.onderzoek === true };
+  // lescode (pilot trial with research): the class code the lesson's own teacher page gave (5 characters, a Ja code with fewer
+  // than 4 digits), so the lesson sends its research data under the code that has its teacher_start, as in every pilot lesson.
+  if (typeof b.lescode === 'string') { const lc = P.normCode(b.lescode); if (P.CODE_RE.test(lc) && (lc.match(/[2-9]/g) || []).length < 4) out.lescode = lc; }
   if (typeof b.minutes === 'number' || typeof b.minutes === 'string') out.minutes = Number(b.minutes);
   if (typeof b.mode === 'string') out.mode = b.mode.slice(0, 20);
   else if (b.mode !== undefined && b.mode !== null) return null;
   return out;
 }
 
-// Catalog -> {rooms(slug), known(slug), wedstrijd(slug)}. Only slugs in the catalog are known (relay-core then refuses others);
-// wedstrijd(slug) is true only for lessons with wedstrijd: true in the catalog.
+// Catalog -> {rooms(slug), known(slug), wedstrijd(slug), proef(slug), product(slug)}. Only slugs in the catalog are known
+// (relay-core then refuses others); wedstrijd(slug) is true for lessons with wedstrijd: true, and for the pilot trial lessons
+// with wedstrijd: 'proef' (proef(slug) true; those need a key, see keyKind). A pilot lesson (P.PROEF_LESSEN) is never a plain
+// wedstrijd: with wedstrijd: true in the catalog it stays closed. product(slug): the product its events carry.
 export function catalogIndex(cat) {
-  const map = new Map(), contest = new Set(), qmap = new Map(), base = new Map();
+  const map = new Map(), contest = new Set(), qmap = new Map(), base = new Map(), proef = new Set(), product = new Map();
   ((cat && cat.lessons) || []).forEach((l) => {
     if (l && typeof l.slug === 'string') {
       base.set(l.slug, typeof l.variantOf === 'string' ? l.variantOf : l.slug); // DM5: lesson and variant in the counts
       map.set(l.slug, (l.rooms || []).map((r) => r.id));
       // F3: the questions of the lesson ('room/q'), so the relay keeps a first choice only for a real question (heatmap).
       qmap.set(l.slug, (l.rooms || []).flatMap((r) => (Array.isArray(r.questions) ? r.questions : []).map((q) => r.id + '/' + q)));
-      if (l.wedstrijd === true) contest.add(l.slug);
+      const pilotLesson = P.PROEF_LESSEN.indexOf(l.slug) >= 0;
+      if (l.wedstrijd === true && !pilotLesson) contest.add(l.slug);
+      if (l.wedstrijd === 'proef') { contest.add(l.slug); proef.add(l.slug); }
+      if (typeof l.product === 'string' && P.PRODUCT_RE.test(l.product)) product.set(l.slug, l.product);
     }
   });
   return { rooms: (slug) => map.get(slug) || [], questions: (slug) => qmap.get(slug) || [], known: (slug) => map.has(slug), wedstrijd: (slug) => contest.has(slug),
+    proef: (slug) => proef.has(slug) || P.PROEF_LESSEN.indexOf(slug) >= 0, product: (slug) => product.get(slug) || 'escape18-' + slug,
     base: (slug) => base.get(slug) || slug, size: map.size };
 }
 
@@ -127,13 +140,16 @@ export function parseFallbackBody(text) {
   return { team: typeof b.team === 'string' ? b.team : null, frames };
 }
 
-// VE7 pilot lock, at POST /api/klas. Before OPEN_VANAF (Dutch date, default 2027-02-26) a class needs the test key
-// (header X-Proefsleutel equal to the secret PROEF_SLEUTEL); from then on OPENBAAR = 'aan' or the test key. No PROEF_SLEUTEL
-// set means no test key works. Returns null (allowed) or 'pilot'. now: ms; env: {PROEF_SLEUTEL, OPEN_VANAF, OPENBAAR}.
+// VE7 pilot lock, at POST /api/klas. Before OPEN_VANAF (Dutch date, default 2027-02-26) a class needs a key (header
+// X-Proefsleutel equal to the secret PROEF_SLEUTEL or PILOT_SLEUTEL); from then on OPENBAAR = 'aan' or a key. A secret that is
+// not set means that key never works. Returns null (allowed) or 'pilot'. now: ms; env: {PROEF_SLEUTEL, PILOT_SLEUTEL,
+// OPEN_VANAF, OPENBAAR}.
 export const OPEN_VANAF = '2027-02-26';
-export function pilotGate(env, now, given) {
+// proefLesson (19 December 2026): a pilot trial lesson always needs a key (pilot or test), also after 26 February 2027.
+export function pilotGate(env, now, given, proefLesson) {
   env = env || {};
-  if (testKeyOk(env, given)) return null;
+  if (keyKind(env, given)) return null;
+  if (proefLesson === true) return 'pilot';
   const from = /^\d{4}-\d{2}-\d{2}$/.test(env.OPEN_VANAF || '') ? env.OPEN_VANAF : OPEN_VANAF;
   if (dutchDate(now) < from) return 'pilot';
   return env.OPENBAAR === 'aan' ? null : 'pilot';
@@ -141,7 +157,22 @@ export function pilotGate(env, now, given) {
 // True when the request carries the valid test key. A class made with it is a practice class (oefenles): its counts are never
 // kept (PLAN v3 DM5), also after 26 February 2027.
 export function testKeyOk(env, given) {
-  const secret = env && typeof env.PROEF_SLEUTEL === 'string' && env.PROEF_SLEUTEL.length >= 16 ? env.PROEF_SLEUTEL : '';
+  return secretOk(env && env.PROEF_SLEUTEL, given);
+}
+// The pilot key (secret PILOT_SLEUTEL, 19 December 2026): Olivier gives it only to teachers of pilot classes that opt in to the
+// race trial. It opens a class before 26 February 2027, also for the pilot trial lessons, and unlike the test key the class is
+// a real class: its anonymous counts (and the tap question) are kept with the usual rules.
+export function pilotKeyOk(env, given) {
+  return secretOk(env && env.PILOT_SLEUTEL, given);
+}
+// 'test', 'pilot' or null. Both keys are typed in the same field (header X-Proefsleutel). Each secret needs 16 characters.
+export function keyKind(env, given) {
+  if (testKeyOk(env, given)) return 'test';
+  if (pilotKeyOk(env, given)) return 'pilot';
+  return null;
+}
+function secretOk(secret, given) {
+  secret = typeof secret === 'string' && secret.length >= 16 ? secret : '';
   return !!(secret && typeof given === 'string' && P.sameHash(P.sha256(given), P.sha256(secret)));
 }
 // YYYY-MM-DD in the Netherlands (CET/CEST: last Sunday of March and of October, 01:00 UTC).
