@@ -1520,18 +1520,18 @@
     "from": 6,
     "to": 30,
     "title": "Escape",
-    "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast. Op het bord staat per zaak een richttijd. Is een tweetal snel? Dan krijgt het vanzelf bonuspuzzels. Kast open? Dan eerst de eindcheck en daarna de eindbaas: snelle vragen tegen de klok, 2 tot 4 minuten. Elke ster geeft 5 seconden starttijd. Daarna Snel klaar?"
+    "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast. Op het bord staat per zaak een richttijd. Is een tweetal snel? Dan krijgt het vanzelf bonuspuzzels. Kast open? Dan eerst de eindcheck en daarna de eindbaas: snelle vragen tegen de klok, 2 tot 4 minuten. Elke ster geeft 5 seconden starttijd; die staat vast bij de open kast, dus de eindcheck mag rustig. Daarna Snel klaar?"
    },
    {
     "at": 30,
     "title": "Stop",
-    "text": "Staat de klastimer op 00:00? Dan gaat elk tweetal via We stoppen naar de eindcheck, ook wie nog niet klaar is. De eindbaas stopt vanzelf bij 24 minuten. Lees de code niet voor. Later begonnen? Stop toch als de klastimer op 00:00 staat."
+    "text": "Staat de klastimer op 00:00? Dan gaat elk tweetal via We stoppen naar de eindcheck, ook wie nog niet klaar is. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor. Later begonnen? Stop toch als de klastimer op 00:00 staat."
    },
    {
     "from": 30,
     "to": 33,
     "title": "Eindcheck",
-    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na."
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na. Wie de kast al open had, speelt intussen de eindbaas uit; zo blijft de les 45 minuten."
    },
    {
     "from": 33,
@@ -1558,7 +1558,7 @@
    "één papiertje \"Mijn volgende stap\" per leerling, vooraf geprint",
    "de spelleiderskaart (één A4)"
   ],
-  "tip": "Elke zaak heeft twee puzzels in verschillende vormen: sorteren, fouten aantikken, een keuze met voorwaarden of een antwoord in een chat. Na een fout ziet het tweetal hoeveel er goed was, een tip en een gevolg in het verhaal, en leest het eerst 10 seconden. Bij sorteren en fouten aantikken kan het dan laten zien wat nog niet klopt; dat telt als hint. Na twee fouten ziet het het goede antwoord. Elke puzzel die in één keer goed is, zonder hint, geeft een ster. Een tweetal dat voorligt op de richttijd krijgt een bonuspuzzel; die kan de rang alleen hoger maken. Bij de open kast krijgt het tweetal een rang: brons, zilver of goud. Zaak 1 is de langste. Zeg tegen de klas: overleg eerst, dan pas tikken. Na de eindcheck komt de eindbaas: snelle vragen tegen de klok, met een nepmail van \"DUO\" om de tekens van nep aan te tikken. Er wordt niets van verstuurd.",
+  "tip": "Elke zaak heeft twee puzzels in verschillende vormen: sorteren, fouten aantikken, een keuze met voorwaarden of een antwoord in een chat. Na een fout ziet het tweetal hoeveel er goed was, een tip en een gevolg in het verhaal, en leest het eerst 10 seconden. Bij sorteren en fouten aantikken kan het dan laten zien wat nog niet klopt; dat telt als hint. Na twee fouten ziet het het goede antwoord. Elke puzzel die in één keer goed is, zonder hint, geeft een ster. Een tweetal dat voorligt op de richttijd krijgt een bonuspuzzel; die kan de rang alleen hoger maken. Bij de open kast krijgt het tweetal een rang: brons, zilver of goud. Zaak 1 is de langste. Zeg tegen de klas: overleg eerst, dan pas tikken. Na de eindcheck komt de eindbaas: snelle vragen tegen de klok, met een nepmail van \"DUO\" om de tekens van nep aan te tikken. De starttijd staat vast bij de open kast, dus de eindcheck hoeft niet snel. Er wordt niets van verstuurd.",
   "care": [
    "Laat de leerlingen hun papiertje niet inleveren. Het is van hen. Wilt u het in het LOB-dossier? Vraag de leerling het zelf te laten zien of te fotograferen. Stel het niet verplicht.",
    "Zeg niet welke route beter is. Vraag wat bij de leerling past: hoe wil je leren, en wat wil je later doen? In zaak 2 stoppen oud-leerlingen met hun opleiding. Zeg erbij dat twijfelen bij elke route kan.",
@@ -1886,7 +1886,7 @@
    "until": "No set date; check Jan 2027"
   },
   "roPhishing": {
-   "name": "Rijksoverheid, Wat is phishing?",
+   "name": "Rijksoverheid, Wat kan ik doen tegen phishing?",
    "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/cybercrime-en-cybersecurity/phishing",
    "checked": "2026-12-19",
    "until": "No set date; check Jan 2027"
@@ -1982,11 +1982,11 @@
   {
    "v": "1.2",
    "date": "2026-12-18",
-   "text": "Het kantoor van de decaan (pilotafwijking 4): vier zaken met puzzels in vier vormen (sorteren, fouten aantikken, een keuze met voorwaarden, een antwoord in een chat), een proloog, een briefje met een cijfer per zaak en een archiefkast. Na een fout zie je hoeveel er goed was; bij sorteren en aantikken kun je dan laten zien wat nog niet klopt (telt als hint). Snelle tweetallen krijgen bonuspuzzels, die de rang alleen hoger kunnen maken. Goud vanaf 6 van de 8 puzzels in één keer goed, zilver vanaf 4. Start- en eindcheck en slotcode 4379 zijn niet veranderd. Na de eindcheck de eindbaas Het spreekuur: snelle vragen in vier vormen tegen de klok (goed +15 seconden, fout -5), met een nepmail om de tekens van nep aan te tikken; starttijd 60 seconden plus 5 per ster, hoogstens 120. Er wordt niets van verstuurd."
+   "text": "Het kantoor van de decaan (pilotafwijking 4): vier zaken met puzzels in vier vormen (sorteren, fouten aantikken, een keuze met voorwaarden, een antwoord in een chat), een proloog, een briefje met een cijfer per zaak en een archiefkast. Na een fout zie je hoeveel er goed was; bij sorteren en aantikken kun je dan laten zien wat nog niet klopt (telt als hint). Snelle tweetallen krijgen bonuspuzzels, die de rang alleen hoger kunnen maken. Goud vanaf 6 van de 8 puzzels in één keer goed, zilver vanaf 4. Start- en eindcheck en slotcode 4379 zijn niet veranderd. Na de eindcheck de eindbaas Het spreekuur: snelle vragen in vier vormen tegen de klok (goed +15 seconden, tot de starttijd; fout -5, bij waar of niet waar -15; verslagen vanaf 12 van de 16 goed), met een nepmail om de tekens van nep aan te tikken; starttijd 60 seconden plus 5 per ster, hoogstens 120, vast bij de open kast, met uitloop na de klastimer: de tijd van de eindcheck, hoogstens 3 minuten. Er wordt niets van verstuurd."
   }
  ],
  "boss": {
-  "_note": "Eindbaas Het spreekuur (Olivier, 19 december 2026; pilotafwijking 4, A13). Na de eindcheck, alleen als de kast open is. Er wordt niets van verstuurd. Starttijd: baseSec + perStarSec x de punten van de route (sterren, een halve ster telt half), hoogstens maxStartSec, nooit voorbij de klastimer. Feiten in de vragen komen uit de zaken (zelfde bronnen); de nepmail uit duoFraude, fhEmail en roPhishing.",
+  "_note": "Eindbaas Het spreekuur (Olivier, 19 december 2026; pilotafwijking 4, A13). Na de eindcheck, alleen als de kast open is. Er wordt niets van verstuurd. Starttijd: baseSec + perStarSec x de punten van de route (sterren, een halve ster telt half), hoogstens maxStartSec en nooit meer dan de klastimer bij de open kast nog had; die staat vast bij de open kast. Uitloop: na de klastimer loopt de eindbaas door met de tijd die het tweetal aan de eindcheck besteedde, hoogstens graceSec (de minuten waarin de rest van de klas de eindcheck doet); zo houdt elk tweetal na de eindcheck de klastijd die er bij de open kast nog was, en de eerste ronde krijgt altijd haar hele starttijd. Een rustige eindcheck kost dus geen eindbaastijd. Goed: rightSec erbij, maar nooit boven de starttijd (capAtStart). Fout: wrongTfSec bij waar of niet waar, wrongSec bij de rest. Waar en niet waar komen even vaak voor (balanceTf). Verslagen alleen met minstens beatMin geholpen. Een rang boven de eerste vraagt ook meer dan rankAcc van de antwoorden en tikken goed (0,5: meer dan de helft). Afgesteld op 19 december 2026 met het tijdmodel (fix14). Feiten in de vragen komen uit de zaken (zelfde bronnen); de nepmail uit duoFraude, fhEmail en roPhishing.",
   "kicker": "Eindbaas",
   "title": "Het spreekuur",
   "story": "Mevrouw Bakker is terug. Voor haar deur staat een rij leerlingen met snelle vragen. Help er zo veel mogelijk voordat de tijd op is.",
@@ -1995,8 +1995,11 @@
   "perStarSec": 5,
   "maxStartSec": 120,
   "minSec": 30,
+  "graceSec": 180,
+  "introSec": 60,
   "rightSec": 15,
   "wrongSec": 5,
+  "wrongTfSec": 15,
   "mailSec": 60,
   "points": 10,
   "combo": [
@@ -2009,7 +2012,7 @@
     "Stagiair"
    ],
    [
-    100,
+    60,
     "Assistent"
    ],
    [
@@ -2017,28 +2020,32 @@
     "Decaan"
    ],
    [
-    450,
+    500,
     "Topdecaan"
    ]
   ],
+  "rankAcc": 0.5,
   "order": [
    "tf",
    "tf",
-   "tap",
+   "tf",
    "mail",
-   "sort",
    "ptf",
    "tf",
    "tap",
    "tf",
    "sort",
    "tf",
-   "tf",
    "tap",
    "sort",
    "tf",
+   "tap",
+   "sort",
    "tf"
   ],
+  "capAtStart": true,
+  "balanceTf": true,
+  "beatMin": 12,
   "items": [
    {
     "id": "b-vwo",
@@ -2490,7 +2497,7 @@
     "bank": "fhEmail: \"Een bank of (overheids)organisatie vraagt u niet om gegevens in te vullen via een link in een e-mail.\"",
     "taal": "fhEmail: \"Valt u iets op aan de gebruikte woorden, spelling of grammatica?\"",
     "todo": "roPhishing: klik nooit op links in een e-mail of sms die u niet vertrouwt, en waarschuw altijd de Fraudehelpdesk. duoFraude: e-mails die u niet vertrouwt, kunt u voorleggen aan het meldpunt van DUO (het adres staat op die pagina).",
-    "opmaak": "Geen logo, kleur of huisstijl van DUO. De knop is geen link en er staat geen webadres in."
+    "opmaak": "Geen logo, kleur of huisstijl van DUO. De knop is geen link; er staat geen link in de mail, alleen de naam duo.nl in een gewone zin."
    },
    "parts": [
     [
@@ -2590,7 +2597,6 @@
     "roPhishing",
     "duoFraude"
    ]
-  },
-  "shortSec": 150
+  }
  }
 }

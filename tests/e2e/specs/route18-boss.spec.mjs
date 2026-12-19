@@ -58,6 +58,16 @@ test('eindbaas data: four forms, one fake mail with 5 signs and a primary source
   for (const it of B.items.filter(x => x.type === 'tap')) { expect(it.n).toBe(it.correct.length); expect(it.correct.every(c => it.options.some(o => o[0] === c))).toBe(true); }
   for (const it of B.items.filter(x => x.type === 'sort')) for (const [id] of it.rows) expect(it.buckets.some(b => b[0] === it.correct[id]), it.id).toBe(true);
   expect([B.baseSec, B.perStarSec, B.maxStartSec, B.rightSec, B.wrongSec]).toEqual([60, 5, 120, 15, 5]);
+  // MOET 1, MOET 4, ZOU 1 and MOET 5 (review 19 Dec 2026): uitloop 180 s, a wrong true or false costs 15 s, as many true as false items, a win only
+  // with 12 of the 16 helped, the clock never above the start time, the mail clock 60 s (as afwijking 4 says)
+  expect([B.graceSec, B.introSec, B.wrongTfSec, B.beatMin, B.capAtStart, B.balanceTf, B.mailSec]).toEqual([180, 60, 15, 12, true, true, 60]);
+  expect(B.shortSec).toBeUndefined();
+  const nTf = B.order.filter(x => x === 'tf').length, tfPool = B.items.filter(x => x.type === 'tf');
+  expect(tfPool.filter(x => x.answer).length).toBeGreaterThanOrEqual(Math.ceil(nTf / 2)); expect(tfPool.filter(x => !x.answer).length).toBeGreaterThanOrEqual(Math.ceil(nTf / 2));
+  expect(B.order.slice(0, 4)).toEqual(['tf', 'tf', 'tf', 'mail']); // ZOU 1: short items first, then the mail with its own clock: slow pairs reach it
+  expect(B.ranks).toEqual([[0, 'Stagiair'], [60, 'Assistent'], [250, 'Decaan'], [500, 'Topdecaan']]); expect(B.rankAcc).toBe(0.5); // MOET 4: a higher rank also needs more than half right
+  expect(L.sources.roPhishing.name).toBe('Rijksoverheid, Wat kan ik doen tegen phishing?');
+  expect(B.mail._bronnen.opmaak).toMatch(/alleen de naam duo\.nl/);
   // the mail: 5 signs (afzender, haast, link, gegevens, taalfout), each with a source from duo.nl, fraudehelpdesk.nl or rijksoverheid.nl
   const M = B.mail, signs = M.parts.filter(x => x[3]);
   expect(signs.map(x => x[0])).toEqual(['from', 'haast', 'link', 'bank', 'taal']);
@@ -120,24 +130,27 @@ test('after the end check, only with the cabinet open; start time 60 s + 5 per s
   expect(seen2.concat(seen3)).not.toContain('boss');
 });
 
-test('time and points: right +15 s and points x the streak (x2 from 3, x3 from 6), wrong -5 s and the fix stays; the mail has its own clock while the main clock waits', async ({ page, context }) => {
+test('time and points: right +15 s but never above the start time, points x the streak (x2 from 3, x3 from 6); wrong -15 s for true or false and -5 s for the rest, the fix stays; the mail has its own clock while the main clock waits', async ({ page, context }) => {
   const { p, L } = await toBoss(page, context, { clock: true });
+  const c0 = Number((await p.locator('.bx-big').textContent()).match(/\d+/)[0]); // the start time
   await p.locator('#bossgo').click();
   await p.clock.pauseAt(await pnow(p) + 1000);
-  const c0 = await clockS(p);
+  expect(await clockS(p)).toBe(c0 - 1);
   const it1 = await answer(p, L, true); expect(it1.type).toBe('tf');
-  expect(await clockS(p)).toBeGreaterThanOrEqual(c0 + 14); expect(await clockS(p)).toBeLessThanOrEqual(c0 + 15);
+  expect(await clockS(p)).toBe(c0); // ZOU 1: +15 s, but never above the start time
   await expect(p.locator('#bosspts b')).toHaveText('10');
   const c1 = await clockS(p);
-  const it2 = await answer(p, L, false);
-  expect(await clockS(p)).toBe(c1 - 5);
+  const it2 = await answer(p, L, false); expect(it2.type).toBe('tf');
+  expect(await clockS(p)).toBe(c1 - 15); // MOET 4: a wrong true or false costs 15 s (a guess is right half the time)
   await expect(p.locator('#bossprev')).toContainText(it2.fix);
   await expect(p.locator('#bosscombo')).toContainText('0 op rij');
-  await answer(p, L, true); // tap: 10 more
+  await expect(p.locator('.bx-stamp.no')).toHaveText('−15 s');
+  const it3 = await answer(p, L, true); expect(it3.type).toBe('tf');
+  expect(await clockS(p)).toBe(c1); // +15 s: back at the start time, not above it
   await expect(p.locator('#bosspts b')).toHaveText('20');
   expect(await kind(p)).toBe('mail');
   const main = await clockS(p), mail0 = await clockS(p, 'mailclock');
-  expect(mail0).toBe(L.boss.mail && L.boss.mailSec);
+  expect(mail0).toBe(L.boss.mailSec); expect(L.boss.mailSec).toBe(60);
   await p.clock.runFor(5000);
   expect(await clockS(p)).toBe(main); // the main clock waits
   expect(await clockS(p, 'mailclock')).toBeLessThanOrEqual(mail0 - 4);
@@ -151,13 +164,59 @@ test('time and points: right +15 s and points x the streak (x2 from 3, x3 from 6
   await expect(p.locator('#bosspts b')).toHaveText('100');
   expect(await kind(p)).toBe('mail-review');
   await expect(p.locator('#mailh')).toBeFocused();
+  await expect(p.locator('#mailh')).toHaveText('Alle 5 gevonden! Er komen 5 seconden bij.'); // +15 s, but only up to the start time
   await expect(p.locator('.bx-signs li')).toHaveCount(5);
   await expect(p.locator('.bx-todo')).toContainText('Fraudehelpdesk');
-  expect(await clockS(p)).toBe(main - 5 + 15); // all signs found: +15 s
-  await p.clock.runFor(8000); expect(await clockS(p)).toBe(main + 10); // the clock stays still while the pair reads
+  expect(await clockS(p)).toBe(main); // all signs found: back at the start time
+  await p.clock.runFor(8000); expect(await clockS(p)).toBe(main); // the clock stays still while the pair reads
   await p.locator('#bossmailnext').click();
   await expect(p.locator('#bosscombo')).toContainText('×2');
-  await p.clock.runFor(3000); expect(await clockS(p)).toBeLessThanOrEqual(main + 8); // and runs again
+  const it5 = await itemOf(p, L); expect(it5.type).toBe('ptf'); // the true-or-false items on the mail come right after it
+  await p.clock.runFor(3000); expect(await clockS(p)).toBeLessThanOrEqual(main - 2); // and runs again
+});
+
+test('MOET 4: blind tapping never beats the boss. Always Waar, the first options, the first box, the mail at once: half the true-or-false items are false, no win below 12 helped, rank Stagiair', async ({ page, context }) => {
+  let t0 = null;
+  for (const [seed, mode] of [[1, 1], [7, 1], [3, 0]]) {
+    const { t, p, L } = await toBoss(page, context, { t: t0, clock: true, seed }); t0 = t;
+    await expect(p.locator('.bx-rules')).toContainText('Gokken loont dus niet');
+    await p.locator('#bossgo').click(); await p.clock.pauseAt(await pnow(p) + 1000); const tfs = []; // time moves only by 2.5 s per item
+    for (let i = 0; i < 60; i++) {
+      const k = await kind(p); if (k === 'end' || k === 'none') break;
+      await p.clock.fastForward(2500); if ((await kind(p)) !== k) continue;
+      if (k === 'tf') { const it = await itemOf(p, L); if (it.type === 'tf') tfs.push(it.answer); await p.locator(`[data-act="boss-tf"][data-v="${mode}"]`).click(); }
+      else if (k === 'tap') { const n = Number((await p.locator('.bx-tapn').textContent()).match(/\d+/)[0]); const b = p.locator('[data-act="boss-tog"]'); for (let j = 0; j < n; j++) await b.nth(j).click(); await p.locator('#bossok').click(); }
+      else if (k === 'sort') { const names = await p.$$eval('input[data-bsort]', els => [...new Set(els.map(e => e.name))]); for (const nm of names) await p.locator(`input[name="${nm}"]`).first().check(); await p.locator('#bossok').click(); }
+      else if (k === 'mail') await p.locator('#bossmaildone').click();
+      else if (k === 'mail-review') await p.locator('#bossmailnext').click();
+    }
+    expect(await kind(p)).toBe('end');
+    const S = await p.evaluate(() => window.E18_BOSS_SCORE);
+    expect(S.beaten, 'seed ' + seed).toBe(false); expect(S.bonus).toBe(0);
+    expect(S.rank, 'seed ' + seed + ' score ' + S.score).toBe('Stagiair');
+    await expect(p.locator('#bossh')).not.toHaveText('Eindbaas verslagen!');
+    if (tfs.length === L.boss.order.filter(x => x === 'tf').length) expect(tfs.filter(Boolean).length).toBe(tfs.length / 2); // balanceTf
+    await p.clock.resume(); await p.close(); // the clock belongs to the context: let it run again for the next pair
+  }
+});
+
+test('MOET 4: a pair that gets 12 of the 16 right beats the boss; 11 is "De rij is klaar", without the time bonus', async ({ page, context }) => {
+  let t0 = null;
+  for (const [wrongs, beaten] of [[4, true], [5, false]]) {
+    const { t, p, L } = await toBoss(page, context, { t: t0, clock: true }); t0 = t;
+    await p.locator('#bossgo').click(); let w = 0;
+    for (let i = 0; i < 40; i++) {
+      const k = await kind(p); if (k === 'end') break;
+      if (k === 'mail') { for (const id of L.boss.mail.parts.filter(x => x[3]).map(x => x[0])) await p.locator(`[data-act="boss-part"][data-v="${id}"]`).click(); continue; }
+      if (k === 'mail-review') { await p.locator('#bossmailnext').click(); continue; }
+      const bad = w < wrongs; if (bad) w++; await answer(p, L, !bad); // the first answers wrong, so the clock has room for the rest
+    }
+    const S = await p.evaluate(() => window.E18_BOSS_SCORE);
+    expect(S.helped).toBe(16 - wrongs); expect(S.beaten).toBe(beaten);
+    await expect(p.locator('#bossh')).toHaveText(beaten ? 'Eindbaas verslagen!' : 'De rij is klaar.');
+    if (!beaten) { expect(S.bonus).toBe(0); await expect(p.locator('.bx-end .lead')).toContainText('Verslaan lukt vanaf 12'); }
+    await p.close();
+  }
 });
 
 test('pause stops the clock and hides the item; the boss ends at 0:00 with "De tijd is op!", the record stays on this device', async ({ page, context }) => {
@@ -179,7 +238,7 @@ test('pause stops the clock and hides the item; the boss ends at 0:00 with "De t
   // a second play: a better score becomes the record on this device
   await p.locator('#bossagain').click(); await p.clock.resume();
   for (let i = 0; i < 3; i++) await answer(p, L, true);
-  await p.clock.pauseAt(await pnow(p) + 100); await p.clock.runFor(61000); // the mail runs out without a tap: the signs show, the clock waits
+  await p.clock.pauseAt(await pnow(p) + 1000); await p.clock.runFor(61000); // the mail runs out without a tap: the signs show, the clock waits
   expect(await kind(p)).toBe('mail-review');
   await expect(p.locator('.bx-signs li.missed')).toHaveCount(5);
   await p.locator('#bossmailnext').click(); await p.clock.runFor(200000);
@@ -190,30 +249,122 @@ test('pause stops the clock and hides the item; the boss ends at 0:00 with "De t
   expect(rec.best).toBe(40); // 10 + 10 + 20: the third right in a row counts double
 });
 
-test('the class time: less than 30 s left skips the boss with a friendly line; with little time it starts shorter and at once, with a banner; it stops at 24:00', async ({ page, context }) => {
-  // skip: the end check ends 20 s before 24:00
-  let { t, p, L } = await toBoss(page, context, { clock: true, at: 'check-end' });
-  await p.clock.fastForward((24 * 60 - 20) * 1000);
+// MOET 1 (review 19 Dec 2026): the start time is fixed when the cabinet opens; after the class timer the boss runs on by the time the pair spent on
+// the end check (at most 3 minutes), and the first play always gets its whole start time. So a calm end check costs no boss time.
+async function toLockAt(page, context, t, sec, seed = 1) { // a pair at the lock, with the escape clock (from the prologue) at `sec` seconds
+  const { p, L } = await toBoss(page, context, { t, clock: true, at: 'pro', seed });
+  const esc0 = await pnow(p); await playLesson(p, L, { stopAt: 'lock' });
+  await p.clock.fastForward(Math.max(0, esc0 + sec * 1000 - await pnow(p)));
+  return { p, L, esc0 };
+}
+test('MOET 1: the start time is fixed at the open cabinet; after the end check the boss has the class time that was left at the cabinet, however long the end check took (kast at 20:30: end check 150 s or 30 s, both 210 s of boss)', async ({ page, context }) => {
+  const t = await teacherStart(page, 'route-18'); const windows = [];
+  for (const echk of [150, 30]) {
+    const { p, L, esc0 } = await toLockAt(page, context, t, 20 * 60 + 30);
+    await playLesson(p, L, { stopAt: 'open' });
+    const kast = (await pnow(p) - esc0) / 1000;
+    const R = await p.evaluate(() => window.E18_ROUTE_SCORE), want = Math.min(120, Math.round(60 + 5 * R.pts));
+    await expect(p.locator('#bossopen')).toHaveText(`Jullie eindbaastijd staat vast: ${want} seconden. Eerst de eindcheck. Neem de tijd: dat kost geen eindbaastijd.`);
+    await expect(p.locator('#bossopen')).not.toContainText(/snel|haast/i);
+    await playLesson(p, L, { stopAt: 'check-end' });
+    await expect(p.locator('#app')).not.toContainText(/eindbaas/i); // the end check screen itself: no clock, no boss line (as v1.1)
+    await p.clock.fastForward(echk * 1000);
+    await playLesson(p, L, { stopAt: 'boss' });
+    const fin = (await pnow(p) - esc0) / 1000;
+    expect(await kind(p)).toBe('intro');
+    await expect(p.locator('.bx-big')).toContainText(String(want));
+    await expect(p.locator('.bx-intro')).not.toContainText('De kast ging open toen de klastimer bijna op was');
+    await p.locator('#bossgo').click(); await p.clock.pauseAt(await pnow(p) + 1000); // from here time moves only with runFor
+    expect(await clockS(p)).toBeGreaterThanOrEqual(want - 1);
+    for (let i = 0; i < 40; i++) { // right answers, 20 s apart, so the boss clock never runs out: only the end of the window ends it
+      const k = await kind(p); if (k === 'end') break;
+      if (k === 'mail-review') { await p.locator('#bossmailnext').click(); continue; }
+      await p.clock.runFor(20000); if ((await kind(p)) === 'end') break;
+      if (k === 'mail') { for (const id of L.boss.mail.parts.filter(x => x[3]).map(x => x[0])) await p.locator(`[data-act="boss-part"][data-v="${id}"]`).click(); continue; }
+      await answer(p, L, true);
+    }
+    expect(await kind(p)).toBe('end');
+    expect((await p.evaluate(() => window.E18_BOSS_SCORE)).reason).toBe('class');
+    const end = (await pnow(p) - esc0) / 1000; windows.push(end - fin);
+    expect(end - fin).toBeGreaterThanOrEqual(24 * 60 - kast - 2); expect(end - fin).toBeLessThanOrEqual(24 * 60 - kast + 22); // the class time left at the cabinet
+    expect(end).toBeLessThanOrEqual(27 * 60 + 22); // never more than 3 minutes of uitloop here
+    await expect(p.locator('#bossh')).toHaveText('Tijd voor de nabespreking.');
+    await expect(p.locator('#bossagain')).toHaveCount(0); // no replay after the end of the window
+    await p.clock.resume(); await p.close();
+  }
+  expect(Math.abs(windows[0] - windows[1])).toBeLessThanOrEqual(21); // hurrying through the end check buys no boss time
+});
+
+
+test('MOET 1: the cabinet opens late (23:00) and the end check takes 190 s: the boss still gets its 60 s, at once with a banner; with less than 30 s at the cabinet it is skipped, and the cabinet says so', async ({ page, context }) => {
+  const t = await teacherStart(page, 'route-18');
+  let { p, L, esc0 } = await toLockAt(page, context, t, 23 * 60);
+  await playLesson(p, L, { stopAt: 'open' });
+  await expect(p.locator('#bossopen')).toHaveText(/^Jullie eindbaastijd staat vast: (59|60) seconden\. Eerst de eindcheck\. Neem de tijd: dat kost geen eindbaastijd\.$/); // the class time left at the cabinet
+  const fix = Number((await p.locator('#bossopen').textContent()).match(/(\d+) seconden/)[1]);
+  await playLesson(p, L, { stopAt: 'check-end' }); await p.clock.fastForward(190000);
+  await playLesson(p, L, { stopAt: 'boss' });
+  expect(await kind(p)).toBe('tf'); // little room left: no intro to read, the boss starts at once with a banner
+  await expect(p.locator('#bossbanner')).toContainText(`jullie hebben ${fix} seconden`);
+  await expect(p.locator('#bq')).toBeFocused();
+  await p.clock.runFor(50000); // past 27:00 (24:00 plus 180 s) the first play still runs: it gets its whole start time
+  expect((await pnow(p) - esc0) / 1000).toBeGreaterThan(27 * 60);
+  expect(await kind(p)).not.toBe('end');
+  await p.clock.runFor(25000);
+  expect(await kind(p)).toBe('end');
+  // skip: the cabinet opens 20 s before 24:00
+  ({ p, L } = await toLockAt(page, context, t, 24 * 60 - 20));
+  await playLesson(p, L, { stopAt: 'open' });
+  await expect(p.locator('#bossopen')).toHaveText('De klastimer is bijna op: de eindbaas slaan jullie over. Neem rustig de tijd voor de eindcheck.');
   await playLesson(p, L, { stopAt: 'boss' });
   expect(await kind(p)).toBe('skip');
   await expect(p.locator('[data-boss="skip"]')).toContainText('De eindbaas slaan we nu over');
   await expect(p.locator('#bossgo')).toHaveCount(0);
   await p.locator('#bossdone').click();
   await expect(p.locator('.esc-take')).toBeVisible();
-  // shorter: 75 s left, the start time of this route would be 100 s
-  ({ p, L } = await toBoss(page, context, { clock: true, at: 'check-end', t }));
-  await p.clock.fastForward((24 * 60 - 75) * 1000);
-  await playLesson(p, L, { stopAt: 'boss' });
-  expect(await kind(p)).toBe('tf'); // little class time: no intro to read, the boss starts at once with a banner
-  await expect(p.locator('#bossbanner')).toContainText('De les is bijna om');
-  await expect(p.locator('#bq')).toBeFocused();
-  const start = Number((await p.locator('#bossbanner').textContent()).match(/(\d+) seconden/)[1]);
-  expect(start).toBeGreaterThanOrEqual(30); expect(start).toBeLessThanOrEqual(75);
-  for (let i = 0; i < 3; i++) await answer(p, L, true); // the clock grows past the class time (+45 s; the 4th item is the mail)
-  await p.clock.runFor(80000);
+});
+
+// MOET 3 (review 19 Dec 2026): a reload during the boss comes back to the boss, never to the start screen; no second start event; the feedback
+// block is reachable after it.
+test('MOET 3: a reload on a boss question and on the fake mail comes back paused, with the clock as it is now; then the end screen and the feedback block; one start and one end event', async ({ page, context, mock }) => {
+  const { t, p, L } = await toBoss(page, context); // the real clock: a reload is told apart by its navigation type
+  page.on('dialog', d => d.accept()); p.on('dialog', d => d.accept()); // the page asks before leaving mid-boss, as mid-escape
+  await p.locator('#bossgo').click();
+  await answer(p, L, true); await answer(p, L, false);
+  const pts = await p.locator('#bosspts b').textContent(), q = norm(await p.locator('#bq').textContent()), c = await clockS(p);
+  await p.reload(); await p.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
+  expect(await kind(p)).toBe('pause');
+  await expect(p.locator('form[data-form="start"]')).toHaveCount(0);
+  await expect(p.locator('#bossresume')).toBeFocused();
+  await expect(p.locator('#bosspts b')).toHaveText(pts);
+  expect(await clockS(p)).toBeLessThanOrEqual(c); expect(await clockS(p)).toBeGreaterThanOrEqual(c - 5);
+  await p.locator('#bossresume').click();
+  expect(norm(await p.locator('#bq').textContent())).toBe(q); // the same item, the same order
+  await answer(p, L, true);
+  expect(await kind(p)).toBe('mail');
+  await p.locator('[data-act="boss-part"][data-v="from"]').click(); await p.locator('[data-act="boss-part"][data-v="subj"]').click();
+  await p.reload(); await p.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
+  expect(await kind(p)).toBe('pause');
+  await p.locator('#bossresume').click();
+  expect(await kind(p)).toBe('mail');
+  await expect(p.locator('[data-v="from"]')).toHaveClass(/sign/); await expect(p.locator('[data-v="subj"]')).toHaveClass(/nosign/);
+  await expect(p.locator('#bossmailn')).toContainText('1 van 5');
+  for (const id of L.boss.mail.parts.filter(x => x[3]).map(x => x[0]).slice(1)) await p.locator(`[data-act="boss-part"][data-v="${id}"]`).click();
+  await playBoss(p, L, { stay: true });
   expect(await kind(p)).toBe('end');
-  await expect(p.locator('#bossh')).toHaveText('De klastimer is op.');
-  await expect(p.locator('#bossagain')).toHaveCount(0); // no replay without class time
+  await p.reload(); await p.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
+  expect(await kind(p)).toBe('end'); // the boss end screen comes back too
+  await p.locator('#bossdone').click();
+  await expect(p.locator('[data-act="send-pfb"]')).toBeVisible();
+  await expect(p.locator('#bosswin')).toBeVisible();
+  await p.reload(); await p.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
+  await expect(p.locator('form[data-form="start"]')).toBeVisible(); // after the end screen the record is gone, as without the boss
+  await waitQueueEmpty(p).catch(() => {});
+  const ev = mock.backend.events().filter(e => e.cls === t.code);
+  expect(ev.filter(e => e.type === 'start')).toHaveLength(1); expect(ev.filter(e => e.type === 'end')).toHaveLength(1);
+  // a new tab on the same device does not pick up the boss of another pair
+  const q2 = await context.newPage(); await q2.goto(t.link); await q2.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
+  await expect(q2.locator('form[data-form="start"]')).toBeVisible();
 });
 
 test.describe('storage blocked', () => {
@@ -234,17 +385,17 @@ test('keyboard only: true or false, tap, sort and the mail with Tab, Space and E
   await p.locator('#bossgo').focus(); await p.keyboard.press('Enter');
   await expect(p.locator('#bq')).toBeFocused();
   const tab = async (sel, n = 30) => { for (let i = 0; i < n; i++) { await p.keyboard.press('Tab'); if (await p.evaluate(s => document.activeElement && document.activeElement.matches(s), sel)) return; } throw new Error('not reached by Tab: ' + sel); };
-  let it = await itemOf(p, L);
-  await tab(`[data-act="boss-tf"][data-v="${it.answer ? 1 : 0}"]`); await p.keyboard.press('Enter');
-  await expect(p.locator('#bq')).toBeFocused();
-  it = await itemOf(p, L); await tab(`[data-act="boss-tf"][data-v="${it.answer ? 1 : 0}"]`); await p.keyboard.press('Space');
-  it = await itemOf(p, L); expect(it.type).toBe('tap');
-  for (const v of it.correct) { await tab(`[data-act="boss-tog"][data-v="${v}"]`); await p.keyboard.press('Space'); await expect(p.locator(`[data-act="boss-tog"][data-v="${v}"]`)).toHaveAttribute('aria-pressed', 'true'); }
-  await tab('#bossok'); await p.keyboard.press('Enter');
+  const tf = async key => { const it = await itemOf(p, L); expect(['tf', 'ptf']).toContain(it.type); await tab(`[data-act="boss-tf"][data-v="${it.answer ? 1 : 0}"]`); await p.keyboard.press(key); await expect(p.locator('#bq, #mailh')).toBeFocused(); };
+  await tf('Enter'); await tf('Space'); await tf('Enter');
   expect(await kind(p)).toBe('mail');
   for (const id of L.boss.mail.parts.filter(x => x[3]).map(x => x[0])) { await tab(`[data-act="boss-part"][data-v="${id}"]`); await p.keyboard.press('Enter'); }
   await expect(p.locator('#mailh')).toBeFocused();
   await tab('#bossmailnext'); await p.keyboard.press('Enter');
+  await tf('Enter'); await tf('Enter'); // ptf, tf
+  let it = await itemOf(p, L); expect(it.type).toBe('tap');
+  for (const v of it.correct) { await tab(`[data-act="boss-tog"][data-v="${v}"]`); await p.keyboard.press('Space'); await expect(p.locator(`[data-act="boss-tog"][data-v="${v}"]`)).toHaveAttribute('aria-pressed', 'true'); }
+  await tab('#bossok'); await p.keyboard.press('Enter');
+  await tf('Enter');
   it = await itemOf(p, L); expect(it.type).toBe('sort');
   for (const [id] of it.rows) { await tab(`input[data-bsort="${id}"]`); const want = it.buckets.findIndex(b => b[0] === it.correct[id]); for (let k = 0; k < want; k++) await p.keyboard.press('ArrowRight'); await p.keyboard.press('Space'); }
   await tab('#bossok'); await p.keyboard.press('Enter');
@@ -256,6 +407,17 @@ test('keyboard only: true or false, tap, sort and the mail with Tab, Space and E
   await p.keyboard.press('Enter'); await expect(p.locator('#bq')).toBeFocused();
 });
 
+// Answer right until the given kind of item is on screen (the mail: all signs, then on).
+async function until(p, L, want) {
+  for (let i = 0; i < 20; i++) {
+    const k = await kind(p); if (k === want) return;
+    if (k === 'mail') { for (const id of L.boss.mail.parts.filter(x => x[3]).map(x => x[0])) await p.locator(`[data-act="boss-part"][data-v="${id}"]`).click(); continue; }
+    if (k === 'mail-review') { await p.locator('#bossmailnext').click(); continue; }
+    await answer(p, L, true);
+  }
+  throw new Error('not reached: ' + want);
+}
+
 test.describe('axe on the boss screens', () => {
   test.use({ bypassCSP: true }); // only so axe can be injected, as in a11y.spec.mjs
   for (const scheme of ['light', 'dark']) {
@@ -263,20 +425,30 @@ test.describe('axe on the boss screens', () => {
       const { p, L } = await toBoss(page, context, { scheme, at: 'open' });
       const check = async name => { await p.waitForTimeout(100); await p.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null)))); expect(await axe(p), name).toEqual([]); }; // every animation settled (the open cabinet scene runs 3.5 s)
       await p.evaluate(() => { const x = document.getElementById('opennext'); if (x) x.hidden = false; });
-      await expect(p.locator('#bossopen')).toContainText('de eindbaas, met'); await check('open cabinet with the boss line');
+      await expect(p.locator('#bossopen')).toContainText('Jullie eindbaastijd staat vast'); await check('open cabinet with the boss line');
       await playLesson(p, L, { stopAt: 'boss' }); await check('intro');
       await p.locator('#bossgo').click(); await check('true or false');
       await answer(p, L, false); await check('after a wrong answer');
-      await answer(p, L, true); await check('tap');
-      await answer(p, L, true); await check('mail');
+      await until(p, L, 'mail'); await check('mail');
       await p.locator('[data-act="boss-part"][data-v="subj"]').click(); await p.locator('[data-act="boss-part"][data-v="from"]').click(); await check('mail with taps');
       await p.locator('#bossmaildone').click(); await check('mail review');
-      await p.locator('#bossmailnext').click(); await check('sort');
+      await p.locator('#bossmailnext').click(); await until(p, L, 'tap'); await check('tap');
+      await until(p, L, 'sort'); await check('sort');
       await p.locator('#bosspause').click(); await check('pause'); await p.locator('#bossresume').click();
       await playBoss(p, L, { stay: true }); await check('end');
       await p.locator('#bossdone').click(); await check('end screen with the boss card');
     });
   }
+  test('axe during the stamp and the clock chip (650 ms, ZOU 8): their text keeps full contrast, they never fade', async ({ page, context }) => {
+    const { p, L } = await toBoss(page, context, { clock: true });
+    await p.locator('#bossgo').click();
+    for (const right of [false, true, false]) {
+      await answer(p, L, right); await p.clock.runFor(300); // half way through the 650 ms
+      const vis = await p.evaluate(() => [...document.querySelectorAll('.bx-stamp, .bx-tchip')].map(e => ({ o: getComputedStyle(e).opacity, a: getComputedStyle(e).animationName })));
+      expect(vis.length).toBeGreaterThan(0); for (const v of vis) expect(v.o).toBe('1');
+      const bad = (await axe(p)).filter(v => v.id === 'color-contrast'); expect(bad, 'during the stamp').toEqual([]);
+    }
+  });
 });
 
 test('360 px wide and 200 % zoom: no sideways scroll on any boss screen; buttons at least 44 px high', async ({ page, context }) => {
@@ -288,45 +460,51 @@ test('360 px wide and 200 % zoom: no sideways scroll on any boss screen; buttons
       expect(small, name).toEqual([]); };
     await wide('intro');
     await p.locator('#bossgo').click(); await wide('true or false');
-    await answer(p, L, true); await answer(p, L, true); await wide('tap');
-    await answer(p, L, true); await wide('mail');
+    await until(p, L, 'mail'); await wide('mail');
     for (const id of L.boss.mail.parts.map(x => x[0])) if (await p.locator(`[data-act="boss-part"][data-v="${id}"][aria-disabled="true"]`).count() === 0 && (await kind(p)) === 'mail') await p.locator(`[data-act="boss-part"][data-v="${id}"]`).click();
     await wide('mail review');
-    await p.locator('#bossmailnext').click(); await wide('sort');
+    await p.locator('#bossmailnext').click(); await until(p, L, 'tap'); await wide('tap');
+    await until(p, L, 'sort'); await wide('sort');
     await playBoss(p, L, { stay: true }); await wide('end');
     await p.close();
   }
 });
 
-test('reduced motion: the stamp and the clock chip only fade, the score does not count up, no burst', async ({ page, context }) => {
+test('reduced motion: the stamp and the clock chip stand still (no fade, no move), the score does not count up, no burst', async ({ page, context }) => {
   const { p, L } = await toBoss(page, context, { motion: 'reduce' });
   await p.locator('#bossgo').click();
-  await answer(p, L, true);
+  await answer(p, L, false); // -15 s: a stamp and a clock chip
   const st = await p.evaluate(() => [...document.querySelectorAll('.bx-stamp, .bx-tchip')].map(e => getComputedStyle(e).animationName));
-  expect(st.length).toBeGreaterThan(0);
-  for (const a of st) expect(a).toBe('bxcalm');
+  expect(st.length).toBe(2);
+  for (const a of st) expect(a).toBe('none');
   await playBoss(p, L, { stay: true });
   const S = await p.evaluate(() => window.E18_BOSS_SCORE);
   await expect(p.locator('#bossfinal')).toHaveText(String(S.score)); // at once, no count-up
   expect(await p.locator('.bx-rec .v12-burst').count()).toBe(0);
 });
 
-test('teacher: the plan names the eindbaas and stays 45 minutes; the board says eindbaas; the A4 names it and the class record without names', async ({ page }) => {
+test('teacher: the plan names the eindbaas, its uitloop and stays 45 minutes; the board has no rush to the end check; the A4 names it and the class record without names', async ({ page }) => {
   const L = SRC();
   const plan = L.teacher.plan;
   expect(Math.max(...plan.map(s => s.to || s.at || 0))).toBe(45);
   expect(plan.find(s => s.title === 'Escape').text).toMatch(/eindbaas/);
-  expect(plan.find(s => s.title === 'Stop').text).toMatch(/eindbaas stopt vanzelf/);
+  expect(plan.find(s => s.title === 'Escape').text).toMatch(/staat vast bij de open kast, dus de eindcheck mag rustig/);
+  expect(plan.find(s => s.title === 'Stop').text).toMatch(/eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00/);
+  expect(plan.find(s => s.title === 'Eindcheck').text).toMatch(/blijft de les 45 minuten/);
+  expect(plan.find(s => s.title === 'Nabespreken').from).toBe(33);
   expect(L.teacher.timers).toEqual([24]);
   expect(L.prologue.blocks.map(b => b[0])).toContain('Eindbaas');
   const t = await teacherStart(page, 'route-18');
   await expect(page.locator('#app')).toContainText('eindbaas');
   await page.locator('#tproj').click();
-  await expect(page.locator('#app')).toContainText('Archiefkast, eindcheck, eindbaas, daarna Snel klaar?');
+  await expect(page.locator('.p-after')).toContainText('Archiefkast open');
+  await expect(page.locator('.p-view')).not.toContainText(/eindcheck, eindbaas|eindbaas: klaar/i);
   const a4 = execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', path.join(REPO, 'pilotpakket', 'route-18-spelleiderskaart.pdf'), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
   expect(a4).toMatch(/[Ee]indbaas/);
   expect(a4).toMatch(/klasrecord/i);
   expect(a4).toContain('45 minuten');
+  expect(a4).toMatch(/Neem de tijd, je eindbaastijd staat vast/); expect(a4).toMatch(/Rustig de eindcheck/);
+  expect(a4).toMatch(/3 minuten na 00:00/);
   expect(a4).not.toContain('4379');
   void t;
 });

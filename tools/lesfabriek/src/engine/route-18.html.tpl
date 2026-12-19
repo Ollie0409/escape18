@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-21nyLg7c/8tq1ez/qzS1KGfvzw0B7y7gwC4jYXfKm+0=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-rFJzGaYtZUTVGclPzJEDfQsNZRWeZhO2230VKVrvyzk=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -869,7 +869,8 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .paper .v12-ptab{width:100%;border-collapse:collapse}.paper .v12-ptab th,.paper .v12-ptab td{border:1px solid #999;padding:3px 6px;text-align:left}.paper .v12-ptab td.c{text-align:center;width:5.5em}
 .paper .v12-plines{margin:4px 0;padding-left:1.6em}.paper .v12-plines li{margin:2px 0}
 /* Route 18 v1.2 eindbaas "Het spreekuur" (19 Dec 2026, pilotafwijking 4 A13), only with the lesson field boss. Chrome 90: no has-selector, no
-   container queries. Only transform and opacity move, 200 to 600 ms, and nothing waits for them; with reduced motion a short fade. */
+   container queries. Only transform and opacity move, 200 to 600 ms, and nothing waits for them; with reduced motion a short fade (the stamp and
+   the clock chip stand still). */
 .bx-intro,.bx-end{max-width:780px}.bx-intro h1,.bx-end h1{margin:0;font:800 clamp(28px,4vw,40px)/1.1 var(--display);font-stretch:112%}
 .bx-intro p,.bx-end p{margin:0}.bx-goal{font-weight:700}.bx-rules{margin:0;padding-left:1.2em}.bx-rules li{margin:4px 0}
 .bx-startbox{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--sunk)}.bx-big{font:800 30px/1.1 var(--display)}.bx-big small{font:600 16px/1 var(--body)}
@@ -885,7 +886,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .bx-hud .bx-bar{height:16px;background:#ffffff33}.bx-hud .bx-bar i{background:var(--sun)}
 .bx-time.low .bx-bar i{background:#f08a3c}.bx-time.crit .bx-bar i{background:#f08a90}.bx-time.wait .bx-bar i{opacity:.45}
 .bx-tchip{position:absolute;right:6px;top:-10px;padding:2px 8px;border-radius:8px;background:var(--panel);color:var(--ink);font:800 15px/1.2 var(--body);pointer-events:none;animation:bxup .6s ease-out both}
-@keyframes bxup{from{opacity:0;transform:translateY(8px)}25%{opacity:1}75%{opacity:1}to{opacity:0;transform:translateY(-14px)}}
+@keyframes bxup{from{transform:translateY(8px) scale(.6)}25%{transform:translateY(0) scale(1)}75%{transform:translateY(-4px) scale(1)}to{transform:translateY(-14px) scale(.4)}}
 .bx-stage{position:relative}.bx-stage h2{margin:0;font:700 clamp(21px,2.4vw,26px)/1.3 var(--body)}.bx-type{margin:0;font:600 13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
 .bx-tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bx-tf .btn{min-height:60px;font-size:20px;border-radius:14px}
 .bx-chips{display:flex;flex-wrap:wrap;gap:10px}.bx-chipb{min-height:52px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:600 18px/1.2 var(--body);cursor:pointer}
@@ -893,15 +894,17 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .bx-chipb:focus-visible,.bx-part:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.bx-tapn{margin:0;font-weight:600;color:var(--muted)}
 .bx-stamp{position:absolute;left:50%;top:42%;z-index:2;padding:8px 16px;border-radius:12px;font:800 24px/1 var(--display);white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);animation:bxstamp .6s ease-out both}
 .bx-stamp.ok{background:var(--ok);color:var(--bg)}.bx-stamp.no{background:var(--sunk);color:var(--ink);border:2px solid var(--line);transform:translate(-50%,-50%)}
-@keyframes bxstamp{0%{opacity:0;transform:translate(-50%,-50%) scale(1.35) rotate(-7deg)}22%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}72%{opacity:1}to{opacity:0;transform:translate(-50%,-62%) scale(1) rotate(-3deg)}}
-.bx-stamp.no{animation-name:bxcalm}@keyframes bxcalm{0%{opacity:0}20%{opacity:1}75%{opacity:1}to{opacity:0}}
+@keyframes bxstamp{0%{transform:translate(-50%,-50%) scale(1.35) rotate(-7deg)}22%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}78%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}to{transform:translate(-50%,-62%) scale(.3) rotate(-3deg)}}
+.bx-stamp.no{animation-name:bxno}@keyframes bxno{0%{transform:translate(-50%,-50%) scale(.85)}20%{transform:translate(-50%,-50%) scale(1)}80%{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(.3)}}
+/* Stamp and clock chip (ZOU 8, review 19 Dec 2026): they only scale and move, never fade, so their text keeps its full contrast (above 4.5:1) for
+   all 650 ms they are in view; with reduced motion they stand still and go. */
 .bx-prev{margin:0;padding:8px 12px;border-radius:10px;background:var(--warn-soft);color:var(--ink)}.bx-prev b{margin-right:4px}
 .bx-sort .v12-item legend{font-weight:600}
 .bx-mail{border:2px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
 .bx-oef{margin:0;padding:7px 12px;background:var(--warn-soft);color:var(--ink);font-weight:700;border-bottom:2px dashed var(--warn)}
 .bx-mhead{display:grid;gap:2px;padding:8px 12px;border-bottom:1.5px solid var(--line)}.bx-mhead p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:0}.bx-mhead .k{min-width:5.6em;color:var(--muted);font-weight:600}
 .bx-mbody{display:grid;gap:4px;padding:10px 12px}.bx-mbody p{margin:0}
-.bx-part{display:inline-block;max-width:100%;min-height:44px;padding:6px 8px;border:2px dashed var(--line);border-radius:9px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.bx-part{display:inline-block;max-width:100%;min-height:48px;padding:6px 8px;border:2px dashed var(--line);border-radius:9px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .bx-part:hover{border-color:var(--teal)}.bx-part.sign{border:2px solid var(--ok);background:var(--ok-soft)}.bx-part.nosign{border:2px solid var(--line);background:var(--sunk)}.bx-part.missed{border:2px solid var(--stop);background:var(--stop-soft)}
 .bx-part[aria-disabled="true"]{cursor:default}.bx-why{display:block;margin-top:3px;font:700 14.5px/1.3 var(--body)}.bx-part.sign .bx-why{color:var(--ok)}.bx-part.missed .bx-why{color:var(--stop)}
 .bx-part.found{animation:r18pop .35s ease-out}
@@ -922,7 +925,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 :root[data-theme="dark"] .bx-hud{background:var(--panel);color:var(--ink);border:2px solid var(--line)}:root[data-theme="dark"] .bx-hud .bx-bar{background:var(--line)}
 @media (max-width:640px){.bx-hud{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "s p" "c c";padding:10px 12px}.bx-final{font-size:44px}}
 @media (max-width:420px){.bx-tf{grid-template-columns:1fr}.bx-mhead .k{min-width:0}}
-@media (prefers-reduced-motion:reduce){.bx-stamp,.bx-stamp.no,.bx-tchip{animation:bxcalm .5s both!important}.bx-combo.pop,.bx-part.found{animation:none}.bx-rec .v12-burst{display:none}.bx-bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.bx-stamp,.bx-stamp.no,.bx-tchip{animation:none!important}.bx-combo.pop,.bx-part.found{animation:none}.bx-rec .v12-burst{display:none}.bx-bar i{transition:none}}
 </style>
 <script src="../config.js"></script>
 </head>
@@ -1699,6 +1702,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const fmtPts = x => { const w = Math.floor(x + 1e-9), h = x - w > .25; return h ? (w ? w + '½' : '½') : String(w); };
   const srPts = x => { const w = Math.floor(x + 1e-9), h = x - w > .25; return h ? (w ? w + ' en een halve' : 'een halve') : String(w); };
   const v12Gold = () => Math.ceil((RAW.accuracy.gold || 0.75) * nStd() - 1e-9), v12Silver = () => Math.ceil((RAW.accuracy.silver || 0.5) * nStd() - 1e-9);
+  const v12Bonus = r => !!r && (r.done || 0) > (r.std || 0), v12GoldAll = r => Math.ceil((RAW.accuracy.gold || 0.75) * (nStd() + (r.done || 0) - (r.std || 0)) - 1e-9);
   const V12S = {
     roomOf: (i, n) => `Zaak ${i} van ${n}`, roomN: i => 'Zaak ' + i, roomItem: (i, x) => `Zaak ${i}: ${x}`, qOf: (i, n) => `Puzzel ${i} van ${n}`,
     firstQ: 'Naar de eerste puzzel', nextQ: 'Volgende puzzel', toDigit: 'Zaak sluiten', allDone: 'Alle zaken gesloten', roomsList: 'De zaken',
@@ -1714,14 +1718,17 @@ window.E18_LESSON=@@E18_LESSON@@;
       `Fout? Je ziet hoeveel er goed was. Lees eerst ${s} seconden, dan probeer je het opnieuw. Je keuzes blijven staan. Vast? Tik op Toon wat nog niet klopt. Dat telt als hint.`, 'Liggen jullie voor op schema? Dan krijg je een bonuspuzzel. Die kan je rang alleen hoger maken.',
       'Elke zaak geeft een briefje met een cijfer en opent een slot. Met de vier cijfers open je de archiefkast.'].concat(RAW.boss ? [V12S.bxRuleStart] : []),
     accProjRules: s => ['Speel met z\'n tweeën op één scherm.', 'In één keer goed, zonder hint? Een ster. Tweede poging goed, zonder hulp? Een halve.', `Fout? Eerst ${s} seconden lezen.`, 'Voor op schema? Een bonuspuzzel.', 'Wissel bij elke zaak: wie las, klikt nu.'],
-    accOf: a => fmtPts(a), accStarsSub: () => `sterren · goud vanaf ${v12Gold()}`, accStarsSr: a => `Sterren: ${srPts(a)}. Goud vanaf ${v12Gold()} sterren.`,
+    // MOET 2: with a bonus puzzle made, both thresholds show
+    accOf: a => fmtPts(a), accStarsSub: r => v12Bonus(r) ? `sterren, ${fmtPts(v12BPts(r))} uit bonus · goud: ${v12Gold()} zonder bonus of ${v12GoldAll(r)} met` : `sterren · goud vanaf ${v12Gold()}`,
+    accStarsSr: (a, b, r) => v12Bonus(r) ? `Sterren: ${srPts(a)}, waarvan ${srPts(v12BPts(r))} uit bonuspuzzels. Goud vanaf ${v12Gold()} sterren zonder bonus, of ${v12GoldAll(r)} met bonus.` : `Sterren: ${srPts(a)}. Goud vanaf ${v12Gold()} sterren.`,
     accHintCost: 'Een hint kost de ster van deze puzzel.', accRead: () => 'Lees eerst de regels en het document.', accReadGo: 'Probeer het nu opnieuw.',
     accRankKicker: 'Escape 18 · kast open', accRankLine: (a, b) => `${fmtPts(a)} ${a === 1 ? 'ster' : 'sterren'} in ${b} puzzels`, accRankLineStop: (a, b) => `${fmtPts(a)} ${a === 1 ? 'ster' : 'sterren'} in ${b} gemaakte puzzels`,
-    accRankKey: (g, z) => `Goud vanaf ${g} sterren, zilver vanaf ${z}. Een bonuspuzzel kan de rang alleen hoger maken.`, accRankSay: (k, a, b) => `Jullie rang is ${k}, met ${srPts(a)} sterren in ${b} puzzels.`,
+    accRankKey: (g, z, r) => v12Bonus(r) ? `Goud vanaf ${g} sterren in de ${r.std} gewone puzzels, of ${Math.ceil((ACC.gold || 0.75) * r.done - 1e-9)} in alle ${r.done}. Zilver vanaf ${z}, of ${Math.ceil((ACC.silver || 0.5) * r.done - 1e-9)}. Jullie: ${fmtPts(v12Pts(r) - v12BPts(r))} in de gewone puzzels, ${fmtPts(v12Pts(r))} in alle.`
+      : `Goud vanaf ${g} sterren, zilver vanaf ${z}. Een bonuspuzzel kan de rang alleen hoger maken.`, accRankSay: (k, a, b) => `Jullie rang is ${k}, met ${srPts(a)} sterren in ${b} puzzels.`,
     accStuck: s => ['Wijs op de knop Hint bij de puzzel. Een hint kost de ster van die puzzel.', `Fout? Het tweetal ziet hoeveel er goed was, krijgt een tip en leest eerst ${s} seconden. Daarna probeert het opnieuw. De keuzes blijven staan. Toon waar het staat en Toon wat nog niet klopt tellen als hint: dan geen halve ster.`,
       'Sorteren: laat de lezer per regel hardop zeggen welk vak het wordt en waarom.', 'Fouten aantikken: het aantal fouten staat in de opdracht. Laat het tweetal elke regel naast de regels of het document leggen.',
       'Weer fout? Dan leest het tweetal eerst de plek waar het staat. Na 8 seconden kan het het goede antwoord zien, met uitleg.', 'Zet de antwoorden niet op het bord. Ze staan op uw geprinte antwoordblad.'],
-    accProjAfter: RAW.boss ? 'Archiefkast, eindcheck, eindbaas, daarna Snel klaar?' : 'Archiefkast, eindcheck, daarna Snel klaar?', accProjNote: () => 'Richttijd per zaak, gelijk aan de spelleiderskaart. Om 00:00 gaat elk tweetal via We stoppen naar de eindcheck. Met Esc gaat u terug naar het docentenscherm.',
+    accProjAfter: RAW.boss ? 'Archiefkast open' : 'Archiefkast, eindcheck, daarna Snel klaar?', accProjNote: () => 'Richttijd per zaak, gelijk aan de spelleiderskaart. Om 00:00 gaat elk tweetal via We stoppen naar de eindcheck. Met Esc gaat u terug naar het docentenscherm.',
     v12Task: 'Jouw opdracht:', v12SortNeed: 'Kies eerst voor elke regel een vak.', v12Of: (a, n) => `${a} van ${n} goed.`, v12Spot: n => `Tik de ${n} fouten aan.`, v12SpotPaper: n => `Omcirkel de ${n} fouten.`,
     paperIntro: 'Werk met z\'n tweeën. Lees de documenten, kruis het antwoord aan en schrijf bij elke zaak het cijfer van het briefje op. Je docent heeft de antwoorden.',
     v12SpotN: (a, n) => `${a} aangetikt, er zijn ${n} fouten.`, v12SpotNeed: 'Tik eerst minstens één regel aan.',
@@ -1753,21 +1760,21 @@ window.E18_LESSON=@@E18_LESSON@@;
     // eindbaas (19 Dec 2026): only with the lesson field boss
     bxRuleStart: 'Kast open? Na de eindcheck wacht de eindbaas: snelle vragen tegen de klok. Elke ster geeft 5 seconden extra.',
     bxCalc: (base, per, p, total, max) => `${base} seconden, plus ${per} per ster. Jullie hebben ${fmtPts(p)} ${p === 1 ? 'ster' : 'sterren'}: ${total} seconden${total >= max ? ' (meer kan niet)' : ''}.`,
-    bxCapped: s => `De klastimer is bijna op. Jullie starten met ${s} seconden.`, bxShort: (s, a, b) => `De les is bijna om: jullie hebben ${s} seconden. Goed: ${a} seconden erbij. Fout: ${b} eraf. Snel!`, bxSkip: 'De klastimer is bijna op. De eindbaas slaan we nu over. Goed gedaan: de kast is open!',
-    bxRules: (a, b) => [`Goed: ${a} seconden erbij en punten. Meer goed op rij? Meer punten per vraag.`, `Fout: ${b} seconden eraf. Gokken loont dus niet.`, 'Onderweg komt een nepmail langs. Tik de tekens van nep aan.', 'Pauze nodig? Tik op Pauze. De klok staat dan stil.'],
+    bxCapped: s => `De kast ging open toen de klastimer bijna op was. Jullie starten met ${s} seconden.`, bxShort: (s, a, b, c) => `De les is bijna om: jullie hebben ${s} seconden. Goed: ${a} seconden erbij. Fout: ${b} eraf, bij waar of niet waar ${c}.`, bxSkip: 'De klastimer is bijna op. De eindbaas slaan we nu over. Goed gedaan: de kast is open!',
+    bxRules: (a, b, c, m, n) => [`Goed: ${a} seconden erbij en punten. De klok komt nooit boven jullie starttijd. Meer goed op rij? Meer punten per vraag.`, `Fout: ${b} seconden eraf, bij waar of niet waar ${c}. Gokken loont dus niet.`, 'Onderweg komt een nepmail langs. Tik de tekens van nep aan.', `Verslaan? Help minstens ${m} van de ${n} leerlingen voordat de tijd op is. Een hogere rang vraagt ook meer dan de helft goed.`, 'Pauze nodig? Tik op Pauze. De klok staat dan stil.'],
     bxStartH: 'Jullie starttijd', bxSec: 'seconden', bxRec: n => `Record op dit toestel: ${n} punten.`, bxNoRec: 'Nog geen record op dit toestel.', bxGo: 'Start de eindbaas', bxSkipBtn: 'Sla de eindbaas over', bxToEnd: 'Naar het eindscherm',
     bxHudL: 'Eindbaas: tijd, punten en reeks', bxQueue: (i, n) => `Leerling ${i} van ${n}`, bxPts: 'punten', bxCombo: (s, m) => `${s} op rij · ×${m}`, bxTimeSr: 'Tijd over:', bxWait: 'De klok wacht', bxPause: 'Pauze', bxResume: 'Verder', bxPaused: 'Pauze. De klok staat stil.',
     bxPausedNote: 'De vraag is weg tot jullie verder gaan.', bxTfK: 'Waar of niet waar?', bxTapK: 'Tik aan', bxSortK: 'Sorteer', bxMailK: 'Nepmail', bxTrue: 'Waar', bxFalse: 'Niet waar', bxTapN: n => `Tik er ${n} aan.`, bxOk: 'Klaar',
     bxNeedTap: 'Tik eerst iets aan.', bxNeedSort: 'Kies eerst voor elke regel een vak.', bxPrev: 'Vorige vraag:', bxMailTime: 'Klok van de mail', bxFound: (a, n) => `Gevonden: ${a} van ${n}.`, bxMailDone: 'Klaar met de mail',
-    bxSign: 'Teken van nep', bxNoSign: 'Geen teken van nep', bxFrom: 'Van:', bxSubj: 'Onderwerp:', bxDate: 'Datum:', bxReviewAll: n => `Alle ${n} gevonden! Er komen 15 seconden bij.`, bxReviewSome: (a, n) => `Jullie vonden ${a} van de ${n} tekens.`,
+    bxSign: 'Teken van nep', bxNoSign: 'Geen teken van nep', bxFrom: 'Van:', bxSubj: 'Onderwerp:', bxDate: 'Datum:', bxReviewAll: (n, s) => `Alle ${n} gevonden!` + (s ? ` Er komen ${s} seconden bij.` : ''), bxReviewSome: (a, n) => `Jullie vonden ${a} van de ${n} tekens.`,
     bxReviewLead: 'De klok staat stil. Lees de tekens, tik dan op Verder met de rij.', bxMissed: 'Deze zag je niet', bxSignsH: 'De tekens van nep', bxTodoH: 'Wat doe je?', bxNext: 'Verder met de rij',
-    bxEndH: k => k === 'beaten' ? 'Eindbaas verslagen!' : k === 'class' ? 'De klastimer is op.' : k === 'stop' ? 'Gestopt.' : 'De tijd is op!',
-    bxEndLead: (k, a, n) => k === 'beaten' ? `Jullie hielpen de hele rij: ${a} van de ${n} vragen goed.` : `Jullie hielpen ${a} van de ${n} leerlingen in de rij.`,
-    bxBonus: s => `Tijdbonus: ${s} seconden over, dus ${s} punten erbij.`, bxRankSr: 'Rang:', bxNextRank: (p, x) => `Nog ${p} punten tot ${x}.`, bxTopRank: 'Dit is de hoogste rang!',
+    bxEndH: k => k === 'beaten' ? 'Eindbaas verslagen!' : k === 'queue' ? 'De rij is klaar.' : k === 'class' ? 'Tijd voor de nabespreking.' : k === 'stop' ? 'Gestopt.' : 'De tijd is op!',
+    bxEndLead: (k, a, n, m) => k === 'beaten' ? `Jullie hielpen ${a} van de ${n} leerlingen in de rij. Genoeg om de eindbaas te verslaan!` : k === 'queue' ? `Jullie hielpen ${a} van de ${n} leerlingen. Verslaan lukt vanaf ${m}: lees elke vraag goed.` : `Jullie hielpen ${a} van de ${n} leerlingen in de rij.`,
+    bxBonus: s => `Tijdbonus: ${s} seconden over, dus ${s} punten erbij.`, bxRankSr: 'Rang:', bxNextRank: (p, x, acc) => p > 0 ? `Nog ${p} punten tot ${x}.` + (acc ? '' : ' En meer dan de helft goed.') : `Voor ${x}: meer dan de helft goed.`, bxTopRank: 'Dit is de hoogste rang!',
     bxStats: (a, b, c) => `Goed: ${a} · Fout: ${b} · Langste reeks: ${c}`, bxNewRec: 'Nieuw record op dit toestel!', bxLearn: n => `Dit kun je nog leren (${n})`, bxAgain: 'Nog een keer',
     bxAgainNote: 'Verbeter jullie record. De vragen komen in een andere volgorde.', bxWinH: 'Eindbaas: het spreekuur', bxWinLine: (p, k, rec) => `${p} punten · ${k} · record op dit toestel: ${rec}.`,
-    bxOpenLine: s => `Na de eindcheck: de eindbaas, met ${s} seconden.`, bxHud: s => `eindbaas ${s} s`, bxHudSr: s => `Starttijd van de eindbaas: ${s} seconden.`, bxBanner: (s, a, b) => `Eindbaas! De les is bijna om: jullie hebben ${s} seconden. Goed: ${a} seconden erbij. Fout: ${b} eraf.`, bxStop: 'Stoppen',
-    bxSayOk: (s, n, m) => `Goed. ${s} seconden erbij. ${n} op rij, punten keer ${m}.`, bxSayNo: (s, x) => `Niet goed. ${s} seconden eraf. ${x}`, bxSay30: 'Nog 30 seconden.', bxSay10: 'Nog 10 seconden.',
+    bxOpenLine: s => `Jullie eindbaastijd staat vast: ${s} seconden. Eerst de eindcheck. Neem de tijd: dat kost geen eindbaastijd.`, bxOpenSkip: 'De klastimer is bijna op: de eindbaas slaan jullie over. Neem rustig de tijd voor de eindcheck.', bxHud: s => `eindbaas ${s} s`, bxHudSr: s => `Starttijd van de eindbaas: ${s} seconden.`, bxBanner: (s, a, b, c) => `Eindbaas! De les is bijna om: jullie hebben ${s} seconden. Goed: ${a} seconden erbij. Fout: ${b} eraf, bij waar of niet waar ${c}.`, bxStop: 'Stoppen',
+    bxSayOk: (s, n, m) => `Goed. ${s ? s + ' seconden erbij.' : 'De klok staat op jullie starttijd.'} ${n} op rij, punten keer ${m}.`, bxSayNo: (s, x) => `Niet goed. ${s} seconden eraf. ${x}`, bxSay30: 'Nog 30 seconden.', bxSay10: 'Nog 10 seconden.',
     bxSayFound: (x, a, n) => `Gevonden: ${x} Nu ${a} van ${n}.`, bxSayNot: (x, s) => `Geen teken van nep. ${s} seconden eraf. ${x}`,
     bxPlay: (a, b, p, g, f, w) => `Eindbaas: starttijd ${a} s, gespeeld ${b} s, ${p} punten, goed ${g}, fout ${f}${w ? ', verslagen' : ''}.`
   };
@@ -2032,7 +2039,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const hideD = r.lockTries < 3; // E18-P1 (R5 1a): a tick per room, no digits in the bar until three wrong codes; the pair writes the digits down
     const slots = L.rooms.map((x, i) => `<li class="${r.digits[i] != null ? 'set' : ''}">${r.digits[i] != null ? (hideD ? `<span class="sr">${t('gotDigit')}</span><span aria-hidden="true">✓</span>` : esc(r.digits[i])) : `<span class="sr">${t('notYet')}</span>?`}</li>`).join('');
     const sv = V12 ? v12Pts(r) : r.first;
-    const stars = ACC ? `<p class="esc-stars" id="hudstars"><span aria-hidden="true"><b>${starTxt} <span class="r18-hn">${esc(t('accOf', sv, r.done))}</span></b><small>${esc(t('accStarsSub'))}</small>${BOSS ? `<small class="bx-hudline" id="hudboss">${esc(t('bxHud', bossBase(r)))}</small>` : ''}</span><span class="sr">${esc(t('accStarsSr', sv, r.done))}${BOSS ? ' ' + esc(t('bxHudSr', bossBase(r))) : ''}</span></p>` : '';
+    const stars = ACC ? `<p class="esc-stars" id="hudstars"><span aria-hidden="true"><b>${starTxt} <span class="r18-hn">${esc(t('accOf', sv, r.done))}</span></b><small>${esc(t('accStarsSub', r))}</small>${BOSS ? `<small class="bx-hudline" id="hudboss">${esc(t('bxHud', bossBase(r)))}</small>` : ''}</span><span class="sr">${esc(t('accStarsSr', sv, r.done, r))}${BOSS ? ' ' + esc(t('bxHudSr', bossBase(r))) : ''}</span></p>` : '';
     if (V12) { // the cabinet's four locks open one by one, a caption says how far; and a line with where the pair is and what comes next
       const k = r.digits.filter(x => x != null).length;
       const locks = L.rooms.map((x, i) => { const o = r.digits[i] != null; return `<li class="${o ? 'set' : ''}${o && S.view === 'clue' && i === r.ri && r.fx === 'note' ? ' just' : ''}"><span class="sr">${o ? t('v12Open') : t('v12Shut')}</span>${o ? LOCK_O : LOCK_C}</li>`; }).join('');
@@ -2077,7 +2084,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<section class="esc-rank r18-${rk}${anim ? ' anim' : ''}" id="rankcard" aria-labelledby="rankh"><p class="esc-rank-top"><span class="mark" aria-hidden="true">18</span>${esc(r.stopped ? 'Escape 18' : t('accRankKicker'))}</p>
       <h2 class="esc-rank-title" id="rankh">${esc(L.title)}</h2><div class="r18-award" aria-hidden="true"><i class="r18-rays"></i><div class="r18-medal">${medalSvg()}<b><i></i></b></div></div><p class="r18-rk" id="rankname"><span class="sr">${t('accRankH')}: </span>${esc(t('accRank')[rk])}</p>
       <p class="esc-rank-line" id="rankline"><span class="r18-cnt" aria-hidden="true"></span><span class="r18-n">${V12 ? fmtPts(pts) : r.first}</span>${esc(t(r.stopped ? 'accRankLineStop' : 'accRankLine', pts, r.done).slice(String(V12 ? fmtPts(pts) : r.first).length))}</p><p class="esc-rank-stars" aria-hidden="true">${stars}</p>
-      ${r.stopped ? '' : `<p class="esc-rank-key">${esc(t('accRankKey', rankMin(ACC.gold || 0.9), rankMin(ACC.silver || 0.75)))}</p>`}</section>`;
+      ${r.stopped ? '' : `<p class="esc-rank-key">${esc(t('accRankKey', rankMin(ACC.gold || 0.9), rankMin(ACC.silver || 0.75), r))}</p>`}</section>`;
   }
   const timeUpHtml = () => `<div class="esc-timeup" role="status" id="timeup"><p><b>${t('timeUp')}</b> ${t('timeUpText')}</p><button class="btn" data-act="we-stop">${t('weStop')}</button></div>`;
   // Always under the escape views: the teacher may stop the escape before the escape time is up.
@@ -2401,7 +2408,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (ACC) { const r = run(), rk = rankOf(r.first, r.done) || 'brons', play = !RM() && fxFor !== r.openAt && now() - (r.openAt || 0) < 600;
       const lock = play && /^\d{1,6}$/.test(code) ? `<div class="r18-lock" aria-hidden="true"><svg class="r18-shk" viewBox="0 0 200 240" fill="none"><path d="M56 122V76a44 44 0 0 1 88 0v46" stroke="#8e9ca2" stroke-width="21"/><path d="M50 118V76a50 50 0 0 1 50-50" stroke="#fff8" stroke-width="4"/></svg><div class="r18-dial">${('<i><b>' + [...'●◆▲■✦●◆▲■✦●◆▲■✦●★●'].join('\n') + '</b></i>').repeat(code.length)}</div></div>` : '';
       return `<header class="top">${brand()}</header><section class="esc-win esc-opened esc-accopen r18-open ${play ? 'play' : 'done'}" id="r18scene"><div class="r18-vault r18-${rk}"><i class="r18-glow"></i>
-        <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div><p class="lead">${t('accOpenLead')}</p>${bossOK(r) ? `<p class="bx-openline" id="bossopen">${esc(t('bxOpenLine', bossBase(r)))}</p>` : ''}
+        <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div><p class="lead">${t('accOpenLead')}</p>${bossOK(r) ? `<p class="bx-openline" id="bossopen">${esc(bossFix(r) < bossSec('minSec', 30) ? t('bxOpenSkip') : t('bxOpenLine', bossFix(r)))}</p>` : ''}
         <div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${t('pStopSkip')}</button></div><p class="sr" role="status" id="rankann"></p></div></section>`; }
     return `<header class="top">${brand()}</header><section class="esc-win esc-opened"><div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>
       <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><p class="lead">${t('openLead')}</p><div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext">${t('pStopSkip')}</button></div></section>`;
@@ -2494,23 +2501,27 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
 
   // ----- Route 18 v1.2 eindbaas "Het spreekuur" (Olivier, 19 Dec 2026; pilotafwijking 4, A13). Only with the lesson field `boss`. -----
-  // After the end check, for a pair that opened the cabinet (never after We stoppen): a queue of fast items against a clock, in four forms: true or
-  // false (tf; ptf only after the mail), tap all that apply (tap, the number is given), sort (sort) and the fake mail (mail, one per play).
-  // Start: baseSec + perStarSec x the points of the route (a half star counts half), at most maxStartSec, never past the pupil's class time
-  // (LIMIT_MIN minutes from the start of the escape): less than minSec left skips the boss with a friendly line, less than the start time starts it
-  // shorter, and it ends by itself at the class time; the end check is already done. Right: +rightSec and points x the streak (x2 from combo[0] in
-  // a row, x3 from combo[1]). Wrong: -wrongSec, the streak ends, the fix stays in view. The mail has its own clock (mailSec) while the main clock
-  // waits; every tap answers at once (a sign: points; no sign: -wrongSec on the main clock); all signs found: +rightSec. After the mail the clock
-  // stays still while the pair reads the signs. Queue done: the boss is beaten and every second left is a point. Pause stops the clock and hides the
-  // item. Nothing is logged: no event, no field. The best score stays on this device (localStorage, every access in try/catch). The result of the
-  // last play is in window.E18_BOSS_SCORE, for a later class mode. E18_BOSS_SEED (tests and play tests): a fixed order of the items.
+  // After the end check, for a pair that opened the cabinet: fast items against a clock: true or false (tf; ptf after the mail; as many true as
+  // false, balanceTf), tap (options shuffled), sort and the fake mail. Start time, fixed at the open cabinet (r.bossSec): baseSec + perStarSec x the
+  // route points, at most maxStartSec and the class time left then; under minSec: skipped. Review 19 Dec 2026, MOET 1: the deadline is the class
+  // time plus the end check time (at most graceSec), never before the start of the first play plus its start time (classEndAt, bossBegin), so a
+  // calm end check costs no boss time. Right: +rightSec up to the start time (capAtStart) and points x the streak (x2 from combo[0], x3 from
+  // combo[1]). Wrong: -wrongTfSec (tf) or -wrongSec; the fix stays. The mail: own clock (mailSec), the main clock waits; all signs: +rightSec.
+  // Queue done with beatMin helped: beaten, every second left a point; fewer: "De rij is klaar". Nothing is logged. Best score: localStorage
+  // (try/catch); last play: window.E18_BOSS_SCORE. E18_BOSS_SEED: a fixed order (tests).
   const BOSS = V12 && RAW.boss && Array.isArray(RAW.boss.items) && RAW.boss.mail ? RAW.boss : null;
   const BOSS_REC = 'e18-boss-best-' + RAW.slug;
   let BS = null;
   const bossOK = r => !!(BOSS && r && r.kastSec != null && !r.stopped);
   const bossBase = r => { const B = BOSS, p = r && r.score ? r.score.pts : v12Pts(r); return Math.min(B.maxStartSec || 120, Math.round((B.baseSec || 60) + (B.perStarSec || 5) * (p || 0))); };
-  const classLeft = () => S.run && S.run.t0 ? LIMIT_MIN * 60000 - (now() - S.run.t0) : LIMIT_MIN * 60000;
   const bossSec = (k, d) => (BOSS && Number(BOSS[k]) > 0 ? Number(BOSS[k]) : d);
+  const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), LIMIT_MIN * 60 - (r.kastSec || 0))); // the start time, fixed at the open cabinet
+  // MOET 1: the window after the end check is the class time left at the open cabinet (the uitloop is the end check time, at most graceSec)
+  const kastAt = r => r.openAt || (r.t0 + (r.kastSec || 0) * 1000);
+  const classEndAt = () => { const r = S.run; if (!r || !r.t0) return now() + LIMIT_MIN * 60000; const fin = (BS && BS.finAt) || now();
+    return r.t0 + LIMIT_MIN * 60000 + Math.min(Math.max(0, fin - kastAt(r)), bossSec('graceSec', 180) * 1000); };
+  const isTf = it => !!it && (it.type === 'tf' || it.type === 'ptf'), wrongOf = it => isTf(it) ? bossSec('wrongTfSec', 15) : bossSec('wrongSec', 5);
+  const beatMin = () => bossSec('beatMin', 12);
   function bossRecRead() { try { const x = JSON.parse(localStorage.getItem(BOSS_REC) || 'null'); return x && x.v === 1 && Number.isFinite(x.best) && x.best >= 0 && x.best < 100000 ? Math.round(x.best) : 0; } catch (e) { return 0; } }
   function bossRecWrite(n) { try { localStorage.setItem(BOSS_REC, JSON.stringify({ v: 1, best: n })); return true; } catch (e) { return false; } }
   function bossRng() {
@@ -2518,45 +2529,60 @@ window.E18_LESSON=@@E18_LESSON@@;
     return () => { a = (a + 0x6D2B79F5) >>> 0; let x = a; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
   }
   function bossSeq() { // every slot of `order` takes the next item of its type from a shuffled pool; the mail is one slot
-    const R = bossRng(), pools = {}; BOSS.items.forEach(x => { (pools[x.type] = pools[x.type] || []).push(x); });
-    Object.values(pools).forEach(p => { for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const k = p[i]; p[i] = p[j]; p[j] = k; } });
+    const R = bossRng(), pools = {}, mix = p => { for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const k = p[i]; p[i] = p[j]; p[j] = k; } return p; };
+    BOSS.items.forEach(x => { (pools[x.type] = pools[x.type] || []).push(x.type === 'tap' ? Object.assign({}, x, { options: x.options.slice() }) : x); });
+    Object.values(pools).forEach(mix); (pools.tap || []).forEach(x => mix(x.options));
+    if (BOSS.balanceTf && pools.tf) {
+      const n = (BOSS.order || []).filter(k => k === 'tf').length, yes = pools.tf.filter(x => x.answer), no = pools.tf.filter(x => !x.answer), a = R() < 0.5;
+      pools.tf = mix(yes.slice(0, a ? Math.ceil(n / 2) : Math.floor(n / 2)).concat(no.slice(0, a ? Math.floor(n / 2) : Math.ceil(n / 2)))); }
     return (BOSS.order || []).map(k => k === 'mail' ? Object.assign({ type: 'mail' }, BOSS.mail) : (pools[k] || []).shift()).filter(Boolean);
   }
   function bossInit(r) {
-    const prev = BS || {}, base = bossBase(r), left = Math.floor(classLeft() / 1000);
-    BS = { phase: 'intro', base, start: Math.max(0, Math.min(base, left)), capped: left < base, short: left < bossSec('shortSec', 150), skip: left < bossSec('minSec', 30), plays: prev.plays || 0, best: prev.best || 0, rec: bossRecRead(), last: prev.last || null };
+    if (!BS) BS = { finAt: now() };
+    const prev = BS || {}, base = bossBase(r), fix = bossFix(r), first = !prev.plays, room = Math.floor(((first ? classEndAt() : prev.deadline || classEndAt()) - now()) / 1000), min = bossSec('minSec', 30);
+    const start = first ? fix : Math.max(0, Math.min(fix, room));
+    BS = { phase: 'intro', base, fix, start, capped: fix < base || start < fix, short: first && room < fix + bossSec('introSec', 60), skip: start < min || (!first && room < 2 * min),
+      finAt: prev.finAt || now(), deadline: prev.deadline || 0, plays: prev.plays || 0, best: prev.best || 0, rec: bossRecRead(), last: prev.last || null };
   }
   const bossMult = () => { const c = BOSS.combo || [3, 6]; return BS.streak >= c[1] ? 3 : BS.streak >= c[0] ? 2 : 1; };
   const bossLeft = () => !BS ? 0 : BS.paused || BS.mail ? BS.left : BS.endAt - now();
-  const bossRank = p => { let k = ''; (BOSS.ranks || []).forEach(([min, x]) => { if (p >= min) k = x; }); return k; };
-  const bossNextRank = p => (BOSS.ranks || []).find(([min]) => min > p);
+  // MOET 4: a rank above the first also needs more than rankAcc of the answers and taps right
+  const bossAccOk = (r, w) => r + w > 0 && r / (r + w) > (Number(BOSS.rankAcc) || 0) + 1e-9;
+  const bossRank = (p, r, w) => { let k = ''; (BOSS.ranks || []).forEach(([min, x], i) => { if (p >= min && (i === 0 || bossAccOk(r, w))) k = x; }); return k; };
+  const bossNextRank = (p, r, w) => { const R = BOSS.ranks || [], i = R.findIndex(z => z[1] === bossRank(p, r, w)); return R[i + 1]; };
   const bossItem = () => BS && BS.seq ? BS.seq[BS.i] : null;
   const bossLive = kind => S.view === 'boss' && BS && BS.phase === 'play' && !BS.paused && (kind === 'mail' ? !!(BS.mail && BS.mail.state === 'tap') : !BS.mail);
   const mmssS = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   function bossBegin(auto) { // auto: little class time left, so no intro to read; a banner above the first item says it
-    bossInit(run()); if (BS.skip) { render('#bossh'); return; }
-    Object.assign(BS, { phase: 'play', seq: bossSeq(), i: 0, t0: now(), endAt: now() + BS.start * 1000, left: 0, paused: false, mail: null, score: 0, streak: 0, maxStreak: 0,
-      right: 0, wrong: 0, helped: 0, fixes: [], sel: {}, prev: '', said: {}, fx: 'in', fb: null, plays: BS.plays + 1, banner: !!auto });
-    if (auto) BS.say = t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5));
+    const first = !(BS && BS.plays); bossInit(run()); if (BS.skip) { render('#bossh'); return; }
+    const t0 = now(), fin = BS.finAt + bossSec('introSec', 60) * 1000;
+    Object.assign(BS, { phase: 'play', seq: bossSeq(), i: 0, t0, endAt: t0 + BS.start * 1000, cap: BS.start, deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),
+      left: 0, paused: false, mail: null, score: 0, streak: 0, maxStreak: 0, right: 0, wrong: 0, helped: 0, fixes: [], sel: {}, prev: '', said: {}, fx: 'in', fb: null, plays: BS.plays + 1, banner: !!auto });
+    if (auto) BS.say = t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15));
     render('#bq'); bossFx();
   }
-  function bossTime(s) { if (BS.mail || BS.paused) BS.left += s * 1000; else BS.endAt += s * 1000; BS.tchip = s; }
-  function bossHit(ok, sec) { // one answer or one tap; returns the points
-    if (ok) { BS.streak++; BS.maxStreak = Math.max(BS.maxStreak, BS.streak); BS.right++; const p = (BOSS.points || 10) * bossMult(); BS.score += p; if (sec) bossTime(sec); return p; }
-    BS.streak = 0; BS.wrong++; bossTime(-bossSec('wrongSec', 5)); return 0;
+  // Main clock time; a gain stops at the start time (capAtStart, ZOU 1). Returns the whole seconds really added or taken.
+  function bossTime(s) {
+    let ms = s * 1000; if (ms > 0 && BOSS.capAtStart) ms = Math.max(0, Math.min(ms, BS.cap * 1000 - bossLeft()));
+    if (BS.mail || BS.paused) BS.left += ms; else BS.endAt += ms; const d = Math.round(ms / 1000); BS.tchip = d; return d;
+  }
+  function bossHit(ok, sec, wrongS) { // one answer or one tap; returns the points (BS.added: the seconds added)
+    BS.added = 0;
+    if (ok) { BS.streak++; BS.maxStreak = Math.max(BS.maxStreak, BS.streak); BS.right++; const p = (BOSS.points || 10) * bossMult(); BS.score += p; if (sec) BS.added = bossTime(sec); return p; }
+    BS.streak = 0; BS.wrong++; bossTime(-(wrongS || bossSec('wrongSec', 5))); return 0;
   }
   function bossAnswer(ok) {
-    const it = bossItem(); if (!it) return; const was = bossMult(), p = bossHit(ok, bossSec('rightSec', 15));
+    const it = bossItem(); if (!it) return; const w = wrongOf(it), was = bossMult(), p = bossHit(ok, bossSec('rightSec', 15), w);
     if (ok) BS.helped++; else BS.fixes.push(it.fix);
-    BS.prev = ok ? '' : it.fix; BS.fb = { ok, p, up: ok && bossMult() > was };
-    BS.say = ok ? t('bxSayOk', bossSec('rightSec', 15), BS.streak, bossMult()) : t('bxSayNo', bossSec('wrongSec', 5), it.fix);
+    BS.prev = ok ? '' : it.fix; BS.fb = { ok, p, up: ok && bossMult() > was, w };
+    BS.say = ok ? t('bxSayOk', BS.added, BS.streak, bossMult()) : t('bxSayNo', w, it.fix);
     bossNextItem();
   }
   function bossNextItem() {
     BS.i++; BS.sel = {}; BS.err = ''; BS.banner = false;
-    if (BS.i >= BS.seq.length) return bossEnd('beaten');
+    if (BS.i >= BS.seq.length) return bossEnd(BS.helped >= beatMin() ? 'beaten' : 'queue');
     if (bossLeft() <= 0) return bossEnd('time');
-    if (bossItem().type === 'mail') { BS.left = BS.endAt - now(); BS.mail = { state: 'tap', endAt: now() + bossSec('mailSec', 45) * 1000, left: 0, found: [], no: [] }; }
+    if (bossItem().type === 'mail') { BS.left = BS.endAt - now(); BS.mail = { state: 'tap', endAt: now() + bossSec('mailSec', 60) * 1000, left: 0, found: [], no: [] }; }
     BS.fx = 'in'; render('#bq'); bossFx();
   }
   function bossSubmit() {
@@ -2569,21 +2595,21 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossPart(id, b) {
     const M = BS.mail, P = BOSS.mail.parts.find(x => x[0] === id); if (!M || !P || M.found.includes(id) || M.no.includes(id)) return;
     const sign = !!P[3], n = BOSS.mail.parts.filter(x => x[3]).length, was = bossMult();
-    if (sign) { M.found.push(id); bossHit(true); } else { M.no.push(id); bossHit(false); }
+    if (sign) { M.found.push(id); bossHit(true); } else { M.no.push(id); bossHit(false, 0, bossSec('wrongSec', 5)); }
     b.classList.add(sign ? 'sign' : 'nosign', 'found'); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-disabled', 'true');
     b.insertAdjacentHTML('beforeend', `<span class="bx-why">${esc(bossWhy(P, sign ? 'sign' : 'no'))}</span>`);
     const c = document.getElementById('bossmailn'); if (c) c.textContent = t('bxFound', M.found.length, n);
     bossSay(sign ? t('bxSayFound', P[4], M.found.length, n) : t('bxSayNot', P[4], bossSec('wrongSec', 5)));
     bossHud(sign && bossMult() > was); bossChip();
-    if (M.found.length >= n) bossMailDone(true);
+    if (M.found.length >= n) bossMailDone(true); else bossSave();
   }
   // The line under a tapped part: a sign says it is one and why; a part that is no sign says why not; a sign the pair missed says so.
   const cap1 = x => x.charAt(0).toUpperCase() + x.slice(1);
   const bossWhy = (P, k) => k === 'no' ? P[4] : (k === 'sign' ? t('bxSign') : t('bxMissed')) + '. ' + P[4];
   function bossMailDone(all) {
     const M = BS.mail; if (!M || M.state !== 'tap') return; M.state = 'review'; M.all = all;
-    if (all) { BS.helped++; bossTime(bossSec('rightSec', 15)); } else BS.fixes.push(t('bxSignsH') + ': ' + BOSS.mail.parts.filter(x => x[3]).map(x => x[4].split(':')[0]).join(', ') + '.');
-    BS.fx = 'in'; render('#mailh'); bossUi(); bossChip(); bossSay(all ? t('bxReviewAll', BOSS.mail.parts.filter(x => x[3]).length) : t('bxReviewSome', M.found.length, BOSS.mail.parts.filter(x => x[3]).length));
+    if (all) { BS.helped++; M.added = bossTime(bossSec('rightSec', 15)); } else BS.fixes.push(t('bxSignsH') + ': ' + BOSS.mail.parts.filter(x => x[3]).map(x => x[4].split(':')[0]).join(', ') + '.');
+    BS.fx = 'in'; render('#mailh'); bossUi(); bossChip(); bossSay(all ? t('bxReviewAll', BOSS.mail.parts.filter(x => x[3]).length, M.added) : t('bxReviewSome', M.found.length, BOSS.mail.parts.filter(x => x[3]).length));
   }
   function bossMailNext() { const M = BS.mail; if (!M || M.state !== 'review' || BS.paused) return; BS.mail = null; BS.endAt = now() + BS.left; BS.prev = ''; BS.fb = null; bossNextItem(); }
   function bossPause(on) {
@@ -2597,19 +2623,19 @@ window.E18_LESSON=@@E18_LESSON@@;
     const left = Math.max(0, bossLeft()), bonus = reason === 'beaten' ? Math.floor(left / 1000) : 0;
     BS.score += bonus; BS.phase = 'end'; BS.mail = null; BS.paused = false;
     const was = BS.rec; BS.newRec = BS.score > was; if (BS.newRec) { BS.rec = BS.score; bossRecWrite(BS.score); }
-    BS.best = Math.max(BS.best || 0, BS.score);
-    BS.last = { score: BS.score, rank: bossRank(BS.score), right: BS.right, wrong: BS.wrong, helped: BS.helped, items: BS.seq.length, done: Math.min(BS.i, BS.seq.length),
+    const rank = bossRank(BS.score, BS.right, BS.wrong); if (BS.score >= (BS.best || 0)) { BS.best = BS.score; BS.bestRank = rank; }
+    BS.last = { score: BS.score, rank, right: BS.right, wrong: BS.wrong, helped: BS.helped, items: BS.seq.length, done: Math.min(BS.i, BS.seq.length),
       maxStreak: BS.maxStreak, beaten: reason === 'beaten', reason, bonus, startSec: BS.start, sec: Math.round((now() - BS.t0) / 1000) };
     try { window.E18_BOSS_SCORE = Object.freeze(Object.assign({}, BS.last, { best: BS.best, deviceBest: BS.rec, plays: BS.plays })); } catch (e) { /* read-only window: the end screen has it */ }
     render('#bossh'); bossCount();
   }
-  // Clocks: every 250 ms from tick(). The bar is 100 % at maxStartSec; the class time ends the boss in every state.
+  // Clocks: every 250 ms from tick(). The bar is 100 % at maxStartSec; the deadline (class time plus the uitloop) ends the boss in every state.
   function bossTick() {
     if (!BS || BS.phase !== 'play') return;
-    if (classLeft() <= 0) return bossEnd('class');
+    if (now() >= BS.deadline) return bossEnd('class');
     if (BS.paused) return;
     const M = BS.mail;
-    if (M && M.state === 'tap') { const ml = M.endAt - now(); bossBar('mail', ml, bossSec('mailSec', 45) * 1000); if (ml <= 0) bossMailDone(false); return; }
+    if (M && M.state === 'tap') { const ml = M.endAt - now(); bossBar('mail', ml, bossSec('mailSec', 60) * 1000); if (ml <= 0) bossMailDone(false); return; }
     if (M) return;
     const l = BS.endAt - now(); if (l <= 0) return bossEnd('time');
     bossBar('main', l, bossSec('maxStartSec', 120) * 1000);
@@ -2625,7 +2651,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (BS.phase === 'intro') { const b = document.getElementById('bossstartbar'); if (b) b.style.transform = `scaleX(${Math.min(1, BS.start / bossSec('maxStartSec', 120)).toFixed(4)})`; return; }
     if (BS.phase !== 'play') return;
     bossBar('main', bossLeft(), bossSec('maxStartSec', 120) * 1000);
-    if (BS.mail && BS.mail.state === 'tap') bossBar('mail', BS.paused ? BS.mail.left : BS.mail.endAt - now(), bossSec('mailSec', 45) * 1000);
+    if (BS.mail && BS.mail.state === 'tap') bossBar('mail', BS.paused ? BS.mail.left : BS.mail.endAt - now(), bossSec('mailSec', 60) * 1000);
   }
   function bossSay(x) { const el = document.getElementById('bosslive'); if (!el || !x) return; el.textContent = ''; setTimeout(() => { const e2 = document.getElementById('bosslive'); if (e2) e2.textContent = x; }, 120); }
   function bossHud(pop) {
@@ -2640,7 +2666,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossFx() { // after a new item: the stamp of the last answer over the new item, the chip at the clock, the combo pop; nothing blocks a tap
     const f = BS.fb; BS.fb = null; bossUi(); if (BS.say) { bossSay(BS.say); BS.say = ''; }
     if (!f) return; const st = document.querySelector('.bx-stage');
-    if (st) { const e = document.createElement('b'); e.className = 'bx-stamp ' + (f.ok ? 'ok' : 'no'); e.setAttribute('aria-hidden', 'true'); e.textContent = f.ok ? `Goed! +${f.p}` : `−${bossSec('wrongSec', 5)} s`; st.appendChild(e); setTimeout(() => e.remove(), 650); }
+    if (st) { const e = document.createElement('b'); e.className = 'bx-stamp ' + (f.ok ? 'ok' : 'no'); e.setAttribute('aria-hidden', 'true'); e.textContent = f.ok ? `Goed! +${f.p}` : `−${f.w || bossSec('wrongSec', 5)} s`; st.appendChild(e); setTimeout(() => e.remove(), 650); }
     bossHud(f.up); bossChip();
   }
   function bossCount() { // the final score counts up in 600 ms (not with reduced motion); the new record gets the burst
@@ -2660,11 +2686,11 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossIntroView() {
     const B = BOSS, r = run(), p = r.score ? r.score.pts : v12Pts(r);
     if (BS.skip) return `<section class="card bx-intro" data-boss="skip"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p>${t('bxSkip')}</p><div class="row"><button class="btn esc-go big" data-act="boss-done" id="bossdone">${t('bxToEnd')}</button></div></section>`;
-    if (BS.short) return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p class="bx-goal">${esc(t('bxShort', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5)))}</p>
+    if (BS.short) return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p class="bx-goal">${esc(t('bxShort', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15)))}</p>
       <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
     return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p>${esc(B.story)}</p><p class="bx-goal">${esc(B.goal)}</p>
       <div class="bx-startbox"><h2 class="h3">${t('bxStartH')}</h2><p class="bx-big">${BS.start} <small>${t('bxSec')}</small></p><div class="bx-bar" aria-hidden="true"><i id="bossstartbar"></i></div><p>${esc(t('bxCalc', B.baseSec || 60, B.perStarSec || 5, p, BS.base, B.maxStartSec || 120))}</p>${BS.capped ? `<p class="bx-goal">${esc(t('bxCapped', BS.start))}</p>` : ''}</div>
-      <ul class="bx-rules">${t('bxRules', bossSec('rightSec', 15), bossSec('wrongSec', 5)).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${BS.rec ? t('bxRec', BS.rec) : t('bxNoRec')}</p>
+      <ul class="bx-rules">${t('bxRules', bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15), beatMin(), (B.order || []).length).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${BS.rec ? t('bxRec', BS.rec) : t('bxNoRec')}</p>
       <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
   }
   function bossHudHtml() {
@@ -2678,7 +2704,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const it = bossItem(), fx = BS.fx === 'in' ? ' v12-enter' : ''; BS.fx = '';
     const prev = BS.prev ? `<p class="bx-prev" id="bossprev"><b>${t('bxPrev')}</b>${esc(BS.prev)}</p>` : '';
     const err = `<p class="err" role="alert" id="bosserr" tabindex="-1"${BS.err ? '' : ' hidden'}>${esc(BS.err || '')}</p>`;
-    const ban = BS.banner ? `<p class="bx-banner" id="bossbanner">${esc(t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5)))}</p>` : '';
+    const ban = BS.banner ? `<p class="bx-banner" id="bossbanner">${esc(t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15)))}</p>` : '';
     if (it.type === 'tf' || it.type === 'ptf') return `${ban}<section class="card bx-stage${fx}" data-boss="tf"><p class="bx-type">${t('bxTfK')}</p><h2 id="bq" tabindex="-1">${esc(it.text)}</h2>
       <div class="bx-tf"><button class="btn esc-go" data-act="boss-tf" data-v="1">${t('bxTrue')}</button><button class="btn esc-go" data-act="boss-tf" data-v="0">${t('bxFalse')}</button></div></section>${prev}`;
     if (it.type === 'tap') { const on = BS.sel.tap || [];
@@ -2702,7 +2728,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const mail = `<section class="bx-mail" aria-label="${esc(it.stamp)}"><p class="bx-oef">${esc(it.stamp)}</p>${rev ? '' : `<div class="bx-time bx-mtime" id="mailtime"><p><span class="sr">${t('bxMailTime')}: </span><b id="mailclock">${mmssS(BS.paused ? M.left : M.endAt - now())}</b></p><div class="bx-bar" aria-hidden="true"><i id="mailbar"></i></div></div>`}
       <div class="bx-mhead">${head.map(([id, k]) => P(id) ? `<p><span class="k">${k}</span>${part(P(id))}</p>` : '').join('')}</div><div class="bx-mbody"><p>${esc(it.greeting || '')}</p>${body.map(x => `<p>${part(x)}</p>`).join('')}</div></section>`;
     if (rev) { const signs = it.parts.filter(x => x[3]);
-      return `<section class="card bx-stage${fx}" data-boss="mail-review"><p class="bx-type">${t('bxMailK')}</p><h2 id="mailh" tabindex="-1">${M.all ? t('bxReviewAll', n) : t('bxReviewSome', M.found.length, n)}</h2><p>${t('bxReviewLead')}</p>
+      return `<section class="card bx-stage${fx}" data-boss="mail-review"><p class="bx-type">${t('bxMailK')}</p><h2 id="mailh" tabindex="-1">${M.all ? t('bxReviewAll', n, M.added) : t('bxReviewSome', M.found.length, n)}</h2><p>${t('bxReviewLead')}</p>
         <h3 class="h3">${t('bxSignsH')}</h3><ul class="bx-signs">${signs.map(x => `<li class="${M.found.includes(x[0]) ? '' : 'missed'}"><b>${esc(x[4].split(':')[0])}</b>${esc(cap1(x[4].replace(/^[^:]*:\s*/, '')))}${x[5] && x[5].length ? ` <small>(${x[5].map(srcLink).filter(Boolean).join('; ')})</small>` : ''}</li>`).join('')}</ul>
         <p class="bx-todo"><b>${t('bxTodoH')}</b> ${esc(it.todo)} <small>(${(it.todoSources || []).map(srcLink).filter(Boolean).join('; ')})</small></p>${mail}
         <div class="row"><button class="btn esc-go big" data-act="boss-mailnext" id="bossmailnext">${t('bxNext')}</button></div></section>`; }
@@ -2710,15 +2736,54 @@ window.E18_LESSON=@@E18_LESSON@@;
       <p class="bx-mcount" id="bossmailn" role="status">${t('bxFound', M.found.length, n)}</p><div class="row"><button class="btn ghost" data-act="boss-maildone" id="bossmaildone">${t('bxMailDone')}</button></div></section>`;
   }
   function bossEndView() {
-    const X = BS.last, nx = bossNextRank(X.score), again = classLeft() >= 2 * bossSec('minSec', 30) * 1000;
-    return `<section class="card bx-end" data-boss="end"><p class="eyebrow">${esc(BOSS.kicker)} · ${esc(BOSS.title)}</p><h1 id="bossh" tabindex="-1">${t('bxEndH', X.reason)}</h1><p class="lead">${esc(t('bxEndLead', X.reason, X.helped, X.items))}</p>
+    const X = BS.last, nx = bossNextRank(X.score, X.right, X.wrong), again = (BS.deadline || classEndAt()) - now() >= 2 * bossSec('minSec', 30) * 1000;
+    return `<section class="card bx-end" data-boss="end"><p class="eyebrow">${esc(BOSS.kicker)} · ${esc(BOSS.title)}</p><h1 id="bossh" tabindex="-1">${t('bxEndH', X.reason)}</h1><p class="lead">${esc(t('bxEndLead', X.reason, X.helped, X.items, beatMin()))}</p>
       <div class="bx-result"><p class="bx-final"><b id="bossfinal">${RM() ? X.score : 0}</b> <span>${t('bxPts')}</span></p><p class="bx-rank" id="bossrank"><span class="sr">${t('bxRankSr')} </span>${esc(X.rank)}</p></div>
-      <p class="sr">${X.score} ${t('bxPts')}.</p>${X.bonus ? `<p>${esc(t('bxBonus', X.bonus))}</p>` : ''}<p>${esc(t('bxStats', X.right, X.wrong, X.maxStreak))}</p><p>${esc(nx ? t('bxNextRank', nx[0] - X.score, nx[1]) : t('bxTopRank'))}</p>
+      <p class="sr">${X.score} ${t('bxPts')}.</p>${X.bonus ? `<p>${esc(t('bxBonus', X.bonus))}</p>` : ''}<p>${esc(t('bxStats', X.right, X.wrong, X.maxStreak))}</p><p>${esc(nx ? t('bxNextRank', Math.max(0, nx[0] - X.score), nx[1], bossAccOk(X.right, X.wrong)) : t('bxTopRank'))}</p>
       <p class="bx-rec${BS.newRec ? ' new' : ''}" id="bossrec">${BS.newRec ? (RM() ? '' : BURST) + t('bxNewRec') : t('bxRec', BS.rec)}</p>
       ${BS.fixes.length ? `<details class="bx-learn"><summary>${t('bxLearn', BS.fixes.length)}</summary><ul>${BS.fixes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
       <div class="row">${again ? `<button class="btn esc-go" data-act="boss-again" id="bossagain">${t('bxAgain')}</button>` : ''}<button class="btn${again ? ' ghost' : ' esc-go'}" data-act="boss-done" id="bossdone">${t('bxToEnd')}</button></div>${again ? `<p class="note">${t('bxAgainNote')}</p>` : ''}</section>`;
   }
-  const bossWinCard = () => BS && BS.last ? `<section class="card esc-wide bx-win" id="bosswin"><h2 class="h3">${t('bxWinH')}</h2><p>${esc(t('bxWinLine', BS.best, bossRank(BS.best), BS.rec))}</p></section>` : '';
+  const bossWinCard = () => BS && BS.last ? `<section class="card esc-wide bx-win" id="bosswin"><h2 class="h3">${t('bxWinH')}</h2><p>${esc(t('bxWinLine', BS.best, BS.bestRank || bossRank(0, 0, 0), BS.rec))}</p></section>` : '';
+  // MOET 3: a reload or Back during the boss comes back there (a play paused, its clocks as they are now), never to the start screen, and sends
+  // nothing again. Until the end screen this tab keeps the run (as runSnap) and the boss state in sessionStorage (try/catch, RUN_TTL); the
+  // address opened anew starts clean.
+  const BOSS_LS = 'e18-bossrun-' + RAW.slug;
+  let bossSaved = '';
+  function bossStore(val) { try { if (val == null) sessionStorage.removeItem(BOSS_LS); else sessionStorage.setItem(BOSS_LS, val); } catch (e) { /* blocked: memory only */ } }
+  function bossClear() { bossSaved = ''; bossStore(null); }
+  function bossSave() {
+    if (!BOSS || !BS || S.view !== 'boss' || !S.run) return;
+    const x = JSON.parse(JSON.stringify(S.run)); ['slipDraft', 'plan', 'planErr', 'stopAsk'].forEach(k => delete x[k]); if (x.clue) delete x.clue.gate;
+    const b = Object.assign({}, BS, { seq: BS.seq ? BS.seq.map(it => it.type === 'mail' ? ['mail'] : [it.id].concat(it.type === 'tap' ? it.options.map(o => o[0]) : [])) : null, fb: null, say: '', tchip: 0, fx: '', banner: false });
+    const json = JSON.stringify({ lang, klas: S.klas, run: x, bs: b }); if (json === bossSaved) return;
+    bossSaved = json; bossStore(JSON.stringify({ v: 1, fp: RUN_FP, at: now(), d: JSON.parse(json) }));
+  }
+  function bossLoad() {
+    let seen = false; const byId = {}; if (!BOSS) return null; BOSS.items.forEach(x => { byId[x.id] = x; });
+    for (const get of [() => sessionStorage.getItem(BOSS_LS)]) {
+      let x = null; try { const v = get(); if (v != null) seen = true; x = JSON.parse(v || 'null'); } catch (e) { x = null; }
+      if (!x || typeof x !== 'object' || x.v !== 1 || x.fp !== RUN_FP || !(now() - x.at < RUN_TTL && x.at <= now() + 60000)) continue;
+      const d = x.d, r = d && d.run, b = d && d.bs;
+      if (!r || typeof r !== 'object' || !b || typeof b !== 'object' || !/^[A-Za-z0-9]{10}$/.test(r.session || '') || r.kastSec == null || !['intro', 'play', 'end'].includes(b.phase)) continue;
+      if (LOG.validCode(urlCode) && d.klas !== urlCode) continue; // another class code in the link: not this pair's boss
+      if (b.phase === 'play' && !(Array.isArray(b.seq) && b.seq.every(e => Array.isArray(e) && (e[0] === 'mail' || byId[e[0]])) && Number.isInteger(b.i) && b.i >= 0 && b.i < b.seq.length)) continue;
+      if (b.phase === 'end' && !(b.last && typeof b.last === 'object')) continue;
+      return d;
+    }
+    if (seen) bossStore(null);
+    return null;
+  }
+  function bossRestore(d) {
+    setLang(d.lang); S.klas = d.klas || ''; S.resume = null; S.phase = 'end';
+    S.run = Object.assign(freshRun(), d.run, { slipDraft: {}, plan: null, planErr: false, stopAsk: false });
+    const b = d.bs, byId = {}; BOSS.items.forEach(x => { byId[x.id] = x; });
+    if (Array.isArray(b.seq)) b.seq = b.seq.map(e => { if (e[0] === 'mail') return Object.assign({ type: 'mail' }, BOSS.mail); const it = byId[e[0]];
+      if (it.type !== 'tap' || e.length < 2) return it; const o = e.slice(1).map(k => it.options.find(z => z[0] === k)).filter(Boolean); return Object.assign({}, it, { options: o.length === it.options.length ? o : it.options.slice() }); });
+    BS = Object.assign(b, { rec: bossRecRead() });
+    if (BS.phase === 'play' && !BS.paused) { const t0 = now(), M = BS.mail; if (!M) BS.left = BS.endAt - t0; else if (M.state === 'tap') M.left = M.endAt - t0; BS.paused = true; }
+    S.view = 'boss'; bossSaved = ''; render(BS.phase === 'play' ? '#bossresume' : '#bossh');
+  }
 
   // ----- teacher view -----
   const baseLink = () => location.href.split(/[?#]/)[0];
@@ -3261,7 +3326,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (!keepScroll) window.scrollTo(0, 0);
     const el = (focus && app.querySelector(focus)) || app.querySelector('h1');
     if (el) el.focus({ preventScroll: !!keepScroll });
-    saveRun();
+    saveRun(); if (v === 'boss') bossSave();
     resSync();
   }
   // Feedback after Controleer (persona QA M2): on a phone the "Nog niet goed" nudge or the right-answer card can sit above or below the screen after
@@ -3274,14 +3339,14 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // Mid-escape (start check to end check): leaving the page asks first. A reload restores the run (saveRun), but Back or a tap on the logo leaves the lesson.
   // Also on the teacher screen and the board while the timer runs: a reload keeps it (saveT), and since 1 Dec 2026 (R10) a closed tab too, for 3 hours.
-  const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'boss']; // boss: the run is already cleared, a reload would lose the end screen
+  const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'boss']; // boss: a reload comes back to the boss (bossSave), but asks first, as mid-escape
   window.addEventListener('beforeunload', e => { if ((S.run && MID_VIEWS.includes(S.view)) || ((S.view === 'teacher' || S.view === 'proj') && T.running)) { e.preventDefault(); e.returnValue = ''; return ''; } });
 
   // ----- pupil actions -----
   function startRun() {
     const coin = new Uint8Array(1); crypto.getRandomValues(coin);
     clearRun(); // a new start: the old record goes
-    BS = null; // eindbaas: a new pair starts without the last play (the record on this device stays)
+    BS = null; bossClear(); // eindbaas: a new pair starts without the last play (the record on this device stays)
     S.run = Object.assign(freshRun(), { forms: hasB() && coin[0] & 1 ? ['B', 'A'] : ['A', hasB() ? 'B' : 'A'] });
     plog('start', { variant: L.variant || 'basis', lang });
     if (L.check) { S.view = 'check'; S.phase = 'start'; render(); } else enterRoom(0);
@@ -3364,7 +3429,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     r.lockTries++; r.lockLast = code;
     const opened = code === lockCode(); if (opened && V12) r.kastSec = elapsed();
     plog('lock', { opened, sec: elapsed() });
-    if (opened) { r.lockErr = false; r.endSec = elapsed(); r.score = routeScore(r); try { window.E18_ROUTE_SCORE = Object.freeze(Object.assign({}, r.score)); } catch (e) { /* read-only window: the run keeps it */ } if (L.check) { S.view = 'open'; r.openAt = now(); render('#openh'); clearTimeout(openTimer); openTick(); /* audit 4 Dec: no jump after 2 s, the button moves on */ } else finish(); }
+    if (opened) { r.lockErr = false; r.endSec = elapsed(); r.score = routeScore(r); if (BOSS) r.bossSec = bossFix(r); try { window.E18_ROUTE_SCORE = Object.freeze(Object.assign({}, r.score)); } catch (e) { /* read-only window: the run keeps it */ } if (L.check) { S.view = 'open'; r.openAt = now(); render('#openh'); clearTimeout(openTimer); openTick(); /* audit 4 Dec: no jump after 2 s, the button moves on */ } else finish(); }
     else { r.lockErr = true; render('#d0', true); inView('#lockerr'); }
   }
   // Stopped before the lock opened (teacher's code typed in, or skipped): one lock event {opened:false}, then the end check and the end screen as normal.
@@ -3452,7 +3517,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     else if (act === 'pro-go' && S.view === 'pro') enterRoom(0);
     else if (act === 'boss-go' && S.view === 'boss' && BS && BS.phase === 'intro') bossBegin();
     else if (act === 'boss-again' && S.view === 'boss' && BS && BS.phase === 'end') bossBegin();
-    else if (act === 'boss-done' && S.view === 'boss' && BS && BS.phase !== 'play') { S.view = 'win'; render(); }
+    else if (act === 'boss-done' && S.view === 'boss' && BS && BS.phase !== 'play') { bossClear(); S.view = 'win'; render(); }
     else if (act === 'boss-tf' && bossLive()) bossAnswer((b.dataset.v === '1') === !!bossItem().answer);
     else if (act === 'boss-tog' && bossLive()) { const v = b.dataset.v, on = BS.sel.tap || []; BS.sel.tap = on.includes(v) ? on.filter(x => x !== v) : on.concat(v); b.setAttribute('aria-pressed', String(BS.sel.tap.includes(v))); const er = document.getElementById('bosserr'); if (er) er.hidden = true; BS.err = ''; }
     else if (act === 'boss-ok' && bossLive()) bossSubmit();
@@ -3508,7 +3573,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     else if (act === 'qs-start') { Object.assign(T.qs, { on: true, run: true, t0: now(), acc: 0, fin: false }); if (t('qsSteps').every(x => T.qs.done.has(x[0]))) Object.assign(T.qs, { run: false, fin: true }); render(T.qs.fin ? '#qs-h' : '[data-act="qs-pause"]', true); }
     else if (act === 'qs-pause') { const Q = T.qs; if (Q.run) { Q.acc = qsMs(); Q.run = false; } else { Q.run = true; Q.t0 = now(); } render('[data-act="qs-pause"]', true); }
     else if (act === 'qs-reset') { T.qs = { on: false, run: false, fin: false, t0: 0, acc: 0, done: new Set() }; render('[data-act="qs-start"]', true); }
-    else if (act === 'restart') { clearRun(); S.run = null; S.view = 'start'; render(); }
+    else if (act === 'restart') { clearRun(); bossClear(); S.run = null; S.view = 'start'; render(); }
     else if (act === 't-share') { T.share = b.dataset.v === 'ja'; tst.set('share', b.dataset.v); render(`[data-act="t-share"][data-v="${b.dataset.v}"]`, true); }
     else if (act === 't-start') teacherStart();
     else if (act === 't-new') { resReset(); T.code = ''; T.share = null; T.session = ''; T.fb = ''; T.draft = {}; ['code', 'share', 'session'].forEach(k => tst.set(k, null));
@@ -3577,16 +3642,19 @@ window.E18_LESSON=@@E18_LESSON@@;
 
   document.documentElement.lang = lang;
   S.resume = loadRun();
+  const navType = (() => { try { return performance.getEntriesByType('navigation')[0].type; } catch (e) { return ''; } })();
+  // MOET 3: a reload (or Back) during the eindbaas comes back there; the lesson address opened anew starts clean
+  const bossBack = teacherRoute() ? null : navType === 'reload' || navType === 'back_forward' ? bossLoad() : (bossClear(), null);
   // Teacher reload (or Back): back on the teacher screen or the board. Not when the lesson address is opened anew in this tab, never in a pupil
   // link (?klas=); a pupil screen in this tab has cleared it (render).
-  const nav = (() => { try { return performance.getEntriesByType('navigation')[0].type; } catch (e) { return ''; } })();
+  const nav = navType;
   const tv = ss.get('view'); if (!urlCode && (nav === 'reload' || nav === 'back_forward') && (tv === 'teacher' || tv === 'proj')) S.view = tv;
   if (location.hash === '#docent' && S.view !== 'proj') S.view = 'teacher'; // L-BOARD-RELOAD: a reload on the board stays on the board
   if (location.hash === '#bord') S.view = 'proj';
   // L-HASH (4 Dec 2026): #docent or #bord typed behind an open lesson opens the teacher screen or the board, as on a fresh load; without the
   // hash the R3 guard in render() goes back to the start screen. Never in a pupil link (?klas=).
   window.addEventListener('hashchange', () => { if (urlCode) return; if (location.hash === '#docent') { if (S.view !== 'teacher') { S.view = 'teacher'; render(); } } else if (location.hash === '#bord') { if (S.view !== 'proj') { S.view = 'proj'; render(); } } else if (S.view === 'teacher' || S.view === 'proj') render(); });
-  render();
+  if (bossBack && S.view === 'start') bossRestore(bossBack); else render();
 })();
 
 /* E18-READAID leeshulp (4 Dec 2026), E18-READAID2 (5 Dec 2026, audit): three sizes; read aloud with a voice on this device only, options included. */

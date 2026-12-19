@@ -20,6 +20,7 @@ const LF = path.join(REPO, 'tools', 'lesfabriek');
 const PAGE = () => fs.readFileSync(path.join(REPO, 'route-18', 'index.html'), 'utf8');
 const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'route-18.json'), 'utf8'));
 const tpl = f => fs.readFileSync(path.join(LF, 'src', 'engine', f), 'utf8');
+const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
 const readOk = p => p.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]'), null, { timeout: 15000 });
 const qOf = async (p, L) => findQ(L, await p.locator('#qp').textContent(), await p.locator('.esc-hud .esc-h1').textContent()).Q;
 const pin = (p, name, value) => p.addInitScript(([n, v]) => { Object.defineProperty(window, n, { configurable: true, get: () => v, set: () => {} }); }, [name, value]);
@@ -282,12 +283,43 @@ test('the bonus never lowers the rank: a pair with every standard puzzle right a
   await expect(p.locator('#rankname')).toContainText('Goud');
   await expect(p.locator('#rankline')).toContainText('10 sterren in 12 puzzels');
   await expect(p.locator('.esc-rank-stars i.half')).toHaveCount(4);
-  await expect(p.locator('#rankcard')).toContainText('Goud vanaf 6 sterren, zilver vanaf 4. Een bonuspuzzel kan de rang alleen hoger maken.');
+  // MOET 2 (review 19 Dec 2026): with bonus puzzles the count includes them, so the card names both thresholds and both counts
+  await expect(p.locator('.esc-rank-key')).toHaveText('Goud vanaf 6 sterren in de 8 gewone puzzels, of 9 in alle 12. Zilver vanaf 4, of 6. Jullie: 8 in de gewone puzzels, 10 in alle.');
   await expect(p.locator('#rankcard')).not.toContainText('4379');
   // the score at the kast, ready for a later round after the kast: in the page, never sent
   const sc = await p.evaluate(() => window.E18_ROUTE_SCORE);
   expect(sc).toMatchObject({ pts: 10, made: 12, first: 8, half: 4, rank: 'goud' });
   expect(sc.leftSec).toBeGreaterThan(0); expect(await p.evaluate(() => Object.isFrozen(window.E18_ROUTE_SCORE))).toBe(true);
+});
+
+// MOET 2 (review 19 Dec 2026): "ZILVER, 6 sterren in 11 puzzels, Goud vanaf 6 sterren" contradicted itself. The threshold of 6 is for the 8
+// standard puzzles; the count includes the bonus. Now the top bar and the card name both thresholds once a bonus puzzle is made.
+test('MOET 2: 6 stars in 11 puzzles (4 and a half in the 8 standard ones) is zilver, and no line names 6 as the gold threshold for 11 puzzles', async ({ page, context }) => {
+  const { p, L } = await pupil(page, context);
+  const plan = { 'z1a-inbox': 'right', 'z1b-route': 'right', 'z2a-kaartjes': 'right', 'z2b-fenna': 'right', 'z3a-kalender': 'half', 'z3b-lijst': 'hint', 'z4a-wensen': 'hint', 'z4b-meeloop': 'hint',
+    'z1c-fabels': 'right', 'z2c-bsa': 'half', 'z3c-sami': 'hint' }; // std 4 + 0.5 = 4.5; bonus 1 + 0.5 = 1.5; zaak 4: no bonus
+  for (let i = 0; i < 120; i++) {
+    if (await p.locator('form[data-form="lock"]').count()) break;
+    if (await p.locator('#qp').count() && !(await p.locator('[data-act="next-q"]').count())) {
+      const Q = await qOf(p, L), how = plan[Q.id]; if (!how) throw new Error('not in the plan: ' + Q.id);
+      if (how === 'hint') { await p.locator('[data-act="hint"]').click(); await answerQ(p, Q, false); }
+      else if (how === 'half') { await answerQ(p, Q, true); await readOk(p); await answerQ(p, Q, false); }
+      else await answerQ(p, Q, false);
+      continue;
+    }
+    if (await p.locator('[data-act="bonus-go"]').count()) { const R = await p.locator('.esc-hud .esc-h1').textContent(); await p.locator(norm(R) === norm(L.rooms[3].title) ? '[data-act="bonus-skip"]' : '[data-act="bonus-go"]').click(); continue; }
+    if (await p.locator('[data-act="next-q"]').count()) { await p.locator('[data-act="next-q"]').click(); continue; }
+    await playLesson(p, L, { maxSteps: 1, stopAt: 'lock' }).catch(() => {});
+  }
+  await expect(p.locator('#hudstars .r18-hn')).toHaveText('6');
+  await expect(p.locator('#hudstars')).toContainText('sterren, 1½ uit bonus · goud: 6 zonder bonus of 9 met');
+  await expect(p.locator('#hudstars .sr')).toContainText('waarvan 1 en een halve uit bonuspuzzels. Goud vanaf 6 sterren zonder bonus, of 9 met bonus.');
+  await playLesson(p, L, { stopAt: 'open' });
+  await expect(p.locator('#rankname')).toContainText('Zilver');
+  await expect(p.locator('#rankline')).toContainText('6 sterren in 11 puzzels');
+  await expect(p.locator('.esc-rank-key')).toHaveText('Goud vanaf 6 sterren in de 8 gewone puzzels, of 9 in alle 11. Zilver vanaf 4, of 6. Jullie: 4½ in de gewone puzzels, 6 in alle.');
+  await expect(p.locator('#rankcard')).not.toContainText('Goud vanaf 6 sterren, zilver');
+  expect(await p.evaluate(() => window.E18_ROUTE_SCORE)).toMatchObject({ pts: 6, made: 11, rank: 'zilver' });
 });
 
 test('the cabinet: the order of play gets its own tip, another code the planner tip, after 3 wrong codes the code shows; 4379 opens', async ({ page, context, mock }) => {
@@ -500,7 +532,7 @@ test('teacher: one timer of 24 minutes; the board shows the guide time per case;
   await page.locator('#tproj').click();
   await expect(page.locator('#tclock')).toHaveText('24:00');
   await expect(page.locator('.p-rooms li .p-ru')).toHaveText(['klaar bij 19:00', 'klaar bij 15:00', 'klaar bij 11:00', 'klaar bij 07:00', 'klaar bij 00:00']);
-  await expect(page.locator('.p-rooms li.p-after')).toContainText('Archiefkast, eindcheck, eindbaas, daarna Snel klaar?');
+  await expect(page.locator('.p-rooms li.p-after')).toContainText('Archiefkast open'); // MOET 1 (19 Dec 2026): no "eindcheck, eindbaas: klaar bij 00:00" next to the timer
   await expect(page.locator('.p-note')).toContainText('Om 00:00 gaat elk tweetal via We stoppen naar de eindcheck.');
   await expect(page.locator('.p-rh')).toHaveText('Zaken met richttijd');
 });
