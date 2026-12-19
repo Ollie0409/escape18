@@ -77,3 +77,37 @@ De eerste lesdata zijn een signaal, geen bewijs. Deze afwijking gaat over plezie
 - **Waarom:** de rustigere stijl maakt de infopagina's beter leesbaar (geen tekst die onzichtbaar is tot je scrolt) en is makkelijker te onderhouden. De startzin zegt leerlingen vooraf dat er aan het eind vergelijkbare vragen komen.
 - **Gevolg voor de meting en de analyse:** de startzin is een verandering in de docentinstructie bij een gemeten onderdeel (H1 en H2). Per les wordt in het pilotregister vastgelegd of de startzin is gebruikt. In het rapport worden de resultaten met en zonder startzin apart getoond. De vooraf vastgelegde maat en de drempels veranderen niet.
 - **Beperking:** de stijlwijziging op `les/` heeft geen gemeten onderdeel geraakt. Er wordt geen bewering gedaan over wat de startzin oplevert.
+
+## 5. Verzekerd na je 18e versie 1.1: alleen teksten in de kamers (besloten 18 december 2026)
+
+- **Wanneer:** besloten op 18 december 2026 (plan voor de lessen van januari). Branch `claude/verzekerd-teksten`, concept-PR #145. Gemerged: 19 december 2026, via PR #145 (squash-merge naar main). Geldt voor alle pilotlessen Verzekerd na de merge. Nummer 4 is Route 18 versie 1.2; die afwijking staat in een eigen PR (#146). Wordt die niet gemerged, dan blijft nummer 4 leeg en houdt deze afwijking nummer 5, zodat verwijzingen blijven kloppen.
+- **Versies in de logs:** tot nu `verzekerd-20261210-c00fdb5-e700e45`; vanaf deze afwijking `verzekerd-v1.1-20261218-1ac41ac` (sleutel `verzekerd` in `tools/lesfabriek/src/pages.json`, veld `build`). De naam heeft nu de vorm van Route 18: les, lesversie, datum en een hash. Elk event draagt zijn versie in de kolom `version`.
+
+### Wat verandert
+
+Alleen teksten in de kamers van `verzekerd/`. Het lessjabloon is niet veranderd.
+
+1. Bij de drie vragen met meer antwoorden staat hoeveel antwoorden goed zijn: "Tik er twee aan."
+2. Bij vijf vragen noemt de tip na een fout de denkfout die het vaakst voorkwam, zoals "Kwam je op € 470? Dat kosten de ziekenhuisrekeningen samen." De tip bij de meldtermijn zegt na de factcheck van 18 december 2026 dat je 7 dagen ná 1 oktober telt: "Op 1 oktober zelf melden mag ook. Maar wat is de laatste dag? Tel 7 dagen na 1 oktober."
+3. De vraag over het melden van schade zegt eerst dat Noor al een paar dingen heeft.
+4. De intro van kamer 1, 2 en 3 is korter: hoogstens drie zinnen. De feiten die een vraag nodig heeft, blijven staan.
+5. Het docentenscherm toont lesversie 1.1 en de lijst van wijzigingen. Docentblad, checklist dag 1 en pilotpakket zijn opnieuw gemaakt.
+
+### Wat gelijk blijft
+
+- De start- en eindcheck, vorm A en B: tekst, opties, sleutels en volgorde, byte voor byte. sha256 van het deel `check` zoals het in de pagina staat: `1cd74ce37b3246c20133652147eb664f299a733d1b67e7abefe35bb9a8b61507`.
+- Alle antwoordopties en goede antwoorden, de volgorde van de vragen, de cijfers per kamer en de slotcode 2348.
+- Het sjabloon `belasting-terug.html.tpl` en de andere vier lessen op dat sjabloon, met hun versies. De Rotterdamse en de Engelse versie van Verzekerd veranderen niet.
+- De vorm van de events, `tools/e18_analyse.py`, de terugblik, de klastimer en het lesplan.
+- Bewijs: `tests/e2e/specs/verzekerd-teksten.spec.mjs` vergelijkt de checks, de antwoorden en de slotcode met een bevroren kopie van `main` (aae3ecd, `tests/e2e/lib/verzekerd-v1.0-frozen.json`) en, als de git-geschiedenis er is, met `main` zelf.
+
+### Gevolg voor de meting en hoe de analyse dit scheidt
+
+- **Leren (H1 en H2).** De gemeten vragen zijn gelijk. De tips en de kortere intro's kunnen wel invloed hebben op wat tweetallen leren. Het vooraf vastgelegde script draait ongewijzigd over alle klassen; dat blijft de hoofdanalyse. Daarnaast rapporteren we per versie, beschrijvend. Op het moment van dit besluit waren er van Verzekerd geen pilotgegevens met gedeelde antwoorden.
+- **Kamercijfers.** "In één keer goed", pogingen en tijden per vraag zijn tussen de versies niet vergelijkbaar. De itemanalyse draait per versie.
+- **Analyse.** Het script leest de versie als tekst en toont hem per klas. Een droogloop met verzonnen events van beide versies gaf geen fouten en toonde per klas de juiste versie.
+- **Geen wissel op uitkomst.** We wisselen niet van versie op basis van resultaten.
+
+### Waarom
+
+Onderbouwd met de eerste lesdata van december en met exittickets van leerlingen: vragen met meer antwoorden werden vaak met één antwoord beantwoord, bij twee rekenvragen werd vaak dezelfde stap vergeten, en lange intro's kostten leestijd. De cijfers staan in het interne pilotregister en komen in het rapport van 26 februari. Deze afwijking gaat over duidelijkheid van de teksten. Ze is geen bewering over wat de les oplevert.
