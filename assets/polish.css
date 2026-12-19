@@ -1,0 +1,128 @@
+/* Escape 18: afwerking en beweging voor de infopagina's (niet voor de lessen).
+   Afspraken (18 december 2026):
+   - Eén easing (--e18-ease) en vier vaste duren (--e18-t1 tot en met --e18-t4).
+   - Alleen transform en opacity bewegen. Kleuren wisselen direct, dus ook bij licht en donker wisselt alles tegelijk.
+   - Inhoud is altijd zichtbaar: niets wacht op JavaScript om te verschijnen. polish.js zet alleen de klasse e18p op <html>,
+     laat de kopbalk een schaduw krijgen bij het scrollen en laat foto's die later binnenkomen rustig verschijnen.
+   - Hover-effecten alleen op apparaten met een muis; op een touchscreen blijft niets 'hangen'.
+   - Bij prefers-reduced-motion: reduce beweegt niets (e18.css zet dan ook alle overgangen uit). */
+
+@font-face{font-family:"E18 Display";src:url("fonts/Archivo-100_900-normal-0.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+/* Zolang Archivo laadt: Arial (of Arimo of Liberation Sans, met dezelfde maten) op de breedte van Archivo, zodat koppen niet verspringen bij het wisselen. */
+@font-face{font-family:"E18 Display Fallback";src:local("Arial"),local("ArialMT"),local("Arimo"),local("Liberation Sans"),local("LiberationSans");font-weight:100 599;size-adjust:102%;ascent-override:86%;descent-override:21%;line-gap-override:0%}
+@font-face{font-family:"E18 Display Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arimo Bold"),local("Arimo-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:600 900;size-adjust:102%;ascent-override:86%;descent-override:21%;line-gap-override:0%}
+
+@media screen{
+:root{
+  --font-display:"E18 Display","E18 Display Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --e18-ease:cubic-bezier(.2,.8,.2,1);
+  --e18-t1:120ms;
+  --e18-t2:200ms;
+  --e18-t3:320ms;
+  --e18-t4:560ms;
+  --e18-lift:0 1px 2px rgba(16,38,47,.06),0 10px 20px -10px rgba(16,38,47,.32);
+  --e18-hdr-shadow:rgba(16,38,47,.09);
+  --e18-hdr-mix:90%;
+  --e18-device:0 30px 60px -32px rgba(16,38,47,.5),0 2px 6px rgba(16,38,47,.12);
+}
+/* Donker: alleen binnen de mediaquery of met data-theme="dark" (op 16 december stond de donkere schaduw ook in licht) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--e18-lift:0 1px 2px rgba(0,0,0,.3),0 10px 20px -10px rgba(0,0,0,.7);--e18-hdr-shadow:rgba(0,0,0,.35);--e18-hdr-mix:94%;--e18-device:0 0 0 1px rgba(255,255,255,.07),0 30px 60px -30px rgba(0,0,0,.8)}}
+:root[data-theme="dark"]{--e18-lift:0 1px 2px rgba(0,0,0,.3),0 10px 20px -10px rgba(0,0,0,.7);--e18-hdr-shadow:rgba(0,0,0,.35);--e18-hdr-mix:94%;--e18-device:0 0 0 1px rgba(255,255,255,.07),0 30px 60px -30px rgba(0,0,0,.8)}
+
+/* Typografie: koppen in Archivo */
+h1,h2{letter-spacing:-.022em;font-weight:780}
+h3{letter-spacing:-.012em;font-weight:700}
+.hero h1{letter-spacing:-.026em}
+::selection{background:var(--accent-soft);color:var(--ink)}
+
+/* Kopbalk: altijd licht doorzichtig (boven aan de pagina ziet dat eruit als effen), bij scrollen komt er een zachte schaduw onder.
+   De schaduw is een eigen laag die alleen in opacity verandert. */
+.top{background:color-mix(in srgb,var(--bg) var(--e18-hdr-mix),transparent);-webkit-backdrop-filter:saturate(1.8) blur(12px);backdrop-filter:saturate(1.8) blur(12px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top{background:var(--bg)}}
+.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;margin-top:1px;pointer-events:none;background:linear-gradient(var(--e18-hdr-shadow),transparent);opacity:0;transition:opacity var(--e18-t3) var(--e18-ease)}
+.top.is-scrolled::after{opacity:1}
+
+/* Navigatie: de streep onder de huidige pagina; bij hover groeit hij van links */
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:3px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left center;transition:transform var(--e18-t3) var(--e18-ease)}
+.nav a[aria-current="page"]::after{transform:none}
+
+/* Knoppen: hoofdknoppen krijgen wat diepte */
+.btn-primary,.btn-sun{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(16,38,47,.14)}
+.btn{transition:transform var(--e18-t2) var(--e18-ease)}
+
+/* Kaarten in rust: zachte diepte */
+.cat-card article,.tp-card{box-shadow:0 1px 2px rgba(16,38,47,.04),0 8px 22px -18px rgba(16,38,47,.26)}
+
+/* Kaarten die je kunt openen: de schaduw voor hover staat klaar op een eigen laag (alleen opacity) */
+.cat-card,.tp-cards>.tp-card{position:relative;isolation:isolate}
+.cat-card::after,.tp-cards>.tp-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--radius-2);box-shadow:var(--e18-lift);opacity:0;pointer-events:none;transition:opacity var(--e18-t2) var(--e18-ease)}
+
+/* Filterknoppen: kort indrukken */
+.chip{transition:transform var(--e18-t1) var(--e18-ease)}
+
+/* Touchscreen: geen blauwe tikvlek van de browser; knoppen hebben hun eigen indrukeffect */
+a,button,summary,label,.chip{-webkit-tap-highlight-color:transparent}
+.iconbtn:active{background:var(--tint)}
+
+/* Licht en donker wisselen: één frame zonder overgangen, zodat niets achterloopt (polish.js zet de klasse) */
+.e18-notrans *,.e18-notrans *::before,.e18-notrans *::after{transition:none!important}
+
+/* Foto's die later binnenkomen: rustig verschijnen. Alleen als polish.js draait en de foto nog niet geladen was. */
+.e18p img.e18-fade{transition:opacity var(--e18-t4) var(--e18-ease)}
+.e18p img.e18-wait{opacity:0}
+
+/* Hero: echte schermen, vlak en scherp */
+.hero .laptop{box-shadow:var(--e18-device)}
+}
+
+/* Beweging die alleen draait als de gebruiker beweging toestaat */
+@media screen and (prefers-reduced-motion:no-preference){
+  /* Hero: de schermen komen één keer rustig binnen, bij de eerste weergave en zonder JavaScript. De tekst staat er meteen. */
+  .hero .laptop{animation:e18-rise var(--e18-t4) var(--e18-ease) 40ms both}
+  .hero .phone{animation:e18-rise-far var(--e18-t4) var(--e18-ease) 180ms both}
+
+  /* Menu op telefoon en tablet: het paneel staat er meteen (dekkend, zodat de pagina er nooit doorheen schemert); de regels schuiven kort in */
+  details.menu[open] .menu-panel li{animation:e18-drop-item var(--e18-t3) var(--e18-ease) both;animation-delay:calc(var(--i,0) * 16ms)}
+  .menu-panel li:nth-child(2){--i:1}.menu-panel li:nth-child(3){--i:2}.menu-panel li:nth-child(4){--i:3}.menu-panel li:nth-child(5){--i:4}
+  .menu-panel li:nth-child(6){--i:5}.menu-panel li:nth-child(7){--i:6}.menu-panel li:nth-child(8){--i:7}.menu-panel li:nth-child(n+9){--i:8}
+
+  /* Mini-escape op de homepage: dezelfde easing als de rest; de cijfers kantelen echt (met perspectief) */
+  .mini-digits{perspective:420px}
+  .mini-digit.on{animation:e18-flip var(--e18-t3) var(--e18-ease) both}
+  .mini-shackle{transition:transform var(--e18-t4) var(--e18-ease)}
+  .mini-sec.open .mini-box{animation:e18-pop var(--e18-t4) var(--e18-ease)}
+
+  /* Indrukken: overal hetzelfde, ook op een touchscreen */
+  .btn:active,.chip:active{transform:scale(.97);transition-duration:var(--e18-t1)}
+
+  /* Eerst snel dekkend, dan rustig op zijn plek: zo schemert het ene scherm nooit lang door het andere heen */
+  @keyframes e18-rise{0%{opacity:0;transform:translateY(14px)}35%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes e18-rise-far{0%{opacity:0;transform:translateY(24px)}35%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes e18-flip{0%{opacity:0;transform:rotateX(-75deg)}50%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes e18-pop{0%{transform:none}40%{transform:scale(1.02)}100%{transform:none}}
+  @keyframes e18-drop-item{from{opacity:0;transform:translateY(-6px)}}
+}
+
+/* Hover: alleen met een muis, en alleen als beweging mag */
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .btn:hover{transform:translateY(-1px)}
+  .btn:hover:active{transform:translateY(0) scale(.97)}
+  .cat-card,.tp-cards>.tp-card{transition:transform var(--e18-t2) var(--e18-ease)}
+  .cat-card:hover,.tp-cards>.tp-card:hover{transform:translateY(-3px)}
+  .cat-card:hover::after,.tp-cards>.tp-card:hover::after{opacity:1}
+}
+@media screen and (hover:hover) and (pointer:fine){
+  .nav a:hover{background:transparent}
+  .nav a:hover::after{transform:none}
+}
+/* Touchscreen: na een tik blijft een knop niet in zijn hover-kleur hangen */
+@media screen and (hover:none){
+  .iconbtn:hover{background:var(--surface);border-color:var(--line)}
+  .chip:hover{border-color:var(--line-strong)}
+  .chip[aria-pressed="true"]:hover{border-color:var(--ink)}
+  .btn-primary:hover{background:var(--accent)}
+  .btn-sun:hover{background:var(--e18-sun-500)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+  .night .btn-ghost:hover{background:transparent;box-shadow:inset 0 0 0 1.5px #557680}
+  .iconbtn:active{background:var(--tint)}
+}

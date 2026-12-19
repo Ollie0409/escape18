@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import { REPO } from '../lib/servers.mjs';
 
 const LESSONS = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8')).lessons.map(l => l.slug);
-const nQ = L => L.rooms.reduce((s, R) => s + R.questions.length, 0);
+// puzzles a pair plays without bonus (Route 18 v1.2: the bonus puzzles are only offered to pairs ahead of time; playLesson skips them)
+const nQ = L => L.rooms.reduce((s, R) => s + R.questions.filter(Q => !Q.bonus).length, 0);
 
 // New lessons of 4 Dec 2026 (SLO gaps: budget, bank, buying under pressure): listed after the review of 4 Dec (overzichtschat).
 const NEW_LISTED = ['maandbudget', 'bankzaken', 'kopen-onder-druk'];

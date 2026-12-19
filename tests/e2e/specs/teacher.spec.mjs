@@ -67,6 +67,7 @@ for (const slug of PILOTS) {
       await page.locator('[data-act="t-reset"]').click();
       await expect(clock).toHaveText(String(L.minutes).padStart(2, '0') + ':00');
       const other = (await page.$$eval('[data-act="t-dur"]', els => els.map(e => +e.dataset.v))).find(d => d !== L.minutes);
+      if ((L.teacher.timers || []).length === 1) { expect(other).toBeUndefined(); await expect(page.locator('#tlink')).not.toContainText('tijd='); return; } // Route 18 v1.2: one timer of 24 minutes (pilotafwijking 4)
       await page.locator(`[data-act="t-dur"][data-v="${other}"]`).click();
       await expect(clock).toHaveText(String(other).padStart(2, '0') + ':00');
       await expect(page.locator('#tlink')).toContainText('tijd=' + other);

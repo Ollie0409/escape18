@@ -23,7 +23,8 @@ def lesson_info(slug):
     m = re.search(r'window\.E18_BUILD=\{"version":"([^"]+)"\}', s)
     if m:
         L = json.loads(re.search(r'window\.E18_LESSON=(\{.*?\});\s', s).group(1))
-        return m.group(1), ''.join(str(r['digit']) for r in L['rooms']), L['checked']
+        # Route 18 v1.2 (pilotafwijking 4): the cabinet's code follows the planner (kast.order), not the order of play
+        return m.group(1), ''.join(next(str(r['digit']) for r in L['rooms'] if r['id'] == i) for i in L['kast']['order']) if L.get('kast') else ''.join(str(r['digit']) for r in L['rooms']), L['checked']
     v = re.search(r'const VERSIONS=\{build:"([^"]+)",content:"([^"]+)"', s)
     if not v: return None
     from playwright.sync_api import sync_playwright

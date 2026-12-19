@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""checkoverlap.py <lesdata.json> [--n 5] [--quiet]
+
+Geen les op de toets (Route 18 v1.2, pilotafwijking 4, besluit controlekamer 18 december 2026). Toont per vraag van de start- en eindcheck
+(vorm A en B: vraag en elke antwoordoptie apart) dat geen tekst die leerlingen in de les zien een formulering van N of meer woorden (standaard 5)
+uit die checkvraag overneemt. Plus een vaste lijst van woordgroepen uit de review van 18 december die (bijna) letterlijk uit een checkvraag komen
+of een sleutel of afleider aanleren, en de woorden van de controlevraag (zorgpremie): die mogen nergens in de les staan.
+
+Wat telt als lestekst: alle tekst in de lesdata behalve `check` (de checks zelf), `sources` (bronnamen), `teacher` (alleen voor de docent) en
+`changes` (versielijst). Dus de kamers, documenten, regels, puzzels, feedback, hints, briefjes, de proloog, de kast, "Dit neem je mee",
+Snel klaar?, het plan en het strookje.
+
+Woorden: kleine letters, accenten weg, alles wat geen letter of cijfer is, scheidt woorden ("mbo 4-diploma" is mbo, 4, diploma).
+Uitkomst: een tabel per checkvraag; exit 1 als er iets overlapt. make.py check draait dit voor route-18."""
+import sys, json, re, unicodedata
+
+# Woordgroepen die de review (18 december 2026, punt 4 en MOET 6) aanwees, of die een sleutel of afleider van een checkvraag letterlijk aanleren.
+# Gezocht in genormaliseerde tekst (zie norm). Per groep: de checkvraag waar hij bij hoort.
+BLOCK = [
+    ('sfeer proeven', 'C4'), ('proef de sfeer', 'C4'), ('sfeer te proeven', 'C4'), ('de sfeer', 'C4'),
+    ('speciaal voor', 'B4'), ('voor bezoekers', 'B4'), ('voor bezoekers gemaakt', 'B4'), ('bezoekers zijn gemaakt', 'B4'),
+    ('verder in het mbo', 'B1'), ('verder leren', 'B1'), ('alleen nog naar het hbo', 'B1'), ('niet meer in het mbo', 'B1'), ('alleen op het hbo', 'B1'),
+    ('informatie over veel opleidingen', 'C4'), ('voorlichtingsavond', 'C4/B4'),
+    ('extra toets', 'C1'), ('alleen de helft', 'C3/B3'), ('binnen een jaar geen nieuwe studie', 'C3/B3'), ('geen diploma gehaald', 'C3/B3'),
+    ('basisbeurs van dit jaar', 'C3/B3'), ('volgend studiejaar opnieuw', 'C3/B3'),
+    ('premie', 'XA/XB'), ('zorgverzekering', 'XA/XB'), ('zorgpremie', 'XA/XB'), ('wordt 18', 'XA/XB'), ('18e verjaardag', 'XA/XB'),
+]
+SKIP = {'check', 'sources', 'teacher', 'changes'}
+
+
+def norm(s):
+    s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower()
+    return ' '.join(re.findall(r'[a-z0-9]+', s))
+
+
+def words(s):
+    return norm(s).split()
+
+
+def texts(x, path=''):
+    """Every string under x, with its path (lists of [id, text] pairs give the text; ids are kept but are short and never 5 words)."""
+    if isinstance(x, str):
+        yield path, x
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from texts(v, f'{path}[{i}]')
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            if path == '' and k in SKIP:
+                continue
+            yield from texts(v, f'{path}.{k}' if path else k)
+
+
+def grams(ws, n):
+    return {tuple(ws[i:i + n]) for i in range(len(ws) - n + 1)}
+
+
+def check_parts(L):
+    forms = L['check']
+    qs = (forms.get('A') or []) + (forms.get('B') or []) + (forms.get('questions') or [])
+    for Q in qs:
+        parts = [('vraag', Q['prompt'])] + [(f'optie {o[0]}' + (' (sleutel)' if o[0] == Q.get('correct') else ''), o[1]) for o in Q.get('options', [])]
+        yield Q['id'], bool(Q.get('control')), parts
+
+
+def run(L, n=5):
+    lesson = [(p, t, words(t)) for p, t in texts(L)]
+    lesson_grams = {}
+    for p, t, ws in lesson:
+        for g in grams(ws, n):
+            lesson_grams.setdefault(g, []).append(p)
+    rows, bad = [], 0
+    for qid, ctl, parts in check_parts(L):
+        hits = []
+        for label, txt in parts:
+            for g in sorted(grams(words(txt), n)):
+                if g in lesson_grams:
+                    hits.append((label, ' '.join(g), lesson_grams[g][:3]))
+        blocks = []
+        for phrase, owner in BLOCK:
+            if qid not in owner.split('/'):
+                continue
+            pat = re.compile(r'(?<![a-z0-9])' + re.escape(phrase) + r'(?![a-z0-9])')
+            where = [p for p, t, ws in lesson if pat.search(' '.join(ws))]
+            if where:
+                blocks.append((phrase, where[:3]))
+        bad += len(hits) + len(blocks)
+        rows.append((qid, ctl, len(parts), hits, blocks))
+    return rows, bad, len(lesson)
+
+
+def main(argv):
+    if not argv or argv[0] in ('-h', '--help'):
+        sys.exit(__doc__)
+    path, n, quiet = argv[0], 5, '--quiet' in argv
+    if '--n' in argv:
+        n = int(argv[argv.index('--n') + 1])
+    L = json.load(open(path, encoding='utf-8'))
+    rows, bad, nt = run(L, n)
+    if not quiet or bad:
+        print(f'Geen les op de toets: {path}, {nt} lesteksten, woordgroepen van {n} of meer woorden')
+        print(f'{"check":<6} {"delen":>5} {"overlap":>8} {"lijst":>6}  uitkomst')
+        for qid, ctl, np, hits, blocks in rows:
+            print(f'{qid + (" (c)" if ctl else ""):<6} {np:>5} {len(hits):>8} {len(blocks):>6}  {"OK" if not hits and not blocks else "OVERLAP"}')
+            for label, g, where in hits:
+                print(f'         {label}: "{g}" in {", ".join(where)}')
+            for phrase, where in blocks:
+                print(f'         lijst: "{phrase}" in {", ".join(where)}')
+        print('checkoverlap: ' + ('OK, geen enkele lestekst neemt een checkformulering over' if not bad else f'{bad} overlap(pen)'))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

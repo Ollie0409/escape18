@@ -22,7 +22,8 @@ re-extract (see below) before building.
 | engine/ | pages |
 |---|---|
 | nu-kopen-later-betalen.html | nu-kopen-later-betalen, huurder-rechten, je-eerste-contract, lenen-en-rood-staan, studieschuld, toeslag-terugbetalen, werk-rechten, zorgpremie-achterstand |
-| belasting-terug.html | belasting-terug, je-eerste-stem, rekening-blijft-liggen, route-18, studiefinanciering-mbo, verzekerd |
+| belasting-terug.html | belasting-terug, je-eerste-stem, rekening-blijft-liggen, studiefinanciering-mbo, verzekerd (route-18 until 18 Dec 2026) |
+| route-18.html | route-18 (since 18 Dec 2026, v1.1: belasting-terug plus the code behind the lesson fields `accuracy` and `guideMin`) |
 | eerste-bijbaan.html | eerste-bijbaan, op-kamers, studiefinanciering |
 | eerste-bijbaan-mbo.html | eerste-bijbaan-mbo |
 | en__belasting-terug.html | en/belasting-terug, en/rekening-blijft-liggen, en/verzekerd |
