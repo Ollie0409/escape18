@@ -39,7 +39,8 @@ Omkeerbare keuzes van de controlekamer, hier gevolgd: eerst Vlaanderen, dan NRW;
 - `python3 tools/lesfabriek/make.py check`: OK op beide branches (stap 1 bewijst dat elke Nederlandse lespagina byte voor byte gelijk blijft; stap 5 nu ook voor de Vlaamse demo).
 - `vl-klaar-voor-18.spec.mjs` (6 tests) en `de-auf-eigenen-beinen.spec.mjs` (5 tests): groen in Chromium.
 - Rookproef voor de demo's (`tests/e2e/rookproef/demo.mjs`, nieuw, naast `smoke.mjs` dat ongewijzigd blijft): GO voor `vl-klaar-voor-18:3861` en `de-auf-eigenen-beinen:4201`.
-- De volledige Chromium-suite en een deelsuite op de Duitse branch: zie het eindverslag van deze ronde.
+- Vlaamse branch, volledige Chromium-suite (669 tests) onder zware belasting van de machine (load 35 tot 46, meerdere suites tegelijk): alles groen behalve tests van Route 18 die op time-out of snelheid vallen. Route 18 is op deze branch byte voor byte gelijk aan main; drie van die tests (`route18-boss` 178, `class` 5, `route18-v12` 685) falen onder dezelfde belasting ook op main, de andere vier slagen bij een herhaling. Twee echte fouten gevonden en opgelost: `route18-v11.spec.mjs` kende de kopie van het sjabloon nog niet, en `content.spec.mjs` de nepafzender en de ontvangers van de conceptvragen.
+- Duitse branch: deelsuite lesfabriek, dates, audit-seo, lessons, didactiek, readaid, leerdoelen: 91 groen.
 
 ## Wat Olivier moet besluiten of doen
 
