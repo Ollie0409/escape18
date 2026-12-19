@@ -876,7 +876,8 @@
      "hint": "Ein neuer Kredit bezahlt alte Raten nur mit neuen Schulden.",
      "explain": "Die Schuldnerberatung der Verbraucherzentrale NRW ist kostenlos. Dort bekommt Emre Rat zu allen offenen Raten.",
      "sources": [
-      "vzNrwSchulden"
+      "vzNrwSchulden",
+      "vzNrwKoeln"
      ]
     }
    ],
@@ -1366,19 +1367,19 @@
   "bbig20": {
    "name": "BBiG § 20, Probezeit",
    "url": "https://www.gesetze-im-internet.de/bbig_2005/__20.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "bbig22": {
    "name": "BBiG § 22, Kündigung",
    "url": "https://www.gesetze-im-internet.de/bbig_2005/__22.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "mindVerg2027": {
    "name": "Bekanntmachung zur Mindestvergütung 2027 (BGBl. 2026 I Nr. 287, 30. September 2026)",
    "url": "https://www.gesetze-im-internet.de/bbimindvergfbek_2027/BJNR11F0A0026.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Gilt für Ausbildungen mit Beginn 2027; vor dem 1. Januar 2028 die Werte für 2028 prüfen"
   },
   "bibbMindVerg": {
@@ -1390,13 +1391,13 @@
   "burlg3": {
    "name": "BUrlG § 3, Dauer des Urlaubs",
    "url": "https://www.gesetze-im-internet.de/burlg/__3.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "bmasSv": {
    "name": "BMAS, Sozialversicherung (Seite vom 14. Januar 2021)",
    "url": "https://www.bmas.de/DE/Soziales/Sozialversicherung/sozialversicherung-art.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "sgb5_5": {
@@ -1414,19 +1415,19 @@
   "sgb5_175": {
    "name": "SGB V § 175, Ausübung des Wahlrechts",
    "url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "sgb4_20": {
    "name": "SGB IV § 20, Aufbringung der Mittel (325 € bei Auszubildenden)",
    "url": "https://www.gesetze-im-internet.de/sgb_4/__20.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "bmgZusatz": {
    "name": "BMG, Pressemitteilung: durchschnittlicher Zusatzbeitragssatz 2027 (30. Oktober 2026)",
    "url": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Gilt für 2027"
   },
   "gkvListe": {
@@ -1438,37 +1439,43 @@
   "vzAuskunft": {
    "name": "Verbraucherzentrale, So verlangen Sie Auskunft bei Schufa und Co. (Stand 12. November 2026)",
    "url": "https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/so-verlangen-sie-auskunft-bei-schufa-co-12756",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "vzSchufa": {
    "name": "Verbraucherzentrale, Was tun bei einem Schufa-Eintrag? (Stand 16. März 2026)",
    "url": "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/kredit-schulden-insolvenz/was-tun-bei-einem-SCHUFAeintrag-53209",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "vzNrwSchulden": {
    "name": "Verbraucherzentrale NRW, Verschuldung und Privatinsolvenz (Schuldner- und Insolvenzberatung)",
    "url": "https://www.verbraucherzentrale.nrw/as-inso",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
+   "until": "Vor dem Schuljahr 2027/28 neu prüfen"
+  },
+  "vzNrwKoeln": {
+   "name": "Verbraucherzentrale NRW, Schuldnerberatung und Verbraucherinsolvenzberatung Köln (kostenfrei)",
+   "url": "https://www.verbraucherzentrale.nrw/beratungsstellen/schuldnerberatung-koeln",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "bgb504a": {
    "name": "BGB § 504a, Beratungspflicht bei Überziehung",
    "url": "https://www.gesetze-im-internet.de/bgb/__504a.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "vzWiderruf": {
    "name": "Verbraucherzentrale, Von Widerruf bis Umtausch (Stand 13. August 2026)",
    "url": "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/von-widerruf-bis-umtausch-wenn-sie-mit-der-ware-nicht-zufrieden-sind-5117",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "bgb355": {
    "name": "BGB § 355, Widerrufsrecht und Widerrufsfrist",
    "url": "https://www.gesetze-im-internet.de/bgb/__355.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "bgb356": {
@@ -1480,7 +1487,7 @@
   "bgb187": {
    "name": "BGB § 187, Beginn einer Frist",
    "url": "https://www.gesetze-im-internet.de/bgb/__187.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "bgb312g": {
@@ -1492,7 +1499,7 @@
   "tkg56": {
    "name": "TKG § 56, Vertragslaufzeit und Kündigung",
    "url": "https://www.gesetze-im-internet.de/tkg_2021/__56.html",
-   "checked": "2026-12-11",
+   "checked": "2026-12-19",
    "until": "Vor dem Schuljahr 2027/28 neu prüfen"
   },
   "bundeswahlleiterin": {

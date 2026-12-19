@@ -1115,7 +1115,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     hardWords: 'Schwierige Wörter', letterFrom: f => 'Brief von ' + f, chatFrom: f => 'Nachrichten von ' + f, listingOf: f => 'Anzeige: ' + f, me: 'Du',
     notYet: 'noch nicht', digitsLabel: 'Ziffern für das Schloss',
     hudLock: 'Das Schloss', allDone: 'Alle Räume geschafft', roomOf: (i, n) => `Raum ${i} von ${n}`,
-    consent: 'Escape 18 speichert nur, welche Antworten die Klasse wählt, nie Namen.', privacyMore: 'Datenschutz (englisch)',
+    consent: 'Escape 18 speichert nur, welche Antworten die Klasse wählt, nie Namen.', privacyMore: 'Datenschutz (Entwurf)',
     klasIs: 'Klasse', klasLabel: 'Klassencode', klasHelp: 'Er steht an der Tafel. Kein Code? Lasst das Feld leer.', klasErr: 'Dieser Code stimmt nicht. Schaut noch einmal an die Tafel oder lasst das Feld leer.',
     eyebrowStart: (n, m) => `Escape 18 · ${n} Räume · etwa ${m} Minuten`, roomsList: 'Die Räume', lockItem: n => `Das Schloss mit ${n} Ziffern`,
     howTitle: 'So geht es', rules: ['Spielt in eurer Gruppe an einem Bildschirm. Sprecht über jede Frage.', 'Falsch? Ihr bekommt einen Tipp und versucht es noch einmal.', 'Es zählt, wie viele Fragen ihr beim ersten Versuch richtig habt. Tempo zählt nicht.', 'Lest in Ruhe, eure Lehrkraft achtet auf die Zeit. Ihr kommt nicht weiter? Nehmt einen Hinweis.', 'Jeder Raum gibt euch eine Ziffer. Schreibt sie auf. Mit allen Ziffern öffnet ihr das Schloss.'],
@@ -1810,7 +1810,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // ----- shared pieces -----
   const brand = () => `<a class="brand" href="../${lang === 'nl' ? '' : '?lang=' + lang}"><span class="mark" aria-hidden="true">18</span><span><b>Escape 18</b><small>${esc(L.title)}</small></span></a>`;
   const langSwitch = () => LESSON_LANGS.length < 2 ? '' : `<div class="langs" role="group" aria-label="${t('langLabel')}"><span class="lab" aria-hidden="true">${t('langLabel')}</span>${LESSON_LANGS.map(x => `<button data-act="lang" data-v="${x}" lang="${x}" aria-pressed="${x === lang}">${esc(I.TABLE[x].langName)}</button>`).join('')}</div>`;
-  const privacyHref = () => '../privacy.html?lang=en'; // no German privacy page yet
+  const privacyHref = () => 'datenschutz.html'; // concept page of this demo (Entwurf, 19 Dec 2026)
   // Pupil header (MoneyWays test, 11 Nov 2026): calm progress only, "Kamer 2 van 4" and the digits found. No running clock, no hint penalty in seconds and
   // no bar under the header (the room bar under the clock read as a countdown on the screen where pairs read the documents). Time-keeping is the
   // teacher's (board timer). Hints are still counted and logged as before (r.hints, r.pen, `sec` in the logs is real time without penalties).

@@ -229,8 +229,8 @@
  },
  "de-auf-eigenen-beinen": {
   "engine": "de-auf-eigenen-beinen.html.tpl",
-  "build": "de-auf-eigenen-beinen-20261211-2c7e205-eedfdce",
-  "data_sha1": "2c7e2053de974fba7755307d10a0bb8e8433d7be",
-  "engine_sha1": "edfdce55ffce12d2344079a74fc4916c8ba8d357"
+  "build": "de-auf-eigenen-beinen-20261219-331b3bb-e64a7b3",
+  "data_sha1": "331b3bbbfb16c64d3f9a64fa33b208527775a70b",
+  "engine_sha1": "64a7b380ac82b53f4a348d7ca7b27460ef6b5a43"
  }
 }

@@ -6,6 +6,7 @@
 // Verbraucherzentralen; every person, company, contract, chat, e-mail, payslip and the data copy are fictional and labelled "(erfunden)".
 import { test, expect, SITE, playLesson, lessonData } from '../lib/fixtures.mjs';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { REPO } from '../lib/servers.mjs';
 
 const SLUG = 'de-auf-eigenen-beinen';
@@ -38,7 +39,8 @@ test('de-auf-eigenen-beinen: noindex, not listed anywhere, German page, official
   const urls = Object.values(L.sources).map(s => s.url);
   expect(urls.length).toBeGreaterThan(20);
   for (const u of urls) expect(u, u).toMatch(OFFICIAL);
-  for (const s of Object.values(L.sources)) expect(s.checked).toBe('2026-12-11');
+  for (const s of Object.values(L.sources)) expect(['2026-12-11', '2026-12-19']).toContain(s.checked); // 19 Dec 2026: independent fact check (docs/expansie/de-faktencheck.md)
+  for (const k of ['bbig20', 'bbig22', 'mindVerg2027', 'burlg3', 'bmasSv', 'sgb5_175', 'vzAuskunft', 'vzSchufa', 'vzWiderruf', 'bgb355', 'tkg56', 'vzNrwKoeln']) expect(L.sources[k].checked, k).toBe('2026-12-19');
   const txt = JSON.stringify(L);
   // verified rules and amounts (read on 11 Dec 2026)
   for (const s of ['mindestens 1 Monat und höchstens 4 Monate', 'jederzeit kündigen, ohne Frist', 'E-Mail oder Chat reichen nicht', '764 €', '902 €', '1.031 €', '1.070 €',
@@ -89,4 +91,21 @@ test('de-auf-eigenen-beinen: teacher screen in German with the answer key, the s
   const app = page.locator('#app');
   for (const s of ['Stundenverlauf', 'Lektion starten', 'Klassencode', 'Besprechung je Raum', '11. Dezember 2026']) await expect(app).toContainText(s);
   await expect(page.locator('meta[name="e18-stop"]')).toHaveAttribute('content', '28');
+});
+
+test('de-auf-eigenen-beinen: Lehrkräfteblatt (pdf) in German with code, date and placeholders; Impressum and Datenschutz are drafts (19 Dec 2026)', async ({ page }) => {
+  const t = execFileSync('pdftotext', ['-q', REPO + '/' + SLUG + '/lehrkraefteblatt.pdf', '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
+  for (const s of ['lehrkräfteblatt', 'auf eigenen beinen', '4201', 'stundenverlauf', 'lösungen', '[projekt-e-mail]', '[name stiftung]', 'lektions-build de-auf-eigenen-beinen-']) expect(t.toLowerCase(), s).toContain(s);
+  expect(t).not.toMatch(/@gmail\.com|docent|leerling|\bkamer\b/i);
+  for (const f of ['impressum.html', 'datenschutz.html']) {
+    const h = fs.readFileSync(REPO + '/' + SLUG + '/' + f, 'utf8');
+    expect(h, f).toContain('<meta name="robots" content="noindex">');
+    expect(h, f).toContain('Entwurf, nicht freigegeben');
+    expect(h, f).toContain('[Name Stiftung]');
+    expect(h, f).not.toMatch(/@gmail\.com|Anmerkungen für Olivier/);
+  }
+  expect(fs.readFileSync(REPO + '/' + SLUG + '/impressum.html', 'utf8')).toContain('§ 5 DDG');
+  // the lesson's privacy link goes to the draft Datenschutzerklärung of this demo
+  await page.goto(SITE() + SLUG + '/');
+  await expect(page.locator('a[href="datenschutz.html"]').first()).toBeVisible();
 });

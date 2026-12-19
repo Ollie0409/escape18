@@ -9,7 +9,7 @@ the nl and en tables, so this page gets its own template: a copy of nu-kopen-lat
     decimal commas in the class results;
   - the read aid (Lesehilfe) in German, reading aloud with a German voice of the device;
   - no results logging: the endpoint is always empty, so the page sends nothing (no answers, no feedback); the teacher screen
-    says so. A German Datenschutzerklaerung and Impressum do not exist yet; the privacy link goes to the English page;
+    says so. the privacy link goes to the concept Datenschutzerklaerung de-auf-eigenen-beinen/datenschutz.html (Entwurf, with impressum.html; 19 Dec 2026);
   - the pointer label "Kijk hier" in the CSS says "Schau hier" (with the new style hashes in the CSP);
   - the inert meta e18-stop says 28, the stop minute of the lesson plan.
 The existing templates are never edited. Run it again after a change to nu-kopen-later-betalen.html.tpl, then
@@ -40,7 +40,7 @@ DE = r"""  const de = {
     hardWords: 'Schwierige Wörter', letterFrom: f => 'Brief von ' + f, chatFrom: f => 'Nachrichten von ' + f, listingOf: f => 'Anzeige: ' + f, me: 'Du',
     notYet: 'noch nicht', digitsLabel: 'Ziffern für das Schloss',
     hudLock: 'Das Schloss', allDone: 'Alle Räume geschafft', roomOf: (i, n) => `Raum ${i} von ${n}`,
-    consent: 'Escape 18 speichert nur, welche Antworten die Klasse wählt, nie Namen.', privacyMore: 'Datenschutz (englisch)',
+    consent: 'Escape 18 speichert nur, welche Antworten die Klasse wählt, nie Namen.', privacyMore: 'Datenschutz (Entwurf)',
     klasIs: 'Klasse', klasLabel: 'Klassencode', klasHelp: 'Er steht an der Tafel. Kein Code? Lasst das Feld leer.', klasErr: 'Dieser Code stimmt nicht. Schaut noch einmal an die Tafel oder lasst das Feld leer.',
     eyebrowStart: (n, m) => `Escape 18 · ${n} Räume · etwa ${m} Minuten`, roomsList: 'Die Räume', lockItem: n => `Das Schloss mit ${n} Ziffern`,
     howTitle: 'So geht es', rules: ['Spielt in eurer Gruppe an einem Bildschirm. Sprecht über jede Frage.', 'Falsch? Ihr bekommt einen Tipp und versucht es noch einmal.', 'Es zählt, wie viele Fragen ihr beim ersten Versuch richtig habt. Tempo zählt nicht.', 'Lest in Ruhe, eure Lehrkraft achtet auf die Zeit. Ihr kommt nicht weiter? Nehmt einen Hinweis.', 'Jeder Raum gibt euch eine Ziffer. Schreibt sie auf. Mit allen Ziffern öffnet ihr das Schloss.'],
@@ -180,7 +180,7 @@ CODE = [
      "    de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'] };", 1),
     ("return `${d} ${(MONTHS[lang] || MONTHS.nl)[m - 1]} ${y}`; };", "return `${d}${lang === 'de' ? '.' : ''} ${(MONTHS[lang] || MONTHS.nl)[m - 1]} ${y}`; };", 1),
     ("return lang === 'nl' ? String(r).replace('.', ',') : String(r); };", "return lang !== 'en' ? String(r).replace('.', ',') : String(r); };", 1),
-    ("  const privacyHref = () => '../privacy.html' + (lang === 'nl' ? '' : '?lang=' + lang);", "  const privacyHref = () => '../privacy.html?lang=en'; // no German privacy page yet", 1),
+    ("  const privacyHref = () => '../privacy.html' + (lang === 'nl' ? '' : '?lang=' + lang);", "  const privacyHref = () => 'datenschutz.html'; // concept page of this demo (Entwurf, 19 Dec 2026)", 1),
     # read aid in German
     ("var NAMES = ['Leeshulp', 'Leeshulp: groot', 'Leeshulp: extra groot'];", "var NAMES = ['Lesehilfe', 'Lesehilfe: groß', 'Lesehilfe: extra groß'];", 1),
     ("bar.setAttribute('aria-label', 'Leeshulp');", "bar.setAttribute('aria-label', 'Lesehilfe');", 1),
