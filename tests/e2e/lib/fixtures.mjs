@@ -34,9 +34,10 @@ export const test = base.extend({
     // A beacon to Google is recorded in localStorage['e18-test-beacons'] instead of sent: Chromium does not route a beacon sent while a page
     // unloads, so it would bypass the mock (the trap proxy would stop it). The engine's call, URL and payload stay observable.
     // 5 Dec 2026 (audit block 2): the engine sends the pagehide batch with fetch keepalive (no cookies) in place of sendBeacon; that call
-    // is recorded the same way. The reading time before a shown answer (E18-GATE, 8 s) is shortened for the suite.
+    // is recorded the same way. The reading time before a shown answer (E18-GATE, 8 s) is shortened for the suite, and so are the two waits of
+    // Route 18 v1.1 (18 Dec 2026): the read time after a wrong answer (10 s) and the moment before "Naar de eindcheck" at the open lock (2.5 s).
     await context.addInitScript(() => {
-      window.E18_GATE_MS = 120;
+      window.E18_GATE_MS = 120; window.E18_READ_MS = 120; window.E18_OPEN_MS = 60;
       const of = window.fetch && window.fetch.bind(window);
       if (of) window.fetch = function (url, init) {
         if (init && init.e18Pagehide && /^https:\/\/script\.google(usercontent)?\.com\//.test(String(url))) {
@@ -174,6 +175,8 @@ export async function playLesson(page, L, opts = {}) {
       const prompt = await page.locator('#qp').textContent(), roomTitle = await page.locator('.esc-hud .esc-h1').textContent();
       const hit = findQ(L, prompt, roomTitle); if (!hit) throw new Error('question not in lesson data: ' + prompt);
       const { Q } = hit;
+      // Route 18 v1.1: after a wrong answer the pair reads first (the answers are locked until #nudge says data-read="ok")
+      if (await page.locator('#nudge[data-read="wait"]').count()) await page.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]'), null, { timeout: 15000 });
       const tries = await page.locator('#nudge').count() ? 1 : 0;
       if (opts.hints && await page.locator('[data-act="hint"]').count()) await page.locator('[data-act="hint"]').click();
       const wrong = (opts.wrongTwice && tries < 2) || (opts.wrongFirst && tries === 0);

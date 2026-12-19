@@ -182,6 +182,7 @@ class Lesson:
         self.nchk = len([q for q in d['check']['A'] if not q.get('control')])  # audit 4 Dec block 2: scored items; the control item comes on top
         self.nctl = len(d['check']['A']) - self.nchk
         self.rooms = d['rooms']; self.nrooms = len(self.rooms)
+        self.guide = d.get('guideMin') or 0  # Route 18 v1.1: board guide time per room (minutes)
         self.edition = edition; self.paper_pages = paper_pages
         self.short = next((f for f in t.get('faq', []) if re.search(r'\b30 minuten\b', f['q'])), None)
         m = re.search(r'klastimer op (\d+) minuten', self.short['a']) if self.short else None
@@ -236,6 +237,10 @@ def sec_lesplan(L):
         if sl.get('title') and p.get('title') == sl['title']:
             scr = f'Slotvraag onder Afsluiten. Leerlingenschermen: Mijn plan (als-dan-plan): "{d["plan"]["intro"]}" Niet verstuurd en niet bewaard. Of het papiertje "{sl["title"]}".'
         scr = scr.format(N=NUM.get(L.nchk, L.nchk).capitalize(), C=' en een controlevraag' if L.nctl else '', m=L.esc_min)
+        if L.guide and key == 'Escape':  # Route 18 v1.1 (18 Dec 2026): a fixed guide time per room on the board, stars on the pupil screens
+            scr = scr.replace('Projectiemodus toont per kamer een richttijd. Leerlingenschermen tonen geen klok.',
+                              f'Projectiemodus toont een richttijd van {L.guide} minuten per kamer. Leerlingenschermen tonen geen klok'
+                              + (', wel hun sterren voor vragen die in één keer goed zijn.' if d.get('accuracy') else '.'))
         if 'at' in p:
             skip = r'Stop op' if OPT.get('stop_prefix') else r'(Op|Stop op)'
             pre = '' if re.match(rf'{skip} minuut {p["at"]}\b', p['text']) else f'<b>Stop op minuut {p["at"]}.</b> '
@@ -253,7 +258,7 @@ def sec_lesplan(L):
     h = head('Lesplan', L.title, sub, L.stop) + aud + f'<p><b>Doel.</b> {e(t["goal"])}</p>'
     h += f'<h2>Lesplan van {L.total} minuten<small>de tekst in kolom 3 staat zo op het docentenscherm</small></h2>'
     h += '<table><tr><th>Lesminuut</th><th>Duur</th><th>Wat u doet</th><th>Wat het scherm laat zien</th></tr>' + ''.join(rows) + '</table>'
-    h += f'<p class="small">De escape duurt {L.esc_min} minuten (minuut {L.esc_from} tot {L.stop}). De klastimer heeft de knoppen {L.timers}. Richttijd: de tijd van de escape gelijk verdeeld over de kamers. Met Esc ga je terug naar het docentenscherm.</p>'
+    h += f'<p class="small">De escape duurt {L.esc_min} minuten (minuut {L.esc_from} tot {L.stop}). De klastimer heeft de knoppen {L.timers}. ' + (f'Richttijd: {L.guide} minuten per kamer. Daarna de eindcheck en de vraag Snel klaar? op het eindscherm.' if L.guide else 'Richttijd: de tijd van de escape gelijk verdeeld over de kamers.') + ' Met Esc ga je terug naar het docentenscherm.</p>'
     h += f'<h2>De {NUM.get(L.nrooms, L.nrooms)} kamers<small>kern per kamer, zoals onder Nabespreken per kamer</small></h2>'
     for i, r in enumerate(L.rooms, 1):
         where = f' ({e(r["where"])})' if r.get('where') else ''
@@ -386,7 +391,7 @@ def sec_gids(L):
     h += f'<li>Open <b>{L.url}/#docent</b> op het digibord. Alleen via deze docentlink ziet u de knop Voor de docent; leerlingen zien hem niet.</li>'
     h += '<li>Bovenaan staan de knoppen Projectiemodus, Probleem?, Naar het leerlingscherm.</li>'
     h += '<li>Kies Ja of Nee bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Er is geen standaardkeuze. Tik dan op <b>Start de les</b>. U ziet de klascode van 5 tekens, de korte link en een QR-code.</li>'
-    h += f'<li>Kies bij de klastimer een tijd ({L.timers}). De les zelf is {L.esc_min} min. Tik op <b>Projectiemodus</b>: groot op het bord, met klok, klascode, link, QR, de regels en een richttijd per kamer. Esc brengt u terug.</li>'
+    h += f'<li>Kies bij de klastimer een tijd ({L.timers}). De les zelf is {L.esc_min} min. Tik op <b>Projectiemodus</b>: groot op het bord, met klok, klascode, link, QR, de regels en een richttijd ' + (f'van {L.guide} minuten per kamer' if L.guide else 'per kamer') + '. Esc brengt u terug.</li>'
     h += f'<li>Op het stopmoment (minuut {L.stop}) tikt u op <b>Stop de escape</b>. Het bord zegt wat leerlingen nu doen. Hun schermen hebben geen verbinding met uw scherm: ze tikken zelf op We stoppen.</li>'
     h += '<li>Antwoorden en de code staan in gesloten vakken <b>Toon antwoorden</b> ("Niet tonen op het bord"). Eerst komt "Dit is voor de docent. Laat dit niet aan leerlingen zien." Open ze alleen als het bord uit staat. Of gebruik het geprinte antwoordblad.</li>'
     h += '<li>Na de les: <b>Lesverslag</b> (alleen op uw scherm, printen kan) en <b>Hoe ging de les?</b> (verstuurd als u op Verstuur feedback tikt).</li></ol>'
