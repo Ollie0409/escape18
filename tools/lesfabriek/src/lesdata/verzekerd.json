@@ -450,15 +450,15 @@
                     "options": [
                         [
                             "a",
-                            "Nee hoor. Tot je klaar bent met school blijf je gratis meeverzekerd bij je ouders. Je hoeft niks te doen."
+                            "Nee hoor. Tot je klaar bent met school blijf je gratis meeverzekerd bij je ouders. Je hoeft dus niks te doen en ook niks na te kijken."
                         ],
                         [
                             "b",
-                            "Klopt. Je hebt nu een eigen zorgverzekering nodig, en daar hoort premie bij. Kijk na of dat geregeld is. Ben je niet verzekerd? Dan krijg je een brief van het CAK, en later een boete."
+                            "Klopt. Je hebt nu een eigen zorgverzekering nodig. Kijk na of dat geregeld is. Ben je niet verzekerd? Dan krijg je een brief van het CAK en later een boete."
                         ],
                         [
                             "c",
-                            "Klopt, maar alleen als je op kamers gaat. Zolang je thuis woont, regelen je ouders alles."
+                            "Klopt, maar alleen als je op kamers gaat. Zolang je thuis woont, regelen je ouders alles voor je en betaal jij niets zelf."
                         ],
                         [
                             "d",
@@ -601,15 +601,15 @@
                 "options": [
                     [
                         "a",
-                        "Niets. Tot ze op kamers gaat, hoeft dat niet."
+                        "Niets. Zolang ze thuis woont, hoeft ze zelf niets te regelen."
                     ],
                     [
                         "b",
-                        "Ze krijgt een brief van het CAK. Regelt ze het dan niet, dan volgt een boete."
+                        "Ze krijgt een brief van het CAK. Doet ze niets, dan volgt een boete."
                     ],
                     [
                         "c",
-                        "De huisarts stuurt haar meteen een boete."
+                        "De huisarts meldt het bij de gemeente en die stuurt een boete."
                     ]
                 ],
                 "correct": "b",
@@ -1680,7 +1680,7 @@
                 [
                     "1",
                     "Antwoord aan Yara",
-                    "Klopt. Je hebt nu een eigen zorgverzekering nodig, en daar hoort premie bij. Kijk na of dat geregeld is. Ben je niet verzekerd? Dan krijg je een brief van het CAK, en later een boete."
+                    "Klopt. Je hebt nu een eigen zorgverzekering nodig. Kijk na of dat geregeld is. Ben je niet verzekerd? Dan krijg je een brief van het CAK en later een boete."
                 ],
                 [
                     "1",
