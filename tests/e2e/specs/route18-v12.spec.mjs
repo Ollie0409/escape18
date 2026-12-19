@@ -269,7 +269,7 @@ test('a case closes with a note (digit, drawing, line) and no input; the room ev
   await expect(p.locator('#bonus')).toHaveCount(0);
   await expect(p.locator('.v12-closed')).toContainText('Dit neem je mee' + L.rooms[0].remember);
   await p.locator('#nextroom').click();
-  await recallTap(p, L); // 6 minutes: within the 2 minutes behind case 1 that Weet je nog? allows
+  // 6 minutes is a minute behind case 1: more than the half minute that Weet je nog? allows, so it is skipped
   await expect(p.locator('.esc-hud .esc-h1')).toHaveText('Het archief');
   await expect(p.locator('.esc-swap')).toHaveText('Wissel: nu leest rechts voor en klikt links. Overleg voor je tikt.');
   await waitQueueEmpty(p);
@@ -771,7 +771,7 @@ test('leren en belang, data: no cue words in 1c, boss items no longer like C1 or
   // W9: Weet je nog? before case 2, 3 and 4, never before case 1
   expect(R['z1-kiezen'].recall).toBeUndefined();
   for (const id of ['z2-beginnen', 'z3-aanmelden', 'z4-kijken']) { const rc = R[id].recall; expect(rc.options).toHaveLength(3); expect(rc.options.map(o => o[0])).toContain(rc.correct); expect(rc.fix).toBeTruthy(); for (const s of rc.sources) expect(L.sources[s], id + ' ' + s).toBeTruthy(); }
-  expect(L.recallLagSec).toBe(120);
+  expect(L.recallLagSec).toBe(30);
   // W11: goal 3 promises what everyone practises
   expect(L.teacher.goal).toMatch(/weet wat een negatief bindend studieadvies \(bsa\) betekent/);
   // sources: every new sentence has a comment with a quote; the DUO pages read on 19 December 2026
