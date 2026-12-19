@@ -1520,12 +1520,12 @@
     "from": 6,
     "to": 30,
     "title": "Escape",
-    "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast. Op het bord staat per zaak een richttijd. Is een tweetal snel? Dan krijgt het vanzelf bonuspuzzels, en na de eindcheck de vraag Snel klaar?"
+    "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast. Op het bord staat per zaak een richttijd. Is een tweetal snel? Dan krijgt het vanzelf bonuspuzzels. Kast open? Dan eerst de eindcheck en daarna de eindbaas: snelle vragen tegen de klok, 2 tot 4 minuten. Elke ster geeft 5 seconden starttijd. Daarna Snel klaar?"
    },
    {
     "at": 30,
     "title": "Stop",
-    "text": "Staat de klastimer op 00:00? Dan gaat elk tweetal via We stoppen naar de eindcheck, ook wie nog niet klaar is. Lees de code niet voor. Later begonnen? Stop toch als de klastimer op 00:00 staat."
+    "text": "Staat de klastimer op 00:00? Dan gaat elk tweetal via We stoppen naar de eindcheck, ook wie nog niet klaar is. De eindbaas stopt vanzelf bij 24 minuten. Lees de code niet voor. Later begonnen? Stop toch als de klastimer op 00:00 staat."
    },
    {
     "from": 30,
@@ -1537,7 +1537,7 @@
     "from": 33,
     "to": 40,
     "title": "Nabespreken",
-    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Vraag welke zaak het lastigst was en begin daar. Vraag naar ervaringen, niet naar punten. Haalde de klas zaak 4 niet? Lees zaak 4 voor uit de papieren versie in het pakket en doe daarna het papiertje. Dit is het belangrijkste deel van de les. Kort het nooit in tot minder dan 5 minuten."
+    "text": "Vraag met handopsteken: wie had bij de startcheck 3 of 4 goed? En bij de eindcheck? Wie heeft het hoogste getal bij de eindbaas? Schrijf het als klasrecord op het bord, zonder naam. Vraag welke zaak het lastigst was en begin daar. Vraag naar ervaringen, niet naar punten. Haalde de klas zaak 4 niet? Lees zaak 4 voor uit de papieren versie in het pakket en doe daarna het papiertje. Dit is het belangrijkste deel van de les. Kort het nooit in tot minder dan 5 minuten."
    },
    {
     "from": 40,
@@ -1558,7 +1558,7 @@
    "één papiertje \"Mijn volgende stap\" per leerling, vooraf geprint",
    "de spelleiderskaart (één A4)"
   ],
-  "tip": "Elke zaak heeft twee puzzels in verschillende vormen: sorteren, fouten aantikken, een keuze met voorwaarden of een antwoord in een chat. Na een fout ziet het tweetal hoeveel er goed was, een tip en een gevolg in het verhaal, en leest het eerst 10 seconden. Bij sorteren en fouten aantikken kan het dan laten zien wat nog niet klopt; dat telt als hint. Na twee fouten ziet het het goede antwoord. Elke puzzel die in één keer goed is, zonder hint, geeft een ster. Een tweetal dat voorligt op de richttijd krijgt een bonuspuzzel; die kan de rang alleen hoger maken. Bij de open kast krijgt het tweetal een rang: brons, zilver of goud. Zaak 1 is de langste. Zeg tegen de klas: overleg eerst, dan pas tikken.",
+  "tip": "Elke zaak heeft twee puzzels in verschillende vormen: sorteren, fouten aantikken, een keuze met voorwaarden of een antwoord in een chat. Na een fout ziet het tweetal hoeveel er goed was, een tip en een gevolg in het verhaal, en leest het eerst 10 seconden. Bij sorteren en fouten aantikken kan het dan laten zien wat nog niet klopt; dat telt als hint. Na twee fouten ziet het het goede antwoord. Elke puzzel die in één keer goed is, zonder hint, geeft een ster. Een tweetal dat voorligt op de richttijd krijgt een bonuspuzzel; die kan de rang alleen hoger maken. Bij de open kast krijgt het tweetal een rang: brons, zilver of goud. Zaak 1 is de langste. Zeg tegen de klas: overleg eerst, dan pas tikken. Na de eindcheck komt de eindbaas: snelle vragen tegen de klok, met een nepmail van \"DUO\" om de tekens van nep aan te tikken. Er wordt niets van verstuurd.",
   "care": [
    "Laat de leerlingen hun papiertje niet inleveren. Het is van hen. Wilt u het in het LOB-dossier? Vraag de leerling het zelf te laten zien of te fotograferen. Stel het niet verplicht.",
    "Zeg niet welke route beter is. Vraag wat bij de leerling past: hoe wil je leren, en wat wil je later doen? In zaak 2 stoppen oud-leerlingen met hun opleiding. Zeg erbij dat twijfelen bij elke route kan.",
@@ -1591,6 +1591,10 @@
    {
     "q": "Mag ik op dinsdag uit school voor een meeloopdag?",
     "a": "Vraag toestemming bij je school, via je mentor of decaan."
+   },
+   {
+    "q": "Telt de eindbaas mee?",
+    "a": "Nee. De eindbaas komt na de eindcheck en er wordt niets van verstuurd. Alleen het hoogste getal blijft op dit apparaat staan, als record."
    }
   ],
   "closing": "Noem één datum die je dit schooljaar niet mag missen. En noem één dag waarop je een opleiding gaat beleven.",
@@ -1868,6 +1872,24 @@
    "url": "https://www.studiekeuze123.nl/wat-ga-jij-kiezen/artikel/open-dag-meeloopdag-en-proefstuderen",
    "checked": "2026-11-07",
    "until": "No set date (definitions)"
+  },
+  "duoFraude": {
+   "name": "DUO, Fraude melden (een sms of e-mail van DUO die u niet vertrouwt)",
+   "url": "https://duo.nl/particulier/fraude-melden.jsp",
+   "checked": "2026-12-19",
+   "until": "No set date; check Jan 2027"
+  },
+  "fhEmail": {
+   "name": "Fraudehelpdesk, Hoe herken ik valse e-mail?",
+   "url": "https://www.fraudehelpdesk.nl/fraude/beoordeel-verdachte-e-mail/",
+   "checked": "2026-12-19",
+   "until": "No set date; check Jan 2027"
+  },
+  "roPhishing": {
+   "name": "Rijksoverheid, Wat is phishing?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/cybercrime-en-cybersecurity/phishing",
+   "checked": "2026-12-19",
+   "until": "No set date; check Jan 2027"
   }
  },
  "readAid": true,
@@ -1900,6 +1922,10 @@
    [
     "Waartoe",
     "Wie deze regels kent, mist minder snel een plek en betaalt geen geld terug dat niet hoeft."
+   ],
+   [
+    "Eindbaas",
+    "Na de kast: snelle vragen tegen de klok. Elke ster geeft tijd."
    ]
   ],
   "button": "Open zaak 1"
@@ -1956,7 +1982,615 @@
   {
    "v": "1.2",
    "date": "2026-12-18",
-   "text": "Het kantoor van de decaan (pilotafwijking 4): vier zaken met puzzels in vier vormen (sorteren, fouten aantikken, een keuze met voorwaarden, een antwoord in een chat), een proloog, een briefje met een cijfer per zaak en een archiefkast. Na een fout zie je hoeveel er goed was; bij sorteren en aantikken kun je dan laten zien wat nog niet klopt (telt als hint). Snelle tweetallen krijgen bonuspuzzels, die de rang alleen hoger kunnen maken. Goud vanaf 6 van de 8 puzzels in één keer goed, zilver vanaf 4. Start- en eindcheck en slotcode 4379 zijn niet veranderd."
+   "text": "Het kantoor van de decaan (pilotafwijking 4): vier zaken met puzzels in vier vormen (sorteren, fouten aantikken, een keuze met voorwaarden, een antwoord in een chat), een proloog, een briefje met een cijfer per zaak en een archiefkast. Na een fout zie je hoeveel er goed was; bij sorteren en aantikken kun je dan laten zien wat nog niet klopt (telt als hint). Snelle tweetallen krijgen bonuspuzzels, die de rang alleen hoger kunnen maken. Goud vanaf 6 van de 8 puzzels in één keer goed, zilver vanaf 4. Start- en eindcheck en slotcode 4379 zijn niet veranderd. Na de eindcheck de eindbaas Het spreekuur: snelle vragen in vier vormen tegen de klok (goed +15 seconden, fout -5), met een nepmail om de tekens van nep aan te tikken; starttijd 60 seconden plus 5 per ster, hoogstens 120. Er wordt niets van verstuurd."
   }
- ]
+ ],
+ "boss": {
+  "_note": "Eindbaas Het spreekuur (Olivier, 19 december 2026; pilotafwijking 4, A13). Na de eindcheck, alleen als de kast open is. Er wordt niets van verstuurd. Starttijd: baseSec + perStarSec x de punten van de route (sterren, een halve ster telt half), hoogstens maxStartSec, nooit voorbij de klastimer. Feiten in de vragen komen uit de zaken (zelfde bronnen); de nepmail uit duoFraude, fhEmail en roPhishing.",
+  "kicker": "Eindbaas",
+  "title": "Het spreekuur",
+  "story": "Mevrouw Bakker is terug. Voor haar deur staat een rij leerlingen met snelle vragen. Help er zo veel mogelijk voordat de tijd op is.",
+  "goal": "Help je ze allemaal? Dan versla je de eindbaas.",
+  "baseSec": 60,
+  "perStarSec": 5,
+  "maxStartSec": 120,
+  "minSec": 30,
+  "rightSec": 15,
+  "wrongSec": 5,
+  "mailSec": 60,
+  "points": 10,
+  "combo": [
+   3,
+   6
+  ],
+  "ranks": [
+   [
+    0,
+    "Stagiair"
+   ],
+   [
+    100,
+    "Assistent"
+   ],
+   [
+    250,
+    "Decaan"
+   ],
+   [
+    450,
+    "Topdecaan"
+   ]
+  ],
+  "order": [
+   "tf",
+   "tf",
+   "tap",
+   "mail",
+   "sort",
+   "ptf",
+   "tf",
+   "tap",
+   "tf",
+   "sort",
+   "tf",
+   "tf",
+   "tap",
+   "sort",
+   "tf",
+   "tf"
+  ],
+  "items": [
+   {
+    "id": "b-vwo",
+    "type": "tf",
+    "text": "Met een vwo-diploma mag je ook naar het mbo.",
+    "answer": true,
+    "fix": "Waar: met vwo staan mbo, hbo en universiteit open.",
+    "sources": [
+     "roDiplomas",
+     "kmHavoVwo"
+    ]
+   },
+   {
+    "id": "b-havo",
+    "type": "tf",
+    "text": "Met een havodiploma kun je meteen naar de universiteit.",
+    "answer": false,
+    "fix": "Niet waar: met havo eerst naar het hbo. Met een hbo-propedeuse kun je meestal door.",
+    "sources": [
+     "roDiplomas",
+     "skPropedeuse"
+    ]
+   },
+   {
+    "id": "b-mbo4",
+    "type": "tf",
+    "text": "Met een mbo 4-diploma mag je naar het hbo.",
+    "answer": true,
+    "fix": "Waar: mbo 4 geeft toegang tot het hbo.",
+    "sources": [
+     "roDiplomas"
+    ]
+   },
+   {
+    "id": "b-21",
+    "type": "tf",
+    "text": "Ben je 21 of ouder, zonder het juiste diploma? Dan kun je soms een toelatingsonderzoek doen.",
+    "answer": true,
+    "fix": "Waar: vanaf 21 kan dat soms.",
+    "sources": [
+     "roToelating"
+    ]
+   },
+   {
+    "id": "b-lening",
+    "type": "tf",
+    "text": "Stop je in jaar 1 vóór 1 februari? Dan wordt ook je lening een gift.",
+    "answer": false,
+    "fix": "Niet waar: een lening betaal je altijd terug.",
+    "sources": [
+     "duoEerstejaars"
+    ]
+   },
+   {
+    "id": "b-maart",
+    "type": "tf",
+    "text": "Stopt je studiefinanciering per 1 maart? Dan helpt de 1-februariregel je niet meer.",
+    "answer": true,
+    "fix": "Waar: de studiefinanciering moet vóór 1 februari stoppen.",
+    "sources": [
+     "duoEerstejaars"
+    ]
+   },
+   {
+    "id": "b-bsa",
+    "type": "tf",
+    "text": "Met een negatief bsa mag je meestal wel aan een andere opleiding beginnen.",
+    "answer": true,
+    "fix": "Waar: een andere opleiding mag meestal wel.",
+    "sources": [
+     "roBsa",
+     "roDeadline"
+    ]
+   },
+   {
+    "id": "b-mbolink",
+    "type": "tf",
+    "text": "Voor een mbo-opleiding meld je je aan via Studielink.",
+    "answer": false,
+    "fix": "Niet waar: bij het mbo meld je je aan bij de school zelf, uiterlijk 1 april.",
+    "sources": [
+     "roMboAanmelden"
+    ]
+   },
+   {
+    "id": "b-fixus",
+    "type": "tf",
+    "text": "Een opleiding met een numerus fixus heeft een vast aantal plekken.",
+    "answer": true,
+    "fix": "Waar. Aanmelden kan dan tot en met 15 januari.",
+    "sources": [
+     "roFixus"
+    ]
+   },
+   {
+    "id": "b-laat",
+    "type": "tf",
+    "text": "Meld je je na 1 mei aan voor een bachelor? Dan kan de opleiding je weigeren.",
+    "answer": true,
+    "fix": "Waar: te laat aangemeld geeft meestal geen recht meer op toelating.",
+    "sources": [
+     "roDeadline",
+     "skAanmelden"
+    ]
+   },
+   {
+    "id": "b-mee",
+    "type": "tf",
+    "text": "Op een meeloopdag loop je meestal een gewone lesdag mee met een student.",
+    "answer": true,
+    "fix": "Waar: je zit dan in de echte lessen.",
+    "sources": [
+     "skActiviteiten"
+    ]
+   },
+   {
+    "id": "b-open",
+    "type": "tf",
+    "text": "Voor een open dag moet je je altijd eerst aanmelden.",
+    "answer": false,
+    "fix": "Niet waar: voor een open dag vaak niet. Voor meelopen en proefstuderen meestal wel.",
+    "sources": [
+     "skActiviteiten"
+    ]
+   },
+   {
+    "id": "b-gmail",
+    "type": "ptf",
+    "text": "Een echte mail van DUO kan van een Gmail-adres komen.",
+    "answer": false,
+    "fix": "Niet waar: DUO mailt niet vanaf Gmail of Hotmail.",
+    "sources": [
+     "duoFraude"
+    ]
+   },
+   {
+    "id": "b-home",
+    "type": "ptf",
+    "text": "Bij DUO log je zelf in via de homepage, niet via een link in een mail.",
+    "answer": true,
+    "fix": "Waar: DUO zet geen link naar de inlogpagina in een mail.",
+    "sources": [
+     "duoFraude"
+    ]
+   },
+   {
+    "id": "b-lina",
+    "type": "tap",
+    "prompt": "Lina haalt in juni haar havodiploma. Waar kan ze daarna meteen heen?",
+    "n": 2,
+    "options": [
+     [
+      "mbo",
+      "Mbo"
+     ],
+     [
+      "hbo",
+      "Hbo"
+     ],
+     [
+      "wo",
+      "Universiteit"
+     ]
+    ],
+    "correct": [
+     "hbo",
+     "mbo"
+    ],
+    "fix": "Met havo: mbo en hbo. De universiteit pas na een hbo-propedeuse.",
+    "sources": [
+     "roDiplomas"
+    ]
+   },
+   {
+    "id": "b-data",
+    "type": "tap",
+    "prompt": "Welke datums zijn een deadline voor aanmelden? Voor een opleiding die in september begint.",
+    "n": 3,
+    "options": [
+     [
+      "jan",
+      "15 januari"
+     ],
+     [
+      "feb",
+      "1 februari"
+     ],
+     [
+      "apr",
+      "1 april"
+     ],
+     [
+      "mei",
+      "1 mei"
+     ],
+     [
+      "sep",
+      "1 september"
+     ]
+    ],
+    "correct": [
+     "apr",
+     "jan",
+     "mei"
+    ],
+    "fix": "15 januari (numerus fixus), 1 april (mbo) en 1 mei (andere bachelors). 1 februari hoort bij stoppen in jaar 1.",
+    "sources": [
+     "roFixus",
+     "roMboAanmelden",
+     "roDeadline"
+    ]
+   },
+   {
+    "id": "b-vooraf",
+    "type": "tap",
+    "prompt": "Waarvoor meld je je meestal vooraf aan?",
+    "n": 2,
+    "options": [
+     [
+      "open",
+      "Open dag"
+     ],
+     [
+      "mee",
+      "Meeloopdag"
+     ],
+     [
+      "proef",
+      "Proefstuderen"
+     ]
+    ],
+    "correct": [
+     "mee",
+     "proef"
+    ],
+    "fix": "Meelopen en proefstuderen. Voor een open dag vaak niet.",
+    "sources": [
+     "skActiviteiten"
+    ]
+   },
+   {
+    "id": "b-gift",
+    "type": "tap",
+    "prompt": "Je stopt in jaar 1 vóór 1 februari en alle punten kloppen. Wat wordt een gift?",
+    "n": 3,
+    "options": [
+     [
+      "bb",
+      "Basisbeurs"
+     ],
+     [
+      "ab",
+      "Aanvullende beurs"
+     ],
+     [
+      "rp",
+      "Reisproduct"
+     ],
+     [
+      "le",
+      "Lening"
+     ]
+    ],
+    "correct": [
+     "ab",
+     "bb",
+     "rp"
+    ],
+    "fix": "Basisbeurs, aanvullende beurs en reisproduct van dat jaar. Een lening betaal je altijd terug.",
+    "sources": [
+     "duoEerstejaars"
+    ]
+   },
+   {
+    "id": "b-datum",
+    "type": "sort",
+    "prompt": "Welke deadline hoort erbij?",
+    "buckets": [
+     [
+      "jan",
+      "15 jan"
+     ],
+     [
+      "apr",
+      "1 apr"
+     ],
+     [
+      "mei",
+      "1 mei"
+     ]
+    ],
+    "rows": [
+     [
+      "fy",
+      "Fysiotherapie (numerus fixus)"
+     ],
+     [
+      "sp",
+      "Sport en bewegen (mbo 4)"
+     ],
+     [
+      "ict",
+      "HBO-ICT (geen numerus fixus)"
+     ]
+    ],
+    "correct": {
+     "fy": "jan",
+     "sp": "apr",
+     "ict": "mei"
+    },
+    "fix": "Numerus fixus 15 januari, mbo 1 april, andere bachelors 1 mei.",
+    "sources": [
+     "roFixus",
+     "roMboAanmelden",
+     "roDeadline"
+    ]
+   },
+   {
+    "id": "b-feb",
+    "type": "sort",
+    "prompt": "Helpt de 1-februariregel? Allemaal hbo, niemand begint dit studiejaar opnieuw.",
+    "buckets": [
+     [
+      "ja",
+      "Ja"
+     ],
+     [
+      "nee",
+      "Nee"
+     ]
+    ],
+    "rows": [
+     [
+      "d",
+      "Jaar 1, stopt per 1 december"
+     ],
+     [
+      "a",
+      "Jaar 1, stopt per 1 april"
+     ],
+     [
+      "t",
+      "Jaar 2, stopt per 1 november"
+     ]
+    ],
+    "correct": {
+     "d": "ja",
+     "a": "nee",
+     "t": "nee"
+    },
+    "fix": "Alleen jaar 1 met stoppen vóór 1 februari. In jaar 2 kreeg je al eerder prestatiebeurs.",
+    "sources": [
+     "duoEerstejaars",
+     "skFeb"
+    ]
+   },
+   {
+    "id": "b-dag",
+    "type": "sort",
+    "prompt": "Wat past bij wie?",
+    "buckets": [
+     [
+      "open",
+      "Open dag"
+     ],
+     [
+      "mee",
+      "Meeloopdag"
+     ],
+     [
+      "proef",
+      "Proefstuderen"
+     ]
+    ],
+    "rows": [
+     [
+      "r1",
+      "Ik wil rondkijken bij allerlei opleidingen."
+     ],
+     [
+      "r2",
+      "Ik wil een dag in de echte lessen zitten."
+     ],
+     [
+      "r3",
+      "Ik wil een minicollege en een opdracht met andere scholieren."
+     ]
+    ],
+    "correct": {
+     "r1": "open",
+     "r2": "mee",
+     "r3": "proef"
+    },
+    "fix": "Rondkijken: open dag. Echte lessen: meeloopdag. Minicollege en opdracht: proefstuderen.",
+    "sources": [
+     "skActiviteiten"
+    ]
+   },
+   {
+    "id": "b-route",
+    "type": "sort",
+    "prompt": "Mag dit meteen na het diploma?",
+    "buckets": [
+     [
+      "ja",
+      "Mag meteen"
+     ],
+     [
+      "nee",
+      "Niet meteen"
+     ]
+    ],
+    "rows": [
+     [
+      "v",
+      "Vwo, dan universiteit"
+     ],
+     [
+      "h",
+      "Havo, dan universiteit"
+     ],
+     [
+      "m",
+      "Mbo 4, dan hbo"
+     ]
+    ],
+    "correct": {
+     "v": "ja",
+     "h": "nee",
+     "m": "ja"
+    },
+    "fix": "Vwo naar de universiteit en mbo 4 naar het hbo mogen meteen. Havo eerst naar het hbo.",
+    "sources": [
+     "roDiplomas"
+    ]
+   }
+  ],
+  "mail": {
+   "id": "b-mail",
+   "intro": "Ping! Daan stuurt mevrouw Bakker een mail door: \"Kreeg ik van DUO. Moet ik inloggen?\"",
+   "task": "Tik de 5 tekens van nep aan. Deze mail heeft een eigen klok. De klok van de rij wacht.",
+   "stamp": "Oefening: dit is een nepmail. DUO heeft hem niet gestuurd.",
+   "n": 5,
+   "_bronnen": {
+    "_uitleg": "Bron per kenmerk van nep, gelezen op 19 december 2026. Alleen primaire bronnen: duo.nl, fraudehelpdesk.nl en rijksoverheid.nl.",
+    "from": "duoFraude: \"DUO stuurt geen e-mails vanuit platforms als Gmail of Hotmail.\" Het adres heeft een streepje voor @gmail.com; zo een Gmail-adres kan niet bestaan, dus het is van niemand.",
+    "haast": "fhEmail: \"Is de toon van de e-mail dwingend en moet u heel snel reageren?\"",
+    "link": "duoFraude: \"Ook zet DUO geen link naar de inlogpagina in de e-mails.\" en \"Bij DUO logt u altijd in vanaf de homepage met uw eigen Digid of Europees inlogmiddel.\"",
+    "bank": "fhEmail: \"Een bank of (overheids)organisatie vraagt u niet om gegevens in te vullen via een link in een e-mail.\"",
+    "taal": "fhEmail: \"Valt u iets op aan de gebruikte woorden, spelling of grammatica?\"",
+    "todo": "roPhishing: klik nooit op links in een e-mail of sms die u niet vertrouwt, en waarschuw altijd de Fraudehelpdesk. duoFraude: e-mails die u niet vertrouwt, kunt u voorleggen aan het meldpunt van DUO (het adres staat op die pagina).",
+    "opmaak": "Geen logo, kleur of huisstijl van DUO. De knop is geen link en er staat geen webadres in."
+   },
+   "parts": [
+    [
+     "from",
+     "Van",
+     "DUO Studiefinanciering <duo-studiefinanciering@gmail.com>",
+     true,
+     "Afzender: DUO mailt niet vanaf Gmail of Hotmail.",
+     [
+      "duoFraude"
+     ]
+    ],
+    [
+     "subj",
+     "Onderwerp",
+     "Je uitbetaling van januari",
+     false,
+     "Geen teken: dit kan in een echte mail ook staan.",
+     []
+    ],
+    [
+     "date",
+     "Datum",
+     "dinsdag 12 januari 2027, 07:52",
+     false,
+     "Geen teken: een gewone datum.",
+     []
+    ],
+    [
+     "p1",
+     "",
+     "Er ging iets mis met de uitbetaling van je studiefinanciering.",
+     false,
+     "Geen teken: dit kan in een echte mail ook staan.",
+     []
+    ],
+    [
+     "haast",
+     "",
+     "Reageer binnen 24 uur. Anders stopt je studiefinanciering voorgoed.",
+     true,
+     "Haast en dreigen: je moet heel snel reageren.",
+     [
+      "fhEmail"
+     ]
+    ],
+    [
+     "link",
+     "knop",
+     "Log hier in met DigiD",
+     true,
+     "Link om in te loggen: DUO zet die niet in een mail. Log zelf in via de homepage van DUO.",
+     [
+      "duoFraude"
+     ]
+    ],
+    [
+     "bank",
+     "",
+     "Vul daarna je bankgegevens in. Dan zetten we je geld klaar.",
+     true,
+     "Vraag om gegevens via een link: een organisatie vraagt dat niet in een mail.",
+     [
+      "fhEmail"
+     ]
+    ],
+    [
+     "taal",
+     "",
+     "Het geld word binnen 2 dagen overgemaakt.",
+     true,
+     "Taalfout: \"word\" moet \"wordt\" zijn.",
+     [
+      "fhEmail"
+     ]
+    ],
+    [
+     "p2",
+     "",
+     "Vragen? Kijk op duo.nl.",
+     false,
+     "Geen teken: de echte site noemen kan iedereen.",
+     []
+    ],
+    [
+     "groet",
+     "",
+     "Met vriendelijke groet, Dienst Uitvoering Onderwijs",
+     false,
+     "Geen teken: een nette groet kan iedereen typen.",
+     []
+    ]
+   ],
+   "greeting": "Hoi Daan,",
+   "todo": "Twijfel je? Klik niet op de link. Log zelf in via de homepage van DUO. Meld de mail bij de Fraudehelpdesk.",
+   "todoSources": [
+    "roPhishing",
+    "duoFraude"
+   ]
+  },
+  "shortSec": 150
+ }
 }

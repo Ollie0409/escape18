@@ -22,7 +22,9 @@ def rooms_block(L):
     out = ['<h2>Wat leerlingen doen, zaak voor zaak</h2>',
            '<p>Na de startcheck lezen de tweetallen een korte proloog: ze nemen het kantoor van de decaan over. Daarna spelen ze vier zaken op één '
            'scherm. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van een jaarplanner. Een tweetal '
-           'dat voorligt op de richttijd krijgt per zaak een bonuspuzzel. Antwoorden en de code staan alleen op het docentenscherm en in het docentblad.</p>',
+           'dat voorligt op de richttijd krijgt per zaak een bonuspuzzel. Antwoorden en de code staan alleen op het docentenscherm en in het docentblad.'
+           + (' Wie de kast opent, doet daarna de eindcheck en speelt dan de eindbaas: snelle vragen tegen de klok, met een nepmail om de tekens van nep '
+              'aan te tikken. Elke ster uit de zaken geeft extra tijd. Van de eindbaas wordt niets verstuurd.' if L.get('boss') else '') + '</p>',
            '<ol class="rooms">']
     for i, R in enumerate(L['rooms'], 1):
         docs = '; '.join(e(doc_title(D)) for D in R.get('docs', {}).values() if doc_title(D))

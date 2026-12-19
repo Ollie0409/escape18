@@ -171,7 +171,7 @@ test('sort: right first time gives a star; wrong shows "x van n goed", the conse
   await answerQ(p, Q, false);
   await expect(p.locator('#stargot')).toContainText('Een ster erbij!');
   await expect(p.locator('#hudstars .r18-hn')).toHaveText('1');
-  await expect(p.locator('#hudstars .sr')).toHaveText('Sterren: 1. Goud vanaf 6 sterren.');
+  await expect(p.locator('#hudstars .sr')).toHaveText('Sterren: 1. Goud vanaf 6 sterren. Starttijd van de eindbaas: 65 seconden.'); // 60 + 5 x 1 star
   await waitQueueEmpty(p);
   const a = mock.backend.events().filter(e => e.cls === t.code && e.type === 'answer');
   expect(a[0].data).toMatchObject({ room: 'z1-kiezen', q: 'z1a-inbox', choice: ['i1-om', 'i2-ja', 'i3-om', 'i4-ja', 'i5-ja', 'i6-om'], first: false, tries: 2, right: false });
@@ -339,7 +339,7 @@ test('prologue and start line: the start line above the start check (the checks 
   await playLesson(p, L, { stopAt: 'pro' });
   await expect(p.locator('#proh')).toBeFocused();
   await expect(p.locator('#proh')).toHaveText('Het kantoor van de decaan');
-  await expect(p.locator('.v12-pro dt')).toHaveText(['Waartoe']); // review 18 Dec 2026: the roles are on case 1 and the game rules on the start screen
+  await expect(p.locator('.v12-pro dt')).toHaveText(['Waartoe', 'Eindbaas']); // 19 Dec 2026: the eindbaas is announced in the prologue // review 18 Dec 2026: the roles are on case 1 and the game rules on the start screen
   await expect(p.locator('#progo')).toHaveText('Open zaak 1');
   await p.locator('#progo').click();
   await expect(p.locator('.esc-swap')).toHaveText('Lezer (links) leest zacht voor. Klikker (rechts) tikt als jullie het eens zijn.');
@@ -450,7 +450,7 @@ test('beloning: half a star for right at the second try (not after the Hint butt
   await answerQ(p, Q, true); await readOk(p); await answerQ(p, Q, false);
   await expect(p.locator('#stargot.half')).toContainText('Een halve ster erbij!');
   await expect(p.locator('#hudstars .r18-hn')).toHaveText('½');
-  await expect(p.locator('#hudstars .sr')).toHaveText('Sterren: een halve. Goud vanaf 6 sterren.');
+  await expect(p.locator('#hudstars .sr')).toHaveText('Sterren: een halve. Goud vanaf 6 sterren. Starttijd van de eindbaas: 63 seconden.'); // 60 + 5 x a half star
   await expect(p.locator('#v12next')).toContainText('Goed zo. Nog 1 puzzel, dan gaat slot 1 open.');
   await p.locator('[data-act="next-q"]').click(); Q = await qOf(p, L);
   // the Hint button before the answer: no half star at the second try
@@ -500,7 +500,7 @@ test('teacher: one timer of 24 minutes; the board shows the guide time per case;
   await page.locator('#tproj').click();
   await expect(page.locator('#tclock')).toHaveText('24:00');
   await expect(page.locator('.p-rooms li .p-ru')).toHaveText(['klaar bij 19:00', 'klaar bij 15:00', 'klaar bij 11:00', 'klaar bij 07:00', 'klaar bij 00:00']);
-  await expect(page.locator('.p-rooms li.p-after')).toContainText('Archiefkast, eindcheck, daarna Snel klaar?');
+  await expect(page.locator('.p-rooms li.p-after')).toContainText('Archiefkast, eindcheck, eindbaas, daarna Snel klaar?');
   await expect(page.locator('.p-note')).toContainText('Om 00:00 gaat elk tweetal via We stoppen naar de eindcheck.');
   await expect(page.locator('.p-rh')).toHaveText('Zaken met richttijd');
 });

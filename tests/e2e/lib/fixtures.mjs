@@ -140,6 +140,7 @@ export async function playLesson(page, L, opts = {}) {
       const $ = s => document.querySelector(s);
       if ($('form[data-form="start"]')) return 'start';
       if ($('form[data-form="check"]')) return 'check-' + $('form[data-form="check"]').dataset.phase;
+      if ($('[data-boss]') || $('.bx-hud')) return 'boss'; // Route 18 v1.2 eindbaas
       if ($('#opennext')) return 'open';
       if ($('#pskip')) return 'stop';
       if ($('form[data-form="lock"]')) return 'lock';
@@ -202,6 +203,12 @@ export async function playLesson(page, L, opts = {}) {
       await page.locator('#opennext').click();
     } else if (view === 'stop') {
       await page.locator('#pskip').click();
+    } else if (view === 'boss') { // Route 18 v1.2 eindbaas, after the end check: opts.boss 'play' plays it (opts.bossOpts), else it is skipped
+      if (opts.stopAt === 'boss') return seen;
+      if (opts.boss === 'play') { await playBoss(page, L, opts.bossOpts || {}); continue; }
+      const k = page.locator('#bossskip, #bossdone'); if (await k.count()) { await k.first().click(); continue; }
+      if (await page.locator('#bosspause').count()) { await page.locator('#bosspause').click(); await page.locator('#bossstop').click(); continue; } // started at once (little class time): stop it
+      throw new Error('boss: no way out of ' + (await page.evaluate(() => (document.querySelector('[data-boss]') || {}).dataset?.boss)));
     } else if (view === 'win') {
       if (opts.feedback && await page.locator('[data-act="send-pfb"]').count()) {
         await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').click();
@@ -215,6 +222,36 @@ export async function playLesson(page, L, opts = {}) {
     }
   }
   throw new Error('too many steps: ' + seen.slice(-10).join(' > '));
+}
+
+// Route 18 v1.2 eindbaas (19 Dec 2026): plays the boss from its intro to its end screen. opts.wrong: answer every n-th item wrong (0: never),
+// opts.mailFinds: how many signs of the fake mail to tap (default all), opts.stay: stay on the end screen (else on to the end screen of the lesson),
+// opts.max: stop before the item after that many (the boss keeps running).
+// Returns the item types seen.
+export async function playBoss(page, L, opts = {}) {
+  const B = L.boss, seen = [], norm2 = s => String(s || '').replace(/\s+/g, ' ').trim();
+  if (await page.locator('#bossgo').count()) await page.locator('#bossgo').click();
+  for (let step = 0; step < 200; step++) {
+    const kind = await page.evaluate(() => { const e = document.querySelector('[data-boss]'); return e ? e.dataset.boss : document.querySelector('.bx-hud') ? 'hud' : 'none'; });
+    if (kind === 'end' || kind === 'skip' || kind === 'none') { if (!opts.stay && await page.locator('#bossdone').count()) await page.locator('#bossdone').click(); return seen.concat(kind); }
+    if (kind === 'pause') { await page.locator('#bossresume').click(); continue; }
+    if (kind === 'mail-review') { await page.locator('#bossmailnext').click(); continue; }
+    if (opts.max && seen.length >= opts.max) return seen;
+    seen.push(kind);
+    const n = seen.length, wrong = opts.wrong && n % opts.wrong === 0;
+    if (kind === 'mail') {
+      const signs = B.mail.parts.filter(p => p[3]).map(p => p[0]), k = opts.mailFinds == null ? signs.length : opts.mailFinds;
+      for (const id of signs.slice(0, k)) await page.locator(`[data-act="boss-part"][data-v="${id}"]`).click();
+      if (k < signs.length) await page.locator('#bossmaildone').click();
+      continue;
+    }
+    const q = norm2(await page.locator('#bq').textContent());
+    const it = B.items.find(x => norm2(x.text || x.prompt) === q); if (!it) throw new Error('boss item not in lesson data: ' + q);
+    if (it.type === 'tf' || it.type === 'ptf') await page.locator(`[data-act="boss-tf"][data-v="${(it.answer !== !!wrong) ? 1 : 0}"]`).click();
+    else if (it.type === 'tap') { const want = wrong ? [it.options.find(o => !it.correct.includes(o[0]))[0]] : it.correct; for (const v of want) await page.locator(`[data-act="boss-tog"][data-v="${v}"]`).click(); await page.locator('#bossok').click(); }
+    else if (it.type === 'sort') { for (const [id] of it.rows) { const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await page.locator(`input[data-bsort="${id}"][value="${want}"]`).check(); } await page.locator('#bossok').click(); }
+  }
+  throw new Error('boss: too many steps');
 }
 
 export async function answerQ(page, Q, wrong) {
