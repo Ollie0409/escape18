@@ -100,6 +100,12 @@ var Gemeente = (function () {
       if (buurt && resultaat === 'h3') { buurt.setAttribute('tabindex', '-1'); buurt.scrollIntoView(); buurt.focus({ preventScroll: true }); }
     }
     else if (oud) { kies.value = oud; toon(oud, false, false); }
+    /* In de app rond je 18e: de gemeente uit je profiel (staat al op dit toestel; komt niet in het adres). */
+    else if (typeof win.APP_PROFIEL_GEMEENTE === 'function') {
+      var pg = null;
+      try { pg = bekend(win.APP_PROFIEL_GEMEENTE()); } catch (e) { pg = null; }
+      if (pg) { kies.value = pg; toon(pg, false, false); }
+    }
     if (eerst && oud && eerst !== oud) {
       meld('Op dit toestel staat ' + DATA[oud].naam + '. Deze link laat ' + DATA[eerst].naam + ' zien.');
     }

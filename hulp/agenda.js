@@ -30,7 +30,7 @@ var Ics = (function () {
     return a;
   }
 
-  /* afspraken: [{datum, titel, tekst, rrule}] (hele dag, herinnering om 9.00 uur)
+  /* afspraken: [{datum, titel, tekst, rrule, vooraf}] (hele dag, herinnering om 9.00 uur)
      opties: {neutraal, nu, rnd} */
   function kalender(afspraken, o) {
     var stamp = o.nu.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
@@ -41,8 +41,10 @@ var Ics = (function () {
       L.push('BEGIN:VEVENT', 'UID:' + hex(o.rnd(16)) + '@herinnering', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(d),
         'DTEND;VALUE=DATE:' + ymd(eind));
       if (a.rrule) L.push('RRULE:' + a.rrule);
-      L.push('SUMMARY:' + esc(a.titel), 'DESCRIPTION:' + esc(a.tekst), 'TRANSP:TRANSPARENT',
-        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(a.titel), 'TRIGGER;RELATED=START:PT9H', 'END:VALARM', 'END:VEVENT');
+      L.push('SUMMARY:' + esc(a.titel), 'DESCRIPTION:' + esc(a.tekst), 'TRANSP:TRANSPARENT');
+      /* a.vooraf (optioneel, in dagen): extra melding om 9.00 uur zoveel dagen ervoor (gebruikt door de app rond je 18e) */
+      if (a.vooraf > 0) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(a.titel), 'TRIGGER;RELATED=START:-P' + (a.vooraf - 1) + 'DT15H', 'END:VALARM');
+      L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(a.titel), 'TRIGGER;RELATED=START:PT9H', 'END:VALARM', 'END:VEVENT');
     });
     L.push('END:VCALENDAR');
     return { tekst: L.map(vouw).join('\r\n') + '\r\n', aantal: afspraken.length };
