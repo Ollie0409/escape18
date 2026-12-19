@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Template for pilotpakket/verzekerd-spelleiderskaart.pdf: the teacher's one A4 for Verzekerd na je 18e v1.2 "Het kantoor van de geldcoach"
+     (concept-afwijking 8, docs/pilot-afwijkingen.md), made like the card of Route 18 v1.2 (tools/spelleiderskaart-route-18.html). Front: the game
+     leader's card. Back: waartoe, the hook to economie and the mentoruur, an activity before and after, the fallback. No school names, no new facts
+     or rules of the lesson, no money prizes, never the lock code. The answers to the statements come from the lesson data (debrief, teacher.plan).
+     Build from the repo root: python3 tools/html2pdf.py tools/spelleiderskaart-verzekerd.html pilotpakket/verzekerd-spelleiderskaart.pdf -->
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Spelleiderskaart Verzekerd na je 18e (sjabloon) | Escape 18</title><style>
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:100 900;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}
+@page{size:A4;margin:11mm 13mm 12mm}*{box-sizing:border-box}
+body{margin:0;font:9.8pt/1.3 'Atkinson Hyperlegible',Arial,sans-serif;color:#10262f}
+.hd{display:flex;align-items:center;gap:8px;border-bottom:2px solid #036b66;padding-bottom:4px;margin-bottom:6px}
+.badge{width:24px;height:24px;border-radius:6px;background:#f2b43c;color:#2a1d00;font:700 11.5pt/24px Archivo,Arial,sans-serif;text-align:center;flex:none}
+.t{font:800 15.5pt/1.1 Archivo,Arial,sans-serif;letter-spacing:.01em}.r{margin-left:auto;font-size:8.4pt;color:#33474e;text-align:right}
+h2{font:700 8.6pt/1.2 Archivo,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#036b66;margin:7px 0 2px}
+p{margin:2px 0}ul,ol{margin:2px 0 2px 16px;padding:0}li{margin:1px 0}
+.board{display:grid;grid-template-columns:1.55fr 1fr;gap:8px;margin-top:3px}
+.bl{border:1.4px solid #10262f;border-radius:7px;padding:5px 8px;font-family:Archivo,Arial,sans-serif;font-size:9.1pt;line-height:1.35}
+.bl p{display:grid;grid-template-columns:74px 1fr;gap:4px;margin:1px 0}.bl b{color:#036b66}.br{border:1.4px dashed #10262f;border-radius:7px;padding:5px 8px;font-family:Archivo,Arial,sans-serif;font-size:9.1pt}
+.br p{margin:0 0 14px}.br p:last-child{margin:0}
+.say{background:#fdf1d8;border-left:4px solid #f2b43c;border-radius:5px;padding:3px 8px;margin:3px 0;font-style:italic}
+.m{font-weight:700;color:#036b66}.row{display:grid;grid-template-columns:24mm 1fr;gap:6px;margin:3px 0;align-items:start}
+.row>.m{font:700 8.8pt/1.3 Archivo,Arial,sans-serif;color:#036b66;padding-top:1px}
+.note{margin-top:6px;border:1.3px solid #036b66;border-radius:7px;padding:4px 8px}
+.no{margin-top:5px;border:1.3px solid #a3313a;background:#f8dfe1;border-radius:7px;padding:4px 8px}
+.small{font-size:8.2pt;color:#33474e}
+.pb{break-before:page}.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box{border:1.3px solid #036b66;border-radius:7px;padding:5px 8px;margin-top:6px}
+.box h3{font:700 9.4pt/1.2 Archivo,Arial,sans-serif;margin:0 0 2px;color:#036b66}
+body{font-size:9.5pt}.row{margin:2px 0}
+</style></head><body>
+<div class="hd"><div class="badge">18</div><div class="t">Verzekerd · Kantoor van de geldcoach</div><div class="r">Spelleiderskaart · lesversie 1.2 · 45 minuten · klastimer 24 minuten<br>Voor havo 4 en 5, vwo 5 en 6. Niet voor vmbo-t en mbo 2.</div></div>
+
+<h2>Vooraf op het bord</h2>
+<div class="board"><div class="bl">
+<p><b>MISSIE</b> open de archiefkast van de geldcoach</p>
+<p><b>STERREN</b> in één keer goed, zonder hint: een ster. Tweede poging goed, zonder hint of hulpknop: een halve.</p>
+<p><b>RANG</b> goud vanaf 6 van de 8 sterren, zilver vanaf 4. Een bonuspuzzel maakt de rang nooit lager.</p>
+<p><b>KLASDOEL</b> zo veel mogelijk tweetallen met goud</p>
+<p><b>RICHTTIJD</b> zaak 1 klaar bij 19:00 · zaak 2 bij 14:00 · zaak 3 bij 09:00 · zaak 4 bij 04:00</p>
+<p><b>REGEL</b> overleg eerst. De lezer leest zacht voor, de klikker tikt pas als jullie het eens zijn.</p>
+<p><b>EINDBAAS</b> kast open? Rustig de eindcheck, dan het spreekuur: snelle vragen tegen de klok. Elke ster geeft 5 seconden extra.</p>
+</div><div class="br"><p><b>VALKUILEN</b></p><p>&nbsp;</p><p><b>GOUD:</b> ____ tweetallen</p><p><b>KLASRECORD EINDBAAS:</b> ____ punten</p><p><b>CHECK MET DATUM:</b> ____ van ____ leerlingen</p></div></div>
+<p class="small">Projectiemodus toont dezelfde richttijden. Zet het bord in projectiemodus voordat de klas meekijkt. Papiertjes "Mijn verzekeringscheck" vooraf bij de laptops, één per leerling. Rekenmachine mag. Eén stopmoment: 00:00.</p>
+
+<div class="row"><div class="m">Minuut 0 tot 2</div><div><b>Klassikale start: de klasvideo.</b> Apparaten aan, daarna schermen even dicht. Speel de klasvideo van versie 1.2 (docenten/videos.html); die van versie 1.1 past niet meer. Anders, lees voor:
+<p class="say">"Nieuwe missie: de geldcoach is ziek. Jullie nemen zijn kantoor over en openen zijn archiefkast. Jullie hebben 24 minuten. Verzonnen mensen en polissen, echte wet. Vier zaken, elk twee puzzels; elke zaak opent een slot. In één keer goed, zonder hint? Een ster. Fout? Dan lees je eerst 10 seconden. Links leest zacht voor, rechts klikt; wissel bij elke zaak. Kast open? Na de eindcheck wacht de eindbaas: vragen tegen de klok. Elke ster geeft 5 seconden extra. Eerst een paar korte vragen: wat weet je al?"</p>
+Noem nog geen regel of bedrag: die komen na de startcheck. Loopt het inloggen op minuut 4 nog? Sla dit dan over.</div></div>
+
+<div class="row"><div class="m">Minuut 2 tot 6</div><div>Inloggen en startcheck, zonder hints. <span class="say"><b>Zeg bij de startcheck:</b> "De eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt."</span></div></div>
+
+<div class="row"><div class="m">Minuut 6</div><div><b>Start de klastimer (24 minuten).</b> Eerst een korte proloog. Zeg: "Zaak 4 is rekenen: lees eerst het voorbeeld. Wissel bij elke zaak: wie las, klikt nu."</div></div>
+
+<div class="row"><div class="m">Tijdens de escape</div><div><b>Loop rond.</b> Geef nooit het antwoord. Vraag: "Welke regel? Welk artikel?"<ul>
+<li><b>Sorteren:</b> laat de lezer per regel hardop zeggen welk vak het wordt en waarom.</li>
+<li><b>Fouten aantikken:</b> het aantal staat in de opdracht. Laat elke regel naast de regels leggen.</li>
+<li><b>Rekenen:</b> wijs op het uitgewerkte voorbeeld boven de som. Eerst het eigen risico.</li>
+<li><b>Na een fout</b> blijven de keuzes staan. Toon wat nog niet klopt telt als hint.</li>
+<li><b>Weet je nog?</b> Zaak 2 tot 4 beginnen met één vraag over de vorige zaak, zonder ster of straf. Help daar niet.</li>
+<li>Bonuspuzzel: alleen voor wie voorligt. Noem af en toe de richttijd.</li></ul></div></div>
+
+<div class="row"><div class="m">Kast open?</div><div>Rangkaart, dan de eindcheck (zeg: "Neem de tijd, je eindbaastijd staat vast.") en de <b>eindbaas</b> (2 tot 4 minuten, met een nepmail van een verzonnen zorgverzekeraar; er wordt niets verstuurd). <b>Daarna:</b> Snel klaar?; een valkuil in VALKUILEN (zaak, het logische foute antwoord, de regel); het papiertje met een datum.</div></div>
+
+<div class="row"><div class="m">Klastimer 00:00</div><div><b>Stop.</b> "Iedereen tikt op We stoppen en dan op Naar de eindcheck." Ook wie nog niet klaar is. De eindcheck duurt 3 minuten; een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00.</div></div>
+
+<div class="row"><div class="m">Daarna 7 minuten</div><div><b>Score</b> (1 min): "Handen omhoog: wie had goud? Wie heeft bij de eindbaas het hoogste getal?" Schrijf het aantal bij GOUD en het hoogste getal als klasrecord, zonder naam. <b>Vier stellingen</b> van het eindscherm (5 min, nooit korter). Stem tegelijk: 1 vinger klopt, 2 klopt niet. Eén leerling zegt waarom, dan het antwoord. <b>Alle vier kloppen niet.</b> 1: inboedel kies je zelf, ook op kamers. 2: huisarts en huisartsenpost: geen eigen risico. 3: met 18 regel je een eigen zorgverzekering, anders een brief van het CAK en later een boete. 4: bij een grote rekening betaal je meer (tot € 900). <b>Sluit af:</b> "Wat ga jij deze maand checken?"</div></div>
+
+<div class="row"><div class="m">Laatste 5 minuten</div><div><b>Mijn verzekeringscheck</b> (3 min): het papiertje, met een datum en met wie. Niemand vertelt hoe het thuis zit. Dan: "Hand op als je check een datum heeft." Aantal bij CHECK MET DATUM. <b>Feedback</b> (2 min): "Scroll naar Wat vonden jullie ervan? Kies samen en tik op Verstuur." Koos u Nee? Vul de klasstrook in.</div></div>
+
+<div class="no"><b>Niet doen:</b> geen nieuwe regels of bedragen, code niet voorlezen, geen namen, niet vragen hoe het thuis zit, geen verzekering aanraden.</div>
+
+<div class="pb"></div>
+<div class="hd"><div class="badge">18</div><div class="t">Verzekerd na je 18e · achterkant</div><div class="r">Waartoe, haak, ervoor en erna, terugval</div></div>
+
+<div class="box"><h3>Waartoe (voorlezen, 1 zin)</h3><p class="say">"Na je 18e regel je dit zelf. Wie het weet, voorkomt een boete, een rekening die niemand betaalt en geld dat je misloopt."</p></div>
+
+<div class="box"><h3>Haak aan economie en mentoruur</h3><p>Zaak 4 past bij economie, domein G (risico en verzekeren: eigen risico tegen premiekorting, het verwachte schadebedrag in de bonus). Zaak 1 en 3 passen bij het mentoruur: wat je regelt als je 18 wordt. Dit is een voorstel van Escape 18, geen koppeling aan een examenprogramma. Begrippen uit de les: verplicht en vrijwillig, aansprakelijk, uitsluiting, eigen risico, premiekorting, misleiden.</p></div>
+
+<div class="cols">
+<div class="box"><h3>Ervoor (5 minuten, in een les ervoor)</h3><p>"Schrijf op welke verzekeringen je kent. Nog niets opzoeken."</p><p class="small">Dit raakt de regels van de startcheck niet.</p></div>
+<div class="box"><h3>Erna (10 tot 15 minuten, in de les erna)</h3><p>"Laat je papiertje zien, als je wilt. Is je check gedaan? Leg in 30 seconden één regel uit aan je buur."</p><p class="small">Zet in uw feedback of en wanneer u dit deed: het kan de terugblik na 3 tot 5 weken beïnvloeden.</p></div>
+</div>
+
+<div class="box"><h3>Valt de les uit in de klas?</h3><ul>
+<li>Werkt versie 1.2 niet op de apparaten van de school? Typ op het docentenscherm het reserveadres <b>ollie0409.github.io/escape18/verzekerd-v11/#docent</b>. Dat is versie 1.1 van dezelfde les, met dezelfde start- en eindcheck. Op dezelfde computer houdt u uw klascode. Zet de nieuwe link op het bord.</li>
+<li>Geen internet? Gebruik Kamers op papier (leerlingen) en Antwoorden (docent) uit het pilotpakket.</li>
+<li>Laat ons weten dat u terugviel en waarom (feedback onderaan het docentenscherm).</li></ul></div>
+
+<div class="note"><b>Wat er verandert in versie 1.2.</b> Vier zaken in een verhaal, puzzels in verschillende vormen, een briefje per zaak en een archiefkast. Vragen met meer antwoorden zijn sorteerpuzzels: elke regel een vak. Bij het rekenen een uitgewerkt voorbeeld. Zaak 2 tot 4 beginnen met Weet je nog?. Na de eindcheck een eindbaas tegen de klok; daarvan wordt niets verstuurd, alleen het hoogste getal blijft als record op het apparaat. De nabespreking heeft vier stellingen; het papiertje vraagt een check met een datum. De start- en eindcheck en wat er wordt bewaard, zijn gelijk aan versie 1.1. Er wordt nooit een naam bewaard.</div>
+</body></html>
