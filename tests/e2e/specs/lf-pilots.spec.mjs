@@ -120,6 +120,7 @@ test('pilot packs: the letter says "zonder namen en zonder antwoorden per tweeta
   const packs = fs.readdirSync(path.join(REPO, 'pilotpakket')).filter(f => f.endsWith('.pdf') && !f.endsWith('-spelleiderskaart.pdf')); // the game leader's card of Route 18 (18 Dec 2026) is no pack
   expect(packs).toHaveLength(21);
   const OLD_ENG = new Set(['eerste-maand.pdf', 'je-eerste-maand-vmbo.pdf']); // older engine: no chosen letter, right, clue or hard
+  const ZAKEN = new Set(['route-18.pdf', 'verzekerd.pdf']); // the zaken engine of Route 18 v1.2, also Verzekerd v1.2 (concept-afwijking 8): no room key, a cabinet
   const NEW = ['of het antwoord uiteindelijk goed was', 'hoe vaak jullie de kamersleutel probeerden (0 tot 2)',
     'Per checkvraag ook welke optie jullie kozen (een letter) en of het de extra vraag is die niet in de les zit', 'wat het lastigst was'];
   for (const f of packs) {
@@ -129,11 +130,11 @@ test('pilot packs: the letter says "zonder namen en zonder antwoorden per tweeta
     expect(t, f).toContain('Alleen ik kan alle gegevens zien.'); // unchanged until Olivier decides (audit privacy 11)
     for (const s0 of NEW) {
       // Route 18 v1.2 (factcheck 18 Dec 2026, E1): no room key; per case only the seconds, at the cabinet whether it opened
-      const s = f === 'route-18.pdf' && s0.includes('kamersleutel') ? 'hoeveel seconden een puzzel en een zaak duurden, of de archiefkast openging' : s0;
+      const s = ZAKEN.has(f) && s0.includes('kamersleutel') ? 'hoeveel seconden een puzzel en een zaak duurden, of de archiefkast openging' : s0;
       if (OLD_ENG.has(f)) expect(t, f + ' (older engine does not send it): ' + s).not.toContain(s);
       else expect(t, f + ': ' + s).toContain(s);
     }
-    if (f === 'route-18.pdf') expect(t, f).not.toContain('kamersleutel');
+    if (ZAKEN.has(f)) expect(t, f).not.toContain('kamersleutel');
   }
 });
 
