@@ -12,6 +12,11 @@ temporary folder, so the check never writes into the repository.
 
 E18_BUILD version: the live version from src/pages.json while the lesson data is unchanged
 (same sha1 as at extraction); after a content change it becomes <slug>-<YYYYMMDD>-<sha1[:7]>.
+
+Reserve address (Verzekerd v1.2, concept-afwijking 8, 19 Dec 2026): an entry with "reserve": "<version>" in src/pages.json is an older
+lesson version kept on its own address (like route-18-v11/, but without a frozen copy of the engine). The page gets a robots noindex
+line before the CSP line and " · reserve versie <version>" in its <title>; nothing else changes. The version in its events is computed
+from the engine file as it is (the two lines are not engine code), so it equals the version that lesson had on main.
 """
 import sys, os, re, json, hashlib, base64, html, time
 
@@ -75,6 +80,15 @@ def render(template, lesson, version):
     return s[:ci] + h + s[ci + len(PH['csp']):]
 
 
+def reserve_page(template, version):
+    """An older version on its own address: noindex, and the version in the title (see the docstring)."""
+    i = template.rindex('\n', 0, template.index('http-equiv="Content-Security-Policy"')) + 1
+    t = template[:i] + '<meta name="robots" content="noindex">\n' + template[i:]
+    a = '<title>@@E18_TITLE@@ · Escape 18</title>'
+    assert t.count(a) == 1, 'reserve: the engine has no plain title line'
+    return t.replace(a, f'<title>@@E18_TITLE@@ · reserve versie {version} · Escape 18</title>')
+
+
 def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
     man = man or manifest()
     page = norm_page(page)
@@ -82,6 +96,8 @@ def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
     lesson = json.load(open(f'{SRC}/lesdata/{page_key(page)}.json', encoding='utf-8'))
     template = open(f"{SRC}/engine/{entry['engine']}", encoding='utf-8', newline='').read()
     esha = hashlib.sha1(template.encode('utf-8')).hexdigest()
+    if entry.get('reserve'):
+        template = reserve_page(template, entry['reserve'])
     version, changed = version_for(lesson, entry, esha)
     if changed:
         print(f'note: {page}: lesson data or engine changed, E18_BUILD -> {version}', file=sys.stderr)
