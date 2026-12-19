@@ -6,6 +6,9 @@
   python3 tools/app_build.py --inhoud <map>          brieven en lokale hulp uit echte 18 Hulp-inhoud (buiten de repo)
   python3 tools/app_build.py --alleen-brieven        terugval: alleen de brievenhulp (tools/hulp_build.py --html)
   opties: --uit <map> (standaard app), --vandaag JJJJ-MM-DD, --sw-uit (noodknop), --feitentabel <pad>
+          --testperiode JJJJ-MM-DD:JJJJ-MM-DD  fout als iets in de app binnen de testperiode verloopt (A15)
+          --contact <adres>   contactadres van de app (besluit Olivier; geen persoonlijk adres zoals Gmail)
+          --concept           bouwen zonder contactadres: plaatshouder [CONTACTADRES] en stempel "concept" (niet voor jongeren)
 
 Alleen de standaardbibliotheek. Meldingen: '<code> <plek> <tekst>'. Exitcode 1 bij een fout.
 Codes (tijdlijn):
@@ -16,6 +19,9 @@ Codes (tijdlijn):
   A05 bron zonder https-url of leesdatum              A11 geldig_tot verlopen (waarschuwing; fout met --productie)
   A06 onbekende soort in wanneer                     A12 dubbele id, of feit of bron die niemand gebruikt (waarschuwing)
                                                      A13 'gratis' zonder feit (alleen waar de bron het zegt)
+  A14 contactadres ontbreekt (plaatshouder [CONTACTADRES]) of is persoonlijk (Gmail en dergelijke); met --concept een waarschuwing
+  A15 een pagina, taak of claim verloopt binnen --testperiode (op de testdag zou de balk "misschien oud" staan)
+  E01 tot en met E08: echte hulp (tools/echte_hulp.py): geverifieerde hulplijnen, nooit een verzonnen lijn
 Geen gegevens van gebruikers: de build leest alleen inhoud uit de repo of uit --inhoud.
 """
 import argparse
@@ -39,7 +45,7 @@ DATUM_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 STREEPJES = '\u2012\u2013\u2014\u2015\u2212'
 UVORM_RE = re.compile(r'\b(u|uw|uzelf)\b', re.I)
 VERBODEN_RE = re.compile(r'\b(altijd\w*|gegarandeerd\w*|garantie\w*|bewezen\w*|nooit)\b', re.I)
-TEKSTVELDEN = ('kort', 'wat', 'waarom', 'geld', 'voorbij')
+TEKSTVELDEN = ('kort', 'woord', 'wat', 'waarom', 'geld', 'voorbij')  # woord: uitleg van een moeilijk woord op de kaart
 SOORTEN = {'nu', 'rond18', 'kwartaal18', 'start_studie', 'vast', 'jaarlijks', 'datum', 'moment'}
 VOORWAARDEN = {
     'school': {'vmbo', 'havo', 'vwo', 'mbo', 'werk', 'anders'},
@@ -305,6 +311,31 @@ class Inhoud:
         return '\n'.join(r)
 
 
+def testperiode(b, inh, inhoud, repo_modus, van, tot, m):
+    """A15: op elke dag van de testperiode toont geen pagina de balk 'misschien oud' en geeft de inhoud geen P08."""
+    grens = tot.isoformat()
+    for t in inh.taken:
+        g = inh.geldig_tot(t)
+        w = t.get('wanneer') or {}
+        if w.get('soort') == 'datum' and g >= w.get('datum', ''):
+            continue  # een verkiezing: de taak verdwijnt na de dag zelf, het feit geldt tot dan
+        if g < grens:
+            m.fout('A15', 'taak:%s' % t['id'], 'geldig tot %s, testperiode loopt tot %s: lees de bron opnieuw' % (g, grens))
+    for f in b.bestanden:
+        if f.fm.get('soort') in ('brief', 'route', 'begrip') and f.fm.get('id') not in (hb.ECHTE_HULP, 'over'):
+            if str(f.fm.get('geldig_tot', '')) < grens:
+                m.fout('A15', f.naam, 'geldig_tot %s, testperiode loopt tot %s: lees de bron opnieuw' % (f.fm.get('geldig_tot'), grens))
+    data = sorted(d['gecontroleerd'] for d in b.diensten.values() if hb.datum(d.get('gecontroleerd', '')) and d.get('status') == 'geverifieerd')
+    if data and (hb.datum(data[0]) + dt.timedelta(days=183)).isoformat() < grens:
+        m.fout('A15', 'hulp.json', 'hulp gecontroleerd op %s geldt tot %s: lees opnieuw' % (data[0], hb.datum(data[0]) + dt.timedelta(days=183)))
+    gezien = set()
+    for dag in sorted({van, tot}):  # de eerste dag waarop een claim of pagina verloopt
+        for regel in hb.verloopt(inhoud, dag, repo_modus=repo_modus):
+            if regel not in gezien:
+                gezien.add(regel)
+                m.fout('A15', 'inhoud', 'op %s: %s' % (dag, regel))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='App rond je 18e: controle en build (fase 1)')
     ap.add_argument('--taken', default=str(TAKEN))
@@ -316,8 +347,18 @@ def main(argv=None):
     ap.add_argument('--sw-uit', action='store_true')
     ap.add_argument('--alleen-brieven', action='store_true', help='terugval: bouw alleen de brievenhulp (zoals tools/hulp_build.py --html)')
     ap.add_argument('--feitentabel', default=str(FEITENTABEL))
+    ap.add_argument('--testperiode', help='JJJJ-MM-DD:JJJJ-MM-DD; alles moet tot en met de laatste dag geldig zijn')
+    ap.add_argument('--contact', help='contactadres van de app (besluit Olivier)')
+    ap.add_argument('--concept', action='store_true', help='zonder contactadres bouwen, met stempel (niet voor jongeren)')
     a = ap.parse_args(argv)
     vandaag = dt.date.fromisoformat(a.vandaag) if a.vandaag else None
+    test_tot = None
+    if a.testperiode:
+        try:
+            van, test_tot = (dt.date.fromisoformat(x) for x in a.testperiode.split(':'))
+        except ValueError:
+            print('A15 --testperiode moet JJJJ-MM-DD:JJJJ-MM-DD zijn', file=sys.stderr)
+            return 1
     repo_modus = Path(a.inhoud).resolve().is_relative_to(REPO)
     b = hb.Build(a.inhoud, productie=a.productie, repo_modus=repo_modus, vandaag=vandaag)
     r = b.draai()
@@ -334,6 +375,19 @@ def main(argv=None):
         return 0
     inh = Inhoud(a.taken, productie=a.productie, vandaag=vandaag)
     m = inh.controleer()
+    import app_html
+    import echte_hulp
+    for regel in echte_hulp.controleer(echte_hulp.laad(), inh.vandaag, test_tot):
+        m.fout(regel.split()[0], regel.split()[1], ' '.join(regel.split()[2:]))
+    contact = app_html.CONTACT_APP if a.contact is None else a.contact
+    voorbeeld = any(f.fm.get('voorbeeld') == 'ja' for f in b.bestanden)
+    if contact and (app_html.PERSOONLIJK_RE.search(contact) or not re.match(r'^[^@\s]+@[^@\s]+\.[a-z]{2,}$', contact)):
+        m.fout('A14', 'contact', '%s is geen geldig, niet-persoonlijk contactadres' % contact)
+    elif not contact:
+        tekst = 'contactadres ontbreekt: de app toont %s. Besluit van Olivier: een eigen, niet-persoonlijk adres (--contact)' % app_html.PLAATSHOUDER
+        (m.waarschuwingen.append('A14 contact ' + tekst) if (a.concept or voorbeeld) else m.fout('A14', 'contact', tekst))
+    if test_tot:
+        testperiode(b, inh, a.inhoud, repo_modus, van, test_tot, m)
     for regel in m.fouten + m.waarschuwingen:
         print(regel)
     fouten += len(m.fouten)
@@ -342,8 +396,7 @@ def main(argv=None):
         return 1
     if not a.controleer:
         Path(a.feitentabel).write_text(inh.feitentabel(), encoding='utf-8')
-        import app_html
-        app_html.bouw(b, inh, a.uit, sw_aan=not a.sw_uit)
+        app_html.bouw(b, inh, a.uit, sw_aan=not a.sw_uit, contact=contact, concept=a.concept, test_tot=test_tot)
     print('OK, %d waarschuwing(en)' % (len(r.waarschuwingen) + len(m.waarschuwingen)), file=sys.stderr)
     return 0
 

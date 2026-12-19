@@ -104,12 +104,12 @@ var Tijdlijn = (function () {
     var delen = [];
     ['school', 'leerweg', 'daarna', 'fixus', 'bijbaan', 'wonen', 'achttien_op_school', 'achttien_op', 'achttien_na'].forEach(function (k) {
       if (!Object.prototype.hasOwnProperty.call(v, k)) return;
-      if (k === 'school') delen.push('je zit op ' + schoolTekst(p));
+      if (k === 'school') delen.push(p.school === 'werk' ? 'je werkt' : p.school === 'anders' ? 'je iets anders doet dan school of werk' : 'je zit op ' + schoolTekst(p));
       else if (k === 'leerweg') { /* zit al in schoolTekst */ }
       else if (k === 'daarna' && !p.daarna) { if (!v.school) delen.push('je nog niet invulde wat je na school wilt'); }
       else if (k === 'daarna') delen.push('je na school ' + (p.daarna === 'weetniet' ? 'nog niet weet wat je gaat doen' : p.daarna === 'werk' ? 'wilt werken' : 'naar ' + NAAM[p.daarna] + ' wilt'));
-      else if (k === 'fixus') delen.push(p.fixus === 'ja' ? 'je invulde dat je studie een numerus fixus of selectie heeft' :
-        p.fixus === 'weetniet' ? 'je nog niet weet of je studie een numerus fixus of selectie heeft' : 'je nog niet invulde of je studie een numerus fixus of selectie heeft');
+      else if (k === 'fixus') delen.push(p.fixus === 'ja' ? 'je invulde dat je studie een numerus fixus heeft' :
+        p.fixus === 'weetniet' ? 'je nog niet weet of je studie een numerus fixus heeft' : 'je nog niet invulde of je studie een numerus fixus heeft');
       else if (k === 'bijbaan') delen.push('je een bijbaan hebt');
       else if (k === 'wonen') delen.push('je ' + NAAM[p.wonen] + ' woont');
       else if (k === 'achttien_op_school') delen.push('je 18 wordt in ' + nlMaand(m18) + ', als je nog op school zit');
@@ -134,6 +134,7 @@ var Tijdlijn = (function () {
         hard = !!w.hard && !na18;
         if (w.eind === 0) tekst = na18 ? 'Je bent al 18: regel dit nu, als het nog niet geregeld is.' : 'Vóór je 18e verjaardag, in ' + nlMaand(m18) + '.';
         else if (w.start === 0 && w.eind == null) tekst = na18 ? 'Geldt nu: je bent 18.' : 'Vanaf ' + nlMaand(m18) + ', als je 18 wordt.';
+        else if (w.start === 1 && w.eind == null) tekst = s <= vandaag ? 'Geldt nu: je bent 18.' : 'Vanaf ' + nlMaand(s) + ', de eerste maand nadat je 18 bent geworden.';
         else tekst = na18 ? 'Nu: je bent al 18.' : 'In ' + nlMaand(s) + (w.eind > 1 ? ' of de maand erna' : '') + '.';
         break;
       case 'kwartaal18': {
@@ -150,7 +151,9 @@ var Tijdlijn = (function () {
         s = plusDagen(recht, -7 * (w.voor_weken || 0));
         var jr = recht.getMonth() >= 7 ? recht.getFullYear() + 1 : recht.getFullYear();
         e = new Date(jr, 6, 31);
-        tekst = 'Je kunt geld krijgen vanaf ' + nlDatum(recht) + '. Vraag het aan vóór ' + nlDatum(e) + ', het liefst vóór ' + nlDatum(s) + '.';
+        /* Geen advies-datum in het verleden: ligt "het liefst vóór" al achter je, dan zo snel mogelijk. */
+        tekst = 'Je kunt geld krijgen vanaf ' + nlDatum(recht) + '. Vraag het aan vóór ' + nlDatum(e) +
+          (s < vandaag ? ', het liefst zo snel mogelijk.' : ', het liefst vóór ' + nlDatum(s) + '.');
         break;
       }
       case 'start_studie': {
@@ -158,7 +161,7 @@ var Tijdlijn = (function () {
         var start = startStudie(p, vandaag);
         e = plusDagen(start, -7 * (w.voor_weken || 0));
         s = plusMaanden(e, -2);
-        tekst = 'Begin je op ' + nlDatum(start) + '? Vraag het dan het liefst aan vóór ' + nlDatum(e) + '.';
+        tekst = 'Begin je op ' + nlDatum(start) + '? Vraag het dan ' + (e < vandaag ? 'zo snel mogelijk aan.' : 'het liefst aan vóór ' + nlDatum(e) + '.');
         break;
       }
       case 'vast':
@@ -230,12 +233,12 @@ var Tijdlijn = (function () {
       var d = x.start || x.eind;
       var k = d.getFullYear() * 100 + d.getMonth();
       var is18 = d.getFullYear() === m18.getFullYear() && d.getMonth() === m18.getMonth();
-      groep('m' + k, MAANDEN[d.getMonth()].charAt(0).toUpperCase() + MAANDEN[d.getMonth()].slice(1) + ' ' + d.getFullYear(), is18).items.push(x);
+      groep('m' + k, 'Begin in ' + MAANDEN[d.getMonth()] + ' ' + d.getFullYear(), is18).items.push(x);
     });
     /* De maand waarin je 18 wordt, krijgt altijd een eigen kop, ook als er niets in valt. */
     if (m18 > vandaag) {
       var k18 = 'm' + (m18.getFullYear() * 100 + m18.getMonth());
-      if (!perSleutel[k18]) groep(k18, MAANDEN[m18.getMonth()].charAt(0).toUpperCase() + MAANDEN[m18.getMonth()].slice(1) + ' ' + m18.getFullYear(), true);
+      if (!perSleutel[k18]) groep(k18, 'Begin in ' + MAANDEN[m18.getMonth()] + ' ' + m18.getFullYear(), true);
     }
     var momenten = open.filter(function (x) { return !x.start && !x.eind; });
     if (momenten.length) groep('moment', 'Als het zover is').items = momenten;
@@ -259,12 +262,19 @@ var Tijdlijn = (function () {
       });
     }
     var nu = perSleutel.nu ? perSleutel.nu.items : [];
+    var vandaagLijst = nu.filter(function (x) { return !x.taak.info; }).slice(0, 3);
     var volgende = open.filter(function (x) { return x.hard && x.eind && x.eind >= vandaag; })
       .sort(function (a, b) { return a.eind - b.eind; })[0] || null;
+    /* "Eerstvolgende datum" alleen als hij iets toevoegt: niet als hij al bovenaan staat, en bij taken die nu moeten
+       alleen als hij binnen een maand valt. */
+    if (volgende && (vandaagLijst.indexOf(volgende) >= 0 || (vandaagLijst.length && volgende.eind > plusDagen(vandaag, 31)))) volgende = null;
+    /* Wanneer is er weer iets? De eerste startdatum na vandaag (voor "kom terug in ..."). */
+    var terug = open.filter(function (x) { return x.start && x.start > vandaag; })
+      .sort(function (a, b) { return a.start - b.start; })[0] || null;
     var oudste = items.map(function (x) { return x.taak.geldig_tot; }).filter(Boolean).sort()[0] || null;
     return {
       m18: m18, leeftijd: leeftijd(p, vandaag), examenjaar: examenjaar(p, vandaag), items: items, groepen: groepen,
-      vandaagLijst: nu.filter(function (x) { return !x.taak.info; }).slice(0, 3), volgende: volgende,
+      vandaagLijst: vandaagLijst, volgende: volgende, terug: terug ? terug.start : null,
       voortgang: { klaar: klaar.length, totaal: items.length },
       verouderd: !!(oudste && iso(vandaag) > oudste), geldigTot: oudste
     };

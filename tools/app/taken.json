@@ -72,8 +72,13 @@
   "stem-pas": {"tekst": "Je stempas komt uiterlijk 3 maart 2027 thuis.", "bron": ["B-ro-stem"], "citaat": "U krijgt dan uiterlijk 3 maart 2027 een stempas thuis bezorgd.", "periode": "verkiezingen 17 maart 2027", "geldig_tot": "2027-03-17"},
   "stem-18": {"tekst": "Vanaf 18 jaar mag je stemmen bij verkiezingen.", "bron": ["B-ro-18"], "citaat": "Vanaf 18 jaar mag je stemmen bij verkiezingen.", "periode": "stand 2026-12-18", "geldig_tot": "2027-06-30"},
   "rp-stop": {"tekst": "Heb je geen recht meer op je studentenreisproduct, dan moet je het stopzetten bij een ophaalautomaat.", "bron": ["B-duo-stop"], "citaat": "Als u geen recht meer hebt op uw studentenreisproduct, moet u het stopzetten bij een ophaalautomaat.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
-  "rp-schuld": {"tekst": "Zet je het te laat stop en reis je ermee, dan krijg je een ov-schuld: 96,09 euro per halve maand in de eerste maand en daarna 192,21 euro per halve maand.", "bron": ["B-duo-stop"], "citaat": "In de 1e maand nadat uw recht op het studentenreisproduct is afgelopen, is de ov-schuld € 96,09 per halve maand. Gebruikt u het ná die 1e maand, dan is de schuld € 192,21 per halve maand.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
-  "rp-uitschrijf": {"tekst": "Word je uitgeschreven op de 1e van de maand, dan heb je vanaf die maand geen recht meer. Later in de maand: vanaf de volgende maand.", "bron": ["B-duo-stop"], "citaat": "Wordt u per de 1e van de maand uitgeschreven? Dan hebt u vanaf diezelfde maand geen recht meer op het reisproduct. Wordt u later uitgeschreven? Dan hebt u vanaf de volgende maand geen recht meer.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"}
+  "rp-schuld": {"tekst": "Zet je het te laat stop en reis je ermee, dan krijg je een ov-schuld. Die schuld loopt op per halve maand.", "bron": ["B-duo-stop"], "citaat": "Zet u uw studentenreisproduct te laat stop en blijft u ermee reizen? Dan krijgt u een schuld. In de 1e maand nadat uw recht op het studentenreisproduct is afgelopen, is de ov-schuld € 96,09 per halve maand.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "rp-uitschrijf": {"tekst": "Word je uitgeschreven op de 1e van de maand, dan heb je vanaf die maand geen recht meer. Later in de maand: vanaf de volgende maand.", "bron": ["B-duo-stop"], "citaat": "Wordt u per de 1e van de maand uitgeschreven? Dan hebt u vanaf diezelfde maand geen recht meer op het reisproduct. Wordt u later uitgeschreven? Dan hebt u vanaf de volgende maand geen recht meer.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "hbo-havo": {"tekst": "Met een havo-diploma kun je een opleiding aan een hogeschool gaan volgen.", "bron": ["B-ro-diploma"], "citaat": "Met een havodiploma, een vwo-diploma of een mbo 4-diploma kunt u een opleiding gaan volgen aan een hogeschool.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "fixus-wat": {"tekst": "Een opleiding met een numerus fixus heeft een vast aantal plaatsen en een selectie.", "bron": ["B-sk-fixus", "B-sk-selectie"], "citaat": "In het overzicht van opleidingen met een numerus fixus zie je onder andere: [...] hoeveel opleidingsplaatsen er zijn (capaciteit); hoe vaak je mag meedoen aan de selectie. [...] Een numerus fixus is een vorm van selectie.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "lhk-wat": {"tekst": "Loonheffingskorting is korting op je belasting. Je werkgever betaalt dan minder belasting voor je, en jij krijgt meer loon.", "bron": ["B-bd-lhk"], "citaat": "Als je werkt, heb je recht op korting op je belasting. Je vraagt deze korting aan bij je werkgever of uitkeringsinstantie. Die betaalt dan minder belasting, en jij krijgt daardoor meer loon.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "tg-wat": {"tekst": "De tegemoetkoming scholieren is geld van DUO als je 18 bent en voltijd op school zit. Het is een gift: je hoeft het niet terug te betalen.", "bron": ["B-duo-vo"], "citaat": "Ben je 18 jaar of ouder en doe je voltijd vmbo, havo, vwo, praktijkonderwijs, vavo of vso? Dan kun je geld krijgen van DUO: de tegemoetkoming scholieren. [...] De tegemoetkoming scholieren is een gift. Dit betekent dat je het geld later niet hoeft terug te betalen.", "periode": "schooljaar 2026-2027", "geldig_tot": "2027-07-31"},
+  "overbrug-wat": {"tekst": "Overbrugging betekent: je krijgt de tegemoetkoming ook in de periode tussen je oude en je nieuwe opleiding.", "bron": ["B-duo-vo"], "citaat": "Dan kun je in de periode tussen je oude en nieuwe opleiding ook de tegemoetkoming scholieren krijgen. Dit heet overbrugging.", "periode": "schooljaar 2026-2027", "geldig_tot": "2027-07-31"}
  },
  "taken": [
   {
@@ -161,7 +166,7 @@
     "Twijfel je over een rekening? Bel je zorgverzekeraar. [advies]"
    ],
    "geld": "",
-   "wanneer": {"soort": "rond18", "start": 0, "eind": null, "label": "Vanaf de maand dat je 18 wordt."},
+   "wanneer": {"soort": "rond18", "start": 1, "eind": null, "label": "Vanaf de eerste maand nadat je 18 bent geworden."},
    "voor": [{}],
    "link": {"tekst": "Rijksoverheid: eigen risico", "url": "https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/eigen-risico-zorgverzekering"},
    "gevoelig": false, "brief": "eigen-risico-rekening", "les": "verzekerd"
@@ -188,6 +193,7 @@
    "titel": "Tegemoetkoming scholieren aanvragen",
    "icoon": "munt",
    "kort": "Zit je nog op school als je 18 bent? Dan kun je geld van DUO krijgen. [f:tg-kwartaal]",
+   "woord": "Tegemoetkoming scholieren: geld van DUO als je 18 bent en voltijd op school zit. Het is een gift: je hoeft het niet terug te betalen. [f:tg-wat]",
    "wat": "Vraag de tegemoetkoming scholieren aan in Mijn DUO. [f:tg-aanvragen]",
    "waarom": "Hij gaat in vanaf het kwartaal na je 18e verjaardag. [f:tg-kwartaal]",
    "hoe": [
@@ -246,7 +252,7 @@
    "hoe": [
     "Log in op Mijn DUO met DigiD. [f:digid-duo]",
     "Vraag ook de aanvullende beurs aan. Dat hoef je maar 1 keer te doen. [f:sfho-ab]",
-    "Begin je binnen vier maanden na school? Regel dan ook de overbrugging. [f:overbrug]"
+    "Begin je binnen vier maanden na school? Regel dan ook de overbrugging. [f:overbrug] Dan krijg je de tegemoetkoming ook in de periode tussen je oude en je nieuwe opleiding. [f:overbrug-wat]"
    ],
    "geld": "",
    "wanneer": {"soort": "start_studie", "voor_weken": 8, "label": "Minstens 8 weken voordat je begint."},
@@ -259,6 +265,7 @@
    "titel": "Check of je studie een numerus fixus heeft",
    "icoon": "kompas",
    "kort": "Voor een opleiding met een numerus fixus geldt een vroege datum: tot en met 15 januari. [f:ho-fixus]",
+   "woord": "Numerus fixus: de opleiding heeft een vast aantal plaatsen en een selectie. [f:fixus-wat]",
    "wat": "Kijk in het overzicht op Studiekeuze123 of jouw opleiding een numerus fixus heeft. [f:sk-fixus]",
    "waarom": "Een numerus fixus is een vorm van selectie. Er zijn ook opleidingen met aanvullende eisen, en kleinschalige en intensieve opleidingen. [f:sk-selectie] Voor een opleiding met een numerus fixus geldt niet 1 mei, maar 15 januari. [f:ho-fixus]",
    "hoe": [
@@ -268,9 +275,9 @@
    ],
    "geld": "",
    "wanneer": {"soort": "nu", "tot": {"maand": 1, "dag": 15}, "label": "Nu, dan weet je op tijd of 15 januari voor jou geldt."},
-   "voor": [{"daarna": ["hbo", "wo"], "fixus": ["weetniet", ""]}],
+   "voor": [{"daarna": ["hbo"], "fixus": ["weetniet", ""]}, {"daarna": ["wo"], "school": ["vwo", "werk", "anders"], "fixus": ["weetniet", ""]}],
    "link": {"tekst": "Studiekeuze123: welke opleidingen hebben een numerus fixus?", "url": "https://www.studiekeuze123.nl/studiekeuzegids/numerus-fixus-opleidingen"},
-   "vraag": {"veld": "fixus", "tekst": "Heeft jouw studie een numerus fixus of selectie?", "opties": [["ja", "Ja"], ["nee", "Nee"]]},
+   "vraag": {"veld": "fixus", "tekst": "Heeft jouw studie een numerus fixus?", "opties": [["ja", "Ja"], ["nee", "Nee"]]},
    "gevoelig": false, "brief": "", "les": "", "kiezen": true
   },
   {
@@ -279,6 +286,7 @@
    "titel": "Numerus fixus: aanmelden tot en met 15 januari",
    "icoon": "kalender",
    "kort": "Voor een opleiding met een numerus fixus geldt een vroege datum: tot en met 15 januari. [f:ho-fixus]",
+   "woord": "Numerus fixus: de opleiding heeft een vast aantal plaatsen en een selectie. [f:fixus-wat]",
    "wat": "Meld je via Studielink aan, tot en met 15 januari. [f:ho-fixus]",
    "waarom": "Voor een opleiding met een numerus fixus geldt niet 1 mei, maar 15 januari. [f:ho-fixus] Heeft je opleiding een andere vorm van selectie, zoals aanvullende eisen? Kijk dan op de site van de opleiding welke datum geldt. [advies]",
    "hoe": [
@@ -288,7 +296,7 @@
    ],
    "geld": "",
    "wanneer": {"soort": "vast", "maand": 1, "dag": 15, "start_maanden": 3, "jaar": "examen", "label": "Tot en met 15 januari."},
-   "voor": [{"daarna": ["hbo", "wo"], "fixus": ["ja"]}],
+   "voor": [{"daarna": ["hbo"], "fixus": ["ja"]}, {"daarna": ["wo"], "school": ["vwo", "werk", "anders"], "fixus": ["ja"]}],
    "link": {"tekst": "Rijksoverheid: deadlines aanmelden", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/deadline-aanmelden-opleiding-hogeschool-of-universiteit"},
    "link2": {"tekst": "Studiekeuze123: overzicht fixusopleidingen", "url": "https://www.studiekeuze123.nl/studiekeuzegids/numerus-fixus-opleidingen"},
    "gevoelig": false, "brief": "", "les": "", "kiezen": true
@@ -358,6 +366,7 @@
    "wat": "Check met je mentor of decaan of je het extra vak hebt dat je nodig hebt. [advies] Vraag de havo-school hoe en tot wanneer je je aanmeldt. [advies]",
    "waarom": "Na het vmbo kun je doorstromen naar de havo. Dan moet je geslaagd zijn met een extra vak naast de vakken van je eindexamen. [f:vmbo-havo] Heb je geen extra vak gedaan? Dan moet je voldoen aan de toelatingseisen van de school. [f:vmbo-havo-eisen]",
    "hoe": [
+    "Vraag je mentor of dit met jouw leerweg kan. [advies]",
     "Vraag je mentor of decaan welk extra vak je doet en of dat genoeg is. [advies]",
     "Kijk op de site van de havo-school hoe en tot wanneer je je aanmeldt. [advies]",
     "Twijfel je tussen havo en mbo? Voor het mbo meld je je uiterlijk 1 april aan via de website van de school. [f:mbo-1april]"
@@ -382,7 +391,25 @@
    ],
    "geld": "",
    "wanneer": {"soort": "nu", "label": "Nu, zodat je op tijd weet wat je nodig hebt."},
-   "voor": [{"school": ["mbo"], "daarna": ["hbo", "wo"]}],
+   "voor": [{"school": ["mbo"], "daarna": ["hbo"]}],
+   "link": {"tekst": "Rijksoverheid: met welke diploma's naar hbo of universiteit?", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/met-welke-diploma-s-kan-ik-naar-de-universiteit-of-hogeschool"},
+   "gevoelig": false, "brief": "", "les": "", "kiezen": true
+  },
+  {
+   "id": "wo-via-hbo",
+   "titel": "Naar de universiteit: eerst je propedeuse op het hbo",
+   "icoon": "kompas",
+   "kort": "Voor de universiteit heb je een vwo-diploma nodig, of een propedeuse van een hbo-opleiding. [f:wo-toelating]",
+   "wat": "Kies een hbo-opleiding die past bij wat je later aan de universiteit wilt studeren. [advies] Haal daar je propedeuse: dat is het eerste jaar. [f:wo-toelating]",
+   "waarom": "Voor de universiteit heb je een vwo-diploma nodig, of een propedeuse van een hbo-opleiding. [f:wo-toelating] Met een havo-diploma kun je een opleiding aan een hogeschool gaan volgen. [f:hbo-havo] Met een mbo 4-diploma kun je een opleiding aan een hogeschool gaan volgen. [f:hbo-mbo4]",
+   "hoe": [
+    "Vraag je decaan of mentor welke hbo-opleiding goed aansluit op de studie die je wilt doen. [advies]",
+    "Kijk op de site van de universiteit welke propedeuse je nodig hebt en of er extra eisen zijn. [advies]",
+    "Meld je uiterlijk 1 mei aan voor het hbo via Studielink. [f:ho-1mei]"
+   ],
+   "geld": "",
+   "wanneer": {"soort": "nu", "label": "Nu, zodat je je op tijd voor het hbo aanmeldt."},
+   "voor": [{"school": ["havo", "mbo"], "daarna": ["wo"]}],
    "link": {"tekst": "Rijksoverheid: met welke diploma's naar hbo of universiteit?", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/met-welke-diploma-s-kan-ik-naar-de-universiteit-of-hogeschool"},
    "gevoelig": false, "brief": "", "les": "", "kiezen": true
   },
@@ -400,7 +427,7 @@
    ],
    "geld": "Doe je het niet, dan laat je misschien geld liggen. [advies]",
    "wanneer": {"soort": "jaarlijks", "maand": 3, "dag": 1, "label": "Vanaf 1 maart."},
-   "voor": [{"bijbaan": ["ja"]}],
+   "voor": [{"bijbaan": ["ja"]}, {"school": ["werk"]}],
    "link": {"tekst": "Belastingdienst: belasting terugvragen", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/kan-ik-belasting-terugvragen"},
    "gevoelig": false, "brief": "belastingdienst-aangifte", "les": "belasting-terug"
   },
@@ -409,6 +436,7 @@
    "titel": "Loonheffingskorting bij 1 werkgever",
    "icoon": "werk",
    "kort": "Werk je bij meer dan 1 werkgever? Dan let je hierop. [f:lhk]",
+   "woord": "Loonheffingskorting: korting op je belasting. Je werkgever betaalt dan minder belasting voor je, en jij krijgt meer loon. [f:lhk-wat]",
    "wat": "Vraag de loonheffingskorting bij maar 1 werkgever aan. [f:lhk]",
    "waarom": "Doe je het bij alle werkgevers, dan moet je waarschijnlijk achteraf belasting betalen. [f:lhk]",
    "hoe": [
@@ -417,7 +445,7 @@
    ],
    "geld": "Fout ingevuld? Dan moet je misschien later belasting terugbetalen. [f:lhk]",
    "wanneer": {"soort": "nu", "label": "Bij elke nieuwe bijbaan."},
-   "voor": [{"bijbaan": ["ja"]}],
+   "voor": [{"bijbaan": ["ja"]}, {"school": ["werk"]}],
    "link": {"tekst": "Belastingdienst: loonheffingskorting met een bijbaan", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/loonheffingskorting-met-een-bijbaan"},
    "gevoelig": false, "brief": "", "les": "eerste-bijbaan"
   },
@@ -435,7 +463,7 @@
    ],
    "geld": "",
    "wanneer": {"soort": "rond18", "start": 0, "eind": 2, "label": "Bij je eerste loon na je 18e verjaardag."},
-   "voor": [{"bijbaan": ["ja"]}],
+   "voor": [{"bijbaan": ["ja"]}, {"school": ["werk"]}],
    "link": {"tekst": "Rijksoverheid: bedragen minimumloon 2027", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027"},
    "gevoelig": false, "brief": "", "les": "eerste-bijbaan"
   },
@@ -486,7 +514,7 @@
     "Zet het stop bij een ophaalautomaat. [f:rp-stop]",
     "Kijk daarna in Mijn DUO of het gelukt is. [advies]"
    ],
-   "geld": "Zet je het te laat stop en reis je ermee, dan krijg je een ov-schuld: 96,09 euro per halve maand in de eerste maand en daarna 192,21 euro per halve maand. [f:rp-schuld]",
+   "geld": "Zet je het te laat stop en reis je ermee, dan krijg je een ov-schuld. Die schuld loopt op per halve maand. [f:rp-schuld] Hoeveel het is, lees je op duo.nl. [advies]",
    "wanneer": {"soort": "moment", "label": "Als je stopt met je opleiding of klaar bent."},
    "voor": [{"school": ["mbo"], "leerweg": ["bol", "weetniet"]}, {"daarna": ["mbo", "hbo", "wo"]}],
    "link": {"tekst": "DUO: studentenreisproduct stopzetten", "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp"},

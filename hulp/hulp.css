@@ -26,6 +26,9 @@ h3{font-size:1rem;margin:0 0 .2rem}
 section{margin:1.5rem 0}
 .kaart{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:.6rem 0}
 .snel{background:var(--teal-soft);border-radius:11px;padding:16px}
+.nood{background:var(--stop-soft);border-radius:11px;padding:12px 16px;margin:1rem 0}
+.nood p{margin:.3rem 0}
+.naar-echte-hulp{background:var(--stop-soft);border-radius:11px;padding:10px 14px;margin:1rem 0;font-weight:700}
 .snel p{margin:.2rem 0 .8rem}
 .groot{font-weight:700;font-size:1.125rem}
 .let-op{background:var(--warn-soft);border-radius:11px;padding:16px}

@@ -16,6 +16,27 @@ ze zitten in deze build en de drie persona's zijn opnieuw gedraaid:
 | Negen taken tegelijk in "Nu regelen" voor wie al 18 is | Hoogstens 3 taken onder "Nu regelen", op urgentie en gevolg: eerst een harde datum, dan wat geld kost als je het mist. De rest staat onder "Deze maand" | Mbo 2 ziet 3 taken bovenaan |
 | Niets over doorstromen na vmbo of mbo | Na vmbo kun je bij vraag 3 "havo" kiezen (hbo en universiteit staan dan niet in de lijst). Taken "Van vmbo naar havo" (Rijksoverheid, hoe zit het vmbo in elkaar) en "Van mbo naar hbo" (Rijksoverheid, met welke diploma's naar hogeschool of universiteit) | Beide taken verschijnen; geen verzonnen landelijke datum voor de havo |
 
+## Ronde 3: de vijf persona's uit de review (19 december 2026)
+
+Na de review (`review-mvp.md`, GO MET EISEN) zijn de tien MOET-punten en een deel van de ZOU-punten verwerkt. De vijf persona's van de
+review zijn opnieuw gespeeld op 360 px met de klok op 19 december 2026 (`tests/e2e/specs/opgeregeld.spec.mjs`, blok "review: vijf
+persona's opnieuw"; 3 en 5 ook op de echte inhoud, blok "echte 18 Hulp-inhoud"). Uitvoer per persona: `test-results/opgeregeld/review-*.json`.
+
+| Persona | Nu | Wat de review vond | Uitkomst ronde 3 |
+|---|---|---|---|
+| Havo 5 naar hbo, fixus Ja (mei 2009) | 11 taken. Vandaag: fixus 15 januari, DigiD, MijnOverheid | Kopjes lezen als deadlines | Kopjes heten "Begin in januari 2027" enzovoort. Geen dubbele "eerstvolgende datum" (15 januari staat al bovenaan) |
+| Vwo 6 naar universiteit, net 18, bijbaan (november 2008) | 13 taken. Vandaag: tegemoetkoming, zorgverzekering, zorgtoeslag | "Het liefst vóór 6 november 2026"; dubbele datum bij stemmen | "Het liefst zo snel mogelijk". Geen eerstvolgende datum als er drie dingen nu moeten en die datum pas over meer dan een maand is |
+| Mbo 2 bol met bijbaan, 18 (Rotterdam op de echte inhoud) | 12 taken. Vandaag: studiefinanciering, zorgverzekering, zorgtoeslag | Sterkste lijst; 5400 px lang | Ongewijzigd sterk. Bovenaan Hulp nu de link naar Echte hulp. De lijst is nog steeds lang (5500 px): zie open punten |
+| Vmbo 4 naar havo (september 2010) | 8 taken. Vandaag: DigiD, van vmbo naar havo, MijnOverheid | Dun, weinig reden om terug te komen | Taak zegt nu ook "Vraag je mentor of dit met jouw leerweg kan". Na de drie taken: "Alles wat nu moet, is geregeld" en "Je volgende stap begint in juni 2028" |
+| Net 18, werkt, brief van het CJIB | 9 taken. Vandaag: zorgverzekering, zorgtoeslag, loonheffingskorting | "Ik werk" gaf geen werktaken; "Zet in mijn lijst" verstopt; "We bewaren je datum niet" klopte niet | Werktaken staan erin ("Je ziet dit omdat je werkt."), geen bijbaanvraag meer. Briefpagina: "Zet in mijn agenda of lijst", daarin twee knoppen naast elkaar en de zin "dan staat de datum alleen op dit toestel" |
+
+Nieuw voor iedereen: na de startvragen het scherm "Wat heb je al geregeld?" (vinkjes in één keer, daarna "Goed begin: 2 van 12 heb je
+al geregeld"), uitleg van numerus fixus, loonheffingskorting, tegemoetkoming en overbrugging op de kaart zelf (met bron), en in de kop
+van elke pagina "Gaat het niet goed?" naar Echte hulp.
+
+Nog open na ronde 3: de lijst blijft lang op een telefoon (4400 tot 6000 px); tijd per taak en "wat het oplevert" staan er nog niet
+in (dat vraagt per taak een bron); tussenjaar, jeugdhulp en jongeren zonder Nederlandse nationaliteit (waterschap) hebben nog geen taak.
+
 ## Persona 1: havo 5, gaat studeren (geboren maart 2009, na school hbo, fixusvraag niet ingevuld, geen bijbaan)
 
 - Lijst na 2 verplichte en 2 optionele vragen; script 5 seconden, geschat voor een mens 40 tot 70 seconden.
@@ -81,8 +102,7 @@ Gebouwd met `python3 tools/app_build.py --inhoud <map>` naar een map buiten de r
   320 px, 360 px en bij 200 procent zoom (683 bij 384).
 - Opslag: alleen de negen profielvelden (nieuw: fixus), vinkjes met datum en eventueel brieven; geen naam of dag van geboorte. Alleen nu
   laat localStorage leeg. Een antwoord op de vraag bij een taak gaat naar hetzelfde profiel op het toestel.
-- (2) De echte inhoud heeft geen route Echte hulp (crisislijnen). Met de echte inhoud valt de link "Gaat het niet goed met je?" dus weg.
-  Dat hoort bij de inhoud (poort P26), niet bij de app.
+- (Opgelost in ronde 3) De route Echte hulp komt nu uit `tools/echte_hulp.json` en staat in elke build, ook met de echte inhoud.
 - (3) Een paar woorden blijven moeilijk voor B1 (numerus fixus, loonheffingskorting, studentenreisproduct). Het zijn de officiële namen die
   de jongere op de brief en de site terugziet; uitleg per woord komt met de gedeelde begrippenlijst.
 

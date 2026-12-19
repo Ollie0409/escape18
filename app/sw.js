@@ -4,10 +4,10 @@
    Alleen eigen bestanden. Geen gegevens over de bezoeker. Noodknop: bouw met --sw-uit, dan wist deze worker
    alle 18 Hulp-caches en meldt hij zich af. Laat sw.js daarom altijd op de site staan. */
 'use strict';
-var VERSIE = 'e08742c66445';
+var VERSIE = '4a5ca9de52fa';
 var UIT = false;
-var BESTANDEN = ["afzender/incassobureau/", "agenda.js?v=260f187a94", "app.css?v=260f187a94", "app.js?v=260f187a94", "apple-touch-icon.png", "brief/voorbeeld-incasso/", "brieven/", "gemeente.js?v=260f187a94", "gratis-hulp/", "icoon-192.png", "icoon-512.png", "icoon-maskable-512.png", "icoon.svg", "ics.js?v=260f187a94", "ik/", "./", "manifest.webmanifest", "route/echt-of-nep/", "route/echte-hulp/", "start/", "taak/aangifte/", "taak/aanmelden-ho/", "taak/aanmelden-mbo/", "taak/digid/", "taak/doorstromen-havo/", "taak/doorstromen-hbo/", "taak/eigen-risico/", "taak/fixus-check/", "taak/fixus/", "taak/huurtoeslag/", "taak/kiezen/", "taak/loonheffingskorting/", "taak/mijnoverheid/", "taak/minimumloon/", "taak/reisproduct-mbo/", "taak/reisproduct-stoppen/", "taak/stemmen-2027/", "taak/stemmen/", "taak/stufi-ho/", "taak/stufi-mbo/", "taak/tegemoetkoming/", "taak/zorgtoeslag/", "taak/zorgverzekering/", "taken.js?v=260f187a94", "tijdlijn.js?v=260f187a94", "ui.js?v=260f187a94", "zoek.js?v=260f187a94", "zoek/"];
-var LETTERS = ["../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2", "../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2"];
+var BESTANDEN = ["afzender/incassobureau/", "agenda.js?v=d90b828437", "app.css?v=d90b828437", "app.js?v=d90b828437", "apple-touch-icon.png", "brief/voorbeeld-incasso/", "brieven/", "fonts/Archivo-100_900-normal-0.woff2", "fonts/AtkinsonHyperlegible-400-normal-1.woff2", "fonts/AtkinsonHyperlegible-700-normal-2.woff2", "fonts/LICENSES.txt", "gemeente.js?v=d90b828437", "gratis-hulp/", "icoon-192.png", "icoon-512.png", "icoon-maskable-512.png", "icoon.svg", "ics.js?v=d90b828437", "ik/", "./", "manifest.webmanifest", "route/echt-of-nep/", "route/echte-hulp/", "route/over/", "start/", "taak/aangifte/", "taak/aanmelden-ho/", "taak/aanmelden-mbo/", "taak/digid/", "taak/doorstromen-havo/", "taak/doorstromen-hbo/", "taak/eigen-risico/", "taak/fixus-check/", "taak/fixus/", "taak/huurtoeslag/", "taak/kiezen/", "taak/loonheffingskorting/", "taak/mijnoverheid/", "taak/minimumloon/", "taak/reisproduct-mbo/", "taak/reisproduct-stoppen/", "taak/stemmen-2027/", "taak/stemmen/", "taak/stufi-ho/", "taak/stufi-mbo/", "taak/tegemoetkoming/", "taak/wo-via-hbo/", "taak/zorgtoeslag/", "taak/zorgverzekering/", "taken.js?v=d90b828437", "tijdlijn.js?v=d90b828437", "ui.js?v=d90b828437", "zoek.js?v=d90b828437", "zoek/"];
+var LETTERS = [];
 var CACHE = 'app18-' + VERSIE;
 var WACHT = 3000;
 

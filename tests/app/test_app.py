@@ -96,8 +96,11 @@ class Inhoud(unittest.TestCase):
 
     def test_fixus_alleen_met_antwoord(self):
         taken = {t['id']: t for t in self.data['taken']}
-        self.assertEqual(taken['fixus']['voor'], [{'daarna': ['hbo', 'wo'], 'fixus': ['ja']}])
-        self.assertEqual(taken['fixus-check']['voor'], [{'daarna': ['hbo', 'wo'], 'fixus': ['weetniet', '']}])
+        # havo en mbo naar de universiteit: eerst het hbo, dus geen fixuscheck als eerste stap (review MOET 4)
+        self.assertEqual(taken['fixus']['voor'], [{'daarna': ['hbo'], 'fixus': ['ja']}, {'daarna': ['wo'], 'school': ['vwo', 'werk', 'anders'], 'fixus': ['ja']}])
+        self.assertEqual(taken['fixus-check']['voor'], [{'daarna': ['hbo'], 'fixus': ['weetniet', '']},
+                                                         {'daarna': ['wo'], 'school': ['vwo', 'werk', 'anders'], 'fixus': ['weetniet', '']}])
+        self.assertNotIn('selectie', taken['fixus-check']['vraag']['tekst'])  # MOET 7: alleen numerus fixus
         self.assertEqual(taken['fixus-check']['vraag']['veld'], 'fixus')
         self.assertIn('studiekeuze123.nl', taken['fixus-check']['link']['url'])
 
@@ -222,7 +225,26 @@ class Build(unittest.TestCase):
             uit = Path(d) / 'app'
             uit.mkdir()
             r = bouw_naar(uit, '--inhoud', str(inhoud))
+            self.assertEqual(r.returncode, 1, 'zonder contactadres hoort de build met echte inhoud te falen')
+            self.assertIn('A14 contact', r.stdout)
+            r = bouw_naar(uit, '--inhoud', str(inhoud), '--contact', 'iemand@gmail.com')
+            self.assertEqual(r.returncode, 1)
+            self.assertIn('A14 contact', r.stdout)
+            r = bouw_naar(uit, '--inhoud', str(inhoud), '--concept')
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            for p in uit.rglob('*.html'):
+                tekst = p.read_text(encoding='utf-8')
+                self.assertIn('Testversie, concept', tekst, p)
+                self.assertIn('[CONTACTADRES]', tekst, p)
+                self.assertNotRegex(tekst, r'(?i)gmail\.com|18-checklist|\b18 Hulp\b', p)
+                self.assertIn('href="%sroute/echte-hulp/">Gaat het niet goed?</a>' % ('../' * (len(p.relative_to(uit).parts) - 1)), tekst, p)
+            echt = (uit / 'route' / 'echte-hulp' / 'index.html').read_text(encoding='utf-8')
+            for tel in ('tel:113', 'tel:08000432', 'tel:08000450', 'tel:08008115', 'tel:112'):
+                self.assertIn('href="%s"' % tel, echt)
+            self.assertIn('href="../route/echte-hulp/"', (uit / 'gratis-hulp' / 'index.html').read_text(encoding='utf-8'))
+            over = (uit / 'route' / 'over' / 'index.html').read_text(encoding='utf-8')
+            for zin in ('Escape 18', 'Olivier Runge', 'minor Entrepreneurship', 'Wij zijn geen overheid', 'testversie'):
+                self.assertIn(zin, over)
             brieven = sorted(p.stem for p in (inhoud / 'brieven').glob('*.md'))
             self.assertEqual(sorted(p.name for p in (uit / 'brief').iterdir()), brieven)
             js = (uit / 'gemeente.js').read_text(encoding='utf-8')
@@ -245,6 +267,37 @@ class Build(unittest.TestCase):
                     self.assertIn(b, brieven, p.as_posix())
             zv = (uit / 'taak' / 'zorgverzekering' / 'index.html').read_text(encoding='utf-8')
             self.assertIn('brief/cak-geen-zorgverzekering/', zv)
+
+    def test_echte_hulp_en_voorbeeldstempel_in_de_repo_build(self):
+        """MOET 1 en 10: elke pagina heeft de weg naar Echte hulp (kop en voet), de route bestaat met echte, geverifieerde lijnen,
+        nooit een verzonnen lijn, en de voorbeeldbuild draagt de stempel 'Voorbeeld, niet gebruiken'."""
+        echt = (REPO / 'app' / 'route' / 'echte-hulp' / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('href="tel:113"', echt)
+        self.assertIn('id="kindertelefoon"', echt)
+        for p in (REPO / 'app').rglob('*.html'):
+            tekst = p.read_text(encoding='utf-8')
+            diep = '../' * (len(p.relative_to(REPO / 'app').parts) - 1)
+            self.assertIn('href="%sroute/echte-hulp/">Gaat het niet goed?</a>' % diep, tekst, p)
+            self.assertIn('Gaat het niet goed met je? Kijk bij Echte hulp</a>', tekst, p)
+            self.assertIn('Voorbeeld, niet gebruiken', tekst, p)
+            self.assertNotRegex(tekst, r'(?i)voorbeeldlijn|gmail\.com', p)
+        brieven = (REPO / 'app' / 'brieven' / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('href="../gratis-hulp/">Ik snap het niet of durf niet</a>', brieven)
+        self.assertIn('href="../route/echte-hulp/"', brieven)
+        self.assertIn('href="../route/over/">Wat is deze app?</a>', brieven)
+
+    def test_testperiode_en_contact(self):
+        """MOET 2: een build met --testperiode faalt als iets binnen de testperiode verloopt (A15)."""
+        with tempfile.TemporaryDirectory() as d:
+            r = bouw_naar(d, '--testperiode', '2027-12-01:2027-12-31')
+            self.assertEqual(r.returncode, 1)
+            self.assertIn('A15 taak:', r.stdout)
+            self.assertIn('E06 echte_hulp.json', r.stdout)
+            r = bouw_naar(d, '--testperiode', '2027-01-05:2027-01-20')
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            r = bouw_naar(d, '--contact', 'olivier@gmail.com')
+            self.assertEqual(r.returncode, 1)
+            self.assertIn('A14', r.stdout)
 
     def test_weigert_repo_als_uitvoermap(self):
         r = subprocess.run([sys.executable, str(REPO / 'tools' / 'app_build.py'), '--uit', str(REPO), '--feitentabel', '/dev/null'],
@@ -270,13 +323,18 @@ const P = {
   vmbo4: {geboren: '2010-01', school: 'vmbo', leerjaar: 4, leerweg: null, daarna: 'weetniet', bijbaan: '', wonen: '', gemeente: ''},
   bbl: {geboren: '2008-09', school: 'mbo', leerjaar: 3, leerweg: 'bbl', daarna: '', bijbaan: '', wonen: 'kamers', gemeente: ''},
   april09: {geboren: '2009-04', school: 'vwo', leerjaar: 6, leerweg: null, daarna: 'wo', bijbaan: '', wonen: '', gemeente: ''},
+  nov08: {geboren: '2008-11', school: 'vwo', leerjaar: 6, leerweg: null, daarna: 'wo', fixus: 'nee', bijbaan: 'ja', wonen: 'thuis', gemeente: ''},
+  havo5wo: {geboren: '2009-03', school: 'havo', leerjaar: 5, leerweg: null, daarna: 'wo', fixus: '', bijbaan: '', wonen: '', gemeente: ''},
+  mbo4wo: {geboren: '2007-05', school: 'mbo', leerjaar: 4, leerweg: 'bol', daarna: 'wo', fixus: '', bijbaan: '', wonen: '', gemeente: ''},
+  werk: {geboren: '2008-09', school: 'werk', leerjaar: null, leerweg: null, daarna: '', bijbaan: '', wonen: 'thuis', gemeente: ''},
 };
 const uit = {};
 for (const k in P) {
   const r = T.maak(P[k], TAKEN, v, {}, []);
   uit[k] = {ids: r.items.map(i => i.id), vandaag: r.vandaagLijst.map(i => i.id), volgende: r.volgende && r.volgende.id,
     m18: f(r.m18), groepen: r.groepen.map(g => g.titel), perGroep: Object.fromEntries(r.groepen.map(g => [g.titel, g.items.map(i => i.id)])),
-    titels: Object.fromEntries(r.items.map(i => [i.id, i.titel])),
+    titels: Object.fromEntries(r.items.map(i => [i.id, i.titel])), wanneer: Object.fromEntries(r.items.map(i => [i.id, i.wanneer])),
+    waarom: Object.fromEntries(r.items.map(i => [i.id, i.waarom])), terug: f(r.terug),
     data: Object.fromEntries(r.items.map(i => [i.id, [f(i.start), f(i.eind), i.hard, i.voorbij]]))};
 }
 uit.ongeldig = [
@@ -317,7 +375,7 @@ class Motor(unittest.TestCase):
         self.assertIn('fixus-check', h['ids'])
         self.assertIn('fixus-check', h['vandaag'])
         self.assertEqual(h['vandaag'][0], 'zorgverzekering')
-        self.assertEqual(h['volgende'], 'zorgverzekering')
+        self.assertIsNone(h['volgende'])  # staat al bovenaan in Vandaag: niet nog eens als eerstvolgende datum (ZOU 2)
         self.assertEqual(h['data']['fixus-check'][1:3], [None, False])  # geen harde datum
         self.assertEqual(h['data']['aanmelden-ho'][1], '2027-5-1')
         self.assertEqual(h['data']['zorgverzekering'][1:3], ['2027-3-1', True])
@@ -327,12 +385,15 @@ class Motor(unittest.TestCase):
             self.assertNotIn(niet, h['ids'])
         self.assertIn('stemmen-2027', h['ids'])
         self.assertEqual(h['groepen'][0], 'Nu regelen')
-        self.assertIn('Maart 2027', h['groepen'])
+        self.assertIn('Begin in maart 2027', h['groepen'])  # een startmaand, geen deadline (ZOU 1)
+        # MOET 9: eigen risico vanaf de eerste maand nadat je 18 bent geworden
+        self.assertEqual(h['data']['eigen-risico'][0], '2027-4-1')
+        self.assertEqual(h['wanneer']['eigen-risico'], 'Vanaf april 2027, de eerste maand nadat je 18 bent geworden.')
 
     def test_fixus_ja_nee_en_na_15_januari(self):
         fx = self.r['havo5fx']
         self.assertEqual(fx['vandaag'][0], 'fixus')
-        self.assertEqual(fx['volgende'], 'fixus')
+        self.assertIsNone(fx['volgende'])  # 15 januari staat al bovenaan
         self.assertEqual(fx['data']['fixus'][1:], ['2027-1-15', True, False])
         self.assertNotIn('fixus-check', fx['ids'])
         nee = self.r['havo5nee']
@@ -393,6 +454,28 @@ class Motor(unittest.TestCase):
         self.assertNotIn('stemmen-2027', self.r['april09']['ids'])  # april 2009: nog geen 18
         self.assertIn('stemmen', self.r['april09']['ids'])
         self.assertFalse(self.r['stemNa'])
+
+    def test_review_moet_punten(self):
+        # MOET 6: geen advies-datum in het verleden (vwo 6, 18 geworden in november 2026, klok 19 december 2026)
+        n = self.r['nov08']
+        for tid, zin in n['wanneer'].items():
+            self.assertNotIn('2026, het liefst', zin, tid)
+            self.assertNotRegex(zin, r'(?:vóór|voor) (?:[1-9]|1\d|2\d|30) (?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november) 2026', tid)
+        self.assertIn('het liefst zo snel mogelijk', n['wanneer']['tegemoetkoming'])
+        self.assertIsNone(n['volgende'])  # drie taken nu, stemmen pas in maart: geen dubbele eerstvolgende datum
+        # MOET 4: havo of mbo naar de universiteit: eerst het hbo
+        for k in ('havo5wo', 'mbo4wo'):
+            ids = self.r[k]['ids']
+            self.assertIn('wo-via-hbo', ids, k)
+            self.assertNotIn('fixus-check', ids, k)
+            self.assertNotIn('fixus', ids, k)
+        self.assertNotIn('wo-via-hbo', self.r['april09']['ids'])  # vwo: wel direct naar de universiteit
+        self.assertIn('fixus-check', self.r['april09']['ids'])
+        # MOET 5: Ik werk geeft werktaken, en "Waarom zie ik dit?" zegt "je werkt"
+        w = self.r['werk']
+        for tid in ('aangifte', 'loonheffingskorting', 'minimumloon'):
+            self.assertIn(tid, w['ids'])
+        self.assertEqual(w['waarom']['aangifte'], 'Je ziet dit omdat je werkt.')
 
     def test_profielcontrole(self):
         self.assertEqual(self.r['ongeldig'], [False] * 9)

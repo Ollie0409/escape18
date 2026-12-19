@@ -209,11 +209,38 @@ class EchteHulpTest(unittest.TestCase):
         self.assertEqual(codes, {'P26'}, regels)
 
     def test_pagina(self):
+        """De pagina komt uit tools/echte_hulp.json (geverifieerd), ook in de voorbeeldbuild: nooit een verzonnen lijn."""
         s = (REPO / 'hulp' / 'route/echte-hulp/index.html').read_text(encoding='utf-8')
-        self.assertEqual(s.count('id="voorbeeldlijn"'), 1)
-        self.assertIn('href="../../route/echte-hulp/#voorbeeldlijn"', s)
+        self.assertNotIn('voorbeeldlijn', s.lower())
+        self.assertNotRegex(s, r'(?i)lijn \(verzonnen\)')
+        for lid, tel in (('lijn-113', 'tel:113'), ('kindertelefoon', 'tel:08000432'), ('in-je-bol', 'tel:08000450'), ('geldfit', 'tel:08008115')):
+            self.assertEqual(s.count('id="%s"' % lid), 1, lid)
+            self.assertIn('href="%s"' % tel, s)
+        self.assertIn('href="tel:112"', s)
         for p in (REPO / 'hulp').rglob('index.html'):
             self.assertIn('Kijk bij Echte hulp</a>', p.read_text(encoding='utf-8'), p)
+        self.assertIn('href="../route/echte-hulp/"', (REPO / 'hulp' / 'gratis-hulp/index.html').read_text(encoding='utf-8'))
+
+    def test_bouwfout_bij_verzonnen_of_ongecontroleerde_lijn(self):
+        import copy
+        import datetime as dt
+        import echte_hulp
+        goed = echte_hulp.laad()
+        self.assertEqual(echte_hulp.controleer(goed, dt.date(2026, 12, 19)), [])
+        x = copy.deepcopy(goed)
+        x['lijnen']['kindertelefoon']['naam'] = 'Voorbeeldlijn (verzonnen)'
+        self.assertIn('E05', {r.split()[0] for r in echte_hulp.controleer(x, dt.date(2026, 12, 19))})
+        x = copy.deepcopy(goed)
+        x['lijnen']['kindertelefoon']['contact'][0]['tijden'] = 'Elke dag van 10.00 tot 21.00 uur.'
+        self.assertIn('E04', {r.split()[0] for r in echte_hulp.controleer(x, dt.date(2026, 12, 19))})
+        x = copy.deepcopy(goed)
+        x['bronnen']['kt-home']['url'] = 'https://www.voorbeeldsite.nl/'
+        self.assertTrue({'E03', 'E05'} & {r.split()[0] for r in echte_hulp.controleer(x, dt.date(2026, 12, 19))})
+        self.assertIn('E06', {r.split()[0] for r in echte_hulp.controleer(goed, dt.date(2027, 7, 1))})
+        self.assertIn('E06', {r.split()[0] for r in echte_hulp.controleer(goed, dt.date(2026, 12, 19), dt.date(2027, 7, 31))})
+        uit = {'route/echte-hulp/index.html': '<p>leeg</p>', 'route/x/index.html': '<a>Voorbeeldlijn (verzonnen)</a>'}
+        codes = echte_hulp.controleer_uitvoer(uit, goed)
+        self.assertTrue(any('mist de lijn' in r for r in codes) and any('verzonnen hulplijn' in r for r in codes), codes)
 
 
 class HtmlTest(unittest.TestCase):

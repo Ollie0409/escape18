@@ -1,7 +1,7 @@
 /* App rond je 18e: gegenereerd door tools/app_html.py (basis uit tools/hulp_html.py). Kleuren en maten uit het Escape 18-designsystem. */
-@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format("woff2")}
-@font-face{font-family:"Archivo";font-weight:100 900;font-display:swap;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/AtkinsonHyperlegible-400-normal-1.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/AtkinsonHyperlegible-700-normal-2.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:100 900;font-display:swap;src:url(fonts/Archivo-100_900-normal-0.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:#f3f6f5;--panel:#fff;--sunk:#e8efed;--ink:#10262f;--muted:#52666d;--line:#d0dcd9;--teal:#036b66;--teal-ink:#fff;--teal-soft:#d9efec;--sun:#f2b43c;--sun-ink:#2a1d00;--warn:#9a5b00;--warn-soft:#fbecd2;--stop:#a3313a;--stop-soft:#f8dfe1}
 @media screen and (prefers-color-scheme:dark){:root{--bg:#0d191d;--panel:#132328;--sunk:#0f1e22;--ink:#e3eeec;--muted:#9db1b3;--line:#2a4047;--teal:#3db3a9;--teal-ink:#06201e;--teal-soft:#183a38;--warn:#f0b35a;--warn-soft:#3a2b12;--stop:#f08a90;--stop-soft:#3d1c20}}
 *{box-sizing:border-box}
@@ -26,6 +26,9 @@ h3{font-size:1rem;margin:0 0 .2rem}
 section{margin:1.5rem 0}
 .kaart{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:.6rem 0}
 .snel{background:var(--teal-soft);border-radius:11px;padding:16px}
+.nood{background:var(--stop-soft);border-radius:11px;padding:12px 16px;margin:1rem 0}
+.nood p{margin:.3rem 0}
+.naar-echte-hulp{background:var(--stop-soft);border-radius:11px;padding:10px 14px;margin:1rem 0;font-weight:700}
 .snel p{margin:.2rem 0 .8rem}
 .groot{font-weight:700;font-size:1.125rem}
 .let-op{background:var(--warn-soft);border-radius:11px;padding:16px}
@@ -138,6 +141,12 @@ input[type=file]{font:inherit;max-width:100%}
 .persoonlijk:empty{display:none}
 .vraag{background:var(--teal-soft);border-radius:11px;padding:8px 12px;margin:.5rem 0}
 .vraag .vraag-tekst{font-weight:700;margin:.2rem 0}
+.kop .nood-link{font-weight:700;color:var(--stop);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.stempel.stop{background:var(--stop-soft);color:var(--ink);outline:2px solid var(--stop)}
+.plaatshouder{background:var(--warn-soft);padding:0 4px;border-radius:4px}
+.woord{font-size:15px;border-left:4px solid var(--teal);padding:2px 0 2px 10px;margin:.4rem 0}
+.al-lijst{list-style:none;padding:0}.al-lijst li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:.4rem 0}
+.al-lijst label.vink{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}
 .status-label{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--warn-soft);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.taak.net-klaar{animation:none}.balkje span{transition:none}}
 @media print{.tabs,.acties,#agenda-alles,.toast{display:none!important}}

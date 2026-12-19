@@ -79,9 +79,10 @@
 
   /* ---------- Mijn lijst ---------- */
   function profielZin(p, r) {
-    var delen = [(r.m18 <= vandaag() ? 'Je bent 18 geworden in ' : 'Je wordt 18 in ') + Tijdlijn.nlMaand(r.m18), Tijdlijn.schoolTekst(p)];
+    var delen = [(r.m18 <= vandaag() ? 'Je bent 18 geworden in ' : 'Je wordt 18 in ') + Tijdlijn.nlMaand(r.m18),
+      p.school === 'werk' ? 'je werkt' : Tijdlijn.schoolTekst(p)];
     if (p.daarna) delen.push('daarna: ' + NA[p.daarna]);
-    if (p.fixus === 'ja') delen.push('studie met numerus fixus of selectie');
+    if (p.fixus === 'ja') delen.push('studie met numerus fixus');
     if (p.bijbaan === 'ja') delen.push('bijbaan');
     return delen.join(', ') + '.';
   }
@@ -93,6 +94,7 @@
     a.href = x.brief ? P + 'brief/' + x.brief.id + '/' : P + 'taak/' + t.id + '/';
     h.appendChild(a); kop.appendChild(h); li.appendChild(kop);
     if (t.kort) li.appendChild(el('p', null, t.kort));
+    if (t.woord) li.appendChild(el('p', 'woord', t.woord));
     li.appendChild(el('p', 'wanneer', (x.voorbij ? 'Deze datum is voorbij. ' : '') + x.wanneer));
     if (x.voorbij && t.voorbij) li.appendChild(el('p', null, t.voorbij));
     if (t.geld && !x.klaar) li.appendChild(el('p', 'label geld', 'Kost geld als je het mist'));
@@ -171,9 +173,14 @@
         vd.appendChild(ol);
       }
       if (r.volgende) {
-        vd.appendChild(el('p', 'deadline', 'Eerstvolgende datum: ' + (r.volgende.titel || r.volgende.taak.titel) + ', op ' + Tijdlijn.nlDatum(r.volgende.eind) + '.'));
+        var vt = r.volgende.titel || r.volgende.taak.titel, vdat = Tijdlijn.nlDatum(r.volgende.eind);
+        vd.appendChild(el('p', 'deadline', 'Eerstvolgende datum: ' + vt + (vt.indexOf(vdat) >= 0 ? '.' : ', uiterlijk ' + vdat + '.')));
       }
       sec.appendChild(vd);
+    }
+    if (x && !r.vandaagLijst.length && r.terug) {
+      sec.appendChild(el('p', 'uitleg', 'Nu hoef je niets te doen. Je volgende stap begint in ' + Tijdlijn.nlMaand(r.terug) +
+        '. Zet je lijst in je agenda, dan krijg je een seintje.'));
     }
     if (r.verouderd) {
       var bo = el('p', 'balk'); bo.setAttribute('role', 'note');
@@ -194,7 +201,7 @@
       tl.appendChild(li);
     });
     sec.appendChild(tl);
-    var tip = el('aside', 'uitleg'); var tp = el('p'); tp.appendChild(doc.createTextNode('Brief gekregen en je snapt hem niet? '));
+    var tip = el('div', 'uitleg'); var tp = el('p'); tp.appendChild(doc.createTextNode('Brief gekregen en je snapt hem niet? '));
     var ta = el('a', null, 'Zoek hem op bij Brieven'); ta.href = 'brieven/'; tp.appendChild(ta); tp.appendChild(doc.createTextNode('.'));
     tip.appendChild(tp); sec.appendChild(tip);
     sec.insertAdjacentHTML('beforeend', AGENDA_ALLES_HTML());
@@ -215,7 +222,9 @@
       if (nieuw) nieuw.focus();
       if (beloning) {
         var nog = n.totaal - n.klaar;
-        meld(doc.getElementById('toast'), nog ? AANMOEDIGING[n.klaar % AANMOEDIGING.length] + ' Nog ' + nog + ' te gaan.' : 'Alles geregeld!');
+        var nuKlaar = !r.vandaagLijst.length && nog;
+        meld(doc.getElementById('toast'), !nog ? 'Alles geregeld!' : nuKlaar ? 'Alles wat nu moet, is geregeld.' + (r.terug ? ' Je volgende stap begint in ' + Tijdlijn.nlMaand(r.terug) + '.' : '') :
+          AANMOEDIGING[n.klaar % AANMOEDIGING.length] + ' Nog ' + nog + ' te gaan.');
       }
     }
   }
@@ -264,6 +273,7 @@
     var maand = doc.getElementById('pf-maand'), jaar = doc.getElementById('pf-jaar'), lj = doc.getElementById('pf-leerjaar');
     var ljVak = doc.getElementById('pf-jaar-vak'), ljLabel = doc.getElementById('pf-leerjaar-label'), lwVak = doc.getElementById('pf-leerweg-vak');
     var fout = doc.getElementById('pf-fout'), gem = doc.getElementById('pf-gemeente'), fxVak = doc.getElementById('pf-fixus-vak');
+    var bbVak = doc.getElementById('pf-bijbaan-vak');
     var nu = new Date().getFullYear();
     for (var j = nu - 23; j <= nu - 13; j++) { var o = el('option', null, String(j)); o.value = String(j); jaar.appendChild(o); }
     function radio(naam) { var r = f.querySelector('input[name="' + naam + '"]:checked'); return r ? r.value : ''; }
@@ -277,7 +287,8 @@
         if (weg && r.checked) r.checked = false;
       });
       var d = radio('daarna');
-      fxVak.hidden = d !== 'hbo' && d !== 'wo';
+      fxVak.hidden = !(d === 'hbo' || (d === 'wo' && s !== 'havo' && s !== 'mbo'));
+      bbVak.hidden = s === 'werk';
     }
     function leerjaren() {
       var s = radio('school'), max = Tijdlijn.SCHOOL[s] || 0, oud = lj.value;
@@ -314,20 +325,50 @@
       if (s === 'mbo' && !radio('leerweg')) return verkeerd(f.querySelector('input[name="leerweg"]'), 'Kies bij vraag 2 je leerweg. Weet je het niet? Kies Weet ik niet.');
       var d = radio('daarna');
       var p = { geboren: jaar.value + '-' + maand.value, school: s, leerjaar: max ? +lj.value : null, leerweg: s === 'mbo' ? radio('leerweg') : null,
-        daarna: d, fixus: d === 'hbo' || d === 'wo' ? radio('fixus') : '', bijbaan: radio('bijbaan'), wonen: radio('wonen'), gemeente: gem.value };
+        daarna: d, fixus: fxVak.hidden ? '' : radio('fixus'), bijbaan: s === 'werk' ? '' : radio('bijbaan'), wonen: radio('wonen'), gemeente: gem.value };
       if (!Tijdlijn.geldigProfiel(p)) return verkeerd(null, 'Er klopt iets niet. Kijk je antwoorden nog eens na.');
       fout.textContent = '';
       return p;
     }
     function bewaar(blijvend) {
       var p = verzamel(); if (!p) return;
-      var y = App18.lees(), d = y ? y.data : App18.leeg();
+      var y = App18.lees(), d = y ? y.data : App18.leeg(), eerste = !d.profiel;
       d.profiel = p;
       if (!App18.schrijf(d, blijvend)) {
         verkeerd(null, 'Je browser laat ons niets bewaren, ook niet voor even. Je kunt alle taken wel lezen op de startpagina.');
         return;
       }
-      location.href = '../#mijn';
+      if (!eerste || !alGeregeld(p, d, blijvend)) location.href = '../#mijn';
+    }
+    /* Eerste keer: "Wat heb je al geregeld?" Eén scherm met vinkjes, zodat je lijst begint met wat al klaar is. */
+    function alGeregeld(p, d, blijvend) {
+      var vak = doc.getElementById('pf-al'), lijst = doc.getElementById('pf-al-lijst');
+      if (!vak || !lijst) return false;
+      var grens = new Date(vandaag().getFullYear(), vandaag().getMonth() + 2, vandaag().getDate());
+      var items = Tijdlijn.maak(p, TAKEN, vandaag(), d.taken, []).items.filter(function (i) {
+        return !i.klaar && !i.taak.info && i.start && i.start <= grens;
+      });
+      if (!items.length) return false;
+      lijst.textContent = '';
+      items.forEach(function (i) {
+        var li = el('li'), lab = el('label', 'vink'), cb = el('input');
+        cb.type = 'checkbox'; cb.value = i.id; cb.setAttribute('autocomplete', 'off');
+        lab.appendChild(cb); lab.appendChild(doc.createTextNode(' ' + (i.titel || i.taak.titel)));
+        li.appendChild(lab); lijst.appendChild(li);
+      });
+      f.hidden = true; vak.hidden = false;
+      var kop = doc.getElementById('pf-al-kop'); if (kop) kop.focus();
+      function verder(opslaan) {
+        if (opslaan) {
+          var x = App18.lees(); if (!x) { location.href = '../#mijn'; return; }
+          Array.prototype.forEach.call(lijst.querySelectorAll('input:checked'), function (cb) { x.data.taken[cb.value] = { klaar: App18.vandaagIso() }; });
+          App18.schrijf(x.data, x.blijvend);
+        }
+        location.href = '../#mijn-start';
+      }
+      doc.getElementById('pf-al-klaar').addEventListener('click', function () { verder(true); });
+      doc.getElementById('pf-al-over').addEventListener('click', function () { verder(false); });
+      return true;
     }
     f.addEventListener('submit', function (e) { e.preventDefault(); bewaar(true); });
     doc.getElementById('pf-nu').addEventListener('click', function () { bewaar(false); });
@@ -395,7 +436,7 @@
         delen.push('geboren in ' + Tijdlijn.MAANDEN[+g[1] - 1] + ' ' + g[0]);
         delen.push(Tijdlijn.schoolTekst(d.profiel));
         if (d.profiel.daarna) delen.push('na school: ' + NA[d.profiel.daarna]);
-        if (d.profiel.fixus) delen.push('numerus fixus of selectie: ' + ({ ja: 'ja', nee: 'nee', weetniet: 'weet nog niet' })[d.profiel.fixus]);
+        if (d.profiel.fixus) delen.push('numerus fixus: ' + ({ ja: 'ja', nee: 'nee', weetniet: 'weet nog niet' })[d.profiel.fixus]);
         if (d.profiel.bijbaan) delen.push('bijbaan: ' + d.profiel.bijbaan);
         if (d.profiel.wonen) delen.push(d.profiel.wonen === 'kamers' ? 'woont op kamers of zelf' : 'woont thuis');
         if (d.profiel.gemeente) delen.push(d.profiel.gemeente === 'anders' ? 'gemeente staat er niet bij' : 'gemeente gekozen');
@@ -430,6 +471,12 @@
         try { o = JSON.parse(String(lezer.result)); } catch (er) { o = null; }
         var d = o && o.app === 'rond18' ? o.gegevens : null;
         if (!d || !App18.geldig(d)) { meld(status, 'Dit bestand is geen geldige kopie. Er is niets veranderd.'); e.target.value = ''; return; }
+        /* Brieven: de titel komt uit onze eigen inhoud, niet uit het bestand. Een onbekende brief zetten we niet terug. */
+        var bekend = TAKEN.brieven || {};
+        if (d.brieven.some(function (b) { return !Object.prototype.hasOwnProperty.call(bekend, b.id); })) {
+          meld(status, 'In deze kopie staat een brief die deze app niet kent. Er is niets veranderd.'); e.target.value = ''; return;
+        }
+        d.brieven.forEach(function (b) { b.titel = String(bekend[b.id]).slice(0, 120); });
         var oud = App18.lees();
         if (App18.schrijf(d, oud ? oud.blijvend : true)) meld(status, 'Je kopie staat terug. Kijk bij Mijn lijst.');
         else meld(status, 'Terugzetten lukte niet in deze browser.');
@@ -455,5 +502,9 @@
   if (doc.getElementById('pf')) startScherm();
   if (doc.getElementById('persoonlijk')) taakScherm();
   if (scherm === 'ik') ikScherm();
-  if (location.hash === '#mijn') { var h = doc.getElementById('mijn-kop'); if (h) h.focus(); }
+  if (location.hash === '#mijn' || location.hash === '#mijn-start') { var h = doc.getElementById('mijn-kop'); if (h) h.focus(); }
+  if (location.hash === '#mijn-start' && R) {
+    var tel = R.voortgang;
+    meld(doc.getElementById('toast'), tel.klaar ? 'Goed begin: ' + tel.klaar + ' van ' + tel.totaal + ' heb je al geregeld.' : 'Je lijst staat klaar. Begin bovenaan.');
+  }
 })();

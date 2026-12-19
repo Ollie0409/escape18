@@ -11,6 +11,7 @@ import re
 import shutil
 from pathlib import Path
 
+import echte_hulp as eh
 import hulp_build as hb
 import hulp_iconen
 
@@ -57,6 +58,9 @@ h3{font-size:1rem;margin:0 0 .2rem}
 section{margin:1.5rem 0}
 .kaart{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:.6rem 0}
 .snel{background:var(--teal-soft);border-radius:11px;padding:16px}
+.nood{background:var(--stop-soft);border-radius:11px;padding:12px 16px;margin:1rem 0}
+.nood p{margin:.3rem 0}
+.naar-echte-hulp{background:var(--stop-soft);border-radius:11px;padding:10px 14px;margin:1rem 0;font-weight:700}
 .snel p{margin:.2rem 0 .8rem}
 .groot{font-weight:700;font-size:1.125rem}
 .let-op{background:var(--warn-soft);border-radius:11px;padding:16px}
@@ -184,7 +188,9 @@ class Site:
         for f in build.bestanden:
             per.setdefault(f.fm.get('soort'), []).append(f)
         self.brieven = sorted(per.get('brief', []), key=lambda f: f.fm['id'])
-        self.routes = {f.fm['id']: f for f in per.get('route', [])}
+        # De route Echte hulp komt altijd uit tools/echte_hulp.json (geverifieerd, in elke build), nooit uit de inhoud.
+        self.routes = {f.fm['id']: f for f in per.get('route', []) if f.fm['id'] != hb.ECHTE_HULP}
+        self.echte = eh.laad()
         self.begrippen = {f.fm['id']: f for f in per.get('begrip', [])}
         self.checklist = sorted(per.get('checklist', []), key=lambda f: f.fm['id'])
 
@@ -234,7 +240,7 @@ class Site:
             '<footer>%s<p>Dit is geen overheidssite. Je leest algemene uitleg, geen advies over jouw situatie.</p>'
             '<p>Wij bewaren niets over jou. Onze hostingpartij kan technische gegevens, zoals je IP-adres, kort bewaren.</p>'
             '<p>Zie je een fout? Mail naar <a href="mailto:%s">%s</a>. Stuur geen foto of gegevens van je brief mee.</p>%s</footer>' % (
-                '<p><a href="%sroute/echte-hulp/">Gaat het niet goed met je? Kijk bij Echte hulp</a></p>' % p if hb.ECHTE_HULP in self.routes else '',
+                '<p><a href="%sroute/echte-hulp/">Gaat het niet goed met je? Kijk bij Echte hulp</a></p>' % p,
                 CONTACT, CONTACT, '<p><a href="%sroute/over/">Over 18 Hulp en privacy</a></p>' % p if 'over' in self.routes else ''),
             '</body>', '</html>', ''])
 
@@ -287,8 +293,8 @@ class Site:
         if self.checklist:
             snel.append('<a class="knop" href="checklist/">Bijna 18? Doe de 18-checklist</a>')
         meer = [(rid, f) for rid, f in sorted(self.routes.items()) if rid not in ('echt-of-nep', 'meerdere-brieven')]
-        meer_html = '<section><h2>Meer uitleg</h2><ul class="lijst-links">%s</ul></section>' % ''.join(
-            '<li><a href="route/%s/">%s</a></li>' % (esc(rid), tekst_html(f.fm['h1'], self.diensten, 0).rstrip('.')) for rid, f in meer) if meer else ''
+        meer_html = '<section><h2>Meer uitleg</h2><ul class="lijst-links">%s<li><a href="route/echte-hulp/">Gaat het niet goed met je?</a></li></ul></section>' % ''.join(
+            '<li><a href="route/%s/">%s</a></li>' % (esc(rid), tekst_html(f.fm['h1'], self.diensten, 0).rstrip('.')) for rid, f in meer)
         inhoud = ('<h1>Je kreeg een brief. Wat nu?</h1><p class="lead">Kies van wie hij komt. Je ziet wat je moet doen '
                   'en tot wanneer.</p>%s<section><h2>Van wie komt je brief?</h2><ul class="tegels">%s</ul>%s</section>%s') % (
                       ''.join(snel), tegels, ZOEK_START if self.brieven else '', meer_html)
@@ -495,7 +501,7 @@ class Site:
             esc(self.b.gemeenten[c]['slug']), esc(self.b.gemeenten[c]['naam']), ''.join(dienst_html(i, x, False, 4) for i, x in lijst))
             for c, lijst in volgorde)
         inhoud = ('<h1>Gratis hulp</h1><p class="lead">Je bent niet de enige. Bellen mag ook als je nog niet weet wat je '
-                  'wilt vragen.</p><section class="snel"><h2>Dit kun je zeggen als je belt</h2><blockquote><p>\u201eIk kreeg een brief en ik '
+                  'wilt vragen.</p>' + NAAR_ECHTE_HULP % '../' + '<section class="snel"><h2>Dit kun je zeggen als je belt</h2><blockquote><p>\u201eIk kreeg een brief en ik '
                   'snap hem niet. Ik wil graag hulp.\u201d</p></blockquote></section><section><h2>Overal in Nederland</h2>%s</section><section id="buurt"><h2>Bij jou in de buurt</h2>'
                   '<p class="klein">We vragen niet waar je bent. Kies je gemeente hieronder. Staat hij er niet bij? Zoek op '
                   'de site van je gemeente naar schuldhulp.</p>%s%s</section>') % (
@@ -536,9 +542,11 @@ class Site:
             bestanden['brief/%s/index.html' % f.fm['id']] = self.brief(f)
         for rid, f in sorted(self.routes.items()):
             bestanden['route/%s/index.html' % rid] = self.route(f)
+        bestanden['route/echte-hulp/index.html'] = self.echte_hulp()
         for naam in hulp_iconen.GROOTTES:  # vastgelegde PNG's (tools/hulp_iconen.py)
             bestanden[naam] = (hulp_iconen.MAP / naam).read_bytes()
         bestanden['sw.js'] = service_worker(bestanden, sw_aan, self.av)
+        self.controleer_echte_hulp(bestanden)
         for rel, tekst in bestanden.items():
             p = uit / rel
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -547,6 +555,24 @@ class Site:
             else:
                 p.write_text(tekst, encoding='utf-8')
         return sorted(bestanden)
+
+    # ---------- echte hulp (tools/echte_hulp.json, voor elke build) ----------
+    def echte_hulp(self):
+        d = self.echte
+        if not d:
+            raise SystemExit('E01 tools/echte_hulp.json ontbreekt: zonder geverifieerde hulplijnen geen build')
+        return self.pagina('18 Hulp: gaat het niet goed met je?', 2, eh.pagina(d, '../../'), ('../../', 'Terug naar start'),
+                           balk=(d['geldig_tot'], d['gecontroleerd'], False))
+
+    def controleer_echte_hulp(self, bestanden, test_tot=None):
+        """Bouwfout bij een fout in de hulplijnen of een verzonnen lijn in de uitvoer (E01 tot en met E08)."""
+        fouten = eh.controleer(self.echte, getattr(self.b, 'vandaag', None), test_tot) + (
+            eh.controleer_uitvoer(bestanden, self.echte) if self.echte else [])
+        if fouten:
+            raise SystemExit('\n'.join(fouten + ['bouwfout: echte hulp (tools/echte_hulp.json)']))
+
+
+NAAR_ECHTE_HULP = '<p class="naar-echte-hulp"><a href="%sroute/echte-hulp/">Gaat het niet goed met je? Hier vind je mensen die naar je luisteren.</a></p>'
 
 
 # Zoekveld op de start: verborgen zonder JavaScript (dan blijft de tegel 'Weet ik niet'). zoek.js stuurt je naar

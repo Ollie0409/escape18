@@ -6,7 +6,10 @@ en Ik. Geen verzoek naar andere domeinen, CSP per pagina, noindex, referrer uit.
 geen verschil.
 
 Naam: de werktitel is intern. In de app staat alleen APP_NAAM, een beschrijving zonder merk (besluit 1 is open).
-Drager: niet genoemd (besluit 5 is open). Tellen: niets (besluit 3).
+Wie erachter zit: Escape 18 (op "Wat is deze app?", zoals op over.html). Tellen: niets (besluit 3).
+Contact: een eigen, niet-persoonlijk adres is een besluit van Olivier. Tot dan staat er [CONTACTADRES] en faalt de build,
+behalve met --concept (stempel "concept") of in de voorbeeldbuild (stempel "Voorbeeld, niet gebruiken").
+Echte hulp: altijd uit tools/echte_hulp.json (geverifieerd), bereikbaar vanuit de kop en de voet van elke pagina.
 """
 import html
 import json
@@ -15,6 +18,7 @@ import shutil
 from pathlib import Path
 from urllib.parse import quote
 
+import echte_hulp as eh
 import hulp_build as hb
 import hulp_html as hh
 import hulp_iconen
@@ -23,19 +27,27 @@ esc = hh.esc
 nl_datum = hh.nl_datum
 
 APP_NAAM = 'Rond je 18e'  # beschrijving, geen merk; de publieke naam is besluit 1
-STEMPEL = 'Testversie'
 CACHE = 'app18-'
 HIER = Path(__file__).resolve().parent
 CSP = hh.CSP
-CONTACT = hh.CONTACT
-FOUTMAIL = 'mailto:%s?subject=%s&body=%s' % (CONTACT, quote('Fout in de app rond je 18e', safe=''), quote(
-    'Stuur geen brief, foto, BSN of naam mee. Schrijf alleen op welke pagina het is en wat er niet klopt.\n\nPagina:\nWat klopt er niet:\n', safe=''))
+# Contactadres van de app: besluit van Olivier (eigen, niet-persoonlijk adres; geen Gmail of ander persoonlijk adres).
+# Leeg = plaatshouder [CONTACTADRES] en een bouwfout (A14), behalve met --concept of in de voorbeeldbuild.
+CONTACT_APP = ''
+PLAATSHOUDER = '[CONTACTADRES]'
+PERSOONLIJK_RE = re.compile(r'@(gmail|googlemail|hotmail|outlook|live|icloud|me|yahoo|msn|ziggo|kpnmail|kpnplanet|xs4all|home)\.', re.I)
+
+
+def foutmail(adres):
+    return 'mailto:%s?subject=%s&body=%s' % (adres, quote('Fout in de app rond je 18e', safe=''), quote(
+        'Stuur geen brief, foto, BSN of naam mee. Schrijf alleen op welke pagina het is en wat er niet klopt.\n\nPagina:\nWat klopt er niet:\n', safe=''))
 TABS = [('lijst', '', 'Mijn lijst'), ('brieven', 'brieven/', 'Brieven'), ('hulp', 'gratis-hulp/', 'Hulp'), ('ik', 'ik/', 'Ik')]
 MIDDELEN = ('app.css', 'app.js', 'ui.js', 'taken.js', 'tijdlijn.js', 'ics.js', 'zoek.js', 'agenda.js', 'gemeente.js')
 # Alles wat de build in de uitvoermap zet. Alleen deze namen worden vooraf weggehaald.
 GEGENEREERD = ('index.html', 'app.css', 'app.js', 'ui.js', 'taken.js', 'tijdlijn.js', 'ics.js', 'zoek.js', 'agenda.js', 'gemeente.js',
                'sw.js', 'manifest.webmanifest', 'icoon.svg', 'icoon-192.png', 'icoon-512.png', 'icoon-maskable-512.png',
-               'apple-touch-icon.png', 'start', 'taak', 'ik', 'brieven', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp')
+               'apple-touch-icon.png', 'start', 'taak', 'ik', 'brieven', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp', 'fonts')
+LETTERMAP = hb.REPO / 'assets' / 'fonts'
+LETTERS = ('Archivo-100_900-normal-0.woff2', 'AtkinsonHyperlegible-400-normal-1.woff2', 'AtkinsonHyperlegible-700-normal-2.woff2')
 
 ICONEN = {  # 24 x 24, lijnen in de tekstkleur; altijd aria-hidden
     'sleutel': '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
@@ -124,6 +136,12 @@ input[type=file]{font:inherit;max-width:100%}
 .persoonlijk:empty{display:none}
 .vraag{background:var(--teal-soft);border-radius:11px;padding:8px 12px;margin:.5rem 0}
 .vraag .vraag-tekst{font-weight:700;margin:.2rem 0}
+.kop .nood-link{font-weight:700;color:var(--stop);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.stempel.stop{background:var(--stop-soft);color:var(--ink);outline:2px solid var(--stop)}
+.plaatshouder{background:var(--warn-soft);padding:0 4px;border-radius:4px}
+.woord{font-size:15px;border-left:4px solid var(--teal);padding:2px 0 2px 10px;margin:.4rem 0}
+.al-lijst{list-style:none;padding:0}.al-lijst li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:.4rem 0}
+.al-lijst label.vink{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}
 .status-label{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--warn-soft);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.taak.net-klaar{animation:none}.balkje span{transition:none}}
 @media print{.tabs,.acties,#agenda-alles,.toast{display:none!important}}
@@ -172,13 +190,29 @@ def verschuif(html_):
 
 
 class AppSite(hh.Site):
-    def __init__(self, build, inhoud):
+    def __init__(self, build, inhoud, contact=None, concept=False):
         super().__init__(build)
         self.inh = inhoud
         self.checklist = []  # de tijdlijn vervangt de 18-checklist van 18 Hulp
+        self.routes.pop('over', None)  # "Wat is deze app?" is een eigen pagina van de app, niet de 18 Hulp-tekst
         self.data = inhoud.als_js_data(brieven={f.fm['id'] for f in self.brieven})
         self.scherm = 'lijst'
         self.av = ''
+        self.contact = CONTACT_APP if contact is None else contact
+        self.concept = concept
+        self.test_tot = None
+        if self.voorbeeld:
+            self.stempel = ('Voorbeeld, niet gebruiken', ' stop')
+        elif not self.contact:
+            self.stempel = ('Testversie, concept', ' stop')
+        else:
+            self.stempel = ('Testversie', '')
+
+    def mail(self, tekst=None):
+        """Link naar het contactadres, of de plaatshouder zolang Olivier geen adres koos."""
+        if self.contact:
+            return '<a href="%s">%s</a>' % (esc(foutmail(self.contact)), esc(tekst or self.contact))
+        return '<strong class="plaatshouder">%s</strong>' % PLAATSHOUDER
 
     # ---------- raamwerk ----------
     def pagina(self, titel, diepte, inhoud, terug=None, script=None, balk=None):
@@ -210,26 +244,37 @@ class AppSite(hh.Site):
             ''.join('<script src="%s%s%s" defer></script>' % (p, x, v) for x in scripts if x),
             '</head>', '<body data-scherm="%s" data-diepte="%d">' % (self.scherm, diepte),
             '<a class="skip" href="#inhoud">Naar de inhoud</a>',
-            '<header class="kop"><a href="%s" class="merk"><span aria-hidden="true">18</span>%s</a><span class="stempel">%s</span></header>' % (
-                p or './', esc(APP_NAAM), STEMPEL),
+            '<header class="kop"><a href="%s" class="merk"><span aria-hidden="true">18</span>%s</a><span class="stempel%s">%s</span>'
+            '<a class="nood-link" href="%sroute/echte-hulp/">Gaat het niet goed?</a></header>' % (
+                p or './', esc(APP_NAAM), self.stempel[1], esc(self.stempel[0]), p),
             '<nav class="tabs" aria-label="Menu">%s</nav>' % nav,
             '<main id="inhoud">', balk_html, terug_html, inhoud, '</main>',
-            '<footer><p><strong>Wij zijn geen overheid.</strong> Je leest algemene uitleg, geen advies over jouw situatie. '
+            '<footer><p><a href="%sroute/echte-hulp/">Gaat het niet goed met je? Kijk bij Echte hulp</a></p>'
+            '<p><strong>Wij zijn geen overheid.</strong> Je leest algemene uitleg, geen advies over jouw situatie. '
             'Kijk bij elke datum ook op de officiële site of je eigen brief.</p>'
             '<p>Wat je invult, blijft op dit toestel. We vragen nooit om je DigiD, BSN of bankgegevens.</p>'
-            '%s<p>Zie je een fout? Mail naar <a href="%s">%s</a>. Stuur geen brief, foto, BSN of naam mee.</p>'
+            '<p><a href="%sroute/over/">Wat is deze app?</a> Zie je een fout? Mail naar %s. Stuur geen brief, foto, BSN of naam mee.</p>'
             '<p>Inhoud van de lijst gecontroleerd op %s.</p></footer>' % (
-                '<p><a href="%sroute/echte-hulp/">Gaat het niet goed met je? Kijk bij Echte hulp</a></p>' % p if hb.ECHTE_HULP in self.routes else '',
-                esc(FOUTMAIL), CONTACT, esc(nl_datum(self.data['gecontroleerd']))),
+                p, p, self.mail(), esc(nl_datum(self.data['gecontroleerd']))),
             '</body>', '</html>', '']))
 
     # ---------- brievenhulp ----------
     def brief(self, f):
+        """De briefpagina van 18 Hulp. In de app: de knop opent agenda en lijst, en "Zet in mijn lijst" staat als eigen knop
+        naast "Download agendabestand". De zin onder de knoppen zegt eerlijk dat de lijst de datum op dit toestel bewaart."""
         uit = super().brief(f)
         knop = '<p><button type="button" class="bel breed" id="ag-ics">Download agendabestand</button></p>'
         if knop in uit:
-            uit = uit.replace(knop, knop + '<p><button type="button" class="bel breed" id="ag-lijst" data-brief="%s" data-titel="%s" hidden>'
-                                           'Zet in mijn lijst</button></p>' % (esc(f.fm['id']), esc(f.fm['titel'])))
+            uit = uit.replace(knop, '<p class="acties"><button type="button" class="bel" id="ag-ics">Download agendabestand</button> '
+                                    '<button type="button" class="bel" id="ag-lijst" data-brief="%s" data-titel="%s" hidden>Zet in mijn lijst</button></p>' % (
+                                        esc(f.fm['id']), esc(f.fm['titel'])))
+            for oud, nieuw in (('aria-controls="ag-paneel">Zet in mijn agenda</button>', 'aria-controls="ag-paneel">Zet in mijn agenda of lijst</button>'),
+                               ('aria-label="Zet in mijn agenda"', 'aria-label="Zet in mijn agenda of lijst"'),
+                               ('Het bestand wordt op je eigen toestel gemaakt. We bewaren je datum niet en er gaat niets naar ons.',
+                                'Het bestand wordt op je eigen toestel gemaakt. Zet je de brief in je lijst, dan staat de datum alleen op dit '
+                                'toestel. Er gaat niets naar ons.')):
+                assert oud in uit, oud
+                uit = uit.replace(oud, nieuw)
         return uit
 
     # ---------- lokale hulp: alle gemeenten uit hulp.json ----------
@@ -285,7 +330,8 @@ class AppSite(hh.Site):
             esc(self.b.gemeenten[c]['slug']), esc(self.b.gemeenten[c]['naam'])) for c, _ in volgorde)
         lokaal = links + ''.join('<section id="%s"><h3>%s</h3>%s</section>' % (
             esc(self.b.gemeenten[c]['slug']), esc(self.b.gemeenten[c]['naam']), self.gemeente_blok(c, lijst)) for c, lijst in volgorde)
-        inhoud = ('<h1>Hulp</h1><p class="lead">Je bent niet de enige. Bellen mag ook als je nog niet weet wat je wilt vragen.</p>'
+        inhoud = ('<h1>Hulp</h1><p class="lead">Je bent niet de enige. Bellen mag ook als je nog niet weet wat je wilt vragen.</p>' +
+                  hh.NAAR_ECHTE_HULP % '../' +
                   '<section class="snel"><h2>Dit kun je zeggen als je belt</h2><blockquote><p>\u201eIk kreeg een brief en ik snap hem niet. '
                   'Ik wil graag hulp.\u201d</p></blockquote></section>'
                   '<p class="klein">Staat er bij een hulp \u201eGratis\u201d? Dan zegt die organisatie dat zelf op haar site. Staat het er niet? '
@@ -341,9 +387,10 @@ class AppSite(hh.Site):
             '<fieldset id="pf-leerweg-vak" hidden><legend>Welke leerweg?</legend>%s</fieldset></fieldset>'
             '<p class="klein">Vraag 3 tot en met 6 mag je overslaan. Met een antwoord wordt je lijst preciezer.</p>'
             '<fieldset><legend>3. Wat wil je na deze school?</legend>%s'
-            '<fieldset id="pf-fixus-vak" hidden><legend>Heeft jouw studie een numerus fixus of selectie?</legend>'
-            '<p class="klein">Dan meld je je eerder aan. Weet je het niet? Dan krijg je een taak om het te checken.</p>%s</fieldset></fieldset>'
-            '<fieldset><legend>4. Heb je een bijbaan?</legend>%s</fieldset>'
+            '<fieldset id="pf-fixus-vak" hidden><legend>Heeft jouw studie een numerus fixus?</legend>'
+            '<p class="klein">Dan meld je je eerder aan. Weet je het niet? Dan krijg je een taak om het te checken. '
+            'Andere selectie of extra eisen? De datum staat op de site van je opleiding.</p>%s</fieldset></fieldset>'
+            '<fieldset id="pf-bijbaan-vak"><legend>4. Heb je een bijbaan?</legend>%s</fieldset>'
             '<fieldset><legend>5. Waar woon je?</legend>%s</fieldset>'
             '<fieldset><legend>6. In welke gemeente woon je?</legend><p class="klein">Alleen om hulp bij jou in de buurt te laten zien.</p>'
             '<p><label for="pf-gemeente">Gemeente</label><br><select id="pf-gemeente"><option value="">Zeg ik liever niet</option>%s'
@@ -353,6 +400,11 @@ class AppSite(hh.Site):
             '<button type="button" class="knop" id="pf-nu">Alleen nu bekijken</button></div>'
             '<p class="klein">Bewaren: alleen deze browser onthoudt je antwoorden. Er gaat niets naar ons. Deel je dit toestel met anderen? '
             'Kies dan Alleen nu: dan is alles weg als je het tabblad sluit.</p></form>'
+            '<section id="pf-al" hidden aria-labelledby="pf-al-kop"><h2 id="pf-al-kop" tabindex="-1">Wat heb je al geregeld?</h2>'
+            '<p>Vink aan wat al klaar is. Dan begint je lijst met een voorsprong. Niets geregeld? Ook goed: daar is de lijst voor.</p>'
+            '<ul id="pf-al-lijst" class="al-lijst"></ul>'
+            '<div class="knoppen"><button type="button" class="knop groot-knop" id="pf-al-klaar">Naar mijn lijst</button>'
+            '<button type="button" class="knop" id="pf-al-over">Overslaan</button></div></section>'
         ) % (maanden,
              chips('school', [('vmbo', 'vmbo'), ('havo', 'havo'), ('vwo', 'vwo'), ('mbo', 'mbo'), ('werk', 'Ik werk'), ('anders', 'Iets anders')]),
              chips('leerweg', [('bol', 'bol (vooral school)'), ('bbl', 'bbl (vooral werken)'), ('weetniet', 'Weet ik niet')]),
@@ -381,7 +433,7 @@ class AppSite(hh.Site):
         geld = '<section class="let-op"><h2>Kost het geld?</h2><p>%s</p></section>' % esc(t['geld']) if t.get('geld') else ''
         voorbij = '<p>%s</p>' % esc(t['voorbij']) if t.get('voorbij') else ''
         inhoud = (
-            '<p class="kicker">Taak</p><div class="taak-kop">%s<h1>%s</h1></div><p class="lead">%s</p>'
+            '<p class="kicker">Taak</p><div class="taak-kop">%s<h1>%s</h1></div><p class="lead">%s</p>%s'
             '<div id="persoonlijk" class="persoonlijk" data-taak="%s" role="region" aria-label="Voor jou"></div>'
             '<section><h2>Wat moet je doen?</h2><p>%s</p></section>'
             '<section><h2>Waarom?</h2><p>%s</p></section>'
@@ -389,7 +441,8 @@ class AppSite(hh.Site):
             '<section><h2>Hoe doe je het?</h2><ol>%s</ol>%s</section>%s%s'
             '<section class="bronnen"><h2>Bronnen</h2><ul class="klein">%s</ul><p class="klein">Gecontroleerd op %s. Opnieuw controleren uiterlijk %s. '
             'Algemene uitleg, geen advies over jouw situatie. Wij zijn geen overheid.</p></section>%s'
-        ) % (icoon(t['icoon']), esc(t['titel']), esc(t['kort']), esc(t['id']), esc(t['wat']), esc(t['waarom']),
+        ) % (icoon(t['icoon']), esc(t['titel']), esc(t['kort']), '<p class="woord">%s</p>' % esc(t['woord']) if t.get('woord') else '',
+             esc(t['id']), esc(t['wat']), esc(t['waarom']),
              esc(t['wanneer']['label']), voorbij, hoe, links, geld, brief, bronnen, esc(nl_datum(self.data['gecontroleerd'])),
              esc(nl_datum(t['geldig_tot'])), les)
         balk = (t['geldig_tot'], self.data['gecontroleerd'], True)
@@ -397,7 +450,6 @@ class AppSite(hh.Site):
 
     def ik(self):
         self.scherm = 'ik'
-        mail = FOUTMAIL
         inhoud = (
             '<h1>Ik</h1><section id="ik-bewaard" class="kaart" aria-live="polite"><h2>Wat staat er op dit toestel?</h2>'
             '<p id="ik-stand">Er staat niets op dit toestel.</p><p><a href="../start/">Antwoorden invullen of aanpassen</a></p></section>'
@@ -413,10 +465,55 @@ class AppSite(hh.Site):
             '<button type="button" class="bel" id="ik-wisnee">Nee</button></p></div><p id="ik-wisstatus" role="status" aria-live="polite"></p></section>'
             '<section><h2>Op je beginscherm</h2><p>Zet deze site op je beginscherm. Dan open je hem als een app en werkt hij ook zonder internet. '
             'Op een iPhone blijft je lijst dan ook beter bewaard.</p></section>'
-            '%s%s<section><h2>Zie je een fout?</h2><p><a href="%s">Mail ons</a>. Stuur geen brief, foto, BSN of naam mee. '
+            '%s%s<section><h2>Wat is deze app?</h2><p>Wie de app maakt en wat er met je gegevens gebeurt, lees je bij '
+            '<a href="../route/over/">Wat is deze app?</a></p></section>'
+            '<section><h2>Zie je een fout?</h2><p>Mail naar %s. Stuur geen brief, foto, BSN of naam mee. '
             'Schrijf alleen op welke pagina het is en wat er niet klopt.</p></section>'
-        ) % (PRIVACY, DISCLAIMER, esc(mail))
+        ) % (PRIVACY, DISCLAIMER, self.mail())
         return self.pagina('Ik', 1, inhoud, script=('taken.js', 'tijdlijn.js', 'ui.js'))
+
+    def over(self):
+        """Wat is deze app? Eigen tekst (niet de 18 Hulp-tekst): wie erachter zit, dat het een test is, wat er met gegevens gebeurt."""
+        self.scherm = 'ik'
+        inhoud = (
+            '<h1>Wat is deze app?</h1>'
+            '<p class="lead">%s helpt je met wat je rond je 18e moet regelen, en met brieven die je niet snapt. Dit is een testversie.</p>'
+            '<section><h2>Wie maakt dit?</h2><p>De app is van Escape 18. Escape 18 begon als studentenproject van team Klaar voor Later, '
+            'in de minor Entrepreneurship van Rotterdam School of Management (RSM), Erasmus Universiteit Rotterdam. Olivier Runge, student '
+            'aan de Erasmus Universiteit Rotterdam, zet het nu zelf voort. Er is geen stichting en geen bedrijf, en het is geen officieel '
+            'project van de universiteit.</p><p>De uitleg is gemaakt en gecontroleerd met hulp van AI (Claude). Regels, data en bedragen '
+            'zijn gecontroleerd bij officiële bronnen. Bij elke taak en elke brief staan de bron en de datum van de controle.</p></section>'
+            '<section><h2>Wij zijn geen overheid</h2><p>We werken niet voor DUO, de Belastingdienst, een gemeente of een verzekeraar. '
+            'Je leest algemene uitleg, geen advies over jouw situatie. Staat er op de officiële site of op je eigen brief iets anders? '
+            'Dan geldt dat. Er staan geen advertenties in de app.</p></section>'
+            '<section><h2>Dit is een test</h2><p>De app is nog niet af. Het kan zijn dat iets niet klopt of nog ontbreekt. Zie je een fout? '
+            'Laat het ons weten.</p></section>'
+            '<section><h2>Wat gebeurt er met wat je invult?</h2><ul>'
+            '<li>Je maakt geen account. Er is geen inlog.</li>'
+            '<li>Wat je invult (geboortemaand, school, antwoorden, vinkjes, brieven in je lijst) blijft in deze browser op dit toestel. '
+            'Wij krijgen het niet en kunnen het niet zien.</li>'
+            '<li>We vragen niet om je naam, DigiD, BSN of bankgegevens. Vraagt iemand dat namens ons? Dan is het nep.</li>'
+            '<li>We tellen niets en volgen niets: geen cookies, geen statistieken.</li>'
+            '<li>Wissen kan bij <a href="../../ik/">Ik</a>.</li></ul></section>'
+            '<section><h2>Contact</h2><p>Een vraag, of zie je een fout? Mail naar %s. Stuur geen brief, foto, BSN of naam mee.</p>'
+            '<p>Wij mailen je niet uit onszelf, en we sturen je geen sms of app.</p></section>'
+            '<p class="naar-echte-hulp"><a href="../../route/echte-hulp/">Gaat het niet goed met je? Hier vind je mensen die naar je luisteren.</a></p>'
+        ) % (esc(APP_NAAM), self.mail())
+        return self.pagina('Wat is deze app?', 2, inhoud, script=None)
+
+    def echte_hulp(self):
+        self.scherm = 'hulp'
+        d = self.echte
+        if not d:
+            raise SystemExit('E01 tools/echte_hulp.json ontbreekt: zonder geverifieerde hulplijnen geen build')
+        return self.pagina('Gaat het niet goed met je?', 2, eh.pagina(d, '../../'), balk=(d['geldig_tot'], d['gecontroleerd'], False))
+
+    def start(self):
+        """Brieven: de pagina van 18 Hulp, met Echte hulp en Wat is deze app? bij Meer uitleg."""
+        uit = super().start()
+        kop = '<section><h2>Meer uitleg</h2><ul class="lijst-links">'
+        assert kop in uit
+        return uit.replace(kop, kop + '<li><a href="route/over/">Wat is deze app?</a></li>', 1)
 
     def taken_js(self):
         data = dict(self.data, iconen={k: icoon(k) for k in ICONEN}, brieven={
@@ -438,7 +535,8 @@ class AppSite(hh.Site):
                 p.unlink()
         ics = (HIER / 'hulp_ics.js').read_text(encoding='utf-8')
         middelen = {
-            'app.css': hh.CSS.replace('/* 18 Hulp: gegenereerd door tools/hulp_html.py.', '/* App rond je 18e: gegenereerd door tools/app_html.py (basis uit tools/hulp_html.py).') + CSS_APP,
+            'app.css': hh.CSS.replace('/* 18 Hulp: gegenereerd door tools/hulp_html.py.', '/* App rond je 18e: gegenereerd door tools/app_html.py (basis uit tools/hulp_html.py).')
+                       .replace('url(../assets/fonts/', 'url(fonts/') + CSS_APP,
             'app.js': (HIER / 'app_kern.js').read_text(encoding='utf-8').replace('__SW_AAN__', 'true' if sw_aan else 'false').replace('__CACHE__', CACHE),
             'ui.js': (HIER / 'app_ui.js').read_text(encoding='utf-8').replace("'__AGENDA_ALLES__'", json.dumps(AGENDA_ALLES, ensure_ascii=False)),
             'tijdlijn.js': (HIER / 'app_tijdlijn.js').read_text(encoding='utf-8'),
@@ -467,13 +565,19 @@ class AppSite(hh.Site):
             bestanden['brief/%s/index.html' % f.fm['id']] = self.brief(f)
         for rid, f in sorted(self.routes.items()):
             bestanden['route/%s/index.html' % rid] = self.route(f)
+        bestanden['route/over/index.html'] = self.over()
+        bestanden['route/echte-hulp/index.html'] = self.echte_hulp()
         self.scherm = 'hulp'
         bestanden['gratis-hulp/index.html'] = self.gratis_hulp()
         bestanden['manifest.webmanifest'] = MANIFEST
         bestanden['icoon.svg'] = hh.ICOON
         for naam in hulp_iconen.GROOTTES:
             bestanden[naam] = (hulp_iconen.MAP / naam).read_bytes()
+        # Lettertypen in de app-map (ook offline, ook in een losse uitvoermap), met hun licentie (SIL OFL 1.1).
+        for naam in LETTERS + ('LICENSES.txt',):
+            bestanden['fonts/' + naam] = (LETTERMAP / naam).read_bytes()
         bestanden['sw.js'] = service_worker(bestanden, sw_aan, self.av)
+        self.controleer_echte_hulp(bestanden, self.test_tot)
         for rel, tekst in bestanden.items():
             p = uit / rel
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -499,7 +603,7 @@ def service_worker(bestanden, sw_aan, av):
                                                                     'App rond je 18e: service worker. Gegenereerd door tools/app_html.py uit tools/hulp_sw.js.')
     return (sjabloon.replace('__VERSIE__', versie).replace('__UIT__', 'false' if sw_aan else 'true')
             .replace('__BESTANDEN__', json.dumps(lijst if sw_aan else []))
-            .replace('__LETTERS__', json.dumps(hh.OFFLINE_LETTERS if sw_aan else [])))
+            .replace('__LETTERS__', '[]'))  # de lettertypen staan in de app-map en dus in de lijst hierboven
 
 
 MANIFEST = json.dumps({
@@ -513,5 +617,7 @@ MANIFEST = json.dumps({
 }, ensure_ascii=False, indent=1) + '\n'
 
 
-def bouw(build, inhoud, uit, sw_aan=True):
-    return AppSite(build, inhoud).schrijf(uit, sw_aan)
+def bouw(build, inhoud, uit, sw_aan=True, contact=None, concept=False, test_tot=None):
+    site = AppSite(build, inhoud, contact=contact, concept=concept)
+    site.test_tot = test_tot
+    return site.schrijf(uit, sw_aan)
