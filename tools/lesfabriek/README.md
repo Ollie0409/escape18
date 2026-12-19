@@ -31,6 +31,9 @@ spec `tests/e2e/specs/lesfabriek.spec.mjs` runs it too.
 | `eerste_maand_brief_2026_12_07.py` | One-off (7 Dec 2026): the handmade pack `pilotpakket/eerste-maand.pdf` has no build script; this re-renders only its information letter (page 18) and splices it in. |
 | `eerste_maand_pakket_2026_12_07.py` | One-off (7 Dec 2026): same pack, blad 07 (privacy) with the fields this engine sends, and the header "bladzijde n van N" redrawn with the real number of pages. |
 | `linkcheck.py` | Static link check of the site (runtime links are covered by the e2e link specs). |
+| `checkoverlap.py` | No lesson on the test (Route 18 v1.2, pilotafwijking 4): per check question, no pupil text in the lesson takes over 5 or more words of the question or its options, plus a fixed list of phrases from the review. Step 5 of `make.py check`. |
+| `lespagina_route18.py` | The blocks "Wat leerlingen doen, zaak voor zaak" and "Wat u nodig hebt" of `les/route-18.html` from the lesson data of Route 18 v1.2 (review 18 Dec 2026); `--check` compares. `route18-v12.spec.mjs` runs the check. |
+| `tijdbot.py` | Time model for Route 18: calibrated on the real v1.0 times (`--data` the events csv, kept outside the repository), then a simulation of v1.2 per case, with the bonus offer and the rank. A model, not a measurement. |
 | `../csp.py` | CSP check; `--write` sets the hashes of a page (or adds a default policy to a page without one). |
 
 Requirements: Python 3.10+, `pypdf`, `reportlab`, Python `playwright` with Chromium (only for `pdf`). The stamp uses Liberation Sans when
@@ -45,6 +48,9 @@ installed, otherwise Helvetica.
   lesson. Route 18 has its own engine variant `src/engine/route-18.html.tpl` (a copy of `belasting-terug.html.tpl` plus code that only runs
   with the lesson fields `accuracy` and `guideMin`), so the five other lessons on `belasting-terug.html.tpl` keep their bytes and versions.
   A fix to `belasting-terug.html.tpl` must be copied into `route-18.html.tpl` too (diff the two files: the difference is only the v1.1 code).
+- Route 18 v1.2 (pilotafwijking 4) is built on `route-18.html.tpl` (code only with the lesson field `prologue`). The v1.1 reserve address
+  `route-18-v11/` is a frozen copy: `src/engine/route-18-v11.html.tpl` and `src/lesdata/route-18-v11.json`, with its version pinned in
+  `src/pages.json` (`route-18-v1.1-20261218-3151163`). Do not edit them; a change would change the version in its events.
 - Unlisted lessons use the `nu-kopen-later-betalen.html.tpl` template (it carries `noindex`); listing a lesson needs lessons.json,
   catalogue, les page, sitemap, menus and counts, and the slug in the platform's SLUGS (see claude/platform-release-runbook.md).
 - Not here: the platform's precache manifest (`platform/precache-manifest.json`) is built by the platform chat's own tool.

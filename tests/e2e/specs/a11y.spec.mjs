@@ -104,7 +104,7 @@ test('keyboard only: teacher chooses Ja and starts; every stop has a visible foc
   expect(misses).toEqual([]);
 });
 
-test('keyboard only: a pair starts and plays room 1 to its digit', async ({ page }) => {
+test('keyboard only: a pair starts and plays room 1 to its digit (Route 18 v1.2: the prologue, then case 1 to its note)', async ({ page }) => {
   await page.goto(SITE() + 'route-18/');
   const L = await lessonData(page);
   const misses = [];
@@ -119,18 +119,25 @@ test('keyboard only: a pair starts and plays room 1 to its digit', async ({ page
     if (!(await page.locator(`input[name="${n}"][value="${Q.correct}"]`).isChecked())) await page.keyboard.press('Space');
   }
   await tabTo(page, 'form[data-form="check"] button[type="submit"]'); await page.keyboard.press('Enter');
+  if (L.prologue) { await tabTo(page, '#progo'); await ring(); await page.keyboard.press('Enter'); } // Route 18 v1.2: the prologue first
   await tabTo(page, '[data-act="go-q"]'); await ring(); await page.keyboard.press('Enter');
-  const R = L.rooms[0];
-  for (let qi = 0; qi < R.questions.length; qi++) {
+  const R = L.rooms[0], QS = R.questions.filter(x => !x.bonus); // v1.2: the bonus puzzle is only offered to a pair ahead of time
+  for (let qi = 0; qi < QS.length; qi++) {
     const { Q } = findQ(L, await page.locator('#qp').textContent(), R.title);
-    if (Q.type === 'single') { await tabTo(page, `[data-act="pick"][data-v="${Q.correct}"]`); await ring(); await page.keyboard.press('Enter'); }
+    if (Q.type === 'sort') { // v1.2: one radio group per item, arrow keys inside the group
+      for (const [i] of Q.items) { const want = page.locator(`input[name="s-${i}"][value="${Q.correct[i]}"]`); await tabTo(page, `input[name="s-${i}"]`); await ring();
+        for (let k = 0; k < 4 && !(await want.isChecked()); k++) { if (k === 0) await page.keyboard.press('Space'); else await page.keyboard.press('ArrowDown'); } }
+      await tabTo(page, '[data-act="sort-ok"]'); await page.keyboard.press('Enter'); }
+    else if (Q.type === 'spot') { for (const v of Q.correct) { await tabTo(page, `[data-act="spot"][data-v="${v}"]`); await ring(); await page.keyboard.press('Space'); } await tabTo(page, '[data-act="spot-ok"]'); await page.keyboard.press('Enter'); }
+    else if (Q.type === 'single') { await tabTo(page, `[data-act="pick"][data-v="${Q.correct}"]`); await ring(); await page.keyboard.press('Enter'); }
     else if (Q.type === 'multi') { for (const v of Q.correct) { await tabTo(page, `[data-act="tog"][data-v="${v}"]`); await ring(); await page.keyboard.press('Space'); } await tabTo(page, '[data-act="multi-ok"]'); await page.keyboard.press('Enter'); }
     else { await tabTo(page, '#num'); await page.keyboard.type(String(Q.correct).replace('.', ',')); await page.keyboard.press('Enter'); }
     await expect(page.locator('#fb')).toBeVisible();
     await tabTo(page, '[data-act="next-q"]'); await ring(); await page.keyboard.press('Enter');
   }
-  await tabTo(page, '#digit'); await ring(); await page.keyboard.type(R.digit); await page.keyboard.press('Enter');
-  await expect(page.locator('#cluefb')).toBeVisible();
+  if (L.prologue) { await expect(page.locator('#briefje')).toBeVisible(); await tabTo(page, '#nextroom, [data-act="bonus-skip"]'); await ring(); } // v1.2: a note, no digit to type
+  else { await tabTo(page, '#digit'); await ring(); await page.keyboard.type(R.digit); await page.keyboard.press('Enter');
+    await expect(page.locator('#cluefb')).toBeVisible(); }
   expect(misses).toEqual([]);
 });
 
