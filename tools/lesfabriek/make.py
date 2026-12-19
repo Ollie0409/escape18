@@ -74,6 +74,7 @@ def check():
     bad += run([PY, f'{F}/linkcheck.py', REPO]) != 0
     print('5. no lesson on the test (Route 18, pilotafwijking 4): no room text takes over 5 or more words of a check question')
     bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/route-18.json', '--quiet']) != 0
+    bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/vl-klaar-voor-18.json', '--quiet']) != 0  # Vlaamse demo 1.2 (19 Dec 2026)
     print('check: ' + ('OK' if not bad else f'{bad} problem(s)'))
     return 1 if bad else 0
 

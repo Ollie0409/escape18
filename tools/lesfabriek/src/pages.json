@@ -228,9 +228,9 @@
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
  },
  "vl-klaar-voor-18": {
-  "engine": "nu-kopen-later-betalen.html.tpl",
-  "build": "vl-klaar-voor-18-20261211-e677f88-e28afa1",
-  "data_sha1": "e677f884e0d9c5d9e95e90e234eb900b31365409",
-  "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
+  "engine": "vl-klaar-voor-18.html.tpl",
+  "build": "vl-klaar-voor-18-v1.2-20261219-9b99dab",
+  "data_sha1": "be1b4972c37efc55ccae24d7a62b7ceed0364b99",
+  "engine_sha1": "0c4d037292d6510a862dbb2c2d446252de3eff63"
  }
 }
