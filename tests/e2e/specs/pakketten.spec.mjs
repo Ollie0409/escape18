@@ -69,8 +69,10 @@ test('blad 07 (privacy for the school) lists what is kept per engine, in the wor
       expect(list, name).not.toContain('en taal');
     } else {
       // Route 18 v1.2 (factcheck 18 Dec 2026, E1): no room key; per case the seconds, at the cabinet whether it opened
-      for (const s of NEW) expect(list, name + ': ' + s).toContain(name === 'route-18.pdf' && s.includes('kamersleutel') ? 'Per zaak: seconden. Bij de archiefkast: seconden en of hij openging.' : s);
-      if (name === 'route-18.pdf') expect(list, name).not.toContain('kamersleutel');
+      // Verzekerd v1.2 (concept-afwijking 8) runs on the same zaken engine: the same words
+      const zaken = ['route-18.pdf', 'verzekerd.pdf'].includes(name);
+      for (const s of NEW) expect(list, name + ': ' + s).toContain(zaken && s.includes('kamersleutel') ? 'Per zaak: seconden. Bij de archiefkast: seconden en of hij openging.' : s);
+      if (zaken) expect(list, name).not.toContain('kamersleutel');
       expect(list, name).not.toContain("extra's zou willen betalen");
     }
     expect(list, name).not.toContain('Ik ga dit geven');
