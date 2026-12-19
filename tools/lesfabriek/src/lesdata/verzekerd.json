@@ -481,7 +481,7 @@
                         [
                             "them",
                             "Yara",
-                            "Premie? Dat klinkt duur."
+                            "Een eigen verzekering? Dat klinkt duur."
                         ],
                         [
                             "me",
@@ -601,15 +601,15 @@
                 "options": [
                     [
                         "a",
-                        "Niets. Zolang ze thuis woont, hoeft ze zelf niets te regelen."
+                        "Niets. Zolang ze thuis woont, hoeft ze zelf niets te regelen"
                     ],
                     [
                         "b",
-                        "Ze krijgt een brief van het CAK. Doet ze niets, dan volgt een boete."
+                        "Ze krijgt een brief van het CAK. Doet ze niets, dan volgt een boete"
                     ],
                     [
                         "c",
-                        "De huisarts meldt het bij de gemeente en die stuurt een boete."
+                        "De huisarts meldt het bij de gemeente en die stuurt een boete"
                     ]
                 ],
                 "correct": "b",

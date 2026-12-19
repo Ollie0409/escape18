@@ -303,6 +303,8 @@ Een onafhankelijke review gaf GO MET EISEN. Zo zijn de eisen opgelost, vóór de
 4. **main bijgewerkt** met een gewone merge van #148 (geen rebase).
 5. **Taalfout:** eindbaasvraag `b-wie`, rij 2: "Je rijdt met je scooter de spiegel van een auto eraf."
 
+**Na de merge: twee teksten.** De chatregel na z1b is nu "Een eigen verzekering? Dat klinkt duur." (antwoord b noemt geen premie meer; geen nieuw feit) en de dubbele punt in Weet je nog? van zaak 2 is weg (de drie opties eindigen zonder punt, de motor zet er een). Start- en eindchecks, event-vormen, slotcode 2348 en Route 18 zijn byte voor byte gelijk. Nieuwe build `verzekerd-v1.2-20261219-534c600` (was `737adfa`).
+
 ### Opnieuw draaien, per versie
 
 - Hoofdanalyse, ongewijzigd: `python3 -I tools/e18_analyse.py events.csv --us --lessen . --uit resultaten`.
