@@ -2,6 +2,8 @@
 // right, the tip after a wrong answer names the mistake made most often, the reporting question says what Noor already has, and the intros of
 // rooms 1 to 3 are shorter. What is measured stays byte for byte as on main (aae3ecd): the start and end check, every answer option, every right
 // answer, the order of the questions, the digits and the lock code 2348. The shared engine (belasting-terug.html.tpl) is not touched.
+// Since Verzekerd v1.2 (concept-afwijking 8, 19 Dec 2026) v1.1 lives on the reserve address verzekerd-v11/ (noindex, not linked), built from
+// src/lesdata/verzekerd-v11.json on the same engine, with the same version and product in its events; these tests run there.
 import { test, expect, SITE, teacherStart, lessonData, playLesson, findQ, answerQ } from '../lib/fixtures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,8 +16,8 @@ const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const cut = (raw, a, b) => raw.slice(raw.indexOf(a) + a.length, raw.indexOf(b));
 const sha256 = s => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 const LF = path.join(REPO, 'tools', 'lesfabriek', 'src');
-const PAGE = () => fs.readFileSync(path.join(REPO, 'verzekerd', 'index.html'), 'utf8');
-const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'lesdata', 'verzekerd.json'), 'utf8'));
+const PAGE = () => fs.readFileSync(path.join(REPO, 'verzekerd-v11', 'index.html'), 'utf8');
+const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'lesdata', 'verzekerd-v11.json'), 'utf8'));
 const answers = L => L.rooms.map(R => ({ id: R.id, digit: R.digit, questions: R.questions.map(Q => Object.assign({ id: Q.id, type: Q.type, options: Q.options, correct: Q.correct },
   Q.unit !== undefined ? { unit: Q.unit } : {}, Q.tolerance !== undefined ? { tolerance: Q.tolerance } : {})) }));
 const q = (L, r, id) => L.rooms.find(R => R.id === r).questions.find(Q => Q.id === id);
@@ -41,12 +43,13 @@ test('Verzekerd v1.1 keeps the check, every option, every right answer, the ques
 });
 
 test('Verzekerd v1.1: version verzekerd-v1.1-<date>-<sha>; the shared engine and the other lessons keep their bytes and versions', async ({ page }) => {
-  await page.goto(SITE() + 'verzekerd/');
+  await page.goto(SITE() + 'verzekerd-v11/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^verzekerd-v1\.1-20261218-[0-9a-f]{7}$/);
+  expect(v).toBe('verzekerd-v1.1-20261218-1ac41ac'); // exactly the version of v1.1 on main (a647efc) and in its events
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'pages.json'), 'utf8'));
-  expect(man.verzekerd.build).toBe(v);
-  expect(man.verzekerd.engine).toBe('belasting-terug.html.tpl');
+  expect(man['verzekerd-v11'].build).toBe(v);
+  expect(man['verzekerd-v11'].engine).toBe('belasting-terug.html.tpl');
+  expect(man['verzekerd-v11'].reserve).toBe('1.1');
   const shared = crypto.createHash('sha1').update(fs.readFileSync(path.join(LF, 'engine', 'belasting-terug.html.tpl'), 'utf8'), 'utf8').digest('hex');
   for (const [k, e] of Object.entries(man).filter(([, e]) => e.engine === 'belasting-terug.html.tpl')) expect(e.engine_sha1, k).toBe(shared);
   // the Rotterdam and English copies of Verzekerd are not part of this change
@@ -74,7 +77,7 @@ test('Verzekerd v1.1 texts: the number of answers, the most made mistake, what N
 });
 
 test('Verzekerd v1.1 plays through with a wrong answer first everywhere; the tips name the mistake', async ({ page, context }) => {
-  const t = await teacherStart(page, 'verzekerd');
+  const t = await teacherStart(page, 'verzekerd-v11');
   const p = await context.newPage();
   await p.goto(t.link);
   const L = await lessonData(p);
@@ -100,7 +103,7 @@ test('Verzekerd v1.1 plays through with a wrong answer first everywhere; the tip
 });
 
 test('Verzekerd v1.1: the multi-answer questions show their number on screen and on paper', async ({ page }) => {
-  await page.goto(SITE() + 'verzekerd/');
+  await page.goto(SITE() + 'verzekerd-v11/');
   const L = await lessonData(page);
   await playLesson(page, L, { stopAt: 'q' });
   await expect(page.locator('#qp')).toHaveText(q(L, 'moet', 'verplicht').prompt);
@@ -108,4 +111,23 @@ test('Verzekerd v1.1: the multi-answer questions show their number on screen and
   // Kamers op papier carries the same legend
   const paper = await page.evaluate(() => document.querySelector('.paper') ? document.querySelector('.paper').textContent : '');
   if (paper) expect(paper).toContain('Tik er twee aan.');
+});
+
+test('reserve v1.1: noindex, the version in the title, no canonical, not linked, not in the sitemap; the same product as v1.2', async ({ page }) => {
+  const html = PAGE();
+  expect(html).toContain('<meta name="robots" content="noindex">');
+  expect(html).toContain('<title>Verzekerd na je 18e · reserve versie 1.1 · Escape 18</title>');
+  expect(html).not.toContain('rel="canonical"');
+  // the page equals v1.1 on main apart from those lines (the canonical is the only line that goes)
+  let main = null;
+  try { main = execFileSync('git', ['-C', REPO, 'show', 'a647efc:verzekerd/index.html'], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { /* shallow clone */ }
+  if (main) {
+    const norm = h => h.replace('<meta name="robots" content="noindex">\n', '').replace(' · reserve versie 1.1', '').replace(/<link rel="canonical"[^>]*>\n/, '');
+    expect(norm(html)).toBe(norm(main));
+  }
+  expect(fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8')).not.toContain('verzekerd-v11');
+  expect(fs.readFileSync(path.join(REPO, 'lessons.json'), 'utf8')).not.toContain('verzekerd-v11');
+  for (const f of ['index.html', 'lessen.html', 'docenten/index.html', 'les/verzekerd.html']) expect(fs.readFileSync(path.join(REPO, f), 'utf8'), f).not.toContain('verzekerd-v11');
+  await page.goto(SITE() + 'verzekerd-v11/');
+  expect(await page.evaluate(() => window.E18_LESSON.slug)).toBe('verzekerd'); // product escape18-verzekerd, as on main
 });
