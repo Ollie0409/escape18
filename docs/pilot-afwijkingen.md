@@ -81,7 +81,7 @@ De eerste lesdata zijn een signaal, geen bewijs. Deze afwijking gaat over plezie
 
 ## 4. Route 18 versie 1.2 "Het kantoor van de decaan" en één A4 voor de docent (voorbereid 18 december 2026, ingaand bij de merge)
 
-- **Wanneer:** voorbereid op 18 december 2026 (plan voor de lessen van januari). Mergeregel van Olivier: v1.2 gaat alleen live als hij op elk punt minstens gelijk is aan v1.1 en duidelijk beter op uitdaging en afwisseling. Branch `claude/route18-v12`, concept-PR #146. Besloten en gemerged: nog niet (stand 19 december 2026: concept-PR #146, niet gemerged); bij de merge komen hier de datum en het PR-nummer. Geldt voor alle pilotlessen Route 18 na de merge. Wordt er niet gemerged vóór een klas, dan speelt die klas v1.1 (afwijking 2). Een merge na 2 januari alleen als de tests minstens 4 schooldagen vóór de eerste les van een school groen zijn, de speeltest gedaan is en de docent het nieuwe materiaal minstens 3 schooldagen vóór de les heeft. Anders speelt die school v1.1. Dit ligt vast vóór de januaridata, zodat het geen keuze op uitkomst wordt.
+- **Wanneer:** voorbereid op 18 december 2026 (plan voor de lessen van januari). Mergeregel van Olivier: v1.2 gaat alleen live als hij op elk punt minstens gelijk is aan v1.1 en duidelijk beter op uitdaging en afwisseling. Branch `claude/route18-v12`, concept-PR #146. Gemerged: [datum bij de merge], via PR #146 (squash-merge naar main). Geldt voor alle pilotlessen Route 18 na de merge. Wordt er niet gemerged vóór een klas, dan speelt die klas v1.1 (afwijking 2). Een merge na 2 januari alleen als de tests minstens 4 schooldagen vóór de eerste les van een school groen zijn, de speeltest gedaan is en de docent het nieuwe materiaal minstens 3 schooldagen vóór de les heeft. Anders speelt die school v1.1. Dit ligt vast vóór de januaridata, zodat het geen keuze op uitkomst wordt.
 - **Versies in de logs:** tot nu `route-18-v1.0-...` en `route-18-v1.1-20261218-3151163`; vanaf deze afwijking `route-18-v1.2-20261218-` met de hash van data en sjabloon, nu `route-18-v1.2-20261218-41d0707` (na de ronde leren en belang van 19 december, A14; daarvoor `958534e`, `a4f9d2f` en `d346547`, nooit in een klas gebruikt) (sleutel `route-18` in `tools/lesfabriek/src/pages.json`, veld `build`). Elk event draagt zijn versie in de kolom `version`.
 - **Reserveadres:** v1.1 blijft bereikbaar op `route-18-v11/`. Die pagina heeft precies de lesdata en de lesschermen van v1.1, dezelfde versie in de events (`route-18-v1.1-20261218-3151163`) en hetzelfde product (`escape18-route-18`). Ze staat niet in de sitemap, heeft geen link op de site en heeft `noindex`. Het adres staat op de achterkant van de A4 voor de docent.
 
@@ -160,10 +160,44 @@ Versie 1.2 is vóór januari niet in een klas gespeeld. Dat geldt ook voor de ei
 - Hoofdanalyse, ongewijzigd: `python3 -I tools/e18_analyse.py events.csv --us --lessen . --uit resultaten`.
 - Itemanalyse per versie: filter `events_iso.csv` op de kolom `version` (begint met `route-18-v1.0-`, `route-18-v1.1-` of `route-18-v1.2-`) en draai `tools/itemanalyse.py` met `--les` naar de pagina van die versie: v1.0 `git show 2b0b5e6:route-18/index.html`, v1.1 `route-18-v11/index.html`, v1.2 `route-18/index.html`.
 
+## 5. Verzekerd na je 18e versie 1.1: alleen teksten in de kamers (besloten 18 december 2026)
+
+- **Wanneer:** besloten op 18 december 2026 (plan voor de lessen van januari). Branch `claude/verzekerd-teksten`, concept-PR #145. Gemerged: 19 december 2026, via PR #145 (squash-merge naar main). Geldt voor alle pilotlessen Verzekerd na de merge. Nummer 4 is Route 18 versie 1.2; die afwijking staat in een eigen PR (#146). Wordt die niet gemerged, dan blijft nummer 4 leeg en houdt deze afwijking nummer 5, zodat verwijzingen blijven kloppen.
+- **Versies in de logs:** tot nu `verzekerd-20261210-c00fdb5-e700e45`; vanaf deze afwijking `verzekerd-v1.1-20261218-1ac41ac` (sleutel `verzekerd` in `tools/lesfabriek/src/pages.json`, veld `build`). De naam heeft nu de vorm van Route 18: les, lesversie, datum en een hash. Elk event draagt zijn versie in de kolom `version`.
+
+### Wat verandert
+
+Alleen teksten in de kamers van `verzekerd/`. Het lessjabloon is niet veranderd.
+
+1. Bij de drie vragen met meer antwoorden staat hoeveel antwoorden goed zijn: "Tik er twee aan."
+2. Bij vijf vragen noemt de tip na een fout de denkfout die het vaakst voorkwam, zoals "Kwam je op € 470? Dat kosten de ziekenhuisrekeningen samen." De tip bij de meldtermijn zegt na de factcheck van 18 december 2026 dat je 7 dagen ná 1 oktober telt: "Op 1 oktober zelf melden mag ook. Maar wat is de laatste dag? Tel 7 dagen na 1 oktober."
+3. De vraag over het melden van schade zegt eerst dat Noor al een paar dingen heeft.
+4. De intro van kamer 1, 2 en 3 is korter: hoogstens drie zinnen. De feiten die een vraag nodig heeft, blijven staan.
+5. Het docentenscherm toont lesversie 1.1 en de lijst van wijzigingen. Docentblad, checklist dag 1 en pilotpakket zijn opnieuw gemaakt.
+
+### Wat gelijk blijft
+
+- De start- en eindcheck, vorm A en B: tekst, opties, sleutels en volgorde, byte voor byte. sha256 van het deel `check` zoals het in de pagina staat: `1cd74ce37b3246c20133652147eb664f299a733d1b67e7abefe35bb9a8b61507`.
+- Alle antwoordopties en goede antwoorden, de volgorde van de vragen, de cijfers per kamer en de slotcode 2348.
+- Het sjabloon `belasting-terug.html.tpl` en de andere vier lessen op dat sjabloon, met hun versies. De Rotterdamse en de Engelse versie van Verzekerd veranderen niet.
+- De vorm van de events, `tools/e18_analyse.py`, de terugblik, de klastimer en het lesplan.
+- Bewijs: `tests/e2e/specs/verzekerd-teksten.spec.mjs` vergelijkt de checks, de antwoorden en de slotcode met een bevroren kopie van `main` (aae3ecd, `tests/e2e/lib/verzekerd-v1.0-frozen.json`) en, als de git-geschiedenis er is, met `main` zelf.
+
+### Gevolg voor de meting en hoe de analyse dit scheidt
+
+- **Leren (H1 en H2).** De gemeten vragen zijn gelijk. De tips en de kortere intro's kunnen wel invloed hebben op wat tweetallen leren. Het vooraf vastgelegde script draait ongewijzigd over alle klassen; dat blijft de hoofdanalyse. Daarnaast rapporteren we per versie, beschrijvend. Op het moment van dit besluit waren er van Verzekerd geen pilotgegevens met gedeelde antwoorden.
+- **Kamercijfers.** "In één keer goed", pogingen en tijden per vraag zijn tussen de versies niet vergelijkbaar. De itemanalyse draait per versie.
+- **Analyse.** Het script leest de versie als tekst en toont hem per klas. Een droogloop met verzonnen events van beide versies gaf geen fouten en toonde per klas de juiste versie.
+- **Geen wissel op uitkomst.** We wisselen niet van versie op basis van resultaten.
+
+### Waarom
+
+Onderbouwd met de eerste lesdata van december en met exittickets van leerlingen: vragen met meer antwoorden werden vaak met één antwoord beantwoord, bij twee rekenvragen werd vaak dezelfde stap vergeten, en lange intro's kostten leestijd. De cijfers staan in het interne pilotregister en komen in het rapport van 26 februari. Deze afwijking gaat over duidelijkheid van de teksten. Ze is geen bewering over wat de les oplevert.
+
 ## 7. Route 18: nabespreking met vier stellingen en strookje 2.0 (voorbereid 19 december 2026, ingaand met v1.2)
 
 - **Nummer.** Afwijking 5 (Verzekerd) en afwijking 6 (het concept voor de wedstrijdmodus) staan op andere branches; deze afwijking heeft daarom nummer 7.
-- **Wanneer:** voorbereid op 19 december 2026, op branch `claude/route18-v12` (concept-PR #146), samen met A14 van afwijking 4. Geldt voor alle klassen die Route 18 v1.2 spelen, vanaf de eerste januariles met v1.2. Eén conditie: geen loting tussen klassen. Bij de merge komen hier de datum en het PR-nummer.
+- **Wanneer:** voorbereid op 19 december 2026, op branch `claude/route18-v12` (concept-PR #146), samen met A14 van afwijking 4. Geldt voor alle klassen die Route 18 v1.2 spelen, vanaf de eerste januariles met v1.2. Eén conditie: geen loting tussen klassen. Gemerged: [datum bij de merge], via PR #146 (squash-merge naar main).
 - **Bron:** de analyse "leren en belang" van 19 december 2026 (wijzigingen W2 en W5) en de lesdata van december: de drie misvattingen die na de les bleven hangen, het bsa dat alleen in een bonuspuzzel zat, en een strookje dat in één groep niet te vinden was.
 
 ### Wat verandert

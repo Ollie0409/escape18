@@ -181,8 +181,8 @@
  },
  "verzekerd": {
   "engine": "belasting-terug.html.tpl",
-  "build": "verzekerd-20261210-c00fdb5-e700e45",
-  "data_sha1": "c00fdb58f0f6d944c88f4faeb6d9b7aebb669133",
+  "build": "verzekerd-v1.1-20261218-1ac41ac",
+  "data_sha1": "3ddab7a7bf43ab1eebfefa0eed48add118c73603",
   "engine_sha1": "700e45b83c325c8ef90c68181f81a649bbf1644f"
  },
  "werk-rechten": {
