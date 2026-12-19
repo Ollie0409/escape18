@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""App rond je 18e (werktitel intern): controle van de tijdlijninhoud, feitentabel en build van de PWA (fase 1 MVP).
+
+  python3 tools/app_build.py                         controleer tools/app/taken.json en de 18 Hulp-voorbeeldinhoud, bouw app/
+  python3 tools/app_build.py --controleer             alleen controleren
+  python3 tools/app_build.py --inhoud <map>          brieven en lokale hulp uit echte 18 Hulp-inhoud (buiten de repo)
+  python3 tools/app_build.py --alleen-brieven        terugval: alleen de brievenhulp (tools/hulp_build.py --html)
+  opties: --uit <map> (standaard app), --vandaag JJJJ-MM-DD, --sw-uit (noodknop), --feitentabel <pad>
+
+Alleen de standaardbibliotheek. Meldingen: '<code> <plek> <tekst>'. Exitcode 1 bij een fout.
+Codes (tijdlijn):
+  A01 verplicht veld ontbreekt of is leeg            A07 voorwaarde verwijst naar onbekend profielveld of waarde
+  A02 zin zonder tag [f:...] of [advies]             A08 officiële link ontbreekt of is geen https
+  A03 tag verwijst naar onbekend feit                A09 gedachtestreepje, u-vorm of verboden woord
+  A04 feit zonder bron, citaat, periode of geldig_tot A10 vaste datum zonder periode (geen feit met datum in de taak)
+  A05 bron zonder https-url of leesdatum              A11 geldig_tot verlopen (waarschuwing; fout met --productie)
+  A06 onbekende soort in wanneer                     A12 dubbele id, of feit of bron die niemand gebruikt (waarschuwing)
+Geen gegevens van gebruikers: de build leest alleen inhoud uit de repo of uit --inhoud.
+"""
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+HIER = Path(__file__).resolve().parent
+REPO = HIER.parent
+sys.path.insert(0, str(HIER))
+import hulp_build as hb  # noqa: E402
+
+TAKEN = HIER / 'app' / 'taken.json'
+FEITENTABEL = REPO / 'docs' / 'app-feitentabel.md'
+TAG_RE = re.compile(r'\[(f:[a-z0-9,\- ]+|advies)\]')
+TAG_VORM_RE = re.compile(r'\[[^\]]*\]')
+ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{1,39}$')
+DATUM_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+STREEPJES = '\u2012\u2013\u2014\u2015\u2212'
+UVORM_RE = re.compile(r'\b(u|uw|uzelf)\b', re.I)
+VERBODEN_RE = re.compile(r'\b(altijd\w*|gegarandeerd\w*|garantie\w*|bewezen\w*|nooit)\b', re.I)
+TEKSTVELDEN = ('kort', 'wat', 'waarom', 'geld', 'voorbij')
+SOORTEN = {'nu', 'rond18', 'kwartaal18', 'start_studie', 'vast', 'jaarlijks', 'datum', 'moment'}
+VOORWAARDEN = {
+    'school': {'vmbo', 'havo', 'vwo', 'mbo', 'werk', 'anders'},
+    'leerweg': {'bol', 'bbl', 'weetniet'},
+    'daarna': {'mbo', 'hbo', 'wo', 'werk', 'weetniet', ''},  # '' = niet ingevuld
+    'bijbaan': {'ja', 'nee'},
+    'wonen': {'thuis', 'kamers'},
+    'achttien_op_school': {True},
+    'achttien_op': None,   # datum
+    'achttien_na': None,   # datum: alleen als je na deze dag 18 wordt
+}
+ICONEN = {'sleutel', 'post', 'hart', 'munt', 'huis', 'trein', 'kalender', 'kompas', 'werk', 'stem'}
+
+
+class Melding:
+    def __init__(self, productie=False):
+        self.productie = productie
+        self.fouten, self.waarschuwingen = [], []
+
+    def fout(self, code, plek, tekst):
+        self.fouten.append('%s %s %s' % (code, plek, tekst))
+
+    def let_op(self, code, plek, tekst):
+        (self.fouten if self.productie else self.waarschuwingen).append('%s %s %s' % (code, plek, tekst))
+
+
+def zinnen(tekst):
+    """Splits op een tag: elk stuk tekst moet eindigen op een tag. Geeft [(zin, [tags])]."""
+    uit, pos = [], 0
+    for m in TAG_RE.finditer(tekst):
+        zin = tekst[pos:m.start()].strip()
+        if zin:
+            uit.append([zin, [m.group(1)]])
+        elif uit:
+            uit[-1][1].append(m.group(1))
+        pos = m.end()
+    rest = tekst[pos:].strip()
+    if rest:
+        uit.append([rest, []])
+    return uit
+
+
+def schoon(tekst):
+    return re.sub(r'\s+', ' ', TAG_RE.sub('', tekst)).strip()
+
+
+def datum(s):
+    try:
+        return dt.date.fromisoformat(s) if isinstance(s, str) and DATUM_RE.match(s) else None
+    except ValueError:
+        return None
+
+
+class Inhoud:
+    def __init__(self, pad=TAKEN, productie=False, vandaag=None):
+        self.pad = Path(pad)
+        self.m = Melding(productie)
+        self.vandaag = vandaag or dt.date.today()
+        self.data = json.loads(self.pad.read_text(encoding='utf-8'))
+        self.bronnen = self.data.get('bronnen', {})
+        self.feiten = self.data.get('feiten', {})
+        self.taken = self.data.get('taken', [])
+        self.gebruikt_feit, self.gebruikt_bron = set(), set()
+
+    def tekstregels(self, t):
+        for veld in TEKSTVELDEN:
+            if t.get(veld):
+                yield veld, t[veld]
+        for i, stap in enumerate(t.get('hoe', []), 1):
+            yield 'hoe[%d]' % i, stap
+
+    def controleer(self):
+        m = self.m
+        for bid, b in sorted(self.bronnen.items()):
+            plek = 'bron:%s' % bid
+            if not str(b.get('url', '')).startswith('https://') or not datum(b.get('gelezen', '')):
+                m.fout('A05', plek, 'bron zonder https-url of geldige leesdatum')
+            if not b.get('titel') or not b.get('uitgever'):
+                m.fout('A01', plek, 'titel of uitgever ontbreekt')
+        for fid, f in sorted(self.feiten.items()):
+            plek = 'feit:%s' % fid
+            if not ID_RE.match(fid):
+                m.fout('A01', plek, 'ongeldige id')
+            if not f.get('tekst') or not f.get('citaat') or not f.get('periode') or not datum(f.get('geldig_tot', '')):
+                m.fout('A04', plek, 'tekst, citaat, periode of geldig_tot ontbreekt')
+            bronnen = f.get('bron') or []
+            if not bronnen:
+                m.fout('A04', plek, 'geen bron')
+            for b in bronnen:
+                if b not in self.bronnen:
+                    m.fout('A04', plek, 'onbekende bron %s' % b)
+                self.gebruikt_bron.add(b)
+            g = datum(f.get('geldig_tot', ''))
+            if g and g < self.vandaag:
+                m.let_op('A11', plek, 'geldig_tot %s is voorbij: opnieuw controleren' % g)
+            self.taal(plek, f.get('tekst', ''))
+        ids = set()
+        for t in self.taken:
+            tid = t.get('id', '')
+            plek = 'taak:%s' % tid
+            if not ID_RE.match(tid):
+                m.fout('A01', plek, 'ongeldige id')
+            if tid in ids:
+                m.fout('A12', plek, 'dubbele id')
+            ids.add(tid)
+            for veld in ('titel', 'kort', 'wat', 'waarom', 'hoe', 'wanneer', 'voor', 'link', 'icoon'):
+                if not t.get(veld):
+                    m.fout('A01', plek, 'veld %s ontbreekt of is leeg' % veld)
+            if t.get('icoon') and t['icoon'] not in ICONEN:
+                m.fout('A01', plek, 'onbekend icoon %s' % t['icoon'])
+            for link in (t.get('link'), t.get('link2')):
+                if link is None:
+                    continue
+                if not str(link.get('url', '')).startswith('https://') or not link.get('tekst'):
+                    m.fout('A08', plek, 'officiële link ontbreekt of is geen https')
+            self.taal(plek + ':titel', t.get('titel', ''))
+            for veld, tekst in self.tekstregels(t):
+                p = '%s:%s' % (plek, veld)
+                self.taal(p, tekst)
+                los = TAG_VORM_RE.findall(tekst)
+                if len(los) != len(TAG_RE.findall(tekst)):
+                    m.fout('A02', p, 'tag met verkeerde vorm: %s' % ', '.join(los))
+                for zin, tags in zinnen(tekst):
+                    if not tags:
+                        m.fout('A02', p, 'zin zonder tag: %r' % zin[:60])
+                    for tag in tags:
+                        if tag == 'advies':
+                            continue
+                        for fid in tag[2:].split(','):
+                            fid = fid.strip()
+                            if fid not in self.feiten:
+                                m.fout('A03', p, 'onbekend feit %s' % fid)
+                            self.gebruikt_feit.add(fid)
+            w = t.get('wanneer') or {}
+            if w.get('soort') not in SOORTEN:
+                m.fout('A06', plek, 'onbekende soort %r' % w.get('soort'))
+            if not w.get('label'):
+                m.fout('A01', plek, 'wanneer.label ontbreekt')
+            if w.get('soort') == 'datum' and not (datum(w.get('datum', '')) and datum(w.get('start', ''))):
+                m.fout('A06', plek, 'datum of start ontbreekt')
+            if w.get('soort') in ('vast', 'datum', 'jaarlijks', 'kwartaal18') and not self.feiten_van(t):
+                m.fout('A10', plek, 'vaste datum zonder feit met periode')
+            for v in t.get('voor') or []:
+                if not isinstance(v, dict):
+                    m.fout('A07', plek, 'voorwaarde is geen object')
+                    continue
+                for k, waarde in v.items():
+                    if k not in VOORWAARDEN:
+                        m.fout('A07', plek, 'onbekend profielveld %s' % k)
+                    elif VOORWAARDEN[k] is None:
+                        if not datum(waarde):
+                            m.fout('A07', plek, '%s moet een datum zijn' % k)
+                    elif isinstance(waarde, list):
+                        for x in waarde:
+                            if x not in VOORWAARDEN[k]:
+                                m.fout('A07', plek, 'onbekende waarde %s=%s' % (k, x))
+                    elif waarde not in VOORWAARDEN[k]:
+                        m.fout('A07', plek, 'onbekende waarde %s=%s' % (k, waarde))
+        for fid in sorted(set(self.feiten) - self.gebruikt_feit):
+            m.let_op('A12', 'feit:%s' % fid, 'feit wordt door geen taak gebruikt')
+        for bid in sorted(set(self.bronnen) - self.gebruikt_bron):  # bijvoorbeeld alleen als link gebruikt
+            m.waarschuwingen.append('A12 bron:%s wordt door geen feit gebruikt (alleen als link)' % bid)
+        return m
+
+    def taal(self, plek, tekst):
+        s = schoon(tekst)
+        if any(c in s for c in STREEPJES):
+            self.m.fout('A09', plek, 'gedachtestreepje')
+        if UVORM_RE.search(s):
+            self.m.fout('A09', plek, 'u-vorm')
+        if VERBODEN_RE.search(s):
+            self.m.fout('A09', plek, 'verboden woord: %s' % VERBODEN_RE.search(s).group(0))
+
+    def feiten_van(self, t):
+        ids = []
+        for _, tekst in self.tekstregels(t):
+            for _, tags in zinnen(tekst):
+                for tag in tags:
+                    if tag.startswith('f:'):
+                        ids.extend(x.strip() for x in tag[2:].split(',') if x.strip() in self.feiten)
+        return list(dict.fromkeys(ids))
+
+    def geldig_tot(self, t):
+        data = [self.feiten[f]['geldig_tot'] for f in self.feiten_van(t)]
+        return min(data) if data else (self.vandaag + dt.timedelta(days=183)).isoformat()
+
+    def als_js_data(self, brieven=()):
+        """Wat de app nodig heeft: tekst zonder tags, bronnen per taak, geldig_tot per taak. Brieven: ids die bestaan."""
+        uit = []
+        for t in self.taken:
+            feiten = self.feiten_van(t)
+            bron_ids = list(dict.fromkeys(b for f in feiten for b in self.feiten[f]['bron']))
+            x = {k: t[k] for k in ('id', 'titel', 'icoon', 'gevoelig', 'les', 'info') if k in t}
+            x.update({k: schoon(t[k]) for k in TEKSTVELDEN if t.get(k)})
+            x['hoe'] = [schoon(s) for s in t.get('hoe', [])]
+            x['wanneer'] = t['wanneer']
+            x['voor'] = t['voor']
+            x['link'] = t['link']
+            if t.get('link2'):
+                x['link2'] = t['link2']
+            x['kiezen'] = bool(t.get('kiezen'))
+            x['brief'] = t.get('brief') if t.get('brief') in brieven else ''
+            x['bronnen'] = [dict(self.bronnen[b], id=b) for b in bron_ids]
+            x['geldig_tot'] = self.geldig_tot(t)
+            x['geld_feit'] = bool(t.get('geld')) and '[f:' in t.get('geld', '')
+            uit.append(x)
+        return {'versie': self.data['versie'], 'gecontroleerd': self.data['gecontroleerd'], 'taken': uit}
+
+    def feitentabel(self):
+        r = ['# Feitentabel: tijdlijn rond je 18e (fase 1 MVP)', '',
+             'Gegenereerd door `python3 tools/app_build.py` uit `tools/app/taken.json`. Niet met de hand aanpassen. '
+             'Inhoud gecontroleerd op %s. Elke zin in de app eindigt in de bron op een tag: een feit hieronder of [advies] '
+             '(raad zonder feit). Een feit na zijn `geldig_tot` geeft in de app een waarschuwing en bij de build een melding.' % self.data['gecontroleerd'], '',
+             '## Feiten', '', '| Feit | Tekst in de app | Bron | Letterlijk in de bron | Periode | Geldig tot | Gebruikt in |',
+             '|---|---|---|---|---|---|---|']
+        gebruikt = {}
+        for t in self.taken:
+            for f in self.feiten_van(t):
+                gebruikt.setdefault(f, []).append(t['id'])
+        for fid, f in sorted(self.feiten.items()):
+            r.append('| %s | %s | %s | %s | %s | %s | %s |' % (
+                fid, f['tekst'].replace('|', '/'), ', '.join(f['bron']), f['citaat'].replace('|', '/'), f['periode'],
+                f['geldig_tot'], ', '.join(gebruikt.get(fid, [])) or 'niet gebruikt'))
+        r += ['', '## Bronnen', '', '| Bron | Uitgever en titel | Adres | Gelezen | Laatst gewijzigd (pagina) | Noot |', '|---|---|---|---|---|---|']
+        for bid, b in sorted(self.bronnen.items()):
+            r.append('| %s | %s: %s | %s | %s | %s | %s |' % (bid, b['uitgever'], b['titel'], b['url'], b['gelezen'], b.get('gewijzigd') or 'niet op de pagina', b.get('noot') or ''))
+        r += ['', '## Taken', '', '| Taak | Voor wie | Wanneer | Officiële link | Geldig tot |', '|---|---|---|---|---|']
+        for t in self.taken:
+            voor = ' of '.join(', '.join('%s=%s' % (k, '/'.join(map(str, v)) if isinstance(v, list) else v) for k, v in x.items()) or 'iedereen'
+                               for x in t['voor'])
+            r.append('| %s (%s) | %s | %s | %s | %s |' % (t['id'], t['titel'], voor, t['wanneer']['label'], t['link']['url'], self.geldig_tot(t)))
+        r += ['', 'Niet gebruikt en waarom:', '',
+              '- zorgverzekeringsinformatie.nl (18 jaar worden): de pagina gaf op 19 december 2026 een foutmelding. De feiten over de zorgverzekering komen van rijksoverheid.nl en belastingdienst.nl.',
+              '- Een uiterste datum voor zorgtoeslag en de aangiftedatum 1 mei: niet op een primaire bron gelezen voor deze app, dus niet genoemd.',
+              '- De activeringstermijn van DigiD: staat niet op digid.nl/aanvragen-en-activeren/digid-aanvragen, dus niet genoemd.',
+              '- Een boete bij geen zorgverzekering: niet opnieuw gelezen; de brief van het CAK staat in de brievenhulp (echte inhoud, buiten de repo).', '']
+        return '\n'.join(r)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='App rond je 18e: controle en build (fase 1)')
+    ap.add_argument('--taken', default=str(TAKEN))
+    ap.add_argument('--inhoud', default=str(hb.VOORBEELD), help='18 Hulp-inhoud voor brieven en lokale hulp')
+    ap.add_argument('--uit', default=str(REPO / 'app'))
+    ap.add_argument('--controleer', action='store_true')
+    ap.add_argument('--productie', action='store_true')
+    ap.add_argument('--vandaag')
+    ap.add_argument('--sw-uit', action='store_true')
+    ap.add_argument('--alleen-brieven', action='store_true', help='terugval: bouw alleen de brievenhulp (zoals tools/hulp_build.py --html)')
+    ap.add_argument('--feitentabel', default=str(FEITENTABEL))
+    a = ap.parse_args(argv)
+    vandaag = dt.date.fromisoformat(a.vandaag) if a.vandaag else None
+    repo_modus = Path(a.inhoud).resolve().is_relative_to(REPO)
+    b = hb.Build(a.inhoud, productie=a.productie, repo_modus=repo_modus, vandaag=vandaag)
+    r = b.draai()
+    for regel in r.regels():
+        print(regel)
+    fouten = len(r.fouten)
+    if a.alleen_brieven:
+        if fouten:
+            return 1
+        if not a.controleer:
+            import hulp_html
+            hulp_html.bouw(b, a.uit, sw_aan=not a.sw_uit)
+        print('OK (alleen brievenhulp)', file=sys.stderr)
+        return 0
+    inh = Inhoud(a.taken, productie=a.productie, vandaag=vandaag)
+    m = inh.controleer()
+    for regel in m.fouten + m.waarschuwingen:
+        print(regel)
+    fouten += len(m.fouten)
+    if fouten:
+        print('%d fout(en)' % fouten, file=sys.stderr)
+        return 1
+    if not a.controleer:
+        Path(a.feitentabel).write_text(inh.feitentabel(), encoding='utf-8')
+        import app_html
+        app_html.bouw(b, inh, a.uit, sw_aan=not a.sw_uit)
+    print('OK, %d waarschuwing(en)' % (len(r.waarschuwingen) + len(m.waarschuwingen)), file=sys.stderr)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
