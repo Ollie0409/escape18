@@ -63,7 +63,7 @@ test('Verzekerd v1.1 texts: the number of answers, the most made mistake, what N
   expect(q(L, 'risico', 'wadlicht').retry).toContain('Kwam je op € 470?');
   expect(q(L, 'risico', 'vrijwillig').retry).toContain('Kwam je op € 240 minder?');
   expect(q(L, 'risico', 'verwacht').retry).toContain('De kans is 1 op 10.');
-  expect(q(L, 'melden', 'termijn').retry).toContain('Tel 7 dagen vanaf 1 oktober.');
+  expect(q(L, 'melden', 'termijn').retry).toBe('Op 1 oktober zelf melden mag ook. Maar wat is de laatste dag? Tel 7 dagen na 1 oktober.'); // factcheck 18 Dec 2026 (F5)
   expect(q(L, 'polis', 'daan').retry).toBe('Daan maakte de schade. Wie betaalt als hij geen verzekering heeft?');
   for (const R of L.rooms.slice(0, 3)) expect(sentences(R.intro).length, R.id).toBeLessThanOrEqual(3);
   const texts = L.rooms.flatMap(R => [R.intro, ...R.questions.flatMap(Q => [Q.prompt, Q.legend, Q.retry].filter(Boolean))]);

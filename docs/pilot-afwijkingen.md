@@ -80,15 +80,15 @@ De eerste lesdata zijn een signaal, geen bewijs. Deze afwijking gaat over plezie
 
 ## 5. Verzekerd na je 18e versie 1.1: alleen teksten in de kamers (besloten 18 december 2026)
 
-- **Wanneer:** besloten op 18 december 2026 (plan voor de lessen van januari). Branch `claude/verzekerd-teksten`, concept-PR #145. Gemerged: [datum en PR-nummer bij de merge]. Geldt voor alle pilotlessen Verzekerd na de merge. Nummer 4 is Route 18 versie 1.2; die afwijking staat in een eigen PR (#146).
-- **Versies in de logs:** tot nu `verzekerd-20261210-c00fdb5-e700e45`; vanaf deze afwijking `verzekerd-v1.1-20261218-f43a402` (sleutel `verzekerd` in `tools/lesfabriek/src/pages.json`, veld `build`). De naam heeft nu de vorm van Route 18: les, lesversie, datum en een hash. Elk event draagt zijn versie in de kolom `version`.
+- **Wanneer:** besloten op 18 december 2026 (plan voor de lessen van januari). Branch `claude/verzekerd-teksten`, concept-PR #145. Gemerged: [datum bij de merge], via PR #145 (squash-merge naar main). Geldt voor alle pilotlessen Verzekerd na de merge. Nummer 4 is Route 18 versie 1.2; die afwijking staat in een eigen PR (#146). Wordt die niet gemerged, dan blijft nummer 4 leeg en houdt deze afwijking nummer 5, zodat verwijzingen blijven kloppen.
+- **Versies in de logs:** tot nu `verzekerd-20261210-c00fdb5-e700e45`; vanaf deze afwijking `verzekerd-v1.1-20261218-1ac41ac` (sleutel `verzekerd` in `tools/lesfabriek/src/pages.json`, veld `build`). De naam heeft nu de vorm van Route 18: les, lesversie, datum en een hash. Elk event draagt zijn versie in de kolom `version`.
 
 ### Wat verandert
 
 Alleen teksten in de kamers van `verzekerd/`. Het lessjabloon is niet veranderd.
 
 1. Bij de drie vragen met meer antwoorden staat hoeveel antwoorden goed zijn: "Tik er twee aan."
-2. Bij vijf vragen noemt de tip na een fout de denkfout die het vaakst voorkwam, zoals "Kwam je op € 470? Dat kosten de ziekenhuisrekeningen samen."
+2. Bij vijf vragen noemt de tip na een fout de denkfout die het vaakst voorkwam, zoals "Kwam je op € 470? Dat kosten de ziekenhuisrekeningen samen." De tip bij de meldtermijn zegt na de factcheck van 18 december 2026 dat je 7 dagen ná 1 oktober telt: "Op 1 oktober zelf melden mag ook. Maar wat is de laatste dag? Tel 7 dagen na 1 oktober."
 3. De vraag over het melden van schade zegt eerst dat Noor al een paar dingen heeft.
 4. De intro van kamer 1, 2 en 3 is korter: hoogstens drie zinnen. De feiten die een vraag nodig heeft, blijven staan.
 5. Het docentenscherm toont lesversie 1.1 en de lijst van wijzigingen. Docentblad, checklist dag 1 en pilotpakket zijn opnieuw gemaakt.
