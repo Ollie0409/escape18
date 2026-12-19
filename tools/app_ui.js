@@ -26,7 +26,7 @@
       var link = t.link ? ' Officieel: ' + t.link.url + '.' : '';
       uit.push({
         datum: d, vooraf: x.hard ? 7 : 0,
-        titel: stil ? 'Iets regelen (' + nr + ')' : t.titel,
+        titel: stil ? 'Iets regelen (' + nr + ')' : x.titel || t.titel,
         tekst: (stil ? 'Kijk bij punt ' + nr + ' in je lijst. ' : x.wanneer + link + ' ') +
           'Deze afspraak is gemaakt op ' + Tijdlijn.nlDatum(v) + ' en wordt niet bijgewerkt. ' + Ics.SLOT
       });
@@ -55,19 +55,41 @@
     return App18.schrijf(d, x.blijvend);
   }
 
+  /* ---------- profiel aanpassen vanuit een taak ---------- */
+  var NA = { mbo: 'mbo', havo: 'havo', hbo: 'hbo', wo: 'universiteit', werk: 'werken', weetniet: 'weet nog niet' };
+  function zetProfiel(veld, waarde) {
+    var x = App18.lees(); if (!x || !x.data.profiel) return false;
+    x.data.profiel[veld] = waarde;
+    return App18.schrijf(x.data, x.blijvend);
+  }
+  /* Een vraag bij een taak (bijvoorbeeld: heeft je studie een numerus fixus?). Het antwoord gaat naar je profiel op dit toestel. */
+  function vraagVak(x) {
+    var v = x.taak.vraag; if (!v) return null;
+    var box = el('div', 'vraag'), p = el('p', 'vraag-tekst', v.tekst), rij = el('div', 'acties');
+    p.id = 'vr-' + x.id; box.setAttribute('role', 'group'); box.setAttribute('aria-labelledby', p.id);
+    box.appendChild(p);
+    v.opties.forEach(function (o) {
+      var b = el('button', 'bel', o[1]); b.type = 'button';
+      b.setAttribute('data-vraag', v.veld); b.setAttribute('data-waarde', o[0]);
+      rij.appendChild(b);
+    });
+    box.appendChild(rij);
+    return box;
+  }
+
   /* ---------- Mijn lijst ---------- */
   function profielZin(p, r) {
     var delen = [(r.m18 <= vandaag() ? 'Je bent 18 geworden in ' : 'Je wordt 18 in ') + Tijdlijn.nlMaand(r.m18), Tijdlijn.schoolTekst(p)];
-    var na = { mbo: 'mbo', hbo: 'hbo', wo: 'universiteit', werk: 'werken', weetniet: 'weet nog niet' };
-    if (p.daarna) delen.push('daarna: ' + na[p.daarna]);
+    if (p.daarna) delen.push('daarna: ' + NA[p.daarna]);
+    if (p.fixus === 'ja') delen.push('studie met numerus fixus of selectie');
     if (p.bijbaan === 'ja') delen.push('bijbaan');
     return delen.join(', ') + '.';
   }
   function kaart(x, rd) {
-    var t = x.taak, li = el('li', 'taak' + (x.klaar ? ' is-klaar' : '')), kop = el('div', 'taak-kop');
+    var t = x.taak, titel = x.titel || t.titel, li = el('li', 'taak' + (x.klaar ? ' is-klaar' : '')), kop = el('div', 'taak-kop');
     li.id = 't-' + x.id;
     kop.insertAdjacentHTML('beforeend', (TAKEN.iconen[t.icoon] || TAKEN.iconen.kalender)); /* vaste svg uit de build */
-    var h = el('h3'), a = el('a', null, t.titel);
+    var h = el('h3'), a = el('a', null, titel);
     a.href = x.brief ? P + 'brief/' + x.brief.id + '/' : P + 'taak/' + t.id + '/';
     h.appendChild(a); kop.appendChild(h); li.appendChild(kop);
     if (t.kort) li.appendChild(el('p', null, t.kort));
@@ -77,17 +99,18 @@
     if (x.verouderd) li.appendChild(el('p', 'label oud', 'Misschien verouderd: kijk op de officiële site'));
     var det = el('details'), sum = el('summary', null, 'Waarom zie ik dit?');
     det.appendChild(sum); det.appendChild(el('p', null, x.waarom)); li.appendChild(det);
+    if (rd.opslag && !x.klaar) { var vr = vraagVak(x); if (vr) li.appendChild(vr); }
     var acties = el('div', 'acties');
     if (rd.opslag) {
       var lab = el('label', 'vink'), cb = el('input');
       cb.type = 'checkbox'; cb.checked = x.klaar; cb.setAttribute('data-id', x.id); cb.setAttribute('autocomplete', 'off');
-      cb.setAttribute('aria-label', 'Klaar: ' + t.titel);
+      cb.setAttribute('aria-label', 'Klaar: ' + titel);
       lab.appendChild(cb); lab.appendChild(doc.createTextNode(' Klaar'));
       acties.appendChild(lab);
     }
     if (!x.klaar && Tijdlijn.agendaDatum(x, vandaag())) {
       var knop = el('button', 'bel', 'In mijn agenda');
-      knop.type = 'button'; knop.setAttribute('data-ics', x.id); knop.setAttribute('aria-label', 'In mijn agenda: ' + t.titel);
+      knop.type = 'button'; knop.setAttribute('data-ics', x.id); knop.setAttribute('aria-label', 'In mijn agenda: ' + titel);
       acties.appendChild(knop);
     }
     li.appendChild(acties);
@@ -144,11 +167,11 @@
       if (r.vandaagLijst.length) {
         vd.appendChild(el('p', null, 'Begin hiermee:'));
         var ol = el('ol');
-        r.vandaagLijst.forEach(function (i) { var li = el('li'), a = el('a', null, i.taak.titel); a.href = '#t-' + i.id; li.appendChild(a); ol.appendChild(li); });
+        r.vandaagLijst.forEach(function (i) { var li = el('li'), a = el('a', null, i.titel || i.taak.titel); a.href = '#t-' + i.id; li.appendChild(a); ol.appendChild(li); });
         vd.appendChild(ol);
       }
       if (r.volgende) {
-        vd.appendChild(el('p', 'deadline', 'Eerstvolgende datum: ' + r.volgende.taak.titel + ', op ' + Tijdlijn.nlDatum(r.volgende.eind) + '.'));
+        vd.appendChild(el('p', 'deadline', 'Eerstvolgende datum: ' + (r.volgende.titel || r.volgende.taak.titel) + ', op ' + Tijdlijn.nlDatum(r.volgende.eind) + '.'));
       }
       sec.appendChild(vd);
     }
@@ -215,6 +238,14 @@
     sec.addEventListener('click', function (e) {
       if (!R) return;
       var t = e.target;
+      var vb = t && t.closest ? t.closest('[data-vraag]') : null;
+      if (vb) {
+        if (!zetProfiel(vb.getAttribute('data-vraag'), vb.getAttribute('data-waarde'))) { meld(doc.getElementById('toast'), 'Opslaan lukte niet in deze browser.'); return; }
+        toonLijst();
+        var kopL = doc.getElementById('mijn-kop'); if (kopL) kopL.focus();
+        meld(doc.getElementById('toast'), 'Je antwoord staat op dit toestel. Je lijst is aangepast.');
+        return;
+      }
       if (t && t.id === 'ag-alles') {
         downloadAgenda(R.items.filter(function (i) { return !i.klaar; }), doc.getElementById('ag-neutraal-alles').checked,
           doc.getElementById('ag-alles-status'), 'mijn-lijst.ics');
@@ -232,26 +263,38 @@
     var f = doc.getElementById('pf'); if (!f) return;
     var maand = doc.getElementById('pf-maand'), jaar = doc.getElementById('pf-jaar'), lj = doc.getElementById('pf-leerjaar');
     var ljVak = doc.getElementById('pf-jaar-vak'), ljLabel = doc.getElementById('pf-leerjaar-label'), lwVak = doc.getElementById('pf-leerweg-vak');
-    var fout = doc.getElementById('pf-fout'), gem = doc.getElementById('pf-gemeente');
+    var fout = doc.getElementById('pf-fout'), gem = doc.getElementById('pf-gemeente'), fxVak = doc.getElementById('pf-fixus-vak');
     var nu = new Date().getFullYear();
     for (var j = nu - 23; j <= nu - 13; j++) { var o = el('option', null, String(j)); o.value = String(j); jaar.appendChild(o); }
     function radio(naam) { var r = f.querySelector('input[name="' + naam + '"]:checked'); return r ? r.value : ''; }
     function zetRadio(naam, w) { var r = f.querySelector('input[name="' + naam + '"][value="' + w + '"]'); if (r) r.checked = true; }
+    /* Na het vmbo: mbo, havo, werken of weet nog niet. Hbo en universiteit pas na havo, vwo of mbo 4. */
+    function naSchool() {
+      var s = radio('school');
+      Array.prototype.forEach.call(f.querySelectorAll('input[name="daarna"]'), function (r) {
+        var weg = r.value === 'havo' ? s !== 'vmbo' : (r.value === 'hbo' || r.value === 'wo') && s === 'vmbo';
+        r.closest('label').hidden = weg;
+        if (weg && r.checked) r.checked = false;
+      });
+      var d = radio('daarna');
+      fxVak.hidden = d !== 'hbo' && d !== 'wo';
+    }
     function leerjaren() {
       var s = radio('school'), max = Tijdlijn.SCHOOL[s] || 0, oud = lj.value;
       ljVak.hidden = !max; lwVak.hidden = s !== 'mbo';
+      naSchool();
       ljLabel.textContent = s === 'mbo' ? 'Welk niveau?' : 'In welk leerjaar zit je?';
       while (lj.options.length > 1) lj.remove(1);
       for (var i = 1; i <= max; i++) { var o = el('option', null, (s === 'mbo' ? 'niveau ' : 'klas ') + i); o.value = String(i); lj.appendChild(o); }
       if (oud && +oud <= max) lj.value = oud;
     }
-    f.addEventListener('change', function (e) { if (e.target.name === 'school') leerjaren(); });
+    f.addEventListener('change', function (e) { if (e.target.name === 'school') leerjaren(); if (e.target.name === 'daarna') naSchool(); });
     var x = App18.lees();
     if (x && x.data.profiel) {
       var p = x.data.profiel, g = p.geboren.split('-');
       jaar.value = g[0]; maand.value = g[1]; zetRadio('school', p.school); leerjaren();
       if (p.leerjaar) lj.value = String(p.leerjaar);
-      ['leerweg', 'daarna', 'bijbaan', 'wonen'].forEach(function (k) { if (p[k]) zetRadio(k, p[k]); });
+      ['leerweg', 'daarna', 'fixus', 'bijbaan', 'wonen'].forEach(function (k) { if (p[k]) zetRadio(k, p[k]); });
       if (p.gemeente) gem.value = p.gemeente;
     }
     leerjaren();
@@ -269,8 +312,9 @@
       var max = Tijdlijn.SCHOOL[s];
       if (max && !lj.value) return verkeerd(lj, s === 'mbo' ? 'Kies bij vraag 2 je niveau.' : 'Kies bij vraag 2 je leerjaar.');
       if (s === 'mbo' && !radio('leerweg')) return verkeerd(f.querySelector('input[name="leerweg"]'), 'Kies bij vraag 2 je leerweg. Weet je het niet? Kies Weet ik niet.');
+      var d = radio('daarna');
       var p = { geboren: jaar.value + '-' + maand.value, school: s, leerjaar: max ? +lj.value : null, leerweg: s === 'mbo' ? radio('leerweg') : null,
-        daarna: radio('daarna'), bijbaan: radio('bijbaan'), wonen: radio('wonen'), gemeente: gem.value };
+        daarna: d, fixus: d === 'hbo' || d === 'wo' ? radio('fixus') : '', bijbaan: radio('bijbaan'), wonen: radio('wonen'), gemeente: gem.value };
       if (!Tijdlijn.geldigProfiel(p)) return verkeerd(null, 'Er klopt iets niet. Kijk je antwoorden nog eens na.');
       fout.textContent = '';
       return p;
@@ -306,6 +350,17 @@
     if (!item) { vak.appendChild(el('p', null, 'Met jouw antwoorden staat deze taak niet op je lijst. Klopt dat niet? Pas je antwoorden aan.')); return; }
     vak.appendChild(el('p', 'groot', (item.voorbij ? 'Deze datum is voorbij. ' : '') + item.wanneer));
     vak.appendChild(el('p', null, item.waarom));
+    var vr = !item.klaar && vraagVak(item);
+    if (vr) {
+      vr.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-vraag]') : null; if (!b) return;
+        var st2 = vak.querySelector('[role=status]');
+        if (!zetProfiel(b.getAttribute('data-vraag'), b.getAttribute('data-waarde'))) { meld(st2, 'Opslaan lukte niet in deze browser.'); return; }
+        vr.hidden = true;
+        meld(st2, 'Je antwoord staat op dit toestel. Kijk bij Mijn lijst: je lijst is aangepast.');
+      });
+      vak.appendChild(vr);
+    }
     if (item.verouderd) vak.appendChild(el('p', 'label oud', 'Misschien verouderd: kijk op de officiële site'));
     var acties = el('div', 'acties'), lab = el('label', 'vink'), cb = el('input');
     cb.type = 'checkbox'; cb.checked = item.klaar; cb.id = 'tk-klaar'; cb.setAttribute('autocomplete', 'off');
@@ -339,7 +394,8 @@
         var g = d.profiel.geboren.split('-');
         delen.push('geboren in ' + Tijdlijn.MAANDEN[+g[1] - 1] + ' ' + g[0]);
         delen.push(Tijdlijn.schoolTekst(d.profiel));
-        if (d.profiel.daarna) delen.push('na school: ' + ({ mbo: 'mbo', hbo: 'hbo', wo: 'universiteit', werk: 'werken', weetniet: 'weet nog niet' })[d.profiel.daarna]);
+        if (d.profiel.daarna) delen.push('na school: ' + NA[d.profiel.daarna]);
+        if (d.profiel.fixus) delen.push('numerus fixus of selectie: ' + ({ ja: 'ja', nee: 'nee', weetniet: 'weet nog niet' })[d.profiel.fixus]);
         if (d.profiel.bijbaan) delen.push('bijbaan: ' + d.profiel.bijbaan);
         if (d.profiel.wonen) delen.push(d.profiel.wonen === 'kamers' ? 'woont op kamers of zelf' : 'woont thuis');
         if (d.profiel.gemeente) delen.push(d.profiel.gemeente === 'anders' ? 'gemeente staat er niet bij' : 'gemeente gekozen');

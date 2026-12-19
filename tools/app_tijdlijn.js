@@ -5,6 +5,7 @@ var Tijdlijn = (function () {
   'use strict';
   var MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
   var SCHOOL = { vmbo: 4, havo: 5, vwo: 6, mbo: 4, werk: 0, anders: 0 }; /* hoogste leerjaar (vo) of niveau (mbo) */
+  var MAX_NU = 3; /* voor wie al 18 is: zoveel taken onder Nu regelen */
   var NAAM = { vmbo: 'vmbo', havo: 'havo', vwo: 'vwo', mbo: 'mbo', werk: 'werken', anders: 'iets anders',
     bol: 'bol', bbl: 'bbl', weetniet: 'weet ik nog niet', hbo: 'hbo', wo: 'universiteit', ja: 'ja', nee: 'nee',
     thuis: 'thuis', kamers: 'op kamers' };
@@ -32,7 +33,8 @@ var Tijdlijn = (function () {
     if (max && !(p.leerjaar >= 1 && p.leerjaar <= max && Math.floor(p.leerjaar) === p.leerjaar)) return false;
     if (!max && p.leerjaar != null) return false;
     if (p.school === 'mbo' ? ['bol', 'bbl', 'weetniet'].indexOf(p.leerweg) < 0 : p.leerweg != null) return false;
-    var opties = { daarna: ['', 'mbo', 'hbo', 'wo', 'werk', 'weetniet'], bijbaan: ['', 'ja', 'nee'], wonen: ['', 'thuis', 'kamers'] };
+    var opties = { daarna: ['', 'mbo', 'havo', 'hbo', 'wo', 'werk', 'weetniet'], bijbaan: ['', 'ja', 'nee'], wonen: ['', 'thuis', 'kamers'],
+      fixus: ['', 'ja', 'nee', 'weetniet'] };
     for (var k in opties) if (opties[k].indexOf(p[k] == null ? '' : p[k]) < 0) return false;
     if (p.gemeente != null && !/^(|anders|[a-z0-9-]{1,60})$/.test(p.gemeente)) return false;
     return true;
@@ -70,9 +72,10 @@ var Tijdlijn = (function () {
       if (!Object.prototype.hasOwnProperty.call(v, k)) continue;
       var w = v[k];
       if (k === 'achttien_op_school') {
-        /* Je bent 18 (kwartaal na je 18e) voordat het schooljaar van je examen eindigt. */
+        /* Je bent 18 (kwartaal na je 18e) voordat je van school gaat. Na het vmbo naar de havo: twee jaar langer op school. */
         if (['vmbo', 'havo', 'vwo'].indexOf(p.school) < 0) return false;
-        if (kwartaalNa(maand18(p)) > new Date(examenjaar(p, vandaag), 6, 31)) return false;
+        var laatste = examenjaar(p, vandaag) + (p.school === 'vmbo' && p.daarna === 'havo' ? 2 : 0);
+        if (kwartaalNa(maand18(p)) > new Date(laatste, 6, 31)) return false;
         continue;
       }
       if (k === 'achttien_op') { /* geboren vóór de dag erna, 18 jaar eerder; met alleen een maand: de hele maand telt mee */
@@ -99,12 +102,14 @@ var Tijdlijn = (function () {
   function waarom(v, p, m18, vandaag) {
     var al = vandaag && m18 <= vandaag;
     var delen = [];
-    ['school', 'leerweg', 'daarna', 'bijbaan', 'wonen', 'achttien_op_school', 'achttien_op', 'achttien_na'].forEach(function (k) {
+    ['school', 'leerweg', 'daarna', 'fixus', 'bijbaan', 'wonen', 'achttien_op_school', 'achttien_op', 'achttien_na'].forEach(function (k) {
       if (!Object.prototype.hasOwnProperty.call(v, k)) return;
       if (k === 'school') delen.push('je zit op ' + schoolTekst(p));
       else if (k === 'leerweg') { /* zit al in schoolTekst */ }
       else if (k === 'daarna' && !p.daarna) { if (!v.school) delen.push('je nog niet invulde wat je na school wilt'); }
       else if (k === 'daarna') delen.push('je na school ' + (p.daarna === 'weetniet' ? 'nog niet weet wat je gaat doen' : p.daarna === 'werk' ? 'wilt werken' : 'naar ' + NAAM[p.daarna] + ' wilt'));
+      else if (k === 'fixus') delen.push(p.fixus === 'ja' ? 'je invulde dat je studie een numerus fixus of selectie heeft' :
+        p.fixus === 'weetniet' ? 'je nog niet weet of je studie een numerus fixus of selectie heeft' : 'je nog niet invulde of je studie een numerus fixus of selectie heeft');
       else if (k === 'bijbaan') delen.push('je een bijbaan hebt');
       else if (k === 'wonen') delen.push('je ' + NAAM[p.wonen] + ' woont');
       else if (k === 'achttien_op_school') delen.push('je 18 wordt in ' + nlMaand(m18) + ', als je nog op school zit');
@@ -175,7 +180,9 @@ var Tijdlijn = (function () {
         tekst = w.label; break;
     }
     var voorbij = !!(e && hard && e < vandaag);
-    return { start: s, eind: e, hard: hard, voorbij: voorbij, tekst: tekst };
+    /* wanneer.tot: de taak heeft na die dag in je examenjaar geen zin meer (bijvoorbeeld: check of je studie een fixus heeft). */
+    var weg = !!(w.tot && new Date(examenjaar(p, vandaag), w.tot.maand - 1, w.tot.dag) < vandaag);
+    return { start: s, eind: e, hard: hard, voorbij: voorbij, weg: weg, tekst: tekst };
   }
 
   /* De hele tijdlijn. status: {taakId: {klaar: 'JJJJ-MM-DD'}}; brieven: [{id, titel, datum, klaar}] uit de brievenhulp.
@@ -189,21 +196,23 @@ var Tijdlijn = (function () {
       if (!v) return;
       var w = plan(t, p, vandaag);
       if (t.wanneer.soort === 'datum' && w.voorbij) return; /* een verkiezing die voorbij is, laten we weg */
+      if (w.weg) return;
       var st = status[t.id] || {};
-      items.push({ id: t.id, taak: t, start: w.start, eind: w.eind, hard: w.hard, voorbij: w.voorbij, wanneer: w.tekst,
+      items.push({ id: t.id, taak: t, titel: (m18 <= vandaag && t.titel_al18) || t.titel, start: w.start, eind: w.eind, hard: w.hard, voorbij: w.voorbij, wanneer: w.tekst,
         waarom: waarom(v, p, m18, vandaag), klaar: !!st.klaar, verouderd: !!(t.geldig_tot && iso(vandaag) > t.geldig_tot) });
     });
     (brieven || []).forEach(function (b) {
       var d = leesDatum(b.datum);
       if (!d) return;
-      items.push({ id: 'brief-' + b.id, brief: b, taak: { id: 'brief-' + b.id, titel: b.titel, icoon: 'post', gevoelig: true },
+      items.push({ id: 'brief-' + b.id, brief: b, titel: b.titel, taak: { id: 'brief-' + b.id, titel: b.titel, icoon: 'post', gevoelig: true },
         start: plusDagen(d, -3), eind: d, hard: true, voorbij: d < vandaag, wanneer: 'Laatste dag op je brief: ' + nlDatum(d) + '. De datum op je brief gaat voor.',
         waarom: 'Je zette deze brief zelf in je lijst.', klaar: !!b.klaar, verouderd: false });
     });
     function sleutel(x) { return (x.hard && x.eind && !x.voorbij ? x.eind : x.start || x.eind || new Date(9999, 0, 1)).getTime(); }
     items.sort(function (a, b) { return sleutel(a) - sleutel(b) || (a.id < b.id ? -1 : 1); });
-    /* In "Nu regelen" eerst wat een harde datum heeft (dichtstbij eerst), dan iets doen, dan iets weten (info). */
-    function rang(x) { return x.hard && x.eind && !x.voorbij ? 0 : x.taak.info ? 2 : 1; }
+    /* In "Nu regelen" op urgentie en gevolg: eerst een harde datum (dichtstbij eerst), dan wat geld kost als je het mist,
+       dan iets anders doen, dan iets weten (info). */
+    function rang(x) { return x.hard && x.eind && !x.voorbij ? 0 : x.taak.info ? 3 : x.taak.geld ? 1 : 2; }
     function nuEerst(a, b) {
       var ha = rang(a), hb = rang(b);
       return ha - hb || sleutel(a) - sleutel(b) || (a.id < b.id ? -1 : 1);
@@ -237,6 +246,18 @@ var Tijdlijn = (function () {
       return n(a) - n(b);
     });
     if (perSleutel.nu) perSleutel.nu.items.sort(nuEerst);
+    /* Ben je al 18? Dan hoogstens 3 taken onder "Nu regelen"; de rest staat onder "Deze maand". */
+    if (perSleutel.nu && m18 <= vandaag && perSleutel.nu.items.length > MAX_NU) {
+      var rest = perSleutel.nu.items.splice(MAX_NU);
+      var km = 'm' + (vandaag.getFullYear() * 100 + vandaag.getMonth());
+      var deze = groep(km, 'Deze maand');
+      deze.titel = 'Deze maand';
+      deze.items = rest.concat(deze.items);
+      groepen.sort(function (a, b) {
+        function n(g) { return g.sleutel === 'nu' ? 0 : g.sleutel === 'moment' ? 1e9 : g.sleutel === 'klaar' ? 2e9 : +g.sleutel.slice(1); }
+        return n(a) - n(b);
+      });
+    }
     var nu = perSleutel.nu ? perSleutel.nu.items : [];
     var volgende = open.filter(function (x) { return x.hard && x.eind && x.eind >= vandaag; })
       .sort(function (a, b) { return a.eind - b.eind; })[0] || null;
@@ -259,7 +280,7 @@ var Tijdlijn = (function () {
   }
 
   return { geldigProfiel: geldigProfiel, maand18: maand18, leeftijd: leeftijd, examenjaar: examenjaar, inExamenjaar: inExamenjaar,
-    kwartaalNa: kwartaalNa, past: past, plan: plan, maak: maak, waarom: waarom, agendaDatum: agendaDatum,
+    kwartaalNa: kwartaalNa, past: past, plan: plan, maak: maak, waarom: waarom, agendaDatum: agendaDatum, MAX_NU: MAX_NU,
     nlDatum: nlDatum, nlMaand: nlMaand, iso: iso, leesDatum: leesDatum, schoolTekst: schoolTekst, MAANDEN: MAANDEN, SCHOOL: SCHOOL };
 })();
 

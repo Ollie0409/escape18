@@ -7,52 +7,82 @@ een taak er staat, lukt één taak in de agenda. De echte jongerentest (maart, m
 
 Ernst: 1 = blokkeert, 2 = verwart of mist iets belangrijks, 3 = schoonheid.
 
-## Persona 1: havo 5, gaat studeren (geboren maart 2009, na school hbo, geen bijbaan)
+Dit is ronde 2. Ronde 1 (eerder op 19 december) vond drie punten van ernst 2. De controlekamer koos de oplossingen (omkeerbaar);
+ze zitten in deze build en de drie persona's zijn opnieuw gedraaid:
+
+| Bevinding ronde 1 | Oplossing in ronde 2 | Uitkomst |
+|---|---|---|
+| Fixus bovenaan voor iedereen die hbo of universiteit kiest | Optionele vraag bij vraag 3: "Heeft jouw studie een numerus fixus of selectie? Ja, Nee, Weet ik niet". Alleen bij Ja de taak met 15 januari. Bij Weet ik niet of geen antwoord: één taak "Check of je studie een numerus fixus heeft" met link naar het overzicht op Studiekeuze123 en dezelfde vraag op de kaart en de taakpagina. Die taak verdwijnt na 15 januari | Havo 5 ziet geen fixusdatum meer bovenaan; wie Ja kiest, ziet 15 januari wel bovenaan |
+| Negen taken tegelijk in "Nu regelen" voor wie al 18 is | Hoogstens 3 taken onder "Nu regelen", op urgentie en gevolg: eerst een harde datum, dan wat geld kost als je het mist. De rest staat onder "Deze maand" | Mbo 2 ziet 3 taken bovenaan |
+| Niets over doorstromen na vmbo of mbo | Na vmbo kun je bij vraag 3 "havo" kiezen (hbo en universiteit staan dan niet in de lijst). Taken "Van vmbo naar havo" (Rijksoverheid, hoe zit het vmbo in elkaar) en "Van mbo naar hbo" (Rijksoverheid, met welke diploma's naar hogeschool of universiteit) | Beide taken verschijnen; geen verzonnen landelijke datum voor de havo |
+
+## Persona 1: havo 5, gaat studeren (geboren maart 2009, na school hbo, fixusvraag niet ingevuld, geen bijbaan)
 
 - Lijst na 2 verplichte en 2 optionele vragen; script 5 seconden, geschat voor een mens 40 tot 70 seconden.
-- 11 taken. Vandaag: 1) numerus fixus tot en met 15 januari 2027, 2) zorgverzekering vóór de verjaardag in maart 2027, 3) DigiD.
-  Eerstvolgende datum: 15 januari 2027. Maart 2027 heeft het label "Je wordt 18" met eigen risico, zorgtoeslag en stemmen op 17 maart.
-  Mei: studiefinanciering, het liefst vóór 7 juli 2027 (8 weken voor 1 september).
-- "Waarom zie ik dit?" geeft bij fixus "omdat je na school naar hbo wilt": klopt en is te snappen.
-- Agenda: alles in één bestand gaat; fixus staat op 15 januari met een melding een week ervoor.
+- 11 taken. Vandaag: 1) zorgverzekering vóór de verjaardag in maart 2027, 2) DigiD, 3) "Check of je studie een numerus fixus heeft".
+  Eerstvolgende datum: 1 maart 2027 (zorgverzekering). Januari 2027: aanmelden vóór 1 mei. Maart 2027 heeft het label "Je wordt 18"
+  met eigen risico, zorgtoeslag en stemmen op 17 maart. Mei: studiefinanciering, het liefst vóór 7 juli 2027.
+- Op de checkkaart staat de vraag met Ja en Nee. Ja: de checkkaart verdwijnt, "Numerus fixus: aanmelden tot en met 15 januari" staat
+  bovenaan in Vandaag en als eerstvolgende datum, de focus gaat naar de kop van de lijst en een melding zegt dat de lijst is aangepast.
+- "Waarom zie ik dit?" bij de check: "omdat je na school naar hbo wilt en je nog niet invulde of je studie een numerus fixus of selectie heeft".
 
 Bevindingen:
-- (2) Fixus staat voor iedereen die hbo of universiteit kiest bovenaan, terwijl de meeste opleidingen geen numerus fixus hebben. Dat kan
-  onnodig schrikken. Voorstel fase 2: één extra vraag of de taak als "alleen als" tonen onder de 1 mei-taak.
-- (3) "Tegemoetkoming scholieren" en "overbrugging" zijn moeilijke woorden zonder uitleg op de kaart (begrippenlijst is fase 4).
+- Opgelost: fixus staat niet meer bovenaan zonder antwoord.
+- (3) "Aanmelden hbo of universiteit vóór 1 mei" staat onder januari, omdat de taak vier maanden vooraf in beeld komt. Klopt, maar een
+  lezer kan denken dat het in januari moet. De kaart zegt zelf "Uiterlijk 1 mei 2027".
+- (3) "Tegemoetkoming scholieren" en "overbrugging" blijven moeilijke woorden zonder uitleg op de kaart (begrippenlijst is fase 4).
 
 ## Persona 2: mbo 2 met bijbaan (geboren juni 2008, bol, gemeente Voorbeeldstad)
 
-- 12 taken, waarvan 9 in "Nu regelen", omdat hij al 18 is. Vandaag: 1) studiefinanciering mbo ("je hebt er al recht op sinds 1 juli 2026,
-  nog niet aangevraagd? vóór 31 juli 2027"), 2) zorgverzekering, 3) "Check je loon".
-  In maart 2027: aangifte vanaf 1 maart (bijbaan) en stemmen op 17 maart. Onderaan "Als het zover is": reisproduct stopzetten, met de
-  ov-schuld per halve maand.
-- Hulp: de gemeente uit het profiel staat meteen gekozen, zonder dat die in het adres komt.
+- 12 taken. "Nu regelen" heeft er 3: studiefinanciering mbo (al recht sinds 1 juli 2026, aanvragen vóór 31 juli 2027), zorgverzekering,
+  zorgtoeslag. "Deze maand": loonheffingskorting, minimumloon, DigiD, MijnOverheid, studentenreisproduct en eigen risico.
+  Maart 2027: aangifte vanaf 1 maart en stemmen op 17 maart.
+- De minimumloontaak heet voor wie al 18 is "Check of je het minimumloon voor 18 jaar krijgt" (was: "als je 18 wordt").
+- Hulp: de gemeente uit het profiel staat meteen gekozen, zonder dat die in het adres komt. Met de echte inhoud (zie onder) werkt dat
+  voor alle 30 gemeenten.
 
 Bevindingen:
-- (2) Negen taken tegelijk in "Nu regelen" is veel voor iemand die al 18 is en de helft waarschijnlijk al deed. Al aangepast in deze ronde:
-  weetjes (eigen risico, je mag stemmen) staan nu onderaan en nooit in Vandaag. Voorstel fase 2: bij de eerste keer "Wat heb je al geregeld?"
-  met vinkjes in één scherm.
-- (3) De titel "Check je loon als je 18 wordt" leest vreemd als je al 18 bent; de tekst eronder klopt wel ("Nu: je bent al 18").
-- (2) Lokale hulp is in deze branch alleen de verzonnen Voorbeeldstad. Met de echte 18 Hulp-inhoud (30 gemeenten) is de keuzelijst echt.
+- Opgelost: 3 in plaats van 9 taken bovenaan; de titel van de loontaak klopt nu.
+- (2) Een "Wat heb je al geregeld?"-scherm met vinkjes in één keer is er nog niet. Met 3 bovenaan is de druk lager; het blijft een
+  kandidaat voor fase 2.
 
 ## Persona 3: vmbo 4, twijfelt (geboren januari 2010, weet nog niet wat na school)
 
-- 8 taken. Vandaag: 1) aanmelden mbo uiterlijk 1 april 2027, 2) DigiD, 3) "Twijfel je? Doe een gratis keuzetest" (KiesMBO en
-  Studiekeuze123, geen eigen test). De 18-taken staan in oktober 2027 en januari 2028, met "Je wordt 18".
-- Zij is 16: de app is gemaakt voor 17 tot 19, maar voor een vmbo 4-leerling is 1 april nu al de belangrijkste datum. Dat werkt.
+- 8 taken. Vandaag: 1) aanmelden mbo uiterlijk 1 april 2027, 2) DigiD, 3) "Twijfel je? Doe een keuzetest" (KiesMBO en Studiekeuze123;
+  het woord "gratis" is weg, omdat die pagina's dat niet zeggen). De 18-taken staan in oktober 2027 en januari 2028.
+- Kiest zij bij vraag 3 "havo": "Van vmbo naar havo" (extra vak naast het eindexamen, anders de toelatingseisen van de school; vraag de
+  school tot wanneer je je aanmeldt), geen mbo-aanmelding, en de tegemoetkoming scholieren komt terug omdat ze dan op school zit als ze 18 wordt.
 
 Bevindingen:
-- (2) Wie na vmbo naar havo wil, ziet niets over doorstromen; daar is geen landelijke datum voor (per school). Hooguit een link in fase 2.
-- (3) Vraag 3 tot en met 6 overslaan mag; zonder antwoord op "na school" ziet een vmbo 4-leerling toch 1 april. Dat is bewust.
+- Opgelost: doorstromen naar de havo is een taak met een primaire bron. Een landelijke aanmelddatum voor de havo bestaat volgens de
+  gelezen bronnen niet; de app noemt er geen.
+- (3) Wie bij vraag 3 "Weet ik nog niet" kiest, ziet de havo-route niet. Bewust: de keuzetest en 1 april zijn dan belangrijker.
+
+## Echte 18 Hulp-inhoud (v4.5, buiten de repo)
+
+Gebouwd met `python3 tools/app_build.py --inhoud <map>` naar een map buiten de repo en getest met `E18_APP_ECHT=<map>` (blok
+"echte 18 Hulp-inhoud" in de e2e-spec, ook in Firefox en WebKit) en `APP_INHOUD=<map>` (unittest).
+
+- Brievenhulp: alle 16 brieven, routes en begrippen. Taken linken naar de echte brief (bijvoorbeeld zorgverzekering naar de brief van het
+  CAK, aangifte naar de uitnodiging van de Belastingdienst). "Zet in mijn lijst" werkt op een echte brief.
+- Lokale hulp: alle 30 gemeenten in de keuzelijst bij de start en bij Hulp. Per gemeente de geverifieerde hulp met controledatum,
+  daarna hulp die deels is gecontroleerd (met label, zonder telefoonnummer of kosten), en altijd de site van de gemeente. Zes gemeenten
+  hebben nog geen geverifieerde hulp (Amsterdam, Leiden, Middelburg, Veere, Vlissingen, Westland); die tonen de site van de gemeente.
+- Persona 3 met gemeente Rotterdam (16 jaar) ziet het Jongerenloket Rotterdam gewoon, met "Voor 18 tot en met 26 jaar" als uitleg.
+  Geen dienst wordt verborgen op leeftijd.
+- "Gratis" staat alleen bij hulp met kosten gratis en een kosten_bron (poort P19). De pagina heet in de app "Hulp", niet "Gratis hulp".
+- Geen claim met NIET TE VERIFIËREN als feit: de build weigert een tag naar zo'n claim (P03), en geen pagina bevat de claimtabel of de
+  statuswoorden.
+- axe: 0 schendingen op brieven, een echte brief, Hulp, een route en Westland.
 
 ## Voor alle drie
 
 - Toegankelijkheid: axe 0 schendingen op 9 schermen, licht en donker; alles met alleen het toetsenbord; geen horizontaal scrollen op
   320 px, 360 px en bij 200 procent zoom (683 bij 384).
-- Opslag: alleen de acht profielvelden, vinkjes met datum en eventueel brieven; geen naam of dag van geboorte. Alleen nu laat localStorage leeg.
-- (2) De brievenhulp heeft in deze branch één verzonnen voorbeeldbrief. De haak "ik snap deze brief niet" is pas te testen met de echte
-  inhoud (buiten de repo) en hoort in de jongerentest van maart.
+- Opslag: alleen de negen profielvelden (nieuw: fixus), vinkjes met datum en eventueel brieven; geen naam of dag van geboorte. Alleen nu
+  laat localStorage leeg. Een antwoord op de vraag bij een taak gaat naar hetzelfde profiel op het toestel.
+- (2) De echte inhoud heeft geen route Echte hulp (crisislijnen). Met de echte inhoud valt de link "Gaat het niet goed met je?" dus weg.
+  Dat hoort bij de inhoud (poort P26), niet bij de app.
 - (3) Een paar woorden blijven moeilijk voor B1 (numerus fixus, loonheffingskorting, studentenreisproduct). Het zijn de officiële namen die
   de jongere op de brief en de site terugziet; uitleg per woord komt met de gedeelde begrippenlijst.
 

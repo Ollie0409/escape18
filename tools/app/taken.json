@@ -5,8 +5,8 @@
  "bronnen": {
   "B-digid": {"url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen", "titel": "DigiD aanvragen", "uitgever": "DigiD (Logius)", "gelezen": "2026-12-19", "gewijzigd": "", "noot": ""},
   "B-ro-mbo": {"url": "https://www.rijksoverheid.nl/onderwerpen/middelbaar-beroepsonderwijs/vraag-en-antwoord/aanmelden-mbo", "titel": "Wanneer en hoe meld ik me aan voor een mbo-opleiding?", "uitgever": "Rijksoverheid", "gelezen": "2026-12-19", "gewijzigd": "2026-10-30", "noot": "opgeslagen kopie van 18 december 2026"},
-  "B-ro-ho": {"url": "https://www.rijksoverheid.nl/onderwerpen/hoger-onderwijs/vraag-en-antwoord/deadline-aanmelden-opleiding-hogeschool-of-universiteit", "titel": "Wanneer moet ik me aanmelden voor een opleiding aan een hogeschool of universiteit?", "uitgever": "Rijksoverheid", "gelezen": "2026-12-19", "gewijzigd": "2026-10-06", "noot": "opgeslagen kopie van 18 december 2026"},
-  "B-ro-zvw": {"url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten", "titel": "Ben ik verplicht een zorgverzekering af te sluiten?", "uitgever": "Rijksoverheid", "gelezen": "2026-12-19", "gewijzigd": "2026-11-12", "noot": "zorgverzekeringsinformatie.nl (18 jaar worden) gaf een foutmelding en is niet gebruikt"},
+  "B-ro-ho": {"url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/deadline-aanmelden-opleiding-hogeschool-of-universiteit", "titel": "Wanneer moet ik me aanmelden voor een opleiding aan een hogeschool of universiteit?", "uitgever": "Rijksoverheid", "gelezen": "2026-12-19", "gewijzigd": "2026-10-06", "noot": "op 19 december 2026 live gelezen; het oude adres onder /onderwerpen/ stuurt door naar dit adres"},
+  "B-ro-zvw": {"url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten", "titel": "Ben ik verplicht een zorgverzekering af te sluiten?", "uitgever": "Rijksoverheid", "gelezen": "2026-12-19", "gewijzigd": "2026-11-12", "noot": "op 19 december 2026 live gelezen. zorgverzekeringsinformatie.nl werkte die dag wel, maar is een commerciële site met links naar vergelijkers en zonder uitgever: niet gebruikt"},
   "B-ro-er": {"url": "https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/eigen-risico-zorgverzekering", "titel": "Wat is het eigen risico van mijn zorgverzekering?", "uitgever": "Rijksoverheid", "gelezen": "2026-12-19", "gewijzigd": "2026-11-17", "noot": "opgeslagen kopie van 18 december 2026"},
   "B-bd-18": {"url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-ben-18-geworden-heb-ik-recht-op-toeslagen", "titel": "Ik ben 18 geworden. Heb ik recht op toeslagen?", "uitgever": "Belastingdienst / Toeslagen", "gelezen": "2026-12-19", "gewijzigd": "2025-11-19", "noot": ""},
   "B-duo-vo": {"url": "https://duo.nl/18-jaar-worden/je-doet-voortgezet-onderwijs.jsp", "titel": "18 jaar worden: je doet voortgezet onderwijs", "uitgever": "DUO", "gelezen": "2026-12-19", "gewijzigd": "", "noot": "opgeslagen kopie van 26 oktober 2026; noemt het schooljaar 2026-2027. Vóór poort A opnieuw lezen"},
@@ -18,16 +18,22 @@
   "B-bd-terug": {"url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/kan-ik-belasting-terugvragen", "titel": "Kan ik belasting terugvragen?", "uitgever": "Belastingdienst", "gelezen": "2026-12-19", "gewijzigd": "2026-09-08", "noot": "opgeslagen kopie van 18 december 2026"},
   "B-bd-lhk": {"url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/loonheffingskorting-met-een-bijbaan", "titel": "Loonheffingskorting met een bijbaan", "uitgever": "Belastingdienst", "gelezen": "2026-12-19", "gewijzigd": "2026-03-17", "noot": ""},
   "B-ro-stem": {"url": "https://www.rijksoverheid.nl/onderwerpen/verkiezingen/vraag-en-antwoord/wie-mag-stemmen", "titel": "Wie mag stemmen bij verkiezingen?", "uitgever": "Rijksoverheid", "gelezen": "2026-12-19", "gewijzigd": "2026-11-02", "noot": ""},
-  "B-ro-ml": {"url": "https://www.rijksoverheid.nl/onderwerpen/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027", "titel": "Bedragen minimumloon 2027", "uitgever": "Rijksoverheid", "gelezen": "2026-12-18", "gewijzigd": "2026-11-11", "noot": "overgenomen uit docs/gereedschap-bronnen.md (gelezen op 18 december 2026); voor deze app niet opnieuw geopend"},
-  "B-bd-post": {"url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/digitale-post/content/digitale-post-van-de-belastingdienst", "titel": "Digitale post van de Belastingdienst", "uitgever": "Belastingdienst", "gelezen": "2026-12-18", "gewijzigd": "", "noot": "overgenomen uit docs/gereedschap-bronnen.md (gelezen op 18 december 2026); voor deze app niet opnieuw geopend"},
-  "B-kiesmbo": {"url": "https://www.kiesmbo.nl/interessetest/", "titel": "KiesMBO: interessetest", "uitgever": "KiesMBO", "gelezen": "2026-12-19", "gewijzigd": "", "noot": "alleen als link; de beheerder staat niet op de site"}
+  "B-ro-ml": {"url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027", "titel": "Bedragen minimumloon 2027", "uitgever": "Rijksoverheid", "gelezen": "2026-12-19", "gewijzigd": "2026-11-11", "noot": "op 19 december 2026 live gelezen; het oude adres onder /onderwerpen/ stuurt door naar dit adres"},
+  "B-bd-post": {"url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/digitale-post/content/digitale-post-van-de-belastingdienst", "titel": "Digitale post van de Belastingdienst: hoe werkt het?", "uitgever": "Belastingdienst", "gelezen": "2026-12-19", "gewijzigd": "", "noot": "op 19 december 2026 live gelezen"},
+  "B-kiesmbo": {"url": "https://www.kiesmbo.nl/interessetest/", "titel": "KiesMBO: interessetest", "uitgever": "KiesMBO", "gelezen": "2026-12-19", "gewijzigd": "", "noot": "alleen als link; de beheerder staat niet op de site. De pagina zegt niet dat de test gratis is, dus de app zegt dat ook niet"},
+  "B-sk-fixus": {"url": "https://www.studiekeuze123.nl/studiekeuzegids/numerus-fixus-opleidingen", "titel": "Welke opleidingen hebben een numerus fixus?", "uitgever": "Studiekeuze123", "gelezen": "2026-12-19", "gewijzigd": "2026-12-06", "noot": "met een overzicht van fixusopleidingen voor 2027-2028"},
+  "B-sk-selectie": {"url": "https://www.studiekeuze123.nl/studiekeuzegids/selectie-opleiding", "titel": "Selectie bij opleidingen: welke vormen zijn er?", "uitgever": "Studiekeuze123", "gelezen": "2026-12-19", "gewijzigd": "2026-12-11", "noot": ""},
+  "B-ro-vmbo": {"url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/voortgezet-onderwijs/hoe-zit-het-vmbo-in-elkaar", "titel": "Hoe zit het vmbo in elkaar?", "uitgever": "Rijksoverheid", "gelezen": "2026-12-19", "gewijzigd": "2026-08-03", "noot": "geen landelijke aanmelddatum voor de havo gevonden; die vraag gaat in de app naar de school"},
+  "B-ro-diploma": {"url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/met-welke-diploma-s-kan-ik-naar-de-universiteit-of-hogeschool", "titel": "Met welke diploma's kan ik naar de universiteit of hogeschool?", "uitgever": "Rijksoverheid", "gelezen": "2026-12-19", "gewijzigd": "2026-10-06", "noot": ""}
  },
  "feiten": {
   "digid-14": {"tekst": "Vanaf 14 jaar vraag je zelf een DigiD aan.", "bron": ["B-digid"], "citaat": "Is uw kind 14 jaar of ouder? Dan moet uw kind zelf een DigiD aanvragen en gebruiken.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
   "digid-brief": {"tekst": "De brief met je activeringscode komt binnen 5 werkdagen op het adres waar je ingeschreven staat.", "bron": ["B-digid", "B-ro-mbo"], "citaat": "DigiD stuurt deze brief binnen 5 werkdagen naar het adres waarop u ingeschreven staat in uw gemeente.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
   "digid-mbo": {"tekst": "Om je aan te melden voor het mbo heb je DigiD nodig.", "bron": ["B-ro-mbo"], "citaat": "Om je aan te melden voor een mbo-opleiding heb je DigiD nodig als online inlogmiddel.", "periode": "stand 2026-12-18", "geldig_tot": "2027-06-30"},
   "digid-duo": {"tekst": "Bij Mijn DUO log je in met DigiD.", "bron": ["B-duo-ho"], "citaat": "Om in te loggen heb je een DigiD nodig.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
-  "post": {"tekst": "In MijnOverheid lees je post van de overheid in de Berichtenbox. Je logt in met DigiD en je kunt een e-mailmelding aanzetten.", "bron": ["B-bd-post"], "citaat": "E-mailmelding aanzetten in MijnOverheid; post lezen in de Berichtenbox of de Berichtenbox-app; DigiD nodig om in te loggen (samenvatting in docs/gereedschap-bronnen.md)", "periode": "stand 2026-12-18", "geldig_tot": "2027-06-30"},
+  "post": {"tekst": "Kies je voor digitale post van de Belastingdienst, dan krijg je die in de Berichtenbox van MijnOverheid. Je logt in met DigiD.", "bron": ["B-bd-post"], "citaat": "U ontvangt onze berichten dan in de Berichtenbox van MijnOverheid in plaats van op papier. [...] U hebt DigiD nodig om in te loggen.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "post-mail": {"tekst": "Zet in MijnOverheid de e-mailmelding aan, onder Instellingen. Open ook zelf regelmatig de Berichtenbox.", "bron": ["B-bd-post"], "citaat": "Open regelmatig de Berichtenbox van MijnOverheid of de Berichtenbox-app. Schakel in MijnOverheid uw e-mailnotificatie in, onder het menu 'Instellingen'.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "post-papier": {"tekst": "Doe je niets, dan blijft de post van de Belastingdienst op papier komen.", "bron": ["B-bd-post"], "citaat": "Doet u niets? Dan blijft u onze post op papier ontvangen.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
   "zvw-voor18": {"tekst": "Regel je zorgverzekering vóór je 18e verjaardag. Daarna kun je zorgtoeslag aanvragen.", "bron": ["B-bd-18"], "citaat": "Regel vóór je 18e verjaardag je zorgverzekering. Daarna kun je je zorgtoeslag aanvragen.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
   "zvw-premie": {"tekst": "Je betaalt premie vanaf de eerste maand nadat je 18 bent geworden. Vanaf dan geldt ook het eigen risico.", "bron": ["B-ro-zvw"], "citaat": "U betaalt premie vanaf de 1e maand nadat uw kind 18 jaar is geworden. Ook geldt vanaf dat moment het eigen risico en kan uw kind zorgtoeslag aanvragen.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
   "er-18": {"tekst": "Vanaf 18 jaar betaal je eigen risico als je zorg uit het basispakket gebruikt.", "bron": ["B-ro-er"], "citaat": "U betaalt een eigen risico als u 18 jaar of ouder bent en gebruikmaakt van zorg uit het basispakket.", "periode": "stand 2026-12-18", "geldig_tot": "2027-06-30"},
@@ -45,7 +51,15 @@
   "sfho-ab": {"tekst": "DUO raadt aan om de aanvullende beurs aan te vragen. Dat hoef je maar 1 keer te doen.", "bron": ["B-duo-ho"], "citaat": "We raden je aan om de aanvullende beurs altijd aan te vragen. Dit hoef je maar 1 keer te doen.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
   "ho-1mei": {"tekst": "Voor een bachelor of associate degree meld je je uiterlijk op 1 mei aan via Studielink.", "bron": ["B-ro-ho"], "citaat": "meldt u zich uiterlijk op 1 mei aan [...] Dit doet u op Studielink.nl.", "periode": "aanmelden in 2027 voor studiejaar 2027-2028", "geldig_tot": "2027-08-31"},
   "ho-skc": {"tekst": "Meld je je op tijd aan, dan heb je recht op een studiekeuzecheck. Na 1 mei nemen sommige opleidingen je nog aan, maar dan zonder dat recht.", "bron": ["B-ro-ho"], "citaat": "U heeft dan recht op een studiekeuzecheck. [...] U heeft in dit geval geen recht meer op een studiekeuzecheck.", "periode": "aanmelden in 2027 voor studiejaar 2027-2028", "geldig_tot": "2027-08-31"},
-  "ho-fixus": {"tekst": "Voor een opleiding met een numerus fixus geldt een andere datum: tot en met 15 januari.", "bron": ["B-ro-ho"], "citaat": "Dan geldt een andere aanmelddeadline: tot en met 15 januari.", "periode": "aanmelden in 2027 voor studiejaar 2027-2028", "geldig_tot": "2027-08-31"},
+  "ho-fixus": {"tekst": "Voor een opleiding met een numerus fixus geldt een andere datum: tot en met 15 januari.", "bron": ["B-ro-ho"], "citaat": "Wilt u zich aanmelden voor een fixusopleiding (opleiding met een beperkt aantal plaatsen)? Dan geldt een andere aanmelddeadline: tot en met 15 januari.", "periode": "aanmelden in 2027 voor studiejaar 2027-2028", "geldig_tot": "2027-08-31"},
+  "sk-fixus": {"tekst": "Op Studiekeuze123 staat een overzicht van alle opleidingen met een numerus fixus. Daar check je of jouw opleiding erbij staat.", "bron": ["B-sk-fixus"], "citaat": "Wil je weten of je opleiding een numerus fixus heeft? Via het overzicht van numerus fixusopleidingen kun je checken welke opleidingen een numerus fixus hebben.", "periode": "studiejaar 2027-2028", "geldig_tot": "2027-06-30"},
+  "sk-selectie": {"tekst": "Een numerus fixus is een vorm van selectie. Er zijn ook opleidingen met aanvullende eisen, en kleinschalige en intensieve opleidingen.", "bron": ["B-sk-selectie"], "citaat": "Er zijn verschillende vormen van selectie: opleidingen met numerus fixus; opleidingen met aanvullende eisen; kleinschalige en intensieve opleidingen.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "sk-eisen": {"tekst": "Of er aanvullende eisen zijn, check je op de site van de hogeschool of universiteit.", "bron": ["B-sk-selectie"], "citaat": "Wil je weten of er aanvullende eisen zijn voor jouw opleiding? Check het op de website van de hogeschool of universiteit.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "vmbo-havo": {"tekst": "Na het vmbo kun je doorstromen naar de havo. Dan moet je geslaagd zijn met een extra vak naast de vakken van je eindexamen.", "bron": ["B-ro-vmbo"], "citaat": "Leerlingen kunnen ervoor kiezen om na het vmbo door te stromen naar de havo. Vmbo-leerlingen moeten hiervoor geslaagd zijn voor het eindexamen met een extra vak naast de vakken die gezamenlijk het eindexamen vormen.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "vmbo-havo-eisen": {"tekst": "Heb je geen extra vak gedaan? Dan moet je voldoen aan de toelatingseisen van de school.", "bron": ["B-ro-vmbo"], "citaat": "Is er geen extra vak naast de vakken van het eindexamen gedaan? Dan moet bij doorstroom worden voldaan aan de eisen van toelating van de school.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "hbo-mbo4": {"tekst": "Met een mbo 4-diploma kun je een opleiding aan een hogeschool gaan volgen.", "bron": ["B-ro-diploma"], "citaat": "Met een havodiploma, een vwo-diploma of een mbo 4-diploma kunt u een opleiding gaan volgen aan een hogeschool.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "wo-toelating": {"tekst": "Voor de universiteit heb je een vwo-diploma nodig, of een propedeuse van een hbo-opleiding.", "bron": ["B-ro-diploma"], "citaat": "Voor toelating tot een universiteit heeft u een vwo-diploma of een propedeuse (eerste jaar) van een hbo-opleiding nodig.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
+  "hbo-eisen": {"tekst": "Sommige opleidingen hebben naast het diploma nog extra toelatingseisen. De hogeschool geeft daar informatie over.", "bron": ["B-ro-diploma"], "citaat": "Sommige opleidingen hebben naast diploma-eisen nog extra toelatingseisen. [...] De hogeschool of universiteit geeft informatie over de vooropleidingseisen.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
   "mbo-1april": {"tekst": "Voor het mbo meld je je uiterlijk 1 april aan via de website van de school.", "bron": ["B-ro-mbo"], "citaat": "Meld je uiterlijk 1 april aan via de website van de mbo-school waar je je opleiding wilt doen.", "periode": "aanmelden in 2027 voor schooljaar 2027-2028", "geldig_tot": "2027-08-31"},
   "mbo-toelating": {"tekst": "Meld je je vóór 1 april aan, voldoe je aan de eisen en doe je mee aan de intake, dan mag je de opleiding volgen. Na 1 april kan de school je weigeren.", "bron": ["B-ro-mbo"], "citaat": "Je mag een mbo-opleiding volgen als je: [...] jezelf uiterlijk 1 april bij de opleiding hebt aangemeld [...] deelneemt aan (verplichte) intakegesprekken. [...] De opleiding kan je weigeren.", "periode": "aanmelden in 2027 voor schooljaar 2027-2028", "geldig_tot": "2027-08-31"},
   "mbo-advies": {"tekst": "Meld je je vóór 1 april aan, dan heb je recht op een studiekeuzeadvies. Dat advies is niet bindend.", "bron": ["B-ro-mbo"], "citaat": "Heb je je voor 1 april ingeschreven? Dan heb je recht op een studiekeuzeadvies. Het advies is niet bindend.", "periode": "aanmelden in 2027 voor schooljaar 2027-2028", "geldig_tot": "2027-08-31"},
@@ -53,7 +67,7 @@
   "aangifte-1maart": {"tekst": "Met een bijbaan kun je vaak belasting terugkrijgen. Je doet vanaf 1 maart aangifte bij de Belastingdienst.", "bron": ["B-ro-18"], "citaat": "Heb je een bijbaan? Dan kun je vaak belasting terugkrijgen. Doe vanaf 1 maart aangifte bij de Belastingdienst.", "periode": "stand 2026-12-18", "geldig_tot": "2027-06-30"},
   "aangifte-5jaar": {"tekst": "Je kunt tot 5 jaar na afloop van een jaar aangifte doen en zo belasting terugvragen.", "bron": ["B-bd-terug"], "citaat": "Je kunt tot 5 jaar na afloop van een jaar aangifte doen en zo belasting terugvragen.", "periode": "stand 2026-12-18", "geldig_tot": "2027-06-30"},
   "lhk": {"tekst": "Werk je bij meer dan 1 werkgever tegelijk, vraag dan bij 1 werkgever loonheffingskorting aan. Doe je het bij allemaal, dan moet je waarschijnlijk achteraf belasting betalen.", "bron": ["B-bd-lhk"], "citaat": "Werk je tegelijkertijd bij meer dan 1 werkgever? Vraag dan bij 1 werkgever de loonheffingskorting aan. Als je bij iedere werkgever loonheffingskorting aanvraagt, krijg je te veel korting op je belasting. Je moet dan waarschijnlijk achteraf belasting aan ons betalen.", "periode": "stand 2026-12-19", "geldig_tot": "2027-06-30"},
-  "ml-2027": {"tekst": "Het minimumloon per uur is vanaf 1 januari 2027 7,65 euro bruto als je 17 bent en 9,56 euro bruto als je 18 bent.", "bron": ["B-ro-ml"], "citaat": "Minimumloon per uur vanaf 1 januari 2027: [...] 18 € 9,56; 17 € 7,65 (bruto) (tabel in docs/gereedschap-bronnen.md)", "periode": "vanaf 2027-01-01", "geldig_tot": "2027-06-30"},
+  "ml-2027": {"tekst": "Het minimumloon per uur is vanaf 1 januari 2027 7,65 euro bruto als je 17 bent en 9,56 euro bruto als je 18 bent.", "bron": ["B-ro-ml"], "citaat": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027) [...] 18 jaar € 9,56 [...] 17 jaar € 7,65", "periode": "vanaf 2027-01-01", "geldig_tot": "2027-06-30"},
   "stem-1703": {"tekst": "Ben je op 17 maart 2027 18 jaar of ouder, dan mag je stemmen voor de Provinciale Staten als je de Nederlandse nationaliteit hebt.", "bron": ["B-ro-stem"], "citaat": "U bent 18 jaar of ouder op 17 maart 2027. U bent dus geboren vóór 18 maart 2009. [...] U heeft de Nederlandse nationaliteit.", "periode": "verkiezingen 17 maart 2027", "geldig_tot": "2027-03-17"},
   "stem-pas": {"tekst": "Je stempas komt uiterlijk 3 maart 2027 thuis.", "bron": ["B-ro-stem"], "citaat": "U krijgt dan uiterlijk 3 maart 2027 een stempas thuis bezorgd.", "periode": "verkiezingen 17 maart 2027", "geldig_tot": "2027-03-17"},
   "stem-18": {"tekst": "Vanaf 18 jaar mag je stemmen bij verkiezingen.", "bron": ["B-ro-18"], "citaat": "Vanaf 18 jaar mag je stemmen bij verkiezingen.", "periode": "stand 2026-12-18", "geldig_tot": "2027-06-30"},
@@ -84,12 +98,12 @@
    "id": "mijnoverheid",
    "titel": "MijnOverheid aanzetten",
    "icoon": "post",
-   "kort": "Lees post van de overheid in de Berichtenbox. [f:post]",
-   "wat": "Log in op MijnOverheid met DigiD en zet de e-mailmelding aan. [f:post]",
-   "waarom": "Zo mis je geen brief van bijvoorbeeld de Belastingdienst. [advies]",
+   "kort": "Kies je voor digitale post van de Belastingdienst, dan krijg je die in de Berichtenbox van MijnOverheid. [f:post]",
+   "wat": "Log in op MijnOverheid met DigiD. [f:post] Zet de e-mailmelding aan, onder Instellingen. [f:post-mail]",
+   "waarom": "Doe je niets, dan blijft de post van de Belastingdienst op papier komen. [f:post-papier] Met de e-mailmelding mis je minder snel een brief in de Berichtenbox. [advies]",
    "hoe": [
     "Ga zelf naar mijn.overheid.nl en log in met DigiD. [f:post]",
-    "Zet de e-mailmelding aan. Dan krijg je een mail als er post is. [f:post]",
+    "Zet de e-mailmelding aan, onder Instellingen. Open ook zelf regelmatig de Berichtenbox. [f:post-mail]",
     "Snap je een brief niet? Kijk bij Brieven in deze app. [advies]"
    ],
    "geld": "",
@@ -132,7 +146,7 @@
    "wanneer": {"soort": "rond18", "start": 0, "eind": 1, "label": "In de maand dat je 18 wordt, als je zorgverzekering geregeld is."},
    "voor": [{}],
    "link": {"tekst": "Belastingdienst: toeslagen vanaf 18", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-ben-18-geworden-heb-ik-recht-op-toeslagen"},
-   "gevoelig": false, "brief": "", "les": "toeslag-terugbetalen"
+   "gevoelig": false, "brief": "toeslagen-voorschot-terugvordering", "les": "toeslag-terugbetalen"
   },
   {
    "id": "eigen-risico",
@@ -150,7 +164,7 @@
    "wanneer": {"soort": "rond18", "start": 0, "eind": null, "label": "Vanaf de maand dat je 18 wordt."},
    "voor": [{}],
    "link": {"tekst": "Rijksoverheid: eigen risico", "url": "https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/eigen-risico-zorgverzekering"},
-   "gevoelig": false, "brief": "", "les": "verzekerd"
+   "gevoelig": false, "brief": "eigen-risico-rekening", "les": "verzekerd"
   },
   {
    "id": "huurtoeslag",
@@ -161,13 +175,13 @@
    "waarom": "Soms kun je ook huurtoeslag krijgen als je op kamers woont. [f:ht]",
    "hoe": [
     "Ga zelf naar de site van de Belastingdienst en zoek de proefberekening. [advies]",
-    "Twijfel je? Vraag gratis hulp, bijvoorbeeld bij je gemeente. [advies]"
+    "Twijfel je? Vraag hulp, bijvoorbeeld bij je gemeente. [advies]"
    ],
    "geld": "",
    "wanneer": {"soort": "rond18", "start": 0, "eind": null, "label": "Vanaf je 18e, zodra je zelf huurt."},
    "voor": [{"wonen": ["kamers"]}],
    "link": {"tekst": "Belastingdienst: toeslagen vanaf 18", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-ben-18-geworden-heb-ik-recht-op-toeslagen"},
-   "gevoelig": false, "brief": "", "les": "op-kamers"
+   "gevoelig": false, "brief": "huurtoeslag-geen-recht-kamer", "les": "op-kamers"
   },
   {
    "id": "tegemoetkoming",
@@ -220,7 +234,7 @@
    "wanneer": {"soort": "kwartaal18", "voor_weken": 8, "eind": "31-07", "label": "Rond je 18e, vóór 31 juli."},
    "voor": [{"school": ["mbo"], "leerweg": ["bol", "weetniet"]}, {"daarna": ["mbo"]}],
    "link": {"tekst": "DUO: je doet mbo", "url": "https://www.duo.nl/18-jaar-worden/je-doet-mbo.jsp"},
-   "gevoelig": false, "brief": "", "les": "studiefinanciering-mbo"
+   "gevoelig": false, "brief": "duo-studiefinanciering", "les": "studiefinanciering-mbo"
   },
   {
    "id": "stufi-ho",
@@ -238,24 +252,45 @@
    "wanneer": {"soort": "start_studie", "voor_weken": 8, "label": "Minstens 8 weken voordat je begint."},
    "voor": [{"daarna": ["hbo", "wo"]}],
    "link": {"tekst": "DUO: je doet hbo of universiteit", "url": "https://www.duo.nl/18-jaar-worden/je-doet-hbo-of-universiteit.jsp"},
-   "gevoelig": false, "brief": "", "les": "studiefinanciering"
+   "gevoelig": false, "brief": "duo-studiefinanciering", "les": "studiefinanciering"
+  },
+  {
+   "id": "fixus-check",
+   "titel": "Check of je studie een numerus fixus heeft",
+   "icoon": "kompas",
+   "kort": "Voor een opleiding met een numerus fixus geldt een vroege datum: tot en met 15 januari. [f:ho-fixus]",
+   "wat": "Kijk in het overzicht op Studiekeuze123 of jouw opleiding een numerus fixus heeft. [f:sk-fixus]",
+   "waarom": "Een numerus fixus is een vorm van selectie. Er zijn ook opleidingen met aanvullende eisen, en kleinschalige en intensieve opleidingen. [f:sk-selectie] Voor een opleiding met een numerus fixus geldt niet 1 mei, maar 15 januari. [f:ho-fixus]",
+   "hoe": [
+    "Zoek je opleiding op in het overzicht van Studiekeuze123. [f:sk-fixus]",
+    "Of er aanvullende eisen zijn, check je op de site van de hogeschool of universiteit. [f:sk-eisen]",
+    "Weet je het? Vul het hieronder in, of bij je antwoorden. Dan klopt je lijst. [advies]"
+   ],
+   "geld": "",
+   "wanneer": {"soort": "nu", "tot": {"maand": 1, "dag": 15}, "label": "Nu, dan weet je op tijd of 15 januari voor jou geldt."},
+   "voor": [{"daarna": ["hbo", "wo"], "fixus": ["weetniet", ""]}],
+   "link": {"tekst": "Studiekeuze123: welke opleidingen hebben een numerus fixus?", "url": "https://www.studiekeuze123.nl/studiekeuzegids/numerus-fixus-opleidingen"},
+   "vraag": {"veld": "fixus", "tekst": "Heeft jouw studie een numerus fixus of selectie?", "opties": [["ja", "Ja"], ["nee", "Nee"]]},
+   "gevoelig": false, "brief": "", "les": "", "kiezen": true
   },
   {
    "id": "fixus",
    "voorbij": "Is 15 januari voorbij? Kijk op de site van de opleiding wat nog kan. [advies]",
-   "titel": "Numerus fixus? Aanmelden tot en met 15 januari",
+   "titel": "Numerus fixus: aanmelden tot en met 15 januari",
    "icoon": "kalender",
-   "kort": "Voor een opleiding met een beperkt aantal plekken geldt een vroege datum. [f:ho-fixus]",
-   "wat": "Wil je een opleiding met een numerus fixus? Meld je dan aan via Studielink, tot en met 15 januari. [f:ho-fixus]",
-   "waarom": "Voor zo'n opleiding geldt niet 1 mei, maar 15 januari. [f:ho-fixus]",
+   "kort": "Voor een opleiding met een numerus fixus geldt een vroege datum: tot en met 15 januari. [f:ho-fixus]",
+   "wat": "Meld je via Studielink aan, tot en met 15 januari. [f:ho-fixus]",
+   "waarom": "Voor een opleiding met een numerus fixus geldt niet 1 mei, maar 15 januari. [f:ho-fixus] Heeft je opleiding een andere vorm van selectie, zoals aanvullende eisen? Kijk dan op de site van de opleiding welke datum geldt. [advies]",
    "hoe": [
-    "Kijk op de site van de opleiding of er een numerus fixus is. [advies]",
-    "Meld je aan via Studielink, tot en met 15 januari. [f:ho-fixus]"
+    "Check in het overzicht op Studiekeuze123 of je opleiding een numerus fixus heeft. [f:sk-fixus]",
+    "Meld je aan via Studielink, tot en met 15 januari. [f:ho-fixus]",
+    "Lees op de site van de opleiding hoe de selectie gaat. [advies]"
    ],
    "geld": "",
    "wanneer": {"soort": "vast", "maand": 1, "dag": 15, "start_maanden": 3, "jaar": "examen", "label": "Tot en met 15 januari."},
-   "voor": [{"daarna": ["hbo", "wo"]}],
-   "link": {"tekst": "Rijksoverheid: deadlines aanmelden", "url": "https://www.rijksoverheid.nl/onderwerpen/hoger-onderwijs/vraag-en-antwoord/deadline-aanmelden-opleiding-hogeschool-of-universiteit"},
+   "voor": [{"daarna": ["hbo", "wo"], "fixus": ["ja"]}],
+   "link": {"tekst": "Rijksoverheid: deadlines aanmelden", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/deadline-aanmelden-opleiding-hogeschool-of-universiteit"},
+   "link2": {"tekst": "Studiekeuze123: overzicht fixusopleidingen", "url": "https://www.studiekeuze123.nl/studiekeuzegids/numerus-fixus-opleidingen"},
    "gevoelig": false, "brief": "", "les": "", "kiezen": true
   },
   {
@@ -274,7 +309,7 @@
    "geld": "",
    "wanneer": {"soort": "vast", "maand": 5, "dag": 1, "start_maanden": 4, "jaar": "examen", "label": "Uiterlijk 1 mei."},
    "voor": [{"daarna": ["hbo", "wo"]}, {"school": ["havo", "vwo"], "daarna": ["weetniet", ""]}],
-   "link": {"tekst": "Rijksoverheid: deadlines aanmelden", "url": "https://www.rijksoverheid.nl/onderwerpen/hoger-onderwijs/vraag-en-antwoord/deadline-aanmelden-opleiding-hogeschool-of-universiteit"},
+   "link": {"tekst": "Rijksoverheid: deadlines aanmelden", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/deadline-aanmelden-opleiding-hogeschool-of-universiteit"},
    "gevoelig": false, "brief": "", "les": "", "kiezen": true
   },
   {
@@ -298,7 +333,7 @@
   },
   {
    "id": "kiezen",
-   "titel": "Twijfel je? Doe een gratis keuzetest",
+   "titel": "Twijfel je? Doe een keuzetest",
    "icoon": "kompas",
    "kort": "Weet je nog niet wat je na school gaat doen? Begin met een test. [advies]",
    "wat": "Doe de interessetest van KiesMBO of de test van Studiekeuze123. [advies]",
@@ -313,6 +348,42 @@
    "voor": [{"daarna": ["weetniet"]}],
    "link": {"tekst": "KiesMBO: interessetest", "url": "https://www.kiesmbo.nl/interessetest/"},
    "link2": {"tekst": "Studiekeuze123", "url": "https://www.studiekeuze123.nl/"},
+   "gevoelig": false, "brief": "", "les": "", "kiezen": true
+  },
+  {
+   "id": "doorstromen-havo",
+   "titel": "Van vmbo naar havo",
+   "icoon": "kompas",
+   "kort": "Na het vmbo kun je doorstromen naar de havo, als je slaagt met een extra vak. [f:vmbo-havo]",
+   "wat": "Check met je mentor of decaan of je het extra vak hebt dat je nodig hebt. [advies] Vraag de havo-school hoe en tot wanneer je je aanmeldt. [advies]",
+   "waarom": "Na het vmbo kun je doorstromen naar de havo. Dan moet je geslaagd zijn met een extra vak naast de vakken van je eindexamen. [f:vmbo-havo] Heb je geen extra vak gedaan? Dan moet je voldoen aan de toelatingseisen van de school. [f:vmbo-havo-eisen]",
+   "hoe": [
+    "Vraag je mentor of decaan welk extra vak je doet en of dat genoeg is. [advies]",
+    "Kijk op de site van de havo-school hoe en tot wanneer je je aanmeldt. [advies]",
+    "Twijfel je tussen havo en mbo? Voor het mbo meld je je uiterlijk 1 april aan via de website van de school. [f:mbo-1april]"
+   ],
+   "geld": "",
+   "wanneer": {"soort": "nu", "label": "Nu, ruim vóór je examen. De havo-school zegt tot wanneer je je kunt aanmelden."},
+   "voor": [{"school": ["vmbo"], "daarna": ["havo"]}],
+   "link": {"tekst": "Rijksoverheid: hoe zit het vmbo in elkaar?", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/voortgezet-onderwijs/hoe-zit-het-vmbo-in-elkaar"},
+   "gevoelig": false, "brief": "", "les": "", "kiezen": true
+  },
+  {
+   "id": "doorstromen-hbo",
+   "titel": "Van mbo naar hbo",
+   "icoon": "kompas",
+   "kort": "Met een mbo 4-diploma kun je een opleiding aan een hogeschool gaan volgen. [f:hbo-mbo4]",
+   "wat": "Check of je opleiding extra eisen heeft. [f:hbo-eisen] Meld je uiterlijk 1 mei aan via Studielink. [f:ho-1mei]",
+   "waarom": "Met een mbo 4-diploma kun je een opleiding aan een hogeschool gaan volgen. [f:hbo-mbo4] Sommige opleidingen hebben naast het diploma nog extra toelatingseisen. De hogeschool geeft daar informatie over. [f:hbo-eisen] Voor de universiteit heb je een vwo-diploma nodig, of een propedeuse van een hbo-opleiding. [f:wo-toelating]",
+   "hoe": [
+    "Zit je nog niet op niveau 4? Vraag je studieloopbaanbegeleider wat jouw route naar het hbo is. [advies]",
+    "Kijk op de site van de hogeschool welke eisen er gelden voor jouw opleiding. [f:hbo-eisen]",
+    "Meld je uiterlijk 1 mei aan via Studielink. [f:ho-1mei]"
+   ],
+   "geld": "",
+   "wanneer": {"soort": "nu", "label": "Nu, zodat je op tijd weet wat je nodig hebt."},
+   "voor": [{"school": ["mbo"], "daarna": ["hbo", "wo"]}],
+   "link": {"tekst": "Rijksoverheid: met welke diploma's naar hbo of universiteit?", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/met-welke-diploma-s-kan-ik-naar-de-universiteit-of-hogeschool"},
    "gevoelig": false, "brief": "", "les": "", "kiezen": true
   },
   {
@@ -331,7 +402,7 @@
    "wanneer": {"soort": "jaarlijks", "maand": 3, "dag": 1, "label": "Vanaf 1 maart."},
    "voor": [{"bijbaan": ["ja"]}],
    "link": {"tekst": "Belastingdienst: belasting terugvragen", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/kan-ik-belasting-terugvragen"},
-   "gevoelig": false, "brief": "", "les": "belasting-terug"
+   "gevoelig": false, "brief": "belastingdienst-aangifte", "les": "belasting-terug"
   },
   {
    "id": "loonheffingskorting",
@@ -353,6 +424,7 @@
   {
    "id": "minimumloon",
    "titel": "Check je loon als je 18 wordt",
+   "titel_al18": "Check of je het minimumloon voor 18 jaar krijgt",
    "icoon": "werk",
    "kort": "Op je 18e gaat je minimumloon omhoog. [f:ml-2027]",
    "wat": "Kijk op je loonstrook of je loon omhoog gaat als je 18 wordt. [advies]",
@@ -364,7 +436,7 @@
    "geld": "",
    "wanneer": {"soort": "rond18", "start": 0, "eind": 2, "label": "Bij je eerste loon na je 18e verjaardag."},
    "voor": [{"bijbaan": ["ja"]}],
-   "link": {"tekst": "Rijksoverheid: bedragen minimumloon 2027", "url": "https://www.rijksoverheid.nl/onderwerpen/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027"},
+   "link": {"tekst": "Rijksoverheid: bedragen minimumloon 2027", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027"},
    "gevoelig": false, "brief": "", "les": "eerste-bijbaan"
   },
   {
@@ -418,7 +490,7 @@
    "wanneer": {"soort": "moment", "label": "Als je stopt met je opleiding of klaar bent."},
    "voor": [{"school": ["mbo"], "leerweg": ["bol", "weetniet"]}, {"daarna": ["mbo", "hbo", "wo"]}],
    "link": {"tekst": "DUO: studentenreisproduct stopzetten", "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp"},
-   "gevoelig": false, "brief": "", "les": "studiefinanciering-mbo"
+   "gevoelig": false, "brief": "studentenreisproduct", "les": "studiefinanciering-mbo"
   }
  ]
 }

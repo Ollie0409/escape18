@@ -25,7 +25,7 @@ async function vulIn(page, p, { nu = false } = {}) {
   await page.check(`input[name=school][value=${p.school}]`);
   if (p.leerjaar) await page.selectOption('#pf-leerjaar', p.leerjaar);
   if (p.leerweg) await page.check(`input[name=leerweg][value=${p.leerweg}]`);
-  for (const k of ['daarna', 'bijbaan', 'wonen']) if (p[k]) await page.check(`input[name=${k}][value=${p[k]}]`);
+  for (const k of ['daarna', 'fixus', 'bijbaan', 'wonen']) if (p[k]) await page.check(`input[name=${k}][value=${p[k]}]`);
   if (p.gemeente) await page.selectOption('#pf-gemeente', p.gemeente);
   await page.click(nu ? '#pf-nu' : '#pf-bewaar');
   await expect(page.locator('#mijn')).toBeVisible();
@@ -42,7 +42,7 @@ async function axe(page, label) {
 test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(NU); });
 
 test.describe('start en tijdlijn', () => {
-  test('@cross havo 5: twee verplichte vragen geven een lijst; 15 januari staat bovenaan; alleen toegestane velden op het toestel', async ({ page }) => {
+  test('@cross havo 5: twee verplichte vragen geven een lijst; fixus pas na een antwoord; alleen toegestane velden op het toestel', async ({ page }) => {
     await page.goto(APP());
     await expect(page.locator('h1')).toContainText('Alles wat je rond je 18e moet regelen');
     await expect(page.locator('body')).toContainText('Wij zijn geen overheid');
@@ -52,6 +52,21 @@ test.describe('start en tijdlijn', () => {
     await expect(page.locator('#pf-fout')).toContainText('vraag 1');
     await expect(page.locator('#pf-maand')).toBeFocused();
     await vulIn(page, PERSONAS.havo5);
+    // fixus niet ingevuld: geen deadline 15 januari bovenaan, wel een taak om het te checken (met link naar Studiekeuze123)
+    await expect(page.locator('#t-fixus')).toHaveCount(0);
+    await expect(page.locator('.vandaag ol li').first()).toContainText('zorgverzekering');
+    await expect(page.locator('.deadline')).toContainText('1 maart 2027');
+    await expect(page.locator('.vandaag')).toContainText('Check of je studie een numerus fixus heeft');
+    await page.locator('#t-fixus-check summary').click();
+    await expect(page.locator('#t-fixus-check details p')).toContainText('numerus fixus of selectie');
+    await page.goto(APP() + 'taak/fixus-check/');
+    await expect(page.locator('a.knop.groen').first()).toHaveAttribute('href', /^https:\/\/www\.studiekeuze123\.nl\//);
+    await page.goto(APP());
+    // in de taak aangeven: Ja geeft de fixustaak met 15 januari bovenaan
+    await page.locator('#t-fixus-check [data-vraag=fixus][data-waarde=ja]').click();
+    await expect(page.locator('#toast')).toContainText('Je lijst is aangepast');
+    await expect(page.locator('#mijn-kop')).toBeFocused();
+    await expect(page.locator('#t-fixus-check')).toHaveCount(0);
     await expect(page.locator('.vandaag ol li').first()).toContainText('15 januari');
     await expect(page.locator('.deadline')).toContainText('15 januari 2027');
     await expect(page.locator('#t-fixus .wanneer')).toContainText('Uiterlijk 15 januari 2027');
@@ -62,12 +77,14 @@ test.describe('start en tijdlijn', () => {
     await expect(page.locator('#t-aangifte')).toHaveCount(0); // geen bijbaan
     await page.locator('#t-fixus summary').click();
     await expect(page.locator('#t-fixus details p')).toContainText('na school naar hbo');
+    await expect(page.locator('#t-fixus details p')).toContainText('numerus fixus of selectie heeft');
     const s = await opgeslagen(page);
     expect(s.sessie).toBeNull();
     const d = JSON.parse(s.lokaal);
     expect(Object.keys(d).sort()).toEqual(['brieven', 'instellingen', 'profiel', 'taken', 'versie']);
-    expect(Object.keys(d.profiel).sort()).toEqual(['bijbaan', 'daarna', 'geboren', 'gemeente', 'leerjaar', 'leerweg', 'school', 'wonen']);
+    expect(Object.keys(d.profiel).sort()).toEqual(['bijbaan', 'daarna', 'fixus', 'geboren', 'gemeente', 'leerjaar', 'leerweg', 'school', 'wonen']);
     expect(d.profiel.geboren).toBe('2009-03'); // maand en jaar, geen dag
+    expect(d.profiel.fixus).toBe('ja');
     expect(JSON.stringify(d)).not.toMatch(/naam|bsn|digid|iban|@/i);
   });
 
@@ -84,6 +101,52 @@ test.describe('start en tijdlijn', () => {
     await expect(page.locator('[data-id=digid]')).toBeChecked();
     await page.locator('[data-id=digid]').uncheck();
     await expect(page.locator('.voortgang .groot')).toHaveText(`0 van ${totaal} geregeld`);
+  });
+
+  test('@cross startvragen: fixusvraag alleen bij hbo of universiteit; Nee geeft geen fixustaken; havo alleen na vmbo', async ({ page }) => {
+    await page.goto(APP() + 'start/');
+    await expect(page.locator('#pf-fixus-vak')).toBeHidden();
+    await page.check('input[name=school][value=vmbo]');
+    await expect(page.locator('input[name=daarna][value=havo]')).toBeVisible();
+    await expect(page.locator('input[name=daarna][value=hbo]')).toBeHidden();
+    await page.check('input[name=school][value=havo]');
+    await expect(page.locator('input[name=daarna][value=havo]')).toBeHidden();
+    await page.check('input[name=daarna][value=wo]');
+    await expect(page.locator('#pf-fixus-vak')).toBeVisible();
+    await page.check('input[name=daarna][value=werk]');
+    await expect(page.locator('#pf-fixus-vak')).toBeHidden();
+    await vulIn(page, { ...PERSONAS.havo5, daarna: 'wo', fixus: 'nee' });
+    await expect(page.locator('#t-fixus')).toHaveCount(0);
+    await expect(page.locator('#t-fixus-check')).toHaveCount(0);
+    await expect(page.locator('#t-aanmelden-ho')).toBeVisible();
+  });
+
+  test('@cross al 18: hoogstens 3 taken onder Nu regelen, de rest onder Deze maand', async ({ page }) => {
+    await vulIn(page, PERSONAS.mbo2);
+    const koppen = await page.locator('.tijdlijn > li > h2').allTextContents();
+    expect(koppen.slice(0, 2)).toEqual(['Nu regelen', 'Deze maand']);
+    await expect(page.locator('.tijdlijn > li').first().locator('.taak')).toHaveCount(3);
+    await expect(page.locator('.tijdlijn > li').first().locator('.taak').first()).toHaveAttribute('id', 't-stufi-mbo');
+    expect(await page.locator('.tijdlijn > li').nth(1).locator('.taak').count()).toBeGreaterThan(0);
+    await expect(page.locator('#t-minimumloon h3')).toHaveText('Check of je het minimumloon voor 18 jaar krijgt');
+  });
+
+  test('doorstromen: vmbo naar havo en mbo naar hbo als taak, met de bron', async ({ page }) => {
+    await vulIn(page, { ...PERSONAS.vmbo4, daarna: 'havo' });
+    await expect(page.locator('#t-doorstromen-havo')).toBeVisible();
+    await expect(page.locator('#t-aanmelden-mbo')).toHaveCount(0);
+    await page.goto(APP() + 'taak/doorstromen-havo/');
+    await expect(page.locator('.bronnen')).toContainText('Hoe zit het vmbo in elkaar?');
+    await vulIn(page, { naam: 'mbo 4 naar hbo', maand: '05', jaar: '2007', school: 'mbo', leerjaar: '4', leerweg: 'bol', daarna: 'hbo', fixus: 'weetniet' });
+    await expect(page.locator('#t-doorstromen-hbo')).toBeVisible();
+    await page.goto(APP() + 'taak/doorstromen-hbo/');
+    await expect(page.locator('.bronnen')).toContainText('Met welke diploma');
+    await expect(page.locator('#persoonlijk [data-vraag]')).toHaveCount(0);
+    await page.goto(APP() + 'taak/fixus-check/');
+    await page.locator('#persoonlijk [data-waarde=nee]').click();
+    await expect(page.locator('#persoonlijk [role=status]')).toContainText('je lijst is aangepast');
+    await page.goto(APP());
+    await expect(page.locator('#t-fixus-check')).toHaveCount(0);
   });
 
   test('Alleen nu: niets in localStorage, wel tot het tabblad sluit', async ({ page }) => {
@@ -112,14 +175,14 @@ test.describe('start en tijdlijn', () => {
 
 test.describe('agenda', () => {
   test('@cross alles in je agenda: geldig .ics, niet bijgewerkt-zin, neutrale titels als je dat kiest', async ({ page }) => {
-    await vulIn(page, PERSONAS.havo5);
+    await vulIn(page, { ...PERSONAS.havo5, fixus: 'ja' });
     let [dl] = await Promise.all([page.waitForEvent('download'), page.click('#ag-alles')]);
     let ics = fs.readFileSync(await dl.path(), 'utf8');
     expect(dl.suggestedFilename()).toBe('mijn-lijst.ics');
     expect(ics).toMatch(/^BEGIN:VCALENDAR\r\n/);
     const n = (ics.match(/BEGIN:VEVENT/g) || []).length;
     expect(n).toBeGreaterThan(5);
-    expect(ics).toContain('SUMMARY:Numerus fixus? Aanmelden tot en met 15 januari');
+    expect(ics).toContain('SUMMARY:Numerus fixus: aanmelden tot en met 15 januari');
     expect(ics).toContain('DTSTART;VALUE=DATE:20270115');
     expect(ics).toContain('TRIGGER;RELATED=START:-P6DT15H'); // een week vooraf bij een harde datum
     expect(ics.replace(/\r\n /g, '')).toContain('wordt niet bijgewerkt');
@@ -205,7 +268,7 @@ test.describe('Ik: kopie, terugzetten, wissen', () => {
       const mail = await page.locator(plek + ' a[href^="mailto:"]').last().getAttribute('href');
       expect(decodeURIComponent(mail), plek).toContain('Stuur geen brief, foto, BSN of naam mee');
     }
-    for (const p of ['', 'start/', 'ik/', 'taak/digid/']) {
+    for (const p of ['', 'start/', 'ik/', 'taak/digid/', 'taak/fixus-check/']) {
       await page.goto(APP() + p);
       expect(await page.locator('input[type=text], input[type=email], input[type=tel], input[type=password], input:not([type]), textarea').count()).toBe(0);
     }
@@ -352,9 +415,77 @@ test.describe('synthetische gebruikerstest: drie persona\u2019s', () => {
       fs.writeFileSync(path.join(UIT, `persona-${id}.json`), JSON.stringify(r, null, 1));
       await page.screenshot({ path: path.join(UIT, `persona-${id}.png`), fullPage: true });
       const alles = JSON.stringify(r);
-      if (id === 'havo5') { expect(r.vandaag[0]).toContain('15 januari'); expect(alles).toContain('Studiefinanciering aanvragen (hbo of universiteit)'); }
-      if (id === 'mbo2') { expect(alles).toContain('Studiefinanciering aanvragen (mbo)'); expect(alles).toContain('Belastingaangifte doen'); expect(alles).toContain('Loonheffingskorting'); }
-      if (id === 'vmbo4') { expect(r.vandaag[0]).toContain('1 april'); expect(alles).toContain('Twijfel je? Doe een gratis keuzetest'); }
+      if (id === 'havo5') {
+        expect(r.vandaag[0]).toContain('zorgverzekering'); expect(alles).not.toContain('Numerus fixus: aanmelden');
+        expect(alles).toContain('Check of je studie een numerus fixus heeft'); expect(alles).toContain('Studiefinanciering aanvragen (hbo of universiteit)');
+      }
+      if (id === 'mbo2') {
+        expect(alles).toContain('Studiefinanciering aanvragen (mbo)'); expect(alles).toContain('Belastingaangifte doen'); expect(alles).toContain('Loonheffingskorting');
+        expect(r.groepen[0].kop).toBe('Nu regelen'); expect(r.groepen[0].taken.length).toBe(3); expect(r.groepen[1].kop).toBe('Deze maand');
+      }
+      if (id === 'vmbo4') { expect(r.vandaag[0]).toContain('1 april'); expect(alles).toContain('Twijfel je? Doe een keuzetest'); }
     });
   }
 });
+
+// Echte 18 Hulp-inhoud (v4.5, buiten de repo). Draai: python3 tools/app_build.py --inhoud <map> --uit <buiten de repo> en dan
+// E18_APP_ECHT=<die map> npx playwright test specs/opgeregeld.spec.mjs. Zonder E18_APP_ECHT worden deze tests overgeslagen.
+test.describe('echte 18 Hulp-inhoud', () => {
+  test.skip(!process.env.E18_APP_ECHT, 'E18_APP_ECHT is niet gezet');
+  const ECHT = () => SITE() + 'app-echt/';
+  test('@cross brievenhulp: alle brieven, Zet in mijn lijst, taak linkt naar de echte brief', async ({ page }) => {
+    await page.goto(ECHT() + 'brieven/');
+    const brieven = fs.readdirSync(path.join(process.env.E18_APP_ECHT, 'brief'));
+    expect(brieven.length).toBeGreaterThan(10);
+    await page.goto(ECHT() + 'brief/cak-geen-zorgverzekering/');
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('body')).not.toContainText('NIET TE VERIFI');
+    await page.goto(ECHT() + 'taak/zorgverzekering/');
+    await expect(page.locator('a[href$="brief/cak-geen-zorgverzekering/"]')).toBeVisible();
+    await page.goto(ECHT() + 'brief/belastingdienst-aangifte/');
+    await page.click('#ag-open');
+    await page.fill('#ag-datum', '2027-05-01');
+    await page.click('#ag-lijst');
+    await expect(page.locator('#ag-status')).toContainText('Staat in je lijst');
+  });
+
+  test('@cross lokale hulp: alle gemeenten; een jongere van 16 ziet ook hulp voor 18 tot en met 26 jaar; deels gecontroleerd met label', async ({ page }) => {
+    await page.goto(ECHT() + 'start/');
+    const opties = await page.locator('#pf-gemeente option').count();
+    await vulIn2(page, ECHT(), { ...PERSONAS.vmbo4, gemeente: 'rotterdam' });
+    await page.click('nav.tabs >> text=Hulp');
+    await expect(page.locator('#gm-kies')).toHaveValue('rotterdam');
+    expect(await page.locator('#gm-kies option').count()).toBe(opties - 1); // zonder "staat er niet bij"
+    await expect(page.locator('#gm-uit')).toContainText('Jongerenloket Rotterdam');
+    await expect(page.locator('#gm-uit')).toContainText('Voor 18 tot en met 26 jaar');
+    await page.selectOption('#gm-kies', 'westland');
+    await expect(page.locator('#gm-uit')).toContainText('Nog niet alles gecontroleerd');
+    await expect(page.locator('#gm-uit')).toContainText('site van de gemeente Westland');
+    await expect(page.locator('#gm-uit a[href^="tel:"]')).toHaveCount(0);
+    await expect(page.locator('h1')).toHaveText('Hulp');
+  });
+
+  test.describe('toegankelijkheid', () => {
+    test.use({ bypassCSP: true }); // alleen om axe in te voegen
+    test('axe 0 schendingen op echte brief- en hulppagina\u2019s', async ({ page }) => {
+      const r = {};
+      for (const p of ['brieven/', 'brief/duo-studiefinanciering/', 'gratis-hulp/', 'route/zorgverzekering-afsluiten/']) {
+        await page.goto(ECHT() + p); r[p] = await axe(page, 'echt ' + p);
+      }
+      await page.goto(ECHT() + 'gratis-hulp/#g=westland'); r.westland = await axe(page, 'echt westland');
+      expect(r).toEqual(Object.fromEntries(Object.keys(r).map(k => [k, []])));
+    });
+  });
+});
+
+async function vulIn2(page, basis, p) {
+  await page.goto(basis + 'start/');
+  await page.selectOption('#pf-maand', p.maand);
+  await page.selectOption('#pf-jaar', p.jaar);
+  await page.check(`input[name=school][value=${p.school}]`);
+  if (p.leerjaar) await page.selectOption('#pf-leerjaar', p.leerjaar);
+  for (const k of ['daarna', 'fixus', 'bijbaan', 'wonen']) if (p[k]) await page.check(`input[name=${k}][value=${p[k]}]`);
+  if (p.gemeente) await page.selectOption('#pf-gemeente', p.gemeente);
+  await page.click('#pf-bewaar');
+  await expect(page.locator('#mijn')).toBeVisible();
+}

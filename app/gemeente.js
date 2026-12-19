@@ -1,5 +1,5 @@
-/* Gegevens: gegenereerd door tools/hulp_html.py uit hulp.json (alleen geverifieerde hulp). */
-var GEMEENTEN = {"voorbeeldstad": {"html": "<div class=\"kaart\"><h4>Voorbeeldloket (verzonnen)</h4><p>Voor werk, school, inkomen en schulden. Voor 18 tot en met 26 jaar.</p><p><a class=\"bel\" href=\"https://example.org/formulier\">Naar het formulier</a></p></div>", "naam": "Voorbeeldstad (verzonnen)"}};
+/* Gegevens: gegenereerd door tools/app_html.py uit hulp.json (alle gemeenten; geverifieerde en deels gecontroleerde hulp, nooit op leeftijd gefilterd). */
+var GEMEENTEN = {"voorbeeldstad": {"html": "<div class=\"kaart\"><h4>Voorbeeldloket (verzonnen)</h4><p>Voor werk, school, inkomen en schulden. Voor 18 tot en met 26 jaar.</p><p><a class=\"bel\" href=\"https://example.org/formulier\" rel=\"noreferrer noopener\">Naar het formulier</a></p><p class=\"klein\">Gecontroleerd op 12 december 2026.</p></div><p class=\"klein\">Staat de hulp die je zoekt er niet bij? Kijk op de <a href=\"https://example.org/\" rel=\"noreferrer noopener\">site van de gemeente Voorbeeldstad (verzonnen)</a>.</p>", "naam": "Voorbeeldstad (verzonnen)"}};
 /* 18 Hulp: gemeente kiezen voor lokale hulp (bron voor hulp/gemeente.js; de build zet de gegevens GEMEENTEN ervoor).
    We vragen niet waar je bent. Je keuze staat in het adres na een # (dat deel gaat niet naar de server), of op dit
    toestel als je 'Onthoud' aanzet. Uitzetten wist hem. Er gaat niets naar ons. */

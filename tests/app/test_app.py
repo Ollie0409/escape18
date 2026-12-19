@@ -4,12 +4,14 @@
 """
 import copy
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from html import escape as html_esc
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -67,6 +69,7 @@ class Inhoud(unittest.TestCase):
             'A08': lambda d: d['taken'][0].__setitem__('link', {'tekst': 'x', 'url': 'http://example.org'}),
             'A09': lambda d: d['taken'][0].__setitem__('kort', 'Regel het nu \u2014 echt. [advies]'),
             'A01': lambda d: d['taken'][0].__setitem__('hoe', []),
+            'A13': lambda d: d['taken'][0].__setitem__('kort', 'Vraag gratis hulp bij je gemeente. [advies]'),
         }
         for code, kapot in gevallen.items():
             d = copy.deepcopy(self.data)
@@ -75,6 +78,43 @@ class Inhoud(unittest.TestCase):
         d = copy.deepcopy(self.data)
         d['taken'][0]['kort'] = 'Bel uw ouders. [advies]'
         self.assertIn('A09', self.codes(d))
+        d = copy.deepcopy(self.data)
+        d['taken'][0]['titel'] = 'Doe een gratis test'
+        self.assertIn('A13', self.codes(d))
+        d = copy.deepcopy(self.data)
+        d['taken'][0]['vraag'] = {'veld': 'schoenmaat', 'tekst': 'Welke maat?', 'opties': [['42', '42']]}
+        self.assertIn('A07', self.codes(d))
+        d = copy.deepcopy(self.data)
+        d['taken'][0]['vraag'] = {'veld': 'fixus', 'tekst': 'Fixus?', 'opties': [['misschien', 'Misschien']]}
+        self.assertIn('A07', self.codes(d))
+
+    def test_gratis_alleen_met_feit(self):
+        for t in self.data['taken']:
+            for veld in ('titel', 'titel_al18'):
+                self.assertNotRegex(t.get(veld, ''), r'(?i)\bgratis\b', t['id'])
+        self.assertEqual([f for f in self.controle(self.data).fouten if f.startswith('A13')], [])
+
+    def test_fixus_alleen_met_antwoord(self):
+        taken = {t['id']: t for t in self.data['taken']}
+        self.assertEqual(taken['fixus']['voor'], [{'daarna': ['hbo', 'wo'], 'fixus': ['ja']}])
+        self.assertEqual(taken['fixus-check']['voor'], [{'daarna': ['hbo', 'wo'], 'fixus': ['weetniet', '']}])
+        self.assertEqual(taken['fixus-check']['vraag']['veld'], 'fixus')
+        self.assertIn('studiekeuze123.nl', taken['fixus-check']['link']['url'])
+
+    def test_doorstromen_met_primaire_bron(self):
+        inh = app_build.Inhoud(vandaag=app_build.dt.date(2026, 12, 19))
+        data = {t['id']: t for t in inh.als_js_data()['taken']}
+        self.assertEqual([b['id'] for b in data['doorstromen-havo']['bronnen']][:1], ['B-ro-vmbo'])
+        self.assertIn('B-ro-diploma', [b['id'] for b in data['doorstromen-hbo']['bronnen']])
+        for t in ('doorstromen-havo', 'doorstromen-hbo'):
+            self.assertTrue(data[t]['link']['url'].startswith('https://www.rijksoverheid.nl/'), t)
+
+    def test_herlezen_bronnen(self):
+        for b in ('B-ro-ml', 'B-bd-post', 'B-ro-zvw', 'B-ro-ho'):
+            self.assertEqual(self.data['bronnen'][b]['gelezen'], '2026-12-19', b)
+            self.assertNotIn('niet opnieuw geopend', self.data['bronnen'][b]['noot'], b)
+        self.assertIn('€ 9,56', self.data['feiten']['ml-2027']['citaat'])
+        self.assertIn('Berichtenbox van MijnOverheid', self.data['feiten']['post']['citaat'])
 
     def test_verlopen_geldig_tot_is_fout_in_productie(self):
         with tempfile.TemporaryDirectory() as d:
@@ -136,6 +176,76 @@ class Build(unittest.TestCase):
             self.assertTrue((Path(d) / 'brief' / 'voorbeeld-incasso' / 'index.html').exists())
             self.assertFalse((Path(d) / 'taak').exists())
 
+    def test_lokale_hulp_alle_gemeenten_niet_op_leeftijd_gratis_alleen_met_bron(self):
+        """Met een kopie van de voorbeeldinhoud plus twee gemeenten: een met alleen deels gecontroleerde hulp, een zonder hulp."""
+        with tempfile.TemporaryDirectory() as d:
+            inhoud = Path(d) / 'inhoud'
+            shutil.copytree(REPO / 'hulp' / 'voorbeeld-inhoud', inhoud)
+            h = json.loads((inhoud / 'hulp.json').read_text(encoding='utf-8'))
+            h['gemeenten']['GM0001'] = {'naam': 'Tweedestad (verzonnen)', 'slug': 'tweedestad', 'site': 'https://example.org/tweede'}
+            h['gemeenten']['GM0002'] = {'naam': 'Derdestad (verzonnen)', 'slug': 'derdestad', 'site': 'https://example.org/derde'}
+            h['diensten']['tweedeloket'] = dict(h['diensten']['voorbeeldloket'], naam='Tweedeloket (verzonnen)', gemeenten=['GM0001'],
+                                                status='deels', contact=[{'kanaal': 'telefoon', 'waarde': '14 0000', 'tijden': None}],
+                                                url='https://example.org/tweedeloket')
+            (inhoud / 'hulp.json').write_text(json.dumps(h, ensure_ascii=False, indent=1), encoding='utf-8')
+            uit = Path(d) / 'app'
+            uit.mkdir()
+            r = bouw_naar(uit, '--inhoud', str(inhoud))
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            js = (uit / 'gemeente.js').read_text(encoding='utf-8')
+            data = json.loads(re.search(r'var GEMEENTEN = (.*);\n', js).group(1))
+            self.assertEqual(sorted(data), ['derdestad', 'tweedestad', 'voorbeeldstad'])
+            # leeftijd 18 tot en met 26: staat erbij als uitleg, de dienst is niet verborgen
+            self.assertIn('Voorbeeldloket', data['voorbeeldstad']['html'])
+            self.assertIn('Voor 18 tot en met 26 jaar.', data['voorbeeldstad']['html'])
+            # deels gecontroleerd: label, hun site, geen telefoonnummer
+            self.assertIn('Nog niet alles gecontroleerd', data['tweedestad']['html'])
+            self.assertNotIn('tel:', data['tweedestad']['html'])
+            self.assertIn('https://example.org/tweede', data['tweedestad']['html'])
+            self.assertIn('site van de gemeente Derdestad', data['derdestad']['html'])
+            # 'Gratis.' alleen bij hulp met kosten gratis (en dus een kosten_bron, P19)
+            pagina = (uit / 'gratis-hulp' / 'index.html').read_text(encoding='utf-8')
+            for kaart in re.findall(r'<div class="kaart"[^>]*>.*?</div>', pagina + js.replace('\\"', '"')):
+                naam = re.search(r'<h\d>(.*?)</h\d>', kaart).group(1)
+                dienst = next(x for x in h['diensten'].values() if x['naam'] == naam)
+                self.assertEqual('Gratis.' in kaart, dienst['kosten'] == 'gratis', naam)
+            self.assertNotRegex(pagina, r'<h1>Gratis')
+            start = (uit / 'start' / 'index.html').read_text(encoding='utf-8')
+            for slug in ('voorbeeldstad', 'tweedestad', 'derdestad'):
+                self.assertIn('value="%s"' % slug, start)
+
+    @unittest.skipUnless(os.environ.get('APP_INHOUD'), 'zet APP_INHOUD op de map met de echte 18 Hulp-inhoud (buiten de repo)')
+    def test_echte_inhoud(self):
+        inhoud = Path(os.environ['APP_INHOUD'])
+        h = json.loads((inhoud / 'hulp.json').read_text(encoding='utf-8'))
+        with tempfile.TemporaryDirectory() as d:
+            uit = Path(d) / 'app'
+            uit.mkdir()
+            r = bouw_naar(uit, '--inhoud', str(inhoud))
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            brieven = sorted(p.stem for p in (inhoud / 'brieven').glob('*.md'))
+            self.assertEqual(sorted(p.name for p in (uit / 'brief').iterdir()), brieven)
+            js = (uit / 'gemeente.js').read_text(encoding='utf-8')
+            data = json.loads(re.search(r'var GEMEENTEN = (.*);\n', js).group(1))
+            self.assertEqual(sorted(data), sorted(g['slug'] for g in h['gemeenten'].values()))  # alle gemeenten
+            for did, x in h['diensten'].items():
+                if x['bereik'] != 'lokaal' or x['status'] == 'niet-te-lezen':
+                    continue
+                for code in x['gemeenten']:  # nooit verborgen op leeftijd
+                    self.assertIn(html_esc(x['naam']), data[h['gemeenten'][code]['slug']]['html'], did)
+            claims_niet = set()
+            for md in inhoud.rglob('*.md'):
+                claims_niet |= set(re.findall(r'^\| ([a-z0-9-]+) \| [^|]+ \| NIET TE VERIFIËREN \|', md.read_text(encoding='utf-8'), re.M))
+            self.assertTrue(claims_niet)
+            for p in uit.rglob('*.html'):
+                tekst = p.read_text(encoding='utf-8')
+                self.assertNotRegex(tekst, r'NIET TE VERIFI|\bKLOPT\b|\bNUANCE\b|\[c:', p.as_posix())
+            for p in (uit / 'taak').glob('*/index.html'):
+                for b in re.findall(r'href="\.\./\.\./brief/([a-z0-9-]+)/"', p.read_text(encoding='utf-8')):
+                    self.assertIn(b, brieven, p.as_posix())
+            zv = (uit / 'taak' / 'zorgverzekering' / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('brief/cak-geen-zorgverzekering/', zv)
+
     def test_weigert_repo_als_uitvoermap(self):
         r = subprocess.run([sys.executable, str(REPO / 'tools' / 'app_build.py'), '--uit', str(REPO), '--feitentabel', '/dev/null'],
                            capture_output=True, text=True)
@@ -152,6 +262,10 @@ const f = x => x ? [x.getFullYear(), x.getMonth() + 1, x.getDate()].join('-') : 
 const v = d('2026-12-19');
 const P = {
   havo5: {geboren: '2009-03', school: 'havo', leerjaar: 5, leerweg: null, daarna: 'hbo', bijbaan: 'nee', wonen: 'thuis', gemeente: ''},
+  havo5fx: {geboren: '2009-03', school: 'havo', leerjaar: 5, leerweg: null, daarna: 'hbo', fixus: 'ja', bijbaan: 'nee', wonen: 'thuis', gemeente: ''},
+  havo5nee: {geboren: '2009-03', school: 'havo', leerjaar: 5, leerweg: null, daarna: 'wo', fixus: 'nee', bijbaan: '', wonen: '', gemeente: ''},
+  vmbohavo: {geboren: '2010-01', school: 'vmbo', leerjaar: 4, leerweg: null, daarna: 'havo', bijbaan: '', wonen: '', gemeente: ''},
+  mbo4hbo: {geboren: '2007-05', school: 'mbo', leerjaar: 4, leerweg: 'bol', daarna: 'hbo', bijbaan: 'ja', wonen: 'kamers', gemeente: ''},
   mbo2: {geboren: '2008-06', school: 'mbo', leerjaar: 2, leerweg: 'bol', daarna: '', bijbaan: 'ja', wonen: 'thuis', gemeente: 'voorbeeldstad'},
   vmbo4: {geboren: '2010-01', school: 'vmbo', leerjaar: 4, leerweg: null, daarna: 'weetniet', bijbaan: '', wonen: '', gemeente: ''},
   bbl: {geboren: '2008-09', school: 'mbo', leerjaar: 3, leerweg: 'bbl', daarna: '', bijbaan: '', wonen: 'kamers', gemeente: ''},
@@ -161,7 +275,8 @@ const uit = {};
 for (const k in P) {
   const r = T.maak(P[k], TAKEN, v, {}, []);
   uit[k] = {ids: r.items.map(i => i.id), vandaag: r.vandaagLijst.map(i => i.id), volgende: r.volgende && r.volgende.id,
-    m18: f(r.m18), groepen: r.groepen.map(g => g.titel),
+    m18: f(r.m18), groepen: r.groepen.map(g => g.titel), perGroep: Object.fromEntries(r.groepen.map(g => [g.titel, g.items.map(i => i.id)])),
+    titels: Object.fromEntries(r.items.map(i => [i.id, i.titel])),
     data: Object.fromEntries(r.items.map(i => [i.id, [f(i.start), f(i.eind), i.hard, i.voorbij]]))};
 }
 uit.ongeldig = [
@@ -170,12 +285,14 @@ uit.ongeldig = [
   {geboren: '2009-03-12', school: 'werk', leerjaar: null}, null, [], 'havo'
 ].map(T.geldigProfiel);
 uit.geldig = T.geldigProfiel({geboren: '2009-03', school: 'werk', leerjaar: null, leerweg: null});
+uit.fixusVorm = [T.geldigProfiel(Object.assign({}, P.havo5, {fixus: 'misschien'})), T.geldigProfiel(P.havo5fx), T.geldigProfiel(P.vmbohavo)];
+uit.checkNa15jan = ['2027-01-15', '2027-01-16'].map(x => T.maak(P.havo5, TAKEN, d(x), {}, []).items.some(i => i.id === 'fixus-check'));
 uit.klaar = T.maak(P.havo5, TAKEN, v, {digid: {klaar: '2026-12-19'}}, []).voortgang;
 uit.verouderd = [T.maak(P.havo5, TAKEN, d('2027-06-30'), {}, []).verouderd, T.maak(P.havo5, TAKEN, d('2027-07-01'), {}, []).verouderd];
 uit.stemNa = T.maak(P.havo5, TAKEN, d('2027-03-18'), {}, []).items.some(i => i.id === 'stemmen-2027');
 const br = T.maak(P.havo5, TAKEN, v, {}, [{id: 'cak', titel: 'Brief van het CAK', datum: '2027-01-10', klaar: false}]);
 uit.brief = br.items.filter(i => i.id === 'brief-cak').map(i => [f(i.eind), i.taak.gevoelig])[0];
-uit.agenda = ['fixus', 'digid', 'reisproduct-stoppen'].map(id => f(T.agendaDatum(T.maak(P.havo5, TAKEN, v, {}, []).items.concat(
+uit.agenda = ['fixus', 'digid', 'reisproduct-stoppen'].map(id => f(T.agendaDatum(T.maak(P.havo5fx, TAKEN, v, {}, []).items.concat(
   T.maak(P.mbo2, TAKEN, v, {}, []).items).find(i => i.id === id), v)));
 uit.kwartaal = ['2027-01', '2027-03', '2027-04', '2027-12'].map(m => f(T.kwartaalNa(d(m + '-01'))));
 console.log(JSON.stringify(uit));
@@ -195,9 +312,13 @@ class Motor(unittest.TestCase):
     def test_havo5_gaat_studeren(self):
         h = self.r['havo5']
         self.assertEqual(h['m18'], '2027-3-1')
-        self.assertEqual(h['vandaag'][0], 'fixus')
-        self.assertEqual(h['volgende'], 'fixus')
-        self.assertEqual(h['data']['fixus'][1:], ['2027-1-15', True, False])
+        # fixus niet ingevuld: geen deadline 15 januari bovenaan, wel een taak om het te checken
+        self.assertNotIn('fixus', h['ids'])
+        self.assertIn('fixus-check', h['ids'])
+        self.assertIn('fixus-check', h['vandaag'])
+        self.assertEqual(h['vandaag'][0], 'zorgverzekering')
+        self.assertEqual(h['volgende'], 'zorgverzekering')
+        self.assertEqual(h['data']['fixus-check'][1:3], [None, False])  # geen harde datum
         self.assertEqual(h['data']['aanmelden-ho'][1], '2027-5-1')
         self.assertEqual(h['data']['zorgverzekering'][1:3], ['2027-3-1', True])
         self.assertEqual(h['data']['tegemoetkoming'][1], '2027-7-31')
@@ -207,6 +328,43 @@ class Motor(unittest.TestCase):
         self.assertIn('stemmen-2027', h['ids'])
         self.assertEqual(h['groepen'][0], 'Nu regelen')
         self.assertIn('Maart 2027', h['groepen'])
+
+    def test_fixus_ja_nee_en_na_15_januari(self):
+        fx = self.r['havo5fx']
+        self.assertEqual(fx['vandaag'][0], 'fixus')
+        self.assertEqual(fx['volgende'], 'fixus')
+        self.assertEqual(fx['data']['fixus'][1:], ['2027-1-15', True, False])
+        self.assertNotIn('fixus-check', fx['ids'])
+        nee = self.r['havo5nee']
+        self.assertNotIn('fixus', nee['ids'])
+        self.assertNotIn('fixus-check', nee['ids'])
+        self.assertIn('aanmelden-ho', nee['ids'])
+        self.assertEqual(self.r['checkNa15jan'], [True, False])
+        self.assertEqual(self.r['fixusVorm'], [False, True, True])
+
+    def test_al_18_hoogstens_drie_nu(self):
+        for k in ('mbo2', 'mbo4hbo'):
+            g = self.r[k]['perGroep']
+            self.assertEqual(self.r[k]['groepen'][:2], ['Nu regelen', 'Deze maand'], k)
+            self.assertEqual(len(g['Nu regelen']), 3, k)
+            self.assertGreater(len(g['Deze maand']), 0, k)
+        m = self.r['mbo2']['perGroep']['Nu regelen']
+        self.assertEqual(m[0], 'stufi-mbo')  # harde datum eerst
+        self.assertIn('zorgverzekering', m)  # kost geld als je het mist
+        self.assertEqual(self.r['mbo2']['titels']['minimumloon'], 'Check of je het minimumloon voor 18 jaar krijgt')
+        self.assertEqual(self.r['havo5']['groepen'][0], 'Nu regelen')
+        self.assertNotIn('Deze maand', self.r['havo5']['groepen'])  # nog geen 18: geen maximum
+
+    def test_doorstromen(self):
+        vh = self.r['vmbohavo']
+        self.assertIn('doorstromen-havo', vh['ids'])
+        self.assertNotIn('aanmelden-mbo', vh['ids'])
+        self.assertIn('tegemoetkoming', vh['ids'])  # na het vmbo nog twee jaar op school
+        self.assertNotIn('doorstromen-havo', self.r['vmbo4']['ids'])
+        mh = self.r['mbo4hbo']
+        self.assertIn('doorstromen-hbo', mh['ids'])
+        self.assertIn('aanmelden-ho', mh['ids'])
+        self.assertNotIn('doorstromen-hbo', self.r['mbo2']['ids'])
 
     def test_mbo2_met_bijbaan(self):
         m = self.r['mbo2']

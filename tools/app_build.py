@@ -15,6 +15,7 @@ Codes (tijdlijn):
   A04 feit zonder bron, citaat, periode of geldig_tot A10 vaste datum zonder periode (geen feit met datum in de taak)
   A05 bron zonder https-url of leesdatum              A11 geldig_tot verlopen (waarschuwing; fout met --productie)
   A06 onbekende soort in wanneer                     A12 dubbele id, of feit of bron die niemand gebruikt (waarschuwing)
+                                                     A13 'gratis' zonder feit (alleen waar de bron het zegt)
 Geen gegevens van gebruikers: de build leest alleen inhoud uit de repo of uit --inhoud.
 """
 import argparse
@@ -43,13 +44,15 @@ SOORTEN = {'nu', 'rond18', 'kwartaal18', 'start_studie', 'vast', 'jaarlijks', 'd
 VOORWAARDEN = {
     'school': {'vmbo', 'havo', 'vwo', 'mbo', 'werk', 'anders'},
     'leerweg': {'bol', 'bbl', 'weetniet'},
-    'daarna': {'mbo', 'hbo', 'wo', 'werk', 'weetniet', ''},  # '' = niet ingevuld
+    'daarna': {'mbo', 'havo', 'hbo', 'wo', 'werk', 'weetniet', ''},  # '' = niet ingevuld; havo alleen na vmbo
+    'fixus': {'ja', 'nee', 'weetniet', ''},  # numerus fixus of selectie (optioneel, alleen bij hbo of wo)
     'bijbaan': {'ja', 'nee'},
     'wonen': {'thuis', 'kamers'},
     'achttien_op_school': {True},
     'achttien_op': None,   # datum
     'achttien_na': None,   # datum: alleen als je na deze dag 18 wordt
 }
+GRATIS_RE = re.compile(r'\bgratis\b', re.I)
 ICONEN = {'sleutel', 'post', 'hart', 'munt', 'huis', 'trein', 'kalender', 'kompas', 'werk', 'stem'}
 
 
@@ -154,7 +157,21 @@ class Inhoud:
                     continue
                 if not str(link.get('url', '')).startswith('https://') or not link.get('tekst'):
                     m.fout('A08', plek, 'officiële link ontbreekt of is geen https')
-            self.taal(plek + ':titel', t.get('titel', ''))
+            for veld in ('titel', 'titel_al18'):
+                if t.get(veld) is not None:
+                    self.taal(plek + ':' + veld, t[veld])
+                    if GRATIS_RE.search(t[veld]):
+                        m.fout('A13', plek + ':' + veld, "'gratis' in een titel (zonder bron)")
+            vraag = t.get('vraag')
+            if vraag is not None:
+                veld = vraag.get('veld') if isinstance(vraag, dict) else None
+                if veld not in VOORWAARDEN or VOORWAARDEN[veld] is None or not vraag.get('tekst') or not vraag.get('opties'):
+                    m.fout('A07', plek + ':vraag', 'vraag zonder bekend profielveld, tekst of opties')
+                else:
+                    self.taal(plek + ':vraag', vraag['tekst'])
+                    for opt in vraag['opties']:
+                        if not (isinstance(opt, list) and len(opt) == 2 and opt[0] in VOORWAARDEN[veld] and opt[0] and opt[1]):
+                            m.fout('A07', plek + ':vraag', 'onbekende optie %r' % (opt,))
             for veld, tekst in self.tekstregels(t):
                 p = '%s:%s' % (plek, veld)
                 self.taal(p, tekst)
@@ -164,6 +181,8 @@ class Inhoud:
                 for zin, tags in zinnen(tekst):
                     if not tags:
                         m.fout('A02', p, 'zin zonder tag: %r' % zin[:60])
+                    elif GRATIS_RE.search(zin) and not any(x.startswith('f:') for x in tags):
+                        m.fout('A13', p, "'gratis' zonder feit: %r" % zin[:60])
                     for tag in tags:
                         if tag == 'advies':
                             continue
@@ -179,6 +198,12 @@ class Inhoud:
                 m.fout('A01', plek, 'wanneer.label ontbreekt')
             if w.get('soort') == 'datum' and not (datum(w.get('datum', '')) and datum(w.get('start', ''))):
                 m.fout('A06', plek, 'datum of start ontbreekt')
+            if w.get('tot') is not None:  # taak verdwijnt na deze dag in het examenjaar (zoals de check op een fixus)
+                tot = w['tot']
+                if not (isinstance(tot, dict) and tot.get('maand') in range(1, 13) and tot.get('dag') in range(1, 32)):
+                    m.fout('A06', plek, 'wanneer.tot moet maand en dag hebben')
+                elif not self.feiten_van(t):
+                    m.fout('A10', plek, 'wanneer.tot zonder feit met periode')
             if w.get('soort') in ('vast', 'datum', 'jaarlijks', 'kwartaal18') and not self.feiten_van(t):
                 m.fout('A10', plek, 'vaste datum zonder feit met periode')
             for v in t.get('voor') or []:
@@ -231,7 +256,7 @@ class Inhoud:
         for t in self.taken:
             feiten = self.feiten_van(t)
             bron_ids = list(dict.fromkeys(b for f in feiten for b in self.feiten[f]['bron']))
-            x = {k: t[k] for k in ('id', 'titel', 'icoon', 'gevoelig', 'les', 'info') if k in t}
+            x = {k: t[k] for k in ('id', 'titel', 'titel_al18', 'icoon', 'gevoelig', 'les', 'info', 'vraag') if k in t}
             x.update({k: schoon(t[k]) for k in TEKSTVELDEN if t.get(k)})
             x['hoe'] = [schoon(s) for s in t.get('hoe', [])]
             x['wanneer'] = t['wanneer']
@@ -271,7 +296,9 @@ class Inhoud:
                                for x in t['voor'])
             r.append('| %s (%s) | %s | %s | %s | %s |' % (t['id'], t['titel'], voor, t['wanneer']['label'], t['link']['url'], self.geldig_tot(t)))
         r += ['', 'Niet gebruikt en waarom:', '',
-              '- zorgverzekeringsinformatie.nl (18 jaar worden): de pagina gaf op 19 december 2026 een foutmelding. De feiten over de zorgverzekering komen van rijksoverheid.nl en belastingdienst.nl.',
+              '- zorgverzekeringsinformatie.nl: op 19 december 2026 bekeken (pagina voor jongeren). Het is een commerciële site met links naar vergelijkers, zonder uitgever en met een AI-foto; geen primaire bron. De feiten over de zorgverzekering komen van rijksoverheid.nl (opnieuw gelezen op 19 december 2026) en belastingdienst.nl.',
+              '- Een landelijke aanmelddatum voor de havo na het vmbo: niet gevonden op rijksoverheid.nl of duo.nl. De taak verwijst naar de school.',
+              "- 'Gratis' bij de keuzetests van KiesMBO en Studiekeuze123: de pagina's zeggen dat niet, dus de app ook niet.",
               '- Een uiterste datum voor zorgtoeslag en de aangiftedatum 1 mei: niet op een primaire bron gelezen voor deze app, dus niet genoemd.',
               '- De activeringstermijn van DigiD: staat niet op digid.nl/aanvragen-en-activeren/digid-aanvragen, dus niet genoemd.',
               '- Een boete bij geen zorgverzekering: niet opnieuw gelezen; de brief van het CAK staat in de brievenhulp (echte inhoud, buiten de repo).', '']

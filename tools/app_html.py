@@ -122,6 +122,9 @@ input[type=file]{font:inherit;max-width:100%}
 .bronnen li{overflow-wrap:anywhere}
 .persoonlijk{background:var(--teal-soft);border-radius:14px;padding:14px;margin:1rem 0}
 .persoonlijk:empty{display:none}
+.vraag{background:var(--teal-soft);border-radius:11px;padding:8px 12px;margin:.5rem 0}
+.vraag .vraag-tekst{font-weight:700;margin:.2rem 0}
+.status-label{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--warn-soft);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.taak.net-klaar{animation:none}.balkje span{transition:none}}
 @media print{.tabs,.acties,#agenda-alles,.toast{display:none!important}}
 """
@@ -188,7 +191,7 @@ class AppSite(hh.Site):
             balk_html = (
                 '<div class="balk" id="verouderd" role="note" data-geldig-tot="%s" hidden><p><strong>Let op: deze uitleg is misschien '
                 'oud.</strong> We hebben hem voor het laatst gecontroleerd op %s. Regels en bedragen kunnen sindsdien veranderd zijn. '
-                'Kijk op de officiële site of vraag <a href="%sgratis-hulp/">gratis hulp</a>.</p></div>') % (esc(tot), esc(nl_datum(gec)), p)
+                'Kijk op de officiële site of vraag <a href="%sgratis-hulp/">hulp</a>.</p></div>') % (esc(tot), esc(nl_datum(gec)), p)
         v = '?v=' + self.av if self.av else ''
         scripts = ['app.js'] + list((script,) if isinstance(script, str) else script or ())
         nav = ''.join('<a href="%s"%s>%s</a>' % (p + pad or './', ' aria-current="page"' if s == self.scherm else '', esc(naam))
@@ -228,6 +231,70 @@ class AppSite(hh.Site):
             uit = uit.replace(knop, knop + '<p><button type="button" class="bel breed" id="ag-lijst" data-brief="%s" data-titel="%s" hidden>'
                                            'Zet in mijn lijst</button></p>' % (esc(f.fm['id']), esc(f.fm['titel'])))
         return uit
+
+    # ---------- lokale hulp: alle gemeenten uit hulp.json ----------
+    def lokaal(self):
+        """[(code, [(id, dienst)])] voor alle gemeenten uit hulp.json, op naam. Per gemeente de lokale hulp die geverifieerd of
+        deels gecontroleerd is (geverifieerd eerst). Nooit gefilterd op leeftijd: de leeftijd staat er alleen als uitleg bij.
+        Een gemeente zonder gecontroleerde hulp staat er ook in, met de site van de gemeente."""
+        gem = {c: [] for c in self.b.gemeenten}
+        for i, x in sorted(self.b.diensten.items()):
+            if x.get('bereik') != 'lokaal' or x.get('status') not in ('geverifieerd', 'deels') or x.get('soort') == hb.ECHTE_HULP:
+                continue
+            for code in x.get('gemeenten', []):
+                if code in gem:
+                    gem[code].append((i, x))
+        for lijst in gem.values():
+            lijst.sort(key=lambda ix: (ix[1].get('status') != 'geverifieerd', ix[1].get('naam', '')))
+        return sorted(gem.items(), key=lambda kv: self.b.gemeenten[kv[0]]['naam'])
+
+    @staticmethod
+    def dienst(did, d, met_id, niveau=4):
+        """Een hulpkaart. Geverifieerd: de kaart van 18 Hulp ('Gratis.' alleen als kosten gratis is, met kosten_bron; P19) plus
+        de controledatum. Deels gecontroleerd: naam, wat en hun site, zonder telefoonnummer of kosten, met een label."""
+        gec = 'Gecontroleerd op %s.' % esc(nl_datum(d['gecontroleerd'])) if hb.datum(d.get('gecontroleerd', '')) else ''
+        if d.get('status') == 'geverifieerd':
+            kaart = hh.dienst_html(did, d, met_id, niveau)
+            return kaart[:-len('</div>')] + ('<p class="klein">%s</p>' % gec if gec else '') + '</div>'
+        site = '<p><a href="%s">Naar hun site</a></p>' % esc(d['url']) if str(d.get('url', '')).startswith('https://') else ''
+        return ('<div class="kaart"%s><h%d>%s</h%d><p><span class="status-label">Nog niet alles gecontroleerd</span></p><p>%s</p>'
+                '<p class="klein">We konden niet alles op hun site lezen. Kijk daar zelf hoe je ze bereikt en of het iets kost. %s</p>%s</div>') % (
+                    ' id="%s"' % esc(did) if met_id else '', niveau, esc(d['naam']), niveau, esc(d.get('wat', '')), gec, site)
+
+    def gemeente_blok(self, code, lijst):
+        g = self.b.gemeenten[code]
+        site = ('de <a href="%s">site van de gemeente %s</a>' % (esc(g['site']), esc(g['naam']))
+                if str(g.get('site', '')).startswith('https://') else 'de site van je gemeente')
+        kaarten = ''.join(self.dienst(i, x, False) for i, x in lijst)
+        if any(x.get('status') == 'geverifieerd' for _, x in lijst):
+            return kaarten + '<p class="klein">Staat de hulp die je zoekt er niet bij? Kijk op %s.</p>' % site
+        return kaarten + ('<p>Voor %s konden we nog geen hulp helemaal controleren. Kijk op %s en zoek naar schuldhulp of hulp bij '
+                          'geldzaken. Of kijk bij de hulp voor heel Nederland.</p>') % (esc(g['naam']), site)
+
+    def gemeente_js(self):
+        data = {self.b.gemeenten[c]['slug']: {'naam': self.b.gemeenten[c]['naam'], 'html': extern(self.gemeente_blok(c, lijst))}
+                for c, lijst in self.lokaal()}
+        return ('/* Gegevens: gegenereerd door tools/app_html.py uit hulp.json (alle gemeenten; geverifieerde en deels gecontroleerde '
+                'hulp, nooit op leeftijd gefilterd). */\nvar GEMEENTEN = %s;\n') % (
+            json.dumps(data, ensure_ascii=False, sort_keys=True).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
+
+    def gratis_hulp(self):
+        land = [(i, x) for i, x in sorted(self.diensten.items()) if x.get('bereik') == 'landelijk' and x.get('soort') != hb.ECHTE_HULP]
+        volgorde = self.lokaal()
+        links = '<ul class="lijst-links">%s</ul>' % ''.join('<li><a href="#%s">%s</a></li>' % (
+            esc(self.b.gemeenten[c]['slug']), esc(self.b.gemeenten[c]['naam'])) for c, _ in volgorde)
+        lokaal = links + ''.join('<section id="%s"><h3>%s</h3>%s</section>' % (
+            esc(self.b.gemeenten[c]['slug']), esc(self.b.gemeenten[c]['naam']), self.gemeente_blok(c, lijst)) for c, lijst in volgorde)
+        inhoud = ('<h1>Hulp</h1><p class="lead">Je bent niet de enige. Bellen mag ook als je nog niet weet wat je wilt vragen.</p>'
+                  '<section class="snel"><h2>Dit kun je zeggen als je belt</h2><blockquote><p>\u201eIk kreeg een brief en ik snap hem niet. '
+                  'Ik wil graag hulp.\u201d</p></blockquote></section>'
+                  '<p class="klein">Staat er bij een hulp \u201eGratis\u201d? Dan zegt die organisatie dat zelf op haar site. Staat het er niet? '
+                  'Vraag dan wat het kost.</p>'
+                  '<section><h2>Overal in Nederland</h2>%s</section><section id="buurt"><h2>Bij jou in de buurt</h2>'
+                  '<p class="klein">We vragen niet waar je bent. Kies je gemeente hieronder. Staat hij er niet bij? Kijk op de site van je '
+                  'gemeente.</p>%s%s</section>') % (
+                      ''.join(self.dienst(i, x, True, 3) for i, x in land), hh.gemeente_html(False) if volgorde else '', lokaal)
+        return self.pagina('Hulp', 1, inhoud, script='gemeente.js' if volgorde else None, balk=self.geldig_hulp())
 
     # ---------- eigen schermen ----------
     def alle_taken(self, p):
@@ -273,10 +340,12 @@ class AppSite(hh.Site):
             '<select id="pf-leerjaar" aria-describedby="pf-fout"><option value="">Kies</option></select></p></div>'
             '<fieldset id="pf-leerweg-vak" hidden><legend>Welke leerweg?</legend>%s</fieldset></fieldset>'
             '<p class="klein">Vraag 3 tot en met 6 mag je overslaan. Met een antwoord wordt je lijst preciezer.</p>'
-            '<fieldset><legend>3. Wat wil je na deze school?</legend>%s</fieldset>'
+            '<fieldset><legend>3. Wat wil je na deze school?</legend>%s'
+            '<fieldset id="pf-fixus-vak" hidden><legend>Heeft jouw studie een numerus fixus of selectie?</legend>'
+            '<p class="klein">Dan meld je je eerder aan. Weet je het niet? Dan krijg je een taak om het te checken.</p>%s</fieldset></fieldset>'
             '<fieldset><legend>4. Heb je een bijbaan?</legend>%s</fieldset>'
             '<fieldset><legend>5. Waar woon je?</legend>%s</fieldset>'
-            '<fieldset><legend>6. In welke gemeente woon je?</legend><p class="klein">Alleen voor gratis hulp bij jou in de buurt.</p>'
+            '<fieldset><legend>6. In welke gemeente woon je?</legend><p class="klein">Alleen om hulp bij jou in de buurt te laten zien.</p>'
             '<p><label for="pf-gemeente">Gemeente</label><br><select id="pf-gemeente"><option value="">Zeg ik liever niet</option>%s'
             '<option value="anders">Mijn gemeente staat er niet bij</option></select></p></fieldset>'
             '<p id="pf-fout" class="foutmelding" role="alert"></p>'
@@ -287,7 +356,8 @@ class AppSite(hh.Site):
         ) % (maanden,
              chips('school', [('vmbo', 'vmbo'), ('havo', 'havo'), ('vwo', 'vwo'), ('mbo', 'mbo'), ('werk', 'Ik werk'), ('anders', 'Iets anders')]),
              chips('leerweg', [('bol', 'bol (vooral school)'), ('bbl', 'bbl (vooral werken)'), ('weetniet', 'Weet ik niet')]),
-             chips('daarna', [('mbo', 'mbo'), ('hbo', 'hbo'), ('wo', 'universiteit'), ('werk', 'werken'), ('weetniet', 'Weet ik nog niet')]),
+             chips('daarna', [('mbo', 'mbo'), ('havo', 'havo'), ('hbo', 'hbo'), ('wo', 'universiteit'), ('werk', 'werken'), ('weetniet', 'Weet ik nog niet')]),
+             chips('fixus', [('ja', 'Ja'), ('nee', 'Nee'), ('weetniet', 'Weet ik niet')]),
              chips('bijbaan', [('ja', 'Ja'), ('nee', 'Nee')]),
              chips('wonen', [('thuis', 'Thuis'), ('kamers', 'Op kamers of zelf')]),
              ''.join('<option value="%s">%s</option>' % (esc(s), esc(n)) for s, n in gemeenten))

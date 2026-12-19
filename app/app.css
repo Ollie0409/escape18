@@ -136,5 +136,8 @@ input[type=file]{font:inherit;max-width:100%}
 .bronnen li{overflow-wrap:anywhere}
 .persoonlijk{background:var(--teal-soft);border-radius:14px;padding:14px;margin:1rem 0}
 .persoonlijk:empty{display:none}
+.vraag{background:var(--teal-soft);border-radius:11px;padding:8px 12px;margin:.5rem 0}
+.vraag .vraag-tekst{font-weight:700;margin:.2rem 0}
+.status-label{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--warn-soft);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.taak.net-klaar{animation:none}.balkje span{transition:none}}
 @media print{.tabs,.acties,#agenda-alles,.toast{display:none!important}}
