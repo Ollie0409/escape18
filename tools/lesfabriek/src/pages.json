@@ -226,5 +226,11 @@
   "build": "veilig-op-stage-20261207-98fa6f8-e28afa1",
   "data_sha1": "98fa6f8e4af92027e6add42bc0a0b72ca38ec85d",
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
+ },
+ "vl-klaar-voor-18": {
+  "engine": "vl-klaar-voor-18.html.tpl",
+  "build": "vl-klaar-voor-18-v1.2-20261219-9b99dab",
+  "data_sha1": "be1b4972c37efc55ccae24d7a62b7ceed0364b99",
+  "engine_sha1": "0c4d037292d6510a862dbb2c2d446252de3eff63"
  }
 }

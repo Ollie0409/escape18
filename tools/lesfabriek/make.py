@@ -28,7 +28,7 @@ PY = sys.executable
 # lessons whose data meet validate.py today; a regression here fails the check (the others are older and only listed)
 STRICT = {'bankzaken', 'g__rotterdam__rekening-blijft-liggen', 'huurder-rechten', 'je-eerste-papieren', 'je-eerste-stem', 'kopen-onder-druk',
           'lenen-en-rood-staan', 'maandbudget', 'mag-ik-werken', 'nu-kopen-later-betalen', 'rekening-blijft-liggen', 'samenwonen',
-          'studieschuld', 'toeslag-terugbetalen', 'veilig-op-stage', 'zorgpremie-achterstand'}
+          'studieschuld', 'toeslag-terugbetalen', 'veilig-op-stage', 'vl-klaar-voor-18', 'zorgpremie-achterstand'}
 
 
 def run(cmd, env=None, quiet=False):
@@ -74,6 +74,7 @@ def check():
     bad += run([PY, f'{F}/linkcheck.py', REPO]) != 0
     print('5. no lesson on the test (Route 18, pilotafwijking 4): no room text takes over 5 or more words of a check question')
     bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/route-18.json', '--quiet']) != 0
+    bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/vl-klaar-voor-18.json', '--quiet']) != 0  # Vlaamse demo 1.2 (19 Dec 2026)
     print('check: ' + ('OK' if not bad else f'{bad} problem(s)'))
     return 1 if bad else 0
 
