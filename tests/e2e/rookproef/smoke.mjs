@@ -4,7 +4,7 @@
 // Speelt als docent (Ja en Nee), 3 tweetallen (Ja), met script.google.com GEBLOKKEERD en daarna OK (gemockt).
 // Er gaat nooit iets naar Google. Exit 0 = GO, exit 1 = NO-GO. Eis: Playwright en Google Chrome op de machine.
 import fs from 'node:fs'; import { chromium } from 'playwright';
-import { playLesson, lessonData, waitQueueEmpty } from './play.mjs';
+import { playLesson, lessonData, waitQueueEmpty, lockCodeOf } from './play.mjs';
 import { installGoogleMock, newBackend, GOOGLE } from '../lib/backend-mock.mjs';
 const args = process.argv.slice(2); const local = args[0] === '--local'; if (local) args.shift();
 let BASE = local ? 'http://127.0.0.1:8590/escape18/' : args.shift(); const slugs = args;
@@ -37,12 +37,17 @@ for (const slug of slugs) {
       await t.locator('#tproj').click(); if (!(await t.locator('#pcode').isVisible())) bad(tag, 'projectiemodus toont geen code'); await t.keyboard.press('Escape');
       ok(tag, `docentenscherm klaar in ${Date.now() - t0} ms, code ${code}`);
       const L = await (async () => { const p = await c.newPage(); await p.goto(BASE + slug + '/?klas=' + code); await p.locator('form[data-form="start"]').waitFor({ timeout: 20000 }); const d = await lessonData(p); d.__build = await p.evaluate(() => (window.E18_BUILD || {}).version); await p.close(); return d; })();
-      const slot = L.rooms.map(r => r.digit).join(''); const ex = expected[slug] || {};
+      const slot = lockCodeOf(L); const ex = expected[slug] || {}; // Route 18 v1.2: the cabinet's code follows the planner
       if (ex.code && ex.code !== slot) bad(tag, `slotcode ${slot} ≠ pakket ${ex.code}`); if (ex.checked && ex.checked !== L.checked) bad(tag, `controledatum ${L.checked} ≠ pakket ${ex.checked}`); if (ex.build && ex.build !== L.__build) bad(tag, `les-build ${L.__build} ≠ pakket ${ex.build}`);
       if (CAT[slug] && CAT[slug].last_checked !== L.checked) bad(tag, `lessons.json ${CAT[slug].last_checked} ≠ les ${L.checked}`);
       const extra = [0, 1, 2].map(() => null); const pages = await Promise.all(extra.map(async (_, i) => { const x = await ctx(mode, backend); extra[i] = x; foreignAll.push(x.foreign); errsAll.push(x.errs); const p = await x.c.newPage(); await p.goto(BASE + slug + '/?klas=' + code); await p.locator('form[data-form="start"]').waitFor({ timeout: 20000 }); return p; }));
-      await Promise.all(pages.map((p, i) => playLesson(p, L, { wrongFirst: i === 1, hints: i === 2, feedback: true, maxSteps: 500 })));
+      await Promise.all(pages.map((p, i) => playLesson(p, L, { wrongFirst: i === 1, hints: i === 2, feedback: true, maxSteps: 500, boss: i === 0 && L.boss ? 'play' : undefined, bossOpts: { wrong: 3 } })));
       ok(tag, '3 tweetallen speelden de les uit, slot ging open');
+      if (L.boss) { // Route 18 v1.2 eindbaas (19 Dec 2026): tweetal 1 speelt hem uit, de andere twee slaan hem over; er wordt niets van verstuurd
+        const S = await pages[0].evaluate(() => window.E18_BOSS_SCORE || null);
+        if (!S || !(S.score > 0) || !S.rank) bad(tag, 'eindbaas niet uitgespeeld: ' + JSON.stringify(S)); else ok(tag, `eindbaas uitgespeeld: ${S.score} punten, ${S.rank}, ${S.right} goed, ${S.wrong} fout`);
+        const skipped = await pages[1].evaluate(() => window.E18_BOSS_SCORE || null); if (skipped) bad(tag, 'eindbaas-score zonder spelen');
+      }
       if (mode === 'ok') { for (const p of pages) await waitQueueEmpty(p, 30000); const n = new Set(backend.events().filter(e => e.cls === code && e.type !== 'teacher_start').map(e => e.session)).size; if (n !== 3) bad(tag, 'backend ziet ' + n + ' van 3 tweetallen'); else ok(tag, 'delen: 3 van 3 tweetallen aangekomen'); }
       else { const q = await pages[0].evaluate(() => JSON.parse(localStorage.getItem('e18q') || '[]').length); notes.push(`${tag}: ${q} events bleven in de wachtrij, les ging door (verwacht bij geblokkeerd)`); ok(tag, 'geblokkeerd: les werkt, wachtrij ' + q); }
     } catch (e) { bad(tag, 'uitzondering: ' + String(e.message).split('\n')[0]); }

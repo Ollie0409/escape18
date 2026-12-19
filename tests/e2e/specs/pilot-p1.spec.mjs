@@ -1,14 +1,16 @@
-// Added 5 Dec 2026 (pilot werkorder P1, Route 18 v1.0): control question, chosen option, answer.right and room.clue, lesson version,
+// Added 5 Dec 2026 (pilot werkorder P1, Route 18 v1.0; since 18 Dec 2026 v1.1, see route18-v11.spec.mjs): control question, chosen option, answer.right and room.clue, lesson version,
 // fair lock (no digits in the bar, no code field in the stop window), class strip, pupil "lastigst", Delen status line, report link.
 import { test, expect, SITE, teacherStart, playLesson, lessonData, waitQueueEmpty } from '../lib/fixtures.mjs';
 
-test('Route 18 v1.0: version, control question, choice and ctl, right and clue, class strip, lastigst @cross', async ({ page, context, mock }) => {
-  const t = await teacherStart(page, 'route-18');
+// Since Route 18 v1.2 (pilotafwijking 4) this runs on the v1.1 reserve address: room.clue is a v1.0 and v1.1 field (v1.2 sends room and sec only, see route18-v12.spec.mjs).
+test('Route 18 v1.1 (reserve address): version, control question, choice and ctl, right and clue, class strip, lastigst @cross', async ({ page, context, mock }) => {
+  const t = await teacherStart(page, 'route-18-v11');
   await expect(page.locator('#tcode')).toBeFocused();
   await expect(page.locator('#tsync')).toHaveText(/Delen: verbonden\./, { timeout: 15000 });
-  await expect(page.locator('#tdisc')).toContainText('Lesversie 1.0.');
+  await expect(page.locator('#tdisc')).toContainText('Lesversie 1.1.');
   await expect(page.locator('#tchanges')).toContainText('1.0');
-  expect(await page.evaluate(() => window.E18_BUILD.version)).toMatch(/^route-18-v1\.0-20261211-[0-9a-f]{7}$/);
+  await expect(page.locator('#tchanges')).toContainText('1.1');
+  expect(await page.evaluate(() => window.E18_BUILD.version)).toBe('route-18-v1.1-20261218-3151163'); // v1.1 (pilotafwijking 2), on the reserve address since v1.2
   expect(await page.locator('#trepmail a').getAttribute('href')).toContain(encodeURIComponent('docenten/klasrapport.html?klas=' + t.code));
 
   const p = await context.newPage();

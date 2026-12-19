@@ -93,8 +93,11 @@ export function seedClass(backend, lesson, { code = 'KLSAB', pairs = 4, wrongEve
     for (const R of lesson.rooms) {
       for (const Q of R.questions) {
         const wrong = (n++ + p) % wrongEvery === 0;
-        const wrongChoice = Q.type === 'number' ? Q.correct + 10 : Q.type === 'multi' ? [Q.options[0][0]] : (Q.options.find(o => o[0] !== Q.correct) || Q.options[0])[0];
-        batch.push(ev(s, 'answer', { room: R.id, q: Q.id, choice: wrong ? wrongChoice : Q.correct, first: !wrong, tries: wrong ? 2 : 1, hint: false, sec: 40 + p }));
+        // Route 18 v1.2: a sort puzzle logs item-bucket ids (wrong: the first item in another bucket), a spot puzzle the tapped line ids
+        const sortOf = bad => Q.items.map(([i], j) => i + '-' + (bad && j === 0 ? Q.buckets.find(x => x[0] !== Q.correct[i])[0] : Q.correct[i])).sort();
+        const right = Q.type === 'sort' ? sortOf(false) : Q.correct;
+        const wrongChoice = Q.type === 'sort' ? sortOf(true) : Q.type === 'spot' ? [Q.lines.find(l => !Q.correct.includes(l[0]))[0]] : Q.type === 'number' ? Q.correct + 10 : Q.type === 'multi' ? [Q.options[0][0]] : (Q.options.find(o => o[0] !== Q.correct) || Q.options[0])[0];
+        batch.push(ev(s, 'answer', { room: R.id, q: Q.id, choice: wrong ? wrongChoice : right, first: !wrong, tries: wrong ? 2 : 1, hint: false, sec: 40 + p }));
       }
       batch.push(ev(s, 'room', { room: R.id, sec: 300 + 10 * p }));
     }

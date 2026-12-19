@@ -6,7 +6,8 @@ import zlib from 'node:zlib';
 import fs from 'node:fs';
 import { REPO } from '../lib/servers.mjs';
 
-const nQ = L => L.rooms.reduce((s, R) => s + R.questions.length, 0);
+// puzzles a pair plays without bonus (Route 18 v1.2: the bonus puzzles are only offered to pairs ahead of time; playLesson skips them)
+const nQ = L => L.rooms.reduce((s, R) => s + R.questions.filter(Q => !Q.bonus).length, 0);
 const pupil = m => m.backend.events().filter(e => e.type !== 'teacher_start');
 function onceEach(m, L) {
   const ev = pupil(m);

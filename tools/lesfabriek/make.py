@@ -7,7 +7,9 @@
                                                       2. the lesson data of the new-format lessons passes validate.py (STRICT below;
                                                          the older lessons predate those rules and are listed, not failed);
                                                       3. every page with a CSP meta tag passes tools/csp.py, and every les/ page has one;
-                                                      4. every relative href and src in the site resolves (linkcheck.py).
+                                                      4. every relative href and src in the site resolves (linkcheck.py);
+                                                      5. Route 18: no room text takes over 5 or more words of a check question
+                                                         (checkoverlap.py, pilotafwijking 4).
   python3 tools/lesfabriek/make.py build [page ...]   build topic-engine pages from src into the repository (all pages if none
                                                       given), then run the CSP check on them.
   python3 tools/lesfabriek/make.py pdf <slug> ...     rebuild docent.pdf, and for a listed lesson also the checklist dag 1 and the
@@ -70,6 +72,8 @@ def check():
     print(f'   {len(pages)} pages')
     print('4. relative links')
     bad += run([PY, f'{F}/linkcheck.py', REPO]) != 0
+    print('5. no lesson on the test (Route 18, pilotafwijking 4): no room text takes over 5 or more words of a check question')
+    bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/route-18.json', '--quiet']) != 0
     print('check: ' + ('OK' if not bad else f'{bad} problem(s)'))
     return 1 if bad else 0
 

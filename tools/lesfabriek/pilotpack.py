@@ -182,6 +182,7 @@ class Lesson:
         self.nchk = len([q for q in d['check']['A'] if not q.get('control')])  # audit 4 Dec block 2: scored items; the control item comes on top
         self.nctl = len(d['check']['A']) - self.nchk
         self.rooms = d['rooms']; self.nrooms = len(self.rooms)
+        self.guide = d.get('guideMin') or 0  # Route 18 v1.1: board guide time per room (minutes)
         self.edition = edition; self.paper_pages = paper_pages
         self.short = next((f for f in t.get('faq', []) if re.search(r'\b30 minuten\b', f['q'])), None)
         m = re.search(r'klastimer op (\d+) minuten', self.short['a']) if self.short else None
@@ -236,6 +237,12 @@ def sec_lesplan(L):
         if sl.get('title') and p.get('title') == sl['title']:
             scr = f'Slotvraag onder Afsluiten. Leerlingenschermen: Mijn plan (als-dan-plan): "{d["plan"]["intro"]}" Niet verstuurd en niet bewaard. Of het papiertje "{sl["title"]}".'
         scr = scr.format(N=NUM.get(L.nchk, L.nchk).capitalize(), C=' en een controlevraag' if L.nctl else '', m=L.esc_min)
+        if L.guide and key == 'Escape':  # Route 18 v1.1 (18 Dec 2026): a fixed guide time per room on the board, stars on the pupil screens
+            scr = scr.replace('Projectiemodus toont per kamer een richttijd. Leerlingenschermen tonen geen klok.',
+                              f'Projectiemodus toont een richttijd van {L.guide} minuten per kamer. Leerlingenschermen tonen geen klok'
+                              + (', wel hun sterren voor vragen die in één keer goed zijn.' if d.get('accuracy') else '.'))
+        if key == 'Nabespreken' and 'vier stellingen' in p['text']:  # Route 18 v1.2, leren en belang (19 Dec 2026)
+            scr = 'Leerlingenschermen: de vier stellingen onder Praat erover met je buur. Docentenscherm: dezelfde stellingen onder Afsluiten; de antwoorden op het antwoordblad.'
         if 'at' in p:
             skip = r'Stop op' if OPT.get('stop_prefix') else r'(Op|Stop op)'
             pre = '' if re.match(rf'{skip} minuut {p["at"]}\b', p['text']) else f'<b>Stop op minuut {p["at"]}.</b> '
@@ -253,7 +260,7 @@ def sec_lesplan(L):
     h = head('Lesplan', L.title, sub, L.stop) + aud + f'<p><b>Doel.</b> {e(t["goal"])}</p>'
     h += f'<h2>Lesplan van {L.total} minuten<small>de tekst in kolom 3 staat zo op het docentenscherm</small></h2>'
     h += '<table><tr><th>Lesminuut</th><th>Duur</th><th>Wat u doet</th><th>Wat het scherm laat zien</th></tr>' + ''.join(rows) + '</table>'
-    h += f'<p class="small">De escape duurt {L.esc_min} minuten (minuut {L.esc_from} tot {L.stop}). De klastimer heeft de knoppen {L.timers}. Richttijd: de tijd van de escape gelijk verdeeld over de kamers. Met Esc ga je terug naar het docentenscherm.</p>'
+    h += f'<p class="small">De escape duurt {L.esc_min} minuten (minuut {L.esc_from} tot {L.stop}). De klastimer heeft de knoppen {L.timers}. ' + (f'Richttijd: {L.guide} minuten per kamer. Daarna de eindcheck en de vraag Snel klaar? op het eindscherm.' if L.guide else 'Richttijd: de tijd van de escape gelijk verdeeld over de kamers.') + ' Met Esc ga je terug naar het docentenscherm.</p>'
     h += f'<h2>De {NUM.get(L.nrooms, L.nrooms)} kamers<small>kern per kamer, zoals onder Nabespreken per kamer</small></h2>'
     for i, r in enumerate(L.rooms, 1):
         where = f' ({e(r["where"])})' if r.get('where') else ''
@@ -326,6 +333,8 @@ def sec_checklist(L):
         key = {**ALIAS, **OPT.get('alias', {})}.get(p['title'], p['title'])
         if key == 'Reserve': continue
         txt = SHORT.get(key, sents(p['text'])[0]).format(n=n, c=' en een controlevraag' if L.nctl else '')
+        if key == 'Klassikale start' and 'klasvideo' in p['text']: txt = 'schermen dicht, de klasvideo (of de tekst van de spelleiderskaart). Nog geen datum of regel.'  # Route 18 v1.2, 19 Dec 2026
+        if key == 'Nabespreken' and 'vier stellingen' in p['text']: txt = 'score, dan de vier stellingen van het eindscherm (stemmen met de vingers).'  # Route 18 v1.2, leren en belang, 19 Dec 2026
         label = key if key in SHORT and not OPT.get('title_label') else p['title']
         h += f'<tr><td style="width:19px">{cb}</td><td class="m">{p["from"]} tot {p["to"]}</td><td>{e(label)}: {e(txt)}</td></tr>'
     h += '</table>'
@@ -386,7 +395,7 @@ def sec_gids(L):
     h += f'<li>Open <b>{L.url}/#docent</b> op het digibord. Alleen via deze docentlink ziet u de knop Voor de docent; leerlingen zien hem niet.</li>'
     h += '<li>Bovenaan staan de knoppen Projectiemodus, Probleem?, Naar het leerlingscherm.</li>'
     h += '<li>Kies Ja of Nee bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Er is geen standaardkeuze. Tik dan op <b>Start de les</b>. U ziet de klascode van 5 tekens, de korte link en een QR-code.</li>'
-    h += f'<li>Kies bij de klastimer een tijd ({L.timers}). De les zelf is {L.esc_min} min. Tik op <b>Projectiemodus</b>: groot op het bord, met klok, klascode, link, QR, de regels en een richttijd per kamer. Esc brengt u terug.</li>'
+    h += f'<li>Kies bij de klastimer een tijd ({L.timers}). De les zelf is {L.esc_min} min. Tik op <b>Projectiemodus</b>: groot op het bord, met klok, klascode, link, QR, de regels en een richttijd ' + (f'van {L.guide} minuten per kamer' if L.guide else 'per kamer') + '. Esc brengt u terug.</li>'
     h += f'<li>Op het stopmoment (minuut {L.stop}) tikt u op <b>Stop de escape</b>. Het bord zegt wat leerlingen nu doen. Hun schermen hebben geen verbinding met uw scherm: ze tikken zelf op We stoppen.</li>'
     h += '<li>Antwoorden en de code staan in gesloten vakken <b>Toon antwoorden</b> ("Niet tonen op het bord"). Eerst komt "Dit is voor de docent. Laat dit niet aan leerlingen zien." Open ze alleen als het bord uit staat. Of gebruik het geprinte antwoordblad.</li>'
     h += '<li>Na de les: <b>Lesverslag</b> (alleen op uw scherm, printen kan) en <b>Hoe ging de les?</b> (verstuurd als u op Verstuur feedback tikt).</li></ol>'
@@ -607,8 +616,34 @@ def main():
         L = Lesson(d, edition, paper_pages)
         pg.close(); pg = br.new_page()  # fresh page: the lesson page's CSP would block the inline styles
 
+        def v12words(htm):
+            # Route 18 v1.2 (pilotafwijking 4): the rooms are cases ("zaken") and the lock is the cabinet; the code follows the planner on the cabinet.
+            # The product name "Kamers op papier" and the lesson "Op kamers" stay.
+            if not d.get('prologue'): return htm
+            # Factcheck 18 Dec 2026 (E1 to E7): v1.2 has no room key and no lock but a cabinet; per case only the seconds go out (event room: room, sec),
+            # at the cabinet whether it opened and after how many seconds (event lock). The answer of a sort or spot puzzle is a list of short codes.
+            for a_, b_ in [('Gaat het slot niet open? Kijk of de cijfers in de volgorde van de kamers staan.', 'Gaat de kast niet open? Leg de briefjes in de volgorde van de jaarplanner op de kast, niet in de volgorde van de zaken.'),
+                           ('Het slot zegt dat het nog niet opengaat. Kijk of de cijfers in de volgorde van de kamers staan.', 'De kast gaat niet open. Kijk of de briefjes in de volgorde van de jaarplanner op de kast liggen, niet in de volgorde van de zaken.'),
+                           ('Na drie foute codes laat het slot per kamer het cijfer zien.', 'Na drie foute codes laat de kast de code zien.'),
+                           ('<h3>Het slot gaat niet open</h3>', '<h3>De archiefkast gaat niet open</h3>'),
+                           ('Per kamer: seconden en hoe vaak het tweetal de kamersleutel probeerde (0 tot 2). Bij het slot: seconden, slot open.', 'Per zaak: seconden. Bij de archiefkast: seconden en of hij openging.'),
+                           ('het eerst gekozen antwoord (een letter of getal)', 'het eerst gekozen antwoord (een letter, een getal of een lijstje korte codes; nooit getypte tekst)'),
+                           ('welk antwoord jullie eerst kozen (een letter of een getal)', 'welk antwoord jullie eerst kozen (een letter, een getal of een lijstje korte codes, nooit getypte tekst)'),
+                           ('hoeveel seconden een vraag en een kamer duurden, hoe vaak jullie de kamersleutel probeerden (0 tot 2), of het slot openging,', 'hoeveel seconden een puzzel en een zaak duurden, of de archiefkast openging,'),
+                           ('Kamers, tips, slot, check en eindscherm werken bij Ja en bij Nee.', 'Zaken, tips, archiefkast, check en eindscherm werken bij Ja en bij Nee.'),
+                           ('<b>Code van het slot.</b>', '<b>Code van de archiefkast.</b>'), ('anders kan een volgende klas het slot openen zonder te spelen', 'anders kan een volgende klas de kast openen zonder te spelen'),
+                           ('Lees de code van het slot niet voor.', 'Lees de code van de kast niet voor.'), ('de antwoorden en de code van het slot', 'de antwoorden en de code van de archiefkast'),
+                           ('Kamers op papier, 1 per tweetal.', 'Kamers op papier (de papieren versie, blad 11), 1 per tweetal.'), ('Een set kamers op papier voor dit tweetal.', 'Kamers op papier (blad 11) voor dit tweetal.')]:
+                htm = htm.replace(a_, b_)
+            keep = {'Kamers op papier': '\x00A', 'op kamers': '\x00B', 'Op kamers': '\x00C', '<span>Kamers</span>': '\x00D'}  # D: "Kamers" (wonen) on the evaluation sheet
+            for k_, v_ in keep.items(): htm = htm.replace(k_, v_)
+            htm = re.sub(r'\b([Kk])amer(s)?\b', lambda m: ('Z' if m.group(1) == 'K' else 'z') + ('aken' if m.group(2) else 'aak'), htm)
+            for k_, v_ in keep.items(): htm = htm.replace(v_, k_)
+            return htm
+
         def render(name, htm, foot=True):
             fn = f'{td}/{name}.pdf'
+            htm = v12words(htm)
             pg.set_content(htm); pg.wait_for_timeout(150)
             if OPT.get('breaks'):
                 miss = pg.evaluate('''bs => bs.filter(b => { let best = null;
@@ -625,6 +660,12 @@ def main():
         # generated 06 and 09. All after section 05, so the answer sheet (04) stays on page 9 (Lesdag link #page=9).
         repo_pdf = lambda n: f'{REPO}/docenten/{n}' if os.path.exists(f'{REPO}/docenten/{n}') else None
         extra = {'bij-storing.pdf': repo_pdf('bij-storing.pdf')}
+        if d.get('prologue') and extra['bij-storing.pdf'] and os.path.exists(f'{REPO}/docenten/bij-storing.html'):
+            # Route 18 v1.2 (factcheck 18 Dec 2026, E2 and E3): the static sheet speaks of rooms and the lock; this pack gets the same sheet in v1.2 words.
+            # On its own page: the sheet's CSP meta would stay on the shared page (set_content writes into the same document) and block the styles
+            # of every section rendered after it.
+            pg2 = br.new_page(); pg2.set_content(v12words(open(f'{REPO}/docenten/bij-storing.html', encoding='utf-8').read())); pg2.wait_for_timeout(150)
+            extra['bij-storing.pdf'] = f'{td}/07b-storing.pdf'; pg2.pdf(path=extra['bij-storing.pdf'], prefer_css_page_size=True, print_background=True); pg2.close()
         has66 = bool(repo_pdf('klasstrook.pdf'))
         paper66 = {n: (repo_pdf(n) if has66 else None) for n in ('klasstrook.pdf', 'exit-ticket.pdf', 'evaluatie-docent.pdf')}
         lp = render('01-lesplan', sec_lesplan(L))
