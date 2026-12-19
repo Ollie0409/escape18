@@ -6,7 +6,7 @@ SLUGS = ['zorgpremie-achterstand','lenen-en-rood-staan','huurder-rechten','toesl
 REPO = os.environ.get('CL_REPO', os.path.dirname(os.path.dirname(F)))  # 1 Dec 2026: docent.pdf page count read from here
 OUT = os.environ.get('CL_OUT', f'{F}/site/docenten')
 LEVEL = {s: 'havo en vwo' for s in ['belasting-terug','eerste-bijbaan','op-kamers','rekening-blijft-liggen','route-18','studiefinanciering','verzekerd']}
-WORD = {1: 'Eén pagina', 2: "Twee pagina's", 3: "Drie pagina's", 4: "Vier pagina's", 5: "Vijf pagina's"}
+WORD = {1: 'Eén pagina', 2: "Twee pagina's", 3: "Drie pagina's", 4: "Vier pagina's", 5: "Vijf pagina's", 6: "Zes pagina's", 7: "Zeven pagina's"}  # 6 and 7: Verzekerd v1.2 (19 Dec 2026)
 BASE = 'ollie0409.github.io/escape18'
 CONTACT = 'olivierrunge@gmail.com'  # 3 Dec 2026 (overzichtschat, H-PDF-CONTACT): one contact address everywhere
 e = lambda x: html.escape(str(x), quote=False)
