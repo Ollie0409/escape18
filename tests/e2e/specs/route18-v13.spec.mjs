@@ -127,7 +127,7 @@ test('three goals on the start screen and in the prologue, without a date or a r
 });
 
 // ---------- clock, pacing line, Tijd! ----------
-test('class clock and guide time on the pupil screen; a pacing line when behind; at 00:00 Tijd! and the same lock event as We stoppen; nothing else is sent', async ({ page, context, mock }) => {
+test('class clock and guide time on the pupil screen; a pacing line when behind; Nog 1 minuut! at 1:00; at 00:00 Tijd! and the same lock event as We stoppen; nothing else is sent', async ({ page, context, mock }) => {
   const t = await teacherStart(page, 'route-18');
   const p = await context.newPage();
   await p.clock.install({ time: new Date('2027-01-12T13:00:00Z') });
@@ -141,8 +141,14 @@ test('class clock and guide time on the pupil screen; a pacing line when behind;
   await p.clock.fastForward('06:30'); await p.clock.runFor(600);
   await expect(p.locator('#v13pace')).toBeVisible();
   await expect(p.locator('#v13left')).toHaveText(/^17:\d\d$/);
-  await p.clock.fastForward('18:00'); await p.clock.runFor(600);
+  await expect(p.locator('#v13warn')).toHaveCount(0);
+  const [m1, s1] = (await p.locator('#v13left').textContent()).trim().split(':').map(Number);
+  await p.clock.fastForward((m1 * 60 + s1 - 30) * 1000); await p.clock.runFor(600); // half a minute left: "Nog 1 minuut!", still on the puzzle
+  await expect(p.locator('#v13warn')).toContainText('Nog 1 minuut');
+  await expect(p.locator('#stoph')).toHaveCount(0);
+  await p.clock.fastForward('00:40'); await p.clock.runFor(600);
   await expect(p.locator('#stoph')).toContainText('Tijd!');
+  await expect(p.locator('#v13warn')).toHaveCount(0);
   await expect(p.locator('[data-act="p-back"]')).toHaveCount(0);
   await p.locator('#pskip').click();
   await expect(p.locator('form[data-form="check"][data-phase="end"]')).toBeVisible();

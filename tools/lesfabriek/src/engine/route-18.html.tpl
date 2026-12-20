@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-cRI1PRY1Vb3xaaGqnIIu4jGv4vxS0vYXhKkLJ/BqJwc=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-kl8J8/98zeF2PvxxgTM0GJdIea2moUrJNN2yNzUUVlE=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -958,6 +958,10 @@ html.v13 .v12-rows .v12-item{grid-template-columns:minmax(0,44%) minmax(0,1fr)}
 @media (min-width:861px){html.v13 .v12-cards .v12-item{position:relative;min-height:60px;padding:6px 262px 6px 12px}
 html.v13 .v12-cards .v12-item legend{padding:6px 0}html.v13 .v12-cards .v12-item .opts{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:246px;flex-wrap:nowrap;gap:6px}html.v13 .v12-cards .v12-item .opt{flex:1 1 auto;min-height:44px;padding:6px 10px;white-space:nowrap}}
 html.v13 .e18-ra{padding-top:4px}
+.v13-warn{background:var(--warn-soft);border-left-color:var(--warn)}
+.v13-goalgot.pop{animation:v13pop .5s .35s both}@keyframes v13pop{0%{transform:scale(.92);opacity:.4}60%{transform:scale(1.03);opacity:1}100%{transform:none}}
+@media (min-width:861px){html.v13 .esc-hud{padding:9px 18px}html.v13 .esc-hud .esc-stars{padding:4px 12px}}
+@media (prefers-reduced-motion:reduce){.v13-goalgot.pop{animation:none}}
 /* a note document keeps its light paper in dark mode: its own text dark too (it was light on light in v1.2) */
 html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v13 .v12-notitie>.v12-count{color:#10262f}
 /* ===== Route 18 v1.3 end ===== */
@@ -977,7 +981,7 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .bx-hud .bx-pausebtn{grid-area:p;color:inherit;border-color:currentColor;background:transparent}
 .bx-time{grid-area:c;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}.bx-time p{margin:0;font:800 22px/1 var(--mono);min-width:3.2em}.bx-time p small{display:block;font:600 12px/1.3 var(--body)}
 .bx-hud .bx-bar{height:16px;background:#ffffff33}.bx-hud .bx-bar i{background:var(--sun)}
-.bx-time.low .bx-bar i{background:#f08a3c}.bx-time.crit .bx-bar i{background:#f08a90}.bx-time.wait .bx-bar i{opacity:.45}
+.bx-lat{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;border-radius:2px;transition:left .3s ease-out}.bx-time.low .bx-bar i{background:#f08a3c}.bx-time.crit .bx-bar i{background:#f08a90}.bx-time.wait .bx-bar i{opacity:.45}
 .bx-tchip{position:absolute;right:6px;top:-10px;padding:2px 8px;border-radius:8px;background:var(--panel);color:var(--ink);font:800 15px/1.2 var(--body);pointer-events:none;animation:bxup .6s ease-out both}
 @keyframes bxup{from{transform:translateY(8px) scale(.6)}25%{transform:translateY(0) scale(1)}75%{transform:translateY(-4px) scale(1)}to{transform:translateY(-14px) scale(.4)}}
 .bx-stage{position:relative}.bx-stage h2{margin:0;font:700 clamp(21px,2.4vw,26px)/1.3 var(--body)}.bx-type{margin:0;font:600 13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
@@ -985,10 +989,11 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .bx-chips{display:flex;flex-wrap:wrap;gap:10px}.bx-chipb{min-height:52px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:600 18px/1.2 var(--body);cursor:pointer}
 .bx-chipb:hover{border-color:var(--teal)}.bx-chipb[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}.bx-chipb[aria-pressed="true"]::before{content:"✓ "}
 .bx-chipb:focus-visible,.bx-part:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.bx-tapn{margin:0;font-weight:600;color:var(--muted)}
-.bx-stamp{position:absolute;left:50%;top:42%;z-index:2;padding:8px 16px;border-radius:12px;font:800 24px/1 var(--display);white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);animation:bxstamp .6s ease-out both}
-.bx-stamp.ok{background:var(--ok);color:var(--bg)}.bx-stamp.no{background:var(--sunk);color:var(--ink);border:2px solid var(--line);transform:translate(-50%,-50%)}
-@keyframes bxstamp{0%{transform:translate(-50%,-50%) scale(1.35) rotate(-7deg)}22%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}78%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}to{transform:translate(-50%,-62%) scale(.3) rotate(-3deg)}}
-.bx-stamp.no{animation-name:bxno}@keyframes bxno{0%{transform:translate(-50%,-50%) scale(.85)}20%{transform:translate(-50%,-50%) scale(1)}80%{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(.3)}}
+.bx-res{margin:0;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}.bx-res p{margin:0}.bx-res.no,.bx-res.near{background:var(--warn-soft);border-color:var(--warn)}.bx-res.ok{border-color:var(--ok)}
+.bx-stamp{display:inline-block;margin-right:4px;padding:3px 12px;border-radius:10px;font:800 19px/1.2 var(--display);white-space:nowrap;vertical-align:baseline}
+.bx-stamp.ok{background:var(--ok);color:var(--bg)}.bx-stamp.no{background:var(--sunk);color:var(--ink);border:2px solid var(--line)}
+.bx-res.pop .bx-stamp{animation:bxpill .45s cubic-bezier(.3,1.6,.5,1)}.bx-res.no.pop{animation:bxshake .36s ease-out}
+@keyframes bxpill{0%{transform:scale(1.5) rotate(-6deg)}60%{transform:scale(.95) rotate(-2deg)}to{transform:none}}@keyframes bxshake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 /* Stamp and clock chip (ZOU 8, review 19 Dec 2026): they only scale and move, never fade, so their text keeps its full contrast (above 4.5:1) for
    all 650 ms they are in view; with reduced motion they stand still and go. */
 .bx-prev{margin:0;padding:8px 12px;border-radius:10px;background:var(--warn-soft);color:var(--ink)}.bx-prev b{margin-right:4px}
@@ -1014,11 +1019,79 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .bx-hudline{display:block;margin-top:1px;font:700 12px/1.2 var(--body);white-space:nowrap}.bx-banner{margin:0;padding:10px 14px;border-radius:12px;background:var(--sun);color:var(--sun-ink);font-weight:700}
 .bx-openline{margin:0;padding:8px 12px;border-radius:10px;background:var(--sunk);color:var(--ink);font-weight:600}
 .bx-win{border:3px solid var(--sun)}.bx-win p{margin:0}
+.bx-won{position:relative;isolation:isolate;overflow:hidden;align-items:center;text-align:center;color:#fff;border:3px solid var(--sun);background:radial-gradient(90% 70% at 50% 28%,#1d4550,#0f262e 55%,#081419)}
+.bx-won>*{position:relative;z-index:2}.bx-won p{color:#dbe7e5}.bx-won .eyebrow{color:#f6c75a}.bx-won h1{color:#fff}.bx-won .bx-final,.bx-won .bx-final span{color:#fff}.bx-won .bx-result,.bx-won .row{justify-content:center}
+.bx-won{max-width:none}.bx-won .bx-rank{color:var(--sun-ink);font-size:24px}.bx-won .bx-rec{background:#ffffff1f;color:#fff}.bx-won .bx-rec.new{background:var(--sun);color:var(--sun-ink)}.bx-won .bx-learn summary{color:#fff}.bx-won .bx-learn li{text-align:left}
+.bx-won .btn.esc-go{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}.bx-won .btn.ghost{background:transparent;color:#fff;border-color:#fff}.bx-won .btn:focus-visible{outline-color:#fff}
+.bx-wonstory{font-weight:700;font-size:18px}.bx-glow{position:absolute;z-index:0;left:50%;top:20%;width:440px;height:440px;margin:-220px;border-radius:50%;background:radial-gradient(closest-side,#f2b43c38,#f2b43c00)}
+.bx-trophy{position:relative;width:118px;height:118px;margin:2px auto 0}.bx-trophy svg{position:relative;z-index:1;display:block;width:100%;height:100%}
+.bx-rays{position:absolute;left:50%;top:50%;width:270px;height:270px;margin:-135px;border-radius:50%;background:repeating-conic-gradient(#f2b43c33 0 8deg,#f2b43c00 0 22.5deg);-webkit-mask:radial-gradient(closest-side,#000 30%,#0000);mask:radial-gradient(closest-side,#000 30%,#0000)}
+.bx-fx{position:absolute;z-index:3;left:50%;top:20%;width:0;height:0;pointer-events:none}.bx-fx i{position:absolute;margin:-4px;border-radius:1px}
+.bx-won.play .bx-trophy svg{animation:bxtrophy .6s .1s cubic-bezier(.3,1.5,.5,1) both}.bx-won.play .bx-rays{animation:bxrays 2.4s ease-out both}
+.bx-won.play #bossh{animation:bxpop .45s .35s cubic-bezier(.3,1.6,.5,1) both}.bx-won.play .bx-rank{animation:bxpop .45s .75s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes bxtrophy{from{transform:translateY(-40px) scale(.4) rotate(-12deg)}to{transform:none}}@keyframes bxrays{from{transform:scale(.3) rotate(0)}to{transform:scale(1) rotate(60deg)}}@keyframes bxpop{from{transform:scale(.6)}to{transform:none}}
+.bx-stamp.near{background:var(--sun);color:var(--sun-ink)}.bx-swipe{background:transparent;border:0;box-shadow:none;padding-left:0;padding-right:0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bx-hud{background:var(--panel);color:var(--ink);border:2px solid var(--line)}:root:not([data-theme="light"]) .bx-hud .bx-bar{background:var(--line)}}
 :root[data-theme="dark"] .bx-hud{background:var(--panel);color:var(--ink);border:2px solid var(--line)}:root[data-theme="dark"] .bx-hud .bx-bar{background:var(--line)}
 @media (max-width:640px){.bx-hud{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "s p" "c c";padding:10px 12px}.bx-final{font-size:44px}}
 @media (max-width:420px){.bx-tf{grid-template-columns:1fr}.bx-mhead .k{min-width:0}}
-@media (prefers-reduced-motion:reduce){.bx-stamp,.bx-stamp.no,.bx-tchip{animation:none!important}.bx-combo.pop,.bx-part.found{animation:none}.bx-rec .v12-burst{display:none}.bx-bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.bx-won .bx-trophy svg,.bx-won .bx-rays,.bx-won #bossh,.bx-won .bx-rank{animation:none!important}.bx-fx{display:none}.bx-lat{transition:none}}
+@media (prefers-reduced-motion:reduce){.bx-stamp,.bx-stamp.no,.bx-tchip,.bx-res{animation:none!important}.bx-combo.pop,.bx-part.found{animation:none}.bx-rec .v12-burst{display:none}.bx-bar i{transition:none}}
+/* ===== E18 vormen v1 begin: source tools/lesfabriek/src/vormen/vormen.css, copied into each template by tools/lesfabriek/vormen.py sync ===== */
+/* Veeg (swipe card), Tijdlijn (cards on pins) and Schuif (slider). Meaning never rests on colour alone: tags and badges carry a sign and a word,
+   the card that is up has a pointer sign and aria-pressed, the reveal of the slider has words. Nothing fades (contrast stays); motion only moves. */
+.vf{display:grid;gap:12px}.vf-deck{position:relative;padding-bottom:12px}
+.vf-under{position:absolute;left:14px;right:14px;top:10px;bottom:0;border:2px solid var(--line);border-radius:18px;background:var(--panel)}.vf-u2{left:28px;right:28px;top:20px;bottom:-6px;background:var(--sunk)}
+.vf-card{position:relative;z-index:1;display:grid;align-content:center;gap:8px;min-height:150px;padding:34px 18px 22px;border:2px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);text-align:center;box-shadow:0 6px 16px #10262f1f;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.vf-card h2{margin:0;font:700 clamp(21px,2.4vw,26px)/1.3 var(--body)}.vf-card .bx-type{justify-self:center}
+.vf-drag{cursor:grabbing;transition:none}.vf-back{transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+.vf-armL{border-color:var(--stop)}.vf-armR{border-color:var(--ok)}
+.vf-tag{position:absolute;top:8px;padding:3px 10px;border-radius:99px;font:800 15px/1.3 var(--body);color:var(--bg);transform:scale(0);pointer-events:none}.vf-tl{left:10px;background:var(--stop);transform-origin:left center}.vf-tr{right:10px;background:var(--ok);transform-origin:right center}
+.vf-hint{margin:0;text-align:center;color:var(--muted);font-weight:600}@media (max-width:640px){.vf-wide{display:none}}
+.vf-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vf-b{min-height:60px;font-size:20px;border-radius:14px}.vf-ar{font-weight:800}
+.vf-ghost{position:fixed;z-index:60;margin:0;pointer-events:none;animation:vfR .55s cubic-bezier(.5,0,.8,.4) forwards}.vf-ghost.vf-goL{animation-name:vfL}
+.vf-ghost.vf-ok{border-color:var(--ok);border-width:3px}.vf-ghost.vf-no{border-color:var(--stop);border-width:3px}.vf-ghost.vf-goR.vf-no{animation-name:vfRno}.vf-ghost.vf-goL.vf-no{animation-name:vfLno}
+.vf-badge{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--ok);color:var(--bg);font:800 36px/1 var(--body)}.vf-no .vf-badge{background:var(--stop)}
+@keyframes vfR{from{transform:var(--vf-from)}to{transform:translateX(110vw) rotate(24deg)}}@keyframes vfL{from{transform:var(--vf-from)}to{transform:translateX(-110vw) rotate(-24deg)}}
+@keyframes vfRno{0%{transform:var(--vf-from)}12%{transform:var(--vf-from) translateX(-10px)}24%{transform:var(--vf-from) translateX(10px)}36%{transform:var(--vf-from) translateX(-6px)}to{transform:translateX(110vw) rotate(24deg)}}
+@keyframes vfLno{0%{transform:var(--vf-from)}12%{transform:var(--vf-from) translateX(10px)}24%{transform:var(--vf-from) translateX(-10px)}36%{transform:var(--vf-from) translateX(6px)}to{transform:translateX(-110vw) rotate(-24deg)}}
+.vl{display:grid;gap:12px}.vl-turn{margin:0;font-weight:600}.vl-turn b{font-weight:800}
+.vl-tray{display:flex;flex-wrap:wrap;gap:10px;min-height:68px;margin:0;padding:10px;list-style:none;border:2px dashed var(--line);border-radius:14px;background:var(--sunk)}.vl-none{align-self:center;color:var(--muted);font-weight:600}
+.vl-card{position:relative;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:600 17px/1.25 var(--body);text-align:left;cursor:grab;box-shadow:0 2px 0 var(--line);-webkit-user-select:none;user-select:none}
+.vl-card:hover{border-color:var(--teal)}.vl-card.up{border-color:var(--teal);background:var(--teal-soft);box-shadow:0 0 0 3px var(--teal)}.vl-upm{color:var(--teal);font-size:.8em}
+.vl-card:focus-visible,.vl-pin:focus-visible,.vs-step:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.vl-line{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.vl-line::before,.vl-line::after{content:"";position:absolute;left:8px;right:8px;top:23px;height:6px;border-radius:4px;background:var(--line)}.vl-line::after{background:var(--teal);transform:scaleX(0);transform-origin:left}
+.vl-line.vl-full::after{animation:vlfill .6s ease-out both}@keyframes vlfill{from{transform:scaleX(0)}60%{transform:scaleX(1)}to{transform:scaleX(1)}}
+.vl-slot{position:relative;z-index:1;display:grid;align-content:start;gap:8px;min-width:0}
+.vl-pin{display:grid;justify-items:center;align-content:start;gap:6px;width:100%;min-height:72px;padding:12px 4px 8px;border:2px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:700 16px/1.2 var(--body);text-align:center;cursor:pointer}
+button.vl-pin:hover,.vl-over button.vl-pin{border-color:var(--teal);background:var(--teal-soft)}.vl-pinend{cursor:default}
+.vl-dot{width:24px;height:24px;border-radius:50%;border:5px solid var(--teal);background:var(--panel)}.vl-pinend .vl-dot{border-color:var(--sun);background:var(--sun)}
+.vl-here{display:grid;gap:6px;margin:0;padding:0;list-style:none}.vl-here .vl-card{width:100%;font-size:15.5px;padding:6px 10px}
+.vl-move{transition:transform .38s cubic-bezier(.2,.9,.3,1.15)}.vl-hit .vl-dot{animation:vlhit .45s ease-out}.vl-land{animation:vlland .4s ease-out}
+@keyframes vlhit{40%{transform:scale(1.45)}}@keyframes vlland{30%{transform:translateY(-4px) scale(1.04)}}
+.vl-ghost{position:fixed;z-index:60;margin:0;pointer-events:none;box-shadow:0 10px 24px #10262f40;transform:rotate(-2deg)}.vl-lift{border-style:dashed}
+@media (min-width:641px){.vl-card{touch-action:none}}
+@media (max-width:640px){.vl-line{grid-auto-flow:row;grid-auto-columns:auto;gap:4px}.vl-line::before,.vl-line::after{left:21px;right:auto;top:10px;bottom:10px;width:6px;height:auto}.vl-line::after{transform:scaleY(0);transform-origin:top}
+  .vl-line.vl-full::after{animation-name:vlfillv}@keyframes vlfillv{from{transform:scaleY(0)}60%{transform:scaleY(1)}to{transform:scaleY(1)}}
+  .vl-pin{grid-auto-flow:column;justify-content:start;align-items:center;justify-items:start;min-height:52px;padding:6px 8px;text-align:left}.vl-here{padding-left:44px}.vl-card{touch-action:manipulation}}
+.vs{display:grid;gap:8px}.vs-val{margin:0;text-align:center;font:800 48px/1 var(--display)}.vs-val span{font:600 20px/1 var(--body)}.vs-val b{display:inline-block}.vs-tick{animation:vstick .22s ease-out}@keyframes vstick{40%{transform:scale(1.18)}}
+.vs-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.vs-step{width:52px;height:52px;border:2px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink);font:800 26px/1 var(--body);cursor:pointer}.vs-step:hover{border-color:var(--teal)}
+.vs-range{width:100%;height:48px;margin:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
+.vs-range::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:linear-gradient(90deg,var(--teal) var(--vs-k,50%),var(--line) var(--vs-k,50%))}
+.vs-range::-webkit-slider-thumb{width:40px;height:40px;margin-top:-13px;border:4px solid var(--ink);border-radius:50%;background:var(--sun);-webkit-appearance:none;appearance:none}
+.vs-range::-moz-range-track{height:14px;border-radius:9px;background:var(--line)}.vs-range::-moz-range-progress{height:14px;border-radius:9px;background:var(--teal)}
+.vs-range::-moz-range-thumb{width:32px;height:32px;border:4px solid var(--ink);border-radius:50%;background:var(--sun)}
+.vs-range:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:8px}
+.vs-ends{display:flex;justify-content:space-between;margin:0;color:var(--muted);font-weight:600}
+.vs-rev{position:relative;height:64px;margin:4px 36px 0}.vs-revbar{position:absolute;left:0;right:0;top:28px;height:8px;border-radius:5px;background:var(--line)}
+.vs-mark{position:absolute;top:20px;width:24px;height:24px;margin-left:-12px;border-radius:50%;font-style:normal}.vs-mark span{position:absolute;left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:6px;white-space:nowrap;font:700 13px/1.3 var(--body)}
+.vs-true{z-index:1;border:3px solid var(--ok);background:var(--ok)}.vs-true span{bottom:28px;background:var(--ok);color:var(--bg)}.vs-mine{border:3px dashed var(--ink);background:var(--panel)}.vs-mine span{top:28px;background:var(--sunk);color:var(--ink)}
+.vs-slide{transition:left .6s cubic-bezier(.2,.9,.3,1.1)}
+@media (max-width:420px){.vf-btns{grid-template-columns:1fr 1fr;gap:8px}.vf-b{font-size:18px;padding-left:8px;padding-right:8px}.vs-val{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.vf-ghost,.vl-ghost{display:none}.vl-move,.vf-back,.vs-slide{transition:none}.vl-hit .vl-dot,.vl-land,.vs-tick,.vl-line.vl-full::after{animation:none}.vl-line.vl-full::after{transform:none}}
+/* ===== E18 vormen v1 end ===== */
 </style>
 <script src="../config.js"></script>
 </head>
@@ -1871,7 +1944,17 @@ window.E18_LESSON=@@E18_LESSON@@;
     bxOpenLine: s => `Jullie eindbaastijd staat vast: ${s} seconden. Eerst de eindcheck. Neem de tijd: dat kost geen eindbaastijd.`, bxOpenSkip: 'De klastimer is bijna op: de eindbaas slaan jullie over. Neem rustig de tijd voor de eindcheck.', bxHud: s => `eindbaas ${s} s`, bxHudSr: s => `Starttijd van de eindbaas: ${s} seconden.`, bxBanner: (s, a, b, c) => `Eindbaas! De les is bijna om: jullie hebben ${s} seconden. Goed: ${a} seconden erbij. Fout: ${b} eraf, bij waar of niet waar ${c}.`, bxStop: 'Stoppen',
     bxSayOk: (s, n, m) => `Goed. ${s ? s + ' seconden erbij.' : 'De klok staat op jullie starttijd.'} ${n} op rij, punten keer ${m}.`, bxSayNo: (s, x) => `Niet goed. ${s} seconden eraf. ${x}`, bxSay30: 'Nog 30 seconden.', bxSay10: 'Nog 10 seconden.',
     bxSayFound: (x, a, n) => `Gevonden: ${x} Nu ${a} van ${n}.`, bxSayNot: (x, s) => `Geen teken van nep. ${s} seconden eraf. ${x}`,
-    bxPlay: (a, b, p, g, f, w) => `Eindbaas: starttijd ${a} s, gespeeld ${b} s, ${p} punten, goed ${g}, fout ${f}${w ? ', verslagen' : ''}.`
+    bxPlay: (a, b, p, g, f, w) => `Eindbaas: starttijd ${a} s, gespeeld ${b} s, ${p} punten, goed ${g}, fout ${f}${w ? ', verslagen' : ''}.`,
+    // eindbaas forms (concept-afwijking 11, 20 Dec 2026): only with the boss field swipe or the item types line and slider
+    bxSwipeK: 'Veeg: waar of niet waar?', bxSwipeHint: 'Klopt het? Veeg de kaart naar rechts. Klopt het niet? Veeg naar links. Of tik op een knop.', bxSwipeKeys: 'De pijltjes op je toetsenbord werken ook.',
+    bxRuleForms: 'Onderweg komen ook een nepmail, een tijdlijn en een schuif langs. Bij elke vraag staat wat je doet.',
+    bxLineK: 'Tijdlijn', bxLineTurn: x => `Aan de beurt: <b>${esc(x)}</b>. Tik op de goede datum.`, bxLinePick: 'Tik op een kaart om hem te verplaatsen.', bxLineAll: 'Alles staat op de tijdlijn. Klopt het? Tik op Klaar.',
+    bxLineTray: 'Kaarten zonder plek', bxLineTrayEmpty: 'Alle kaarten staan op de tijdlijn.', bxLineL: 'Tijdlijn', bxLineHere: 'zet de kaart hier', bxLineMove: 'tik om te verplaatsen', bxNeedLine: 'Zet eerst elke kaart op de tijdlijn.',
+    bxLineSay: (x, d) => `${x} staat nu bij ${d}.`, bxLineUp: x => `Aan de beurt: ${x}.`,
+    bxSliderK: 'Schuif', bxSet: 'Zet vast', bxLess: 'Eén minder', bxMore: 'Eén meer', bxMine: 'Jullie', bxRightV: 'Goed',
+    bxResOk: p => `Goed! +${p}`, bxResNear: p => `Bijna! +${p}`, bxResNo: 'Niet goed.', bxResStreak: (s, m, up) => up ? `${s} op rij: nu punten ×${m}!` : s >= 2 ? `${s} op rij.` : '',
+    bxRuleCap: (a, d) => `Goed: ${a} seconden erbij en punten, tot de witte streep op de klok. Die streep zakt ${d} seconden per leerling. Meer goed op rij? Meer punten per vraag.`,
+    bxRevNear: (a, b) => `Bijna: jullie zeiden ${a}, het is ${b}.`, bxRevOff: (a, b) => `Jullie zeiden ${a}, het is ${b}.`, bxSayNear: (p, x) => `Bijna. ${p} punten erbij. ${x}`
   };
   const v12t = tt => (k, ...a) => Object.prototype.hasOwnProperty.call(V12S, k) ? (typeof V12S[k] === 'function' ? V12S[k](...a) : V12S[k]) : tt(k, ...a);
   if (V12) t = v12t(t);
@@ -2148,7 +2231,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     // pupil strings of v1.3
     v13GoalsH: 'Na deze les kun je:', v13GoalsPro: 'Jullie doelen', v13GoalGot: n => `Doel ${n} gehaald`, v13GoalPart: n => `Doel ${n}: half gehaald`,
     v13ClockSr: 'Klastijd over:', v13Guide: (i, x) => `zaak ${i} klaar bij ${x}`, v13Pace: 'Jullie lopen iets achter. Overleg kort, kies en ga door. Vast? Tik op Hint.',
-    v13Stakes: 'Wat staat er op het spel?', v13ExH: 'Voorbeeld, al uitgewerkt', v13Lvl: ['opwarmer', 'pittig', 'expert'], v13LvlSr: 'Moeilijkheid:',
+    v13Warn: 'Nog 1 minuut! Rond deze puzzel af. Om 00:00 gaan jullie naar de eindcheck.', v13Stakes: 'Wat staat er op het spel?', v13ExH: 'Voorbeeld, al uitgewerkt', v13Lvl: ['opwarmer', 'pittig', 'expert'], v13LvlSr: 'Moeilijkheid:',
     v13Klopt: 'Klopt', v13KloptNiet: 'Klopt niet', v13KloptQ: 'Klopt dit?', v13KloptA: 'het klopt', v13KloptNietA: 'het klopt niet',
     v13TabsL: 'Documenten', v13RulesFold: 'Regels nodig? Probeer het eerst zonder. Tik hier om ze te zien.',
     v13SndL: 'Geluid', v13SndOn: 'aan', v13SndOff: 'uit', v13SndBoard: 'Geluid op het bord',
@@ -2184,7 +2267,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), left = v13Left(), at = S.view === 'lock' ? null : v13GuideLeft(r.ri);
     return `<span class="v13-clock${left <= 120 ? ' low' : ''}" id="v13clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="sr">${esc(t('v13ClockSr'))} </span><b id="v13left" role="timer">${mmss(left)}</b>${at != null ? `<small id="v13guide">${esc(t('v13Guide', r.ri + 1, mmss(at)))}</small>` : ''}</span>`;
   }
-  const v13Pace = () => v13Behind() ? `<p class="v13-pace" id="v13pace" role="status">${esc(t('v13Pace'))}</p>` : '';
+  const v13Pace = () => (v13Behind() ? `<p class="v13-pace" id="v13pace" role="status">${esc(t('v13Pace'))}</p>` : '') + (S.run && S.run.v13warn && v13Left() > 0 ? `<p class="v13-pace v13-warn" id="v13warn">${esc(t('v13Warn'))}</p>` : '');
   function v13TimeView() {
     const r = run(), k = r.digits.filter(x => x != null).length, n = L.rooms.length;
     return hud() + `<section class="card esc-stopv v13-time" aria-labelledby="stoph"><p class="v13-time-big" aria-hidden="true">00:00</p><h2 tabindex="-1" id="stoph">${esc(t('v13TimeH'))}</h2><p class="esc-cluetext">${esc(t('v13TimeLead', k, n))}</p><p>${esc(t('v13TimeNext'))}</p><div class="row"><button class="btn esc-go big" data-act="p-skip" id="pskip">${t('pStopSkip')}</button></div></section>`;
@@ -2217,13 +2300,13 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   if (V13) document.addEventListener('DOMContentLoaded', v13SndBtn);
   // Sound after a tap or a submit: compare the state before (capture) with the state after the lesson's own handler (document, bubble).
-  let v13Pre = null, v13BossPh = '', v13BoardMark = -1;
+  let v13Pre = null, v13BossPh = '', v13BoardMark = -1, v13BossSeen = null;
   const v13State = () => { const r = S.run, q = r && r.q; return { v: S.view, qs: q ? q.state : '', qt: q ? q.tries : 0, qr: !!(q && q.right), rc: r ? r.rcq : null, ri: r ? r.ri : 0,
     d: r ? r.digits.filter(x => x != null).length : 0, lt: r ? r.lockTries : 0, br: BS ? BS.right || 0 : 0, bw: BS ? BS.wrong || 0 : 0 }; };
   function v13Sfx(a, b) {
     if (b.v === 'open' && a.v !== 'open') return v13Snd('open');
     if (b.d > a.d) return v13Snd('unlock');
-    if (b.br > a.br) return v13Snd('right'); if (b.bw > a.bw) return v13Snd('wrong');
+    if (b.br > a.br || b.bw > a.bw) { v13BossSeen = [b.br, b.bw]; return v13Snd(b.br > a.br ? 'right' : 'wrong'); }
     if (a.v === 'q' && b.v === 'q' && b.qt > a.qt) return v13Snd(b.qs === 'done' && b.qr ? 'right' : 'wrong');
     if (a.rc === 'ask' && b.rc && b.rc !== 'ask') { const R = L.rooms[b.ri]; return v13Snd(R && R.recall && v13RecallOk(R.recall, b.rc) ? 'right' : 'wrong'); }
     if (a.v === 'lock' && b.v === 'lock' && b.lt > a.lt) return v13Snd('wrong');
@@ -2237,12 +2320,15 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (r && r.t0 && ESCAPE_VIEWS.includes(S.view)) {
       const left = v13Left(), el = document.getElementById('v13left');
       if (el && el.textContent !== mmss(left)) { el.textContent = mmss(left); const c = el.closest('.v13-clock'); if (c) c.classList.toggle('low', left <= 120); }
+      if (left <= 60 && left > 0 && !r.v13warn) { r.v13warn = true; v13Snd('gong'); const n = document.getElementById('v12next'); if (n && !document.getElementById('v13warn')) n.insertAdjacentHTML('afterend', `<p class="v13-pace v13-warn" id="v13warn" role="status">${esc(t('v13Warn'))}</p>`); }
       if (left <= 0 && !r.timeOut) { r.timeOut = true; r.stopAsk = false; r.prevView = S.view; r.lockErr = false; r.lockVals = null; S.view = 'stop'; render('#stoph'); v13Snd('time'); return; }
       if (v13Behind() && !document.getElementById('v13pace')) { const n = document.getElementById('v12next'); if (n) n.insertAdjacentHTML('afterend', v13Pace()); }
     }
     // the board: a soft gong at each guide time and a close at 00:00, only with "Geluid op het bord" on (off by default)
     if (S.view === 'proj' && (T.running || T.left <= 0)) { const marks = (L.guideAt || []).map(g => g * 60).concat(T.dur * 60), gone = T.dur * 60 - T.left, k = marks.filter(x => gone >= x).length;
       if (v13BoardMark >= 0 && k > v13BoardMark && v13BoardSnd) v13Snd(k >= marks.length ? 'time' : 'gong'); v13BoardMark = k; } else v13BoardMark = -1;
+    // a boss answer by a swipe or an arrow key (no click): the same sound, from here
+    if (BS) { const br = BS.right || 0, bw = BS.wrong || 0, o = v13BossSeen; if (o && (br > o[0] || bw > o[1]) && br >= o[0] && bw >= o[1]) v13Snd(br > o[0] ? 'right' : 'wrong'); v13BossSeen = [br, bw]; }
     // the boss: a fanfare when it is beaten, a short close otherwise (the boss may end by its own clock, so here and not on a tap)
     const ph = BS ? BS.phase : ''; if (v13BossPh === 'play' && ph === 'end' && S.view === 'boss') v13Snd(BS.last && BS.last.beaten ? 'win' : 'end'); v13BossPh = ph;
   }
@@ -2296,7 +2382,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function v13NoteGoal(R) { // the goal this case completes (or half of it)
     const r = run(), G = X13.goals || [], out = [];
     G.forEach((g, n) => { if (!(g.rooms || []).includes(R.id)) return; const done = v13GoalDone(g, r);
-      out.push(`<p class="v13-goalgot${done ? '' : ' half'}" id="v13goalgot"><span class="v13-tick" aria-hidden="true">${done ? '✓' : '½'}</span><span><b>${esc(t(done ? 'v13GoalGot' : 'v13GoalPart', n + 1))}</b> ${esc(g.text)}</span></p>`); });
+      out.push(`<p class="v13-goalgot${done ? '' : ' half'}${r.fx === 'note' ? ' pop' : ''}" id="v13goalgot"><span class="v13-tick" aria-hidden="true">${done ? '✓' : '½'}</span><span><b>${esc(t(done ? 'v13GoalGot' : 'v13GoalPart', n + 1))}</b> ${esc(g.text)}</span></p>`); });
     return out.join('');
   }
   function v13Intro(R) {
@@ -2924,6 +3010,188 @@ window.E18_LESSON=@@E18_LESSON@@;
       ${bossWinCard()}${SPEELTEST ? playCard(r) : ''}${chk}${strook}${talk}${L.fast && L.fast.q ? `<section class="card esc-wide esc-quick" id="quick"><h2 class="h3">${t('quickH')}</h2><p>${esc(L.fast.q)}</p><p class="note">${t('quickNote')}</p></section>` : ''}${take}${plan}${slipCard(r)}${fb}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}</section>`;
   }
 
+  // ===== E18 vormen v1 begin: source tools/lesfabriek/src/vormen/vormen.js, copied into each template by tools/lesfabriek/vormen.py sync (check: vormen.py check) =====
+  // Interactive forms for the eindbaas and for lesson puzzles (concept-afwijking 11, 20 Dec 2026). Three views, each draws HTML and handles input:
+  // - Veeg: a card that is swiped left or right (finger, mouse or pen; up and down still scroll), or one of two buttons, or an arrow key.
+  // - Tijdlijn: cards on dated pins along a line. The next card without a place is "up": a tap on a pin puts it there. A tap on a card makes it up
+  //   (to move it). With a mouse or pen, or a finger on a wide screen, a card can also be dragged onto a pin. Tab and Enter work too.
+  // - Schuif: a number on a slider, with - and + buttons and the arrow keys (a native range input).
+  // A view says nothing about points, time or events: the caller keeps the state (plain objects, saved as JSON) and decides what an answer is worth.
+  // The data shapes are those of existing puzzle types, so a lesson puzzle can use a view and keep its event shape: Veeg and Tijdlijn are sort
+  // (rows, buckets, correct; Veeg has two buckets), Schuif is a number (min, max, step, answer). No inline style attributes (CSP): positions are set
+  // with the CSSOM after a render. Motion lasts 150 to 600 ms and never blocks a tap; with reduced motion nothing moves. No syntax newer than Chrome 90.
+  const VORM = (() => {
+    const RMv = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const ve = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const bare = el => { el.removeAttribute('id'); el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); el.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex')); el.setAttribute('aria-hidden', 'true'); return el; };
+    const replay = (el, k) => { if (!el || RMv()) return; el.classList.remove(k); void el.offsetWidth; el.classList.add(k); };
+    let swallowUntil = 0; // a drag ends with a click on the card: that click is not a tap
+    window.addEventListener('click', ev => { if (Date.now() < swallowUntil && ev.target.closest && ev.target.closest('[data-vl-card],[data-vf-card]')) { ev.stopPropagation(); ev.preventDefault(); } swallowUntil = 0; }, true);
+
+    // ---------- Veeg ----------
+    // o: { id: id of the card, head: HTML inside the card (the question with its own heading), act: data-act of the two buttons,
+    //      left: [value, label, sign], right: [value, label, sign], hint: a line under the card ('' for none), hintWide: more of that line, shown only
+    //      on a screen of 641 px or more (for the keyboard) }
+    function swipeHtml(o) {
+      const L = o.left, R = o.right;
+      return `<div class="vf"><div class="vf-deck"><span class="vf-under vf-u2" aria-hidden="true"></span><span class="vf-under vf-u1" aria-hidden="true"></span>
+        <div class="vf-card" id="${ve(o.id)}" data-vf-card="1"><span class="vf-tag vf-tl" aria-hidden="true"><b>${ve(L[2] || '←')}</b> ${ve(L[1])}</span><span class="vf-tag vf-tr" aria-hidden="true"><b>${ve(R[2] || '→')}</b> ${ve(R[1])}</span>${o.head}</div></div>
+        ${o.hint ? `<p class="vf-hint">${ve(o.hint)}${o.hintWide ? `<span class="vf-wide"> ${ve(o.hintWide)}</span>` : ''}</p>` : ''}<div class="vf-btns"><button class="btn esc-go vf-b vf-bl" data-act="${ve(o.act)}" data-v="${ve(L[0])}"><span class="vf-ar" aria-hidden="true">←</span> ${ve(L[1])}</button><button class="btn esc-go vf-b vf-br" data-act="${ve(o.act)}" data-v="${ve(R[0])}">${ve(R[1])} <span class="vf-ar" aria-hidden="true">→</span></button></div></div>`;
+    }
+    const swipeSide = (card, dx) => { const vf = card.closest('.vf'), b = vf && vf.querySelector(dx > 0 ? '.vf-br' : '.vf-bl'); return b ? b.dataset.v : null; };
+    function swipePaint(card, dx) {
+      card.style.transform = dx ? `translateX(${dx.toFixed(1)}px) rotate(${(dx / 22).toFixed(2)}deg)` : '';
+      const k = Math.min(1, Math.abs(dx) / Math.min((card.offsetWidth || 300) * 0.33, 140)), l = card.querySelector('.vf-tl'), r = card.querySelector('.vf-tr');
+      if (l) l.style.transform = `scale(${dx < 0 ? k.toFixed(3) : 0})`; if (r) r.style.transform = `scale(${dx > 0 ? k.toFixed(3) : 0})`;
+      card.classList.toggle('vf-armL', dx < 0 && k >= 1); card.classList.toggle('vf-armR', dx > 0 && k >= 1);
+    }
+    // swipeInit(root, pick): once per page. A sideways drag on a card in root moves and tilts it; past a third of its width (at most 140 px), or a
+    // quick flick, it counts: pick(value of the button on that side, card). A shorter drag springs back.
+    function swipeInit(root, pick) {
+      let D = null;
+      root.addEventListener('pointerdown', ev => {
+        const card = ev.target.closest && ev.target.closest('[data-vf-card]'); if (!card || ev.button > 0 || !ev.isPrimary) return;
+        D = { card, id: ev.pointerId, x: ev.clientX, y: ev.clientY, dx: 0, drag: false, vx: 0, lx: ev.clientX, lt: performance.now() };
+      });
+      root.addEventListener('pointermove', ev => {
+        if (!D || ev.pointerId !== D.id) return; const dx = ev.clientX - D.x, dy = ev.clientY - D.y;
+        if (!D.drag) { if (Math.abs(dy) > 16 && Math.abs(dy) > Math.abs(dx)) { D = null; return; } if (Math.abs(dx) < 10) return;
+          D.drag = true; try { D.card.setPointerCapture(D.id); } catch (er) { /* the pointer is gone */ } D.card.classList.add('vf-drag'); }
+        const t = performance.now(); D.vx = (ev.clientX - D.lx) / Math.max(1, t - D.lt); D.lx = ev.clientX; D.lt = t; D.dx = dx; swipePaint(D.card, dx); ev.preventDefault();
+      });
+      const up = ev => {
+        if (!D || ev.pointerId !== D.id) return; const d = D; D = null; if (!d.drag) return; swallowUntil = Date.now() + 400;
+        const w = d.card.offsetWidth || 300, go = Math.abs(d.dx) >= Math.min(w * 0.33, 140) || (Math.abs(d.vx) > 0.6 && Math.abs(d.dx) > 40 && d.vx * d.dx > 0);
+        d.card.classList.remove('vf-drag');
+        if (go && ev.type === 'pointerup') { const v = swipeSide(d.card, d.dx); if (v != null) { pick(v, d.card); return; } }
+        d.card.classList.add('vf-back'); swipePaint(d.card, 0); setTimeout(() => d.card.classList.remove('vf-back'), 300);
+      };
+      root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
+    }
+    // swipeFly(card, v, ok): the card leaves to the side of the button with value v, from where it is now, with a sign for right or wrong. A copy
+    // outside the app flies, so the next render does not cut it. Nothing with reduced motion.
+    function swipeFly(card, v, ok) {
+      if (!card || RMv()) return;
+      const vf = card.closest('.vf'), br = vf && vf.querySelector('.vf-br'), right = !!br && br.dataset.v === String(v), r = card.getBoundingClientRect();
+      const g = bare(card.cloneNode(true)); g.removeAttribute('data-vf-card'); g.classList.remove('vf-drag', 'vf-back', 'vf-armL', 'vf-armR');
+      g.classList.add('vf-ghost', right ? 'vf-goR' : 'vf-goL', ok ? 'vf-ok' : 'vf-no');
+      g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+      g.style.setProperty('--vf-from', card.style.transform || 'translateX(0)');
+      g.insertAdjacentHTML('beforeend', `<span class="vf-badge">${ok ? '✓' : '✗'}</span>`);
+      document.body.appendChild(g); setTimeout(() => g.remove(), 650);
+    }
+
+    // ---------- Tijdlijn ----------
+    // Q: { rows: [[id, text]], buckets: [[id, label]] in time order, correct: { row: bucket }, end: a label after the last pin ('' for none) }
+    // st (the caller keeps it, JSON): { put: { row: bucket }, pick: the row that is up, or '' }. A pin may hold more than one card.
+    const lineNext = (Q, st) => { const r = Q.rows.find(([id]) => !st.put[id]); return r ? r[0] : ''; };
+    function lineState(Q, st) {
+      st = st && typeof st === 'object' ? st : {}; st.put = st.put && typeof st.put === 'object' ? st.put : {};
+      Object.keys(st.put).forEach(k => { if (!Q.rows.some(r => r[0] === k) || !Q.buckets.some(b => b[0] === st.put[k])) delete st.put[k]; });
+      if (st.pick == null || (st.pick && !Q.rows.some(r => r[0] === st.pick))) st.pick = lineNext(Q, st);
+      return st;
+    }
+    // o: { p: id prefix, act: data-act prefix ('-pick' and '-put' are added), T: { turn: text => HTML, pickOne, all, tray, trayEmpty, line, here, move } }
+    function lineHtml(Q, st, o) {
+      const T = o.T, put = st.put, pk = st.pick, row = id => Q.rows.find(r => r[0] === id) || [id, id], tray = Q.rows.filter(([id]) => !put[id]);
+      const card = ([id, x], on) => `<li><button class="vl-card${pk === id ? ' up' : ''}${on ? ' on' : ''}" id="${o.p}c-${ve(id)}" data-act="${o.act}-pick" data-v="${ve(id)}" data-vl-card="${ve(id)}" aria-pressed="${pk === id}">${pk === id ? '<span class="vl-upm" aria-hidden="true">▶ </span>' : ''}${ve(x)}${on ? `<span class="sr"> (${ve(T.move)})</span>` : ''}</button></li>`;
+      return `<div class="vl" id="${o.p}vl"><p class="vl-turn" id="${o.p}turn">${pk ? T.turn(row(pk)[1]) : tray.length ? ve(T.pickOne) : ve(T.all)}</p>
+        <ul class="vl-tray" aria-label="${ve(T.tray)}">${tray.map(r => card(r, false)).join('') || `<li class="vl-none">${ve(T.trayEmpty)}</li>`}</ul>
+        <ol class="vl-line" aria-label="${ve(T.line)}">${Q.buckets.map(([b, lab]) => `<li class="vl-slot" data-vl-slot="${ve(b)}"><button class="vl-pin" id="${o.p}s-${ve(b)}" data-act="${o.act}-put" data-v="${ve(b)}"><span class="vl-dot" aria-hidden="true"></span><span class="vl-date">${ve(lab)}</span>${pk ? `<span class="sr">: ${ve(T.here)}</span>` : ''}</button>
+          <ul class="vl-here">${Q.rows.filter(([id]) => put[id] === b).map(r => card(r, true)).join('')}</ul></li>`).join('')}${Q.end ? `<li class="vl-slot vl-end"><span class="vl-pin vl-pinend"><span class="vl-dot" aria-hidden="true"></span><span class="vl-date">${ve(Q.end)}</span></span></li>` : ''}</ol></div>`;
+    }
+    // A tap on a card makes it up (a tap on the card that is up keeps it up). A tap on a pin puts the card that is up there; then the next card
+    // without a place is up. Returns { row, to } after a move (to: the bucket), { row, to: null } after a card is up, or null when nothing changed.
+    function lineAct(Q, st, kind, v) {
+      if (kind === 'pick') { if (!Q.rows.some(r => r[0] === v)) return null; st.pick = v; return { row: v, to: null }; }
+      if (kind === 'put') { if (!Q.buckets.some(b => b[0] === v) || !st.pick) return null; const row = st.pick; st.put[row] = v; st.pick = lineNext(Q, st); return { row, to: v }; }
+      return null;
+    }
+    function lineCheck(Q, st) {
+      const put = (st && st.put) || {}, all = Q.rows.every(([id]) => put[id]), wrong = Q.rows.filter(([id]) => put[id] && put[id] !== Q.correct[id]).map(r => r[0]);
+      return { all, ok: all && !wrong.length, wrong };
+    }
+    // lineUpdate(Q, st, o, mv): draws the line again in place (no full render) and slides each card from where it was (FLIP). mv: lineAct's result.
+    function lineUpdate(Q, st, o, mv) {
+      const old = document.getElementById(o.p + 'vl'); if (!old) return null;
+      const was = {}; old.querySelectorAll('[data-vl-card]').forEach(c => { was[c.dataset.vlCard] = c.getBoundingClientRect(); });
+      const box = document.createElement('div'); box.innerHTML = lineHtml(Q, st, o); const nu = box.firstElementChild; old.replaceWith(nu);
+      if (!RMv()) nu.querySelectorAll('[data-vl-card]').forEach(c => {
+        const a = was[c.dataset.vlCard], b = c.getBoundingClientRect(); if (!a) return; const dx = a.left - b.left, dy = a.top - b.top; if (Math.abs(dx) + Math.abs(dy) < 2) return;
+        c.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`; void c.offsetWidth; c.classList.add('vl-move'); c.style.transform = '';
+        setTimeout(() => c.classList.remove('vl-move'), 420);
+      });
+      if (mv && mv.to) { replay(document.getElementById(o.p + 's-' + mv.to), 'vl-hit'); replay(document.getElementById(o.p + 'c-' + mv.row), 'vl-land'); }
+      if (lineCheck(Q, st).all) replay(nu.querySelector('.vl-line'), 'vl-full');
+      return nu;
+    }
+    // lineInit(root, drop): once per page. A card dragged onto a pin: drop(row, bucket). The pin under the pointer lights up. A finger drags only on a
+    // wide screen (641 px or more); on a phone a finger taps (the page must still scroll).
+    function lineInit(root, drop) {
+      let D = null;
+      root.addEventListener('pointerdown', ev => {
+        const c = ev.target.closest && ev.target.closest('[data-vl-card]'); if (!c || ev.button > 0 || !ev.isPrimary) return;
+        if (ev.pointerType === 'touch' && !(window.matchMedia && matchMedia('(min-width: 641px)').matches)) return;
+        D = { c, id: ev.pointerId, x: ev.clientX, y: ev.clientY, drag: false, g: null, over: null };
+      });
+      root.addEventListener('pointermove', ev => {
+        if (!D || ev.pointerId !== D.id) return; const dx = ev.clientX - D.x, dy = ev.clientY - D.y;
+        if (!D.drag) { if (Math.abs(dx) + Math.abs(dy) < 8) return; D.drag = true; try { D.c.setPointerCapture(D.id); } catch (er) { /* the pointer is gone */ }
+          const r = D.c.getBoundingClientRect(); D.g = bare(D.c.cloneNode(true)); D.g.classList.add('vl-ghost'); D.g.style.width = r.width + 'px'; D.ox = r.left - D.x; D.oy = r.top - D.y;
+          document.body.appendChild(D.g); D.c.classList.add('vl-lift'); }
+        D.g.style.left = (ev.clientX + D.ox) + 'px'; D.g.style.top = (ev.clientY + D.oy) + 'px';
+        const el = document.elementFromPoint(ev.clientX, ev.clientY), s = el && el.closest ? el.closest('[data-vl-slot]') : null, ok = s && root.contains(s) && s.querySelector('[data-act]') ? s : null;
+        if (ok !== D.over) { if (D.over) D.over.classList.remove('vl-over'); D.over = ok; if (ok) ok.classList.add('vl-over'); }
+        ev.preventDefault();
+      });
+      const end = ev => {
+        if (!D || ev.pointerId !== D.id) return; const d = D; D = null; if (!d.drag) return; swallowUntil = Date.now() + 400;
+        d.g.remove(); d.c.classList.remove('vl-lift'); if (d.over) d.over.classList.remove('vl-over');
+        if (d.over && ev.type === 'pointerup') drop(d.c.dataset.vlCard, d.over.dataset.vlSlot);
+      };
+      root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+    }
+
+    // ---------- Schuif ----------
+    // Q: { min, max, step, answer, tol (0: only the exact answer is right), near (counts as close), unit, start (the slider starts here) }
+    const sNum = (Q, v) => { const s = Number(Q.step) || 1, x = Math.round((Number(v) - Q.min) / s) * s + Q.min; return Math.max(Q.min, Math.min(Q.max, Number(x.toFixed(6)))); };
+    const sStart = Q => sNum(Q, Q.start != null ? Q.start : (Q.min + Q.max) / 2);
+    const sTxt = v => String(v).replace('.', ',');
+    const sFmt = (Q, v) => sTxt(v) + (Q.unit ? ' ' + Q.unit : '');
+    const sPct = (Q, v) => Math.max(0, Math.min(100, (sNum(Q, v) - Q.min) / ((Q.max - Q.min) || 1) * 100));
+    // o: { p: id prefix, act: data-act prefix ('-step' is added), label: id of the heading that names the slider, T: { less, more } }
+    function sliderHtml(Q, v, o) {
+      v = v == null ? sStart(Q) : sNum(Q, v);
+      return `<div class="vs" id="${o.p}vs"><p class="vs-val" aria-hidden="true"><b id="${o.p}val">${ve(sTxt(v))}</b>${Q.unit ? ` <span>${ve(Q.unit)}</span>` : ''}</p>
+        <div class="vs-row"><button class="vs-step" id="${o.p}dec" data-act="${o.act}-step" data-v="-1" aria-label="${ve(o.T.less)}">−</button><input type="range" class="vs-range" id="${o.p}range" data-vs="1" min="${Q.min}" max="${Q.max}" step="${Number(Q.step) || 1}" value="${v}" aria-labelledby="${ve(o.label)}" aria-valuetext="${ve(sFmt(Q, v))}"><button class="vs-step" id="${o.p}inc" data-act="${o.act}-step" data-v="1" aria-label="${ve(o.T.more)}">+</button></div>
+        <p class="vs-ends" aria-hidden="true"><span>${ve(sFmt(Q, Q.min))}</span><span>${ve(sFmt(Q, Q.max))}</span></p></div>`;
+    }
+    // sliderShow(Q, v, o): the number above the slider, the slider, its spoken value and its filled part; returns the value on the grid.
+    function sliderShow(Q, v, o) {
+      v = sNum(Q, v); const b = document.getElementById(o.p + 'val'), r = document.getElementById(o.p + 'range');
+      if (b && b.textContent !== sTxt(v)) { b.textContent = sTxt(v); replay(b, 'vs-tick'); }
+      if (r) { if (Number(r.value) !== v) r.value = String(v); r.setAttribute('aria-valuetext', sFmt(Q, v)); r.style.setProperty('--vs-k', sPct(Q, v).toFixed(2) + '%'); }
+      return v;
+    }
+    const sliderStep = (Q, v, dir) => sNum(Q, (v == null ? sStart(Q) : Number(v)) + dir * (Number(Q.step) || 1));
+    function sliderGrade(Q, v) { const d = Math.abs(sNum(Q, v) - Q.answer); return d <= (Number(Q.tol) || 0) + 1e-9 ? 'exact' : d <= (Number(Q.near) || 0) + 1e-9 ? 'near' : 'off'; }
+    // The reveal after an answer: a small scale with the pair's value and the right one (the right one slides in from theirs).
+    // o: { T: { mine, right } }. Place it after the render with sliderPlace(root).
+    function sliderReveal(Q, v, o) {
+      v = sNum(Q, v); const same = sliderGrade(Q, v) === 'exact';
+      return `<div class="vs-rev" aria-hidden="true"><span class="vs-revbar"></span>${same ? '' : `<i class="vs-mark vs-mine" data-k="${sPct(Q, v).toFixed(2)}"><span>${ve(o.T.mine)}: ${ve(sTxt(v))}</span></i>`}<i class="vs-mark vs-true" data-k="${sPct(Q, Q.answer).toFixed(2)}" data-from="${sPct(Q, v).toFixed(2)}"><span>${ve(o.T.right)}: ${ve(sTxt(Q.answer))}</span></i></div>`;
+    }
+    function sliderPlace(root) {
+      (root || document).querySelectorAll('.vs-range').forEach(r => { r.style.setProperty('--vs-k', ((r.value - r.min) / ((r.max - r.min) || 1) * 100).toFixed(2) + '%'); });
+      (root || document).querySelectorAll('.vs-rev .vs-mark').forEach(m => {
+        const to = m.dataset.k + '%', from = m.dataset.from;
+        if (from == null || from === m.dataset.k || RMv()) { m.style.left = to; return; }
+        m.style.left = from + '%'; void m.offsetWidth; m.classList.add('vs-slide'); m.style.left = to;
+      });
+    }
+    return { swipeHtml, swipeInit, swipeFly, lineState, lineHtml, lineAct, lineCheck, lineUpdate, lineInit, sliderHtml, sliderShow, sliderStep, sliderGrade, sliderReveal, sliderPlace, sliderStart: sStart, sliderFmt: sFmt, sliderNum: sNum };
+  })();
+  // ===== E18 vormen v1 end =====
   // ----- Route 18 v1.2 eindbaas "Het spreekuur" (Olivier, 19 Dec 2026; pilotafwijking 4, A13). Only with the lesson field `boss`. -----
   // After the end check, for a pair that opened the cabinet: fast items against a clock: true or false (tf; ptf after the mail; as many true as
   // false, balanceTf), tap (options shuffled), sort and the fake mail. Start time, fixed at the open cabinet (r.bossSec): baseSec + perStarSec x the
@@ -2933,6 +3201,10 @@ window.E18_LESSON=@@E18_LESSON@@;
   // combo[1]). Wrong: -wrongTfSec (tf) or -wrongSec; the fix stays. The mail: own clock (mailSec), the main clock waits; all signs: +rightSec.
   // Queue done with beatMin helped: beaten, every second left a point; fewer: "De rij is klaar". Nothing is logged. Best score: localStorage
   // (try/catch); last play: window.E18_BOSS_SCORE. E18_BOSS_SEED: a fixed order (tests).
+  // Forms (concept-afwijking 11, 20 Dec 2026), each only when the lesson data asks for it, so a boss without them (Verzekerd) plays as before:
+  // boss.swipe: true or false is a card to swipe (VORM Veeg; the two buttons and the arrow keys do the same); item type line: cards on a time line
+  // (VORM Tijdlijn, the data of sort), scored like sort; item type slider: a number on a slider (VORM Schuif): within tol right, within near
+  // "Bijna" (half the points of a right answer, no time, the streak stays, counts as neither right nor wrong and not as helped), else wrong (-wrongSec).
   const BOSS = V12 && RAW.boss && Array.isArray(RAW.boss.items) && RAW.boss.mail ? RAW.boss : null;
   const BOSS_REC = 'e18-boss-best-' + RAW.slug;
   let BS = null;
@@ -2946,6 +3218,12 @@ window.E18_LESSON=@@E18_LESSON@@;
     return r.t0 + LIMIT_MIN * 60000 + Math.min(Math.max(0, fin - kastAt(r)), bossSec('graceSec', 180) * 1000); };
   const isTf = it => !!it && (it.type === 'tf' || it.type === 'ptf'), wrongOf = it => isTf(it) ? bossSec('wrongTfSec', 15) : bossSec('wrongSec', 5);
   const beatMin = () => bossSec('beatMin', 12);
+  // Review 20 Dec 2026, point 1: with capDropSec the most the clock can hold drops by that many seconds per pupil in the queue (never above the
+  // start time, never below minSec). A pair near the top feels the clock drain; a pair that is low on time is under it and plays as before.
+  const bossCap = () => { const d = Number(BOSS.capDropSec) || 0; return !d ? BS.cap : Math.max(bossSec('minSec', 30), Math.min(BS.cap, bossSec('maxStartSec', 120) - d * (BS.i || 0))); };
+  const bossForms = () => (BOSS.order || []).some(k => k === 'line' || k === 'slider');
+  const bossLineO = () => ({ p: 'bl', act: 'boss-l', T: { turn: x => t('bxLineTurn', x), pickOne: t('bxLinePick'), all: t('bxLineAll'), tray: t('bxLineTray'), trayEmpty: t('bxLineTrayEmpty'), line: t('bxLineL'), here: t('bxLineHere'), move: t('bxLineMove') } });
+  const bossSlO = () => ({ p: 'bs', act: 'boss-s', label: 'bq', T: { less: t('bxLess'), more: t('bxMore'), mine: t('bxMine'), right: t('bxRightV') } });
   function bossRecRead() { try { const x = JSON.parse(localStorage.getItem(BOSS_REC) || 'null'); return x && x.v === 1 && Number.isFinite(x.best) && x.best >= 0 && x.best < 100000 ? Math.round(x.best) : 0; } catch (e) { return 0; } }
   function bossRecWrite(n) { try { localStorage.setItem(BOSS_REC, JSON.stringify({ v: 1, best: n })); return true; } catch (e) { return false; } }
   function bossRng() {
@@ -2981,13 +3259,13 @@ window.E18_LESSON=@@E18_LESSON@@;
     const first = !(BS && BS.plays); bossInit(run()); if (BS.skip) { render('#bossh'); return; }
     const t0 = now(), fin = BS.finAt + bossSec('introSec', 60) * 1000;
     Object.assign(BS, { phase: 'play', seq: bossSeq(), i: 0, t0, endAt: t0 + BS.start * 1000, cap: BS.start, deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),
-      left: 0, paused: false, mail: null, score: 0, streak: 0, maxStreak: 0, right: 0, wrong: 0, helped: 0, fixes: [], sel: {}, prev: '', said: {}, fx: 'in', fb: null, plays: BS.plays + 1, banner: !!auto });
+      left: 0, paused: false, mail: null, score: 0, streak: 0, maxStreak: 0, right: 0, wrong: 0, helped: 0, fixes: [], sel: {}, res: null, swiped: 0, said: {}, fx: 'in', fb: null, plays: BS.plays + 1, banner: !!auto });
     if (auto) BS.say = t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15));
     render('#bq'); bossFx();
   }
   // Main clock time; a gain stops at the start time (capAtStart, ZOU 1). Returns the whole seconds really added or taken.
   function bossTime(s) {
-    let ms = s * 1000; if (ms > 0 && BOSS.capAtStart) ms = Math.max(0, Math.min(ms, BS.cap * 1000 - bossLeft()));
+    let ms = s * 1000; if (ms > 0 && BOSS.capAtStart) ms = Math.max(0, Math.min(ms, bossCap() * 1000 - bossLeft()));
     if (BS.mail || BS.paused) BS.left += ms; else BS.endAt += ms; const d = Math.round(ms / 1000); BS.tchip = d; return d;
   }
   function bossHit(ok, sec, wrongS) { // one answer or one tap; returns the points (BS.added: the seconds added)
@@ -2995,13 +3273,34 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (ok) { BS.streak++; BS.maxStreak = Math.max(BS.maxStreak, BS.streak); BS.right++; const p = (BOSS.points || 10) * bossMult(); BS.score += p; if (sec) BS.added = bossTime(sec); return p; }
     BS.streak = 0; BS.wrong++; bossTime(-(wrongS || bossSec('wrongSec', 5))); return 0;
   }
-  function bossAnswer(ok) {
+  function bossAnswer(ok, rv) { // rv: the reveal of a slider answer, shown above the next item in place of the fix
     const it = bossItem(); if (!it) return; const w = wrongOf(it), was = bossMult(), p = bossHit(ok, bossSec('rightSec', 15), w);
     if (ok) BS.helped++; else BS.fixes.push(it.fix);
-    BS.prev = ok ? '' : it.fix; BS.fb = { ok, p, up: ok && bossMult() > was, w };
+    BS.fb = { ok, p, up: ok && bossMult() > was, w }; BS.res = { k: ok ? 'ok' : 'no', p, w, s: BS.streak, m: bossMult(), up: BS.fb.up, fix: ok ? '' : it.fix, rv: !ok && rv ? rv : null };
     BS.say = ok ? t('bxSayOk', BS.added, BS.streak, bossMult()) : t('bxSayNo', w, it.fix);
+    if (isTf(it)) BS.swiped = (BS.swiped || 0) + 1;
     bossNextItem();
   }
+  // Schuif: exact is right, near is "Bijna" (half the points of a right answer, no time, the streak stays, neither right nor wrong), else wrong.
+  function bossSlider(it, v) {
+    const g = VORM.sliderGrade(it, v), rv = { id: it.id, v, g };
+    if (g !== 'near') return bossAnswer(g === 'exact', rv);
+    const p = Math.round((BOSS.points || 10) * bossMult() / 2); BS.score += p; BS.fixes.push(it.fix); BS.added = 0; BS.tchip = 0;
+    BS.fb = { ok: true, near: true, p, up: false, w: 0 }; BS.res = { k: 'near', p, fix: it.fix, rv }; BS.say = t('bxSayNear', p, it.fix);
+    bossNextItem();
+  }
+  // Tijdlijn: a tap on a card or a pin (or a drop) changes the line in place, the focus stays where the pair is, the live line says what happened.
+  function bossLine(kind, v) {
+    const it = bossItem(), st = BS.sel.line = VORM.lineState(it, BS.sel.line), mv = VORM.lineAct(it, st, kind, v);
+    if (!mv) { if (kind === 'put') bossSay(t('bxLinePick')); return; }
+    const er = document.getElementById('bosserr'); if (er) er.hidden = true; BS.err = '';
+    VORM.lineUpdate(it, st, bossLineO(), mv);
+    const f = document.getElementById(kind === 'put' ? 'bls-' + v : 'blc-' + v); if (f) f.focus({ preventScroll: true });
+    const row = x => (it.rows.find(r => r[0] === x) || [x, x])[1], bk = x => (it.buckets.find(r => r[0] === x) || [x, x])[1];
+    bossSay(kind === 'put' ? t('bxLineSay', row(mv.row), bk(mv.to)) + ' ' + (st.pick ? t('bxLineUp', row(st.pick)) : t('bxLineAll')) : st.pick ? t('bxLineUp', row(st.pick)) : t('bxLinePick'));
+    bossSave();
+  }
+  function bossSlideTo(v) { const it = bossItem(); BS.sel.slider = VORM.sliderShow(it, v, bossSlO()); bossSave(); }
   function bossNextItem() {
     BS.i++; BS.sel = {}; BS.err = ''; BS.banner = false;
     if (BS.i >= BS.seq.length) return bossEnd(BS.helped >= beatMin() ? 'beaten' : 'queue');
@@ -3013,6 +3312,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     const it = bossItem(); if (!it) return;
     if (it.type === 'tap') { const v = (BS.sel.tap || []).slice().sort(); if (!v.length) { bossErr(t('bxNeedTap')); return; } bossAnswer(v.length === it.correct.length && v.every(x => it.correct.includes(x))); }
     else if (it.type === 'sort') { const v = BS.sel.sort || {}; if (it.rows.some(([id]) => !v[id])) { bossErr(t('bxNeedSort')); return; } bossAnswer(it.rows.every(([id]) => v[id] === it.correct[id])); }
+    else if (it.type === 'line') { const c = VORM.lineCheck(it, BS.sel.line || {}); if (!c.all) { bossErr(t('bxNeedLine')); return; } bossAnswer(c.ok); }
+    else if (it.type === 'slider') bossSlider(it, VORM.sliderNum(it, BS.sel.slider == null ? VORM.sliderStart(it) : BS.sel.slider));
   }
   function bossErr(x) { BS.err = x; const e = document.getElementById('bosserr'); if (e) { e.textContent = x; e.hidden = false; e.focus({ preventScroll: true }); } }
   // The mail: a tap answers at once, in place (no new screen), so the focus stays on the part.
@@ -3035,7 +3336,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (all) { BS.helped++; M.added = bossTime(bossSec('rightSec', 15)); } else BS.fixes.push(t('bxSignsH') + ': ' + BOSS.mail.parts.filter(x => x[3]).map(x => x[4].split(':')[0]).join(', ') + '.');
     BS.fx = 'in'; render('#mailh'); bossUi(); bossChip(); bossSay(all ? t('bxReviewAll', BOSS.mail.parts.filter(x => x[3]).length, M.added) : t('bxReviewSome', M.found.length, BOSS.mail.parts.filter(x => x[3]).length));
   }
-  function bossMailNext() { const M = BS.mail; if (!M || M.state !== 'review' || BS.paused) return; BS.mail = null; BS.endAt = now() + BS.left; BS.prev = ''; BS.fb = null; bossNextItem(); }
+  function bossMailNext() { const M = BS.mail; if (!M || M.state !== 'review' || BS.paused) return; BS.mail = null; BS.endAt = now() + BS.left; BS.res = null; BS.fb = null; bossNextItem(); }
   function bossPause(on) {
     if (!BS || BS.phase !== 'play' || !!BS.paused === on) return; const tt = now(), M = BS.mail;
     if (on) { if (!M) BS.left = BS.endAt - tt; else if (M.state === 'tap') M.left = M.endAt - tt; BS.paused = true; }
@@ -3045,7 +3346,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossEnd(reason) {
     if (!BS || BS.phase !== 'play') return;
     const left = Math.max(0, bossLeft()), bonus = reason === 'beaten' ? Math.floor(left / 1000) : 0;
-    BS.score += bonus; BS.phase = 'end'; BS.mail = null; BS.paused = false;
+    BS.score += bonus; BS.phase = 'end'; BS.mail = null; BS.paused = false; BS.party = reason === 'beaten';
     const was = BS.rec; BS.newRec = BS.score > was; if (BS.newRec) { BS.rec = BS.score; bossRecWrite(BS.score); }
     const rank = bossRank(BS.score, BS.right, BS.wrong); if (BS.score >= (BS.best || 0)) { BS.best = BS.score; BS.bestRank = rank; }
     BS.last = { score: BS.score, rank, right: BS.right, wrong: BS.wrong, helped: BS.helped, items: BS.seq.length, done: Math.min(BS.i, BS.seq.length),
@@ -3074,6 +3375,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (!BS || S.view !== 'boss') return;
     if (BS.phase === 'intro') { const b = document.getElementById('bossstartbar'); if (b) b.style.transform = `scaleX(${Math.min(1, BS.start / bossSec('maxStartSec', 120)).toFixed(4)})`; return; }
     if (BS.phase !== 'play') return;
+    if (bossForms()) VORM.sliderPlace(app);
+    const lat = document.getElementById('bosslat'); if (lat) lat.style.left = (Math.min(1, bossCap() / bossSec('maxStartSec', 120)) * 100).toFixed(2) + '%';
     bossBar('main', bossLeft(), bossSec('maxStartSec', 120) * 1000);
     if (BS.mail && BS.mail.state === 'tap') bossBar('mail', BS.paused ? BS.mail.left : BS.mail.endAt - now(), bossSec('mailSec', 60) * 1000);
   }
@@ -3087,13 +3390,13 @@ window.E18_LESSON=@@E18_LESSON@@;
     const e = document.createElement('b'); e.className = 'bx-tchip'; e.setAttribute('aria-hidden', 'true'); e.textContent = (s > 0 ? '+' : '−') + Math.abs(s) + ' s'; box.appendChild(e); setTimeout(() => e.remove(), 650);
     bossBar('main', bossLeft(), bossSec('maxStartSec', 120) * 1000);
   }
-  function bossFx() { // after a new item: the stamp of the last answer over the new item, the chip at the clock, the combo pop; nothing blocks a tap
+  function bossFx() { // after a new item: the chip at the clock and the combo pop (the result itself is the line above the item); nothing blocks a tap
     const f = BS.fb; BS.fb = null; bossUi(); if (BS.say) { bossSay(BS.say); BS.say = ''; }
-    if (!f) return; const st = document.querySelector('.bx-stage');
-    if (st) { const e = document.createElement('b'); e.className = 'bx-stamp ' + (f.ok ? 'ok' : 'no'); e.setAttribute('aria-hidden', 'true'); e.textContent = f.ok ? `Goed! +${f.p}` : `−${f.w || bossSec('wrongSec', 5)} s`; st.appendChild(e); setTimeout(() => e.remove(), 650); }
+    if (!f) return;
     bossHud(f.up); bossChip();
   }
-  function bossCount() { // the final score counts up in 600 ms (not with reduced motion); the new record gets the burst
+  function bossCount() { // the final score counts up in 600 ms (not with reduced motion); the new record gets the burst; a win gets the party
+    if (BS.party) bossParty(); BS.party = false;
     const b = document.getElementById('bossfinal'); if (!b || RM()) return; const to = BS.score, t0 = performance.now();
     const step = x => { const k = Math.min(1, (x - t0) / 600); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1 && S.view === 'boss') requestAnimationFrame(step); else b.textContent = to; };
     requestAnimationFrame(step);
@@ -3105,7 +3408,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (BS.phase === 'end') return head + bossEndView() + live;
     if (BS.phase === 'intro') return head + bossIntroView() + live;
     return bossHudHtml() + (BS.paused ? `<section class="card bx-paused" data-boss="pause"><h2 id="bq" tabindex="-1">${t('bxPaused')}</h2><p>${t('bxPausedNote')}</p><div class="row"><button class="btn esc-go big" data-act="boss-resume" id="bossresume">${t('bxResume')}</button><button class="btn ghost" data-act="boss-stop" id="bossstop">${t('bxStop')}</button></div></section>`
-      : bossItemHtml()) + live;
+      : bossResHtml() + bossItemHtml()) + live;
   }
   function bossIntroView() {
     const B = BOSS, r = run(), p = r.score ? r.score.pts : v12Pts(r);
@@ -3114,7 +3417,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
     return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p>${esc(B.story)}</p><p class="bx-goal">${esc(B.goal)}</p>
       <div class="bx-startbox"><h2 class="h3">${t('bxStartH')}</h2><p class="bx-big">${BS.start} <small>${t('bxSec')}</small></p><div class="bx-bar" aria-hidden="true"><i id="bossstartbar"></i></div><p>${esc(t('bxCalc', B.baseSec || 60, B.perStarSec || 5, p, BS.base, B.maxStartSec || 120))}</p>${BS.capped ? `<p class="bx-goal">${esc(t('bxCapped', BS.start))}</p>` : ''}</div>
-      <ul class="bx-rules">${t('bxRules', bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15), beatMin(), (B.order || []).length).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${BS.rec ? t('bxRec', BS.rec) : t('bxNoRec')}</p>
+      <ul class="bx-rules">${t('bxRules', bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15), beatMin(), (B.order || []).length).map((x, i) => `<li>${esc(i === 2 && bossForms() ? t('bxRuleForms') : i === 0 && BOSS.capDropSec ? t('bxRuleCap', bossSec('rightSec', 15), BOSS.capDropSec) : x)}</li>`).join('')}</ul><p>${BS.rec ? t('bxRec', BS.rec) : t('bxNoRec')}</p>
       <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
   }
   function bossHudHtml() {
@@ -3122,13 +3425,31 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<header class="bx-hud" aria-label="${t('bxHudL')}"><div class="bx-ht"><p class="esc-kicker">${esc(B.kicker)} · ${esc(t('bxQueue', Math.min(BS.i + 1, n), n))}</p><h1 class="bx-h1" tabindex="-1" id="bossh">${esc(B.title)}</h1></div>
       <div class="bx-sc"><p class="bx-pts" id="bosspts"><b>${BS.score}</b><small>${t('bxPts')}</small></p><p class="bx-combo${BS.streak >= q ? ' hot' : ''}" id="bosscombo">${esc(t('bxCombo', BS.streak, bossMult()))}</p></div>
       <button class="btn bx-pausebtn" data-act="${BS.paused ? 'boss-resume' : 'boss-pause'}" id="bosspause">${BS.paused ? t('bxResume') : t('bxPause')}</button>
-      <div class="bx-time${w ? ' wait' : ''}" id="bosstime"><p><span class="sr">${t('bxTimeSr')} </span><b id="bossclock">${mmssS(bossLeft())}</b>${w ? `<small>${t('bxWait')}</small>` : ''}</p><div class="bx-bar" aria-hidden="true"><i id="bossbar"></i></div></div></header>`;
+      <div class="bx-time${w ? ' wait' : ''}" id="bosstime"><p><span class="sr">${t('bxTimeSr')} </span><b id="bossclock">${mmssS(bossLeft())}</b>${w ? `<small>${t('bxWait')}</small>` : ''}</p><div class="bx-bar" aria-hidden="true"><i id="bossbar"></i>${BOSS.capDropSec ? '<b class="bx-lat" id="bosslat"></b>' : ''}</div></div></header>`;
+  }
+  // The result of the last answer (review 20 Dec 2026, points 2 and 4): one line above the next item, in the flow, so it never covers the item.
+  // Right: "Goed! +20" and the streak. Wrong: "-15 s", "Niet goed." and one line of why (the fix of the item, from its sources). Slider: the
+  // values and a small scale. It pops in once (not with reduced motion) and stays until the next answer.
+  function bossResHtml() {
+    const R = BS.res; if (!R || (BS.mail && BS.mail.state === 'review')) return '';
+    const pop = BS.fx === 'in' && !RM() ? ' pop' : '', it = R.rv && BOSS.items.find(x => x.id === R.rv.id);
+    if (R.k === 'ok') { const x = t('bxResStreak', R.s, R.m, R.up); return `<div class="bx-res ok${pop}" id="bossres"><p><b class="bx-stamp ok">${t('bxResOk', R.p)}</b>${x ? ` <span>${esc(x)}</span>` : ''}</p></div>`; }
+    const why = (it ? t(R.k === 'near' ? 'bxRevNear' : 'bxRevOff', VORM.sliderFmt(it, R.rv.v), VORM.sliderFmt(it, it.answer)) + ' ' : '') + R.fix;
+    return `<div class="bx-res ${R.k}${pop}" id="bossres"><p><b class="bx-stamp ${R.k}">${R.k === 'near' ? t('bxResNear', R.p) : '−' + R.w + ' s'}</b> ${R.k === 'no' ? `<b>${t('bxResNo')}</b> ` : ''}<span id="bossprev">${esc(why)}</span></p>${it ? VORM.sliderReveal(it, R.rv.v, bossSlO()) : ''}</div>`;
   }
   function bossItemHtml() {
     const it = bossItem(), fx = BS.fx === 'in' ? ' v12-enter' : ''; BS.fx = '';
-    const prev = BS.prev ? `<p class="bx-prev" id="bossprev"><b>${t('bxPrev')}</b>${esc(BS.prev)}</p>` : '';
+    const prev = ''; // the result of the last answer stands above the item (bossResHtml, review 20 Dec 2026)
     const err = `<p class="err" role="alert" id="bosserr" tabindex="-1"${BS.err ? '' : ' hidden'}>${esc(BS.err || '')}</p>`;
     const ban = BS.banner ? `<p class="bx-banner" id="bossbanner">${esc(t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15)))}</p>` : '';
+    if (isTf(it) && BOSS.swipe) return `${ban}<section class="card bx-stage bx-swipe${fx}" data-boss="tf">${VORM.swipeHtml({ id: 'bosscard', act: 'boss-tf', left: ['0', t('bxFalse'), '✗'], right: ['1', t('bxTrue'), '✓'],
+      hint: (BS.swiped || 0) < 2 ? t('bxSwipeHint') : '', hintWide: t('bxSwipeKeys'), head: `<p class="bx-type">${t('bxSwipeK')}</p><h2 id="bq" tabindex="-1">${esc(it.text)}</h2>` })}</section>${prev}`;
+    if (it.type === 'line') { const st = BS.sel.line = VORM.lineState(it, BS.sel.line);
+      return `<section class="card bx-stage${fx}" data-boss="line"><p class="bx-type">${t('bxLineK')}</p><h2 id="bq" tabindex="-1">${esc(it.prompt)}</h2>${VORM.lineHtml(it, st, bossLineO())}${err}
+      <div class="row"><button class="btn esc-go" data-act="boss-ok" id="bossok">${t('bxOk')}</button></div></section>${prev}`; }
+    if (it.type === 'slider') {
+      return `<section class="card bx-stage${fx}" data-boss="slider"><p class="bx-type">${t('bxSliderK')}</p><h2 id="bq" tabindex="-1">${esc(it.prompt)}</h2>${VORM.sliderHtml(it, BS.sel.slider, bossSlO())}${err}
+      <div class="row"><button class="btn esc-go" data-act="boss-ok" id="bossok">${t('bxSet')}</button></div></section>${prev}`; }
     if (it.type === 'tf' || it.type === 'ptf') return `${ban}<section class="card bx-stage${fx}" data-boss="tf"><p class="bx-type">${t('bxTfK')}</p><h2 id="bq" tabindex="-1">${esc(it.text)}</h2>
       <div class="bx-tf"><button class="btn esc-go" data-act="boss-tf" data-v="1">${t('bxTrue')}</button><button class="btn esc-go" data-act="boss-tf" data-v="0">${t('bxFalse')}</button></div></section>${prev}`;
     if (it.type === 'tap') { const on = BS.sel.tap || [];
@@ -3161,12 +3482,23 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function bossEndView() {
     const X = BS.last, nx = bossNextRank(X.score, X.right, X.wrong), again = (BS.deadline || classEndAt()) - now() >= 2 * bossSec('minSec', 30) * 1000;
-    return `<section class="card bx-end" data-boss="end"><p class="eyebrow">${esc(BOSS.kicker)} · ${esc(BOSS.title)}</p><h1 id="bossh" tabindex="-1">${t('bxEndH', X.reason)}</h1><p class="lead">${esc(t('bxEndLead', X.reason, X.helped, X.items, beatMin()))}</p>
+    const won = X.reason === 'beaten'; // review 20 Dec 2026, point 3: beating the boss is the peak, in the style of the open cabinet
+    return `<section class="card bx-end${won ? ' bx-won' + (BS.party && !RM() ? ' play' : '') : ''}" data-boss="end">${won ? `<i class="bx-glow" aria-hidden="true"></i><b class="bx-fx" aria-hidden="true"></b>` : ''}<p class="eyebrow">${esc(BOSS.kicker)} · ${esc(BOSS.title)}</p>${won ? BX_TROPHY : ''}<h1 id="bossh" tabindex="-1">${t('bxEndH', X.reason)}</h1>${won && BOSS.won ? `<p class="bx-wonstory">${esc(BOSS.won)}</p>` : ''}<p class="lead">${esc(t('bxEndLead', X.reason, X.helped, X.items, beatMin()))}</p>
       <div class="bx-result"><p class="bx-final"><b id="bossfinal">${RM() ? X.score : 0}</b> <span>${t('bxPts')}</span></p><p class="bx-rank" id="bossrank"><span class="sr">${t('bxRankSr')} </span>${esc(X.rank)}</p></div>
       <p class="sr">${X.score} ${t('bxPts')}.</p>${X.bonus ? `<p>${esc(t('bxBonus', X.bonus))}</p>` : ''}<p>${esc(t('bxStats', X.right, X.wrong, X.maxStreak))}</p><p>${esc(nx ? t('bxNextRank', Math.max(0, nx[0] - X.score), nx[1], bossAccOk(X.right, X.wrong)) : t('bxTopRank'))}</p>
       <p class="bx-rec${BS.newRec ? ' new' : ''}" id="bossrec">${BS.newRec ? (RM() ? '' : BURST) + t('bxNewRec') : t('bxRec', BS.rec)}</p>
       ${BS.fixes.length ? `<details class="bx-learn"><summary>${t('bxLearn', BS.fixes.length)}</summary><ul>${BS.fixes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
       <div class="row">${again ? `<button class="btn esc-go" data-act="boss-again" id="bossagain">${t('bxAgain')}</button>` : ''}<button class="btn${again ? ' ghost' : ' esc-go'}" data-act="boss-done" id="bossdone">${t('bxToEnd')}</button></div>${again ? `<p class="note">${t('bxAgainNote')}</p>` : ''}</section>`;
+  }
+  const BX_TROPHY = `<div class="bx-trophy" aria-hidden="true"><span class="bx-rays"></span><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="bxtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".45" stop-color="#f2b43c"/><stop offset="1" stop-color="#a56d0e"/></linearGradient></defs>
+    <path d="M31 26H17c0 15 7 25 19 27M89 26h14c0 15-7 25-19 27" fill="none" stroke="#e3a82e" stroke-width="6" stroke-linecap="round"/><path d="M30 16h60v16c0 22-12 38-30 40-18-2-30-18-30-40z" fill="url(#bxtg)"/>
+    <rect x="53" y="71" width="14" height="17" fill="#e3a82e"/><rect x="38" y="87" width="44" height="12" rx="3" fill="url(#bxtg)"/><rect x="32" y="99" width="56" height="8" rx="3" fill="#a56d0e"/>
+    <path d="M60 27l4.4 9 9.9 1.4-7.2 7 1.7 9.8-8.8-4.6-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4z" fill="#fff8dc"/></svg></div>`;
+  function bossParty() { // the burst when the boss is beaten: 28 pieces, each one compositor animation, over in about 1.6 s (not with reduced motion)
+    const b = document.querySelector('.bx-won .bx-fx'), R = Math.random, C = ['#f2b43c', '#3db3a9', '#ffffff', '#5fcf8f']; BS.party = false; if (!b || RM()) return;
+    for (let i = 0; i < 28; i++) { const e = document.createElement('i'), a = R() * 7, v = 120 + R() * 260, x = Math.cos(a) * v, y = Math.sin(a) * v * .8 - 60, z = 6 + R() * 7;
+      e.style.background = C[i % 4]; e.style.width = z + 'px'; e.style.height = z * 1.6 + 'px'; b.appendChild(e);
+      e.animate([{ transform: 'none', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' }, { transform: `translate(${x}px,${y}px) rotate(${R() * 360}deg)`, opacity: 1, offset: .35, easing: 'cubic-bezier(.5,0,1,1)' }, { transform: `translate(${x * 1.3}px,${y + 260}px) rotate(${R() * 900}deg)`, opacity: 0 }], { duration: 900 + R() * 500, delay: 250, fill: 'forwards' }); }
   }
   const bossWinCard = () => BS && BS.last ? `<section class="card esc-wide bx-win" id="bosswin"><h2 class="h3">${t('bxWinH')}</h2><p>${esc(t('bxWinLine', BS.best, BS.bestRank || bossRank(0, 0, 0), BS.rec))}</p></section>` : '';
   // MOET 3: a reload or Back during the boss comes back there (a play paused, its clocks as they are now), never to the start screen, and sends
@@ -3179,7 +3511,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossSave() {
     if (!BOSS || !BS || S.view !== 'boss' || !S.run) return;
     const x = JSON.parse(JSON.stringify(S.run)); ['slipDraft', 'plan', 'planErr', 'stopAsk'].forEach(k => delete x[k]); if (x.clue) delete x.clue.gate;
-    const b = Object.assign({}, BS, { seq: BS.seq ? BS.seq.map(it => it.type === 'mail' ? ['mail'] : [it.id].concat(it.type === 'tap' ? it.options.map(o => o[0]) : [])) : null, fb: null, say: '', tchip: 0, fx: '', banner: false });
+    const b = Object.assign({}, BS, { seq: BS.seq ? BS.seq.map(it => it.type === 'mail' ? ['mail'] : [it.id].concat(it.type === 'tap' ? it.options.map(o => o[0]) : [])) : null, fb: null, say: '', tchip: 0, fx: '', banner: false, party: false });
     const json = JSON.stringify({ lang, klas: S.klas, run: x, bs: b }); if (json === bossSaved) return;
     bossSaved = json; bossStore(JSON.stringify({ v: 1, fp: RUN_FP, at: now(), d: JSON.parse(json) }));
   }
@@ -3944,7 +4276,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     else if (act === 'boss-go' && S.view === 'boss' && BS && BS.phase === 'intro') bossBegin();
     else if (act === 'boss-again' && S.view === 'boss' && BS && BS.phase === 'end') bossBegin();
     else if (act === 'boss-done' && S.view === 'boss' && BS && BS.phase !== 'play') { bossClear(); S.view = 'win'; render(); }
-    else if (act === 'boss-tf' && bossLive()) bossAnswer((b.dataset.v === '1') === !!bossItem().answer);
+    else if (act === 'boss-tf' && bossLive()) { const ok = (b.dataset.v === '1') === !!bossItem().answer; if (BOSS.swipe) VORM.swipeFly(document.getElementById('bosscard'), b.dataset.v, ok); bossAnswer(ok); }
+    else if ((act === 'boss-l-pick' || act === 'boss-l-put') && bossLive() && bossItem().type === 'line') bossLine(act === 'boss-l-put' ? 'put' : 'pick', b.dataset.v);
+    else if (act === 'boss-s-step' && bossLive() && bossItem().type === 'slider') bossSlideTo(VORM.sliderStep(bossItem(), BS.sel.slider, Number(b.dataset.v) || 0));
     else if (act === 'boss-tog' && bossLive()) { const v = b.dataset.v, on = BS.sel.tap || []; BS.sel.tap = on.includes(v) ? on.filter(x => x !== v) : on.concat(v); b.setAttribute('aria-pressed', String(BS.sel.tap.includes(v))); const er = document.getElementById('bosserr'); if (er) er.hidden = true; BS.err = ''; }
     else if (act === 'boss-ok' && bossLive()) bossSubmit();
     else if (act === 'boss-part' && bossLive('mail')) bossPart(b.dataset.v, b);
@@ -4028,6 +4362,17 @@ window.E18_LESSON=@@E18_LESSON@@;
     x.closest('.opts').querySelectorAll('.opt').forEach(l => l.classList.toggle('on', l.contains(x))); const er = document.getElementById('sorterr'); if (er) er.remove(); saveRun(); });
   app.addEventListener('change', e => { const x = e.target; if (!x || !x.dataset || !x.dataset.bsort || !bossLive()) return; BS.sel.sort = Object.assign({}, BS.sel.sort, { [x.dataset.bsort]: x.value });
     x.closest('.opts').querySelectorAll('.opt').forEach(l => l.classList.toggle('on', l.contains(x))); const er = document.getElementById('bosserr'); if (er) er.hidden = true; BS.err = ''; });
+  if (BOSS && (BOSS.swipe || bossForms())) { // eindbaas forms (concept-afwijking 11): drag on a card, drag onto the time line, the slider, the arrow keys
+    VORM.swipeInit(app, (v, card) => { if (!BOSS.swipe || !bossLive() || !isTf(bossItem())) return; const ok = (v === '1') === !!bossItem().answer; VORM.swipeFly(card, v, ok); bossAnswer(ok); });
+    VORM.lineInit(app, (row, bucket) => { if (!bossLive() || bossItem().type !== 'line') return; const st = BS.sel.line = VORM.lineState(bossItem(), BS.sel.line); st.pick = row; bossLine('put', bucket); });
+    app.addEventListener('input', e => { const x = e.target; if (x && x.dataset && x.dataset.vs && bossLive() && bossItem().type === 'slider') BS.sel.slider = VORM.sliderShow(bossItem(), x.value, bossSlO()); });
+    app.addEventListener('change', e => { const x = e.target; if (x && x.dataset && x.dataset.vs && bossLive()) bossSave(); });
+    document.addEventListener('keydown', e => { // Veeg with the arrow keys: one press is one answer (a held key does not repeat it)
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || !BOSS.swipe || !bossLive() || !isTf(bossItem())) return;
+      const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+      e.preventDefault(); const v = e.key === 'ArrowRight' ? '1' : '0', ok = (v === '1') === !!bossItem().answer; VORM.swipeFly(document.getElementById('bosscard'), v, ok); bossAnswer(ok);
+    });
+  }
   app.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.pb) { if (d.open) T.pbOpen.add(d.dataset.pb); else T.pbOpen.delete(d.dataset.pb); } }, true);
   app.addEventListener('submit', e => {
     const f = e.target.closest('form[data-form]'); if (!f) return;

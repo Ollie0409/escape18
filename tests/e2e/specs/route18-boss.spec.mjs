@@ -3,7 +3,7 @@
 // route score (60 s plus 5 per star, at most 120), right +15 s, wrong -5 s, a combo multiplier, a record on this device, a rank. It never takes
 // time from the end check (that is already done) and it logs nothing: no event, no field. The start and end check stay byte for byte (see
 // route18-v12.spec.mjs); the boss text takes over no check formulation of 5 or more words (checkoverlap.py, make.py check step 5).
-import { test, expect, SITE, teacherStart, lessonData, playLesson, playBoss, waitQueueEmpty } from '../lib/fixtures.mjs';
+import { test, expect, SITE, teacherStart, lessonData, playLesson, playBoss, waitQueueEmpty, bossLine, bossSlider } from '../lib/fixtures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -42,15 +42,17 @@ async function answer(p, L, right) {
   const it = await itemOf(p, L);
   if (it.type === 'tf' || it.type === 'ptf') await p.locator(`[data-act="boss-tf"][data-v="${it.answer === right ? 1 : 0}"]`).click();
   else if (it.type === 'tap') { for (const v of right ? it.correct : [it.options.find(o => !it.correct.includes(o[0]))[0]]) await p.locator(`[data-act="boss-tog"][data-v="${v}"]`).click(); await p.locator('#bossok').click(); }
+  else if (it.type === 'line') await bossLine(p, it, !right); // concept-afwijking 11
+  else if (it.type === 'slider') await bossSlider(p, it, right ? it.answer : it.answer + (it.near || 0) + 1);
   else { for (const [id] of it.rows) await p.locator(`input[data-bsort="${id}"][value="${!right && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]}"]`).check(); await p.locator('#bossok').click(); }
   return it;
 }
 
 // ---------- the data: facts, sources, the fake mail ----------
-test('eindbaas data: four forms, one fake mail with 5 signs and a primary source for each, no DUO look, nothing from the checks', () => {
+test('eindbaas data: four forms plus the time line and the slider (concept-afwijking 11), one fake mail with 5 signs and a primary source for each, no DUO look, nothing from the checks', () => {
   const L = SRC(), B = L.boss;
   expect(B).toBeTruthy();
-  expect(new Set(B.items.map(x => x.type))).toEqual(new Set(['tf', 'ptf', 'tap', 'sort']));
+  expect(new Set(B.items.map(x => x.type))).toEqual(new Set(['tf', 'ptf', 'tap', 'sort', 'line', 'slider']));
   expect(B.order.filter(x => x === 'mail')).toHaveLength(1);
   expect(B.order.indexOf('mail')).toBeLessThan(B.order.indexOf('ptf')); // the true-or-false items on the mail come after it
   for (const k of new Set(B.order)) if (k !== 'mail') expect(B.items.filter(x => x.type === k).length, k).toBeGreaterThanOrEqual(B.order.filter(x => x === k).length);
@@ -176,6 +178,7 @@ test('time and points: right +15 s but never above the start time, points x the 
 });
 
 test('MOET 4: blind tapping never beats the boss. Always Waar, the first options, the first box, the mail at once: half the true-or-false items are false, no win below 12 helped, rank Stagiair', async ({ page, context }) => {
+  test.setTimeout(300000); // two or three pairs; the time line and the slider take more clicks (concept-afwijking 11)
   let t0 = null;
   for (const [seed, mode] of [[1, 1], [7, 1], [3, 0]]) {
     const { t, p, L } = await toBoss(page, context, { t: t0, clock: true, seed }); t0 = t;
@@ -187,6 +190,8 @@ test('MOET 4: blind tapping never beats the boss. Always Waar, the first options
       if (k === 'tf') { const it = await itemOf(p, L); if (it.type === 'tf') tfs.push(it.answer); await p.locator(`[data-act="boss-tf"][data-v="${mode}"]`).click(); }
       else if (k === 'tap') { const n = Number((await p.locator('.bx-tapn').textContent()).match(/\d+/)[0]); const b = p.locator('[data-act="boss-tog"]'); for (let j = 0; j < n; j++) await b.nth(j).click(); await p.locator('#bossok').click(); }
       else if (k === 'sort') { const names = await p.$$eval('input[data-bsort]', els => [...new Set(els.map(e => e.name))]); for (const nm of names) await p.locator(`input[name="${nm}"]`).first().check(); await p.locator('#bossok').click(); }
+      else if (k === 'line') { const n = await p.locator('[data-act="boss-l-pick"]').count(); for (let j = 0; j < n; j++) await p.locator('[data-act="boss-l-put"]').first().click(); await p.locator('#bossok').click(); } // every card on the first pin
+      else if (k === 'slider') await p.locator('#bossok').click(); // where the slider starts
       else if (k === 'mail') await p.locator('#bossmaildone').click();
       else if (k === 'mail-review') await p.locator('#bossmailnext').click();
     }
@@ -201,6 +206,7 @@ test('MOET 4: blind tapping never beats the boss. Always Waar, the first options
 });
 
 test('MOET 4: a pair that gets 12 of the 16 right beats the boss; 11 is "De rij is klaar", without the time bonus', async ({ page, context }) => {
+  test.setTimeout(300000); // two or three pairs; the time line and the slider take more clicks (concept-afwijking 11)
   let t0 = null;
   for (const [wrongs, beaten] of [[4, true], [5, false]]) {
     const { t, p, L } = await toBoss(page, context, { t: t0, clock: true }); t0 = t;
@@ -258,6 +264,7 @@ async function toLockAt(page, context, t, sec, seed = 1) { // a pair at the lock
   return { p, L, esc0 };
 }
 test('MOET 1: the start time is fixed at the open cabinet; after the end check the boss has the class time that was left at the cabinet, however long the end check took (kast at 20:30: end check 150 s or 30 s, both 210 s of boss)', async ({ page, context }) => {
+  test.setTimeout(300000); // two or three pairs; the time line and the slider take more clicks (concept-afwijking 11)
   const t = await teacherStart(page, 'route-18'); const windows = [];
   for (const echk of [150, 30]) {
     const { p, L, esc0 } = await toLockAt(page, context, t, 20 * 60 + 30);
@@ -392,10 +399,20 @@ test('keyboard only: true or false, tap, sort and the mail with Tab, Space and E
   await expect(p.locator('#mailh')).toBeFocused();
   await tab('#bossmailnext'); await p.keyboard.press('Enter');
   await tf('Enter'); await tf('Enter'); // ptf, tf
-  let it = await itemOf(p, L); expect(it.type).toBe('tap');
-  for (const v of it.correct) { await tab(`[data-act="boss-tog"][data-v="${v}"]`); await p.keyboard.press('Space'); await expect(p.locator(`[data-act="boss-tog"][data-v="${v}"]`)).toHaveAttribute('aria-pressed', 'true'); }
+  let it = await itemOf(p, L); expect(it.type).toBe('line'); // concept-afwijking 11: the time line with Tab and Enter (the card that is up goes to the pin)
+  for (const [id] of it.rows) { await tab(`[data-act="boss-l-pick"][data-v="${id}"]`); await p.keyboard.press('Enter'); await tab(`[data-act="boss-l-put"][data-v="${it.correct[id]}"]`); await p.keyboard.press('Enter');
+    await expect(p.locator(`[data-act="boss-l-put"][data-v="${it.correct[id]}"]`)).toBeFocused(); }
   await tab('#bossok'); await p.keyboard.press('Enter');
   await tf('Enter');
+  it = await itemOf(p, L); expect(it.type).toBe('slider'); // the slider with the arrow keys
+  await tab('[data-vs]'); const v0 = Number(await p.locator('[data-vs]').inputValue());
+  for (let k = v0; k < it.answer; k++) await p.keyboard.press('ArrowRight');
+  await expect(p.locator('#bsval')).toHaveText(String(it.answer));
+  await tab('#bossok'); await p.keyboard.press('Enter');
+  await tf('Enter');
+  it = await itemOf(p, L); expect(it.type).toBe('tap');
+  for (const v of it.correct) { await tab(`[data-act="boss-tog"][data-v="${v}"]`); await p.keyboard.press('Space'); await expect(p.locator(`[data-act="boss-tog"][data-v="${v}"]`)).toHaveAttribute('aria-pressed', 'true'); }
+  await tab('#bossok'); await p.keyboard.press('Enter');
   it = await itemOf(p, L); expect(it.type).toBe('sort');
   for (const [id] of it.rows) { await tab(`input[data-bsort="${id}"]`); const want = it.buckets.findIndex(b => b[0] === it.correct[id]); for (let k = 0; k < want; k++) await p.keyboard.press('ArrowRight'); await p.keyboard.press('Space'); }
   await tab('#bossok'); await p.keyboard.press('Enter');
