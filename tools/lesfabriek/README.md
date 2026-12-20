@@ -57,6 +57,14 @@ installed, otherwise Helvetica.
   `verzekerd-v11/`: `src/lesdata/verzekerd-v11.json` on `belasting-terug.html.tpl`, with `"reserve": "1.1"` in `src/pages.json` (build_all.py adds a
   robots noindex line and the version in the title; the version is computed from the engine file as it is, so it equals v1.1 on main). Do not edit
   that lesson data. A fix to `belasting-terug.html.tpl` changes its version, like that of the four other lessons on that engine.
+- Je eerste maand (vmbo) and Je eerste baan (mbo) v1.2 (concept-afwijking 9 and 10, 20 Dec 2026) run on `src/engine/zaken.html.tpl`, made by
+  copying `route-18.html.tpl` and adding fields that only act when a lesson sets them: `ui` (screen texts per lesson), `ui` per puzzle,
+  `useRules` (the rule box shows only those rules), `introIcon` and a third field (a drawing) per sort bucket, `situ` and `docs` in check
+  questions, `checkOrder: 'fixed'` and `boss.softStart` (the first N boss questions cost no time when wrong). `route-18.html.tpl` stays as it is, so
+  Route 18 and Verzekerd keep their bytes; the event field list of both templates is the same text (vmbo-mbo-v12.spec.mjs). A fix to
+  `route-18.html.tpl` that should reach these two lessons must be copied into `zaken.html.tpl`. Reserve addresses: `je-eerste-maand-vmbo-v11/`
+  (the older engine E18-D40, written by `make_vmbo_eerste_maand.py`, which `make_a2_eerste_maand.py` still reads) and `eerste-bijbaan-mbo-v11/`
+  (`src/lesdata/eerste-bijbaan-mbo-v11.json` on `eerste-bijbaan-mbo.html.tpl`, `"reserve": "1.1"`). Do not edit either.
 - Unlisted lessons use the `nu-kopen-later-betalen.html.tpl` template (it carries `noindex`); listing a lesson needs lessons.json,
   catalogue, les page, sitemap, menus and counts, and the slug in the platform's SLUGS (see claude/platform-release-runbook.md).
 - Not here: the platform's precache manifest (`platform/precache-manifest.json`) is built by the platform chat's own tool.

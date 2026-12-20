@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lespagina.py [route-18|verzekerd ...] [--check]
+"""lespagina.py [route-18|verzekerd|je-eerste-maand-vmbo|eerste-bijbaan-mbo ...] [--check]
 
 De infopagina les/<les>.html volgt de lesdata van een les met zaken (Route 18 v1.2, review 18 december 2026, MOET 3; Verzekerd v1.2,
 concept-afwijking 8): de blokken "Wat leerlingen doen, zaak voor zaak" en "Wat u nodig hebt" worden gemaakt uit
@@ -27,7 +27,7 @@ def kantoor(L):
 def rooms_block(L):
     out = ['<h2>Wat leerlingen doen, zaak voor zaak</h2>',
            '<p>Na de startcheck lezen de tweetallen een korte proloog: ze nemen ' + kantoor(L) + ' over. Daarna spelen ze vier zaken op één '
-           'scherm. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van een jaarplanner. Een tweetal '
+           'scherm. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van een ' + ('jaarplanner' if 'jaarplanner' in L['kast']['planner']['title'].lower() else 'planner') + '. Een tweetal '
            'dat voorligt op de richttijd krijgt per zaak een bonuspuzzel. Antwoorden en de code staan alleen op het docentenscherm en in het docentblad.'
            + (' Zaak 2, 3 en 4 beginnen met Weet je nog?: één vraag over de vorige zaak, zonder te kijken, zonder ster of straf (alleen als het tweetal niet ver achter ligt).'
               if any(R.get('recall') for R in L['rooms']) else '')
