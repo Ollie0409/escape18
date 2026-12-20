@@ -49,7 +49,7 @@ Niet in de repo. Het klasbord staat standaard op **Voorlezen**: de docent leest 
 
 Serveer de root van de repo (`python3 -m http.server 8766 --bind 127.0.0.1`), dan:
 
-- `node tools/structuur-proef/test/run-missies.mjs <map>`: rookproef van de vier missies (muis, toetsenbord, telefoon 360 px, tijd op, herladen, minder beweging, Terugkijken, axe-core, vorm van de events, alleen eigen bestanden; sinds 20 december 2026 ook J startcode, K Tijd! naar de eindcheck en einde eindbaas, L nepmail voor iedereen, S schuif op 360 px).
+- `node tools/structuur-proef/test/run-missies.mjs <map>`: rookproef van de vier missies (muis, toetsenbord, telefoon 360 px, tijd op, herladen, minder beweging, Terugkijken, axe-core, vorm van de events, alleen eigen bestanden; sinds 20 december 2026 ook J startcode, M wacht van 15 s op de echte klok, N klascode, O typefouten en vraag bij overslaan, P herladen op het eindscherm (echte klok), K Tijd! naar de eindcheck en einde eindbaas, L nepmail voor iedereen, S schuif op 360 px).
 - `node tools/structuur-proef/test/run-les.mjs <map> [sterk zwak sterk-dec zwak-dec]`: de hele les met een tijdmodel op de nepklok, tegen het 45-minutenplan; schrijft ook `events.csv` voor `tools/e18_analyse.py`.
 - `node tools/structuur-proef/test/run-bord.mjs <map>`: het klasbord op 1920x1080 door alle fasen, in Voorlezen, met de startcodes (gelijk aan de lespagina), de kast die vanzelf naar de eindcheck gaat, de stellingen (twee kloppen) en de waarschuwing bij een zelf geladen conceptvideo.
 - `node tools/structuur-proef/test/run-missie.mjs <map>`: het eerste prototype van missie 1 (`missie/`, los van de les).

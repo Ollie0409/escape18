@@ -341,6 +341,13 @@ De MOETs van `rubric-grade-route18-cycli.md`, met de basis van 1.3 na zijn eigen
 
 Ook: het eindscherm volgt de volgorde van 1.3 na de fix (1 bereikt met feedback, 2 nabespreken, 3 plankaart), geluid op de laptops staat standaard uit, en de afdruk Klaar in 10 minuten verwijst naar de strookjes (`pilotpakket/route-18-strookje.pdf`) en de A4, niet naar het printpakket van 1.3.
 
+### Fixes na de tweede beoordeling (74,5; 20 december 2026)
+
+- **Wachttijd van 15 seconden.** Na drie foute startcodes is het veld precies 15 seconden dicht, met een zichtbare aftelling, en komt daarna vanzelf terug. Het einde van de wacht staat in de bewaarde voortgang: herladen verlengt of verkort de wacht niet.
+- **Klascode.** Op het startscherm is een leeg of fout klascodeveld een fout (5 tekens, zonder I, O, 0 en 1). Het briefscherm toont de klascode van de laptop en laat het tweetal die aanpassen, zonder voortgang te verliezen. Events daarna gaan onder de nieuwe klascode; events van vóór de aanpassing blijven onder de oude. Het docentscherm toont de startcodes voor de eigen klascode en voor elke andere geldige klascode die de docent typt.
+- **Codes en typefouten.** De startcodes zijn de 90 getallen abc (a van 1 tot 9, a+b+c een tiental): twee codes verschillen altijd in minstens 2 cijfers, dus een typefout van één cijfer is nooit een andere geldige code. Elke klascode heeft zijn eigen volgorde; elke missie heeft 22 slots (88 van de 90). Een code van een latere missie vraagt eerst "Je slaat missie X over. Zeker?", met een duidelijke weg terug.
+- **Eindscherm herladen.** Dat werkte al als in v1.3 (sessionStorage, hooguit 60 minuten, nooit verstuurd). De eerdere meting was een neveneffect van de nepklok in de test. Nu getest op de echte klok.
+
 ### Wat gelijk blijft
 
 - De start- en eindcheck (vorm A en B), byte voor byte; sha256 van het deel `check` gelijk aan 1.0 tot en met 1.3 (`4a18515feed86707...`, gecontroleerd door `maak_lesdata.py`). Op dezelfde minuut: startcheck 4 tot 6, eindcheck vanaf 30.
