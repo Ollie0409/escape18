@@ -564,7 +564,8 @@ test('class results: the most chosen wrong answer of a sort and a spot puzzle is
   // and the class report of this v1.2 class shows its own cases
   await page.goto(SITE() + 'docenten/klasrapport.html?klas=' + t.code);
   await expect(page.locator('.kr-t').first()).toContainText('1. De routekaart', { timeout: 15000 });
-  await expect(page.locator('#oudeversie')).toHaveCount(0);
+  // with v1.3 on route-18/ (concept-afwijking 12) a v1.2 class played an earlier version: the report reads the reserve page and says so
+  await expect(page.locator('#oudeversie')).toHaveCount(DIR === 'route-18' ? 0 : 1);
   expect(await page.locator('main').textContent()).not.toMatch(/i\d-(ja|om)|undefined|\[object/);
 });
 
