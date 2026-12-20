@@ -122,11 +122,80 @@ MG.route = (s, root) => {
 const SUMROWS = [['HAVO', ['mbo', 'hbo']], ['VWO', ['mbo', 'hbo', 'universiteit']], ['MBO 4', ['hbo']], ['OMWEG', ['hbo-propedeuse', '→ soms universiteit, vaak extra vakken']], ['21+', ['soms toelatingsonderzoek', 'zonder het juiste diploma']]];
 MG.summary = (s, root) => {
   const b = $('div', 'board sumb', {}, root); const h = $('div', 'bh', {}, b); h.textContent = s.p.head || 'ROUTEKAART';
-  const R = SUMROWS.map(([k, v], i) => { const r = $('div', 'srow' + (i === 3 ? ' gap' : ''), {}, b); const c = $('b', '', {}, r); c.textContent = k; v.forEach((t, j) => { const g = $('span', i < 3 ? 'stag' : (j === 0 ? 'stag alt' : 'snote'), {}, r); g.textContent = t; }); return r; });
+  // zaak 1: SUMROWS (as rendered on 20 Dec); zaak 2 to 4: p.rows from the lesson data [key, tags, note] and p.gap (first row of the second group)
+  const gap = s.p.gap != null ? s.p.gap : 3, rows = s.p.rows ? s.p.rows.map(([k, tags, note]) => [k, tags.concat(note ? [note] : []), tags.length]) : SUMROWS.map(([k, v], i) => [k, v, i < 3 ? v.length : 1]);
+  const R = rows.map(([k, v, nt], i) => { const r = $('div', 'srow' + (i === gap ? ' gap' : '') + (s.p.rows ? ' sm' : ''), {}, b); const c = $('b', '', {}, r); c.textContent = k; v.forEach((t, j) => { const g = $('span', j >= nt ? 'snote' : i < gap ? 'stag' : 'stag alt', {}, r); g.textContent = t; }); return r; });
   const texts = buildTexts(s, root);
   return { update(lt) {
     const p = eOut(prog(lt, 0, .35)); b.style.transform = `translateY(${lerp(120, 0, p)}px)`; b.style.opacity = String(p);
-    R.forEach((r, i) => { const t0 = i < 3 ? .3 + i * .55 : s.dur * .55 + (i - 3) * .7; const q = prog(lt, t0, .5); r.style.clipPath = `inset(-20px ${100 - q * 100}% -20px -20px)`; });
+    R.forEach((r, i) => { const t0 = i < gap ? .3 + i * .55 : s.dur * .55 + (i - gap) * .7; const q = prog(lt, t0, .5); r.style.clipPath = `inset(-20px ${100 - q * 100}% -20px -20px)`; });
+    updTexts(texts, lt, s);
+  } };
+};
+
+// ----- zaak 2 to 4 (20 Dec 2026): cards side by side, a worked list, a year bar -----
+// cards: { kicker, cards: [[title, sub, lines[], at]], plus: true (a + between cards), hi: [[card, at, mark, label]], foot: [[text, at, style, color]] }
+MG.cards = (s, root) => {
+  const n = s.p.cards.length, W = n === 2 ? 560 : 480, gapX = n === 2 ? 160 : 70, x0 = 960 - (n * W + (n - 1) * gapX) / 2, top = s.p.top || 250, H = s.p.h || 380;
+  const k = $('div', 'tx k', { left: '960px', top: (top - 90) + 'px', fontSize: '40px' }, root); k.textContent = s.p.kicker || '';
+  const C = s.p.cards.map(([title, sub, lines, t], i) => {
+    const c = $('div', 'ccard', { left: (x0 + i * (W + gapX)) + 'px', top: top + 'px', width: W + 'px', height: H + 'px' }, root);
+    const h = $('div', 'cc-t', { fontSize: Math.max(30, Math.min(60, Math.floor((W - 90) / (Math.max(...title.split(' ').map(w => w.length)) * 0.68)))) + 'px' }, c); h.textContent = title;
+    if (sub) { const u = $('div', 'cc-s', {}, c); u.textContent = sub; }
+    (lines || []).forEach(l => { const d = $('div', 'cc-l', {}, c); d.textContent = l; });
+    const m = $('div', 'cc-m', {}, c);
+    return { c, t, m };
+  });
+  const P = s.p.plus ? C.slice(1).map((o, i) => { const e = $('div', 'tx', { left: (x0 + (i + 1) * (W + gapX) - gapX / 2) + 'px', top: (top + H / 2) + 'px', font: '900 90px/1 var(--disp)', color: 'var(--sun)' }, root); e.textContent = '+'; return [e, C[i + 1].t]; }) : [];
+  const F = (s.p.foot || []).map(([text, t, style, color], i) => { const e = $('div', 'tx ' + (style || 'pill') + (color ? ' ' + color : ''), { left: '960px', top: (top + H + 100 + i * 105) + 'px' }, root); e.textContent = text; return { e, t }; });
+  const texts = buildTexts(s, root);
+  return { update(lt) {
+    k.style.opacity = String(eOut(prog(lt, 0, .3))); k.style.transform = 'translate(-50%,-50%)';
+    C.forEach((o, i) => { const t0 = at(o.t, s), p = eBack(prog(lt, t0, .4)); o.c.style.opacity = String(clamp(p * 2, 0, 1)); o.c.style.transform = `translateY(${lerp(70, 0, p)}px) scale(${lerp(.75, 1, p)})`; o.c.classList.remove('hi', 'lo'); o.m.textContent = ''; o.m.style.opacity = '0'; });
+    P.forEach(([e, t]) => { const p = eBack(prog(lt, at(t, s) - .1, .35)); e.style.opacity = String(clamp(p * 2, 0, 1)); e.style.transform = `translate(-50%,-50%) scale(${lerp(.3, 1, p)})`; });
+    (s.p.hi || []).forEach(([ci, t, mark, label]) => { const t0 = at(t, s); if (lt < t0) return; const o = C[ci], q = eBack(prog(lt, t0, .35));
+      C.forEach((x, j) => { if (j !== ci) x.c.classList.add('lo'); }); o.c.classList.add('hi'); o.c.style.transform = `scale(${lerp(1, 1.06, q)})`;
+      o.m.textContent = (mark || '') + (label ? ' ' + label : ''); o.m.style.opacity = String(clamp(q * 2, 0, 1)); o.m.style.transform = `translate(-50%,0) scale(${lerp(.4, 1, q)})`; o.m.classList.toggle('no', mark === '✗'); });
+    F.forEach(({ e, t }) => { const t0 = at(t, s), p = eBack(prog(lt, t0, .35)); e.style.display = lt >= t0 ? '' : 'none'; e.style.opacity = String(clamp(p * 2, 0, 1)); e.style.transform = `translate(-50%,-50%) scale(${lerp(.5, 1, p)})`; });
+    updTexts(texts, lt, s);
+  } };
+};
+// stappen: { kicker, who, rows: [[label, text, mark, at]], verdict: [text, at, 'ok' | 'no'] } (a worked example or a checklist; mark ✓, ✗ or '')
+MG.stappen = (s, root) => {
+  const b = $('div', 'board stb', {}, root); const h = $('div', 'bh', {}, b); h.textContent = s.p.kicker || '';
+  if (s.p.who) { const w = $('div', 'st-who', {}, b); w.textContent = s.p.who; }
+  const R = s.p.rows.map(([lab, text, mark, t]) => { const r = $('div', 'st-row', {}, b); const l = $('b', '', {}, r); l.textContent = lab; const x = $('span', 'st-x', {}, r); x.textContent = text; const m = $('i', 'st-m' + (mark === '✗' ? ' no' : mark === '✓' ? ' ok' : ''), {}, r); m.textContent = mark || ''; return { r, m, t, mark }; });
+  const v = s.p.verdict ? $('div', 'tx lb' + (s.p.verdict[2] === 'ok' ? ' y' : ''), { left: '960px', top: '790px', fontSize: '64px' }, root) : null; if (v) { v.textContent = s.p.verdict[0]; if (s.p.verdict[2] === 'no') v.style.color = 'var(--red)'; }
+  const texts = buildTexts(s, root);
+  return { update(lt) {
+    const p = eOut(prog(lt, 0, .35)); b.style.transform = `translateY(${lerp(120, 0, p)}px)`; b.style.opacity = String(p);
+    R.forEach(o => { const t0 = at(o.t, s), q = eOut(prog(lt, t0, .4)); o.r.style.opacity = String(o.t === '-' ? .35 : q); o.r.style.transform = `translateX(${lerp(-40, 0, q)}px)`;
+      const mq = eBack(prog(lt, t0 + .6, .3)); o.m.style.transform = `scale(${o.mark ? lerp(.2, 1, mq) : 0})`; o.m.style.opacity = String(o.mark ? clamp(mq * 2, 0, 1) : 0); });
+    if (v) { const tv = at(s.p.verdict[1], s), q = eOut(prog(lt, tv, .22)); const [a, c] = shake(lt, tv + .2, 9); v.style.opacity = String(q); v.style.transform = `translate(-50%,-50%) translate(${a}px,${c}px) rotate(-3deg) scale(${lerp(2.2, 1, q)})`; }
+    updTexts(texts, lt, s);
+  } };
+};
+// jaar: { kicker, months: [..], cut: [pos, label, at] (a deadline line), flags: [[pos, label, sub, at]], marks: [[label, [[pos, at, mark], ...]]] }
+// pos: months from the left edge (0 = start of the first month; 4.5 = halfway through the 5th month)
+MG.jaar = (s, root) => {
+  const X0 = 200, X1 = 1720, Y = 520, n = s.p.months.length, px = pos => X0 + (X1 - X0) * pos / n;
+  const k = $('div', 'tx k', { left: '960px', top: '150px', fontSize: '40px' }, root); k.textContent = s.p.kicker || '';
+  const bar = $('div', 'abs jbar', { left: X0 + 'px', top: (Y - 9) + 'px', width: (X1 - X0) + 'px' }, root);
+  const M = s.p.months.map((m, i) => { const e = $('div', 'tx jm', { left: px(i + .5) + 'px', top: (Y + 50) + 'px' }, root); e.textContent = m; const tk = $('div', 'abs jtick', { left: (px(i) - 2) + 'px', top: (Y - 16) + 'px' }, root); return e; });
+  const cut = s.p.cut ? (() => { const [pos, lab, t] = s.p.cut; const l = $('div', 'abs jcut', { left: (px(pos) - 4) + 'px', top: (Y - 190) + 'px' }, root); const e = $('div', 'tx pill', { left: px(pos) + 'px', top: (Y - 225) + 'px' }, root); e.textContent = lab; return { l, e, t }; })() : null;
+  const FL = (s.p.flags || []).map(([pos, lab, sub, t], i) => { const l = $('div', 'abs jflag', { left: (px(pos) - 3) + 'px', top: (Y - 150) + 'px' }, root); const e = $('div', 'tx jf', { left: px(pos) + 'px', top: (Y - 185) + 'px' }, root); e.innerHTML = `<b>${esc(lab)}</b>`; const u = $('div', 'tx jfs', { left: px(pos) + 'px', top: (Y + 120 + (i % 2) * 58) + 'px' }, root); u.textContent = sub || ''; return { l, e, u, t }; });
+  const MK = (s.p.marks || []).map(([lab, path], i) => { const e = $('div', 'tx jmk', { top: (Y + (s.p.markY || -80) - i * 95) + 'px' }, root); const tx = $('span', '', {}, e); tx.textContent = lab; const m = $('i', '', {}, e); return { e, m, path }; });
+  const texts = buildTexts(s, root);
+  return { update(lt) {
+    k.style.opacity = String(eOut(prog(lt, 0, .3))); k.style.transform = 'translate(-50%,-50%)';
+    const pb = eOut(prog(lt, .05, .5)); bar.style.transform = `scaleX(${pb})`; M.forEach((e, i) => { e.style.opacity = String(eOut(prog(lt, .1 + i * .04, .3))); e.style.transform = 'translate(-50%,-50%)'; });
+    if (cut) { const t0 = at(cut.t, s), q = eBack(prog(lt, t0, .35)); cut.l.style.transform = `scaleY(${clamp(q, 0, 1.1)})`; cut.e.style.opacity = String(clamp(q * 2, 0, 1)); cut.e.style.transform = `translate(-50%,-50%) scale(${lerp(.4, 1, q)})`; }
+    FL.forEach(o => { const t0 = at(o.t, s), q = eBack(prog(lt, t0, .4)); o.l.style.transform = `scaleY(${clamp(q, 0, 1.1)})`; o.e.style.opacity = String(clamp(q * 2, 0, 1)); o.e.style.transform = `translate(-50%,-50%) scale(${lerp(.4, 1, q)})`; o.u.style.opacity = String(eOut(prog(lt, t0 + .3, .3))); o.u.style.transform = 'translate(-50%,-50%)'; });
+    MK.forEach(o => { let cur = -1; o.path.forEach(([, t], j) => { if (lt >= at(t, s)) cur = j; });
+      if (cur < 0) { o.e.style.opacity = '0'; return; }
+      const [pos, t, mark] = o.path[cur], prev = cur ? o.path[cur - 1][0] : pos, t0 = at(t, s), q = eInOut(prog(lt, t0, .5)), x = px(lerp(prev, pos, q));
+      o.e.style.left = x + 'px'; o.e.style.opacity = '1'; o.e.style.transform = `translate(-50%,-50%) scale(${cur ? 1 : lerp(.4, 1, eBack(prog(lt, t0, .35)))})`;
+      const mq = eBack(prog(lt, t0 + .5, .3)); o.m.textContent = mark || ''; o.m.className = mark === '✗' ? 'no' : mark === '✓' ? 'ok' : ''; o.m.style.transform = `scale(${mark ? lerp(.2, 1, mq) : 0})`; });
     updTexts(texts, lt, s);
   } };
 };

@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Maakt de lesdata van de cyclusversie 'Gok, kijk, doe' van Route 18 (concept, structuurproef 20 december 2026).
+
+  python3 maak_lesdata.py [--basis REF_OF_PAD] [--check]
+
+Basis: de lesdata van Route 18 v1.3 (standaard `git show origin/claude/route18-v13:tools/lesfabriek/src/lesdata/route-18.json`,
+of een pad). Daarop komt lesdata/cycli.json: `set` (velden die anders zijn), `teacherPlan` (teacher.plan) en het blok `cycli`.
+Uit: tools/lesfabriek/src/lesdata/route-18-cycli.json (slug blijft route-18: zelfde product in de events, eigen versie).
+--check: schrijft niets, exit 1 als het bestand niet gelijk is aan wat dit script zou maken.
+
+Controles (exit 1 bij een fout): de checks zijn byte voor byte die van v1.2 op main (sha256 van het blok `check`), elke zaak van een missie
+bestaat, elke stap heeft een uniek id, sleutels kloppen met de opties, en nergens een gedachtestreepje.
+"""
+import sys, os, json, subprocess, hashlib, re
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+OUT = os.path.join(REPO, 'tools/lesfabriek/src/lesdata/route-18-cycli.json')
+BASIS_REF = 'origin/claude/route18-v13'
+CHECK_SHA = '4a18515feed86707'  # sha256 (eerste 16) van json.dumps(check, sort_keys=True) in v1.0 tot en met v1.3
+
+
+def basis(ref):
+    if os.path.exists(ref):
+        return json.load(open(ref, encoding='utf-8')), ref
+    raw = subprocess.check_output(['git', 'show', f'{ref}:tools/lesfabriek/src/lesdata/route-18.json'], cwd=REPO)
+    sha = subprocess.check_output(['git', 'rev-parse', '--short', ref], cwd=REPO).decode().strip()
+    return json.loads(raw), f'{ref} ({sha})'
+
+
+def chk_sha(L):
+    return hashlib.sha256(json.dumps(L['check'], sort_keys=True).encode()).hexdigest()[:16]
+
+
+def maak(ref):
+    L, waar = basis(ref)
+    C = json.load(open(os.path.join(HERE, 'lesdata', 'cycli.json'), encoding='utf-8'))
+    for k, v in C['set'].items():
+        L[k] = v
+    L['teacher'] = dict(L['teacher'], plan=C['teacherPlan'])
+    L['cycli'] = dict(C['cycli'], _basis=f'Lesdata Route 18 v1.3 uit {waar}; dit bestand is gemaakt door tools/structuur-proef/maak_lesdata.py. Niet met de hand wijzigen: pas lesdata/cycli.json aan.')
+    return L
+
+
+def fouten(L, main_check):
+    out = []
+    if chk_sha(L) != CHECK_SHA:
+        out.append(f'check wijkt af van v1.2 (sha {chk_sha(L)}, verwacht {CHECK_SHA})')
+    if main_check is not None and json.dumps(L['check'], sort_keys=True) != json.dumps(main_check, sort_keys=True):
+        out.append('check is niet gelijk aan route-18.json op deze branch (v1.2)')
+    rooms = {R['id']: R for R in L['rooms']}
+    ids = set()
+    for i, M in enumerate(L['cycli']['missions']):
+        if M['room'] != L['rooms'][i]['id']:
+            out.append(f'missie {i + 1}: zaak {M["room"]} staat niet op plek {i + 1}')
+        for S in M['steps'] + [M['turbo']]:
+            if S['id'] in ids:
+                out.append(f'dubbel id {S["id"]}')
+            ids.add(S['id'])
+            k = S['kind']
+            if k in ('veeg', 'kies'):
+                vals = [S['left'][0], S['right'][0]] if k == 'veeg' else [b[0] for b in S['buckets']]
+                out += [f'{S["id"]}/{c["id"]}: goed {c["good"]} is geen keuze' for c in S['cards'] if c['good'] not in vals]
+            elif k == 'lijn':
+                b = {x[0] for x in S['buckets']}
+                if set(S['correct']) != {r[0] for r in S['rows']} or not set(S['correct'].values()) <= b or set(S['why']) != set(S['correct']):
+                    out.append(f'{S["id"]}: correct, rows, buckets of why kloppen niet')
+            elif k == 'tik':
+                if not set(S['correct']) <= {x[0] for x in S['lines']}:
+                    out.append(f'{S["id"]}: sleutel niet in de regels')
+            elif k == 'chat':
+                if S['correct'] not in {o[0] for o in S['options']} or set(S['why']) != {o[0] for o in S['options']} - {S['correct']}:
+                    out.append(f'{S["id"]}: sleutel of waarom per fout antwoord ontbreekt')
+            elif k == 'schuif':
+                if not (S['min'] <= S['answer'] <= S['max']):
+                    out.append(f'{S["id"]}: antwoord buiten de schuif')
+        if not (0 <= M['clueAfter'] < len(M['steps'])):
+            out.append(f'missie {i + 1}: clueAfter')
+    s = json.dumps(L, ensure_ascii=False)
+    if re.search('[\u2013\u2014]', s):
+        out.append('gedachtestreepje in de lesdata')
+    return out
+
+
+def main(a):
+    ref = a[a.index('--basis') + 1] if '--basis' in a else BASIS_REF
+    L = maak(ref)
+    main_check = json.load(open(os.path.join(REPO, 'tools/lesfabriek/src/lesdata/route-18.json'), encoding='utf-8')).get('check')
+    f = fouten(L, main_check)
+    for x in f:
+        print('FOUT:', x)
+    txt = json.dumps(L, ensure_ascii=False, indent=1) + '\n'
+    if '--check' in a:
+        same = os.path.exists(OUT) and open(OUT, encoding='utf-8').read() == txt
+        print('route-18-cycli.json', 'gelijk' if same else 'NIET gelijk aan wat maak_lesdata.py maakt')
+        return 1 if f or not same else 0
+    if f:
+        return 1
+    open(OUT, 'w', encoding='utf-8').write(txt)
+    print(f'geschreven: {os.path.relpath(OUT, REPO)} ({len(L["cycli"]["missions"])} missies, check sha {chk_sha(L)})')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

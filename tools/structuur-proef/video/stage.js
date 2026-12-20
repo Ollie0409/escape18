@@ -249,7 +249,7 @@ MG.title = (s, root) => {
     h.style.transform = `translate(-50%,-50%) scale(${lerp(.8, 1, b)})`; h.style.opacity = String(clamp(b * 2, 0, 1));
     u.style.transform = `translate(-50%,-50%) translateY(${lerp(30, 0, c)}px)`; u.style.opacity = String(c);
     bar.style.width = (400 * eInOut(prog(lt, .5, .6))) + 'px';
-    if (lock) { lock.k.style.opacity = String(eOut(prog(lt, .4, .5))); }
+    if (lock) { lock.k.style.opacity = String(eOut(prog(lt, .4, .5))); lock.L.forEach((l, i) => { const o = i < (s.p.open || 0); l.classList.toggle('open', o); l.firstChild.style.transform = o ? 'translateY(-22px)' : ''; }); }
     updTexts(texts, lt, s);
   } };
 };
