@@ -1749,12 +1749,12 @@
     "from": 6,
     "to": 30,
     "title": "Escape",
-    "text": "Start de klastimer van 24 minuten. Op elk scherm loopt dezelfde klastijd, met de richttijd van de zaak. Eerst een proloog met drie doelen, dan vier zaken, elk met een voorbeeld; na zaak 2 een korte nepmail voor iedereen. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast. Snelle tweetallen krijgen bonuspuzzels. Kast open? Dan de eindcheck en daarna de eindbaas (2 tot 4 minuten); de eindcheck mag rustig."
+    "text": "Start de klastimer van 24 minuten. Op elk scherm loopt dezelfde klastijd, met de richttijd van de zaak. Eerst een proloog met drie doelen, dan vier zaken, elk met een voorbeeld; na zaak 2 een korte nepmail voor iedereen. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast. Snelle tweetallen krijgen bonuspuzzels. Kast open? Dan de eindcheck en daarna de eindbaas (2 tot 4 minuten). De starttijd staat vast bij de open kast, dus de eindcheck mag rustig."
    },
    {
     "at": 30,
     "title": "Stop",
-    "text": "Om 00:00 stoppen de schermen vanzelf met Tijd!; elk tweetal gaat naar de eindcheck, ook wie niet klaar is. Een lopende eindbaas stopt uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor. Later begonnen? Zeg: tik op We stoppen."
+    "text": "Om 00:00 stoppen de schermen vanzelf met Tijd!; elk tweetal gaat naar de eindcheck, ook wie niet klaar is. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor. Later begonnen? Zeg: tik op We stoppen."
    },
    {
     "from": 30,

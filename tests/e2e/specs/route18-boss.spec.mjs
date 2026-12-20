@@ -328,7 +328,7 @@ test('MOET 1: the cabinet opens late (23:00) and the end check takes 190 s: the 
   await expect(p.locator('[data-boss="skip"]')).toContainText('De eindbaas slaan we nu over');
   await expect(p.locator('#bossgo')).toHaveCount(0);
   await p.locator('#bossdone').click();
-  await expect(p.locator('.esc-take')).toBeVisible();
+  await expect(p.locator('.esc-take, .v13-win').first()).toBeVisible(); // v1.3: the end screen in three steps
 });
 
 // MOET 3 (review 19 Dec 2026): a reload during the boss comes back to the boss, never to the start screen; no second start event; the feedback
@@ -362,8 +362,12 @@ test('MOET 3: a reload on a boss question and on the fake mail comes back paused
   await p.reload(); await p.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
   expect(await kind(p)).toBe('end'); // the boss end screen comes back too
   await p.locator('#bossdone').click();
+  if (await p.locator('.v13-win').count()) { // Route 18 v1.3 (concept-afwijking 12): the boss card on step 1, the feedback on step 3
+    await expect(p.locator('#bosswin')).toBeVisible();
+    for (let k = 0; k < 2; k++) await p.locator('#v13next').click();
+  }
   await expect(p.locator('[data-act="send-pfb"]')).toBeVisible();
-  await expect(p.locator('#bosswin')).toBeVisible();
+  if (!(await p.locator('.v13-win').count())) await expect(p.locator('#bosswin')).toBeVisible();
   await p.reload(); await p.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
   await expect(p.locator('form[data-form="start"]')).toBeVisible(); // after the end screen the record is gone, as without the boss
   await waitQueueEmpty(p).catch(() => {});
