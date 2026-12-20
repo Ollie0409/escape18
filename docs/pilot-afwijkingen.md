@@ -309,3 +309,40 @@ Een onafhankelijke review gaf GO MET EISEN. Zo zijn de eisen opgelost, vóór de
 
 - Hoofdanalyse, ongewijzigd: `python3 -I tools/e18_analyse.py events.csv --us --lessen . --uit resultaten`.
 - Itemanalyse per versie: filter `events_iso.csv` op de kolom `version` (begint met `verzekerd-` zonder `-v1.`, met `verzekerd-v1.1-` of met `verzekerd-v1.2-`) en draai `tools/itemanalyse.py` met `--les` naar de pagina van die versie: v1.0 `git show aae3ecd:verzekerd/index.html`, v1.1 `verzekerd-v11/index.html`, v1.2 `verzekerd/index.html`.
+
+## 13. Route 18 "Gok, kijk, doe": briefing op het bord, missie op de laptop (CONCEPT, voorbereid 20 december 2026, niet besloten)
+
+- **Status: concept.** Dit is een voorstel, geen besluit. Olivier beslist of deze structuur in een klas wordt geprobeerd, en in welke. Tot dan speelt elke klas versie 1.2 (afwijking 4 en 7), of 1.3 als afwijking 12 wordt aangenomen. Branch `claude/structuur-proef`, concept-PR #152. Niets is live of gemerged.
+- **Nummer.** Afwijking 9 tot en met 12 staan op andere branches (vmbo en mbo, de eindbaasvormen, versie 1.3). Deze heeft daarom nummer 13.
+- **Adres en versie:** `route-18-cycli/` (leerlingen, met `#docent` voor de docent) en `route-18-cycli/bord.html` (het klasbord). `noindex`, nergens gelinkt, niet in de sitemap. Slug `route-18`, dus hetzelfde product `escape18-route-18` in de events, met een eigen versie: `route-18-vcycli-1.0-20261220-` met de hash van data en sjabloon (sleutel `route-18-cycli` in `tools/lesfabriek/src/pages.json`).
+- **Gebouwd op versie 1.3** (branch `claude/route18-v13`, 1e67a1d, met de eindbaas van afwijking 11): het sjabloon `route-18-cycli.html.tpl` maakt `tools/structuur-proef/maak_motor.py` uit het sjabloon van 1.3 plus één blok; de lesdata maakt `maak_lesdata.py` uit de lesdata van 1.3 plus het veld `cycli`. Doelen, geluid, eindscherm in drie stappen, plankaart en eindbaas zijn dus die van 1.3.
+- **Bron:** de verkenning van vijf structuren van 20 december 2026 (`lessen-fun/structuur-verkenning.md`, structuur S4) en de vraag van Olivier: leren, plezier, en een stap zetten.
+
+### Wat verandert (alleen op `route-18-cycli/`)
+
+1. **Vier cycli van gok, kijk, doe** tussen de startcheck en de kast. Per zaak eerst een briefing op het bord van 1,5 tot 2 minuten (video met ondertitels in beeld, of de docent leest het script voor), met één gok voor de hele klas: de video stopt, iedereen steekt 1 of 2 vingers op, de docent drukt op spatie voor het antwoord. Er wordt niets geteld of verstuurd. Dan een missie op de laptop van 4, 4, 3,5 en 3 minuten.
+2. **De missie** heeft twee opdrachten in de nieuwe vormen (vegen, tijdlijn, schuif, plus kiezen, aantikken en een chat), een briefje met het cijfer, voor snelle tweetallen een Turbo (bonus) en Terugkijken: de samenvatting van de briefing, die de ster van die opdracht kost (zoals een hint). Missie 2 tot en met 4 beginnen met Weet je nog? (Klopt of Klopt niet, niet verstuurd, zoals in 1.2). Dezelfde fictieve leerlingen, dezelfde regels en dezelfde antwoorden als de puzzels van de zaak; de nepmail van zaak 2 is de Turbo van missie 2 (en blijft in de eindbaas voor iedereen).
+3. **Missieklok.** Om 0:00 krijgt elk tweetal het cijfer toch (het slot gaat half open) en staat er: kijk naar het bord. Niemand loopt meer dan één missie achter; iedereen komt bij de kast en de eindbaas. De klastimer van 24 minuten en Tijd! van 1.3 staan uit: het bord houdt de tijd bij.
+4. **Klasbord** (`bord.html`): klastijd van 45 minuten, een intro van ruim een minuut zonder inhoud (verhaal, gok, kijk, doe, de drie doelen, de eindbaas), de klascode, de briefings, de missieklok, het slot dat opengaat tussen de cycli ("hand op: wie deed het zonder Terugkijken?"), de kast met de jaarplanner, de eindcheck, de eindbaas met klasrecord (alleen op het bord), het eindscherm, de nabespreking met de vier stellingen (tellen, vingers, antwoord) en het strookje. Geluid (WebAudio, geen bestanden) met een knop Test geluid. Het bord en de laptops zijn los van elkaar: geen verbinding, niets verstuurd (`connect-src 'none'`).
+5. **Docent.** Eén A4 (`docent-a4.pdf`, klaar in minder dan 10 minuten, met de regel "geluid via het bord werkt") en een voorleesscript van de vier briefings voor als er geen geluid of video is.
+6. **Eindbaas.** Starttijd zoals 1.3 (60 seconden plus 5 per ster, hoogstens 120), maar de klastijd voor de eindbaas loopt tot 28 minuten na de startcheck (ongeveer minuut 34), zodat het eindscherm en de nabespreking om minuut 35 kunnen beginnen.
+
+### Wat gelijk blijft
+
+- De start- en eindcheck (vorm A en B), byte voor byte; sha256 van het deel `check` gelijk aan 1.0 tot en met 1.3 (`4a18515feed86707...`, gecontroleerd door `maak_lesdata.py`). Op dezelfde minuut: startcheck 4 tot 6, eindcheck vanaf 30.
+- De vorm van de events en de lijst met toegestane velden; er komt geen event en geen veld bij. De missies sturen `answer` en `room` in de vorm van bestaande puzzeltypen (vegen, kiezen en tijdlijn zoals sorteren, aantikken zoals spot, chat zoals een keuze, schuif een getal), met eigen vraag-id's (`m1-veeg` tot `m4-flyer`), zodat de tabellen per vraag niet mengen met 1.2. `tools/e18_analyse.py` leest ze ongewijzigd; slotcode 4379.
+- Wat er wordt bewaard en verstuurd: hetzelfde als 1.3. Het bord bewaart alleen zijn eigen stand in sessionStorage van de bordcomputer.
+
+### Geen les op de toets
+
+`checkoverlap.py` op de lesdata (met alle missieteksten): 0 woordgroepen van 5 of meer woorden uit een checkvraag. `video/check_script.py` op de vier scripts en alle tekst in beeld: 0. In geen enkele keuzeopdracht van de missies is het goede antwoord het langste of het kortste, en bij aantikken zijn de foute regels niet de kortste of langste.
+
+### Gevolg voor de meting en hoe de analyse dit scheidt
+
+- De oefening tussen de checks is anders (uitleg op het bord eerst, dan toepassen) en de gok op het bord is een vooraf-vraag. Dat hoort bij de conditie; we vergelijken structuren niet als effect zonder genoeg klassen. Per versie alleen beschrijvend, met de bestaande regel (minstens 3 klassen van 2 scholen).
+- Elke klas krijgt hoogstens één proef: geen klas speelt zowel 1.3 als deze structuur.
+- Nieuw beschrijvend: per missie het aandeel tweetallen met het event `room` vóór de missieklok op 0 stond (uit `sec` in `room`), en het aandeel met Terugkijken (`hint` in `answer`).
+
+### Beperking
+
+Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel van de beoordeling (sterk tweetal op een Chromebook, traag tweetal met zwakke lezers op een telefoon). De video's zijn concepten zonder stem (ondertitels en piepjes); de stem wacht op het besluit over ElevenLabs. Tot die er is, rust de briefing op ondertitels of op de docent die voorleest, en dat brengt een deel van de leeslast terug. Een speeltest met jongeren buiten de pilot is een voorwaarde voor een klas, zoals bij 1.2.

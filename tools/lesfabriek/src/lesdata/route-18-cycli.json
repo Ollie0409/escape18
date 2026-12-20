@@ -2175,12 +2175,12 @@
  ],
  "bonusLeadSec": 90,
  "prologue": {
-  "kicker": "Route 18 · versie 1.3",
+  "kicker": "Route 18 · gok, kijk, doe",
   "title": "Het kantoor van de decaan",
   "story": [
    "Dinsdag 12 januari 2027. Mevrouw Bakker is decaan: ze helpt leerlingen kiezen. Deze week is ze op cursus.",
    "Haar inbox loopt vol. Vijf leerlingen wachten op hulp, en vrijdag sluit de eerste aanmelding.",
-   "Jullie nemen haar kantoor over. Open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot."
+   "Jullie nemen haar kantoor over. Elke zaak opent één slot van haar archiefkast. Vier sloten open? Dan de code van de kast."
   ],
   "blocks": [
    [
@@ -3660,7 +3660,7 @@
    },
    {
     "room": "z3-aanmelden",
-    "sec": 240,
+    "sec": 210,
     "video": "briefing-zaak3",
     "guess": {
      "q": "Yara wil naar het mbo. Ze meldt zich op 1 mei aan. Is ze dan te laat?",
@@ -3895,7 +3895,7 @@
    },
    {
     "room": "z4-kijken",
-    "sec": 210,
+    "sec": 180,
     "video": "briefing-zaak4",
     "guess": {
      "q": "Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest ze?",

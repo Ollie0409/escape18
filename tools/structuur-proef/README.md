@@ -1,44 +1,53 @@
 # Structuurproef "Gok, kijk, doe" (concept, 20 december 2026)
 
-Prototype voor één zaak (zaak 1 van Route 18, De routekaart) van een andere lesstructuur: per zaak eerst een klasbriefing van ongeveer 2 minuten op het bord (met één gok voor de hele klas), dan een missie van 4 minuten op de laptop. Het verhaal, de archiefkast en de eindbaas blijven. Achtergrond, vergelijking van vijf structuren en scores: `lessen-fun/structuur-verkenning.md` (buiten de repo).
+Een andere lesstructuur voor Route 18: per zaak eerst een klasbriefing van ongeveer 2 minuten op het bord (met één gok voor de hele klas), dan een missie op de laptop. Vier keer. Het verhaal, de archiefkast, de eindbaas en het eindscherm van versie 1.3 blijven. Achtergrond, vergelijking van vijf structuren en scores: `lessen-fun/structuur-verkenning.md` (buiten de repo). Concept-afwijking 13 in `docs/pilot-afwijkingen.md`.
 
-**Status: concept. Niet live, nergens gelinkt, `noindex`. Geen pilotafwijking, geen besluit.** Olivier beslist of dit verder gaat.
+**Status: concept. Niet live, nergens gelinkt, `noindex`. Geen besluit.** Olivier beslist of dit in een klas komt.
 
-## Wat staat hier
+## De les
+
+| Adres | Wat |
+|---|---|
+| `route-18-cycli/` | De les voor de leerlingen (en `#docent` voor het docentscherm, met de knop naar het klasbord). Gebouwd door de lesfabriek: `python3 tools/lesfabriek/build_all.py route-18-cycli` |
+| `route-18-cycli/bord.html` | Het klasbord voor de computer van het digibord: klastijd, intro, briefings (video of Voorlezen), gok, missieklok, slot dat opengaat, kast, eindcheck, eindbaas met klasrecord, eindscherm, nabespreking, strookje. Geen verbinding met de laptops |
+| `route-18-cycli/docent-a4.pdf` (en `.html`) | De docent-A4: klaarzetten in minder dan 10 minuten (met "geluid via het bord werkt"), minuut voor minuut, toetsen, als het anders loopt, de vier stellingen |
+| `route-18-cycli/voorleesscript.html` (en `.pdf`) | Het script van de vier briefings om voor te lezen (zonder geluid of video) |
+
+Minuutplan (bord, met de echte duur van de video's en 10 s per gok): intro 0:00, inloggen 2:00, startcheck 4:00, briefing 1 6:00, missie 1 8:13, briefing 2 12:23, missie 2 14:29, briefing 3 18:39, missie 3 20:34, briefing 4 24:14, missie 4 25:59, kast 28:59, eindcheck 30:00, eindbaas 32:00, eindscherm 34:00, nabespreken 35:00, strookje 41:00, einde 45:00.
+
+## Bronnen en bouw
 
 | Pad | Wat |
 |---|---|
-| `zaak1-script.md` | Draaiboek en script van de briefing (B1, bron per zin, waarom zo, hoe de stem erin moet) |
-| `video/storyboard.py` | Het draaiboek als data (blokken, segmenten, shots, tekst voor de stem) |
-| `video/bouw.py`, `render.mjs`, `stage.html`, `stage.js` | Kopie van de montage van de v1.2-video's (`lessen-fun/videos-v12/bouw/tools`), aangepast: uitvoer buiten de repo, pauze per blok, 24 fps, 1280x720, CRF 23, één werker |
-| `video/stage-proef.js` | Nieuwe beeldsoorten: deuren, diploma met pijlen, gok met aftellen, route met punten, samenvatting |
-| `video/check_script.py` | Controle: geen woordgroep van 5 woorden uit een checkvraag, geen zin uit de blokkadelijst van `checkoverlap.py`, geen gedachtestreepjes |
-| `missie/` | Missie 1 op de laptop: `index.html`, `missie.js`, `missie.css`, plus `vormen.js` en `vormen.css` ongewijzigd gekopieerd van `claude/boss-interactie` (6ccc81d) |
-| `test/run-missie.mjs` | Rookproef in Chrome: hele missie, telefoon, toetsenbord, tijd om, minder beweging, verzoeken naar buiten |
-
-## Bouwen en bekijken
+| `lesdata/cycli.json` | Bron van de cyclusversie: de vier missies (stappen, Turbo, samenvatting, gok), het minuutplan voor de docent en de nabespreking. Elk feit uit de `_bron` van de zaak |
+| `maak_lesdata.py` | Zet `cycli.json` op de lesdata van v1.3 en schrijft `tools/lesfabriek/src/lesdata/route-18-cycli.json`. Controleert dat de checks byte voor byte die van v1.2 zijn |
+| `motor/cycli.js`, `motor/cycli.css` | Het blok van de motor: missies, missieklok, Terugkijken, events in de vorm van bestaande puzzeltypen, opslag bij herladen |
+| `maak_motor.py` | Maakt `tools/lesfabriek/src/engine/route-18-cycli.html.tpl` uit het sjabloon van v1.3 plus het blok en 24 haakjes (elk anker precies één keer). Zo blijft één motor de bron |
+| `maak_bord.py` | Schrijft `route-18-cycli/bord-data.js` (plan, briefings, gok, pauzemoment in de video) en `voorleesscript.html` |
+| `maak_a4.py` | Schrijft `route-18-cycli/docent-a4.html`; `test/a4-pdf.mjs` maakt de pdf's |
+| `zaak1-script.md`, `zaak2-4-script.md` | Draaiboek en script per briefing (B1, bron per blok, tekst voor de stem) |
+| `video/` | Montage van de briefings: `storyboard.py` (alle vier), `bouw.py`, `render.mjs`, `stage.html`, `stage.js`, `stage-proef.js`, `check_script.py` |
 
 ```
-cd tools/structuur-proef/video
-python3 check_script.py                    # 0 treffers
-python3 bouw.py zaak1 --alleen-tijden      # tijden per blok (nu 2:03 geschat)
-python3 bouw.py zaak1                      # video, ondertitels, markers en poster in $E18_PROEF_OUT (standaard /home/claude/lessen-fun/structuur-proef/video)
+python3 tools/structuur-proef/maak_lesdata.py && python3 tools/structuur-proef/maak_motor.py
+python3 tools/lesfabriek/build_all.py route-18-cycli
+python3 tools/structuur-proef/maak_bord.py && python3 tools/structuur-proef/maak_a4.py
+python3 tools/structuur-proef/video/check_script.py            # 0 treffers
+python3 tools/lesfabriek/checkoverlap.py tools/lesfabriek/src/lesdata/route-18-cycli.json
+cd tools/structuur-proef/video && python3 bouw.py zaak2          # video (concept zonder stem) buiten de repo
 ```
 
-Zonder stembestanden heet de uitvoer `briefing-zaak1-concept-zonder-stem.mp4`: ondertitels in beeld, een dubbel piepje waar elk stemblok begint, tijdelijke geluidsmomenten (zelf gemaakt), en het rode label CONCEPT · ZONDER STEM. Met stembestanden in `$E18_PROEF_OUT/stem/briefing-zaak1/` (`Z1.mp3` tot `Z8.mp3` en `Z5b.mp3`) bouwt hetzelfde commando de versie met stem (zie `zaak1-script.md`). Video's staan niet in de repo.
+## Video's
 
-Missie: serveer de root van de repo (`python3 -m http.server 8765`) en open `http://127.0.0.1:8765/tools/structuur-proef/missie/`. Testen met `?tijd=30` (korte missie) en `?stil=1` (geen geluid). Rookproef: `node tools/structuur-proef/test/run-missie.mjs /tmp/missie-shots`.
+Niet in de repo. Concepten zonder stem (ondertitels in beeld, piepjes waar de stem komt, label CONCEPT · ZONDER STEM) staan in `$E18_PROEF_OUT` (standaard `/home/claude/lessen-fun/structuur-proef/video/briefing-zaakN-concept-zonder-stem.mp4`). Het bord zoekt ze in `assets/video/lessen/route-18-cycli/briefing-zaakN.mp4`; staan ze daar niet, dan kan de docent ze laden van de computer of een USB-stick, of Voorlezen kiezen. Met stem: zie `zaak2-4-script.md`.
 
-## Wat de missie doet
+## Tests
 
-1. **Veeg** (6 kaarten uit de inbox van zaak 1): mag deze leerling meteen naar deze opleiding, of eerst een omweg? Op elke kaart staan het diploma en de soort opleiding, dus geen twee documenten naast elkaar lezen. Na elke kaart meteen goed of fout met waarom. Foute kaarten komen één keer terug. Daarna het briefje met het cijfer 4 (zoals in v1.2).
-2. **Tijdlijn**: bouw de route van Lina (zelfde wensen als z1b) met zes kaarten op Juni, September, Na jaar 1, Daarna en Past niet. Fout gelegde kaarten krijgen hun waarom en gaan terug. Na de tweede fout staat de goede route er, zonder ster.
-3. **Slot 1 open**, Dit neem je mee (de `remember` van zaak 1), en voor wie tijd over heeft **Turbo**: de twee fabels in de groepsapp (z1c, bonus).
-4. **Terugkijken** (kost de ster, net als een hint in v1.2): de samenvatting van de briefing.
-5. **Klok** van 4 minuten. Om 0:00: Tijd! Kijk naar het bord. Het slot gaat half open en het cijfer komt toch, zodat niemand meer dan één missie achter raakt.
+Serveer de root van de repo (`python3 -m http.server 8766 --bind 127.0.0.1`), dan:
 
-## Wat niet verandert
+- `node tools/structuur-proef/test/run-missies.mjs <map>`: rookproef van de vier missies (muis, toetsenbord, telefoon 360 px, tijd op, herladen, minder beweging, Terugkijken, axe-core, vorm van de events, alleen eigen bestanden).
+- `node tools/structuur-proef/test/run-les.mjs <map> [sterk zwak sterk-dec zwak-dec]`: de hele les met een tijdmodel op de nepklok, tegen het 45-minutenplan; schrijft ook `events.csv` voor `tools/e18_analyse.py`.
+- `node tools/structuur-proef/test/run-bord.mjs <map>`: het klasbord op 1920x1080 door alle fasen.
+- `node tools/structuur-proef/test/run-missie.mjs <map>`: het eerste prototype van missie 1 (`missie/`, los van de les).
 
-- Start- en eindcheck, de events en hun velden, `tools/e18_analyse.py`, de lesdata en de sjablonen: niet aangeraakt. Deze map staat los van de lesfabriek.
-- De missie verstuurt niets en bewaart niets: geen fetch, geen opslag, CSP met `connect-src 'none'`. Herladen begint opnieuw (voor een echte les moet de stand bewaard worden zoals in Route 18).
-- Geen merken, geen logo's, geen echte personen, geen beeld van buiten. Alle namen zijn verzonnen.
+Alles wat naar buiten wil, wordt in de tests tegengehouden en geteld; `config.js` krijgt een nepadres, dus er gaat niets naar de echte server.
