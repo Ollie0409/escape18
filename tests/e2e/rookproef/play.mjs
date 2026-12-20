@@ -155,6 +155,15 @@ export async function playBoss(page, L, opts = {}) {
     if (it.type === 'tf' || it.type === 'ptf') await page.locator(`[data-act="boss-tf"][data-v="${(it.answer !== !!wrong) ? 1 : 0}"]`).click();
     else if (it.type === 'tap') { const want = wrong ? [it.options.find(o => !it.correct.includes(o[0]))[0]] : it.correct; for (const v of want) await page.locator(`[data-act="boss-tog"][data-v="${v}"]`).click(); await page.locator('#bossok').click(); }
     else if (it.type === 'sort') { for (const [id] of it.rows) { const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await page.locator(`input[data-bsort="${id}"][value="${want}"]`).check(); } await page.locator('#bossok').click(); }
+    else if (it.type === 'line') { // concept-afwijking 11: tap a card, then its pin; then Klaar
+      for (const [id] of it.rows) { const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id];
+        await page.locator(`[data-act="boss-l-pick"][data-v="${id}"]`).click(); await page.locator(`[data-act="boss-l-put"][data-v="${want}"]`).click(); }
+      await page.locator('#bossok').click();
+    } else if (it.type === 'slider') { // concept-afwijking 11: - or + until the value, then Zet vast
+      const value = wrong ? it.answer + (it.near || 0) + 1 : it.answer, now = Number(await page.locator('[data-vs]').inputValue()), n = Math.round((value - now) / (it.step || 1));
+      for (let i = 0; i < Math.abs(n); i++) await page.locator(n > 0 ? '#bsinc' : '#bsdec').click();
+      await page.locator('#bossok').click();
+    }
   }
   throw new Error('boss: too many steps');
 }
