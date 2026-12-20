@@ -72,9 +72,10 @@ test('review fixes of 4 Dec: wording, help numbers, time plan, parallel checks, 
   // no discussion question asks pupils about their own influencers or about what they would do themselves after clicking
   expect(all('kopen-onder-druk')).not.toContain('Volg jij');
   expect(all('bankzaken')).not.toContain('Wat zou jij doen');
-  // the vmbo trial lesson has a docentblad with the contact line, and its teacher screen names the contact address
+  // the vmbo lesson has a docentblad with the contact line; the teacher screen of the older engine (since v1.2 on the reserve address
+  // je-eerste-maand-vmbo-v11/, concept-afwijking 9) names the contact address
   expect(pdf('je-eerste-maand-vmbo/docent.pdf')).toContain('Vragen of een fout gevonden? olivierrunge@gmail.com');
-  expect(fs.readFileSync(REPO + '/je-eerste-maand-vmbo/index.html', 'utf8')).toContain('Vragen of een fout gevonden? olivierrunge@gmail.com');
+  expect(fs.readFileSync(REPO + '/je-eerste-maand-vmbo-v11/index.html', 'utf8')).toContain('Vragen of een fout gevonden? olivierrunge@gmail.com');
 });
 
 test.describe('eerste-maand (older engine)', () => {
@@ -211,12 +212,15 @@ test.describe('eerste-maand (older engine)', () => {
 
 // je-eerste-maand-vmbo (4 Dec 2026): B1 trial version for vmbo 3-4, made by the lesson factory from eerste-maand (make_vmbo_eerste_maand.py).
 // Same engine and check forms; room 3 is a phone subscription message, room 4 is applying to mbo (lock 1724). Listed since 4 Dec 2026, own product id.
+// Since v1.2 (concept-afwijking 9, 20 Dec 2026) the lesson runs on the zaken engine (vmbo-mbo-v12.spec.mjs); this version stays on the reserve
+// address je-eerste-maand-vmbo-v11/ (noindex, same product id), and these tests run there.
 test.describe('je-eerste-maand-vmbo (trial, older engine)', () => {
+  const V11 = 'je-eerste-maand-vmbo-v11';
   test.beforeEach(async ({ context }) => { await context.addInitScript(() => { window.E18_TEST_NO_READ_GATE = true; }); });
 
   test('listed, own product, own pilot pack; pupil plays every room, lock 1724, end check', async ({ page, mock }) => {
-    await page.goto(SITE() + 'je-eerste-maand-vmbo/');
-    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await page.goto(SITE() + V11 + '/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
     const X = await oldEngineData(page);
     expect(X.CODE).toBe('1724');
     const lessons = JSON.parse(fs.readFileSync(REPO + '/lessons.json', 'utf8'));
@@ -224,7 +228,7 @@ test.describe('je-eerste-maand-vmbo (trial, older engine)', () => {
     expect(fs.readFileSync(REPO + '/sitemap.xml', 'utf8')).toContain('/les/je-eerste-maand-vmbo.html</loc>');
     const { execFileSync } = await import('node:child_process');
     const p9 = execFileSync('pdftotext', ['-q', '-f', '9', '-l', '9', REPO + '/pilotpakket/je-eerste-maand-vmbo.pdf', '-'], { encoding: 'utf8' });
-    expect(p9).toContain('antwoordblad voor de docent'); // the Lesdag link opens the pack on page 9
+    expect(p9).toContain('antwoordblad'); // the Lesdag link opens the pack on page 9 (since v1.2 the pack of the lesson factory: "...: antwoordblad")
     await page.click('[data-action="start:ESC-MAAND:basis"]');
     const done = await playOldEngine(page, { stopAt: /^p18-open$/ });
     expect(done.filter(a => a.startsWith('esc-note:'))).toHaveLength(4);
@@ -234,7 +238,7 @@ test.describe('je-eerste-maand-vmbo (trial, older engine)', () => {
   });
 
   test('teacher Ja, pupil by link: events carry the vmbo product id', async ({ page, context, mock }) => {
-    await page.goto(SITE() + 'je-eerste-maand-vmbo/#docent');
+    await page.goto(SITE() + V11 + '/#docent');
     await page.click('[data-action="t-share:ja"]');
     const link = (await page.locator('main').innerText()).match(/https?:\/\/\S+\?klas=[A-Z2-9]{5}\S*/)[0];
     const p = await context.newPage();
@@ -248,11 +252,16 @@ test.describe('je-eerste-maand-vmbo (trial, older engine)', () => {
   });
 
   test('B1 cases: phone subscription message and mbo, no numerus fixus in the rooms', async ({ page }) => {
-    await page.goto(SITE() + 'je-eerste-maand-vmbo/');
+    await page.goto(SITE() + V11 + '/');
     const rooms = await page.evaluate(() => JSON.stringify(window.E18.escaperun.ROOMS));
     expect(rooms).toContain('Belvonk');
     expect(rooms).toContain('1 april');
     for (const bad of ['numerus fixus', 'Geneeskunde', 'Communicatie', 'wadlicht-premie']) expect(rooms, bad).not.toContain(bad);
+    // v1.2 keeps the B1 cases: the made-up phone company Belvonk and 1 april for mbo
+    const { check, ...rest } = JSON.parse(fs.readFileSync(REPO + '/tools/lesfabriek/src/lesdata/je-eerste-maand-vmbo.json', 'utf8')), v12 = JSON.stringify(rest);
+    expect(v12).toContain('Belvonk'); expect(v12).toContain('1 april');
+    const pupilRooms = JSON.stringify(rest.rooms.map(R => ({ intro: R.intro, docs: R.docs, rules: R.rules, questions: R.questions, note: R.note, remember: R.remember })));
+    for (const bad of ['numerus fixus', 'Geneeskunde', 'wadlicht-premie']) expect(pupilRooms, bad).not.toContain(bad);
   });
 });
 

@@ -56,11 +56,13 @@ test('Didactiek 6: Lenen en rood staan C1 and B1 options give the amount only; q
 });
 
 test('Didactiek 19: Je eerste maand (also vmbo and A2) does not say the end check has the same questions', () => {
-  for (const s of ['eerste-maand', 'je-eerste-maand-vmbo', 'je-eerste-maand-a2']) {
+  // je-eerste-maand-vmbo v1.2 (concept-afwijking 9, 20 Dec 2026) runs on the zaken engine; the older engine stays on je-eerste-maand-vmbo-v11/
+  for (const s of ['eerste-maand', 'je-eerste-maand-vmbo-v11', 'je-eerste-maand-a2']) {
     const src = fs.readFileSync(path.join(REPO, s, 'index.html'), 'utf8');
     expect(src, s).not.toContain('Nog de eindcheck: dezelfde vragen als bij de start.');
     expect(src, s).toContain('flash={kind:"ok",title:"Het slot is open!",text:"De klok staat stil. Nog de eindcheck: nieuwe vragen over dezelfde regels."}');
   }
+  expect(fs.readFileSync(path.join(REPO, 'je-eerste-maand-vmbo', 'index.html'), 'utf8')).not.toMatch(/dezelfde vragen als bij de start/);
   // the English help of the A2 version follows the new Dutch line
   const a2 = fs.readFileSync(path.join(REPO, 'je-eerste-maand-a2', 'index.html'), 'utf8');
   expect(a2).toContain('"Het slot is open!. De klok staat stil. Nog de eindcheck: nieuwe vragen over dezelfde regels.", "The lock is open! The clock has stopped. Now the end check: new questions about the same rules."');

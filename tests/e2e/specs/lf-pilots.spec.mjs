@@ -15,7 +15,7 @@ import { REPO } from '../lib/servers.mjs';
 const LF = path.join(REPO, 'tools', 'lesfabriek', 'src');
 const TPL = fs.readdirSync(path.join(LF, 'engine')).filter(f => f.endsWith('.tpl')).map(f => path.join(LF, 'engine', f));
 const PAGES = Object.keys(JSON.parse(fs.readFileSync(path.join(LF, 'pages.json'), 'utf8'))).filter(k => !k.startsWith('_')).map(p => path.join(REPO, p, 'index.html'));
-const OLD_ENGINE = ['eerste-maand', 'je-eerste-maand-vmbo', 'je-eerste-maand-a2'].map(s => path.join(REPO, s, 'index.html'));
+const OLD_ENGINE = ['eerste-maand', 'je-eerste-maand-vmbo-v11', 'je-eerste-maand-a2'].map(s => path.join(REPO, s, 'index.html')); // vmbo: older engine on the reserve address since v1.2 (afwijking 9)
 const LESDATA = fs.readdirSync(path.join(LF, 'lesdata')).filter(f => f.endsWith('.json')).map(f => path.join(LF, 'lesdata', f));
 const pdfText = f => execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }).replace(/\s+/g, ' ');
 const rel = f => path.relative(REPO, f);
@@ -95,7 +95,7 @@ test('class results: the older backend (numbers, also 0, 1 and 2) still shows it
 });
 
 test('class results on the older engine (Je eerste maand, vmbo, A2): null counts show as "minder dan 3", numbers stay numbers', async ({ page }) => {
-  for (const slug of ['eerste-maand', 'je-eerste-maand-vmbo', 'je-eerste-maand-a2']) {
+  for (const slug of ['eerste-maand', 'je-eerste-maand-vmbo-v11', 'je-eerste-maand-a2']) { // vmbo v1.1 (older engine) on its reserve address since v1.2
     await page.goto(SITE() + slug + '/');
     const out = await page.evaluate(() => {
       const CR = window.E18.classres, rooms = window.E18.escaperun.ROOMS;
@@ -119,8 +119,9 @@ test('class results on the older engine (Je eerste maand, vmbo, A2): null counts
 test('pilot packs: the letter says "zonder namen en zonder antwoorden per tweetal" and names the new fields where the engine sends them', () => {
   const packs = fs.readdirSync(path.join(REPO, 'pilotpakket')).filter(f => f.endsWith('.pdf') && !f.endsWith('-spelleiderskaart.pdf') && !f.endsWith('-strookje.pdf')); // the game leader's card of Route 18 (18 Dec 2026) is no pack
   expect(packs).toHaveLength(21);
-  const OLD_ENG = new Set(['eerste-maand.pdf', 'je-eerste-maand-vmbo.pdf']); // older engine: no chosen letter, right, clue or hard
-  const ZAKEN = new Set(['route-18.pdf', 'verzekerd.pdf']); // the zaken engine of Route 18 v1.2, also Verzekerd v1.2 (concept-afwijking 8): no room key, a cabinet
+  const OLD_ENG = new Set(['eerste-maand.pdf']); // older engine: no chosen letter, right, clue or hard
+  // the zaken engine of Route 18 v1.2, also Verzekerd v1.2 (concept-afwijking 8) and the vmbo and mbo lessons v1.2 (9 and 10): no room key, a cabinet
+  const ZAKEN = new Set(['route-18.pdf', 'verzekerd.pdf', 'je-eerste-maand-vmbo.pdf', 'eerste-bijbaan-mbo.pdf']);
   const NEW = ['of het antwoord uiteindelijk goed was', 'hoe vaak jullie de kamersleutel probeerden (0 tot 2)',
     'Per checkvraag ook welke optie jullie kozen (een letter) en of het de extra vraag is die niet in de les zit', 'wat het lastigst was'];
   for (const f of packs) {

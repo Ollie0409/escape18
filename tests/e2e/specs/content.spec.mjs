@@ -239,7 +239,7 @@ test('docenten: Lesdag card and Deel met uw klas work for every lesson', async (
     if (st.open !== LIVE + l.slug + '/#docent' || st.openText.trim() !== 'Open voor de klas') problems.push(l.slug + ': open link ' + st.open);
     for (const h of st.links) if (!h.startsWith(LIVE) || !fs.existsSync(local(h))) problems.push(l.slug + ': missing ' + h);
     if (!st.links[1].endsWith('pilotpakket/' + l.slug + '.pdf#page=9')) problems.push(l.slug + ': answer sheet ' + st.links[1]);
-    const eng = ['eerste-maand', 'je-eerste-maand-vmbo'].includes(l.slug) ? 'old' : 'new'; // older engine
+    const eng = ['eerste-maand'].includes(l.slug) ? 'old' : 'new'; // older engine (je-eerste-maand-vmbo runs on the zaken engine since v1.2, afwijking 9)
     if (st.shown.length !== 3 || st.shown.some(x => x !== eng)) problems.push(l.slug + ': step text for the ' + eng + ' engine: ' + st.shown);
     for (const [where, first] of [['teams', 'Titel: Escape 18: ' + l.title], ['magister', 'Onderwerp: Link voor de les ' + l.title], ['somtoday', l.title + ' (Escape 18)']]) {
       await page.locator(`input[name="sh-where"][value="${where}"]`).check();
@@ -463,13 +463,14 @@ test('mbo: niveau 2 zin, blokplan, wetlink, jaartal en OER in de faq', async ({ 
   }
   expect(t).toContain('Voor entree zijn de lessen niet bedoeld.');
   expect(t).toContain('Escape 18 dekt vooral de economische dimensie');
-  // blokplan: the escape is 22 minutes and stops at minute 28 in the mbo lessons
-  for (const s of ['eerste-bijbaan-mbo', 'studiefinanciering-mbo']) {
+  // blokplan: the escape is 22 minutes and stops at minute 28 in the mbo lessons; Je eerste baan (mbo) v1.2 (concept-afwijking 10, 20 Dec 2026): 24 and 30
+  for (const [s, m, to] of [['eerste-bijbaan-mbo', 24, 30], ['studiefinanciering-mbo', 22, 28]]) {
     const h = fs.readFileSync(path.join(REPO, s, 'index.html'), 'utf8');
-    expect(h, s).toContain('"minutes":22');
-    expect(h, s).toMatch(/"from":6,"to":28,"title":"Escape"/);
+    expect(h, s).toContain(`"minutes":${m}`);
+    expect(h, s).toMatch(new RegExp(`"from":6,"to":${to},"title":"Escape"`));
   }
   expect(t).toContain('De escape zelf duurt 22 minuten');
+  expect(t).toContain('Bij Je eerste baan (mbo) vanaf versie 1.2 duurt hij 24 minuten en stopt hij op minuut 30.');
   expect(t).toContain('50 minuten');
   expect(t).toContain('90 minuten');
   expect(t).toContain('Bbl: één les in de eerste en één in de laatste schoolweek.');

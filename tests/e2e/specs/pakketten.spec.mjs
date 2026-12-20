@@ -17,7 +17,7 @@ const PACKS = fs.readdirSync(path.join(REPO, 'pilotpakket')).filter(f => f.endsW
 const text = f => execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 });
 const pages = f => Number(execFileSync('pdfinfo', [f], { encoding: 'utf8' }).match(/^Pages:\s+(\d+)/m)[1]);
 const rel = f => path.relative(REPO, f);
-const OLD_ENGINE = new Set(['eerste-maand.pdf', 'je-eerste-maand-vmbo.pdf']);
+const OLD_ENGINE = new Set(['eerste-maand.pdf']); // je-eerste-maand-vmbo: the pack of the lesson factory since v1.2 (concept-afwijking 9)
 
 test('no PDF in the repository contains a local address (127.0.0.1 or localhost)', () => {
   expect(PDFS.length).toBeGreaterThan(100);
@@ -31,7 +31,7 @@ test('no PDF in the repository contains a local address (127.0.0.1 or localhost)
   const vmbo = fs.readFileSync(path.join(REPO, 'tools', 'lesfabriek', 'vmbo_pack_2026_12_05.py'), 'utf8');
   expect(vmbo).not.toMatch(/127\.0\.0\.1|localhost/);
   expect(vmbo).toContain("BASE = 'https://' + P.SITE");
-  expect(text(path.join(REPO, 'pilotpakket', 'je-eerste-maand-vmbo.pdf')).replace(/\s+/g, ' ')).toContain('https://ollie0409.github.io/escape18/je');
+  expect(text(path.join(REPO, 'pilotpakket', 'je-eerste-maand-vmbo.pdf')).replace(/\s+/g, ' ')).toContain('ollie0409.github.io/escape18/je-eerste-maand-vmbo/'); // since v1.2: pilotpack.py
 });
 
 test('pack header "bladzijde n van N": N is the real number of pages, one header per page', () => {
@@ -70,7 +70,8 @@ test('blad 07 (privacy for the school) lists what is kept per engine, in the wor
     } else {
       // Route 18 v1.2 (factcheck 18 Dec 2026, E1): no room key; per case the seconds, at the cabinet whether it opened
       // Verzekerd v1.2 (concept-afwijking 8) runs on the same zaken engine: the same words
-      const zaken = ['route-18.pdf', 'verzekerd.pdf'].includes(name);
+      // the vmbo and mbo lessons v1.2 (concept-afwijking 9 and 10) too
+      const zaken = ['route-18.pdf', 'verzekerd.pdf', 'je-eerste-maand-vmbo.pdf', 'eerste-bijbaan-mbo.pdf'].includes(name);
       for (const s of NEW) expect(list, name + ': ' + s).toContain(zaken && s.includes('kamersleutel') ? 'Per zaak: seconden. Bij de archiefkast: seconden en of hij openging.' : s);
       if (zaken) expect(list, name).not.toContain('kamersleutel');
       expect(list, name).not.toContain("extra's zou willen betalen");
