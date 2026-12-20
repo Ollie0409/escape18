@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- Route 18 cycli (concept): gemaakt door tools/structuur-proef/maak_motor.py uit origin/claude/route18-v13 (1e67a1d) + motor/cycli.css + motor/cycli.js. Niet met de hand wijzigen. -->
+<!-- Route 18 cycli (concept): gemaakt door tools/structuur-proef/maak_motor.py uit 21b491a (21b491a) + motor/cycli.css + motor/cycli.js. Niet met de hand wijzigen. -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-Xc2R6PrVYgnVN1kjJqM6M2bOMElZBx0TW052Z5iFaJI=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-LbZc6VqsuhEdkQt6XT2BxSqumnE6Gbqo/C0KDK04BQw=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -962,7 +962,7 @@ html.v13 .v12-cards .v12-item{position:relative;min-height:56px;padding:4px 262p
 html.v13 .v12-cards .v12-item legend{padding:3px 0}html.v13 .v12-cards .v12-item .opts{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:246px;flex-wrap:nowrap;gap:6px}html.v13 .v12-cards .v12-item .opt{flex:1 1 auto;min-height:44px;padding:6px 10px;white-space:nowrap}}
 html.v13 .e18-ra{padding-top:4px}
 .v13-warn{background:var(--warn-soft);border-left-color:var(--warn)}
-.v13-goalgot.pop{animation:v13pop .5s .35s both}@keyframes v13pop{0%{transform:scale(.92);opacity:.4}60%{transform:scale(1.03);opacity:1}100%{transform:none}}
+.v13-goalgot.pop{animation:v13pop .5s .35s both}@keyframes v13pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:none}}
 @media (min-width:861px){html.v13 .esc-hud{padding:9px 18px}html.v13 .esc-hud .esc-stars{padding:4px 12px}}
 @media (prefers-reduced-motion:reduce){.v13-goalgot.pop{animation:none}}
 /* a note document keeps its light paper in dark mode: its own text dark too (it was light on light in v1.2) */

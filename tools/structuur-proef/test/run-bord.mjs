@@ -2,7 +2,8 @@
 // (stop bij de gok, spatie, einde, dan vanzelf de missieklok), briefing 2 in Voorlezen, de missieklok tot 0:00 en het slot dat opengaat, de kast,
 // de eindbaas met klasrecord, de nabespreking met de vier stellingen. Schermafbeeldingen per fase. Telt verzoeken naar buiten (moet 0 zijn) en
 // fouten in de console. De video's moeten in assets/video/lessen/route-18-cycli/ staan (niet in git; zie README).
-//   python3 -m http.server 8766 --bind 127.0.0.1 (root van de repo), dan: node tools/structuur-proef/test/run-bord.mjs <map>
+//   python3 tools/structuur-proef/test/serve.py 8767 (root van de repo; met Range, zodat de video kan springen), dan:
+//   BASE=http://127.0.0.1:8767/ node tools/structuur-proef/test/run-bord.mjs <map>
 import fs from 'node:fs';
 const { chromium } = await import('/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs');
 const OUT = process.argv[2] || '/tmp/bord'; fs.mkdirSync(OUT, { recursive: true });
@@ -25,7 +26,7 @@ await key('Space'); await run(3); await shot('startcheck'); await key('Space'); 
 const D = await page.evaluate(() => window.E18_BORD), b1 = D.brief[0];
 await page.waitForFunction(() => { const v = document.getElementById('bv'); return v && v.readyState >= 1; }, null, { timeout: 15000 }).catch(() => {});
 await page.evaluate(t => { const v = document.getElementById('bv'); v.currentTime = t; v.play(); }, b1.pauseAt - 0.8); await page.waitForTimeout(2200); await run(0.3); await shot('briefing-1-video-gok');
-const g = await st(); ok(g.vid['1'] && g.vid['1'].over === true, 'video stopt bij de gok');
+const g = await st(); ok(g.vid['1'] && g.vid['1'].over === true && await page.locator('#gok:not([hidden])').count() === 1, 'video stopt bij de gok');
 await key('Space'); await page.waitForTimeout(900); await shot('briefing-1-na-de-gok');
 await page.evaluate(() => { const v = document.getElementById('bv'); v.currentTime = Math.max(0, v.duration - 0.6); v.play(); }); await page.waitForTimeout(2000); await run(0.3);
 ok((await st()).phase === 'mis1', 'einde video: missie 1'); await run(30); await shot('missie-1-klok');
@@ -33,16 +34,16 @@ await run(D.brief[0].sec - 30 + 1); ok((await st()).phase === 'reveal2', 'om 0:0
 // briefing 2 in Voorlezen
 await key('ArrowLeft'); await key('ArrowLeft'); await key('ArrowLeft'); await key('ArrowLeft'); await key('ArrowLeft'); await key('ArrowLeft'); await key('ArrowLeft'); await key('ArrowLeft');
 ok((await st()).phase === 'setup', 'pijl links terug tot klaarzetten'); await page.click('[data-b="mode"][data-v="voorlees"]');
-for (let i = 0; i < 8; i++) await key('ArrowRight'); ok((await st()).phase === 'brief2', 'pijl rechts naar briefing 2'); await shot('voorlezen-titel');
+for (let i = 0; i < 7; i++) await key('ArrowRight'); ok((await st()).phase === 'brief2', 'pijl rechts naar briefing 2'); await shot('voorlezen-titel');
 await key('Space'); await run(1.1); await shot('voorlezen-gok-aftellen'); await run(3); await shot('voorlezen-vingers-op'); await key('Space'); await shot('voorlezen-antwoord');
 await key('Space'); await shot('voorlezen-dit-neem-je-mee'); await key('Space'); await shot('voorlezen-missie'); await key('Space'); ok((await st()).phase === 'mis2', 'voorlezen: naar missie 2');
 await run(D.brief[1].sec - 8); await shot('missie-2-laatste-seconden'); await run(9);
 // on to the cabinet and the end
 while ((await st()).phase !== 'kast') await key('ArrowRight'); await run(1.2); await shot('kast');
-await key('ArrowRight'); await shot('eindcheck'); await key('ArrowRight'); await page.fill('#rec', '478'); await shot('eindbaas-klasrecord');
+await key('ArrowRight'); await shot('eindcheck'); await key('ArrowRight'); await page.fill('#rec', '478'); await page.press('#rec', 'Enter'); await shot('eindbaas-klasrecord');
 await key('ArrowRight'); await shot('eindscherm'); await key('ArrowRight'); await shot('nabespreken-stelling-1');
 await key('Space'); await run(3.2); await shot('nabespreken-vingers-op'); await key('Space'); await shot('nabespreken-antwoord-1');
-for (let i = 0; i < 9; i++) await key('Space'); ok((await st()).k === 4 || (await st()).phase === 'strook', 'vier stellingen'); await shot('nabespreken-slot');
+for (let i = 0; i < 10; i++) await key('Space'); ok((await st()).k === 4 || (await st()).phase === 'strook', 'vier stellingen'); await shot('nabespreken-slot');
 await key('Space'); await shot('strook'); await key('ArrowRight'); await shot('einde');
 // reload keeps the phase
 await page.reload(); await run(0.5); ok((await st()).phase === 'einde', 'herladen houdt de fase');

@@ -64,7 +64,7 @@
   function videoHtml(n) {
     const b = B(n), src = S.files[b.file] || b.video, g = S.vid[n] || {};
     return `<section class="b-scene b-video"><div class="b-vbox"><video id="bv" preload="auto" playsinline src="${esc(src)}"></video>
-      <div class="b-gok" id="gok"${g.over ? '' : ' hidden'}><p class="b-kick">Gok eerst</p><p class="b-q">${esc(b.guess.q)}</p><ol class="b-two">${b.guess.a.map((x, i) => `<li><span>${i + 1}</span>${esc(x)}</li>`).join('')}</ol><p class="b-go">Vingers op! Druk dan op spatie.</p></div>
+      <div class="b-gok" id="gok"${g.over ? '' : ' hidden'} role="status"><p class="b-go">Vingers op! 1 of 2? <small>Docent: druk op spatie voor het antwoord.</small></p></div>
       ${g.err ? `<div class="b-verr" role="alert"><p><b>De video van briefing ${n} speelt niet.</b> Kies Voorlezen en lees het script voor, of laad de video's bij Klaarzetten.</p><button type="button" class="b-btn y" data-b="voorlees">Voorlezen</button></div>` : ''}</div></section>`;
   }
   function playVideo() { const v = $('bv'); if (!v) return; const p = v.play(); if (p && p.catch) p.catch(() => { $('hint').textContent = 'Druk op spatie om de video te starten.'; }); }

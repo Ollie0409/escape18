@@ -169,7 +169,7 @@ MG.stappen = (s, root) => {
   const texts = buildTexts(s, root);
   return { update(lt) {
     const p = eOut(prog(lt, 0, .35)); b.style.transform = `translateY(${lerp(120, 0, p)}px)`; b.style.opacity = String(p);
-    R.forEach(o => { const t0 = at(o.t, s), q = eOut(prog(lt, t0, .4)); o.r.style.opacity = String(o.t === '-' ? .35 : q); o.r.style.transform = `translateX(${lerp(-40, 0, q)}px)`;
+    R.forEach(o => { const t0 = at(o.t, s), q = eOut(prog(lt, t0, .4)); o.r.style.opacity = String(o.t === '-' ? .35 : Math.max(.22, q)); // a row waits dimmed, then lights up when it is said o.r.style.transform = `translateX(${lerp(-40, 0, q)}px)`;
       const mq = eBack(prog(lt, t0 + .6, .3)); o.m.style.transform = `scale(${o.mark ? lerp(.2, 1, mq) : 0})`; o.m.style.opacity = String(o.mark ? clamp(mq * 2, 0, 1) : 0); });
     if (v) { const tv = at(s.p.verdict[1], s), q = eOut(prog(lt, tv, .22)); const [a, c] = shake(lt, tv + .2, 9); v.style.opacity = String(q); v.style.transform = `translate(-50%,-50%) translate(${a}px,${c}px) rotate(-3deg) scale(${lerp(2.2, 1, q)})`; }
     updTexts(texts, lt, s);

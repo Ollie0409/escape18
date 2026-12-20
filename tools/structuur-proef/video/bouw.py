@@ -224,7 +224,7 @@ def write_chapters(TL, blocks, path):
 def render(V, TL, blocks, outdir, final):
     os.makedirs(outdir, exist_ok=True)
     tlp = os.path.join(outdir, 'timeline.json'); json.dump(TL, open(tlp, 'w'), ensure_ascii=False)
-    stamp = hashlib.sha1((open(os.path.join(HERE, 'stage.js')).read() + open(os.path.join(HERE, 'stage.html')).read()).encode()).hexdigest()[:8]
+    stamp = hashlib.sha1((open(os.path.join(HERE, 'stage.js')).read() + open(os.path.join(HERE, 'stage.html')).read() + open(os.path.join(HERE, 'stage-proef.js')).read()).encode()).hexdigest()[:8]  # stage-proef.js too (20 Dec: a change there re-renders)
     jobs = []
     nfr = int(round(TL['duration'] * FPS))
     for i, b in enumerate(blocks):

@@ -3,7 +3,7 @@
 
   python3 maak_motor.py [--basis REF_OF_PAD] [--check]
 
-Basis: de motor van Route 18 v1.3 (standaard `git show origin/claude/route18-v13:tools/lesfabriek/src/engine/route-18.html.tpl`, of een
+Basis: de motor van Route 18 v1.3 (standaard `git show 21b491a:tools/lesfabriek/src/engine/route-18.html.tpl`, of een
 pad). Daarop komen motor/cycli.css (in het eerste stijlblok, met de nieuwe sha256 in de CSP) en motor/cycli.js (na het blok van v1.3), plus
 een paar haakjes in bestaande regels (HAKEN hieronder). Elk anker moet precies één keer voorkomen, anders stopt het script.
 Uit: tools/lesfabriek/src/engine/route-18-cycli.html.tpl. --check: schrijft niets, exit 1 als het bestand afwijkt.
@@ -12,7 +12,7 @@ Zo blijft één motor de bron: een fix in route-18.html.tpl komt hier mee door d
 import sys, os, re, subprocess, hashlib, base64
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(REPO, 'tools/lesfabriek/src/engine/route-18-cycli.html.tpl')
-BASIS_REF = 'origin/claude/route18-v13'
+BASIS_REF = '21b491a'  # claude/route18-v13 op 20 december 2026 (vast, zodat --check niet verschuift; nieuwe basis: --basis origin/claude/route18-v13)
 JS_AFTER = '  // ===== Route 18 v1.3 end =====\n'
 CSS_BEFORE = '/* ===== Route 18 v1.3 end ===== */'
 

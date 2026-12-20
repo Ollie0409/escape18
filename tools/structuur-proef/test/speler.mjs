@@ -5,7 +5,7 @@
 export const OVERLAP = [];
 export async function tap(page, sel) {
   const l = page.locator(sel).first();
-  try { await l.click({ timeout: 4000 }); } catch (e) { if (!/intercepts pointer events|outside of the viewport/.test(e.message)) throw e; OVERLAP.push(sel + ' @ ' + (page.viewportSize() || {}).width); await l.evaluate(b => b.click()); }
+  try { await l.click({ timeout: 4000 }); } catch (e) { if (!/intercepts pointer events|outside of the viewport/.test(e.message)) throw e; const who = (e.message.match(/(<[^\n]{0,160}?>)[^\n]*intercepts pointer events/) || [])[1] || (/outside of the viewport/.test(e.message) ? 'buiten beeld' : '?'); OVERLAP.push(sel + ' @ ' + (page.viewportSize() || {}).width + ' door ' + who); await l.evaluate(b => b.click()); }
 }
 export const words = s => String(s || '').split(/\s+/).filter(w => /[A-Za-zÀ-ÿ0-9]/.test(w)).length;
 
@@ -132,7 +132,7 @@ export async function playBoss(page, L, P, C, shot = async () => {}) {
     if (kind === 'pause') { await tap(page, '#bossresume'); continue; }
     if (kind === 'mail-review') { await C.adv(read(P, 30), 'nepmail uitleg'); await tap(page, '#bossmailnext'); continue; }
     n++; const wrong = P.boss.wrong && n % P.boss.wrong === 0; if (n === 2) await shot('eindbaas-vraag');
-    if (kind === 'mail') { await shot('eindbaas-nepmail'); const signs = B.mail.parts.filter(p => p[3]).map(p => p[0]); for (const id of signs) { await C.adv(P.think + 1, 'teken'); await tap(page, `[data-act="boss-part"][data-v="${id}"]`); } continue; }
+    if (kind === 'mail') { await shot('eindbaas-nepmail'); const signs = B.mail.parts.filter(p => p[3]).map(p => p[0]); for (const id of signs) { await C.adv(P.think + 1, 'teken'); const sel = `[data-act="boss-part"][data-v="${id}"]:not([aria-disabled="true"])`; if (!(await page.locator(sel).count())) break; /* the mail clock ran out: the review follows */ await tap(page, sel); } continue; }
     const q = norm2(await page.locator('#bq').textContent()); const it = B.items.find(x => norm2(x.text || x.prompt) === q); if (!it) throw new Error('boss item not found: ' + q);
     await C.adv(read(P, words(q) + 6) + P.think, `eindbaas ${it.type}`);
     if (await page.evaluate(() => { const e = document.querySelector('[data-boss]'); return !e || e.dataset.boss === 'end'; })) continue;

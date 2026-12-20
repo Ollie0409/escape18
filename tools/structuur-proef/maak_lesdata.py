@@ -3,7 +3,7 @@
 
   python3 maak_lesdata.py [--basis REF_OF_PAD] [--check]
 
-Basis: de lesdata van Route 18 v1.3 (standaard `git show origin/claude/route18-v13:tools/lesfabriek/src/lesdata/route-18.json`,
+Basis: de lesdata van Route 18 v1.3 (standaard `git show 21b491a:tools/lesfabriek/src/lesdata/route-18.json`,
 of een pad). Daarop komt lesdata/cycli.json: `set` (velden die anders zijn), `teacherPlan` (teacher.plan) en het blok `cycli`.
 Uit: tools/lesfabriek/src/lesdata/route-18-cycli.json (slug blijft route-18: zelfde product in de events, eigen versie).
 --check: schrijft niets, exit 1 als het bestand niet gelijk is aan wat dit script zou maken.
@@ -14,7 +14,7 @@ bestaat, elke stap heeft een uniek id, sleutels kloppen met de opties, en nergen
 import sys, os, json, subprocess, hashlib, re
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(REPO, 'tools/lesfabriek/src/lesdata/route-18-cycli.json')
-BASIS_REF = 'origin/claude/route18-v13'
+BASIS_REF = '21b491a'  # claude/route18-v13 op 20 december 2026 (vast, zodat --check niet verschuift; nieuwe basis: --basis origin/claude/route18-v13)
 CHECK_SHA = '4a18515feed86707'  # sha256 (eerste 16) van json.dumps(check, sort_keys=True) in v1.0 tot en met v1.3
 
 
