@@ -250,7 +250,7 @@ for (const slug of PILOTS) {
       const p = await context.newPage();
       await p.goto(t.link);
       const L = await lessonData(p);
-      await playLesson(p, L, {});
+      await playLesson(p, L, { toFeedback: true }); // Route 18 v1.3: to step 3 of the end screen, where the feedback is
       await p.locator('[data-act="tap"][data-k="fun"][data-v="5"]').click();
       await p.locator('[data-act="tap"][data-k="learned"][data-v="2"]').click();
       await p.locator('[data-act="send-pfb"]').dblclick();

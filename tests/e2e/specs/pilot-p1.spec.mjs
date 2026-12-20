@@ -25,6 +25,7 @@ test('Route 18 v1.1 (reserve address): version, control question, choice and ctl
   await expect(p.locator('#xline')).toContainText('Extra vraag (hoorde niet bij deze les)');
   await expect(p.locator('#strook')).toContainText('Lesvragen vóór: 3 of 4 goed');
   await expect(p.locator('.esc-chk-t')).not.toContainText(L.check.A.at(-1).prompt);
+  for (let k = 0; k < 2 && await p.locator('.v13-win #v13next').count(); k++) await p.locator('#v13next').click(); // Route 18 v1.3: the feedback is step 3
   await expect(p.locator('#buddy')).toBeVisible();
   await p.locator('[data-act="tap"][data-k="fun"][data-v="4"]').click();
   await p.locator('[data-act="tap"][data-k="learned"][data-v="4"]').click();
