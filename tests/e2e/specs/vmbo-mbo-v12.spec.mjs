@@ -16,10 +16,10 @@ const LF = path.join(REPO, 'tools', 'lesfabriek');
 const FZ = { vmbo: JSON.parse(fs.readFileSync(new URL('../lib/je-eerste-maand-vmbo-v1.1-frozen.json', import.meta.url), 'utf8')),
   mbo: JSON.parse(fs.readFileSync(new URL('../lib/eerste-bijbaan-mbo-v1.1-frozen.json', import.meta.url), 'utf8')) };
 const LESSONS = [
-  { slug: 'je-eerste-maand-vmbo', key: 'vmbo', lock: '1724', reserve: 'je-eerste-maand-vmbo-v11', product: 'escape18-je-eerste-maand-vmbo', ranks: ['Stagiair', 'Helper', 'Coach', 'Topcoach'],
-    probe: ['z1a-opdracht', 'z2b-bruto', 'z3b-doen'] },
-  { slug: 'eerste-bijbaan-mbo', key: 'mbo', lock: '5423', reserve: 'eerste-bijbaan-mbo-v11', product: 'escape18-eerste-bijbaan-mbo', ranks: ['Stagiair', 'Collega', 'Coach', 'Topcoach'],
-    probe: ['z1a-loon', 'z2b-rij', 'z3b-uren'] }];
+  { slug: 'je-eerste-maand-vmbo', key: 'vmbo', lock: '1724', reserve: 'je-eerste-maand-vmbo-v11', product: 'escape18-je-eerste-maand-vmbo', ranks: ['Starter', 'Helper', 'Coach', 'Topcoach'],
+    probe: ['z1a-opdracht', 'z2b-uren', 'z3b-doen'], swipe: 'z3b-doen', line: 'z1b-premie', site: 'belvonk.example' },
+  { slug: 'eerste-bijbaan-mbo', key: 'mbo', lock: '5423', reserve: 'eerste-bijbaan-mbo-v11', product: 'escape18-eerste-bijbaan-mbo', ranks: ['Starter', 'Collega', 'Coach', 'Topcoach'],
+    probe: ['z1a-loon', 'z2b-rij', 'z3b-uren'], swipe: 'z1a-loon', line: 'z4a-uiterlijk', site: 'loonplein.example' }];
 const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const sha256 = s => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 const PAGE = s => fs.readFileSync(path.join(REPO, s, 'index.html'), 'utf8');
@@ -48,7 +48,7 @@ async function toPuzzle(p, L, id) {
   throw new Error('puzzle not reached: ' + id);
 }
 async function pupil(page, context, slug, opts = {}) {
-  const t = await teacherStart(page, slug);
+  const t = await teacherStart(page, slug, opts.share ? { share: opts.share } : {});
   const p = await context.newPage();
   if (opts.motion) await p.emulateMedia({ reducedMotion: opts.motion });
   if (opts.vp) await p.setViewportSize(opts.vp);
@@ -115,11 +115,12 @@ test('Route 18 and Verzekerd keep every byte; the zaken template keeps the event
   expect(calls(b)).toBe(calls(a));
 });
 
-test('no lesson on the test: checkoverlap.py on both lessons; antwoordlengte.py: the right answer is not the longest', () => {
+test('no lesson on the test: checkoverlap.py on both lessons (vmbo also at 4 words); antwoordlengte.py --strikt: the right answer is never the longest or the shortest', () => {
   for (const X of LESSONS) {
     expect(execFileSync('python3', [path.join(LF, 'checkoverlap.py'), path.join(LF, 'src', 'lesdata', X.slug + '.json')], { encoding: 'utf8' })).toContain('checkoverlap: OK');
-    execFileSync('python3', [path.join(LF, 'antwoordlengte.py'), path.join(LF, 'src', 'lesdata', X.slug + '.json')], { encoding: 'utf8' }); // exit 1 throws
+    execFileSync('python3', [path.join(LF, 'antwoordlengte.py'), path.join(LF, 'src', 'lesdata', X.slug + '.json'), '--strikt'], { encoding: 'utf8' }); // exit 1 throws
   }
+  expect(execFileSync('python3', [path.join(LF, 'checkoverlap.py'), path.join(LF, 'src', 'lesdata', 'je-eerste-maand-vmbo.json'), '--n', '4'], { encoding: 'utf8' })).toContain('checkoverlap: OK');
 });
 
 test('for vmbo 3-4 and mbo 2-3: sentences of at most 15 words, one rule per puzzle, a worked example at every standard puzzle, drawings, bonus only when ahead', () => {
@@ -136,8 +137,8 @@ test('for vmbo 3-4 and mbo 2-3: sentences of at most 15 words, one rule per puzz
         expect(Q.example, Q.id).toBeTruthy();
         expect(Array.isArray(Q.useRules) && Q.useRules.length <= 1, Q.id + ': one rule').toBe(true);
         expect(norm(Q.prompt).split(' ').length, Q.id).toBeLessThanOrEqual(15);
-        if (Q.type === 'sort') { expect(Q.items.length).toBeLessThanOrEqual(4); expect(Q.buckets.every(b => b[2]), Q.id + ': a drawing per box').toBe(true); }
-        if (Q.type === 'spot') expect(Q.lines.length).toBeLessThanOrEqual(5);
+        if (Q.type === 'sort') { expect(Q.items.length).toBeLessThanOrEqual(4); if (Q.form !== 'line') expect(Q.buckets.every(b => b[2]), Q.id + ': a drawing per box').toBe(true); }
+        if (Q.type === 'spot') expect(Q.lines.length).toBeLessThanOrEqual(Q.head && Q.head.kind === 'tabel' ? 6 : 5); // mbo z2a: the real wage table, all six rows
       }
     }
     expect(pupilSentences(L).filter(s => s.split(/\s+/).length > 15)).toEqual([]);
@@ -279,21 +280,32 @@ test('content: no dashes, a _bron for the new sentences, every source key exists
 });
 
 // ---------- keyboard, axe, small screens, motion ----------
-test('keyboard only: sort with Space and the arrow keys, spot with Space, Controleer with Enter', async ({ page, context }) => {
+test('keyboard only: swipe cards with the arrow keys, a time line with Tab and Enter, spot with Space, Controleer with Enter', async ({ page, context }) => {
   const { p, L } = await pupil(page, context, 'eerste-bijbaan-mbo');
   const Q = await toPuzzle(p, L, 'z1a-loon');
-  for (const [id] of Q.items) {
-    const idx = Q.buckets.findIndex(b => b[0] === Q.correct[id]);
-    await p.locator(`input[data-sort="${id}"]`).first().focus(); await p.keyboard.press('Space');
-    for (let k = 0; k < idx; k++) await p.keyboard.press('ArrowRight');
-    await expect(p.locator(`input[data-sort="${id}"][value="${Q.correct[id]}"]`)).toBeChecked();
+  const [lb] = Q.buckets.find(b => b[0] === Q.swipeLeft) ? [Q.swipeLeft] : [Q.buckets[0][0]];
+  await p.locator('.vf-bl').focus();
+  for (let k = 0; k < Q.items.length; k++) {
+    const cur = norm(await p.locator('#swq').textContent()), it = Q.items.find(x => norm(x[1]) === cur);
+    await p.keyboard.press(Q.correct[it[0]] === lb ? 'ArrowLeft' : 'ArrowRight');
+    if (k < Q.items.length - 1) await expect(p.locator('#swq')).not.toHaveText(it[1]);
   }
+  await expect(p.locator('#swall')).toBeVisible();
+  for (const [id] of Q.items) await expect(p.locator(`[data-act="sw-back"][data-v="${id}"]`)).toBeVisible();
   await p.locator('[data-act="sort-ok"]').focus(); await p.keyboard.press('Enter');
   await expect(p.locator('#fb')).toContainText('Goed!');
   const Q2 = await toPuzzle(p, L, 'z2b-rij');
   for (const id of Q2.correct) { await p.locator(`[data-act="spot"][data-v="${id}"]`).focus(); await p.keyboard.press('Space'); }
   await expect(p.locator('#spotn')).toHaveText('1 aangetikt. Zoek 1 rij.');
   await p.locator('[data-act="spot-ok"]').focus(); await p.keyboard.press('Enter');
+  await expect(p.locator('#fb')).toContainText('Goed!');
+  const Q3 = await toPuzzle(p, L, 'z4a-uiterlijk');
+  for (const [id] of Q3.items) { // the card that is up has aria-pressed; Enter on its pin puts it there, the focus stays on the pin
+    await expect(p.locator(`#zlc-${id}`)).toHaveAttribute('aria-pressed', 'true');
+    await p.locator(`#zls-${Q3.correct[id]}`).focus(); await p.keyboard.press('Enter');
+    await expect(p.locator(`#zls-${Q3.correct[id]}`)).toBeFocused();
+  }
+  await p.locator('[data-act="sort-ok"]').focus(); await p.keyboard.press('Enter');
   await expect(p.locator('#fb')).toContainText('Goed!');
 });
 
@@ -330,17 +342,26 @@ for (const X of LESSONS) {
       for (const id of X.probe) { const Q = await toPuzzle(p, L, id); await wide(id); if (id === X.probe[0]) { await answerQ(p, Q, true); await wide(id + ' wrong'); } }
       await playLesson(p, L, { stopAt: 'lock' }); await wide('cabinet');
       await playLesson(p, L, { stopAt: 'boss' }); await wide('boss intro');
-      await p.close();
+      await waitQueueEmpty(p); await p.close(); // nothing queued at close: the hidden-page flush of a shared class would hit the trap proxy (review 20 Dec 2026, point 7)
     }
   });
 }
 
-test('reduced motion: no animation after a wrong answer', async ({ page, context }) => {
+test('reduced motion: no animation after a wrong answer, and none when a card is swiped or put on the time line', async ({ page, context }) => {
   for (const X of LESSONS) {
-    const { p, L } = await pupil(page, context, X.slug, { motion: 'reduce' });
+    const { p, L } = await pupil(page, context, X.slug, { motion: 'reduce', share: 'nee' });
     const Q = await toPuzzle(p, L, X.probe[0]);
     await answerQ(p, Q, true);
     expect(await p.evaluate(() => document.getAnimations().length)).toBe(0);
+    await p.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]'));
+    for (const id of [X.line, X.swipe].sort((a, b) => a.localeCompare(b))) {
+      const Q2 = await toPuzzle(p, L, id);
+      await p.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running')); // the fade of a new screen (an opacity change, allowed) is over
+      if (Q2.form === 'swipe') { if (!(await p.locator('.vf-br').count())) await p.locator('[data-act="sw-back"]').first().click(); await p.locator('.vf-br').click(); } else await p.locator('[data-act="zl-put"]').first().click();
+      expect(await p.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length), id).toBe(0);
+      await answerQ(p, Q2, false);
+      expect(await p.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && !/v12fade/.test(a.animationName || '')).length), id).toBe(0);
+    }
     await p.close();
   }
 });
@@ -350,4 +371,176 @@ test('les pages follow the lesson data (lespagina.py); lessons.json: 24 minutes,
   expect(out.match(/volgt de lesdata/g)).toHaveLength(4);
   const J = JSON.parse(fs.readFileSync(path.join(REPO, 'lessons.json'), 'utf8')).lessons;
   for (const X of LESSONS) { const l = J.find(x => x.slug === X.slug); expect(l.escape_minuten).toBe(24); expect(l.leerdoelen).toHaveLength(4); expect(l.last_checked).toBe('2026-12-20'); }
+});
+
+// ---------- review 20 Dec 2026 (rubric-grade-vmbo-mbo-v12.md): one test per fix ----------
+test('MUST 1: the fake mail comes from the domain of the site it names, so tapping the sender is rightly no sign; every sign explains itself (title: why)', async ({ page, context }) => {
+  for (const X of LESSONS) {
+    const B = SRC(X.slug).boss, P = id => B.mail.parts.find(p => p[0] === id);
+    expect(P('from')[2]).toContain('@' + X.site + '>'); expect(P('link')[2]).toContain('www.' + X.site);
+    expect(P('from')[3]).toBe(false);
+    for (const s of B.mail.parts.filter(p => p[3])) { const [h, ...rest] = s[4].split(':'); expect(rest.join(':').trim().length, s[0]).toBeGreaterThan(8); expect(norm(rest.join(':')).toLowerCase(), s[0]).not.toBe(norm(h).toLowerCase()); }
+  }
+  const { p, L } = await pupil(page, context, 'je-eerste-maand-vmbo', { seed: 1, share: 'nee' });
+  await playLesson(p, L, { stopAt: 'boss' }); await p.locator('#bossgo').click();
+  await playBoss(p, L, { max: 3 });
+  await expect(p.locator('[data-boss="mail"]')).toBeVisible();
+  await p.locator('[data-act="boss-part"][data-v="from"]').click();
+  await expect(p.locator('[data-act="boss-part"][data-v="from"]')).toContainText('Geen bewijs');
+  await p.locator('#bossmaildone').click();
+  for (const li of await p.locator('.bx-signs li').all()) { const b = norm(await li.locator('b').first().textContent()), all = norm(await li.textContent()); expect(all.slice(b.length).toLowerCase(), b).not.toContain(b.toLowerCase()); }
+});
+
+test('MUST 2: Weet je nog? for every pair, a short form (Klopt or Klopt niet) for a pair behind, options shuffled, the right answer in a different place each case; the A4 says so', async ({ page, context }) => {
+  for (const X of LESSONS) {
+    const L = SRC(X.slug); expect(L.recallAll).toBe(true);
+    const R = L.rooms.filter(x => x.recall); expect(R).toHaveLength(3);
+    expect(R.map(x => x.recall.options.findIndex(o => o[0] === x.recall.correct)).filter(i => i === 0).length, 'key authored first at most once').toBeLessThanOrEqual(1);
+    expect(new Set(R.map(x => x.recall.short.ok)).size, 'short forms both true and false').toBe(2);
+    expect(fs.readFileSync(path.join(REPO, 'tools', `spelleiderskaart-${X.slug}.html`), 'utf8')).toContain('ook voor wie achterloopt');
+  }
+  // on time: the full question; the right answer stands at (seed + case) mod 3, so three different places in one run
+  const { p, L } = await pupil(page, context, 'eerste-bijbaan-mbo', { share: 'nee' });
+  await playLesson(p, L, { stopAt: 'pro' }); const pos = [];
+  for (let k = 0; k < 3; k++) {
+    await playLesson(p, L, { stopAt: 'recall' });
+    const q = norm(await p.locator('#rcq').textContent()), R = L.rooms.find(x => x.recall && norm(x.recall.q) === q); expect(R, q).toBeTruthy();
+    const order = await p.$$eval('[data-act="recall"]', els => els.map(e => e.dataset.v)); pos.push(order.indexOf(R.recall.correct));
+    await p.locator(`[data-act="recall"][data-v="${R.recall.correct}"]`).click(); await expect(p.locator('#rcfb')).toContainText('Goed');
+    await playLesson(p, L, { maxSteps: 1 }).catch(() => {}); // one step on (maxSteps throws when it stops)
+  }
+  expect(new Set(pos).size, 'positions ' + pos).toBe(3);
+  // behind the guide time (the clock moved on 6 minutes in case 1): still Weet je nog?, now the short form
+  const t2 = await teacherStart(page, 'je-eerste-maand-vmbo', { share: 'nee' }); const p2 = await context.newPage(); await p2.clock.install(); await p2.goto(t2.link); const L2 = await lessonData(p2);
+  await playLesson(p2, L2, { stopAt: 'intro' }); await p2.clock.fastForward('06:00');
+  await playLesson(p2, L2, { stopAt: 'recall' });
+  const R2 = L2.rooms[1].recall;
+  await expect(p2.locator('#rcq')).toHaveText('Klopt dit? ' + R2.short.s);
+  expect(await p2.$$eval('[data-act="recall"]', els => els.map(e => e.textContent.trim()))).toEqual(['Klopt', 'Klopt niet']);
+  await p2.locator(`[data-act="recall"][data-v="${R2.short.ok ? 'ja' : 'nee'}"]`).click();
+  await expect(p2.locator('#rcfb')).toContainText(R2.fix);
+});
+
+test('MUST 3: the boss never cuts the fake mail review: past the deadline the review stays, says the lesson is nearly over and leads to the result', async ({ page, context }) => {
+  const t = await teacherStart(page, 'eerste-bijbaan-mbo', { share: 'nee' }); const p = await context.newPage();
+  await p.clock.install(); await p.addInitScript(() => { window.E18_BOSS_SEED = 1; }); await p.goto(t.link); const L = await lessonData(p);
+  await playLesson(p, L, { stopAt: 'boss' }); await p.locator('#bossgo').click();
+  await playBoss(p, L, { max: 3 });
+  await expect(p.locator('[data-boss="mail"]')).toBeVisible();
+  await p.locator('#bossmaildone').click();
+  await expect(p.locator('[data-boss="mail-review"]')).toBeVisible();
+  await expect(p.locator('#mailrevlead')).toHaveText('De klok staat stil. Lees de tekens, tik dan op Verder met de rij.');
+  await p.clock.fastForward('40:00'); // far past the class time and the uitloop
+  await expect(p.locator('[data-boss="mail-review"]')).toBeVisible();
+  await expect(p.locator('#mailrevlead')).toContainText('De les is bijna om.');
+  await expect(p.locator('#bossmailnext')).toHaveText('Naar de uitslag');
+  await p.locator('#bossmailnext').click();
+  await expect(p.locator('[data-boss="end"] #bossh')).toHaveText('Tijd voor de nabespreking.');
+});
+
+test('MUST 3: with too little time left for the mail and its review, the boss skips the mail; a mail never starts that cannot finish', async ({ page, context }) => {
+  const t = await teacherStart(page, 'je-eerste-maand-vmbo', { share: 'nee' }); const p = await context.newPage();
+  await p.clock.install(); await p.addInitScript(() => { window.E18_BOSS_SEED = 2; }); await p.goto(t.link); const L = await lessonData(p);
+  await playLesson(p, L, { stopAt: 'pro' }); await p.clock.fastForward('20:30'); // the escape runs late: the cabinet opens at minute 20.5 of 24
+  await playLesson(p, L, { stopAt: 'boss' });
+  if (await p.locator('#bossgo').count()) await p.locator('#bossgo').click();
+  await p.clock.fastForward('04:40'); // the deadline (class time plus the uitloop) is now less than 50 s away
+  const kinds = [];
+  for (let i = 0; i < 6; i++) { const k = await p.evaluate(() => { const e = document.querySelector('[data-boss]'); return e ? e.dataset.boss : ''; }); kinds.push(k); if (k === 'end' || k === 'skip' || !k) break;
+    await playBoss(p, L, { max: 1, stay: true }); }
+  expect(kinds).not.toContain('mail');
+});
+
+test('MUST 4: visible texts: the vmbo boss card names Het loket, 1 ster (not 1 sterren), no broken werkgever in the boss sort on a phone, Goed equals the pupils helped', async ({ page, context }) => {
+  const { p, L } = await pupil(page, context, 'je-eerste-maand-vmbo', { seed: 4, share: 'nee' });
+  await playLesson(p, L, { stopAt: 'pro' }); const Q = await toPuzzle(p, L, 'z1a-opdracht'); await answerQ(p, Q, false);
+  await expect(p.locator('#hudstars small').first()).toHaveText(/^ster · goud vanaf \d$/);
+  await playLesson(p, L, { stopAt: 'boss' }); await playBoss(p, L, { wrong: 4, stay: true });
+  const S = await p.evaluate(() => window.E18_BOSS_SCORE);
+  expect(S.right).toBe(S.helped); expect(S.maxStreak).toBeLessThanOrEqual(S.items);
+  await expect(p.locator('#bossh')).toBeVisible(); const lead = await p.locator('.bx-end .lead').textContent();
+  expect(lead).toContain(`hielpen ${S.helped} van de`); await expect(p.locator('.bx-end')).toContainText(`Goed: ${S.right} ·`);
+  await p.locator('#bossdone').click();
+  await expect(p.locator('#bosswin h2')).toHaveText('Eindbaas: het loket');
+  // a boss sort on a phone: the boxes take the whole width and never break a word
+  const t2 = await teacherStart(page, 'eerste-bijbaan-mbo', { share: 'nee' }); const p2 = await context.newPage(); await p2.setViewportSize({ width: 360, height: 740 });
+  await p2.addInitScript(() => { window.E18_BOSS_SEED = 1; }); await p2.goto(t2.link); const L2 = await lessonData(p2);
+  await playLesson(p2, L2, { stopAt: 'boss' }); await p2.locator('#bossgo').click();
+  for (let i = 0; i < 16 && !(await p2.locator('[data-boss="sort"]').count()); i++) { if (await p2.locator('[data-boss="end"]').count()) break; await playBoss(p2, L2, { max: 1, stay: true }); }
+  if (await p2.locator('[data-boss="sort"]').count()) {
+    const st = await p2.locator('.bx-sort label.opt').first().evaluate(e => { const c = getComputedStyle(e); return [c.hyphens, c.overflowWrap]; });
+    expect(st).toEqual(['manual', 'normal']);
+    const broken = await p2.$$eval('.bx-sort label.opt span', els => els.filter(e => e.scrollWidth > e.clientWidth + 1).length); expect(broken).toBe(0);
+  } else test.info().annotations.push({ type: 'note', description: 'no sort reached in this boss run' });
+});
+
+test('MUST 5: the deviations 9 and 10 no longer claim the key is nowhere the longest, and say v1.2 sends the chosen check option that E18-D40 did not', () => {
+  const d = fs.readFileSync(path.join(REPO, 'docs', 'pilot-afwijkingen.md'), 'utf8'), nine = d.slice(d.indexOf('## 9.'), d.indexOf('## 10.')), ten = d.slice(d.indexOf('## 10.'));
+  for (const x of [nine, ten]) { expect(x).not.toContain('het goede antwoord is nergens het langste'); expect(x).not.toContain('geen goed antwoord is het langste'); expect(x).toContain('--strikt'); }
+  expect(nine.slice(nine.indexOf('### Wat gelijk blijft'))).toContain('`choice`');
+});
+
+test('MUST 6: mbo z2a shows Sara\'s age and the wage table on a phone without opening a document; the lowest rank is Starter; the vmbo puzzles no longer clone the checks', async ({ page, context }) => {
+  for (const X of LESSONS) { const B = SRC(X.slug).boss; expect(B.ranks[0][1]).toBe('Starter'); expect(allPupilTexts(SRC(X.slug)).join(' ')).not.toContain('Stagiair'); }
+  const src = fs.readFileSync(path.join(LF, 'checkoverlap.py'), 'utf8'); for (const ph of ['vanaf welke datum', 'hoeveel brutoloon', 'welke dienst', 'op tijd aan']) expect(src).toContain(`('${ph}'`);
+  const V = SRC('je-eerste-maand-vmbo'), q = id => V.rooms.flatMap(R => R.questions).find(x => x.id === id);
+  expect(q('z1b-premie').form).toBe('line'); expect(q('z2a-klopt').form).toBe('swipe'); expect(q('z2b-uren').correct).toBe(7); expect(q('z4b-laatste').form).toBe('line');
+  const { p, L } = await pupil(page, context, 'eerste-bijbaan-mbo', { vp: { width: 360, height: 740 }, share: 'nee' });
+  await playLesson(p, L, { stopAt: 'pro' }); await toPuzzle(p, L, 'z2a-minimum');
+  await expect(p.locator('.esc-qv .esc-situ').filter({ hasText: /^Sara is 18 en doet bbl\.$/ })).toBeVisible();
+  for (const r of ['k16', 'k18', 'k21']) await expect(p.locator(`[data-act="spot"][data-v="${r}"]`)).toBeVisible();
+  await expect(p.locator('[data-act="spot"][data-v="k18"]')).toContainText('€ 9,56');
+  await expect(p.locator('#todocs')).toHaveCount(0);
+});
+
+test('swipe and time line in the puzzles: the answer event is the sort event (same fields, choices item-bucket), the checks keep their radio buttons', async ({ page, context, mock }) => {
+  const t = await teacherStart(page, 'je-eerste-maand-vmbo');
+  const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
+  await playLesson(p, L, { stopAt: 'check-end' });
+  expect(await p.locator('form[data-form="check"] input[type="radio"]').count()).toBeGreaterThan(8);
+  expect(await p.locator('form[data-form="check"] .vf, form[data-form="check"] .vl').count()).toBe(0);
+  await playLesson(p, L, {}); await waitQueueEmpty(p);
+  const ans = mock.backend.events().filter(e => e.cls === t.code && e.type === 'answer');
+  for (const id of ['z1b-premie', 'z2a-klopt', 'z3b-doen', 'z4a-waar', 'z4b-laatste']) {
+    const e = ans.find(x => x.data.q === id); expect(e, id).toBeTruthy();
+    expect(Object.keys(e.data).sort()).toEqual(['choice', 'first', 'hint', 'q', 'right', 'room', 'sec', 'tries']);
+    const Q = L.rooms.flatMap(R => R.questions).find(x => x.id === id);
+    expect(e.data.choice).toEqual(Q.items.map(([i]) => i + '-' + Q.correct[i]).sort()); expect(e.data.right).toBe(true);
+  }
+});
+
+test('class clock on the pupil screen with the guide time; Tijd! at 00:00 stops the escape with the lock event of We stoppen', async ({ page, context, mock }) => {
+  const t = await teacherStart(page, 'eerste-bijbaan-mbo'); await expect(page.locator('#ttyped')).toContainText('Op 00:00 stopt de escape vanzelf');
+  const p = await context.newPage(); await p.clock.install(); await p.goto(t.link); const L = await lessonData(p);
+  await playLesson(p, L, { stopAt: 'intro' });
+  await expect(p.locator('#v13clock')).toContainText('zaak 1 klaar bij 19:00');
+  await expect(p.locator('#v13left')).toHaveText(/^2[34]:\d\d$/);
+  await p.clock.fastForward('23:10');
+  await expect(p.locator('#v13warn')).toContainText('Nog 1 minuut!');
+  await p.clock.fastForward('01:00');
+  await expect(p.locator('#stoph')).toHaveText('Tijd! De klastimer staat op 00:00.');
+  await expect(p.locator('#stoph')).toBeFocused();
+  await p.locator('#pskip').click();
+  await expect(p.locator('form[data-form="check"]')).toHaveAttribute('data-phase', 'end');
+  await waitQueueEmpty(p);
+  expect(mock.backend.events().filter(e => e.cls === t.code && e.type === 'lock').map(e => e.data.opened)).toEqual([false]);
+});
+
+test('own step on the end screen: one choice about yourself feeds the plan card; it is never sent and never stored', async ({ page, context, mock }) => {
+  for (const [slug, pick, out, plan] of [['je-eerste-maand-vmbo', 'apr', 'Dan betaal jij premie vanaf 1 mei.', 'Mijn premie begint op 1 mei.'], ['eerste-bijbaan-mbo', '17', 'minstens € 7,65 bruto per uur', 'Mijn minimumloon in 2027: € 7,65 bruto per uur.']]) {
+    const t = await teacherStart(page, slug);
+    const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
+    await playLesson(p, L, {}); await waitQueueEmpty(p); const n0 = mock.backend.events().filter(e => e.cls === t.code).length;
+    await p.locator('#ownpick').selectOption(pick);
+    await expect(p.locator('#ownout')).toContainText(out);
+    if (slug === 'eerste-bijbaan-mbo') await expect(p.locator('#ownout')).toContainText('nog geen 18');
+    await p.locator('form[data-form="plan"] input[name="when"]').first().check(); await p.locator('form[data-form="plan"] input[name="then"]').first().check(); await p.locator('form[data-form="plan"] input[name="within"]').first().check();
+    await p.locator('form[data-form="plan"] button[type="submit"]').click();
+    await expect(p.locator('#plancard')).toContainText(plan);
+    const stored = await p.evaluate(() => JSON.stringify([Object.entries(localStorage), Object.entries(sessionStorage), location.href]));
+    expect(stored).not.toContain(plan.slice(0, 18)); expect(stored).not.toContain(out.slice(0, 18));
+    await p.evaluate(() => window.E18Log && window.E18Log.flush()); await p.waitForTimeout(300);
+    expect(mock.backend.events().filter(e => e.cls === t.code).length).toBe(n0);
+    await p.close();
+  }
 });

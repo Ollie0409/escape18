@@ -170,9 +170,10 @@ export async function playLesson(page, L, opts = {}) {
       await page.locator('#progo').click();
     } else if (view === 'recall') { // no star, no penalty, nothing sent: opts.recallWrong taps a wrong option
       const rc = await page.locator('#rcq').textContent();
-      const hit = L.rooms.find(x => x.recall && x.recall.q === rc.trim());
+      const short = L.rooms.find(x => x.recall && x.recall.short && norm(rc).endsWith(norm(x.recall.short.s))); // Route 18 v1.3: the short form for a pair behind (Klopt / Klopt niet)
+      const hit = short || L.rooms.find(x => x.recall && x.recall.q === rc.trim());
       if (!hit) throw new Error('recall question not in lesson data: ' + rc);
-      const v = opts.recallWrong ? hit.recall.options.find(o => o[0] !== hit.recall.correct)[0] : hit.recall.correct;
+      const v = short ? ((short.recall.short.ok !== !!opts.recallWrong) ? 'ja' : 'nee') : opts.recallWrong ? hit.recall.options.find(o => o[0] !== hit.recall.correct)[0] : hit.recall.correct;
       await page.locator(`[data-act="recall"][data-v="${v}"]`).click();
     } else if (view === 'intro') {
       await page.locator('[data-act="go-q"]').click();
@@ -257,8 +258,25 @@ export async function playBoss(page, L, opts = {}) {
     if (it.type === 'tf' || it.type === 'ptf') await page.locator(`[data-act="boss-tf"][data-v="${(it.answer !== !!wrong) ? 1 : 0}"]`).click();
     else if (it.type === 'tap') { const want = wrong ? [it.options.find(o => !it.correct.includes(o[0]))[0]] : it.correct; for (const v of want) await page.locator(`[data-act="boss-tog"][data-v="${v}"]`).click(); await page.locator('#bossok').click(); }
     else if (it.type === 'sort') { for (const [id] of it.rows) { const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await page.locator(`input[data-bsort="${id}"][value="${want}"]`).check(); } await page.locator('#bossok').click(); }
+    else if (it.type === 'line') await bossLine(page, it, wrong); // concept-afwijking 11: tap a card, tap its pin
+    else if (it.type === 'slider') await bossSlider(page, it, wrong ? it.answer + (it.near || 0) + 1 : it.answer);
   }
   throw new Error('boss: too many steps');
+}
+
+// Eindbaas forms (concept-afwijking 11, 20 Dec 2026). Tijdlijn: tap each card, then its pin (wrong: the first card on another pin), then Klaar.
+export async function bossLine(page, it, wrong) {
+  for (const [id] of it.rows) {
+    const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id];
+    await page.locator(`[data-act="boss-l-pick"][data-v="${id}"]`).click(); await page.locator(`[data-act="boss-l-put"][data-v="${want}"]`).click();
+  }
+  await page.locator('#bossok').click();
+}
+// Schuif: the - or + button until the slider shows the value, then Zet vast.
+export async function bossSlider(page, it, value) {
+  const now = Number(await page.locator('[data-vs]').inputValue()), step = it.step || 1, n = Math.round((value - now) / step);
+  for (let i = 0; i < Math.abs(n); i++) await page.locator(n > 0 ? '#bsinc' : '#bsdec').click();
+  await page.locator('#bossok').click();
 }
 
 export async function answerQ(page, Q, wrong) {
@@ -273,6 +291,18 @@ export async function answerQ(page, Q, wrong) {
   } else if (Q.type === 'number') {
     await page.locator('#num').fill(String(wrong ? Q.correct + 1 + (Q.tolerance || 0) * 2 : Q.correct).replace('.', ','));
     await page.locator('form[data-form="num"] button[type="submit"]').click();
+  } else if (Q.type === 'sort' && Q.form === 'swipe') { // vmbo and mbo v1.2 (review 20 Dec 2026): Veeg, one card at a time; wrong = the first item on the other side
+    for (const [i] of Q.items) { const back = page.locator(`[data-act="sw-back"][data-v="${i}"]`); if (await back.count()) await back.click(); } // after a wrong answer the cards still lie on the piles
+    for (let k = 0; k < Q.items.length; k++) {
+      const txt = norm(await page.locator('#swq').textContent()), it = Q.items.find(x => norm(x[1]) === txt); if (!it) throw new Error('swipe card not in lesson data: ' + txt);
+      const want = wrong && it[0] === Q.items[0][0] ? Q.buckets.find(b => b[0] !== Q.correct[it[0]])[0] : Q.correct[it[0]];
+      await page.locator(`[data-act="sw-pick"][data-v="${want}"]`).click();
+    }
+    await page.locator('[data-act="sort-ok"]').click();
+  } else if (Q.type === 'sort' && Q.form === 'line') { // vmbo and mbo v1.2: Tijdlijn, tap a card, then its pin; wrong = the first card on another pin
+    for (const [i] of Q.items) { const want = wrong && i === Q.items[0][0] ? Q.buckets.find(b => b[0] !== Q.correct[i])[0] : Q.correct[i];
+      await page.locator(`[data-act="zl-pick"][data-v="${i}"]`).click(); await page.locator(`[data-act="zl-put"][data-v="${want}"]`).click(); }
+    await page.locator('[data-act="sort-ok"]').click();
   } else if (Q.type === 'sort') { // Route 18 v1.2: one radio group per item; wrong = the first item in another bucket
     for (const [i] of Q.items) { const want = wrong && i === Q.items[0][0] ? Q.buckets.find(b => b[0] !== Q.correct[i])[0] : Q.correct[i];
       const r = page.locator(`input[data-sort="${i}"][value="${want}"]`); if (!(await r.isChecked())) await r.check(); }

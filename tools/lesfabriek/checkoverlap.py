@@ -46,6 +46,12 @@ BLOCK_VMBO = [
     ('bank zeestad', 'ca-sms'), ('betaalpas', 'ca-sms'), ('bolder', 'h9-sms'), ('pakket', 'h9-sms'), ('terug sms', 'ca-sms/h9-sms'), ('niets invullen', 'ca-sms/h9-sms'),
     ('zelf de site van', 'ca-sms/h9-sms'), ('het nummer dat het bericht', 'ca-sms/h9-sms'),
     ('verzorgende ig', 'ca-aanmeld'), ('zeestad college', 'ca-aanmeld'), ('mediavormgever', 'h9-aanmeld'), ('mediacollege', 'h9-aanmeld'), ('1 september', 'ca-aanmeld/h9-aanmeld'),
+    # Review 20 december 2026 (B5): drie checkvragen waren dezelfde taak als een puzzel met andere getallen. Deze woordgroepen dragen die taak
+    # (een datum kiezen vanaf wanneer je premie betaalt, de gemiste dienst zoeken en het brutoloon kiezen dat er had moeten staan, kiezen tot wanneer
+    # je op tijd bent). Ze mogen nergens in de les staan; de puzzels oefenen dezelfde regels nu in een andere taak (tijdlijn, vegen, uren tellen).
+    ('vanaf welke datum', 'ca-brief/h9-brief'), ('voor het eerst premie', 'ca-brief/h9-brief'), ('premie betaald', 'ca-brief/h9-brief'), ('krijgt een brief van', 'ca-brief/h9-brief'),
+    ('hoeveel brutoloon', 'ca-loon/h9-loon'), ('had moeten', 'ca-loon/h9-loon'), ('welke dienst', 'ca-loon/h9-loon'), ('staat niet op de loonstrook', 'ca-loon/h9-loon'),
+    ('uiterlijk wanneer', 'ca-aanmeld/h9-aanmeld'), ('op tijd aan', 'ca-aanmeld/h9-aanmeld'), ('meld je je aan', 'ca-aanmeld/h9-aanmeld'),
 ]
 # Je eerste baan (mbo) v1.2 (concept-afwijking 10): de woorden van de twee controlevragen (WA en scooter, stempas en stemmen), de gevallen van de checks
 # (garage, kapsalon, bouwbedrijf, ziekenhuis, hotel, supermarkt, kledingwinkel) en korte sleutels en afleiders.

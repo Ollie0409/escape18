@@ -32,6 +32,7 @@ spec `tests/e2e/specs/lesfabriek.spec.mjs` runs it too.
 | `eerste_maand_pakket_2026_12_07.py` | One-off (7 Dec 2026): same pack, blad 07 (privacy) with the fields this engine sends, and the header "bladzijde n van N" redrawn with the real number of pages. |
 | `linkcheck.py` | Static link check of the site (runtime links are covered by the e2e link specs). |
 | `checkoverlap.py` | No lesson on the test (Route 18 v1.2, pilotafwijking 4; Verzekerd v1.2, concept-afwijking 8): per check question, no pupil text in the lesson takes over 5 or more words of the question or its options, plus a fixed list of phrases per lesson (`BLOCKS`, by `slug`). Comments under keys that start with `_` do not count. Step 5 of `make.py check`, for route-18 and verzekerd. |
+| `vormen.py` | Interactive forms of the eindbaas and lesson puzzles (Veeg, Tijdlijn, Schuif; concept-afwijking 11): one source in `src/vormen/`, a copy in each template that uses them. `vormen.py check` compares the copies and the CSP style hashes; `vormen.py sync <template>` puts them in. |
 | `lespagina.py` | The blocks "Wat leerlingen doen, zaak voor zaak" and "Wat u nodig hebt" of `les/<slug>.html` from the lesson data of a lesson with zaken (`lespagina.py route-18 verzekerd [--check]`). `lespagina_route18.py` is the old name for route-18 and calls it. |
 | `tijdbot.py` | Time model for Route 18: calibrated on the real v1.0 times (`--data` the events csv, kept outside the repository), then a simulation of v1.2 per case, with the bonus offer and the rank. A model, not a measurement. |
 | `../csp.py` | CSP check; `--write` sets the hashes of a page (or adds a default policy to a page without one). |
@@ -64,7 +65,11 @@ installed, otherwise Helvetica.
   Route 18 and Verzekerd keep their bytes; the event field list of both templates is the same text (vmbo-mbo-v12.spec.mjs). A fix to
   `route-18.html.tpl` that should reach these two lessons must be copied into `zaken.html.tpl`. Reserve addresses: `je-eerste-maand-vmbo-v11/`
   (the older engine E18-D40, written by `make_vmbo_eerste_maand.py`, which `make_a2_eerste_maand.py` still reads) and `eerste-bijbaan-mbo-v11/`
-  (`src/lesdata/eerste-bijbaan-mbo-v11.json` on `eerste-bijbaan-mbo.html.tpl`, `"reserve": "1.1"`). Do not edit either.
+  (`src/lesdata/eerste-bijbaan-mbo-v11.json` on `eerste-bijbaan-mbo.html.tpl`, `"reserve": "1.1"`). Do not edit either. After the review of 20 Dec 2026 `zaken.html.tpl` also has the forms of `src/vormen/` (run `vormen.py sync zaken.html.tpl` after a change there) and
+  these lesson fields: `form: 'swipe'` or `form: 'line'` on a sort puzzle (Veeg or Tijdlijn; same data, grading and event as a sort), `recallAll` (Weet je nog?
+  for every pair, a short form `recall.short` for a pair behind, shuffled options), `classClock` (class clock on the pupil screen and Tijd! at 00:00, ported
+  from Route 18 v1.3), `own` (one own-situation step on the end screen that feeds the plan card, page memory only) and `boss.swipe`, `boss.capDropSec`,
+  `boss.won` (ported from `claude/boss-interactie`). `antwoordlengte.py --strikt` and `checkoverlap.py --n 4` pass on both lessons.
 - Unlisted lessons use the `nu-kopen-later-betalen.html.tpl` template (it carries `noindex`); listing a lesson needs lessons.json,
   catalogue, les page, sitemap, menus and counts, and the slug in the platform's SLUGS (see claude/platform-release-runbook.md).
 - Not here: the platform's precache manifest (`platform/precache-manifest.json`) is built by the platform chat's own tool.

@@ -511,7 +511,7 @@
             "id": "z1-brief",
             "title": "De brief",
             "where": "maandag 4 januari 2027, 9.00 uur",
-            "intro": "Jada is in december 18 geworden. Ze krijgt een brief van haar zorgverzekeraar. Ze vraagt: wat moet ik nu doen?",
+            "intro": "Jada is in december 18 geworden. Er ligt post van haar zorgverzekeraar. Ze vraagt: wat moet ik nu doen?",
             "docs": {
                 "brief": {
                     "type": "letter",
@@ -617,41 +617,68 @@
                 },
                 {
                     "id": "z1b-premie",
-                    "type": "single",
+                    "type": "sort",
+                    "form": "line",
                     "docs": [],
                     "useRules": [
                         "r1"
                     ],
-                    "prompt": "Wanneer betaalt Noah voor het eerst premie?",
-                    "situ": "Noah wordt 18 op 20 maart 2027.",
-                    "example": "Bram wordt 18 op 3 mei. De maand erna is juni. Bram betaalt premie vanaf 1 juni.",
-                    "options": [
+                    "prompt": "Leg elke jongere bij de dag waarop de premie begint.",
+                    "task": "Tik op een kaart. Tik dan op de goede dag.",
+                    "example": "Bram wordt 18 op 3 mei. De maand erna is juni. Bram komt bij 1 juni.",
+                    "buckets": [
                         [
-                            "a",
-                            "20 maart 2027"
+                            "feb",
+                            "1 februari"
                         ],
                         [
-                            "b",
-                            "1 april 2027"
+                            "mrt",
+                            "1 maart"
                         ],
                         [
-                            "c",
-                            "1 maart 2027"
+                            "apr",
+                            "1 april"
                         ],
                         [
-                            "d",
-                            "20 april 2027"
+                            "mei",
+                            "1 mei"
+                        ],
+                        [
+                            "jun",
+                            "1 juni"
                         ]
                     ],
-                    "correct": "b",
+                    "items": [
+                        [
+                            "i1",
+                            "Noah: 18 op 20 maart",
+                            "Noah"
+                        ],
+                        [
+                            "i2",
+                            "Kai: 18 op 1 februari",
+                            "Kai"
+                        ],
+                        [
+                            "i3",
+                            "Senna: 18 op 30 april",
+                            "Senna"
+                        ]
+                    ],
+                    "correct": {
+                        "i1": "apr",
+                        "i2": "mrt",
+                        "i3": "mei"
+                    },
                     "pointTo": {
                         "rule": "r1"
                     },
-                    "retry": "Welke maand komt na maart? Kijk naar de regel.",
+                    "retry": "Kijk in welke maand iemand 18 wordt. Welke maand komt erna?",
                     "consequence": "Noah zet het geld te vroeg of te laat klaar.",
-                    "hint": "Het is altijd de 1e van een maand.",
-                    "explain": "Noah wordt 18 in maart. De maand erna is april. Hij betaalt premie vanaf 1 april 2027.",
+                    "hint": "Het is altijd de 1e van de maand erna. Ook als je op de 1e jarig bent.",
+                    "explain": "Noah wordt 18 in maart: premie vanaf 1 april. Kai in februari: vanaf 1 maart. Senna in april: vanaf 1 mei.",
                     "short": "Premie vanaf",
+                    "sheet": "Noah: 1 april. Kai: 1 maart. Senna: 1 mei.",
                     "sources": [
                         "bdZt18"
                     ]
@@ -667,12 +694,12 @@
                     "prompt": "Ilias wil zorgtoeslag. Hij heeft nog geen DigiD. Wat doet hij eerst?",
                     "options": [
                         [
-                            "a",
-                            "Een DigiD aanvragen"
+                            "b",
+                            "Wachten op post"
                         ],
                         [
-                            "b",
-                            "Wachten op post van de Belastingdienst"
+                            "a",
+                            "Een DigiD aanvragen"
                         ],
                         [
                             "c",
@@ -709,7 +736,8 @@
                 "_uitleg": "Bron per zin voor leerlingen, gelezen 20 december 2026. De brief en Duinstroom zijn verzonnen; de premie van € 150 is een verzonnen bedrag.",
                 "rules.r1, z1b, note, remember (premie vanaf de maand erna)": "bdZt18 (gelezen 20 december 2026): \"Zorgtoeslag krijg je vanaf de maand nadat je 18 bent geworden.\" \"Dat is dezelfde maand waarin je voor het eerst de premie voor je zorgverzekering moet gaan betalen.\" \"Je moet de zorgtoeslag zelf aanvragen.\"",
                 "rules.r2, z1c, remember (zelf aanvragen, DigiD)": "bdZt18 (gelezen 20 december 2026): \"Zorgtoeslag krijg je vanaf de maand nadat je 18 bent geworden.\" \"Dat is dezelfde maand waarin je voor het eerst de premie voor je zorgverzekering moet gaan betalen.\" \"Je moet de zorgtoeslag zelf aanvragen.\" bdMijn (gelezen 20 december 2026): \"U logt in op Mijn toeslagen met uw DigiD of European login.\" \"Met Mijn toeslagen kunt u toeslag aanvragen, uw gegevens bekijken en wijzigingen doorgeven.\" roDigid (gelezen 20 december 2026): \"U kunt uw DigiD aanvragen via de website DigiD.nl.\"",
-                "z1a": "Geen feit: lezen in de verzonnen brief welke zin een opdracht is."
+                "z1a": "Geen feit: lezen in de verzonnen brief welke zin een opdracht is.",
+                "z1b (tijdlijn: Noah, Kai, Senna)": "Geen nieuw feit: regel r1 (premie vanaf de 1e van de maand na je 18e verjaardag, bdZt18) op drie verzonnen jongeren toegepast. Kai wordt 18 op 1 februari: de maand erna is maart."
             }
         },
         {
@@ -725,12 +753,12 @@
                         "De zorgverzekeraar, vanzelf"
                     ],
                     [
-                        "b",
-                        "Je doet het zelf, met DigiD"
-                    ],
-                    [
                         "c",
                         "Je ouders, met een brief"
+                    ],
+                    [
+                        "b",
+                        "Je doet het zelf, met DigiD"
                     ]
                 ],
                 "correct": "b",
@@ -738,7 +766,11 @@
                 "sources": [
                     "bdZt18",
                     "bdMijn"
-                ]
+                ],
+                "short": {
+                    "s": "Zorgtoeslag vraag je zelf aan, met DigiD.",
+                    "ok": true
+                }
             },
             "docs": {
                 "rooster": {
@@ -814,71 +846,94 @@
             },
             "questions": [
                 {
-                    "id": "z2a-dienst",
-                    "type": "single",
-                    "keepOrder": true,
-                    "docs": [
-                        "strook"
-                    ],
+                    "id": "z2a-klopt",
+                    "type": "sort",
+                    "form": "swipe",
+                    "swipeLeft": "nee",
+                    "docs": [],
                     "useRules": [
-                        "r1"
+                        "r2"
                     ],
-                    "prompt": "Welke dienst staat niet op de loonstrook?",
-                    "task": "Tel de uren van het rooster. Kijk dan naar de loonstrook.",
-                    "example": "Rooster: 2 + 4 + 3 = 9 uur. Op de strook staat 7 uur. Er mist een dienst van 2 uur.",
-                    "options": [
+                    "prompt": "Klopt het brutoloon op de strook?",
+                    "task": "Reken uren keer uurloon. Veeg elke kaart: klopt of klopt niet.",
+                    "example": "Lisa werkte 5 uur voor € 12 per uur. 5 × € 12 = € 60. Op haar strook staat € 60. Dat klopt.",
+                    "buckets": [
                         [
-                            "d1",
-                            "za 5 dec · 4 uur"
+                            "nee",
+                            "Klopt niet",
+                            "kruis"
                         ],
                         [
-                            "d2",
-                            "wo 9 dec · 3 uur"
-                        ],
-                        [
-                            "d3",
-                            "za 12 dec · 7 uur"
-                        ],
-                        [
-                            "d4",
-                            "wo 16 dec · 3 uur"
+                            "ja",
+                            "Klopt",
+                            "vink"
                         ]
                     ],
-                    "correct": "d3",
-                    "pointTo": {
-                        "doc": "strook",
-                        "line": "u"
+                    "items": [
+                        [
+                            "i1",
+                            "Noa: 6 uur, € 11 per uur. Strook: € 66.",
+                            "Noa"
+                        ],
+                        [
+                            "i2",
+                            "Mo: 8 uur, € 12 per uur. Strook: € 84.",
+                            "Mo"
+                        ],
+                        [
+                            "i3",
+                            "Fenna: 4 uur, € 15 per uur. Strook: € 60.",
+                            "Fenna"
+                        ],
+                        [
+                            "i4",
+                            "Ilias: 17 uur, € 10 per uur. Strook: € 100.",
+                            "Ilias"
+                        ]
+                    ],
+                    "correct": {
+                        "i1": "ja",
+                        "i2": "nee",
+                        "i3": "ja",
+                        "i4": "nee"
                     },
-                    "retry": "Tel alle uren: 4 + 3 + 7 + 3. Hoeveel staan er op de strook?",
-                    "consequence": "Ilias mist een hele dienst loon.",
-                    "hint": "Het rooster telt op tot 17 uur.",
-                    "explain": "Ilias werkte 17 uur. Op de strook staan er 10. De dienst van 7 uur op 12 december mist.",
-                    "short": "Welke dienst mist",
+                    "pointTo": {
+                        "rule": "r2"
+                    },
+                    "retry": "Reken bij elke kaart uren keer uurloon. Is dat het bedrag op de strook?",
+                    "consequence": "Wie niet narekent, mist zomaar loon.",
+                    "hint": "Mo: 8 × € 12 = € 96.",
+                    "explain": "Noa: 6 × € 11 = € 66, klopt. Mo: 8 × € 12 = € 96, niet € 84. Fenna: 4 × € 15 = € 60, klopt. Ilias: 17 × € 10 = € 170, niet € 100.",
+                    "short": "Klopt het brutoloon",
+                    "sheet": "Klopt: Noa, Fenna. Klopt niet: Mo (€ 96), Ilias (€ 170).",
                     "sources": [
                         "bdBruto"
                     ]
                 },
                 {
-                    "id": "z2b-bruto",
+                    "id": "z2b-uren",
                     "type": "number",
-                    "unit": "€",
+                    "unit": "uur",
                     "docs": [
-                        "rooster"
+                        "rooster",
+                        "strook"
                     ],
                     "useRules": [
-                        "r2"
+                        "r1"
                     ],
-                    "prompt": "Hoeveel brutoloon had Ilias moeten krijgen?",
-                    "example": "Noa werkte 6 uur. Ze krijgt € 11 per uur. 6 × € 11 = € 66.",
-                    "correct": 170,
+                    "prompt": "Hoeveel uur werkte Ilias meer dan er op de strook staat?",
+                    "task": "Tel de uren van het rooster. Kijk dan naar de strook.",
+                    "example": "Rooster: 2 + 4 + 3 = 9 uur. Op de strook staat 7 uur. 9 − 7 = 2. Er missen 2 uur.",
+                    "correct": 7,
                     "pointTo": {
-                        "rule": "r2"
+                        "doc": "strook",
+                        "line": "u"
                     },
-                    "retry": "Neem alle uren van het rooster. Reken uren × € 10.",
-                    "consequence": "Met het verkeerde bedrag merkt Ilias niet hoeveel hij mist.",
-                    "hint": "Reken 17 × € 10.",
-                    "explain": "Brutoloon is uren keer uurloon: 17 × € 10 = € 170. Op de strook staat € 100. Ilias mist € 70.",
-                    "short": "Goed brutoloon",
+                    "retry": "Tel alle uren: 4 + 3 + 7 + 3. Hoeveel staan er op de strook?",
+                    "consequence": "Ilias mist loon en merkt het niet.",
+                    "hint": "Het rooster telt op tot 17 uur.",
+                    "explain": "Ilias werkte 17 uur. Op de strook staan er 10. Er missen 7 uur: de dienst van zaterdag 12 december. Zijn brutoloon is 17 × € 10 = € 170.",
+                    "short": "Uren die missen",
                     "sources": [
                         "bdBruto"
                     ]
@@ -894,20 +949,20 @@
                     "example": "8% van € 100 is € 8.",
                     "options": [
                         [
-                            "a",
-                            "€ 13,60"
-                        ],
-                        [
                             "b",
                             "€ 8,00"
                         ],
                         [
-                            "c",
-                            "€ 17,00"
-                        ],
-                        [
                             "d",
                             "€ 1,70"
+                        ],
+                        [
+                            "a",
+                            "€ 13,60"
+                        ],
+                        [
+                            "c",
+                            "€ 17,00"
                         ]
                     ],
                     "correct": "a",
@@ -926,18 +981,18 @@
             ],
             "digit": "7",
             "icon": "munt",
-            "note": "Er miste een dienst van 7 uur.",
-            "clue": "Hoeveel uur duurde de dienst die miste? Schrijf dat cijfer op.",
+            "note": "Er misten 7 uur op de strook.",
+            "clue": "Hoeveel uur stonden er niet op de strook? Schrijf dat cijfer op.",
             "remember": "Leg je loonstrook naast je rooster. Klopt het aantal uren niet? Dan klopt je loon ook niet.",
-            "teacherNote": "Rooster naast de loonstrook: er mist een dienst van 7 uur. Brutoloon is uren keer uurloon: 17 × € 10 = € 170. Het uitgewerkte voorbeeld staat op het scherm; een rekenmachine mag.",
+            "teacherNote": "Eerst vier korte loonstroken narekenen (uren keer uurloon, vegen: klopt of klopt niet). Dan het rooster van Ilias naast zijn strook: 17 uur gewerkt, 10 betaald, er missen 7 uur. Zijn brutoloon had 17 × € 10 = € 170 moeten zijn. Een rekenmachine mag.",
             "teacherDetail": "Belastingdienst (gelezen 20 december 2026): \"Brutoloon is het totale bedrag van je loon.\" en \"Nettoloon is het bedrag dat je op je rekening ontvangt.\" Vakantiegeld (bonus): Rijksoverheid, minimaal 8% van het brutoloon, meestal in mei of juni. Het uurloon van € 10 is verzonnen en ligt boven het minimumloon voor 18 jaar in 2027 (€ 9,56).",
             "discuss": [
                 "Wie van jullie krijgt een loonstrook? Kijk je die na?"
             ],
             "_bron": {
-                "_uitleg": "Bron per zin voor leerlingen, gelezen 20 december 2026. Supermarkt Zeewind, het rooster en de strook zijn verzonnen.",
-                "rules.r2, z2b, plain (brutoloon)": "bdBruto (gelezen 20 december 2026): \"Brutoloon is het totale bedrag van je loon.\" \"Nettoloon is het bedrag dat je op je rekening ontvangt.\"",
-                "rules.r1, z2a, remember (rooster naast de strook)": "Geen nieuw feit: een manier van nakijken (dezelfde stap als in de huidige les, kamer 2).",
+                "_uitleg": "Bron per zin voor leerlingen, gelezen 20 december 2026. Supermarkt Zeewind, het rooster en de strook zijn verzonnen. Noa, Mo, Fenna en Lisa in z2a zijn verzonnen; hun uurlonen ook.",
+                "rules.r2, z2a, plain (brutoloon)": "bdBruto (gelezen 20 december 2026): \"Brutoloon is het totale bedrag van je loon.\" \"Nettoloon is het bedrag dat je op je rekening ontvangt.\"",
+                "rules.r1, z2b, note, remember (rooster naast de strook)": "Geen nieuw feit: een manier van nakijken (dezelfde stap als in de huidige les, kamer 2).",
                 "z2c (bonus, vakantiegeld)": "roVakantie (gelezen 20 december 2026): \"U heeft recht op vakantiegeld van minimaal 8% van uw brutojaarsalaris van het afgelopen jaar.\" \"De meeste werknemers krijgen in mei of juni hun vakantiegeld.\"",
                 "recall": "bdZt18 (gelezen 20 december 2026): \"Zorgtoeslag krijg je vanaf de maand nadat je 18 bent geworden.\" \"Dat is dezelfde maand waarin je voor het eerst de premie voor je zorgverzekering moet gaan betalen.\" \"Je moet de zorgtoeslag zelf aanvragen.\" bdMijn (gelezen 20 december 2026): \"U logt in op Mijn toeslagen met uw DigiD of European login.\" \"Met Mijn toeslagen kunt u toeslag aanvragen, uw gegevens bekijken en wijzigingen doorgeven.\""
             }
@@ -951,23 +1006,27 @@
                 "q": "Wat is brutoloon?",
                 "options": [
                     [
-                        "a",
-                        "Je loon voordat er belasting af gaat"
-                    ],
-                    [
                         "b",
                         "Het geld dat op je rekening komt"
                     ],
                     [
                         "c",
                         "Je loon plus je vakantiegeld"
+                    ],
+                    [
+                        "a",
+                        "Je hele loon, voor de belasting"
                     ]
                 ],
                 "correct": "a",
                 "fix": "Brutoloon is je hele loon, voor de belasting. Wat op je rekening komt, heet nettoloon.",
                 "sources": [
                     "bdBruto"
-                ]
+                ],
+                "short": {
+                    "s": "Brutoloon is het geld dat op je rekening komt.",
+                    "ok": false
+                }
             },
             "docs": {
                 "sms": {
@@ -1001,7 +1060,7 @@
                             ""
                         ]
                     ],
-                    "note": "Verzonnen sms. De link werkt niet."
+                    "note": "Verzonnen sms. Duinstroom bestaat niet."
                 }
             },
             "rules": {
@@ -1082,13 +1141,12 @@
                 {
                     "id": "z3b-doen",
                     "type": "sort",
-                    "layout": "inbox",
                     "docs": [],
                     "useRules": [
                         "r2"
                     ],
                     "prompt": "Wat doet Jada wel, en wat niet?",
-                    "task": "Kies bij elke regel: doen of niet doen.",
+                    "task": "Veeg elke kaart: doen of niet doen.",
                     "example": "Een mail van je bank vraagt je pincode. Je opent zelf de app van je bank. Dat is goed.",
                     "buckets": [
                         [
@@ -1142,7 +1200,9 @@
                     "sources": [
                         "roPhishing",
                         "bdNep"
-                    ]
+                    ],
+                    "form": "swipe",
+                    "swipeLeft": "niet"
                 },
                 {
                     "id": "z3c-bank",
@@ -1155,12 +1215,12 @@
                     "prompt": "Kai heeft al via zo'n link betaald. Wat doet hij meteen?",
                     "options": [
                         [
-                            "a",
-                            "Zijn bank bellen"
-                        ],
-                        [
                             "b",
                             "Nog een dag wachten"
+                        ],
+                        [
+                            "a",
+                            "Meteen zijn bank bellen"
                         ],
                         [
                             "c",
@@ -1174,7 +1234,7 @@
                     "retry": "Wie kan het geld misschien nog tegenhouden?",
                     "consequence": "Hoe langer Kai wacht, hoe kleiner de kans dat het geld terugkomt.",
                     "hint": "Het gaat om zijn geld.",
-                    "explain": "Al betaald? Neem meteen contact op met je bank. Meld het ook bij de Fraudehelpdesk.",
+                    "explain": "Al betaald? Bel meteen je bank. Meld het ook bij de Fraudehelpdesk.",
                     "short": "Al betaald (bonus)",
                     "sources": [
                         "bdNep",
@@ -1209,23 +1269,27 @@
                 "q": "Je twijfelt over een sms met een link. Wat doe je met de link?",
                 "options": [
                     [
-                        "a",
-                        "Ik tik er niet op"
+                        "c",
+                        "Ik stuur 'm door"
                     ],
                     [
                         "b",
                         "Ik tik erop als ik de naam ken"
                     ],
                     [
-                        "c",
-                        "Ik stuur hem door naar een vriend"
+                        "a",
+                        "Ik tik er niet op"
                     ]
                 ],
                 "correct": "a",
                 "fix": "Tik niet op de link. Open zelf de app of site.",
                 "sources": [
                     "roPhishing"
-                ]
+                ],
+                "short": {
+                    "s": "Twijfel je over een link in een sms? Tik er dan niet op.",
+                    "ok": true
+                }
             },
             "docs": {
                 "lijst": {
@@ -1261,7 +1325,7 @@
                     ],
                     [
                         "r2",
-                        "Doe dat uiterlijk 1 april. Dan heb je recht op toelating."
+                        "Mbo: uiterlijk 1 april. Dan heb je recht op toelating. Hbo of universiteit: uiterlijk 1 mei."
                     ]
                 ]
             },
@@ -1269,13 +1333,12 @@
                 {
                     "id": "z4a-waar",
                     "type": "sort",
-                    "layout": "inbox",
                     "docs": [],
                     "useRules": [
                         "r1"
                     ],
-                    "prompt": "Waar meld je je aan?",
-                    "task": "Kies bij elke opleiding: de site van de mbo-school, of Studielink.",
+                    "prompt": "Waar moet je je aanmelden?",
+                    "task": "Veeg elke opleiding: de site van de mbo-school, of Studielink.",
                     "example": "Timo wil Verkoper worden, mbo niveau 2. Hij meldt zich aan op de site van de mbo-school.",
                     "buckets": [
                         [
@@ -1329,66 +1392,73 @@
                     "sources": [
                         "roMbo",
                         "roHo"
-                    ]
+                    ],
+                    "form": "swipe",
+                    "swipeLeft": "school"
                 },
                 {
-                    "id": "z4b-optijd",
+                    "id": "z4b-laatste",
                     "type": "sort",
-                    "layout": "kalender",
+                    "form": "line",
                     "docs": [],
                     "useRules": [
                         "r2"
                     ],
-                    "prompt": "Wie meldt zich op tijd aan voor het mbo?",
-                    "task": "Kies bij elke datum: op tijd of te laat.",
-                    "example": "Fenna meldt zich aan op 31 maart. Dat is voor 1 april. Op tijd!",
+                    "prompt": "Leg elke opleiding bij de laatste dag om je aan te melden.",
+                    "task": "Tik op een kaart. Tik dan op de goede dag.",
+                    "example": "Rechten is aan de universiteit. Daar meld je je uiterlijk 1 mei aan. Rechten komt bij 1 mei.",
                     "buckets": [
                         [
-                            "op",
-                            "Op tijd",
-                            "vink"
+                            "mrt",
+                            "1 maart"
                         ],
                         [
-                            "laat",
-                            "Te laat",
-                            "kruis"
+                            "apr",
+                            "1 april"
+                        ],
+                        [
+                            "mei",
+                            "1 mei"
+                        ],
+                        [
+                            "jun",
+                            "1 juni"
                         ]
                     ],
                     "items": [
                         [
                             "i1",
-                            "Senna: 12 maart"
+                            "Kok, mbo niveau 2",
+                            "Kok"
                         ],
                         [
                             "i2",
-                            "Noah: 1 april"
+                            "Bouwkunde, hbo",
+                            "Bouwkunde"
                         ],
                         [
                             "i3",
-                            "Jada: 2 april"
-                        ],
-                        [
-                            "i4",
-                            "Ilias: 20 mei"
+                            "Kapper, mbo niveau 3",
+                            "Kapper"
                         ]
                     ],
                     "correct": {
-                        "i1": "op",
-                        "i2": "op",
-                        "i3": "laat",
-                        "i4": "laat"
+                        "i1": "apr",
+                        "i2": "mei",
+                        "i3": "apr"
                     },
                     "pointTo": {
                         "rule": "r2"
                     },
-                    "retry": "Uiterlijk 1 april. Is 1 april zelf nog op tijd?",
-                    "consequence": "Wie te laat is, kan de plek kwijtraken.",
-                    "hint": "Op 1 april zelf is nog op tijd.",
-                    "explain": "Uiterlijk 1 april is op tijd, ook op 1 april zelf. Daarna ben je te laat.",
-                    "short": "Op tijd of te laat",
-                    "sheet": "Op tijd: Senna (12 maart), Noah (1 april). Te laat: Jada (2 april), Ilias (20 mei).",
+                    "retry": "Is het mbo, of hbo? Kijk dan naar de regel.",
+                    "consequence": "Wie de verkeerde dag aanhoudt, is te laat.",
+                    "hint": "Mbo is eerder dan hbo.",
+                    "explain": "Mbo: uiterlijk 1 april, dus Kok en Kapper. Hbo en universiteit: uiterlijk 1 mei, dus Bouwkunde.",
+                    "short": "Laatste dag",
+                    "sheet": "1 april: Kok, Kapper (mbo). 1 mei: Bouwkunde (hbo).",
                     "sources": [
-                        "roMbo"
+                        "roMbo",
+                        "roHo"
                     ]
                 },
                 {
@@ -1402,16 +1472,16 @@
                     "prompt": "Ilias meldt zich op 20 mei aan. Wat kan er gebeuren?",
                     "options": [
                         [
-                            "a",
-                            "De school kan hem weigeren"
-                        ],
-                        [
                             "b",
                             "Hij krijgt een boete"
                         ],
                         [
                             "c",
-                            "Hij moet een jaar wachten"
+                            "Hij moet een heel jaar wachten"
+                        ],
+                        [
+                            "a",
+                            "De school kan hem weigeren"
                         ]
                     ],
                     "correct": "a",
@@ -1439,9 +1509,9 @@
                 "Welke opleiding past bij jou? Weet je al op welke site je je aanmeldt?"
             ],
             "_bron": {
-                "_uitleg": "Bron per zin voor leerlingen, gelezen 20 december 2026. Senna, haar lijstje en de opleidingen in de puzzels zijn verzonnen voorbeelden; bewust niet de opleidingen van de checks (Verzorgende IG en Mediavormgever).",
-                "rules.r1 (mbo-school), r2, z4a, z4b, z4c, note, remember, plain": "roMbo (gelezen 20 december 2026): \"Meld je uiterlijk 1 april aan via de website van de mbo-school waar je je opleiding wilt doen.\" \"Je kunt je na 1 april nog wel aanmelden voor een mbo-opleiding.\" \"Maar je hebt dan geen recht meer op toelating.\" \"De opleiding kan je weigeren.\"",
-                "rules.r1 (Studielink), z4a": "roHo (gelezen 20 december 2026): \"Voor een associate degree-opleiding of bacheloropleiding aan een universiteit of hogeschool meldt u zich\" ... \"uiterlijk op 1 mei aan\" en \"Dit doet u op Studielink.nl.\"",
+                "_uitleg": "Bron per zin voor leerlingen, gelezen 20 december 2026. Senna, haar lijstje en de opleidingen in de puzzels zijn verzonnen voorbeelden; bewust niet de opleidingen van de checks (Verzorgende IG en Mediavormgever). Bouwkunde (hbo) in z4b is een verzonnen voorbeeld.",
+                "rules.r1 (mbo-school), r2 (mbo 1 april), z4a, z4b, z4c, note, remember, plain": "roMbo (gelezen 20 december 2026): \"Meld je uiterlijk 1 april aan via de website van de mbo-school waar je je opleiding wilt doen.\" \"Je kunt je na 1 april nog wel aanmelden voor een mbo-opleiding.\" \"Maar je hebt dan geen recht meer op toelating.\" \"De opleiding kan je weigeren.\"",
+                "rules.r1 (Studielink), r2 (hbo 1 mei), z4a, z4b": "roHo (gelezen 20 december 2026): \"Voor een associate degree-opleiding of bacheloropleiding aan een universiteit of hogeschool meldt u zich\" ... \"uiterlijk op 1 mei aan\" en \"Dit doet u op Studielink.nl.\"",
                 "recall": "roPhishing (gelezen 20 december 2026): \"Klik nooit op links in een e-mail, sms of whatsappje of op een QR-code als u die niet vertrouwt.\" \"Waarschuw altijd de Fraudehelpdesk.\""
             }
         }
@@ -1518,7 +1588,7 @@
             "Deze les raadt geen zorgverzekeraar en geen telefoonaanbieder aan.",
             "Versie 1.2 is nog niet in een klas gespeeld. Liever de vorige versie? Die staat op het reserveadres je-eerste-maand-vmbo-v11/."
         ],
-        "goal": "1. De leerling kan in een brief van de zorgverzekeraar de zin met een opdracht vinden en zeggen vanaf wanneer je premie betaalt: de 1e van de maand na je 18e verjaardag. 2. De leerling kan een loonstrook naast het rooster leggen, een ontbrekende dienst vinden en het goede brutoloon uitrekenen (uren keer uurloon). Vakantiegeld (8%) oefent de bonuspuzzel. 3. De leerling kan in een sms tekens van nep vinden (haast, dreiging, betaallink) en zeggen wat je doet: niet klikken, zelf de app of site openen, melden. 4. De leerling weet dat je je voor het mbo uiterlijk 1 april aanmeldt op de site van de school, en dat je dan recht op toelating hebt.",
+        "goal": "1. De leerling kan in een brief van de zorgverzekeraar de zin met een opdracht vinden en zeggen vanaf wanneer je premie betaalt: de 1e van de maand na je 18e verjaardag. 2. De leerling kan een brutoloon narekenen (uren keer uurloon) en een loonstrook naast het rooster leggen om ontbrekende uren te vinden. Vakantiegeld (8%) oefent de bonuspuzzel. 3. De leerling kan in een sms tekens van nep vinden (haast, dreiging, betaallink) en zeggen wat je doet: niet klikken, zelf de app of site openen, melden. 4. De leerling weet dat je je voor het mbo uiterlijk 1 april aanmeldt op de site van de school (dan heb je recht op toelating), en voor hbo en universiteit uiterlijk 1 mei in Studielink.",
         "plan": [
             {
                 "from": 0,
@@ -1542,12 +1612,12 @@
                 "from": 6,
                 "to": 30,
                 "title": "Escape",
-                "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken met elk twee korte puzzels. Bij elke nieuwe vaardigheid staat een uitgewerkt voorbeeld. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de kast. Op het bord staat per zaak een richttijd. Een tweetal dat ver voorligt, krijgt vanzelf een bonuspuzzel. Kast open? Eerst de eindcheck, daarna de eindbaas: snelle vragen tegen de klok. De starttijd staat vast bij de open kast, dus de eindcheck mag rustig."
+                "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken met elk twee korte puzzels. Bij elke nieuwe vaardigheid staat een uitgewerkt voorbeeld. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de kast. Op het bord en op het scherm van de leerlingen staat per zaak een richttijd. Een tweetal dat ver voorligt, krijgt vanzelf een bonuspuzzel. Kast open? Eerst de eindcheck, daarna de eindbaas: snelle vragen tegen de klok. De starttijd staat vast bij de open kast, dus de eindcheck mag rustig."
             },
             {
                 "at": 30,
                 "title": "Stop",
-                "text": "Staat de klastimer op 00:00? Dan gaat elk tweetal via We stoppen naar de eindcheck, ook wie nog niet klaar is. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor."
+                "text": "Op het scherm van de leerlingen loopt dezelfde klok. Op 00:00 stopt de escape vanzelf met het scherm Tijd!; elk tweetal gaat dan naar de eindcheck. Wie later begon, stopt met We stoppen. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor."
             },
             {
                 "from": 30,
@@ -1581,7 +1651,7 @@
             "één papiertje \"Mijn eerste maand\" per leerling, vooraf geprint",
             "de spelleiderskaart (één A4)"
         ],
-        "tip": "Elke zaak heeft twee korte puzzels. Bij elke nieuwe vaardigheid staat een uitgewerkt voorbeeld, en naast de puzzel staat alleen de regel die je nodig hebt. Na een fout ziet het tweetal hoeveel er goed was en een tip, en leest het eerst 10 seconden. Na twee fouten ziet het het goede antwoord. In één keer goed: een ster. Zeg: overleg eerst, dan pas tikken. Na de eindcheck de eindbaas, met een nepmail van een verzonnen telefoonaanbieder. Er wordt niets van verstuurd.",
+        "tip": "Elke zaak heeft twee korte puzzels: zinnen aantikken, kaarten vegen, kaarten op een tijdlijn leggen of een getal. Zaak 2 tot 4 beginnen met Weet je nog?, ook voor wie achterloopt (dan een korte versie: klopt of klopt niet). Bij elke nieuwe vaardigheid staat een uitgewerkt voorbeeld, en naast de puzzel staat alleen de regel die je nodig hebt. Na een fout ziet het tweetal hoeveel er goed was en een tip, en leest het eerst 10 seconden. Na twee fouten ziet het het goede antwoord. In één keer goed: een ster. Zeg: overleg eerst, dan pas tikken. Na de eindcheck de eindbaas, met een nepmail van een verzonnen telefoonaanbieder. Er wordt niets van verstuurd.",
         "care": [
             "Niet iedereen woont bij ouders, heeft een bijbaan of krijgt hulp thuis. Laat niemand vertellen hoe het thuis zit. Het papiertje is van de leerling: niet inleveren.",
             "Vraag niet naar inkomen, schulden of zorgkosten van leerlingen of hun ouders.",
@@ -1622,8 +1692,8 @@
                 ],
                 [
                     "1",
-                    "Premie vanaf",
-                    "1 april 2027 (Noah wordt 18 op 20 maart)"
+                    "Premie vanaf (tijdlijn)",
+                    "Noah: 1 april. Kai: 1 maart. Senna: 1 mei."
                 ],
                 [
                     "1",
@@ -1637,13 +1707,13 @@
                 ],
                 [
                     "2",
-                    "Welke dienst mist",
-                    "za 12 dec, 7 uur (rooster 17 uur, strook 10 uur)"
+                    "Klopt het brutoloon (vegen)",
+                    "Klopt: Noa, Fenna. Klopt niet: Mo (€ 96), Ilias (€ 170)."
                 ],
                 [
                     "2",
-                    "Goed brutoloon",
-                    "€ 170 (17 × € 10)"
+                    "Uren die missen",
+                    "7 uur (rooster 17 uur, strook 10 uur)"
                 ],
                 [
                     "2",
@@ -1653,7 +1723,7 @@
                 [
                     "2",
                     "**Briefje**",
-                    "**7** (een dienst van 7 uur)"
+                    "**7** (7 uur missen op de strook)"
                 ],
                 [
                     "3",
@@ -1662,7 +1732,7 @@
                 ],
                 [
                     "3",
-                    "Doen of niet doen",
+                    "Doen of niet doen (vegen)",
                     "Doen: zelf de app openen, melden. Niet doen: betalen via de link, je pincode sturen."
                 ],
                 [
@@ -1677,13 +1747,13 @@
                 ],
                 [
                     "4",
-                    "Waar aanmelden",
+                    "Waar aanmelden (vegen)",
                     "School: Kok, Monteur. Studielink: Pabo, Rechten."
                 ],
                 [
                     "4",
-                    "Op tijd of te laat",
-                    "Op tijd: 12 maart, 1 april. Te laat: 2 april, 20 mei."
+                    "Laatste dag (tijdlijn)",
+                    "1 april: Kok, Kapper (mbo). 1 mei: Bouwkunde (hbo)."
                 ],
                 [
                     "4",
@@ -1811,7 +1881,7 @@
     },
     "readAid": true,
     "fast": {
-        "q": "Jada werkt 5 uur per week voor € 10 per uur. Hoeveel brutoloon is dat in 4 weken? En hoeveel vakantiegeld (8%) bouwt ze daarover op?",
+        "q": "Jada werkt 5 uur per week voor € 10 per uur. Wat is haar brutoloon in 4 weken? En hoeveel vakantiegeld (8%) bouwt ze daarover op?",
         "a": "5 × 4 = 20 uur. 20 × € 10 = € 200 brutoloon. 8% van € 200 is € 16 vakantiegeld."
     },
     "lessonVersion": "1.2",
@@ -1829,7 +1899,7 @@
         {
             "v": "1.2",
             "date": "2026-12-20",
-            "text": "Het loket van de jongerencoach (concept-afwijking 9), op de motor van Route 18 v1.2: een proloog, vier zaken met twee korte puzzels en een bonuspuzzel, een briefje met een cijfer per zaak en een kast. Gemaakt voor vmbo 3-4 en mbo 2: taal B1 of lager, één regel per puzzel, een uitgewerkt voorbeeld bij elke nieuwe vaardigheid, tekeningen bij de vakken, Weet je nog? aan het begin van zaak 2, 3 en 4. Na de eindcheck de eindbaas Het loket, met een nepmail van een verzonnen telefoonaanbieder. Vier stellingen bij de nabespreking en een papiertje met een datum. Start- en eindcheck en slotcode 1724 zijn niet veranderd."
+            "text": "Het loket van de jongerencoach (concept-afwijking 9), op de motor van Route 18 v1.2: een proloog, vier zaken met twee korte puzzels en een bonuspuzzel, een briefje met een cijfer per zaak en een kast. Gemaakt voor vmbo 3-4 en mbo 2: taal B1 of lager, één regel per puzzel, een uitgewerkt voorbeeld bij elke nieuwe vaardigheid, tekeningen bij de vakken, Weet je nog? aan het begin van zaak 2, 3 en 4. Na de eindcheck de eindbaas Het loket, met een nepmail van een verzonnen telefoonaanbieder. Vier stellingen bij de nabespreking en een papiertje met een datum. Start- en eindcheck en slotcode 1724 zijn niet veranderd. Na de review van 20 december 2026: Weet je nog? voor elk tweetal (een korte versie voor wie achterloopt), met geschudde opties; kaarten vegen en een tijdlijn in vier puzzels; de klastijd op het scherm en Tijd! op 00:00; een eigen stap op het eindscherm (blijft op het apparaat); een eindbaas met uitleg na een fout, een feest bij winst en rang Starter."
         }
     ],
     "accuracy": {
@@ -1891,7 +1961,8 @@
         "v12RecallSub": "Eén vraag over de vorige zaak. Zonder te kijken. Fout kost niets.",
         "v12Roles1": "Links leest voor. Rechts tikt, als jullie het eens zijn.",
         "accRead": "Lees eerst de regel en het voorbeeld.",
-        "v12SortNeed": "Kies eerst bij elke regel een vak."
+        "v12SortNeed": "Kies eerst bij elke regel een vak.",
+        "bxRuleCap": "Goed: {0} seconden erbij en punten, tot de witte streep op de klok. Die streep zakt {1} seconden per jongere. Meer goed op rij? Meer punten per vraag."
     },
     "kast": {
         "order": [
@@ -1930,7 +2001,7 @@
         "paper": "Leg de vier briefjes in de volgorde van de planner van Sanne. Elk briefje heeft dezelfde tekening als een week op de planner."
     },
     "boss": {
-        "_note": "Eindbaas (concept-afwijking 9), dezelfde motor en regels als Route 18 v1.2 (afwijking 4, A13): na de eindcheck, alleen met de kast open, er wordt niets van verstuurd. Afgesteld voor vmbo: starttijd 75 s plus 5 per ster (hoogstens 120), en de eerste 3 vragen zijn inspeelvragen (softStart 3: fout kost dan geen tijd), zodat ook een traag tweetal een paar vragen goed kan hebben; de eerste drie vragen zijn kort, dan de nepmail (eigen klok, de rij wacht). Rangen vanaf 40, 200 en 450 punten. Feiten in de vragen komen uit de zaken, met dezelfde bronnen. Geen vraag lijkt op een checkvraag: niets over de datum van de eerste premie, het brutoloon bij een gemiste dienst, wat je doet bij twijfel of de uiterste aanmelddatum als vraag.",
+        "_note": "Eindbaas (concept-afwijking 9), dezelfde motor en regels als Route 18 v1.2 (afwijking 4, A13): na de eindcheck, alleen met de kast open, er wordt niets van verstuurd. Afgesteld voor vmbo: starttijd 75 s plus 5 per ster (hoogstens 120), en de eerste 3 vragen zijn inspeelvragen (softStart 3: fout kost dan geen tijd), zodat ook een traag tweetal een paar vragen goed kan hebben; de eerste drie vragen zijn kort, dan de nepmail (eigen klok, de rij wacht). Rangen vanaf 40, 200 en 450 punten. Feiten in de vragen komen uit de zaken, met dezelfde bronnen. Geen vraag lijkt op een checkvraag: niets over de datum van de eerste premie, het brutoloon bij een gemiste dienst, wat je doet bij twijfel of de uiterste aanmelddatum als vraag. Review 20 december 2026: rang Starter in plaats van Stagiair; waar of niet waar als veegkaart; de klok kan per leerling 5 seconden minder vasthouden (capDropSec); de nepmail start alleen als de nabespreking ervan nog binnen de tijd past.",
         "kicker": "Eindbaas",
         "title": "Het loket",
         "story": "Sanne is terug. Voor het loket staat een rij jongeren met snelle vragen. Help er zo veel mogelijk voor de tijd op is.",
@@ -1953,7 +2024,7 @@
         "ranks": [
             [
                 0,
-                "Stagiair"
+                "Starter"
             ],
             [
                 40,
@@ -2094,7 +2165,7 @@
             {
                 "id": "b-studielink",
                 "type": "tf",
-                "text": "Voor het mbo meld je je aan in Studielink.",
+                "text": "Aanmelden voor het mbo doe je in Studielink.",
                 "answer": false,
                 "fix": "Niet waar: op de site van de mbo-school.",
                 "sources": [
@@ -2128,9 +2199,9 @@
             {
                 "id": "b-hbo",
                 "type": "tf",
-                "text": "Voor het hbo meld je je aan in Studielink.",
+                "text": "Aanmelden voor het hbo doe je in Studielink.",
                 "answer": true,
-                "fix": "Waar.",
+                "fix": "Waar: hbo en universiteit gaan via Studielink.",
                 "sources": [
                     "roHo"
                 ],
@@ -2295,7 +2366,7 @@
             {
                 "id": "b-waar",
                 "type": "sort",
-                "prompt": "Waar meld je je aan?",
+                "prompt": "Waar moet je je aanmelden?",
                 "buckets": [
                     [
                         "school",
@@ -2424,17 +2495,18 @@
                 "mooi": "fhEmail (gelezen 19 december 2026): \"Is dit aanbod te mooi om waar te zijn?\" \"Bedenk dan dat het ook oplichting kan zijn.\"",
                 "haast": "fhEmail (gelezen 19 december 2026): \"Is de toon van de e-mail dwingend en moet u heel snel reageren?\" \"Dan kan dit betekenen dat het een valse e-mail is.\"",
                 "link": "fhEmail (gelezen 19 december 2026): \"Controleer waar een link in een e-mail naartoe gaat.\" \"Is dit een ander adres dan het adres dat bovenin beeld te zien is?\" \"Dan weet u zeker dat het een valse link is.\"",
-                "gegevens": "bdNep (gelezen 20 december 2026): \"wij sturen nooit directe betaalverzoeken.\" \"Ook vragen wij u nooit per WhatsApp, sms, mail of telefoon om persoonlijke gegevens door te geven\" \"Log in op een van onze portalen en controleer of een bericht echt van de Belastingdienst komt\" \"Neem meteen contact op met uw bank.\"",
+                "gegevens": "bdNep (gelezen 20 december 2026): \"wij sturen nooit directe betaalverzoeken.\" \"Ook vragen wij u nooit per WhatsApp, sms, mail of telefoon om persoonlijke gegevens door te geven\" \"Log in op een van onze portalen en controleer of een bericht echt van de Belastingdienst komt\" \"Neem meteen contact op met uw bank.\" roPhishing (gelezen 19 december 2026): \"Zoals een verdachte link in een e-mail naar een website waar u gegevens in moet vullen.\" \"Bijvoorbeeld uw DigiD of paspoortnummer.\"",
                 "taal": "fhEmail (gelezen 19 december 2026): \"Valt u iets op aan de gebruikte woorden, spelling of grammatica?\" \"Let dan extra goed op.\"",
-                "todo": "roPhishing (gelezen 20 december 2026): \"Klik nooit op links in een e-mail, sms of whatsappje of op een QR-code als u die niet vertrouwt.\" \"Waarschuw altijd de Fraudehelpdesk.\""
+                "todo": "roPhishing (gelezen 20 december 2026): \"Klik nooit op links in een e-mail, sms of whatsappje of op een QR-code als u die niet vertrouwt.\" \"Waarschuw altijd de Fraudehelpdesk.\"",
+                "from": "Review 20 december 2026: de afzender staat nu op het eigen domein van de site (belvonk.example), zodat een tik op de afzender terecht geen teken is. Geen feit: een naam en adres van een afzender bewijzen niets (zelfde tekst als Verzekerd v1.2)."
             },
             "parts": [
                 [
                     "from",
                     "Van",
-                    "Belvonk <klantenservice@belvonk-info.example>",
+                    "Belvonk <klantenservice@belvonk.example>",
                     false,
-                    "Geen bewijs: een afzender kan iedereen typen.",
+                    "Geen bewijs: de naam van een afzender kan iedereen typen. Kijk naar de rest van de mail.",
                     []
                 ],
                 [
@@ -2478,7 +2550,7 @@
                     "knop",
                     "Geld terug op www.belvonk.example (de link gaat naar belvonk-geld.example)",
                     true,
-                    "De link gaat naar een ander adres dan er staat.",
+                    "Rare link: de link gaat naar een ander adres dan er staat.",
                     [
                         "fhEmail"
                     ]
@@ -2488,9 +2560,10 @@
                     "",
                     "Vul daar je pincode en je bankgegevens in.",
                     true,
-                    "Ze vragen je pincode en bankgegevens.",
+                    "Je gegevens: ze vragen je pincode en je bankgegevens.",
                     [
-                        "bdNep"
+                        "bdNep",
+                        "roPhishing"
                     ]
                 ],
                 [
@@ -2517,7 +2590,10 @@
                 "roPhishing",
                 "fhEmail"
             ]
-        }
+        },
+        "swipe": true,
+        "capDropSec": 5,
+        "won": "Het loket is leeg. Sanne kan eindelijk naar huis. Dankzij jullie!"
     },
     "_bron": {
         "_uitleg": "Bron per nieuwe zin buiten de zaken, gelezen 20 december 2026. De checks (vorm A en B) komen byte voor byte uit de huidige les (E18-D40); hun bronnen staan in sources (dt18, cbZorg, fnvLoon, bdBruto, viSmishing, rijkPhishing, viHelpdesk, rijkMbo, skDeadline, rijkAanmeld).",
@@ -2526,5 +2602,83 @@
         "fast": "Geen nieuw feit: regel r2 van zaak 2 en de bonus van zaak 2 (roVakantie (gelezen 20 december 2026): \"U heeft recht op vakantiegeld van minimaal 8% van uw brutojaarsalaris van het afgelopen jaar.\" \"De meeste werknemers krijgen in mei of juni hun vakantiegeld.\")",
         "teacher.faq (minimumloon 18 jaar)": "roWml2027 (gelezen 20 december 2026): \"Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027)\", rij \"18 jaar | € 9,56\".",
         "slip en plan": "Geen nieuwe feiten."
+    },
+    "recallAll": true,
+    "classClock": true,
+    "own": {
+        "title": "Jouw eerste premie",
+        "lead": "Pas de regel van zaak 1 toe op jezelf.",
+        "q": "In welke maand word jij 18?",
+        "options": [
+            {
+                "id": "jan",
+                "label": "januari",
+                "x": "februari"
+            },
+            {
+                "id": "feb",
+                "label": "februari",
+                "x": "maart"
+            },
+            {
+                "id": "maa",
+                "label": "maart",
+                "x": "april"
+            },
+            {
+                "id": "apr",
+                "label": "april",
+                "x": "mei"
+            },
+            {
+                "id": "mei",
+                "label": "mei",
+                "x": "juni"
+            },
+            {
+                "id": "jun",
+                "label": "juni",
+                "x": "juli"
+            },
+            {
+                "id": "jul",
+                "label": "juli",
+                "x": "augustus"
+            },
+            {
+                "id": "aug",
+                "label": "augustus",
+                "x": "september"
+            },
+            {
+                "id": "sep",
+                "label": "september",
+                "x": "oktober"
+            },
+            {
+                "id": "okt",
+                "label": "oktober",
+                "x": "november"
+            },
+            {
+                "id": "nov",
+                "label": "november",
+                "x": "december"
+            },
+            {
+                "id": "dec",
+                "label": "december",
+                "x": "januari"
+            },
+            {
+                "id": "al",
+                "label": "Ik ben al 18",
+                "out": "Je bent al 18. Kijk in je post of in de app van je verzekeraar: sinds wanneer betaal jij premie?",
+                "plan": "Ik kijk na sinds wanneer ik premie betaal."
+            }
+        ],
+        "out": "Jij wordt 18 in {label}. Dan betaal jij premie vanaf 1 {x}. Misschien krijg je zorgtoeslag. Die vraag je zelf aan, met DigiD.",
+        "plan": "Mijn premie begint op 1 {x}. Voor die dag regel ik hoe ik betaal.",
+        "_bron": "bdZt18 (gelezen 20 december 2026): \"Zorgtoeslag krijg je vanaf de maand nadat je 18 bent geworden.\" \"Dat is dezelfde maand waarin je voor het eerst de premie voor je zorgverzekering moet gaan betalen.\" \"Je moet de zorgtoeslag zelf aanvragen.\" Geen nieuw feit: regel r1 en r2 van zaak 1 op de leerling zelf toegepast. De keuze blijft in het geheugen van de pagina en wordt niet verstuurd."
     }
 }

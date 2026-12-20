@@ -293,13 +293,12 @@
                 {
                     "id": "z1a-loon",
                     "type": "sort",
-                    "layout": "inbox",
                     "docs": [],
                     "useRules": [
                         "r1"
                     ],
                     "prompt": "Wie krijgt minstens het minimumloon?",
-                    "task": "Kies bij elke student: loon niet verplicht, of minstens het minimumloon.",
+                    "task": "Veeg elke student: loon niet verplicht, of minstens het minimumloon.",
                     "example": "Fenna doet bol. Ze loopt stage bij een kinderopvang, zonder arbeidsovereenkomst. Loon is dan niet verplicht.",
                     "buckets": [
                         [
@@ -353,7 +352,9 @@
                     "sources": [
                         "roMinStage",
                         "roStageMbo"
-                    ]
+                    ],
+                    "form": "swipe",
+                    "swipeLeft": "geen"
                 },
                 {
                     "id": "z1b-schoenen",
@@ -404,16 +405,16 @@
                     "prompt": "Milan zoekt een nieuwe stage. Waar vindt hij een erkend leerbedrijf?",
                     "options": [
                         [
-                            "a",
-                            "Op stagemarkt.nl"
+                            "c",
+                            "Bij de bakkerij"
                         ],
                         [
                             "b",
                             "Bij de Belastingdienst"
                         ],
                         [
-                            "c",
-                            "In de app van de bakkerij"
+                            "a",
+                            "Op stagemarkt.nl"
                         ]
                     ],
                     "correct": "a",
@@ -456,23 +457,27 @@
                 "q": "Moet je iets kopen voor je stage? Wie betaalt dat?",
                 "options": [
                     [
+                        "c",
+                        "Jij zelf"
+                    ],
+                    [
                         "a",
                         "Het bedrijf"
                     ],
                     [
                         "b",
-                        "Je school"
-                    ],
-                    [
-                        "c",
-                        "Jij zelf"
+                        "Je mbo-school"
                     ]
                 ],
                 "correct": "a",
                 "fix": "Een stage mag jou geen geld kosten. Het bedrijf betaalt.",
                 "sources": [
                     "roStageMbo"
-                ]
+                ],
+                "short": {
+                    "s": "Een stage mag jou geen geld kosten.",
+                    "ok": true
+                }
             },
             "docs": {
                 "tabel": {
@@ -565,43 +570,68 @@
             "questions": [
                 {
                     "id": "z2a-minimum",
-                    "type": "single",
-                    "docs": [
-                        "tabel"
-                    ],
+                    "type": "spot",
+                    "docs": [],
                     "useRules": [
                         "r1"
                     ],
+                    "situ": "Sara is 18 en doet bbl.",
                     "prompt": "Welk minimumloon per uur geldt voor Sara?",
+                    "task": "Tik in de tabel de rij voor Sara aan.",
                     "example": "Thijs is 17. In de tabel staat bij 17 jaar € 7,65. Dat is zijn minimumloon per uur.",
-                    "options": [
+                    "head": {
+                        "kind": "tabel",
+                        "title": "Minimumloon per uur, vanaf 1 januari 2027",
+                        "from": "Bron: Rijksoverheid. Deze tabel is echt."
+                    },
+                    "lines": [
                         [
-                            "a",
-                            "€ 8,10"
+                            "k16",
+                            "16 jaar: € 6,12"
                         ],
                         [
-                            "b",
-                            "€ 9,56"
+                            "k17",
+                            "17 jaar: € 7,65"
                         ],
                         [
-                            "c",
-                            "€ 7,65"
+                            "k18",
+                            "18 jaar: € 9,56"
                         ],
                         [
-                            "d",
-                            "€ 11,47"
+                            "k19",
+                            "19 jaar: € 11,47"
+                        ],
+                        [
+                            "k20",
+                            "20 jaar: € 13,38"
+                        ],
+                        [
+                            "k21",
+                            "21 jaar en ouder: € 15,29"
                         ]
                     ],
-                    "correct": "b",
+                    "correct": [
+                        "k18"
+                    ],
                     "pointTo": {
-                        "doc": "tabel",
-                        "line": "k18"
+                        "situ": "Sara is 18"
                     },
                     "retry": "Hoe oud is Sara? Zoek die leeftijd in de tabel.",
                     "consequence": "Met het verkeerde bedrag ziet Sara niet dat ze te weinig krijgt.",
                     "hint": "Sara is 18.",
                     "explain": "Sara is 18. Haar minimumloon is € 9,56 per uur. Dat geldt ook in de bbl.",
+                    "ui": {
+                        "v12SpotN": "{0} aangetikt. Zoek 1 rij.",
+                        "v12SpotTally": "Niet goed. Zoek de leeftijd van Sara.",
+                        "v12SpotNeed": "Tik eerst een rij aan.",
+                        "v12Found": "Haar minimumloon",
+                        "v12Missed": "Dit is haar minimumloon",
+                        "v12NotErr": "Een andere leeftijd",
+                        "v12NotErr2": "Een andere leeftijd",
+                        "v12SpotPaper": "Omcirkel de rij voor Sara."
+                    },
                     "short": "Minimumloon voor Sara",
+                    "sheet": "18 jaar: € 9,56.",
                     "sources": [
                         "roWml2027",
                         "roBblIdx"
@@ -610,12 +640,11 @@
                 {
                     "id": "z2b-rij",
                     "type": "spot",
-                    "docs": [
-                        "tabel"
-                    ],
+                    "docs": [],
                     "useRules": [
                         "r1"
                     ],
+                    "situ": "Sara is 18. Haar minimumloon is € 9,56 per uur.",
                     "prompt": "Welke rij op de loonstrook klopt niet?",
                     "task": "Tik de rij aan die niet klopt.",
                     "example": "Noah is 20. Zijn uurloon is € 12,00. In de tabel staat € 13,38. De rij Uurloon klopt niet.",
@@ -646,8 +675,7 @@
                         "l"
                     ],
                     "pointTo": {
-                        "doc": "tabel",
-                        "line": "k18"
+                        "situ": "€ 9,56 per uur"
                     },
                     "retry": "Leg het uurloon naast de tabel. Sara is 18.",
                     "consequence": "Sara krijgt elke maand te weinig.",
@@ -681,12 +709,12 @@
                     "prompt": "Sara vraagt om meer loon. Haar baas zegt nee. Wat kan ze nu doen?",
                     "options": [
                         [
-                            "a",
-                            "Het melden bij de Arbeidsinspectie"
+                            "b",
+                            "Een klacht sturen naar de Belastingdienst"
                         ],
                         [
-                            "b",
-                            "Het melden bij de Belastingdienst"
+                            "a",
+                            "Het melden bij de Arbeidsinspectie"
                         ],
                         [
                             "c",
@@ -733,23 +761,27 @@
                 "q": "Je krijgt te weinig loon. Wat doe je eerst?",
                 "options": [
                     [
-                        "a",
-                        "Praten met je werkgever"
-                    ],
-                    [
                         "b",
                         "Meteen stoppen met werken"
                     ],
                     [
+                        "a",
+                        "Praten met je werkgever"
+                    ],
+                    [
                         "c",
-                        "Een brief naar je school sturen"
+                        "Je school bellen"
                     ]
                 ],
                 "correct": "a",
                 "fix": "Eerst praat je met je werkgever. Helpt dat niet? Meld het bij de Arbeidsinspectie.",
                 "sources": [
                     "roOnder"
-                ]
+                ],
+                "short": {
+                    "s": "Krijg je te weinig loon? Stop dan meteen met werken.",
+                    "ok": false
+                }
             },
             "docs": {
                 "rooster": {
@@ -877,16 +909,16 @@
                     "prompt": "Jij bent 18. Mag jij de dienst van zaterdag om 05:00 wel doen?",
                     "options": [
                         [
-                            "a",
-                            "Ja, vanaf 18 mag dat"
-                        ],
-                        [
                             "b",
-                            "Nee, ook niet als je 18 bent"
+                            "Nee, ook dan niet"
                         ],
                         [
                             "c",
                             "Alleen met een briefje van thuis"
+                        ],
+                        [
+                            "a",
+                            "Ja, vanaf 18 mag dat"
                         ]
                     ],
                     "correct": "a",
@@ -931,16 +963,16 @@
                 "q": "Thijs is 17. Mag hij om 05:00 beginnen?",
                 "options": [
                     [
-                        "a",
-                        "Nee, dat is nog nacht"
-                    ],
-                    [
                         "b",
                         "Ja, als hij vroeg naar bed gaat"
                     ],
                     [
                         "c",
-                        "Ja, in een bakkerij wel"
+                        "Ja, bij een bakker"
+                    ],
+                    [
+                        "a",
+                        "Nee, dat is nog nacht"
                     ]
                 ],
                 "correct": "a",
@@ -948,7 +980,11 @@
                 "sources": [
                     "ro1617u",
                     "atw53"
-                ]
+                ],
+                "short": {
+                    "s": "Onder de 18 werk je niet tussen 23:00 en 06:00.",
+                    "ok": true
+                }
             },
             "docs": {
                 "app": {
@@ -1006,61 +1042,65 @@
             },
             "questions": [
                 {
-                    "id": "z4a-optijd",
+                    "id": "z4a-uiterlijk",
                     "type": "sort",
-                    "layout": "kalender",
+                    "form": "line",
                     "docs": [],
                     "useRules": [
                         "r1"
                     ],
-                    "prompt": "Kevin roept Sara op. Is dat op tijd?",
-                    "task": "Kies bij elke oproep: op tijd, of te laat.",
-                    "example": "Bericht op maandag, werken op vrijdag. Di, wo, do, vr: 4 dagen. Op tijd!",
+                    "prompt": "Wanneer moet het bericht van Kevin er uiterlijk zijn?",
+                    "task": "Tik op een dienst. Tik dan op de laatste dag voor het bericht.",
+                    "example": "Werken op vrijdag 5 maart? Tel 4 dagen terug: do, wo, di, ma. Het bericht moet er uiterlijk maandag 1 maart zijn.",
                     "buckets": [
                         [
-                            "op",
-                            "Op tijd",
-                            "vink"
+                            "ma1",
+                            "ma 1 mrt"
                         ],
                         [
-                            "laat",
-                            "Te laat",
-                            "kruis"
+                            "di2",
+                            "di 2 mrt"
+                        ],
+                        [
+                            "wo3",
+                            "wo 3 mrt"
+                        ],
+                        [
+                            "do4",
+                            "do 4 mrt"
                         ]
                     ],
                     "items": [
                         [
                             "i1",
-                            "Bericht ma 1 mrt, werken vr 5 mrt"
+                            "Dienst za 6 mrt",
+                            "za 6 mrt"
                         ],
                         [
                             "i2",
-                            "Bericht do 4 mrt, werken za 6 mrt"
+                            "Dienst ma 8 mrt",
+                            "ma 8 mrt"
                         ],
                         [
                             "i3",
-                            "Bericht di 2 mrt, werken ma 8 mrt"
-                        ],
-                        [
-                            "i4",
-                            "Bericht wo 3 mrt, werken za 6 mrt"
+                            "Dienst zo 7 mrt",
+                            "zo 7 mrt"
                         ]
                     ],
                     "correct": {
-                        "i1": "op",
-                        "i2": "laat",
-                        "i3": "op",
-                        "i4": "laat"
+                        "i1": "di2",
+                        "i2": "do4",
+                        "i3": "wo3"
                     },
                     "pointTo": {
                         "rule": "r1"
                     },
-                    "retry": "Tel de dagen na het bericht tot en met de dag van werken. Zijn het er minstens 4?",
+                    "retry": "Tel vanaf de dag van werken 4 dagen terug.",
                     "consequence": "Sara denkt dat ze moet komen, terwijl dat niet hoeft.",
-                    "hint": "Van woensdag tot zaterdag is 3 dagen.",
-                    "explain": "Een oproep 4 dagen of meer vooraf is op tijd. Korter? Dan hoeft Sara niet te komen.",
-                    "short": "Op tijd of te laat",
-                    "sheet": "Op tijd: ma 1 voor vr 5, di 2 voor ma 8. Te laat: do 4 voor za 6, wo 3 voor za 6.",
+                    "hint": "Zaterdag 6 maart: vr, do, wo, di. Tel zo ook de andere.",
+                    "explain": "Za 6 maart: uiterlijk di 2 maart. Zo 7 maart: uiterlijk wo 3 maart. Ma 8 maart: uiterlijk do 4 maart. Later? Dan hoeft Sara niet te komen.",
+                    "short": "Uiterlijk oproepen",
+                    "sheet": "Za 6: di 2. Zo 7: wo 3. Ma 8: do 4.",
                     "sources": [
                         "roOproep"
                     ]
@@ -1141,10 +1181,11 @@
             ],
             "_bron": {
                 "_uitleg": "Bron per zin voor studenten, gelezen 20 december 2026. Sara, Kevin, Kim en Snackbar De Pier zijn verzonnen; bewust niet de gevallen van de checks (een supermarkt en een kledingwinkel).",
-                "rules.r1, z4a, remember (4 dagen)": "roOproep (gelezen 20 december 2026): \"Uw werkgever moet u minstens 4 kalenderdagen van tevoren oproepen voor werk.\" \"Als uw werkgever u minder dan 4 dagen van tevoren oproept, bent u niet verplicht om te komen werken.\"",
+                "rules.r1, z4a (tijdlijn), remember (4 dagen)": "roOproep (gelezen 20 december 2026): \"Uw werkgever moet u minstens 4 kalenderdagen van tevoren oproepen voor werk.\" \"Als uw werkgever u minder dan 4 dagen van tevoren oproept, bent u niet verplicht om te komen werken.\"",
                 "rules.r2, z4b, note, remember (3 uur)": "roOproep3 (gelezen 20 december 2026): \"moet u minimaal 3 uur loon uitbetaald krijgen\" \"Dus ook als u bijvoorbeeld als oproepkracht door uw werkgever voor 1 of 2 uur wordt opgeroepen.\" \"U moet wel aan voorwaarden voldoen.\" (geen vaste afspraak over het aantal uren, zoals bij een nulurencontract)",
                 "rules.r3, z4c, remember (korting)": "bdBijbaan (gelezen 20 december 2026): \"Werk je tegelijkertijd bij meer dan 1 werkgever?\" \"Vraag dan bij 1 werkgever de loonheffingskorting aan.\" \"Als je bij iedere werkgever loonheffingskorting aanvraagt, krijg je te veel korting op je belasting.\" \"Je moet dan waarschijnlijk achteraf belasting aan ons betalen.\"",
-                "recall": "ro1617u (gelezen 20 december 2026): \"Je mag niet 's nachts werken, oproepdiensten doen of overwerken.\" \"De tijd die je op school bent telt ook mee als arbeidstijd.\" Tabel \"Maximum arbeidstijd per\": dienst 9 uur. atw53 (gelezen 20 december 2026): artikel 5:3 lid 1: \"De werkgever organiseert de arbeid zodanig, dat de jeugdige werknemer een onafgebroken rusttijd heeft van ten minste 12 uren\" en die rusttijd valt tussen 23.00 en 6.00 uur (jeugdige werknemer: 16 of 17 jaar, artikel 1:1)."
+                "recall": "ro1617u (gelezen 20 december 2026): \"Je mag niet 's nachts werken, oproepdiensten doen of overwerken.\" \"De tijd die je op school bent telt ook mee als arbeidstijd.\" Tabel \"Maximum arbeidstijd per\": dienst 9 uur. atw53 (gelezen 20 december 2026): artikel 5:3 lid 1: \"De werkgever organiseert de arbeid zodanig, dat de jeugdige werknemer een onafgebroken rusttijd heeft van ten minste 12 uren\" en die rusttijd valt tussen 23.00 en 6.00 uur (jeugdige werknemer: 16 of 17 jaar, artikel 1:1).",
+                "z4a (tel 4 dagen terug)": "Geen nieuw feit: \"minstens 4 kalenderdagen van tevoren\" (roOproep) teruggeteld vanaf de dag van werken, zoals in het voorbeeld van versie 1.2 (bericht maandag, werken vrijdag)."
             }
         }
     ],
@@ -1240,7 +1281,7 @@
             "rows": [
                 [
                     "1",
-                    "Wie krijgt loon",
+                    "Wie krijgt loon (vegen)",
                     "Minimumloon: Sara, Ayoub. Niet verplicht: Milan, Lisa."
                 ],
                 [
@@ -1260,8 +1301,8 @@
                 ],
                 [
                     "2",
-                    "Minimumloon voor Sara",
-                    "€ 9,56 (18 jaar, 2027)"
+                    "Minimumloon voor Sara (rij in de tabel)",
+                    "18 jaar: € 9,56 (2027)"
                 ],
                 [
                     "2",
@@ -1300,8 +1341,8 @@
                 ],
                 [
                     "4",
-                    "Op tijd of te laat",
-                    "Op tijd: ma 1 voor vr 5, di 2 voor ma 8. Te laat: do 4 voor za 6, wo 3 voor za 6."
+                    "Uiterlijk oproepen (tijdlijn)",
+                    "Za 6: di 2. Zo 7: wo 3. Ma 8: do 4."
                 ],
                 [
                     "4",
@@ -1331,7 +1372,7 @@
             ],
             "after": ""
         },
-        "goal": "1. De student kan zeggen wie loon krijgt: met een arbeidsovereenkomst (zoals in de bbl) minstens het minimumloon; een stage zonder arbeidsovereenkomst hoeft geen loon. Kosten voor de stage betaalt het bedrijf. 2. De student kan het minimumloon voor de eigen leeftijd opzoeken, ook in de bbl, en op een loonstrook de rij vinden die niet klopt. Wat je doet bij te weinig loon, oefent de bonuspuzzel. 3. De student kan een rooster nakijken op de regels voor 16 en 17 jaar: niet 's nachts, hooguit 9 uur per dienst, schooltijd telt mee. 4. De student kan bij een oproepcontract zeggen wanneer een oproep te laat is en hoeveel uur loon je minstens krijgt. Loonheffingskorting bij één werkgever oefent de bonuspuzzel.",
+        "goal": "1. De student kan zeggen wie loon krijgt: met een arbeidsovereenkomst (zoals in de bbl) minstens het minimumloon; een stage zonder arbeidsovereenkomst hoeft geen loon. Kosten voor de stage betaalt het bedrijf. 2. De student kan het minimumloon voor de eigen leeftijd opzoeken, ook in de bbl, en op een loonstrook de rij vinden die niet klopt. Wat je doet bij te weinig loon, oefent de bonuspuzzel. 3. De student kan een rooster nakijken op de regels voor 16 en 17 jaar: niet 's nachts, hooguit 9 uur per dienst, schooltijd telt mee. 4. De student kan bij een oproepcontract uitrekenen tot wanneer een oproep op tijd is en hoeveel uur loon je minstens krijgt. Loonheffingskorting bij één werkgever oefent de bonuspuzzel.",
         "plan": [
             {
                 "from": 0,
@@ -1355,12 +1396,12 @@
                 "from": 6,
                 "to": 30,
                 "title": "Escape",
-                "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken met elk twee korte puzzels. Bij elke nieuwe vaardigheid staat een uitgewerkt voorbeeld. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de kast. Op het bord staat per zaak een richttijd. Een tweetal dat ver voorligt, krijgt vanzelf een bonuspuzzel. Kast open? Eerst de eindcheck, daarna de eindbaas. De starttijd staat vast bij de open kast, dus de eindcheck mag rustig."
+                "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken met elk twee korte puzzels. Bij elke nieuwe vaardigheid staat een uitgewerkt voorbeeld. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de kast. Op het bord en op het scherm van de studenten staat per zaak een richttijd. Een tweetal dat ver voorligt, krijgt vanzelf een bonuspuzzel. Kast open? Eerst de eindcheck, daarna de eindbaas. De starttijd staat vast bij de open kast, dus de eindcheck mag rustig."
             },
             {
                 "at": 30,
                 "title": "Stop",
-                "text": "Staat de klastimer op 00:00? Dan gaat elk tweetal via We stoppen naar de eindcheck, ook wie nog niet klaar is. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor."
+                "text": "Op het scherm van de studenten loopt dezelfde klok. Op 00:00 stopt de escape vanzelf met het scherm Tijd!; elk tweetal gaat dan naar de eindcheck. Wie later begon, stopt met We stoppen. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor."
             },
             {
                 "from": 30,
@@ -1393,7 +1434,7 @@
             "één papiertje \"Mijn werkcheck\" per student, vooraf geprint",
             "de spelleiderskaart (één A4)"
         ],
-        "tip": "Elke zaak heeft twee korte puzzels. Bij elke nieuwe vaardigheid staat een uitgewerkt voorbeeld, en naast de puzzel staat alleen de regel die je nodig hebt. Na een fout ziet het tweetal hoeveel er goed was en een tip, en leest het eerst 10 seconden. Na twee fouten ziet het het goede antwoord. In één keer goed: een ster. Zeg: overleg eerst, dan pas tikken. Na de eindcheck de eindbaas, met een nepmail van een verzonnen loonbureau. Er wordt niets van verstuurd.",
+        "tip": "Elke zaak heeft twee korte puzzels: kaarten vegen, een rij aantikken, een getal of kaarten op een tijdlijn leggen. Zaak 2 tot 4 beginnen met Weet je nog?, ook voor wie achterloopt (dan een korte versie: klopt of klopt niet). Bij elke nieuwe vaardigheid staat een uitgewerkt voorbeeld, en naast de puzzel staat alleen de regel die je nodig hebt. Na een fout ziet het tweetal hoeveel er goed was en een tip, en leest het eerst 10 seconden. Na twee fouten ziet het het goede antwoord. In één keer goed: een ster. Zeg: overleg eerst, dan pas tikken. Na de eindcheck de eindbaas, met een nepmail van een verzonnen loonbureau. Er wordt niets van verstuurd.",
         "care": [
             "Vraag niemand naar loon of werkuren. Het papiertje is van de student: niet inleveren.",
             "Niet iedereen heeft een bijbaan of een stage. Dat is geen probleem: de les gaat over Milan, Sara en Thijs.",
@@ -1650,7 +1691,7 @@
         {
             "v": "1.2",
             "date": "2026-12-20",
-            "text": "Het spreekuur van de stagecoach (concept-afwijking 10), op de motor van Route 18 v1.2: een proloog, vier zaken met twee korte puzzels en een bonuspuzzel, een briefje met een cijfer per zaak en een kast. Gemaakt voor mbo 2-3 en vmbo 3-4: taal B1 of lager, één regel per puzzel, een uitgewerkt voorbeeld bij elke nieuwe vaardigheid, tekeningen bij de vakken, Weet je nog? aan het begin van zaak 2, 3 en 4. Na de eindcheck de eindbaas Het spreekuur, met een nepmail van een verzonnen loonbureau. Vier stellingen bij de nabespreking en een papiertje met een datum. Klastimer 24 minuten (was 22). Start- en eindcheck en slotcode 5423 zijn niet veranderd."
+            "text": "Het spreekuur van de stagecoach (concept-afwijking 10), op de motor van Route 18 v1.2: een proloog, vier zaken met twee korte puzzels en een bonuspuzzel, een briefje met een cijfer per zaak en een kast. Gemaakt voor mbo 2-3 en vmbo 3-4: taal B1 of lager, één regel per puzzel, een uitgewerkt voorbeeld bij elke nieuwe vaardigheid, tekeningen bij de vakken, Weet je nog? aan het begin van zaak 2, 3 en 4. Na de eindcheck de eindbaas Het spreekuur, met een nepmail van een verzonnen loonbureau. Vier stellingen bij de nabespreking en een papiertje met een datum. Klastimer 24 minuten (was 22). Start- en eindcheck en slotcode 5423 zijn niet veranderd. Na de review van 20 december 2026: Weet je nog? voor elk tweetal (een korte versie voor wie achterloopt), met geschudde opties; kaarten vegen en een tijdlijn in twee puzzels; de tabel met het minimumloon is nu de puzzel zelf; de klastijd op het scherm en Tijd! op 00:00; een eigen stap op het eindscherm (blijft op het apparaat); een eindbaas met uitleg na een fout, een feest bij winst en rang Starter."
         }
     ],
     "accuracy": {
@@ -1712,7 +1753,8 @@
         "v12RecallSub": "Eén vraag over de vorige zaak. Zonder te kijken. Fout kost niets.",
         "v12Roles1": "Links leest voor. Rechts tikt, als jullie het eens zijn.",
         "accRead": "Lees eerst de regel en het voorbeeld.",
-        "v12SortNeed": "Kies eerst bij elke regel een vak."
+        "v12SortNeed": "Kies eerst bij elke regel een vak.",
+        "bxRuleCap": "Goed: {0} seconden erbij en punten, tot de witte streep op de klok. Die streep zakt {1} seconden per student. Meer goed op rij? Meer punten per vraag."
     },
     "kast": {
         "order": [
@@ -1751,7 +1793,7 @@
         "paper": "Leg de vier briefjes in de volgorde van de planner van meneer Bakker. Elk briefje heeft dezelfde tekening als een stap op de planner."
     },
     "boss": {
-        "_note": "Eindbaas (concept-afwijking 10), dezelfde motor en regels als Route 18 v1.2 (afwijking 4, A13): na de eindcheck, alleen met de kast open, er wordt niets van verstuurd. Afgesteld voor mbo 2 en 3: starttijd 75 s plus 5 per ster (hoogstens 120), en de eerste 3 vragen zijn inspeelvragen (softStart 3: fout kost dan geen tijd), zodat ook een traag tweetal een paar vragen goed kan hebben; de nepmail heeft 75 seconden. Feiten in de vragen komen uit de zaken, met dezelfde bronnen. Geen vraag stelt een checkvraag opnieuw (geen stage bij een garage of kapsalon, geen bbl-loon bij 19 of 20, geen nachtdienst van een 16- of 17-jarige als vraag, geen oproep die te laat komt).",
+        "_note": "Eindbaas (concept-afwijking 10), dezelfde motor en regels als Route 18 v1.2 (afwijking 4, A13): na de eindcheck, alleen met de kast open, er wordt niets van verstuurd. Afgesteld voor mbo 2 en 3: starttijd 75 s plus 5 per ster (hoogstens 120), en de eerste 3 vragen zijn inspeelvragen (softStart 3: fout kost dan geen tijd), zodat ook een traag tweetal een paar vragen goed kan hebben; de nepmail heeft 75 seconden. Feiten in de vragen komen uit de zaken, met dezelfde bronnen. Geen vraag stelt een checkvraag opnieuw (geen stage bij een garage of kapsalon, geen bbl-loon bij 19 of 20, geen nachtdienst van een 16- of 17-jarige als vraag, geen oproep die te laat komt). Review 20 december 2026: rang Starter in plaats van Stagiair (veel studenten zijn stagiair); waar of niet waar als veegkaart; de klok kan per student 5 seconden minder vasthouden (capDropSec); de nepmail start alleen als de nabespreking ervan nog binnen de tijd past.",
         "kicker": "Eindbaas",
         "title": "Het spreekuur",
         "story": "Meneer Bakker is terug. Voor zijn deur staat een rij studenten met snelle vragen. Help er zo veel mogelijk voor de tijd op is.",
@@ -1774,7 +1816,7 @@
         "ranks": [
             [
                 0,
-                "Stagiair"
+                "Starter"
             ],
             [
                 40,
@@ -2239,17 +2281,18 @@
                 "mooi": "fhEmail (gelezen 19 december 2026): \"Is dit aanbod te mooi om waar te zijn?\" \"Bedenk dan dat het ook oplichting kan zijn.\"",
                 "haast": "fhEmail (gelezen 19 december 2026): \"Is de toon van de e-mail dwingend en moet u heel snel reageren?\" \"Dan kan dit betekenen dat het een valse e-mail is.\"",
                 "link": "fhEmail (gelezen 19 december 2026): \"Controleer waar een link in een e-mail naartoe gaat.\" \"Is dit een ander adres dan het adres dat bovenin beeld te zien is?\" \"Dan weet u zeker dat het een valse link is.\"",
-                "gegevens": "bdNep (gelezen 20 december 2026): \"Ook vragen wij u nooit per WhatsApp, sms, mail of telefoon om persoonlijke gegevens door te geven\"",
+                "gegevens": "bdNep (gelezen 20 december 2026): \"Ook vragen wij u nooit per WhatsApp, sms, mail of telefoon om persoonlijke gegevens door te geven\" roPhishing (gelezen 19 december 2026): \"Zoals een verdachte link in een e-mail naar een website waar u gegevens in moet vullen.\" \"Bijvoorbeeld uw DigiD of paspoortnummer.\"",
                 "taal": "fhEmail (gelezen 19 december 2026): \"Valt u iets op aan de gebruikte woorden, spelling of grammatica?\" \"Let dan extra goed op.\"",
-                "todo": "roPhishing (gelezen 20 december 2026): \"Klik nooit op links in een e-mail, sms of whatsappje of op een QR-code als u die niet vertrouwt.\" \"Waarschuw altijd de Fraudehelpdesk.\""
+                "todo": "roPhishing (gelezen 20 december 2026): \"Klik nooit op links in een e-mail, sms of whatsappje of op een QR-code als u die niet vertrouwt.\" \"Waarschuw altijd de Fraudehelpdesk.\"",
+                "from": "Review 20 december 2026: de afzender staat nu op het eigen domein van de site (loonplein.example), zodat een tik op de afzender terecht geen teken is. Geen feit: een naam en adres van een afzender bewijzen niets (zelfde tekst als Verzekerd v1.2)."
             },
             "parts": [
                 [
                     "from",
                     "Van",
-                    "Loonplein <info@loonplein-uitbetaling.example>",
+                    "Loonplein <info@loonplein.example>",
                     false,
-                    "Geen bewijs: een afzender kan iedereen typen.",
+                    "Geen bewijs: de naam van een afzender kan iedereen typen. Kijk naar de rest van de mail.",
                     []
                 ],
                 [
@@ -2293,7 +2336,7 @@
                     "knop",
                     "Geld ophalen op www.loonplein.example (de link gaat naar loonplein-geld.example)",
                     true,
-                    "De link gaat naar een ander adres dan er staat.",
+                    "Rare link: de link gaat naar een ander adres dan er staat.",
                     [
                         "fhEmail"
                     ]
@@ -2303,9 +2346,10 @@
                     "",
                     "Vul daar je DigiD en je pincode in.",
                     true,
-                    "Ze vragen je DigiD en pincode.",
+                    "Je gegevens: ze vragen je DigiD en je pincode.",
                     [
-                        "bdNep"
+                        "bdNep",
+                        "roPhishing"
                     ]
                 ],
                 [
@@ -2332,7 +2376,10 @@
                 "roPhishing",
                 "fhEmail"
             ]
-        }
+        },
+        "swipe": true,
+        "capDropSec": 5,
+        "won": "De rij is weg. Meneer Bakker kan eindelijk naar huis. Dankzij jullie!"
     },
     "_bron": {
         "_uitleg": "Bron per nieuwe zin buiten de zaken, gelezen 20 december 2026. De checks (vorm A en B), de bronnen van v1.1, plan en de lead komen ongewijzigd uit v1.1.",
@@ -2340,5 +2387,55 @@
         "debrief (antwoorden bij de stellingen)": "1: roMinStage (gelezen 20 december 2026): \"Als u stage loopt, heeft u geen recht op het wettelijk minimumloon.\" \"Tijdens uw stage is de werkgever wettelijk niet verplicht om u een stagevergoeding te geven.\" \"Dan is er sprake van een arbeidsovereenkomst en heeft u ten minste recht op het wettelijk minimumloon.\" 2: roBblIdx (gelezen 20 december 2026): \"Vanaf 1 januari 2027 ontvangen alle bbl-studenten\" (vervolg: met een arbeidsovereenkomst het minimumloon dat bij hun leeftijd hoort). 3: bdBijbaan (gelezen 20 december 2026): \"Werk je tegelijkertijd bij meer dan 1 werkgever?\" \"Vraag dan bij 1 werkgever de loonheffingskorting aan.\" \"Als je bij iedere werkgever loonheffingskorting aanvraagt, krijg je te veel korting op je belasting.\" \"Je moet dan waarschijnlijk achteraf belasting aan ons betalen.\" 4: roOproep3 (gelezen 20 december 2026): \"moet u minimaal 3 uur loon uitbetaald krijgen\" \"Dus ook als u bijvoorbeeld als oproepkracht door uw werkgever voor 1 of 2 uur wordt opgeroepen.\" \"U moet wel aan voorwaarden voldoen.\" (geen vaste afspraak over het aantal uren, zoals bij een nulurencontract)",
         "fast": "roWml2027 (gelezen 20 december 2026): \"Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027)\": 21 jaar en ouder € 15,29; 20 jaar € 13,38; 19 jaar € 11,47; 18 jaar € 9,56; 17 jaar € 7,65; 16 jaar € 6,12; 15 jaar € 4,59.",
         "slip": "Geen nieuwe feiten."
+    },
+    "recallAll": true,
+    "classClock": true,
+    "own": {
+        "title": "Jouw minimumloon",
+        "lead": "Pas de tabel van zaak 2 toe op jezelf.",
+        "q": "Hoe oud ben jij?",
+        "options": [
+            {
+                "id": "15",
+                "label": "15 jaar",
+                "x": "€ 4,59",
+                "note": "Je bent nog geen 18: je werkt niet tussen 23:00 en 06:00, en hooguit 9 uur per dienst."
+            },
+            {
+                "id": "16",
+                "label": "16 jaar",
+                "x": "€ 6,12",
+                "note": "Je bent nog geen 18: je werkt niet tussen 23:00 en 06:00, en hooguit 9 uur per dienst."
+            },
+            {
+                "id": "17",
+                "label": "17 jaar",
+                "x": "€ 7,65",
+                "note": "Je bent nog geen 18: je werkt niet tussen 23:00 en 06:00, en hooguit 9 uur per dienst."
+            },
+            {
+                "id": "18",
+                "label": "18 jaar",
+                "x": "€ 9,56"
+            },
+            {
+                "id": "19",
+                "label": "19 jaar",
+                "x": "€ 11,47"
+            },
+            {
+                "id": "20",
+                "label": "20 jaar",
+                "x": "€ 13,38"
+            },
+            {
+                "id": "21",
+                "label": "21 jaar of ouder",
+                "x": "€ 15,29"
+            }
+        ],
+        "out": "Met een arbeidsovereenkomst krijg jij in 2027 minstens {x} bruto per uur. Staat er minder op je loonstrook? Praat eerst met je werkgever.",
+        "plan": "Mijn minimumloon in 2027: {x} bruto per uur. Ik leg mijn loonstrook ernaast.",
+        "_bron": "roWml2027 (gelezen 20 december 2026): \"Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027)\": 21 jaar en ouder € 15,29; 20 jaar € 13,38; 19 jaar € 11,47; 18 jaar € 9,56; 17 jaar € 7,65; 16 jaar € 6,12; 15 jaar € 4,59. roOnder (gelezen 20 december 2026): \"Spreek eerst uw werkgever hierop aan.\" ro1617u (gelezen 20 december 2026): \"Je mag niet 's nachts werken, oproepdiensten doen of overwerken.\" Tabel \"Maximum arbeidstijd per\": dienst 9 uur. Geen nieuw feit; de keuze blijft in het geheugen van de pagina en wordt niet verstuurd."
     }
 }
