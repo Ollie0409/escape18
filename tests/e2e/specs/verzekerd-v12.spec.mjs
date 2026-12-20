@@ -86,9 +86,18 @@ test('v1.2 keeps the start and end check byte for byte, lock code 2348, the slug
 });
 
 test('Route 18 keeps every byte: the zaken engine, its pages and its data are those of main; Verzekerd reuses the engine without a copy', async ({ page }) => {
-  for (const f of ['route-18/index.html', 'route-18-v11/index.html', 'tools/lesfabriek/src/engine/route-18.html.tpl', 'tools/lesfabriek/src/engine/route-18-v11.html.tpl', 'tools/lesfabriek/src/lesdata/route-18.json', 'tools/e18_analyse.py']) {
+  // Concept-afwijking 11 (20 Dec 2026) changes the eindbaas of Route 18 (lesson data `boss` and `changes`, and the template), so here: the reserve
+  // address, the analysis and the event whitelist byte for byte; of the lesson data everything but `boss` and `changes`.
+  for (const f of ['route-18-v11/index.html', 'tools/lesfabriek/src/engine/route-18-v11.html.tpl', 'tools/e18_analyse.py']) {
     const m = git(MAIN, f); if (!m) { test.info().annotations.push({ type: 'note', description: 'no git history: ' + f }); continue; }
     expect(fs.readFileSync(path.join(REPO, f), 'utf8') === m, f + ' equals main').toBe(true);
+  }
+  const mj = git(MAIN, 'tools/lesfabriek/src/lesdata/route-18.json'), mt = git(MAIN, 'tools/lesfabriek/src/engine/route-18.html.tpl');
+  if (mj && mt) {
+    const a = JSON.parse(mj), b = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'route-18.json'), 'utf8'));
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (k !== 'boss' && k !== 'changes') expect(JSON.stringify(b[k]), 'route-18.json ' + k).toBe(JSON.stringify(a[k]));
+    const types = s => s.slice(s.indexOf('  const TYPES = {'), s.indexOf('  function clean('));
+    expect(types(fs.readFileSync(path.join(LF, 'src', 'engine', 'route-18.html.tpl'), 'utf8'))).toBe(types(mt));
   }
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
   expect(man.verzekerd.engine).toBe('route-18.html.tpl');
@@ -96,7 +105,7 @@ test('Route 18 keeps every byte: the zaken engine, its pages and its data are th
   expect(fs.readdirSync(path.join(LF, 'src', 'engine')).filter(f => /verzekerd/.test(f))).toEqual([]); // no copy of the engine
   await page.goto(SITE() + 'verzekerd/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^verzekerd-v1\.2-20261219-[0-9a-f]{7}$/);
+  expect(v).toMatch(/^verzekerd-v1\.2-(20261219|20261220)-[0-9a-f]{7}$/); // 20261220: the eindbaas view of concept-afwijking 11
   expect(man.verzekerd.build).toBe(v);
   expect(PAGE()).toMatch(/window\.E18_LESSON=\{.*\};\n/); // one line, as tools/e18_analyse.py reads it
 });

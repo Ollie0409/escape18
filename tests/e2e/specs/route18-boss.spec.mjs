@@ -469,6 +469,7 @@ test.describe('axe on the boss screens', () => {
 });
 
 test('360 px wide and 200 % zoom: no sideways scroll on any boss screen; buttons at least 44 px high', async ({ page, context }) => {
+  test.setTimeout(300000); // two pairs; the time line and the slider take more clicks (concept-afwijking 11)
   let t = null;
   for (const vp of [{ width: 360, height: 740 }, { width: 683, height: 384 }]) {
     const B = await toBoss(page, context, { vp, t }), p = B.p, L = B.L; t = B.t;
