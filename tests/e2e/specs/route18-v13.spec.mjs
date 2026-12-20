@@ -328,11 +328,15 @@ test('slow Chromebook (CPU 4x slower): a tap to the new screen under 100 ms for 
   ms.push(await timed('[data-act="sort-ok"]')); ms.push(await timed('[data-act="next-q"]'));
   if (await p.locator('[data-v13tab]').count() > 1) ms.push(await timed('[data-v13tab]:not([aria-selected="true"])'));
   test.info().annotations.push({ type: 'tap to render, ms (CPU 4x)', description: ms.map(x => Math.round(x)).join(', ') });
+  console.log('tap to render, ms (CPU 4x):', ms.map(x => Math.round(x)).join(', '));
   expect(Math.max(...ms)).toBeLessThan(100);
   const zlib = await import('node:zlib'), gz = x => zlib.gzipSync(Buffer.from(x, 'utf8')).length;
+  // only the v1.3 block (the template also carries the eindbaas forms of concept-afwijking 11, merged in; those are not v1.3)
+  const cut = (n, a, z) => n.slice(0, n.indexOf(a)) + n.slice(n.indexOf(z) + z.length), now = tpl('route-18.html.tpl');
   const js = n => n.slice(n.indexOf('<script>window.E18_BUILD'), n.lastIndexOf('</script>')), css = n => n.slice(n.indexOf('<style>'), n.indexOf('</style>'));
-  const now = tpl('route-18.html.tpl'), old = tpl('route-18-v12.html.tpl'), extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
-  test.info().annotations.push({ type: 'v1.3 extra gzip bytes against v1.2', description: `JS ${extraJs}, CSS ${extraCss}` });
+  const old = cut(cut(now, '  // ===== Route 18 v1.3 begin', '  // ===== Route 18 v1.3 end ====='), '/* ===== Route 18 v1.3 begin', '/* ===== Route 18 v1.3 end ===== */');
+  const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
+  test.info().annotations.push({ type: 'v1.3 block, gzip bytes', description: `JS ${extraJs}, CSS ${extraCss}` }); console.log('v1.3 block gzip', extraJs, extraCss);
   expect(extraJs).toBeLessThan(14 * 1024); expect(extraCss).toBeLessThan(4 * 1024);
 });
 

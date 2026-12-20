@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-kl8J8/98zeF2PvxxgTM0GJdIea2moUrJNN2yNzUUVlE=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-m2rsY6k5CXJ93dqZKdJZAgFRLz2q+FTC/+X3dlM37KY=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -955,8 +955,9 @@ html.v13 .v12-rows .v12-item{grid-template-columns:minmax(0,44%) minmax(0,1fr)}
 @media (min-width:1000px){.v13-win .wish-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.v13-win .tap.wish-tap{font-size:14.5px;padding:6px 10px}}
 .v13-win fieldset.wish{margin-top:6px}.esc-win.v13-win{gap:12px}.v13-win .card{gap:8px}.v13-win .esc-quick{padding-block:4px}
 /* the cards of case 2 on one row each from 861 px: the card left, the two choices right (less scrolling, review 20 Dec 2026) */
-@media (min-width:861px){html.v13 .v12-cards .v12-item{position:relative;min-height:60px;padding:6px 262px 6px 12px}
-html.v13 .v12-cards .v12-item legend{padding:6px 0}html.v13 .v12-cards .v12-item .opts{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:246px;flex-wrap:nowrap;gap:6px}html.v13 .v12-cards .v12-item .opt{flex:1 1 auto;min-height:44px;padding:6px 10px;white-space:nowrap}}
+@media (min-width:861px){html.v13 .esc-stage.v13-wide{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}html.v13 .esc-map{gap:6px}html.v13 .esc-map li{padding-top:6px;padding-bottom:6px}
+html.v13 .v12-cards .v12-item{position:relative;min-height:56px;padding:4px 262px 4px 12px}
+html.v13 .v12-cards .v12-item legend{padding:3px 0}html.v13 .v12-cards .v12-item .opts{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:246px;flex-wrap:nowrap;gap:6px}html.v13 .v12-cards .v12-item .opt{flex:1 1 auto;min-height:44px;padding:6px 10px;white-space:nowrap}}
 html.v13 .e18-ra{padding-top:4px}
 .v13-warn{background:var(--warn-soft);border-left-color:var(--warn)}
 .v13-goalgot.pop{animation:v13pop .5s .35s both}@keyframes v13pop{0%{transform:scale(.92);opacity:.4}60%{transform:scale(1.03);opacity:1}100%{transform:none}}
@@ -2507,7 +2508,11 @@ window.E18_LESSON=@@E18_LESSON@@;
 
   // ----- after every render: sticky Controleer, the board's sound switch -----
   function v13After(v) {
-    app.querySelectorAll('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"]').forEach(b => { const row = b.closest('.row'); if (row) row.classList.add('v13-stick'); });
+    app.querySelectorAll('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"]').forEach(b => { const row = b.closest('.row'); if (!row) return; row.classList.add('v13-stick');
+      // Hint next to Controleer: one row less to scroll past, and the hint stays in reach (the cost line stays under the answers)
+      const h = row.parentElement && row.parentElement.querySelector(':scope > .row > [data-act="hint"]'); if (h && h.parentElement !== row) { const old = h.parentElement; row.appendChild(h); if (!old.children.length) old.remove(); } });
+    // cards with long labels (case 2): the puzzle side gets more room than the document, so a label takes fewer lines
+    app.querySelectorAll('.esc-stage.esc-qv:not(.nodocs)').forEach(x => x.classList.toggle('v13-wide', !!x.querySelector('.v12-cards')));
     if (v === 'teacher') {
       const add = (id, href, label) => { const li = document.getElementById('qs-' + id), row = li && li.closest('li') && li.closest('li').querySelector('.row'); if (row && !row.querySelector('[data-v13qs]')) row.insertAdjacentHTML('afterbegin', `<a class="btn ghost small" href="${href}" target="_blank" rel="noopener" data-v13qs="${id}">${esc(label)}</a>`); };
       add('plan', '../pilotpakket/route-18-spelleiderskaart.pdf', t('v13QsCard')); add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));
