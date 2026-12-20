@@ -25,10 +25,10 @@ await page.click('[data-b="test"]'); await page.click('#bstart'); ok((await st()
 await run(1); await shot('intro-1'); await run(25); await run(14); await run(13); await shot('intro-doelen'); await run(25);
 ok((await st()).phase === 'login', 'intro gaat vanzelf naar inloggen');
 await key('Space'); await run(3); await shot('startcheck');
-// the start codes: the board and the lesson page give the same codes (3 class codes x 4 missions x 25 slots)
-const D = await page.evaluate(() => window.E18_BORD), seeds = ['KQ7MP', 'A2B3C', '48213'], board = await page.evaluate(seeds => seeds.flatMap(s => [1, 2, 3, 4].flatMap(m => Array.from({ length: 25 }, (x, k) => window.E18_BORD_CODE(s, m, k)))), seeds);
-const lp = await ctx.newPage(); await lp.goto(BASE + 'route-18-cycli/?speeltest=1'); const lesson = await lp.evaluate(seeds => seeds.flatMap(s => [1, 2, 3, 4].flatMap(m => Array.from({ length: 25 }, (x, k) => window.E18_CYCLI.code(m, k, s)))), seeds); await lp.close();
-ok(JSON.stringify(board) === JSON.stringify(lesson), 'startcodes van bord en lespagina gelijk'); ok(new Set(board.slice(0, 25)).size === 25, '25 verschillende codes in een missie');
+// the start codes: the board and the lesson page give the same codes (3 class codes x 4 missions x 22 slots)
+const D = await page.evaluate(() => window.E18_BORD), seeds = ['KQ7MP', 'A2B3C', '48213'], board = await page.evaluate(seeds => seeds.flatMap(s => [1, 2, 3, 4].flatMap(m => Array.from({ length: 22 }, (x, k) => window.E18_BORD_CODE(s, m, k)))), seeds);
+const lp = await ctx.newPage(); await lp.goto(BASE + 'route-18-cycli/?speeltest=1'); const lesson = await lp.evaluate(seeds => seeds.flatMap(s => [1, 2, 3, 4].flatMap(m => Array.from({ length: 22 }, (x, k) => window.E18_CYCLI.code(m, k, s)))), seeds); await lp.close();
+ok(JSON.stringify(board) === JSON.stringify(lesson), 'startcodes van bord en lespagina gelijk'); ok(new Set(board.slice(0, 22)).size === 22, '22 verschillende codes in een missie');
 // four briefings read aloud, each mission with its code
 for (let z = 1; z <= 4; z++) {
   await key('Space'); if (z === 1) { ok((await st()).phase === 'brief1', 'briefing 1'); }
@@ -36,8 +36,8 @@ for (let z = 1; z <= 4; z++) {
   await key('Space'); await run(1.1); if (z === 1) await shot('voorlezen-gok-aftellen'); await run(3); await key('Space'); if (z === 1) await shot('voorlezen-antwoord');
   await key('Space'); if (z === 1) await shot('voorlezen-dit-neem-je-mee'); await key('Space'); if (z === 1) await shot('voorlezen-missie'); await key('Space');
   ok((await st()).phase === 'mis' + z, `voorlezen: naar missie ${z}`); await run(2);
-  const c0 = await page.locator('#mcodev').textContent(); ok(+c0 === board[(z - 1) * 25], `missie ${z}: code van slot 0`);
-  await run(15); const c1 = await page.locator('#mcodev').textContent(); ok(+c1 === board[(z - 1) * 25 + 1] && c1 !== c0, `missie ${z}: na 15 s de code van slot 1`);
+  const c0 = await page.locator('#mcodev').textContent(); ok(+c0 === board[(z - 1) * 22], `missie ${z}: code van slot 0`);
+  await run(15); const c1 = await page.locator('#mcodev').textContent(); ok(+c1 === board[(z - 1) * 22 + 1] && c1 !== c0, `missie ${z}: na 15 s de code van slot 1`);
   if (z === 1) await shot('missie-1-klok-en-code'); if (z === 2) ok(!(await concept()), 'geen CONCEPT in een missie');
   await run(D.brief[z - 1].sec - 17 + 1);
   if (z < 4) { ok((await st()).phase === 'reveal' + (z + 1), `om 0:00: slot ${z} open`); if (z === 1) { await run(1.2); await shot('slot-1-open'); } }

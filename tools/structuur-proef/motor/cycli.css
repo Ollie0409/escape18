@@ -81,3 +81,8 @@
 @media (prefers-reduced-motion:reduce){.cy-lockbig svg .sh{transition:none}}
 @media print{.cy-top,.cy-dlg{display:none!important}}
 /* ===== Route 18 cycli end ===== */
+/* start code screen: the class code of this laptop, the skip question, the teacher's own class code (grade 74.5, MUSTs 1 to 3) */
+.cy-klas{margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}.cy-klas b{font:800 20px/1 var(--mono);letter-spacing:.12em}
+.cy-klasf{display:grid;gap:8px;margin:6px 0 10px;padding:12px;border:2px solid var(--ink);border-radius:12px}.cy-klasf .row{flex-wrap:wrap;align-items:center;gap:8px}.cy-klasf input{width:8em;min-height:48px;text-transform:uppercase;text-align:center;font:800 22px/1 var(--mono);letter-spacing:.14em}
+.cy-skip{display:grid;gap:10px;margin-top:6px;padding:14px;border:3px solid var(--sun);border-radius:14px;background:var(--panel)}.cy-skip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.cy-skipq{margin:0;font-size:22px}.cy-skip .row{flex-wrap:wrap;gap:10px}
+.cy-waitn b{font:800 1.2em/1 var(--mono)}.cy-tk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.cy-tk input{width:7em;text-transform:uppercase;text-align:center;font:700 18px/1 var(--mono);letter-spacing:.12em}

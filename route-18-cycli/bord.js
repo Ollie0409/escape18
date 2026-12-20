@@ -12,7 +12,7 @@
 (() => {
   const D = window.E18_BORD, Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const okKlas = x => /^[A-Z0-9]{5}$/.test(String(x || '').toUpperCase()) ? String(x).toUpperCase() : '';
+  const okKlas = x => /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{5}$/.test(String(x || '').toUpperCase()) ? String(x).toUpperCase() : '';
   let KLAS = okKlas(Q.get('klas'));
   const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const now = () => Date.now(), KEY = 'e18-bord-cycli-v1';
@@ -25,11 +25,13 @@
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ v: 2, s: Object.assign({}, S, { files: {} }) })); } catch (e) { /* private mode: memory only */ } };
   // The start code of a mission (MUST 1): from the class code, the mission number and the 15-second slot of the mission clock; the lesson page has
   // the same function (cyCode in tools/structuur-proef/motor/cycli.js) and finds the slot, so its clock runs with this one. Nothing is sent.
-  function cyCode(seed, n, slot) {
-    let h = 2166136261; for (const ch of `e18|${seed}|${n}`) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
-    const B = [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 49, 53, 59, 61, 67, 71, 73, 77, 79, 83, 89, 91, 97, 101, 103, 107, 109, 113, 119, 121];
-    return 100 + ((h % 900) + slot * B[(h >>> 12) % B.length]) % 900;
-  }
+  // Grade 74.5, MUST 3: the code words are the 90 numbers abc with a from 1 to 9 and (a + b + c) a multiple of 10, so two codes always differ in at
+  // least 2 digits (a one-digit typo is never another valid code). Every class code orders them by its own hash; mission n takes 22 slots.
+  const CY_CAP = 22, cyWordsMemo = {};
+  const cyHash = str => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  function cyWords(seed) { if (cyWordsMemo[seed]) return cyWordsMemo[seed]; const w = []; for (let a = 1; a <= 9; a++) for (let b = 0; b <= 9; b++) w.push(a * 100 + b * 10 + (10 - (a + b) % 10) % 10);
+    return (cyWordsMemo[seed] = w.map(x => [cyHash(`e18|${seed}|${x}`), x]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(x => x[1])); }
+  function cyCode(seed, n, slot) { const W = cyWords(seed), k = ((slot % CY_CAP) + CY_CAP) % CY_CAP; return W[((n - 1) * CY_CAP + k) % W.length]; }
   const SLOT = D.codeSlot || 15, codeNow = n => cyCode(KLAS, n, Math.floor(inPhase() / SLOT));
   const clock = () => !S.t0 ? 0 : Math.max(0, ((S.paused ? S.pausedAt : now()) - S.t0) / 1000), inPhase = () => Math.max(0, ((S.paused ? S.pausedAt : now()) - S.at) / 1000);
   const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -95,7 +97,7 @@
   function misHtml(n) {
     const b = B(n), left = b.sec - inPhase();
     return `<section class="b-scene b-mis${left <= 30 ? ' low' : ''}"><p class="b-kick">Missie ${n} van 4 · ${esc(b.title)}</p><div class="b-mrow"><p class="b-timer" id="mtimer">${mmss(left)}</p>
-      <p class="b-code" id="mcode"><small>startcode</small><b id="mcodev">${codeNow(n)}</b><small>${KLAS ? 'typ hem op je laptop' : 'zonder klascode: typ hem op je laptop'}</small></p></div>
+      <p class="b-code" id="mcode"><small>startcode</small><b id="mcodev">${codeNow(n)}</b><small>${KLAS ? 'typ hem op je laptop' : 'zet eerst de klascode bij Klaarzetten, anders werkt de startcode niet'}</small></p></div>
       <ol class="b-tiles small">${b.steps.map((x, i) => `<li><span>${i + 1}</span><b>${esc(x)}</b></li>`).join('')}<li><span>★</span><b>Turbo</b><small>klaar? bonus</small></li></ol>
       <p class="b-lead">Iets gemist? Tik op <b>Terugkijken</b>: dat kost de ster. Klaar met de Turbo? Help als coach. Om 0:00 krijgt iedereen het cijfer.</p></section>`;
   }

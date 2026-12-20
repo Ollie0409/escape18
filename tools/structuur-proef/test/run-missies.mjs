@@ -132,13 +132,18 @@ if (RUN('J')) { const { ctx, page, errs, C } = await open('J'); await toBrief(pa
   const bad = String(await page.evaluate(() => { const all = new Set(); for (let n = 1; n <= 4; n++) for (let k = 0; k <= 40; k++) all.add(window.E18_CYCLI.code(n, k)); for (let c = 100; c < 1000; c++) if (!all.has(c)) return c; }));
   for (let k = 0; k < 3; k++) { await page.locator('#cycode').fill(bad); await tap(page, '#cystart'); }
   out.wait = await page.locator('#cycodeerr').textContent(); out.disabled = await page.locator('#cycode').isDisabled(); ok(out.disabled && (await state(page)).view === 'brief', 'J: drie foute codes: 15 s wachten');
-  await C.adv(16, 'wachten'); await page.evaluate(() => { const b = document.querySelector('#cystart'); b.removeAttribute('disabled'); document.querySelector('#cycode').removeAttribute('disabled'); });
+  out.countdown = await page.locator('#cywaitn').textContent(); ok(/^(15|14)$/.test(out.countdown), `J: zichtbare aftelling (${out.countdown})`);
+  await C.adv(14.5, 'wachten'); ok(await page.locator('#cycode').isDisabled(), 'J: na 14,5 s nog dicht'); await C.adv(1, 'wachten');
+  ok(!(await page.locator('#cycode').isDisabled()) && !(await page.locator('#cystart').isDisabled()) && !(await page.locator('#cycodeerr').count()), 'J: na 15 s komt het veld vanzelf terug (zonder herladen)');
   const t0 = await page.evaluate(() => Date.now()); await startCode(page, 0, 4); const s1 = await state(page);
   out.left = Math.round((s1.cy.endAt - t0) / 1000); ok(s1.view === 'mis' && Math.abs(out.left - (L.cycli.missions[0].sec - 4 * 15 - 7.5)) <= 2, `J: code van slot 4 geeft de tijd van het bord (${out.left} s)`);
   out.clock = await page.locator('#cyclock').textContent();
   const q = await browser.newContext({ viewport: { width: 1366, height: 768 } }); await q.close();
   // a new pair (fresh context) that types the code of mission 3 at the first brief
   const o2 = await open('J2'); await toBrief(o2.page, o2.C, P0); const c3 = await o2.page.evaluate(() => window.E18_CYCLI.code(3, 1)); await o2.page.locator('#cycode').fill(String(c3)); await tap(o2.page, '#cystart');
+  out.skipQ = await o2.page.locator('#cyskipq').textContent(); ok(out.skipQ === 'Je slaat missie 1 en 2 over. Zeker?' && (await state(o2.page)).view === 'brief', 'J: een code van missie 3 vraagt eerst: ' + out.skipQ);
+  await tap(o2.page, '#cyskipno'); ok((await state(o2.page)).view === 'brief' && (await state(o2.page)).ri === 0 && await o2.page.locator('#cycode').count() === 1, 'J: Nee geeft het codeveld terug, nog missie 1');
+  await o2.page.locator('#cycode').fill(String(c3)); await tap(o2.page, '#cystart'); await tap(o2.page, '#cyskipyes');
   const s3 = await state(o2.page); out.skip = { ri: s3.ri, lock: s3.lock, digits: s3.digits, banner: await o2.page.locator('#cybanner').textContent() };
   ok(s3.view === 'mis' && s3.ri === 2 && s3.lock[0] === 'half' && s3.lock[1] === 'half' && s3.digits[0] === L.rooms[0].digit && s3.digits[1] === L.rooms[1].digit, 'J: code van missie 3 opent missie 3; 1 en 2 half, cijfers toch');
   await o2.C.adv(16, 'versturen'); out.roomEvents = events.filter(e => e.test === 'J2' && e.type === 'room').length; ok(out.roomEvents === 0, 'J: geen room-event voor overgeslagen missies');
@@ -189,10 +194,132 @@ if (RUN('S')) { const { ctx, page, errs, C } = await open('S', { viewport: { wid
     out.hits.push(`${id} ${at}: ${hit}`); ok(hit, `S: ${id} vrij (${at})`); }
   res.S = Object.assign(out, { errors: errs }); await ctx.close(); }
 console.log('S klaar', JSON.stringify(res.S || {}));
+
+// ===== Fixes of the grade of 74.5 (MUSTs 1 to 4), added 20 Dec 2026 =====
+// A context on the real clock (no fake timers): for the 15 s lockout and for the end-screen reload.
+async function openReal(name, q = '?klas=KQ7MP', opts = {}) {
+  const ctx = await browser.newContext(Object.assign({ viewport: { width: 1366, height: 768 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam' }, opts));
+  await ctx.route('**/*', async route => { const u = route.request().url();
+    if (u.endsWith('/config.js')) return route.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={endpoint:"https://script.google.com/macros/s/TEST-cycli/exec",contact:""};' });
+    if (u.startsWith('https://script.google.com/macros/s/TEST-cycli/')) { try { JSON.parse(route.request().postData() || '[]').forEach(e => events.push(Object.assign({ test: name }, e))); } catch (e) { /* no json */ } return route.fulfill({ contentType: 'application/json', body: '{"ok":true}', headers: { 'access-control-allow-origin': '*' } }); }
+    if (u.startsWith(BASE)) return route.continue(); foreign.add(u); return route.abort(); });
+  const page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await page.goto(URL0 + q); await page.evaluate(() => document.fonts.ready); return { ctx, page, errs };
+}
+async function realToBrief(page) { // start check on the real clock (the correct answers), then the brief screen with the start code field
+  await page.locator('form[data-form="start"] button[type="submit"]').click();
+  const Q = await page.evaluate(() => window.E18_LESSON.check), form = await page.locator('form[data-form="check"]').getAttribute('data-f');
+  for (const q of Q[form]) await page.locator(`input[name="c-${q.id}"][value="${q.correct}"]`).check();
+  await page.locator('form[data-form="check"] button[type="submit"]').click(); await page.waitForSelector('#cycode');
+}
+const wrongCodes = (page, n) => page.evaluate(n => { const bad = []; for (let c = 100; c < 1000 && bad.length < n; c++) if (!window.E18_CYCLI.find(c)) bad.push(c); return bad; }, n);
+
+// M (MUST 1): three wrong start codes lock the field for exactly 15 s, with a visible countdown; it comes back by itself, also after a reload. REAL clock.
+if (RUN('M')) { const out = {};
+  for (const reload of [false, true]) { const { ctx, page, errs } = await openReal('M' + (reload ? '2' : '1')); await realToBrief(page);
+    for (const c of await wrongCodes(page, 3)) { await page.locator('#cycode').fill(String(c)); await page.locator('#cystart').click(); }
+    const wait0 = await page.evaluate(() => ({ end: window.E18_CYCLI.state().cy.codeWait, now: Date.now() })); out['lock' + reload] = wait0.end - wait0.now;
+    ok(wait0.end - wait0.now > 14000 && wait0.end - wait0.now <= 15000, `M: de wacht is 15 s (${wait0.end - wait0.now} ms)`);
+    ok(await page.locator('#cycode').isDisabled() && await page.locator('#cystart').isDisabled(), 'M: veld en knop dicht na drie foute codes');
+    const n0 = Number(await page.locator('#cywaitn').textContent()); ok(n0 >= 14 && n0 <= 15, `M: aftelling zichtbaar (${n0})`);
+    await page.waitForTimeout(4200);
+    if (reload) { await page.reload(); await page.evaluate(() => document.fonts.ready); await tap(page, '#resumego'); await page.waitForSelector('#cycode');
+      const dis = await page.locator('#cycode').isDisabled(), n1 = Number(await page.locator('#cywaitn').textContent()); out.afterReload = { dis, n1 }; ok(dis && n1 >= 8 && n1 <= 12, `M: na herladen nog dicht met aftelling (${n1})`); }
+    else { const n1 = Number(await page.locator('#cywaitn').textContent()); ok(n1 >= 9 && n1 <= 12, `M: aftelling loopt (${n1})`); ok(await page.locator('#cycode').isDisabled(), 'M: na 4 s nog dicht'); }
+    let t = 0; while (await page.locator('#cycode').isDisabled() && t < 20000) { await page.waitForTimeout(50); t += 50; }
+    const free = await page.evaluate(() => ({ now: Date.now(), end: window.E18_CYCLI.state().cy.codeWait }));
+    ok(!(await page.locator('#cycode').isDisabled()) && !(await page.locator('#cystart').isDisabled()), 'M: het veld komt vanzelf terug');
+    const late = free.now - wait0.end; out['late' + reload] = late; ok(late >= 0 && late <= 700, `M: precies na 15 s terug (${late} ms na het einde)`);
+    ok(!(await page.locator('#cycodeerr').count()) && !(await page.locator('#cywait').count()), 'M: foutmelding en aftelling weg');
+    await page.locator('#cycode').fill(String(await page.evaluate(() => window.E18_CYCLI.code(1, 0)))); await page.locator('#cystart').click();
+    ok((await state(page)).view === 'mis', 'M: daarna opent de goede code de missie'); res['M' + reload] = { errors: errs }; await ctx.close(); }
+  res.M = Object.assign(out, { errors: [] }); }
+console.log('M klaar', JSON.stringify(res.M || {}));
+
+// N (MUST 2): class code. Empty or wrong format is refused on the start screen; the brief screen shows the class code and lets the pair change it without losing progress;
+// the teacher's fallback codes work for any valid class code.
+if (RUN('N')) { const out = {};
+  { const { ctx, page, errs, C } = await open('N1', {}, ''); await tap(page, 'form[data-form="start"] button[type="submit"]');
+    ok((await page.evaluate(() => document.body.dataset.view)) === 'pupil' && await page.locator('#klaserr').count() === 1 && await page.locator('#klas').count() === 1, 'N: een leeg klascodeveld wordt geweigerd'); out.empty = await page.locator('#klaserr').textContent();
+    for (const bad of ['AB', 'KQ7M!', 'KQ7M', 'KQ0MP']) { await page.locator('#klas').fill(bad); await tap(page, 'form[data-form="start"] button[type="submit"]'); ok(await page.locator('#klaserr').count() === 1 && await page.locator('#klas').count() === 1, `N: klascode ${bad} geweigerd`); }
+    await page.locator('#klas').fill('kq7mb'); await tap(page, 'form[data-form="start"] button[type="submit"]'); await playCheck(page, L, 4, P0, C, 'start');
+    ok(await page.locator('#cyklasv').textContent() === 'KQ7MB', 'N: het briefscherm toont de klascode van deze laptop'); out.shown = await page.locator('#cyklas').textContent();
+    const sess0 = await page.evaluate(() => JSON.parse(sessionStorage.getItem('e18-route-18-run')).d.run.session);
+    const board = await page.evaluate(() => window.E18_CYCLI.code(1, 0, 'KQ7MP')); await page.locator('#cycode').fill(String(board)); await tap(page, '#cystart');
+    ok((await state(page)).view === 'brief' && /werkt niet/.test(await page.locator('#cycodeerr').textContent()) && /klascode/i.test(await page.locator('#cycodeerr').textContent()), 'N: de startcode van een andere klascode werkt niet en de melding noemt de klascode'); out.err = await page.locator('#cycodeerr').textContent();
+    await tap(page, '#cyklasedit'); await page.locator('#cyklasin').fill('AB'); await page.locator('#cyklassave').click(); ok(await page.locator('#cyklaserr').count() === 1 && (await page.evaluate(() => window.E18_CYCLI.seed())) === 'KQ7MB', 'N: een verkeerde klascode wordt niet bewaard');
+    await page.locator('#cyklasin').fill('kq7mp'); await page.locator('#cyklassave').click();
+    ok(await page.locator('#cyklasv').textContent() === 'KQ7MP' && (await state(page)).view === 'brief', 'N: klascode aangepast naar KQ7MP');
+    const sess1 = await page.evaluate(() => JSON.parse(sessionStorage.getItem('e18-route-18-run')).d.run.session); ok(sess0 === sess1, 'N: dezelfde sessie, voortgang blijft');
+    await page.locator('#cycode').fill(String(board)); await tap(page, '#cystart'); ok((await state(page)).view === 'mis' && (await state(page)).ri === 0, 'N: na het aanpassen opent de startcode van het bord missie 1'); res.N1 = { errors: errs }; await ctx.close(); }
+  { const { ctx, page, errs, C } = await open('N2', {}, '?klas=KQ7MB&missie=600'); await toBrief(page, C, P0); const sess0 = await page.evaluate(() => JSON.parse(sessionStorage.getItem('e18-route-18-run')).d.run.session);
+    await playMission(page, 0, P0, C); await tap(page, '#cynext'); const s0 = await state(page); ok(s0.lock[0] === 'open' && s0.digits[0] === '4' && s0.ri === 1, 'N: missie 1 klaar, nu op het briefscherm van missie 2');
+    await tap(page, '#cyklasedit'); await page.locator('#cyklasin').fill('KQ7MP'); await page.locator('#cyklassave').click(); const s1 = await state(page);
+    ok(s1.lock[0] === 'open' && s1.digits[0] === '4' && s1.ri === 1 && s1.view === 'brief' && s1.done === s0.done, 'N: klascode aanpassen na missie 1 verliest geen slot, cijfer of ster');
+    ok(sess0 === await page.evaluate(() => JSON.parse(sessionStorage.getItem('e18-route-18-run')).d.run.session), 'N: zelfde sessie');
+    await playMission(page, 1, P0, C); await page.evaluate(() => window.E18Log && window.E18Log.flush()); await page.waitForTimeout(600);
+    const last = events.filter(e => e.test === 'N2' && e.type === 'answer').slice(-1)[0]; ok(!!last, 'N: er is een answer-event na het aanpassen');
+    out.classes = [...new Set(events.filter(e => e.test === 'N2').map(e => e.class))]; ok(last && last.class === 'KQ7MP', 'N: events na het aanpassen gaan onder de nieuwe klascode (' + out.classes.join(',') + ')');
+    await page.reload(); await page.evaluate(() => document.fonts.ready); res.N2 = { errors: errs }; await ctx.close(); }
+  { const { ctx, page, errs } = await open('N3', {}, ''); await page.goto(URL0 + '#docent'); await page.reload(); await page.evaluate(() => document.fonts.ready);
+    await tap(page, '[data-act="t-share"][data-v="nee"]'); await tap(page, '[data-act="t-start"]'); await page.waitForSelector('#cycodes');
+    const klas = (await page.locator('#tcode').textContent()).trim(), want = n => page.evaluate(([n, k]) => window.E18_CYCLI ? window.E18_CYCLI.code(n, 0, k) : null, [n, klas]);
+    const txt = await page.locator('#cycodes').textContent(); const codes = await page.evaluate(k => [1, 2, 3, 4].map(n => window.E18_CYCLI.code(n, 0, k)), klas); out.teacher = { klas, txt };
+    ok(codes.every((c, i) => txt.includes(`missie ${i + 1}: ${c}`)) && txt.includes(klas), 'N: de docent ziet de vier codes van de eigen klascode');
+    for (const k of ['KQ7MB', 'abcde', '23456']) { await page.locator('#cytklas').fill(k); await page.locator('#cytkgo').click(); const kk = k.toUpperCase(), cc = await page.evaluate(k => [1, 2, 3, 4].map(n => window.E18_CYCLI.code(n, 0, k)), kk), tx = await page.locator('#cycodes').textContent();
+      ok(cc.every((c, i) => tx.includes(`missie ${i + 1}: ${c}`)) && tx.includes(kk), `N: de docent ziet de codes voor klascode ${kk}`); }
+    await page.locator('#cytklas').fill('AB1'); await page.locator('#cytkgo').click(); ok(await page.locator('#cytklaserr').count() === 1, 'N: een ongeldige klascode bij de docent geeft een melding');
+    res.N3 = Object.assign(out, { errors: errs }); await ctx.close(); }
+  res.N = out; }
+console.log('N klaar', JSON.stringify(res.N || {}));
+
+// O (MUST 3): no one-digit typo of a start code is another valid code (all typos, 5 class codes); a code of a later mission always asks first
+if (RUN('O')) { const out = {}; const { ctx, page, errs, C } = await open('O', {}, '?klas=KQ7MP'); await toBrief(page, C, P0);
+  out.matrix = await page.evaluate(() => { const R = {};
+    for (const seed of ['KQ7MP', 'KQ7MB', 'ABCDE', '23456', 'ZZZZ9']) { const all = []; for (let m = 1; m <= 4; m++) for (let k = 0; k < 22; k++) all.push(window.E18_CYCLI.code(m, k, seed)); const set = new Set(all); let typos = 0, hit = 0, asFound = 0, range = all.every(c => c >= 100 && c <= 999);
+      for (const c of set) { const d = String(c); for (let pos = 0; pos < 3; pos++) for (let x = 0; x <= 9; x++) { if (String(x) === d[pos]) continue; const t = Number(d.slice(0, pos) + x + d.slice(pos + 1)); typos++; if (set.has(t)) hit++; } }
+      R[seed] = { codes: all.length, distinct: set.size, typos, collisions: hit, range }; }
+    let find = 0, n = 0; const seed = window.E18_CYCLI.seed(); const mine = new Set(); for (let m = 1; m <= 4; m++) for (let k = 0; k < 22; k++) mine.add(window.E18_CYCLI.code(m, k));
+    for (const c of mine) { const d = String(c); for (let pos = 0; pos < 3; pos++) for (let x = 0; x <= 9; x++) { if (String(x) === d[pos]) continue; n++; if (window.E18_CYCLI.find(Number(d.slice(0, pos) + x + d.slice(pos + 1)))) find++; } }
+    R.find = { seed, typos: n, accepted: find }; return R; });
+  for (const [k, v] of Object.entries(out.matrix)) { if (k === 'find') ok(v.accepted === 0 && v.typos > 2000, `O: find() weigert alle ${v.typos} typefouten (${v.accepted} geaccepteerd)`); else ok(v.distinct === 88 && v.codes === 88 && v.collisions === 0 && v.range, `O: klascode ${k}: 88 verschillende codes, ${v.typos} typefouten, ${v.collisions} botsingen`); }
+  // the typos of the true code on the screen: never a skip, never a start
+  const c0 = String(await page.evaluate(() => window.E18_CYCLI.code(1, 0))), typos = []; for (let pos = 0; pos < 3; pos++) for (let x = 0; x <= 9; x++) if (String(x) !== c0[pos]) typos.push(c0.slice(0, pos) + x + c0.slice(pos + 1));
+  let bad = 0; for (const t of typos) { const r = await page.evaluate(t => { const c = window.E18_CYCLI.find(Number(t)); return c; }, t); if (r) bad++; } ok(bad === 0, `O: ${typos.length} typefouten van de code van missie 1 slot 0: ${bad} geaccepteerd`); out.typosOfTrue = typos.length;
+  for (const t of typos.slice(0, 2)) { await page.locator('#cycode').fill(t); await tap(page, '#cystart'); ok((await state(page)).view === 'brief' && await page.locator('#cyskip').count() === 0 && /werkt niet/.test(await page.locator('#cycodeerr').textContent()), `O: typefout ${t} start niets en slaat niets over`); await page.locator('#cycode').fill(''); }
+  // a code of mission 2, 3 or 4 at mission 1 asks, with the right words; Nee goes back, Ja goes ahead
+  const want = { 2: 'Je slaat missie 1 over. Zeker?', 3: 'Je slaat missie 1 en 2 over. Zeker?', 4: 'Je slaat missie 1, 2 en 3 over. Zeker?' }; out.q = {};
+  for (const m of [2, 3, 4]) { const { ctx: c2, page: p2, C: C2 } = await open('O' + m, {}, '?klas=KQ7MP'); await toBrief(p2, C2, P0);
+    await p2.locator('#cycode').fill(String(await p2.evaluate(m => window.E18_CYCLI.code(m, 3), m))); await tap(p2, '#cystart'); const q = (await p2.locator('#cyskipq').textContent()).trim(); out.q[m] = q;
+    ok(q === want[m] && (await state(p2)).view === 'brief' && (await state(p2)).ri === 0 && (await state(p2)).lock.every(x => !x), `O: code van missie ${m}: "${q}", nog niets overgeslagen`);
+    ok(/[–—]/.test(q) === false, 'O: geen gedachtestreepje in de vraag');
+    await p2.reload(); await p2.evaluate(() => document.fonts.ready); await tap(p2, '#resumego'); ok(await p2.locator('#cyskip').count() === 1, `O: de vraag blijft na herladen (missie ${m})`);
+    if (m === 2) { await tap(p2, '#cyskipno'); ok(await p2.locator('#cycode').count() === 1 && await p2.locator('#cyskip').count() === 0 && (await state(p2)).ri === 0, 'O: Nee: terug naar het codeveld');
+      await p2.locator('#cycode').fill(String(await p2.evaluate(() => window.E18_CYCLI.code(1, 0)))); await tap(p2, '#cystart'); ok((await state(p2)).view === 'mis' && (await state(p2)).ri === 0, 'O: daarna opent de goede code missie 1'); }
+    else { await tap(p2, '#cyskipyes'); const s = await state(p2); ok(s.view === 'mis' && s.ri === m - 1 && s.lock.slice(0, m - 1).every(x => x === 'half'), `O: Ja: missie ${m} open, de missies ervoor half met het cijfer`); }
+    res['O' + m] = { errors: [] }; await c2.close(); }
+  res.O = Object.assign(out, { errors: errs }); await ctx.close(); }
+console.log('O klaar', JSON.stringify(res.O || {}));
+
+// P (MUST 4): a reload on the end screen comes back there (sessionStorage only, at most 60 minutes, nothing sent). The fake clock of the other tests does not
+// survive a reload (Playwright restarts it and the page does not know the Navigation Timing entry), so this one reloads on the REAL clock with the record of a fake-clock run.
+if (RUN('P')) { const out = {}; const { ctx, page, errs, C } = await open('P', {}, '?klas=KQ7MP&missie=8'); const { naarEind } = await import('./naar-eind.mjs');
+  await naarEind(page, L, C); await tap(page, '#v13next'); ok(await page.locator('#v13endh').count() === 1, 'P: op het eindscherm (stap 2)');
+  const rec = await page.evaluate(() => sessionStorage.getItem('e18-endrun-route-18')); ok(!!rec, 'P: het eindscherm staat in sessionStorage'); out.ls = await page.evaluate(() => Object.keys(localStorage).filter(k => /endrun/.test(k)));
+  ok(!out.ls.length, 'P: nooit in localStorage'); await ctx.close();
+  const { ctx: c2, page: p2, errs: e2 } = await openReal('P2'); const before = events.filter(e => e.test === 'P2').length;
+  for (const [name, age, restored] of [['5 min', 5 * 60e3, true], ['59 min', 59 * 60e3, true], ['61 min', 61 * 60e3, false]]) {
+    await p2.evaluate(([r, age]) => { const x = JSON.parse(r); x.at = Date.now() - age; sessionStorage.setItem('e18-endrun-route-18', JSON.stringify(x)); }, [rec, age]);
+    await p2.reload(); await p2.evaluate(() => document.fonts.ready); await p2.waitForTimeout(300);
+    const back = await p2.locator('#v13endh').count() === 1, txt = await p2.evaluate(() => document.body.innerText), viaNav = await p2.evaluate(() => performance.getEntriesByType('navigation')[0].type);
+    ok(viaNav === 'reload' && back === restored && (restored ? /Nabespreken/.test(txt) : /Route 18/.test(txt) && await p2.locator('form[data-form="start"]').count() === 1), `P: herladen na ${name}: ${restored ? 'eindscherm, stap 2' : 'startscherm'}`); out[name] = back; }
+  await p2.evaluate(r => sessionStorage.setItem('e18-endrun-route-18', r.replace(/"at":\d+/, '"at":' + Date.now())), rec); await p2.goto(URL0 + '?klas=KQ7MP'); ok(await p2.locator('#v13endh').count() === 0, 'P: het adres opnieuw openen begint schoon');
+  ok(events.filter(e => e.test === 'P2').length === before, 'P: herladen verstuurt niets'); res.P = Object.assign(out, { errors: errs.concat(e2) }); await c2.close(); }
+console.log('P klaar', JSON.stringify(res.P || {}));
 await browser.close();
 ok(!foreign.size, 'I: verzoeken naar buiten: ' + [...foreign].join(' '));
 const errs = Object.entries(res).flatMap(([k, v]) => (v.errors || []).map(e => k + ': ' + e)); ok(!errs.length, 'console: ' + errs.join(' | '));
 const out = { fails, res, foreign: [...foreign], overlap: [...new Set(OVERLAP)], events: events.length };
 fs.writeFileSync(`${OUT}/rookproef.json`, JSON.stringify(out, null, 1));
-console.log(JSON.stringify({ fails, events: res.events, B: res.B, D: res.D, E: res.E, F: res.F, G: res.G, H: res.H, C: res.C && { overflow: res.C.overflow }, J: res.J, K: res.K, L: res.L, S: res.S, overlap: out.overlap, foreign: out.foreign }, null, 1));
+console.log(JSON.stringify({ fails, events: res.events, B: res.B, D: res.D, E: res.E, F: res.F, G: res.G, H: res.H, C: res.C && { overflow: res.C.overflow }, J: res.J, K: res.K, L: res.L, S: res.S, M: res.M, N: res.N, O: res.O, P: res.P, overlap: out.overlap, foreign: out.foreign }, null, 1));
 process.exit(fails.length ? 1 : 0);

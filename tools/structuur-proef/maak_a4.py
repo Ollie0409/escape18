@@ -43,7 +43,7 @@ def main():
 <section class="two"><div><h2>Toetsen op het bord</h2><p><b>Spatie</b>: de volgende stap · <b>pijl rechts of links</b>: fase vooruit of terug · <b>P</b>: pauze · <b>M</b>: geluid · <b>F</b>: volledig scherm. Alles kan ook met de knoppen bovenaan.</p>
 <h2>Als het anders loopt</h2><ul><li><b>Geen geluid of video:</b> kies Voorlezen. Lees het script voor; het bord toont de gok en de kaarten. De laptops werken hetzelfde.</li>
 <li><b>Een tweetal loopt achter:</b> om 0:00 krijgt het het cijfer toch. Iedereen begint samen aan de volgende zaak.</li>
-<li><b>Een tweetal is snel klaar:</b> Turbo (bonus), daarna coach: een ander tweetal helpen met een vraag, nooit met het antwoord.</li><li><b>Startcode:</b> elke code van het bord werkt. Na drie foute codes wacht de laptop 15 seconden.</li><li><b>Vast in een missie:</b> Terugkijken op de laptop toont de kaart van het bord (kost de ster).</li>
+<li><b>Een tweetal is snel klaar:</b> Turbo (bonus), daarna coach: een ander tweetal helpen met een vraag, nooit met het antwoord.</li><li><b>Startcode:</b> elke code van het bord werkt. Na drie foute codes wacht de laptop 15 seconden en het veld komt vanzelf terug. Een code van een latere missie vraagt eerst "Zeker?".</li><li><b>Vast in een missie:</b> Terugkijken op de laptop toont de kaart van het bord (kost de ster).</li>
 </ul></div>
 <div><h2>De vier stellingen (twee kloppen, twee niet)</h2><ol class="stel">{stel}</ol><p class="small">Privacy: het klasbord verstuurt niets en praat niet met de laptops. De laptops sturen alleen anonieme antwoorden, en alleen als u Ja koos. Verzonnen mensen, echte regels.</p></div></section>
 </body></html>

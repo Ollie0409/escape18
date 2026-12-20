@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-n8eDwj8j+gxFEg6d44ASmsK15pKEcXEpPc6JMBlc/Gg=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-4ZX9VFb9s2V6VzRIN6MbGsSqn8EgCMz8xVvgcDHDQk4=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1054,6 +1054,11 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 @media (prefers-reduced-motion:reduce){.cy-lockbig svg .sh{transition:none}}
 @media print{.cy-top,.cy-dlg{display:none!important}}
 /* ===== Route 18 cycli end ===== */
+/* start code screen: the class code of this laptop, the skip question, the teacher's own class code (grade 74.5, MUSTs 1 to 3) */
+.cy-klas{margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}.cy-klas b{font:800 20px/1 var(--mono);letter-spacing:.12em}
+.cy-klasf{display:grid;gap:8px;margin:6px 0 10px;padding:12px;border:2px solid var(--ink);border-radius:12px}.cy-klasf .row{flex-wrap:wrap;align-items:center;gap:8px}.cy-klasf input{width:8em;min-height:48px;text-transform:uppercase;text-align:center;font:800 22px/1 var(--mono);letter-spacing:.14em}
+.cy-skip{display:grid;gap:10px;margin-top:6px;padding:14px;border:3px solid var(--sun);border-radius:14px;background:var(--panel)}.cy-skip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.cy-skipq{margin:0;font-size:22px}.cy-skip .row{flex-wrap:wrap;gap:10px}
+.cy-waitn b{font:800 1.2em/1 var(--mono)}.cy-tk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.cy-tk input{width:7em;text-transform:uppercase;text-align:center;font:700 18px/1 var(--mono);letter-spacing:.12em}
 /* Route 18 v1.2 eindbaas "Het spreekuur" (19 Dec 2026, pilotafwijking 4 A13), only with the lesson field boss. Chrome 90: no has-selector, no
    container queries. Only transform and opacity move, 200 to 600 ms, and nothing waits for them; with reduced motion a short fade (the stamp and
    the clock chip stand still). */
@@ -2683,13 +2688,18 @@ window.E18_LESSON=@@E18_LESSON@@;
   const CY_BOSS_MIN = 28; // fallback without a start code of mission 4: minutes after the start check (minute 6), so the boss ends by about minute 34
   const CY_AFTER = Object.assign({ kastSec: 60, kastHalfSec: 30, kastGraceSec: 30, bossEndSec: 270, cutFromStartSec: 1440 }, XC.after || {}); // the board after mission 4: kast 1 min, end check at 30:00, boss to +4.5 min
   const CY_SLOT = 15; // seconds per start code on the board
+  const CY_WAIT = 15; // seconds the field waits after three wrong start codes
   const CYQ = (() => { const n = Number(params.get('missie')); return Number.isFinite(n) && n >= 5 && n <= 900 ? n : 0; })(); // tests only: every mission n seconds
   const CYS = {
     zaakN: (i, n) => `Zaak ${i} van ${n}`, watchH: 'Kijk naar het bord',
     watchLead: 'Eerst een uitleg van ongeveer 2 minuten. Midden in de uitleg gok je mee: steek 1 of 2 vingers op.',
     start: i => `Start missie ${i}`, startNote: i => `Druk pas als het bord zegt: open zaak ${i}.`,
     codeL: 'Startcode van het bord', codeNote: 'De code staat op het bord als de missie begint. Hij verandert elke 15 seconden: elke code van het bord werkt.',
-    codeBad: 'Deze code werkt niet. Kijk goed naar het bord en typ de code die daar nu staat.', codeWait: 'Drie keer een foute code. Kijk naar het bord. Over 15 seconden kun je het weer proberen.',
+    codeBad: 'Deze code werkt niet. Kijk goed naar het bord en typ de code die daar nu staat. Klopt je klascode wel?', codeWait: 'Drie keer een foute code. Kijk goed naar het bord.', codeWaitN: n => `Je kunt het opnieuw proberen over ${n} seconden.`, codeAgain: 'Je kunt weer een code typen.',
+    skipQ: (a, m) => { const n = Array.from({ length: m - a }, (x, i) => a + 1 + i); return `Je slaat missie ${n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1]} over. Zeker?`; }, skipNote: 'Het cijfer van die missies krijg je toch. Klopt de code niet? Ga dan terug en typ hem opnieuw.', skipYes: 'Ja, sla over', skipNo: 'Nee, typ de code opnieuw',
+    klasIs: 'Klascode op deze laptop', klasEdit: 'Verkeerd? Pas de klascode aan', klasL: 'Klascode van het bord', klasSave: 'Bewaar klascode', klasBack: 'Terug', klasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers. Kijk op het bord.', klasNone: 'Nog geen klascode. Typ de klascode van het bord.',
+    klasNote: 'De startcode hoort bij de klascode. Staat de klascode hier anders dan op het bord, dan werkt de startcode niet. Je voortgang blijft staan.', klasHelp: 'Staat op het bord. 5 tekens.', klasStartErr: 'Typ de klascode van het bord. Een klascode heeft 5 tekens: letters en cijfers.', klasSaved: k => `Klascode is nu ${k}.`,
+    tKlasL: 'Klascode van de laptops', tKlasGo: 'Toon de codes', tKlasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers.', tCodesFor: k => `Startcodes voor klascode ${k} als het bord niet werkt (lees de code voor als de missie begint):`,
     codeShort: 'Typ de drie cijfers van het bord.', codePlay: c => `Speeltest zonder bord: de startcode is ${c}.`, codeSkip: (a, m) => `Deze code hoort bij missie ${m + 1}. ` + (m - a === 1 ? `Zaak ${a + 1} is voorbij: het cijfer krijg je toch.` : m - a === 2 ? `Zaak ${a + 1} en ${m} zijn voorbij: de cijfers krijg je toch.` : `Zaak ${a + 1} tot en met ${m} zijn voorbij: de cijfers krijg je toch.`),
     freeK: 'Pas op · zonder ster', freeTodo: 'Eerst nog dit: Fenna stuurt een mail door. Zie jij wat er niet klopt?', freeTodoShort: 'Eerst nog dit, 30 seconden: Fenna stuurt een mail door.', freeGo: 'Bekijk de mail',
     freeSeen: 'De tijd is op, maar lees dit nog even. Fenna stuurt een mail door: \'Moet ik hier inloggen?\' Drie dingen verraden dat hij nep is. Lees ze, en wat je doet.',
@@ -2731,7 +2741,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     qsBoard: ['board', 'Start de les en open het klasbord', 'Kies Ja of Nee bij de vraag over delen en tik op Start de les. Open dan het klasbord: het toont de klascode en bij elke missie de startcode.'],
     qsPrint: ['print', 'Print de strookjes', 'Mijn volgende stap, 4 per A4: één per leerling. Leg ze vooraf bij de laptops.']
   };
-  if (CY) { const t13 = t; t = (k, ...a) => k === 'accRules' ? CYS.rules : k === 'v13TimeH' ? CYS.timeH : k === 'v13TimeNext' ? CYS.timeNext : k === 'qsSteps' ? t13(k, ...a).map(x => x[0] === 'plan' ? CYS.qsPlan : x[0] === 'board' ? CYS.qsBoard : x[0] === 'print' ? CYS.qsPrint : x) : t13(k, ...a); document.documentElement.classList.add('cy'); }
+  if (CY) { const t13 = t; t = (k, ...a) => k === 'klasHelp' ? CYS.klasHelp : k === 'klasErr' ? CYS.klasStartErr : k === 'accRules' ? CYS.rules : k === 'v13TimeH' ? CYS.timeH : k === 'v13TimeNext' ? CYS.timeNext : k === 'qsSteps' ? t13(k, ...a).map(x => x[0] === 'plan' ? CYS.qsPlan : x[0] === 'board' ? CYS.qsBoard : x[0] === 'print' ? CYS.qsPrint : x) : t13(k, ...a); document.documentElement.classList.add('cy'); }
   const cyM = i => XC.missions[i == null ? run().ri : i], cyRoom = i => L.rooms[i == null ? run().ri : i];
   const cyStep = () => { const c = run().cy, M = cyM(); return c.ph === 'turbo' ? M.turbo : c.ph === 'free' ? M.free : M.steps[c.k]; };
   // ----- the start code (MUST 1): offline, nothing sent. The board shows it when a mission starts; it comes from the class code (the seed: on the board
@@ -2739,14 +2749,18 @@ window.E18_LESSON=@@E18_LESSON@@;
   // laptop finds the slot of a typed code and starts its mission clock at the board's time left (within 15 s). A code of a later mission opens that
   // mission; the missions in between are over (their digit comes, no event). bord.js has the same cyCode; test/run-bord.mjs compares the two.
   const cySeed = () => { const k = String((S.run && S.run.klas) || S.klas || T.code || '').toUpperCase(); return /^[A-Z0-9]{5}$/.test(k) && k !== 'GEEN' ? k : ''; };
-  function cyCode(seed, n, slot) {
-    let h = 2166136261; for (const ch of `e18|${seed}|${n}`) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
-    const B = [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 49, 53, 59, 61, 67, 71, 73, 77, 79, 83, 89, 91, 97, 101, 103, 107, 109, 113, 119, 121]; // none shares a factor with 900
-    return 100 + ((h % 900) + slot * B[(h >>> 12) % B.length]) % 900;
-  }
+  // MUST 3 (grade 74.5): a one-digit typo of a start code never gives another valid code. The code words are the 90 numbers abc with a from 1 to 9 and
+  // (a + b + c) a multiple of 10: two of them always differ in at least 2 digits. Every class code puts them in its own order (a hash of the class
+  // code), and mission n takes slots n-1 times 22 to n times 22 minus 1 (4 x 22 = 88 of the 90), so no two codes of a class are the same. bord.js has the same.
+  const CY_CAP = 22; // slots (of 15 s) per mission: the board uses at most 17 of them (240 s)
+  const cyHash = str => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  const cyWordsMemo = {};
+  function cyWords(seed) { if (cyWordsMemo[seed]) return cyWordsMemo[seed]; const w = []; for (let a = 1; a <= 9; a++) for (let b = 0; b <= 9; b++) w.push(a * 100 + b * 10 + (10 - (a + b) % 10) % 10);
+    return (cyWordsMemo[seed] = w.map(x => [cyHash(`e18|${seed}|${x}`), x]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(x => x[1])); }
+  function cyCode(seed, n, slot) { const W = cyWords(seed), k = ((slot % CY_CAP) + CY_CAP) % CY_CAP; return W[((n - 1) * CY_CAP + k) % W.length]; }
   const cySecOf = m => CYQ || XC.missions[m].sec || 240;
   function cyFind(code) { const r = run(), seed = cySeed(), c = Number(code);
-    for (let m = r.ri; m < XC.missions.length; m++) { const max = Math.ceil(cySecOf(m) / CY_SLOT) + 8; for (let k = 0; k <= max; k++) if (cyCode(seed, m + 1, k) === c) return { m, slot: k }; }
+    for (let m = r.ri; m < XC.missions.length; m++) { const max = Math.min(CY_CAP - 1, Math.ceil(cySecOf(m) / CY_SLOT) + 3); for (let k = 0; k <= max; k++) if (cyCode(seed, m + 1, k) === c) return { m, slot: k }; }
     return null; }
   // MUST 3: the end of the escape and of the boss follow the board after mission 4 (its clock comes from the start code), else the start check
   const cyBossEnd = () => { const r = S.run; return !r || !r.t0 ? now() + 600000 : r.cyM4End ? r.cyM4End + CY_AFTER.bossEndSec * 1000 : r.t0 + CY_BOSS_MIN * 60000; };
@@ -2766,16 +2780,45 @@ window.E18_LESSON=@@E18_LESSON@@;
     S.view = 'brief'; render('#cyh2');
   }
   function cyStart(code) {
-    let r = run(), c = r.cy; if (!c || c.ph !== 'watch') return;
+    let r = run(), c = r.cy; if (!c || c.ph !== 'watch' || c.skipAsk) return;
     const x = String(code || '').replace(/\D/g, ''); if (c.codeWait && now() < c.codeWait) return render('#cycode', true);
+    if (c.codeWait) { c.codeWait = 0; c.codeMsg = ''; } // the 15 seconds are over (cyUnlock runs every 250 ms; this is the same check)
     if (x.length !== 3) { c.codeMsg = CYS.codeShort; return render('#cycodeerr', true); }
     const hit = cyFind(x);
-    if (!hit) { c.codeErr = (c.codeErr || 0) + 1; c.codeMsg = c.codeErr >= 3 ? CYS.codeWait : CYS.codeBad; if (c.codeErr >= 3) { c.codeWait = now() + 15000; c.codeErr = 0; } v13Snd('wrong'); return render('#cycodeerr', true); }
+    if (!hit) { c.codeErr = (c.codeErr || 0) + 1; c.codeMsg = c.codeErr >= 3 ? CYS.codeWait : CYS.codeBad; if (c.codeErr >= 3) { c.codeWait = now() + CY_WAIT * 1000; c.codeErr = 0; } v13Snd('wrong'); return render('#cycodeerr', true); }
+    if (hit.m > r.ri) { c.skipAsk = { m: hit.m, slot: hit.slot, at: now() }; c.codeMsg = ''; c.codeErr = 0; return render('#cyskip', true); } // MUST 3: never skip silently
+    cyBegin(hit, 0);
+  }
+  // The pair confirmed a code of a later mission ("Je slaat missie X over. Zeker?"), or went back.
+  function cySkip(yes) {
+    const r = run(), c = r.cy; if (!c || !c.skipAsk) return; const a = c.skipAsk; c.skipAsk = null;
+    if (!yes || !(a.m > r.ri)) { c.codeMsg = ''; return render('#cycode', true); }
+    cyBegin({ m: a.m, slot: a.slot }, now() - (a.at || now()));
+  }
+  // MUST 1: the 15 seconds of the lock are over: the field and the button come back (also after a reload: the end time is part of the run)
+  let cyWaitTimer = 0;
+  function cyUnlock() {
+    cyWaitTimer = 0; const r = S.run, c = r && r.cy; if (!c || !c.codeWait) return; if (now() < c.codeWait) return cyArmWait();
+    c.codeWait = 0; c.codeMsg = ''; saveRun(); if (S.view !== 'brief') return;
+    const inp = document.getElementById('cycode'), btn = document.getElementById('cystart'); if (inp) inp.disabled = false; if (btn) btn.disabled = false; // no render: a pupil who is changing the class code keeps what was typed
+    ['cywait', 'cycodeerr'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); if (inp && (!document.activeElement || document.activeElement === document.body)) inp.focus({ preventScroll: true }); cyLive(CYS.codeAgain);
+  }
+  function cyArmWait() { clearTimeout(cyWaitTimer); cyWaitTimer = 0; const c = S.run && S.run.cy; if (!c || !c.codeWait) return; cyWaitTimer = setTimeout(cyUnlock, Math.max(0, c.codeWait - now()) + 20); }
+  function cyBegin(hit, elapsed) {
+    let r = run(), c = r.cy; elapsed = Math.max(0, Math.min(120000, elapsed || 0));
     if (hit.m > r.ri) { const a = r.ri; for (let k = a; k < hit.m; k++) { if (r.digits[k] == null) r.digits[k] = L.rooms[k].digit; r.cyLock[k] = r.cyLock[k] || 'half'; } cyToBrief(hit.m, CYS.codeSkip(a, hit.m)); r = run(); c = r.cy; }
     const M = cyM();
-    c.t0 = now(); c.endAt = c.t0 + (CYQ || Math.max(CY_SLOT, cySecOf(r.ri) - hit.slot * CY_SLOT - CY_SLOT / 2)) * 1000; /* CYQ: tests only */ c.slot = hit.slot; r.roomT0 = c.t0; c.ph = M.recall ? 'recall' : 'step'; c.k = 0; c.codeMsg = ''; c.codeErr = 0;
+    c.t0 = now(); c.endAt = c.t0 + (CYQ || Math.max(CY_SLOT, cySecOf(r.ri) - hit.slot * CY_SLOT - CY_SLOT / 2)) * 1000 - (CYQ ? 0 : elapsed); /* CYQ: tests only */ c.slot = hit.slot; r.roomT0 = c.t0 - elapsed; c.ph = M.recall ? 'recall' : 'step'; c.k = 0; c.codeMsg = ''; c.codeErr = 0; c.codeWait = 0; c.skipAsk = null;
     if (r.ri === XC.missions.length - 1) r.cyM4End = c.endAt;
     if (!M.recall) cyInit(M.steps[0]); S.view = 'mis'; v13Snd('unlock'); render(c.banner ? '#cybanner' : '#cyq');
+  }
+  // MUST 2: the class code on this laptop. The pair can change it on the screen where the start code is typed; the run (session, digits, locks, clocks) stays.
+  function cyKlasSave(v) {
+    const r = run(), c = r.cy; if (!c) return; v = String(v || '').trim().toUpperCase();
+    if (!LOG.validCode(v)) { c.klasErr = true; c.klasTyped = v; return render('#cyklasin', true); }
+    r.klas = v; S.klas = v; c.klasEdit = false; c.klasErr = false; c.klasTyped = ''; c.codeMsg = ''; c.codeErr = 0; c.codeWait = 0; c.skipAsk = null; c.klasSaved = v;
+    try { const u = new URL(location.href); if (u.searchParams.has('klas')) { u.searchParams.set('klas', v); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) { /* no history here */ } // a reload keeps this run
+    saveRun(); render('#cycode', true); cyLive(CYS.klasSaved(v));
   }
   function cyInit(St) {
     const s = cyS(St.id); if (s.t0) return s;
@@ -2904,10 +2947,25 @@ window.E18_LESSON=@@E18_LESSON@@;
       <h2 id="cyh2" tabindex="-1">${CYS.watchH}</h2><p class="cy-big">${CYS.watchLead}</p>${M.watch ? `<p class="cy-cue">${esc(M.watch)}</p>` : ''}${story}
       ${cyCodeForm(i)}</section>`;
   }
+  function cyKlasBlock() { // MUST 2: which class code this laptop holds, and a way to change it without losing the run
+    const r = run(), c = r.cy, k = cySeed(), edit = c.klasEdit || !k;
+    if (!edit) return `<p class="cy-klas" id="cyklas">${esc(CYS.klasIs)}: <b class="t-url" id="cyklasv">${esc(k)}</b> <button type="button" class="btn ghost small" data-cy="klas-edit" id="cyklasedit">${esc(CYS.klasEdit)}</button></p>${c.klasSaved ? `<p class="note" id="cyklassaved" role="status">${esc(CYS.klasSaved(c.klasSaved))}</p>` : ''}`;
+    return `<form class="cy-klasf" data-cyform="klas" novalidate><label for="cyklasin" class="cy-codel">${esc(CYS.klasL)}</label><p class="note" id="cyklasnote">${esc(k ? CYS.klasNote : CYS.klasNone)}</p>
+      <div class="row"><input id="cyklasin" name="cyklasin" class="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(c.klasTyped != null && c.klasTyped !== '' ? c.klasTyped : k)}" aria-describedby="cyklasnote${c.klasErr ? ' cyklaserr' : ''}"${c.klasErr ? ' aria-invalid="true"' : ''}>
+      <button type="submit" class="btn esc-go" id="cyklassave">${esc(CYS.klasSave)}</button>${k ? `<button type="button" class="btn ghost" data-cy="klas-back" id="cyklasback">${esc(CYS.klasBack)}</button>` : ''}</div>${c.klasErr ? `<p class="err" role="alert" id="cyklaserr">${esc(CYS.klasErr)}</p>` : ''}</form>`;
+  }
+  function cySkipBlock() { // MUST 3: a code of a later mission asks first
+    const r = run(), a = r.cy.skipAsk;
+    return `<div class="cy-skip" id="cyskip" tabindex="-1" role="group" aria-labelledby="cyskipq"><p class="cy-skipq" id="cyskipq"><b>${esc(CYS.skipQ(r.ri, a.m))}</b></p><p class="note">${esc(CYS.skipNote)}</p>
+      <div class="row"><button type="button" class="btn esc-go" data-cy="skip-no" id="cyskipno">${esc(CYS.skipNo)}</button><button type="button" class="btn ghost" data-cy="skip-yes" id="cyskipyes">${esc(CYS.skipYes)}</button></div></div>`;
+  }
+  const cyWaitLeft = c => c && c.codeWait ? Math.max(0, Math.ceil((c.codeWait - now()) / 1000)) : 0;
   function cyCodeForm(i) {
-    const c = run().cy, wait = c && c.codeWait && now() < c.codeWait, msg = wait ? CYS.codeWait : c && c.codeMsg;
-    return `<form class="cy-code" data-cyform="code" novalidate><label for="cycode" class="cy-codel">${esc(CYS.codeL)}</label><div class="row"><input id="cycode" name="cycode" class="cy-codein" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" spellcheck="false" aria-describedby="cycodenote"${wait ? ' disabled' : ''}>
-      <button type="submit" class="btn esc-go big" id="cystart"${wait ? ' disabled' : ''}>${esc(CYS.start(i + 1))}</button></div>${msg ? `<p class="err" role="alert" id="cycodeerr">${esc(msg)}</p>` : ''}<p class="note" id="cycodenote">${esc(CYS.codeNote)}</p>
+    const c = run().cy; if (c && c.codeWait && c.codeWait - now() > CY_WAIT * 1000) c.codeWait = now() + CY_WAIT * 1000; // a clock that jumped back never makes the wait longer than 15 s
+    const wait = c && c.codeWait && now() < c.codeWait, msg = wait ? CYS.codeWait : c && c.codeMsg;
+    if (c && c.skipAsk) return cyKlasBlock() + cySkipBlock();
+    return cyKlasBlock() + `<form class="cy-code" data-cyform="code" novalidate><label for="cycode" class="cy-codel">${esc(CYS.codeL)}</label><div class="row"><input id="cycode" name="cycode" class="cy-codein" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" spellcheck="false" aria-describedby="cycodenote"${wait ? ' disabled' : ''}>
+      <button type="submit" class="btn esc-go big" id="cystart"${wait ? ' disabled' : ''}>${esc(CYS.start(i + 1))}</button></div>${msg ? `<p class="err" role="alert" id="cycodeerr">${esc(msg)}</p>` : ''}${wait ? `<p class="note cy-waitn" id="cywait">${esc(CYS.codeWaitN('\u0001')).replace('\u0001', `<b id="cywaitn">${cyWaitLeft(c)}</b>`)}</p>` : ''}<p class="note" id="cycodenote">${esc(CYS.codeNote)}</p>
       ${SPEELTEST ? `<p class="note" id="cycodeplay">${esc(CYS.codePlay(cyCode(cySeed(), i + 1, 0)))}</p>` : ''}</form>`;
   }
   const cyCardHead = card => `<p class="cy-who">${card.tag ? `<span class="cy-tag">${esc(card.tag)}</span> ` : ''}<span class="cy-av" aria-hidden="true">${esc(card.who[0])}</span> <b>${esc(card.who)}</b>${card.pre ? ' ' + esc(card.pre) : ''}${card.chip ? ` <span class="cy-chip">${esc(card.chip)}</span>` : ''}</p>${card.sub ? `<p class="cy-sub">${esc(card.sub)}</p>` : ''}
@@ -2993,9 +3051,22 @@ window.E18_LESSON=@@E18_LESSON@@;
   function cyTeacherCard() {
     return `<section class="t-card cy-tcard" id="cybord"><h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p><div class="row"><a class="btn esc-go" href="${esc(cyBoardHref())}" target="_blank" rel="noopener" id="cybordlink">${esc(CYS.tBoardBtn)}</a>
       <a class="btn ghost" href="docent-a4.pdf" target="_blank" rel="noopener">${esc(CYS.tBoardA4)}</a><a class="btn ghost" href="voorleesscript.html" target="_blank" rel="noopener">${esc(CYS.tBoardScript)}</a></div><p class="note">${esc(CYS.tBoardNote)}</p>
-      <p class="note" id="cycodes">${T.code && LOG.validCode(T.code) ? `${esc(CYS.tCodes)} ${XC.missions.map((M, k) => `missie ${k + 1}: <b>${cyCode(String(T.code).toUpperCase(), k + 1, 0)}</b>`).join(' · ')}` : esc(CYS.tCodesNone)}</p></section>`;
+      ${cyTeacherCodes()}</section>`;
+  }
+  // MUST 2: the fallback start codes for any valid class code (the class code of this lesson, or one typed here, e.g. when a pair's laptop holds another one)
+  let cyTK = { v: '', err: false };
+  function cyTeacherCodes() {
+    const own = T.code && LOG.validCode(T.code) ? String(T.code).toUpperCase() : '', typed = cyTK.v && !cyTK.err ? cyTK.v : '', k = typed || own;
+    const list = k ? `${esc(CYS.tCodesFor(k))} ${XC.missions.map((M, i) => `missie ${i + 1}: <b>${cyCode(k, i + 1, 0)}</b>`).join(' · ')}` : esc(CYS.tCodesNone);
+    return `<p class="note" id="cycodes">${list}</p><form class="cy-tk" data-cyform="tcodes" novalidate><label for="cytklas" class="note">${esc(CYS.tKlasL)}</label> <input id="cytklas" name="cytklas" class="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(cyTK.v || own)}"${cyTK.err ? ' aria-invalid="true" aria-describedby="cytklaserr"' : ''}>
+      <button type="submit" class="btn ghost small" id="cytkgo">${esc(CYS.tKlasGo)}</button>${cyTK.err ? `<p class="err" role="alert" id="cytklaserr">${esc(CYS.tKlasErr)}</p>` : ''}</form>`;
+  }
+  function cyWaitTick() { // MUST 1: the visible countdown of the lock, and the unlock at its end
+    const c = S.run && S.run.cy; if (!c || !c.codeWait || S.view !== 'brief') return; if (now() >= c.codeWait) return cyUnlock();
+    const el = document.getElementById('cywaitn'), n = String(cyWaitLeft(c)); if (el && el.textContent !== n) el.textContent = n;
   }
   function cyPost(v) { // after a render: the slider and its reveal need their positions (CSSOM; no inline style attributes under the CSP)
+    if (v === 'brief') cyArmWait();
     if (v === 'mis') VORM.sliderPlace(app);
   }
 
@@ -3004,6 +3075,13 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (!CY || !S.run || (S.view !== 'brief' && S.view !== 'mis')) return; const b = e.target.closest && e.target.closest('[data-cy],[data-act^="cy-"]'); if (!b) return;
     if (b.getAttribute('aria-disabled') === 'true' || b.disabled) return;
     const a = b.dataset.cy || b.dataset.act, v = b.dataset.v, c = run().cy; if (!c) return;
+    if (S.view === 'brief') { // the start code screen: change the class code, confirm or cancel a skip
+      if (a === 'klas-edit') { c.klasEdit = true; c.klasSaved = ''; c.klasErr = false; c.klasTyped = ''; return render('#cyklasin', true); }
+      if (a === 'klas-back') { c.klasEdit = false; c.klasErr = false; c.klasTyped = ''; return render('#cycode', true); }
+      if (a === 'skip-yes') return cySkip(true);
+      if (a === 'skip-no') return cySkip(false);
+      return;
+    }
     if (S.view !== 'mis') return;
     if (a === 'peek') return cyPeek(true);
     if (a === 'peek-close') return cyPeek(false);
@@ -3027,7 +3105,10 @@ window.E18_LESSON=@@E18_LESSON@@;
       return render('#cyq'); }
     if (a === 'next' && (c.ph === 'open' || c.ph === 'half')) return cyToNext();
   });
-  document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-cyform="code"]'); if (!f || !CY || S.view !== 'brief' || !S.run) return; e.preventDefault(); cyStart((f.querySelector('#cycode') || {}).value); });
+  document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-cyform]'); if (!f || !CY) return; const k = f.dataset.cyform;
+    if (k === 'tcodes') { e.preventDefault(); const v = String((f.querySelector('#cytklas') || {}).value || '').trim().toUpperCase(); cyTK = { v, err: !LOG.validCode(v) }; return render('#cytklas', true); }
+    if (S.view !== 'brief' || !S.run) return; e.preventDefault();
+    if (k === 'code') cyStart((f.querySelector('#cycode') || {}).value); else if (k === 'klas') cyKlasSave((f.querySelector('#cyklasin') || {}).value); });
   app.addEventListener('input', e => { const x = e.target; if (!CY || S.view !== 'mis' || !x || x.id !== 'cysrange') return; cySlide(Number(x.value)); });
   document.addEventListener('keydown', e => {
     if (!CY || S.view !== 'mis' || !S.run || !run().cy) return; const c = run().cy;
@@ -3048,7 +3129,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (r.cy) r.cy.peek = false; r.timeOut = true; r.stopAsk = false; r.prevView = S.view; r.lockErr = false; r.lockVals = null; S.view = 'stop'; render('#stoph'); v13Snd('time');
   }
   function cyTick() {
-    cyCut();
+    cyCut(); cyWaitTick();
     if (!CY || S.view !== 'mis' || !S.run || !run().cy) return; const c = run().cy; if (!c.endAt || c.timeUp || c.ph === 'open' || c.ph === 'half') { if (c.endAt && !c.timeUp && now() >= c.endAt) cyTimeUp(); return; }
     const left = Math.max(0, Math.ceil((c.endAt - now()) / 1000)), el = document.getElementById('cyclock');
     if (el && el.textContent !== mmssS(left * 1000)) { el.textContent = mmssS(left * 1000); const w = document.getElementById('cyclockw'); if (w) w.classList.toggle('low', left <= 30); }
@@ -3056,7 +3137,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (left <= 0) cyTimeUp();
   }
   if (CY) setInterval(cyTick, 250);
-  window.E18_CYCLI = CY ? Object.freeze({ state: () => S.run && JSON.parse(JSON.stringify({ view: S.view, ri: S.run.ri, cy: S.run.cy, digits: S.run.digits, lock: S.run.cyLock, first: S.run.first, half: S.run.half, done: S.run.done, std: S.run.std, bstars: S.run.bstars, hints: S.run.hints, m4End: S.run.cyM4End || 0, cutAt: cyCutAt(), bossEnd: cyBossEnd() })), missions: XC.missions, code: (n, slot, seed) => cyCode(seed == null ? cySeed() : seed, n, slot || 0) }) : undefined; // tests and screenshots only; nothing is sent
+  window.E18_CYCLI = CY ? Object.freeze({ state: () => S.run && JSON.parse(JSON.stringify({ view: S.view, ri: S.run.ri, cy: S.run.cy, digits: S.run.digits, lock: S.run.cyLock, first: S.run.first, half: S.run.half, done: S.run.done, std: S.run.std, bstars: S.run.bstars, hints: S.run.hints, m4End: S.run.cyM4End || 0, cutAt: cyCutAt(), bossEnd: cyBossEnd() })), missions: XC.missions, code: (n, slot, seed) => cyCode(seed == null ? cySeed() : seed, n, slot || 0), find: c => cyFind(c), seed: () => cySeed() }) : undefined; // tests and screenshots only; nothing is sent
   // ===== Route 18 cycli end =====
   // ----- shared pieces -----
   const brand = () => `<a class="brand" href="../${lang === 'nl' ? '' : '?lang=' + lang}"><span class="mark" aria-hidden="true">18</span><span><b>Escape 18</b><small>${esc(L.title)}</small></span></a>`;
@@ -4920,7 +5001,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const k = f.dataset.form, r = run();
     if (k === 'start') {
       const el = f.querySelector('#klas');
-      if (el) { const v = el.value.trim().toUpperCase(); S.klasTyped = v; if (v && !LOG.validCode(v)) { S.klasErr = true; render('#klas', true); return; } S.klasErr = false; S.klas = v; }
+      if (el) { const v = el.value.trim().toUpperCase(); S.klasTyped = v; if ((v && !LOG.validCode(v)) || (CY && !v)) { S.klasErr = true; render('#klas', true); return; } S.klasErr = false; S.klas = v; }
       startRun();
     } else if (k === 'check') checkDone(f);
     else if (k === 'num') { const raw = f.querySelector('#num').value, n = parseNum(raw); r.q.raw = raw; if (n == null) { r.q.numErr = true; render('#num', true); return; } r.q.numErr = false; answer(n); }
