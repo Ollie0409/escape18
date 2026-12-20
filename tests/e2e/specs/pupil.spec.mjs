@@ -274,7 +274,8 @@ test('time is up: the pupil sees a calm notice, the teacher timer stops at 00:00
   await playLesson(p, L, { stopAt: 'q' });
   await context.clock.fastForward('24:30');
   await context.clock.runFor(1000);
-  await expect(p.locator('#timeup')).toBeVisible();
+  // Route 18 v1.3 (concept-afwijking 12): at 00:00 the screen goes to Tijd! by itself (then the end check) instead of the notice
+  if (L.v13) await expect(p.locator('#stoph')).toContainText('Tijd!'); else await expect(p.locator('#timeup')).toBeVisible();
   await expect(page.locator('#tclock')).toHaveText('00:00');
   await expect(page.locator('#tover')).toBeVisible();
 });
