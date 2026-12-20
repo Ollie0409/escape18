@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Missie 1 · De routekaart (structuurproef, concept)</title>
+<link rel="stylesheet" href="vormen.css">
+<link rel="stylesheet" href="missie.css">
+</head>
+<body>
+<p class="proef">Concept van de structuurproef "Gok, kijk, doe". Verzonnen mensen, echte regels. Deze pagina verstuurt en bewaart niets.</p>
+<header class="top" id="top" hidden>
+  <div class="t-l"><span class="t-k">Zaak 1 van 4</span><b>De routekaart</b></div>
+  <ol class="locks" aria-label="Sloten van de archiefkast"><li class="lock" id="lock1"><span class="sr">Slot 1: </span><span id="lock1t">dicht</span></li><li class="lock"><span class="sr">Slot 2: dicht</span></li><li class="lock"><span class="sr">Slot 3: dicht</span></li><li class="lock"><span class="sr">Slot 4: dicht</span></li></ol>
+  <p class="stars" aria-live="polite"><span aria-hidden="true">★</span> <b id="stars">0</b><span class="sr"> sterren</span></p>
+  <p class="clock" role="timer" aria-live="off"><span class="sr">Tijd voor de missie: </span><b id="clock">4:00</b></p>
+  <div class="t-r"><button class="btn ghost" id="peek" data-act="peek">Terugkijken <small>(kost je ster)</small></button><button class="btn ghost" id="snd" data-act="sound" aria-pressed="true">Geluid aan</button></div>
+</header>
+<main id="app" tabindex="-1"></main>
+<p class="sr" id="say" aria-live="polite"></p>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgh" hidden>
+  <div class="dlg-box">
+    <h2 id="dlgh" tabindex="-1">Routekaart: dit neem je mee</h2>
+    <p class="dlg-k">Zo eindigde de uitleg op het bord.</p>
+    <ul class="sum" id="sum"></ul>
+    <button class="btn esc-go" data-act="close">Terug naar de missie</button>
+  </div>
+</div>
+<script src="vormen.js"></script>
+<script src="missie.js"></script>
+</body>
+</html>
