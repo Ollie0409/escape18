@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-FL95v89oS1ljpST1gw8TYLi3OpRj9V1d/rgccLc1IGg=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-+eHx4oXJq9VrZqOcaJaT+f0wT8QRzq1o8sMjDCu9Zp4=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -932,6 +932,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 /* zaken.html.tpl (afwijking 9 en 10): drawing above a case intro, drawings in sort buckets, the context card of a check question */
 .v12-pic{margin:0 0 6px}.v12-pic .v12-ic{width:64px;height:64px}.v12-pic .v12-ic svg{width:40px;height:40px}
 .v12-bic{width:20px;height:20px;margin-right:6px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:560px){.v12-sort .v12-item .opt:has(.v12-bic){flex-basis:100%}} /* zaken.html.tpl: a box with a drawing gets the whole width on a phone, so a long word (Minimumloon) never breaks */
 .chk-ctx{margin:0 0 8px;display:flex;flex-direction:column;gap:10px}.chk-ctx .esc-situ{margin:0}.chk-ctx .eyebrow{margin:0}
 </style>
 <script src="../config.js"></script>
