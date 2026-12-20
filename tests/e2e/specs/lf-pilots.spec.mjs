@@ -117,7 +117,7 @@ test('class results on the older engine (Je eerste maand, vmbo, A2): null counts
 
 // ---------- 2. the letter in the pilot packs ----------
 test('pilot packs: the letter says "zonder namen en zonder antwoorden per tweetal" and names the new fields where the engine sends them', () => {
-  const packs = fs.readdirSync(path.join(REPO, 'pilotpakket')).filter(f => f.endsWith('.pdf') && !f.endsWith('-spelleiderskaart.pdf') && !f.endsWith('-strookje.pdf')); // the game leader's card of Route 18 (18 Dec 2026) is no pack
+  const packs = fs.readdirSync(path.join(REPO, 'pilotpakket')).filter(f => f.endsWith('.pdf') && !f.endsWith('-spelleiderskaart.pdf') && !f.endsWith('-strookje.pdf') && !f.endsWith('-printpakket.pdf')); // the game leader's card of Route 18 (18 Dec 2026) and the print package of v1.3 (concept-afwijking 12) are no pack
   expect(packs).toHaveLength(21);
   const OLD_ENG = new Set(['eerste-maand.pdf', 'je-eerste-maand-vmbo.pdf']); // older engine: no chosen letter, right, clue or hard
   const ZAKEN = new Set(['route-18.pdf', 'verzekerd.pdf']); // the zaken engine of Route 18 v1.2, also Verzekerd v1.2 (concept-afwijking 8): no room key, a cabinet

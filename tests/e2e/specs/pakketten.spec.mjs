@@ -13,7 +13,7 @@ const SKIP = new Set(['.git', 'node_modules', 'test-results', 'playwright-report
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => SKIP.has(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const PDFS = walk(REPO).filter(f => f.endsWith('.pdf'));
 // The pilot packs are pilotpakket/<slug>.pdf; since 18 Dec 2026 the folder also holds the one-page route-18-spelleiderskaart.pdf (pilotafwijking 2), which is no pack.
-const PACKS = fs.readdirSync(path.join(REPO, 'pilotpakket')).filter(f => f.endsWith('.pdf') && !f.endsWith('-spelleiderskaart.pdf') && !f.endsWith('-strookje.pdf')).map(f => path.join(REPO, 'pilotpakket', f));
+const PACKS = fs.readdirSync(path.join(REPO, 'pilotpakket')).filter(f => f.endsWith('.pdf') && !f.endsWith('-spelleiderskaart.pdf') && !f.endsWith('-strookje.pdf') && !f.endsWith('-printpakket.pdf')).map(f => path.join(REPO, 'pilotpakket', f));
 const text = f => execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 });
 const pages = f => Number(execFileSync('pdfinfo', [f], { encoding: 'utf8' }).match(/^Pages:\s+(\d+)/m)[1]);
 const rel = f => path.relative(REPO, f);
