@@ -81,7 +81,7 @@ test('v1.2 keeps the start and end check byte for byte, lock code 4379 and the v
 test('v1.2: version route-18-v1.2-<date>-<sha>; the shared engine, the other lessons and the event whitelist are unchanged', async ({ page }) => {
   await page.goto(SITE() + DIR + '/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^route-18-v1\.2-20261218-[0-9a-f]{7}$/);
+  expect(v).toMatch(/^route-18-v1\.2-(20261218|20261220)-[0-9a-f]{7}$/); // 20261220: the eindbaas forms (concept-afwijking 11), checks and rooms unchanged
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
   expect(man['route-18-v12'].build).toBe(v);
   const shared = crypto.createHash('sha1').update(tpl('belasting-terug.html.tpl'), 'utf8').digest('hex');
@@ -712,7 +712,7 @@ test('slow Chromebook (CPU 4x slower): from a tap to the new screen under 100 ms
   const js = n => n.slice(n.indexOf('<script>window.E18_BUILD'), n.lastIndexOf('</script>')), css = n => part(n, '<style>', '</style>');
   const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
   test.info().annotations.push({ type: 'extra gzip bytes', description: `JS ${extraJs}, CSS ${extraCss}` });
-  expect(extraJs).toBeLessThan(26.5 * 1024); // 25 kB until 19 Dec 2026; Weet je nog? (ronde leren en belang, A14) adds about 0.9 kB gzip, the tap-to-render limit above is unchanged
+  expect(extraJs).toBeLessThan(37 * 1024); // 25 kB until 19 Dec 2026; Weet je nog? (A14) adds about 0.9 kB gzip; the eindbaas forms of concept-afwijking 11 (20 Dec 2026: Veeg, Tijdlijn, Schuif with comments 6.3 kB, the result line, the win and the dropping cap 4.3 kB) about 10 kB more; the tap-to-render limit above is unchanged
   expect(extraCss).toBeLessThan(8 * 1024);
 });
 
