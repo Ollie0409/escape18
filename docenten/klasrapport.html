@@ -251,8 +251,11 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
       var slug = String(S.product || '').replace(/^escape18-/, '');
       return (/^[a-z0-9-]+$/.test(slug) ? get('../' + slug + '/index.html', false).then(lessonOrTitle, function () { return null; }) : Promise.resolve(null)).then(function (L) {
         // Route 18: a class of v1.0 or v1.1 (room ids of that version) reads its rooms and questions from the v1.1 reserve page (same rooms as v1.0).
+        // Since v1.3 (concept-afwijking 12) the cases keep their ids but some puzzles are new: a v1.2 class (a puzzle id the page does not have) reads the v1.2 reserve page.
         var ids = (S.rooms || []).map(function (R) { return R.room; }), has = function (X) { return X && X.rooms && ids.every(function (id) { return X.rooms.some(function (R) { return R.id === id; }); }); };
-        if (slug === 'route-18' && ids.length && !has(L)) return get('../route-18-v11/index.html', false).then(lessonOrTitle, function () { return null; }).then(function (O) { if (has(O)) { S.olderTitle = true; render(S, O); } else render(S, L); });
+        var qOk = function (X) { return has(X) && (S.rooms || []).every(function (R) { var XR = X.rooms.filter(function (Y) { return Y.id === R.room; })[0]; return (R.questions || []).every(function (q) { return XR.questions.some(function (Q) { return Q.id === q.q; }); }); }); };
+        var older = function (u, next) { return get(u, false).then(lessonOrTitle, function () { return null; }).then(function (O) { if (qOk(O) || (has(O) && !next)) { S.olderTitle = true; render(S, O); } else if (next) return next(); else render(S, L); }); };
+        if (slug === 'route-18' && ids.length && !qOk(L)) return older('../route-18-v12/index.html', function () { return older('../route-18-v11/index.html'); });
         render(S, L); });
     }).catch(function () {
       msg('De resultaten konden niet worden opgehaald. Blokkeert het schoolnetwerk script.google.com? Open deze pagina dan op uw telefoon of thuis.');
