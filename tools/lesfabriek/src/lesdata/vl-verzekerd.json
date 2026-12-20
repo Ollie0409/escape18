@@ -1,0 +1,2286 @@
+{
+ "slug": "vl-verzekerd",
+ "title": "Verzekerd voor Vlaanderen",
+ "lead": "Neem een dag de infobalie van een jeugdhuis over. Schade, de familiale, een kot en het ziekenhuis: wie is aansprakelijk, wat betaalt welke verzekering en wat betaal je zelf?",
+ "fictional": "Verzonnen zijn jeugdhuis De Kaai, Inge, de jongeren, Verzekeringen Zandloper, de polissen, de mails, de factuur, het ziekenhuis en de nepmail. De regels zijn echt; bij elke uitleg staat de bron.",
+ "minutes": 22,
+ "variant": "basis",
+ "checked": "2026-12-20",
+ "validUntil": "2027-08-31",
+ "readAid": true,
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Emma let even niet op en stoot in een winkel een vaas om. De vaas breekt. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Emma is niet aansprakelijk, want ze deed het niet expres"
+     ],
+     [
+      "b",
+      "Emma is aansprakelijk: fout, schade en verband"
+     ],
+     [
+      "c",
+      "De winkel betaalt zelf, want het is zijn vaas"
+     ],
+     [
+      "d",
+      "Niemand betaalt iets, het was gewoon pech"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A2",
+    "prompt": "Mila leent de auto van haar ouders en rijdt tegen de poort van de buren. Betaalt de familiale verzekering die schade?",
+    "options": [
+     [
+      "a",
+      "Ja, want de familiale dekt het hele privéleven"
+     ],
+     [
+      "b",
+      "Ja, want Mila woont nog bij haar ouders"
+     ],
+     [
+      "c",
+      "Nee, daarvoor is de autoverzekering (BA Auto)"
+     ],
+     [
+      "d",
+      "Nee, want Mila deed het niet expres"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "A3",
+    "prompt": "Sien laat in haar kot een pan op het vuur staan. Er is brandschade aan het kot. De eigenaar is verzekerd. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Sien is nooit aansprakelijk, want de eigenaar is verzekerd"
+     ],
+     [
+      "b",
+      "Sien blijft als huurder aansprakelijk"
+     ],
+     [
+      "c",
+      "Sien is alleen aansprakelijk als ze het expres deed"
+     ],
+     [
+      "d",
+      "Sien is niet aansprakelijk, want ze is student"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A4",
+    "prompt": "Tim wordt geopereerd. Hij heeft ook een hospitalisatieverzekering. Wie betaalt eerst een deel van de kosten?",
+    "options": [
+     [
+      "a",
+      "Zijn hospitalisatieverzekering, want die is voor het ziekenhuis"
+     ],
+     [
+      "b",
+      "Zijn ziekenfonds (mutualiteit)"
+     ],
+     [
+      "c",
+      "Zijn familiale verzekering, want die dekt zijn privéleven"
+     ],
+     [
+      "d",
+      "Zijn school, want hij is nog leerling"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Welke provincie hoort bij het Vlaamse Gewest?",
+    "options": [
+     [
+      "a",
+      "De provincie Luik"
+     ],
+     [
+      "b",
+      "De provincie Namen"
+     ],
+     [
+      "c",
+      "De provincie Limburg"
+     ],
+     [
+      "d",
+      "De provincie Henegouwen"
+     ]
+    ],
+    "correct": "c",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Noah gooit op een feestje een flesje water om over de laptop van een vriend. De laptop is kapot. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Noah is aansprakelijk: fout, schade en verband"
+     ],
+     [
+      "b",
+      "Noah is niet aansprakelijk, want hij deed het niet expres"
+     ],
+     [
+      "c",
+      "De vriend betaalt zelf, want het is zijn laptop"
+     ],
+     [
+      "d",
+      "Niemand betaalt iets, het was gewoon pech"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B2",
+    "prompt": "Jens rijdt met de auto van een vriend tegen een verkeersbord. Betaalt de familiale verzekering die schade?",
+    "options": [
+     [
+      "a",
+      "Nee, daarvoor is de autoverzekering (BA Auto)"
+     ],
+     [
+      "b",
+      "Ja, want de familiale dekt het hele privéleven"
+     ],
+     [
+      "c",
+      "Nee, want Jens deed het niet expres"
+     ],
+     [
+      "d",
+      "Ja, want Jens woont nog bij zijn ouders"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "Kobe laat in zijn kot het bad overlopen. Er is waterschade aan het kot. De eigenaar is verzekerd. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Kobe is alleen aansprakelijk als hij het expres deed"
+     ],
+     [
+      "b",
+      "Kobe is nooit aansprakelijk, want de eigenaar is verzekerd"
+     ],
+     [
+      "c",
+      "Kobe is niet aansprakelijk, want hij is student"
+     ],
+     [
+      "d",
+      "Kobe blijft als huurder aansprakelijk"
+     ]
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "B4",
+    "prompt": "Nora ligt twee dagen in het ziekenhuis. Ze heeft ook een hospitalisatieverzekering. Wie betaalt eerst een deel van de kosten?",
+    "options": [
+     [
+      "a",
+      "Haar ziekenfonds (mutualiteit)"
+     ],
+     [
+      "b",
+      "Haar hospitalisatieverzekering, want die is voor het ziekenhuis"
+     ],
+     [
+      "c",
+      "Haar familiale verzekering, want die dekt haar privéleven"
+     ],
+     [
+      "d",
+      "Haar school, want ze is nog leerling"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XB",
+    "prompt": "Welke provincie hoort bij het Waalse Gewest?",
+    "options": [
+     [
+      "a",
+      "De provincie Antwerpen"
+     ],
+     [
+      "b",
+      "De provincie Namen"
+     ],
+     [
+      "c",
+      "De provincie Limburg"
+     ],
+     [
+      "d",
+      "De provincie West-Vlaanderen"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "z1-fout",
+   "title": "Wie betaalt de schade?",
+   "where": "mail van Jonas, maandag 14 juni 2027",
+   "intro": "Jonas (18) mailt Inge. Hij en zijn vrienden hadden een drukke week. Er ging van alles stuk. Wie moet de schade betalen?",
+   "docs": {
+    "gevallen": {
+     "type": "table",
+     "title": "Wat er deze week gebeurde",
+     "from": "Notitie van Jonas (verzonnen)",
+     "head": [
+      "Wie",
+      "Wat gebeurde er?"
+     ],
+     "rows": [
+      [
+       "g1",
+       "Jonas (18)",
+       "Kijkt op zijn gsm en fietst tegen een geparkeerde auto. Deuk in de deur."
+      ],
+      [
+       "g2",
+       "Lisa (18)",
+       "Haar hond bijt de broek van een voorbijganger kapot."
+      ],
+      [
+       "g3",
+       "Ayoub (18)",
+       "Wacht aan de bushalte. De wind blaast de fiets van een ander tegen een auto."
+      ],
+      [
+       "g4",
+       "Noor (18)",
+       "Trapt in de tuin een bal hard tegen de ruit van de buren. De ruit breekt."
+      ],
+      [
+       "g5",
+       "Mats (18)",
+       "Laat zijn eigen gsm vallen. Het scherm is stuk."
+      ],
+      [
+       "g6",
+       "Lars (19)",
+       "Leent de auto van zijn mama en botst tegen een geparkeerde bestelwagen."
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Aansprakelijk: je moet de schade van een ander vergoeden. Vergoeden: betalen of herstellen."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Je bent aansprakelijk als drie dingen samen waar zijn. Je maakte een fout. Iemand anders heeft schade. En die schade komt door jouw fout."
+     ],
+     [
+      "r2",
+      "Een fout hoeft niet expres te zijn. Niet opletten of iets niet doen kan ook een fout zijn."
+     ],
+     [
+      "r3",
+      "Je bent ook verantwoordelijk voor schade door je dier. Ouders zijn verantwoordelijk voor hun minderjarige kinderen."
+     ],
+     [
+      "r4",
+      "De familiale verzekering betaalt schade die je in je privéleven aan anderen doet. Een ongeval met een auto valt erbuiten. Daarvoor is er de BA Auto."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "z1a-wie",
+     "type": "sort",
+     "docs": [
+      "gevallen"
+     ],
+     "prompt": "Is deze jongere aansprakelijk voor de schade?",
+     "task": "Kijk per geval: is er een fout, schade bij een ander en een verband? Alleen dan is iemand aansprakelijk.",
+     "buckets": [
+      [
+       "ja",
+       "Aansprakelijk"
+      ],
+      [
+       "nee",
+       "Niet aansprakelijk"
+      ]
+     ],
+     "items": [
+      [
+       "i1",
+       "Jonas: met de fiets tegen een auto"
+      ],
+      [
+       "i2",
+       "Lisa: haar hond bijt een broek kapot"
+      ],
+      [
+       "i3",
+       "Ayoub: de wind blaast een fiets omver"
+      ],
+      [
+       "i4",
+       "Noor: een bal door de ruit van de buren"
+      ],
+      [
+       "i5",
+       "Mats: zijn eigen gsm laten vallen"
+      ],
+      [
+       "i6",
+       "Lars: met de auto tegen een bestelwagen"
+      ]
+     ],
+     "correct": {
+      "i1": "ja",
+      "i2": "ja",
+      "i3": "nee",
+      "i4": "ja",
+      "i5": "nee",
+      "i6": "ja"
+     },
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Lees regel 1. Zijn alle drie de dingen er: een fout, schade bij een ander en een verband?",
+     "consequence": "Wie denkt dat hij niets moet betalen, krijgt later toch een rekening.",
+     "hint": "Begin met de schade: is die bij iemand anders? Kijk dan of er een fout was.",
+     "explain": "Je bent aansprakelijk bij een fout, schade bij een ander en een verband. Niet opletten telt ook als fout.",
+     "short": "Aansprakelijk of niet",
+     "sheet": "Aansprakelijk: Jonas, Lisa, Noor, Lars. Niet: Ayoub (geen fout), Mats (geen schade bij een ander).",
+     "sources": [
+      "wikifinBa"
+     ]
+    },
+    {
+     "id": "z1b-auto",
+     "type": "single",
+     "docs": [
+      "gevallen"
+     ],
+     "prompt": "Voor welke schade betaalt de familiale verzekering niet?",
+     "task": "Vier jongeren zijn aansprakelijk. Lees regel 4. Welke schade valt buiten de familiale?",
+     "options": [
+      [
+       "a",
+       "Voor de deuk die Jonas met zijn fiets maakte"
+      ],
+      [
+       "b",
+       "Voor de broek die de hond van Lisa kapotbeet"
+      ],
+      [
+       "c",
+       "Voor de schade die Lars met de auto maakte"
+      ],
+      [
+       "d",
+       "Voor de ruit die Noor met een bal brak"
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rule": "r4"
+     },
+     "retry": "Lees regel 4. Welk geval gebeurde met een auto?",
+     "consequence": "Lars rekent op de familiale en krijgt een weigering.",
+     "hint": "Een fiets, een hond en een bal horen bij je privéleven. Wat is anders?",
+     "explain": "Schade met een auto valt buiten de familiale. Daarvoor is er de verplichte BA Auto.",
+     "after": [
+      [
+       "them",
+       "Lars",
+       "En wie betaalt de schade aan die bestelwagen dan?"
+      ],
+      [
+       "me",
+       "Jullie",
+       "De BA Auto van de auto van je mama. Die is verplicht."
+      ]
+     ],
+     "short": "Wat de familiale niet betaalt",
+     "sources": [
+      "wikifinBa",
+      "wikifinVerplicht"
+     ]
+    },
+    {
+     "id": "z1c-fabels",
+     "type": "spot",
+     "bonus": true,
+     "docs": [],
+     "prompt": "Welke berichten in de groepschat kloppen niet?",
+     "task": "In de groepschat staan 2 fabels: dingen die mensen denken, maar die niet kloppen. Tik ze aan.",
+     "head": {
+      "kind": "app",
+      "title": "Groepschat Weekend",
+      "from": "doorgestuurd aan Inge"
+     },
+     "lines": [
+      [
+       "t1",
+       "Lisa: Mijn hond deed het, niet ik. Dus ik moet niets betalen."
+      ],
+      [
+       "t2",
+       "Jonas: Ik keek op mijn gsm. Niet opletten is ook een fout."
+      ],
+      [
+       "t3",
+       "Noor: Ik deed het niet expres. Dan ben je nooit aansprakelijk."
+      ],
+      [
+       "t4",
+       "Mats: Mijn eigen gsm is stuk. Er is geen schade bij een ander."
+      ],
+      [
+       "t5",
+       "Lars: Voor een ongeval met de auto is er de BA Auto."
+      ]
+     ],
+     "correct": [
+      "t1",
+      "t3"
+     ],
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Leg elk bericht naast de regels. Moet een fout expres zijn? En wie is verantwoordelijk voor een hond?",
+     "consequence": "Wie deze fabels gelooft, laat een rekening liggen die toch komt.",
+     "hint": "Lees regel 2 en regel 3 nog eens.",
+     "explain": "Voor je dier ben je verantwoordelijk. En niet opletten is ook een fout, ook al was het niet expres.",
+     "short": "Fabels in de groepschat",
+     "sheet": "Fout: bericht 1 (ook voor je hond ben je verantwoordelijk) en bericht 3 (niet opletten is ook een fout).",
+     "sources": [
+      "wikifinBa"
+     ]
+    }
+   ],
+   "digit": "4",
+   "clue": "Tel bij puzzel 1 hoeveel jongeren aansprakelijk zijn. Schrijf dat cijfer op.",
+   "remember": "Schade bij iemand anders? Kijk eerst: was er een fout, is er schade, en is er een verband? Niet opletten is ook een fout.",
+   "teacherNote": "Vraag niet wie al schade had of hoe een gezin verzekerd is. Wijs bij een fout naar de regel, niet naar het antwoord.",
+   "teacherDetail": "Wikifin (FSMA), BA Familiale (aangepast op 20 augustus 2026, gelezen 20 december 2026): \"Om voor een ongeval aansprakelijk te worden gesteld, moeten drie voorwaarden vervuld zijn: je moet een fout hebben begaan, anderen moeten schade hebben geleden en de schade moet het gevolg zijn van die fout.\" \"je kan een fout begaan door iets te doen, maar ook door iets niet te doen of door niet op te letten.\" De verzekering dekt ook schade \"veroorzaakt (...) door mensen, dieren en goederen voor wie je verantwoordelijk bent. Zo zijn ouders verantwoordelijk voor hun minderjarige kinderen\". Geen dekking voor \"de risico's die door een andere verplichte BA-verzekering gedekt moeten zijn, zoals auto-ongevallen. Hiervoor heb je een BA Auto nodig.\" Alle jongeren in deze zaak zijn 18 of ouder, zodat de vraag wie aansprakelijk is niet afhangt van de aansprakelijkheid van ouders. Of iemand werkelijk aansprakelijk is, hangt volgens Wikifin af van de omstandigheden; de verzekeraar onderzoekt het geval per geval. De wettelijke basis (Boek 6 van het nieuwe Burgerlijk Wetboek) is niet bij een wettekst nagekeken.",
+   "discuss": [
+    "Waarom is niet opletten ook een fout?"
+   ],
+   "icon": "oog",
+   "note": "4 van de 6 jongeren zijn aansprakelijk."
+  },
+  {
+   "id": "z2-familiale",
+   "title": "De familiale verzekering",
+   "where": "mail van Femke, dinsdag 15 juni 2027",
+   "intro": "Femke (18) woont nog thuis. Haar ouders hebben een familiale verzekering. Na een druk weekend vraagt ze Inge: wat betaalt die verzekering, en wat niet?",
+   "docs": {
+    "polis": {
+     "type": "contract",
+     "title": "Familiale verzekering van het gezin (stukje)",
+     "parties": "Verzekeringen Zandloper (verzonnen) en het gezin van Femke",
+     "articles": [
+      [
+       "a1",
+       "Wie is verzekerd",
+       "Iedereen die bij het gezin woont, ook een kind op kot."
+      ],
+      [
+       "a2",
+       "Wat is verzekerd",
+       "Schade die een verzekerde in het privéleven aan anderen doet."
+      ],
+      [
+       "a3",
+       "Franchise (vrijstelling)",
+       "€ 250 per schadegeval. Dat deel betaalt de verzekerde zelf."
+      ],
+      [
+       "a4",
+       "Niet verzekerd",
+       "Schade met een auto, schade bij het werk en schade aan iets wat je huurt."
+      ],
+      [
+       "a5",
+       "Jaarpremie",
+       "€ 96."
+      ]
+     ],
+     "note": "Verzonnen en korter gemaakt. Elke polis is anders: lees altijd je eigen contract.",
+     "plain": "Polis: het contract van een verzekering. Franchise of vrijstelling: het deel van de schade dat je zelf betaalt. Jaarpremie: wat je elk jaar voor de verzekering betaalt."
+    },
+    "schade": {
+     "type": "table",
+     "title": "Schade in het weekend",
+     "from": "Notitie van Femke (verzonnen)",
+     "head": [
+      "Wat gebeurde er?",
+      "Schade"
+     ],
+     "rows": [
+      [
+       "s1",
+       "Femke stoot op een feestje de laptop van een vriendin van tafel",
+       "€ 900"
+      ],
+      [
+       "s2",
+       "Haar broer (14) trapt een bal door de ruit van de buren",
+       "€ 380"
+      ],
+      [
+       "s3",
+       "De hond van het gezin bijt de jas van een fietser kapot",
+       "€ 320"
+      ]
+     ],
+     "note": "Verzonnen."
+    },
+    "chat": {
+     "type": "chat",
+     "name": "Sara (verzonnen)",
+     "sub": "app",
+     "selfName": "Femke",
+     "messages": [
+      [
+       "c1",
+       "them",
+       "Die laptop? Geen stress, de familiale betaalt alles.",
+       "20:14"
+      ],
+      [
+       "c2",
+       "me",
+       "Echt alles? Ook mijn eigen gsm, die vorige week viel?",
+       "20:15"
+      ],
+      [
+       "c3",
+       "them",
+       "Natuurlijk, het is toch een verzekering voor het hele gezin.",
+       "20:16"
+      ],
+      [
+       "c4",
+       "me",
+       "Ik vraag het eerst aan Inge.",
+       "20:18"
+      ]
+     ],
+     "note": "Verzonnen gesprek.",
+     "plain": "Familiale verzekering: verzekert schade die jij of je gezin aan anderen doet."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "De familiale verzekering betaalt schade die jij of je gezin in het privéleven aan anderen doet. Ook schade door kinderen en dieren van het gezin telt mee."
+     ],
+     [
+      "r2",
+      "Niet gedekt: schade bij je werk, ook bij een studentenjob. En schade aan iets wat je huurt, zoals een vakantiehuis."
+     ],
+     [
+      "r3",
+      "Ook niet gedekt: ongevallen met een auto. Daarvoor is er de verplichte BA Auto."
+     ],
+     [
+      "r4",
+      "Meestal betaal je zelf een deel van de schade: de franchise of vrijstelling. De verzekering betaalt de rest."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "z2a-franchise",
+     "short": "Wat de verzekering betaalt",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "polis",
+      "schade"
+     ],
+     "prompt": "Hoeveel betaalt de verzekering aan de vriendin van Femke voor de laptop?",
+     "correct": 650,
+     "pointTo": {
+      "doc": "polis",
+      "lines": [
+       "a3"
+      ]
+     },
+     "retry": "Lees artikel 3 van de polis. Welk deel betaalt Femke zelf?",
+     "hint": "Neem € 900 en trek de franchise af.",
+     "explain": "€ 900 min de franchise van € 250 is € 650. De € 250 betaalt Femke zelf.",
+     "sources": [
+      "wikifinBa"
+     ],
+     "task": "Zoek de schade in de tabel en de franchise in de polis. Wat betaalt de verzekering?",
+     "consequence": "Wie de franchise vergeet, rekent op geld dat niet komt."
+    },
+    {
+     "id": "z2b-prive",
+     "type": "sort",
+     "docs": [
+      "polis"
+     ],
+     "prompt": "Betaalt de familiale van het gezin deze schade?",
+     "task": "Lees regel 1 tot 3. Kies dan per geval.",
+     "buckets": [
+      [
+       "ja",
+       "De familiale betaalt"
+      ],
+      [
+       "nee",
+       "De familiale betaalt niet"
+      ]
+     ],
+     "items": [
+      [
+       "i1",
+       "Femke stoot de laptop van een vriendin van tafel"
+      ],
+      [
+       "i2",
+       "Haar broer (14) trapt een bal door de ruit van de buren"
+      ],
+      [
+       "i3",
+       "Femke laat op haar studentenjob een doos glazen van de winkel vallen"
+      ],
+      [
+       "i4",
+       "Haar vader rijdt met de auto tegen de brievenbus van de buren"
+      ],
+      [
+       "i5",
+       "Op vakantie in een gehuurd huisje springt haar broer een bed kapot"
+      ],
+      [
+       "i6",
+       "De hond van het gezin bijt de jas van een fietser kapot"
+      ]
+     ],
+     "correct": {
+      "i1": "ja",
+      "i2": "ja",
+      "i3": "nee",
+      "i4": "nee",
+      "i5": "nee",
+      "i6": "ja"
+     },
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Lees regel 2 en 3. Welke gevallen vallen erbuiten?",
+     "consequence": "Wie denkt dat alles gedekt is, krijgt een rekening die hij niet verwachtte.",
+     "hint": "Vraag per geval: was het werk, een auto of iets wat gehuurd is? Dan betaalt de familiale niet.",
+     "explain": "De familiale dekt je privéleven, ook schade door je broer of je hond. Werk, een auto en iets wat je huurt vallen erbuiten.",
+     "short": "Wat de familiale betaalt",
+     "sheet": "Betaalt: laptop, ruit, jas. Betaalt niet: glazen op de studentenjob (werk), brievenbus (auto), bed in het vakantiehuis (gehuurd).",
+     "sources": [
+      "wikifinBa"
+     ]
+    },
+    {
+     "id": "z2c-chat",
+     "type": "single",
+     "bonus": true,
+     "docs": [
+      "chat"
+     ],
+     "prompt": "Wat antwoord je Femke?",
+     "task": "Lees de chat. Kies het antwoord dat klopt met de regels.",
+     "options": [
+      [
+       "a",
+       "De familiale betaalt ook je eigen gsm."
+      ],
+      [
+       "b",
+       "De familiale betaalt de laptop, min de franchise."
+      ],
+      [
+       "c",
+       "De familiale betaalt niets, want het was op een feestje."
+      ],
+      [
+       "d",
+       "De familiale betaalt alles, ook de franchise."
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r4"
+      ]
+     },
+     "retry": "Lees regel 1 en 4. Wat betaalt de familiale, en wat niet?",
+     "consequence": "Met dat antwoord rekent Femke op geld dat niet komt.",
+     "hint": "Voor wie is de familiale: voor schade aan jezelf of aan anderen?",
+     "explain": "De familiale betaalt schade aan anderen, min de franchise. Je eigen gsm valt erbuiten.",
+     "after": [
+      [
+       "them",
+       "Femke",
+       "Dus mijn eigen gsm betaal ik zelf?"
+      ],
+      [
+       "me",
+       "Jullie",
+       "Ja. De familiale is voor schade die je aan anderen doet."
+      ]
+     ],
+     "short": "Wat antwoord je Femke?",
+     "sources": [
+      "wikifinBa"
+     ]
+    }
+   ],
+   "digit": "2",
+   "clue": "Hoeveel euro is de franchise in de polis? Neem het eerste cijfer.",
+   "remember": "Lees de polis van de familiale: wat dekt ze, en hoe groot is de franchise? Werk, een auto en iets wat je huurt vallen erbuiten.",
+   "teacherNote": "Vraag niet of het gezin van een leerling een familiale heeft. Verzekeringen Zandloper en de polis zijn verzonnen.",
+   "teacherDetail": "Wikifin (FSMA), BA Familiale (aangepast op 20 augustus 2026, gelezen 20 december 2026): de verzekering \"neemt (een deel van) de vergoeding op zich die je moet betalen als je in je privéleven schade veroorzaakt aan derden\"; verzekerd zijn ook personen die bij je wonen, \"zelfs al verblijven ze niet op jouw adres (bijvoorbeeld: kotstudenten (...))\"; niet gedekt: \"Schade veroorzaakt in het kader van een contractuele relatie. Je huurt bijvoorbeeld een huis aan zee en je kinderen vernielen een lattenbodem door op het bed te springen.\" en \"Ongevallen in het kader van een beroepsactiviteit\". Franchise: \"Die franchise is het deel van de schade waarvoor je zelf moet opdraaien\" (voorbeeld van Wikifin: 1500 euro schade, 200 euro franchise, de verzekeraar betaalt 1300 euro). \"Een dergelijke verzekering wordt dan ook sterk aanbevolen.\" Wikifin, Is een verzekering verplicht? (gelezen 20 december 2026): \"Voor particulieren zijn er maar weinig verplichte verzekeringen. De bekendste zijn de BA auto, de verplichte ziekteverzekering via je mutualiteit (...)\". Wie precies verzekerd is, verschilt van contract tot contract.",
+   "discuss": [
+    "Waarom raadt Wikifin een familiale sterk aan, ook al is ze niet verplicht?"
+   ],
+   "icon": "pen",
+   "note": "De franchise is € 250. Het eerste cijfer is 2.",
+   "recall": {
+    "q": "De hond van Lisa bijt een broek kapot. Wie is verantwoordelijk?",
+    "options": [
+     [
+      "a",
+      "Lisa, want het is haar hond"
+     ],
+     [
+      "b",
+      "Niemand, want een hond maakt geen fout"
+     ],
+     [
+      "c",
+      "De voorbijganger, want hij liep te dicht"
+     ]
+    ],
+    "correct": "a",
+    "fix": "Je bent verantwoordelijk voor schade door je dier.",
+    "sources": [
+     "wikifinBa"
+    ]
+   }
+  },
+  {
+   "id": "z3-kot",
+   "title": "Op kot",
+   "where": "mail van Robbe, woensdag 16 juni 2027",
+   "intro": "Robbe (19) woont op kot in Leuven. Hij liet de kraan openstaan en ging naar de les. Zijn kot liep onder water: de vloer en een muur zijn beschadigd. Wie betaalt dat?",
+   "docs": {
+    "mail": {
+     "type": "letter",
+     "kind": "Mail (verzonnen)",
+     "from": "Verhuur Dijleblik (verzonnen)",
+     "place": "woensdag 16 juni 2027",
+     "greeting": "Dag Robbe,",
+     "lines": [
+      [
+       "m1",
+       "Het water beschadigde de vloer en een muur van je kot."
+      ],
+      [
+       "m2",
+       "Het herstel kost € 1.500."
+      ],
+      [
+       "m3",
+       "Ik heb een woonverzekering voor het gebouw. Kijk jij na hoe jij verzekerd bent?"
+      ]
+     ],
+     "sign": "Verhuur Dijleblik",
+     "note": "Verzonnen mail.",
+     "plain": "Woonverzekering of brandverzekering: verzekert een woning tegen onder meer brand en waterschade. Huurder: wie een woning of kot huurt."
+    },
+    "notitie": {
+     "type": "table",
+     "title": "Mijn gegevens",
+     "from": "Notitie van Robbe (verzonnen)",
+     "head": [
+      "Wat",
+      "Hoe zit het?"
+     ],
+     "rows": [
+      [
+       "n1",
+       "Ingeschreven (gedomicilieerd)",
+       "Bij mijn ouders in Hasselt"
+      ],
+      [
+       "n2",
+       "Woonverzekering van mijn ouders",
+       "Dekt ze mijn kot? Nog vragen."
+      ],
+      [
+       "n3",
+       "Eigen woonverzekering",
+       "Nee"
+      ]
+     ],
+     "note": "Verzonnen.",
+     "plain": "Gedomicilieerd: officieel ingeschreven op een adres."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "Heeft de eigenaar een woonverzekering? Dan blijf je als huurder toch aansprakelijk voor schade aan het kot."
+     ],
+     [
+      "r2",
+      "Een kot kan op drie manieren verzekerd zijn. 1. Via de woonverzekering van je ouders, als je daar nog gedomicilieerd bent. 2. Met een eigen woonverzekering. 3. Via de verhuurder, met afstand van verhaal tegenover de huurders."
+     ],
+     [
+      "r3",
+      "De familiale betaalt geen schade aan iets wat je huurt, dus ook niet aan je kot zelf. Schade aan anderen, zoals een gewonde kotgenoot, kan ze wel dekken als je nog bij je ouders gedomicilieerd bent."
+     ],
+     [
+      "r4",
+      "In de regels voor studentenhuur staat geen verplichte brandverzekering, zoals bij een gewone huurwoning. De Vlaamse overheid zegt wel: huurder en verhuurder sluiten best een brandverzekering af."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "z3a-wie",
+     "type": "single",
+     "docs": [
+      "mail"
+     ],
+     "prompt": "Wie is aansprakelijk voor de schade van € 1.500?",
+     "task": "Lees de mail en regel 1. Wie moet voor de schade opdraaien?",
+     "options": [
+      [
+       "a",
+       "Robbe betaalt niets: de eigenaar heeft een verzekering"
+      ],
+      [
+       "b",
+       "Robbe is aansprakelijk, want hij is de huurder"
+      ],
+      [
+       "c",
+       "Robbe betaalt alleen als hij het bewust deed"
+      ],
+      [
+       "d",
+       "Robbe betaalt niets, want hij is nog student"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r1"
+     },
+     "retry": "Lees regel 1. Verandert de verzekering van de eigenaar iets?",
+     "consequence": "Robbe denkt dat hij niets moet. Dan krijgt hij later een rekening van € 1.500.",
+     "hint": "Wie huurt het kot? Lees regel 1.",
+     "explain": "Ook als de eigenaar verzekerd is, blijft de huurder aansprakelijk voor schade aan het kot.",
+     "after": [
+      [
+       "them",
+       "Robbe",
+       "Oei. En hoe had ik dat kunnen verzekeren?"
+      ],
+      [
+       "me",
+       "Jullie",
+       "Op drie manieren. Vraag eerst wat de verzekering van je ouders dekt."
+      ]
+     ],
+     "short": "Wie is aansprakelijk?",
+     "sources": [
+      "wikifinKot"
+     ]
+    },
+    {
+     "id": "z3b-lijst",
+     "type": "spot",
+     "docs": [
+      "notitie"
+     ],
+     "prompt": "Welke zinnen in het lijstje van Robbe kloppen niet?",
+     "task": "Robbe schreef op hoe een kot verzekerd kan zijn. Er staan 2 fouten in. Tik ze aan.",
+     "head": {
+      "kind": "notitie",
+      "title": "Lijstje van Robbe",
+      "from": "na een gesprek met een vriend"
+     },
+     "lines": [
+      [
+       "l1",
+       "Via de woonverzekering van mijn ouders, als ik daar gedomicilieerd ben."
+      ],
+      [
+       "l2",
+       "Met een eigen woonverzekering."
+      ],
+      [
+       "l3",
+       "Is de eigenaar verzekerd, dan ben ik als huurder nooit aansprakelijk."
+      ],
+      [
+       "l4",
+       "Via de verhuurder, met afstand van verhaal tegenover de huurders."
+      ],
+      [
+       "l5",
+       "De familiale van mijn ouders betaalt ook de schade aan mijn kot zelf."
+      ],
+      [
+       "l6",
+       "Mijn laptop en mijn kleren zijn niet in elke polis gedekt."
+      ]
+     ],
+     "correct": [
+      "l3",
+      "l5"
+     ],
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Leg elke zin naast de regels. Wat zegt regel 1 over de eigenaar? En regel 3 over de familiale?",
+     "consequence": "Wie dit lijstje gelooft, denkt dat hij verzekerd is en is het niet.",
+     "hint": "Lees regel 1 en regel 3 nog eens.",
+     "explain": "Ook als de eigenaar verzekerd is, blijf je aansprakelijk. De familiale betaalt geen schade aan iets wat je huurt.",
+     "short": "Fouten in het lijstje",
+     "sheet": "Fout: zin 3 (je blijft als huurder aansprakelijk) en zin 5 (de familiale betaalt geen schade aan het kot zelf).",
+     "sources": [
+      "wikifinKot",
+      "wikifinBa"
+     ]
+    },
+    {
+     "id": "z3c-plicht",
+     "type": "single",
+     "bonus": true,
+     "docs": [],
+     "prompt": "Een vriend van Robbe zegt: \"Een brandverzekering voor een kot is onzin. Het is toch niet verplicht.\" Wat klopt?",
+     "task": "Lees regel 1 en regel 4. Wat is waar?",
+     "options": [
+      [
+       "a",
+       "Niet verplicht in de huurregels, maar wel aangeraden"
+      ],
+      [
+       "b",
+       "Niet nodig, want op kot ben je nooit zelf aansprakelijk"
+      ],
+      [
+       "c",
+       "Niet nodig, want de verhuurder moet alles betalen"
+      ],
+      [
+       "d",
+       "Niet nodig, want de hogeschool verzekert elk kot"
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r4"
+      ]
+     },
+     "retry": "Lees regel 4. Lees dan regel 1: ben je op kot aansprakelijk?",
+     "consequence": "Wie zo denkt, betaalt na een brand alles zelf.",
+     "hint": "Regel 4 zegt wat de overheid aanraadt. Regel 1 zegt wie aansprakelijk blijft.",
+     "explain": "In de regels voor studentenhuur staat de plicht niet. Maar je blijft aansprakelijk, en de Vlaamse overheid raadt een brandverzekering aan.",
+     "short": "Verplicht of aangeraden?",
+     "sources": [
+      "codexHuur",
+      "wonenKot"
+     ]
+    }
+   ],
+   "digit": "3",
+   "clue": "Op hoeveel manieren kan een kot verzekerd zijn? Schrijf dat cijfer op.",
+   "remember": "Vraag voor je op kot gaat hoe je kot verzekerd is: via je ouders, met een eigen woonverzekering of via de verhuurder. Kijk ook of je spullen gedekt zijn.",
+   "teacherNote": "Vraag niet wie op kot gaat of hoe het gezin verzekerd is.",
+   "teacherDetail": "Wikifin (FSMA), Moet je voor een kotstudent een woonverzekering afsluiten? (aangepast op 8 juni 2026, gelezen 20 december 2026): \"Zelfs als de eigenaar van het pand een woonverzekering heeft, blijft je zoon als huurder aansprakelijk voor de schade.\" Drie mogelijkheden: de woonverzekering van de ouders \"als het kind nog bij hen gedomicilieerd is\", een eigen woonverzekering, of de verhuurder sluit een woonverzekering \"met de optie 'afstand van verhaal' tegenover de huurders\" (de verhuurder mag de meerkosten doorrekenen in de huurlasten). \"Vergeet niet om na te gaan of de inboedel van het studentenkot gedekt is bij brand of waterschade. Dat is niet in alle polissen het geval.\" Een gewonde kotgenoot: gedekt door de BA Familiale van de ouders \"als je kind nog bij jou gedomicilieerd is\". Wikifin, BA Familiale: schade \"in het kader van een contractuele relatie\" (zoals een gehuurd huis) is niet gedekt. Verzekeringsplicht: artikel 29 van het Vlaams Woninghuurdecreet (Codex Vlaanderen, gelezen 20 december 2026) verplicht de huurder van een hoofdverblijfplaats (titel II) om \"zijn aansprakelijkheid voor brand en waterschade te verzekeren\". Titel III (studentenhuur, artikel 53 tot 65) verklaart alleen artikel 8, 9, 12, 25 tot 28, 39 en hoofdstuk 5 van titel II (behalve artikel 46 en 50) van toepassing, artikel 29 dus niet. De brochure van Wonen-Vlaanderen over studentenhuurovereenkomsten noemt bij \"Wie is aansprakelijk voor brand?\" artikel 1733 van het Burgerlijk Wetboek (de huurder is aansprakelijk, tenzij hij bewijst dat de brand buiten zijn schuld ontstond; aanvullend recht) en zegt: \"Beide partijen sluiten dan ook best een brandverzekering af.\" Een kotcontract kan zelf een verzekering vragen; dat is hier niet nagekeken. Juridisch nog te laten bevestigen.",
+   "discuss": [
+    "Waarom blijft een huurder aansprakelijk, ook als de eigenaar verzekerd is?"
+   ],
+   "icon": "sleutel",
+   "note": "Een kot kan op 3 manieren verzekerd zijn.",
+   "recall": {
+    "q": "Wat is de franchise van een verzekering?",
+    "options": [
+     [
+      "a",
+      "Het deel van de schade dat je zelf betaalt"
+     ],
+     [
+      "b",
+      "Wat je elk jaar voor de verzekering betaalt"
+     ],
+     [
+      "c",
+      "Het hoogste bedrag dat de verzekering betaalt"
+     ]
+    ],
+    "correct": "a",
+    "fix": "De franchise of vrijstelling betaal je zelf. De verzekering betaalt de rest.",
+    "sources": [
+     "wikifinBa"
+    ]
+   }
+  },
+  {
+   "id": "z4-ziekenhuis",
+   "title": "In het ziekenhuis",
+   "where": "mail van Lien, donderdag 17 juni 2027",
+   "intro": "Lien (18) brak haar enkel bij het sporten. Ze lag 3 dagen in het ziekenhuis, op een eenpersoonskamer. Nu is de factuur er. Lien heeft daarnaast een hospitalisatieverzekering.",
+   "docs": {
+    "factuur": {
+     "type": "table",
+     "title": "Ziekenhuisfactuur van Lien (stukje)",
+     "from": "Ziekenhuis Scheldeoever (verzonnen)",
+     "head": [
+      "Post",
+      "Bedrag"
+     ],
+     "rows": [
+      [
+       "f1",
+       "Verblijf, 3 dagen",
+       "€ 1.650"
+      ],
+      [
+       "f2",
+       "Operatie en artsen",
+       "€ 1.200"
+      ],
+      [
+       "f3",
+       "Geneesmiddelen",
+       "€ 150"
+      ],
+      [
+       "f4",
+       "Kamersupplement eenpersoonskamer",
+       "€ 300"
+      ],
+      [
+       "f5",
+       "Betaald door het ziekenfonds",
+       "€ 2.700"
+      ]
+     ],
+     "note": "Verzonnen en korter gemaakt. Een echte factuur heeft meer regels.",
+     "plain": "Ziekenfonds of mutualiteit: betaalt een groot deel van je zorgkosten. Kamersupplement: een extra prijs voor een eenpersoonskamer."
+    },
+    "polis": {
+     "type": "contract",
+     "title": "Hospitalisatieverzekering van Lien (stukje)",
+     "parties": "Verzekeringen Zandloper (verzonnen) en Lien",
+     "articles": [
+      [
+       "a1",
+       "Kamer",
+       "Gedekt: een tweepersoonskamer of een gemeenschappelijke kamer."
+      ],
+      [
+       "a2",
+       "Wat we betalen",
+       "Wat na het ziekenfonds overblijft, voor zover deze polis het dekt."
+      ],
+      [
+       "a3",
+       "Franchise",
+       "€ 100 per opname."
+      ],
+      [
+       "a4",
+       "Voor en na de opname",
+       "Kosten tot 1 maand voor en tot 3 maanden na de opname."
+      ]
+     ],
+     "note": "Verzonnen. Elke hospitalisatieverzekering is anders: lees je eigen polis.",
+     "plain": "Hospitalisatieverzekering: een extra verzekering voor kosten in het ziekenhuis. Opname: de tijd dat je in het ziekenhuis ligt."
+    }
+   },
+   "rules": {
+    "title": "Regels",
+    "lines": [
+     [
+      "r1",
+      "De ziekteverzekering via je mutualiteit (ziekenfonds) is verplicht. Bij een opname stuurt het ziekenhuis een deel van de factuur rechtstreeks naar je ziekenfonds."
+     ],
+     [
+      "r2",
+      "Een hospitalisatieverzekering is een aanvulling. Ze betaalt pas na je mutualiteit, en alleen wat in je polis staat."
+     ],
+     [
+      "r3",
+      "In een tweepersoonskamer of een gemeenschappelijke kamer betaal je geen kamersupplement. In een eenpersoonskamer kan dat wel."
+     ],
+     [
+      "r4",
+      "Dekt je polis een tweepersoonskamer en kies je een eenpersoonskamer? Dan betaalt je hospitalisatieverzekering die supplementen niet."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "z4a-rest",
+     "short": "Wat na het ziekenfonds overblijft",
+     "type": "number",
+     "unit": "€",
+     "docs": [
+      "factuur"
+     ],
+     "prompt": "Hoeveel euro van de factuur blijft er over na het ziekenfonds?",
+     "correct": 600,
+     "pointTo": {
+      "doc": "factuur",
+      "lines": [
+       "f5"
+      ]
+     },
+     "retry": "Tel de eerste vier regels van de factuur op. Trek dan af wat het ziekenfonds betaalde.",
+     "hint": "€ 1.650 + € 1.200 + € 150 + € 300 is € 3.300.",
+     "explain": "Samen kost het € 3.300. Het ziekenfonds betaalde € 2.700, dus er blijft € 600 over.",
+     "sources": [
+      "rizivZh"
+     ],
+     "task": "Tel alle kosten op. Trek af wat het ziekenfonds al betaalde.",
+     "consequence": "Wie alleen naar één regel kijkt, schrikt later van de rest."
+    },
+    {
+     "id": "z4b-wie",
+     "type": "sort",
+     "docs": [
+      "polis"
+     ],
+     "prompt": "Wie betaalt deze kosten van Lien?",
+     "task": "Lees de polis van Lien en regel 2 tot 4. Kies dan per regel.",
+     "buckets": [
+      [
+       "verz",
+       "De hospitalisatieverzekering"
+      ],
+      [
+       "zelf",
+       "Lien zelf"
+      ]
+     ],
+     "items": [
+      [
+       "i1",
+       "Het kamersupplement van € 300 voor de eenpersoonskamer"
+      ],
+      [
+       "i2",
+       "De franchise van € 100"
+      ],
+      [
+       "i3",
+       "Het deel van operatie en verblijf dat het ziekenfonds niet betaalde"
+      ],
+      [
+       "i4",
+       "Een controle bij de arts 6 weken na de opname"
+      ],
+      [
+       "i5",
+       "Een controle bij de arts 5 maanden na de opname"
+      ]
+     ],
+     "correct": {
+      "i1": "zelf",
+      "i2": "zelf",
+      "i3": "verz",
+      "i4": "verz",
+      "i5": "zelf"
+     },
+     "pointTo": [
+      {
+       "rules": [
+        "r2",
+        "r4"
+       ]
+      },
+      {
+       "doc": "polis",
+       "lines": [
+        "a3",
+        "a4"
+       ]
+      }
+     ],
+     "retry": "Lees artikel 1, 3 en 4 van de polis. Welke kosten vallen erbuiten?",
+     "consequence": "Wie denkt dat de verzekering alles betaalt, krijgt een rekening die hij niet verwachtte.",
+     "hint": "Kijk naar de kamer, de franchise en de 3 maanden in de polis.",
+     "explain": "De verzekering betaalt na het ziekenfonds wat de polis dekt. Het supplement, de franchise en wat na 3 maanden komt, betaalt Lien zelf.",
+     "short": "Verzekering of Lien zelf",
+     "sheet": "Verzekering: rest van operatie en verblijf, controle na 6 weken. Lien zelf: kamersupplement, franchise, controle na 5 maanden.",
+     "sources": [
+      "wikifinHospi"
+     ]
+    },
+    {
+     "id": "z4c-kamer",
+     "type": "single",
+     "bonus": true,
+     "docs": [],
+     "prompt": "Ruben wordt volgende maand geopereerd. Hij wil geen supplementen betalen. Wat kiest hij op de opnameverklaring?",
+     "task": "Lees regel 3. Welke kamer kost geen supplement?",
+     "options": [
+      [
+       "a",
+       "Een eenpersoonskamer, want daar is het rustig"
+      ],
+      [
+       "b",
+       "Een tweepersoonskamer of een gemeenschappelijke kamer"
+      ],
+      [
+       "c",
+       "Een eenpersoonskamer, want een verzekering betaalt toch alles"
+      ],
+      [
+       "d",
+       "Een kamer met een eigen badkamer en een tv"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rule": "r3"
+     },
+     "retry": "Lees regel 3 nog eens. In welke kamers is er geen supplement?",
+     "consequence": "Met een eenpersoonskamer kan Ruben supplementen moeten betalen.",
+     "hint": "Op welke kamers mag geen kamersupplement?",
+     "explain": "In een twee- of meerpersoonskamer betaal je geen kamersupplement. De arts mag er dan ook geen honorariumsupplement vragen.",
+     "short": "Welke kamer kiezen?",
+     "sources": [
+      "rizivZh"
+     ]
+    }
+   ],
+   "digit": "6",
+   "clue": "Hoeveel euro bleef er bij puzzel 1 over na het ziekenfonds? Neem het eerste cijfer.",
+   "remember": "Kies in het ziekenhuis een tweepersoonskamer als je geen supplementen wilt. Je mutualiteit betaalt eerst, een hospitalisatieverzekering daarna. Vragen over je factuur? Vraag het aan je mutualiteit.",
+   "teacherNote": "Vraag niet wie al in het ziekenhuis lag of welke verzekering het gezin heeft. Ziekte kan gevoelig zijn.",
+   "teacherDetail": "RIZIV, Verzorging in ziekenhuizen (gelezen 20 december 2026): \"Het ziekenhuis factureert de kosten die de verplichte ziekteverzekering (verzekering voor geneeskundige verzorging) draagt, rechtstreeks aan uw ziekenfonds.\" \"Een twee- of meerpersoonskamer is standaard: u betaalt geen kamersupplement.\" \"Hebt u een twee- of meerpersoonskamer, dan mag de arts nooit een honorariumsupplement aanrekenen.\" \"Er mag u geen enkel supplement worden aangerekend voor een verblijf in een eenpersoonskamer indien u op de opnameverklaring de keuze maakte voor een twee- of meerpersoonskamer.\" \"Bij vragen over uw ziekenhuisfactuur kan u steeds de mutualiteit te contacteren\". Wikifin, Wat dekt de hospitalisatieverzekering? (aangepast op 23 januari 2026): \"De hospitalisatieverzekering vormt een aanvulling op de verplichte verzekering 'gezondheidszorg'. De kosten die je moet betalen, worden dus pas na tussenkomst van je mutualiteit of de Hulpkas terugbetaald.\" Ambulante kosten \"Meestal (...) één maand vóór en drie maanden na je hospitalisatie\"; vaak een franchise; het voorbeeld van de eenpersoonskamer bij een polis voor een tweepersoonskamer. De factuur, de polis en de bedragen in deze zaak zijn verzonnen. Echte bedragen (alleen voor de leerkracht, RIZIV, vanaf 1 januari 2026): een kind ten laste betaalt voor de verpleegdagprijs € 34,59 de eerste dag en € 7,32 vanaf de tweede dag.",
+   "discuss": [
+    "Waarom kiezen mensen soms toch een eenpersoonskamer?"
+   ],
+   "icon": "hart",
+   "note": "Er blijft € 600 over. Het eerste cijfer is 6.",
+   "recall": {
+    "q": "Betaalt de familiale van je ouders schade aan je kot zelf?",
+    "options": [
+     [
+      "a",
+      "Ja, altijd"
+     ],
+     [
+      "b",
+      "Nee, want je huurt het kot"
+     ],
+     [
+      "c",
+      "Alleen als je het expres deed"
+     ]
+    ],
+    "correct": "b",
+    "fix": "De familiale betaalt geen schade aan iets wat je huurt. Daarvoor is er een woonverzekering.",
+    "sources": [
+     "wikifinBa",
+     "wikifinKot"
+    ]
+   }
+  }
+ ],
+ "debrief": [
+  "Klopt het of klopt het niet? Bespreek het samen. In de klas stem je straks met je vingers: 1 is klopt, 2 is klopt niet.",
+  "Stelling 1. Wie iets niet expres stukmaakt, is nooit aansprakelijk.",
+  "Stelling 2. De familiale van je ouders betaalt ook schade aan je kot zelf.",
+  "Stelling 3. Een hospitalisatieverzekering betaalt pas na je mutualiteit.",
+  "Stelling 4. In een tweepersoonskamer betaal je een kamersupplement.",
+  "Welke regel geldt het eerst voor jou, en wat doe je er deze week mee?"
+ ],
+ "plan": {
+  "intro": "Kies één ding. Zet er een moment bij.",
+  "when": [
+   "ik op kot ga",
+   "ik schade maak bij iemand anders",
+   "ik in het ziekenhuis moet"
+  ],
+  "then": [
+   "vraag ik hoe mijn kot verzekerd is",
+   "lees ik de polis van onze familiale",
+   "kies ik een tweepersoonskamer",
+   "vraag ik mijn mutualiteit om uitleg bij de factuur"
+  ],
+  "within": [
+   "een dag",
+   "een week",
+   "twee weken"
+  ]
+ },
+ "slip": {
+  "title": "Mijn overzicht",
+  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
+  "fields": [
+   {
+    "label": "Zo wordt mijn kot (later) verzekerd:",
+    "lines": 1
+   },
+   {
+    "label": "Ik weet wat een familiale verzekering dekt:",
+    "hint": "ja / nee / vanaf nu (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "In het ziekenhuis kies ik:",
+    "hint": "tweepersoonskamer / eenpersoonskamer / weet ik nog niet (omcirkel)",
+    "lines": 0
+   },
+   {
+    "label": "Eén vraag aan iemand die ik vertrouw:",
+    "lines": 2
+   }
+  ],
+  "footer": "Vragen over een ziekenhuisfactuur? Je mutualiteit helpt. Een geschil met je verzekeraar? Eerst de verzekeraar zelf, daarna de Ombudsman van de Verzekeringen (ombudsman-insurance.be)."
+ },
+ "teacher": {
+  "level": "Derde graad secundair onderwijs (Vlaanderen)",
+  "audience": [
+   "Voor de derde graad secundair onderwijs (5e en 6e jaar), alle finaliteiten. Bruikbaar in economie, burgerschap, leerlingenbegeleiding of een projectles. Vier zaken: aansprakelijkheid, de familiale verzekering, op kot en het ziekenhuis.",
+   "Gecontroleerd op 20 december 2026 bij officiële Belgische en Vlaamse bronnen (Wikifin van de FSMA, RIZIV, Codex Vlaanderen, Wonen-Vlaanderen, de Ombudsman van de Verzekeringen). De personen, het jeugdhuis, Verzekeringen Zandloper, de polissen, de factuur, het ziekenhuis en de nepmail zijn verzonnen.",
+   "Dit is een Vlaamse demoversie. Ze is nog niet getest in een klas en niet openbaar. Een Vlaamse leerkracht leest de taal nog na. De les stuurt niets: geen antwoorden, geen namen."
+  ],
+  "goal": "1. De leerling legt uit wanneer je aansprakelijk bent: een fout, schade bij een ander en een verband. 2. De leerling weet wat de familiale verzekering (BA privéleven) dekt en wat niet (geen auto, geen werk, niets wat je huurt), en rekent met een franchise. 3. De leerling weet dat je op kot aansprakelijk blijft voor schade aan het kot, en op welke drie manieren een kot verzekerd kan zijn. 4. De leerling onderscheidt de verplichte ziekteverzekering via de mutualiteit van een hospitalisatieverzekering, en weet welke kamer geen supplement kost. Sluit aan bij sleutelcompetentie 11 (eindterm 11.04, derde graad, alle finaliteiten) en bij burgerschap.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Klassikale start",
+    "text": "Laat de duo's hun gsm of laptop alvast pakken en de link openen. Stel een open vraag, bijvoorbeeld: wat kan er misgaan als je op kot gaat? Noem nog geen regel: die komen na de startcheck. Vraag niet naar eigen ervaringen. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Uitleg en inloggen",
+    "text": "Zet de link vooraf op het leerplatform. Tik in de klas op Start de les en zet de klascode op het bord. Zeg: de verhalen zijn verzonnen, de regels zijn echt. Duo's werken op één scherm: één leest voor, één tikt. Wissel per zaak. Geen accounts, er wordt niets verstuurd."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Zeg: de eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Elk duo beantwoordt vier vragen en een controlevraag over een ander onderwerp (vorm A of B). Geef geen hints."
+   },
+   {
+    "from": 6,
+    "to": 28,
+    "title": "Escape",
+    "text": "Start de klastimer van 22 minuten. Eerst een korte proloog, dan vier zaken. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van de checklist. Op het bord staat per zaak een richttijd. Snelle duo's krijgen vanzelf bonuspuzzels. Kast open? Dan eerst de eindcheck en daarna de eindbaas: snelle vragen tegen de klok, 2 tot 4 minuten. Elke ster geeft 5 seconden starttijd; die staat vast bij de open kast, dus de eindcheck mag rustig."
+   },
+   {
+    "at": 28,
+    "title": "Stop",
+    "text": "Staat de klastimer op 00:00? Dan gaat elk duo via We stoppen naar de eindcheck, ook wie nog niet klaar is. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor."
+   },
+   {
+    "from": 28,
+    "to": 31,
+    "title": "Eindcheck",
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag. Daarna ziet elk duo wat het goed had, voor en na. Wie de kast al open had, speelt intussen de eindbaas uit."
+   },
+   {
+    "from": 31,
+    "to": 39,
+    "title": "Nabespreken",
+    "text": "Score (1 minuut): wie had bij de startcheck 3 of 4 goed, en bij de eindcheck? Schrijf het hoogste getal van de eindbaas als klasrecord op het bord, zonder naam. Dan de vier stellingen van het eindscherm: iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geeft u het antwoord. Stelling 3 klopt, de andere drie kloppen niet; de antwoorden staan op de verbetersleutel. Noem de hulp: vragen over een ziekenhuisfactuur gaan naar de mutualiteit; bij een geschil met een verzekeraar eerst de verzekeraar zelf, daarna de Ombudsman van de Verzekeringen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mijn overzicht",
+    "text": "Iedereen kiest een eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Voor inloggen dat uitloopt. De escape stopt altijd als de klastimer op 00:00 staat. Loopt de les uit? Schrap eerst de klassikale start, nooit de nabespreking."
+   }
+  ],
+  "materials": [
+   "een gsm, laptop of Chromebook per duo",
+   "een digibord of beamer voor de klastimer",
+   "1 papiertje \"Mijn overzicht\" per leerling (vooraf afgedrukt, als je het gebruikt)",
+   "het leerkrachtenblad (pdf) met de verbetersleutel"
+  ],
+  "tip": "Elke zaak heeft twee puzzels in verschillende vormen: een getal, sorteren, een keuze of fouten aantikken. Na een fout ziet het duo hoeveel er goed was, een tip en een gevolg in het verhaal, en leest het eerst 10 seconden. Na twee fouten ziet het het goede antwoord. Elke puzzel die in één keer goed is, zonder hint, geeft een ster. Een duo dat voorligt, krijgt een bonuspuzzel; die kan de rang alleen hoger maken. Zeg tegen de klas: overleg eerst, dan pas tikken.",
+  "care": [
+   "Schade, ziekte en geld zijn gevoelige onderwerpen. Sommige leerlingen of hun gezin hebben geen verzekering, schulden of zorgen over gezondheid. Vraag niet naar eigen ervaringen of naar de situatie thuis. Praat alleen over de personages.",
+   "Vertelt een leerling toch iets? Zeg: bedankt dat je het zegt, we praten er straks apart over. Verwijs naar de klastitularis, het CLB of het CAW. Is het dringend? Meld het dezelfde dag aan het zorgteam van de school.",
+   "Niet iedereen gaat op kot of heeft een familiale. Vraag niet wie verzekerd is of wie al in het ziekenhuis lag.",
+   "Verzekeringen Zandloper en alle polissen zijn verzonnen. Noem geen echte verzekeraar als goed of slecht voorbeeld en geef geen advies om een product te kopen. Welke verzekering iemand nodig heeft, hangt af van zijn situatie."
+  ],
+  "faq": [
+   {
+    "q": "Moeten leerlingen een account maken?",
+    "a": "Nee. Leerlingen maken geen account en geven geen naam in. De les stuurt niets: geen antwoorden, geen namen, geen feedback."
+   },
+   {
+    "q": "Zijn de regels actueel?",
+    "a": "Elke regel heeft een bron en een datum (gecontroleerd op 20 december 2026). Alle bedragen in de polissen en de factuur zijn verzonnen. Kijk na 31 augustus 2027 alles opnieuw na."
+   },
+   {
+    "q": "Is een brandverzekering voor een kot verplicht?",
+    "a": "Bij een gewone huurwoning verplicht artikel 29 van het Vlaams Woninghuurdecreet de huurder zich te verzekeren tegen brand en waterschade. Titel III over studentenhuur noemt de artikelen die ook voor een kot gelden; artikel 29 staat daar niet bij. Wonen-Vlaanderen: \"Beide partijen sluiten dan ook best een brandverzekering af.\" Een kotcontract kan zelf een verzekering vragen. Juridisch nog te laten bevestigen."
+   },
+   {
+    "q": "Waarom noemt de les geen echte verzekeraars of prijzen?",
+    "a": "Lesmateriaal mag geen productreclame zijn. Verzekeringen Zandloper, de polissen en de jaarpremie zijn verzonnen. Wikifin heeft een vergelijkingstool voor wie echte polissen wil vergelijken."
+   },
+   {
+    "q": "Wat als je het niet eens bent met je verzekeraar?",
+    "a": "De Ombudsman van de Verzekeringen (ombudsman-insurance.be): \"Bespreek eerst het probleem met de tussenpersoon in verzekeringen of met de verzekeringsonderneming in kwestie.\" Blijft er een geschil, dan kan je je klacht schriftelijk indienen bij de Ombudsman."
+   },
+   {
+    "q": "Wat is de eindbaas?",
+    "a": "Na de eindcheck speelt een duo dat de kast opende snelle vragen tegen de klok, met een nepmail om de tekens van nep aan te tikken. Dat telt niet mee voor de meting en er wordt niets van verstuurd. Alleen het hoogste getal blijft als record op het toestel."
+   },
+   {
+    "q": "Hoort dit bij de eindtermen?",
+    "a": "De les sluit aan bij sleutelcompetentie 11 (financiële en economische competenties), eindterm 11.04 voor de derde graad: \"De leerlingen lichten verantwoordelijkheid en aansprakelijkheid bij een schadegeval toe.\" (decreet over de onderwijsdoelen van 14 juli 2023)."
+   },
+   {
+    "q": "Waarom een controlevraag over provincies?",
+    "a": "Ze meet hoeveel een duo gokt, los van de leerstof. Limburg hoort bij het Vlaamse Gewest, Namen bij het Waalse Gewest (artikel 5 van de Grondwet)."
+   },
+   {
+    "q": "Wie maakte de les?",
+    "a": "Het project Escape 18. Gratis, zonder reclame en zonder sponsors. De les is gemaakt met behulp van AI en met bron en datum gecontroleerd."
+   }
+  ],
+  "closing": "Noem één ding dat je nakijkt voor je op kot gaat of voor je in het ziekenhuis een kamer kiest.",
+  "answers": {
+   "head": [
+    "Zaak",
+    "Puzzel",
+    "Goed antwoord"
+   ],
+   "format": "text",
+   "rows": [
+    [
+     "1",
+     "Aansprakelijk of niet",
+     "Aansprakelijk: Jonas, Lisa, Noor, Lars. Niet: Ayoub (geen fout), Mats (geen schade bij een ander)."
+    ],
+    [
+     "1",
+     "Wat de familiale niet betaalt",
+     "Voor de schade die Lars met de auto maakte"
+    ],
+    [
+     "1",
+     "Bonus: fabels in de groepschat",
+     "Fout: bericht 1 (ook voor je hond ben je verantwoordelijk) en bericht 3 (niet opletten is ook een fout)."
+    ],
+    [
+     "1",
+     "**Briefje**",
+     "**4** (4 van de 6 jongeren zijn aansprakelijk)"
+    ],
+    [
+     "2",
+     "Wat de verzekering betaalt",
+     "€ 650"
+    ],
+    [
+     "2",
+     "Wat de familiale betaalt",
+     "Betaalt: laptop, ruit, jas. Betaalt niet: glazen op de studentenjob (werk), brievenbus (auto), bed in het vakantiehuis (gehuurd)."
+    ],
+    [
+     "2",
+     "Bonus: wat antwoord je Femke?",
+     "De familiale betaalt de laptop, min de franchise."
+    ],
+    [
+     "2",
+     "**Briefje**",
+     "**2** (franchise € 250)"
+    ],
+    [
+     "3",
+     "Wie is aansprakelijk?",
+     "Robbe is aansprakelijk, want hij is de huurder"
+    ],
+    [
+     "3",
+     "Fouten in het lijstje",
+     "Fout: zin 3 (je blijft als huurder aansprakelijk) en zin 5 (de familiale betaalt geen schade aan het kot zelf)."
+    ],
+    [
+     "3",
+     "Bonus: verplicht of aangeraden?",
+     "Niet verplicht in de huurregels, maar wel aangeraden"
+    ],
+    [
+     "3",
+     "**Briefje**",
+     "**3** (3 manieren)"
+    ],
+    [
+     "4",
+     "Wat na het ziekenfonds overblijft",
+     "€ 600"
+    ],
+    [
+     "4",
+     "Verzekering of Lien zelf",
+     "Verzekering: rest van operatie en verblijf, controle na 6 weken. Lien zelf: kamersupplement, franchise, controle na 5 maanden."
+    ],
+    [
+     "4",
+     "Bonus: welke kamer kiezen?",
+     "Een tweepersoonskamer of een gemeenschappelijke kamer"
+    ],
+    [
+     "4",
+     "**Briefje**",
+     "**6** (€ 600)"
+    ],
+    [
+     "",
+     "**Code archiefkast**",
+     "**3264** (checklist: sleutel 3, pen 2, hart 6, oog 4)"
+    ],
+    [
+     "",
+     "Nabespreking: vier stellingen",
+     "Stelling 3 klopt, de andere drie kloppen niet. 1: niet opletten is ook een fout. 2: de familiale betaalt geen schade aan iets wat je huurt. 3: klopt, eerst de mutualiteit. 4: in een tweepersoonskamer betaal je geen kamersupplement."
+    ]
+   ],
+   "after": "Start- en eindcheck vorm A: A1 Emma is aansprakelijk: fout, schade en verband; A2 Nee, daarvoor is de autoverzekering (BA Auto); A3 Sien blijft als huurder aansprakelijk; A4 Zijn ziekenfonds (mutualiteit). Vorm B: B1 Noah is aansprakelijk: fout, schade en verband; B2 Nee, daarvoor is de autoverzekering (BA Auto); B3 Kobe blijft als huurder aansprakelijk; B4 Haar ziekenfonds (mutualiteit). Controlevragen: XA De provincie Limburg; XB De provincie Namen."
+  },
+  "groupExample": "6e jaar",
+  "timers": [
+   22
+  ]
+ },
+ "sources": {
+  "wikifinBa": {
+   "name": "Wikifin (FSMA), BA Familiale (aangepast op 20 augustus 2026)",
+   "url": "https://www.wikifin.be/nl/budget-betalen-lenen-en-verzekeren/verzekeren/familie/ba-familiale",
+   "checked": "2026-12-20",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "wikifinKot": {
+   "name": "Wikifin (FSMA), Moet je voor een kotstudent een woonverzekering afsluiten? (aangepast op 8 juni 2026)",
+   "url": "https://www.wikifin.be/nl/budget-betalen-lenen-en-verzekeren/verzekeren/wonen/moet-je-voor-een-kotstudent-een-woonverzekering",
+   "checked": "2026-12-20",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "wikifinHospi": {
+   "name": "Wikifin (FSMA), Wat dekt de hospitalisatieverzekering? (aangepast op 23 januari 2026)",
+   "url": "https://www.wikifin.be/nl/budget-betalen-lenen-en-verzekeren/verzekeren/gezondheid/de-hospitalisatieverzekering/wat-dekt-de",
+   "checked": "2026-12-20",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "wikifinVerplicht": {
+   "name": "Wikifin (FSMA), Is een verzekering verplicht? (aangepast op 23 januari 2026)",
+   "url": "https://www.wikifin.be/nl/budget-betalen-lenen-en-verzekeren/verzekeren/wat-een-verzekering-en-die-verplicht/een-verzekering",
+   "checked": "2026-12-20",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "codexHuur": {
+   "name": "Codex Vlaanderen, Vlaams Woninghuurdecreet, art. 29 en titel III (art. 53 tot 65)",
+   "url": "https://codex.vlaanderen.be/PrintDocument.ashx?id=1029963",
+   "checked": "2026-12-20",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "wonenKot": {
+   "name": "Wonen-Vlaanderen, brochure over studentenhuurovereenkomsten: Wie is aansprakelijk voor brand?",
+   "url": "https://publicaties.vlaanderen.be/view-file/41093",
+   "checked": "2026-12-20",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "rizivZh": {
+   "name": "RIZIV, Verzorging in ziekenhuizen (kamerkeuze en supplementen)",
+   "url": "https://www.riziv.fgov.be/nl/thema-s/verzorging-kosten-en-terugbetaling/wat-het-ziekenfonds-terugbetaalt/verzorging-in-ziekenhuizen",
+   "checked": "2026-12-20",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "ombudsman": {
+   "name": "Ombudsman van de Verzekeringen, Klacht indienen",
+   "url": "https://www.ombudsman-insurance.be/nl/klacht-indienen/",
+   "checked": "2026-12-20",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "eba": {
+   "name": "Europese Bankautoriteit (EBA), Online financiële fraude en scams in een AI-wereld (Belgische versie, januari 2026)",
+   "url": "https://www.eba.europa.eu/sites/default/files/2026-01/fa63af9a-bafd-4821-baee-48c7c8fb6490/Online%20financial%20frauds%20and%20scams%20in%20an%20AI%20world_BE_NL.pdf",
+   "checked": "2026-12-20",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  }
+ },
+ "fast": {
+  "q": "Robbe gaat volgend jaar opnieuw op kot. Wat vraagt hij best eerst na, en waarom?",
+  "a": "Hoe zijn kot verzekerd is: via de woonverzekering van zijn ouders, een eigen woonverzekering of via de verhuurder. Want ook als de eigenaar verzekerd is, blijft hij als huurder aansprakelijk."
+ },
+ "accuracy": {
+  "gold": 0.75,
+  "silver": 0.5,
+  "readSec": 10
+ },
+ "guideMin": 4,
+ "guideAt": [
+  5,
+  9,
+  13,
+  17
+ ],
+ "bonusLeadSec": 90,
+ "recallLagSec": 30,
+ "startLine": "De eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt.",
+ "prologue": {
+  "kicker": "Verzekerd voor Vlaanderen · Vlaamse demo, les 2",
+  "title": "Schade aan de infobalie",
+  "story": [
+   "Vrijdag 18 juni 2027. Inge werkt aan de infobalie van jeugdhuis De Kaai. Vandaag is ze op cursus.",
+   "Haar mailbox loopt vol: vier jongeren hebben schade of een rekening van het ziekenhuis. Wie betaalt wat?",
+   "Jullie nemen haar balie over. Jullie doel: open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot van de kast."
+  ],
+  "blocks": [
+   [
+    "Waartoe",
+    "Wie dit weet, betaalt geen schade die een verzekering draagt, en geen supplement dat niet hoeft."
+   ],
+   [
+    "Eindbaas",
+    "Na de kast: snelle vragen tegen de klok. Elke ster geeft tijd."
+   ]
+  ],
+  "button": "Open zaak 1"
+ },
+ "kast": {
+  "order": [
+   "z3-kot",
+   "z2-familiale",
+   "z4-ziekenhuis",
+   "z1-fout"
+  ],
+  "intro": "De archiefkast heeft een slot met vier cijfers.",
+  "note": "'Mijn code: de vier briefjes in de volgorde van mijn checklist. Inge.'",
+  "planner": {
+   "title": "Checklist van de infobalie",
+   "from": "verzekerd op eigen benen (verzonnen)",
+   "rows": [
+    [
+     "sleutel",
+     "Voor je op kot gaat: vraag hoe je kot verzekerd is"
+    ],
+    [
+     "pen",
+     "Lees de polis van de familiale: wat dekt ze?"
+    ],
+    [
+     "hart",
+     "Voor een opname: kies je kamer"
+    ],
+    [
+     "oog",
+     "Na schade: was er een fout, schade en een verband?"
+    ]
+   ]
+  },
+  "wrongPlay": "Dat is de volgorde waarin jullie de zaken deden. Lees het briefje op de kast nog eens.",
+  "wrongOther": "Welk briefje hoort bij welke stap op de checklist? Kijk naar de tekeningen.",
+  "found": "De code van de kast, in de volgorde van de checklist:",
+  "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
+ },
+ "lessonVersion": "1.0",
+ "changes": [
+  {
+   "v": "1.0",
+   "date": "2026-12-20",
+   "text": "Tweede Vlaamse demo, gebouwd op het sjabloon van Klaar voor 18 (niveau Route 18 v1.2): de infobalie van jeugdhuis De Kaai met vier zaken (aansprakelijkheid, de familiale, op kot, het ziekenhuis), puzzels in vier vormen, sterren en een rang, Weet je nog?, een archiefkast (code 3264 in de volgorde van de checklist) en na de eindcheck de eindbaas Het spreekuur. Feiten gecontroleerd op 20 december 2026. De les stuurt niets."
+  }
+ ],
+ "boss": {
+  "_note": "Eindbaas Het spreekuur, tweede Vlaamse demo (20 december 2026), zelfde regels en tijden als de eindbaas van Klaar voor 18 (Route 18 v1.2): na de eindcheck, alleen als de kast open is; er wordt niets van verstuurd. Feiten in de vragen komen uit de zaken (zelfde bronnen); de nepmail uit de Belgische gids van de EBA. Geen vraag neemt de sleutel van een checkvraag over.",
+  "kicker": "Eindbaas",
+  "title": "Het spreekuur",
+  "story": "Inge is terug. Aan haar balie staat een rij jongeren met snelle vragen over schade en verzekeringen. Help er zo veel mogelijk voordat de tijd op is.",
+  "goal": "Help je ze allemaal? Dan versla je de eindbaas.",
+  "baseSec": 60,
+  "perStarSec": 5,
+  "maxStartSec": 120,
+  "minSec": 30,
+  "graceSec": 180,
+  "introSec": 60,
+  "rightSec": 15,
+  "wrongSec": 5,
+  "wrongTfSec": 15,
+  "mailSec": 60,
+  "points": 10,
+  "combo": [
+   3,
+   6
+  ],
+  "ranks": [
+   [
+    0,
+    "Vrijwilliger"
+   ],
+   [
+    60,
+    "Medewerker"
+   ],
+   [
+    250,
+    "Jeugdwerker"
+   ],
+   [
+    500,
+    "Topjeugdwerker"
+   ]
+  ],
+  "rankAcc": 0.5,
+  "order": [
+   "tf",
+   "tf",
+   "tf",
+   "mail",
+   "ptf",
+   "tf",
+   "tap",
+   "tf",
+   "sort",
+   "tf",
+   "tap",
+   "sort",
+   "tf",
+   "tap",
+   "sort",
+   "tf"
+  ],
+  "capAtStart": true,
+  "balanceTf": true,
+  "beatMin": 12,
+  "items": [
+   {
+    "id": "b-letop",
+    "type": "tf",
+    "text": "Niet opletten kan ook een fout zijn.",
+    "answer": true,
+    "fix": "Waar: een fout hoeft niet expres te zijn.",
+    "sources": [
+     "wikifinBa"
+    ]
+   },
+   {
+    "id": "b-dier",
+    "type": "tf",
+    "text": "Je bent ook verantwoordelijk voor schade door je dier.",
+    "answer": true,
+    "fix": "Waar: ook voor schade door je hond ben je verantwoordelijk.",
+    "sources": [
+     "wikifinBa"
+    ]
+   },
+   {
+    "id": "b-fran",
+    "type": "tf",
+    "text": "Bij de familiale betaal je meestal zelf een deel van de schade.",
+    "answer": true,
+    "fix": "Waar: dat deel heet de franchise of vrijstelling.",
+    "sources": [
+     "wikifinBa"
+    ]
+   },
+   {
+    "id": "b-kotgen",
+    "type": "tf",
+    "text": "De familiale van je ouders kan schade aan een gewonde kotgenoot dekken.",
+    "answer": true,
+    "fix": "Waar: als je nog bij je ouders gedomicilieerd bent.",
+    "sources": [
+     "wikifinKot"
+    ]
+   },
+   {
+    "id": "b-tweep",
+    "type": "tf",
+    "text": "In een tweepersoonskamer betaal je geen kamersupplement.",
+    "answer": true,
+    "fix": "Waar: een twee- of meerpersoonskamer is standaard.",
+    "sources": [
+     "rizivZh"
+    ]
+   },
+   {
+    "id": "b-inboedel",
+    "type": "tf",
+    "text": "Je spullen op kot zijn niet in elke polis gedekt.",
+    "answer": true,
+    "fix": "Waar: kijk na of je inboedel gedekt is bij brand of waterschade.",
+    "sources": [
+     "wikifinKot"
+    ]
+   },
+   {
+    "id": "b-job",
+    "type": "tf",
+    "text": "De familiale betaalt ook schade die je op je studentenjob maakt.",
+    "answer": false,
+    "fix": "Niet waar: schade bij het werk valt erbuiten.",
+    "sources": [
+     "wikifinBa"
+    ]
+   },
+   {
+    "id": "b-huisje",
+    "type": "tf",
+    "text": "De familiale betaalt een bed dat je kapotmaakt in een gehuurd vakantiehuis.",
+    "answer": false,
+    "fix": "Niet waar: schade aan iets wat je huurt, valt erbuiten.",
+    "sources": [
+     "wikifinBa"
+    ]
+   },
+   {
+    "id": "b-eigen",
+    "type": "tf",
+    "text": "De familiale betaalt ook je eigen gsm als je hem laat vallen.",
+    "answer": false,
+    "fix": "Niet waar: de familiale is voor schade die je aan anderen doet.",
+    "sources": [
+     "wikifinBa"
+    ]
+   },
+   {
+    "id": "b-1manier",
+    "type": "tf",
+    "text": "Een kot kan maar op één manier verzekerd zijn.",
+    "answer": false,
+    "fix": "Niet waar: via je ouders, met een eigen woonverzekering of via de verhuurder.",
+    "sources": [
+     "wikifinKot"
+    ]
+   },
+   {
+    "id": "b-hospialles",
+    "type": "tf",
+    "text": "Een hospitalisatieverzekering betaalt altijd een eenpersoonskamer.",
+    "answer": false,
+    "fix": "Niet waar: dat hangt af van je polis. Dekt ze een tweepersoonskamer, dan betaal je de supplementen zelf.",
+    "sources": [
+     "wikifinHospi"
+    ]
+   },
+   {
+    "id": "b-pin",
+    "type": "ptf",
+    "text": "Een echte verzekeraar vraagt je pincode nooit via een mail.",
+    "answer": true,
+    "fix": "Waar: geef je pincode nooit door, ook niet als een mail er dringend om vraagt.",
+    "sources": [
+     "eba"
+    ]
+   },
+   {
+    "id": "b-klik",
+    "type": "ptf",
+    "text": "Een mail met een link om geld terug te krijgen, is altijd veilig.",
+    "answer": false,
+    "fix": "Niet waar: klik niet op een link in een mail die je niet vertrouwt. Ga zelf naar de site.",
+    "sources": [
+     "eba"
+    ]
+   },
+   {
+    "id": "b-drie",
+    "type": "tap",
+    "prompt": "Wat moet er samen zijn om aansprakelijk te zijn?",
+    "n": 3,
+    "options": [
+     [
+      "fout",
+      "Een fout"
+     ],
+     [
+      "schade",
+      "Schade bij een ander"
+     ],
+     [
+      "verband",
+      "Een verband tussen die twee"
+     ],
+     [
+      "getuige",
+      "Een getuige"
+     ]
+    ],
+    "correct": [
+     "fout",
+     "schade",
+     "verband"
+    ],
+    "fix": "Een fout, schade bij een ander en een verband. Een getuige is niet nodig.",
+    "sources": [
+     "wikifinBa"
+    ]
+   },
+   {
+    "id": "b-kot",
+    "type": "tap",
+    "prompt": "Hoe kan een kot verzekerd zijn?",
+    "n": 3,
+    "options": [
+     [
+      "ouders",
+      "Via de woonverzekering van je ouders"
+     ],
+     [
+      "eigen",
+      "Met een eigen woonverzekering"
+     ],
+     [
+      "verhuur",
+      "Via de verhuurder, met afstand van verhaal"
+     ],
+     [
+      "hospi",
+      "Via een hospitalisatieverzekering"
+     ]
+    ],
+    "correct": [
+     "ouders",
+     "eigen",
+     "verhuur"
+    ],
+    "fix": "Via je ouders, zelf of via de verhuurder. Een hospitalisatieverzekering is voor het ziekenhuis.",
+    "sources": [
+     "wikifinKot"
+    ]
+   },
+   {
+    "id": "b-hospi",
+    "type": "tap",
+    "prompt": "Lien koos een eenpersoonskamer. Haar polis dekt een tweepersoonskamer. Wat betaalt ze zelf?",
+    "n": 2,
+    "options": [
+     [
+      "supp",
+      "Het kamersupplement"
+     ],
+     [
+      "fran",
+      "De franchise"
+     ],
+     [
+      "rest",
+      "De rest van de operatie na het ziekenfonds"
+     ],
+     [
+      "ctrl",
+      "Een controle 6 weken na de opname"
+     ]
+    ],
+    "correct": [
+     "supp",
+     "fran"
+    ],
+    "fix": "Het supplement en de franchise betaalt ze zelf. De rest dekt haar polis.",
+    "sources": [
+     "wikifinHospi"
+    ]
+   },
+   {
+    "id": "b-welke",
+    "type": "sort",
+    "prompt": "Welke verzekering past bij de schade?",
+    "buckets": [
+     [
+      "fam",
+      "Familiale"
+     ],
+     [
+      "woon",
+      "Woonverzekering"
+     ]
+    ],
+    "rows": [
+     [
+      "hond",
+      "Je hond bijt de jas van een fietser kapot"
+     ],
+     [
+      "kraan",
+      "Je laat de kraan open en je kot loopt onder water"
+     ],
+     [
+      "bal",
+      "Je bal breekt een ruit bij de buren"
+     ]
+    ],
+    "correct": {
+     "hond": "fam",
+     "kraan": "woon",
+     "bal": "fam"
+    },
+    "fix": "Schade aan anderen: de familiale. Schade aan je kot zelf: een woonverzekering.",
+    "sources": [
+     "wikifinBa",
+     "wikifinKot"
+    ]
+   },
+   {
+    "id": "b-kamer",
+    "type": "sort",
+    "prompt": "Kan er een kamersupplement komen?",
+    "buckets": [
+     [
+      "geen",
+      "Geen supplement"
+     ],
+     [
+      "kan",
+      "Supplement kan"
+     ]
+    ],
+    "rows": [
+     [
+      "twee",
+      "Tweepersoonskamer"
+     ],
+     [
+      "gem",
+      "Gemeenschappelijke kamer"
+     ],
+     [
+      "een",
+      "Eenpersoonskamer die je zelf kiest"
+     ]
+    ],
+    "correct": {
+     "twee": "geen",
+     "gem": "geen",
+     "een": "kan"
+    },
+    "fix": "Alleen in een eenpersoonskamer kan er een supplement komen.",
+    "sources": [
+     "rizivZh"
+    ]
+   },
+   {
+    "id": "b-voorna",
+    "type": "sort",
+    "prompt": "De polis dekt 1 maand voor en 3 maanden na de opname. Gedekt?",
+    "buckets": [
+     [
+      "ja",
+      "Gedekt"
+     ],
+     [
+      "nee",
+      "Niet gedekt"
+     ]
+    ],
+    "rows": [
+     [
+      "voor",
+      "Onderzoek 2 weken voor de opname"
+     ],
+     [
+      "na2",
+      "Controle 2 maanden na de opname"
+     ],
+     [
+      "na6",
+      "Controle 6 maanden na de opname"
+     ]
+    ],
+    "correct": {
+     "voor": "ja",
+     "na2": "ja",
+     "na6": "nee"
+    },
+    "fix": "Binnen 1 maand voor en 3 maanden na de opname: gedekt. Na 6 maanden niet meer.",
+    "sources": [
+     "wikifinHospi"
+    ]
+   }
+  ],
+  "mail": {
+   "id": "b-mail",
+   "intro": "Ping! Femke stuurt Inge een mail door: \"Ik krijg geld terug van onze verzekering. Moet ik klikken?\"",
+   "task": "Tik de 5 tekens van nep aan. Deze mail heeft een eigen klok. De klok van de rij wacht.",
+   "stamp": "Oefening: dit is een nepmail. Verzekeringen Zandloper bestaat niet.",
+   "n": 5,
+   "greeting": "Beste Femke,",
+   "_bronnen": {
+    "_uitleg": "Bron per kenmerk van nep, gelezen op 20 december 2026: de Belgische versie van de gids van de Europese Bankautoriteit (EBA). Zelfde kenmerken als de eindbaas van Klaar voor 18, nu bij een verzonnen verzekeraar.",
+    "from": "eba: \"Een verdacht of onjuist e-mailadres of link (bijvoorbeeld spelfouten in de URL of ongebruikelijke webadressen).\" Het adres heeft een streepje voor @gmail.com; zo een Gmail-adres kan niet bestaan, dus het is van niemand.",
+    "haast": "eba: \"oplichters creëren bewust een gevoel van urgentie\"",
+    "link": "eba: \"Een verzoek om de controle over uw apparaat over te nemen, een app te downloaden, een QR-code te scannen of op een link te klikken.\"",
+    "bank": "eba: \"Legitieme bedrijven zullen nooit om uw pincodes, wachtwoorden, inloggegevens voor internetbankieren of beveiligingscodes vragen via e-mail, sms, sociale media of telefoon.\"",
+    "taal": "eba: \"Slechte grammatica of opmaak\" (waarschuwingssignalen).",
+    "todo": "eba: \"Gebruik geverifieerde contactgegevens om het bedrijf of de persoon rechtstreeks te bereiken\" en \"Meld het incident aan de politie of uw nationale financiële autoriteit\".",
+    "opmaak": "Verzekeringen Zandloper is verzonnen. Geen logo of huisstijl; de knop is geen link en er staat geen webadres in de mail."
+   },
+   "parts": [
+    [
+     "from",
+     "Van",
+     "Zandloper Terugbetaling <zandloper-terugbetaling@gmail.com>",
+     true,
+     "Afzender: een verzekeraar mailt niet vanaf Gmail. Kijk altijd waar een bericht vandaan komt.",
+     [
+      "eba"
+     ]
+    ],
+    [
+     "subj",
+     "Onderwerp",
+     "Je krijgt geld terug",
+     false,
+     "Geen teken: dit kan in een echte mail ook staan.",
+     []
+    ],
+    [
+     "date",
+     "Datum",
+     "vrijdag 18 juni 2027, 06:48",
+     false,
+     "Geen teken: een gewone datum.",
+     []
+    ],
+    [
+     "p1",
+     "",
+     "Je betaalde dit jaar te veel voor je verzekering.",
+     false,
+     "Geen teken: dit kan in een echte mail ook staan.",
+     []
+    ],
+    [
+     "haast",
+     "",
+     "Vraag het geld binnen 12 uur terug. Daarna vervalt je terugbetaling.",
+     true,
+     "Haast en dreigen: oplichters maken je bewust ongerust.",
+     [
+      "eba"
+     ]
+    ],
+    [
+     "link",
+     "knop",
+     "Geld terugvragen",
+     true,
+     "Een knop om geld terug te vragen: klik niet op een link in een mail die je niet vertrouwt. Ga zelf naar de site.",
+     [
+      "eba"
+     ]
+    ],
+    [
+     "bank",
+     "",
+     "Vul daarna je kaartnummer en je pincode in.",
+     true,
+     "Vraag om je pincode: een echte verzekeraar of bank vraagt die nooit via mail.",
+     [
+      "eba"
+     ]
+    ],
+    [
+     "taal",
+     "",
+     "Het geld word dan meteen op je rekening gestort.",
+     true,
+     "Taalfout: \"word\" moet \"wordt\" zijn. Slordige taal is een teken van nep.",
+     [
+      "eba"
+     ]
+    ],
+    [
+     "p2",
+     "",
+     "Vragen? Bel je verzekeraar.",
+     false,
+     "Geen teken: dat raadt ook een echte mail aan.",
+     []
+    ],
+    [
+     "groet",
+     "",
+     "Met vriendelijke groeten, de klantendienst",
+     false,
+     "Geen teken: een nette groet kan iedereen typen.",
+     []
+    ]
+   ],
+   "todo": "Twijfel je? Klik niet op de knop en geef nooit je pincode. Zoek zelf het nummer van je verzekeraar op en bel. Meld de mail bij de politie of je bank.",
+   "todoSources": [
+    "eba"
+   ]
+  }
+ }
+}

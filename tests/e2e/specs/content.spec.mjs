@@ -106,7 +106,8 @@ test('one contact address everywhere (olivierrunge@gmail.com), no unfilled {CONT
   // Added 19 Dec 2026: the fake sender of the fake DUO mail in the Route 18 eindbaas (a hyphen before @gmail.com: no Gmail address can have one).
   // Added 19 Dec 2026 (expansie, branch claude/demo-vlaanderen): the fake sender of the fake mail in the eindbaas of the hidden Flemish demo, and the
   // recipients of the concept questions in docs/expansie/vragen (not sent; they are no contact address of Escape 18).
-  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl|voorneaanzee\.nl|stichting-push\.nl)$|^valse-email@belastingdienst\.nl$|^duo-studiefinanciering@gmail\.com$|^escape18nl@outlook\.com$|^studietoelage-vlaanderen@gmail\.com$|^(info@klascement\.net|materialkompass@vzbv\.de|info@erasmusplus\.nl)$/;
+  // Added 20 Dec 2026 (same branch): the fake sender of the fake mail in the eindbaas of the second Flemish demo (Verzekerd voor Vlaanderen).
+  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl|voorneaanzee\.nl|stichting-push\.nl)$|^valse-email@belastingdienst\.nl$|^duo-studiefinanciering@gmail\.com$|^escape18nl@outlook\.com$|^studietoelage-vlaanderen@gmail\.com$|^zandloper-terugbetaling@gmail\.com$|^(info@klascement\.net|materialkompass@vzbv\.de|info@erasmusplus\.nl)$/;
   const scan = (name, s) => {
     for (const m of s.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)) { const a = m[0].toLowerCase().replace(/^u003c/, ''); if (!ok.has(a) && !allowExample.test(a) && !/\.(png|jpg|svg|webp)$/.test(a)) other.set(a, (other.get(a) || []).concat(name)); }
     if (/\{CONTACT\}/.test(s)) placeholders.push(name);

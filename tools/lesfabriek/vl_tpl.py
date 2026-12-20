@@ -16,7 +16,7 @@ page gets its own template: a copy of route-18.html.tpl with
   - four more drawings for the notes and the planner: klok, sleutel, hart, kaart;
   - the privacy link goes to the concept page vl-klaar-voor-18/privacy.html (concept, not approved).
 The existing templates are never edited, so no Dutch lesson changes. Run it again after a change to route-18.html.tpl, then
-make.py build vl-klaar-voor-18."""
+make.py build vl-klaar-voor-18 vl-verzekerd (the second Flemish demo, 20 Dec 2026, uses this template too) and vl_leerkrachtenblad.py for both."""
 import os, re
 
 F = os.path.dirname(os.path.abspath(__file__))
