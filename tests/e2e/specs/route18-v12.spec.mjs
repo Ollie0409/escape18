@@ -3,6 +3,8 @@
 // (archiefkast) whose code follows the planner: 4379. What is measured stays byte for byte as v1.0 and v1.1: the start and end check (sha256 below),
 // the shape of every event, tools/e18_analyse.py and the lock code 4379. New case and puzzle ids, so per-question tables of the versions never mix.
 // No room text takes over a check formulation of 5 or more words (tools/lesfabriek/checkoverlap.py).
+// Since Route 18 v1.3 (concept-afwijking 12, 20 Dec 2026) this spec tests v1.2 where it now lives: the reserve address route-18-v12/ (frozen
+// template route-18-v12.html.tpl and data route-18-v12.json, the same version in the events). route18-v13.spec.mjs tests route-18/ itself.
 import { test, expect, SITE, teacherStart, lessonData, playLesson, answerQ, findQ, waitQueueEmpty, lockCodeOf } from '../lib/fixtures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,8 +19,10 @@ const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const cut = (raw, a, b) => raw.slice(raw.indexOf(a) + a.length, raw.indexOf(b));
 const sha256 = s => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 const LF = path.join(REPO, 'tools', 'lesfabriek');
-const PAGE = () => fs.readFileSync(path.join(REPO, 'route-18', 'index.html'), 'utf8');
-const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'route-18.json'), 'utf8'));
+const DIR = 'route-18-v12', TPL12 = 'route-18-v12.html.tpl';
+const PAGE = () => fs.readFileSync(path.join(REPO, DIR, 'index.html'), 'utf8');
+const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'route-18-v12.json'), 'utf8'));
+const SRC13 = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'route-18.json'), 'utf8'));
 const tpl = f => fs.readFileSync(path.join(LF, 'src', 'engine', f), 'utf8');
 const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
 const readOk = p => p.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]'), null, { timeout: 15000 });
@@ -75,24 +79,24 @@ test('v1.2 keeps the start and end check byte for byte, lock code 4379 and the v
 });
 
 test('v1.2: version route-18-v1.2-<date>-<sha>; the shared engine, the other lessons and the event whitelist are unchanged', async ({ page }) => {
-  await page.goto(SITE() + 'route-18/');
+  await page.goto(SITE() + DIR + '/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
   expect(v).toMatch(/^route-18-v1\.2-20261218-[0-9a-f]{7}$/);
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
-  expect(man['route-18'].build).toBe(v);
+  expect(man['route-18-v12'].build).toBe(v);
   const shared = crypto.createHash('sha1').update(tpl('belasting-terug.html.tpl'), 'utf8').digest('hex');
   for (const [k, e] of Object.entries(man).filter(([, e]) => e.engine === 'belasting-terug.html.tpl')) expect(e.engine_sha1, k).toBe(shared);
   // the whitelist of event types and fields is the same text as in v1.1 (the reserve template) and in the shared engine
   const types = s => s.slice(s.indexOf('  const TYPES = {'), s.indexOf('  function clean('));
-  expect(types(tpl('route-18.html.tpl'))).toBe(types(tpl('route-18-v11.html.tpl')));
-  expect(types(tpl('route-18.html.tpl'))).toBe(types(tpl('belasting-terug.html.tpl')));
+  expect(types(tpl(TPL12))).toBe(types(tpl('route-18-v11.html.tpl')));
+  expect(types(tpl(TPL12))).toBe(types(tpl('belasting-terug.html.tpl')));
   // the lesson blob stays on one line, followed by a newline (the regex of tools/e18_analyse.py)
   expect(PAGE()).toMatch(/window\.E18_LESSON=\{.*\};\n/);
   expect(fs.readFileSync(path.join(REPO, 'tools', 'e18_analyse.py'), 'utf8')).toContain('E18_LESSON');
 });
 
 test('no lesson on the test: no room text takes over a check formulation of 5 or more words (checkoverlap.py, per check question)', () => {
-  const out = execFileSync('python3', [path.join(LF, 'checkoverlap.py'), path.join(LF, 'src', 'lesdata', 'route-18.json')], { encoding: 'utf8' });
+  const out = execFileSync('python3', [path.join(LF, 'checkoverlap.py'), path.join(LF, 'src', 'lesdata', 'route-18-v12.json')], { encoding: 'utf8' });
   for (const id of ['C1', 'C2', 'C3', 'C4', 'XA', 'B1', 'B2', 'B3', 'B4', 'XB']) expect(out, id).toMatch(new RegExp('^' + id + '( \\(c\\))? +5 +0 +0 +OK$', 'm'));
   expect(out).toContain('checkoverlap: OK');
   // and the script does find overlap: v1.1 (the reserve) took over formulations of C1, C2, C3, C4, B3 and B4
@@ -103,7 +107,7 @@ test('no lesson on the test: no room text takes over a check formulation of 5 or
 });
 
 test('v1.2 plays through: right first time, wrong first, wrong twice with hints; every event passes the whitelist', async ({ page, context, mock }) => {
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, DIR);
   const plays = [{}, { wrongFirst: true, bonus: true }, { wrongTwice: true, hints: true, lockWrong: 1 }];
   for (const o of plays) {
     const p = await context.newPage();
@@ -134,7 +138,7 @@ test('v1.2 plays through: right first time, wrong first, wrong twice with hints;
 // Date.now with a skew the test can move (the bonus offer compares the time since the prologue with guideAt); timers are untouched.
 const SKEW = () => { const n = Date.now.bind(Date); window.__skew = 0; Date.now = () => n() + window.__skew; };
 async function pupil(page, context, opts = {}) {
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, DIR);
   const p = await context.newPage();
   if (opts.skew) await p.addInitScript(SKEW);
   if (opts.motion) await p.emulateMedia({ reducedMotion: opts.motion });
@@ -363,7 +367,7 @@ test('reload in the middle of a sort puzzle keeps the choices; a v1.1 run in the
   await expect(p.locator('input[data-sort="i2"]:checked')).toHaveCount(0);
   // a run saved by v1.1 (other room ids) is not offered
   await p.evaluate(() => { localStorage.setItem('e18-run-route-18', JSON.stringify({ v: 1, fp: 'kaart:3:1|deadlines:3:1|eerstejaar:3:1|volgendestap:3:1/AB', at: Date.now(), d: { view: 'q', phase: 'start', lang: 'nl', klas: '', run: { session: 'AAAAAAAAAA', ri: 0, qi: 1, q: { state: 'ask' } } } })); sessionStorage.clear(); });
-  await p.goto(SITE() + 'route-18/');
+  await p.goto(SITE() + DIR + '/');
   await expect(p.locator('form[data-form="start"]')).toBeVisible();
   await expect(p.locator('#resume')).toHaveCount(0);
 });
@@ -387,7 +391,7 @@ test('prologue and start line: the start line above the start check (the checks 
 
 // ---------- review of 18 Dec 2026: layout, help when stuck, public texts ----------
 test('Chromebook 1366 x 768: in the sort puzzles of case 1 and 3 the rules head the document column, on the first screen, and Controleer is within one and a half screens; on a phone the rules come right before the answers (review MOET 1)', async ({ page, context }) => {
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, DIR);
   for (const vp of [{ width: 1366, height: 768 }, { width: 360, height: 740 }]) {
     const p = await context.newPage(); await p.setViewportSize(vp); await p.goto(t.link); const L = await lessonData(p);
     for (const id of ['z1a-inbox', 'z3a-kalender']) {
@@ -455,21 +459,21 @@ test('help when stuck: after one wrong answer "Toon wat nog niet klopt" marks on
 
 test('public texts follow v1.2: les/route-18.html from the lesson data; the privacy sentence on four places; bsa on the standard route; the factcheck wording', () => {
   execFileSync('python3', [path.join(LF, 'lespagina_route18.py'), '--check'], { encoding: 'utf8' });
-  const les = fs.readFileSync(path.join(REPO, 'les', 'route-18.html'), 'utf8'), src = SRC();
+  const les = fs.readFileSync(path.join(REPO, 'les', 'route-18.html'), 'utf8'), src = SRC13(); // the public page follows the live lesson data (v1.3 since concept-afwijking 12)
   for (const R of src.rooms) expect(les).toContain('<h3>' + R.title + '</h3>');
   expect(les).toContain('zaak voor zaak');
   expect(les).not.toMatch(/Kamer \d|kamer voor kamer|het slot/);
   for (const f of ['privacy.html', 'ict-en-privacy.html']) expect(fs.readFileSync(path.join(REPO, f), 'utf8'), f).toContain('een lijstje korte codes');
   for (const f of ['privacy.html', 'en/privacy.html']) expect(fs.readFileSync(path.join(REPO, f), 'utf8'), f).toContain('a short list of codes');
-  expect(tpl('route-18.html.tpl')).toContain('een lijstje korte codes. Bij sorteren is dat per regel het gekozen vak, bij fouten aantikken de aangetikte regels. Er staat nooit getypte tekst in.');
-  expect(tpl('route-18.html.tpl')).toContain('a short list of codes');
+  expect(tpl(TPL12)).toContain('een lijstje korte codes. Bij sorteren is dat per regel het gekozen vak, bij fouten aantikken de aangetikte regels. Er staat nooit getypte tekst in.');
+  expect(tpl(TPL12)).toContain('a short list of codes');
   const R = Object.fromEntries(src.rooms.map(x => [x.id, x])), txt = JSON.stringify(src.rooms);
   expect(R['z2-beginnen'].remember).toMatch(/Bsa: na jaar 1 hoor je of je door mag\. Negatief\? Een andere opleiding mag meestal wel\./);
   expect(txt).not.toContain('basisbeurs een gift');
   expect(txt).toContain('prestatiebeurs van dat jaar een gift');
   expect(txt).toContain('Studiejaar op hbo en universiteit');
   expect(R['z3-aanmelden'].rules.lines.find(l => l[0] === 'r4')[1]).toContain('meestal geen recht meer op toelating');
-  expect(R['z1-kiezen'].questions[0].buckets.map(b => b[1])).toEqual(['Juiste diploma', 'Eerst een omweg']);
+  expect(R['z1-kiezen'].questions[0].buckets.map(b => b[1])).toEqual(['Juiste diploma', 'Eerst een omweg']); // v1.3: the same buckets in z1a-mails
   expect(R['z4-kijken'].docs.hbo.facts.some(f => f[1] === 'Open dag' && f[2] === 'zaterdag 13 februari 2027')).toBe(true);
   expect(JSON.stringify(src)).not.toMatch(/mist geen plek/);
   expect(src.bonusLeadSec).toBe(90);
@@ -517,7 +521,7 @@ test('beloning: half a star for right at the second try (not after the Hint butt
 // ---------- teacher ----------
 test('teacher: one timer of 24 minutes; the board shows the guide time per case; Probleem? has a tip per form; answer sheet and paper are readable', async ({ page }) => {
   await page.clock.install();
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, DIR);
   await expect(page.locator('.t-dur')).toHaveCount(1);
   await expect(page.locator('.t-dur')).toHaveText('24 min');
   await page.locator('[data-act="goto-prob"]').click();
@@ -549,7 +553,7 @@ test('teacher: one timer of 24 minutes; the board shows the guide time per case;
 
 test('class results: the most chosen wrong answer of a sort and a spot puzzle is readable; klasrapport of a v1.0 class says it played an earlier version', async ({ page, mock }) => {
   const { seedClass } = await import('../lib/backend-mock.mjs');
-  const t = await teacherStart(page, 'route-18', { share: 'ja' });
+  const t = await teacherStart(page, DIR, { share: 'ja' });
   const L = await lessonData(page);
   seedClass(mock.backend, L, { code: t.code, pairs: 4, wrongEvery: 1 });
   await page.locator('#tstop').click();
@@ -600,7 +604,7 @@ test('content: no dashes, no control-question words in the rooms, sources everyw
   expect(L.teacher.timers).toEqual([24]);
   expect(L.teacher.audience[0]).toContain('niet bedoeld voor vmbo-t');
   // no syntax newer than Chrome 90 in the v1.2 code and CSS
-  const v12 = tpl('route-18.html.tpl'), add = v12.slice(v12.indexOf('// ----- Route 18 v1.2 puzzles'), v12.indexOf('  function viewLock() {'));
+  const v12 = tpl(TPL12), add = v12.slice(v12.indexOf('// ----- Route 18 v1.2 puzzles'), v12.indexOf('  function viewLock() {'));
   const css = v12.slice(v12.indexOf('/* Route 18 v1.2'), v12.indexOf('</style>'));
   expect(add).not.toMatch(/\.at\(|Object\.hasOwn|structuredClone|findLast|\?\.\[/);
   expect(css).not.toMatch(/:has\(|@container|:is\(|text-wrap/);
@@ -615,7 +619,7 @@ test.describe('axe on the v1.2 screens', () => {
       const a = await context.newPage();
       await a.emulateMedia({ colorScheme: scheme });
       await pin(a, 'E18_READ_MS', 60000); // the read time stays on while axe runs
-      await a.goto(SITE() + 'route-18/');
+      await a.goto(SITE() + DIR + '/');
       const L = await lessonData(a);
       const check = async name => expect(await axe(a), name).toEqual([]);
       await a.locator('form[data-form="start"] button[type="submit"]').click();
@@ -627,7 +631,7 @@ test.describe('axe on the v1.2 screens', () => {
       await expect(a.locator('#nudge')).toHaveAttribute('data-read', 'wait'); await check('sort, read time after a wrong answer');
       const b = await context.newPage();
       await b.emulateMedia({ colorScheme: scheme });
-      await b.goto(SITE() + 'route-18/');
+      await b.goto(SITE() + DIR + '/');
       const cb = async name => expect(await axe(b), name).toEqual([]);
       let Q = await toPuzzle(b, L, 'z1a-inbox'); await answerQ(b, Q, false); await cb('sort, right');
       await b.locator('[data-act="next-q"]').click(); await answerQ(b, await qOf(b, L), false); await b.locator('[data-act="next-q"]').click();
@@ -651,7 +655,7 @@ test.describe('axe on the v1.2 screens', () => {
 });
 
 test('360 px wide and 200 % zoom: no sideways scroll on any v1.2 screen; buttons at least 44 px high', async ({ page, context }) => {
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, DIR);
   for (const vp of [{ width: 360, height: 740 }, { width: 683, height: 384 }]) {
     const p = await context.newPage(); await p.setViewportSize(vp); await p.goto(t.link); const L = await lessonData(p);
     const wide = async name => { const w = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); expect(w, name + ' at ' + vp.width).toBeLessThanOrEqual(0);
@@ -704,7 +708,7 @@ test('slow Chromebook (CPU 4x slower): from a tap to the new screen under 100 ms
   const zlib = await import('node:zlib');
   const gz = s => zlib.gzipSync(Buffer.from(s, 'utf8')).length;
   const part = (s, a, b) => s.slice(s.indexOf(a), s.indexOf(b));
-  const now = tpl('route-18.html.tpl'), old = tpl('route-18-v11.html.tpl');
+  const now = tpl(TPL12), old = tpl('route-18-v11.html.tpl');
   const js = n => n.slice(n.indexOf('<script>window.E18_BUILD'), n.lastIndexOf('</script>')), css = n => part(n, '<style>', '</style>');
   const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
   test.info().annotations.push({ type: 'extra gzip bytes', description: `JS ${extraJs}, CSS ${extraCss}` });
@@ -712,13 +716,13 @@ test('slow Chromebook (CPU 4x slower): from a tap to the new screen under 100 ms
   expect(extraCss).toBeLessThan(8 * 1024);
 });
 
-test('fallback in class: the teacher opens the v1.1 reserve on the same computer and keeps the class code; the A4 names the reserve address', async ({ page }) => {
+test('fallback in class: the teacher opens the v1.2 reserve on the same computer and keeps the class code; the A4 names the reserve address', async ({ page }) => {
   const t = await teacherStart(page, 'route-18');
-  await page.goto(SITE() + 'route-18-v11/#docent');
+  await page.goto(SITE() + 'route-18-v12/#docent');
   await expect(page.locator('#tcode')).toHaveText(t.code);
-  await expect(page.locator('#tlink')).toContainText('route-18-v11/?klas=' + t.code);
+  await expect(page.locator('#tlink')).toContainText('route-18-v12/?klas=' + t.code);
   const a4 = execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', path.join(REPO, 'pilotpakket', 'route-18-spelleiderskaart.pdf'), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
-  expect(a4).toContain('ollie0409.github.io/escape18/route-18-v11/#docent');
+  expect(a4).toContain('ollie0409.github.io/escape18/route-18-v12/#docent');
   expect(a4).toContain('Niet voor vmbo-t');
   expect(a4).toContain('De eerste vier vragen laten zien wat je nu al weet.');
   expect(a4).toContain('Klastimer 00:00');
@@ -785,7 +789,7 @@ test('leren en belang, data: no cue words in 1c, boss items no longer like C1 or
   expect(L.teacher.answers.rows.at(-1)[2]).toMatch(/^Alle vier kloppen niet\. 1: .* 2: .* 3: .* 4: /);
   expect(L.teacher.plan.find(p => p.title === 'Mijn volgende stap').text).toContain('Hand op als je stap een datum heeft.');
   expect(L.slip.fields.map(f => f.label)).toEqual(['Mijn jaar (omcirkel):', 'Mijn stap (omcirkel):', 'Bij welke opleiding en school:', 'Datum:', 'Mijn eigen aanmelddatum, in mijn examenjaar:', 'Wie vraagt wanneer of het gelukt is?', 'Voor wie is dit belangrijk, en waarom?']);
-  const s = tpl('route-18.html.tpl'), i0 = s.indexOf('/* Plan slip ("Mijn volgende stap")'), i1 = s.indexOf("})(typeof window !== 'undefined' ? window : globalThis);", i0);
+  const s = tpl(TPL12), i0 = s.indexOf('/* Plan slip ("Mijn volgende stap")'), i1 = s.indexOf("})(typeof window !== 'undefined' ? window : globalThis);", i0);
   const g = {}; new Function('globalThis', s.slice(i0, i1) + '})(globalThis);')(g); expect(g.E18Slip.perPage(L.slip)).toBe(2); // two slips on one A4, as before
   const afw = fs.readFileSync(path.join(REPO, 'docs', 'pilot-afwijkingen.md'), 'utf8');
   expect(afw).toMatch(/## 7\. /); expect(afw).toMatch(/stap met (een )?datum/i);
@@ -839,7 +843,7 @@ test('Weet je nog? before case 2: no documents or rules in view, no star and not
 test.describe('Weet je nog? on small screens and with axe', () => {
   test.use({ bypassCSP: true });
   test('360 px and 200 % zoom without sideways scroll, buttons 44 px; axe light and dark on the question and the answer', async ({ page, context }) => {
-    const t = await teacherStart(page, 'route-18');
+    const t = await teacherStart(page, DIR);
     for (const [vp, scheme] of [[{ width: 360, height: 740 }, 'light'], [{ width: 683, height: 384 }, 'dark']]) {
       const p = await context.newPage(); await p.setViewportSize(vp); await p.emulateMedia({ colorScheme: scheme }); await p.goto(t.link); const L = await lessonData(p);
       await toPuzzle(p, L, 'z1b-route'); await answerQ(p, await qOf(p, L), false); await p.locator('[data-act="next-q"]').click();

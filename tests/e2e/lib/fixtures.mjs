@@ -197,7 +197,7 @@ export async function playLesson(page, L, opts = {}) {
     } else if (view === 'clue') {
       // Route 18 v1.3: the fake mail after case 2 (every pair): tap the signs (opts.scamDone: only Klaar met de mail)
       if (await page.locator('[data-v13scam]').count() && !(await page.locator('#v13todo').count())) {
-        if (!opts.scamDone) { const M = L.rooms.map(x => x.v13 && x.v13.scam).find(Boolean); for (const p of M.parts.filter(x => x[2])) await page.locator(`[data-v13scam="${p[0]}"]`).click(); }
+        if (!opts.scamDone) { const M = L.rooms.map(x => x.v13 && x.v13.scam).find(Boolean); for (const p of M.parts.filter(x => x[2])) { const b = page.locator(`[data-v13scam="${p[0]}"][aria-pressed="false"]`); if (await b.count() && !(await page.locator('#v13todo').count())) await b.click(); } }
         if (!(await page.locator('#v13todo').count())) await page.locator('#v13scamdone').click();
         continue;
       }
