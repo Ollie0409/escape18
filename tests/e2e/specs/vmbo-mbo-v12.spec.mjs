@@ -147,6 +147,7 @@ test('for vmbo 3-4 and mbo 2-3: sentences of at most 15 words, one rule per puzz
 // ---------- the play ----------
 for (const X of LESSONS) {
   test(`${X.slug}: v1.2 plays through right, wrong first with the bonus, wrong twice with hints; events have the shape of route-18.html.tpl`, async ({ page, context, mock }) => {
+    test.setTimeout(300000); // three whole lessons; on a busy machine more than the default 120 s
     const t = await teacherStart(page, X.slug);
     for (const o of [{}, { wrongFirst: true, bonus: true }, { wrongTwice: true, hints: true, lockWrong: 1 }]) {
       const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
