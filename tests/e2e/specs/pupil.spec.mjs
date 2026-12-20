@@ -30,7 +30,7 @@ for (const slug of PILOTS) {
       const L = await lessonData(p);
       const seen = await playLesson(p, L, { feedback: true });
       expect(seen.filter(v => v === 'intro')).toHaveLength(L.rooms.length);
-      await expect(p.locator('.esc-take')).toBeVisible();
+      await expect(p.locator('.esc-take, .v13-win').first()).toBeVisible(); // Route 18 v1.3: the end screen in three steps
       await waitQueueEmpty(p);
       const ev = pupilEvents(mock);
       expectFullRun(ev, L, t.code);
@@ -207,7 +207,7 @@ for (const slug of PILOTS) {
       const L = await lessonData(p);
       await playLesson(p, L, { stopAt: 'intro' });
       for (let guard = 0; guard < 200; guard++) {
-        if (await p.locator('.esc-take').count()) break;
+        if (await p.locator('.esc-take, .v13-win').count()) break;
         if (await p.locator('[data-act="go-q"]').count()) { await p.locator('[data-act="go-q"]').dblclick(); continue; }
         if (await p.locator('[data-act="recall"]').count()) { await p.locator('[data-act="recall"]').first().dblclick(); continue; } // Route 18 v1.2: Weet je nog?
         if (await p.locator('[data-act="next-q"]').count()) { await p.locator('[data-act="next-q"]').dblclick({ force: true }).catch(() => {}); continue; }

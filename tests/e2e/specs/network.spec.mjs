@@ -51,7 +51,7 @@ for (const mode of ['down', 'blocked', 'html', 'busy', 'timeout']) {
     const { p, L } = await startPair(page, context);
     mock.mode = mode; mock.delayMs = 3000;
     await playLesson(p, L, { feedback: true });
-    await expect(p.locator('.esc-take')).toBeVisible();
+    await expect(p.locator('.esc-take, .v13-win').first()).toBeVisible(); // Route 18 v1.3: the end screen in three steps
     expect(await queueLength(p), 'events kept, not dropped').toBeGreaterThan(nQ(L));
     expect(pupil(mock)).toHaveLength(0);
     mock.mode = 'ok';

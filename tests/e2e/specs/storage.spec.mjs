@@ -16,7 +16,7 @@ for (const storageMode of ['blocked', 'throwing-local', 'full']) {
       await p.goto(t.link);
       const L = await lessonData(p);
       await playLesson(p, L, { feedback: true });
-      await expect(p.locator('.esc-take')).toBeVisible();
+      await expect(p.locator('.esc-take, .v13-win').first()).toBeVisible(); // Route 18 v1.3: the end screen in three steps
       await p.evaluate(() => window.E18Log.flush());
       await expect.poll(() => mock.backend.events().filter(e => e.type === 'answer').length, { timeout: 30000 }).toBe(nQ(L));
       const ev = mock.backend.events();
