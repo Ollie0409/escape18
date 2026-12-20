@@ -2145,14 +2145,20 @@
    "v": "1.2",
    "date": "2026-12-18",
    "text": "Het kantoor van de decaan (pilotafwijking 4): vier zaken met puzzels in vier vormen (sorteren, fouten aantikken, een keuze met voorwaarden, een antwoord in een chat), een proloog, een briefje met een cijfer per zaak en een archiefkast. Na een fout zie je hoeveel er goed was; bij sorteren en aantikken kun je dan laten zien wat nog niet klopt (telt als hint). Snelle tweetallen krijgen bonuspuzzels, die de rang alleen hoger kunnen maken. Goud vanaf 6 van de 8 puzzels in één keer goed, zilver vanaf 4. Start- en eindcheck en slotcode 4379 zijn niet veranderd. Na de eindcheck de eindbaas Het spreekuur: snelle vragen in vier vormen tegen de klok (goed +15 seconden, tot de starttijd; fout -5, bij waar of niet waar -15; verslagen vanaf 12 van de 16 goed), met een nepmail om de tekens van nep aan te tikken; starttijd 60 seconden plus 5 per ster, hoogstens 120, vast bij de open kast, met uitloop na de klastimer: de tijd van de eindcheck, hoogstens 3 minuten. Er wordt niets van verstuurd. Daarna, na de review over leren en belang (19 december 2026): Weet je nog? aan het begin van zaak 2, 3 en 4 (één vraag over de vorige zaak, geen ster en geen straf), een uitgewerkt voorbeeld bij de kaartjes, uitleg met het waarom, wat je zelf stopzet als je stopt, zaak 4 puzzel 1 op doel in plaats van op woorden, vier stellingen bij de nabespreking en een nieuw strookje met een datum. De hbo-propedeuse brengt je soms naar de universiteit (Studiekeuze123, 15 december 2026)."
+  },
+  {
+   "v": "1.2",
+   "date": "2026-12-20",
+   "text": "Eindbaas met meer vormen en meer spanning (concept-afwijking 11, alleen na de eindcheck): waar of niet waar is nu een kaart die je naar rechts (waar) of naar links (niet waar) veegt; de knoppen en de pijltjes op het toetsenbord werken ook. Nieuw in de rij: een tijdlijn (drie opleidingen bij hun laatste aanmelddatum zetten, in plaats van een sorteervraag) en een schuif (de leeftijd voor een toelatingsonderzoek, in plaats van een vraag waar of niet waar; bijna goed geeft de helft van de punten). De klok kan per leerling in de rij 5 seconden minder vasthouden (een witte streep op de balk), zodat ook een snel tweetal de klok ziet zakken. Na elk antwoord staat de uitkomst in één regel boven de volgende vraag, na een fout met de uitleg; winnen krijgt een feest. Dezelfde 16 plekken, dezelfde nepmail, dezelfde starttijd en rangen. Er wordt niets van verstuurd. Start- en eindcheck en slotcode 4379 zijn niet veranderd."
   }
  ],
  "boss": {
-  "_note": "Eindbaas Het spreekuur (Olivier, 19 december 2026; pilotafwijking 4, A13). Na de eindcheck, alleen als de kast open is. Er wordt niets van verstuurd. Starttijd: baseSec + perStarSec x de punten van de route (sterren, een halve ster telt half), hoogstens maxStartSec en nooit meer dan de klastimer bij de open kast nog had; die staat vast bij de open kast. Uitloop: na de klastimer loopt de eindbaas door met de tijd die het tweetal aan de eindcheck besteedde, hoogstens graceSec (de minuten waarin de rest van de klas de eindcheck doet); zo houdt elk tweetal na de eindcheck de klastijd die er bij de open kast nog was, en de eerste ronde krijgt altijd haar hele starttijd. Een rustige eindcheck kost dus geen eindbaastijd. Goed: rightSec erbij, maar nooit boven de starttijd (capAtStart). Fout: wrongTfSec bij waar of niet waar, wrongSec bij de rest. Waar en niet waar komen even vaak voor (balanceTf). Verslagen alleen met minstens beatMin geholpen. Een rang boven de eerste vraagt ook meer dan rankAcc van de antwoorden en tikken goed (0,5: meer dan de helft). Afgesteld op 19 december 2026 met het tijdmodel (fix14). Feiten in de vragen komen uit de zaken (zelfde bronnen); de nepmail uit duoFraude, fhEmail en roPhishing. Ronde leren en belang (19 december 2026): b-vwo werd b-prop en b-feb vraagt nu waarom de regel niet helpt, zodat geen vraag meer op C1 of C3 lijkt (W6); b-home is waar, met nooit (W1); b-ov en b-stop gaan over zelf stopzetten (W4).",
+  "_note": "Eindbaas Het spreekuur (Olivier, 19 december 2026; pilotafwijking 4, A13). Na de eindcheck, alleen als de kast open is. Er wordt niets van verstuurd. Starttijd: baseSec + perStarSec x de punten van de route (sterren, een halve ster telt half), hoogstens maxStartSec en nooit meer dan de klastimer bij de open kast nog had; die staat vast bij de open kast. Uitloop: na de klastimer loopt de eindbaas door met de tijd die het tweetal aan de eindcheck besteedde, hoogstens graceSec (de minuten waarin de rest van de klas de eindcheck doet); zo houdt elk tweetal na de eindcheck de klastijd die er bij de open kast nog was, en de eerste ronde krijgt altijd haar hele starttijd. Een rustige eindcheck kost dus geen eindbaastijd. Goed: rightSec erbij, maar nooit boven de starttijd (capAtStart). Fout: wrongTfSec bij waar of niet waar, wrongSec bij de rest. Waar en niet waar komen even vaak voor (balanceTf). Verslagen alleen met minstens beatMin geholpen. Een rang boven de eerste vraagt ook meer dan rankAcc van de antwoorden en tikken goed (0,5: meer dan de helft). Afgesteld op 19 december 2026 met het tijdmodel (fix14). Feiten in de vragen komen uit de zaken (zelfde bronnen); de nepmail uit duoFraude, fhEmail en roPhishing. Ronde leren en belang (19 december 2026): b-vwo werd b-prop en b-feb vraagt nu waarom de regel niet helpt, zodat geen vraag meer op C1 of C3 lijkt (W6); b-home is waar, met nooit (W1); b-ov en b-stop gaan over zelf stopzetten (W4). Vormen (concept-afwijking 11, 20 december 2026): waar of niet waar is een kaart om te vegen (swipe: true; de knoppen en de pijltjes doen hetzelfde); b-datum (sorteren) werd de tijdlijn b-lijn met dezelfde data plus 1 februari als afleider; b-21 (waar of niet waar) werd de schuif b-21s. Rij: dezelfde 16 plekken, met dezelfde nepmail op plek 4; de tijdlijn staat op plek 7 en de schuif op plek 9, zodat een gemiddeld tweetal ze haalt. Starttijd, klokken, punten, rang en verslaan veranderen niet. Review van 20 december 2026 (grader): de klok kan per leerling in de rij 5 seconden minder vasthouden (capDropSec: het maximum is de starttijd, maar nooit meer dan maxStartSec min 5 per leerling, nooit minder dan minSec), zodat ook een sterk tweetal de klok ziet zakken; een tweetal met weinig tijd zit onder die grens en speelt als voorheen. Na een fout staat de uitleg (fix) in één regel boven de volgende vraag; winnen krijgt een feest (won).",
   "kicker": "Eindbaas",
   "title": "Het spreekuur",
   "story": "Mevrouw Bakker is terug. Voor haar deur staat een rij leerlingen met snelle vragen. Help er zo veel mogelijk voordat de tijd op is.",
   "goal": "Help je ze allemaal? Dan versla je de eindbaas.",
+  "won": "Het spreekuur is leeg. Mevrouw Bakker kan eindelijk naar huis. Dankzij jullie!",
   "baseSec": 60,
   "perStarSec": 5,
   "maxStartSec": 120,
@@ -2194,9 +2200,9 @@
    "mail",
    "ptf",
    "tf",
-   "tap",
+   "line",
    "tf",
-   "sort",
+   "slider",
    "tf",
    "tap",
    "sort",
@@ -2206,8 +2212,10 @@
    "tf"
   ],
   "capAtStart": true,
+  "capDropSec": 5,
   "balanceTf": true,
   "beatMin": 12,
+  "swipe": true,
   "items": [
    {
     "id": "b-prop",
@@ -2243,14 +2251,22 @@
     ]
    },
    {
-    "id": "b-21",
-    "type": "tf",
-    "text": "Ben je 21 of ouder, zonder het juiste diploma? Dan kun je soms een toelatingsonderzoek doen.",
-    "answer": true,
-    "fix": "Waar: vanaf 21 kan dat soms.",
+    "id": "b-21s",
+    "type": "slider",
+    "prompt": "Je hebt niet het juiste diploma. Vanaf welke leeftijd kun je soms een toelatingsonderzoek doen?",
+    "min": 16,
+    "max": 30,
+    "step": 1,
+    "start": 18,
+    "answer": 21,
+    "tol": 0,
+    "near": 1,
+    "unit": "jaar",
+    "fix": "Vanaf 21 jaar kun je soms een toelatingsonderzoek doen, ook zonder het juiste diploma.",
     "sources": [
      "roToelating"
-    ]
+    ],
+    "_bron": "Geen nieuw feit: hetzelfde als regel r5 van zaak 1 (\"21 of ouder, zonder het juiste diploma? Dan kun je soms een toelatingsonderzoek doen.\") en het oude b-21, bron roToelating. Was b-21 (waar of niet waar); nu een schuif (concept-afwijking 11), zodat het tweetal het getal zelf ophaalt in plaats van het te herkennen. Start op 18, zodat elk tweetal moet schuiven."
    },
    {
     "id": "b-lening",
@@ -2508,17 +2524,21 @@
     ]
    },
    {
-    "id": "b-datum",
-    "type": "sort",
-    "prompt": "Welke deadline hoort erbij?",
+    "id": "b-lijn",
+    "type": "line",
+    "prompt": "Wat is de laatste dag om je aan te melden? Zet elke opleiding op de tijdlijn.",
     "buckets": [
      [
       "jan",
-      "15 jan"
+      "15 januari"
+     ],
+     [
+      "feb",
+      "1 februari"
      ],
      [
       "apr",
-      "1 apr"
+      "1 april"
      ],
      [
       "mei",
@@ -2539,17 +2559,19 @@
       "HBO-ICT (geen numerus fixus)"
      ]
     ],
+    "end": "September: je opleiding begint",
     "correct": {
      "fy": "jan",
      "sp": "apr",
      "ict": "mei"
     },
-    "fix": "Numerus fixus 15 januari, mbo 1 april, andere bachelors 1 mei.",
+    "fix": "Numerus fixus 15 januari, mbo 1 april, andere bachelors 1 mei. 1 februari hoort bij stoppen in jaar 1.",
     "sources": [
      "roFixus",
      "roMboAanmelden",
      "roDeadline"
-    ]
+    ],
+    "_bron": "Geen nieuw feit: dezelfde drie opleidingen en data als het oude b-datum (sorteren), dat deze tijdlijn vervangt (concept-afwijking 11), en dezelfde datum 1 februari als de afleider in b-data. roFixus (gelezen 19 december 2026): \"De uiterste aanmelddatum is tot en met 15 januari.\" roMboAanmelden (gelezen 19 december 2026): \"Meld je uiterlijk 1 april aan via de website van de mbo-school waar je je opleiding wilt doen.\" roDeadline (gelezen 19 december 2026): \"Voor een associate degree-opleiding of bacheloropleiding aan een universiteit of hogeschool meldt u zich uiterlijk op 1 mei aan.\" Het eind van de lijn (September: je opleiding begint) is de regel van de jaarplanner op de kast (kast.planner)."
    },
    {
     "id": "b-feb",

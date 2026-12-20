@@ -257,8 +257,25 @@ export async function playBoss(page, L, opts = {}) {
     if (it.type === 'tf' || it.type === 'ptf') await page.locator(`[data-act="boss-tf"][data-v="${(it.answer !== !!wrong) ? 1 : 0}"]`).click();
     else if (it.type === 'tap') { const want = wrong ? [it.options.find(o => !it.correct.includes(o[0]))[0]] : it.correct; for (const v of want) await page.locator(`[data-act="boss-tog"][data-v="${v}"]`).click(); await page.locator('#bossok').click(); }
     else if (it.type === 'sort') { for (const [id] of it.rows) { const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await page.locator(`input[data-bsort="${id}"][value="${want}"]`).check(); } await page.locator('#bossok').click(); }
+    else if (it.type === 'line') await bossLine(page, it, wrong); // concept-afwijking 11: tap a card, tap its pin
+    else if (it.type === 'slider') await bossSlider(page, it, wrong ? it.answer + (it.near || 0) + 1 : it.answer);
   }
   throw new Error('boss: too many steps');
+}
+
+// Eindbaas forms (concept-afwijking 11, 20 Dec 2026). Tijdlijn: tap each card, then its pin (wrong: the first card on another pin), then Klaar.
+export async function bossLine(page, it, wrong) {
+  for (const [id] of it.rows) {
+    const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id];
+    await page.locator(`[data-act="boss-l-pick"][data-v="${id}"]`).click(); await page.locator(`[data-act="boss-l-put"][data-v="${want}"]`).click();
+  }
+  await page.locator('#bossok').click();
+}
+// Schuif: the - or + button until the slider shows the value, then Zet vast.
+export async function bossSlider(page, it, value) {
+  const now = Number(await page.locator('[data-vs]').inputValue()), step = it.step || 1, n = Math.round((value - now) / step);
+  for (let i = 0; i < Math.abs(n); i++) await page.locator(n > 0 ? '#bsinc' : '#bsdec').click();
+  await page.locator('#bossok').click();
 }
 
 export async function answerQ(page, Q, wrong) {
