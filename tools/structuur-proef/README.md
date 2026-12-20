@@ -21,11 +21,11 @@ Prototype voor één zaak (zaak 1 van Route 18, De routekaart) van een andere le
 ```
 cd tools/structuur-proef/video
 python3 check_script.py                    # 0 treffers
-python3 bouw.py zaak1 --alleen-tijden      # tijden per blok (nu 2:02 geschat)
+python3 bouw.py zaak1 --alleen-tijden      # tijden per blok (nu 2:03 geschat)
 python3 bouw.py zaak1                      # video, ondertitels, markers en poster in $E18_PROEF_OUT (standaard /home/claude/lessen-fun/structuur-proef/video)
 ```
 
-Zonder stembestanden heet de uitvoer `briefing-zaak1-concept-zonder-stem.mp4`: ondertitels in beeld, een dubbel piepje waar elk stemblok begint, tijdelijke geluidsmomenten (zelf gemaakt), en het rode label CONCEPT · ZONDER STEM. Met stembestanden in `$E18_PROEF_OUT/stem/briefing-zaak1/Z1.mp3` tot `Z8.mp3` bouwt hetzelfde commando de versie met stem (zie `zaak1-script.md`). Video's staan niet in de repo.
+Zonder stembestanden heet de uitvoer `briefing-zaak1-concept-zonder-stem.mp4`: ondertitels in beeld, een dubbel piepje waar elk stemblok begint, tijdelijke geluidsmomenten (zelf gemaakt), en het rode label CONCEPT · ZONDER STEM. Met stembestanden in `$E18_PROEF_OUT/stem/briefing-zaak1/` (`Z1.mp3` tot `Z8.mp3` en `Z5b.mp3`) bouwt hetzelfde commando de versie met stem (zie `zaak1-script.md`). Video's staan niet in de repo.
 
 Missie: serveer de root van de repo (`python3 -m http.server 8765`) en open `http://127.0.0.1:8765/tools/structuur-proef/missie/`. Testen met `?tijd=30` (korte missie) en `?stil=1` (geen geluid). Rookproef: `node tools/structuur-proef/test/run-missie.mjs /tmp/missie-shots`.
 

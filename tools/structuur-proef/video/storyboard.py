@@ -47,6 +47,8 @@ ZAAK1 = dict(name='briefing-zaak1', title='Route 18 · briefing zaak 1 · concep
   pause=5.5, note='Gok eerst: de klas steekt 1 of 2 vingers op. Niets wordt verstuurd of geteld. Pauze 5,5 s met aftellen'),
  block('Z5',
   seg('Het is twee.', MGS('guess', kicker='GOK EERST', q='Noor heeft straks havo. Kan ze ooit naar de universiteit?', a=['nee, nooit', 'ja, via een omweg'], reveal=1, tr=('cut', 0), sfx=[('0.1s', 'ding')])),
+  pause=1.1, note='Onthulling van de gok: cirkel 2 licht op'),
+ block('Z5b',
   seg('Noor kan niet meteen naar de universiteit. Maar er is een omweg.', MGS('route', kicker='DE OMWEG VAN NOOR', pins=[['JUNI', 'havodiploma', 'm1'], ['SEPTEMBER', 'begin aan een hbo-bachelor', 'm2'], ['NA JAAR 1', 'propedeuse gehaald', 'm3'], ['DAARNA', 'universiteit', 'm4']], soms='m5', ask='m6', sfx=[(0.0, 'zwiep'), ('m1+0.1s', 'tik'), ('m2+0.1s', 'tik'), ('m3+0.1s', 'tik'), ('m4+0.1s', 'ding'), ('m5+0.1s', 'stempel')])),
   seg('Stap 1: Noor haalt haar havodiploma.', same=True),
   seg('Stap 2: ze begint aan een hbo-bachelor.', same=True),

@@ -6,7 +6,7 @@ function door3(root, x, y, w, h, label, small) {
   const d = $('div', 'd3', { left: (x - w / 2) + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }, root);
   const glow = $('div', 'd3-in', {}, d);
   const leaf = $('div', 'd3-leaf', {}, d);
-  const pl = $('div', 'd3-plate', { fontSize: (label.length > 8 ? (small ? 25 : 38) : (small ? 34 : 50)) + 'px' }, leaf); pl.textContent = label;
+  const pl = $('div', 'd3-plate', { fontSize: (label.length > 8 ? (small ? 25 : 31) : (small ? 34 : 50)) + 'px' }, leaf); pl.textContent = label;
   $('div', 'd3-knob', {}, leaf);
   return { d, leaf, glow, pl };
 }
@@ -33,7 +33,7 @@ MG.keys = (s, root) => {
   const cards = s.p.cards.map(([name, open, t]) => {
     const c = $('div', 'dip', { left: '170px', top: '330px' }, root);
     const k = $('div', 'dip-k', {}, c); k.textContent = 'DIPLOMA'; const n = $('div', 'dip-n', {}, c); n.textContent = name; $('div', 'dip-seal', {}, c);
-    const paths = open.map(i => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', `M 720 500 C 880 500, ${KX[i] - 120} 600, ${KX[i]} 525`); p.setAttribute('class', 'arw'); svg.appendChild(p); return p; });
+    const paths = open.map(i => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', `M 735 500 C ${880 + i * 60} 500, ${KX[i]} 700, ${KX[i]} 522`); p.setAttribute('class', 'arw'); svg.appendChild(p); return p; });
     return { c, open, t, paths };
   });
   const texts = buildTexts(s, root);
@@ -119,7 +119,7 @@ MG.route = (s, root) => {
     updTexts(texts, lt, s);
   } };
 };
-const SUMROWS = [['HAVO', ['mbo', 'hbo']], ['VWO', ['mbo', 'hbo', 'universiteit']], ['MBO 4', ['hbo']], ['OMWEG', ['hbo-propedeuse', '→ soms universiteit', 'vaak extra vakken']], ['21+', ['zonder het juiste diploma:', 'soms toelatingsonderzoek']]];
+const SUMROWS = [['HAVO', ['mbo', 'hbo']], ['VWO', ['mbo', 'hbo', 'universiteit']], ['MBO 4', ['hbo']], ['OMWEG', ['hbo-propedeuse', '→ soms universiteit, vaak extra vakken']], ['21+', ['soms toelatingsonderzoek', 'zonder het juiste diploma']]];
 MG.summary = (s, root) => {
   const b = $('div', 'board sumb', {}, root); const h = $('div', 'bh', {}, b); h.textContent = s.p.head || 'ROUTEKAART';
   const R = SUMROWS.map(([k, v], i) => { const r = $('div', 'srow' + (i === 3 ? ' gap' : ''), {}, b); const c = $('b', '', {}, r); c.textContent = k; v.forEach((t, j) => { const g = $('span', i < 3 ? 'stag' : (j === 0 ? 'stag alt' : 'snote'), {}, r); g.textContent = t; }); return r; });
