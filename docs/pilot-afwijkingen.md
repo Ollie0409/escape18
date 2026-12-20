@@ -314,7 +314,7 @@ Een onafhankelijke review gaf GO MET EISEN. Zo zijn de eisen opgelost, vóór de
 
 - **Status:** concept, niet gemerged, nergens in een klas gebruikt. Branch `claude/vmbo-mbo-v12`, concept-PR. Nummer 6 is de wedstrijdmodus, 7 en 4 horen bij Route 18, 8 bij Verzekerd; deze afwijking heeft nummer 9, die van de mbo-les nummer 10. Beide staan in dezelfde PR omdat ze hetzelfde nieuwe sjabloon gebruiken.
 - **Mergeregel,** gelijk aan die van afwijking 4 en 8: versie 1.2 gaat alleen live als ze op elk punt minstens gelijk is aan de huidige versie en duidelijk beter op plezier, leren en belang. `tools/lesfabriek/README.md` noemt een bevriezing van de lessjablonen van 2 tot en met 9 januari: merge dus vóór 2 januari, of pas daarna. Een merge na 2 januari alleen als de tests minstens 4 schooldagen vóór de eerste les van een school groen zijn, de speeltest met jongeren gedaan is en de docent het nieuwe materiaal minstens 3 schooldagen vóór de les heeft. Anders speelt die school de huidige versie op het reserveadres. Dit ligt vast vóór de data van januari.
-- **Versies in de logs:** tot nu `E18-D40-C22` (de oudere motor E18-D40, inhoud C22); vanaf deze afwijking `je-eerste-maand-vmbo-v1.2-20261220-` met de hash van data en sjabloon, nu `je-eerste-maand-vmbo-v1.2-20261220-60dfd0f` (de precieze waarde staat in `tools/lesfabriek/src/pages.json`, sleutel `je-eerste-maand-vmbo`, veld `build`). Het product blijft `escape18-je-eerste-maand-vmbo`, de slotcode 1724.
+- **Versies in de logs:** tot nu `E18-D40-C22` (de oudere motor E18-D40, inhoud C22); vanaf deze afwijking `je-eerste-maand-vmbo-v1.2-20261220-` met de hash van data en sjabloon, nu `je-eerste-maand-vmbo-v1.2-20261220-2a26938` (de precieze waarde staat in `tools/lesfabriek/src/pages.json`, sleutel `je-eerste-maand-vmbo`, veld `build`). Het product blijft `escape18-je-eerste-maand-vmbo`, de slotcode 1724.
 - **Reserveadres:** de huidige versie blijft bereikbaar op `je-eerste-maand-vmbo-v11/`: de pagina van main, byte voor byte, met alleen een regel `noindex` en "reserve versie 1.1" in de titel erbij (`make_vmbo_eerste_maand.py` schrijft die pagina nu). Zelfde motor, versie `E18-D40-C22`, zelfde product en slotcode. Niet in de sitemap, niet in `lessons.json`, geen link op de site; het adres staat op de A4 voor de docent. De A2-versie (`je-eerste-maand-a2/`) wordt nog steeds uit deze pagina gemaakt en blijft byte voor byte gelijk.
 
 ### Wat verandert
@@ -352,7 +352,7 @@ Een onafhankelijke review gaf GO MET EISEN. Zo zijn de eisen opgelost, vóór de
 ## 10. Je eerste baan (mbo) versie 1.2 "Het spreekuur van de stagecoach" (concept, voorbereid 20 december 2026)
 
 - **Status, mergeregel en PR:** als afwijking 9.
-- **Versies in de logs:** tot nu `eerste-bijbaan-mbo-20261207-e5bff05-e221803`; vanaf deze afwijking `eerste-bijbaan-mbo-v1.2-20261220-` met de hash van data en sjabloon, nu `eerste-bijbaan-mbo-v1.2-20261220-9f99b60`. Het product blijft `escape18-eerste-bijbaan-mbo`, de slotcode 5423.
+- **Versies in de logs:** tot nu `eerste-bijbaan-mbo-20261207-e5bff05-e221803`; vanaf deze afwijking `eerste-bijbaan-mbo-v1.2-20261220-` met de hash van data en sjabloon, nu `eerste-bijbaan-mbo-v1.2-20261220-ac32cff`. Het product blijft `escape18-eerste-bijbaan-mbo`, de slotcode 5423.
 - **Reserveadres:** de huidige versie op `eerste-bijbaan-mbo-v11/`, gebouwd uit een kopie van de lesdata (`eerste-bijbaan-mbo-v11.json`) met het ongewijzigde sjabloon `eerste-bijbaan-mbo.html.tpl`, met dezelfde versie in de events en hetzelfde product, plus `noindex` en "reserve versie 1.1" in de titel. Niet in de sitemap, niet in `lessons.json`, geen link op de site; het adres staat op de A4. De Rotterdamse versie (`g/rotterdam/eerste-bijbaan-mbo/`) heeft eigen lesdata en verandert niet.
 
 ### Wat verandert
@@ -418,4 +418,15 @@ Een onafhankelijke beoordeling met rubric v1 (`rubric-grade-vmbo-mbo-v12.md`, vm
 
 **Wat gelijk blijft.** Start- en eindcheck (vorm A en B) byte voor byte, de slotcodes 1724 en 5423, de vorm van de events en de lijst met toegestane velden, `tools/e18_analyse.py`. Route 18, Verzekerd, de A2-versie en de Rotterdamse les zijn byte voor byte gelijk aan main (`route-18.html.tpl` is niet aangeraakt). Puzzel-ids die een andere taak kregen, hebben een nieuw id (vmbo `z2a-klopt`, `z2b-uren`, `z4b-laatste`; mbo `z4a-uiterlijk`); `z1b-premie` (vmbo) en `z2a-minimum` (mbo) houden hun id maar zijn een andere vorm geworden: lees ze in de itemanalyse per build. De versie in de events krijgt een nieuwe hash (`tools/lesfabriek/src/pages.json`).
 
-**Bewijs:** `tests/e2e/specs/vmbo-mbo-v12.spec.mjs` (een test per punt), `checkoverlap.py` (ook op 4 woorden), `antwoordlengte.py --strikt`, en speltests met de schermen (zie de PR). Een echte speeltest met tweetallen van vmbo-t, mbo 2 en een zwakke lezer blijft een voorwaarde voor de merge.
+**Speltest met het tijdmodel van de review** (20 december, dezelfde scripts en tweetallen als de review: leestijd per nieuw woord plus denktijd per keuze, nepklok, echte schermen; tijd vanaf de proloog; tussen haakjes de review van de vorige 1.2). Een model, geen meting.
+
+| tweetal | les | ruwe leessnelheid | decembertempo (x 0,375) |
+|---|---|---|---|
+| vmbo-t, Chromebook | vmbo | kast 22:10 (20:21), 3 van 3 Weet je nog? (kort), eindbaas 1 leerling: venster op | kast 10:30 (9:54), eindbaas 195 s, 10 van 16, Helper |
+| vmbo-t, Chromebook | mbo | kast 22:14 (20:38), 3 van 3 Weet je nog?, eindbaas 1 leerling: venster op | kast 10:24, eindbaas 193 s, 10 van 16, Collega |
+| zwakke lezer mbo 2, telefoon | vmbo | Tijd! op 00:00 in zaak 3 (was zaak 4), 2 van 2 Weet je nog? (kort), geen kast | kast 15:31 (14:27), eindbaas 215 s, 5 van 16, Starter |
+| zwakke lezer mbo 2, telefoon | mbo | Tijd! op 00:00 in zaak 3 (was zaak 4), 2 van 2 Weet je nog? (kort), geen kast | kast 14:58 (14:11), eindbaas 232 s, 6 van 16, Starter |
+
+Weet je nog? voor iedereen kost een traag tweetal in het model ongeveer anderhalve minuut; daardoor komt de zwakke lezer op ruwe leessnelheid een zaak minder ver. In geen enkele run werd de nepmail of de nabespreking ervan afgekapt. Toetsenbord alleen: beide lessen van begin tot eind, eindbaas 16 van 16 verslagen, elke focus zichtbaar en in beeld (262 en 205 keer Tab: de tijdlijn kost meer Tab dan de oude keuzerondjes). Beweging uit: 0 animaties na een antwoord.
+
+**Bewijs:** `tests/e2e/specs/vmbo-mbo-v12.spec.mjs` (een test per punt), `checkoverlap.py` (ook op 4 woorden), `antwoordlengte.py --strikt`. Een echte speeltest met tweetallen van vmbo-t, mbo 2 en een zwakke lezer blijft een voorwaarde voor de merge.

@@ -1612,12 +1612,12 @@
                 "from": 6,
                 "to": 30,
                 "title": "Escape",
-                "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken met elk twee korte puzzels. Bij elke nieuwe vaardigheid staat een uitgewerkt voorbeeld. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de kast. Op het bord en op het scherm van de leerlingen staat per zaak een richttijd. Een tweetal dat ver voorligt, krijgt vanzelf een bonuspuzzel. Kast open? Eerst de eindcheck, daarna de eindbaas: snelle vragen tegen de klok. De starttijd staat vast bij de open kast, dus de eindcheck mag rustig."
+                "text": "Start de klastimer van 24 minuten. Eerst een korte proloog, dan vier zaken met elk twee korte puzzels. Bij elke nieuwe vaardigheid staat een uitgewerkt voorbeeld. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de kast. Op het bord staat per zaak een richttijd. Een tweetal dat ver voorligt, krijgt vanzelf een bonuspuzzel. Kast open? Eerst de eindcheck, daarna de eindbaas: snelle vragen tegen de klok. De starttijd staat vast bij de open kast, dus de eindcheck mag rustig."
             },
             {
                 "at": 30,
                 "title": "Stop",
-                "text": "Op het scherm van de leerlingen loopt dezelfde klok. Op 00:00 stopt de escape vanzelf met het scherm Tijd!; elk tweetal gaat dan naar de eindcheck. Wie later begon, stopt met We stoppen. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor."
+                "text": "Op 00:00 stopt de escape op elk scherm vanzelf met Tijd!; elk tweetal gaat naar de eindcheck. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor."
             },
             {
                 "from": 30,
