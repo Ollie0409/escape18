@@ -213,6 +213,9 @@ test('Schuif: - and + and the arrow keys; exact is right (+15 s, points); Bijna 
     await p.locator('[data-vs]').focus(); for (let k = it.min; k < want; k++) await p.keyboard.press('ArrowRight');
     await expect(p.locator('#bsval')).toHaveText(String(want)); await expect(p.locator('[data-vs]')).toHaveAttribute('aria-valuetext', `${want} ${it.unit}`);
     await p.clock.pauseAt(await pnow(p) + 1000); await p.clock.runFor(25000); // 25 s gone, so +15 s fits under the start time
+    // and under the dropping cap (capDropSec per pupil before this one): on a fast machine the pair reaches the slider with more time left
+    const cap = Number(L.boss.maxStartSec || 120) - Number(L.boss.capDropSec || 0) * L.boss.order.indexOf('slider');
+    if (await clockS(p) + 15 > cap) await p.clock.runFor((await clockS(p) + 15 - cap) * 1000);
     const c0 = await clockS(p), s0 = await pts(p), streak0 = norm(await p.locator('#bosscombo').textContent());
     await p.locator('#bossok').click();
     if (mode === 'exact') { expect(await clockS(p)).toBe(c0 + 15); expect(await pts(p)).toBeGreaterThanOrEqual(s0 + 10); await expect(p.locator('.bx-stamp')).toHaveText(/^Goed! \+/); await expect(p.locator('.bx-rv')).toHaveCount(0); }
