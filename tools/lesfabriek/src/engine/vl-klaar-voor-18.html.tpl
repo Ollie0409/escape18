@@ -1361,7 +1361,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       studiekeuze: 'Een studie of opleiding kiezen', studiefinanciering: 'Studietoelage en studiekosten', wonen: 'Op kot: huren en waarborg', werk: 'Je eerste job en je loonbrief' }
   };
   // docent -> leerkracht (Wikifin School), antwoordblad -> verbetersleutel (Wikifin School); never in #docent or in a link to /docenten/.
-  const VL_WORDS = [[/Antwoorden \(docent\)/g, 'Verbetersleutel (leerkracht)'], [/het antwoordblad/g, 'de verbetersleutel'], [/(^|[^#\/\w])([Dd])ocent(en)?(scherm|pagina|blad|link)?\b/g,
+  const VL_WORDS = [[/\b([Tt])weetallen\b/g, (m, t) => (t === 'T' ? 'D' : 'd') + "uo's"], [/\b([Tt])weetal\b/g, (m, t) => (t === 'T' ? 'D' : 'd') + 'uo'], [/Antwoorden \(docent\)/g, 'Verbetersleutel (leerkracht)'], [/het antwoordblad/g, 'de verbetersleutel'], [/(^|[^#\/\w])([Dd])ocent(en)?(scherm|pagina|blad|link)?\b/g,
     (m, pre, d, pl, suf) => pre + (d === 'D' ? 'L' : 'l') + 'eerkracht' + (pl || suf ? 'en' : '') + (suf || '')]];
   const vlFix = s => VL_WORDS.reduce((x, [re, to]) => x.replace(re, to), s);
   const vlDeep = v => typeof v === 'string' ? vlFix(v) : typeof v === 'function' ? (...a) => vlDeep(v(...a)) : Array.isArray(v) ? v.map(vlDeep)
@@ -1802,7 +1802,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     bxPlay: (a, b, p, g, f, w) => `Eindbaas: starttijd ${a} s, gespeeld ${b} s, ${p} punten, goed ${g}, fout ${f}${w ? ', verslagen' : ''}.`
   };
   // docent -> leerkracht (Wikifin School), antwoordblad -> verbetersleutel (Wikifin School); never in #docent or in a link to /docenten/.
-  const VL_WORDS = [[/Antwoorden \(docent\)/g, 'Verbetersleutel (leerkracht)'], [/het antwoordblad/g, 'de verbetersleutel'], [/(^|[^#\/\w])([Dd])ocent(en)?(scherm|pagina|blad|link)?\b/g,
+  const VL_WORDS = [[/\b([Tt])weetallen\b/g, (m, t) => (t === 'T' ? 'D' : 'd') + "uo's"], [/\b([Tt])weetal\b/g, (m, t) => (t === 'T' ? 'D' : 'd') + 'uo'], [/Antwoorden \(docent\)/g, 'Verbetersleutel (leerkracht)'], [/het antwoordblad/g, 'de verbetersleutel'], [/(^|[^#\/\w])([Dd])ocent(en)?(scherm|pagina|blad|link)?\b/g,
     (m, pre, d, pl, suf) => pre + (d === 'D' ? 'L' : 'l') + 'eerkracht' + (pl || suf ? 'en' : '') + (suf || '')]];
   const vlFix = s => VL_WORDS.reduce((x, [re, to]) => x.replace(re, to), s);
   const vlDeep = v => typeof v === 'string' ? vlFix(v) : typeof v === 'function' ? (...a) => vlDeep(v(...a)) : Array.isArray(v) ? v.map(vlDeep)

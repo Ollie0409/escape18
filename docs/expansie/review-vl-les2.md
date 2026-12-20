@@ -106,3 +106,26 @@ Na drie serveronderbrekingen mocht ik geen WebFetch meer gebruiken; WebSearch ga
 - Wikifin, Is een verzekering verplicht? (F4e, tweede bron).
 - EBA-gids (nepmail) en de Grondwet artikel 5 (controlevragen; de provincies kloppen naar algemene kennis).
 - vlaanderen.be en FSMA of belgium.be: niet geprobeerd na het verbod; de bouwer meldde 403 op vlaanderen.be.
+
+## Herstel na review
+
+Datum: 20 december 2026. Alle wijzigingen op `claude/demo-vlaanderen`; geen Nederlandse les, sjabloon of lesdata aangeraakt. Gebouwd met `make.py build vl-klaar-voor-18 vl-verzekerd` en `vl_leerkrachtenblad.py`. Geen WebFetch gebruikt: de zin van Wikifin staat zoals de review hem las en is nog niet teken voor teken bevestigd.
+
+**MOET**
+1. Regel 4 van zaak 3 (`rooms[2].rules` r4, `src/lesdata/vl-verzekerd.json`) herschreven: "Bij een gewone huurwoning is een brandverzekering verplicht. Voor een kot staat in je huurcontract of en hoe het verzekerd moet zijn. Wikifin zegt: een kot moet goed verzekerd zijn, net als een gehuurde woning. Kijk dat na en vraag het aan je verhuurder of ouders: is je kot verzekerd, en door wie?"
+2. Bonus z3c ("niet verplicht") vervangen door een vraag over wat Robbe best doet; goed antwoord: "Zijn huurcontract nakijken en zorgen dat zijn kot verzekerd is". Bronnen z3c: `wikifinKot`, `codexHuur`, `wonenKot`. Ook aangepast: `remember` van zaak 3, `teacher.answers` (bonusrij zaak 3), `teacher.faq[2]` ("Moet een kot verzekerd zijn?") en `teacherDetail` van zaak 3. Geen eindcheck- of eindbaasitem leunde op "niet verplicht".
+3. "Afstand van verhaal": geen enkele bron legt de term uit. Daarom uit de leerlingtekst gehaald (regel 2 van zaak 3, zin 4 van het lijstje z3b, eindbaasitem `b-kot`): nu "met een extra optie voor de huurders". In `teacherDetail` blijft het Wikifin-citaat staan, met de opmerking dat de term onverklaard is.
+4. `vl-les2-feitencontrole.md`: de Wikifin-zin opgenomen (nieuwe rij F7b, uitleg bovenaan), en de twee afgeleide beweringen gemarkeerd als afgeleid en door een jurist na te lezen ("de familiale betaalt geen schade aan je kot zelf" en de eerdere lezing "niet verplicht"). Zelfde markering in `teacherDetail` van zaak 3.
+5. Niet gedaan, blijft open: de zes bronnen die de reviewer niet kon openen bevestigen (MOET 4), nalezen door een Vlaamse leerkracht (MOET 5) en een jurist laten nalezen. De exacte Wikifin-zin letterlijk bevestigen.
+
+**KAN**
+1. Sleutels A3, A4, B3, B4 zijn nu even lang als de afleiders (A3 54 tekens tegen 58, 51, 46; A4 54 tegen 63, 57, 37; B3 57 tegen 61, 59, 55; B4 54 tegen 55, 54, 44). Niemand is meer het kortste of langste. Ook B1 (57 tegen 61, 59, 50) en z3c (62 tegen 64, 59, 57) zijn zo gehouden.
+2. Vorm B heeft eigen afleiders (B1 tot B4 verschillen van A1 tot A4 in alle drie de afleiders; de sleutelzinnen van B2 en B4 blijven gelijkwaardig). Sleutelposities in B: c, d, b, a (was a, a, d, a). `teacher.answers.after` aangepast.
+3. Eén woord "duo": de lesdata zei al "duo" (zoals Klaar voor 18); de engine zei "tweetal(len)". `vl_tpl.py` (alleen de Vlaamse kopie van het sjabloon) vertaalt dat nu naar "duo('s)", en `vl_leerkrachtenblad.py` ook in het leerkrachtenblad. Dit raakt ook de pagina en het blad van Klaar voor 18 (zelfde sjabloon), die opnieuw gebouwd zijn.
+4. Aanspreekvorm leerkrachtentekst: "je", zoals Klaar voor 18 ("dan geeft u het antwoord" werd "dan geef je het antwoord"). Blijft: het schermsjabloon van beide Vlaamse lessen gebruikt "u/uw" voor de leerkracht (komt uit het gedeelde sjabloon, ook in Klaar voor 18), en één "dan geeft u" in de leerkrachtentekst van Klaar voor 18 zelf; die is niet aangepast.
+5. `kast.planner.from` is nu "Inge, infobalie van jeugdhuis De Kaai (verzonnen)".
+6. Voettekst leerkrachtenblad: elke regel staat vast (geen afbreking "BY-NC-" / "SA 4.0"), 8 pt, ruimte boven de lijn, 28 mm onderrand. Het blad van Verzekerd voor Vlaanderen is nu 6 bladzijden (was 5).
+
+**Niet aangepast:** `antwoordlengte.py` let nog niet op "kortste" (KAN 1, tweede helft); het hulpmiddel staat niet op deze branch. KAN 3 (een zin over eigen familiale) en KAN 6 (overlap met de nepmail van Klaar voor 18) zijn niet gedaan. De lesversie blijft 1.0 (alleen de build is veranderd).
+
+**Tests:** `make.py check` OK; `vl-verzekerd.spec.mjs` en `vl-klaar-voor-18.spec.mjs` groen (14 tests; de spec kent nu de nieuwe regel 4 en controleert dat "niet verplicht" en "afstand van verhaal" niet in de leerlingtekst staan); `checkoverlap.py` OK; `antwoordlengte.py` (van main) geen "LANG"; `demo.mjs --local vl-verzekerd:3264 vl-klaar-voor-18:3861`: GO (kast opent met 3264, eindbaas 200 punten, 0 verzoeken).

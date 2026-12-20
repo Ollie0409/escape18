@@ -10,6 +10,7 @@ page gets its own template: a copy of route-18.html.tpl with
     sends no answers and no feedback; the teacher screen says so and has no Ja/Nee choice;
   - Flemish words in the Dutch interface, only where a Flemish source backs them (docs/expansie/vl-taalkeuzes.md):
     docent -> leerkracht (Wikifin School, FSMA), antwoordblad -> verbetersleutel (Wikifin School), with the derived forms
+    (and tweetal -> duo, the word of the lesson data of both Flemish lessons, since 20 Dec 2026)
     (leerkrachtenscherm, leerkrachtenblad, leerkrachtenlink); the anchor #docent and links to /docenten/ stay as they are;
   - texts that only fit the Dutch site (wishes with DUO and huurtoeslag, the slow and noscript lines that point to the Dutch
     docentenpagina) in a Flemish version; the eindbaas queue has "jongeren" (the infobalie of a youth centre), not "leerlingen";
@@ -35,7 +36,7 @@ VL = r"""  // vl-klaar-voor-18 (vl_tpl.py): Flemish texts for a page that sends 
       studiekeuze: 'Een studie of opleiding kiezen', studiefinanciering: 'Studietoelage en studiekosten', wonen: 'Op kot: huren en waarborg', werk: 'Je eerste job en je loonbrief' }
   };
   // docent -> leerkracht (Wikifin School), antwoordblad -> verbetersleutel (Wikifin School); never in #docent or in a link to /docenten/.
-  const VL_WORDS = [[/Antwoorden \(docent\)/g, 'Verbetersleutel (leerkracht)'], [/het antwoordblad/g, 'de verbetersleutel'], [/(^|[^#\/\w])([Dd])ocent(en)?(scherm|pagina|blad|link)?\b/g,
+  const VL_WORDS = [[/\b([Tt])weetallen\b/g, (m, t) => (t === 'T' ? 'D' : 'd') + "uo's"], [/\b([Tt])weetal\b/g, (m, t) => (t === 'T' ? 'D' : 'd') + 'uo'], [/Antwoorden \(docent\)/g, 'Verbetersleutel (leerkracht)'], [/het antwoordblad/g, 'de verbetersleutel'], [/(^|[^#\/\w])([Dd])ocent(en)?(scherm|pagina|blad|link)?\b/g,
     (m, pre, d, pl, suf) => pre + (d === 'D' ? 'L' : 'l') + 'eerkracht' + (pl || suf ? 'en' : '') + (suf || '')]];
   const vlFix = s => VL_WORDS.reduce((x, [re, to]) => x.replace(re, to), s);
   const vlDeep = v => typeof v === 'string' ? vlFix(v) : typeof v === 'function' ? (...a) => vlDeep(v(...a)) : Array.isArray(v) ? v.map(vlDeep)
@@ -43,7 +44,7 @@ VL = r"""  // vl-klaar-voor-18 (vl_tpl.py): Flemish texts for a page that sends 
 """
 
 VL_HELP = r"""  // docent -> leerkracht (Wikifin School), antwoordblad -> verbetersleutel (Wikifin School); never in #docent or in a link to /docenten/.
-  const VL_WORDS = [[/Antwoorden \(docent\)/g, 'Verbetersleutel (leerkracht)'], [/het antwoordblad/g, 'de verbetersleutel'], [/(^|[^#\/\w])([Dd])ocent(en)?(scherm|pagina|blad|link)?\b/g,
+  const VL_WORDS = [[/\b([Tt])weetallen\b/g, (m, t) => (t === 'T' ? 'D' : 'd') + "uo's"], [/\b([Tt])weetal\b/g, (m, t) => (t === 'T' ? 'D' : 'd') + 'uo'], [/Antwoorden \(docent\)/g, 'Verbetersleutel (leerkracht)'], [/het antwoordblad/g, 'de verbetersleutel'], [/(^|[^#\/\w])([Dd])ocent(en)?(scherm|pagina|blad|link)?\b/g,
     (m, pre, d, pl, suf) => pre + (d === 'D' ? 'L' : 'l') + 'eerkracht' + (pl || suf ? 'en' : '') + (suf || '')]];
   const vlFix = s => VL_WORDS.reduce((x, [re, to]) => x.replace(re, to), s);
   const vlDeep = v => typeof v === 'string' ? vlFix(v) : typeof v === 'function' ? (...a) => vlDeep(v(...a)) : Array.isArray(v) ? v.map(vlDeep)

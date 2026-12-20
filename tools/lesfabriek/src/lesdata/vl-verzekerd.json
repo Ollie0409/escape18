@@ -66,7 +66,7 @@
      ],
      [
       "b",
-      "Sien blijft als huurder aansprakelijk"
+      "Sien blijft als huurder zelf aansprakelijk voor schade"
      ],
      [
       "c",
@@ -89,7 +89,7 @@
      ],
      [
       "b",
-      "Zijn ziekenfonds (mutualiteit)"
+      "Zijn ziekenfonds (mutualiteit), want dat betaalt eerst"
      ],
      [
       "c",
@@ -134,22 +134,22 @@
     "options": [
      [
       "a",
-      "Noah is aansprakelijk: fout, schade en verband"
+      "Noah is niet aansprakelijk, want een ongelukje is geen fout"
      ],
      [
       "b",
-      "Noah is niet aansprakelijk, want hij deed het niet expres"
+      "De vriend draagt de schade zelf, want hij nam zijn laptop mee"
      ],
      [
       "c",
-      "De vriend betaalt zelf, want het is zijn laptop"
+      "Noah is aansprakelijk, want er is fout, schade en verband"
      ],
      [
       "d",
-      "Niemand betaalt iets, het was gewoon pech"
+      "Niemand is aansprakelijk, want de schade is toeval"
      ]
     ],
-    "correct": "a"
+    "correct": "c"
    },
    {
     "id": "B2",
@@ -157,22 +157,22 @@
     "options": [
      [
       "a",
-      "Nee, daarvoor is de autoverzekering (BA Auto)"
+      "Ja, want de familiale dekt alle schade aan anderen"
      ],
      [
       "b",
-      "Ja, want de familiale dekt het hele privéleven"
+      "Ja, want Jens reed in zijn vrije tijd"
      ],
      [
       "c",
-      "Nee, want Jens deed het niet expres"
+      "Nee, want Jens heeft geen fout gemaakt"
      ],
      [
       "d",
-      "Ja, want Jens woont nog bij zijn ouders"
+      "Nee, daarvoor is de autoverzekering (BA Auto)"
      ]
     ],
-    "correct": "a"
+    "correct": "d"
    },
    {
     "id": "B3",
@@ -180,22 +180,22 @@
     "options": [
      [
       "a",
-      "Kobe is alleen aansprakelijk als hij het expres deed"
+      "Kobe is niet aansprakelijk, want een overlopend bad is pech"
      ],
      [
       "b",
-      "Kobe is nooit aansprakelijk, want de eigenaar is verzekerd"
+      "Kobe blijft als huurder zelf aansprakelijk voor de schade"
      ],
      [
       "c",
-      "Kobe is niet aansprakelijk, want hij is student"
+      "De hogeschool is aansprakelijk, want Kobe is er student"
      ],
      [
       "d",
-      "Kobe blijft als huurder aansprakelijk"
+      "Alleen de verhuurder is aansprakelijk, want hij bezit het kot"
      ]
     ],
-    "correct": "d"
+    "correct": "b"
    },
    {
     "id": "B4",
@@ -203,19 +203,19 @@
     "options": [
      [
       "a",
-      "Haar ziekenfonds (mutualiteit)"
+      "Haar ziekenfonds (mutualiteit), want dat betaalt eerst"
      ],
      [
       "b",
-      "Haar hospitalisatieverzekering, want die is voor het ziekenhuis"
+      "Het ziekenhuis zelf, want het levert de zorg"
      ],
      [
       "c",
-      "Haar familiale verzekering, want die dekt haar privéleven"
+      "Haar ouders, want zij betalen altijd de eerste rekening"
      ],
      [
       "d",
-      "Haar school, want ze is nog leerling"
+      "Haar BA Familiale, want die dekt alles wat ze meemaakt"
      ]
     ],
     "correct": "a"
@@ -882,7 +882,7 @@
      ],
      [
       "r2",
-      "Een kot kan op drie manieren verzekerd zijn. 1. Via de woonverzekering van je ouders, als je daar nog gedomicilieerd bent. 2. Met een eigen woonverzekering. 3. Via de verhuurder, met afstand van verhaal tegenover de huurders."
+      "Een kot kan op drie manieren verzekerd zijn. 1. Via de woonverzekering van je ouders, als je daar nog gedomicilieerd bent. 2. Met een eigen woonverzekering. 3. Via de verhuurder, die een woonverzekering afsluit met een extra optie voor de huurders."
      ],
      [
       "r3",
@@ -890,7 +890,7 @@
      ],
      [
       "r4",
-      "In de regels voor studentenhuur staat geen verplichte brandverzekering, zoals bij een gewone huurwoning. De Vlaamse overheid zegt wel: huurder en verhuurder sluiten best een brandverzekering af."
+      "Bij een gewone huurwoning is een brandverzekering verplicht. Voor een kot staat in je huurcontract of en hoe het verzekerd moet zijn. Wikifin zegt: een kot moet goed verzekerd zijn, net als een gehuurde woning. Kijk dat na en vraag het aan je verhuurder of ouders: is je kot verzekerd, en door wie?"
      ]
     ]
    },
@@ -974,7 +974,7 @@
       ],
       [
        "l4",
-       "Via de verhuurder, met afstand van verhaal tegenover de huurders."
+       "Via de verhuurder, die een woonverzekering met een extra optie voor de huurders afsluit."
       ],
       [
        "l5",
@@ -1012,27 +1012,27 @@
      "type": "single",
      "bonus": true,
      "docs": [],
-     "prompt": "Een vriend van Robbe zegt: \"Een brandverzekering voor een kot is onzin. Het is toch niet verplicht.\" Wat klopt?",
-     "task": "Lees regel 1 en regel 4. Wat is waar?",
+     "prompt": "Robbe zoekt een nieuw kot. Een vriend zegt: \"Een brandverzekering voor een kot is onzin. Dat regelt zich vanzelf.\" Wat doet Robbe best?",
+     "task": "Lees regel 1 en regel 4. Wat is het slimst?",
      "options": [
       [
        "a",
-       "Niet verplicht in de huurregels, maar wel aangeraden"
+       "Zijn verhuurder alles laten betalen, want hij heeft het kot"
       ],
       [
        "b",
-       "Niet nodig, want op kot ben je nooit zelf aansprakelijk"
+       "Zijn kot niet verzekeren, want op kot ben je nooit aansprakelijk"
       ],
       [
        "c",
-       "Niet nodig, want de verhuurder moet alles betalen"
+       "Zijn huurcontract nakijken en zorgen dat zijn kot verzekerd is"
       ],
       [
        "d",
-       "Niet nodig, want de hogeschool verzekert elk kot"
+       "Zijn hogeschool laten betalen, want die verzekert elk kot"
       ]
      ],
-     "correct": "a",
+     "correct": "c",
      "pointTo": {
       "rules": [
        "r1",
@@ -1040,11 +1040,12 @@
       ]
      },
      "retry": "Lees regel 4. Lees dan regel 1: ben je op kot aansprakelijk?",
-     "consequence": "Wie zo denkt, betaalt na een brand alles zelf.",
-     "hint": "Regel 4 zegt wat de overheid aanraadt. Regel 1 zegt wie aansprakelijk blijft.",
-     "explain": "In de regels voor studentenhuur staat de plicht niet. Maar je blijft aansprakelijk, en de Vlaamse overheid raadt een brandverzekering aan.",
-     "short": "Verplicht of aangeraden?",
+     "consequence": "Wie niets nakijkt, betaalt na een brand of waterschade misschien alles zelf.",
+     "hint": "Regel 4 zegt waar je moet kijken. Regel 1 zegt wie aansprakelijk blijft.",
+     "explain": "Je blijft als huurder aansprakelijk. In je huurcontract staat of en hoe je kot verzekerd moet zijn. Kijk dat na en zorg dat je kot verzekerd is.",
+     "short": "Wat doe je met de verzekering van je kot?",
      "sources": [
+      "wikifinKot",
       "codexHuur",
       "wonenKot"
      ]
@@ -1052,9 +1053,9 @@
    ],
    "digit": "3",
    "clue": "Op hoeveel manieren kan een kot verzekerd zijn? Schrijf dat cijfer op.",
-   "remember": "Vraag voor je op kot gaat hoe je kot verzekerd is: via je ouders, met een eigen woonverzekering of via de verhuurder. Kijk ook of je spullen gedekt zijn.",
+   "remember": "Vraag voor je op kot gaat hoe je kot verzekerd is: via je ouders, met een eigen woonverzekering of via de verhuurder. Kijk in je huurcontract wat er staat en of je spullen gedekt zijn.",
    "teacherNote": "Vraag niet wie op kot gaat of hoe het gezin verzekerd is.",
-   "teacherDetail": "Wikifin (FSMA), Moet je voor een kotstudent een woonverzekering afsluiten? (aangepast op 8 juni 2026, gelezen 20 december 2026): \"Zelfs als de eigenaar van het pand een woonverzekering heeft, blijft je zoon als huurder aansprakelijk voor de schade.\" Drie mogelijkheden: de woonverzekering van de ouders \"als het kind nog bij hen gedomicilieerd is\", een eigen woonverzekering, of de verhuurder sluit een woonverzekering \"met de optie 'afstand van verhaal' tegenover de huurders\" (de verhuurder mag de meerkosten doorrekenen in de huurlasten). \"Vergeet niet om na te gaan of de inboedel van het studentenkot gedekt is bij brand of waterschade. Dat is niet in alle polissen het geval.\" Een gewonde kotgenoot: gedekt door de BA Familiale van de ouders \"als je kind nog bij jou gedomicilieerd is\". Wikifin, BA Familiale: schade \"in het kader van een contractuele relatie\" (zoals een gehuurd huis) is niet gedekt. Verzekeringsplicht: artikel 29 van het Vlaams Woninghuurdecreet (Codex Vlaanderen, gelezen 20 december 2026) verplicht de huurder van een hoofdverblijfplaats (titel II) om \"zijn aansprakelijkheid voor brand en waterschade te verzekeren\". Titel III (studentenhuur, artikel 53 tot 65) verklaart alleen artikel 8, 9, 12, 25 tot 28, 39 en hoofdstuk 5 van titel II (behalve artikel 46 en 50) van toepassing, artikel 29 dus niet. De brochure van Wonen-Vlaanderen over studentenhuurovereenkomsten noemt bij \"Wie is aansprakelijk voor brand?\" artikel 1733 van het Burgerlijk Wetboek (de huurder is aansprakelijk, tenzij hij bewijst dat de brand buiten zijn schuld ontstond; aanvullend recht) en zegt: \"Beide partijen sluiten dan ook best een brandverzekering af.\" Een kotcontract kan zelf een verzekering vragen; dat is hier niet nagekeken. Juridisch nog te laten bevestigen.",
+   "teacherDetail": "Wikifin (FSMA), Moet je voor een kotstudent een woonverzekering afsluiten? (aangepast op 8 juni 2026, gelezen 20 december 2026): \"Zelfs als de eigenaar van het pand een woonverzekering heeft, blijft je zoon als huurder aansprakelijk voor de schade.\" Drie mogelijkheden: de woonverzekering van de ouders \"als het kind nog bij hen gedomicilieerd is\", een eigen woonverzekering, of de verhuurder sluit een woonverzekering \"met de optie 'afstand van verhaal' tegenover de huurders\" (de verhuurder mag de meerkosten doorrekenen in de huurlasten). \"Vergeet niet om na te gaan of de inboedel van het studentenkot gedekt is bij brand of waterschade. Dat is niet in alle polissen het geval.\" Een gewonde kotgenoot: gedekt door de BA Familiale van de ouders \"als je kind nog bij jou gedomicilieerd is\". Wikifin, BA Familiale: schade \"in het kader van een contractuele relatie\" (zoals een gehuurd huis) is niet gedekt. Verzekeringsplicht: artikel 29 van het Vlaams Woninghuurdecreet (Codex Vlaanderen, gelezen 20 december 2026) verplicht de huurder van een hoofdverblijfplaats (titel II) om \"zijn aansprakelijkheid voor brand en waterschade te verzekeren\". Titel III (studentenhuur, artikel 53 tot 65) verklaart alleen artikel 8, 9, 12, 25 tot 28, 39 en hoofdstuk 5 van titel II (behalve artikel 46 en 50) van toepassing, artikel 29 dus niet. De brochure van Wonen-Vlaanderen over studentenhuurovereenkomsten noemt bij \"Wie is aansprakelijk voor brand?\" artikel 1733 van het Burgerlijk Wetboek (de huurder is aansprakelijk, tenzij hij bewijst dat de brand buiten zijn schuld ontstond; aanvullend recht) en zegt: \"Beide partijen sluiten dan ook best een brandverzekering af.\" Wikifin, kotstudent (zelfde pagina): een studentenverblijf moet, net als de huur van een woning, goed verzekerd zijn. De les zegt daarom niet dat een kot niet verzekerd hoeft te zijn, maar stuurt naar het huurcontract: of en hoe een kot verzekerd moet zijn, staat daar. Of er naast titel III nog een andere wettelijke plicht geldt (Burgerlijk Wetboek, gemeentelijk kotreglement), is niet nagekeken. Twee punten zijn afleidingen, geen citaten, en moeten door een jurist worden nagelezen: de zin \"de familiale betaalt geen schade aan je kot zelf\" en de eerdere lezing van titel III als regeling zonder verzekeringsplicht. De term \"afstand van verhaal\" staat in de brontekst van Wikifin zonder uitleg; daarom staat ze niet in de leerlingtekst.",
    "discuss": [
     "Waarom blijft een huurder aansprakelijk, ook als de eigenaar verzekerd is?"
    ],
@@ -1450,7 +1451,7 @@
     "from": 31,
     "to": 39,
     "title": "Nabespreken",
-    "text": "Score (1 minuut): wie had bij de startcheck 3 of 4 goed, en bij de eindcheck? Schrijf het hoogste getal van de eindbaas als klasrecord op het bord, zonder naam. Dan de vier stellingen van het eindscherm: iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geeft u het antwoord. Stelling 3 klopt, de andere drie kloppen niet; de antwoorden staan op de verbetersleutel. Noem de hulp: vragen over een ziekenhuisfactuur gaan naar de mutualiteit; bij een geschil met een verzekeraar eerst de verzekeraar zelf, daarna de Ombudsman van de Verzekeringen."
+    "text": "Score (1 minuut): wie had bij de startcheck 3 of 4 goed, en bij de eindcheck? Schrijf het hoogste getal van de eindbaas als klasrecord op het bord, zonder naam. Dan de vier stellingen van het eindscherm: iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geef je het antwoord. Stelling 3 klopt, de andere drie kloppen niet; de antwoorden staan op de verbetersleutel. Noem de hulp: vragen over een ziekenhuisfactuur gaan naar de mutualiteit; bij een geschil met een verzekeraar eerst de verzekeraar zelf, daarna de Ombudsman van de Verzekeringen."
    },
    {
     "from": 39,
@@ -1488,8 +1489,8 @@
     "a": "Elke regel heeft een bron en een datum (gecontroleerd op 20 december 2026). Alle bedragen in de polissen en de factuur zijn verzonnen. Kijk na 31 augustus 2027 alles opnieuw na."
    },
    {
-    "q": "Is een brandverzekering voor een kot verplicht?",
-    "a": "Bij een gewone huurwoning verplicht artikel 29 van het Vlaams Woninghuurdecreet de huurder zich te verzekeren tegen brand en waterschade. Titel III over studentenhuur noemt de artikelen die ook voor een kot gelden; artikel 29 staat daar niet bij. Wonen-Vlaanderen: \"Beide partijen sluiten dan ook best een brandverzekering af.\" Een kotcontract kan zelf een verzekering vragen. Juridisch nog te laten bevestigen."
+    "q": "Moet een kot verzekerd zijn?",
+    "a": "Bij een gewone huurwoning verplicht artikel 29 van het Vlaams Woninghuurdecreet de huurder zich te verzekeren tegen brand en waterschade. Wikifin zegt dat een studentenverblijf, net als een gehuurde woning, goed verzekerd moet zijn. Titel III over studentenhuur noemt de artikelen die ook voor een kot gelden; artikel 29 staat daar niet bij. Wonen-Vlaanderen: \"Beide partijen sluiten dan ook best een brandverzekering af.\" De les zegt daarom: kijk in je huurcontract, want daar staat of en hoe je kot verzekerd moet zijn, en zorg dat het verzekerd is. Of er naast het decreet nog een andere plicht geldt, is niet nagekeken. Juridisch nog te laten bevestigen."
    },
    {
     "q": "Waarom noemt de les geen echte verzekeraars of prijzen?",
@@ -1577,8 +1578,8 @@
     ],
     [
      "3",
-     "Bonus: verplicht of aangeraden?",
-     "Niet verplicht in de huurregels, maar wel aangeraden"
+     "Bonus: wat doe je met de verzekering van je kot?",
+     "Zijn huurcontract nakijken en zorgen dat zijn kot verzekerd is"
     ],
     [
      "3",
@@ -1616,7 +1617,7 @@
      "Stelling 3 klopt, de andere drie kloppen niet. 1: niet opletten is ook een fout. 2: de familiale betaalt geen schade aan iets wat je huurt. 3: klopt, eerst de mutualiteit. 4: in een tweepersoonskamer betaal je geen kamersupplement."
     ]
    ],
-   "after": "Start- en eindcheck vorm A: A1 Emma is aansprakelijk: fout, schade en verband; A2 Nee, daarvoor is de autoverzekering (BA Auto); A3 Sien blijft als huurder aansprakelijk; A4 Zijn ziekenfonds (mutualiteit). Vorm B: B1 Noah is aansprakelijk: fout, schade en verband; B2 Nee, daarvoor is de autoverzekering (BA Auto); B3 Kobe blijft als huurder aansprakelijk; B4 Haar ziekenfonds (mutualiteit). Controlevragen: XA De provincie Limburg; XB De provincie Namen."
+   "after": "Start- en eindcheck vorm A: A1 Emma is aansprakelijk: fout, schade en verband; A2 Nee, daarvoor is de autoverzekering (BA Auto); A3 Sien blijft als huurder zelf aansprakelijk voor schade; A4 Zijn ziekenfonds (mutualiteit), want dat betaalt eerst. Vorm B: B1 Noah is aansprakelijk, want er is fout, schade en verband; B2 Nee, daarvoor is de autoverzekering (BA Auto); B3 Kobe blijft als huurder zelf aansprakelijk voor de schade; B4 Haar ziekenfonds (mutualiteit), want dat betaalt eerst. Controlevragen: XA De provincie Limburg; XB De provincie Namen."
   },
   "groupExample": "6e jaar",
   "timers": [
@@ -1729,7 +1730,7 @@
   "note": "'Mijn code: de vier briefjes in de volgorde van mijn checklist. Inge.'",
   "planner": {
    "title": "Checklist van de infobalie",
-   "from": "verzekerd op eigen benen (verzonnen)",
+   "from": "Inge, infobalie van jeugdhuis De Kaai (verzonnen)",
    "rows": [
     [
      "sleutel",
@@ -2003,7 +2004,7 @@
      ],
      [
       "verhuur",
-      "Via de verhuurder, met afstand van verhaal"
+      "Via de verhuurder, met een extra optie voor de huurders"
      ],
      [
       "hospi",

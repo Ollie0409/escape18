@@ -49,10 +49,12 @@ def render(L):
     for a, b in WORDS:
         assert a in h, a
         h = h.replace(a, b)
+    h = re.sub(r'\b([Tt])weetallen\b', lambda m: ('D' if m.group(1) == 'T' else 'd') + "uo's", h)  # 20 Dec 2026: duo, like the lesson data
+    h = re.sub(r'\b([Tt])weetal\b', lambda m: ('D' if m.group(1) == 'T' else 'd') + 'uo', h)
     # 20 Dec 2026: the footer of this sheet has up to 5 lines; the @page margin of docentpdf (16 mm at the bottom) is too small for it and the
-    # CSS rule wins over the margin of page.pdf, so the last line of a page ran into the footer. 25 mm at the bottom, only on this sheet.
+    # CSS rule wins over the margin of page.pdf, so the last line of a page ran into the footer. 28 mm at the bottom (25 mm until the footer got more room), only on this sheet.
     assert h.count('@page{size:A4;margin:14mm 15mm 16mm}') == 1
-    h = h.replace('@page{size:A4;margin:14mm 15mm 16mm}', '@page{size:A4;margin:14mm 15mm 25mm}')
+    h = h.replace('@page{size:A4;margin:14mm 15mm 16mm}', '@page{size:A4;margin:14mm 15mm 28mm}')
     h = re.sub(r'https://ollie0409\.github\.io/escape18/', PH_DOMAIN + '/', h)
     i = h.rindex('</body>')
     return h[:i] + extra(L) + h[i:]
@@ -70,11 +72,13 @@ def main():
         D.NODIG1[0] = True; pg.set_content(html, wait_until='load')
         if pg.evaluate("() => { const b = document.querySelector('.pb'); return b ? b.getBoundingClientRect().top : 0; }") > 1005:
             D.NODIG1[0] = False; html = render(L); pg.set_content(html, wait_until='load')
-        ft = ('<div style="width:100%;font:7.5pt Liberation Sans,Arial,sans-serif;color:#33474e;padding:0 15mm;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #9fb0b3">'
-              f'<span>Lesmateriaal, geen financieel of juridisch advies. Vlaamse demo, niet gepubliceerd.<br>Lesversie {L["lessonVersion"]} · Gecontroleerd op {D.nl_date(L["checked"])}. Geldig tot {D.nl_date(L["validUntil"])}.<br>Les-build {build} · slotcode {code}</span>'
-              f'<span style="text-align:right"><b style="color:#036b66;font-size:9pt">{PH_DOMAIN}/{SLUG}/</b><br>Fout gevonden? {PH_MAIL} · {PH_ORG} · Licentie CC BY-NC-SA 4.0</span></div>')
+        # 20 Dec 2026 (review KAN 5): more room in the footer: every line is fixed and does not wrap (no "BY-NC-" / "SA 4.0" break), 8 pt, air above
+        # the rule, 28 mm at the bottom of the page.
+        ft = ('<div style="width:100%;font:8pt/1.35 Liberation Sans,Arial,sans-serif;color:#33474e;padding:2.5mm 15mm 0;display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;border-top:1px solid #9fb0b3;white-space:nowrap">'
+              f'<span>Lesmateriaal, geen financieel of juridisch advies.<br>Vlaamse demo, niet gepubliceerd. Lesversie {L["lessonVersion"]}.<br>Gecontroleerd op {D.nl_date(L["checked"])}. Geldig tot {D.nl_date(L["validUntil"])}.<br>Les-build {build} · slotcode {code}</span>'
+              f'<span style="text-align:right"><b style="color:#036b66;font-size:9pt">{PH_DOMAIN}/{SLUG}/</b><br>Fout gevonden? {PH_MAIL}<br>{PH_ORG}<br>Licentie CC BY-NC-SA 4.0</span></div>')
         pg.pdf(path=OUT, format='A4', print_background=True, tagged=True, outline=True, display_header_footer=True, header_template='<span></span>', footer_template=ft,
-               margin={'top': '14mm', 'bottom': '25mm', 'left': '15mm', 'right': '15mm'})  # bottom: same as the @page rule set in render()
+               margin={'top': '14mm', 'bottom': '28mm', 'left': '15mm', 'right': '15mm'})  # bottom: same as the @page rule set in render()
         b.close()
     print(OUT)
 

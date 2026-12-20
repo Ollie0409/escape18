@@ -47,14 +47,22 @@ test('vl-verzekerd: noindex, not listed, same Flemish template, sources official
   // rules from the sources (read on 20 Dec 2026)
   for (const s of ['Je maakte een fout. Iemand anders heeft schade. En die schade komt door jouw fout.', 'Niet opletten of iets niet doen kan ook een fout zijn',
     'Ouders zijn verantwoordelijk voor hun minderjarige kinderen', 'Daarvoor is er de BA Auto', 'schade aan iets wat je huurt', 'de franchise of vrijstelling',
-    'Dan blijf je als huurder toch aansprakelijk voor schade aan het kot', 'met afstand van verhaal tegenover de huurders', 'als je daar nog gedomicilieerd bent',
+    'Dan blijf je als huurder toch aansprakelijk voor schade aan het kot', 'met een extra optie voor de huurders', 'als je daar nog gedomicilieerd bent',
     'Ze betaalt pas na je mutualiteit', 'In een tweepersoonskamer of een gemeenschappelijke kamer betaal je geen kamersupplement']) expect(rooms, s).toContain(s);
-  // Codex and Wonen-Vlaanderen: the insurance duty of art. 29 is in the rules for a main residence, not in title III (student rental); the lesson
-  // says only that, and what the Flemish government advises. It never says a kot must be insured by law.
+  // Review of 20 Dec 2026 (MOET 1 and 3): rule 4 is unambiguous and safe. Wikifin says a student room must be adequately insured, like a rented home;
+  // the lesson never says "niet verplicht", and sends the pupil to the rental contract. "afstand van verhaal" is not explained by any source, so
+  // it is not in the pupil text (only in the teacher text, as a quote).
   const r4 = L.rooms[2].rules.lines.find(l => l[0] === 'r4')[1];
-  expect(r4).toContain('In de regels voor studentenhuur staat geen verplichte brandverzekering');
-  expect(r4).toContain('huurder en verhuurder sluiten best een brandverzekering af');
-  expect(rooms).not.toMatch(/kot[^."]*(moet|verplicht)[^."]*verzeker(d|en)\b/i);
+  expect(r4).toContain('Bij een gewone huurwoning is een brandverzekering verplicht.');
+  expect(r4).toContain('Voor een kot staat in je huurcontract of en hoe het verzekerd moet zijn.');
+  expect(r4).toContain('Kijk dat na en vraag het aan je verhuurder of ouders: is je kot verzekerd, en door wie?');
+  expect(JSON.stringify(L.rooms[2])).not.toMatch(/niet verplicht|geen verplichte|hoeft niet verzekerd/i); // zaak 3 only: the familiale itself is not compulsory (zaak 2)
+  expect(JSON.stringify(L.rooms.map(r => ({ ...r, teacherDetail: '' })))).not.toContain('afstand van verhaal');
+  expect(JSON.stringify(L.boss) + JSON.stringify(L.check)).not.toContain('afstand van verhaal');
+  const z3c = L.rooms[2].questions.find(q => q.id === 'z3c-plicht');
+  expect(z3c.options.find(o => o[0] === z3c.correct)[1]).toContain('huurcontract');
+  expect(z3c.sources).toEqual(expect.arrayContaining(['wikifinKot', 'codexHuur', 'wonenKot']));
+  expect(JSON.stringify(L.rooms.map(r => ({ ...r, teacherDetail: '' }))).replace(r4, '')).not.toMatch(/kot[^."]*(moet|verplicht)[^."]*verzeker(d|en)\b/i);
   // Flemish words from the sources, no Dutch-only terms
   for (const s of ['familiale', 'kot', 'mutualiteit', 'ziekenfonds', 'hospitalisatieverzekering', 'franchise', 'vrijstelling', 'gedomicilieerd', 'afstand van verhaal', 'opnameverklaring', 'gsm', 'leerkracht', 'verbetersleutel']) expect(txt.toLowerCase(), s).toContain(s.toLowerCase());
   for (const bad of ['zorgverzekering', 'eigen risico', 'AVP', 'aansprakelijkheidsverzekering', 'DigiD', 'havo', 'vwo', 'mbo', 'docent', 'zorgtoeslag']) expect(txt.match(new RegExp('\\b' + bad + '\\w*', bad === 'docent' ? 'i' : '')), bad).toBeNull();
