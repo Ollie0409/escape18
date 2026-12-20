@@ -12,11 +12,12 @@ export const words = s => String(s || '').split(/\s+/).filter(w => /[A-Za-zÀ-ÿ
 // Persona's. wpm: woorden per minuut hardop samen lezen (alles wat nieuw in beeld komt); think: seconden per keuze.
 // fout: welke opdrachten het tweetal eerst fout doet; peek: bij welke opdrachten het Terugkijken opent; turbo: doet de Turbo als er tijd is.
 export const PERSONAS = {
-  sterk: { name: 'sterk tweetal, Chromebook', viewport: { width: 1366, height: 768 }, wpm: 220, think: 2, turbo: true, peek: [],
-    fout: { 'm1-veeg': ['i3'], 'm3-lijst': 1 }, check: { start: 3, end: 4 }, kast: 1, boss: { wrong: 6 } },
-  zwak: { name: 'traag, zwak lezend tweetal, telefoon', viewport: { width: 360, height: 740 }, isMobile: true, wpm: 105, think: 5, turbo: false, peek: ['m2-kaartjes', 'm3-kalender'],
-    fout: { 'm1-veeg': ['i3', 'i6'], 'm1-route': 1, 'm2-kaartjes': ['k2', 'k3'], 'm2-fenna': 1, 'm3-kalender': 2, 'm3-lijst': 2, 'm4-wensen': ['i2'], 'm4-aanmelden': 1 },
-    check: { start: 1, end: 3 }, kast: 2, boss: { wrong: 3 } }
+  // Since 20 Dec 2026 the personas of the grade (rubric-grade-route18-cycli.md: 220 and 105 words a minute, 4 and 8 s per decision, the same slips).
+  sterk: { name: 'sterk tweetal, Chromebook', viewport: { width: 1366, height: 768 }, wpm: 220, think: 4, turbo: true, peek: [],
+    fout: { 'm2-kaartjes': ['k2'] }, check: { start: 2, end: 4 }, kast: 1, boss: { wrong: 7 } },
+  zwak: { name: 'traag, zwak lezend tweetal, telefoon', viewport: { width: 360, height: 740 }, isMobile: true, wpm: 105, think: 8, turbo: false, peek: ['m1-route', 'm2-kaartjes'],
+    fout: { 'm1-veeg': ['i3'], 'm1-route': 1, 'm2-kaartjes': ['k2', 'k3'], 'm2-fenna': 1, 'm3-lijst': 1, 'm4-wensen': ['i2'], rc2: 1 },
+    check: { start: 1, end: 2 }, kast: 2, boss: { wrong: 3 } }
 };
 
 for (const k of ['sterk', 'zwak']) PERSONAS[k + '-dec'] = Object.assign({}, PERSONAS[k], { name: PERSONAS[k].name + ', decembertempo', wpm: PERSONAS[k].wpm / 0.375, think: PERSONAS[k].think * 0.375 });
@@ -32,12 +33,34 @@ export function makeClock(page, log) {
 const read = (P, n) => n * 60 / P.wpm;
 async function txt(page, sel) { return page.evaluate(s => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel); }
 export async function state(page) { return page.evaluate(() => window.E18_CYCLI && window.E18_CYCLI.state()); }
+// The start code of mission i (0-based) as the board shows it in 15-second slot `slot` (fix 20 Dec 2026): typed into the brief screen, then Start.
+export async function startCode(page, i, slot = 0, kb = false) {
+  const code = await page.evaluate(([n, k]) => window.E18_CYCLI.code(n, k), [i + 1, slot]);
+  await page.locator('#cycode').fill(String(code));
+  if (kb) { await page.focus('#cycode'); await page.keyboard.press('Enter'); } else await tap(page, '#cystart');
+  return code;
+}
+
+// After a mission: the fake mail first when its time ran out before it (fix 20 Dec 2026, MUST 5), then on to the next brief or the cabinet.
+export async function finishMission(page, i, P, C, shot = async () => {}) {
+  await doFree(page, i, P, C, shot, 'na de tijd');
+  await tap(page, '#cynext');
+}
+// The fake mail (fix 20 Dec 2026, MUST 5): on the open lock a task (tap the 3 signs); after the time a short read with the signs shown.
+export async function doFree(page, i, P, C, shot = async () => {}, tag = '') {
+  if (!(await page.locator('#cyfree').count())) return false;
+  const M = await page.evaluate(i => window.E18_CYCLI.missions[i], i), F = M.free; await tap(page, '#cyfree');
+  await C.adv(read(P, words(await txt(page, '.cy-mis'))) + P.think, `nepmail ${tag}`); await shot(`m${i + 1}-nepmail${tag ? '-' + tag.replace(/ /g, '-') : ''}`);
+  if (await page.locator('[data-cy="tik-ok"]').count()) { for (const id of F.correct) { await C.adv(P.think, 'teken'); await tap(page, `[data-cy="tik"][data-v="${id}"]`); } await tap(page, '[data-cy="tik-ok"]'); await C.adv(read(P, 45), 'waarom en wat doe je'); }
+  if (await page.locator('#cyafter').count()) await tap(page, '#cyafter');
+  return true;
+}
 
 // One mission, from "Start missie" to the open or half-open lock (and the Turbo when there is time). Returns a summary.
 export async function playMission(page, i, P, C, opts = {}) {
   const M = await page.evaluate(i => window.E18_CYCLI.missions[i], i), out = { mission: i + 1, steps: [], peeks: 0, timeUp: false };
   const shot = opts.shot || (async () => {}), kb = !!opts.keyboard;
-  await C.adv(P.think, `missie ${i + 1}: start`); await tap(page, '#cystart');
+  await C.adv(P.think, `missie ${i + 1}: start`); await startCode(page, i, opts.slot ? opts.slot(i, C.now()) : 0, kb);
   const st = async () => (await state(page)).cy, timeUp = async () => { const c = await st(); return !c || c.timeUp || (await state(page)).view !== 'mis'; };
   if (M.recall) { await C.adv(read(P, words(M.recall.s) + 12) + P.think, 'weet je nog');
     const wrong = !!(P.fout[`rc${i + 1}`]); const v = (M.recall.ok !== wrong) ? 'ja' : 'nee';
@@ -45,18 +68,20 @@ export async function playMission(page, i, P, C, opts = {}) {
     await shot(`m${i + 1}-weet-je-nog`); await C.adv(read(P, words(M.recall.fix) + 6), 'uitleg weet je nog'); await tap(page, '#cyrcnext'); }
   for (let k = 0; k < M.steps.length; k++) {
     if (await timeUp()) { out.timeUp = true; break; }
-    const S = M.steps[k]; await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 0.6, `${S.id}: lezen`); // the task text (the cards are read one by one below)
-    if (P.peek.includes(S.id)) { await tap(page, '#cypeek'); out.peeks++; await shot(`m${i + 1}-terugkijken`); await C.adv(read(P, words(await txt(page, '.cy-dlgbox'))), 'terugkijken'); await tap(page, '#cypeekx'); }
+    const S = M.steps[k]; await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 1.0, `${S.id}: lezen`); // the task text (the cards are read one by one below)
+    if (await timeUp()) { out.timeUp = true; break; }
+    if (P.peek.includes(S.id) && await page.locator('#cypeek').count()) { await tap(page, '#cypeek'); out.peeks++; await shot(`m${i + 1}-terugkijken`); await C.adv(read(P, words(await txt(page, '.cy-dlgbox'))), 'terugkijken'); await tap(page, '#cypeekx'); }
     await playStep(page, S, P, C, kb, shot, i);
     out.steps.push(S.id);
     if (await timeUp()) { out.timeUp = true; break; }
-    const c = await st(); if (c && c.ph === 'clue') { await shot(`m${i + 1}-briefje`); await C.adv(read(P, 20) + P.think, 'briefje'); await tap(page, '#cygo'); }
+    const c = await st(); if (c && c.ph === 'clue') { await shot(`m${i + 1}-briefje`); await C.adv(read(P, 20) + P.think, 'briefje'); if (await page.locator('#cygo').count()) await tap(page, '#cygo'); else { out.timeUp = true; break; } }
   }
   let c = await st();
+  if (c && c.ph === 'open' && !c.timeUp) { await doFree(page, i, P, C, shot); c = await st(); out.free = true; }
   if (c && c.ph === 'open' && !c.timeUp && P.turbo && M.turbo) {
     await shot(`m${i + 1}-slot-open`);
-    await C.adv(read(P, 40), 'slot open lezen'); await tap(page, '#cyturbo');
-    await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 0.6, 'turbo lezen');
+    await C.adv(read(P, 40), 'slot open lezen'); if (!(await page.locator('#cyturbo').count())) { out.lock = (await state(page)).lock[i]; out.end = Math.round(C.now()); out.turbo = false; return out; } await tap(page, '#cyturbo');
+    await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 1.0, 'turbo lezen');
     if (!(await timeUp())) { await playStep(page, M.turbo, P, C, kb, shot, i); out.turbo = true; }
   }
   c = await st(); out.timeUp = out.timeUp || !!(c && c.timeUp); out.lock = (await state(page)).lock[i]; out.end = Math.round(C.now());

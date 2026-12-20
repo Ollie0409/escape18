@@ -15,6 +15,8 @@ PROEF = os.environ.get('E18_PROEF_OUT', '/home/claude/lessen-fun/structuur-proef
 sys.path.insert(0, os.path.join(HERE, 'video'))
 import storyboard as SB
 spec = importlib.util.spec_from_file_location('bouw', os.path.join(HERE, 'video', 'bouw.py')); bouw = importlib.util.module_from_spec(spec); spec.loader.exec_module(bouw)
+# Videos: only the final, voiced files are looked for by themselves (briefing-zaakN-stem.mp4, once hosted); a draft without a voice (CONCEPT in the
+# picture) never has that name, so it shows only when a teacher loads it by hand on Klaarzetten (fix 20 Dec 2026, MUST 7).
 GOK_SEC = 10        # the class holds up fingers: the board waits for the teacher, the plan counts 10 s
 REVEAL_SEC = 10     # the lock that just opened, before the next briefing
 
@@ -38,9 +40,9 @@ def main(a):
             plan.append([f'reveal{z}', t, f'Slot {z - 1} open']); t += REVEAL_SEC
         plan.append([f'brief{z}', t, f'Briefing {z}']); t += dur + GOK_SEC
         plan.append([f'mis{z}', round(t), f'Missie {z}']); t += M['sec']
-        brief.append({'n': z, 'room': R['id'], 'title': R['title'], 'icon': R['icon'], 'video': f"../assets/video/lessen/route-18-cycli/{V['name']}.mp4", 'file': f"{V['name']}.mp4",
+        brief.append({'n': z, 'room': R['id'], 'title': R['title'], 'icon': R['icon'], 'video': f"../assets/video/lessen/route-18-cycli/{V['name']}-stem.mp4", 'file': f"{V['name']}-stem.mp4",
                       'dur': round(dur, 2), 'durSource': bron, 'pauseAt': round(gb['t1'] - 0.35, 2), 'sec': M['sec'], 'guess': M['guess'], 'watch': M.get('watch', ''), 'sum': M['sum'],
-                      'turbo': M['turbo']['title'], 'steps': [s['short'] for s in M['steps']], 'script': script})
+                      'turbo': M['turbo']['title'], 'steps': [s['short'] for s in M['steps']] + ([M['free']['short']] if M.get('free') else []), 'script': script})
     plan += [['kast', round(t), 'Slot 4 open, de archiefkast'], ['eindcheck', 30 * 60, 'Eindcheck'], ['eindbaas', 32 * 60, 'Eindbaas'], ['eindscherm', 34 * 60, 'Eindscherm'],
              ['nabespreken', 35 * 60, 'Nabespreken'], ['strook', 41 * 60, 'Mijn volgende stap'], ['einde', 45 * 60, 'Einde']]
     kast = L['kast']
@@ -48,7 +50,7 @@ def main(a):
          'version': L['lessonVersion'], 'title': L['title'], 'url': 'ollie0409.github.io/escape18/route-18-cycli/', 'gokSec': GOK_SEC, 'revealSec': REVEAL_SEC,
          'plan': [[k, round(s), x] for k, s, x in plan], 'brief': brief, 'goals': [g['text'] for g in L['v13']['goals']],
          'story': L['prologue']['story'], 'planner': kast['planner'], 'kastNote': kast['note'], 'kastIntro': kast['intro'], 'boss': {'title': L['boss']['title'], 'story': L['boss']['story']},
-         'debrief': C['debrief'], 'debriefClose': C['debriefClose'], 'slip': L['slip']['title'], 'rooms': [R['title'] for R in L['rooms']]}
+         'debrief': C['debrief'], 'debriefClose': C['debriefClose'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'slip': L['slip']['title'], 'rooms': [R['title'] for R in L['rooms']]}
     js = '// Klasbord "Gok, kijk, doe" (Route 18 cyclusversie, concept): gegevens. ' + D['_note'] + '\nwindow.E18_BORD = ' + json.dumps(D, ensure_ascii=False, indent=1).replace('<', '\\u003c') + ';\n'
     page = voorlees(D)
     bad = [x for x in (js, page) if re.search('[\u2013\u2014]', x)]
@@ -75,11 +77,11 @@ def voorlees(D):
         parts.append(f"<section><h2>Briefing {B['n']} · {e(B['title'])} <small>voorlezen: ongeveer {int(B['dur'] // 60)}:{int(B['dur'] % 60):02d} minuut</small></h2><ol>{rows}</ol></section>")
     return ('<!doctype html>\n<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'self\'; font-src \'self\'; base-uri \'none\'; form-action \'none\'">'
-            '<title>Voorleesscript · Route 18 · Gok, kijk, doe (concept)</title><link rel="stylesheet" href="bord.css"></head><body class="script">'
-            '<header><p class="k">Route 18 · gok, kijk, doe · concept</p><h1>Voorleesscript van de vier briefings</h1>'
-            '<p>Gebruik dit als er geen geluid of geen video is. Zet het klasbord op <b>Voorlezen</b>: het bord toont de titel, de gok met aftellen, het antwoord, de kaart Dit neem je mee en de missie. '
+            '<title>Voorleesscript · Route 18 · Gok, kijk, doe</title><link rel="stylesheet" href="bord.css"></head><body class="script">'
+            '<header><p class="k">Route 18 · gok, kijk, doe</p><h1>Voorleesscript van de vier briefings</h1>'
+            '<p>Het klasbord staat standaard op <b>Voorlezen</b>: u leest dit script voor, het bord toont de titel, de gok met aftellen, het antwoord, de kaart Dit neem je mee en de missie met de startcode. De les werkt helemaal zonder video. '
             'Lees rustig voor, ongeveer 2 minuten per briefing. Druk op spatie waar dat staat.</p></header>' + ''.join(parts) +
-            '<footer><p>Elke zin staat ook in de video. Bronnen per zin: tools/structuur-proef/zaak1-script.md en zaak2-4-script.md.</p></footer></body></html>\n')
+            '<footer><p>Bronnen per zin: tools/structuur-proef/zaak1-script.md en zaak2-4-script.md.</p></footer></body></html>\n')
 
 
 if __name__ == '__main__':

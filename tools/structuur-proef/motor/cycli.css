@@ -32,6 +32,12 @@
 .cy-mail{margin:0;padding:10px 14px;border-radius:12px;background:var(--sunk);border:1.5px solid var(--line);font-weight:600}
 .cy-whys{margin:0;padding:8px 12px 8px 30px;border-radius:12px;background:var(--stop-soft)}.cy-whys li{margin:3px 0}
 .cy-stick{position:sticky;bottom:0;z-index:6;padding:10px 0 8px;margin-top:-4px;background:linear-gradient(to bottom,transparent,var(--panel) 30%)}
+.cy-stick{pointer-events:none}.cy-stick>*{pointer-events:auto} /* the see-through top of the bar never takes a tap (MUST 4, 20 Dec 2026) */
+.cy-code{display:grid;gap:8px;margin-top:4px}.cy-codel{font-weight:800;font-size:18px}.cy-code .row{flex-wrap:wrap;align-items:center}.cy-codein{width:6.2em;min-height:56px;padding:6px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font:800 30px/1 var(--mono);letter-spacing:.18em;text-align:center}
+.cy-codein:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.cy-coach{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:var(--teal-soft);border:2px solid var(--teal)}.cy-coach h3{margin:0;font-size:20px}.cy-coach ul{margin:0;padding-left:20px;display:grid;gap:4px}.cy-coach .cy-k{color:var(--teal)}
+.cy-free{border-color:var(--stop)}
+.cy-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--teal)}.cy-more[open]>summary{margin-bottom:6px}
 .cy-doc{border-radius:16px;padding:12px;background:var(--sunk);border:1.5px solid var(--line)}.cy-doch{margin:0 0 8px;font:600 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .cy-doc ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .cy-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);text-align:left;font:600 17px/1.35 var(--body);cursor:pointer}

@@ -119,8 +119,8 @@ window.E18_BORD = {
    "room": "z1-kiezen",
    "title": "De routekaart",
    "icon": "wegwijzer",
-   "video": "../assets/video/lessen/route-18-cycli/briefing-zaak1.mp4",
-   "file": "briefing-zaak1.mp4",
+   "video": "../assets/video/lessen/route-18-cycli/briefing-zaak1-stem.mp4",
+   "file": "briefing-zaak1-stem.mp4",
    "dur": 123.32,
    "durSource": "video",
    "pauseAt": 61.63,
@@ -236,8 +236,8 @@ window.E18_BORD = {
    "room": "z2-beginnen",
    "title": "Het archief",
    "icon": "pet",
-   "video": "../assets/video/lessen/route-18-cycli/briefing-zaak2.mp4",
-   "file": "briefing-zaak2.mp4",
+   "video": "../assets/video/lessen/route-18-cycli/briefing-zaak2-stem.mp4",
+   "file": "briefing-zaak2-stem.mp4",
    "dur": 115.48,
    "durSource": "video",
    "pauseAt": 43.31,
@@ -300,10 +300,11 @@ window.E18_BORD = {
      ]
     ]
    },
-   "turbo": "Turbo: pas op voor deze mail",
+   "turbo": "Turbo: Joep leest de OER",
    "steps": [
     "Veeg 5 kaartjes",
-    "Antwoord Fenna"
+    "Antwoord Fenna",
+    "Nepmail"
    ],
    "script": [
     {
@@ -358,8 +359,8 @@ window.E18_BORD = {
    "room": "z3-aanmelden",
    "title": "De deadlines",
    "icon": "pen",
-   "video": "../assets/video/lessen/route-18-cycli/briefing-zaak3.mp4",
-   "file": "briefing-zaak3.mp4",
+   "video": "../assets/video/lessen/route-18-cycli/briefing-zaak3-stem.mp4",
+   "file": "briefing-zaak3-stem.mp4",
    "dur": 105.52,
    "durSource": "video",
    "pauseAt": 27.67,
@@ -472,8 +473,8 @@ window.E18_BORD = {
    "room": "z4-kijken",
    "title": "Kijken en proeven",
    "icon": "oog",
-   "video": "../assets/video/lessen/route-18-cycli/briefing-zaak4.mp4",
-   "file": "briefing-zaak4.mp4",
+   "video": "../assets/video/lessen/route-18-cycli/briefing-zaak4-stem.mp4",
+   "file": "briefing-zaak4-stem.mp4",
    "dur": 94.96,
    "durSource": "video",
    "pauseAt": 26.87,
@@ -612,22 +613,34 @@ window.E18_BORD = {
  "debrief": [
   [
    "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
-   "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari."
+   "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
+   false
   ],
   [
-   "Stop je in jaar 1 vóór 1 februari? Dan wordt alles wat je van DUO kreeg een gift.",
-   "Klopt niet. Een lening betaal je altijd terug. En de andere twee punten moeten ook kloppen."
+   "Stop je met je studie? Dan zet je je studiefinanciering zelf stop.",
+   "Klopt. Dat doe je in Mijn DUO. Je reisproduct zet je ook zelf stop, bij een ophaalautomaat.",
+   true
   ],
   [
-   "Op een open dag zie je hoe een gewone lesdag gaat.",
-   "Klopt niet. Een open dag geeft een breed eerste beeld. Een gewone lesdag zie je op een meeloopdag."
+   "Op een meeloopdag zie je hoe een gewone lesdag gaat.",
+   "Klopt. Een open dag geeft een breed eerste beeld. Een gewone lesdag zie je op een meeloopdag.",
+   true
   ],
   [
    "Met een negatief bsa mag je nergens meer studeren.",
-   "Klopt niet. Met die opleiding mag je meestal niet verder. Een andere opleiding mag meestal wel."
+   "Klopt niet. Met die opleiding mag je meestal niet verder. Een andere opleiding mag meestal wel.",
+   false
   ]
  ],
  "debriefClose": "Welke datum geldt voor jou, en wat doe je er deze week mee?",
+ "after": {
+  "kastSec": 60,
+  "kastHalfSec": 30,
+  "bossEndSec": 270,
+  "cutFromStartSec": 1440,
+  "kastGraceSec": 30
+ },
+ "codeSlot": 15,
  "slip": "Mijn volgende stap",
  "rooms": [
   "De routekaart",

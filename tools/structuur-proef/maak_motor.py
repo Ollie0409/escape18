@@ -3,8 +3,7 @@
 
   python3 maak_motor.py [--basis REF_OF_PAD] [--check]
 
-Basis: de motor van Route 18 v1.3 (standaard `git show 21b491a:tools/lesfabriek/src/engine/route-18.html.tpl`, of een
-pad). Daarop komen motor/cycli.css (in het eerste stijlblok, met de nieuwe sha256 in de CSP) en motor/cycli.js (na het blok van v1.3), plus
+Basis: de motor van Route 18 v1.3 (standaard de vaste kopie basis/route-18-v13.html.tpl, of een git-ref of een ander pad). Daarop komen motor/cycli.css (in het eerste stijlblok, met de nieuwe sha256 in de CSP) en motor/cycli.js (na het blok van v1.3), plus
 een paar haakjes in bestaande regels (HAKEN hieronder). Elk anker moet precies één keer voorkomen, anders stopt het script.
 Uit: tools/lesfabriek/src/engine/route-18-cycli.html.tpl. --check: schrijft niets, exit 1 als het bestand afwijkt.
 Zo blijft één motor de bron: een fix in route-18.html.tpl komt hier mee door dit script opnieuw te draaien.
@@ -12,13 +11,14 @@ Zo blijft één motor de bron: een fix in route-18.html.tpl komt hier mee door d
 import sys, os, re, subprocess, hashlib, base64
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(REPO, 'tools/lesfabriek/src/engine/route-18-cycli.html.tpl')
-BASIS_REF = '21b491a'  # claude/route18-v13 op 20 december 2026 (vast, zodat --check niet verschuift; nieuwe basis: --basis origin/claude/route18-v13)
+BASIS_REF = os.path.join(HERE, 'basis', 'route-18-v13.html.tpl')  # vaste kopie van de motor van v1.3 (met de fixes van 20 december 2026), zie basis/BRON.md;
+# zo hangt deze les niet af van een andere branch en verandert een merge niets aan route-18/. Nieuwe basis: kopieer het bestand en draai dit script.
 JS_AFTER = '  // ===== Route 18 v1.3 end =====\n'
 CSS_BEFORE = '/* ===== Route 18 v1.3 end ===== */'
 
 HAKEN = [
     ('<meta http-equiv="Content-Security-Policy"', '<meta name="robots" content="noindex, nofollow">\n<meta http-equiv="Content-Security-Policy"'),
-    ('<title>@@E18_TITLE@@ · Escape 18</title>', '<title>@@E18_TITLE@@ · Gok, kijk, doe (concept) · Escape 18</title>'),
+    ('<title>@@E18_TITLE@@ · Escape 18</title>', '<title>@@E18_TITLE@@ · Gok, kijk, doe · Escape 18</title>'),
     ("const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro'];", "const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro', 'brief', 'mis']; // cycli: brief and mis"),
     ("const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro'];", "const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'brief', 'mis'];"),
     ("+ (RAW.v13 ? '/v13' : '');", "+ (RAW.v13 ? '/v13' : '') + (RAW.cycli ? '/cycli' : '');"),
@@ -35,8 +35,8 @@ HAKEN = [
     ("    if (r && r.t0 && ESCAPE_VIEWS.includes(S.view)) {\n      const left = v13Left()", "    if (r && r.t0 && ESCAPE_VIEWS.includes(S.view) && !CY) { // cycli: the mission clock, not the class clock\n      const left = v13Left()"),
     ("    if (S.run && S.run.t0 && ESCAPE_VIEWS.includes(S.view)) {", "    if (S.run && S.run.t0 && ESCAPE_VIEWS.includes(S.view) && !CY) {"),
     ("const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), LIMIT_MIN * 60 - (r.kastSec || 0)));",
-     "const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), (CY ? CY_BOSS_MIN : LIMIT_MIN) * 60 - (r.kastSec || 0))); // cycli: the class time for the boss ends CY_BOSS_MIN after the start check"),
-    ("const classEndAt = () => { const r = S.run; if (!r || !r.t0)", "const classEndAt = () => { const r = S.run; if (CY) return r && r.t0 ? r.t0 + CY_BOSS_MIN * 60000 : now() + 600000; /* cycli: no uitloop; the first play still gets its whole start time */ if (!r || !r.t0)"),
+     "const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), (CY ? (cyBossEnd() - r.t0) / 1000 : LIMIT_MIN * 60) - (r.kastSec || 0))); // cycli: the boss ends with the board's end screen (cyBossEnd)"),
+    ("const classEndAt = () => { const r = S.run; if (!r || !r.t0)", "const classEndAt = () => { const r = S.run; if (CY) return cyBossEnd(); /* cycli: no uitloop, the board's end screen; the first play still gets its whole start time */ if (!r || !r.t0)"),
     ("VORM.swipeInit(app, (v, card) => { if (!BOSS.swipe", "VORM.swipeInit(app, (v, card) => { if (CY && S.view === 'mis') return cySwipe(v, card); if (!BOSS.swipe"),
     ("VORM.lineInit(app, (row, bucket) => { if (!bossLive()", "VORM.lineInit(app, (row, bucket) => { if (CY && S.view === 'mis') return cyLineDrop(row, bucket); if (!bossLive()"),
     ("${T.code ? '' : lookLine() + audienceBlock(TP)}", "${CY ? cyTeacherCard() : ''}${T.code ? '' : lookLine() + audienceBlock(TP)}"),
@@ -45,12 +45,21 @@ HAKEN = [
     ("add('plan', '../pilotpakket/route-18-spelleiderskaart.pdf', t('v13QsCard'));", "add('plan', CY ? 'docent-a4.pdf' : '../pilotpakket/route-18-spelleiderskaart.pdf', CY ? CYS.tBoardA4 : t('v13QsCard'));"),
     ("  function v13Clock() {\n", "  function v13Clock() {\n    if (CY) return ''; // cycli: the mission clock in the header, not the class clock\n"),
     ("return i >= 0 && r.digits[i] != null; });", "return i >= 0 && r.digits[i] != null && !(r.cyLock && r.cyLock[i] === 'half'); });"),
+    # fixes of 20 Dec 2026 (MUST 3): in this lesson step 1 of the end screen is short, so every pair has sent its feedback before the debrief at 35:00:
+    # the goals to tick move to step 2 (after the debrief), the two optional questions of the feedback fold open on a tap
+    ("${bossWinCard()}${goals}</div>", "${bossWinCard()}${CY ? '' : goals}</div>"),
+    ("<div class=\"v13-col\"><p class=\"note\" id=\"buddy\">", "<div class=\"v13-col\">${CY ? cyGoalsCard(r) : ''}<p class=\"note\" id=\"buddy\">"),
+    ("<fieldset class=\"wish\" id=\"hardq\"><legend>${t('hardQ')} <small>${t('hardOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${HARDS.map(w => `<button class=\"tap wish-tap\" data-act=\"hard\" data-v=\"${w}\" aria-pressed=\"${r.fb.hard === w}\">${esc(t('hards')[w])}</button>`).join('')}</div></fieldset>${wish}\n          <div class=\"row\"><button class=\"btn\" data-act=\"send-pfb\"",
+     "${CY ? `<details class=\"cy-more\" id=\"cymore\"${r.fb.hard || r.fb.wish ? ' open' : ''}><summary>${esc(CYS.moreQ)}</summary>` : ''}<fieldset class=\"wish\" id=\"hardq\"><legend>${t('hardQ')} <small>${t('hardOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${HARDS.map(w => `<button class=\"tap wish-tap\" data-act=\"hard\" data-v=\"${w}\" aria-pressed=\"${r.fb.hard === w}\">${esc(t('hards')[w])}</button>`).join('')}</div></fieldset>${wish}${CY ? '</details>' : ''}\n          <div class=\"row\"><button class=\"btn\" data-act=\"send-pfb\""),
+    # MUST 3: the boss ends with the board (cyBossEnd, about 33:30) also on a first play: the start time is the time left, not a fixed minimum
+    ("    const start = first ? fix : Math.max(0, Math.min(fix, room));", "    const start = first && !CY ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossEnd"),
+    ("deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),", "deadline: first && !CY ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),"),
 ]
 
 
 def basis(ref):
     if os.path.exists(ref):
-        return open(ref, encoding='utf-8').read(), ref
+        return open(ref, encoding='utf-8').read(), os.path.relpath(ref, REPO)
     raw = subprocess.check_output(['git', 'show', f'{ref}:tools/lesfabriek/src/engine/route-18.html.tpl'], cwd=REPO).decode('utf-8')
     sha = subprocess.check_output(['git', 'rev-parse', '--short', ref], cwd=REPO).decode().strip()
     return raw, f'{ref} ({sha})'

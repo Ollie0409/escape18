@@ -2,7 +2,7 @@
 
 Een andere lesstructuur voor Route 18: per zaak eerst een klasbriefing van ongeveer 2 minuten op het bord (met één gok voor de hele klas), dan een missie op de laptop. Vier keer. Het verhaal, de archiefkast, de eindbaas en het eindscherm van versie 1.3 blijven. Achtergrond, vergelijking van vijf structuren en scores: `lessen-fun/structuur-verkenning.md` (buiten de repo). Concept-afwijking 13 in `docs/pilot-afwijkingen.md`.
 
-**Status: concept. Niet live, nergens gelinkt, `noindex`. Geen besluit.** Olivier beslist of dit in een klas komt.
+**Status: klaar voor een merge, nog niet gemerged.** Niet live, nergens gelinkt, `noindex`. Besluit Olivier (20 december 2026): in één school krijgen drie van de vijf groepen deze les, de andere groepen houden 1.2 op `route-18/`. Merge en datum: Olivier.
 
 ## De les
 
@@ -39,15 +39,19 @@ cd tools/structuur-proef/video && python3 bouw.py zaak2          # video (concep
 
 ## Video's
 
-Niet in de repo. Concepten zonder stem (ondertitels in beeld, piepjes waar de stem komt, label CONCEPT · ZONDER STEM) staan in `$E18_PROEF_OUT` (standaard `/home/claude/lessen-fun/structuur-proef/video/briefing-zaakN-concept-zonder-stem.mp4`). Het bord zoekt ze in `assets/video/lessen/route-18-cycli/briefing-zaakN.mp4`; staan ze daar niet, dan kan de docent ze laden van de computer of een USB-stick, of Voorlezen kiezen. Met stem: zie `zaak2-4-script.md`.
+Niet in de repo. Het klasbord staat standaard op **Voorlezen**: de docent leest `voorleesscript.html` voor en het bord toont de gok, het antwoord, de samenvatting en de missie met de startcode. De les werkt helemaal zonder video. Video kan pas als alle vier de definitieve video's met stem er zijn: het bord zoekt ze als `assets/video/lessen/route-18-cycli/briefing-zaakN-stem.mp4`. De concepten zonder stem (ondertitels, piepjes, label CONCEPT · ZONDER STEM) staan in `$E18_PROEF_OUT` (standaard `/home/claude/lessen-fun/structuur-proef/video/briefing-zaakN-concept-zonder-stem.mp4`) en verschijnen alleen als een docent ze zelf laadt op Klaarzetten; het bord zegt dan dat het een concept is. Met stem: zie `zaak2-4-script.md`.
+
+## Basis en merge
+
+`basis/` houdt een vaste kopie van de motor en de lesdata van v1.3 (`BRON.md`, `BRON.txt`). Een merge van deze branch voegt alleen `route-18-cycli/`, `tools/structuur-proef/`, de twee bronbestanden van deze les, de sleutel `route-18-cycli` in `pages.json` en afwijking 13 in `docs/pilot-afwijkingen.md` toe. `route-18/` (1.2) en zijn bronnen blijven byte voor byte gelijk aan main: `controle.py` stap 6 controleert dat tegen `origin/main`.
 
 ## Tests
 
 Serveer de root van de repo (`python3 -m http.server 8766 --bind 127.0.0.1`), dan:
 
-- `node tools/structuur-proef/test/run-missies.mjs <map>`: rookproef van de vier missies (muis, toetsenbord, telefoon 360 px, tijd op, herladen, minder beweging, Terugkijken, axe-core, vorm van de events, alleen eigen bestanden).
+- `node tools/structuur-proef/test/run-missies.mjs <map>`: rookproef van de vier missies (muis, toetsenbord, telefoon 360 px, tijd op, herladen, minder beweging, Terugkijken, axe-core, vorm van de events, alleen eigen bestanden; sinds 20 december 2026 ook J startcode, K Tijd! naar de eindcheck en einde eindbaas, L nepmail voor iedereen, S schuif op 360 px).
 - `node tools/structuur-proef/test/run-les.mjs <map> [sterk zwak sterk-dec zwak-dec]`: de hele les met een tijdmodel op de nepklok, tegen het 45-minutenplan; schrijft ook `events.csv` voor `tools/e18_analyse.py`.
-- `node tools/structuur-proef/test/run-bord.mjs <map>`: het klasbord op 1920x1080 door alle fasen.
+- `node tools/structuur-proef/test/run-bord.mjs <map>`: het klasbord op 1920x1080 door alle fasen, in Voorlezen, met de startcodes (gelijk aan de lespagina), de kast die vanzelf naar de eindcheck gaat, de stellingen (twee kloppen) en de waarschuwing bij een zelf geladen conceptvideo.
 - `node tools/structuur-proef/test/run-missie.mjs <map>`: het eerste prototype van missie 1 (`missie/`, los van de les).
 
 Alles wat naar buiten wil, wordt in de tests tegengehouden en geteld; `config.js` krijgt een nepadres, dus er gaat niets naar de echte server.

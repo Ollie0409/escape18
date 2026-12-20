@@ -5,7 +5,7 @@
 //   python3 -m http.server 8766 --bind 127.0.0.1 (vanuit de root van de repo), dan:
 //   node tools/structuur-proef/test/run-les.mjs <map> [sterk|zwak ...]
 import fs from 'node:fs';
-import { PERSONAS, makeClock, playMission, playBoss, playCheck, state, words, tap, OVERLAP } from './speler.mjs';
+import { PERSONAS, makeClock, playMission, playBoss, playCheck, state, words, tap, finishMission, OVERLAP } from './speler.mjs';
 const { chromium } = await import('/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs');
 const OUT = process.argv[2] || '/tmp/les-run'; fs.mkdirSync(OUT, { recursive: true });
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/';
@@ -33,7 +33,7 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await page.clock.install({ time: new Date('2027-01-12T14:00:00+01:00') }); await page.clock.pauseAt(new Date('2027-01-12T14:00:00+01:00'));
   const log = [], C = makeClock(page, log); let n = 0;
-  const shot = async name => { n++; await page.screenshot({ path: `${dir}/${String(n).padStart(2, '0')}-${name}.png`, fullPage: true }); };
+  const H = []; const shot = async name => { n++; const m = await page.evaluate(() => ({ h: +(document.documentElement.scrollHeight / innerHeight).toFixed(2), ovf: document.documentElement.scrollWidth > innerWidth + 1, clip: [...document.querySelectorAll('#app label span, #app button, #app button span, #app li, #app p')].filter(e => !e.closest('.sr') && !e.classList.contains('sr') && e.getClientRects().length && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline').map(e => e.textContent.trim().slice(0, 24)).slice(0, 4) })); H.push([n, name, Math.round(C.now()), m]); await page.screenshot({ path: `${dir}/${String(n).padStart(2, '0')}-${name}.png`, fullPage: true }); };
   const T = {};
   await C.until(150, 'link open'); await page.goto(BASE + 'route-18-cycli/?klas=KQ7MP'); await page.evaluate(() => document.fonts.ready); await shot('start');
   await C.adv(words(await page.evaluate(() => document.body.innerText)) * 60 / P.wpm * 0.5, 'startscherm');
@@ -43,29 +43,35 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
   for (let i = 0; i < 4; i++) {
     if (i === 0) await shot('kijk-naar-het-bord');
     await C.until(plan.m[i].start - P.think, `briefing ${i + 1}`);
-    let r; try { r = await playMission(page, i, P, C, { shot: async x => shot(x) }); } catch (e) { await shot('FOUT'); console.log('FOUT', e.message.split('\n')[0], JSON.stringify(await state(page)).slice(0, 1500)); throw e; }
+    let r; try { r = await playMission(page, i, P, C, { shot: async x => shot(x), slot: (k, t) => Math.max(0, Math.floor((t - plan.m[k].start) / 15)) }); } catch (e) { await shot('FOUT'); console.log('FOUT', e.message.split('\n')[0], JSON.stringify(await state(page)).slice(0, 1500)); throw e; }
     r.klaar = r.timeUp ? null : r.end; T.m.push(r);
     const s = await state(page); if (!r.timeUp) await shot(`m${i + 1}-${s.cy && s.cy.ph === 'open' ? 'klaar' : s.cy.ph}`);
     await C.until(plan.m[i].end + 1, `wacht op het bord (missie ${i + 1})`); await shot(`m${i + 1}-tijd`);
-    await tap(page, '#cynext');
+    await finishMission(page, i, P, C, async x => shot(x));
   }
   await shot('kast'); await C.until(plan.kast, 'slot 4 op het bord');
   const code = L.kast.order.map(id => L.rooms.find(R => R.id === id).digit).join(''), play = L.rooms.map(R => R.digit).join('');
-  for (let k = 0; k < P.kast; k++) { const c = k < P.kast - 1 ? play : code; await C.adv(words(await page.evaluate(() => document.querySelector('#app').innerText)) * 60 / P.wpm * (k ? 0.2 : 0.5) + P.think * 3, 'kast');
-    for (let d = 0; d < c.length; d++) await page.fill(`#d${d}`, c[d]); await tap(page, 'form[data-form="lock"] button[type="submit"]'); if (k < P.kast - 1) await shot('kast-fout'); }
-  T.kast = C.now(); await C.adv(4, 'kast open'); await shot('kast-open'); await tap(page, '#opennext');
-  await C.until(plan.eindcheck, 'wacht op de eindcheck'); T.eindcheck = C.now(); await playCheck(page, L, P.check.end, P, C, 'eind'); T.eindcheckKlaar = C.now();
+  const cut = async () => { if (await page.locator('#pskip').count()) { T.tijd = C.now(); await shot('tijd-naar-de-eindcheck'); await C.adv(P.think, 'Tijd!'); await tap(page, '#pskip'); return true; } return false; };
+  const cutModel = await page.evaluate(() => { const x = window.E18_CYCLI.state(); return { cut: x.cutAt, now: Date.now() }; }).then(x => x.cut ? C.now() + (x.cut - x.now) / 1000 : 1e9); T.cutAt = cutModel;
+  for (let k = 0; k < P.kast; k++) { const c = k < P.kast - 1 ? play : code, d = words(await page.evaluate(() => document.querySelector('#app').innerText)) * 60 / P.wpm * (k ? 0.2 : 1.0) + P.think * 4;
+    const cm = await page.evaluate(() => { const x = window.E18_CYCLI.state(); return { cut: x.cutAt, now: Date.now() }; }).then(x => x.cut ? C.now() + (x.cut - x.now) / 1000 : 1e9); T.cutAt = cm;
+    await C.adv(Math.min(d, Math.max(0, cm - C.now() + 0.6)), 'kast'); // the screen changes to Tijd! at the cut: the pair reacts then
+    if (await cut()) break; for (let d = 0; d < c.length; d++) await page.fill(`#d${d}`, c[d]); await tap(page, 'form[data-form="lock"] button[type="submit"]'); if (k < P.kast - 1) await shot('kast-fout'); }
+  if (!T.tijd) { T.kast = C.now(); await C.adv(4, 'kast open'); await shot('kast-open'); await tap(page, '#opennext'); await C.until(plan.eindcheck, 'wacht op de eindcheck'); }
+  T.eindcheck = C.now(); await playCheck(page, L, P.check.end, P, C, 'eind'); T.eindcheckKlaar = C.now();
   const sv = await page.evaluate(() => document.body.dataset.view); T.view = sv;
   T.boss = await playBoss(page, L, P, C, async x => shot(x)); T.bossKlaar = C.now();
-  await shot('eindscherm-1'); const rank1 = await page.evaluate(() => (document.getElementById('rankname') || {}).textContent || ''); await C.adv(words(await page.evaluate(() => document.querySelector('#app').innerText)) * 60 / P.wpm * 0.4, 'eindscherm 1');
-  await tap(page, '#v13next'); await shot('eindscherm-2');
+  // the end screen in the order of the lesson (fix 20 Dec 2026): step 1 with the feedback taps, then the class debrief (step 2) at 35:00, the plan card (step 3) at 41:00
+  await shot('eindscherm-1'); const rank1 = await page.evaluate(() => (document.getElementById('rankname') || {}).textContent || ''); await C.adv(words(await page.evaluate(() => document.querySelector('#app').innerText)) * 60 / P.wpm * 1.0 + P.think * 3, 'eindscherm 1');
+  if (await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').count()) { await tap(page, '[data-act="tap"][data-k="fun"][data-v="4"]'); await tap(page, '[data-act="tap"][data-k="learned"][data-v="4"]'); await C.adv(P.think * 2, 'feedback'); await tap(page, '[data-act="send-pfb"]'); }
+  T.eindscherm = C.now(); await shot('eindscherm-1-verstuurd');
+  await C.until(plan.nabespreken, 'wacht op de nabespreking'); await tap(page, '#v13next'); await shot('eindscherm-2-nabespreken');
+  await C.until(plan.strook, 'nabespreken (klas)'); await tap(page, '#v13next'); await shot('eindscherm-3');
   await page.check('input[name="v13route"][value="bach"]'); await page.check('input[name="v13year"][value="2027"]'); await page.check('input[name="v13date"][value="mei"]'); await C.adv(P.think * 4, 'eigen datum'); await tap(page, 'form[data-v13form="tr"] button[type="submit"]');
   await page.check('input[name="v13step"][value="mee"]'); await page.fill('#v13when', '2027-03-16'); await C.adv(P.think * 4, 'plankaart'); await tap(page, 'form[data-v13form="plan"] button[type="submit"]'); await shot('eindscherm-2-plankaart'); T.plankaart = C.now();
-  await tap(page, '#v13next'); await shot('eindscherm-3');
-  if (await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').count()) { await tap(page, '[data-act="tap"][data-k="fun"][data-v="4"]'); await tap(page, '[data-act="tap"][data-k="learned"][data-v="4"]'); await C.adv(P.think * 2, 'feedback'); await tap(page, '[data-act="send-pfb"]'); }
-  T.eindscherm = C.now(); await C.adv(20, 'versturen'); await shot('eindscherm-3-verstuurd');
+  await C.adv(20, 'versturen');
   const st = await page.evaluate(() => ({ rank: (document.getElementById('rankname') || {}).textContent }));
-  results[key] = { persona: P.name, T, errors: errs, log, rank: rank1 || st.rank, overflow: await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1) };
+  results[key] = { persona: P.name, H, T, errors: errs, log, rank: rank1 || st.rank, overflow: await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1) };
   await ctx.close();
 }
 await browser.close();
@@ -77,10 +83,10 @@ for (const [k, R] of Object.entries(results)) {
   const T = R.T; rows.push(`\n${R.persona}: rang ${R.rank || '-'}, fouten in de console ${R.errors.length}, zijwaarts scrollen ${R.overflow ? 'JA' : 'nee'}`);
   rows.push(`  startcheck klaar ${mm(T.startcheckKlaar)} (plan klaar uiterlijk 6:00)`);
   T.m.forEach((m, i) => rows.push(`  missie ${i + 1}: start ${mm(plan.m[i].start)}, klaar ${m.timeUp ? 'nee, tijd op (slot half open)' : mm(m.klaar)}, bordklok tot ${mm(plan.m[i].end)}; terugkijken ${m.peeks}; turbo ${m.turbo ? 'ja' : 'nee'}; slot ${m.lock}`));
-  rows.push(`  kast open ${mm(T.kast)} (plan ${mm(plan.kast)} tot 30:00) · eindcheck ${mm(T.eindcheck)} tot ${mm(T.eindcheckKlaar)} (plan 30:00 tot 32:00)`);
-  rows.push(`  eindbaas klaar ${mm(T.bossKlaar)} (${T.boss.items} vragen; plan 32:00 tot 34:00) · plankaart ${mm(T.plankaart)} · eindscherm klaar ${mm(T.eindscherm)} (plan 34:00 tot 35:00) · nabespreken vanaf 35:00`);
+  rows.push(`  kast ${T.kast != null ? 'open ' + mm(T.kast) : 'niet open, Tijd! ' + mm(T.tijd)} (afkap laptop ${mm(T.cutAt)}; bord ${mm(plan.kast)} tot ${mm(plan.eindcheck)}) · eindcheck ${mm(T.eindcheck)} tot ${mm(T.eindcheckKlaar)} (bord vanaf ${mm(plan.eindcheck)})`);
+  rows.push(`  eindbaas klaar ${mm(T.bossKlaar)} (${T.boss.items} vragen; plan 32:00 tot 34:00) · eindscherm stap 1 met feedback klaar ${mm(T.eindscherm)} (moet uiterlijk 35:00) · nabespreken 35:00 · plankaart ${mm(T.plankaart)} (stap 3, na 41:00)`);
 }
-const txt = `Plan (bord): ${plan.m.map((m, i) => `briefing ${i + 1} ${mm(m.brief)}, missie ${i + 1} ${mm(m.start)} tot ${mm(m.end)}`).join('; ')}; kast ${mm(plan.kast)}; eindcheck 30:00.` + rows.join('\n')
+const txt = `Plan (bord): ${plan.m.map((m, i) => `briefing ${i + 1} ${mm(m.brief)}, missie ${i + 1} ${mm(m.start)} tot ${mm(m.end)}`).join('; ')}; kast ${mm(plan.kast)}; eindcheck ${mm(plan.eindcheck)}.` + rows.join('\n')
   + `\nbedekte knoppen (klik ging via het element zelf): ${OVERLAP.length ? [...new Set(OVERLAP)].join('; ') : 0}` + `\n\nevents opgevangen: ${events.length} (${[...new Set(events.map(e => e.type))].join(', ')}); versie ${[...new Set(events.map(e => e.version))].join(', ')}; verzoeken naar buiten (geblokkeerd): ${foreign.size ? [...foreign].join(' ') : 0}`;
 fs.writeFileSync(`${OUT}/tijden.txt`, txt + '\n'); fs.writeFileSync(`${OUT}/resultaat.json`, JSON.stringify({ plan, results, foreign: [...foreign] }, null, 1));
 console.log(txt);

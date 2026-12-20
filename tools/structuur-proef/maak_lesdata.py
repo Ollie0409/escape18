@@ -3,8 +3,7 @@
 
   python3 maak_lesdata.py [--basis REF_OF_PAD] [--check]
 
-Basis: de lesdata van Route 18 v1.3 (standaard `git show 21b491a:tools/lesfabriek/src/lesdata/route-18.json`,
-of een pad). Daarop komt lesdata/cycli.json: `set` (velden die anders zijn), `teacherPlan` (teacher.plan) en het blok `cycli`.
+Basis: de lesdata van Route 18 v1.3 (standaard de vaste kopie basis/route-18-v13.json, of een git-ref of een ander pad). Daarop komt lesdata/cycli.json: `set` (velden die anders zijn), `teacherPlan` (teacher.plan) en het blok `cycli`.
 Uit: tools/lesfabriek/src/lesdata/route-18-cycli.json (slug blijft route-18: zelfde product in de events, eigen versie).
 --check: schrijft niets, exit 1 als het bestand niet gelijk is aan wat dit script zou maken.
 
@@ -14,13 +13,13 @@ bestaat, elke stap heeft een uniek id, sleutels kloppen met de opties, en nergen
 import sys, os, json, subprocess, hashlib, re
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(REPO, 'tools/lesfabriek/src/lesdata/route-18-cycli.json')
-BASIS_REF = '21b491a'  # claude/route18-v13 op 20 december 2026 (vast, zodat --check niet verschuift; nieuwe basis: --basis origin/claude/route18-v13)
+BASIS_REF = os.path.join(HERE, 'basis', 'route-18-v13.json')  # vaste kopie van de lesdata van v1.3 (met de fixes van 20 december 2026), zie basis/BRON.md
 CHECK_SHA = '4a18515feed86707'  # sha256 (eerste 16) van json.dumps(check, sort_keys=True) in v1.0 tot en met v1.3
 
 
 def basis(ref):
     if os.path.exists(ref):
-        return json.load(open(ref, encoding='utf-8')), ref
+        return json.load(open(ref, encoding='utf-8')), os.path.relpath(ref, REPO)
     raw = subprocess.check_output(['git', 'show', f'{ref}:tools/lesfabriek/src/lesdata/route-18.json'], cwd=REPO)
     sha = subprocess.check_output(['git', 'rev-parse', '--short', ref], cwd=REPO).decode().strip()
     return json.loads(raw), f'{ref} ({sha})'
@@ -35,7 +34,17 @@ def maak(ref):
     C = json.load(open(os.path.join(HERE, 'lesdata', 'cycli.json'), encoding='utf-8'))
     for k, v in C['set'].items():
         L[k] = v
-    L['teacher'] = dict(L['teacher'], plan=C['teacherPlan'])
+    T, TS = dict(L['teacher'], plan=C['teacherPlan']), C.get('teacherSet', {})
+    if 'materials' in TS:
+        T['materials'] = TS['materials']
+    if 'answersPatch' in TS:  # rows of the answer sheet by their label (column 2): the text of column 3 changes
+        A = json.loads(json.dumps(T['answers'])); rows = {r[1]: r for r in A['rows']}
+        for k, v in TS['answersPatch'].items():
+            if k not in rows:
+                raise SystemExit(f'answersPatch: geen rij {k!r} in teacher.answers')
+            rows[k][2] = v
+        T['answers'] = A
+    L['teacher'] = T
     L['cycli'] = dict(C['cycli'], _basis=f'Lesdata Route 18 v1.3 uit {waar}; dit bestand is gemaakt door tools/structuur-proef/maak_lesdata.py. Niet met de hand wijzigen: pas lesdata/cycli.json aan.')
     return L
 
@@ -51,7 +60,7 @@ def fouten(L, main_check):
     for i, M in enumerate(L['cycli']['missions']):
         if M['room'] != L['rooms'][i]['id']:
             out.append(f'missie {i + 1}: zaak {M["room"]} staat niet op plek {i + 1}')
-        for S in M['steps'] + [M['turbo']]:
+        for S in M['steps'] + [M['turbo']] + ([M['free']] if M.get('free') else []):
             if S['id'] in ids:
                 out.append(f'dubbel id {S["id"]}')
             ids.add(S['id'])
