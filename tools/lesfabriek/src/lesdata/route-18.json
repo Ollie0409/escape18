@@ -844,10 +844,11 @@
     "teacherDetail (bedragen en stappen)": "duoReisproduct (gelezen 19 december 2026): \"In de 1e maand nadat uw recht op het studentenreisproduct is afgelopen, is de ov-schuld € 96,09 per halve maand. Gebruikt u het ná die 1e maand, dan is de schuld € 192,21 per halve maand.\" en \"En u moet uw studentenreisproduct uiterlijk op de 10e dag van deze maand stopzetten.\" duoStoppen (gelezen 19 december 2026): \"Regel eerst uw uitschrijving. Dit doet u bij uw opleiding (mbo) of in Studielink (hbo of universiteit).\"",
     "recall (zaak 1)": "roDiplomas (gelezen 19 december 2026): \"Voor toelating tot een universiteit heeft u een vwo-diploma of een propedeuse (eerste jaar) van een hbo-opleiding nodig.\" en \"Met een havodiploma, een vwo-diploma of een mbo 4-diploma kunt u een opleiding gaan volgen aan een hogeschool.\" skPropedeuse (gelezen 19 december 2026): \"kun je bij sommige universitaire opleidingen starten met een universitaire bachelor\" en \"Veel opleidingen vragen ook aanvullende vakken op vwo-niveau\".",
     "z2a.example (voorbeeld)": "Geen nieuw feit: past punt 1 en punt 2 van het infoblad toe (duoEerstejaars: \"Uw studiefinanciering is vóór 1 februari gestopt.\"). Lotte is verzonnen; de regel geldt niet, zodat het voorbeeld niet op C3 of B3 lijkt.",
-    "v13 (20 december 2026)": "Geen nieuw feit in de zaak: ingekort. Het voorbeeld van Lotte staat nu bij het begin van de zaak (was boven de kaartjes). Wat er op het spel staat volgt uit het infoblad (punt 2: na 1 februari geen gift). De vraag over de lening in de chat is weg; de lening staat in het infoblad, de uitleg en Dit neem je mee. De nepmail: bronnen per teken in v13.scam._bron (duoFraude, fhEmail, roPhishing), dezelfde als de nepmail van de eindbaas."
+    "v13 (20 december 2026)": "Geen nieuw feit in de zaak: ingekort. Het voorbeeld van Lotte staat nu bij het begin van de zaak (was boven de kaartjes). Wat er op het spel staat volgt uit het infoblad (punt 2: na 1 februari geen gift). De vraag over de lening in de chat is weg; de lening staat in het infoblad, de uitleg en Dit neem je mee. De nepmail: bronnen per teken in v13.scam._bron (duoFraude, fhEmail, roPhishing), dezelfde als de nepmail van de eindbaas.",
+    "v13 stakes (fix 20 december 2026)": "Infoblad van zaak 2 (plain, bronnen duoGift en duoHoelang): \"Gift: geld dat je niet terugbetaalt; normaal pas als je binnen 10 jaar een diploma haalt.\" teacherNote zaak 2: \"Stop je later, dan betaal je de beurs terug, tenzij je binnen 10 jaar een diploma haalt.\" De regel van 1 februari: duoEerstejaars (\"Uw studiefinanciering is vóór 1 februari gestopt.\"). Voorwaardelijk gemaakt na de beoordeling van 20 december 2026 (v1.3 zei \"geen gift\", te absoluut). Geen nieuw feit."
    },
    "v13": {
-    "stakes": "Wacht Fenna tot de zomer, dan wordt haar beurs geen gift.",
+    "stakes": "Stopt Fenna pas in de zomer? Dan wordt haar beurs alleen nog een gift als ze binnen 10 jaar een diploma haalt.",
     "example": [
      "Lotte: jaar 1, voor het eerst prestatiebeurs.",
      "Haar studiefinanciering stopt per 1 maart.",
@@ -1620,10 +1621,11 @@
     "_uitleg": "Bron per nieuwe zin van de ronde leren en belang, gelezen 19 december 2026.",
     "z4a (wensen op doel) en z4a.explain": "skActiviteiten (gelezen 19 december 2026, de pagina verwijst nu door naar studiekeuze123.nl/studiekeuzegids/verschil-open-dag-proefstuderen-meeloopdag, bijgewerkt 11 december 2026): \"Een open dag geeft vooral een breed eerste beeld.\" en \"Wil je weten hoe een gewone studiedag voelt? Kies dan voor een meeloopdag. De opleiding koppelt je meestal aan een student. Je volgt samen echte colleges en activiteiten.\" skProefstuderen (gelezen 19 december 2026): \"Wil je meerdere opleidingen ontdekken? Bezoek dan een open dag. Wil je echte lessen volgen met een student? Kies dan voor een meeloopdag. Wil je een goed beeld krijgen van de inhoud en het niveau van een opleiding? Kies dan voor proefstuderen.\" en \"Je volgt dus geen lessen met huidige studenten.\"",
     "recall (zaak 3)": "roDeadline (gelezen 19 december 2026): \"Bij een aantal opleidingen kunt u zich ook na 1 mei nog aanmelden. Informeer zo snel mogelijk of de opleiding van uw keuze u nog toelaat.\" en \"De universiteit of hogeschool beslist over uw toelating.\" Regel r4 van zaak 3 (meestal geen recht meer op toelating) is eerder gecontroleerd (factcheck-v12).",
-    "v13 (20 december 2026)": "Wat er op het spel staat: de 1-februariregel uit zaak 2 (duoEerstejaars, skFeb). Voorbeeld: regel w2 van de kieswijzer (skActiviteiten: bij meelopen \"Je volgt samen echte colleges en activiteiten.\"). Vooraf aanmelden: regel w4 van de kieswijzer (skActiviteiten, skProefstuderen). Verder ingekort, geen nieuw feit."
+    "v13 (20 december 2026)": "Wat er op het spel staat: de 1-februariregel uit zaak 2 (duoEerstejaars, skFeb). Voorbeeld: regel w2 van de kieswijzer (skActiviteiten: bij meelopen \"Je volgt samen echte colleges en activiteiten.\"). Vooraf aanmelden: regel w4 van de kieswijzer (skActiviteiten, skProefstuderen). Verder ingekort, geen nieuw feit.",
+    "v13 stakes (fix 20 december 2026)": "Infoblad van zaak 2 (plain, bronnen duoGift en duoHoelang): \"Gift: geld dat je niet terugbetaalt; normaal pas als je binnen 10 jaar een diploma haalt.\" teacherNote zaak 2: \"Stop je later, dan betaal je de beurs terug, tenzij je binnen 10 jaar een diploma haalt.\" De regel van 1 februari: duoEerstejaars (\"Uw studiefinanciering is vóór 1 februari gestopt.\"). Voorwaardelijk gemaakt na de beoordeling van 20 december 2026 (v1.3 zei \"geen gift\", te absoluut). Geen nieuw feit."
    },
    "v13": {
-    "stakes": "Kiest Yara zonder kijken en stopt ze na 1 februari? Dan wordt haar beurs geen gift.",
+    "stakes": "Kiest Yara blind en stopt ze na 1 februari? Dan is haar beurs niet meteen een gift.",
     "example": [
      "Daan weet welke opleiding hij wil.",
      "Hij wil een gewone lesdag zien.",
@@ -1760,19 +1762,19 @@
     "from": 30,
     "to": 33,
     "title": "Eindcheck",
-    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na. Wie de kast al open had, speelt intussen de eindbaas uit; zo blijft de les 45 minuten."
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna ziet elk tweetal wat het goed had, voor en na. Wie de kast al open had, speelt intussen de eindbaas uit; zo blijft de les 45 minuten. Daarna komt stap 1 van het eindscherm. Laat elk tweetal daar meteen samen kiezen bij Wat vonden jullie ervan? en op Verstuur tikken (1 minuut)."
    },
    {
     "from": 33,
     "to": 40,
     "title": "Nabespreken",
-    "text": "Score (1 minuut): wie had bij de startcheck 3 of 4 goed, en bij de eindcheck? Schrijf het hoogste getal van de eindbaas als klasrecord op het bord, zonder naam. Dan de vier stellingen van stap 3 van het eindscherm (5 minuten): iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geeft u het antwoord. Alle vier kloppen niet; de antwoorden staan op het antwoordblad en de spelleiderskaart. Sluit af met: welke datum geldt voor jou? Zaak 4 niet gehaald? Lees bij stelling 3 de kieswijzer voor uit de papieren versie. Kort de nabespreking nooit in tot minder dan 5 minuten."
+    "text": "Score (1 minuut): wie had bij de startcheck 3 of 4 goed, en bij de eindcheck? Schrijf het hoogste getal van de eindbaas als klasrecord op het bord, zonder naam. Dan de vier stellingen van stap 2 van het eindscherm (5 minuten): iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geeft u het antwoord. Alle vier kloppen niet; de antwoorden staan op het antwoordblad en de spelleiderskaart. Sluit af met: welke datum geldt voor jou? Zaak 4 niet gehaald? Lees bij stelling 3 de kieswijzer voor uit de papieren versie. Kort de nabespreking nooit in tot minder dan 5 minuten."
    },
    {
     "from": 40,
     "to": 44,
     "title": "Mijn volgende stap",
-    "text": "Op stap 2 van het eindscherm maakt elk tweetal een plankaart met een stap en een datum; die blijft op het apparaat. Iedereen schrijft zijn stap ook op een papiertje, met een datum. Zeg dan: \"Hand op als je stap een datum heeft.\" Schrijf het aantal bij STAP MET DATUM op de spelleiderskaart. Stel daarna de slotvraag."
+    "text": "Op stap 3 van het eindscherm maakt elk tweetal een plankaart met een stap en een datum; die blijft op het apparaat. Iedereen schrijft zijn stap ook op een papiertje, met een datum. Zeg dan: \"Hand op als je stap een datum heeft.\" Schrijf het aantal bij STAP MET DATUM op de spelleiderskaart. Stel daarna de slotvraag."
    },
    {
     "from": 44,
@@ -2249,7 +2251,7 @@
   {
    "v": "1.3",
    "date": "2026-12-20",
-   "text": "Route 18 versie 1.3 (concept-afwijking 12): drie doelen bij de start en om af te vinken op het eind; de klastijd en de richttijd op het scherm, en om 00:00 stopt de escape met Tijd!; korte geluidjes (uit te zetten); documenten als tabbladen en Controleer altijd in beeld; minder tekst; een uitgewerkt voorbeeld bij elke zaak en een niveau per puzzel; Weet je nog? voor elk tweetal, korter als je achter ligt; een nepmail in zaak 2 voor iedereen; wat er op het spel staat per zaak en wat jullie redden bij de kast; een eindscherm in drie stappen met een eigen plankaart. Start- en eindcheck, de vorm van de events en slotcode 4379 zijn niet veranderd."
+   "text": "Route 18 versie 1.3 (concept-afwijking 12): drie doelen bij de start en om af te vinken op het eind; de klastijd en de richttijd op het scherm, en om 00:00 stopt de escape met Tijd!; korte geluidjes (standaard uit; een tweetal zet ze aan met Geluid); documenten als tabbladen en Controleer altijd in beeld; minder tekst; een uitgewerkt voorbeeld bij elke zaak en een niveau per puzzel; Weet je nog? voor elk tweetal, korter als je achter ligt; een nepmail in zaak 2 voor iedereen; wat er op het spel staat per zaak en wat jullie redden bij de kast; een eindscherm in drie stappen in de volgorde van de les (wat jullie bereikten met de feedback, nabespreken, een eigen plankaart), dat na herladen terugkomt en nooit een datum toont die al voorbij is. Start- en eindcheck, de vorm van de events en slotcode 4379 zijn niet veranderd."
   }
  ],
  "boss": {
@@ -2918,7 +2920,7 @@
   "_uitleg": "Bron per nieuwe zin buiten de zaken (ronde leren en belang, gelezen 19 december 2026).",
   "debrief en teacher.plan Nabespreken (antwoorden bij de stellingen)": "1: roMboAanmelden (gelezen 19 december 2026): \"Meld je uiterlijk 1 april aan via de website van de mbo-school waar je je opleiding wilt doen.\" roFixus (gelezen 19 december 2026): \"De uiterste aanmelddatum is tot en met 15 januari.\" 2: duoEerstejaars (gelezen 19 december 2026): \"Een rentedragende lening moet u altijd terugbetalen.\" 3: skActiviteiten (gelezen 19 december 2026): \"Een open dag geeft vooral een breed eerste beeld.\" en bij meelopen \"Je volgt samen echte colleges en activiteiten.\" 4: roDeadline (gelezen 19 december 2026): \"Heeft u na 1 mei een negatief bindend studieadvies (bsa) gekregen? Dan heeft u nog steeds recht op toelating tot een andere opleiding.\"",
   "slip en plan": "Geen nieuwe feiten: het strookje vraagt een eigen stap, een datum, de eigen aanmelddatum, een maatje en een zin over waarom het belangrijk is (pilotafwijking 7).",
-  "v13 teacher.plan (20 december 2026)": "Geen nieuw feit over de inhoud: de tekst beschrijft hoe versie 1.3 werkt (klok, Tijd!, eindscherm, geluid)."
+  "v13 teacher.plan (20 december 2026)": "Geen nieuw feit over de inhoud: de tekst beschrijft hoe versie 1.3 werkt (klok, Tijd!, eindscherm, geluid). Fix 20 december 2026: de volgorde van het eindscherm is die van de les (stap 1 met de feedback, stap 2 nabespreken, stap 3 plankaart), gelijk aan de spelleiderskaart."
  },
  "recallLagSec": 30,
  "v13": {
@@ -3019,7 +3021,19 @@
     "fix": "Numerus fixus: aanmelden via Studielink, uiterlijk 15 januari. Dat is regel 1 van zaak 3.",
     "bach": "Andere bachelor: via Studielink, uiterlijk 1 mei. Met selectie soms eerder. Dat is regel 2 van zaak 3."
    },
-   "cardDate": "Mijn aanmelddatum"
+   "cardDate": "Mijn aanmelddatum",
+   "past": {
+    "h": "Jouw datum was {d}. Die is al voorbij.",
+    "fix": "Voor een fixusopleiding kun je je dit jaar niet meer aanmelden. Wil je het toch? Meld je dan aan voor het jaar erna, uiterlijk {n}.",
+    "alt": "Of kies een andere bachelor: daar is het uiterlijk {m}.",
+    "bach": "Je hebt nu meestal geen recht meer op toelating. Bij een aantal opleidingen kan het nog. Meld je zo snel mogelijk aan en vraag of ze je nog toelaten.",
+    "mbo": "Je hebt nu meestal geen recht meer op toelating. Meld je toch zo snel mogelijk aan bij de mbo-school en vraag of het nog kan."
+   },
+   "cardPast": {
+    "fix": "{d} is voorbij. Voor het jaar erna: uiterlijk {n}.",
+    "bach": "{d} is voorbij. Meld je meteen aan en vraag of het nog kan.",
+    "mbo": "{d} is voorbij. Meld je meteen aan en vraag of het nog kan."
+   }
   },
   "plan": {
    "steps": [
@@ -3049,7 +3063,8 @@
    "goals": "Geen nieuw feit: de drie doelen noemen de onderwerpen van de zaken, zonder datum of regel (de startcheck blijft schoon).",
    "reveal": "Geen nieuw feit: elke regel zegt wat de puzzels van die zaak oplosten (zaak 1 z1b, zaak 2 z2b en de nepmail, zaak 3 z3a en z3c, zaak 4 z4a en z4b).",
    "transfer": "roFixus: \"De uiterste aanmelddatum is tot en met 15 januari.\" roMboAanmelden: \"Meld je uiterlijk 1 april aan via de website van de mbo-school waar je je opleiding wilt doen.\" roDeadline en skAanmelden: aanmelden via Studielink uiterlijk 1 mei, bij selectie eerder (gelijk aan regel 1 tot en met 3 van zaak 3). De weekdag rekent de pagina uit; het advies om bij een weekend eerder aan te melden staat al in zaak 3 (1 mei 2027).",
-   "plan": "Geen nieuw feit: dezelfde stappen als op het papieren strookje (pilotafwijking 7)."
+   "plan": "Geen nieuw feit: dezelfde stappen als op het papieren strookje (pilotafwijking 7).",
+   "transfer.past en transfer.cardPast (fix 20 december 2026)": "Als de datum van de eigen route in het gekozen examenjaar voorbij is (de pagina rekent met de datum van het apparaat; de data gelden tot en met). fix: roFixus (\"De uiterste aanmelddatum is tot en met 15 januari.\"), dus na 15 januari kan het pas voor het jaar erna, weer uiterlijk 15 januari; de andere bachelor uiterlijk 1 mei: roDeadline en skAanmelden (regel 2 van zaak 3). bach: roDeadline (gelezen 19 december 2026): \"Bij een aantal opleidingen kunt u zich ook na 1 mei nog aanmelden. Informeer zo snel mogelijk of de opleiding van uw keuze u nog toelaat.\" mbo: regel 4 van zaak 3 (\"Te laat? Dan heb je meestal geen recht meer op toelating\", factcheck-v12) en de docenten-FAQ van deze les (\"Meld je altijd uiterlijk 1 april aan. [...] Vraag het na bij de school.\"; bronnen van z3a: roMboAanmelden, kmAanmelden, stb2016362). Geen nieuw feit."
   }
  }
 }

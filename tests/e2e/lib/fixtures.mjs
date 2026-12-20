@@ -225,7 +225,7 @@ export async function playLesson(page, L, opts = {}) {
       if (await page.locator('#bosspause').count()) { await page.locator('#bosspause').click(); await page.locator('#bossstop').click(); continue; } // started at once (little class time): stop it
       throw new Error('boss: no way out of ' + (await page.evaluate(() => (document.querySelector('[data-boss]') || {}).dataset?.boss)));
     } else if (view === 'win') {
-      if (opts.feedback || opts.toFeedback) for (let k = 0; k < 2 && !(await page.locator('[data-act="send-pfb"], #pfb').count()) && await page.locator('.v13-win #v13next').count(); k++) await page.locator('#v13next').click(); // v1.3: the feedback is step 3
+      if (opts.feedback || opts.toFeedback) for (let k = 0; k < 2 && !(await page.locator('[data-act="send-pfb"], #pfb').count()) && await page.locator('.v13-win #v13next').count(); k++) await page.locator('#v13next').click(); // v1.3: the feedback is on step 1 (fix 20 Dec 2026); the loop stays for an older end screen
       if (opts.feedback && await page.locator('[data-act="send-pfb"]').count()) {
         await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').click();
         await page.locator('[data-act="tap"][data-k="learned"][data-v="5"]').click();

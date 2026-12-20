@@ -362,14 +362,15 @@ test('MOET 3: a reload on a boss question and on the fake mail comes back paused
   await p.reload(); await p.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
   expect(await kind(p)).toBe('end'); // the boss end screen comes back too
   await p.locator('#bossdone').click();
-  if (await p.locator('.v13-win').count()) { // Route 18 v1.3 (concept-afwijking 12): the boss card on step 1, the feedback on step 3
-    await expect(p.locator('#bosswin')).toBeVisible();
-    for (let k = 0; k < 2; k++) await p.locator('#v13next').click();
-  }
+  const v13 = !!(await p.locator('.v13-win').count()); // Route 18 v1.3 (concept-afwijking 12): the boss card and the feedback on step 1
   await expect(p.locator('[data-act="send-pfb"]')).toBeVisible();
-  if (!(await p.locator('.v13-win').count())) await expect(p.locator('#bosswin')).toBeVisible();
+  await expect(p.locator('#bosswin')).toBeVisible();
   await p.reload(); await p.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
-  await expect(p.locator('form[data-form="start"]')).toBeVisible(); // after the end screen the record is gone, as without the boss
+  if (v13) { // v1.3 (MUST 6, 20 Dec 2026): a reload on the end screen comes back to it, boss card included, in this tab only
+    await expect(p.locator('.v13-win #bosswin')).toBeVisible();
+    await p.goto(t.link); await p.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
+  }
+  await expect(p.locator('form[data-form="start"]')).toBeVisible(); // after the end screen the record is gone, as without the boss (v1.3: the address opened anew)
   await waitQueueEmpty(p).catch(() => {});
   const ev = mock.backend.events().filter(e => e.cls === t.code);
   expect(ev.filter(e => e.type === 'start')).toHaveLength(1); expect(ev.filter(e => e.type === 'end')).toHaveLength(1);
