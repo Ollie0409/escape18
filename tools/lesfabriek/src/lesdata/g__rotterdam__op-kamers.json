@@ -958,7 +958,7 @@
    "clueFull": true,
    "digit": "4",
    "remember": "Huurtoeslag is er meestal alleen voor een zelfstandige woning. Een kamer met gedeelde keuken of wc telt meestal niet.",
-   "teacherNote": "Huurtoeslag meestal alleen voor een zelfstandige woning. Een gedeelde voordeur, gang of trap van het gebouw mag; de woning zelf moet alles eigen hebben (Belastingdienst). Uitzondering voor kamers: aangewezen voor 1 juli 1997. Sinds 2026: geen huurgrens meer, jongerengrens 21 jaar, servicekosten tellen niet meer mee. Deze wijzigingen gelden sinds 1 januari 2026. De bedragen voor de berekening veranderen elk jaar op 1 januari. Kijk bij Dienst Toeslagen wat in 2027 geldt."
+   "teacherNote": "Huurtoeslag meestal alleen voor een zelfstandige woning. Een gedeelde voordeur, gang of trap van het gebouw mag; de woning zelf moet alles eigen hebben (Belastingdienst). Uitzondering voor kamers: aangewezen voor 1 juli 1997. Sinds 2026: geen maximale huur meer om huurtoeslag te krijgen. De toeslag wordt wel berekend tot een maximale huur. Verder: jongerengrens 21 jaar, servicekosten tellen niet meer mee. Deze wijzigingen gelden sinds 1 januari 2026. De bedragen voor de berekening veranderen elk jaar op 1 januari. Kijk bij Dienst Toeslagen wat in 2027 geldt."
   }
  ],
  "debrief": [
@@ -1258,7 +1258,7 @@
   "bd2026": {
    "name": "Belastingdienst, Huurtoeslag verandert vanaf 2026",
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
-   "checked": "2026-11-06",
+   "checked": "2026-12-23",
    "until": "2026 amounts only (page re-read 19 Nov 2026). 2027: maximale huurgrens € 959,71, jongerengrens € 517,14 (Regeling huurtoeslaggrenzen 2027, Stcrt. 2026, 39507, in force 1 Jan 2027, read 19 Nov 2026); the lesson names no amount"
   },
   "gemIdo": {

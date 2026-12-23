@@ -925,7 +925,7 @@
      ],
      [
       "r3",
-      "Je eerste jaar met beurs, na het vo? Stopt je studiefinanciering voor 1 februari? Dan worden de beurs en het reisproduct van dat jaar een gift. Krijg je dat schooljaar weer een beurs voor mbo niveau 3 of 4? Dan geldt dit niet."
+      "Krijg je voor het eerst een beurs voor mbo niveau 3 of 4? En stopt je studiefinanciering voor 1 februari? Dan worden de beurs en het reisproduct van dat jaar een gift. Krijg je dat schooljaar weer een beurs voor mbo niveau 3 of 4? Dan geldt dit niet."
      ],
      [
       "r4",
@@ -1443,7 +1443,7 @@
   "duoEerstejaars": {
    "name": "DUO, stoppen in uw 1e jaar",
    "url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/stoppen-in-je-eerste-jaar.jsp",
-   "checked": "2026-11-07"
+   "checked": "2026-12-23"
   },
   "duoWissel": {
    "name": "DUO, nieuwe opleiding",
