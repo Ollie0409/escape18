@@ -44,7 +44,7 @@ Elke zaak heeft twee puzzels in verschillende vormen (rekenen, sorteren, een keu
 
 **Verzekerd voor Vlaanderen: escape over schade, de familiale, je kot en het ziekenhuis.** In duo's zoeken leerlingen uit wie aansprakelijk is, wat een familiale verzekering betaalt, hoe je een kot verzekert en wat er op een ziekenhuisfactuur staat. Derde graad, alle finaliteiten, eindterm 11.04. Alle polissen en verzekeraars zijn verzonnen.
 
-**Je studentenjob: escape over je uren, je contract, je loonbrief en belastingen.** In duo's tellen leerlingen hoeveel uur er nog in het pakket van 650 zit, zoeken ze fouten in een contract en een loonbrief, en ontdekken ze wie aangifte doet en wanneer je ouders meer belastingen betalen. Met een valse vacature om te ontmaskeren. Derde graad, alle finaliteiten, eindterm 11.03. De belastinggrenzen gelden voor loon van 2026.
+**Je studentenjob: escape over je uren, je contract, je loonbrief en belastingen.** In duo's tellen leerlingen hoeveel uur er nog in het pakket van 650 zit, zoeken ze fouten in een contract en een loonbrief, en ontdekken ze wie aangifte doet en wanneer je ouders meer belastingen betalen. De eindbaas heeft een valse vacature om te ontmaskeren. Derde graad, alle finaliteiten, eindterm 11.03. De belastinggrenzen gelden voor loon van 2026.
 
 ---
 Waarom zo: expansieplan v2, 3.1 (KlasCement vóór de Week van het Geld, 15 tot 21 maart 2027), 4.3 (licentie), 4.8 (AI-zin), 4.9 (datum, disclaimer, meldadres) en 6.3 (haalbaarheidstest). Wikifin noemt de Week van het Geld; deze tekst noemt Wikifin niet als partner.

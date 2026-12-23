@@ -183,7 +183,7 @@ class Bouw:
         c, w = self.c, self.waarden()
         css = lees(HIER / 'site.css'); schrijf(self.uit / 'assets' / 'site.css', css); v = hashlib.sha256(css.encode()).hexdigest()[:8]
         w['lessen'] = '\n'.join(self.kaart(*x) for x in self.lessen)
-        for p in c['paginas']: schrijf(self.uit / p['bestand'], self.pagina(p, self.vul(lees(HIER / 'teksten' / self.ed / p['bestand']), w), w, v, '/' if p['bestand'] == '404.html' else ''))
+        for p in c['paginas']: schrijf(self.uit / p['bestand'], self.pagina(p, self.vul(lees(HIER / 'teksten' / self.ed / (p['bestand'] + '.tpl')), w), w, v, '/' if p['bestand'] == '404.html' else ''))
         for slug, naam, t in self.extra:  # een losse pagina uit een lesmap krijgt het uiterlijk van de site
             body = re.search(r'<body[^>]*>(.*)</body>', t, re.S)[1]
             for x in c['eigen_paginas']: body = body.replace(f'href="{x}"', f'href="../{x}"')

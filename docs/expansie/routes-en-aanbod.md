@@ -39,7 +39,7 @@ Niet of niet goed gezocht: Facebook- en Discordgroepen (geen groep met openbare 
 | 2 | [EUREGIO, keuzemodules beroepsonderwijs](https://euregio.org/en/learning-without-borders-new-euregional-keuzedeel-elective-modules-for-vocational-students) | niet bevestigd | Wie begeleidt nu uitwisselingsmodules en zoekt lesmateriaal? | 30 min | Laag |
 | 3 | [Euregio Mobility, trekker ROC Nijmegen](https://deutschland-nederland.eu/en/projects/euregio-mobility/) (gelezen) | "We are also open to suggestions!", maar budget bijna op en einde 31-12-2026 | Komt er een vervolg? | 15 min | Laag: loopt af |
 | 4 | [Uni Duisburg-Essen, Nachbarsprache & buurcultuur](https://www.uni-due.de/germanistik/boonen/nachbarsprache.php) | niet bevestigd | Past een tweetalige geldles bij jullie scholennetwerk? | 20 min | Laag: draait om taal |
-| 5 | [vlw NRW](https://www.vlw-nrw.de/) (gelezen), info@vlw-nrw.de | Geen uitnodiging voor externen. **Onder de huisregel nu niet mailen** | (pas bij een open oproep) | 0 | Laag, wel de meest passende doelgroep |
+| 5 | [vlw NRW](https://www.vlw-nrw.de/) (gelezen) | Geen uitnodiging voor externen. **Onder de huisregel nu niet mailen** | (pas bij een open oproep) | 0 | Laag, wel de meest passende doelgroep |
 
 Verbraucherschule-pagina: niet bereikbaar.
 
