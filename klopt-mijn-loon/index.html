@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nOMvO8HhIi3Klf6f/XdkFz30xg7w36mstMk8H5r8Dx8='; style-src 'self' 'sha256-dIpTqW5aywf/iaa0yRP2AMhejUFDNmGPktg3n3JSFKM='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10262f">
+<title>Klopt mijn loon? Check het minimumloon van 2027 · Escape 18</title>
+<meta name="description" content="Vul je leeftijd en je uurloon in en zie of je minstens het wettelijk minimum van 2027 krijgt. Voor 15 tot en met 20 jaar en ouder. Er wordt niets bewaard of verstuurd.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23f2b43c%22/%3E%3Cpath d=%22M16 10h32v42l-5.3-5-5.4 5-5.3-5-5.3 5-5.4-5-5.3 5z%22 fill=%22%23fff%22 stroke=%22%2310262f%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M24 21h16M24 31h10%22 stroke=%22%2310262f%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<style>
+:root{--ink:#10262f;--muted:#4a5e65;--bg:#f1f5f4;--paper:#fff;--line:#d5dfdc;--line2:#758c88;--teal:#036b66;--teal2:#02514d;--soft:#e0f0ee;--on:#fff;--sun:#f2b43c;--sunsoft:#fdf3dc;--sunink:#2a1d00;--alert:#b42318;--night:#10262f;--onnight:#eef4f2;--onnight2:#b0c3c5;--bar:#9fb3ae}
+@media (prefers-color-scheme:dark){:root{--ink:#eef4f2;--muted:#b0c3c5;--bg:#0b1c23;--paper:#12262e;--line:#2b4852;--line2:#7f9a9c;--teal:#5cc8bf;--teal2:#8adbd4;--soft:#123b3c;--on:#0b1c23;--sunsoft:#3a2c0c;--sunink:#2a1d00;--alert:#ff8a7a;--night:#081419;--bar:#5d7a7e}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+h2{font-size:23px}
+h3{font-size:18px}
+.w{max-width:1080px;margin:0 auto;padding:0 16px}
+.kop{background:var(--night);color:var(--onnight);padding:12px 0 66px}
+.merk{font-size:14px;color:var(--onnight2)}
+.merk b{display:inline-block;background:var(--sun);color:var(--sunink);border-radius:5px;padding:0 6px;margin-right:6px}
+h1{font-size:clamp(34px,10vw,56px);font-weight:800;margin:8px 0 4px}
+.kop .in{max-width:44ch;line-height:1.4}
+.oud{background:var(--sun);color:var(--sunink);padding:12px 0;font-weight:600}
+.oud a{color:inherit}
+main{margin-top:-52px;padding-bottom:32px}
+.kol{display:grid;gap:20px}
+.kol>*{min-width:0}
+.hoofd,.kant{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+
+/* De check is zelf een loonstrook: regels, streepjes, afscheurrand */
+.strook{background:var(--paper);border-radius:10px 10px 0 0;padding:4px 16px 18px;position:relative;box-shadow:0 10px 24px -18px rgba(8,20,25,.7);margin-bottom:12px}
+.strook::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/16px 9px repeat-x,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/16px 9px repeat-x}
+fieldset,.veld{border:0;border-bottom:2px dashed var(--line);margin:0;padding:13px 0;min-width:0}
+legend,.lab{font-weight:700;padding:0;font-size:18px;display:block}
+legend{float:left;width:100%;margin-bottom:8px}
+legend+*{clear:both}
+.hint{color:var(--muted);font-size:15px}
+.keus{display:grid;gap:6px}
+.lft{grid-template-columns:repeat(4,1fr)}
+.per{grid-template-columns:repeat(3,1fr)}
+.ouder{grid-column:span 2}
+.keus label{position:relative;display:flex}
+.keus input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.keus span{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px;border:2px solid var(--line2);border-radius:8px;font-weight:700;text-align:center;line-height:1.15}
+.per span{font-size:16px}
+.keus input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.keus input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.vink{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;cursor:pointer}
+.vink input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--teal)}
+.geld{display:flex;align-items:center;border:2px solid var(--line2);border-radius:8px;background:var(--paper);margin-top:8px}
+.geld:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.geld b{padding:0 2px 0 14px;font-size:24px}
+.geld i{padding:0 14px 0 2px;font-style:normal;color:var(--muted)}
+.geld input{flex:1;width:100%;min-width:0;border:0;background:none;color:inherit;font-family:inherit;font-size:26px;font-weight:700;line-height:1.2;padding:10px 8px;height:56px}
+.geld input:focus{outline:0}
+.geld input::placeholder{color:var(--muted);font-weight:400;opacity:1}
+.fout .geld,.fout .keus span{border-color:var(--alert)}
+.err{color:var(--alert);font-weight:600;margin-top:8px;font-size:16px}
+.tekst{background:none;border:0;padding:0;min-height:44px;font:inherit;font-weight:600;color:var(--teal);text-decoration:underline;text-align:left;cursor:pointer}
+.twee{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:10px}
+.knop{display:block;width:100%;min-height:56px;border:0;border-radius:8px;background:var(--sun);color:var(--sunink);font-family:inherit;font-size:20px;font-weight:800;line-height:1.2;cursor:pointer;margin-top:16px}
+.knop:active{transform:translateY(1px)}
+.prive{margin-top:10px;font-size:15px;color:var(--muted)}
+
+/* Uitslag */
+.uit{border-radius:10px;overflow:hidden;background:var(--paper);scroll-margin-top:12px}
+.uit header{padding:18px 16px;display:flex;gap:12px;align-items:flex-start}
+.uit header svg{flex:none;width:44px;height:44px}
+.uit header h2{font-size:clamp(25px,7vw,34px);font-weight:800}
+.uit header h2:focus{outline:0}
+.goed header{background:var(--teal);color:var(--on)}
+.laag header{background:var(--sun);color:var(--sunink)}
+.hangt header{background:var(--soft);color:var(--ink)}
+.uit .b{padding:16px;display:grid;gap:18px;font-size:18px}
+.lat{display:grid;gap:10px}
+.lat div{display:grid;gap:3px}
+.lat p{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lat strong{font-size:20px;white-space:nowrap}
+.lat i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--bar)}
+.lat .jij i{background:var(--teal)}
+.laag .lat .jij i{background:var(--sun)}
+.pt{margin:6px 0 0;padding-left:20px;display:grid;gap:8px}
+.zeker{border-left:4px solid var(--teal);padding-left:12px}
+.laag .zeker,.hangt .zeker{border-color:var(--sun)}
+textarea{display:block;width:100%;margin-top:8px;border:2px solid var(--line2);border-radius:8px;background:var(--bg);color:inherit;font:inherit;padding:12px;resize:vertical}
+.kop2{background:var(--teal);color:var(--on);margin-top:10px}
+.stat{min-height:24px;margin-top:6px;font-weight:600}
+
+/* Uitleg */
+.vak{background:var(--paper);border-radius:10px;padding:18px 16px}
+.vak>h2+*{margin-top:12px}
+.vak svg.ls{display:block;width:100%;max-width:400px;height:auto;margin:12px auto 0}
+.ls text{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#10262f}
+.ls .n{font-size:13px;font-weight:800}
+.ls .z{fill:#4a5e65;font-weight:400}
+.num{list-style:none;padding:0;display:grid;gap:10px;margin-top:14px}
+.num li{display:grid;grid-template-columns:26px 1fr;gap:10px}
+.num li>b:first-child{width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--sunink);display:grid;place-items:center;font-size:14px;margin-top:1px}
+.num li:last-child>b:first-child{background:var(--line);color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:15px;color:var(--muted);vertical-align:bottom}
+tbody th{font-weight:600;white-space:nowrap}
+td:last-child{font-weight:800}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;padding:12px 0;min-height:48px;cursor:pointer}
+details>div{padding:0 0 14px;display:grid;gap:10px}
+details ul,details ol{padding-left:20px;display:grid;gap:6px}
+footer{padding:0 0 40px;color:var(--muted);font-size:15px}
+footer ul{padding-left:18px;margin:6px 0 14px;display:grid;gap:4px}
+footer h2{font-size:17px;color:var(--ink)}
+footer a{overflow-wrap:anywhere}
+@media (min-width:480px){.lft{grid-template-columns:repeat(8,1fr)}.twee{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}}
+@media (min-width:960px){.kop{padding:20px 0 84px}.kol{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}.strook{padding:8px 26px 24px}.uit header{padding:22px 26px}.uit .b{padding:22px 26px}.vak{padding:22px 24px}}
+</style>
+</head>
+<body>
+<div class="oud" id="oud" hidden><div class="w">Let op: deze bedragen gelden tot en met juni 2027. Kijk voor de nieuwe bedragen op <a href="https://www.rijksoverheid.nl/themas/werk/minimumloon">rijksoverheid.nl</a>.</div></div>
+<header class="kop"><div class="w">
+<p class="merk"><b>18</b>Escape 18</p>
+<h1>Klopt mijn loon?</h1>
+<p class="in">Is je uurloon minstens het wettelijk minimum? Pak je loonstrook en check het in 20 seconden.</p>
+</div></header>
+
+<main><div class="w kol">
+<div class="hoofd">
+<form class="strook" id="f" novalidate>
+<fieldset id="v-lft">
+<legend>Hoe oud ben je?</legend>
+<div class="keus lft">
+<label><input type="radio" name="lft" value="15"><span>15</span></label>
+<label><input type="radio" name="lft" value="16"><span>16</span></label>
+<label><input type="radio" name="lft" value="17"><span>17</span></label>
+<label><input type="radio" name="lft" value="18"><span>18</span></label>
+<label><input type="radio" name="lft" value="19"><span>19</span></label>
+<label><input type="radio" name="lft" value="20"><span>20</span></label>
+<label class="ouder"><input type="radio" name="lft" value="21" ><span>21 of ouder</span></label>
+</div>
+<p class="err" id="e-lft" hidden></p>
+</fieldset>
+<fieldset id="v-per">
+<legend>Van wanneer is je loonstrook?</legend>
+<div class="keus per">
+<label><input type="radio" name="per" value="2026"><span>Eind 2026</span></label>
+<label><input type="radio" name="per" value="beide"><span>2026 en 2027</span></label>
+<label><input type="radio" name="per" value="2027"><span>2027</span></label>
+</div>
+<p class="err" id="e-per" hidden></p>
+<label class="vink"><input type="checkbox" id="jarig"><span id="jarig-t">Ik was jarig in deze loonperiode</span></label>
+<p class="hint" id="jarig-h" hidden>Kies hierboven je nieuwe leeftijd. Staan er twee uurlonen op je strook? Check ze dan apart: het eerste met je oude leeftijd, het tweede met je nieuwe.</p>
+</fieldset>
+<div class="veld" id="v-uurloon">
+<label class="lab" for="uurloon">Wat is je uurloon, bruto?</label>
+<p class="hint" id="h-uurloon">Bruto is het bedrag vóór belasting. <a href="#strook">Waar staat dat?</a></p>
+<div class="geld"><b aria-hidden="true">€</b><input id="uurloon" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="h-uurloon e-uurloon"><i aria-hidden="true">per uur</i></div>
+<p class="err" id="e-uurloon" hidden></p>
+</div>
+<div class="veld" id="v-totaal" hidden>
+<p class="lab">Dan rekenen we je uurloon uit</p>
+<p class="hint">Neem het brutoloon van je loonstrook. Laat vakantiegeld en reiskosten weg.</p>
+<div class="twee">
+<div id="v-bruto"><label for="bruto">Brutoloon in deze periode</label><div class="geld"><b aria-hidden="true">€</b><input id="bruto" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="e-bruto"></div><p class="err" id="e-bruto" hidden></p></div>
+<div id="v-uren"><label for="uren">Betaalde uren in deze periode</label><div class="geld"><input id="uren" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="e-uren"><i aria-hidden="true">uur</i></div><p class="err" id="e-uren" hidden></p></div>
+<div id="v-na" hidden><label for="na" id="na-t">Hoeveel daarvan vanaf je verjaardag? Mag leeg.</label><div class="geld"><input id="na" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="e-na"><i aria-hidden="true">uur</i></div><p class="err" id="e-na" hidden></p></div>
+</div>
+</div>
+<button type="button" class="tekst" id="wissel" aria-expanded="false" aria-controls="v-totaal">Ik zie geen uurloon op mijn strook</button>
+<button type="submit" class="knop">Check mijn loon</button>
+<p class="prive">Alles blijft op dit scherm. We bewaren en versturen niets.</p>
+<noscript><p class="err">Deze check heeft JavaScript nodig. De bedragen staan ook in de tabel hieronder.</p></noscript>
+</form>
+
+<section class="uit" id="uit" aria-labelledby="uit-h" hidden>
+<header><span id="uit-i"></span><h2 id="uit-h" tabindex="-1"></h2></header>
+<div class="b">
+<p id="uit-p"></p>
+<div class="lat" id="uit-l"></div>
+<div class="zeker"><h3>Hoe zeker is dit?</h3><p id="uit-z"></p><ul class="pt" id="uit-r"></ul></div>
+<div id="uit-m"><h3><label for="msg">Bericht aan je werkgever</label></h3><p class="hint">Je mag de tekst aanpassen.</p>
+<textarea id="msg" rows="6" spellcheck="false"></textarea>
+<button type="button" class="knop kop2" id="kopieer">Kopieer het bericht</button>
+<p class="stat" id="kop-s" role="status"></p></div>
+<div id="uit-n"><h3>Geen antwoord, of kom je er niet uit?</h3><p><a href="#hulp" id="naar-hulp">Hier staat wie je gratis helpt</a>. Loon dat je te weinig kreeg, kun je nog 5 jaar terugvragen.</p></div>
+</div>
+</section>
+</div>
+
+<div class="kant">
+<section class="vak" id="strook" aria-labelledby="sh">
+<h2 id="sh">Waar staat het op je loonstrook?</h2>
+<p>Elke loonstrook ziet er anders uit. Deze regels zoek je. Het voorbeeld is van iemand van 18.</p>
+<svg class="ls" viewBox="0 0 328 292" role="img" aria-label="Tekening van een loonstrook. De regels uurloon en wettelijk minimumloon zijn geel gemaakt. Bij de nummers hoort de uitleg hieronder.">
+<path d="M6 6h316v270l-10.5 10-10.6-10-10.5 10-10.5-10-10.6 10-10.5-10-10.5 10-10.6-10-10.5 10-10.5-10-10.6 10-10.5-10-10.5 10-10.6-10-10.5 10-10.5-10-10.6 10-10.5-10-10.5 10-10.6-10-10.5 10-10.5-10-10.6 10-10.5-10-10.5 10-10.6-10-10.5 10-10.5-10-10.6 10L6 276z" fill="#fff" stroke="#758c88" stroke-width="1.5"/>
+<path d="M20 44h288" stroke="#10262f" stroke-width="2"/>
+<text x="20" y="33" font-size="17" class="t">Loonstrook</text>
+<text x="308" y="33" text-anchor="end" class="z">voorbeeld</text>
+<rect x="14" y="112" width="300" height="60" rx="4" fill="#fde7a8"/>
+<g fill="#f2b43c"><circle cx="30" cy="66" r="10.5"/><circle cx="30" cy="96" r="10.5"/><circle cx="30" cy="127" r="10.5"/><circle cx="30" cy="157" r="10.5"/><circle cx="30" cy="190" r="10.5"/></g><circle cx="30" cy="250" r="10.5" fill="#d5dfdc"/>
+<g text-anchor="middle"><text class="n" x="30" y="70.5">1</text><text class="n" x="30" y="100.5">2</text><text class="n" x="30" y="131.5">3</text><text class="n" x="30" y="161.5">4</text><text class="n" x="30" y="194.5">5</text><text class="n" x="30" y="254.5">6</text></g>
+<text x="50" y="71">Periode</text><text x="306" y="71" text-anchor="end">januari 2027</text>
+<text x="50" y="101">Uren</text><text x="306" y="101" text-anchor="end">40,00</text>
+<text x="50" y="132">Uurloon</text><text x="306" y="132" text-anchor="end">€&nbsp;9,80</text>
+<text x="50" y="162">Wettelijk minimumloon</text><text x="306" y="162" text-anchor="end">€&nbsp;9,56</text>
+<text x="50" y="195">Brutoloon</text><text x="306" y="195" text-anchor="end">€&nbsp;392,00</text>
+<text x="50" y="225" class="z">Loonheffing</text><rect x="250" y="214" width="56" height="12" rx="3" fill="#d5dfdc"/>
+<text x="50" y="255" class="z">Nettoloon</text><rect x="250" y="244" width="56" height="12" rx="3" fill="#d5dfdc"/>
+</svg>
+<ol class="num">
+<li><b aria-hidden="true">1</b><span><strong>Periode.</strong> Een strook van januari kan nog over december gaan. Dan geldt het oude bedrag.</span></li>
+<li><b aria-hidden="true">2</b><span><strong>Uren.</strong> Alle uren die je betaald krijgt. Ook verlof, en ziekte als die wordt doorbetaald.</span></li>
+<li><b aria-hidden="true">3</b><span><strong>Uurloon.</strong> Dit getal vul je in. Het heet ook wel basisuurloon of loon per uur.</span></li>
+<li><b aria-hidden="true">4</b><span><strong>Wettelijk minimumloon.</strong> Je werkgever moet dit bedrag op je strook zetten. Op je eerste strook van 2027 hoort het nieuwe bedrag voor jouw leeftijd te staan. Is regel 3 lager dan regel 4? Vraag het dan na.</span></li>
+<li><b aria-hidden="true">5</b><span><strong>Brutoloon.</strong> Zie je geen uurloon? Deel dit bedrag door je uren.</span></li>
+<li><b aria-hidden="true">6</b><span><strong>Nettoloon.</strong> Dit krijg je op je rekening. Gebruik dit getal niet.</span></li>
+</ol>
+</section>
+
+<section class="vak" aria-labelledby="th">
+<h2 id="th">Alle bedragen</h2>
+<table><thead><tr><th scope="col">Leeftijd</th><th scope="col">Eind 2026</th><th scope="col">2027</th></tr></thead>
+<tbody>
+<tr><th scope="row">15</th><td>€&nbsp;4,50</td><td>€&nbsp;4,59</td></tr>
+<tr><th scope="row">16</th><td>€&nbsp;5,17</td><td>€&nbsp;6,12</td></tr>
+<tr><th scope="row">17</th><td>€&nbsp;5,92</td><td>€&nbsp;7,65</td></tr>
+<tr><th scope="row">18</th><td>€&nbsp;7,50</td><td>€&nbsp;9,56</td></tr>
+<tr><th scope="row">19</th><td>€&nbsp;8,99</td><td>€&nbsp;11,47</td></tr>
+<tr><th scope="row">20</th><td>€&nbsp;11,99</td><td>€&nbsp;13,38</td></tr>
+<tr><th scope="row">21 en ouder</th><td>€&nbsp;14,99</td><td>€&nbsp;15,29</td></tr>
+</tbody></table>
+<p class="hint">Bruto per uur. Eind 2026 is van 1 juli tot en met 31 december. Bbl had toen lagere bedragen: €&nbsp;6,82 (18 jaar), €&nbsp;7,87 (19) en €&nbsp;9,22 (20). Dat is voorbij: in 2027 geldt ook voor bbl de tabel hierboven. De bedragen veranderen elk jaar op 1 januari en 1 juli.</p>
+</section>
+
+<section class="vak" aria-labelledby="qh">
+<h2 id="qh">Goed om te weten</h2>
+<div>
+<details><summary>Geldt het minimum ook voor mij?</summary><div><ul>
+<li><strong>Bijbaan, nulurencontract of uitzendbureau:</strong> ja, vanaf 15 jaar.</li>
+<li><strong>Bbl:</strong> ja, als je een arbeidsovereenkomst hebt.</li>
+<li><strong>Stage:</strong> nee, een stagevergoeding is geen loon. Doe je vooral gewoon werk en leer je weinig? Dan kan het anders zijn.</li>
+<li><strong>13 of 14 jaar:</strong> er is geen minimum. Vraag om ongeveer het bedrag van 15 jaar.</li>
+<li><strong>Zzp:</strong> nee, niet als je echt als ondernemer werkt.</li>
+</ul></div></details>
+<details><summary>Ik ben net jarig geweest</summary><div><p>Het hogere bedrag geldt vanaf de dag van je verjaardag. Je hoeft er niet zelf om te vragen. Op je strook kunnen dan twee uurlonen staan.</p></div></details>
+<details><summary>Ik krijg elke vier weken loon</summary><div><p>Dat maakt niet uit. Het minimum is een bedrag per uur. Deel je brutoloon van die vier weken door de uren van die vier weken. Begon de periode in december? Kies dan "2026 en 2027".</p></div></details>
+<details><summary>Vakantiegeld en all-in loon</summary><div><p>Vakantiegeld is minstens 8% van je loon en komt boven op het minimum. De meeste mensen krijgen het in mei of juni.</p><p>Krijg je het elke keer meteen uitbetaald? Dat heet all-in loon. Dat moet in je contract en op je loonstrook staan. Je uurloon zonder vakantiegeld moet dan nog steeds minstens het minimum zijn.</p><p>Je bouwt ook vakantie-uren op, ook met een nulurencontract: per jaar vier keer het aantal uren dat je per week werkt.</p></div></details>
+<details><summary>Wat telt wel en niet mee als loon?</summary><div><p>Wel: je basisloon, en toeslagen voor bijvoorbeeld avond of weekend.</p><p>Niet: vakantiegeld, een eindejaarsuitkering, reiskosten en andere kosten die je terugkrijgt.</p><p>Voor je pauze krijg je alleen loon als dat in je contract of cao staat.</p></div></details>
+<details><summary>Ik val onder een cao</summary><div><p>Een cao is een lijst met afspraken voor een bedrijf of een hele sector, zoals supermarkten. Geldt er een cao voor jou en staat daar een hoger loon in? Dan hoor je dat hogere loon te krijgen. Vraag je werkgever welke cao het is. Je mag hem inzien. Deze check kijkt alleen naar de wet.</p></div></details>
+<details id="hulp"><summary>Mijn loon lijkt te laag. Wie helpt mij?</summary><div><ol>
+<li><strong>Vraag het eerst aan je werkgever.</strong> Het kan een foutje zijn. Bewaar je loonstroken en je rooster.</li>
+<li><strong>Kom je er niet uit?</strong> Bel gratis het Juridisch Loket: <a href="tel:08008020">0800 8020</a>. Ben je lid van een vakbond? Dan kan die ook helpen.</li>
+<li><strong>Weigert je werkgever?</strong> Dan kun je het <a href="https://www.nlarbeidsinspectie.nl/onderwerpen/ik-wil-iets-melden/onveilig-ongezond-oneerlijk-werk-melden">melden bij de Arbeidsinspectie</a>, of bellen: <a href="tel:08005151">0800 5151</a>. Die vertelt je werkgever niet dat de melding van jou komt. Je werkgever kan het wel vermoeden.</li>
+</ol><p>Loon dat je te weinig kreeg, kun je nog 5 jaar terugvragen. Je hoeft dit niet alleen te doen. Vraag een ouder, mentor of collega om mee te kijken.</p></div></details>
+</div>
+</section>
+</div>
+</div></main>
+
+<footer><div class="w">
+<h2>Bronnen, gelezen op 23 december 2026</h2>
+<ul>
+<li>Bedragen: <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-38817.pdf">Staatscourant 2026, 38817</a> en <a href="https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027">rijksoverheid.nl</a></li>
+<li>Nieuwe percentages en bbl: <a href="https://zoek.officielebekendmakingen.nl/stb-2026-279.pdf">Staatsblad 2026, 279</a></li>
+<li>Verjaardag en voor wie: <a href="https://www.rijksoverheid.nl/themas/werk/minimumloon/vraag-en-antwoord/minimumloon/wanneer-minimumloon">Wanneer krijg ik minimumloon?</a></li>
+<li>Wat meetelt: <a href="https://www.rijksoverheid.nl/themas/werk/minimumloon/vraag-en-antwoord/minimumloon/opbouw-mininumloon">Wat telt mee voor mijn minimumloon?</a></li>
+<li>Loonstrook: <a href="https://www.rijksoverheid.nl/themas/werk/arbeidsovereenkomst-en-cao/vraag-en-antwoord/arbeidsovereenkomst-en-cao/wat-staat-er-op-mijn-loonstrook">Wat staat er op mijn loonstrook?</a></li>
+<li>Te laag loon: <a href="https://www.rijksoverheid.nl/themas/werk/minimumloon/vraag-en-antwoord/minimumloon/wat-kan-ik-doen-als-ik-minder-loon-krijg-dan-het-wettelijk-minimumloon">Wat kan ik doen als ik minder loon krijg?</a></li>
+</ul>
+<p>Dit is uitleg, geen juridisch advies. Gemaakt door Escape 18. Wil je elke regel van een loonstrook snappen? Bekijk <a href="../gereedschap/loonstrook.html">Ontleed je loonstrook</a>.</p>
+</div></footer>
+
+<script>
+/* REKEN-BEGIN: zuivere rekenregels in centen, getest in tests/klopt-mijn-loon/reken.test.mjs */
+var MIN = {
+  '2026-1': { 15: 441, 16: 507, 17: 581, 18: 736, 19: 883, 20: 1177, 21: 1471 }, // 1 januari tot en met 30 juni 2026 (alleen om oude bedragen te herkennen)
+  '2026': { 15: 450, 16: 517, 17: 592, 18: 750, 19: 899, 20: 1199, 21: 1499 },   // 1 juli tot en met 31 december 2026, Stcrt. 2026, 16505
+  '2027': { 15: 459, 16: 612, 17: 765, 18: 956, 19: 1147, 20: 1338, 21: 1529 },  // vanaf 1 januari 2027, Stcrt. 2026, 38817
+  bbl: { 18: 682, 19: 787, 20: 922 }                                             // bbl, 1 juli tot en met 31 december 2026; vervalt per 1 januari 2027
+};
+// "9,56" "€ 9.56" "1.234,56" "1,234.56" "38:30" (alleen uren) -> getal, anders NaN
+function leesGetal(s, uren) {
+  s = String(s == null ? '' : s).replace(/[\s\u00a0\u202f€]|euro|uur|,-$/gi, '');
+  if (uren && /^\d{1,3}:[0-5]\d$/.test(s)) { var t = s.split(':'); return Number(t[0]) + Number(t[1]) / 60; }
+  var k = s.lastIndexOf(','), p = s.lastIndexOf('.');
+  if (k > -1 && p > -1) s = k > p ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  else if (k > -1) s = s.replace(',', '.');
+  else if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  return /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+function euro(c) { c = Math.round(c); var h = String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+$)/g, '.'); return '€\u00a0' + h + ',' + ('0' + c % 100).slice(-2); }
+function uurTekst(u) { return String(Math.round(u * 100) / 100).replace('.', ','); }
+/* v: { lft: 15..21, per: '2026' | 'beide' | '2027', jarig, uurloon } of { ..., bruto, uren, na }
+   Uitkomst: { fout, veld } of { uitslag: 'goed' | 'laag' | 'hangt', loon, grens, voor, onder, ... } in centen per uur */
+function check(v) {
+  var l = Number(v.lft), r = { lft: l, per: v.per, jarig: !!v.jarig, totaal: v.uurloon === undefined };
+  if (!MIN['2027'][l]) return { veld: 'lft', fout: 'Kies je leeftijd.' };
+  if (['2026', 'beide', '2027'].indexOf(v.per) < 0) return { veld: 'per', fout: 'Kies over welke tijd je loonstrook gaat.' };
+  if (!r.totaal) {
+    var u = leesGetal(v.uurloon);
+    if (!(u > 0)) return { veld: 'uurloon', fout: 'Vul je uurloon in, bijvoorbeeld 9,56.' };
+    if (u > 100) return { veld: 'uurloon', fout: 'Dit lijkt geen loon per uur. Zie je alleen een totaal? Tik dan op "Ik zie geen uurloon op mijn strook".' };
+    r.loon = u * 100;
+  } else {
+    var b = leesGetal(v.bruto), n = leesGetal(v.uren, true);
+    if (!(b > 0)) return { veld: 'bruto', fout: 'Vul je brutoloon in, bijvoorbeeld 382,40.' };
+    if (!(n > 0)) return { veld: 'uren', fout: 'Vul je betaalde uren in. Het moet meer zijn dan 0.' };
+    if (n > 744) return { veld: 'uren', fout: 'Zoveel uren passen niet in een maand. Kijk het nog eens na.' };
+    r.bruto = b * 100; r.uren = n; r.loon = r.bruto / n;
+    if (r.loon > 10000) return { veld: 'uren', fout: 'Dan verdien je meer dan 100 euro per uur. Kijk je uren nog eens na.' };
+  }
+  var oudT = MIN[v.per === '2027' ? '2027' : '2026'], lo = v.jarig ? l - 1 : l;
+  r.nieuw = MIN[v.per === '2026' ? '2026' : '2027'][l];  // minimum aan het eind van de periode
+  r.voor = oudT[lo] || 0;                                // minimum aan het begin van de periode
+  var bblVoor = v.per === '2027' ? r.voor : (MIN.bbl[lo] || r.voor), bblNieuw = v.per === '2026' ? (MIN.bbl[l] || r.nieuw) : r.nieuw;
+  r.grens = r.nieuw; r.onder = Math.min(r.voor, bblVoor, bblNieuw);
+  r.wissel = r.jarig && v.per === 'beide' ? 'allebei' : r.jarig ? 'jarig' : v.per === 'beide' ? 'jaar' : '';
+  if (r.totaal && (r.wissel === 'jarig' || r.wissel === 'jaar') && String(v.na == null ? '' : v.na).trim() !== '') {
+    var na = leesGetal(v.na, true);
+    if (!(na >= 0)) return { veld: 'na', fout: 'Vul een getal in, of laat dit leeg.' };
+    if (na > r.uren) return { veld: 'na', fout: 'Dit is meer dan al je uren samen.' };
+    r.na = na;
+    r.grens = (r.voor * (r.uren - na) + r.nieuw * na) / r.uren;
+    r.onder = (bblVoor * (r.uren - na) + bblNieuw * na) / r.uren;
+  }
+  // Een halve cent speling: loonstroken ronden af
+  r.uitslag = r.loon >= r.grens - 0.5001 ? 'goed' : r.loon < r.onder - 0.5001 ? 'laag' : 'hangt';
+  r.bbl = v.per !== '2027' && (l >= 18 && l <= 20 || lo >= 18 && lo <= 20);
+  r.alleenBbl = r.uitslag === 'hangt' && r.loon < (r.na === undefined ? r.voor : r.grens) - 0.5001;
+  r.verschil = Math.max(0, r.grens - r.loon);
+  // Herken een bekend oud of verkeerd bedrag
+  if (r.uitslag !== 'goed' && v.per !== '2026') {
+    var x = Math.round(r.loon);
+    if (x === MIN['2026'][l] || x === MIN['2026-1'][l]) r.herken = 'oud';
+    else if (x === MIN.bbl[l]) r.herken = 'bbl';
+    else if (x === MIN['2027'][l - 1] && !r.jarig) r.herken = 'leeftijd';
+  }
+  return r;
+}
+function leeftijdTekst(l) { return l >= 21 ? '21 jaar en ouder' : l + ' jaar'; }
+function bericht(r) {
+  var jaar = r.per === '2026' ? 'eind 2026' : '2027', wie = leeftijdTekst(r.lft), slot = ' Wil je het nakijken? Alvast bedankt!';
+  var kop = 'Hoi! Ik heb een vraag over mijn loonstrook. ';
+  if (r.uitslag === 'hangt' && !r.alleenBbl && r.na === undefined) {
+    if (r.wissel === 'jarig') return kop + 'Ik ben in deze periode ' + r.lft + ' geworden. Vanaf mijn verjaardag is het minimum ' + euro(r.nieuw) + ' bruto per uur, lees ik op rijksoverheid.nl. Is dat al verwerkt?' + slot;
+    if (r.wissel === 'jaar') return kop + 'Die loopt van december naar januari. Vanaf 1 januari 2027 is het minimum voor ' + wie + ' ' + euro(r.nieuw) + ' bruto per uur, lees ik op rijksoverheid.nl. Is dat voor mijn uren in januari al verwerkt?' + slot;
+    if (r.wissel === 'allebei') return kop + 'Die loopt van december naar januari en ik ben in die tijd ' + r.lft + ' geworden. Welk uurloon is voor welke uren gebruikt? Vanaf 1 januari en vanaf mijn verjaardag geldt een hoger minimum, lees ik op rijksoverheid.nl.' + slot;
+  }
+  var ik = r.totaal ? 'Ik kom uit op ' + euro(r.loon) + ' bruto per uur (' + euro(r.bruto) + ' voor ' + uurTekst(r.uren) + ' uur). ' : 'Daarop staat een uurloon van ' + euro(r.loon) + ' bruto. ';
+  var min = r.na !== undefined && r.wissel ? 'Voor mijn uren kom ik uit op een minimum van gemiddeld ' + euro(r.grens) + ' per uur. ' : 'Op rijksoverheid.nl staat voor ' + wie + ' een minimum van ' + euro(r.grens) + ' per uur (' + jaar + '). ';
+  return kop + ik + min + 'Zie ik iets over het hoofd, of is mijn uurloon nog niet aangepast?' + slot;
+}
+/* REKEN-EIND */
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, f = $('f'), uit = $('uit'), totaal = false;
+  if (Date.now() >= Date.UTC(2027, 5, 30, 22)) $('oud').hidden = false;
+  function gekozen(naam) { var e = f.querySelector('input[name="' + naam + '"]:checked'); return e ? e.value : ''; }
+  function voeg(ouder, tag, tekst, klas) { var e = document.createElement(tag); if (tekst) e.textContent = tekst; if (klas) e.className = klas; ouder.appendChild(e); return e; }
+  function fout(veld, tekst) {
+    ['lft', 'per', 'uurloon', 'bruto', 'uren', 'na'].forEach(function (k) {
+      var aan = k === veld, e = $('e-' + k); e.hidden = !aan; e.textContent = aan ? tekst : '';
+      $('v-' + k).classList.toggle('fout', aan);
+      if ($(k)) { if (aan) $(k).setAttribute('aria-invalid', 'true'); else $(k).removeAttribute('aria-invalid'); }
+    });
+    if (!veld) return;
+    var doel = $(veld) || f.querySelector('input[name="' + veld + '"]');
+    doel.focus(); $('v-' + veld).scrollIntoView({ block: 'center' });
+  }
+  function velden() {
+    var j = $('jarig').checked, per = gekozen('per'), l = gekozen('lft');
+    $('jarig-t').textContent = l === '21' ? 'Ik werd 21 in deze loonperiode' : 'Ik was jarig in deze loonperiode';
+    $('jarig-h').hidden = !j;
+    $('v-uurloon').hidden = totaal; $('v-totaal').hidden = !totaal;
+    $('v-na').hidden = !(totaal && (j ? per !== 'beide' : per === 'beide'));
+    $('na-t').textContent = j ? 'Hoeveel daarvan vanaf je verjaardag? Mag leeg.' : 'Hoeveel daarvan in januari? Mag leeg.';
+    $('wissel').textContent = totaal ? 'Ik zie toch een uurloon op mijn strook' : 'Ik zie geen uurloon op mijn strook';
+    $('wissel').setAttribute('aria-expanded', String(totaal));
+  }
+  function weg() { uit.hidden = true; fout(''); velden(); }
+  f.addEventListener('input', weg); f.addEventListener('change', weg);
+  $('wissel').addEventListener('click', function () { totaal = !totaal; weg(); $(totaal ? 'bruto' : 'uurloon').focus(); });
+
+  var ICOON = {
+    goed: '<path d="M12 23l7 7 14-16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+    laag: '<path d="M16 17a6.500 6.500 0 1 1 9 6c-2 1-2.700 2-2.700 4" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round"/><circle cx="22.300" cy="33.500" r="2.900" fill="currentColor"/>',
+    hangt: '<path d="M22 32V22M22 22l-9-9M22 22l9-9" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  function toon(r) {
+    var wie = leeftijdTekst(r.lft), jaar = r.per === '2026' ? 'eind 2026' : 'in 2027', gem = r.na !== undefined && r.wissel;
+    uit.className = 'uit ' + r.uitslag;
+    $('uit-i').innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="3"/>' + ICOON[r.uitslag] + '</svg>';
+    $('uit-h').textContent = r.uitslag === 'goed' ? 'Ja, dit is minstens het minimum.' : r.uitslag === 'laag' ? 'Dit lijkt onder het minimum. Vraag het na.' : 'Dat hangt ervan af.';
+
+    var p, basis = gem ? 'Voor jouw uren is het minimum gemiddeld ' + euro(r.grens) + ' bruto per uur.' : 'Voor ' + wie + ' is het minimum ' + jaar + ' ' + euro(r.grens) + ' bruto per uur.';
+    if (r.uitslag === 'goed') {
+      var boven = Math.round(r.loon) - Math.round(r.grens);
+      p = basis + (boven > 0 ? ' Jij zit daar ' + euro(boven) + ' boven.' : ' Jij zit daar precies op.');
+    } else if (r.uitslag === 'laag') {
+      p = basis + ' Jij komt uit op ' + euro(r.loon) + '. Dat is ' + euro(r.verschil) + ' per uur minder' + (r.uren ? ', en ' + euro(r.verschil * r.uren) + ' over ' + uurTekst(r.uren) + ' uur' : '') + '.';
+    } else if (r.alleenBbl) {
+      p = 'Doe je bbl? Dan golden tot en met 31 december 2026 lagere bedragen, en kan dit kloppen. Doe je geen bbl? Dan lijkt dit onder het minimum van ' + euro(gem ? r.grens : r.voor) + '.';
+    } else if (r.wissel === 'jarig') {
+      p = 'Voor de uren vóór je verjaardag is dit genoeg. Voor de uren vanaf je verjaardag hoort het minstens ' + euro(r.nieuw) + ' te zijn.';
+    } else if (r.wissel === 'jaar') {
+      p = 'Voor de uren in 2026 is dit genoeg. Voor de uren vanaf 1 januari 2027 hoort het minstens ' + euro(r.nieuw) + ' te zijn.';
+    } else p = 'Je strook loopt over oud en nieuw en je was jarig. Dan gelden er verschillende bedragen. Voor de laatste uren hoort het minstens ' + euro(r.nieuw) + ' te zijn.';
+    $('uit-p').textContent = p;
+
+    var lat = $('uit-l'), top = Math.max(r.loon, r.grens); lat.textContent = '';
+    var rijen = [['Jij', r.loon, 'jij']];
+    if (r.uitslag === 'hangt' && !gem && r.wissel && r.voor) rijen.push([r.wissel === 'jarig' ? 'Minimum vóór je verjaardag' : 'Minimum aan het begin', r.voor], [r.wissel === 'jarig' ? 'Minimum vanaf je verjaardag' : r.wissel === 'jaar' ? 'Minimum vanaf 1 januari' : 'Minimum aan het eind', r.nieuw]);
+    else rijen.push([gem ? 'Minimum voor jouw uren' : 'Minimum, ' + wie, r.grens]);
+    rijen.forEach(function (x) {
+      var d = voeg(lat, 'div', '', x[2]), q = voeg(d, 'p'); voeg(q, 'span', x[0]); voeg(q, 'strong', euro(x[1]));
+      voeg(d, 'i').style.width = Math.max(3, Math.min(100, x[1] / top * 100)) + '%';
+    });
+
+    var z, w = [], allin = r.grens * 1.08;
+    if (r.uitslag === 'goed') {
+      z = r.totaal ? 'Redelijk zeker. Telde je vakantiegeld of reiskosten mee? Dan lijkt je uurloon hoger dan het is.' : 'Vrij zeker, als je het bruto uurloon hebt ingevuld.';
+      if (r.loon < allin - 0.5) w.push('Staat er "all-in" of "inclusief vakantiegeld" bij je loon? Dan ligt de grens hoger: ' + euro(allin) + '. Vraag dan om een uitsplitsing.');
+      w.push('Kijk ook bij "wettelijk minimumloon" op je strook. ' + (r.wissel ? 'Daar hoort aan het eind van de periode ' + euro(r.nieuw) + ' te staan.' : 'Daar hoort ' + euro(r.grens) + ' te staan.'));
+      w.push(r.per === '2026' ? 'In 2027 gaat het minimum voor ' + wie + ' naar ' + euro(MIN['2027'][r.lft]) + '. Check je volgende strook dus ook.' : 'Geldt er een cao voor je werk? Dan kan je recht hebben op meer.');
+    } else {
+      z = 'Nog niet zeker. We kennen alleen de getallen die jij invult. Kijk eerst of dit speelt:';
+      if (r.herken === 'oud') w.push(euro(r.loon) + ' was het minimum voor ' + wie + ' in 2026. Misschien is je loon nog niet aangepast.');
+      if (r.herken === 'bbl') w.push(euro(r.loon) + ' was het bedrag voor bbl met ' + wie + ' in 2026. Dat aparte bedrag bestaat in 2027 niet meer.');
+      if (r.herken === 'leeftijd') w.push(euro(r.loon) + ' is het minimum voor ' + (r.lft - 1) + ' jaar. Misschien is je verjaardag nog niet verwerkt.');
+      if (r.verschil <= 2) w.push('Het verschil is heel klein. Misschien is er afgerond.');
+      if (r.uitslag === 'hangt' && r.wissel && !gem) w.push(!r.totaal ? 'Staan er twee uurlonen op je strook? Check ze dan apart, elk met de goede ' + (r.wissel === 'jarig' ? 'leeftijd' : 'tijd') + '.' : r.wissel === 'allebei' ? 'Vraag welk uurloon voor welke uren is gebruikt.' : 'Vul ook in hoeveel uren je werkte ' + (r.wissel === 'jarig' ? 'vanaf je verjaardag' : 'in januari') + '. Dan weten we het precies.');
+      w.push('Vulde je het nettoloon in? Het minimum is bruto.');
+      if (r.bbl && !r.alleenBbl) w.push('Doe je bbl? Dan golden in 2026 lagere bedragen.');
+      if (!r.jarig && !r.herken && r.lft > 15) w.push('Was je net jarig? Het hogere bedrag geldt vanaf de dag van je verjaardag.');
+      w.push(r.totaal ? 'Telde je pauzes mee als uren? Die worden vaak niet betaald.' : 'Krijg je een toeslag, bijvoorbeeld voor de avond? Die telt mee. Kies dan "Ik zie geen uurloon" en reken met je brutoloon.');
+      w = w.slice(0, 3);
+    }
+    $('uit-z').textContent = z;
+    var ul = $('uit-r'); ul.textContent = ''; w.forEach(function (t) { voeg(ul, 'li', t); });
+
+    var vraag = r.uitslag !== 'goed'; $('uit-m').hidden = $('uit-n').hidden = !vraag;
+    $('msg').value = vraag ? bericht(r) : ''; $('kop-s').textContent = '';
+    uit.hidden = false; $('msg').style.height = 'auto'; if (vraag) $('msg').style.height = $('msg').scrollHeight + 6 + 'px';
+    $('uit-h').focus({ preventScroll: true }); uit.scrollIntoView({ block: 'start' });
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = { lft: gekozen('lft'), per: gekozen('per'), jarig: $('jarig').checked };
+    if (totaal) { v.bruto = $('bruto').value; v.uren = $('uren').value; v.na = $('v-na').hidden ? '' : $('na').value; } else v.uurloon = $('uurloon').value;
+    var r = check(v);
+    if (r.fout) { uit.hidden = true; fout(r.veld, r.fout); return; }
+    fout(''); toon(r);
+  });
+  $('kopieer').addEventListener('click', function () {
+    var t = $('msg'), s = $('kop-s'), ok = function () { s.textContent = 'Gekopieerd. Plak het in WhatsApp of mail.'; };
+    function oud() { t.focus(); t.select(); try { if (document.execCommand('copy')) return ok(); } catch (e) {} s.textContent = 'Kopiëren lukt niet. Houd de tekst ingedrukt en kies Kopieer.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok, oud); else oud();
+  });
+  $('naar-hulp').addEventListener('click', function () { $('hulp').open = true; });
+  velden();
+})();
+</script>
+</body>
+</html>
