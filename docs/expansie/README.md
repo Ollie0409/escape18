@@ -59,7 +59,7 @@ De Duitse teksten zeggen "Einheit" in plaats van "Lektion". Nog nodig vóór een
 
 ## Tests (23 december 2026)
 
-Vlaanderen, branch `claude/expansie-poort1`: `make.py check` OK, alle Playwright-tests van de drie Vlaamse lessen in Chromium geslaagd, rookproef met drie gesimuleerde duo's per les. De volledige testreeks van alle lessen draait in de CI van de PR. Een model of een bot is geen klas: er speelde nog geen enkele echte leerling mee.
+Vlaanderen, branch `claude/demo-vlaanderen`: `make.py check` OK, alle Playwright-tests van de drie Vlaamse lessen in Chromium geslaagd, rookproef met drie gesimuleerde duo's per les. Er is nog geen automatische controle op GitHub (branch `claude/ci-en-claude-md` staat niet op main); de volledige testreeks is lokaal gedraaid, zie de PR-tekst. Een model of een bot is geen klas: er speelde nog geen enkele echte leerling mee.
 
 ## Wat Olivier moet besluiten of doen
 

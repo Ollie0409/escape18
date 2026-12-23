@@ -647,7 +647,7 @@
       [
        "p2",
        "Aanvullende beurs",
-       "the first 5 months are always a gift. The rest becomes a gift with a diploma within 10 years."
+       "did you get it in your first 5 months of studiefinanciering? That part is always a gift. The rest becomes a gift with a diploma within 10 years."
       ],
       [
        "p3",
@@ -662,7 +662,7 @@
       [
        "p5",
        "Stopping in your 1st year?",
-       "Does your studiefinanciering stop before 1 February? Then you usually do not pay back the grant and the travel product of that year. Conditions apply."
+       "Did you never have prestatiebeurs for hbo or university before? And does your studiefinanciering stop before 1 February? Then the grant and the travel product of that year become a gift. Do you get prestatiebeurs for hbo or university again in the same study year? Then this does not apply."
       ]
      ],
      "plain": "Prestatiebeurs (performance-related grant): money that is a loan at first. Get your diploma on time, and you do not have to pay it back. Gift: money you do not pay back. Ov-schuld (public transport debt): money you must pay DUO if you travel without the right to your travel product."
@@ -703,7 +703,7 @@
      },
      "retry": "Look at which lines have the word gift. Which line does not?",
      "hint": "Read lines 1 to 4 of the overview. Where is the word gift?",
-     "explain": "Basisbeurs, aanvullende beurs and travel product become a gift with a diploma within 10 years. The first 5 months of aanvullende beurs are always a gift.",
+     "explain": "Basisbeurs, aanvullende beurs and travel product become a gift with a diploma within 10 years. At hbo and university, the aanvullende beurs from your first 5 months of studiefinanciering is always a gift.",
      "sources": [
       "duoGift",
       "roHo",
@@ -791,7 +791,7 @@
    "clueFull": true,
    "digit": "3",
    "remember": "Your grant is a loan at first. Get your diploma within 10 years, then it becomes a gift. Stopping? Stop your travel product in time.",
-   "teacherNote": "Prestatiebeurs: a gift with a diploma within 10 years; the first 5 months of aanvullende beurs are always a gift. The ten-year diploma period starts in the first month in which you receive studiefinanciering for hbo or university. A studentenreisproduct also counts as studiefinanciering. Special circumstances, such as illness or a disability, can make the period longer. Eerstejaarsregeling (first-year rule): do you get prestatiebeurs for hbo or university for the first time, and does your studiefinanciering stop before 1 February? Then you do not pay back the basisbeurs, aanvullende beurs and travel product of that year. You may not get prestatiebeurs for hbo or university again in the same study year. Other dates apply if you come from mbo (DUO). This is possible once for hbo or university. Mila stopped on 20 December 2027; her studiefinanciering stops on 1 January 2028. Mila meets the eerstejaarsregeling, provided she does not get prestatiebeurs for hbo or university again in the same study year. She does have to pay back any ordinary loan. Travel product: no more travel from the 1st of the month after deregistering, stop it by the 10th at the latest. Ov-schuld in 2026: € 96.09 per half month in the 1st month, then € 192.21 per half month. The amounts for 2027 are on duo.nl from January. The amount goes up every year on 1 January; check duo.nl for 2027 and 2028."
+   "teacherNote": "Prestatiebeurs: a gift with a diploma within 10 years. At hbo and university, the aanvullende beurs from the first 5 months of studiefinanciering is always a gift; at mbo level 3 and 4 it is that from the first 12 months. The ten-year diploma period starts in the first month in which you receive studiefinanciering for hbo or university. A studentenreisproduct also counts as studiefinanciering. Special circumstances, such as illness or a disability, can make the period longer. Eerstejaarsregeling (first-year rule): do you get prestatiebeurs for hbo or university for the first time, and does your studiefinanciering stop before 1 February? Then you do not pay back the basisbeurs, aanvullende beurs and travel product of that year. You may not get prestatiebeurs for hbo or university again in the same study year. Other dates apply if you come from mbo (DUO). This is possible once for hbo or university. Mila stopped on 20 December 2027; her studiefinanciering stops on 1 January 2028. Mila meets the eerstejaarsregeling, provided she does not get prestatiebeurs for hbo or university again in the same study year. She does have to pay back any ordinary loan. Travel product: no more travel from the 1st of the month after deregistering, stop it by the 10th of that month at the latest. Ov-schuld in 2026: € 96.09 per half month in the 1st month, then € 192.21 per half month. The amounts for 2027 are on duo.nl from January. The amount goes up every year on 1 January; check duo.nl for 2027 and 2028."
   }
  ],
  "debrief": [
@@ -1055,7 +1055,7 @@
   "duoGift": {
    "name": "DUO, gift or pay back (in Dutch)",
    "url": "https://duo.nl/particulier/studiefinanciering/gift-of-terugbetalen.jsp",
-   "checked": "2026-11-06",
+   "checked": "2026-12-23",
    "until": "No set date; interest rate changes yearly (1 Jan)"
   },
   "duoHoelang": {
@@ -1067,13 +1067,13 @@
   "duoEerstejaars": {
    "name": "DUO, stopping in your 1st year (in Dutch)",
    "url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/stoppen-in-je-eerste-jaar.jsp",
-   "checked": "2026-11-06",
+   "checked": "2026-12-23",
    "until": "No set date; check Jan 2027"
   },
   "duoStop": {
    "name": "DUO, stopping the studentenreisproduct (in Dutch)",
    "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp",
-   "checked": "2026-11-06",
+   "checked": "2026-12-23",
    "until": "Rule: no set date"
   },
   "duoOvschuld": {
