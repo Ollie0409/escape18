@@ -245,5 +245,11 @@
   "build": "de-erstes-gehalt-v1.0-20261223-1fdaf66",
   "data_sha1": "af2e7f101d04c8e521dc8d86d61dadd1f2c92fde",
   "engine_sha1": "337b4a7c92cbe2ef0956e54001b1e51ef062c6b0"
+ },
+ "de-steuererklaerung": {
+  "engine": "de-lektionen.html.tpl",
+  "build": "de-steuererklaerung-v1.0-20261223-78e4880",
+  "data_sha1": "90ca74cb7ca277c2ccc25a908c014359e6607e26",
+  "engine_sha1": "337b4a7c92cbe2ef0956e54001b1e51ef062c6b0"
  }
 }

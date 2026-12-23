@@ -4,7 +4,7 @@
 Everything a teacher needs before the lesson on one page: goals, the link to the NRW Bildungsplaene, the 45-minute plan, the four statements with
 answers, the care points, the cabinet code and an honest line about what has not been checked. Texts come from the lesson data; the curriculum
 table is here (read on 23 Dec 2026, sources in docs/expansie/de-faktencheck.md). The script fails when the sheet is longer than one page.
-Needs Python Playwright with Chromium and pypdf. Without arguments: both lessons."""
+Needs Python Playwright with Chromium and pypdf. Without arguments: every lesson in PLAN."""
 import html, json, os, re, sys, tempfile
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
@@ -18,6 +18,12 @@ PLAN = {  # (subject, Anforderungssituation and goal number, what it is about in
                            (WBL, 'AS 6, Ziel 6', 'Verschuldung von Verbraucherinnen und Verbrauchern', '3, 4'), (PGL, 'AS 1, Ziel 1', 'Rechte und Pflichten in Ausbildung und Beruf', '1')],
  'de-erstes-gehalt': [(WBL, 'AS 4, Ziel 8', 'die eigene Lohn- und Gehaltsabrechnung verstehen', '1, 2'), (WBL, 'AS 4, Ziel 9 und 10', 'soziales Sicherungssystem, gesetzliche Sozialversicherung', '1, 3'),
                       (WBL, 'AS 4, Ziel 11', 'gesetzliche und private Vorsorge', '4'), (PGL, 'AS 3, Ziel 5 und 6', 'Sozialversicherung und private Vorsorge', '1, 3, 4')],
+ # the tax return: a link to the payslip goal only; not checked whether the tax return itself is named in the books
+ 'de-steuererklaerung': [(WBL, 'AS 4, Ziel 8', 'Anschluss an die eigene Lohn- und Gehaltsabrechnung (ob die Steuererklärung selbst im Heft steht, ist nicht geprüft)', '1')],
+}
+FIX = {  # fixed sentences that would not be true for one lesson: (old, new), each exactly once; the other sheets keep their text
+ 'de-steuererklaerung': [('mit amtlichen Quellen und der Verbraucherzentrale verglichen', 'mit amtlichen Quellen und der Vereinigten Lohnsteuerhilfe verglichen'), ('(beide RdErl.', '(RdErl.'),
+                         ('keine Anmeldung, es wird nichts gesendet', 'kein Konto, es wird nichts gesendet'), (' Stand der Prüfung: Seite stand.html.', '')],
 }
 CSS = """@page{size:A4;margin:9mm 12mm 9mm}*{box-sizing:border-box}body{font:8.7pt/1.29 'Liberation Sans',Arial,sans-serif;color:#10262f;margin:0}
 h1{font-size:18pt;line-height:1.05;margin:0}h2{font-size:9.8pt;margin:6px 0 2px;color:#00695f}p{margin:0 0 3px}ul,ol{margin:0;padding-left:14px}li{margin:0 0 1px}
@@ -27,6 +33,7 @@ h1{font-size:18pt;line-height:1.05;margin:0}h2{font-size:9.8pt;margin:6px 0 2px;
 table{border-collapse:collapse;width:100%}th,td{border:1px solid #b9c6c8;padding:2px 5px;text-align:left;vertical-align:top}th{background:#e6efee}.m{white-space:nowrap;font-weight:700}
 .foot{margin-top:5px;border-top:1px solid #b9c6c8;padding-top:3px;font-size:7.3pt;color:#41555c}"""
 SHORT = {'Start im Plenum': 'Geschichte erzählen. Noch keine Zahl und keine Frist nennen.', 'Einloggen und Rollen': 'Link oder QR-Code. Zu zweit: links liest vor, rechts klickt. Wechsel je Fall.',
+         'Seite öffnen und Rollen': 'Link oder QR-Code. Zu zweit: Wer links sitzt, liest vor. Wer rechts sitzt, klickt. Wechsel je Fall.',  # de-steuererklaerung
          'Startcheck': 'Vier Fragen und eine Kontrollfrage. Keine Hinweise geben.', 'Vier Fälle': 'Timer 24 Minuten. Herumgehen, bei Bedarf auf die Regel zeigen, nicht auf die Antwort. Schnelle Teams: Bonusrätsel, Endgegner.',
          'Stopp': 'Bei 00:00 stoppen die Bildschirme von selbst. Code nicht vorlesen.', 'Endcheck': 'Ähnliche Fragen wie am Anfang. Danach vergleicht jedes Team.',
          'Besprechung': 'Vier Aussagen: 1 Finger „stimmt“, 2 Finger „stimmt nicht“. Eine Person begründet.', 'Mein nächster Schritt': 'Eigene Frist ausrechnen, einen Schritt mit Datum wählen, auf den Zettel schreiben.',
@@ -65,7 +72,11 @@ def main(slugs):
         b = p.chromium.launch()
         for s in slugs:
             L = json.load(open(f'{F}/src/lesdata/{s}.json', encoding='utf-8')); out = f'{REPO}/{s}/lehrkraefteblatt.pdf'
-            pg = b.new_page(); pg.set_content(sheet(L, man[s]['build'])); pg.pdf(path=out, prefer_css_page_size=True, print_background=True, tagged=True); pg.close()
+            page = sheet(L, man[s]['build'])
+            for old, new in FIX.get(s, []):
+                assert page.count(old) == 1, old
+                page = page.replace(old, new)
+            pg = b.new_page(); pg.set_content(page); pg.pdf(path=out, prefer_css_page_size=True, print_background=True, tagged=True); pg.close()
             n = len(PdfReader(out).pages); print(out, n, 'page(s)'); assert n == 1, 'the sheet must fit on one page'
         b.close()
 
