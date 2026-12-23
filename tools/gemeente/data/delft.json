@@ -1,0 +1,133 @@
+{
+ "_about": "Gemeente-editie Delft (demo, niet in opdracht). Elke hulpverwijzing is op de datum bij het item gelezen op de pagina in source. Bouwen: python3 tools/gemeente/edities.py build delft.",
+ "population": {
+  "value": 110089,
+  "date": "2026-01-01",
+  "source": "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=Perioden eq '2026JJ00' (CBS Regionale kerncijfers Nederland 70072NED, TotaleBevolking_1, gewijzigd 2026-10-16)",
+  "retrieved": "2026-12-23"
+ },
+ "edition": {
+  "edition": "delft",
+  "gemeente": "Delft",
+  "website": "https://www.delft.nl/",
+  "funded": false,
+  "demo": true,
+  "checked": "2026-12-23",
+  "validUntil": "2027-07-01",
+  "items": [
+   {
+    "id": "jip",
+    "for": "iedereen",
+    "who": "JIP Delft (Jongeren Informatie Punt)",
+    "what": "Voor jongeren van 12 tot en met 26 jaar met een vraag, of als je iemand zoekt die meedenkt.",
+    "how": "Loop binnen of bel. De Hoven: Troelstralaan 71. Bibliotheek: Vesteplein 100, eerste etage.",
+    "hours": "De Hoven: dinsdag 13.00 tot 17.00 uur. Bibliotheek: donderdag 13.00 tot 17.00 uur. Kerstvakantie: dicht van 21 december 2026 tot en met 3 januari 2027.",
+    "cost": "Gratis.",
+    "url": "https://jiphaaglanden.nl/nl/",
+    "source": "https://jiphaaglanden.nl/nl/",
+    "checked": "2026-12-23",
+    "phone": "070 205 35 00"
+   },
+   {
+    "id": "financiele-hulp",
+    "for": "iedereen",
+    "who": "Financiële Hulpverlening van de gemeente",
+    "what": "Hulp als je rekeningen niet op tijd kunt betalen of zorgen hebt over geld.",
+    "how": "Meld je aan op de website, bel, of loop binnen.",
+    "hours": "Inloop Stadskantoor, Stationsplein 1: maandag tot en met vrijdag 9.00 tot 12.30 uur. Inloop De Hoven (WijWest Dichtbij): dinsdag 9.00 tot 13.00 uur. Telefoon: maandag tot en met vrijdag 8.30 tot 17.00 uur.",
+    "cost": "Het gesprek is gratis.",
+    "url": "https://www.delft.nl/schulden-aanpakken",
+    "source": "https://www.delft.nl/schulden-aanpakken",
+    "checked": "2026-12-23",
+    "phone": "14 015"
+   },
+   {
+    "id": "ido",
+    "for": "iedereen",
+    "who": "Informatiepunt Digitale Overheid bij bibliotheek DOK",
+    "what": "Hulp met DigiD, toeslagen en andere zaken met de overheid op internet.",
+    "how": "Loop binnen. Lid zijn hoeft niet.",
+    "hours": "DOK OPEN: dinsdag en vrijdag 10.00 tot 12.00 uur. WijWest Dichtbij (De Hoven): maandag 15.00 tot 17.00 en woensdag 13.00 tot 15.00 uur.",
+    "cost": "Gratis.",
+    "url": "https://www.dok.info/hulpenleren/ido.html",
+    "source": "https://www.dok.info/hulpenleren/ido.html",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "schuldhulpmaatje",
+    "for": "iedereen",
+    "who": "SchuldHulpMaatje Delft",
+    "what": "Vrijwilligers helpen bij geldzorgen en schulden.",
+    "how": "Loop binnen bij de Vierhovenkerk, Obrechtstraat 50, of bel.",
+    "hours": "Elke woensdag van 9.30 tot 11.30 uur.",
+    "cost": "Gratis.",
+    "url": "https://schuldhulpmaatjedelft.nl/",
+    "source": "https://schuldhulpmaatjedelft.nl/",
+    "checked": "2026-12-23",
+    "phone": "06 1900 4038"
+   },
+   {
+    "id": "formulierenbrigade",
+    "for": "iedereen",
+    "who": "Formulierenbrigade van Delft voor Elkaar",
+    "what": "Hulp bij formulieren, bijvoorbeeld voor zorgtoeslag of huurtoeslag.",
+    "how": "Inloop: dinsdagmiddag bij Van Bleyswijckstraat 91, donderdagmiddag bij Aart van der Leeuwlaan 4. Een afspraak maken kan ook.",
+    "hours": "Inloop: dinsdag en donderdag van 14.00 tot 16.00 uur.",
+    "cost": "Niet bekend. Vraag het even.",
+    "url": "https://www.delft.nl/formulierenbrigade",
+    "source": "https://www.delft.nl/formulierenbrigade",
+    "checked": "2026-12-23",
+    "phone": "015 760 02 00"
+   },
+   {
+    "id": "juridisch-loket",
+    "for": "iedereen",
+    "who": "Het Juridisch Loket",
+    "what": "Juridisch advies, bijvoorbeeld over een contract, je huur of een boete.",
+    "how": "Bel het landelijke nummer.",
+    "hours": "Maandag tot en met vrijdag van 9.00 tot 17.00 uur.",
+    "cost": "Gratis, voor mensen met een laag inkomen en weinig spaargeld.",
+    "url": "https://www.juridischloket.nl/contact/",
+    "source": "https://www.juridischloket.nl/contact/",
+    "checked": "2026-12-23",
+    "phone": "0800 8020",
+    "national": true
+   }
+  ],
+  "teacherOnly": []
+ },
+ "lessons": [
+  "eerste-bijbaan-mbo",
+  "op-kamers",
+  "rekening-blijft-liggen",
+  "studiefinanciering-mbo",
+  "verzekerd"
+ ],
+ "template": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+ "local": {
+  "op-kamers": {
+   "replace": [
+    {
+     "old": "het huis van je ouders in Dorpsveen naar Zeestad.",
+     "new": "het huis van je ouders in Delft naar Zeestad."
+    },
+    {
+     "old": "Dorpsveen en Zeestad zijn verzonnen gemeenten.",
+     "new": "Zeestad is een verzonnen gemeente."
+    },
+    {
+     "old": "Bij de gemeente Dorpsveen, waar je vandaan komt",
+     "new": "Bij de gemeente Delft, waar je vandaan komt"
+    },
+    {
+     "old": ", \"rdamVerhuis\"]",
+     "new": "]",
+     "count": 2
+    }
+   ],
+   "dropSources": [
+    "rdamVerhuis"
+   ]
+  }
+ }
+}

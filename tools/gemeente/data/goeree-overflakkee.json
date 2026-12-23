@@ -1,0 +1,107 @@
+{
+ "_about": "Gemeente-editie Goeree-Overflakkee (demo, niet in opdracht). Elke hulpverwijzing is op de datum bij het item gelezen op de pagina in source. Bouwen: python3 tools/gemeente/edities.py build goeree-overflakkee.",
+ "population": {
+  "value": 52798,
+  "date": "2026-01-01",
+  "source": "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=Perioden eq '2026JJ00' (CBS Regionale kerncijfers Nederland 70072NED, TotaleBevolking_1, gewijzigd 2026-10-16)",
+  "retrieved": "2026-12-08"
+ },
+ "edition": {
+  "edition": "goeree-overflakkee",
+  "gemeente": "Goeree-Overflakkee",
+  "website": "https://www.goeree-overflakkee.nl/",
+  "funded": false,
+  "demo": true,
+  "checked": "2026-12-23",
+  "validUntil": "2027-07-01",
+  "items": [
+   {
+    "id": "ido",
+    "for": "iedereen",
+    "who": "Informatiepunt Digitale Overheid in de bibliotheek",
+    "what": "Hulp met DigiD, toeslagen, zorg en andere zaken met de overheid op internet.",
+    "how": "Loop binnen, een afspraak of lidmaatschap is niet nodig. Appen kan ook: 06 36062212.",
+    "hours": "Middelharnis: dinsdag, woensdag en vrijdag 10.00 tot 17.00 uur, zaterdag 10.00 tot 16.00 uur. Ouddorp: vrijdag 10.00 tot 11.00 uur. Oude-Tonge: vrijdag 15.00 tot 16.00 uur.",
+    "cost": "Gratis.",
+    "url": "https://www.goeree-overflakkee.nl/informatiepunt-digitale-overheid",
+    "source": "https://www.goeree-overflakkee.nl/informatiepunt-digitale-overheid",
+    "checked": "2026-12-23",
+    "phone": "088 006 75 00"
+   },
+   {
+    "id": "schuldhulp",
+    "for": "vanaf 18",
+    "who": "Schuldhulpverlening van de gemeente",
+    "what": "Hulp bij schulden en vragen over geld.",
+    "how": "Bel en kies 1 (Sociaalcontactpunt), of vul op de website het formulier in voor een gesprek. Je moet in Goeree-Overflakkee ingeschreven staan.",
+    "hours": "Telefoon: maandag tot en met vrijdag van 8.00 tot 17.00 uur.",
+    "cost": "Gratis.",
+    "url": "https://www.goeree-overflakkee.nl/hulp-bij-geldzaken-en-schulden",
+    "source": "https://www.goeree-overflakkee.nl/hulp-bij-geldzaken-en-schulden",
+    "checked": "2026-12-23",
+    "phone": "14 0187"
+   },
+   {
+    "id": "schuldhulpmaatje",
+    "for": "iedereen",
+    "who": "Schuldhulpmaatje Goeree-Overflakkee",
+    "what": "Vrijwilligers helpen als je schulden hebt of die wilt voorkomen.",
+    "how": "Loop binnen in de bibliotheek in Middelharnis. Een afspraak is niet nodig.",
+    "hours": "Elke eerste woensdag van de maand van 10.00 tot 12.00 uur.",
+    "cost": "Niet bekend. Vraag het even.",
+    "url": "https://www.goeree-overflakkee.nl/schuldhulpmaatje",
+    "source": "https://www.goeree-overflakkee.nl/schuldhulpmaatje",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "juridisch-loket",
+    "for": "iedereen",
+    "who": "Het Juridisch Loket",
+    "what": "Advies over regels en je rechten, bijvoorbeeld over werk, huur of een boete.",
+    "how": "Bel het landelijke nummer.",
+    "hours": "Maandag tot en met vrijdag van 9.00 tot 17.00 uur.",
+    "cost": "Gratis, voor mensen met een laag inkomen en weinig spaargeld.",
+    "url": "https://www.juridischloket.nl/contact/",
+    "source": "https://www.juridischloket.nl/contact/",
+    "checked": "2026-12-23",
+    "phone": "0800 8020",
+    "national": true
+   }
+  ],
+  "teacherOnly": []
+ },
+ "lessons": [
+  "eerste-bijbaan-mbo",
+  "op-kamers",
+  "rekening-blijft-liggen",
+  "studiefinanciering-mbo",
+  "verzekerd"
+ ],
+ "template": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+ "local": {
+  "op-kamers": {
+   "replace": [
+    {
+     "old": "het huis van je ouders in Dorpsveen naar Zeestad.",
+     "new": "het huis van je ouders in Goeree-Overflakkee naar Zeestad."
+    },
+    {
+     "old": "Dorpsveen en Zeestad zijn verzonnen gemeenten.",
+     "new": "Zeestad is een verzonnen gemeente."
+    },
+    {
+     "old": "Bij de gemeente Dorpsveen, waar je vandaan komt",
+     "new": "Bij de gemeente Goeree-Overflakkee, waar je vandaan komt"
+    },
+    {
+     "old": ", \"rdamVerhuis\"]",
+     "new": "]",
+     "count": 2
+    }
+   ],
+   "dropSources": [
+    "rdamVerhuis"
+   ]
+  }
+ }
+}
