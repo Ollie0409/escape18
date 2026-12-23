@@ -67,7 +67,7 @@ export async function playMission(page, i, P, C, opts = {}) {
     if (await timeUp()) { out.timeUp = true; break; }
     const S = M.steps[k]; await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 1.0, `${S.id}: lezen`); // the task text (the cards are read one by one below)
     if (await timeUp()) { out.timeUp = true; break; }
-    if (P.peek.includes(S.id) && await page.locator('#cypeek').count()) { await tap(page, '#cypeek'); out.peeks++; await shot(`m${i + 1}-terugkijken`); await C.adv(read(P, words(await txt(page, '.cy-dlgbox'))), 'terugkijken'); await tap(page, '#cypeekx'); }
+    if (P.peek.includes(S.id) && await page.locator('#cypeek,#cykijk').count()) { await tap(page, await page.locator('#cykijk').isVisible() ? '#cykijk' : '#cypeek'); /* a slow reader may already have the free help */ out.peeks++; await shot(`m${i + 1}-terugkijken`); await C.adv(read(P, words(await txt(page, '.cy-dlgbox'))), 'terugkijken'); await tap(page, '#cypeekx'); }
     await playStep(page, S, P, C, kb, shot, i);
     out.steps.push(S.id);
     if (await timeUp()) { out.timeUp = true; break; }
