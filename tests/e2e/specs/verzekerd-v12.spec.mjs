@@ -13,7 +13,7 @@ import { REPO } from '../lib/servers.mjs';
 
 const FROZEN = JSON.parse(fs.readFileSync(new URL('../lib/verzekerd-v1.0-frozen.json', import.meta.url), 'utf8'));
 const CHECK_SHA = '1cd74ce37b3246c20133652147eb664f299a733d1b67e7abefe35bb9a8b61507'; // afwijking 5: the check of v1.0 and v1.1
-const MAIN = 'd53a966'; // main after the merge of #148 (19 Dec 2026): Route 18 v1.2 and Verzekerd v1.1; the branch was made on d40b8da, same files
+const MAIN = '4610972'; // afwijking 15 (23 Dec 2026): Route 18 v1.2 with the phone, open day and DUO text fixes; merge without squash so this commit stays
 const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const cut = (raw, a, b) => raw.slice(raw.indexOf(a) + a.length, raw.indexOf(b));
 const sha256 = s => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
