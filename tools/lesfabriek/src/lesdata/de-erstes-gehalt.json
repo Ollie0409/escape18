@@ -967,7 +967,7 @@
      ],
      [
       "r2",
-      "Du wählst die Kasse selbst. Sag es dem Betrieb spätestens 2 Wochen nach dem Start. Sonst meldet er dich bei deiner letzten Kasse an."
+      "Du wählst die Kasse selbst. Sag es dem Betrieb spätestens 2 Wochen nach dem Start. Sonst meldet er dich bei deiner letzten Kasse an oder wählt eine."
      ],
      [
       "r3",
@@ -1316,7 +1316,7 @@
      "retry": "Was ist Vorschrift? Was ist wichtig, aber vielleicht schon da?",
      "consequence": "So zahlt Noah für etwas, das er nicht braucht, oder ihm fehlt etwas Wichtiges.",
      "hint": "Pflicht ist nur eine. Zwei sind überflüssig.",
-     "explain": "Pflicht ist nur die Krankenversicherung. Haftpflicht und Berufsunfähigkeit sind wichtig, aber erst nachsehen und vergleichen.",
+     "explain": "Von diesen ist nur die Krankenversicherung Pflicht. Haftpflicht und Berufsunfähigkeit sind wichtig, aber erst nachsehen und vergleichen.",
      "short": "Was braucht Noah?",
      "sheet": "Pflicht: Krankenversicherung. Erst prüfen: Privathaftpflicht, Berufsunfähigkeit. Kannst du lassen: Handyversicherung, Reisegepäck.",
      "sources": [
@@ -1743,7 +1743,7 @@
     "type": "tf",
     "text": "Deine Krankenkasse sucht immer der Betrieb aus.",
     "answer": false,
-    "fix": "Die Aussage stimmt nicht: Du wählst selbst. Sagst du nichts, meldet er dich bei deiner letzten Kasse an.",
+    "fix": "Die Aussage stimmt nicht: Du wählst selbst. Sagst du nichts, meldet er dich bei deiner letzten Kasse an oder wählt eine.",
     "sources": [
      "sgb5_175"
     ]
@@ -2076,7 +2076,7 @@
      "y2": "vi",
      "y3": "vi"
     },
-    "fix": "Klasse VI gibt es beim zweiten Job und ohne Steuer-ID.",
+    "fix": "Klasse VI gibt es beim zweiten normalen Job und ohne Steuer-ID.",
     "sources": [
      "klassenNrw",
      "elstamNrw"
@@ -2341,7 +2341,7 @@
   {
    "v": "1.3",
    "date": "2026-12-23",
-   "text": "Nach einer weiteren Überprüfung genauer: Minijob neben der Ausbildung ab 18, Steuerklasse VI, wenn man die Angaben selbst nicht abgibt."
+   "text": "Nach einer weiteren Überprüfung genauer: Minijob ab 18, Steuerklasse VI, Pflichtversicherungen und Wahl der Krankenkasse."
   }
  ],
  "sources": {

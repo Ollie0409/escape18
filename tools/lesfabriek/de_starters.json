@@ -92,7 +92,7 @@
     {
      "text": "Vergisst du, eine Krankenkasse zu wählen, meldet dich der Betrieb bei deiner letzten Kasse an.",
      "stimmt": true,
-     "why": "Für deine Wahl hast du 2 Wochen ab Beginn. Die Kasse suchst du selbst aus.",
+     "why": "Hattest du noch nie eine gesetzliche Kasse, wählt der Betrieb. Selbst wählen kannst du bis 2 Wochen nach Beginn.",
      "talk": "Worauf sollte man beim Vergleich von Krankenkassen achten?",
      "lesson": "de-erstes-gehalt",
      "source": "sgb5_175",

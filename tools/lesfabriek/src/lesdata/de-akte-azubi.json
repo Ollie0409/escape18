@@ -319,7 +319,7 @@
      ],
      [
       "r2",
-      "In der Probezeit können beide Seiten jederzeit kündigen, ohne Frist."
+      "In der Probezeit können beide Seiten jederzeit kündigen, ohne Frist. Unter 18 brauchst du dafür deine Eltern."
      ],
      [
       "r3",
@@ -598,7 +598,7 @@
      ],
      [
       "r4",
-      "Im Laden gekauft? Dann gibt es kein gesetzliches Widerrufsrecht. Umtausch ist freiwillig."
+      "Im Laden gekauft? Dann gibt es meist kein Widerrufsrecht. Umtausch ohne Mangel ist freiwillig. Ist die Ware kaputt, hast du andere Rechte."
      ],
      [
       "r5",
@@ -981,7 +981,7 @@
      ],
      [
       "r3",
-      "Der Anbieter muss prüfen, ob du das Geld wahrscheinlich zurückzahlen kannst. Dafür fragt er nach Einkommen und Ausgaben."
+      "Dann muss der Anbieter prüfen, ob du das Geld wahrscheinlich zurückzahlen kannst. Dafür fragt er nach Einkommen und Ausgaben."
      ],
      [
       "r4",
@@ -1708,7 +1708,7 @@
     "type": "tf",
     "text": "Im Laden gekauft? Auch da darfst du immer 14 Tage lang widerrufen.",
     "answer": false,
-    "fix": "Die Aussage stimmt nicht: Im Laden ist Umtausch freiwillig.",
+    "fix": "Die Aussage stimmt nicht: Im Laden ist Umtausch ohne Mangel freiwillig.",
     "sources": [
      "vzWiderruf"
     ]
@@ -1770,7 +1770,7 @@
     "type": "tf",
     "text": "Bei „später bezahlen“ darf niemand nach deinen Ausgaben fragen.",
     "answer": false,
-    "fix": "Die Aussage stimmt nicht: Der Anbieter muss Einkommen und Ausgaben abfragen.",
+    "fix": "Die Aussage stimmt nicht: Oft muss der Anbieter sogar nach Einkommen und Ausgaben fragen.",
     "sources": [
      "vzKleinkredit"
     ]
@@ -1886,7 +1886,7 @@
      "tel",
      "tuer"
     ],
-    "fix": "Online, am Telefon und an der Haustür. Im Laden ist Umtausch freiwillig.",
+    "fix": "Online, am Telefon und an der Haustür. Im Laden ist Umtausch ohne Mangel freiwillig.",
     "sources": [
      "vzWiderruf",
      "bgb312g"
@@ -2366,7 +2366,7 @@
   {
    "v": "2.3",
    "date": "2026-12-23",
-   "text": "Hinweise für Lehrkräfte ergänzt: Kündigungsschutz in der Schwangerschaft und eigene Regeln in der Pflege."
+   "text": "Nach einer weiteren Überprüfung genauer: Kündigung unter 18, Umtausch und Mangel, Prüfung bei „später bezahlen“; Hinweise für Lehrkräfte zu Schwangerschaft und Pflege."
   }
  ],
  "sources": {
