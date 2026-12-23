@@ -468,7 +468,7 @@ test('public texts follow v1.2: les/route-18.html from the lesson data; the priv
   expect(tpl(TPL12)).toContain('een lijstje korte codes. Bij sorteren is dat per regel het gekozen vak, bij fouten aantikken de aangetikte regels. Er staat nooit getypte tekst in.');
   expect(tpl(TPL12)).toContain('a short list of codes');
   const R = Object.fromEntries(src.rooms.map(x => [x.id, x])), txt = JSON.stringify(src.rooms);
-  expect(R['z2-beginnen'].remember).toMatch(/Zet zelf twee dingen stop: je studiefinanciering \(Mijn DUO\) en je reisproduct/); // v1.3: no bsa any more
+  expect(R['z2-beginnen'].remember).toMatch(/Zet je studiefinanciering \(Mijn DUO\) en je reisproduct \(ophaalautomaat\) zelf stop/); // v1.3: no bsa any more
   expect(txt).not.toContain('basisbeurs een gift');
   expect(txt).toContain('beurs van dat jaar een gift');
   expect(txt).toContain('Studiejaar hbo en universiteit');
