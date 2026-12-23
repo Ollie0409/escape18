@@ -7,3 +7,4 @@ Alleen buiten schooltijd: een deploy verbreekt open verbindingen.
 | Nr | Datum | Waarom |
 |---|---|---|
 | 0 | 23 december 2026 | Workflow klaargezet, nog zonder geheimen |
+| 1 | 23 december 2026 | Eerste poging: staan de geheimen er al? |
