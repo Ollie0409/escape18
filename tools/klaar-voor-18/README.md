@@ -50,8 +50,8 @@ Het blok Doe het nu staat vóór de eindbaas: loopt een les uit, dan vervalt een
 ```
 node tools/klaar-voor-18/test/inhoud.mjs                          # bronnen, plan, codes, rekenwerk, taal, privacy
 JSDOM=<jsdom/lib/api.js> node tools/klaar-voor-18/test/tijdmodel.mjs   # 45 minuten met vier tweetallen, zonder browser
-flock /tmp/zwaar.lock node tools/klaar-voor-18/test/beelden.mjs <map> 1280x720      # elk scherm van de laptop
-flock /tmp/zwaar.lock node tools/klaar-voor-18/test/bordbeelden.mjs <map> 1920x1080 # elke fase van het bord
+node tools/klaar-voor-18/test/beelden.mjs <map> 1280x720      # elk scherm van de laptop
+node tools/klaar-voor-18/test/bordbeelden.mjs <map> 1920x1080 # elke fase van het bord
 ```
 
 De tests starten hun eigen server en houden elk verzoek naar buiten tegen.

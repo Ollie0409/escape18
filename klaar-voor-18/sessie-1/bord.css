@@ -36,3 +36,4 @@ body.bord.dubbel{background:radial-gradient(120% 120% at 50% 35%,#8a4110 0%,#422
 .opts em{font:600 .82em/1.2 var(--mono);font-style:normal}.opts .kg-stress i{background:#10262f26}.opts .kg-stress i.aan{background:var(--teal2)}.opts .kg-stress i.s2,.opts .kg-stress i.s3{background:var(--sun)}.opts .kg-stress i.s4,.opts .kg-stress i.s5{background:var(--red)}
 .blij{width:9em}.t h1.gr{font-size:3em;color:var(--sun)}
 .t h1.kick{font:600 .72em/1.2 var(--mono);font-stretch:100%}
+.t.vol{font-size:.91em;gap:.5em}
