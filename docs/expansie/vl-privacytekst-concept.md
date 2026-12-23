@@ -16,13 +16,14 @@ De les gebruikt de opslag van de browser op het toestel zelf (localStorage en se
 
 | Wat | Waar | Hoe lang |
 |---|---|---|
-| Waar een duo in de les is (zaak, puzzel, sterren), zodat het na een hapering verder kan | sessionStorage en localStorage van het toestel | Tot het tabblad sluit, of tot een nieuwe les op hetzelfde toestel |
+| Waar een duo in de les is (zaak, puzzel, sterren), zodat het na een hapering verder kan | sessionStorage en localStorage | Tot het duo klaar is of een nieuwe les start. Na 60 minuten gebruikt de les het niet meer en wist ze het bij de volgende keer openen |
 | Leerkrachtenscherm: de klascode, de timer en of de les gestart is | localStorage | 3 uur na de laatste wijziging; Nieuwe klascode wist het |
 | Eindbaas: de stand van een lopende ronde | sessionStorage | Hoogstens 60 minuten |
 | Eindbaas: het hoogste getal (record), zonder naam of code | localStorage | Tot iemand de sitegegevens van de browser wist |
 | Eindscherm: de vinkjes, de gekozen stap en datum van "Jouw plan" en wat iemand daar typt | sessionStorage van dit tabblad | Hoogstens een uur, of tot het tabblad sluit |
 | Of het geluid van de les aan staat | localStorage | Tot iemand de sitegegevens wist |
-| Leeshulp: de gekozen lettergrootte | localStorage | Tot iemand de sitegegevens wist |
+| Een willekeurige code die de volgorde van de antwoorden bepaalt | sessionStorage van dit tabblad | Tot het tabblad sluit |
+| Leeshulp: de gekozen lettergrootte | sessionStorage van dit tabblad | Tot het tabblad sluit |
 
 Er zijn geen cookies. De les laadt geen lettertypes, scripts of afbeeldingen van andere sites. Wissen kan via de instellingen van de browser (sitegegevens wissen).
 

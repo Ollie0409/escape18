@@ -6,6 +6,18 @@ Omkeerbare keuzes van de controlekamer, hier gevolgd: eerst Vlaanderen, dan NRW;
 
 **Lees eerst:** `vl-instapplan-1blad.md` (wat er nu kan en wat Olivier beslist) en `vl-leerkrachtenpakket.pdf` (3 bladen voor een eerste Vlaamse leerkracht).
 
+## Versies en tijd (bijgewerkt 23 december 2026)
+
+Klaar voor 18 v1.5 (timer 24 minuten), Verzekerd voor Vlaanderen v1.2 (25), Je studentenjob v1.2 (22), telkens in een les van 45 minuten. Volgens het tijdmodel opent na de inkortingen ongeveer 90 procent van de duo's de kast bij stil lezen en ongeveer de helft bij hardop lezen: dat is een model, geen meting.
+
+| Nieuw bestand | Inhoud |
+|---|---|
+| `tijdmodel.md` | Tijdmodel en inkortingen |
+| `routes-en-aanbod.md` | Routes naar Vlaanderen en NRW, bestaand aanbod |
+| `fondsen-expansie.md` | Fondsen |
+| `site-uploaden.md` | De twee sites online zetten (pakket uit `tools/expansie-site/`, branch `claude/expansie-site`) |
+| `poort1/berichten.md` | Berichten voor een eerste Vlaamse lezer, niet verstuurd |
+
 ## Wat af is
 
 ### Vlaanderen (branch `claude/demo-vlaanderen`, concept-PR #130)
@@ -26,14 +38,16 @@ Het Vlaamse sjabloon komt nu uit Route 18 v1.3. Die versie staat nog niet op mai
 
 **Minimumdoelen, eerlijk:** in de tweede graad staat onder sleutelcompetentie 11 geen enkele eindterm. De lessen horen bij de derde graad (11.01 deels, 11.03, 11.04).
 
-### NRW (branch `claude/demo-deutschland`, concept-PR #132)
+### NRW (branch `claude/expansie-de`; stand uit `docs/expansie/de-overzicht.md` daar)
 
-| Wat | Waar | Stand |
-|---|---|---|
-| Impressum (Entwurf) | `docs/expansie/de-impressum-konzept.md`, `de-auf-eigenen-beinen/impressum.html` (op de Duitse branch) | Concept met plaatshouders; § 5 DDG gecontroleerd |
-| Datenschutzerklärung (Entwurf) | `docs/expansie/de-datenschutz-konzept.md`, `de-auf-eigenen-beinen/datenschutz.html` | Concept met plaatshouders; de privacylink van de les wijst er nu naar |
-| Lehrkräfteblatt als pdf | `de-auf-eigenen-beinen/lehrkraefteblatt.pdf`, `tools/lesfabriek/de_lehrkraefteblatt.py` | Klaar (5 bladzijden) |
-| Feitencontrole Ausbildungsvertrag, Lohnabrechnung, Schufa, Handyvertrag | `docs/expansie/de-faktencheck.md` | Klaar. Alles klopt; één bron droeg haar feit niet (VZ NRW gratis), bron Köln toegevoegd |
+| Wat | Stand op 23 december 2026 |
+|---|---|
+| Les 1 "Akte Azubi" v2.2, code 9046 (`de-akte-azubi/`) | Herbouwd op de motor van Route 18 v1.3 |
+| Les 2 "Dein erstes Gehalt" v1.2, code 2651 (`de-erstes-gehalt/`) | Nieuw |
+| Les 3 "Deine erste Steuererklärung", code 7048 | Geparkeerd tot een fiscalist meelas; niet op de site |
+| Lehrkräfteblatt per les, statuspagina, feitencontrole, taalkeuzes, vragen en instapplan, Impressum en Datenschutz (Entwurf) | Klaar als concept, met plaatshouders |
+
+De Duitse teksten zeggen "Einheit" in plaats van "Lektion". Nog nodig vóór een Duitse school: Duitse leraar, moedertaalcorrectie, jurist (Steuerberater voor les 2), Impressum, eigen domein, licentiekeuze, merkcheck en een proef in een klas. Niets gepubliceerd; PR #132 blijft concept.
 
 ### Klaargezet, niet verstuurd
 

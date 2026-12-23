@@ -62,7 +62,8 @@ class Bouw:
         w['datum_verwerkersovereenkomst'] = self.datum(self.id['datum_verwerkersovereenkomst'])
         w['checked'] = self.datum(min(L['checked'] for _, L, _ in self.lessen))
         w['valid'] = self.datum(min(L['validUntil'] for _, L, _ in self.lessen))
-        w['minuten'] = str(self.lessen[0][1]['minutes'])
+        m = sorted({L['minutes'] for _, L, _ in self.lessen})
+        w['minuten'] = str(m[0]) if len(m) == 1 else f'{m[0]} {"bis" if self.c["lang"] == "de" else "tot"} {m[-1]}'
         telwoord = {'nl-BE': ['', 'één', 'twee', 'drie', 'vier', 'vijf'], 'de': ['', 'eine', 'zwei', 'drei', 'vier', 'fünf']}[self.c['lang']]
         w['aantal'] = telwoord[len(self.lessen)]
         w['domein'] = self.c['domein']
@@ -167,7 +168,7 @@ class Bouw:
         naam = f' <span class="sr">: {e(spec["titel"])}</span>'
         return (f'<article class="les">{fig}<div><h3>{e(spec["titel"])}</h3><p>{e(spec["doen"])}</p><ol class="zaken">{zaken}</ol>'
                 f'<dl class="rij"><div><dt>{l["eindterm"]}</dt><dd>{e(spec["eindterm"])}</dd></div>'
-                f'<div><dt>{l["duur"]}</dt><dd>45 {"Minuten" if self.c["lang"] == "de" else "minuten"}</dd></div>'
+                f'<div><dt>{l["duur"]}</dt><dd>45 {f"Minuten, davon {L['minutes']} Minuten Escape" if self.c["lang"] == "de" else f"minuten, met {L['minutes']} minuten escape"}</dd></div>'
                 f'<div><dt>{l["wie"]}</dt><dd>{e(spec["wie"])}</dd></div><div><dt>{l["nagekeken"]}</dt><dd>{nag}</dd></div></dl>'
                 f'<p class="btns"><a class="btn hoofd" href="{slug}/">{l["open"]}{naam}</a> <a class="btn" href="{slug}/#docent">{l["scherm"]}{naam}</a> {knop}</p></div></article>')
 
