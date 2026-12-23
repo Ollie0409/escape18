@@ -1,0 +1,35 @@
+{
+  "uitleg": "Plekken waar een ander getal met opzet zo staat. Elke uitzondering heeft een reden. Een echte fout hoort hier niet: die los je op.",
+  "uitzonderingen": [
+    {
+      "feit": "minimumloon-*",
+      "bestand": "tools/lesfabriek/src/lesdata/*eerste-bijbaan.json",
+      "tekst": "",
+      "reden": "Het verhaal speelt in oktober en november 2026: toen golden deze bedragen. De docentnotitie en het blad ernaast noemen de bedragen van 2027."
+    },
+    {
+      "feit": "minimumloon-*",
+      "bestand": "tools/klopt-mijn-loon-werkblad.html",
+      "tekst": "",
+      "reden": "Werkblad: leerlingen vullen het bedrag van 2027 zelf in. De oefenstrook is van december 2026."
+    },
+    {
+      "feit": "minimumloon-18",
+      "bestand": "jaarwissel-2027/index.html",
+      "tekst": "6,82",
+      "reden": "Dit is het aparte bbl-bedrag van 2026. Dat bedrag bestaat vanaf 2027 niet meer."
+    },
+    {
+      "feit": "eigen-risico",
+      "bestand": "tools/lesfabriek/src/lesdata/verzekerd*.json",
+      "tekst": "€ 50 per schade",
+      "reden": "Verzonnen eigen risico van een laptopverzekering, geen zorgverzekering."
+    },
+    {
+      "feit": "algemene-heffingskorting",
+      "bestand": "tools/lesfabriek/src/lesdata/*belasting-terug.json",
+      "tekst": "",
+      "reden": "De les gaat over de aangifte van 2026. Dan telt de korting van 2026."
+    }
+  ]
+}
