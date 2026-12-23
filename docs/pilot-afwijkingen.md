@@ -443,20 +443,20 @@ Na de onafhankelijke beoordeling van de tweede ronde (69,5 van 100, NO-GO). Gaat
 - **Feiten (feitencheck van 23 december 2026).** De eindbaas zegt niet meer dat aanmelden voor een open dag vaak niet hoeft (bron: Studiekeuze123, gelezen op 23 december 2026). De docenttekst bij zaak 2 noemt de ov-schuld als bedrag van 2026 en zegt dat te laat stopzetten pas vanaf de volgende maand werkt.
 - **Tijdmodel op de echte pagina** (`tests/e2e/rookproef/tijdmodel.mjs`; een model, geen meting): zie de tabel hieronder.
 - **Gevolg voor de meting.** Tweetallen die ver achterliggen, halen minder op voor de eindcheck en maken minder puzzels dan tweetallen op schema; `answer`-events per tweetal verschillen dus met het tempo. Per versie alleen beschrijven.
-- **Nog niet bijgewerkt:** spelleiderskaart, docentenblad, printpakket, pilotpakket, checklist, strookje, `les/route-18.html`, leerdoelenkaart, `lessons.json` en de terugblik noemen nog de oude les. Voor een klas moet dat eerst af zijn.
+- **Docentmateriaal.** Spelleiderskaart, docentenblad, printpakket, pilotpakket, checklist, strookje, leerdoelenkaart, `les/route-18.html` en `lessons.json` zijn op 23 december 2026 opnieuw gemaakt voor deze versie. De bestanden van versie 1.2 staan bij het reserveadres in `route-18-v12/`. De vijf vragen van de terugblik zijn niet veranderd.
 
 **Tijdmodel.** Vier verzonnen tweetallen spelen de echte pagina met een stilgezette klok, elk twee keer. Per scherm telt het script de woorden, de keuzes en de tikken. Sterk en gemiddeld op een Chromebook (240 en 180 woorden per minuut), traag en heel traag op een telefoon van 360 pixels (125 en 100 woorden per minuut, 40 tot 50 procent fout bij de eerste keer). Het tempo x 0,6 is gekozen op de uitkomst van de onafhankelijke beoordeling (sterk tweetal na ongeveer 10 minuten bij de kast in decembertempo). Tijden vanaf het eind van de startcheck.
 
 | tempo | tweetal | sloten | kast open | eindcheck begint | vragen in de eindbaas | stap 1 klaar |
 |---|---|---|---|---|---|---|
-| December (x 0,6) | sterk | 4 en 4 | 10:31 en 11:33 | 12:43 en 13:46 | 16 en 16 | 16:16 en 17:20 |
-| December (x 0,6) | gemiddeld | 4 en 4 | 16:13 en 15:48 | 16:45 en 18:54 | 16 en 16 | 21:38 en 23:48 |
-| December (x 0,6) | traag | 4 en 4 | 16:33 en 17:26 | 17:20 en 18:13 | 10 en 6 | 23:43 en 23:43 |
-| December (x 0,6) | heel traag | 4 en 4 | 18:33 en 19:03 | 19:12 en 19:39 | 3 en 4 | 24:24 en 24:13 |
-| stress (x 1) | sterk | 4 en 4 | 16:44 en 16:23 | 17:22 en 16:58 | 14 en 16 | 22:53 en 22:39 |
-| stress (x 1) | gemiddeld | 4 en 4 | 17:28 en 16:54 | 18:17 en 17:44 | 8 en 7 | 23:54 en 23:57 |
-| stress (x 1) | traag | 4 en 4 | 19:38 en 19:43 | 20:26 en 20:31 | 3 en 2 | 25:59 en 26:11 |
-| stress (x 1) | heel traag | 2 en 3 | Tijd! en Tijd! | 20:09 en 20:08 | 1 en 1 | 26:51 en 26:59 |
+| December (x 0,6) | sterk | 4 en 4 | 10:17 en 11:20 | 12:30 en 13:33 | 16 en 16 | 16:04 en 17:04 |
+| December (x 0,6) | gemiddeld | 4 en 4 | 15:54 en 15:29 | 19:00 en 18:35 | 16 en 16 | 23:51 en 23:28 |
+| December (x 0,6) | traag | 4 en 4 | 19:05 en 16:56 | 19:34 en 17:44 | 4 en 8 | 23:13 en 23:37 |
+| December (x 0,6) | heel traag | 4 en 4 | 17:59 en 18:34 | 18:58 en 19:13 | 5 en 3 | 24:34 en 24:22 |
+| stress (x 1) | sterk | 4 en 4 | 16:22 en 16:56 | 16:59 en 17:33 | 16 en 14 | 22:42 en 23:04 |
+| stress (x 1) | gemiddeld | 4 en 4 | 17:02 en 18:34 | 17:51 en 19:07 | 7 en 3 | 24:02 en 23:39 |
+| stress (x 1) | traag | 4 en 4 | 19:08 en 19:10 | 19:56 en 19:59 | 3 en 2 | 25:30 en 25:37 |
+| stress (x 1) | heel traag | 2 en 3 | Tijd! en Tijd! | 20:06 en 20:07 | 1 en 1 | 26:48 en 26:57 |
 
 Elk tweetal begint op tijd aan de eindcheck en speelt een eindbaas. In decembertempo opent ook het traagste tweetal de kast. In het stresstempo opent het traagste tweetal hem niet, en is het langzame tweetal rond lesminuut 32 klaar met stap 1: de docent begint dan al met de Papierberg.
 
