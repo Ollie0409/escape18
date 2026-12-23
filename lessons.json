@@ -112,20 +112,20 @@
         "Verzekeren en zorg"
       ],
       "duur_minuten": 45,
-      "escape_minuten": 22,
+      "escape_minuten": 24,
       "korte_versie_30_min": false,
       "werkvorm": "Escape room in tweetallen, start- en eindcheck van 4 vragen, nabespreking door de docent",
       "leerdoelen": [
-        "Zeggen welke verzekeringen de wet verplicht (basisverzekering zorg; WA voor een motorvoertuig op je naam) en dat je de rest zelf kiest.",
+        "Zeggen welke verzekeringen de wet verplicht (basisverzekering zorg; WA voor een motorvoertuig op je naam) en dat je de rest zelf kiest. Weten dat je op je 18e een eigen zorgverzekering regelt.",
         "In voorwaarden opzoeken wie verzekerd is en wat niet verzekerd is, en zo zeggen of schade gedekt is, ook op kamers.",
-        "Uitrekenen wat de verzekeraar betaalt boven het verplicht eigen risico van 2027, een vrijwillig eigen risico afwegen tegen premiekorting, en een verwacht schadebedrag berekenen.",
+        "Uitrekenen wat de verzekeraar betaalt boven het verplicht eigen risico van 2027. Een vrijwillig eigen risico afwegen tegen premiekorting oefenen de bonuspuzzel van zaak 4 en stelling 4 van de nabespreking. Een verwacht schadebedrag berekenen staat alleen in Snel klaar? op het eindscherm.",
         "Weten hoe je schade meldt: op tijd, met bewijs en eerlijk."
       ],
       "curriculum_anchor_short": "Economie G1 Risico en verzekeren (havo G1.1, G1.4, G2.2, G2.3; vwo G4)",
       "curriculum": [
         {
           "kader": "Economie havo 2027",
-          "onderdeel": "G1 Risico en verzekeren: G1.1, G1.4, G2.2, G2.3 (kamer 3 en 1)",
+          "onderdeel": "G1 Risico en verzekeren: G1.1, G1.4, G2.2, G2.3 (zaak 4 en 1)",
           "status": "gecontroleerd"
         },
         {
@@ -135,7 +135,7 @@
         },
         {
           "kader": "Mentoruur",
-          "onderdeel": "Kamers 1, 2 en 4: wat je regelt als je 18 wordt (geen examenstof)",
+          "onderdeel": "Zaken 1, 2 en 3: wat je regelt als je 18 wordt (geen examenstof)",
           "status": "gecontroleerd"
         }
       ],
@@ -145,7 +145,7 @@
       "nibud_status": "voorstel",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-12-01",
+      "last_checked": "2026-12-19",
       "valid_until": "2027-12-31",
       "source_of_metadata": "content_new/verzekerd.md (Doelgroep en moment, Leerdoelen); lessons/verzekerd.js teacher.audience"
     },
