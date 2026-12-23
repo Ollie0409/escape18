@@ -1,4 +1,4 @@
-# Onafhankelijke feitencontrole, Duitse demo "Auf eigenen Beinen"
+# Onafhankelijke feitencontrole, Duitse demo "Akte Azubi"
 
 Datum: zaterdag 19 december 2026. Gedaan door een agent die de les van 11 december niet schreef. Focus zoals gevraagd: Ausbildungsvertrag, Lohnabrechnung, Schufa en Handyvertrag, met primaire bronnen (gesetze-im-internet.de, verbraucherzentrale.de, federale ministeries). gesetze-im-internet.de was via curl niet bereikbaar (time-out) en is gelezen via de opgeslagen kopie van de fetch-dienst (datum van de kopie staat erbij). bundesregierung.de was bereikbaar, maar had geen pagina die een feit van de les draagt; de federale bronnen zijn daarom BMAS, BMG en het Bundesgesetzblatt via gesetze-im-internet.de.
 
@@ -47,4 +47,4 @@ Uitkomst: alle gecontroleerde feiten kloppen. Eén bron droeg haar feit niet: de
 ## Wat is aangepast in de les
 
 - Bron `vzNrwKoeln` toegevoegd en gebruikt bij de vraag over kostenlose Hilfe; `checked` op 2026-12-19 gezet bij elke bron hierboven met "Klopt". Geen tekst voor leerlingen veranderd; de slotcode blijft 4201.
-- Privacy-link van de les wijst nu naar het concept `de-auf-eigenen-beinen/datenschutz.html` (met Impressum `impressum.html`), allebei "Entwurf" en `noindex`.
+- Privacy-link van de les wijst nu naar het concept `de-akte-azubi/datenschutz.html` (met Impressum `impressum.html`), allebei "Entwurf" en `noindex`.

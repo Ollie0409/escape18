@@ -234,16 +234,16 @@
   "data_sha1": "98fa6f8e4af92027e6add42bc0a0b72ca38ec85d",
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
  },
- "de-auf-eigenen-beinen": {
+ "de-akte-azubi": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-auf-eigenen-beinen-v2.0-20261223-ccd3c10",
-  "data_sha1": "f0a0085bd2d9d719b1fd814c506a425dc9e4ede3",
-  "engine_sha1": "3e6a239afa9c369107484ba260a75ffbae2c4f8b"
+  "build": "de-akte-azubi-v2.1-20261223-b03f3e0",
+  "data_sha1": "2a6bb2f021e2f39e55615be061122ae49813d594",
+  "engine_sha1": "c0308920bfd282811b750afa040e9313623bcb42"
  },
  "de-erstes-gehalt": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-erstes-gehalt-v1.0-20261223-1d82761",
-  "data_sha1": "d122d622868031092780169cda44aee44c989a15",
-  "engine_sha1": "3e6a239afa9c369107484ba260a75ffbae2c4f8b"
+  "build": "de-erstes-gehalt-v1.1-20261223-6d59022",
+  "data_sha1": "206603bb6458902c1f31ddae8e85097ddf6fbe53",
+  "engine_sha1": "c0308920bfd282811b750afa040e9313623bcb42"
  }
 }

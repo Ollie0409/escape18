@@ -14,7 +14,7 @@ esc = lambda x: html.escape(str(x), quote=False)
 WBL = ('Wirtschafts- und Betriebslehre', 'Heft 41566, Fachbereich Gesundheit/Erziehung und Soziales')
 PGL = ('Politik/Gesellschaftslehre', 'Heft 41524, Fachbereich Technik/Naturwissenschaften')
 PLAN = {  # (subject, Anforderungssituation and goal number, what it is about in our words, cases)
- 'de-auf-eigenen-beinen': [(WBL, 'AS 4, Ziel 3', 'Rechte und Pflichten in der Ausbildung', '1'), (WBL, 'AS 2, Ziel 7', 'Verträge, zum Beispiel der Kaufvertrag', '2'),
+ 'de-akte-azubi': [(WBL, 'AS 4, Ziel 3', 'Rechte und Pflichten in der Ausbildung', '1'), (WBL, 'AS 2, Ziel 7', 'Verträge, zum Beispiel der Kaufvertrag', '2'),
                            (WBL, 'AS 6, Ziel 6', 'Verschuldung von Verbraucherinnen und Verbrauchern', '3, 4'), (PGL, 'AS 1, Ziel 1', 'Rechte und Pflichten in Ausbildung und Beruf', '1')],
  'de-erstes-gehalt': [(WBL, 'AS 4, Ziel 8', 'die eigene Lohn- und Gehaltsabrechnung verstehen', '1, 2'), (WBL, 'AS 4, Ziel 9 und 10', 'soziales Sicherungssystem, gesetzliche Sozialversicherung', '1, 3'),
                       (WBL, 'AS 4, Ziel 11', 'gesetzliche und private Vorsorge', '4'), (PGL, 'AS 3, Ziel 5 und 6', 'Sozialversicherung und private Vorsorge', '1, 3, 4')],
@@ -26,7 +26,7 @@ h1{font-size:18pt;line-height:1.05;margin:0}h2{font-size:9.8pt;margin:6px 0 2px;
 .warn{background:#fff3cd;border:1.5px solid #f2b43c;border-radius:5px;padding:3px 7px;margin:5px 0 2px}.cols{display:flex;gap:12px}.cols>div{flex:1}
 table{border-collapse:collapse;width:100%}th,td{border:1px solid #b9c6c8;padding:2px 5px;text-align:left;vertical-align:top}th{background:#e6efee}.m{white-space:nowrap;font-weight:700}
 .foot{margin-top:5px;border-top:1px solid #b9c6c8;padding-top:3px;font-size:7.3pt;color:#41555c}"""
-SHORT = {'Start im Plenum': 'Geschichte erzählen. Noch keine Zahl und keine Frist nennen.', 'Einloggen und Rollen': 'Link oder QR-Code. Zu zweit: links liest vor, rechts klickt. Wechsel je Fall.',
+SHORT = {'Start im Plenum': 'Geschichte erzählen. Noch keine Zahl und keine Frist nennen.', 'Seite öffnen und Rollen': 'Link oder QR-Code. Zu zweit: Wer links sitzt, liest vor; wer rechts sitzt, klickt. Wechsel je Fall.',
          'Startcheck': 'Vier Fragen und eine Kontrollfrage. Keine Hinweise geben.', 'Vier Fälle': 'Timer 24 Minuten. Herumgehen, bei Bedarf auf die Regel zeigen, nicht auf die Antwort. Schnelle Teams: Bonusrätsel, Endgegner.',
          'Stopp': 'Bei 00:00 stoppen die Bildschirme von selbst. Code nicht vorlesen.', 'Endcheck': 'Ähnliche Fragen wie am Anfang. Danach vergleicht jedes Team.',
          'Besprechung': 'Vier Aussagen: 1 Finger „stimmt“, 2 Finger „stimmt nicht“. Eine Person begründet.', 'Mein nächster Schritt': 'Eigene Frist ausrechnen, einen Schritt mit Datum wählen, auf den Zettel schreiben.',
@@ -56,7 +56,7 @@ def sheet(L, build):
 <h2>Ablauf</h2><table><tr><th>Minute</th><th>Was</th><th>Wie</th></tr>{plan}</table>
 <h2>Besprechung: {esc(m.group(1))}</h2><ol>{aus}</ol>
 <h2>Achtsam sein</h2><ul>{''.join('<li>' + esc(c) + '</li>' for c in T['care'][:3])}</ul>
-<p class="foot">Lizenz: CC BY-NC-SA 4.0. Kein Rechts-, Steuer- oder Finanzrat. Kontakt: [Projekt-E-Mail], [Name Stiftung], [Anschrift] (noch offen). Stand der Prüfung: Seite stand.html. Lektions-Build {esc(build)}.</p></body></html>"""
+<p class="foot">Lizenz: CC BY-NC-SA 4.0. Kein Rechts-, Steuer- oder Finanzrat. Kontakt: [Projekt-E-Mail], [Name Stiftung], [Anschrift] (noch offen). Stand der Prüfung: Seite stand.html. Build {esc(build)}.</p></body></html>"""
 
 
 def main(slugs):

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-7P5VRONVylRa8Eqp4BO4IBjpbGGQqNNWPHsHLiJKVmk=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-zL6nX20qyWvLQCUlZylrVLxeMKKrmknwpS7BoKLRyIM=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -832,7 +832,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .v12-prog{display:flex;gap:5px;margin:2px 0 0;max-width:280px}.v12-prog i{flex:1;height:8px;border-radius:9px;background:var(--line)}.v12-prog i.done{background:var(--sun)}.v12-prog i.new{transform-origin:left;animation:v12fill .55s .1s ease-out both}
 @keyframes v12fill{from{transform:scaleX(0)}}
 .v12-enter{animation:v12in .28s ease-out both}@keyframes v12in{from{transform:translateY(12px)}}
-.v12-note.stamp{animation:v12stamp .45s cubic-bezier(.2,1.5,.4,1) both}@keyframes v12stamp{from{transform:scale(1.3) rotate(-7deg)}}
+.v12-note.stamp{animation:v12stamp .45s cubic-bezier(.2,1.5,.4,1) both}@keyframes v12stamp{from{transform:scale(1.02) rotate(-3deg)}}
 .esc-star-got{position:relative}.v12-burst{position:absolute;left:22px;top:50%;width:0;height:0;pointer-events:none}.v12-burst i{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--sun);animation:v12dot .6s .05s ease-out both}
 .v12-burst i:nth-child(1){--d:translate(-26px,-22px)}.v12-burst i:nth-child(2){--d:translate(4px,-32px);background:var(--teal)}.v12-burst i:nth-child(3){--d:translate(30px,-18px)}.v12-burst i:nth-child(4){--d:translate(-30px,14px);background:var(--teal)}.v12-burst i:nth-child(5){--d:translate(2px,30px)}.v12-burst i:nth-child(6){--d:translate(28px,20px);background:var(--teal)}
 @keyframes v12dot{from{transform:none;opacity:1}to{transform:var(--d) scale(.4);opacity:0}}
@@ -2076,8 +2076,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     bxHudL: 'Endgegner: Zeit, Punkte und Serie', bxQueue: (i, n) => `Person ${i} von ${n}`, bxPts: 'Punkte', bxCombo: (s, m) => `${s} in Folge · ×${m}`, bxTimeSr: 'Restzeit:', bxWait: 'Die Uhr wartet', bxPause: 'Pause', bxResume: 'Weiter', bxPaused: 'Pause. Die Uhr steht.',
     bxPausedNote: 'Die Frage ist weg, bis ihr weitermacht.', bxTfK: 'Stimmt das?', bxTapK: 'Antippen', bxSortK: 'Sortieren', bxMailK: 'Fake-Mail', bxTrue: 'Stimmt', bxFalse: 'Stimmt nicht', bxTapN: n => `Tippt ${n} an.`, bxOk: 'Fertig',
     bxNeedTap: 'Tippt zuerst etwas an.', bxNeedSort: 'Wählt zuerst für jede Zeile ein Fach.', bxPrev: 'Letzte Frage:', bxMailTime: 'Uhr für die Mail', bxFound: (a, n) => `Gefunden: ${a} von ${n}.`, bxMailDone: 'Fertig mit der Mail',
-    bxSign: 'Zeichen für Fake', bxNoSign: 'Kein Zeichen für Fake', bxFrom: 'Von:', bxSubj: 'Betreff:', bxDate: 'Datum:', bxReviewAll: (n, s) => `Alle ${n} gefunden!` + (s ? ` Ihr bekommt ${s} Sekunden dazu.` : ''), bxReviewSome: (a, n) => `Ihr habt ${a} von ${n} Zeichen gefunden.`,
-    bxReviewLead: 'Die Uhr steht. Lest die Zeichen und tippt dann auf Weiter mit der Schlange.', bxMissed: 'Das habt ihr übersehen', bxSignsH: 'Daran erkennt ihr den Fake', bxTodoH: 'Was tun?', bxNext: 'Weiter mit der Schlange',
+    bxSign: 'Warnzeichen', bxNoSign: 'Kein Warnzeichen', bxFrom: 'Von:', bxSubj: 'Betreff:', bxDate: 'Datum:', bxReviewAll: (n, s) => `Alle ${n} gefunden!` + (s ? ` Ihr bekommt ${s} Sekunden dazu.` : ''), bxReviewSome: (a, n) => `Ihr habt ${a} von ${n} Warnzeichen gefunden.`,
+    bxReviewLead: 'Die Uhr steht. Lest die Warnzeichen und tippt dann auf Weiter mit der Schlange.', bxMissed: 'Das habt ihr übersehen', bxSignsH: 'Daran erkennt ihr den Fake', bxTodoH: 'Was tun?', bxNext: 'Weiter mit der Schlange',
     bxEndH: k => k === 'beaten' ? 'Endgegner besiegt!' : k === 'queue' ? 'Die Schlange ist leer.' : k === 'class' ? 'Zeit für die Besprechung.' : k === 'stop' ? 'Gestoppt.' : 'Die Zeit ist um!',
     bxEndLead: (k, a, n, m) => k === 'beaten' ? `Ihr habt ${a} von ${n} Leuten in der Schlange geholfen. Das reicht für den Sieg!` : k === 'queue' ? `Ihr habt ${a} von ${n} Leuten geholfen. Gewonnen habt ihr ab ${m}: Lest jede Frage genau.` : `Ihr habt ${a} von ${n} Leuten in der Schlange geholfen.`,
     bxBonus: s => `Zeitbonus: ${s} Sekunden übrig, also ${s} Punkte dazu.`, bxRankSr: 'Rang:', bxNextRank: (p, x, acc) => p > 0 ? `Noch ${p} Punkte bis ${x}.` + (acc ? '' : ' Und mehr als die Hälfte richtig.') : `Für ${x}: mehr als die Hälfte richtig.`, bxTopRank: 'Das ist der höchste Rang!',
@@ -2085,7 +2085,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     bxAgainNote: 'Schlagt euren Rekord. Die Fragen kommen in einer anderen Reihenfolge.', bxWinH: 'Endgegner', bxWinLine: (p, k, rec) => `${p} Punkte · ${k} · Rekord auf diesem Gerät: ${rec}.`,
     bxOpenLine: s => `Eure Zeit für den Endgegner steht fest: ${s} Sekunden. Zuerst kommt der Endcheck. Lasst euch Zeit, das kostet nichts.`, bxOpenSkip: 'Die Zeit ist fast um: Den Endgegner lasst ihr aus. Macht den Endcheck in Ruhe.', bxHud: s => `Endgegner ${s} s`, bxHudSr: s => `Startzeit für den Endgegner: ${s} Sekunden.`, bxBanner: (s, a, b, c) => `Endgegner! Die Stunde ist fast um: Ihr habt ${s} Sekunden. Richtig: ${a} Sekunden dazu. Falsch: ${b} weg, bei Stimmt oder Stimmt nicht ${c}.`, bxStop: 'Stoppen',
     bxSayOk: (s, n, m) => `Richtig. ${s ? s + ' Sekunden dazu.' : 'Die Uhr steht auf eurer Startzeit.'} ${n} in Folge, Punkte mal ${m}.`, bxSayNo: (s, x) => `Falsch. ${s} Sekunden weg. ${x}`, bxSay30: 'Noch 30 Sekunden.', bxSay10: 'Noch 10 Sekunden.',
-    bxSayFound: (x, a, n) => `Gefunden: ${x} Jetzt ${a} von ${n}.`, bxSayNot: (x, s) => `Kein Zeichen für Fake. ${s} Sekunden weg. ${x}`,
+    bxSayFound: (x, a, n) => `Gefunden: ${x} Jetzt ${a} von ${n}.`, bxSayNot: (x, s) => `Kein Warnzeichen. ${s} Sekunden weg. ${x}`,
     bxPlay: (a, b, p, g, f, w) => `Endgegner: Startzeit ${a} s, gespielt ${b} s, ${p} Punkte, richtig ${g}, falsch ${f}${w ? ', besiegt' : ''}.`,
     bxSwipeK: 'Wischen: Stimmt das?', bxSwipeHint: 'Stimmt es? Wischt die Karte nach rechts. Stimmt es nicht? Wischt nach links. Oder tippt auf einen Knopf.', bxSwipeKeys: 'Die Pfeiltasten auf der Tastatur gehen auch.',
     bxRuleForms: 'Unterwegs kommen auch eine Fake-Mail, ein Zeitstrahl und ein Schieberegler. Bei jeder Frage steht, was ihr tut.',
@@ -2376,7 +2376,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     v13TabsL: 'Dokumente', v13RulesFold: 'Braucht ihr die Regeln? Versucht es erst ohne. Hier tippen, um sie zu sehen.',
     v13SndL: 'Ton', v13SndOn: 'an', v13SndOff: 'aus', v13SndBoard: 'Ton an der Tafel', v13SndTipOn: 'Tippen, um den Ton einzuschalten', v13SndTipOff: 'Tippen, um den Ton auszuschalten',
     v13TimeH: 'Stopp! Die Uhr steht auf 00:00.', v13TimeLead: (k, n) => `Ihr habt ${k} von ${n} Fällen gelöst.`, v13TimeNext: 'Jetzt kommt der Endcheck: ähnliche Fragen wie am Anfang. Lasst euch Zeit.',
-    v13MailL: 'Die Mail', v13Found: (a, n) => `Gefunden: ${a} von ${n} Zeichen.`, v13Sign: 'Zeichen für Fake.', v13NoSign: 'Kein Zeichen für Fake.', v13Missed: 'Übersehen.',
+    v13MailL: 'Die Mail', v13Found: (a, n) => `Gefunden: ${a} von ${n} Warnzeichen.`, v13Sign: 'Warnzeichen.', v13NoSign: 'Kein Warnzeichen.', v13Missed: 'Übersehen.',
     v13ScamDone: 'Fertig mit der Mail', v13Todo: 'Was tun?',
     v13StepsL: 'Schlussbildschirm', v13Step: (i, n) => `Schritt ${i} von ${n}`, v13StepNames: ['Euer Ergebnis', 'Besprechung', 'Dein Plan'], v13Next: x => `Weiter: ${x}`, v13Prev: 'Zurück',
     v13TickH: 'Könnt ihr es jetzt? Hakt ab, was ihr könnt.', v13Practiced: n => `geübt in Fall ${n}`, v13Part: n => `zum Teil geübt, in Fall ${n}`, v13NotPracticed: 'nicht geschafft: Achtet bei der Besprechung darauf',
@@ -2718,7 +2718,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // ----- shared pieces -----
   const brand = () => `<a class="brand" href="./"><span class="mark" aria-hidden="true">18</span><span><b>Escape 18</b><small>${esc(L.title)}</small></span></a>`;
   const langSwitch = () => LESSON_LANGS.length < 2 ? '' : `<div class="langs" role="group" aria-label="${t('langLabel')}"><span class="lab" aria-hidden="true">${t('langLabel')}</span>${LESSON_LANGS.map(x => `<button data-act="lang" data-v="${x}" lang="${x}" aria-pressed="${x === lang}">${esc(I.TABLE[x].langName)}</button>`).join('')}</div>`;
-  const privacyHref = () => '../de-auf-eigenen-beinen/datenschutz.html'; // concept page (Entwurf)
+  const privacyHref = () => '../de-akte-azubi/datenschutz.html'; // concept page (Entwurf)
   // Pupil header (MoneyWays test, 11 Nov 2026): calm progress only, "Kamer 2 van 4" and the digits found. No running clock, no hint penalty in seconds and
   // no bar under the header (the room bar under the clock read as a countdown on the screen where pairs read the documents). Time-keeping is the
   // teacher's (board timer). Hints are still counted and logged as before (r.hints, r.pen, `sec` in the logs is real time without penalties).

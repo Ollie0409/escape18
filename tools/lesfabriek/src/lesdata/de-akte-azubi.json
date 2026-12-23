@@ -1,6 +1,6 @@
 {
- "slug": "de-auf-eigenen-beinen",
- "title": "Auf eigenen Beinen",
+ "slug": "de-akte-azubi",
+ "title": "Akte Azubi",
  "lead": "Übernehmt für einen Nachmittag die Azubi-Sprechstunde. Vier Leute brauchen Hilfe: beim Ausbildungsvertrag, bei einem Paket, bei Raten und bei der Schufa.",
  "fictional": "Erfunden sind die Personen, Firmen, Verträge, Chats, Mails und Preise. Die Regeln sind echt. Bei jeder Erklärung steht die Quelle.",
  "minutes": 24,
@@ -25,7 +25,7 @@
  "recallLagSec": 30,
  "startLine": "Die ersten vier Fragen zeigen, was ihr jetzt schon wisst. Am Ende kommen ähnliche Fragen. Dann seht ihr, was ihr gelernt habt.",
  "prologue": {
-  "kicker": "Auf eigenen Beinen",
+  "kicker": "Akte Azubi",
   "title": "Die Azubi-Sprechstunde",
   "story": [
    "Mittwoch, 14. April 2027. Frau Aydin ist Beratungslehrerin am Berufskolleg. Heute ist sie auf einer Fortbildung.",
@@ -64,30 +64,30 @@
      ],
      [
       "d",
-      "Höchstens 12 Monate"
+      "Höchstens 5 Monate"
      ]
     ],
     "correct": "b"
    },
    {
     "id": "A2",
-    "prompt": "Ein Handy kostet 480 €. Mit Raten zahlst du 12 mal 45 €. Wie hoch ist der Aufpreis?",
+    "prompt": "Ein Shop wirbt mit „nur 45 € im Monat“. Was rechnest du aus, um den Aufpreis zu finden?",
     "options": [
      [
       "a",
-      "Der Aufpreis ist 45 €"
+      "Alle Raten zusammen, geteilt durch 12"
      ],
      [
       "b",
-      "Der Aufpreis ist 540 €"
+      "Die Monatsrate geteilt durch 30 Tage"
      ],
      [
       "c",
-      "Der Aufpreis ist 60 €"
+      "Alle Raten zusammen, minus den Sofortpreis"
      ],
      [
       "d",
-      "Der Aufpreis ist 0 €"
+      "Nichts, die Monatsrate reicht als Vergleich"
      ]
     ],
     "correct": "c"
@@ -189,46 +189,46 @@
    },
    {
     "id": "B2",
-    "prompt": "Ein Sofa kostet 300 €. Mit Raten zahlst du 10 mal 34 €. Wie hoch ist der Aufpreis?",
+    "prompt": "Ein Shop wirbt mit „nur 34 € im Monat“. Was rechnest du aus, um den Aufpreis zu finden?",
     "options": [
      [
       "a",
-      "Der Aufpreis ist 34 €"
+      "Alle Raten addiert, geteilt durch 10"
      ],
      [
       "b",
-      "Der Aufpreis ist 40 €"
+      "Alle Raten addiert, minus den Sofortpreis"
      ],
      [
       "c",
-      "Der Aufpreis ist 340 €"
+      "Die Monatsrate geteilt durch 30 Tage"
      ],
      [
       "d",
-      "Der Aufpreis ist 0 €"
+      "Nichts, die Rate allein reicht als Vergleich"
      ]
     ],
     "correct": "b"
    },
    {
     "id": "B3",
-    "prompt": "Was verlangt die Schufa für eine Datenkopie nach Art. 15 DSGVO?",
+    "prompt": "Was kostet eine Datenkopie nach Art. 15 DSGVO bei der Schufa?",
     "options": [
      [
       "a",
-      "Sie verlangt 10 € im Jahr"
+      "10 € im Jahr"
      ],
      [
       "b",
-      "Sie verlangt einen guten Grund"
+      "25 € je Kopie"
      ],
      [
       "c",
-      "Sie verlangt gar nichts dafür"
+      "Nichts, auch ohne Grund"
      ],
      [
       "d",
-      "Sie verlangt 25 € je Kopie"
+      "Nichts, aber nur mit Grund"
      ]
     ],
     "correct": "c"
@@ -292,7 +292,7 @@
     "aylin": {
      "type": "chat",
      "name": "Aylin",
-     "sub": "fängt im August als Mechatronikerin an",
+     "sub": "beginnt im August die Ausbildung zur Mechatronikerin",
      "messages": [
       [
        "c1",
@@ -327,11 +327,11 @@
      ],
      [
       "r4",
-      "Start im Jahr 2027: mindestens 764 € brutto im Monat im 1. Jahr. Hat der Betrieb einen Tarifvertrag, zählt der Tarifvertrag."
+      "Ausbildungsbeginn 2027: im 1. Jahr mindestens 764 € brutto im Monat. Gilt im Betrieb ein Tarifvertrag, zählt der Tarifvertrag."
      ],
      [
       "r5",
-      "Ab 18 Jahren: mindestens 24 Werktage Urlaub im Jahr."
+      "Ab 18 Jahren: mindestens 24 Werktage Urlaub im Jahr. Werktage sind Montag bis Samstag, ohne Feiertage."
      ]
     ]
    },
@@ -386,7 +386,7 @@
       ]
      },
      "retry": "Vergleicht jede Zeile mit den Regeln. Was ist zu lang, was ist zu wenig?",
-     "consequence": "Mit diesem Fehler im Vertrag verliert Aylin Geld oder Rechte.",
+     "consequence": "Bleibt dieser Fehler stehen, muss Aylin später um ihr Geld oder ihre Rechte streiten.",
      "hint": "Ein Fehler betrifft die Zeit, einer das Geld, einer das Kündigen.",
      "explain": "6 Monate Probezeit sind zu lang und 720 € sind zu wenig. In der Probezeit darf Aylin ohne Frist kündigen.",
      "short": "Fehler im Ausbildungsvertrag",
@@ -489,12 +489,12 @@
    "clue": "Wie viele Monate sind bei der Probezeit das Maximum? Schreibt die Ziffer auf.",
    "remember": "Vor der Unterschrift prüfen: Probezeit, Vergütung, Urlaub. Etwas stimmt nicht? Erst klären, dann unterschreiben. Kündigen geht nur auf Papier, mit Unterschrift.",
    "teacherNote": "Fragen Sie nicht, wer schon einen Vertrag hat oder wie viel jemand verdient. Lassen Sie eine Person erklären, warum es vor der Unterschrift leichter ist, etwas zu ändern.",
-   "teacherDetail": "BBiG § 20: Probezeit mindestens 1, höchstens 4 Monate. BBiG § 22: In der Probezeit jederzeit ohne Frist kündbar; danach nur aus wichtigem Grund oder durch die Auszubildenden mit 4 Wochen Frist, wenn sie die Ausbildung aufgeben oder einen anderen Beruf lernen wollen. Die Kündigung muss schriftlich sein, die elektronische Form ist ausgeschlossen. BBiG § 25: Eine Vereinbarung, die zum Nachteil der Auszubildenden vom Gesetz abweicht, ist nichtig; die Fehler in Aylins Vertrag gelten also auch nach der Unterschrift nicht. BBiG § 17 und Bekanntmachung 2027 (BGBl. 2026 I Nr. 287): bei Beginn 2027 im Monat 764 € (1. Jahr), 902 € (2. Jahr), 1.031 € (3. Jahr), 1.070 € (4. Jahr). Ein bindender Tarifvertrag geht vor, auch wenn er darunter liegt; ohne Tarifbindung darf die Vergütung in der Regel nicht mehr als 20 % unter dem Tarif der Branche liegen. Im Fall gibt es ausdrücklich keinen Tarifvertrag. BUrlG § 3: mindestens 24 Werktage; für Jugendliche unter 18 gilt das Jugendarbeitsschutzgesetz (hier nicht Thema). Die IHK Düsseldorf berät nach eigenen Angaben vertraulich; im Handwerk ist die Handwerkskammer zuständig.",
+   "teacherDetail": "BBiG § 20: Probezeit mindestens 1, höchstens 4 Monate. BBiG § 22: In der Probezeit jederzeit ohne Frist kündbar; danach nur aus wichtigem Grund oder durch die Auszubildenden mit 4 Wochen Frist, wenn sie die Ausbildung aufgeben oder einen anderen Beruf lernen wollen. Die Kündigung muss schriftlich sein, die elektronische Form ist ausgeschlossen. BBiG § 25: Eine Vereinbarung, die zum Nachteil der Auszubildenden vom Gesetz abweicht, ist nichtig; die Fehler in Aylins Vertrag gelten also auch nach der Unterschrift nicht. Aylin behält ihre Rechte, muss sie dann aber einfordern. BBiG § 17 und Bekanntmachung 2027 (BGBl. 2026 I Nr. 287): bei Beginn 2027 im Monat 764 € (1. Jahr), 902 € (2. Jahr), 1.031 € (3. Jahr), 1.070 € (4. Jahr). Ein bindender Tarifvertrag geht vor, auch wenn er darunter liegt; ohne Tarifbindung darf die Vergütung in der Regel nicht mehr als 20 % unter dem Tarif der Branche liegen. Im Fall gibt es ausdrücklich keinen Tarifvertrag. BUrlG § 3: mindestens 24 Werktage; für Jugendliche unter 18 gilt das Jugendarbeitsschutzgesetz (hier nicht Thema). Die IHK Düsseldorf berät nach eigenen Angaben vertraulich; im Handwerk ist die Handwerkskammer zuständig.",
    "discuss": [
     "Warum ist eine Probezeit für beide Seiten sinnvoll?"
    ],
    "v13": {
-    "stakes": "Ein Fehler im Vertrag kann Aylin jeden Monat Geld kosten.",
+    "stakes": "Ein Fehler im Vertrag kann Aylin später Ärger und Geld kosten.",
     "example": [
      "Ben (18) soll 20 Werktage Urlaub bekommen.",
      "Regel 5: ab 18 mindestens 24 Werktage.",
@@ -512,7 +512,7 @@
     "versand": {
      "type": "letter",
      "kind": "E-Mail",
-     "from": "Schuhwerk Online (erfunden)",
+     "from": "Sohlenfunke Online (erfunden)",
      "place": "Donnerstag, 1. April 2027",
      "lines": [
       [
@@ -549,7 +549,7 @@
       [
        "j2",
        "them",
-       "Geht da heute noch was? Oder bin ich zu spät?",
+       "Geht da heute noch was? Oder bin ich zu spät dran?",
        "14:19"
       ]
      ],
@@ -558,7 +558,7 @@
     "mobil": {
      "type": "contract",
      "title": "Mobilfunkvertrag (Auszug)",
-     "parties": "Funkwerk Mobil (erfunden) und Emre",
+     "parties": "Quasselfunk Mobil (erfunden) und Emre",
      "articles": [
       [
        "m1",
@@ -619,7 +619,7 @@
      "options": [
       [
        "a",
-       "Bis morgen geht es. Widerruf heute, dann schick sie zurück."
+       "Bis morgen geht es. Widerrufe heute, dann zurückschicken."
       ],
       [
        "b",
@@ -742,7 +742,8 @@
      "sheet": "Ja: Karte 1 (Abo online), 3 (Vertrag am Telefon), 5 (App). Nein: Karte 2 (Laden), 4 (Konzertkarte).",
      "sources": [
       "vzWiderruf",
-      "bgb312g"
+      "bgb312g",
+      "bgb312"
      ],
      "level": 2
     },
@@ -777,10 +778,10 @@
    "digit": "9",
    "icon": "paket",
    "note": "Widerruf geht bei Karte 1, 3 und 5. 1 + 3 + 5 = 9.",
-   "clue": "Zählt die Nummern der Karten zusammen, bei denen ein Widerruf geht. Schreibt die Ziffer auf.",
+   "clue": "Zählt die Nummern der Karten zusammen, bei denen ein Widerruf möglich ist. Schreibt die Ziffer auf.",
    "remember": "Online gekauft? Trag den letzten Tag für den Widerruf sofort in den Kalender ein. Im Laden: vorher fragen, ob Umtausch geht.",
    "teacherNote": "Fragen Sie nicht, wer selbst online bestellt. Rechnen Sie die Frist einmal an der Tafel vor: 1. April zählt nicht, 2. April ist Tag 1, 15. April ist Tag 14.",
-   "teacherDetail": "Widerruf: 14 Tage (§ 355 Abs. 2 BGB), Beginn mit Erhalt der Ware (§ 356 BGB), der Tag des Erhalts zählt nicht mit (§ 187 Abs. 1 BGB). Endet die Frist an einem Samstag, Sonntag oder Feiertag, endet sie am nächsten Werktag (Verbraucherzentrale, Stand 13. August 2026). Bei Dienstleistungen wie einem Abo zählt die Frist ab Vertragsschluss. Seit dem 19. Juni 2026 müssen Online-Anbieter eine Widerrufsfunktion anbieten, zum Beispiel „Vertrag widerrufen“ (Verbraucherzentrale NRW, 27. Juni 2026). Der Widerruf geht auch formlos, etwa per E-Mail; nur zurückschicken reicht nicht. Ausnahmen: unter anderem Maßanfertigung, schnell verderbliche Ware, geöffnete Hygieneartikel, Tickets und Veranstaltungen mit festem Termin. Rücksendekosten trägt meist die Kundin oder der Kunde, wenn der Shop vorher darüber informiert hat. Handyvertrag: Die erste Laufzeit darf höchstens 24 Monate sein, danach ist er mit einem Monat Frist kündbar (§ 56 TKG).",
+   "teacherDetail": "Widerruf: 14 Tage (§ 355 Abs. 2 BGB), Beginn mit Erhalt der Ware (§ 356 BGB), der Tag des Erhalts zählt nicht mit (§ 187 Abs. 1 BGB). Endet die Frist an einem Samstag, Sonntag oder Feiertag, endet sie am nächsten Werktag (Verbraucherzentrale, Stand 13. August 2026). Bei Dienstleistungen wie einem Abo zählt die Frist ab Vertragsschluss. Seit dem 19. Juni 2026 müssen Online-Anbieter eine Widerrufsfunktion anbieten, zum Beispiel „Vertrag widerrufen“ (Verbraucherzentrale NRW, 27. Juni 2026). Der Widerruf geht auch formlos, etwa per E-Mail; nur zurückschicken reicht nicht. Ausnahmen: unter anderem Maßanfertigung, schnell verderbliche Ware, geöffnete Hygieneartikel, Veranstaltungstickets mit festem Termin (§ 312g Abs. 2 BGB) und die Beförderung von Personen (§ 312 Abs. 2 Nr. 14 BGB). Rücksendekosten trägt meist die Kundin oder der Kunde, wenn der Shop vorher darüber informiert hat. Handyvertrag: Die erste Laufzeit darf höchstens 24 Monate sein, danach ist er mit einem Monat Frist kündbar (§ 56 TKG).",
    "discuss": [
     "Warum gilt der Widerruf online, aber nicht im Laden?"
    ],
@@ -821,7 +822,7 @@
     "scam": {
      "title": "Vorsicht: eine Mail zum Paket",
      "lead": "Jonas leitet eine Mail weiter: „Muss ich das jetzt bezahlen?“",
-     "task": "Tippt die 3 Zeichen an, an denen ihr den Fake erkennt.",
+     "task": "Tippt die 3 Stellen an, an denen ihr den Fake erkennt.",
      "stamp": "Übung: Das ist eine Fake-Mail. Paketblitz gibt es nicht.",
      "parts": [
       [
@@ -849,7 +850,7 @@
        "zoll",
        "Zahle zuerst 2,99 € Zoll auf unserer Internetseite.",
        true,
-       "Zoll zahlst du normalerweise beim Zusteller, nicht vorab im Netz.",
+       "Zoll zahlst du normalerweise bei der Lieferung, nicht über einen Link in einer Nachricht.",
        ""
       ],
       [
@@ -916,7 +917,7 @@
     "emre": {
      "type": "chat",
      "name": "Emre",
-     "sub": "vor der Kasse",
+     "sub": "an der Kasse im Online-Shop",
      "messages": [
       [
        "e1",
@@ -944,7 +945,7 @@
      "rows": [
       [
        "p1",
-       "Frei nach Miete, Essen und Fahrkarte",
+       "Übrig nach Miete, Essen und Fahrkarte",
        "130 €"
       ],
       [
@@ -1054,7 +1055,7 @@
       ]
      },
      "retry": "Warum fragt der Anbieter? Wem hilft es, wenn die Zahl falsch ist?",
-     "consequence": "Mit falschen Zahlen nimmt Emre Raten auf, die er nicht zahlen kann.",
+     "consequence": "Mit falschen Zahlen bekommt Emre Raten, die er nicht zahlen kann.",
      "hint": "Regel 3 sagt, was der Anbieter prüfen muss.",
      "after": [
       [
@@ -1069,7 +1070,7 @@
       ]
      ],
      "afterLabel": "Chat mit Emre",
-     "explain": "Die Prüfung ist Pflicht für den Anbieter. Sie soll verhindern, dass Emre mehr abzahlt, als er kann.",
+     "explain": "Die Prüfung ist Pflicht für den Anbieter. Sie soll verhindern, dass Emre mehr Raten hat, als er zahlen kann.",
      "short": "Antwort an Emre",
      "sources": [
       "bregKredit",
@@ -1111,7 +1112,7 @@
    "note": "60 € Aufpreis. Die erste Ziffer ist 6.",
    "clue": "Nehmt euer Ergebnis aus Rätsel 1. Schreibt die erste Ziffer auf.",
    "remember": "Vor jedem Klick auf „später bezahlen“: Gesamtpreis ausrechnen und alle offenen Raten aufschreiben. Gib bei der Prüfung echte Zahlen an.",
-   "teacherNote": "Fragen Sie nicht, wer Raten oder Schulden hat. Die Lektion sagt nicht, dass Raten immer schlecht sind. Sie zeigt, wie man nachrechnet.",
+   "teacherNote": "Fragen Sie nicht, wer Raten oder Schulden hat. Die Einheit sagt nicht, dass Raten immer schlecht sind. Sie zeigt, wie man nachrechnet.",
    "teacherDetail": "Seit dem 20. November 2026 gilt das Gesetz zur Umsetzung der EU-Verbraucherkreditrichtlinie (EU) 2023/2225. Nach Angaben der Bundesregierung fallen jetzt auch Kleinkredite bis 200 €, zins- und gebührenfreie Kredite, Kredite mit einer Laufzeit bis zu drei Monaten und Modelle wie „Buy now, pay later“ unter die Regeln. Ausgenommen sind Debitkarten mit Zahlungsaufschub; der klassische Rechnungskauf bleibt laut Verbraucherzentrale Niedersachsen in vielen Fällen ausgenommen. Bei der Prüfung muss der Anbieter mindestens Einkommen und Ausgaben abfragen; ein Score allein reicht nicht. Beruht die Entscheidung auf einer automatischen Prüfung, kann man eine Überprüfung durch einen Menschen verlangen. Preise, Raten und Namen im Fall sind erfunden. Zahlen dazu: 39 % der beratenen 20- bis 24-Jährigen hatten 2025 Schulden bei Online- und Versandhändlern (Destatis, 3. Dezember 2026; nur Menschen in einer Schuldnerberatung).",
    "discuss": [
     "Wann ist ein Ratenkauf eine vernünftige Wahl, wann nicht?"
@@ -1156,7 +1157,7 @@
    "id": "f4-schufa",
    "title": "Die Schufa-Daten",
    "where": "Mittwoch, 14. April 2027, 14:50 Uhr",
-   "intro": "Lea (20) hat eine Datenkopie angefordert. Darin steht auch Unsinn.",
+   "intro": "Lea (20) hat eine Datenkopie angefordert. Darin stehen auch falsche Einträge.",
    "docs": {
     "leasliste": {
      "type": "table",
@@ -1175,7 +1176,7 @@
       [
        "q2",
        "Handyvertrag",
-       "Funkwerk Mobil, seit 2025"
+       "Quasselfunk Mobil, seit 2025"
       ],
       [
        "q3",
@@ -1238,7 +1239,7 @@
      ],
      [
       "r5",
-      "Gute Schuldnerberatung findet im Büro statt. Sie drängt dich nicht zu einer Unterschrift."
+      "Gute Schuldnerberatung macht keine Hausbesuche. Sie drängt dich nicht zu einer Unterschrift."
      ]
     ]
    },
@@ -1267,7 +1268,7 @@
       ],
       [
        "s3",
-       "Handyvertrag: Funkwerk Mobil, seit 2025"
+       "Handyvertrag: Quasselfunk Mobil, seit 2025"
       ],
       [
        "s4",
@@ -1275,7 +1276,7 @@
       ],
       [
        "s5",
-       "Offene Rechnung: Funkwerk Mobil, 84 €, nicht bezahlt"
+       "Offene Rechnung: Quasselfunk Mobil, 84 €, nicht bezahlt"
       ]
      ],
      "correct": [
@@ -1343,7 +1344,7 @@
       [
        "me",
        "Ihr",
-       "So lange muss die Schufa den Eintrag sperren. Frag danach eine neue Datenkopie an und schau nach."
+       "So lange muss die Schufa den Eintrag sperren. Fordere danach eine neue Datenkopie an und schau nach."
       ]
      ],
      "afterLabel": "Chat mit Lea",
@@ -1459,10 +1460,10 @@
    "v13": {
     "stakes": "Mit einem falschen Eintrag kann Lea bei Wohnung, Handy oder Raten ein Nein bekommen.",
     "example": [
-     "In Toms Datenkopie steht ein Konto bei der Nordbank.",
+     "In Toms Datenkopie steht ein Konto bei der Möwenbank.",
      "Tom hatte dort nie ein Konto.",
      "Regel 3: Schufa und Firma anschreiben.",
-     "Also: Tom schreibt der Schufa und der Nordbank."
+     "Also: Tom schreibt der Schufa und der Möwenbank."
     ]
    }
   }
@@ -1527,7 +1528,7 @@
   "ranks": [
    [
     0,
-    "Praktikum"
+    "Schnuppertag"
    ],
    [
     60,
@@ -1569,7 +1570,7 @@
   "mail": {
    "id": "b-mail",
    "intro": "Pling! Ben leitet eine Mail weiter: „Kommt von meiner Bank. Soll ich das machen?“",
-   "task": "Tippt die 5 Zeichen an, an denen ihr den Fake erkennt. Die Mail hat eine eigene Uhr. Die Uhr der Schlange wartet.",
+   "task": "Tippt die 5 Stellen an, an denen ihr den Fake erkennt. Die Mail hat eine eigene Uhr. Die Uhr der Schlange wartet.",
    "stamp": "Übung: Das ist eine Fake-Mail. Die Ruhrtal Bank gibt es nicht.",
    "n": 5,
    "parts": [
@@ -1578,7 +1579,7 @@
      "Von",
      "Ruhrtal Bank Kundenservice",
      false,
-     "Kein Zeichen: Einen Namen kann jeder eintippen.",
+     "Kein Warnzeichen: Einen Namen kann jeder eintippen.",
      []
     ],
     [
@@ -1586,7 +1587,7 @@
      "Datum",
      "Mittwoch, 14. April 2027, 07:52",
      false,
-     "Kein Zeichen: ein normales Datum.",
+     "Kein Warnzeichen: ein normales Datum.",
      []
     ],
     [
@@ -1604,7 +1605,7 @@
      "",
      "wir haben unsere App verbessert.",
      false,
-     "Kein Zeichen: Das kann auch in einer echten Mail stehen.",
+     "Kein Warnzeichen: Das kann auch in einer echten Mail stehen.",
      []
     ],
     [
@@ -1652,7 +1653,7 @@
      "",
      "Freundliche Grüße",
      false,
-     "Kein Zeichen: Einen Gruß kann jeder schreiben.",
+     "Kein Warnzeichen: Einen Gruß kann jeder schreiben.",
      []
     ]
    ],
@@ -1665,7 +1666,7 @@
    {
     "id": "b-frist",
     "type": "tf",
-    "text": "In der Probezeit könnt ihr ohne Frist kündigen.",
+    "text": "In der Probezeit kannst du ohne Frist kündigen.",
     "answer": true,
     "fix": "Die Aussage stimmt: ohne Frist, aber auf Papier und mit Unterschrift.",
     "sources": [
@@ -1695,7 +1696,7 @@
    {
     "id": "b-tarif",
     "type": "tf",
-    "text": "Hat der Betrieb einen Tarifvertrag, zählt der Lohn aus dem Tarifvertrag.",
+    "text": "Gilt im Betrieb ein Tarifvertrag, zählt die Vergütung aus dem Tarifvertrag.",
     "answer": true,
     "fix": "Die Aussage stimmt: Der Tarifvertrag geht vor.",
     "sources": [
@@ -1717,7 +1718,7 @@
     "type": "tf",
     "text": "Einen Vertrag am Telefon kannst du meist widerrufen.",
     "answer": true,
-    "fix": "Die Aussage stimmt: Am Telefon gilt es genauso wie online.",
+    "fix": "Die Aussage stimmt: Am Telefon gilt das Widerrufsrecht genauso wie online.",
     "sources": [
      "vzWiderruf",
      "bgb312g"
@@ -1789,7 +1790,7 @@
     "type": "tf",
     "text": "Während der Prüfung muss die Schufa den Eintrag sperren.",
     "answer": true,
-    "fix": "Die Aussage stimmt: So lange sehen ihn andere Firmen nicht.",
+    "fix": "Die Aussage stimmt: Die Schufa darf ihn so lange nicht weitergeben.",
     "sources": [
      "vzSchufa"
     ]
@@ -1827,7 +1828,7 @@
    {
     "id": "b-erlaubt",
     "type": "tap",
-    "prompt": "Vertrag ab 18, Start 2027, ohne Tarifvertrag: Was ist erlaubt?",
+    "prompt": "Azubi ab 18, Beginn 2027, kein Tarifvertrag: Was ist erlaubt?",
     "n": 2,
     "options": [
      [
@@ -1860,7 +1861,7 @@
    {
     "id": "b-wo",
     "type": "tap",
-    "prompt": "Wo gekauft, kannst du meist widerrufen?",
+    "prompt": "Bei welchem Kauf kannst du meist widerrufen?",
     "n": 3,
     "options": [
      [
@@ -2139,28 +2140,29 @@
     },
     "fix": "Am Telefon ja. Im Laden nein. Bahntickets sind ausgenommen.",
     "sources": [
-     "vzWiderruf"
+     "vzWiderruf",
+     "bgb312"
     ]
    }
   ]
  },
  "debrief": [
   "Stimmt oder stimmt nicht? Sprecht kurz darüber. In der Klasse stimmt ihr gleich mit den Fingern ab: 1 ist „stimmt“, 2 ist „stimmt nicht“.",
-  "Aussage 1. Ein Fehler im Ausbildungsvertrag ist egal, wenn du schon unterschrieben hast.",
+  "Aussage 1. Was im Vertrag steht, gilt immer, sobald du unterschrieben hast.",
   "Aussage 2. Alles, was du kaufst, kannst du 14 Tage lang zurückgeben.",
   "Aussage 3. Kleine Raten sind harmlos, weil jede einzelne klein ist.",
   "Aussage 4. Wer Schulden hat, muss für Hilfe bezahlen.",
   "Welche Regel von heute brauchst du als Erstes, und wofür?"
  ],
  "plan": {
-  "intro": "Wähle eine Sache. Setze einen Zeitpunkt.",
+  "intro": "Wähle eine Sache. Leg fest, bis wann.",
   "when": [
    "ich einen Vertrag unterschreiben soll",
    "ich etwas auf Raten kaufen will",
    "ich Rechnungen nicht mehr zahlen kann"
   ],
   "then": [
-   "lese ich zuerst Probezeit, Vergütung und Laufzeit",
+   "prüfe ich zuerst Probezeit, Vergütung und Laufzeit",
    "rechne ich zuerst den Gesamtpreis aus",
    "gehe ich zu einer Schuldnerberatung"
   ],
@@ -2200,7 +2202,7 @@
     "lines": 1
    },
    {
-    "label": "Dafür ist es gut:",
+    "label": "Das bringt es mir:",
     "lines": 1
    }
   ],
@@ -2339,7 +2341,7 @@
    ]
   }
  },
- "lessonVersion": "2.0",
+ "lessonVersion": "2.1",
  "changes": [
   {
    "v": "1.0",
@@ -2349,7 +2351,12 @@
   {
    "v": "2.0",
    "date": "2026-12-23",
-   "text": "Neue Fassung als Azubi-Sprechstunde: vier Fälle mit Beispiel, Rätseln in vier Formen, Rückfrage zum letzten Fall, Fake-Mail, Aktenschrank, Endgegner und Schlussbildschirm in drei Schritten. Neu im Inhalt: Regeln für später bezahlen seit dem 20. November 2026 und der Widerrufsbutton seit dem 19. Juni 2026. Die Lohnabrechnung ist jetzt eine eigene Lektion: Dein erstes Gehalt."
+   "text": "Neue Fassung als Azubi-Sprechstunde: vier Fälle mit Beispiel, Rätseln in vier Formen, Rückfrage zum letzten Fall, Fake-Mail, Aktenschrank, Endgegner und Schlussbildschirm in drei Schritten. Neu im Inhalt: Regeln für später bezahlen seit dem 20. November 2026 und der Widerrufsbutton seit dem 19. Juni 2026. Die Lohnabrechnung ist jetzt eine eigene Einheit: Dein erstes Gehalt."
+  },
+  {
+   "v": "2.1",
+   "date": "2026-12-23",
+   "text": "Neuer Titel: Akte Azubi. Nach einer Überprüfung: Sprache überarbeitet, Folgen von Vertragsfehlern genauer (§ 25 BBiG), Quelle für Bahn- und Flugtickets ergänzt, zwei Fragen im Start- und Endcheck ersetzt, drei erfundene Firmennamen geändert."
   }
  ],
  "sources": {
@@ -2372,8 +2379,8 @@
    "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
   },
   "bbig25": {
-   "name": "BBiG § 25, Unabdingbarkeit (Textfassung Juli 2024, Statistik NRW)",
-   "url": "https://statistik.nrw/sites/default/files/2024-12/2024-07-19%20BBiG.pdf",
+   "name": "BBiG § 25, Unabdingbarkeit",
+   "url": "https://www.gesetze-im-internet.de/bbig_2005/__25.html",
    "checked": "2026-12-23",
    "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
   },
@@ -2514,6 +2521,12 @@
    "url": "https://www.gesetze-im-internet.de/pauswg/__1.html",
    "checked": "2026-12-11",
    "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "bgb312": {
+   "name": "BGB § 312, Anwendungsbereich (Abs. 2 Nr. 14: Beförderung von Personen)",
+   "url": "https://www.gesetze-im-internet.de/bgb/__312.html",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
   }
  },
  "teacher": {
@@ -2522,7 +2535,7 @@
   "audience": [
    "Für Berufskollegs in NRW, Fachklassen des dualen Systems: Auszubildende von etwa 16 bis 22 Jahren. Passt zu Wirtschafts- und Betriebslehre. Vier Fälle: Ausbildungsvertrag, Online-Kauf, Ratenkauf, Schufa.",
    "Die Regeln kommen aus Gesetzen, von amtlichen Stellen und von der Verbraucherzentrale, zuletzt geprüft am 23. Dezember 2026. Personen, Firmen, Verträge, Chats, Mails und Preise sind erfunden.",
-   "Das ist eine Demofassung. Sie wurde noch in keiner Klasse getestet. Keine deutsche Lehrkraft und keine Anwältin und kein Anwalt hat sie geprüft. Den genauen Stand lesen Sie auf der Seite Stand der Prüfung (stand.html)."
+   "Das ist eine Demofassung. Sie wurde noch in keiner Klasse getestet. Bisher hat weder eine Lehrkraft aus Deutschland noch eine Juristin oder ein Jurist sie geprüft. Den genauen Stand lesen Sie auf der Seite Stand der Prüfung (stand.html)."
   ],
   "goal": "1. Die Lernenden prüfen einen Ausbildungsvertrag: Probezeit, Mindestvergütung, Urlaub und Kündigung in der Probezeit. 2. Sie bestimmen das Ende der Widerrufsfrist und unterscheiden Käufe mit und ohne Widerrufsrecht. 3. Sie berechnen den Aufpreis eines Ratenkaufs und erklären, warum der Anbieter Einkommen und Ausgaben prüft. 4. Sie finden falsche Einträge in einer Datenkopie, wissen, an wen sie schreiben, und kennen kostenlose Schuldnerberatung. Bezug: Bildungspläne Wirtschafts- und Betriebslehre für die Fachklassen des dualen Systems (RdErl. vom 31.07.2023), Anforderungssituationen 2 (Kaufvertrag), 4 (Rechte und Pflichten in der Ausbildung) und 6 (Verschuldung von Verbrauchern).",
   "plan": [
@@ -2530,13 +2543,13 @@
     "from": 0,
     "to": 2,
     "title": "Start im Plenum",
-    "text": "Geräte an, dann die Bildschirme kurz zu. Erzählen Sie die Geschichte: Frau Aydin ist weg, vier Azubis warten. Nennen Sie noch keine Zahl und keine Frist, die kommen nach dem Startcheck. Dauert die Anmeldung bei Minute 4 noch? Dann lassen Sie diesen Start weg."
+    "text": "Geräte an, dann die Bildschirme kurz zu. Erzählen Sie die Geschichte: Frau Aydin ist weg, vier Azubis warten. Nennen Sie noch keine Zahl und keine Frist, die kommen nach dem Startcheck. Sind bei Minute 4 noch nicht alle auf der Seite? Dann lassen Sie diesen Start weg."
    },
    {
     "from": 2,
     "to": 4,
-    "title": "Einloggen und Rollen",
-    "text": "Stellen Sie den Link vorher in den Lernkanal oder zeigen Sie den QR-Code. Sagen Sie: Personen und Firmen sind erfunden, die Regeln sind echt. Zu zweit an einem Bildschirm: links liest vor, rechts klickt. Bei jedem Fall wird gewechselt."
+    "title": "Seite öffnen und Rollen",
+    "text": "Stellen Sie den Link vorher in Ihre Lernplattform (zum Beispiel Logineo, Moodle oder Teams) oder zeigen Sie den QR-Code. Sagen Sie: Personen und Firmen sind erfunden, die Regeln sind echt. Zu zweit an einem Bildschirm: Wer links sitzt, liest vor. Wer rechts sitzt, klickt. Bei jedem Fall wird gewechselt."
    },
    {
     "from": 4,
@@ -2577,7 +2590,7 @@
     "from": 44,
     "to": 45,
     "title": "Reserve",
-    "text": "Für die Anmeldung oder ein Gespräch. In einer Doppelstunde: Bonusrätsel für alle und die Frage Früher fertig?"
+    "text": "Falls der Start oder ein Gespräch länger dauert. In einer Doppelstunde: Bonusrätsel für alle und die Frage Früher fertig?"
    }
   ],
   "materials": [
@@ -2590,9 +2603,9 @@
    24,
    30
   ],
-  "tip": "Nach einer falschen Antwort sieht das Team, wie viel richtig war, und liest zuerst 10 Sekunden. Nach zwei Fehlern zeigt die Lektion die Stelle und dann die Lösung mit Erklärung. Sie müssen also nicht bei jedem Team helfen. Sagen Sie: erst absprechen, dann tippen.",
+  "tip": "Nach einer falschen Antwort sieht das Team, wie viel richtig war, und liest zuerst 10 Sekunden. Nach zwei Fehlern zeigt die Einheit die Stelle und dann die Lösung mit Erklärung. Sie müssen also nicht bei jedem Team helfen. Sagen Sie: erst absprechen, dann tippen.",
   "care": [
-   "Geld ist ein sensibles Thema. Manche Lernende oder ihre Familien haben Schulden. Fragen Sie nicht nach eigenen Erfahrungen, nach dem eigenen Lohn oder nach Raten.",
+   "Geld ist ein sensibles Thema. Manche Lernende oder ihre Familien haben Schulden. Fragen Sie nicht nach eigenen Erfahrungen, nach der eigenen Vergütung oder nach Raten.",
    "Sagen Sie nicht, dass Ratenkauf dumm ist. Es geht um Nachrechnen und um Hilfe.",
    "Kommt jemand nach der Stunde mit einem echten Problem? Verweisen Sie auf Schulsozialarbeit oder Schuldnerberatung."
   ],
@@ -2614,16 +2627,16 @@
     "a": "Das ist kein Problem. Bei 00:00 geht es zum Endcheck. Die Tipps aus allen Fällen stehen auf dem Schlussbildschirm."
    },
    {
-    "q": "Geht die Lektion ohne Geräte?",
+    "q": "Geht die Einheit ohne Geräte?",
     "a": "Ja. Drucken Sie Fälle auf Papier und für sich die Lösungen. Auf Papier gibt es nach einer falschen Antwort keinen Tipp."
    },
    {
-    "q": "Wer hat die Lektion geprüft?",
+    "q": "Wer hat die Einheit geprüft?",
     "a": "Die Regeln wurden mit amtlichen Quellen und der Verbraucherzentrale verglichen. Eine Prüfung durch eine deutsche Lehrkraft und eine juristische Prüfung fehlen noch."
    },
    {
     "q": "Wer steckt dahinter?",
-    "a": "Escape 18 ist ein kostenloses Projekt aus den Niederlanden. Es gibt keine Werbung und keine Firma, die bezahlt."
+    "a": "Escape 18 ist ein kostenloses Projekt aus den Niederlanden. Es gibt keine Werbung und keine Sponsoren."
    }
   ],
   "closing": "Welche Sache prüfst du vor deiner nächsten Unterschrift?",
@@ -2673,7 +2686,7 @@
     [
      "2",
      "Fake-Mail (alle, ohne Stern)",
-     "Drei Zeichen: falsche Adresse, Zoll vorab im Netz, Link zum Bezahlen."
+     "Drei Warnzeichen: falsche Adresse, Zoll vorab im Netz, Link zum Bezahlen."
     ],
     [
      "2",

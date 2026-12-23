@@ -7,7 +7,7 @@ nor merges the Dutch template. Changes: a third language table `de` (de_strings/
 German dates, "36 €" with the sign behind the amount, a German read-aloud voice; an own "Frist" step on the end screen (a start date gives your own
 deadline) instead of the Dutch exam-year step; the teacher sheet link; the privacy link to the concept Datenschutzerklaerung; and no results logging:
 the endpoint is always empty, so a German page never sends anything.
-Used by: de-auf-eigenen-beinen, de-erstes-gehalt. Run it again after a change in de_strings/, then make.py build <page>."""
+Used by: de-akte-azubi, de-erstes-gehalt. Run it again after a change in de_strings/, then make.py build <page>."""
 import os, re, base64, hashlib, subprocess
 
 F = os.path.dirname(os.path.abspath(__file__))
@@ -41,7 +41,7 @@ CODE = [
     ("    const nt = lang !== 'nl' && !I.hasLang(RAW, lang) ?", "    const nt = lang !== DEF && !I.hasLang(RAW, lang) ?", 1),
     ("(lang === 'nl' ? '' : '&lang=' + lang)", "(lang === DEF ? '' : '&lang=' + lang)", 2),
     ("href=\"../${lang === 'nl' ? '' : '?lang=' + lang}\"", 'href="./"', 1),
-    ("  const privacyHref = () => '../privacy.html' + (lang === 'nl' ? '' : '?lang=' + lang);", "  const privacyHref = () => '../de-auf-eigenen-beinen/datenschutz.html'; // concept page (Entwurf)", 1),
+    ("  const privacyHref = () => '../privacy.html' + (lang === 'nl' ? '' : '?lang=' + lang);", "  const privacyHref = () => '../de-akte-azubi/datenschutz.html'; // concept page (Entwurf)", 1),
     # dates, numbers
     ("    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };",
      "    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],\n"
@@ -60,6 +60,8 @@ CODE = [
     ("(D.type === 'chat' ? 'Chat met ' + D.name :", "(D.type === 'chat' ? 'Chat mit ' + D.name :", 1),
     ("const ICON_NL = { wegwijzer: 'wegwijzer', oog: 'oog', pen: 'pen', pet: 'studentenpet' };", "const ICON_NL = { wegwijzer: 'Wegweiser', oog: 'Auge', pen: 'Stift', pet: 'Helm', paket: 'Paket', karte: 'Bankkarte', hand: 'Händedruck', schild: 'Schild', zettel: 'Abrechnung', stempel: 'Stempel' };", 1),
     ('<span class="sr">tekening: ', '<span class="sr">Zeichnung: ', 1),
+    # the note's stamp animation may not be wider than a phone screen, not even while it runs
+    ('from{transform:scale(1.3) rotate(-7deg)}', 'from{transform:scale(1.02) rotate(-3deg)}', 1),
     # a document with `late: true` belongs to a later puzzle: not on the case intro (it would give an answer away); on paper it stands at its own puzzle
     ("    const list = Array.isArray(keys) ? keys.filter(k => k !== 'rules') : Object.keys(R.docs || {}); // [] = no documents, left out = all",
      "    const list = Array.isArray(keys) ? keys.filter(k => k !== 'rules') : Object.keys(R.docs || {}).filter(k => !R.docs[k].late); // [] = no documents, left out = all but the late ones", 1),

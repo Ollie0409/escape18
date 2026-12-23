@@ -1,4 +1,4 @@
-# Datenschutzerklärung für die Lektion "Auf eigenen Beinen" (Entwurf)
+# Datenschutzerklärung für die Lektion "Akte Azubi" (Entwurf)
 
 Entwurf vom 19. Dezember 2026. Nicht freigegeben und nicht veröffentlicht. Alles in eckigen Klammern ist ein Platzhalter (Expansionsplan v2, Entscheidungen 3 und 6). Keine Rechtsberatung; vor der Veröffentlichung von einer Fachperson prüfen lassen.
 
@@ -41,6 +41,6 @@ Stand: [Datum der Freigabe]
 ## Anmerkungen für Olivier (Niederländisch, nicht veröffentlichen)
 
 - Bronnen (gelezen op 19 december 2026, gesetze-im-internet.de via de fetch-dienst): § 25 TDDDG (Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz): opslaan op het toestel mag alleen met toestemming (Abs. 1), behalve als het "unbedingt erforderlich" is voor een dienst die de gebruiker uitdrukkelijk wil (Abs. 2 Nr. 2). Of localStorage voor voortgang en leeshulp daaronder valt, laten bevestigen.
-- De lijst met opgeslagen gegevens komt uit de code van deze pagina (`tools/lesfabriek/src/engine/de-auf-eigenen-beinen.html.tpl`, sjabloon `nu-kopen-later-betalen`): geen eindbaas in deze les, dus geen record.
+- De lijst met opgeslagen gegevens komt uit de code van deze pagina (`tools/lesfabriek/src/engine/de-akte-azubi.html.tpl`, sjabloon `nu-kopen-later-betalen`): geen eindbaas in deze les, dus geen record.
 - Op het moment van schrijven staat de demo nog op GitHub Pages (VS), zonder verwerkersovereenkomst. Deze tekst klopt pas na de verhuizing naar een eigen domein bij een EU-hoster (plan 4.6, M4).
 - Toezichthouder: de stichting is Nederlands, dus de Autoriteit Persoonsgegevens is de leidende toezichthouder; een Duitse leerling of school kan ook bij de LDI NRW klagen (art. 77 AVG). Laten bevestigen.

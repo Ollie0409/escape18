@@ -1,4 +1,4 @@
-// The two hidden German demo lessons (23 Dec 2026): "Auf eigenen Beinen" (Ausbildungsvertrag, online purchase, instalments, Schufa) and "Dein erstes
+// The two hidden German demo lessons (23 Dec 2026): "Akte Azubi" (Ausbildungsvertrag, online purchase, instalments, Schufa) and "Dein erstes
 // Gehalt" (payslip, tax ID and class, health insurer, insurance sales) for Berufskollegs in North Rhine-Westphalia. Both run on the German copy of the
 // Route 18 v1.3 engine (tools/lesfabriek/de_tpl.py). Unlisted and noindex until a German teacher has read them and Olivier decides on Impressum,
 // domain and licence. Nothing is ever sent. Rules only from official bodies and the Verbraucherzentralen; everything else is fictional.
@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { REPO } from '../lib/servers.mjs';
 
-const LESSONS = { 'de-auf-eigenen-beinen': { code: '9046', title: 'Auf eigenen Beinen' }, 'de-erstes-gehalt': { code: '2651', title: 'Dein erstes Gehalt' } };
+const LESSONS = { 'de-akte-azubi': { code: '9046', title: 'Akte Azubi' }, 'de-erstes-gehalt': { code: '2651', title: 'Dein erstes Gehalt' } };
 const OFFICIAL = /^https:\/\/((www\.)?gesetze-im-internet\.de|www\.(bmas|bibb|bundesgesundheitsministerium|bundesregierung|bundesfinanzministerium|gkv-spitzenverband|minijob-zentrale|deutsche-rentenversicherung|bundeswahlleiterin|bpb)\.de|www\.finanzverwaltung\.nrw\.de|www\.finanzamt\.nrw\.de|statistik\.nrw|www\.berlin\.de|www\.hamburg\.de|www\.ihk\.de|european-union\.europa\.eu|www\.verbraucherzentrale(-niedersachsen)?\.(de|nrw)|www\.vzhh\.de)\//;
 const DUTCH = /\b(zaak|zaken|puzzel|briefje|archiefkast|leerling(en)?|docent|tweetal|klopt|vraag|antwoord|volgende|terug|hoe|jullie|niet|geen|voor|naar|eerst|goed|fout|bron(nen)?|uur|minuten over)\b/i;
 
@@ -112,10 +112,10 @@ for (const [slug, X] of Object.entries(LESSONS)) {
 
 test('German demo: status page, Impressum and Datenschutz are honest drafts', async ({ page }) => {
   for (const f of ['impressum.html', 'datenschutz.html', 'stand.html']) {
-    const h = fs.readFileSync(`${REPO}/de-auf-eigenen-beinen/${f}`, 'utf8');
+    const h = fs.readFileSync(`${REPO}/de-akte-azubi/${f}`, 'utf8');
     expect(h, f).toContain('<meta name="robots" content="noindex">'); expect(h, f).toContain('Entwurf, nicht freigegeben'); expect(h, f).not.toMatch(/@gmail\.com|Anmerkungen für Olivier/);
   }
-  await page.goto(SITE() + 'de-auf-eigenen-beinen/stand.html');
+  await page.goto(SITE() + 'de-akte-azubi/stand.html');
   await expect(page.locator('tr', { hasText: 'Von einer deutschen Lehrkraft gelesen' })).toContainText('Nein');
   await expect(page.locator('tr', { hasText: 'Rechtsanwältin' })).toContainText('Nein');
 });

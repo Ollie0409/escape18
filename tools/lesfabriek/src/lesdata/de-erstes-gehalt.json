@@ -549,7 +549,7 @@
      },
      "retry": "Steuer oder Versicherung? Und welche Versicherung ist die Ausnahme?",
      "hint": "Eine Versicherung zahlt der Betrieb allein. Die Steuer ist keine Versicherung.",
-     "explain": "Die Lohnsteuer geht von deinem Lohn ab. Renten- und Arbeitslosenversicherung werden geteilt, die Unfallversicherung nicht.",
+     "explain": "Die Lohnsteuer geht von deiner Vergütung ab. Renten- und Arbeitslosenversicherung werden geteilt, die Unfallversicherung nicht.",
      "short": "Wer zahlt was?",
      "sheet": "Nur Betrieb: Unfallversicherung. Betrieb und Azubi: Renten- und Arbeitslosenversicherung. Nur Azubi: Lohnsteuer.",
      "sources": [
@@ -563,7 +563,7 @@
    "note": "Die Sozialversicherung hat 5 Zweige.",
    "clue": "Wie viele Zweige hat die Sozialversicherung? Schreibt die Ziffer auf.",
    "remember": "Prüf jede Abrechnung: Brutto wie im Vertrag? Richtige Steuerklasse? Abzüge verständlich? Etwas ist komisch? Frag sofort im Lohnbüro nach.",
-   "teacherNote": "Fragen Sie nicht nach dem eigenen Lohn. Lassen Sie eine Person erklären, warum brutto nicht das Geld auf dem Konto ist.",
+   "teacherNote": "Fragen Sie nicht nach der eigenen Vergütung. Lassen Sie eine Person erklären, warum brutto nicht das Geld auf dem Konto ist.",
    "teacherDetail": "BMAS: fünf Zweige; die Beiträge tragen Beschäftigte und Arbeitgeber grundsätzlich je zur Hälfte, die Unfallversicherung trägt allein der Arbeitgeber. So sind die gerundeten Beträge entstanden (1.000 € brutto, 2027): Krankenversicherung 14,6 % plus durchschnittlicher Zusatzbeitrag 2,9 %, davon die Hälfte (87,50 €); Pflegeversicherung 3,6 %, davon die Hälfte (18 €; der Zuschlag für Kinderlose gilt erst ab 23 Jahren); Rentenversicherung 18,6 %, davon die Hälfte (93 €); Arbeitslosenversicherung 2,6 %, davon die Hälfte (13 €). 1.000 € im Monat sind 12.000 € im Jahr. Das liegt unter dem Grundfreibetrag (2026: 12.348 €, BMF), darum steht dort 0 € Lohnsteuer. Die Lohnsteuer für 2027 wird ab Januar zuerst noch mit den Tabellen von 2026 berechnet, weil das Einkommensteuerreformgesetz 2027 noch nicht beschlossen ist (BMF-Schreiben vom 4. Dezember 2026). Bis 325 € Vergütung im Monat zahlt der Betrieb die Beiträge allein (§ 20 Abs. 3 SGB IV). Für die Ausbildungsvergütung gilt nicht der Mindestlohn, sondern die Mindestausbildungsvergütung.",
    "discuss": [
     "Warum zahlen auch gesunde und junge Menschen in die Sozialversicherung ein?"
@@ -792,7 +792,7 @@
    "clue": "Zählt die Nummern der Karten mit Klasse VI zusammen. Schreibt die Ziffer auf.",
    "remember": "Such deine Steuer-ID, bevor du anfängst. Steht bei deinem einzigen Job Klasse VI? Dann fehlt dem Betrieb etwas. Frag gleich nach.",
    "teacherNote": "Achten Sie darauf, dass niemand die eigene Steuer-ID zeigt oder aufschreibt. Es reicht zu wissen, wo man sie findet.",
-   "teacherDetail": "Merkblatt ELStAM der Finanzverwaltung NRW (Stand 09/2025): Der Arbeitgeber braucht Steuer-ID, Geburtsdatum und die Angabe, ob es das erste oder ein weiteres Dienstverhältnis ist; fehlen sie, ist nach Steuerklasse VI abzurechnen. LBV NRW (Stand 12/2024): Neueinstellungen ohne mitgeteilte IdNr werden ab Beginn der Beschäftigung mit Steuerklasse VI gespeichert; ausgenommen sind Fälle mit einer besonderen Bescheinigung für den Lohnsteuerabzug auf Papier. Die 110 € im Fall sind ein erfundenes Beispiel. Wie Can zu viel gezahlte Lohnsteuer zurückbekommt, klärt er mit dem Lohnbüro oder dem Finanzamt; die Lektion sagt dazu bewusst nichts. Die Steuer-ID hat 11 Ziffern, kommt nach der Geburt oder dem Zuzug per Brief und bleibt ein Leben lang gleich. Verloren? Sie steht im Steuerbescheid und auf der Lohnsteuerbescheinigung; sonst hilft das Finanzamt am Wohnort (mit Ausweis) oder das Formular des Bundeszentralamts für Steuern. Minijob: Ab Januar 2027 liegt die Grenze bei 633 € im Monat, weil der Mindestlohn auf 14,60 € steigt. Neben einer Ausbildung ist ein Minijob mit Verdienstgrenze möglich; ein zweiter zählt mit der Ausbildung zusammen. Der gesetzliche Mindestlohn gilt ab 18 Jahren und nicht für die Ausbildung selbst (Bundesregierung, 16. Dezember 2026).",
+   "teacherDetail": "Merkblatt ELStAM der Finanzverwaltung NRW (Stand 09/2025): Der Arbeitgeber braucht Steuer-ID, Geburtsdatum und die Angabe, ob es das erste oder ein weiteres Dienstverhältnis ist; fehlen sie, ist nach Steuerklasse VI abzurechnen. LBV NRW (Stand 12/2024): Neueinstellungen ohne mitgeteilte IdNr werden ab Beginn der Beschäftigung mit Steuerklasse VI gespeichert; ausgenommen sind Fälle mit einer besonderen Bescheinigung für den Lohnsteuerabzug auf Papier. Die 110 € im Fall sind ein erfundenes Beispiel. Wie Can zu viel gezahlte Lohnsteuer zurückbekommt, klärt er mit dem Lohnbüro oder dem Finanzamt; die Einheit sagt dazu bewusst nichts. Die Steuer-ID hat 11 Ziffern, kommt nach der Geburt oder dem Zuzug per Brief und bleibt ein Leben lang gleich. Verloren? Sie steht im Steuerbescheid und auf der Lohnsteuerbescheinigung; sonst hilft das Finanzamt am Wohnort (mit Ausweis) oder das Formular des Bundeszentralamts für Steuern. Minijob: Ab Januar 2027 liegt die Grenze bei 633 € im Monat, weil der Mindestlohn auf 14,60 € steigt. Neben einer Ausbildung ist ein Minijob mit Verdienstgrenze möglich; ein zweiter zählt mit der Ausbildung zusammen. Der gesetzliche Mindestlohn gilt ab 18 Jahren und nicht für die Ausbildung selbst (Bundesregierung, 16. Dezember 2026).",
    "discuss": [
     "Warum gibt es für einen zweiten Job eine eigene Steuerklasse?"
    ],
@@ -818,7 +818,7 @@
      "bmasSv"
     ],
     "short": {
-     "s": "Die Unfallversicherung geht von deinem Lohn ab.",
+     "s": "Die Unfallversicherung geht von deiner Vergütung ab.",
      "ok": false
     }
    },
@@ -833,7 +833,7 @@
     "scam": {
      "title": "Vorsicht: Geld vom Finanzamt?",
      "lead": "Can bekommt sofort eine Mail: „Stark, ich kriege alles zurück!“ Wirklich?",
-     "task": "Tippt die 3 Zeichen an, an denen ihr den Fake erkennt.",
+     "task": "Tippt die 3 Stellen an, an denen ihr den Fake erkennt.",
      "stamp": "Übung: Das ist eine Fake-Mail. Kein Finanzamt hat sie geschickt.",
      "parts": [
       [
@@ -1547,7 +1547,7 @@
   "mail": {
    "id": "b-mail",
    "intro": "Pling! Tom leitet ein Jobangebot weiter: „500 € in der Woche, nur mit dem Handy. Mach ich das?“",
-   "task": "Tippt die 5 Zeichen an, an denen ihr den Fake erkennt. Die Mail hat eine eigene Uhr. Die Uhr der Schlange wartet.",
+   "task": "Tippt die 5 Stellen an, an denen ihr den Fake erkennt. Die Mail hat eine eigene Uhr. Die Uhr der Schlange wartet.",
    "stamp": "Übung: Das ist ein Fake-Angebot. Die Firma gibt es nicht.",
    "n": 5,
    "parts": [
@@ -1556,7 +1556,7 @@
      "Von",
      "Smart App Testing (erfunden)",
      false,
-     "Kein Zeichen: Einen Namen kann jeder eintippen.",
+     "Kein Warnzeichen: Einen Namen kann jeder eintippen.",
      []
     ],
     [
@@ -1564,7 +1564,7 @@
      "Betreff",
      "Dein Nebenjob",
      false,
-     "Kein Zeichen: So ein Betreff kann echt sein.",
+     "Kein Warnzeichen: So ein Betreff kann echt sein.",
      []
     ],
     [
@@ -1622,7 +1622,7 @@
      "",
      "Wir freuen uns auf dich.",
      false,
-     "Kein Zeichen: Das kann jeder schreiben.",
+     "Kein Warnzeichen: Das kann jeder schreiben.",
      []
     ]
    ],
@@ -2304,12 +2304,17 @@
    ]
   }
  },
- "lessonVersion": "1.0",
+ "lessonVersion": "1.1",
  "changes": [
   {
    "v": "1.0",
    "date": "2026-12-23",
    "text": "Erste Demofassung: Abrechnung, Steuer-ID und Steuerklasse, Krankenkasse, Versicherungen zum Ausbildungsstart."
+  },
+  {
+   "v": "1.1",
+   "date": "2026-12-23",
+   "text": "Sprache der Lehrkrafttexte und Aufgaben überarbeitet."
   }
  ],
  "sources": {
@@ -2482,7 +2487,7 @@
   "audience": [
    "Für Berufskollegs in NRW, Fachklassen des dualen Systems: Auszubildende von etwa 16 bis 22 Jahren, am besten in den ersten Wochen der Ausbildung. Passt zu Wirtschafts- und Betriebslehre und zu Politik/Gesellschaftslehre.",
    "Die Regeln kommen aus Gesetzen, von Ministerien, der Finanzverwaltung NRW, der Rentenversicherung und der Verbraucherzentrale, zuletzt geprüft am 23. Dezember 2026. Beträge gelten für 2027. Personen, Betrieb, Krankenkassen, Abrechnungen, Chats, Mails und Preise sind erfunden.",
-   "Das ist eine Demofassung. Sie wurde noch in keiner Klasse getestet. Keine deutsche Lehrkraft und keine Anwältin und kein Anwalt hat sie geprüft. Den genauen Stand lesen Sie auf der Seite Stand der Prüfung (../de-auf-eigenen-beinen/stand.html)."
+   "Das ist eine Demofassung. Sie wurde noch in keiner Klasse getestet. Bisher hat weder eine Lehrkraft aus Deutschland noch eine Juristin oder ein Jurist sie geprüft. Den genauen Stand lesen Sie auf der Seite Stand der Prüfung (../de-akte-azubi/stand.html)."
   ],
   "goal": "1. Die Lernenden prüfen eine Entgeltabrechnung (Brutto, Steuerklasse, Abzüge), berechnen das Netto und nennen die fünf Zweige der Sozialversicherung. 2. Sie wissen, welche Angaben der Betrieb zum Start braucht, und erklären, wann Steuerklasse I und wann VI gilt. 3. Sie begründen, warum sie mit Ausbildungsvergütung selbst Mitglied einer Krankenkasse sind, und wählen eine Kasse nach eigenen Kriterien. 4. Sie unterscheiden Pflicht, sinnvolle und überflüssige Versicherungen und reagieren auf Verkaufsdruck. Bezug: Bildungspläne für die Fachklassen des dualen Systems (RdErl. vom 31.07.2023): Wirtschafts- und Betriebslehre, Anforderungssituation 4 (Lohn- und Gehaltsabrechnung, soziales Sicherungssystem, gesetzliche und private Vorsorge); Politik/Gesellschaftslehre, Anforderungssituation 3 (Sozialversicherung, private Vorsorge).",
   "plan": [
@@ -2490,13 +2495,13 @@
     "from": 0,
     "to": 2,
     "title": "Start im Plenum",
-    "text": "Geräte an, dann die Bildschirme kurz zu. Erzählen Sie die Geschichte: Herr Brandt ist krank, vier Azubis warten vor dem Lohnbüro. Nennen Sie noch keine Zahl und keine Frist, die kommen nach dem Startcheck. Dauert die Anmeldung bei Minute 4 noch? Dann lassen Sie diesen Start weg."
+    "text": "Geräte an, dann die Bildschirme kurz zu. Erzählen Sie die Geschichte: Herr Brandt ist krank, vier Azubis warten vor dem Lohnbüro. Nennen Sie noch keine Zahl und keine Frist, die kommen nach dem Startcheck. Sind bei Minute 4 noch nicht alle auf der Seite? Dann lassen Sie diesen Start weg."
    },
    {
     "from": 2,
     "to": 4,
-    "title": "Einloggen und Rollen",
-    "text": "Stellen Sie den Link vorher in den Lernkanal oder zeigen Sie den QR-Code. Sagen Sie: Personen und Betrieb sind erfunden, die Regeln sind echt. Zu zweit an einem Bildschirm: links liest vor, rechts klickt. Bei jedem Fall wird gewechselt."
+    "title": "Seite öffnen und Rollen",
+    "text": "Stellen Sie den Link vorher in Ihre Lernplattform (zum Beispiel Logineo, Moodle oder Teams) oder zeigen Sie den QR-Code. Sagen Sie: Personen und Betrieb sind erfunden, die Regeln sind echt. Zu zweit an einem Bildschirm: Wer links sitzt, liest vor. Wer rechts sitzt, klickt. Bei jedem Fall wird gewechselt."
    },
    {
     "from": 4,
@@ -2537,7 +2542,7 @@
     "from": 44,
     "to": 45,
     "title": "Reserve",
-    "text": "Für die Anmeldung oder ein Gespräch. In einer Doppelstunde: Bonusrätsel für alle und die Frage Früher fertig?"
+    "text": "Falls der Start oder ein Gespräch länger dauert. In einer Doppelstunde: Bonusrätsel für alle und die Frage Früher fertig?"
    }
   ],
   "materials": [
@@ -2550,9 +2555,9 @@
    24,
    30
   ],
-  "tip": "Nach einer falschen Antwort sieht das Team, wie viel richtig war, und liest zuerst 10 Sekunden. Nach zwei Fehlern zeigt die Lektion die Stelle und dann die Lösung mit Erklärung. Sie müssen also nicht bei jedem Team helfen. Sagen Sie: erst absprechen, dann tippen.",
+  "tip": "Nach einer falschen Antwort sieht das Team, wie viel richtig war, und liest zuerst 10 Sekunden. Nach zwei Fehlern zeigt die Einheit die Stelle und dann die Lösung mit Erklärung. Sie müssen also nicht bei jedem Team helfen. Sagen Sie: erst absprechen, dann tippen.",
   "care": [
-   "Lohn ist ein sensibles Thema. In einer Fachklasse verdienen Azubis sehr verschieden viel. Fragen Sie nicht nach der eigenen Vergütung.",
+   "Die Vergütung ist ein sensibles Thema. In einer Fachklasse verdienen Azubis sehr verschieden viel. Fragen Sie nicht nach der eigenen Vergütung.",
    "Echte Abrechnungen gehören nicht in den Unterricht. Darauf stehen Steuer-ID, Adresse und Krankenkasse.",
    "Empfehlen Sie keine Krankenkasse, keine Versicherung und keine Firma.",
    "Findet jemand einen Fehler in der eigenen Abrechnung? Verweisen Sie auf das Lohnbüro des Betriebs und auf die Ausbildungsberatung der Kammer."
@@ -2568,23 +2573,23 @@
    },
    {
     "q": "Stimmen die Zahlen für 2027?",
-    "a": "Ja, nach dem Stand vom 23. Dezember 2026: Minijob-Grenze 633 €, Mindestlohn 14,60 €, durchschnittlicher Zusatzbeitrag 2,9 %. Die Steuertabellen für 2027 standen noch nicht fest; darum nennt die Lektion keinen Steuerfreibetrag."
+    "a": "Ja, nach dem Stand vom 23. Dezember 2026: Minijob-Grenze 633 €, Mindestlohn 14,60 €, durchschnittlicher Zusatzbeitrag 2,9 %. Die Steuertabellen für 2027 standen noch nicht fest; darum nennt die Einheit keinen Steuerfreibetrag."
    },
    {
-    "q": "Brauche ich vorher die andere Lektion?",
-    "a": "Nein. Auf eigenen Beinen (Vertrag, Online-Kauf, Raten, Schufa) und Dein erstes Gehalt gehen unabhängig voneinander."
+    "q": "Brauche ich vorher die andere Einheit?",
+    "a": "Nein. Akte Azubi (Vertrag, Online-Kauf, Raten, Schufa) und Dein erstes Gehalt gehen unabhängig voneinander."
    },
    {
-    "q": "Geht die Lektion ohne Geräte?",
+    "q": "Geht die Einheit ohne Geräte?",
     "a": "Ja. Drucken Sie Fälle auf Papier und für sich die Lösungen. Auf Papier gibt es nach einer falschen Antwort keinen Tipp."
    },
    {
-    "q": "Wer hat die Lektion geprüft?",
+    "q": "Wer hat die Einheit geprüft?",
     "a": "Die Regeln wurden mit amtlichen Quellen und der Verbraucherzentrale verglichen. Eine Prüfung durch eine deutsche Lehrkraft und eine juristische oder steuerliche Prüfung fehlen noch."
    },
    {
     "q": "Wer steckt dahinter?",
-    "a": "Escape 18 ist ein kostenloses Projekt aus den Niederlanden. Es gibt keine Werbung und keine Firma, die bezahlt."
+    "a": "Escape 18 ist ein kostenloses Projekt aus den Niederlanden. Es gibt keine Werbung und keine Sponsoren."
    }
   ],
   "closing": "Welchen Punkt auf deiner Abrechnung schaust du dir als Erstes an?",
@@ -2634,7 +2639,7 @@
     [
      "2",
      "Fake-Mail (alle, ohne Stern)",
-     "Drei Zeichen: Link für Kontodaten, Gebühr vorab, Datei mit Passwort."
+     "Drei Warnzeichen: Link für Kontodaten, Gebühr vorab, Datei mit Passwort."
     ],
     [
      "2",

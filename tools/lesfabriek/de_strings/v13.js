@@ -15,7 +15,7 @@
     v13TabsL: 'Dokumente', v13RulesFold: 'Braucht ihr die Regeln? Versucht es erst ohne. Hier tippen, um sie zu sehen.',
     v13SndL: 'Ton', v13SndOn: 'an', v13SndOff: 'aus', v13SndBoard: 'Ton an der Tafel', v13SndTipOn: 'Tippen, um den Ton einzuschalten', v13SndTipOff: 'Tippen, um den Ton auszuschalten',
     v13TimeH: 'Stopp! Die Uhr steht auf 00:00.', v13TimeLead: (k, n) => `Ihr habt ${k} von ${n} Fällen gelöst.`, v13TimeNext: 'Jetzt kommt der Endcheck: ähnliche Fragen wie am Anfang. Lasst euch Zeit.',
-    v13MailL: 'Die Mail', v13Found: (a, n) => `Gefunden: ${a} von ${n} Zeichen.`, v13Sign: 'Zeichen für Fake.', v13NoSign: 'Kein Zeichen für Fake.', v13Missed: 'Übersehen.',
+    v13MailL: 'Die Mail', v13Found: (a, n) => `Gefunden: ${a} von ${n} Warnzeichen.`, v13Sign: 'Warnzeichen.', v13NoSign: 'Kein Warnzeichen.', v13Missed: 'Übersehen.',
     v13ScamDone: 'Fertig mit der Mail', v13Todo: 'Was tun?',
     v13StepsL: 'Schlussbildschirm', v13Step: (i, n) => `Schritt ${i} von ${n}`, v13StepNames: ['Euer Ergebnis', 'Besprechung', 'Dein Plan'], v13Next: x => `Weiter: ${x}`, v13Prev: 'Zurück',
     v13TickH: 'Könnt ihr es jetzt? Hakt ab, was ihr könnt.', v13Practiced: n => `geübt in Fall ${n}`, v13Part: n => `zum Teil geübt, in Fall ${n}`, v13NotPracticed: 'nicht geschafft: Achtet bei der Besprechung darauf',
