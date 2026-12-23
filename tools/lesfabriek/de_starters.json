@@ -1,0 +1,202 @@
+{
+ "starters": [
+  {
+   "slug": "dein-ausbildungsvertrag",
+   "title": "Dein Ausbildungsvertrag",
+   "lead": "Probezeit, Kündigung, Urlaub und Vergütung.",
+   "statements": [
+    {
+     "text": "In der Probezeit kannst du deine Ausbildung per WhatsApp kündigen.",
+     "stimmt": false,
+     "why": "Eine Kündigung muss auf Papier stehen, mit Unterschrift. Chat und E-Mail reichen auch in der Probezeit nicht.",
+     "talk": "Warum will das Gesetz hier wohl Papier und eine Unterschrift?",
+     "lesson": "de-akte-azubi",
+     "source": "bbig22",
+     "label": "§ 22 BBiG"
+    },
+    {
+     "text": "Ab 18 zählt beim gesetzlichen Urlaub auch der Samstag als Werktag.",
+     "stimmt": true,
+     "why": "Mindestens 24 Werktage im Jahr sind Pflicht. Werktage sind Montag bis Samstag, ohne Feiertage.",
+     "talk": "Warum lohnt es sich, bei Urlaubstagen auf das Wort Werktage zu achten?",
+     "lesson": "de-akte-azubi",
+     "source": "burlg3",
+     "label": "§ 3 BUrlG"
+    },
+    {
+     "text": "Wenn beide Seiten einverstanden sind, darf die Probezeit ganz wegfallen.",
+     "stimmt": false,
+     "why": "Jede Ausbildung beginnt mit der Probezeit. Sie dauert mindestens 1 und höchstens 4 Monate.",
+     "talk": "Was kann man in der Probezeit über einen Beruf herausfinden?",
+     "lesson": "de-akte-azubi",
+     "source": "bbig20",
+     "label": "§ 20 BBiG"
+    },
+    {
+     "text": "In der Probezeit kann auch der Betrieb von heute auf morgen kündigen.",
+     "stimmt": true,
+     "why": "Beide Seiten dürfen in der Probezeit jederzeit ohne Frist kündigen, auf Papier mit Unterschrift.",
+     "talk": "Was würdet ihr jemandem raten, der in der Probezeit Ärger im Betrieb hat?",
+     "lesson": "de-akte-azubi",
+     "source": "bbig22",
+     "label": "§ 22 BBiG"
+    },
+    {
+     "text": "Mit Tarifvertrag kann die Vergütung unter der gesetzlichen Mindestvergütung liegen.",
+     "stimmt": true,
+     "why": "Ein Tarifvertrag, der für den Betrieb verbindlich ist, geht vor, auch wenn er darunter liegt.",
+     "talk": "Wer handelt einen Tarifvertrag aus, und warum gibt es ihn?",
+     "lesson": "de-akte-azubi",
+     "source": "bbig17",
+     "label": "§ 17 BBiG"
+    },
+    {
+     "text": "Nach der Probezeit reichen 4 Wochen Frist, um im selben Beruf den Betrieb zu wechseln.",
+     "stimmt": false,
+     "why": "Die 4 Wochen gelten, wenn du die Ausbildung aufgibst oder den Beruf wechselst. Sonst braucht es wichtige Gründe.",
+     "talk": "Warum schützt das Gesetz eine Ausbildung nach der Probezeit so stark?",
+     "lesson": "de-akte-azubi",
+     "source": "bbig22",
+     "label": "§ 22 BBiG"
+    }
+   ],
+   "action": "Such die Ausbildungsberatung deiner Kammer im Netz und speichere ihre Telefonnummer.",
+   "help": [
+    "Ärger in der Ausbildung? Die Ausbildungsberatung deiner Kammer hilft, zum Beispiel bei der IHK oder der Handwerkskammer."
+   ],
+   "goals": "Berührt: Bildungsplan Wirtschafts- und Betriebslehre, Fachklassen des dualen Systems (RdErl. vom 31.07.2023), Anforderungssituation 4 (Rechte und Pflichten in der Ausbildung)."
+  },
+  {
+   "slug": "dein-erstes-gehalt",
+   "title": "Dein erstes Gehalt",
+   "lead": "Mindestlohn, Minijob, Krankenkasse und Steuer.",
+   "statements": [
+    {
+     "text": "Auch für die Ausbildung selbst gilt der Mindestlohn von 14,60 € pro Stunde.",
+     "stimmt": false,
+     "why": "Für die Ausbildung gibt es stattdessen eine eigene Untergrenze pro Monat: die Mindestausbildungsvergütung.",
+     "talk": "Warum wird eine Ausbildung wohl anders bezahlt als ein Job?",
+     "lesson": "de-erstes-gehalt",
+     "source": "bregMindestlohn",
+     "label": "Bundesregierung, Mindestlohn"
+    },
+    {
+     "text": "Neben der Ausbildung darfst du zusätzlich einen Minijob haben.",
+     "stimmt": true,
+     "why": "Ein Minijob ist möglich: 2027 bis 633 € im Monat. Ein zweiter zählt mit der Ausbildung zusammen.",
+     "talk": "Was spricht für einen Minijob neben der Ausbildung, und was dagegen?",
+     "lesson": "de-erstes-gehalt",
+     "source": "minijobAzubi",
+     "label": "Minijob-Zentrale"
+    },
+    {
+     "text": "Vergisst du, eine Krankenkasse zu wählen, meldet dich der Betrieb bei deiner letzten Kasse an.",
+     "stimmt": true,
+     "why": "Für deine Wahl hast du 2 Wochen ab Beginn. Die Kasse suchst du selbst aus.",
+     "talk": "Worauf sollte man beim Vergleich von Krankenkassen achten?",
+     "lesson": "de-erstes-gehalt",
+     "source": "sgb5_175",
+     "label": "§ 175 SGB V"
+    },
+    {
+     "text": "Für die gesetzliche Unfallversicherung wird dir ein eigener Anteil von der Vergütung abgezogen.",
+     "stimmt": false,
+     "why": "Die Unfallversicherung zahlt der Betrieb allein. Die anderen Beiträge werden meist zur Hälfte geteilt.",
+     "talk": "Warum ist es wohl fair, dass hier der Betrieb alles zahlt?",
+     "lesson": "de-erstes-gehalt",
+     "source": "bmasSv",
+     "label": "BMAS, Sozialversicherung"
+    },
+    {
+     "text": "Kommt ein zweiter normaler Job dazu, wechseln beide Jobs in Steuerklasse VI.",
+     "stimmt": false,
+     "why": "Nur der zweite Job läuft mit Steuerklasse VI. Der erste bleibt, wie er ist.",
+     "talk": "Wo auf einer Abrechnung würdet ihr die Steuerklasse suchen?",
+     "lesson": "de-erstes-gehalt",
+     "source": "klassenNrw",
+     "label": "Finanzämter NRW"
+    },
+    {
+     "text": "Fehlte deine Steuer-ID am Anfang, kann zu viel gezahlte Lohnsteuer später zurückkommen.",
+     "stimmt": true,
+     "why": "Der Betrieb darf das in einer späteren Abrechnung ändern. Sonst wird es bei der Steuer angerechnet.",
+     "talk": "Warum lohnt es sich, jede Abrechnung zu lesen und aufzuheben?",
+     "lesson": "de-erstes-gehalt",
+     "source": "estg41c",
+     "label": "§ 41c EStG"
+    }
+   ],
+   "action": "Such deine Steuer-ID heraus und leg sie an einen sicheren Ort.",
+   "help": [
+    "Steuer-ID weg? Das Finanzamt an deinem Wohnort hilft dir. Nimm deinen Ausweis mit."
+   ],
+   "goals": "Berührt: Bildungsplan Wirtschafts- und Betriebslehre, Fachklassen des dualen Systems (RdErl. vom 31.07.2023), Anforderungssituation 4 (Lohn- und Gehaltsabrechnung, soziales Sicherungssystem, gesetzliche und private Vorsorge); Politik/Gesellschaftslehre, Anforderungssituation 3 (Sozialversicherung, private Vorsorge)."
+  },
+  {
+   "slug": "raten-schufa-fake-mails",
+   "title": "Raten, Schufa und Fake-Mails",
+   "lead": "Später bezahlen, gespeicherte Daten und Betrug.",
+   "statements": [
+    {
+     "text": "„Später bezahlen“ mit 0 % Zinsen fällt heute oft unter die Regeln für Kredite.",
+     "stimmt": true,
+     "why": "Das gilt seit dem 20. November 2026 für viele Angebote. Der Anbieter prüft Einkommen und Ausgaben.",
+     "talk": "Warum wirkt ein Angebot mit 0 % so harmlos?",
+     "lesson": "de-akte-azubi",
+     "source": "bregKredit",
+     "label": "Bundesregierung, Kreditverträge"
+    },
+    {
+     "text": "Nur Banken können eine unbezahlte Rechnung an die Schufa melden.",
+     "stimmt": false,
+     "why": "Auch Händler, Stromanbieter und Handyfirmen können unbezahlte Forderungen melden.",
+     "talk": "Was kann man tun, bevor eine offene Rechnung zum Problem wird?",
+     "lesson": "de-akte-azubi",
+     "source": "vzSchufa",
+     "label": "Verbraucherzentrale, Schufa-Eintrag"
+    },
+    {
+     "text": "Die Schufa kann Daten über dich haben, obwohl du jede Rechnung bezahlt hast.",
+     "stimmt": true,
+     "why": "Sie speichert zum Beispiel auch Girokonten und Kredite, die ganz normal laufen.",
+     "talk": "Warum interessieren sich Firmen für solche Daten?",
+     "lesson": "de-akte-azubi",
+     "source": "vzSchufa",
+     "label": "Verbraucherzentrale, Schufa-Eintrag"
+    },
+    {
+     "text": "Für eine Steuererstattung fragt das Finanzamt per E-Mail-Link nach deinen Kontodaten.",
+     "stimmt": false,
+     "why": "Das Finanzamt fragt nie über einen Link in einer Mail nach Kontodaten.",
+     "talk": "Warum klappt Betrug mit dem Wort „Erstattung“ wohl so gut?",
+     "lesson": "de-erstes-gehalt",
+     "source": "finanzWarnung",
+     "label": "Senatsverwaltung für Finanzen Berlin"
+    },
+    {
+     "text": "Solange die Schufa einen Eintrag auf Fehler prüft, sehen andere Firmen ihn weiter.",
+     "stimmt": false,
+     "why": "Während der Prüfung muss die Schufa den Eintrag sperren.",
+     "talk": "An wen würdet ihr schreiben, wenn ein Eintrag falsch ist?",
+     "lesson": "de-akte-azubi",
+     "source": "vzSchufa",
+     "label": "Verbraucherzentrale, Schufa-Eintrag"
+    },
+    {
+     "text": "Eine Mail kann gefälscht sein, obwohl dein richtiger Name darin steht.",
+     "stimmt": true,
+     "why": "Auch Betrüger kennen manchmal deinen Namen. Achte auf Druck, Links und Anhänge.",
+     "talk": "Woran würdet ihr eine Fake-Mail noch erkennen?",
+     "lesson": "de-akte-azubi",
+     "source": "vzPhishing",
+     "label": "Verbraucherzentrale, Phishing"
+    }
+   ],
+   "action": "Tipp bei der nächsten Mail über Geld die Adresse selbst ein, statt auf den Link zu klicken.",
+   "help": [
+    "Schulden oder Sorgen wegen Raten? Die Verbraucherzentrale NRW berät kostenlos, an 13 Standorten."
+   ],
+   "goals": "Berührt: Bildungsplan Wirtschafts- und Betriebslehre, Fachklassen des dualen Systems (RdErl. vom 31.07.2023), Anforderungssituationen 2 (Kaufvertrag) und 6 (Verschuldung von Verbrauchern)."
+  }
+ ]
+}
