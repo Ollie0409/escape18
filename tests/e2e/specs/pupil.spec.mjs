@@ -210,10 +210,11 @@ for (const slug of PILOTS) {
         if (await p.locator('.esc-take, .v13-win').count()) break;
         if (await p.locator('[data-act="go-q"]').count()) { await p.locator('[data-act="go-q"]').dblclick(); continue; }
         if (await p.locator('[data-act="recall"]').count()) { await p.locator('[data-act="recall"]').first().dblclick(); continue; } // Route 18 v1.2: Weet je nog?
+        if (await p.locator('[data-act="call"], #callnext').count()) { await p.locator('#callnext, [data-act="call"]:not([disabled])').first().dblclick({ force: true }).catch(() => {}); continue; } // v1.3: a phone call
         if (await p.locator('[data-act="next-q"]').count()) { await p.locator('[data-act="next-q"]').dblclick({ force: true }).catch(() => {}); continue; }
         if (await p.locator('#qp').count()) {
           const { Q } = findQ(L, await p.locator('#qp').textContent(), await p.locator('.esc-hud .esc-h1').textContent());
-          if (Q.type === 'single') { await p.locator(`[data-act="pick"][data-v="${Q.correct}"]`).dblclick({ force: true }).catch(() => {}); continue; }
+          if (Q.type === 'single') { await p.locator(`[data-act="pick"][data-v="${Q.correct}"]`).dblclick({ force: true }).catch(() => {}); if (await p.locator('[data-act="single-ok"]').count()) await p.locator('[data-act="single-ok"]').first().dblclick({ force: true }).catch(() => {}); continue; } // v1.3: then Zeker or Gok
           await answerQ(p, Q, false); continue;
         }
         break;

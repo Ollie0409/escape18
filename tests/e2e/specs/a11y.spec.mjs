@@ -124,12 +124,15 @@ test('keyboard only: a pair starts and plays room 1 to its digit (Route 18 v1.2:
   const R = L.rooms[0], QS = R.questions.filter(x => !x.bonus); // v1.2: the bonus puzzle is only offered to a pair ahead of time
   for (let qi = 0; qi < QS.length; qi++) {
     const { Q } = findQ(L, await page.locator('#qp').textContent(), R.title);
-    if (Q.type === 'sort') { // v1.2: one radio group per item, arrow keys inside the group
+    if (Q.type === 'sort' && await page.locator('[data-veeg]').count()) { // v1.3: swipe cards, with the two buttons
+      while (await page.locator('[data-veeg]').count()) { const i = await page.locator('[data-veeg]').getAttribute('data-veeg'); await tabTo(page, `[data-act="veeg"][data-v="${Q.correct[i]}"]`); await ring(); await page.keyboard.press('Enter'); await page.waitForFunction(x => { const e = document.querySelector('[data-veeg]'); return !e || e.dataset.veeg !== x; }, i); }
+      await tabTo(page, '[data-act="sort-ok"]'); await ring(); await page.keyboard.press('Enter'); }
+    else if (Q.type === 'sort') { // v1.2: one radio group per item, arrow keys inside the group
       for (const [i] of Q.items) { const want = page.locator(`input[name="s-${i}"][value="${Q.correct[i]}"]`); await tabTo(page, `input[name="s-${i}"]`); await ring();
         for (let k = 0; k < 4 && !(await want.isChecked()); k++) { if (k === 0) await page.keyboard.press('Space'); else await page.keyboard.press('ArrowDown'); } }
       await tabTo(page, '[data-act="sort-ok"]'); await page.keyboard.press('Enter'); }
     else if (Q.type === 'spot') { for (const v of Q.correct) { await tabTo(page, `[data-act="spot"][data-v="${v}"]`); await ring(); await page.keyboard.press('Space'); } await tabTo(page, '[data-act="spot-ok"]'); await page.keyboard.press('Enter'); }
-    else if (Q.type === 'single') { await tabTo(page, `[data-act="pick"][data-v="${Q.correct}"]`); await ring(); await page.keyboard.press('Enter'); }
+    else if (Q.type === 'single') { await tabTo(page, `[data-act="pick"][data-v="${Q.correct}"]`); await ring(); await page.keyboard.press('Enter'); if (await page.locator('[data-act="single-ok"]').count()) { await tabTo(page, '[data-act="single-ok"]'); await ring(); await page.keyboard.press('Enter'); } } // v1.3: then Zeker or Gok
     else if (Q.type === 'multi') { for (const v of Q.correct) { await tabTo(page, `[data-act="tog"][data-v="${v}"]`); await ring(); await page.keyboard.press('Space'); } await tabTo(page, '[data-act="multi-ok"]'); await page.keyboard.press('Enter'); }
     else { await tabTo(page, '#num'); await page.keyboard.type(String(Q.correct).replace('.', ',')); await page.keyboard.press('Enter'); }
     await expect(page.locator('#fb')).toBeVisible();

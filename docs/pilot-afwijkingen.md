@@ -409,6 +409,23 @@ Getest met geautomatiseerde tests en het tijdmodel, niet met jongeren. Of vegen 
 
 De MOETs van `rubric-grade-route18-v13.md`: (1) "15 januari" werd in zaak 3, puzzel 1 op 1366 px afgekapt tot "15 janu": de datumrijen houden de smalle kolom van 1.2 en een datum breekt naar een nieuwe regel in plaats van af te kappen (test op 1366 px); (2) Jouw datum en de plankaart tonen nooit een datum in het verleden (zie 9); (3) de twee zinnen over de gift zijn voorwaardelijk en kloppen met het infoblad: "alleen nog een gift als ze binnen 10 jaar een diploma haalt" (zaak 2) en "niet meteen een gift" (zaak 4); (4) en (5) volgorde en feedback (zie 9); (6) herladen op het eindscherm (zie 9); (7) geluid standaard uit (zie 3). Start- en eindcheck, de vorm van de events, `tools/e18_analyse.py` en 4379 zijn niet veranderd.
 
+### Tweede ronde: quick wins (23 december 2026, branch `claude/route18-v13-quickwins`)
+
+Gaat boven de punten hierboven waar die iets anders zeggen. Start- en eindcheck, de vorm van de events, `tools/e18_analyse.py` en 4379 zijn niet veranderd; er wordt niets nieuws verstuurd.
+
+- **Zeker of gok.** Het eerste antwoord op elke puzzel sluit met Zeker of Gok. Na een zekere fout staat bij de uitleg "Je was zeker, maar ..." met de regel. Zeker en goed is een voltreffer; zeker en fout haalt er een af. De keuze staat niet in de events.
+- **Waarom?** Voor elk slot maakt een van de twee hardop een zin af; op het briefje staat hoe je het kunt zeggen.
+- **Ophalen.** In zaak 3 en 4 belt iemand met een vraag over zaak 1 en zaak 2 (geen ster, geen straf). Puzzel 2 van zaak 4 is nieuw (`z4d-balie`): zes vragen uit zaak 1 tot en met 4 om te vegen. `z4b-meeloop` is nu de bonus; `z4c-flyer` en `z2c-bsa` zijn weg; nieuw is bonus `z2d-mirthe`.
+- **Vormen in de zaken.** Zaak 1 puzzel 1 en zaak 4 puzzel 2 zijn veegkaarten, zaak 3 puzzel 1 is de tijdlijn (met 1 februari als afleider). Het antwoord in het event houdt de vorm van een sorteervraag.
+- **Rollen.** Bestuurder en checker, wisselen per zaak. **Joker:** een per tweetal, houdt na een fout de hele ster in het spel (`first` en `tries` in het event blijven eerlijk).
+- **Tempo.** De escape duurt 20 minuten in plaats van 24 (richttijden 5, 9, 13 en 16). Wie meer dan een minuut achterligt, krijgt per zaak een puzzel: die tweetallen sturen dus minder `answer`-events. Wie de kast opent met nog 4 minuten of meer, krijgt vijf spoedzaken voor de eindcheck (niet in de events).
+- **Eindbaas.** De laatste 45 seconden en de laatste 4 leerlingen tellen dubbel. `b-bsa` is vervangen door `b-vwombo`.
+- **Klas tegen de Papierberg** op het bord, een **klasintro** op het bord en geluid op het bord standaard aan (een knop). De docent telt handen en typt punten; de stand staat hooguit 3 uur op de computer van het bord, zonder namen.
+- **Doe het nu** (minuut 35 tot 43, stap 3 van het eindscherm): per leerling de eigen aanmelddatum, een officiele site om een open dag of opleiding te zoeken, een stap met dag, tijd en plek, en een agendabestand met twee meldingen per afspraak dat op het apparaat wordt gemaakt.
+- **Nabespreking.** Stelling 2 en 4 kloppen nu, 1 en 3 niet. Het bsa en de OER zijn uit de les.
+- **Gevolg voor de meting.** Andere puzzels, vier minuten korter en meer ophalen voor de eindcheck: 1.3 is een andere conditie dan 1.2. Per versie alleen beschrijven.
+- **Nog niet bijgewerkt:** spelleiderskaart, docentenblad, printpakket, strookje, `les/route-18.html` en de terugblik noemen nog 24 minuten, vier foute stellingen en de oude puzzels.
+
 ### Beperking
 
 Versie 1.3 is niet met jongeren gespeeld. Getest met geautomatiseerde tests en met het tijdmodel van de beoordeling (een sterk tweetal op een Chromebook en een traag tweetal met zwakke lezers op een telefoon). De klasvideo met stem is er nog niet; de proloog en de voorleestekst op de spelleiderskaart werken zonder video. Een speeltest met jongeren buiten de pilot is een voorwaarde voor de merge, zoals bij 1.2.

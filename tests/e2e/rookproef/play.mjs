@@ -37,6 +37,7 @@ export async function playLesson(page, L, opts = {}) {
       if ($('form[data-form="check"]')) return 'check-' + $('form[data-form="check"]').dataset.phase;
       if ($('.v13-win')) return 'win'; // Route 18 v1.3: the end screen in three steps
       if ($('[data-boss]') || $('.bx-hud')) return 'boss'; // Route 18 v1.2 eindbaas
+      if ($('[data-act="call"]')) return 'call'; // Route 18 v1.3 (23 Dec 2026): a phone call inside case 3 and 4
       if ($('#opennext')) return 'open';
       if ($('#pskip')) return 'stop';
       if ($('form[data-form="lock"]')) return 'lock';
@@ -105,6 +106,8 @@ export async function playLesson(page, L, opts = {}) {
       await page.locator('form[data-form="lock"] button[type="submit"]').click();
     } else if (view === 'open') {
       await page.locator('#opennext').click();
+    } else if (view === 'call') {
+      if (await page.locator('#callnext').count()) await page.locator('#callnext').click(); else await page.locator('[data-act="call"]').first().click();
     } else if (view === 'stop') {
       await page.locator('#pskip').click();
     } else if (view === 'boss') { // Route 18 v1.2 eindbaas, after the end check: opts.boss 'play' plays it (opts.bossOpts), else it is skipped
@@ -168,27 +171,33 @@ export async function playBoss(page, L, opts = {}) {
   throw new Error('boss: too many steps');
 }
 
+// Route 18 v1.3 (23 Dec 2026): the first answer closes with Zeker or Gok; without those buttons Controleer as before.
+async function okBtn(page, act) { const c = page.locator(`[data-act="${act}"][data-conf="z"]`); await (await c.count() ? c : page.locator(`[data-act="${act}"]`)).click(); }
 export async function answerQ(page, Q, wrong) {
   if (Q.type === 'single') {
     const pick = wrong ? (await page.$$eval('[data-act="pick"]:not([disabled])', (els, c) => els.map(e => e.dataset.v).filter(v => v !== c), Q.correct))[0] : Q.correct;
     await page.locator(`[data-act="pick"][data-v="${pick}"]`).click();
+    if (await page.locator('[data-act="single-ok"]').count()) await okBtn(page, 'single-ok');
   } else if (Q.type === 'multi') {
     const want = wrong ? [Q.options.find(o => !Q.correct.includes(o[0]))[0]] : Q.correct;
     const pressed = await page.$$eval('[data-act="tog"][aria-pressed="true"]', els => els.map(e => e.dataset.v));
     for (const v of new Set([...pressed, ...want])) if (pressed.includes(v) !== want.includes(v)) await page.locator(`[data-act="tog"][data-v="${v}"]`).click();
-    await page.locator('[data-act="multi-ok"]').click();
+    await okBtn(page, 'multi-ok');
   } else if (Q.type === 'number') {
     await page.locator('#num').fill(String(wrong ? Q.correct + 1 + (Q.tolerance || 0) * 2 : Q.correct).replace('.', ','));
     await page.locator('form[data-form="num"] button[type="submit"]').click();
   } else if (Q.type === 'sort') { // Route 18 v1.2: one radio group per item; wrong = the first item in another bucket
-    for (const [i] of Q.items) { const want = wrong && i === Q.items[0][0] ? Q.buckets.find(b => b[0] !== Q.correct[i])[0] : Q.correct[i];
+    const wantOf = i => wrong && i === Q.items[0][0] ? Q.buckets.find(b => b[0] !== Q.correct[i])[0] : Q.correct[i];
+    for (let k = 0; k < Q.items.length && await page.locator('[data-veeg]').count(); k++) { const i = await page.locator('[data-veeg]').getAttribute('data-veeg'); await page.locator(`[data-act="veeg"][data-v="${wantOf(i)}"]`).click(); await page.waitForFunction(x => { const e = document.querySelector('[data-veeg]'); return !e || e.dataset.veeg !== x; }, i); } // v1.3: swipe cards
+    if (await page.locator('#zlvl').count()) { for (const [i] of Q.items) { await page.locator(`[data-act="zl-pick"][data-v="${i}"]`).click(); await page.locator(`[data-act="zl-put"][data-v="${wantOf(i)}"]`).click(); } await okBtn(page, 'sort-ok'); return; } // v1.3: the time line
+    for (const [i] of Q.items) { const want = wantOf(i);
       const r = page.locator(`input[data-sort="${i}"][value="${want}"]`); if (!(await r.isChecked())) await r.check(); }
-    await page.locator('[data-act="sort-ok"]').click();
+    await okBtn(page, 'sort-ok');
   } else if (Q.type === 'spot') { // Route 18 v1.2: tap the wrong lines; wrong = one line that is no error
     const want = wrong ? [Q.lines.find(l => !Q.correct.includes(l[0]))[0]] : Q.correct;
     const pressed = await page.$$eval('[data-act="spot"][aria-pressed="true"]', els => els.map(e => e.dataset.v));
     for (const v of new Set([...pressed, ...want])) if (pressed.includes(v) !== want.includes(v)) await page.locator(`[data-act="spot"][data-v="${v}"]`).click();
-    await page.locator('[data-act="spot-ok"]').click();
+    await okBtn(page, 'spot-ok');
   } else throw new Error('question type ' + Q.type);
 }
 
