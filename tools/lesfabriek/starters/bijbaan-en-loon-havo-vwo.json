@@ -33,9 +33,9 @@
    "gelezen": "2026-12-23"
   },
   {
-   "text": "Wettelijke vakantie-uren van dit jaar blijven 5 jaar geldig.",
+   "text": "Volgens de wet blijven vakantie-uren van dit jaar 5 jaar geldig.",
    "klopt": false,
-   "why": "Ze blijven tot 6 maanden na het jaar waarin je ze opbouwt.",
+   "why": "De wet zegt: tot 6 maanden na dat jaar. Soms is langer afgesproken.",
    "talk": "Waarom zou de wet willen dat je vrij neemt?",
    "label": "Ondernemersplein, vakantie",
    "bron_url": "https://ondernemersplein.overheid.nl/wetten-en-regels/vakantierecht/",
@@ -44,7 +44,7 @@
   {
    "text": "Ben je ziek op een werkdag, dan loopt je loon meestal door.",
    "klopt": true,
-   "why": "Werknemers houden recht op loon bij ziekte. Je contract bepaalt mede hoe lang.",
+   "why": "Volgens contract of cao kunnen de eerste 1 of 2 dagen wel onbetaald zijn.",
    "talk": "Hoe en wanneer zou je je ziek melden?",
    "label": "Rijksoverheid, loon bij ziekte",
    "bron_url": "https://www.rijksoverheid.nl/vraag-en-antwoord/ziekteverzuim-van-het-werk/hoe-lang-krijg-ik-loon-doorbetaald-als-ik-ziek-ben",

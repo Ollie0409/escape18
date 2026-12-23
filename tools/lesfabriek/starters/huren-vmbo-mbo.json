@@ -24,9 +24,9 @@
    "gelezen": "2026-12-23"
   },
   {
-   "text": "Houdt de verhuurder borg achter, dan moet die dat op papier uitleggen.",
+   "text": "Houdt de verhuurder borg achter, dan moet die dat schriftelijk uitleggen.",
    "klopt": true,
-   "why": "De verhuurder moet schriftelijk vertellen welke kosten eraf gaan.",
+   "why": "Je moet kunnen lezen welke kosten eraf gaan en hoe hoog die zijn.",
    "talk": "Welke foto's zou je maken als je ergens intrekt?",
    "label": "Rijksoverheid, borg",
    "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
@@ -35,7 +35,7 @@
   {
    "text": "Voor de Huurcommissie meld je een lekkage eerst schriftelijk bij je verhuurder.",
    "klopt": true,
-   "why": "Vanaf 2027 is dat verplicht. Alleen mondeling melden is dan te weinig.",
+   "why": "Dat is nu verplicht. Alleen mondeling melden is te weinig.",
    "talk": "Hoe kun je later bewijzen dat je iets hebt gemeld?",
    "label": "Huurcommissie, nieuwe wet",
    "bron_url": "https://www.huurcommissie.nl/onderwerpen/wet--en-regelgeving/de-wet-toekomstbestendige-huurcommissie",

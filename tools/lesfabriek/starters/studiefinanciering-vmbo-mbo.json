@@ -33,7 +33,7 @@
    "gelezen": "2026-12-23"
   },
   {
-   "text": "Woon je uit huis, dan is je mbo-basisbeurs in 2027 meer dan € 300 per maand.",
+   "text": "Ben je 18, doe je bol en woon je uit huis? Dan is je basisbeurs in 2027 meer dan € 300 per maand.",
    "klopt": true,
    "why": "Uitwonend is het € 361,44 en thuiswonend € 110,76 per maand.",
    "talk": "Welke extra kosten heeft een student die uit huis woont?",
@@ -42,18 +42,18 @@
    "gelezen": "2026-12-23"
   },
   {
-   "text": "Stopt je studiefinanciering, dan moet je de maand erna beginnen met aflossen.",
+   "text": "Heb je geleend voor je mbo, dan los je vanaf de maand na je diploma af.",
    "klopt": false,
-   "why": "Je krijgt eerst een aanloopfase van 2 jaar. Dan hoef je nog niets.",
+   "why": "Je krijgt eerst een aanloopfase van 2 jaar. In die tijd hoef je nog niets te betalen.",
    "talk": "Waarom is die pauze handig voor iemand die net begint met werken?",
    "label": "DUO, terugbetalen",
    "bron_url": "https://duo.nl/particulier/studieschuld-terugbetalen/zo-werkt-terugbetalen.jsp",
    "gelezen": "2026-12-23"
   },
   {
-   "text": "Heb je een schuld bij DUO, dan mag je altijd meer terugbetalen dan moet.",
+   "text": "Heb je een schuld bij DUO, dan mag je altijd meer terugbetalen dan je moet.",
    "klopt": true,
-   "why": "Extra terugbetalen mag altijd.",
+   "why": "Je betaalt geen boete als je extra terugbetaalt.",
    "talk": "Waarom zou iemand wel of juist niet extra willen betalen?",
    "label": "DUO, terugbetalen",
    "bron_url": "https://duo.nl/particulier/studieschuld-terugbetalen/zo-werkt-terugbetalen.jsp",

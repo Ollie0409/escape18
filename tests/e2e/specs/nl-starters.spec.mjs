@@ -28,9 +28,11 @@ function watch(page) {
 const shown = page => page.locator('.screen:not([hidden])');
 const noSideScroll = async page => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
-test('nl-starters: six themes in two levels, 6 statements, 3 true and 3 false, no pattern, short why, https source on record', () => {
-  const themes = ['Bijbaan en loon', 'Achteraf betalen', 'Huren', 'Zorgverzekering', 'Studiefinanciering', 'DigiD en nepberichten'];
+test('nl-starters: five themes in two levels (health insurance waits for the pilot), 6 statements, 3 true and 3 false, no pattern, short why, https source on record', () => {
+  const themes = ['Bijbaan en loon', 'Achteraf betalen', 'Huren', 'Studiefinanciering', 'DigiD en nepberichten'];
   for (const t of themes) expect(DATA.starters.filter(s => s.theme === t).map(s => s.niveau).sort(), t).toEqual(['havo en vwo', 'vmbo en mbo']);
+  // The health insurance starters touch a pilot check question: parked in na-de-pilot until 26 February 2027.
+  expect(DATA.starters.map(s => s.theme)).not.toContain('Zorgverzekering');
   const docs = fs.readdirSync(path.join(REPO, 'docs')).filter(f => /^starters-bronnen.*\.md$/.test(f))
     .map(f => fs.readFileSync(path.join(REPO, 'docs', f), 'utf8')).join('\n');
   const lessonUrls = new Set(fs.readdirSync(path.join(LF, 'src', 'lesdata')).filter(f => f.endsWith('.json') && !/^(vl-|en__)/.test(f))

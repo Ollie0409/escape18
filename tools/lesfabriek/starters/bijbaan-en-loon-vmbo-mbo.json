@@ -17,7 +17,7 @@
   {
    "text": "Met een klein bijbaantje bouw je ook vakantie-uren op.",
    "klopt": true,
-   "why": "Elke werknemer krijgt per jaar minstens 4 keer de uren van 1 week.",
+   "why": "Per jaar krijg je minstens 4 keer het aantal uren dat je per week werkt.",
    "talk": "Waar kun je zien hoeveel uren je hebt?",
    "label": "Ondernemersplein, vakantie",
    "bron_url": "https://ondernemersplein.overheid.nl/wetten-en-regels/vakantierecht/",
@@ -27,15 +27,15 @@
    "text": "Je baas moet je pauze altijd betalen.",
    "klopt": false,
    "why": "In de pauze krijg je meestal geen loon, tenzij dat is afgesproken.",
-   "talk": "Waar staat zo een afspraak?",
+   "talk": "Waar staat zo'n afspraak?",
    "label": "Rijksoverheid, pauzes",
    "bron_url": "https://www.rijksoverheid.nl/vraag-en-antwoord/werktijden/wettelijke-regels-pauzes-tijdens-werk",
    "gelezen": "2026-12-23"
   },
   {
-   "text": "Je baas moet je elke maand een loonstrook geven.",
+   "text": "Volgens de wet moet je baas je elke maand een loonstrook geven.",
    "klopt": false,
-   "why": "Verplicht bij je eerste loon en als er iets verandert.",
+   "why": "Het moet bij je eerste loon en als er iets verandert.",
    "talk": "Waarom is het handig om elke loonstrook te bewaren?",
    "label": "Rijksoverheid, loonstrook",
    "bron_url": "https://www.rijksoverheid.nl/themas/werk/arbeidsovereenkomst-en-cao/vraag-en-antwoord/arbeidsovereenkomst-en-cao/wat-staat-er-op-mijn-loonstrook",

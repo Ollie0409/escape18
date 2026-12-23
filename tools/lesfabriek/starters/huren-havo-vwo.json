@@ -33,9 +33,9 @@
    "gelezen": "2026-12-23"
   },
   {
-   "text": "Voor studenten kan een tijdelijk huurcontract nog steeds.",
+   "text": "Sommige studenten kunnen nog een tijdelijk huurcontract krijgen.",
    "klopt": true,
-   "why": "Studenten horen bij de groepen waarvoor dit mag.",
+   "why": "Dat mag als je voor je studie tijdelijk in een andere gemeente huurt.",
    "talk": "Waarom maakt de wet voor studenten een uitzondering?",
    "label": "Rijksoverheid, huurcontracten",
    "bron_url": "https://www.rijksoverheid.nl/actueel/nieuws/2024/06/07/wet-vaste-huurcontracten-vanaf-1-juli-2024-van-kracht",
@@ -44,16 +44,16 @@
   {
    "text": "Een klacht over intimidatie door je verhuurder gaat naar de Huurcommissie.",
    "klopt": false,
-   "why": "Vanaf 2027 ga je naar het meldpunt verhuurgedrag van je gemeente.",
+   "why": "Daarvoor is het meldpunt verhuurgedrag van je gemeente.",
    "talk": "Wat zou je noteren als een verhuurder je onder druk zet?",
    "label": "Huurcommissie, nieuwe wet",
    "bron_url": "https://www.huurcommissie.nl/onderwerpen/wet--en-regelgeving/de-wet-toekomstbestendige-huurcommissie",
    "gelezen": "2026-12-23"
   },
   {
-   "text": "Vertrek je zonder schade of schuld, dan is je borg binnen 14 dagen terug.",
+   "text": "Stopt je huur en is er niets te verrekenen, dan moet de borg binnen 14 dagen terug.",
    "klopt": true,
-   "why": "Met aftrek van kosten heeft de verhuurder 30 dagen.",
+   "why": "Gaan er wel kosten af, dan heeft de verhuurder 30 dagen.",
    "talk": "Hoe leg je vast hoe een kamer eruitzag bij vertrek?",
    "label": "Rijksoverheid, borg",
    "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
