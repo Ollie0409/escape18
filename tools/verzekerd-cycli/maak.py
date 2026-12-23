@@ -70,8 +70,8 @@ def fouten(L):
     rec = [S['recall'] for i, S in stappen(L) if S.get('recall')]
     if len(rec) != 2 or any(S['recall'] >= i for i, S in stappen(L) if S.get('recall')): F.append('er moeten twee terugblikvragen zijn, over een uitleg van minstens twee rondes eerder')
     for R in L['rounds']:
-        w = sum(len(s['say'].split()) for s in R['slides'])
-        if not 60 <= w / 2.4 <= 75: F.append(f'{R["short"]}: uitleg duurt {w / 2.4:.0f} s bij 2,4 woorden per seconde (60 tot 75)')
+        w = sum(len(s['say'].split()) for s in R['slides']) / 2.4 + .2 * sum(len(zinnen(s['say'])) for s in R['slides'])  # plus de spatie per zin
+        if not 60 <= w <= 75: F.append(f'{R["short"]}: uitleg duurt {w:.0f} s bij 2,4 woorden per seconde (60 tot 75)')
         for s in R['slides'][1:]:
             if max(n for z, n in zinnen(s['say'])) != 3: F.append(f'{R["short"]}: niet elke tegel komt in beeld')
     if sum(s for k, s, x in L['plan']) > 45 * 60: F.append('plan is langer dan 45 minuten')
