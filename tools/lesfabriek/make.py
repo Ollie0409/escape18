@@ -8,8 +8,9 @@
                                                          the older lessons predate those rules and are listed, not failed);
                                                       3. every page with a CSP meta tag passes tools/csp.py, and every les/ page has one;
                                                       4. every relative href and src in the site resolves (linkcheck.py);
-                                                      5. Route 18, Verzekerd and the vmbo and mbo v1.2 lessons: no room text takes over 5 or more words of a
-                                                         check question (checkoverlap.py, pilotafwijking 4 and concept-afwijking 8, 9 and 10).
+                                                      5. Route 18, Verzekerd and the vmbo and mbo lessons: no room text takes over 5 or more words of a
+                                                         check question (checkoverlap.py, pilotafwijking 4 and concept-afwijking 8, 9 and 10);
+                                                      6. the class board of the vmbo and mbo lessons (doe_bord.py --check).
   python3 tools/lesfabriek/make.py build [page ...]   build topic-engine pages from src into the repository (all pages if none
                                                       given), then run the CSP check on them.
   python3 tools/lesfabriek/make.py pdf <slug> ...     rebuild docent.pdf, and for a listed lesson also the checklist dag 1 and the
@@ -75,6 +76,8 @@ def check():
     print('5. no lesson on the test (Route 18, Verzekerd, je-eerste-maand-vmbo and eerste-bijbaan-mbo; afwijking 4, 8, 9 and 10): no room text takes over 5 or more words of a check question')
     for k in ('route-18', 'verzekerd', 'je-eerste-maand-vmbo', 'eerste-bijbaan-mbo'):  # vmbo en mbo v1.2: concept-afwijking 9 en 10
         bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/{k}.json', '--quiet']) != 0
+    print('6. the class board of je-eerste-maand-vmbo and eerste-bijbaan-mbo (doe_bord.py): the files, 60 seconds per briefing, 45 minutes')
+    bad += run([PY, f'{F}/doe_bord.py', '--check']) != 0
     print('check: ' + ('OK' if not bad else f'{bad} problem(s)'))
     return 1 if bad else 0
 

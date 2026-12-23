@@ -9,9 +9,9 @@ drempel = float(sys.argv[sys.argv.index('--drempel') + 1]) if '--drempel' in sys
 d = json.load(open(pad, encoding='utf-8'))
 def items():
     for r in d['rooms']:
-        if r.get('recall'): yield r['id'] + '/recall', r['recall']
+        if r.get('recall') and [o[1] for o in r['recall']['options']] != ['Klopt', 'Klopt niet']: yield r['id'] + '/recall', r['recall']  # Klopt of Klopt niet: de knoppen zeggen niets over het antwoord
         for q in r.get('questions', []):
-            if q.get('options') and q.get('correct') is not None: yield q['id'], q
+            if q.get('options') and q.get('correct') is not None and not (d.get('doe') and q.get('type') == 'multi'): yield q['id'], q  # een budget (doe.html.tpl): kaartjes met een prijs, geen antwoorden
     for k in ('A', 'B'):
         for q in d['check'][k]: yield 'check-' + q['id'], q
 strikt = '--strikt' in sys.argv

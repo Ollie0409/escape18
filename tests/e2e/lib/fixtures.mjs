@@ -140,6 +140,8 @@ export async function playLesson(page, L, opts = {}) {
       const $ = s => document.querySelector(s);
       if ($('form[data-form="start"]')) return 'start';
       if ($('form[data-form="check"]')) return 'check-' + $('form[data-form="check"]').dataset.phase;
+      if ($('#cycode') || $('#cyklasin')) return 'brief'; // gok, kijk, doe (doe.html.tpl): the start code of a mission
+      if ($('.cy-mis')) return 'mis';
       if ($('[data-boss]') || $('.bx-hud')) return 'boss'; // Route 18 v1.2 eindbaas
       if ($('#opennext')) return 'open';
       if ($('#pskip')) return 'stop';
@@ -164,8 +166,14 @@ export async function playLesson(page, L, opts = {}) {
         const Q = checkQ(L, n.slice(2));
         const v = opts.checkWrong ? Q.options.find(o => o[0] !== Q.correct)[0] : Q.correct;
         await page.locator(`form[data-form="check"] input[name="${n}"][value="${v}"]`).check();
+        if (await page.locator('#cknext').count() && await page.locator('#cknext').isVisible()) await page.locator('#cknext').click(); // doe.html.tpl: one question per screen
       }
       await page.locator('form[data-form="check"] button[type="submit"]').click();
+    } else if (view === 'brief') { // the code comes from the board; the page gives it to tests (window.E18_CYCLI)
+      if (await page.locator('#cyklasin').count()) { await page.locator('#cyklasin').fill('KQ7MP'); await page.locator('#cyklassave').click(); continue; }
+      const c = await page.evaluate(() => window.E18_CYCLI.code(window.E18_CYCLI.state().ri + 1, 0)); await page.locator('#cycode').fill(String(c)); await page.locator('#cystart').click();
+    } else if (view === 'mis') {
+      await playStep(page, L, opts);
     } else if (view === 'pro') {
       await page.locator('#progo').click();
     } else if (view === 'recall') { // no star, no penalty, nothing sent: opts.recallWrong taps a wrong option
@@ -236,6 +244,29 @@ export async function playLesson(page, L, opts = {}) {
 // opts.mailFinds: how many signs of the fake mail to tap (default all), opts.stay: stay on the end screen (else on to the end screen of the lesson),
 // opts.max: stop before the item after that many (the boss keeps running).
 // Returns the item types seen.
+// One screen of a mission (gok, kijk, doe): Weet je nog?, a task, the note, the open lock. opts.wrongFirst: the first try wrong; opts.bonus: also the Turbo.
+export async function playStep(page, L, opts = {}) {
+  const st = await page.evaluate(() => window.E18_CYCLI.state()), c = st.cy, M = L.cycli.missions[st.ri], tap = async s => { await page.locator(s).first().click(); };
+  if (c.ph === 'recall') { if (!c.rc) await tap(`[data-act="cy-rc"][data-v="${M.recall.ok !== !!opts.recallWrong ? 'ja' : 'nee'}"]`); return tap('#cyrcnext'); }
+  if (c.ph === 'clue') return tap('#cygo');
+  if (c.ph === 'open' || c.ph === 'half') return tap(opts.bonus && c.turbo !== 'done' && await page.locator('#cyturbo').count() ? '#cyturbo' : '#cynext');
+  const Q = c.ph === 'turbo' ? M.turbo : M.steps[c.k];
+  if (await page.locator('#cyafter').count()) return tap('#cyafter');
+  if (opts.hints && await page.locator('#cypeek').count() && !(c.peeked || {})[Q.id]) { await tap('#cypeek'); await tap('#cypeekx'); }
+  return doStep(page, Q, !!opts.wrongFirst && !((c.st[Q.id] || {}).tries));
+}
+export async function doStep(page, Q, wrong) {
+  const tap = async s => { await page.locator(s).first().click(); };
+  if (Q.kind === 'veeg') { const n0 = Q.cards.length; const one = async (x, w) => { const v = w ? (x.good === Q.left[0] ? Q.right[0] : Q.left[0]) : x.good; await tap(`[data-act="cy-veeg"][data-v="${v}"]`); };
+    for (let i = 0; i < n0; i++) await one(Q.cards[i], wrong && i === 0); if (wrong) await one(Q.cards[0], false); return; }
+  if (Q.kind === 'lijn') { const put = async (i, v) => { await tap(`[data-act="cy-l-pick"][data-v="${i}"]`); await tap(`[data-act="cy-l-put"][data-v="${v}"]`); };
+    for (const [i] of Q.rows) await put(i, wrong && i === Q.rows[0][0] ? Q.buckets.find(b => b[0] !== Q.correct[i])[0] : Q.correct[i]); await tap('[data-cy="line-ok"]'); if (wrong) { await put(Q.rows[0][0], Q.correct[Q.rows[0][0]]); await tap('[data-cy="line-ok"]'); } return; }
+  if (Q.kind === 'tik') { const bad = Q.lines.find(l => !Q.correct.includes(l[0]))[0]; if (wrong) { await tap(`[data-cy="tik"][data-v="${bad}"]`); await tap('[data-cy="tik-ok"]'); await tap(`[data-cy="tik"][data-v="${bad}"]`); } for (const v of Q.correct) await tap(`[data-cy="tik"][data-v="${v}"]`); await tap('[data-cy="tik-ok"]'); }
+  else if (Q.kind === 'chat') { if (wrong) await tap(`[data-cy="chat"][data-v="${Q.options.find(o => o[0] !== Q.correct)[0]}"]`); await tap(`[data-cy="chat"][data-v="${Q.correct}"]`); }
+  else if (Q.kind === 'schuif') { const to = async n => { for (let i = 0; i < 40; i++) { const v = Number(await page.locator('#cysrange').inputValue()); if (v === n) return; await tap(`[data-act="cy-s-step"][data-v="${v > n ? -1 : 1}"]`); } }; if (wrong) { await to(Q.answer + 1); await tap('[data-cy="slider-ok"]'); } await to(Q.answer); await tap('[data-cy="slider-ok"]'); }
+  else if (Q.kind === 'budget') { if (wrong) await tap('[data-cy="bud-ok"]'); for (const i of Q.items.filter(x => x.must)) await tap(`[data-cy="bud"][data-v="${i.id}"]`); await tap('[data-cy="bud-ok"]'); }
+  await tap('#cyafter');
+}
 export async function playBoss(page, L, opts = {}) {
   const B = L.boss, seen = [], norm2 = s => String(s || '').replace(/\s+/g, ' ').trim();
   if (await page.locator('#bossgo').count()) await page.locator('#bossgo').click();

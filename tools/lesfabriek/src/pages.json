@@ -18,10 +18,10 @@
   "engine_sha1": "48a8994f20d6a59dbf515e51aae1f313d1136039"
  },
  "eerste-bijbaan-mbo": {
-  "engine": "zaken.html.tpl",
-  "build": "eerste-bijbaan-mbo-v1.2-20261220-ac32cff",
-  "data_sha1": "65bfc6b9e7f2097018c59ab7ad2816a03072057c",
-  "engine_sha1": "211e399608e721d68ac8f7eb0cdad44fdc8472de"
+  "engine": "doe.html.tpl",
+  "build": "eerste-bijbaan-mbo-v1.3-20261223-6d155c8",
+  "data_sha1": "a1cdfc9a094966aa37eb7af2b208e8d8ca26f84a",
+  "engine_sha1": "b97283f36ff9faeda5daed076fea3afff5b7e97f"
  },
  "eerste-bijbaan-mbo-v11": {
   "engine": "eerste-bijbaan-mbo.html.tpl",
@@ -115,10 +115,10 @@
   "engine_sha1": "700e45b83c325c8ef90c68181f81a649bbf1644f"
  },
  "je-eerste-maand-vmbo": {
-  "engine": "zaken.html.tpl",
-  "build": "je-eerste-maand-vmbo-v1.2-20261220-2a26938",
-  "data_sha1": "edb3d048126be86cdfa003c035d906181962dcc2",
-  "engine_sha1": "211e399608e721d68ac8f7eb0cdad44fdc8472de"
+  "engine": "doe.html.tpl",
+  "build": "je-eerste-maand-vmbo-v1.3-20261223-8ed0818",
+  "data_sha1": "45f5bfb873c54059e06b14d04108f5ecb987cf06",
+  "engine_sha1": "b97283f36ff9faeda5daed076fea3afff5b7e97f"
  },
  "kopen-onder-druk": {
   "engine": "huurder-rechten.html.tpl",
