@@ -973,13 +973,13 @@
       [
        "o5",
        "Informatica",
-       "universiteit (wo-bachelor)",
+       "universiteit",
        "nee"
       ],
       [
        "o6",
        "Bewegingswetenschappen",
-       "universiteit (wo-bachelor)",
+       "universiteit",
        "nee"
       ]
      ],
@@ -1199,7 +1199,7 @@
       "sami"
      ],
      "prompt": "Wat antwoord je Sami?",
-     "task": "Wat klopt met regel 4?",
+     "task": "",
      "options": [
       [
        "a",
@@ -1207,15 +1207,15 @@
       ],
       [
        "b",
-       "Je hebt geen recht meer op toelating. Bel de opleiding: soms kan het nog."
+       "Geen recht meer op toelating. Bel: soms kan het nog."
       ],
       [
        "c",
-       "Je bent te laat. Dit jaar kun je nergens meer beginnen."
+       "Te laat. Dit jaar kun je nergens meer beginnen."
       ],
       [
        "d",
-       "Na 1 mei moet je eerst een heel jaar wachten. Pas dan mag je je weer aanmelden."
+       "Je moet een heel jaar wachten. Dan pas weer aanmelden."
       ]
      ],
      "correct": "b",

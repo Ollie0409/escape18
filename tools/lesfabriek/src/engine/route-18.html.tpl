@@ -1989,7 +1989,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     v12ProgSr: (k, n) => `${k} van ${n} zaken gesloten`,
     v12Example: 'Voorbeeld, al uitgewerkt:', v12RecallH: 'Weet je nog?', v12RecallSub: 'Eén vraag over de vorige zaak. Zonder te kijken. Geen ster en geen straf.', v12RecallOk: 'Goed onthouden!',
     v12RecallNo: 'Niet helemaal. Het goede antwoord:', v12RecallNext: i => `Eerst één vraag over zaak ${i - 1}. Daarna zaak ${i}.`,
-    v12Bonus: 'Bonuspuzzel', v12BonusH: 'Bonuspuzzel', v12BonusText: 'Jullie liggen voor op schema. Doe een bonuspuzzel. In één keer goed? Dan een extra ster. Een fout kost jullie niets.',
+    v12Bonus: 'Bonuspuzzel', v12BonusH: 'Bonuspuzzel', v12BonusText: 'Jullie liggen voor. In één keer goed is een extra ster. Fout kost niets.',
     v12BonusGo: 'Doe de bonus', v12BonusSkip: 'Door zonder bonus', v12BonusBack: 'Terug naar het briefje', v12Right: 'Goed geplaatst', v12Wrong: x => `Hoort bij: ${x}`, v12Found: 'Fout gevonden', v12Missed: 'Deze fout zag je niet', v12NotErr: 'Klopt wel',
     v12Note: 'Briefje', v12Digit: d => `Cijfer ${d}`, v12Notes: 'Jullie briefjes, in de volgorde waarin jullie speelden', v12Kast: 'Op de kast plakt een briefje:',
     v12Roles1: 'Lezer (links) leest zacht voor. Klikker (rechts) tikt als jullie het eens zijn.',
@@ -2304,7 +2304,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     accRules: () => ['Samen op één scherm. De bestuurder tikt, de checker vraagt: waarom?', 'In één keer goed: een ster. Bij de tweede keer goed: een halve ster.', 'Vier sloten open? Dan kraken jullie de kast. De andere spelregels komen per zaak.'],
     accProjRules: s => ['Bestuurder tikt. Checker vraagt: waarom?', `Fout? Eerst ${s} seconden lezen.`, 'Wissel bij elke zaak.'], v13New: 'Nieuw:',
     // fixed roles (23 Dec 2026): the reader of v1.2 is the checker, the other pupil the driver; they swap every case
-    v12Lezer: who => `Checker: ${who}`, v12Roles1: 'Links is de checker: leest voor en vraagt waarom. Rechts is de bestuurder: tikt als jullie het eens zijn.', v12Swap: (a, b) => `Wissel! Nu is ${a} de checker en ${b} de bestuurder.`,
+    v12Lezer: who => `Checker: ${who}`, v12Roles1: 'Links checkt: lees voor, vraag waarom. Rechts tikt als jullie het eens zijn.', v12Swap: (a, b) => `Wissel! ${a} checkt, ${b.toLowerCase()} tikt.`,
     toDigit: 'Zaak sluiten', v12NextIntro: (i, n) => (i === n ? 'Laatste zaak! ' : '') + (stdQs(L.rooms[i - 1]).length < 2 ? `Zaak ${i} van ${n}, kort: 1 puzzel, dan gaat slot ${i} open.` : `Zaak ${i} van ${n}: 2 puzzels, dan gaat slot ${i} open.`),
     v12NextQ1: i => stdQs(L.rooms[i - 1]).length < 2 ? `Eén puzzel. Daarna gaat slot ${i} open.` : `Puzzel 1 van 2. Daarna nog 1, dan slot ${i}.`, v12NextDone2: i => `Zeg het hardop, dan gaat slot ${i} open.`,
     v13NextCall: 'Een telefoontje tussendoor. Geen ster, geen straf.', v13ShortL: 'Korte versie: één puzzel. Zo halen jullie alle vier de sloten.',
@@ -2312,9 +2312,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     v13GokOk: 'Goed gegokt. Lees even waarom het klopt.', v13ZNudge: 'Jullie waren zeker. Toch klopt er iets niet.', v13GNudge: 'Een gok mag mis zijn.',
     v13Joker: 'Zet de joker in', v13JokerSub: 'Eén per les. Nu goed? Dan toch een hele ster.', v13JokerOn: 'Joker ingezet. Gebruik gerust de hint. Nu goed? Dan toch een hele ster.', v13JokerChip: '1 joker', v13JokerGot: 'Joker! Toch een hele ster.',
     v13FirstH: 'Raak!', v13FirstT: 'De eerste puzzel is opgelost.',
-    v13WhyH: i => `Zeg hardop waarom. Dan gaat slot ${i} open.`, v13WhyT: (a, b) => `De checker (${a}) vraagt: waarom? De bestuurder (${b}) maakt de zin af:`, v13WhyGo: i => `Gezegd! Open slot ${i}`, v13WhyWait: 'Eerst hardop zeggen ...', v13WhyM: 'Zo kun je het zeggen:',
+    v13WhyH: i => `Zeg hardop waarom. Dan gaat slot ${i} open.`, v13WhyT: (a, b) => `De bestuurder (${b}) maakt de zin af:`, v13WhyGo: i => `Gezegd! Open slot ${i}`, v13WhyWait: 'Eerst hardop zeggen ...', v13WhyM: 'Zo kun je het zeggen:',
     v13CallK: z => `Telefoon! Terug naar zaak ${z}`, v13CallH: x => `${x} belt`, v13CallOk: 'Goed geholpen!', v13CallNo: 'Niet helemaal.', v13CallNext: 'Ophangen en verder',
-    v13VeegN: (k, n) => `Kaart ${k} van ${n}`, v13VeegHint: 'Veeg de kaart, of tik op een knop.', v13VeegRev: 'Klopt het zo? Je kunt nog wisselen.', v13LineAll: 'Alles staat op de tijdlijn. Klopt het? Kies zeker of gok.',
+    v13VeegN: (k, n) => `Kaart ${k} van ${n}`, v13VeegHint: 'Veeg of tik.', v13VeegKeys: 'Pijltjes werken ook.', v13LineTurn: x => `<b>${esc(x)}</b>: tik de datum.`, v13VeegRev: 'Klopt het zo? Je kunt nog wisselen.', v13LineAll: 'Alles staat op de tijdlijn. Klopt het? Kies zeker of gok.',
     v13SpN: (i, n) => `${i} van ${n}`, v13SpScore: (a, n) => `${a} goed, ${n} spoedzaken`, v13SpOk: 'Goed!', v13SpVolt: 'Voltreffer: zeker én goed!', v13SpNo: 'Niet goed.', v13SpZNo: 'Je was zeker, maar dit klopt niet.', v13SpNext: 'Volgende spoedzaak', v13SpLast: 'Klaar',
     v13SpEnd: (a, n) => `${a} van de ${n} spoedzaken goed`, v13SpAll: 'Mevrouw Bakker kan jullie wel aannemen. Nu de eindcheck.', v13SpSome: 'Knap: dit waren de moeilijkste. Nu de eindcheck.', v13SpLate: 'Tijd! De klastimer staat op 00:00. Nu de eindcheck. Neem rustig de tijd.',
     bxMiniH: 'Nog één klap: de eindbaas', bxMiniT: (s, n) => `Er wachten nog leerlingen. Jullie hebben ${s} seconden. Help er ${n}, dan is de eindbaas verslagen.`, bxMiniDone: 'De tijd is op. Goed gewerkt!', bxMiniEnd: (a, w) => w ? 'Jullie hielpen de laatste leerlingen. Mevrouw Bakker kan naar huis!' : a ? `Jullie hielpen nog ${a} ${a === 1 ? 'leerling' : 'leerlingen'}.` : 'Dit waren snelle vragen. Kijk hieronder wat klopt.', bxMiniOpen: 'Na de eindcheck: nog één klap, de eindbaas.', v13BxQueue: 'De rij is klaar. Goed gewerkt!', v13PlanThuis: 'Een open dag is niet thuis. Kies een andere plek.',
@@ -2761,14 +2761,14 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
 
   // ----- swipe cards and the time line inside the cases (the forms of the eindbaas; the answer keeps the shape of a sort) -----
-  const v13LineO = () => ({ p: 'zl', act: 'zl', T: { turn: x => t('bxLineTurn', x), pickOne: t('bxLinePick'), all: t('v13LineAll'), tray: t('bxLineTray'), trayEmpty: t('bxLineTrayEmpty'), line: t('bxLineL'), here: t('bxLineHere'), move: t('bxLineMove') } });
+  const v13LineO = () => ({ p: 'zl', act: 'zl', T: { turn: x => t('v13LineTurn', x), pickOne: t('bxLinePick'), all: t('v13LineAll'), tray: t('bxLineTray'), trayEmpty: t('bxLineTrayEmpty'), line: t('bxLineL'), here: t('bxLineHere'), move: t('bxLineMove') } });
   const v13LineQ = Q => ({ rows: Q.items.map(x => [x[0], x[1]]), buckets: Q.buckets, correct: Q.correct, end: Q.end || '' });
   const v13VeegOn = () => { const q = S.view === 'q' && run() && run().q; return !!q && v13Ask(q) && (ques().layout === 'veeg' || ques().layout === 'tik') && ques().items.some(([i]) => !(q.sorted || {})[i]); };
   function v13Form(Q, q, lock) { // the view of a sort puzzle as swipe cards or as a time line, for the first answer; '' for the rows with radio buttons
     if (!V13 || Q.type !== 'sort' || !v13Ask(q)) return '';
     if (Q.layout === 'veeg') { const s = q.sorted || {}, left = Q.items.filter(([i]) => !s[i]), n = Q.items.length; if (!left.length) return ''; const [id, x] = left[0], k = n - left.length + 1, [A, Z] = Q.buckets;
       return `<div class="v13-veeg" data-veeg="${esc(id)}"><p class="v13-veegn"><span class="v13-dots" aria-hidden="true">${Q.items.map((y, i) => `<i class="${i < k - 1 ? 'on' : i === k - 1 ? 'now' : ''}"></i>`).join('')}</span>${esc(t('v13VeegN', k, n))}</p>${VORM.swipeHtml({ id: 'v13card', act: 'veeg', left: [A[0], A[1], '←'], right: [Z[0], Z[1], '→'],
-        hint: k === 1 ? t('v13VeegHint') : '', hintWide: t('bxSwipeKeys'), head: `<h3 class="v13-veegt" id="v13cardh" tabindex="-1">${esc(x)}</h3>` })}</div>`; }
+        hint: k === 1 ? t('v13VeegHint') : '', hintWide: t('v13VeegKeys'), head: `<h3 class="v13-veegt" id="v13cardh" tabindex="-1">${esc(x)}</h3>` })}</div>`; }
     if (Q.layout === 'tik') { const s = q.sorted || {}, left = Q.items.filter(([i]) => !s[i]), n = Q.items.length; if (!left.length) return ''; const [id, x] = left[0], k = n - left.length + 1; // one card, one tap on a choice
       return `<div class="v13-veeg v13-tik" data-veeg="${esc(id)}"><p class="v13-veegn"><span class="v13-dots" aria-hidden="true">${Q.items.map((y, i) => `<i class="${i < k - 1 ? 'on' : i === k - 1 ? 'now' : ''}"></i>`).join('')}</span>${esc(t('v13VeegN', k, n))}</p><div class="v13-tikc" id="v13card"><h3 class="v13-veegt" id="v13cardh" tabindex="-1">${esc(x)}</h3></div><div class="v13-tikb" role="group" aria-labelledby="v13cardh">${Q.buckets.map(([b, lab]) => `<button type="button" class="btn ghost" data-act="veeg" data-v="${esc(b)}">${esc(lab)}</button>`).join('')}</div></div>`; }
     if (Q.layout === 'lijn') { const X = v13LineQ(Q), st = q.ln = VORM.lineState(X, q.ln); q.sorted = st.put;
