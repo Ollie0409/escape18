@@ -49,52 +49,52 @@ window.E18_BORD = {
   ],
   [
    "reveal3",
-   977,
+   1007,
    "Slot 2 open, nepmail"
   ],
   [
    "brief3",
-   1017,
+   1047,
    "Briefing 3"
   ],
   [
    "mis3",
-   1100,
+   1130,
    "Missie 3"
   ],
   [
    "reveal4",
-   1270,
+   1300,
    "Slot 3 open"
   ],
   [
    "brief4",
-   1285,
+   1315,
    "Briefing 4"
   ],
   [
    "mis4",
-   1363,
+   1393,
    "Missie 4"
   ],
   [
    "kast",
-   1543,
+   1558,
    "Slot 4 open, de archiefkast"
   ],
   [
    "eindcheck",
-   1662,
+   1677,
    "Eindcheck"
   ],
   [
    "eindbaas",
-   1782,
+   1797,
    "Eindbaas"
   ],
   [
    "eindscherm",
-   1983,
+   2007,
    "Eindscherm"
   ],
   [
@@ -244,7 +244,7 @@ window.E18_BORD = {
    "file": "briefing-zaak2-stem.mp4",
    "dur": 95.08,
    "pauseAt": 36.15,
-   "sec": 200,
+   "sec": 230,
    "guess": {
     "q": "Fenna twijfelt in december. Maakt het voor haar geld uit wanneer ze stopt?",
     "a": [
@@ -461,13 +461,13 @@ window.E18_BORD = {
   {
    "n": 4,
    "room": "z4-kijken",
-   "title": "De balie",
+   "title": "De spijtbalie",
    "icon": "oog",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak4-stem.mp4",
    "file": "briefing-zaak4-stem.mp4",
    "dur": 72.24,
    "pauseAt": 27.95,
-   "sec": 180,
+   "sec": 165,
    "guess": {
     "q": "Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest ze?",
     "a": [
@@ -476,7 +476,7 @@ window.E18_BORD = {
     ],
     "right": 0
    },
-   "watch": "Gok mee met je vingers. Let op: wat wil iemand weten?",
+   "watch": "Gok mee met je vingers. Let op: welke dag laat wat zien?",
    "sum": {
     "head": "KIJKEN · DIT NEEM JE MEE",
     "gap": 3,
@@ -514,7 +514,7 @@ window.E18_BORD = {
    },
    "turbo": "Turbo: haalt Lina haar kijkdag?",
    "steps": [
-    "Kies 4 keer",
+    "Draai de tijd terug",
     "Klopt het?"
    ],
    "script": [
@@ -620,7 +620,7 @@ window.E18_BORD = {
  "after": {
   "kastSec": 119,
   "kastHalfSec": 119,
-  "bossEndSec": 440,
+  "bossEndSec": 449,
   "kastGraceSec": 30,
   "caseSec": 310,
   "lateSec": 600,
@@ -700,6 +700,6 @@ window.E18_BORD = {
   "De routekaart",
   "Het archief",
   "De deadlines",
-  "De balie"
+  "De spijtbalie"
  ]
 };

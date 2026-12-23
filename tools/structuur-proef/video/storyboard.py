@@ -119,7 +119,7 @@ ZAAK2 = dict(name='briefing-zaak2', title='Route 18 · briefing zaak 2 · concep
   note='Samenvatting (remember van zaak 2). Ook de kaart Terugkijken'),
  block('Z9',
   seg('Jullie missie: check de kaartjes met de drie punten.', MGS('tiles', tiles=[['Punt 1?', 'eerste keer?'], ['Punt 2?', 'vóór 1 februari?'], ['Punt 3?', 'niet opnieuw?']], at=['m0+0.8s', 'm0+1.6s', 'm0+2.4s'], sfx=[('m0+0.8s', 'klik'), ('m0+1.6s', 'klik'), ('m0+2.4s', 'klik')])),
-  seg('Open zaak 2.', MGS('clock', **{'from': 200}, speed=1, texts=[T('MISSIE 2 · OP JE LAPTOP', '0.15s', (960, 760), 'pill')], tr=('zoom', 0.22), sfx=[(0.0, 'klap'), ('0.5s', 'tik'), ('1.5s', 'tik')])),
+  seg('Open zaak 2.', MGS('clock', **{'from': 230}, speed=1, texts=[T('MISSIE 2 · OP JE LAPTOP', '0.15s', (960, 760), 'pill')], tr=('zoom', 0.22), sfx=[(0.0, 'klap'), ('0.5s', 'tik'), ('1.5s', 'tik')])),
   tts='Jullie missie: check de kaartjes met de drie punten. Open zaak twee.',
   note='Overdracht naar de laptop'),
 ])
@@ -192,7 +192,7 @@ ZAAK4 = dict(name='briefing-zaak4', title='Route 18 · briefing zaak 4 · concep
   note='Samenvatting (remember van zaak 4). Ook de kaart Terugkijken'),
  block('Z8',
   seg('Jullie missie: help vier leerlingen een dag kiezen. Beantwoord dan zes vragen.', MGS('tiles', tiles=[['Wat wil je?', 'weten'], ['Welke dag?', 'kiezen'], ['Zes vragen', 'klopt het?']], at=['m0+0.8s', 'm0+1.6s', 'm0+2.4s'], sfx=[('m0+0.8s', 'klik'), ('m0+1.6s', 'klik'), ('m0+2.4s', 'klik')])),
-  seg('Open zaak 4.', MGS('clock', **{'from': 180}, speed=1, texts=[T('MISSIE 4 · OP JE LAPTOP', '0.15s', (960, 760), 'pill')], tr=('zoom', 0.22), sfx=[(0.0, 'klap'), ('0.5s', 'tik'), ('1.5s', 'tik')])),
+  seg('Open zaak 4.', MGS('clock', **{'from': 165}, speed=1, texts=[T('MISSIE 4 · OP JE LAPTOP', '0.15s', (960, 760), 'pill')], tr=('zoom', 0.22), sfx=[(0.0, 'klap'), ('0.5s', 'tik'), ('1.5s', 'tik')])),
   tts='Jullie missie: help vier leerlingen een dag kiezen. Beantwoord dan zes vragen. Open zaak vier.',
   note='Overdracht naar de laptop'),
 ])

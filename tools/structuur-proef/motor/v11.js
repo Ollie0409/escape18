@@ -91,7 +91,7 @@
       <div class="row"><button class="btn ghost small" data-act="print-plan">${esc(t('v13PlanPrint'))}</button><button type="button" class="btn ghost small" data-doe="edit">${esc(DOES.edit)}</button></div>`
       : `${chips.length && !q ? `<p class="cy-doechips"><span class="sr">${esc(DOES.chips)}: </span>${chips.map(x => `<span>${esc(x)}</span>`).join('')}<button type="button" class="btn ghost small" data-doe="again">${esc(DOES.again)}</button></p>` : ''}${doeBody(a)}`;
     const take = `<details class="card esc-wide esc-take v13-take"><summary>${esc(t('v13TakeH'))}</summary><ul>${L.rooms.filter(R => remText(R)).map(R => `<li>${esc(remText(R))}</li>`).join('')}</ul></details>`;
-    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(DOE.h)}</h1><p class="cy-doewho"><b id="cydwho">${esc(DOE.who[d.n])}</b> ${!made ? esc(DOE.lead[d.n]) : ''}</p>
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(DOE.h)}</h1>${cyEindHtml()}<p class="cy-doewho"><b id="cydwho">${esc(DOE.who[d.n])}</b> ${!made ? esc(DOE.lead[d.n]) : ''}</p>
       <section class="card esc-wide print-me cy-doebox" aria-labelledby="v13endh">${made ? doeCard(a, d.n + 1) + main + other : main + other}</section><p class="note" id="cydslip">${esc(made ? DOES.slip2 : DOES.slip)}</p><p class="note v13-local">${esc(t('v13Local'))}</p>${take}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}${SPEELTEST ? playCard(r) : ''}`;
   }
   function doeMade() { const a = doeA(), id = '#cydcard' + (doeSt().n + 1); a.err = ''; a.cal = false; a.made = true; v13Snd('unlock'); render(id, true); inView(id); } // one tap on Gedaan or on a day finishes the step

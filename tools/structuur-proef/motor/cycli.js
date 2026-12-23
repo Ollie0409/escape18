@@ -42,7 +42,7 @@
     stepsL: 'Stappen van de missie', recallS: 'Weet je nog?', turboS: 'Turbo', now: ' (nu)',
     clockSr: 'Tijd voor de missie: ', peek: 'Terugkijken', peekCost: 'kost je ster', peekKort: 'Steun',
     peekClose: 'Terug naar de missie', peekUsed: 'Terugkijken gebruikt: geen ster voor deze opdracht.', leesL: 'Kort', leesTip: 'Weinig tekst: aan of uit', zeg: 'Lees voor', zegStop: 'Stop',
-    ok: '✓ Goed.', no: 'Nog niet.', firstRight: (a, n) => `${a} van de ${n} in één keer.`, swipeHint: 'Veeg of tik.', swipeWide: 'Pijltjestoetsen werken ook.',
+    ok: '✓ Goed.', no: 'Nog niet.', firstRight: (a, n) => `${a} van de ${n} in één keer.`, swipeHint: 'Veeg of tik.',
     kiesHint: 'Tik, of toets 1, 2 of 3.', pos: (i, n) => `Kaart ${i} van ${n}`, redo: (i, n) => `Nog een keer: kaart ${i} van ${n}`,
     lineT: { turn: x => `Waar hoort <b>${esc(x)}</b>? Tik op een plek op de lijn.`, pickOne: 'Tik op een kaart om hem te kiezen.', all: 'Alle kaarten liggen. Klopt het? Tik op Controleer.',
       tray: 'Kaarten zonder plek', trayEmpty: 'Alle kaarten liggen op de lijn.', line: 'De lijn', here: 'leg de kaart hier', move: 'tik om te verplaatsen' },
@@ -220,7 +220,7 @@
     const id = s.queue[s.i], card = cyDeck(St).find(x => x.id === id); if (!card) return; const ok = v === card.good;
     if (St.kind === 'veeg') VORM.swipeFly(cardEl || document.getElementById('cycard'), v, ok);
     if (!s.redo) { s.first[id] = ok; s.pick[id] = v; } else if (ok) s.fixed[id] = true;
-    if (St.kind === 'lijn' && ok) s.line.put[id] = v; if (!ok) cyMis(St, s);
+    if (St.kind === 'lijn' && ok) s.line.put[id] = v; if (!ok) cyMis(St, s); else if (St.id === cySpijtId) { const r = run(); r.cyTerug = Object.assign({}, r.cyTerug, { [id]: true }); }
     s.fb = { ok, text: ok ? card.why : cyWaarom(St, id, v, card) }; v13Snd(ok ? 'right' : 'wrong'); cyLive((ok ? CYS.ok : CYS.no) + ' ' + s.fb.text);
     s.i++;
     if (s.i >= s.queue.length) {
@@ -292,22 +292,21 @@
     const locks = L.rooms.map((x, i) => { const st = (r.cyLock || [])[i] || (i === r.ri && mis && c && !c.timeUp ? 'now' : ''); return `<li class="cy-lk ${st}"><span class="sr">${esc(CYS.lk[st])}</span>${st === 'open' || st === 'half' ? LOCK_O : LOCK_C}</li>`; }).join('');
     const left = c && c.endAt ? Math.max(0, Math.ceil((c.endAt - now()) / 1000)) : 0, clock = mis && c && !c.timeUp && c.ph !== 'open' && c.ph !== 'half' ? `<p class="cy-clock${left <= 30 ? ' low' : ''}" id="cyclockw"><span class="sr">${CYS.clockSr}</span><b id="cyclock" role="timer" aria-live="off">${mmssS(left * 1000)}</b></p>` : '';
     const St = mis && c && !c.timeUp && c.ph === 'step' ? cyStep() : null, vast = !!St && c.vast === St.id, kort = cyKort();
-    return `<header class="cy-top${kort ? ' kort' : ''}"><div class="cy-tl"><p class="cy-k">${esc(CYS.zaakN(r.ri + 1, n))}</p><h1 id="cyh" tabindex="-1">${esc(cyTitel())}</h1></div>
+    return `<header class="cy-top${kort ? ' kort' : ''}"><div class="cy-tl"><p class="cy-k">${esc(CYS.zaakN(r.ri + 1, n))}</p><h1 id="cyh" tabindex="-1">${esc(R.title)}</h1></div>
       <ol class="cy-locks" aria-label="${esc(CYS.lockSr(k, n))}">${locks}</ol>${cyGeredHtml()}${clock}
-      <div class="cy-tools"><button type="button" class="btn ghost small cy-lees" data-cy="lees" id="cylees" aria-pressed="${kort}" title="${esc(CYS.leesTip)}">${CYS.leesL}</button>${St ? `<button type="button" class="btn ghost small cy-peekb" data-cy="peek" id="cypeek"${vast ? ' hidden' : ''}>${kort ? CYS.peekKort : `${CYS.peek} <small>${CYS.peekCost}</small>`}</button>` : ''}</div>
-      ${St ? `<button type="button" class="btn cy-kijkb" data-cy="kijk" id="cykijk"${vast ? '' : ' hidden'}>${esc(KV.titel)} <small>${esc(KV.gratis)}</small></button>` : ''}</header>`;
+      ${St ? `<button type="button" class="btn cy-kijkb" data-cy="kijk" id="cykijk"${vast ? '' : ' hidden'}>${esc(KV.titel)} <small>${esc(KV.gratis)}</small></button>` : ''}</header>`; // on a phone too: only what the pair must see all the time (locks, counter, clock); the buttons stand under the task (cyTools)
   }
   function cyStepper() {
-    const c = run().cy, M = cyM(), it = (M.recall && !c.short ? [['?', M.recall.call ? 'Telefoon' : CYS.recallS, 'recall']] : []).concat(M.steps.map((x, i) => [String(i + 1), x.short || x.title, 's' + i]).filter((x, i) => !c.short || i === M.shortStep || (c.tweede && i === c.k)));
+    const c = run().cy, M = cyM(), it = (M.recall && c.ph === 'recall' ? [['?', M.recall.call ? 'Telefoon' : CYS.recallS, 'recall']] : []).concat(M.steps.map((x, i) => [String(i + 1), x.short || x.title, 's' + i]).filter((x, i) => !c.short || i === M.shortStep || (c.tweede && i === c.k)));
     const cur = c.ph === 'recall' ? 'recall' : c.ph === 'step' ? 's' + c.k : c.ph === 'clue' ? 's' + c.k : '';
     const idx = it.findIndex(x => x[2] === cur), past = i => idx >= 0 && i < idx;
-    return `<ol class="cy-steps" aria-label="${CYS.stepsL}">${it.map(([k, x, id], i) => `<li class="${i === idx ? 'now' : past(i) ? 'done' : ''}"><b aria-hidden="true">${esc(k)}</b> ${esc(x)}${i === idx ? `<span class="sr">${CYS.now}</span>` : ''}</li>`).join('')}</ol>`;
+    return `<ol class="cy-steps" aria-label="${CYS.stepsL}">${it.map(([k, x, id], i) => `<li class="${i === idx ? 'now' : past(i) ? 'done' : ''}"><b aria-hidden="true">${esc(k)}</b> <span class="${i === idx ? '' : 'sr'}">${esc(x)}</span>${i === idx ? `<span class="sr">${CYS.now}</span>` : ''}</li>`).join('')}</ol>`;
   }
   function cyBriefView() {
     const r = run(), c = r.cy, i = r.ri, M = cyM(), kort = cyKort();
     return cyHead() + `<section class="card cy-watch">${c && c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}
       <h2 id="cyh2" class="cy-look" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${CYS.watchH}</h2>
-      ${cyCodeForm(i)}<p class="cy-roles">${esc(CYS.roles[i % 2])}</p>${!kort && i === 0 ? `<p class="cy-cue">${esc(CYS.briefDate)}</p>` : ''}</section>`;
+      ${cyCodeForm(i)}<div class="cy-tools">${cyLeesBtn()}</div><p class="cy-roles">${esc(CYS.roles[i % 2])}</p>${!kort && i === 0 ? `<p class="cy-cue">${esc(CYS.briefDate)}</p>` : ''}</section>`;
   }
   function cyKlasBlock() { // MUST 2: which class code this laptop holds, and a way to change it without losing the run
     const r = run(), c = r.cy, k = cySeed(), edit = c.klasEdit || !k;
@@ -337,11 +336,11 @@
     const id = s.queue[s.i], card = cyDeck(St).find(x => x.id === id), K = cyK(St); if (!card) return '';
     const pos = s.redo ? CYS.redo(s.i + 1, s.queue.length) : CYS.pos(s.i + 1, s.ids.length), n = s.redo ? s.queue.length : s.ids.length;
     const pts = St.points && !K ? `<ol class="cy-points" aria-label="De drie punten">${St.points.map((p, j) => `<li><b aria-hidden="true">${j + 1}</b> ${esc(p)}</li>`).join('')}</ol>` : '';
-    const head = K ? cyKortKaart(K, card) : cyCardHead(card), B = cyBak(St);
-    const deck = St.kind === 'veeg' ? VORM.swipeHtml({ id: 'cycard', head, act: 'cy-veeg', left: [St.left[0], St.left[1], '←'], right: [St.right[0], St.right[1], '→'], hint: K ? '' : CYS.swipeHint, hintWide: CYS.swipeWide })
+    const head = (K ? cyKortKaart(K, card) : cyCardHead(card)) + cyBon(St, K, card), B = cyBak(St);
+    const deck = St.kind === 'veeg' ? VORM.swipeHtml({ id: 'cycard', head, act: 'cy-veeg', left: [St.left[0], St.left[1], '←'], right: [St.right[0], St.right[1], '→'], hint: K ? '' : CYS.swipeHint })
       : `<div class="vf cy-kies"><div class="vf-deck"><span class="vf-under vf-u2" aria-hidden="true"></span><span class="vf-under vf-u1" aria-hidden="true"></span><div class="vf-card" id="cycard">${head}</div></div>${K ? '' : `<p class="vf-hint">${esc(CYS.kiesHint)}</p>`}
         <div class="cy-3 n${B.length}" role="group" aria-label="${esc(K ? K.doe : St.lead)}">${B.map(([v, x], j) => `<button type="button" class="btn esc-go cy-kb" data-act="cy-kies" data-v="${esc(v)}">${K ? '' : `<span class="cy-kn" aria-hidden="true">${j + 1}</span> `}${esc(x)}</button>`).join('')}</div></div>`;
-    return `${cyKop(St, K)}${pts}${cyFb(s.fb, s)}${cySteun(St, s)}<p class="cy-pos" id="cypos"${K ? ` aria-label="${esc(pos)}"` : ''}>${K ? '<i class="cy-dots" aria-hidden="true">' + Array.from({ length: n }, (x, j) => `<i class="${j < s.i ? 'done' : j === s.i ? 'now' : ''}"></i>`).join('') + '</i>' : esc(pos)}</p>${deck}${cyZeg(K)}`;
+    return `${cyKop(St, K)}${pts}${cyTerugFb(St, s) || cyFb(s.fb, s)}${cySteun(St, s)}<p class="cy-pos" id="cypos"${K ? ` aria-label="${esc(pos)}"` : ''}>${K ? '<i class="cy-dots" aria-hidden="true">' + Array.from({ length: n }, (x, j) => `<i class="${j < s.i ? 'done' : j === s.i ? 'now' : ''}"></i>`).join('') + '</i>' : esc(pos)}</p>${deck}`;
   }
   const cyNextBtn = () => `<button type="button" class="btn esc-go" data-cy="after" id="cyafter">${CYS.next}</button>`;
   function cyLijnBody(St, s) {
@@ -356,7 +355,7 @@
       return `<li><button type="button" class="cy-line${on ? ' on' : ''}${show && key ? ' key' : ''}${show && on && !key ? ' bad' : ''}" data-cy="tik" data-v="${esc(id)}" aria-pressed="${on}"${show ? ' aria-disabled="true"' : ''}>${St.numbered ? `<span class="cy-ln" aria-hidden="true">${j + 1}</span><span class="sr">Regel ${j + 1}: </span>` : ''}${who ? `<b>${esc(who)}</b> ` : ''}<span class="cy-lt">${esc(K && K.knop && K.knop[id] || x)}</span>${on && !show ? `<span class="cy-mk" aria-hidden="true">${esc(kw.toLowerCase())}?</span>` : ''}${why ? `<small class="cy-why">${esc(why)}</small>` : ''}</button></li>`; };
     return `${cyKop(St, K)}${cyFb(s.fb, s)}${cySteun(St, s)}
       <div class="cy-doc cy-${esc(H.kind || 'notitie')}" role="group" aria-label="${esc(H.title || '')}">${K ? '' : `<p class="cy-doch">${esc(H.title || '')}</p>`}${St.stamp ? `<p class="v13-stamp">${esc(St.stamp)}</p>` : ''}<ul>${St.lines.map(line).join('')}</ul></div>
-      ${show ? '' : `<p class="cy-n${K ? ' sr' : ''}" id="cytikn" role="status">${esc(CYS.tikN(s.on.length, St.correct.length))}</p>`}${show ? '' : cyZeg(K)}${show && St.after ? `<div class="v13-todo"><p><b>${esc(t('v13Todo'))}</b> ${esc(St.after)}</p></div>` : ''}${s.err ? `<p class="err" role="alert" id="cyerr">${esc(s.err)}</p>` : ''}
+      ${show ? '' : `<p class="cy-n${K ? ' sr' : ''}" id="cytikn" role="status">${esc(CYS.tikN(s.on.length, St.correct.length))}</p>`}${show && St.after ? `<div class="v13-todo"><p><b>${esc(t('v13Todo'))}</b> ${esc(St.after)}</p></div>` : ''}${s.err ? `<p class="err" role="alert" id="cyerr">${esc(s.err)}</p>` : ''}
       <div class="row cy-stick">${show ? cyNextBtn() : cyGo('tik-ok', s)}</div>`;
   }
   function cyChatBody(St, s) {
@@ -364,7 +363,7 @@
     const after = s.done ? `<p class="cy-bub me"><b>${CYS.you}</b> ${esc(txt(St.correct))}</p>` + (K && K.na ? [['them', St.name, K.na]] : St.after || []).map(([who, nm, x]) => `<p class="cy-bub ${who === 'me' ? 'me' : 'them'}"><b>${esc(nm)}</b> ${esc(x)}</p>`).join('') : '';
     const opts = s.done ? '' : `<p class="cy-pickq${K ? ' sr' : ''}" id="cypickq">${CYS.chatPick}</p><div class="cy-opts" role="group" aria-labelledby="cypickq">${St.options.map(([v, x]) => `<button type="button" class="cy-opt" data-cy="chat" data-v="${esc(v)}"${s.tried.includes(v) ? ' disabled' : ''}${s.tries || !cyCf() ? '' : ` aria-pressed="${s.sel === v}"`}>${esc(txt(v))}</button>`).join('')}</div>${s.tries || !cyCf() ? '' : `<div class="row cy-stick">${cyGo('chat-ok', s, !s.sel)}</div>`}`;
     return `${cyKop(Object.assign({}, St, { lead: '' }), K)}<div class="cy-chat" role="group" aria-label="${esc(CYS.chatWith(St.name))}">${K ? '' : `<p class="cy-chath"><span class="cy-av" aria-hidden="true">${esc(St.name[0])}</span> <b>${esc(St.name)}</b> <small>${esc(St.sub || '')}</small></p>`}${(K && K.kaart ? [K.kaart] : St.msgs).map(x => `<p class="cy-bub them" data-w>${esc(x)}</p>`).join('')}${after}</div>
-      ${cyFb(s.fb, s)}${s.done ? '' : cySteun(St, s)}${opts}${s.done ? '' : cyZeg(K)}${s.done ? `<div class="row cy-stick">${cyNextBtn()}</div>` : ''}`;
+      ${cyFb(s.fb, s)}${s.done ? '' : cySteun(St, s)}${opts}${s.done ? `<div class="row cy-stick">${cyNextBtn()}</div>` : ''}`;
   }
   function cySchuifBody(St, s) {
     const K = cyK(St);
@@ -377,7 +376,7 @@
     const c = run().cy, M = cyM(), R = M.recall; if (R.call) return cyCallBody(c);
     if (c.rc) { const ok = (c.rc === 'ja') === !!R.ok; return `<h2 class="cy-h2" id="cyq" tabindex="-1">${CYS.recallS}</h2><p class="cy-rcs">${esc(R.s)}</p><div class="cy-fb ${ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><p><b>${ok ? CYS.recallOk : CYS.recallNo}</b> ${esc(R.ok ? t('v13Klopt') : t('v13KloptNiet'))}. ${esc(R.fix)}</p></div>
       <div class="row"><button type="button" class="btn esc-go" data-cy="rc-next" id="cyrcnext">${esc(CYS.toStep(1))}</button></div>`; }
-    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${CYS.recallS}</h2>${cyKort() ? '' : `<p class="cy-lead">${CYS.recallSub}</p>`}${VORM.swipeHtml({ id: 'cycard', head: `<p class="cy-who">${CYS.recallQ}</p><h3 class="cy-main" id="cyc" tabindex="-1" data-w>${esc(R.s)}</h3>`, act: 'cy-rc', left: ['nee', t('v13KloptNiet'), '✗'], right: ['ja', t('v13Klopt'), '✓'], hint: cyKort() ? '' : CYS.swipeHint, hintWide: CYS.swipeWide })}${cyZeg(cyKort())}`;
+    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${CYS.recallS}</h2>${cyKort() ? '' : `<p class="cy-lead">${CYS.recallSub}</p>`}${VORM.swipeHtml({ id: 'cycard', head: `<p class="cy-who">${CYS.recallQ}</p><h3 class="cy-main" id="cyc" tabindex="-1" data-w>${esc(R.s)}</h3>`, act: 'cy-rc', left: ['nee', t('v13KloptNiet'), '✗'], right: ['ja', t('v13Klopt'), '✓'], hint: cyKort() ? '' : CYS.swipeHint })}`;
   }
   // The phone calls of v1.3 (v13.call of the case): one question about an earlier case. No star, no penalty, nothing sent.
   function cyCall(v) { const c = run().cy; if (c.ph !== 'recall' || c.rc) return; c.rc = v; v13Snd(v === cyRoom().v13.call.correct ? 'right' : 'wrong'); render('#cyfb', true); }
@@ -385,7 +384,7 @@
     const C = cyRoom().v13.call, a = c.rc, ok = a === C.correct;
     return `<div class="v13-callh"><span class="v13-ph${a ? '' : ' ring'}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3l3 4.2-1.9 2.2c1.2 2.7 3.2 4.7 5.9 5.9l2.2-1.9 4.2 3-1 4c-9 .9-17.3-7.4-16.4-16.4z"/></svg></span><div>${cyKort() ? '' : `<p class="eyebrow">${esc(t('v13CallK', C.zaak))}</p>`}<h2 class="cy-h2" tabindex="-1" id="cyq" data-w>${esc(t('v13CallH', C.who))}</h2>${cyKort() ? '' : `<p class="note">${esc(C.sub || '')}</p>`}</div></div>
       <p class="v13-say" data-w>${esc(C.say)}</p><div class="cy-opts" role="group" aria-label="${t('answers')}">${ordered({ id: 'call-' + cyRoom().id, options: C.options }).map(([id, x]) => `<button type="button" class="cy-opt${a && id === C.correct ? ' v13-good' : ''}" data-cy="call" data-v="${esc(id)}"${a ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>
-      ${a ? `<div class="cy-fb ${ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><p><b>${esc(ok ? t('v13CallOk') : t('v13CallNo'))}</b> ${esc(C.fix)}</p></div><div class="row"><button type="button" class="btn esc-go" data-cy="rc-next" id="cyrcnext">${esc(t('v13CallNext'))}</button></div>` : cyZeg(cyKort())}`;
+      ${a ? `<div class="cy-fb ${ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><p><b>${esc(ok ? t('v13CallOk') : t('v13CallNo'))}</b> ${esc(C.fix)}</p></div><div class="row"><button type="button" class="btn esc-go" data-cy="rc-next" id="cyrcnext">${esc(t('v13CallNext'))}</button></div>` : ''}`;
   }
   // Spoedzaken (v13.spoed): for a pair with time after the Turbo, one or two per mission, each with two rules from different cases. Not in the events.
   const cySpoedNext = c => { const X = (X13.spoed || {}).items || [], id = (cyM().spoed || []).find(x => !(c.sp || {})[x]); return id ? X.find(x => x.id === id) : null; };
@@ -410,7 +409,7 @@
     const later = !half && c.short && !c.timeUp ? cyLaterHtml(c) : '', more = !half && !c.timeUp ? cyVoorHtml(c) : '';
     return (c.ph === 'open' ? cyLast(c) : '') + `<div class="cy-lockbig ${half ? 'half' : 'open'}${!half && now() - cyAnim < 900 ? ' anim' : ''}" aria-hidden="true">${LOCK_O}${half ? '' : '<i></i>'.repeat(8)}</div><h2 id="cyh2" tabindex="-1">${esc(h)}</h2>
       <p class="cy-big">${half ? esc(CYS.halfLead) : esc(CYS.digitLine)} <b class="cy-digit">${esc(R.digit)}</b></p>
-      ${half ? '' : cyRedHtml(c)}${remText2 && !(more && cyKort()) ? `<div class="cy-keep"><p class="cy-k">${CYS.remember}</p><p>${esc(remText2)}</p></div>` : ''}${later}${more}
+      ${half ? '' : cyRedHtml(c)}${remText2 && !(more && (cyKort() || c.exn)) ? `<div class="cy-keep"><p class="cy-k">${CYS.remember}</p><p>${esc(remText2)}</p></div>` : ''}${later}${more}
       <p class="cy-wait">${esc(last ? CYS.waitKast : CYS.wait(i + 2))}</p><div class="row"><button type="button" class="btn ${more ? 'ghost' : 'esc-go'}" data-cy="next" id="cynext">${esc(last ? CYS.toKast : CYS.toNext(i + 2))}</button></div>`;
   }
   // B2: a pair in the short form skips Weet je nog? at the start of the mission. It comes back here, on the open lock, while the pair waits for the board:
@@ -424,7 +423,7 @@
     const r = run(), c = r.cy; if (!c) return '';
     const body = c.ph === 'recall' ? cyRecallBody() : c.ph === 'step' ? ((c.k > 0 || (cyM().recall && c.rc)) && !(cyS(cyStep().id).fb) ? cyLast(c) : '') + cyTask(cyStep()) : c.ph === 'clue' ? cyClueBody() : c.ph === 'spoed' ? cyExKop(c, CYS.spoedK) + cySpoedBody() : c.ph === 'extra' ? cyGenHtml(c) : c.ph === 'open' ? cyOpenBody(false) : c.ph === 'half' ? cyOpenBody(true)
       : c.ph === 'turbo' ? cyExKop(c, CYS.turboK) + cyTask(cyStep()) : c.ph === 'free' ? cyExKop(c, CYS.freeK) + cyTask(cyStep()) : '';
-    return cyHead() + `<section class="card cy-mis cy-ph-${c.ph}">${c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}${['half', 'open', 'free', 'turbo', 'spoed', 'extra'].includes(c.ph) || cyKort() ? '' : cyStepper()}${body}</section>${c.peek ? cyKijkHtml() : ''}`;
+    return cyHead() + `<section class="card cy-mis cy-ph-${c.ph}">${c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}${['half', 'open', 'free', 'turbo', 'spoed', 'extra'].includes(c.ph) || cyKort() ? '' : cyStepper()}${body}${cyTools(c)}</section>${c.peek ? cyKijkHtml() : ''}`;
   }
   function cyTeacherCard() {
     return `<section class="t-card cy-tcard" id="cybord"><h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p><div class="row"><a class="btn esc-go" href="${esc(cyBoardHref())}" target="_blank" rel="noopener" id="cybordlink">${esc(CYS.tBoardBtn)}</a>
@@ -445,7 +444,7 @@
   }
   function cyPost(v) { // after a render: the slider and its reveal need their positions (CSSOM; no inline style attributes under the CSP)
     if (v === 'check' && S.phase === 'end' && S.run && !S.run.cyLeft) S.run.cyLeft = now(); // see cyBossEnd
-    cyPost12(); if (v === 'brief') cyArmWait();
+    cyPost12(v); if (v === 'brief') cyArmWait();
     if (v === 'mis') { VORM.sliderPlace(app); if (S.run && S.run.cy && S.run.cy.peek) app.querySelectorAll('.cy-top,.cy-mis').forEach(x => { x.inert = true; }); }
   }
 

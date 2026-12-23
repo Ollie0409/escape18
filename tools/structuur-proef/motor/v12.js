@@ -56,6 +56,12 @@
     return { say, stop, on: () => on, has: () => !!v };
   })();
   const cyZeg = K => K ? `<button type="button" class="cy-zeg" data-cy="zeg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>${CYS.zeg}</span></button>` : '';
+  // the row under a task: read aloud (Kort), the help button and the switch Kort
+  const cyLeesBtn = () => `<button type="button" class="btn ghost small cy-lees" data-cy="lees" id="cylees" aria-pressed="${cyKort()}" title="${esc(CYS.leesTip)}">${CYS.leesL}</button>`;
+  function cyTools(c) {
+    const St = c.ph === 'step' && !c.timeUp ? cyStep() : null, vast = St && c.vast === St.id, open = (St && !cyS(St.id).done) || (c.ph === 'recall' && !c.rc) || ((c.ph === 'turbo' || c.ph === 'free') && !cyS(cyStep().id).done);
+    return `<div class="cy-tools">${open ? cyZeg(cyKort()) : ''}${St ? `<button type="button" class="btn ghost small cy-peekb" data-cy="peek" id="cypeek"${vast ? ' hidden' : ''}>${cyKort() ? CYS.peekKort : `${CYS.peek} <small>${CYS.peekCost}</small>`}</button>` : ''}${cyLeesBtn()}</div>`;
+  }
   function cyZegTekst() { // the card in the dialog, else the task and its answers
     const D = document.querySelector('#cydlg [data-w2]'), dot = x => /[.?!:]$/.test(x) ? x : x + '.', cl = e => dot(e.textContent.replace(/\s+/g, ' ').trim());
     if (D) return [...D.querySelectorAll('b,.cy-tg,.cy-kijkn')].map(cl).join(' ');
@@ -109,9 +115,29 @@
     if (a === 'gen-next' && c.ph === 'extra' && c.gen.hold) { c.gen = { it: genMake(c.gen.it), hold: false, last: null }; return render('#cyq', true); }
     if (a === 'gen-stop' && c.ph === 'extra') { c.ph = 'open'; return render('#cyh2'); }
   });
-  function cyPost12() { cyStem.stop(); } // after every render: a new screen never keeps reading the old one
-  // ----- K2 and K8 come below -----
-  const cyTitel = () => cyRoom().title, cyGeredHtml = () => '', cyRedHtml = () => '';
+  function cyPost12(v) { cyStem.stop(); if (v === 'brief' || v === 'mis') cyRol(); } // after every render: a new screen never keeps reading the old one
+  // ----- K2: the counter Gered (cycli.gered) and De spijtbalie (mission 4, cycli.spijt). The counter is worked out from what the pair did, never added up: a lock of
+  // mission 1 to 3 that the pair opened itself, and in mission 4 every student it sent back to the right day. A half lock or a skipped mission is nothing. -----
+  const GE = (CY && XC.gered) || null, SP = (CY && XC.spijt) || null, cySpijtId = SP ? XC.missions[3].steps[0].id : '', cyEuro = n => '€ ' + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
+  function cyGered() { const r = S.run, o = { euro: 0, jaar: 0, n: 0 }; if (!GE || !r) return o; o.n = Object.keys(r.cyTerug || {}).length;
+    GE.zaken.forEach((z, i) => { const k = z.perKaart ? o.n : (r.cyLock || [])[i] === 'open' ? 1 : 0; o.euro += z.euro * k; o.jaar += z.jaar * k; }); return o; }
+  const cyWat = g => [g.euro ? cyEuro(g.euro) : '', g.jaar ? `${g.jaar} jaar` : ''].filter(Boolean).join(' en ');
+  const cyGeredHtml = () => { if (!GE) return ''; const g = cyGered(); return `<p class="cy-gered" id="cygered"><small>${esc(GE.teller)}</small><b id="cyge">${cyEuro(g.euro)}</b><b id="cygj">${g.jaar} jaar</b></p>`; };
+  // the moment on the open lock: one price tag with what this case saved
+  function cyRedHtml(c) {
+    const i = run().ri, z = GE && GE.zaken[i]; if (!z || run().cyLock[i] !== 'open') return ''; let op = z.op, wie = z.wie;
+    if (z.perKaart) { const n = cyGered().n, s = c.st[cySpijtId], m = s && s.ids ? s.ids.length : n; if (!n) return ''; op = v13Fill(op, { euro: cyEuro(z.euro * n), jaar: z.jaar * n }); wie = v13Fill(wie, { n, m }); }
+    return `<div class="cy-red" id="cyred"><p class="cy-kaartje">${esc(op)}</p><p>${esc(wie)}</p></div>`;
+  }
+  const cyBon = (St, K, card) => SP && St.id === cySpijtId && !K ? `<p class="cy-bon"><span>${esc(SP.wanneer)}. Rekening van ${esc(card.who)}:</span> <b>${esc(SP.rekening)}</b></p>` : '';
+  const cyTerugFb = (St, s) => SP && St.id === cySpijtId && s.fb && s.fb.ok ? `<p class="cy-fb ok cy-terug" id="cyfb" tabindex="-1"><b class="cy-toen">${esc(SP.toen)}</b> ${esc(s.fb.text)}</p>` : '';
+  function cyRol() { // the counter rolls from what the screen showed last to what it is now
+    const r = S.run, e = document.getElementById('cyge'), j = document.getElementById('cygj'); if (!r || !e || !GE) return; const g = cyGered(), was = r.cyToon || { euro: 0, jaar: 0 }; if (was.euro === g.euro && was.jaar === g.jaar) return; r.cyToon = { euro: g.euro, jaar: g.jaar };
+    const P0 = document.getElementById('cygered'); if (RM()) return; P0.classList.add('pop'); if (was.euro === g.euro) return; const t0 = performance.now(), van = was.euro; e.textContent = cyEuro(van);
+    const step = x => { const k = Math.min(1, Math.max(0, (x - t0) / 700)); if (!e.isConnected) return; e.textContent = cyEuro(van + (g.euro - van) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); setTimeout(() => { if (e.isConnected) e.textContent = cyEuro(g.euro); }, 900);
+  }
+  // the end line above the own step: what the pair saved, then the pupil
+  const cyEindHtml = () => { if (!GE) return ''; const w = cyWat(cyGered()); return `<p class="cy-eind" id="cyeind">${esc(w ? v13Fill(GE.eind, { wat: w }) : GE.eindNul)}</p>`; };
   const cyWaarom = (St, id, v, card) => card.why;
-  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
+  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.2 end =====

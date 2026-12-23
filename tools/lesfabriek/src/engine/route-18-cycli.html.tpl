@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-+ULDN93vioURSWApP6wnNdwmLDOw002IZRkGhZ//bAU=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-ZtpgEGiF3tW4/9vWHrG2fFiO6mqOOYMvd+YtHA6u0Dw=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1167,8 +1167,9 @@ html:not(.cy-stem) :is(.cy-zeg,.cy-zegt){display:none!important}
 .cy-zeg{display:inline-flex;align-items:center;gap:8px;align-self:center;min-height:48px;padding:8px 18px;border:2px solid var(--teal);border-radius:99px;background:var(--panel);color:var(--ink);font:700 17px/1 var(--body);cursor:pointer}
 .cy-zeg svg{width:24px;height:24px;fill:var(--teal);stroke:var(--teal);stroke-width:2;stroke-linejoin:round}.cy-zeg .w{fill:none;stroke-linecap:round}.cy-zeg:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 /* the header: locks, clock, Kort, one help button; stuck: the yellow bar */
-.cy-tools{display:flex;gap:8px;margin-left:auto}.cy-clock+.cy-tools{margin-left:0}.cy-top .cy-tools .btn{margin:0;min-height:44px;background:transparent;border-color:#ffffff80;color:#fff}
-.cy-top .cy-lees[aria-pressed="true"]{background:#fff;color:#10262f;border-color:#fff}.cy-top [hidden]{display:none!important}
+.cy-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cy-tools .btn{margin:0;min-height:48px}.cy-tools .cy-lees{margin-left:auto}.cy-tools [hidden],.cy-top [hidden]{display:none!important}
+.cy-lees::before{content:'';flex:none;width:34px;height:20px;margin-right:8px;border-radius:99px;background:radial-gradient(circle at 10px 10px,var(--panel) 7px,transparent 7.5px),var(--muted)}.cy-lees[aria-pressed="true"]::before{background:radial-gradient(circle at 24px 10px,var(--panel) 7px,transparent 7.5px),var(--teal)}.cy-lees{display:inline-flex;align-items:center}
+.cy-peekb small{margin-left:6px;font-weight:600;color:var(--muted)}
 .cy-top .cy-kijkb{flex:1 1 100%;margin:0;min-height:52px;border:0;background:var(--sun);color:var(--sun-ink);font:800 19px/1.1 var(--display)}.cy-kijkb small{margin-left:8px;font:700 15px/1 var(--body)}
 .cy-top.kort .cy-tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* a card in Kort */
@@ -1188,9 +1189,21 @@ html:not(.cy-stem) :is(.cy-zeg,.cy-zegt){display:none!important}
 .cy-turbok{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.cy-turbok .cy-exl{font:700 15px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}.cy-genq{font-size:clamp(21px,2.6vw,27px)}
 .cy-3.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:720px){.cy-3.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.cy-3.n5>:last-child{grid-column:1/-1}}
-@media (max-width:640px){.cy-top .cy-tools .btn{padding:6px 12px;font-size:15px}.cy-kz{min-height:92px}.cy-top.kort{flex-wrap:nowrap;gap:6px}.cy-top.kort:has(.cy-kijkb:not([hidden])){flex-wrap:wrap}.cy-voor .btn{width:100%}}
+@media (max-width:640px){.cy-kz{min-height:92px}.cy-top{gap:6px 10px}.cy-top.kort{flex-wrap:nowrap}.cy-top.kort:has(.cy-kijkb:not([hidden])){flex-wrap:wrap}.cy-top .cy-locks{gap:2px}.cy-top .cy-lk{width:21px;height:30px;border-radius:7px}.cy-top .cy-lk svg{width:17px}.cy-top.kort .cy-gered{margin:0 auto}.cy-top .cy-gered small{display:none}.cy-top .cy-clock{padding:3px 8px}.cy-tools{gap:6px}.cy-tools .btn,.cy-tools .cy-zeg{padding:6px 10px;font-size:15px}.cy-tools .cy-lees::before{margin-right:6px}.cy-voor .btn{width:100%}}
 @media (prefers-reduced-motion:no-preference){.cy-top .cy-kijkb{animation:cykijkin .5s cubic-bezier(.3,1.5,.5,1)}.cy-kijkk{animation:cykaart .3s ease-out}.cy-exn{animation:cypop .45s cubic-bezier(.3,1.6,.5,1)}}
 @keyframes cykijkin{from{transform:scaleX(.6);opacity:0}}@keyframes cykaart{from{transform:translateX(24px);opacity:0}}@keyframes cypop{0%{transform:scale(.6)}60%{transform:scale(1.15)}to{transform:none}}
+/* K2: the counter Gered, the price tag, De spijtbalie */
+.cy-gered{display:flex;align-items:center;gap:8px;margin:0;padding:5px 12px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-variant-numeric:tabular-nums}.cy-gered small{font:700 14px/1 var(--body)}.cy-gered b{white-space:nowrap;font:700 18px/1.2 var(--mono)}.cy-gered b+b{padding-left:8px;border-left:2px solid #0000003d}
+.cy-red{display:grid;justify-items:center;gap:6px;text-align:center}.cy-red p{margin:0;font-weight:700}.cy-kaartje{padding:14px 26px 14px 48px;background:var(--sun);color:var(--sun-ink);font:800 clamp(24px,4.4vw,38px)/1.05 var(--display)!important;border-radius:12px;clip-path:polygon(28px 0,100% 0,100% 100%,28px 100%,0 50%);transform-origin:0 50%}
+.cy-bon{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;width:100%;margin:8px 0 0;padding:7px 12px;border:2px dashed var(--stop);border-radius:12px;font-weight:600;font-size:16px}.cy-bon b{white-space:nowrap}
+.cy-toen{display:inline-block;margin-right:8px!important;padding:3px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 14px/1.3 var(--mono)}
+.cy-eind{margin:0;padding:12px 16px;border-radius:14px;background:var(--sun);color:var(--sun-ink);font:800 clamp(19px,2.6vw,26px)/1.25 var(--display);text-wrap:balance}
+@media (max-width:640px){.cy-gered{padding:5px 9px;gap:6px}.cy-gered b{font:800 15px/1.2 var(--body)}.cy-gered b+b{padding-left:6px}}
+@media (prefers-reduced-motion:no-preference){.cy-gered.pop{animation:cypop .5s cubic-bezier(.3,1.6,.5,1)}.cy-kaartje{animation:cyzwaai .7s cubic-bezier(.3,1.5,.5,1) backwards}.cy-terug{animation:cyspoel .55s}}
+@keyframes cyzwaai{from{transform:rotate(-18deg) scale(.4);opacity:0}}@keyframes cyspoel{0%{transform:none}45%{transform:translateX(-26px) skewX(5deg)}100%{transform:none}}
+/* the start screen on a phone: the choice is in the first screen, the long lead and the rules under it */
+@media (max-width:640px){html.cy #app:has(.cy-keuze) :is(.eyebrow,.esc-lead,.esc-map){display:none}html.cy .esc-startf{gap:8px;padding:14px}html.cy .esc-startf .consent{font-size:15px}}
+.cy-steps li:not(.now){padding:5px}
 /* Route 18 v1.2 eindbaas "Het spreekuur" (19 Dec 2026, pilotafwijking 4 A13), only with the lesson field boss. Chrome 90: no has-selector, no
    container queries. Only transform and opacity move, 200 to 600 ms, and nothing waits for them; with reduced motion a short fade (the stamp and
    the clock chip stand still). */
@@ -3125,7 +3138,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     stepsL: 'Stappen van de missie', recallS: 'Weet je nog?', turboS: 'Turbo', now: ' (nu)',
     clockSr: 'Tijd voor de missie: ', peek: 'Terugkijken', peekCost: 'kost je ster', peekKort: 'Steun',
     peekClose: 'Terug naar de missie', peekUsed: 'Terugkijken gebruikt: geen ster voor deze opdracht.', leesL: 'Kort', leesTip: 'Weinig tekst: aan of uit', zeg: 'Lees voor', zegStop: 'Stop',
-    ok: '✓ Goed.', no: 'Nog niet.', firstRight: (a, n) => `${a} van de ${n} in één keer.`, swipeHint: 'Veeg of tik.', swipeWide: 'Pijltjestoetsen werken ook.',
+    ok: '✓ Goed.', no: 'Nog niet.', firstRight: (a, n) => `${a} van de ${n} in één keer.`, swipeHint: 'Veeg of tik.',
     kiesHint: 'Tik, of toets 1, 2 of 3.', pos: (i, n) => `Kaart ${i} van ${n}`, redo: (i, n) => `Nog een keer: kaart ${i} van ${n}`,
     lineT: { turn: x => `Waar hoort <b>${esc(x)}</b>? Tik op een plek op de lijn.`, pickOne: 'Tik op een kaart om hem te kiezen.', all: 'Alle kaarten liggen. Klopt het? Tik op Controleer.',
       tray: 'Kaarten zonder plek', trayEmpty: 'Alle kaarten liggen op de lijn.', line: 'De lijn', here: 'leg de kaart hier', move: 'tik om te verplaatsen' },
@@ -3303,7 +3316,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const id = s.queue[s.i], card = cyDeck(St).find(x => x.id === id); if (!card) return; const ok = v === card.good;
     if (St.kind === 'veeg') VORM.swipeFly(cardEl || document.getElementById('cycard'), v, ok);
     if (!s.redo) { s.first[id] = ok; s.pick[id] = v; } else if (ok) s.fixed[id] = true;
-    if (St.kind === 'lijn' && ok) s.line.put[id] = v; if (!ok) cyMis(St, s);
+    if (St.kind === 'lijn' && ok) s.line.put[id] = v; if (!ok) cyMis(St, s); else if (St.id === cySpijtId) { const r = run(); r.cyTerug = Object.assign({}, r.cyTerug, { [id]: true }); }
     s.fb = { ok, text: ok ? card.why : cyWaarom(St, id, v, card) }; v13Snd(ok ? 'right' : 'wrong'); cyLive((ok ? CYS.ok : CYS.no) + ' ' + s.fb.text);
     s.i++;
     if (s.i >= s.queue.length) {
@@ -3375,22 +3388,21 @@ window.E18_LESSON=@@E18_LESSON@@;
     const locks = L.rooms.map((x, i) => { const st = (r.cyLock || [])[i] || (i === r.ri && mis && c && !c.timeUp ? 'now' : ''); return `<li class="cy-lk ${st}"><span class="sr">${esc(CYS.lk[st])}</span>${st === 'open' || st === 'half' ? LOCK_O : LOCK_C}</li>`; }).join('');
     const left = c && c.endAt ? Math.max(0, Math.ceil((c.endAt - now()) / 1000)) : 0, clock = mis && c && !c.timeUp && c.ph !== 'open' && c.ph !== 'half' ? `<p class="cy-clock${left <= 30 ? ' low' : ''}" id="cyclockw"><span class="sr">${CYS.clockSr}</span><b id="cyclock" role="timer" aria-live="off">${mmssS(left * 1000)}</b></p>` : '';
     const St = mis && c && !c.timeUp && c.ph === 'step' ? cyStep() : null, vast = !!St && c.vast === St.id, kort = cyKort();
-    return `<header class="cy-top${kort ? ' kort' : ''}"><div class="cy-tl"><p class="cy-k">${esc(CYS.zaakN(r.ri + 1, n))}</p><h1 id="cyh" tabindex="-1">${esc(cyTitel())}</h1></div>
+    return `<header class="cy-top${kort ? ' kort' : ''}"><div class="cy-tl"><p class="cy-k">${esc(CYS.zaakN(r.ri + 1, n))}</p><h1 id="cyh" tabindex="-1">${esc(R.title)}</h1></div>
       <ol class="cy-locks" aria-label="${esc(CYS.lockSr(k, n))}">${locks}</ol>${cyGeredHtml()}${clock}
-      <div class="cy-tools"><button type="button" class="btn ghost small cy-lees" data-cy="lees" id="cylees" aria-pressed="${kort}" title="${esc(CYS.leesTip)}">${CYS.leesL}</button>${St ? `<button type="button" class="btn ghost small cy-peekb" data-cy="peek" id="cypeek"${vast ? ' hidden' : ''}>${kort ? CYS.peekKort : `${CYS.peek} <small>${CYS.peekCost}</small>`}</button>` : ''}</div>
-      ${St ? `<button type="button" class="btn cy-kijkb" data-cy="kijk" id="cykijk"${vast ? '' : ' hidden'}>${esc(KV.titel)} <small>${esc(KV.gratis)}</small></button>` : ''}</header>`;
+      ${St ? `<button type="button" class="btn cy-kijkb" data-cy="kijk" id="cykijk"${vast ? '' : ' hidden'}>${esc(KV.titel)} <small>${esc(KV.gratis)}</small></button>` : ''}</header>`; // on a phone too: only what the pair must see all the time (locks, counter, clock); the buttons stand under the task (cyTools)
   }
   function cyStepper() {
-    const c = run().cy, M = cyM(), it = (M.recall && !c.short ? [['?', M.recall.call ? 'Telefoon' : CYS.recallS, 'recall']] : []).concat(M.steps.map((x, i) => [String(i + 1), x.short || x.title, 's' + i]).filter((x, i) => !c.short || i === M.shortStep || (c.tweede && i === c.k)));
+    const c = run().cy, M = cyM(), it = (M.recall && c.ph === 'recall' ? [['?', M.recall.call ? 'Telefoon' : CYS.recallS, 'recall']] : []).concat(M.steps.map((x, i) => [String(i + 1), x.short || x.title, 's' + i]).filter((x, i) => !c.short || i === M.shortStep || (c.tweede && i === c.k)));
     const cur = c.ph === 'recall' ? 'recall' : c.ph === 'step' ? 's' + c.k : c.ph === 'clue' ? 's' + c.k : '';
     const idx = it.findIndex(x => x[2] === cur), past = i => idx >= 0 && i < idx;
-    return `<ol class="cy-steps" aria-label="${CYS.stepsL}">${it.map(([k, x, id], i) => `<li class="${i === idx ? 'now' : past(i) ? 'done' : ''}"><b aria-hidden="true">${esc(k)}</b> ${esc(x)}${i === idx ? `<span class="sr">${CYS.now}</span>` : ''}</li>`).join('')}</ol>`;
+    return `<ol class="cy-steps" aria-label="${CYS.stepsL}">${it.map(([k, x, id], i) => `<li class="${i === idx ? 'now' : past(i) ? 'done' : ''}"><b aria-hidden="true">${esc(k)}</b> <span class="${i === idx ? '' : 'sr'}">${esc(x)}</span>${i === idx ? `<span class="sr">${CYS.now}</span>` : ''}</li>`).join('')}</ol>`;
   }
   function cyBriefView() {
     const r = run(), c = r.cy, i = r.ri, M = cyM(), kort = cyKort();
     return cyHead() + `<section class="card cy-watch">${c && c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}
       <h2 id="cyh2" class="cy-look" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${CYS.watchH}</h2>
-      ${cyCodeForm(i)}<p class="cy-roles">${esc(CYS.roles[i % 2])}</p>${!kort && i === 0 ? `<p class="cy-cue">${esc(CYS.briefDate)}</p>` : ''}</section>`;
+      ${cyCodeForm(i)}<div class="cy-tools">${cyLeesBtn()}</div><p class="cy-roles">${esc(CYS.roles[i % 2])}</p>${!kort && i === 0 ? `<p class="cy-cue">${esc(CYS.briefDate)}</p>` : ''}</section>`;
   }
   function cyKlasBlock() { // MUST 2: which class code this laptop holds, and a way to change it without losing the run
     const r = run(), c = r.cy, k = cySeed(), edit = c.klasEdit || !k;
@@ -3420,11 +3432,11 @@ window.E18_LESSON=@@E18_LESSON@@;
     const id = s.queue[s.i], card = cyDeck(St).find(x => x.id === id), K = cyK(St); if (!card) return '';
     const pos = s.redo ? CYS.redo(s.i + 1, s.queue.length) : CYS.pos(s.i + 1, s.ids.length), n = s.redo ? s.queue.length : s.ids.length;
     const pts = St.points && !K ? `<ol class="cy-points" aria-label="De drie punten">${St.points.map((p, j) => `<li><b aria-hidden="true">${j + 1}</b> ${esc(p)}</li>`).join('')}</ol>` : '';
-    const head = K ? cyKortKaart(K, card) : cyCardHead(card), B = cyBak(St);
-    const deck = St.kind === 'veeg' ? VORM.swipeHtml({ id: 'cycard', head, act: 'cy-veeg', left: [St.left[0], St.left[1], '←'], right: [St.right[0], St.right[1], '→'], hint: K ? '' : CYS.swipeHint, hintWide: CYS.swipeWide })
+    const head = (K ? cyKortKaart(K, card) : cyCardHead(card)) + cyBon(St, K, card), B = cyBak(St);
+    const deck = St.kind === 'veeg' ? VORM.swipeHtml({ id: 'cycard', head, act: 'cy-veeg', left: [St.left[0], St.left[1], '←'], right: [St.right[0], St.right[1], '→'], hint: K ? '' : CYS.swipeHint })
       : `<div class="vf cy-kies"><div class="vf-deck"><span class="vf-under vf-u2" aria-hidden="true"></span><span class="vf-under vf-u1" aria-hidden="true"></span><div class="vf-card" id="cycard">${head}</div></div>${K ? '' : `<p class="vf-hint">${esc(CYS.kiesHint)}</p>`}
         <div class="cy-3 n${B.length}" role="group" aria-label="${esc(K ? K.doe : St.lead)}">${B.map(([v, x], j) => `<button type="button" class="btn esc-go cy-kb" data-act="cy-kies" data-v="${esc(v)}">${K ? '' : `<span class="cy-kn" aria-hidden="true">${j + 1}</span> `}${esc(x)}</button>`).join('')}</div></div>`;
-    return `${cyKop(St, K)}${pts}${cyFb(s.fb, s)}${cySteun(St, s)}<p class="cy-pos" id="cypos"${K ? ` aria-label="${esc(pos)}"` : ''}>${K ? '<i class="cy-dots" aria-hidden="true">' + Array.from({ length: n }, (x, j) => `<i class="${j < s.i ? 'done' : j === s.i ? 'now' : ''}"></i>`).join('') + '</i>' : esc(pos)}</p>${deck}${cyZeg(K)}`;
+    return `${cyKop(St, K)}${pts}${cyTerugFb(St, s) || cyFb(s.fb, s)}${cySteun(St, s)}<p class="cy-pos" id="cypos"${K ? ` aria-label="${esc(pos)}"` : ''}>${K ? '<i class="cy-dots" aria-hidden="true">' + Array.from({ length: n }, (x, j) => `<i class="${j < s.i ? 'done' : j === s.i ? 'now' : ''}"></i>`).join('') + '</i>' : esc(pos)}</p>${deck}`;
   }
   const cyNextBtn = () => `<button type="button" class="btn esc-go" data-cy="after" id="cyafter">${CYS.next}</button>`;
   function cyLijnBody(St, s) {
@@ -3439,7 +3451,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       return `<li><button type="button" class="cy-line${on ? ' on' : ''}${show && key ? ' key' : ''}${show && on && !key ? ' bad' : ''}" data-cy="tik" data-v="${esc(id)}" aria-pressed="${on}"${show ? ' aria-disabled="true"' : ''}>${St.numbered ? `<span class="cy-ln" aria-hidden="true">${j + 1}</span><span class="sr">Regel ${j + 1}: </span>` : ''}${who ? `<b>${esc(who)}</b> ` : ''}<span class="cy-lt">${esc(K && K.knop && K.knop[id] || x)}</span>${on && !show ? `<span class="cy-mk" aria-hidden="true">${esc(kw.toLowerCase())}?</span>` : ''}${why ? `<small class="cy-why">${esc(why)}</small>` : ''}</button></li>`; };
     return `${cyKop(St, K)}${cyFb(s.fb, s)}${cySteun(St, s)}
       <div class="cy-doc cy-${esc(H.kind || 'notitie')}" role="group" aria-label="${esc(H.title || '')}">${K ? '' : `<p class="cy-doch">${esc(H.title || '')}</p>`}${St.stamp ? `<p class="v13-stamp">${esc(St.stamp)}</p>` : ''}<ul>${St.lines.map(line).join('')}</ul></div>
-      ${show ? '' : `<p class="cy-n${K ? ' sr' : ''}" id="cytikn" role="status">${esc(CYS.tikN(s.on.length, St.correct.length))}</p>`}${show ? '' : cyZeg(K)}${show && St.after ? `<div class="v13-todo"><p><b>${esc(t('v13Todo'))}</b> ${esc(St.after)}</p></div>` : ''}${s.err ? `<p class="err" role="alert" id="cyerr">${esc(s.err)}</p>` : ''}
+      ${show ? '' : `<p class="cy-n${K ? ' sr' : ''}" id="cytikn" role="status">${esc(CYS.tikN(s.on.length, St.correct.length))}</p>`}${show && St.after ? `<div class="v13-todo"><p><b>${esc(t('v13Todo'))}</b> ${esc(St.after)}</p></div>` : ''}${s.err ? `<p class="err" role="alert" id="cyerr">${esc(s.err)}</p>` : ''}
       <div class="row cy-stick">${show ? cyNextBtn() : cyGo('tik-ok', s)}</div>`;
   }
   function cyChatBody(St, s) {
@@ -3447,7 +3459,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const after = s.done ? `<p class="cy-bub me"><b>${CYS.you}</b> ${esc(txt(St.correct))}</p>` + (K && K.na ? [['them', St.name, K.na]] : St.after || []).map(([who, nm, x]) => `<p class="cy-bub ${who === 'me' ? 'me' : 'them'}"><b>${esc(nm)}</b> ${esc(x)}</p>`).join('') : '';
     const opts = s.done ? '' : `<p class="cy-pickq${K ? ' sr' : ''}" id="cypickq">${CYS.chatPick}</p><div class="cy-opts" role="group" aria-labelledby="cypickq">${St.options.map(([v, x]) => `<button type="button" class="cy-opt" data-cy="chat" data-v="${esc(v)}"${s.tried.includes(v) ? ' disabled' : ''}${s.tries || !cyCf() ? '' : ` aria-pressed="${s.sel === v}"`}>${esc(txt(v))}</button>`).join('')}</div>${s.tries || !cyCf() ? '' : `<div class="row cy-stick">${cyGo('chat-ok', s, !s.sel)}</div>`}`;
     return `${cyKop(Object.assign({}, St, { lead: '' }), K)}<div class="cy-chat" role="group" aria-label="${esc(CYS.chatWith(St.name))}">${K ? '' : `<p class="cy-chath"><span class="cy-av" aria-hidden="true">${esc(St.name[0])}</span> <b>${esc(St.name)}</b> <small>${esc(St.sub || '')}</small></p>`}${(K && K.kaart ? [K.kaart] : St.msgs).map(x => `<p class="cy-bub them" data-w>${esc(x)}</p>`).join('')}${after}</div>
-      ${cyFb(s.fb, s)}${s.done ? '' : cySteun(St, s)}${opts}${s.done ? '' : cyZeg(K)}${s.done ? `<div class="row cy-stick">${cyNextBtn()}</div>` : ''}`;
+      ${cyFb(s.fb, s)}${s.done ? '' : cySteun(St, s)}${opts}${s.done ? `<div class="row cy-stick">${cyNextBtn()}</div>` : ''}`;
   }
   function cySchuifBody(St, s) {
     const K = cyK(St);
@@ -3460,7 +3472,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const c = run().cy, M = cyM(), R = M.recall; if (R.call) return cyCallBody(c);
     if (c.rc) { const ok = (c.rc === 'ja') === !!R.ok; return `<h2 class="cy-h2" id="cyq" tabindex="-1">${CYS.recallS}</h2><p class="cy-rcs">${esc(R.s)}</p><div class="cy-fb ${ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><p><b>${ok ? CYS.recallOk : CYS.recallNo}</b> ${esc(R.ok ? t('v13Klopt') : t('v13KloptNiet'))}. ${esc(R.fix)}</p></div>
       <div class="row"><button type="button" class="btn esc-go" data-cy="rc-next" id="cyrcnext">${esc(CYS.toStep(1))}</button></div>`; }
-    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${CYS.recallS}</h2>${cyKort() ? '' : `<p class="cy-lead">${CYS.recallSub}</p>`}${VORM.swipeHtml({ id: 'cycard', head: `<p class="cy-who">${CYS.recallQ}</p><h3 class="cy-main" id="cyc" tabindex="-1" data-w>${esc(R.s)}</h3>`, act: 'cy-rc', left: ['nee', t('v13KloptNiet'), '✗'], right: ['ja', t('v13Klopt'), '✓'], hint: cyKort() ? '' : CYS.swipeHint, hintWide: CYS.swipeWide })}${cyZeg(cyKort())}`;
+    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${CYS.recallS}</h2>${cyKort() ? '' : `<p class="cy-lead">${CYS.recallSub}</p>`}${VORM.swipeHtml({ id: 'cycard', head: `<p class="cy-who">${CYS.recallQ}</p><h3 class="cy-main" id="cyc" tabindex="-1" data-w>${esc(R.s)}</h3>`, act: 'cy-rc', left: ['nee', t('v13KloptNiet'), '✗'], right: ['ja', t('v13Klopt'), '✓'], hint: cyKort() ? '' : CYS.swipeHint })}`;
   }
   // The phone calls of v1.3 (v13.call of the case): one question about an earlier case. No star, no penalty, nothing sent.
   function cyCall(v) { const c = run().cy; if (c.ph !== 'recall' || c.rc) return; c.rc = v; v13Snd(v === cyRoom().v13.call.correct ? 'right' : 'wrong'); render('#cyfb', true); }
@@ -3468,7 +3480,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const C = cyRoom().v13.call, a = c.rc, ok = a === C.correct;
     return `<div class="v13-callh"><span class="v13-ph${a ? '' : ' ring'}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3l3 4.2-1.9 2.2c1.2 2.7 3.2 4.7 5.9 5.9l2.2-1.9 4.2 3-1 4c-9 .9-17.3-7.4-16.4-16.4z"/></svg></span><div>${cyKort() ? '' : `<p class="eyebrow">${esc(t('v13CallK', C.zaak))}</p>`}<h2 class="cy-h2" tabindex="-1" id="cyq" data-w>${esc(t('v13CallH', C.who))}</h2>${cyKort() ? '' : `<p class="note">${esc(C.sub || '')}</p>`}</div></div>
       <p class="v13-say" data-w>${esc(C.say)}</p><div class="cy-opts" role="group" aria-label="${t('answers')}">${ordered({ id: 'call-' + cyRoom().id, options: C.options }).map(([id, x]) => `<button type="button" class="cy-opt${a && id === C.correct ? ' v13-good' : ''}" data-cy="call" data-v="${esc(id)}"${a ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>
-      ${a ? `<div class="cy-fb ${ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><p><b>${esc(ok ? t('v13CallOk') : t('v13CallNo'))}</b> ${esc(C.fix)}</p></div><div class="row"><button type="button" class="btn esc-go" data-cy="rc-next" id="cyrcnext">${esc(t('v13CallNext'))}</button></div>` : cyZeg(cyKort())}`;
+      ${a ? `<div class="cy-fb ${ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><p><b>${esc(ok ? t('v13CallOk') : t('v13CallNo'))}</b> ${esc(C.fix)}</p></div><div class="row"><button type="button" class="btn esc-go" data-cy="rc-next" id="cyrcnext">${esc(t('v13CallNext'))}</button></div>` : ''}`;
   }
   // Spoedzaken (v13.spoed): for a pair with time after the Turbo, one or two per mission, each with two rules from different cases. Not in the events.
   const cySpoedNext = c => { const X = (X13.spoed || {}).items || [], id = (cyM().spoed || []).find(x => !(c.sp || {})[x]); return id ? X.find(x => x.id === id) : null; };
@@ -3493,7 +3505,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const later = !half && c.short && !c.timeUp ? cyLaterHtml(c) : '', more = !half && !c.timeUp ? cyVoorHtml(c) : '';
     return (c.ph === 'open' ? cyLast(c) : '') + `<div class="cy-lockbig ${half ? 'half' : 'open'}${!half && now() - cyAnim < 900 ? ' anim' : ''}" aria-hidden="true">${LOCK_O}${half ? '' : '<i></i>'.repeat(8)}</div><h2 id="cyh2" tabindex="-1">${esc(h)}</h2>
       <p class="cy-big">${half ? esc(CYS.halfLead) : esc(CYS.digitLine)} <b class="cy-digit">${esc(R.digit)}</b></p>
-      ${half ? '' : cyRedHtml(c)}${remText2 && !(more && cyKort()) ? `<div class="cy-keep"><p class="cy-k">${CYS.remember}</p><p>${esc(remText2)}</p></div>` : ''}${later}${more}
+      ${half ? '' : cyRedHtml(c)}${remText2 && !(more && (cyKort() || c.exn)) ? `<div class="cy-keep"><p class="cy-k">${CYS.remember}</p><p>${esc(remText2)}</p></div>` : ''}${later}${more}
       <p class="cy-wait">${esc(last ? CYS.waitKast : CYS.wait(i + 2))}</p><div class="row"><button type="button" class="btn ${more ? 'ghost' : 'esc-go'}" data-cy="next" id="cynext">${esc(last ? CYS.toKast : CYS.toNext(i + 2))}</button></div>`;
   }
   // B2: a pair in the short form skips Weet je nog? at the start of the mission. It comes back here, on the open lock, while the pair waits for the board:
@@ -3507,7 +3519,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), c = r.cy; if (!c) return '';
     const body = c.ph === 'recall' ? cyRecallBody() : c.ph === 'step' ? ((c.k > 0 || (cyM().recall && c.rc)) && !(cyS(cyStep().id).fb) ? cyLast(c) : '') + cyTask(cyStep()) : c.ph === 'clue' ? cyClueBody() : c.ph === 'spoed' ? cyExKop(c, CYS.spoedK) + cySpoedBody() : c.ph === 'extra' ? cyGenHtml(c) : c.ph === 'open' ? cyOpenBody(false) : c.ph === 'half' ? cyOpenBody(true)
       : c.ph === 'turbo' ? cyExKop(c, CYS.turboK) + cyTask(cyStep()) : c.ph === 'free' ? cyExKop(c, CYS.freeK) + cyTask(cyStep()) : '';
-    return cyHead() + `<section class="card cy-mis cy-ph-${c.ph}">${c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}${['half', 'open', 'free', 'turbo', 'spoed', 'extra'].includes(c.ph) || cyKort() ? '' : cyStepper()}${body}</section>${c.peek ? cyKijkHtml() : ''}`;
+    return cyHead() + `<section class="card cy-mis cy-ph-${c.ph}">${c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}${['half', 'open', 'free', 'turbo', 'spoed', 'extra'].includes(c.ph) || cyKort() ? '' : cyStepper()}${body}${cyTools(c)}</section>${c.peek ? cyKijkHtml() : ''}`;
   }
   function cyTeacherCard() {
     return `<section class="t-card cy-tcard" id="cybord"><h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p><div class="row"><a class="btn esc-go" href="${esc(cyBoardHref())}" target="_blank" rel="noopener" id="cybordlink">${esc(CYS.tBoardBtn)}</a>
@@ -3528,7 +3540,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function cyPost(v) { // after a render: the slider and its reveal need their positions (CSSOM; no inline style attributes under the CSP)
     if (v === 'check' && S.phase === 'end' && S.run && !S.run.cyLeft) S.run.cyLeft = now(); // see cyBossEnd
-    cyPost12(); if (v === 'brief') cyArmWait();
+    cyPost12(v); if (v === 'brief') cyArmWait();
     if (v === 'mis') { VORM.sliderPlace(app); if (S.run && S.run.cy && S.run.cy.peek) app.querySelectorAll('.cy-top,.cy-mis').forEach(x => { x.inert = true; }); }
   }
 
@@ -3692,7 +3704,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       <div class="row"><button class="btn ghost small" data-act="print-plan">${esc(t('v13PlanPrint'))}</button><button type="button" class="btn ghost small" data-doe="edit">${esc(DOES.edit)}</button></div>`
       : `${chips.length && !q ? `<p class="cy-doechips"><span class="sr">${esc(DOES.chips)}: </span>${chips.map(x => `<span>${esc(x)}</span>`).join('')}<button type="button" class="btn ghost small" data-doe="again">${esc(DOES.again)}</button></p>` : ''}${doeBody(a)}`;
     const take = `<details class="card esc-wide esc-take v13-take"><summary>${esc(t('v13TakeH'))}</summary><ul>${L.rooms.filter(R => remText(R)).map(R => `<li>${esc(remText(R))}</li>`).join('')}</ul></details>`;
-    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(DOE.h)}</h1><p class="cy-doewho"><b id="cydwho">${esc(DOE.who[d.n])}</b> ${!made ? esc(DOE.lead[d.n]) : ''}</p>
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(DOE.h)}</h1>${cyEindHtml()}<p class="cy-doewho"><b id="cydwho">${esc(DOE.who[d.n])}</b> ${!made ? esc(DOE.lead[d.n]) : ''}</p>
       <section class="card esc-wide print-me cy-doebox" aria-labelledby="v13endh">${made ? doeCard(a, d.n + 1) + main + other : main + other}</section><p class="note" id="cydslip">${esc(made ? DOES.slip2 : DOES.slip)}</p><p class="note v13-local">${esc(t('v13Local'))}</p>${take}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}${SPEELTEST ? playCard(r) : ''}`;
   }
   function doeMade() { const a = doeA(), id = '#cydcard' + (doeSt().n + 1); a.err = ''; a.cal = false; a.made = true; v13Snd('unlock'); render(id, true); inView(id); } // one tap on Gedaan or on a day finishes the step
@@ -3804,6 +3816,12 @@ window.E18_LESSON=@@E18_LESSON@@;
     return { say, stop, on: () => on, has: () => !!v };
   })();
   const cyZeg = K => K ? `<button type="button" class="cy-zeg" data-cy="zeg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>${CYS.zeg}</span></button>` : '';
+  // the row under a task: read aloud (Kort), the help button and the switch Kort
+  const cyLeesBtn = () => `<button type="button" class="btn ghost small cy-lees" data-cy="lees" id="cylees" aria-pressed="${cyKort()}" title="${esc(CYS.leesTip)}">${CYS.leesL}</button>`;
+  function cyTools(c) {
+    const St = c.ph === 'step' && !c.timeUp ? cyStep() : null, vast = St && c.vast === St.id, open = (St && !cyS(St.id).done) || (c.ph === 'recall' && !c.rc) || ((c.ph === 'turbo' || c.ph === 'free') && !cyS(cyStep().id).done);
+    return `<div class="cy-tools">${open ? cyZeg(cyKort()) : ''}${St ? `<button type="button" class="btn ghost small cy-peekb" data-cy="peek" id="cypeek"${vast ? ' hidden' : ''}>${cyKort() ? CYS.peekKort : `${CYS.peek} <small>${CYS.peekCost}</small>`}</button>` : ''}${cyLeesBtn()}</div>`;
+  }
   function cyZegTekst() { // the card in the dialog, else the task and its answers
     const D = document.querySelector('#cydlg [data-w2]'), dot = x => /[.?!:]$/.test(x) ? x : x + '.', cl = e => dot(e.textContent.replace(/\s+/g, ' ').trim());
     if (D) return [...D.querySelectorAll('b,.cy-tg,.cy-kijkn')].map(cl).join(' ');
@@ -3857,11 +3875,31 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (a === 'gen-next' && c.ph === 'extra' && c.gen.hold) { c.gen = { it: genMake(c.gen.it), hold: false, last: null }; return render('#cyq', true); }
     if (a === 'gen-stop' && c.ph === 'extra') { c.ph = 'open'; return render('#cyh2'); }
   });
-  function cyPost12() { cyStem.stop(); } // after every render: a new screen never keeps reading the old one
-  // ----- K2 and K8 come below -----
-  const cyTitel = () => cyRoom().title, cyGeredHtml = () => '', cyRedHtml = () => '';
+  function cyPost12(v) { cyStem.stop(); if (v === 'brief' || v === 'mis') cyRol(); } // after every render: a new screen never keeps reading the old one
+  // ----- K2: the counter Gered (cycli.gered) and De spijtbalie (mission 4, cycli.spijt). The counter is worked out from what the pair did, never added up: a lock of
+  // mission 1 to 3 that the pair opened itself, and in mission 4 every student it sent back to the right day. A half lock or a skipped mission is nothing. -----
+  const GE = (CY && XC.gered) || null, SP = (CY && XC.spijt) || null, cySpijtId = SP ? XC.missions[3].steps[0].id : '', cyEuro = n => '€ ' + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
+  function cyGered() { const r = S.run, o = { euro: 0, jaar: 0, n: 0 }; if (!GE || !r) return o; o.n = Object.keys(r.cyTerug || {}).length;
+    GE.zaken.forEach((z, i) => { const k = z.perKaart ? o.n : (r.cyLock || [])[i] === 'open' ? 1 : 0; o.euro += z.euro * k; o.jaar += z.jaar * k; }); return o; }
+  const cyWat = g => [g.euro ? cyEuro(g.euro) : '', g.jaar ? `${g.jaar} jaar` : ''].filter(Boolean).join(' en ');
+  const cyGeredHtml = () => { if (!GE) return ''; const g = cyGered(); return `<p class="cy-gered" id="cygered"><small>${esc(GE.teller)}</small><b id="cyge">${cyEuro(g.euro)}</b><b id="cygj">${g.jaar} jaar</b></p>`; };
+  // the moment on the open lock: one price tag with what this case saved
+  function cyRedHtml(c) {
+    const i = run().ri, z = GE && GE.zaken[i]; if (!z || run().cyLock[i] !== 'open') return ''; let op = z.op, wie = z.wie;
+    if (z.perKaart) { const n = cyGered().n, s = c.st[cySpijtId], m = s && s.ids ? s.ids.length : n; if (!n) return ''; op = v13Fill(op, { euro: cyEuro(z.euro * n), jaar: z.jaar * n }); wie = v13Fill(wie, { n, m }); }
+    return `<div class="cy-red" id="cyred"><p class="cy-kaartje">${esc(op)}</p><p>${esc(wie)}</p></div>`;
+  }
+  const cyBon = (St, K, card) => SP && St.id === cySpijtId && !K ? `<p class="cy-bon"><span>${esc(SP.wanneer)}. Rekening van ${esc(card.who)}:</span> <b>${esc(SP.rekening)}</b></p>` : '';
+  const cyTerugFb = (St, s) => SP && St.id === cySpijtId && s.fb && s.fb.ok ? `<p class="cy-fb ok cy-terug" id="cyfb" tabindex="-1"><b class="cy-toen">${esc(SP.toen)}</b> ${esc(s.fb.text)}</p>` : '';
+  function cyRol() { // the counter rolls from what the screen showed last to what it is now
+    const r = S.run, e = document.getElementById('cyge'), j = document.getElementById('cygj'); if (!r || !e || !GE) return; const g = cyGered(), was = r.cyToon || { euro: 0, jaar: 0 }; if (was.euro === g.euro && was.jaar === g.jaar) return; r.cyToon = { euro: g.euro, jaar: g.jaar };
+    const P0 = document.getElementById('cygered'); if (RM()) return; P0.classList.add('pop'); if (was.euro === g.euro) return; const t0 = performance.now(), van = was.euro; e.textContent = cyEuro(van);
+    const step = x => { const k = Math.min(1, Math.max(0, (x - t0) / 700)); if (!e.isConnected) return; e.textContent = cyEuro(van + (g.euro - van) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); setTimeout(() => { if (e.isConnected) e.textContent = cyEuro(g.euro); }, 900);
+  }
+  // the end line above the own step: what the pair saved, then the pupil
+  const cyEindHtml = () => { if (!GE) return ''; const w = cyWat(cyGered()); return `<p class="cy-eind" id="cyeind">${esc(w ? v13Fill(GE.eind, { wat: w }) : GE.eindNul)}</p>`; };
   const cyWaarom = (St, id, v, card) => card.why;
-  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
+  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.2 end =====
   // ----- shared pieces -----
   const brand = () => `<a class="brand" href="../${lang === 'nl' ? '' : '?lang=' + lang}"><span class="mark" aria-hidden="true">18</span><span><b>Escape 18</b><small>${esc(L.title)}</small></span></a>`;

@@ -1340,7 +1340,7 @@
   },
   {
    "id": "z4-kijken",
-   "title": "De balie",
+   "title": "De spijtbalie",
    "where": "dinsdag 12 januari 2027, 14.55 uur",
    "intro": "Het is bijna vier uur. Aan de balie wachten nog vragen, ook over de eerdere zaken.",
    "docs": {
@@ -2094,13 +2094,13 @@
     ],
     [
      "4",
-     "Eén dag vóór één jaar",
+     "Vier studenten hebben spijt",
      "Open dag: Ravi, Yara. Meeloopdag: Lina. Proefstuderen: Sami."
     ],
     [
      "4",
      "**Briefje**",
-     "**3** (Wens 3 past bij proefstuderen.)"
+     "**3** (Student 3 had moeten proefstuderen.)"
     ],
     [
      "4",
@@ -3887,7 +3887,7 @@
    },
    {
     "room": "z2-beginnen",
-    "sec": 200,
+    "sec": 230,
     "video": "briefing-zaak2",
     "guess": {
      "q": "Fenna twijfelt in december. Maakt het voor haar geld uit wanneer ze stopt?",
@@ -3909,11 +3909,11 @@
       "kind": "veeg",
       "title": "Geldt de 1-februariregel?",
       "short": "Veeg 5 kaartjes",
-      "lead": "Allemaal van havo of vwo. Kloppen alle drie de punten?",
+      "lead": "Allemaal van havo of vwo. Kloppen alle drie?",
       "points": [
-       "Nog nooit prestatiebeurs voor hbo of universiteit",
-       "Studiefinanciering stopt vóór 1 februari",
-       "Niet opnieuw prestatiebeurs in hetzelfde studiejaar"
+       "Voor het eerst prestatiebeurs",
+       "Stopt vóór 1 februari",
+       "Niet opnieuw in dit studiejaar"
       ],
       "left": [
        "niet",
@@ -3936,7 +3936,7 @@
          ],
          [
           "daarna",
-          "op 1 februari een andere hbo-opleiding, weer met prestatiebeurs"
+          "1 februari andere hbo-opleiding, weer met prestatiebeurs"
          ]
         ],
         "good": "niet",
@@ -4482,7 +4482,7 @@
    },
    {
     "room": "z4-kijken",
-    "sec": 180,
+    "sec": 165,
     "video": "briefing-zaak4",
     "guess": {
      "q": "Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest ze?",
@@ -4492,14 +4492,14 @@
      ],
      "right": 0
     },
-    "watch": "Gok mee met je vingers. Let op: wat wil iemand weten?",
+    "watch": "Gok mee met je vingers. Let op: welke dag laat wat zien?",
     "steps": [
      {
       "id": "m4-wensen",
       "kind": "kies",
-      "title": "Eén dag vóór één jaar",
-      "short": "Kies 4 keer",
-      "lead": "Een jaar kost € 2.771. Welke dag past?",
+      "title": "Vier studenten hebben spijt",
+      "short": "Draai de tijd terug",
+      "lead": "Ze kozen blind. Welke dag had dit voorkomen?",
       "buckets": [
        [
         "open",
@@ -4517,35 +4517,31 @@
       "cards": [
        {
         "id": "i1",
-        "tag": "Wens 1",
         "who": "Ravi",
-        "main": "'Wat ik wil? Geen idee. Welke richtingen zijn er allemaal?'",
+        "main": "'Ik koos het eerste dat ik zag. Er waren nog twintig andere richtingen.'",
         "good": "open",
-        "why": "Ravi heeft nog geen keuze. Een open dag geeft een breed eerste beeld."
+        "why": "Terug naar januari. Ravi loopt een open dag af en ziet er acht."
        },
        {
         "id": "i2",
-        "tag": "Wens 2",
         "who": "Lina",
-        "main": "'Ik weet welke opleiding ik wil. Hoe is een normale dag daar?'",
+        "main": "'De opleiding klopte. Maar een gewone dag daar was niks voor mij.'",
         "good": "mee",
-        "why": "Lina wil een gewone dag als student: een meeloopdag, in de echte lessen."
+        "why": "Terug naar januari. Lina zit een dag naast een student in de les."
        },
        {
         "id": "i3",
-        "tag": "Wens 3",
         "who": "Sami",
-        "main": "'Kan ik de stof aan? Dat wil ik testen, maar niet in een echte les.'",
+        "main": "'De stof was veel te zwaar. Ik had nog nooit zo'n opdracht gemaakt.'",
         "good": "proef",
-        "why": "De stof testen zonder echte les: proefstuderen, een minicollege en een opdracht."
+        "why": "Terug naar januari. Sami krijgt een minicollege en maakt een opdracht."
        },
        {
         "id": "i4",
-        "tag": "Wens 4",
         "who": "Yara",
-        "main": "'Techniek, zorg of economie? Eerst wil ik breed kijken.'",
+        "main": "'Techniek, zorg, economie? Ik gokte. Ik had ze naast elkaar moeten zien.'",
         "good": "open",
-        "why": "Yara wil breed kijken: een open dag."
+        "why": "Terug naar januari. Yara vergelijkt drie richtingen op één dag."
        }
       ],
       "sources": [
@@ -4630,7 +4626,7 @@
      }
     ],
     "clueAfter": 0,
-    "clue": "Wens 3 past bij proefstuderen.",
+    "clue": "Student 3 had moeten proefstuderen.",
     "turbo": {
      "id": "m4-aanmelden",
      "kind": "schuif",
@@ -4689,7 +4685,8 @@
      "guess": "Kieswijzer w2 (skActiviteiten: 'Wil je weten hoe een gewone studiedag voelt? Kies dan voor een meeloopdag.').",
      "sum": "Kieswijzer w1 tot w4 en remember van zaak 4.",
      "balie": "z4d-balie van versie 1.3: zes uitspraken uit zaak 1 tot en met 4, door elkaar (roDiplomas, kmHavoVwo, roMboAanmelden, duoFraude, duoEerstejaars, roFixus, skActiviteiten). Geen nieuw feit.",
-     "collegegeld": "€ 2.771: wettelijk collegegeld voor voltijdopleidingen op hbo en universiteit in collegejaar 2027-2028. Staatscourant 2026-21984; https://www.studiekeuze123.nl/studiekeuzegids/collegegeld (\"Wettelijk collegegeld voor voltijdopleidingen in collegejaar 2027-2028\"); ook uva.nl en ru.nl. Gelezen 23 december 2026. Geldt niet voor het mbo. 'Een verkeerde keuze kan een jaar kosten' is een oordeel met kan, geen cijfer. Elk jaar nakijken."
+     "collegegeld": "€ 2.771: wettelijk collegegeld voor voltijdopleidingen op hbo en universiteit in collegejaar 2027-2028. Staatscourant 2026-21984; https://www.studiekeuze123.nl/studiekeuzegids/collegegeld (\"Wettelijk collegegeld voor voltijdopleidingen in collegejaar 2027-2028\"); ook uva.nl en ru.nl. Gelezen 23 december 2026. Geldt niet voor het mbo. 'Een verkeerde keuze kan een jaar kosten' is een oordeel met kan, geen cijfer. Elk jaar nakijken.",
+     "spijt": "Versie 1.2 (K2): dezelfde vier vragen als de wensen van versie 1.1, nu achteraf verteld door studenten in juni 2028. Open dag: breed rondkijken; meeloopdag: een gewone lesdag; proefstuderen: minicollege en opdracht (skActiviteiten, skProefstuderen; kieswijzer w1 tot w3). De studenten en de aantallen richtingen zijn verzonnen. Kaart 3 zegt niet getest, want proefstuderen zou dan in het woord zelf staan."
     },
     "shortStep": 0,
     "spoed": [
@@ -4730,7 +4727,7 @@
    "_uitleg": "Het bord na missie 4 (bord-data.js): 2 minuten de archiefkast, dan de eindcheck. Een tweetal dat de kast open heeft, gaat meteen door. De laptop rekent vanaf het eind van missie 4 zoals de startcode dat geeft: na 119 s gaat een tweetal naar de eindcheck (Tijd!, het lock-event van We stoppen); staat het al bij de kast, dan krijgt het 30 s extra om de code te typen. De eindbaas stopt bossEndSec na het eind van missie 4, ook bij de eerste keer; daarna heeft elk tweetal stepSec voor stap 1 van het eindscherm. Zonder startcode van missie 4 knipt de laptop niet: het tweetal wacht op het bord. Pas als het plan van de overgebleven zaken (caseSec per zaak) plus lateSec voorbij is, gaat het vanzelf naar de eindcheck.",
    "kastSec": 119,
    "kastHalfSec": 119,
-   "bossEndSec": 440,
+   "bossEndSec": 449,
    "kastGraceSec": 30,
    "caseSec": 310,
    "lateSec": 600,
@@ -5074,13 +5071,13 @@
      "na": "Oké, ik bel morgen meteen."
     },
     "m4-wensen": {
-     "titel": "Eén dag vóór één jaar",
-     "doe": "Welke dag past?",
+     "titel": "Juni 2028. Vier studenten hebben spijt.",
+     "doe": "Welke dag had geholpen?",
      "kaart": {
-      "i1": "Welke richtingen zijn er allemaal?",
-      "i2": "Hoe is een normale dag daar?",
-      "i3": "Kan ik de stof aan? Niet in een echte les.",
-      "i4": "Eerst wil ik breed kijken."
+      "i1": "Ravi: 'Er waren nog twintig andere richtingen.'",
+      "i2": "Lina: 'Een gewone dag daar was niks voor mij.'",
+      "i3": "Sami: 'De stof was te zwaar. Nooit een opdracht geprobeerd.'",
+      "i4": "Yara: 'Ik had drie richtingen moeten vergelijken.'"
      },
      "steun": [
       "open dag: breed kijken",
@@ -5172,6 +5169,50 @@
      "doe": "Aanmelden kan tot 1 week ervoor. Wat is de laatste dag?"
     }
    }
+  },
+  "gered": {
+   "_uitleg": "K2 (versie 1.2): de teller Gered in de kop. zaken[i]: wat een slot waard is dat het tweetal zelf opende (tijd over of niet); perKaart: missie 4 telt per student die het tweetal goed terugstuurde, ook in de tweede ronde. Een half open slot en een overgeslagen missie tellen niet. Dezelfde bedragen als het prijskaartje op het bord (cycli.prijs). Er wordt niets van verstuurd.",
+   "teller": "Gered",
+   "zaken": [
+    {
+     "jaar": 1,
+     "euro": 0,
+     "op": "1 jaar gered",
+     "wie": "Lina kiest nu een route die past."
+    },
+    {
+     "jaar": 0,
+     "euro": 3309,
+     "op": "€ 3.309 gered",
+     "wie": "Fenna weet nu wanneer ze moet beslissen."
+    },
+    {
+     "jaar": 1,
+     "euro": 0,
+     "op": "1 jaar gered",
+     "wie": "Ravi en Lina zijn nu op tijd."
+    },
+    {
+     "perKaart": true,
+     "jaar": 1,
+     "euro": 2771,
+     "op": "{euro} en {jaar} jaar gered",
+     "wie": "{n} van de {m} studenten zijn terug."
+    }
+   ],
+   "eind": "Jullie hielden {wat} bij de leerlingen. Wat houd je bij jezelf?",
+   "eindNul": "Vandaag ging het over andere leerlingen. Nu over jou.",
+   "_bron": {
+    "3309": "DUO, Bedragen (gelezen 23 december 2026): basisbeurs uitwonend € 324,52 per maand (september tot en met december 2026) en € 335,10 (januari tot en met augustus 2027). 4 x 324,52 + 6 x 335,10 = 3.308,68. Voorwaarde: DUO, Stoppen in uw 1e jaar; gift met diploma binnen 10 jaar: DUO, Omzetting prestatiebeurs (duoGift in de lesdata).",
+    "2771": "Studiekeuze123, Collegegeld (gelezen 23 december 2026): wettelijk collegegeld voor voltijdopleidingen in collegejaar 2027-2028. Een heel jaar; wie eerder stopt, betaalt soms minder.",
+    "jaar": "Een jaar is wat er op het spel staat, geen voorspelling: roFixus en roDeadline (de volgende kans is een jaar later)."
+   }
+  },
+  "spijt": {
+   "_uitleg": "K2 (versie 1.2): missie 4 is De spijtbalie. Zelfde id's, vakken en antwoorden als de wensen van versie 1.1 (m4-wensen: open, mee, proef, open), dus dezelfde events en hetzelfde cijfer 3. De kaarten staan in missions[3].steps[0]. De naam van zaak 4 staat in tekstPatch (De balie wordt De spijtbalie), zodat het bord dezelfde naam heeft.",
+   "wanneer": "Juni 2028",
+   "toen": "Januari 2027",
+   "rekening": "€ 2.771 + 1 jaar"
   },
   "berg": {
    "_note": "Klas tegen de Papierberg (v13.berg van versie 1.3), op het klasbord. Niemand roept een getal: de klas steekt handen op en de docent typt het aantal. Na elke missie: hoeveel tweetallen kregen het slot zelf open? Elk slot is slot klappen. In de minuut na de eindbaas: hoeveel tweetallen hielpen bossMin leerlingen of meer (slot klappen per hand), en dan de laatste klap van iedereen samen (last klappen per tweetal). perPair papieren per tweetal: een klas waar ruim de helft van de tweetallen de sloten zelf opent, krijgt de berg weg. Geen verbinding, geen rangorde, niets verstuurd. Voor de laatste klap is de berg nooit leeg: hebben alle tweetallen alle sloten open, dan krimpt hij langzamer en blijft er altijd iets over voor de laatste klap (bord.js, rest).",
