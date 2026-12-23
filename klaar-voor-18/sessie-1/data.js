@@ -91,5 +91,5 @@ window.KV18 = (() => {
       { s: 12, k: 'tekst', h: 'DigiD stuurt nooit een link of QR-code.', x: 'Klik niet. Typ zelf digid.nl. Geef nooit je wachtwoord.' },
       { s: 9, k: 'mee', h: 'Dit neem je mee', rij: ['Huisarts: geen eigen risico.', 'Ziekenhuis: hooguit € 400 per jaar zelf, in 2027.', 'DigiD stuurt nooit een link of QR-code.'] }], _bron: ['er', 'mis', 'vals'] }
   ];
-  return { BRON, TABEL, toeslag, PLAN, EIND, MISSEC, DOESEC, BOSSEC, DUBBEL, NOA, DOELEN, GOK, BRIEF, CODE: '4103', NOOD: [181, 182, 183], VERSIE: 'klaar-voor-18-s1-concept-0.1', URL: 'ollie0409.github.io/escape18/klaar-voor-18/sessie-1/' };
+  return { BRON, TABEL, toeslag, PLAN, EIND, MISSEC, DOESEC, BOSSEC, DUBBEL, NOA, DOELEN, GOK, BRIEF, CODE: '4103', BERG: 16, NOOD: [181, 182, 183], VERSIE: 'klaar-voor-18-s1-concept-0.1', URL: 'ollie0409.github.io/escape18/klaar-voor-18/sessie-1/' };
 })();

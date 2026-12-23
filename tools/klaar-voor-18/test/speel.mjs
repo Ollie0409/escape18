@@ -1,6 +1,11 @@
 // Hulp voor de tests van "Klaar voor 18", sessie 1: een browser zonder netwerk naar buiten, en een speler die elke stap van een missie kan spelen.
 export const { chromium } = await import(process.env.PW || '/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs');
-export const BASE = process.env.BASE || 'http://127.0.0.1:8791/klaar-voor-18/sessie-1/';
+import http from 'node:http'; import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
+// Eigen server op een vrije poort: geen botsing met andere tests op deze machine.
+const ROOT = fileURLToPath(new URL('../../../', import.meta.url)), TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', woff2: 'font/woff2' };
+const srv = http.createServer((q, r) => { const f = ROOT + decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\.\./g, ''); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(b); }); });
+await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); srv.unref();
+export const BASE = `http://127.0.0.1:${srv.address().port}/klaar-voor-18/sessie-1/`;
 export async function open(o = {}) {
   const browser = o.browser || await chromium.launch({ channel: 'chrome' });
   const ctx = await browser.newContext(Object.assign({ viewport: { width: 1280, height: 720 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', acceptDownloads: true }, o.ctx || {}));
