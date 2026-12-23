@@ -727,7 +727,8 @@
       "wikifinBnpl",
       "ocmwHulp",
       "fodBnpl",
-      "kredietwet"
+      "kredietwet",
+      "samKrediet"
      ],
      "level": 2
     },
@@ -779,7 +780,7 @@
    "clue": "Welk cijfer komt na 0800 in het gratis nummer van het CAW? Schrijf dat cijfer op.",
    "remember": "Tel je betalingen op en zet de laatste dag in je agenda. Lukt het niet? Vraag op tijd hulp: CAW (gratis, 0800 13 500), JAC of OCMW.",
    "teacherNote": "Vraag niet wie achteraf betaalt of een kredietkaart heeft. Noem altijd de hulp: het CAW (0800 13 500), het JAC en het OCMW.",
-   "teacherDetail": "De kredietkaart, de rente, Betaalstap, Pasjoen, Telecom Velde en de nepmail zijn verzonnen. FOD Economie (Buy now, pay later, bijgewerkt op 29 april 2026, gelezen 23 december 2026): \"De 'Buy now, pay later'-formule is (nog altijd) een lening\"; \"Wie te laat betaalt, kan hoge kosten oplopen.\"; hulp bij het OCMW of een schuldbemiddelingscentrum is \"vertrouwelijk en gratis\". Wikifin (FSMA, aangepast op 16 februari 2026): het krediet komt van een gespecialiseerde financiële dienstverlener, niet van de handelaar; herinneringen komen via e-mail of een app. Nieuwe wet: de wet van 20 juli 2026 (Belgisch Staatsblad van 4 augustus 2026) zet Richtlijn (EU) 2023/2225 om en geldt sinds 20 november 2026, behalve enkele artikelen (artikel 86). Artikel VII.69, § 3 van het Wetboek van economisch recht zegt nu: \"Een kredietgever sluit geen consumentenkredietovereenkomst met een minderjarige consument.\" Uitstel van betaling door de winkel zelf, zonder kosten en binnen 50 dagen, valt niet onder die regels (artikel 5). CAW (caw.be): gratis, professioneel, vertrouwelijk; 0800 13 500; JAC voor jongeren tussen 12 en 25 jaar. Vlaanderen.be (gelezen 23 december 2026): \"Wie advies en begeleiding nodig heeft rond budgetproblemen kan terecht bij een OCMW of een CAW.\" Leefloon: vanaf 18 jaar, via het OCMW; het OCMW kijkt of je inkomen lager is dan het leefloon.",
+   "teacherDetail": "De kredietkaart, de rente, Betaalstap, Pasjoen, Telecom Velde en de nepmail zijn verzonnen. FOD Economie (Buy now, pay later, bijgewerkt op 29 april 2026, gelezen 23 december 2026): \"De 'Buy now, pay later'-formule is (nog altijd) een lening\"; \"Wie te laat betaalt, kan hoge kosten oplopen.\"; hulp bij het OCMW of een schuldbemiddelingscentrum is \"vertrouwelijk en gratis\". Wikifin (FSMA, aangepast op 16 februari 2026): het krediet komt van een gespecialiseerde financiële dienstverlener, niet van de handelaar; herinneringen komen via e-mail of een app. Nieuwe wet: de wet van 20 juli 2026 (Belgisch Staatsblad van 4 augustus 2026) zet Richtlijn (EU) 2023/2225 om. Het verbod op consumentenkrediet voor minderjarigen geldt al sinds eind augustus 2026 (SAM vzw, Nieuwe regels voor consumentenkrediet); de meeste andere regels gelden sinds 20 november 2026 (artikel 86). Artikel VII.69, § 3 van het Wetboek van economisch recht zegt nu: \"Een kredietgever sluit geen consumentenkredietovereenkomst met een minderjarige consument.\" Uitstel van betaling door de winkel zelf, zonder kosten en binnen 50 dagen, valt niet onder die regels (artikel 5). CAW (caw.be): gratis, professioneel, vertrouwelijk; 0800 13 500; JAC voor jongeren tussen 12 en 25 jaar. Vlaanderen.be (gelezen 23 december 2026): \"Wie advies en begeleiding nodig heeft rond budgetproblemen kan terecht bij een OCMW of een CAW.\" Leefloon: vanaf 18 jaar, via het OCMW; het OCMW kijkt of je inkomen lager is dan het leefloon.",
    "discuss": [
     "Waarom voelt achteraf betalen soms niet als geld uitgeven?"
    ],
@@ -1811,6 +1812,12 @@
    "url": "https://www.ejustice.just.fgov.be/eli/wet/2026/07/20/2026005817/justel",
    "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "samKrediet": {
+   "name": "SAM vzw, Nieuwe regels voor consumentenkrediet",
+   "url": "https://www.samvzw.be/publicaties-en-kennisbank/nieuwe-regels-voor-consumentenkrediet",
+   "checked": "2026-12-23",
+   "until": "Opnieuw controleren vóór 1 september 2027"
   }
  },
  "fast": {
@@ -1888,7 +1895,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.7",
+ "lessonVersion": "1.8",
  "changes": [
   {
    "v": "1.0",
@@ -1924,6 +1931,11 @@
    "v": "1.7",
    "date": "2026-12-23",
    "text": "Naleesronde na het inkorten: 3 zinnen hersteld waar een voorwaarde of een gegeven was weggevallen. Alle antwoorden en codes gelijk."
+  },
+  {
+   "v": "1.8",
+   "date": "2026-12-23",
+   "text": "Leerkrachtentekst over de nieuwe kredietwet: het verbod op krediet voor minderjarigen geldt al sinds eind augustus 2026 (bron SAM vzw). Teksten voor leerlingen gelijk."
   }
  ],
  "boss": {

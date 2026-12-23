@@ -46,3 +46,13 @@ Geen Belgische jurist en geen Vlaamse leerkracht heeft deze les gelezen. De les 
 - Nieuw in de regels, uit dezelfde FOD-pagina als J9 en J10: de werkgever heeft een opzegtermijn van 3 of 7 dagen; zonder schriftelijk contract mag de student op elk moment stoppen.
 - Verschil tussen twee officiële bronnen: Wikifin schrijft "in geen geval meer dan 650 uur werken", de RSZ (Student at work) schrijft dat meer werken mag. De les volgt de RSZ; dat staat nu in de verbetersleutel en de FAQ.
 - Nog te bevestigen bij de FOD Financiën: de twee belastinggrenzen (nu alleen bij Student at work gelezen), en of ze ook gelden voor loon na de 650 uur.
+
+## Tweede bronnen (23 december 2026, na de drie twijfels)
+
+Uit `twijfels-opgelost.md`, delen B en C. Gelezen met een samenvattende leestool: vergelijk de citaten bij overname met de bron.
+
+| Feit | Tweede bron | Uitkomst |
+|---|---|---|
+| Uren na de 650 en uren met een gewoon contract tellen per maand samen, tot 80 uur (J6) | [Vlaanderen.be](https://www.vlaanderen.be/vlaams-groeipakket-behouden-voor-wie-werkt-en-studeert): "binnen de limiet van 80 uur."; [Securex](https://www.securex.be/nl/lex4you/werkgever/themas/aanwerven-arbeidsovereenkomst/bijzondere-overeenkomsten/groeipakket-in-het-vlaamse-gewest-en-studentenarbeid): "De extra uren worden dan meegerekend binnen de limiet van 80 uur" | Bevestigd door twee bronnen. Een uitgerekend voorbeeld met twee contracten niet gevonden |
+| Belastinggrenzen voor inkomsten 2026: € 15.971,43 en € 22.385 (J16) | [Vlaanderen.be](https://www.vlaanderen.be/werken/werken-als-student/werken-als-jobstudent): "15.971,43 euro (cijfer voor 2026)"; [Securex](https://www.securex.be/nl/lex4you/werkgever/themas/aanwerven-arbeidsovereenkomst/bijzondere-overeenkomsten/blijft-de-student-fiscaal-ten-laste-van-zijn-ouders): "22.385,00"; [Wolters Kluwer](https://assets.contenthub.wolterskluwer.com/api/public/content/3075781-fiscale-grensbedragen-jef-wellens-d6176dd4f9?v=af8fd538): € 12.300 netto en € 7.010 vrijstelling | Bevestigd. FOD Financiën niet bereikbaar (robotcontrole, niet omzeild) |
+| Loon na 650 uur voor de belastinggrenzen | Geen bron | Niet te bepalen. De notitie in zaak 4 zegt nu: "Al hun loon komt uit studentenovereenkomsten." |

@@ -633,7 +633,7 @@
      ],
      [
       "r2",
-      "Niet gedekt: schade bij je werk, ook bij een studentenjob. En schade aan iets wat je huurt, zoals een vakantiehuis."
+      "Niet gedekt in deze polis: schade bij je werk, ook bij een studentenjob. En schade aan iets wat je huurt, zoals een vakantiehuis."
      ],
      [
       "r3",
@@ -734,12 +734,13 @@
      },
      "retry": "Lees regel 2 en 3. Welke gevallen vallen erbuiten?",
      "consequence": "Wie denkt dat alles gedekt is, krijgt een rekening die hij niet verwachtte.",
-     "hint": "Vraag per geval: was het werk, een auto of iets wat gehuurd is? Dan betaalt de familiale niet.",
-     "explain": "De familiale dekt je privéleven, ook schade door je broer of je hond. Werk, een auto en iets wat je huurt vallen erbuiten.",
+     "hint": "Vraag per geval: was het werk, een auto of iets wat gehuurd is? Dan betaalt deze familiale niet.",
+     "explain": "De familiale dekt je privéleven, ook schade door je broer of je hond. In deze polis vallen werk, een auto en iets wat je huurt erbuiten.",
      "short": "Wat de familiale betaalt",
      "sheet": "Betaalt: laptop, ruit, jas. Betaalt niet: glazen op de studentenjob (werk), brievenbus (auto), bed in het vakantiehuis (gehuurd).",
      "sources": [
-      "wikifinBa"
+      "wikifinBa",
+      "axaPrive"
      ],
      "level": 2
     },
@@ -802,9 +803,9 @@
    ],
    "digit": "2",
    "clue": "Hoeveel euro is de franchise in de polis? Neem het eerste cijfer.",
-   "remember": "Lees de polis van de familiale: wat dekt ze, en hoe groot is de franchise? Werk, een auto en iets wat je huurt vallen erbuiten.",
+   "remember": "Lees de polis van de familiale: wat dekt ze, en hoe groot is de franchise? Werk en een auto vallen erbuiten, en vaak ook iets wat je huurt.",
    "teacherNote": "Vraag niet of het gezin van een leerling een familiale heeft. Verzekeringen Zandloper en de polis zijn verzonnen.",
-   "teacherDetail": "Wikifin (FSMA), BA Familiale (aangepast op 20 augustus 2026, gelezen 23 december 2026): de verzekering \"neemt (een deel van) de vergoeding op zich die je moet betalen als je in je privéleven schade veroorzaakt aan derden\"; verzekerd zijn ook personen die bij je wonen, \"zelfs al verblijven ze niet op jouw adres (bijvoorbeeld: kotstudenten (...))\"; niet gedekt: \"Schade veroorzaakt in het kader van een contractuele relatie. Je huurt bijvoorbeeld een huis aan zee en je kinderen vernielen een lattenbodem door op het bed te springen.\" en \"Ongevallen in het kader van een beroepsactiviteit\". Franchise: \"Die franchise is het deel van de schade waarvoor je zelf moet opdraaien\" (voorbeeld van Wikifin: 1500 euro schade, 200 euro franchise, de verzekeraar betaalt 1300 euro). \"Een dergelijke verzekering wordt dan ook sterk aanbevolen.\" Wikifin, Is een verzekering verplicht? (gelezen 23 december 2026): \"Voor particulieren zijn er maar weinig verplichte verzekeringen. De bekendste zijn de BA auto, de verplichte ziekteverzekering via je mutualiteit (...)\". Wie precies verzekerd is, verschilt van contract tot contract.",
+   "teacherDetail": "Wikifin (FSMA), BA Familiale (aangepast op 20 augustus 2026, gelezen 23 december 2026): de verzekering \"neemt (een deel van) de vergoeding op zich die je moet betalen als je in je privéleven schade veroorzaakt aan derden\"; verzekerd zijn ook personen die bij je wonen, \"zelfs al verblijven ze niet op jouw adres (bijvoorbeeld: kotstudenten (...))\"; niet gedekt: \"Schade veroorzaakt in het kader van een contractuele relatie. Je huurt bijvoorbeeld een huis aan zee en je kinderen vernielen een lattenbodem door op het bed te springen.\" en \"Ongevallen in het kader van een beroepsactiviteit\". Franchise: \"Die franchise is het deel van de schade waarvoor je zelf moet opdraaien\" (voorbeeld van Wikifin: 1500 euro schade, 200 euro franchise, de verzekeraar betaalt 1300 euro). \"Een dergelijke verzekering wordt dan ook sterk aanbevolen.\" Wikifin, Is een verzekering verplicht? (gelezen 23 december 2026): \"Voor particulieren zijn er maar weinig verplichte verzekeringen. De bekendste zijn de BA auto, de verplichte ziekteverzekering via je mutualiteit (...)\". Wie precies verzekerd is, verschilt van contract tot contract. Gehuurde spullen verschillen ook per polis: AXA, Comfort Privéleven, algemene voorwaarden versie 10.2021 (gelezen 23 december 2026), punt 1.2.E, dekt bij tijdelijk verblijf ook schade aan een vakantiewoning, tot 50.000 euro. De leerlingtekst zegt daarom \"in deze polis\".",
    "discuss": [
     "Waarom raadt Wikifin een familiale sterk aan, ook al is ze niet verplicht?"
    ],
@@ -920,7 +921,7 @@
      ],
      [
       "r3",
-      "De familiale betaalt geen schade aan je kot zelf, want dat huur je. Schade aan anderen, zoals een gewonde kotgenoot, kan ze wel dekken als je nog bij je ouders gedomicilieerd bent."
+      "Schade aan je kot zelf dekt de familiale niet altijd. Vraag na welke verzekering dat wel doet. Schade aan anderen, zoals een gewonde kotgenoot, kan de familiale wel dekken als je nog bij je ouders gedomicilieerd bent."
      ],
      [
       "r4",
@@ -1013,7 +1014,7 @@
       ],
       [
        "l5",
-       "De familiale van mijn ouders betaalt ook de schade aan mijn kot zelf."
+       "De familiale van mijn ouders betaalt altijd de schade aan mijn kot zelf."
       ],
       [
        "l6",
@@ -1034,12 +1035,14 @@
      "retry": "Leg elke zin naast de regels. Wat zegt regel 1 over de eigenaar? En regel 3 over de familiale?",
      "consequence": "Wie dit lijstje gelooft, denkt dat hij verzekerd is en is het niet.",
      "hint": "Lees regel 1 en regel 3 nog eens.",
-     "explain": "Ook als de eigenaar verzekerd is, blijf je aansprakelijk. De familiale betaalt geen schade aan iets wat je huurt.",
+     "explain": "Ook als de eigenaar verzekerd is, blijf je aansprakelijk. De familiale dekt schade aan je kot niet altijd.",
      "short": "Fouten in het lijstje",
-     "sheet": "Fout: zin 3 (je blijft als huurder aansprakelijk) en zin 5 (de familiale betaalt geen schade aan het kot zelf).",
+     "sheet": "Fout: zin 3 (je blijft als huurder aansprakelijk) en zin 5 (de familiale dekt je kot niet altijd).",
      "sources": [
       "wikifinKot",
-      "wikifinBa"
+      "wikifinBa",
+      "axaPrive",
+      "assuraliaKot"
      ],
      "level": 2
     },
@@ -1092,7 +1095,7 @@
    "clue": "Op hoeveel manieren kan een kot verzekerd zijn? Schrijf dat cijfer op.",
    "remember": "Ga je op kot? Vraag hoe je kot verzekerd is: via je ouders, met een eigen woonverzekering of via de verhuurder. Kijk in je huurcontract en vraag of je spullen gedekt zijn.",
    "teacherNote": "Vraag niet wie op kot gaat of hoe het gezin verzekerd is.",
-   "teacherDetail": "Wikifin (FSMA), Moet je voor een kotstudent een woonverzekering afsluiten? (aangepast op 8 juni 2026, gelezen 23 december 2026): \"Zelfs als de eigenaar van het pand een woonverzekering heeft, blijft je zoon als huurder aansprakelijk voor de schade.\" Drie mogelijkheden: de woonverzekering van de ouders \"als het kind nog bij hen gedomicilieerd is\", een eigen woonverzekering, of de verhuurder sluit een woonverzekering \"met de optie 'afstand van verhaal' tegenover de huurders\" (de verhuurder mag de meerkosten doorrekenen in de huurlasten). \"Vergeet niet om na te gaan of de inboedel van het studentenkot gedekt is bij brand of waterschade. Dat is niet in alle polissen het geval.\" Een gewonde kotgenoot: gedekt door de BA Familiale van de ouders \"als je kind nog bij jou gedomicilieerd is\". Wikifin, BA Familiale: schade \"in het kader van een contractuele relatie\" (zoals een gehuurd huis) is niet gedekt. Verzekeringsplicht: artikel 29 van het Vlaams Woninghuurdecreet (Codex Vlaanderen, gelezen 23 december 2026) verplicht de huurder van een hoofdverblijfplaats (titel II) om \"zijn aansprakelijkheid voor brand en waterschade te verzekeren\". Titel III (studentenhuur, artikel 53 tot 65) verklaart alleen artikel 8, 9, 12, 25 tot 28, 39 en hoofdstuk 5 van titel II (behalve artikel 46 en 50) van toepassing, artikel 29 dus niet. De brochure van Wonen-Vlaanderen over studentenhuurovereenkomsten noemt bij \"Wie is aansprakelijk voor brand?\" artikel 1733 van het Burgerlijk Wetboek (de huurder is aansprakelijk, tenzij hij bewijst dat de brand buiten zijn schuld ontstond; aanvullend recht) en zegt: \"Beide partijen sluiten dan ook best een brandverzekering af.\" Wikifin, kotstudent (zelfde pagina): een studentenverblijf moet, net als de huur van een woning, goed verzekerd zijn. De les zegt daarom niet dat een kot niet verzekerd hoeft te zijn, maar stuurt naar het huurcontract: of en hoe een kot verzekerd moet zijn, staat daar. Of er naast titel III nog een andere wettelijke plicht geldt (Burgerlijk Wetboek, gemeentelijk kotreglement), is niet nagekeken. Twee punten zijn afleidingen, geen citaten, en moeten door een jurist worden nagelezen: de zin \"de familiale betaalt geen schade aan je kot zelf\" en de eerdere lezing van titel III als regeling zonder verzekeringsplicht. De term \"afstand van verhaal\" staat in de brontekst van Wikifin zonder uitleg; daarom staat ze niet in de leerlingtekst.",
+   "teacherDetail": "Wikifin (FSMA), Moet je voor een kotstudent een woonverzekering afsluiten? (aangepast op 8 juni 2026, gelezen 23 december 2026): \"Zelfs als de eigenaar van het pand een woonverzekering heeft, blijft je zoon als huurder aansprakelijk voor de schade.\" Drie mogelijkheden: de woonverzekering van de ouders \"als het kind nog bij hen gedomicilieerd is\", een eigen woonverzekering, of de verhuurder sluit een woonverzekering \"met de optie 'afstand van verhaal' tegenover de huurders\" (de verhuurder mag de meerkosten doorrekenen in de huurlasten). \"Vergeet niet om na te gaan of de inboedel van het studentenkot gedekt is bij brand of waterschade. Dat is niet in alle polissen het geval.\" Een gewonde kotgenoot: gedekt door de BA Familiale van de ouders \"als je kind nog bij jou gedomicilieerd is\". Wikifin, BA Familiale: schade \"in het kader van een contractuele relatie\" (zoals een gehuurd huis) is niet gedekt. Verzekeringsplicht: artikel 29 van het Vlaams Woninghuurdecreet (Codex Vlaanderen, gelezen 23 december 2026) verplicht de huurder van een hoofdverblijfplaats (titel II) om \"zijn aansprakelijkheid voor brand en waterschade te verzekeren\". Titel III (studentenhuur, artikel 53 tot 65) verklaart alleen artikel 8, 9, 12, 25 tot 28, 39 en hoofdstuk 5 van titel II (behalve artikel 46 en 50) van toepassing, artikel 29 dus niet. De brochure van Wonen-Vlaanderen over studentenhuurovereenkomsten noemt bij \"Wie is aansprakelijk voor brand?\" artikel 1733 van het Burgerlijk Wetboek (de huurder is aansprakelijk, tenzij hij bewijst dat de brand buiten zijn schuld ontstond; aanvullend recht) en zegt: \"Beide partijen sluiten dan ook best een brandverzekering af.\" Wikifin, kotstudent (zelfde pagina): een studentenverblijf moet, net als de huur van een woning, goed verzekerd zijn. De les zegt daarom niet dat een kot niet verzekerd hoeft te zijn, maar stuurt naar het huurcontract: of en hoe een kot verzekerd moet zijn, staat daar. Of er naast titel III nog een andere wettelijke plicht geldt (Burgerlijk Wetboek, gemeentelijk kotreglement), is niet nagekeken. Of de familiale schade aan je kot zelf dekt, verschilt per polis. Het KB van 12 januari 1984 somt op wat een verzekeraar mag uitsluiten (art. 6), onder meer goederen onder bewaring en brandschade aan een gebouw dat je huurt of bewoont; een verzekeraar mag dus ruimer dekken (gelezen in de officieuze Duitse vertaling op etaamb.openjustice.be). AXA, Comfort Privéleven, algemene voorwaarden versie 10.2021, punt 1.2.E, dekt bij tijdelijk verblijf schade \"aan de studentenkamer die uw kind huurt tijdens zijn studies\", tot 50.000 euro; brandschade is uitgesloten voor zover een brandverzekering ze kan verzekeren. Assuralia (2018): \"De brandverzekering van de ouders dekt immers ook de kamer die een kind betrekt ten behoeve van zijn studies.\" Eén punt is een afleiding, geen citaat, en moet door een jurist worden nagelezen: de eerdere lezing van titel III als regeling zonder verzekeringsplicht. De term \"afstand van verhaal\" staat in de brontekst van Wikifin zonder uitleg; daarom staat ze niet in de leerlingtekst.",
    "discuss": [
     "Waarom blijft een huurder aansprakelijk, ook als de eigenaar verzekerd is?"
    ],
@@ -1383,7 +1386,7 @@
    "icon": "hart",
    "note": "Er blijft € 600 over. Het eerste cijfer is 6.",
    "recall": {
-    "q": "Betaalt de familiale van je ouders schade aan je kot zelf?",
+    "q": "Betaalt de familiale van je ouders altijd schade aan je kot zelf?",
     "options": [
      [
       "a",
@@ -1391,7 +1394,7 @@
      ],
      [
       "b",
-      "Nee, want je huurt het kot"
+      "Nee, dat hangt van de polis af"
      ],
      [
       "c",
@@ -1399,13 +1402,15 @@
      ]
     ],
     "correct": "b",
-    "fix": "De familiale betaalt geen schade aan iets wat je huurt. Daarvoor is er een woonverzekering.",
+    "fix": "Niet altijd: dat hangt van de polis af. Kijk ook naar de woonverzekering.",
     "sources": [
      "wikifinBa",
-     "wikifinKot"
+     "wikifinKot",
+     "axaPrive",
+     "assuraliaKot"
     ],
     "short": {
-     "s": "De familiale van je ouders betaalt schade aan je kot zelf.",
+     "s": "De familiale van je ouders betaalt altijd schade aan je kot zelf.",
      "ok": false
     }
    },
@@ -1423,7 +1428,7 @@
  "debrief": [
   "Klopt het of klopt het niet? Bespreek het samen. In de klas stem je straks met je vingers: 1 is klopt, 2 is klopt niet.",
   "Stelling 1. Wie iets niet expres stukmaakt, is nooit aansprakelijk.",
-  "Stelling 2. De familiale van je ouders betaalt ook schade aan je kot zelf.",
+  "Stelling 2. De familiale van je ouders betaalt altijd schade aan je kot zelf.",
   "Stelling 3. Een hospitalisatieverzekering betaalt pas na je mutualiteit.",
   "Stelling 4. In een tweepersoonskamer betaal je een kamersupplement.",
   "Welke regel geldt het eerst voor jou, en wat doe je er deze week mee?"
@@ -1476,10 +1481,10 @@
   "level": "Derde graad secundair onderwijs (Vlaanderen)",
   "audience": [
    "Voor de derde graad secundair onderwijs (5de en 6de jaar), alle finaliteiten. Bruikbaar in economie, burgerschap, leerlingenbegeleiding of een projectles. Vier zaken: aansprakelijkheid, de familiale verzekering, op kot en het ziekenhuis.",
-   "Gecontroleerd op 23 december 2026 bij officiële Belgische en Vlaamse bronnen (Wikifin van de FSMA, RIZIV, Codex Vlaanderen, Wonen-Vlaanderen, de Ombudsman van de Verzekeringen). De personen, het jeugdhuis, Verzekeringen Zandloper, de polissen, de factuur, het ziekenhuis en de nepmail zijn verzonnen.",
+   "Gecontroleerd op 23 december 2026 bij officiële Belgische en Vlaamse bronnen (Wikifin van de FSMA, RIZIV, Codex Vlaanderen, Wonen-Vlaanderen, de Ombudsman van de Verzekeringen), en voor de familiale en het kot ook bij de voorwaarden van AXA en een persbericht van Assuralia. De personen, het jeugdhuis, Verzekeringen Zandloper, de polissen, de factuur, het ziekenhuis en de nepmail zijn verzonnen.",
    "Dit is een Vlaamse demoversie. Ze is nog niet getest in een klas en niet openbaar. Een Vlaamse leerkracht leest de taal nog na. De les stuurt niets: geen antwoorden, geen namen."
   ],
-  "goal": "1. De leerling legt uit wanneer je aansprakelijk bent: een fout, schade bij een ander en een verband. 2. De leerling weet wat de familiale verzekering (BA privéleven) dekt en wat niet (geen auto, geen werk, niets wat je huurt), en rekent met een franchise. 3. De leerling weet dat je op kot aansprakelijk blijft voor schade aan het kot, en op welke drie manieren een kot verzekerd kan zijn. 4. De leerling onderscheidt de verplichte ziekteverzekering via de mutualiteit van een hospitalisatieverzekering, en weet welke kamer geen supplement kost. Sluit aan bij sleutelcompetentie 11 (eindterm 11.04, derde graad, alle finaliteiten) en bij burgerschap.",
+  "goal": "1. De leerling legt uit wanneer je aansprakelijk bent: een fout, schade bij een ander en een verband. 2. De leerling weet wat de familiale verzekering (BA privéleven) dekt en wat niet (geen auto, geen werk, vaak niets wat je huurt), en rekent met een franchise. 3. De leerling weet dat je op kot aansprakelijk blijft voor schade aan het kot, en op welke drie manieren een kot verzekerd kan zijn. 4. De leerling onderscheidt de verplichte ziekteverzekering via de mutualiteit van een hospitalisatieverzekering, en weet welke kamer geen supplement kost. Sluit aan bij sleutelcompetentie 11 (eindterm 11.04, derde graad, alle finaliteiten) en bij burgerschap.",
   "plan": [
    {
     "from": 0,
@@ -1563,7 +1568,7 @@
    },
    {
     "q": "Waarom noemt de les geen echte verzekeraars of prijzen?",
-    "a": "Lesmateriaal mag geen productreclame zijn. Verzekeringen Zandloper, de polissen en de jaarpremie zijn verzonnen. Wikifin heeft een vergelijkingstool voor wie echte polissen wil vergelijken."
+    "a": "Lesmateriaal mag geen productreclame zijn. AXA staat alleen als bron bij de regel over gehuurde kamers en huizen, niet als aanrader. Verzekeringen Zandloper, de polissen en de jaarpremie zijn verzonnen. Wikifin heeft een vergelijkingstool voor wie echte polissen wil vergelijken."
    },
    {
     "q": "Wat als je het niet eens bent met je verzekeraar?",
@@ -1643,7 +1648,7 @@
     [
      "3",
      "Fouten in het lijstje",
-     "Fout: zin 3 (je blijft als huurder aansprakelijk) en zin 5 (de familiale betaalt geen schade aan het kot zelf)."
+     "Fout: zin 3 (je blijft als huurder aansprakelijk) en zin 5 (de familiale dekt je kot niet altijd)."
     ],
     [
      "3",
@@ -1683,7 +1688,7 @@
     [
      "",
      "Nabespreking: vier stellingen",
-     "Stelling 3 klopt, de andere drie kloppen niet. 1: niet opletten is ook een fout. 2: de familiale betaalt geen schade aan iets wat je huurt. 3: klopt, eerst de mutualiteit. 4: in een tweepersoonskamer betaal je geen kamersupplement."
+     "Stelling 3 klopt, de andere drie kloppen niet. 1: niet opletten is ook een fout. 2: dat hangt van de polis af. 3: klopt, eerst de mutualiteit. 4: in een tweepersoonskamer betaal je geen kamersupplement."
     ]
    ],
    "after": "Start- en eindcheck vorm A: A1 Emma is aansprakelijk: fout, schade en verband; A2 Nee, daarvoor is de autoverzekering (BA Auto); A3 Sien blijft als huurder zelf aansprakelijk voor schade; A4 Zijn ziekenfonds (mutualiteit), want dat betaalt eerst. Vorm B: B1 Noah is aansprakelijk, want er is fout, schade en verband; B2 Nee, daarvoor is de autoverzekering (BA Auto); B3 Kobe blijft als huurder zelf aansprakelijk voor de schade; B4 Haar ziekenfonds (mutualiteit), want dat betaalt eerst. Controlevragen: XA De provincie Limburg; XB De provincie Namen."
@@ -1745,6 +1750,18 @@
   "eba": {
    "name": "Europese Bankautoriteit (EBA), Online financiële fraude en scams in een AI-wereld (Belgische versie, januari 2026)",
    "url": "https://www.eba.europa.eu/sites/default/files/2026-01/fa63af9a-bafd-4821-baee-48c7c8fb6490/Online%20financial%20frauds%20and%20scams%20in%20an%20AI%20world_BE_NL.pdf",
+   "checked": "2026-12-23",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "axaPrive": {
+   "name": "AXA, Comfort Privéleven, algemene voorwaarden (versie 10.2021), 1.2.E Tijdelijk verblijf",
+   "url": "https://cdn.website.axa.be/nl-be/-/media/axa-documents/library-public/cg/9/8/1/d/0/4183784-02/Comfort%20Priv%C3%A9-leven%20-%20Algemene%20Voorwaarden%20-%2020211011.pdf?rev=7aed014f9d2f4e95a78ff729456b32ec",
+   "checked": "2026-12-23",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "assuraliaKot": {
+   "name": "Assuralia, persbericht Ken je risico's op \"kot\" (2018)",
+   "url": "https://press.assuralia.be/ken-je-risicos-op-kot",
    "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
   }
@@ -1824,7 +1841,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.4",
+ "lessonVersion": "1.5",
  "changes": [
   {
    "v": "1.0",
@@ -1850,6 +1867,11 @@
    "v": "1.4",
    "date": "2026-12-23",
    "text": "Naleesronde na het inkorten: 7 zinnen hersteld waar een voorwaarde of een gegeven was weggevallen. Alle antwoorden en codes gelijk."
+  },
+  {
+   "v": "1.5",
+   "date": "2026-12-23",
+   "text": "Of de familiale schade aan gehuurde dingen dekt, zoals je kot, verschilt per polis: regels, uitleg en antwoorden aangepast, met AXA en Assuralia als bron. Antwoordsleutels en codes gelijk."
   }
  ],
  "boss": {
@@ -1987,11 +2009,12 @@
    {
     "id": "b-huisje",
     "type": "tf",
-    "text": "De familiale betaalt een bed dat je kapotmaakt in een gehuurd vakantiehuis.",
+    "text": "Elke familiale betaalt een bed dat je kapotmaakt in een gehuurd vakantiehuis.",
     "answer": false,
-    "fix": "Niet waar: schade aan iets wat je huurt, valt erbuiten.",
+    "fix": "Niet waar: dat hangt van de polis af.",
     "sources": [
-     "wikifinBa"
+     "wikifinBa",
+     "axaPrive"
     ]
    },
    {
@@ -2163,7 +2186,7 @@
      ],
      [
       "kraan",
-      "Je laat de kraan open en je kot loopt onder water"
+      "Er is brand op je kot en de muren zijn beschadigd"
      ],
      [
       "bal",
@@ -2175,10 +2198,11 @@
      "kraan": "woon",
      "bal": "fam"
     },
-    "fix": "Schade aan anderen: de familiale. Schade aan je kot zelf: een woonverzekering.",
+    "fix": "Schade aan anderen: de familiale. Brandschade aan je kot: een woonverzekering.",
     "sources": [
      "wikifinBa",
-     "wikifinKot"
+     "wikifinKot",
+     "axaPrive"
     ]
    },
    {

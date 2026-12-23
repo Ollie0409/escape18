@@ -13,7 +13,7 @@ Stand 23 december 2026. Alleen warme routes of routes die de organisatie zelf pu
 
 **Gesloten of niet bruikbaar:** het onderzoeksproject Financial Literacy @ School (KU Leuven, UAntwerpen): alle rondes afgesloten. AP Hogeschool: pagina's niet te openen. Andere lerarenopleidingen: geen publieke projectroute gevonden.
 
-**Wat eerst af moet zijn:** Vlaamse leerkracht heeft nagelezen; een vaste plek voor de les (nu alleen in een concept-PR); echte afzender in privacytekst en leerkrachtenblad; de twee eigen lezingen nagekeken door een Belgische jurist, of uit de les.
+**Wat eerst af moet zijn:** Vlaamse leerkracht heeft nagelezen; een vaste plek voor de les (nu alleen in een concept-PR); echte afzender in privacytekst en leerkrachtenblad; de eigen lezing van titel III (studentenhuur) en wat de familiale dekt nagekeken door een Belgische jurist.
 
 ## Wat Olivier moet beslissen
 

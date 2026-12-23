@@ -41,7 +41,7 @@ P1 = f"""<section class="p"><p class="k">Escape 18 in Vlaanderen · concept voor
 <p class="f">Dit is les 1. De escape duurt 25 minuten in les 2 en 22 minuten in les 3; het nabespreken wordt dan korter of langer. Bij elke les hoort een leerkrachtenblad (pdf) met lesplan, verbetersleutel, gevoelige punten en alle bronnen. Er is ook een versie op papier.</p></section>"""
 
 QS = [('Taal.', 'Welke woorden of zinnen klinken Nederlands, of zou jij anders zeggen? Kijk vooral naar: <i>duo, gewoon contract, loonbrief, urenpakket, ten laatste, archiefkast</i>. Schrijf het woord en jouw voorstel.', 3),
-      ('Juistheid.', 'Zie je een regel die niet klopt of te kort door de bocht is? Noem les, zaak en regel. Zelf twijfelen we het meest over les 2, zaak 3, regel 3 (betaalt de familiale schade aan je kot?) en les 3, zaak 1, regel 4 (80 uur per maand).', 3),
+      ('Juistheid.', 'Zie je een regel die niet klopt of te kort door de bocht is? Noem les, zaak en regel. Kijk vooral naar les 2, zaak 3, regel 3: of de familiale schade aan je kot dekt, verschilt per polis (bronnen: AXA en het KB van 12 januari 1984). Is dat zo duidelijk genoeg voor een leerling?', 3),
       ('Niveau.', 'Voor welke klas werkt dit: welk jaar, welke finaliteit, welke richting? Op welke plek haakt een leerling in de arbeidsmarktfinaliteit het eerst af?', 3),
       ('Leerplan.', 'Welk leerplandoel van jouw onderwijsnet en welk vak past bij elke les? Ken jij voor de tweede graad een leerplandoel dat wij missen?', 3),
       ('Zou je het doen?', 'Zou je een van deze lessen geven zoals ze nu is? Ja of nee. Bij nee: wat is het ene ding dat eerst moet veranderen?', 3)]
@@ -56,16 +56,16 @@ ROWS = [('Regels en bedragen', '<span class="ja">Ja</span>, op 23 december 2026,
         ('Vlaamse leerkracht', '<span class="nee">Nee</span>', 'Taal, niveau en vakinhoud. Daarom vragen we het jou'),
         ('Gespeeld in een Vlaamse klas', '<span class="nee">Nee</span>', 'We weten nog niet of 45 minuten klopt en of leerlingen het leuk vinden. Volgens een rekenmodel haalt de helft tot negen op de tien duo\'s de kast'),
         ('Leren leerlingen er iets van?', '<span class="nee">Niet gemeten</span>', 'We beloven geen effect. De start- en eindcheck zijn voor het duo zelf'),
-        ('Belastinggrenzen (les 3)', '<span class="ja">Ja</span>, bij de RSZ, voor loon van 2026', 'De site van de FOD Financiën konden we niet openen. De bedragen voor loon van 2027 waren er nog niet'),
+        ('Belastinggrenzen (les 3)', '<span class="ja">Ja</span>, bij de RSZ en bij een tweede bron, voor loon van 2026', 'De site van de FOD Financiën konden we niet openen. De bedragen voor loon van 2027 waren er nog niet'),
         ('Eindtermen', '<span class="ja">Ja</span>, in de tekst van het decreet', 'De leerplannen van de netten zijn niet nagekeken'),
         ('Techniek', '<span class="ja">Ja</span>, automatische tests in Chrome', 'Niet getest op toestellen van een Vlaamse school of met Smartschool'),
         ('Privacy', 'De les stuurt niets en vraagt geen namen', 'De privacytekst is een concept. De plek waar de les definitief komt, is nog niet gekozen')]
 P3 = """<section class="p p3"><p class="k">Escape 18 in Vlaanderen · concept · blad 3 van 3</p><h1>Eerlijk: wat is klaar en wat niet?</h1>
 <p>Stand op 23 december 2026. De drie lessen zijn verborgen demo's. Ze staan niet op de site, niet op KlasCement en niet in zoekmachines.</p>
 <table><tr><th style="width:23%">Wat</th><th style="width:36%">Nagekeken?</th><th>Wat je moet weten</th></tr>""" + ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>' for a, b, c in ROWS) + """</table>
-<h2>Twee zinnen die onze eigen lezing zijn, en één verschil tussen bronnen</h2>
-<ul><li><b>Les 2:</b> "De familiale betaalt geen schade aan je kot zelf." Wikifin zegt dat schade bij een huurcontract niet gedekt is, met een vakantiehuis als voorbeeld. Dat het ook voor een kot geldt, is onze conclusie.</li>
-<li><b>Les 3:</b> uren na de 650 en uren met een gewoon contract tel je per maand samen op. Vlaanderen.be zegt dat de extra uren "meetellen voor de grens van 80 uur per maand". Een voorbeeld met twee contracten vonden we niet.</li><li><b>Les 3:</b> Wikifin schrijft dat een jobstudent "in geen geval" meer dan 650 uur mag werken. De RSZ, die de regel uitvoert, schrijft dat het mag, met gewone sociale bijdragen. De les volgt de RSZ.</li></ul>
+<h2>Twee twijfels nagekeken, en één verschil tussen bronnen</h2>
+<ul><li><b>Les 2:</b> dekt de familiale schade aan je kot? Dat verschilt per polis. AXA (voorwaarden, versie 10.2021) dekt de gehuurde studentenkamer bij tijdelijk verblijf, en het KB van 12 januari 1984 laat verzekeraars zelf kiezen of ze gehuurde dingen uitsluiten. De les zegt nu: niet altijd, vraag het na.</li>
+<li><b>Les 3:</b> uren na de 650 en uren met een gewoon contract tel je per maand samen op. Twee bronnen zeggen dat (Vlaanderen.be en Securex).</li><li><b>Les 3:</b> Wikifin schrijft dat een jobstudent "in geen geval" meer dan 650 uur mag werken. De RSZ, die de regel uitvoert, schrijft dat het mag, met gewone sociale bijdragen. De les volgt de RSZ.</li></ul>
 <h2>Fouten die we zelf vonden</h2>
 <ul><li>Les 1: werken via interim zou nooit onder de 650 uur vallen, en voltijdse studenten zouden een flexi-job kunnen doen. Les 3: 31 augustus als einde van het jobstudent zijn. Alle drie fout en verbeterd.</li></ul>
 <h2>Wie en hoe</h2>

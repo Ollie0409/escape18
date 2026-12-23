@@ -72,11 +72,11 @@ Bijvangst voor "Klaar voor 18": dezelfde Grondwet op Codex bevestigt nu ook de t
 
 ### Afgeleide beweringen: geen citaat, door een jurist na te lezen
 
-Twee beweringen in de les zijn onze eigen lezing van een bron, geen citaat. Ze staan als "afgeleid" in de leerkrachtentekst van zaak 3 (`teacherDetail`) en moeten door een Vlaamse jurist worden nagelezen voor klasgebruik.
+Eén lezing is nog onze eigen lezing van een bron, geen citaat (titel III). Ze staat als "afgeleid" in de leerkrachtentekst van zaak 3 (`teacherDetail`) en moet door een Vlaamse jurist worden nagelezen voor klasgebruik. De zin over de familiale is op 23 december 2026 nagekeken en aangepast (zie `twijfels-opgelost.md`, deel A).
 
 | Bewering | Waar in de les | Afgeleid uit | Stand |
 |---|---|---|---|
-| "De familiale betaalt geen schade aan je kot zelf" (schade aan iets wat je huurt) | Zaak 3 regel 3, zin 5 van het lijstje (z3b), eindbaasitem `b-welke`, stelling 2 van de nabespreking | Wikifin, BA Familiale: schade "in het kader van een contractuele relatie" is niet gedekt (voorbeeld: een gehuurd vakantiehuis). Geen bron zegt dit letterlijk over een kot | **Afgeleid, door een jurist na te lezen** |
+| "Schade aan je kot zelf dekt de familiale niet altijd" (verving "betaalt geen schade aan je kot zelf") | Zaak 3 regel 3, zin 5 van het lijstje (z3b), recall van zaak 4, eindbaasitems `b-huisje` en `b-welke`, stelling 2 | KB van 12 januari 1984, art. 6 (wat een verzekeraar mag uitsluiten); [AXA Comfort Privéleven, versie 10.2021](https://cdn.website.axa.be/nl-be/-/media/axa-documents/library-public/cg/9/8/1/d/0/4183784-02/Comfort%20Priv%C3%A9-leven%20-%20Algemene%20Voorwaarden%20-%2020211011.pdf?rev=7aed014f9d2f4e95a78ff729456b32ec), 1.2.E: "aan de studentenkamer die uw kind huurt tijdens zijn studies."; [Assuralia](https://press.assuralia.be/ken-je-risicos-op-kot) (2018) | **Verschilt per polis.** AXA en Assuralia op 23 december 2026 opnieuw geopend |
 | De eerdere lezing "niet verplicht in de huurregels" (geen verzekeringsplicht voor een kot) | Stond in regel 4 en bonuspuzzel z3c; **uit de leerlingtekst gehaald** | Titel III van het Woninghuurdecreet verklaart artikel 29 niet van toepassing. Dat is een eigen lezing van de decreettekst, in strijd met de indruk die Wikifin geeft | **Afgeleid, door een jurist na te lezen.** In de leerkrachtentekst blijft het feit dat artikel 29 niet in titel III staat; de leerlingtekst trekt er geen conclusie uit |
 
 ### Wat bewust niet in de les staat
