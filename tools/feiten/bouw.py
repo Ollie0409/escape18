@@ -86,7 +86,7 @@ def json_tekst(feiten):
 
 
 def pagina(feiten):
-    s = (Path(__file__).resolve().parent / 'sjabloon.html').read_text(encoding='utf-8')
+    s = (Path(__file__).resolve().parent / 'sjabloon.txt').read_text(encoding='utf-8')
     delen = []
     for t, naam in kern.THEMAS.items():
         rij = [f for f in feiten if f['thema'] == t]
