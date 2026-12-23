@@ -1841,7 +1841,7 @@
     "lines": 1
    },
    {
-    "label": "Datum:",
+    "label": "Datum, tijd en plek:",
     "hint": "(Nog niet bekend? Schrijf de dag waarop je hem opzoekt.)",
     "lines": 1
    },
@@ -1902,7 +1902,7 @@
     "from": 26,
     "to": 30,
     "title": "Eindcheck",
-    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna speelt elk tweetal de eindbaas, ook wie de kast niet opende: dat tweetal krijgt een korte van 45 tot 60 seconden. Op stap 1 van het eindscherm kiest elk tweetal samen bij Wat vonden jullie ervan? en tikt op Verstuur. Tijd over? Dan is er De wachtrij."
+    "text": "De andere vorm: vier vragen over dezelfde regels en een controlevraag over een ander onderwerp. Daarna speelt elk tweetal de eindbaas, ook wie de kast niet opende: dat tweetal krijgt een korte van 45 tot 60 seconden. De tijd van de eindbaas staat vast bij de open kast, dus de eindcheck mag rustig. Op stap 1 van het eindscherm kiest elk tweetal samen bij Wat vonden jullie ervan? en tikt op Verstuur. Tijd over? Dan is er De wachtrij."
    },
    {
     "from": 30,

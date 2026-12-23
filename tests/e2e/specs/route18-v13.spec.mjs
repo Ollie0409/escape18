@@ -231,6 +231,12 @@ test('documents as tabs (arrow keys, Home, End); Toon waar het staat opens the r
       const clipped = await p.evaluate(() => [...document.querySelectorAll('#app .opt span')].filter(e => e.getClientRects().length && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim() + ' ' + e.clientWidth + '<' + e.scrollWidth));
       expect(clipped, Q.id).toEqual([]);
       const ok = p.locator('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"]').first();
+      if (Q.layout === 'lijn') { // the buttons would cover the dates, so they stick only once every card stands on the line (23 Dec 2026)
+        await expect(p.locator('.v13-conf')).not.toHaveClass(/v13-stick/);
+        const hit = await p.evaluate(() => [...document.querySelectorAll('.vl-pin')].map(e => { e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(), x = document.elementFromPoint(b.left + b.width / 2, b.bottom - 14); return !!x && (x === e || e.contains(x)); })); expect(hit).toEqual(hit.map(() => true));
+        for (const [i] of Q.items) { await p.locator(`[data-act="zl-pick"][data-v="${i}"]`).click(); await p.locator(`[data-act="zl-put"][data-v="${Q.correct[i]}"]`).click(); }
+        await expect(p.locator('.v13-conf')).toHaveClass(/v13-stick/);
+      }
       if (await ok.count()) { const b = await ok.boundingBox(); expect(b.y + b.height, Q.id).toBeLessThanOrEqual(768 + 1); }
       if (await p.locator('[role="tablist"]').count()) {
         const tabs = p.locator('[role="tab"]'), first = tabs.first(); await first.focus(); await p.keyboard.press('ArrowRight');
@@ -424,7 +430,7 @@ test('slow Chromebook (CPU 4x slower): a tap to the new screen under 100 ms for 
   const old = cut(cut(now, '  // ===== Route 18 v1.3 begin', '  // ===== Route 18 v1.3 end ====='), '/* ===== Route 18 v1.3 begin', '/* ===== Route 18 v1.3 end ===== */');
   const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
   test.info().annotations.push({ type: 'v1.3 block, gzip bytes', description: `JS ${extraJs}, CSS ${extraCss}` }); console.log('v1.3 block gzip', extraJs, extraCss);
-  expect(extraJs).toBeLessThan(36 * 1024); expect(extraCss).toBeLessThan(9 * 1024); // 36 and 9 KB since the quick wins of 23 Dec 2026 (board, Doe het nu, forms in the cases)
+  expect(extraJs).toBeLessThan(43 * 1024); expect(extraCss).toBeLessThan(9 * 1024); // 43 KB since the third round of 23 Dec 2026 (the drawn class intro, De wachtrij); 36 KB before
 });
 
 // ---------- accessibility ----------
@@ -483,25 +489,29 @@ test.describe('v1.3 screens: axe, keyboard, reduced motion, phone', () => {
 test('zeker or gok: a confident error says "Je was zeker, maar ..." with the rule; the joker keeps the whole star; Waarom? before the slot opens; the answer events keep their shape', async ({ page, context, mock }) => {
   const t = await teacherStart(page, 'route-18'); const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
   await playLesson(p, L, { stopAt: 'pro' }); await p.locator('#progo').click(); await p.locator('[data-act="go-q"]').click();
-  const Q1 = L.rooms[0].questions[0], Q2 = L.rooms[0].questions[1];
+  const Q1 = L.rooms[0].questions[0], Q2 = L.rooms[1].questions[0];
+  await expect(p.locator('.v13-jchip')).toHaveCount(0); // one new rule per case: the joker comes in case 2
   await answerQ(p, Q1, false, 'z'); await expect(p.locator('#v13volt')).toBeVisible(); await expect(p.locator('.v13-cel')).toContainText('Raak!'); await p.locator('[data-act="next-q"]').click();
+  await answerQ(p, L.rooms[0].questions[1], true, 'z'); await expect(p.locator('#nudge')).toContainText('Jullie waren zeker'); await expect(p.locator('#jokerbtn')).toHaveCount(0); await p.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]')); await answerQ(p, L.rooms[0].questions[1], false);
+  await expect(p.locator('#v13wy')).toContainText(L.rooms[0].v13.why.start); await expect(p.locator('#v13whygo')).toBeEnabled({ timeout: 5000 }); await p.locator('#v13whygo').click();
+  await expect(p.locator('#v13said')).toContainText(L.rooms[0].v13.why.model);
+  for (let i = 0; i < 12 && !(await p.locator('#v13new').count()); i++) await playLesson(p, L, { maxSteps: 1 }).catch(() => {});
+  await expect(p.locator('#v13new')).toContainText('joker'); await p.locator('[data-act="go-q"]').click(); await expect(p.locator('.v13-jchip')).toHaveCount(1);
   await p.locator('[data-act="pick"][data-v="d"]').click(); await expect(p.locator('[data-act="pick"][data-v="d"]')).toHaveAttribute('aria-pressed', 'true'); await p.locator('[data-act="single-ok"][data-conf="z"]').click();
-  await expect(p.locator('#nudge')).toContainText('Jullie waren zeker'); await expect(p.locator('#nudge')).not.toContainText('hbo-propedeuse'); // the rule itself comes with the answer
+  await expect(p.locator('#nudge')).toContainText('Jullie waren zeker'); await expect(p.locator('#nudge')).not.toContainText('een lening betaal je altijd terug'); // the rule itself comes with the answer
   await p.locator('#jokerbtn').click(); await expect(p.locator('#v13jk')).toContainText('Joker ingezet'); await p.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]'));
   await answerQ(p, Q2, false);
   await expect(p.locator('#v13zm')).toHaveText(Q2.zm.d); await expect(p.locator('#stargot')).toContainText('hele ster'); await expect(p.locator('.v13-jchip')).toHaveCount(0);
-  await expect(p.locator('#v13wy')).toContainText(L.rooms[0].v13.why.start); await expect(p.locator('#v13whygo')).toBeEnabled({ timeout: 5000 }); await p.locator('#v13whygo').click();
-  await expect(p.locator('#v13said')).toContainText(L.rooms[0].v13.why.model);
   await waitQueueEmpty(p); const ev = mock.backend.events().filter(e => e.cls === t.code && e.type === 'answer');
-  expect(ev.map(e => [e.data.q, e.data.first, e.data.tries, e.data.hint, e.data.right])).toEqual([['z1a-mails', true, 1, false, true], ['z1b-route', false, 2, false, true]]);
+  expect(ev.map(e => [e.data.q, e.data.first, e.data.tries, e.data.hint, e.data.right])).toEqual([['z1a-mails', true, 1, false, true], ['z1b-route', false, 2, false, true], ['z2b-fenna', false, 2, false, true]]);
   for (const e of ev) expect(Object.keys(e.data).sort()).toEqual(['choice', 'first', 'hint', 'q', 'right', 'room', 'sec', 'tries']);
 });
 
-test('phone calls about an earlier case, the time line in case 3, the spoedzaken after an early cabinet; nothing new is sent; class points on the end screen', async ({ page, context, mock }) => {
+test('phone calls about an earlier case, the time line in case 3, the spoedzaken after an early cabinet; nothing new is sent; the blows of the pair on the end screen, without a score to call out', async ({ page, context, mock }) => {
   const t = await teacherStart(page, 'route-18'); const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
   const seen = await playLesson(p, L, { spoed: true, stopAt: 'boss' }); // the boss is skipped below
   expect(seen.filter(v => v === 'call')).toHaveLength(4); expect(seen.filter(v => v === 'spoed')).toHaveLength(11); // each call: the question and its answer; five cases, their answers and the end
-  await playLesson(p, L, {}); await expect(p.locator('#v13klas')).toContainText('voltreffers'); await waitQueueEmpty(p);
+  await playLesson(p, L, {}); await expect(p.locator('#v13klas')).toContainText('4 sloten en de kast'); await expect(p.locator('#v13klas')).not.toContainText('punten'); await waitQueueEmpty(p);
   const ev = mock.backend.events().filter(e => e.cls === t.code && e.type !== 'teacher_start'), types = new Set(ev.map(e => e.type)); expect([...types].sort()).toEqual(['answer', 'check', 'end', 'lock', 'room', 'start']);
   expect(ev.filter(e => e.type === 'answer').map(e => e.data.q)).toEqual(L.rooms.flatMap(R => R.questions.filter(Q => !Q.bonus).map(Q => Q.id)));
 });
@@ -509,8 +519,9 @@ test('phone calls about an earlier case, the time line in case 3, the spoedzaken
 test('a pair far behind gets the short form of the next cases (one puzzle) and still opens all four slots', async ({ context }) => {
   const { p, L } = await pupil(context, { clock: true }); await p.locator('#progo').click(); await p.clock.fastForward('06:30'); await p.clock.runFor(300);
   for (let i = 0; i < 40 && !(await p.locator('#v13short').count()); i++) await playLesson(p, L, { maxSteps: 1 }).catch(() => {});
-  await expect(p.locator('#v13short')).toContainText('korte versie'); await expect(p.locator('#v12next')).toContainText('1 puzzel');
-  await toView(p, L, '#v13said'); await expect(p.locator('#briefje')).toHaveAttribute('aria-label', /Cijfer 9/); await expect(p.locator('#v13said')).toContainText(L.rooms[1].v13.whyShort.model);
+  await expect(p.locator('#v13short')).toContainText('Korte versie'); await expect(p.locator('#v12next')).toContainText('1 puzzel');
+  await p.locator('[data-act="go-q"]').click().catch(() => {}); await toView(p, L, '#v13wy'); await expect(p.locator('#v13wy')).toContainText(L.rooms[1].v13.whyShort.start); await toView(p, L, '#v13scam');
+  await expect(p.locator('#v13todo')).toBeVisible(); expect(await p.locator('[data-v13scam]').count()).toBe(3); // the fake mail, with its three signs already pointed out await expect(p.locator('#briefje')).toHaveAttribute('aria-label', /Cijfer 9/);
 });
 
 test('the calendar file: made on the device, two events with two reminders each, the pupil\'s own date; per pupil its own plan', async ({ context }) => {
@@ -531,9 +542,10 @@ test('eindbaas: double points in the sprint; the board: class intro without a da
   expect(await page.evaluate(() => [document.documentElement.scrollWidth <= innerWidth + 1])).toEqual([true]);
   await page.locator('[data-v13m="intro"]').click(); for (const x of L.v13.intro) expect(x.big + ' ' + x.sub).not.toMatch(/januari|april|\bmei\b|februari|studielink|numerus|gift|terugbetal/i);
   await expect(page.locator('#v13kinh')).toHaveText(L.v13.intro[0].big); await page.locator('[data-v13k="next"]').click(); await expect(page.locator('#v13kinh')).toHaveText(L.v13.intro[1].big);
-  await page.locator('[data-v13m="berg"]').click(); await expect(page.locator('.v13-hp b')).toHaveText('nog 264 van 264');
-  await page.locator('#v13bp').fill('20'); await page.keyboard.press('Enter'); await expect(page.locator('.v13-hp b')).toHaveText('nog 244 van 264'); await page.locator('[data-v13b="s0"][data-d="1"]').click(); await expect(page.locator('.v13-hp b')).toHaveText('nog 242 van 264');
-  await page.locator('#v13bh').fill('24'); await page.keyboard.press('Enter'); await expect(page.locator('.v13-hp b')).toHaveText('nog 218 van 264');
-  await page.reload(); await expect(page.locator('.v13-hp b')).toHaveText('nog 218 van 264');
+  await page.keyboard.press('Escape'); await page.locator('[data-v13m="berg"]').click(); const hp = page.locator('.v13-hp b'); await expect(hp).toHaveText('nog 192 van 192'); await expect(page.locator('#v13bp')).toHaveCount(0); // hands only: nobody calls out a score
+  await page.locator('[data-v13b="s0"][data-d="1"]').click(); await expect(hp).toHaveText('nog 188 van 192'); await page.locator('[data-v13b="k"][data-d="1"]').click(); await page.locator('[data-v13b="b"][data-d="1"]').click(); await expect(hp).toHaveText('nog 180 van 192');
+  await page.locator('[data-v13b="b"][data-d="-1"]').click(); await expect(hp).toHaveText('nog 184 van 192');
+  await page.locator('#v13bh').fill('24'); await page.keyboard.press('Enter'); await expect(hp).toHaveText('nog 160 van 192');
+  await page.reload(); await expect(hp).toHaveText('nog 160 van 192');
   await page.locator('[data-v13m="doe"]').click(); await expect(page.locator('#v13dclock')).toHaveText('08:00'); await page.locator('#v13dorun').click(); await expect(page.locator('#v13dclock')).toHaveText(/07:5\d/);
 });

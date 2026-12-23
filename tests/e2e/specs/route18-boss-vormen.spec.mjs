@@ -67,7 +67,7 @@ test('vormen: data of Route 18 (swipe, one time line, one slider, same 16 places
   expect(B.order).toHaveLength(16); expect(B.order.slice(0, 4)).toEqual(['tf', 'tf', 'tf', 'mail']);
   expect(B.order.indexOf('line')).toBe(6); expect(B.order.indexOf('slider')).toBe(8); // places a havo 4 pair reaches in the time model
   expect(B.order.filter(x => x === 'tf')).toHaveLength(8); // as many true-or-false places as before
-  expect([B.beatMin, B.baseSec, B.perStarSec, B.maxStartSec, B.rightSec, B.wrongSec, B.wrongTfSec, B.mailSec, B.graceSec]).toEqual([12, 60, 5, 120, 15, 5, 15, 60, 180]);
+  expect([B.beatMin, B.baseSec, B.perStarSec, B.maxStartSec, B.rightSec, B.wrongSec, B.wrongTfSec, B.mailSec, B.graceSec]).toEqual([12, 60, 5, 120, 15, 5, 15, 60, 240]); // graceSec 240 since 23 Dec 2026: the end check has until minute 30
   const line = B.items.filter(x => x.type === 'line'), sl = B.items.filter(x => x.type === 'slider');
   expect(line).toHaveLength(1); expect(sl).toHaveLength(1);
   for (const it of line) {

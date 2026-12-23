@@ -390,7 +390,7 @@ Getest met geautomatiseerde tests en het tijdmodel, niet met jongeren. Of vegen 
 - De start- en eindcheck (vorm A en B), byte voor byte; sha256 van het deel `check` in de pagina gelijk aan 1.0 tot en met 1.2.
 - De vorm van de events en de lijst met toegestane velden; er komt geen event en geen veld bij. `tools/e18_analyse.py` en de slotcode 4379 zijn niet veranderd.
 - Wat er wordt verstuurd. Nieuw op het apparaat: de vlag `e18-geluid` en, alleen in het tabblad en hooguit een uur, het eindscherm (`e18-endrun-route-18` in sessionStorage).
-- De andere lessen: Verzekerd v1.2 deelt het sjabloon; zonder het veld `v13` verandert er niets aan wat leerlingen daar zien (wel de versie in de events, omdat het sjabloon verandert).
+- De andere lessen. Sinds de derde ronde (23 december 2026) draait Verzekerd v1.2 op het bevroren sjabloon van Route 18 v1.2 (`route-18-v12.html.tpl`, byte voor byte het sjabloon van main): de pagina, de lesdata en de versie in de events van Verzekerd zijn gelijk aan main. Daarvoor deelde Verzekerd het nieuwe sjabloon en veranderde zijn eindbaas mee (afwijking 11, punt 6 en 7); dat gebeurt bij deze merge dus niet.
 
 ### Geen les op de toets
 
@@ -424,7 +424,28 @@ Gaat boven de punten hierboven waar die iets anders zeggen. Start- en eindcheck,
 - **Doe het nu** (minuut 35 tot 43, stap 3 van het eindscherm): per leerling de eigen aanmelddatum, een officiele site om een open dag of opleiding te zoeken, een stap met dag, tijd en plek, en een agendabestand met twee meldingen per afspraak dat op het apparaat wordt gemaakt.
 - **Nabespreking.** Stelling 2 en 4 kloppen nu, 1 en 3 niet. De doelen om af te vinken staan nu op stap 2 van het eindscherm; op stap 1 staan de klaspunten. Het bsa en de OER zijn uit de les.
 - **Gevolg voor de meting.** Andere puzzels, vier minuten korter en meer ophalen voor de eindcheck: 1.3 is een andere conditie dan 1.2. Per versie alleen beschrijven.
-- **Nog niet bijgewerkt:** spelleiderskaart, docentenblad, printpakket, strookje, `les/route-18.html` en de terugblik noemen nog 24 minuten, vier foute stellingen en de oude puzzels.
+- **Nog niet bijgewerkt:** zie de derde ronde.
+
+### Derde ronde (23 december 2026, branch `claude/route18-v13-r3`)
+
+Na de onafhankelijke beoordeling van de tweede ronde (69,5 van 100, NO-GO). Gaat boven de punten hierboven waar die iets anders zeggen. Start- en eindcheck, de vorm van de events, `tools/e18_analyse.py` en 4379 zijn niet veranderd; er wordt niets nieuws verstuurd. Main (met afwijking 13) is in de branch gemerged; `route-18-cycli/` en zijn bronnen zijn byte voor byte die van main.
+
+- **Klasintro op het bord.** Een getekend filmpje van acht beelden, samen 79 seconden, gemaakt in de pagina (SVG en CSS, geen bestanden): berichtjes, de Papierberg, het doel, de rollen, zeker of gok, de klas samen, drie dingen om op te letten, en schermen open. Per beeld leest de docent een zin voor; de woorden lichten op in leestempo. Geluid en een zachte beat uit WebAudio, met de knop van het bord. Geen datum, geen regel. Met beweging uit staat elk beeld stil en compleet. Er is een lege plek voor een stem: een bestand naast de pagina, met de starttijd per beeld in `v13.voice`; de CSP laat alleen geluid van het eigen adres toe.
+- **Stopregels.** Docentenscherm en bord zeggen nu overal dat de schermen om 00:00 vanzelf stoppen.
+- **Een minuut extra voor de kast.** Zijn om 00:00 alle vier de sloten open (of is de laatste puzzel net goed), dan krijgt het tweetal nog 60 seconden voor de code. Het event `lock` heeft dan `opened: true` met `sec` tussen 1200 en 1260.
+- **Een eindbaas voor elk tweetal.** Wie de kast laat of niet opent, speelt na de eindcheck een korte eindbaas: 45 tot 60 seconden, makkelijke vragen eerst, verslagen bij 3 geholpen leerlingen, zonder rang en record. Hij begint tot hooguit 4,5 minuut na 00:00 van de eigen klok. De gewone eindbaas loopt uiterlijk 4 minuten na 00:00 (was 3). In het lesplan duurt de eindcheck nu van minuut 26 tot 30 en de nabespreking van 30 tot 35; die eindigt dus op dezelfde minuut als eerst.
+- **Tempo.** Het begin van een zaak toont geen documenten en regels meer; die komen bij de puzzel die ze nodig heeft, en puzzel 1 van zaak 1 en 3 toont alleen de regels die erbij horen. De korte versie van een zaak gaat nu ook in als puzzel 1 meer dan 72 procent van de tijd van die zaak kostte. Wie ver achterligt, krijgt geen Weet je nog? (zaak 2 en 3: meer dan 150 seconden; zaak 4: elke achterstand) en ziet de nepmail met de drie tekens al aangewezen. Zaak 2 en 4 hebben minder woorden. De dialoog na `z2b-fenna` is weg; wat je zelf stopzet, staat bij Dit neem je mee.
+- **Spelregels een voor een.** Het startscherm heeft drie regels. Zeker of gok komt in zaak 1, de joker in zaak 2, de tijd per ster voor de eindbaas in zaak 4.
+- **Papierberg met handen.** Niemand roept nog punten. De docent telt handen per slot, voor de kast, voor de eindbaas en voor een stap met een datum; alleen het totaal van de klas staat op het bord.
+- **De wachtrij.** Een tweetal met tijd over krijgt op stap 1 van het eindscherm steeds nieuwe leerlingen (diploma, wens, datum van vandaag) met vijf vaste antwoorden, en telt hoeveel er op rij goed zijn. De regels zijn die van zaak 1 en 3. Na de eindcheck, tot de nabespreking begint; niets wordt verstuurd.
+- **Doe het nu.** Een aanmelding na de eigen laatste aanmelddag wordt niet aangenomen; een andere stap na die dag krijgt een waarschuwing op de plankaart.
+- **Kleiner.** Geen "Eindcheck: 0 of 1 van 4 goed" meer voor een zwak tweetal (per vraag bekijken kan nog). De kop op een telefoon is ongeveer 75 pixels lager en de sterren duwen de sloten niet meer van het scherm. De knoppen bedekken de datums van de tijdlijn niet meer. Het bord past op 1366 x 768.
+- **Feiten (feitencheck van 23 december 2026).** De eindbaas zegt niet meer dat aanmelden voor een open dag vaak niet hoeft (bron: Studiekeuze123, gelezen op 23 december 2026). De docenttekst bij zaak 2 noemt de ov-schuld als bedrag van 2026 en zegt dat te laat stopzetten pas vanaf de volgende maand werkt.
+- **Tijdmodel op de echte pagina** (`tests/e2e/rookproef/tijdmodel.mjs`; een model, geen meting): zie de tabel hieronder.
+- **Gevolg voor de meting.** Tweetallen die ver achterliggen, halen minder op voor de eindcheck en maken minder puzzels dan tweetallen op schema; `answer`-events per tweetal verschillen dus met het tempo. Per versie alleen beschrijven.
+- **Nog niet bijgewerkt:** spelleiderskaart, docentenblad, printpakket, pilotpakket, checklist, strookje, `les/route-18.html`, leerdoelenkaart, `lessons.json` en de terugblik noemen nog de oude les. Voor een klas moet dat eerst af zijn.
+
+@@TIJD@@
 
 ### Beperking
 
