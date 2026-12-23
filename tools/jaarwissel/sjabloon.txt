@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Dit is anders sinds 1 januari 2027 · Escape 18</title>
+<meta name="description" content="Tien korte situaties over geld en papierwerk in 2027, voor wie een jongere daarmee helpt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%226%22 y=%226%22 width=%2252%22 height=%2252%22 rx=%224%22 fill=%22%23fff%22 stroke=%22%231c4a80%22 stroke-width=%224%22/%3E%3Crect x=%226%22 y=%226%22 width=%2252%22 height=%2216%22 fill=%22%231c4a80%22/%3E%3Cpath d=%22M26 34l8-5v24%22 fill=%22none%22 stroke=%22%2317222e%22 stroke-width=%226%22/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{{FONT400}}) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(data:font/woff2;base64,{{FONT700}}) format("woff2")}
+:root{--muur:#dfe7ed;--papier:#fff;--inkt:#17222e;--stil:#465564;--lijn:#a9b8c5;--band:#1c4a80;--band-zacht:#e8eff7;--goed:#17633a;--goed-zacht:#e3f2e8;--let:#7d3c00;--let-zacht:#fbeedd}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--muur);color:var(--inkt);font:400 1.0625rem/1.55 "Atkinson Hyperlegible",Verdana,sans-serif}
+[hidden]{display:none!important}
+h1,h2{line-height:1.22;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--band)}
+:focus-visible{outline:3px solid var(--inkt);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+main{max-width:43rem;margin:0 auto;padding:1.25rem 1rem 2rem}
+
+/* de scheurkalender: het enige versierde ding op de pagina */
+.kal{position:relative;background:var(--papier);border:1px solid var(--lijn);text-align:center;box-shadow:0 3px 0 -1px var(--papier),0 4px 0 -1px var(--lijn),0 7px 0 -2px var(--papier),0 8px 0 -2px var(--lijn)}
+.kal::before{content:"";display:block;height:1.1rem;background:linear-gradient(var(--band),var(--band));border-bottom:2px dotted var(--papier)}
+.kal::after{content:"";position:absolute;top:.38rem;left:26%;right:26%;height:.28rem;border:solid #c9d6e3;border-width:0 1.4rem;opacity:.9}
+.kal b{display:block;font-weight:700;line-height:1;font-variant-numeric:lining-nums}
+.kal span{display:block;color:var(--stil);line-height:1.3}
+
+.start{display:grid;gap:1.5rem;padding-top:.75rem}
+.start .kal{width:10.5rem;padding-bottom:.9rem}
+.start .kal b{font-size:6.5rem;padding:.6rem 0 .2rem}
+.start h1{font-size:2.1rem}
+.start .intro{font-size:1.25rem;line-height:1.45;margin-top:.75rem;max-width:32ch}
+.start .duur{color:var(--stil);margin-top:.75rem}
+.knop{font:inherit;font-weight:700;color:#fff;background:var(--band);border:2px solid var(--band);border-radius:3px;padding:.8rem 1.35rem;min-height:3rem;cursor:pointer}
+.knop:hover{background:#12355e;border-color:#12355e}
+.knop.licht{color:var(--band);background:var(--papier)}
+.knop.licht:hover{background:var(--band-zacht)}
+.start .knop{margin-top:1.4rem}
+
+.kop{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem}
+.kop .kal{flex:none;width:4rem;padding-bottom:.35rem}
+.kop .kal::before{height:.7rem}
+.kop .kal::after{top:.22rem;height:.2rem;border-width:0 .6rem}
+.kop .kal b{font-size:1.9rem;padding-top:.3rem}
+.kop p{color:var(--stil)}
+.kop p strong{display:block;color:var(--inkt)}
+.kal.scheur::before{animation:none}
+.vel{position:absolute;inset:0;background:var(--papier);border:1px solid var(--lijn);pointer-events:none;animation:scheur .5s ease-in forwards;transform-origin:85% 0}
+@keyframes scheur{25%{transform:rotate(4deg)}100%{transform:translate(1.5rem,5rem) rotate(24deg);opacity:0}}
+
+.situatie{font-size:1.1875rem;line-height:1.5}
+.vraag h1{font-size:1.375rem;margin:1rem 0 1.1rem}
+.opties{display:grid;gap:.6rem;list-style:none;margin:0;padding:0}
+.optie{display:flex;justify-content:space-between;align-items:center;gap:.75rem;width:100%;min-height:3.25rem;padding:.7rem 1rem;font:inherit;text-align:left;color:var(--inkt);background:var(--papier);border:1px solid #6d7f90;border-radius:3px;cursor:pointer}
+.optie:hover{border-color:var(--band);background:var(--band-zacht)}
+.klaar .optie{cursor:default;background:transparent;border-color:var(--lijn);color:var(--stil)}
+.klaar .optie.is-goed{background:var(--goed-zacht);border:2px solid var(--goed);color:var(--inkt)}
+.klaar .optie.is-fout{background:var(--let-zacht);border:2px solid var(--let);color:var(--inkt)}
+.optie i{flex:none;font-style:normal;font-weight:700;font-size:.9375rem}
+.is-goed i{color:var(--goed)}
+.is-fout i{color:var(--let)}
+
+.uitleg{margin-top:1.75rem}
+.uitleg h2{font-size:1.375rem}
+.uitleg h2.goed{color:var(--goed)}
+.uitleg h2.oud,.uitleg h2.anders{color:var(--let)}
+.uitleg .over{margin-top:.35rem;color:var(--stil)}
+.jaren{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.1rem 0 1.5rem}
+.jaren .kal,.jaren .los{padding-bottom:1rem;min-width:0}
+.jaren span{font-size:1rem;padding-top:.65rem}
+.jaren b{font-size:clamp(1.05rem,5.2vw,1.75rem);line-height:1.15;padding:.3rem .4rem 0;overflow-wrap:break-word;hyphens:auto}
+.jaren.tekst b{font-size:clamp(1rem,4vw,1.3rem)}
+.los{background:#f3f6f8;text-align:center;color:var(--stil);padding-top:1.1rem;transform:rotate(-1.6deg);clip-path:polygon(0 5%,6% 2%,13% 5%,21% 1%,29% 4%,38% 1%,47% 5%,55% 2%,64% 4%,72% 0,81% 4%,90% 1%,100% 4%,100% 100%,0 100%)}
+.los b{display:block}
+.los span{display:block}
+.uitleg .tekst p{margin-top:.75rem}
+.uitleg .knop{margin-top:1.5rem}
+
+.eind .kop .kal{width:6.5rem;padding-bottom:.6rem}
+.eind .kop .kal b{font-size:3.6rem}
+.eind h1{font-size:1.75rem}
+.eind h2{font-size:1.375rem;margin:2.25rem 0 .6rem}
+.lijst{margin:0;padding:0;list-style:none;border-top:1px solid var(--lijn)}
+.lijst li{padding:.65rem 0;border-bottom:1px solid var(--lijn)}
+.lijst strong{display:block}
+.vraagje{margin-top:2.25rem;padding:1.1rem 1.15rem 1.25rem;background:var(--papier);border-left:.5rem solid var(--band)}
+.vraagje h2{margin:0 0 .4rem}
+.vraagje p+p{margin-top:.5rem}
+.acties{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0 1.25rem}
+
+.blad{background:var(--papier);padding:1rem .75rem 1.1rem;border:1px solid var(--lijn)}
+.blad table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.9375rem;line-height:1.4}
+.blad thead th:first-child{width:43%}
+.blad thead th:nth-child(2){width:27%}
+.blad caption{text-align:left;padding-bottom:.6rem}
+.blad caption strong{display:block;font-size:1.25rem;line-height:1.25}
+.blad th,.blad td{text-align:left;vertical-align:top;padding:.45rem .3rem;border-bottom:1px solid #cfd9e1;font-weight:400}
+.blad thead th,.blad .groep th{font-weight:700}
+.blad .groep th{background:var(--band-zacht);border-bottom-color:var(--band)}
+.blad th,.blad td{overflow-wrap:break-word}
+.blad td:last-child{font-weight:700}
+.blad td:nth-child(2){color:var(--stil)}
+.blad a{display:inline-block;font-size:.875rem}
+.blad .ster{font-weight:700;color:var(--band)}
+.blad .voet{font-size:.875rem;margin-top:.7rem}
+
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--lijn);color:var(--stil);font-size:.9375rem}
+footer p+p{margin-top:.35rem}
+.nojs{background:var(--papier);padding:1rem}
+
+@media screen and (max-width:36rem){
+  .blad table,.blad caption,.blad tbody{display:block}
+  .blad thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .blad tr{display:grid;grid-template-columns:2fr 3fr;gap:.1rem .75rem;padding:.6rem 0;border-bottom:1px solid #cfd9e1}
+  .blad tr>*{border:0;padding:0 .3rem}
+  .blad th{grid-column:1/-1}
+  .blad .groep{padding:0;margin-top:.9rem;border:0}
+  .blad .groep th{padding:.45rem .3rem}
+  .blad td::before{content:"2026: "}
+  .blad td:last-child::before{content:"2027: "}
+}
+@media (min-width:46rem){
+  main{padding-top:3rem}
+  .start{grid-template-columns:auto 1fr;gap:2.75rem;align-items:start;padding-top:2rem}
+  .start .kal{width:13rem}
+  .start .kal b{font-size:8.5rem}
+  .start h1{font-size:2.6rem}
+  .kop .kal{width:5rem}
+  .kop .kal b{font-size:2.4rem}
+  .jaren{max-width:32rem}
+  .blad{padding:1.5rem}
+  .blad thead th:first-child{width:52%}
+  .blad thead th:nth-child(2){width:23%}
+}
+@media (prefers-reduced-motion:reduce){.vel{display:none}}
+@page{size:A4;margin:9mm 11mm}
+@media print{
+  body{background:#fff;font-size:8pt;line-height:1.28}
+  body.af main{max-width:none;margin:0;padding:0}
+  body.af main>*:not(.eind),body.af .eind>*:not(.blad),body.af footer{display:none!important}
+  .blad{border:0;padding:0}
+  .blad table{font-size:8pt;line-height:1.25}
+  .blad thead th:first-child{width:55%}
+  .blad thead th:nth-child(2){width:22%}
+  .blad caption strong{font-size:14pt}
+  .blad th,.blad td{padding:.8mm 1mm}
+  .blad tr{break-inside:avoid}
+  .blad a{display:inline;font-size:7pt;color:#465564;text-decoration:none}
+  .blad .voet{font-size:7.8pt;margin-top:1.4mm}
+  .blad .groep th,.blad{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+<noscript><p class="nojs">Deze oefening werkt alleen met JavaScript. Zet JavaScript aan en laad de pagina opnieuw.</p></noscript>
+
+<section class="start" id="start">
+  <div class="kal" aria-hidden="true"><b>1</b><span>januari 2027</span></div>
+  <div>
+    <h1>Dit is anders sinds 1 januari</h1>
+    <p class="intro">Tien korte situaties van jongeren en hun ouders. Weet u wat in 2027 klopt?</p>
+    <p class="duur">Voor wie een jongere helpt met geld en papierwerk. Het duurt 5 tot 8 minuten.</p>
+    <button class="knop" type="button" id="begin">Begin met situatie 1</button>
+  </div>
+</section>
+
+<section class="vraag" id="vraag" hidden>
+  <div class="kop"><div class="kal" id="teller" aria-hidden="true"><b id="nr">1</b></div><p id="stand" tabindex="-1"></p></div>
+  <p class="situatie" id="situatie"></p>
+  <h1 id="vraagtekst"></h1>
+  <ul class="opties" id="opties" aria-labelledby="vraagtekst"></ul>
+  <div class="uitleg" id="uitleg" hidden>
+    <h2 id="oordeel" tabindex="-1"></h2>
+    <p class="over" id="over"></p>
+    <div class="jaren" id="jaren">
+      <div class="los"><span>In 2026</span><b id="oud"></b></div>
+      <div class="kal"><span>In 2027</span><b id="nieuw"></b></div>
+    </div>
+    <div class="tekst"><p id="waarom"></p><p id="letop"></p><p id="bron"></p></div>
+    <button class="knop" type="button" id="verder"></button>
+  </div>
+</section>
+
+<section class="eind" id="eind" hidden>
+  <div class="kop"><div class="kal" aria-hidden="true"><b id="score"></b><span>van de 10</span></div><h1 id="eindkop" tabindex="-1"></h1></div>
+  <div id="vorigjaar"><h2>Deze had u nog van vorig jaar</h2><ul class="lijst" id="lijst-oud"></ul></div>
+  <p id="geenoud">U gaf geen enkel antwoord van vorig jaar.</p>
+  <div id="ookfout"><h2>Deze waren ook niet goed</h2><ul class="lijst" id="lijst-anders"></ul></div>
+  <div class="vraagje">
+    <h2>Eén vraag, als u wilt</h2>
+    <p>Wilt u vaker zo'n ronde? En waarover dan?</p>
+    <p>Stuur uw antwoord en uw score terug naar degene die u deze link gaf. Deze pagina verstuurt zelf niets.</p>
+  </div>
+  <h2>Uw spiekbriefje</h2>
+  <p>Alle tien veranderingen en de belangrijkste andere, op één A4.</p>
+  <div class="acties"><button class="knop" type="button" id="print">Print het spiekbriefje</button><button class="knop licht" type="button" id="opnieuw">Doe de ronde opnieuw</button></div>
+  <div class="blad" id="blad">
+{{BLAD}}
+  </div>
+</section>
+
+<footer>
+  <p>Uitleg, geen advies. Gelezen op {{GELEZEN}} bij de officiële bronnen. Daarna kan er iets veranderd zijn.</p>
+  <p>De namen en situaties zijn verzonnen. Deze pagina bewaart niets en verstuurt niets.</p>
+  <p>Escape 18 is een studentenproject.</p>
+</footer>
+</main>
+<script>
+(function(){
+'use strict';
+var V={{VRAGEN}};
+var $=function(id){return document.getElementById(id)},nu=0,keuzes=[];
+function toon(id){['start','vraag','eind'].forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
+function leeg(el){while(el.firstChild)el.removeChild(el.firstChild)}
+function maak(tag,tekst,klasse){var e=document.createElement(tag);if(tekst)e.textContent=tekst;if(klasse)e.className=klasse;return e}
+function stel(){
+  var q=V[nu];
+  $('vraag').className='vraag';$('uitleg').hidden=true;
+  $('nr').textContent=nu+1;leeg($('stand'));
+  $('stand').appendChild(maak('strong','Situatie '+(nu+1)+' van '+V.length));
+  $('stand').appendChild(document.createTextNode(q.kop));
+  $('situatie').textContent=q.situatie;$('vraagtekst').textContent=q.vraag;
+  leeg($('opties'));
+  q.opties.forEach(function(o,i){
+    var li=maak('li'),b=maak('button','','optie');b.type='button';b.appendChild(maak('span',o.tekst));
+    b.addEventListener('click',function(){kies(i)});li.appendChild(b);$('opties').appendChild(li);
+  });
+  toon('vraag');
+}
+function kies(i){
+  if(keuzes[nu]!==undefined)return;
+  keuzes[nu]=i;var q=V[nu],s=q.opties[i].soort,k=$('opties').querySelectorAll('.optie');
+  $('vraag').className='vraag klaar';
+  q.opties.forEach(function(o,j){
+    var b=k[j];b.setAttribute('aria-disabled','true');
+    if(o.soort==='goed'){b.classList.add('is-goed');b.appendChild(maak('i',j===i?'Uw antwoord, goed':'Dit klopt'))}
+    else if(j===i){b.classList.add('is-fout');b.appendChild(maak('i','Uw antwoord'))}
+  });
+  var h=$('oordeel');h.className=s;h.textContent=s==='goed'?'Dat klopt.':s==='oud'?'Zo was het in 2026.':'Dat klopt niet.';
+  $('over').textContent=q.onderwerp;$('oud').textContent=q.oud;$('nieuw').textContent=q.nieuw;
+  $('jaren').className=(q.oud+q.nieuw).length>24?'jaren tekst':'jaren';
+  $('waarom').textContent=q.waarom;$('letop').textContent=q.letop;
+  var b=$('bron');leeg(b);b.appendChild(document.createTextNode('Bron: '));
+  q.bronnen.forEach(function(x,i){
+    if(i)b.appendChild(document.createTextNode(' en '));
+    var a=maak('a',x[0]);a.href=x[1];a.target='_blank';a.rel='noopener noreferrer';b.appendChild(a);
+  });
+  b.appendChild(document.createTextNode(' (opent in een nieuw tabblad)'));
+  $('verder').textContent=nu+1<V.length?'Naar situatie '+(nu+2):'Bekijk uw score';
+  $('uitleg').hidden=false;
+  h.focus({preventScroll:true});
+  var r=$('uitleg').getBoundingClientRect(),rust=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(r.bottom>window.innerHeight)window.scrollBy({top:Math.min(r.top-20,r.bottom-window.innerHeight+20),behavior:rust?'auto':'smooth'});
+}
+function verder(){
+  nu++;if(nu>=V.length)return klaar();
+  stel();
+  var v=maak('div','','vel');$('teller').appendChild(v);v.addEventListener('animationend',function(){v.remove()});
+  $('stand').focus({preventScroll:true});
+}
+function rij(q){var li=maak('li');li.appendChild(maak('strong',q.onderwerp));li.appendChild(document.createTextNode('2026: '+q.oud+'. 2027: '+q.nieuw+'.'));return li}
+function klaar(){
+  var n={goed:0,oud:0,anders:0};leeg($('lijst-oud'));leeg($('lijst-anders'));
+  V.forEach(function(q,i){var s=q.opties[keuzes[i]].soort;n[s]++;if(s!=='goed')$('lijst-'+s).appendChild(rij(q))});
+  $('score').textContent=n.goed;$('eindkop').textContent='U had '+n.goed+' van de '+V.length+' goed';
+  $('vorigjaar').hidden=!n.oud;$('geenoud').hidden=!!n.oud;$('ookfout').hidden=!n.anders;
+  document.body.className='af';toon('eind');$('eindkop').focus({preventScroll:true});
+}
+function begin(){nu=0;keuzes=[];document.body.className='';stel();$('stand').focus({preventScroll:true})}
+$('begin').addEventListener('click',begin);$('opnieuw').addEventListener('click',begin);
+$('verder').addEventListener('click',verder);$('print').addEventListener('click',function(){window.print()});
+})();
+</script>
+</body>
+</html>
