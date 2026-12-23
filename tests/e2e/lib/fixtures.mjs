@@ -229,6 +229,7 @@ export async function playLesson(page, L, opts = {}) {
       if (opts.feedback && await page.locator('[data-act="send-pfb"]').count()) {
         await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').click();
         await page.locator('[data-act="tap"][data-k="learned"][data-v="5"]').click();
+        if (await page.locator('#cymore:not([open]) > summary').count()) await page.locator('#cymore > summary').click(); // gok, kijk, doe: the two optional questions fold open
         if (await page.locator('[data-act="wish"]').count()) await page.locator('[data-act="wish"]').first().click();
         await page.locator('[data-act="send-pfb"]').click();
       }

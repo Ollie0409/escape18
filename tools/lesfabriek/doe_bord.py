@@ -40,7 +40,7 @@ def bord(slug):
     if out[-1][2] < 45: fout.append(f'{slug}: nog maar {out[-1][2]} s voor het einde')
     A = C['after']; na = P['tel'] + kast
     if A['kastSec'] != na or A['bossEndSec'] != na + P['eindcheck'] + P['eindbaas']: fout.append(f'{slug}: cycli.after past niet bij het plan ({na}, {na + P["eindcheck"] + P["eindbaas"]})')
-    D = {'slug': slug, 'title': L['title'], 'url': f'ollie0409.github.io/escape18/{slug}/', 'icoon': SLUGS[slug], 'plan': out, 'story': L['prologue']['story'], 'stapel': {'slot': 20, 'baas': 20, 'doe': 40},
+    D = {'slug': slug, 'title': L['title'], 'kort': L['kort'], 'url': f'ollie0409.github.io/escape18/{slug}/', 'icoon': SLUGS[slug], 'plan': out, 'story': L['prologue']['story'], 'stapel': {'slot': 20, 'baas': 20, 'doe': 40},
          'missies': [{'title': L['rooms'][i]['title'], 'sec': m['sec'], 'dias': m['dias'], 'guess': m['guess'], 'stappen': [s['short'] for s in m['steps']]} for i, m in enumerate(C['missions'])],
          'planner': L['kast']['planner'], 'kastNote': L['kast']['note'].strip('"'), 'boss': {'title': L['boss']['title'], 'story': L['boss']['story']}, 'sporen': [[s['icon'], s['label'], s['sub']] for s in X['sporen']], 'debrief': C['debrief'], 'debriefClose': C['debriefClose']}
     js = f'// Gegevens van het klasbord. Gemaakt door tools/lesfabriek/doe_bord.py uit src/lesdata/{slug}.json: niet met de hand wijzigen.\nwindow.E18_BORD = ' + json.dumps(D, ensure_ascii=False, indent=1).replace('<', '\\u003c') + ';\n'
@@ -59,7 +59,7 @@ def bord(slug):
 </head>
 <body>
 <!-- Klasbord voor de computer van het digibord. Verstuurt niets en praat niet met de laptops. Gemaakt door tools/lesfabriek/doe_bord.py. -->
-<header class="b-top"><p class="b-brand"><span class="b-mark" aria-hidden="true">18</span><b>{L['title']}</b></p><p id="phase" aria-live="polite"></p>
+<header class="b-top"><p class="b-brand"><span class="b-mark" aria-hidden="true">18</span><b>{L['kort']}</b></p><p id="phase" aria-live="polite"></p>
 <p class="b-meter" id="meter" hidden><span>De Stapel: <span id="metern">100</span></span><span class="sr"> brieven</span></p>
 <p class="b-clock" role="timer" aria-live="off"><span class="sr">Lesminuut </span><b id="clock">0:00</b> van 45:00</p>
 <div class="b-btns"><button type="button" class="b-btn" id="prev" aria-label="Vorige fase">◀</button><button type="button" class="b-btn" id="next" aria-label="Volgende fase">▶</button><button type="button" class="b-btn" id="voice" aria-pressed="false" hidden>Bord leest voor: uit</button><button type="button" class="b-btn" id="snd" aria-pressed="true">Geluid aan</button><button type="button" class="b-btn" id="full">Volledig scherm</button></div></header>

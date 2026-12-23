@@ -2,6 +2,7 @@
 window.E18_BORD = {
  "slug": "je-eerste-maand-vmbo",
  "title": "Je eerste maand als 18-jarige (vmbo)",
+ "kort": "Je eerste maand",
  "url": "ollie0409.github.io/escape18/je-eerste-maand-vmbo/",
  "icoon": "school",
  "plan": [
@@ -167,7 +168,7 @@ window.E18_BORD = {
       "k": "sms",
       "sub": "onbekend nummer · 17:05",
       "lines": [
-       "Boete: € 38 voor je scooter.",
+       "Boete: € 38 voor je scooter.",
        "Betaal vandaag nog via boete-snel.example.",
        "Anders halen we je scooter op."
       ]
@@ -181,7 +182,7 @@ window.E18_BORD = {
       "k": "sms",
       "sub": "onbekend nummer · 17:05",
       "lines": [
-       "Boete: € 38 voor je scooter.",
+       "Boete: € 38 voor je scooter.",
        "Betaal vandaag nog via boete-snel.example.",
        "Anders halen we je scooter op."
       ]
@@ -196,7 +197,7 @@ window.E18_BORD = {
       "k": "sms",
       "sub": "onbekend nummer · 17:05",
       "lines": [
-       "Boete: € 38 voor je scooter.",
+       "Boete: € 38 voor je scooter.",
        "Betaal vandaag nog via boete-snel.example.",
        "Anders halen we je scooter op."
       ],
@@ -263,11 +264,11 @@ window.E18_BORD = {
        ],
        [
         "Uurloon",
-        "€ 12,00"
+        "€ 12,00"
        ],
        [
         "Brutoloon",
-        "€ 84,00"
+        "€ 84,00"
        ]
       ]
      }
@@ -289,11 +290,11 @@ window.E18_BORD = {
        ],
        [
         "Uurloon",
-        "€ 12,00"
+        "€ 12,00"
        ],
        [
         "Brutoloon",
-        "€ 84,00"
+        "€ 84,00"
        ]
       ]
      },
@@ -301,7 +302,7 @@ window.E18_BORD = {
     },
     {
      "x": [
-      "Klopt niet! 8 keer € 12 is € 96. Daan mist € 12."
+      "Klopt niet! 8 keer € 12 is € 96. Daan mist € 12."
      ],
      "obj": {
       "k": "strook",
@@ -316,11 +317,11 @@ window.E18_BORD = {
        ],
        [
         "Uurloon",
-        "€ 12,00"
+        "€ 12,00"
        ],
        [
         "Brutoloon",
-        "€ 84,00"
+        "€ 84,00"
        ]
       ],
       "mark": 2
@@ -403,7 +404,7 @@ window.E18_BORD = {
     },
     {
      "x": [
-      "Zorgtoeslag is geld terug voor je premie.",
+      "Zorgtoeslag helpt soms mee met je premie.",
       "Je vraagt het zelf aan, met DigiD."
      ],
      "obj": {

@@ -731,7 +731,7 @@
      "retry": "",
      "consequence": "",
      "short": "Reken na",
-     "sheet": "Klopt: Noa, Fenna. Klopt niet: Mo (€ 60), Lisa (€ 110).",
+     "sheet": "Klopt: Noa, Fenna. Klopt niet: Mo (€ 60), Lisa (€ 110).",
      "sources": [
       "bdBruto"
      ],
@@ -750,22 +750,22 @@
      "items": [
       [
        "i1",
-       "Noa: 6 uur, € 11 per uur. Strook: € 66.",
+       "Noa: 6 uur, € 11 per uur. Strook: € 66.",
        "Noa"
       ],
       [
        "i2",
-       "Mo: 5 uur, € 12 per uur. Strook: € 50.",
+       "Mo: 5 uur, € 12 per uur. Strook: € 50.",
        "Mo"
       ],
       [
        "i3",
-       "Fenna: 4 uur, € 15 per uur. Strook: € 60.",
+       "Fenna: 4 uur, € 15 per uur. Strook: € 60.",
        "Fenna"
       ],
       [
        "i4",
-       "Lisa: 10 uur, € 11 per uur. Strook: € 101.",
+       "Lisa: 10 uur, € 11 per uur. Strook: € 101.",
        "Lisa"
       ]
      ],
@@ -775,7 +775,7 @@
       "i3": "ja",
       "i4": "nee"
      },
-     "explain": "Noa: 6 × € 11 = € 66, klopt. Mo: 5 × € 12 = € 60, niet € 50. Fenna: 4 × € 15 = € 60, klopt. Lisa: 10 × € 11 = € 110, niet € 101."
+     "explain": "Noa: 6 × € 11 = € 66, klopt. Mo: 5 × € 12 = € 60, niet € 50. Fenna: 4 × € 15 = € 60, klopt. Lisa: 10 × € 11 = € 110, niet € 101."
     },
     {
      "id": "z2-rooster",
@@ -818,7 +818,7 @@
      "correct": [
       "d3"
      ],
-     "explain": "Zaterdag 12 december staat niet op de strook. Er missen 7 uur: 7 × € 10 = € 70. Samen werkte Ilias 17 uur, dus zijn brutoloon is € 170."
+     "explain": "Zaterdag 12 december staat niet op de strook. Er missen 7 uur: 7 × € 10 = € 70. Samen werkte Ilias 17 uur, dus zijn brutoloon is € 170."
     },
     {
      "id": "z2-baas",
@@ -860,7 +860,7 @@
    "clue": "Hoeveel uur stonden er niet op de strook? Schrijf dat cijfer op.",
    "remember": "Leg je strook naast je rooster. Mist er iets? Vraag het je werkgever.",
    "teacherNote": "Uren keer uurloon is het brutoloon. Ilias werkte 17 uur, op de strook staan er 10: zaterdag 12 december (7 uur) mist. Een rekenmachine mag.",
-   "teacherDetail": "Belastingdienst (gelezen 20 december 2026): \"Brutoloon is het totale bedrag van je loon.\" en \"Nettoloon is het bedrag dat je op je rekening ontvangt.\" Vakantiegeld (bonus): Rijksoverheid, minimaal 8% van het brutoloon, meestal in mei of juni. Het uurloon van € 10 is verzonnen en ligt boven het minimumloon voor 18 jaar in 2027 (€ 9,56).",
+   "teacherDetail": "Belastingdienst (gelezen 20 december 2026): \"Brutoloon is het totale bedrag van je loon.\" en \"Nettoloon is het bedrag dat je op je rekening ontvangt.\" Vakantiegeld (bonus): Rijksoverheid, minimaal 8% van het brutoloon, meestal in mei of juni. Het uurloon van € 10 is verzonnen en ligt boven het minimumloon voor 18 jaar in 2027 (€ 9,56).",
    "discuss": [
     "Wie van jullie krijgt een loonstrook? Kijk je die na?"
    ],
@@ -962,41 +962,41 @@
      "retry": "",
      "consequence": "",
      "short": "Bouw de maand",
-     "sheet": "Moet: zorgverzekering, verzekering scooter, telefoon (€ 210). Daarna vrij, met minstens € 30 over.",
+     "sheet": "Moet: zorgverzekering, verzekering scooter, telefoon (€ 210). Daarna vrij, met minstens € 30 over.",
      "sources": [
       "ro18",
       "roWa"
      ],
      "type": "multi",
-     "task": "Kai is 18 en krijgt € 450 loon. Kies eerst wat moet, dan wat past.",
+     "task": "Kai is 18 en krijgt € 450 loon. Kies eerst wat moet, dan wat past.",
      "options": [
       [
        "uit",
-       "Uitgaan (€ 90)"
+       "Uitgaan (€ 90)"
       ],
       [
        "zorg",
-       "Zorgverzekering (€ 150)"
+       "Zorg­verzekering (€ 150)"
       ],
       [
        "schoen",
-       "Nieuwe sneakers (€ 120)"
+       "Nieuwe sneakers (€ 120)"
       ],
       [
        "wa",
-       "Verzekering scooter (€ 40)"
+       "Scooter­verzekering (€ 40)"
       ],
       [
        "game",
-       "Nieuwe game (€ 60)"
+       "Nieuwe game (€ 60)"
       ],
       [
        "tel",
-       "Abonnement telefoon (€ 20)"
+       "Telefoon, abonnement (€ 20)"
       ],
       [
        "eten",
-       "Eten bestellen (€ 70)"
+       "Eten bestellen (€ 70)"
       ]
      ],
      "correct": [
@@ -1004,7 +1004,7 @@
       "wa",
       "tel"
      ],
-     "explain": "Zorgverzekering, verzekering van de scooter en telefoon moeten: samen € 210. Van de € 240 die overblijft kiest Kai zelf. Hij houdt minstens € 30 over."
+     "explain": "Zorgverzekering, verzekering van de scooter en telefoon moeten: samen € 210. Van de € 240 die overblijft kiest Kai zelf. Hij houdt minstens € 30 over."
     },
     {
      "id": "z1-digid",
@@ -1318,42 +1318,7 @@
    "twee weken"
   ]
  },
- "slip": {
-  "title": "Mijn eerste maand",
-  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
-  "fields": [
-   {
-    "label": "Ik regel (omcirkel):",
-    "choices": [
-     [
-      "",
-      "mijn DigiD",
-      "mijn premie"
-     ],
-     [
-      "",
-      "mijn loonstrook nakijken",
-      "aanmelden mbo"
-     ]
-    ],
-    "lines": 0
-   },
-   {
-    "label": "Datum:",
-    "hint": "(Nog niet bekend? Schrijf de dag waarop je het uitzoekt.)",
-    "lines": 1
-   },
-   {
-    "label": "Met wie (iemand thuis, je mentor of de decaan)?",
-    "lines": 1
-   },
-   {
-    "label": "Waarom is dit belangrijk voor mij?",
-    "lines": 1
-   }
-  ],
-  "footer": "Regels: Rijksoverheid.nl en Belastingdienst.nl. Deze les raadt geen verzekeraar of aanbieder aan."
- },
+ "slip": null,
  "teacher": {
   "level": "vmbo 3-4 en mbo 2",
   "audience": [
@@ -1675,6 +1640,11 @@
   "digid": {
    "name": "DigiD, DigiD aanvragen",
    "url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen",
+   "checked": "2026-12-23"
+  },
+  "roBsn": {
+   "name": "Rijksoverheid, Wat is het burgerservicenummer (bsn)?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/privacy-en-persoonsgegevens/wat-is-het-burgerservicenummer-bsn",
    "checked": "2026-12-23"
   },
   "roOnder": {
@@ -2506,7 +2476,7 @@
    "title": "Dankzij jullie:",
    "lines": [
     "Jada betaalde niet aan oplichters.",
-    "Ilias krijgt zijn € 70.",
+    "Ilias krijgt zijn € 70.",
     "Kai houdt geld over.",
     "Senna is op tijd."
    ],
@@ -2727,7 +2697,7 @@
        "k": "sms",
        "sub": "onbekend nummer · 17:05",
        "lines": [
-        "Boete: € 38 voor je scooter.",
+        "Boete: € 38 voor je scooter.",
         "Betaal vandaag nog via boete-snel.example.",
         "Anders halen we je scooter op."
        ]
@@ -2741,7 +2711,7 @@
        "k": "sms",
        "sub": "onbekend nummer · 17:05",
        "lines": [
-        "Boete: € 38 voor je scooter.",
+        "Boete: € 38 voor je scooter.",
         "Betaal vandaag nog via boete-snel.example.",
         "Anders halen we je scooter op."
        ]
@@ -2756,7 +2726,7 @@
        "k": "sms",
        "sub": "onbekend nummer · 17:05",
        "lines": [
-        "Boete: € 38 voor je scooter.",
+        "Boete: € 38 voor je scooter.",
         "Betaal vandaag nog via boete-snel.example.",
         "Anders halen we je scooter op."
        ],
@@ -2820,12 +2790,12 @@
         "main": "Klopt dit?",
         "som": [
          "6 uur",
-         "€ 11",
-         "€ 66"
+         "€ 11",
+         "€ 66"
         ],
-        "paper": "Noa: 6 uur, € 11 per uur. Strook: € 66.",
+        "paper": "Noa: 6 uur, € 11 per uur. Strook: € 66.",
         "good": "ja",
-        "why": "6 × € 11 = € 66."
+        "why": "6 × € 11 = € 66."
        },
        {
         "id": "i2",
@@ -2833,12 +2803,12 @@
         "main": "Klopt dit?",
         "som": [
          "5 uur",
-         "€ 12",
-         "€ 50"
+         "€ 12",
+         "€ 50"
         ],
-        "paper": "Mo: 5 uur, € 12 per uur. Strook: € 50.",
+        "paper": "Mo: 5 uur, € 12 per uur. Strook: € 50.",
         "good": "nee",
-        "why": "5 × € 12 = € 60. Mo mist € 10."
+        "why": "5 × € 12 = € 60. Mo mist € 10."
        },
        {
         "id": "i3",
@@ -2846,12 +2816,12 @@
         "main": "Klopt dit?",
         "som": [
          "4 uur",
-         "€ 15",
-         "€ 60"
+         "€ 15",
+         "€ 60"
         ],
-        "paper": "Fenna: 4 uur, € 15 per uur. Strook: € 60.",
+        "paper": "Fenna: 4 uur, € 15 per uur. Strook: € 60.",
         "good": "ja",
-        "why": "4 × € 15 = € 60."
+        "why": "4 × € 15 = € 60."
        },
        {
         "id": "i4",
@@ -2859,15 +2829,15 @@
         "main": "Klopt dit?",
         "som": [
          "10 uur",
-         "€ 11",
-         "€ 101"
+         "€ 11",
+         "€ 101"
         ],
-        "paper": "Lisa: 10 uur, € 11 per uur. Strook: € 101.",
+        "paper": "Lisa: 10 uur, € 11 per uur. Strook: € 101.",
         "good": "nee",
-        "why": "10 × € 11 = € 110. Lisa mist € 9."
+        "why": "10 × € 11 = € 110. Lisa mist € 9."
        }
       ],
-      "explain": "Noa: 6 × € 11 = € 66, klopt. Mo: 5 × € 12 = € 60, niet € 50. Fenna: 4 × € 15 = € 60, klopt. Lisa: 10 × € 11 = € 110, niet € 101.",
+      "explain": "Noa: 6 × € 11 = € 66, klopt. Mo: 5 × € 12 = € 60, niet € 50. Fenna: 4 × € 15 = € 60, klopt. Lisa: 10 × € 11 = € 110, niet € 101.",
       "sources": [
        "bdBruto"
       ]
@@ -2904,11 +2874,11 @@
         ],
         [
          "Uurloon",
-         "€ 10,00"
+         "€ 10,00"
         ],
         [
          "Brutoloon",
-         "€ 100,00"
+         "€ 100,00"
         ]
        ]
       },
@@ -2946,10 +2916,10 @@
        "d3"
       ],
       "why": {
-       "d3": "7 uur. Dat is € 70 te weinig."
+       "d3": "7 uur. Dat is € 70 te weinig."
       },
       "retry": "Zoek elke dag van het rooster op de strook.",
-      "explain": "Zaterdag 12 december staat niet op de strook. Er missen 7 uur: 7 × € 10 = € 70. Samen werkte Ilias 17 uur, dus zijn brutoloon is € 170.",
+      "explain": "Zaterdag 12 december staat niet op de strook. Er missen 7 uur: 7 × € 10 = € 70. Samen werkte Ilias 17 uur, dus zijn brutoloon is € 170.",
       "sources": [
        "bdBruto"
       ]
@@ -3055,11 +3025,11 @@
         ],
         [
          "Uurloon",
-         "€ 12,00"
+         "€ 12,00"
         ],
         [
          "Brutoloon",
-         "€ 84,00"
+         "€ 84,00"
         ]
        ]
       }
@@ -3081,11 +3051,11 @@
         ],
         [
          "Uurloon",
-         "€ 12,00"
+         "€ 12,00"
         ],
         [
          "Brutoloon",
-         "€ 84,00"
+         "€ 84,00"
         ]
        ]
       },
@@ -3093,7 +3063,7 @@
      },
      {
       "x": [
-       "Klopt niet! 8 keer € 12 is € 96. Daan mist € 12."
+       "Klopt niet! 8 keer € 12 is € 96. Daan mist € 12."
       ],
       "obj": {
        "k": "strook",
@@ -3108,11 +3078,11 @@
         ],
         [
          "Uurloon",
-         "€ 12,00"
+         "€ 12,00"
         ],
         [
          "Brutoloon",
-         "€ 84,00"
+         "€ 84,00"
         ]
        ],
        "mark": 2
@@ -3213,7 +3183,7 @@
       "kind": "budget",
       "title": "Bouw de maand van Kai",
       "short": "Bouw de maand",
-      "lead": "Kai is 18 en krijgt € 450 loon. Kies eerst wat moet, dan wat past.",
+      "lead": "Kai is 18 en krijgt € 450 loon. Kies eerst wat moet, dan wat past.",
       "inkomen": 450,
       "over": 30,
       "items": [
@@ -3226,7 +3196,7 @@
        {
         "id": "zorg",
         "icon": "hart",
-        "x": "Zorgverzekering",
+        "x": "Zorg­verzekering",
         "p": 150,
         "must": 1,
         "w": "Een zorgverzekering moet vanaf je 18e."
@@ -3240,7 +3210,7 @@
        {
         "id": "wa",
         "icon": "scooter",
-        "x": "Verzekering scooter",
+        "x": "Scooter­verzekering",
         "p": 40,
         "must": 1,
         "w": "Rijd je scooter? Dan moet je een WA-verzekering hebben."
@@ -3254,7 +3224,7 @@
        {
         "id": "tel",
         "icon": "telefoon",
-        "x": "Abonnement telefoon",
+        "x": "Telefoon, abonnement",
         "p": 20,
         "must": 1,
         "w": "Een abonnement loopt door. Dat betaal je elke maand."
@@ -3266,7 +3236,7 @@
         "p": 70
        }
       ],
-      "explain": "Zorgverzekering, verzekering van de scooter en telefoon moeten: samen € 210. Van de € 240 die overblijft kiest Kai zelf. Hij houdt minstens € 30 over.",
+      "explain": "Zorgverzekering, verzekering van de scooter en telefoon moeten: samen € 210. Van de € 240 die overblijft kiest Kai zelf. Hij houdt minstens € 30 over.",
       "sources": [
        "ro18",
        "roWa"
@@ -3396,7 +3366,7 @@
      },
      {
       "x": [
-       "Zorgtoeslag is geld terug voor je premie.",
+       "Zorgtoeslag helpt soms mee met je premie.",
        "Je vraagt het zelf aan, met DigiD."
       ],
       "obj": {
@@ -3808,7 +3778,7 @@
    }
   ],
   "dagen": "Niet gelukt of nog niet klaar? Kies wanneer je het afmaakt.",
-  "kaart": "Maak een foto van deze kaart.",
+  "kaart": "Maak een foto van deze kaart. Of schrijf de dag op.",
   "hulp": {
    "nl": {
     "h": "Lukt het niet?",
@@ -3823,9 +3793,10 @@
   },
   "_bron": {
    "lijst": "ro18 (gelezen 23 december 2026): \"Je wordt binnenkort 18 jaar, hoera! Vanaf dan regel je zelf je geldzaken. En moet je een eigen zorgverzekering hebben.\" \"Beantwoord de vragen en krijg een overzicht van wat je moet weten en regelen. De website verwerkt je antwoorden anoniem.\"",
-   "digid": "digid (gelezen 23 december 2026): \"burgerservicenummer (BSN)\", \"adres waarop u staat ingeschreven bij uw gemeente\", \"(mobiele) telefoon\". \"Binnen 5 werkdagen ontvangt u een brief met een activeringscode\". \"Dan moet uw kind zelf een DigiD aanvragen en gebruiken. DigiD is vanaf 14 jaar en ouder namelijk strikt persoonlijk.\" Het BSN op ID-kaart en paspoort: zie roBsn.",
+   "digid": "digid (gelezen 23 december 2026): \"burgerservicenummer (BSN)\", \"adres waarop u staat ingeschreven bij uw gemeente\", \"(mobiele) telefoon\". \"Binnen 5 werkdagen ontvangt u een brief met een activeringscode\". \"Dan moet uw kind zelf een DigiD aanvragen en gebruiken. DigiD is vanaf 14 jaar en ouder namelijk strikt persoonlijk.\" roBsn (gelezen 23 december 2026): \"Uw bsn staat op uw paspoort, rijbewijs en identiteitskaart.\"",
    "mbo": "roMbo: \"Meld je uiterlijk 1 april aan via de website van de mbo-school waar je je opleiding wilt doen.\"",
    "hulp": "geldfit.nl en jiprotterdam.nl (gelezen 23 december 2026)."
   }
- }
+ },
+ "kort": "Je eerste maand"
 }

@@ -31,6 +31,7 @@ ROOM1 = {  # title of room 1 on the pupil screen, as in the image
     'lenen-en-rood-staan': 'Rood staan', 'studiefinanciering': 'Aanvragen', 'studiefinanciering-mbo': 'Bijna 18',
     'studieschuld': 'Wat staat er op je overzicht?', 'huurder-rechten': 'De borg terug', 'op-kamers': 'De advertentie',
     'werk-rechten': 'Ziek', 'maandbudget': 'Geld erin, geld eruit', 'bankzaken': 'Je nieuwe pas', 'kopen-onder-druk': 'Reclame of mening?', 'je-eerste-maand-vmbo': 'De brief en je DigiD', 'je-eerste-stem': 'Mag ik al stemmen?', 'route-18': 'De routekaart'}
+ZAAK = {'je-eerste-maand-vmbo': 'een rooster en een loonstrook naast elkaar', 'eerste-bijbaan-mbo': 'een loonstrook om na te kijken'}  # versie 1.3: het beeld is een missie
 FILTERS = [('alle', 'Alle'), ('havovwo', 'havo/vwo'), ('mbo', 'mbo'), ('vmbo', 'vmbo')]
 e = lambda s: html.escape(s, quote=True)
 
@@ -58,7 +59,7 @@ def card(L):
     g = groups(L['niveau'])
     tags = ''.join('<li>' + e(lbl) + '</li>' for _, lbl in g)
     if s in EXTRA: tags = '<li class="extra">Extra</li>' + tags
-    alt = 'Leerlingscherm uit de les ' + t + ': kamer 1, ' + ROOM1[s]
+    alt = 'Leerlingscherm uit de les ' + t + ': ' + ZAAK.get(s, 'kamer 1, ' + ROOM1.get(s, ''))
     return (f'<li class="cat-card" data-doel="{" ".join(k for k, _ in g)}">'
             f'<article aria-labelledby="cat-t-{s}">'
             f'<div class="cat-shot"><img src="assets/img/lessen/{s}.webp" srcset="assets/img/lessen/{s}.webp 1x, assets/img/lessen/{s}@2x.webp 2x" width="600" height="375" loading="lazy" decoding="async" alt="{e(alt)}"></div>'

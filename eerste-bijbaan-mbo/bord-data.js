@@ -2,6 +2,7 @@
 window.E18_BORD = {
  "slug": "eerste-bijbaan-mbo",
  "title": "Je eerste baan (mbo)",
+ "kort": "Je eerste baan",
  "url": "ollie0409.github.io/escape18/eerste-bijbaan-mbo/",
  "icoon": "koffer",
  "plan": [
@@ -161,13 +162,13 @@ window.E18_BORD = {
     {
      "x": [
       "Yusuf is 17 en werkt in een lunchroom.",
-      "Hij krijgt € 6,90 per uur."
+      "Hij krijgt € 6,90 per uur."
      ],
      "obj": {
       "k": "loon",
       "who": "Yusuf",
       "sub": "17 jaar · lunchroom",
-      "p": "€ 6,90"
+      "p": "€ 6,90"
      }
     },
     {
@@ -178,13 +179,13 @@ window.E18_BORD = {
       "k": "loon",
       "who": "Yusuf",
       "sub": "17 jaar · lunchroom",
-      "p": "€ 6,90"
+      "p": "€ 6,90"
      },
      "gok": 1
     },
     {
      "x": [
-      "Te laag! Bij 17 jaar hoort minstens € 7,65."
+      "Te laag! Bij 17 jaar hoort minstens € 7,65."
      ],
      "obj": {
       "k": "tabel",
@@ -192,27 +193,27 @@ window.E18_BORD = {
       "rows": [
        [
         "16 jaar",
-        "€ 6,12"
+        "€ 6,12"
        ],
        [
         "17 jaar",
-        "€ 7,65"
+        "€ 7,65"
        ],
        [
         "18 jaar",
-        "€ 9,56"
+        "€ 9,56"
        ],
        [
         "19 jaar",
-        "€ 11,47"
+        "€ 11,47"
        ],
        [
         "20 jaar",
-        "€ 13,38"
+        "€ 13,38"
        ],
        [
         "21 jaar en ouder",
-        "€ 15,29"
+        "€ 15,29"
        ]
       ],
       "bron": "Bron: Rijksoverheid. Deze tabel is echt.",
@@ -231,27 +232,27 @@ window.E18_BORD = {
       "rows": [
        [
         "16 jaar",
-        "€ 6,12"
+        "€ 6,12"
        ],
        [
         "17 jaar",
-        "€ 7,65"
+        "€ 7,65"
        ],
        [
         "18 jaar",
-        "€ 9,56"
+        "€ 9,56"
        ],
        [
         "19 jaar",
-        "€ 11,47"
+        "€ 11,47"
        ],
        [
         "20 jaar",
-        "€ 13,38"
+        "€ 13,38"
        ],
        [
         "21 jaar en ouder",
-        "€ 15,29"
+        "€ 15,29"
        ]
       ],
       "bron": "Bron: Rijksoverheid. Deze tabel is echt."

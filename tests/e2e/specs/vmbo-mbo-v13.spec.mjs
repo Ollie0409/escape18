@@ -17,6 +17,7 @@ const LESSONS = [
 const PAGE = s => fs.readFileSync(path.join(REPO, s, 'index.html'), 'utf8'), SRC = s => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', s + '.json'), 'utf8'));
 const git = (rev, f) => { try { return execFileSync('git', ['-C', REPO, 'show', rev + ':' + f], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
 const norm = s => String(s || '').replace(/\s+/g, ' ').trim(), steps = M => M.steps.concat([M.turbo]);
+test.use({ actionTimeout: 15000 });
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const axe = async p => { await p.addScriptTag({ content: AXE }).catch(() => {}); return p.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] })).violations.map(v => ({ id: v.id, where: v.nodes.slice(0, 3).map(n => n.target.join(' ')) }))); };
 // a stand-in for the device's voices: window.__said holds what was read

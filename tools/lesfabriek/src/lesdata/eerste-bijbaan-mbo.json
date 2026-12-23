@@ -275,7 +275,7 @@
      "retry": "",
      "consequence": "",
      "short": "Check de tabel",
-     "sheet": "Mag: Lisa, Ayoub. Te laag: Milan (minstens € 9,56), Nora (minstens € 7,65).",
+     "sheet": "Mag: Lisa, Ayoub. Te laag: Milan (minstens € 9,56), Nora (minstens € 7,65).",
      "sources": [
       "roWml2027",
       "roBblIdx"
@@ -295,22 +295,22 @@
      "items": [
       [
        "i1",
-       "Lisa, 16 jaar: € 6,50 per uur",
+       "Lisa, 16 jaar: € 6,50 per uur",
        "Lisa"
       ],
       [
        "i2",
-       "Milan, 18 jaar: € 9,10 per uur",
+       "Milan, 18 jaar: € 9,10 per uur",
        "Milan"
       ],
       [
        "i3",
-       "Ayoub, 21 jaar: € 15,29 per uur",
+       "Ayoub, 21 jaar: € 15,29 per uur",
        "Ayoub"
       ],
       [
        "i4",
-       "Nora, 17 jaar, bbl: € 7,20 per uur",
+       "Nora, 17 jaar, bbl: € 7,20 per uur",
        "Nora"
       ]
      ],
@@ -320,7 +320,7 @@
       "i3": "mag",
       "i4": "laag"
      },
-     "explain": "Lisa en Ayoub: mag. Milan: minstens € 9,56. Nora: minstens € 7,65, ook in de bbl."
+     "explain": "Lisa en Ayoub: mag. Milan: minstens € 9,56. Nora: minstens € 7,65, ook in de bbl."
     },
     {
      "id": "z2-strook",
@@ -331,7 +331,7 @@
      "retry": "Kijk onderaan de strook. Daar staat het minimumloon.",
      "consequence": "",
      "short": "Vind de fout",
-     "sheet": "Uurloon: € 8,10 is minder dan € 9,56.",
+     "sheet": "Uurloon: € 8,10 is minder dan € 9,56.",
      "sources": [
       "roWml2027",
       "roBblIdx",
@@ -350,21 +350,21 @@
       ],
       [
        "l",
-       "Uurloon: € 8,10"
+       "Uurloon: € 8,10"
       ],
       [
        "b",
-       "Brutoloon: € 648,00"
+       "Brutoloon: € 648,00"
       ],
       [
        "n",
-       "Nettoloon: € 630,00"
+       "Nettoloon: € 630,00"
       ]
      ],
      "correct": [
       "l"
      ],
-     "explain": "Sara is 18: minstens € 9,56 per uur. Op de strook staat € 8,10. Zo mist ze € 1,46 per uur."
+     "explain": "Sara is 18: minstens € 9,56 per uur. Op de strook staat € 8,10. Zo mist ze € 1,46 per uur."
     },
     {
      "id": "z2-nee",
@@ -405,8 +405,8 @@
    "note": "Kijk 4 rijen na: uren, uurloon, bruto en netto.",
    "clue": "Hoeveel rijen staan er op de loonstrook? Schrijf dat cijfer op.",
    "remember": "Zoek je leeftijd in de tabel. Te laag? Eerst je werkgever, dan de Arbeidsinspectie.",
-   "teacherNote": "Vanaf 1 januari 2027 krijgen alle bbl-studenten met een arbeidsovereenkomst het minimumloon voor hun leeftijd. Sara is 18: € 9,56 per uur; € 8,10 is te weinig. Te weinig loon: eerst de werkgever, dan de Nederlandse Arbeidsinspectie.",
-   "teacherDetail": "Rijksoverheid, bedragen minimumloon 2027 (gelezen 20 december 2026): \"Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027)\": 18 jaar € 9,56, 19 jaar € 11,47, 20 jaar € 13,38, 21 jaar en ouder € 15,29 (ook 15, 16 en 17 jaar: € 4,59, € 6,12, € 7,65). Minimumloon bbl: \"Vanaf 1 januari 2027 ontvangen alle bbl-studenten\" het minimumloon bij hun leeftijd. Te weinig loon: \"Spreek eerst uw werkgever hierop aan.\" en daarna de Nederlandse Arbeidsinspectie.",
+   "teacherNote": "Vanaf 1 januari 2027 krijgen alle bbl-studenten met een arbeidsovereenkomst het minimumloon voor hun leeftijd. Sara is 18: € 9,56 per uur; € 8,10 is te weinig. Te weinig loon: eerst de werkgever, dan de Nederlandse Arbeidsinspectie.",
+   "teacherDetail": "Rijksoverheid, bedragen minimumloon 2027 (gelezen 20 december 2026): \"Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027)\": 18 jaar € 9,56, 19 jaar € 11,47, 20 jaar € 13,38, 21 jaar en ouder € 15,29 (ook 15, 16 en 17 jaar: € 4,59, € 6,12, € 7,65). Minimumloon bbl: \"Vanaf 1 januari 2027 ontvangen alle bbl-studenten\" het minimumloon bij hun leeftijd. Te weinig loon: \"Spreek eerst uw werkgever hierop aan.\" en daarna de Nederlandse Arbeidsinspectie.",
    "discuss": [
     "Weet jij welk minimumloon bij jouw leeftijd hoort? Waar zoek je dat op?"
    ],
@@ -603,7 +603,7 @@
      "retry": "",
      "consequence": "",
      "short": "Wie krijgt loon?",
-     "sheet": "Minimumloon: Sara, Ayoub. Loon hoeft niet: Lisa, Noor.",
+     "sheet": "Minimumloon: Sara, Ayoub. Hoeft niet: Lisa, Noor.",
      "sources": [
       "roMinStage",
       "roStageMbo"
@@ -613,7 +613,7 @@
      "buckets": [
       [
        "geen",
-       "Loon hoeft niet"
+       "Hoeft niet"
       ],
       [
        "min",
@@ -718,7 +718,7 @@
    ],
    "digit": "5",
    "icon": "koffer",
-   "note": "€ 50 voor de schoenen: het bedrijf betaalt.",
+   "note": "€ 50 voor de schoenen: het bedrijf betaalt.",
    "clue": "Hoeveel euro kostten de schoenen? Schrijf het eerste cijfer op.",
    "remember": "Arbeidsovereenkomst? Minstens het minimumloon. Kosten voor je stage betaalt het bedrijf.",
    "teacherNote": "Het gaat om de arbeidsovereenkomst: met een arbeidsovereenkomst (zoals in de bbl) minstens het minimumloon; een stage zonder arbeidsovereenkomst hoeft geen loon. Kosten voor de stage betaalt het bedrijf.",
@@ -877,41 +877,41 @@
      "retry": "",
      "consequence": "",
      "short": "Turbo",
-     "sheet": "Moet: zorgverzekering, kostgeld, telefoon (€ 375). Daarna vrij, met minstens € 50 over.",
+     "sheet": "Moet: zorgverzekering, kostgeld, telefoon (€ 375). Daarna vrij, met minstens € 50 over.",
      "sources": [
       "ro18"
      ],
      "bonus": true,
      "type": "multi",
-     "task": "Sara krijgt € 900 op haar rekening. Kies eerst wat moet, dan wat past.",
+     "task": "Sara krijgt € 900 op haar rekening. Kies eerst wat moet, dan wat past.",
      "options": [
       [
        "uit",
-       "Uitgaan (€ 160)"
+       "Uitgaan (€ 160)"
       ],
       [
        "zorg",
-       "Zorgverzekering (€ 150)"
+       "Zorg­verzekering (€ 150)"
       ],
       [
        "thuis",
-       "Kostgeld aan thuis (€ 200)"
+       "Kostgeld aan thuis (€ 200)"
       ],
       [
        "kleren",
-       "Nieuwe kleren (€ 180)"
+       "Nieuwe kleren (€ 180)"
       ],
       [
        "tel",
-       "Abonnement telefoon (€ 25)"
+       "Telefoon, abonnement (€ 25)"
       ],
       [
        "trip",
-       "Weekend weg (€ 240)"
+       "Weekend weg (€ 240)"
       ],
       [
        "spaar",
-       "Sparen (€ 100)"
+       "Sparen (€ 100)"
       ]
      ],
      "correct": [
@@ -919,7 +919,7 @@
       "thuis",
       "tel"
      ],
-     "explain": "Zorgverzekering, kostgeld en telefoon moeten: samen € 375. Van de € 525 die overblijft kiest Sara zelf. Ze houdt minstens € 50 over."
+     "explain": "Zorgverzekering, kostgeld en telefoon moeten: samen € 375. Van de € 525 die overblijft kiest Sara zelf. Ze houdt minstens € 50 over."
     }
    ],
    "digit": "3",
@@ -992,42 +992,7 @@
    "een maand"
   ]
  },
- "slip": {
-  "title": "Mijn werkcheck",
-  "intro": "Dit is van jou. Je hoeft het aan niemand te laten zien.",
-  "fields": [
-   {
-    "label": "Ik kijk na (omcirkel):",
-    "choices": [
-     [
-      "",
-      "mijn loonstrook",
-      "mijn rooster"
-     ],
-     [
-      "",
-      "mijn contract",
-      "mijn stagepapieren"
-     ]
-    ],
-    "lines": 0
-   },
-   {
-    "label": "Datum:",
-    "hint": "(Nog niet bekend? Schrijf de dag waarop je het uitzoekt.)",
-    "lines": 1
-   },
-   {
-    "label": "Met wie (je stagebegeleider, iemand thuis of je mentor)?",
-    "lines": 1
-   },
-   {
-    "label": "Waarom is dit belangrijk voor mij?",
-    "lines": 1
-   }
-  ],
-  "footer": "Regels: Rijksoverheid.nl en Belastingdienst.nl. Minimumloon: rijksoverheid.nl, bedragen minimumloon 2027."
- },
+ "slip": null,
  "teacher": {
   "level": "mbo 2-3 en vmbo 3-4",
   "noun": [
@@ -1094,7 +1059,7 @@
     [
      "3",
      "Wie heeft recht op loon?",
-     "Minimumloon: Sara, Ayoub. Loon hoeft niet: Lisa, Noor."
+     "Minimumloon: Sara, Ayoub. Hoeft niet: Lisa, Noor."
     ],
     [
      "3",
@@ -2225,7 +2190,7 @@
    "lines": [
     "Sara krijgt het goede uurloon.",
     "Thijs werkt niet meer in de nacht.",
-    "Milan krijgt zijn € 50 terug.",
+    "Milan krijgt zijn € 50 terug.",
     "Sara krijgt 3 uur betaald."
    ],
    "twist": "In de kast ligt een brief: 'Nu jullie eigen loonstrook. Straks, voor echt. Bakker.'"
@@ -2263,27 +2228,27 @@
        "rows": [
         [
          "16 jaar",
-         "€ 6,12"
+         "€ 6,12"
         ],
         [
          "17 jaar",
-         "€ 7,65"
+         "€ 7,65"
         ],
         [
          "18 jaar",
-         "€ 9,56"
+         "€ 9,56"
         ],
         [
          "19 jaar",
-         "€ 11,47"
+         "€ 11,47"
         ],
         [
          "20 jaar",
-         "€ 13,38"
+         "€ 13,38"
         ],
         [
          "21 jaar en ouder",
-         "€ 15,29"
+         "€ 15,29"
         ]
        ],
        "bron": "Bron: Rijksoverheid. Deze tabel is echt."
@@ -2293,26 +2258,26 @@
         "id": "i1",
         "who": "Lisa",
         "tag": "16 jaar",
-        "main": "€ 6,50 per uur",
-        "paper": "Lisa, 16 jaar: € 6,50 per uur",
+        "main": "€ 6,50 per uur",
+        "paper": "Lisa, 16 jaar: € 6,50 per uur",
         "good": "mag",
-        "why": "Bij 16 jaar staat € 6,12. Meer mag altijd."
+        "why": "Bij 16 jaar staat € 6,12. Meer mag altijd."
        },
        {
         "id": "i2",
         "who": "Milan",
         "tag": "18 jaar",
-        "main": "€ 9,10 per uur",
-        "paper": "Milan, 18 jaar: € 9,10 per uur",
+        "main": "€ 9,10 per uur",
+        "paper": "Milan, 18 jaar: € 9,10 per uur",
         "good": "laag",
-        "why": "Bij 18 jaar staat € 9,56."
+        "why": "Bij 18 jaar staat € 9,56."
        },
        {
         "id": "i3",
         "who": "Ayoub",
         "tag": "21 jaar",
-        "main": "€ 15,29 per uur",
-        "paper": "Ayoub, 21 jaar: € 15,29 per uur",
+        "main": "€ 15,29 per uur",
+        "paper": "Ayoub, 21 jaar: € 15,29 per uur",
         "good": "mag",
         "why": "Precies het minimumloon."
        },
@@ -2320,13 +2285,13 @@
         "id": "i4",
         "who": "Nora",
         "tag": "17 jaar, bbl",
-        "main": "€ 7,20 per uur",
-        "paper": "Nora, 17 jaar, bbl: € 7,20 per uur",
+        "main": "€ 7,20 per uur",
+        "paper": "Nora, 17 jaar, bbl: € 7,20 per uur",
         "good": "laag",
-        "why": "Bij 17 jaar staat € 7,65. Ook in de bbl."
+        "why": "Bij 17 jaar staat € 7,65. Ook in de bbl."
        }
       ],
-      "explain": "Lisa en Ayoub: mag. Milan: minstens € 9,56. Nora: minstens € 7,65, ook in de bbl.",
+      "explain": "Lisa en Ayoub: mag. Milan: minstens € 9,56. Nora: minstens € 7,65, ook in de bbl.",
       "sources": [
        "roWml2027",
        "roBblIdx"
@@ -2344,7 +2309,7 @@
        "who": "Sara",
        "baas": "Installatiebedrijf Zeewind",
        "maand": "januari 2027",
-       "foot": "Wettelijk minimumloon, 18 jaar: € 9,56 per uur"
+       "foot": "Wettelijk minimumloon, 18 jaar: € 9,56 per uur"
       },
       "mark": "te laag?",
       "keyWord": "Te laag",
@@ -2358,27 +2323,27 @@
        [
         "l",
         "Uurloon",
-        "€ 8,10"
+        "€ 8,10"
        ],
        [
         "b",
         "Brutoloon",
-        "€ 648,00"
+        "€ 648,00"
        ],
        [
         "n",
         "Nettoloon",
-        "€ 630,00"
+        "€ 630,00"
        ]
       ],
       "correct": [
        "l"
       ],
       "why": {
-       "l": "Het moet minstens € 9,56 zijn."
+       "l": "Het moet minstens € 9,56 zijn."
       },
       "retry": "Kijk onderaan de strook. Daar staat het minimumloon.",
-      "explain": "Sara is 18: minstens € 9,56 per uur. Op de strook staat € 8,10. Zo mist ze € 1,46 per uur.",
+      "explain": "Sara is 18: minstens € 9,56 per uur. Op de strook staat € 8,10. Zo mist ze € 1,46 per uur.",
       "sources": [
        "roWml2027",
        "roBblIdx",
@@ -2466,13 +2431,13 @@
      {
       "x": [
        "Yusuf is 17 en werkt in een lunchroom.",
-       "Hij krijgt € 6,90 per uur."
+       "Hij krijgt € 6,90 per uur."
       ],
       "obj": {
        "k": "loon",
        "who": "Yusuf",
        "sub": "17 jaar · lunchroom",
-       "p": "€ 6,90"
+       "p": "€ 6,90"
       }
      },
      {
@@ -2483,13 +2448,13 @@
        "k": "loon",
        "who": "Yusuf",
        "sub": "17 jaar · lunchroom",
-       "p": "€ 6,90"
+       "p": "€ 6,90"
       },
       "gok": 1
      },
      {
       "x": [
-       "Te laag! Bij 17 jaar hoort minstens € 7,65."
+       "Te laag! Bij 17 jaar hoort minstens € 7,65."
       ],
       "obj": {
        "k": "tabel",
@@ -2497,27 +2462,27 @@
        "rows": [
         [
          "16 jaar",
-         "€ 6,12"
+         "€ 6,12"
         ],
         [
          "17 jaar",
-         "€ 7,65"
+         "€ 7,65"
         ],
         [
          "18 jaar",
-         "€ 9,56"
+         "€ 9,56"
         ],
         [
          "19 jaar",
-         "€ 11,47"
+         "€ 11,47"
         ],
         [
          "20 jaar",
-         "€ 13,38"
+         "€ 13,38"
         ],
         [
          "21 jaar en ouder",
-         "€ 15,29"
+         "€ 15,29"
         ]
        ],
        "bron": "Bron: Rijksoverheid. Deze tabel is echt.",
@@ -2536,27 +2501,27 @@
        "rows": [
         [
          "16 jaar",
-         "€ 6,12"
+         "€ 6,12"
         ],
         [
          "17 jaar",
-         "€ 7,65"
+         "€ 7,65"
         ],
         [
          "18 jaar",
-         "€ 9,56"
+         "€ 9,56"
         ],
         [
          "19 jaar",
-         "€ 11,47"
+         "€ 11,47"
         ],
         [
          "20 jaar",
-         "€ 13,38"
+         "€ 13,38"
         ],
         [
          "21 jaar en ouder",
-         "€ 15,29"
+         "€ 15,29"
         ]
        ],
        "bron": "Bron: Rijksoverheid. Deze tabel is echt."
@@ -2864,7 +2829,7 @@
       "lead": "Kijk op het papier: staat er arbeidsovereenkomst?",
       "left": [
        "geen",
-       "Loon hoeft niet"
+       "Hoeft niet"
       ],
       "right": [
        "min",
@@ -2965,7 +2930,7 @@
      }
     ],
     "clueAfter": 1,
-    "clue": "De schoenen kosten € 50. Schrijf het eerste cijfer op: 5.",
+    "clue": "De schoenen kosten € 50. Schrijf het eerste cijfer op: 5.",
     "turbo": {
      "id": "z1-erkend",
      "kind": "chat",
@@ -3253,7 +3218,7 @@
      "kind": "budget",
      "title": "Turbo: bouw de maand van Sara",
      "short": "Turbo",
-     "lead": "Sara krijgt € 900 op haar rekening. Kies eerst wat moet, dan wat past.",
+     "lead": "Sara krijgt € 900 op haar rekening. Kies eerst wat moet, dan wat past.",
      "inkomen": 900,
      "over": 50,
      "items": [
@@ -3266,7 +3231,7 @@
       {
        "id": "zorg",
        "icon": "hart",
-       "x": "Zorgverzekering",
+       "x": "Zorg­verzekering",
        "p": 150,
        "must": 1,
        "w": "Een zorgverzekering moet vanaf je 18e."
@@ -3288,7 +3253,7 @@
       {
        "id": "tel",
        "icon": "telefoon",
-       "x": "Abonnement telefoon",
+       "x": "Telefoon, abonnement",
        "p": 25,
        "must": 1,
        "w": "Een abonnement loopt door. Dat betaal je elke maand."
@@ -3306,7 +3271,7 @@
        "p": 100
       }
      ],
-     "explain": "Zorgverzekering, kostgeld en telefoon moeten: samen € 375. Van de € 525 die overblijft kiest Sara zelf. Ze houdt minstens € 50 over.",
+     "explain": "Zorgverzekering, kostgeld en telefoon moeten: samen € 375. Van de € 525 die overblijft kiest Sara zelf. Ze houdt minstens € 50 over.",
      "sources": [
       "ro18"
      ]
@@ -3554,11 +3519,11 @@
       ],
       [
        "Basisloon",
-       "€ 210,00"
+       "€ 210,00"
       ],
       [
        "Vakantiegeld",
-       "€ 16,80"
+       "€ 16,80"
       ]
      ]
     },
@@ -3578,7 +3543,7 @@
      },
      {
       "x": "Klopt het loon van Yara?",
-      "toon": "Nee. 210 gedeeld door 30 is € 7,00. Het moet minstens € 7,65 zijn. Yara mist € 19,50."
+      "toon": "Nee. 210 gedeeld door 30 is € 7,00. Het moet minstens € 7,65 zijn. Yara mist € 19,50."
      }
     ],
     "plan": "Ik kijk mijn eerste loonstrook zo na"
@@ -3607,7 +3572,7 @@
    }
   ],
   "dagen": "Niet gelukt of nog niet klaar? Kies wanneer je het afmaakt.",
-  "kaart": "Maak een foto van deze kaart.",
+  "kaart": "Maak een foto van deze kaart. Of schrijf de dag op.",
   "hulp": {
    "nl": {
     "h": "Klopt er iets niet?",
@@ -3626,5 +3591,6 @@
    "lijst": "ro18 (gelezen 23 december 2026): \"En moet je een eigen zorgverzekering hebben.\" \"Beantwoord de vragen en krijg een overzicht van wat je moet weten en regelen. De website verwerkt je antwoorden anoniem.\"",
    "hulp": "geldfit.nl en jiprotterdam.nl (gelezen 23 december 2026)."
   }
- }
+ },
+ "kort": "Je eerste baan"
 }
