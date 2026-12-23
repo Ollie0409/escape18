@@ -5,12 +5,12 @@
   python3 tools/terugblik/controle.py --getallen  toont ook elk getal dat niet letterlijk in de lesdata staat (met de hand nakijken)
 
 Per les: 5 vragen (minstens 2 'nieuw') en 1 doe-stap; 4 antwoorden; goed antwoord niet strikt het langst of kortst; niet steeds dezelfde plek;
-geen vraag die lijkt op een gemeten checkvraag van die les (zelfde regels als kies.py); elke bron en elke link staat in de bronnen van de les;
+geen vraag die lijkt op een gemeten checkvraag van die les of van een pilotles (zelfde regels als kies.py); elke bron en elke link staat in de bronnen van de les;
 korte teksten en zinnen; geen gedachtestreepjes."""
 import collections, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lesdata
-from kies import lijkt_op, STREEP
+from kies import gemeten, lijkt_op, STREEP
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 MAX = {'vraag': 235, 'optie': 52, 'waarom': 185, 'zeker': 175, 'stap': 260, 'zonder': 150, 'onthoud': 110}
@@ -57,7 +57,7 @@ def main():
             for b in v['bron']:
                 if b not in les['bronnen']: fout(w, f'bron {b} staat niet in de les')
             if not v['bron']: fout(w, 'geen bron')
-            m = lijkt_op({'prompt': v['vraag'], 'options': [[str(n), o] for n, o in enumerate(v['opties'], 1)], 'correct': str(v['goed'])}, les['checks'])
+            m = lijkt_op({'prompt': v['vraag'], 'options': [[str(n), o] for n, o in enumerate(v['opties'], 1)], 'correct': str(v['goed'])}, gemeten(slug))
             if m: fout(w, f'lijkt op gemeten vraag {m[0]}: {m[1]}')
             for n in re.findall(r'€ ?[\d.]+(?:,\d\d)?|\b\d+(?:[.,]\d+)?\b', ' '.join([v['vraag'], v['waarom'], v['zeker']['tekst']] + v['opties'])):
                 if n not in les['ruw'] and n.replace('€ ', '€') not in les['ruw']: getallen.append(f'{slug} {w}: {n}')

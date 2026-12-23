@@ -525,7 +525,7 @@
    ]
   },
   {
-   "id": "kopen-onder-druk/parallel/B3-P1",
+   "id": "kopen-onder-druk/parallel/B3-P1-2",
    "soort": "variant van een checkvraag",
    "status": "niet voor pilot",
    "controle": "gesteund",
@@ -936,6 +936,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Ayoub koopt online een pet. Hij bestelt op 2 oktober. De pet komt op 6 oktober. Tot en met wanneer kan hij meestal laten weten dat hij van de koop af wil?",
    "opties": [
     [
@@ -999,6 +1000,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Op een site loopt een timer: \"Nog 5 minuten voor deze prijs!\" De volgende dag loopt dezelfde timer weer, met dezelfde prijs. Wat klopt?",
    "opties": [
     [
@@ -1031,6 +1033,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Noor (18) heeft deze maand nog € 45 vrij. Ze heeft twee open rekeningen bij later betalen: € 20 en € 15. Nu wil ze een broek van € 30 en kiest weer later betalen.",
+   "gebruiktInTerugblik": true,
    "vraag": "Hoeveel geld komt Noor tekort als ze alles moet betalen?",
    "opties": [
     [
@@ -1100,6 +1103,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Gamer Ravi heeft veel volgers. Hij kocht een koptelefoon bij webshop Klankhuis (verzonnen) voor de halve prijs, omdat hij influencer is. In zijn video zegt hij: ik heb hem zelf gekocht, dit is mijn eerlijke mening.",
+   "gebruiktInTerugblik": true,
    "vraag": "Moet Ravi laten zien dat zijn video reclame is?",
    "opties": [
     [

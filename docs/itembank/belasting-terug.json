@@ -1069,6 +1069,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Mehmet werkte in 2026 een paar weken bij Kwekerij Rietland (verzonnen). Er is geen loonheffing ingehouden. In februari 2027 krijgt hij een aangiftebrief: een bericht dat hij aangifte moet doen.",
+   "gebruiktInTerugblik": true,
    "vraag": "Moet Mehmet aangifte doen over 2026?",
    "opties": [
     [
@@ -1102,6 +1103,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Fenna krijgt geld terug van de Belastingdienst. Ze heeft geen eigen betaalrekening. Bij 'Mijn gegevens' wil ze de rekening van haar moeder invullen.",
+   "gebruiktInTerugblik": true,
    "vraag": "Kan dat?",
    "opties": [
     [

@@ -919,6 +919,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Tim is zijn pas kwijt. Een vinder betaalt steeds kleine bedragen onder € 50. Wat klopt?",
    "opties": [
     [
@@ -953,6 +954,7 @@
    "punten": [
     "goed antwoord is het kortst"
    ],
+   "gebruiktInTerugblik": true,
    "vraag": "Sem verkoopt zijn spelcomputer. Een onbekende koper stuurt een link. Sem moet 1 cent betalen \"ter controle\". Wat klopt?",
    "opties": [
     [
@@ -985,6 +987,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Joris heeft zijn pas uitgeleend. Nu staat hij in de fraudelijst van de banken. Wat klopt?",
    "opties": [
     [
@@ -1013,9 +1016,13 @@
   {
    "id": "bankzaken/transfer/T1",
    "soort": "nieuwe situatie, langer",
-   "status": "kandidaat",
+   "status": "niet voor pilot",
    "controle": "gesteund",
    "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "zelfde geval: geld doorsturen voor een kennis"
+   },
    "situatie": "Een kennis van Yara (18) zegt dat zijn eigen rekening geblokkeerd is. Hij wil € 400 op Yara's rekening laten zetten. Yara stuurt het geld door en mag € 50 houden.",
    "vraag": "Mag Yara dit doen?",
    "opties": [
@@ -1050,6 +1057,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Het is zaterdagavond. Ivana (18) mist haar pas na een feestje. Ze denkt dat hij misschien bij een vriendin ligt.",
+   "gebruiktInTerugblik": true,
    "vraag": "Wat doet Ivana het beste?",
    "opties": [
     [

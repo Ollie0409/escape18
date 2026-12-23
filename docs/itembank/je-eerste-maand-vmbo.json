@@ -397,6 +397,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Joris verdiende deze maand € 200 bruto. Op zijn loonstrook staat: vakantiegeld opgebouwd. Hoeveel is dat minstens, en wanneer krijgt hij het?",
    "opties": [
     [
@@ -428,6 +429,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Esra krijgt 's middags een sms met de naam van haar bank. Er staat: je pas wordt vandaag geblokkeerd, log binnen 1 uur in via deze link. Welke twee dingen zijn signalen van oplichting?",
    "opties": [
     [
@@ -459,6 +461,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Milan kreeg een nepbericht. Hij tikte niet op de link. Op de echte site zag hij dat er niets aan de hand is. Wat doet hij nu met het bericht?",
    "opties": [
     [
@@ -518,9 +521,13 @@
   {
    "id": "je-eerste-maand-vmbo/vervolgcheck/F1",
    "soort": "nieuwe situatie, kort",
-   "status": "kandidaat",
+   "status": "niet voor pilot",
    "controle": "gesteund",
    "punten": [],
+   "lijktOpMeting": {
+    "vraag": "route-18 XA",
+    "waarom": "zelfde vraag: eerste premiemaand na je 18e"
+   },
    "vraag": "Ayla wordt op 20 maart 18. Vanaf wanneer moet er premie voor haar zorgverzekering betaald worden?",
    "opties": [
     [
@@ -614,6 +621,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Kevin zit in vmbo 4 en wil naar het mbo voor Bouwkunde. Waar meldt hij zich aan?",
    "opties": [
     [

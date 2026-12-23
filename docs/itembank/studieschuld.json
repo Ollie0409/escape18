@@ -395,7 +395,7 @@
    ]
   },
   {
-   "id": "studieschuld/parallel/C3-P1",
+   "id": "studieschuld/parallel/C3-P1-2",
    "soort": "variant van een checkvraag",
    "status": "niet voor pilot",
    "controle": "gesteund",
@@ -722,6 +722,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Daan studeert nog en betaalt DUO nu niets. Wat gebeurt er met de rente over zijn lening?",
    "opties": [
     [
@@ -890,11 +891,15 @@
   {
    "id": "studieschuld/vervolgcheck/F1",
    "soort": "nieuwe situatie, kort",
-   "status": "nakijken",
+   "status": "niet voor pilot",
    "controle": "gesteund",
    "punten": [
     "goed antwoord is het kortst"
    ],
+   "lijktOpMeting": {
+    "vraag": "studiefinanciering B3",
+    "waarom": "zelfde geval: collegegeldkrediet na een diploma"
+   },
    "vraag": "Noor haalt haar hbo-diploma op tijd. Ze heeft € 1.800 collegegeldkrediet. Wat gebeurt er met dat geld?",
    "opties": [
     [
@@ -962,6 +967,7 @@
    "punten": [
     "goed antwoord is het kortst"
    ],
+   "gebruiktInTerugblik": true,
    "vraag": "Sanne betaalt haar studieschuld terug. Ze verdient minder dan de drempel. Drempel: een grens voor je inkomen. Wat betaalt ze DUO per maand?",
    "opties": [
     [
@@ -1028,6 +1034,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Fatima heeft een studieschuld. Ze wil € 500 extra aflossen. Aflossen: een deel terugbetalen. Wat klopt?",
    "opties": [
     [
@@ -1093,11 +1100,15 @@
   {
    "id": "studieschuld/transfer/T2",
    "soort": "nieuwe situatie, langer",
-   "status": "nakijken",
+   "status": "niet voor pilot",
    "controle": "gesteund",
    "punten": [
     "goed antwoord is het langst"
    ],
+   "lijktOpMeting": {
+    "vraag": "studiefinanciering B3",
+    "waarom": "zelfde geval: collegegeldkrediet na een diploma"
+   },
    "situatie": "Noor studeert op het hbo. Ze leent collegegeldkrediet. Ze haalt op tijd haar diploma.",
    "vraag": "Wat gebeurt er met haar collegegeldkrediet?",
    "opties": [
@@ -1134,6 +1145,7 @@
     "goed antwoord is het kortst"
    ],
    "situatie": "Daan betaalt zijn studieschuld terug. Hij pauzeert een jaar met aflossen. Aflossen betekent: een deel terugbetalen.",
+   "gebruiktInTerugblik": true,
    "vraag": "Wat gebeurt er in dat jaar met zijn schuld?",
    "opties": [
     [

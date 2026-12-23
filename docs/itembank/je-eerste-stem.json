@@ -809,6 +809,7 @@
    "punten": [
     "goed antwoord is het langst"
    ],
+   "gebruiktInTerugblik": true,
    "vraag": "Fatima wil via haar stempas haar tante machtigen. Haar tante woont in een andere gemeente. Kan dat?",
    "opties": [
     [
@@ -880,6 +881,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Emre is 20 en geen Nederlander. Hij heeft een geldige verblijfsvergunning en staat ingeschreven. Waarvoor mag hij stemmen?",
    "opties": [
     [
@@ -981,6 +983,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Mila kleurt op het gewone stembiljet per ongeluk het verkeerde vakje rood. Wat kan ze doen?",
    "opties": [
     [
@@ -1014,6 +1017,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Het is dinsdag 16 maart, 11.00 uur. Kevin vindt zijn stempas nergens meer. Hij moet om 14.00 uur naar zijn werk.",
+   "gebruiktInTerugblik": true,
    "vraag": "Wat moet Kevin doen om morgen toch te kunnen stemmen?",
    "opties": [
     [

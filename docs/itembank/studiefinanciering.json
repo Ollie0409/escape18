@@ -868,6 +868,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Fatma werkt veel uren in een winkel. Ze verdient zelf best goed. Waar hangt haar aanvullende beurs vooral van af?",
    "opties": [
     [
@@ -900,6 +901,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Daan kreeg 8 maanden aanvullende beurs voor het hbo. Hij haalt daarna geen diploma. Welk deel wordt toch een gift?",
    "opties": [
     [
@@ -929,9 +931,13 @@
   {
    "id": "studiefinanciering/vervolgcheck/F4",
    "soort": "nieuwe situatie, kort",
-   "status": "kandidaat",
+   "status": "niet voor pilot",
    "controle": "gesteund",
    "punten": [],
+   "lijktOpMeting": {
+    "vraag": "route-18 C3",
+    "waarom": "zelfde geval: studiefinanciering stopt voor 1 februari"
+   },
    "vraag": "Ilse begon in september aan haar eerste studie op het hbo. Haar studiefinanciering stopt per 1 december. Wat geldt voor haar beurs van dit jaar?",
    "opties": [
     [
@@ -963,6 +969,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Bas schrijft zich op 15 maart uit voor zijn studie. Mag hij in april nog reizen met zijn studentenreisproduct?",
    "opties": [
     [
@@ -1068,6 +1075,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Bilal gaat bij zijn tante wonen, in de stad van zijn opleiding. Hij schrijft zich bij de gemeente in op haar adres. Hij woont en slaapt daar echt.",
+   "gebruiktInTerugblik": true,
    "vraag": "Is Bilal voor DUO meestal uitwonend?",
    "opties": [
     [

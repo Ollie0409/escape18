@@ -87,8 +87,8 @@
    "controle": "gesteund",
    "punten": [],
    "lijktOpMeting": {
-    "vraag": "C1",
-    "waarom": "gemaakt als variant van deze checkvraag"
+    "vraag": "route-18 C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
    },
    "vraag": "Emre gaat uit zijn studio. Het aanrecht heeft na zes jaar doffe plekken door gewoon koken. Mag de verhuurder een nieuw aanrecht van zijn borg betalen?",
    "opties": [
@@ -375,8 +375,8 @@
    "controle": "gesteund",
    "punten": [],
    "lijktOpMeting": {
-    "vraag": "B1",
-    "waarom": "gemaakt als variant van deze checkvraag"
+    "vraag": "route-18 C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
    },
    "vraag": "Kofi gaat uit zijn kamer. Het matras van de verhuurder is na vier jaar wat ingezakt door gewoon slapen. Mag de verhuurder een nieuw matras van zijn borg betalen?",
    "opties": [
@@ -732,6 +732,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "De verhuurder van Ravi haalt kosten van zijn borg af. Wat moet de verhuurder doen?",
    "opties": [
     [
@@ -835,6 +836,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Sem is 20 en woont zelfstandig. Zijn huur is hoog. Hij voldoet aan de andere voorwaarden. Kan hij in 2027 huurtoeslag krijgen?",
    "opties": [
     [
@@ -1041,6 +1043,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Fatima woont sinds februari zelfstandig. Het is nu oktober. Ze heeft nog geen huurtoeslag aangevraagd. Kan dat nog over dit jaar?",
    "opties": [
     [
@@ -1107,6 +1110,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Noor (21) gaat uit haar kamer. Op het tapijt zit een wijnvlek die zij maakte. De deurklink zit los door jaren gewoon gebruik.",
+   "gebruiktInTerugblik": true,
    "vraag": "Welke kosten mag de verhuurder van Noors borg afhalen?",
    "opties": [
     [
@@ -1140,6 +1144,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Sanne (19) huurt een zelfstandige studio met 110 punten. Bij die punten mag de kale huur hoogstens € 640 zijn. Ze betaalt € 720.",
+   "gebruiktInTerugblik": true,
    "vraag": "Wat is Sannes eerste stap?",
    "opties": [
     [

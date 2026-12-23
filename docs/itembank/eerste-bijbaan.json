@@ -679,6 +679,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Jesse krijgt een contract voor 3 maanden. Er staat 1 maand proeftijd in. Proeftijd is een periode waarin je allebei direct mag stoppen. Mag dat?",
    "opties": [
     [
@@ -807,6 +808,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Mees is 16. Dinsdag zit hij van 08:30 tot 13:30 op school, met pauzes. Hoeveel uur mag hij die dag nog werken?",
    "opties": [
     [
@@ -840,6 +842,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Kim heeft in 2027 misschien te veel belasting betaald. Ze krijgt geen bericht dat ze aangifte moet doen. Tot en met welk jaar kan ze over 2027 aangifte doen?",
    "opties": [
     [
@@ -904,6 +907,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Esra krijgt te weinig loon. Ze praat met haar baas, maar die doet niets. Haar zus zegt: meld het bij de Belastingdienst, die gaat over geld. Wat klopt?",
    "opties": [
     [
@@ -1004,6 +1008,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Bo staat donderdag op het rooster van 10:00 tot 15:00. Dinsdag appt haar baas: donderdag gaat niet door. Bo denkt: ik heb niet gewerkt, dus geen loon. Klopt dat?",
    "opties": [
     [

@@ -839,6 +839,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Ilse leent € 600. Ze betaalt 12 keer € 54 terug. Hoeveel kost de lening haar in totaal?",
    "opties": [
     [
@@ -871,6 +872,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Fatima lost haar lening af in mei 2029. Ze betaalde alles op tijd. Tot wanneer staat de lening meestal nog bij BKR?",
    "opties": [
     [
@@ -939,6 +941,7 @@
    "punten": [
     "goed antwoord is het kortst"
    ],
+   "gebruiktInTerugblik": true,
    "vraag": "Yusuf vraagt € 2.000 te lenen. Hij mag maar € 900 lenen. Waarom kan dat?",
    "opties": [
     [
@@ -972,6 +975,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Noor (19) heeft een lening. Deze maand kan ze haar termijn niet betalen. Een termijn is het bedrag dat je elke maand terugbetaalt. Op haar telefoon ziet ze reclame voor een snelle lening.",
+   "gebruiktInTerugblik": true,
    "vraag": "Wat doet Noor het eerst?",
    "opties": [
     [

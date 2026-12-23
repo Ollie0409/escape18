@@ -777,6 +777,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Welk inkomen gebruikt Dienst Toeslagen na het jaar voor de definitieve berekening?",
    "opties": [
     [
@@ -809,6 +810,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Tamara moet € 480 terugbetalen. Ze heeft dat geld niet in één keer. Wat is een goede stap?",
    "opties": [
     [
@@ -942,6 +944,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Wesley krijgt meer uren. Zijn baas zegt: \"Je nieuwe loon geef ik wel door.\" Is zijn toeslag nu goed geregeld?",
    "opties": [
     [
@@ -1007,6 +1010,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Hamza verdiende minder dan hij schatte. Hij had recht op meer dan zijn voorschot. Wat gebeurt er?",
    "opties": [
     [
@@ -1072,6 +1076,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Selin (19) zit op het mbo en krijgt zorgtoeslag. Vanaf september loopt ze stage. Ze krijgt een stagevergoeding. Toen ze haar inkomen schatte, wist ze dat nog niet.",
+   "gebruiktInTerugblik": true,
    "vraag": "Wat doet Selin het best?",
    "opties": [
     [
@@ -1100,7 +1105,7 @@
    ]
   },
   {
-   "id": "toeslag-terugbetalen/transfer/T1",
+   "id": "toeslag-terugbetalen/transfer/T1-2",
    "soort": "nieuwe situatie, langer",
    "status": "niet voor pilot",
    "controle": "gesteund",

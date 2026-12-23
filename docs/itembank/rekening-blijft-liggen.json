@@ -661,6 +661,7 @@
    "punten": [
     "goed antwoord is het kortst"
    ],
+   "gebruiktInTerugblik": true,
    "vraag": "Lotte krijgt eerst een mail met als onderwerp herinnering. Later krijgt ze een brief: betaal binnen 14 dagen, anders € 40 extra. Na welk bericht mogen er incassokosten bij?",
    "opties": [
     [
@@ -798,6 +799,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Fatima lost haar toestelkrediet helemaal af. Hoe lang staan haar gegevens daarna nog bij BKR?",
    "opties": [
     [
@@ -934,6 +936,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Fatma wil een lening voor een laptop. Bij BKR staat een oude achterstand van haar. Wie beslist of ze de lening krijgt?",
    "opties": [
     [
@@ -1078,6 +1081,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Daan krijgt een 14-dagenbrief van een betaaldienst. Op de brief staat vrijdag 9 april 2027. De post bezorgt hem op maandag 12 april.",
+   "gebruiktInTerugblik": true,
    "vraag": "Tot en met wanneer kan Daan betalen zonder incassokosten?",
    "opties": [
     [

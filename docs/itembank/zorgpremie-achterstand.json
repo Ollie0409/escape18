@@ -640,9 +640,13 @@
   {
    "id": "zorgpremie-achterstand/herhaalquiz/H1",
    "soort": "ophaalvraag",
-   "status": "kandidaat",
+   "status": "niet voor pilot",
    "controle": "gesteund",
    "punten": [],
+   "lijktOpMeting": {
+    "vraag": "route-18 XA",
+    "waarom": "zelfde vraag: eerste premiemaand na je 18e"
+   },
    "vraag": "Bo wordt 18 op 1 augustus. Vanaf wanneer betaalt Bo zelf premie?",
    "opties": [
     [
@@ -738,6 +742,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Iris is aangemeld bij het CAK. Ze had € 800 schuld bij haar verzekeraar. Wat klopt?",
    "opties": [
     [
@@ -805,6 +810,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Kim heeft een achterstand en durft niet te bellen. Waar kan ze gratis en anoniem hulp krijgen?",
    "opties": [
     [
@@ -834,9 +840,13 @@
   {
    "id": "zorgpremie-achterstand/vervolgcheck/F1",
    "soort": "nieuwe situatie, kort",
-   "status": "kandidaat",
+   "status": "niet voor pilot",
    "controle": "gesteund",
    "punten": [],
+   "lijktOpMeting": {
+    "vraag": "route-18 XA",
+    "waarom": "zelfde vraag: eerste premiemaand na je 18e"
+   },
    "vraag": "Mehmet wordt 18 op 28 februari. In welke maand betaalt hij voor het eerst zelf premie?",
    "opties": [
     [
@@ -964,6 +974,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Stijn heeft 3 maanden achterstand. Een vriend zegt: 'Stap over naar een andere verzekeraar, dan begin je opnieuw.' Wat klopt?",
    "opties": [
     [
@@ -1029,6 +1040,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Daan (19) heeft 2 maanden premie niet betaald. Hij heeft een basisverzekering en een aanvullende verzekering voor fysiotherapie. Volgende week moet hij naar het ziekenhuis.",
+   "gebruiktInTerugblik": true,
    "vraag": "Wat klopt voor Daan?",
    "opties": [
     [
@@ -1058,9 +1070,13 @@
   {
    "id": "zorgpremie-achterstand/transfer/T3",
    "soort": "nieuwe situatie, langer",
-   "status": "kandidaat",
+   "status": "niet voor pilot",
    "controle": "gesteund",
    "punten": [],
+   "lijktOpMeting": {
+    "vraag": "route-18 XA",
+    "waarom": "zelfde vraag: eerste premiemaand na je 18e"
+   },
    "situatie": "Yusuf wordt 18 op 1 juli. Hij denkt: mijn verjaardag valt op de 1e, dus ik betaal meteen die dag premie.",
    "vraag": "Vanaf welke dag betaalt Yusuf zelf premie?",
    "opties": [

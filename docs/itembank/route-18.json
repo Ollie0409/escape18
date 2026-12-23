@@ -941,6 +941,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Kevin krijgt aan het eind van jaar 1 een negatief bsa (bindend studieadvies). Wat betekent dat meestal?",
    "opties": [
     [
@@ -973,6 +974,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Thijs stopt in november met zijn studie. Wat moet hij zelf stopzetten?",
    "opties": [
     [
@@ -1114,6 +1116,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Priya haalt dit jaar haar mbo 4-diploma. Later wil ze aan de universiteit studeren. Ze denkt dat die deur voor haar dicht zit.",
+   "gebruiktInTerugblik": true,
    "vraag": "Welke route kan Priya soms op de universiteit brengen?",
    "opties": [
     [

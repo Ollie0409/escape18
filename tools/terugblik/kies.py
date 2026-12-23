@@ -18,6 +18,18 @@ import lesdata
 ROOT = lesdata.ROOT
 SOORT = {'parallel': 'variant van een checkvraag', 'herhaalquiz': 'ophaalvraag', 'vervolgcheck': 'nieuwe situatie, kort', 'transfer': 'nieuwe situatie, langer'}
 STOP = set('de het een en of in op van voor met je jij jouw zijn haar hij zij ze is dat die dit deze niet wel wat welke wie waar wanneer hoe hoeveel aan bij om te er dan als maar ook nog naar uit door tot per moet mag kan wil heeft hebt krijgt krijg wordt word gaat ga doet doe klopt geen meer tegen over na al zo want omdat jaar maand euro'.split())
+PILOT = ('route-18', 'verzekerd')  # lessen met een vervolgmeting: hun checkvragen gelden voor elke les
+HAND = {  # met de hand gelezen op 23 december 2026: te dicht bij een gemeten vraag, al vond de automatische controle dat niet
+    'bankzaken/transfer/T1': ('B4', 'zelfde geval: geld doorsturen voor een kennis'),
+    'studiefinanciering/vervolgcheck/F4': ('route-18 C3', 'zelfde geval: studiefinanciering stopt voor 1 februari'),
+    'studieschuld/vervolgcheck/F1': ('studiefinanciering B3', 'zelfde geval: collegegeldkrediet na een diploma'),
+    'studieschuld/transfer/T2': ('studiefinanciering B3', 'zelfde geval: collegegeldkrediet na een diploma'),
+    'eerste-maand/herhaalquiz/H1': ('route-18 XA', 'zelfde vraag: eerste premiemaand na je 18e'),
+    'je-eerste-maand-vmbo/vervolgcheck/F1': ('route-18 XA', 'zelfde vraag: eerste premiemaand na je 18e'),
+    'zorgpremie-achterstand/herhaalquiz/H1': ('route-18 XA', 'zelfde vraag: eerste premiemaand na je 18e'),
+    'zorgpremie-achterstand/vervolgcheck/F1': ('route-18 XA', 'zelfde vraag: eerste premiemaand na je 18e'),
+    'zorgpremie-achterstand/transfer/T3': ('route-18 XA', 'zelfde vraag: eerste premiemaand na je 18e'),
+}
 STREEP = re.compile('[\u2013\u2014]')
 
 
@@ -82,10 +94,16 @@ def lees(api, slug):
     return d, delen
 
 
+def gemeten(slug):
+    """de checkvragen van deze les, plus die van de pilotlessen (met de naam van de les ervoor)"""
+    return lesdata.les(slug)['checks'] + [dict(c, id=f'{p} {c["id"]}') for p in PILOT if p != slug for c in lesdata.les(p)['checks']]
+
+
 def verwerk(api, slug):
     les, tel = lesdata.les(slug), collections.Counter()
+    gebruikt = {v['basis'] for v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vragen', slug + '.json'), encoding='utf-8'))['vragen']}
     d, delen = lees(api, slug)
-    items, gezien = [], set()
+    items, gezien, ids = [], set(), collections.Counter()
     for soort, bron, ruw in delen:
         tel['totaal'] += 1
         it, stat = beste(ruw)
@@ -103,16 +121,19 @@ def verwerk(api, slug):
         if not srcs or None in srcs: punten.append('bron niet in de les gevonden' if None in srcs else 'geen bron bij het item')
         if STREEP.search(json.dumps([it['prompt'], opts, it.get('explain', '')], ensure_ascii=False)): punten.append('gedachtestreepje')
         if 'taal' in stat: punten.append('taal: ' + str((it.get('_controle') or {}).get('taal') or 'zie bron')[:200])
-        meting = lijkt_op(it, les['checks'])
+        meting = HAND.get(f'{slug}/{soort}/{it["id"]}') or lijkt_op(it, gemeten(slug))
         if soort == 'parallel' and not meting: meting = (bron, 'gemaakt als variant van deze checkvraag')
         kern = ' '.join(norm((it.get('situatie') or '') + it['prompt']))
         if kern in gezien: tel['weg: dubbel'] += 1; continue
         gezien.add(kern)
+        ids[f'{soort}/{it["id"]}'] += 1
+        nr = ids[f'{soort}/{it["id"]}']  # de twee API-runs gaven soms hetzelfde id
         status = 'niet voor pilot' if meting else 'nakijken' if punten else 'kandidaat'
         tel[status] += 1
-        items.append({'id': f'{slug}/{soort}/{it["id"]}', 'soort': SOORT[soort], 'status': status, 'controle': stat, 'punten': punten,
+        items.append({'id': f'{slug}/{soort}/{it["id"]}' + (f'-{nr}' if nr > 1 else ''), 'soort': SOORT[soort], 'status': status, 'controle': stat, 'punten': punten,
                       **({'lijktOpMeting': {'vraag': meting[0], 'waarom': meting[1]}} if meting else {}),
                       **({'situatie': it['situatie']} if it.get('situatie') else {}),
+                      **({'gebruiktInTerugblik': True} if nr == 1 and f'{soort}/{it["id"]}' in gebruikt else {}),
                       'vraag': it['prompt'], 'opties': opts, 'goed': c, 'uitleg': it.get('explain', ''),
                       'bronnen': [k for k in srcs if k]})
     return les, d, items, tel

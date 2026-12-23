@@ -487,9 +487,13 @@
   {
    "id": "eerste-maand/herhaalquiz/H1",
    "soort": "ophaalvraag",
-   "status": "kandidaat",
+   "status": "niet voor pilot",
    "controle": "gesteund",
    "punten": [],
+   "lijktOpMeting": {
+    "vraag": "route-18 XA",
+    "waarom": "zelfde vraag: eerste premiemaand na je 18e"
+   },
    "vraag": "Fleur wordt op 2 november 18. Vanaf wanneer moet er premie voor haar zorgverzekering betaald worden?",
    "opties": [
     [
@@ -553,6 +557,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Omar verdiende deze maand € 200 bruto. Hoeveel vakantiegeld bouwt hij minstens op?",
    "opties": [
     [
@@ -615,6 +620,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Je klikte niet op een nepbericht. Op de echte site zie je dat er niets mis is. Wat doe je met het bericht?",
    "opties": [
     [
@@ -643,9 +649,13 @@
   {
    "id": "eerste-maand/herhaalquiz/H6",
    "soort": "ophaalvraag",
-   "status": "kandidaat",
+   "status": "niet voor pilot",
    "controle": "gesteund",
    "punten": [],
+   "lijktOpMeting": {
+    "vraag": "route-18 B2",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
    "vraag": "Welke rij met uiterste aanmelddatums klopt?",
    "opties": [
     [
@@ -678,6 +688,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "In een brief van je zorgverzekeraar staat: 'Je betaalt de premie zelf vanaf 1 juli. Geef uiterlijk 20 juni door hoe je wilt betalen.' Wat is de uiterste datum?",
    "opties": [
     [
@@ -709,6 +720,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Esra is 18 en heeft een polis op haar eigen naam. Ze betaalt elke maand premie. Krijgt ze nu vanzelf zorgtoeslag?",
    "opties": [
     [
@@ -905,6 +917,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Het is woensdag 20 januari 2027. Daan wil in september een hbo-opleiding doen. Die opleiding heeft een numerus fixus: er is plek voor een vast aantal studenten.",
+   "gebruiktInTerugblik": true,
    "vraag": "Kan Daan zich nog aanmelden?",
    "opties": [
     [

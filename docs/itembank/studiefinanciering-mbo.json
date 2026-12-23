@@ -689,6 +689,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Yara doet bbl bij een bakkerij. In april wordt ze 18. Krijgt ze studiefinanciering?",
    "opties": [
     [
@@ -964,6 +965,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Yasmina doet mbo niveau 4. Vanaf haar eerste maand studiefinanciering kreeg ze aanvullende beurs. Na 30 maanden stopt ze, zonder diploma.",
+   "gebruiktInTerugblik": true,
    "vraag": "Hoeveel maanden aanvullende beurs moet Yasmina terugbetalen?",
    "opties": [
     [

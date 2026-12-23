@@ -724,6 +724,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Je gaat weg uit je kamer. De verhuurder haalt € 80 van je borg af voor schade. Wanneer krijg je de rest uiterlijk terug?",
    "opties": [
     [
@@ -757,6 +758,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Ezra verhuist op 20 mei van Rivierdam naar Heuvelstad. Bij wie en uiterlijk wanneer geeft hij dat door?",
    "opties": [
     [
@@ -785,7 +787,7 @@
    ]
   },
   {
-   "id": "op-kamers/herhaalquiz/H1",
+   "id": "op-kamers/herhaalquiz/H1-2",
    "soort": "ophaalvraag",
    "status": "niet voor pilot",
    "controle": "gesteund, taalpunt",
@@ -823,7 +825,7 @@
    ]
   },
   {
-   "id": "op-kamers/herhaalquiz/H2",
+   "id": "op-kamers/herhaalquiz/H2-2",
    "soort": "ophaalvraag",
    "status": "nakijken",
    "controle": "gesteund, taalpunt",
@@ -900,6 +902,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Bilal gaat uit zijn kamer. Er is geen schade en alles is betaald. Er gaat niets van zijn borg af. Wanneer moet hij zijn borg uiterlijk terug hebben?",
    "opties": [
     [
@@ -967,6 +970,7 @@
    "punten": [
     "goed antwoord is het langst"
    ],
+   "gebruiktInTerugblik": true,
    "vraag": "Ruben woont echt op kamers. Bij de gemeente staat hij nog op het adres van zijn ouders. Welke basisbeurs krijgt hij van DUO?",
    "opties": [
     [

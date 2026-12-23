@@ -897,6 +897,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Tom is 20. Hij gaat op zaterdagnacht naar de huisartsenpost met hevige oorpijn. Gaat dat van zijn eigen risico af?",
    "opties": [
     [
@@ -999,6 +1000,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Imane is in maart 18 geworden. Ze dacht dat haar zorgverzekering vanzelf goed zat. In juni blijkt dat ze niet verzekerd is.",
+   "gebruiktInTerugblik": true,
    "vraag": "Wat gebeurt er nu met Imane?",
    "opties": [
     [

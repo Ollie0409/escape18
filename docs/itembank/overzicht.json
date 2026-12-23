@@ -2,9 +2,9 @@
  "eerste-maand": {
   "actie": 1,
   "doeHetNu": 1,
-  "kandidaat": 11,
+  "kandidaat": 9,
   "nakijken": 2,
-  "niet voor pilot": 14,
+  "niet voor pilot": 16,
   "totaal": 27,
   "zekerMaar": 6
  },
@@ -40,8 +40,8 @@
  },
  "studiefinanciering": {
   "doeHetNu": 1,
-  "kandidaat": 8,
-  "niet voor pilot": 21,
+  "kandidaat": 7,
+  "niet voor pilot": 22,
   "totaal": 34,
   "weg: twijfel": 5,
   "zekerMaar": 12
@@ -111,8 +111,8 @@
  "zorgpremie-achterstand": {
   "actie weg: twijfel": 1,
   "doeHetNu": 1,
-  "kandidaat": 13,
-  "niet voor pilot": 17,
+  "kandidaat": 10,
+  "niet voor pilot": 20,
   "totaal": 34,
   "weg: controlevraag, geen lesstof": 3,
   "weg: twijfel": 1,
@@ -154,8 +154,8 @@
   "actie": 1,
   "doeHetNu": 1,
   "kandidaat": 2,
-  "nakijken": 8,
-  "niet voor pilot": 21,
+  "nakijken": 6,
+  "niet voor pilot": 23,
   "totaal": 35,
   "weg: niet gesteund": 2,
   "weg: twijfel": 2,
@@ -185,9 +185,9 @@
  "bankzaken": {
   "actie": 1,
   "doeHetNu weg: twijfel": 1,
-  "kandidaat": 5,
+  "kandidaat": 4,
   "nakijken": 4,
-  "niet voor pilot": 20,
+  "niet voor pilot": 21,
   "totaal": 35,
   "weg: controlevraag, geen lesstof": 4,
   "weg: twijfel": 2,
@@ -208,8 +208,8 @@
  "je-eerste-maand-vmbo": {
   "actie": 1,
   "doeHetNu": 1,
-  "kandidaat": 8,
-  "niet voor pilot": 13,
+  "kandidaat": 7,
+  "niet voor pilot": 14,
   "totaal": 22,
   "weg: twijfel": 1,
   "zekerMaar": 4

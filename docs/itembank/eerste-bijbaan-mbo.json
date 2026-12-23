@@ -721,6 +721,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Fatima krijgt te weinig loon. Ze heeft het haar werkgever al gezegd. Er verandert niets. Wat nu?",
    "opties": [
     [
@@ -882,6 +883,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Noah is 17 en doet bbl. Op donderdag zit hij 6 uur op school. Daarna vraagt zijn baas of hij komt werken. Hoeveel uur mag Noah dan nog werken?",
    "opties": [
     [
@@ -945,6 +947,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Daan heeft een nulurencontract bij een fietsenwinkel. Hij wordt opgeroepen en werkt van 20:00 tot 21:00. Voor hoeveel uur krijgt hij loon?",
    "opties": [
     [

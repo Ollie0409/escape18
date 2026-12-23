@@ -806,6 +806,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Bilal betaalt elke maand € 20 voor de sportschool. Hij gaat er bijna nooit heen. Is het een vaste last?",
    "opties": [
     [
@@ -837,6 +838,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Chantal heeft € 300 in haar buffer. Ze wil deze zomer een weekend weg van € 120. Daar heeft ze niet apart voor gespaard. Mag ze de buffer gebruiken?",
    "opties": [
     [
@@ -869,6 +871,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Dewi krijgt één keer per maand loon. Hoe vaak checkt ze volgens het Nibud het best haar saldo?",
    "opties": [
     [
@@ -963,6 +966,7 @@
    "status": "kandidaat",
    "controle": "gesteund",
    "punten": [],
+   "gebruiktInTerugblik": true,
    "vraag": "Luuk krijgt € 350 netto per maand. 10 procent sparen lukt hem niet. Wat klopt?",
    "opties": [
     [
@@ -1028,6 +1032,7 @@
    "controle": "gesteund",
    "punten": [],
    "situatie": "Mehmet wil sparen. Hij zet elke maand opzij wat er aan het eind over is. Maar aan het eind van de maand is zijn geld steeds op.",
+   "gebruiktInTerugblik": true,
    "vraag": "Wat helpt Mehmet het meest om wel te sparen?",
    "opties": [
     [
