@@ -1,6 +1,6 @@
-# Datenschutzerklärung für die Lektion "Auf eigenen Beinen" (Entwurf)
+# Datenschutzerklärung für die Lektionen "Auf eigenen Beinen" und "Dein erstes Gehalt" (Entwurf)
 
-Entwurf vom 19. Dezember 2026. Nicht freigegeben und nicht veröffentlicht. Alles in eckigen Klammern ist ein Platzhalter (Expansionsplan v2, Entscheidungen 3 und 6). Keine Rechtsberatung; vor der Veröffentlichung von einer Fachperson prüfen lassen.
+Entwurf vom 23. Dezember 2026. Nicht freigegeben und nicht veröffentlicht. Alles in eckigen Klammern ist ein Platzhalter (Expansionsplan v2, Entscheidungen 3 und 6). Keine Rechtsberatung; vor der Veröffentlichung von einer Fachperson prüfen lassen.
 
 ## Wer ist verantwortlich?
 
@@ -16,9 +16,12 @@ Die Lektion nutzt den Speicher des Browsers auf dem Gerät (localStorage und ses
 
 | Was | Wo | Wie lange |
 |---|---|---|
-| Wo eine Gruppe in der Lektion ist (Raum, Frage), damit sie nach einer Störung weiterspielen kann | sessionStorage und localStorage | Bis der Tab geschlossen wird oder eine neue Lektion auf dem Gerät beginnt |
-| Lehrkraft-Ansicht: Klassencode, Uhr, ob die Lektion gestartet ist | localStorage | 3 Stunden nach der letzten Änderung; "Neuer Klassencode" löscht es |
-| Lesehilfe: gewählte Schriftgröße | localStorage | Bis die Websitedaten im Browser gelöscht werden |
+| Wo ein Team in der Lektion ist (Fall, Rätsel), damit es nach einer Störung weiterspielen kann | sessionStorage und localStorage | Bis zum Endcheck, bis der Tab geschlossen wird oder bis eine neue Lektion beginnt |
+| Schlussbildschirm: Häkchen, eigene Frist und Plankarte (auch der kurze Text, den jemand dort eintippt) | sessionStorage | Nur in diesem Tab, höchstens eine Stunde |
+| Endgegner: laufendes Spiel und Punkterekord (eine Zahl) | sessionStorage und localStorage | Das Spiel: bis der Tab geschlossen wird. Der Rekord: bis die Websitedaten gelöscht werden |
+| Ton an oder aus | localStorage | Bis die Websitedaten im Browser gelöscht werden |
+| Lesehilfe: gewählte Schriftgröße | sessionStorage | Bis der Tab geschlossen wird |
+| Bildschirm der Lehrkraft: Klassencode, Uhr, ob die Lektion gestartet ist | localStorage | 3 Stunden nach der letzten Änderung; „Neuer Klassencode“ löscht es |
 
 Es gibt keine Cookies. Die Lektion lädt keine Schriften, Skripte oder Bilder von anderen Websites. Diese Speicherung ist unbedingt erforderlich, damit die Lektion so funktioniert, wie Sie es mit dem Öffnen der Seite wünschen (§ 25 Abs. 2 Nr. 2 TDDDG; noch zu bestätigen). Löschen können Sie die Daten in den Einstellungen des Browsers (Websitedaten löschen).
 
