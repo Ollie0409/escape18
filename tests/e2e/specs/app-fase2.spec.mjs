@@ -342,7 +342,6 @@ test.describe('toegankelijk en rustig', () => {
 });
 
 test.describe('losse testversie in één bestand', () => {
-  test.use({ allowConsoleErrors: true });
   let bestand;
   test.beforeAll(() => {
     bestand = path.join(UIT, 'los-' + process.pid, 'rond-je-18e.html');
@@ -362,22 +361,37 @@ test.describe('losse testversie in één bestand', () => {
     await f.locator('.nood-link').click(); await expect(f.locator('a[href="tel:113"]').first()).toBeVisible();
     await f.locator('.tabs a', { hasText: 'Mijn lijst' }).click(); await f.locator('.telkop a').click(); await expect(f.locator('#geld')).toBeInViewport();
   }
-  test('@cross opent met een dubbelklik (file://), onthoudt je lijst en doet geen verzoeken', async ({ page }) => {
-    const verzoeken = []; page.on('request', r => { if (!/^(file|data|blob|about):/.test(r.url())) verzoeken.push(r.url()); });
+  // Eigen context: de gedeelde fixture houdt elk adres buiten de testserver tegen, ook file://. Hier controleren we dat zelf.
+  async function eigen(browser) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', acceptDownloads: true });
+    const page = await ctx.newPage(), fout = [];
+    await page.clock.setFixedTime(NU);
+    page.on('request', r => { if (!/^(file|data|blob|about):/.test(r.url())) fout.push('verzoek ' + r.url()); });
+    page.on('pageerror', e => fout.push('fout ' + e.message));
+    page.on('console', m => { if (m.type() === 'error') fout.push('console ' + m.text()); });
+    return { ctx, page, fout };
+  }
+  test('@cross opent met een dubbelklik (file://), onthoudt je lijst en doet geen verzoeken', async ({ browser }) => {
+    const { ctx, page, fout } = await eigen(browser);
     await page.goto(pathToFileURL(bestand).href);
     await rondje(page, page);
-    await page.goBack(); await expect(page.locator('h1')).not.toHaveText('Ik');
+    await page.goBack(); await expect(page.locator('h1').first()).not.toHaveText('Ik');
     await page.goto(pathToFileURL(bestand).href);
     await expect(page.locator('.voortgang .groot')).toContainText('1 van');
-    expect(verzoeken).toEqual([]);
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#ag-alles')]);
+    expect(fs.readFileSync(await dl.path(), 'utf8')).toMatch(/^BEGIN:VCALENDAR/);
+    expect(fout).toEqual([]);
+    await ctx.close();
   });
-  test('ook in een afgeschermd frame zonder opslag: hij onthoudt het tot je hem sluit', async ({ page }) => {
-    await page.goto(APP() + 'route/over/');
+  test('@cross ook in een afgeschermd frame zonder opslag: hij onthoudt het tot je hem sluit', async ({ browser }) => {
+    const { ctx, page, fout } = await eigen(browser);
     await page.setContent('<iframe id="f" sandbox="allow-scripts allow-popups" style="width:380px;height:800px"></iframe>');
     await page.evaluate(h => { document.getElementById('f').srcdoc = h; }, fs.readFileSync(bestand, 'utf8'));
     const f = page.frameLocator('#f');
     await rondje(page, f);
     await f.locator('.tabs a', { hasText: 'Mijn lijst' }).click();
     await expect(f.locator('#mijn')).toContainText('Alleen nu');
+    expect(fout).toEqual([]);
+    await ctx.close();
   });
 });
