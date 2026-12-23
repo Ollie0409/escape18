@@ -139,5 +139,56 @@
   // the end line above the own step: what the pair saved, then the pupil
   const cyEindHtml = () => { if (!GE) return ''; const w = cyWat(cyGered()); return `<p class="cy-eind" id="cyeind">${esc(w ? v13Fill(GE.eind, { wat: w }) : GE.eindNul)}</p>`; };
   const cyWaarom = (St, id, v, card) => card.why;
-  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
+  // ----- K3: the class round (cycli.klasronde). Board and laptops have no connection: everybody taps on NU together, then every screen works out by itself which message
+  // is there (krStand is the same function as on the board). The clock is performance.now(), so a change of the computer's clock does not matter; after a reload it goes
+  // on from the time of day. It stands between the boss and the end screen (view 'win', run().kr); a pair still in the boss goes there by itself (after.bossEndSec).
+  // Nothing is sent; the answers stay in this tab. -----
+  const KR = (CY && XC.klasronde) || null, KRV = KR ? KR.leesSec + KR.uitSec : 15, KRN = KR ? KR.vragen.length : 0, KP = Object.assign({ klasronde: 2010, eindscherm: 2115, nabespreken: 2160, strook: 2310, laatzien: 2610, einde: 2700, baasVoor: 3 }, XC.plan || {});
+  const krStand = sec => sec < 0 ? { k: -1, fase: 'wacht' } : sec >= KRV * KRN ? { k: KRN, fase: 'klaar' } : { k: Math.floor(sec / KRV), fase: sec % KRV < KR.leesSec ? 'lees' : 'uit', over: Math.max(0, KR.leesSec - sec % KRV) };
+  const cyPlanAt = k => cyBossEnd() + (KP[k] - KP.klasronde + KP.baasVoor) * 1000; // the moment of the board's plan on this laptop's clock
+  let krPerf = null, krWas = ''; const krS = () => { const r = run(); return r.kr || (r.kr = { t0: 0, van: 0, keus: [] }); };
+  const krSec = () => { const x = krS(); if (!x.t0) return null; if (krPerf == null) krPerf = performance.now() - (now() - x.t0); return (performance.now() - krPerf) / 1000; };
+  const cyRondeOn = r => !!KR && !!r && !r.krKlaar && !r.solo, cyRondeStand = () => { if (!S.run || S.view !== 'win' || !cyRondeOn(S.run)) return null; const s = krSec(); return s == null ? { k: -1, fase: 'start' } : krStand(s); };
+  const KRT = { ding: 'Doen', niet: 'Niet doen', goed: 'Goed! Klap op tafel.', fout: 'Deze keer niet.', laat: 'Te laat. Volgende!', wachtH: 'Straks: de klasronde.', wacht: 'Kijk naar het bord. Tik pas als daar NU staat.', bord: 'Kijk naar het bord.', terug: 'Te vroeg getikt? Terug naar NU', voorbij: 'Is de klasronde voorbij? Ga door', loopt: 'De klasronde loopt al.', kai: 'Kai', daar: 'Daar komt bericht', bezig: 'Kies samen.' };
+  function krTel(n) { const x = krS(); let goed = 0, fout = 0; for (let i = x.van; i < Math.min(n, KRN); i++) { if (x.keus[i] === KR.vragen[i].a) goed++; else fout++; } return { goed, fout, van: KRN - x.van, saldo: KR.saldo - KR.foutKost * fout }; }
+  function cyRondeView(r) {
+    const sec = krSec(), st = sec == null ? null : krStand(sec), x = krS(), T1 = krTel(!st ? 0 : st.fase === 'lees' ? st.k : st.fase === 'uit' ? st.k + 1 : KRN), kop = `<header class="cy-top cy-krkop"><h1 id="v13endh" tabindex="-1">Klasronde</h1><p class="cy-gered" id="krsaldo"><small>${KRT.kai}</small><b>${cyEuro(T1.saldo)}</b></p></header>`;
+    const nrs = (van, lab) => `<div class="kr-nrs" role="group" aria-label="${esc(KR.start.laat)}">${KR.vragen.map((q, i) => i < van ? '' : `<button type="button" class="kr-nr" data-n="${i}">${i + 1}</button>`).join('')}</div>`;
+    let body = '';
+    if (!st) { const los = now() < cyBossEnd() - 1000, laat = now() > cyPlanAt('klasronde') + 25000, g = cyWat(cyGered());
+      body = `<section class="card kr kr-start"><h2 id="krq" tabindex="-1">${esc(laat ? KRT.loopt : KR.start.kop)}</h2><p>${esc(los ? KRT.wacht : laat ? KR.start.laat : KR.start.zin)}</p><button type="button" class="kr-nu" id="nu">${esc(KR.start.knop)}</button>${laat ? nrs(0) : `<p class="note">${esc(KR.start.laat)}</p>${nrs(1)}`}${los && g ? `<p class="note">Gered: ${esc(g)}.</p>` : ''}
+        <button type="button" class="btn ghost small" data-kr="door" id="krdoor"${now() > cyPlanAt('klasronde') + 60000 ? '' : ' hidden'}>${esc(KRT.voorbij)}</button></section>`; }
+    else if (st.fase === 'wacht') body = `<section class="card kr mid"><h2 id="krq" tabindex="-1">${esc(KRT.daar)} 1</h2></section>`;
+    else if (st.fase === 'klaar') body = `<section class="card kr mid${T1.goed * 2 > T1.van ? ' win' : ''}"><h2 id="krq" tabindex="-1">${esc(KR.laptopSlot.replace('€ {saldo}', cyEuro(T1.saldo)).replace('{goed}', T1.goed).replace('van de ' + KRN, 'van de ' + T1.van))}</h2><p class="kr-bord">${esc(KRT.bord)}</p></section>`;
+    else { const q = KR.vragen[st.k], k = x.keus[st.k], ok = k === q.a, pt = `<ol class="kr-pt" aria-hidden="true">${KR.vragen.map((y, i) => `<li class="${i === st.k && st.fase === 'lees' ? 'nu' : i < x.van ? '' : i <= st.k ? x.keus[i] === y.a ? 'ok' : 'no' : ''}">${i + 1}</li>`).join('')}</ol>`;
+      body = st.fase === 'lees' ? `<section class="card kr kr-msg">${pt}<div class="kr-tik" aria-hidden="true"><i id="krtik"></i></div><div class="kr-post kr-${esc(q.app || 'chat')}"><p class="kr-van">${esc(q.van)}</p><h2 id="krq" tabindex="-1">${esc(q.tekst)}</h2></div><div class="kr-2" role="group" aria-label="${esc(KRT.bezig)}"><button type="button" class="kr-k" data-a="1" aria-pressed="${k === 1}">${KRT.ding}</button><button type="button" class="kr-k" data-a="2" aria-pressed="${k === 2}">${KRT.niet}</button></div></section>`
+        : `<section class="card kr kr-uit ${ok ? 'win' : 'mis'}">${pt}<h2 id="krq" tabindex="-1">${esc(ok ? KRT.goed : k ? KRT.fout : KRT.laat)}</h2><p class="kr-ant"><b>${q.a === 1 ? KRT.ding : KRT.niet}.</b> ${esc(q.zin)}</p></section>`; }
+    return kop + body + (st && st.fase !== 'klaar' ? `<p class="kr-terug"><button type="button" class="btn ghost small" data-kr="terug" id="krterug">${esc(KRT.terug)}</button></p>` : '');
+  }
+  function krZet(k) { const x = krS(); x.t0 = now() - KR.reactieMs - k * KRV * 1000; krPerf = performance.now() - KR.reactieMs - k * KRV * 1000; if (!x.keus.length) x.van = k; else x.van = Math.min(x.van, k); krWas = ''; krTick(); }
+  function krKies(a) { const s = krSec(); if (s == null) return; const st = krStand(s); if (st.fase !== 'lees') return; krS().keus[st.k] = a; cyTone(a === 1 ? 1100 : 800, .05); render(`[data-a="${a}"]`, true); krBalk(st); }
+  const krBalk = st => { const b = document.getElementById('krtik'); if (b && st.over != null) b.style.transform = `scaleX(${(st.over / KR.leesSec).toFixed(3)})`; };
+  function krWeg() { const r = run(); r.krKlaar = true; krPerf = null; r.v13end = 1; render('#v13endh'); }
+  function krTick() { // 10 times a second: a new screen only when the message or its phase changes
+    if (S.view !== 'win' || !S.run || !cyRondeOn(S.run)) return; const s = krSec();
+    if (s == null) { const key = 'start' + (now() < cyBossEnd() - 1000) + (now() > cyPlanAt('klasronde') + 25000); if (now() >= cyPlanAt('nabespreken')) return krWeg(); const d = document.getElementById('krdoor'); if (d && d.hidden && now() > cyPlanAt('klasronde') + 60000) d.hidden = false; if (key !== krWas) { const eerst = !krWas; krWas = key; if (!eerst) render('#krq'); } return; }
+    const st = krStand(s); if (s >= KP.eindscherm - KP.klasronde - 15) return krWeg(); // NU comes 15 seconds after the start of the round, so this is the end screen on the board
+    const key = st.k + st.fase; if (key !== krWas) { krWas = key; const ok = st.k >= 0 && st.k < KRN && krS().keus[st.k] === KR.vragen[st.k].a; if (st.fase === 'uit') v13Snd(ok ? 'right' : 'wrong'); else if (st.fase === 'lees') v13Snd('ping'); else if (st.fase === 'klaar') v13Snd('win'); render('#krq'); if (st.fase === 'uit') cyLive((ok ? KRT.goed : KRT.fout) + ' ' + KR.vragen[st.k].zin); } krBalk(st);
+  }
+  function cyEndTick() { // the boss gives way to the class round, also from its first and last screen; then the end screen follows the plan of the board
+    if (!CY || !S.run) return; if (S.view === 'boss' && BS && BS.phase !== 'play' && now() >= cyBossEnd()) { bossClear(); S.view = 'win'; return render('#v13endh'); }
+    if (S.view !== 'win' || cyRondeOn(S.run) || S.run.solo) return; const r = run(); if ((r.v13end || 1) === 3) { if (now() >= cyPlanAt('laatzien') && !(r.auto || {}).laatzien) { r.auto = Object.assign({}, r.auto, { laatzien: 1 }); const m = document.getElementById('cymaatje'); if (m) { m.classList.add('nu'); inView('#cymaatje'); } } return; }
+    const st = r.v13end || 1, klaar = r.fb.sent || !logActive(); // a pair that did not send its feedback stays there: it can go on with the button
+    for (const [k, n] of [['strook', 3], ['nabespreken', 2]]) if (now() >= cyPlanAt(k) && st < n && !(r.auto || {})[k]) { if (st === 1 && !klaar) return; r.auto = Object.assign({}, r.auto, { [k]: 1 }, k === 'strook' ? { nabespreken: 1 } : {}); r.v13end = n; return render('#v13endh'); }
+  }
+  if (CY) { setInterval(krTick, 100); setInterval(cyEndTick, 250); }
+  document.addEventListener('click', e => { if (S.view !== 'win' || !S.run || !cyRondeOn(S.run) || !e.target.closest) return; const b = e.target.closest('#nu,[data-n],[data-a],[data-kr]'); if (!b) return;
+    if (b.id === 'nu') return krZet(0); if (b.dataset.n) return krZet(+b.dataset.n); if (b.dataset.a) return krKies(+b.dataset.a);
+    if (b.dataset.kr === 'terug') { const x = krS(); x.t0 = 0; x.van = 0; x.keus = []; krPerf = null; krWas = ''; return render('#nu'); } if (b.dataset.kr === 'door') return krWeg(); });
+  document.addEventListener('keydown', e => { if (S.view !== 'win' || !S.run || !cyRondeOn(S.run) || e.ctrlKey || e.metaKey || e.altKey) return; const a = e.key === 'ArrowLeft' || e.key === '1' ? 1 : e.key === 'ArrowRight' || e.key === '2' ? 2 : 0; if (a && krSec() != null && krStand(krSec()).fase === 'lees') { e.preventDefault(); krKies(a); } });
+  // ----- K12: Van Kai naar jou (cycli.doe). Two pupils at the same time: one on the laptop, one on the own phone with ?stap=1 (the QR code of the board) or on paper.
+  // On the phone there is no class code, no pair and no log-in: this page makes a run of its own that never sends (klas GEEN) and that a reload finds back in this tab. -----
+  function cySoloGo(back) { if (back && back.run && back.run.solo) return endRestore(back); S.klas = ''; S.resume = null; S.phase = 'end'; S.run = Object.assign(freshRun(), { klas: 'GEEN', solo: true, krKlaar: true, v13end: 3 }); S.view = 'win'; render('#v13endh'); }
+  const cySoloView = r => `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st3 cy-solo">${cyDoeView(r)}</section>`;
+  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), ronde: () => S.run && S.run.kr ? Object.assign({ klaar: !!S.run.krKlaar }, S.run.kr, krTel(KRN)) : null, planAt: k => cyPlanAt(k), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.2 end =====

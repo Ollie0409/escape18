@@ -73,6 +73,12 @@ HAKEN = [
     ("${klas}${consent}<div class=\"row\"><button class=\"btn esc-go big\" type=\"submit\">${t('start')}</button></div></form>", "${klas}${CY ? cyKeuze() : ''}${consent}${CY ? '' : `<div class=\"row\"><button class=\"btn esc-go big\" type=\"submit\">${t('start')}</button></div>`}</form>"),
     ("(B.baseSec || 60) + (B.perStarSec || 5) * (p || 0))); };", "(B.baseSec || 60) + (B.perStarSec || 5) * (p || 0) + (CY && r ? r.cyX || 0 : 0))); };"),
     ("Math.min(BS.cap, bossSec('maxStartSec', 120) - d * (BS.i || 0)))", "Math.min(BS.cap, (CY ? BS.cap : bossSec('maxStartSec', 120)) - d * (BS.i || 0)))"),
+    # version 1.2, K12: ?stap=1 is the own step of one pupil on the own phone: no class code, no pair, nothing sent, its own place in this tab
+    ("const END_LS = 'e18-endrun-' + RAW.slug;", "const END_LS = 'e18-endrun-' + RAW.slug + (RAW.cycli && params.get('stap') === '1' ? '-stap' : '');"),
+    ("  if (bossBack && S.view === 'start') bossRestore(bossBack);", "  if (CY && cySolo) cySoloGo(endBack); else if (bossBack && S.view === 'start') bossRestore(bossBack);"),
+    # version 1.2, K3: the class round is the first screen after the boss (motor/v12.js); a pair with no time left for the boss goes there at once
+    ("{ bossInit(r); S.view = 'boss'; if (BS.short", "{ bossInit(r); if (CY && BS.skip) { S.view = 'win'; render('#v13endh'); return; } S.view = 'boss'; if (BS.short"),
+    ("    const r = run(), st = Math.max(1, Math.min(3, r.v13end || 1)), N = t('v13StepNames');", "    const r = run(); if (CY && cyRondeOn(r)) return cyRondeView(r); if (CY && r.solo) return cySoloView(r); const st = Math.max(1, Math.min(3, r.v13end || 1)), N = t('v13StepNames');"),
     # the order of the boss and the two-rule question (motor/v11.js)
     ("  function bossSeq() {", "  function bossSeq() { if (CY) cyOrder();"),
     ("return (BOSS.order || []).map(k => k === 'mail' ? Object.assign({ type: 'mail' }, BOSS.mail) : (pools[k] || []).shift()).filter(Boolean);", "return cySeq((BOSS.order || []).map(k => k === 'mail' ? Object.assign({ type: 'mail' }, BOSS.mail) : (pools[k] || []).shift()).filter(Boolean));"),
@@ -87,8 +93,8 @@ HAKEN = [
     # MUST 3: the boss ends with the board (cyBossEnd, about 33:30) also on a first play: the start time is the time left, not a fixed minimum
     # grade 74.5 (MUST 2): in this lesson the class code is needed (the start codes come from it): an empty field on the start screen is an error
     ("if (v && !LOG.validCode(v)) { S.klasErr = true; render('#klas', true); return; }", "if ((v && !LOG.validCode(v)) || (CY && !v)) { S.klasErr = true; render('#klas', true); return; } if (CY && !cyKlasOk(v) && S.klasAsk !== v) { S.klasAsk = v; S.klasErr = false; render('#klastwice', true); return; } S.klasAsk = '';"),
-    ("    const start = first ? fix : Math.max(0, Math.min(fix, room));", "    const start = first && CY ? Math.max(CY_BOSS_FLOOR, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: to cyBossEnd, but every pair gets at least CY_BOSS_FLOOR seconds"),
-    ("deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),", "deadline: first && CY ? Math.max(classEndAt(), t0 + CY_BOSS_FLOOR * 1000) : first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),"),
+    ("    const start = first ? fix : Math.max(0, Math.min(fix, room));", "    const start = first && CY ? Math.max(0, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossEnd, because the class round starts then"),
+    ("deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),", "deadline: first && CY ? classEndAt() : first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),"),
 ]
 
 

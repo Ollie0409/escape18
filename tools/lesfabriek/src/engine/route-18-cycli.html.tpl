@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-ZtpgEGiF3tW4/9vWHrG2fFiO6mqOOYMvd+YtHA6u0Dw=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-3S+37p1wqQAFL0U4FtmP9BjQaOrOvGhClZ36OllOr5I=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1204,6 +1204,24 @@ html:not(.cy-stem) :is(.cy-zeg,.cy-zegt){display:none!important}
 /* the start screen on a phone: the choice is in the first screen, the long lead and the rules under it */
 @media (max-width:640px){html.cy #app:has(.cy-keuze) :is(.eyebrow,.esc-lead,.esc-map){display:none}html.cy .esc-startf{gap:8px;padding:14px}html.cy .esc-startf .consent{font-size:15px}}
 .cy-steps li:not(.now){padding:5px}
+/* K3: the class round */
+.cy-krkop{justify-content:space-between}.kr{display:grid;gap:14px;max-width:820px;width:100%;margin:0 auto;padding:18px clamp(14px,3vw,28px);justify-items:center;text-align:center}.kr h2{margin:0;font:800 clamp(24px,4.4vw,38px)/1.15 var(--display);text-wrap:balance}.kr p{margin:0}
+.kr-nu{width:min(100%,320px);min-height:clamp(150px,30vh,230px);border:4px solid var(--ink);border-radius:44px;background:var(--sun);color:var(--sun-ink);font:800 84px/1 var(--display);box-shadow:0 10px 0 var(--ink);cursor:pointer;touch-action:manipulation}.kr-nu:active{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}.kr-nu:focus-visible{outline:5px solid var(--teal);outline-offset:4px}
+.kr-nrs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.kr-nr{min-width:56px;min-height:52px;border:3px solid var(--ink);border-radius:14px;background:var(--panel);color:var(--ink);font:800 22px/1 var(--display);cursor:pointer}
+.kr-pt{display:flex;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}.kr-pt li{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sunk);color:var(--muted);font:800 15px/1 var(--display)}.kr-pt .nu{background:var(--ink);color:var(--bg);transform:scale(1.2)}.kr-pt .ok{background:var(--ok);color:#fff}.kr-pt .no{background:var(--warn-soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sun)}
+.kr-tik{width:100%;height:12px;border-radius:99px;overflow:hidden;background:var(--sunk)}.kr-tik i{display:block;height:100%;border-radius:99px;background:var(--teal);transform-origin:0 50%}
+.kr-post{display:grid;gap:8px;align-content:center;width:100%;min-height:150px;padding:16px 18px;border:3px solid var(--ink);border-radius:22px 22px 22px 6px;background:var(--panel);text-align:left}.kr-post h2{font-size:clamp(23px,4vw,34px)}.kr-van{font:600 15px/1.2 var(--mono);color:var(--muted)}.kr-brief{border-radius:8px;background:var(--cream,#fff6d6)}.kr-brief :is(h2,.kr-van){color:#2a1d00}
+.kr-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}.kr-k{min-height:92px;border:3px solid var(--ink);border-radius:20px;background:var(--panel);color:var(--ink);font:800 clamp(22px,4vw,30px)/1.1 var(--display);box-shadow:0 6px 0 var(--ink);cursor:pointer}.kr-k[aria-pressed="true"]{background:var(--sun);color:var(--sun-ink);transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}.kr-k:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.kr.win{background:var(--ok-soft)}.kr.mis{background:var(--warn-soft)}.kr-uit,.kr.mid{align-content:center;min-height:320px}.kr-ant{font-size:clamp(19px,2.8vw,24px);font-weight:600}.kr-ant b{font:800 1.15em/1.2 var(--display)}.kr-bord{font-size:20px;font-weight:700}.kr-terug{margin:4px 0 0;text-align:center}
+html.cy .v13-st1 .v13-fb{max-width:720px;margin:0 auto}html.cy .v13-st1 #v13endh{text-align:center}html.cy .v13-st1 .cy-uitslag{max-width:720px;margin:0 auto}
+@media (max-width:640px){.kr{gap:12px;padding:14px 12px}.kr-post{min-height:170px}}
+@media (prefers-reduced-motion:no-preference){.kr-uit.win h2{animation:cypop .45s cubic-bezier(.3,1.6,.5,1)}.kr-msg .kr-post{animation:cykaart .3s ease-out}}
+/* K12: the partner looks at one thing */
+.cy-maatje{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-radius:14px;border:3px solid var(--sun);background:var(--warn-soft)}.cy-maatje p{margin:0;flex:1 1 240px;font-size:18px;font-weight:600}.cy-maatje .btn{margin:0;min-height:50px}.cy-gezien{color:var(--ok);font-weight:800}
+@media (prefers-reduced-motion:no-preference){.cy-maatje.nu{animation:cypop .5s cubic-bezier(.3,1.6,.5,1) 2}}
+.cy-solo{max-width:760px;margin:0 auto}
+.kr [hidden],.cy-solo [hidden]{display:none!important}.kr-pt{padding:4px 0 6px}
+html.cy .v13-st1:has([data-act="send-pfb"]) #v13next{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}html.cy .v13-st1 .v13-nav{justify-content:center}
 /* Route 18 v1.2 eindbaas "Het spreekuur" (19 Dec 2026, pilotafwijking 4 A13), only with the lesson field boss. Chrome 90: no has-selector, no
    container queries. Only transform and opacity move, 200 to 600 ms, and nothing waits for them; with reduced motion a short fade (the stamp and
    the clock chip stand still). */
@@ -2764,14 +2782,14 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(t('v13StepNames')[1])}</h1><div class="v13-cols"><div class="v13-col">${talk}</div><div class="v13-col">${CY ? v13Reveal(r) : ''}${v13GoalCard(r)}<p class="note" id="buddy">${t('buddy')}</p>${fast}</div></div>`;
   }
   function v13Win() {
-    const r = run(), st = Math.max(1, Math.min(3, r.v13end || 1)), N = t('v13StepNames');
+    const r = run(); if (CY && cyRondeOn(r)) return cyRondeView(r); if (CY && r.solo) return cySoloView(r); const st = Math.max(1, Math.min(3, r.v13end || 1)), N = t('v13StepNames');
     const steps = `<ol class="v13-steps" aria-label="${esc(t('v13StepsL'))}">${N.map((x, i) => `<li class="${i + 1 === st ? 'on' : i + 1 < st ? 'past' : ''}"${i + 1 === st ? ' aria-current="step"' : ''}><span aria-hidden="true">${i + 1}</span> ${CY && i + 1 !== st ? `<span class="sr">${esc(x)}</span>` : esc(x)}</li>`).join('')}</ol>`;
     const nav = `<div class="row v13-nav">${st > 1 ? `<button type="button" class="btn ghost" data-v13end="${st - 1}">${esc(t('v13Prev'))}</button>` : ''}${st < 3 ? `<button type="button" class="btn esc-go" data-v13end="${st + 1}" id="v13next">${esc(t('v13Next', N[st].toLowerCase()))}</button>` : ''}</div>`;
     return `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st${st}">${steps}${st === 1 ? (CY ? cyStep1(r) : v13Step1(r)) : st === 2 ? v13Step2(r) : CY && DOE ? cyDoeView(r) : v13Step3(r)}${nav}</section>`;
   }
   // MUST 6: the end screen in this tab only. Kept: the run as the boss keeps it (no plan drafts), the end step, ticks, transfer, plan card and
   // feedback taps (and whether they were sent, so nothing goes twice), and the boss result for its card. Read back only on a reload or Back.
-  const END_LS = 'e18-endrun-' + RAW.slug;
+  const END_LS = 'e18-endrun-' + RAW.slug + (RAW.cycli && params.get('stap') === '1' ? '-stap' : '');
   let endSaved = '';
   function endStore(val) { try { if (val == null) sessionStorage.removeItem(END_LS); else sessionStorage.setItem(END_LS, val); } catch (e) { /* blocked: memory only */ } }
   function endClear() { endSaved = ''; endStore(null); }
@@ -3111,10 +3129,10 @@ window.E18_LESSON=@@E18_LESSON@@;
   // clock (fix 23 Dec 2026, grade 75.1 bug 1: before, a pair without it was cut 23:30 after its own start check, so a late class lost mission 4). Without
   // that code: the plan of the cases that are left (caseSec each) plus lateSec, counted from the end of the last mission on this laptop.
   const CY_AFTER = Object.assign({ kastSec: 119, kastHalfSec: 119, kastGraceSec: 30, bossEndSec: 440, caseSec: 310, lateSec: 600 }, XC.after || {});
-  const CY_BOSS_FLOOR = 45; // seconds of boss that every pair gets on its first play
   const CY_SLOT = 15; // seconds per start code on the board
   const CY_WAIT = 15; // seconds the field waits after three wrong start codes
   const CYQ = (() => { const n = Number(params.get('missie')); return Number.isFinite(n) && n >= 5 && n <= 900 ? n : 0; })(); // tests only: every mission n seconds
+  const cySolo = CY && params.get('stap') === '1' && XC.doe && !location.hash; // version 1.2, K12: the own step on the own phone (motor/v12.js)
   const CYS = {
     zaakN: (i, n) => `Zaak ${i} van ${n}`, watchH: 'Kijk naar het bord',
     briefDate: 'Het is dinsdag 12 januari 2027. Jullie zijn vandaag de decaan.',
@@ -3609,7 +3627,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (left <= 0) cyTimeUp();
   }
   if (CY) setInterval(cyTick, 250);
-  window.E18_CYCLI = CY ? Object.freeze({ state: () => S.run && JSON.parse(JSON.stringify({ view: S.view, ri: S.run.ri, cy: S.run.cy, digits: S.run.digits, lock: S.run.cyLock, first: S.run.first, half: S.run.half, done: S.run.done, std: S.run.std, bstars: S.run.bstars, hints: S.run.hints, lees: S.run.lees, extraSec: S.run.cyX || 0, m4End: S.run.cyM4End || 0, cutAt: cyCutAt(), bossEnd: cyBossEnd() })), missions: XC.missions, code: (n, slot, seed) => cyCode(seed == null ? cySeed() : seed, n, slot || 0), find: c => cyFind(c), seed: () => cySeed() }) : undefined; // tests and screenshots only; nothing is sent
+  window.E18_CYCLI = CY ? Object.freeze({ state: () => S.run && JSON.parse(JSON.stringify({ view: S.view, ri: S.run.ri, cy: S.run.cy, digits: S.run.digits, lock: S.run.cyLock, first: S.run.first, half: S.run.half, done: S.run.done, std: S.run.std, bstars: S.run.bstars, hints: S.run.hints, lees: S.run.lees, extraSec: S.run.cyX || 0, m4End: S.run.cyM4End || 0, cutAt: cyCutAt(), bossEnd: cyBossEnd() })), missions: XC.missions, code: (n, slot, seed) => cyCode(seed == null ? cySeed() : seed, n, slot || 0), find: c => cyFind(c), ronde: () => cyRondeStand(), seed: () => cySeed() }) : undefined; // tests and screenshots only; nothing is sent
   // ===== Route 18 cycli end =====
   // ===== Route 18 cycli v1.1 begin (concept-afwijking 13, versie 1.1, 23 Dec 2026): only with the lesson fields named below =====
   // ----- Doe het nu (cycli.doe): step 3 of the end screen in this lesson. Version 1.3 has the same idea in 8 minutes (four forms per pupil, v13Step3); here
@@ -3624,7 +3642,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     calHelp: 'Een bestand zonder je naam, met een melding vooraf.', qr: 'Liever op je telefoon? Toon de QR-code',
     done: 'Gedaan!', found: 'Dag gevonden', later: 'Ik doe het later', pick: 'Welke dag?', other: 'Of kies zelf een dag', dayL: 'Dag', timeL: 'Hoe laat? (mag leeg)', placeL: 'Waar? (mag leeg)', put: 'Op mijn kaart', need: 'Kies de dag die je vond.', cardN: 'Kaart van leerling 1', dayText: 'Kijk op de site of je je vooraf moet aanmelden.', today: 'vandaag',
     late: d => `Let op: dat is na jouw laatste dag (${d}).`, past: 'Die dag is al voorbij. Kies vandaag of later.', cardH: 'Mijn stap', cardDone: 'gedaan in de les', cardOn: d => `op ${d}`, cardLast: d => `Aanmelden: uiterlijk ${d}`, cardFirst: d => `Eerste aanmelddatum: ${d}`, home: 'Laat deze kaart thuis zien.', homeGo: 'Laat deze kaart thuis zien. Wie gaat er mee?',
-    next: 'Nu je maatje', edit: 'Aanpassen', slip: 'Geen tijd meer? Schrijf je stap en je dag op je papieren strookje.', slip2: 'Schrijf je stap en je dag ook op je papieren strookje.', newTab: ' (opent in een nieuw tabblad)', calBtn: 'Zet in mijn agenda', result: 'Uitslag', helped: n => `${n === 1 ? 'leerling' : 'leerlingen'} geholpen bij de eindbaas`
+    next: 'Nu je maatje', edit: 'Aanpassen', slip: 'Geen tijd meer? Schrijf je stap en je dag op je papieren strookje.', slip2: 'Schrijf je stap en je dag ook op je papieren strookje.', newTab: ' (opent in een nieuw tabblad)', calBtn: 'Zet in mijn agenda', result: 'Uitslag', fbH: 'Hoe was het?', dank: 'Bedankt!', geredH: g => `Jullie hielden ${g} bij de leerlingen.`
   };
   const doeSt = () => { const r = run(); return r.doe || (r.doe = { n: 0, a: [{}, {}] }); }, doeA = () => { const d = doeSt(); return d.a[d.n] || (d.a[d.n] = {}); };
   const doeStudy = a => a.route === 'hbo' || a.route === 'uni', doeStep = a => DOE.steps[doeStudy(a) && a.fix === 'ja' ? 'fix' : doeStudy(a) && a.fix === 'weet' ? 'weet' : a.route];
@@ -3648,7 +3666,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       out.push({ dt: f.cal.dt, title: (open ? DOE.calOpen : DOE.cal)[f.tr], text: DOE.why[f.tr] + ' Controleer de dag bij de opleiding.', al: [['-P13DT8H', 13], ['-P1DT8H', 1]] }); }
     if (a.state === 'gedaan' && s.go && a.day) { const d = doeIsoDay(a.day).dt; // the day the pupil found: with a time a normal appointment of an hour, else a whole day
       if (!(d < td)) out.push({ dt: d, time: a.time || '', place: a.place || '', title: s.go, text: DOES.dayText + ' ' + doeUrl(s), al: a.time ? [['-P7D', 6], ['-P1D', 0], ['-PT2H', -1]] : [['-P6DT8H', 6], ['-PT8H', 0]] }); }
-    if (a.state === 'dag' && a.when) { const d = doeIsoDay(a.when).dt; if (!(d < td)) out.push({ dt: d, title: 'Mijn stap: ' + s.card, text: s.do + ' ' + doeUrl(s), al: [['-PT8H', 0], ['PT16H', -1]] }); }
+    if ((a.state === 'dag' || a.state === 'al') && a.when) { const d = doeIsoDay(a.when).dt, al = a.state === 'al'; if (!(d < td)) out.push({ dt: d, title: 'Mijn stap: ' + (al ? DOE.al.card : s.card), text: al ? DOE.al.card : s.do + ' ' + doeUrl(s), al: [['-PT8H', 0], ['PT16H', -1]] }); }
     return out;
   }
   const doeWhen = x => x.time ? ['DTSTART:' + v13Ymdt(v13Iso(x.dt), x.time), 'DTEND:' + v13End1(v13Iso(x.dt), x.time)] : ['DTSTART;VALUE=DATE:' + v13Day(x.dt), 'DTEND;VALUE=DATE:' + v13Day(new Date(x.dt.getFullYear(), x.dt.getMonth(), x.dt.getDate() + 1))];
@@ -3668,8 +3686,8 @@ window.E18_LESSON=@@E18_LESSON@@;
   const doeUrl = s => String(s.url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   function doeCard(a, who) {
     const s = doeStep(a), f = doeInfo(a), R = DOE.routes.find(x => x[0] === a.route) || [, ''], open = f && (f.kind === 'gap' || f.kind === 'nog');
-    return `<div class="plan-out v13-card cy-doecard" id="cydcard${who}" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(DOES.cardH)} · ${esc(R[1])}</p><p class="v13-card-a"><b>${esc(a.state !== 'gedaan' ? s.card : s.go && a.day ? s.go : s.done)}</b></p>
-      <p class="v13-card-d">${a.state !== 'gedaan' ? esc(DOES.cardOn(doeIsoDay(a.when).txt)) : s.go && a.day ? esc(doeIsoDay(a.day).txt + (a.time ? ', ' + a.time.replace(':', '.') + ' uur' : '')) : `✓ ${esc(DOES.cardDone)}`}</p>${a.state === 'gedaan' && s.go && a.day && a.place ? `<p class="v13-card-d cy-place">${esc(a.place)}</p>` : ''}${f && f.cal ? `<p class="v13-card-x">${esc((open ? DOES.cardFirst : DOES.cardLast)(f.cal.txt))}${open ? ` (${esc(DOE.short[f.tr])})` : ''}</p>` : ''}<p class="v13-card-x cy-url">${esc(doeUrl(s))}</p><p class="v13-card-h">${esc(s.go ? DOES.homeGo : DOES.home)}</p></div>`;
+    return `<div class="plan-out v13-card cy-doecard" id="cydcard${who}" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(DOES.cardH)} · ${esc(R[1])}</p><p class="v13-card-a"><b>${esc(a.state === 'al' ? DOE.al.card : a.state !== 'gedaan' ? s.card : s.go && a.day ? s.go : s.done)}</b></p>
+      <p class="v13-card-d">${a.state !== 'gedaan' ? esc(DOES.cardOn(doeIsoDay(a.when).txt)) : s.go && a.day ? esc(doeIsoDay(a.day).txt + (a.time ? ', ' + a.time.replace(':', '.') + ' uur' : '')) : `✓ ${esc(DOES.cardDone)}`}</p>${a.state === 'gedaan' && s.go && a.day && a.place ? `<p class="v13-card-d cy-place">${esc(a.place)}</p>` : ''}${f && f.cal ? `<p class="v13-card-x">${esc((open ? DOES.cardFirst : DOES.cardLast)(f.cal.txt))}${open ? ` (${esc(DOE.short[f.tr])})` : ''}</p>` : ''}${a.state === 'al' ? '' : `<p class="v13-card-x cy-url">${esc(doeUrl(s))}</p>`}<p class="v13-card-h${a.seen ? ' cy-gezien' : ''}">${a.seen ? '✓ ' + esc(DOE.zien.gezien) : esc(s.go ? DOES.homeGo : DOES.home)}</p></div>`;
   }
   function doeDate(a) {
     const f = doeInfo(a), P = (X13.transfer || {}).past || {}, K = (X13.transfer || {}).key || {}; if (!f) return '';
@@ -3688,29 +3706,31 @@ window.E18_LESSON=@@E18_LESSON@@;
     const X = X13.transfer || {}, q = doeAsk(a);
     if (q) return `<h2 class="cy-doeq" id="cydq" tabindex="-1">${esc({ route: DOE.qRoute, fix: DOE.qFix, year: DOE.qYear, date: DOE.qDate }[q])}</h2>${q === 'fix' ? `<p class="cy-sub">${esc(DOE.fixHelp)}</p>` : ''}${doeOpts(q, q === 'route' ? DOE.routes : q === 'fix' ? DOE.fix : q === 'year' ? (X.years || []).map(y => [String(y), String(y)]) : (X.dates || []).map(d => [d[0], d[1]]))}`;
     const s = doeStep(a);
-    const days = a.state === 'dag' ? `<div class="cy-doepick"><p id="cydpick" tabindex="-1"><b>${esc(DOES.pick)}</b></p>${doeOpts('when', doePicks(a), a.when || '', true)}<label class="cy-doeown" for="cydwhen">${esc(DOES.other)} <input type="date" id="cydwhen" min="${v13Iso(v13Today())}" max="2030-12-31" value="${esc(a.when || '')}" autocomplete="off"></label>${a.err ? `<p class="err" role="alert" id="cyderr" tabindex="-1">${esc(DOES.past)}</p>` : ''}</div>` : '';
+    const days = a.state === 'dag' || a.state === 'al' ? `<div class="cy-doepick"><p id="cydpick" tabindex="-1"><b>${esc(a.state === 'al' ? DOE.al.h : a.kies ? DOE.zien.kies : DOES.pick)}</b></p>${doeOpts('when', doePicks(a), a.when || '', true)}<label class="cy-doeown" for="cydwhen">${esc(DOES.other)} <input type="date" id="cydwhen" min="${v13Iso(v13Today())}" max="2030-12-31" value="${esc(a.when || '')}" autocomplete="off"></label>${a.err ? `<p class="err" role="alert" id="cyderr" tabindex="-1">${esc(DOES.past)}</p>` : ''}</div>` : '';
     const found = s.go && a.state === 'gedaan' ? `<form class="cy-doepick cy-found" data-doeform="day" novalidate><p id="cydpick" tabindex="-1"><b>${esc(DOES.pick)}</b></p><label class="cy-doeown" for="cydday">${esc(DOES.dayL)} <input type="date" id="cydday" min="${v13Iso(v13Today())}" max="2030-12-31" value="${esc(a.day || '')}" autocomplete="off"></label>
       <label class="cy-doeown" for="cydtime">${esc(DOES.timeL)} <input type="time" id="cydtime" value="${esc(a.time || '')}" autocomplete="off"></label><label class="cy-doeown" for="cydplace">${esc(DOES.placeL)} <input type="text" id="cydplace" maxlength="60" autocomplete="off" spellcheck="false" value="${esc(a.place || '')}"></label>${a.err ? `<p class="err" role="alert" id="cyderr" tabindex="-1">${esc(a.err === 'past' ? DOES.past : DOES.need)}</p>` : ''}<div class="row"><button type="submit" class="btn esc-go" id="cydput">${esc(DOES.put)}</button></div></form>` : '';
     return `<ol class="cy-doe"><li><h2>${esc(DOE.calH)}</h2>${doeDate(a)}</li>
       <li><h2>${esc(DOE.doH)}</h2><p class="cy-doedo">${esc(s.do)}</p><p class="cy-url"><a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" id="cydurl">${esc(doeUrl(s))}<span class="sr">${esc(DOES.newTab)}</span></a></p></li>
-      <li><h2>${esc(DOE.okH)}</h2>${doeOpts('state', [['gedaan', s.go ? DOES.found : DOES.done], ['dag', DOES.later]], a.state || '')}${days}${found}</li></ol>`;
+      <li><h2>${esc(DOE.okH)}</h2>${doeOpts('state', [['gedaan', s.go ? DOES.found : DOES.done], ['dag', DOES.later], ['al', DOE.al.knop]], a.state || '')}${days}${found}</li></ol>`;
   }
   function cyDoeView(r) {
     const d = doeSt(), a = doeA(), q = doeAsk(a), made = a.made && !q, chips = [a.route ? (DOE.routes.find(x => x[0] === a.route) || [, ''])[1] : '', a.fix && doeStudy(a) ? DOES.fix[a.fix] : '', a.year ? DOES.year(a.year) : ''].filter(Boolean);
     const other = d.a.map((x, i) => x && x.made && i !== d.n ? made ? doeCard(x, i + 1) : `<details class="cy-more"><summary>${esc(DOES.cardN)}</summary>${doeCard(x, i + 1)}</details>` : '').join(''); // the card of the other pupil: folded while this one works, open again next to the own card
-    const f = made ? doeInfo(a) : null, day = a.state === 'dag' ? a.when : doeStep_(a) && a.day, late = made && day && f && f.kind === 'own' && !f.past && day > v13Iso(f.when.dt);
-    const nx = d.n === 0 && !(d.a[1] || {}).made, ev = made && doeEvents(a).length;
-    const main = made ? `${late ? `<p class="cy-doelate" id="cydlate"><b>${esc(DOES.late(f.when.txt))}</b></p>` : ''}${ev ? `<div class="row"><button type="button" class="btn${a.cal ? ' ghost' : ' esc-go'}" data-doe="cal" id="cydcal">${esc(a.cal ? DOES.calAgain : DOES.calBtn)}</button>${nx ? `<button type="button" class="btn${a.cal ? ' esc-go' : ''}" data-doe="next" id="cydnext">${esc(DOES.next)}</button>` : ''}</div><p class="note" id="cydcaln">${a.cal ? '✓ ' + esc(DOES.calDone) : esc(DOES.calHelp)}</p>${doeQr(a)}` : nx ? `<div class="row"><button type="button" class="btn esc-go" data-doe="next" id="cydnext">${esc(DOES.next)}</button></div>` : ''}
+    const f = made ? doeInfo(a) : null, day = a.state === 'dag' || a.state === 'al' ? a.when : doeStep_(a) && a.day, late = made && day && f && f.kind === 'own' && !f.past && day > v13Iso(f.when.dt);
+    const nx = !r.solo && d.n === 0 && !(d.a[1] || {}).made, ev = made && doeEvents(a).length;
+    const main = made ? `${a.seen ? '' : `<div class="cy-maatje" id="cymaatje" role="group" aria-labelledby="cymaatjeq"><p id="cymaatjeq"><b>${esc(DOE.zien.h)}</b> ${esc(DOE.zien.vraag)}</p><button type="button" class="btn esc-go" data-doe="seen" id="cyseen">${esc(DOE.zien.ja)}</button><button type="button" class="btn ghost" data-doe="noday" id="cynoday">${esc(DOE.zien.nee)}</button></div>`}${late ? `<p class="cy-doelate" id="cydlate"><b>${esc(DOES.late(f.when.txt))}</b></p>` : ''}${ev ? `<div class="row"><button type="button" class="btn${a.cal ? ' ghost' : ' esc-go'}" data-doe="cal" id="cydcal">${esc(a.cal ? DOES.calAgain : DOES.calBtn)}</button>${nx ? `<button type="button" class="btn${a.cal ? ' esc-go' : ''}" data-doe="next" id="cydnext">${esc(DOES.next)}</button>` : ''}</div><p class="note" id="cydcaln">${a.cal ? '✓ ' + esc(DOES.calDone) : esc(DOES.calHelp)}</p>${doeQr(a)}` : nx ? `<div class="row"><button type="button" class="btn esc-go" data-doe="next" id="cydnext">${esc(DOES.next)}</button></div>` : ''}
       <div class="row"><button class="btn ghost small" data-act="print-plan">${esc(t('v13PlanPrint'))}</button><button type="button" class="btn ghost small" data-doe="edit">${esc(DOES.edit)}</button></div>`
       : `${chips.length && !q ? `<p class="cy-doechips"><span class="sr">${esc(DOES.chips)}: </span>${chips.map(x => `<span>${esc(x)}</span>`).join('')}<button type="button" class="btn ghost small" data-doe="again">${esc(DOES.again)}</button></p>` : ''}${doeBody(a)}`;
     const take = `<details class="card esc-wide esc-take v13-take"><summary>${esc(t('v13TakeH'))}</summary><ul>${L.rooms.filter(R => remText(R)).map(R => `<li>${esc(remText(R))}</li>`).join('')}</ul></details>`;
-    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(DOE.h)}</h1>${cyEindHtml()}<p class="cy-doewho"><b id="cydwho">${esc(DOE.who[d.n])}</b> ${!made ? esc(DOE.lead[d.n]) : ''}</p>
-      <section class="card esc-wide print-me cy-doebox" aria-labelledby="v13endh">${made ? doeCard(a, d.n + 1) + main + other : main + other}</section><p class="note" id="cydslip">${esc(made ? DOES.slip2 : DOES.slip)}</p><p class="note v13-local">${esc(t('v13Local'))}</p>${take}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}${SPEELTEST ? playCard(r) : ''}`;
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(DOE.h)}</h1>${r.solo ? `<p class="cy-doewho">${!made ? esc(DOE.leadSolo) : ''}</p>` : `${d.n || made ? '' : cyEindHtml()}<p class="cy-doewho"><b id="cydwho">${esc(DOE.who[d.n])}</b> ${!made ? esc(DOE.lead[d.n]) : ''}</p>`}
+      <section class="card esc-wide print-me cy-doebox" aria-labelledby="v13endh">${made ? doeCard(a, d.n + 1) + main + other : main + other}</section><p class="note" id="cydslip">${esc(made ? DOES.slip2 : DOES.slip)}</p><p class="note v13-local">${esc(t('v13Local'))}</p>${take}${logActive() || r.solo ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}${SPEELTEST && !r.solo ? playCard(r) : ''}`;
   }
-  function doeMade() { const a = doeA(), id = '#cydcard' + (doeSt().n + 1); a.err = ''; a.cal = false; a.made = true; v13Snd('unlock'); render(id, true); inView(id); } // one tap on Gedaan or on a day finishes the step
+  function doeMade() { const a = doeA(), id = '#cydcard' + (doeSt().n + 1); a.err = ''; a.cal = false; a.kies = false; a.seen = false; a.made = true; v13Snd('unlock'); render(id, true); inView(id); } // one tap on Gedaan or on a day finishes the step
   document.addEventListener('click', e => {
     if (!DOE || S.view !== 'win' || !S.run) return; const b = e.target.closest && e.target.closest('[data-doe]'); if (!b) return; const k = b.dataset.doe, v = b.dataset.v, d = doeSt(), a = doeA();
     if (k === 'cal') return doeSave();
+    if (k === 'seen') { a.seen = true; v13Snd('unlock'); render('#cydcard' + (d.n + 1), true); return cyLive(DOE.zien.gezien); }
+    if (k === 'noday') { a.made = false; a.state = 'dag'; a.kies = true; render('#cydpick', true); return inView('.cy-doepick'); }
     if (k === 'again') { d.a[d.n] = {}; // also the exam year
        return render('#cydq', true); }
     if (k === 'next') { d.n = 1; if (!d.a[1].year && d.a[0].year) d.a[1].year = d.a[0].year; /* the same class, so the same exam year; Opnieuw kiezen changes it */ render('#v13endh'); return inView('#cydwho'); }
@@ -3725,14 +3745,12 @@ window.E18_LESSON=@@E18_LESSON@@;
   document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-doeform]'); if (!f || !DOE || S.view !== 'win' || !S.run) return; e.preventDefault(); const a = doeA(), g = q => String((f.querySelector(q) || {}).value || '').trim();
     const v = g('#cydday'), tm = g('#cydtime'); a.time = /^\d{2}:\d{2}$/.test(tm) ? tm : ''; a.place = g('#cydplace').replace(/\s+/g, ' ').slice(0, 60); a.day = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
     if (!a.day || a.day < v13Iso(v13Today())) { a.err = a.day ? 'past' : 'need'; a.day = ''; return render('#cyderr', true); } doeMade(); });
-  // ----- step 1 of the end screen, short: the feedback and the class points in one look, the result of the pair folded under it. Every pair, also the slowest,
-  // has sent its feedback before the class minute at 35:00 (time model of run-les.mjs). The parts are those of v1.3. -----
+  // ----- step 1 of the end screen, after the class round (version 1.2): the two feedback taps and Verstuur, 45 seconds before the debrief; the result of the pair is folded
+  // under it. The parts are those of v1.3. -----
   function cyStep1(r) {
-    const h = r.helped || 0;
     const full = v13Step1(r), box = document.createElement('div'); box.innerHTML = full; const take = q => { const e = box.querySelector(q); if (!e) return ''; e.remove(); return e.outerHTML; };
-    const fb = take('.v13-fb'); take('#v13klas'); take('h1'); take('#stopnote');
-    const klas = `<section class="card esc-wide v13-klas" id="cyhelp"><p class="v13-klasn"><b>${h}</b><span>${esc(DOES.helped(h))}</span></p></section>`;
-    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(r.stopped === 'skip' ? t('roomsDone') : t('won'))}</h1><div class="v13-cols"><div class="v13-col">${fb || ''}</div><div class="v13-col">${klas}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details></div></div>`;
+    const fb = take('.v13-fb'), g = cyWat(cyGered()); take('#v13klas'); take('h1'); take('#stopnote');
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(fb && !r.fb.sent ? DOES.fbH : g ? DOES.geredH(g) : fb ? DOES.dank : t('won'))}</h1>${fb || ''}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details>`;
   }
   // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
   // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----
@@ -3756,7 +3774,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<section class="t-card cy-tclock" id="cytclock" aria-labelledby="cytclockh"><h2 id="cytclockh">${esc(CYS.tClockH)}</h2>${CYS.tClockText.map(x => `<p>${esc(x)}</p>`).join('')}
       ${T.code && T.share === true ? `<div class="row"><button class="btn ghost" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${esc(T.stopped ? CYS.tResUndo : CYS.tResBtn)}</button></div>` : ''}</section>`;
   }
-  if (CY) window.E18_CYCLI11 = Object.freeze({ doe: () => JSON.parse(JSON.stringify((S.run && S.run.doe) || null)), info: a => { const f = DOE && doeInfo(a); return f && { tr: f.tr, kind: f.kind, past: f.past, when: f.when.txt, cal: f.cal ? v13Iso(f.cal.dt) : null }; }, ics: a => DOE ? cyIcs(Object.assign({}, a)) : null, klasOk: k => cyKlasOk(k), makeKlas: nee => cyMakeKlas(nee ? LOG.newNoLogCode : LOG.newClassCode), snd: () => v13SndOn, seq: () => BS && BS.seq ? BS.seq.map(x => [x.type, x.id || '']) : null, dbl: () => v13Dbl(), helped: () => { const e = document.querySelector('#cyhelp b'); return e ? Number(e.textContent) : null; } }); // tests only; nothing is sent
+  if (CY) window.E18_CYCLI11 = Object.freeze({ doe: () => JSON.parse(JSON.stringify((S.run && S.run.doe) || null)), info: a => { const f = DOE && doeInfo(a); return f && { tr: f.tr, kind: f.kind, past: f.past, when: f.when.txt, cal: f.cal ? v13Iso(f.cal.dt) : null }; }, ics: a => DOE ? cyIcs(Object.assign({}, a)) : null, klasOk: k => cyKlasOk(k), makeKlas: nee => cyMakeKlas(nee ? LOG.newNoLogCode : LOG.newClassCode), snd: () => v13SndOn, seq: () => BS && BS.seq ? BS.seq.map(x => [x.type, x.id || '']) : null, dbl: () => v13Dbl(), helped: () => S.run ? S.run.helped || 0 : null }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.1 end =====
   // ===== Route 18 cycli v1.2 begin (concept-afwijking 13, versie 1.2, 23 Dec 2026): only with the lesson fields named below; nothing new is sent =====
   // ----- K4: Kort or Gewoon (cycli.kort.keuze and .taken). The pair chooses on the start screen, before the start check; the checks never change. Kort shows the same
@@ -3899,7 +3917,58 @@ window.E18_LESSON=@@E18_LESSON@@;
   // the end line above the own step: what the pair saved, then the pupil
   const cyEindHtml = () => { if (!GE) return ''; const w = cyWat(cyGered()); return `<p class="cy-eind" id="cyeind">${esc(w ? v13Fill(GE.eind, { wat: w }) : GE.eindNul)}</p>`; };
   const cyWaarom = (St, id, v, card) => card.why;
-  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
+  // ----- K3: the class round (cycli.klasronde). Board and laptops have no connection: everybody taps on NU together, then every screen works out by itself which message
+  // is there (krStand is the same function as on the board). The clock is performance.now(), so a change of the computer's clock does not matter; after a reload it goes
+  // on from the time of day. It stands between the boss and the end screen (view 'win', run().kr); a pair still in the boss goes there by itself (after.bossEndSec).
+  // Nothing is sent; the answers stay in this tab. -----
+  const KR = (CY && XC.klasronde) || null, KRV = KR ? KR.leesSec + KR.uitSec : 15, KRN = KR ? KR.vragen.length : 0, KP = Object.assign({ klasronde: 2010, eindscherm: 2115, nabespreken: 2160, strook: 2310, laatzien: 2610, einde: 2700, baasVoor: 3 }, XC.plan || {});
+  const krStand = sec => sec < 0 ? { k: -1, fase: 'wacht' } : sec >= KRV * KRN ? { k: KRN, fase: 'klaar' } : { k: Math.floor(sec / KRV), fase: sec % KRV < KR.leesSec ? 'lees' : 'uit', over: Math.max(0, KR.leesSec - sec % KRV) };
+  const cyPlanAt = k => cyBossEnd() + (KP[k] - KP.klasronde + KP.baasVoor) * 1000; // the moment of the board's plan on this laptop's clock
+  let krPerf = null, krWas = ''; const krS = () => { const r = run(); return r.kr || (r.kr = { t0: 0, van: 0, keus: [] }); };
+  const krSec = () => { const x = krS(); if (!x.t0) return null; if (krPerf == null) krPerf = performance.now() - (now() - x.t0); return (performance.now() - krPerf) / 1000; };
+  const cyRondeOn = r => !!KR && !!r && !r.krKlaar && !r.solo, cyRondeStand = () => { if (!S.run || S.view !== 'win' || !cyRondeOn(S.run)) return null; const s = krSec(); return s == null ? { k: -1, fase: 'start' } : krStand(s); };
+  const KRT = { ding: 'Doen', niet: 'Niet doen', goed: 'Goed! Klap op tafel.', fout: 'Deze keer niet.', laat: 'Te laat. Volgende!', wachtH: 'Straks: de klasronde.', wacht: 'Kijk naar het bord. Tik pas als daar NU staat.', bord: 'Kijk naar het bord.', terug: 'Te vroeg getikt? Terug naar NU', voorbij: 'Is de klasronde voorbij? Ga door', loopt: 'De klasronde loopt al.', kai: 'Kai', daar: 'Daar komt bericht', bezig: 'Kies samen.' };
+  function krTel(n) { const x = krS(); let goed = 0, fout = 0; for (let i = x.van; i < Math.min(n, KRN); i++) { if (x.keus[i] === KR.vragen[i].a) goed++; else fout++; } return { goed, fout, van: KRN - x.van, saldo: KR.saldo - KR.foutKost * fout }; }
+  function cyRondeView(r) {
+    const sec = krSec(), st = sec == null ? null : krStand(sec), x = krS(), T1 = krTel(!st ? 0 : st.fase === 'lees' ? st.k : st.fase === 'uit' ? st.k + 1 : KRN), kop = `<header class="cy-top cy-krkop"><h1 id="v13endh" tabindex="-1">Klasronde</h1><p class="cy-gered" id="krsaldo"><small>${KRT.kai}</small><b>${cyEuro(T1.saldo)}</b></p></header>`;
+    const nrs = (van, lab) => `<div class="kr-nrs" role="group" aria-label="${esc(KR.start.laat)}">${KR.vragen.map((q, i) => i < van ? '' : `<button type="button" class="kr-nr" data-n="${i}">${i + 1}</button>`).join('')}</div>`;
+    let body = '';
+    if (!st) { const los = now() < cyBossEnd() - 1000, laat = now() > cyPlanAt('klasronde') + 25000, g = cyWat(cyGered());
+      body = `<section class="card kr kr-start"><h2 id="krq" tabindex="-1">${esc(laat ? KRT.loopt : KR.start.kop)}</h2><p>${esc(los ? KRT.wacht : laat ? KR.start.laat : KR.start.zin)}</p><button type="button" class="kr-nu" id="nu">${esc(KR.start.knop)}</button>${laat ? nrs(0) : `<p class="note">${esc(KR.start.laat)}</p>${nrs(1)}`}${los && g ? `<p class="note">Gered: ${esc(g)}.</p>` : ''}
+        <button type="button" class="btn ghost small" data-kr="door" id="krdoor"${now() > cyPlanAt('klasronde') + 60000 ? '' : ' hidden'}>${esc(KRT.voorbij)}</button></section>`; }
+    else if (st.fase === 'wacht') body = `<section class="card kr mid"><h2 id="krq" tabindex="-1">${esc(KRT.daar)} 1</h2></section>`;
+    else if (st.fase === 'klaar') body = `<section class="card kr mid${T1.goed * 2 > T1.van ? ' win' : ''}"><h2 id="krq" tabindex="-1">${esc(KR.laptopSlot.replace('€ {saldo}', cyEuro(T1.saldo)).replace('{goed}', T1.goed).replace('van de ' + KRN, 'van de ' + T1.van))}</h2><p class="kr-bord">${esc(KRT.bord)}</p></section>`;
+    else { const q = KR.vragen[st.k], k = x.keus[st.k], ok = k === q.a, pt = `<ol class="kr-pt" aria-hidden="true">${KR.vragen.map((y, i) => `<li class="${i === st.k && st.fase === 'lees' ? 'nu' : i < x.van ? '' : i <= st.k ? x.keus[i] === y.a ? 'ok' : 'no' : ''}">${i + 1}</li>`).join('')}</ol>`;
+      body = st.fase === 'lees' ? `<section class="card kr kr-msg">${pt}<div class="kr-tik" aria-hidden="true"><i id="krtik"></i></div><div class="kr-post kr-${esc(q.app || 'chat')}"><p class="kr-van">${esc(q.van)}</p><h2 id="krq" tabindex="-1">${esc(q.tekst)}</h2></div><div class="kr-2" role="group" aria-label="${esc(KRT.bezig)}"><button type="button" class="kr-k" data-a="1" aria-pressed="${k === 1}">${KRT.ding}</button><button type="button" class="kr-k" data-a="2" aria-pressed="${k === 2}">${KRT.niet}</button></div></section>`
+        : `<section class="card kr kr-uit ${ok ? 'win' : 'mis'}">${pt}<h2 id="krq" tabindex="-1">${esc(ok ? KRT.goed : k ? KRT.fout : KRT.laat)}</h2><p class="kr-ant"><b>${q.a === 1 ? KRT.ding : KRT.niet}.</b> ${esc(q.zin)}</p></section>`; }
+    return kop + body + (st && st.fase !== 'klaar' ? `<p class="kr-terug"><button type="button" class="btn ghost small" data-kr="terug" id="krterug">${esc(KRT.terug)}</button></p>` : '');
+  }
+  function krZet(k) { const x = krS(); x.t0 = now() - KR.reactieMs - k * KRV * 1000; krPerf = performance.now() - KR.reactieMs - k * KRV * 1000; if (!x.keus.length) x.van = k; else x.van = Math.min(x.van, k); krWas = ''; krTick(); }
+  function krKies(a) { const s = krSec(); if (s == null) return; const st = krStand(s); if (st.fase !== 'lees') return; krS().keus[st.k] = a; cyTone(a === 1 ? 1100 : 800, .05); render(`[data-a="${a}"]`, true); krBalk(st); }
+  const krBalk = st => { const b = document.getElementById('krtik'); if (b && st.over != null) b.style.transform = `scaleX(${(st.over / KR.leesSec).toFixed(3)})`; };
+  function krWeg() { const r = run(); r.krKlaar = true; krPerf = null; r.v13end = 1; render('#v13endh'); }
+  function krTick() { // 10 times a second: a new screen only when the message or its phase changes
+    if (S.view !== 'win' || !S.run || !cyRondeOn(S.run)) return; const s = krSec();
+    if (s == null) { const key = 'start' + (now() < cyBossEnd() - 1000) + (now() > cyPlanAt('klasronde') + 25000); if (now() >= cyPlanAt('nabespreken')) return krWeg(); const d = document.getElementById('krdoor'); if (d && d.hidden && now() > cyPlanAt('klasronde') + 60000) d.hidden = false; if (key !== krWas) { const eerst = !krWas; krWas = key; if (!eerst) render('#krq'); } return; }
+    const st = krStand(s); if (s >= KP.eindscherm - KP.klasronde - 15) return krWeg(); // NU comes 15 seconds after the start of the round, so this is the end screen on the board
+    const key = st.k + st.fase; if (key !== krWas) { krWas = key; const ok = st.k >= 0 && st.k < KRN && krS().keus[st.k] === KR.vragen[st.k].a; if (st.fase === 'uit') v13Snd(ok ? 'right' : 'wrong'); else if (st.fase === 'lees') v13Snd('ping'); else if (st.fase === 'klaar') v13Snd('win'); render('#krq'); if (st.fase === 'uit') cyLive((ok ? KRT.goed : KRT.fout) + ' ' + KR.vragen[st.k].zin); } krBalk(st);
+  }
+  function cyEndTick() { // the boss gives way to the class round, also from its first and last screen; then the end screen follows the plan of the board
+    if (!CY || !S.run) return; if (S.view === 'boss' && BS && BS.phase !== 'play' && now() >= cyBossEnd()) { bossClear(); S.view = 'win'; return render('#v13endh'); }
+    if (S.view !== 'win' || cyRondeOn(S.run) || S.run.solo) return; const r = run(); if ((r.v13end || 1) === 3) { if (now() >= cyPlanAt('laatzien') && !(r.auto || {}).laatzien) { r.auto = Object.assign({}, r.auto, { laatzien: 1 }); const m = document.getElementById('cymaatje'); if (m) { m.classList.add('nu'); inView('#cymaatje'); } } return; }
+    const st = r.v13end || 1, klaar = r.fb.sent || !logActive(); // a pair that did not send its feedback stays there: it can go on with the button
+    for (const [k, n] of [['strook', 3], ['nabespreken', 2]]) if (now() >= cyPlanAt(k) && st < n && !(r.auto || {})[k]) { if (st === 1 && !klaar) return; r.auto = Object.assign({}, r.auto, { [k]: 1 }, k === 'strook' ? { nabespreken: 1 } : {}); r.v13end = n; return render('#v13endh'); }
+  }
+  if (CY) { setInterval(krTick, 100); setInterval(cyEndTick, 250); }
+  document.addEventListener('click', e => { if (S.view !== 'win' || !S.run || !cyRondeOn(S.run) || !e.target.closest) return; const b = e.target.closest('#nu,[data-n],[data-a],[data-kr]'); if (!b) return;
+    if (b.id === 'nu') return krZet(0); if (b.dataset.n) return krZet(+b.dataset.n); if (b.dataset.a) return krKies(+b.dataset.a);
+    if (b.dataset.kr === 'terug') { const x = krS(); x.t0 = 0; x.van = 0; x.keus = []; krPerf = null; krWas = ''; return render('#nu'); } if (b.dataset.kr === 'door') return krWeg(); });
+  document.addEventListener('keydown', e => { if (S.view !== 'win' || !S.run || !cyRondeOn(S.run) || e.ctrlKey || e.metaKey || e.altKey) return; const a = e.key === 'ArrowLeft' || e.key === '1' ? 1 : e.key === 'ArrowRight' || e.key === '2' ? 2 : 0; if (a && krSec() != null && krStand(krSec()).fase === 'lees') { e.preventDefault(); krKies(a); } });
+  // ----- K12: Van Kai naar jou (cycli.doe). Two pupils at the same time: one on the laptop, one on the own phone with ?stap=1 (the QR code of the board) or on paper.
+  // On the phone there is no class code, no pair and no log-in: this page makes a run of its own that never sends (klas GEEN) and that a reload finds back in this tab. -----
+  function cySoloGo(back) { if (back && back.run && back.run.solo) return endRestore(back); S.klas = ''; S.resume = null; S.phase = 'end'; S.run = Object.assign(freshRun(), { klas: 'GEEN', solo: true, krKlaar: true, v13end: 3 }); S.view = 'win'; render('#v13endh'); }
+  const cySoloView = r => `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st3 cy-solo">${cyDoeView(r)}</section>`;
+  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), ronde: () => S.run && S.run.kr ? Object.assign({ klaar: !!S.run.krKlaar }, S.run.kr, krTel(KRN)) : null, planAt: k => cyPlanAt(k), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.2 end =====
   // ----- shared pieces -----
   const brand = () => `<a class="brand" href="../${lang === 'nl' ? '' : '?lang=' + lang}"><span class="mark" aria-hidden="true">18</span><span><b>Escape 18</b><small>${esc(L.title)}</small></span></a>`;
@@ -4627,7 +4696,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossInit(r) {
     if (!BS) BS = { finAt: now() };
     const prev = BS || {}, base = bossBase(r), fix = bossFix(r), first = !prev.plays, room = Math.floor(((first ? classEndAt() : prev.deadline || classEndAt()) - now()) / 1000), min = bossSec('minSec', 30);
-    const start = first && CY ? Math.max(CY_BOSS_FLOOR, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: to cyBossEnd, but every pair gets at least CY_BOSS_FLOOR seconds
+    const start = first && CY ? Math.max(0, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossEnd, because the class round starts then
     BS = { phase: 'intro', base, fix, start, capped: fix < base || start < fix, short: first && room < fix + bossSec('introSec', 60), skip: start < min || (!first && room < 2 * min),
       finAt: prev.finAt || now(), deadline: prev.deadline || 0, plays: prev.plays || 0, best: prev.best || 0, rec: bossRecRead(), last: prev.last || null };
   }
@@ -4643,7 +4712,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossBegin(auto) { // auto: little class time left, so no intro to read; a banner above the first item says it
     const first = !(BS && BS.plays); bossInit(run()); if (BS.skip) { render('#bossh'); return; }
     const t0 = now(), fin = BS.finAt + bossSec('introSec', 60) * 1000;
-    Object.assign(BS, { phase: 'play', seq: bossSeq(), i: 0, t0, endAt: t0 + BS.start * 1000, cap: BS.start, deadline: first && CY ? Math.max(classEndAt(), t0 + CY_BOSS_FLOOR * 1000) : first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),
+    Object.assign(BS, { phase: 'play', seq: bossSeq(), i: 0, t0, endAt: t0 + BS.start * 1000, cap: BS.start, deadline: first && CY ? classEndAt() : first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),
       left: 0, paused: false, mail: null, score: 0, streak: 0, maxStreak: 0, right: 0, wrong: 0, helped: 0, fixes: [], sel: {}, res: null, swiped: 0, said: {}, fx: 'in', fb: null, plays: BS.plays + 1, banner: !!auto });
     if (auto) BS.say = t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15));
     render('#bq'); bossFx();
@@ -5583,7 +5652,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (L.check) { S.view = 'check'; S.phase = 'end'; r.chkDraft = {}; render(); } else finish();
   }
   const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0', pro: '#proh', call: '#callh', brief: '#cyh2', mis: '#cyh' };
-  function finish() { const r = run(); r.endSec = elapsed(); plog('end', { sec: r.endSec }); LOG.flush(); clearRun(); if (bossOK(r)) { bossInit(r); S.view = 'boss'; if (BS.short && !BS.skip) bossBegin(true); else render('#bossh'); return; } S.view = 'win'; render(); } // eindbaas: after the end event, nothing logged
+  function finish() { const r = run(); r.endSec = elapsed(); plog('end', { sec: r.endSec }); LOG.flush(); clearRun(); if (bossOK(r)) { bossInit(r); if (CY && BS.skip) { S.view = 'win'; render('#v13endh'); return; } S.view = 'boss'; if (BS.short && !BS.skip) bossBegin(true); else render('#bossh'); return; } S.view = 'win'; render(); } // eindbaas: after the end event, nothing logged
   function checkDone(form) {
     const r = run(), phase = form.dataset.phase, f = form.dataset.f, qs = formQs(f), ans = {};
     let all = true;
@@ -5814,7 +5883,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // L-HASH (4 Dec 2026): #docent or #bord typed behind an open lesson opens the teacher screen or the board, as on a fresh load; without the
   // hash the R3 guard in render() goes back to the start screen. Never in a pupil link (?klas=).
   window.addEventListener('hashchange', () => { if (urlCode) return; if (location.hash === '#docent') { if (S.view !== 'teacher') { S.view = 'teacher'; render(); } } else if (location.hash === '#bord') { if (S.view !== 'proj') { S.view = 'proj'; render(); } } else if (S.view === 'teacher' || S.view === 'proj') render(); });
-  if (bossBack && S.view === 'start') bossRestore(bossBack); else if (endBack && S.view === 'start') endRestore(endBack); else render();
+  if (CY && cySolo) cySoloGo(endBack); else if (bossBack && S.view === 'start') bossRestore(bossBack); else if (endBack && S.view === 'start') endRestore(endBack); else render();
 })();
 
 /* E18-READAID leeshulp (4 Dec 2026), E18-READAID2 (5 Dec 2026, audit): three sizes; read aloud with a voice on this device only, options included. */

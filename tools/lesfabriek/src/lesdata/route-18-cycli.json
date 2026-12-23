@@ -1784,11 +1784,9 @@
   }
  ],
  "debrief": [
-  "Klopt het of klopt het niet? Bespreek het samen. In de klas stem je straks met je vingers: 1 is klopt, 2 is klopt niet.",
-  "Stelling 1. Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
-  "Stelling 2. Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
-  "Stelling 3. Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
-  "Stelling 4. Met havo kun je later soms toch naar de universiteit."
+  "Klopt het of klopt het niet? Stem met je vingers: 1 is klopt, 2 is klopt niet.",
+  "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
+  "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei."
  ],
  "plan": {
   "intro": "Maak je eigen plan. Kies één ding dat je gaat doen, en zet er een datum bij. Zeg je plan tegen je maatje.",
@@ -2124,8 +2122,13 @@
     ],
     [
      "",
-     "Nabespreking: vier stellingen",
-     "1: Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug. 2: Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan. 3: Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari. 4: Klopt. Via het hbo en de propedeuse kan het soms, vaak met extra vakken."
+     "Nabespreking: twee stellingen",
+     "1: Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan. 2: Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari."
+    ],
+    [
+     "",
+     "Reserve: tijd over? 1. Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug. 2. Met havo kun je later soms toch naar de universiteit.",
+     "1: Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug. 2: Klopt. Via het hbo en de propedeuse kan het soms, vaak met extra vakken."
     ]
    ],
    "after": "Start- en eindcheck vorm A: vraag 1 Naar het mbo, het hbo of de universiteit; vraag 2 15 januari; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Een open dag. Vorm B: vraag 1 Verder in het mbo of op het hbo; vraag 2 1 april; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Proefstuderen."
@@ -3571,6 +3574,72 @@
   "_note": "Gok, kijk, doe (structuurproef, concept-afwijking 13). Per zaak: briefing op het bord (video, of de docent leest het script voor), dan een missie op de laptop met twee taken, een briefje met het cijfer, Turbo voor snelle tweetallen en Terugkijken (kost de ster). Vormen uit src/vormen (claude/boss-interactie 6ccc81d): veeg en lijn sturen wat een sort stuurt, schuif een getal, tik wat een spot stuurt, chat wat een single stuurt, kies wat een sort stuurt. De events hebben dezelfde vorm als die puzzeltypen, met eigen q-id's (m1-veeg enzovoort) en de eigen versie van deze pagina. Er wordt niets nieuws verstuurd: geen nieuw event, geen nieuw veld. Het bord (bord.html) is los van de laptops: geen verbinding, niets verstuurd.",
   "board": "bord.html",
   "goalsNote": "De drie doelen staan op het startscherm (zonder datum of regel, zodat de startcheck schoon blijft) en met een vinkje op het eindscherm.",
+  "klasronde": {
+   "_uitleg": "K3 (versie 1.2): de klasronde na de eindbaas, 33:30 tot 35:15. Bord en laptops hebben geen verbinding: iedereen tikt tegelijk op NU, daarna rekent elk scherm zelf uit welk bericht er staat (leesSec lezen en kiezen, uitSec uitslag). a: 1 = doen, 2 = niet doen. autoSec: drukt de docent niet, dan telt het bord na zoveel seconden zelf af. handSec: zolang wacht het bord op het getal van de handen. Niets wordt verstuurd of bewaard.",
+   "leesSec": 10,
+   "uitSec": 5,
+   "reactieMs": 250,
+   "saldo": 500,
+   "foutKost": 100,
+   "autoSec": 30,
+   "handSec": 20,
+   "start": {
+    "kop": "Kai heeft post. Vijf berichten.",
+    "zin": "Vinger boven de knop. Op NU tikt iedereen tegelijk.",
+    "knop": "NU",
+    "laat": "Te laat? Tik het nummer aan zodra het op het bord komt."
+   },
+   "klap": "Goed? Eén klap op tafel!",
+   "vragen": [
+    {
+     "van": "DUO, per mail",
+     "app": "brief",
+     "tekst": "Je beurs stopt vandaag. Log snel in via deze link.",
+     "a": 2,
+     "zin": "DUO zet nooit een link om in te loggen in een mail."
+    },
+    {
+     "van": "Klasgenoot",
+     "app": "chat",
+     "tekst": "Stop je met je studie? Zet je ov dan ook zelf stop, bij een ophaalautomaat.",
+     "a": 1,
+     "zin": "Reis je toch door? Dan betaal je bijna 100 euro per halve maand (2026)."
+    },
+    {
+     "van": "Mentor, 20 maart",
+     "app": "chat",
+     "tekst": "Wil je naar het mbo? Meld je nu aan bij de school zelf.",
+     "a": 1,
+     "zin": "Mbo: uiterlijk 1 april, bij de mbo-school zelf."
+    },
+    {
+     "van": "Huisgenoot, 25 januari",
+     "app": "chat",
+     "tekst": "Van de havo, stoppen in jaar 1? Slaap er nog een maandje over.",
+     "a": 2,
+     "zin": "Van de havo: stop vóór 1 februari, dan kan de beurs een gift worden."
+    },
+    {
+     "van": "Onbekend nummer",
+     "app": "sms",
+     "tekst": "Mag er € 200 via jouw rekening? Jij houdt € 20.",
+     "a": 2,
+     "zin": "Zelfde truc als aan het begin. Strafbaar, en ze kunnen het geld terugeisen."
+    }
+   ],
+   "slot": {
+    "kop": "Hand op: wie had er vier of vijf goed?",
+    "zin": "Elke hand is een klap. Daarna slaan we samen, op drie."
+   },
+   "laptopSlot": "Kai houdt € {saldo} over. {goed} van de 5 goed.",
+   "_bron": {
+    "1": "DUO, Fraude melden (gelezen 23 december 2026): \"Ook zet DUO geen link naar de inlogpagina in de e-mails.\"",
+    "2": "DUO, ov-schuld (gelezen 23 december 2026): \"is de ov-schuld € 96,09 per halve maand in 2026\", daarna € 192,21. nakijken: januari 2027 (bedrag van 2027).",
+    "3": "Rijksoverheid, aanmelden mbo (roMboAanmelden in de lesdata).",
+    "4": "DUO, Stoppen in uw 1e jaar (gelezen 23 december 2026): \"Uw studiefinanciering is vóór 1 februari gestopt.\" Alleen voor wie van havo of vwo komt; wie van het mbo komt, heeft langer (besluit K7).",
+    "5": "Zie kai, bericht 2."
+   }
+  },
   "missions": [
    {
     "room": "z1-kiezen",
@@ -4697,11 +4766,6 @@
   ],
   "debrief": [
    [
-    "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
-    "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
-    true
-   ],
-   [
     "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
     "Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan.",
     false
@@ -4710,6 +4774,13 @@
     "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
     "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
     false
+   ]
+  ],
+  "debriefReserve": [
+   [
+    "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
+    "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
+    true
    ],
    [
     "Met havo kun je later soms toch naar de universiteit.",
@@ -4731,15 +4802,15 @@
    "kastGraceSec": 30,
    "caseSec": 310,
    "lateSec": 600,
-   "stepSec": 75
+   "stepSec": 45
   },
   "doe": {
-   "_note": "Doe het nu (versie 1.1): stap 3 van het eindscherm. Elke leerling kiest de eigen route, haalt de eigen datum uit het geheugen, zet die dag in de eigen agenda (.ics, in de browser gemaakt, zonder naam) en doet één echte stap, of kiest er een dag voor. Er wordt niets verstuurd. Datum en examenjaar: de regels van v13.transfer (v13Reg in de motor). src: een adres uit `sources` van deze les. Stappen met go: de leerling typt de gevonden dag (en als hij wil de tijd en de plek); die komt op de kaart en in het agendabestand. done en go staan op de kaart als de stap in de les is gedaan; card als er een dag voor is gekozen.",
+   "_note": "Doe het nu (versie 1.1): stap 3 van het eindscherm. Elke leerling kiest de eigen route, haalt de eigen datum uit het geheugen, zet die dag in de eigen agenda (.ics, in de browser gemaakt, zonder naam) en doet één echte stap, of kiest er een dag voor. Er wordt niets verstuurd. Datum en examenjaar: de regels van v13.transfer (v13Reg in de motor). src: een adres uit `sources` van deze les. Stappen met go: de leerling typt de gevonden dag (en als hij wil de tijd en de plek); die komt op de kaart en in het agendabestand. done en go staan op de kaart als de stap in de les is gedaan; card als er een dag voor is gekozen. Versie 1.2 (K12, Van Kai naar jou): twee leerlingen tegelijk, een op de laptop en een op de eigen telefoon (route-18-cycli/?stap=1: geen klascode, geen inlog, er wordt niets verstuurd) of op papier. al: wie de stap al deed, helpt het maatje en vraagt thuis een persoon. zien: het maatje kijkt of er een dag op de kaart staat.",
    "step": "Doe het nu",
-   "h": "Doe het nu: één echte stap",
+   "h": "Van Kai naar jou: één echte stap",
    "lead": [
-    "Je maatje vult alvast het papieren strookje in. Daarna wissel je.",
-    "Je weet je route al. Je maatje vult nu het strookje in."
+    "Je maatje doet het ook nu: op de eigen telefoon (QR-code op het bord) of op papier.",
+    "Je maatje is klaar. Nu jij."
    ],
    "who": [
     "Leerling 1",
@@ -4868,6 +4939,20 @@
     "steps nog, gap": "skActiviteiten: \"Een open dag geeft vooral een breed eerste beeld.\"",
     "steps, adressen": "Dezelfde drie adressen als v13.doe.links van versie 1.3 (gelezen 23 december 2026): kiesmbo.nl/opleidingen, studiekeuze123.nl/open-dagen (open dagen, meeloopdagen en proefstuderen) en studiekeuze123.nl/opleidingen.",
     "steps, vooraf aanmelden": "P1 (tekstPatch): Studiekeuze123, Hoe bereid ik me voor op een open dag."
+   },
+   "leadSolo": "Dit is van jou alleen. Er wordt niets verstuurd.",
+   "al": {
+    "knop": "Dit deed ik al",
+    "h": "Mooi. Help je maatje. En vraag thuis één persoon: wat past bij mij? Welke dag?",
+    "card": "Thuis vragen: wat past bij mij?"
+   },
+   "zien": {
+    "h": "Laat zien.",
+    "vraag": "Maatje: staat er een dag op?",
+    "ja": "Ja, er staat een dag op",
+    "nee": "Nee",
+    "gezien": "Gezien door je maatje",
+    "kies": "Kies samen een dag."
    }
   },
   "kort": {

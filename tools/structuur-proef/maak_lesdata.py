@@ -74,7 +74,10 @@ def antwoorden(L, C):
             rows.append([str(z), f"Spoedzaak: {spoed[i]['who']} (na de Turbo)", dict(spoed[i]['options'])[spoed[i]['correct']] + '. ' + spoed[i]['why']])
     dig = {R['id']: str(R['digit']) for R in L['rooms']}
     rows.append(['', '**Code archiefkast**', '**' + ''.join(dig[i] for i in L['kast']['order']) + '** (de volgorde van de jaarplanner)'])
-    rows.append(['', 'Nabespreking: vier stellingen', ' '.join(f"{i}: {a}" for i, (_, a, _y) in enumerate(C['debrief'], 1))])
+    N = ['', 'een', 'twee', 'drie', 'vier']; st = lambda A: ' '.join(f"{i}: {a}" for i, (_, a, _y) in enumerate(A, 1))
+    rows.append(['', f"Nabespreking: {N[len(C['debrief'])]} stellingen", st(C['debrief'])])
+    if C.get('debriefReserve'):
+        rows.append(['', 'Reserve: tijd over? ' + ' '.join(f'{i}. {q}' for i, (q, _, _y) in enumerate(C['debriefReserve'], 1)), st(C['debriefReserve'])])
     return rows
 
 
