@@ -76,7 +76,7 @@
   ].map(([s, h, x, kind]) => ({ s, h, x, kind }));
   function introHtml() {
     const it = INTRO[Math.min(S.sub, INTRO.length - 1)];
-    const art = it.kind === 'gkd' ? `<ol class="b-tiles">${[['1', 'GOK', 'Steek 1 of 2 vingers op'], ['2', 'KIJK', 'korte uitleg op het bord'], ['3', 'DOE', 'de missie op je laptop']].map(([n, h, x]) => `<li><span>${n}</span><b>${h}</b><small>${x}</small></li>`).join('')}</ol>`
+    const art = it.kind === 'gkd' ? `<ol class="b-tiles gkd">${[['1', 'GOK', 'Steek 1 of 2 vingers op'], ['2', 'KIJK', 'korte uitleg op het bord'], ['3', 'DOE', 'de missie op je laptop']].map(([n, h, x]) => `<li><span>${n}</span><b>${h}</b><small>${x}</small></li>`).join('')}</ol>`
       : it.kind === 'goals' ? `<ol class="b-goals">${D.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ol>` : `<div class="b-art">${MO.art(it.kind)}</div>`;
     return `<section class="b-scene b-intro k-${it.kind}"><p class="b-kick">Intro · ${S.sub + 1} van ${INTRO.length}</p><h1>${esc(it.h)}</h1>${it.x ? `<p class="b-lead">${esc(it.x)}</p>` : ''}${art}</section>`;
   }
@@ -148,10 +148,17 @@
   // Klas tegen de Papierberg: at most one minute, hands only (nobody calls a number, no pair is named or compared). First: how many pairs helped KB.bossMin
   // pupils or more in the boss; then the last blow, on three, by the whole class together. One win moment, or a kind result.
   const countBoss = () => `<p class="b-pairs"><button type="button" class="b-btn" data-boss="-1" aria-label="Eén hand minder">−</button> <b id="slotn">${S.boss == null ? '?' : S.boss}</b> <button type="button" class="b-btn" data-boss="1" aria-label="Eén hand meer">+</button> <span>handen</span></p>`;
+  // The win: every paper is in the cabinet. One wide scene, so the end of the class game fills the board.
+  const winHtml = () => { const la = (y, n) => `<rect class="la" x="350" y="${y}" width="300" height="86" rx="10"/>${Array.from({ length: 7 }, (x, i) => `<path class="${(i + n) % 2 ? 'map' : 'map2'}" d="M${364 + i * 39} ${y + 62}V${y + 12 + (i % 3) * 5}h16l5 7h18v${43 - (i % 3) * 5}z"/>`).join('')}<rect class="fr" x="342" y="${y + 40}" width="316" height="52" rx="9"/><rect class="gr" x="470" y="${y + 58}" width="60" height="14" rx="7"/>`;
+    const lk = (x, y) => `<g transform="translate(${x} ${y})"><path class="bg" d="M12 6V-22a20 20 0 0 1 40 0V-14"/><rect class="lk" width="64" height="52" rx="11"/></g>`;
+    return `<svg class="b-win" viewBox="0 -42 1000 480" aria-hidden="true">${Array.from({ length: 14 }, (x, i) => `<path class="ray" transform="rotate(${i * 360 / 14} 500 220)" d="M500 220L455 -330H545Z"/>`).join('')}
+      <rect class="kast" x="326" y="66" width="348" height="352" rx="24"/>${la(86, 0)}${la(194, 1)}${la(302, 0)}${lk(368, 14)}${lk(436, 14)}${lk(504, 14)}${lk(572, 14)}
+      <g class="pap"><path class="bl" d="M92 316h150v92H92z" transform="rotate(-3 167 362)"/><path class="st" d="M128 346q8-9 16 0M186 344q8-9 16 0M146 376q20 16 42-1"/><path class="st" d="M246 372L276 232"/><path class="vl" d="M277 232q34-16 60 2l-12 56q-28-14-58 0z"/></g>
+      <g class="okg"><path class="ok" d="M752 236l52 54 104-128"/></g></svg>`; };
   function fightHtml() {
     const h = S.sub === 2 ? (S.won ? 'De Papierberg is weg!' : 'Wat een klap!') : S.sub === 1 ? 'De laatste klap: op drie, allemaal op tafel!' : `Hand op: wie hielp ${KB.bossMin} leerlingen of meer?`;
     return `<section class="b-scene b-fight${S.won ? ' won' : ''}"><p class="b-kick">De klas tegen de Papierberg</p><h1 id="fh">${esc(h)}</h1>
-      <div class="b-rv"><div class="b-rvb"><div class="b-berg" id="berg"></div>${hpHtml('hp')}</div>${S.sub === 1 ? '<p class="b-count" id="count">3</p>' : ''}</div>
+      <div class="b-rv">${S.won ? `<div class="b-rvb wide">${winHtml()}${hpHtml('hp')}</div>` : `<div class="b-rvb"><div class="b-berg" id="berg"></div>${hpHtml('hp')}</div>`}${S.sub === 1 ? '<p class="b-count" id="count">3</p>' : ''}</div>
       ${S.sub === 0 ? countBoss() : `<p class="b-lead" id="flead">${S.sub === 1 ? 'Iedereen doet mee.' : esc(S.won ? 'Dat deed de hele klas samen.' : `Nog ${rest()} papieren over. Sterk gespeeld.`)}</p>`}${S.won ? `<div class="b-conf" aria-hidden="true">${'<i></i>'.repeat(36)}</div>` : ''}</section>`;
   }
   function setBoss(n) { if (S.phase !== 'berg' || S.sub) return; S.boss = Math.max(0, Math.min(pairs(), n)); save(); const e = $('slotn'); if (e) e.textContent = S.boss; bam(); }

@@ -154,6 +154,15 @@ async function playStep(page, S, P, C, kb, shot, i) {
   }
 }
 
+// One item of the boss, right or wrong, with taps.
+export async function bossItem(page, it, wrong) {
+  if (it.type === 'tf' || it.type === 'ptf') await tap(page, `[data-act="boss-tf"][data-v="${(it.answer !== !!wrong) ? 1 : 0}"]`);
+  else if (it.type === 'tap') { const want = wrong ? [it.options.find(o => !it.correct.includes(o[0]))[0]] : it.correct; for (const v of want) await tap(page, `[data-act="boss-tog"][data-v="${v}"]`); await tap(page, '#bossok'); }
+  else if (it.type === 'sort') { for (const [id] of it.rows) { const w2 = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await page.locator(`input[data-bsort="${id}"][value="${w2}"]`).check(); } await tap(page, '#bossok'); }
+  else if (it.type === 'line') { for (const [id] of it.rows) { const w2 = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await tap(page, `#blc-${id}`); await tap(page, `#bls-${w2}`); } await tap(page, '#bossok'); }
+  else if (it.type === 'slider') { const goal = wrong ? it.answer + 2 : it.answer; const cur = await page.evaluate(() => Number(document.getElementById('bsrange').value)); for (let x = cur; x !== goal; x += goal > cur ? 1 : -1) await tap(page, goal > cur ? '#bsinc' : '#bsdec'); await tap(page, '#bossok'); }
+}
+
 // The boss (eindbaas v1.3 with the forms of claude/boss-interactie): every n-th item wrong, with a modeled time per item.
 export async function playBoss(page, L, P, C, shot = async () => {}) {
   const B = L.boss, norm2 = s => String(s || '').replace(/\s+/g, ' ').trim(); let n = 0, rondes = 0;
@@ -169,11 +178,7 @@ export async function playBoss(page, L, P, C, shot = async () => {}) {
     const q = norm2(await page.locator('#bq').textContent()); const it = B.items.find(x => norm2(x.text || x.prompt) === q); if (!it) throw new Error('boss item not found: ' + q);
     await C.adv(read(P, words(q) + 6) + P.think, `eindbaas ${it.type}`);
     if (await page.evaluate(() => { const e = document.querySelector('[data-boss]'); return !e || e.dataset.boss === 'end'; })) continue;
-    if (it.type === 'tf' || it.type === 'ptf') await tap(page, `[data-act="boss-tf"][data-v="${(it.answer !== !!wrong) ? 1 : 0}"]`);
-    else if (it.type === 'tap') { const want = wrong ? [it.options.find(o => !it.correct.includes(o[0]))[0]] : it.correct; for (const v of want) await tap(page, `[data-act="boss-tog"][data-v="${v}"]`); await tap(page, '#bossok'); }
-    else if (it.type === 'sort') { for (const [id] of it.rows) { const w2 = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await page.locator(`input[data-bsort="${id}"][value="${w2}"]`).check(); } await tap(page, '#bossok'); }
-    else if (it.type === 'line') { for (const [id] of it.rows) { const w2 = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await tap(page, `#blc-${id}`); await tap(page, `#bls-${w2}`); } await tap(page, '#bossok'); }
-    else if (it.type === 'slider') { const goal = wrong ? it.answer + 2 : it.answer; const cur = await page.evaluate(() => Number(document.getElementById('bsrange').value)); for (let x = cur; x !== goal; x += goal > cur ? 1 : -1) await tap(page, goal > cur ? '#bsinc' : '#bsdec'); await tap(page, '#bossok'); }
+    await bossItem(page, it, !!wrong);
   }
   throw new Error('boss: too many steps');
 }
