@@ -22,7 +22,7 @@
   const now = () => Date.now(), KEY = 'e18-bord-cycli-v12', MO = window.E18_MOTOR;
   const PH = ['setup'].concat(D.plan.map(p => p[0])), planAt = k => { const p = D.plan.find(x => x[0] === k); return p ? p[1] : 0; }, label = k => k === 'setup' ? 'Klaarzetten' : (D.plan.find(x => x[0] === k) || [, , k])[2];
   const B = n => D.brief[n - 1], numOf = k => Number((/\d$/.exec(k) || ['0'])[0]);
-  let S = { phase: 'setup', t0: 0, paused: false, pausedAt: 0, at: 0, mode: 'voorlees', snd: true, sub: 0, k: 0, slots: [null, null, null, null], hand: null, last: false, ronde: 0, handAt: 0, klapAt: 0, pairs: 0, won: false, bossEnd: 0, m4End: 0, misAt: {}, misOff: 0, deb: 0, minuten: 45, lapSnd: false, skip: 0, kai: {}, pos: {}, klas: '', files: {}, vid: {}, draft: false };
+  let S = { phase: 'setup', t0: 0, paused: false, pausedAt: 0, at: 0, mode: 'voorlees', snd: true, sub: 0, k: 0, slots: [null, null, null, null], hand: null, last: false, ronde: 0, handAt: 0, klapAt: 0, pairs: 0, won: false, bossEnd: 0, m4End: 0, misAt: {}, misOff: 0, deb: D.debrief.length, wisAt: 0, minuten: 45, lapSnd: false, skip: 0, kai: {}, pos: {}, klas: '', files: {}, vid: {}, draft: false };
   try { const x = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (x && x.v === 3 && PH.includes(x.s.phase)) S = Object.assign(S, x.s, { files: {}, draft: false }); } catch (e) { /* new lesson */ }
   if (S.mode === 'video' && !Object.keys(S.files).length && !D.brief.every(b => (S.vid[b.n] || {}).ok)) S.mode = 'voorlees'; // a reload: video only when the videos were there
   if (!KLAS) KLAS = okKlas(S.klas); else S.klas = KLAS;
@@ -44,9 +44,9 @@
   // ----- a class that is late (D.laat) -----
   const LA = D.laat, endAt = D.plan.at(-1)[1], lateAt = k => Math.max(0, (S.t0 ? (S.at - S.t0) / 1000 : 0) - planAt(k || S.phase)), late = () => S.t0 ? lateAt() : 0; // seconds behind the plan at the start of this phase
   const nLate = () => Math.round(late() / 60);
-  // Nabespreken and Doe het nu share what is left until 45:00: first Doe het nu (doeMin to doeVol), the rest goes to the statements
-  const debN = () => { const left = endAt - (S.at - S.t0) / 1000, doe = Math.max(LA.doeMin, Math.min(LA.doeVol, left - 160)); return Math.max(1, Math.min(D.debrief.length, Math.floor((left - doe) / LA.stelSec))); };
-  const deb = () => D.debrief.slice(0, S.deb || D.debrief.length);
+  // Nabespreken, the real step (strook) and Laat zien share what is left until 45:00
+  const debN = (t = (S.at - S.t0) / 1000) => { const vrij = endAt - t - LA.laatKort, n = D.debrief.length; return vrij >= LA.stap2 + n * LA.stelSec ? n : vrij >= LA.stap1 + LA.stelSec ? 1 : 0; }, nabEnd = () => Math.max(planAt('strook'), (S.at - S.t0) / 1000 + deb().length * LA.stelSec); // the real step goes first
+  const deb = () => D.debrief.slice(0, S.deb);
   const say = x => { const e = $('say'); e.textContent = ''; setTimeout(() => { e.textContent = x; }, 50); };
 
   // ----- sound (WebAudio, synthesized; nothing is loaded) -----
@@ -62,17 +62,17 @@
     drum: () => { for (let i = 0; i < 14; i++) noise(.05, .18 + i * .015, i * .085, 200); }, hit: k => { tones([[150 + 260 * (k || 0), 0, .16, .4], [90 + 180 * (k || 0), .04, .2, .3]], 'square'); noise(.09, .3, 0, 700); }, sprint: () => tones([[587, 0, .1], [587, .13, .1], [880, .26, .4]], 'square'), soft: () => tones([[900, 0, .05, .06]], 'sine'), ding: () => tones([[1318, 0, .7, .2], [1975, 0, .6, .12]], 'sine'), bonk: () => tones([[180, 0, .3, .3], [110, .05, .3, .2]], 'sine') };
 
   // ----- phases -----
-  const TIMED = ['startcheck', 'eindcheck', 'eindbaas', 'eindscherm', 'nabespreken', 'strook']; // these keep their clock when the teacher goes back and forth
+  const TIMED = ['startcheck', 'eindcheck', 'eindbaas', 'eindscherm', 'nabespreken', 'strook', 'laatzien']; // these keep their clock when the teacher goes back and forth
   function go(k, how) {
     const v = $('bv'); if (v) { try { v.pause(); } catch (e) { /* no video */ } }
     const from = S.phase, n0 = from.startsWith('mis') ? numOf(from) : 0, back = PH.indexOf(k) < PH.indexOf(from); armed = 0;
     if (n0 && back && inPhase() < 20) delete S.misAt[n0]; // started by mistake and back within 20 seconds: next time the clock starts again
-    if (k === 'intro' && !S.t0) S.t0 = now() - (45 - S.minuten) * 60000; if (k === 'intro') { S.slots = [null, null, null, null]; S.hand = null; S.last = false; S.won = false; S.ronde = 0; krPerf = null; S.bossEnd = 0; S.m4End = 0; S.misAt = {}; S.misOff = 0; S.deb = 0; if (!back) { S.kai = {}; S.pos = {}; } }
+    if (k === 'intro' && !S.t0) S.t0 = now() - (45 - S.minuten) * 60000; if (k === 'intro') { S.slots = [null, null, null, null]; S.hand = null; S.last = false; S.won = false; S.ronde = 0; krPerf = null; S.bossEnd = 0; S.m4End = 0; S.misAt = {}; S.misOff = 0; S.deb = D.debrief.length; if (!back) { S.kai = {}; S.pos = {}; } }
     if (!n0) S.pos[from] = { sub: S.sub, k: S.k, at: S.at }; const was = S.pos[k]; // a wrong arrow is undone with the other arrow: the phase goes on where it was
     S.phase = k; S.at = now(); S.sub = 0; S.k = 0; if (was && k !== 'setup' && k !== 'intro') { S.sub = was.sub; S.k = was.k; if (TIMED.includes(k)) S.at = was.at; }
     if (k === 'intro') { S.skip = 0; if (back) S.skip = inAt[IN.length - 1]; else introStart(); inKey = ''; }
     if (k.startsWith('mis')) { const n = numOf(k), t = S.misAt[n]; if (t) { S.at = t.at; S.misOff = t.off; } else { S.misOff = n === 4 && lateAt(k) >= LA.kort4Vanaf ? LA.kort4Sec : 0; S.misAt[n] = { at: S.at, off: S.misOff }; } if (n === 4) { S.m4End = S.at + (B(4).sec - S.misOff) * 1000; S.bossEnd = S.m4End + D.after.bossEndSec * 1000; } }
-    if (k === 'nabespreken') S.deb = debN();
+    if (k === 'nabespreken' && !was) S.deb = Math.max(1, debN()); if (k === 'laatzien' && !was) lz = { h: null, t: null };
     save(); render(); $('stage').focus({ preventScroll: true }); say(label(k));
     if (how === 'key' && k.startsWith('brief') && S.mode === 'video') playVideo();
     if (k.startsWith('reveal') || k === 'kast') SFX.unlock(); else if (k.startsWith('mis')) SFX.klap(); else if (k !== 'setup') SFX.whoosh();
@@ -90,7 +90,7 @@
   const qrHtml = () => { if (!KLAS || !MO || !MO.qr) return ''; const M = MO.qr.qr(link()), n = M.length + 8; return `<div class="b-qr"><svg viewBox="0 0 ${n} ${n}" role="img" aria-label="QR-code met de link naar de les en de klascode" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${MO.qr.qrPath(M)}" fill="#000"/></svg><small>Scan: de klascode staat er al in</small></div>`; };
   const big = (n, x) => `<p class="b-num">${esc(n)}</p>${x ? `<p class="b-sub2">${esc(x)}</p>` : ''}`;
 
-  const BLOKKEN = [['intro', 'Start'], ['brief1', 'Zaak 1'], ['brief2', 'Zaak 2'], ['brief3', 'Zaak 3'], ['brief4', 'Zaak 4'], ['kast', 'Kast en eindbaas'], ['klasronde', 'Klasronde, praten'], ['strook', 'Doe het nu']];
+  const BLOKKEN = [['intro', 'Start'], ['brief1', 'Zaak 1'], ['brief2', 'Zaak 2'], ['brief3', 'Zaak 3'], ['brief4', 'Zaak 4'], ['kast', 'Kast en eindbaas'], ['klasronde', 'Klasronde, praten'], ['strook', 'Nu jij']];
   const euro = n => (n < 0 ? 'min ' : '') + '€ ' + String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g, '.');
   // a sentence that lights up word by word, in reading speed: the class reads along, with or without a teacher who reads it aloud
   const woorden = x => esc(x).split(' ').map(w => `<i>${w}</i>`).join(' ');
@@ -194,24 +194,15 @@
       <div class="b-plan"><p class="b-kick">${esc(P.title)}</p><ol>${P.rows.map(([ic, x]) => `<li><i class="ic ic-${esc(ic)}" aria-hidden="true"></i>${esc(x)}</li>`).join('')}</ol></div>
       <p class="b-small">Kast open? Ga meteen door naar de eindcheck. <span id="kleft">${left > 0 ? `Over ${mmss(left)} gaat iedereen.` : 'Tijd voor de eindcheck.'}</span></p></section>`;
   }
+  const naStap = () => debN(clock()) ? 'nabespreken' : 'strook'; // a class that is very late goes straight to the real step
   const stepLeft = () => Math.max(D.after.stepSec - inPhase(), Math.max(0, planAt('nabespreken') - (S.at - S.t0) / 1000) - inPhase()); // to 36:00; a late class goes on as soon as step 1 fits
   const kastLeft = () => (S.m4End ? (S.m4End - (S.paused ? S.pausedAt : now())) / 1000 : -inPhase()) + D.after.kastSec; // as on the laptops: from the end of mission 4
   function timedHtml(kick, h, x, sec, extra) { const left = sec - inPhase(); return `<section class="b-scene"><p class="b-kick">${esc(kick)}</p><h1>${esc(h)}</h1>${x ? `<p class="b-lead">${esc(x)}</p>` : ''}<p class="b-timer small" id="ptimer">${mmss(left)}</p>${extra || ''}</section>`; }
   function debriefHtml() {
     const k = S.k, s = S.sub, n = deb().length;
-    if (k >= n) return `<section class="b-scene"><p class="b-kick">Nabespreken · tot slot</p><h1>${esc(D.debriefClose)}</h1><p class="b-lead">Eén of twee leerlingen vertellen. Daarna doet iedereen één echte stap.</p></section>`;
-    const [st, ans, yes] = D.debrief[k]; // MUST 6: two statements are true, two are not
+    const [st, ans, yes] = D.debrief[Math.min(k, n - 1)] || D.debrief[0];
     return `<section class="b-scene b-deb"><p class="b-kick">Stelling ${k + 1} van ${n}</p><h1 class="b-stel">${esc(st)}</h1><ol class="b-two"><li class="${s === 2 ? (yes ? 'ok' : 'no') : ''}"><span>1</span>klopt</li><li class="${s === 2 ? (yes ? 'no' : 'ok') : ''}"><span>2</span>klopt niet</li></ol>
-      ${s === 0 ? '<p class="b-go">Overleg 20 seconden. Druk op spatie: aftellen.</p>' : s === 1 ? '<p class="b-count" id="count">3</p>' : `<p class="b-ans" id="ans">${esc(ans)}</p>`}</section>`;
-  }
-  // Doe het nu (version 1.1): the last minutes, each pupil one real step on the laptop, or on the paper slip. The clock runs to class minute 45:00
-  // (at least 90 seconds, at most 6 minutes); halfway: change places; the last half minute: hands up. At 0:00 the board goes to the end by itself.
-  const bossSec = () => S.bossEnd ? Math.max(10, Math.min(360, (S.bossEnd - S.at) / 1000)) : 150; // the boss on the laptops ends a fixed time after mission 4
-  const doeAll = () => Math.min(360, Math.max(90, endAt - (clock() - inPhase()))), doe1 = () => doeAll() < LA.doe2, doeAt = () => { const el = inPhase(), all = doeAll(); return Math.max(S.sub, el >= all - 30 ? 2 : !doe1() && el >= (all - 30) / 2 ? 1 : 0); }; // doe1: too short for two pupils on one laptop
-  function doeHtml() {
-    const s = doeAt(), left = doeAll() - inPhase(), foot = `<p class="b-lead">${s === 2 ? 'Nog bezig? Schrijf je stap en je dag op je strookje.' : doe1() ? 'Leerling 1 op de laptop. Leerling 2 op het papieren strookje.' : 'Je maatje vult ondertussen het strookje in.'}</p>`, tm = `<p class="b-timer small" id="dtimer">${mmss(left)}</p>`;
-    if (s === 2) return `<section class="b-scene b-doe"><p class="b-kick">Doe het nu · tot slot</p><h1>Hand op: wie deed de stap al?</h1><p class="b-lead">En wie heeft er een dag voor gekozen?</p>${tm}${foot}</section>`;
-    return `<section class="b-scene b-doe"><p class="b-kick">Doe het nu · ${doe1() ? 'allebei tegelijk' : `leerling ${s ? 2 : 1} op de laptop`}</p><h1>${s ? 'Wissel! Nu je maatje.' : 'Zet nu één echte stap'}</h1><ol class="b-tiles small">${[['1', 'Kies je route'], ['2', 'Zet je dag in je agenda'], ['3', 'Doe je stap'], ['4', 'Of kies een dag']].map(([n, x]) => `<li><span>${n}</span><b>${x}</b></li>`).join('')}</ol>${tm}${foot}</section>`;
+      ${s === 0 ? `<p class="b-go">Overleg met je maatje.</p>${RM() ? '' : '<div class="kai-tik b-over"><i></i></div>'}` : s === 1 ? '<p class="b-count" id="count">3</p>' : `<p class="b-ans" id="ans">${esc(ans)}</p>`}</section>`;
   }
   // ----- the boss on the laptops, version 1.2: something calm to follow on the board that needs no connection. The Papierberg shrinks with the clock
   // (berg.tijd), the cabinet fills, and one short line now and then (bordbaas). The only sound is the sprint at the end. Then the class round by itself.
@@ -272,6 +263,48 @@
     if (fase || S.sub === 4) return go('eindscherm', 'key'); if (S.sub === 2) krKlap();
   }
   const countBoss = () => `<p class="b-pairs"><button type="button" class="b-btn" data-boss="-1" aria-label="Eén hand minder">−</button> <b id="slotn">${S.hand == null ? '?' : S.hand}</b> <button type="button" class="b-btn" data-boss="1" aria-label="Eén hand meer">+</button> <span>handen</span></p>`;
+  // ----- K12, version 1.2: "Van Kai naar jou" (vankai), 38:30 to 43:30: every pupil one real step, two at the same time (laptop, own phone or paper), change
+  // places halfway. Then "Laat zien" (laatzien) to 45:00: the partner looks at one thing, hands up, the last folder. The time runs back from 45:00.
+  const VK = D.vankai, LZ = D.laatzien, sinds0 = () => (S.at - S.t0) / 1000;
+  const bossSec = () => S.bossEnd ? Math.max(10, Math.min(360, (S.bossEnd - S.at) / 1000)) : 150; // the boss on the laptops ends a fixed time after mission 4
+  const lzNa = () => endAt - sinds0() >= LA.laatVol ? LA.laatSec : LA.laatKort, doeAll = () => Math.max(60, endAt - lzNa() - sinds0()), doe1 = () => doeAll() < LA.wisselVanaf; // doe1: too short to change places
+  function vkHtml() {
+    if (S.sub === 0) return `<div class="kai-sc vk-start"><h1>${esc(VK.start.kop)}</h1><div class="kai-rij"><div class="kai-tel af" aria-hidden="true"><small>Kai</small><b>✓</b></div><p class="vk-pijl" aria-hidden="true">→</p><div class="kai-tel" aria-hidden="true"><small>jij</small><b>?</b></div></div></div>${zinBalk(VK.start.zin)}`;
+    if (S.sub === 2) return `<div class="kai-sc"><p class="kr-groot klein">${esc(VK.wissel.kop)}</p></div>${zinBalk(VK.wissel.zin)}`;
+    const M = MO.qr.qr(new URL(VK.telefoon, /^https?:$/.test(location.protocol) ? new URL('./', location.href) : 'https://' + D.url).href), n = M.length + 8, art = { 0: MO.art('start'), 1: `<svg class="vk-qr" viewBox="0 0 ${n} ${n}" role="img" aria-label="QR-code voor je eigen telefoon" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${MO.qr.qrPath(M)}" fill="#000"/></svg>`, 2: MO.art('stap') };
+    return `<div class="kai-sc vk"><div class="vk-kop"><h1>${esc(VK.kop)}</h1><p class="b-timer" id="dtimer">${mmss(doeAll() - inPhase())}</p></div><ol class="vk-wie">${VK.wie.map(([a, b], i) => `<li class="w${i}">${art[i]}<b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol><ol class="vk-stap">${VK.stappen.map((x, i) => `<li><span>${i + 1}</span>${esc(x)}</li>`).join('')}</ol></div>${zinBalk('')}`;
+  }
+  let vkKey = '', lz = { h: null, t: null }; // the two numbers of Laat zien live only here: not in sessionStorage, not in a request
+  const vkZet = n => { S.sub = n; if (n === 2) S.wisAt = now(); save(); vkTick(true); (n === 2 ? SFX.fanfare : SFX.whoosh)(); };
+  function vkTick(nu) {
+    const e = $('vk'); if (!e) return; const el = inPhase(), all = doeAll(), left = all - el; if (left <= 0) { SFX.gong(); return go('laatzien'); }
+    if (!S.paused && nu !== true) { if (S.sub === 0 && el >= VK.startSec) return vkZet(1); if (S.sub === 1 && !doe1() && el >= all / 2) return vkZet(2); if (S.sub === 2 && now() - S.wisAt >= VK.wisselSec * 1000) return vkZet(3); }
+    if (vkKey !== String(S.sub)) { vkKey = String(S.sub); e.innerHTML = vkHtml(); say((e.querySelector('h1,.kr-groot') || {}).textContent + '. ' + $('kzin').textContent); hint(); }
+    const t = $('dtimer'); if (!t) return; t.textContent = mmss(left); const r = VK.tekst.filter(x => left <= x[0] && !(doe1() && x[0] === 140)).at(-1)[1], z = $('kzin'); if (z.textContent !== r) z.textContent = r;
+  }
+  const vkVerder = () => S.sub === 3 || S.sub === 1 && doe1() ? go('laatzien', 'key') : vkZet(S.sub + 1);
+  const vkTerug = () => S.sub === 0 ? step(-1) : vkZet(S.sub === 3 ? 1 : S.sub - 1);
+  // Laat zien. S.sub: 0 show, 1 hands, 2 how many pupils, 3 the result and the last folder, 4 the closing line
+  const lzLen = () => Math.max(30, Math.min(LA.laatSec, endAt - sinds0())), lzTot = () => lz.t == null ? 2 * pairs() : lz.t;
+  const mapSvg = `<svg class="lz-map" viewBox="0 0 300 200" aria-hidden="true"><path d="M10 40V24a12 12 0 0 1 12-12h78l22 22h156a12 12 0 0 1 12 12v130a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12z"/><rect x="42" y="82" width="216" height="62" rx="8"/><path class="l" d="M118 128h122"/><text x="54" y="124">naam</text></svg>`;
+  const kaartSvg = `<svg class="lz-kaart" viewBox="0 0 220 260" aria-hidden="true"><rect x="8" y="8" width="204" height="244" rx="18"/><path class="l" d="M36 44h120M36 68h148"/><g class="d"><rect x="52" y="104" width="116" height="104" rx="12"/><path d="M52 134h116M80 92v22M140 92v22"/><path class="v" d="M84 170l20 20 38-42"/></g></svg>`;
+  function lzHtml() {
+    const h = lz.h, t = lzTot(), hand = S.sub === 1 || S.sub === 2;
+    if (S.sub === 0) return `<div class="kai-sc"><h1>${esc(LZ.kop)}</h1><div class="kai-rij lz-rij">${kaartSvg}<div class="b-art">${MO.art('rol')}</div></div></div>${zinBalk(LZ.zin)}`;
+    if (hand) return `<div class="kai-sc kr-hand"><h1>${esc(LZ.hand)}</h1><p class="lz-tel"><span class="${S.sub === 1 ? 'nu' : ''}"><button type="button" class="b-btn" data-lz="-1" aria-label="Eén minder">−</button><b id="lzh">${h == null ? '?' : h}</b><button type="button" class="b-btn" data-lz="1" aria-label="Eén meer">+</button><small>handen</small></span><i>van</i><span class="${S.sub === 2 ? 'nu' : ''}"><button type="button" class="b-btn" data-lt="-1" aria-label="Eén leerling minder">−</button><b id="lzt">${t}</b><button type="button" class="b-btn" data-lt="1" aria-label="Eén leerling meer">+</button><small>leerlingen</small></span></p></div>${zinBalk(LZ.handzin)}`;
+    if (S.sub === 3) return `<div class="kai-sc lz-uit"><h1>${esc(h == null ? LZ.leeg : h >= t ? LZ.alle : LZ.uit.replace('{h}', h).replace('{t}', t))}</h1><div class="kai-rij">${mapSvg}<div class="lz-kast">${kastSvg(MAPPEN)}</div></div></div>${zinBalk(LZ.map)}`;
+    return `<div class="kai-sc lz-slot"><h1>${esc(LZ.slot)}</h1><div class="lz-kast dicht">${kastSvg(MAPPEN)}</div></div>${zinBalk(LZ.slotzin)}`;
+  }
+  let lzKey = '';
+  const lzZet = n => { typed = { at: 0, v: 0 }; S.sub = n; save(); lzTick(true); (n === 3 ? SFX.fanfare : n === 4 ? SFX.unlock : SFX.whoosh)(); };
+  function lzTick(nu) {
+    const e = $('lz'); if (!e) return; const el = inPhase(), f = lzLen() / LA.laatSec; if (el >= lzLen()) { SFX.gong(); return go('einde'); }
+    if (!S.paused && nu !== true) { if (S.sub === 0 && el >= LZ.handVanaf * f) return lzZet(1); if (S.sub < 3 && el >= LZ.uitVanaf * f && (lz.h == null || now() - typed.at > 6000)) return lzZet(3); if (S.sub === 3 && el >= LZ.slotVanaf * f) return lzZet(4); }
+    if (lzKey !== String(S.sub)) { lzKey = String(S.sub); e.innerHTML = lzHtml(); document.body.classList.toggle('goed', S.sub >= 3); say(e.querySelector('h1').textContent + '. ' + $('kzin').textContent); hint(); }
+  }
+  const lzTyp = d => { const wat = S.sub === 2 ? 't' : 'h'; typed = { v: now() - typed.at < 1300 && typed.v ? Math.min(99, typed.v * 10 + d) : d, at: now() }; lzZetGetal(wat, typed.v); };
+  function lzZetGetal(wat, v) { lz[wat] = Math.max(0, Math.min(60, v)); typed.at = now(); if (lz.h != null && wat === 'h' && lz.h > lzTot()) lz.t = lz.h; const a = $('lzh'), b = $('lzt'); if (a) a.textContent = lz.h == null ? '?' : lz.h; if (b) b.textContent = lzTot(); SFX.tick(); }
+  const lzVerder = () => S.sub === 1 && lz.h == null ? lzZet(3) : S.sub === 4 ? go('einde', 'key') : lzZet(S.sub + 1), lzTerug = () => S.sub === 0 ? step(-1) : lzZet(S.sub === 3 && lz.h == null ? 1 : S.sub - 1);
   // The win: every paper is in the cabinet. One wide scene, so the end of the class game fills the board.
   const winHtml = () => {
     return `<svg class="b-win" viewBox="0 -42 1000 480" aria-hidden="true">${Array.from({ length: 14 }, (x, i) => `<path class="ray" transform="rotate(${i * 360 / 14} 500 220)" d="M500 220L455 -330H545Z"/>`).join('')}
@@ -311,9 +344,9 @@
     else if (k === 'klasronde') h = '<section class="b-kai" id="kr"></section>';
     else if (k === 'eindscherm') h = `<section class="b-scene"><p class="b-kick">Op je laptop · nog <span id="stimer">${mmss(stepLeft())}</span></p><h1>Twee tikken. Dan Verstuur.</h1><ol class="b-tiles">${[['1', 'Hoe leuk?'], ['2', 'Hoeveel geleerd?'], ['3', 'Verstuur']].map(([n, x]) => `<li><span>${n}</span><b>${x}</b></li>`).join('')}</ol><p class="b-lead">Eerlijk antwoord helpt ons het meest.</p></section>`;
     else if (k === 'nabespreken') h = debriefHtml();
-    else if (k === 'strook') h = doeHtml();
+    else if (k === 'strook') h = '<section class="b-kai" id="vk"></section>'; else if (k === 'laatzien') h = '<section class="b-kai" id="lz"></section>';
     else h = `<section class="b-scene"><p class="b-kick">Einde</p><h1>Dank jullie wel!</h1>${S.won ? '<p class="b-lead">De Papierberg is weg. Dat deed de hele klas samen.</p>' : ''}<p class="b-lead">Laat je kaart thuis zien.</p></section>`;
-    $('stage').innerHTML = h; top(); hint(); hpShow(); if (k.startsWith('brief') && S.mode !== 'video') wirePodium(n); if (k.startsWith('brief') && S.mode === 'video') wireVideo(n); if (k === 'setup') probe(); document.body.classList.toggle('in-kai', k === 'intro' || k === 'klasronde'); document.body.classList.remove('rood', 'goed'); if (k === 'intro') { inKey = ''; introTick(); } if (k === 'klasronde') { krKey = ''; krTick(true); } if (k === 'eindbaas') { bbVol = -1; bbTekst = ''; lastSec = -1; bossTick(); }
+    $('stage').innerHTML = h; top(); hint(); hpShow(); if (k.startsWith('brief') && S.mode !== 'video') wirePodium(n); if (k.startsWith('brief') && S.mode === 'video') wireVideo(n); if (k === 'setup') probe(); document.body.classList.toggle('in-kai', ['intro', 'klasronde', 'strook', 'laatzien'].includes(k)); document.body.classList.remove('rood', 'goed'); if (k === 'intro') { inKey = ''; introTick(); } if (k === 'klasronde') { krKey = ''; krTick(true); } if (k === 'strook') { vkKey = ''; vkTick(true); } if (k === 'laatzien') { lzKey = ''; lzTick(true); } if (k === 'eindbaas') { bbVol = -1; bbTekst = ''; lastSec = -1; bossTick(); }
     if (k === 'kast' || k.startsWith('reveal')) setTimeout(() => document.querySelectorAll('.b-lock.anim').forEach(l => l.classList.add('go')), RM() ? 0 : 400);
   }
   function top() {
@@ -342,8 +375,9 @@
     else if (k === 'klasronde') x = S.sub === 0 ? (krLoopt() ? 'De ronde loopt nog: pijl rechts gaat terug. Opnieuw beginnen: spatie.' : `Alle vingers boven de knop? Spatie. Over ${Math.max(0, Math.ceil(KR.autoSec - inPhase()))} seconden telt het bord zelf af.`)
       : S.sub === 1 ? (armed && now() - armed <= 2000 ? 'Nog een keer pijl rechts? Dan stopt de ronde op het bord.' : 'U hoeft niets te doen. Klap mee als het goed is.') : S.sub === 2 ? 'Tel de handen en typ het getal. Spatie: de laatste klap.' : S.sub === 3 ? 'Tel hardop mee: drie, twee, een.' : 'Spatie: verder. Het bord gaat ook vanzelf.';
     else if (k === 'eindscherm') x = 'Zeg: tik nu op Verstuur. Het bord gaat vanzelf naar de nabespreking.';
-    else if (k === 'strook') x = doe1() ? 'Er is tijd voor een leerling op de laptop. De ander schrijft op het strookje.' : 'Halverwege zegt het bord: wissel. Loop rond. Spatie: eerder verder.';
-    else if (k === 'nabespreken') x = (deb().length < D.debrief.length ? `${wie}Vandaag ${deb().length === 1 ? 'een stelling' : deb().length + ' stellingen'}. ` : '') + (S.k >= deb().length ? 'Laat een leerling vertellen. Spatie: Doe het nu.' : S.sub === 0 ? 'Laat de klas overleggen. Spatie: aftellen.' : S.sub === 1 ? 'Vingers op. Spatie: het antwoord.' : 'Lees het antwoord voor. Spatie: verder.');
+    else if (k === 'strook') x = S.sub === 0 ? 'Lees voor. Het bord gaat vanzelf verder.' : S.sub === 2 ? 'Laat de klas wisselen. Wie een telefoon heeft, gaat door.' : doe1() ? 'Loop rond. Er is geen tijd voor een wissel. Het bord gaat vanzelf verder.' : S.sub === 1 ? 'Loop rond. Telefoons mogen even. Halverwege zegt het bord: wissel.' : 'Loop rond. Vraag: welke dag kies jij? Het bord gaat vanzelf verder.';
+    else if (k === 'laatzien') x = S.sub === 0 ? 'Laat maatjes elkaars kaart zien. Spatie: handen op.' : S.sub === 1 ? 'Typ het aantal handen. Spatie: verder. Niets typen mag ook.' : S.sub === 2 ? 'Klopt het aantal leerlingen? Anders typen. Spatie: de uitslag.' : S.sub === 3 ? 'Schrijf de twee getallen op uw A4. Het bord bewaart ze niet.' : 'Lees voor. Het bord sluit de les om 45:00.';
+    else if (k === 'nabespreken') x = (deb().length < D.debrief.length ? `${wie}Vandaag een stelling. ` : '') + (S.sub === 0 ? 'Laat de klas overleggen. Spatie: aftellen.' : S.sub === 1 ? 'Vingers op. Spatie: het antwoord.' : `Lees het antwoord voor. Spatie: ${S.k >= deb().length - 1 ? 'Van Kai naar jou.' : 'de volgende.'}`);
     const e = $('hint'); if (e.textContent !== x) e.textContent = x;
   }
   // ----- the video: pause at the guess, on at the teacher's space, to the mission at the end -----
@@ -370,12 +404,12 @@
     if (k.startsWith('brief')) { if (S.sub >= zinN - 1) return go('mis' + n, 'key'); S.sub++; save(); zin(n); return; }
     if (k === 'reveal3' && S.sub < 2) { S.sub++; save(); render(); (S.sub === 1 ? SFX.whoosh : SFX.ding)(); return; }
     if (k === 'klasronde') return krVerder(false);
-    if (k === 'strook') { const x = doeAt(); if (x < 2) { S.sub = doeSub = doe1() ? 2 : x + 1; save(); render(); (x ? SFX.ding : SFX.fanfare)(); return; } return go('einde', 'key'); }
-    if (k === 'nabespreken') { if (S.k >= deb().length) return go('strook', 'key'); if (S.sub === 0) { S.sub = 1; save(); render(); countdown(); return; } if (S.sub === 1) { S.sub = 2; save(); render(); SFX.ding(); return; } S.k++; S.sub = 0; save(); render(); SFX.whoosh(); return; }
+    if (k === 'eindscherm') return go(naStap(), 'key'); if (k === 'strook') return vkVerder(); if (k === 'laatzien') return lzVerder();
+    if (k === 'nabespreken') { if (S.sub === 0) { S.sub = 1; save(); render(); countdown(); return; } if (S.sub === 1) { S.sub = 2; save(); render(); SFX.ding(); return; } if (S.k >= deb().length - 1) return go('strook', 'key'); S.k++; S.sub = 0; save(); render(); SFX.whoosh(); return; }
     step(1);
   }
   function terug() { // one step back within the phase, else the phase before
-    const k = S.phase; if (k === 'intro') return introTerug(); if (k === 'klasronde') return krTerug();
+    const k = S.phase; if (k === 'intro') return introTerug(); if (k === 'klasronde') return krTerug(); if (k === 'strook') return vkTerug(); if (k === 'laatzien') return lzTerug();
     if (k.startsWith('brief') && S.mode !== 'video' && S.sub > 0) { S.sub--; save(); return zin(numOf(k)); }
     if (k === 'reveal3' && S.sub > 0) { S.sub--; save(); return render(); }
     if (k === 'nabespreken' && (S.sub || S.k)) { if (S.sub) S.sub = 0; else { S.k--; S.sub = 2; } save(); return render(); }
@@ -383,7 +417,7 @@
   }
   function countdown(then) { let c = 3; SFX.drum(); const iv = setInterval(() => { const e = $('count'); if (!e) return clearInterval(iv); c--; if (c > 0) { e.textContent = String(c); SFX.tick(); } else { clearInterval(iv); if (then) return then(); e.textContent = 'Vingers op!'; e.classList.add('go'); SFX.klap(); } }, 1000); }
   // ----- the clock: the class minute, the mission clock (to the reveal at 0:00), the intro scenes -----
-  let lastSec = -1, lastIntro = -1, doeSub = -1;
+  let lastSec = -1;
   function tick() {
     if (!S.t0) return; top(); if (S.paused) return; const k = S.phase, el = inPhase();
     if (k.startsWith('brief')) { const v = $('bv'), g = S.vid[numOf(k)]; if (v && g && !v.paused) { g.at = v.currentTime; if (Math.round(v.currentTime) % 3 === 0) save(); } }
@@ -394,8 +428,8 @@
       if (left <= 0) { SFX.gong(); go(n < 4 ? 'reveal' + (n + 1) : 'kast'); } return; }
     if (k === 'klasronde') return;
     if (k === 'eindbaas') return bossTick();
-    if (k === 'strook') { const left = doeAll() - el, x = doeAt(), e = $('dtimer'); if (left <= 0) { SFX.gong(); return go('einde'); } if (x !== doeSub) { if (doeSub >= 0 && x > doeSub) { render(); (x === 1 ? SFX.fanfare : SFX.ding)(); say(x === 1 ? 'Wissel. Nu je maatje.' : 'Hand op: wie deed de stap al?'); } doeSub = x; } if (e) e.textContent = mmss(left); return; } doeSub = -1;
-    const se = $('stimer'); if (se) { se.textContent = mmss(stepLeft()); if (stepLeft() <= 0) go('nabespreken'); return; }
+    if (k === 'strook') return vkTick(); if (k === 'laatzien') return lzTick(); if (k === 'nabespreken') { const over = clock() - nabEnd(); if (over >= 25 || over >= 0 && S.sub === 2 && S.k >= deb().length - 1) go('strook'); return; }
+    const se = $('stimer'); if (se) { se.textContent = mmss(stepLeft()); if (stepLeft() <= 0) go(naStap()); return; }
     const pt = $('ptimer'); if (pt) { const sec = k === 'startcheck' || k === 'eindcheck' ? 120 : 0, left = sec - el; pt.textContent = mmss(left); if (left <= 0 && lastSec !== -9) { lastSec = -9; SFX.gong(); if (k === 'eindcheck') go('eindbaas'); } else if (left > 0) lastSec = -1; }
   }
   setInterval(tick, 250); setInterval(() => { if (S.phase === 'intro' && !S.paused) introTick(); else if (S.phase === 'klasronde') krTick(); }, 80);
@@ -406,7 +440,7 @@
     if (b.id === 'snd') { S.snd = !S.snd; save(); top(); if (S.snd) SFX.ding(); return; }
     if (b.id === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); return; }
     if (b.dataset.slot) { const i = slotI(); return setSlot((S.slots[i] == null ? Number(b.dataset.slot) < 0 ? pairs() + 1 : 0 : S.slots[i]) + Number(b.dataset.slot)); }
-    if (b.dataset.boss) return setBoss((S.hand == null ? Number(b.dataset.boss) < 0 ? pairs() + 1 : 0 : S.hand) + Number(b.dataset.boss)); if (b.dataset.pairs) return setPairs(Number(b.dataset.pairs)); if (b.dataset.min) return setMin(Number(b.dataset.min));
+    if (b.dataset.boss) return setBoss((S.hand == null ? Number(b.dataset.boss) < 0 ? pairs() + 1 : 0 : S.hand) + Number(b.dataset.boss)); if (b.dataset.lz) return lzZetGetal('h', (lz.h == null ? Number(b.dataset.lz) < 0 ? lzTot() + 1 : 0 : lz.h) + Number(b.dataset.lz)); if (b.dataset.lt) return lzZetGetal('t', lzTot() + Number(b.dataset.lt)); if (b.dataset.pairs) return setPairs(Number(b.dataset.pairs)); if (b.dataset.min) return setMin(Number(b.dataset.min));
     if (b.dataset.kai) return kaiKies(Number(b.dataset.kai));
     const a = b.dataset.b;
     if (a === 'test') { S.snd = true; save(); top(); SFX.fanfare(); setTimeout(SFX.gong, 1200); b.textContent = 'Nog een keer'; }
@@ -428,6 +462,7 @@
     if (/^[0-9]$/.test(e.key) && slotI() >= 0 && !(S.phase === 'reveal3' && S.sub) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); return typeSlot(Number(e.key)); }
     if (/^(ArrowUp|PageUp)$/.test(e.key) && !e.repeat && S.phase !== 'setup') { e.preventDefault(); return terug(); }
     if (S.phase === 'klasronde' && !e.repeat && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); return e.key === 'ArrowLeft' ? krTerug() : krVerder(true); }
+    if (S.phase === 'laatzien' && (S.sub === 1 || S.sub === 2) && los && /^[0-9]$/.test(e.key)) { e.preventDefault(); return lzTyp(Number(e.key)); }
     if (S.phase === 'klasronde' && S.sub === 2 && los && /^[0-9]$/.test(e.key)) { e.preventDefault(); const d = Number(e.key); typed = { v: now() - typed.at < 1300 && typed.v ? typed.v * 10 + d : d, at: now() }; return setBoss(typed.v); }
     if (e.repeat && /^( |Spacebar|Enter|Arrow|Page)/.test(e.key)) return e.preventDefault(); // a key that is held down is one press
     if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'PageDown' || e.key === 'Enter' && e.target === $('stage')) { e.preventDefault(); next(); }
@@ -435,7 +470,7 @@
     else if (e.key === 'm' || e.key === 'M') { S.snd = !S.snd; save(); top(); } else if (e.key === 'f' || e.key === 'F') $('full').click();
     else if (e.key === 'p' || e.key === 'P') { if (!S.t0 || S.phase === 'klasronde' && S.sub === 1) return; /* the round on the laptops cannot pause */ if (S.paused) { const d = now() - S.pausedAt, n = S.phase.startsWith('mis') ? numOf(S.phase) : 0; S.at += d; S.handAt += d; S.klapAt += d; if (n && S.misAt[n]) S.misAt[n].at += d; S.paused = false; /* the laptops do not pause: S.m4End and S.bossEnd stay */ } else { S.paused = true; S.pausedAt = now(); } save(); top(); }
   });
-  window.E18_BORD_STATE = () => JSON.parse(JSON.stringify(Object.assign({}, S, { files: Object.keys(S.files), clock: clock(), inPhase: inPhase(), klas: KLAS, late: late(), rest: rest(), kr: krStand(krSec() == null ? -9 : krSec()), doeAll: S.phase === 'strook' ? doeAll() : 0, code: S.phase.startsWith('mis') ? codeNow(numOf(S.phase)) : null })));
+  window.E18_BORD_STATE = () => JSON.parse(JSON.stringify(Object.assign({}, S, { files: Object.keys(S.files), clock: clock(), inPhase: inPhase(), klas: KLAS, late: late(), rest: rest(), kr: krStand(krSec() == null ? -9 : krSec()), doeAll: S.phase === 'strook' ? doeAll() : 0, debN: S.t0 ? debN(clock()) : 0, code: S.phase.startsWith('mis') ? codeNow(numOf(S.phase)) : null })));
   window.E18_RONDE = { stand: krStand, sec: krSec, V: KRV, N: KRN }; // tests only: the class round of this screen
   window.E18_BORD_INTRO = () => { const { k, f } = introNu(); return { k, f, t: introT(), stem: stemOk }; }; // tests only
   window.E18_BORD_CODE = (seed, n, slot) => cyCode(seed, n, slot); // tests only: the same codes as the lesson page // tests only; nothing is sent

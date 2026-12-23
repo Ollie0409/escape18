@@ -1784,11 +1784,9 @@
   }
  ],
  "debrief": [
-  "Klopt het of klopt het niet? Bespreek het samen. In de klas stem je straks met je vingers: 1 is klopt, 2 is klopt niet.",
-  "Stelling 1. Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
-  "Stelling 2. Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
-  "Stelling 3. Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
-  "Stelling 4. Met havo kun je later soms toch naar de universiteit."
+  "Klopt het of klopt het niet? Stem met je vingers: 1 is klopt, 2 is klopt niet.",
+  "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
+  "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei."
  ],
  "plan": {
   "intro": "Maak je eigen plan. Kies één ding dat je gaat doen, en zet er een datum bij. Zeg je plan tegen je maatje.",
@@ -2125,7 +2123,7 @@
     [
      "",
      "Nabespreking: vier stellingen",
-     "1: Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug. 2: Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan. 3: Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari. 4: Klopt. Via het hbo en de propedeuse kan het soms, vaak met extra vakken."
+     "1: Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan. 2: Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari."
     ]
    ],
    "after": "Start- en eindcheck vorm A: vraag 1 Naar het mbo, het hbo of de universiteit; vraag 2 15 januari; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Een open dag. Vorm B: vraag 1 Verder in het mbo of op het hbo; vraag 2 1 april; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Proefstuderen."
@@ -3580,7 +3578,8 @@
    "klasronde": 2010,
    "eindscherm": 2115,
    "nabespreken": 2160,
-   "strook": 2460,
+   "strook": 2310,
+   "laatzien": 2610,
    "einde": 2700,
    "gokSec": 6,
    "slotSec": 15,
@@ -3807,6 +3806,82 @@
      "Eindsprint! Goede antwoorden tellen dubbel."
     ]
    ]
+  },
+  "vankai": {
+   "_uitleg": "K12 (versie 1.2): Van Kai naar jou, 38:30 tot 43:30 op het bord. De laptops openen dan zelf stap 3 (doe). Twee leerlingen tegelijk: een op de laptop, een op de eigen telefoon (telefoon: het adres achter de QR-code, zonder klascode en zonder inlog) of op papier. Halverwege wissel, voor klassen zonder telefoon. tekst: [seconden over, regel]. wisselSec: zo lang staat Wissel groot in beeld.",
+   "startSec": 15,
+   "wisselSec": 8,
+   "telefoon": "?stap=1",
+   "start": {
+    "kop": "Kai is klaar. Nu jij.",
+    "zin": "Zet één echte stap. Voor jezelf, niet voor Kai."
+   },
+   "kop": "Zet jouw echte stap",
+   "wie": [
+    [
+     "Laptop",
+     "kaart staat open"
+    ],
+    [
+     "Eigen telefoon",
+     "scan de code"
+    ],
+    [
+     "Of papier",
+     "je strookje"
+    ]
+   ],
+   "stappen": [
+    "Kies je route",
+    "Zoek je datum",
+    "Zet je stap"
+   ],
+   "wissel": {
+    "kop": "Wissel!",
+    "zin": "Zat je op papier? Nu jij op de laptop."
+   },
+   "tekst": [
+    [
+     999,
+     "Tegelijk: één op de laptop, één op de telefoon of op papier."
+    ],
+    [
+     235,
+     "Weet je het nog niet? Zoek een open dag. Dat is ook een echte stap."
+    ],
+    [
+     190,
+     "Al gedaan? Help je maatje. Of bedenk wie je thuis iets vraagt."
+    ],
+    [
+     140,
+     "Had je een telefoon? Ga gewoon door."
+    ],
+    [
+     90,
+     "Kies een dag. Schrijf hem ook op je strookje."
+    ],
+    [
+     30,
+     "Nog een halve minuut. Staat er een dag op?"
+    ]
+   ]
+  },
+  "laatzien": {
+   "_uitleg": "K12 (versie 1.2): Laat zien, 43:30 tot 45:00. Maatjes kijken naar één ding: staat er een dag op? De docent typt het aantal handen en het aantal leerlingen. Die twee getallen staan alleen op het bord: ze worden nergens bewaard (ook niet in sessionStorage) en niet verstuurd. Op papier mag de docent ze opschrijven. handVanaf, uitVanaf en slotVanaf: seconden in deze fase (bij 90 seconden).",
+   "handVanaf": 20,
+   "uitVanaf": 45,
+   "slotVanaf": 60,
+   "kop": "Laat zien",
+   "zin": "Laat je kaart aan je maatje zien. Kijk naar één ding: staat er een dag op?",
+   "hand": "Hand op: staat er een dag op jouw kaart?",
+   "handzin": "Een dag op de telefoon of op papier telt ook.",
+   "uit": "{h} van {t} hebben een dag.",
+   "alle": "Allemaal een dag!",
+   "leeg": "Een dag erop? Dan staat je stap klaar.",
+   "map": "De laatste map is van jou. Schrijf je naam op je papier.",
+   "slot": "Jouw stap. Jouw dag.",
+   "slotzin": "Laat je kaart thuis zien."
   },
   "missions": [
    {
@@ -4937,11 +5012,6 @@
   ],
   "debrief": [
    [
-    "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
-    "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
-    true
-   ],
-   [
     "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
     "Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan.",
     false
@@ -4950,6 +5020,13 @@
     "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
     "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
     false
+   ]
+  ],
+  "debriefReserve": [
+   [
+    "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
+    "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
+    true
    ],
    [
     "Met havo kun je later soms toch naar de universiteit.",
@@ -4957,7 +5034,6 @@
     true
    ]
   ],
-  "debriefClose": "Welke datum geldt voor jou? Dat zoek je zo meteen echt uit.",
   "_bron": {
    "debrief": "De stellingen van versie 1.3 (23 december 2026), met de antwoorden uit het antwoordblad daar: 1 duoEerstejaars (\"Een rentedragende lening moet u altijd terugbetalen.\"); 3 roMboAanmelden en roFixus; 4 roDiplomas en skPropedeuse. Stelling 2 is sinds 23 december 2026 een zaak met twee regels (skActiviteiten voor de meeloopdag, roMboAanmelden voor 1 april; dezelfde regels als spoedzaak s5 van versie 1.3): zo lost elke leerling een zaak met twee regels op. 1 en 4 kloppen, 2 en 3 niet. Geen nieuw feit.",
    "intro": "Het intro op het bord noemt alleen het verhaal, de werkwijze, de drie doelen van v13 (zonder datum of regel) en de eindbaas: geen inhoud vóór de startcheck.",
@@ -5126,15 +5202,18 @@
   },
   "pauze": "Pauze. De klok op de laptops loopt door. Ga verder met P.",
   "laat": {
-   "_uitleg": "Een klas die uitloopt (bord.js). Het bord meet hoeveel seconden het achterloopt op het plan en haalt zelf in; de docent hoeft niets te rekenen. telVanaf: bij een open slot niet meer tellen. kort4Vanaf en kort4Sec: missie 4 begint met zoveel seconden minder (de startcode geeft dat aan de laptops door: het is de code van een later blok van 15 seconden). bergVanaf: bij de Papierberg alleen de laatste klap. Nabespreken en Doe het nu verdelen de tijd die er om 45:00 nog is: Doe het nu tussen doeMin en doeVol seconden, de rest voor de stellingen (stelSec per stelling, hoogstens vier, minstens een). Onder doe2 seconden Doe het nu: een leerling op de laptop, de ander op het strookje.",
+   "_uitleg": "Een klas die uitloopt (bord.js). Het bord meet hoeveel seconden het achterloopt op het plan en haalt zelf in; de docent hoeft niets te rekenen. telVanaf: bij een open slot niet meer tellen. kort4Vanaf en kort4Sec: missie 4 begint met zoveel seconden minder (de startcode geeft dat aan de laptops door: het is de code van een later blok van 15 seconden). bergVanaf: na de klasronde geen handen tellen, meteen de laatste klap. Na 36:00 gaat de echte stap voor: twee stellingen als er dan nog stap2 seconden voor de stap overblijven, een stelling bij stap1, anders geen (stelSec per stelling). wisselVanaf: onder zoveel seconden is er geen wissel op de laptop. laatVol: is er voor de stap en Laat zien samen zoveel tijd, dan duurt Laat zien laatSec, anders laatKort.",
    "telVanaf": 120,
    "kort4Vanaf": 300,
    "kort4Sec": 90,
    "bergVanaf": 120,
-   "doeMin": 150,
-   "doeVol": 240,
-   "doe2": 190,
-   "stelSec": 52
+   "stap2": 210,
+   "stap1": 150,
+   "stelSec": 52,
+   "wisselVanaf": 190,
+   "laatVol": 360,
+   "laatSec": 90,
+   "laatKort": 60
   },
   "eindbaas": {
    "_uitleg": "Volgorde van de rij (motor/v11.js, cyOrder). kort: voor een tweetal dat missie 4 kort speelde of half open kreeg: eerst de korte vragen, de nepmail en de tijdlijn later. std: zoals versie 1.3. regel2: deze vraag vraagt twee regels en staat bij elk tweetal bij de eerste drie vragen.",

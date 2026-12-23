@@ -109,8 +109,13 @@ window.E18_BORD = {
   ],
   [
    "strook",
-   2460,
-   "Doe het nu"
+   2310,
+   "Van Kai naar jou"
+  ],
+  [
+   "laatzien",
+   2610,
+   "Laat zien"
   ],
   [
    "einde",
@@ -596,11 +601,6 @@ window.E18_BORD = {
  },
  "debrief": [
   [
-   "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
-   "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
-   true
-  ],
-  [
    "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
    "Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan.",
    false
@@ -609,6 +609,13 @@ window.E18_BORD = {
    "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
    "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
    false
+  ]
+ ],
+ "debriefReserve": [
+  [
+   "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
+   "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
+   true
   ],
   [
    "Met havo kun je later soms toch naar de universiteit.",
@@ -616,7 +623,6 @@ window.E18_BORD = {
    true
   ]
  ],
- "debriefClose": "Welke datum geldt voor jou? Dat zoek je zo meteen echt uit.",
  "after": {
   "kastSec": 119,
   "kastHalfSec": 119,
@@ -632,10 +638,13 @@ window.E18_BORD = {
   "kort4Vanaf": 300,
   "kort4Sec": 90,
   "bergVanaf": 120,
-  "doeMin": 150,
-  "doeVol": 240,
-  "doe2": 190,
-  "stelSec": 52
+  "stap2": 210,
+  "stap1": 150,
+  "stelSec": 52,
+  "wisselVanaf": 190,
+  "laatVol": 360,
+  "laatSec": 90,
+  "laatKort": 60
  },
  "berg": {
   "perPair": 10,
@@ -900,6 +909,80 @@ window.E18_BORD = {
     "Eindsprint! Goede antwoorden tellen dubbel."
    ]
   ]
+ },
+ "vankai": {
+  "startSec": 15,
+  "wisselSec": 8,
+  "telefoon": "?stap=1",
+  "start": {
+   "kop": "Kai is klaar. Nu jij.",
+   "zin": "Zet één echte stap. Voor jezelf, niet voor Kai."
+  },
+  "kop": "Zet jouw echte stap",
+  "wie": [
+   [
+    "Laptop",
+    "kaart staat open"
+   ],
+   [
+    "Eigen telefoon",
+    "scan de code"
+   ],
+   [
+    "Of papier",
+    "je strookje"
+   ]
+  ],
+  "stappen": [
+   "Kies je route",
+   "Zoek je datum",
+   "Zet je stap"
+  ],
+  "wissel": {
+   "kop": "Wissel!",
+   "zin": "Zat je op papier? Nu jij op de laptop."
+  },
+  "tekst": [
+   [
+    999,
+    "Tegelijk: één op de laptop, één op de telefoon of op papier."
+   ],
+   [
+    235,
+    "Weet je het nog niet? Zoek een open dag. Dat is ook een echte stap."
+   ],
+   [
+    190,
+    "Al gedaan? Help je maatje. Of bedenk wie je thuis iets vraagt."
+   ],
+   [
+    140,
+    "Had je een telefoon? Ga gewoon door."
+   ],
+   [
+    90,
+    "Kies een dag. Schrijf hem ook op je strookje."
+   ],
+   [
+    30,
+    "Nog een halve minuut. Staat er een dag op?"
+   ]
+  ]
+ },
+ "laatzien": {
+  "handVanaf": 20,
+  "uitVanaf": 45,
+  "slotVanaf": 60,
+  "kop": "Laat zien",
+  "zin": "Laat je kaart aan je maatje zien. Kijk naar één ding: staat er een dag op?",
+  "hand": "Hand op: staat er een dag op jouw kaart?",
+  "handzin": "Een dag op de telefoon of op papier telt ook.",
+  "uit": "{h} van {t} hebben een dag.",
+  "alle": "Allemaal een dag!",
+  "leeg": "Een dag erop? Dan staat je stap klaar.",
+  "map": "De laatste map is van jou. Schrijf je naam op je papier.",
+  "slot": "Jouw stap. Jouw dag.",
+  "slotzin": "Laat je kaart thuis zien."
  },
  "rooms": [
   "De routekaart",

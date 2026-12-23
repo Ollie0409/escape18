@@ -51,7 +51,7 @@ def main(a):
                       'turbo': M['turbo']['title'], 'steps': [s['short'] for s in M['steps']] + ([M['free']['short']] if M.get('free') else []), 'script': script})
     mm4 = round(t); ec = mm4 + C['after']['kastSec']; be = mm4 + C['after']['bossEndSec']
     plan += [['kast', mm4, 'Slot 4 open, de archiefkast'], ['eindcheck', ec, 'Eindcheck'], ['eindbaas', ec + 120, 'Eindbaas'], ['klasronde', MP['klasronde'], 'Klasronde'],
-             ['eindscherm', MP['eindscherm'], 'Eindscherm'], ['nabespreken', MP['nabespreken'], 'Nabespreken'], ['strook', MP['strook'], C['doe']['step']], ['einde', MP['einde'], 'Einde']]
+             ['eindscherm', MP['eindscherm'], 'Eindscherm'], ['nabespreken', MP['nabespreken'], 'Nabespreken'], ['strook', MP['strook'], 'Van Kai naar jou'], ['laatzien', MP['laatzien'], 'Laat zien'], ['einde', MP['einde'], 'Einde']]
     late = [x for (_, a, x), (_, b, _y) in zip(plan, plan[1:]) if a >= b]
     if late or MP['eindscherm'] + C['after']['stepSec'] > MP['nabespreken']:
         print('FOUT: het minuutplan sluit niet:', late); return 1
@@ -62,7 +62,7 @@ def main(a):
          'version': L['lessonVersion'], 'title': L['title'], 'url': 'ollie0409.github.io/escape18/route-18-cycli/', 'gokSec': MP['gokSec'], 'revealSec': MP['slotSec'],
          'plan': [[k, round(s), x] for k, s, x in plan], 'brief': brief, 'goals': [g['text'] for g in L['v13']['goals']],
          'story': L['prologue']['story'], 'planner': kast['planner'], 'kastNote': kast['note'], 'kastIntro': kast['intro'], 'boss': {'title': L['boss']['title'], 'story': L['boss']['story']},
-         'debrief': C['debrief'], 'debriefClose': C['debriefClose'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'laat': {k: v for k, v in C['laat'].items() if not k.startswith('_')}, 'berg': dict({k: v for k, v in C['berg'].items() if k != '_note'}, name=L['v13']['berg']['name']), 'pauze': C['pauze'], 'mail': {k: v for k, v in C['missions'][1]['free'].items() if k in ('head', 'stamp', 'lines', 'correct', 'why', 'after')}, 'sprintSec': L['boss']['doubleSec'], 'slip': L['slip']['title'], 'kai': schoon(C['kai']), 'klasronde': schoon(C['klasronde']), 'bordbaas': schoon(C['bordbaas']), 'rooms': [R['title'] for R in L['rooms']]}
+         'debrief': C['debrief'], 'debriefReserve': C['debriefReserve'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'laat': {k: v for k, v in C['laat'].items() if not k.startswith('_')}, 'berg': dict({k: v for k, v in C['berg'].items() if k != '_note'}, name=L['v13']['berg']['name']), 'pauze': C['pauze'], 'mail': {k: v for k, v in C['missions'][1]['free'].items() if k in ('head', 'stamp', 'lines', 'correct', 'why', 'after')}, 'sprintSec': L['boss']['doubleSec'], 'slip': L['slip']['title'], 'kai': schoon(C['kai']), 'klasronde': schoon(C['klasronde']), 'bordbaas': schoon(C['bordbaas']), 'vankai': schoon(C['vankai']), 'laatzien': schoon(C['laatzien']), 'rooms': [R['title'] for R in L['rooms']]}
     js = '// Klasbord "Gok, kijk, doe" (Route 18 cyclusversie, concept): gegevens. ' + D['_note'] + '\nwindow.E18_BORD = ' + json.dumps(D, ensure_ascii=False, indent=1).replace('<', '\\u003c') + ';\n'
     page = voorlees(D)
     bad = [x for x in (js, page) if re.search('[\u2013\u2014]', x)]
