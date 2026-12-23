@@ -7,7 +7,7 @@ Stand: 23 december 2026. 20 webaanroepen (zoeken en lezen), niets ingediend, nie
 ### 1. WirLernenOnline (bron voorstellen)
 - Voorwaarde: "Jede/r kann auf der WLO-Webseite Quellen zur Erschließung vorschlagen."
 - Ook: "Wir erfassen nur Inhalte, die unsere Qualitätskriterien erfüllen." Het criteriadocument staat als "in Arbeit" gemarkeerd.
-- Licentie: geen eis gezien; OER heeft voorkeur, liefst "wirklich offen – also bearbeitbar und teilbar". BY-NC-SA is bewerkbaar en deelbaar, maar NC telt vaak niet als volledig open. Waarschijnlijk toelaatbaar, met lagere voorrang (inschatting).
+- Licentie: geen eis gezien; OER heeft voorkeur, liefst "wirklich offen" ("also bearbeitbar und teilbar"). BY-NC-SA is bewerkbaar en deelbaar, maar NC telt vaak niet als volledig open. Waarschijnlijk toelaatbaar, met lagere voorrang (inschatting).
 - Persoonsnaam openbaar: niet gezien.
 - Reviewtijd: niet genoemd.
 - Nodig: een openbare webpagina. De starters staan nu verborgen op noindex.
