@@ -1,7 +1,7 @@
 {
  "_note": "Bron van de cyclusversie 'Gok, kijk, doe' van Route 18 (concept, structuurproef 20 december 2026). maak_lesdata.py zet dit blok op de lesdata van Route 18 v1.3 (branch claude/route18-v13, 1e67a1d) en schrijft tools/lesfabriek/src/lesdata/route-18-cycli.json. Hier staat alleen wat anders is: lessonVersion, changes, prologue, startLine, teacher.plan en het blok cycli. De checks, zaken, kast, eindbaas, sloten, het strookje en de bronnen komen ongewijzigd uit v1.3. Elk feit komt uit de _bron van de zaak (gelezen 19 december 2026) of uit de bronnen in sources; nieuwe zinnen hebben hun bron in cycli.missions[i]._bron.",
  "set": {
-  "lessonVersion": "cycli-1.1",
+  "lessonVersion": "cycli-1.2",
   "changes": [
    {
     "v": "cycli-1.0",
@@ -115,6 +115,127 @@
   "_note": "Gok, kijk, doe (structuurproef, concept-afwijking 13). Per zaak: briefing op het bord (video, of de docent leest het script voor), dan een missie op de laptop met twee taken, een briefje met het cijfer, Turbo voor snelle tweetallen en Terugkijken (kost de ster). Vormen uit src/vormen (claude/boss-interactie 6ccc81d): veeg en lijn sturen wat een sort stuurt, schuif een getal, tik wat een spot stuurt, chat wat een single stuurt, kies wat een sort stuurt. De events hebben dezelfde vorm als die puzzeltypen, met eigen q-id's (m1-veeg enzovoort) en de eigen versie van deze pagina. Er wordt niets nieuws verstuurd: geen nieuw event, geen nieuw veld. Het bord (bord.html) is los van de laptops: geen verbinding, niets verstuurd.",
   "board": "bord.html",
   "goalsNote": "De drie doelen staan op het startscherm (zonder datum of regel, zodat de startcheck schoon blijft) en met een vinkje op het eindscherm.",
+  "kai": {
+   "_uitleg": "K1 (versie 1.2): de opening op het bord, 0:00 tot 1:54, vóór de startcheck. Geen datum, geen regel uit de les, geen woord uit een checkvraag. goed: 1 = doen, 2 = niet doen. weg: wat Kai verliest als de klas verkeerd koos. betaal: wat Kai betaalt als de klas goed koos. lees, stem en uit: seconden lezen, vingers op en uitslag. stem.file en stem.at: een stembestand en de starttijd van elk beeld in dat bestand (9 getallen); leeg is zonder stem. De docent typt 1 of 2 (mag ook niet). Er wordt niets bewaard of verstuurd.",
+   "saldo": 500,
+   "voet": "Kai, de berichten en het saldo zijn verzonnen. De regels zijn echt.",
+   "stem": {
+    "file": "",
+    "at": []
+   },
+   "scenes": [
+    {
+     "k": "kai",
+     "sec": 8,
+     "groot": "Kai is net 18.",
+     "zin": "Op de rekening staat 500 euro. Vandaag kiezen jullie voor Kai."
+    },
+    {
+     "k": "msg",
+     "n": 1,
+     "lees": 5,
+     "stem": 5,
+     "uit": 6,
+     "van": "Onbekend nummer",
+     "app": "sms",
+     "kort": "Pakket",
+     "tekst": "Je pakket wacht. Betaal € 1,95 via deze link.",
+     "vraag": "Betalen?",
+     "goed": 2,
+     "weg": 240,
+     "kop": "Nep.",
+     "zin": "Wie hier betaalt, kan een oplichter toegang geven tot de rekening.",
+     "kern": "nep"
+    },
+    {
+     "k": "msg",
+     "n": 2,
+     "lees": 5,
+     "stem": 5,
+     "uit": 6,
+     "van": "Vriend van een vriend",
+     "app": "chat",
+     "kort": "Jouw rekening",
+     "tekst": "Mag er € 1.000 via jouw rekening? Jij houdt € 100.",
+     "vraag": "Doen?",
+     "goed": 2,
+     "weg": 1000,
+     "kop": "Dan ben je geldezel.",
+     "zin": "Dat is strafbaar. En ze kunnen het gestolen geld van jou terugeisen.",
+     "kern": "strafbaar"
+    },
+    {
+     "k": "msg",
+     "n": 3,
+     "lees": 5,
+     "stem": 5,
+     "uit": 6,
+     "van": "Thuis",
+     "app": "chat",
+     "kort": "Je DigiD",
+     "tekst": "Geef me je DigiD. Dan regel ik alles even voor je.",
+     "vraag": "Geven?",
+     "goed": 2,
+     "weg": 0,
+     "kop": "Zelfs thuis niet.",
+     "zin": "Je DigiD geef je aan niemand. Iemand machtigen kan wel.",
+     "kern": "geef je niet"
+    },
+    {
+     "k": "msg",
+     "n": 4,
+     "lees": 5,
+     "stem": 5,
+     "uit": 6,
+     "van": "Sportschool (Kai sport daar)",
+     "app": "brief",
+     "kort": "Rekening",
+     "tekst": "U vergat € 25. Betaal binnen 14 dagen.",
+     "vraag": "Betalen?",
+     "goed": 1,
+     "weg": 65,
+     "betaal": 25,
+     "kop": "Ja. Deze is echt.",
+     "zin": "Je hebt 14 dagen. Daarna mag er 40 euro bij. Dan is 25 opeens 65.",
+     "kern": "betaal je"
+    },
+    {
+     "k": "saldo",
+     "sec": 8,
+     "groot": "Dit waren er vier.",
+     "zin": "En op het bureau van de decaan ligt een hele berg."
+    },
+    {
+     "k": "berg",
+     "sec": 13,
+     "groot": "Vandaag krijgen jullie hem klein.",
+     "zin": "Jullie zijn vandaag de decaan. Vier zaken, vier sloten, één kast."
+    },
+    {
+     "k": "doel",
+     "sec": 13,
+     "groot": "Let op drie dingen.",
+     "zin": "Straks krijgt Kai nieuwe berichten. Dan telt jullie keuze echt.",
+     "doelen": [
+      "Waar brengt|mijn diploma me?",
+      "Wat is|mijn datum?",
+      "Wat is mijn|eerste stap?"
+     ]
+    },
+    {
+     "k": "open",
+     "sec": 8,
+     "groot": "Schermen open!",
+     "zin": "Eerst een paar korte vragen. Wat weten jullie al?"
+    }
+   ],
+   "_bron": {
+    "1": "Rijksoverheid, Wat kan ik doen tegen phishing? (roPhishing in de lesdata, gelezen 19 december 2026). 240 euro is verzonnen.",
+    "2": "Halt, geldezels (https://www.halt.nl/voorlichtingen/mbo/geldezels, tweede lezer 23 december 2026): \"Een jongere die zich inzet als geldezel, pleegt een strafbaar feit\". Openbaar Ministerie, 24 oktober 2024 (https://www.om.nl/actueel/nieuws/2024/10/24/snel-geld-verdienen-wees-geen-ezel): geldezels kunnen \"hoofdelijk aansprakelijk\" zijn. Daarom: kunnen terugeisen, niet stelliger.",
+    "3": "digid.nl/veiligheid (gelezen 23 december 2026): \"geef uw inloggegevens niet aan anderen\". digid.nl: \"Iemand uw zaken laten regelen voor bijv. de Belastingdienst? Gebruik machtigen.\"",
+    "4": "Rijksoverheid, Hoe hoog mogen incassokosten zijn? (gelezen 23 december 2026): \"Er geldt een minimumbedrag van € 40 voor incassokosten. De schuldeiser mag dit bedrag altijd vragen.\" De 14 dagen: besluit K7, 23 december 2026 (tweede lezer)."
+   }
+  },
   "missions": [
    {
     "room": "z1-kiezen",

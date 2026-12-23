@@ -19,14 +19,14 @@
   const okKlas = x => /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{5}$/.test(String(x || '').toUpperCase()) ? String(x).toUpperCase() : '';
   let KLAS = okKlas(Q.get('klas'));
   const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const now = () => Date.now(), KEY = 'e18-bord-cycli-v11', MO = window.E18_MOTOR;
+  const now = () => Date.now(), KEY = 'e18-bord-cycli-v12', MO = window.E18_MOTOR;
   const PH = ['setup'].concat(D.plan.map(p => p[0])), planAt = k => { const p = D.plan.find(x => x[0] === k); return p ? p[1] : 0; }, label = k => k === 'setup' ? 'Klaarzetten' : (D.plan.find(x => x[0] === k) || [, , k])[2];
   const B = n => D.brief[n - 1], numOf = k => Number((/\d$/.exec(k) || ['0'])[0]);
-  let S = { phase: 'setup', t0: 0, paused: false, pausedAt: 0, at: 0, mode: 'voorlees', snd: true, sub: 0, k: 0, slots: [null, null, null, null], boss: null, last: false, pairs: 0, won: false, bossEnd: 0, m4End: 0, misAt: {}, misOff: 0, deb: 0, minuten: 45, lapSnd: false, klas: '', files: {}, vid: {}, draft: false };
-  try { const x = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (x && x.v === 2 && PH.includes(x.s.phase)) S = Object.assign(S, x.s, { files: {}, draft: false }); } catch (e) { /* new lesson */ }
+  let S = { phase: 'setup', t0: 0, paused: false, pausedAt: 0, at: 0, mode: 'voorlees', snd: true, sub: 0, k: 0, slots: [null, null, null, null], boss: null, last: false, pairs: 0, won: false, bossEnd: 0, m4End: 0, misAt: {}, misOff: 0, deb: 0, minuten: 45, lapSnd: false, skip: 0, kai: {}, pos: {}, klas: '', files: {}, vid: {}, draft: false };
+  try { const x = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (x && x.v === 3 && PH.includes(x.s.phase)) S = Object.assign(S, x.s, { files: {}, draft: false }); } catch (e) { /* new lesson */ }
   if (S.mode === 'video' && !Object.keys(S.files).length && !D.brief.every(b => (S.vid[b.n] || {}).ok)) S.mode = 'voorlees'; // a reload: video only when the videos were there
   if (!KLAS) KLAS = okKlas(S.klas); else S.klas = KLAS;
-  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ v: 2, s: Object.assign({}, S, { files: {} }) })); } catch (e) { /* private mode: memory only */ } };
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ v: 3, s: Object.assign({}, S, { files: {} }) })); } catch (e) { /* private mode: memory only */ } };
   // The start code of a mission (MUST 1): from the class code, the mission number and the 15-second slot of the mission clock; the lesson page has
   // the same function (cyCode in tools/structuur-proef/motor/cycli.js) and finds the slot, so its clock runs with this one. Nothing is sent.
   // The code words are the numbers abc with a + 2b + 3c = r modulo 11: a typo of one digit or a swap of two digits is never another valid code (version 1.1).
@@ -56,17 +56,21 @@
   function noise(dur, v, at = 0, hp = 800) { if (!S.snd) return; const a = ac(); if (!a) return; const n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
     const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); f.type = 'highpass'; f.frequency.value = hp; g.gain.value = v || .25; s.buffer = buf; s.connect(f); f.connect(g); g.connect(a.destination); s.start(a.currentTime + .02 + at); }
   const SFX = { tick: () => tones([[1250, 0, .05, .12]], 'square'), last: () => tones([[1600, 0, .07, .16]], 'square'), whoosh: () => noise(.35, .3, 0, 1200),
+    ping: () => tones([[880, 0, .2, .16], [1320, .09, .25, .12]]),
     klap: () => { tones([[70, 0, .4, .5]], 'sine'); noise(.12, .35, 0, 400); }, gong: () => tones([[220, 0, 1.4, .3], [330, 0, 1.2, .2], [440, .02, 1, .12]], 'sine'),
     unlock: () => { noise(.06, .3, 0, 3000); tones([[587, .05, .1], [784, .14, .1], [1175, .24, .4]]); }, fanfare: () => tones([[523, 0, .12], [659, .12, .12], [784, .24, .12], [1047, .36, .5], [784, .6, .1], [1047, .7, .7]]),
     drum: () => { for (let i = 0; i < 14; i++) noise(.05, .18 + i * .015, i * .085, 200); }, hit: k => { tones([[150 + 260 * (k || 0), 0, .16, .4], [90 + 180 * (k || 0), .04, .2, .3]], 'square'); noise(.09, .3, 0, 700); }, sprint: () => tones([[587, 0, .1], [587, .13, .1], [880, .26, .4]], 'square'), soft: () => tones([[900, 0, .05, .06]], 'sine'), ding: () => tones([[1318, 0, .7, .2], [1975, 0, .6, .12]], 'sine'), bonk: () => tones([[180, 0, .3, .3], [110, .05, .3, .2]], 'sine') };
 
   // ----- phases -----
+  const TIMED = ['startcheck', 'eindcheck', 'eindbaas', 'eindscherm', 'nabespreken', 'strook']; // these keep their clock when the teacher goes back and forth
   function go(k, how) {
     const v = $('bv'); if (v) { try { v.pause(); } catch (e) { /* no video */ } }
     const from = S.phase, n0 = from.startsWith('mis') ? numOf(from) : 0, back = PH.indexOf(k) < PH.indexOf(from); armed = 0;
     if (n0 && back && inPhase() < 20) delete S.misAt[n0]; // started by mistake and back within 20 seconds: next time the clock starts again
-    if (k === 'intro' && !S.t0) S.t0 = now() - (45 - S.minuten) * 60000; if (k === 'intro') { S.slots = [null, null, null, null]; S.boss = null; S.last = false; S.won = false; S.bossEnd = 0; S.m4End = 0; S.misAt = {}; S.misOff = 0; S.deb = 0; }
-    S.phase = k; S.at = now(); S.sub = 0; S.k = 0;
+    if (k === 'intro' && !S.t0) S.t0 = now() - (45 - S.minuten) * 60000; if (k === 'intro') { S.slots = [null, null, null, null]; S.boss = null; S.last = false; S.won = false; S.bossEnd = 0; S.m4End = 0; S.misAt = {}; S.misOff = 0; S.deb = 0; if (!back) { S.kai = {}; S.pos = {}; } }
+    if (!n0) S.pos[from] = { sub: S.sub, k: S.k, at: S.at }; const was = S.pos[k]; // a wrong arrow is undone with the other arrow: the phase goes on where it was
+    S.phase = k; S.at = now(); S.sub = 0; S.k = 0; if (was && k !== 'setup' && k !== 'intro') { S.sub = was.sub; S.k = was.k; if (TIMED.includes(k)) S.at = was.at; }
+    if (k === 'intro') { S.skip = 0; if (back) S.skip = inAt[IN.length - 1]; else introStart(); inKey = ''; }
     if (k.startsWith('mis')) { const n = numOf(k), t = S.misAt[n]; if (t) { S.at = t.at; S.misOff = t.off; } else { S.misOff = n === 4 && lateAt(k) >= LA.kort4Vanaf ? LA.kort4Sec : 0; S.misAt[n] = { at: S.at, off: S.misOff }; } if (n === 4) { S.m4End = S.at + (B(4).sec - S.misOff) * 1000; S.bossEnd = S.m4End + D.after.bossEndSec * 1000; } }
     if (k === 'berg' && lateAt(k) >= LA.bergVanaf) S.sub = 1;
     if (k === 'nabespreken') S.deb = debN();
@@ -86,23 +90,56 @@
   const qrHtml = () => { if (!KLAS || !MO || !MO.qr) return ''; const M = MO.qr.qr(link()), n = M.length + 8; return `<div class="b-qr"><svg viewBox="0 0 ${n} ${n}" role="img" aria-label="QR-code met de link naar de les en de klascode" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${MO.qr.qrPath(M)}" fill="#000"/></svg><small>Scan: de klascode staat er al in</small></div>`; };
   const big = (n, x) => `<p class="b-num">${esc(n)}</p>${x ? `<p class="b-sub2">${esc(x)}</p>` : ''}`;
 
-  // the intro: about 70 seconds, no date and no rule of the lesson (the start check comes after it). Story and drawings of the class intro of v1.3.
   const BLOKKEN = [['intro', 'Start'], ['brief1', 'Zaak 1'], ['brief2', 'Zaak 2'], ['brief3', 'Zaak 3'], ['brief4', 'Zaak 4'], ['kast', 'Kast en eindbaas'], ['berg', 'Papierberg, praten'], ['strook', 'Doe het nu']];
-  const INTRO = [
-    [9, 'Help. Ik ben te laat.', 'Een berichtje van Sami. Hij vergat zich aan te melden voor zijn opleiding.', 'ping'],
-    [9, 'Fenna wil stoppen met haar studie.', 'Maakt het uit wanneer? Straks weten jullie het precies.', 'vraag'],
-    [10, 'Vandaag zijn jullie de decaan.', 'Mevrouw Bakker is op cursus. Vier zaken, vier sloten, één archiefkast.', 'kast'],
-    [13, 'Zo werkt elke zaak', '', 'gkd'],
-    [10, 'De klas tegen de Papierberg', 'Elk slot dat jullie openen, is een klap.', 'berg'],
-    [11, 'Na deze les kun je:', '', 'goals'],
-    [8, 'Pak de laptop. Met z\'n tweeën.', 'Links tikt. Rechts vraagt: waarom? Wissel per zaak.', 'rol']
-  ].map(([s, h, x, kind]) => ({ s, h, x, kind }));
-  function introHtml() {
-    const it = INTRO[Math.min(S.sub, INTRO.length - 1)];
-    const art = it.kind === 'gkd' ? `<ol class="b-tiles gkd">${[['1', 'GOK', 'Steek 1 of 2 vingers op'], ['2', 'KIJK', 'korte uitleg op het bord'], ['3', 'DOE', 'de missie op je laptop']].map(([n, h, x]) => `<li><span>${n}</span><b>${h}</b><small>${x}</small></li>`).join('')}</ol>`
-      : it.kind === 'goals' ? `<ol class="b-goals">${D.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ol>` : `<div class="b-art">${MO.art(it.kind)}</div>`;
-    return `<section class="b-scene b-intro k-${it.kind}"><p class="b-kick">Intro · ${S.sub + 1} van ${INTRO.length}</p><h1>${esc(it.h)}</h1>${it.x ? `<p class="b-lead">${esc(it.x)}</p>` : ''}${art}</section>`;
+  const euro = n => (n < 0 ? 'min ' : '') + '€ ' + String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g, '.');
+  // a sentence that lights up word by word, in reading speed: the class reads along, with or without a teacher who reads it aloud
+  const woorden = x => esc(x).split(' ').map(w => `<i>${w}</i>`).join(' ');
+  const licht = (el, sec) => { if (!el) return; const n = RM() ? 999 : Math.floor(sec * 2.5); el.querySelectorAll('i').forEach((e, i) => { e.className = i < n ? 'aan' : i === n ? 'nu' : ''; }); };
+  const rol = (el, van, naar) => { if (!el) return; el.closest('.kai-geld').classList.toggle('min', naar < 0); if (RM() || van === naar) { el.textContent = euro(naar); return; } const t0 = performance.now(); (function f() { const p = Math.min(1, (performance.now() - t0) / 900); el.textContent = euro(van + (naar - van) * (1 - (1 - p) ** 3)); if (p < 1 && el.isConnected) requestAnimationFrame(f); })(); };
+
+  // ----- K1, version 1.2: the opening "Kai is net 18" (kai in lesdata/cycli.json), 0:00 to 1:54, before the start check: no date and no rule of the lesson.
+  // Four messages: read, fingers up, result. The teacher may type 1 or 2 (what most of the class chose); then Kai pays for a wrong choice. Without a key it
+  // runs just as well. One clock: the clock of the phase plus S.skip, or the voice file when there is one (kai.stem: the sound file and the start of each scene).
+  const KAI = D.kai, IN = KAI.scenes, inLen = s => s.sec || s.lees + s.stem + s.uit, inAt = IN.reduce((a, s) => a.concat(a.at(-1) + inLen(s)), [0]), MSG = IN.filter(s => s.k === 'msg');
+  let AU = null, stemOk = false, inKey = '', geld = KAI.saldo;
+  const inFrom = k => stemOk ? KAI.stem.at[k] : inAt[k], introT = () => stemOk ? AU.currentTime : inPhase() + S.skip;
+  function introNu() { const t = introT() + .001; let k = 0; while (k < IN.length - 1 && t >= inFrom(k + 1)) k++; const s = IN[k], x = Math.max(0, t - inFrom(k));
+    return { k, s, x, f: s.k !== 'msg' ? 'in' : x < s.lees ? 'lees' : x < s.lees + s.stem ? 'stem' : 'uit', klaar: k === IN.length - 1 && x >= inLen(s) }; }
+  function introStart() { // called by the click on Start, which is also what a browser wants before it plays sound; no sound within 2.5 seconds: the own clock goes on
+    stemOk = false; const V = KAI.stem || {}; if (!V.file || V.at.length !== IN.length) return; AU = new Audio(V.file); let weg = false; const own = () => { if (weg) return; weg = true; try { AU.pause(); } catch (e) { /* no sound */ } };
+    AU.onerror = own; AU.onplaying = () => { if (!weg && !stemOk) { weg = stemOk = true; inKey = ''; } }; const p = AU.play(); if (p && p.catch) p.catch(own); setTimeout(own, 2500); }
+  const kaiFout = s => S.kai[s.n] != null && S.kai[s.n] !== s.goed, kaiKost = s => S.kai[s.n] == null ? 0 : kaiFout(s) ? s.weg : s.betaal || 0;
+  const kaiSaldo = (k, f) => KAI.saldo - IN.reduce((x, s, i) => x + (s.k === 'msg' && (i < k || i === k && f === 'uit') ? kaiKost(s) : 0), 0);
+  const APP = { sms: '<path d="M5 7h22v15H14l-6 5v-5H5z"/>', chat: '<path d="M4 6h17v12h-9l-5 4v-4H4zM24 12h4v11h-3v4l-5-4h-7v-2"/>', brief: '<path d="M4 8h24v17H4zM4 9l12 9 12-9"/>' };
+  const app = k => `<svg class="kai-app a-${k}" viewBox="0 0 32 32" aria-hidden="true">${APP[k]}</svg>`;
+  const kaiGeld = v => `<p class="kai-geld${v < 0 ? ' min' : ''}"><span>Rekening van Kai</span> <b id="geld">${euro(v)}</b></p>`;
+  const keuzes = (s, f) => `<div class="kai-keus${f === 'lees' ? ' nog' : ''}">${['doen', 'niet doen'].map((x, i) => { const n = i + 1, me = S.kai[s.n] === n; return `<button type="button" data-kai="${n}" class="${me ? 'in' : ''}${f === 'uit' ? (n === s.goed ? ' ok' : ' no') : ''}" aria-pressed="${me}"><span>${n}</span><b>${x}</b>${me ? '<small>jullie keuze</small>' : ''}</button>`; }).join('')}</div>`;
+  const weg = s => { const k = S.kai[s.n], fout = kaiFout(s); if (k == null) return s.weg ? `Anders: ${euro(s.weg)} kwijt` : 'Anders staat de deur open'; return fout ? (s.weg ? `${euro(s.weg)} kwijt` : 'De deur staat open') : s.betaal ? `${euro(s.betaal)} betaald. Klaar.` : 'Goed gekozen'; };
+  function introHtml({ k, s, f }) {
+    const v = kaiSaldo(k, f), kop = s.groot ? `<h1>${esc(s.groot)}</h1>` : ''; let h = '';
+    if (s.k === 'kai') h = `${kop}<div class="kai-rij"><div class="kai-tel" aria-hidden="true"><small>vandaag</small><b>18</b><i>${MSG.length}</i></div><ol class="kai-post">${MSG.map(m => `<li>${app(m.app)}${esc(m.van.replace(/ \(.*/, ''))}</li>`).join('')}</ol></div>${kaiGeld(v)}`;
+    else if (s.k === 'msg') h = `<div class="kai-kop"><p class="kai-nr">Bericht ${s.n} van ${MSG.length}</p>${kaiGeld(f === 'uit' ? kaiSaldo(k, 'lees') : v)}</div>` + (f === 'uit'
+      ? `<div class="kai-uit"><h1 class="kai-stempel">${esc(s.kop)}</h1><p class="kai-weg" id="weg">${esc(weg(s))}</p></div>${keuzes(s, f)}<div class="kai-tik"></div>`
+      : `<div class="kai-bericht">${app(s.app)}<div><small>${esc(s.van)} · ${esc(s.app)}</small><p>${esc(s.tekst)}</p></div></div>${keuzes(s, f)}<div class="kai-tik"><i id="tik"${f === 'stem' ? '' : ' hidden'}></i></div>`);
+    else if (s.k === 'saldo') h = `${kop}<ol class="kai-vier">${MSG.map(m => { const c = S.kai[m.n]; return `<li class="${c == null ? '' : kaiFout(m) ? 'mis' : 'ok'}">${app(m.app)}<b>${esc(m.kort)}</b><span>${esc(m.kern)}</span>${c == null ? '' : `<em>${kaiFout(m) ? (m.weg ? euro(-m.weg) : 'deur open') : 'goed'}</em>`}</li>`; }).join('')}</ol>${Object.keys(S.kai).length ? kaiGeld(v) : ''}`;
+    else if (s.k === 'berg') h = `${kop}<div class="kai-rij"><div class="b-berg">${MO.monster(1)}</div>${kastHtml(0)}</div>`;
+    else if (s.k === 'doel') h = `${kop}<ol class="kai-doel">${s.doelen.map((d, i) => `<li><span>${i + 1}</span><b>${esc(d).replace('|', '<br>')}</b></li>`).join('')}</ol>`;
+    else h = `${kop}<div class="b-art">${MO.art('start')}</div>`;
+    const zin = s.k !== 'msg' || f === 'uit' ? s.zin : f === 'stem' ? `${s.vraag} Vingers op: 1 is doen, 2 is niet doen.` : s.vraag;
+    return `<div class="kai-sc k-${s.k} f-${f}">${h}</div><p class="kai-zin" id="kzin">${woorden(zin)}</p><p class="kai-voet">${esc(KAI.voet)}</p>`;
   }
+  function introTick() {
+    const e = $('kai'); if (!e) return; const N = introNu(), { k, s, f, x } = N; if (N.klaar) return go('login'); const key = k + f;
+    if (key !== inKey) { const nieuw = inKey !== ''; inKey = key; S.sub = k; save(); e.innerHTML = introHtml(N); const fout = f === 'uit' && kaiFout(s), v = kaiSaldo(k, f), c = document.body.classList; c.toggle('rood', fout); c.toggle('goed', f === 'uit' && !fout || s.k === 'open');
+      if (f === 'uit') { rol($('geld'), geld, v); (fout ? SFX.bonk : SFX.ding)(); if (fout && s.weg) SFX.klap(); } else if (nieuw) (f === 'stem' ? SFX.soft : f === 'lees' ? SFX.ping : SFX.whoosh)(); geld = v; say(e.querySelector('h1,.kai-bericht').textContent + '. ' + $('kzin').textContent); hint(); }
+    licht($('kzin'), f === 'stem' ? x - s.lees : f === 'uit' ? x - s.lees - s.stem : x); const b = $('tik'); if (b && f === 'stem') b.style.transform = `scaleX(${Math.max(0, 1 - (x - s.lees) / s.stem).toFixed(3)})`;
+  }
+  const introNaar = t => { if (stemOk) AU.currentTime = Math.max(0, t); else S.skip = t - inPhase(); save(); introTick(); };
+  function introSkip() { const { k, s, f } = introNu(), naar = f === 'lees' ? s.lees : f === 'stem' ? s.lees + s.stem : null; if (naar != null) return introNaar(inFrom(k) + naar); if (k === IN.length - 1) return go('login', 'key'); introNaar(inFrom(k + 1)); }
+  function introTerug() { const { k, x } = introNu(); if (!k && x < 1.5) return step(-1); introNaar(inFrom(x < 1.5 ? k - 1 : k)); } // the start of this picture, or the one before
+  function kaiKies(c) { // typed a moment too late, when the next message is already there: it still counts for the message before
+    const { k, s, x, f } = introNu(), vorig = IN[k - 1], m = vorig && vorig.k === 'msg' && S.kai[vorig.n] == null && x < 3 && f !== 'stem' ? vorig : s.k === 'msg' ? s : null; if (!m) return;
+    S.kai[m.n] = c; save(); inKey = '_'; SFX.tick(); introTick(); }
   function videoHtml(n) {
     const b = B(n), src = S.files[b.file] || b.video, g = S.vid[n] || {};
     return `<section class="b-scene b-video"><div class="b-vbox"><video id="bv" preload="auto" playsinline src="${esc(src)}"></video>
@@ -211,7 +248,7 @@
   function render() {
     const k = S.phase, n = numOf(k); let h = '';
     if (k === 'setup') h = setupHtml();
-    else if (k === 'intro') h = introHtml();
+    else if (k === 'intro') h = '<section class="b-kai" id="kai"></section>';
     else if (k === 'login') h = `<section class="b-scene"><p class="b-kick">Inloggen</p><h1>Pak de laptop</h1><div class="b-login">${qrHtml()}<div>${KLAS ? big(KLAS, 'klascode') : ''}<p class="b-lead">${esc(D.url)}</p><p class="b-lead">Eén scherm per tweetal. Links tikt, rechts vraagt: waarom?${S.lapSnd ? ' Geluid mag aan.' : ''}</p></div></div></section>`;
     else if (k === 'startcheck') h = timedHtml('Startcheck', 'Vier vragen en een extra vraag', 'Op je laptop. Je hoeft nog niets te weten. Geen hulp. Klaar? Kijk naar het bord.', 120);
     else if (k.startsWith('brief')) h = S.mode === 'video' ? videoHtml(n) : readHtml(n);
@@ -225,7 +262,7 @@
     else if (k === 'nabespreken') h = debriefHtml();
     else if (k === 'strook') h = doeHtml();
     else h = `<section class="b-scene"><p class="b-kick">Einde</p><h1>Dank jullie wel!</h1>${S.won ? '<p class="b-lead">De Papierberg is weg. Dat deed de hele klas samen.</p>' : ''}<p class="b-lead">Laat je kaart thuis zien.</p></section>`;
-    $('stage').innerHTML = h; top(); hint(); hpShow(); if (k.startsWith('brief') && S.mode !== 'video') wirePodium(n); if (k.startsWith('brief') && S.mode === 'video') wireVideo(n); if (k === 'setup') probe();
+    $('stage').innerHTML = h; top(); hint(); hpShow(); if (k.startsWith('brief') && S.mode !== 'video') wirePodium(n); if (k.startsWith('brief') && S.mode === 'video') wireVideo(n); if (k === 'setup') probe(); document.body.classList.toggle('in-kai', k === 'intro'); if (k !== 'intro') document.body.classList.remove('rood', 'goed'); else { inKey = ''; introTick(); }
     if (k === 'kast' || k.startsWith('reveal')) setTimeout(() => document.querySelectorAll('.b-lock.anim').forEach(l => l.classList.add('go')), RM() ? 0 : 400);
   }
   function top() {
@@ -235,22 +272,26 @@
     const i = PH.indexOf(S.phase), at = Object.fromEntries(D.plan.map(p => [p[0], p[1]])), shown = BLOKKEN.map(([k2, x], n) => ({ x, t: at[k2], a: PH.indexOf(k2), b: n + 1 < BLOKKEN.length ? PH.indexOf(BLOKKEN[n + 1][0]) : PH.indexOf('einde') }));
     $('line').innerHTML = shown.map(b => { const nu = i >= b.a && i < b.b; return `<li class="${nu ? 'now' : i >= b.b ? 'past' : ''}"${nu ? ' aria-current="step"' : ''}><b>${mmss(b.t)}</b> ${esc(b.x)}</li>`; }).join('');
   }
+  // One line for the teacher on every screen: what do I do now? The keys stand small behind it (bord.html).
   function hint() {
-    const k = S.phase, L8 = nLate(); let x = 'Spatie of ▶: verder.';
-    if (k === 'setup') x = 'Test het geluid, controleer de klascode en druk op Start de les. Voorlezen staat klaar.';
-    else if (k === 'intro') x = 'Het intro loopt vanzelf. Spatie: volgend beeld.';
+    const k = S.phase, L8 = nLate(), wie = L8 >= 2 ? `De klas is ${L8} minuten later. ` : ''; let x = 'Spatie: verder.';
+    if (k === 'setup') x = 'Test het geluid, controleer de klascode en tik op Start de les.';
+    else if (k === 'intro') { const { s, f } = introNu(); x = f === 'lees' ? 'Laat de klas lezen.' : f === 'stem' ? 'Typ 1 of 2: wat kiest het grootste deel? Niets typen mag ook.' : f === 'uit' ? (S.kai[s.n] ? 'Lees de zin voor. Verkeerd getypt? Typ het andere cijfer.' : 'Lees de zin voor.') : s.k === 'open' ? 'Laptops open. Het bord gaat vanzelf verder.' : 'Lees de zin voor. Het bord loopt vanzelf.'; }
+    else if (k === 'login') x = 'Een laptop per tweetal. Is iedereen binnen? Spatie: de startcheck.';
+    else if (k === 'startcheck') x = 'Geef geen hulp. Is de klas klaar? Spatie: briefing 1.';
     else if (k.startsWith('brief') && S.mode === 'video') x = (S.vid[numOf(k)] || {}).over ? 'De klas steekt vingers op. Spatie: het antwoord.' : 'Spatie: video starten of pauzeren. De video stopt vanzelf bij de gok.';
-    else if (k.startsWith('brief')) { const st = zinnen(numOf(k))[S.sub]; x = !st ? 'Lees de zin voor.' : st.mark === 'gok' ? 'De klas steekt 1 of 2 vingers op. Spatie: het antwoord.' : st.mark === 'missie' ? 'Lees voor. Spatie: de missieklok start.' : `Zin ${S.sub + 1} van ${zinN}. Lees voor. Spatie: de volgende zin. Pijl omhoog: zin terug.`; }
+    else if (k.startsWith('brief')) { const st = zinnen(numOf(k))[S.sub]; x = !st ? 'Lees de zin voor.' : st.mark === 'gok' ? 'De klas steekt 1 of 2 vingers op. Spatie: het antwoord.' : st.mark === 'missie' ? 'Lees voor. Spatie: de missieklok start.' : `Lees de zin voor (${S.sub + 1} van ${zinN}). Spatie: de volgende.`; }
     else if (k === 'reveal3' && S.sub) x = S.sub === 1 ? 'De klas roept. Spatie: de drie tekens.' : 'Lees de laatste regel voor. Spatie: briefing 3.';
-    else if (k.startsWith('reveal') && late() >= LA.telVanaf) x = `De klas is ${L8} minuten later dan het plan. Sla het tellen over. Spatie: meteen verder.`;
-    else if (k.startsWith('reveal')) x = 'Tel de handen en typ het getal (of sla over). Spatie: verder.';
-    else if (k.startsWith('mis')) x = 'De missieklok loopt. Tweetallen typen de startcode; hij verandert elke 15 seconden. Om 0:00 gaat het bord vanzelf verder. Eerder stoppen: twee keer spatie.' + (S.misOff ? ` De klas is ${L8} minuten later: het bord maakte deze missie ${S.misOff} seconden korter. Dat hoeft u niet te zeggen.` : '');
-    else if (k === 'kast') x = late() >= LA.telVanaf ? 'Niet tellen nu. Het bord gaat vanzelf naar de eindcheck.' : 'Hand op bij slot 4? Typ het getal. Na 2 minuten gaat het bord vanzelf naar de eindcheck.';
-    else if (k === 'eindscherm') x = `Zeg: tik nu op Verstuur. Staat de klok op 0:00? Spatie: ${L8 >= 2 ? 'meteen de laatste klap (niet tellen).' : 'de Papierberg.'}`;
-    else if (k === 'berg') x = S.sub ? 'Spatie: naar de nabespreking.' : 'Tel de handen en typ het getal. Spatie: de laatste klap. Pijl rechts: overslaan.';
-    else if (k === 'strook') x = doe1() ? 'De klok loopt tot 45:00. Er is tijd voor een leerling op de laptop. De ander schrijft op het strookje.' : 'De klok loopt tot 45:00. Halverwege zegt het bord: wissel. Spatie: eerder verder.';
-    else if (k === 'nabespreken') x = (deb().length < D.debrief.length ? `De klas is later: ${deb().length === 1 ? 'een stelling' : deb().length + ' stellingen'} in plaats van ${D.debrief.length}. ` : '') + 'Spatie: aftellen, dan het antwoord, dan de volgende stelling.';
-    $('hint').textContent = x + ' · Pijltjes: fase terug of vooruit · M: geluid · F: volledig scherm · P: pauze';
+    else if (k.startsWith('reveal') && late() >= LA.telVanaf) x = wie + 'Sla het tellen over. Spatie: meteen verder.';
+    else if (k.startsWith('reveal')) x = 'Tel de handen en typ het getal. Overslaan mag. Spatie: verder.';
+    else if (k.startsWith('mis')) x = S.misOff ? `${wie}Deze missie is ${S.misOff} seconden korter. Dat hoeft u niet te zeggen.` : 'Loop rond. Het bord gaat om 0:00 vanzelf verder. Eerder stoppen: twee keer spatie.';
+    else if (k === 'kast') x = late() >= LA.telVanaf ? 'Niet tellen nu. Het bord gaat vanzelf naar de eindcheck.' : 'Hand op bij slot 4? Typ het getal. Het bord gaat vanzelf verder.';
+    else if (k === 'eindcheck') x = 'Geef geen hulp. Spatie: de eindbaas.';
+    else if (k === 'eindscherm') x = `Zeg: tik nu op Verstuur. Klok op 0:00? Spatie: ${L8 >= 2 ? 'meteen de laatste klap.' : 'de Papierberg.'}`;
+    else if (k === 'berg') x = S.sub ? 'Spatie: naar de nabespreking.' : 'Tel de handen en typ het getal. Spatie: de laatste klap.';
+    else if (k === 'strook') x = doe1() ? 'Er is tijd voor een leerling op de laptop. De ander schrijft op het strookje.' : 'Halverwege zegt het bord: wissel. Loop rond. Spatie: eerder verder.';
+    else if (k === 'nabespreken') x = (deb().length < D.debrief.length ? `${wie}Vandaag ${deb().length === 1 ? 'een stelling' : deb().length + ' stellingen'}. ` : '') + (S.k >= deb().length ? 'Laat een leerling vertellen. Spatie: Doe het nu.' : S.sub === 0 ? 'Laat de klas overleggen. Spatie: aftellen.' : S.sub === 1 ? 'Vingers op. Spatie: het antwoord.' : 'Lees het antwoord voor. Spatie: verder.');
+    $('hint').textContent = x;
   }
   // ----- the video: pause at the guess, on at the teacher's space, to the mission at the end -----
   function wireVideo(n) {
@@ -270,7 +311,7 @@
   function next() {
     const k = S.phase, n = numOf(k);
     if (k === 'setup') return go('intro', 'key'); if (!stopMis()) return; // bug 3
-    if (k === 'intro') { if (S.sub < INTRO.length - 1) { S.sub++; save(); render(); SFX.whoosh(); } else go('login'); return; }
+    if (k === 'intro') return introSkip();
     if (k.startsWith('brief') && S.mode === 'video') { const v = $('bv'), g = S.vid[n] || {}; if (!v || g.err) return go('mis' + n, 'key');
       if (g.over) { g.over = false; $('gok').hidden = true; SFX.ding(); playVideo(); save(); hint(); return; } if (v.paused) playVideo(); else v.pause(); return; }
     if (k.startsWith('brief')) { if (S.sub >= zinN - 1) return go('mis' + n, 'key'); S.sub++; save(); zin(n); return; }
@@ -286,7 +327,7 @@
   function tick() {
     if (!S.t0) return; top(); if (S.paused) return; const k = S.phase, el = inPhase();
     if (k.startsWith('brief')) { const v = $('bv'), g = S.vid[numOf(k)]; if (v && g && !v.paused) { g.at = v.currentTime; if (Math.round(v.currentTime) % 3 === 0) save(); } }
-    if (k === 'intro') { let acc = 0, idx = 0; for (let i = 0; i < INTRO.length; i++) { acc += INTRO[i].s; if (el >= acc) idx = i + 1; } idx = Math.max(idx, S.sub); if (idx >= INTRO.length) return go('login'); if (idx !== S.sub) { S.sub = idx; save(); render(); SFX.whoosh(); } return; }
+    if (k === 'intro') return;
     if (k === 'kast') { const left = kastLeft(), e = $('kleft'); if (e) e.textContent = left > 0 ? `Over ${mmss(left)} gaat iedereen.` : 'Tijd voor de eindcheck.'; if (left <= 0) { SFX.gong(); go('eindcheck'); } return; }
     if (k.startsWith('mis')) { const n = numOf(k), left = misLeft(n), e = $('mtimer'), cv = $('mcodev'); if (e) { e.textContent = mmss(left); e.closest('.b-mis').classList.toggle('low', left <= 30); } if (cv && cv.textContent !== String(codeNow(n))) cv.textContent = String(codeNow(n));
       arm(); const s = Math.ceil(left); if (s <= 10 && s > 0 && s !== lastSec) (s <= 3 ? SFX.last : SFX.tick)(); lastSec = s;
@@ -297,15 +338,16 @@
     const se = $('stimer'); if (se) { se.textContent = mmss(stepLeft()); return; }
     const pt = $('ptimer'); if (pt) { const sec = k === 'startcheck' || k === 'eindcheck' ? 120 : 0, left = sec - el; pt.textContent = mmss(left); if (left <= 0 && lastSec !== -9) { lastSec = -9; SFX.gong(); } else if (left > 0) lastSec = -1; }
   }
-  setInterval(tick, 250);
+  setInterval(tick, 250); setInterval(() => { if (S.phase === 'intro' && !S.paused) introTick(); }, 80);
 
   // ----- input -----
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (!b) return;
-    if (b.id === 'next') return step(1); if (b.id === 'prev') return step(-1);
+    if (b.id === 'next') return step(1); if (b.id === 'prev') return S.phase === 'intro' ? introTerug() : step(-1);
     if (b.id === 'snd') { S.snd = !S.snd; save(); top(); if (S.snd) SFX.ding(); return; }
     if (b.id === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); return; }
     if (b.dataset.slot) { const i = slotI(); return setSlot((S.slots[i] == null ? Number(b.dataset.slot) < 0 ? pairs() + 1 : 0 : S.slots[i]) + Number(b.dataset.slot)); }
     if (b.dataset.boss) return setBoss((S.boss == null ? Number(b.dataset.boss) < 0 ? pairs() + 1 : 0 : S.boss) + Number(b.dataset.boss)); if (b.dataset.pairs) return setPairs(Number(b.dataset.pairs)); if (b.dataset.min) return setMin(Number(b.dataset.min));
+    if (b.dataset.kai) return kaiKies(Number(b.dataset.kai));
     const a = b.dataset.b;
     if (a === 'test') { S.snd = true; save(); top(); SFX.fanfare(); setTimeout(SFX.gong, 1200); b.textContent = 'Nog een keer'; }
     else if (a === 'mode' || a === 'voorlees') { const m = a === 'voorlees' ? 'voorlees' : b.dataset.v; if (m === 'video' && !D.brief.every(x => (S.vid[x.n] || {}).ok)) return; S.mode = m; S.sub = 0; save(); render(); }
@@ -319,6 +361,10 @@
   document.addEventListener('submit', e => { if (e.target.id === 'klasf') { e.preventDefault(); const k = okKlas($('klasin').value); if (k) { KLAS = k; S.klas = k; save(); render(); } } });
   document.addEventListener('keydown', e => {
     if (e.target && e.target.closest && e.target.closest('input')) { if (e.key === 'Enter') e.target.blur(); return; }
+    const los = !e.ctrlKey && !e.metaKey && !e.altKey;
+    if (S.phase === 'intro' && los && /^[12]$/.test(e.key)) { e.preventDefault(); return kaiKies(Number(e.key)); }
+    if (S.phase === 'intro' && !e.repeat && /^(ArrowLeft|ArrowUp|PageUp)$/.test(e.key)) { e.preventDefault(); return introTerug(); }
+    if (S.phase === 'intro' && !e.repeat && /^(ArrowRight|PageDown)$/.test(e.key)) { e.preventDefault(); return introSkip(); }
     if (/^[0-9]$/.test(e.key) && slotI() >= 0 && !(S.phase === 'reveal3' && S.sub) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); return typeSlot(Number(e.key)); }
     if (e.key === 'ArrowUp' && S.phase.startsWith('brief') && S.mode !== 'video' && S.sub > 0) { e.preventDefault(); S.sub--; save(); return zin(numOf(S.phase)); }
     if (S.phase === 'berg' && !S.sub && /^[0-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); const d = Number(e.key); typed = { v: now() - typed.at < 1300 && typed.v ? typed.v * 10 + d : d, at: now() }; return setBoss(typed.v); }
@@ -329,6 +375,7 @@
     else if (e.key === 'p' || e.key === 'P') { if (!S.t0) return; if (S.paused) { const d = now() - S.pausedAt, n = S.phase.startsWith('mis') ? numOf(S.phase) : 0; S.at += d; if (n && S.misAt[n]) S.misAt[n].at += d; S.paused = false; /* the laptops do not pause: S.m4End and S.bossEnd stay */ } else { S.paused = true; S.pausedAt = now(); } save(); top(); }
   });
   window.E18_BORD_STATE = () => JSON.parse(JSON.stringify(Object.assign({}, S, { files: Object.keys(S.files), clock: clock(), inPhase: inPhase(), klas: KLAS, late: late(), rest: rest(), doeAll: S.phase === 'strook' ? doeAll() : 0, code: S.phase.startsWith('mis') ? codeNow(numOf(S.phase)) : null })));
+  window.E18_BORD_INTRO = () => { const { k, f } = introNu(); return { k, f, t: introT(), stem: stemOk }; }; // tests only
   window.E18_BORD_CODE = (seed, n, slot) => cyCode(seed, n, slot); // tests only: the same codes as the lesson page // tests only; nothing is sent
   render();
 })();

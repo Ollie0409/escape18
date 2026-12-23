@@ -1,7 +1,7 @@
 // Klasbord "Gok, kijk, doe" (Route 18 cyclusversie, concept): gegevens. Gemaakt door tools/structuur-proef/maak_bord.py uit de lesdata en de draaiboeken. Niet met de hand wijzigen. Het bord verstuurt niets en praat niet met de laptops.
 window.E18_BORD = {
  "_note": "Gemaakt door tools/structuur-proef/maak_bord.py uit de lesdata en de draaiboeken. Niet met de hand wijzigen. Het bord verstuurt niets en praat niet met de laptops.",
- "version": "cycli-1.1",
+ "version": "cycli-1.2",
  "title": "Route 18",
  "url": "ollie0409.github.io/escape18/route-18-cycli/",
  "gokSec": 6,
@@ -696,6 +696,120 @@ window.E18_BORD = {
  },
  "sprintSec": 30,
  "slip": "Mijn volgende stap",
+ "kai": {
+  "saldo": 500,
+  "voet": "Kai, de berichten en het saldo zijn verzonnen. De regels zijn echt.",
+  "stem": {
+   "file": "",
+   "at": []
+  },
+  "scenes": [
+   {
+    "k": "kai",
+    "sec": 8,
+    "groot": "Kai is net 18.",
+    "zin": "Op de rekening staat 500 euro. Vandaag kiezen jullie voor Kai."
+   },
+   {
+    "k": "msg",
+    "n": 1,
+    "lees": 5,
+    "stem": 5,
+    "uit": 6,
+    "van": "Onbekend nummer",
+    "app": "sms",
+    "kort": "Pakket",
+    "tekst": "Je pakket wacht. Betaal € 1,95 via deze link.",
+    "vraag": "Betalen?",
+    "goed": 2,
+    "weg": 240,
+    "kop": "Nep.",
+    "zin": "Wie hier betaalt, kan een oplichter toegang geven tot de rekening.",
+    "kern": "nep"
+   },
+   {
+    "k": "msg",
+    "n": 2,
+    "lees": 5,
+    "stem": 5,
+    "uit": 6,
+    "van": "Vriend van een vriend",
+    "app": "chat",
+    "kort": "Jouw rekening",
+    "tekst": "Mag er € 1.000 via jouw rekening? Jij houdt € 100.",
+    "vraag": "Doen?",
+    "goed": 2,
+    "weg": 1000,
+    "kop": "Dan ben je geldezel.",
+    "zin": "Dat is strafbaar. En ze kunnen het gestolen geld van jou terugeisen.",
+    "kern": "strafbaar"
+   },
+   {
+    "k": "msg",
+    "n": 3,
+    "lees": 5,
+    "stem": 5,
+    "uit": 6,
+    "van": "Thuis",
+    "app": "chat",
+    "kort": "Je DigiD",
+    "tekst": "Geef me je DigiD. Dan regel ik alles even voor je.",
+    "vraag": "Geven?",
+    "goed": 2,
+    "weg": 0,
+    "kop": "Zelfs thuis niet.",
+    "zin": "Je DigiD geef je aan niemand. Iemand machtigen kan wel.",
+    "kern": "geef je niet"
+   },
+   {
+    "k": "msg",
+    "n": 4,
+    "lees": 5,
+    "stem": 5,
+    "uit": 6,
+    "van": "Sportschool (Kai sport daar)",
+    "app": "brief",
+    "kort": "Rekening",
+    "tekst": "U vergat € 25. Betaal binnen 14 dagen.",
+    "vraag": "Betalen?",
+    "goed": 1,
+    "weg": 65,
+    "betaal": 25,
+    "kop": "Ja. Deze is echt.",
+    "zin": "Je hebt 14 dagen. Daarna mag er 40 euro bij. Dan is 25 opeens 65.",
+    "kern": "betaal je"
+   },
+   {
+    "k": "saldo",
+    "sec": 8,
+    "groot": "Dit waren er vier.",
+    "zin": "En op het bureau van de decaan ligt een hele berg."
+   },
+   {
+    "k": "berg",
+    "sec": 13,
+    "groot": "Vandaag krijgen jullie hem klein.",
+    "zin": "Jullie zijn vandaag de decaan. Vier zaken, vier sloten, één kast."
+   },
+   {
+    "k": "doel",
+    "sec": 13,
+    "groot": "Let op drie dingen.",
+    "zin": "Straks krijgt Kai nieuwe berichten. Dan telt jullie keuze echt.",
+    "doelen": [
+     "Waar brengt|mijn diploma me?",
+     "Wat is|mijn datum?",
+     "Wat is mijn|eerste stap?"
+    ]
+   },
+   {
+    "k": "open",
+    "sec": 8,
+    "groot": "Schermen open!",
+    "zin": "Eerst een paar korte vragen. Wat weten jullie al?"
+   }
+  ]
+ },
  "rooms": [
   "De routekaart",
   "Het archief",

@@ -5,13 +5,19 @@
 // waarschuwing nadat iemand zelf een conceptvideo laadt. Schermafbeeldingen per fase. Telt verzoeken naar buiten (moet 0 zijn) en fouten in de console.
 //   python3 -m http.server 8766 --bind 127.0.0.1 (root van de repo), dan: BASE=http://127.0.0.1:8766/ node tools/structuur-proef/test/run-bord.mjs <map>
 import fs from 'node:fs';
+import { maker, DELEN } from './bord-delen.mjs';
 const { chromium } = await import(new URL('../../../tests/e2e/node_modules/playwright/index.mjs', import.meta.url));
 const OUT = process.argv[2] || '/tmp/bord'; fs.mkdirSync(OUT, { recursive: true });
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/';
 const browser = await chromium.launch({ channel: 'chrome' });
-const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const req = new Set(), foreign = new Set();
+const errs = [], fails = [], foreign = new Set(); let N = 0; const ok = (c, w) => { N++; if (!c) { fails.push(w); console.log('FOUT ' + w); } return !!c; };
+// The parts of version 1.2 (bord-delen.mjs), each on boards of its own. `node run-bord.mjs <map> K1 K3` runs only those; `les` is the whole lesson below.
+const WELK = process.argv.slice(3), wil = x => !WELK.length || WELK.includes(x), M = maker({ browser, BASE, OUT, ok, errs, foreign });
+for (const [naam, f] of Object.entries(DELEN)) if (wil(naam)) { const n = N, m = fails.length; await f(M); console.log(`${naam}: ${N - n} controles, ${fails.length - m} fout`); }
+if (!wil('les')) { await browser.close(); console.log(`${N} controles, ${fails.length} fout; console ${errs.slice(0, 3).join(' | ') || 0}; naar buiten ${[...foreign].join(' ') || 0}`); process.exit(fails.length || errs.length || foreign.size ? 1 : 0); }
+const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const req = new Set();
 await ctx.route('**/*', r => { const u = r.request().url(); req.add(u.replace(BASE, '').replace(/\?.*$/, '')); if (u.endsWith('/config.js')) return r.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={};' }); if (u.startsWith(BASE) || u.startsWith('blob:') || u.startsWith('data:')) return r.continue(); foreign.add(u); return r.abort(); });
-const page = await ctx.newPage(), errs = [], fails = [], ok = (c, w) => { if (!c) fails.push(w); return !!c; };
+const page = await ctx.newPage();
 page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
 await page.clock.install({ time: new Date('2027-01-12T14:00:00+01:00') }); await page.clock.pauseAt(new Date('2027-01-12T14:00:00+01:00'));
 let n = 0; const shot = async x => { n++; await page.waitForTimeout(200); await page.screenshot({ path: `${OUT}/${String(n).padStart(2, '0')}-${x}.png` }); };
