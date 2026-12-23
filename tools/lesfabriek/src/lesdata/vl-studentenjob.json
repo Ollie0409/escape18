@@ -613,6 +613,7 @@
      "id": "z2b-opzeg",
      "short": "Hoe lang is de opzegtermijn?",
      "type": "sort",
+     "layout": "kalender",
      "docs": [],
      "prompt": "Deze jobstudenten willen zelf stoppen. Hoe lang is hun opzegtermijn?",
      "task": "Kijk hoelang ze er al werken. Kies dan per persoon.",
@@ -1111,6 +1112,7 @@
      "id": "z4a-grenzen",
      "short": "Wie betaalt belastingen?",
      "type": "sort",
+     "layout": "kalender",
      "docs": [
       "loon"
      ],
@@ -1123,7 +1125,7 @@
       ],
       [
        "zelf",
-       "Alleen zelf"
+       "Zelf"
       ],
       [
        "niet",
@@ -1167,7 +1169,7 @@
       "sawUren"
      ],
      "consequence": "De ouders van Kaat krijgen een hogere rekening die niemand verwachtte.",
-     "sheet": "Niemand: Tibo, Jules. Alleen zelf: Amira. Ook ouders: Kaat (niet meer ten laste).",
+     "sheet": "Niemand: Tibo, Jules. Zelf: Amira. Ook ouders: Kaat (niet meer ten laste).",
      "level": 1
     },
     {
@@ -1533,7 +1535,7 @@
     [
      "4",
      "Wie betaalt belastingen?",
-     "Niemand: Tibo, Jules. Alleen zelf: Amira. Ook ouders: Kaat (niet meer ten laste)."
+     "Niemand: Tibo, Jules. Zelf: Amira. Ook ouders: Kaat (niet meer ten laste)."
     ],
     [
      "4",
