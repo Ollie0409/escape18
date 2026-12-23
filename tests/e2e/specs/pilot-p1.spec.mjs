@@ -71,6 +71,6 @@ test('stop window: no code field, the end screen names the rooms reached', async
 test('Nee: no Delen status line, typed-code note, no report link mail', async ({ page }) => {
   await teacherStart(page, 'route-18', { share: 'nee' });
   await expect(page.locator('#tsync')).toHaveCount(0);
-  await expect(page.locator('#ttyped')).toContainText('Leerlingen krijgen geen melding als de tijd om is');
+  await expect(page.locator('#ttyped')).toContainText('Om 00:00 stoppen de schermen van de leerlingen vanzelf'); // Route 18 v1.3 (grade of 23 Dec 2026)
   await expect(page.locator('#trepmail')).toHaveCount(0);
 });

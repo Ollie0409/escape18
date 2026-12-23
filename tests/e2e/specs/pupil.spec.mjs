@@ -266,8 +266,8 @@ for (const slug of PILOTS) {
 test('time is up: the pupil sees a calm notice, the teacher timer stops at 00:00 (fake clock)', async ({ page, context, mock }) => {
   await context.clock.install();
   const t = await teacherStart(page, 'route-18');
-  // Route 18 v1.2 has one timer of 24 minutes (pilotafwijking 4); the link carries it when the teacher chose another time, here by hand
-  await expect(page.locator('.t-dur')).toHaveText(['24 min']);
+  // Route 18 v1.3 has one timer of 20 minutes (afwijking 12); the link carries it when the teacher chose another time, here by hand
+  await expect(page.locator('.t-dur')).toHaveText(['20 min']);
   await page.locator('#trun').click();
   const p = await context.newPage();
   await p.goto(t.link.replace(/&tijd=\d+/, '') + '&tijd=24');

@@ -28,8 +28,8 @@ test('Didactiek 2: every Dutch topic lesson says when to skip the klassikale sta
   expect(n).toBeGreaterThanOrEqual(31);
   // the pilot lessons keep their own words; the built pages carry the rule too
   for (const p of ['route-18', 'verzekerd', 'bankzaken', 'g/rotterdam/op-kamers', 'werkproef-1']) {
-    const ks = pageLesson(p).teacher.plan.find(x => x.title === 'Klassikale start');
-    expect(ks.text, p).toMatch(/Loopt het inloggen op minuut \d nog\? Sla deze (klassikale start dan )?over\.$/);
+    const ks = pageLesson(p).teacher.plan.find(x => x.title === (p === 'route-18' ? 'Klasintro' : 'Klassikale start')); // Route 18 v1.3: the drawn class intro
+    expect(ks.text, p).toMatch(/Loopt het inloggen op minuut \d nog\? Sla (deze (klassikale start dan )?|de klasintro dan )over\.$/);
   }
   // checklist dag 1 picks the rule up (checklist.py keys 'Loopt het inloggen' and 'Sla deze')
   for (const s of ['bankzaken', 'kopen-onder-druk', 'studieschuld', 'je-eerste-stem']) {
