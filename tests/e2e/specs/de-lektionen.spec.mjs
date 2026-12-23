@@ -58,7 +58,12 @@ for (const [slug, X] of Object.entries(LESSONS)) {
     expect(code).toBe(X.code);
     await p.exposeFunction('e18seen', t => { const m = DUTCH.exec(t); if (m) words.push(m[0] + ' | ' + t.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\n/g, ' ')); });
     await p.evaluate(() => new MutationObserver(() => window.e18seen(document.getElementById('app').innerText)).observe(document.getElementById('app'), { childList: true }));
-    const seen = await playLesson(p, L, { wrongFirst: true, hints: true, lockWrong: 1, recallWrong: true });
+    // review of the fake mail: a sign without a colon stands there once, not twice
+    await p.evaluate(() => { window.e18signs = []; new MutationObserver(() => { const li = [...document.querySelectorAll('.bx-signs li')]; if (li.length) window.e18signs = li.map(x => { const b = x.querySelector('b').textContent, c = x.cloneNode(true); c.querySelectorAll('b, small').forEach(e => e.remove()); return [b.trim(), c.textContent.trim()]; }); }).observe(document.getElementById('app'), { childList: true }); });
+    const seen = await playLesson(p, L, { wrongFirst: true, hints: true, lockWrong: 1, recallWrong: true, boss: 'play' });
+    const signs = await p.evaluate(() => window.e18signs);
+    expect(signs).toHaveLength(5);
+    for (const [head, rest] of signs) expect(rest.replace(/\.$/, '').toLowerCase(), head).not.toBe(head.replace(/\.$/, '').toLowerCase());
     expect(seen.filter(v => v === 'intro')).toHaveLength(4);
     expect(seen.filter(v => v === 'recall')).toHaveLength(3);
     await expect(p.locator('.v13-win')).toContainText('Der Schrank ist offen!');

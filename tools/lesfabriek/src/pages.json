@@ -236,21 +236,21 @@
  },
  "de-akte-azubi": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-akte-azubi-v2.2-20261223-6353205",
+  "build": "de-akte-azubi-v2.2-20261223-687fc38",
   "data_sha1": "b8f988cc033c1124f46315d5c43fab02bae23d1b",
-  "engine_sha1": "61412ad77f420256b4434f668c4ea415825a085a"
+  "engine_sha1": "9c53e8b8126a03beefaf5f1ed9f38406ea94ecaf"
  },
  "de-erstes-gehalt": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-erstes-gehalt-v1.2-20261223-535e8ed",
+  "build": "de-erstes-gehalt-v1.2-20261223-94d068c",
   "data_sha1": "a9c57ac9386f31e5d9e297a2788d36a8063e5acd",
-  "engine_sha1": "61412ad77f420256b4434f668c4ea415825a085a"
+  "engine_sha1": "9c53e8b8126a03beefaf5f1ed9f38406ea94ecaf"
  },
  "de-steuererklaerung": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-steuererklaerung-v1.1-20261223-978c265",
+  "build": "de-steuererklaerung-v1.1-20261223-8117249",
   "data_sha1": "39a9ac6ffa11ebe227f6aad4610912d816b609ef",
-  "engine_sha1": "61412ad77f420256b4434f668c4ea415825a085a"
+  "engine_sha1": "9c53e8b8126a03beefaf5f1ed9f38406ea94ecaf"
  },
  "route-18-cycli": {
   "engine": "route-18-cycli.html.tpl",

@@ -1,20 +1,20 @@
 # Duitse demo: stand van zaken (23 december 2026)
 
 
-Les 3 "Deine erste Steuererklärung" (verborgen, code 7048): **geparkeerd tot een fiscalist meelas** (Lohnsteuerhilfeverein of Steuerberater). Geen leesblad.
+Les 3 "Deine erste Steuererklärung" (verborgen, code 7048, v1.1): **geparkeerd tot een fiscalist meelas** (Lohnsteuerhilfeverein of Steuerberater). Geen leesblad.
 Historie: op 23 december 2026 is les 1 hernoemd van "Auf eigenen Beinen" naar "Akte Azubi" (ingeschreven woordmerk).
 
 Hoort bij het expansieplan v2. Totaaloverzicht en besluitenlijst: `docs/expansie/README.md` op de Vlaamse branch (PR #130). Niets gepubliceerd of verstuurd; PR #132 blijft concept en verborgen (`noindex`, nergens gelinkt).
 
 | Wat | Waar | Stand |
 |---|---|---|
-| Les 1 "Akte Azubi" v2.0, code 9046 | `de-akte-azubi/` | Herbouwd op de motor van Route 18 v1.3: Ausbildungsvertrag, Paket, Später bezahlen, Schufa |
-| Les 2 "Dein erstes Gehalt" v1.0, code 2651 | `de-erstes-gehalt/` | Nieuw: Abrechnung, Steuer-ID, Krankenkasse, Versicherungen |
+| Les 1 "Akte Azubi" v2.2, code 9046 | `de-akte-azubi/` | Herbouwd op de motor van Route 18 v1.3: Ausbildungsvertrag, Paket, Später bezahlen, Schufa |
+| Les 2 "Dein erstes Gehalt" v1.2, code 2651 | `de-erstes-gehalt/` | Nieuw: Abrechnung, Steuer-ID, Krankenkasse, Versicherungen |
 | Lehrkräfteblatt, 1 pagina per les | `*/lehrkraefteblatt.pdf`, `tools/lesfabriek/de_lehrkraefteblatt.py` | Met Bildungsplan, verloop, stellingen en eerlijke status |
 | Eerlijke statuspagina | `de-akte-azubi/stand.html` | Wat wel en niet is gecontroleerd |
 | Feitencontrole 2027 | `de-faktencheck.md` | Bron en datum per regel; lijst "niet geverifieerd" |
 | Taalkeuzes | `de-sprachentscheidungen.md` | B1, ihr/du/Sie, vaste woorden |
-| Vijf vragen voor de eerste leraar | `de-fragen-lehrkraft.md` | Concept, niet verstuurd |
+| Vijf vragen voor de eerste leraar, met pakket (3 pagina's) | `de-lehrkraftpaket.pdf`, `tools/lesfabriek/de_pakket.py` | Concept, niet verstuurd |
 | Instapplan | `de-einstiegsplan.md` | Eén pagina, alleen gepubliceerde routes |
 | Impressum en Datenschutz | `de-impressum-konzept.md`, `de-datenschutz-konzept.md` | Entwurf met plaatshouders |
 
@@ -34,4 +34,4 @@ Les 1 houdt daarom geen Abrechnung meer; Raten en Schufa kregen elk een eigen Fa
 
 ## Nog nodig vóór een Duitse school
 
-Duitse leraar, moedertaalcorrectie, jurist (en Steuerberater voor les 2), Impressum, eigen domein, licentiekeuze, merkcheck op beide titels, en een proef in een klas: de tijd van 24 minuten is overgenomen van de Nederlandse les.
+Duitse leraar, moedertaalcorrectie, jurist (en Steuerberater voor les 2), Impressum, eigen domein, licentiekeuze, merkcheck op beide titels, en een proef in een klas. De 24 minuten zijn nagerekend met het tijdmodel: ongeveer 96 procent van de duo's opent de kast bij stil lezen en ongeveer 68 procent bij hardop lezen. Dat is een model, geen meting.

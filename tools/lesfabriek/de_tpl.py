@@ -57,6 +57,9 @@ CODE = [
     ("(w ? w + ' en een halve' : 'een halve')", "(w ? w + ' und ein halber' : 'ein halber')", 1),
     ("map(k => k + 1).join(' en ');", "map(k => k + 1).join(' und ');", 1),
     ("['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'][dt.getDay()]} ${d} ${MONTHS.nl[m - 1]} ${y}`", "['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][dt.getDay()]}, ${d}. ${MONTHS.de[m - 1]} ${y}`", 1),
+    # a sign without a colon is shown once, not as title and again as explanation
+    ("${esc(cap1(x[4].replace(/^[^:]*:\\s*/, '')))}",
+     "${x[4].includes(':') ? esc(cap1(x[4].replace(/^[^:]*:\\s*/, ''))) : ''}", 1),
     ("(D.type === 'chat' ? 'Chat met ' + D.name :", "(D.type === 'chat' ? 'Chat mit ' + D.name :", 1),
     ("const ICON_NL = { wegwijzer: 'wegwijzer', oog: 'oog', pen: 'pen', pet: 'studentenpet' };", "const ICON_NL = { wegwijzer: 'Wegweiser', oog: 'Auge', pen: 'Stift', pet: 'Helm', paket: 'Paket', karte: 'Bankkarte', hand: 'Händedruck', schild: 'Schild', zettel: 'Abrechnung', stempel: 'Stempel' };", 1),
     ('<span class="sr">tekening: ', '<span class="sr">Zeichnung: ', 1),
