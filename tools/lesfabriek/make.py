@@ -28,7 +28,8 @@ PY = sys.executable
 # lessons whose data meet validate.py today; a regression here fails the check (the others are older and only listed)
 STRICT = {'bankzaken', 'g__rotterdam__rekening-blijft-liggen', 'huurder-rechten', 'je-eerste-papieren', 'je-eerste-stem', 'kopen-onder-druk',
           'lenen-en-rood-staan', 'maandbudget', 'mag-ik-werken', 'nu-kopen-later-betalen', 'rekening-blijft-liggen', 'samenwonen',
-          'studieschuld', 'toeslag-terugbetalen', 'veilig-op-stage', 'vl-klaar-voor-18', 'vl-verzekerd', 'zorgpremie-achterstand'}
+          'studieschuld', 'toeslag-terugbetalen', 'veilig-op-stage', 'vl-klaar-voor-18', 'vl-studentenjob', 'vl-verzekerd',
+          'zorgpremie-achterstand'}
 
 
 def run(cmd, env=None, quiet=False):
@@ -77,6 +78,7 @@ def check():
         bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/{k}.json', '--quiet']) != 0
     bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/vl-klaar-voor-18.json', '--quiet']) != 0  # Vlaamse demo 1.2 (19 Dec 2026)
     bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/vl-verzekerd.json', '--quiet']) != 0  # tweede Vlaamse demo (20 Dec 2026)
+    bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/vl-studentenjob.json', '--quiet']) != 0  # derde Vlaamse demo (23 Dec 2026)
     print('check: ' + ('OK' if not bad else f'{bad} problem(s)'))
     return 1 if bad else 0
 

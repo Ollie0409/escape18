@@ -14,7 +14,10 @@ QKEYS = {'id','short','type','docs','prompt','legend','options','correct','point
          # right answer, the bonus flag, the layout of a sort puzzle, the document head of a spot puzzle and the readable key for the answer sheet
          'task','consequence','after','afterLabel','bonus','buckets','items','layout','lines','head','sheet',
          # Route 18 v1.2 (A14) and Verzekerd v1.2 (concept-afwijking 8): the worked example above a puzzle
-         'example'}
+         'example',
+         # Route 18 v1.3 and the Flemish demos (23 Dec 2026): the level of a puzzle and "probeer het eerst zonder" (rules folded)
+         'level','recallFirst'}
+for _k in DOCKEYS.values(): _k.add('tab')  # v1.3: the short name of a document on its tab
 ORDER_RE = re.compile(r'\b(beide|allebei|geen van|bovenstaande|optie)\b', re.I)
 MONTHS = {'januari':1,'februari':2,'maart':3,'april':4,'mei':5,'juni':6,'juli':7,'augustus':8,'september':9,'oktober':10,'november':11,'december':12}
 WD = ['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag']

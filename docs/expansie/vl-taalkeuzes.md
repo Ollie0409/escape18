@@ -35,6 +35,23 @@ Zelfde sjabloon, dus dezelfde woorden op het leerkrachtenscherm (leerkracht, ver
 
 Niet gebruikt, want geen Vlaamse bron gevonden of niet nodig: "kine" en "kinesitherapeut" (de les zegt "een controle bij de arts"), "zetel" (de les zegt "jas" en "laptop"). VRT Taal is niet opnieuw geprobeerd; Taalunie was niet nodig.
 
+## Derde les "Je studentenjob" en versie 1.3 (23 december 2026)
+
+| Woord in de les | Waar | Bron en citaat (gelezen 23 december 2026) |
+|---|---|---|
+| jobstudent, studentenjob, urenpakket | Les 1 en 3 | Student at work (RSZ): "Mijn pakket van 650 uur, wat is dat?"; "Mag ik werken als jobstudent?" |
+| studentenovereenkomst, contract | Les 1 en 3 | Student at work: "een studentenovereenkomst of -contract" |
+| gewone arbeidsovereenkomst, gewoon contract | Les 1 en 3 | FOD Werkgelegenheid: "niet met een gewone arbeidsovereenkomst"; "gewoon contract" is onze kortere vorm |
+| proeftijd, opzegtermijn | Les 3 | Student at work: "De eerste drie dagen worden als proeftijd beschouwd"; FOD: "opzeggingstermijn". "Opzegtermijn" is de kortere vorm |
+| interimkantoor (niet: uitzendbureau) | Les 3 | Student at work: "bij meerdere werkgevers of een interimkantoor" |
+| solidariteitsbijdrage, bedrijfsvoorheffing, brutoloon, nettoloon | Les 3 | Student at work: "sociale bijdragen en belastingen (bedrijfsvoorheffing)" |
+| ten laste, belastingaangifte, fiche 281.10 | Les 3 | Student at work: "niet meer fiscaal 'ten laste' van je ouders"; Wikifin: "een fiscale fiche 281.10" |
+| loonbrief | Les 3 | Geen bron gelezen. Loonfiche komt ook voor. **Vraag aan de leerkracht** |
+| ten laatste (niet: uiterlijk) | Les 1 en 3 | Geen bron gelezen; gewoon Belgisch-Nederlands volgens onze kennis. **Vraag aan de leerkracht** |
+| tearoom, haar papa, haar mama | Les 2 en 3 | Geen bron gelezen; vraag aan de leerkracht |
+
+"Interim" en "flexi-job" staan niet meer in les 1, omdat de regels niet klopten (zie `vl-feitencontrole.md`).
+
 ## Hoe het technisch werkt
 
-`tools/lesfabriek/vl_tpl.py` maakt `src/engine/vl-klaar-voor-18.html.tpl` uit `route-18.html.tpl`. De woordregels staan in `VL_WORDS` en werken op elke Nederlandse tekst van de pagina (tabellen `nl` en `V12S`). Het sjabloon van Route 18 zelf verandert niet; de Nederlandse lessen krijgen geen nieuwe bytes (`make.py check`, stap 1). De tweede demo `vl-verzekerd` gebruikt hetzelfde sjabloon zonder wijziging (`src/pages.json`, engine `vl-klaar-voor-18.html.tpl`).
+`tools/lesfabriek/vl_tpl.py` maakt `src/engine/vl-klaar-voor-18.html.tpl` uit `route-18.html.tpl`. De woordregels staan in `VL_WORDS` en werken op elke Nederlandse tekst van de pagina (tabellen `nl` en `V12S`). Sinds 23 december 2026 is de bron het sjabloon van Route 18 v1.3 (concept-PR #153): `vl_tpl.py --rev origin/claude/route18-v13`. De Vlaamse teksten van v1.3 staan in `VLS_V13`; een les kan eigen woorden zetten in `v13.text`. Het sjabloon van Route 18 zelf verandert niet; de Nederlandse lessen krijgen geen nieuwe bytes (`make.py check`, stap 1). De demo's `vl-verzekerd` en `vl-studentenjob` gebruiken hetzelfde sjabloon zonder wijziging (`src/pages.json`, engine `vl-klaar-voor-18.html.tpl`).

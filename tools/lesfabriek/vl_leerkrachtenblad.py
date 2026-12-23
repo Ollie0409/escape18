@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """vl_leerkrachtenblad.py [slug]: write <slug>/leerkrachtenblad.pdf (A4, Chromium print), the Flemish teacher sheet of a hidden Flemish demo.
-slug: vl-klaar-voor-18 (default, 19 Dec 2026) or vl-verzekerd (second Flemish demo, 20 Dec 2026); both use the same template.
+slug: vl-klaar-voor-18 (default, 19 Dec 2026), vl-verzekerd (20 Dec 2026) or vl-studentenjob (23 Dec 2026); all three use the same template.
 
 It reuses docentpdf.render (same layout and blocks as every Docentblad) and only changes words and the footer, so docentpdf.py and the
 Dutch lessons stay as they are:
@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 REPO = os.path.dirname(os.path.dirname(F))
 SLUG = sys.argv[1] if len(sys.argv) > 1 else 'vl-klaar-voor-18'
-assert SLUG in ('vl-klaar-voor-18', 'vl-verzekerd'), SLUG
+assert SLUG in ('vl-klaar-voor-18', 'vl-verzekerd', 'vl-studentenjob'), SLUG
 OUT = f'{REPO}/{SLUG}/leerkrachtenblad.pdf'
 PH_MAIL, PH_ORG, PH_DOMAIN = '[projectmailadres]', '[naam stichting]', '[eigen domein]'
 
@@ -29,8 +29,9 @@ WORDS = [('Escape 18 · Docentblad', 'Escape 18 · Leerkrachtenblad'), ('docentb
 
 # the line on the fact check, per lesson (the first one keeps its words of 19 Dec 2026)
 CHECKED = {
- 'vl-klaar-voor-18': lambda L: f'<li>Elk bedrag en elke regel is op {D.nl_date(L["checked"])} met bron en datum gecontroleerd. Vlaanderen.be was die dag niet bereikbaar; waar dat zo is, staat het erbij.</li>',
- 'vl-verzekerd': lambda L: f'<li>Elke regel is op {D.nl_date(L["checked"])} met bron en datum gecontroleerd. Alle bedragen in de polissen en de factuur zijn verzonnen. Of een kot verzekerd moet zijn: zie de vraag bij de FAQ (juridisch nog te laten bevestigen).</li>',
+ 'vl-klaar-voor-18': lambda L: f'<li>Elk bedrag en elke regel is op {D.nl_date(L["checked"])} met bron en datum gecontroleerd. De bedragen van de studietoelage gelden voor academiejaar 2026-27.</li>',
+ 'vl-studentenjob': lambda L: f'<li>Elke regel is op {D.nl_date(L["checked"])} met bron en datum gecontroleerd. De twee belastinggrenzen gelden voor loon van 2026; die voor 2027 waren er nog niet. Het contract, de loonbrieven en alle lonen zijn verzonnen.</li>',
+ 'vl-verzekerd': lambda L: f'<li>Elke regel is op {D.nl_date(L["checked"])} met bron en datum gecontroleerd. Alle bedragen in de polissen en de factuur zijn verzonnen. Of een kot verzekerd moet zijn: zie de vraag bij de FAQ (niet door een jurist bevestigd).</li>',
 }
 
 

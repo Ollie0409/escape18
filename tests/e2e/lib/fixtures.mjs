@@ -128,7 +128,7 @@ export async function teacherStart(page, slug, { share = 'ja', lang } = {}) {
 
 // ---------- pupil ----------
 // Plays a topic lesson from wherever the page is. opts: { wrongFirst: bool (every question wrong once, then right), hints: bool,
-// wrongTwice: bool (every question wrong twice: the answer is shown), lockWrong: n (wrong lock codes first), feedback: bool, maxSteps }
+// wrongTwice: bool (every question wrong twice: the answer is shown), lockWrong: n (wrong lock codes first), feedback: bool, toFeedback: bool (Route 18 v1.3: go to the feedback step, send nothing), maxSteps }
 // Returns a log of the views seen.
 export async function playLesson(page, L, opts = {}) {
   const seen = [];
@@ -140,6 +140,7 @@ export async function playLesson(page, L, opts = {}) {
       const $ = s => document.querySelector(s);
       if ($('form[data-form="start"]')) return 'start';
       if ($('form[data-form="check"]')) return 'check-' + $('form[data-form="check"]').dataset.phase;
+      if ($('.v13-win')) return 'win'; // Route 18 v1.3: the end screen in three steps
       if ($('[data-boss]') || $('.bx-hud')) return 'boss'; // Route 18 v1.2 eindbaas
       if ($('#opennext')) return 'open';
       if ($('#pskip')) return 'stop';
@@ -170,9 +171,10 @@ export async function playLesson(page, L, opts = {}) {
       await page.locator('#progo').click();
     } else if (view === 'recall') { // no star, no penalty, nothing sent: opts.recallWrong taps a wrong option
       const rc = await page.locator('#rcq').textContent();
-      const hit = L.rooms.find(x => x.recall && x.recall.q === rc.trim());
+      const short = L.rooms.find(x => x.recall && x.recall.short && norm(rc).endsWith(norm(x.recall.short.s))); // Route 18 v1.3: the short form for a pair behind (Klopt / Klopt niet)
+      const hit = short || L.rooms.find(x => x.recall && x.recall.q === rc.trim());
       if (!hit) throw new Error('recall question not in lesson data: ' + rc);
-      const v = opts.recallWrong ? hit.recall.options.find(o => o[0] !== hit.recall.correct)[0] : hit.recall.correct;
+      const v = short ? ((short.recall.short.ok !== !!opts.recallWrong) ? 'ja' : 'nee') : opts.recallWrong ? hit.recall.options.find(o => o[0] !== hit.recall.correct)[0] : hit.recall.correct;
       await page.locator(`[data-act="recall"][data-v="${v}"]`).click();
     } else if (view === 'intro') {
       await page.locator('[data-act="go-q"]').click();
@@ -193,6 +195,12 @@ export async function playLesson(page, L, opts = {}) {
       const wrong = (opts.wrongTwice && tries < 2) || (opts.wrongFirst && tries === 0);
       await answerQ(page, Q, wrong);
     } else if (view === 'clue') {
+      // Route 18 v1.3: the fake mail after case 2 (every pair): tap the signs (opts.scamDone: only Klaar met de mail)
+      if (await page.locator('[data-v13scam]').count() && !(await page.locator('#v13todo').count())) {
+        if (!opts.scamDone) { const M = L.rooms.map(x => x.v13 && x.v13.scam).find(Boolean); for (const p of M.parts.filter(x => x[2])) { const b = page.locator(`[data-v13scam="${p[0]}"][aria-pressed="false"]`); if (await b.count() && !(await page.locator('#v13todo').count())) await b.click(); } }
+        if (!(await page.locator('#v13todo').count())) await page.locator('#v13scamdone').click();
+        continue;
+      }
       // Route 18 v1.2: the note of a case; a pair ahead of the guide time is offered a bonus puzzle (opts.bonus: take it, else skip it)
       if (await page.locator('[data-act="bonus-go"]').count()) { await page.locator(opts.bonus ? '[data-act="bonus-go"]' : '[data-act="bonus-skip"]').click(); continue; }
       if (await page.locator('[data-act="next-room"]').count()) { await page.locator('[data-act="next-room"]').click(); continue; }
@@ -217,6 +225,7 @@ export async function playLesson(page, L, opts = {}) {
       if (await page.locator('#bosspause').count()) { await page.locator('#bosspause').click(); await page.locator('#bossstop').click(); continue; } // started at once (little class time): stop it
       throw new Error('boss: no way out of ' + (await page.evaluate(() => (document.querySelector('[data-boss]') || {}).dataset?.boss)));
     } else if (view === 'win') {
+      if (opts.feedback || opts.toFeedback) for (let k = 0; k < 2 && !(await page.locator('[data-act="send-pfb"], #pfb').count()) && await page.locator('.v13-win #v13next').count(); k++) await page.locator('#v13next').click(); // v1.3: the feedback is on step 1 (fix 20 Dec 2026); the loop stays for an older end screen
       if (opts.feedback && await page.locator('[data-act="send-pfb"]').count()) {
         await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').click();
         await page.locator('[data-act="tap"][data-k="learned"][data-v="5"]').click();
@@ -257,8 +266,25 @@ export async function playBoss(page, L, opts = {}) {
     if (it.type === 'tf' || it.type === 'ptf') await page.locator(`[data-act="boss-tf"][data-v="${(it.answer !== !!wrong) ? 1 : 0}"]`).click();
     else if (it.type === 'tap') { const want = wrong ? [it.options.find(o => !it.correct.includes(o[0]))[0]] : it.correct; for (const v of want) await page.locator(`[data-act="boss-tog"][data-v="${v}"]`).click(); await page.locator('#bossok').click(); }
     else if (it.type === 'sort') { for (const [id] of it.rows) { const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await page.locator(`input[data-bsort="${id}"][value="${want}"]`).check(); } await page.locator('#bossok').click(); }
+    else if (it.type === 'line') await bossLine(page, it, wrong); // concept-afwijking 11: tap a card, tap its pin
+    else if (it.type === 'slider') await bossSlider(page, it, wrong ? it.answer + (it.near || 0) + 1 : it.answer);
   }
   throw new Error('boss: too many steps');
+}
+
+// Eindbaas forms (concept-afwijking 11, 20 Dec 2026). Tijdlijn: tap each card, then its pin (wrong: the first card on another pin), then Klaar.
+export async function bossLine(page, it, wrong) {
+  for (const [id] of it.rows) {
+    const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id];
+    await page.locator(`[data-act="boss-l-pick"][data-v="${id}"]`).click(); await page.locator(`[data-act="boss-l-put"][data-v="${want}"]`).click();
+  }
+  await page.locator('#bossok').click();
+}
+// Schuif: the - or + button until the slider shows the value, then Zet vast.
+export async function bossSlider(page, it, value) {
+  const now = Number(await page.locator('[data-vs]').inputValue()), step = it.step || 1, n = Math.round((value - now) / step);
+  for (let i = 0; i < Math.abs(n); i++) await page.locator(n > 0 ? '#bsinc' : '#bsdec').click();
+  await page.locator('#bossok').click();
 }
 
 export async function answerQ(page, Q, wrong) {

@@ -5,14 +5,14 @@
  "fictional": "Verzonnen zijn jeugdhuis De Kaai, Inge, de jongeren, de bedrijven, de brieven, het kotcontract, de kredietkaart en de nepmail. De regels zijn echt; bij elke uitleg staat de bron. De bedragen van de studietoelage zijn echt, voor academiejaar 2026-27.",
  "minutes": 22,
  "variant": "basis",
- "checked": "2026-12-19",
+ "checked": "2026-12-23",
  "validUntil": "2027-08-31",
  "readAid": true,
  "check": {
   "A": [
    {
     "id": "A1",
-    "prompt": "Jonas (19) werkt via een interimkantoor. In oktober werkt hij 90 uur. Wat betekent dat voor het Groeipakket?",
+    "prompt": "Jonas (19) studeert. Hij werkt met een gewone arbeidsovereenkomst, geen studentenovereenkomst. In oktober werkt hij 90 uur. Wat betekent dat voor het Groeipakket?",
     "options": [
      [
       "a",
@@ -89,11 +89,11 @@
      ],
      [
       "b",
-      "Bij de betaaldienst van de webshop"
+      "Bij de webshop zelf"
      ],
      [
       "c",
-      "Bij de webshop waar je kocht"
+      "Bij de betaaldienst van de webshop"
      ],
      [
       "d",
@@ -130,7 +130,7 @@
   "B": [
    {
     "id": "B1",
-    "prompt": "Nora (20) werkt met een flexi-job. In november werkt ze 85 uur. Wat betekent dat voor het Groeipakket?",
+    "prompt": "Nora (20) studeert. Ze heeft een vast contract in een winkel, geen studentenovereenkomst. In november werkt ze 85 uur. Wat betekent dat voor het Groeipakket?",
     "options": [
      [
       "a",
@@ -215,7 +215,7 @@
      ],
      [
       "d",
-      "Bij de winkel waar je kocht"
+      "Bij de winkel zelf"
      ]
     ],
     "correct": "a"
@@ -275,7 +275,8 @@
       ]
      ],
      "note": "Korter gemaakt en verzonnen.",
-     "plain": "Studentenovereenkomst: een contract voor een student. Sociale bijdragen: een deel van je loon dat naar de sociale zekerheid gaat."
+     "plain": "Studentenovereenkomst: een contract voor een student. Sociale bijdragen: een deel van je loon dat naar de sociale zekerheid gaat.",
+     "tab": "Contract"
     },
     "uren": {
      "type": "table",
@@ -308,7 +309,8 @@
       ]
      ],
      "note": "Verzonnen.",
-     "plain": "Kalenderjaar: van 1 januari tot 31 december."
+     "plain": "Kalenderjaar: van 1 januari tot 31 december.",
+     "tab": "Uren"
     }
    },
    "rules": {
@@ -320,11 +322,11 @@
      ],
      [
       "r2",
-      "Met een studentenovereenkomst met verminderde sociale bijdragen mag je 650 uur per kalenderjaar werken. Uren boven 650 tellen mee voor de grens van 80 uur per maand."
+      "Met een studentenovereenkomst mag je 650 uur per kalenderjaar werken met verminderde sociale bijdragen. Uren boven 650 tellen mee voor de grens van 80 uur per maand."
      ],
      [
       "r3",
-      "Een ander contract, zoals interim, een flexi-job of een vast contract, mag tot 80 uur per maand. Meer uren? Dan is er die maand geen recht op het Groeipakket."
+      "Heb je een gewone arbeidsovereenkomst, een gewoon contract? Dan mag je tot 80 uur per maand werken. Meer uren? Dan is er die maand geen recht op het Groeipakket."
      ],
      [
       "r4",
@@ -351,11 +353,13 @@
      "hint": "Tel 60, 70, 80 en 30 op. Trek dat af van 650.",
      "explain": "Sam werkte al 240 uur. 650 min 240 is 410 uur.",
      "sources": [
-      "parentiaGrp",
+      "vlGroeipakket",
+      "gpedia",
       "rszUren"
      ],
      "task": "Tel de uren van Sam in de tabel op. Hoeveel blijft er over van zijn urenpakket?",
-     "consequence": "Elk uur boven 650 telt voor de grens van 80 uur per maand."
+     "consequence": "Elk uur boven 650 telt voor de grens van 80 uur per maand.",
+     "level": 1
     },
     {
      "id": "z1b-maand",
@@ -376,7 +380,7 @@
      "items": [
       [
        "i1",
-       "Ilse (19), interim, 95 uur in maart"
+       "Ilse (19), gewoon contract, 95 uur in maart"
       ],
       [
        "i2",
@@ -384,7 +388,7 @@
       ],
       [
        "i3",
-       "Wout (20), flexi-job, 70 uur in mei"
+       "Wout (20), gewoon contract, 70 uur in mei"
       ],
       [
        "i4",
@@ -392,7 +396,7 @@
       ],
       [
        "i5",
-       "Femke (21), vast contract, 90 uur in juni"
+       "Femke (21), gewoon contract, 90 uur in juni"
       ],
       [
        "i6",
@@ -414,16 +418,18 @@
        "r3"
       ]
      },
-     "retry": "Welk contract is het? Een studentenovereenkomst telt per jaar, een ander contract per maand.",
+     "retry": "Welk contract is het? Een studentenovereenkomst telt per jaar, een gewoon contract per maand.",
      "consequence": "Een verkeerde inschatting kost het gezin een maand Groeipakket.",
      "hint": "Begin met de leeftijd: onder 18 verandert er niets. Kijk dan naar het soort contract en de uren.",
-     "explain": "Onder 18 telt werken niet mee. Een studentenovereenkomst telt tot 650 uur per jaar; andere contracten en uren boven 650 tellen per maand, tot 80 uur.",
+     "explain": "Onder 18 telt werken niet mee. Een studentenovereenkomst telt tot 650 uur per jaar; een gewoon contract en uren boven 650 tellen per maand.",
      "short": "Recht op het Groeipakket per maand",
      "sheet": "Recht blijft: Lotte, Wout, Sam. Die maand geen recht: Ilse, Femke, Ruben.",
      "sources": [
-      "parentiaGrp",
-      "parentia18"
-     ]
+      "vlGroeipakket",
+      "gpedia"
+     ],
+     "level": 2,
+     "recallFirst": true
     },
     {
      "id": "z1c-fabels",
@@ -440,7 +446,7 @@
      "lines": [
       [
        "t1",
-       "Ilse: Met interim mag ik ook gewoon 650 uur per jaar werken."
+       "Ilse: Met een gewoon contract mag ik ook 650 uur per jaar werken."
       ],
       [
        "t2",
@@ -475,23 +481,34 @@
      "hint": "Lees regel 3 en regel 4 nog eens.",
      "explain": "De 650 uur gelden alleen voor een studentenovereenkomst. Hoeveel je verdient, speelt voor het Groeipakket geen rol.",
      "short": "Fabels in de groepschat",
-     "sheet": "Fout: bericht 1 (650 uur met interim) en bericht 3 (loon telt mee).",
+     "sheet": "Fout: bericht 1 (650 uur met een gewoon contract) en bericht 3 (loon telt mee).",
      "sources": [
-      "parentiaGrp",
+      "vlGroeipakket",
+      "gpedia",
       "rszUren"
-     ]
+     ],
+     "level": 3
     }
    ],
    "digit": "3",
    "clue": "Tel bij puzzel 2 hoeveel jongeren die maand hun recht houden. Schrijf dat cijfer op.",
-   "remember": "Werk je met een studentenovereenkomst? Kijk je resterende uren na in My Student at work. Bij een ander contract tel je je uren per maand.",
+   "remember": "Werk je met een studentenovereenkomst? Kijk je resterende uren na in My Student at work. Bij een gewoon contract tel je je uren per maand.",
    "teacherNote": "Vraag niet wie werkt of hoeveel. Wijs bij een fout naar de regel, niet naar het antwoord.",
-   "teacherDetail": "Parentia (erkende uitbetaler van het Vlaams Groeipakket, gelezen 19 december 2026): recht blijft bij hoogstens 650 uur per jaar met een studentenovereenkomst met verminderde sociale bijdragen, of hoogstens 80 uur per maand als werknemer (flexi-job, interim, vast contract, studentencontract zonder verminderde bijdragen); geen gezinsbijslag voor de maanden waarin het kind meer werkt; het loon speelt geen rol; in Vlaanderen onvoorwaardelijk recht tot de maand waarin de jongere 18 wordt. RSZ (studentatwork.be, gelezen 19 december 2026): 650 uur sinds 1 januari 2025, 2,71 % in plaats van 13,07 % sociale bijdragen; geen belasting tot € 15.971,43 en fiscaal ten laste tot € 22.385 in 2026 (brutobedragen, alleen onder voorwaarden; alleen voor de leerkracht).",
+   "teacherDetail": "Vlaanderen.be (Werken tijdens de studies, gelezen 23 december 2026): \"Tot en met de maand waarin je kind 18 jaar wordt, heeft je kind altijd recht op het Vlaams Groeipakket.\" \"Hoeveel je kind verdient, speelt voor het Vlaams Groeipakket geen rol.\" \"Werkt je kind meer dan toegelaten per kalenderjaar met een studentenovereenkomst? Dan tellen die extra uren mee voor de grens van 80 uur per maand, alsof het uren zijn met een gewone arbeidsovereenkomst.\" Dezelfde grenzen (650 uur per jaar, 80 uur per maand) staan in de Groeipakketgids (gpedia.groeipakket.be). Werken via een interimkantoor kan ook met een studentenovereenkomst (FOD Werkgelegenheid); dan telt het mee voor de 650 uur. Een flexi-job is meestal niet mogelijk voor wie voltijds studeert: de RSZ vraagt minstens 80 % werk bij een andere werkgever, drie kwartalen eerder. Daarom staan interim en flexi-job niet meer in de les. RSZ (studentatwork.be, gelezen 23 december 2026): 650 uur sinds 1 januari 2025, ook in 2027; 2,71 % in plaats van 13,07 % sociale bijdragen. Belasting en fiscaal ten laste: zie de les \"Je studentenjob\".",
    "discuss": [
     "Waarom is het belangrijk te weten welk soort contract je hebt?"
    ],
    "icon": "klok",
-   "note": "3 van de 6 jongeren houden die maand hun recht."
+   "note": "3 van de 6 jongeren houden die maand hun recht.",
+   "v13": {
+    "stakes": "Te veel uren in één maand? Dan krijgen je ouders die maand geen Groeipakket voor jou.",
+    "example": [
+     "Bram (20) heeft een gewoon contract in een bakkerij.",
+     "In mei werkt hij 88 uur.",
+     "Regel 3: een gewoon contract mag tot 80 uur per maand.",
+     "Dus: in mei is er geen recht op het Groeipakket."
+    ]
+   }
   },
   {
    "id": "z2-betaal",
@@ -540,7 +557,8 @@
       ]
      ],
      "note": "Betaalstap, Pasjoen en Telecom Velde zijn verzonnen.",
-     "plain": "Betaaldienst: een bedrijf dat de winkel nu betaalt. Jij betaalt later aan dat bedrijf. Laatste dag: de dag waarop je ten laatste betaalt."
+     "plain": "Betaaldienst: een bedrijf dat de winkel nu betaalt. Jij betaalt later aan dat bedrijf. Laatste dag: de dag waarop je ten laatste betaalt.",
+     "tab": "Te betalen"
     },
     "kaart": {
      "type": "contract",
@@ -569,7 +587,8 @@
       ]
      ],
      "note": "Verzonnen. Bij een echte kaart staan de regels in je eigen contract.",
-     "plain": "Kredietkaart: een kaart waarmee je nu betaalt en later aan de bank terugbetaalt. Rente: de prijs voor geleend geld."
+     "plain": "Kredietkaart: een kaart waarmee je nu betaalt en later aan de bank terugbetaalt. Rente: de prijs voor geleend geld.",
+     "tab": "Kredietkaart"
     },
     "chat": {
      "type": "chat",
@@ -603,7 +622,8 @@
       ]
      ],
      "note": "Verzonnen gesprek.",
-     "plain": "Lening: geld dat je leent en later terugbetaalt, vaak met rente."
+     "plain": "Lening: geld dat je leent en later terugbetaalt, vaak met rente.",
+     "tab": "Chat"
     }
    },
    "rules": {
@@ -615,7 +635,7 @@
      ],
      [
       "r2",
-      "Achteraf betalen is lenen bij een betaaldienst, niet bij de winkel. Herinneringen komen vaak via mail of een app."
+      "Achteraf betalen is lenen bij een betaaldienst, niet bij de winkel. Onder 18 mag dat niet. Herinneringen komen vaak via mail of een app."
      ],
      [
       "r3",
@@ -648,7 +668,8 @@
      "consequence": "Wie één rekening vergeet, betaalt te laat en krijgt extra kosten.",
      "sources": [
       "wikifinBnpl"
-     ]
+     ],
+     "level": 1
     },
     {
      "id": "z2b-hulp",
@@ -704,8 +725,11 @@
       "cawContact",
       "jac",
       "wikifinBnpl",
-      "ocmwHulp"
-     ]
+      "ocmwHulp",
+      "fodBnpl",
+      "kredietwet"
+     ],
+     "level": 2
     },
     {
      "id": "z2c-rente",
@@ -722,15 +746,15 @@
       ],
       [
        "b",
-       "€ 36"
+       "€ 36,00"
       ],
       [
        "c",
-       "€ 40"
+       "€ 40,00"
       ],
       [
        "d",
-       "€ 3"
+       "€ 3,00"
       ]
      ],
      "correct": "d",
@@ -747,14 +771,15 @@
      "sourceNone": true,
      "bonus": true,
      "task": "Lees artikel 3 en 4 van de verzonnen kaart. Reken uit wat Mehdi volgende maand aan rente betaalt.",
-     "consequence": "Wie alleen het minimum betaalt, betaalt elke maand rente op wat openstaat."
+     "consequence": "Wie alleen het minimum betaalt, betaalt elke maand rente op wat openstaat.",
+     "level": 3
     }
    ],
    "digit": "1",
    "clue": "Welk cijfer komt na 0800 in het gratis nummer van het CAW? Schrijf dat cijfer op.",
    "remember": "Tel je open betalingen op en zet de laatste dag in je agenda. Kom je er niet uit? Vraag op tijd hulp: het CAW (gratis, 0800 13 500), het JAC en het OCMW helpen.",
    "teacherNote": "Vraag niet wie achteraf betaalt of een kredietkaart heeft. Noem altijd de hulp: het CAW (0800 13 500), het JAC en het OCMW.",
-   "teacherDetail": "De kredietkaart, de rente, Betaalstap, Pasjoen en Telecom Velde zijn verzonnen. Wikifin (FSMA, Buy Now, Pay Later, aangepast op 16 februari 2026, gelezen 19 december 2026): het krediet wordt verleend door een gespecialiseerde financiële dienstverlener, niet door de handelaar; betalingsherinneringen komen via e-mail of een app; na één of enkele herinneringen kan de rekening naar een incassobureau gaan. CAW (caw.be, gelezen 19 december 2026): gratis, professioneel, vertrouwelijk; 0800 13 500, ook zonder belkrediet op je gsm; JAC voor jongeren tussen 12 en 25 jaar (jac.be). OCMW en leefloon: vlaanderen.be was op 19 december 2026 niet bereikbaar; de feiten komen uit de controle van 11 december 2026. Nieuwe Belgische regels voor consumentenkrediet: wet tot omzetting van Richtlijn (EU) 2023/2225, in werking op 20 november 2026 behalve enkele artikelen (Kamer, DOC 56 1531/007, artikel 86, gelezen 19 december 2026). Alleen voor de leerkracht.",
+   "teacherDetail": "De kredietkaart, de rente, Betaalstap, Pasjoen, Telecom Velde en de nepmail zijn verzonnen. FOD Economie (Buy now, pay later, bijgewerkt op 29 april 2026, gelezen 23 december 2026): \"De 'Buy now, pay later'-formule is (nog altijd) een lening\"; \"Wie te laat betaalt, kan hoge kosten oplopen.\"; hulp bij het OCMW of een schuldbemiddelingscentrum is \"vertrouwelijk en gratis\". Wikifin (FSMA, aangepast op 16 februari 2026): het krediet komt van een gespecialiseerde financiële dienstverlener, niet van de handelaar; herinneringen komen via e-mail of een app. Nieuwe wet: de wet van 20 juli 2026 (Belgisch Staatsblad van 4 augustus 2026) zet Richtlijn (EU) 2023/2225 om en geldt sinds 20 november 2026, behalve enkele artikelen (artikel 86). Artikel VII.69, § 3 van het Wetboek van economisch recht zegt nu: \"Een kredietgever sluit geen consumentenkredietovereenkomst met een minderjarige consument.\" Uitstel van betaling door de winkel zelf, zonder kosten en binnen 50 dagen, valt niet onder die regels (artikel 5). CAW (caw.be): gratis, professioneel, vertrouwelijk; 0800 13 500; JAC voor jongeren tussen 12 en 25 jaar. Vlaanderen.be (gelezen 23 december 2026): \"Wie advies en begeleiding nodig heeft rond budgetproblemen kan terecht bij een OCMW of een CAW.\" Leefloon: vanaf 18 jaar, via het OCMW; het OCMW kijkt of je inkomen lager is dan het leefloon.",
    "discuss": [
     "Waarom voelt achteraf betalen soms niet als geld uitgeven?"
    ],
@@ -780,7 +805,67 @@
     "fix": "650 uur per kalenderjaar. Je resterende uren zie je in My Student at work.",
     "sources": [
      "rszUren"
-    ]
+    ],
+    "short": {
+     "s": "Sam heeft elk kalenderjaar 650 uur met verminderde bijdragen.",
+     "ok": true
+    }
+   },
+   "v13": {
+    "stakes": "Wie te laat betaalt, kan hoge kosten krijgen. Zo groeit een kleine rekening.",
+    "example": [
+     "Zoë kocht schoenen (€ 50) en een boek (€ 15), allebei achteraf.",
+     "Regel 1: tel alles op.",
+     "€ 50 + € 15 = € 65.",
+     "Dus: Zoë zet € 65 klaar."
+    ],
+    "scam": {
+     "title": "Pas op: een mail van 'Betaalstap'",
+     "lead": "Mehdi stuurt een mail door: 'Moet ik hier betalen?'",
+     "task": "Tik de 3 tekens van nep aan.",
+     "stamp": "Oefening: dit is een nepmail. Betaalstap bestaat niet.",
+     "parts": [
+      [
+       "from",
+       "Van: Betaalstap Herinnering <betaalstap-herinnering@gmail.com>",
+       true,
+       "Een echte betaaldienst mailt niet vanaf Gmail. Kijk altijd naar het adres.",
+       ""
+      ],
+      [
+       "subj",
+       "Onderwerp: Herinnering voor je sneakers",
+       false,
+       "Kan in een echte mail ook staan.",
+       ""
+      ],
+      [
+       "haast",
+       "Betaal binnen 2 uur. Anders komt de deurwaarder.",
+       true,
+       "Haast en dreigen: oplichters maken je bewust ongerust.",
+       ""
+      ],
+      [
+       "link",
+       "Betaal nu",
+       true,
+       "Klik niet op een knop in een mail die je niet vertrouwt. Open zelf de app of de site.",
+       "knop"
+      ],
+      [
+       "groet",
+       "Met vriendelijke groeten, de klantendienst",
+       false,
+       "Een groet kan iedereen typen.",
+       ""
+      ]
+     ],
+     "todo": "Niet klikken. Open zelf de app van de betaaldienst en kijk daar wat je moet betalen. Al betaald? Bel meteen je bank.",
+     "sources": [
+      "eba"
+     ]
+    }
    }
   },
   {
@@ -811,7 +896,8 @@
      ],
      "sign": "Dienst Studietoelagen Schelde",
      "note": "Verzonnen brief. De bedragen in de regels zijn echt.",
-     "plain": "Studietoelage: geld van de Vlaamse overheid voor studenten. Studiepunten: de maat voor je studiewerk. Volledige toelage: het hoogste gewone bedrag."
+     "plain": "Studietoelage: geld van de Vlaamse overheid voor studenten. Studiepunten: de maat voor je studiewerk. Volledige toelage: het hoogste gewone bedrag.",
+     "tab": "Brief"
     },
     "kosten": {
      "type": "table",
@@ -833,7 +919,8 @@
        "10"
       ]
      ],
-     "note": "Eten, vervoer en boeken staan hier niet in."
+     "note": "Eten, vervoer en boeken staan hier niet in.",
+     "tab": "Kotkosten"
     },
     "mutu": {
      "type": "table",
@@ -861,7 +948,8 @@
       ]
      ],
      "note": "Verzonnen.",
-     "plain": "Mutualiteit: ziekenfonds. Via je mutualiteit krijg je een deel van je zorgkosten terug. Persoon ten laste: je bent verzekerd via iemand anders, bijvoorbeeld een ouder."
+     "plain": "Mutualiteit: ziekenfonds. Via je mutualiteit krijg je een deel van je zorgkosten terug. Persoon ten laste: je bent verzekerd via iemand anders, bijvoorbeeld een ouder.",
+     "tab": "Mutualiteit"
     }
    },
    "rules": {
@@ -948,7 +1036,8 @@
      "sources": [
       "rizivTenLaste",
       "riziv"
-     ]
+     ],
+     "level": 1
     },
     {
      "id": "z3b-overschot",
@@ -989,10 +1078,11 @@
      "hint": "10 keer € 450 is € 4.500. Trek dat af van € 5.311,19.",
      "explain": "10 keer € 450 is € 4.500. Van € 5.311,19 blijft € 811,19 over voor eten, vervoer en boeken.",
      "sources": [
-      "toelBedrag"
+      "vlToelage"
      ],
      "task": "Reken de huur voor 10 maanden uit. Trek dat af van de volledige toelage op kot.",
-     "consequence": "Wie dit niet narekent, merkt pas in de lente dat er geld tekort is."
+     "consequence": "Wie dit niet narekent, merkt pas in de lente dat er geld tekort is.",
+     "level": 2
     },
     {
      "id": "z3c-verschil",
@@ -1028,18 +1118,19 @@
      "hint": "Trek € 3.187,74 af van € 5.311,19.",
      "explain": "€ 5.311,19 min € 3.187,74 is € 2.123,45. Vergelijk altijd twee bedragen van dezelfde soort toelage.",
      "sources": [
-      "toelBedrag"
+      "vlToelage"
      ],
      "bonus": true,
      "task": "Vergelijk twee bedragen van dezelfde soort toelage.",
-     "consequence": "Wie de verkeerde bedragen vergelijkt, rekent met geld dat er niet is."
+     "consequence": "Wie de verkeerde bedragen vergelijkt, rekent met geld dat er niet is.",
+     "level": 3
     }
    ],
    "digit": "6",
    "clue": "Voor hoeveel studiepunten gelden de bedragen van de studietoelage? Neem het eerste cijfer.",
    "remember": "Kijk na hoe jij bij je mutualiteit ingeschreven bent. Reken uit wat je toelage en je kotkosten samen betekenen. De bedragen veranderen elk academiejaar.",
    "teacherNote": "Vraag niet wie een studietoelage krijgt of hoeveel. De bedragen veranderen elk academiejaar.",
-   "teacherDetail": "Parentia (erkende uitbetaler, gelezen 19 december 2026), bedragen academiejaar 2026-2027 voor 60 studiepunten: minimumtoelage € 343,20; volledige toelage € 5.311,19 (kotstudent) en € 3.187,74 (niet-kotstudent); uitzonderlijke toelage € 7.150,80 en € 4.625,87. vlaanderen.be zelf was op 19 december niet bereikbaar. RIZIV (gelezen 19 december 2026): kind ten laste onder de 25 jaar; de inkomensgrens geldt niet voor kinderen ten laste; de voorwaarde van samenwonen geldt niet voor kinderen; wie een eigen gratis recht heeft (bijvoorbeeld een loontrekkende met genoeg inkomen) kan geen persoon ten laste zijn, ook een kind niet. Wie niet meer aan de voorwaarden voldoet, sluit zich zelf aan.",
+   "teacherDetail": "Vlaanderen.be (Bedrag van studietoelage, gelezen 23 december 2026), academiejaar 2026-2027, 60 studiepunten: minimumtoelage € 343,20; volledige toelage € 5.311,19 op kot en € 3.187,74 niet op kot; uitzonderlijke toelage € 7.150,80 en € 4.625,87. RIZIV (gelezen 23 december 2026): \"Kind ten laste (onder de 25 jaar)\"; de inkomensgrens geldt niet voor kinderen ten laste; de voorwaarde van samenwonen geldt niet voor kinderen. Wie als werknemer genoeg verdient, heeft een eigen gratis recht en kan geen persoon ten laste zijn, ook een kind niet. Wie niet meer aan de voorwaarden voldoet, sluit zich zelf aan. Goed om te weten (RIZIV, bedragen 2026): met een globaal medisch dossier betaal je bij de huisarts hoogstens € 4 remgeld, en € 1 met de verhoogde tegemoetkoming; wie jonger is dan 25 en de verhoogde tegemoetkoming heeft, betaalt € 0. De maximumfactuur voor een kind jonger dan 19 jaar is in 2026 € 792,35 per jaar. Bedragen voor 2027 stonden op 23 december 2026 nog niet op de site.",
    "discuss": [
     "Welke kosten van een student op kot staan niet in het overzicht van Lien?"
    ],
@@ -1065,6 +1156,19 @@
     "fix": "Tel alle open betalingen op. Dan zie je wat je echt moet betalen.",
     "sources": [
      "wikifinBnpl"
+    ],
+    "short": {
+     "s": "Mehdi betaalt eerst de kleinste rekening en laat de rest liggen.",
+     "ok": false
+    }
+   },
+   "v13": {
+    "stakes": "Ben je na je 25ste nergens ingeschreven? Dan krijg je je dokterskosten niet terugbetaald.",
+    "example": [
+     "Nour (24) studeert en huurt een studio in Antwerpen.",
+     "Regel 1: jonger dan 25? Dan kan ze ten laste van een ouder blijven.",
+     "Haar adres telt daarvoor niet.",
+     "Dus: Nour kan via haar ouder verzekerd zijn."
     ]
    }
   },
@@ -1106,7 +1210,8 @@
       ]
      ],
      "note": "Korter gemaakt en verzonnen. Niet alles in dit contract volgt de regels.",
-     "plain": "Huurwaarborg: geld dat je aan het begin geeft als zekerheid voor de verhuurder. Je krijgt het terug als alles in orde is."
+     "plain": "Huurwaarborg: geld dat je aan het begin geeft als zekerheid voor de verhuurder. Je krijgt het terug als alles in orde is.",
+     "tab": "Contract"
     },
     "chat": {
      "type": "chat",
@@ -1140,7 +1245,8 @@
       ]
      ],
      "note": "Verzonnen gesprek.",
-     "plain": "Storten: geld via de bank naar iemand sturen. Registreren: het contract officieel laten inschrijven."
+     "plain": "Storten: geld via de bank naar iemand sturen. Registreren: het contract officieel laten inschrijven.",
+     "tab": "Chat"
     }
    },
    "rules": {
@@ -1152,7 +1258,7 @@
      ],
      [
       "r2",
-      "Je betaalt de waarborg ten vroegste 3 maanden voor de start van het contract."
+      "Je betaalt de waarborg ten vroegste 3 maanden voor de start van het contract. Cash betalen mag niet."
      ],
      [
       "r3",
@@ -1182,7 +1288,8 @@
       "faqStudHuur"
      ],
      "task": "Zoek de huur in het contract. Welke kosten tellen niet mee?",
-     "consequence": "Met een te hoge waarborg staat er geld van Eline vast dat er niet hoort."
+     "consequence": "Met een te hoge waarborg staat er geld van Eline vast dat er niet hoort.",
+     "level": 1
     },
     {
      "id": "z4b-wanneer",
@@ -1222,7 +1329,9 @@
       "codexHuur"
      ],
      "task": "Tel vanaf de start terug. Wat zegt regel 2?",
-     "consequence": "Wie te vroeg betaalt, mist geld en heeft het contract nog niet in handen."
+     "consequence": "Wie te vroeg betaalt, mist geld en heeft het contract nog niet in handen.",
+     "level": 2,
+     "recallFirst": true
     },
     {
      "id": "z4c-chat",
@@ -1272,22 +1381,23 @@
      "retry": "Leg elk bericht naast de regels. Hoeveel waarborg, wanneer, en wie registreert?",
      "consequence": "Wie dit gelooft, betaalt te veel en te vroeg, en doet werk van de verhuurder.",
      "hint": "Kijk naar het bedrag, de dag en wie het contract laat registreren.",
-     "explain": "De waarborg is hoogstens 2 maanden huur en pas vanaf 3 maanden voor de start. De verhuurder registreert. Energie en water apart aanrekenen mag.",
+     "explain": "De waarborg is hoogstens 2 maanden huur en pas vanaf 3 maanden voor de start. De verhuurder registreert, niet de huurder.",
      "short": "Fouten in de chat",
      "sheet": "Fout: bericht 2 (te veel en te vroeg) en bericht 4 (registreren doet de verhuurder).",
      "sources": [
       "codexHuur",
       "faqStudHuur",
       "wikifinHuur",
-      "brusselsReg"
-     ]
+      "vlStudentenhuur"
+     ],
+     "level": 3
     }
    ],
    "digit": "8",
    "clue": "Een kot kost € 400 huur per maand. Wat is de hoogste waarborg in euro? Neem het eerste cijfer.",
    "remember": "Reken de hoogste waarborg uit voor je tekent: 2 maanden huur, zonder kosten. Betaal de waarborg niet te vroeg.",
    "teacherNote": "Vraag niet wie op kot gaat of hoeveel huur iemand betaalt.",
-   "teacherDetail": "Vlaams Woninghuurdecreet (Codex Vlaanderen, gelezen 19 december 2026): artikel 62: de waarborg bij een studentenhuurovereenkomst is hoogstens twee maanden huur en wordt ten vroegste drie maanden voor de inwerkingtreding door de huurder verstrekt; artikel 60: de huurprijs omvat alle kosten en lasten, behalve het verbruik van energie, water en telecommunicatie en de belasting op tweede verblijven; artikel 37: bij een gewone woninghuur hoogstens drie maanden huur. Registratie: ook studentenhuurovereenkomsten moeten worden geregistreerd (FAQ van de Vlaamse overheid, artikel 19, 3°, a W.Reg.); in principe door de verhuurder (Wikifin); binnen twee maanden na ondertekening (be.brussels; federale regel). De FOD Financiën gaf een captcha: niet omzeild.",
+   "teacherDetail": "Vlaanderen.be (Studentenhuurovereenkomsten, gelezen 23 december 2026): \"De huurwaarborg voor studenten mag maximaal 2 maanden huur bedragen (zonder de kosten voor het verbruik van water, energie en telecommunicatie).\" \"De waarborg cash overhandigen is niet toegestaan.\" \"De verhuurder is verplicht een huurovereenkomst te laten registreren binnen de 2 maanden na sluiting van de huurovereenkomst.\" Kosten voor water, energie en telecom mogen alleen apart als dat in het contract staat. Vlaams Woninghuurdecreet (Codex Vlaanderen): artikel 62 (waarborg hoogstens twee maanden huur, ten vroegste drie maanden voor de start), artikel 60 (wat in de huurprijs zit), artikel 37 (gewone woninghuur: hoogstens drie maanden). Goed om te weten: wie zijn kot opzegt meer dan 3 maanden voor de start, doet dat gratis; later kost het 2 maanden huur (vlaanderen.be).",
    "discuss": [
     "Waarom vraagt een verhuurder soms te veel of te vroeg?"
    ],
@@ -1298,7 +1408,7 @@
     "options": [
      [
       "a",
-      "De bedragen"
+      "De bedragen van de toelage"
      ],
      [
       "b",
@@ -1312,7 +1422,20 @@
     "correct": "a",
     "fix": "Elk academiejaar zijn er nieuwe bedragen. Kijk ze dus elk jaar opnieuw na.",
     "sources": [
-     "toelBedrag"
+     "vlToelage"
+    ],
+    "short": {
+     "s": "De bedragen van de studietoelage blijven elk jaar gelijk.",
+     "ok": false
+    }
+   },
+   "v13": {
+    "stakes": "Betaalt Eline te veel of te vroeg? Dan is ze haar spaargeld maanden kwijt.",
+    "example": [
+     "Kaat huurt een kot voor € 300 per maand. Energie kost € 30 extra.",
+     "Regel 1: alleen de huur telt, hoogstens 2 maanden.",
+     "2 keer € 300 = € 600.",
+     "Dus: hoogstens € 600 waarborg."
     ]
    }
   }
@@ -1373,7 +1496,7 @@
   "level": "Derde graad secundair onderwijs (Vlaanderen)",
   "audience": [
    "Voor de derde graad secundair onderwijs (5e en 6e jaar), alle finaliteiten. Bruikbaar in economie, burgerschap, leerlingenbegeleiding of een projectles. Vier zaken: studentenjob, achteraf betalen, mutualiteit en studietoelage, kot.",
-   "Gecontroleerd op 19 december 2026 bij officiële Belgische en Vlaamse bronnen (Codex Vlaanderen, RIZIV, RSZ, Wikifin, een erkende uitbetaler van het Groeipakket, het CAW). De personen, het jeugdhuis, de bedrijven, de brieven, het kotcontract, de kredietkaart en de nepmail zijn verzonnen.",
+   "Gecontroleerd op 23 december 2026 bij officiële Belgische en Vlaamse bronnen (Codex Vlaanderen, RIZIV, RSZ, Wikifin, Vlaanderen.be, FOD Economie, Belgisch Staatsblad, het CAW). De personen, het jeugdhuis, de bedrijven, de brieven, het kotcontract, de kredietkaart en de nepmail zijn verzonnen.",
    "Dit is een Vlaamse demoversie. Ze is nog niet getest in een klas en niet openbaar. Een Vlaamse leerkracht leest de taal nog na. De les stuurt niets: geen antwoorden, geen namen."
   ],
   "goal": "1. De leerling weet wanneer werken invloed heeft op het Groeipakket en rekent uit hoeveel uur een jobstudent nog heeft. 2. De leerling telt open betalingen op, rekent rente uit en weet waar je gratis hulp krijgt. 3. De leerling weet wanneer je via een ouder bij de mutualiteit blijft, en rekent met de studietoelage. 4. De leerling berekent de hoogste waarborg voor een kot en weet wanneer je die betaalt. Sluit aan bij sleutelcompetentie 11 (eindtermen 11.01 en 11.03, derde graad, alle finaliteiten) en bij burgerschap.",
@@ -1400,12 +1523,12 @@
     "from": 6,
     "to": 28,
     "title": "Escape",
-    "text": "Start de klastimer van 22 minuten. Eerst een korte proloog, dan vier zaken. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van de checklist. Op het bord staat per zaak een richttijd. Snelle duo's krijgen vanzelf bonuspuzzels. Kast open? Dan eerst de eindcheck en daarna de eindbaas: snelle vragen tegen de klok, 2 tot 4 minuten. Elke ster geeft 5 seconden starttijd; die staat vast bij de open kast, dus de eindcheck mag rustig."
+    "text": "Start de klastimer van 22 minuten. Eerst een korte proloog, dan vier zaken. Elke zaak begint met een uitgewerkt voorbeeld en geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van de checklist. Op het bord staat per zaak een richttijd. Na zaak 2 tikt elk duo de tekens van een nepmail aan. Snelle duo's krijgen vanzelf bonuspuzzels. Kast open? Dan eerst de eindcheck en daarna de eindbaas: snelle vragen tegen de klok, 2 tot 4 minuten. Elke ster geeft 5 seconden starttijd."
    },
    {
     "at": 28,
     "title": "Stop",
-    "text": "Staat de klastimer op 00:00? Dan gaat elk duo via We stoppen naar de eindcheck, ook wie nog niet klaar is. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00. Lees de code niet voor."
+    "text": "Om 00:00 stopt de escape vanzelf met het scherm Tijd! en gaat elk duo naar de eindcheck, ook wie nog niet klaar is. Een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten later. Lees de code niet voor."
    },
    {
     "from": 28,
@@ -1417,13 +1540,13 @@
     "from": 31,
     "to": 39,
     "title": "Nabespreken",
-    "text": "Score (1 minuut): wie had bij de startcheck 3 of 4 goed, en bij de eindcheck? Schrijf het hoogste getal van de eindbaas als klasrecord op het bord, zonder naam. Dan de vier stellingen van het eindscherm: iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geeft u het antwoord. Alle vier kloppen niet; de antwoorden staan op de verbetersleutel. Noem altijd de hulp: het CAW (0800 13 500), het JAC en het OCMW."
+    "text": "Zet iedereen op stap 2 van het eindscherm: Nabespreken. Score (1 minuut): wie had bij de startcheck 3 of 4 goed, en bij de eindcheck? Schrijf het hoogste getal van de eindbaas als klasrecord op het bord, zonder naam. Dan de vier stellingen: iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geef je het antwoord. Alle vier kloppen niet; de antwoorden staan op de verbetersleutel. Noem altijd de hulp: het CAW (0800 13 500), het JAC en het OCMW."
    },
    {
     "from": 39,
     "to": 44,
     "title": "Mijn overzicht",
-    "text": "Iedereen kiest een eigen plan of vult het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
+    "text": "Stap 3 van het eindscherm: Jouw plan. Elk duo past één regel toe op zichzelf en kiest een stap met een datum. Of vul het papiertje in. Niemand hoeft iets voor te lezen. Stel daarna de slotvraag."
    },
    {
     "from": 44,
@@ -1452,11 +1575,11 @@
    },
    {
     "q": "Zijn de bedragen actueel?",
-    "a": "Elk bedrag heeft een bron en een datum (gecontroleerd op 19 december 2026). De bedragen van de studietoelage gelden voor academiejaar 2026-27. Kijk na 31 augustus 2027 alles opnieuw na."
+    "a": "Elk bedrag heeft een bron en een datum (gecontroleerd op 23 december 2026). De bedragen van de studietoelage gelden voor academiejaar 2026-27. Kijk na 31 augustus 2027 alles opnieuw na."
    },
    {
     "q": "Waarom noemt de les geen belastinggrenzen voor jobstudenten?",
-    "a": "Die grenzen veranderen elk jaar en hangen af van de situatie. Studentatwork.be (RSZ) noemt voor 2026 € 15.971,43 (geen belasting) en € 22.385 (fiscaal ten laste), alleen onder voorwaarden."
+    "a": "Dat staat in een aparte les: \"Je studentenjob\". Studentatwork.be (RSZ) noemt voor inkomsten van 2026 € 15.971,43 (geen belasting) en € 22.385 (nog ten laste van je ouders), alleen onder voorwaarden."
    },
    {
     "q": "Zijn de regels over de kredietkaart echt?",
@@ -1501,7 +1624,7 @@
     [
      "1",
      "Bonus: fabels in de groepschat",
-     "Fout: bericht 1 (650 uur met interim) en bericht 3 (loon telt mee)."
+     "Fout: bericht 1 (650 uur met een gewoon contract) en bericht 3 (loon telt mee)."
     ],
     [
      "1",
@@ -1587,94 +1710,106 @@
   ]
  },
  "sources": {
-  "parentiaGrp": {
-   "name": "Parentia (erkende uitbetaler Vlaams Groeipakket), Krijg je het Groeipakket nog als je werkt als jongere?",
-   "url": "https://www.parentia.be/nl/vlaanderen/groeipakket/krijg-je-het-groeipakket-nog-als-je-werkt-als-jongere",
-   "checked": "2026-12-19",
-   "until": "Opnieuw controleren vóór 1 september 2027"
-  },
-  "parentia18": {
-   "name": "Parentia, Wat als mijn kind op 15 wil gaan werken? (onvoorwaardelijk recht tot de maand van de 18de verjaardag)",
-   "url": "https://www.parentia.be/nl/gezinsadministratie/wat-als-mijn-kind-op-15-wil-gaan-werken",
-   "checked": "2026-12-19",
-   "until": "Opnieuw controleren vóór 1 september 2027"
-  },
   "rszUren": {
    "name": "Student at work (RSZ), Urenpakket en impact",
    "url": "https://www.studentatwork.be/nl/urenpakket-en-impact.html",
-   "checked": "2026-12-19",
-   "until": "Opnieuw controleren vóór 1 januari 2027 (belastingbedragen per jaar)"
+   "checked": "2026-12-23",
+   "until": "Opnieuw controleren vóór 1 september 2027 (belastingbedragen gelden voor inkomsten van 2026)"
   },
   "codexHuur": {
    "name": "Codex Vlaanderen, Vlaams Woninghuurdecreet, artikel 37, 60 en 62",
    "url": "https://codex.vlaanderen.be/PrintDocument.ashx?id=1029963",
-   "checked": "2026-12-19",
+   "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
   },
   "faqStudHuur": {
    "name": "Vlaamse overheid, FAQ titel III studentenhuurovereenkomsten (versie 3)",
    "url": "https://assets.vlaanderen.be/image/upload/v1705935726/FAQ_titel_III_-_studentenhuurovereenkomsten_-_versie_3_lcbivw.pdf",
-   "checked": "2026-12-19",
+   "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
   },
   "wikifinHuur": {
    "name": "Wikifin (FSMA), Wat is een huurcontract?",
    "url": "https://www.wikifin.be/nl/woning-en-hypothecaire-lening/woning-huren-verhuren/huurcontract/wat-een-huurcontract",
-   "checked": "2026-12-19",
-   "until": "Opnieuw controleren vóór 1 september 2027"
-  },
-  "brusselsReg": {
-   "name": "be.brussels, Registratie woninghuurovereenkomst (termijn van 2 maanden, federale regel)",
-   "url": "https://be.brussels/nl/huisvesting/huren-en-verhuren/huurovereenkomst/registratie-woninghuurovereenkomst",
-   "checked": "2026-12-19",
+   "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
   },
   "rizivTenLaste": {
    "name": "RIZIV, Uw recht op terugbetaalde zorg als persoon ten laste",
    "url": "https://www.riziv.fgov.be/nl/thema-s/verzorging-kosten-en-terugbetaling/verzekerbaarheid/uw-recht-op-terugbetaalde-zorg-als-persoon-ten-laste",
-   "checked": "2026-12-19",
+   "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
   },
   "riziv": {
    "name": "RIZIV, Verzekerbaarheid",
    "url": "https://www.riziv.fgov.be/nl/thema-s/verzorging-kosten-en-terugbetaling/verzekerbaarheid",
-   "checked": "2026-12-19",
+   "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
-  },
-  "toelBedrag": {
-   "name": "Parentia (erkende uitbetaler), Welk bedrag ontvang ik als ik een studietoelage krijg? (bedragen academiejaar 2026-2027)",
-   "url": "https://www.parentia.be/nl/gezinsadministratie/welk-bedrag-ontvang-ik-als-ik-een-studietoelage-krijg",
-   "checked": "2026-12-19",
-   "until": "Geldig voor academiejaar 2026-27; opnieuw controleren vóór 1 september 2027"
   },
   "cawContact": {
    "name": "CAW, Contacteer ons (0800 13 500)",
    "url": "https://www.caw.be/contacteer-ons/",
-   "checked": "2026-12-19",
+   "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
   },
   "jac": {
    "name": "JAC (CAW), voor jongeren tussen 12 en 25 jaar",
    "url": "https://www.jac.be/",
-   "checked": "2026-12-19",
+   "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
   },
   "ocmwHulp": {
    "name": "Vlaanderen.be, Hulp zoeken bij financiële problemen",
-   "url": "https://www.vlaanderen.be/hulp-zoeken-bij-financiele-problemen",
-   "checked": "2026-12-11",
-   "until": "Op 19 december 2026 niet bereikbaar (Access Denied); opnieuw controleren vóór publicatie"
+   "url": "https://www.vlaanderen.be/gezondheid-en-welzijn/armoede/hulp-zoeken-bij-financiele-problemen",
+   "checked": "2026-12-23",
+   "until": "Opnieuw controleren vóór 1 september 2027"
   },
   "wikifinBnpl": {
    "name": "Wikifin (FSMA), Buy Now, Pay Later (aangepast op 16 februari 2026)",
    "url": "https://www.wikifin.be/nl/budget-betalen-lenen-en-verzekeren/lening-en-krediet/de-verschillende-soorten-leningen-kredieten-7",
-   "checked": "2026-12-19",
+   "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
   },
   "eba": {
    "name": "Europese Bankautoriteit (EBA), Online financiële fraude en scams in een AI-wereld (Belgische versie, januari 2026)",
    "url": "https://www.eba.europa.eu/sites/default/files/2026-01/fa63af9a-bafd-4821-baee-48c7c8fb6490/Online%20financial%20frauds%20and%20scams%20in%20an%20AI%20world_BE_NL.pdf",
-   "checked": "2026-12-19",
+   "checked": "2026-12-23",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "vlGroeipakket": {
+   "name": "Vlaanderen.be, Vlaams Groeipakket: werken tijdens de studies",
+   "url": "https://www.vlaanderen.be/vlaams-groeipakket/je-hebt-een-kind-tussen-18-en-25-jaar/werken-tijdens-de-studies",
+   "checked": "2026-12-23",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "gpedia": {
+   "name": "Groeipakket (gpedia.groeipakket.be), Wat als de student werkt?",
+   "url": "https://gpedia.groeipakket.be/nl/thema/rechtgevend-kind/voorwaardelijk-recht-voor-1/theorie/wat-als-de-student-werkt",
+   "checked": "2026-12-23",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "vlStudentenhuur": {
+   "name": "Vlaanderen.be, Studentenhuurovereenkomsten",
+   "url": "https://www.vlaanderen.be/bouwen-wonen-en-energie/huren-en-verhuren/studentenhuisvesting-huren-of-verhuren/studentenhuurovereenkomsten",
+   "checked": "2026-12-23",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "vlToelage": {
+   "name": "Vlaanderen.be, Bedrag van studietoelage (academiejaar 2026-2027)",
+   "url": "https://www.vlaanderen.be/onderwijs-en-vorming/studietoelage/bedrag",
+   "checked": "2026-12-23",
+   "until": "Geldig voor academiejaar 2026-27; opnieuw controleren vóór 1 september 2027"
+  },
+  "fodBnpl": {
+   "name": "FOD Economie, \"Buy now, pay later\": handig, maar niet zonder risico's (bijgewerkt op 29 april 2026)",
+   "url": "https://economie.fgov.be/nl/themas/financiele-diensten/betalingsdiensten/buy-now-pay-later-bnpl-handig",
+   "checked": "2026-12-23",
+   "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "kredietwet": {
+   "name": "Belgisch Staatsblad, wet van 20 juli 2026 (consumentenkrediet), gepubliceerd op 4 augustus 2026",
+   "url": "https://www.ejustice.just.fgov.be/eli/wet/2026/07/20/2026005817/justel",
+   "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
   }
  },
@@ -1698,12 +1833,12 @@
  "recallLagSec": 30,
  "startLine": "De eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt.",
  "prologue": {
-  "kicker": "Klaar voor 18 · Vlaamse demo 1.2",
+  "kicker": "Klaar voor 18 · Vlaamse demo 1.3",
   "title": "De infobalie van het jeugdhuis",
   "story": [
    "Maandag 17 mei 2027. Inge werkt aan de infobalie van jeugdhuis De Kaai. Ze helpt jongeren met papieren en geld. Deze week is ze op cursus.",
    "Haar mailbox loopt vol: vier jongeren hebben een vraag over hun studentenjob, hun betalingen, hun mutualiteit en hun kot.",
-   "Jullie nemen haar balie over. Jullie doel: open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot van de kast."
+   "Jullie nemen haar balie over. Open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot."
   ],
   "blocks": [
    [
@@ -1753,7 +1888,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.2",
+ "lessonVersion": "1.3",
  "changes": [
   {
    "v": "1.0",
@@ -1764,6 +1899,11 @@
    "v": "1.2",
    "date": "2026-12-19",
    "text": "Op het niveau van Route 18 v1.2: de infobalie van een jeugdhuis met vier zaken, puzzels in vier vormen, sterren en een rang, een archiefkast met vier sloten (code 3861 in de volgorde van de checklist), Weet je nog? en na de eindcheck de eindbaas Het spreekuur. Vlaamse woorden (leerkracht, verbetersleutel, gsm). De les stuurt niets. Onafhankelijke feitencontrole op 19 december 2026; in A2 en B2 staat nu \"energie en water\" in plaats van \"kosten\"."
+  },
+  {
+   "v": "1.3",
+   "date": "2026-12-23",
+   "text": "Zelfde onderdelen als Route 18 v1.3: drie doelen, klastijd en Tijd!, uitgewerkt voorbeeld per zaak, documenten als tabbladen, Weet je nog? voor iedereen, een nepmail na zaak 2, een eindbaas met veegkaart, tijdlijn en schuif, en een eindscherm in drie stappen met een plankaart. Inhoud: interim en flexi-job vervangen door \"gewone arbeidsovereenkomst\" (interim kan ook met een studentenovereenkomst; een flexi-job past niet bij voltijds studeren), onder 18 geen krediet (wet van 20 juli 2026), waarborg niet cash. Vlaanderen.be is nu de hoofdbron. De les stuurt niets."
   }
  ],
  "boss": {
@@ -1813,9 +1953,9 @@
    "mail",
    "ptf",
    "tf",
-   "tap",
+   "line",
    "tf",
-   "sort",
+   "slider",
    "tf",
    "tap",
    "sort",
@@ -1845,7 +1985,8 @@
     "answer": true,
     "fix": "Waar: het loon telt niet, de uren wel.",
     "sources": [
-     "parentiaGrp"
+     "vlGroeipakket",
+     "gpedia"
     ]
    },
    {
@@ -1874,7 +2015,7 @@
     "type": "tf",
     "text": "Een kotcontract moet geregistreerd worden.",
     "answer": true,
-    "fix": "Waar: ook studentenhuurovereenkomsten, in principe door de verhuurder.",
+    "fix": "Waar: de verhuurder laat het registreren, binnen 2 maanden.",
     "sources": [
      "faqStudHuur",
      "wikifinHuur"
@@ -1897,7 +2038,8 @@
     "answer": false,
     "fix": "Niet waar: met een studentenovereenkomst tot 650 uur per jaar blijft het recht.",
     "sources": [
-     "parentiaGrp"
+     "vlGroeipakket",
+     "gpedia"
     ]
    },
    {
@@ -1927,7 +2069,7 @@
     "answer": false,
     "fix": "Niet waar: elk academiejaar zijn er nieuwe bedragen.",
     "sources": [
-     "toelBedrag"
+     "vlToelage"
     ]
    },
    {
@@ -1964,15 +2106,11 @@
     "id": "b-80",
     "type": "tap",
     "prompt": "Welke uren tellen mee voor de grens van 80 uur per maand?",
-    "n": 3,
+    "n": 2,
     "options": [
      [
-      "int",
-      "Uren als interimkracht"
-     ],
-     [
-      "flexi",
-      "Uren met een flexi-job"
+      "gewoon",
+      "Uren met een gewoon contract"
      ],
      [
       "in650",
@@ -1981,16 +2119,20 @@
      [
       "boven",
       "Uren als jobstudent boven de 650"
+     ],
+     [
+      "vrij",
+      "Uren als vrijwilliger"
      ]
     ],
     "correct": [
-     "int",
-     "flexi",
-     "boven"
+     "boven",
+     "gewoon"
     ],
-    "fix": "Interim, een flexi-job en uren boven de 650 tellen per maand. Binnen de 650 uur telt het jaar.",
+    "fix": "Een gewoon contract en uren boven de 650 tellen per maand. Vrijwilligerswerk telt niet.",
     "sources": [
-     "parentiaGrp"
+     "vlGroeipakket",
+     "gpedia"
     ]
    },
    {
@@ -2076,25 +2218,26 @@
     "rows": [
      [
       "so",
-      "Studentenovereenkomst met verminderde bijdragen"
+      "Studentenovereenkomst, eerste 650 uur"
      ],
      [
-      "int",
-      "Interim"
+      "na",
+      "Studentenovereenkomst, na 650 uur"
      ],
      [
-      "fl",
-      "Flexi-job"
+      "vast",
+      "Gewone arbeidsovereenkomst"
      ]
     ],
     "correct": {
      "so": "jaar",
-     "int": "maand",
-     "fl": "maand"
+     "na": "maand",
+     "vast": "maand"
     },
-    "fix": "Een studentenovereenkomst telt per jaar. Interim en een flexi-job tellen per maand.",
+    "fix": "De eerste 650 uur tellen per jaar. Daarna, en met een gewoon contract, telt elke maand.",
     "sources": [
-     "parentiaGrp"
+     "vlGroeipakket",
+     "gpedia"
     ]
    },
    {
@@ -2176,6 +2319,87 @@
     "fix": "Zet de betaaldag in je agenda en lees je mail. Een ticket kun je niet terugsturen, en een brief komt vaak niet.",
     "sources": [
      "wikifinBnpl"
+    ]
+   },
+   {
+    "id": "b-cash",
+    "type": "tf",
+    "text": "De waarborg van een kot mag je cash betalen.",
+    "answer": false,
+    "fix": "Niet waar: cash is niet toegestaan. Je stort de waarborg op een rekening.",
+    "sources": [
+     "vlStudentenhuur"
+    ]
+   },
+   {
+    "id": "b-minder",
+    "type": "tf",
+    "text": "Een betaaldienst mag ook krediet geven aan iemand van 16.",
+    "answer": false,
+    "fix": "Niet waar: onder 18 mag een kredietgever geen krediet geven.",
+    "sources": [
+     "kredietwet"
+    ]
+   },
+   {
+    "id": "b-lijn",
+    "type": "line",
+    "prompt": "Eline tekent op 1 mei. Haar kot start op 1 september. Wat hoort bij welke dag?",
+    "buckets": [
+     [
+      "mei",
+      "1 mei"
+     ],
+     [
+      "jun",
+      "1 juni"
+     ],
+     [
+      "jul",
+      "1 juli"
+     ],
+     [
+      "aug",
+      "1 augustus"
+     ]
+    ],
+    "rows": [
+     [
+      "wb",
+      "Vanaf dan mag ze de waarborg betalen"
+     ],
+     [
+      "reg",
+      "Ten laatste dan is het contract geregistreerd"
+     ]
+    ],
+    "end": "1 september: haar kot start",
+    "correct": {
+     "wb": "jun",
+     "reg": "jul"
+    },
+    "fix": "De waarborg: ten vroegste 3 maanden voor de start, dus 1 juni. Registreren: binnen 2 maanden na het tekenen, dus 1 juli.",
+    "sources": [
+     "vlStudentenhuur",
+     "codexHuur"
+    ]
+   },
+   {
+    "id": "b-schuif",
+    "type": "slider",
+    "prompt": "Je bent 18 en hebt een gewoon contract. Hoeveel uur per maand mag je hoogstens werken zonder je Groeipakket te verliezen?",
+    "min": 20,
+    "max": 160,
+    "step": 10,
+    "start": 40,
+    "answer": 80,
+    "tol": 0,
+    "near": 10,
+    "unit": "uur",
+    "fix": "Hoogstens 80 uur per maand.",
+    "sources": [
+     "vlGroeipakket",
+     "gpedia"
     ]
    }
   ],
@@ -2292,6 +2516,118 @@
    "todoSources": [
     "eba"
    ]
-  }
+  },
+  "won": "De balie is leeg. Inge kan eindelijk naar huis. Dankzij jullie!",
+  "swipe": true,
+  "capDropSec": 5
+ },
+ "v13": {
+  "_note": "Vlaamse demo 1.3 (23 december 2026): zelfde onderdelen als Route 18 v1.3. Niets hiervan wordt verstuurd.",
+  "paceSec": 60,
+  "goals": [
+   {
+    "id": "g1",
+    "text": "Zeggen wat je job doet met het Groeipakket van je ouders.",
+    "rooms": [
+     "z1-job"
+    ]
+   },
+   {
+    "id": "g2",
+    "text": "Je betalingen op een rij zetten en hulp vinden als het niet lukt.",
+    "rooms": [
+     "z2-betaal"
+    ]
+   },
+   {
+    "id": "g3",
+    "text": "Nakijken hoe je verzekerd bent en wat een kot je mag kosten.",
+    "rooms": [
+     "z3-toelage",
+     "z4-kot"
+    ]
+   }
+  ],
+  "reveal": {
+   "title": "In de kast ligt de map van Inge. Dankzij jullie:",
+   "lines": [
+    "Sam weet hoeveel uur hij dit jaar nog kan werken.",
+    "Mehdi telde alles op en belt het CAW. Op de nepmail klikt hij niet.",
+    "Lien blijft via haar mama bij de mutualiteit en houdt geld over na de huur.",
+    "Eline betaalt niet te veel waarborg, en niet te vroeg."
+   ],
+   "twist": "Op de map zit een briefje: 'Goed gedaan. Nu nog jullie eigen papieren. Inge.'"
+  },
+  "transfer": {
+   "h": "Pas een regel toe op jezelf",
+   "lead": "Heb je nog geen job? Kies dan wat je later wilt.",
+   "qRoute": "Met welk contract werk je, of wil je werken?",
+   "routes": [
+    [
+     "stud",
+     "Een studentenovereenkomst"
+    ],
+    [
+     "vast",
+     "Een gewone arbeidsovereenkomst"
+    ]
+   ],
+   "qDate": "Je bent 18. Hoe tellen je uren voor het Groeipakket?",
+   "dates": [
+    [
+     "jaar",
+     "Per jaar, tot 650 uur"
+    ],
+    [
+     "maand",
+     "Per maand, tot 80 uur"
+    ],
+    [
+     "loon",
+     "Alleen je loon telt"
+    ]
+   ],
+   "key": {
+    "stud": "jaar",
+    "vast": "maand"
+   },
+   "why": {
+    "stud": "Een studentenovereenkomst telt per kalenderjaar, tot 650 uur. Daarna telt elke maand, tot 80 uur.",
+    "vast": "Een gewone arbeidsovereenkomst telt per maand, tot 80 uur. Je loon speelt geen rol."
+   },
+   "cardDate": "Mijn regel",
+   "card": {
+    "stud": "650 uur per kalenderjaar, ik kijk ze na in Student at work",
+    "vast": "hoogstens 80 uur per maand"
+   }
+  },
+  "plan": {
+   "steps": [
+    [
+     "uren",
+     "Mijn uren nakijken in Student at work"
+    ],
+    [
+     "betaal",
+     "Mijn open betalingen optellen"
+    ],
+    [
+     "mutu",
+     "Thuis vragen hoe ik bij de mutualiteit ingeschreven ben"
+    ],
+    [
+     "kot",
+     "De waarborg van een kot uitrekenen"
+    ],
+    [
+     "hulp",
+     "Iemand om hulp vragen"
+    ]
+   ]
+  },
+  "text": {
+   "v13PlanCardH": "Mijn plan na Klaar voor 18"
+  },
+  "_bron": "Geen nieuw feit: de regels van zaak 1 tot 4. De nepmail: EBA-gids (afzender, haast, link)."
  }
 }
