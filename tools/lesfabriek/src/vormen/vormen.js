@@ -56,16 +56,17 @@
       };
       root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
     }
-    // swipeFly(card, v, ok): the card leaves to the side of the button with value v, from where it is now, with a sign for right or wrong. A copy
+    // swipeFly(card, v, ok): the card leaves to the side of the button with value v, from where it is now, with a sign for right or wrong (ok null: no sign, the answer
+    // comes later, as in a puzzle of Route 18 v1.3). A copy
     // outside the app flies, so the next render does not cut it. Nothing with reduced motion.
     function swipeFly(card, v, ok) {
       if (!card || RMv()) return;
       const vf = card.closest('.vf'), br = vf && vf.querySelector('.vf-br'), right = !!br && br.dataset.v === String(v), r = card.getBoundingClientRect();
       const g = bare(card.cloneNode(true)); g.removeAttribute('data-vf-card'); g.classList.remove('vf-drag', 'vf-back', 'vf-armL', 'vf-armR');
-      g.classList.add('vf-ghost', right ? 'vf-goR' : 'vf-goL', ok ? 'vf-ok' : 'vf-no');
+      g.classList.add('vf-ghost', right ? 'vf-goR' : 'vf-goL', ok == null ? 'vf-plain' : ok ? 'vf-ok' : 'vf-no');
       g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
       g.style.setProperty('--vf-from', card.style.transform || 'translateX(0)');
-      g.insertAdjacentHTML('beforeend', `<span class="vf-badge">${ok ? '✓' : '✗'}</span>`);
+      if (ok != null) g.insertAdjacentHTML('beforeend', `<span class="vf-badge">${ok ? '✓' : '✗'}</span>`);
       document.body.appendChild(g); setTimeout(() => g.remove(), 650);
     }
 

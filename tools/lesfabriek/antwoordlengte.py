@@ -10,8 +10,10 @@ d = json.load(open(pad, encoding='utf-8'))
 def items():
     for r in d['rooms']:
         if r.get('recall'): yield r['id'] + '/recall', r['recall']
+        if (r.get('v13') or {}).get('call'): yield r['id'] + '/telefoon', r['v13']['call']  # Route 18 v1.3 (23 december 2026)
         for q in r.get('questions', []):
             if q.get('options') and q.get('correct') is not None: yield q['id'], q
+    for q in ((d.get('v13') or {}).get('spoed') or {}).get('items', []): yield 'spoed-' + q['id'], q
     for k in ('A', 'B'):
         for q in d['check'][k]: yield 'check-' + q['id'], q
 strikt = '--strikt' in sys.argv
