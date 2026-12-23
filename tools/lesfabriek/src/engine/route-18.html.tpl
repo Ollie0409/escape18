@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-j7kWe9UZVBMkn6FUXkicBuhxiR8tcJ5MtWLO8hDrewE=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-z45Y7f+UcSvoOUC7wjP+g/iOap+jQ0eCdqXTVBsZo0I=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -991,7 +991,7 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .r18-open .btn.ghost#opennext{background:transparent;color:#fff;border-color:#fffc}
 .esc-card.v13-good,.v13-call .esc-card.v13-good:disabled,.v13-spoed .esc-card.v13-good:disabled{opacity:1;text-decoration:none;border-color:var(--ok);background:var(--ok-soft);border-bottom-width:4px}
 .v13-veeg{display:grid;gap:10px}.v13-veegn{display:flex;align-items:center;gap:10px;margin:0;font-weight:700}.v13-dots{display:inline-flex;gap:6px}.v13-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.v13-dots i.on{background:var(--teal)}.v13-dots i.now{background:var(--sun);transform:scale(1.25)}
-.v13-veegt{margin:0;font:700 clamp(20px,2.2vw,25px)/1.35 var(--body)}.v13-veegt:focus{outline:none}.v13-veeg .vf-b{font-size:18px}.v13-tikc{padding:18px;border-radius:16px;background:var(--panel);border:2px solid var(--teal);min-height:104px;display:grid;align-content:center}.v13-tikb{display:flex;flex-wrap:wrap;gap:8px}.v13-tikb .btn{flex:1 1 140px;min-height:52px;font-size:17px}.v13-rev{margin:0;font-weight:700}html.v13 .v13-gauge{gap:3px;padding:5px 10px;border-radius:14px;border:2px solid var(--sun)}html.v13 .esc-hud .v13-gauge .v13-gs{background:none;color:inherit;padding:0;min-width:0}html.v13 .v13-gs>span[aria-hidden]{flex-direction:row;gap:8px;align-items:baseline}html.v13 .v13-gs b{font-size:16px}html.v13 .v13-gs.r18-mini{background:var(--sun);color:var(--sun-ink);padding:6px 12px;position:fixed}@media (max-width:640px){html.v13 .esc-hud.acc .v13-gauge{grid-column:1/-1;grid-row:2;flex-direction:row;justify-content:space-between;gap:10px;padding:4px 8px}html.v13 .esc-hud.acc .v13-gauge .esc-slots{grid-row:auto;grid-column:auto}html.v13 .esc-hud.acc .v13-gauge .v13-gs{grid-row:auto;grid-column:auto}}html.v13 .vl-line{column-gap:14px}html.v13 .vl-here .vl-card{font-size:14px;padding:6px 7px;overflow-wrap:anywhere;hyphens:auto}html.v13 .vl-pin{padding-left:0;padding-right:0;font-size:15px}.v13-rev:focus{outline:none}
+.v13-veegt{margin:0;font:700 clamp(20px,2.2vw,25px)/1.35 var(--body)}.v13-veegt:focus{outline:none}.v13-veeg .vf-b{font-size:18px}.v13-tikc{padding:18px;border-radius:16px;background:var(--panel);border:2px solid var(--teal);min-height:104px;display:grid;align-content:center}.v13-tikb{display:flex;flex-wrap:wrap;gap:8px}.v13-tikb .btn{flex:1 1 140px;min-height:52px;font-size:17px}.v13-rev{margin:0;font-weight:700}html.v13 .v13-sayq{display:none;align-self:flex-start;min-height:44px}html.v13.e18-spk .v13-sayq{display:inline-flex}@media (max-width:860px){html.v13 .esc-qv.v13-fold>.esc-docs{display:none}}html.v13 .v13-gauge{gap:3px;padding:5px 10px;border-radius:14px;border:2px solid var(--sun)}html.v13 .esc-hud .v13-gauge .v13-gs{background:none;color:inherit;padding:0;min-width:0}html.v13 .v13-gs>span[aria-hidden]{flex-direction:row;gap:8px;align-items:baseline}html.v13 .v13-gs b{font-size:16px}html.v13 .v13-gs.r18-mini{background:var(--sun);color:var(--sun-ink);padding:6px 12px;position:fixed}@media (max-width:640px){html.v13 .esc-hud.acc .v13-gauge{grid-column:1/-1;grid-row:2;flex-direction:row;justify-content:space-between;gap:10px;padding:4px 8px}html.v13 .esc-hud.acc .v13-gauge .esc-slots{grid-row:auto;grid-column:auto}html.v13 .esc-hud.acc .v13-gauge .v13-gs{grid-row:auto;grid-column:auto}}html.v13 .vl-line{column-gap:14px}html.v13 .vl-here .vl-card{font-size:14px;padding:6px 7px;overflow-wrap:anywhere;hyphens:auto}html.v13 .vl-pin{padding-left:0;padding-right:0;font-size:15px}.v13-rev:focus{outline:none}
 html.v13 .esc-qv .vl-pin{font-size:15px}
 .v13-spo{width:min(100%,560px);margin:0 auto;padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:left;position:relative;z-index:4}.v13-spo p{margin:0}
 .v13-spoed{border:2px solid var(--stop);max-width:860px}.v13-sph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.v13-sph .eyebrow{color:var(--stop)}.v13-sps{display:inline-flex;gap:6px;margin:0}.v13-sps i{width:26px;height:12px;border-radius:6px;background:var(--line)}.v13-sps i.ok{background:var(--ok)}.v13-sps i.no{background:var(--stop)}.v13-sps i.now{background:var(--sun)}.v13-spoed h1{margin:0}
@@ -2312,7 +2312,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     v13GokOk: 'Goed gegokt. Lees even waarom het klopt.', v13ZNudge: 'Jullie waren zeker. Toch klopt er iets niet.', v13GNudge: 'Een gok mag mis zijn.',
     v13Joker: 'Zet de joker in', v13JokerSub: 'Eén per les. Nu goed? Dan toch een hele ster.', v13JokerOn: 'Joker ingezet. Gebruik gerust de hint. Nu goed? Dan toch een hele ster.', v13JokerChip: '1 joker', v13JokerGot: 'Joker! Toch een hele ster.',
     v13FirstH: 'Raak!', v13FirstT: 'De eerste puzzel is opgelost.',
-    v13WhyH: i => `Waarom? Zeg het hardop. Dan gaat slot ${i} open.`, v13WhyT: (a, b) => `De checker (${a}) vraagt: waarom? De bestuurder (${b}) maakt de zin af:`, v13WhyGo: i => `Gezegd! Open slot ${i}`, v13WhyWait: 'Eerst hardop zeggen ...', v13WhyM: 'Zo kun je het zeggen:',
+    v13WhyH: i => `Zeg hardop waarom. Dan gaat slot ${i} open.`, v13WhyT: (a, b) => `De checker (${a}) vraagt: waarom? De bestuurder (${b}) maakt de zin af:`, v13WhyGo: i => `Gezegd! Open slot ${i}`, v13WhyWait: 'Eerst hardop zeggen ...', v13WhyM: 'Zo kun je het zeggen:',
     v13CallK: z => `Telefoon! Terug naar zaak ${z}`, v13CallH: x => `${x} belt`, v13CallOk: 'Goed geholpen!', v13CallNo: 'Niet helemaal.', v13CallNext: 'Ophangen en verder',
     v13VeegN: (k, n) => `Kaart ${k} van ${n}`, v13VeegHint: 'Veeg de kaart, of tik op een knop.', v13VeegRev: 'Klopt het zo? Je kunt nog wisselen.', v13LineAll: 'Alles staat op de tijdlijn. Klopt het? Kies zeker of gok.',
     v13SpN: (i, n) => `${i} van ${n}`, v13SpScore: (a, n) => `${a} goed, ${n} spoedzaken`, v13SpOk: 'Goed!', v13SpVolt: 'Voltreffer: zeker én goed!', v13SpNo: 'Niet goed.', v13SpZNo: 'Je was zeker, maar dit klopt niet.', v13SpNext: 'Volgende spoedzaak', v13SpLast: 'Klaar',
@@ -2807,6 +2807,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const b = V13 && e.target.closest && e.target.closest('[data-act]'); if (!b || b.disabled || !S.run) return; const a = b.dataset.act, v = b.dataset.v, r = run();
     if (b.dataset.conf && S.view === 'q' && v13Ask(r.q)) r.q.conf = b.dataset.conf === 'z' ? 'z' : 'g';
     if (a === 'single-ok' && S.view === 'q' && v13Ask(r.q) && r.q.sel) answer(r.q.sel);
+    else if ((a === 'to-docs' || a === 'show-line') && S.view === 'q' && r.q) { r.q.docsOpen = true; const s = app.querySelector('.esc-qv'); if (s) s.classList.remove('v13-fold'); }
     else if (a === 'veeg') v13Swipe(v);
     else if (a === 'zl-pick' || a === 'zl-put') v13Line(a === 'zl-put' ? 'put' : 'pick', v);
     else if (a === 'joker' && S.view === 'q' && r.q && r.q.state === 'retry' && !r.jokerUsed) { r.jokerUsed = true; r.q.joker = true; v13Snd('unlock'); render('#v13jk', true); }
@@ -3287,7 +3288,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       b = (v12Kind(Q) ? P.left : '') + ans + nudge + hint;
     }
     const qfx = V12 && run().fx === 'q' ? ' v12-enter' : ''; if (V12) run().fx = '';
-    const html = hud() + `<div class="esc-stage esc-qv${docs ? '' : ' nodocs'}${qfx}"><section class="esc-a"><p class="eyebrow">${V12 && Q.bonus ? `<span class="v12-bonustag">${t('v12Bonus')}</span>` : t('qOf', run().qi + 1, V12 ? stdQs(R).length : R.questions.length)}${V13 ? v13Level(Q) : ''}</p>${introP ? `<p class="esc-situ esc-introline">${markIn(R.intro, introP.line, introP.id)}</p>` : `<details class="esc-introre"><summary>${t('introAgain')}</summary><p class="esc-situ">${esc(R.intro)}</p></details>`}${Q.situ ? `<p class="esc-situ">${situP ? markIn(Q.situ, situP.line, situP.id) : esc(Q.situ)}</p>` : ''}<h2 class="esc-prompt" id="qp" tabindex="-1">${esc(Q.prompt)}</h2>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p class="v12-task" id="qtask"><b>${t('v12Task')}</b>${esc(Q.task)}</p>` : ''}${V12 && Q.example ? `<p class="v12-example" id="qex"><b>${t('v12Example')}</b> ${esc(Q.example)}</p>` : ''}${jump}</section>
+    const html = hud() + `<div class="esc-stage esc-qv${docs ? '' : ' nodocs'}${qfx}${V13 && P.n && !q.docsOpen && (q.state === 'ask' || q.state === 'done') ? ' v13-fold' : ''}"><section class="esc-a"><p class="eyebrow">${V12 && Q.bonus ? `<span class="v12-bonustag">${t('v12Bonus')}</span>` : t('qOf', run().qi + 1, V12 ? stdQs(R).length : R.questions.length)}${V13 ? v13Level(Q) : ''}</p>${introP ? `<p class="esc-situ esc-introline">${markIn(R.intro, introP.line, introP.id)}</p>` : `<details class="esc-introre"><summary>${t('introAgain')}</summary><p class="esc-situ">${esc(R.intro)}</p></details>`}${Q.situ ? `<p class="esc-situ">${situP ? markIn(Q.situ, situP.line, situP.id) : esc(Q.situ)}</p>` : ''}<h2 class="esc-prompt" id="qp" tabindex="-1">${esc(Q.prompt)}</h2>${V13 && L.readAid ? '<button type="button" class="btn ghost small v13-sayq" data-v13say="1">Lees voor</button>' : ''}${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p class="v12-task" id="qtask"><b>${t('v12Task')}</b>${esc(Q.task)}</p>` : ''}${V12 && Q.example ? `<p class="v12-example" id="qex"><b>${t('v12Example')}</b> ${esc(Q.example)}</p>` : ''}${jump}</section>
       ${docs ? `<div class="esc-docs" id="qdocs" tabindex="-1">${docs}${P.n ? `<div class="esc-jumpback"><button class="btn ghost small" data-act="to-q" id="toq">${t('toQ')}</button></div>` : ''}</div>` : ''}<div class="esc-b">${b}${v12Kind(Q) && q.state !== 'done' ? '' : P.left}</div></div>`;
     markCls = 'point';
     return html;
@@ -5024,34 +5025,36 @@ window.E18_LESSON=@@E18_LESSON@@;
   nt.textContent = 'Voorlezen werkt niet op dit apparaat. Gebruik de voorleesfunctie van het apparaat zelf.';
   bar.appendChild(tg); bar.appendChild(sy); bar.appendChild(nt);
   function on() { return level > 0; }
-  function upd() { tg.textContent = NAMES[level]; tg.setAttribute('aria-pressed', String(on())); sy.hidden = !(on() && voice); nt.hidden = !(on() && voicesKnown && !voice); }
-  function stop() { busy = false; sy.textContent = 'Lees voor'; try { if (synth) synth.cancel(); } catch (e) {} }
+  function upd() { tg.textContent = NAMES[level]; tg.setAttribute('aria-pressed', String(on())); sy.hidden = !(on() && voice); root.classList.toggle('e18-spk', !!voice); nt.hidden = !(on() && voicesKnown && !voice); }
+  function stop() { busy = false; sy.textContent = 'Lees voor'; var q = d.querySelector('[data-v13say]'); if (q) q.textContent = 'Lees voor'; try { if (synth) synth.cancel(); } catch (e) {} }
   function set(n) { level = n; root.classList.toggle('e18-read', n > 0); root.classList.toggle('e18-read2', n > 1); try { sessionStorage.setItem('e18-read', String(n)); } catch (e) {} if (!n) stop(); upd(); }
   function pick() { try { var v = synth ? synth.getVoices() : []; if (v.length) voicesKnown = true; voice = v.filter(function (x) { return /^nl/i.test(x.lang) && x.localService; })[0] || null; } catch (e) { voice = null; } upd(); }
   function seen(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
   var SKIP = '.e18-ra,[aria-hidden="true"],.esc-slots,.esc-dial,.en-help,[lang="en"]';
   function isOpt(el) { return el.matches('[data-act="pick"],[data-act="tog"],label.opt'); }
-  function screenText() {
-    var a = d.getElementById('app'); if (!a) return '';
-    var els = a.querySelectorAll('h1,h2,h3,p,li,td,th,label,legend,blockquote,figcaption,[data-act="pick"],[data-act="tog"]'), out = [], took = [], k = 0, group = null;
+  function screenText(puzzle) { // puzzle (v1.3): only this puzzle, with its tap lines, cards and choices
+    var a = puzzle ? d.querySelector('#app .esc-qv') : d.getElementById('app'); if (!a) return '';
+    var more = puzzle ? ',[data-act="spot"],[data-act="veeg"],[data-act="zl-pick"],[data-act="zl-put"]' : '', skip = SKIP + (puzzle ? ',.esc-introre,.esc-hintcost,.v13-conf,.esc-src,.eyebrow' : '');
+    var els = a.querySelectorAll('h1,h2,h3,p,li,td,th,label,legend,blockquote,figcaption,[data-act="pick"],[data-act="tog"]' + more), out = [], took = [], k = 0, group = null;
     for (var i = 0; i < els.length; i++) {
-      var el = els[i]; if (!seen(el) || el.closest(SKIP)) continue;
-      var opt = isOpt(el); if (!opt && el.closest('button')) continue;
+      var el = els[i]; if (!seen(el) || el.closest(skip)) continue;
+      var opt = isOpt(el); if (!opt && el.closest('button') && !(puzzle && el.matches(more.slice(1)))) continue;
       var dup = false; for (var j = 0; j < took.length; j++) if (took[j].contains(el)) { dup = true; break; }
       if (dup) continue; took.push(el);
-      var c = el.cloneNode(true), hid = c.querySelectorAll(SKIP + ',.sr'); for (var h = 0; h < hid.length; h++) hid[h].remove();
+      var c = el.cloneNode(true), hid = c.querySelectorAll(skip + ',.sr'); for (var h = 0; h < hid.length; h++) hid[h].remove();
       var t = (c.innerText || c.textContent || '').replace(/\s+/g, ' ').trim(); if (!t) continue;
       if (opt) { var g = el.parentNode; if (g !== group) { group = g; k = 0; } k++; t = 'Antwoord ' + k + ': ' + t; }
       out.push(/[.!?:]$/.test(t) ? t : t + '.');
     }
     return out.join(' ');
   }
-  function say() {
+  function say(puzzle) {
     if (!synth || !voice) return; if (busy) { stop(); return; }
     var sel = ''; try { sel = String(window.getSelection() || '').trim(); } catch (e) {}
-    var text = sel || screenText(); if (!text) return;
+    var text = sel || screenText(puzzle === true); if (!text) return;
     var parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text], n = parts.length;
     synth.cancel(); busy = true; sy.textContent = 'Stop';
+    var q = puzzle === true && d.querySelector('[data-v13say]'); if (q) q.textContent = 'Stop';
     parts.forEach(function (p, i) {
       var u = new SpeechSynthesisUtterance(p.trim()); u.voice = voice; u.lang = voice.lang; u.rate = 0.95;
       if (i === n - 1) { u.onend = stop; u.onerror = stop; }
@@ -5060,6 +5063,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   tg.addEventListener('click', function () { set((level + 1) % 3); });
   sy.addEventListener('click', say);
+  d.addEventListener('click', function (e) { var x = e.target.closest ? e.target : null; if (!x) return; if (x.closest('[data-v13say]')) say(true); else if (busy && x.closest('#app [data-act]')) stop(); }, true);
   function hashCheck() { var hide = location.hash === '#bord'; bar.hidden = hide; if (hide) stop(); }
   window.addEventListener('hashchange', hashCheck);
   d.body.insertBefore(bar, d.body.firstChild); hashCheck();

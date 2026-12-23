@@ -250,7 +250,7 @@
    "id": "z1-kiezen",
    "title": "De routekaart",
    "where": "dinsdag 12 januari 2027, 14.10 uur",
-   "intro": "Drie leerlingen mailen: past mijn diploma bij wat ik wil?",
+   "intro": "Drie mails: past mijn diploma bij wat ik wil?",
    "docs": {
     "kaart": {
      "type": "table",
@@ -302,23 +302,23 @@
     "lines": [
      [
       "r1",
-      "Havodiploma: je mag naar het mbo en naar het hbo."
+      "Havo: je mag naar mbo en hbo."
      ],
      [
       "r2",
-      "Vwo-diploma: mbo, hbo en universiteit staan alle drie open."
+      "Vwo: je mag naar mbo, hbo en universiteit."
      ],
      [
       "r3",
-      "Mbo 4-diploma: je mag naar het hbo."
+      "Mbo 4: je mag naar het hbo."
      ],
      [
       "r4",
-      "Hbo-propedeuse gehaald? Dan kun je soms naar de universiteit, vaak met extra vakken."
+      "Hbo-propedeuse (jaar 1 gehaald)? Dan soms naar de universiteit, vaak met extra vakken."
      ],
      [
       "r5",
-      "21 of ouder, zonder het juiste diploma? Dan kun je soms een toelatingsonderzoek doen."
+      "21 of ouder zonder het juiste diploma? Soms kan een toelatingsonderzoek."
      ]
     ]
    },
@@ -326,11 +326,15 @@
     {
      "id": "z1a-mails",
      "type": "sort",
-     "ruleIds": ["r1", "r2", "r3"],
+     "ruleIds": [
+      "r1",
+      "r2",
+      "r3"
+     ],
      "layout": "veeg",
      "docs": [],
-     "prompt": "Past het diploma bij de opleiding?",
-     "task": "Veeg per mail: naar rechts is het juiste diploma, naar links is eerst een omweg.",
+     "prompt": "Past het diploma?",
+     "task": "Veeg of tik per mail.",
      "buckets": [
       [
        "om",
@@ -385,7 +389,7 @@
      "retry": "Welke regel hoort bij het diploma? Staat de opleiding erin?",
      "consequence": "Een verkeerd ja kost iemand een jaar.",
      "hint": "Sami krijgt mbo 4. Lees regel 3.",
-     "explain": "Vwo: mbo, hbo en universiteit. Havo en mbo 4: niet meteen de universiteit.",
+     "explain": "Vwo: alles. Havo en mbo 4: niet meteen de universiteit.",
      "short": "Mails: het juiste diploma?",
      "sheet": "Juiste diploma: Ravi Fysiotherapie, Ravi Sport en bewegen, Lina Software developer, Sami HBO-ICT. Omweg: Lina Informatica, Sami Bewegingswetenschappen.",
      "sources": [
@@ -408,12 +412,10 @@
     {
      "id": "z1b-route",
      "type": "single",
-     "docs": [
-      "kaart"
-     ],
-     "prompt": "Welke route past bij Lina?",
-     "situ": "Lina: 'Ik wil later Informatica aan de universiteit. In september begin ik al ergens. Niet wachten tot 21.'",
-     "task": "Lina haalt in juni haar havodiploma. Welke route past bij haar wensen én de regels?",
+     "docs": [],
+     "prompt": "Welke route past?",
+     "situ": "Lina: 'Ik wil later Informatica aan de universiteit. In september begin ik al. Niet wachten tot 21.'",
+     "task": "Lina haalt havo. Welke route past bij haar én de regels?",
      "options": [
       [
        "a",
@@ -442,7 +444,7 @@
      "retry": "Mag havo meteen naar de universiteit? Welke regel gaat over een propedeuse?",
      "consequence": "Met die route klopt een wens of een regel niet.",
      "hint": "Streep eerst door wat niet mag.",
-     "explain": "Met havo kan Lina niet meteen naar de universiteit, met een hbo-propedeuse soms wel: vraag het vooraf na. Een toelatingsonderzoek kan pas vanaf 21. Mbo 4 brengt je naar het hbo.",
+     "explain": "Havo gaat niet meteen naar de universiteit, met een hbo-propedeuse soms wel: vraag het vooraf na. Toelatingsonderzoek kan pas vanaf 21.",
      "short": "Route van Lina naar Informatica",
      "sources": [
       "roDiplomas",
@@ -506,7 +508,7 @@
      "retry": "Leg elk bericht naast de regels.",
      "consequence": "Wie een fabel gelooft, laat een route liggen die kan.",
      "hint": "Welke diploma's mogen naar het hbo?",
-     "explain": "Met havo kan de universiteit soms, via een hbo-propedeuse. Het hbo staat open voor havo, vwo en mbo 4.",
+     "explain": "Havo kan soms naar de universiteit, via een hbo-propedeuse. Hbo staat open voor havo, vwo en mbo 4.",
      "short": "Fabels in de klassenapp",
      "sheet": "Fout: bericht 2 (havo en dan de uni kan nooit) en bericht 4 (hbo alleen voor havo).",
      "sources": [
@@ -526,7 +528,7 @@
    "icon": "wegwijzer",
    "note": "4 van de 6 mails: juiste diploma.",
    "clue": "Tel bij puzzel 1 hoeveel mails het juiste diploma hebben. Schrijf dat cijfer op.",
-   "remember": "Check bij elke opleiding of je diploma past. Kan het niet meteen? Er is vaak een omweg.",
+   "remember": "Check of je diploma past. Kan het niet meteen? Vaak is er een omweg.",
    "teacherNote": "Vraag wie de route via een propedeuse nog niet kende.",
    "teacherDetail": "Havo geeft toegang tot mbo en hbo; vwo tot mbo, hbo en universiteit; mbo 4 tot hbo; een hbo-propedeuse soms tot de universiteit, vaak met extra vakken (WHW 7.28 lid 1a: de universiteit kan extra kennis eisen). Studiekeuze123 (bijgewerkt 15 december 2026): dat kan bij sommige universitaire opleidingen, niet bij iedere, en een hbo-propedeuse geeft geen toelatingsrecht tot een universitaire bachelor. Laat leerlingen het dus vooraf navragen bij de universiteit. Sommige opleidingen vragen een bepaald profiel of stellen extra eisen; bij de pabo gelden strengere eisen voor havo- en mbo-studenten. Ben je 21 of ouder zonder de juiste vooropleiding, dan kun je soms een toelatingsonderzoek doen; bij kunstopleidingen soms jonger. Bij de meeste bachelors van de Open Universiteit kun je vanaf 18 jaar zonder diploma beginnen; voor de bachelor Lerarenopleiding gelden vooropleidingseisen (ou.nl; Rijksoverheid). Daarom zeggen de foute opties van check B1 \"alleen\". Met een associate degree kun je doorstromen naar een verwante hbo-bachelor, die dan meestal nog ongeveer twee jaar duurt (Studiekeuze123, één bron; komt niet voor in de vragen). Na de hbo-bachelor kun je naar een wo-master; vaak doe je eerst een schakelprogramma.",
    "discuss": [
@@ -540,17 +542,16 @@
     "v13 (20 december 2026)": "Geen nieuw feit, ingekort. Voorbeeld en mails passen regel 1 tot en met 3 toe (roDiplomas, roMboNiveaus, kmHavoVwo). Het gevolg (een jaar) stond al in de gevolgregel van puzzel 1. \"Check of je diploma past\" is de stap toelatingseisen checken van het strookje (skToelatingseisen). De mails noemen nu zelf diploma en soort opleiding; de inbox is weg."
    },
    "v13": {
-    "rule": "zeker of gok. Kies het bij je eerste antwoord. Zeker én goed is een voltreffer.",
-    "stakes": "Kiest Lina een route die niet kan, dan verliest ze een jaar.",
+    "rule": "zeker of gok. Zeker én goed is een voltreffer.",
+    "stakes": "Een foute route kost Lina een jaar.",
     "example": [
-     "Mo (havo) wil naar HBO-ICT.",
-     "Routekaart: HBO-ICT is hbo.",
-     "Regel 1: met havo mag je naar het hbo.",
+     "Mo (havo) wil HBO-ICT: hbo.",
+     "Regel 1: havo mag naar hbo.",
      "Dus: juiste diploma."
     ],
     "why": {
      "start": "Lina kan niet meteen naar de universiteit, want ...",
-     "model": "Met havo mag je naar het mbo en het hbo. Met een hbo-propedeuse kan de universiteit soms later."
+     "model": "Havo mag naar mbo en hbo. Na een hbo-propedeuse kan de universiteit soms."
     }
    }
   },
@@ -933,7 +934,7 @@
    "id": "z3-aanmelden",
    "title": "De deadlines",
    "where": "dinsdag 12 januari 2027, 14.40 uur",
-   "intro": "Vrijdag sluit de eerste aanmelding. Zet elke aanmelding op de goede datum.",
+   "intro": "Vrijdag sluit de eerste aanmelding. Zet elke datum goed.",
    "docs": {
     "overzicht": {
      "type": "table",
@@ -982,7 +983,7 @@
        "nee"
       ]
      ],
-     "plain": "Studielink: de site waar je je aanmeldt voor de meeste bachelors. Recht op toelating: de opleiding moet je toelaten als je aan de eisen voldoet.",
+     "plain": "Studielink: aanmeldsite voor bachelors. Recht op toelating: voldoe je, dan word je toegelaten.",
      "note": "Een numerus fixus verschilt per school.",
      "tab": "Overzicht"
     },
@@ -1011,19 +1012,19 @@
     "lines": [
      [
       "r1",
-      "Opleiding met een numerus fixus: aanmelden via Studielink, uiterlijk 15 januari."
+      "Numerus fixus: via Studielink, uiterlijk 15 januari."
      ],
      [
       "r2",
-      "Andere bachelor die in september start: via Studielink, uiterlijk 1 mei. Met selectie soms eerder."
+      "Andere bachelor, start in september: via Studielink, uiterlijk 1 mei. Met selectie soms eerder."
      ],
      [
       "r3",
-      "Mbo-opleiding: aanmelden bij de mbo-school zelf, uiterlijk 1 april."
+      "Mbo: bij de school zelf, uiterlijk 1 april."
      ],
      [
       "r4",
-      "Te laat? Dan heb je meestal geen recht meer op toelating: de opleiding mag je weigeren."
+      "Te laat? Meestal geen recht meer op toelating: de opleiding mag je weigeren."
      ]
     ]
    },
@@ -1031,13 +1032,17 @@
     {
      "id": "z3a-kalender",
      "type": "sort",
-     "ruleIds": ["r1", "r2", "r3"],
+     "ruleIds": [
+      "r1",
+      "r2",
+      "r3"
+     ],
      "layout": "lijn",
      "docs": [
       "overzicht"
      ],
-     "prompt": "Welke datum hoort bij welke aanmelding?",
-     "task": "Zet elke aanmelding bij de laatste dag met recht op toelating. Eén datum blijft leeg.",
+     "prompt": "Welke datum hoort erbij?",
+     "task": "Kies de laatste dag met recht op toelating. Eén datum blijft leeg.",
      "buckets": [
       [
        "jan",
@@ -1100,7 +1105,7 @@
      "retry": "Welke opleidingen zijn mbo? Welke regel hoort daarbij?",
      "consequence": "Mbo op 1 mei? Te laat.",
      "hint": "Twee opleidingen hier zijn mbo 4. Lees regel 3.",
-     "explain": "Numerus fixus: 15 januari. Mbo: 1 april, bij de school zelf. Andere bachelors: 1 mei, via Studielink. En 1 februari? Die hoort bij stoppen in jaar 1.",
+     "explain": "Numerus fixus: 15 januari. Mbo: 1 april, bij de school. Andere bachelors: 1 mei. 1 februari hoort bij stoppen.",
      "short": "Kalender: welke datum?",
      "sheet": "15 januari: Ravi Fysiotherapie. 1 april: Lina Software developer, Yara Sport en bewegen. 1 mei: Lina HBO-ICT, Ravi Bewegingswetenschappen.",
      "sources": [
@@ -1128,8 +1133,8 @@
      "docs": [
       "overzicht"
      ],
-     "prompt": "Welke regels in Lina's lijst kloppen niet?",
-     "task": "In Lina's lijst staan 2 fouten. Tik ze aan.",
+     "prompt": "Wat klopt niet in Lina's lijst?",
+     "task": "Tik de 2 fouten aan.",
      "head": {
       "kind": "notitie",
       "title": "Notities van Lina",
@@ -1170,7 +1175,7 @@
      "retry": "Waar gaat de aanmelding voor het mbo heen, en tot welke datum?",
      "consequence": "Zo was Lina te laat voor Software developer.",
      "hint": "Eén fout gaat over het mbo, één over te laat.",
-     "explain": "Software developer is mbo: bij de school zelf, uiterlijk 1 april. Te laat? Dan meestal geen recht meer op toelating, ook met havo.",
+     "explain": "Software developer is mbo: bij de school zelf, uiterlijk 1 april. Te laat? Meestal geen recht meer op toelating, ook met havo.",
      "short": "Lina's lijst",
      "sheet": "Fout: regel 2 (Software developer: bij de school zelf, uiterlijk 1 april) en regel 5 (te laat: meestal geen recht meer op toelating).",
      "sources": [
@@ -1228,7 +1233,7 @@
       ]
      ],
      "afterLabel": "Chat met Sami",
-     "explain": "Na 1 mei kan het soms nog. Maar je hebt geen recht meer op toelating: de opleiding mag je weigeren.",
+     "explain": "Na 1 mei kan het soms nog. Je hebt alleen geen recht meer: de opleiding mag je weigeren.",
      "short": "Sami is te laat",
      "sources": [
       "roAanmelden",
@@ -1247,7 +1252,7 @@
    "icon": "pen",
    "note": "Regel 2 en 5 van Lina's lijst waren fout. 2 + 5 = 7.",
    "clue": "Tel de nummers op van de twee foute regels in Lina's lijst. Schrijf dat cijfer op.",
-   "remember": "Zet jouw datum in je agenda. 15 januari: numerus fixus. 1 april: mbo. 1 mei: andere bachelors. 1 mei 2027 is een zaterdag, dus liever uiterlijk vrijdag 30 april.",
+   "remember": "Jouw datum: numerus fixus 15 januari, mbo 1 april, bachelor 1 mei. 1 mei 2027 is een zaterdag: doe het uiterlijk 30 april.",
    "teacherNote": "Laat leerlingen nu de aanmelddatum die voor hen geldt in hun agenda zetten.",
    "teacherDetail": "Te laat bij het mbo: de school mag \"te laat aangemeld\" alleen als reden gebruiken bij wie niet meer kwalificatieplichtig is (WEB 8.1.1c lid 3). Kwalificatieplichtig ben je van 16 tot 18 zonder startkwalificatie (havo, vwo of mbo 2) (Rijksoverheid). Daarom zegt regel 4 in de les \"meestal\". Fixus: tot en met 15 januari, hoogstens 2 fixusopleidingen per studiejaar. Voor geneeskunde, tandheelkunde, fysiotherapie, verloskunde en mondzorgkunde kies je maar 1 instelling (Rijksoverheid). Hoogstens 4 aanmeldingen tegelijk (Studiekeuze123). Andere bachelors en associate degrees met start in september: tot en met 1 mei; selectieopleidingen soms eerder. Voor instroom in februari is er geen landelijke datum. Voor private opleidingen meld je je niet via Studielink aan; ze mogen andere data gebruiken en geven geen recht op een studiekeuzecheck (Studiekeuze123). Bij de Open Universiteit kun je bij de meeste bachelors vanaf 18 jaar zonder diploma beginnen; voor de bachelor Lerarenopleiding gelden vooropleidingseisen. Kijk voor het aanmelden bij de OU zelf (ou.nl). Na 1 mei: bij een aantal opleidingen kan het nog, zonder recht op toelating; de opleiding kan je weigeren of een studiekeuzecheck verplichten (WHW 7.31d). Wie zich uiterlijk 1 mei aanmeldt voor een opleiding die niet selecteert, heeft recht op een studiekeuzecheck (Rijksoverheid; WHW 7.31b, Stb. 2013, 298); een opleiding kan die verplicht maken en je weigeren als je niet meedoet; het advies is niet bindend. Bij een numerus fixus gelden 1 mei en de studiekeuzecheck niet; ook bij andere opleidingen met selectie is er geen recht op een studiekeuzecheck. 1 mei 2027 is een zaterdag: raad leerlingen aan om zich uiterlijk vrijdag 30 april aan te melden. Geen bron zegt dat de datum naar maandag 3 mei schuift; reken er niet op. Dit is een advies, geen regel. Mbo: tot en met 1 april (WEB 8.0.1 \"Uiterlijk op 1 april\"), op de site van de school, met DigiD. Extra eisen van een mbo-opleiding staan uiterlijk 1 februari op de site van de school. Ook het mbo kent opleidingen met een vast aantal plekken. Vraag je DigiD op tijd aan: dat kan 5 werkdagen duren.",
    "discuss": [
@@ -1258,19 +1263,19 @@
     "options": [
      [
       "a",
-      "Niets: haar studiefinanciering en haar reisproduct stoppen allebei vanzelf als ze stopt"
+      "Niets: als je stopt, gaat alles vanzelf uit bij DUO"
      ],
      [
       "b",
-      "Alleen haar studiefinanciering, in Mijn DUO"
+      "Alleen de studiefinanciering, in Mijn DUO"
      ],
      [
       "c",
-      "Haar studiefinanciering in Mijn DUO en haar reisproduct bij een ophaalautomaat"
+      "Mijn DUO, en het reisproduct bij een ophaalautomaat"
      ]
     ],
     "correct": "c",
-    "fix": "Allebei doe je zelf. Te laat stopzetten en toch reizen? Dan krijg je een schuld.",
+    "fix": "Allebei zelf. Te laat en toch reizen geeft een schuld.",
     "sources": [
      "duoEerstejaars",
      "duoStoppen",
@@ -1289,16 +1294,14 @@
     "v13 (20 december 2026)": "Geen nieuw feit, ingekort. Voorbeeld: regel 2 (roDeadline, skAanmelden) op Informatica uit het overzicht (geen numerus fixus). Wat er op het spel staat: regel 4 (roDeadline: na de uiterste datum geen recht meer op toelating)."
    },
    "v13": {
-    "stakes": "Meldt Sami zich te laat, dan mag de opleiding hem weigeren.",
+    "stakes": "Te laat? Dan mag de opleiding Sami weigeren.",
     "example": [
-     "Noor wil Informatica aan de universiteit.",
-     "Overzicht: geen numerus fixus.",
-     "Regel 2: Studielink, uiterlijk 1 mei.",
-     "Dus: 1 mei."
+     "Noor wil Informatica (universiteit), geen numerus fixus.",
+     "Regel 2: uiterlijk 1 mei, via Studielink."
     ],
     "why": {
      "start": "Niet elke aanmelding gaat via Studielink tot 1 mei, want ...",
-     "model": "Mbo: bij de school zelf, uiterlijk 1 april. Numerus fixus: uiterlijk 15 januari."
+     "model": "Mbo meld je aan bij de school zelf."
     },
     "noteShort": "Zaak gesloten met één puzzel. Het cijfer is 7.",
     "call": {
@@ -1306,7 +1309,7 @@
      "zaak": 1,
      "who": "Priya",
      "sub": "examenklas mbo 4",
-     "say": "Later wil ik naar de universiteit. Kan dat ooit, met mbo 4?",
+     "say": "Met mbo 4, kan ik later nog naar de universiteit?",
      "options": [
       [
        "a",
@@ -1322,7 +1325,7 @@
       ]
      ],
      "correct": "a",
-     "fix": "Met mbo 4 mag je naar het hbo. Na een hbo-propedeuse kan de universiteit soms, vaak met extra vakken.",
+     "fix": "Met mbo 4 mag je naar het hbo. Na de propedeuse soms universiteit, vaak met extra vakken.",
      "sources": [
       "roDiplomas",
       "skPropedeuse"
@@ -3262,12 +3265,20 @@
    "intro, berg": "Geen feit uit de regels: verhaal en spel. De klasintro noemt geen datum en geen regel (de startcheck blijft schoon)."
   },
   "build": "b",
-  "shortLagSec": [60, 45, 15],
+  "shortLagSec": [
+   60,
+   45,
+   15
+  ],
   "cutAt": 0.72,
   "jokerFrom": 1,
   "revealLeftSec": 90,
   "kastGraceSec": 60,
-  "recallSkipLagSec": [150, 150, 0],
+  "recallSkipLagSec": [
+   150,
+   150,
+   0
+  ],
   "spoed": {
    "minLeftSec": 240,
    "h": "Spoedzaken",
