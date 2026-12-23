@@ -60,7 +60,7 @@
     openH: i => `Slot ${i} is open!`, halfH: 'Tijd! Kijk naar het bord.', halfLead: 'Je slot gaat half open. Het cijfer krijg je toch:', digitLine: 'Cijfer voor de kast:', starsHere: 'sterren in deze zaak:',
     timeOpen: i => `Tijd! Slot ${i} was al open. Kijk naar het bord.`, remember: 'Dit neem je mee',
     turboGo: 'Turbo: een bonusopdracht', turboLead: 'Klaar en nog tijd? Een bonusster kan je rang alleen hoger maken.', turboDone: 'Turbo klaar.', turboK: 'Turbo · bonus',
-    wait: i => `Kijk naar het bord zodra briefing ${i} begint.`, waitKast: 'Kijk naar het bord: zo meteen de archiefkast.', toNext: i => `Naar zaak ${i}`, toKast: 'Naar de archiefkast',
+    wait: i => `Kijk naar het bord zodra briefing ${i} begint.`, waitKast: 'Alle vier de cijfers? Open meteen de archiefkast.', toNext: i => `Naar zaak ${i}`, toKast: 'Naar de archiefkast',
     recallSub: 'Uit de vorige zaak. Telt niet mee voor je sterren.', recallQ: 'Klopt dit?', recallOk: 'Goed onthouden!', recallNo: 'Niet helemaal.',
     lockSr: (k, n) => `Sloten van de archiefkast: ${k} van ${n} open`, lk: { open: 'open', half: 'half open', now: 'dicht, nu bezig', '': 'dicht' }, starsSr: ' sterren',
     tBoardH: 'Klasbord voor deze les (gok, kijk, doe)',

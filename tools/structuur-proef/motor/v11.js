@@ -10,7 +10,7 @@
     lastDay: d => `Jouw laatste dag: ${d}.`, ok: 'Goed!', no: 'Niet helemaal.', calAgain: 'Maak het bestand opnieuw', calDone: 'Gemaakt. Open mijn-stap.ics: dan staat het in je agenda.',
     calHelp: 'Een bestand zonder je naam, met een melding vooraf.', qr: 'Liever op je telefoon? Toon de QR-code',
     done: 'Gedaan!', later: 'Ik doe het later', pick: 'Welke dag?', other: 'Of kies zelf een dag', today: 'vandaag',
-    late: d => `Let op: dat is na jouw laatste dag (${d}).`, past: 'Die dag is al voorbij. Kies vandaag of later.', cardH: 'Mijn stap na Route 18', cardDone: 'gedaan in de les', cardOn: d => `op ${d}`, cardLast: d => `Laatste dag om je aan te melden: ${d}`, cardFirst: d => `Eerste aanmelddatum om te weten: ${d}`,
+    late: d => `Let op: dat is na jouw laatste dag (${d}).`, past: 'Die dag is al voorbij. Kies vandaag of later.', cardH: 'Mijn stap na Route 18', cardDone: 'gedaan in de les', cardOn: d => `op ${d}`, cardLast: d => `Aanmelden: uiterlijk ${d}`, cardFirst: d => `Eerste aanmelddatum: ${d}`, home: 'Laat deze kaart thuis zien. Wie gaat er mee?',
     next: 'Nu je maatje', edit: 'Aanpassen', slip: 'Geen tijd meer? Schrijf je stap en je dag op je papieren strookje.', slip2: 'Schrijf je stap en je dag ook op je papieren strookje.', newTab: ' (opent in een nieuw tabblad)', calBtn: 'Zet in mijn agenda', result: 'Jullie uitslag bekijken', helped: n => `${n === 1 ? 'leerling' : 'leerlingen'} geholpen bij de eindbaas`
   };
   const doeSt = () => { const r = run(); return r.doe || (r.doe = { n: 0, a: [{}, {}] }); }, doeA = () => { const d = doeSt(); return d.a[d.n] || (d.a[d.n] = {}); };
@@ -52,7 +52,7 @@
   function doeCard(a, who) {
     const s = doeStep(a), f = doeInfo(a), R = DOE.routes.find(x => x[0] === a.route) || [, ''], open = f && (f.kind === 'gap' || f.kind === 'nog');
     return `<div class="plan-out v13-card cy-doecard" id="cydcard${who}" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(DOES.cardH)} · ${esc(R[1])}</p><p class="v13-card-a"><b>${esc(s.card)}</b></p>
-      <p class="v13-card-d">${a.state === 'gedaan' ? `✓ ${esc(DOES.cardDone)}` : esc(DOES.cardOn(doeIsoDay(a.when).txt))}</p>${f && f.cal ? `<p class="v13-card-x">${esc((open ? DOES.cardFirst : DOES.cardLast)(f.cal.txt))}${open ? ` (${esc(DOE.short[f.tr])})` : ''}</p>` : ''}<p class="v13-card-x cy-url">${esc(doeUrl(s))}</p><p class="v13-card-h">${esc(t('v13PlanHome'))}</p></div>`;
+      <p class="v13-card-d">${a.state === 'gedaan' ? `✓ ${esc(DOES.cardDone)}` : esc(DOES.cardOn(doeIsoDay(a.when).txt))}</p>${f && f.cal ? `<p class="v13-card-x">${esc((open ? DOES.cardFirst : DOES.cardLast)(f.cal.txt))}${open ? ` (${esc(DOE.short[f.tr])})` : ''}</p>` : ''}<p class="v13-card-x cy-url">${esc(doeUrl(s))}</p><p class="v13-card-h">${esc(DOES.home)}</p></div>`;
   }
   function doeDate(a) {
     const f = doeInfo(a), P = (X13.transfer || {}).past || {}, K = (X13.transfer || {}).key || {}; if (!f) return '';
@@ -113,7 +113,10 @@
   // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
   // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----
   function cyLose() { const x = v13Dbl() ? Math.min(BS.score, (BOSS.points || 10) * bossMult() * 2) : 0; BS.score -= x; BS.lost = x; }
-  const cyT11 = t1 => (k, ...a) => k === 'v13DblRule' ? `Eindsprint: in de laatste ${a[0]} seconden en bij de laatste ${a[1]} leerlingen tellen punten dubbel. Fout? Dan gaan die punten eraf.` : t1(k, ...a);
+  // The rules of the boss in short lines (the engine has more; a slow pair needs a minute and a half to read them)
+  const CYB = { bxRuleCap: a => `Goed: ${a} seconden erbij en punten.`, bxRules: (a, b, c) => ['', `Fout: ${b} of ${c} seconden eraf. Gokken loont niet.`, ''], bxRuleForms: 'Onderweg: een nepmail, een tijdlijn en een schuif.', bxCalc: (b, p, x, tot) => `${tot} seconden: ${b}, plus ${p} per ster.`, bxNoRec: '',
+    v13DblRule: s => `Eindsprint, de laatste ${s} seconden: goed telt dubbel. Fout? Dan gaan die punten eraf.` };
+  const cyT11 = t1 => (k, ...a) => Object.prototype.hasOwnProperty.call(CYB, k) ? (typeof CYB[k] === 'function' ? CYB[k](...a) : CYB[k]) : t1(k, ...a);
   if (CY) t = cyT11(t);
   if (CY) window.E18_CYCLI11 = Object.freeze({ doe: () => JSON.parse(JSON.stringify((S.run && S.run.doe) || null)), info: a => { const f = DOE && doeInfo(a); return f && { tr: f.tr, kind: f.kind, past: f.past, when: f.when.txt, cal: f.cal ? v13Iso(f.cal.dt) : null }; }, ics: a => DOE ? cyIcs(Object.assign({}, a)) : null, dbl: () => v13Dbl(), helped: () => { const e = document.querySelector('#cyhelp b'); return e ? Number(e.textContent) : null; } }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.1 end =====

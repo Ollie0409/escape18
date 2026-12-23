@@ -44,57 +44,57 @@ window.E18_BORD = {
   ],
   [
    "mis2",
-   795,
+   797,
    "Missie 2"
   ],
   [
    "reveal3",
-   1010,
+   1012,
    "Slot 2 open, nepmail"
   ],
   [
    "brief3",
-   1050,
+   1052,
    "Briefing 3"
   ],
   [
    "mis3",
-   1148,
+   1149,
    "Missie 3"
   ],
   [
    "reveal4",
-   1338,
+   1339,
    "Slot 3 open"
   ],
   [
    "brief4",
-   1353,
+   1354,
    "Briefing 4"
   ],
   [
    "mis4",
-   1433,
+   1439,
    "Missie 4"
   ],
   [
    "kast",
-   1613,
+   1619,
    "Slot 4 open, de archiefkast"
   ],
   [
    "eindcheck",
-   1732,
+   1738,
    "Eindcheck"
   ],
   [
    "eindbaas",
-   1852,
+   1858,
    "Eindbaas"
   ],
   [
    "eindscherm",
-   2003,
+   2009,
    "Eindscherm"
   ],
   [
@@ -242,7 +242,7 @@ window.E18_BORD = {
    "icon": "pet",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak2-stem.mp4",
    "file": "briefing-zaak2-stem.mp4",
-   "dur": 100.36,
+   "dur": 101.56,
    "pauseAt": 36.15,
    "sec": 215,
    "guess": {
@@ -330,7 +330,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z6",
-     "say": "Kijk naar Lotte: jaar 1, voor het eerst prestatiebeurs. Haar studiefinanciering stopt per 1 maart. Dat is te laat: de regel geldt niet. En Fenna? Stopt ze nu, dan kan de regel gelden. Wacht ze tot de zomer, dan niet meer.",
+     "say": "Kijk naar Lotte: van de havo, jaar 1, voor het eerst prestatiebeurs. Haar studiefinanciering stopt per 1 maart. Dat is te laat: de regel geldt niet. En Fenna? Stopt ze nu, dan kan de regel gelden. Wacht ze tot de zomer, dan niet meer.",
      "mark": ""
     },
     {
@@ -470,8 +470,8 @@ window.E18_BORD = {
    "icon": "oog",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak4-stem.mp4",
    "file": "briefing-zaak4-stem.mp4",
-   "dur": 70.0,
-   "pauseAt": 22.23,
+   "dur": 74.52,
+   "pauseAt": 27.95,
    "sec": 180,
    "guess": {
     "q": "Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest ze?",
@@ -517,7 +517,7 @@ window.E18_BORD = {
      ]
     ]
    },
-   "turbo": "Turbo: wanneer meldt Lina zich aan?",
+   "turbo": "Turbo: haalt Lina haar kijkdag?",
    "steps": [
     "Kies 4 keer",
     "Klopt het?"
@@ -525,7 +525,7 @@ window.E18_BORD = {
    "script": [
     {
      "id": "Z1",
-     "say": "Zaak 4: kijken en proeven. Zelf kijken helpt je kiezen. Hoe doe je dat?",
+     "say": "Zaak 4: wat is duurder, één dag kijken of één jaar verkeerd? Een verkeerde keuze kan een jaar kosten. Op hbo of universiteit: € 2.771 collegegeld per jaar.",
      "mark": ""
     },
     {
@@ -550,7 +550,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z7",
-     "say": "Dit neem je mee: kies één dag om te kijken, en zet hem in je agenda.",
+     "say": "Dit neem je mee: eerst één dag kijken, dan pas een jaar kiezen.",
      "mark": ""
     },
     {

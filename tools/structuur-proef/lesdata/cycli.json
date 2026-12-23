@@ -716,7 +716,8 @@
      "steps": "Uit zaak 2 van route-18.json v1.3: z2a (kaartjes, zelfde antwoorden), z2b (antwoord aan Fenna en de chat erna), met hun _bron (duoEerstejaars, skFeb, wsf510, duoStoppen, duoReisproduct). De waarom-regels bij de kaartjes zeggen welk punt niet klopt; dat staat in z2a.explain en z2a.sheet. Fix 20 december 2026 (MOET 5): de nepmail van v13.scam van zaak 2 is weer voor elk tweetal, direct na de twee opdrachten van missie 2, als het slot open is en voor de Turbo (free: geen ster, geen event, zoals in v1.3). Loopt de tijd op voor de mail, dan toont het scherm met het halve slot de mail met de drie tekens al aangewezen en wat je doet (ongeveer 30 seconden lezen).",
      "turbo": "z2d-mirthe van versie 1.3 (duoEerstejaars, skFeb), als chat. Geen nieuw feit. Het bsa en de OER zijn uit de les, zoals in 1.3.",
      "guess": "De twijfel van Fenna (fenna f1, f2). Antwoord: infoblad b2 en b4 (duoEerstejaars: 'Uw studiefinanciering is vóór 1 februari gestopt.').",
-     "sum": "infoblad b2 tot b6, remember van zaak 2, oer.plain en o3 (roBsa, skBsa)."
+     "sum": "infoblad b2 tot b6, remember van zaak 2, oer.plain en o3 (roBsa, skBsa).",
+     "mbo-diploma": "Wie met een mbo-diploma naar het hbo of de universiteit gaat, heeft tot het eind van studiejaar 1 (DUO, Stoppen in uw 1e jaar; Wsf 2000 art. 5.11a). Daarom komt Lotte in briefing 2 van de havo. De mensen op de kaartjes zijn oud-leerlingen van een havo/vwo-school. De ruimere regel staat in de docentinformatie van zaak 2."
     },
     "free": {
      "id": "m2-nepmail",
@@ -1038,9 +1039,9 @@
      {
       "id": "m4-wensen",
       "kind": "kies",
-      "title": "Wat past bij wat iemand wil weten?",
+      "title": "Eén dag vóór één jaar",
       "short": "Kies 4 keer",
-      "lead": "Lees de wens. Kies: open dag, meeloopdag of proefstuderen.",
+      "lead": "Voor een jaar van € 2.771: welke dag past?",
       "buckets": [
        [
         "open",
@@ -1175,7 +1176,7 @@
     "turbo": {
      "id": "m4-aanmelden",
      "kind": "schuif",
-     "title": "Turbo: wanneer meldt Lina zich aan?",
+     "title": "Turbo: haalt Lina haar kijkdag?",
      "short": "Turbo",
      "situ": "Lina loopt mee bij Software developer op dinsdag 16 maart. Op de site staat: aanmelden uiterlijk 1 week van tevoren.",
      "q": "Wat is de laatste dag in maart waarop Lina zich kan aanmelden?",
@@ -1229,7 +1230,8 @@
      "m4-aanmelden": "Uit de verzonnen site van het Golfbreker College in zaak 4 (mbo.f2: extra meeloopdag dinsdag 16 maart 2027; mbo.f3: aanmelden uiterlijk 1 week van tevoren). 16 maart 2027 en 9 maart 2027 zijn dinsdagen (nagerekend). Vooraf aanmelden: kieswijzer w4.",
      "guess": "Kieswijzer w2 (skActiviteiten: 'Wil je weten hoe een gewone studiedag voelt? Kies dan voor een meeloopdag.').",
      "sum": "Kieswijzer w1 tot w4 en remember van zaak 4.",
-     "balie": "z4d-balie van versie 1.3: zes uitspraken uit zaak 1 tot en met 4, door elkaar (roDiplomas, kmHavoVwo, roMboAanmelden, duoFraude, duoEerstejaars, roFixus, skActiviteiten). Geen nieuw feit."
+     "balie": "z4d-balie van versie 1.3: zes uitspraken uit zaak 1 tot en met 4, door elkaar (roDiplomas, kmHavoVwo, roMboAanmelden, duoFraude, duoEerstejaars, roFixus, skActiviteiten). Geen nieuw feit.",
+     "collegegeld": "€ 2.771: wettelijk collegegeld voor voltijdopleidingen op hbo en universiteit in collegejaar 2027-2028. Staatscourant 2026-21984; https://www.studiekeuze123.nl/studiekeuzegids/collegegeld (\"Wettelijk collegegeld voor voltijdopleidingen in collegejaar 2027-2028\"); ook uva.nl en ru.nl. Gelezen 23 december 2026. Geldt niet voor het mbo. 'Een verkeerde keuze kan een jaar kosten' is een oordeel met kan, geen cijfer. Elk jaar nakijken."
     },
     "shortStep": 0,
     "spoed": [

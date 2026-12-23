@@ -17,4 +17,7 @@
 @media (min-width:1000px){.cy-doe{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);align-items:start}.cy-doe .cy-doeopts:not(.small){grid-template-columns:1fr}}
 @media print{body.print-plan .cy-doecard{margin-bottom:12px;break-inside:avoid}}
 /* the cabinet: only what the code needs (the class board shows the same planner) */
-html.cy body[data-view="lock"] :is(.v12-next,.esc-stopbar,.v12-notes small,.v12-planner header small,section.esc-a>.esc-cluetext){display:none}
+html.cy #app:has(form[data-form="lock"]) :is(.v12-next,.esc-stopbar,.v12-notes small,.v12-planner header small,section.esc-a>.esc-cluetext,#hudboss,#hudstars small){display:none}
+/* the open cabinet: the moment and one button; the rank follows on the end screen */
+html.cy #app:has(#opennext) :is(.esc-rank,.lead){display:none}
+@media (max-width:560px){html.cy .v13-steps li:not(.on){font-size:0;gap:0;padding:6px}html.cy .v13-steps li:not(.on) span{font-size:15px}}

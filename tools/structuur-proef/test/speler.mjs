@@ -31,7 +31,8 @@ export function makeClock(page, log) {
   };
 }
 const read = (P, n) => n * 60 / P.wpm;
-async function txt(page, sel) { return page.evaluate(s => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel); }
+// What a sighted pair reads: the text on the screen without the lines that are only for a screen reader (.sr). Before 23 Dec 2026 those were counted too.
+export async function txt(page, sel) { return page.evaluate(s => { const e = document.querySelector(s); if (!e) return ''; const h = [...e.querySelectorAll('.sr')]; h.forEach(x => { x.style.display = 'none'; }); const v = e.innerText; h.forEach(x => { x.style.display = ''; }); return v; }, sel); }
 export async function state(page) { return page.evaluate(() => window.E18_CYCLI && window.E18_CYCLI.state()); }
 // The start code of mission i (0-based) as the board shows it in 15-second slot `slot` (fix 20 Dec 2026): typed into the brief screen, then Start.
 export async function startCode(page, i, slot = 0, kb = false) {
