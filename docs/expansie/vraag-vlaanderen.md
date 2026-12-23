@@ -92,3 +92,35 @@ Studentenjob en huurcontract zijn in het GO!-document niet gevonden. Mutualiteit
 **Waar niemand om vraagt:** de escaperoom-verpakking op zich en een los projectmoment. Ik vond er geen vraag naar; de enige (zwakke) lerarenbron wil juist inbedding in een gewoon vak. "Gemaakt door Nederlandse studenten" is geen argument en kan twijfel over Belgische juistheid wekken (oordeel, nb). Verkoop dus "les bij leerplandoel X", met het spel als werkvorm.
 
 **Nog nodig vóór de upload:** iemand met een gewone browser bekijkt downloads en ratings van nummers 1, 4, 6 en 12; en 2 of 3 Vlaamse leraren testlezen.
+
+## 5. Zelf geteld op KlasCement (23 december 2026, in een gewone browser, zonder account)
+
+Aantal zoekresultaten onder "Downloadbaar lesmateriaal". Weergaven en downloads zijn zonder account niet te zien, sterren wel.
+
+| Zoekterm | Resultaten | Opmerking |
+|---|---|---|
+| achteraf betalen | 0 | |
+| klarna | 0 | |
+| studentenkamer | 0 | |
+| op kot | 1 | gaat over zelfbeeld, niet over een kot |
+| consumentenkrediet | 4 | de eerste drie: groepsindeling, annuïteiten, een methode over budgetteren |
+| familiale verzekering | 4 | werkbundels, 4 tot 5 sterren |
+| escaperoom economie | 6 | waaronder "Hoe veilig betalen" en "Escaperoom rond geld" (maart 2019) |
+| loonbrief | 7 | bovenste van 2021 |
+| studentenarbeid | 13 | bovenste werkbundel van 6 april 2020 |
+| mutualiteit | 15 | |
+| huurcontract | 19 | bovenste werkbundels, een van maart 2020 |
+| escaperoom | 71 | vooral rekenen en taal |
+
+- Standaard staan "recente en goed beoordeelde bijdragen" bovenaan. Nieuw materiaal met een paar goede sterren komt dus snel hoog.
+- De bekeken bijdragen over studentenarbeid, loon en huur zijn van 2012, 2020 en 2021. De grens van 650 uur is van later, dus de cijfers daarin zijn waarschijnlijk verouderd (de inhoud zelf is niet geopend: daarvoor is een account nodig).
+- Zonder account ziet een leraar alleen de titel en de beschrijving. Die moeten het werk doen.
+
+## 6. Gevolg voor het plan (voorstel)
+
+Begin op KlasCement met de lesstarters van 7 minuten, niet met de volledige lessen. Eerst "Achteraf betalen" (0 resultaten), dan "Op kot", dan "Je studentenjob".
+
+- Een starter is een gewoon bestand (Word, pdf, html). Er is geen eigen website, hosting of adres voor nodig, dus Poort 1 hoeft er niet op te wachten.
+- Een lezer is er in een kwartier door, in plaats van in een uur.
+- Uploaden begin februari haalt de Week van het Geld (15 tot 21 maart), ook als de controle door KlasCement weken duurt.
+- Wat wel nodig blijft: een Vlaamse leerkracht die meeleest, en het besluit van Olivier dat zijn naam bij de bijdrage komt te staan.

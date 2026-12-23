@@ -6,7 +6,7 @@ Voor alle drie: graad 3de graad secundair; vak/leergebied maatschappelijke vormi
 
 **Titel:** Studentenjob: gevolgen van een arbeidsovereenkomst, stellingen voor de 3de graad (Klopt het?)
 
-**Eerste 250 tekens (235):** Lesstarter van 7 minuten: leerlingen stemmen over 6 stellingen over hun studentenjob (vakantiegeld, proeftijd, opzeg, belasting, Groeipakket) en praten telkens 30 seconden. Met beamer of alleen op papier. Nog niet in een klas gebruikt.
+**Eerste 250 tekens:** Lesstarter van 7 minuten: leerlingen stemmen over 6 stellingen over hun studentenjob (vakantiegeld, proeftijd, opzeg, belasting, Groeipakket) en praten telkens 30 seconden. Met beamer of alleen op papier.
 
 **Leerplan:** Raakt aan: KOV III-MaVo-a (A-finaliteit) LPD 13 en GO! dubbele finaliteit BV3_11.03: gevolgen van werken met een arbeidsovereenkomst.
 
@@ -22,7 +22,7 @@ Voor alle drie: graad 3de graad secundair; vak/leergebied maatschappelijke vormi
 
 **Titel:** Op kot: huurkosten en waarborg binnen een budget, stellingen voor de 3de graad (Klopt het?)
 
-**Eerste 250 tekens (229):** Lesstarter van 7 minuten: 6 stellingen over op kot gaan (waarborg, studietoelage, registratie, opzeg, verzekering). Leerlingen stemmen met hun vingers en praten kort. Met beamer of alleen op papier. Nog niet in een klas gebruikt.
+**Eerste 250 tekens:** Lesstarter van 7 minuten: 6 stellingen over op kot gaan (waarborg, studietoelage, registratie, opzeg, verzekering). Leerlingen stemmen met hun vingers en praten kort. Met beamer of alleen op papier.
 
 **Leerplan:** Raakt aan: KOV III-MaVo-a (A-finaliteit) LPD 11 en GO! dubbele finaliteit BV3_11.01: keuzes binnen een budget, met totale kostprijs.
 
@@ -38,7 +38,7 @@ Voor alle drie: graad 3de graad secundair; vak/leergebied maatschappelijke vormi
 
 **Titel:** Consumentenkrediet en online fraude: achteraf betalen, stellingen voor de 3de graad (Klopt het?)
 
-**Eerste 250 tekens (235):** Lesstarter van 7 minuten over achteraf betalen en oplichters: mag krediet onder de 18, wie geeft het uitstel, wat vraagt een echt bedrijf nooit? 6 stellingen, stemmen met vingers. Met beamer of op papier. Nog niet in een klas gebruikt.
+**Eerste 250 tekens:** Lesstarter van 7 minuten over achteraf betalen en oplichters: mag krediet onder de 18, wie geeft het uitstel, wat vraagt een echt bedrijf nooit? 6 stellingen, stemmen met vingers. Met beamer of op papier.
 
 **Leerplan:** Raakt aan: KOV III-MaVo-a LPD 11 en GO! BV3_11.01 (budget, financieringskost, consumentenkrediet) en GO! BV3_11.07 (gevolgen van meerderjarigheid).
 

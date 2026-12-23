@@ -24,4 +24,4 @@ Je krijgt drie starters van 7 minuten voor de derde graad: Je studentenjob, Op k
 
 **Goed om te weten:** nog geen klas heeft dit gebruikt. Het is gemaakt met behulp van kunstmatige intelligentie (Claude van Anthropic) en nagekeken bij de bronnen die op elk blad staan, gelezen op 23 december 2026. De leerplandoelen onderaan elk blad zijn onze eigen inschatting: klopt "raakt aan" volgens jou?
 
-Antwoord sturen naar [projectmailadres]. Verantwoordelijk: [naam stichting].
+Antwoord gewoon op het bericht waarmee je dit kreeg. Verantwoordelijk: een stichting in oprichting in Rotterdam.

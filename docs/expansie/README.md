@@ -15,7 +15,7 @@ Klaar voor 18 v1.8 (timer 24 minuten), Verzekerd voor Vlaanderen v1.5 (25), Je s
 | `tijdmodel.md` | Tijdmodel en inkortingen |
 | `twijfels-opgelost.md` | Drie twijfels nagekeken: familiale en kot, 80 uur, belastinggrenzen |
 | `vraag-vlaanderen.md` | Wat Vlaamse leraren oppakken (aanbod, leerplandoelen, kalender) |
-| `ka210-besluit.md` | Erasmus+ KA210: besluit en projectopzet |
+| `vl-starters/`, `vl-starters-uploadtekst.md`, `vl-starters-lezer.md` | Lesstarters "Klopt het?": drie keer 7 minuten, voor het bord, als pdf en in Word, met uploadtekst en leesvraag |
 | `routes-en-aanbod.md` | Routes naar Vlaanderen en NRW, bestaand aanbod |
 | `fondsen-expansie.md` | Fondsen |
 | `site-uploaden.md` | De twee sites online zetten (pakket uit `tools/expansie-site/`, branch `claude/expansie-site`) |

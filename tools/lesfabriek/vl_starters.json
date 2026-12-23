@@ -73,8 +73,8 @@
    "lead": "Waarborg, studietoelage, contract en verzekering.",
    "statements": [
     {
-     "text": "Je mag de waarborg voor een kot niet cash betalen.",
-     "klopt": true,
+     "text": "Je mag de waarborg voor een kot cash betalen, als je maar een bewijs krijgt.",
+     "klopt": false,
      "why": "Bij studentenhuur is het niet toegestaan om de waarborg cash te geven.",
      "talk": "Er is later ruzie over de waarborg. Hoe bewijs je dat je betaalde?",
      "lesson": "vl-klaar-voor-18",
@@ -82,8 +82,8 @@
      "label": "Vlaanderen.be, Studentenhuur"
     },
     {
-     "text": "De volledige studietoelage is even hoog, of je nu op kot zit of niet.",
-     "klopt": false,
+     "text": "Zit je op kot, dan is de volledige studietoelage hoger dan wanneer je thuis woont.",
+     "klopt": true,
      "why": "Op kot € 5.311,19, niet op kot € 3.187,74 (2026-27, 60 studiepunten).",
      "talk": "Welke kosten heeft iemand op kot extra?",
      "lesson": "vl-klaar-voor-18",
@@ -157,7 +157,7 @@
      "label": "SAM vzw"
     },
     {
-     "text": "Mailt iemand je vanaf een Gmail-adres over een studentenjob, dan vindt de politie dat niet verdacht.",
+     "text": "Een jobaanbod vanaf een Gmail-adres is volgens de politie meestal in orde.",
      "klopt": false,
      "why": "De politie noemt een algemeen mailadres, zoals Gmail, als mogelijk teken van oplichting.",
      "talk": "Wat kijk je nog na voor je op zo'n aanbod ingaat?",
