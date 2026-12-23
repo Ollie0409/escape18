@@ -3574,6 +3574,23 @@
   "_note": "Gok, kijk, doe (structuurproef, concept-afwijking 13). Per zaak: briefing op het bord (video, of de docent leest het script voor), dan een missie op de laptop met twee taken, een briefje met het cijfer, Turbo voor snelle tweetallen en Terugkijken (kost de ster). Vormen uit src/vormen (claude/boss-interactie 6ccc81d): veeg en lijn sturen wat een sort stuurt, schuif een getal, tik wat een spot stuurt, chat wat een single stuurt, kies wat een sort stuurt. De events hebben dezelfde vorm als die puzzeltypen, met eigen q-id's (m1-veeg enzovoort) en de eigen versie van deze pagina. Er wordt niets nieuws verstuurd: geen nieuw event, geen nieuw veld. Het bord (bord.html) is los van de laptops: geen verbinding, niets verstuurd.",
   "board": "bord.html",
   "goalsNote": "De drie doelen staan op het startscherm (zonder datum of regel, zodat de startcheck schoon blijft) en met een vinkje op het eindscherm.",
+  "plan": {
+   "_uitleg": "Het minuutplan (seconden vanaf minuut 0) van bord en laptops; de tijden van de briefings, missies, kast, eindcheck en eindbaas rekent maak_bord.py uit (duur van de briefing, missions[].sec, after). gokSec: extra wachttijd bij Vingers op. slotSec: een slot dat opengaat, handen tellen. mailSec: de nepmail na missie 2. De eindbaas op de laptops stopt baasVoor seconden voor de klasronde (after.bossEndSec volgt daaruit; maak_bord.py controleert dat).",
+   "intro": 0,
+   "login": 120,
+   "startcheck": 240,
+   "brief1": 360,
+   "klasronde": 2010,
+   "eindscherm": 2115,
+   "nabespreken": 2160,
+   "strook": 2310,
+   "laatzien": 2610,
+   "einde": 2700,
+   "gokSec": 3,
+   "slotSec": 13,
+   "mailSec": 20,
+   "baasVoor": 3
+  },
   "klasronde": {
    "_uitleg": "K3 (versie 1.2): de klasronde na de eindbaas, 33:30 tot 35:15. Bord en laptops hebben geen verbinding: iedereen tikt tegelijk op NU, daarna rekent elk scherm zelf uit welk bericht er staat (leesSec lezen en kiezen, uitSec uitslag). a: 1 = doen, 2 = niet doen. autoSec: drukt de docent niet, dan telt het bord na zoveel seconden zelf af. handSec: zolang wacht het bord op het getal van de handen. Niets wordt verstuurd of bewaard.",
    "leesSec": 10,

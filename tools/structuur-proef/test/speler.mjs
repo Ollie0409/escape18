@@ -15,7 +15,7 @@ export const PERSONAS = {
   // Since 20 Dec 2026 the personas of the grade (rubric-grade-route18-cycli.md: 220 and 105 words a minute, 4 and 8 s per decision, the same slips).
   sterk: { name: 'sterk tweetal, Chromebook', viewport: { width: 1366, height: 768 }, wpm: 220, think: 4, turbo: true, peek: [],
     fout: { 'm2-kaartjes': ['k2'] }, check: { start: 2, end: 4 }, kast: 1, boss: { wrong: 7 } },
-  zwak: { name: 'traag, zwak lezend tweetal, telefoon', viewport: { width: 360, height: 740 }, isMobile: true, wpm: 105, think: 8, turbo: false, peek: ['m1-route', 'm2-kaartjes'],
+  zwak: { name: 'traag, zwak lezend tweetal, telefoon', viewport: { width: 360, height: 740 }, isMobile: true, wpm: 105, think: 8, turbo: false, lees: 'kort', peek: ['m1-route', 'm2-kaartjes'],
     fout: { 'm1-veeg': ['i3'], 'm1-route': 1, 'm2-kaartjes': ['k2', 'k3'], 'm2-fenna': 1, 'm3-lijst': 1, 'm4-balie': ['i2'], 'm4-wensen': ['i2'], rc2: 1 },
     check: { start: 1, end: 2 }, kast: 2, boss: { wrong: 3 } }
 };
@@ -185,6 +185,14 @@ export async function playBoss(page, L, P, C, shot = async () => {}) {
     await bossItem(page, it, !!wrong); af++;
   }
   throw new Error('boss: too many steps');
+}
+
+// The class round (version 1.2): on NU with the class, then five messages of 15 s. A pair answers when it has read the message and thought half a decision (the class
+// reads along on the board); after 10 s it is too late. Returns how many it answered in time.
+export async function playRonde(page, L, P, C, nu, shot = async () => {}) {
+  const K = L.cycli.klasronde, V = K.leesSec + K.uitSec; await C.until(nu - 1, 'vinger boven de knop'); const out = { klaar: await page.locator('#nu').count() === 1, op: 0 }; if (!out.klaar) return out; await shot('klasronde-nu'); await C.until(nu + 0.3, 'NU'); await tap(page, '#nu'); const t0 = C.now() - K.reactieMs / 1000;
+  for (let i = 0; i < K.vragen.length; i++) { const q = K.vragen[i], need = read(P, words(q.tekst)) + P.think / 2; await C.until(t0 + i * V + 0.2, 'bericht'); if (!i) await shot('klasronde-bericht'); if (need < K.leesSec - 0.5) { await C.adv(need, `bericht ${i + 1}`); await tap(page, `[data-a="${i === 3 && P.wpm < 200 ? 3 - q.a : q.a}"]`); out.op++; } await C.until(t0 + i * V + K.leesSec + 1, 'uitslag'); if (!i) await shot('klasronde-uitslag'); }
+  await C.until(t0 + K.vragen.length * V + 1, 'saldo'); await shot('klasronde-saldo'); return out;
 }
 
 // Start or end check: `right` of the four questions right (the control question always right), the rest the first wrong option.

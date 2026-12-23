@@ -69,7 +69,7 @@ if (RUN('B')) { const { ctx, page, errs, C } = await open('B'); const out = {};
   const S1 = M.steps[1];
   for (const [id] of S1.rows) { await page.focus(`#cylc-${id}`); await page.keyboard.press('Enter'); await page.focus(`#cyls-${S1.correct[id]}`); await page.keyboard.press('Enter'); }
   await page.focus('[data-cy="line-ok"]'); await page.keyboard.press('Enter'); out.afterLine = (await state(page)).cy.ph; ok(out.afterLine === 'open', 'B: tijdlijn met Enter');
-  out.focusVisible = await page.evaluate(() => { const b = document.getElementById('cyturbo'); b.focus(); const s = getComputedStyle(b); return s.outlineStyle !== 'none' || s.boxShadow !== 'none'; });
+  out.focusVisible = await page.evaluate(() => { const b = document.getElementById('cyextra'); b.focus(); const s = getComputedStyle(b); return s.outlineStyle !== 'none' || s.boxShadow !== 'none'; });
   await page.keyboard.press('Enter'); for (const [id] of L.cycli.missions[0].turbo.lines) { if (L.cycli.missions[0].turbo.correct.includes(id)) { await page.focus(`[data-cy="tik"][data-v="${id}"]`); await page.keyboard.press('Space'); } }
   await page.focus('[data-cy="tik-ok"]'); await page.keyboard.press('Enter'); out.turbo = (await state(page)).cy.turbo; ok(out.turbo === 'done', 'B: turbo met spatie en Enter');
   res.B = Object.assign(out, { errors: errs }); await ctx.close(); }
@@ -174,17 +174,17 @@ if (RUN('L')) { const { ctx, page, errs, C } = await open('L', {}, '?klas=KQ7MP&
   const P = Object.assign({}, P0, { turbo: false, fout: {} }); await playMission(o2.page, 0, P, o2.C); await tap(o2.page, '#cynext');
   await startCode(o2.page, 1); await tap(o2.page, '.vf-b[data-v="' + (L.cycli.missions[1].recall.ok ? 'ja' : 'nee') + '"]'); await tap(o2.page, '#cyrcnext');
   for (const c of L.cycli.missions[1].steps[0].cards) await tap(o2.page, `[data-act="cy-veeg"][data-v="${c.good}"]`); await tap(o2.page, '#cygo'); await tap(o2.page, `[data-cy="chat"][data-v="${L.cycli.missions[1].steps[1].correct}"]`); await tap(o2.page, '#cyafter');
-  out.open = { lock: (await state(o2.page)).lock[1], free: await o2.page.locator('#cyfree').count(), turbo: await o2.page.locator('#cyturbo').count(), next: await o2.page.locator('#cynext').count() };
-  ok(out.open.lock === 'open' && out.open.free === 1 && out.open.turbo === 0 && out.open.next === 0, 'L: slot open, eerst de nepmail (geen Turbo, geen verder)');
-  await tap(o2.page, '#cyfree'); for (const id of F.correct) await tap(o2.page, `[data-cy="tik"][data-v="${id}"]`); await tap(o2.page, '[data-cy="tik-ok"]'); await tap(o2.page, '#cyafter');
-  out.after = { ph: (await state(o2.page)).cy.ph, turbo: await o2.page.locator('#cyturbo').count() }; ok(out.after.ph === 'open' && out.after.turbo === 1, 'L: na de mail de Turbo');
+  out.open = { lock: (await state(o2.page)).lock[1], voor: await o2.page.locator('#cyextra').count(), next: await o2.page.locator('#cynext').count() };
+  ok(out.open.lock === 'open' && out.open.voor === 1 && out.open.next === 1, 'L: slot open, een kaart Jullie liggen voor (versie 1.2: de nepmail is de eerste extra zaak)');
+  await tap(o2.page, '#cyextra'); ok((await state(o2.page)).cy.ph === 'free', 'L: eerst de nepmail'); for (const id of F.correct) await tap(o2.page, `[data-cy="tik"][data-v="${id}"]`); await tap(o2.page, '[data-cy="tik-ok"]'); await tap(o2.page, '#cyafter');
+  out.after = { ph: (await state(o2.page)).cy.ph }; await tap(o2.page, '#cyextra'); ok(out.after.ph === 'open' && (await state(o2.page)).cy.ph === 'turbo', 'L: na de mail de Turbo');
   await o2.C.adv(16, 'versturen'); out.mailEvents = events.filter(e => (e.test === 'L' || e.test === 'L2') && e.type === 'answer' && e.data.q === F.id).length; ok(out.mailEvents === 0, 'L: geen event voor de nepmail');
   res.L = Object.assign(out, { errors: errs.concat(o2.errs) }); await o2.ctx.close(); await ctx.close(); }
 console.log('L klaar', JSON.stringify(res.L || {}));
 // S (MUST 4): on a 360 px phone the + and - of the slider take a tap wherever the page is scrolled (no bar over them)
 if (RUN('S')) { const { ctx, page, errs, C } = await open('S', { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, '?klas=KQ7MP&missie=600'); await toBrief(page, C, P0); const out = { hits: [] };
   const P = Object.assign({}, P0, { turbo: false, fout: {} }); for (let i = 0; i < 3; i++) { await playMission(page, i, P, C); await tap(page, '#cynext'); }
-  await playMission(page, 3, P, C); await tap(page, '#cyturbo'); // the slider is the Turbo of mission 4 since version 1.1
+  await playMission(page, 3, P, C); await tap(page, '#cyextra'); // the slider is the Turbo of mission 4 since version 1.1
   for (const id of ['cysinc', 'cysdec']) for (const at of ['bottom', 'middle']) {
     await page.evaluate(([id, at]) => { const b = document.getElementById(id).getBoundingClientRect(); window.scrollBy(0, at === 'bottom' ? b.bottom - innerHeight + 6 : b.top - innerHeight / 2); }, [id, at]); await page.waitForTimeout(50);
     const hit = await page.evaluate(id => { const e = document.getElementById(id), b = e.getBoundingClientRect(); return [[b.left + b.width / 2, b.top + b.height / 2], [b.left + 8, b.top + 8], [b.right - 8, b.bottom - 8]].every(([x, y]) => { const h = document.elementFromPoint(x, y); return h && (h === e || e.contains(h)); }); }, id);
