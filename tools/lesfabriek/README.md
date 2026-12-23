@@ -33,8 +33,8 @@ spec `tests/e2e/specs/lesfabriek.spec.mjs` runs it too.
 | `de_lehrkraefteblatt.py` | `de-auf-eigenen-beinen/lehrkraefteblatt.pdf` (19 Dec 2026): the German teacher sheet, same layout as the Docentblad (`docentpdf.py` CSS and page logic) with German fixed texts and a footer with placeholders. |
 | `de_tpl.py` | Writes `src/engine/de-auf-eigenen-beinen.html.tpl` (hidden German demo, 11 Dec 2026): a copy of `nu-kopen-later-betalen.html.tpl` with a German interface table, German read aid and dates, and no results logging. Existing templates are not edited. |
 | `linkcheck.py` | Static link check of the site (runtime links are covered by the e2e link specs). |
-| `checkoverlap.py` | No lesson on the test (Route 18 v1.2, pilotafwijking 4): per check question, no pupil text in the lesson takes over 5 or more words of the question or its options, plus a fixed list of phrases from the review. Step 5 of `make.py check`. |
-| `lespagina_route18.py` | The blocks "Wat leerlingen doen, zaak voor zaak" and "Wat u nodig hebt" of `les/route-18.html` from the lesson data of Route 18 v1.2 (review 18 Dec 2026); `--check` compares. `route18-v12.spec.mjs` runs the check. |
+| `checkoverlap.py` | No lesson on the test (Route 18 v1.2, pilotafwijking 4; Verzekerd v1.2, concept-afwijking 8): per check question, no pupil text in the lesson takes over 5 or more words of the question or its options, plus a fixed list of phrases per lesson (`BLOCKS`, by `slug`). Comments under keys that start with `_` do not count. Step 5 of `make.py check`, for route-18 and verzekerd. |
+| `lespagina.py` | The blocks "Wat leerlingen doen, zaak voor zaak" and "Wat u nodig hebt" of `les/<slug>.html` from the lesson data of a lesson with zaken (`lespagina.py route-18 verzekerd [--check]`). `lespagina_route18.py` is the old name for route-18 and calls it. |
 | `tijdbot.py` | Time model for Route 18: calibrated on the real v1.0 times (`--data` the events csv, kept outside the repository), then a simulation of v1.2 per case, with the bonus offer and the rank. A model, not a measurement. |
 | `../csp.py` | CSP check; `--write` sets the hashes of a page (or adds a default policy to a page without one). |
 
@@ -53,6 +53,12 @@ installed, otherwise Helvetica.
 - Route 18 v1.2 (pilotafwijking 4) is built on `route-18.html.tpl` (code only with the lesson field `prologue`). The v1.1 reserve address
   `route-18-v11/` is a frozen copy: `src/engine/route-18-v11.html.tpl` and `src/lesdata/route-18-v11.json`, with its version pinned in
   `src/pages.json` (`route-18-v1.1-20261218-3151163`). Do not edit them; a change would change the version in its events.
+- Verzekerd v1.2 (concept-afwijking 8, 19 Dec 2026) uses `route-18.html.tpl` as it is: the zaken engine of Route 18 v1.2 is data-driven, so a second
+  lesson needs only its own lesson data (prologue, rooms with puzzles, kast, boss, recall, examples). No copy of the template. A change to
+  `route-18.html.tpl` now changes the version of both Route 18 and Verzekerd: run `pdf` for both. Verzekerd v1.1 stays on the reserve address
+  `verzekerd-v11/`: `src/lesdata/verzekerd-v11.json` on `belasting-terug.html.tpl`, with `"reserve": "1.1"` in `src/pages.json` (build_all.py adds a
+  robots noindex line and the version in the title; the version is computed from the engine file as it is, so it equals v1.1 on main). Do not edit
+  that lesson data. A fix to `belasting-terug.html.tpl` changes its version, like that of the four other lessons on that engine.
 - Unlisted lessons use the `nu-kopen-later-betalen.html.tpl` template (it carries `noindex`); listing a lesson needs lessons.json,
   catalogue, les page, sitemap, menus and counts, and the slug in the platform's SLUGS (see claude/platform-release-runbook.md).
 - Not here: the platform's precache manifest (`platform/precache-manifest.json`) is built by the platform chat's own tool.

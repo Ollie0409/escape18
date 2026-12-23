@@ -180,10 +180,17 @@
   "engine_sha1": "4171cf3cb71bc499ed62225ee3b21b88d6200f06"
  },
  "verzekerd": {
+  "engine": "route-18.html.tpl",
+  "build": "verzekerd-v1.2-20261219-534c600",
+  "data_sha1": "e2983401177d0bf14433dd6d814b06dab637b52e",
+  "engine_sha1": "64cfb95e82bfbd885d404459ba8126c5b8db871a"
+ },
+ "verzekerd-v11": {
   "engine": "belasting-terug.html.tpl",
   "build": "verzekerd-v1.1-20261218-1ac41ac",
   "data_sha1": "3ddab7a7bf43ab1eebfefa0eed48add118c73603",
-  "engine_sha1": "700e45b83c325c8ef90c68181f81a649bbf1644f"
+  "engine_sha1": "700e45b83c325c8ef90c68181f81a649bbf1644f",
+  "reserve": "1.1"
  },
  "werk-rechten": {
   "engine": "huurder-rechten.html.tpl",
