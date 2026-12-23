@@ -20,9 +20,6 @@ import storyboard as SB
 spec = importlib.util.spec_from_file_location('bouw', os.path.join(HERE, 'video', 'bouw.py')); bouw = importlib.util.module_from_spec(spec); spec.loader.exec_module(bouw)
 # Videos: only the final, voiced files are looked for by themselves (briefing-zaakN-stem.mp4, once hosted); a draft without a voice (CONCEPT in the
 # picture) never has that name, so it shows only when a teacher loads it by hand on Klaarzetten (fix 20 Dec 2026, MUST 7).
-GOK_SEC = 6         # the class holds up fingers: the board waits for the teacher; the briefing itself already counts 5.5 s for the guess
-REVEAL_SEC = 15     # the lock that just opened: count hands for the Papierberg, before the next briefing
-MAIL_SEC = 25       # after mission 2: the fake mail for the whole class, on the board
 
 
 def blokken(z):
@@ -39,31 +36,33 @@ def schoon(x):
 
 def main(a):
     L = json.load(open(os.path.join(REPO, 'tools/lesfabriek/src/lesdata/route-18-cycli.json'), encoding='utf-8'))
-    C = L['cycli']; brief = []; t = 6 * 60; plan = [['intro', 0, 'Intro op het bord'], ['login', 120, 'Inloggen'], ['startcheck', 240, 'Startcheck']]
+    C = L['cycli']; MP = C['plan']; brief = []; t = MP['brief1']; plan = [['intro', MP['intro'], 'Kai is net 18'], ['login', MP['login'], 'Inloggen'], ['startcheck', MP['startcheck'], 'Startcheck']]
     for i, M in enumerate(C['missions']):
         z = i + 1; V = SB.VIDEOS[f'zaak{z}']; dur, B = blokken(z)
         g = next(k for k, b in enumerate(V['blocks']) if b.get('pause', 0) >= 5)          # the guess block (countdown pause)
         gb = B[g]; R = L['rooms'][i]
         script = [{'id': b['id'], 'say': ' '.join(s['say'] for s in b['segs']), 'mark': 'gok' if k == g else 'antwoord' if k == g + 1 else 'missie' if k == len(V['blocks']) - 1 else ''} for k, b in enumerate(V['blocks'])]
         if i:
-            plan.append([f'reveal{z}', t, f'Slot {z - 1} open' + (', nepmail' if z == 3 else '')]); t += REVEAL_SEC + (MAIL_SEC if z == 3 else 0)
-        plan.append([f'brief{z}', t, f'Briefing {z}']); t += dur + GOK_SEC
+            plan.append([f'reveal{z}', t, f'Slot {z - 1} open' + (', nepmail' if z == 3 else '')]); t += MP['slotSec'] + (MP['mailSec'] if z == 3 else 0)
+        plan.append([f'brief{z}', t, f'Briefing {z}']); t += dur + MP['gokSec']
         plan.append([f'mis{z}', round(t), f'Missie {z}']); t += M['sec']
         brief.append({'n': z, 'room': R['id'], 'title': R['title'], 'icon': R['icon'], 'video': f"../assets/video/lessen/route-18-cycli/{V['name']}-stem.mp4", 'file': f"{V['name']}-stem.mp4",
                       'dur': round(dur, 2), 'pauseAt': round(gb['t1'] - 0.35, 2), 'sec': M['sec'], 'guess': M['guess'], 'watch': M.get('watch', ''), 'sum': M['sum'],
                       'turbo': M['turbo']['title'], 'steps': [s['short'] for s in M['steps']] + ([M['free']['short']] if M.get('free') else []), 'script': script})
     mm4 = round(t); ec = mm4 + C['after']['kastSec']; be = mm4 + C['after']['bossEndSec']
-    plan += [['kast', mm4, 'Slot 4 open, de archiefkast'], ['eindcheck', ec, 'Eindcheck'], ['eindbaas', ec + 120, 'Eindbaas'], ['eindscherm', be, 'Eindscherm'],
-             ['berg', 35 * 60, 'Klas tegen de Papierberg'], ['nabespreken', 36 * 60, 'Nabespreken'], ['strook', 41 * 60, C['doe']['step']], ['einde', 45 * 60, 'Einde']]
+    plan += [['kast', mm4, 'Slot 4 open, de archiefkast'], ['eindcheck', ec, 'Eindcheck'], ['eindbaas', ec + 120, 'Eindbaas'], ['klasronde', MP['klasronde'], 'Klasronde'],
+             ['eindscherm', MP['eindscherm'], 'Eindscherm'], ['nabespreken', MP['nabespreken'], 'Nabespreken'], ['strook', MP['strook'], C['doe']['step']], ['einde', MP['einde'], 'Einde']]
     late = [x for (_, a, x), (_, b, _y) in zip(plan, plan[1:]) if a >= b]
-    if late or be + C['after']['stepSec'] > 34 * 60 + 45:  # stap 1 van het eindscherm klaar, met ruimte tot de Papierberg
-        print('FOUT: het minuutplan sluit niet:', late, be); return 1
+    if late or MP['eindscherm'] + C['after']['stepSec'] > MP['nabespreken']:
+        print('FOUT: het minuutplan sluit niet:', late); return 1
+    if abs(be - (MP['klasronde'] - MP['baasVoor'])) > 1:  # the laptops leave the boss just before the class round; they read after.bossEndSec
+        print(f"FOUT: after.bossEndSec moet {MP['klasronde'] - MP['baasVoor'] - mm4} zijn (missie 4 eindigt op {mm4 // 60}:{mm4 % 60:02d}), het is {C['after']['bossEndSec']}"); return 1
     kast = L['kast']
     D = {'_note': 'Gemaakt door tools/structuur-proef/maak_bord.py uit de lesdata en de draaiboeken. Niet met de hand wijzigen. Het bord verstuurt niets en praat niet met de laptops.',
-         'version': L['lessonVersion'], 'title': L['title'], 'url': 'ollie0409.github.io/escape18/route-18-cycli/', 'gokSec': GOK_SEC, 'revealSec': REVEAL_SEC,
+         'version': L['lessonVersion'], 'title': L['title'], 'url': 'ollie0409.github.io/escape18/route-18-cycli/', 'gokSec': MP['gokSec'], 'revealSec': MP['slotSec'],
          'plan': [[k, round(s), x] for k, s, x in plan], 'brief': brief, 'goals': [g['text'] for g in L['v13']['goals']],
          'story': L['prologue']['story'], 'planner': kast['planner'], 'kastNote': kast['note'], 'kastIntro': kast['intro'], 'boss': {'title': L['boss']['title'], 'story': L['boss']['story']},
-         'debrief': C['debrief'], 'debriefClose': C['debriefClose'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'laat': {k: v for k, v in C['laat'].items() if not k.startswith('_')}, 'berg': dict({k: v for k, v in C['berg'].items() if k != '_note'}, name=L['v13']['berg']['name']), 'pauze': C['pauze'], 'mail': {k: v for k, v in C['missions'][1]['free'].items() if k in ('head', 'stamp', 'lines', 'correct', 'why', 'after')}, 'sprintSec': L['boss']['doubleSec'], 'slip': L['slip']['title'], 'kai': schoon(C['kai']), 'rooms': [R['title'] for R in L['rooms']]}
+         'debrief': C['debrief'], 'debriefClose': C['debriefClose'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'laat': {k: v for k, v in C['laat'].items() if not k.startswith('_')}, 'berg': dict({k: v for k, v in C['berg'].items() if k != '_note'}, name=L['v13']['berg']['name']), 'pauze': C['pauze'], 'mail': {k: v for k, v in C['missions'][1]['free'].items() if k in ('head', 'stamp', 'lines', 'correct', 'why', 'after')}, 'sprintSec': L['boss']['doubleSec'], 'slip': L['slip']['title'], 'kai': schoon(C['kai']), 'klasronde': schoon(C['klasronde']), 'bordbaas': schoon(C['bordbaas']), 'rooms': [R['title'] for R in L['rooms']]}
     js = '// Klasbord "Gok, kijk, doe" (Route 18 cyclusversie, concept): gegevens. ' + D['_note'] + '\nwindow.E18_BORD = ' + json.dumps(D, ensure_ascii=False, indent=1).replace('<', '\\u003c') + ';\n'
     page = voorlees(D)
     bad = [x for x in (js, page) if re.search('[\u2013\u2014]', x)]

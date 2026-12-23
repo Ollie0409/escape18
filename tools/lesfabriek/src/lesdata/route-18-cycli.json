@@ -3571,6 +3571,22 @@
   "_note": "Gok, kijk, doe (structuurproef, concept-afwijking 13). Per zaak: briefing op het bord (video, of de docent leest het script voor), dan een missie op de laptop met twee taken, een briefje met het cijfer, Turbo voor snelle tweetallen en Terugkijken (kost de ster). Vormen uit src/vormen (claude/boss-interactie 6ccc81d): veeg en lijn sturen wat een sort stuurt, schuif een getal, tik wat een spot stuurt, chat wat een single stuurt, kies wat een sort stuurt. De events hebben dezelfde vorm als die puzzeltypen, met eigen q-id's (m1-veeg enzovoort) en de eigen versie van deze pagina. Er wordt niets nieuws verstuurd: geen nieuw event, geen nieuw veld. Het bord (bord.html) is los van de laptops: geen verbinding, niets verstuurd.",
   "board": "bord.html",
   "goalsNote": "De drie doelen staan op het startscherm (zonder datum of regel, zodat de startcheck schoon blijft) en met een vinkje op het eindscherm.",
+  "plan": {
+   "_uitleg": "Het minuutplan (seconden vanaf minuut 0) van bord en laptops; de tijden van de briefings, missies, kast, eindcheck en eindbaas rekent maak_bord.py uit (duur van de briefing, missions[].sec, after). gokSec: extra wachttijd bij Vingers op. slotSec: een slot dat opengaat, handen tellen. mailSec: de nepmail na missie 2. De eindbaas op de laptops stopt baasVoor seconden voor de klasronde (after.bossEndSec volgt daaruit; maak_bord.py controleert dat).",
+   "intro": 0,
+   "login": 120,
+   "startcheck": 240,
+   "brief1": 360,
+   "klasronde": 2010,
+   "eindscherm": 2115,
+   "nabespreken": 2160,
+   "strook": 2460,
+   "einde": 2700,
+   "gokSec": 6,
+   "slotSec": 15,
+   "mailSec": 25,
+   "baasVoor": 3
+  },
   "kai": {
    "_uitleg": "K1 (versie 1.2): de opening op het bord, 0:00 tot 1:54, vóór de startcheck. Geen datum, geen regel uit de les, geen woord uit een checkvraag. goed: 1 = doen, 2 = niet doen. weg: wat Kai verliest als de klas verkeerd koos. betaal: wat Kai betaalt als de klas goed koos. lees, stem en uit: seconden lezen, vingers op en uitslag. stem.file en stem.at: een stembestand en de starttijd van elk beeld in dat bestand (9 getallen); leeg is zonder stem. De docent typt 1 of 2 (mag ook niet). Er wordt niets bewaard of verstuurd.",
    "saldo": 500,
@@ -3691,6 +3707,106 @@
     "3": "digid.nl/veiligheid (gelezen 23 december 2026): \"geef uw inloggegevens niet aan anderen\". digid.nl: \"Iemand uw zaken laten regelen voor bijv. de Belastingdienst? Gebruik machtigen.\"",
     "4": "Rijksoverheid, Hoe hoog mogen incassokosten zijn? (gelezen 23 december 2026): \"Er geldt een minimumbedrag van € 40 voor incassokosten. De schuldeiser mag dit bedrag altijd vragen.\" De 14 dagen: besluit K7, 23 december 2026 (tweede lezer)."
    }
+  },
+  "klasronde": {
+   "_uitleg": "K3 (versie 1.2): de klasronde na de eindbaas, 33:30 tot 35:15. Bord en laptops hebben geen verbinding: iedereen tikt tegelijk op NU, daarna rekent elk scherm zelf uit welk bericht er staat (leesSec lezen en kiezen, uitSec uitslag). a: 1 = doen, 2 = niet doen. autoSec: drukt de docent niet, dan telt het bord na zoveel seconden zelf af. handSec: zolang wacht het bord op het getal van de handen. Niets wordt verstuurd of bewaard.",
+   "leesSec": 10,
+   "uitSec": 5,
+   "reactieMs": 250,
+   "saldo": 500,
+   "foutKost": 100,
+   "autoSec": 30,
+   "handSec": 20,
+   "start": {
+    "kop": "Kai heeft post. Vijf berichten.",
+    "zin": "Vinger boven de knop. Op NU tikt iedereen tegelijk.",
+    "knop": "NU",
+    "laat": "Te laat? Tik het nummer aan zodra het op het bord komt."
+   },
+   "klap": "Goed? Eén klap op tafel!",
+   "vragen": [
+    {
+     "van": "DUO, per mail",
+     "app": "brief",
+     "tekst": "Je beurs stopt vandaag. Log snel in via deze link.",
+     "a": 2,
+     "zin": "DUO zet nooit een link om in te loggen in een mail."
+    },
+    {
+     "van": "Klasgenoot",
+     "app": "chat",
+     "tekst": "Stop je met je studie? Zet je ov dan ook zelf stop, bij een ophaalautomaat.",
+     "a": 1,
+     "zin": "Reis je toch door? Dan betaal je bijna 100 euro per halve maand (2026)."
+    },
+    {
+     "van": "Mentor, 20 maart",
+     "app": "chat",
+     "tekst": "Wil je naar het mbo? Meld je nu aan bij de school zelf.",
+     "a": 1,
+     "zin": "Mbo: uiterlijk 1 april, bij de mbo-school zelf."
+    },
+    {
+     "van": "Huisgenoot, 25 januari",
+     "app": "chat",
+     "tekst": "Van de havo, stoppen in jaar 1? Slaap er nog een maandje over.",
+     "a": 2,
+     "zin": "Van de havo: stop vóór 1 februari, dan kan de beurs een gift worden."
+    },
+    {
+     "van": "Onbekend nummer",
+     "app": "sms",
+     "tekst": "Mag er € 200 via jouw rekening? Jij houdt € 20.",
+     "a": 2,
+     "zin": "Zelfde truc als aan het begin. Strafbaar, en ze kunnen het geld terugeisen."
+    }
+   ],
+   "slot": {
+    "kop": "Hand op: wie had er vier of vijf goed?",
+    "zin": "Elke hand is een klap. Daarna slaan we samen, op drie."
+   },
+   "laptopSlot": "Kai houdt € {saldo} over. {goed} van de 5 goed.",
+   "_bron": {
+    "1": "DUO, Fraude melden (gelezen 23 december 2026): \"Ook zet DUO geen link naar de inlogpagina in de e-mails.\"",
+    "2": "DUO, ov-schuld (gelezen 23 december 2026): \"is de ov-schuld € 96,09 per halve maand in 2026\", daarna € 192,21. nakijken: januari 2027 (bedrag van 2027).",
+    "3": "Rijksoverheid, aanmelden mbo (roMboAanmelden in de lesdata).",
+    "4": "DUO, Stoppen in uw 1e jaar (gelezen 23 december 2026): \"Uw studiefinanciering is vóór 1 februari gestopt.\" Alleen voor wie van havo of vwo komt; wie van het mbo komt, heeft langer (besluit K7).",
+    "5": "Zie kai, bericht 2."
+   }
+  },
+  "bordbaas": {
+   "_uitleg": "Het bord tijdens de eindbaas (versie 1.2). De klok, de Papierberg die met de klok mee krimpt (berg.tijd), de kast die volloopt en één korte regel. tekst: [seconden over, regel]; de regel staat er tot de volgende. Geen geluid, geen verbinding: de laptops spelen.",
+   "kop": "Eindbaas: elk goed antwoord helpt een leerling",
+   "tekst": [
+    [
+     400,
+     "Lees eerst. Tik dan pas."
+    ],
+    [
+     185,
+     "Rechts leest voor. Links tikt."
+    ],
+    [
+     150,
+     "Twijfel? Vraag elkaar: waarom?"
+    ],
+    [
+     120,
+     "Nog twee minuten. De kast loopt vol."
+    ],
+    [
+     90,
+     "Fout? Kijk waarom. En door."
+    ],
+    [
+     60,
+     "Nog één minuut. Houd vol!"
+    ],
+    [
+     30,
+     "Eindsprint! Goede antwoorden tellen dubbel."
+    ]
+   ]
   },
   "missions": [
    {
@@ -4851,11 +4967,11 @@
    "_uitleg": "Het bord na missie 4 (bord-data.js): 2 minuten de archiefkast, dan de eindcheck. Een tweetal dat de kast open heeft, gaat meteen door. De laptop rekent vanaf het eind van missie 4 zoals de startcode dat geeft: na 119 s gaat een tweetal naar de eindcheck (Tijd!, het lock-event van We stoppen); staat het al bij de kast, dan krijgt het 30 s extra om de code te typen. De eindbaas stopt bossEndSec na het eind van missie 4, ook bij de eerste keer; daarna heeft elk tweetal stepSec voor stap 1 van het eindscherm. Zonder startcode van missie 4 knipt de laptop niet: het tweetal wacht op het bord. Pas als het plan van de overgebleven zaken (caseSec per zaak) plus lateSec voorbij is, gaat het vanzelf naar de eindcheck.",
    "kastSec": 119,
    "kastHalfSec": 119,
-   "bossEndSec": 440,
+   "bossEndSec": 464,
    "kastGraceSec": 30,
    "caseSec": 310,
    "lateSec": 600,
-   "stepSec": 75
+   "stepSec": 45
   },
   "doe": {
    "_note": "Doe het nu (versie 1.1): stap 3 van het eindscherm. Elke leerling kiest de eigen route, haalt de eigen datum uit het geheugen, zet die dag in de eigen agenda (.ics, in de browser gemaakt, zonder naam) en doet één echte stap, of kiest er een dag voor. Er wordt niets verstuurd. Datum en examenjaar: de regels van v13.transfer (v13Reg in de motor). src: een adres uit `sources` van deze les. Stappen met go: de leerling typt de gevonden dag (en als hij wil de tijd en de plek); die komt op de kaart en in het agendabestand. done en go staan op de kaart als de stap in de les is gedaan; card als er een dag voor is gekozen.",
@@ -5000,13 +5116,13 @@
    "backSec": 60
   },
   "berg": {
-   "_note": "Klas tegen de Papierberg (v13.berg van versie 1.3), op het klasbord. Niemand roept een getal: de klas steekt handen op en de docent typt het aantal. Na elke missie: hoeveel tweetallen kregen het slot zelf open? Elk slot is slot klappen. In de minuut na de eindbaas: hoeveel tweetallen hielpen bossMin leerlingen of meer (slot klappen per hand), en dan de laatste klap van iedereen samen (last klappen per tweetal). perPair papieren per tweetal: een klas waar ruim de helft van de tweetallen de sloten zelf opent, krijgt de berg weg. Geen verbinding, geen rangorde, niets verstuurd. Voor de laatste klap is de berg nooit leeg: hebben alle tweetallen alle sloten open, dan krimpt hij langzamer en blijft er altijd iets over voor de laatste klap (bord.js, rest).",
-   "perPair": 8,
+   "_note": "Klas tegen de Papierberg, op het klasbord. Niemand roept een getal: de klas steekt handen op en de docent typt het aantal. perPair: papieren per tweetal. slot: klappen per tweetal dat een slot zelf opende (na elke missie). tijd: klappen per tweetal die de berg tijdens de eindbaas met de klok mee kwijtraakt, voor elke klas gelijk. hand: klappen per hand na de klasronde (wie had er vier of vijf goed, hoogstens twee handen per tweetal). last: de laatste klap van iedereen samen, per tweetal. Een klas waar ruim de helft van de tweetallen de sloten zelf opent, krijgt de berg weg. Geen verbinding, geen rangorde, niets verstuurd. Voor de laatste klap is de berg nooit leeg: hebben alle tweetallen alle sloten open, dan krimpt hij langzamer en blijft er altijd iets over (bord.js, rest).",
+   "perPair": 10,
    "slot": 2,
    "last": 3,
-   "bossMin": 5,
    "pairs": 12,
-   "maxSec": 60
+   "tijd": 2,
+   "hand": 1
   },
   "pauze": "Pauze. De klok op de laptops loopt door. Ga verder met P.",
   "laat": {

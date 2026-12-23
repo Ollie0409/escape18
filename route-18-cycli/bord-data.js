@@ -10,7 +10,7 @@ window.E18_BORD = {
   [
    "intro",
    0,
-   "Intro op het bord"
+   "Kai is net 18"
   ],
   [
    "login",
@@ -93,14 +93,14 @@ window.E18_BORD = {
    "Eindbaas"
   ],
   [
-   "eindscherm",
-   1983,
-   "Eindscherm"
+   "klasronde",
+   2010,
+   "Klasronde"
   ],
   [
-   "berg",
-   2100,
-   "Klas tegen de Papierberg"
+   "eindscherm",
+   2115,
+   "Eindscherm"
   ],
   [
    "nabespreken",
@@ -620,11 +620,11 @@ window.E18_BORD = {
  "after": {
   "kastSec": 119,
   "kastHalfSec": 119,
-  "bossEndSec": 440,
+  "bossEndSec": 464,
   "kastGraceSec": 30,
   "caseSec": 310,
   "lateSec": 600,
-  "stepSec": 75
+  "stepSec": 45
  },
  "codeSlot": 15,
  "laat": {
@@ -638,12 +638,12 @@ window.E18_BORD = {
   "stelSec": 52
  },
  "berg": {
-  "perPair": 8,
+  "perPair": 10,
   "slot": 2,
   "last": 3,
-  "bossMin": 5,
   "pairs": 12,
-  "maxSec": 60,
+  "tijd": 2,
+  "hand": 1,
   "name": "De Papierberg"
  },
  "pauze": "Pauze. De klok op de laptops loopt door. Ga verder met P.",
@@ -808,6 +808,97 @@ window.E18_BORD = {
     "groot": "Schermen open!",
     "zin": "Eerst een paar korte vragen. Wat weten jullie al?"
    }
+  ]
+ },
+ "klasronde": {
+  "leesSec": 10,
+  "uitSec": 5,
+  "reactieMs": 250,
+  "saldo": 500,
+  "foutKost": 100,
+  "autoSec": 30,
+  "handSec": 20,
+  "start": {
+   "kop": "Kai heeft post. Vijf berichten.",
+   "zin": "Vinger boven de knop. Op NU tikt iedereen tegelijk.",
+   "knop": "NU",
+   "laat": "Te laat? Tik het nummer aan zodra het op het bord komt."
+  },
+  "klap": "Goed? Eén klap op tafel!",
+  "vragen": [
+   {
+    "van": "DUO, per mail",
+    "app": "brief",
+    "tekst": "Je beurs stopt vandaag. Log snel in via deze link.",
+    "a": 2,
+    "zin": "DUO zet nooit een link om in te loggen in een mail."
+   },
+   {
+    "van": "Klasgenoot",
+    "app": "chat",
+    "tekst": "Stop je met je studie? Zet je ov dan ook zelf stop, bij een ophaalautomaat.",
+    "a": 1,
+    "zin": "Reis je toch door? Dan betaal je bijna 100 euro per halve maand (2026)."
+   },
+   {
+    "van": "Mentor, 20 maart",
+    "app": "chat",
+    "tekst": "Wil je naar het mbo? Meld je nu aan bij de school zelf.",
+    "a": 1,
+    "zin": "Mbo: uiterlijk 1 april, bij de mbo-school zelf."
+   },
+   {
+    "van": "Huisgenoot, 25 januari",
+    "app": "chat",
+    "tekst": "Van de havo, stoppen in jaar 1? Slaap er nog een maandje over.",
+    "a": 2,
+    "zin": "Van de havo: stop vóór 1 februari, dan kan de beurs een gift worden."
+   },
+   {
+    "van": "Onbekend nummer",
+    "app": "sms",
+    "tekst": "Mag er € 200 via jouw rekening? Jij houdt € 20.",
+    "a": 2,
+    "zin": "Zelfde truc als aan het begin. Strafbaar, en ze kunnen het geld terugeisen."
+   }
+  ],
+  "slot": {
+   "kop": "Hand op: wie had er vier of vijf goed?",
+   "zin": "Elke hand is een klap. Daarna slaan we samen, op drie."
+  },
+  "laptopSlot": "Kai houdt € {saldo} over. {goed} van de 5 goed."
+ },
+ "bordbaas": {
+  "kop": "Eindbaas: elk goed antwoord helpt een leerling",
+  "tekst": [
+   [
+    400,
+    "Lees eerst. Tik dan pas."
+   ],
+   [
+    185,
+    "Rechts leest voor. Links tikt."
+   ],
+   [
+    150,
+    "Twijfel? Vraag elkaar: waarom?"
+   ],
+   [
+    120,
+    "Nog twee minuten. De kast loopt vol."
+   ],
+   [
+    90,
+    "Fout? Kijk waarom. En door."
+   ],
+   [
+    60,
+    "Nog één minuut. Houd vol!"
+   ],
+   [
+    30,
+    "Eindsprint! Goede antwoorden tellen dubbel."
+   ]
   ]
  },
  "rooms": [
