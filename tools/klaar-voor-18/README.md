@@ -37,6 +37,7 @@ Het blok Doe het nu staat vóór de eindbaas: loopt een les uit, dan vervalt een
 - **Geen klascode.** De startcode heeft een vaste sleutel, want er is geen meting. Hij zet de laptop gelijk met het bord. Noodcodes staan op de docentpagina.
 - **Niemand valt buiten het eind.** Is de missietijd om, dan komt alleen de keuze voor Noa nog. Deur, eindbaas en terugblik zijn er voor iedereen.
 - **De klassenmeter werkt zonder netwerk.** Rijen tellen hun getallen op, de docent typt een getal per rij. Zo hoort niemand het laagste getal van een tweetal.
+- **Spiekbriefje**: de drie zinnen van de uitleg, altijd gratis (S4 rekende er een ster voor).
 - **Geluid**: bord aan, laptop uit met één schakelaar.
 - **DigiD: geen link en geen QR-code.** Leerlingen typen zelf digid.nl, want dat leert de les net. De enige QR-code gaat naar onze eigen planner.
 

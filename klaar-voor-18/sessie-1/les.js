@@ -33,6 +33,8 @@
       <div class="k-r"><span class="k-ster" aria-label="${sterren()} sterren"><i>★</i> ${sterren()}</span>${klok}<button type="button" class="geluid" role="switch" aria-checked="${S.snd}" data-act="snd"><span>Geluid ${S.snd ? 'aan' : 'uit'}</span><i aria-hidden="true"></i></button></div>`;
   }
   const rollen = () => `<p class="rol"><b>${S.r % 2 ? 'Links' : 'Rechts'}</b> is bestuurder en klikt. <b>${S.r % 2 ? 'Rechts' : 'Links'}</b> is checker: leest voor en beslist mee.</p>`;
+  // Het spiekbriefje: de drie zinnen waarmee de uitleg op het bord eindigde. Altijd gratis, ook voor wie de uitleg miste.
+  const spiek = () => `<details class="spiek"><summary>Spiekbriefje</summary><ul>${K.BRIEF[S.r - 1].scenes.find(x => x.k === 'mee').rij.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`;
   const chips = () => { const tot = M().stappen.length, nu = S.i === 'turbo' ? tot : S.i; return `<ol class="stappen" aria-label="Stappen van de missie">${M().kort.map((x, i) => `<li class="${i < nu ? 'af' : i === nu ? 'nu' : ''}"${i === nu ? ' aria-current="step"' : ''}><b>${i < nu ? '✓' : i + 1}</b>${esc(x)}</li>`).join('')}<li class="${S.i === 'turbo' ? 'nu' : S.turbo[S.r] ? 'af' : ''}"><b>★</b>Turbo</li></ol>`; };
   const fb = (ok, x, knop, act) => `<div class="fb ${ok ? 'ok' : 'no'}" id="fb" role="status"><span>${x}</span>${knop ? `<button type="button" class="btn go" id="door" data-act="${act || 'door'}">${esc(knop)}</button>` : ''}</div>`;
   const optHtml = (os, act, o) => `<div class="opt">${os.map(([v, t, sub], i) => `<button type="button" class="o ${o && o.k ? o.k(v) : ''}" data-act="${act}" data-v="${esc(v)}"${o && o.dis ? ' disabled' : ''}><i>${i + 1}</i><span>${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`).join('')}</div>`;
@@ -53,7 +55,7 @@
       <h1 class="wacht" tabindex="-1">Kijk naar het bord</h1><p>Jullie gok: <b>${esc(g.a[a.a])}</b> (${a.z ? 'zeker' : 'gok'}). Klopt het?</p>
       <form class="code" id="codef"><label class="sr" for="codein">Startcode van missie ${S.r}, 3 cijfers</label><input id="codein" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="000"><button type="submit" class="btn go groot">Start missie ${S.r}</button></form>
       <p id="codemsg" role="alert">${S.code.vraag ? `Het bord is al bij missie ${S.code.vraag}. <button type="button" class="btn" data-act="spring">Ga mee naar missie ${S.code.vraag}</button>` : S.code.fout ? (S.code.fout > 2 ? 'Klopt niet. Vraag je docent om de noodcode.' : 'Klopt niet. Kijk nog eens op het bord.') : 'De startcode komt op het bord, na de uitleg.'}</p></div></section>`; },
-    mis: () => `<section class="vak">${chips()}${S.i === 0 && !ST().los ? gokTerug() : ''}<div class="kaart" id="kaart">${VRM[stap().vorm].html(stap(), ST())}</div>${rollen()}</section>`,
+    mis: () => `<section class="vak">${chips()}${S.i === 0 && !ST().los ? gokTerug() : ''}<div class="kaart" id="kaart">${VRM[stap().vorm].html(stap(), ST())}</div><div class="onder">${rollen()}${spiek()}</div></section>`,
     uit: () => uitHtml(), doe: () => doeHtml(), deur: () => deurHtml(), klaarboss: () => klaarHtml(), boss: () => bossHtml(), bosseind: () => bosseindHtml(), terug: () => terugHtml(), eind: () => eindHtml()
   };
   function gokTerug() { const g = K.GOK[S.r - 1], a = S.gok[S.r]; if (!a) return ''; const ok = a.a === g.right; return fb(ok, ok ? `<b>Jullie gok was goed.</b> ${esc(g.ja)}` : a.z ? `<b>Je was zeker, maar...</b> ${esc(g.zeker.replace(/^Je was zeker, maar /, ''))}` : `<b>De gok was mis, dat mag.</b> ${esc(g.ja)}`); }
