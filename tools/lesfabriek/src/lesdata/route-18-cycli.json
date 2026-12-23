@@ -1877,8 +1877,8 @@
    {
     "from": 0,
     "to": 2,
-    "title": "Intro op het bord",
-    "text": "Open het klasbord (link op dit scherm) op de computer van het digibord en druk op Start. Het bord speelt een intro van ruim een minuut: twee berichtjes, gok, kijk, doe, de Papierberg en de drie doelen. Er staat nog geen datum of regel in. Laptops blijven dicht."
+    "title": "Kai is net 18",
+    "text": "Open het klasbord (link op dit scherm) op de computer van het digibord en druk op Start. Kai is net 18 en krijgt vier berichten. De klas steekt vingers op: 1 is doen, 2 is niet doen. Typ het cijfer dat het grootste deel kiest: kiest de klas verkeerd, dan betaalt Kai. Niets typen mag ook, het bord loopt vanzelf. Er zit geen datum of regel van de les in. Laptops blijven dicht."
    },
    {
     "from": 2,
@@ -1896,7 +1896,7 @@
     "from": 6,
     "to": 26,
     "title": "Vier keer gok, kijk, doe",
-    "text": "Per zaak een briefing op het bord van ongeveer anderhalve minuut: het beeld speelt per zin, u leest de zin eronder voor en drukt op spatie voor de volgende. Bij Vingers op steekt de klas 1 of 2 vingers op, spatie geeft het antwoord. Dan toont het bord de startcode van de missie. Tweetallen typen die in en spelen de missie (3:30, 3:20, 2:50 en 3:00). De klok op de laptop loopt gelijk met het bord. Om 0:00 krijgt elk tweetal het cijfer toch; een tweetal dat het niet haalde, krijgt de volgende missie in een korte vorm. Klaar met de Turbo? Dan een spoedzaak of de wachtrij, daarna is het tweetal coach: helpen met een vraag, nooit met het antwoord. Bij elk open slot: tel de handen en typ het getal, dan krimpt de Papierberg (overslaan mag). Een missie eerder stoppen: twee keer spatie binnen 2 seconden. Na missie 2 toont het bord een nepmail; de klas roept wat er niet klopt."
+    "text": "Elke briefing op het bord begint met een prijskaartje: lees de vraag voor, de klas roept een bod, spatie toont het bedrag. Dan speelt het beeld per zin: u leest de zin voor en drukt op spatie voor de volgende. Bij Vingers op steekt de klas 1 of 2 vingers op, spatie geeft het antwoord en legt uit waarom de foute keuze logisch leek. Dan toont het bord de startcode van de missie. Tweetallen typen die in en spelen de missie (3:30, 3:50, 2:50 en 2:45). De klok op de laptop loopt gelijk met het bord. Om 0:00 krijgt elk tweetal het cijfer toch; een tweetal dat het niet haalde, krijgt de volgende missie in een korte vorm. Bij elk open slot: tel de handen en typ het getal, dan krimpt de Papierberg (overslaan mag). Een missie eerder stoppen: twee keer spatie binnen 2 seconden. Na missie 2 toont het bord een nepmail; de klas roept wat er niet klopt."
    },
    {
     "from": 26,
@@ -1914,31 +1914,37 @@
     "from": 30,
     "to": 33,
     "title": "Eindbaas",
-    "text": "Vanzelf na de eindcheck: snelle vragen tegen de klok, op de laptop, voor elk tweetal. Elke ster uit de missies geeft tijd. De laatste 30 seconden en de laatste 4 leerlingen zijn de eindsprint: goed telt dubbel, fout kost dezelfde punten. De eindbaas stopt vanzelf rond 33:00."
+    "text": "Vanzelf na de eindcheck: snelle vragen tegen de klok, op de laptop, voor elk tweetal. Op het bord krimpt de Papierberg met de klok mee en loopt de kast vol. De laatste 30 seconden zijn de eindsprint. Om 33:27 gaan alle laptops vanzelf naar de klasronde; het bord volgt om 33:30."
    },
    {
     "from": 33,
     "to": 35,
-    "title": "Eindscherm",
-    "text": "Stap 1 op de laptop: twee tikken feedback (Hoe leuk, Hoeveel geleerd) en hoeveel leerlingen het tweetal hielp. Laat elk tweetal meteen op Verstuur tikken."
+    "title": "Klasronde en de laatste klap",
+    "text": "Vanaf 33:30. Alle laptops tonen de knop NU. Zeg: vinger boven de knop. Spatie: het bord telt 3, 2, 1, NU en iedereen tikt tegelijk. Daarna lopen bord en laptops vijf berichten lang gelijk, zonder verbinding: 10 seconden kiezen, 5 seconden uitslag met een klap op tafel. U hoeft niets te doen. Dan: hand op, wie had er vier of vijf goed? Typ het aantal. Spatie: op drie slaat iedereen een keer. Is de berg weg, dan wint de klas. Niemand roept een getal. Valse start: pijl links, dan spatie."
    },
    {
     "from": 35,
     "to": 36,
-    "title": "Klas tegen de Papierberg",
-    "text": "Eén minuut op het bord. Vraag: hand op, wie hielp 5 leerlingen of meer? Typ het aantal. Dan de laatste klap: op drie slaat iedereen tegelijk op tafel. Is de berg weg, dan wint de klas. Er is geen rangorde: niemand roept een getal. Overslaan: pijl rechts."
+    "title": "Eindscherm",
+    "text": "Stap 1 op de laptop: twee tikken feedback (Hoe leuk, Hoeveel geleerd). Laat elk tweetal meteen op Verstuur tikken."
    },
    {
     "from": 36,
-    "to": 41,
+    "to": 38,
     "title": "Nabespreken",
-    "text": "Het bord toont de vier stellingen; op de laptop is dat stap 2. Iedereen stemt tegelijk met de vingers: 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan drukt u op spatie voor het antwoord. Twee kloppen, twee niet: 1 klopt, 2 klopt niet, 3 klopt niet, 4 klopt. Stelling 2 vraagt twee regels. De uitleg staat op het bord en in het antwoordblad. Is de klas te laat, dan kiest het bord zelf twee of drie stellingen, zodat Doe het nu blijft."
+    "text": "Het bord toont twee stellingen. Iedereen overlegt en stemt tegelijk met de vingers: 1 is klopt, 2 is klopt niet. Een leerling zegt waarom, dan drukt u op spatie voor het antwoord. Allebei kloppen ze niet: vraag door waarom iemand dat zou denken. Twee reservestellingen staan op de A4. Is de klas te laat, dan kiest het bord zelf een of geen stelling, zodat de echte stap blijft."
    },
    {
-    "from": 41,
+    "from": 38,
+    "to": 43,
+    "title": "Van Kai naar jou",
+    "text": "Vanaf 38:30. De laptops openen stap 3 vanzelf. Elke leerling zet één echte stap voor de eigen route, twee tegelijk: een op de laptop, een op de eigen telefoon (QR-code op het bord, zonder inlog) of op het papieren strookje. De leerling kiest de route, zoekt de eigen datum en zet die dag in de agenda (een agendabestand zonder naam). Weet een leerling het nog niet, dan is een open dag zoeken ook een echte stap. Halverwege zegt het bord: wissel. Wie een telefoon heeft, gaat door. Er wordt niets verstuurd."
+   },
+   {
+    "from": 43,
     "to": 45,
-    "title": "Doe het nu",
-    "text": "Stap 3 op de laptop: één echte stap voor de eigen route. Leerling 1 kiest de route, haalt de eigen datum uit het hoofd en zet die dag in de eigen agenda (een agendabestand zonder naam). Dan doet de leerling de stap op het scherm, of kiest er een dag voor. Een gevonden open dag typt de leerling in (dag, tijd en plek): die komt op de kaart en in het agendabestand. Leerling 2 vult ondertussen het papieren strookje in. Halverwege zegt het bord: wissel. Er wordt niets verstuurd. Lukt het niet op de laptop, dan is het strookje genoeg. Laatste halve minuut: hand op, wie deed de stap al, en wie koos er een dag voor? Schrijf de twee aantallen op de A4. Om 45:00 sluit het bord de les."
+    "title": "Laat zien",
+    "text": "Vanaf 43:30. Maatjes laten elkaar hun kaart zien en kijken naar één ding: staat er een dag op? Dan hand op. Typ het aantal handen, spatie, het aantal leerlingen, spatie. Het bord toont hoeveel leerlingen een dag hebben en bewaart de getallen niet. Schrijf ze op de A4. Iedereen schrijft de eigen naam op het eigen papier. Om 45:00 sluit het bord de les."
    }
   ],
   "materials": [
@@ -2430,6 +2436,11 @@
    "v": "cycli-1.1",
    "date": "2026-12-23",
    "text": "Concept, versie 1.1 (afwijking 13): Doe het nu met een eigen stap en een agendabestand (ook een gevonden open dag met tijd en plek), de Papierberg op het bord, eindsprint, zeker of gok, telefoontjes over eerdere zaken, de wachtrij voor snelle tweetallen, bewegend beeld per zin bij het voorlezen, QR-code, korte vorm voor wie achterloopt, een klascode die typefouten verraadt, en een bord dat zelf inhaalt als de klas te laat is. Zelfde checks en code. Versie 1.0 staat op route-18-cycli-v10/."
+  },
+  {
+   "v": "cycli-1.2",
+   "date": "2026-12-23",
+   "text": "Concept, versie 1.2 (afwijking 13): de opening Kai is net 18, een prijskaartje aan het begin van elke zaak, de spijtbalie als missie 4, een klasronde waarin iedereen tegelijk speelt, uitleg die past bij het foute antwoord, een korte leesstand, en de echte stap als slot: twee leerlingen tegelijk, ook op de eigen telefoon. Zelfde checks en code."
   }
  ],
  "boss": {
@@ -3581,9 +3592,9 @@
    "strook": 2310,
    "laatzien": 2610,
    "einde": 2700,
-   "gokSec": 6,
-   "slotSec": 15,
-   "mailSec": 25,
+   "gokSec": 3,
+   "slotSec": 13,
+   "mailSec": 20,
    "baasVoor": 3
   },
   "kai": {
@@ -3705,6 +3716,67 @@
     "2": "Halt, geldezels (https://www.halt.nl/voorlichtingen/mbo/geldezels, tweede lezer 23 december 2026): \"Een jongere die zich inzet als geldezel, pleegt een strafbaar feit\". Openbaar Ministerie, 24 oktober 2024 (https://www.om.nl/actueel/nieuws/2024/10/24/snel-geld-verdienen-wees-geen-ezel): geldezels kunnen \"hoofdelijk aansprakelijk\" zijn. Daarom: kunnen terugeisen, niet stelliger.",
     "3": "digid.nl/veiligheid (gelezen 23 december 2026): \"geef uw inloggegevens niet aan anderen\". digid.nl: \"Iemand uw zaken laten regelen voor bijv. de Belastingdienst? Gebruik machtigen.\"",
     "4": "Rijksoverheid, Hoe hoog mogen incassokosten zijn? (gelezen 23 december 2026): \"Er geldt een minimumbedrag van € 40 voor incassokosten. De schuldeiser mag dit bedrag altijd vragen.\" De 14 dagen: besluit K7, 23 december 2026 (tweede lezer)."
+   }
+  },
+  "prijs": {
+   "_uitleg": "K2 op het bord (versie 1.2): het prijskaartje, de eerste twee beelden van elke briefing. De klas roept een bod, spatie toont het kaartje. keuzes met goed, of bod met de grenzen. bodSec en uitSec: gerekende tijd (vraag lezen en roepen; kaartje lezen). De bedragen zijn van 2026 tot 2028, de leerlingen zijn verzonnen (besluit K7 voor de stelligheid van de zinnen). Op de laptop staat de teller Gered.",
+   "bodSec": 12,
+   "uitSec": 5,
+   "voet": "De leerlingen zijn verzonnen. De bedragen zijn echt (2026 tot 2028).",
+   "roep": "Roep jullie bod!",
+   "grens": "tussen € 0 en € 5.000",
+   "rail": "Op het spel",
+   "gered": "Gered voor wie het slot zelf opende",
+   "zaken": [
+    {
+     "titel": "De routekaart",
+     "vraag": "Lina kiest een route die met haar diploma niet kan. Hoeveel tijd kan dat kosten?",
+     "keuzes": [
+      "een week",
+      "een maand",
+      "een jaar"
+     ],
+     "goed": 2,
+     "kaartje": "1 jaar",
+     "uit": "Dat kan een jaar zijn. In september kan ze dan niet beginnen."
+    },
+    {
+     "titel": "Het archief",
+     "vraag": "Fenna (van de havo, op kamers) stopt pas op 1 juli 2027. Hoeveel basisbeurs moet ze misschien terugbetalen?",
+     "bod": [
+      0,
+      5000
+     ],
+     "kaartje": "€ 3.309",
+     "uit": "Tien maanden basisbeurs. Pas met een diploma binnen tien jaar is het toch een gift."
+    },
+    {
+     "titel": "De deadlines",
+     "vraag": "Ravi wil Fysiotherapie, met een vast aantal plekken. Hij mist de laatste dag. Hoe lang moet hij wachten?",
+     "keuzes": [
+      "een week",
+      "een maand",
+      "een jaar"
+     ],
+     "goed": 2,
+     "kaartje": "1 jaar",
+     "uit": "Een jaar. Hij kan weer aanmelden vanaf 1 oktober, voor het jaar daarna."
+    },
+    {
+     "titel": "De spijtbalie",
+     "vraag": "Vier studenten kozen zonder te kijken. Wat kost één verkeerd jaar aan collegegeld?",
+     "bod": [
+      0,
+      5000
+     ],
+     "kaartje": "€ 2.771 + 1 jaar",
+     "uit": "Per student (2027-2028). En een jaar van hun leven."
+    }
+   ],
+   "_bron": {
+    "3309": "DUO, Bedragen (gelezen 23 december 2026): basisbeurs uitwonend € 324,52 per maand (september tot en met december 2026) en € 335,10 (januari tot en met augustus 2027). 4 x 324,52 + 6 x 335,10 = 3.308,68. Voorwaarde: DUO, Stoppen in uw 1e jaar; gift met diploma binnen 10 jaar: DUO, Omzetting prestatiebeurs (duoGift in de lesdata).",
+    "2771": "Studiekeuze123, Collegegeld (gelezen 23 december 2026): \"€ 2.771 Wettelijk collegegeld voor voltijdopleidingen in collegejaar 2027-2028\". Wie eerder stopt, betaalt soms minder; daarom staat er een heel jaar.",
+    "fixus": "Rijksoverheid, aanmelden voor een fixusopleiding (roFixus in de lesdata). Weer aanmelden vanaf 1 oktober: besluit K7 (tweede lezer, 23 december 2026)."
    }
   },
   "klasronde": {
@@ -4199,7 +4271,7 @@
    },
    {
     "room": "z2-beginnen",
-    "sec": 200,
+    "sec": 230,
     "video": "briefing-zaak2",
     "guess": {
      "q": "Fenna twijfelt in december. Maakt het voor haar geld uit wanneer ze stopt?",
@@ -4794,7 +4866,7 @@
    },
    {
     "room": "z4-kijken",
-    "sec": 180,
+    "sec": 165,
     "video": "briefing-zaak4",
     "guess": {
      "q": "Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest ze?",
@@ -5043,7 +5115,7 @@
    "_uitleg": "Het bord na missie 4 (bord-data.js): 2 minuten de archiefkast, dan de eindcheck. Een tweetal dat de kast open heeft, gaat meteen door. De laptop rekent vanaf het eind van missie 4 zoals de startcode dat geeft: na 119 s gaat een tweetal naar de eindcheck (Tijd!, het lock-event van We stoppen); staat het al bij de kast, dan krijgt het 30 s extra om de code te typen. De eindbaas stopt bossEndSec na het eind van missie 4, ook bij de eerste keer; daarna heeft elk tweetal stepSec voor stap 1 van het eindscherm. Zonder startcode van missie 4 knipt de laptop niet: het tweetal wacht op het bord. Pas als het plan van de overgebleven zaken (caseSec per zaak) plus lateSec voorbij is, gaat het vanzelf naar de eindcheck.",
    "kastSec": 119,
    "kastHalfSec": 119,
-   "bossEndSec": 464,
+   "bossEndSec": 449,
    "kastGraceSec": 30,
    "caseSec": 310,
    "lateSec": 600,
@@ -5205,7 +5277,7 @@
    "_uitleg": "Een klas die uitloopt (bord.js). Het bord meet hoeveel seconden het achterloopt op het plan en haalt zelf in; de docent hoeft niets te rekenen. telVanaf: bij een open slot niet meer tellen. kort4Vanaf en kort4Sec: missie 4 begint met zoveel seconden minder (de startcode geeft dat aan de laptops door: het is de code van een later blok van 15 seconden). bergVanaf: na de klasronde geen handen tellen, meteen de laatste klap. Na 36:00 gaat de echte stap voor: twee stellingen als er dan nog stap2 seconden voor de stap overblijven, een stelling bij stap1, anders geen (stelSec per stelling). wisselVanaf: onder zoveel seconden is er geen wissel op de laptop. laatVol: is er voor de stap en Laat zien samen zoveel tijd, dan duurt Laat zien laatSec, anders laatKort.",
    "telVanaf": 120,
    "kort4Vanaf": 300,
-   "kort4Sec": 90,
+   "kort4Sec": 75,
    "bergVanaf": 120,
    "stap2": 210,
    "stap1": 150,

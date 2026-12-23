@@ -44,9 +44,9 @@ def main(a):
         script = [{'id': b['id'], 'say': ' '.join(s['say'] for s in b['segs']), 'mark': 'gok' if k == g else 'antwoord' if k == g + 1 else 'missie' if k == len(V['blocks']) - 1 else ''} for k, b in enumerate(V['blocks'])]
         if i:
             plan.append([f'reveal{z}', t, f'Slot {z - 1} open' + (', nepmail' if z == 3 else '')]); t += MP['slotSec'] + (MP['mailSec'] if z == 3 else 0)
-        plan.append([f'brief{z}', t, f'Briefing {z}']); t += dur + MP['gokSec']
+        plan.append([f'brief{z}', t, f'Briefing {z}']); t += C['prijs']['bodSec'] + C['prijs']['uitSec'] + dur + MP['gokSec']
         plan.append([f'mis{z}', round(t), f'Missie {z}']); t += M['sec']
-        brief.append({'n': z, 'room': R['id'], 'title': R['title'], 'icon': R['icon'], 'video': f"../assets/video/lessen/route-18-cycli/{V['name']}-stem.mp4", 'file': f"{V['name']}-stem.mp4",
+        brief.append({'n': z, 'room': R['id'], 'title': C['prijs']['zaken'][i]['titel'], 'icon': R['icon'], 'video': f"../assets/video/lessen/route-18-cycli/{V['name']}-stem.mp4", 'file': f"{V['name']}-stem.mp4",
                       'dur': round(dur, 2), 'pauseAt': round(gb['t1'] - 0.35, 2), 'sec': M['sec'], 'guess': M['guess'], 'watch': M.get('watch', ''), 'sum': M['sum'],
                       'turbo': M['turbo']['title'], 'steps': [s['short'] for s in M['steps']] + ([M['free']['short']] if M.get('free') else []), 'script': script})
     mm4 = round(t); ec = mm4 + C['after']['kastSec']; be = mm4 + C['after']['bossEndSec']
@@ -62,7 +62,7 @@ def main(a):
          'version': L['lessonVersion'], 'title': L['title'], 'url': 'ollie0409.github.io/escape18/route-18-cycli/', 'gokSec': MP['gokSec'], 'revealSec': MP['slotSec'],
          'plan': [[k, round(s), x] for k, s, x in plan], 'brief': brief, 'goals': [g['text'] for g in L['v13']['goals']],
          'story': L['prologue']['story'], 'planner': kast['planner'], 'kastNote': kast['note'], 'kastIntro': kast['intro'], 'boss': {'title': L['boss']['title'], 'story': L['boss']['story']},
-         'debrief': C['debrief'], 'debriefReserve': C['debriefReserve'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'laat': {k: v for k, v in C['laat'].items() if not k.startswith('_')}, 'berg': dict({k: v for k, v in C['berg'].items() if k != '_note'}, name=L['v13']['berg']['name']), 'pauze': C['pauze'], 'mail': {k: v for k, v in C['missions'][1]['free'].items() if k in ('head', 'stamp', 'lines', 'correct', 'why', 'after')}, 'sprintSec': L['boss']['doubleSec'], 'slip': L['slip']['title'], 'kai': schoon(C['kai']), 'klasronde': schoon(C['klasronde']), 'bordbaas': schoon(C['bordbaas']), 'vankai': schoon(C['vankai']), 'laatzien': schoon(C['laatzien']), 'rooms': [R['title'] for R in L['rooms']]}
+         'debrief': C['debrief'], 'debriefReserve': C['debriefReserve'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'laat': {k: v for k, v in C['laat'].items() if not k.startswith('_')}, 'berg': dict({k: v for k, v in C['berg'].items() if k != '_note'}, name=L['v13']['berg']['name']), 'pauze': C['pauze'], 'mail': {k: v for k, v in C['missions'][1]['free'].items() if k in ('head', 'stamp', 'lines', 'correct', 'why', 'after')}, 'sprintSec': L['boss']['doubleSec'], 'slip': L['slip']['title'], 'kai': schoon(C['kai']), 'prijs': schoon(C['prijs']), 'klasronde': schoon(C['klasronde']), 'bordbaas': schoon(C['bordbaas']), 'vankai': schoon(C['vankai']), 'laatzien': schoon(C['laatzien']), 'rooms': [R['title'] for R in L['rooms']]}
     js = '// Klasbord "Gok, kijk, doe" (Route 18 cyclusversie, concept): gegevens. ' + D['_note'] + '\nwindow.E18_BORD = ' + json.dumps(D, ensure_ascii=False, indent=1).replace('<', '\\u003c') + ';\n'
     page = voorlees(D)
     bad = [x for x in (js, page) if re.search('[\u2013\u2014]', x)]
@@ -108,7 +108,7 @@ def podium(C):
         for k, (b, o) in enumerate(zip(blocks, B)):
             for i, x in enumerate(o['segs']):
                 last = i == len(o['segs']) - 1; t1 = x['t1'] - (b['pause'] + .1 if k == g and last else 0)
-                steps.append({'t0': x['t0'], 't1': round(t1, 3), 'say': x['say'], **({'mark': 'antwoord'} if k == g + 1 else {'mark': 'missie'} if k == len(blocks) - 1 and last else {})})
+                steps.append({'t0': x['t0'], 't1': round(t1, 3), 'say': x['say'], **({'mark': 'antwoord' if i == 0 else 'waarom'} if k == g + 1 else {'mark': 'missie'} if k == len(blocks) - 1 and last else {})})
                 if k == g and last:
                     steps.append({'t0': round(t1, 3), 't1': x['t1'], 'say': 'Vingers op! 1 of 2?', 'mark': 'gok'})
         data[z] = {'tl': {k: v for k, v in TL.items() if k not in ('captions', 'fps', 'video')}, 'steps': steps, 'sfx': [[t, n] for t, n, _b in sfx]}
@@ -183,6 +183,8 @@ def voorlees(D):
                 else:
                     scenes.append((name, [body]))
         rows = ''.join(f'<div class="sc"><h3>Beeld: {e(name)}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in it) + '</ul></div>' for name, it in scenes)
+        Z = D['prijs']['zaken'][B['n'] - 1]
+        rows = ('<div class="sc"><h3>Beeld: Het prijskaartje</h3><ul><li>' + lines(Z['vraag']) + cue('De klas roept een bod. Dan spatie: het kaartje.') + '</li><li>' + f"<p><b>{e(Z['kaartje'])}</b></p>" + lines(Z['uit']) + '</li></ul></div>') + rows
         parts.append(f"<section><h2>Briefing {B['n']} · {e(B['title'])} <small>bord {tijd(D, B['n'])}</small></h2>{rows}</section>")
     return ('<!doctype html>\n<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'self\'; font-src \'self\'; base-uri \'none\'; form-action \'none\'">'

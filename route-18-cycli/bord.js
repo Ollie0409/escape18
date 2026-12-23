@@ -74,7 +74,6 @@
     if (k.startsWith('mis')) { const n = numOf(k), t = S.misAt[n]; if (t) { S.at = t.at; S.misOff = t.off; } else { S.misOff = n === 4 && lateAt(k) >= LA.kort4Vanaf ? LA.kort4Sec : 0; S.misAt[n] = { at: S.at, off: S.misOff }; } if (n === 4) { S.m4End = S.at + (B(4).sec - S.misOff) * 1000; S.bossEnd = S.m4End + D.after.bossEndSec * 1000; } }
     if (k === 'nabespreken' && !was) S.deb = Math.max(1, debN()); if (k === 'laatzien' && !was) lz = { h: null, t: null };
     save(); render(); $('stage').focus({ preventScroll: true }); say(label(k));
-    if (how === 'key' && k.startsWith('brief') && S.mode === 'video') playVideo();
     if (k.startsWith('reveal') || k === 'kast') SFX.unlock(); else if (k.startsWith('mis')) SFX.klap(); else if (k !== 'setup') SFX.whoosh();
   }
   const isOver = k => misOver(k) || k === 'kast' && S.m4End && now() >= S.m4End + D.after.kastSec * 1000 || k === 'eindcheck' && !!S.pos[k] && now() >= S.pos[k].at + 120000 || k === 'eindbaas' && !!S.bossEnd && now() >= S.bossEnd;
@@ -152,13 +151,24 @@
   // When the picture cannot load, the sentences of the script (bord-data.js) stand on the board without it, so the lesson never stops.
   const podium = () => { const f = $('podium'); try { return (f && f.contentWindow && f.contentWindow.E18_PODIUM) || null; } catch (e) { return null; } };
   const zinnen = n => { const P = podium(); return P ? P.steps(n) : B(n).script.map(x => ({ say: x.say, mark: x.mark })); };
-  const readHtml = n => `<section class="b-scene b-brief"><div class="b-podium"><iframe id="podium" src="briefing.html" title="Beeld bij briefing ${n}" tabindex="-1"></iframe></div><p class="b-zin" id="zin" aria-live="polite"></p></section>`;
+  // K2, version 1.2: each briefing starts with a price tag (prijs in lesdata/cycli.json): step 0 the question, the class calls a bid; step 1 the tag; then the
+  // sentences (S.sub - PR). The picture loads behind it. The tags of the earlier cases hang on a rail: what was at stake today.
+  const PR = 2, kaartje = (x, c) => `<b class="pr-kaart ${c || ''}">${esc(x)}</b>`;
+  function prijsHtml(n) {
+    const Z = D.prijs.zaken[n - 1], uit = S.sub === 1, rail = D.prijs.zaken.slice(0, n - 1);
+    return `<div class="pr-top"><p class="kai-nr">Zaak ${n} van 4 · ${esc(Z.titel)}</p>${rail.length ? `<p class="pr-rail"><span>${esc(D.prijs.rail)}</span>${rail.map(r => kaartje(r.kaartje, 'mini')).join('')}</p>` : ''}</div><h1 class="${Z.vraag.length > 85 ? 'lang' : ''}">${esc(Z.vraag)}</h1>
+      <div class="pr-mid">${Z.keuzes ? `<ol class="pr-keus${uit ? ' uit' : ''}">${Z.keuzes.map((x, i) => `<li class="${uit ? (i === Z.goed ? 'ok' : 'no') : ''}">${esc(x)}</li>`).join('')}</ol>` : ''}${uit ? kaartje(Z.kaartje, 'groot') : Z.keuzes ? '' : `<span class="pr-bod">${kaartje('€ ?', 'groot vraag')}<small>${esc(D.prijs.grens)}</small></span>`}</div>
+      <p class="kai-zin vol" id="przin">${esc(uit ? Z.uit : D.prijs.roep)}</p><p class="pr-voet">${uit ? esc(D.prijs.voet) : ''}</p>`; }
+  const readHtml = n => `<section class="b-scene b-brief"><div class="b-prijs" id="prijs" aria-live="polite"></div><div class="b-podium"><iframe id="podium" src="briefing.html" title="Beeld bij briefing ${n}" tabindex="-1"></iframe></div><p class="b-zin" id="zin" aria-live="polite"></p></section>`;
   const SND = n => (({ klap: SFX.klap, stempel: SFX.klap, zwiep: SFX.whoosh, ping: SFX.ding, ding: SFX.ding, slot: SFX.unlock, bonk: SFX.bonk, tiktak: SFX.drum })[n] || SFX.soft)();
   function zin(n, first) { // show sentence S.sub of briefing n
-    const P = podium(), X = zinnen(n), x = X[Math.min(S.sub, X.length - 1)]; zinN = X.length; if (P && first) P.load(n); const e = $('zin'); if (!e) return; e.textContent = x.say; e.classList.toggle('gok', x.mark === 'gok'); if (P) P.play(Math.min(S.sub, X.length - 1), SND); hint();
+    const P = podium(), X = zinnen(n), pr = $('prijs'), e = $('zin'), i = Math.min(S.sub - PR, X.length - 1), x = X[Math.max(0, i)]; zinN = X.length + PR; if (P && first) P.load(n); if (!e) return; document.body.classList.toggle('in-prijs', i < 0); hint();
+    if (i < 0) { pr.innerHTML = prijsHtml(n); e.textContent = ''; if (S.sub) SFX.klap(); return; } pr.textContent = '';
+    const m = x.mark === 'waarom' && /^(Koos je \d\?) (.*)$/.exec(x.say); if (m) e.innerHTML = `<b>${esc(m[1])}</b> ${esc(m[2])}`; else e.textContent = x.say; // K8: why the wrong guess looks right
+    e.classList.toggle('gok', x.mark === 'gok'); e.classList.toggle('waarom', !!m); if (P) P.play(i, SND);
   }
   let zinN = 99;
-  function wirePodium(n) { let k = 0; const go = () => { if (S.phase !== 'brief' + n || !$('podium')) return; if (podium() || ++k > 30) zin(n, true); else setTimeout(go, 100); }; go(); }
+  function wirePodium(n) { let k = 0; const go = () => { if (S.phase !== 'brief' + n || !$('podium')) return; if (podium() || ++k > 30) { if (S.sub >= PR) zin(n, true); else { const P = podium(); if (P) P.load(n); zinN = zinnen(n).length + PR; } } else setTimeout(go, 100); }; if (S.sub < PR) zin(n); go(); }
   function misHtml(n) {
     const b = B(n), left = misLeft(n);
     return `<section class="b-scene b-mis${left <= 30 ? ' low' : ''}"><p class="b-kick">Missie ${n} van 4 · ${esc(b.title)}</p><div class="b-mrow"><p class="b-timer" id="mtimer">${mmss(left)}</p>
@@ -187,7 +197,7 @@
   function mailHtml() { const M = D.mail, open = S.sub === 2; return `<section class="b-scene b-mail"><p class="b-kick">Fenna stuurt een mail door</p><h1>${open ? 'Nep! Drie tekens' : 'Echt of nep? Roep wat er niet klopt.'}</h1><div class="b-mailbox"><p class="b-stamp">${esc(M.stamp)}</p><ul>${M.lines.map(([id, , x]) => `<li class="${open && M.correct.includes(id) ? 'key' : ''}">${esc(x)}${open && M.correct.includes(id) ? `<small>${esc(M.why[id])}</small>` : ''}</li>`).join('')}</ul></div>${open ? `<p class="b-lead">${esc(M.after)}</p>` : ''}</section>`; }
   function revealHtml(z) {
     if (z === 3 && S.sub) return mailHtml();
-    return `<section class="b-scene b-reveal"><p class="b-kick">Zaak ${z - 1} gesloten</p><h1>Slot ${z - 1} is open!</h1><div class="b-rv"><div>${kastHtml(z - 1, z - 1)}</div><div class="b-rvb"><div class="b-berg" id="berg"></div>${hpHtml('hp')}</div></div>${late() >= LA.telVanaf ? '<p class="b-lead">Meteen door naar de volgende zaak.</p>' : `<p class="b-lead">Hand op: kregen jullie het slot zelf open?</p>${countHtml(z - 2)}`}</section>`; }
+    return `<section class="b-scene b-reveal"><p class="b-kick">Zaak ${z - 1} gesloten</p><h1>Slot ${z - 1} is open!</h1><div class="b-rv"><div>${kastHtml(z - 1, z - 1)}</div><div class="pr-gered">${kaartje(D.prijs.zaken[z - 2].kaartje, 'groot')}<b class="pr-stempel">gered</b></div><div class="b-rvb"><div class="b-berg" id="berg"></div>${hpHtml('hp')}</div></div>${late() >= LA.telVanaf ? '<p class="b-lead">Meteen door naar de volgende zaak.</p>' : `<p class="b-lead">Hand op: kregen jullie het slot zelf open?</p>${countHtml(z - 2)}`}</section>`; }
   function kastViewHtml() {
     const P = D.planner, left = kastLeft();
     return `<section class="b-scene b-kastv"><div class="b-kcol">${kastHtml(4, 4)}<h1>De archiefkast</h1><p class="b-lead">${esc(D.kastIntro)} Tik de code in op je laptop.</p><p class="b-note">${esc(D.kastNote)}</p></div>
@@ -195,7 +205,7 @@
       <p class="b-small">Kast open? Ga meteen door naar de eindcheck. <span id="kleft">${left > 0 ? `Over ${mmss(left)} gaat iedereen.` : 'Tijd voor de eindcheck.'}</span></p></section>`;
   }
   const naStap = () => debN(clock()) ? 'nabespreken' : 'strook'; // a class that is very late goes straight to the real step
-  const stepLeft = () => Math.max(D.after.stepSec - inPhase(), Math.max(0, planAt('nabespreken') - (S.at - S.t0) / 1000) - inPhase()); // to 36:00; a late class goes on as soon as step 1 fits
+  const stepLeft = () => Math.max(D.after.stepSec - inPhase(), Math.min(90, planAt('nabespreken') - (S.at - S.t0) / 1000) - inPhase()); // to 36:00, for a class that is early at most 90 seconds; a late class goes on as soon as step 1 fits
   const kastLeft = () => (S.m4End ? (S.m4End - (S.paused ? S.pausedAt : now())) / 1000 : -inPhase()) + D.after.kastSec; // as on the laptops: from the end of mission 4
   function timedHtml(kick, h, x, sec, extra) { const left = sec - inPhase(); return `<section class="b-scene"><p class="b-kick">${esc(kick)}</p><h1>${esc(h)}</h1>${x ? `<p class="b-lead">${esc(x)}</p>` : ''}<p class="b-timer small" id="ptimer">${mmss(left)}</p>${extra || ''}</section>`; }
   function debriefHtml() {
@@ -335,7 +345,7 @@
     else if (k === 'intro') h = '<section class="b-kai" id="kai"></section>';
     else if (k === 'login') h = `<section class="b-scene"><p class="b-kick">Inloggen</p><h1>Pak de laptop</h1><div class="b-login">${qrHtml()}<div>${KLAS ? big(KLAS, 'klascode') : ''}<p class="b-lead">${esc(D.url)}</p><p class="b-lead">Eén scherm per tweetal. Links tikt, rechts vraagt: waarom?${S.lapSnd ? ' Geluid mag aan.' : ''}</p></div></div></section>`;
     else if (k === 'startcheck') h = timedHtml('Startcheck', 'Vier vragen en een extra vraag', 'Op je laptop. Je hoeft nog niets te weten. Geen hulp. Klaar? Kijk naar het bord.', 120);
-    else if (k.startsWith('brief')) h = S.mode === 'video' ? videoHtml(n) : readHtml(n);
+    else if (k.startsWith('brief')) h = S.mode === 'video' ? (S.sub < PR ? `<section class="b-scene b-brief"><div class="b-prijs">${prijsHtml(n)}</div></section>` : videoHtml(n)) : readHtml(n);
     else if (k.startsWith('mis')) h = misHtml(n);
     else if (k.startsWith('reveal')) h = revealHtml(n);
     else if (k === 'kast') h = kastViewHtml();
@@ -346,7 +356,7 @@
     else if (k === 'nabespreken') h = debriefHtml();
     else if (k === 'strook') h = '<section class="b-kai" id="vk"></section>'; else if (k === 'laatzien') h = '<section class="b-kai" id="lz"></section>';
     else h = `<section class="b-scene"><p class="b-kick">Einde</p><h1>Dank jullie wel!</h1>${S.won ? '<p class="b-lead">De Papierberg is weg. Dat deed de hele klas samen.</p>' : ''}<p class="b-lead">Laat je kaart thuis zien.</p></section>`;
-    $('stage').innerHTML = h; top(); hint(); hpShow(); if (k.startsWith('brief') && S.mode !== 'video') wirePodium(n); if (k.startsWith('brief') && S.mode === 'video') wireVideo(n); if (k === 'setup') probe(); document.body.classList.toggle('in-kai', ['intro', 'klasronde', 'strook', 'laatzien'].includes(k)); document.body.classList.remove('rood', 'goed'); if (k === 'intro') { inKey = ''; introTick(); } if (k === 'klasronde') { krKey = ''; krTick(true); } if (k === 'strook') { vkKey = ''; vkTick(true); } if (k === 'laatzien') { lzKey = ''; lzTick(true); } if (k === 'eindbaas') { bbVol = -1; bbTekst = ''; lastSec = -1; bossTick(); }
+    $('stage').innerHTML = h; top(); hint(); hpShow(); if (k.startsWith('brief') && S.mode !== 'video') wirePodium(n); if (k.startsWith('brief') && S.mode === 'video' && S.sub >= PR) wireVideo(n); document.body.classList.toggle('in-prijs', k.startsWith('brief') && S.sub < PR); if (k === 'setup') probe(); document.body.classList.toggle('in-kai', ['intro', 'klasronde', 'strook', 'laatzien'].includes(k)); document.body.classList.remove('rood', 'goed'); if (k === 'intro') { inKey = ''; introTick(); } if (k === 'klasronde') { krKey = ''; krTick(true); } if (k === 'strook') { vkKey = ''; vkTick(true); } if (k === 'laatzien') { lzKey = ''; lzTick(true); } if (k === 'eindbaas') { bbVol = -1; bbTekst = ''; lastSec = -1; bossTick(); }
     if (k === 'kast' || k.startsWith('reveal')) setTimeout(() => document.querySelectorAll('.b-lock.anim').forEach(l => l.classList.add('go')), RM() ? 0 : 400);
   }
   function top() {
@@ -363,8 +373,9 @@
     else if (k === 'intro') { const { s, f } = introNu(); x = f === 'lees' ? 'Laat de klas lezen.' : f === 'stem' ? 'Typ 1 of 2: wat kiest het grootste deel? Niets typen mag ook.' : f === 'uit' ? (S.kai[s.n] ? 'Lees de zin voor. Verkeerd getypt? Typ het andere cijfer.' : 'Lees de zin voor.') : s.k === 'open' ? 'Laptops open. Het bord gaat vanzelf verder.' : 'Lees de zin voor. Het bord loopt vanzelf.'; }
     else if (k === 'login') x = 'Een laptop per tweetal. Is iedereen binnen? Spatie: de startcheck.';
     else if (k === 'startcheck') x = 'Geef geen hulp. Is de klas klaar? Spatie: briefing 1.';
+    else if (k.startsWith('brief') && S.sub < PR) x = S.sub ? 'Lees voor. Spatie: de briefing.' : 'Lees de vraag voor. De klas roept een bod. Spatie: het kaartje.';
     else if (k.startsWith('brief') && S.mode === 'video') x = (S.vid[numOf(k)] || {}).over ? 'De klas steekt vingers op. Spatie: het antwoord.' : 'Spatie: video starten of pauzeren. De video stopt vanzelf bij de gok.';
-    else if (k.startsWith('brief')) { const st = zinnen(numOf(k))[S.sub]; x = !st ? 'Lees de zin voor.' : st.mark === 'gok' ? 'De klas steekt 1 of 2 vingers op. Spatie: het antwoord.' : st.mark === 'missie' ? 'Lees voor. Spatie: de missieklok start.' : `Lees de zin voor (${S.sub + 1} van ${zinN}). Spatie: de volgende.`; }
+    else if (k.startsWith('brief')) { const st = zinnen(numOf(k))[S.sub - PR]; x = !st ? 'Lees de zin voor.' : st.mark === 'gok' ? 'De klas steekt 1 of 2 vingers op. Spatie: het antwoord.' : st.mark === 'missie' ? 'Lees voor. Spatie: de missieklok start.' : `Lees de zin voor (${S.sub + 1 - PR} van ${zinN - PR}). Spatie: de volgende.`; }
     else if (k === 'reveal3' && S.sub) x = S.sub === 1 ? 'De klas roept. Spatie: de drie tekens.' : 'Lees de laatste regel voor. Spatie: briefing 3.';
     else if (k.startsWith('reveal') && late() >= LA.telVanaf) x = wie + 'Sla het tellen over. Spatie: meteen verder.';
     else if (k.startsWith('reveal')) x = 'Tel de handen en typ het getal. Overslaan mag. Spatie: verder.';
@@ -399,6 +410,7 @@
     const k = S.phase, n = numOf(k);
     if (k === 'setup') return go('intro', 'key'); if (!stopMis()) return; // bug 3
     if (k === 'intro') return introSkip();
+    if (k.startsWith('brief') && S.mode === 'video' && S.sub < PR) { S.sub++; save(); render(); if (S.sub === PR) playVideo(); return; }
     if (k.startsWith('brief') && S.mode === 'video') { const v = $('bv'), g = S.vid[n] || {}; if (!v || g.err) return go('mis' + n, 'key');
       if (g.over) { g.over = false; $('gok').hidden = true; SFX.ding(); playVideo(); save(); hint(); return; } if (v.paused) playVideo(); else v.pause(); return; }
     if (k.startsWith('brief')) { if (S.sub >= zinN - 1) return go('mis' + n, 'key'); S.sub++; save(); zin(n); return; }
@@ -410,7 +422,7 @@
   }
   function terug() { // one step back within the phase, else the phase before
     const k = S.phase; if (k === 'intro') return introTerug(); if (k === 'klasronde') return krTerug(); if (k === 'strook') return vkTerug(); if (k === 'laatzien') return lzTerug();
-    if (k.startsWith('brief') && S.mode !== 'video' && S.sub > 0) { S.sub--; save(); return zin(numOf(k)); }
+    if (k.startsWith('brief') && S.sub > 0) { S.sub--; save(); return S.mode === 'video' ? render() : zin(numOf(k)); }
     if (k === 'reveal3' && S.sub > 0) { S.sub--; save(); return render(); }
     if (k === 'nabespreken' && (S.sub || S.k)) { if (S.sub) S.sub = 0; else { S.k--; S.sub = 2; } save(); return render(); }
     step(-1);
