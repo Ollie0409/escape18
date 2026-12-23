@@ -12,7 +12,7 @@ const OFFICIAL = /^https:\/\/((www\.)?gesetze-im-internet\.de|www\.(bmas|bibb|bu
 const DUTCH = /\b(zaak|zaken|puzzel|briefje|archiefkast|leerling(en)?|docent|tweetal|klopt|vraag|antwoord|volgende|terug|hoe|jullie|niet|geen|voor|naar|eerst|goed|fout|bron(nen)?|uur|minuten over)\b/i;
 
 async function teacher(page, slug) {
-  await page.goto(SITE() + slug + '/#docent');
+  await page.goto(SITE() + slug + '/#lehrkraft'); // the German address of #docent
   await expect(page.locator('[data-act="t-share"]')).toHaveCount(0);
   await expect(page.locator('#tshare')).toContainText('Diese Lektion sendet nichts');
   await page.locator('[data-act="t-start"]').click();

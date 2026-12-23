@@ -24,7 +24,7 @@ h1{font-size:18pt;line-height:1.05;margin:0}h2{font-size:9.8pt;margin:6px 0 2px;
 .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #f2b43c;padding-bottom:4px}.k{font-size:8pt;font-weight:700;letter-spacing:.04em;color:#00695f}
 .code{border:2px solid #10262f;border-radius:6px;padding:2px 8px;text-align:center;font-size:7.6pt}.code b{display:block;font-size:14pt;letter-spacing:.12em}
 .warn{background:#fff3cd;border:1.5px solid #f2b43c;border-radius:5px;padding:3px 7px;margin:5px 0 2px}.cols{display:flex;gap:12px}.cols>div{flex:1}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #b9c6c8;padding:2px 5px;text-align:left;vertical-align:top}th{background:#e6efee}.m{white-space:nowrap;font-weight:700}
+table{border-collapse:collapse;width:99.7%}th,td{border:1px solid #b9c6c8;padding:2px 5px;text-align:left;vertical-align:top}th{background:#e6efee}.m{white-space:nowrap;font-weight:700}
 .foot{margin-top:5px;border-top:1px solid #b9c6c8;padding-top:3px;font-size:7.3pt;color:#41555c}"""
 SHORT = {'Start im Plenum': 'Geschichte erzählen. Noch keine Zahl und keine Frist nennen.', 'Einloggen und Rollen': 'Link oder QR-Code. Zu zweit: links liest vor, rechts klickt. Wechsel je Fall.',
          'Startcheck': 'Vier Fragen und eine Kontrollfrage. Keine Hinweise geben.', 'Vier Fälle': 'Timer 24 Minuten. Herumgehen, bei Bedarf auf die Regel zeigen, nicht auf die Antwort. Schnelle Teams: Bonusrätsel, Endgegner.',
@@ -49,14 +49,14 @@ def sheet(L, build):
 <div class="top"><div><p class="k">ESCAPE 18 · LEHRKRÄFTEBLATT · {esc(T['level'])}</p><h1>{esc(L['title'])}</h1></div><div class="code">Code des Schranks<b>{code}</b></div></div>
 <p class="warn"><b>Demofassung.</b> Noch in keiner Klasse getestet. Von keiner deutschen Lehrkraft und keiner Rechtsanwältin oder Steuerberaterin geprüft. Regeln und Beträge: mit amtlichen Quellen und der Verbraucherzentrale verglichen, Stand 23. Dezember 2026.</p>
 <div class="cols"><div><h2>Kurz gesagt</h2><p>{esc(L['lead'])}</p><p><b>Dauer:</b> 45 Minuten. <b>Form:</b> zu zweit an einem Gerät. <b>Alter:</b> etwa 16 bis 22. <b>Sprache:</b> B1. <b>Daten:</b> keine Anmeldung, es wird nichts gesendet.</p></div>
-<div><h2>Vorbereiten (10 Minuten)</h2><ol><li>Link öffnen, hinten <b>#docent</b> anhängen: Das ist Ihr Bildschirm.</li><li>Lösungsblatt und Zettel „Mein nächster Schritt“ drucken.</li><li>In der Klasse auf Lektion starten tippen und die Tafelansicht zeigen.</li></ol></div></div>
+<div><h2>Vorbereiten (10 Minuten)</h2><ol><li>Link öffnen, hinten <b>#lehrkraft</b> anhängen: Das ist Ihr Bildschirm.</li><li>Lösungsblatt und Zettel „Mein nächster Schritt“ drucken.</li><li>In der Klasse auf Lektion starten tippen und die Tafelansicht zeigen.</li></ol></div></div>
 <h2>Lernziele</h2><ol>{''.join('<li>' + esc(g.strip()) + '</li>' for g in goals)}</ol>
 <h2>Bezug zu den Bildungsplänen NRW, Fachklassen des dualen Systems</h2><table><tr><th>Fach</th><th>Anforderungssituation</th><th>Worum es geht</th><th>Fall</th></tr>{''.join(rows)}</table>
 <p style="font-size:7.5pt;margin-top:2px">Gelesen: {esc(hefte)} (beide RdErl. vom 31.07.2023, berufsbildung.nrw.de). Andere Fachbereiche haben eigene Hefte. Bitte die Nummern im Plan Ihres Bildungsgangs prüfen.</p>
 <h2>Ablauf</h2><table><tr><th>Minute</th><th>Was</th><th>Wie</th></tr>{plan}</table>
 <h2>Besprechung: {esc(m.group(1))}</h2><ol>{aus}</ol>
-<h2>Achtsam sein</h2><ul>{''.join('<li>' + esc(c) + '</li>' for c in T['care'][:3])}</ul>
-<p class="foot">Lizenz: CC BY-NC-SA 4.0. Kein Rechts-, Steuer- oder Finanzrat. Kontakt: [Projekt-E-Mail], [Name Stiftung], [Anschrift] (noch offen). Stand der Prüfung: Seite stand.html. Lektions-Build {esc(build)}.</p></body></html>"""
+<h2>Bitte beachten</h2><ul>{''.join('<li>' + esc(c) + '</li>' for c in T['care'][:3])}</ul>
+<p class="foot">Lizenz: CC BY-NC-SA 4.0. Keine Rechts-, Steuer- oder Finanzberatung. Kontakt: [Projekt-E-Mail], [Name Stiftung], [Anschrift] (noch offen). Stand der Prüfung: Seite stand.html. Lektions-Build {esc(build)}.</p></body></html>"""
 
 
 def main(slugs):

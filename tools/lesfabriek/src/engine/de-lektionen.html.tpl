@@ -1594,7 +1594,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     classCode: 'Klassencode', newCode: 'Neuer Klassencode (neue Klasse)', startLesson: 'Lektion starten', startNote: 'Tippen Sie auf Lektion starten. Dann sehen Sie den Klassencode, den kurzen Link und einen QR-Code für die Lernenden.', audMore: 'Mehr über diese Lektion',
     toPupil: 'Zum Bildschirm der Lernenden', tSub: (m, lv) => `Escape 18 · ${lv || 'Berufskolleg'} · Teams · ${m} Minuten`, startTitle: 'So starten Sie',
     steps: ['Öffnet den kurzen Link oben.', 'Gebt den Klassencode ein.', 'Spielt zu zweit an einem Bildschirm und tippt auf Start.'],
-    planH: 'Stundenverlauf', goal: 'Ziel:', colMin: 'Min.', colWhat: 'Was', colHow: 'Wie', colLessonMin: 'Minute', colDur: 'Dauer', planRange: (a, b) => `${a} bis ${b}`, planDur: n => `${n} Min.`, planMoment: 'Moment', planTotal: n => `Gesamt: ${n} Minuten.`, tipH: 'Tipp für die Lehrkraft', careH: 'Achtsam sein', careTop: n => `Achtsam sein (${n} ${n === 1 ? 'Punkt' : 'Punkte'})`, needs: 'Sie brauchen:', print: 'Lösungsblatt drucken', discussH: 'Besprechung je Fall', core: 'Kernpunkt',
+    planH: 'Stundenverlauf', goal: 'Ziel:', colMin: 'Min.', colWhat: 'Was', colHow: 'Wie', colLessonMin: 'Minute', colDur: 'Dauer', planRange: (a, b) => `${a} bis ${b}`, planDur: n => `${n} Min.`, planMoment: 'Moment', planTotal: n => `Gesamt: ${n} Minuten.`, tipH: 'Tipp für die Lehrkraft', careH: 'Bitte beachten', careTop: n => `Bitte beachten (${n} ${n === 1 ? 'Punkt' : 'Punkte'})`, needs: 'Sie brauchen:', print: 'Lösungsblatt drucken', discussH: 'Besprechung je Fall', core: 'Kernpunkt',
     showAnswers: 'Lösungen zeigen', lockCode: 'Code des Aktenschranks:', closeH: 'Abschluss', debriefNote: 'Die Teams sehen diese Fragen auf ihrem Schlussbildschirm:', teacherTitle: 'Für die Lehrkraft: ',
     noscript: 'Diese Lektion funktioniert nur mit eingeschaltetem JavaScript.',
     keyWarn: 'Nicht an der Tafel zeigen', keyWarnLong: 'Nicht an der Tafel zeigen. Öffnen Sie das nur auf Ihrem eigenen Bildschirm oder wenn die Tafel aus ist.', allAnswersH: 'Alle Lösungen und der Code des Aktenschranks',
@@ -1969,6 +1969,8 @@ window.E18_LESSON=@@E18_LESSON@@;
   const urlCode = (params.get('klas') || '').trim().toUpperCase();
   // Teacher route (review 1 Dec 2026, R3): the teacher screen, the board and the answers only with #docent or #bord in the address, as in
   // every teacher document. Without it the pupil start screen has no "Voor de docent" button and render() never shows the teacher screen.
+  const hashDe = () => { if (location.hash === '#lehrkraft') try { history.replaceState(null, '', '#docent'); } catch (e) { /* file:// */ } };
+  hashDe(); window.addEventListener('hashchange', hashDe, true);
   const teacherRoute = () => location.hash === '#docent' || location.hash === '#bord';
   // Pupil logging (privacy fix 15 Nov 2026): only after the teacher chose Ja, so only under a Ja class code (from the link or typed).
   // Never with &log=0, never without a class code (the plain lesson URL: no teacher consent), never under a Nee code (five digits, see

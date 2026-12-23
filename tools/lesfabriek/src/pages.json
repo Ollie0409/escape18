@@ -236,14 +236,14 @@
  },
  "de-auf-eigenen-beinen": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-auf-eigenen-beinen-v2.0-20261223-4775832",
+  "build": "de-auf-eigenen-beinen-v2.0-20261223-9932736",
   "data_sha1": "0e2aad2d652e9d158d67a740b8288e606f00bd70",
-  "engine_sha1": "4419b92f64e75733357b64ae581fe97bf39b9386"
+  "engine_sha1": "4a1c35d0809814dc092cf59f40ee9de09a96e072"
  },
  "de-erstes-gehalt": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-erstes-gehalt-v1.0-20261223-462b6d7",
+  "build": "de-erstes-gehalt-v1.0-20261223-4a192d9",
   "data_sha1": "e3488f7db4235bbc5a4b3ffee6f956fee1f99668",
-  "engine_sha1": "4419b92f64e75733357b64ae581fe97bf39b9386"
+  "engine_sha1": "4a1c35d0809814dc092cf59f40ee9de09a96e072"
  }
 }
