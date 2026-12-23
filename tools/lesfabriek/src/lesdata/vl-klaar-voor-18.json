@@ -1888,7 +1888,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.5",
+ "lessonVersion": "1.6",
  "changes": [
   {
    "v": "1.0",
@@ -1914,6 +1914,11 @@
    "v": "1.5",
    "date": "2026-12-23",
    "text": "Kortere teksten na het tijdmodel (32 plekken, zelfde feiten, checks en codes); klastimer van 24 minuten."
+  },
+  {
+   "v": "1.6",
+   "date": "2026-12-23",
+   "text": "Korte knoppen in de sorteerpuzzels, de titel breekt niet meer af en het eindscherm heeft geen blok voor de klasstrook meer."
   }
  ],
  "boss": {

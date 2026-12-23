@@ -30,7 +30,7 @@ test('vl-klaar-voor-18: noindex, not listed, sources official and dated, Flemish
   await expect(page.locator('#e18-ra-toggle')).toBeVisible();
   const L = await lessonData(page);
   expect(L.title).toBe('Klaar voor 18');
-  expect(L.lessonVersion).toBe('1.5');
+  expect(L.lessonVersion).toBe('1.6');
   expect(L.teacher.level).toBe('Derde graad secundair onderwijs (Vlaanderen)');
   const srcs = Object.values(L.sources);
   expect(srcs.length).toBeGreaterThanOrEqual(15);
@@ -84,7 +84,7 @@ test('vl-klaar-voor-18: a pair plays prologue, cases, cabinet 3861, end check an
   await p.goto(t.link);
   const L = await lessonData(p);
   expect(L.slug).toBe(SLUG);
-  const seen = await playLesson(p, L, { boss: 'play', bossOpts: { stay: false } });
+  const seen = await playLesson(p, L, { boss: 'play', bossOpts: { stay: false } }); // v1.3: ends on step 1 (nothing can be sent)
   for (const v of ['pro', 'intro', 'recall', 'q', 'lock', 'boss', 'win']) expect(seen, v).toContain(v);
   expect(seen.filter(v => v === 'recall')).toHaveLength(3);
   await expect(p.locator('#app')).toContainText('Eindbaas: het spreekuur');
@@ -120,7 +120,7 @@ test('vl-klaar-voor-18: leerkrachtenscherm in Flemish: leerkracht, verbetersleut
 
 test('vl-klaar-voor-18: leerkrachtenblad.pdf has title, code, sources date and a placeholder for the report address; privacy page is a concept', async () => {
   const t = execFileSync('pdftotext', ['-q', REPO + '/' + SLUG + '/leerkrachtenblad.pdf', '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
-  for (const s of ['leerkrachtenblad', 'klaar voor 18', '3861', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-klaar-voor-18-v1.5-']) expect(t.toLowerCase(), s).toContain(s);
+  for (const s of ['leerkrachtenblad', 'klaar voor 18', '3861', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-klaar-voor-18-v1.6-']) expect(t.toLowerCase(), s).toContain(s);
   expect(t.toLowerCase()).not.toMatch(/docent/);
   expect(t).not.toMatch(/@gmail\.com/);
   expect(fs.existsSync(REPO + '/' + SLUG + '/docent.pdf')).toBe(false);
