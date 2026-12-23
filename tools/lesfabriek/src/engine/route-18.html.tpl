@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-jp0KJEgsoL+DMUeSJ3W3rrx5yeb+qPa5MXBB+IC6FnA=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-Bkny/gDV8jaAZ/cHQiCf233LdODrQzoORvl8/Aiklz0=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -972,7 +972,7 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .v13-conf{align-items:center;gap:10px}.v13-confq{font-weight:700;margin-right:2px}.v13-conf .btn{min-width:112px}.btn.v13-gok{background:var(--panel);color:var(--ink);border-color:var(--ink)}.btn.v13-gok:disabled{opacity:.6}
 .esc-card[data-act="pick"][aria-pressed="true"],.esc-card.sel{border-color:var(--teal);background:var(--teal-soft)}
 .v13-bolt{width:22px;height:22px;fill:#f2b43c;stroke:#7a5200;stroke-width:1.2;stroke-linejoin:round;flex:none}
-.v13-volt,.v13-cel{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:800}.v13-volt .v13-bolt{fill:#2a1d00;stroke:none}.v13-cel{background:var(--teal);color:var(--teal-ink)}
+.v13-volt,.v13-cel{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin:0;padding:6px 14px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:800}.v13-volt .v13-bolt{fill:#2a1d00;stroke:none}.v13-cel{background:var(--teal);color:var(--teal-ink)}
 .v13-zm{margin:0;padding:8px 12px;border-radius:12px;background:var(--warn-soft);border-left:5px solid var(--warn);font-weight:600}.v13-zm.ok{background:var(--sunk);border-left-color:var(--teal)}
 .v13-znudge{margin:0;font-weight:600}.v13-jk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}.v13-jk.on{padding:8px 12px;border-radius:12px;background:var(--sunk);font-weight:600}.v13-jk .btn{display:inline-flex;align-items:center;gap:8px}
 .v13-jkc{width:20px;height:20px;flex:none}.v13-jkc rect{fill:#fffdf4;stroke:#2a1d00;stroke-width:1.6}.v13-jkc path{fill:#d0453b}
@@ -983,7 +983,9 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .v13-call{max-width:780px;border:2px solid var(--teal)}.v13-callh{display:flex;gap:16px;align-items:center}.v13-callh h2,.v13-callh p{margin:0}.v13-ph{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--teal);flex:none}.v13-ph svg{width:34px;height:34px;fill:var(--teal-ink)}
 .v13-ph.ring{animation:v13ring .9s ease-in-out 2}@keyframes v13ring{0%,60%,100%{transform:none}10%,30%{transform:rotate(-14deg) scale(1.06)}20%,40%{transform:rotate(14deg) scale(1.06)}}
 .v13-say{position:relative;margin:0;padding:12px 16px;border-radius:4px 16px 16px 16px;background:var(--teal-soft);font:700 19px/1.4 var(--body)}
-.esc-card.v13-good,.esc-card.v13-good:disabled{opacity:1;text-decoration:none;border-color:var(--ok);background:var(--ok-soft);border-bottom-width:4px}
+.v13-call .esc-card:disabled:not(.tried),.v13-spoed .esc-card:disabled:not(.tried){text-decoration:none;border-color:var(--line)}
+.r18-open .btn.ghost#opennext{background:transparent;color:#fff;border-color:#fffc}
+.esc-card.v13-good,.v13-call .esc-card.v13-good:disabled,.v13-spoed .esc-card.v13-good:disabled{opacity:1;text-decoration:none;border-color:var(--ok);background:var(--ok-soft);border-bottom-width:4px}
 .v13-veeg{display:grid;gap:10px}.v13-veegn{display:flex;align-items:center;gap:10px;margin:0;font-weight:700}.v13-dots{display:inline-flex;gap:6px}.v13-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.v13-dots i.on{background:var(--teal)}.v13-dots i.now{background:var(--sun);transform:scale(1.25)}
 .v13-veegt{margin:0;font:700 clamp(20px,2.2vw,25px)/1.35 var(--body)}.v13-veegt:focus{outline:none}.v13-veeg .vf-b{font-size:18px}.v13-rev{margin:0;font-weight:700}.v13-rev:focus{outline:none}
 html.v13 .esc-qv .vl-pin{font-size:15px}
@@ -2351,7 +2353,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const v13GuideLeft = i => { const g = L.guideAt && L.guideAt[i]; return g == null ? null : Math.max(0, LIMIT_MIN * 60 - g * 60); };
   const v13Behind = () => { const r = S.run, g = r && L.guideAt && L.guideAt[r.ri]; return !!(r && r.t0 && g != null && (S.view === 'intro' || S.view === 'q') && elapsed() > g * 60 + (X13.paceSec || 60)); };
   function v13Clock() {
-    const r = run(), left = v13Left(), at = S.view === 'lock' ? null : v13GuideLeft(r.ri);
+    const r = run(), left = v13Left(), at = S.view === 'lock' || S.view === 'spoed' ? null : v13GuideLeft(r.ri);
     return `<span class="v13-clock${left <= 120 ? ' low' : ''}" id="v13clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="sr">${esc(t('v13ClockSr'))} </span><b id="v13left" role="timer">${mmss(left)}</b>${at != null ? `<small id="v13guide">${esc(t('v13Guide', r.ri + 1, mmss(at)))}</small>` : ''}</span>`;
   }
   // The pacing line and the one-minute line are two parts, each at most once on the screen (v13Tick adds a part only when its own id is absent:
@@ -2783,7 +2785,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const al = (tr, x) => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + v13IcsE(x), 'TRIGGER:' + tr, 'END:VALARM'], sum = v13StepTxt(pl) + (pl.where ? ': ' + pl.where : '');
     let L1 = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Escape 18//Route 18//NL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:stap-${uid}@escape18`, 'DTSTAMP:' + st, 'DTSTART:' + v13Ymdt(pl.when, pl.time), 'DTEND:' + v13End1(pl.when, pl.time), 'SUMMARY:' + v13IcsE(sum)]
       .concat(pl.place ? ['LOCATION:' + v13IcsE(pl.place)] : [], ob ? ['DESCRIPTION:' + v13IcsE(ob[1])] : [], al('-P1D', t('v13Al1') + ' ' + sum), al('-PT1H', t('v13Al2') + ' ' + sum), ['END:VEVENT']);
-    if (g && !g.past) { const e = new Date(g.when.dt.getFullYear(), g.when.dt.getMonth(), g.when.dt.getDate() + 1), x = t('v13Dead'); L1 = L1.concat(['BEGIN:VEVENT', `UID:datum-${uid}@escape18`, 'DTSTAMP:' + st, 'DTSTART;VALUE=DATE:' + v13Day(g.when.dt), 'DTEND;VALUE=DATE:' + v13Day(e), 'SUMMARY:' + v13IcsE(x), 'DESCRIPTION:' + v13IcsE(((X13.transfer || {}).why || {})[me.tr.route] + (g.when.we ? ' ' + t('v13TrWeekend') : ''))], al('-P13DT8H', x), al('-P1DT8H', x), ['END:VEVENT']); }
+    if (g && !g.past) { const e = new Date(g.when.dt.getFullYear(), g.when.dt.getMonth(), g.when.dt.getDate() + 1), x = t('v13Dead'); L1 = L1.concat(['BEGIN:VEVENT', `UID:datum-${uid}@escape18`, 'DTSTAMP:' + st, 'DTSTART;VALUE=DATE:' + v13Day(g.when.dt), 'DTEND;VALUE=DATE:' + v13Day(e), 'SUMMARY:' + v13IcsE(x), 'DESCRIPTION:' + v13IcsE(String(((X13.transfer || {}).why || {})[me.tr.route] || '').replace(/ Dat is regel \d van zaak \d\./, '') + (g.when.we ? ' ' + t('v13TrWeekend') : ''))], al('-P13DT8H', x), al('-P1DT8H', x), ['END:VEVENT']); }
     return L1.concat(['END:VCALENDAR']).map(v13Fold).join('\r\n') + '\r\n';
   }
   function v13IcsGo() { const me = v13Me(run()); if (!me.plan || !me.plan.made) return; const u = URL.createObjectURL(new Blob([v13Ics(me)], { type: 'text/calendar;charset=utf-8' })), a = document.createElement('a'); a.href = u; a.download = 'mijn-stap.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);

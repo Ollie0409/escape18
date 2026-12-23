@@ -45,6 +45,11 @@ async function toView(p, L, sel, opts = {}) {
   throw new Error('not reached: ' + sel);
 }
 
+// Doe het nu (step 3 of the end screen): the pupil's own date, the look-up, the plan
+async function doTr(p, route, year, date) { await p.locator(`input[name="v13route"][value="${route}"]`).check(); await p.locator(`input[name="v13year"][value="${year}"]`).check(); await p.locator(`input[name="v13date"][value="${date}"]`).check(); await p.locator('form[data-v13form="tr"] button[type="submit"]').click(); }
+async function doLook(p, found) { await p.locator('#v13tolook').click(); await p.locator(`input[name="v13found"][value="${found}"]`).check(); await p.locator('form[data-v13form="look"] button[type="submit"]').click(); }
+async function doPlan(p, when, { where = '', time, place = 'thuis' } = {}) { await p.locator('#v13when').fill(when); if (where) await p.locator('#v13where').fill(where); if (time) await p.locator('#v13time').fill(time); await p.locator(`input[name="v13place"][value="${place}"]`).check(); await p.locator('form[data-v13form="plan"] button[type="submit"]').click(); }
+
 // ---------- what is measured: byte for byte ----------
 test('v1.3 keeps the start and end check byte for byte, lock code 4379, the event whitelist and the analysis; version route-18-v1.3-', async ({ page }) => {
   const html = PAGE(), raw = rawBlob(html), L = JSON.parse(raw), src = SRC();
@@ -96,14 +101,15 @@ test('no lesson on the test: checkoverlap finds nothing in v1.3 (goals, examples
   const L = SRC(); expect(JSON.stringify([L.rooms, L.v13, L.prologue])).not.toMatch(/[\u2013\u2014]/);
 });
 
-test('less text: every case has fewer words than in v1.2 (case 1 at least 20 percent; 2 at least 20 percent without the new scam moment; 3 and 4 at least 10 percent)', () => {
-  const SKIP = new Set(['sources', 'sourceNone', 'id', 'type', 'layout', 'correct', 'pointTo', 'teacherNote', 'teacherDetail', 'discuss', 'icon', 'digit', 'sheet', 'keepOrder', 'bonus', 'short', 'clue', 'level', 'recallFirst', 'tab', 'key', 'rooms']);
+test('text: the standard path of each case (no bonus puzzle, only the documents it uses) stays about as long as in v1.2, with the new steps in it; less jargon (no bsa, no OER)', () => {
+  // 23 Dec 2026: Waarom?, the phone calls and the swipe puzzle of case 4 brought back most of the words that v1.3 of 20 Dec cut; this test only keeps it from growing.
+  const SKIP = new Set(['sources', 'sourceNone', 'id', 'type', 'layout', 'correct', 'pointTo', 'teacherNote', 'teacherDetail', 'discuss', 'icon', 'digit', 'sheet', 'keepOrder', 'bonus', 'short', 'clue', 'level', 'recallFirst', 'tab', 'key', 'rooms', 'zm']);
   const W = x => typeof x === 'string' ? (x.match(/\S+/g) || []).length : Array.isArray(x) ? x.reduce((a, y) => a + W(y), 0) : x && typeof x === 'object' ? Object.entries(x).reduce((a, [k, v]) => a + (k.startsWith('_') || SKIP.has(k) ? 0 : W(v)), 0) : 0;
-  const words = (R, noScam) => { const y = Object.assign({}, R); if (noScam && y.v13) { y.v13 = Object.assign({}, y.v13); delete y.v13.scam; } return W(y); };
+  const std = R => { const q = R.questions.filter(Q => !Q.bonus), used = new Set(q.flatMap(Q => Q.docs || Object.keys(R.docs || {}))); return Object.assign({}, R, { questions: q, docs: Object.fromEntries(Object.entries(R.docs || {}).filter(([k]) => used.has(k))) }); };
   const old = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'route-18-v12.json'), 'utf8')).rooms, now = SRC().rooms;
-  const r = now.map((R, i) => words(R, i === 1) / words(old[i]));
-  test.info().annotations.push({ type: 'words per case, v1.3 / v1.2', description: now.map((R, i) => `${R.id}: ${words(R)} / ${words(old[i])}`).join('; ') });
-  expect(r[0]).toBeLessThanOrEqual(0.8); expect(r[1]).toBeLessThanOrEqual(0.8); expect(r[2]).toBeLessThanOrEqual(0.9); expect(r[3]).toBeLessThanOrEqual(0.9);
+  test.info().annotations.push({ type: 'words on the standard path per case, v1.3 / v1.2', description: now.map((R, i) => `${R.id}: ${W(std(R))} / ${W(std(old[i]))}`).join('; ') });
+  now.forEach((R, i) => expect(W(std(R)) / W(std(old[i])), R.id).toBeLessThanOrEqual(1.1));
+  const pupils = JSON.stringify(now.map(({ teacherNote, teacherDetail, _bron, ...R }) => R)); expect(pupils).not.toMatch(/\bbsa\b|\bOER\b/i);
 });
 
 // ---------- goals, example, level ----------
@@ -135,12 +141,12 @@ test('class clock and guide time on the pupil screen; a pacing line when behind;
   const L = await lessonData(p);
   await playLesson(p, L, { stopAt: 'pro' });
   await p.locator('#progo').click();
-  await expect(p.locator('#v13left')).toHaveText(/^2[34]:\d\d$/);
-  await expect(p.locator('#v13guide')).toHaveText('zaak 1 klaar bij 19:00');
+  await expect(p.locator('#v13left')).toHaveText(/^(20:00|19:\d\d)$/);
+  await expect(p.locator('#v13guide')).toHaveText('zaak 1 klaar bij 15:00');
   await expect(p.locator('#v13pace')).toHaveCount(0);
   await p.clock.fastForward('06:30'); await p.clock.runFor(600);
   await expect(p.locator('#v13pace')).toBeVisible();
-  await expect(p.locator('#v13left')).toHaveText(/^17:\d\d$/);
+  await expect(p.locator('#v13left')).toHaveText(/^13:\d\d$/);
   await expect(p.locator('#v13warn')).toHaveCount(0);
   const [m1, s1] = (await p.locator('#v13left').textContent()).trim().split(':').map(Number);
   await p.clock.fastForward((m1 * 60 + s1 - 30) * 1000); await p.clock.runFor(600); // half a minute left: "Nog 1 minuut!", still on the puzzle
@@ -176,7 +182,7 @@ test('Nog 1 minuut! shows once, also when the pacing line comes in the same mome
 });
 
 // ---------- sound ----------
-test('sound: off by default on the pupil screen (control room, 20 Dec 2026) with a clear switch to turn it on (one flag on the device); WebAudio tones on right and wrong once on; off on the board; no audio file is loaded', async ({ page, context }) => {
+test('sound: off by default on the pupil screen (control room, 20 Dec 2026) with a clear switch to turn it on (one flag on the device); WebAudio tones on right and wrong once on; on by default on the board with one switch (23 Dec 2026); no audio file is loaded', async ({ page, context }) => {
   await context.addInitScript(() => {
     window.__tones = 0; const A = window.AudioContext;
     window.AudioContext = function () { const a = new A(); const o = a.createOscillator.bind(a); a.createOscillator = () => { window.__tones++; return o(); }; return a; };
@@ -203,9 +209,10 @@ test('sound: off by default on the pupil screen (control room, 20 Dec 2026) with
   // the choice holds on this device: on stays on after a reload
   p.on('dialog', d => d.accept()); // the page asks before leaving mid-escape
   await p.locator('#v13snd').click(); await p.reload(); await expect(p.locator('#v13snd')).toHaveAttribute('aria-pressed', 'true');
-  // the board: its own switch, off
+  // the board: its own switch, on by default (23 Dec 2026)
   await page.goto(SITE() + 'route-18/#docent'); await page.locator('[data-act="t-share"][data-v="nee"]').click(); await page.locator('[data-act="proj"]').first().click();
-  await expect(page.locator('#v13bsnd')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#v13bsnd')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#v13bsnd').click(); await expect(page.locator('#v13bsnd')).toHaveAttribute('aria-pressed', 'false');
 });
 
 // ---------- tabs, Controleer in view, screen height ----------
@@ -223,7 +230,7 @@ test('documents as tabs (arrow keys, Home, End); Toon waar het staat opens the r
       // MUST 1 (grade 20 Dec 2026): no option text is cut off at 1366 px ("15 janu" in case 3, puzzle 1)
       const clipped = await p.evaluate(() => [...document.querySelectorAll('#app .opt span')].filter(e => e.getClientRects().length && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim() + ' ' + e.clientWidth + '<' + e.scrollWidth));
       expect(clipped, Q.id).toEqual([]);
-      const ok = p.locator('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"]');
+      const ok = p.locator('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"]').first();
       if (await ok.count()) { const b = await ok.boundingBox(); expect(b.y + b.height, Q.id).toBeLessThanOrEqual(768 + 1); }
       if (await p.locator('[role="tablist"]').count()) {
         const tabs = p.locator('[role="tab"]'), first = tabs.first(); await first.focus(); await p.keyboard.press('ArrowRight');
@@ -296,7 +303,7 @@ test('the open cabinet shows what the pair saved; the end screen comes in three 
   await toView(p, L, '.v13-win');
   const h = async () => p.evaluate(() => document.documentElement.scrollHeight / innerHeight);
   // step 1: what you achieved, with the feedback taps on the same screen (no click needed: MUST 5)
-  await expect(p.locator('.v13-steps li')).toHaveText([/Wat jullie bereikten/, /Nabespreken/, /Jouw plan/]);
+  await expect(p.locator('.v13-steps li')).toHaveText([/Wat jullie bereikten/, /Nabespreken/, /Doe het nu/]);
   await expect(p.locator('.v13-steps li[aria-current="step"]')).toContainText('Wat jullie bereikten');
   expect(await h()).toBeLessThanOrEqual(1.5);
   await expect(p.locator('[data-v13tick]')).toHaveCount(3);
@@ -315,24 +322,24 @@ test('the open cabinet shows what the pair saved; the end screen comes in three 
   await expect(p.locator('#v13endh')).toBeFocused(); await expect(p.locator('#v13endh')).toHaveText('Nabespreken');
   expect(await h()).toBeLessThanOrEqual(1.5);
   await expect(p.locator('.esc-talk li')).toHaveCount(L.debrief.length); await expect(p.locator('#buddy')).toBeVisible();
-  // step 3: the transfer and the plan card
+  // step 3, Doe het nu: four small steps per pupil (date, look up, plan, calendar)
   await p.locator('#v13next').click();
-  await expect(p.locator('#v13endh')).toHaveText('Jouw plan');
-  expect(await h()).toBeLessThanOrEqual(1.5);
+  await expect(p.locator('#v13endh')).toHaveText('Doe het nu');
+  expect(await h()).toBeLessThanOrEqual(1.6);
   await p.locator('form[data-v13form="tr"] button[type="submit"]').click(); await expect(p.locator('#v13trerr')).toBeVisible();
-  await p.locator('input[name="v13route"][value="fix"]').check(); await p.locator('input[name="v13year"][value="2029"]').check(); await p.locator('input[name="v13date"][value="jan"]').check();
-  await p.locator('form[data-v13form="tr"] button[type="submit"]').click();
+  await doTr(p, 'fix', '2029', 'jan');
   await expect(p.locator('#v13trfb')).toContainText('Goed!'); await expect(p.locator('#v13trfb')).toContainText('maandag 15 januari 2029');
-  await p.locator('input[name="v13step"][value="open"]').check(); await p.locator('#v13when').fill('2030-02-13'); await p.locator('#v13where').fill('HBO-ICT');
-  await p.locator('form[data-v13form="plan"] button[type="submit"]').click();
-  await expect(p.locator('#v13card')).toContainText('Naar een open dag'); await expect(p.locator('#v13card')).toContainText('woensdag 13 februari 2030'); await expect(p.locator('#v13card')).toContainText('15 januari 2029');
+  await doLook(p, 'dag'); await expect(p.locator('input[name="v13step"][value="open"]')).toBeChecked();
+  await p.locator('form[data-v13form="plan"] button[type="submit"]').click(); await expect(p.locator('#v13planerr')).toContainText('een dag, een tijd en een plek');
+  await doPlan(p, '2030-02-13', { where: 'HBO-ICT' });
+  await expect(p.locator('#v13card')).toContainText('Naar een open dag'); await expect(p.locator('#v13card')).toContainText('woensdag 13 februari 2030, 16:00 uur, thuis'); await expect(p.locator('#v13card')).toContainText('15 januari 2029');
   await expect(p.locator('[data-act="print-plan"]')).toBeVisible();
   // kept in this tab only (sessionStorage), never in localStorage, never sent; a reload brings step 3 and the card back, the feedback is not sent again
   const local = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage)));
   expect(local).not.toContain('HBO-ICT'); expect(local).not.toContain('2030-02-13');
   expect(await p.evaluate(() => sessionStorage.getItem('e18-endrun-route-18'))).toContain('HBO-ICT');
   await p.reload();
-  await expect(p.locator('#v13endh')).toHaveText('Jouw plan'); await expect(p.locator('#v13card')).toContainText('HBO-ICT');
+  await expect(p.locator('#v13endh')).toHaveText('Doe het nu'); await expect(p.locator('#v13card')).toContainText('HBO-ICT');
   await waitQueueEmpty(p);
   const fb = mock.backend.events().filter(e => e.cls === t.code && e.type === 'pupil_feedback');
   expect(fb).toHaveLength(1); expect(Object.keys(fb[0].data).sort()).toEqual(['fun', 'learned']);
@@ -346,16 +353,16 @@ test('MUST 2: a registration date that has passed is never shown as "Jouw datum"
   const { p, L } = await pupil(context, { clockAt: '2027-01-20T09:00:00Z' });
   await toView(p, L, '.v13-win');
   await p.locator('#v13next').click(); await p.locator('#v13next').click();
-  const tr = async (route, year) => { await p.locator(`input[name="v13route"][value="${route}"]`).check(); await p.locator(`input[name="v13year"][value="${year}"]`).check(); await p.locator('input[name="v13date"][value="jan"]').check(); await p.locator('form[data-v13form="tr"] button[type="submit"]').click(); return norm(await p.locator('#v13your').textContent()); };
+  const tr = async (route, year) => { if (await p.locator('[data-v13tragain]').count()) await p.locator('[data-v13tragain]').click(); await doTr(p, route, year, 'jan'); return norm(await p.locator('#v13your').textContent()); };
   const fix27 = await tr('fix', '2027');
   expect(fix27).toContain('Jouw datum was vrijdag 15 januari 2027. Die is al voorbij.'); expect(fix27).toContain('uiterlijk zaterdag 15 januari 2028'); expect(fix27).toContain('zaterdag 1 mei 2027');
   expect(fix27).not.toContain('Jouw datum: uiterlijk');
   expect(await tr('fix', '2028')).toContain('Jouw datum: uiterlijk zaterdag 15 januari 2028.');
   expect(await tr('mbo', '2027')).toContain('Jouw datum: uiterlijk donderdag 1 april 2027.');
   await tr('fix', '2027');
+  await doLook(p, 'dag');
   await expect(p.locator('#v13when')).toHaveAttribute('min', '2027-01-20');
-  await p.locator('input[name="v13step"][value="open"]').check(); await p.locator('#v13when').fill('2027-01-19');
-  await p.locator('form[data-v13form="plan"] button[type="submit"]').click();
+  await doPlan(p, '2027-01-19');
   await expect(p.locator('#v13planerr')).toContainText('al voorbij'); await expect(p.locator('#v13card')).toHaveCount(0);
   await p.locator('#v13when').fill('2027-01-20'); await p.locator('form[data-v13form="plan"] button[type="submit"]').click();
   await expect(p.locator('#v13card')).toContainText('woensdag 20 januari 2027');
@@ -365,7 +372,7 @@ test('MUST 2: a registration date that has passed is never shown as "Jouw datum"
 test('MUST 2: after 1 May the bachelor date has passed too; the screen says to register at once and ask', async ({ context }) => {
   const { p: q, L: L2 } = await pupil(context, { clockAt: '2027-05-03T09:00:00Z' });
   await toView(q, L2, '.v13-win'); await q.locator('#v13next').click(); await q.locator('#v13next').click();
-  await q.locator('input[name="v13route"][value="bach"]').check(); await q.locator('input[name="v13year"][value="2027"]').check(); await q.locator('input[name="v13date"][value="mei"]').check(); await q.locator('form[data-v13form="tr"] button[type="submit"]').click();
+  await doTr(q, 'bach', '2027', 'mei');
   await expect(q.locator('#v13your')).toContainText('Jouw datum was zaterdag 1 mei 2027. Die is al voorbij.'); await expect(q.locator('#v13your')).toContainText('vraag of ze je nog toelaten');
 });
 
@@ -397,14 +404,14 @@ test('terugblik: one hand count "Heb je je stap gedaan?" on the teacher side, pe
   if (main) { const page1 = x => x.slice(0, x.indexOf('<div class="pb"></div>')); expect(page1(s)).toBe(page1(main)); }
 });
 
-test('slow Chromebook (CPU 4x slower): a tap to the new screen under 100 ms for a sort row, Controleer and a tab; the v1.3 code stays small', async ({ context }) => {
+test('slow Chromebook (CPU 4x slower): a tap to the new screen under 100 ms for a swipe card, Zeker and a tab; the v1.3 code stays small', async ({ context }) => {
   const { p, L } = await pupil(context);
   await p.locator('#progo').click(); await p.locator('[data-act="go-q"]').click();
   const cdp = await context.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const timed = async (sel, how = 'click') => p.evaluate(([s, h]) => new Promise(ok => { const el = document.querySelector(s); const t0 = performance.now();
     if (h === 'check') { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); } else el.click(); requestAnimationFrame(() => ok(performance.now() - t0)); }), [sel, how]);
   const Q = findQ(L, await p.locator('#qp').textContent()).Q, ms = [];
-  for (const [i] of Q.items) ms.push(await timed(`input[data-sort="${i}"][value="${Q.correct[i]}"]`, 'check'));
+  for (let k = 0; k < Q.items.length; k++) { const i = await p.locator('[data-veeg]').getAttribute('data-veeg'); ms.push(await timed(`[data-act="veeg"][data-v="${Q.correct[i]}"]`)); }
   ms.push(await timed('[data-act="sort-ok"]')); ms.push(await timed('[data-act="next-q"]'));
   if (await p.locator('[data-v13tab]').count() > 1) ms.push(await timed('[data-v13tab]:not([aria-selected="true"])'));
   test.info().annotations.push({ type: 'tap to render, ms (CPU 4x)', description: ms.map(x => Math.round(x)).join(', ') });
@@ -417,7 +424,7 @@ test('slow Chromebook (CPU 4x slower): a tap to the new screen under 100 ms for 
   const old = cut(cut(now, '  // ===== Route 18 v1.3 begin', '  // ===== Route 18 v1.3 end ====='), '/* ===== Route 18 v1.3 begin', '/* ===== Route 18 v1.3 end ===== */');
   const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
   test.info().annotations.push({ type: 'v1.3 block, gzip bytes', description: `JS ${extraJs}, CSS ${extraCss}` }); console.log('v1.3 block gzip', extraJs, extraCss);
-  expect(extraJs).toBeLessThan(17 * 1024); expect(extraCss).toBeLessThan(4 * 1024); // 17 KB since the fixes of 20 Dec 2026 (end screen kept on reload, past dates)
+  expect(extraJs).toBeLessThan(36 * 1024); expect(extraCss).toBeLessThan(9 * 1024); // 36 and 9 KB since the quick wins of 23 Dec 2026 (board, Doe het nu, forms in the cases)
 });
 
 // ---------- accessibility ----------
@@ -470,4 +477,63 @@ test.describe('v1.3 screens: axe, keyboard, reduced motion, phone', () => {
     await check('intro'); await toView(p, L, '[data-v13scam]'); await check('scam'); await toView(p, L, '.v13-win'); await check('end 1');
     await p.locator('#v13next').click(); await check('end 2'); await p.locator('#v13next').click(); await check('end 3');
   });
+});
+
+// ---------- quick wins of 23 December 2026 ----------
+test('zeker or gok: a confident error says "Je was zeker, maar ..." with the rule; the joker keeps the whole star; Waarom? before the slot opens; the answer events keep their shape', async ({ page, context, mock }) => {
+  const t = await teacherStart(page, 'route-18'); const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
+  await playLesson(p, L, { stopAt: 'pro' }); await p.locator('#progo').click(); await p.locator('[data-act="go-q"]').click();
+  const Q1 = L.rooms[0].questions[0], Q2 = L.rooms[0].questions[1];
+  await answerQ(p, Q1, false, 'z'); await expect(p.locator('#v13volt')).toBeVisible(); await expect(p.locator('.v13-cel')).toContainText('Raak!'); await p.locator('[data-act="next-q"]').click();
+  await p.locator('[data-act="pick"][data-v="d"]').click(); await expect(p.locator('[data-act="pick"][data-v="d"]')).toHaveAttribute('aria-pressed', 'true'); await p.locator('[data-act="single-ok"][data-conf="z"]').click();
+  await expect(p.locator('#nudge')).toContainText('Jullie waren zeker'); await expect(p.locator('#nudge')).not.toContainText('hbo-propedeuse'); // the rule itself comes with the answer
+  await p.locator('#jokerbtn').click(); await expect(p.locator('#v13jk')).toContainText('Joker ingezet'); await p.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]'));
+  await answerQ(p, Q2, false);
+  await expect(p.locator('#v13zm')).toHaveText(Q2.zm.d); await expect(p.locator('#stargot')).toContainText('hele ster'); await expect(p.locator('.v13-jchip')).toHaveCount(0);
+  await expect(p.locator('#v13wy')).toContainText(L.rooms[0].v13.why.start); await expect(p.locator('#v13whygo')).toBeEnabled({ timeout: 5000 }); await p.locator('#v13whygo').click();
+  await expect(p.locator('#v13said')).toContainText(L.rooms[0].v13.why.model);
+  await waitQueueEmpty(p); const ev = mock.backend.events().filter(e => e.cls === t.code && e.type === 'answer');
+  expect(ev.map(e => [e.data.q, e.data.first, e.data.tries, e.data.hint, e.data.right])).toEqual([['z1a-mails', true, 1, false, true], ['z1b-route', false, 2, false, true]]);
+  for (const e of ev) expect(Object.keys(e.data).sort()).toEqual(['choice', 'first', 'hint', 'q', 'right', 'room', 'sec', 'tries']);
+});
+
+test('phone calls about an earlier case, the time line in case 3, the spoedzaken after an early cabinet; nothing new is sent; class points on the end screen', async ({ page, context, mock }) => {
+  const t = await teacherStart(page, 'route-18'); const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
+  const seen = await playLesson(p, L, { spoed: true, stopAt: 'boss' }); // the boss is skipped below
+  expect(seen.filter(v => v === 'call')).toHaveLength(4); expect(seen.filter(v => v === 'spoed')).toHaveLength(11); // each call: the question and its answer; five cases, their answers and the end
+  await playLesson(p, L, {}); await expect(p.locator('#v13klas')).toContainText('voltreffers'); await waitQueueEmpty(p);
+  const ev = mock.backend.events().filter(e => e.cls === t.code && e.type !== 'teacher_start'), types = new Set(ev.map(e => e.type)); expect([...types].sort()).toEqual(['answer', 'check', 'end', 'lock', 'room', 'start']);
+  expect(ev.filter(e => e.type === 'answer').map(e => e.data.q)).toEqual(L.rooms.flatMap(R => R.questions.filter(Q => !Q.bonus).map(Q => Q.id)));
+});
+
+test('a pair far behind gets the short form of the next cases (one puzzle) and still opens all four slots', async ({ context }) => {
+  const { p, L } = await pupil(context, { clock: true }); await p.locator('#progo').click(); await p.clock.fastForward('06:30'); await p.clock.runFor(300);
+  for (let i = 0; i < 40 && !(await p.locator('#v13short').count()); i++) await playLesson(p, L, { maxSteps: 1 }).catch(() => {});
+  await expect(p.locator('#v13short')).toContainText('korte versie'); await expect(p.locator('#v12next')).toContainText('1 puzzel');
+  await toView(p, L, '#v13said'); await expect(p.locator('#briefje')).toHaveAttribute('aria-label', /Cijfer 9/); await expect(p.locator('#v13said')).toContainText(L.rooms[1].v13.whyShort.model);
+});
+
+test('the calendar file: made on the device, two events with two reminders each, the pupil\'s own date; per pupil its own plan', async ({ context }) => {
+  const { p, L } = await pupil(context, { clockAt: '2027-01-12T09:00:00Z' }); await toView(p, L, '.v13-win'); await p.locator('#v13next').click(); await p.locator('#v13next').click();
+  await doTr(p, 'mbo', '2027', 'apr'); await expect(p.locator('#v13tolook')).toBeVisible(); await p.locator('#v13tolook').click();
+  for (const a of await p.locator('.v13-links a').all()) { expect(await a.getAttribute('href')).toMatch(/^https:\/\/www\.(kiesmbo|studiekeuze123)\.nl\//); expect(await a.getAttribute('rel')).toContain('noopener'); }
+  await p.locator('input[name="v13found"][value="dag"]').check(); await p.locator('form[data-v13form="look"] button[type="submit"]').click(); await doPlan(p, '2027-01-20', { where: 'Zorg, niveau 4', time: '15:30', place: 'op school' });
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('#v13ics').click()]); const f = fs.readFileSync(await dl.path(), 'utf8'), u = f.replace(/\r\n /g, '');
+  expect(dl.suggestedFilename()).toBe('mijn-stap.ics'); expect(f.split('\r\n').every(x => Buffer.byteLength(x) <= 75)).toBe(true);
+  expect(u.match(/BEGIN:VEVENT/g)).toHaveLength(2); expect(u.match(/BEGIN:VALARM/g)).toHaveLength(4); expect(u).toContain('DTSTART:20270120T153000'); expect(u).toContain('SUMMARY:Naar een open dag: Zorg\\, niveau 4'); expect(u).toContain('LOCATION:op school'); expect(u).toContain('DTSTART;VALUE=DATE:20270401');
+  await p.locator('#v13swap').click(); await expect(p.locator('[data-v13who="1"]')).toHaveAttribute('aria-pressed', 'true'); await expect(p.locator('form[data-v13form="tr"]')).toBeVisible(); await expect(p.locator('input[name="v13route"]:checked')).toHaveCount(0);
+});
+
+test('eindbaas: double points in the sprint; the board: class intro without a date or a rule, the Papierberg falls and is kept after a reload, Doe het nu has its own clock', async ({ page, context }) => {
+  const { p, L } = await pupil(context); await playLesson(p, L, { stopAt: 'boss' }); await p.locator('#bossgo').click(); await expect(p.locator('#v13dbl')).toBeHidden();
+  await p.evaluate(() => { const o = Date.now, t = o(); Date.now = () => o() + 80000; }); await expect(p.locator('#v13dbl')).toBeVisible({ timeout: 3000 });
+  await page.goto(SITE() + 'route-18/#docent'); await page.locator('[data-act="t-share"][data-v="nee"]').click(); await page.locator('[data-act="t-start"]').click(); await page.locator('[data-act="proj"]').first().click();
+  expect(await page.evaluate(() => [document.documentElement.scrollWidth <= innerWidth + 1])).toEqual([true]);
+  await page.locator('[data-v13m="intro"]').click(); for (const x of L.v13.intro) expect(x.big + ' ' + x.sub).not.toMatch(/januari|april|\bmei\b|februari|studielink|numerus|gift|terugbetal/i);
+  await expect(page.locator('#v13kinh')).toHaveText(L.v13.intro[0].big); await page.locator('[data-v13k="next"]').click(); await expect(page.locator('#v13kinh')).toHaveText(L.v13.intro[1].big);
+  await page.locator('[data-v13m="berg"]').click(); await expect(page.locator('.v13-hp b')).toHaveText('nog 264 van 264');
+  await page.locator('#v13bp').fill('20'); await page.keyboard.press('Enter'); await expect(page.locator('.v13-hp b')).toHaveText('nog 244 van 264'); await page.locator('[data-v13b="s0"][data-d="1"]').click(); await expect(page.locator('.v13-hp b')).toHaveText('nog 242 van 264');
+  await page.locator('#v13bh').fill('24'); await page.keyboard.press('Enter'); await expect(page.locator('.v13-hp b')).toHaveText('nog 218 van 264');
+  await page.reload(); await expect(page.locator('.v13-hp b')).toHaveText('nog 218 van 264');
+  await page.locator('[data-v13m="doe"]').click(); await expect(page.locator('#v13dclock')).toHaveText('08:00'); await page.locator('#v13dorun').click(); await expect(page.locator('#v13dclock')).toHaveText(/07:5\d/);
 });
