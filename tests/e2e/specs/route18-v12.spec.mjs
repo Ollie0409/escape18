@@ -77,7 +77,7 @@ test('v1.2 keeps the start and end check byte for byte, lock code 4379 and the v
 test('v1.2: version route-18-v1.2-<date>-<sha>; the shared engine, the other lessons and the event whitelist are unchanged', async ({ page }) => {
   await page.goto(SITE() + 'route-18/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^route-18-v1\.2-20261223-[0-9a-f]{7}$/);
+  expect(v).toMatch(/^route-18-v1\.2-20261224-[0-9a-f]{7}$/);
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
   expect(man['route-18'].build).toBe(v);
   const shared = crypto.createHash('sha1').update(tpl('belasting-terug.html.tpl'), 'utf8').digest('hex');
