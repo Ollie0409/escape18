@@ -277,7 +277,7 @@
   // places halfway. Then "Laat zien" (laatzien) to 45:00: the partner looks at one thing, hands up, the last folder. The time runs back from 45:00.
   const VK = D.vankai, LZ = D.laatzien, sinds0 = () => (S.at - S.t0) / 1000;
   const bossSec = () => S.bossEnd ? Math.max(10, Math.min(360, (S.bossEnd - S.at) / 1000)) : 150; // the boss on the laptops ends a fixed time after mission 4
-  const lzNa = () => endAt - sinds0() >= LA.laatVol ? LA.laatSec : LA.laatKort, doeAll = () => Math.max(60, endAt - lzNa() - sinds0()), doe1 = () => doeAll() < LA.wisselVanaf; // doe1: too short to change places
+  const lzNa = () => { const rest = endAt - sinds0(); return rest >= LA.laatVol ? LA.laatSec : rest >= 200 ? LA.laatKort : 45; }, /* a class that is 8 minutes late: 45 seconds, the step itself comes first */ doeAll = () => Math.max(60, endAt - lzNa() - sinds0()), doe1 = () => doeAll() < LA.wisselVanaf; // doe1: too short to change places
   function vkHtml() {
     if (S.sub === 0) return `<div class="kai-sc vk-start"><h1>${esc(VK.start.kop)}</h1><div class="kai-rij"><div class="kai-tel af" aria-hidden="true"><small>Kai</small><b>✓</b></div><p class="vk-pijl" aria-hidden="true">→</p><div class="kai-tel" aria-hidden="true"><small>jij</small><b>?</b></div></div></div>${zinBalk(VK.start.zin)}`;
     if (S.sub === 2) return `<div class="kai-sc"><p class="kr-groot klein">${esc(VK.wissel.kop)}</p></div>${zinBalk(VK.wissel.zin)}`;

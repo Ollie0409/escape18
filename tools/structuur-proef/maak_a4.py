@@ -27,7 +27,7 @@ def main():
         (at['eindcheck'], 'Eindcheck, eindbaas', 'Geen hulp.'),
         (at['klasronde'], 'Klasronde', 'Zeg: <i>vinger boven de knop</i>. Spatie: 3, 2, 1, <b>NU</b>. Na vijf berichten: typ het aantal handen. Spatie: allemaal één klap.'),
         (at['eindscherm'], 'Feedback', 'Zeg: <i>tik nu op Verstuur</i>.'),
-        (at['nabespreken'], 'Nabespreken', 'Twee stellingen, allebei fout. Overleg, spatie: vingers, spatie: antwoord.'),
+        (at['nabespreken'], 'Nabespreken', 'Twee stellingen: de eerste klopt, de tweede niet. Overleg, spatie: vingers, spatie: antwoord.'),
         (at['strook'], 'Van Kai naar jou', 'Iedereen één echte stap: laptop, <b>eigen telefoon</b> (QR-code) of strookje. Halverwege zegt het bord: wissel.'),
         (at['laatzien'], 'Laat zien', 'Staat er een dag op? Typ de handen, spatie, het aantal leerlingen. Schrijf op: ...... van ...... Om 45:00 sluit het bord de les.'),
     ]
@@ -37,7 +37,7 @@ def main():
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Docent-A4 · Route 18 · Gok, kijk, doe</title><link rel="stylesheet" href="docent-a4.css"></head><body>
 <header><h1>Gok, kijk, doe: 45 minuten</h1>
-<p>Route 18, versie 1.2. Vier keer uitleg op het bord, dan een missie op de laptop. Onderaan het bord staat wat u doet.</p></header>
+<p>Route 18, versie 1.3b. Vier keer uitleg op het bord, dan een missie op de laptop. Onderaan het bord staat wat u doet.</p></header>
 <section class="prep"><h2>Klaarzetten: minder dan 10 minuten</h2><ul class="tick">
 <li>Lees deze A4 (3 minuten).</li>
 <li>Print per leerling één strookje <i>Mijn volgende stap</i> (pilotpakket/route-18-strookje.pdf). Leg ze klaar.</li>

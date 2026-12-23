@@ -42,8 +42,8 @@
   },
   "debrief": [
    "Klopt het of klopt het niet? Stem met je vingers: 1 is klopt, 2 is klopt niet.",
-   "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
-   "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei."
+   "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
+   "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed."
   ]
  },
  "teacherPlan": [
@@ -105,7 +105,7 @@
    "from": 36,
    "to": 38,
    "title": "Nabespreken",
-   "text": "Het bord toont twee stellingen. Iedereen overlegt en stemt tegelijk met de vingers: 1 is klopt, 2 is klopt niet. Een leerling zegt waarom, dan drukt u op spatie voor het antwoord. Allebei kloppen ze niet: vraag door waarom iemand dat zou denken. Twee reservestellingen staan op de A4. Is de klas te laat, dan kiest het bord zelf een of geen stelling, zodat de echte stap blijft."
+   "text": "Het bord toont twee stellingen. Iedereen overlegt en stemt tegelijk met de vingers: 1 is klopt, 2 is klopt niet. Een leerling zegt waarom, dan drukt u op spatie voor het antwoord. De eerste klopt, de tweede niet: die vraagt twee regels. Twee reservestellingen staan op de A4. Is de klas te laat, dan kiest het bord zelf een of geen stelling, zodat de echte stap blijft."
   },
   {
    "from": 38,
@@ -1625,21 +1625,21 @@
   ],
   "debrief": [
    [
-    "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
-    "Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan.",
-    false
+    "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
+    "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
+    true
    ],
    [
-    "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
-    "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
+    "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
+    "Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan.",
     false
    ]
   ],
   "debriefReserve": [
    [
-    "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
-    "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
-    true
+    "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
+    "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
+    false
    ],
    [
     "Met havo kun je later soms toch naar de universiteit.",

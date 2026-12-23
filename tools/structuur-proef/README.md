@@ -2,7 +2,7 @@
 
 Een andere lesstructuur voor Route 18: per zaak eerst een klasbriefing van ongeveer anderhalve minuut op het bord (met één gok voor de hele klas), dan een missie op de laptop. Vier keer. Het verhaal, de archiefkast, de eindbaas en het eindscherm van versie 1.3 blijven. Achtergrond, vergelijking van vijf structuren en scores: `lessen-fun/structuur-verkenning.md` (buiten de repo). Concept-afwijking 13 in `docs/pilot-afwijkingen.md`.
 
-**Status:** versie 1.0 is gemerged op 23 december 2026 (PR #152) en staat live op `route-18-cycli/`, nergens gelinkt, `noindex`. Versie 1.1 is een concept, niet op main. Reserveadres van 1.0: `route-18-cycli-v10/`. Zie afwijking 13 in `docs/pilot-afwijkingen.md`.
+**Status:** versie 1.0 is gemerged op 23 december 2026 (PR #152) en staat live op `route-18-cycli/`, nergens gelinkt, `noindex`. Versie 1.3b (in de code en in de events `cycli-1.2`, branch `claude/gkd-v12`) is een concept, niet op main. Reserveadres van 1.0: `route-18-cycli-v10/`. Zie afwijking 13 in `docs/pilot-afwijkingen.md`.
 
 ## De les
 
@@ -10,7 +10,7 @@ Een andere lesstructuur voor Route 18: per zaak eerst een klasbriefing van ongev
 |---|---|
 | `route-18-cycli/` | De les voor de leerlingen (en `#docent` voor het docentscherm, met de knop naar het klasbord). Gebouwd door de lesfabriek: `python3 tools/lesfabriek/build_all.py route-18-cycli` |
 | `route-18-cycli/bord.html` | Het klasbord voor de computer van het digibord: klastijd, intro, briefings per zin, gok, missieklok, slot dat opengaat, kast, eindcheck, eindbaas, klas tegen de Papierberg, nabespreking, Doe het nu. Geen verbinding met de laptops |
-| `route-18-cycli/docent-a4.pdf` (en `.html`) | De docent-A4: klaarzetten in minder dan 10 minuten (met "geluid via het bord werkt"), minuut voor minuut, toetsen, als het anders loopt, de vier stellingen |
+| `route-18-cycli/docent-a4.pdf` (en `.html`) | De docent-A4: klaarzetten in minder dan 10 minuten (met "geluid via het bord werkt"), minuut voor minuut, toetsen, als het anders loopt, de twee stellingen en twee als reserve |
 | `route-18-cycli/voorleesscript.html` (en `.pdf`) | Het script van de vier briefings om voor te lezen (zonder geluid of video) |
 
 Minuutplan van 1.2 (`cycli.plan` in de lesdata, `route-18-cycli/bord-data.js`): Kai is net 18 0:00, inloggen 2:00, startcheck 4:00, briefing 1 6:00, missie 1 7:32, briefing 2 11:15, missie 2 12:59, nepmail 16:49, briefing 3 17:22, missie 3 18:50, briefing 4 21:53, missie 4 23:13, archiefkast 25:58, eindcheck 27:57, eindbaas 29:57, klasronde 33:30, feedback 35:15, nabespreken (twee stellingen) 36:00, Van Kai naar jou 38:30, Laat zien 43:30, einde 45:00. Vanaf de archiefkast loopt het bord vanzelf, behalve de start van de klasronde en de stellingen.

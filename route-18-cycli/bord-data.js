@@ -581,21 +581,21 @@ window.E18_BORD = {
  },
  "debrief": [
   [
-   "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
-   "Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan.",
-   false
+   "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
+   "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
+   true
   ],
   [
-   "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
-   "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
+   "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
+   "Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan.",
    false
   ]
  ],
  "debriefReserve": [
   [
-   "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
-   "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
-   true
+   "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
+   "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
+   false
   ],
   [
    "Met havo kun je later soms toch naar de universiteit.",

@@ -1785,8 +1785,8 @@
  ],
  "debrief": [
   "Klopt het of klopt het niet? Stem met je vingers: 1 is klopt, 2 is klopt niet.",
-  "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
-  "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei."
+  "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
+  "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed."
  ],
  "plan": {
   "intro": "Maak je eigen plan. Kies één ding dat je gaat doen, en zet er een datum bij. Zeg je plan tegen je maatje.",
@@ -1932,7 +1932,7 @@
     "from": 36,
     "to": 38,
     "title": "Nabespreken",
-    "text": "Het bord toont twee stellingen. Iedereen overlegt en stemt tegelijk met de vingers: 1 is klopt, 2 is klopt niet. Een leerling zegt waarom, dan drukt u op spatie voor het antwoord. Allebei kloppen ze niet: vraag door waarom iemand dat zou denken. Twee reservestellingen staan op de A4. Is de klas te laat, dan kiest het bord zelf een of geen stelling, zodat de echte stap blijft."
+    "text": "Het bord toont twee stellingen. Iedereen overlegt en stemt tegelijk met de vingers: 1 is klopt, 2 is klopt niet. Een leerling zegt waarom, dan drukt u op spatie voor het antwoord. De eerste klopt, de tweede niet: die vraagt twee regels. Twee reservestellingen staan op de A4. Is de klas te laat, dan kiest het bord zelf een of geen stelling, zodat de echte stap blijft."
    },
    {
     "from": 38,
@@ -2129,12 +2129,12 @@
     [
      "",
      "Nabespreking: twee stellingen",
-     "1: Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan. 2: Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari."
+     "1: Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug. 2: Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan."
     ],
     [
      "",
-     "Reserve: tijd over? 1. Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug. 2. Met havo kun je later soms toch naar de universiteit.",
-     "1: Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug. 2: Klopt. Via het hbo en de propedeuse kan het soms, vaak met extra vakken."
+     "Reserve: tijd over? 1. Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei. 2. Met havo kun je later soms toch naar de universiteit.",
+     "1: Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari. 2: Klopt. Via het hbo en de propedeuse kan het soms, vaak met extra vakken."
     ]
    ],
    "after": "Start- en eindcheck vorm A: vraag 1 Naar het mbo, het hbo of de universiteit; vraag 2 15 januari; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Een open dag. Vorm B: vraag 1 Verder in het mbo of op het hbo; vraag 2 1 april; vraag 3 Nee, die hoef je niet terug te betalen; vraag 4 Proefstuderen."
@@ -5086,21 +5086,21 @@
   ],
   "debrief": [
    [
-    "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
-    "Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan.",
-    false
+    "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
+    "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
+    true
    ],
    [
-    "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
-    "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
+    "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
+    "Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan.",
     false
    ]
   ],
   "debriefReserve": [
    [
-    "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
-    "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
-    true
+    "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
+    "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
+    false
    ],
    [
     "Met havo kun je later soms toch naar de universiteit.",
