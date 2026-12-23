@@ -1,6 +1,6 @@
 // Prints route-18-cycli/docent-a4.html and voorleesscript.html to pdf (Chrome) and reports the page count of the A4 (must be 1).
 //   python3 -m http.server 8766 --bind 127.0.0.1 (root of the repo), then: node tools/structuur-proef/test/a4-pdf.mjs
-const { chromium } = await import('/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs');
+const { chromium } = await import(new URL('../../../tests/e2e/node_modules/playwright/index.mjs', import.meta.url));
 import fs from 'node:fs';
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/', REPO = new URL('../../../', import.meta.url).pathname;
 const b = await chromium.launch({ channel: 'chrome' }); const p = await b.newPage();

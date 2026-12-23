@@ -6,7 +6,7 @@
 //   node tools/structuur-proef/test/run-les.mjs <map> [sterk|zwak ...]
 import fs from 'node:fs';
 import { PERSONAS, makeClock, playMission, playBoss, playCheck, state, words, tap, finishMission, OVERLAP } from './speler.mjs';
-const { chromium } = await import('/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs');
+const { chromium } = await import(new URL('../../../tests/e2e/node_modules/playwright/index.mjs', import.meta.url));
 const OUT = process.argv[2] || '/tmp/les-run'; fs.mkdirSync(OUT, { recursive: true });
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/';
 const ONLY = process.argv.slice(3);

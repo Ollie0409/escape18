@@ -6,8 +6,8 @@
 //   python3 -m http.server 8766 --bind 127.0.0.1 (vanuit de root van de repo), dan: node tools/structuur-proef/test/run-missies.mjs <map>
 import fs from 'node:fs';
 import { PERSONAS, makeClock, playMission, playCheck, state, tap, startCode, finishMission, OVERLAP } from './speler.mjs';
-const { chromium } = await import('/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs');
-const AXE = fs.readFileSync('/home/claude/escape18/tests/e2e/node_modules/axe-core/axe.min.js', 'utf8');
+const { chromium } = await import(new URL('../../../tests/e2e/node_modules/playwright/index.mjs', import.meta.url));
+const AXE = fs.readFileSync(new URL('../../../tests/e2e/node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const OUT = process.argv[2] || '/tmp/missies'; fs.mkdirSync(OUT, { recursive: true });
 const ONLY = process.argv.slice(3), RUN = k => !ONLY.length || ONLY.includes(k);
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/', URL0 = BASE + 'route-18-cycli/';

@@ -24,15 +24,15 @@ REVEAL_SEC = 10     # the lock that just opened, before the next briefing
 def blokken(z):
     p = os.path.join(PROEF, 'stem', f'briefing-zaak{z}-blokken.json')
     if os.path.exists(p):
-        d = json.load(open(p, encoding='utf-8')); return d['duur'], d['blokken'], 'video'
-    V, TL, B, *_ = bouw.plan(f'zaak{z}'); return TL['duration'], B, 'schatting'
+        d = json.load(open(p, encoding='utf-8')); return d['duur'], d['blokken']
+    V, TL, B, *_ = bouw.plan(f'zaak{z}'); return TL['duration'], B
 
 
 def main(a):
     L = json.load(open(os.path.join(REPO, 'tools/lesfabriek/src/lesdata/route-18-cycli.json'), encoding='utf-8'))
     C = L['cycli']; brief = []; t = 6 * 60; plan = [['intro', 0, 'Intro op het bord'], ['login', 120, 'Inloggen'], ['startcheck', 240, 'Startcheck']]
     for i, M in enumerate(C['missions']):
-        z = i + 1; V = SB.VIDEOS[f'zaak{z}']; dur, B, bron = blokken(z)
+        z = i + 1; V = SB.VIDEOS[f'zaak{z}']; dur, B = blokken(z)
         g = next(k for k, b in enumerate(V['blocks']) if b.get('pause', 0) >= 5)          # the guess block (countdown pause)
         gb = B[g]; R = L['rooms'][i]
         script = [{'id': b['id'], 'say': ' '.join(s['say'] for s in b['segs']), 'mark': 'gok' if k == g else 'antwoord' if k == g + 1 else 'missie' if k == len(V['blocks']) - 1 else ''} for k, b in enumerate(V['blocks'])]
@@ -41,7 +41,7 @@ def main(a):
         plan.append([f'brief{z}', t, f'Briefing {z}']); t += dur + GOK_SEC
         plan.append([f'mis{z}', round(t), f'Missie {z}']); t += M['sec']
         brief.append({'n': z, 'room': R['id'], 'title': R['title'], 'icon': R['icon'], 'video': f"../assets/video/lessen/route-18-cycli/{V['name']}-stem.mp4", 'file': f"{V['name']}-stem.mp4",
-                      'dur': round(dur, 2), 'durSource': bron, 'pauseAt': round(gb['t1'] - 0.35, 2), 'sec': M['sec'], 'guess': M['guess'], 'watch': M.get('watch', ''), 'sum': M['sum'],
+                      'dur': round(dur, 2), 'pauseAt': round(gb['t1'] - 0.35, 2), 'sec': M['sec'], 'guess': M['guess'], 'watch': M.get('watch', ''), 'sum': M['sum'],
                       'turbo': M['turbo']['title'], 'steps': [s['short'] for s in M['steps']] + ([M['free']['short']] if M.get('free') else []), 'script': script})
     plan += [['kast', round(t), 'Slot 4 open, de archiefkast'], ['eindcheck', 30 * 60, 'Eindcheck'], ['eindbaas', 32 * 60, 'Eindbaas'], ['eindscherm', 34 * 60, 'Eindscherm'],
              ['nabespreken', 35 * 60, 'Nabespreken'], ['strook', 41 * 60, 'Mijn volgende stap'], ['einde', 45 * 60, 'Einde']]

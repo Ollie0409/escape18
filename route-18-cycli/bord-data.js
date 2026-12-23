@@ -122,7 +122,6 @@ window.E18_BORD = {
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak1-stem.mp4",
    "file": "briefing-zaak1-stem.mp4",
    "dur": 123.32,
-   "durSource": "video",
    "pauseAt": 61.63,
    "sec": 240,
    "guess": {
@@ -239,7 +238,6 @@ window.E18_BORD = {
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak2-stem.mp4",
    "file": "briefing-zaak2-stem.mp4",
    "dur": 115.48,
-   "durSource": "video",
    "pauseAt": 43.31,
    "sec": 240,
    "guess": {
@@ -362,7 +360,6 @@ window.E18_BORD = {
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak3-stem.mp4",
    "file": "briefing-zaak3-stem.mp4",
    "dur": 105.52,
-   "durSource": "video",
    "pauseAt": 27.67,
    "sec": 210,
    "guess": {
@@ -476,7 +473,6 @@ window.E18_BORD = {
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak4-stem.mp4",
    "file": "briefing-zaak4-stem.mp4",
    "dur": 94.96,
-   "durSource": "video",
    "pauseAt": 26.87,
    "sec": 180,
    "guess": {

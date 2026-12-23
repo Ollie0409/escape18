@@ -55,7 +55,7 @@ ref = 'origin/main' if run(['git', 'rev-parse', '--verify', '-q', 'origin/main']
 rc, changed = run(['git', 'diff', '--name-status', ref, '--'])
 rc2, untracked = run(['git', 'ls-files', '--others', '--exclude-standard'])
 OWN = ('route-18-cycli/', 'tools/structuur-proef/'); OWNF = {'tools/lesfabriek/src/engine/route-18-cycli.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-cycli.json', 'docs/pilot-afwijkingen.md', 'tools/lesfabriek/src/pages.json'}
-paths = [l.split('\t')[-1] for l in changed if l.strip()] + [u for u in untracked if u.strip() and '__pycache__' not in u]
+paths = [l.split('\t')[-1] for l in changed if l.strip()] + [u for u in untracked if u.strip() and '__pycache__' not in u and 'node_modules' not in u]
 other = [x for x in paths if not x.startswith(OWN) and x not in OWNF]
 print(f'6a. bestanden anders dan {ref} buiten deze les:', other or 0); bad += [f'buiten de les: {x}' for x in other]
 rc, d18 = run(['git', 'diff', '--stat', ref, '--', 'route-18/', 'route-18-v11/', 'tools/lesfabriek/src/lesdata/route-18.json', 'tools/lesfabriek/src/engine/route-18.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-v11.json', 'tools/lesfabriek/src/engine/route-18-v11.html.tpl'])

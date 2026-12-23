@@ -5,7 +5,7 @@
 // waarschuwing nadat iemand zelf een conceptvideo laadt. Schermafbeeldingen per fase. Telt verzoeken naar buiten (moet 0 zijn) en fouten in de console.
 //   python3 -m http.server 8766 --bind 127.0.0.1 (root van de repo), dan: BASE=http://127.0.0.1:8766/ node tools/structuur-proef/test/run-bord.mjs <map>
 import fs from 'node:fs';
-const { chromium } = await import('/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs');
+const { chromium } = await import(new URL('../../../tests/e2e/node_modules/playwright/index.mjs', import.meta.url));
 const OUT = process.argv[2] || '/tmp/bord'; fs.mkdirSync(OUT, { recursive: true });
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/';
 const browser = await chromium.launch({ channel: 'chrome' });
