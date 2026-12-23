@@ -96,7 +96,7 @@ test('Route 18 keeps every byte: the zaken engine, its pages and its data are th
   expect(fs.readdirSync(path.join(LF, 'src', 'engine')).filter(f => /verzekerd/.test(f))).toEqual([]); // no copy of the engine
   await page.goto(SITE() + 'verzekerd/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^verzekerd-v1\.2-20261219-[0-9a-f]{7}$/);
+  expect(v).toMatch(/^verzekerd-v1\.2-20261223-[0-9a-f]{7}$/);
   expect(man.verzekerd.build).toBe(v);
   expect(PAGE()).toMatch(/window\.E18_LESSON=\{.*\};\n/); // one line, as tools/e18_analyse.py reads it
 });
