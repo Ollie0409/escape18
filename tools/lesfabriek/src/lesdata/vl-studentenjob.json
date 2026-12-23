@@ -615,7 +615,7 @@
      "type": "sort",
      "layout": "kalender",
      "docs": [],
-     "prompt": "Deze jobstudenten willen zelf stoppen. Hoe lang is hun opzegtermijn?",
+     "prompt": "Ze willen zelf stoppen. Hoe lang is hun opzegtermijn?",
      "task": "Kijk hoelang ze er al werken.",
      "buckets": [
       [
@@ -2196,7 +2196,7 @@
      "Van",
      "Snelwerk Jobs <snelwerk-jobs@gmail.com>",
      true,
-     "Een algemeen adres zoals Gmail is een teken van nep. Een bedrijf heeft meestal een eigen adres.",
+     "Afzender: een algemeen adres zoals Gmail is een teken van nep. Een bedrijf heeft meestal een eigen adres.",
      [
       "politieJob"
      ]
@@ -2240,7 +2240,7 @@
      "",
      "Je bent al aangenomen. Een gesprek is niet nodig.",
      true,
-     "Een job zonder gesprek is een teken van nep.",
+     "Geen gesprek: een job krijgen zonder gesprek is een teken van nep.",
      [
       "politieJob"
      ]
@@ -2250,7 +2250,7 @@
      "",
      "Er komt geld op je rekening. Stort dat door naar een klant.",
      true,
-     "Iemand wil jouw bankrekening gebruiken. Doe dat nooit: zo help je oplichters.",
+     "Geld doorstorten: leen je bankrekening nooit uit. Zo help je oplichters.",
      [
       "politieJob"
      ]
@@ -2260,7 +2260,7 @@
      "knop",
      "Betaal € 25 voor je startpakket",
      true,
-     "Betaal nooit geld om een job te krijgen.",
+     "Eerst betalen: betaal nooit geld om een job te krijgen.",
      [
       "politieJob"
      ]
