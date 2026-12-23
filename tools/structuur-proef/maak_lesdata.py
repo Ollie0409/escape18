@@ -150,6 +150,11 @@ def fouten(L, main_check):
     if B:  # the two orders of the boss hold the same pupils, and the two-rule question exists
         out += [f'eindbaas/{k}: andere soorten dan boss.order' for k in ('std', 'kort') if sorted(B[k]) != sorted(L['boss']['order'])]
         out += [] if any(x['id'] == B['regel2'] and x['type'] == 'tf' for x in L['boss']['items']) else ['eindbaas/regel2: vraag bestaat niet of is geen waar of niet waar']
+    G = L['cycli']['groei']  # the learning gain on the end screen: one subject per scored question, the same order in form A and B
+    for f in ('A', 'B'):
+        n = len([q for q in L['check'][f] if not q.get('control')])
+        if len(G['weet']) != n or [bool(q.get('control')) for q in L['check'][f]] != [False] * n + [True]:
+            out.append(f'groei: weet past niet bij de vragen van vorm {f}')
     X = L['cycli'].get('extra')
     if X:  # the pupils that the page makes itself (motor/v12.js)
         out += [f'extra: datum {g[2]} van {g[0]} is geen antwoord' for g in X['gen']['goals'] if g[2] not in {a[0] for a in X['gen']['answers']}]

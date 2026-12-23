@@ -36,8 +36,8 @@ HAKEN = [
     ("    if (r && r.t0 && ESCAPE_VIEWS.includes(S.view)) {\n      const left = v13Left()", "    if (r && r.t0 && ESCAPE_VIEWS.includes(S.view) && !CY) { // cycli: the mission clock, not the class clock\n      const left = v13Left()"),
     ("    if (S.run && S.run.t0 && ESCAPE_VIEWS.includes(S.view)) {", "    if (S.run && S.run.t0 && ESCAPE_VIEWS.includes(S.view) && !CY) {"),
     ("const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), LIMIT_MIN * 60 - (r.kastSec || 0)));",
-     "const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), (CY ? (cyBossEnd() - r.t0) / 1000 : LIMIT_MIN * 60) - (r.kastSec || 0))); // cycli: the boss ends with the board's end screen (cyBossEnd)"),
-    ("const classEndAt = () => { const r = S.run; if (!r || !r.t0)", "const classEndAt = () => { const r = S.run; if (CY) return cyBossEnd(); /* cycli: no uitloop, the board's end screen; the first play still gets its whole start time */ if (!r || !r.t0)"),
+     "const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), (CY ? (cyBossStop() - r.t0) / 1000 : LIMIT_MIN * 60) - (r.kastSec || 0))); // cycli: the boss stops with the board (cyBossStop)"),
+    ("const classEndAt = () => { const r = S.run; if (!r || !r.t0)", "const classEndAt = () => { const r = S.run; if (CY) return cyBossStop(); /* cycli: no uitloop, the board's plan; the first play still gets its whole start time */ if (!r || !r.t0)"),
     ("VORM.swipeInit(app, (v, card) => {", "VORM.swipeInit(app, (v, card) => { if (CY && S.view === 'mis') return cySwipe(v, card);"),
     ("VORM.lineInit(app, (row, bucket) => {", "VORM.lineInit(app, (row, bucket) => { if (CY && S.view === 'mis') return cyLineDrop(row, bucket);"),
     ("${T.code ? '' : lookLine() + audienceBlock(TP)}", "${CY ? cyTeacherCard() : ''}${T.code ? '' : lookLine() + audienceBlock(TP)}"),
@@ -59,7 +59,9 @@ HAKEN = [
     ("st === 1 ? v13Step1(r)", "st === 1 ? (CY ? cyStep1(r) : v13Step1(r))"),
     ("${V13 ? v13Reveal(r) : ''}", "${V13 && !CY ? v13Reveal(r) : ''}"),
     ("<div class=\"v13-col\">${v13GoalCard(r)}", "<div class=\"v13-col\">${CY ? v13Reveal(r) : ''}${v13GoalCard(r)}"),
-    ("return bossEnd('class');", "{ bossEnd('class'); if (CY) { bossClear(); S.view = 'win'; render('#v13endh'); } return; }"),
+    # grade 1.3b, bug 4: the boss ends with the number of pupils helped and the rank; cyEndTick goes on to the class round
+    ("    const won = X.reason === 'beaten';", "    if (CY && X.reason === 'class') return cyTijd(X);\n    const won = X.reason === 'beaten';"),
+    ("const rank = bossRank(BS.score, BS.right, BS.wrong);", "const rank = bossRank(BS.score, BS.right, BS.wrong); if (CY && BS.score >= (BS.best || 0)) run().cyRang = rank;"),
     ("const bossOK = r => !!(BOSS && r && r.kastSec != null && !r.stopped);", "const bossOK = r => !!(BOSS && r && (CY || (r.kastSec != null && !r.stopped))); // cycli: every pair plays the boss, also without the cabinet"),
     # second round of 1.1 (23 Dec 2026, after the grade of 75.1). Bug 2: the print button of the teacher screen opens a file that exists
     ("add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));", "add('print', CY ? '../pilotpakket/route-18-strookje.pdf' : '../pilotpakket/route-18-printpakket.pdf', CY ? CYS.qsStrook : t('v13QsPack'));"),
@@ -94,10 +96,10 @@ HAKEN = [
     ("BS.streak = 0; BS.wrong++; bossTime(", "if (CY) cyLose(); BS.streak = 0; BS.wrong++; bossTime("),
     ("BS.res = { k: ok ? 'ok' : 'no', p, w,", "BS.res = { k: ok ? 'ok' : 'no', lost: CY && !ok ? BS.lost || 0 : 0, p, w,"),
     ("t('bxResNear', R.p) : '−' + R.w + ' s'}</b>", "t('bxResNear', R.p) : '−' + R.w + ' s' + (R.lost ? ', −' + R.lost + ' punten' : '')}</b>"),
-    # MUST 3: the boss ends with the board (cyBossEnd, about 33:30) also on a first play: the start time is the time left, not a fixed minimum
+    # MUST 3: the boss ends with the board (cyBossStop, 33:20) also on a first play: the start time is the time left, not a fixed minimum
     # grade 74.5 (MUST 2): in this lesson the class code is needed (the start codes come from it): an empty field on the start screen is an error
     ("if (v && !LOG.validCode(v)) { S.klasErr = true; render('#klas', true); return; }", "if ((v && !LOG.validCode(v)) || (CY && !v)) { S.klasErr = true; render('#klas', true); return; } if (CY && !cyKlasOk(v) && S.klasAsk !== v) { S.klasAsk = v; S.klasErr = false; render('#klastwice', true); return; } S.klasAsk = '';"),
-    ("    const start = first ? fix : Math.max(0, Math.min(fix, room));", "    const start = first && CY ? Math.max(0, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossEnd, because the class round starts then"),
+    ("    const start = first ? fix : Math.max(0, Math.min(fix, room));", "    const start = first && CY ? Math.max(0, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossStop, because the class round comes then"),
     ("deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),", "deadline: first && CY ? classEndAt() : first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),"),
 ]
 

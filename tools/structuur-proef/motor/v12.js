@@ -152,7 +152,7 @@
   // is there (krStand is the same function as on the board). The clock is performance.now(), so a change of the computer's clock does not matter; after a reload it goes
   // on from the time of day. It stands between the boss and the end screen (view 'win', run().kr); a pair still in the boss goes there by itself (after.bossEndSec).
   // Nothing is sent; the answers stay in this tab. -----
-  const KR = (CY && XC.klasronde) || null, KRV = KR ? KR.leesSec + KR.uitSec : 15, KRN = KR ? KR.vragen.length : 0, KP = Object.assign({ klasronde: 2010, eindscherm: 2115, nabespreken: 2160, strook: 2310, laatzien: 2610, einde: 2700, baasVoor: 3 }, XC.plan || {});
+  const KR = (CY && XC.klasronde) || null, KRV = KR ? KR.leesSec + KR.uitSec : 15, KRN = KR ? KR.vragen.length : 0, KP = Object.assign({ klasronde: 2010, eindscherm: 2115, nabespreken: 2160, strook: 2310, laatzien: 2610, einde: 2700, baasVoor: 4 }, XC.plan || {});
   const krStand = sec => sec < 0 ? { k: -1, fase: 'wacht' } : sec >= KRV * KRN ? { k: KRN, fase: 'klaar' } : { k: Math.floor(sec / KRV), fase: sec % KRV < KR.leesSec ? 'lees' : 'uit', over: Math.max(0, KR.leesSec - sec % KRV) };
   const cyPlanAt = k => cyBossEnd() + (KP[k] - KP.klasronde + KP.baasVoor) * 1000; // the moment of the board's plan on this laptop's clock
   let krPerf = null, krWas = ''; const krS = () => { const r = run(); return r.kr || (r.kr = { t0: 0, van: 0, keus: [] }); };

@@ -116,10 +116,20 @@
     if (!a.day || a.day < v13Iso(v13Today())) { a.err = a.day ? 'past' : 'need'; a.day = ''; return render('#cyderr', true); } doeMade(); });
   // ----- step 1 of the end screen, after the class round (version 1.2): the two feedback taps and Verstuur, 45 seconds before the debrief; the result of the pair is folded
   // under it. The parts are those of v1.3. -----
+  // the boss stops with the number of pupils helped and the rank (grade 1.3b, bug 4); the number stays on the feedback screen
+  const cyHielp = n => n === 1 ? '1 leerling' : `${n} leerlingen`;
+  const cyTijd = X => `<section class="card bx-end cy-tijd" data-boss="end"><p class="eyebrow">${esc(BOSS.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(X.helped ? `Tijd! Jullie hielpen ${cyHielp(X.helped)}.` : 'Tijd! De eindbaas stopt.')}</h1><div class="bx-result"><p class="bx-rank" id="bossrank"><span class="sr">${t('bxRankSr')} </span>${esc(X.rank)}</p></div><p>Nu de klasronde.</p></section>`;
+  const cyBaasLijn = r => r.helped ? `<p class="cy-baasn" id="cybaas">Eindbaas: <b>${cyHielp(r.helped)}</b> geholpen${r.cyRang ? ` <span class="cy-rang">${esc(r.cyRang)}</span>` : ''}</p>` : '';
+  // the learning gain, open on the screen after Verstuur (grade 1.3b, bug 7). Never a loss as a failure: when the end check is not higher, the line says what the pair
+  // had right. The questions of form A and B have the same subject on the same place (groei.weet). Nothing new is sent.
+  function cyGroei(r) { const A = r.chk.start, Z = r.chk.end, G = XC.groei; if (!G || !A || !Z) return '';
+    const f = (s, x) => esc(s.replace('{a}', A.score).replace('{z}', Z.score).replace(/\{m\}/g, Z.max)), weet = formQs(Z.form).filter(Q => !Q.control).map((Q, i) => Z.ans[Q.id] === Q.correct ? G.weet[i] : '').filter(Boolean);
+    if (Z.score > A.score || Z.score === Z.max) return `<p class="cy-groei" id="cygroei">${f(G.meer).split(/(?<=\.) /).map(x => `<span>${x}</span>`).join(' ')}</p>`;
+    return weet.length ? `<div class="cy-groei" id="cygroei"><p>${esc(G.zeker)}</p><ul>${weet.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : `<p class="cy-groei" id="cygroei">${esc(G.nul)}</p>`; }
   function cyStep1(r) {
     const full = v13Step1(r), box = document.createElement('div'); box.innerHTML = full; const take = q => { const e = box.querySelector(q); if (!e) return ''; e.remove(); return e.outerHTML; };
     const fb = take('.v13-fb'), g = cyWat(cyGered()); take('#v13klas'); take('h1'); take('#stopnote');
-    return `<h1 class="esc-won v13-steph${fb && !r.fb.sent ? ' sr' : ''}" tabindex="-1" id="v13endh">${esc(fb && !r.fb.sent ? DOES.fbH : g ? DOES.geredH(g) : fb ? DOES.dank : t('won'))}</h1>${fb || ''}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details>`;
+    return `<h1 class="esc-won v13-steph${fb && !r.fb.sent ? ' sr' : ''}" tabindex="-1" id="v13endh">${esc(fb && !r.fb.sent ? DOES.fbH : g ? DOES.geredH(g) : fb ? DOES.dank : t('won'))}</h1>${cyBaasLijn(r)}${fb || ''}${fb && !r.fb.sent ? '' : cyGroei(r)}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details>`;
   }
   // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
   // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----

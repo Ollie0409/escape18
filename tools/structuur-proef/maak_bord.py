@@ -57,12 +57,14 @@ def main(a):
         print('FOUT: het minuutplan sluit niet:', late); return 1
     if abs(be - (MP['klasronde'] - MP['baasVoor'])) > 1:  # the laptops leave the boss just before the class round; they read after.bossEndSec
         print(f"FOUT: after.bossEndSec moet {MP['klasronde'] - MP['baasVoor'] - mm4} zijn (missie 4 eindigt op {mm4 // 60}:{mm4 % 60:02d}), het is {C['after']['bossEndSec']}"); return 1
+    if not MP['baasVoor'] < MP['baasSlot'] < 30:
+        print('FOUT: plan.baasSlot (het einde van de eindbaas) moet voor plan.baasVoor liggen'); return 1
     kast = L['kast']
     D = {'_note': 'Gemaakt door tools/structuur-proef/maak_bord.py uit de lesdata en de draaiboeken. Niet met de hand wijzigen. Het bord verstuurt niets en praat niet met de laptops.',
          'version': L['lessonVersion'], 'title': L['title'], 'url': 'ollie0409.github.io/escape18/route-18-cycli/', 'gokSec': MP['gokSec'], 'revealSec': MP['slotSec'],
          'plan': [[k, round(s), x] for k, s, x in plan], 'brief': brief, 'goals': [g['text'] for g in L['v13']['goals']],
          'story': L['prologue']['story'], 'planner': kast['planner'], 'kastNote': kast['note'], 'kastIntro': kast['intro'], 'boss': {'title': L['boss']['title'], 'story': L['boss']['story']},
-         'debrief': C['debrief'], 'debriefReserve': C['debriefReserve'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'laat': {k: v for k, v in C['laat'].items() if not k.startswith('_')}, 'berg': dict({k: v for k, v in C['berg'].items() if k != '_note'}, name=L['v13']['berg']['name']), 'pauze': C['pauze'], 'mail': {k: v for k, v in C['missions'][1]['free'].items() if k in ('head', 'stamp', 'lines', 'correct', 'why', 'after')}, 'sprintSec': L['boss']['doubleSec'], 'slip': L['slip']['title'], 'kai': schoon(C['kai']), 'prijs': schoon(C['prijs']), 'klasronde': schoon(C['klasronde']), 'bordbaas': schoon(C['bordbaas']), 'vankai': schoon(C['vankai']), 'laatzien': schoon(C['laatzien']), 'rooms': [R['title'] for R in L['rooms']]}
+         'debrief': C['debrief'], 'debriefReserve': C['debriefReserve'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'laat': {k: v for k, v in C['laat'].items() if not k.startswith('_')}, 'berg': dict({k: v for k, v in C['berg'].items() if k != '_note'}, name=L['v13']['berg']['name']), 'pauze': C['pauze'], 'mail': {k: v for k, v in C['missions'][1]['free'].items() if k in ('head', 'stamp', 'lines', 'correct', 'why', 'after')}, 'sprintSec': L['boss']['doubleSec'], 'slip': L['slip']['title'], 'kai': schoon(C['kai']), 'prijs': schoon(C['prijs']), 'klasronde': schoon(C['klasronde']), 'bordbaas': dict(schoon(C['bordbaas']), slot=MP['baasSlot'], voor=MP['baasVoor']), 'vankai': schoon(C['vankai']), 'laatzien': schoon(C['laatzien']), 'rooms': [R['title'] for R in L['rooms']]}
     js = '// Klasbord "Gok, kijk, doe" (Route 18 cyclusversie, concept): gegevens. ' + D['_note'] + '\nwindow.E18_BORD = ' + json.dumps(D, ensure_ascii=False, indent=1).replace('<', '\\u003c') + ';\n'
     page = voorlees(D)
     bad = [x for x in (js, page) if re.search('[\u2013\u2014]', x)]

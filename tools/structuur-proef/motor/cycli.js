@@ -111,6 +111,8 @@
     return null; }
   // MUST 3: the end of the escape and of the boss follow the board after mission 4 (its clock comes from the start code). A pair that left for the end check
   // without that code (We stoppen, because the board was there) counts from that moment, as if the time of the cabinet was over.
+  // The boss stops here (plan.baasSlot); the pair sees its number until cyBossEnd, when the screen of the class round comes
+  const cyBossStop = () => cyBossEnd() - (XC.plan.baasSlot - XC.plan.baasVoor) * 1000;
   const cyBossEnd = () => { const r = S.run; return !r || !r.t0 ? now() + 600000 : r.cyM4End ? r.cyM4End + CY_AFTER.bossEndSec * 1000 : (r.cyLeft || now()) + (CY_AFTER.bossEndSec - CY_AFTER.kastSec) * 1000; };
   // The end of the plan without a start code of mission 4: the cases left after the last mission of this laptop (or after the start check), and the cabinet
   const cyPlanEnd = () => { const r = S.run, N = XC.missions.length; let i = N - 1, ends = r.cyEnds || []; while (i >= 0 && !ends[i]) i--; return (i >= 0 ? ends[i] : r.t0) + ((N - 1 - i) * CY_AFTER.caseSec + CY_AFTER.kastSec) * 1000; };

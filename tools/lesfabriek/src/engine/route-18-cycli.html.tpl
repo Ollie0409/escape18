@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-W9zSBKxc03aV+ADc565KVhmUuoqBEypeOwN+Wh5GPm4=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-2Ztfv0yYdgtDuI6vZbfa7+6XyhOA+F5Tntmvmb7NBOE=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1223,6 +1223,12 @@ html.cy .v13-st1 .v13-fb{max-width:720px;margin:0 auto}html.cy .v13-st1 #v13endh
 .kr [hidden],.cy-solo [hidden]{display:none!important}.kr-pt{padding:4px 0 6px}
 html.cy .v13-st1:has([data-act="send-pfb"]) #v13next{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}html.cy .v13-st1 .v13-nav{justify-content:center}
 .kr-gen{justify-items:stretch;text-align:left}.kr-gen .cy-turbok{margin:0}
+/* grade 1.3b: the boss ends with its number, and the number stays on the feedback screen */
+.cy-tijd{text-align:center;padding:clamp(24px,8vh,72px) 16px}.cy-tijd h1{font-size:clamp(28px,5vw,48px);margin:.2em 0 .5em}.cy-tijd .bx-result{justify-content:center}
+.cy-baasn{max-width:720px;margin:0 auto 10px;text-align:center;font-size:18px}.cy-baasn b{font-size:1.15em}
+.cy-rang{display:inline-block;padding:1px 10px;border-radius:99px;background:#f2b43c;color:#0e2329;font-weight:700;white-space:nowrap}
+.cy-groei{max-width:720px;margin:12px auto;padding:14px 18px;border-radius:14px;border:3px solid #0a7d74;font-size:20px;font-weight:700;text-align:center}.cy-groei p{margin:0 0 6px}.cy-groei ul{margin:0;padding:0;list-style:none}.cy-groei li{font-weight:400}.cy-groei li::before{content:'\2713\00a0';font-weight:700}
+.cy-groei span{display:inline-block;white-space:nowrap}
 /* Route 18 v1.2 eindbaas "Het spreekuur" (19 Dec 2026, pilotafwijking 4 A13), only with the lesson field boss. Chrome 90: no has-selector, no
    container queries. Only transform and opacity move, 200 to 600 ms, and nothing waits for them; with reduced motion a short fade (the stamp and
    the clock chip stand still). */
@@ -3226,6 +3232,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     return null; }
   // MUST 3: the end of the escape and of the boss follow the board after mission 4 (its clock comes from the start code). A pair that left for the end check
   // without that code (We stoppen, because the board was there) counts from that moment, as if the time of the cabinet was over.
+  // The boss stops here (plan.baasSlot); the pair sees its number until cyBossEnd, when the screen of the class round comes
+  const cyBossStop = () => cyBossEnd() - (XC.plan.baasSlot - XC.plan.baasVoor) * 1000;
   const cyBossEnd = () => { const r = S.run; return !r || !r.t0 ? now() + 600000 : r.cyM4End ? r.cyM4End + CY_AFTER.bossEndSec * 1000 : (r.cyLeft || now()) + (CY_AFTER.bossEndSec - CY_AFTER.kastSec) * 1000; };
   // The end of the plan without a start code of mission 4: the cases left after the last mission of this laptop (or after the start check), and the cabinet
   const cyPlanEnd = () => { const r = S.run, N = XC.missions.length; let i = N - 1, ends = r.cyEnds || []; while (i >= 0 && !ends[i]) i--; return (i >= 0 ? ends[i] : r.t0) + ((N - 1 - i) * CY_AFTER.caseSec + CY_AFTER.kastSec) * 1000; };
@@ -3751,10 +3759,20 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (!a.day || a.day < v13Iso(v13Today())) { a.err = a.day ? 'past' : 'need'; a.day = ''; return render('#cyderr', true); } doeMade(); });
   // ----- step 1 of the end screen, after the class round (version 1.2): the two feedback taps and Verstuur, 45 seconds before the debrief; the result of the pair is folded
   // under it. The parts are those of v1.3. -----
+  // the boss stops with the number of pupils helped and the rank (grade 1.3b, bug 4); the number stays on the feedback screen
+  const cyHielp = n => n === 1 ? '1 leerling' : `${n} leerlingen`;
+  const cyTijd = X => `<section class="card bx-end cy-tijd" data-boss="end"><p class="eyebrow">${esc(BOSS.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(X.helped ? `Tijd! Jullie hielpen ${cyHielp(X.helped)}.` : 'Tijd! De eindbaas stopt.')}</h1><div class="bx-result"><p class="bx-rank" id="bossrank"><span class="sr">${t('bxRankSr')} </span>${esc(X.rank)}</p></div><p>Nu de klasronde.</p></section>`;
+  const cyBaasLijn = r => r.helped ? `<p class="cy-baasn" id="cybaas">Eindbaas: <b>${cyHielp(r.helped)}</b> geholpen${r.cyRang ? ` <span class="cy-rang">${esc(r.cyRang)}</span>` : ''}</p>` : '';
+  // the learning gain, open on the screen after Verstuur (grade 1.3b, bug 7). Never a loss as a failure: when the end check is not higher, the line says what the pair
+  // had right. The questions of form A and B have the same subject on the same place (groei.weet). Nothing new is sent.
+  function cyGroei(r) { const A = r.chk.start, Z = r.chk.end, G = XC.groei; if (!G || !A || !Z) return '';
+    const f = (s, x) => esc(s.replace('{a}', A.score).replace('{z}', Z.score).replace(/\{m\}/g, Z.max)), weet = formQs(Z.form).filter(Q => !Q.control).map((Q, i) => Z.ans[Q.id] === Q.correct ? G.weet[i] : '').filter(Boolean);
+    if (Z.score > A.score || Z.score === Z.max) return `<p class="cy-groei" id="cygroei">${f(G.meer).split(/(?<=\.) /).map(x => `<span>${x}</span>`).join(' ')}</p>`;
+    return weet.length ? `<div class="cy-groei" id="cygroei"><p>${esc(G.zeker)}</p><ul>${weet.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : `<p class="cy-groei" id="cygroei">${esc(G.nul)}</p>`; }
   function cyStep1(r) {
     const full = v13Step1(r), box = document.createElement('div'); box.innerHTML = full; const take = q => { const e = box.querySelector(q); if (!e) return ''; e.remove(); return e.outerHTML; };
     const fb = take('.v13-fb'), g = cyWat(cyGered()); take('#v13klas'); take('h1'); take('#stopnote');
-    return `<h1 class="esc-won v13-steph${fb && !r.fb.sent ? ' sr' : ''}" tabindex="-1" id="v13endh">${esc(fb && !r.fb.sent ? DOES.fbH : g ? DOES.geredH(g) : fb ? DOES.dank : t('won'))}</h1>${fb || ''}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details>`;
+    return `<h1 class="esc-won v13-steph${fb && !r.fb.sent ? ' sr' : ''}" tabindex="-1" id="v13endh">${esc(fb && !r.fb.sent ? DOES.fbH : g ? DOES.geredH(g) : fb ? DOES.dank : t('won'))}</h1>${cyBaasLijn(r)}${fb || ''}${fb && !r.fb.sent ? '' : cyGroei(r)}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details>`;
   }
   // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
   // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----
@@ -3934,7 +3952,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // is there (krStand is the same function as on the board). The clock is performance.now(), so a change of the computer's clock does not matter; after a reload it goes
   // on from the time of day. It stands between the boss and the end screen (view 'win', run().kr); a pair still in the boss goes there by itself (after.bossEndSec).
   // Nothing is sent; the answers stay in this tab. -----
-  const KR = (CY && XC.klasronde) || null, KRV = KR ? KR.leesSec + KR.uitSec : 15, KRN = KR ? KR.vragen.length : 0, KP = Object.assign({ klasronde: 2010, eindscherm: 2115, nabespreken: 2160, strook: 2310, laatzien: 2610, einde: 2700, baasVoor: 3 }, XC.plan || {});
+  const KR = (CY && XC.klasronde) || null, KRV = KR ? KR.leesSec + KR.uitSec : 15, KRN = KR ? KR.vragen.length : 0, KP = Object.assign({ klasronde: 2010, eindscherm: 2115, nabespreken: 2160, strook: 2310, laatzien: 2610, einde: 2700, baasVoor: 4 }, XC.plan || {});
   const krStand = sec => sec < 0 ? { k: -1, fase: 'wacht' } : sec >= KRV * KRN ? { k: KRN, fase: 'klaar' } : { k: Math.floor(sec / KRV), fase: sec % KRV < KR.leesSec ? 'lees' : 'uit', over: Math.max(0, KR.leesSec - sec % KRV) };
   const cyPlanAt = k => cyBossEnd() + (KP[k] - KP.klasronde + KP.baasVoor) * 1000; // the moment of the board's plan on this laptop's clock
   let krPerf = null, krWas = ''; const krS = () => { const r = run(); return r.kr || (r.kr = { t0: 0, van: 0, keus: [] }); };
@@ -4686,10 +4704,10 @@ window.E18_LESSON=@@E18_LESSON@@;
   const bossOK = r => !!(BOSS && r && (CY || (r.kastSec != null && !r.stopped))); // cycli: every pair plays the boss, also without the cabinet
   const bossBase = r => { const B = BOSS, p = r && r.score ? r.score.pts : v12Pts(r); return Math.min(B.maxStartSec || 120, Math.round((B.baseSec || 60) + (B.perStarSec || 5) * (p || 0) + (CY && r ? r.cyX || 0 : 0))); };
   const bossSec = (k, d) => (BOSS && Number(BOSS[k]) > 0 ? Number(BOSS[k]) : d);
-  const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), (CY ? (cyBossEnd() - r.t0) / 1000 : LIMIT_MIN * 60) - (r.kastSec || 0))); // cycli: the boss ends with the board's end screen (cyBossEnd) // the start time, fixed at the open cabinet
+  const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), (CY ? (cyBossStop() - r.t0) / 1000 : LIMIT_MIN * 60) - (r.kastSec || 0))); // cycli: the boss stops with the board (cyBossStop) // the start time, fixed at the open cabinet
   // MOET 1: the window after the end check is the class time left at the open cabinet (the uitloop is the end check time, at most graceSec)
   const kastAt = r => r.openAt || (r.t0 + (r.kastSec || 0) * 1000);
-  const classEndAt = () => { const r = S.run; if (CY) return cyBossEnd(); /* cycli: no uitloop, the board's end screen; the first play still gets its whole start time */ if (!r || !r.t0) return now() + LIMIT_MIN * 60000; const fin = (BS && BS.finAt) || now();
+  const classEndAt = () => { const r = S.run; if (CY) return cyBossStop(); /* cycli: no uitloop, the board's plan; the first play still gets its whole start time */ if (!r || !r.t0) return now() + LIMIT_MIN * 60000; const fin = (BS && BS.finAt) || now();
     return r.t0 + LIMIT_MIN * 60000 + Math.min(Math.max(0, fin - kastAt(r)), bossSec('graceSec', 180) * 1000); };
   const isTf = it => !!it && (it.type === 'tf' || it.type === 'ptf'), wrongOf = it => isTf(it) ? bossSec('wrongTfSec', 15) : bossSec('wrongSec', 5);
   const beatMin = () => bossSec('beatMin', 12);
@@ -4717,7 +4735,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossInit(r) {
     if (!BS) BS = { finAt: now() };
     const prev = BS || {}, base = bossBase(r), fix = bossFix(r), first = !prev.plays, room = Math.floor(((first ? classEndAt() : prev.deadline || classEndAt()) - now()) / 1000), min = bossSec('minSec', 30);
-    const start = first && CY ? Math.max(0, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossEnd, because the class round starts then
+    const start = first && CY ? Math.max(0, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossStop, because the class round comes then
     BS = { phase: 'intro', base, fix, start, capped: fix < base || start < fix, short: first && room < fix + bossSec('introSec', 60), skip: start < min || (!first && room < 2 * min),
       finAt: prev.finAt || now(), deadline: prev.deadline || 0, plays: prev.plays || 0, best: prev.best || 0, rec: bossRecRead(), last: prev.last || null };
   }
@@ -4823,7 +4841,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const left = Math.max(0, bossLeft()), bonus = reason === 'beaten' ? Math.floor(left / 1000) : 0;
     BS.score += bonus; BS.phase = 'end'; BS.mail = null; BS.paused = false; BS.party = reason === 'beaten';
     if (V13) run().helped = Math.max(run().helped || 0, BS.helped); const was = BS.rec; BS.newRec = BS.score > was; if (BS.newRec) { BS.rec = BS.score; bossRecWrite(BS.score); }
-    const rank = bossRank(BS.score, BS.right, BS.wrong); if (BS.score >= (BS.best || 0)) { BS.best = BS.score; BS.bestRank = rank; }
+    const rank = bossRank(BS.score, BS.right, BS.wrong); if (CY && BS.score >= (BS.best || 0)) run().cyRang = rank; if (BS.score >= (BS.best || 0)) { BS.best = BS.score; BS.bestRank = rank; }
     BS.last = { score: BS.score, rank, right: BS.right, wrong: BS.wrong, helped: BS.helped, items: BS.seq.length, done: Math.min(BS.i, BS.seq.length),
       maxStreak: BS.maxStreak, beaten: reason === 'beaten', reason, bonus, startSec: BS.start, sec: Math.round((now() - BS.t0) / 1000) };
     try { window.E18_BOSS_SCORE = Object.freeze(Object.assign({}, BS.last, { best: BS.best, deviceBest: BS.rec, plays: BS.plays })); } catch (e) { /* read-only window: the end screen has it */ }
@@ -4832,7 +4850,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // Clocks: every 250 ms from tick(). The bar is 100 % at maxStartSec; the deadline (class time plus the uitloop) ends the boss in every state.
   function bossTick() {
     if (!BS || BS.phase !== 'play') return;
-    if (now() >= BS.deadline) { bossEnd('class'); if (CY) { bossClear(); S.view = 'win'; render('#v13endh'); } return; }
+    if (now() >= BS.deadline) return bossEnd('class');
     if (BS.paused) return;
     const M = BS.mail;
     if (M && M.state === 'tap') { const ml = M.endAt - now(); bossBar('mail', ml, bossSec('mailSec', 60) * 1000); if (ml <= 0) bossMailDone(false); return; }
@@ -4957,6 +4975,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function bossEndView() {
     const X = BS.last, nx = bossNextRank(X.score, X.right, X.wrong), again = (BS.deadline || classEndAt()) - now() >= 2 * bossSec('minSec', 30) * 1000;
+    if (CY && X.reason === 'class') return cyTijd(X);
     const won = X.reason === 'beaten'; // review 20 Dec 2026, point 3: beating the boss is the peak, in the style of the open cabinet
     return `<section class="card bx-end${won ? ' bx-won' + (BS.party && !RM() ? ' play' : '') : ''}" data-boss="end">${won ? `<i class="bx-glow" aria-hidden="true"></i><b class="bx-fx" aria-hidden="true"></b>` : ''}<p class="eyebrow">${esc(BOSS.kicker)} · ${esc(BOSS.title)}</p>${won ? BX_TROPHY : ''}<h1 id="bossh" tabindex="-1">${t('bxEndH', X.reason)}</h1>${won && BOSS.won ? `<p class="bx-wonstory">${esc(BOSS.won)}</p>` : ''}<p class="lead">${esc(t('bxEndLead', X.reason, X.helped, X.items, beatMin()))}</p>
       <div class="bx-result"><p class="bx-final"><b id="bossfinal">${RM() ? X.score : 0}</b> <span>${t('bxPts')}</span></p><p class="bx-rank" id="bossrank"><span class="sr">${t('bxRankSr')} </span>${esc(X.rank)}</p></div>

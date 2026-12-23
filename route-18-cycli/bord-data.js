@@ -606,7 +606,7 @@ window.E18_BORD = {
  "after": {
   "kastSec": 119,
   "kastHalfSec": 119,
-  "bossEndSec": 449,
+  "bossEndSec": 448,
   "kastGraceSec": 30,
   "caseSec": 310,
   "lateSec": 600,
@@ -942,8 +942,14 @@ window.E18_BORD = {
    [
     30,
     "Eindsprint! Goede antwoorden tellen dubbel."
+   ],
+   [
+    0,
+    "Tijd! Kijk op je laptop: hoeveel leerlingen hielpen jullie?"
    ]
-  ]
+  ],
+  "slot": 10,
+  "voor": 4
  },
  "vankai": {
   "startSec": 15,

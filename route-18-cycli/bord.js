@@ -229,7 +229,7 @@
     if (vol !== bbVol || !$('bbk').firstChild) { const vliegt = bbVol >= 0 && vol > bbVol && !RM(); bbVol = vol; $('bbk').innerHTML = kastSvg(vol); if (vliegt) { const v = $('vel'); v.classList.remove('in'); void v.offsetWidth; v.classList.add('in'); } }
     const hp = $('hp'); if (hp && hp.getAttribute('aria-valuenow') !== String(rest())) hpShow();
     if (left <= 5 && left > 0) { const x = Math.ceil(left); if (x !== lastSec) SFX.last(); lastSec = x; } if (left <= 0 && lastSec !== -9) { lastSec = -9; SFX.gong(); }
-    if (left <= -3) go('klasronde'); // the laptops went to the class round 3 seconds ago
+    if (left <= -BB.slot) go('klasronde'); // the laptops showed Tijd! with the number of pupils, and went to the class round BB.voor seconds ago
   }
 
   // ----- K3, version 1.2: the class round (klasronde in lesdata/cycli.json), 33:30 to 35:15. The board counts 3, 2, 1, NU; every laptop starts its own clock on
@@ -277,7 +277,7 @@
   // ----- K12, version 1.2: "Van Kai naar jou" (vankai), 38:30 to 43:30: every pupil one real step, two at the same time (laptop, own phone or paper), change
   // places halfway. Then "Laat zien" (laatzien) to 45:00: the partner looks at one thing, hands up, the last folder. The time runs back from 45:00.
   const VK = D.vankai, LZ = D.laatzien, sinds0 = () => (S.at - S.t0) / 1000;
-  const bossSec = () => S.bossEnd ? Math.max(10, Math.min(360, (S.bossEnd - S.at) / 1000)) : 150; // the boss on the laptops ends a fixed time after mission 4
+  const bossSec = () => S.bossEnd ? Math.max(3, Math.min(360, (S.bossEnd - S.at) / 1000 - BB.slot + BB.voor)) : 150; // the boss on the laptops stops a fixed time after mission 4: BB.slot seconds before the class round
   const lzNa = () => { const rest = endAt - sinds0(); return rest >= LA.laatVol ? LA.laatSec : rest >= 200 ? LA.laatKort : 45; }, /* a class that is 8 minutes late: 45 seconds, the step itself comes first */ doeAll = () => Math.max(60, endAt - lzNa() - sinds0()), doe1 = () => doeAll() < LA.wisselVanaf; // doe1: too short to change places
   function vkHtml() {
     if (S.sub === 0) return `<div class="kai-sc vk-start"><h1>${esc(VK.start.kop)}</h1><div class="kai-rij"><div class="kai-tel af" aria-hidden="true"><small>Kai</small><b>✓</b></div><p class="vk-pijl" aria-hidden="true">→</p><div class="kai-tel" aria-hidden="true"><small>jij</small><b>?</b></div></div></div>${zinBalk(VK.start.zin)}`;

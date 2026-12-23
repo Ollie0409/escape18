@@ -1914,7 +1914,7 @@
     "from": 30,
     "to": 33,
     "title": "Eindbaas",
-    "text": "Vanzelf na de eindcheck: snelle vragen tegen de klok, op de laptop, voor elk tweetal. Op het bord krimpt de Papierberg met de klok mee en loopt de kast vol. De laatste 30 seconden zijn de eindsprint. Om 33:27 gaan alle laptops vanzelf naar de klasronde; het bord volgt om 33:30."
+    "text": "Vanzelf na de eindcheck: snelle vragen tegen de klok, op de laptop, voor elk tweetal. Op het bord krimpt de Papierberg met de klok mee en loopt de kast vol. De laatste 30 seconden zijn de eindsprint. Om 33:20 staat er Tijd!, met hoeveel leerlingen elk tweetal hielp. Daarna gaan alle laptops vanzelf naar de klasronde; het bord volgt om 33:30."
    },
    {
     "from": 33,
@@ -3586,7 +3586,7 @@
   "board": "bord.html",
   "goalsNote": "De drie doelen staan op het startscherm (zonder datum of regel, zodat de startcheck schoon blijft) en met een vinkje op het eindscherm.",
   "plan": {
-   "_uitleg": "Het minuutplan (seconden vanaf minuut 0) van bord en laptops; de tijden van de briefings, missies, kast, eindcheck en eindbaas rekent maak_bord.py uit (duur van de briefing, missions[].sec, after). gokSec: extra wachttijd bij Vingers op. slotSec: een slot dat opengaat, handen tellen. mailSec: de nepmail na missie 2. De eindbaas op de laptops stopt baasVoor seconden voor de klasronde (after.bossEndSec volgt daaruit; maak_bord.py controleert dat).",
+   "_uitleg": "Het minuutplan (seconden vanaf minuut 0) van bord en laptops; de tijden van de briefings, missies, kast, eindcheck en eindbaas rekent maak_bord.py uit (duur van de briefing, missions[].sec, after). gokSec: extra wachttijd bij Vingers op. slotSec: een slot dat opengaat, handen tellen. mailSec: de nepmail na missie 2. De eindbaas stopt baasSlot seconden voor de klasronde (33:20): bord en laptop zeggen dan Tijd!, met hoeveel leerlingen het tweetal hielp. baasVoor seconden voor de klasronde gaat de laptop door naar het scherm van de klasronde (after.bossEndSec volgt daaruit; maak_bord.py controleert dat).",
    "intro": 0,
    "login": 120,
    "startcheck": 240,
@@ -3600,7 +3600,8 @@
    "gokSec": 3,
    "slotSec": 13,
    "mailSec": 20,
-   "baasVoor": 3
+   "baasSlot": 10,
+   "baasVoor": 4
   },
   "kai": {
    "_uitleg": "K1 (versie 1.2): de opening op het bord, 0:00 tot 1:54, vóór de startcheck. Geen datum, geen regel uit de les, geen woord uit een checkvraag. goed: 1 = doen, 2 = niet doen. weg: wat Kai verliest als de klas verkeerd koos. betaal: wat Kai betaalt als de klas goed koos. lees, stem en uit: seconden lezen, vingers op en uitslag. stem.file en stem.at: een stembestand en de starttijd van elk beeld in dat bestand (9 getallen); leeg is zonder stem. De docent typt 1 of 2 (mag ook niet). Er wordt niets bewaard of verstuurd.",
@@ -3881,6 +3882,10 @@
     [
      30,
      "Eindsprint! Goede antwoorden tellen dubbel."
+    ],
+    [
+     0,
+     "Tijd! Kijk op je laptop: hoeveel leerlingen hielpen jullie?"
     ]
    ]
   },
@@ -5108,16 +5113,28 @@
     true
    ]
   ],
+  "groei": {
+   "_uitleg": "De leerwinst, open op het scherm na Verstuur. meer: de eindcheck is hoger dan de startcheck, of alles is goed. Is hij gelijk of lager, dan staat er wat het tweetal goed had (weet: per onderwerp, in de volgorde van de vragen; vorm A en B hebben dezelfde volgorde). nul: niets goed. Er gaat niets naar buiten.",
+   "meer": "Start: {a} van {m} goed. Nu: {z} van {m} goed.",
+   "zeker": "Dit weten jullie nu zeker:",
+   "weet": [
+    "waar je heen kunt na je diploma",
+    "tot wanneer je je aanmeldt",
+    "of je een basisbeurs terugbetaalt",
+    "welk bezoek past bij je vraag"
+   ],
+   "nul": "Lastige vragen. Straks maak je je eigen kaart. Daar staat waar je alles opzoekt."
+  },
   "_bron": {
    "debrief": "De stellingen van versie 1.3 (23 december 2026), met de antwoorden uit het antwoordblad daar: 1 duoEerstejaars (\"Een rentedragende lening moet u altijd terugbetalen.\"); 3 roMboAanmelden en roFixus; 4 roDiplomas en skPropedeuse. Stelling 2 is sinds 23 december 2026 een zaak met twee regels (skActiviteiten voor de meeloopdag, roMboAanmelden voor 1 april; dezelfde regels als spoedzaak s5 van versie 1.3): zo lost elke leerling een zaak met twee regels op. 1 en 4 kloppen, 2 en 3 niet. Geen nieuw feit.",
    "intro": "Het intro op het bord noemt alleen het verhaal, de werkwijze, de drie doelen van v13 (zonder datum of regel) en de eindbaas: geen inhoud vóór de startcheck.",
    "after": "Geen feit: de tijden van het bordplan (maak_bord.py)."
   },
   "after": {
-   "_uitleg": "Het bord na missie 4 (bord-data.js): 2 minuten de archiefkast, dan de eindcheck. Een tweetal dat de kast open heeft, gaat meteen door. De laptop rekent vanaf het eind van missie 4 zoals de startcode dat geeft: na 119 s gaat een tweetal naar de eindcheck (Tijd!, het lock-event van We stoppen); staat het al bij de kast, dan krijgt het 30 s extra om de code te typen. De eindbaas stopt bossEndSec na het eind van missie 4, ook bij de eerste keer; daarna heeft elk tweetal stepSec voor stap 1 van het eindscherm. Zonder startcode van missie 4 knipt de laptop niet: het tweetal wacht op het bord. Pas als het plan van de overgebleven zaken (caseSec per zaak) plus lateSec voorbij is, gaat het vanzelf naar de eindcheck.",
+   "_uitleg": "Het bord na missie 4 (bord-data.js): 2 minuten de archiefkast, dan de eindcheck. Een tweetal dat de kast open heeft, gaat meteen door. De laptop rekent vanaf het eind van missie 4 zoals de startcode dat geeft: na 119 s gaat een tweetal naar de eindcheck (Tijd!, het lock-event van We stoppen); staat het al bij de kast, dan krijgt het 30 s extra om de code te typen. De eindbaas maakt bossEndSec na het eind van missie 4 plaats voor de klasronde, ook bij de eerste keer (het spel zelf stopt iets eerder: plan.baasSlot); daarna heeft elk tweetal stepSec voor stap 1 van het eindscherm. Zonder startcode van missie 4 knipt de laptop niet: het tweetal wacht op het bord. Pas als het plan van de overgebleven zaken (caseSec per zaak) plus lateSec voorbij is, gaat het vanzelf naar de eindcheck.",
    "kastSec": 119,
    "kastHalfSec": 119,
-   "bossEndSec": 449,
+   "bossEndSec": 448,
    "kastGraceSec": 30,
    "caseSec": 310,
    "lateSec": 600,

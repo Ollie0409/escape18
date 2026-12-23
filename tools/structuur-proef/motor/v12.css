@@ -64,3 +64,9 @@ html.cy .v13-st1 .v13-fb{max-width:720px;margin:0 auto}html.cy .v13-st1 #v13endh
 .kr [hidden],.cy-solo [hidden]{display:none!important}.kr-pt{padding:4px 0 6px}
 html.cy .v13-st1:has([data-act="send-pfb"]) #v13next{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}html.cy .v13-st1 .v13-nav{justify-content:center}
 .kr-gen{justify-items:stretch;text-align:left}.kr-gen .cy-turbok{margin:0}
+/* grade 1.3b: the boss ends with its number, and the number stays on the feedback screen */
+.cy-tijd{text-align:center;padding:clamp(24px,8vh,72px) 16px}.cy-tijd h1{font-size:clamp(28px,5vw,48px);margin:.2em 0 .5em}.cy-tijd .bx-result{justify-content:center}
+.cy-baasn{max-width:720px;margin:0 auto 10px;text-align:center;font-size:18px}.cy-baasn b{font-size:1.15em}
+.cy-rang{display:inline-block;padding:1px 10px;border-radius:99px;background:#f2b43c;color:#0e2329;font-weight:700;white-space:nowrap}
+.cy-groei{max-width:720px;margin:12px auto;padding:14px 18px;border-radius:14px;border:3px solid #0a7d74;font-size:20px;font-weight:700;text-align:center}.cy-groei p{margin:0 0 6px}.cy-groei ul{margin:0;padding:0;list-style:none}.cy-groei li{font-weight:400}.cy-groei li::before{content:'\2713\00a0';font-weight:700}
+.cy-groei span{display:inline-block;white-space:nowrap}
