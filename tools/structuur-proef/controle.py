@@ -11,8 +11,8 @@
 5. Geen gedachtestreepje in leerlingtekst (lesdata, motorblok, bord, A4).
 6. Een merge voegt alleen deze les toe (besluit Olivier 20 december 2026: RGO-groepen 1, 3 en 5 krijgen Gok, kijk, doe, groepen 2 en 4 en
    Johannes Fontanus houden v1.2 op route-18/): tegen main (origin/main, anders main) zijn route-18/, route-18-v11/, de lesdata en het sjabloon van
-   route-18 en de andere pagina's byte voor byte gelijk; in pages.json komt alleen de sleutel route-18-cycli bij; elk ander gewijzigd bestand valt
-   onder route-18-cycli/, tools/structuur-proef/, de twee bronbestanden van deze les of docs/pilot-afwijkingen.md. Plus: route-18/index.html is
+   route-18 en de andere pagina's byte voor byte gelijk; in pages.json verandert alleen route-18-cycli (en komt route-18-cycli-v10 erbij, de bevroren kopie
+   van versie 1.0); elk ander gewijzigd bestand valt onder route-18-cycli/, route-18-cycli-v10/, tools/structuur-proef/, de bronbestanden van deze les of docs/pilot-afwijkingen.md. Plus: route-18/index.html is
    gelijk aan een nieuwe build (build_all --verify route-18).
 7. Video's: geen videobestand in de repo; geen "CONCEPT" in wat een klas ziet (bord, les, voorleesscript), behalve de waarschuwing op het bord
    die alleen verschijnt als iemand zelf een conceptvideo laadt.
@@ -54,7 +54,8 @@ d = [f for f in files if dash.search(open(f'{REPO}/{f}', encoding='utf-8').read(
 ref = 'origin/main' if run(['git', 'rev-parse', '--verify', '-q', 'origin/main'])[0] == 0 else 'main'
 rc, changed = run(['git', 'diff', '--name-status', ref, '--'])
 rc2, untracked = run(['git', 'ls-files', '--others', '--exclude-standard'])
-OWN = ('route-18-cycli/', 'tools/structuur-proef/'); OWNF = {'tools/lesfabriek/src/engine/route-18-cycli.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-cycli.json', 'docs/pilot-afwijkingen.md', 'tools/lesfabriek/src/pages.json'}
+OWN = ('route-18-cycli/', 'route-18-cycli-v10/', 'tools/structuur-proef/'); OWNF = {'tools/lesfabriek/src/engine/route-18-cycli.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-cycli.json',
+                                                                                 'tools/lesfabriek/src/engine/route-18-cycli-v10.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-cycli-v10.json', 'docs/pilot-afwijkingen.md', 'tools/lesfabriek/src/pages.json'}
 paths = [l.split('\t')[-1] for l in changed if l.strip()] + [u for u in untracked if u.strip() and '__pycache__' not in u and 'node_modules' not in u]
 other = [x for x in paths if not x.startswith(OWN) and x not in OWNF]
 print(f'6a. bestanden anders dan {ref} buiten deze les:', other or 0); bad += [f'buiten de les: {x}' for x in other]
@@ -62,7 +63,15 @@ rc, d18 = run(['git', 'diff', '--stat', ref, '--', 'route-18/', 'route-18-v11/',
 print('6b. route-18/ (v1.2), route-18-v11/ en hun bronnen gelijk aan', ref + ':', 'ja' if rc == 0 and not d18 else 'NEE ' + ' '.join(d18)); bad += [] if rc == 0 and not d18 else ['route-18 anders dan main']
 pm = json.loads(subprocess.run(['git', 'show', f'{ref}:tools/lesfabriek/src/pages.json'], cwd=REPO, capture_output=True, text=True).stdout); ph = json.load(open(f'{REPO}/tools/lesfabriek/src/pages.json', encoding='utf-8'))
 extra = sorted(set(ph) - set(pm)); diffk = sorted(k for k in pm if pm[k] != ph.get(k))
-print('6c. pages.json: nieuw', extra, '· anders:', diffk or 0); bad += [] if extra == ['route-18-cycli'] and not diffk else ['pages.json']
+okp = set(extra) <= {'route-18-cycli', 'route-18-cycli-v10'} and set(diffk) <= {'route-18-cycli'}
+print('6c. pages.json: nieuw', extra or 0, '· anders:', diffk or 0); bad += [] if okp else ['pages.json']
+# 6e. version 1.0 stays reachable as classes got it: a frozen copy of main at 94bbbc4 (PR #152) on route-18-cycli-v10/ (noindex, its own version in the events)
+FROZEN = {'tools/lesfabriek/src/engine/route-18-cycli-v10.html.tpl': 'tools/lesfabriek/src/engine/route-18-cycli.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-cycli-v10.json': 'tools/lesfabriek/src/lesdata/route-18-cycli.json',
+          'route-18-cycli-v10/index.html': 'route-18-cycli/index.html', 'route-18-cycli-v10/bord.js': 'route-18-cycli/bord.js', 'route-18-cycli-v10/bord.css': 'route-18-cycli/bord.css', 'route-18-cycli-v10/bord.html': 'route-18-cycli/bord.html'}
+if any(f.startswith('route-18-cycli-v10') for f in os.listdir(REPO)):
+    df = [n for n, o in FROZEN.items() if open(f'{REPO}/{n}', 'rb').read() != subprocess.run(['git', 'show', f'94bbbc4:{o}'], cwd=REPO, capture_output=True).stdout]
+    rc, out = run([PY, 'tools/lesfabriek/build_all.py', '--verify', 'route-18-cycli-v10'])
+    print('6e. route-18-cycli-v10/ gelijk aan versie 1.0 (94bbbc4):', 'ja' if not df and not rc else f'NEE {df} {out[-1:]}'); bad += df + (['route-18-cycli-v10 build'] if rc else [])
 rc, out = run([PY, 'tools/lesfabriek/build_all.py', '--verify', 'route-18']); print('6d. route-18/index.html gelijk aan een nieuwe build:', out[-1] if out else rc); bad += ['route-18 build'] if rc else []
 # 7. videos and the concept label
 vids = [x for x in subprocess.run(['git', 'ls-files'], cwd=REPO, capture_output=True, text=True).stdout.split() if x.lower().endswith(('.mp4', '.webm', '.mov')) and ('cycli' in x or 'briefing' in x)]
