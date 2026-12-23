@@ -8,7 +8,7 @@ Omkeerbare keuzes van de controlekamer, hier gevolgd: eerst Vlaanderen, dan NRW;
 
 ## Versies en tijd (bijgewerkt 23 december 2026)
 
-Klaar voor 18 v1.5 (timer 24 minuten), Verzekerd voor Vlaanderen v1.2 (25), Je studentenjob v1.2 (22), telkens in een les van 45 minuten. Volgens het tijdmodel opent na de inkortingen ongeveer 90 procent van de duo's de kast bij stil lezen en ongeveer de helft bij hardop lezen: dat is een model, geen meting.
+Klaar voor 18 v1.6 (timer 24 minuten), Verzekerd voor Vlaanderen v1.3 (25), Je studentenjob v1.3 (22), telkens in een les van 45 minuten. Volgens het tijdmodel opent na de inkortingen ongeveer 90 procent van de duo's de kast bij stil lezen en ongeveer de helft bij hardop lezen: dat is een model, geen meting.
 
 | Nieuw bestand | Inhoud |
 |---|---|
