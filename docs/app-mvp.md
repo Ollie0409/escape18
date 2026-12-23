@@ -117,7 +117,7 @@ tabblad, en laat de links naar de lessen weg. Mag de browser niets bewaren, dan 
 
 - Geen naam, domein, host of accounts (besluit 1). Geen drager of stichting genoemd (besluit 5). Niets tellen (besluit 3). Geen uitgaven.
 - Geen eigen interessetest: de taak "Twijfel je?" verwijst naar KiesMBO en Studiekeuze123 (besluit 4, keuze b).
-- Geen echte 18 Hulp-brieven in de repo: in `app/` staat alleen de verzonnen voorbeeldbrief. De echte inhoud (v4.5) staat buiten de repo
+- Geen echte 18 Hulp-brieven in de repo: in `app/` staat alleen de verzonnen voorbeeldbrief. De echte inhoud staat buiten de repo
   en is getest via `--inhoud`; de koppeling taak naar brief (zorgverzekering, eigen risico, zorgtoeslag, huurtoeslag, studiefinanciering,
   aangifte, reisproduct stopzetten) werkt dan. De route Echte hulp komt niet uit de inhoud maar uit `tools/echte_hulp.json` (in de repo,
   ook voor 18 Hulp), zodat geen enkele build een verzonnen lijn kan tonen.

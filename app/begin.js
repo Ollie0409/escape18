@@ -81,7 +81,7 @@ var Begin = (function () {
     var p = profiel(), v = D.vandaag();
     if (!T.geldigProfiel(p)) { een(); return; }
     var o = Groei.opbrengst(S, p, v), grens = new Date(v.getFullYear(), v.getMonth() + 3, v.getDate());
-    var items = T.maak(p, TAKEN, v, {}, []).items, al = items.filter(function (i) { return !i.taak.info && i.start && i.start <= grens && !i.hard || i.id === 'zorgverzekering' && i.start <= grens; });
+    var items = T.maak(p, TAKEN, v, {}, []).items, al = items.filter(function (i) { return i.taak.heb && i.start && i.start <= (i.id === 'zorgverzekering' ? grens : v); }); /* alleen wat je nu al kunt hebben */
     var heb = {}, h = el('h1', o.nu.length > 1 ? 'Samen kan dat ' + o.perMaand + ' per maand zijn' : 'Je lijst is bijna klaar');
     var chips = el('div.keuze.al', null, { role: 'group', 'aria-label': 'Wat heb je al?' });
     al.slice(0, 6).forEach(function (i) {

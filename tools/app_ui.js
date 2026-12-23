@@ -112,7 +112,7 @@
     if (n > 0 && vorig && vorig < v) scheur = Groei.nogDagen(m18, vorig);
     var h1 = el('h1#mijn-kop', Groei.wanneer18(m18, v)); h1.tabIndex = -1;
     var o = Groei.opbrengst(D.S, p, v), heeft = o.nu.filter(function (x) { return d.taken[x.taak]; });
-    var rest = o.nu.filter(function (x) { return !d.taken[x.taak]; });
+    var rest = o.nu.filter(function (x) { return !d.taken[x.taak] && d.weg.indexOf(x.taak) < 0; });
     var geld = null;
     if (heeft.length && heeft.length === o.nu.length) geld = el('p.geldregel', 'Je hebt alles aangevraagd waar je per maand geld voor kunt krijgen.');
     else if (rest.length) geld = el('p.geldregel', ['Nog aan te vragen: tot ', el('strong', Groei.euro(rest.reduce(function (s, x) { return s + Groei.getal(x.bedrag); }, 0)) + ' per maand'), '. ', D.link('ik/#geld', 'Bekijk')]);
@@ -213,7 +213,7 @@
       if (r.leeftijd > 20) sec.appendChild(el('p.uitleg', 'Deze lijst is gemaakt voor jongeren van 17 tot 19. Sommige taken heb je misschien al lang geregeld. Vink ze af.'));
       if (!x.blijvend) sec.appendChild(el('p.uitleg', 'Alleen nu: je lijst is weg als je dit tabblad sluit.'));
     } else {
-      sec.appendChild(el('h1#mijn-kop', 'Je brieven', { tabindex: '-1' }));
+      sec.appendChild(el('h2#mijn-kop', 'Je brieven', { tabindex: '-1' }));
       sec.appendChild(el('p.klein', 'Je brieven staan alleen op dit toestel. Wissen kan bij Ik.'));
     }
     if (r.verouderd) sec.appendChild(el('p.balk', 'Let op: een deel van deze lijst is misschien oud. We controleerden het voor het laatst op ' +
@@ -254,8 +254,7 @@
       sec.appendChild(el('details.weg-det', [el('summary', r.weg.length === 1 ? '1 taak is niet voor jou' : r.weg.length + ' taken zijn niet voor jou'),
         el('ul.kaal', r.weg.map(function (i) { return el('li', [i.titel + ' ', D.knop('tekstknop', 'Terugzetten', null, { 'data-terug': i.id, 'aria-label': 'Terugzetten: ' + i.titel })]); }))]));
     }
-    if (!p) sec.appendChild(el('p.klein', 'Hieronder kun je ook je eigen lijst rond je 18e maken.'));
-    else { var st = stelling(); if (st) sec.appendChild(st); }
+    if (p) { var st = stelling(); if (st) sec.appendChild(st); }
     sec.appendChild(el('p.uitleg', ['Brief gekregen en je snapt hem niet? ', D.link('brieven/', 'Zoek hem op bij Brieven'), '.']));
     sec.insertAdjacentHTML('beforeend', AGENDA_SJABLOON);
     if (p) sec.appendChild(el('p.klein.midden', [D.link('start/', 'Antwoorden aanpassen')]));

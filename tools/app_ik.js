@@ -43,7 +43,7 @@
   function tekenGeld(st) {
     var vak = doc.getElementById('geld'); vak.textContent = '';
     if (!st.p) return;
-    var o = Groei.opbrengst(S, st.p, D.vandaag()), alle = o.nu.concat(o.straks);
+    var o = Groei.opbrengst(S, st.p, D.vandaag()), alle = o.nu.concat(o.straks).filter(function (x) { return st.d.weg.indexOf(x.taak) < 0; });
     if (!alle.length) return;
     vak.appendChild(el('h2', 'Geld dat er voor jou kan zijn'));
     vak.appendChild(el('ul.geldlijst', alle.map(function (x) {

@@ -53,6 +53,7 @@
     if (hoofd) vak.appendChild(deadlineKaart(hoofd, true));
     else vak.appendChild(el('p.uitleg', p.daarna === 'havo' ? 'Voor de havo is er geen landelijke datum. De school zegt tot wanneer je je kunt aanmelden.' : 'Je wilt gaan werken. Dan hoef je je nergens aan te melden. Toch rondkijken? Dat kan hieronder.'));
     rest.forEach(function (x) { vak.appendChild(deadlineKaart(x, false, fixusVraag(x, p))); });
+    if (p.daarna === 'wo' && (p.school === 'havo' || p.school === 'mbo')) vak.appendChild(el('p', ['Met jouw diploma begin je op het hbo. ', D.link('taak/wo-via-hbo/', 'Zo kom je daarna op de universiteit'), '.']));
     if (!p.daarna && p.school !== 'werk' && p.school !== 'anders') {
       var na = p.school === 'vmbo' ? [['mbo', 'mbo'], ['havo', 'havo'], ['werk', 'werken'], ['weetniet', 'Weet ik nog niet']] : [['mbo', 'mbo'], ['hbo', 'hbo'], ['wo', 'universiteit'], ['werk', 'werken'], ['weetniet', 'Weet ik nog niet']];
       vak.appendChild(el('div.vraag', [el('p.vraag-tekst', 'Wat wil je na deze school?'), D.keuze('Wat wil je na deze school?', na, function (w) { wijzig(function (d) { d.profiel.daarna = w; }, 'Bewaard. Je ziet nu jouw datum.'); D.focus(doc.getElementById('kz-kop')); })]));

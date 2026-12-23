@@ -639,18 +639,17 @@ test.describe('echte 18 Hulp-inhoud', () => {
     await expect(page.locator('body')).not.toContainText('gmail');
   });
 
-  test('review-persona\u2019s 3 en 5 op de echte inhoud: mbo 2 in Rotterdam; net 18, werkt, brief van het CJIB', async ({ page }) => {
+  test('review-persona\u2019s 3 en 5 op de echte inhoud: mbo 2 in Rotterdam; net 18, werkt, met een brief', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     const r3 = await speel(page, 'echt-mbo2-rotterdam', { ...REVIEW.mbo2, gemeente: 'rotterdam' }, ECHT());
     expect(r3.vandaag[0]).toContain('Studiefinanciering');
     await page.click('nav.tabs >> text=Hulp');
     await expect(page.locator('#gm-kies')).toHaveValue('rotterdam');
     await page.evaluate(() => localStorage.clear());
-    const r5 = await speel(page, 'echt-werkt-cjib', REVIEW.werkt, ECHT());
+    const r5 = await speel(page, 'echt-werkt-brief', REVIEW.werkt, ECHT());
     for (const id of ['aangifte', 'loonheffingskorting', 'minimumloon']) expect(r5.wanneer[id]).toBeTruthy();
-    await page.goto(ECHT() + 'brieven/');
-    await page.click('text=CJIB');
-    await page.locator('.tegels a').first().click();
+    const map = path.join(process.env.E18_APP_ECHT, 'brief'); // een brief met een datum, welke dan ook
+    await page.goto(ECHT() + 'brief/' + fs.readdirSync(map).sort().find(b => fs.readFileSync(path.join(map, b, 'index.html'), 'utf8').includes('id="ag-lijst"')) + '/');
     await expect(page.locator('h1')).toBeVisible();
     await page.click('#ag-open');
     await page.fill('#ag-datum', '2027-01-20');

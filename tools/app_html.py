@@ -173,7 +173,7 @@ class AppSite(hh.Site):
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
             '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
             '<meta name="robots" content="noindex">', '<meta name="referrer" content="no-referrer">',
-            '<meta name="theme-color" content="#036b66">',
+            '<meta name="theme-color" content="#f3f6f5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d191d" media="(prefers-color-scheme: dark)">',
             '<title>%s | %s</title>' % (esc(titel), esc(APP_NAAM)), '<link rel="stylesheet" href="%sapp.css%s">' % (p, v),
             '<link rel="manifest" href="%smanifest.webmanifest">' % p, '<link rel="icon" href="%sicoon.svg" type="image/svg+xml">' % p,
             '<link rel="apple-touch-icon" href="%sapple-touch-icon.png">' % p,
