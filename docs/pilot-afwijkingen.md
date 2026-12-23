@@ -375,3 +375,13 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 ### Beperking
 
 Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel van de beoordeling (sterk tweetal op een Chromebook, traag tweetal met zwakke lezers op een telefoon). De video's zijn concepten zonder stem (ondertitels en piepjes); de stem wacht op het besluit over ElevenLabs. Tot die er is, rust de briefing op ondertitels of op de docent die voorleest, en dat brengt een deel van de leeslast terug. Een speeltest met jongeren buiten de pilot is een voorwaarde voor een klas, zoals bij 1.2.
+
+## 15. Route 18 v1.2 en Verzekerd v1.2: sloten op de telefoon en drie zinnen rechtgezet (23 december 2026, ingaand bij de merge)
+
+- **Wanneer:** 23 december 2026, vóór de eerste januariles. Branch `claude/route18-v12-fix`. Mergen vóór 2 januari.
+- **Versies in de logs:** `route-18-v1.2-20261218-41d0707` wordt `route-18-v1.2-20261223-8e70fca`; `verzekerd-v1.2-20261219-534c600` wordt `verzekerd-v1.2-20261223-a9790be`. De lesversie blijft 1.2.
+- **Telefoon (beide lessen):** met een bonusster duwde de sterrenteller de sloten uit beeld (schermen van 360 en 390 px breed). De teller breekt nu af op meer regels. Alleen CSS onder 640 px; op een Chromebook verandert niets.
+- **Route 18, open dag:** de regel dat je je voor een open dag vaak niet hoeft aan te melden was niet onderbouwd en botste met het advies van Studiekeuze123. Aangepast in zaak 4 (regel w4) en bij twee eindbaasvragen (`b-open`, `b-vooraf`). De goede antwoorden zijn gelijk.
+- **Route 18, docenttekst zaak 2:** de bedragen van de ov-schuld staan er nu als bedragen van 2026 (duo.nl, gelezen 23 december 2026). Te laat stopzetten: dat kan dan pas vanaf de volgende maand (duo.nl, gelezen 23 december 2026). Er stond dat DUO geld kan terugvragen.
+- **Gelijk:** start- en eindcheck, events, toegestane velden, `tools/e18_analyse.py`, slotcodes, puzzels in de zaken en de tijden.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie v1.2.
