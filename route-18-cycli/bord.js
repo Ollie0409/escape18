@@ -64,6 +64,7 @@
   // ----- phases -----
   const TIMED = ['startcheck', 'eindcheck', 'eindbaas', 'eindscherm', 'nabespreken', 'strook', 'laatzien']; // these keep their clock when the teacher goes back and forth
   function go(k, how) {
+    if (k === 'intro' && S.phase === 'setup' && !KLAS) { S.klasFout = true; render(); const e = $('klasin'); if (e) { e.focus(); e.setAttribute('aria-invalid', 'true'); e.setAttribute('aria-describedby', 'klasfout'); } return; } // no QR code, no start codes: the laptops could not play
     const v = $('bv'); if (v) { try { v.pause(); } catch (e) { /* no video */ } }
     const from = S.phase, n0 = from.startsWith('mis') ? numOf(from) : 0, back = PH.indexOf(k) < PH.indexOf(from); armed = 0;
     if (n0 && back && inPhase() < 20) delete S.misAt[n0]; // started by mistake and back within 20 seconds: next time the clock starts again
@@ -173,8 +174,8 @@
     const b = B(n), left = misLeft(n);
     return `<section class="b-scene b-mis${left <= 30 ? ' low' : ''}"><p class="b-kick">Missie ${n} van 4 · ${esc(b.title)}</p><div class="b-mrow"><p class="b-timer" id="mtimer">${mmss(left)}</p>
       <p class="b-code" id="mcode"><small>startcode</small><b id="mcodev">${codeNow(n)}</b><small>${KLAS ? 'typ hem op je laptop' : 'zet eerst de klascode bij Klaarzetten, anders werkt de startcode niet'}</small></p></div>
-      <ol class="b-tiles small">${b.steps.map((x, i) => `<li><span>${i + 1}</span><b>${esc(x)}</b></li>`).join('')}<li><span>★</span><b>Turbo</b><small>klaar? bonus</small></li></ol>
-      <p class="b-lead">Iets gemist? Tik op <b>Terugkijken</b>: dat kost de ster. Klaar met de Turbo? Help als coach. Om 0:00 krijgt iedereen het cijfer.</p>${S.misOff ? `<p class="b-note" id="kort4">Deze missie is vandaag korter. Doe wat lukt.</p>` : ''}
+      <ol class="b-tiles small">${b.steps.map((x, i) => `<li><span>${i + 1}</span><b>${esc(x)}</b></li>`).join('')}<li><span>★</span><b>Extra</b><small>klaar? 5 seconden erbij</small></li></ol>
+      <p class="b-lead">Iets gemist? Tik op <b>Terugkijken</b> of <b>Steun</b>. Klaar? Dan ligt er extra werk klaar. Om 0:00 krijgt iedereen het cijfer.</p>${S.misOff ? `<p class="b-note" id="kort4">Deze missie is vandaag korter. Doe wat lukt.</p>` : ''}
       <div class="b-arm" id="arm" role="alert" hidden>Nog een keer drukken? Dan stopt missie ${n}.</div><button type="button" class="b-btn b-stopmis" data-b="stopmis">Stop missie ${n} nu</button></section>`;
   }
   // The Papierberg (v13.berg of version 1.3, on this board): after every mission the class holds up a hand for an open lock; the teacher types the number of
@@ -330,14 +331,14 @@
     const allOk = D.brief.every(b => (S.vid[b.n] || {}).ok);
     const any = S.draft || D.brief.some(b => (S.vid[b.n] || {}).ok);
     return `<section class="b-scene b-setup"><p class="b-kick">Klaarzetten · minder dan 10 minuten</p><h1>Route 18 · gok, kijk, doe</h1>
-      <form class="b-klas" id="klasf"><label>Klascode <input id="klasin" maxlength="5" autocomplete="off" spellcheck="false" value="${esc(KLAS)}"></label> <button type="submit" class="b-btn">Zet</button>${KLAS ? cyKlasOk(KLAS) || Q.get('klas') ? '' : ' <span id="klaskijk"><b>Klopt deze klascode?</b> Vergelijk hem met het docentscherm.</span>' : ' <span>Typ de klascode van het docentscherm. Dan kloppen de startcodes van de missies.</span>'}</form>
+      <form class="b-klas" id="klasf"><label>Klascode <input id="klasin" maxlength="5" autocomplete="off" spellcheck="false" value="${esc(KLAS)}"></label> <button type="submit" class="b-btn">Zet</button>${KLAS ? cyKlasOk(KLAS) || Q.get('klas') ? '' : ' <span id="klaskijk"><b>Klopt deze klascode?</b> Vergelijk hem met het docentscherm.</span>' : S.klasFout ? ' <span class="b-warn" role="alert" id="klasfout"><b>Eerst de klascode.</b> Tik op het docentscherm op Maak de klascode. Typ hem hier en tik op Zet.</span>' : ' <span>Typ de klascode van het docentscherm. Dan kloppen de startcodes van de missies.</span>'}</form>
       <ol class="b-check"><li><b>Geluid:</b> <button type="button" class="b-btn y" data-b="test">Test geluid</button> <span>Hoort u de toon achter in de klas?</span></li>
       <li><b>Tweetallen:</b> <span class="b-seg"><button type="button" class="b-btn" data-pairs="-1" aria-label="Eén tweetal minder">−</button> <b id="fpairs">${pairs()}</b> <button type="button" class="b-btn" data-pairs="1" aria-label="Eén tweetal meer">+</button></span> <span>Hoeveel laptops spelen mee?</span></li>
       <li><b>Tijd:</b> <span class="b-seg"><button type="button" class="b-btn" data-min="-1" aria-label="Eén minuut minder">−</button> <b id="fmin">${S.minuten}</b> <button type="button" class="b-btn" data-min="1" aria-label="Eén minuut meer">+</button></span> <span>minuten tot de bel. Begint u later? Zet hem lager: het bord haalt zelf in.</span></li>
       <li><b>Laptops:</b> <button type="button" class="b-btn" data-b="lapsnd" id="lapsnd" aria-pressed="${S.lapSnd}">Geluid op de laptops: ${S.lapSnd ? 'aan' : 'uit'}</button> <span>Klaarzetten kan nu al: ${esc(D.url)}${esc(linkQ())}</span></li>
       <li><b>De briefings:</b> <span>het bord toont bewegend beeld met een zin eronder. U leest de zin voor en drukt op spatie.</span> <a href="voorleesscript.html" target="_blank" rel="noopener">Eerst doorlezen</a></li></ol>
       <details class="b-vid"${any ? ' open' : ''}><summary>Video's in plaats van voorlezen (niet nodig)</summary><p><span class="b-seg" role="group" aria-label="Briefings"><button type="button" class="b-btn${S.mode === 'voorlees' ? ' on' : ''}" data-b="mode" data-v="voorlees" aria-pressed="${S.mode === 'voorlees'}">Voorlezen</button><button type="button" class="b-btn${S.mode === 'video' ? ' on' : ''}" data-b="mode" data-v="video" aria-pressed="${S.mode === 'video'}"${allOk ? '' : ' disabled'}>Video</button></span> Video kan pas als alle vier de video's er zijn.</p><ul>${vids}</ul><label class="b-file">Video's van deze computer of een USB-stick laden <input type="file" id="files" accept="video/mp4" multiple></label>${S.draft ? '<p class="b-warn" role="alert" id="draftwarn"><b>Conceptvideo geladen.</b> In beeld staat CONCEPT en er is nog geen stem. Alleen om te proberen, niet voor een klas.</p>' : ''}</details>
-      <button type="button" class="b-btn big y" data-b="start" id="bstart">Start de les (intro, 0:00)</button></section>`;
+      <button type="button" class="b-btn big y" data-b="start" id="bstart">Start het bord (0:00)</button></section>`;
   }
   function render() {
     const k = S.phase, n = numOf(k); let h = '';
@@ -369,7 +370,7 @@
   // One line for the teacher on every screen: what do I do now? The keys stand small behind it (bord.html).
   function hint() {
     const k = S.phase, L8 = nLate(), wie = L8 >= 2 ? `De klas is ${L8} minuten later. ` : ''; let x = 'Spatie: verder.';
-    if (k === 'setup') x = 'Test het geluid, controleer de klascode en tik op Start de les.';
+    if (k === 'setup') x = 'Test het geluid, controleer de klascode en tik op Start het bord.';
     else if (k === 'intro') { const { s, f } = introNu(); x = f === 'lees' ? 'Laat de klas lezen.' : f === 'stem' ? 'Typ 1 of 2: wat kiest het grootste deel? Niets typen mag ook.' : f === 'uit' ? (S.kai[s.n] ? 'Lees de zin voor. Verkeerd getypt? Typ het andere cijfer.' : 'Lees de zin voor.') : s.k === 'open' ? 'Laptops open. Het bord gaat vanzelf verder.' : 'Lees de zin voor. Het bord loopt vanzelf.'; }
     else if (k === 'login') x = 'Een laptop per tweetal. Is iedereen binnen? Spatie: de startcheck.';
     else if (k === 'startcheck') x = 'Geef geen hulp. Is de klas klaar? Spatie: briefing 1.';
@@ -464,9 +465,9 @@
   // Videos come only from the address in bord-data.js (final videos, when hosted) or from files the teacher picks here. A draft (its name has
   // "concept") is taken for the briefing whose number is in its name, and Klaarzetten says that it is a draft with CONCEPT in the picture.
   document.addEventListener('change', e => { if (e.target.id === 'files') { [...e.target.files].forEach(f => { const m = /zaak(\d)/.exec(f.name), b = m && D.brief.find(x => x.n === +m[1]); if (!b) return; S.files[b.file] = URL.createObjectURL(f); S.vid[b.n] = {}; if (/concept/i.test(f.name)) S.draft = true; }); render(); } });
-  document.addEventListener('submit', e => { if (e.target.id === 'klasf') { e.preventDefault(); const k = okKlas($('klasin').value); if (k) { KLAS = k; S.klas = k; save(); render(); } } });
+  document.addEventListener('submit', e => { if (e.target.id === 'klasf') { e.preventDefault(); const k = okKlas($('klasin').value); if (k) { KLAS = k; S.klas = k; S.klasFout = false; save(); render(); } } });
   document.addEventListener('keydown', e => {
-    if (e.target && e.target.closest && e.target.closest('input')) { if (e.key === 'Enter') e.target.blur(); return; }
+    if (e.target && e.target.closest && e.target.closest('input')) { if (e.key === 'Enter' && e.target.id !== 'klasin') e.target.blur(); return; } // Enter in the field of the class code sends its form
     const los = !e.ctrlKey && !e.metaKey && !e.altKey;
     if (S.phase === 'intro' && los && /^[12]$/.test(e.key)) { e.preventDefault(); return kaiKies(Number(e.key)); }
     if (S.phase === 'intro' && !e.repeat && /^(ArrowLeft|ArrowUp|PageUp)$/.test(e.key)) { e.preventDefault(); return introTerug(); }

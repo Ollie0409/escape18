@@ -42,7 +42,7 @@ HAKEN = [
     ("VORM.lineInit(app, (row, bucket) => {", "VORM.lineInit(app, (row, bucket) => { if (CY && S.view === 'mis') return cyLineDrop(row, bucket);"),
     ("${T.code ? '' : lookLine() + audienceBlock(TP)}", "${CY ? cyTeacherCard() : ''}${T.code ? '' : lookLine() + audienceBlock(TP)}"),
     (": id === 'board' ? `<button class=\"btn ghost small\" data-act=\"proj\">${t('qsToProj')}</button>` : '';",
-     ": id === 'board' ? (CY ? `<a class=\"btn ghost small\" href=\"${esc(cyBoardHref())}\" target=\"_blank\" rel=\"noopener\">${esc(CYS.tBoardBtn)}</a>` : `<button class=\"btn ghost small\" data-act=\"proj\">${t('qsToProj')}</button>`) : '';"),
+     ": id === 'board' ? (CY ? cyBordKnop('btn ghost small') : `<button class=\"btn ghost small\" data-act=\"proj\">${t('qsToProj')}</button>`) : '';"),
     ("add('plan', '../pilotpakket/route-18-spelleiderskaart.pdf', t('v13QsCard'));", "add('plan', CY ? 'docent-a4.pdf' : '../pilotpakket/route-18-spelleiderskaart.pdf', CY ? CYS.tBoardA4 : t('v13QsCard'));"),
     ("  function v13Clock() {\n", "  function v13Clock() {\n    if (CY) return ''; // cycli: the mission clock in the header, not the class clock\n"),
     ("return i >= 0 && r.digits[i] != null; });", "return i >= 0 && r.digits[i] != null && !(r.cyLock && r.cyLock[i] === 'half'); });"),
@@ -65,7 +65,7 @@ HAKEN = [
     ("add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));", "add('print', CY ? '../pilotpakket/route-18-strookje.pdf' : '../pilotpakket/route-18-printpakket.pdf', CY ? CYS.qsStrook : t('v13QsPack'));"),
     # bug 4: no old class timer; the projector button opens the class board of this lesson
     ("${start}</section>${timerBlock()}</div>", "${start}</section>${CY ? cyTimerBlock() : timerBlock()}</div>"),
-    ("<button class=\"btn\" data-act=\"proj\" id=\"tproj\">${t('projBtn')}</button>", "${CY ? `<a class=\"btn\" href=\"${esc(cyBoardHref())}\" target=\"_blank\" rel=\"noopener\" id=\"tproj\">${esc(CYS.tBoardBtn)}</a>` : `<button class=\"btn\" data-act=\"proj\" id=\"tproj\">${t('projBtn')}</button>`}"),
+    ("<button class=\"btn\" data-act=\"proj\" id=\"tproj\">${t('projBtn')}</button>", "${CY ? cyBordKnop('btn', 'tproj') : `<button class=\"btn\" data-act=\"proj\" id=\"tproj\">${t('projBtn')}</button>`}"),
     # bug 8: a class code that checks itself, and a second look at the board when a typed one does not add up
     ("T.code = T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session", "T.code = CY ? cyMakeKlas(T.share === true ? LOG.newClassCode : LOG.newNoLogCode) : T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session"),
     ("<p class=\"err\" id=\"klaserr\" role=\"alert\">${t('klasErr')}</p>` : ''}`;", "<p class=\"err\" id=\"klaserr\" role=\"alert\">${t('klasErr')}</p>` : ''}${CY && S.klasAsk && !S.klasErr ? `<p class=\"err cy-twice\" id=\"klastwice\" role=\"alert\" tabindex=\"-1\">${esc(CYS.klasTwice(S.klasAsk))}</p>` : ''}`;"),

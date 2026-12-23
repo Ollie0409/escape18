@@ -41,9 +41,9 @@ def main():
 <section class="prep"><h2>Klaarzetten: minder dan 10 minuten</h2><ul class="tick">
 <li>Lees deze A4 (3 minuten).</li>
 <li>Print per leerling één strookje <i>Mijn volgende stap</i> (pilotpakket/route-18-strookje.pdf). Leg ze klaar.</li>
-<li>Open op de computer van het digibord <b>{e(D['url'])}#docent</b>. Kies Ja of Nee bij delen. Tik in de klas op Start de les: u krijgt de <b>klascode</b>.</li>
+<li>Open op de computer van het digibord <b>{e(D['url'])}#docent</b>. Kies Ja of Nee bij delen. Tik in de klas op Maak de klascode. Dan pas opent u het klasbord.</li>
 <li>Tik op <b>Open het klasbord</b>. Controleer de klascode.</li>
-<li>Druk op <b>Test geluid</b>. Zet <b>tweetallen</b> en <b>minuten tot de bel</b> goed. Tik op Start de les.</li></ul></section>
+<li>Druk op <b>Test geluid</b>. Zet <b>tweetallen</b> en <b>minuten tot de bel</b> goed. Tik op Start het bord.</li></ul></section>
 <section><h2>Minuut voor minuut</h2><table><tbody>{''.join(f'<tr><th>{mm(s)}</th><td><b>{e(t)}.</b> {x}</td></tr>' for s, t, x in rows)}</tbody></table></section>
 <section><h2>Toetsen</h2><p><b>Spatie</b> volgende · <b>pijl omhoog</b> stap terug · <b>pijl rechts/links</b> fase vooruit/terug · <b>P</b> pauze (laptops lopen door) · <b>M</b> geluid · <b>F</b> volledig scherm</p>
 <h2>Als het anders loopt</h2><ul>

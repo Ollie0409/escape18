@@ -509,7 +509,7 @@ MG.jaar = (s, root) => {
   const M = s.p.months.map((m, i) => { const e = $('div', 'tx jm', { left: px(i + .5) + 'px', top: (Y + 50) + 'px' }, root); e.textContent = m; const tk = $('div', 'abs jtick', { left: (px(i) - 2) + 'px', top: (Y - 16) + 'px' }, root); return e; });
   const cut = s.p.cut ? (() => { const [pos, lab, t] = s.p.cut; const l = $('div', 'abs jcut', { left: (px(pos) - 4) + 'px', top: (Y - 190) + 'px' }, root); const e = $('div', 'tx pill', { left: px(pos) + 'px', top: (Y - 225) + 'px' }, root); e.textContent = lab; return { l, e, t }; })() : null;
   const FL = (s.p.flags || []).map(([pos, lab, sub, t], i) => { const l = $('div', 'abs jflag', { left: (px(pos) - 3) + 'px', top: (Y - 150) + 'px' }, root); const e = $('div', 'tx jf', { left: px(pos) + 'px', top: (Y - 185) + 'px' }, root); e.innerHTML = `<b>${esc(lab)}</b>`; const u = $('div', 'tx jfs', { left: px(pos) + 'px', top: (Y + 120 + (i % 2) * 58) + 'px' }, root); u.textContent = sub || ''; return { l, e, u, t }; });
-  const MK = (s.p.marks || []).map(([lab, path], i) => { const e = $('div', 'tx jmk', { top: (Y + (s.p.markY || -80) - i * 95) + 'px' }, root); const tx = $('span', '', {}, e); tx.textContent = lab; const m = $('i', '', {}, e); return { e, m, path }; });
+  const MK = (s.p.marks || []).map(([lab, path, rij], i) => { const e = $('div', 'tx jmk', { top: (Y + (s.p.markY || -80) - (rij == null ? i : rij) * 95) + 'px' }, root); /* rij: a mark may share the row of another one */ const tx = $('span', '', {}, e); tx.textContent = lab; const m = $('i', '', {}, e); return { e, m, path }; });
   const texts = buildTexts(s, root);
   return { update(lt) {
     k.style.opacity = String(eOut(prog(lt, 0, .3))); k.style.transform = 'translate(-50%,-50%)';

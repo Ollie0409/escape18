@@ -94,7 +94,7 @@ ZAAK2 = dict(name='briefing-zaak2', title='Route 18 · briefing zaak 2 · concep
   seg('Drie: niet opnieuw prestatiebeurs in hetzelfde studiejaar.', same=True),
   note='De regel als lijst met drie punten. Bron: infoblad b2 tot b5 (duoEerstejaars, skFeb, wsf510)'),
  block('Z6',
-  seg('Lotte komt van de havo en zit in jaar 1. Haar studiefinanciering stopt per 1 maart.', MGS('jaar', kicker='HET STUDIEJAAR', months=['SEP', 'OKT', 'NOV', 'DEC', 'JAN', 'FEB', 'MRT', 'APR', 'MEI', 'JUN', 'JUL', 'AUG'], cut=[5, '1 FEBRUARI', '0.8s'], marks=[['LOTTE · 1 MAART', [[6.3, 'm0+3.6s', '✗']]], ['FENNA · DECEMBER', [[3.3, 'm2', '✓'], [10.2, 'm3', '✗']]]], markY=-60, cutY=-260, sfx=[('0.8s', 'zwiep'), ('m0+4.0s', 'bonk'), ('m2+0.5s', 'ding'), ('m3+0.6s', 'bonk')])),
+  seg('Lotte komt van de havo en zit in jaar 1. Haar studiefinanciering stopt per 1 maart.', MGS('jaar', kicker='HET STUDIEJAAR', months=['SEP', 'OKT', 'NOV', 'DEC', 'JAN', 'FEB', 'MRT', 'APR', 'MEI', 'JUN', 'JUL', 'AUG'], cut=[5, '1 FEBRUARI', '0.8s'], marks=[['LOTTE · 1 MAART', [[6.3, 'm0+3.6s', '✗']]], ['FENNA · DECEMBER', [[3.3, 'm2', '✓']]], ['FENNA · ZOMER', [[10.2, 'm3', '✗']], 1]], markY=-60, cutY=-260, sfx=[('0.8s', 'zwiep'), ('m0+4.0s', 'bonk'), ('m2+0.5s', 'ding'), ('m3+0.6s', 'bonk')])),
   seg('Dat is te laat.', same=True),
   seg('En Fenna? Stopt ze nu, dan kan de regel gelden.', same=True),
   seg('In de zomer niet meer.', same=True),

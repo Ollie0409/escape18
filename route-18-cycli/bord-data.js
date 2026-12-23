@@ -565,7 +565,7 @@ window.E18_BORD = {
    ],
    [
     "pen",
-    "15 januari tot 1 mei: aanmelden"
+    "Uiterlijk 15 januari, 1 april of 1 mei: aanmelden"
    ],
    [
     "pet",
