@@ -145,10 +145,10 @@ footer p+p{margin-top:.35rem}
   body.af main>*:not(.eind),body.af .eind>*:not(.blad),body.af footer{display:none!important}
   .blad{border:0;padding:0}
   .blad table{font-size:8pt;line-height:1.25}
-  .blad thead th:first-child{width:55%}
-  .blad thead th:nth-child(2){width:22%}
+  .blad thead th:first-child{width:59%}
+  .blad thead th:nth-child(2){width:19%}
   .blad caption strong{font-size:14pt}
-  .blad th,.blad td{padding:.8mm 1mm}
+  .blad th,.blad td{padding:.52mm 1mm}
   .blad tr{break-inside:avoid}
   .blad a{display:inline;font-size:7pt;color:#465564;text-decoration:none}
   .blad .voet{font-size:7.8pt;margin-top:1.4mm}

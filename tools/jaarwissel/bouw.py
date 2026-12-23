@@ -62,7 +62,7 @@ def regels(d):
 
 
 def blad(d):
-    r = ['    <table role="table">', f'      <caption><strong>Wat is anders in 2027</strong> Gelezen op {e(d["gelezen"])}. Uitleg, geen advies. Een <span class="ster">*</span> zat in de ronde.</caption>',
+    r = ['    <table role="table">', f'      <caption><strong>Wat is anders in 2027</strong> Gelezen op {e(d["gelezen"])}. Bij 2026 staat het bedrag van december 2026. Uitleg, geen advies. Een <span class="ster">*</span> zat in de ronde.</caption>',
          '      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Onderwerp</th><th role="columnheader" scope="col">2026</th><th role="columnheader" scope="col">2027</th></tr></thead>']
     for g in GROEPEN:
         rijen = sorted((f for f in d['feiten'] if f['groep'] == g and f['blad'] != 'niet op het blad'), key=lambda f: f['onderwerp'].lower())

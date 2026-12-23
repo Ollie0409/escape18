@@ -18,7 +18,7 @@
    "id": "bijverdienen",
    "blad": "tien",
    "groep": "Bijstand",
-   "onderwerp": "Loon dat u mag houden naast bijstand, tot de AOW-leeftijd",
+   "onderwerp": "Loon dat u mag houden naast bijstand, 27 jaar tot AOW, als de gemeente dat goed vindt",
    "oud": "25%, maximaal 6 maanden",
    "nieuw": "15%, maximaal 12 maanden",
    "bron_nieuw": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/szw-wat-verandert-er-op-1-januari-2027",
@@ -26,13 +26,13 @@
    "bron_oud": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0015703/2026-07-01_0/xml/BWBR0015703_2026-07-01_0.xml",
    "citaat_oud": "inkomsten uit arbeid tot 25 procent van deze inkomsten",
    "gelezen": "2026-12-23",
-   "opmerking": "Wet: Stb. 2025, 312, artikel 34a (\"periode van maximaal twaalf maanden voor 15 procent\"). Overgangsrecht: artikel 78ff, tweede lid (\"blijft gedurende twaalf maanden na die dag van toepassing\"). Jongeren tot 27 jaar hadden al sinds 2026 15 procent (rijksoverheid.nl). Alleen als de gemeente vindt dat het helpt op weg naar werk."
+   "opmerking": "Wet: Stb. 2025, 312, artikel 34a (\"periode van maximaal twaalf maanden voor 15 procent\"), alleen als de gemeente vindt dat het helpt op weg naar werk. Daarna kan de gemeente verlengen (tweede lid). In 2026 gold ook een maximum van € 289 per maand. Overgangsrecht: artikel 78ff, tweede lid (\"blijft gedurende twaalf maanden na die dag van toepassing\"), voor wie de vrijlating al vóór 2027 kreeg. Jongeren tot 27 jaar hadden al sinds 2026 15 procent (rijksoverheid.nl). Wie medisch urenbeperkt is, houdt 15 procent zonder einddatum."
   },
   {
    "id": "zorgtoeslag-vermogen",
    "blad": "extra",
    "groep": "Toeslagen",
-   "onderwerp": "Zorgtoeslag: maximaal vermogen, zonder toeslagpartner",
+   "onderwerp": "Zorgtoeslag: maximaal vermogen op 1 januari, zonder toeslagpartner",
    "oud": "€ 146.011",
    "nieuw": "€ 119.122",
    "bron_nieuw": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027",
@@ -60,7 +60,7 @@
    "id": "toeslagpartner",
    "blad": "tien",
    "groep": "Toeslagen",
-   "onderwerp": "Toeslagpartners door een kind van een van beiden op uw adres?",
+   "onderwerp": "Toeslagpartners, alleen omdat een kind van een van beiden op uw adres woont?",
    "oud": "Ja",
    "nieuw": "Nee, niet meer",
    "bron_nieuw": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027",
@@ -68,7 +68,7 @@
    "bron_oud": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/toeslagpartner",
    "citaat_oud": "Tot en met 2026 kon u toeslagpartners zijn als u samenwoonde",
    "gelezen": "2026-12-23",
-   "opmerking": "Wet: Stb. 2026, 326. Ook \"vorig jaar partner, dus dit jaar partner\" vervalt. Gevolg voor kindgebonden budget: \"En hebt u geen toeslagpartner? Dan krijgt u meer kindgebonden budget dan gezinnen met 2 ouders.\" (Dienst Toeslagen). Verhoging alleenstaande ouder: € 3.505 per jaar (Stcrt. 2026, 43045, was € 3.416).",
+   "opmerking": "Wet: Stb. 2026, 326. Ook \"vorig jaar partner, dus dit jaar partner\" vervalt. Gevolg voor kindgebonden budget: \"En hebt u geen toeslagpartner? Dan krijgt u meer kindgebonden budget dan gezinnen met 2 ouders.\" (Dienst Toeslagen). Verhoging alleenstaande ouder: € 3.505 per jaar (Stcrt. 2026, 43045, was € 3.416). Overgang: een ouder die in 2026 al recht had op een toeslag, hoeft die voor deze wijziging niet opnieuw aan te vragen (Stb. 2026, 326, artikel VIIIA). Wie nog geen toeslag krijgt, vraagt kindgebonden budget zelf aan: \"Krijgt u kinderopvangtoeslag, huurtoeslag of zorgtoeslag? Dan hoeft u kindgebonden budget niet zelf aan te vragen.\" (https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/hoe-moet-ik-kindgebonden-budget-aanvragen).",
    "bron_ook": "https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/hoeveel-kindgebonden-budget",
    "bron_ook_naam": "de pagina over kindgebonden budget"
   },
@@ -83,21 +83,26 @@
    "citaat_nieuw": "stijgt per 1 januari 2027 naar € 186,82 per maand",
    "bron_oud": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/nieuwsberichten/nieuw-bedrag-zorgpremie-2027/",
    "citaat_oud": "In 2026 was de zorgpremie € 172,70 per maand.",
-   "gelezen": "2026-12-23"
+   "gelezen": "2026-12-23",
+   "bron_ook": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/zorgpremie-betalen-cak/betalen-via-cjib/waarom-krijg-zorgtoeslag/",
+   "bron_ook_naam": "de pagina over zorgtoeslag bij het CAK",
+   "opmerking": "Zorgtoeslag: \"Dan krijgt het Centraal Justitieel Incassobureau (CJIB) uw zorgtoeslag via de Belastingdienst.\" Het kabinet wil de verhoging van 10 procent afschaffen; op 23 december 2026 was nog niet bekend wanneer (hetcak.nl, 17 september 2026)."
   },
   {
    "id": "gebrek",
    "blad": "tien",
    "groep": "Wonen",
    "onderwerp": "Gebrek in huis melden, vóór u naar de Huurcommissie gaat",
-   "oud": "Bellen mocht ook",
+   "oud": "Bellen kon ook",
    "nieuw": "Altijd schriftelijk",
    "bron_nieuw": "https://www.huurcommissie.nl/onderwerpen/wet--en-regelgeving/de-wet-toekomstbestendige-huurcommissie",
    "citaat_nieuw": "Huurders zijn voortaan verplicht gebreken eerst schriftelijk bij hun verhuurder te melden",
    "bron_oud": "https://zoek.officielebekendmakingen.nl/kst-36791-3.html",
    "citaat_oud": "is nu echter vormvrij en kan dus ook mondeling zijn gedaan",
    "gelezen": "2026-12-23",
-   "opmerking": "Wet: Stb. 2026, 311; in werking op 1 januari 2027: Stb. 2026, 388."
+   "opmerking": "Wet: Stb. 2026, 311 (Burgerlijk Wetboek boek 7, artikel 257); in werking op 1 januari 2027: Stb. 2026, 388. Er is geen overgangsregel. In 2026 stond de eis nog niet in de wet, maar vroeg de Huurcommissie al om bewijs op papier. \"E-mails en WhatsApp-berichten zijn ook voldoende\" en \"zes weken de tijd\" staan in de procedureregels van de Huurcommissie.",
+   "bron_ook": "https://www.huurcommissie.nl/support/beleidsboeken/gebreken/procedure-regels",
+   "bron_ook_naam": "de procedureregels"
   },
   {
    "id": "zorgtoeslag-inkomen",
@@ -117,7 +122,7 @@
    "id": "alimentatie",
    "blad": "extra",
    "groep": "Gezin",
-   "onderwerp": "Alimentatie: verhoging op 1 januari",
+   "onderwerp": "Alimentatie: verhoging van bestaande bedragen op 1 januari",
    "oud": "4,6%",
    "nieuw": "4,1%",
    "bron_nieuw": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/17/nieuwe-wetten-justitie-en-veiligheid-per-1-januari-2027",
@@ -131,7 +136,7 @@
    "id": "wettelijke-rente",
    "blad": "extra",
    "groep": "Schulden en recht",
-   "onderwerp": "Wettelijke rente bij te laat betalen, per jaar",
+   "onderwerp": "Wettelijke rente als een consument te laat betaalt, per jaar",
    "oud": "4%",
    "nieuw": "5%",
    "bron_nieuw": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-wettelijke-rente",
@@ -146,36 +151,36 @@
    "blad": "tien",
    "groep": "Zorg",
    "onderwerp": "Eigen risico als u 18 wordt op 4 juni",
-   "oud": "€ 192,50",
-   "nieuw": "€ 200,00",
+   "oud": "Ongeveer € 193",
+   "nieuw": "Ongeveer € 200",
    "bron_nieuw": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
    "citaat_nieuw": "Vanaf 2027 is dat € 400.",
    "bron_oud": "https://www.zorginstituutnederland.nl/verzekerde-zorg/e/eigen-risico-zvw",
    "citaat_oud": "Dat is dan maximaal € 192,50.",
    "gelezen": "2026-12-23",
-   "opmerking": "Eigen berekening voor 2027: juli tot en met december is 6 van de 12 maanden, dus de helft van € 400. Zo rekent het Zorginstituut ook voor 2026 (de helft van € 385). Regel: \"U betaalt vanaf de volgende maand.\"",
+   "opmerking": "Eigen berekening: juli tot en met december is de helft van het jaar, dus de helft van € 400. Zo rekent het Zorginstituut voor 2026 (€ 192,50, de helft van € 385). De wet (Zorgverzekeringswet, artikel 22) en verzekeraars rekenen per dag en ronden af op hele euro's: 184 van de 365 dagen is € 202 (2026: € 194). Daarom staat er \"ongeveer\". Voorbeeld van een polis: FBTO, voorwaarden 2027, artikel 6.5 (\"hangt af van over hoeveel dagen\"). Regel: \"U betaalt vanaf de volgende maand.\"",
    "bron_ook": "https://www.zorginstituutnederland.nl/verzekerde-zorg/e/eigen-risico-zvw"
   },
   {
    "id": "huurtoeslag-jong",
    "blad": "tien",
    "groep": "Toeslagen",
-   "onderwerp": "Huurtoeslag tot 21 jaar: hoogste huur die meetelt",
+   "onderwerp": "Huurtoeslag, iedereen in huis jonger dan 21: hoogste huur die meetelt",
    "oud": "€ 498,20",
    "nieuw": "€ 517,14",
-   "bron_nieuw": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.pdf",
-   "citaat_nieuw": "In onderdeel b wordt ‘€ 498,20’ vervangen door ‘€ 517,14’.",
-   "bron_oud": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
-   "citaat_oud": "voor jongeren tot 21 jaar is dat € 498,20",
+   "bron_nieuw": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
+   "citaat_nieuw": "jonger is dan 21 jaar, is dit bedrag € 517,14.",
+   "bron_oud": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
+   "citaat_oud": "In 2026 was dat € 498,20.",
    "gelezen": "2026-12-23",
-   "opmerking": "Vanaf 21 jaar: € 959,71 (was € 932,93). Sinds 2026 mag de huur hoger zijn; er wordt dan met dit bedrag gerekend.",
-   "bron_ook": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026"
+   "opmerking": "Wet: Stcrt. 2026, 39507. Is iemand in huis 21 jaar of ouder: € 959,71 (was € 932,93). Sinds 2026 mag de huur hoger zijn; er wordt dan met dit bedrag gerekend.",
+   "bron_ook": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.pdf"
   },
   {
    "id": "kgb-16",
    "blad": "extra",
    "groep": "Toeslagen",
-   "onderwerp": "Kindgebonden budget: extra bij 16 of 17 jaar, per jaar",
+   "onderwerp": "Kindgebonden budget: extra bij 16 of 17 jaar, hoogstens, per jaar",
    "oud": "€ 964",
    "nieuw": "€ 990",
    "bron_nieuw": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.pdf",
@@ -202,7 +207,7 @@
    "id": "huurtoeslag-vermogen",
    "blad": "extra",
    "groep": "Toeslagen",
-   "onderwerp": "Huurtoeslag: maximaal vermogen per bewoner",
+   "onderwerp": "Huurtoeslag: maximaal vermogen op 1 januari, per bewoner",
    "oud": "€ 38.479",
    "nieuw": "€ 39.480",
    "bron_nieuw": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/kan-ik-huurtoeslag-krijgen",
@@ -215,7 +220,7 @@
    "id": "huurtoeslag-oekraine",
    "blad": "extra",
    "groep": "Toeslagen",
-   "onderwerp": "Huurtoeslag: vluchteling uit Oekraïne in huis",
+   "onderwerp": "Huurtoeslag: vluchteling uit Oekraïne in huis, geen onderhuurder",
    "oud": "Telde niet mee",
    "nieuw": "Telt mee als medebewoner",
    "bron_nieuw": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027",
@@ -242,7 +247,7 @@
    "id": "toeslag-achteraf",
    "blad": "extra",
    "groep": "Toeslagen",
-   "onderwerp": "Zorgtoeslag of huurtoeslag over vorig jaar aanvragen",
+   "onderwerp": "Zorgtoeslag, huurtoeslag of kindgebonden budget over vorig jaar aanvragen",
    "oud": "Over 2025, tot en met 31 december 2026",
    "nieuw": "Over 2026, tot en met 31 december 2027",
    "bron_nieuw": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
@@ -256,7 +261,7 @@
    "id": "giften",
    "blad": "extra",
    "groep": "Bijstand",
-   "onderwerp": "Giften naast bijstand, per jaar",
+   "onderwerp": "Giften die u naast bijstand zeker mag houden, samen per jaar",
    "oud": "€ 1.200",
    "nieuw": "€ 1.250",
    "bron_nieuw": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.pdf",
@@ -270,7 +275,7 @@
    "id": "vermogen-bijstand",
    "blad": "extra",
    "groep": "Bijstand",
-   "onderwerp": "Vermogen naast bijstand, alleenstaand",
+   "onderwerp": "Bijstand: maximaal vermogen, alleenstaand zonder kinderen",
    "oud": "€ 8.000",
    "nieuw": "€ 8.265",
    "bron_nieuw": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.pdf",
@@ -284,7 +289,7 @@
    "id": "bijstandsnorm",
    "blad": "extra",
    "groep": "Bijstand",
-   "onderwerp": "Bijstand per maand, alleenstaand, 21 jaar tot AOW",
+   "onderwerp": "Bijstand per maand, netto met vakantiegeld, alleenstaand, 21 jaar tot AOW, geen huisgenoot van 27 of ouder",
    "oud": "€ 1.419,46",
    "nieuw": "€ 1.448,05",
    "bron_nieuw": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering",
@@ -292,13 +297,13 @@
    "bron_oud": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering",
    "citaat_oud": "21 jaar tot AOW-leeftijd en alleenstaande € 1419,46 € 1448,05",
    "gelezen": "2026-12-23",
-   "opmerking": "Netto, met vakantiegeld. Samen € 2.068,63 (was € 2.027,79)."
+   "opmerking": "Netto, met vakantiegeld. Samen € 2.068,63 (was € 2.027,79). Met huisgenoten van 27 jaar of ouder is het vaak lager (kostendelersnorm)."
   },
   {
    "id": "bufferbudget",
    "blad": "extra",
    "groep": "Bijstand",
-   "onderwerp": "Aanvulling bij wisselend loon naast bijstand",
+   "onderwerp": "Aanvulling bij wisselend loon naast bijstand, als de gemeente dat beslist",
    "oud": "Bestond niet",
    "nieuw": "Maximaal € 1.000 per jaar",
    "bron_nieuw": "https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/bijstand/nieuwe-regels-bijstand-2026-en-2027",
@@ -325,7 +330,7 @@
    "id": "bbl",
    "blad": "extra",
    "groep": "Werk en AOW",
-   "onderwerp": "Minimumloon per uur voor bbl-studenten, 18 jaar, bruto",
+   "onderwerp": "Minimumloon per uur voor bbl-studenten met een arbeidsovereenkomst, 18 jaar, bruto",
    "oud": "€ 6,82",
    "nieuw": "€ 9,56",
    "bron_nieuw": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon-bbl-opleiding",
@@ -352,7 +357,7 @@
    "id": "kinderbijslag",
    "blad": "extra",
    "groep": "Gezin",
-   "onderwerp": "Kinderbijslag per kwartaal, kind van 12 tot en met 17",
+   "onderwerp": "Kinderbijslag over een kwartaal, achteraf betaald, kind van 12 tot en met 17",
    "oud": "€ 426,29",
    "nieuw": "€ 435,54",
    "bron_nieuw": "https://open.overheid.nl/documenten/4911f8db-7140-4cbf-b3b4-eaed31c9fb22/file",
@@ -360,26 +365,27 @@
    "bron_oud": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002368/2026-08-01_0/xml/BWBR0002368_2026-08-01_0.xml",
    "citaat_oud": "Het basiskinderbijslagbedrag over een kalenderkwartaal bedraagt € 426,29 per kind.",
    "gelezen": "2026-12-23",
-   "opmerking": "0 tot en met 5: € 304,88 (was € 298,40). 6 tot en met 11: € 370,21 (was € 362,35)."
+   "opmerking": "0 tot en met 5: € 304,88 (was € 298,40). 6 tot en met 11: € 370,21 (was € 362,35). \"De SVB betaalt de kinderbijslag als het kwartaal is afgelopen\" (rijksoverheid.nl): de betaling in januari 2027 is dus nog het bedrag van 2026."
   },
   {
    "id": "wmo",
    "blad": "extra",
    "groep": "Zorg",
-   "onderwerp": "Eigen bijdrage Wmo, per maand",
+   "onderwerp": "Eigen bijdrage Wmo per maand, voor wie alleen woont of AOW heeft",
    "oud": "€ 21,80",
    "nieuw": "€ 22,40",
    "bron_nieuw": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorg-en-ondersteuning-thuis/eigen-bijdrage-wmo",
    "citaat_nieuw": "In 2027 wordt dat € 22,40.",
    "bron_oud": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorg-en-ondersteuning-thuis/eigen-bijdrage-wmo",
    "citaat_oud": "U betaalt in 2026 voor de meeste Wmo hulp en ondersteuning € 21,80",
-   "gelezen": "2026-12-23"
+   "gelezen": "2026-12-23",
+   "opmerking": "\"Heeft u de AOW-leeftijd nog niet bereikt en voert u met minstens 1 andere persoon een huishouden? Dan hoeft u geen bijdrage te betalen.\" De gemeente mag een lager bedrag kiezen. Voor beschermd wonen is het hoger."
   },
   {
    "id": "allergie",
    "blad": "extra",
    "groep": "Zorg",
-   "onderwerp": "Allergiemedicijnen, klachten korter dan 6 maanden",
+   "onderwerp": "Allergiemedicijnen (antihistaminica en cromonen), klachten korter dan 6 maanden",
    "oud": "Vergoed",
    "nieuw": "Zelf betalen",
    "bron_nieuw": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/geneesmiddelen/vergoedt-mijn-zorgverzekering-medicijnen-tegen-allergie",
@@ -392,7 +398,7 @@
    "id": "krediet",
    "blad": "extra",
    "groep": "Schulden en recht",
-   "onderwerp": "Hoogste rente op een lening, per jaar",
+   "onderwerp": "Hoogste rente op een lening, rood staan of kopen op afbetaling, per jaar",
    "oud": "12%",
    "nieuw": "13%",
    "bron_nieuw": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-wettelijke-rente",
@@ -405,21 +411,21 @@
    "id": "rechtsbijstand",
    "blad": "extra",
    "groep": "Schulden en recht",
-   "onderwerp": "Rechtsbijstand: laagste gewone eigen bijdrage",
+   "onderwerp": "Rechtsbijstand door een advocaat: laagste eigen bijdrage vóór korting, niet bij familierecht",
    "oud": "€ 257",
    "nieuw": "€ 268",
-   "bron_nieuw": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41124.pdf",
-   "citaat_nieuw": "a. in artikel 2, eerste lid – in onderdeel a: € 268;",
+   "bron_nieuw": "https://www.rvr.org/nieuws/@22582/inkomen-vermogen-eigen-bijdrage-2027/",
+   "citaat_nieuw": "t/m € 26.300 € 268",
    "bron_oud": "https://zoek.officielebekendmakingen.nl/stcrt-2025-39858.pdf",
    "citaat_oud": "a. in artikel 2, eerste lid – in onderdeel a: € 257;",
    "gelezen": "2026-12-23",
-   "opmerking": "Hoogste inkomen voor rechtsbijstand: € 37.000 alleen, € 52.200 samen (was € 35.400 en € 50.000)."
+   "opmerking": "Stcrt. 2026, 41124, artikel 3. Van dit bedrag gaat nog € 72 korting af, meestal vanzelf (rvr.org). Bij familierecht is het laagste bedrag € 468, bij een kort advies € 105. Hoogste inkomen voor rechtsbijstand: € 37.000 alleen, € 52.200 samen of met kinderen (was € 35.400 en € 50.000)."
   },
   {
    "id": "klacht-verhuurder",
    "blad": "extra",
    "groep": "Wonen",
-   "onderwerp": "Klacht over het gedrag van de verhuurder",
+   "onderwerp": "Klacht over gedrag van de verhuurder, niet over huur of onderhoud",
    "oud": "Huurcommissie",
    "nieuw": "Meldpunt van de gemeente",
    "bron_nieuw": "https://www.huurcommissie.nl/onderwerpen/wet--en-regelgeving/de-wet-toekomstbestendige-huurcommissie",
@@ -446,7 +452,7 @@
    "id": "duo-rente",
    "blad": "extra",
    "groep": "Studie",
-   "onderwerp": "Rente studieschuld, terugbetalen in 35 jaar",
+   "onderwerp": "Rente studieschuld (SF35) voor wie nu studiefinanciering krijgt",
    "oud": "2,33%",
    "nieuw": "2,70%",
    "bron_nieuw": "https://www.duo.nl/rente-bij-duo/",
@@ -454,7 +460,7 @@
    "bron_oud": "https://www.duo.nl/rente-bij-duo/",
    "citaat_oud": "2026 SF35: 2,33%",
    "gelezen": "2026-12-23",
-   "opmerking": "SF15: 3,28 procent (was 2,29). Wie al terugbetaalt, heeft een rente die 5 jaar vaststaat."
+   "opmerking": "De meeste huidige studenten vallen onder SF35 (terugbetalen in 35 jaar). SF15: 3,28 procent (was 2,29). Wie al terugbetaalt, heeft een rente die 5 jaar vaststaat."
   },
   {
    "id": "basisbeurs",
@@ -514,33 +520,33 @@
   {
    "id": "eigen-risico-18",
    "kop": "Eigen risico als u 18 wordt",
-   "situatie": "Lotte wordt 18 op 4 juni 2027. In september krijgt zij in het ziekenhuis een behandeling van € 900. Zij heeft geen vrijwillig eigen risico.",
+   "situatie": "Lotte wordt 18 op 4 juni 2027. In september begint in het ziekenhuis een behandeling van € 900 waarvoor eigen risico geldt. Zij heeft geen vrijwillig eigen risico.",
    "vraag": "Hoeveel eigen risico betaalt zij in 2027 maximaal?",
    "opties": [
     {
-     "tekst": "€ 192,50",
+     "tekst": "Ongeveer € 193, de helft van € 385",
      "soort": "oud"
     },
     {
-     "tekst": "€ 200,00",
+     "tekst": "Ongeveer € 200, de helft van € 400",
      "soort": "goed"
     },
     {
-     "tekst": "€ 385,00",
+     "tekst": "€ 385, het hele bedrag",
      "soort": "anders"
     },
     {
-     "tekst": "€ 400,00",
+     "tekst": "€ 400, want zij is dan 18 jaar of ouder",
      "soort": "anders"
     }
    ],
    "waarom": "Het eigen risico is verhoogd, en Lotte betaalt het alleen over juli tot en met december.",
-   "letop": "Eigen risico telt vanaf de maand na de 18e verjaardag. Over heel 2027 is het € 400. In 2026 was dat € 385."
+   "letop": "Eigen risico telt vanaf de maand na de 18e verjaardag. Een verzekeraar kan per dag rekenen, dan scheelt het een paar euro. Over heel 2027 is het € 400."
   },
   {
    "id": "basisbeurs",
    "kop": "Basisbeurs",
-   "situatie": "Noor (18) doet een mbo-opleiding en woont op kamers. Zij krijgt studiefinanciering van DUO.",
+   "situatie": "Noor (18) doet een mbo-opleiding. Zij woont op kamers en staat daar ook ingeschreven. Zij krijgt studiefinanciering van DUO.",
    "vraag": "Hoe hoog is haar basisbeurs per maand vanaf januari 2027?",
    "opties": [
     {
@@ -561,7 +567,7 @@
     }
    ],
    "waarom": "De bedragen van DUO zijn voor 2027 verhoogd.",
-   "letop": "Woont een mbo-student thuis? Dan is het € 110,76. Op hbo of universiteit is het € 335,10 voor wie op kamers woont."
+   "letop": "Dit bedrag geldt heel 2027. Woont een mbo-student thuis? Dan is het € 110,76. Op hbo of universiteit is het € 335,10 voor wie op kamers woont."
   },
   {
    "kaart": {
@@ -571,7 +577,7 @@
    },
    "id": "toeslagpartner",
    "kop": "Kindgebonden budget",
-   "situatie": "Mila (16) en haar moeder Sanne wonen bij Rob, een vriend van Sanne. Ze staan alle drie op zijn adres ingeschreven. Sanne en Rob zijn niet getrouwd en hebben samen geen kind, koophuis, samenlevingscontract of pensioenregeling. Sanne heeft een laag inkomen en weinig spaargeld.",
+   "situatie": "Mila (16) en haar gescheiden moeder Sanne wonen bij Rob, een vriend van Sanne. Ze staan alle drie op zijn adres ingeschreven. Sanne krijgt kinderbijslag voor Mila. Zij heeft een laag inkomen en weinig spaargeld. Sanne en Rob zijn niet getrouwd en hebben samen geen kind, koophuis, samenlevingscontract of pensioenregeling. Rob heeft Mila niet erkend.",
    "vraag": "Krijgt Sanne in 2027 het extra kindgebonden budget voor alleenstaande ouders?",
    "opties": [
     {
@@ -592,13 +598,13 @@
     }
    ],
    "waarom": "De regels zijn eenvoudiger gemaakt: een kind van een van beiden op het adres maakt u niet meer elkaars toeslagpartner.",
-   "letop": "Het extra bedrag is maximaal € 3.505 per jaar. Mensen kunnen nog wel om een andere reden toeslagpartners zijn."
+   "letop": "Het extra bedrag is maximaal € 3.505 per jaar. Krijgt Sanne nog geen enkele toeslag? Dan moet zij kindgebonden budget zelf aanvragen. Wie getrouwd is of samen een kind of koophuis heeft, blijft wel toeslagpartner."
   },
   {
    "id": "jeugdloon",
    "kop": "Minimumloon met 18 jaar",
-   "situatie": "Yusuf (18) werkt in een supermarkt. Hij laat u zijn loonstrook van januari 2027 zien en vraagt of zijn uurloon klopt.",
-   "vraag": "Hoeveel moet hij minstens verdienen, bruto per uur?",
+   "situatie": "Yusuf werd 18 in november 2026. Hij werkt in een supermarkt. Hij laat u zijn loonstrook over 1 tot en met 31 januari 2027 zien en vraagt of zijn uurloon klopt.",
+   "vraag": "Wat is het wettelijk minimumloon voor hem, bruto per uur?",
    "opties": [
     {
      "tekst": "€ 7,50",
@@ -618,7 +624,7 @@
     }
    ],
    "waarom": "Jongeren krijgen een groter deel van het volledige minimumloon: met 18 jaar 62,5 procent, dat was 50 procent.",
-   "letop": "Dit geldt nu ook voor bbl-studenten met een arbeidsovereenkomst. Voor hen was het met 18 jaar € 6,82."
+   "letop": "In een cao kan een hoger loon staan. Het minimumloon geldt nu ook voor bbl-studenten met een arbeidsovereenkomst. Voor hen was het met 18 jaar € 6,82."
   },
   {
    "id": "bijverdienen",
@@ -644,13 +650,13 @@
     }
    ],
    "waarom": "Een nieuwe wet maakt de bijstand eenvoudiger en verandert ook deze regel.",
-   "letop": "Kreeg iemand deze regeling al vóór 2027? Dan kan de oude regel nog maximaal 12 maanden gelden."
+   "letop": "De gemeente beslist, en kan de periode daarna soms verlengen. Kreeg iemand al vóór 2027 de 25 procent? Dan kan die oude regel nog doorlopen. Jongeren tot 27 jaar hadden in 2026 al 15 procent."
   },
   {
    "id": "cak",
    "kop": "Premie via het CAK",
-   "situatie": "Aisha (20) heeft haar zorgpremie lang niet betaald. Haar verzekeraar heeft haar aangemeld bij het CAK. U maakt samen haar budget voor 2027.",
-   "vraag": "Welke premie voor het CAK zet u per maand in het budget?",
+   "situatie": "Aisha (20) heeft haar zorgpremie lang niet betaald. Haar verzekeraar heeft haar aangemeld bij het CAK. Zij heeft nog geen betalingsregeling. U maakt samen haar budget voor 2027.",
+   "vraag": "Hoe hoog is haar premie voor het CAK per maand in 2027?",
    "opties": [
     {
      "tekst": "€ 157,00",
@@ -670,12 +676,12 @@
     }
    ],
    "waarom": "Dit bedrag volgt de gemiddelde zorgpremie, en die gaat in 2027 omhoog.",
-   "letop": "Spreekt Aisha een betalingsregeling af voor haar achterstand? Dan kan zij weer de normale premie betalen aan haar verzekeraar."
+   "letop": "Haar zorgtoeslag kan rechtstreeks naar het CJIB gaan. Dan betaalt zij zelf alleen de rest. Spreekt zij een betalingsregeling af voor haar achterstand? Dan betaalt zij weer de normale premie aan haar verzekeraar."
   },
   {
    "id": "gebrek",
    "kop": "Gebrek in een huurwoning",
-   "situatie": "Bij Lisa (22) lekt het dak van haar huurwoning. Zij heeft haar verhuurder twee keer gebeld, maar er gebeurt niets. In maart 2027 wil zij de Huurcommissie vragen om een lagere huur.",
+   "situatie": "Bij Lisa (22) lekt het dak van haar sociale huurwoning. In januari 2027 heeft zij haar verhuurder twee keer gebeld, maar er gebeurt niets. In maart 2027 wil zij de Huurcommissie vragen om een lagere huur.",
    "vraag": "Wat moet zij eerst doen?",
    "opties": [
     {
@@ -696,13 +702,13 @@
     }
    ],
    "waarom": "Een telefoontje is later moeilijk te bewijzen, daarom vraagt de wet nu een schriftelijke melding.",
-   "letop": "Bij de aanvraag moet zij ook de huurprijs van nu noemen."
+   "letop": "E-mail of WhatsApp mag ook, als de datum en de klacht erin staan. Daarna heeft de verhuurder 6 weken. Pas dan kan zij naar de Huurcommissie, en zij noemt daar ook de huurprijs van nu."
   },
   {
    "id": "zorgtoeslag-hoogte",
    "kop": "Hoogte van de zorgtoeslag",
    "situatie": "Tim (19) is student en verdient € 9.000 per jaar met een bijbaan. Hij heeft weinig spaargeld en geen toeslagpartner.",
-   "vraag": "Hoeveel zorgtoeslag krijgt hij in 2027 per maand?",
+   "vraag": "Hoeveel zorgtoeslag krijgt hij in 2027 ongeveer per maand?",
    "opties": [
     {
      "tekst": "€ 129",
@@ -727,7 +733,7 @@
   {
    "id": "huurtoeslag-jong",
    "kop": "Huurtoeslag voor jongeren",
-   "situatie": "Daan (19) woont alleen in een studio met een eigen keuken, douche en wc. Zijn kale huur is in 2027 € 540 per maand. Hij vraagt huurtoeslag aan.",
+   "situatie": "Daan (19) woont alleen in een studio met een eigen voordeur, keuken, douche en wc. Zijn kale huur is in 2027 € 540 per maand. Hij heeft een laag inkomen en vraagt huurtoeslag aan.",
    "vraag": "Met welke huur rekent Dienst Toeslagen?",
    "opties": [
     {
@@ -748,12 +754,12 @@
     }
    ],
    "waarom": "Tot 21 jaar telt de huur mee tot een maximum, en dat maximum is voor 2027 verhoogd.",
-   "letop": "Vanaf 21 jaar is het maximum € 959,71. Is de huur lager dan het maximum? Dan telt de huur die iemand echt betaalt."
+   "letop": "Is iemand in huis 21 jaar of ouder? Dan is het maximum € 959,71. Is de huur lager dan het maximum? Dan telt de huur die iemand echt betaalt."
   },
   {
    "id": "zorgtoeslag-inkomen",
    "kop": "Zorgtoeslag en inkomen",
-   "situatie": "Fatima (24) heeft haar eerste vaste baan. Zij woont alleen en heeft weinig spaargeld. In 2027 is haar inkomen voor de toeslagen € 42.000.",
+   "situatie": "Fatima (24) heeft haar eerste vaste baan. Zij heeft geen toeslagpartner en weinig spaargeld. In 2027 is haar inkomen voor de toeslagen € 42.000.",
    "vraag": "Krijgt zij in 2027 zorgtoeslag?",
    "opties": [
     {
@@ -774,7 +780,7 @@
     }
    ],
    "waarom": "De inkomensgrens voor de zorgtoeslag is voor 2027 verhoogd.",
-   "letop": "Bij € 42.000 is het € 13 per maand. Samen met een toeslagpartner is de grens € 54.290."
+   "letop": "Bij € 42.000 is het ongeveer € 13 per maand. Samen met een toeslagpartner is de grens € 54.290."
   }
  ],
  "voet": [
