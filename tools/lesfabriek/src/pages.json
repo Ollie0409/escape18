@@ -19,8 +19,8 @@
  },
  "eerste-bijbaan-mbo": {
   "engine": "doe.html.tpl",
-  "build": "eerste-bijbaan-mbo-v1.3-20261223-d4e6282",
-  "data_sha1": "97d932d67d4a01faaa085dc524d3799c08640d1d",
+  "build": "eerste-bijbaan-mbo-v1.3-20261223-e0983d9",
+  "data_sha1": "92566241e14e8dc3dd605ba180d4127ca6a519b3",
   "engine_sha1": "c2bf162118e8d2e7dd8bf236dc4c1c8dde3e24fb"
  },
  "eerste-bijbaan-mbo-v11": {
@@ -116,8 +116,8 @@
  },
  "je-eerste-maand-vmbo": {
   "engine": "doe.html.tpl",
-  "build": "je-eerste-maand-vmbo-v1.3-20261223-0483e13",
-  "data_sha1": "3f859d299bf3bc853fcfd06d1478a5e4c3295dc2",
+  "build": "je-eerste-maand-vmbo-v1.3-20261223-10132b5",
+  "data_sha1": "f1018a411342151f1e317ae0697a56d03f7eb177",
   "engine_sha1": "c2bf162118e8d2e7dd8bf236dc4c1c8dde3e24fb"
  },
  "kopen-onder-druk": {

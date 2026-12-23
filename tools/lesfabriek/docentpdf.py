@@ -70,7 +70,10 @@ def render(L):
     t30 = ' (timer 30 minuten: minuut 36)' if stop and 'timer van 30 minuten' in stop['text'] else ''
     digs = ' · '.join(f'{noun} {i+1}: <b>{e(r["digit"])}</b>' for i, r in enumerate(rooms)) + (('. De code volgt de jaarplanner op de kast, niet de volgorde van de zaken' if L['kast']['order'] != [r['id'] for r in rooms]
          else '. De code volgt de planner op de kast; dat is ook de volgorde van de zaken') if L.get('kast') else '')  # vmbo en mbo v1.2 (afwijking 9 en 10): planner gelijk aan de speelvolgorde
-    parts.append(f'<div class="boxes"><div class="box stop"><h3>Stop de escape</h3><p>{stop_text}</p><p class="small">De escape stopt altijd op minuut {stopm}{t30}.</p></div>'
+    # gok, kijk, doe (concept-afwijking 14): het klasbord houdt de tijd bij, er is geen stopmoment
+    stopbox = ('<div class="box stop"><h3>Het bord houdt de tijd bij</h3><p>U hoeft niets te stoppen. Op 0:00 krijgt elk tweetal het cijfer en gaat het bord verder.</p><p class="small">Pauze: toets P. Vooruit of terug: pijltjes.</p></div>' if L.get('cycli')
+               else f'<div class="box stop"><h3>Stop de escape</h3><p>{stop_text}</p><p class="small">De escape stopt altijd op minuut {stopm}{t30}.</p></div>')
+    parts.append(f'<div class="boxes">{stopbox}'
                  f'<div class="box code"><h3>{"Code van de archiefkast" if L.get("kast") else "Code van het slot"}</h3><div class="digits">{e(code)}</div><p class="small">{digs}. Niet voorlezen en niet op het bord tonen.</p></div></div>')
     # lesplan
     rows = []; tot = []

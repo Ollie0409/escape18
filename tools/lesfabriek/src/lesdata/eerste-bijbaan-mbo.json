@@ -1131,18 +1131,18 @@
    },
    {
     "from": 25,
-    "to": 26,
+    "to": 27,
     "title": "De kast",
     "text": "Vier cijfers, in de volgorde van de planner op het bord (niet de volgorde van spelen). Lees de code niet voor."
    },
    {
-    "from": 26,
-    "to": 29,
+    "from": 27,
+    "to": 30,
     "title": "Eindcheck",
     "text": "De andere vorm van de startcheck. Geef geen hints."
    },
    {
-    "from": 29,
+    "from": 30,
     "to": 33,
     "title": "Eindbaas en uitslag",
     "text": "Snelle vragen tegen de klok. De eindbaas stopt vanzelf. Leerlingen geven op het eindscherm twee cijfers: hoe leuk, hoeveel geleerd."
@@ -3422,12 +3422,12 @@
    }
   ],
   "after": {
-   "_uitleg": "Seconden na het eind van missie 4, gelijk aan het bord (bord-data.js): 25 s tellen, 60 s kast, 3 minuten eindcheck, 2,5 minuut eindbaas. Zonder startcode van missie 4 tellen de laptops vanaf de startcheck.",
-   "kastSec": 85,
-   "kastHalfSec": 55,
+   "_uitleg": "Seconden na het eind van missie 4, gelijk aan het bord (bord-data.js): 25 s tellen, 90 s kast, 3 minuten eindcheck, 2,5 minuut eindbaas. Zonder startcode van missie 4 tellen de laptops vanaf de startcheck.",
+   "kastSec": 115,
+   "kastHalfSec": 85,
    "kastGraceSec": 30,
-   "bossEndSec": 415,
-   "cutFromStartSec": 1200,
+   "bossEndSec": 445,
+   "cutFromStartSec": 1230,
    "bossMinFromStart": 26
   },
   "plan": {
@@ -3436,12 +3436,12 @@
    "startcheck": 210,
    "brief": 60,
    "tel": 25,
-   "kast": 60,
+   "kast": 90,
    "eindcheck": 180,
    "eindbaas": 150,
    "uitslag": 75,
    "doe": 480,
-   "praat": 150,
+   "praat": 120,
    "slot": 105
   },
   "debrief": [

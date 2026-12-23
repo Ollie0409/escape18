@@ -22,7 +22,10 @@ const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe
 const axe = async p => { await p.addScriptTag({ content: AXE }).catch(() => {}); return p.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] })).violations.map(v => ({ id: v.id, where: v.nodes.slice(0, 3).map(n => n.target.join(' ')) }))); };
 // a stand-in for the device's voices: window.__said holds what was read
 const stem = voices => `window.__said = []; Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => ${JSON.stringify(voices)}, speak: u => { window.__said.push(u.text); setTimeout(() => u.onend && u.onend(), 5); }, cancel() {}, addEventListener() {}, speaking: false } }); window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };`;
+// a second class in the same browser: the teacher page locks its choices once a class runs, so start clean
+const schoon = async page => { if (page.url().startsWith(SITE())) await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); };
 async function pupil(page, context, slug, opts = {}) {
+  await schoon(page);
   const t = await teacherStart(page, slug, opts.share ? { share: opts.share } : {}), p = await context.newPage();
   if (opts.motion) await p.emulateMedia({ reducedMotion: opts.motion }); if (opts.scheme) await p.emulateMedia({ colorScheme: opts.scheme }); if (opts.vp) await p.setViewportSize(opts.vp);
   if (opts.seed != null) await p.addInitScript(s => { window.E18_BOSS_SEED = s; }, opts.seed); if (opts.stem) await p.addInitScript(stem(opts.stem));
@@ -123,7 +126,7 @@ test('Doe het nu: only official addresses, no field to fill in, nothing sent, a 
 
 test('the help block: Geldfit, and with ?stad=rotterdam JIP Rotterdam and the Rotterdam card; any other value falls back', async ({ page, context }) => {
   test.setTimeout(240000);
-  for (const [stad, x] of [['rotterdam', 'JIP Rotterdam'], ['constructor', 'Geldfit']]) { const t = await teacherStart(page, 'je-eerste-maand-vmbo'), p = await context.newPage(); await p.goto(t.link + (t.link.includes('?') ? '&' : '?') + 'stad=' + stad); const L = await lessonData(p); await playLesson(p, L); await p.locator('#v13next').click(); await expect(p.locator('.nu-hulp')).toContainText(x); await p.close(); }
+  for (const [stad, x] of [['rotterdam', 'JIP Rotterdam'], ['constructor', 'Geldfit']]) { await schoon(page); const t = await teacherStart(page, 'je-eerste-maand-vmbo'), p = await context.newPage(); await p.goto(t.link + (t.link.includes('?') ? '&' : '?') + 'stad=' + stad); const L = await lessonData(p); await playLesson(p, L); await p.locator('#v13next').click(); await expect(p.locator('.nu-hulp')).toContainText(x); await p.close(); }
 });
 
 // ---------- reading aloud ----------
@@ -164,6 +167,8 @@ test('keyboard only: a mission from the start code to the open lock, with a visi
   await expect(p.locator('#cyh2')).toContainText('Slot 1 is open');
 });
 
+test.describe('axe', () => {
+test.use({ bypassCSP: true }); // only so axe can be injected; the CSP itself is checked in every other test here
 for (const X of LESSONS) test(`${X.slug}: axe in light and dark, 360 px and 200 % zoom without sideways scroll, targets of 44 px, no animation with reduced motion`, async ({ page, context }) => {
   test.setTimeout(600000);
   for (const [scheme, vp] of [['light', { width: 360, height: 740 }], ['dark', { width: 683, height: 384 }]]) {
@@ -175,6 +180,7 @@ for (const X of LESSONS) test(`${X.slug}: axe in light and dark, 360 px and 200 
     for (const M of L.cycli.missions) for (const S of steps(M)) { await toStep(p, L, S.id); await look(S.id, scheme === 'light' || ['tik', 'budget'].includes(S.kind)); }
     await playLesson(p, L); await look('uitslag'); await p.locator('#v13next').click(); await look('doe'); await p.locator('.nu-spoor').first().click(); await look('stap'); for (const s of L.doe.sporen[0].steps) await p.locator('#nugo').click(); await p.locator('[data-nu="dag"]').first().click(); await look('kaart'); await p.locator('#v13next').click(); await look('afronden'); await p.close();
   }
+});
 });
 
 // ---------- the class board ----------
@@ -192,10 +198,13 @@ for (const X of LESSONS) test(`${X.slug}: the board: same start codes as the lap
   expect(out).toEqual([]); expect(errs).toEqual([]);
 });
 
+test.describe('axe on the board', () => {
+test.use({ bypassCSP: true });
 test('the board: axe on the main phases; a reload keeps the phase, the clock and De Stapel', async ({ page }) => {
   await page.goto(SITE() + 'je-eerste-maand-vmbo/bord.html?klas=KQ7MP'); expect(await axe(page)).toEqual([]); await page.locator('#bstart').click(); await page.waitForTimeout(700); expect(await axe(page)).toEqual([]);
   for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight'); expect(await page.evaluate(() => window.E18_BORDTEST.fase())).toBe('tel1'); await page.keyboard.press('Space'); await page.waitForTimeout(1200); expect(await axe(page)).toEqual([]); const o = await page.evaluate(() => window.E18_BORDTEST.over());
   await page.reload(); expect(await page.evaluate(() => [window.E18_BORDTEST.fase(), window.E18_BORDTEST.over()])).toEqual(['tel1', o]);
+});
 });
 
 // ---------- the eindbaas (as in v1.2) ----------

@@ -99,43 +99,43 @@ window.E18_BORD = {
   [
    "kast",
    1500,
-   60,
+   90,
    "De kast"
   ],
   [
    "eindcheck",
-   1560,
+   1590,
    180,
    "Eindcheck"
   ],
   [
    "eindbaas",
-   1740,
+   1770,
    150,
    "Eindbaas"
   ],
   [
    "uitslag",
-   1890,
+   1920,
    75,
    "Uitslag"
   ],
   [
    "doe",
-   1965,
+   1995,
    460,
    "Doe het nu"
   ],
   [
    "doetel",
-   2425,
+   2455,
    20,
    "Tel de stappen"
   ],
   [
    "praat",
-   2445,
-   150,
+   2475,
+   120,
    "Napraten"
   ],
   [

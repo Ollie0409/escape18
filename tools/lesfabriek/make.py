@@ -97,7 +97,9 @@ def pdf(slugs):
         if not os.path.exists(data):
             print(f'{s}: no lesson data in src (older engine? see the scripts named in the help)'); rc = 1; continue
         rc |= run([PY, f'{F}/docentpdf.py', s, data, f'{REPO}/{s}/docent.pdf'])
-        if s in listed:
+        if json.load(open(data, encoding='utf-8')).get('cycli'):  # gok, kijk, doe: checklist and pack still describe the class timer and the stop button
+            print(f'{s}: checklist dag 1 en pilotpakket NIET opnieuw gemaakt: checklist.py en pilotpack.py kennen de vorm met het klasbord nog niet')
+        elif s in listed:
             rc |= run([PY, f'{F}/checklist.py', s], env={'CL_REPO': REPO, 'CL_OUT': f'{REPO}/docenten'})
             rc |= run([PY, f'{F}/pilotpack.py', s, '--out', f'{REPO}/pilotpakket/{s}.pdf'], env={'PP_REPO': REPO})
         rc |= run([PY, f'{F}/stamp.py', REPO, s])
