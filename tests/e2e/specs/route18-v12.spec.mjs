@@ -457,7 +457,7 @@ test('help when stuck: after one wrong answer "Toon wat nog niet klopt" marks on
   expect(a.data).toMatchObject({ first: false, tries: 2, hint: true, right: true });
 });
 
-test('public texts follow v1.2: les/route-18.html from the lesson data; the privacy sentence on four places; bsa on the standard route; the factcheck wording', () => {
+test('public texts follow v1.2: les/route-18.html from the lesson data; the privacy sentence on four places; the factcheck wording', () => {
   execFileSync('python3', [path.join(LF, 'lespagina_route18.py'), '--check'], { encoding: 'utf8' });
   const les = fs.readFileSync(path.join(REPO, 'les', 'route-18.html'), 'utf8'), src = SRC13(); // the public page follows the live lesson data (v1.3 since concept-afwijking 12)
   for (const R of src.rooms) expect(les).toContain('<h3>' + R.title + '</h3>');
@@ -468,12 +468,12 @@ test('public texts follow v1.2: les/route-18.html from the lesson data; the priv
   expect(tpl(TPL12)).toContain('een lijstje korte codes. Bij sorteren is dat per regel het gekozen vak, bij fouten aantikken de aangetikte regels. Er staat nooit getypte tekst in.');
   expect(tpl(TPL12)).toContain('a short list of codes');
   const R = Object.fromEntries(src.rooms.map(x => [x.id, x])), txt = JSON.stringify(src.rooms);
-  expect(R['z2-beginnen'].remember).toMatch(/Bsa: na jaar 1 hoor je of je door mag\. Negatief\? Een andere opleiding mag meestal wel\./);
+  expect(R['z2-beginnen'].remember).toMatch(/Zet zelf twee dingen stop: je studiefinanciering \(Mijn DUO\) en je reisproduct/); // v1.3: no bsa any more
   expect(txt).not.toContain('basisbeurs een gift');
-  expect(txt).toContain('prestatiebeurs van dat jaar een gift');
-  expect(txt).toContain('Studiejaar op hbo en universiteit');
+  expect(txt).toContain('beurs van dat jaar een gift');
+  expect(txt).toContain('Studiejaar hbo en universiteit');
   expect(R['z3-aanmelden'].rules.lines.find(l => l[0] === 'r4')[1]).toContain('meestal geen recht meer op toelating');
-  expect(R['z1-kiezen'].questions[0].buckets.map(b => b[1])).toEqual(['Juiste diploma', 'Eerst een omweg']); // v1.3: the same buckets in z1a-mails
+  expect(R['z1-kiezen'].questions[0].buckets.map(b => b[1])).toEqual(['Eerst een omweg', 'Juiste diploma']); // v1.3: swipe, left is the detour
   expect(R['z4-kijken'].docs.hbo.facts.some(f => f[1] === 'Open dag' && f[2] === 'zaterdag 13 februari 2027')).toBe(true);
   expect(JSON.stringify(src)).not.toMatch(/mist geen plek/);
   expect(src.bonusLeadSec).toBe(90);

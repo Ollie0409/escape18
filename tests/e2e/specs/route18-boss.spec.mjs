@@ -510,13 +510,12 @@ test('teacher: the plan names the eindbaas, its uitloop and stays 45 minutes; th
   const L = SRC();
   const plan = L.teacher.plan;
   expect(Math.max(...plan.map(s => s.to || s.at || 0))).toBe(45);
+  // v1.3: the eindbaas is for every pair after the end check, the screens stop by themselves, 20 minutes on the class timer
   expect(plan.find(s => s.title === 'Escape').text).toMatch(/eindbaas/);
-  expect(plan.find(s => s.title === 'Escape').text).toMatch(/staat vast bij de open kast, dus de eindcheck mag rustig/);
-  expect(plan.find(s => s.title === 'Stop').text).toMatch(/eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00/);
-  expect(plan.find(s => s.title === 'Eindcheck').text).toMatch(/blijft de les 45 minuten/);
-  expect(plan.find(s => s.title === 'Nabespreken').from).toBe(33);
-  expect(L.teacher.timers).toEqual([24]);
-  expect(L.prologue.blocks.map(b => b[0])).toContain('Eindbaas');
+  expect(plan.find(s => s.title === 'Stop').text).toMatch(/stoppen de schermen vanzelf/);
+  expect(plan.find(s => s.title === 'Eindcheck').text).toMatch(/speelt elk tweetal de eindbaas, ook wie de kast niet opende.*45 tot 60 seconden/);
+  expect(plan.find(s => s.title === 'Papierberg en nabespreken').from).toBe(30);
+  expect(L.teacher.timers).toEqual([20]);
   const t = await teacherStart(page, 'route-18');
   await expect(page.locator('#app')).toContainText('eindbaas');
   await page.locator('#tproj').click();
