@@ -14,9 +14,12 @@ Een klein taalmodel kreeg de vragen zonder de brieven. Zo zie je of gezond verst
 |---|---|---|
 | Meerkeuze, eerste versie (kans is ongeveer 15) | 29 van 40 | 40 van 40 |
 | Meerkeuze, foute antwoorden uit de brief zelf | 33 van 40 | 38 van 40 |
-| "Waar staat het?" met nummers | niet te raden zonder brief | Nederlands 39, Duits 38 van 40 |
+| "Waar staat het?", eerste volgorde | 29 van 40 met een vast patroon (1, 3, 3, vuist, 5) | Nederlands 39, Duits 38 van 40 |
+| "Waar staat het?", volgorde per brief anders | 25 van 40 met het beste vaste patroon | niet opnieuw gemeten |
 
 De twee vragen waar het model afweek, zijn daarna aangepast.
+
+**Let op:** ook een nummer kun je dus gokken. Van de 25 komen er 14 uit "Van wie?" (altijd stuk 1) en "Echt?" (meestal een vuist). Daarom leest iemand na het vingers opsteken de woorden voor. Het nummer alleen bewijst niet dat een leerling de brief snapt.
 
 ## Nog controleren
 

@@ -43,7 +43,7 @@
    "readTipHard": "Je hoeft niet elk woord te kennen. Zoek alleen de vijf antwoorden.",
    "need": "Je had maar {a} van de {b} woorden nodig.",
    "post": "Post van",
-   "where": "Waar staat het? Steek zoveel vingers op als het nummer.",
+   "where": "Waar staat het? Steek zoveel vingers op als het nummer. Lees dan de woorden voor.",
    "fist": "Vuist: het staat er niet.",
    "part": "Stuk",
    "or_": "of",
@@ -67,7 +67,7 @@
    "plan": [
     "Kies één brief (10 minuten) of vier brieven (45 minuten). Begin met de korte brieven.",
     "Leerlingen lezen eerst stil. Lees daarna de brief voor.",
-    "Stel de vraag: waar staat het? Iedereen steekt tegelijk zoveel vingers op als het nummer van het stuk. Een vuist betekent: het staat er niet.",
+    "Stel de vraag: waar staat het? Iedereen steekt tegelijk zoveel vingers op als het nummer van het stuk. Een vuist betekent: het staat er niet. Laat daarna iemand de woorden voorlezen: een nummer kun je gokken.",
     "Toon het antwoord. Op het bord kleurt de plek geel. Zijn er twee antwoorden? Laat ze het uitleggen.",
     "Leerlingen zeggen in één zin wat Sam doet. Zelf zeggen is het belangrijkste deel."
    ],
@@ -107,12 +107,12 @@
       "Dinsdag 9 maart 2027 om 10.20 uur."
      ],
      [
-      "mee",
-      "Kom 10 minuten eerder. Neem deze brief mee."
-     ],
-     [
       "niet",
       "Kunt u niet komen? Bel dan uiterlijk maandag 8 maart om 10 uur. Belt u later? Dan betaalt u € 35."
+     ],
+     [
+      "mee",
+      "Kom 10 minuten eerder. Neem deze brief mee."
      ],
      [
       "groet",
@@ -374,16 +374,16 @@
       "Uw bankpas stopt binnenkort. Wij moeten uw gegevens controleren."
      ],
      [
+      "gevolg",
+      "Doet u niets? Dan kunt u niet meer betalen met uw pas."
+     ],
+     [
       "code",
       "Scan de code. Vul uw pasnummer en uw pincode in."
      ],
      [
       "dag",
       "Doe dit binnen 3 dagen."
-     ],
-     [
-      "gevolg",
-      "Doet u niets? Dan kunt u niet meer betalen met uw pas."
      ],
      [
       "groet",
@@ -478,16 +478,16 @@
       ]
      ],
      [
+      "x2",
+      "Mocht de afwezigheid inmiddels verklaard zijn, dan kunt u dit tijdens het gesprek toelichten."
+     ],
+     [
       "bevestig",
       "Wij verzoeken u uiterlijk maandag 15 maart telefonisch of per e-mail aan mevrouw Vermeer, de mentor van Sam, te bevestigen dat u aanwezig zult zijn."
      ],
      [
       "niet",
       "Bent u op dat moment verhinderd? Neem dan contact op met mevrouw Vermeer om een ander tijdstip af te spreken."
-     ],
-     [
-      "x2",
-      "Mocht de afwezigheid inmiddels verklaard zijn, dan kunt u dit tijdens het gesprek toelichten."
      ],
      [
       "groet",
@@ -571,16 +571,6 @@
      ],
      [
       [
-       "wat",
-       "Indien u daarna lid wilt blijven, dient u het bijgevoegde formulier volledig ingevuld en ondertekend in te leveren."
-      ],
-      [
-       "dag",
-       "Wij ontvangen het formulier graag uiterlijk 16 april 2027 aan de balie."
-      ]
-     ],
-     [
-      [
        "x1",
        "De bijdrage voor volwassenen bedraagt € 24 per jaar. U ontvangt hiervoor in mei een afzonderlijke factuur."
       ],
@@ -591,6 +581,20 @@
      ],
      [
       [
+       "wat",
+       "Indien u na 30 april lid wilt blijven, dient u het bijgevoegde formulier volledig ingevuld en ondertekend in te leveren."
+      ],
+      [
+       "dag",
+       "Wij ontvangen het formulier graag uiterlijk 16 april 2027 aan de balie."
+      ]
+     ],
+     [
+      "hulp",
+      "Hebt u hulp nodig bij het invullen? Onze medewerkers helpen u graag."
+     ],
+     [
+      [
        "niets",
        "Ontvangen wij geen formulier, dan wordt uw lidmaatschap automatisch beëindigd."
       ],
@@ -598,10 +602,6 @@
        "x2",
        "Wij verzoeken u in dat geval geleende materialen tijdig terug te brengen."
       ]
-     ],
-     [
-      "hulp",
-      "Hebt u hulp nodig bij het invullen? Onze medewerkers helpen u graag."
      ],
      [
       "groet",
@@ -679,10 +679,6 @@
       "Geachte Sam de Wit,"
      ],
      [
-      "waarom",
-      "Op 9 maart 2027 had u een afspraak in onze praktijk. U bent niet verschenen en wij hebben geen tijdige afzegging ontvangen. Hiervoor brachten wij u € 35 in rekening."
-     ],
-     [
       [
        "x1",
        "Tot op heden hebben wij uw betaling niet ontvangen."
@@ -697,12 +693,16 @@
       ]
      ],
      [
-      "betaald",
-      "Hebt u inmiddels betaald? Dan kunt u deze herinnering als niet verzonden beschouwen."
+      "waarom",
+      "Op 9 maart 2027 had u een afspraak in onze praktijk. U bent niet verschenen en wij hebben geen tijdige afzegging ontvangen. Hiervoor brachten wij u € 35 in rekening."
      ],
      [
       "hulp",
       "Kunt u het bedrag niet in één keer voldoen? Neem dan vóór 26 april contact met ons op, zodat wij samen een oplossing kunnen zoeken."
+     ],
+     [
+      "betaald",
+      "Hebt u inmiddels betaald? Dan kunt u deze herinnering als niet verzonden beschouwen."
      ],
      [
       "x3",
@@ -790,6 +790,16 @@
      ],
      [
       [
+       "dag",
+       "Wegens grote belangstelling verzoeken wij u vandaag nog te reageren."
+      ],
+      [
+       "geheim",
+       "Wij vragen u deze samenwerking vertrouwelijk te behandelen."
+      ]
+     ],
+     [
+      [
        "x2",
        "Uw werkzaamheden zijn eenvoudig."
       ],
@@ -805,16 +815,6 @@
      [
       "foto",
       "Om te kunnen starten, ontvangen wij graag een foto van uw bankpas."
-     ],
-     [
-      [
-       "dag",
-       "Wegens grote belangstelling verzoeken wij u vandaag nog te reageren."
-      ],
-      [
-       "geheim",
-       "Wij vragen u deze samenwerking vertrouwelijk te behandelen."
-      ]
      ],
      [
       "groet",
@@ -1059,7 +1059,7 @@
    "readTipHard": "Du musst nicht jedes Wort kennen. Such nur die fünf Antworten.",
    "need": "Du hast nur {a} von {b} Wörtern gebraucht.",
    "post": "Post vom",
-   "where": "Wo steht es? Zeig so viele Finger wie die Nummer.",
+   "where": "Wo steht das? Zeigt so viele Finger wie die Nummer. Lest dann die Wörter vor.",
    "fist": "Faust: Es steht nicht da.",
    "part": "Teil",
    "or_": "oder",
@@ -1083,7 +1083,7 @@
    "plan": [
     "Wählen Sie einen Brief (10 Minuten) oder vier Briefe (45 Minuten). Beginnen Sie mit den kurzen Briefen.",
     "Die Klasse liest zuerst still. Danach lesen Sie den Brief vor.",
-    "Fragen Sie: Wo steht es? Alle zeigen gleichzeitig so viele Finger wie die Nummer des Teils. Eine Faust heißt: Es steht nicht da.",
+    "Fragen Sie: Wo steht es? Alle zeigen gleichzeitig so viele Finger wie die Nummer des Teils. Eine Faust heißt: Es steht nicht da. Danach liest jemand die Wörter vor: Eine Nummer kann man raten.",
     "Zeigen Sie die Antwort. An der Tafel wird die Stelle gelb. Gibt es zwei Antworten? Lassen Sie die Klasse erklären.",
     "Alle sagen in einem Satz, was Sam tut. Selbst sprechen ist der wichtigste Teil."
    ],
@@ -1123,12 +1123,12 @@
       "Dienstag, 9. März 2027, um 10:20 Uhr."
      ],
      [
-      "mee",
-      "Bitte kommen Sie 10 Minuten früher. Bringen Sie diesen Brief mit."
-     ],
-     [
       "niet",
       "Sie können nicht kommen? Dann rufen Sie spätestens am Montag, 8. März, bis 10 Uhr an. Rufen Sie später an? Dann zahlen Sie 35 €."
+     ],
+     [
+      "mee",
+      "Bitte kommen Sie 10 Minuten früher. Bringen Sie diesen Brief mit."
      ],
      [
       "groet",
@@ -1390,16 +1390,16 @@
       "Ihre Bankkarte läuft bald ab. Wir müssen Ihre Daten prüfen."
      ],
      [
+      "gevolg",
+      "Sie tun nichts? Dann können Sie nicht mehr mit der Karte bezahlen."
+     ],
+     [
       "code",
       "Scannen Sie den Code. Geben Sie Ihre Kartennummer und Ihre PIN ein."
      ],
      [
       "dag",
       "Machen Sie das in den nächsten 3 Tagen."
-     ],
-     [
-      "gevolg",
-      "Sie tun nichts? Dann können Sie nicht mehr mit der Karte bezahlen."
      ],
      [
       "groet",
@@ -1494,16 +1494,16 @@
       ]
      ],
      [
+      "x2",
+      "Falls die Fehlzeiten inzwischen entschuldigt wurden, können Sie dies im Gespräch erläutern."
+     ],
+     [
       "bevestig",
       "Wir bitten Sie, Ihre Teilnahme bis spätestens Montag, 15. März, telefonisch oder per E-Mail bei Frau Vogt, der Klassenlehrerin von Sam, zu bestätigen."
      ],
      [
       "niet",
       "Sollten Sie an diesem Termin verhindert sein, vereinbaren Sie bitte mit Frau Vogt einen anderen Zeitpunkt."
-     ],
-     [
-      "x2",
-      "Falls die Fehlzeiten inzwischen entschuldigt wurden, können Sie dies im Gespräch erläutern."
      ],
      [
       "groet",
@@ -1587,16 +1587,6 @@
      ],
      [
       [
-       "wat",
-       "Möchten Sie danach Mitglied bleiben, reichen Sie bitte das beiliegende Formular vollständig ausgefüllt und unterschrieben ein."
-      ],
-      [
-       "dag",
-       "Das Formular muss uns spätestens am 16. April 2027 vorliegen."
-      ]
-     ],
-     [
-      [
        "x1",
        "Der Beitrag für Erwachsene beträgt 24 € pro Jahr. Sie erhalten dafür im Mai eine gesonderte Rechnung."
       ],
@@ -1607,6 +1597,20 @@
      ],
      [
       [
+       "wat",
+       "Möchten Sie nach dem 30. April Mitglied bleiben, reichen Sie bitte das beiliegende Formular vollständig ausgefüllt und unterschrieben ein."
+      ],
+      [
+       "dag",
+       "Das Formular muss uns spätestens am 16. April 2027 vorliegen."
+      ]
+     ],
+     [
+      "hulp",
+      "Benötigen Sie Hilfe beim Ausfüllen? Unser Team unterstützt Sie gern."
+     ],
+     [
+      [
        "niets",
        "Geht bei uns kein Formular ein, endet Ihre Mitgliedschaft automatisch."
       ],
@@ -1614,10 +1618,6 @@
        "x2",
        "In diesem Fall bitten wir Sie, entliehene Medien rechtzeitig zurückzugeben."
       ]
-     ],
-     [
-      "hulp",
-      "Benötigen Sie Hilfe beim Ausfüllen? Unser Team unterstützt Sie gern."
      ],
      [
       "groet",
@@ -1695,13 +1695,9 @@
       "Guten Tag Sam Weber,"
      ],
      [
-      "waarom",
-      "am 9. März 2027 hatten Sie einen Termin in unserer Praxis. Sie sind nicht erschienen, und uns lag keine rechtzeitige Absage vor. Hierfür haben wir Ihnen 35 € in Rechnung gestellt."
-     ],
-     [
       [
        "x1",
-       "Bis heute konnten wir keinen Zahlungseingang feststellen."
+       "bis heute konnten wir keinen Zahlungseingang feststellen."
       ],
       [
        "wat",
@@ -1713,12 +1709,16 @@
       ]
      ],
      [
-      "betaald",
-      "Sollten Sie inzwischen gezahlt haben, betrachten Sie dieses Schreiben bitte als gegenstandslos."
+      "waarom",
+      "Am 9. März 2027 hatten Sie einen Termin in unserer Praxis. Sie sind nicht erschienen, und uns lag keine rechtzeitige Absage vor. Hierfür haben wir Ihnen 35 € in Rechnung gestellt."
      ],
      [
       "hulp",
       "Können Sie den Betrag nicht auf einmal zahlen? Dann melden Sie sich vor dem 26. April bei uns, damit wir gemeinsam eine Lösung finden."
+     ],
+     [
+      "betaald",
+      "Sollten Sie inzwischen gezahlt haben, betrachten Sie dieses Schreiben bitte als gegenstandslos."
      ],
      [
       "groet",
@@ -1802,6 +1802,16 @@
      ],
      [
       [
+       "dag",
+       "Wegen der großen Nachfrage bitten wir Sie, noch heute zu antworten."
+      ],
+      [
+       "geheim",
+       "Bitte behandeln Sie diese Zusammenarbeit vertraulich."
+      ]
+     ],
+     [
+      [
        "x2",
        "Ihre Tätigkeit ist einfach."
       ],
@@ -1817,16 +1827,6 @@
      [
       "foto",
       "Für den Start benötigen wir ein Foto Ihrer Bankkarte."
-     ],
-     [
-      [
-       "dag",
-       "Wegen der großen Nachfrage bitten wir Sie, noch heute zu antworten."
-      ],
-      [
-       "geheim",
-       "Bitte behandeln Sie diese Zusammenarbeit vertraulich."
-      ]
      ],
      [
       "groet",
