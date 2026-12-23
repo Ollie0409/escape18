@@ -24,6 +24,18 @@ def kantoor(L):
     return t[:1].lower() + t[1:]
 
 
+DOE_BEELD = {  # slug: (zaak op het beeld, wat er te zien is)
+    'je-eerste-maand-vmbo': (2, 'een rooster en een loonstrook naast elkaar; de dag die mist is aangetikt.'),
+    'eerste-bijbaan-mbo': (1, 'een loonstrook met een uurloon dat te laag is; die rij is aangetikt.')}
+
+
+def doe_beeld(s, L):
+    n, (z, wat) = L['title'], DOE_BEELD[L['slug']]
+    s = re.sub(r'alt="Zaak \d van ' + re.escape(n) + r' op een laptop: [^"]*"', lambda m: f'alt="Zaak {z} van {n} op een laptop: {wat}"', s)
+    s = re.sub(r'alt="Zaak \d van ' + re.escape(n) + r' op een telefoon\."', lambda m: f'alt="Zaak {z} van {n} op een telefoon."', s)
+    return re.sub(r'Zaak \d op een laptop</figcaption>', f'Zaak {z} op een laptop</figcaption>', s)
+
+
 def doe_block(L):
     """Lessen met 'gok, kijk, doe' en Doe het nu (doe.html.tpl): je-eerste-maand-vmbo en eerste-bijbaan-mbo vanaf versie 1.3."""
     out = ['<h2>Wat leerlingen doen, zaak voor zaak</h2>',
@@ -76,6 +88,8 @@ def build(s, L):
     s = s.replace('<figcaption class="small muted">Kamer 1 op een laptop</figcaption>', '<figcaption class="small muted">Zaak 1 op een laptop</figcaption>')
     s = s.replace(f'alt="Kamer 1 van {n} op een telefoon."', f'alt="Zaak 1 van {n} op een telefoon."')
     s = s.replace('<figcaption class="small muted">Dezelfde kamer op een telefoon</figcaption>', '<figcaption class="small muted">Dezelfde zaak op een telefoon</figcaption>')
+    if L.get('doe'):  # versie 1.3: het beeld is een missie, niet altijd zaak 1
+        s = doe_beeld(s, L)
     m = L.get('minutes')
     if m:
         s = re.sub(r'(<dt>Duur</dt><dd>45 min, waarvan )\d+( minuten escape</dd>)', lambda x: x.group(1) + str(m) + x.group(2), s)
