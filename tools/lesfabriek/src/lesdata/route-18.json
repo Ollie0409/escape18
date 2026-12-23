@@ -995,13 +995,13 @@
       [
        "s1",
        "them",
-       "Help! Het is maandag 10 mei. Ik vergat me aan te melden voor HBO-ICT.",
+       "Help! Het is 10 mei. Ik vergat HBO-ICT aan te melden.",
        "08:12"
       ],
       [
        "s2",
        "them",
-       "Kan ik in september nog beginnen?"
+       "Kan september nog?"
       ]
      ],
      "tab": "Chat met Sami"
@@ -1042,7 +1042,7 @@
       "overzicht"
      ],
      "prompt": "Welke datum hoort erbij?",
-     "task": "Kies de laatste dag met recht op toelating. Eén datum blijft leeg.",
+     "task": "Kies de laatste dag met recht. Eén blijft leeg.",
      "buckets": [
       [
        "jan",
@@ -1175,7 +1175,7 @@
      "retry": "Waar gaat de aanmelding voor het mbo heen, en tot welke datum?",
      "consequence": "Zo was Lina te laat voor Software developer.",
      "hint": "Eén fout gaat over het mbo, één over te laat.",
-     "explain": "Software developer is mbo: bij de school zelf, uiterlijk 1 april. Te laat? Meestal geen recht meer op toelating, ook met havo.",
+     "explain": "Mbo: bij de school zelf, uiterlijk 1 april. Te laat? Meestal geen recht meer, ook met havo.",
      "short": "Lina's lijst",
      "sheet": "Fout: regel 2 (Software developer: bij de school zelf, uiterlijk 1 april) en regel 5 (te laat: meestal geen recht meer op toelating).",
      "sources": [
@@ -1233,7 +1233,7 @@
       ]
      ],
      "afterLabel": "Chat met Sami",
-     "explain": "Na 1 mei kan het soms nog. Je hebt alleen geen recht meer: de opleiding mag je weigeren.",
+     "explain": "Na 1 mei geen recht meer. Soms kan het nog.",
      "short": "Sami is te laat",
      "sources": [
       "roAanmelden",
@@ -1250,9 +1250,9 @@
    ],
    "digit": "7",
    "icon": "pen",
-   "note": "Regel 2 en 5 van Lina's lijst waren fout. 2 + 5 = 7.",
+   "note": "Regels 2 en 5 waren fout. 2 + 5 = 7.",
    "clue": "Tel de nummers op van de twee foute regels in Lina's lijst. Schrijf dat cijfer op.",
-   "remember": "Jouw datum: numerus fixus 15 januari, mbo 1 april, bachelor 1 mei. 1 mei 2027 is een zaterdag: doe het uiterlijk 30 april.",
+   "remember": "Jouw datum: fixus 15 januari, mbo 1 april, bachelor 1 mei. 1 mei 2027 is zaterdag: doe 30 april.",
    "teacherNote": "Laat leerlingen nu de aanmelddatum die voor hen geldt in hun agenda zetten.",
    "teacherDetail": "Te laat bij het mbo: de school mag \"te laat aangemeld\" alleen als reden gebruiken bij wie niet meer kwalificatieplichtig is (WEB 8.1.1c lid 3). Kwalificatieplichtig ben je van 16 tot 18 zonder startkwalificatie (havo, vwo of mbo 2) (Rijksoverheid). Daarom zegt regel 4 in de les \"meestal\". Fixus: tot en met 15 januari, hoogstens 2 fixusopleidingen per studiejaar. Voor geneeskunde, tandheelkunde, fysiotherapie, verloskunde en mondzorgkunde kies je maar 1 instelling (Rijksoverheid). Hoogstens 4 aanmeldingen tegelijk (Studiekeuze123). Andere bachelors en associate degrees met start in september: tot en met 1 mei; selectieopleidingen soms eerder. Voor instroom in februari is er geen landelijke datum. Voor private opleidingen meld je je niet via Studielink aan; ze mogen andere data gebruiken en geven geen recht op een studiekeuzecheck (Studiekeuze123). Bij de Open Universiteit kun je bij de meeste bachelors vanaf 18 jaar zonder diploma beginnen; voor de bachelor Lerarenopleiding gelden vooropleidingseisen. Kijk voor het aanmelden bij de OU zelf (ou.nl). Na 1 mei: bij een aantal opleidingen kan het nog, zonder recht op toelating; de opleiding kan je weigeren of een studiekeuzecheck verplichten (WHW 7.31d). Wie zich uiterlijk 1 mei aanmeldt voor een opleiding die niet selecteert, heeft recht op een studiekeuzecheck (Rijksoverheid; WHW 7.31b, Stb. 2013, 298); een opleiding kan die verplicht maken en je weigeren als je niet meedoet; het advies is niet bindend. Bij een numerus fixus gelden 1 mei en de studiekeuzecheck niet; ook bij andere opleidingen met selectie is er geen recht op een studiekeuzecheck. 1 mei 2027 is een zaterdag: raad leerlingen aan om zich uiterlijk vrijdag 30 april aan te melden. Geen bron zegt dat de datum naar maandag 3 mei schuift; reken er niet op. Dit is een advies, geen regel. Mbo: tot en met 1 april (WEB 8.0.1 \"Uiterlijk op 1 april\"), op de site van de school, met DigiD. Extra eisen van een mbo-opleiding staan uiterlijk 1 februari op de site van de school. Ook het mbo kent opleidingen met een vast aantal plekken. Vraag je DigiD op tijd aan: dat kan 5 werkdagen duren.",
    "discuss": [
