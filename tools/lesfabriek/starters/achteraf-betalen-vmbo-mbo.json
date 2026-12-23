@@ -1,0 +1,69 @@
+{
+ "slug": "achteraf-betalen-vmbo-mbo",
+ "theme": "Achteraf betalen",
+ "niveau": "vmbo en mbo",
+ "title": "Achteraf betalen",
+ "lead": "Lenen, herinneringen, incasso en je telefoon.",
+ "statements": [
+  {
+   "text": "Achteraf betalen is eigenlijk geld lenen.",
+   "klopt": true,
+   "why": "Je hebt het product al, maar het geld ben je nog schuldig.",
+   "talk": "Waarom voelt het minder als lenen?",
+   "label": "AFM, achteraf betalen",
+   "bron_url": "https://www.afm.nl/nl-nl/consumenten/themas/lenen/achteraf-betalen",
+   "gelezen": "2026-11-07"
+  },
+  {
+   "text": "Bij de eerste dag te laat komt er meteen € 40 incassokosten bij.",
+   "klopt": false,
+   "why": "Eerst krijg je een brief met nog 14 dagen om te betalen.",
+   "talk": "Wat doe je als er zo een brief komt?",
+   "label": "Rijksoverheid, incassokosten",
+   "bron_url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Een telefoon die je per maand afbetaalt, is ook een lening.",
+   "klopt": true,
+   "why": "Je krijgt het toestel nu en betaalt het later in delen.",
+   "talk": "Wat moet je weten voor je zo een contract tekent?",
+   "label": "BKR, telefoon",
+   "bron_url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/telefoonabonnement",
+   "gelezen": "2026-11-07"
+  },
+  {
+   "text": "Heb je bij 2 bedrijven een schuld, dan betaal je 1 keer incassokosten.",
+   "klopt": false,
+   "why": "Elk bedrijf kan eigen incassokosten vragen.",
+   "talk": "Hoe houd je overzicht als je meer rekeningen hebt?",
+   "label": "Rijksoverheid, incassokosten",
+   "bron_url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Een incassobureau mag zelf beslag leggen op je loon.",
+   "klopt": false,
+   "why": "Alleen een deurwaarder kan dat, en niet zomaar.",
+   "talk": "Hoe kun je zien of een brief echt is?",
+   "label": "Rijksoverheid, incassobureau",
+   "bron_url": "https://www.rijksoverheid.nl/vraag-en-antwoord/schulden/wanneer-incassobureau",
+   "gelezen": "2026-12-18"
+  },
+  {
+   "text": "Een herinnering kan van een ander bedrijf komen dan de winkel.",
+   "klopt": true,
+   "why": "Vaak betaal je aan een betaaldienst, en die stuurt de herinnering.",
+   "talk": "Waarom gooien mensen zo een bericht soms weg?",
+   "label": "AFM, achteraf betalen",
+   "bron_url": "https://www.afm.nl/nl-nl/consumenten/themas/lenen/achteraf-betalen",
+   "gelezen": "2026-11-07"
+  }
+ ],
+ "action": "Kies bij de volgende online aankoop eerst: kan ik nu meteen betalen?",
+ "help": [
+  "Lukt betalen niet? Vraag gratis hulp bij je gemeente.",
+  "Liever zonder naam? Geldfit helpt ook via chat en WhatsApp."
+ ],
+ "goals": "Doel: de leerling ziet achteraf betalen als schuld en weet wat er na te laat betalen kan gebeuren."
+}

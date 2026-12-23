@@ -1,0 +1,69 @@
+{
+ "slug": "bijbaan-en-loon-havo-vwo",
+ "theme": "Bijbaan en loon",
+ "niveau": "havo en vwo",
+ "title": "Bijbaan en loon",
+ "lead": "Belasting, vakantiegeld, stage en ziekte.",
+ "statements": [
+  {
+   "text": "Te veel ingehouden belasting krijg je vanzelf terug.",
+   "klopt": false,
+   "why": "Je vraagt het terug door aangifte inkomstenbelasting te doen.",
+   "talk": "Welke papieren heb je nodig voor een aangifte?",
+   "label": "Belastingdienst, jongeren",
+   "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/kan-ik-belasting-terugvragen",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Vakantiegeld komt bovenop het minimumloon.",
+   "klopt": true,
+   "why": "Het telt niet mee als minimumloon, dus je krijgt het extra.",
+   "talk": "Hoe zou je dit op een loonstrook controleren?",
+   "label": "Rijksoverheid, opbouw minimumloon",
+   "bron_url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/vraag-en-antwoord/minimumloon/opbouw-mininumloon",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Te weinig minimumloon gekregen? Dat kun je jaren later nog opeisen.",
+   "klopt": true,
+   "why": "Je kunt het tot 5 jaar later bij je werkgever opeisen.",
+   "talk": "Welk bewijs van gewerkte uren zou je bewaren?",
+   "label": "Rijksoverheid, te weinig loon",
+   "bron_url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/vraag-en-antwoord/minimumloon/wat-kan-ik-doen-als-ik-minder-loon-krijg-dan-het-wettelijk-minimumloon",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Wettelijke vakantie-uren van dit jaar blijven 5 jaar geldig.",
+   "klopt": false,
+   "why": "Ze blijven tot 6 maanden na het jaar waarin je ze opbouwt.",
+   "talk": "Waarom zou de wet willen dat je vrij neemt?",
+   "label": "Ondernemersplein, vakantie",
+   "bron_url": "https://ondernemersplein.overheid.nl/wetten-en-regels/vakantierecht/",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Ben je ziek op een werkdag, dan loopt je loon meestal door.",
+   "klopt": true,
+   "why": "Werknemers houden recht op loon bij ziekte. Je contract bepaalt mede hoe lang.",
+   "talk": "Hoe en wanneer zou je je ziek melden?",
+   "label": "Rijksoverheid, loon bij ziekte",
+   "bron_url": "https://www.rijksoverheid.nl/vraag-en-antwoord/ziekteverzuim-van-het-werk/hoe-lang-krijg-ik-loon-doorbetaald-als-ik-ziek-ben",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Bij elke stage heb je recht op het minimumloon.",
+   "klopt": false,
+   "why": "Zonder arbeidsovereenkomst is loon bij een stage niet verplicht.",
+   "talk": "Zou een vergoeding bij stages verplicht moeten zijn?",
+   "label": "Rijksoverheid, stage",
+   "bron_url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/vraag-en-antwoord/minimumloon/minimumloon-stage",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "action": "Bewaar je laatste loonstrook en leg je gewerkte uren ernaast.",
+ "help": [
+  "Vraag over werk of loon: het Juridisch Loket helpt gratis.",
+  "Te weinig loon en praten helpt niet? Meld het bij de Nederlandse Arbeidsinspectie."
+ ],
+ "goals": "Doel: de leerling kent rechten bij loon, belasting en ziekte en weet waar die na te kijken."
+}

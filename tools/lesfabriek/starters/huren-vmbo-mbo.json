@@ -1,0 +1,69 @@
+{
+ "slug": "huren-vmbo-mbo",
+ "theme": "Huren",
+ "niveau": "vmbo en mbo",
+ "title": "Huren",
+ "lead": "Borg, nepkamers, lekkage en verhuizen.",
+ "statements": [
+  {
+   "text": "Alvast borg betalen voor een kamer die je nog moet bekijken, is slim.",
+   "klopt": false,
+   "why": "Betaal niets voordat je hebt gecheckt of de kamer echt is.",
+   "talk": "Aan welke signalen herken je een nepadvertentie?",
+   "label": "Fraudehelpdesk, huren",
+   "bron_url": "https://www.fraudehelpdesk.nl/campagnes/een-dak-boven-je-hoofd-of-van-je-centen-beroofd/",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Bij een nieuw huurcontract mag de borg 3 maanden kale huur zijn.",
+   "klopt": false,
+   "why": "Bij contracten vanaf juli 2023 is het hoogstens 2 maanden.",
+   "talk": "Waarin verschillen kale huur en totale huur?",
+   "label": "Rijksoverheid, borg",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Houdt de verhuurder borg achter, dan moet die dat op papier uitleggen.",
+   "klopt": true,
+   "why": "De verhuurder moet schriftelijk vertellen welke kosten eraf gaan.",
+   "talk": "Welke foto's zou je maken als je ergens intrekt?",
+   "label": "Rijksoverheid, borg",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Voor de Huurcommissie meld je een lekkage eerst schriftelijk bij je verhuurder.",
+   "klopt": true,
+   "why": "Vanaf 2027 is dat verplicht. Alleen mondeling melden is dan te weinig.",
+   "talk": "Hoe kun je later bewijzen dat je iets hebt gemeld?",
+   "label": "Huurcommissie, nieuwe wet",
+   "bron_url": "https://www.huurcommissie.nl/onderwerpen/wet--en-regelgeving/de-wet-toekomstbestendige-huurcommissie",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Is het tapijt oud en versleten? Dan gaat dat van je borg af.",
+   "klopt": false,
+   "why": "Gewone slijtage is voor de verhuurder.",
+   "talk": "Wanneer is iets wel schade?",
+   "label": "Rijksoverheid, borg",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Je mag je verhuizing al doorgeven voordat je verhuisd bent.",
+   "klopt": true,
+   "why": "Dat kan vanaf 4 weken voor de verhuisdag.",
+   "talk": "Wie moet er nog meer weten dat iemand verhuist?",
+   "label": "Rijksoverheid, verhuizen",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/gemeenten/hoe-kan-ik-mijn-verhuizing-doorgeven-aan-de-gemeente",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "action": "Schrijf 3 dingen op die je checkt voordat je geld betaalt voor een kamer.",
+ "help": [
+  "Vraag over huren: het Juridisch Loket helpt gratis.",
+  "Opgelicht? Bel je bank en doe aangifte bij de politie."
+ ],
+ "goals": "Doel: de leerling herkent risico's bij huren en kent de regels voor de borg."
+}

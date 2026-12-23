@@ -1,0 +1,69 @@
+{
+ "slug": "achteraf-betalen-havo-vwo",
+ "theme": "Achteraf betalen",
+ "niveau": "havo en vwo",
+ "title": "Achteraf betalen",
+ "lead": "Incassokosten, rente, BKR en bedenktijd.",
+ "statements": [
+  {
+   "text": "Naast incassokosten mag een bedrijf ook rente rekenen.",
+   "klopt": true,
+   "why": "Rente mag erbij. Extra kosten voor herinneringen of administratie mogen niet.",
+   "talk": "Waarom zou de wet rente wel toestaan?",
+   "label": "Rijksoverheid, incassokosten",
+   "bron_url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "De termijn van een 14-dagenbrief begint op de datum van de brief.",
+   "klopt": false,
+   "why": "De termijn begint op de dag nadat je de brief hebt ontvangen.",
+   "talk": "Waarom maakt het uit op welke dag je telt?",
+   "label": "Rechtspraak, 14-dagenbrief",
+   "bron_url": "https://www.rechtspraak.nl/voor-advocaten-en-juristen/reglementen-procedures-en-formulieren/civiel/tarieven-kosten-vergoedingen/aanbeveling-14-dagenbrief",
+   "gelezen": "2026-11-07"
+  },
+  {
+   "text": "Bij een schuld van € 100 zijn de incassokosten hoogstens € 15.",
+   "klopt": false,
+   "why": "Er geldt een minimumbedrag van € 40.",
+   "talk": "Wat betekent een minimumbedrag voor kleine schulden?",
+   "label": "Rijksoverheid, incassokosten",
+   "bron_url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Voor de rente op een lening bestaat een wettelijk maximum.",
+   "klopt": true,
+   "why": "Vanaf 2027 is het maximum voor consumenten 13% per jaar.",
+   "talk": "Vind je 13% hoog of laag, en waarom?",
+   "label": "Rijksoverheid, rente",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-wettelijke-rente",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Online gekocht? Dan mag je meestal zonder reden van de koop af.",
+   "klopt": true,
+   "why": "Na de levering geldt meestal een bedenktijd van 14 dagen.",
+   "talk": "Waarom geldt dit online en niet altijd in de winkel?",
+   "label": "ACM ConsuWijzer, bedenktijd",
+   "bron_url": "https://consument.acm.nl/aankoop-dienst-annuleren/bedenktijd",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Een afgeloste lening verdwijnt meteen uit het register van BKR.",
+   "klopt": false,
+   "why": "Na het aflossen blijven je gegevens nog 5 jaar zichtbaar.",
+   "talk": "Wie zou die gegevens willen zien, en waarom?",
+   "label": "BKR, uw registratie",
+   "bron_url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/uw-kredietregistratie-bij-bkr",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "action": "Lees bij een webwinkel de voorwaarden van achteraf betalen voor je die knop kiest.",
+ "help": [
+  "Lukt betalen niet? Vraag gratis hulp bij je gemeente.",
+  "Liever zonder naam? Geldfit helpt ook via chat en WhatsApp."
+ ],
+ "goals": "Doel: de leerling kent de regels rond incasso, rente en registratie van schulden."
+}

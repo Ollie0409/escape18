@@ -1,0 +1,69 @@
+{
+ "slug": "huren-havo-vwo",
+ "theme": "Huren",
+ "niveau": "havo en vwo",
+ "title": "Huren",
+ "lead": "Huurprijs, contract, borg en klachten.",
+ "statements": [
+  {
+   "text": "Voor een kamer bestaat een maximale huurprijs.",
+   "klopt": true,
+   "why": "Die hangt af van het aantal punten van de kamer.",
+   "talk": "Wat zou een kamer meer of minder punten geven?",
+   "label": "Volkshuisvesting Nederland, kamer",
+   "bron_url": "https://www.volkshuisvestingnederland.nl/wat-betekent-de-wet-betaalbare-huur-voor-mij/situaties/ik-verhuur/ik-verhuur-een-kamer",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Een kamercontract stopt in de regel vanzelf na 1 jaar.",
+   "klopt": false,
+   "why": "Een vast contract is de norm. Tijdelijk mag alleen in uitzonderingen.",
+   "talk": "Wat is voor een huurder het voordeel van een vast contract?",
+   "label": "Rijksoverheid, huurcontracten",
+   "bron_url": "https://www.rijksoverheid.nl/actueel/nieuws/2024/06/07/wet-vaste-huurcontracten-vanaf-1-juli-2024-van-kracht",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Administratiekosten mag de verhuurder van de borg afhalen.",
+   "klopt": false,
+   "why": "Alleen huur, servicekosten, schade en de energieprestatievergoeding mogen eraf.",
+   "talk": "Waarom zou de wet deze lijst kort houden?",
+   "label": "Rijksoverheid, borg",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Voor studenten kan een tijdelijk huurcontract nog steeds.",
+   "klopt": true,
+   "why": "Studenten horen bij de groepen waarvoor dit mag.",
+   "talk": "Waarom maakt de wet voor studenten een uitzondering?",
+   "label": "Rijksoverheid, huurcontracten",
+   "bron_url": "https://www.rijksoverheid.nl/actueel/nieuws/2024/06/07/wet-vaste-huurcontracten-vanaf-1-juli-2024-van-kracht",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Een klacht over intimidatie door je verhuurder gaat naar de Huurcommissie.",
+   "klopt": false,
+   "why": "Vanaf 2027 ga je naar het meldpunt verhuurgedrag van je gemeente.",
+   "talk": "Wat zou je noteren als een verhuurder je onder druk zet?",
+   "label": "Huurcommissie, nieuwe wet",
+   "bron_url": "https://www.huurcommissie.nl/onderwerpen/wet--en-regelgeving/de-wet-toekomstbestendige-huurcommissie",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Vertrek je zonder schade of schuld, dan is je borg binnen 14 dagen terug.",
+   "klopt": true,
+   "why": "Met aftrek van kosten heeft de verhuurder 30 dagen.",
+   "talk": "Hoe leg je vast hoe een kamer eruitzag bij vertrek?",
+   "label": "Rijksoverheid, borg",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "action": "Doe de huurprijscheck van de Huurcommissie met een verzonnen of gevonden kameradvertentie.",
+ "help": [
+  "Vraag over huren: het Juridisch Loket helpt gratis.",
+  "Opgelicht? Bel je bank en doe aangifte bij de politie."
+ ],
+ "goals": "Doel: de leerling kent de regels voor huurprijs, contract en borg van een kamer."
+}

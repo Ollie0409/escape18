@@ -1,0 +1,69 @@
+{
+ "slug": "bijbaan-en-loon-vmbo-mbo",
+ "theme": "Bijbaan en loon",
+ "niveau": "vmbo en mbo",
+ "title": "Bijbaan en loon",
+ "lead": "Verjaardag, pauze, vakantie en je loonstrook.",
+ "statements": [
+  {
+   "text": "Word je 17, dan gaat je minimumloon op die dag al omhoog.",
+   "klopt": true,
+   "why": "Je werkgever betaalt het hogere bedrag vanaf de dag van je verjaardag.",
+   "talk": "Hoe kun je controleren of het nieuwe bedrag klopt?",
+   "label": "Rijksoverheid, minimumloon",
+   "bron_url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/vraag-en-antwoord/minimumloon/wanneer-minimumloon",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Met een klein bijbaantje bouw je ook vakantie-uren op.",
+   "klopt": true,
+   "why": "Elke werknemer krijgt per jaar minstens 4 keer de uren van 1 week.",
+   "talk": "Waar kun je zien hoeveel uren je hebt?",
+   "label": "Ondernemersplein, vakantie",
+   "bron_url": "https://ondernemersplein.overheid.nl/wetten-en-regels/vakantierecht/",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Je baas moet je pauze altijd betalen.",
+   "klopt": false,
+   "why": "In de pauze krijg je meestal geen loon, tenzij dat is afgesproken.",
+   "talk": "Waar staat zo een afspraak?",
+   "label": "Rijksoverheid, pauzes",
+   "bron_url": "https://www.rijksoverheid.nl/vraag-en-antwoord/werktijden/wettelijke-regels-pauzes-tijdens-werk",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Je baas moet je elke maand een loonstrook geven.",
+   "klopt": false,
+   "why": "Verplicht bij je eerste loon en als er iets verandert.",
+   "talk": "Waarom is het handig om elke loonstrook te bewaren?",
+   "label": "Rijksoverheid, loonstrook",
+   "bron_url": "https://www.rijksoverheid.nl/themas/werk/arbeidsovereenkomst-en-cao/vraag-en-antwoord/arbeidsovereenkomst-en-cao/wat-staat-er-op-mijn-loonstrook",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Je baas mag een kopie van je identiteitskaart maken.",
+   "klopt": true,
+   "why": "Je werkgever hoort bij de weinigen die een kopie mogen maken.",
+   "talk": "Aan wie zou jij nooit zomaar een kopie geven?",
+   "label": "RDW, identificeren",
+   "bron_url": "https://www.rdw.nl/het-rijbewijs/over-het-rijbewijs/identificeren-met-het-rijbewijs",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "In een contract van 3 maanden mag een proeftijd staan.",
+   "klopt": false,
+   "why": "Bij een tijdelijk contract van 6 maanden of korter mag er geen proeftijd in.",
+   "talk": "Wat doe je als er toch een proeftijd in staat?",
+   "label": "Rijksoverheid, proeftijd",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/hoelang-duurt-een-proeftijd",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "action": "Zoek op rijksoverheid.nl het minimumloon per uur voor jouw leeftijd.",
+ "help": [
+  "Vraag over werk of loon: het Juridisch Loket helpt gratis.",
+  "Te weinig loon en praten helpt niet? Meld het bij de Nederlandse Arbeidsinspectie."
+ ],
+ "goals": "Doel: de leerling weet wat er bij een bijbaan op papier moet staan en waar hulp is."
+}
