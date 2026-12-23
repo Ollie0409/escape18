@@ -15,8 +15,8 @@
   const rol = i => `<p class="rol" id="rol"><span class="r1"><b>${lezer(i) === 'links' ? 'Links' : 'Rechts'}</b> leest voor en zegt waarom</span><span class="r2"><b>${klikker(i) === 'links' ? 'Links' : 'Rechts'}</b> klikt, pas als jullie het eens zijn</span></p>`;
   const pt = x => String(x).replace('.', ',');
   function kop() {
-    const mis = S.v === 'mis' && !S.open, n = S.v === 'mis' ? S.klaar.length : Math.min(4, S.r);
-    return `<header class="top"><p class="merk"><span class="mark" aria-hidden="true">18</span><b>${esc(['baas0', 'baas', 'uit'].includes(S.v) ? 'De Kleine Letter' : S.v === 'start' ? 'Verzekerd na je 18e' : `Ronde ${S.r + 1} van 4 · ${R().short}`)}</b></p>
+    const mis = S.v === 'mis' && !S.open, n = S.klaar.length;
+    return `<header class="top"><p class="merk"><span class="mark" aria-hidden="true">18</span><b>${esc(['baas0', 'baas', 'uit'].includes(S.v) ? 'De Kleine Letter' : S.v === 'start' ? 'Verzekerd na je 18e' : S.v === 'doen' ? 'Doe het nu' : S.v === 'klaar' ? 'Nabespreken' : `Ronde ${S.r + 1} van 4 · ${R().short}`)}</b></p>
       <ol class="schild" aria-label="Schilden van De Kleine Letter: ${4 - n} van 4 over">${[0, 1, 2, 3].map(i => `<li class="${i < n ? 'weg' : ''}"></li>`).join('')}</ol>${S.v === 'baas' ? '' : `<p class="sterren"><span aria-hidden="true">★</span> <b>${pt(S.ster)}</b><span class="sr"> sterren</span></p>`}${mis ? `<p class="klok" id="klok" role="timer" aria-live="off">${mmss((S.end - now()) / 1000)}</p>` : ''}</header>`;
   }
 
@@ -29,7 +29,7 @@
   }
   function gok() {
     const g = R().gok, x = S.gok[S.r] || {}, gekozen = x.a != null;
-    return `${S.r ? `<p class="wissel" id="wissel"><b>Wissel van rol!</b> Schuif de laptop door.</p>` : ''}${rol(S.r)}<section class="card gokk"><p class="eyebrow">Gok eerst · telt niet mee voor je sterren</p><h1 id="kop" tabindex="-1">${esc(g.q)}</h1><p class="situ">${esc(g.situ)}</p>
+    return `${S.r ? `<p class="wissel" id="wissel"><b>Wissel van rol!</b> Schuif de laptop door.</p>` : ''}${rol(S.r)}<section class="card gokk"><p class="eyebrow">Gok eerst · telt niet mee voor je sterren</p><p class="situ groot">${esc(g.situ)}</p><h1 id="kop" tabindex="-1">${esc(g.q)}</h1>
       <div class="twee" role="group" aria-label="Jullie antwoord">${g.a.map((t, i) => `<button type="button" class="keus" data-a="gok" data-v="${i}" aria-pressed="${x.a === i}"><span>${i + 1}</span>${esc(t)}</button>`).join('')}</div>
       <div class="zeker${gekozen ? '' : ' dicht'}"><p id="zq"><b>Hoe zeker zijn jullie?</b> Wees eerlijk.</p><div class="twee" role="group" aria-labelledby="zq"><button type="button" class="keus z" data-a="zeker" data-v="1"${gekozen ? '' : ' disabled'}>Zeker weten</button><button type="button" class="keus z" data-a="zeker" data-v="0"${gekozen ? '' : ' disabled'}>Een gok</button></div></div></section>
       <p class="onder"><button type="button" class="link" data-a="naarkijk">Is het bord al verder? Sla de gok over</button></p>`;
@@ -72,7 +72,7 @@
     if (q.kind === 'chat' || q.kind === 'keuze') {
       const chat = q.kind === 'chat', txt = id => q.options.find(o => o[0] === id)[1];
       const vb = chat ? `<div class="chat"><p class="chatk"><span class="av" aria-hidden="true">${esc(q.name[0])}</span><b>${esc(q.name)}</b> <small>${esc(q.sub)}</small></p>${q.msgs.map(m => `<p class="bub">${esc(m)}</p>`).join('')}${s.klaar ? `<p class="bub ik">${esc(txt(q.correct))}</p>${(q.after || []).map(([w, t]) => `<p class="bub${w === 'Jullie' ? ' ik' : ''}">${esc(t)}</p>`).join('')}` : ''}</div>` : `<p class="terugb"><span aria-hidden="true">↺</span> Uit uitleg ${q.recall}. Weet je het nog zonder te spieken?</p><p class="situ">${esc(q.situ)}</p><p class="sq">${esc(q.q)}</p>`;
-      return `${H}${vb}${fb(s.fb)}${s.klaar && chat ? '' : `<div class="opties${chat ? '' : ' kort'}">${q.options.map(([id, t]) => `<button type="button" class="optie${s.klaar && id === q.correct ? ' goed' : ''}" data-a="optie" data-v="${id}"${s.klaar || s.weg.includes(id) ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>`}${s.klaar ? verder : ''}`;
+      return `${H}<div class="${chat ? 'praatv' : 'keuzev'}">${vb}<div class="rechts">${fb(s.fb)}${s.klaar && chat ? '' : `<div class="opties${chat ? '' : ' kort'}">${q.options.map(([id, t]) => `<button type="button" class="optie${s.klaar && id === q.correct ? ' goed' : ''}" data-a="optie" data-v="${id}"${s.klaar || s.weg.includes(id) ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>`}${s.klaar ? verder : ''}</div></div>`;
     }
     if (s.w == null) s.w = q.start;
     return `${H}<p class="situ">${esc(q.situ)}</p><p class="sq" id="sq">${esc(q.q)}</p>${fb(s.fb)}${V.sliderHtml(q, s.w, SO(q))}${s.klaar ? V.sliderReveal(q, s.w, SO(q)) + verder : '<div class="row"><button type="button" class="btn esc-go big" data-a="schuifok">Controleer</button></div>'}`;
@@ -81,7 +81,7 @@
   function openS() {
     const tijd = S.ph === 'tijd', t = !tijd && !S.turbo && S.end > now(), l = S.r === 3;
     return `<section class="card openk"><div class="brk" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="s1" d="M4 3h15l-5 12 6 8-6 9 4 10Q6 36 4 24z"/><path class="s2" d="M22 3h14v21q-2 12-14 18l-3-10 6-9-6-8z"/></svg></div><h1 id="kop" tabindex="-1">${tijd ? 'Tijd! Het schild breekt toch.' : `Schild ${S.r + 1} is gebroken!`}</h1>${S.laatst ? fb(S.laatst) : ''}
-      ${t ? `<div class="turbo"><p><b>Nog tijd over?</b> De Turbo geeft een bonusster.</p><button type="button" class="btn esc-go" data-a="turbo">Doe de Turbo</button></div>` : !tijd && S.end > now() ? '<div class="turbo coach"><p><b>Word coach.</b> Zit een ander tweetal vast? Vraag: welke regel hoort hierbij? Zeg niet het antwoord.</p></div>' : ''}
+      ${t ? `<div class="turbo"><p><b>Nog tijd over?</b> De Turbo geeft een bonusster.</p><button type="button" class="btn esc-go" data-a="turbo">Doe de Turbo</button></div>` : !tijd && S.end > now() ? '<div class="turbo coach"><p><b>Word coach.</b> Zit een ander tweetal vast? Vraag: welke regel hoort hierbij? Zeg niet het antwoord. Niemand vast? Bedenk een strikvraag over deze regels, voor straks bij het nabespreken.</p></div>' : ''}
       <h2 class="h3">Dit neem je mee</h2>${neem()}<div class="row"><button type="button" class="btn ${t ? 'ghost' : 'esc-go'} big" data-a="ronde">${l ? 'Naar De Kleine Letter' : `Naar gok ${S.r + 2}`}</button></div></section>`;
   }
   function mis() {
@@ -99,7 +99,7 @@
     const b = S.b, it = D.boss.items[b.rij[b.i % b.rij.length]], f = b.fout, i = b.n;
     return `<section class="card baask${dubbel() ? ' x2' : ''}" id="baask"><div class="hud"><p class="dmg"><small>Jullie schade</small><b id="dmg">${b.p}</b></p><p class="x2l" id="x2l"${dubbel() ? '' : ' hidden'}>DUBBEL</p><p class="klok groot" id="klok" role="timer" aria-live="off">${mmss((b.end - now()) / 1000)}</p></div>
       <p class="wiek"><b>${i % 2 ? 'Links' : 'Rechts'}</b> klikt, ${i % 2 ? 'rechts' : 'links'} leest voor</p><h1 class="bq" id="kop" tabindex="-1">${esc(it.q)}</h1><div class="opties ${it.o.length === 3 ? 'drieo' : 'tweeo'}">${it.o.map((t, j) => `<button type="button" class="optie${f && j === it.c ? ' goed' : ''}${f && j === f.v ? ' fout' : ''}" data-a="baas" data-v="${j}"${f ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>
-      <div class="bfb" role="status">${f ? `<p class="fb no"><b>✗ Het is: ${esc(it.o[it.c])}.</b> ${esc(it.w)}</p><p class="balk"><i></i></p>` : b.goed ? `<p class="fb ok"><b>✓ +${b.goed}</b> ${esc(b.w)}</p>` : ''}</div></section>`;
+      <div class="bfb" role="status">${f ? `<p class="fb no"><b>✗ Het is: ${esc(it.o[it.c])}.</b> ${esc(it.w)}</p><p class="balk"><i></i></p>` : b.goed ? `<p class="fb ok"><b>✓ +${b.goed} voor de vorige vraag.</b> ${esc(b.w)}</p>` : ''}</div></section>`;
   }
   function uit() {
     const b = S.b || { p: 0, g: 0, m: [] }, mis = [...new Set(b.m)].map(i => D.boss.items[i]);
@@ -174,8 +174,8 @@
     const eerst = mis.map(r => alle.find(i => D.boss.items[i].r === r)); S.b = { p: Math.round(S.ster), end, rij: eerst.concat(alle.filter(i => !eerst.includes(i))), i: 0, n: 0, g: 0, f: 0, m: [], fout: null, goed: 0, w: '' }; S.v = 'baas'; teken(true);
   }
   function slaan(v) {
-    const b = S.b; if (!b || b.fout || now() >= b.end) return; const id = b.rij[b.i % b.rij.length], it = D.boss.items[id], x = dubbel() ? 2 : 1; clearTimeout(bt);
-    if (v === it.c) { b.p += 2 * x; b.g++; b.goed = 2 * x; b.w = it.w; b.i++; b.n++; b.m = b.m.filter(k => k !== id); teken('#kop'); const e = document.getElementById('dmg'); if (e && !RM()) e.classList.add('pop'); }
+    const b = S.b; if (!b || b.fout || now() >= b.end || now() < (b.vanaf || 0)) return; const id = b.rij[b.i % b.rij.length], it = D.boss.items[id], x = dubbel() ? 2 : 1; clearTimeout(bt);
+    if (v === it.c) { b.p += 2 * x; b.g++; b.vanaf = now() + 500; b.goed = 2 * x; b.w = it.w; b.i++; b.n++; b.m = b.m.filter(k => k !== id); teken('#kop'); const e = document.getElementById('dmg'); if (e && !RM()) e.classList.add('pop'); }
     else { b.p = Math.max(0, b.p - x); b.f++; b.m.push(id); b.rij.splice(Math.min(b.rij.length, b.i + 5), 0, id); b.fout = { v, tot: now() + 5000 }; b.goed = 0; teken(); }
   }
   function uitslag() { S.b.fout = null; S.v = 'uit'; teken(true); }

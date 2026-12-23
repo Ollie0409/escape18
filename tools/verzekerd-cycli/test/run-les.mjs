@@ -1,0 +1,71 @@
+// Hele les "Verzekerd na je 18e" (gok, kijk, doe) op de nepklok: het bord en twee tweetallen tegelijk, met het tijdmodel van tools/structuur-proef
+// (PERSONAS: sterk 220 woorden per minuut en 4 s per keuze op 1366x768, zwak 105 woorden en 8 s op 360x740). De startcode komt van het bord zelf.
+//   python3 tools/structuur-proef/test/serve.py 8766 &   daarna: node tools/verzekerd-cycli/test/run-les.mjs <map> [--snel]
+// Uit: tijden.txt, resultaat.json en schermafbeeldingen van elk scherm (bord 1280x720, laptop 1366x768, telefoon 360x740).
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import { PERSONAS, words } from '../../structuur-proef/test/speler.mjs';
+const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright');
+const OUT = process.argv[2] || '/tmp/vc-les', BASE = process.env.BASE || 'http://127.0.0.1:8766/', T0 = new Date('2027-01-14T10:00:00+01:00');
+for (const d of ['bord', 'sterk', 'zwak']) fs.mkdirSync(`${OUT}/${d}`, { recursive: true });
+fs.readFileSync(new URL('../../../verzekerd-cycli/data.js', import.meta.url), 'utf8').replace(/window\.E18_VC = (.*);\s*$/s, (m, j) => { globalThis.D = JSON.parse(j); }); const D = globalThis.D;
+const at = k => D.plan.find(p => p[0] === k)[1], mm = s => s == null ? '-' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const browser = await chromium.launch(), buiten = new Set(), fout = [];
+async function open(naam, vp, mob, url) { const c = await browser.newContext({ viewport: vp, isMobile: !!mob, hasTouch: !!mob, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam' }), p = await c.newPage(); p.on('request', r => { if (!r.url().startsWith(BASE) && !/^(data|blob):/.test(r.url())) buiten.add(r.url()); }); p.on('pageerror', e => fout.push(naam + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error') fout.push(naam + ': ' + m.text()); });
+  await p.clock.install({ time: T0 }); await p.goto(BASE + 'verzekerd-cycli/' + url); await p.clock.pauseAt(new Date(T0.getTime() + 1000)); await p.evaluate(() => document.fonts.ready); return p; }
+const meet = [], N = {};
+async function foto(p, map, naam) { N[map] = (N[map] || 0) + 1; await p.waitForTimeout(700); /* echte tijd: animaties lopen op de echte klok */ const m = await p.evaluate(() => { const st = document.getElementById('stage'); return { hoog: +(document.documentElement.scrollHeight / innerHeight).toFixed(2), breed: document.documentElement.scrollWidth > innerWidth + 1, bord: st ? st.scrollHeight > st.clientHeight + 1 || st.scrollWidth > st.clientWidth + 1 : false }; }); meet.push([map, naam, m]); await p.screenshot({ path: `${OUT}/${map}/${String(N[map]).padStart(2, '0')}-${naam}.png` }); }
+
+// ----- het bord: de docent drukt op spatie op de geplande tijd; uitleg-beelden naar het aantal woorden (2,4 per seconde) -----
+const B = await open('bord', { width: 1280, height: 720 }, false, 'bord.html'); let bt = 0; const bes = []; const codes = {}; // codes[n] = [[t, code], ...]
+const bAdv = async s => { if (s > 0) { await B.clock.runFor(Math.round(s * 1000)); bt += s; } }; const bNaar = async x => { while (x - bt > 1e-6) await bAdv(Math.min(5, x - bt)); };
+await foto(B, 'bord', 'klaarzetten'); await B.fill('#par', '14'); await B.click('[data-b="start"]'); bt = 0;
+for (let i = 0; i < 5; i++) { await bNaar(i * 12 + 6); await foto(B, 'bord', `intro-${i + 1}`); }
+for (const [k, t0, naam, sec] of D.plan.slice(1)) {
+  await bNaar(t0); const f0 = (await B.evaluate(() => window.E18_VC_BORD())).phase; if (f0 !== k) await B.evaluate(() => document.getElementById('next').click()); const f = (await B.evaluate(() => window.E18_VC_BORD())).phase; if (f !== k) fout.push(`bord: verwacht ${k}, is ${f}`);
+  bes.push([k, bt]); const n = Number((/\d$/.exec(k) || [0])[0]);
+  if (k.startsWith('brief')) { const R = D.rounds[n - 1]; for (let i = 0; i < 3; i++) { await bAdv(1); await foto(B, 'bord', `${k}-${i + 1}-${R.slides[i].kind}`); await bAdv(R.slides[i].say.split(/\s+/).length / 2.4 - 1); if (i < 2) await B.keyboard.press('Space'); } if (bt > t0 + sec) fout.push(`${k} duurt te lang: ${bt - t0}`); }
+  else if (k.startsWith('mis') || k === 'gevecht') { const c = k === 'gevecht' ? 5 : n; codes[c] = []; for (let s = 0; s < sec; s += 5) { codes[c].push([bt, await B.textContent('#cd')]); if (s === 10) await foto(B, 'bord', k); if (k === 'gevecht' && s === 110) await foto(B, 'bord', 'gevecht-dubbel'); await bAdv(5); } }
+  else if (k === 'tel') { await foto(B, 'bord', 'tel-0'); globalThis.telT = bt; }
+  else if (k === 'praat') { for (let i = 0; i < 4; i++) { await foto(B, 'bord', `stelling-${i + 1}`); await bAdv(20); await B.keyboard.press('Space'); await bAdv(4); await foto(B, 'bord', `stelling-${i + 1}-tel`); await B.keyboard.press('Space'); await bAdv(1); if (await B.locator('[data-b="klap"]').count()) await B.click('[data-b="klap"]'); await foto(B, 'bord', `stelling-${i + 1}-antwoord`); await bAdv(30); await B.keyboard.press('Space'); } await foto(B, 'bord', 'tot-slot'); }
+  else { await bAdv(3); await foto(B, 'bord', k); if (k === 'doen') { await bNaar(t0 + sec - 60); await foto(B, 'bord', 'doen-laatste-minuut'); } }
+  if (k === 'tel') { // schade van een gemengde klas: de helft sterk, de helft zwak komt later uit het model; hier 14 vaste getallen rond dat gemiddelde
+    const h = [34, 21, 40, 18, 29, 36, 15, 25, 38, 22, 31, 19, 27, 33]; for (let i = 0; i < h.length; i++) { await bAdv(4); await B.fill('#ti', String(h[i])); await B.press('#ti', 'Enter'); if (i === 5) await foto(B, 'bord', 'tel-halverwege'); } await bAdv(2); await foto(B, 'bord', 'tel-eind'); }
+}
+await bNaar(D.einde); await B.evaluate(() => document.getElementById('next').click()); await bAdv(1); await foto(B, 'bord', 'einde');
+
+// ----- een tweetal -----
+const RES = {};
+for (const naam of ['sterk', 'zwak']) {
+  const Pn = PERSONAS[naam], p = await open(naam, Pn.viewport, Pn.isMobile, 'index.html'); let t = 0; const R = RES[naam] = { m: [], wacht: 0 };
+  const adv = async s => { while (s > 0) { const d = Math.min(s, 3); await p.clock.runFor(Math.round(d * 1000)); t += d; s -= d; } }, tot = async x => { if (x > t) { R.wacht += x - t; await adv(x - t); } };
+  const S = () => p.evaluate(() => window.E18_VC_STATE()), lees = async sel => adv(words(await p.evaluate(s => [...document.querySelectorAll(s)].map(e => e.innerText).join(' '), sel)) * 60 / Pn.wpm), denk = () => adv(Pn.think), f = x => foto(p, naam, x), tik = async sel => { const l = p.locator(sel).first(); await l.click({ timeout: 4000 }); };
+  const zwak = naam === 'zwak', leeft = async () => { const s = await S(); return s.v === 'mis' && !s.open; };
+  await tot(at('login')); await f('start'); await lees('.card'); await denk(); await tik('[data-a="begin"]'); R.start = t;
+  for (let n = 1; n <= 4; n++) {
+    const G = D.rounds[n - 1], g = G.gok, misgok = zwak ? n === 1 || n === 3 : n === 3, zeker = zwak ? n === 3 : true;
+    await tot(at('gok' + n)); if (n === 1 || !zwak) await f(`r${n}-gok`); await lees('.wissel,.gokk'); await denk(); await tik(`[data-a="gok"][data-v="${misgok ? 1 - g.right : g.right}"]`); if (n === 1) await f('r1-gok-zeker'); await denk(); await tik(`[data-a="zeker"][data-v="${zeker ? 1 : 0}"]`); const gt = t - at('gok' + n); await f(`r${n}-kijk`);
+    await tot(at('mis' + n)); await denk(); const c = codes[n].filter(x => x[0] <= t).pop(); if (n === 2) { await p.fill('#code', '111'); await tik('#cgo'); await f('r2-foute-code'); } await p.fill('#code', c[1]); await tik('#cgo'); await f(`r${n}-feedback`); await lees('.fbk');
+    if (misgok && zeker) { if (zwak) { await tik(`[data-a="fix"][data-v="${1 - g.fix.right}"]`); await f(`r${n}-feedback-weer-fout`); await denk(); } await tik(`[data-a="fix"][data-v="${g.fix.right}"]`); await f(`r${n}-feedback-herstel`); await denk(); } await tik('#verder');
+    const doe = async q => {
+      const F = zwak && ['v1-moet', 'v2-nina', 'v3-tellen', 'v4-welke', 'v4-terug2'].includes(q.id) || !zwak && ['v2-wie', 'v1-cak'].includes(q.id); await f(`${q.id}`); await lees('.misk h1,.misk .situ,.misk .chat,.misk .doc,.misk .sq,.misk .opties');
+      if (q.kind === 'veeg' || q.kind === 'kies') { let i = 0; while (await leeft() && !(await p.locator('#verder').count())) { const s = (await S()).st[q.id], card = q.cards.find(x => x.id === s.rij[s.i]), vs = q.kind === 'veeg' ? [q.left[0], q.right[0]] : q.buckets.map(b => b[0]), slecht = F && i === 1 && !s.her; await lees('#vk'); await denk(); if (!(await leeft())) return; await tik(`[data-act="veeg"][data-v="${slecht ? vs.find(x => x !== card.good) : card.good}"],[data-a="kies"][data-v="${slecht ? vs.find(x => x !== card.good) : card.good}"]`); if (slecht) { await f(`${q.id}-fout`); await lees('.fb'); } i++; } }
+      else if (q.kind === 'tik') { if (F) { for (const x of [q.lines.find(l => !q.correct.includes(l[0]))[0], q.correct[0]]) { await denk(); if (!(await leeft())) return; await tik(`[data-a="tik"][data-v="${x}"]`); } await tik('[data-a="tikok"]'); await f(`${q.id}-fout`); await lees('.fb'); } const aan = (await S()).st[q.id].aan; for (const x of aan.filter(y => !q.correct.includes(y))) await tik(`[data-a="tik"][data-v="${x}"]`); for (const x of q.correct.filter(y => !aan.includes(y))) { await denk(); if (!(await leeft())) return; await tik(`[data-a="tik"][data-v="${x}"]`); } if (!(await leeft())) return; await tik('[data-a="tikok"]'); }
+      else if (q.kind === 'chat' || q.kind === 'keuze') { await denk(); if (F) { if (!(await leeft())) return; await tik(`[data-a="optie"][data-v="${q.options.find(o => o[0] !== q.correct)[0]}"]`); await f(`${q.id}-fout`); await lees('.fb'); await denk(); } if (!(await leeft())) return; await tik(`[data-a="optie"][data-v="${q.correct}"]`); }
+      else { await denk(); await denk(); const zet = async doel => { let w = (await S()).st[q.id].w; w = w == null ? q.start : w; for (; w !== doel; w += Math.sign(doel - w) * q.step) await tik(doel > w ? '#vcinc' : '#vcdec'); }; if (F) { await zet(q.answer + q.step); await tik('[data-a="schuifok"]'); await f(`${q.id}-fout`); await lees('.fb'); await denk(); } if (!(await leeft())) return; await zet(q.answer); await tik('[data-a="schuifok"]'); }
+      if (!(await leeft())) return; await f(`${q.id}-klaar`); await lees('.fb,.regel small'); if (!(await leeft())) return; await tik('#verder');
+    };
+    for (const q of G.mis.steps) { if (await leeft()) await doe(q); }
+    const s1 = await S(), kl = s1.ph === 'tijd' ? null : t; await f(`r${n}-open`); let tu = false; if (kl && Pn.turbo && await p.locator('[data-a="turbo"]').count()) { await lees('.openk'); if (await p.locator('[data-a="turbo"]').count()) { await tik('[data-a="turbo"]'); await doe(G.mis.turbo); const s2 = await S(); tu = s2.turbo; if (n === 1) await f('r1-coach'); } }
+    if (!kl) await lees('.openk .fb,.openk .neem'); await tot(at('mis' + n) + D.plan.find(x => x[0] === 'mis' + n)[3]); R.m.push({ n, gok: gt, klaar: kl, turbo: tu, ster: (await S()).ster }); await tik('[data-a="ronde"]');
+  }
+  await tot(at('baas')); await f('baas-start'); await lees('.spel'); await tot(at('gevecht')); await denk(); await p.fill('#code', codes[5].filter(x => x[0] <= t).pop()[1]); await tik('#cgo'); let i = 0; const start = (await S()).b.p;
+  while ((await S()).v === 'baas') { const b = (await S()).b; if (b.fout) { await adv(1); continue; } const it = D.boss.items[b.rij[b.i % b.rij.length]]; await lees('.bq,.baask .opties'); await denk(); if ((await S()).v !== 'baas') break; i++; const mis = i % (zwak ? 3 : 7) === 0; await tik(`[data-a="baas"][data-v="${mis ? (it.c + 1) % it.o.length : it.c}"]`); if (i === 1) await f('baas-goed'); if (mis && i < 8) await f('baas-fout'); if ((await p.locator('#baask.x2').count()) && !R.x2) { R.x2 = 1; await f('baas-dubbel'); } }
+  R.baas = { vragen: i, start, eind: (await S()).b.p }; await f('baas-uitslag'); await tot(at('doen')); await tik('[data-a="doen"]'); await f('doen-kies'); await lees('.doen'); await denk();
+  await tik('[data-doen="plan"]'); await f('doen-plan'); for (const x of ['[data-doen="a"][data-v="toeslag"]', '[data-doen="d"] >> nth=1', '[data-doen="t"][data-v="19:30"]', '[data-doen="w"][data-v="0"]']) { await denk(); await tik(x); } await f('doen-plan-vol'); await tik('#planaf'); await f('doen-plan-klaar'); const [dl] = await Promise.all([p.waitForEvent('download'), tik('#ics')]); await dl.saveAs(`${OUT}/${naam}-plan.ics`); R.zin = await p.textContent('#planzin'); await lees('.doen'); R.plan = t - at('doen');
+  await tik('[data-doen="kies"]'); await tik('[data-doen="digid"]'); await f('doen-digid'); await tik('[data-doen="aangevraagd"]'); await f('doen-digid-klaar'); await tik('[data-doen="kies"]'); await tik('[data-doen="proef"]'); await f('doen-proef'); await tik('[data-doen="proef"][data-v="70"]'); await tik('[data-doen="proef"][data-v="140"]'); await f('doen-proef-goed'); await tik('[data-doen="kies"]'); await tik('[data-a="klaar"]'); await f('klaar');
+}
+const breed = meet.filter(m => m[2].breed || m[2].bord), hoog = meet.filter(m => m[0] === 'sterk' && m[2].hoog > 1.02), txt = [`Bord: ${bes.map(([k, s]) => `${k} ${mm(s)}`).join(', ')}; einde ${mm(D.einde)}.`,
+  ...Object.entries(RES).map(([n, R]) => `\n${PERSONAS[n].name}: klaar met het startscherm ${mm(R.start)} (gok 1 om ${mm(at('gok1'))}); wachttijd samen ${mm(R.wacht)}\n` + R.m.map(m => `  ronde ${m.n}: gok in ${Math.round(m.gok)} s (plan ${D.plan.find(x => x[0] === 'gok' + m.n)[3]} s); missie ${mm(at('mis' + m.n))} tot ${mm(at('mis' + m.n) + D.plan.find(x => x[0] === 'mis' + m.n)[3])}, klaar ${m.klaar ? mm(m.klaar) : 'NIET, tijd op'}; turbo ${m.turbo ? 'ja' : 'nee'}; sterren samen ${m.ster}`).join('\n') + `\n  baas: ${R.baas.vragen} vragen, startschade ${R.baas.start}, eind ${R.baas.eind}\n  doe het nu: plan af in ${mm(R.plan)}: ${R.zin}`),
+  `\nfouten: ${fout.length ? fout.join(' | ') : 0}; verzoeken naar buiten: ${buiten.size ? [...buiten].join(' ') : 0}; past niet in de breedte of op het bord: ${breed.map(m => m[0] + '/' + m[1]).join(', ') || 0}; laptop hoger dan het scherm: ${hoog.map(m => m[1] + ' ' + m[2].hoog).join(', ') || 0}`].join('\n');
+fs.writeFileSync(`${OUT}/tijden.txt`, txt + '\n'); fs.writeFileSync(`${OUT}/resultaat.json`, JSON.stringify({ RES, meet, bes }, null, 1)); console.log(txt); await browser.close();

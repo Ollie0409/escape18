@@ -3,7 +3,7 @@
  "title": "Verzekerd na je 18e",
  "url": "ollie0409.github.io/escape18/verzekerd-cycli/",
  "fictional": "De mensen, De Kleine Letter en hun rekeningen zijn verzonnen. De regels en de bedragen van 2027 zijn echt.",
- "plan": [["intro",60,"Intro"],["login",120,"Laptops klaar"],["gok1",30,"Gok 1"],["brief1",75,"Kijk 1"],["mis1",210,"Doe 1"],["gok2",35,"Gok 2"],["brief2",75,"Kijk 2"],["mis2",240,"Doe 2"],["gok3",35,"Gok 3"],["brief3",75,"Kijk 3"],["mis3",240,"Doe 3"],["gok4",35,"Gok 4"],["brief4",75,"Kijk 4"],["mis4",210,"Doe 4"],["baas",30,"Baas"],["gevecht",150,"Gevecht"],["tel",75,"Tellen"],["doen",480,"Doe het nu"],["praat",300,"Nabespreken"],["slot",90,"Slot"]],
+ "plan": [["intro",60,"Intro"],["login",120,"Laptops klaar"],["gok1",45,"Gok 1"],["brief1",75,"Kijk 1"],["mis1",210,"Doe 1"],["gok2",45,"Gok 2"],["brief2",75,"Kijk 2"],["mis2",210,"Doe 2"],["gok3",45,"Gok 3"],["brief3",75,"Kijk 3"],["mis3",210,"Doe 3"],["gok4",45,"Gok 4"],["brief4",75,"Kijk 4"],["mis4",225,"Doe 4"],["baas",30,"Baas"],["gevecht",150,"Gevecht"],["tel",75,"Tellen"],["doen",480,"Doe het nu"],["praat",300,"Nabespreken"],["slot",90,"Slot"]],
  "goals": ["Ik weet wat ik moet verzekeren als ik 18 word.", "Ik kan nagaan of ik zorgtoeslag kan krijgen.", "Ik kan uitrekenen wat ik zelf betaal aan het ziekenhuis."],
  "rounds": [
   {
