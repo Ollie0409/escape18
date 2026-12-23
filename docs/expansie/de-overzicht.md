@@ -1,15 +1,37 @@
-# Duitse demo "Akte Azubi": stand van zaken (19 december 2026)
+# Duitse demo: stand van zaken (23 december 2026)
 
+
+Les 3 "Deine erste Steuererklärung" (verborgen, code 7048): **geparkeerd tot een fiscalist meelas** (Lohnsteuerhilfeverein of Steuerberater). Geen leesblad.
 Historie: op 23 december 2026 is les 1 hernoemd van "Auf eigenen Beinen" naar "Akte Azubi" (ingeschreven woordmerk).
 
-Hoort bij het expansieplan v2. Het totaaloverzicht en de lijst met besluiten voor Olivier staan op de Vlaamse branch in `docs/expansie/README.md` (concept-PR #130). Niets gepubliceerd of verstuurd; PR #132 blijft concept.
+Hoort bij het expansieplan v2. Totaaloverzicht en besluitenlijst: `docs/expansie/README.md` op de Vlaamse branch (PR #130). Niets gepubliceerd of verstuurd; PR #132 blijft concept en verborgen (`noindex`, nergens gelinkt).
 
 | Wat | Waar | Stand |
 |---|---|---|
-| Impressum (Entwurf) | `de-impressum-konzept.md`, `de-akte-azubi/impressum.html` | Concept met plaatshouders ([Name Stiftung], [Anschrift], [KvK-Nummer], [Projekt-E-Mail]); noindex |
-| Datenschutzerklärung (Entwurf) | `de-datenschutz-konzept.md`, `de-akte-azubi/datenschutz.html` | Concept met plaatshouders; de privacylink van de les wijst er nu naar (eerst de Engelse pagina) |
-| Lehrkräfteblatt (pdf) | `de-akte-azubi/lehrkraefteblatt.pdf`, `tools/lesfabriek/de_lehrkraefteblatt.py` | Klaar, 5 bladzijden, met Lösungen, Quellen en plaatshouders in de voettekst |
-| Feitencontrole (Ausbildungsvertrag, Lohnabrechnung, Schufa, Handyvertrag) | `de-faktencheck.md` | Klaar; alles klopt; bron VZ NRW Köln toegevoegd |
-| Rookproef | `tests/e2e/rookproef/demo.mjs --local de-akte-azubi:4201` | GO |
+| Les 1 "Akte Azubi" v2.0, code 9046 | `de-akte-azubi/` | Herbouwd op de motor van Route 18 v1.3: Ausbildungsvertrag, Paket, Später bezahlen, Schufa |
+| Les 2 "Dein erstes Gehalt" v1.0, code 2651 | `de-erstes-gehalt/` | Nieuw: Abrechnung, Steuer-ID, Krankenkasse, Versicherungen |
+| Lehrkräfteblatt, 1 pagina per les | `*/lehrkraefteblatt.pdf`, `tools/lesfabriek/de_lehrkraefteblatt.py` | Met Bildungsplan, verloop, stellingen en eerlijke status |
+| Eerlijke statuspagina | `de-akte-azubi/stand.html` | Wat wel en niet is gecontroleerd |
+| Feitencontrole 2027 | `de-faktencheck.md` | Bron en datum per regel; lijst "niet geverifieerd" |
+| Taalkeuzes | `de-sprachentscheidungen.md` | B1, ihr/du/Sie, vaste woorden |
+| Vijf vragen voor de eerste leraar | `de-fragen-lehrkraft.md` | Concept, niet verstuurd |
+| Instapplan | `de-einstiegsplan.md` | Eén pagina, alleen gepubliceerde routes |
+| Impressum en Datenschutz | `de-impressum-konzept.md`, `de-datenschutz-konzept.md` | Entwurf met plaatshouders |
 
-Nog nodig vóór een Duitse school (plan 6.4): stichting en eigen domein bij een EU-hoster, ingevulde plaatshouders, moedertaalreview door een Duitse Lehrkraft, brief aan de Schulleitung, merkcheck op "Akte Azubi", juridische check van § 18 Abs. 2 MStV en § 25 TDDDG.
+## Waarom "Dein erstes Gehalt" als tweede les
+
+- **Iedereen in de klas heeft het nodig.** Elke Azubi met vergoeding krijgt een Abrechnung en moet binnen 2 weken een Krankenkasse noemen. Zonder Steuer-ID rekent het bedrijf met Steuerklasse VI. Dat kost meteen geld.
+- **Het staat letterlijk in het leerplan.** Wirtschafts- und Betriebslehre, Anforderungssituation 4: de eigen Lohn- und Gehaltsabrechnung (doel 8), sociale zekerheid (9 en 10) en eigen voorzorg (11). [Heft 41566](https://www.berufsbildung.nrw.de/cms/upload/_lehrplaene/a_faecher_gesundh_erzieh_soziales/fachklassen_ges-soz_wirtschafts-betriebslehre_bp2023.pdf)
+- **School leert het nog weinig.** In de Jugendstudie 2024 van de Bankenverband zei 80 % van 700 jongeren (14 tot 24) weinig of bijna niets over economie en geld op school te hebben geleerd. Let op: opdrachtgever is een bankenvereniging. [Bron](https://bankenverband.de/files/2024-11/2024%2011%2013%20Jugendstudie%202024_Auswahl_Finanzwissen_Finanzbildung-final.pdf)
+- **"Versichert ab 18" zit er als Fall 3 en 4 in.** Als losse les raakt het maar één moment, en de verkoopdruk begint juist bij het eerste loon ([Verbraucherzentrale Hamburg](https://www.vzhh.de/themen/versicherungen/versicherungsbedarf/ausbildungsstart-wie-sich-azubis-versichern-sollten)).
+- Geen bron gevonden die precies meet wat Azubis het lastigst vinden. De keuze is dus beredeneerd, niet bewezen.
+
+Les 1 houdt daarom geen Abrechnung meer; Raten en Schufa kregen elk een eigen Fall. Reden: 39 % van de 20- tot 24-jarigen in een Schuldnerberatung had in 2025 schulden bij online- en postorderwinkels ([Destatis, 3 december 2026](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_N085_63511.html)).
+
+## Motor
+
+`tools/lesfabriek/de_tpl.py` leest het sjabloon van Route 18 v1.3 uit commit `d21b4dc` (concept, nog niet op main) en maakt er `src/engine/de-lektionen.html.tpl` van. Verandert v1.3 nog? Dan de commit in `de_tpl.py` aanpassen en opnieuw draaien. De Nederlandse sjablonen zijn niet aangeraakt.
+
+## Nog nodig vóór een Duitse school
+
+Duitse leraar, moedertaalcorrectie, jurist (en Steuerberater voor les 2), Impressum, eigen domein, licentiekeuze, merkcheck op beide titels, en een proef in een klas: de tijd van 24 minuten is overgenomen van de Nederlandse les.

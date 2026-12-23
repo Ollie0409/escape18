@@ -16,7 +16,7 @@ OUT = f'{F}/src/engine/de-lektionen.html.tpl'
 rd = lambda p: open(f'{F}/de_strings/{p}.js', encoding='utf-8').read().rstrip('\n')
 
 FRIST_REG = """  function v13Reg(tr) { // de-lektionen: a deadline counted from the pupil's own start day (X.add: days or months); shift: a weekend end moves to Monday
-    const X = X13.transfer || {}, A = (X.add || {})[(X.key || {})[tr.route]], m0 = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(tr.year || ''); if (!A || !m0) return null;
+    const X = X13.transfer || {}, A = (X.addRoute || {})[tr.route] || (X.add || {})[(X.key || {})[tr.route]], m0 = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(tr.year || ''); if (!A || !m0) return null;
     const dt = new Date(+m0[1], +m0[2] - 1, +m0[3]); if (A.m) { const day = dt.getDate(); dt.setDate(1); dt.setMonth(dt.getMonth() + A.m); dt.setDate(Math.min(day, new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate())); }
     dt.setDate(dt.getDate() + (A.d || 0)); let moved = false; if ((X.shift || []).includes(tr.route)) while (dt.getDay() === 0 || dt.getDay() === 6) { dt.setDate(dt.getDate() + 1); moved = true; }
     const when = v13Ymd(dt.getFullYear(), [dt.getMonth() + 1, dt.getDate()]); return { when, past: when.dt < v13Today(), today: +when.dt === +v13Today(), moved, label: (X.cardDate || {})[tr.route] || '' };
@@ -28,7 +28,7 @@ CODE = [
     ('<main id="app" class="wrap"><p class="e18-loading" role="status">Laden…</p><p class="e18-slow">Werkt het niet? Gebruik Chrome of Edge. Lukt het niet? Op <a href="https://ollie0409.github.io/escape18/docenten/">de docentenpagina</a> staat per les een papieren versie.</p></main>',
      '<main id="app" class="wrap"><p class="e18-loading" role="status">Laden …</p><p class="e18-slow">Es geht nicht? Nutzt Chrome oder Edge. Geht es immer noch nicht? Der Bildschirm der Lehrkraft hat die Fälle auf Papier.</p></main>', 1),
     ('<noscript><p class="wrap">Deze les werkt alleen met JavaScript aan. Lukt het niet? Op <a href="https://ollie0409.github.io/escape18/docenten/">de docentenpagina</a> staat per les een papieren versie.</p></noscript>',
-     '<noscript><p class="wrap">Diese Lektion funktioniert nur mit eingeschaltetem JavaScript.</p></noscript>', 1),
+     '<noscript><p class="wrap">Diese Einheit funktioniert nur mit eingeschaltetem JavaScript.</p></noscript>', 1),
     ('  const TABLE = { nl, en };', '  const TABLE = { nl, en, de };', 1),
     # no logging: every call of the logger is a no-op (see the logger's own comment: empty endpoint)
     ("  const endpoint = () => { const e = cfg().endpoint; return typeof e === 'string' && /^https:\\/\\/script\\.google(usercontent)?\\.com\\//.test(e.trim()) ? e.trim() : ''; };",
@@ -60,6 +60,8 @@ CODE = [
     ("(D.type === 'chat' ? 'Chat met ' + D.name :", "(D.type === 'chat' ? 'Chat mit ' + D.name :", 1),
     ("const ICON_NL = { wegwijzer: 'wegwijzer', oog: 'oog', pen: 'pen', pet: 'studentenpet' };", "const ICON_NL = { wegwijzer: 'Wegweiser', oog: 'Auge', pen: 'Stift', pet: 'Helm', paket: 'Paket', karte: 'Bankkarte', hand: 'Händedruck', schild: 'Schild', zettel: 'Abrechnung', stempel: 'Stempel' };", 1),
     ('<span class="sr">tekening: ', '<span class="sr">Zeichnung: ', 1),
+    # #lehrkraft is the German alias of #docent (teacher screen)
+    ("  const teacherRoute = () => location.hash === '#docent' || location.hash === '#bord';", "  if (location.hash === '#lehrkraft') history.replaceState(null, '', '#docent');\n  window.addEventListener('hashchange', () => { if (location.hash === '#lehrkraft') location.hash = '#docent'; });\n  const teacherRoute = () => location.hash === '#docent' || location.hash === '#bord';", 1),
     # the note's stamp animation may not be wider than a phone screen, not even while it runs
     ('from{transform:scale(1.3) rotate(-7deg)}', 'from{transform:scale(1.02) rotate(-3deg)}', 1),
     # a document with `late: true` belongs to a later puzzle: not on the case intro (it would give an answer away); on paper it stands at its own puzzle

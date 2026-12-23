@@ -236,14 +236,20 @@
  },
  "de-akte-azubi": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-akte-azubi-v2.1-20261223-b03f3e0",
-  "data_sha1": "2a6bb2f021e2f39e55615be061122ae49813d594",
-  "engine_sha1": "c0308920bfd282811b750afa040e9313623bcb42"
+  "build": "de-akte-azubi-v2.2-20261223-a813fd9",
+  "data_sha1": "b8f988cc033c1124f46315d5c43fab02bae23d1b",
+  "engine_sha1": "d5ff5094b00d2e6750eabdd4c48141d611e7bc2f"
  },
  "de-erstes-gehalt": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-erstes-gehalt-v1.1-20261223-6d59022",
-  "data_sha1": "206603bb6458902c1f31ddae8e85097ddf6fbe53",
-  "engine_sha1": "c0308920bfd282811b750afa040e9313623bcb42"
+  "build": "de-erstes-gehalt-v1.2-20261223-6e35768",
+  "data_sha1": "a9c57ac9386f31e5d9e297a2788d36a8063e5acd",
+  "engine_sha1": "d5ff5094b00d2e6750eabdd4c48141d611e7bc2f"
+ },
+ "de-steuererklaerung": {
+  "engine": "de-lektionen.html.tpl",
+  "build": "de-steuererklaerung-v1.1-20261223-77f99c7",
+  "data_sha1": "39a9ac6ffa11ebe227f6aad4610912d816b609ef",
+  "engine_sha1": "d5ff5094b00d2e6750eabdd4c48141d611e7bc2f"
  }
 }

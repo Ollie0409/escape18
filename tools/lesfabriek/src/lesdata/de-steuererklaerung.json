@@ -1,0 +1,2691 @@
+{
+ "slug": "de-steuererklaerung",
+ "title": "Deine erste Steuererklärung",
+ "lead": "Übernehmt den Steuer-Nachmittag im Lohnbüro. Vier junge Leute haben Fragen: Bekomme ich Geld zurück? Muss ich abgeben? Was bringt mein Weg zum Betrieb? Und was kostet das?",
+ "fictional": "Erfunden sind die Personen, die Betriebe, die Papiere, Chats, Mails, die Anzeige und die Preise. Die Regeln sind echt und gelten für die Steuererklärung für 2026. Bei jeder Erklärung steht die Quelle.",
+ "minutes": 24,
+ "variant": "basis",
+ "checked": "2026-12-23",
+ "validUntil": "2027-12-31",
+ "lang": "de",
+ "readAid": true,
+ "accuracy": {
+  "gold": 0.75,
+  "silver": 0.5,
+  "readSec": 10
+ },
+ "guideMin": 4,
+ "guideAt": [
+  5,
+  10,
+  14,
+  18
+ ],
+ "bonusLeadSec": 90,
+ "recallLagSec": 30,
+ "startLine": "Die ersten vier Fragen zeigen, was ihr jetzt schon wisst. Am Ende kommen ähnliche Fragen. Dann seht ihr, was ihr gelernt habt.",
+ "prologue": {
+  "kicker": "Deine erste Steuererklärung",
+  "title": "Der Steuer-Nachmittag",
+  "story": [
+   "Montag, 15. März 2027. Bei Rheinblick Technik ist heute Steuer-Nachmittag. Es geht um die Steuererklärung für 2026.",
+   "Herr Brandt aus dem Lohnbüro wollte alles erklären. Aber sein Zug steht. Vor seiner Tür warten Lena, Yusuf, Hannah und Luca mit ihren Papieren.",
+   "Ihr übernehmt sein Büro. Öffnet den Aktenschrank, bevor die Uhr auf 00:00 steht. Jeder Fall öffnet ein Schloss."
+  ],
+  "blocks": [
+   [
+    "Wozu",
+    "Wer das weiß, lässt beim Finanzamt kein Geld liegen."
+   ],
+   [
+    "Endgegner",
+    "Nach dem Schrank: schnelle Fragen gegen die Uhr. Jeder Stern gibt Zeit."
+   ]
+  ],
+  "button": "Fall 1 öffnen"
+ },
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Pia hat 2026 nur 10.400 € brutto verdient und hatte sonst kein Einkommen. Trotzdem wurden ihr 190 € Lohnsteuer abgezogen. Was gilt?",
+    "options": [
+     [
+      "a",
+      "Sie bekommt nichts zurück, weil der Betrag zu klein ist"
+     ],
+     [
+      "b",
+      "Sie bekommt alles zurück, wenn sie eine Steuererklärung abgibt"
+     ],
+     [
+      "c",
+      "Sie bekommt die Hälfte zurück, weil der Betrieb mitbezahlt hat"
+     ],
+     [
+      "d",
+      "Sie bekommt alles zurück, sobald sie die Prüfung besteht"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A2",
+    "prompt": "Enis gibt seine Steuererklärung für 2025 freiwillig ab. Was ist dafür der letzte Tag?",
+    "options": [
+     [
+      "a",
+      "Der 31. Juli 2026"
+     ],
+     [
+      "b",
+      "Der 31. Dezember 2027"
+     ],
+     [
+      "c",
+      "Der 31. Dezember 2031"
+     ],
+     [
+      "d",
+      "Der 31. Dezember 2029"
+     ]
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "A3",
+    "prompt": "Von Janas Wohnung bis zu ihrem Betrieb sind es 12 km. Abends fährt sie zurück. Wie viele Kilometer zählen pro Tag für die Steuer?",
+    "options": [
+     [
+      "a",
+      "Es zählen 12 km"
+     ],
+     [
+      "b",
+      "Es zählen 24 km"
+     ],
+     [
+      "c",
+      "Es zählen 6 km"
+     ],
+     [
+      "d",
+      "Es zählen 0 km, weil es unter 20 km sind"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A4",
+    "prompt": "Du bekommst eine echte E-Mail von ELSTER. Was steht darin?",
+    "options": [
+     [
+      "a",
+      "Dass du deine Kontodaten bestätigen sollst"
+     ],
+     [
+      "b",
+      "Dass du eine Gebühr überweisen sollst"
+     ],
+     [
+      "c",
+      "Dass es im Postfach etwas Neues gibt"
+     ],
+     [
+      "d",
+      "Dass dein Bescheid im Anhang ist"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "XA",
+    "prompt": "Wie viele Länder gehören zur Europäischen Union?",
+    "options": [
+     [
+      "a",
+      "Es sind 25 Länder"
+     ],
+     [
+      "b",
+      "Es sind 27 Länder"
+     ],
+     [
+      "c",
+      "Es sind 30 Länder"
+     ],
+     [
+      "d",
+      "Es sind 32 Länder"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Marek hat 2026 nur 8.900 € brutto verdient und hatte sonst kein Einkommen. Trotzdem gingen 120 € Lohnsteuer ab. Was gilt?",
+    "options": [
+     [
+      "a",
+      "Er bekommt alles zurück, sobald das nächste Ausbildungsjahr beginnt"
+     ],
+     [
+      "b",
+      "Er bekommt nichts zurück, weil er noch in Ausbildung ist"
+     ],
+     [
+      "c",
+      "Er bekommt 100 € zurück, der Rest ist eine Gebühr"
+     ],
+     [
+      "d",
+      "Er bekommt alles zurück, wenn er eine Steuererklärung macht"
+     ]
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "B2",
+    "prompt": "Carla gibt ihre Steuererklärung für 2024 freiwillig ab. Was ist dafür der letzte Tag?",
+    "options": [
+     [
+      "a",
+      "Der 31. Dezember 2025"
+     ],
+     [
+      "b",
+      "Der 31. Dezember 2028"
+     ],
+     [
+      "c",
+      "Der 31. Juli 2027"
+     ],
+     [
+      "d",
+      "Der 31. Dezember 2030"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B3",
+    "prompt": "Max wohnt 14 km von seinem Betrieb. Er fährt morgens und abends mit dem Rad. Wie viele Kilometer zählen pro Tag für die Steuer?",
+    "options": [
+     [
+      "a",
+      "Es zählen 28 km"
+     ],
+     [
+      "b",
+      "Es zählen 0 km, weil das Rad nichts kostet"
+     ],
+     [
+      "c",
+      "Es zählen 14 km"
+     ],
+     [
+      "d",
+      "Es zählen 7 km"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B4",
+    "prompt": "Welcher Satz kann wirklich in einer E-Mail von ELSTER stehen?",
+    "options": [
+     [
+      "a",
+      "„Sie haben Post im geschützten Postfach.“"
+     ],
+     [
+      "b",
+      "„Sie müssen heute noch 80 € überweisen.“"
+     ],
+     [
+      "c",
+      "„Sie finden Ihren Steuerbescheid im Anhang.“"
+     ],
+     [
+      "d",
+      "„Geben Sie hier Ihre Kontonummer ein.“"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XB",
+    "prompt": "Wie viele Bundesländer hat Deutschland?",
+    "options": [
+     [
+      "a",
+      "Es sind 12 Länder"
+     ],
+     [
+      "b",
+      "Es sind 16 Länder"
+     ],
+     [
+      "c",
+      "Es sind 18 Länder"
+     ],
+     [
+      "d",
+      "Es sind 20 Länder"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "s1-zeile4",
+   "title": "Zeile 4",
+   "where": "Mo., 15. März 2027, 14:05 Uhr",
+   "intro": "Lena (19) hat 2026 zuerst in einem Lager gearbeitet. Seit August macht sie ihre Ausbildung. Sie fragt: „Bekomme ich Geld zurück?“",
+   "docs": {
+    "lager": {
+     "type": "table",
+     "title": "Lohnsteuerbescheinigung 2026, Lager",
+     "from": "Lenas erster Betrieb (erfunden, Auszug)",
+     "head": [
+      "Zeile",
+      "Angabe"
+     ],
+     "rows": [
+      [
+       "a1",
+       "Zeitraum",
+       "1. Januar bis 31. März 2026"
+      ],
+      [
+       "a2",
+       "Zeile 3: Bruttoarbeitslohn",
+       "6.600 €"
+      ],
+      [
+       "a3",
+       "Zeile 4: einbehaltene Lohnsteuer",
+       "378 €"
+      ],
+      [
+       "a4",
+       "Rentenversicherung, dein Anteil",
+       "614 €"
+      ]
+     ],
+     "plain": "Lohnsteuerbescheinigung: ein Papier vom Betrieb für das ganze Jahr. Einbehalten: vom Brutto abgezogen und an das Finanzamt geschickt.",
+     "tab": "Papier vom Lager"
+    },
+    "azubi": {
+     "type": "table",
+     "title": "Lohnsteuerbescheinigung 2026, Ausbildung",
+     "from": "Rheinblick Technik GmbH (erfunden, Auszug)",
+     "head": [
+      "Zeile",
+      "Angabe"
+     ],
+     "rows": [
+      [
+       "b1",
+       "Zeitraum",
+       "1. August bis 31. Dezember 2026"
+      ],
+      [
+       "b2",
+       "Zeile 3: Bruttoarbeitslohn",
+       "5.000 €"
+      ],
+      [
+       "b3",
+       "Zeile 4: einbehaltene Lohnsteuer",
+       "0 €"
+      ],
+      [
+       "b4",
+       "Rentenversicherung, dein Anteil",
+       "465 €"
+      ]
+     ],
+     "note": "Erfundenes Beispiel mit gerundeten Beträgen.",
+     "tab": "Papier vom Ausbildungsbetrieb"
+    }
+   },
+   "rules": {
+    "title": "Regeln",
+    "lines": [
+     [
+      "r1",
+      "Zeile 3 zeigt dein Brutto im Jahr. Zeile 4 zeigt die Lohnsteuer, die dir abgezogen wurde."
+     ],
+     [
+      "r2",
+      "Grundfreibetrag 2026: Bis 12.348 € Einkommen im Jahr ist deine Einkommensteuer 0 €."
+     ],
+     [
+      "r3",
+      "Liegt schon dein Brutto darunter und hattest du sonst kein Einkommen, auch kein Arbeitslosengeld? Dann holst du mit der Steuererklärung die ganze Lohnsteuer zurück."
+     ],
+     [
+      "r4",
+      "Liegt dein Brutto darüber? Dann zählen deine Abzüge. Vielleicht kommt ein Teil zurück."
+     ],
+     [
+      "r5",
+      "Steht in Zeile 4 eine 0? Dann gibt es keine Lohnsteuer zurück."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "s1a-lena",
+     "type": "number",
+     "docs": [
+      "lager",
+      "azubi"
+     ],
+     "unit": "€",
+     "prompt": "Wie viel Lohnsteuer bekommt Lena zurück?",
+     "situ": "Lena hatte 2026 kein anderes Einkommen. Von April bis Juli war sie auf Reisen.",
+     "correct": 378,
+     "pointTo": [
+      {
+       "rules": [
+        "r2",
+        "r3"
+       ]
+      },
+      {
+       "doc": "lager",
+       "lines": [
+        "a2",
+        "a3"
+       ]
+      },
+      {
+       "doc": "azubi",
+       "lines": [
+        "b2",
+        "b3"
+       ]
+      }
+     ],
+     "retry": "Zählt zuerst das Brutto aus beiden Papieren zusammen. Liegt es unter 12.348 €?",
+     "consequence": "Mit dieser Zahl plant Lena falsch.",
+     "hint": "6.600 plus 5.000 sind 11.600. Seht danach in Zeile 4 nach.",
+     "explain": "6.600 € plus 5.000 € sind 11.600 €. Das liegt unter 12.348 €, also bekommt Lena die ganzen 378 € zurück.",
+     "short": "Lohnsteuer für Lena",
+     "sources": [
+      "estg32a",
+      "estg46",
+      "estg36",
+      "vlhBesch",
+      "estg32b"
+     ],
+     "level": 1
+    },
+    {
+     "id": "s1b-wer",
+     "type": "sort",
+     "docs": [],
+     "prompt": "Wer bekommt Lohnsteuer zurück?",
+     "task": "Wählt für jede Person das richtige Fach. Alle geben eine Steuererklärung für 2026 ab.",
+     "buckets": [
+      [
+       "al",
+       "Alles"
+      ],
+      [
+       "te",
+       "Vielleicht ein Teil"
+      ],
+      [
+       "ni",
+       "Nichts"
+      ]
+     ],
+     "items": [
+      [
+       "p1",
+       "Milo: 9.600 € brutto, Zeile 4 zeigt 0 €",
+       "Milo"
+      ],
+      [
+       "p2",
+       "Ada: 11.800 € brutto, Zeile 4 zeigt 145 €",
+       "Ada"
+      ],
+      [
+       "p3",
+       "Kian: 21.000 € brutto, Zeile 4 zeigt 730 €",
+       "Kian"
+      ],
+      [
+       "p4",
+       "Jette: 7.200 € brutto, Zeile 4 zeigt 60 €",
+       "Jette"
+      ]
+     ],
+     "correct": {
+      "p1": "ni",
+      "p2": "al",
+      "p3": "te",
+      "p4": "al"
+     },
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3",
+       "r4",
+       "r5"
+      ]
+     },
+     "retry": "Seht zuerst in Zeile 4 nach. Vergleicht dann das Brutto mit 12.348 €.",
+     "consequence": "So wartet jemand umsonst auf Geld oder verschenkt welches.",
+     "hint": "Einmal steht in Zeile 4 eine 0. Einmal liegt das Brutto über 12.348 €.",
+     "explain": "Milo hat keine Lohnsteuer gezahlt. Ada und Jette liegen unter 12.348 €, Kian liegt darüber.",
+     "short": "Wer bekommt Lohnsteuer zurück?",
+     "sheet": "Alles: Ada, Jette. Vielleicht ein Teil: Kian. Nichts: Milo.",
+     "sources": [
+      "estg32a",
+      "estg36",
+      "vlhBesch"
+     ],
+     "level": 2
+    },
+    {
+     "id": "s1c-rest",
+     "type": "number",
+     "bonus": true,
+     "docs": [
+      "lager",
+      "azubi"
+     ],
+     "unit": "€",
+     "prompt": "Wie viel Euro liegt Lenas Brutto 2026 unter 12.348 €?",
+     "correct": 748,
+     "pointTo": [
+      {
+       "rule": "r2"
+      },
+      {
+       "doc": "lager",
+       "lines": [
+        "a2"
+       ]
+      },
+      {
+       "doc": "azubi",
+       "lines": [
+        "b2"
+       ]
+      }
+     ],
+     "retry": "Wie viel Brutto hatte sie schon? Wie weit ist es bis 12.348 €?",
+     "hint": "12.348 minus 11.600.",
+     "explain": "Lena hatte 11.600 € brutto. Das sind 748 € weniger als 12.348 €. Steuerfrei wäre sie sogar mit etwas mehr Brutto, weil das Finanzamt noch Beträge abzieht.",
+     "short": "Abstand zum Grundfreibetrag",
+     "sources": [
+      "estg32a"
+     ],
+     "level": 3
+    }
+   ],
+   "digit": "4",
+   "icon": "oog",
+   "note": "Zeile 4: die Lohnsteuer.",
+   "clue": "In welcher Zeile steht die abgezogene Lohnsteuer? Schreibt die Ziffer auf.",
+   "remember": "Sieh auf deiner Lohnsteuerbescheinigung in Zeile 4 nach. Steht dort mehr als 0 €? Dann kann sich eine Steuererklärung lohnen.",
+   "teacherNote": "Lassen Sie eine Person den Unterschied zwischen Zeile 3 und Zeile 4 erklären. Fragen Sie nicht, was bei den Lernenden selbst in Zeile 4 steht.",
+   "teacherDetail": "§ 32a EStG: Für 2026 beträgt die Einkommensteuer bis 12.348 € zu versteuerndem Einkommen 0 €. Das zu versteuernde Einkommen ist kleiner als das Brutto, weil noch Pauschbetrag und Vorsorge abgehen. Liegt schon das Brutto unter der Grenze und gibt es kein weiteres Einkommen, ist die Steuer also sicher 0 €. § 46 Abs. 2 Nr. 8 und § 36 EStG: Auf Antrag wird die Lohnsteuer angerechnet, ein Überschuss wird ausgezahlt. Lenas Fall ist typisch: Im Lager wurde monatlich so viel abgezogen, als liefe der Job das ganze Jahr. Die Beträge in Zeile 4 sind erfunden und nur grob geschätzt, nicht mit dem amtlichen Steuerrechner nachgerechnet. Kirchensteuer und Solidaritätszuschlag lässt die Einheit weg. Ausnahme zu Regel 5: Mit langem Weg und wenig Einkommen kann es die Mobilitätsprämie geben, auch wenn in Zeile 4 eine 0 steht (siehe Früher fertig?). Wer im selben Jahr Arbeitslosengeld, Krankengeld oder Elterngeld hatte, fällt unter den Progressionsvorbehalt (§ 32b EStG); dann kann trotz niedrigem Brutto Steuer bleiben.",
+   "discuss": [
+    "Warum bekommt Lena das Geld nicht von allein, sondern erst mit einer Steuererklärung?"
+   ],
+   "v13": {
+    "stakes": "Ohne Steuererklärung bleiben 378 € beim Finanzamt liegen.",
+    "example": [
+     "Rosa: 9.000 € brutto im Jahr 2026. In Zeile 4 stehen 85 €.",
+     "Regel 2 und 3: 9.000 liegt unter 12.348.",
+     "Ihre Einkommensteuer für das Jahr ist 0 €.",
+     "Also: Sie bekommt die ganzen 85 € zurück."
+    ]
+   }
+  },
+  {
+   "id": "s2-frist",
+   "title": "Muss ich oder darf ich?",
+   "where": "Mo., 15. März 2027, 14:20 Uhr",
+   "intro": "Yusuf (20) macht eine Ausbildung. Samstags arbeitet er zusätzlich in einem Getränkemarkt. Er hat es nicht eilig.",
+   "docs": {
+    "yusuf": {
+     "type": "chat",
+     "name": "Yusuf",
+     "sub": "Azubi, 2. Jahr",
+     "messages": [
+      [
+       "y1",
+       "them",
+       "Seit März 2026 habe ich zwei Jobs: Ausbildung und samstags Getränkemarkt. Beim zweiten steht Klasse VI.",
+       "14:16"
+      ],
+      [
+       "y2",
+       "them",
+       "Steuererklärung ist doch freiwillig. Das mache ich irgendwann. Passt, oder?",
+       "14:17"
+      ]
+     ],
+     "tab": "Chat mit Yusuf"
+    }
+   },
+   "rules": {
+    "title": "Die wichtigsten Regeln",
+    "lines": [
+     [
+      "r1",
+      "Du musst abgeben, wenn du zwei normale Jobs zur gleichen Zeit hattest. Der zweite läuft dann mit Klasse VI."
+     ],
+     [
+      "r2",
+      "Du musst abgeben, wenn du im Jahr mehr als 410 € Arbeitslosengeld oder Elterngeld hattest."
+     ],
+     [
+      "r3",
+      "Du musst abgeben, wenn das Finanzamt dich in einem Brief dazu auffordert."
+     ],
+     [
+      "r4",
+      "Musst du? Dann hast du Zeit bis zum 31. Juli im Jahr danach."
+     ],
+     [
+      "r5",
+      "Musst du nicht? Dann darfst du trotzdem. Dafür hast du vier Jahre Zeit, für 2026 also bis zum 31. Dezember 2030."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "s2a-yusuf",
+     "type": "single",
+     "docs": [
+      "yusuf"
+     ],
+     "prompt": "Was antwortet ihr Yusuf?",
+     "task": "Es geht um seine Steuererklärung für 2026.",
+     "options": [
+      [
+       "a",
+       "Passt. Du darfst dir vier Jahre Zeit lassen."
+      ],
+      [
+       "b",
+       "Passt nicht. Du musst, bis zum 31. Juli 2027."
+      ],
+      [
+       "c",
+       "Passt nicht. Du musst, bis zum 31. Dezember 2030."
+      ],
+      [
+       "d",
+       "Passt. Bei zwei Jobs macht das der Betrieb für dich."
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r4"
+      ]
+     },
+     "retry": "Hatte Yusuf die Jobs nacheinander oder zur gleichen Zeit?",
+     "consequence": "Dann verpasst Yusuf seine Frist und bekommt Ärger mit dem Finanzamt.",
+     "hint": "Regel 1 sagt, ob er muss. Regel 4 sagt, bis wann.",
+     "after": [
+      [
+       "them",
+       "Yusuf",
+       "Und mein Bruder? Er hatte 2023 nur eine Stelle und hat nie etwas abgegeben."
+      ],
+      [
+       "me",
+       "Ihr",
+       "Er darf noch. Für 2023 hat er Zeit bis zum 31. Dezember 2027."
+      ]
+     ],
+     "afterLabel": "Chat mit Yusuf",
+     "explain": "Zwei normale Jobs zur gleichen Zeit: Dann ist die Steuererklärung Pflicht. Für 2026 ist die Frist der 31. Juli 2027.",
+     "short": "Antwort an Yusuf",
+     "sources": [
+      "nrwFristen",
+      "estg46",
+      "klassenNrw",
+      "ao108"
+     ],
+     "level": 1
+    },
+    {
+     "id": "s2b-karten",
+     "type": "sort",
+     "layout": "kaarten",
+     "docs": [],
+     "prompt": "Wer muss, wer darf?",
+     "task": "Legt jede Karte in das richtige Fach. Es geht um das Jahr 2026.",
+     "buckets": [
+      [
+       "mu",
+       "Muss abgeben"
+      ],
+      [
+       "da",
+       "Darf abgeben"
+      ]
+     ],
+     "items": [
+      [
+       "k1",
+       "Yusuf: Ausbildung und samstags ein zweiter normaler Job.",
+       "Karte 1, Yusuf"
+      ],
+      [
+       "k2",
+       "Ali: erst 2.400 € Arbeitslosengeld, dann Ausbildung.",
+       "Karte 2, Ali"
+      ],
+      [
+       "k3",
+       "Lena: erst das Lager, später die Ausbildung. Nie beides zusammen.",
+       "Karte 3, Lena"
+      ],
+      [
+       "k4",
+       "Greta: nur Ausbildung. Ein Brief vom Finanzamt fordert sie zur Abgabe auf.",
+       "Karte 4, Greta"
+      ],
+      [
+       "k5",
+       "Jan: nur Ausbildung, keine Post vom Finanzamt.",
+       "Karte 5, Jan"
+      ]
+     ],
+     "correct": {
+      "k1": "mu",
+      "k2": "mu",
+      "k3": "da",
+      "k4": "mu",
+      "k5": "da"
+     },
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2",
+       "r3",
+       "r5"
+      ]
+     },
+     "retry": "Prüft bei jeder Karte Regel 1, 2 und 3. Trifft keine zu?",
+     "consequence": "Wer muss und nichts abgibt, bekommt Ärger. Wer nur darf, hat viel mehr Zeit.",
+     "hint": "Auf zwei Karten trifft keine der Regeln 1, 2 und 3 zu.",
+     "explain": "Pflicht sind Karte 1 (zwei Jobs zugleich), 2 (über 410 € Arbeitslosengeld) und 4 (Brief). Lena und Jan dürfen freiwillig abgeben.",
+     "short": "Karten: Wer muss, wer darf?",
+     "sheet": "Muss: Karte 1 (zwei Jobs zugleich), 2 (Arbeitslosengeld über 410 €), 4 (Brief). Darf: Karte 3 und 5.",
+     "sources": [
+      "nrwFristen",
+      "estg46"
+     ],
+     "level": 2
+    },
+    {
+     "id": "s2c-jahre",
+     "type": "sort",
+     "layout": "kaarten",
+     "bonus": true,
+     "docs": [],
+     "prompt": "Welches Jahr geht noch freiwillig?",
+     "task": "Heute ist der 15. März 2027. Legt jede Karte in das richtige Fach.",
+     "buckets": [
+      [
+       "ok",
+       "Geht noch"
+      ],
+      [
+       "zu",
+       "Zu spät"
+      ]
+     ],
+     "items": [
+      [
+       "j1",
+       "Steuererklärung für 2021",
+       "Karte 1"
+      ],
+      [
+       "j2",
+       "Steuererklärung für 2023",
+       "Karte 2"
+      ],
+      [
+       "j3",
+       "Steuererklärung für 2022",
+       "Karte 3"
+      ],
+      [
+       "j4",
+       "Steuererklärung für 2025",
+       "Karte 4"
+      ]
+     ],
+     "correct": {
+      "j1": "zu",
+      "j2": "ok",
+      "j3": "zu",
+      "j4": "ok"
+     },
+     "pointTo": {
+      "rule": "r5"
+     },
+     "retry": "Zählt vier Jahre weiter. Ist der 31. Dezember dann schon vorbei?",
+     "hint": "2022 plus 4 ist 2026. Der 31. Dezember 2026 ist schon vorbei.",
+     "explain": "Für 2022 war am 31. Dezember 2026 Schluss, für 2021 ein Jahr früher. 2023 und 2025 gehen noch.",
+     "short": "Welches Jahr geht noch?",
+     "sheet": "Geht noch: 2023, 2025. Zu spät: 2021, 2022.",
+     "sources": [
+      "nrwFristen"
+     ],
+     "level": 3
+    }
+   ],
+   "digit": "7",
+   "icon": "wegwijzer",
+   "note": "Karte 1, 2 und 4: 1 + 2 + 4 = 7.",
+   "clue": "Zählt die Nummern der Karten zusammen, bei denen „Muss abgeben“ stimmt. Schreibt die Ziffer auf.",
+   "remember": "Klär zuerst: Muss ich oder darf ich? Zwei Jobs zur gleichen Zeit, Arbeitslosengeld oder ein Brief vom Finanzamt heißen meistens: Ich muss.",
+   "teacherNote": "Lassen Sie den Unterschied zwischen nacheinander und zur gleichen Zeit erklären. Fragen Sie nicht, wer Arbeitslosengeld bekommen hat.",
+   "teacherDetail": "Finanzämter NRW, Abgabepflichten und Fristen: Pflicht besteht unter anderem bei Arbeitslohn von mehreren Arbeitgebern gleichzeitig (Steuerklasse VI), bei Lohnersatzleistungen über 410 € im Jahr und nach einer Aufforderung des Finanzamts. Die Seite nennt weitere Gründe, zum Beispiel einen eingetragenen Freibetrag oder andere Einkünfte über 410 €. Die Einheit nennt nur die drei Gründe, die für Azubis am ehesten vorkommen. Frist bei Pflicht: 31. Juli des Folgejahres. Der 31. Juli 2027 ist ein Samstag. Nach § 108 Abs. 3 AO endet die Frist dann erst am nächsten Werktag, also am Montag, 2. August 2027. Die Einheit nennt den 31. Juli; das ist in jedem Fall rechtzeitig. Freiwillig: vier Jahre nach Ablauf des Jahres; die Seite nennt als Beispiel 2022, Eingang bis 31. Dezember 2026. Die Einheit meint mit „normaler Job“ eine Stelle mit eigener Steuerklasse, also keinen Minijob mit pauschaler Steuer.",
+   "discuss": [
+    "Warum gibt es für die einen eine Pflicht und für die anderen nicht?"
+   ],
+   "recall": {
+    "q": "Wo siehst du, wie viel Lohnsteuer dir abgezogen wurde?",
+    "options": [
+     [
+      "a",
+      "In Zeile 3 der Lohnsteuerbescheinigung"
+     ],
+     [
+      "b",
+      "In Zeile 4 der Lohnsteuerbescheinigung"
+     ],
+     [
+      "c",
+      "In deinem Ausbildungsvertrag"
+     ]
+    ],
+    "correct": "b",
+    "fix": "Zeile 3 ist dein Brutto. Zeile 4 ist die abgezogene Lohnsteuer.",
+    "sources": [
+     "vlhBesch"
+    ],
+    "short": {
+     "s": "Zeile 3 zeigt die abgezogene Lohnsteuer.",
+     "ok": false
+    }
+   },
+   "v13": {
+    "stakes": "Yusuf glaubt, er hat vier Jahre Zeit. In Wahrheit sind es noch viereinhalb Monate.",
+    "example": [
+     "Nils: von Januar bis Juni im Supermarkt, ab Juli Ausbildung.",
+     "Zwei Jobs, aber nacheinander. Kein Arbeitslosengeld, kein Brief.",
+     "Regel 1, 2 und 3 treffen nicht zu.",
+     "Also: Er darf, aber er muss nicht."
+    ],
+    "scam": {
+     "title": "Vorsicht: Post von „ELSTER“?",
+     "lead": "Yusuf hat noch gar nichts abgeschickt. Trotzdem kommt sofort eine Mail: „Krass, ich kriege schon Geld!“ Wirklich?",
+     "task": "Tippt die 3 Warnzeichen an.",
+     "stamp": "Übung: Das ist eine Fake-Mail. Sie kommt nicht von ELSTER.",
+     "parts": [
+      [
+       "from",
+       "Von: ELSTER Steuerportal",
+       false,
+       "Einen Namen kann jeder eintippen.",
+       ""
+      ],
+      [
+       "subj",
+       "Betreff: Hinweis zu Ihrer Erstattung",
+       false,
+       "Der Betreff allein beweist nichts.",
+       ""
+      ],
+      [
+       "anr",
+       "Sehr geehrte Steuerzahlerin, sehr geehrter Steuerzahler,",
+       true,
+       "Dein Name fehlt. So schreiben Betrüger an Tausende.",
+       ""
+      ],
+      [
+       "frist",
+       "Handeln Sie in fünf Werktagen. Sonst drohen Sanktionen.",
+       true,
+       "Druck und Drohung sollen dich hetzen.",
+       ""
+      ],
+      [
+       "knopf",
+       "Zur Datenüberprüfung",
+       true,
+       "Der Link führt auf eine falsche Seite. Dort sollst du deine Daten eintippen.",
+       "knop"
+      ],
+      [
+       "gruss",
+       "Mit freundlichen Grüßen",
+       false,
+       "Einen Gruß kann jeder schreiben.",
+       ""
+      ]
+     ],
+     "todo": "Nichts anklicken, nichts öffnen, löschen. ELSTER schreibt dir nur eine Mail, wenn in deinem geschützten ELSTER-Postfach etwas Neues liegt. Geh selbst auf elster.de und sieh nach.",
+     "sources": [
+      "berlinWarnung"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s3-weg",
+   "title": "Der Weg zum Betrieb",
+   "where": "Mo., 15. März 2027, 14:35 Uhr",
+   "intro": "Hannah (21) ist im 3. Jahr. In Zeile 4 steht bei ihr etwas Lohnsteuer. Jetzt will sie wissen, was ihr Weg zum Betrieb bringt.",
+   "docs": {
+    "hannah": {
+     "type": "table",
+     "title": "Hannahs Arbeitsjahr 2026",
+     "from": "Hannahs Notizbuch (erfunden)",
+     "head": [
+      "Thema",
+      "Notiz"
+     ],
+     "rows": [
+      [
+       "h1",
+       "Von der Wohnung zum Betrieb",
+       "20 km hin, 20 km zurück"
+      ],
+      [
+       "h2",
+       "Womit?",
+       "mit Fahrrad und Bahn"
+      ],
+      [
+       "h3",
+       "Tage im Betrieb",
+       "175"
+      ],
+      [
+       "h4",
+       "Tage in der Berufsschule",
+       "40"
+      ],
+      [
+       "h5",
+       "Tage Urlaub oder krank",
+       "37"
+      ]
+     ],
+     "note": "Fahrten zur Berufsschule rechnet man anders. Die lassen wir hier weg.",
+     "plain": "Werbungskosten: Geld, das du für deinen Beruf ausgibst. Pauschbetrag: ein fester Betrag, den das Finanzamt ohne Nachweis abzieht.",
+     "tab": "Hannahs Notizbuch"
+    }
+   },
+   "rules": {
+    "title": "Regeln",
+    "lines": [
+     [
+      "r1",
+      "Weg zum Betrieb: 0,38 € für jeden vollen Kilometer (9,8 km zählen als 9). Es zählt nur der einfache Weg."
+     ],
+     [
+      "r2",
+      "Es zählen nur Tage, an denen du wirklich im Betrieb warst. Womit du fährst, ist egal."
+     ],
+     [
+      "r3",
+      "Pauschbetrag 2026: Das Finanzamt zieht für den Beruf automatisch 1.230 € ab."
+     ],
+     [
+      "r4",
+      "Kosten einzeln eintragen bringt erst etwas, wenn sie zusammen über 1.230 € liegen."
+     ],
+     [
+      "r5",
+      "Diese Kosten machen dein Einkommen für die Steuer kleiner. Ausgezahlt bekommst du sie nicht."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "s3a-weg",
+     "type": "number",
+     "docs": [
+      "hannah"
+     ],
+     "unit": "€",
+     "prompt": "Wie viel Euro darf Hannah für ihren Weg im Jahr 2026 eintragen?",
+     "correct": 1330,
+     "pointTo": [
+      {
+       "rules": [
+        "r1",
+        "r2"
+       ]
+      },
+      {
+       "doc": "hannah",
+       "lines": [
+        "h1",
+        "h3"
+       ]
+      }
+     ],
+     "retry": "Rechnet zuerst einen Tag aus. Welche Kilometer und welche Tage zählen?",
+     "consequence": "Mit falschen Kilometern oder Tagen stimmt die Steuererklärung nicht.",
+     "hint": "20 mal 0,38 € sind 7,60 € am Tag. Jetzt mal die Tage im Betrieb.",
+     "explain": "20 km mal 0,38 € sind 7,60 € am Tag. An 175 Tagen sind das 1.330 €.",
+     "short": "Hannahs Weg in Euro",
+     "sources": [
+      "estg9",
+      "bregWeg",
+      "nrwWeg"
+     ],
+     "level": 1
+    },
+    {
+     "id": "s3b-karten",
+     "type": "sort",
+     "layout": "kaarten",
+     "docs": [],
+     "prompt": "Einzeln eintragen oder reicht der Pauschbetrag?",
+     "task": "Zählt bei jeder Karte zusammen. Alle haben das selbst bezahlt.",
+     "buckets": [
+      [
+       "ei",
+       "Einzeln eintragen"
+      ],
+      [
+       "pa",
+       "Pauschbetrag reicht"
+      ]
+     ],
+     "items": [
+      [
+       "w1",
+       "Hannah: 1.330 € für den Weg.",
+       "Karte 1, Hannah"
+      ],
+      [
+       "w2",
+       "Malik: 760 € für den Weg, 90 € für Berufskleidung.",
+       "Karte 2, Malik"
+      ],
+      [
+       "w3",
+       "Sena: 1.140 € für den Weg, 150 € für Berufskleidung.",
+       "Karte 3, Sena"
+      ],
+      [
+       "w4",
+       "Nico: 1.216 € für den Weg.",
+       "Karte 4, Nico"
+      ]
+     ],
+     "correct": {
+      "w1": "ei",
+      "w2": "pa",
+      "w3": "ei",
+      "w4": "pa"
+     },
+     "pointTo": {
+      "rules": [
+       "r3",
+       "r4"
+      ]
+     },
+     "retry": "Liegt die Summe über 1.230 € oder darunter?",
+     "consequence": "So geht ein Vorteil verloren, oder jemand rechnet umsonst.",
+     "hint": "760 plus 90 und 1.140 plus 150: Was liegt über 1.230?",
+     "explain": "Hannah (1.330 €) und Sena (1.290 €) liegen über 1.230 €. Malik (850 €) und Nico (1.216 €) liegen darunter.",
+     "short": "Karten: einzeln oder Pauschbetrag?",
+     "sheet": "Einzeln: Karte 1 (1.330 €), 3 (1.290 €). Pauschbetrag: Karte 2 (850 €), 4 (1.216 €).",
+     "sources": [
+      "estg9a",
+      "estg9",
+      "nrwAbc"
+     ],
+     "level": 2
+    },
+    {
+     "id": "s3c-tage",
+     "type": "number",
+     "bonus": true,
+     "docs": [
+      "hannah"
+     ],
+     "unit": "Tage",
+     "prompt": "Ab wie vielen Tagen im Betrieb liegt Hannahs Weg über 1.230 €?",
+     "situ": "Ein Tag bringt bei ihr 7,60 €.",
+     "correct": 162,
+     "pointTo": {
+      "rules": [
+       "r3",
+       "r4"
+      ]
+     },
+     "retry": "Teilt 1.230 durch 7,60. Rundet dann auf.",
+     "hint": "161 Tage sind 1.223,60 €. Und 162 Tage?",
+     "explain": "161 Tage sind 1.223,60 €, das ist noch zu wenig. 162 Tage sind 1.231,20 €.",
+     "short": "Tage bis über den Pauschbetrag",
+     "sources": [
+      "estg9",
+      "estg9a"
+     ],
+     "level": 3
+    }
+   ],
+   "digit": "8",
+   "icon": "pen",
+   "note": "38 Cent: Die letzte Ziffer ist 8.",
+   "clue": "Wie viele Cent gibt es pro Kilometer? Schreibt die letzte Ziffer auf.",
+   "remember": "Schreib dir zwei Dinge auf: deine Tage im Betrieb und die Kilometer für den einfachen Weg. Dann rechnest du später in zwei Minuten.",
+   "teacherNote": "Achten Sie auf den häufigsten Fehler: Hin- und Rückweg zusammenzählen. Fragen Sie danach: Bekommt Hannah jetzt 1.330 € überwiesen? (Nein.)",
+   "teacherDetail": "§ 9 Abs. 1 Satz 3 Nr. 4 EStG: 0,38 € für jeden vollen Kilometer der Entfernung zwischen Wohnung und erster Tätigkeitsstätte, je Arbeitstag. Laut Bundesregierung gilt das dauerhaft seit dem 1. Januar 2026 ab dem ersten Kilometer. Die Seite der Finanzämter NRW nannte am 21. Dezember 2026 noch die alten Sätze (0,30 € und ab dem 21. Kilometer 0,38 €); sie gelten für Jahre bis 2025. § 9a EStG: Arbeitnehmer-Pauschbetrag 1.230 €, wenn keine höheren Werbungskosten nachgewiesen werden. Nach § 9 Abs. 1 Satz 3 Nr. 6 EStG zählen auch Arbeitsmittel wie Werkzeuge und typische Berufskleidung. Für Hannah heißt das: Das Finanzamt zieht 1.330 € statt 1.230 € ab, also 100 € mehr. Auf dem Konto ist das deutlich weniger als 100 €. Fahrten zur Berufsschule: Die Vereinigte Lohnsteuerhilfe nennt für das Auto 30 Cent pro Kilometer, für Bus und Bahn die tatsächlichen Kosten. Das ist hier weggelassen, weil es zusätzliche Regeln braucht; für viele Azubis kommt es aber noch dazu.",
+   "discuss": [
+    "Ist es fair, dass Fahrrad und Auto gleich viel zählen?"
+   ],
+   "recall": {
+    "q": "Jan muss keine Steuererklärung machen. Bis wann darf er sie für 2026 abgeben?",
+    "options": [
+     [
+      "a",
+      "Bis zum 31. Juli 2027"
+     ],
+     [
+      "b",
+      "Bis zum 31. Dezember 2027"
+     ],
+     [
+      "c",
+      "Bis zum 31. Dezember 2030"
+     ]
+    ],
+    "correct": "c",
+    "fix": "Freiwillig sind es vier Jahre nach dem Ende des Jahres.",
+    "sources": [
+     "nrwFristen"
+    ],
+    "short": {
+     "s": "Freiwillig hast du für 2026 Zeit bis Ende 2030.",
+     "ok": true
+    }
+   },
+   "v13": {
+    "stakes": "Wer Kilometer falsch zählt, gibt falsche Angaben beim Finanzamt ab.",
+    "example": [
+     "Tara: 10 km bis zum Betrieb, 10 km zurück, 100 Tage.",
+     "Regel 1: Nur der einfache Weg zählt, also 10 km.",
+     "10 mal 0,38 € sind 3,80 € am Tag.",
+     "Also: 100 mal 3,80 € sind 380 €."
+    ]
+   }
+  },
+  {
+   "id": "s4-abgeben",
+   "title": "Abgeben, aber wie?",
+   "where": "Mo., 15. März 2027, 14:50 Uhr",
+   "intro": "Luca (20) ist seit Juli 2026 ausgelernt. Er rechnet mit 400 € Erstattung. In einer App hat er eine Anzeige gesehen.",
+   "docs": {
+    "anzeige": {
+     "type": "listing",
+     "kind": "Anzeige",
+     "site": "Werbung in einer App (erfunden)",
+     "title": "Steuer fertig in 5 Minuten",
+     "price": "29 € plus 20 % der Erstattung",
+     "facts": [
+      [
+       "f1",
+       "Fester Preis",
+       "29 €"
+      ],
+      [
+       "f2",
+       "Dazu",
+       "20 % von deiner Erstattung"
+      ]
+     ],
+     "lines": [
+      [
+       "f3",
+       "Du musst nichts lesen und nichts prüfen."
+      ]
+     ],
+     "plain": "Erstattung: das Geld, das du vom Finanzamt zurückbekommst.",
+     "tab": "Die Anzeige"
+    },
+    "luca": {
+     "type": "chat",
+     "name": "Luca",
+     "sub": "seit Juli 2026 ausgelernt",
+     "messages": [
+      [
+       "l1",
+       "them",
+       "Die machen das komplett für mich. Aber kostet eine Steuererklärung echt so viel?",
+       "14:46"
+      ],
+      [
+       "l2",
+       "them",
+       "Mein Cousin meint: Von Privatleuten nimmt das Finanzamt nichts direkt an.",
+       "14:47"
+      ]
+     ],
+     "tab": "Chat mit Luca"
+    },
+    "papiere": {
+     "type": "table",
+     "title": "Lucas Papiere für 2026",
+     "from": "zwei Lohnsteuerbescheinigungen und Notizen (erfunden)",
+     "head": [
+      "Papier",
+      "Angabe"
+     ],
+     "rows": [
+      [
+       "q1",
+       "Betrieb 1 (Januar bis Juni), Zeile 3",
+       "7.200 €"
+      ],
+      [
+       "q1s",
+       "Betrieb 1, Zeile 4",
+       "0 €"
+      ],
+      [
+       "q2",
+       "Betrieb 2 (Juli bis Dezember), Zeile 3",
+       "15.600 €"
+      ],
+      [
+       "q2s",
+       "Betrieb 2, Zeile 4",
+       "1.240 €"
+      ],
+      [
+       "q3",
+       "Weg, bei beiden gleich",
+       "9 km hin, 9 km zurück"
+      ],
+      [
+       "q4",
+       "Tage im Betrieb",
+       "190"
+      ],
+      [
+       "q5",
+       "Konto",
+       "Lucas eigenes Konto"
+      ]
+     ],
+     "note": "Erfundenes Beispiel mit gerundeten Beträgen.",
+     "tab": "Lucas Papiere",
+     "late": true
+    }
+   },
+   "rules": {
+    "title": "Regeln und Tipps",
+    "lines": [
+     [
+      "r1",
+      "ELSTER ist das Online-Portal der Finanzämter. Registrieren und Abgeben kosten nichts."
+     ],
+     [
+      "r2",
+      "Für die Registrierung brauchst du deine Steuer-ID. Danach kommen eine E-Mail und ein Brief. Fang also früh an."
+     ],
+     [
+      "r3",
+      "Dein Betrieb schickt die Zahlen aus der Lohnsteuerbescheinigung ans Finanzamt. In ELSTER kannst du sie abrufen. Vergleiche sie mit deinem Papier."
+     ],
+     [
+      "r4",
+      "Fehler auf der Lohnsteuerbescheinigung? Frag zuerst im Lohnbüro."
+     ],
+     [
+      "r5",
+      "Du willst Hilfe? Ein Lohnsteuerhilfeverein hilft Mitgliedern. Dafür zahlst du einen Beitrag im Jahr."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "s4a-luca",
+     "type": "single",
+     "docs": [
+      "luca",
+      "anzeige"
+     ],
+     "prompt": "Was antwortet ihr Luca?",
+     "task": "Wählt die Antwort, mit der er nichts bezahlt und trotzdem richtig abgibt.",
+     "options": [
+      [
+       "a",
+       "Bezahl die Firma. Ohne sie nimmt das Finanzamt nichts an."
+      ],
+      [
+       "b",
+       "Bezahl nichts. Schick dem Finanzamt einfach alle Abrechnungen."
+      ],
+      [
+       "c",
+       "Bezahl die Firma einmal. Ab dem zweiten Jahr ist es gratis."
+      ],
+      [
+       "d",
+       "Bezahl nichts. Registrier dich bei ELSTER und gib selbst ab."
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2"
+      ]
+     },
+     "retry": "Wie kommt die Steuererklärung ohne Firma zum Finanzamt?",
+     "consequence": "So zahlt Luca für etwas, das er selbst kann, oder es kommt nichts an.",
+     "hint": "Lest Regel 1.",
+     "after": [
+      [
+       "them",
+       "Luca",
+       "Und wenn ich allein nicht klarkomme?"
+      ],
+      [
+       "me",
+       "Ihr",
+       "Dann hol dir Hilfe, zum Beispiel bei einem Lohnsteuerhilfeverein. Frag vorher, was der Beitrag im Jahr kostet."
+      ]
+     ],
+     "afterLabel": "Chat mit Luca",
+     "explain": "Mit ELSTER gibst du die Steuererklärung kostenlos selbst ab. Bezahlte Hilfe ist erlaubt, aber keine Pflicht.",
+     "short": "Antwort an Luca",
+     "sources": [
+      "hhElster",
+      "elsterPrivat",
+      "vlhAzubi"
+     ],
+     "level": 1
+    },
+    {
+     "id": "s4b-entwurf",
+     "type": "spot",
+     "docs": [
+      "papiere"
+     ],
+     "prompt": "Was stimmt in Lucas Entwurf nicht?",
+     "task": "Tippt die 3 Fehler an.",
+     "head": {
+      "kind": "Entwurf",
+      "title": "Lucas Steuererklärung für 2026, noch nicht abgeschickt",
+      "from": "nachgestellt (erfunden)"
+     },
+     "lines": [
+      [
+       "e1",
+       "Jahr: 2027"
+      ],
+      [
+       "e2",
+       "Brutto zusammen: 22.800 €"
+      ],
+      [
+       "e3",
+       "Lohnsteuer zusammen: 124 €"
+      ],
+      [
+       "e4",
+       "Einfacher Weg zum Betrieb: 18 km"
+      ],
+      [
+       "e5",
+       "Tage im Betrieb: 190"
+      ],
+      [
+       "e6",
+       "Erstattung auf: Lucas eigenes Konto"
+      ]
+     ],
+     "correct": [
+      "e1",
+      "e3",
+      "e4"
+     ],
+     "pointTo": [
+      {
+       "doc": "papiere",
+       "lines": [
+        "q1s",
+        "q2s",
+        "q3"
+       ]
+      },
+      {
+       "rule": "r3"
+      }
+     ],
+     "retry": "Vergleicht jede Zeile mit Lucas Papieren. Rechnet auch nach.",
+     "consequence": "So stehen falsche Angaben in Lucas Steuererklärung.",
+     "hint": "Ein Fehler steht beim Jahr, einer bei der Lohnsteuer, einer beim Weg.",
+     "explain": "Es geht um das Jahr 2026. Die Lohnsteuer ist 1.240 €, und beim Weg zählen nur 9 km.",
+     "short": "Fehler im Entwurf",
+     "sheet": "Fehler: Jahr 2027 (richtig: 2026), Lohnsteuer 124 € (richtig: 1.240 €), Weg 18 km (richtig: 9 km).",
+     "sources": [
+      "vlhBesch",
+      "nrwWeg",
+      "estg9"
+     ],
+     "level": 2
+    },
+    {
+     "id": "s4c-preis",
+     "type": "number",
+     "bonus": true,
+     "docs": [
+      "anzeige"
+     ],
+     "unit": "€",
+     "prompt": "Wie viel würde Luca für den Service aus der Anzeige zahlen?",
+     "situ": "Seine Erstattung beträgt 400 €.",
+     "correct": 109,
+     "pointTo": {
+      "doc": "anzeige",
+      "lines": [
+       "f1",
+       "f2"
+      ]
+     },
+     "retry": "Wie viel sind 20 % von 400 €? Was kommt noch dazu?",
+     "hint": "20 % von 400 € sind 80 €. Dazu kommt der feste Preis.",
+     "explain": "20 % von 400 € sind 80 €. Mit den 29 € sind das 109 €.",
+     "short": "Preis des Service",
+     "sources": [
+      "hhElster"
+     ],
+     "level": 3
+    }
+   ],
+   "digit": "0",
+   "icon": "schild",
+   "note": "ELSTER kostet 0 €.",
+   "clue": "Wie viel Euro kostet die Registrierung bei ELSTER? Schreibt die Ziffer auf.",
+   "remember": "Registrier dich früh auf elster.de, denn ein Teil der Zugangsdaten kommt per Brief. Prüf vor dem Abschicken jede Zahl.",
+   "teacherNote": "Empfehlen Sie keine App und keinen Verein. Sagen Sie auch nicht, dass bezahlte Hilfe schlecht ist. Es geht darum, dass die Lernenden den kostenlosen Weg kennen.",
+   "teacherDetail": "ELSTER: Laut hamburg.de registriert man sich einmalig und kostenlos; man braucht die steuerliche Identifikationsnummer oder Steuernummer. Bei ElsterSecure oder Zertifikatsdatei kommen eine E-Mail mit einer Aktivierungs-ID und ein Brief mit einem Aktivierungs-Code; mit Online-Ausweis geht es sofort. Laut elster.de ist die vorausgefüllte Steuererklärung ein kostenloser Service: Nach der Registrierung mit der Identifikationsnummer lassen sich Bescheinigungen abrufen. Vereinigte Lohnsteuerhilfe: Der Arbeitgeber sendet die Zahlen elektronisch an das Finanzamt; bei Fehlern zuerst die Personalabteilung fragen (in der Einheit heißt sie Lohnbüro). Als Beispiel für einen Beitrag: Dieser Verein nennt 39 € im Jahr als niedrigste Stufe. Lucas Beispiel ist grob geschätzt: Im zweiten Halbjahr wurde so viel abgezogen, als hätte er das ganze Jahr voll verdient. Darum rechnet er mit einer Erstattung. Den Betrag kann nur eine Steuererklärung zeigen.",
+   "discuss": [
+    "Wann ist es sinnvoll, für Hilfe zu bezahlen?"
+   ],
+   "recall": {
+    "q": "Hannah fährt 20 km zum Betrieb und 20 km zurück. Was zählt für die Steuer?",
+    "options": [
+     [
+      "a",
+      "40 km am Tag"
+     ],
+     [
+      "b",
+      "20 km am Tag"
+     ],
+     [
+      "c",
+      "10 km am Tag"
+     ]
+    ],
+    "correct": "b",
+    "fix": "Es zählt nur der einfache Weg, also 20 km.",
+    "sources": [
+     "nrwWeg",
+     "estg9"
+    ],
+    "short": {
+     "s": "Beim Weg zum Betrieb zählt auch der Rückweg.",
+     "ok": false
+    }
+   },
+   "v13": {
+    "stakes": "Wer nicht vergleicht, schickt falsche Zahlen ans Finanzamt.",
+    "example": [
+     "Emils Papier: Zeile 4 zeigt 310 €.",
+     "Sein Entwurf: Lohnsteuer 130 €.",
+     "Er hat sich vertippt: 130 statt 310.",
+     "Also: vor dem Abschicken korrigieren."
+    ]
+   }
+  }
+ ],
+ "kast": {
+  "order": [
+   "s2-frist",
+   "s4-abgeben",
+   "s1-zeile4",
+   "s3-weg"
+  ],
+  "intro": "Der Aktenschrank hat ein Schloss mit vier Ziffern.",
+  "note": "„Mein Code: eure vier Zettel, in der Reihenfolge von meiner Checkliste. Herr Brandt.“",
+  "planner": {
+   "title": "Checkliste Steuererklärung",
+   "from": "Lohnbüro, Herr Brandt",
+   "rows": [
+    [
+     "wegwijzer",
+     "Zuerst klären: Muss ich oder darf ich?"
+    ],
+    [
+     "schild",
+     "Früh genug: bei ELSTER registrieren"
+    ],
+    [
+     "oog",
+     "Papier vom Betrieb: Zeile 4 ansehen"
+    ],
+    [
+     "pen",
+     "Am Schluss: Weg und Kosten eintragen"
+    ]
+   ]
+  },
+  "wrongPlay": "Das ist die Reihenfolge, in der ihr gespielt habt. Lest noch einmal, was auf dem Zettel am Schrank steht.",
+  "wrongOther": "Welcher Zettel gehört zu welchem Punkt auf der Checkliste? Achtet auf die Zeichnungen.",
+  "found": "Der Code des Schranks, in der Reihenfolge der Checkliste:",
+  "paper": "Legt die vier Zettel in die Reihenfolge der Checkliste. Jeder Zettel hat dieselbe Zeichnung wie ein Punkt auf der Liste."
+ },
+ "boss": {
+  "kicker": "Endgegner",
+  "title": "Der volle Flur",
+  "story": "Der Zug ist da, Herr Brandt auch. Aber im Flur stehen 16 Azubis mit schnellen Fragen zur Steuer. Helft so vielen wie möglich, bevor die Zeit um ist.",
+  "goal": "Helft ihr genug Leuten? Dann ist der Endgegner besiegt.",
+  "won": "Der Flur ist leer. Herr Brandt staunt. Dank euch!",
+  "baseSec": 60,
+  "perStarSec": 5,
+  "maxStartSec": 120,
+  "minSec": 30,
+  "graceSec": 180,
+  "introSec": 60,
+  "rightSec": 15,
+  "wrongSec": 5,
+  "wrongTfSec": 15,
+  "mailSec": 60,
+  "points": 10,
+  "combo": [
+   3,
+   6
+  ],
+  "ranks": [
+   [
+    0,
+    "Neu im Büro"
+   ],
+   [
+    60,
+    "Azubi"
+   ],
+   [
+    250,
+    "Profi"
+   ],
+   [
+    500,
+    "Legende"
+   ]
+  ],
+  "rankAcc": 0.5,
+  "order": [
+   "tf",
+   "tf",
+   "tf",
+   "mail",
+   "ptf",
+   "tf",
+   "line",
+   "tf",
+   "slider",
+   "tf",
+   "tap",
+   "sort",
+   "tf",
+   "tap",
+   "sort",
+   "tf"
+  ],
+  "capAtStart": true,
+  "capDropSec": 5,
+  "balanceTf": true,
+  "beatMin": 12,
+  "swipe": true,
+  "mail": {
+   "id": "b-mail",
+   "intro": "Pling! Eine Azubi zeigt euch ihr Handy: „Mein Steuerbescheid ist schon da. Muss ich jetzt zahlen?“",
+   "task": "Tippt die 5 Warnzeichen an. Die Mail hat eine eigene Uhr. Die Uhr im Flur wartet.",
+   "stamp": "Übung: Das ist eine Fake-Mail. Kein Amt hat sie geschickt.",
+   "n": 5,
+   "parts": [
+    [
+     "from",
+     "Von",
+     "Bundeszentralamt, Kasse",
+     false,
+     "Kein Warnzeichen: Einen Namen kann jeder eintippen.",
+     []
+    ],
+    [
+     "subj",
+     "Betreff",
+     "Ihre Steuer 2026",
+     false,
+     "Kein Warnzeichen: Der Betreff allein beweist nichts.",
+     []
+    ],
+    [
+     "anh",
+     "",
+     "Ihr Steuerbescheid liegt im Anhang.",
+     true,
+     "Solche Bescheide im Anhang sind gefälscht.",
+     [
+      "berlinWarnung"
+     ]
+    ],
+    [
+     "pass",
+     "",
+     "Öffnen Sie ihn mit Ihrem E-Mail-Passwort.",
+     true,
+     "So eine Datei will nur dein Passwort.",
+     [
+      "berlinWarnung"
+     ]
+    ],
+    [
+     "zahl",
+     "",
+     "Überweisen Sie heute 96,50 €.",
+     true,
+     "Das Finanzamt fordert dich nie per Mail zu einer Zahlung auf.",
+     [
+      "berlinWarnung"
+     ]
+    ],
+    [
+     "droh",
+     "",
+     "Sonst drohen Ihnen Sanktionen.",
+     true,
+     "Drohungen sollen dich hetzen.",
+     [
+      "berlinWarnung"
+     ]
+    ],
+    [
+     "konto",
+     "knop",
+     "Kontodaten bestätigen",
+     true,
+     "Kontodaten fragt die Steuerverwaltung nie über einen Link ab.",
+     [
+      "berlinWarnung"
+     ]
+    ],
+    [
+     "gruss",
+     "",
+     "Mit freundlichen Grüßen",
+     false,
+     "Kein Warnzeichen: Das kann jeder schreiben.",
+     []
+    ]
+   ],
+   "todo": "Nichts anklicken, nichts zahlen, löschen. Unsicher? Sieh selbst in deinem ELSTER-Postfach nach oder frag dein Finanzamt.",
+   "sources": [
+    "berlinWarnung"
+   ]
+  },
+  "items": [
+   {
+    "id": "b-zeile4",
+    "type": "tf",
+    "text": "Zeile 4 zeigt, wie viel Lohnsteuer dir abgezogen wurde.",
+    "answer": true,
+    "fix": "Die Aussage stimmt: Zeile 3 daneben ist dein Brutto im Jahr.",
+    "sources": [
+     "vlhBesch"
+    ]
+   },
+   {
+    "id": "b-frei",
+    "type": "tf",
+    "text": "Bei 10.000 € Einkommen im Jahr 2026 ist deine Einkommensteuer 0 €.",
+    "answer": true,
+    "fix": "Die Aussage stimmt: Der Grundfreibetrag 2026 ist 12.348 €.",
+    "sources": [
+     "estg32a"
+    ]
+   },
+   {
+    "id": "b-2030",
+    "type": "tf",
+    "text": "Eine freiwillige Steuererklärung für 2026 geht bis Ende 2030.",
+    "answer": true,
+    "fix": "Die Aussage stimmt: Du hast vier Jahre nach dem Ende des Jahres.",
+    "sources": [
+     "nrwFristen"
+    ]
+   },
+   {
+    "id": "b-zwei",
+    "type": "tf",
+    "text": "Zwei normale Jobs zur gleichen Zeit: Dann musst du eine Steuererklärung abgeben.",
+    "answer": true,
+    "fix": "Die Aussage stimmt: Frist ist der 31. Juli im Jahr danach.",
+    "sources": [
+     "nrwFristen",
+     "estg46"
+    ]
+   },
+   {
+    "id": "b-rad",
+    "type": "tf",
+    "text": "Auch wer mit dem Rad zum Betrieb fährt, rechnet mit 0,38 € pro Kilometer.",
+    "answer": true,
+    "fix": "Die Aussage stimmt: Womit du fährst, ist egal.",
+    "sources": [
+     "estg9",
+     "nrwWeg"
+    ]
+   },
+   {
+    "id": "b-gratis",
+    "type": "tf",
+    "text": "Die Registrierung bei ELSTER ist kostenlos.",
+    "answer": true,
+    "fix": "Die Aussage stimmt: Du brauchst dafür deine Steuer-ID.",
+    "sources": [
+     "hhElster"
+    ]
+   },
+   {
+    "id": "b-auto",
+    "type": "tf",
+    "text": "Der Pauschbetrag von 1.230 € wird automatisch abgezogen.",
+    "answer": true,
+    "fix": "Die Aussage stimmt: Du musst dafür nichts nachweisen.",
+    "sources": [
+     "estg9a",
+     "nrwAbc"
+    ]
+   },
+   {
+    "id": "b-rueck",
+    "type": "tf",
+    "text": "Beim Weg zum Betrieb zählen Hinweg und Rückweg.",
+    "answer": false,
+    "fix": "Die Aussage stimmt nicht: Es zählt nur der einfache Weg.",
+    "sources": [
+     "nrwWeg",
+     "estg9"
+    ]
+   },
+   {
+    "id": "b-null",
+    "type": "tf",
+    "text": "In Zeile 4 steht 0 €. Trotzdem gibt es Lohnsteuer zurück.",
+    "answer": false,
+    "fix": "Die Aussage stimmt nicht: Was nicht abgezogen wurde, kommt auch nicht zurück.",
+    "sources": [
+     "estg36",
+     "vlhBesch"
+    ]
+   },
+   {
+    "id": "b-auszahl",
+    "type": "tf",
+    "text": "1.500 € Fahrtkosten heißt: Du bekommst 1.500 € überwiesen.",
+    "answer": false,
+    "fix": "Die Aussage stimmt nicht: Die Kosten machen nur dein Einkommen für die Steuer kleiner.",
+    "sources": [
+     "estg9a",
+     "estg9"
+    ]
+   },
+   {
+    "id": "b-2022",
+    "type": "tf",
+    "text": "Im März 2027 kannst du für 2022 noch freiwillig abgeben.",
+    "answer": false,
+    "fix": "Die Aussage stimmt nicht: Dafür war am 31. Dezember 2026 Schluss.",
+    "sources": [
+     "nrwFristen"
+    ]
+   },
+   {
+    "id": "b-alle",
+    "type": "tf",
+    "text": "Alle Azubis müssen jedes Jahr eine Steuererklärung abgeben.",
+    "answer": false,
+    "fix": "Die Aussage stimmt nicht: Mit nur einem Job und ohne Brief ist es meistens freiwillig.",
+    "sources": [
+     "nrwFristen",
+     "estg46"
+    ]
+   },
+   {
+    "id": "b-selbst",
+    "type": "tf",
+    "text": "Eine freiwillige Steuererklärung macht das Finanzamt für dich.",
+    "answer": false,
+    "fix": "Die Aussage stimmt nicht: Du musst sie selbst abgeben.",
+    "sources": [
+     "estg46"
+    ]
+   },
+   {
+    "id": "b-firma",
+    "type": "tf",
+    "text": "Für die Abgabe brauchst du eine Firma oder eine bezahlte App.",
+    "answer": false,
+    "fix": "Die Aussage stimmt nicht: Mit ELSTER gibst du selbst ab, ohne Kosten.",
+    "sources": [
+     "hhElster"
+    ]
+   },
+   {
+    "id": "b-pt1",
+    "type": "ptf",
+    "text": "Du bekommst unerwartet eine Mail zur Steuer. Am sichersten gehst du selbst auf elster.de.",
+    "answer": true,
+    "fix": "Die Aussage stimmt: So landest du nicht über einen Link auf einer falschen Seite.",
+    "sources": [
+     "berlinWarnung"
+    ]
+   },
+   {
+    "id": "b-pt2",
+    "type": "ptf",
+    "text": "Das Finanzamt darf dich per SMS nach deinen Kontodaten fragen.",
+    "answer": false,
+    "fix": "Die Aussage stimmt nicht: Das macht die Steuerverwaltung nie.",
+    "sources": [
+     "berlinWarnung"
+    ]
+   },
+   {
+    "id": "b-papier",
+    "type": "tap",
+    "prompt": "Was steht auf der Lohnsteuerbescheinigung?",
+    "n": 2,
+    "options": [
+     [
+      "br",
+      "Dein Brutto im Jahr"
+     ],
+     [
+      "ls",
+      "Abgezogene Lohnsteuer"
+     ],
+     [
+      "no",
+      "Deine Noten"
+     ],
+     [
+      "ko",
+      "Dein Kontostand"
+     ]
+    ],
+    "correct": [
+     "br",
+     "ls"
+    ],
+    "fix": "Brutto in Zeile 3, abgezogene Lohnsteuer in Zeile 4.",
+    "sources": [
+     "vlhBesch"
+    ]
+   },
+   {
+    "id": "b-pflicht",
+    "type": "tap",
+    "prompt": "Wer muss für 2026 abgeben?",
+    "n": 2,
+    "options": [
+     [
+      "zw",
+      "Ausbildung und zweiter normaler Job"
+     ],
+     [
+      "br",
+      "Brief vom Finanzamt bekommen"
+     ],
+     [
+      "ei",
+      "Nur Ausbildung, keine Post"
+     ],
+     [
+      "we",
+      "Weiter Weg zum Betrieb"
+     ]
+    ],
+    "correct": [
+     "br",
+     "zw"
+    ],
+    "fix": "Zwei normale Jobs zugleich oder ein Brief vom Finanzamt: Dann ist es Pflicht.",
+    "sources": [
+     "nrwFristen",
+     "estg46"
+    ]
+   },
+   {
+    "id": "b-beruf",
+    "type": "tap",
+    "prompt": "Was zählt zu den Kosten für den Beruf?",
+    "n": 2,
+    "options": [
+     [
+      "we",
+      "Weg zum Betrieb"
+     ],
+     [
+      "kl",
+      "Berufskleidung"
+     ],
+     [
+      "mi",
+      "Miete für die Wohnung"
+     ],
+     [
+      "st",
+      "Streaming"
+     ]
+    ],
+    "correct": [
+     "kl",
+     "we"
+    ],
+    "fix": "Der Weg und selbst bezahlte Berufskleidung zählen. Miete und Streaming sind privat.",
+    "sources": [
+     "estg9"
+    ]
+   },
+   {
+    "id": "b-warn",
+    "type": "tap",
+    "prompt": "Was sind Warnzeichen in einer Mail zur Steuer?",
+    "n": 3,
+    "options": [
+     [
+      "li",
+      "Link für Kontodaten"
+     ],
+     [
+      "an",
+      "Bescheid im Anhang"
+     ],
+     [
+      "ge",
+      "Geld sofort überweisen"
+     ],
+     [
+      "po",
+      "Hinweis auf dein Postfach"
+     ]
+    ],
+    "correct": [
+     "an",
+     "ge",
+     "li"
+    ],
+    "fix": "Echt kann nur der Hinweis sein, dass im ELSTER-Postfach etwas Neues liegt.",
+    "sources": [
+     "berlinWarnung"
+    ]
+   },
+   {
+    "id": "b-linie",
+    "type": "line",
+    "prompt": "Bis wann gibst du ab?",
+    "buckets": [
+     [
+      "d1",
+      "31. Juli 2027"
+     ],
+     [
+      "d2",
+      "31. Dezember 2027"
+     ],
+     [
+      "d3",
+      "31. Dezember 2028"
+     ],
+     [
+      "d4",
+      "31. Dezember 2030"
+     ]
+    ],
+    "rows": [
+     [
+      "pf",
+      "Für 2026, wenn du musst"
+     ],
+     [
+      "f3",
+      "Für 2023, freiwillig"
+     ],
+     [
+      "f6",
+      "Für 2026, freiwillig"
+     ]
+    ],
+    "end": "Danach: zu spät",
+    "correct": {
+     "pf": "d1",
+     "f3": "d2",
+     "f6": "d4"
+    },
+    "fix": "Pflicht: 31. Juli im Jahr danach. Freiwillig: vier Jahre nach dem Ende des Jahres.",
+    "sources": [
+     "nrwFristen",
+     "ao108"
+    ]
+   },
+   {
+    "id": "b-cent",
+    "type": "slider",
+    "prompt": "Wie viele Cent gibt es pro Kilometer zum Betrieb (2026)?",
+    "min": 10,
+    "max": 60,
+    "step": 1,
+    "start": 20,
+    "answer": 38,
+    "tol": 0,
+    "near": 2,
+    "unit": "Cent",
+    "fix": "0,38 € für jeden vollen Kilometer, nur der einfache Weg.",
+    "sources": [
+     "estg9",
+     "bregWeg"
+    ]
+   },
+   {
+    "id": "b-mussdarf",
+    "type": "sort",
+    "prompt": "Muss oder darf?",
+    "buckets": [
+     [
+      "mu",
+      "Muss"
+     ],
+     [
+      "da",
+      "Darf"
+     ]
+    ],
+    "rows": [
+     [
+      "x1",
+      "Zwei normale Jobs zugleich"
+     ],
+     [
+      "x2",
+      "Nur Ausbildung, keine Post"
+     ],
+     [
+      "x3",
+      "1.000 € Arbeitslosengeld im Jahr"
+     ]
+    ],
+    "correct": {
+     "x1": "mu",
+     "x2": "da",
+     "x3": "mu"
+    },
+    "fix": "Zwei Jobs zugleich oder mehr als 410 € Arbeitslosengeld: Dann ist es Pflicht.",
+    "sources": [
+     "nrwFristen",
+     "estg46"
+    ]
+   },
+   {
+    "id": "b-pausch",
+    "type": "sort",
+    "prompt": "Kosten für den Beruf: Was lohnt sich?",
+    "buckets": [
+     [
+      "ei",
+      "Einzeln eintragen"
+     ],
+     [
+      "pa",
+      "Pauschbetrag"
+     ]
+    ],
+    "rows": [
+     [
+      "y1",
+      "Zusammen 700 €"
+     ],
+     [
+      "y2",
+      "Zusammen 1.600 €"
+     ],
+     [
+      "y3",
+      "Zusammen 1.200 €"
+     ]
+    ],
+    "correct": {
+     "y1": "pa",
+     "y2": "ei",
+     "y3": "pa"
+    },
+    "fix": "Erst über 1.230 € bringt es etwas, die Kosten einzeln einzutragen.",
+    "sources": [
+     "estg9a"
+    ]
+   },
+   {
+    "id": "b-zurueck",
+    "type": "sort",
+    "prompt": "2026: Wie viel Lohnsteuer kommt zurück?",
+    "buckets": [
+     [
+      "al",
+      "Alles"
+     ],
+     [
+      "ni",
+      "Nichts"
+     ]
+    ],
+    "rows": [
+     [
+      "z1",
+      "8.000 € brutto, 70 € abgezogen"
+     ],
+     [
+      "z2",
+      "8.000 € brutto, 0 € abgezogen"
+     ],
+     [
+      "z3",
+      "12.000 € brutto, 95 € abgezogen"
+     ]
+    ],
+    "correct": {
+     "z1": "al",
+     "z2": "ni",
+     "z3": "al"
+    },
+    "fix": "Unter 12.348 € und ohne anderes Einkommen kommt alles zurück. Aber nur, wenn auch etwas abgezogen wurde.",
+    "sources": [
+     "estg32a",
+     "estg36"
+    ]
+   }
+  ]
+ },
+ "debrief": [
+  "Stimmt oder stimmt nicht? Sprecht kurz darüber. In der Klasse stimmt ihr gleich mit den Fingern ab: 1 ist „stimmt“, 2 ist „stimmt nicht“.",
+  "Aussage 1. Wer wenig verdient, hat von einer Steuererklärung nichts.",
+  "Aussage 2. Wer zwei normale Jobs zur gleichen Zeit hatte, muss eine Steuererklärung abgeben.",
+  "Aussage 3. Mit 1.330 € Fahrtkosten bekommt Hannah 1.330 € vom Finanzamt.",
+  "Aussage 4. Eine Steuererklärung kann ich abgeben, ohne dafür zu bezahlen.",
+  "Was machst du zuerst: Zeile 4 ansehen, bei ELSTER registrieren oder deine Tage im Betrieb zählen?"
+ ],
+ "plan": {
+  "intro": "Wähle eine Sache. Leg fest, bis wann.",
+  "when": [
+   "meine Lohnsteuerbescheinigung kommt",
+   "ich einen zweiten Job anfange",
+   "eine Mail vom „Finanzamt“ kommt"
+  ],
+  "then": [
+   "sehe ich zuerst in Zeile 4 nach",
+   "kläre ich, ob ich eine Steuererklärung abgeben muss",
+   "klicke ich nichts an und gehe selbst auf elster.de"
+  ],
+  "within": [
+   "einem Tag",
+   "einer Woche",
+   "zwei Wochen"
+  ]
+ },
+ "slip": {
+  "title": "Mein nächster Schritt",
+  "intro": "Das gehört dir. Du musst es niemandem zeigen.",
+  "fields": [
+   {
+    "label": "Mein Schritt (einkreisen):",
+    "choices": [
+     [
+      "",
+      "Zeile 4 ansehen",
+      "Bei ELSTER registrieren"
+     ],
+     [
+      "",
+      "Muss oder darf ich?",
+      "Tage und Kilometer aufschreiben"
+     ]
+    ],
+    "lines": 0
+   },
+   {
+    "label": "Das mache ich am (Datum):",
+    "lines": 1
+   },
+   {
+    "label": "Wen frage ich, wenn etwas unklar ist?",
+    "hint": "(nur Vorname oder Funktion)",
+    "lines": 1
+   },
+   {
+    "label": "Das bringt es mir:",
+    "lines": 1
+   }
+  ],
+  "footer": "Schreib hier keine Nummern und keine Beträge auf: keine Steuer-ID, keine Kontonummer."
+ },
+ "fast": {
+  "q": "Eda (18) wohnt 35 km vom Betrieb und war 2026 an 180 Tagen dort. In Zeile 4 steht 0 €. Rechnet ihren Weg aus. Warum kann sich eine Steuererklärung trotzdem lohnen?",
+  "a": "35 mal 0,38 € mal 180 sind 2.394 €, also mehr als 1.230 €. Wer so wenig verdient, dass keine Steuer anfällt, kann ab dem 21. Kilometer eine Mobilitätsprämie bekommen: 14 % von einem Teil dieser Kosten (§ 101 EStG). Wie hoch sie bei Eda ist, hängt von ihrem Einkommen ab."
+ },
+ "v13": {
+  "paceSec": 60,
+  "goals": [
+   {
+    "id": "g1",
+    "text": "Auf der Lohnsteuerbescheinigung sehen, ob Geld zurückkommen kann.",
+    "rooms": [
+     "s1-zeile4"
+    ]
+   },
+   {
+    "id": "g2",
+    "text": "Klären, ob ihr müsst oder dürft, und die Frist nennen.",
+    "rooms": [
+     "s2-frist"
+    ]
+   },
+   {
+    "id": "g3",
+    "text": "Den Weg zum Betrieb ausrechnen und kostenlos und ohne Fehler abgeben.",
+    "rooms": [
+     "s3-weg",
+     "s4-abgeben"
+    ]
+   }
+  ],
+  "reveal": {
+   "title": "Im Schrank liegt die Mappe von Herrn Brandt. Dank euch:",
+   "lines": [
+    "Lena holt sich 378 € zurück.",
+    "Yusuf gibt rechtzeitig ab und klickt nicht auf die Fake-Mail.",
+    "Hannah weiß, was ihr Weg bringt.",
+    "Luca gibt selbst ab, ohne Fehler und ohne 109 € zu bezahlen."
+   ],
+   "twist": "Auf der Mappe klebt ein Zettel: „Mein Zug fährt wieder. Lasst mir noch einen Fall übrig! Brandt.“"
+  },
+  "transfer": {
+   "h": "Deine eigene Frist",
+   "lead": "Such dir ein Jahr aus, in dem du gearbeitet hast. Oder nimm 2026 als Beispiel.",
+   "qRoute": "Was passt zu dir?",
+   "routes": [
+    [
+     "frei",
+     "Ich darf abgeben, aber ich muss nicht"
+    ],
+    [
+     "pflicht",
+     "Ich muss abgeben, zum Beispiel wegen zwei Jobs zur gleichen Zeit"
+    ]
+   ],
+   "qStart": "Für welches Jahr? Wähle den 31. Dezember dieses Jahres.",
+   "startHelp": "Beispiel: Für 2026 wählst du den 31.12.2026.",
+   "qDate": "Wie lange läuft die Frist danach?",
+   "dates": [
+    [
+     "j1",
+     "1 Jahr"
+    ],
+    [
+     "m7",
+     "7 Monate"
+    ],
+    [
+     "j4",
+     "4 Jahre"
+    ]
+   ],
+   "key": {
+    "frei": "j4",
+    "pflicht": "m7"
+   },
+   "add": {
+    "j4": {
+     "m": 48
+    },
+    "m7": {
+     "m": 7
+    }
+   },
+   "shift": [],
+   "shiftNote": "",
+   "cardDate": {
+    "frei": "Freiwillig abgeben, spätestens am",
+    "pflicht": "Steuererklärung abgeben, spätestens am"
+   },
+   "why": {
+    "frei": "Freiwillig: vier Jahre nach dem Ende des Jahres. Das ist Regel 5 in Fall 2.",
+    "pflicht": "Pflicht: bis zum 31. Juli im Jahr danach, also 7 Monate. Das ist Regel 4 in Fall 2."
+   },
+   "past": {
+    "frei": "Für dieses Jahr ist es zu spät. Rechne mit einem späteren Jahr.",
+    "pflicht": "Die Frist ist vorbei. Gib so bald wie möglich ab und frag dein Finanzamt."
+   }
+  },
+  "plan": {
+   "steps": [
+    [
+     "zeile",
+     "In Zeile 4 meiner Lohnsteuerbescheinigung nachsehen"
+    ],
+    [
+     "elster",
+     "Mich auf elster.de registrieren"
+    ],
+    [
+     "frist",
+     "Klären: Muss ich abgeben oder darf ich?"
+    ],
+    [
+     "weg",
+     "Meine Tage im Betrieb und die Kilometer aufschreiben"
+    ]
+   ]
+  }
+ },
+ "lessonVersion": "1.1",
+ "changes": [
+  {
+   "v": "1.0",
+   "date": "2026-12-23",
+   "text": "Erste Demofassung: Lohnsteuerbescheinigung und Grundfreibetrag, Pflicht oder freiwillig, Weg zum Betrieb und Pauschbetrag, kostenlos abgeben mit ELSTER."
+  },
+  {
+   "v": "1.1",
+   "date": "2026-12-23",
+   "text": "Nach einer Überprüfung: Regel zum Grundfreibetrag mit Voraussetzung, Frist am Wochenende erklärt, Bonusfrage zu Fall 1 und Sprache überarbeitet."
+  }
+ ],
+ "sources": {
+  "estg32a": {
+   "name": "EStG § 32a, Einkommensteuertarif (ab 2026)",
+   "url": "https://www.gesetze-im-internet.de/estg/__32a.html",
+   "checked": "2026-12-23",
+   "until": "Gilt für 2026; Tarif 2027 war am 23. Dezember 2026 noch nicht beschlossen"
+  },
+  "estg36": {
+   "name": "EStG § 36, Entstehung und Tilgung der Einkommensteuer",
+   "url": "https://www.gesetze-im-internet.de/estg/__36.html",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "estg46": {
+   "name": "EStG § 46, Veranlagung bei Einkünften aus nichtselbständiger Arbeit",
+   "url": "https://www.gesetze-im-internet.de/estg/__46.html",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "estg9": {
+   "name": "EStG § 9, Werbungskosten",
+   "url": "https://www.gesetze-im-internet.de/estg/__9.html",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "estg9a": {
+   "name": "EStG § 9a, Pauschbeträge für Werbungskosten",
+   "url": "https://www.gesetze-im-internet.de/estg/__9a.html",
+   "checked": "2026-12-23",
+   "until": "1.230 € gilt für 2026; für 2027 ist eine Änderung geplant"
+  },
+  "estg101": {
+   "name": "EStG § 101, Mobilitätsprämie",
+   "url": "https://www.gesetze-im-internet.de/estg/__101.html",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "nrwFristen": {
+   "name": "Finanzämter NRW, Abgabepflichten und Fristen",
+   "url": "https://www.finanzamt.nrw.de/steuerinfos/weitere-themen/steuererklaerung/abgabepflichten-und-fristen",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "nrwWeg": {
+   "name": "Finanzämter NRW, Entfernungspauschale (einfache Strecke, jedes Verkehrsmittel; Beträge dort noch bis 2025)",
+   "url": "https://www.finanzamt.nrw.de/steuerinfos/privatpersonen/arbeitnehmende/werbungskosten/entfernungspauschale",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "nrwAbc": {
+   "name": "Finanzämter NRW, Steuer-ABC: Arbeitnehmer-Pauschbetrag",
+   "url": "https://www.finanzamt.nrw.de/steuer-abc",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "klassenNrw": {
+   "name": "Finanzämter NRW, Lohnsteuerklassen",
+   "url": "https://www.finanzamt.nrw.de/steuerinfos/privatpersonen/arbeitnehmende/lohnsteuerklassen",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "bregWeg": {
+   "name": "Bundesregierung, Höhere Pendlerpauschale (1. Januar 2026)",
+   "url": "https://www.bundesregierung.de/breg-de/schwerpunkte/wirksam-regieren/steueraenderungsgesetz-kabinett-2383684",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "bregReform": {
+   "name": "Bundesregierung, Einkommensteuerreform 2027 (18. Dezember 2026)",
+   "url": "https://www.bundesregierung.de/breg-de/aktuelles/einkommensteuerreform-2027-2451192",
+   "checked": "2026-12-23",
+   "until": "Im Januar 2027 neu lesen: Entscheidung von Bundestag und Bundesrat"
+  },
+  "berlinWarnung": {
+   "name": "Senatsverwaltung für Finanzen Berlin, Warnung vor Betrugsversuchen (15. Juli 2026)",
+   "url": "https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/artikel.1663337.php",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "hhElster": {
+   "name": "Hamburg Service, ELSTER Steuerportal",
+   "url": "https://www.hamburg.de/service/info/11440531/n0/",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "elsterPrivat": {
+   "name": "ELSTER, Informationen für Privatpersonen",
+   "url": "https://www.elster.de/eportal/infoseite/privatpersonen",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "vlhBesch": {
+   "name": "Vereinigte Lohnsteuerhilfe, Lohnsteuerbescheinigung",
+   "url": "https://www.vlh.de/lohnsteuerbescheinigung.html",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "vlhAzubi": {
+   "name": "Vereinigte Lohnsteuerhilfe, Steuererklärung für Auszubildende",
+   "url": "https://www.vlh.de/steuererklaerung/fuer-auszubildende.html",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "euFakten": {
+   "name": "Europäische Union, Zahlen und Fakten",
+   "url": "https://european-union.europa.eu/principles-countries-history/key-facts-and-figures_de",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "bpbLaender": {
+   "name": "Bundeszentrale für politische Bildung, Bundesländer",
+   "url": "https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/319981/bundeslaender-foederalismus",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "estg32b": {
+   "name": "EStG § 32b, Progressionsvorbehalt",
+   "url": "https://www.gesetze-im-internet.de/estg/__32b.html",
+   "checked": "2026-12-23",
+   "until": "Gilt für 2026; Tarif 2027 war am 23. Dezember 2026 noch nicht beschlossen"
+  },
+  "ao108": {
+   "name": "AO § 108, Fristen und Termine",
+   "url": "https://www.gesetze-im-internet.de/ao_1977/__108.html",
+   "checked": "2026-12-23",
+   "until": "Gilt für 2026; Tarif 2027 war am 23. Dezember 2026 noch nicht beschlossen"
+  }
+ },
+ "teacher": {
+  "level": "Berufskolleg NRW, Fachklassen des dualen Systems",
+  "groupExample": "Fachklasse Industriekaufleute, Mittelstufe",
+  "audience": [
+   "Für Berufskollegs in NRW, Fachklassen des dualen Systems: Auszubildende von etwa 16 bis 22 Jahren, am besten zwischen Januar und Juli, wenn die Lohnsteuerbescheinigung da ist. Passt zu Wirtschafts- und Betriebslehre.",
+   "Die Regeln kommen aus dem Einkommensteuergesetz, von den Finanzämtern NRW, von ELSTER, der Bundesregierung und zwei Bundesländern. Für die Lohnsteuerbescheinigung und die Hilfe beim Ausfüllen kommt die Vereinigte Lohnsteuerhilfe dazu. Zuletzt gelesen am 23. Dezember 2026. Alle Beträge gelten für die Steuererklärung für 2026. Personen, Betriebe, Papiere, Chats, Mails, Anzeige und Preise sind erfunden.",
+   "Das ist eine Demofassung. Sie wurde noch in keiner Klasse getestet. Bisher hat weder eine Lehrkraft aus Deutschland noch eine Steuerberaterin oder ein Steuerberater sie geprüft."
+  ],
+  "goal": "1. Die Lernenden finden auf einer Lohnsteuerbescheinigung Brutto und abgezogene Lohnsteuer und erklären mit dem Grundfreibetrag, ob Geld zurückkommen kann. 2. Sie unterscheiden Pflicht und freiwillige Abgabe und nennen die passende Frist. 3. Sie berechnen ihre Fahrtkosten und vergleichen sie mit dem Pauschbetrag. 4. Sie kennen den kostenlosen Weg über ELSTER, prüfen einen Entwurf und erkennen eine Fake-Mail zur Steuer. Bezug: Die Einheit schließt an Wirtschafts- und Betriebslehre, Anforderungssituation 4 an (eigene Lohn- und Gehaltsabrechnung; Bildungspläne für die Fachklassen des dualen Systems, RdErl. vom 31.07.2023). Ob die Steuererklärung in Ihrem Heft ausdrücklich steht, haben wir nicht geprüft.",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Start im Plenum",
+    "text": "Geräte an, dann die Bildschirme kurz zu. Erzählen Sie die Geschichte: Herr Brandt steckt im Zug fest, vier junge Leute warten mit ihren Papieren. Nennen Sie noch keine Zahl und keine Frist, die kommen nach dem Startcheck. Sind bei Minute 4 noch nicht alle auf der Seite? Dann lassen Sie diesen Start weg."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Seite öffnen und Rollen",
+    "text": "Stellen Sie den Link vorher in Ihre Lernplattform oder zeigen Sie den QR-Code. Sagen Sie: Personen und Betriebe sind erfunden, die Regeln sind echt. Zu zweit an einem Bildschirm: Wer links sitzt, liest vor. Wer rechts sitzt, klickt. Bei jedem Fall wird gewechselt."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Jedes Team beantwortet vier Fragen und eine Kontrollfrage zu einem anderen Thema. Geben Sie keine Hinweise. Raten ist erlaubt."
+   },
+   {
+    "from": 6,
+    "to": 30,
+    "title": "Vier Fälle",
+    "text": "Starten Sie den Timer mit 24 Minuten. Auf jedem Bildschirm läuft dieselbe Zeit mit einer Richtzeit je Fall. Jeder Fall hat ein Beispiel und zwei Rätsel; schnelle Teams bekommen ein Bonusrätsel. Nach Fall 2 kommt für alle eine Fake-Mail von „ELSTER“. Schrank offen? Dann Endcheck und danach der Endgegner."
+   },
+   {
+    "at": 30,
+    "title": "Stopp",
+    "text": "Bei 00:00 stoppen die Bildschirme von selbst. Alle machen den Endcheck, auch wer nicht fertig ist. Lesen Sie den Code nicht vor. Wer später begonnen hat, tippt auf Wir stoppen."
+   },
+   {
+    "from": 30,
+    "to": 33,
+    "title": "Endcheck",
+    "text": "Die andere Form: vier Fragen zu denselben Regeln und eine Kontrollfrage. Danach sieht jedes Team, was es vorher und nachher richtig hatte."
+   },
+   {
+    "from": 33,
+    "to": 39,
+    "title": "Besprechung",
+    "text": "Schritt 2 auf dem Schlussbildschirm: vier Aussagen. Alle stimmen gleichzeitig mit den Fingern ab, eine Person begründet, dann sagen Sie die Antwort. Aussage 2 und 4 stimmen."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mein nächster Schritt",
+    "text": "Schritt 3 auf dem Schlussbildschirm: die eigene Frist ausrechnen und einen Schritt mit Datum wählen. Jede Person schreibt ihn auch auf den Zettel. Niemand liest etwas vor, und niemand schreibt eine Steuer-ID oder einen Betrag auf."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Falls der Start oder ein Gespräch länger dauert. In einer Doppelstunde: Bonusrätsel für alle und die Frage Früher fertig?"
+   }
+  ],
+  "materials": [
+   "ein Laptop, Tablet oder Handy je Zweierteam",
+   "Beamer oder digitale Tafel für Klassencode und Uhr",
+   "1 Zettel „Mein nächster Schritt“ je Person",
+   "wenn möglich ein Taschenrechner je Team"
+  ],
+  "timers": [
+   20,
+   24,
+   30
+  ],
+  "tip": "Nach einer falschen Antwort sieht das Team, wie viel richtig war, und liest zuerst 10 Sekunden. Nach zwei Fehlern zeigt die Einheit die Stelle und dann die Lösung mit Erklärung. Sie müssen also nicht bei jedem Team helfen. Sagen Sie: erst absprechen, dann tippen.",
+  "care": [
+   "Geld ist ein sensibles Thema. Fragen Sie nicht nach der eigenen Vergütung, nach einer Erstattung oder nach Arbeitslosengeld in der Familie.",
+   "Echte Lohnsteuerbescheinigungen gehören nicht in den Unterricht. Darauf stehen zum Beispiel Steuer-ID, Geburtsdatum und Angaben zur Kirchensteuer.",
+   "Das ist Unterricht, keine Steuerberatung. Bei Fragen zum eigenen Fall helfen das Finanzamt, ein Lohnsteuerhilfeverein oder eine Steuerberatung.",
+   "Empfehlen Sie keine App, keinen Verein und keine Firma."
+  ],
+  "faq": [
+   {
+    "q": "Müssen die Lernenden ein Konto anlegen?",
+    "a": "Nein. Die Einheit braucht kein Konto und keine Namen. Auch bei ELSTER registriert sich im Unterricht niemand."
+   },
+   {
+    "q": "Werden Daten gesendet?",
+    "a": "Nein. Diese deutsche Fassung sendet nichts: keine Antworten und keine Rückmeldungen. Der Spielstand bleibt kurz im Browser des Geräts."
+   },
+   {
+    "q": "Gelten die Beträge auch für 2027?",
+    "a": "Nicht sicher. 12.348 €, 1.230 € und 0,38 € gelten für die Steuererklärung für 2026. Für 2027 plant die Bundesregierung einen Grundfreibetrag von 12.564 € und einen Pauschbetrag von 1.430 €. Laut Bundesregierung (18. Dezember 2026) mussten Bundestag und Bundesrat noch zustimmen."
+   },
+   {
+    "q": "Bekommen alle Azubis Geld zurück?",
+    "a": "Nein. Viele Azubis zahlen gar keine Lohnsteuer, dann steht in Zeile 4 eine 0. Es lohnt sich vor allem, wenn jemand nur einen Teil des Jahres voll verdient hat. Darum lernt die Klasse zuerst, in Zeile 4 nachzusehen."
+   },
+   {
+    "q": "Warum fehlen Berufsschule, Zweitausbildung und Kirchensteuer?",
+    "a": "Weil 45 Minuten dafür nicht reichen. Fahrten zur Berufsschule werden anders gerechnet, bei einer zweiten Ausbildung gelten eigene Regeln. Bitte sagen Sie das dazu, wenn jemand fragt."
+   },
+   {
+    "q": "Brauche ich vorher eine andere Einheit?",
+    "a": "Nein. Wer Dein erstes Gehalt schon gespielt hat, kennt Brutto, Netto und Steuerklasse VI und ist in Fall 1 und 2 schneller."
+   },
+   {
+    "q": "Geht die Einheit ohne Geräte?",
+    "a": "Ja. Drucken Sie Fälle auf Papier und für sich die Lösungen. Auf Papier gibt es nach einer falschen Antwort keinen Tipp."
+   },
+   {
+    "q": "Wer hat die Einheit geprüft, und wer steckt dahinter?",
+    "a": "Die Regeln wurden mit den genannten Quellen verglichen. Eine Prüfung durch eine Lehrkraft aus Deutschland und durch eine Steuerberatung fehlt noch. Escape 18 ist ein kostenloses Projekt aus den Niederlanden, ohne Werbung und ohne Sponsoren."
+   }
+  ],
+  "closing": "Was siehst du dir als Erstes an, wenn deine nächste Lohnsteuerbescheinigung kommt?",
+  "answers": {
+   "head": [
+    "Fall",
+    "Rätsel",
+    "Richtige Antwort"
+   ],
+   "format": "text",
+   "rows": [
+    [
+     "1",
+     "Lohnsteuer für Lena",
+     "378 € (11.600 € brutto liegen unter 12.348 €)"
+    ],
+    [
+     "1",
+     "Wer bekommt Lohnsteuer zurück?",
+     "Alles: Ada, Jette. Vielleicht ein Teil: Kian. Nichts: Milo."
+    ],
+    [
+     "1",
+     "Bonus: Abstand zum Grundfreibetrag",
+     "748 € (12.348 € minus 11.600 €)"
+    ],
+    [
+     "1",
+     "**Zettel**",
+     "**4** (Zeile 4)"
+    ],
+    [
+     "2",
+     "Antwort an Yusuf",
+     "Er muss abgeben, bis zum 31. Juli 2027."
+    ],
+    [
+     "2",
+     "Karten: Wer muss, wer darf?",
+     "Muss: Karte 1 (zwei Jobs zugleich), 2 (Arbeitslosengeld über 410 €), 4 (Brief). Darf: Karte 3 und 5."
+    ],
+    [
+     "2",
+     "Bonus: Welches Jahr geht noch?",
+     "Geht noch: 2023, 2025. Zu spät: 2021, 2022."
+    ],
+    [
+     "2",
+     "Fake-Mail (alle, ohne Stern)",
+     "Drei Warnzeichen: kein Name in der Anrede, Frist mit Drohung, Link zur Datenüberprüfung."
+    ],
+    [
+     "2",
+     "**Zettel**",
+     "**7** (Karte 1, 2 und 4)"
+    ],
+    [
+     "3",
+     "Hannahs Weg in Euro",
+     "1.330 € (20 km mal 0,38 € mal 175 Tage)"
+    ],
+    [
+     "3",
+     "Karten: einzeln oder Pauschbetrag?",
+     "Einzeln: Karte 1 (1.330 €), 3 (1.290 €). Pauschbetrag: Karte 2 (850 €), 4 (1.216 €)."
+    ],
+    [
+     "3",
+     "Bonus: Tage bis über den Pauschbetrag",
+     "162 Tage (1.231,20 €)"
+    ],
+    [
+     "3",
+     "**Zettel**",
+     "**8** (38 Cent)"
+    ],
+    [
+     "4",
+     "Antwort an Luca",
+     "Nichts bezahlen, bei ELSTER registrieren und selbst abgeben."
+    ],
+    [
+     "4",
+     "Fehler im Entwurf",
+     "Jahr 2027 (richtig: 2026), Lohnsteuer 124 € (richtig: 1.240 €), Weg 18 km (richtig: 9 km)."
+    ],
+    [
+     "4",
+     "Bonus: Preis des Service",
+     "109 € (29 € plus 80 €)"
+    ],
+    [
+     "4",
+     "**Zettel**",
+     "**0** (0 € für die Registrierung)"
+    ],
+    [
+     "",
+     "**Code des Aktenschranks**",
+     "**7048** (Reihenfolge der Checkliste: Muss oder darf, ELSTER, Zeile 4, Weg)"
+    ]
+   ],
+   "after": "**Aussage 2 und 4 stimmen, 1 und 3 nicht.** 1: Gerade wer wenig verdient und trotzdem Lohnsteuer gezahlt hat, bekommt oft alles zurück. 2: Dann ist es Pflicht, mit Frist im Juli. 3: Die Kosten machen nur das Einkommen für die Steuer kleiner. 4: Registrieren und Abgeben bei ELSTER kosten nichts."
+  }
+ }
+}

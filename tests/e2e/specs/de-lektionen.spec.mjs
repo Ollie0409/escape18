@@ -14,7 +14,7 @@ const DUTCH = /\b(zaak|zaken|puzzel|briefje|archiefkast|leerling(en)?|docent|twe
 async function teacher(page, slug) {
   await page.goto(SITE() + slug + '/#docent');
   await expect(page.locator('[data-act="t-share"]')).toHaveCount(0);
-  await expect(page.locator('#tshare')).toContainText('Diese Lektion sendet nichts');
+  await expect(page.locator('#tshare')).toContainText('Diese Einheit sendet nichts');
   await page.locator('[data-act="t-start"]').click();
   return 'http://' + (await page.locator('#tlink').evaluate(el => [...el.childNodes].filter(n => !(n.classList && n.classList.contains('sr'))).map(n => n.textContent).join(''))).replace(/\s/g, '');
 }
@@ -27,7 +27,7 @@ for (const [slug, X] of Object.entries(LESSONS)) {
     for (const f of ['lessons.json', 'sitemap.xml', 'lessen.html', 'index.html', 'mbo.html', 'docenten/index.html', 'leerlijn.html']) expect(fs.readFileSync(REPO + '/' + f, 'utf8'), f).not.toContain(slug);
     await page.goto(SITE() + slug + '/');
     expect(await page.evaluate(() => document.documentElement.lang)).toBe('de');
-    for (const s of ['So geht es', 'Nach dieser Lektion könnt ihr', 'Der Aktenschrank, mit 4 Ziffern', 'Diese Lektion sendet nichts']) await expect(page.locator('#app')).toContainText(s);
+    for (const s of ['So geht es', 'Nach dieser Einheit könnt ihr', 'Der Aktenschrank, mit 4 Ziffern', 'Diese Einheit sendet nichts']) await expect(page.locator('#app')).toContainText(s);
     const L = await lessonData(page), txt = JSON.stringify(L);
     expect(L.title).toBe(X.title); expect(L.lang).toBe('de');
     for (const [k, s] of Object.entries(L.sources)) { expect(s.url, k).toMatch(OFFICIAL); expect(['2026-12-11', '2026-12-19', '2026-12-23'], k).toContain(s.checked); }
@@ -75,7 +75,7 @@ for (const [slug, X] of Object.entries(LESSONS)) {
     const route = slug === 'de-erstes-gehalt' ? 'start' : 'paket', start = slug === 'de-erstes-gehalt' ? '2027-09-01' : '2027-02-06'; // 6 Feb plus 14 days is a Saturday: Monday counts
     await page.locator(`[name="v13route"][value="${route}"]`).check(); await page.locator('#v13start').fill(start); await page.locator(`[name="v13date"][value="${T.key[route]}"]`).check();
     await page.locator('form[data-v13form="tr"] button[type="submit"]').click();
-    await expect(page.locator('#v13your')).toContainText(slug === 'de-erstes-gehalt' ? 'Mittwoch, 15. September 2027' : 'Montag, 22. Februar 2027');
+    await expect(page.locator('#v13your')).toContainText(slug === 'de-erstes-gehalt' ? 'Dienstag, 14. September 2027' : 'Montag, 22. Februar 2027');
     await page.locator('[name="v13step"]').first().check(); await page.locator('#v13when').fill('2029-03-01');
     await page.locator('form[data-v13form="plan"] button[type="submit"]').click();
     await expect(page.locator('#v13card')).toContainText('Donnerstag, 1. März 2029');
@@ -118,4 +118,13 @@ test('German demo: status page, Impressum and Datenschutz are honest drafts', as
   await page.goto(SITE() + 'de-akte-azubi/stand.html');
   await expect(page.locator('tr', { hasText: 'Von einer deutschen Lehrkraft gelesen' })).toContainText('Nein');
   await expect(page.locator('tr', { hasText: 'Rechtsanwältin' })).toContainText('Nein');
+});
+
+test('German engine: on a phone the locks stay inside the header, also with a bonus star', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto(SITE() + 'de-erstes-gehalt/');
+  const L = await lessonData(page);
+  await playLesson(page, L, { bonus: true, stopAt: 'lock' });
+  const r = await page.evaluate(() => { const h = document.querySelector('.esc-hud').getBoundingClientRect(), all = [...document.querySelectorAll('.esc-hud *')].filter(e => e.offsetWidth && !e.closest('.sr') && !e.classList.contains('sr')).map(e => e.getBoundingClientRect()); return { h: [h.left, h.right], left: Math.min(...all.map(x => x.left)), right: Math.max(...all.map(x => x.right)) }; });
+  expect(r.left).toBeGreaterThanOrEqual(r.h[0]); expect(r.right).toBeLessThanOrEqual(r.h[1] + 1);
 });

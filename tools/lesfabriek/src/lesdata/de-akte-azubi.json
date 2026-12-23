@@ -286,7 +286,7 @@
   {
    "id": "f1-vertrag",
    "title": "Der Ausbildungsvertrag",
-   "where": "Mittwoch, 14. April 2027, 14:05 Uhr",
+   "where": "Mi., 14. April 2027, 14:05 Uhr",
    "intro": "Aylin (19) soll am Freitag ihren Vertrag unterschreiben. Sie bittet euch, vorher draufzuschauen.",
    "docs": {
     "aylin": {
@@ -506,7 +506,7 @@
   {
    "id": "f2-paket",
    "title": "Das Paket",
-   "where": "Mittwoch, 14. April 2027, 14:20 Uhr",
+   "where": "Mi., 14. April 2027, 14:20 Uhr",
    "intro": "Jonas (18) hat Sneaker bestellt. Sie drücken. Kann er sie noch zurückgeben?",
    "docs": {
     "versand": {
@@ -878,7 +878,7 @@
   {
    "id": "f3-raten",
    "title": "Später bezahlen",
-   "where": "Mittwoch, 14. April 2027, 14:35 Uhr",
+   "where": "Mi., 14. April 2027, 14:35 Uhr",
    "intro": "Emre (21) braucht einen Laptop für die Berufsschule. Der Shop bietet Raten an.",
    "docs": {
     "angebot": {
@@ -1144,7 +1144,7 @@
     }
    },
    "v13": {
-    "stakes": "Drei kleine Raten sehen harmlos aus. Zusammen können sie Emres Monat sprengen.",
+    "stakes": "Drei kleine Raten sehen harmlos aus. Zusammen können sie Emres Budget sprengen.",
     "example": [
      "Ein Handy kostet sofort 240 €.",
      "Mit Raten: 10 mal 26 €.",
@@ -1156,7 +1156,7 @@
   {
    "id": "f4-schufa",
    "title": "Die Schufa-Daten",
-   "where": "Mittwoch, 14. April 2027, 14:50 Uhr",
+   "where": "Mi., 14. April 2027, 14:50 Uhr",
    "intro": "Lea (20) hat eine Datenkopie angefordert. Darin stehen auch falsche Einträge.",
    "docs": {
     "leasliste": {
@@ -2341,7 +2341,7 @@
    ]
   }
  },
- "lessonVersion": "2.1",
+ "lessonVersion": "2.2",
  "changes": [
   {
    "v": "1.0",
@@ -2357,6 +2357,11 @@
    "v": "2.1",
    "date": "2026-12-23",
    "text": "Neuer Titel: Akte Azubi. Nach einer Überprüfung: Sprache überarbeitet, Folgen von Vertragsfehlern genauer (§ 25 BBiG), Quelle für Bahn- und Flugtickets ergänzt, zwei Fragen im Start- und Endcheck ersetzt, drei erfundene Firmennamen geändert."
+  },
+  {
+   "v": "2.2",
+   "date": "2026-12-23",
+   "text": "Für die Einheit steht jetzt überall dasselbe Wort."
   }
  ],
  "sources": {

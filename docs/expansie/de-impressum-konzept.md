@@ -1,6 +1,6 @@
 # Impressum (Entwurf)
 
-Entwurf vom 19. Dezember 2026. Nicht freigegeben und nicht veröffentlicht. Alles in eckigen Klammern ist ein Platzhalter; das entscheidet Olivier (Expansionsplan v2, Entscheidungen 3 und 6). Keine Rechtsberatung; vor der Veröffentlichung prüfen lassen.
+Entwurf vom 19. Dezember 2026. Nicht freigegeben und nicht veröffentlicht. Alles in eckigen Klammern ist ein Platzhalter, noch offen. Keine Rechtsberatung; vor der Veröffentlichung prüfen lassen.
 
 ## Angaben gemäß § 5 DDG
 
@@ -22,8 +22,8 @@ Stiftung nach niederländischem Recht (stichting)
 
 - Das Angebot ist kostenlos, ohne Werbung und ohne Sponsoren.
 - Unterrichtsmaterial, keine Finanz- oder Rechtsberatung. Jede Regel und jeder Betrag hat eine Quelle und ein Datum.
-- [KI-Satz nach Freigabe: "Diese Lektion wurde mit Hilfe künstlicher Intelligenz (Claude von Anthropic) erstellt. Jede Regel und jeder Betrag wurde mit Quelle und Datum von einer zweiten, unabhängigen Prüfung kontrolliert und von einer Lehrkraft gelesen."]
-- Lizenz der Lektionen: CC BY-NC-SA 4.0.
+- [KI-Satz nach Freigabe: "Diese Einheit wurde mit Hilfe künstlicher Intelligenz (Claude von Anthropic) erstellt. Jede Regel und jeder Betrag wurde mit Quelle und Datum von einer zweiten, unabhängigen Prüfung kontrolliert und von einer Lehrkraft gelesen."]
+- Lizenz der Einheiten: CC BY-NC-SA 4.0.
 - Fehler gefunden? Bitte an [Projekt-E-Mail].
 
 ---

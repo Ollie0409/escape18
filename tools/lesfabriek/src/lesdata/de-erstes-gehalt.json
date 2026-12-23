@@ -48,23 +48,23 @@
   "A": [
    {
     "id": "A1",
-    "prompt": "Eine Abrechnung zeigt 900 € brutto und 190 € Abzüge. Wie viel wird ausgezahlt?",
+    "prompt": "Im Vertrag stehen 900 € brutto. Was kommt auf dein Konto?",
     "options": [
      [
       "a",
-      "Es sind 1.090 €"
+      "Genau 900 €"
      ],
      [
       "b",
-      "Es sind 900 €"
+      "Mehr: brutto plus Zuschläge"
      ],
      [
       "c",
-      "Es sind 710 €"
+      "Weniger: brutto minus Abzüge"
      ],
      [
       "d",
-      "Es sind 190 €"
+      "Weniger: das entscheidet die Kasse"
      ]
     ],
     "correct": "c"
@@ -166,23 +166,23 @@
   "B": [
    {
     "id": "B1",
-    "prompt": "Eine Abrechnung zeigt 1.100 € brutto und 230 € Abzüge. Wie viel wird ausgezahlt?",
+    "prompt": "Im Vertrag stehen 1.100 € brutto. Was kommt auf dein Konto?",
     "options": [
      [
       "a",
-      "Es sind 1.100 €"
+      "Genau 1.100 €"
      ],
      [
       "b",
-      "Es sind 870 €"
+      "Weniger: brutto minus Abzüge"
      ],
      [
       "c",
-      "Es sind 1.330 €"
+      "Mehr: brutto plus Zuschläge"
      ],
      [
       "d",
-      "Es sind 230 €"
+      "Weniger: das entscheidet die Kasse"
      ]
     ],
     "correct": "b"
@@ -220,7 +220,7 @@
      ],
      [
       "b",
-      "Er ist über den Betrieb unfallversichert"
+      "Er ist über den Betrieb krankenversichert"
      ],
      [
       "c",
@@ -235,23 +235,23 @@
    },
    {
     "id": "B4",
-    "prompt": "Welche Versicherung ist laut Verbraucherzentrale überflüssig?",
+    "prompt": "Lena beginnt ihre erste Ausbildung. Ein Vermittler bietet ihr eine Privathaftpflicht an. Was prüft sie zuerst?",
     "options": [
      [
       "a",
-      "Die Versicherung für das Handy"
+      "Ob sie im Vertrag ihrer Eltern mitversichert ist"
      ],
      [
       "b",
-      "Die Versicherung für Schäden an anderen"
+      "Ob der Vermittler heute einen Rabatt gibt"
      ],
      [
       "c",
-      "Die Versicherung für Arzt und Klinik"
+      "Ob ihre Krankenkasse die Haftpflicht übernimmt"
      ],
      [
       "d",
-      "Die Versicherung bei Berufsunfähigkeit"
+      "Ob der Betrieb die Haftpflicht für sie abschließt"
      ]
     ],
     "correct": "a"
@@ -286,7 +286,7 @@
   {
    "id": "g1-abrechnung",
    "title": "Die Abrechnung",
-   "where": "Montag, 30. August 2027, 13:05 Uhr",
+   "where": "Mo., 30. August 2027, 13:05 Uhr",
    "intro": "Mia (18) hat ihre erste Abrechnung. „Da stimmt doch was nicht“, sagt sie. Sie hat recht.",
    "docs": {
     "akte": {
@@ -581,7 +581,7 @@
   {
    "id": "g2-steuer",
    "title": "Die Steuer-ID",
-   "where": "Montag, 30. August 2027, 13:20 Uhr",
+   "where": "Mo., 30. August 2027, 13:20 Uhr",
    "intro": "Can (17) ist sauer: Bei ihm gehen 110 € Lohnsteuer ab, bei allen anderen 0 €.",
    "docs": {
     "can": {
@@ -626,7 +626,7 @@
      ],
      [
       "r5",
-      "Minijob: 2027 im Durchschnitt höchstens 633 € im Monat. Neben der Ausbildung ist ein Minijob erlaubt."
+      "Minijob: 2027 höchstens 633 € im Monat. Neben der Ausbildung ist ein Minijob erlaubt."
      ]
     ]
    },
@@ -678,6 +678,16 @@
        "me",
        "Ihr",
        "Frag beim Bundeszentralamt für Steuern nach, auf bzst.de. Oder geh mit deinem Ausweis zum Finanzamt."
+      ],
+      [
+       "them",
+       "Can",
+       "Und die 110 € von diesem Monat?"
+      ],
+      [
+       "me",
+       "Ihr",
+       "Frag das Lohnbüro, ob es die Abrechnung korrigiert. Sonst kannst du zu viel bezahlte Steuer mit der Steuererklärung zurückbekommen."
       ]
      ],
      "afterLabel": "Chat mit Can",
@@ -687,7 +697,9 @@
       "elstamNrw",
       "idnrNrw",
       "faqElstam",
-      "bzstId"
+      "bzstId",
+      "estg41c",
+      "estg36"
      ],
      "level": 1
     },
@@ -697,7 +709,7 @@
      "layout": "kaarten",
      "docs": [],
      "prompt": "Steuerklasse I oder VI?",
-     "task": "Legt jede Karte in das richtige Fach. Alle fünf sind ledig.",
+     "task": "Legt jede Karte in das richtige Fach. Alle sind ledig.",
      "buckets": [
       [
        "eins",
@@ -792,7 +804,7 @@
    "clue": "Zählt die Nummern der Karten mit Klasse VI zusammen. Schreibt die Ziffer auf.",
    "remember": "Such deine Steuer-ID, bevor du anfängst. Steht bei deinem einzigen Job Klasse VI? Dann fehlt dem Betrieb etwas. Frag gleich nach.",
    "teacherNote": "Achten Sie darauf, dass niemand die eigene Steuer-ID zeigt oder aufschreibt. Es reicht zu wissen, wo man sie findet.",
-   "teacherDetail": "Merkblatt ELStAM der Finanzverwaltung NRW (Stand 09/2025): Der Arbeitgeber braucht Steuer-ID, Geburtsdatum und die Angabe, ob es das erste oder ein weiteres Dienstverhältnis ist; fehlen sie, ist nach Steuerklasse VI abzurechnen. LBV NRW (Stand 12/2024): Neueinstellungen ohne mitgeteilte IdNr werden ab Beginn der Beschäftigung mit Steuerklasse VI gespeichert; ausgenommen sind Fälle mit einer besonderen Bescheinigung für den Lohnsteuerabzug auf Papier. Die 110 € im Fall sind ein erfundenes Beispiel. Wie Can zu viel gezahlte Lohnsteuer zurückbekommt, klärt er mit dem Lohnbüro oder dem Finanzamt; die Einheit sagt dazu bewusst nichts. Die Steuer-ID hat 11 Ziffern, kommt nach der Geburt oder dem Zuzug per Brief und bleibt ein Leben lang gleich. Verloren? Sie steht im Steuerbescheid und auf der Lohnsteuerbescheinigung; sonst hilft das Finanzamt am Wohnort (mit Ausweis) oder das Formular des Bundeszentralamts für Steuern. Minijob: Ab Januar 2027 liegt die Grenze bei 633 € im Monat, weil der Mindestlohn auf 14,60 € steigt. Neben einer Ausbildung ist ein Minijob mit Verdienstgrenze möglich; ein zweiter zählt mit der Ausbildung zusammen. Der gesetzliche Mindestlohn gilt ab 18 Jahren und nicht für die Ausbildung selbst (Bundesregierung, 16. Dezember 2026).",
+   "teacherDetail": "Merkblatt ELStAM der Finanzverwaltung NRW (Stand 09/2025): Der Arbeitgeber braucht Steuer-ID, Geburtsdatum und die Angabe, ob es das erste oder ein weiteres Dienstverhältnis ist; fehlen sie, ist nach Steuerklasse VI abzurechnen. LBV NRW (Stand 12/2024): Neueinstellungen ohne mitgeteilte IdNr werden ab Beginn der Beschäftigung mit Steuerklasse VI gespeichert; ausgenommen sind Fälle mit einer besonderen Bescheinigung für den Lohnsteuerabzug auf Papier. Die 110 € im Fall sind ein erfundenes Beispiel. Zu viel einbehaltene Lohnsteuer kann der Betrieb bei einer späteren Abrechnung ändern (§ 41c EStG); sonst wird sie in der Veranlagung angerechnet (§ 36 EStG). Die Steuer-ID hat 11 Ziffern, kommt nach der Geburt oder dem Zuzug per Brief und bleibt ein Leben lang gleich. Verloren? Sie steht im Steuerbescheid und auf der Lohnsteuerbescheinigung; sonst hilft das Finanzamt am Wohnort (mit Ausweis) oder das Formular des Bundeszentralamts für Steuern. Minijob: Ab Januar 2027 liegt die Grenze bei 633 € im Monat, weil der Mindestlohn auf 14,60 € steigt. Neben einer Ausbildung ist ein Minijob mit Verdienstgrenze möglich; ein zweiter zählt mit der Ausbildung zusammen. Der gesetzliche Mindestlohn gilt ab 18 Jahren und nicht für die Ausbildung selbst (Bundesregierung, 16. Dezember 2026).",
    "discuss": [
     "Warum gibt es für einen zweiten Job eine eigene Steuerklasse?"
    ],
@@ -823,7 +835,7 @@
     }
    },
    "v13": {
-    "stakes": "Ein vergessener Zettel kostet Can jeden Monat 110 €.",
+    "stakes": "Ein vergessener Zettel hält jeden Monat 110 € von Cans Geld zurück.",
     "example": [
      "Ida: Ausbildung, ledig, kein anderer Job.",
      "Steuer-ID und Geburtsdatum liegen im Lohnbüro.",
@@ -889,7 +901,7 @@
   {
    "id": "g3-kasse",
    "title": "Die Krankenkasse",
-   "where": "Montag, 30. August 2027, 13:35 Uhr",
+   "where": "Mo., 30. August 2027, 13:35 Uhr",
    "intro": "Sofia (19) fängt am Mittwoch, 1. September, an. Bis jetzt war sie über ihre Mutter versichert.",
    "docs": {
     "sofia": {
@@ -955,7 +967,7 @@
      ],
      [
       "r2",
-      "Du wählst die Kasse selbst. Sag es dem Betrieb spätestens 2 Wochen nach dem Start. Sonst meldet er dich an."
+      "Du wählst die Kasse selbst. Sag es dem Betrieb spätestens 2 Wochen nach dem Start. Sonst meldet er dich bei deiner letzten Kasse an."
      ],
      [
       "r3",
@@ -1006,8 +1018,8 @@
       ]
      },
      "retry": "Was ändert sich, wenn Sofia Geld vom Betrieb bekommt?",
-     "consequence": "Dann entscheidet am Ende jemand anderes für Sofia.",
-     "hint": "Die Grenze von 25 Jahren gilt zum Beispiel in der Schule. Lest Regel 1.",
+     "consequence": "Dann bleibt Sofia bei der alten Kasse, ohne selbst gewählt zu haben.",
+     "hint": "Die Grenze von 25 Jahren gilt zum Beispiel für Schule oder Studium, ohne eigene Vergütung. Lest Regel 1.",
      "after": [
       [
        "them",
@@ -1017,7 +1029,7 @@
       [
        "me",
        "Ihr",
-       "Spätestens 2 Wochen nach dem Start, also bis zum 15. September. Mach es lieber vorher."
+       "In den ersten 2 Wochen, also spätestens am 14. September. Mach es lieber vor dem Start."
       ]
      ],
      "afterLabel": "Chat mit Sofia",
@@ -1068,7 +1080,7 @@
       ]
      },
      "retry": "Welche Kassen haben eine Filiale? Und was kosten sie in 12 Monaten?",
-     "consequence": "Bei dieser Kasse geht ein Wunsch von Sofia nicht auf.",
+     "consequence": "Bei dieser Kasse wird ein Wunsch von Sofia nicht erfüllt.",
      "hint": "15 mal 12 und 22 mal 12: Was liegt unter 200?",
      "explain": "Lippe-Kasse: 12 mal 15 € sind 180 €, und es gibt eine Filiale. Die Ruhrkasse kostet 264 € im Jahr.",
      "short": "Kasse für Sofia",
@@ -1113,7 +1125,7 @@
    "clue": "Wie viele Wochen nach dem Start hat Sofia höchstens Zeit? Schreibt die Ziffer auf.",
    "remember": "Such dir vor dem ersten Tag eine Krankenkasse aus: Zusatzbeitrag und Service vergleichen. Dann sag sie dem Betrieb.",
    "teacherNote": "Nennen Sie keine echte Krankenkasse als Tipp. Ein Vergleich gehört dazu, eine Empfehlung nicht. Fragen Sie nicht nach Krankheiten.",
-   "teacherDetail": "SGB V § 5 Abs. 1 Nr. 1: Wer gegen Arbeitsentgelt zur Berufsausbildung beschäftigt ist, ist versicherungspflichtig; damit endet die Familienversicherung (§ 10 SGB V). Die Altersgrenzen der Familienversicherung: 18 Jahre, 23 Jahre ohne Erwerbstätigkeit, 25 Jahre in Schul- oder Berufsausbildung ohne eigene Versicherungspflicht. § 175 Abs. 3 SGB V: Angabe der gewählten Kasse spätestens zwei Wochen nach Beginn der Versicherungspflicht; sonst meldet der Arbeitgeber bei der letzten Krankenkasse an. Die drei Kassen sind erfunden, die Beträge aber realistisch: Bei 1.000 € brutto kostet die Hälfte des Zusatzbeitrags im Durchschnitt 14,50 € (2,9 %), bei der günstigsten Kasse der Liste vom 11. Dezember 2026 rund 11 € (2,18 %), bei der teuersten rund 22 € (4,39 %). Kassen können ihren Zusatzbeitrag zum Jahreswechsel ändern; dann gibt es ein Sonderkündigungsrecht. Wechsel: neue Kasse wählen, sie kündigt bei der alten; Frist zwei Monate zum Monatsende; Bindung in der Regel 12 Monate.",
+   "teacherDetail": "SGB V § 5 Abs. 1 Nr. 1: Wer gegen Arbeitsentgelt zur Berufsausbildung beschäftigt ist, ist versicherungspflichtig; damit endet die Familienversicherung (§ 10 SGB V). Die Altersgrenzen der Familienversicherung: 18 Jahre, 23 Jahre ohne Erwerbstätigkeit, 25 Jahre in Schul- oder Berufsausbildung ohne eigene Versicherungspflicht. § 175 Abs. 3 SGB V: Angabe der gewählten Kasse spätestens zwei Wochen nach Beginn der Versicherungspflicht; sonst meldet der Arbeitgeber bei der letzten Krankenkasse an. Die Wahl erklärt man gegenüber der gewählten Kasse (§ 175 Abs. 1 SGB V). Die Einheit nennt als letzten Tag vorsichtshalber den 14. September. Die drei Kassen sind erfunden, die Beträge aber realistisch: Bei 1.000 € brutto kostet die Hälfte des Zusatzbeitrags im Durchschnitt 14,50 € (2,9 %), bei der günstigsten Kasse der Liste vom 11. Dezember 2026 rund 11 € (2,18 %), bei der teuersten rund 22 € (4,39 %). Kassen können ihren Zusatzbeitrag zum Jahreswechsel ändern; dann gibt es ein Sonderkündigungsrecht. Wechsel: neue Kasse wählen, sie kündigt bei der alten; Frist zwei Monate zum Monatsende; Bindung in der Regel 12 Monate.",
    "discuss": [
     "Was ist euch bei einer Krankenkasse wichtiger: Preis oder Service?"
    ],
@@ -1145,19 +1157,19 @@
     }
    },
    "v13": {
-    "stakes": "Wer sich nicht meldet, landet bei einer Kasse, die jemand anderes ausgesucht hat.",
+    "stakes": "Wer sich nicht meldet, bleibt bei der alten Kasse, ohne zu vergleichen.",
     "example": [
      "Paul startet am 1. August.",
      "Regel 2: spätestens 2 Wochen nach dem Start.",
-     "Der 1. August plus 2 Wochen ist der 15. August.",
-     "Also: bis zum 15. August Bescheid sagen."
+     "Die ersten 2 Wochen enden am 14. August.",
+     "Also: spätestens am 14. August Bescheid sagen."
     ]
    }
   },
   {
    "id": "g4-paket",
    "title": "Das Rundum-Paket",
-   "where": "Montag, 30. August 2027, 13:50 Uhr",
+   "where": "Mo., 30. August 2027, 13:50 Uhr",
    "intro": "Noah (18) hat sein erstes Gehalt. Schon meldet sich jemand, der ihm Versicherungen verkaufen will.",
    "docs": {
     "angebot": {
@@ -1194,7 +1206,7 @@
        "Laufzeit: 3 Jahre. Nur heute zu diesem Preis!"
       ]
      ],
-     "plain": "Privathaftpflicht: zahlt, wenn du aus Versehen anderen einen Schaden machst.",
+     "plain": "Privathaftpflicht: zahlt, wenn du aus Versehen bei anderen einen Schaden verursachst. Unfallversicherung im Paket: eine private Versicherung. Sie ist nicht die Unfallversicherung aus Fall 1, die der Betrieb zahlt.",
      "tab": "Das Angebot"
     },
     "noah": {
@@ -1235,7 +1247,7 @@
      ],
      [
       "r4",
-      "Handyversicherung und Reisegepäck: Die Verbraucherzentrale hält sie für überflüssig."
+      "Handyversicherung und Reisegepäck: Die Verbraucherzentrale rät davon ab."
      ],
      [
       "r5",
@@ -1321,7 +1333,7 @@
       "angebot"
      ],
      "prompt": "Was antwortet ihr Noah?",
-     "task": "Er schreibt aus der Küche. Ihr habt eine Nachricht.",
+     "task": "Er schreibt aus der Küche. Ihr könnt ihm eine Nachricht schicken.",
      "options": [
       [
        "a",
@@ -1333,7 +1345,7 @@
       ],
       [
        "c",
-       "Unterschreib heute nichts. Sieh erst bei deinen Eltern nach."
+       "Unterschreib heute nichts. Klär erst, was du schon hast."
       ],
       [
        "d",
@@ -1359,7 +1371,7 @@
       [
        "me",
        "Ihr",
-       "Dann widerruf schnell und schriftlich. Bei den meisten Versicherungen hast du dafür 14 Tage."
+       "Dann widerrufe schnell und schriftlich. Bei den meisten Versicherungen hast du dafür 14 Tage."
       ]
      ],
      "afterLabel": "Chat mit Noah",
@@ -1425,7 +1437,7 @@
      ]
     ],
     "correct": "b",
-    "fix": "Sofia wählt selbst. Meldet sie nichts, meldet der Betrieb sie an.",
+    "fix": "Sofia wählt selbst. Meldet sie nichts, meldet der Betrieb sie bei ihrer letzten Kasse an.",
     "sources": [
      "sgb5_175"
     ],
@@ -1505,7 +1517,7 @@
   "ranks": [
    [
     0,
-    "Praktikum"
+    "Schnuppertag"
    ],
    [
     60,
@@ -1546,7 +1558,7 @@
   "swipe": true,
   "mail": {
    "id": "b-mail",
-   "intro": "Pling! Tom leitet ein Jobangebot weiter: „500 € in der Woche, nur mit dem Handy. Mach ich das?“",
+   "intro": "Pling! Tom leitet ein Jobangebot weiter: „500 € in der Woche, nur mit dem Handy. Soll ich das machen?“",
    "task": "Tippt die 5 Stellen an, an denen ihr den Fake erkennt. Die Mail hat eine eigene Uhr. Die Uhr der Schlange wartet.",
    "stamp": "Übung: Das ist ein Fake-Angebot. Die Firma gibt es nicht.",
    "n": 5,
@@ -1699,7 +1711,7 @@
     "type": "tf",
     "text": "Neben der Ausbildung ist ein Minijob erlaubt.",
     "answer": true,
-    "fix": "Die Aussage stimmt: 2027 bis im Durchschnitt 633 € im Monat.",
+    "fix": "Die Aussage stimmt: 2027 bis 633 € im Monat.",
     "sources": [
      "minijobAzubi",
      "drvMinijob"
@@ -1731,7 +1743,7 @@
     "type": "tf",
     "text": "Deine Krankenkasse sucht immer der Betrieb aus.",
     "answer": false,
-    "fix": "Die Aussage stimmt nicht: Du wählst selbst. Nur wenn du nichts sagst, meldet er dich an.",
+    "fix": "Die Aussage stimmt nicht: Du wählst selbst. Sagst du nichts, meldet er dich bei deiner letzten Kasse an.",
     "sources": [
      "sgb5_175"
     ]
@@ -1939,7 +1951,7 @@
      ],
      [
       "d15",
-      "15. September"
+      "14. September"
      ],
      [
       "ende",
@@ -2124,7 +2136,7 @@
   "Was machst du zuerst: vor dem ersten Tag, am ersten Tag oder am Monatsende?"
  ],
  "plan": {
-  "intro": "Wähle eine Sache. Setze einen Zeitpunkt.",
+  "intro": "Wähle eine Sache. Leg fest, bis wann.",
   "when": [
    "ich eine Ausbildung oder einen Job anfange",
    "ich meine nächste Abrechnung bekomme",
@@ -2171,7 +2183,7 @@
     "lines": 1
    },
    {
-    "label": "Dafür ist es gut:",
+    "label": "Das bringt es mir:",
     "lines": 1
    }
   ],
@@ -2273,7 +2285,7 @@
     "police": "Widerruf möglich bis"
    },
    "why": {
-    "start": "Krankenkasse nennen: spätestens 2 Wochen nach dem Start. Das ist Regel 2 in Fall 3.",
+    "start": "Krankenkasse nennen: in den ersten 2 Wochen nach dem Start. Das ist Regel 2 in Fall 3.",
     "kasse": "Neue Kasse: meist 12 Monate Bindung. Das ist Regel 5 in Fall 3.",
     "police": "Die meisten Versicherungen: 14 Tage Widerruf. Das ist Regel 5 in Fall 4."
    },
@@ -2281,6 +2293,11 @@
     "start": "Das ist schon vorbei. Frag im Lohnbüro, wo du angemeldet bist.",
     "kasse": "Du kannst wieder wechseln, wenn du willst. Vergleiche in Ruhe.",
     "police": "Die Frist ist vorbei. Frag bei der Verbraucherzentrale, was noch geht."
+   },
+   "addRoute": {
+    "start": {
+     "d": 13
+    }
    }
   },
   "plan": {
@@ -2304,7 +2321,7 @@
    ]
   }
  },
- "lessonVersion": "1.1",
+ "lessonVersion": "1.2",
  "changes": [
   {
    "v": "1.0",
@@ -2315,6 +2332,11 @@
    "v": "1.1",
    "date": "2026-12-23",
    "text": "Sprache der Lehrkrafttexte und Aufgaben überarbeitet."
+  },
+  {
+   "v": "1.2",
+   "date": "2026-12-23",
+   "text": "Nach einer Überprüfung: Anmeldung bei der Krankenkasse genauer (§ 175 SGB V), letzter Tag 14. September, drei Fragen im Start- und Endcheck ersetzt, Weg zum Geld bei falscher Steuerklasse ergänzt, Sprache überarbeitet."
   }
  ],
  "sources": {
@@ -2397,7 +2419,7 @@
    "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
   },
   "minijobAzubi": {
-   "name": "Minijob-Zentrale, Minijob neben der Ausbildung",
+   "name": "Minijob-Zentrale, Minijob im Ausbildungsbetrieb",
    "url": "https://www.minijob-zentrale.de/DE/meta/faq-bereich/schule-ausbildung-und-studium/_109_minijob_im_ausbildungsbetrieb/faq_109_minijob_im_ausbildungsbetrieb.html",
    "checked": "2026-12-23",
    "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
@@ -2477,6 +2499,18 @@
   "bpbLaender": {
    "name": "Bundeszentrale für politische Bildung, Bundesländer",
    "url": "https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/319981/bundeslaender-foederalismus",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "estg41c": {
+   "name": "EStG § 41c, Änderung des Lohnsteuerabzugs",
+   "url": "https://www.gesetze-im-internet.de/estg/__41c.html",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "estg36": {
+   "name": "EStG § 36, Entstehung und Tilgung der Einkommensteuer",
+   "url": "https://www.gesetze-im-internet.de/estg/__36.html",
    "checked": "2026-12-23",
    "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
   }
@@ -2649,7 +2683,7 @@
     [
      "3",
      "Antwort an Sofia",
-     "Das Lohnbüro hat recht: selbst eine Kasse aussuchen, spätestens bis 15. September nennen."
+     "Das Lohnbüro hat recht: selbst eine Kasse aussuchen, spätestens bis 14. September nennen."
     ],
     [
      "3",
@@ -2674,7 +2708,7 @@
     [
      "4",
      "Antwort an Noah",
-     "Heute nichts unterschreiben, erst bei den Eltern nachsehen."
+     "Heute nichts unterschreiben, erst klären, was er schon hat."
     ],
     [
      "4",

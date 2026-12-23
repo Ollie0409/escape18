@@ -10,7 +10,7 @@ Per naam één websearch (alleen paginatitels en links gezien). Dit is geen merk
 | Paketblitz | Geen treffer | Blijft |
 | Technikbude | Geen treffer | Blijft |
 | Zahlfix | Geen treffer | Blijft |
-| Kreditwerk | Geen treffer | Blijft (reviewer vermoedt bestaande firma's: nog nakijken) |
+| Kreditwerk | Geen treffer | Blijft (tweede zoekopdracht: ook niets) |
 | Ruhrtal Bank | Geen treffer met deze naam | Blijft |
 | Nordbank | Zoekresultaat zonder treffer; uit eigen kennis: HSH Nordbank was een Duitse bank | Vervangen door Möwenbank |
 | Rheinkasse | Geen treffer | Blijft |
