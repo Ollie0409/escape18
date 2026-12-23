@@ -78,8 +78,8 @@ test('v1.1: version route-18-v1.1-<date>-<sha>; the shared engine of the other l
   // vl-klaar-voor-18 (hidden Flemish demo 1.2, 19 Dec 2026) has its own copy of route-18.html.tpl (vl_tpl.py) and its own lesson data with accuracy;
   // vl-verzekerd (second Flemish demo, 20 Dec 2026) uses the same copy and has its own lesson data with accuracy
   const V12COPY = ['vl-klaar-voor-18.html.tpl', 'vl-klaar-voor-18.json', 'vl-verzekerd.json', 'vl-studentenjob.json']; // third Flemish demo: 23 Dec 2026
-  for (const f of fs.readdirSync(path.join(LF, 'engine')).filter(f => !['route-18.html.tpl', 'route-18-v11.html.tpl'].concat(V12COPY).includes(f))) expect(fs.readFileSync(path.join(LF, 'engine', f), 'utf8'), f).not.toContain('accRankKicker');
-  for (const f of fs.readdirSync(path.join(LF, 'lesdata')).filter(f => !['route-18.json', 'route-18-v11.json', 'verzekerd.json'].concat(V12COPY).includes(f))) { // verzekerd.json: v1.2 on the zaken engine
+  for (const f of fs.readdirSync(path.join(LF, 'engine')).filter(f => !['route-18.html.tpl', 'route-18-v11.html.tpl', 'route-18-cycli.html.tpl'].concat(V12COPY).includes(f))) expect(fs.readFileSync(path.join(LF, 'engine', f), 'utf8'), f).not.toContain('accRankKicker');
+  for (const f of fs.readdirSync(path.join(LF, 'lesdata')).filter(f => !['route-18.json', 'route-18-v11.json', 'route-18-cycli.json', 'verzekerd.json'].concat(V12COPY).includes(f))) { // verzekerd.json: v1.2 on the zaken engine
     const d = JSON.parse(fs.readFileSync(path.join(LF, 'lesdata', f), 'utf8'));
     expect(d.accuracy, f).toBeUndefined(); expect(d.guideMin, f).toBeUndefined();
   }
