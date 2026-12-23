@@ -2,6 +2,12 @@
 
 Klaar om te kopiëren. Niets is verstuurd. Olivier stuurt zelf, want het zijn persoonlijke contacten of formulieren op zijn naam. Bijlagen: map "leespakket" (les als los bestand, naleesblad, leerkrachtenblad, pakket van drie bladen).
 
+## 0. Eerst dit bericht: de lesstarters (een kwartier lezen)
+
+> Hey! Ken jij een leerkracht economie, PAV of MAVO in Vlaanderen, bijvoorbeeld van je oude school? We hebben drie gratis lesstarters van 7 minuten gemaakt: de klas stemt over stellingen als "Ben je 17? Dan mag een betaaldienst je geen consumentenkrediet geven." Over achteraf betalen, op kot en studentenjobs. Ik zoek iemand die ze een kwartiertje bekijkt: klopt het, en klinkt het Vlaams? Wil jij dit doorsturen?
+
+Bijlage: "Lesstarters Vlaanderen.zip". Zegt de leerkracht ja, dan volgt eventueel de vraag om een volledige les te lezen (hieronder).
+
 ## 1. Aan een Vlaamse student of vriend (WhatsApp)
 
 > Hey! Vraagje: ken jij een leerkracht economie, PAV of burgerschap in Vlaanderen, bijvoorbeeld van je oude school? Wij maken gratis escape-lessen over geld en papieren rond je 18de. Er is nu een Vlaamse versie, over studentenjobs, op kot gaan en de mutualiteit. Ik zoek één leerkracht uit de derde graad die ze een uurtje wil nalezen: klopt het, en klinkt het Vlaams? Er hoeft geen klas bij. Zou jij dit willen doorsturen?
