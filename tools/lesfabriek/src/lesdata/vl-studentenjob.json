@@ -823,7 +823,7 @@
      ],
      [
       "r4",
-      "Een wettelijke feestdag tijdens je contract krijg je betaald. Met alleen de solidariteitsbijdrage krijg je geen vakantiegeld. Er bestaat een minimumloon: dat hangt af van je sector en je leeftijd."
+      "Een wettelijke feestdag op een dag dat je normaal werkt, krijg je betaald. Met alleen de solidariteitsbijdrage krijg je meestal geen vakantiegeld. Er bestaat een minimumloon: dat hangt af van je sector en je leeftijd."
      ]
     ]
    },
@@ -1671,7 +1671,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.5",
+ "lessonVersion": "1.6",
  "changes": [
   {
    "v": "1.0",
@@ -1702,6 +1702,11 @@
    "v": "1.5",
    "date": "2026-12-23",
    "text": "Notitie bij het loon in zaak 4: al het loon komt uit studentenovereenkomsten. Geen vraag of antwoord verandert."
+  },
+  {
+   "v": "1.6",
+   "date": "2026-12-23",
+   "text": "Na een tweede controle nauwkeuriger: een feestdag wordt betaald als je die dag normaal zou werken, en vakantiegeld krijg je meestal niet."
   }
  ],
  "boss": {

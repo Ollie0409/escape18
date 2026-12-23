@@ -8,7 +8,7 @@
     {
      "text": "Binnen je 650 uur als jobstudent bouw je ook vakantiegeld op.",
      "klopt": false,
-     "why": "Betaal je alleen de solidariteitsbijdrage, dan heb je geen recht op vakantiegeld.",
+     "why": "Betaal je alleen de solidariteitsbijdrage, dan krijg je dat meestal niet. Sommige openbare diensten hebben een andere regeling.",
      "talk": "Waar zou je op een loonbrief zien welke bijdrage er afging?",
      "lesson": "vl-studentenjob",
      "source": "sawLoon",
@@ -17,7 +17,7 @@
     {
      "text": "Als jobstudent kun je betaald worden voor een feestdag waarop je niet werkt.",
      "klopt": true,
-     "why": "Een wettelijke feestdag tijdens je contract moet je werkgever betalen.",
+     "why": "Valt een wettelijke feestdag op een dag dat je normaal werkt, dan moet je werkgever die betalen.",
      "talk": "Welke feestdagen kunnen in een zomercontract vallen?",
      "lesson": "vl-studentenjob",
      "source": "sawLoon",
@@ -35,7 +35,7 @@
     {
      "text": "Wil je stoppen met je studentenjob, dan moet je altijd nog een maand blijven.",
      "klopt": false,
-     "why": "Na de proeftijd is de opzegtermijn 1 of 3 dagen, vanaf de maandag erna.",
+     "why": "Stop je zelf na de proeftijd, dan is de opzegtermijn 1 of 3 dagen, vanaf de maandag erna.",
      "talk": "Hoe zou je je werkgever laten weten dat je stopt, zodat je het kunt bewijzen?",
      "lesson": "vl-studentenjob",
      "source": "fodStudent",
@@ -44,7 +44,7 @@
     {
      "text": "Werk je al je 650 uur aan € 15 per uur, dan betaal je belastingen.",
      "klopt": false,
-     "why": "Dat is € 9.750. Tot € 15.971,43 betaal je niets (loon 2026, enkel studentenloon).",
+     "why": "Dat is € 9.750. Tot € 15.971,43 bruto betaal je niets (loon 2026, enkel studentenloon).",
      "talk": "Waarom moet je elk jaar opnieuw de grens opzoeken?",
      "lesson": "vl-studentenjob",
      "source": "sawUren",
@@ -150,7 +150,7 @@
     {
      "text": "Ben je 17? Dan mag een betaaldienst je geen consumentenkrediet geven.",
      "klopt": true,
-     "why": "Dat is sinds eind augustus 2026 verboden. Niet elke vorm van later betalen valt daaronder.",
+     "why": "Dat is bij wet verboden. Niet elke vorm van later betalen valt daaronder.",
      "talk": "Waarom zou de wet bij 18 jaar een grens trekken?",
      "lesson": "vl-starters",
      "source": "samKrediet",
@@ -184,7 +184,7 @@
      "label": "Wikifin (FSMA), Buy Now, Pay Later"
     },
     {
-     "text": "Laat de fietsenmaker je zelf een maand later betalen, zonder kosten, dan gelden de kredietregels niet.",
+     "text": "Mag je bij de fietsenmaker zelf een maand later betalen, zonder kosten, dan gelden de kredietregels niet.",
      "klopt": true,
      "why": "Gratis uitstel door de winkel zelf, binnen 50 dagen, valt buiten die regels.",
      "talk": "Wat spreek je vooraf af als je later mag betalen?",

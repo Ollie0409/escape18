@@ -254,8 +254,8 @@
  },
  "vl-studentenjob": {
   "engine": "vl-klaar-voor-18.html.tpl",
-  "build": "vl-studentenjob-v1.5-20261223-c5128fe",
-  "data_sha1": "cca8bdb025ec35f0f074d6b712acc83505f5d6eb",
+  "build": "vl-studentenjob-v1.6-20261223-dca4119",
+  "data_sha1": "38ca70fa69adcf526484d8d3cd789edaa9a2c843",
   "engine_sha1": "dc3b7a1b45e5624ad49fe7b174bc53f9673d9bcf"
  }
 }
