@@ -8,8 +8,8 @@ Hoort bij het expansieplan v2. Totaaloverzicht en besluitenlijst: `docs/expansie
 
 | Wat | Waar | Stand |
 |---|---|---|
-| Les 1 "Akte Azubi" v2.2, code 9046 | `de-akte-azubi/` | Herbouwd op de motor van Route 18 v1.3: Ausbildungsvertrag, Paket, Später bezahlen, Schufa |
-| Les 2 "Dein erstes Gehalt" v1.2, code 2651 | `de-erstes-gehalt/` | Nieuw: Abrechnung, Steuer-ID, Krankenkasse, Versicherungen |
+| Les 1 "Akte Azubi" v2.3, code 9046 | `de-akte-azubi/` | Herbouwd op de motor van Route 18 v1.3: Ausbildungsvertrag, Paket, Später bezahlen, Schufa |
+| Les 2 "Dein erstes Gehalt" v1.3, code 2651 | `de-erstes-gehalt/` | Nieuw: Abrechnung, Steuer-ID, Krankenkasse, Versicherungen |
 | Lehrkräfteblatt, 1 pagina per les | `*/lehrkraefteblatt.pdf`, `tools/lesfabriek/de_lehrkraefteblatt.py` | Met Bildungsplan, verloop, stellingen en eerlijke status |
 | Eerlijke statuspagina | `de-akte-azubi/stand.html` | Wat wel en niet is gecontroleerd |
 | Feitencontrole 2027 | `de-faktencheck.md` | Bron en datum per regel; lijst "niet geverifieerd" |

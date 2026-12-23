@@ -614,7 +614,7 @@
      ],
      [
       "r2",
-      "Fehlen diese Angaben, muss der Betrieb mit Steuerklasse VI rechnen. Dann geht mehr Lohnsteuer ab."
+      "Gibst du diese Angaben nicht ab, muss der Betrieb mit Steuerklasse VI rechnen. Dann geht mehr Lohnsteuer ab."
      ],
      [
       "r3",
@@ -626,7 +626,7 @@
      ],
      [
       "r5",
-      "Minijob: 2027 höchstens 633 € im Monat. Neben der Ausbildung ist ein Minijob erlaubt."
+      "Minijob: 2027 höchstens 633 € im Monat. Ab 18 darfst du neben der Ausbildung einen haben."
      ]
     ]
    },
@@ -804,7 +804,7 @@
    "clue": "Zählt die Nummern der Karten mit Klasse VI zusammen. Schreibt die Ziffer auf.",
    "remember": "Such deine Steuer-ID, bevor du anfängst. Steht bei deinem einzigen Job Klasse VI? Dann fehlt dem Betrieb etwas. Frag gleich nach.",
    "teacherNote": "Achten Sie darauf, dass niemand die eigene Steuer-ID zeigt oder aufschreibt. Es reicht zu wissen, wo man sie findet.",
-   "teacherDetail": "Merkblatt ELStAM der Finanzverwaltung NRW (Stand 09/2025): Der Arbeitgeber braucht Steuer-ID, Geburtsdatum und die Angabe, ob es das erste oder ein weiteres Dienstverhältnis ist; fehlen sie, ist nach Steuerklasse VI abzurechnen. LBV NRW (Stand 12/2024): Neueinstellungen ohne mitgeteilte IdNr werden ab Beginn der Beschäftigung mit Steuerklasse VI gespeichert; ausgenommen sind Fälle mit einer besonderen Bescheinigung für den Lohnsteuerabzug auf Papier. Die 110 € im Fall sind ein erfundenes Beispiel. Zu viel einbehaltene Lohnsteuer kann der Betrieb bei einer späteren Abrechnung ändern (§ 41c EStG); sonst wird sie in der Veranlagung angerechnet (§ 36 EStG). Die Steuer-ID hat 11 Ziffern, kommt nach der Geburt oder dem Zuzug per Brief und bleibt ein Leben lang gleich. Verloren? Sie steht im Steuerbescheid und auf der Lohnsteuerbescheinigung; sonst hilft das Finanzamt am Wohnort (mit Ausweis) oder das Formular des Bundeszentralamts für Steuern. Minijob: Ab Januar 2027 liegt die Grenze bei 633 € im Monat, weil der Mindestlohn auf 14,60 € steigt. Neben einer Ausbildung ist ein Minijob mit Verdienstgrenze möglich; ein zweiter zählt mit der Ausbildung zusammen. Der gesetzliche Mindestlohn gilt ab 18 Jahren und nicht für die Ausbildung selbst (Bundesregierung, 16. Dezember 2026).",
+   "teacherDetail": "Merkblatt ELStAM der Finanzverwaltung NRW (Stand 09/2025): Der Arbeitgeber braucht Steuer-ID, Geburtsdatum und die Angabe, ob es das erste oder ein weiteres Dienstverhältnis ist; fehlen sie, ist nach Steuerklasse VI abzurechnen. LBV NRW (Stand 12/2024): Neueinstellungen ohne mitgeteilte IdNr werden ab Beginn der Beschäftigung mit Steuerklasse VI gespeichert; ausgenommen sind Fälle mit einer besonderen Bescheinigung für den Lohnsteuerabzug auf Papier. Die 110 € im Fall sind ein erfundenes Beispiel. Ausnahme nach § 39c Abs. 1 EStG: Kann die Person nichts dafür, dass die Angaben fehlen, rechnet der Betrieb höchstens drei Monate mit den voraussichtlichen Merkmalen. Can hat die Steuer-ID selbst vergessen, darum gilt bei ihm Klasse VI. Zu viel einbehaltene Lohnsteuer kann der Betrieb bei einer späteren Abrechnung ändern (§ 41c EStG); sonst wird sie in der Veranlagung angerechnet (§ 36 EStG). Die Steuer-ID hat 11 Ziffern, kommt nach der Geburt oder dem Zuzug per Brief und bleibt ein Leben lang gleich. Verloren? Sie steht im Steuerbescheid und auf der Lohnsteuerbescheinigung; sonst hilft das Finanzamt am Wohnort (mit Ausweis) oder das Formular des Bundeszentralamts für Steuern. Minijob: Ab Januar 2027 liegt die Grenze bei 633 € im Monat, weil der Mindestlohn auf 14,60 € steigt. Neben einer Ausbildung ist ein Minijob mit Verdienstgrenze möglich; ein zweiter zählt mit der Ausbildung zusammen. Unter 18 Jahren zählt die Arbeitszeit bei allen Betrieben zusammen (höchstens 40 Stunden pro Woche, JArbSchG § 4 und § 8); neben einer vollen Ausbildung ist dann kein Platz für einen Minijob. Der gesetzliche Mindestlohn gilt ab 18 Jahren und nicht für die Ausbildung selbst (Bundesregierung, 16. Dezember 2026).",
    "discuss": [
     "Warum gibt es für einen zweiten Job eine eigene Steuerklasse?"
    ],
@@ -1667,7 +1667,7 @@
    {
     "id": "b-ohneid",
     "type": "tf",
-    "text": "Fehlt deine Steuer-ID, rechnet der Betrieb mit Steuerklasse VI.",
+    "text": "Gibst du deine Steuer-ID nicht ab, rechnet der Betrieb mit Steuerklasse VI.",
     "answer": true,
     "fix": "Die Aussage stimmt: Dann geht mehr Lohnsteuer ab.",
     "sources": [
@@ -1709,7 +1709,7 @@
    {
     "id": "b-mini",
     "type": "tf",
-    "text": "Neben der Ausbildung ist ein Minijob erlaubt.",
+    "text": "Ab 18 darf man neben der Ausbildung einen Minijob haben.",
     "answer": true,
     "fix": "Die Aussage stimmt: 2027 bis 633 € im Monat.",
     "sources": [
@@ -2321,7 +2321,7 @@
    ]
   }
  },
- "lessonVersion": "1.2",
+ "lessonVersion": "1.3",
  "changes": [
   {
    "v": "1.0",
@@ -2337,6 +2337,11 @@
    "v": "1.2",
    "date": "2026-12-23",
    "text": "Nach einer Überprüfung: Anmeldung bei der Krankenkasse genauer (§ 175 SGB V), letzter Tag 14. September, drei Fragen im Start- und Endcheck ersetzt, Weg zum Geld bei falscher Steuerklasse ergänzt, Sprache überarbeitet."
+  },
+  {
+   "v": "1.3",
+   "date": "2026-12-23",
+   "text": "Nach einer weiteren Überprüfung genauer: Minijob neben der Ausbildung ab 18, Steuerklasse VI, wenn man die Angaben selbst nicht abgibt."
   }
  ],
  "sources": {

@@ -58,7 +58,7 @@ Laatst bijgewerkt: 23 december 2026. Dit deel gaat vóór de controle van 19 dec
 
 ## E. Niet gelezen of niet zeker
 
-- § 39c EStG (Steuerklasse VI zonder gegevens): toegang werd niet verleend; niet omzeild. De regel steunt op twee documenten van de Finanzverwaltung NRW.
+- § 39c EStG (Steuerklasse VI zonder gegevens): op 23 december gelezen. Klasse VI geldt als iemand de gegevens zelf niet afgeeft; kan die er niets aan doen, dan rekent de Betrieb hoogstens drie maanden met de voorlopige kenmerken.
 - Hoe te veel betaalde Lohnsteuer terugkomt na het nabrengen van de Steuer-ID: niet gecontroleerd; de les zegt er niets over.
 - De bedragen 110 € (Can) en 8 € (Mia) zijn verzonnen voorbeelden, geen berekening.
 - Feestdagen: de eigen-datumrekenaar op het eindscherm schuift alleen bij een weekend; dat staat erbij.

@@ -26,7 +26,7 @@
     {
      "text": "Wenn beide Seiten einverstanden sind, darf die Probezeit ganz wegfallen.",
      "stimmt": false,
-     "why": "Jede Ausbildung beginnt mit der Probezeit. Sie dauert mindestens 1 und höchstens 4 Monate.",
+     "why": "Die Probezeit ist Pflicht: laut Berufsbildungsgesetz 1 bis 4 Monate. In der Pflege gelten eigene Regeln.",
      "talk": "Was kann man in der Probezeit über einen Beruf herausfinden?",
      "lesson": "de-akte-azubi",
      "source": "bbig20",
@@ -35,7 +35,7 @@
     {
      "text": "In der Probezeit kann auch der Betrieb von heute auf morgen kündigen.",
      "stimmt": true,
-     "why": "Beide Seiten dürfen in der Probezeit jederzeit ohne Frist kündigen, auf Papier mit Unterschrift.",
+     "why": "In der Probezeit geht das ohne Frist, auf Papier mit Unterschrift. In der Schwangerschaft gilt aber ein besonderer Schutz.",
      "talk": "Was würdet ihr jemandem raten, der in der Probezeit Ärger im Betrieb hat?",
      "lesson": "de-akte-azubi",
      "source": "bbig22",
@@ -53,7 +53,7 @@
     {
      "text": "Nach der Probezeit reichen 4 Wochen Frist, um im selben Beruf den Betrieb zu wechseln.",
      "stimmt": false,
-     "why": "Die 4 Wochen gelten, wenn du die Ausbildung aufgibst oder den Beruf wechselst. Sonst braucht es wichtige Gründe.",
+     "why": "Die 4 Wochen gelten, wenn du aufhörst oder den Beruf wechselst. Sonst geht es nur mit wichtigem Grund oder Einverständnis.",
      "talk": "Warum schützt das Gesetz eine Ausbildung nach der Probezeit so stark?",
      "lesson": "de-akte-azubi",
      "source": "bbig22",
@@ -81,7 +81,7 @@
      "label": "Bundesregierung, Mindestlohn"
     },
     {
-     "text": "Neben der Ausbildung darfst du zusätzlich einen Minijob haben.",
+     "text": "Ab 18 darfst du neben der Ausbildung zusätzlich einen Minijob haben.",
      "stimmt": true,
      "why": "Ein Minijob ist möglich: 2027 bis 633 € im Monat. Ein zweiter zählt mit der Ausbildung zusammen.",
      "talk": "Was spricht für einen Minijob neben der Ausbildung, und was dagegen?",
@@ -110,7 +110,7 @@
     {
      "text": "Kommt ein zweiter normaler Job dazu, wechseln beide Jobs in Steuerklasse VI.",
      "stimmt": false,
-     "why": "Nur der zweite Job läuft mit Steuerklasse VI. Der erste bleibt, wie er ist.",
+     "why": "Nur der Nebenjob läuft mit Steuerklasse VI. Der Hauptjob bleibt, wie er ist.",
      "talk": "Wo auf einer Abrechnung würdet ihr die Steuerklasse suchen?",
      "lesson": "de-erstes-gehalt",
      "source": "klassenNrw",
@@ -119,7 +119,7 @@
     {
      "text": "Fehlte deine Steuer-ID am Anfang, kann zu viel gezahlte Lohnsteuer später zurückkommen.",
      "stimmt": true,
-     "why": "Der Betrieb darf das in einer späteren Abrechnung ändern. Sonst wird es bei der Steuer angerechnet.",
+     "why": "Oft gleicht der Betrieb das bei einer späteren Abrechnung aus. Sonst holst du es mit der Steuererklärung zurück.",
      "talk": "Warum lohnt es sich, jede Abrechnung zu lesen und aufzuheben?",
      "lesson": "de-erstes-gehalt",
      "source": "estg41c",
@@ -149,7 +149,7 @@
     {
      "text": "Nur Banken können eine unbezahlte Rechnung an die Schufa melden.",
      "stimmt": false,
-     "why": "Auch Händler, Stromanbieter und Handyfirmen können unbezahlte Forderungen melden.",
+     "why": "Auch Händler, Stromanbieter und Handyfirmen können das, wenn sie Partner der Schufa sind.",
      "talk": "Was kann man tun, bevor eine offene Rechnung zum Problem wird?",
      "lesson": "de-akte-azubi",
      "source": "vzSchufa",

@@ -236,14 +236,14 @@
  },
  "de-akte-azubi": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-akte-azubi-v2.2-20261223-687fc38",
-  "data_sha1": "b8f988cc033c1124f46315d5c43fab02bae23d1b",
+  "build": "de-akte-azubi-v2.3-20261223-c61fe21",
+  "data_sha1": "53d614465826f56dde146c20336b940302b198ec",
   "engine_sha1": "9c53e8b8126a03beefaf5f1ed9f38406ea94ecaf"
  },
  "de-erstes-gehalt": {
   "engine": "de-lektionen.html.tpl",
-  "build": "de-erstes-gehalt-v1.2-20261223-94d068c",
-  "data_sha1": "a9c57ac9386f31e5d9e297a2788d36a8063e5acd",
+  "build": "de-erstes-gehalt-v1.3-20261223-bd8db43",
+  "data_sha1": "bc48e3c5d5dd27da199a2a285778743340fae7de",
   "engine_sha1": "9c53e8b8126a03beefaf5f1ed9f38406ea94ecaf"
  },
  "de-steuererklaerung": {

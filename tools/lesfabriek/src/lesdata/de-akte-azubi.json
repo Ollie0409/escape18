@@ -489,7 +489,7 @@
    "clue": "Wie viele Monate sind bei der Probezeit das Maximum? Schreibt die Ziffer auf.",
    "remember": "Vor der Unterschrift prüfen: Probezeit, Vergütung, Urlaub. Etwas stimmt nicht? Erst klären, dann unterschreiben. Kündigen geht nur auf Papier, mit Unterschrift.",
    "teacherNote": "Fragen Sie nicht, wer schon einen Vertrag hat oder wie viel jemand verdient. Lassen Sie eine Person erklären, warum es vor der Unterschrift leichter ist, etwas zu ändern.",
-   "teacherDetail": "BBiG § 20: Probezeit mindestens 1, höchstens 4 Monate. BBiG § 22: In der Probezeit jederzeit ohne Frist kündbar; danach nur aus wichtigem Grund oder durch die Auszubildenden mit 4 Wochen Frist, wenn sie die Ausbildung aufgeben oder einen anderen Beruf lernen wollen. Die Kündigung muss schriftlich sein, die elektronische Form ist ausgeschlossen. BBiG § 25: Eine Vereinbarung, die zum Nachteil der Auszubildenden vom Gesetz abweicht, ist nichtig; die Fehler in Aylins Vertrag gelten also auch nach der Unterschrift nicht. Aylin behält ihre Rechte, muss sie dann aber einfordern. BBiG § 17 und Bekanntmachung 2027 (BGBl. 2026 I Nr. 287): bei Beginn 2027 im Monat 764 € (1. Jahr), 902 € (2. Jahr), 1.031 € (3. Jahr), 1.070 € (4. Jahr). Ein bindender Tarifvertrag geht vor, auch wenn er darunter liegt; ohne Tarifbindung darf die Vergütung in der Regel nicht mehr als 20 % unter dem Tarif der Branche liegen. Im Fall gibt es ausdrücklich keinen Tarifvertrag. BUrlG § 3: mindestens 24 Werktage; für Jugendliche unter 18 gilt das Jugendarbeitsschutzgesetz (hier nicht Thema). Die IHK Düsseldorf berät nach eigenen Angaben vertraulich; im Handwerk ist die Handwerkskammer zuständig.",
+   "teacherDetail": "BBiG § 20: Probezeit mindestens 1, höchstens 4 Monate. BBiG § 22: In der Probezeit jederzeit ohne Frist kündbar; danach nur aus wichtigem Grund oder durch die Auszubildenden mit 4 Wochen Frist, wenn sie die Ausbildung aufgeben oder einen anderen Beruf lernen wollen. Die Kündigung muss schriftlich sein, die elektronische Form ist ausgeschlossen. In der Schwangerschaft gilt auch in der Probezeit ein Kündigungsschutz (MuSchG § 17). Für die Pflegeausbildung gilt ein eigenes Gesetz mit in der Regel 6 Monaten Probezeit (PflBG § 20). BBiG § 25: Eine Vereinbarung, die zum Nachteil der Auszubildenden vom Gesetz abweicht, ist nichtig; die Fehler in Aylins Vertrag gelten also auch nach der Unterschrift nicht. Aylin behält ihre Rechte, muss sie dann aber einfordern. BBiG § 17 und Bekanntmachung 2027 (BGBl. 2026 I Nr. 287): bei Beginn 2027 im Monat 764 € (1. Jahr), 902 € (2. Jahr), 1.031 € (3. Jahr), 1.070 € (4. Jahr). Ein bindender Tarifvertrag geht vor, auch wenn er darunter liegt; ohne Tarifbindung darf die Vergütung in der Regel nicht mehr als 20 % unter dem Tarif der Branche liegen. Im Fall gibt es ausdrücklich keinen Tarifvertrag. BUrlG § 3: mindestens 24 Werktage; für Jugendliche unter 18 gilt das Jugendarbeitsschutzgesetz (hier nicht Thema). Die IHK Düsseldorf berät nach eigenen Angaben vertraulich; im Handwerk ist die Handwerkskammer zuständig.",
    "discuss": [
     "Warum ist eine Probezeit für beide Seiten sinnvoll?"
    ],
@@ -2341,7 +2341,7 @@
    ]
   }
  },
- "lessonVersion": "2.2",
+ "lessonVersion": "2.3",
  "changes": [
   {
    "v": "1.0",
@@ -2362,6 +2362,11 @@
    "v": "2.2",
    "date": "2026-12-23",
    "text": "Für die Einheit steht jetzt überall dasselbe Wort."
+  },
+  {
+   "v": "2.3",
+   "date": "2026-12-23",
+   "text": "Hinweise für Lehrkräfte ergänzt: Kündigungsschutz in der Schwangerschaft und eigene Regeln in der Pflege."
   }
  ],
  "sources": {
