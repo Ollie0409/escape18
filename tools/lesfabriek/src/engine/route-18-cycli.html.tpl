@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-3S+37p1wqQAFL0U4FtmP9BjQaOrOvGhClZ36OllOr5I=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-iYwf6oGBoAlLBGRV2h4cSQ2QzTCBL2c8NcCAaT2cqUc=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1222,6 +1222,7 @@ html.cy .v13-st1 .v13-fb{max-width:720px;margin:0 auto}html.cy .v13-st1 #v13endh
 .cy-solo{max-width:760px;margin:0 auto}
 .kr [hidden],.cy-solo [hidden]{display:none!important}.kr-pt{padding:4px 0 6px}
 html.cy .v13-st1:has([data-act="send-pfb"]) #v13next{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}html.cy .v13-st1 .v13-nav{justify-content:center}
+.kr-gen{justify-items:stretch;text-align:left}.kr-gen .cy-turbok{margin:0}
 /* Route 18 v1.2 eindbaas "Het spreekuur" (19 Dec 2026, pilotafwijking 4 A13), only with the lesson field boss. Chrome 90: no has-selector, no
    container queries. Only transform and opacity move, 200 to 600 ms, and nothing waits for them; with reduced motion a short fade (the stamp and
    the clock chip stand still). */
@@ -3237,7 +3238,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // ----- flow: start check -> brief 1 -> mission 1 -> ... -> mission 4 -> the cabinet (v1.2) -> end check -> boss -> end screen (v1.3) -----
   function cyAfterStart() { const r = run(); r.t0 = now(); r.cyStartSec = r.checkAt ? Math.round((r.t0 - r.checkAt) / 1000) : 0; r.cyLock = L.rooms.map(() => null); cyToBrief(0); }
   // The short form (cycli.kort): a pair whose start check took long, or whose last lock went half open, plays one task (the one with the digit), so its lock opens too.
-  function cyShortNow(i) { const K = XC.kort, r = run(); if (!K) return false; if (i === 0) return (r.cyStartSec || 0) > K.slowStartSec; const p = (r.cyRes || [])[i - 1]; return !p || p.half || !!(p.short && !p.twee && p.left < K.backSec); }
+  function cyShortNow(i) { const K = XC.kort, r = run(); if (!K) return false; if (i === 0) return (r.cyStartSec || 0) > K.slowStartSec; const p = (r.cyRes || [])[i - 1]; return !p || p.half || !!(p.short && (p.begon ? !p.twee : p.left < K.backSec)); }
   const cyRes = half => { const r = run(), c = r.cy; r.cyRes = r.cyRes || []; if (!r.cyRes[r.ri]) r.cyRes[r.ri] = { half, short: !!c.short, left: Math.max(0, Math.round((c.endAt - now()) / 1000)) }; };
   function cyToBrief(i, banner) {
     const r = run(); r.ri = i; r.qi = 0; r.q = null; r.cy = { m: i, ph: 'watch', k: 0, st: {}, endAt: 0, t0: 0, timeUp: false, peek: false, peeked: {}, pts: 0, turbo: '', rc: null, last: null, banner: banner || '' };
@@ -3873,10 +3874,11 @@ window.E18_LESSON=@@E18_LESSON@@;
       if (a === want && (!prev || who !== prev.who)) break; }
     return it;
   }
+  const genOpts = (w, act) => `<div class="cy-opts" role="group" aria-label="${t('answers')}">${(w.it.kort ? GEN.kort.answers : GEN.answers).map(([v, x]) => `<button type="button" class="cy-opt${w.hold && v === w.it.a ? ' v13-good' : ''}" ${act}="gen" data-v="${esc(v)}"${w.hold ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>`;
   function genAns(v) { const c = run().cy, w = c.gen; if (c.ph !== 'extra' || !w || w.hold) return; const ok = w.it.a === v, ex = cyExWin(ok); w.last = { ok, why: ok ? w.it.why : cyGenFout(w.it, v), v, ex }; v13Snd(ok ? 'right' : 'wrong'); if (ok) w.it = genMake(w.it); else w.hold = true; render(ok ? '#cyq' : '#cygennext', true); if (!ok) inView('#cygennext'); }
   function cyGenHtml(c) {
-    const w = c.gen, it = w.it, A = it.kort ? GEN.kort.answers : GEN.answers, fb = w.last ? `<div class="cy-fb ${w.last.ok ? 'ok' : 'no'}" id="cyfb" role="status"><p><b>${esc(w.last.ok ? CYS.ok : CYS.no)}</b> ${esc(w.last.why)}${w.last.ex === 'ja' ? ` <span class="cy-star">${esc(CYS.extraOk)}</span>` : ''}</p></div>` : '';
-    return `${cyExKop(c, CYS.genK)}${w.last && w.last.ok ? fb : ''}<h2 class="cy-h2 cy-genq" id="cyq" tabindex="-1">${esc(it.q)}</h2><div class="cy-opts" role="group" aria-label="${t('answers')}">${A.map(([v, x]) => `<button type="button" class="cy-opt${w.hold && v === it.a ? ' v13-good' : ''}" data-cy="gen" data-v="${esc(v)}"${w.hold ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>
+    const w = c.gen, it = w.it, fb = w.last ? `<div class="cy-fb ${w.last.ok ? 'ok' : 'no'}" id="cyfb" role="status"><p><b>${esc(w.last.ok ? CYS.ok : CYS.no)}</b> ${esc(w.last.why)}${w.last.ex === 'ja' ? ` <span class="cy-star">${esc(CYS.extraOk)}</span>` : ''}</p></div>` : '';
+    return `${cyExKop(c, CYS.genK)}${w.last && w.last.ok ? fb : ''}<h2 class="cy-h2 cy-genq" id="cyq" tabindex="-1">${esc(it.q)}</h2>${genOpts(w, 'data-cy')}
       ${w.hold ? fb : ''}<div class="row">${w.hold ? `<button type="button" class="btn esc-go" data-cy="gen-next" id="cygennext">${esc(CYS.next)}</button>` : ''}<button type="button" class="btn ghost" data-cy="gen-stop" id="cygenstop">${esc(EX.stop)}</button></div>${it.kort ? '' : `<p class="note">${esc(GEN.note)}</p>`}`;
   }
   // ----- taps of this block (the others are in cycli.js) -----
@@ -3888,7 +3890,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (a === 'kijk') return cyPeek(true, true);
     if (a === 'kijk-next') { const n = cyKaarten(cyStep()).length; c.pi = ((c.pi || 0) + 1) % n; c.pn = (c.pn || 1) + 1; return render('#cykijkk', true); }
     if (a === 'extra') return cyExtra();
-    if (a === 'tweede' && c.ph === 'open' && c.short && !c.timeUp) { const M = cyM(); c.k = M.steps.findIndex((x, i) => i !== M.shortStep); c.tweede = 'nu'; c.ph = 'step'; c.last = null; cyInit(M.steps[c.k]); return render('#cyq'); }
+    if (a === 'tweede' && c.ph === 'open' && c.short && !c.timeUp) { const M = cyM(); c.k = M.steps.findIndex((x, i) => i !== M.shortStep); c.tweede = 'nu'; if (run().cyRes && run().cyRes[run().ri]) run().cyRes[run().ri].begon = true; c.ph = 'step'; c.last = null; cyInit(M.steps[c.k]); return render('#cyq'); }
     if (a === 'gen') return genAns(v);
     if (a === 'gen-next' && c.ph === 'extra' && c.gen.hold) { c.gen = { it: genMake(c.gen.it), hold: false, last: null }; return render('#cyq', true); }
     if (a === 'gen-stop' && c.ph === 'extra') { c.ph = 'open'; return render('#cyh2'); }
@@ -3935,15 +3937,16 @@ window.E18_LESSON=@@E18_LESSON@@;
   let krPerf = null, krWas = ''; const krS = () => { const r = run(); return r.kr || (r.kr = { t0: 0, van: 0, keus: [] }); };
   const krSec = () => { const x = krS(); if (!x.t0) return null; if (krPerf == null) krPerf = performance.now() - (now() - x.t0); return (performance.now() - krPerf) / 1000; };
   const cyRondeOn = r => !!KR && !!r && !r.krKlaar && !r.solo, cyRondeStand = () => { if (!S.run || S.view !== 'win' || !cyRondeOn(S.run)) return null; const s = krSec(); return s == null ? { k: -1, fase: 'start' } : krStand(s); };
-  const KRT = { ding: 'Doen', niet: 'Niet doen', goed: 'Goed! Klap op tafel.', fout: 'Deze keer niet.', laat: 'Te laat. Volgende!', wachtH: 'Straks: de klasronde.', wacht: 'Kijk naar het bord. Tik pas als daar NU staat.', bord: 'Kijk naar het bord.', terug: 'Te vroeg getikt? Terug naar NU', voorbij: 'Is de klasronde voorbij? Ga door', loopt: 'De klasronde loopt al.', kai: 'Kai', daar: 'Daar komt bericht', bezig: 'Kies samen.' };
+  const KRT = { ding: 'Doen', niet: 'Niet doen', goed: 'Goed! Klap op tafel.', fout: 'Deze keer niet.', laat: 'Te laat. Volgende!', wachtH: 'Straks: de klasronde.', wacht: 'Kijk naar het bord. Tik pas als daar NU staat.', bord: 'Kijk naar het bord.', terug: 'Te vroeg getikt? Terug naar NU', voorbij: 'Is de klasronde voorbij? Ga door', loopt: 'De klasronde loopt al.', kai: 'Kai', daar: 'Daar komt bericht', bezig: 'Kies samen.', gen: 'Nog tijd? Help een nieuwe leerling', genWeg: 'Straks gaat dit scherm vanzelf naar de klasronde.' };
   // a message that the pair missed (came in late, or no answer in time) is not right and costs nothing: only a wrong answer costs Kai money
   function krTel(n) { const x = krS(); let goed = 0, fout = 0; for (let i = x.van; i < Math.min(n, KRN); i++) { if (x.keus[i] === KR.vragen[i].a) goed++; else if (x.keus[i]) fout++; } return { goed, fout, van: KRN - x.van, saldo: KR.saldo - KR.foutKost * fout }; }
   function cyRondeView(r) {
     const sec = krSec(), st = sec == null ? null : krStand(sec), x = krS(), T1 = krTel(!st ? 0 : st.fase === 'lees' ? st.k : st.fase === 'uit' ? st.k + 1 : KRN), kop = `<header class="cy-top cy-krkop"><h1 id="v13endh" tabindex="-1">Klasronde</h1><p class="cy-gered" id="krsaldo"><small>${KRT.kai}</small><b>${cyEuro(T1.saldo)}</b></p></header>`;
     const nrs = (van, lab) => `<div class="kr-nrs" role="group" aria-label="${esc(KR.start.laat)}">${KR.vragen.map((q, i) => i < van ? '' : `<button type="button" class="kr-nr" data-n="${i}">${i + 1}</button>`).join('')}</div>`;
     let body = '';
-    if (!st) { const los = now() < cyBossEnd() - 1000, laat = now() > cyPlanAt('klasronde') + 25000, g = cyWat(cyGered());
-      body = `<section class="card kr kr-start"><h2 id="krq" tabindex="-1">${esc(laat ? KRT.loopt : KR.start.kop)}</h2><p>${esc(los ? KRT.wacht : laat ? KR.start.laat : KR.start.zin)}</p><button type="button" class="kr-nu" id="nu">${esc(KR.start.knop)}</button>${laat ? nrs(0) : `<p class="note">${esc(KR.start.laat)}</p>${nrs(1)}`}${los && g ? `<p class="note">Gered: ${esc(g)}.</p>` : ''}
+    if (!st && r.wg && now() < cyBossEnd() - 1000) body = krGenHtml(r.wg);
+    else if (!st) { const los = now() < cyBossEnd() - 1000, laat = now() > cyPlanAt('klasronde') + 25000, g = cyWat(cyGered());
+      body = `<section class="card kr kr-start"><h2 id="krq" tabindex="-1">${esc(laat ? KRT.loopt : KR.start.kop)}</h2><p>${esc(los ? KRT.wacht : laat ? KR.start.laat : KR.start.zin)}</p><button type="button" class="kr-nu" id="nu">${esc(KR.start.knop)}</button>${laat ? nrs(0) : `<p class="note">${esc(KR.start.laat)}</p>${nrs(1)}`}${los && g ? `<p class="note">Gered: ${esc(g)}.</p>` : ''}${los && GEN && cyBossEnd() - now() > 20000 ? `<button type="button" class="btn esc-go" data-kr="gen" id="krgen">${esc(KRT.gen)}</button>` : ''}
         <button type="button" class="btn ghost small" data-kr="door" id="krdoor"${now() > cyPlanAt('klasronde') + 60000 ? '' : ' hidden'}>${esc(KRT.voorbij)}</button></section>`; }
     else if (st.fase === 'wacht') body = `<section class="card kr mid"><h2 id="krq" tabindex="-1">${esc(KRT.daar)} 1</h2></section>`;
     else if (st.fase === 'klaar') body = `<section class="card kr mid${T1.goed * 2 > T1.van ? ' win' : ''}"><h2 id="krq" tabindex="-1">${esc(KR.laptopSlot.replace('€ {saldo}', cyEuro(T1.saldo)).replace('{goed}', T1.goed).replace('van de ' + KRN, 'van de ' + T1.van))}</h2><p class="kr-bord">${esc(KRT.bord)}</p></section>`;
@@ -3952,6 +3955,12 @@ window.E18_LESSON=@@E18_LESSON@@;
         : `<section class="card kr kr-uit ${ok ? 'win' : 'mis'}">${pt}<h2 id="krq" tabindex="-1">${esc(ok ? KRT.goed : k ? KRT.fout : KRT.laat)}</h2><p class="kr-ant"><b>${q.a === 1 ? KRT.ding : KRT.niet}.</b> ${esc(q.zin)}</p></section>`; }
     return kop + body + (st && st.fase !== 'klaar' ? `<p class="kr-terug"><button type="button" class="btn ghost small" data-kr="terug" id="krterug">${esc(KRT.terug)}</button></p>` : '');
   }
+  // a pair that is done before the class round: the same new pupils as after a mission, until the board calls; no prize, nothing sent
+  function krGenHtml(w) { const fb = w.last ? `<div class="cy-fb ${w.last.ok ? 'ok' : 'no'}" id="cyfb" role="status"><p><b>${esc(w.last.ok ? CYS.ok : CYS.no)}</b> ${esc(w.last.why)}</p></div>` : '';
+    return `<section class="card kr kr-gen"><p class="cy-turbok"><span>${esc(CYS.genK)}</span><b class="cy-exn" id="krgenn">${w.n}</b> <span class="cy-exl">geholpen</span></p>${w.last && w.last.ok ? fb : ''}<h2 class="cy-genq" id="krq" tabindex="-1">${esc(w.it.q)}</h2>${genOpts(w, 'data-kr')}${w.hold ? fb + `<button type="button" class="btn esc-go" data-kr="gen-next" id="krgennext">${esc(CYS.next)}</button>` : ''}<p class="note">${esc(GEN.note)} ${esc(KRT.genWeg)}</p></section>`; }
+  function krGen(a, v) { const r = run(), w = r.wg; if (a === 'gen' && v == null) { r.wg = { it: genMake(), hold: false, last: null, n: 0 }; return render('#krq'); } if (!w) return;
+    if (a === 'gen' && !w.hold) { const ok = w.it.a === v; w.last = { ok, why: ok ? w.it.why : cyGenFout(w.it, v) }; v13Snd(ok ? 'right' : 'wrong'); if (ok) { w.n++; w.it = genMake(w.it); } else w.hold = true; return render(ok ? '#krq' : '#krgennext', true); }
+    if (a === 'gen-next' && w.hold) { w.hold = false; w.last = null; w.it = genMake(w.it); return render('#krq', true); } }
   function krZet(k) { const x = krS(); x.t0 = now() - KR.reactieMs - k * KRV * 1000; krPerf = performance.now() - KR.reactieMs - k * KRV * 1000; if (!x.keus.length) x.van = k; else x.van = Math.min(x.van, k); krWas = ''; krTick(); }
   function krKies(a) { const s = krSec(); if (s == null) return; const st = krStand(s); if (st.fase !== 'lees') return; krS().keus[st.k] = a; cyTone(a === 1 ? 1100 : 800, .05); render(`[data-a="${a}"]`, true); krBalk(st); }
   const krBalk = st => { const b = document.getElementById('krtik'); if (b && st.over != null) b.style.transform = `scaleX(${(st.over / KR.leesSec).toFixed(3)})`; };
@@ -3971,13 +3980,13 @@ window.E18_LESSON=@@E18_LESSON@@;
   if (CY) { setInterval(krTick, 100); setInterval(cyEndTick, 250); }
   document.addEventListener('click', e => { if (S.view !== 'win' || !S.run || !cyRondeOn(S.run) || !e.target.closest) return; const b = e.target.closest('#nu,[data-n],[data-a],[data-kr]'); if (!b) return;
     if (b.id === 'nu') return krZet(0); if (b.dataset.n) return krZet(+b.dataset.n); if (b.dataset.a) return krKies(+b.dataset.a);
-    if (b.dataset.kr === 'terug') { const x = krS(); x.t0 = 0; x.van = 0; x.keus = []; krPerf = null; krWas = ''; return render('#nu'); } if (b.dataset.kr === 'door') return krWeg(); });
+    if (/^gen/.test(b.dataset.kr)) return krGen(b.dataset.kr, b.dataset.v); if (b.dataset.kr === 'terug') { const x = krS(); x.t0 = 0; x.van = 0; x.keus = []; krPerf = null; krWas = ''; return render('#nu'); } if (b.dataset.kr === 'door') return krWeg(); });
   document.addEventListener('keydown', e => { if (S.view !== 'win' || !S.run || !cyRondeOn(S.run) || e.ctrlKey || e.metaKey || e.altKey) return; const a = e.key === 'ArrowLeft' || e.key === '1' ? 1 : e.key === 'ArrowRight' || e.key === '2' ? 2 : 0; if (a && krSec() != null && krStand(krSec()).fase === 'lees') { e.preventDefault(); krKies(a); } });
   // ----- K12: Van Kai naar jou (cycli.doe). Two pupils at the same time: one on the laptop, one on the own phone with ?stap=1 (the QR code of the board) or on paper.
   // On the phone there is no class code, no pair and no log-in: this page makes a run of its own that never sends (klas GEEN) and that a reload finds back in this tab. -----
   function cySoloGo(back) { if (back && back.run && back.run.solo) return endRestore(back); S.klas = ''; S.resume = null; S.phase = 'end'; S.run = Object.assign(freshRun(), { klas: 'GEEN', solo: true, krKlaar: true, v13end: 3 }); S.view = 'win'; render('#v13endh'); }
   const cySoloView = r => `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st3 cy-solo">${cyDoeView(r)}</section>`;
-  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), ronde: () => S.run && S.run.kr ? Object.assign({ klaar: !!S.run.krKlaar }, S.run.kr, krTel(KRN)) : null, planAt: k => cyPlanAt(k), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
+  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), ronde: () => S.run && S.run.kr ? Object.assign({ klaar: !!S.run.krKlaar }, S.run.kr, krTel(KRN)) : null, wacht: () => S.run && S.run.wg ? S.run.wg.it.a : null, planAt: k => cyPlanAt(k), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.2 end =====
   // ----- shared pieces -----
   const brand = () => `<a class="brand" href="../${lang === 'nl' ? '' : '?lang=' + lang}"><span class="mark" aria-hidden="true">18</span><span><b>Escape 18</b><small>${esc(L.title)}</small></span></a>`;

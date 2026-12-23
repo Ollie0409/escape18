@@ -63,3 +63,4 @@ html.cy .v13-st1 .v13-fb{max-width:720px;margin:0 auto}html.cy .v13-st1 #v13endh
 .cy-solo{max-width:760px;margin:0 auto}
 .kr [hidden],.cy-solo [hidden]{display:none!important}.kr-pt{padding:4px 0 6px}
 html.cy .v13-st1:has([data-act="send-pfb"]) #v13next{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}html.cy .v13-st1 .v13-nav{justify-content:center}
+.kr-gen{justify-items:stretch;text-align:left}.kr-gen .cy-turbok{margin:0}

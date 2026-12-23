@@ -57,7 +57,7 @@
    "from": 2,
    "to": 4,
    "title": "Inloggen",
-   "text": "Tweetallen scannen de QR-code op het bord (de klascode staat er dan al in) of openen de link en tikken de klascode in. Links tikt, rechts is de checker en vraagt: waarom? Ze wisselen per zaak."
+   "text": "Tweetallen scannen de QR-code op het bord (de klascode staat er dan al in) of openen de link en tikken de klascode in. Links tikt, rechts is de checker en vraagt: waarom? Ze wisselen per zaak. Elk tweetal kiest Kort (weinig tekst, met voorlezen als het apparaat een Nederlandse stem heeft) of Gewoon: die knop start de les. De vragen van de startcheck zijn hetzelfde, en wisselen kan altijd."
   },
   {
    "from": 4,
@@ -2763,7 +2763,7 @@
    "één papiertje \"Mijn volgende stap\" per leerling, vooraf geprint en bij de laptops gelegd (pilotpakket/route-18-strookje.pdf)",
    "de A4 Gok, kijk, doe (docent-a4.pdf)"
   ],
-  "tip": "Links tikt, rechts is de checker en vraagt: waarom? Bij elke zaak wisselen ze. Na een antwoord met Controleer kiest het tweetal Zeker of Gok; er is geen score voor. Wie achterligt, krijgt vanzelf een kortere missie. Wie klaar is, krijgt een Turbo, een spoedzaak of de wachtrij. Loopt de klas uit, dan haalt het klasbord zelf in: onderaan het bord staat wat u overslaat. Zeg tegen de klas: overleg eerst, dan pas tikken. Er wordt niets extra's verstuurd."
+  "tip": "Links tikt, rechts is de checker en vraagt: waarom? Bij elke zaak wisselen ze. Na een antwoord met Controleer kiest het tweetal Zeker of Gok; er is geen score voor. Wie achterligt, krijgt vanzelf een kortere missie. Wie klaar is, krijgt extra zaken: elke goede zaak is 5 seconden extra voor de eindbaas. Loopt de klas uit, dan haalt het klasbord zelf in: onderaan het bord staat wat u overslaat. Zeg tegen de klas: overleg eerst, dan pas tikken. Er wordt niets extra's verstuurd."
  },
  "tekstPatch": {
   "_uitleg": "Teksten van v1.3 die in deze les anders zijn (maak_lesdata.py): [oud, nieuw]. Elke oude tekst moet precies 1 keer voorkomen, anders stopt het script. De basiskopie blijft zoals hij is. Feitencheck van 23 december 2026: P1 (open dag en aanmelden), P2 (bedragen van de ov-schuld zijn van 2026) en P3 (studiefinanciering te laat stopzetten). De goede antwoorden van b-open (niet waar) en b-vooraf (mee en proef) blijven gelijk. De laatste acht (23 december 2026, tweede ronde) maken vragen van de eindbaas korter, met hetzelfde feit en hetzelfde antwoord, zodat ook een trage lezer er minstens 8 haalt.",
