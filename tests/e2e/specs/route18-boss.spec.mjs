@@ -62,7 +62,7 @@ test('eindbaas data: four forms plus the time line and the slider (concept-afwij
   expect([B.baseSec, B.perStarSec, B.maxStartSec, B.rightSec, B.wrongSec]).toEqual([60, 5, 120, 15, 5]);
   // MOET 1, MOET 4, ZOU 1 and MOET 5 (review 19 Dec 2026): uitloop 180 s, a wrong true or false costs 15 s, as many true as false items, a win only
   // with 12 of the 16 helped, the clock never above the start time, the mail clock 60 s (as afwijking 4 says)
-  expect([B.graceSec, B.introSec, B.wrongTfSec, B.beatMin, B.capAtStart, B.balanceTf, B.mailSec]).toEqual([180, 60, 15, 12, true, true, 60]);
+  expect([B.graceSec, B.introSec, B.wrongTfSec, B.beatMin, B.capAtStart, B.balanceTf, B.mailSec]).toEqual([240, 60, 15, 12, true, true, 60]);
   expect(B.shortSec).toBeUndefined();
   const nTf = B.order.filter(x => x === 'tf').length, tfPool = B.items.filter(x => x.type === 'tf');
   expect(tfPool.filter(x => x.answer).length).toBeGreaterThanOrEqual(Math.ceil(nTf / 2)); expect(tfPool.filter(x => !x.answer).length).toBeGreaterThanOrEqual(Math.ceil(nTf / 2));
@@ -125,11 +125,12 @@ test('after the end check, only with the cabinet open; start time 60 s + 5 per s
   await waitQueueEmpty(p);
   const after = mock.backend.events().filter(e => e.cls === t.code);
   expect(after.length).toBe(before.length); // the boss sent nothing at all
-  // a pair that stopped before the cabinet opened gets no boss
+  // a pair that stopped before the cabinet opened gets the mini boss (since 23 Dec 2026, boss.mini), which sends nothing either
   const q = await context.newPage(); await q.goto(t.link); const seen2 = await playLesson(q, L, { stopAt: 'q' });
   await q.locator('[data-act="we-stop"]').first().click(); if (await q.locator('#westopyes').count()) await q.locator('#westopyes').click();
-  const seen3 = await playLesson(q, L, {});
-  expect(seen2.concat(seen3)).not.toContain('boss');
+  const seen3 = await playLesson(q, L, { stopAt: 'boss' }); expect(seen2.concat(seen3)).not.toContain('open');
+  await expect(q.locator('.bx-mini')).toBeVisible(); await waitQueueEmpty(q); const n = mock.backend.events().filter(e => e.cls === t.code).length;
+  await playBoss(q, L, {}); await expect(q.locator('.v13-win')).toBeVisible(); await waitQueueEmpty(q); expect(mock.backend.events().filter(e => e.cls === t.code).length).toBe(n);
 });
 
 test('time and points: right +15 s but never above the start time, points x the streak (x2 from 3, x3 from 6); wrong -15 s for true or false and -5 s for the rest, the fix stays; the mail has its own clock while the main clock waits', async ({ page, context }) => {
@@ -263,11 +264,11 @@ async function toLockAt(page, context, t, sec, seed = 1) { // a pair at the lock
   await p.clock.fastForward(Math.max(0, esc0 + sec * 1000 - await pnow(p)));
   return { p, L, esc0 };
 }
-test('MOET 1: the start time is fixed at the open cabinet; after the end check the boss has the class time that was left at the cabinet, however long the end check took (kast at 20:30: end check 150 s or 30 s, both 210 s of boss)', async ({ page, context }) => {
+test('MOET 1: the start time is fixed at the open cabinet; after the end check the boss has the class time that was left at the cabinet, however long the end check took (kast at 16:30: end check 150 s or 30 s, both 210 s of boss)', async ({ page, context }) => {
   test.setTimeout(300000); // two or three pairs; the time line and the slider take more clicks (concept-afwijking 11)
   const t = await teacherStart(page, 'route-18'); const windows = [];
   for (const echk of [150, 30]) {
-    const { p, L, esc0 } = await toLockAt(page, context, t, 20 * 60 + 30);
+    const { p, L, esc0 } = await toLockAt(page, context, t, 16 * 60 + 30);
     await playLesson(p, L, { stopAt: 'open' });
     const kast = (await pnow(p) - esc0) / 1000;
     const R = await p.evaluate(() => window.E18_ROUTE_SCORE), want = Math.min(120, Math.round(60 + 5 * R.pts));
@@ -293,8 +294,8 @@ test('MOET 1: the start time is fixed at the open cabinet; after the end check t
     expect(await kind(p)).toBe('end');
     expect((await p.evaluate(() => window.E18_BOSS_SCORE)).reason).toBe('class');
     const end = (await pnow(p) - esc0) / 1000; windows.push(end - fin);
-    expect(end - fin).toBeGreaterThanOrEqual(24 * 60 - kast - 2); expect(end - fin).toBeLessThanOrEqual(24 * 60 - kast + 22); // the class time left at the cabinet
-    expect(end).toBeLessThanOrEqual(27 * 60 + 22); // never more than 3 minutes of uitloop here
+    expect(end - fin).toBeGreaterThanOrEqual(20 * 60 - kast - 2); expect(end - fin).toBeLessThanOrEqual(20 * 60 - kast + 22); // the class time left at the cabinet
+    expect(end).toBeLessThanOrEqual(23 * 60 + 22); // here the uitloop is the end check of 150 s
     await expect(p.locator('#bossh')).toHaveText('Tijd voor de nabespreking.');
     await expect(p.locator('#bossagain')).toHaveCount(0); // no replay after the end of the window
     await p.clock.resume(); await p.close();
@@ -303,30 +304,29 @@ test('MOET 1: the start time is fixed at the open cabinet; after the end check t
 });
 
 
-test('MOET 1: the cabinet opens late (23:00) and the end check takes 190 s: the boss still gets its 60 s, at once with a banner; with less than 30 s at the cabinet it is skipped, and the cabinet says so', async ({ page, context }) => {
+test('MOET 1: the cabinet opens late (18:50) and the end check takes 190 s: the boss still gets its 70 s, at once with a banner; with less than 60 s at the cabinet the pair plays the mini boss, and the cabinet says so', async ({ page, context }) => {
   const t = await teacherStart(page, 'route-18');
-  let { p, L, esc0 } = await toLockAt(page, context, t, 23 * 60);
+  let { p, L, esc0 } = await toLockAt(page, context, t, 18 * 60 + 50);
   await playLesson(p, L, { stopAt: 'open' });
-  await expect(p.locator('#bossopen')).toHaveText(/^Jullie eindbaastijd staat vast: (59|60) seconden\. Eerst de eindcheck\. Neem de tijd: dat kost geen eindbaastijd\.$/); // the class time left at the cabinet
+  await expect(p.locator('#bossopen')).toHaveText(/^Jullie eindbaastijd staat vast: (69|70) seconden\. Eerst de eindcheck\. Neem de tijd: dat kost geen eindbaastijd\.$/); // the class time left at the cabinet
   const fix = Number((await p.locator('#bossopen').textContent()).match(/(\d+) seconden/)[1]);
   await playLesson(p, L, { stopAt: 'check-end' }); await p.clock.fastForward(190000);
   await playLesson(p, L, { stopAt: 'boss' });
   expect(await kind(p)).toBe('tf'); // little room left: no intro to read, the boss starts at once with a banner
   await expect(p.locator('#bossbanner')).toContainText(`jullie hebben ${fix} seconden`);
   await expect(p.locator('#bq')).toBeFocused();
-  await p.clock.runFor(50000); // past 27:00 (24:00 plus 180 s) the first play still runs: it gets its whole start time
-  expect((await pnow(p) - esc0) / 1000).toBeGreaterThan(27 * 60);
+  await p.clock.runFor(50000); // the first play still runs: it gets its whole start time
+  expect((await pnow(p) - esc0) / 1000).toBeGreaterThan(22 * 60 + 40);
   expect(await kind(p)).not.toBe('end');
   await p.clock.runFor(25000);
   expect(await kind(p)).toBe('end');
-  // skip: the cabinet opens 20 s before 24:00
-  ({ p, L } = await toLockAt(page, context, t, 24 * 60 - 20));
+  // the cabinet opens 20 s before 00:00: no big boss, the mini boss
+  ({ p, L } = await toLockAt(page, context, t, 20 * 60 - 20));
   await playLesson(p, L, { stopAt: 'open' });
-  await expect(p.locator('#bossopen')).toHaveText('De klastimer is bijna op: de eindbaas slaan jullie over. Neem rustig de tijd voor de eindcheck.');
+  await expect(p.locator('#bossopen')).toHaveText('Na de eindcheck: nog één klap, de eindbaas.');
   await playLesson(p, L, { stopAt: 'boss' });
-  expect(await kind(p)).toBe('skip');
-  await expect(p.locator('[data-boss="skip"]')).toContainText('De eindbaas slaan we nu over');
-  await expect(p.locator('#bossgo')).toHaveCount(0);
+  expect(await kind(p)).toBe('intro'); await expect(p.locator('.bx-mini')).toContainText('60 seconden'); await expect(p.locator('.bx-startbox')).toHaveCount(0);
+  await playBoss(p, L, { stay: true }); await expect(p.locator('#bossh')).toHaveText('Eindbaas verslagen!');
   await p.locator('#bossdone').click();
   await expect(p.locator('.esc-take, .v13-win').first()).toBeVisible(); // v1.3: the end screen in three steps
 });
@@ -506,28 +506,27 @@ test('reduced motion: the stamp and the clock chip stand still (no fade, no move
   expect(await p.locator('.bx-rec .v12-burst').count()).toBe(0);
 });
 
-test('teacher: the plan names the eindbaas, its uitloop and stays 45 minutes; the board has no rush to the end check; the A4 names it and the Papierberg without names', async ({ page }) => {
-  const L = SRC();
-  const plan = L.teacher.plan;
+test('teacher: the plan names the eindbaas for every pair and stays 45 minutes; the end check runs to minute 30, the debrief to 35; the board has no rush to the end check', async ({ page }) => {
+  const L = SRC(), plan = L.teacher.plan, of = x => plan.find(s => s.title === x);
   expect(Math.max(...plan.map(s => s.to || s.at || 0))).toBe(45);
-  // v1.3: the eindbaas is for every pair after the end check, the screens stop by themselves, 20 minutes on the class timer
-  expect(plan.find(s => s.title === 'Escape').text).toMatch(/eindbaas/);
-  expect(plan.find(s => s.title === 'Stop').text).toMatch(/stoppen de schermen vanzelf/);
-  expect(plan.find(s => s.title === 'Eindcheck').text).toMatch(/speelt elk tweetal de eindbaas, ook wie de kast niet opende.*45 tot 60 seconden/);
-  expect(plan.find(s => s.title === 'Papierberg en nabespreken').from).toBe(30);
+  expect(of('Escape').text).toMatch(/eindbaas/);
+  expect(of('Eindcheck').text).toMatch(/elk tweetal de eindbaas, ook wie de kast niet opende/); expect(of('Eindcheck').text).toMatch(/staat vast bij de open kast, dus de eindcheck mag rustig/);
+  expect([of('Eindcheck').from, of('Eindcheck').to, of('Papierberg en nabespreken').from, of('Papierberg en nabespreken').to]).toEqual([26, 30, 30, 35]);
+  expect(L.boss.graceSec).toBe((of('Eindcheck').to - 26) * 60); // the big boss ends at the latest when the debrief starts
   expect(L.teacher.timers).toEqual([20]);
-  const t = await teacherStart(page, 'route-18');
+  await teacherStart(page, 'route-18');
   await expect(page.locator('#app')).toContainText('eindbaas');
   await page.locator('#tproj').click();
   await expect(page.locator('.p-after')).toContainText('Archiefkast open');
   await expect(page.locator('.p-view')).not.toContainText(/eindcheck, eindbaas|eindbaas: klaar/i);
+});
+
+test('the A4 of the teacher is the card of this version: 20 minutes, the statements, a calm end check, no code', () => {
   const a4 = execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', path.join(REPO, 'pilotpakket', 'route-18-spelleiderskaart.pdf'), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
-  // the card is that of the live lesson (v1.3): the eindbaas after the end check, a short one too, and the Papierberg by hands, without names
-  expect(a4).toMatch(/[Ee]indbaas/); expect(a4).toContain('elke ster geeft 5 seconden extra'); expect(a4).toContain('45 tot 60 seconden');
-  expect(a4).toMatch(/Eerst de eindcheck\. Dan speelt elk tweetal de eindbaas/);
+  expect(a4).toMatch(/[Ee]indbaas/); expect(a4).toMatch(/Papierberg/); expect(a4).toContain('45 minuten'); expect(a4).toContain('20 minuten'); expect(a4).not.toContain('24 minuten');
+  expect(a4).toMatch(/[Nn]eem de tijd/); expect(a4).not.toMatch(/[Aa]lle vier kloppen niet/); expect(a4).not.toMatch(/klasrecord/i); expect(a4).not.toContain('4379');
+  // the eindbaas after the end check, a short one too, and the Papierberg by hands, without names
+  expect(a4).toContain('elke ster geeft 5 seconden extra'); expect(a4).toContain('45 tot 60 seconden');
+  expect(a4).toMatch(/Eerst de eindcheck.*Dan speelt elk tweetal de eindbaas/);
   expect(a4).toContain('PAPIERBERG (handen)'); expect(a4).toContain('geen namen bij de Papierberg');
-  expect(a4).toContain('45 minuten'); expect(a4).toContain('klastimer 20 minuten');
-  expect(a4).not.toMatch(/klasrecord|24 minuten/i);
-  expect(a4).not.toContain('4379');
-  void t;
 });

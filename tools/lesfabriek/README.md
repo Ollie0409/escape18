@@ -52,6 +52,8 @@ installed, otherwise Helvetica.
 - Route 18 v1.2 (pilotafwijking 4) is built on `route-18.html.tpl` (code only with the lesson field `prologue`). The v1.1 reserve address
   `route-18-v11/` is a frozen copy: `src/engine/route-18-v11.html.tpl` and `src/lesdata/route-18-v11.json`, with its version pinned in
   `src/pages.json` (`route-18-v1.1-20261218-3151163`). Do not edit them; a change would change the version in its events.
+- Since 23 Dec 2026 (afwijking 12, third round) Verzekerd v1.2 runs on `route-18-v12.html.tpl`, the frozen v1.2 engine, so its page stays equal to main while
+  Route 18 v1.3 moves on in `route-18.html.tpl`; a change to `route-18.html.tpl` no longer touches Verzekerd. What follows describes the time before that.
 - Verzekerd v1.2 (concept-afwijking 8, 19 Dec 2026) uses `route-18.html.tpl` as it is: the zaken engine of Route 18 v1.2 is data-driven, so a second
   lesson needs only its own lesson data (prologue, rooms with puzzles, kast, boss, recall, examples). No copy of the template. A change to
   `route-18.html.tpl` now changes the version of both Route 18 and Verzekerd: run `pdf` for both. Verzekerd v1.1 stays on the reserve address
