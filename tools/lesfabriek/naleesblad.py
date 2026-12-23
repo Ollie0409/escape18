@@ -42,7 +42,7 @@ W = {
     questions=['Welcher Satz ist in Ihrem Sprachraum falsch oder klingt seltsam?', 'Bei welcher Regel oder welchem Betrag wissen Sie, dass es anders ist?',
                'Welchen Satz würden Lernende nicht verstehen?', 'Ist etwas unfair, veraltet oder unangenehm für Ihre Lernenden?',
                'Würden Sie diese Stunde halten? Wenn nein, warum nicht?'],
-    ret='Bitte senden Sie Ihre Anmerkungen an [Name der Stiftung] unter [Projekt-E-Mail] zurück. Fotos der beschrifteten Seiten genügen.',
+    ret='Antworten Sie einfach auf die Nachricht, mit der Sie dieses Blatt bekommen haben. Fotos der beschrifteten Seiten genügen.',
     pupils='Texte für die Lernenden, in der Reihenfolge des Spiels', general='Titel und Einleitung', prologue='Prolog', start='Startcheck', end='Abschlusscheck',
     room='Raum', docs='Dokument', rules='Regeln', q='Frage', bonus='Bonusfrage', recall='Weißt du es noch?', clue='Code dieses Raums',
     cabinet='Aktenschrank', boss='Endgegner', endscreen='Abschlussbildschirm', slip='Übersicht zum Mitnehmen', teacher='Texte für die Lehrkraft',
