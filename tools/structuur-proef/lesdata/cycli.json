@@ -1814,10 +1814,10 @@
    }
   },
   "kort": {
-   "_uitleg": "Een tweetal dat de startcheck later dan slowStartSec afheeft of dat een slot half open kreeg, speelt de volgende missie kort: geen Weet je nog?, alleen de opdracht met het cijfer (shortStep), met de kaarten van shortCards. Haalt het die met meer dan backSec over, dan is de missie daarna weer heel. Zelfde idee als de korte route van versie 1.3.",
+   "_uitleg": "Een tweetal dat de startcheck later dan slowStartSec afheeft of dat een slot half open kreeg, speelt de volgende missie kort: geen Weet je nog?, alleen de opdracht met het cijfer (shortStep), met de kaarten van shortCards. Is er dan nog een minuut, dan kan de andere puzzel alsnog. De missie daarna is weer heel als het tweetal die tweede puzzel af kreeg, of als er na de korte missie meer dan backSec over was (versie 1.2: 120 seconden; met 60 liep het traagste tweetal in missie 3 weer vast).",
    "slowStartSec": 150,
-   "backSec": 60,
-   "_kort": "K4 (versie 1.2, 23 december 2026): Kort of Gewoon, gekozen op het startscherm. taken: per opdracht de korte tekst (titel, doe, kaart, knop); hoogstens 20 woorden in beeld voor de eerste tik, zonder de antwoordknoppen (gemeten in run-v12.mjs). steun: woorden na de eerste fout, in Kort en Gewoon (steunGewoon: anders in Gewoon); steunBij: per kaart, pas als die kaart terugkomt. kijk: de kaarten van Even samen kijken, als rijnummers van sum of als eigen kaarten [woord, [uitleg], zin]; bij: met welke kaart het begint. na: wat er in Kort na het goede antwoord staat. De antwoorden, de id's en de events zijn die van de opdracht zelf. Geen nieuw feit; de zinnen volgen het tweede leesrapport (K7).",
+   "backSec": 120,
+   "_kort": "K4 (versie 1.2, 23 december 2026): Kort of Gewoon, gekozen op het startscherm. taken: per opdracht de korte tekst (titel, doe, kaart, knop); hoogstens 20 woorden in beeld voor de eerste tik, zonder de antwoordknoppen (gemeten in run-v12.mjs). steun: woorden na de eerste fout, in Kort en Gewoon (steunGewoon: anders in Gewoon); steunBij: per kaart, pas als die kaart terugkomt. kijk: de kaarten van Even samen kijken, als rijnummers van sum of als eigen kaarten [woord, [uitleg], zin]; bij: met welke kaart het begint. na: wat er in Kort na het goede antwoord staat. De antwoorden, de id's en de events zijn die van de opdracht zelf. Geen nieuw feit; de zinnen volgen het tweede leesrapport (K7). ronde: de vijf berichten van de klasronde in Kort, hoogstens 9 woorden, zodat ook een trage lezer binnen 10 seconden kiest; dezelfde antwoorden als cycli.klasronde.",
    "keuze": {
     "vraag": "Hoe lees je het liefst?",
     "kort": [
@@ -1839,6 +1839,13 @@
     "zin": "Eén kaart tegelijk.",
     "knop": "Volgende kaart"
    },
+   "ronde": [
+    "Je beurs stopt vandaag. Log in via deze link.",
+    "Gestopt met je studie? Zet zelf je ov stop.",
+    "Naar het mbo? Meld je bij de school zelf.",
+    "Havo, stoppen in jaar 1? Wacht een maand.",
+    "Mag er € 200 via jouw rekening?"
+   ],
    "taken": {
     "m1-veeg": {
      "titel": "Mag dit meteen?",

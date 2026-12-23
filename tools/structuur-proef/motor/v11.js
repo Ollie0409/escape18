@@ -119,7 +119,7 @@
   function cyStep1(r) {
     const full = v13Step1(r), box = document.createElement('div'); box.innerHTML = full; const take = q => { const e = box.querySelector(q); if (!e) return ''; e.remove(); return e.outerHTML; };
     const fb = take('.v13-fb'), g = cyWat(cyGered()); take('#v13klas'); take('h1'); take('#stopnote');
-    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(fb && !r.fb.sent ? DOES.fbH : g ? DOES.geredH(g) : fb ? DOES.dank : t('won'))}</h1>${fb || ''}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details>`;
+    return `<h1 class="esc-won v13-steph${fb && !r.fb.sent ? ' sr' : ''}" tabindex="-1" id="v13endh">${esc(fb && !r.fb.sent ? DOES.fbH : g ? DOES.geredH(g) : fb ? DOES.dank : t('won'))}</h1>${fb || ''}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details>`;
   }
   // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
   // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----

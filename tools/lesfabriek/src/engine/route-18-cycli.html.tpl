@@ -3237,7 +3237,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // ----- flow: start check -> brief 1 -> mission 1 -> ... -> mission 4 -> the cabinet (v1.2) -> end check -> boss -> end screen (v1.3) -----
   function cyAfterStart() { const r = run(); r.t0 = now(); r.cyStartSec = r.checkAt ? Math.round((r.t0 - r.checkAt) / 1000) : 0; r.cyLock = L.rooms.map(() => null); cyToBrief(0); }
   // The short form (cycli.kort): a pair whose start check took long, or whose last lock went half open, plays one task (the one with the digit), so its lock opens too.
-  function cyShortNow(i) { const K = XC.kort, r = run(); if (!K) return false; if (i === 0) return (r.cyStartSec || 0) > K.slowStartSec; const p = (r.cyRes || [])[i - 1]; return !p || p.half || !!(p.short && p.left < K.backSec); }
+  function cyShortNow(i) { const K = XC.kort, r = run(); if (!K) return false; if (i === 0) return (r.cyStartSec || 0) > K.slowStartSec; const p = (r.cyRes || [])[i - 1]; return !p || p.half || !!(p.short && !p.twee && p.left < K.backSec); }
   const cyRes = half => { const r = run(), c = r.cy; r.cyRes = r.cyRes || []; if (!r.cyRes[r.ri]) r.cyRes[r.ri] = { half, short: !!c.short, left: Math.max(0, Math.round((c.endAt - now()) / 1000)) }; };
   function cyToBrief(i, banner) {
     const r = run(); r.ri = i; r.qi = 0; r.q = null; r.cy = { m: i, ph: 'watch', k: 0, st: {}, endAt: 0, t0: 0, timeUp: false, peek: false, peeked: {}, pts: 0, turbo: '', rc: null, last: null, banner: banner || '' };
@@ -3310,7 +3310,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function cyAfter(St, s) { // after a task: its result goes on top of the next screen
     const r = run(), c = r.cy, M = cyM(); c.banner = ''; c.vast = ''; c.last = { extra: s.extra || '', ok: s.right, text: s.fb && s.fb.text ? s.fb.text : '', star: s.star };
     if (c.ph === 'free' || c.ph === 'turbo') { if (c.ph === 'turbo') c.turbo = 'done'; c.last = { ok: s.right, text: '', ex: cyExWin(!!s.right && s.tries === 1, c.ph === 'turbo') }; c.ph = c.timeUp ? 'half' : 'open'; return render('#cyh2'); }
-    if (c.tweede) { c.tweede = 'done'; c.ph = 'open'; return render('#cyh2'); }
+    if (c.tweede) { c.tweede = 'done'; if (r.cyRes && r.cyRes[r.ri]) r.cyRes[r.ri].twee = true; c.ph = 'open'; return render('#cyh2'); }
     if (c.k === M.clueAfter) { cyDigit(); c.ph = 'clue'; return render('#cyclue'); }
     cyNext();
   }
@@ -3750,7 +3750,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function cyStep1(r) {
     const full = v13Step1(r), box = document.createElement('div'); box.innerHTML = full; const take = q => { const e = box.querySelector(q); if (!e) return ''; e.remove(); return e.outerHTML; };
     const fb = take('.v13-fb'), g = cyWat(cyGered()); take('#v13klas'); take('h1'); take('#stopnote');
-    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(fb && !r.fb.sent ? DOES.fbH : g ? DOES.geredH(g) : fb ? DOES.dank : t('won'))}</h1>${fb || ''}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details>`;
+    return `<h1 class="esc-won v13-steph${fb && !r.fb.sent ? ' sr' : ''}" tabindex="-1" id="v13endh">${esc(fb && !r.fb.sent ? DOES.fbH : g ? DOES.geredH(g) : fb ? DOES.dank : t('won'))}</h1>${fb || ''}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details>`;
   }
   // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
   // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----
@@ -3948,7 +3948,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     else if (st.fase === 'wacht') body = `<section class="card kr mid"><h2 id="krq" tabindex="-1">${esc(KRT.daar)} 1</h2></section>`;
     else if (st.fase === 'klaar') body = `<section class="card kr mid${T1.goed * 2 > T1.van ? ' win' : ''}"><h2 id="krq" tabindex="-1">${esc(KR.laptopSlot.replace('€ {saldo}', cyEuro(T1.saldo)).replace('{goed}', T1.goed).replace('van de ' + KRN, 'van de ' + T1.van))}</h2><p class="kr-bord">${esc(KRT.bord)}</p></section>`;
     else { const q = KR.vragen[st.k], k = x.keus[st.k], ok = k === q.a, pt = `<ol class="kr-pt" aria-hidden="true">${KR.vragen.map((y, i) => `<li class="${i === st.k && st.fase === 'lees' ? 'nu' : i < x.van || i > st.k || !x.keus[i] ? '' : x.keus[i] === y.a ? 'ok' : 'no'}">${i + 1}</li>`).join('')}</ol>`;
-      body = st.fase === 'lees' ? `<section class="card kr kr-msg">${pt}<div class="kr-tik" aria-hidden="true"><i id="krtik"></i></div><div class="kr-post kr-${esc(q.app || 'chat')}"><p class="kr-van">${esc(q.van)}</p><h2 id="krq" tabindex="-1">${esc(q.tekst)}</h2></div><div class="kr-2" role="group" aria-label="${esc(KRT.bezig)}"><button type="button" class="kr-k" data-a="1" aria-pressed="${k === 1}">${KRT.ding}</button><button type="button" class="kr-k" data-a="2" aria-pressed="${k === 2}">${KRT.niet}</button></div></section>`
+      body = st.fase === 'lees' ? `<section class="card kr kr-msg">${pt}<div class="kr-tik" aria-hidden="true"><i id="krtik"></i></div><div class="kr-post kr-${esc(q.app || 'chat')}"><p class="kr-van">${esc(q.van)}</p><h2 id="krq" tabindex="-1">${esc((cyKort() && KT.ronde && KT.ronde[st.k]) || q.tekst)}</h2></div><div class="kr-2" role="group" aria-label="${esc(KRT.bezig)}"><button type="button" class="kr-k" data-a="1" aria-pressed="${k === 1}">${KRT.ding}</button><button type="button" class="kr-k" data-a="2" aria-pressed="${k === 2}">${KRT.niet}</button></div></section>`
         : `<section class="card kr kr-uit ${ok ? 'win' : 'mis'}">${pt}<h2 id="krq" tabindex="-1">${esc(ok ? KRT.goed : k ? KRT.fout : KRT.laat)}</h2><p class="kr-ant"><b>${q.a === 1 ? KRT.ding : KRT.niet}.</b> ${esc(q.zin)}</p></section>`; }
     return kop + body + (st && st.fase !== 'klaar' ? `<p class="kr-terug"><button type="button" class="btn ghost small" data-kr="terug" id="krterug">${esc(KRT.terug)}</button></p>` : '');
   }

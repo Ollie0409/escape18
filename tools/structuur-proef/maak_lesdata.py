@@ -185,6 +185,9 @@ def fouten(L, main_check):
         out += [f'kort/{q}: kijk {x}' for x in K.get('kijk', []) if isinstance(x, int) and x >= len(L['cycli']['missions'][i]['sum']['rows'])]
         out += [f'kort/{q}: {x} zonder kaart' for x in list(K.get('steunBij', {})) + list(K.get('bij', {})) if x not in ids]
     out += [f'kort: {q} heeft geen korte tekst' for q in alle if q not in KT]
+    KR, KV = L['cycli']['kort'].get('ronde') or [], (L['cycli'].get('klasronde') or {}).get('vragen') or []
+    out += [] if len(KR) == len(KV) else ['kort/ronde: niet evenveel berichten als de klasronde']
+    out += [f'kort/ronde {i}: {len(x.split())} woorden' for i, x in enumerate(KR, 1) if len(x.split()) > 9]
     s = json.dumps(L, ensure_ascii=False)
     if re.search('[\u2013\u2014]', s):
         out.append('gedachtestreepje in de lesdata')

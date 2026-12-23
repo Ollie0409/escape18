@@ -123,7 +123,7 @@
   // ----- flow: start check -> brief 1 -> mission 1 -> ... -> mission 4 -> the cabinet (v1.2) -> end check -> boss -> end screen (v1.3) -----
   function cyAfterStart() { const r = run(); r.t0 = now(); r.cyStartSec = r.checkAt ? Math.round((r.t0 - r.checkAt) / 1000) : 0; r.cyLock = L.rooms.map(() => null); cyToBrief(0); }
   // The short form (cycli.kort): a pair whose start check took long, or whose last lock went half open, plays one task (the one with the digit), so its lock opens too.
-  function cyShortNow(i) { const K = XC.kort, r = run(); if (!K) return false; if (i === 0) return (r.cyStartSec || 0) > K.slowStartSec; const p = (r.cyRes || [])[i - 1]; return !p || p.half || !!(p.short && p.left < K.backSec); }
+  function cyShortNow(i) { const K = XC.kort, r = run(); if (!K) return false; if (i === 0) return (r.cyStartSec || 0) > K.slowStartSec; const p = (r.cyRes || [])[i - 1]; return !p || p.half || !!(p.short && !p.twee && p.left < K.backSec); }
   const cyRes = half => { const r = run(), c = r.cy; r.cyRes = r.cyRes || []; if (!r.cyRes[r.ri]) r.cyRes[r.ri] = { half, short: !!c.short, left: Math.max(0, Math.round((c.endAt - now()) / 1000)) }; };
   function cyToBrief(i, banner) {
     const r = run(); r.ri = i; r.qi = 0; r.q = null; r.cy = { m: i, ph: 'watch', k: 0, st: {}, endAt: 0, t0: 0, timeUp: false, peek: false, peeked: {}, pts: 0, turbo: '', rc: null, last: null, banner: banner || '' };
@@ -196,7 +196,7 @@
   function cyAfter(St, s) { // after a task: its result goes on top of the next screen
     const r = run(), c = r.cy, M = cyM(); c.banner = ''; c.vast = ''; c.last = { extra: s.extra || '', ok: s.right, text: s.fb && s.fb.text ? s.fb.text : '', star: s.star };
     if (c.ph === 'free' || c.ph === 'turbo') { if (c.ph === 'turbo') c.turbo = 'done'; c.last = { ok: s.right, text: '', ex: cyExWin(!!s.right && s.tries === 1, c.ph === 'turbo') }; c.ph = c.timeUp ? 'half' : 'open'; return render('#cyh2'); }
-    if (c.tweede) { c.tweede = 'done'; c.ph = 'open'; return render('#cyh2'); }
+    if (c.tweede) { c.tweede = 'done'; if (r.cyRes && r.cyRes[r.ri]) r.cyRes[r.ri].twee = true; c.ph = 'open'; return render('#cyh2'); }
     if (c.k === M.clueAfter) { cyDigit(); c.ph = 'clue'; return render('#cyclue'); }
     cyNext();
   }
