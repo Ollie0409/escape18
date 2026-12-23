@@ -64,6 +64,7 @@
   const big = (n, x) => `<p class="b-num">${esc(n)}</p>${x ? `<p class="b-sub2">${esc(x)}</p>` : ''}`;
 
   // the intro: about 70 seconds, no date and no rule of the lesson (the start check comes after it). Story and drawings of the class intro of v1.3.
+  const BLOKKEN = [['intro', 'Start'], ['brief1', 'Zaak 1'], ['brief2', 'Zaak 2'], ['brief3', 'Zaak 3'], ['brief4', 'Zaak 4'], ['kast', 'Kast en eindbaas'], ['berg', 'Papierberg, praten'], ['strook', 'Doe het nu']];
   const INTRO = [
     [9, 'Help. Ik ben te laat.', 'Een berichtje van Sami. Hij vergat zich aan te melden voor zijn opleiding.', 'ping'],
     [9, 'Fenna wil stoppen met haar studie.', 'Maakt het uit wanneer? Straks weten jullie het precies.', 'vraag'],
@@ -159,13 +160,14 @@
   function setupHtml() {
     const vids = D.brief.map(b => { const v = S.vid[b.n] || {}; return `<li>Briefing ${b.n} · ${esc(b.title)}: <b class="${v.ok ? 'ok' : ''}" id="vs${b.n}">${v.ok ? 'video klaar' : v.err ? 'geen video: Voorlezen werkt zonder' : 'video zoeken...'}</b></li>`; }).join('');
     const allOk = D.brief.every(b => (S.vid[b.n] || {}).ok);
-    return `<section class="b-scene b-setup"><p class="b-kick">Klaarzetten · minder dan 10 minuten</p><h1>Route 18 · gok, kijk, doe</h1>${KLAS ? `<p class="b-lead">Klascode: <b class="b-kl">${esc(KLAS)}</b></p>` : '<p class="b-lead">Geen klascode in de link. Open het klasbord vanaf het docentscherm, of typ de klascode hier: dan kloppen de startcodes van de missies.</p>'}
-      <form class="b-klas" id="klasf"><label>Klascode <input id="klasin" maxlength="5" autocomplete="off" spellcheck="false" value="${esc(KLAS)}"></label> <button type="submit" class="b-btn">Zet</button></form>
-      <ol class="b-check"><li><b>Geluid via het bord werkt.</b> <button type="button" class="b-btn y" data-b="test">Test geluid</button> <span>Hoort u de toon achter in de klas?</span></li>
-      <li><b>Zo speelt het bord de briefings:</b> <span class="b-seg" role="group" aria-label="Briefings"><button type="button" class="b-btn${S.mode === 'voorlees' ? ' on' : ''}" data-b="mode" data-v="voorlees" aria-pressed="${S.mode === 'voorlees'}">Voorlezen</button><button type="button" class="b-btn${S.mode === 'video' ? ' on' : ''}" data-b="mode" data-v="video" aria-pressed="${S.mode === 'video'}"${allOk ? '' : ' disabled'}>Video</button></span> <a href="voorleesscript.html" target="_blank" rel="noopener">Voorleesscript</a><br><span>Voorlezen: het bord toont bewegend beeld met de zin eronder. U leest de zin voor en drukt op spatie. Printen hoeft niet.</span></li>
-      <li><b>Video's</b> (alleen als ze er alle vier zijn)<ul>${vids}</ul><label class="b-file">Video's van deze computer of een USB-stick laden <input type="file" id="files" accept="video/mp4" multiple></label>${S.draft ? '<p class="b-warn" role="alert" id="draftwarn"><b>Conceptvideo geladen.</b> In beeld staat CONCEPT en er is nog geen stem. Alleen om te proberen, niet voor een klas.</p>' : ''}</li>
-      <li><b>Aantal tweetallen:</b> <span class="b-seg"><button type="button" class="b-btn" data-pairs="-1" aria-label="Eén tweetal minder">−</button> <b id="fpairs">${pairs()}</b> <button type="button" class="b-btn" data-pairs="1" aria-label="Eén tweetal meer">+</button></span> <span>Voor de Papierberg. Later aanpassen kan ook.</span></li>
-      <li><b>Laptops</b>: open op elke laptop ${esc(D.url)}${KLAS ? `?klas=${esc(KLAS)}` : ''}. Het bord en de laptops zijn los van elkaar: er gaat niets heen en weer.</li></ol>
+    const any = S.draft || D.brief.some(b => (S.vid[b.n] || {}).ok);
+    return `<section class="b-scene b-setup"><p class="b-kick">Klaarzetten · minder dan 10 minuten</p><h1>Route 18 · gok, kijk, doe</h1>
+      <form class="b-klas" id="klasf"><label>Klascode <input id="klasin" maxlength="5" autocomplete="off" spellcheck="false" value="${esc(KLAS)}"></label> <button type="submit" class="b-btn">Zet</button>${KLAS ? '' : ' <span>Typ de klascode van het docentscherm. Dan kloppen de startcodes van de missies.</span>'}</form>
+      <ol class="b-check"><li><b>Geluid:</b> <button type="button" class="b-btn y" data-b="test">Test geluid</button> <span>Hoort u de toon achter in de klas?</span></li>
+      <li><b>Tweetallen:</b> <span class="b-seg"><button type="button" class="b-btn" data-pairs="-1" aria-label="Eén tweetal minder">−</button> <b id="fpairs">${pairs()}</b> <button type="button" class="b-btn" data-pairs="1" aria-label="Eén tweetal meer">+</button></span> <span>Hoeveel laptops spelen mee?</span></li>
+      <li><b>Laptops:</b> <span>straks staat er een QR-code op het bord. Klaarzetten kan ook nu: ${esc(D.url)}${KLAS ? `?klas=${esc(KLAS)}` : ''}</span></li>
+      <li><b>De briefings:</b> <span>het bord toont bewegend beeld met een zin eronder. U leest de zin voor en drukt op spatie.</span> <a href="voorleesscript.html" target="_blank" rel="noopener">Eerst doorlezen</a></li></ol>
+      <details class="b-vid"${any ? ' open' : ''}><summary>Video's in plaats van voorlezen (niet nodig)</summary><p><span class="b-seg" role="group" aria-label="Briefings"><button type="button" class="b-btn${S.mode === 'voorlees' ? ' on' : ''}" data-b="mode" data-v="voorlees" aria-pressed="${S.mode === 'voorlees'}">Voorlezen</button><button type="button" class="b-btn${S.mode === 'video' ? ' on' : ''}" data-b="mode" data-v="video" aria-pressed="${S.mode === 'video'}"${allOk ? '' : ' disabled'}>Video</button></span> Video kan pas als alle vier de video's er zijn.</p><ul>${vids}</ul><label class="b-file">Video's van deze computer of een USB-stick laden <input type="file" id="files" accept="video/mp4" multiple></label>${S.draft ? '<p class="b-warn" role="alert" id="draftwarn"><b>Conceptvideo geladen.</b> In beeld staat CONCEPT en er is nog geen stem. Alleen om te proberen, niet voor een klas.</p>' : ''}</details>
       <button type="button" class="b-btn big y" data-b="start" id="bstart">Start de les (intro, 0:00)</button></section>`;
   }
   function render() {
@@ -191,8 +193,9 @@
   function top() {
     $('clock').textContent = mmss(clock()); $('phase').textContent = (S.paused ? 'Pauze · ' : '') + label(S.phase);
     $('pauze').hidden = !S.paused; $('pauze').textContent = D.pauze; $('snd').textContent = S.snd ? 'Geluid aan' : 'Geluid uit'; $('snd').setAttribute('aria-pressed', String(S.snd));
-    const i = PH.indexOf(S.phase), shown = D.plan.filter(p => p[0] !== 'einde');
-    $('line').innerHTML = shown.map(([k2, at, x]) => `<li class="${k2 === S.phase ? 'now' : PH.indexOf(k2) < i ? 'past' : ''}"${k2 === S.phase ? ' aria-current="step"' : ''}><b>${mmss(at)}</b> ${esc(x)}</li>`).join('');
+    // eight blocks, so that the names stay readable on a 1366 px board too
+    const i = PH.indexOf(S.phase), at = Object.fromEntries(D.plan.map(p => [p[0], p[1]])), shown = BLOKKEN.map(([k2, x], n) => ({ x, t: at[k2], a: PH.indexOf(k2), b: n + 1 < BLOKKEN.length ? PH.indexOf(BLOKKEN[n + 1][0]) : PH.indexOf('einde') }));
+    $('line').innerHTML = shown.map(b => { const nu = i >= b.a && i < b.b; return `<li class="${nu ? 'now' : i >= b.b ? 'past' : ''}"${nu ? ' aria-current="step"' : ''}><b>${mmss(b.t)}</b> ${esc(b.x)}</li>`; }).join('');
   }
   function hint() {
     const k = S.phase; let x = 'Spatie of ▶: verder.';

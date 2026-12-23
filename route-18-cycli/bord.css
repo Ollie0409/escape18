@@ -20,7 +20,7 @@ body.bord{display:grid;grid-template-rows:auto auto 1fr auto;min-height:100vh;ba
 .b-btns{display:flex;gap:8px}
 .b-btn{min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid #ffffff59;background:transparent;color:#fff;font:700 .85em/1 var(--body);cursor:pointer}
 .b-btn:hover{border-color:var(--sun)}.b-btn.y,.b-btn.on{background:var(--sun);border-color:var(--sun);color:var(--ink)}.b-btn.big{min-height:72px;padding:14px 32px;font-size:1.25em;border-radius:16px}
-.b-line{display:flex;gap:4px;margin:0;padding:6px 24px;list-style:none;overflow:hidden;font:600 .62em/1.2 var(--mono);color:#ffffff8c}
+.b-line{flex:none;display:flex;gap:4px;margin:0;padding:6px 24px;list-style:none;overflow:hidden;font:600 .62em/1.2 var(--mono);color:#ffffff8c}
 .b-line li{flex:1 1 0;min-width:0;padding:6px 6px 5px;border-radius:6px;background:#ffffff14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .b-line li b{color:#ffffffbf}.b-line li.past{background:#3db3a959;color:#fff}.b-line li.now{background:var(--sun);color:var(--ink)}.b-line li.now b{color:var(--ink)}
 #stage{display:grid;place-items:center;padding:2vh 4vw}
@@ -124,3 +124,5 @@ body.script footer{margin-top:24px;font-size:13px;color:#52666d}
 @media (min-width:1000px){.b-login{flex-wrap:nowrap}.b-login>div:last-child{max-width:52vw}}
 .b-mail{gap:1.2vh}.b-mail h1{font-size:clamp(28px,3.2vw,64px)}.b-mail .b-mailbox{padding:1.2vh 1.6vw}.b-mail .b-mailbox ul{gap:.4vh;font-size:clamp(17px,1.55vw,31px)}.b-mail .b-mailbox li{padding:.5vh 1vw}.b-mail .b-lead{font-size:clamp(17px,1.6vw,32px)}
 @media (max-height:820px){.b-fight .b-berg{width:min(100%,25vh)}.b-fight .bz-btns .b-btn.big{min-height:60px}.b-reveal .b-berg{width:min(100%,26vh)}}
+.b-vid{font-size:clamp(17px,1.2vw,24px)}.b-vid summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.b-vid summary::before{content:'▸';margin-right:.5em}.b-vid[open] summary::before{content:'▾'}.b-vid p{margin:.4em 0}
+@media (max-height:820px){.b-kastv .b-kast{margin-top:0;gap:8px}.b-kastv .b-kbody i{height:34px}.b-kcol{gap:1vh}.b-kastv h1{font-size:clamp(28px,3.4vw,52px)}.b-reveal .b-kast{margin-top:10px;gap:8px}.b-reveal .b-kbody{width:230px;padding:14px;gap:8px}.b-reveal .b-kbody i{height:46px}.b-setup{gap:1.2vh}.b-setup h1{font-size:clamp(28px,3.2vw,52px)}.b-reveal .b-berg{width:min(100%,21vh)}}

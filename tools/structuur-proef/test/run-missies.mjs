@@ -153,24 +153,22 @@ console.log('J klaar', JSON.stringify(res.J || {}));
 if (RUN('K')) { const { ctx, page, errs, C } = await open('K', {}, '?klas=KQ7MP&missie=20'); await toBrief(page, C, P0); const out = {};
   for (let i = 0; i < 3; i++) { await startCode(page, i); await C.adv(21, 'tijd op'); await finishMission(page, i, P0, C); }
   await startCode(page, 3); const s4 = await state(page); out.m4 = Math.round((s4.m4End - s4.cy.t0) / 1000); out.cut = Math.round((s4.cutAt - s4.m4End) / 1000); out.boss = Math.round((s4.bossEnd - s4.m4End) / 1000);
-  ok(out.cut === 60 && out.boss === 270, `K: afkap 60 s en eindbaas 270 s na missie 4 (${out.cut}, ${out.boss})`);
-  await C.adv(21, 'tijd op'); { const x = await state(page); out.cutHalf = Math.round((x.cutAt - x.m4End) / 1000); ok(out.cutHalf === 30, `K: missie 4 half open: afkap al na 30 s (${out.cutHalf})`); } await tap(page, '#cynext'); ok(await page.locator('form[data-form="lock"]').count() === 1, 'K: de kast');
-  await C.adv(25, 'bij de kast'); ok(await page.locator('#stoph').count() === 0, 'K: na 25 s nog bij de kast');
-  await C.adv(8, 'afkap'); out.stop = await page.locator('#stoph').textContent().catch(() => ''); await page.screenshot({ path: `${OUT}/K-tijd.png` });
-  ok(/Tijd!/.test(out.stop), 'K: Tijd! na 60 s'); await tap(page, '#pskip'); ok(await page.locator('form[data-form="check"][data-phase="end"]').count() === 1, 'K: naar de eindcheck');
+  const AF = L.cycli.after; ok(out.cut === AF.kastSec && out.boss === AF.bossEndSec, `K: afkap ${AF.kastSec} s en eindbaas ${AF.bossEndSec} s na missie 4 (${out.cut}, ${out.boss})`);
+  await C.adv(21, 'tijd op'); await tap(page, '#cynext'); ok(await page.locator('form[data-form="lock"]').count() === 1, 'K: de kast');
+  await C.adv(AF.kastSec - 8, 'bij de kast'); ok(await page.locator('#stoph').count() === 0, `K: na ${AF.kastSec - 8} s nog bij de kast`);
+  await C.adv(9, 'afkap'); out.stop = await page.locator('#stoph').textContent().catch(() => ''); await page.screenshot({ path: `${OUT}/K-tijd.png` });
+  ok(/Tijd!/.test(out.stop), 'K: Tijd! na de kasttijd'); out.lead = await page.locator('#app').innerText(); ok(/Jullie speelden alle vier de zaken/.test(out.lead) && !/4 van de 4/.test(out.lead), 'K: geen slot zelf open: het scherm zegt geen 4 van 4'); await tap(page, '#pskip'); ok(await page.locator('form[data-form="check"][data-phase="end"]').count() === 1, 'K: naar de eindcheck');
   await C.adv(16, 'versturen'); const lk = events.filter(e => e.test === 'K' && e.type === 'lock'); out.lock = lk.map(e => e.data);
   ok(lk.length === 1 && lk[0].data.opened === false && Object.keys(lk[0].data).sort().join() === 'opened,sec', 'K: het lock-event van We stoppen (opened false)');
+  // version 1.1: also a pair without the cabinet plays the boss, at least 45 seconds; when the class time ends it, the end screen follows by itself
+  await playCheck(page, L, 2, P0, C, 'eind'); if (await page.locator('#bossgo').count()) await tap(page, '#bossgo'); ok(await page.locator('.bx-hud').count() === 1, 'K: een tweetal zonder open kast speelt ook de eindbaas'); await C.adv(400, 'eindbaas voorbij'); if (await page.locator('#bossdone').count()) await tap(page, '#bossdone'); out.end = await page.locator('#v13endh').textContent(); ok(out.end === 'Vier zaken gespeeld!', 'K: kop van het eindscherm: ' + out.end); delete out.lead;
   res.K = Object.assign(out, { errors: errs }); await ctx.close(); }
 console.log('K klaar', JSON.stringify(res.K || {}));
-// L (MUST 5): the fake mail for every pair in mission 2: on the open lock before the Turbo (a task, no star, no event); when the time ran out
-// before it, the half lock shows it as a short read with the three signs marked, then on
+// L: the fake mail in mission 2: on the open lock before the Turbo, a task without a star or an event. After the time no task any more (version 1.1): the board shows
+// the mail to the class (run-bord.mjs).
 if (RUN('L')) { const { ctx, page, errs, C } = await open('L', {}, '?klas=KQ7MP&missie=8'); await toBrief(page, C, P0); const out = {}; const F = L.cycli.missions[1].free;
   await startCode(page, 0); await C.adv(9, 'tijd op'); await tap(page, '#cynext'); await startCode(page, 1); await C.adv(9, 'tijd op');
-  out.free = await page.locator('#cyfree').count(); out.next = await page.locator('#cynext').count(); await page.screenshot({ path: `${OUT}/L-mail-na-tijd.png`, fullPage: true });
-  ok(out.free === 1 && out.next === 0, 'L: na de tijd eerst de nepmail, dan pas verder');
-  await tap(page, '#cyfree'); out.shortKeys = await page.locator('.cy-line.key').count(); out.shortCheck = await page.locator('[data-cy="tik-ok"]').count(); await page.screenshot({ path: `${OUT}/L-mail-kort.png`, fullPage: true });
-  ok(out.shortKeys === F.correct.length && out.shortCheck === 0, 'L: na de tijd: de tekens al aangewezen, lezen en door');
-  await tap(page, '#cyafter'); out.back = (await state(page)).cy.ph; ok(out.back === 'half' && await page.locator('#cynext').count() === 1, 'L: daarna terug naar het halve slot');
+  out.free = await page.locator('#cyfree').count(); out.next = await page.locator('#cynext').count(); ok(out.free === 0 && out.next === 1 && (await state(page)).cy.ph === 'half', 'L: na de tijd geen mail meer op de laptop, meteen kijken naar het bord');
   // a pair with time: the mail comes on the open lock, before the Turbo, as a task
   const o2 = await open('L2'); await toBrief(o2.page, o2.C, P0); await o2.page.evaluate(() => 0);
   const P = Object.assign({}, P0, { turbo: false, fout: {} }); await playMission(o2.page, 0, P, o2.C); await tap(o2.page, '#cynext');
@@ -186,8 +184,7 @@ console.log('L klaar', JSON.stringify(res.L || {}));
 // S (MUST 4): on a 360 px phone the + and - of the slider take a tap wherever the page is scrolled (no bar over them)
 if (RUN('S')) { const { ctx, page, errs, C } = await open('S', { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, '?klas=KQ7MP&missie=600'); await toBrief(page, C, P0); const out = { hits: [] };
   const P = Object.assign({}, P0, { turbo: false, fout: {} }); for (let i = 0; i < 3; i++) { await playMission(page, i, P, C); await tap(page, '#cynext'); }
-  await startCode(page, 3); await tap(page, '.vf-b[data-v="' + (L.cycli.missions[3].recall.ok ? 'ja' : 'nee') + '"]'); await tap(page, '#cyrcnext');
-  for (const c of L.cycli.missions[3].steps[0].cards) await tap(page, `[data-act="cy-kies"][data-v="${c.good}"]`); await tap(page, '#cygo');
+  await playMission(page, 3, P, C); await tap(page, '#cyturbo'); // the slider is the Turbo of mission 4 since version 1.1
   for (const id of ['cysinc', 'cysdec']) for (const at of ['bottom', 'middle']) {
     await page.evaluate(([id, at]) => { const b = document.getElementById(id).getBoundingClientRect(); window.scrollBy(0, at === 'bottom' ? b.bottom - innerHeight + 6 : b.top - innerHeight / 2); }, [id, at]); await page.waitForTimeout(50);
     const hit = await page.evaluate(id => { const e = document.getElementById(id), b = e.getBoundingClientRect(); return [[b.left + b.width / 2, b.top + b.height / 2], [b.left + 8, b.top + 8], [b.right - 8, b.bottom - 8]].every(([x, y]) => { const h = document.elementFromPoint(x, y); return h && (h === e || e.contains(h)); }); }, id);
@@ -277,13 +274,13 @@ console.log('N klaar', JSON.stringify(res.N || {}));
 // O (MUST 3): no one-digit typo of a start code is another valid code (all typos, 5 class codes); a code of a later mission always asks first
 if (RUN('O')) { const out = {}; const { ctx, page, errs, C } = await open('O', {}, '?klas=KQ7MP'); await toBrief(page, C, P0);
   out.matrix = await page.evaluate(() => { const R = {};
-    for (const seed of ['KQ7MP', 'KQ7MB', 'ABCDE', '23456', 'ZZZZ9']) { const all = []; for (let m = 1; m <= 4; m++) for (let k = 0; k < 22; k++) all.push(window.E18_CYCLI.code(m, k, seed)); const set = new Set(all); let typos = 0, hit = 0, asFound = 0, range = all.every(c => c >= 100 && c <= 999);
-      for (const c of set) { const d = String(c); for (let pos = 0; pos < 3; pos++) for (let x = 0; x <= 9; x++) { if (String(x) === d[pos]) continue; const t = Number(d.slice(0, pos) + x + d.slice(pos + 1)); typos++; if (set.has(t)) hit++; } }
+    for (const seed of ['KQ7MP', 'KQ7MB', 'ABCDE', '23456', 'ZZZZ9']) { const all = []; for (let m = 1; m <= 4; m++) for (let k = 0; k < 20; k++) all.push(window.E18_CYCLI.code(m, k, seed)); const set = new Set(all); let typos = 0, hit = 0, asFound = 0, range = all.every(c => c >= 100 && c <= 999);
+      for (const c of set) { const d = String(c); for (let pos = 0; pos < 3; pos++) for (let x = 0; x <= 9; x++) { if (String(x) === d[pos]) continue; const t = Number(d.slice(0, pos) + x + d.slice(pos + 1)); typos++; if (set.has(t)) hit++; } for (const [i, j] of [[0, 1], [1, 2], [0, 2]]) { const x = [...d]; [x[i], x[j]] = [x[j], x[i]]; const t = Number(x.join('')); if (t !== c) { typos++; if (set.has(t)) hit++; } } }
       R[seed] = { codes: all.length, distinct: set.size, typos, collisions: hit, range }; }
-    let find = 0, n = 0; const seed = window.E18_CYCLI.seed(); const mine = new Set(); for (let m = 1; m <= 4; m++) for (let k = 0; k < 22; k++) mine.add(window.E18_CYCLI.code(m, k));
-    for (const c of mine) { const d = String(c); for (let pos = 0; pos < 3; pos++) for (let x = 0; x <= 9; x++) { if (String(x) === d[pos]) continue; n++; if (window.E18_CYCLI.find(Number(d.slice(0, pos) + x + d.slice(pos + 1)))) find++; } }
+    let find = 0, n = 0; const seed = window.E18_CYCLI.seed(); const mine = new Set(); for (let m = 1; m <= 4; m++) for (let k = 0; k < 20; k++) mine.add(window.E18_CYCLI.code(m, k));
+    for (const c of mine) { const d = String(c); for (let pos = 0; pos < 3; pos++) for (let x = 0; x <= 9; x++) { if (String(x) === d[pos]) continue; n++; if (window.E18_CYCLI.find(Number(d.slice(0, pos) + x + d.slice(pos + 1)))) find++; } for (const [i, j] of [[0, 1], [1, 2], [0, 2]]) { const y = [...d]; [y[i], y[j]] = [y[j], y[i]]; if (y.join('') !== d) { n++; if (window.E18_CYCLI.find(Number(y.join('')))) find++; } } }
     R.find = { seed, typos: n, accepted: find }; return R; });
-  for (const [k, v] of Object.entries(out.matrix)) { if (k === 'find') ok(v.accepted === 0 && v.typos > 2000, `O: find() weigert alle ${v.typos} typefouten (${v.accepted} geaccepteerd)`); else ok(v.distinct === 88 && v.codes === 88 && v.collisions === 0 && v.range, `O: klascode ${k}: 88 verschillende codes, ${v.typos} typefouten, ${v.collisions} botsingen`); }
+  for (const [k, v] of Object.entries(out.matrix)) { if (k === 'find') ok(v.accepted === 0 && v.typos > 2000, `O: find() weigert alle ${v.typos} typefouten en verwisselde cijfers (${v.accepted} geaccepteerd)`); else ok(v.distinct === 80 && v.codes === 80 && v.collisions === 0 && v.range, `O: klascode ${k}: 80 verschillende codes, ${v.typos} typefouten, ${v.collisions} botsingen`); }
   // the typos of the true code on the screen: never a skip, never a start
   const c0 = String(await page.evaluate(() => window.E18_CYCLI.code(1, 0))), typos = []; for (let pos = 0; pos < 3; pos++) for (let x = 0; x <= 9; x++) if (String(x) !== c0[pos]) typos.push(c0.slice(0, pos) + x + c0.slice(pos + 1));
   let bad = 0; for (const t of typos) { const r = await page.evaluate(t => { const c = window.E18_CYCLI.find(Number(t)); return c; }, t); if (r) bad++; } ok(bad === 0, `O: ${typos.length} typefouten van de code van missie 1 slot 0: ${bad} geaccepteerd`); out.typosOfTrue = typos.length;
@@ -317,10 +314,21 @@ if (RUN('P')) { const out = {}; const { ctx, page, errs, C } = await open('P', {
   await p2.evaluate(r => sessionStorage.setItem('e18-endrun-route-18', r.replace(/"at":\d+/, '"at":' + Date.now())), rec); await p2.goto(URL0 + '?klas=KQ7MP'); ok(await p2.locator('#v13endh').count() === 0, 'P: het adres opnieuw openen begint schoon');
   ok(events.filter(e => e.test === 'P2').length === before, 'P: herladen verstuurt niets'); res.P = Object.assign(out, { errors: errs.concat(e2) }); await c2.close(); }
 console.log('P klaar', JSON.stringify(res.P || {}));
+// Z (version 1.1): the short form after a half lock, the phone call in mission 3, Zeker or Gok only there, spoedzaken after the Turbo, nothing of it in the events
+if (RUN('Z')) { const out = {}; const { ctx, page, errs, C } = await open('Z', {}, '?klas=KQ7MP'); await toBrief(page, C, P0); const P = Object.assign({}, P0, { fout: {}, turbo: true });
+  await startCode(page, 0); await C.adv(L.cycli.missions[0].sec + 2, 'tijd op'); await tap(page, '#cynext'); await startCode(page, 1); let c = (await state(page)).cy; ok(c.short === true && c.ph === 'step', 'Z: na een half slot de korte vorm'); ok(/korte versie/.test(await page.locator('#cybanner').innerText()), 'Z: het scherm zegt het'); await page.screenshot({ path: `${OUT}/Z-kort.png` });
+  const S2 = L.cycli.missions[1].steps[0]; ok(c.st[S2.id].queue.length === S2.shortCards.length, `Z: ${S2.shortCards.length} kaarten`); for (const id of S2.shortCards) await tap(page, `[data-act="cy-veeg"][data-v="${S2.cards.find(x => x.id === id).good}"]`); await tap(page, '#cygo'); const s = await state(page); ok(s.lock[1] === 'open' && s.digits[1] === '9', 'Z: het slot gaat open na een opdracht'); await tap(page, '#cynext');
+  await startCode(page, 2); c = (await state(page)).cy; ok(!c.short && c.ph === 'recall' && await page.locator('[data-cy="call"]').count() === 3, 'Z: ruim op tijd: de volgende missie is weer heel, met een telefoontje'); await page.screenshot({ path: `${OUT}/Z-telefoon.png` }); await tap(page, `[data-cy="call"][data-v="${L.rooms[2].v13.call.correct}"]`); ok(/Goed geholpen/.test(await page.locator('#cyfb').innerText()), 'Z: uitleg na het telefoontje'); await tap(page, '#cyrcnext');
+  ok(await page.locator('[data-cy="line-ok"][data-conf]').count() === 2, 'Z: missie 3: Zeker of Gok'); const S3 = L.cycli.missions[2].steps[0]; for (const [id] of S3.rows) { await tap(page, `#cylc-${id}`); await tap(page, `#cyls-${S3.correct[id]}`); } await page.screenshot({ path: `${OUT}/Z-kalender.png` });
+  out.labels = await page.evaluate(() => { const b = [...document.querySelectorAll('.vl-stop, .vl-pin, .vl-slot, [id^="cyls-"]')].map(e => e.getBoundingClientRect()).filter(x => x.width); let n = 0; for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) { const w = Math.min(b[i].right, b[j].right) - Math.max(b[i].left, b[j].left), h = Math.min(b[i].bottom, b[j].bottom) - Math.max(b[i].top, b[j].top); if (w > 2 && h > 2 && !(b[i].left <= b[j].left && b[i].right >= b[j].right) && !(b[j].left <= b[i].left && b[j].right >= b[i].right)) n++; } return n; }); ok(out.labels === 0, 'Z: tijdlijn op 1366 px: labels over elkaar: ' + out.labels);
+  await tap(page, '[data-cy="line-ok"][data-conf="z"]'); ok(/zeker, en het klopt/.test(await page.locator('#cyzg').innerText()), 'Z: terugkoppeling zeker'); await C.adv(300, 'tijd'); await tap(page, '#cynext');
+  const o = await open('Z2', {}, '?klas=KQ7MP&missie=600'); await toBrief(o.page, o.C, P0); const r1 = await playMission(o.page, 0, P, o.C); await tap(o.page, '#cynext'); const r2 = await playMission(o.page, 1, P, o.C); out.spoed = r2.spoed; ok(!r1.spoed && r2.spoed === 2, `Z: twee spoedzaken na de Turbo van missie 2 (${r2.spoed})`); ok(await o.page.locator('#cycoach').count() === 1, 'Z: daarna de coach-ronde'); await o.C.adv(16, 'versturen');
+  const ids = events.filter(e => /^Z/.test(e.test) && e.type === 'answer'); ok(ids.every(e => /^m\d-/.test(e.data.q) && !('conf' in e.data)), 'Z: geen telefoontje, spoedzaak of zeker/gok in de events'); res.Z = Object.assign(out, { errors: errs.concat(o.errs) }); await o.ctx.close(); await ctx.close(); }
+console.log('Z klaar', JSON.stringify(res.Z || {}));
 await browser.close();
 ok(!foreign.size, 'I: verzoeken naar buiten: ' + [...foreign].join(' '));
 const errs = Object.entries(res).flatMap(([k, v]) => (v.errors || []).map(e => k + ': ' + e)); ok(!errs.length, 'console: ' + errs.join(' | '));
 const out = { fails, res, foreign: [...foreign], overlap: [...new Set(OVERLAP)], events: events.length };
 fs.writeFileSync(`${OUT}/rookproef.json`, JSON.stringify(out, null, 1));
-console.log(JSON.stringify({ fails, events: res.events, B: res.B, D: res.D, E: res.E, F: res.F, G: res.G, H: res.H, C: res.C && { overflow: res.C.overflow }, J: res.J, K: res.K, L: res.L, S: res.S, M: res.M, N: res.N, O: res.O, P: res.P, overlap: out.overlap, foreign: out.foreign }, null, 1));
+console.log(JSON.stringify({ fails, events: res.events, B: res.B, D: res.D, E: res.E, F: res.F, G: res.G, H: res.H, C: res.C && { overflow: res.C.overflow }, J: res.J, K: res.K, L: res.L, S: res.S, M: res.M, N: res.N, O: res.O, P: res.P, Z: res.Z, overlap: out.overlap, foreign: out.foreign }, null, 1));
 process.exit(fails.length ? 1 : 0);
