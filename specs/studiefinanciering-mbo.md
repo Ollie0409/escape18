@@ -347,7 +347,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 > r1. Uitgeschreven na de eerste van de maand? Dan reis je de maand erna niet meer met je reisproduct.
 > r2. Zet je reisproduct stop bij een ophaalautomaat. Dat kan tot en met de 10e van de maand erna.
-> r3. Je eerste jaar met beurs, na het vo? Stopt je studiefinanciering voor 1 februari? Dan worden de beurs en het reisproduct van dat jaar een gift. Krijg je dat schooljaar weer een beurs voor mbo niveau 3 of 4? Dan geldt dit niet.
+> r3. Krijg je voor het eerst een beurs voor mbo niveau 3 of 4? En stopt je studiefinanciering voor 1 februari? Dan worden de beurs en het reisproduct van dat jaar een gift. Krijg je dat schooljaar weer een beurs voor mbo niveau 3 of 4? Dan geldt dit niet.
 > r4. Diploma niveau 3 of 4 binnen 10 jaar? Dan wordt al je prestatiebeurs van niveau 3 en 4 een gift.
 
 (r1 and r2: DUO studentenreisproduct stopzetten, "Wordt u later uitgeschreven? Dan hebt u vanaf de volgende maand geen recht meer" and "uiterlijk op de 10e dag van deze maand stopzetten" (the month without the right, so "de maand erna", persona P4.3). r3: DUO stoppen in uw 1e jaar and Wsf 2000 art. 4.11; Revision 3 (check B 2) adds the law exception on screen: "Krijg je dat schooljaar weer studiefinanciering voor mbo 3 of 4, hbo of universiteit? Dan geldt dit niet." Since 26 Nov 2026 (fact check, item B6) r3 ends "Krijg je dat schooljaar weer een beurs voor mbo niveau 3 of 4? Dan geldt dit niet." (DUO wording). (art. 4.11: "en niet over datzelfde studiejaar opnieuw studiefinanciering voor het volgen van een opleiding niveau 3 of 4 dan wel voor hoger onderwijs krijgt toegekend"). r4: DUO gift of terugbetalen, "Haalt u binnen de diplomatermijn een diploma niveau 3 of 4, dan worden alle jaren prestatiebeurs die u hebt gehad voor niveau 3 of 4 een gift"; Wsf 2000 art. 4.10 lid 1.)
@@ -376,7 +376,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 - **Options:** a "Ja: Kim heeft geen diploma" · b "Ja: een beurs is altijd een lening" · c "Nee: augustus telt nooit mee" · d "Nee: Kim stopt voor 1 februari"
 - **Correct:** d
 - **Lengths:** 26, 34, 28, 30 characters; 5, 7, 5, 6 words (the right one is never the longest); first words "Ja", "Ja", "Nee", "Nee".
-- **Retry points to:** rule r3 "Je eerste jaar met beurs, na het vo? Stopt je studiefinanciering voor 1 februari? Dan worden de beurs en het reisproduct van dat jaar een gift."
+- **Retry points to:** rule r3 "Krijg je voor het eerst een beurs voor mbo niveau 3 of 4? En stopt je studiefinanciering voor 1 februari? Dan worden de beurs en het reisproduct van dat jaar een gift."
 - **Nudge:** "Is dit het eerste jaar van Kim? Wanneer stopt de studiefinanciering?"
 - **Hint (30 s):** "Lees het eerste en het derde bericht van Kim."
 - **Explanation:** "Kim stopt in het eerste jaar, voor 1 februari. Dan worden de beurs en het reisproduct van dat jaar een gift."

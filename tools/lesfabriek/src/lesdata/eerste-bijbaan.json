@@ -1106,7 +1106,7 @@
      ],
      [
       "r3",
-      "Kreeg je geen bericht dat je aangifte moet doen? Dan kun je tot 5 jaar na afloop van het jaar aangifte doen."
+      "Kreeg je geen bericht dat je aangifte moet doen, en krijg je geld terug? Dan kun je tot 5 jaar na afloop van het jaar aangifte doen."
      ]
     ]
    },
@@ -1245,7 +1245,7 @@
      },
      "retry": "Vanaf welk jaar tel je 5 jaar verder?",
      "hint": "2026 is voorbij op 31 december 2026. Tel er 5 jaar bij op.",
-     "explain": "Zonder bericht kun je tot 5 jaar na afloop van een jaar aangifte doen. Over 2026 kan dat dus tot en met 31 december 2031.",
+     "explain": "Kreeg je geen bericht en krijg je geld terug? Dan kun je tot 5 jaar na afloop van het jaar aangifte doen. Over 2026 kan dat dus tot en met 31 december 2031.",
      "sources": [
       "bdHoeveelJaar",
       "bdTerugvragen"
@@ -1589,7 +1589,7 @@
   "bdHoeveelJaar": {
    "name": "Belastingdienst, hoeveel jaar terug belastingaangifte doen",
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen",
-   "checked": "2026-11-06"
+   "checked": "2026-12-23"
   },
   "bmjl": {
    "name": "Besluit bijzondere verhoging minimumjeugdloon per 1 januari 2027 (Stb. 2026, 279)",
