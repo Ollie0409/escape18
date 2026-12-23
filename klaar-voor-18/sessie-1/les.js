@@ -4,7 +4,7 @@
 'use strict';
 (() => {
   const K = window.KV18, { esc, RM, mmss, eur, SFX, G } = window.KG, $ = id => document.getElementById(id), app = $('app'), kop = $('kop');
-  const PROEF = new URLSearchParams(location.search).has('proef'), KEY = 'kv18-s1' + (PROEF ? '-proef' : '');
+  const PROEF = new URLSearchParams(location.search).has('proef') || !!document.documentElement.dataset.proef, KEY = 'kv18-s1' + (PROEF ? '-proef' : '');
   const NIEUW = () => ({ scr: 'start', r: 1, i: 0, st: {}, gok: {}, k: {}, ster: {}, turbo: {}, t0: 0, tijd: {}, code: { x: '', fout: 0 }, snd: false, boss: null, deur: { v: [1, 0, 0], goed: [0, 0, 0], fout: 0 }, terug: { i: 0, a: {} }, doe: [0, 0, 0], vink: {}, sc: 0, eerste: false });
   let S = NIEUW();
   try { const x = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (x && x.v === K.VERSIE) S = Object.assign(NIEUW(), x.s); } catch (e) { /* nieuw */ }

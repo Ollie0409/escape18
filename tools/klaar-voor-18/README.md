@@ -10,6 +10,8 @@ Een speelbaar concept van het grotere idee: 3 tot 4 sessies rond één leven, in
 | `klaar-voor-18/sessie-1/index.html?proef=1` | Zelf spelen zonder bord: de uitleg staat op de laptop, de klok is uit |
 | `klaar-voor-18/sessie-1/plan.html` | De planner voor de eigen telefoon (QR-code in de les) |
 
+Losse bestanden om met dubbelklikken te openen (demo, zonder server): `python3 tools/klaar-voor-18/losse_bestanden.py <map>`.
+
 ## Minuutplan
 
 De bron is `PLAN` in `data.js`.
