@@ -75,7 +75,7 @@ window.KV18 = (() => {
       { s: 6, k: 'brief', h: 'Maandag 15 februari.', x: 'Er ligt een brief voor Noa.' },
       { s: 12, k: 'kalender', h: 'Het is 1 april.', x: 'Premie betaal je vanaf de maand na je 18e verjaardag.' },
       { s: 10, k: 'bedrag', n: '€ 170', h: 'Premie', x: 'Zoveel kost een zorgverzekering in 2027 gemiddeld per maand.' },
-      { s: 11, k: 'bedrag', n: '€ 140', y: 1, h: 'Zorgtoeslag', x: 'Zoveel kan Noa per maand terugkrijgen. Maar niet vanzelf.' },
+      { s: 11, k: 'bedrag', n: '€ 140', y: 1, h: 'Zorgtoeslag', x: 'Zoveel kan Noa per maand krijgen. Maar niet vanzelf.' },
       { s: 13, k: 'stappen', h: 'Zelf regelen, in deze volgorde', rij: [['1', 'DigiD', 'code per brief, binnen 5 werkdagen'], ['2', 'Verzekering', 'die moet er eerst zijn'], ['3', 'Zorgtoeslag', 'in Mijn toeslagen, met DigiD']] },
       { s: 11, k: 'kalender2', h: 'Vraag je het aan voor 1 maart?', x: 'Dan komt het eerste geld al rond 20 maart. Later aanvragen: later geld.' },
       { s: 9, k: 'mee', h: 'Dit neem je mee', rij: ['Premie: vanaf de maand na je 18e verjaardag.', 'Zorgtoeslag: vraag je zelf aan.', 'Eerst DigiD, dan de rest.'] }], _bron: ['verplicht', 'premie', 'hoeveel', 'meerder', 'digid', 'mijn'] },
@@ -85,7 +85,7 @@ window.KV18 = (() => {
       { s: 13, k: 'staven', h: 'Meer inkomen, minder toeslag', x: 'Tot € 30.500 per jaar: € 140 per maand. Boven € 43.017: niets.' },
       { s: 10, k: 'tekst', h: 'Na het jaar telt je echte inkomen.', x: 'Was dat hoger dan je schatting? Dan betaal je het verschil terug.' },
       { s: 11, k: 'stappen', h: 'Verandert je inkomen?', rij: [['1', 'Meteen', 'uiterlijk binnen 4 weken'], ['2', 'Zelf', 'je baas doet dit niet'], ['3', 'Mijn toeslagen', 'geef je nieuwe schatting door']] },
-      { s: 7, k: 'tekst', h: 'Zet het geld apart.', x: 'Het is voor je premie, niet voor een jas.' },
+      { s: 7, k: 'tekst', h: 'Zet het geld apart.', x: 'Het is bedoeld voor je premie.' },
       { s: 9, k: 'mee', h: 'Dit neem je mee', rij: ['Zorgtoeslag is een voorschot.', 'Meer verdienen? Meteen doorgeven.', 'Zelf doen, in Mijn toeslagen.'] }], _bron: ['voorschot', 'terug', 'hoeveel', 'kan', 'wijz'] },
     { titel: 'De val', scenes: [
       { s: 9, k: 'val', h: 'Zaterdag 3 april. Noa valt met de fiets.', x: 'Drie weken later komt er een rekening: € 280.' },

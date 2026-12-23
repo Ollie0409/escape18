@@ -18,6 +18,9 @@
   const goedFlits = () => { SFX.goed(); };
   const ster = id => { if (!S.ster[id]) { S.ster[id] = 1; const e = document.querySelector('.k-ster'); if (e) e.classList.add('bump'); } };
 
+  // Klein feest na de eerste missie, en na elke missie die in één keer goed ging. Niets bij minder beweging.
+  function feest(n) { if (RM()) return; for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.className = 'snip s' + i % 4; document.body.appendChild(e); e.style.left = 50 + ((i * 53) % 90 - 45) + 'vw'; e.style.animationDelay = (i * 37) % 420 + 'ms'; e.style.setProperty('--dr', ((i * 97) % 200 - 100) + 'px'); setTimeout(() => e.remove(), 2300); } }
+
   // ----- de kop: Noa's maand is altijd te zien -----
   let vorigSaldo = null;
   function kopHtml() {
@@ -110,7 +113,7 @@
     },
     keus: {
       html: (s, st) => { const laat = window.KG.maand(S.k).laat, v = typeof s.verhaal === 'string' ? s.verhaal : laat ? s.verhaal.laat : s.verhaal.op; return `<div class="keus">${window.KG.noa(window.KG.maand(S.k).stress)}<div class="vak"><p class="kick">${esc(s.kop)}</p><p class="verhaal">${esc(v)}</p><h1 tabindex="-1">${esc(s.vraag)}</h1>${optHtml(S.tijd[S.r] ? s.opties.map(o => o.slice(0, 2)) : s.opties, 'keus')}<p class="rol">${S.tijd[S.r] ? 'De missietijd is om. Kies snel samen.' : 'Geen goed of fout. Wel gevolgen.'}</p></div></div>`; },
-      act: { keus: (s, st, v) => { st.af = true; S.k[s.nr] = v; SFX.kassa(); S.scr = 'uit'; } }
+      act: { keus: (s, st, v) => { st.af = true; S.k[s.nr] = v; S.scr = 'uit'; const vol = M().stappen.filter(x => x.vorm !== 'keus').every(x => S.ster[x.id]); if (S.r === 1 || vol) { SFX.fanfare(); setTimeout(() => feest(vol ? 34 : 18), 80); } else SFX.kassa(); } }
     },
     chat: { // twee berichten voor de ster, daarna twee moeilijke voor wie nog tijd heeft
       html: (s, st) => { const n = Math.min(st.n || 0, s.berichten.length - 1), b = s.berichten[n], a = st.a, laatst = n >= s.berichten.length - 1; const goed = b.opties.find(o => o[0] === b.goed); return `<p class="kick">${n < 2 ? `Turbo · bericht ${n + 1} van 2` : `Extra moeilijk · ${n - 1} van ${s.berichten.length - 2}`}</p><h1 tabindex="-1">${esc(s.kop)}</h1><div class="chat"><p class="bub"><b>${esc(b.wie)}</b>${esc(b.wat)}</p>${a != null ? `<p class="bub ik"><b>Noa</b>${esc(goed[1])}</p>` : ''}</div>${a == null ? `<h2>Wat antwoordt Noa?</h2>${optHtml(b.opties, 'chat')}` : fb(a === b.goed, esc(b.waarom), laatst ? 'Klaar' : n === 1 ? 'Nog een moeilijke' : 'Volgend bericht', laatst ? 'uitweer' : 'chatdoor')}${a != null && n >= 1 && !laatst ? '<div class="rij eind"><button type="button" class="btn stil" data-act="uitweer">Stoppen met de Turbo</button></div>' : ''}`; },

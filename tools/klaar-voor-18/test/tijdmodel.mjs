@@ -1,5 +1,5 @@
 // Tijdmodel van "Klaar voor 18", sessie 1, tegen het minuutplan van het bord. Dezelfde vier tweetallen als de structuurproef S4 (speler.mjs):
-// sterk 220 en zwak 105 woorden per minuut hardop, 4 en 8 seconden per keuze; "dec" = het tempo dat in december in de klas is gemeten (x 0,375).
+// sterk 220 en zwak 105 woorden per minuut hardop, 4 en 8 seconden per keuze; "dec" = het snellere tempo uit hetzelfde model (x 0,375).
 // Zwak maakt in elke missie fouten. Het bord bepaalt wanneer een missie, de eindbaas en de terugblik beginnen. JSDOM=... node tijdmodel.mjs
 import { lichtePagina } from './lichte-dom.mjs'; import { stap, S, click } from './speel.mjs';
 const woorden = s => String(s || '').split(/\s+/).filter(w => /[A-Za-zÀ-ÿ0-9]/.test(w)).length, mm = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
