@@ -95,7 +95,7 @@
       if (a === want && (!prev || who !== prev.who)) break; }
     return it;
   }
-  function genAns(v) { const c = run().cy, w = c.gen; if (c.ph !== 'extra' || !w || w.hold) return; const ok = w.it.a === v, ex = cyExWin(ok); w.last = { ok, why: w.it.why, v, ex }; v13Snd(ok ? 'right' : 'wrong'); if (ok) w.it = genMake(w.it); else w.hold = true; render(ok ? '#cyq' : '#cygennext', true); if (!ok) inView('#cygennext'); }
+  function genAns(v) { const c = run().cy, w = c.gen; if (c.ph !== 'extra' || !w || w.hold) return; const ok = w.it.a === v, ex = cyExWin(ok); w.last = { ok, why: ok ? w.it.why : cyGenFout(w.it, v), v, ex }; v13Snd(ok ? 'right' : 'wrong'); if (ok) w.it = genMake(w.it); else w.hold = true; render(ok ? '#cyq' : '#cygennext', true); if (!ok) inView('#cygennext'); }
   function cyGenHtml(c) {
     const w = c.gen, it = w.it, A = it.kort ? GEN.kort.answers : GEN.answers, fb = w.last ? `<div class="cy-fb ${w.last.ok ? 'ok' : 'no'}" id="cyfb" role="status"><p><b>${esc(w.last.ok ? CYS.ok : CYS.no)}</b> ${esc(w.last.why)}${w.last.ex === 'ja' ? ` <span class="cy-star">${esc(CYS.extraOk)}</span>` : ''}</p></div>` : '';
     return `${cyExKop(c, CYS.genK)}${w.last && w.last.ok ? fb : ''}<h2 class="cy-h2 cy-genq" id="cyq" tabindex="-1">${esc(it.q)}</h2><div class="cy-opts" role="group" aria-label="${t('answers')}">${A.map(([v, x]) => `<button type="button" class="cy-opt${w.hold && v === it.a ? ' v13-good' : ''}" data-cy="gen" data-v="${esc(v)}"${w.hold ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>
@@ -138,7 +138,15 @@
   }
   // the end line above the own step: what the pair saved, then the pupil
   const cyEindHtml = () => { if (!GE) return ''; const w = cyWat(cyGered()); return `<p class="cy-eind" id="cyeind">${esc(w ? v13Fill(GE.eind, { wat: w }) : GE.eindNul)}</p>`; };
-  const cyWaarom = (St, id, v, card) => card.why;
+  // ----- K8: the explanation after a mistake belongs to the wrong answer that was chosen (cycli.fout), in every mission, extra and in the boss -----
+  const FO = (CY && XC.fout) || {};
+  function cyWaarom(St, id, v, card) { const spoed = !id && FO.spoed && FO.spoed[St.id], X = spoed || (FO[St.id] || {})[id] || {}, x = X[v] || X['*'] || card.why; return SP && St.id === cySpijtId && card.who && !cyS(St.id).redo ? `${x} ${card.who} komt zo terug.` : x; }
+  const cyBelFout = (v, C) => ((FO.bel || {})[cyRoom().id] || {})[v] || C.fix;
+  function cyGenFout(it, v) { const X = FO.extra || {}, a = it.a, k = it.kort ? (v === 'om' ? X.omNee : X.ja) : a === 'om' ? X.diploma : v === 'om' ? X.om : a === 'laat' ? X.voorbij : v === 'laat' ? X.laat : X[v]; return `${k || ''} ${it.why}`.trim(); }
+  function cyBaasFix(it) { // the first wrong choice in the order of the question; nothing wrong chosen, but something missed: the fix of the question
+    const X = (FO.baas || {})[it.id]; if (!X || !BS) return it.fix; if (it.type === 'tap') { const v = (BS.sel.tap || []).find(x => !it.correct.includes(x)); return (v && X[v]) || it.fix; }
+    const put = it.type === 'line' ? (BS.sel.line || {}).put || {} : BS.sel.sort || {}, r = it.rows.find(([id]) => put[id] !== it.correct[id]); return (r && (X[r[0]] || {})[put[r[0]]]) || it.fix;
+  }
   // ----- K3: the class round (cycli.klasronde). Board and laptops have no connection: everybody taps on NU together, then every screen works out by itself which message
   // is there (krStand is the same function as on the board). The clock is performance.now(), so a change of the computer's clock does not matter; after a reload it goes
   // on from the time of day. It stands between the boss and the end screen (view 'win', run().kr); a pair still in the boss goes there by itself (after.bossEndSec).

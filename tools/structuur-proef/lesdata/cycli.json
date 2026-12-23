@@ -1794,6 +1794,289 @@
     }
    }
   },
+  "fout": {
+   "_uitleg": "K8 (versie 1.2): de uitleg na een fout hoort bij het foute antwoord dat het tweetal koos. Per opdracht: kaart, rij of regel, dan het gekozen antwoord; * is elk fout antwoord. Bij chat staat de uitleg per antwoord al in why van de opdracht. maak_lesdata.py controleert dat er bij elk fout antwoord een zin staat. Geen nieuw feit: elke zin komt uit de why van dezelfde kaart en uit de regels van zaak 1 tot en met 4.",
+   "m1-veeg": {
+    "i4": {
+     "om": "Geen omweg nodig. Met havo mag Lina meteen naar het mbo."
+    },
+    "i1": {
+     "om": "Geen omweg nodig. Ravi heeft vwo, dus het hbo staat open."
+    },
+    "i3": {
+     "ja": "Meteen kan niet. Havo is niet genoeg voor de universiteit. Via een hbo-propedeuse kan het soms."
+    },
+    "i5": {
+     "om": "Geen omweg nodig. Met mbo 4 mag Sami meteen naar het hbo."
+    },
+    "i2": {
+     "om": "Geen omweg nodig. Met vwo mag Ravi ook naar het mbo."
+    },
+    "i6": {
+     "ja": "Meteen kan niet. Met mbo 4 gaat Sami eerst naar het hbo."
+    }
+   },
+   "m1-route": {
+    "r1": {
+     "*": "In september moet het diploma er al zijn. Lina haalt het in juni.",
+     "nee": "Dit past wel. Met haar havodiploma begint de route."
+    },
+    "r2": {
+     "jun": "In juni haalt Lina haar diploma. De opleiding begint in september.",
+     "na1": "Wachten wil Lina niet. Ze kan al in september beginnen.",
+     "dan": "Wachten wil Lina niet. Ze kan al in september beginnen.",
+     "nee": "Dit past wel. Met havo mag Lina naar het hbo."
+    },
+    "r3": {
+     "jun": "De propedeuse hoort bij het hbo. Die komt na jaar 1.",
+     "sep": "In september begint jaar 1 pas. De propedeuse heb je als heel jaar 1 is gehaald.",
+     "dan": "De propedeuse komt eerst. Pas daarna kan de universiteit soms.",
+     "nee": "Dit past wel. De propedeuse is haar omweg."
+    },
+    "r4": {
+     "jun": "Dat gaat te snel. Met havo kan ze niet meteen naar de universiteit.",
+     "sep": "Dat gaat te snel. Met havo kan ze niet meteen naar de universiteit.",
+     "na1": "Eerst heeft ze de propedeuse nodig. Pas daarna kan de universiteit soms.",
+     "nee": "Dit past wel, maar pas na de propedeuse."
+    },
+    "r5": {
+     "*": "Meteen kan niet. Met havo is er eerst een omweg nodig."
+    },
+    "r6": {
+     "*": "Deze weg bestaat. Maar Lina wil niet wachten tot ze 21 is."
+    }
+   },
+   "m1-fabels": {
+    "t1": {
+     "*": "Noa heeft gelijk: met vwo mag je ook naar het mbo."
+    },
+    "t3": {
+     "*": "Fatima heeft gelijk: na een hbo-propedeuse kan het soms."
+    },
+    "t5": {
+     "*": "Noa heeft gelijk: vanaf 21 kan een toelatingsonderzoek soms."
+    }
+   },
+   "m2-kaartjes": {
+    "k2": {
+     "wel": "Op tijd stoppen is niet genoeg. Mo krijgt in hetzelfde studiejaar weer beurs (punt 3)."
+    },
+    "k4": {
+     "niet": "Toch wel. September is een nieuw studiejaar, dus punt 3 klopt ook."
+    },
+    "k1": {
+     "wel": "1 april is na 1 februari. Dan helpt de regel niet meer (punt 2)."
+    },
+    "k5": {
+     "niet": "Toch wel. Eerste beurs, vóór 1 februari, en daarna werken: drie keer ja."
+    },
+    "k3": {
+     "wel": "1 december is op tijd. Maar Sanne kreeg al eerder beurs (punt 1)."
+    }
+   },
+   "m2-nepmail": {
+    "subj": {
+     "*": "Het onderwerp kan echt zijn. Zo'n zin staat ook in gewone mails."
+    },
+    "groet": {
+     "*": "Een groet zegt niets. Die kan iedereen typen."
+    }
+   },
+   "m3-kalender": {
+    "i2": {
+     "jan": "15 januari is voor een numerus fixus. Dit is mbo: 1 april, bij de school zelf.",
+     "mei": "1 mei is voor een bachelor. Dit is mbo, dus een maand eerder: 1 april."
+    },
+    "i1": {
+     "apr": "1 april is voor het mbo. Dit is hbo met een numerus fixus: 15 januari.",
+     "mei": "Op 1 mei is Ravi veel te laat. Bij een numerus fixus is het 15 januari."
+    },
+    "i5": {
+     "jan": "Geen numerus fixus, dus geen haast in januari. Een andere bachelor: 1 mei.",
+     "apr": "1 april is voor het mbo. Dit is de universiteit: 1 mei."
+    },
+    "i4": {
+     "jan": "15 januari hoort bij een numerus fixus. Yara kiest mbo: uiterlijk 1 april.",
+     "mei": "Op 1 mei is Yara te laat. Voor het mbo is het 1 april."
+    },
+    "i3": {
+     "jan": "Geen numerus fixus. Dan heeft Lina tot en met 1 mei.",
+     "apr": "1 april is voor het mbo. HBO-ICT is een hbo-bachelor: 1 mei."
+    }
+   },
+   "m3-lijst": {
+    "t1": {
+     "*": "Regel 1 klopt: zonder numerus fixus geldt 15 januari niet."
+    },
+    "t3": {
+     "*": "Regel 3 klopt: een bachelor gaat via Studielink, uiterlijk 1 mei."
+    },
+    "t4": {
+     "*": "Regel 4 klopt: Software developer is een mbo 4-opleiding."
+    }
+   },
+   "m4-wensen": {
+    "i1": {
+     "mee": "Een meeloopdag is bij één opleiding. Ravi had nog geen keuze: eerst breed kijken.",
+     "proef": "Proefstuderen test de stof van één opleiding. Ravi moest eerst breed kijken."
+    },
+    "i2": {
+     "open": "Op een open dag kijk je rond. Lina miste juist een gewone lesdag.",
+     "proef": "Proefstuderen is geen gewone les. Lina miste juist een echte lesdag."
+    },
+    "i3": {
+     "open": "Op een open dag maak je geen opdracht. Sami had de stof moeten proberen.",
+     "mee": "Op een meeloopdag kijk je mee in de les. Sami had zelf een opdracht moeten maken."
+    },
+    "i4": {
+     "mee": "Dan ziet Yara maar één opleiding. Ze wilde er drie vergelijken.",
+     "proef": "Proefstuderen gaat over één opleiding. Yara wilde er drie vergelijken."
+    }
+   },
+   "m4-balie": {
+    "i1": {
+     "nee": "Het mag wel. Met vwo staat ook het mbo open."
+    },
+    "i2": {
+     "ja": "Studielink en 1 mei horen bij een bachelor. Mbo: bij de school zelf, uiterlijk 1 april."
+    },
+    "i3": {
+     "ja": "Juist die link is het teken van nep. DUO zet nooit een inloglink in een mail."
+    },
+    "i4": {
+     "ja": "1 maart is een maand te laat. Esra moest vóór 1 februari stoppen."
+    },
+    "i5": {
+     "nee": "Het klopt wel. Op een meeloopdag zit je in de echte lessen."
+    },
+    "i6": {
+     "nee": "Het klopt wel. Vrijdag is het 15 januari: de laatste dag bij een numerus fixus."
+    }
+   },
+   "m4-aanmelden": {
+    "hoog": "Dat is korter dan een week. Reken 7 dagen terug vanaf 16 maart.",
+    "laag": "Dat is op tijd, maar het kan nog later. Reken precies 7 dagen terug."
+   },
+   "bel": {
+    "z3-aanmelden": {
+     "b": "Meteen kan niet. Met mbo 4 ga je eerst naar het hbo. Daarna kan het soms.",
+     "c": "Die deur staat soms open: via het hbo en de propedeuse."
+    },
+    "z4-kijken": {
+     "a": "Niet alles. De beurs van dat jaar kan een gift worden, de lening nooit.",
+     "c": "Weer beginnen verandert niets. Een lening betaal je altijd terug."
+    }
+   },
+   "spoed": {
+    "s1": {
+     "a": "Met havo kan Amira niet meteen naar de universiteit. Ze begint op het hbo.",
+     "c": "Bij de school zelf, 1 april: dat is het mbo. Een hbo-opleiding gaat via Studielink, uiterlijk 1 mei.",
+     "d": "Een toelatingsonderzoek kan pas vanaf 21. Met havo mag ze gewoon naar het hbo."
+    },
+    "s2": {
+     "a": "Het is 20 januari. De numerus fixus sloot op 15 januari. Het mbo kan nog.",
+     "c": "1 mei geldt niet bij een numerus fixus. Die sloot op 15 januari. Het mbo kan nog.",
+     "d": "Het mbo kan nog: uiterlijk 1 april, bij de school zelf."
+    },
+    "s3": {
+     "a": "Mijn DUO stopt alleen de studiefinanciering. Het reisproduct zet je apart stop.",
+     "c": "Wie stopt, mag er niet mee doorreizen. Dan krijgt Nadia een schuld.",
+     "d": "Haar beurs staat hier los van. Het doorreizen geeft wel een schuld."
+    },
+    "s4": {
+     "a": "Jaar 1 is niet genoeg. Het moet ook zijn eerste beurs zijn.",
+     "b": "Op tijd is niet genoeg. Sem kreeg al eerder een beurs.",
+     "d": "Vroeg stoppen is geen probleem. Zijn eerdere beurs wel."
+    },
+    "s5": {
+     "a": "Op een open dag kijk je rond. Mila wil een echte lesdag.",
+     "c": "Proefstuderen is geen echte les. Mila wil een gewone lesdag.",
+     "d": "De meeloopdag past. Maar 13 april is na 1 april: te laat voor het mbo."
+    }
+   },
+   "extra": {
+    "ja": "Meteen kan niet.",
+    "omNee": "Geen omweg nodig.",
+    "om": "Dit diploma past wel.",
+    "jan": "15 januari is voor een numerus fixus.",
+    "apr": "1 april is voor het mbo.",
+    "mei": "1 mei is voor een bachelor zonder numerus fixus.",
+    "laat": "Het is nog op tijd.",
+    "voorbij": "Die dag is al voorbij.",
+    "diploma": "Met dit diploma mag het niet meteen."
+   },
+   "baas": {
+    "b-lina": {
+     "wo": "De universiteit kan niet meteen met havo. Mbo en hbo wel."
+    },
+    "b-data": {
+     "feb": "1 februari hoort bij stoppen in jaar 1, niet bij aanmelden.",
+     "sep": "Op 1 september is het studiejaar al begonnen. Aanmelden moet veel eerder."
+    },
+    "b-vooraf": {
+     "open": "Een open dag is om rond te kijken. Een les volg je bij meelopen en proefstuderen."
+    },
+    "b-gift": {
+     "le": "Een lening wordt nooit een gift. De beurs en het reisproduct van dat jaar wel."
+    },
+    "b-lijn": {
+     "fy": {
+      "feb": "1 februari hoort bij stoppen in jaar 1. Numerus fixus: 15 januari.",
+      "apr": "1 april is voor het mbo. Numerus fixus: 15 januari.",
+      "mei": "1 mei is veel te laat voor een numerus fixus. Dat is 15 januari."
+     },
+     "sp": {
+      "jan": "15 januari is voor een numerus fixus. Mbo: 1 april.",
+      "feb": "1 februari hoort bij stoppen in jaar 1. Mbo: 1 april.",
+      "mei": "Op 1 mei ben je te laat voor het mbo. Dat is 1 april."
+     },
+     "ict": {
+      "jan": "Geen numerus fixus, dus niet 15 januari maar 1 mei.",
+      "feb": "1 februari hoort bij stoppen in jaar 1. Andere bachelor: 1 mei.",
+      "apr": "1 april is voor het mbo. Andere bachelor: 1 mei."
+     }
+    },
+    "b-feb": {
+     "a": {
+      "eerder": "Jaar 1 is de eerste beurs. Het probleem is 1 april: dat is na 1 februari.",
+      "zelfde": "Er komt geen nieuwe beurs bij. Het probleem is 1 april: dat is na 1 februari."
+     },
+     "t": {
+      "na": "1 oktober is op tijd. Maar in jaar 2 kreeg je al eerder beurs.",
+      "zelfde": "Er komt geen nieuwe opleiding bij. In jaar 2 kreeg je al eerder beurs."
+     },
+     "m": {
+      "na": "1 januari is op tijd. Maar op 1 februari weer hbo is hetzelfde studiejaar.",
+      "eerder": "Jaar 1 is de eerste beurs. Maar op 1 februari weer hbo is hetzelfde studiejaar."
+     }
+    },
+    "b-dag": {
+     "r1": {
+      "mee": "Meelopen doe je bij één opleiding. Rondkijken bij veel: een open dag.",
+      "proef": "Proefstuderen is voor één opleiding. Rondkijken bij veel: een open dag."
+     },
+     "r2": {
+      "open": "Op een open dag kijk je rond. Echte lessen: een meeloopdag.",
+      "proef": "Proefstuderen is geen gewone les. Echte lessen: een meeloopdag."
+     },
+     "r3": {
+      "open": "Op een open dag kijk je rond. Minicollege en opdracht: proefstuderen.",
+      "mee": "Op een meeloopdag zit je in de gewone les. Minicollege en opdracht: proefstuderen."
+     }
+    },
+    "b-route": {
+     "v": {
+      "nee": "Met vwo mag je meteen naar de universiteit."
+     },
+     "h": {
+      "ja": "Met havo ga je eerst naar het hbo."
+     },
+     "m": {
+      "nee": "Met mbo 4 mag je meteen naar het hbo."
+     }
+    }
+   }
+  },
   "gered": {
    "_uitleg": "K2 (versie 1.2): de teller Gered in de kop. zaken[i]: wat een slot waard is dat het tweetal zelf opende (tijd over of niet); perKaart: missie 4 telt per student die het tweetal goed terugstuurde, ook in de tweede ronde. Een half open slot en een overgeslagen missie tellen niet. Dezelfde bedragen als het prijskaartje op het bord (cycli.prijs). Er wordt niets van verstuurd.",
    "teller": "Gered",

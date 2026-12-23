@@ -153,6 +153,26 @@ def fouten(L, main_check):
     X = L['cycli'].get('extra')
     if X:  # the pupils that the page makes itself (motor/v12.js)
         out += [f'extra: datum {g[2]} van {g[0]} is geen antwoord' for g in X['gen']['goals'] if g[2] not in {a[0] for a in X['gen']['answers']}]
+    U = L['cycli'].get('fout')
+    if U:  # K8: every wrong answer has its own explanation
+        hit = lambda q, i, v: (U.get(q, {}).get(i) or {}).get(v) or (U.get(q, {}).get(i) or {}).get('*')
+        for M in L['cycli']['missions']:
+            for S in M['steps'] + [M['turbo']] + ([M['free']] if M.get('free') else []):
+                if S['kind'] in ('veeg', 'kies'):
+                    vs = [S['left'][0], S['right'][0]] if S['kind'] == 'veeg' else [b[0] for b in S['buckets']]
+                    out += [f'fout/{S["id"]}/{x["id"]}/{v}: geen uitleg' for x in S['cards'] for v in vs if v != x['good'] and not hit(S['id'], x['id'], v)]
+                elif S['kind'] == 'lijn':
+                    out += [f'fout/{S["id"]}/{r[0]}/{b[0]}: geen uitleg' for r in S['rows'] for b in S['buckets'] if b[0] != S['correct'][r[0]] and not hit(S['id'], r[0], b[0])]
+                elif S['kind'] == 'tik':
+                    out += [f'fout/{S["id"]}/{x[0]}: geen uitleg' for x in S['lines'] if x[0] not in S['correct'] and not hit(S['id'], x[0], '*')]
+        for i, x in {**{r['id']: r['v13']['call'] for r in L['rooms'] if r['v13'].get('call')}}.items():
+            out += [f'fout/bel/{i}/{o[0]}: geen uitleg' for o in x['options'] if o[0] != x['correct'] and not U['bel'].get(i, {}).get(o[0])]
+        out += [f'fout/spoed/{x["id"]}/{o[0]}: geen uitleg' for x in L['v13']['spoed']['items'] for o in x['options'] if o[0] != x['correct'] and not U['spoed'].get(x['id'], {}).get(o[0])]
+        for x in L['boss']['items']:
+            if x['type'] == 'tap':
+                out += [f'fout/baas/{x["id"]}/{o[0]}: geen uitleg' for o in x['options'] if o[0] not in x['correct'] and not U['baas'].get(x['id'], {}).get(o[0])]
+            elif x['type'] in ('sort', 'line'):
+                out += [f'fout/baas/{x["id"]}/{r[0]}/{b[0]}: geen uitleg' for r in x['rows'] for b in x['buckets'] if b[0] != x['correct'][r[0]] and not U['baas'].get(x['id'], {}).get(r[0], {}).get(b[0])]
     KT = L['cycli']['kort'].get('taken') or {}
     alle = {S['id']: (i, S) for i, M in enumerate(L['cycli']['missions']) for S in M['steps'] + [M['turbo']] + ([M['free']] if M.get('free') else [])}
     for q, K in KT.items():  # Kort (version 1.2): the same cards and options, only other words

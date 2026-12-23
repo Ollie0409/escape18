@@ -73,6 +73,10 @@ HAKEN = [
     ("${klas}${consent}<div class=\"row\"><button class=\"btn esc-go big\" type=\"submit\">${t('start')}</button></div></form>", "${klas}${CY ? cyKeuze() : ''}${consent}${CY ? '' : `<div class=\"row\"><button class=\"btn esc-go big\" type=\"submit\">${t('start')}</button></div>`}</form>"),
     ("(B.baseSec || 60) + (B.perStarSec || 5) * (p || 0))); };", "(B.baseSec || 60) + (B.perStarSec || 5) * (p || 0) + (CY && r ? r.cyX || 0 : 0))); };"),
     ("Math.min(BS.cap, bossSec('maxStartSec', 120) - d * (BS.i || 0)))", "Math.min(BS.cap, (CY ? BS.cap : bossSec('maxStartSec', 120)) - d * (BS.i || 0)))"),
+    # version 1.2, K8: the line after a wrong answer in the boss belongs to the wrong answer that was chosen (motor/v12.js)
+    ("if (ok) BS.helped++; else BS.fixes.push(it.fix);", "const fx = ok ? '' : CY ? cyBaasFix(it) : it.fix; if (ok) BS.helped++; else BS.fixes.push(fx);"),
+    ("up: BS.fb.up, fix: ok ? '' : it.fix, rv:", "up: BS.fb.up, fix: fx, rv:"),
+    ("t('bxSayNo', w, it.fix);", "t('bxSayNo', w, fx);"),
     # version 1.2, K12: ?stap=1 is the own step of one pupil on the own phone: no class code, no pair, nothing sent, its own place in this tab
     ("const END_LS = 'e18-endrun-' + RAW.slug;", "const END_LS = 'e18-endrun-' + RAW.slug + (RAW.cycli && params.get('stap') === '1' ? '-stap' : '');"),
     ("  if (bossBack && S.view === 'start') bossRestore(bossBack);", "  if (CY && cySolo) cySoloGo(endBack); else if (bossBack && S.view === 'start') bossRestore(bossBack);"),
