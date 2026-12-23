@@ -1,0 +1,2690 @@
+{
+ "slug": "de-erstes-gehalt",
+ "title": "Dein erstes Gehalt",
+ "lead": "Übernehmt für einen Nachmittag das Lohnbüro. Vier Azubis brauchen Hilfe: bei der Abrechnung, der Steuer-ID, der Krankenkasse und bei Versicherungen.",
+ "fictional": "Erfunden sind die Personen, der Betrieb, die Krankenkassen, die Abrechnungen, Chats, Mails und Preise. Die Regeln sind echt. Bei jeder Erklärung steht die Quelle.",
+ "minutes": 24,
+ "variant": "basis",
+ "checked": "2026-12-23",
+ "validUntil": "2027-12-31",
+ "lang": "de",
+ "readAid": true,
+ "accuracy": {
+  "gold": 0.75,
+  "silver": 0.5,
+  "readSec": 10
+ },
+ "guideMin": 4,
+ "guideAt": [
+  5,
+  10,
+  14,
+  18
+ ],
+ "bonusLeadSec": 90,
+ "recallLagSec": 30,
+ "startLine": "Die ersten vier Fragen zeigen, was ihr jetzt schon wisst. Am Ende kommen ähnliche Fragen. Dann seht ihr, was ihr gelernt habt.",
+ "prologue": {
+  "kicker": "Dein erstes Gehalt",
+  "title": "Das Lohnbüro",
+  "story": [
+   "Montag, 30. August 2027. Bei Rheinblick Technik bekommen die neuen Azubis heute ihre erste Abrechnung.",
+   "Herr Brandt macht die Abrechnungen. Heute ist er krank. Vor seiner Tür stehen Mia, Can, Sofia und Noah.",
+   "Ihr übernehmt sein Büro. Öffnet den Aktenschrank, bevor die Uhr auf 00:00 steht. Jeder Fall öffnet ein Schloss."
+  ],
+  "blocks": [
+   [
+    "Wozu",
+    "Wer das weiß, verschenkt im ersten Jahr kein Geld."
+   ],
+   [
+    "Endgegner",
+    "Nach dem Schrank: schnelle Fragen gegen die Uhr. Jeder Stern gibt Zeit."
+   ]
+  ],
+  "button": "Fall 1 öffnen"
+ },
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Eine Abrechnung zeigt 900 € brutto und 190 € Abzüge. Wie viel wird ausgezahlt?",
+    "options": [
+     [
+      "a",
+      "Es sind 1.090 €"
+     ],
+     [
+      "b",
+      "Es sind 900 €"
+     ],
+     [
+      "c",
+      "Es sind 710 €"
+     ],
+     [
+      "d",
+      "Es sind 190 €"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "A2",
+    "prompt": "Ben ist ledig und hat nur einen Job. Er hat keine Steuer-ID abgegeben. Womit rechnet der Betrieb?",
+    "options": [
+     [
+      "a",
+      "Mit Steuerklasse I"
+     ],
+     [
+      "b",
+      "Mit Steuerklasse III"
+     ],
+     [
+      "c",
+      "Mit Steuerklasse V"
+     ],
+     [
+      "d",
+      "Mit Steuerklasse VI"
+     ]
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "A3",
+    "prompt": "Eine Ausbildung mit Vergütung beginnt. Wer entscheidet über die Krankenkasse?",
+    "options": [
+     [
+      "a",
+      "Die Eltern, bis man auszieht"
+     ],
+     [
+      "b",
+      "Die Person, die die Ausbildung macht"
+     ],
+     [
+      "c",
+      "Die Chefin oder der Chef im Ausbildungsbetrieb"
+     ],
+     [
+      "d",
+      "Die Bundesagentur für Arbeit"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A4",
+    "prompt": "Du startest in deine erste Ausbildung und denkst über eine Privathaftpflicht nach. Was machst du zuerst?",
+    "options": [
+     [
+      "a",
+      "Ich frage, ob ich über meine Eltern versichert bin"
+     ],
+     [
+      "b",
+      "Ich nehme das günstigste Angebot, das ich im Netz finde"
+     ],
+     [
+      "c",
+      "Ich warte, bis ich einen Schaden verursacht habe"
+     ],
+     [
+      "d",
+      "Ich frage meine Krankenkasse nach einem Vertrag"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XA",
+    "prompt": "Wie viele Länder gehören zur Europäischen Union?",
+    "options": [
+     [
+      "a",
+      "Es sind 25 Länder"
+     ],
+     [
+      "b",
+      "Es sind 27 Länder"
+     ],
+     [
+      "c",
+      "Es sind 30 Länder"
+     ],
+     [
+      "d",
+      "Es sind 32 Länder"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Eine Abrechnung zeigt 1.100 € brutto und 230 € Abzüge. Wie viel wird ausgezahlt?",
+    "options": [
+     [
+      "a",
+      "Es sind 1.100 €"
+     ],
+     [
+      "b",
+      "Es sind 870 €"
+     ],
+     [
+      "c",
+      "Es sind 1.330 €"
+     ],
+     [
+      "d",
+      "Es sind 230 €"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "Elif ist ledig und hat nur einen Job. Auf ihrer Abrechnung steht Steuerklasse VI. Was ist der wahrscheinlichste Grund?",
+    "options": [
+     [
+      "a",
+      "Ihre Krankenkasse ist zu teuer"
+     ],
+     [
+      "b",
+      "Ihr Vertrag ist noch in der Probezeit"
+     ],
+     [
+      "c",
+      "Ihre Steuer-ID fehlt im Betrieb"
+     ],
+     [
+      "d",
+      "Ihre Vergütung ist zu niedrig"
+     ]
+    ],
+    "correct": "c"
+   },
+   {
+    "id": "B3",
+    "prompt": "Till bekommt in seiner Ausbildung 950 € im Monat. Wie ist er krankenversichert?",
+    "options": [
+     [
+      "a",
+      "Er ist weiter bei seinen Eltern mitversichert"
+     ],
+     [
+      "b",
+      "Er ist über den Betrieb unfallversichert"
+     ],
+     [
+      "c",
+      "Er ist noch bis zum Ende der Probezeit befreit"
+     ],
+     [
+      "d",
+      "Er ist selbst Mitglied einer Krankenkasse"
+     ]
+    ],
+    "correct": "d"
+   },
+   {
+    "id": "B4",
+    "prompt": "Welche Versicherung ist laut Verbraucherzentrale überflüssig?",
+    "options": [
+     [
+      "a",
+      "Die Versicherung für das Handy"
+     ],
+     [
+      "b",
+      "Die Versicherung für Schäden an anderen"
+     ],
+     [
+      "c",
+      "Die Versicherung für Arzt und Klinik"
+     ],
+     [
+      "d",
+      "Die Versicherung bei Berufsunfähigkeit"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "XB",
+    "prompt": "Wie viele Bundesländer hat Deutschland?",
+    "options": [
+     [
+      "a",
+      "Es sind 12 Länder"
+     ],
+     [
+      "b",
+      "Es sind 16 Länder"
+     ],
+     [
+      "c",
+      "Es sind 18 Länder"
+     ],
+     [
+      "d",
+      "Es sind 20 Länder"
+     ]
+    ],
+    "correct": "b",
+    "control": true
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "g1-abrechnung",
+   "title": "Die Abrechnung",
+   "where": "Montag, 30. August 2027, 13:05 Uhr",
+   "intro": "Mia (18) hat ihre erste Abrechnung. „Da stimmt doch was nicht“, sagt sie. Sie hat recht.",
+   "docs": {
+    "akte": {
+     "type": "table",
+     "title": "Mias Angaben",
+     "from": "Personalakte, Rheinblick Technik GmbH (erfunden)",
+     "head": [
+      "Thema",
+      "Angabe"
+     ],
+     "rows": [
+      [
+       "a1",
+       "Laut Vertrag",
+       "1.000 € brutto im Monat"
+      ],
+      [
+       "a2",
+       "Steuer",
+       "ledig, nur dieser eine Job, Steuer-ID liegt vor"
+      ],
+      [
+       "a3",
+       "Krankenkasse",
+       "Rheinkasse (erfunden)"
+      ],
+      [
+       "a4",
+       "Start",
+       "1. August 2027"
+      ]
+     ],
+     "plain": "Brutto: der Betrag vor den Abzügen. Netto: das Geld, das auf dein Konto kommt. Ledig: nicht verheiratet.",
+     "tab": "Mias Angaben"
+    },
+    "neu": {
+     "type": "table",
+     "title": "Abrechnung August 2027, korrigiert",
+     "from": "Lohnbüro",
+     "head": [
+      "Posten",
+      "Betrag"
+     ],
+     "rows": [
+      [
+       "n1",
+       "Brutto",
+       "1.000 €"
+      ],
+      [
+       "n2",
+       "Lohnsteuer (Steuerklasse I)",
+       "0 €"
+      ],
+      [
+       "n3",
+       "Krankenversicherung, dein Anteil",
+       "88 €"
+      ],
+      [
+       "n4",
+       "Pflegeversicherung, dein Anteil",
+       "18 €"
+      ],
+      [
+       "n5",
+       "Rentenversicherung, dein Anteil",
+       "93 €"
+      ],
+      [
+       "n6",
+       "Arbeitslosenversicherung, dein Anteil",
+       "13 €"
+      ]
+     ],
+     "note": "Erfundenes Beispiel mit gerundeten Beträgen.",
+     "tab": "Neue Abrechnung",
+     "late": true
+    }
+   },
+   "rules": {
+    "title": "Regeln",
+    "lines": [
+     [
+      "r1",
+      "Brutto minus Abzüge ist netto. Netto kommt auf dein Konto."
+     ],
+     [
+      "r2",
+      "Die Sozialversicherung hat 5 Zweige: Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung."
+     ],
+     [
+      "r3",
+      "Die Beiträge teilen sich Betrieb und Azubi meist zur Hälfte. Die Unfallversicherung zahlt der Betrieb allein."
+     ],
+     [
+      "r4",
+      "Ledig, nur ein Job, alle Angaben da: Dann gilt Steuerklasse I."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "g1a-fehler",
+     "type": "spot",
+     "docs": [
+      "akte"
+     ],
+     "prompt": "Was ist auf Mias Abrechnung falsch?",
+     "task": "Tippt die 3 Fehler an.",
+     "head": {
+      "kind": "Abrechnung",
+      "title": "Entgeltabrechnung August 2027 (Auszug)",
+      "from": "Rheinblick Technik GmbH (erfunden)"
+     },
+     "lines": [
+      [
+       "l1",
+       "Start: 1. August 2027"
+      ],
+      [
+       "l2",
+       "Brutto: 950 €"
+      ],
+      [
+       "l3",
+       "Steuerklasse: VI"
+      ],
+      [
+       "l4",
+       "Krankenkasse: Rheinkasse"
+      ],
+      [
+       "l5",
+       "Abzug für die Rentenversicherung: dein Anteil"
+      ],
+      [
+       "l6",
+       "Abzug für die Unfallversicherung: 8 €"
+      ]
+     ],
+     "correct": [
+      "l2",
+      "l3",
+      "l6"
+     ],
+     "pointTo": [
+      {
+       "rules": [
+        "r3",
+        "r4"
+       ]
+      },
+      {
+       "doc": "akte",
+       "lines": [
+        "a1"
+       ]
+      }
+     ],
+     "retry": "Vergleicht jede Zeile mit Mias Angaben und mit den Regeln.",
+     "consequence": "Mit diesem Fehler bekommt Mia jeden Monat zu wenig Geld.",
+     "hint": "Ein Fehler steht beim Brutto, einer bei der Steuer, einer bei den Abzügen.",
+     "explain": "Im Vertrag stehen 1.000 €. Mia hat Steuerklasse I, und die Unfallversicherung zahlt der Betrieb allein.",
+     "short": "Fehler auf der Abrechnung",
+     "sheet": "Fehler: Brutto 950 € (Vertrag: 1.000 €), Steuerklasse VI (richtig: I), Abzug für die Unfallversicherung (zahlt der Betrieb allein).",
+     "sources": [
+      "bmasSv",
+      "klassenNrw",
+      "elstamNrw"
+     ],
+     "level": 1
+    },
+    {
+     "id": "g1b-netto",
+     "type": "number",
+     "docs": [
+      "neu"
+     ],
+     "unit": "€",
+     "prompt": "Wie viel Geld kommt jetzt auf Mias Konto?",
+     "correct": 788,
+     "pointTo": [
+      {
+       "rule": "r1"
+      },
+      {
+       "doc": "neu",
+       "lines": [
+        "n3",
+        "n4",
+        "n5",
+        "n6"
+       ]
+      }
+     ],
+     "retry": "Zählt zuerst alle Abzüge zusammen.",
+     "consequence": "Wer mit brutto plant, ist am Monatsende pleite.",
+     "hint": "88 plus 18 plus 93 plus 13. Das Ergebnis von 1.000 abziehen.",
+     "explain": "Die Abzüge sind zusammen 212 €. 1.000 € minus 212 € sind 788 €.",
+     "short": "Netto auf dem Konto",
+     "sources": [
+      "bmgZusatz",
+      "bmgPflege",
+      "bmgBeitraege"
+     ],
+     "level": 2
+    },
+    {
+     "id": "g1c-wer",
+     "type": "sort",
+     "layout": "kaarten",
+     "bonus": true,
+     "docs": [],
+     "prompt": "Wer zahlt das?",
+     "task": "Entscheidet bei jeder Karte.",
+     "buckets": [
+      [
+       "be",
+       "Nur der Betrieb"
+      ],
+      [
+       "bb",
+       "Betrieb und Azubi"
+      ],
+      [
+       "az",
+       "Nur der Azubi"
+      ]
+     ],
+     "items": [
+      [
+       "w1",
+       "Unfallversicherung",
+       "Karte 1"
+      ],
+      [
+       "w2",
+       "Rentenversicherung",
+       "Karte 2"
+      ],
+      [
+       "w3",
+       "Lohnsteuer, wenn sie anfällt",
+       "Karte 3"
+      ],
+      [
+       "w4",
+       "Arbeitslosenversicherung",
+       "Karte 4"
+      ]
+     ],
+     "correct": {
+      "w1": "be",
+      "w2": "bb",
+      "w3": "az",
+      "w4": "bb"
+     },
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Steuer oder Versicherung? Und welche Versicherung ist die Ausnahme?",
+     "hint": "Eine Versicherung zahlt der Betrieb allein. Die Steuer ist keine Versicherung.",
+     "explain": "Die Lohnsteuer geht von deinem Lohn ab. Renten- und Arbeitslosenversicherung werden geteilt, die Unfallversicherung nicht.",
+     "short": "Wer zahlt was?",
+     "sheet": "Nur Betrieb: Unfallversicherung. Betrieb und Azubi: Renten- und Arbeitslosenversicherung. Nur Azubi: Lohnsteuer.",
+     "sources": [
+      "bmasSv"
+     ],
+     "level": 3
+    }
+   ],
+   "digit": "5",
+   "icon": "zettel",
+   "note": "Die Sozialversicherung hat 5 Zweige.",
+   "clue": "Wie viele Zweige hat die Sozialversicherung? Schreibt die Ziffer auf.",
+   "remember": "Prüf jede Abrechnung: Brutto wie im Vertrag? Richtige Steuerklasse? Abzüge verständlich? Etwas ist komisch? Frag sofort im Lohnbüro nach.",
+   "teacherNote": "Fragen Sie nicht nach dem eigenen Lohn. Lassen Sie eine Person erklären, warum brutto nicht das Geld auf dem Konto ist.",
+   "teacherDetail": "BMAS: fünf Zweige; die Beiträge tragen Beschäftigte und Arbeitgeber grundsätzlich je zur Hälfte, die Unfallversicherung trägt allein der Arbeitgeber. So sind die gerundeten Beträge entstanden (1.000 € brutto, 2027): Krankenversicherung 14,6 % plus durchschnittlicher Zusatzbeitrag 2,9 %, davon die Hälfte (87,50 €); Pflegeversicherung 3,6 %, davon die Hälfte (18 €; der Zuschlag für Kinderlose gilt erst ab 23 Jahren); Rentenversicherung 18,6 %, davon die Hälfte (93 €); Arbeitslosenversicherung 2,6 %, davon die Hälfte (13 €). Bei 1.000 € im Monat und Steuerklasse I fällt in diesem Beispiel keine Lohnsteuer an. Die Lohnsteuer für 2027 wird ab Januar zuerst noch mit den Tabellen von 2026 berechnet, weil das Einkommensteuerreformgesetz 2027 noch nicht beschlossen ist (BMF-Schreiben vom 4. Dezember 2026). Bis 325 € Vergütung im Monat zahlt der Betrieb die Beiträge allein (§ 20 Abs. 3 SGB IV). Für die Ausbildungsvergütung gilt nicht der Mindestlohn, sondern die Mindestausbildungsvergütung.",
+   "discuss": [
+    "Warum zahlen auch gesunde und junge Menschen in die Sozialversicherung ein?"
+   ],
+   "v13": {
+    "stakes": "Wer die Abrechnung nicht prüft, merkt einen Fehler vielleicht erst nach Monaten.",
+    "example": [
+     "Ole: 800 € brutto, 170 € Abzüge.",
+     "Regel 1: brutto minus Abzüge.",
+     "800 minus 170 ist 630.",
+     "Also: 630 € kommen auf sein Konto."
+    ]
+   }
+  },
+  {
+   "id": "g2-steuer",
+   "title": "Die Steuer-ID",
+   "where": "Montag, 30. August 2027, 13:20 Uhr",
+   "intro": "Can (17) ist sauer: Bei ihm gehen 110 € Lohnsteuer ab, bei allen anderen 0 €.",
+   "docs": {
+    "can": {
+     "type": "chat",
+     "name": "Can",
+     "sub": "Azubi, 1. Jahr",
+     "messages": [
+      [
+       "c1",
+       "them",
+       "110 € Steuern!! Und da steht „Steuerklasse VI“. Bin ich reich oder was?",
+       "13:16"
+      ],
+      [
+       "c2",
+       "them",
+       "Ach so: Den Zettel mit der Steuer-ID habe ich nie abgegeben. Ist das schlimm?",
+       "13:17"
+      ]
+     ],
+     "tab": "Chat mit Can"
+    }
+   },
+   "rules": {
+    "title": "Regeln",
+    "lines": [
+     [
+      "r1",
+      "Zum Start braucht der Betrieb: deine Steuer-ID, dein Geburtsdatum und die Info, ob es dein Hauptjob ist."
+     ],
+     [
+      "r2",
+      "Fehlen diese Angaben, muss der Betrieb mit Steuerklasse VI rechnen. Dann geht mehr Lohnsteuer ab."
+     ],
+     [
+      "r3",
+      "Ledig und ein Job: Steuerklasse I."
+     ],
+     [
+      "r4",
+      "Kommt ein zweiter normaler Job dazu, läuft der zweite mit Steuerklasse VI. Der erste bleibt, wie er ist."
+     ],
+     [
+      "r5",
+      "Minijob: 2027 im Durchschnitt höchstens 633 € im Monat. Neben der Ausbildung ist ein Minijob erlaubt."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "g2a-can",
+     "type": "single",
+     "docs": [
+      "can"
+     ],
+     "prompt": "Was antwortet ihr Can?",
+     "task": "Wählt die Antwort, die das Problem löst.",
+     "options": [
+      [
+       "a",
+       "Bring die Steuer-ID heute vorbei. Dann gilt Klasse I."
+      ],
+      [
+       "b",
+       "Bring sie im Januar vorbei. Vorher kann das niemand ändern."
+      ],
+      [
+       "c",
+       "Frag deine Krankenkasse. Sie legt die Steuerklasse fest."
+      ],
+      [
+       "d",
+       "Bleib locker. Im ersten Jahr zahlen alle Azubis so viel."
+      ]
+     ],
+     "correct": "a",
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2",
+       "r3"
+      ]
+     },
+     "retry": "Warum rechnet der Betrieb mit Steuerklasse VI? Was fehlt ihm?",
+     "consequence": "So gehen auch im nächsten Monat 110 € zu viel ab.",
+     "hint": "Lest Regel 2. Was fehlt bei Can?",
+     "after": [
+      [
+       "them",
+       "Can",
+       "Den Brief mit der Nummer finde ich nicht mehr."
+      ],
+      [
+       "me",
+       "Ihr",
+       "Frag beim Bundeszentralamt für Steuern nach, auf bzst.de. Oder geh mit deinem Ausweis zum Finanzamt."
+      ]
+     ],
+     "afterLabel": "Chat mit Can",
+     "explain": "Ohne Steuer-ID muss der Betrieb mit Klasse VI rechnen. Mit der Nummer kann er auf Klasse I umstellen.",
+     "short": "Antwort an Can",
+     "sources": [
+      "elstamNrw",
+      "idnrNrw",
+      "faqElstam"
+     ],
+     "level": 1
+    },
+    {
+     "id": "g2b-klassen",
+     "type": "sort",
+     "layout": "kaarten",
+     "docs": [],
+     "prompt": "Steuerklasse I oder VI?",
+     "task": "Legt jede Karte in das richtige Fach. Alle fünf sind ledig.",
+     "buckets": [
+      [
+       "eins",
+       "Klasse I"
+      ],
+      [
+       "sechs",
+       "Klasse VI"
+      ]
+     ],
+     "items": [
+      [
+       "k1",
+       "Mia: Ausbildung, kein anderer Job. Alle Angaben sind da.",
+       "Karte 1, Mia"
+      ],
+      [
+       "k2",
+       "Can: Ausbildung. Die Steuer-ID fehlt.",
+       "Karte 2, Can"
+      ],
+      [
+       "k3",
+       "Tom: Ausbildung und ein Minijob für 300 €. Es geht um die Ausbildung.",
+       "Karte 3, Tom"
+      ],
+      [
+       "k4",
+       "Lina: zweiter Job am Wochenende, 700 € im Monat.",
+       "Karte 4, Lina"
+      ],
+      [
+       "k5",
+       "Lina: ihre Ausbildung. Das ist ihr Hauptjob.",
+       "Karte 5, Lina"
+      ]
+     ],
+     "correct": {
+      "k1": "eins",
+      "k2": "sechs",
+      "k3": "eins",
+      "k4": "sechs",
+      "k5": "eins"
+     },
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r3",
+       "r4"
+      ]
+     },
+     "retry": "Ist es der Hauptjob? Und sind alle Angaben da?",
+     "consequence": "Mit der falschen Klasse geht jeden Monat zu viel Lohnsteuer ab.",
+     "hint": "Zwei Karten sind Klasse VI: Bei einer fehlt etwas, bei einer ist es der zweite Job.",
+     "explain": "Klasse VI gibt es ohne Steuer-ID und beim zweiten normalen Job. 700 € sind zu viel für einen Minijob.",
+     "short": "Karten: Klasse I oder VI?",
+     "sheet": "Klasse I: Karte 1, 3, 5. Klasse VI: Karte 2 (Steuer-ID fehlt) und 4 (zweiter Job).",
+     "sources": [
+      "klassenNrw",
+      "elstamNrw",
+      "minijobAzubi",
+      "drvMinijob"
+     ],
+     "level": 2
+    },
+    {
+     "id": "g2c-minijob",
+     "type": "number",
+     "bonus": true,
+     "docs": [],
+     "unit": "Stunden",
+     "prompt": "Wie viele ganze Stunden im Monat darf Tom höchstens arbeiten?",
+     "situ": "Tom (19) bekommt im Minijob den Mindestlohn: 14,60 € pro Stunde. Er will im Monat nicht über 633 € kommen.",
+     "correct": 43,
+     "pointTo": {
+      "rule": "r5"
+     },
+     "retry": "Teilt 633 durch 14,60. Rundet dann ab.",
+     "hint": "43 Stunden sind 627,80 €. Und 44 Stunden?",
+     "explain": "43 Stunden sind 627,80 €. Mit 44 Stunden wären es 642,40 €, also zu viel.",
+     "short": "Stunden im Minijob",
+     "sources": [
+      "drvMinijob",
+      "bregMindestlohn"
+     ],
+     "level": 3
+    }
+   ],
+   "digit": "6",
+   "icon": "stempel",
+   "note": "Klasse VI gilt bei Karte 2 und 4. 2 + 4 = 6.",
+   "clue": "Zählt die Nummern der Karten mit Klasse VI zusammen. Schreibt die Ziffer auf.",
+   "remember": "Such deine Steuer-ID, bevor du anfängst. Steht bei deinem einzigen Job Klasse VI? Dann fehlt dem Betrieb etwas. Frag gleich nach.",
+   "teacherNote": "Achten Sie darauf, dass niemand die eigene Steuer-ID zeigt oder aufschreibt. Es reicht zu wissen, wo man sie findet.",
+   "teacherDetail": "Merkblatt ELStAM der Finanzverwaltung NRW (Stand 09/2025): Der Arbeitgeber braucht Steuer-ID, Geburtsdatum und die Angabe, ob es das erste oder ein weiteres Dienstverhältnis ist; fehlen sie, ist nach Steuerklasse VI abzurechnen. LBV NRW (Stand 12/2024): Neueinstellungen ohne mitgeteilte IdNr werden ab Beginn der Beschäftigung mit Steuerklasse VI gespeichert; ausgenommen sind Fälle mit einer besonderen Bescheinigung für den Lohnsteuerabzug auf Papier. Die 110 € im Fall sind ein erfundenes Beispiel. Wie Can zu viel gezahlte Lohnsteuer zurückbekommt, klärt er mit dem Lohnbüro oder dem Finanzamt; die Lektion sagt dazu bewusst nichts. Verlorene Steuer-ID: laut FAQ der Finanzverwaltung NRW steht sie im letzten Steuerbescheid; sonst Finanzamt am Wohnort mit Ausweis oder Bundeszentralamt für Steuern. Minijob: Ab Januar 2027 liegt die Grenze bei 633 € im Monat, weil der Mindestlohn auf 14,60 € steigt. Neben einer Ausbildung ist ein Minijob mit Verdienstgrenze möglich; ein zweiter zählt mit der Ausbildung zusammen. Der gesetzliche Mindestlohn gilt ab 18 Jahren und nicht für die Ausbildung selbst (Bundesregierung, 16. Dezember 2026).",
+   "discuss": [
+    "Warum gibt es für einen zweiten Job eine eigene Steuerklasse?"
+   ],
+   "recall": {
+    "q": "Was zahlt der Betrieb ganz allein?",
+    "options": [
+     [
+      "a",
+      "Die Beiträge zur Rentenversicherung"
+     ],
+     [
+      "b",
+      "Die Beiträge zur Unfallversicherung"
+     ],
+     [
+      "c",
+      "Die Beiträge zur Krankenversicherung"
+     ]
+    ],
+    "correct": "b",
+    "fix": "Die Unfallversicherung zahlt der Betrieb allein. Die anderen Beiträge werden meist geteilt.",
+    "sources": [
+     "bmasSv"
+    ],
+    "short": {
+     "s": "Die Unfallversicherung geht von deinem Lohn ab.",
+     "ok": false
+    }
+   },
+   "v13": {
+    "stakes": "Ein vergessener Zettel kostet Can jeden Monat 110 €.",
+    "example": [
+     "Ida: Ausbildung, ledig, kein anderer Job.",
+     "Steuer-ID und Geburtsdatum liegen im Lohnbüro.",
+     "Regel 3: ledig und ein Job.",
+     "Also: Steuerklasse I."
+    ],
+    "scam": {
+     "title": "Vorsicht: Geld vom Finanzamt?",
+     "lead": "Can bekommt sofort eine Mail: „Geil, ich kriege alles zurück!“ Wirklich?",
+     "task": "Tippt die 3 Zeichen an, an denen ihr den Fake erkennt.",
+     "stamp": "Übung: Das ist eine Fake-Mail. Kein Finanzamt hat sie geschickt.",
+     "parts": [
+      [
+       "from",
+       "Von: Finanzamt Service-Team",
+       false,
+       "Einen Namen kann jeder eintippen.",
+       ""
+      ],
+      [
+       "subj",
+       "Betreff: Ihre Steuererstattung, 214,60 €",
+       false,
+       "Der Betrag allein verrät nichts.",
+       ""
+      ],
+      [
+       "konto",
+       "Kontodaten hier bestätigen",
+       true,
+       "Die Steuerverwaltung fragt Kontodaten nie über einen Link in einer Mail ab.",
+       "knop"
+      ],
+      [
+       "geb",
+       "Zahlen Sie vorher 4,90 € Gebühr.",
+       true,
+       "Ein Finanzamt fordert dich nie per Mail zu einer Zahlung auf.",
+       ""
+      ],
+      [
+       "pdf",
+       "Öffnen Sie die Datei im Anhang und geben Sie Ihr Passwort ein.",
+       true,
+       "So eine Datei will nur dein Passwort.",
+       ""
+      ],
+      [
+       "gruss",
+       "Mit freundlichen Grüßen",
+       false,
+       "Einen Gruß kann jeder schreiben.",
+       ""
+      ]
+     ],
+     "todo": "Nichts anklicken, nichts öffnen, nicht antworten, löschen. Unsicher? Frag selbst bei deinem Finanzamt nach.",
+     "sources": [
+      "finanzWarnung"
+     ]
+    }
+   }
+  },
+  {
+   "id": "g3-kasse",
+   "title": "Die Krankenkasse",
+   "where": "Montag, 30. August 2027, 13:35 Uhr",
+   "intro": "Sofia (19) fängt am Mittwoch, 1. September, an. Bis jetzt war sie über ihre Mutter versichert.",
+   "docs": {
+    "sofia": {
+     "type": "chat",
+     "name": "Sofia",
+     "sub": "startet am 1. September",
+     "messages": [
+      [
+       "s1",
+       "them",
+       "Meine Mutter sagt: Bis 25 bleibst du bei mir mitversichert.",
+       "13:31"
+      ],
+      [
+       "s2",
+       "them",
+       "Das Lohnbüro will aber von mir wissen, welche Krankenkasse ich habe. Wer hat recht?",
+       "13:32"
+      ]
+     ],
+     "tab": "Chat mit Sofia"
+    },
+    "kassen": {
+     "type": "table",
+     "title": "Drei Krankenkassen (erfunden)",
+     "from": "Sofias Vergleich bei 1.000 € brutto",
+     "head": [
+      "Kasse",
+      "Zusatzbeitrag, dein Anteil",
+      "Das ist dabei"
+     ],
+     "rows": [
+      [
+       "t1",
+       "Rheinkasse",
+       "11 € im Monat",
+       "nur App und Telefon"
+      ],
+      [
+       "t2",
+       "Lippe-Kasse",
+       "15 € im Monat",
+       "Filiale in Sofias Stadt"
+      ],
+      [
+       "t3",
+       "Ruhrkasse",
+       "22 € im Monat",
+       "Filiale in Sofias Stadt, Sportkurse"
+      ]
+     ],
+     "plain": "Zusatzbeitrag: ein Teil des Beitrags, den jede Kasse selbst festlegt. Filiale: ein Büro, in dem du persönlich beraten wirst.",
+     "tab": "Drei Kassen",
+     "late": true
+    }
+   },
+   "rules": {
+    "title": "Regeln",
+    "lines": [
+     [
+      "r1",
+      "Mit Ausbildungsvergütung bist du selbst Mitglied einer Krankenkasse. Die Familienversicherung endet."
+     ],
+     [
+      "r2",
+      "Du wählst die Kasse selbst. Sag es dem Betrieb spätestens 2 Wochen nach dem Start. Sonst meldet er dich an."
+     ],
+     [
+      "r3",
+      "Die meisten Leistungen sind bei allen gesetzlichen Kassen gleich. Der Zusatzbeitrag ist verschieden."
+     ],
+     [
+      "r4",
+      "Eine gesetzliche Kasse darf dich nicht ablehnen, auch nicht wegen einer Krankheit."
+     ],
+     [
+      "r5",
+      "Nach einem Wechsel bist du meist 12 Monate gebunden."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "g3a-sofia",
+     "type": "single",
+     "docs": [
+      "sofia"
+     ],
+     "prompt": "Was antwortet ihr Sofia?",
+     "task": "Wählt die Antwort, die zu ihrem Start passt.",
+     "options": [
+      [
+       "a",
+       "Deine Mutter hat recht. Du musst gar nichts melden."
+      ],
+      [
+       "b",
+       "Das Lohnbüro hat recht. Es sucht dir eine Kasse aus."
+      ],
+      [
+       "c",
+       "Deine Mutter hat recht, solange du noch zu Hause wohnst."
+      ],
+      [
+       "d",
+       "Das Lohnbüro hat recht. Such dir selbst eine Kasse aus."
+      ]
+     ],
+     "correct": "d",
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2"
+      ]
+     },
+     "retry": "Was ändert sich, wenn Sofia Geld vom Betrieb bekommt?",
+     "consequence": "Dann entscheidet am Ende jemand anderes für Sofia.",
+     "hint": "Die Grenze von 25 Jahren gilt zum Beispiel in der Schule. Lest Regel 1.",
+     "after": [
+      [
+       "them",
+       "Sofia",
+       "Bis wann muss ich das sagen?"
+      ],
+      [
+       "me",
+       "Ihr",
+       "Spätestens 2 Wochen nach dem Start, also bis zum 15. September. Mach es lieber vorher."
+      ]
+     ],
+     "afterLabel": "Chat mit Sofia",
+     "explain": "Mit der Vergütung endet die Familienversicherung. Sofia sucht sich selbst eine Krankenkasse aus und sagt sie dem Lohnbüro.",
+     "short": "Antwort an Sofia",
+     "sources": [
+      "sgb5_5",
+      "sgb5_10",
+      "sgb5_175",
+      "bmgVersicherte"
+     ],
+     "level": 1
+    },
+    {
+     "id": "g3b-wahl",
+     "type": "single",
+     "docs": [
+      "kassen"
+     ],
+     "prompt": "Welche Kasse passt zu Sofia?",
+     "situ": "Sofia: „Ich will mit Leuten vor Ort reden können. Und der Zusatzbeitrag darf im Jahr höchstens 200 € kosten.“",
+     "task": "Prüft beide Wünsche. Rechnet mit 12 Monaten.",
+     "options": [
+      [
+       "a",
+       "Die Rheinkasse, weil sie am wenigsten kostet"
+      ],
+      [
+       "b",
+       "Die Lippe-Kasse, weil dort alles passt"
+      ],
+      [
+       "c",
+       "Die Ruhrkasse, weil sie am meisten bietet"
+      ],
+      [
+       "d",
+       "Die Kasse ihrer Mutter, weil die schon alles weiß"
+      ]
+     ],
+     "correct": "b",
+     "pointTo": {
+      "doc": "kassen",
+      "lines": [
+       "t1",
+       "t2",
+       "t3"
+      ]
+     },
+     "retry": "Welche Kassen haben eine Filiale? Und was kosten sie in 12 Monaten?",
+     "consequence": "Bei dieser Kasse geht ein Wunsch von Sofia nicht auf.",
+     "hint": "15 mal 12 und 22 mal 12: Was liegt unter 200?",
+     "explain": "Lippe-Kasse: 12 mal 15 € sind 180 €, und es gibt eine Filiale. Die Ruhrkasse kostet 264 € im Jahr.",
+     "short": "Kasse für Sofia",
+     "sources": [
+      "vzKasse",
+      "bmgZusatz",
+      "gkvListe"
+     ],
+     "level": 2
+    },
+    {
+     "id": "g3c-sparen",
+     "type": "number",
+     "bonus": true,
+     "docs": [
+      "kassen"
+     ],
+     "unit": "€",
+     "prompt": "Wie viel zahlt Sofia im Jahr weniger als bei der teuersten Kasse?",
+     "situ": "Sofia nimmt die Lippe-Kasse.",
+     "correct": 84,
+     "pointTo": {
+      "doc": "kassen",
+      "lines": [
+       "t2",
+       "t3"
+      ]
+     },
+     "retry": "Wie groß ist der Unterschied in einem Monat?",
+     "hint": "22 minus 15. Das Ergebnis mal 12.",
+     "explain": "Der Unterschied ist 7 € im Monat. In 12 Monaten sind das 84 €.",
+     "short": "Ersparnis im Jahr",
+     "sources": [
+      "vzKasse"
+     ],
+     "level": 3
+    }
+   ],
+   "digit": "2",
+   "icon": "schild",
+   "note": "Spätestens 2 Wochen nach dem Start.",
+   "clue": "Wie viele Wochen nach dem Start hat Sofia höchstens Zeit? Schreibt die Ziffer auf.",
+   "remember": "Such dir vor dem ersten Tag eine Krankenkasse aus: Zusatzbeitrag und Service vergleichen. Dann sag sie dem Betrieb.",
+   "teacherNote": "Nennen Sie keine echte Krankenkasse als Tipp. Ein Vergleich gehört dazu, eine Empfehlung nicht. Fragen Sie nicht nach Krankheiten.",
+   "teacherDetail": "SGB V § 5 Abs. 1 Nr. 1: Wer gegen Arbeitsentgelt zur Berufsausbildung beschäftigt ist, ist versicherungspflichtig; damit endet die Familienversicherung (§ 10 SGB V). Die Altersgrenzen der Familienversicherung: 18 Jahre, 23 Jahre ohne Erwerbstätigkeit, 25 Jahre in Schul- oder Berufsausbildung ohne eigene Versicherungspflicht. § 175 Abs. 3 SGB V: Angabe der gewählten Kasse spätestens zwei Wochen nach Beginn der Versicherungspflicht; sonst meldet der Arbeitgeber bei der letzten Krankenkasse an. Die drei Kassen sind erfunden, die Beträge aber realistisch: Bei 1.000 € brutto kostet die Hälfte des Zusatzbeitrags im Durchschnitt 14,50 € (2,9 %), bei der günstigsten Kasse der Liste vom 11. Dezember 2026 rund 11 € (2,18 %), bei der teuersten rund 22 € (4,39 %). Kassen können ihren Zusatzbeitrag zum Jahreswechsel ändern; dann gibt es ein Sonderkündigungsrecht. Wechsel: neue Kasse wählen, sie kündigt bei der alten; Frist zwei Monate zum Monatsende; Bindung in der Regel 12 Monate.",
+   "discuss": [
+    "Was ist euch bei einer Krankenkasse wichtiger: Preis oder Service?"
+   ],
+   "recall": {
+    "q": "Can hat Steuerklasse VI bekommen. Was fehlte dem Lohnbüro?",
+    "options": [
+     [
+      "a",
+      "Cans Steuer-ID"
+     ],
+     [
+      "b",
+      "Cans Zeugnis"
+     ],
+     [
+      "c",
+      "Cans Kontonummer"
+     ]
+    ],
+    "correct": "a",
+    "fix": "Ohne Steuer-ID muss der Betrieb mit Klasse VI rechnen.",
+    "sources": [
+     "elstamNrw",
+     "idnrNrw"
+    ],
+    "short": {
+     "s": "Ohne Steuer-ID rechnet der Betrieb mit Klasse I.",
+     "ok": false
+    }
+   },
+   "v13": {
+    "stakes": "Wer sich nicht meldet, landet bei einer Kasse, die jemand anderes ausgesucht hat.",
+    "example": [
+     "Paul startet am 1. August.",
+     "Regel 2: spätestens 2 Wochen nach dem Start.",
+     "Der 1. August plus 2 Wochen ist der 15. August.",
+     "Also: bis zum 15. August Bescheid sagen."
+    ]
+   }
+  },
+  {
+   "id": "g4-paket",
+   "title": "Das Rundum-Paket",
+   "where": "Montag, 30. August 2027, 13:50 Uhr",
+   "intro": "Noah (18) hat sein erstes Gehalt. Schon meldet sich jemand, der ihm Versicherungen verkaufen will.",
+   "docs": {
+    "angebot": {
+     "type": "listing",
+     "kind": "Angebot",
+     "site": "Sicher & Schnell Vermittlung (erfunden)",
+     "title": "Azubi-Rundum-Paket",
+     "price": "33 € im Monat",
+     "facts": [
+      [
+       "p1",
+       "Handyversicherung",
+       "9 €"
+      ],
+      [
+       "p2",
+       "Reisegepäck",
+       "4 €"
+      ],
+      [
+       "p3",
+       "Privathaftpflicht",
+       "6 €"
+      ],
+      [
+       "p4",
+       "Unfallversicherung",
+       "14 €"
+      ]
+     ],
+     "lines": [
+      [
+       "p5",
+       "Laufzeit: 3 Jahre. Nur heute zu diesem Preis!"
+      ]
+     ],
+     "plain": "Privathaftpflicht: zahlt, wenn du aus Versehen anderen einen Schaden machst.",
+     "tab": "Das Angebot"
+    },
+    "noah": {
+     "type": "chat",
+     "name": "Noah",
+     "sub": "Azubi, 1. Jahr",
+     "messages": [
+      [
+       "n1",
+       "them",
+       "Der Typ ist ein Kumpel von meinem Cousin. Voll nett.",
+       "13:46"
+      ],
+      [
+       "n2",
+       "them",
+       "Er sagt: Das Angebot gilt nur heute. Er sitzt schon bei uns in der Küche.",
+       "13:47"
+      ]
+     ],
+     "tab": "Chat mit Noah"
+    }
+   },
+   "rules": {
+    "title": "Regeln und Tipps",
+    "lines": [
+     [
+      "r1",
+      "Krankenversicherung: In der Ausbildung ist sie Pflicht."
+     ],
+     [
+      "r2",
+      "Privathaftpflicht: sehr wichtig. In der ersten Ausbildung bist du oft noch über deine Eltern versichert. Erst dort nachsehen."
+     ],
+     [
+      "r3",
+      "Berufsunfähigkeit: wichtig, weil du von deinem Einkommen lebst. Der Preis ist sehr verschieden. In Ruhe vergleichen."
+     ],
+     [
+      "r4",
+      "Handyversicherung und Reisegepäck: Die Verbraucherzentrale hält sie für überflüssig."
+     ],
+     [
+      "r5",
+      "Unterschrieben und bereut? Die meisten Versicherungen kannst du 14 Tage lang widerrufen."
+     ]
+    ]
+   },
+   "questions": [
+    {
+     "id": "g4a-karten",
+     "type": "sort",
+     "layout": "kaarten",
+     "docs": [],
+     "prompt": "Braucht Noah das jetzt?",
+     "task": "Legt jede Karte in das richtige Fach.",
+     "buckets": [
+      [
+       "pf",
+       "Pflicht"
+      ],
+      [
+       "pr",
+       "Erst prüfen"
+      ],
+      [
+       "la",
+       "Kannst du lassen"
+      ]
+     ],
+     "items": [
+      [
+       "v1",
+       "Gesetzliche Krankenversicherung",
+       "Karte 1"
+      ],
+      [
+       "v2",
+       "Privathaftpflicht",
+       "Karte 2"
+      ],
+      [
+       "v3",
+       "Handyversicherung",
+       "Karte 3"
+      ],
+      [
+       "v4",
+       "Berufsunfähigkeit",
+       "Karte 4"
+      ],
+      [
+       "v5",
+       "Reisegepäck",
+       "Karte 5"
+      ]
+     ],
+     "correct": {
+      "v1": "pf",
+      "v2": "pr",
+      "v3": "la",
+      "v4": "pr",
+      "v5": "la"
+     },
+     "pointTo": {
+      "rules": [
+       "r1",
+       "r2",
+       "r3",
+       "r4"
+      ]
+     },
+     "retry": "Was ist Vorschrift? Was ist wichtig, aber vielleicht schon da?",
+     "consequence": "So zahlt Noah für etwas, das er nicht braucht, oder ihm fehlt etwas Wichtiges.",
+     "hint": "Pflicht ist nur eine Karte. Zwei Karten sind überflüssig.",
+     "explain": "Pflicht ist nur die Krankenversicherung. Haftpflicht und Berufsunfähigkeit sind wichtig, aber erst nachsehen und vergleichen.",
+     "short": "Karten: Was braucht Noah?",
+     "sheet": "Pflicht: Krankenversicherung. Erst prüfen: Privathaftpflicht, Berufsunfähigkeit. Kannst du lassen: Handyversicherung, Reisegepäck.",
+     "sources": [
+      "vzStart",
+      "vzhhAzubi"
+     ],
+     "level": 1
+    },
+    {
+     "id": "g4b-noah",
+     "type": "single",
+     "docs": [
+      "noah",
+      "angebot"
+     ],
+     "prompt": "Was antwortet ihr Noah?",
+     "task": "Er schreibt aus der Küche. Ihr habt eine Nachricht.",
+     "options": [
+      [
+       "a",
+       "Unterschreib nur das Billigste. Dann ist er zufrieden."
+      ],
+      [
+       "b",
+       "Unterschreib heute. Morgen ist der gute Preis weg."
+      ],
+      [
+       "c",
+       "Unterschreib heute nichts. Sieh erst bei deinen Eltern nach."
+      ],
+      [
+       "d",
+       "Unterschreib ruhig. Einem Bekannten kannst du doch immer vertrauen."
+      ]
+     ],
+     "correct": "c",
+     "pointTo": {
+      "rules": [
+       "r2",
+       "r5"
+      ]
+     },
+     "retry": "Was hat Noah vielleicht schon? Und wer hat es eilig?",
+     "consequence": "So hat Noah drei Jahre lang einen Vertrag, den er nicht braucht.",
+     "hint": "„Nur heute“ ist kein Grund, sondern Druck.",
+     "after": [
+      [
+       "them",
+       "Noah",
+       "Und wenn ich gerade schon unterschrieben habe?"
+      ],
+      [
+       "me",
+       "Ihr",
+       "Dann widerruf schnell und schriftlich. Bei den meisten Versicherungen hast du dafür 14 Tage."
+      ]
+     ],
+     "afterLabel": "Chat mit Noah",
+     "explain": "Vielleicht ist Noah über seine Eltern haftpflichtversichert. Auch ein netter Bekannter kann vor allem an seine Provision denken.",
+     "short": "Antwort an Noah",
+     "sources": [
+      "vzhhFreund",
+      "vzhhAzubi",
+      "vzStart"
+     ],
+     "level": 2
+    },
+    {
+     "id": "g4c-kosten",
+     "type": "number",
+     "bonus": true,
+     "docs": [
+      "angebot"
+     ],
+     "unit": "€",
+     "prompt": "Wie viel würde Noah in 3 Jahren für das Paket zahlen?",
+     "correct": 1188,
+     "pointTo": {
+      "doc": "angebot",
+      "lines": [
+       "p5"
+      ]
+     },
+     "retry": "Wie viele Monate sind 3 Jahre?",
+     "hint": "33 mal 36.",
+     "explain": "3 Jahre sind 36 Monate. 36 mal 33 € sind 1.188 €.",
+     "short": "Paket über 3 Jahre",
+     "sources": [
+      "vzhhAzubi"
+     ],
+     "level": 3
+    }
+   ],
+   "digit": "1",
+   "icon": "hand",
+   "note": "Nur 1 von 5 Karten ist Pflicht.",
+   "clue": "Wie viele von den fünf Karten sind Pflicht? Schreibt die Ziffer auf.",
+   "remember": "Unterschreib nie unter Druck. Frag zuerst zu Hause: Bin ich bei der Haftpflicht noch mitversichert? Vergleiche in Ruhe, zum Beispiel mit den Tipps der Verbraucherzentrale.",
+   "teacherNote": "Nennen Sie keine Versicherung und keine Firma als Tipp. Sagen Sie nicht, dass alle Vermittler betrügen. Es geht um Zeit und um den Bedarf.",
+   "teacherDetail": "Verbraucherzentrale (Stand 27. November 2026): Pflicht ist die gesetzliche Krankenversicherung; an erster Stelle der freiwilligen Absicherung steht die Berufsunfähigkeit; Kinder sind bei den meisten Privathaftpflicht-Verträgen der Eltern mitversichert, spätestens nach der Ausbildung oder einer Heirat ist Schluss; auf Handyversicherungen sollte man verzichten; auch Reisegepäck, Glasbruch und Insassenunfall gelten als überflüssig. Eine Unfallversicherung ersetzt keinen Schutz bei Berufsunfähigkeit. Verbraucherzentrale Hamburg (3. September 2025): Privathaftpflicht ist unverzichtbar, eigene Verträge für Azubis gibt es ab etwa 40 € im Jahr; Versicherer und Banken sprechen Azubis zum Start gezielt an: „Lassen Sie sich davon nicht verunsichern!“ Widerruf: die meisten Versicherungen binnen 14 Tagen, Lebens- und Rentenversicherungen 30 Tage (Verbraucherzentrale Hamburg, 12. November 2021). Ob sich eine Berufsunfähigkeitsversicherung in der Ausbildung lohnt, hängt von Beruf, Gesundheit und Preis ab. Das Paket und die Preise sind erfunden.",
+   "discuss": [
+    "Warum ist es schwerer, einem Bekannten Nein zu sagen?"
+   ],
+   "recall": {
+    "q": "Sofia bekommt eine Vergütung. Wer wählt ihre Krankenkasse?",
+    "options": [
+     [
+      "a",
+      "Das Lohnbüro, gleich am ersten Tag"
+     ],
+     [
+      "b",
+      "Sofia selbst, spätestens 2 Wochen nach dem Start"
+     ],
+     [
+      "c",
+      "Ihre Mutter, bis Sofia 25 Jahre alt ist"
+     ]
+    ],
+    "correct": "b",
+    "fix": "Sofia wählt selbst. Meldet sie nichts, meldet der Betrieb sie an.",
+    "sources": [
+     "sgb5_175"
+    ],
+    "short": {
+     "s": "Mit Vergütung bleibt Sofia bis 25 familienversichert.",
+     "ok": false
+    }
+   },
+   "v13": {
+    "stakes": "Eine Unterschrift in der Küche kann Noah drei Jahre lang Geld kosten.",
+    "example": [
+     "Emma soll eine Versicherung für ihre Brille kaufen.",
+     "Ist das Pflicht? Nein.",
+     "Kann sie eine neue Brille selbst bezahlen? Ja.",
+     "Also: Das kann sie lassen."
+    ]
+   }
+  }
+ ],
+ "kast": {
+  "order": [
+   "g3-kasse",
+   "g2-steuer",
+   "g1-abrechnung",
+   "g4-paket"
+  ],
+  "intro": "Der Aktenschrank hat ein Schloss mit vier Ziffern.",
+  "note": "„Mein Code: eure vier Zettel, in der Reihenfolge von meiner Checkliste. Herr Brandt.“",
+  "planner": {
+   "title": "Checkliste für neue Azubis",
+   "from": "Lohnbüro, Herr Brandt",
+   "rows": [
+    [
+     "schild",
+     "Vor dem Start: Krankenkasse aussuchen"
+    ],
+    [
+     "stempel",
+     "Am ersten Tag: Steuer-ID abgeben"
+    ],
+    [
+     "zettel",
+     "Am Monatsende: Abrechnung prüfen"
+    ],
+    [
+     "hand",
+     "In Ruhe: Versicherungen vergleichen"
+    ]
+   ]
+  },
+  "wrongPlay": "Das ist die Reihenfolge, in der ihr gespielt habt. Lest noch einmal, was auf dem Zettel am Schrank steht.",
+  "wrongOther": "Welcher Zettel gehört zu welchem Punkt auf der Checkliste? Achtet auf die Zeichnungen.",
+  "found": "Der Code des Schranks, in der Reihenfolge der Checkliste:",
+  "paper": "Legt die vier Zettel in die Reihenfolge der Checkliste. Jeder Zettel hat dieselbe Zeichnung wie ein Punkt auf der Liste."
+ },
+ "boss": {
+  "kicker": "Endgegner",
+  "title": "Die Schlange vor dem Lohnbüro",
+  "story": "Herr Brandt ist wieder da. Vor seiner Tür stehen 16 Azubis mit schnellen Fragen. Helft so vielen wie möglich, bevor die Zeit um ist.",
+  "goal": "Helft ihr genug Leuten? Dann ist der Endgegner besiegt.",
+  "won": "Die Schlange ist leer. Herr Brandt macht Feierabend. Dank euch!",
+  "baseSec": 60,
+  "perStarSec": 5,
+  "maxStartSec": 120,
+  "minSec": 30,
+  "graceSec": 180,
+  "introSec": 60,
+  "rightSec": 15,
+  "wrongSec": 5,
+  "wrongTfSec": 15,
+  "mailSec": 60,
+  "points": 10,
+  "combo": [
+   3,
+   6
+  ],
+  "ranks": [
+   [
+    0,
+    "Praktikum"
+   ],
+   [
+    60,
+    "Azubi"
+   ],
+   [
+    250,
+    "Profi"
+   ],
+   [
+    500,
+    "Legende"
+   ]
+  ],
+  "rankAcc": 0.5,
+  "order": [
+   "tf",
+   "tf",
+   "tf",
+   "mail",
+   "ptf",
+   "tf",
+   "line",
+   "tf",
+   "slider",
+   "tf",
+   "tap",
+   "sort",
+   "tf",
+   "tap",
+   "sort",
+   "tf"
+  ],
+  "capAtStart": true,
+  "capDropSec": 5,
+  "balanceTf": true,
+  "beatMin": 12,
+  "swipe": true,
+  "mail": {
+   "id": "b-mail",
+   "intro": "Pling! Tom leitet ein Jobangebot weiter: „500 € in der Woche, nur mit dem Handy. Mach ich das?“",
+   "task": "Tippt die 5 Zeichen an, an denen ihr den Fake erkennt. Die Mail hat eine eigene Uhr. Die Uhr der Schlange wartet.",
+   "stamp": "Übung: Das ist ein Fake-Angebot. Die Firma gibt es nicht.",
+   "n": 5,
+   "parts": [
+    [
+     "from",
+     "Von",
+     "Smart App Testing (erfunden)",
+     false,
+     "Kein Zeichen: Einen Namen kann jeder eintippen.",
+     []
+    ],
+    [
+     "subj",
+     "Betreff",
+     "Dein Nebenjob",
+     false,
+     "Kein Zeichen: So ein Betreff kann echt sein.",
+     []
+    ],
+    [
+     "schnell",
+     "",
+     "Du hast den Job! Antworte in den nächsten 2 Stunden.",
+     true,
+     "Zusage ohne Gespräch und mit Zeitdruck.",
+     [
+      "vzJob"
+     ]
+    ],
+    [
+     "ausweis",
+     "",
+     "Schick uns ein Foto von deinem Ausweis im Chat.",
+     true,
+     "Ausweis nie per Chat oder Mail verschicken.",
+     [
+      "vzJob"
+     ]
+    ],
+    [
+     "konto",
+     "",
+     "Eröffne für uns ein neues Bankkonto.",
+     true,
+     "Keine seriöse Firma verlangt vor dem Vertrag ein neues Konto.",
+     [
+      "vzJob"
+     ]
+    ],
+    [
+     "geld",
+     "",
+     "Zahle 25 € für die Schulung.",
+     true,
+     "Seriöse Firmen verlangen vor dem Vertrag kein Geld.",
+     [
+      "vzJob"
+     ]
+    ],
+    [
+     "app",
+     "knop",
+     "Programm installieren",
+     true,
+     "Unbekannte Programme nicht installieren.",
+     [
+      "vzJob"
+     ]
+    ],
+    [
+     "p2",
+     "",
+     "Wir freuen uns auf dich.",
+     false,
+     "Kein Zeichen: Das kann jeder schreiben.",
+     []
+    ]
+   ],
+   "todo": "Kontakt sofort abbrechen, nichts schicken, nichts installieren. Schon etwas geschickt? Bank anrufen und zur Polizei gehen.",
+   "sources": [
+    "vzJob"
+   ]
+  },
+  "items": [
+   {
+    "id": "b-netto",
+    "type": "tf",
+    "text": "Netto ist das Geld, das auf dein Konto kommt.",
+    "answer": true,
+    "fix": "Stimmt: brutto minus alle Abzüge.",
+    "sources": [
+     "bmasSv"
+    ]
+   },
+   {
+    "id": "b-unfall",
+    "type": "tf",
+    "text": "Die Unfallversicherung zahlt der Betrieb allein.",
+    "answer": true,
+    "fix": "Stimmt: Darum darf sie nicht als Abzug auf deiner Abrechnung stehen.",
+    "sources": [
+     "bmasSv"
+    ]
+   },
+   {
+    "id": "b-ohneid",
+    "type": "tf",
+    "text": "Fehlt deine Steuer-ID, rechnet der Betrieb mit Steuerklasse VI.",
+    "answer": true,
+    "fix": "Stimmt: Dann geht mehr Lohnsteuer ab.",
+    "sources": [
+     "elstamNrw",
+     "idnrNrw"
+    ]
+   },
+   {
+    "id": "b-ablehnen",
+    "type": "tf",
+    "text": "Eine gesetzliche Krankenkasse darf dich wegen einer Krankheit nicht ablehnen.",
+    "answer": true,
+    "fix": "Stimmt: Du hast die freie Wahl.",
+    "sources": [
+     "vzKasse"
+    ]
+   },
+   {
+    "id": "b-gleich",
+    "type": "tf",
+    "text": "Die meisten Leistungen sind bei allen gesetzlichen Kassen gleich.",
+    "answer": true,
+    "fix": "Stimmt: Unterschiede gibt es beim Zusatzbeitrag und beim Service.",
+    "sources": [
+     "vzKasse"
+    ]
+   },
+   {
+    "id": "b-eltern",
+    "type": "tf",
+    "text": "In der ersten Ausbildung bist du oft noch über deine Eltern haftpflichtversichert.",
+    "answer": true,
+    "fix": "Stimmt: Schaut im Vertrag der Eltern nach.",
+    "sources": [
+     "vzhhAzubi",
+     "vzStart"
+    ]
+   },
+   {
+    "id": "b-mini",
+    "type": "tf",
+    "text": "Neben der Ausbildung ist ein Minijob erlaubt.",
+    "answer": true,
+    "fix": "Stimmt: 2027 bis im Durchschnitt 633 € im Monat.",
+    "sources": [
+     "minijobAzubi",
+     "drvMinijob"
+    ]
+   },
+   {
+    "id": "b-brutto",
+    "type": "tf",
+    "text": "Brutto ist immer weniger als netto.",
+    "answer": false,
+    "fix": "Stimmt nicht: Von brutto gehen erst noch die Abzüge ab.",
+    "sources": [
+     "bmasSv"
+    ]
+   },
+   {
+    "id": "b-alle6",
+    "type": "tf",
+    "text": "Alle Azubis haben Steuerklasse VI.",
+    "answer": false,
+    "fix": "Stimmt nicht: Ledig, ein Job und alle Angaben da, das ist Klasse I.",
+    "sources": [
+     "klassenNrw",
+     "elstamNrw"
+    ]
+   },
+   {
+    "id": "b-kasse",
+    "type": "tf",
+    "text": "Deine Krankenkasse sucht immer der Betrieb aus.",
+    "answer": false,
+    "fix": "Stimmt nicht: Du wählst selbst. Nur wenn du nichts sagst, meldet er dich an.",
+    "sources": [
+     "sgb5_175"
+    ]
+   },
+   {
+    "id": "b-25",
+    "type": "tf",
+    "text": "Mit Vergütung bleibst du bis 25 in der Familienversicherung.",
+    "answer": false,
+    "fix": "Stimmt nicht: Mit Vergütung bist du selbst Mitglied.",
+    "sources": [
+     "sgb5_5",
+     "sgb5_10"
+    ]
+   },
+   {
+    "id": "b-handy",
+    "type": "tf",
+    "text": "Die Verbraucherzentrale rät jedem Azubi zu einer Handyversicherung.",
+    "answer": false,
+    "fix": "Stimmt nicht: Sie rät davon ab.",
+    "sources": [
+     "vzStart"
+    ]
+   },
+   {
+    "id": "b-nie",
+    "type": "tf",
+    "text": "Eine Versicherung kannst du nach der Unterschrift nicht mehr widerrufen.",
+    "answer": false,
+    "fix": "Stimmt nicht: Bei den meisten hast du 14 Tage Zeit.",
+    "sources": [
+     "vzhhFreund"
+    ]
+   },
+   {
+    "id": "b-mindest",
+    "type": "tf",
+    "text": "Für die Ausbildungsvergütung gilt der Mindestlohn von 14,60 € pro Stunde.",
+    "answer": false,
+    "fix": "Stimmt nicht: Für Azubis gibt es eine eigene Mindestvergütung.",
+    "sources": [
+     "bregMindestlohn"
+    ]
+   },
+   {
+    "id": "b-pt1",
+    "type": "ptf",
+    "text": "Vor dem Arbeitsvertrag verlangt keine seriöse Firma, dass du ein Konto eröffnest.",
+    "answer": true,
+    "fix": "Stimmt: Sonst waschen Betrüger vielleicht Geld über deinen Namen.",
+    "sources": [
+     "vzJob"
+    ]
+   },
+   {
+    "id": "b-pt2",
+    "type": "ptf",
+    "text": "Für eine Bewerbung schickst du am besten gleich ein Foto vom Ausweis.",
+    "answer": false,
+    "fix": "Stimmt nicht: Mit dem Foto können Betrüger Verträge in deinem Namen machen.",
+    "sources": [
+     "vzJob"
+    ]
+   },
+   {
+    "id": "b-start",
+    "type": "tap",
+    "prompt": "Was braucht das Lohnbüro zum Start von dir?",
+    "n": 3,
+    "options": [
+     [
+      "id",
+      "Steuer-ID"
+     ],
+     [
+      "geb",
+      "Geburtsdatum"
+     ],
+     [
+      "kk",
+      "Name der Krankenkasse"
+     ],
+     [
+      "sch",
+      "Schufa-Auskunft"
+     ]
+    ],
+    "correct": [
+     "geb",
+     "id",
+     "kk"
+    ],
+    "fix": "Steuer-ID, Geburtsdatum und deine Krankenkasse. Eine Schufa-Auskunft gehört nicht dazu.",
+    "sources": [
+     "elstamNrw",
+     "sgb5_175"
+    ]
+   },
+   {
+    "id": "b-teilen",
+    "type": "tap",
+    "prompt": "Was teilen sich Betrieb und Azubi meist?",
+    "n": 3,
+    "options": [
+     [
+      "kv",
+      "Krankenversicherung"
+     ],
+     [
+      "rv",
+      "Rentenversicherung"
+     ],
+     [
+      "av",
+      "Arbeitslosenversicherung"
+     ],
+     [
+      "uv",
+      "Unfallversicherung"
+     ]
+    ],
+    "correct": [
+     "av",
+     "kv",
+     "rv"
+    ],
+    "fix": "Die Unfallversicherung ist die Ausnahme. Sie zahlt der Betrieb allein.",
+    "sources": [
+     "bmasSv"
+    ]
+   },
+   {
+    "id": "b-weg",
+    "type": "tap",
+    "prompt": "Was ist laut Verbraucherzentrale überflüssig?",
+    "n": 2,
+    "options": [
+     [
+      "ha",
+      "Handyversicherung"
+     ],
+     [
+      "re",
+      "Reisegepäck"
+     ],
+     [
+      "ph",
+      "Privathaftpflicht"
+     ],
+     [
+      "kv",
+      "Krankenversicherung"
+     ]
+    ],
+    "correct": [
+     "ha",
+     "re"
+    ],
+    "fix": "Handyversicherung und Reisegepäck. Haftpflicht ist wichtig, Krankenversicherung ist Pflicht.",
+    "sources": [
+     "vzStart"
+    ]
+   },
+   {
+    "id": "b-wechsel",
+    "type": "tap",
+    "prompt": "Was zählt beim Vergleich von Krankenkassen?",
+    "n": 2,
+    "options": [
+     [
+      "zb",
+      "Zusatzbeitrag"
+     ],
+     [
+      "se",
+      "Service und Extras"
+     ],
+     [
+      "al",
+      "Dein Alter"
+     ],
+     [
+      "ge",
+      "Dein Geschlecht"
+     ]
+    ],
+    "correct": [
+     "se",
+     "zb"
+    ],
+    "fix": "Zusatzbeitrag, Service und Extras. Alter und Geschlecht spielen für die Aufnahme keine Rolle.",
+    "sources": [
+     "vzKasse"
+    ]
+   },
+   {
+    "id": "b-linie",
+    "type": "line",
+    "prompt": "Sofia startet am 1. September. Wann ist was dran?",
+    "buckets": [
+     [
+      "d1",
+      "1. September"
+     ],
+     [
+      "d15",
+      "15. September"
+     ],
+     [
+      "ende",
+      "Ende September"
+     ],
+     [
+      "dez",
+      "Ende Dezember"
+     ]
+    ],
+    "rows": [
+     [
+      "id",
+      "Steuer-ID abgeben"
+     ],
+     [
+      "kk",
+      "Letzter Tag: Krankenkasse nennen"
+     ],
+     [
+      "ab",
+      "Erste Abrechnung prüfen"
+     ]
+    ],
+    "end": "Danach: jeden Monat kurz prüfen",
+    "correct": {
+     "id": "d1",
+     "kk": "d15",
+     "ab": "ende"
+    },
+    "fix": "Steuer-ID zum Start, Krankenkasse spätestens 2 Wochen danach, Abrechnung am Monatsende.",
+    "sources": [
+     "elstamNrw",
+     "sgb5_175"
+    ]
+   },
+   {
+    "id": "b-bindung",
+    "type": "slider",
+    "prompt": "Nach wie vielen Monaten kannst du eine neue Krankenkasse meist wieder wechseln?",
+    "min": 1,
+    "max": 24,
+    "step": 1,
+    "start": 4,
+    "answer": 12,
+    "tol": 0,
+    "near": 1,
+    "unit": "Monate",
+    "fix": "Nach einem Wechsel bist du in der Regel 12 Monate gebunden.",
+    "sources": [
+     "vzKasse"
+    ]
+   },
+   {
+    "id": "b-wort",
+    "type": "sort",
+    "prompt": "Brutto oder netto?",
+    "buckets": [
+     [
+      "br",
+      "Brutto"
+     ],
+     [
+      "ne",
+      "Netto"
+     ]
+    ],
+    "rows": [
+     [
+      "x1",
+      "Steht im Ausbildungsvertrag"
+     ],
+     [
+      "x2",
+      "Kommt auf dein Konto"
+     ],
+     [
+      "x3",
+      "Ist übrig nach allen Abzügen"
+     ]
+    ],
+    "correct": {
+     "x1": "br",
+     "x2": "ne",
+     "x3": "ne"
+    },
+    "fix": "Im Vertrag steht brutto. Auf dem Konto landet netto.",
+    "sources": [
+     "bmasSv"
+    ]
+   },
+   {
+    "id": "b-klasse",
+    "type": "sort",
+    "prompt": "Welche Steuerklasse? Alle sind ledig.",
+    "buckets": [
+     [
+      "i",
+      "Klasse I"
+     ],
+     [
+      "vi",
+      "Klasse VI"
+     ]
+    ],
+    "rows": [
+     [
+      "y1",
+      "Ausbildung, alle Angaben da"
+     ],
+     [
+      "y2",
+      "Zweiter Job für 800 € im Monat"
+     ],
+     [
+      "y3",
+      "Ausbildung, Steuer-ID vergessen"
+     ]
+    ],
+    "correct": {
+     "y1": "i",
+     "y2": "vi",
+     "y3": "vi"
+    },
+    "fix": "Klasse VI gibt es beim zweiten Job und ohne Steuer-ID.",
+    "sources": [
+     "klassenNrw",
+     "elstamNrw"
+    ]
+   },
+   {
+    "id": "b-was",
+    "type": "sort",
+    "prompt": "Was tun mit dieser Versicherung?",
+    "buckets": [
+     [
+      "pf",
+      "Pflicht"
+     ],
+     [
+      "pr",
+      "Erst prüfen"
+     ],
+     [
+      "la",
+      "Lassen"
+     ]
+    ],
+    "rows": [
+     [
+      "z1",
+      "Gesetzliche Krankenversicherung"
+     ],
+     [
+      "z2",
+      "Privathaftpflicht"
+     ],
+     [
+      "z3",
+      "Handyversicherung"
+     ]
+    ],
+    "correct": {
+     "z1": "pf",
+     "z2": "pr",
+     "z3": "la"
+    },
+    "fix": "Krankenversicherung ist Pflicht, Haftpflicht läuft oft über die Eltern, Handyversicherung ist überflüssig.",
+    "sources": [
+     "vzStart",
+     "vzhhAzubi"
+    ]
+   }
+  ]
+ },
+ "debrief": [
+  "Stimmt oder stimmt nicht? Sprecht kurz darüber. In der Klasse stimmt ihr gleich mit den Fingern ab: 1 ist „stimmt“, 2 ist „stimmt nicht“.",
+  "Aussage 1. Im Vertrag stehen 1.000 €, also habe ich 1.000 € zum Ausgeben.",
+  "Aussage 2. Steuerklasse VI ist normal, wenn man neu anfängt.",
+  "Aussage 3. Mit Ausbildungsvergütung suche ich mir selbst eine Krankenkasse aus.",
+  "Aussage 4. Wer gut versichert sein will, nimmt am besten ein Komplettpaket.",
+  "Was machst du zuerst: vor dem ersten Tag, am ersten Tag oder am Monatsende?"
+ ],
+ "plan": {
+  "intro": "Wähle eine Sache. Setze einen Zeitpunkt.",
+  "when": [
+   "ich eine Ausbildung oder einen Job anfange",
+   "ich meine nächste Abrechnung bekomme",
+   "mir jemand eine Versicherung verkaufen will"
+  ],
+  "then": [
+   "gebe ich Steuer-ID und Krankenkasse sofort ab",
+   "prüfe ich Brutto, Steuerklasse und Abzüge",
+   "unterschreibe ich an dem Tag nichts"
+  ],
+  "within": [
+   "einem Tag",
+   "einer Woche",
+   "zwei Wochen"
+  ]
+ },
+ "slip": {
+  "title": "Mein nächster Schritt",
+  "intro": "Das gehört dir. Du musst es niemandem zeigen.",
+  "fields": [
+   {
+    "label": "Mein Schritt (einkreisen):",
+    "choices": [
+     [
+      "",
+      "Steuer-ID suchen",
+      "Abrechnung prüfen"
+     ],
+     [
+      "",
+      "Krankenkasse vergleichen",
+      "Haftpflicht klären"
+     ]
+    ],
+    "lines": 0
+   },
+   {
+    "label": "Das mache ich am (Datum):",
+    "lines": 1
+   },
+   {
+    "label": "Wen frage ich, wenn etwas unklar ist?",
+    "hint": "(nur Vorname oder Funktion)",
+    "lines": 1
+   },
+   {
+    "label": "Dafür ist es gut:",
+    "lines": 1
+   }
+  ],
+  "footer": "Schreib hier keine Nummern auf: keine Steuer-ID, keine Kontonummer."
+ },
+ "fast": {
+  "q": "Lina macht eine Ausbildung und will samstags arbeiten. Job A: Minijob, 300 € im Monat. Job B: 700 € im Monat. Was ist bei Job B anders?",
+  "a": "700 € sind mehr als 633 €, also ist Job B kein Minijob. Er ist ein zweiter normaler Job und läuft mit Steuerklasse VI. Es gehen Lohnsteuer und Sozialbeiträge ab."
+ },
+ "v13": {
+  "paceSec": 60,
+  "goals": [
+   {
+    "id": "g1",
+    "text": "Eine Abrechnung prüfen und das Netto ausrechnen.",
+    "rooms": [
+     "g1-abrechnung"
+    ]
+   },
+   {
+    "id": "g2",
+    "text": "Zum Start alles abgeben: Steuer-ID und eine selbst gewählte Krankenkasse.",
+    "rooms": [
+     "g2-steuer",
+     "g3-kasse"
+    ]
+   },
+   {
+    "id": "g3",
+    "text": "Entscheiden, welche Versicherung ihr braucht, ohne euch drängen zu lassen.",
+    "rooms": [
+     "g4-paket"
+    ]
+   }
+  ],
+  "reveal": {
+   "title": "Im Schrank liegt die Mappe von Herrn Brandt. Dank euch:",
+   "lines": [
+    "Mia bekommt das Geld, das in ihrem Vertrag steht.",
+    "Can zahlt ab jetzt keine 110 € zu viel und klickt nicht auf die Fake-Mail.",
+    "Sofia hat eine Krankenkasse, die zu ihr passt.",
+    "Noah unterschreibt nichts und schaut erst zu Hause nach."
+   ],
+   "twist": "Auf der Mappe klebt ein Zettel: „Ihr könnt sofort hier anfangen. Und jetzt: eure eigenen Unterlagen! Brandt.“"
+  },
+  "transfer": {
+   "h": "Deine eigene Frist",
+   "lead": "Such dir etwas aus, das zu dir passt. Oder nimm ein ausgedachtes Datum.",
+   "qRoute": "Was passt zu dir?",
+   "routes": [
+    [
+     "start",
+     "Ich fange eine Ausbildung oder einen Job an"
+    ],
+    [
+     "kasse",
+     "Ich bin gerade zu einer neuen Krankenkasse gegangen"
+    ],
+    [
+     "police",
+     "Ich habe eine Versicherung unterschrieben"
+    ]
+   ],
+   "qStart": "Welcher Tag zählt?",
+   "startHelp": "Der erste Arbeitstag, der erste Tag bei der Kasse oder der Tag, an dem die Unterlagen kamen.",
+   "qDate": "Wie lange läuft die Frist?",
+   "dates": [
+    [
+     "d14",
+     "2 Wochen"
+    ],
+    [
+     "w1",
+     "1 Woche"
+    ],
+    [
+     "m12",
+     "12 Monate"
+    ]
+   ],
+   "key": {
+    "start": "d14",
+    "kasse": "m12",
+    "police": "d14"
+   },
+   "add": {
+    "d14": {
+     "d": 14
+    },
+    "m12": {
+     "m": 12
+    }
+   },
+   "shift": [],
+   "shiftNote": "",
+   "cardDate": {
+    "start": "Krankenkasse nennen, spätestens am",
+    "kasse": "Wechsel wieder möglich ab",
+    "police": "Widerruf möglich bis"
+   },
+   "why": {
+    "start": "Krankenkasse nennen: spätestens 2 Wochen nach dem Start. Das ist Regel 2 in Fall 3.",
+    "kasse": "Neue Kasse: meist 12 Monate Bindung. Das ist Regel 5 in Fall 3.",
+    "police": "Die meisten Versicherungen: 14 Tage Widerruf. Das ist Regel 5 in Fall 4."
+   },
+   "past": {
+    "start": "Das ist schon vorbei. Frag im Lohnbüro, wo du angemeldet bist.",
+    "kasse": "Du kannst wieder wechseln, wenn du willst. Vergleiche in Ruhe.",
+    "police": "Die Frist ist vorbei. Frag bei der Verbraucherzentrale, was noch geht."
+   }
+  },
+  "plan": {
+   "steps": [
+    [
+     "id",
+     "Meine Steuer-ID suchen"
+    ],
+    [
+     "abr",
+     "Meine letzte Abrechnung prüfen"
+    ],
+    [
+     "kasse",
+     "Zusatzbeitrag und Service von drei Krankenkassen vergleichen"
+    ],
+    [
+     "haft",
+     "Zu Hause fragen: Bin ich bei der Haftpflicht mitversichert?"
+    ]
+   ]
+  }
+ },
+ "lessonVersion": "1.0",
+ "changes": [
+  {
+   "v": "1.0",
+   "date": "2026-12-23",
+   "text": "Erste Demofassung: Abrechnung, Steuer-ID und Steuerklasse, Krankenkasse, Versicherungen zum Ausbildungsstart."
+  }
+ ],
+ "sources": {
+  "bmasSv": {
+   "name": "BMAS, Sozialversicherung: die fünf Zweige",
+   "url": "https://www.bmas.de/DE/Soziales/Sozialversicherung/sozialversicherung-art.html",
+   "checked": "2026-12-19",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "bmgBeitraege": {
+   "name": "BMG, Beiträge zur gesetzlichen Krankenversicherung (Stand 3. September 2026)",
+   "url": "https://www.bundesgesundheitsministerium.de/beitraege.html",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "bmgZusatz": {
+   "name": "BMG, durchschnittlicher Zusatzbeitragssatz 2027 (30. Oktober 2026)",
+   "url": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt.html",
+   "checked": "2026-12-19",
+   "until": "Gilt für 2027"
+  },
+  "bmgPflege": {
+   "name": "BMG, Finanzierung der Pflegeversicherung (Stand 14. September 2026)",
+   "url": "https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung/seite",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "gkvListe": {
+   "name": "GKV-Spitzenverband, Krankenkassenliste (Stand 11. Dezember 2026)",
+   "url": "https://www.gkv-spitzenverband.de/krankenkassenliste.pdf",
+   "checked": "2026-12-11",
+   "until": "Neue Zusatzbeiträge ab Januar 2027 prüfen"
+  },
+  "sgb4_20": {
+   "name": "SGB IV § 20, Aufbringung der Mittel",
+   "url": "https://www.gesetze-im-internet.de/sgb_4/__20.html",
+   "checked": "2026-12-19",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "elstamNrw": {
+   "name": "Finanzverwaltung NRW, Merkblatt ELStAM (Stand 09/2025)",
+   "url": "https://www.finanzverwaltung.nrw.de/system/files/media/document/file/merkblatt-elstam-2025.09.pdf",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "idnrNrw": {
+   "name": "Finanzverwaltung NRW (LBV), Neueinstellungen ohne Mitteilung der IdNr (Stand 12/2024)",
+   "url": "https://www.finanzverwaltung.nrw.de/system/files/media/document/file/steuerliche-behandlung-von-neueinstellungen-ohne-mitteilung-der-idnr.pdf",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "faqElstam": {
+   "name": "Finanzverwaltung NRW, Fragen und Antworten zu ELStAM",
+   "url": "https://www.finanzverwaltung.nrw.de/sites/default/files/asset/document/faq_elstam_0_0.pdf",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "klassenNrw": {
+   "name": "Finanzämter NRW, Lohnsteuerklassen",
+   "url": "https://www.finanzamt.nrw.de/steuerinfos/privatpersonen/arbeitnehmende/lohnsteuerklassen",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "finanzWarnung": {
+   "name": "Senatsverwaltung für Finanzen Berlin, Warnung vor Betrugsversuchen (15. Juli 2026)",
+   "url": "https://www.berlin.de/sen/finanzen/steuern/informationen-fuer-steuerzahler-/artikel.1663337.php",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "minijobAzubi": {
+   "name": "Minijob-Zentrale, Minijob neben der Ausbildung",
+   "url": "https://www.minijob-zentrale.de/DE/meta/faq-bereich/schule-ausbildung-und-studium/_109_minijob_im_ausbildungsbetrieb/faq_109_minijob_im_ausbildungsbetrieb.html",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "drvMinijob": {
+   "name": "Deutsche Rentenversicherung, Minijob-Verdienstgrenze steigt 2027 (9. Dezember 2026)",
+   "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/261209_minijob_grenze_erhoeht.html",
+   "checked": "2026-12-23",
+   "until": "Gilt für 2027"
+  },
+  "bregMindestlohn": {
+   "name": "Bundesregierung, Fragen und Antworten zum Mindestlohn (16. Dezember 2026)",
+   "url": "https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-faq-1688186",
+   "checked": "2026-12-23",
+   "until": "Gilt für 2027"
+  },
+  "sgb5_5": {
+   "name": "SGB V § 5, Versicherungspflicht",
+   "url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "sgb5_10": {
+   "name": "SGB V § 10, Familienversicherung",
+   "url": "https://www.gesetze-im-internet.de/sgb_5/__10.html",
+   "checked": "2026-12-11",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "sgb5_175": {
+   "name": "SGB V § 175, Ausübung des Wahlrechts",
+   "url": "https://www.gesetze-im-internet.de/sgb_5/__175.html",
+   "checked": "2026-12-19",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "bmgVersicherte": {
+   "name": "BMG, Versicherte in der gesetzlichen Krankenversicherung (Stand 3. September 2026)",
+   "url": "https://www.bundesgesundheitsministerium.de/gesetzlich-versicherte",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "vzKasse": {
+   "name": "Verbraucherzentrale, Gesetzliche Krankenversicherung: Schneller Wechsel möglich (Stand 6. Februar 2025)",
+   "url": "https://www.verbraucherzentrale.de/wissen/gesundheit-pflege/krankenversicherung/gesetzliche-krankenversicherung-schneller-wechsel-moeglich-13883",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "vzStart": {
+   "name": "Verbraucherzentrale, Zum Start in Ausbildung oder Job: Welche Versicherungen brauche ich? (Stand 27. November 2026)",
+   "url": "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/zum-start-in-ausbildung-oder-job-welche-versicherungen-brauche-ich-40786",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "vzhhAzubi": {
+   "name": "Verbraucherzentrale Hamburg, Wie sich Azubis versichern sollten (Stand 3. September 2025)",
+   "url": "https://www.vzhh.de/themen/versicherungen/versicherungsbedarf/ausbildungsstart-wie-sich-azubis-versichern-sollten",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "vzhhFreund": {
+   "name": "Verbraucherzentrale Hamburg, Versicherungen von Freunden und Bekannten (Stand 12. November 2021)",
+   "url": "https://www.vzhh.de/print/pdf/node/2793",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "vzJob": {
+   "name": "Verbraucherzentrale, Gefälschte Stellenanzeigen: Was ist Job-Scamming? (Stand 10. Dezember 2026)",
+   "url": "https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/gefaelschte-stellenanzeigen-was-ist-jobscamming-28475",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "euFakten": {
+   "name": "Europäische Union, Zahlen und Fakten",
+   "url": "https://european-union.europa.eu/principles-countries-history/key-facts-and-figures_de",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
+  "bpbLaender": {
+   "name": "Bundeszentrale für politische Bildung, Bundesländer",
+   "url": "https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/319981/bundeslaender-foederalismus",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  }
+ },
+ "teacher": {
+  "level": "Berufskolleg NRW, Fachklassen des dualen Systems",
+  "groupExample": "Fachklasse Industriekaufleute, Unterstufe",
+  "audience": [
+   "Für Berufskollegs in NRW, Fachklassen des dualen Systems: Auszubildende von etwa 16 bis 22 Jahren, am besten in den ersten Wochen der Ausbildung. Passt zu Wirtschafts- und Betriebslehre und zu Politik/Gesellschaftslehre.",
+   "Die Regeln kommen aus Gesetzen, von Ministerien, der Finanzverwaltung NRW, der Rentenversicherung und der Verbraucherzentrale, zuletzt geprüft am 23. Dezember 2026. Beträge gelten für 2027. Personen, Betrieb, Krankenkassen, Abrechnungen, Chats, Mails und Preise sind erfunden.",
+   "Das ist eine Demofassung. Sie wurde noch in keiner Klasse getestet. Keine deutsche Lehrkraft und keine Anwältin und kein Anwalt hat sie geprüft. Den genauen Stand lesen Sie auf der Seite Stand der Prüfung (../de-auf-eigenen-beinen/stand.html)."
+  ],
+  "goal": "1. Die Lernenden prüfen eine Entgeltabrechnung (Brutto, Steuerklasse, Abzüge), berechnen das Netto und nennen die fünf Zweige der Sozialversicherung. 2. Sie wissen, welche Angaben der Betrieb zum Start braucht, und erklären, wann Steuerklasse I und wann VI gilt. 3. Sie begründen, warum sie mit Ausbildungsvergütung selbst Mitglied einer Krankenkasse sind, und wählen eine Kasse nach eigenen Kriterien. 4. Sie unterscheiden Pflicht, sinnvolle und überflüssige Versicherungen und reagieren auf Verkaufsdruck. Bezug: Bildungspläne für die Fachklassen des dualen Systems (RdErl. vom 31.07.2023): Wirtschafts- und Betriebslehre, Anforderungssituation 4 (Lohn- und Gehaltsabrechnung, soziales Sicherungssystem, gesetzliche und private Vorsorge); Politik/Gesellschaftslehre, Anforderungssituation 3 (Sozialversicherung, private Vorsorge).",
+  "plan": [
+   {
+    "from": 0,
+    "to": 2,
+    "title": "Start im Plenum",
+    "text": "Geräte an, dann die Bildschirme kurz zu. Erzählen Sie die Geschichte: Herr Brandt ist krank, vier Azubis warten vor dem Lohnbüro. Nennen Sie noch keine Zahl und keine Frist, die kommen nach dem Startcheck. Dauert die Anmeldung bei Minute 4 noch? Dann lassen Sie diesen Start weg."
+   },
+   {
+    "from": 2,
+    "to": 4,
+    "title": "Einloggen und Rollen",
+    "text": "Stellen Sie den Link vorher in den Lernkanal oder zeigen Sie den QR-Code. Sagen Sie: Personen und Betrieb sind erfunden, die Regeln sind echt. Zu zweit an einem Bildschirm: links liest vor, rechts klickt. Bei jedem Fall wird gewechselt."
+   },
+   {
+    "from": 4,
+    "to": 6,
+    "title": "Startcheck",
+    "text": "Jedes Team beantwortet vier Fragen und eine Kontrollfrage zu einem anderen Thema. Geben Sie keine Hinweise. Raten ist erlaubt."
+   },
+   {
+    "from": 6,
+    "to": 30,
+    "title": "Vier Fälle",
+    "text": "Starten Sie den Timer mit 24 Minuten. Auf jedem Bildschirm läuft dieselbe Zeit mit einer Richtzeit je Fall. Jeder Fall hat ein Beispiel und zwei Rätsel; schnelle Teams bekommen ein Bonusrätsel. Nach Fall 2 kommt für alle eine Fake-Mail vom „Finanzamt“. Schrank offen? Dann Endcheck und danach der Endgegner."
+   },
+   {
+    "at": 30,
+    "title": "Stopp",
+    "text": "Bei 00:00 stoppen die Bildschirme von selbst. Alle machen den Endcheck, auch wer nicht fertig ist. Lesen Sie den Code nicht vor. Wer später begonnen hat, tippt auf Wir stoppen."
+   },
+   {
+    "from": 30,
+    "to": 33,
+    "title": "Endcheck",
+    "text": "Die andere Form: vier Fragen zu denselben Regeln und eine Kontrollfrage. Danach sieht jedes Team, was es vorher und nachher richtig hatte."
+   },
+   {
+    "from": 33,
+    "to": 39,
+    "title": "Besprechung",
+    "text": "Schritt 2 auf dem Schlussbildschirm: vier Aussagen. Alle stimmen gleichzeitig mit den Fingern ab, eine Person begründet, dann sagen Sie die Antwort. Nur Aussage 3 stimmt."
+   },
+   {
+    "from": 39,
+    "to": 44,
+    "title": "Mein nächster Schritt",
+    "text": "Schritt 3 auf dem Schlussbildschirm: eine eigene Frist ausrechnen und einen Schritt mit Datum wählen. Jede Person schreibt ihn auch auf den Zettel. Niemand liest etwas vor, und niemand schreibt eine Steuer-ID oder Kontonummer auf."
+   },
+   {
+    "from": 44,
+    "to": 45,
+    "title": "Reserve",
+    "text": "Für die Anmeldung oder ein Gespräch. In einer Doppelstunde: Bonusrätsel für alle und die Frage Früher fertig?"
+   }
+  ],
+  "materials": [
+   "ein Laptop, Tablet oder Handy je Zweierteam",
+   "Beamer oder digitale Tafel für Klassencode und Uhr",
+   "1 Zettel „Mein nächster Schritt“ je Person"
+  ],
+  "timers": [
+   20,
+   24,
+   30
+  ],
+  "tip": "Nach einer falschen Antwort sieht das Team, wie viel richtig war, und liest zuerst 10 Sekunden. Nach zwei Fehlern zeigt die Lektion die Stelle und dann die Lösung mit Erklärung. Sie müssen also nicht bei jedem Team helfen. Sagen Sie: erst absprechen, dann tippen.",
+  "care": [
+   "Lohn ist ein sensibles Thema. In einer Fachklasse verdienen Azubis sehr verschieden viel. Fragen Sie nicht nach der eigenen Vergütung.",
+   "Echte Abrechnungen gehören nicht in den Unterricht. Darauf stehen Steuer-ID, Adresse und Krankenkasse.",
+   "Empfehlen Sie keine Krankenkasse, keine Versicherung und keine Firma.",
+   "Findet jemand einen Fehler in der eigenen Abrechnung? Verweisen Sie auf das Lohnbüro des Betriebs und auf die Ausbildungsberatung der Kammer."
+  ],
+  "faq": [
+   {
+    "q": "Müssen die Lernenden ein Konto anlegen?",
+    "a": "Nein. Kein Konto, keine Anmeldung, keine Namen."
+   },
+   {
+    "q": "Werden Daten gesendet?",
+    "a": "Nein. Diese deutsche Fassung sendet nichts: keine Antworten und keine Rückmeldungen. Der Spielstand bleibt kurz im Browser des Geräts."
+   },
+   {
+    "q": "Stimmen die Zahlen für 2027?",
+    "a": "Ja, nach dem Stand vom 23. Dezember 2026: Minijob-Grenze 633 €, Mindestlohn 14,60 €, durchschnittlicher Zusatzbeitrag 2,9 %. Die Steuertabellen für 2027 standen noch nicht fest; darum nennt die Lektion keinen Steuerfreibetrag."
+   },
+   {
+    "q": "Brauche ich vorher die andere Lektion?",
+    "a": "Nein. Auf eigenen Beinen (Vertrag, Online-Kauf, Raten, Schufa) und Dein erstes Gehalt gehen unabhängig voneinander."
+   },
+   {
+    "q": "Geht die Lektion ohne Geräte?",
+    "a": "Ja. Drucken Sie Fälle auf Papier und für sich die Lösungen. Auf Papier gibt es nach einer falschen Antwort keinen Tipp."
+   },
+   {
+    "q": "Wer hat die Lektion geprüft?",
+    "a": "Die Regeln wurden mit amtlichen Quellen und der Verbraucherzentrale verglichen. Eine Prüfung durch eine deutsche Lehrkraft und eine juristische oder steuerliche Prüfung fehlen noch."
+   },
+   {
+    "q": "Wer steckt dahinter?",
+    "a": "Escape 18 ist ein kostenloses Projekt aus den Niederlanden. Es gibt keine Werbung und keine Firma, die bezahlt."
+   }
+  ],
+  "closing": "Welchen Punkt auf deiner Abrechnung schaust du dir als Erstes an?",
+  "answers": {
+   "head": [
+    "Fall",
+    "Rätsel",
+    "Richtige Antwort"
+   ],
+   "format": "text",
+   "rows": [
+    [
+     "1",
+     "Fehler auf der Abrechnung",
+     "Fehler: Brutto 950 € (Vertrag: 1.000 €), Steuerklasse VI (richtig: I), Abzug für die Unfallversicherung (zahlt der Betrieb allein)."
+    ],
+    [
+     "1",
+     "Netto auf dem Konto",
+     "788 € (1.000 € minus 212 €)"
+    ],
+    [
+     "1",
+     "Bonus: Wer zahlt was?",
+     "Nur Betrieb: Unfallversicherung. Betrieb und Azubi: Renten- und Arbeitslosenversicherung. Nur Azubi: Lohnsteuer."
+    ],
+    [
+     "1",
+     "**Zettel**",
+     "**5** (fünf Zweige der Sozialversicherung)"
+    ],
+    [
+     "2",
+     "Antwort an Can",
+     "Steuer-ID heute vorbeibringen, dann gilt Steuerklasse I."
+    ],
+    [
+     "2",
+     "Karten: Klasse I oder VI?",
+     "Klasse I: Karte 1, 3, 5. Klasse VI: Karte 2 (Steuer-ID fehlt) und 4 (zweiter Job)."
+    ],
+    [
+     "2",
+     "Bonus: Stunden im Minijob",
+     "43 Stunden (627,80 €)"
+    ],
+    [
+     "2",
+     "Fake-Mail (alle, ohne Stern)",
+     "Drei Zeichen: Link für Kontodaten, Gebühr vorab, Datei mit Passwort."
+    ],
+    [
+     "2",
+     "**Zettel**",
+     "**6** (Karte 2 und 4)"
+    ],
+    [
+     "3",
+     "Antwort an Sofia",
+     "Das Lohnbüro hat recht: selbst eine Kasse aussuchen, spätestens bis 15. September nennen."
+    ],
+    [
+     "3",
+     "Kasse für Sofia",
+     "Lippe-Kasse (Filiale, 180 € im Jahr)"
+    ],
+    [
+     "3",
+     "Bonus: Ersparnis im Jahr",
+     "84 € (12 mal 7 €)"
+    ],
+    [
+     "3",
+     "**Zettel**",
+     "**2** (2 Wochen)"
+    ],
+    [
+     "4",
+     "Karten: Was braucht Noah?",
+     "Pflicht: Krankenversicherung. Erst prüfen: Privathaftpflicht, Berufsunfähigkeit. Kannst du lassen: Handyversicherung, Reisegepäck."
+    ],
+    [
+     "4",
+     "Antwort an Noah",
+     "Heute nichts unterschreiben, erst bei den Eltern nachsehen."
+    ],
+    [
+     "4",
+     "Bonus: Paket über 3 Jahre",
+     "1.188 € (36 mal 33 €)"
+    ],
+    [
+     "4",
+     "**Zettel**",
+     "**1** (nur die Krankenversicherung ist Pflicht)"
+    ],
+    [
+     "",
+     "**Code des Aktenschranks**",
+     "**2651** (Reihenfolge der Checkliste: Krankenkasse, Steuer-ID, Abrechnung, Versicherungen)"
+    ]
+   ],
+   "after": "**Nur Aussage 3 stimmt.** 1: 1.000 € sind brutto; aufs Konto kommt weniger. 2: Klasse VI heißt beim einzigen Job, dass Angaben fehlen. 3: Mit Vergütung wählt man selbst. 4: Pakete enthalten oft Überflüssiges; erst prüfen, was schon da ist."
+  }
+ }
+}

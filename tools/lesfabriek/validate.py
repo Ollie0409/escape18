@@ -17,7 +17,7 @@ QKEYS = {'id','short','type','docs','prompt','legend','options','correct','point
          'example',
          # Route 18 v1.3 engine (German lessons, 23 Dec 2026): the level of a puzzle (1 to 3)
          'level'}
-for _k in DOCKEYS.values(): _k.add('tab')  # v1.3: the short name of a document on its tab
+for _k in DOCKEYS.values(): _k.update({'tab', 'late'})  # v1.3: the short name of a document on its tab; late (German engine): not on the case intro
 ORDER_RE = re.compile(r'\b(beide|allebei|geen van|bovenstaande|optie)\b', re.I)
 MONTHS = {'januari':1,'februari':2,'maart':3,'april':4,'mei':5,'juni':6,'juli':7,'augustus':8,'september':9,'oktober':10,'november':11,'december':12}
 WD = ['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag']

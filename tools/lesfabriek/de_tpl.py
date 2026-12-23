@@ -60,6 +60,10 @@ CODE = [
     ("(D.type === 'chat' ? 'Chat met ' + D.name :", "(D.type === 'chat' ? 'Chat mit ' + D.name :", 1),
     ("const ICON_NL = { wegwijzer: 'wegwijzer', oog: 'oog', pen: 'pen', pet: 'studentenpet' };", "const ICON_NL = { wegwijzer: 'Wegweiser', oog: 'Auge', pen: 'Stift', pet: 'Helm', paket: 'Paket', karte: 'Bankkarte', hand: 'Händedruck', schild: 'Schild', zettel: 'Abrechnung', stempel: 'Stempel' };", 1),
     ('<span class="sr">tekening: ', '<span class="sr">Zeichnung: ', 1),
+    # a document with `late: true` belongs to a later puzzle: not on the case intro (it would give an answer away); on paper it stands at its own puzzle
+    ("    const list = Array.isArray(keys) ? keys.filter(k => k !== 'rules') : Object.keys(R.docs || {}); // [] = no documents, left out = all",
+     "    const list = Array.isArray(keys) ? keys.filter(k => k !== 'rules') : Object.keys(R.docs || {}).filter(k => !R.docs[k].late); // [] = no documents, left out = all but the late ones", 1),
+    ("    const q = (Q, i) => `<div class=\"pq\">${Q.situ ?", "    const late = Q => { const R = L.rooms.find(x => x.questions.includes(Q)); return R ? (Q.docs || []).filter(k => R.docs[k] && R.docs[k].late).map(k => docHtml(k, R.docs[k])).join('') : ''; };\n    const q = (Q, i) => `<div class=\"pq\">${late(Q)}${Q.situ ?", 1),
     # the teacher sheet instead of the Dutch cards
     ("add('plan', '../pilotpakket/route-18-spelleiderskaart.pdf', t('v13QsCard')); add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));", "add('plan', 'lehrkraefteblatt.pdf', t('v13QsCard'));", 1),
     # the end screen's own-deadline step

@@ -297,14 +297,14 @@
       [
        "c1",
        "them",
-       "Drei Fehler? Krass. Danke!",
-       "14:09"
+       "Hi! Am Freitag soll ich unterschreiben. Schaut ihr mal über den Vertrag?",
+       "14:01"
       ],
       [
        "c2",
        "them",
-       "Mein Freund sagt: Erst mal unterschreiben, klären kann man später. Was soll ich machen?",
-       "14:10"
+       "Mein Freund sagt: Erst mal unterschreiben, klären kann man später. Stimmt das?",
+       "14:02"
       ]
      ],
      "tab": "Chat mit Aylin"
@@ -576,7 +576,8 @@
       ]
      ],
      "note": "Gekürzt und erfunden.",
-     "tab": "Handyvertrag"
+     "tab": "Handyvertrag",
+     "late": true
     }
    },
    "rules": {
@@ -961,7 +962,8 @@
        "55 €"
       ]
      ],
-     "tab": "Emres Liste"
+     "tab": "Emres Liste",
+     "late": true
     }
    },
    "rules": {
@@ -2305,7 +2307,7 @@
     "handy": "Monatlich kündbar spätestens ab"
    },
    "why": {
-    "paket": "Online-Kauf: 14 Tage, der Tag der Lieferung zählt nicht mit. Das ist Regel 2 in Fall 2.",
+    "paket": "Online-Kauf: 14 Tage, der Tag der Lieferung zählt nicht mit. Das ist Regel 2 in Fall 2. Feiertage rechnet diese Seite nicht ein.",
     "azubi": "Probezeit: höchstens 4 Monate. Das ist Regel 1 in Fall 1.",
     "handy": "Handyvertrag: Die erste Laufzeit ist höchstens 24 Monate. Danach kannst du mit einem Monat Frist kündigen."
    },

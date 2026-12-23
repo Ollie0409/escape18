@@ -2299,7 +2299,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return i < 0 ? span(text) : esc(text.slice(0, i)) + span(part) + esc(text.slice(i + part.length));
   }
   function docKeys(R, keys, points) {
-    const list = Array.isArray(keys) ? keys.filter(k => k !== 'rules') : Object.keys(R.docs || {}); // [] = no documents, left out = all
+    const list = Array.isArray(keys) ? keys.filter(k => k !== 'rules') : Object.keys(R.docs || {}).filter(k => !R.docs[k].late); // [] = no documents, left out = all but the late ones
     (points || []).filter(p => p.doc[0] !== '@').forEach(p => { if (!list.includes(p.doc)) list.push(p.doc); });
     return list;
   }
@@ -3898,7 +3898,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<p class="p-digit"><b>${esc(t('paperDigit', at, R.digit.length))}:</b> ${esc(t('paperClue', String(R.clue || '')))} <span class="box">&nbsp;</span></p>`;
   }
   function paper() {
-    const q = (Q, i) => `<div class="pq">${Q.situ ? `<p>${esc(Q.situ)}</p>` : ''}<p><b>${V12 && Q.bonus ? t('v12Bonus') + ': ' : (i + 1) + '. '}${esc(Q.prompt)}</b></p>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p>${esc(Q.task)}</p>` : ''}${V12 && Q.example ? `<p><b>${t('v12Example')}</b> ${esc(Q.example)}</p>` : ''}${Q.type === 'sort' ? `<table class="v12-ptab"><thead><tr><th></th>${Q.buckets.map(b => `<th>${esc(b[1])}</th>`).join('')}</tr></thead><tbody>${Q.items.map(([id, x], n) => `<tr><td>${Q.layout === 'kaarten' ? n + 1 + '. ' : ''}${esc(x)}</td>${Q.buckets.map(() => '<td class="c">&#9744;</td>').join('')}</tr>`).join('')}</tbody></table>`
+    const late = Q => { const R = L.rooms.find(x => x.questions.includes(Q)); return R ? (Q.docs || []).filter(k => R.docs[k] && R.docs[k].late).map(k => docHtml(k, R.docs[k])).join('') : ''; };
+    const q = (Q, i) => `<div class="pq">${late(Q)}${Q.situ ? `<p>${esc(Q.situ)}</p>` : ''}<p><b>${V12 && Q.bonus ? t('v12Bonus') + ': ' : (i + 1) + '. '}${esc(Q.prompt)}</b></p>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p>${esc(Q.task)}</p>` : ''}${V12 && Q.example ? `<p><b>${t('v12Example')}</b> ${esc(Q.example)}</p>` : ''}${Q.type === 'sort' ? `<table class="v12-ptab"><thead><tr><th></th>${Q.buckets.map(b => `<th>${esc(b[1])}</th>`).join('')}</tr></thead><tbody>${Q.items.map(([id, x], n) => `<tr><td>${Q.layout === 'kaarten' ? n + 1 + '. ' : ''}${esc(x)}</td>${Q.buckets.map(() => '<td class="c">&#9744;</td>').join('')}</tr>`).join('')}</tbody></table>`
       : Q.type === 'spot' ? `${Q.head && Q.head.title ? `<p><b>${esc(Q.head.title)}</b></p>` : ''}<ol class="v12-plines">${Q.lines.map(l => `<li>${esc(l[1])}</li>`).join('')}</ol><p>${esc(t('v12SpotPaper', Q.correct.length))}</p>`
       : Q.type === 'number' ? `<p>${t('paperAnswer')}<span class="box">&nbsp;</span>${Q.unit ? ' ' + esc(Q.unit) : ''}</p>`
       : `<ul class="paper-opts">${Q.options.map(o => `<li>&#9744; ${esc(o[1])}</li>`).join('')}</ul>${Q.type === 'multi' ? `<p>${t('paperMulti')}</p>` : ''}`}</div>`;
