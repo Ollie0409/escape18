@@ -29,22 +29,21 @@ def main():
         (at['eindscherm'], 'Feedback', 'Zeg: <i>tik nu op Verstuur</i>.'),
         (at['nabespreken'], 'Nabespreken', 'Twee stellingen, allebei fout. Overleg, spatie: vingers, spatie: antwoord.'),
         (at['strook'], 'Van Kai naar jou', 'Iedereen één echte stap: laptop, <b>eigen telefoon</b> (QR-code) of strookje. Halverwege zegt het bord: wissel.'),
-        (at['laatzien'], 'Laat zien', 'Staat er een dag op? Typ de handen, spatie, het aantal leerlingen. Schrijf op: ...... van ......'),
-        (at['einde'], 'Einde', 'Het bord sluit de les.'),
+        (at['laatzien'], 'Laat zien', 'Staat er een dag op? Typ de handen, spatie, het aantal leerlingen. Schrijf op: ...... van ...... Om 45:00 sluit het bord de les.'),
     ]
-    li = lambda xs, kort=False: ''.join(f"<li><b>{e(s)}</b> {e(a.split('.')[0] + '.' if kort else a)}</li>" for s, a, y in xs)
+    li = lambda xs: ''.join(f'<li><b>{e(s)}</b> {e(a)}</li>' for s, a, y in xs)
     page = f'''<!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Docent-A4 · Route 18 · Gok, kijk, doe</title><link rel="stylesheet" href="docent-a4.css"></head><body>
 <header><h1>Gok, kijk, doe: 45 minuten</h1>
-<p>Route 18, versie 1.2. Vier keer uitleg op het bord, dan een missie op de laptop. U drukt op <b>spatie</b>. Onderaan het bord staat steeds wat u doet.</p></header>
+<p>Route 18, versie 1.2. Vier keer uitleg op het bord, dan een missie op de laptop. Onderaan het bord staat wat u doet.</p></header>
 <section class="prep"><h2>Klaarzetten: minder dan 10 minuten</h2><ul class="tick">
 <li>Lees deze A4 (3 minuten).</li>
-<li>Print per leerling één strookje <i>Mijn volgende stap</i> (pilotpakket/route-18-strookje.pdf, 4 per A4). Leg ze bij de laptops.</li>
-<li>Open op de computer van het digibord <b>{e(D['url'])}#docent</b>. Kies Ja of Nee bij delen. Tik pas in de klas op Start de les: u krijgt de <b>klascode</b>.</li>
+<li>Print per leerling één strookje <i>Mijn volgende stap</i> (pilotpakket/route-18-strookje.pdf). Leg ze klaar.</li>
+<li>Open op de computer van het digibord <b>{e(D['url'])}#docent</b>. Kies Ja of Nee bij delen. Tik in de klas op Start de les: u krijgt de <b>klascode</b>.</li>
 <li>Tik op <b>Open het klasbord</b>. Controleer de klascode.</li>
-<li>Druk op <b>Test geluid</b>. Zet het <b>aantal tweetallen</b> en de <b>minuten tot de bel</b> goed. Tik op Start de les op het bord.</li></ul></section>
+<li>Druk op <b>Test geluid</b>. Zet <b>tweetallen</b> en <b>minuten tot de bel</b> goed. Tik op Start de les.</li></ul></section>
 <section><h2>Minuut voor minuut</h2><table><tbody>{''.join(f'<tr><th>{mm(s)}</th><td><b>{e(t)}.</b> {x}</td></tr>' for s, t, x in rows)}</tbody></table></section>
 <section><h2>Toetsen</h2><p><b>Spatie</b> volgende · <b>pijl omhoog</b> stap terug · <b>pijl rechts/links</b> fase vooruit/terug · <b>P</b> pauze (laptops lopen door) · <b>M</b> geluid · <b>F</b> volledig scherm</p>
 <h2>Als het anders loopt</h2><ul>
@@ -53,8 +52,8 @@ def main():
 <li><b>Een tweetal is te laat:</b> u doet niets. De les geeft het cijfer en daarna een korte missie.</li>
 <li><b>Geen geluid of geen bord:</b> lees voor uit {e(D['url'])}voorleesscript.html. De laptops gaan door. De startcodes staan op het docentscherm.</li>
 <li><b>Vast:</b> <i>Terugkijken</i> op de laptop. Na drie foute startcodes: 15 seconden wachten.</li></ul></section>
-<section><h2>De twee stellingen</h2><ol class="stel">{li(D['debrief'])}</ol><h2>Reserve, als u tijd over heeft</h2><ul class="stel">{li(D['debriefReserve'], True)}</ul></section>
-<p class="small">Het bord verstuurt niets. De laptops sturen alleen anonieme antwoorden, en alleen als u Ja koos. Nog niet getest met leerlingen.</p>
+<section><h2>De twee stellingen</h2><ol class="stel">{li(D['debrief'])}</ol><p><b>Reserve:</b> {' '.join(f"{e(s)} <i>{e(a.split('.')[0])}.</i>" for s, a, y in D['debriefReserve'])}</p></section>
+<p class="small">Het bord verstuurt niets. De laptops sturen alleen anonieme antwoorden, als u Ja koos. Nog niet getest met leerlingen.</p>
 </body></html>
 '''
     if re.search('[\u2013\u2014]', page):
