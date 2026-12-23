@@ -1,8 +1,9 @@
-"""App rond je 18e (fase 1 MVP): statische PWA uit de tijdlijninhoud en de 18 Hulp-inhoud.
+"""App rond je 18e (fase 2): statische PWA uit de tijdlijninhoud, de schermen en de 18 Hulp-inhoud.
 
 Wordt aangeroepen door tools/app_build.py. Bouwt voort op tools/hulp_html.py: de brievenhulp en de lokale hulp zijn de
-pagina's van 18 Hulp, met de navigatie van de app eromheen. Nieuw: Mijn lijst (start en tijdlijn), een pagina per taak
-en Ik. Geen verzoek naar andere domeinen, CSP per pagina, noindex, referrer uit. Deterministisch: opnieuw bouwen geeft
+pagina's van 18 Hulp, met de navigatie van de app eromheen. Nieuw: Mijn lijst (start en tijdlijn), een pagina per taak,
+Kiezen (aanmelddatum, open dagen, vergelijken, vragen) en Ik (sleutelbos, wat eraan komt, mapje, gegevens). De stijl staat in
+tools/app_stijl.css. Geen verzoek naar andere domeinen, CSP per pagina, noindex, referrer uit. Deterministisch: opnieuw bouwen geeft
 geen verschil.
 
 Naam: de werktitel is intern. In de app staat alleen APP_NAAM, een beschrijving zonder merk (besluit 1 is open).
@@ -40,12 +41,21 @@ PERSOONLIJK_RE = re.compile(r'@(gmail|googlemail|hotmail|outlook|live|icloud|me|
 def foutmail(adres):
     return 'mailto:%s?subject=%s&body=%s' % (adres, quote('Fout in de app rond je 18e', safe=''), quote(
         'Stuur geen brief, foto, BSN of naam mee. Schrijf alleen op welke pagina het is en wat er niet klopt.\n\nPagina:\nWat klopt er niet:\n', safe=''))
-TABS = [('lijst', '', 'Mijn lijst'), ('brieven', 'brieven/', 'Brieven'), ('hulp', 'gratis-hulp/', 'Hulp'), ('ik', 'ik/', 'Ik')]
-MIDDELEN = ('app.css', 'app.js', 'ui.js', 'taken.js', 'tijdlijn.js', 'ics.js', 'zoek.js', 'agenda.js', 'gemeente.js')
+TABS = [('lijst', '', 'Mijn lijst'), ('kiezen', 'kiezen/', 'Kiezen'), ('brieven', 'brieven/', 'Brieven'), ('hulp', 'gratis-hulp/', 'Hulp'), ('ik', 'ik/', 'Ik')]
+TAB_ICOON = {  # 24 x 24, in de menubalk onderin
+    'lijst': '<path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/>',
+    'kiezen': '<path d="M12 3v18M12 5h6l2.5 2.5L18 10h-6M12 12H6l-2.5 2.5L6 17h6"/>',
+    'brieven': '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>',
+    'hulp': '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.5 10.5h7"/>',
+    'ik': '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',
+}
+# Scripts per scherm, in volgorde. app.js staat er altijd voor.
+KERN = ('taken.js', 'tijdlijn.js', 'ics.js', 'groei.js', 'delen.js')
+EIGEN_JS = {'groei.js': 'app_groei.js', 'delen.js': 'app_delen.js', 'begin.js': 'app_begin.js', 'kiezen.js': 'app_kiezen.js', 'ik.js': 'app_ik.js', 'tijdlijn.js': 'app_tijdlijn.js'}
+MIDDELEN = ('app.css', 'app.js', 'ui.js', 'taken.js', 'ics.js', 'zoek.js', 'agenda.js', 'gemeente.js') + tuple(EIGEN_JS)
 # Alles wat de build in de uitvoermap zet. Alleen deze namen worden vooraf weggehaald.
-GEGENEREERD = ('index.html', 'app.css', 'app.js', 'ui.js', 'taken.js', 'tijdlijn.js', 'ics.js', 'zoek.js', 'agenda.js', 'gemeente.js',
-               'sw.js', 'manifest.webmanifest', 'icoon.svg', 'icoon-192.png', 'icoon-512.png', 'icoon-maskable-512.png',
-               'apple-touch-icon.png', 'start', 'taak', 'ik', 'brieven', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp', 'fonts')
+GEGENEREERD = MIDDELEN + ('index.html', 'sw.js', 'manifest.webmanifest', 'icoon.svg', 'icoon-192.png', 'icoon-512.png', 'icoon-maskable-512.png',
+               'apple-touch-icon.png', 'start', 'taak', 'kiezen', 'ik', 'brieven', 'zoek', 'brief', 'afzender', 'route', 'gratis-hulp', 'fonts')
 LETTERMAP = hb.REPO / 'assets' / 'fonts'
 LETTERS = ('Archivo-100_900-normal-0.woff2', 'AtkinsonHyperlegible-400-normal-1.woff2', 'AtkinsonHyperlegible-700-normal-2.woff2')
 
@@ -68,99 +78,24 @@ def icoon(naam):
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>') % ICONEN.get(naam, ICONEN['kalender'])
 
 
-CSS_APP = """
-/* App rond je 18e: aanvulling op de 18 Hulp-stijl. Mobiel eerst, werkt op 360 px en bij 200 procent zoom. */
-.kop{max-width:40rem;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-body>header.kop{background:transparent;border:0}
-.tabs{max-width:40rem;margin:0 auto;padding:6px 16px 0;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.tabs a{flex:1 1 0;white-space:nowrap;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 6px;font-size:15px;border-radius:10px 10px 0 0;font-weight:700;text-decoration:none;color:var(--ink)}
-.tabs a[aria-current=page]{background:var(--panel);box-shadow:inset 0 -4px 0 var(--teal);color:var(--teal)}
-.held{background:linear-gradient(160deg,var(--teal-soft),var(--panel));border-radius:16px;padding:18px 16px;margin-top:1rem}
-.held h1{font-size:clamp(1.6rem,6vw,2.2rem)}
-.groot-knop{background:var(--sun);color:var(--sun-ink);border-color:var(--sun-ink);font-size:1.125rem;min-height:56px}
-.groot-knop::after{border-color:var(--sun-ink)}
-.belofte ul{list-style:none;padding:0}.belofte li{padding-left:28px;position:relative}
-.belofte li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:7px;border-left:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(-45deg)}
-.ico{flex-shrink:0;width:26px;height:26px;color:var(--teal)}
-.kop-rij{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.voortgang{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:1rem 0}
-.voortgang p{margin:.2rem 0}
-.balkje{height:14px;border-radius:99px;background:var(--sunk);overflow:hidden;border:1px solid var(--line)}
-.balkje span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun));border-radius:99px;transition:width .5s ease}
-.vandaag{background:var(--teal-soft);border-radius:14px;padding:14px;margin:1rem 0}
-.vandaag ol{padding-left:1.4rem}
-.deadline{background:var(--warn-soft);border-radius:11px;padding:10px 12px;margin:.6rem 0 0}
-.tijdlijn{list-style:none;margin:1rem 0;padding:0 0 0 18px;border-left:3px solid var(--line)}
-.tijdlijn>li{position:relative;margin:0 0 1.2rem}
-.tijdlijn>li>h2{font-size:1.15rem;margin:0 0 .4rem;position:relative}
-.tijdlijn>li>h2::before{content:"";position:absolute;left:-27px;top:.3em;width:15px;height:15px;border-radius:50%;background:var(--panel);border:3px solid var(--teal)}
-.tijdlijn>li.achttien>h2::before{background:var(--sun);border-color:var(--sun-ink)}
-.taken{list-style:none;margin:0;padding:0}
-.taak{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:.6rem 0}
-.taak-kop{display:flex;gap:10px;align-items:center}
-.taak h3{font-size:1.06rem;margin:0}
-.taak h3 a{color:var(--ink)}
-.taak p{margin:.35rem 0}
-.taak .wanneer{font-weight:700}
-.taak.is-klaar{opacity:.85}
-.taak.is-klaar h3 a{text-decoration:line-through}
-.label{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 10px;margin:.2rem 0}
-.label.geld{background:var(--warn-soft);color:var(--ink)}
-.label.oud{background:var(--stop-soft);color:var(--ink)}
-.label.achttien{background:var(--sun);color:var(--sun-ink)}
-.acties{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:.4rem}
-.acties label.vink{align-items:center;font-weight:700}
-.taak details summary{font-weight:400;color:var(--teal);text-decoration:underline;min-height:44px}
-details summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--sun)}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
-.taak.net-klaar{animation:pop .45s ease;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
-.toast{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;margin:.6rem 0;font-weight:700}
-.toast:empty{display:none}
-.feest{background:var(--sun);color:var(--sun-ink);border-radius:14px;padding:14px;font-weight:700}
-fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 14px 14px;margin:1rem 0;background:var(--panel)}
-legend{font-weight:800;font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-size:1.1rem;padding:0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-label.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border:2px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer;font-weight:700}
-label.chip input{width:20px;height:20px;margin:0;accent-color:var(--teal)}
-label.chip:has(input:checked){background:var(--teal-soft);border-color:var(--teal)}
-label.chip:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
-.rij{display:flex;flex-wrap:wrap;gap:10px 16px}
-.rij p{margin:.3rem 0}
-.foutmelding{background:var(--stop-soft);border-radius:11px;padding:10px 12px;font-weight:700}
-.foutmelding:empty{display:none}
-.knoppen{display:flex;flex-direction:column;gap:8px}
-button.knop{font:inherit;font-weight:700;width:100%;text-align:left;cursor:pointer}
-input[type=file]{font:inherit;max-width:100%}
-.bronnen li{overflow-wrap:anywhere}
-.persoonlijk{background:var(--teal-soft);border-radius:14px;padding:14px;margin:1rem 0}
-.persoonlijk:empty{display:none}
-.vraag{background:var(--teal-soft);border-radius:11px;padding:8px 12px;margin:.5rem 0}
-.vraag .vraag-tekst{font-weight:700;margin:.2rem 0}
-.kop .nood-link{font-weight:700;color:var(--stop);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
-.stempel.stop{background:var(--stop-soft);color:var(--ink);outline:2px solid var(--stop)}
-.plaatshouder{background:var(--warn-soft);padding:0 4px;border-radius:4px}
-.woord{font-size:15px;border-left:4px solid var(--teal);padding:2px 0 2px 10px;margin:.4rem 0}
-.al-lijst{list-style:none;padding:0}.al-lijst li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:.4rem 0}
-.al-lijst label.vink{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}
-.status-label{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--warn-soft);color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.taak.net-klaar{animation:none}.balkje span{transition:none}}
-@media print{.tabs,.acties,#agenda-alles,.toast{display:none!important}}
-"""
+CSS_APP = (HIER / 'app_stijl.css').read_text(encoding='utf-8')
 
 AGENDA_ALLES = (
-    '<div id="agenda-alles" class="kaart"><h2>In je eigen agenda</h2>'
-    '<p class="klein">Je krijgt een bestand voor je agenda (Google, Apple, Outlook). Het wordt op dit toestel gemaakt. Er gaat niets naar ons.</p>'
+    '<div id="agenda-alles" class="kaart"><h2>Alles in je eigen agenda</h2>'
+    '<p>Dan hoef je hier niet op te letten. Je krijgt op tijd een seintje.</p>'
     '<p><label class="vink"><input type="checkbox" id="ag-neutraal-alles" autocomplete="off"> Gewone titels, zoals \u201eIets regelen (1)\u201d, '
     'zodat niemand in je agenda ziet waar het over gaat</label></p>'
     '<p><button type="button" class="bel breed" id="ag-alles">Zet alles in mijn agenda</button></p>'
-    '<p class="klein">Let op: afspraken in je agenda worden niet bijgewerkt. De datum op je brief of de officiële site gaat voor. '
-    'Je agenda kan in de cloud staan of gedeeld zijn: kijk in de instellingen van je agenda.</p>'
+    '<details><summary>Hoe werkt dat?</summary><p class="klein">Je krijgt een bestand voor je agenda (Google, Apple, Outlook). Het wordt op dit '
+    'toestel gemaakt. Er gaat niets naar ons.</p><p class="klein">Afspraken in je agenda worden niet bijgewerkt. De datum op je brief of de officiële '
+    'site gaat voor. Je agenda kan in de cloud staan of gedeeld zijn: kijk in de instellingen van je agenda.</p></details>'
     '<p id="ag-alles-status" role="status" aria-live="polite"></p></div>')
 
 PRIVACY = (
     '<section id="privacy"><h2>Privacy in gewone taal</h2><ul>'
     '<li>Je hoeft geen account te maken. Er is geen inlog.</li>'
-    '<li>Wat je invult (geboortemaand, school, antwoorden, vinkjes) blijft op dit toestel. Wij krijgen het niet.</li>'
+    '<li>Wat je invult (geboortemaand, school, antwoorden, vinkjes, open dagen en scores) blijft op dit toestel. Wij krijgen het niet.</li>'
+    '<li>In je mapje staat alleen of je iets hebt. Er is geen plek voor documenten of nummers.</li>'
     '<li>Kies je <strong>Alleen nu</strong>, dan onthoudt de browser het tot je het tabblad sluit.</li>'
     '<li>We vragen nooit om je naam, DigiD, BSN of bankgegevens. Vraagt iemand dat namens ons? Dan is het nep.</li>'
     '<li>Je browser bewaart de pagina\u2019s, zodat de app ook zonder internet werkt.</li>'
@@ -228,13 +163,13 @@ class AppSite(hh.Site):
                 'Kijk op de officiële site of vraag <a href="%sgratis-hulp/">hulp</a>.</p></div>') % (esc(tot), esc(nl_datum(gec)), p)
         v = '?v=' + self.av if self.av else ''
         scripts = ['app.js'] + list((script,) if isinstance(script, str) else script or ())
-        nav = ''.join('<a href="%s"%s>%s</a>' % (p + pad or './', ' aria-current="page"' if s == self.scherm else '', esc(naam))
-                      for s, pad, naam in TABS)
+        nav = ''.join('<a href="%s"%s><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">%s</svg><span>%s</span></a>' % (
+            p + pad or './', ' aria-current="page"' if s == self.scherm else '', TAB_ICOON[s], esc(naam)) for s, pad, naam in TABS)
         terug_html = '<p><a href="%s" class="terug"><span aria-hidden="true">\u2039\u00a0</span>%s</a></p>' % (terug[0], esc(terug[1])) if terug else ''
         titel = titel.replace('18 Hulp: ', '') if titel.startswith('18 Hulp: ') else titel
         return extern('\n'.join([
             '<!doctype html>', '<html lang="nl">', '<head>', '<meta charset="utf-8">',
-            '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
             '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
             '<meta name="robots" content="noindex">', '<meta name="referrer" content="no-referrer">',
             '<meta name="theme-color" content="#036b66">',
@@ -244,9 +179,9 @@ class AppSite(hh.Site):
             ''.join('<script src="%s%s%s" defer></script>' % (p, x, v) for x in scripts if x),
             '</head>', '<body data-scherm="%s" data-diepte="%d">' % (self.scherm, diepte),
             '<a class="skip" href="#inhoud">Naar de inhoud</a>',
-            '<header class="kop"><a href="%s" class="merk"><span aria-hidden="true">18</span>%s</a><span class="stempel%s">%s</span>'
-            '<a class="nood-link" href="%sroute/echte-hulp/">Gaat het niet goed?</a></header>' % (
-                p or './', esc(APP_NAAM), self.stempel[1], esc(self.stempel[0]), p),
+            '<p class="stempel%s">%s</p>' % (self.stempel[1], esc(self.stempel[0])),
+            '<header class="kop"><a href="%s" class="merk"><span aria-hidden="true">18</span>%s</a>'
+            '<a class="nood-link" href="%sroute/echte-hulp/">Gaat het niet goed?</a></header>' % (p or './', esc(APP_NAAM), p),
             '<nav class="tabs" aria-label="Menu">%s</nav>' % nav,
             '<main id="inhoud">', balk_html, terug_html, inhoud, '</main>',
             '<footer><p><a href="%sroute/echte-hulp/">Gaat het niet goed met je? Kijk bij Echte hulp</a></p>'
@@ -350,21 +285,18 @@ class AppSite(hh.Site):
     def home(self):
         self.scherm = 'lijst'
         inhoud = (
-            '<section id="welkom" class="held"><p class="kicker">Voor jongeren van 17 tot 19</p>'
-            '<h1>Alles wat je rond je 18e moet regelen, op een rij</h1>'
-            '<p class="lead">Beantwoord een paar vragen. Dat duurt 1 minuut. Je krijgt je eigen lijst: wat je moet regelen, '
-            'v\u00f3\u00f3r wanneer, en waar. Zet het met \u00e9\u00e9n tik in je eigen agenda.</p>'
-            '<p><a class="knop groot-knop" href="start/">Maak mijn lijst</a></p>'
-            '<p><a class="knop" href="brieven/">Ik kreeg een brief en snap hem niet</a></p>'
-            '<div class="belofte"><h2>Zo werkt het</h2><ul><li>Gratis en zonder account.</li>'
+            '<section id="welkom"><div id="begin" hidden></div>'
+            '<noscript><h1>Alles wat je rond je 18e regelt, op een rij</h1><p class="uitleg">Je eigen lijst maken werkt alleen met JavaScript. '
+            'Alle taken, de brieven en de hulp kun je ook zo lezen.</p></noscript>'
+            '<p class="of"><a class="knop" href="brieven/">Ik kreeg een brief en snap hem niet</a></p>'
+            '<details class="belofte"><summary>Wat is dit, en wie leest mee?</summary><ul><li>Een persoonlijke lijst voor als je 18 wordt, en hulp bij kiezen. Gratis en zonder account.</li>'
             '<li>Wat je invult, blijft op dit toestel. Wij krijgen niets.</li>'
             '<li>We vragen nooit om je DigiD, BSN of bankgegevens.</li>'
-            '<li>Wij zijn geen overheid. Bij elke taak staan de offici\u00eble site en de bron.</li></ul></div></section>'
-            '<noscript><p class="uitleg">Je eigen lijst maken werkt alleen met JavaScript. Alle taken, de brieven en de hulp kun je ook zo lezen.</p></noscript>'
+            '<li>Wij zijn geen overheid. Bij elke taak staan de offici\u00eble site en de bron.</li></ul></details></section>'
             '<section id="mijn" hidden aria-labelledby="mijn-kop"></section>'
             '<section id="alle"><h2>Alle taken rond je 18e</h2><p class="klein">Ook taken die misschien niet voor jou gelden.</p>%s</section>'
         ) % self.alle_taken('')
-        return self.pagina('Mijn lijst', 0, inhoud, script=('taken.js', 'tijdlijn.js', 'ics.js', 'ui.js'))
+        return self.pagina('Mijn lijst', 0, inhoud, script=KERN + ('begin.js', 'ui.js'))
 
     def start_scherm(self):
         self.scherm = 'lijst'
@@ -375,7 +307,7 @@ class AppSite(hh.Site):
             return '<div class="chips">%s</div>' % ''.join(
                 '<label class="chip"><input type="radio" name="%s" value="%s" autocomplete="off"> %s</label>' % (naam, w, esc(t)) for w, t in opties)
         inhoud = (
-            '<h1>Je lijst in 1 minuut</h1><p class="lead">Geen naam, geen adres. Alleen wat nodig is om de goede taken en data te laten zien.</p>'
+            '<h1>Jouw antwoorden</h1><p class="lead">Geen naam, geen adres. Alleen wat nodig is om de goede taken en data te laten zien.</p>'
             '<noscript><p class="uitleg">Je lijst maken werkt alleen met JavaScript. <a href="../#alle">Bekijk alle taken</a>.</p></noscript>'
             '<form id="pf" hidden novalidate autocomplete="off">'
             '<fieldset><legend>1. Wanneer ben je geboren?</legend><p class="klein">Alleen de maand en het jaar. Zo weten we in welke maand je 18 wordt.</p>'
@@ -413,7 +345,7 @@ class AppSite(hh.Site):
              chips('bijbaan', [('ja', 'Ja'), ('nee', 'Nee')]),
              chips('wonen', [('thuis', 'Thuis'), ('kamers', 'Op kamers of zelf')]),
              ''.join('<option value="%s">%s</option>' % (esc(s), esc(n)) for s, n in gemeenten))
-        return self.pagina('Je lijst in 1 minuut', 1, inhoud, terug=('../', 'Terug naar mijn lijst'), script=('taken.js', 'tijdlijn.js', 'ui.js'))
+        return self.pagina('Jouw antwoorden', 1, inhoud, terug=('../', 'Terug naar mijn lijst'), script=KERN + ('ui.js',))
 
     def taak_pagina(self, t):
         self.scherm = 'lijst'
@@ -446,22 +378,49 @@ class AppSite(hh.Site):
              esc(t['wanneer']['label']), voorbij, hoe, links, geld, brief, bronnen, esc(nl_datum(self.data['gecontroleerd'])),
              esc(nl_datum(t['geldig_tot'])), les)
         balk = (t['geldig_tot'], self.data['gecontroleerd'], True)
-        return self.pagina(t['titel'], 2, inhoud, terug=('../../', 'Terug naar mijn lijst'), script=('taken.js', 'tijdlijn.js', 'ics.js', 'ui.js'), balk=balk)
+        return self.pagina(t['titel'], 2, inhoud, terug=('../../', 'Terug naar mijn lijst'), script=KERN + ('ui.js',), balk=balk)
+
+    def kiezen(self):
+        """Kiezen: aanmelddatum, eigen open dagen, drie opleidingen naast elkaar en vragen. Zonder JavaScript: de drie data en de links."""
+        self.scherm = 'kiezen'
+        S = self.data['schermen']
+        data = ''.join('<div class="kaart"><h2>%s: %d %s</h2><p>%s</p><p><a href="%s">%s</a></p></div>' % (
+            esc(x['titel']), x['dag'], hh.MAAND_NAMEN[x['maand'] - 1], esc(x['tekst']), esc(x['link']['url']), esc(x['link']['tekst'])) for x in S['deadlines'])
+        kal = ''.join('<li><a href="%s">%s (%s)</a></li>' % (esc(k['url']), esc(k['tekst']), esc(k['bij'])) for k in S['kalenders'])
+        bron_ids = list(dict.fromkeys(b for deel in ('deadlines', 'dagsoorten', 'kalenders') for x in S[deel] for b in x.get('bron', [])))
+        bronnen = ''.join('<li><a href="%s">%s</a>, %s. Gelezen op %s.</li>' % (
+            esc(S['bronnen'][b]['url']), esc(S['bronnen'][b]['titel']), esc(S['bronnen'][b]['uitgever']), esc(nl_datum(S['bronnen'][b]['gelezen']))) for b in bron_ids)
+        tot = min(x['geldig_tot'] for deel in ('deadlines', 'dagsoorten', 'kalenders') for x in S[deel] if x.get('geldig_tot'))
+        gelezen = min(S['bronnen'][b]['gelezen'] for b in bron_ids)
+        inhoud = (
+            '<div id="kz"><h1 id="kz-kop" tabindex="-1">Kiezen wat je hierna doet</h1>'
+            '<nav class="sprong" aria-label="Op deze pagina"><a href="#dagen">Mijn dagen</a><a href="#vergelijk">Vergelijk</a><a href="#vragen">Vragen</a></nav>'
+            '<section id="kz-datum" aria-label="Jouw aanmelddatum">%s</section>'
+            '<section id="dagen" aria-labelledby="dagen-kop"><h2 id="dagen-kop">Open dagen</h2><ul>%s</ul></section>'
+            '<section id="vergelijk"></section><section id="vragen"></section></div>'
+            '<noscript><p class="uitleg">Je eigen dagen en scores bewaren werkt alleen met JavaScript.</p></noscript>'
+            '<details class="bronnen"><summary>Bronnen</summary><ul class="klein">%s</ul><p class="klein">Algemene uitleg, geen advies over jouw situatie. '
+            'De offici\u00eble site en de site van de opleiding gaan voor.</p></details>') % (data, kal, bronnen)
+        return self.pagina('Kiezen', 1, inhoud, script=KERN + ('kiezen.js',), balk=(tot, gelezen, True))
 
     def ik(self):
         self.scherm = 'ik'
         inhoud = (
-            '<h1>Ik</h1><section id="ik-bewaard" class="kaart" aria-live="polite"><h2>Wat staat er op dit toestel?</h2>'
-            '<p id="ik-stand">Er staat niets op dit toestel.</p><p><a href="../start/">Antwoorden invullen of aanpassen</a></p></section>'
-            '<section id="ik-kopie" hidden><h2>Bewaar een kopie</h2><p>Nieuwe telefoon, of browser leeg gemaakt? Met een kopie zet je je lijst terug. '
+            '<h1>Ik</h1><noscript><p class="uitleg">Je sleutels en je mapje werken alleen met JavaScript.</p></noscript>'
+            '<section id="ik-wie"></section><section id="ik-bos"></section><section id="ik-komt"></section><section id="geld"></section>'
+            '<section id="mapje"></section>'
+            '<h2 class="deel-kop">Jouw gegevens</h2>'
+            '<section id="ik-bewaard" class="kaart" aria-live="polite"><h3>Wat staat er op dit toestel?</h3>'
+            '<p id="ik-stand">Er staat niets op dit toestel.</p></section>'
+            '<section id="ik-kopie" class="kaart" hidden><h3>Bewaar een kopie</h3><p>Nieuwe telefoon, of browser leeg gemaakt? Met een kopie zet je alles terug. '
             'De kopie is een bestand op je eigen toestel. Er gaat niets naar ons.</p>'
             '<p><button type="button" class="bel breed" id="ik-export">Download een kopie</button></p>'
-            '<p><label for="ik-import">Zet een kopie terug</label><br><input type="file" id="ik-import" accept=".json,application/json"></p>'
+            '<p class="bestand"><label for="ik-import" class="bel breed">Zet een kopie terug</label><input type="file" id="ik-import" accept=".json,application/json"></p>'
             '<p id="ik-status" role="status" aria-live="polite"></p></section>'
-            '<section id="ik-wis" hidden><h2>Alles wissen</h2><p>Wis je antwoorden, je vinkjes en je brieven van dit toestel.</p>'
-            '<p><button type="button" class="bel" id="ik-wisknop">Wis alles</button></p>'
+            '<section id="ik-wis" class="kaart" hidden><h3>Alles wissen</h3><p>Wis je antwoorden, vinkjes, dagen, scores en brieven van dit toestel.</p>'
+            '<p><button type="button" class="bel gevaar" id="ik-wisknop">Wis alles</button></p>'
             '<div id="ik-wisvraag" role="group" aria-labelledby="ik-wistekst" hidden><p id="ik-wistekst">Weet je het zeker? Dit kun je niet terugdraaien, '
-            'behalve met een kopie.</p><p><button type="button" class="bel" id="ik-wisja">Ja, wis alles</button> '
+            'behalve met een kopie.</p><p class="acties"><button type="button" class="bel gevaar" id="ik-wisja">Ja, wis alles</button> '
             '<button type="button" class="bel" id="ik-wisnee">Nee</button></p></div><p id="ik-wisstatus" role="status" aria-live="polite"></p></section>'
             '<section><h2>Op je beginscherm</h2><p>Zet deze site op je beginscherm. Dan open je hem als een app en werkt hij ook zonder internet. '
             'Op een iPhone blijft je lijst dan ook beter bewaard.</p></section>'
@@ -470,14 +429,14 @@ class AppSite(hh.Site):
             '<section><h2>Zie je een fout?</h2><p>Mail naar %s. Stuur geen brief, foto, BSN of naam mee. '
             'Schrijf alleen op welke pagina het is en wat er niet klopt.</p></section>'
         ) % (PRIVACY, DISCLAIMER, self.mail())
-        return self.pagina('Ik', 1, inhoud, script=('taken.js', 'tijdlijn.js', 'ui.js'))
+        return self.pagina('Ik', 1, inhoud, script=KERN + ('ik.js',))
 
     def over(self):
         """Wat is deze app? Eigen tekst (niet de 18 Hulp-tekst): wie erachter zit, dat het een test is, wat er met gegevens gebeurt."""
         self.scherm = 'ik'
         inhoud = (
             '<h1>Wat is deze app?</h1>'
-            '<p class="lead">%s helpt je met wat je rond je 18e moet regelen, en met brieven die je niet snapt. Dit is een testversie.</p>'
+            '<p class="lead">%s helpt je met wat je rond je 18e regelt, met kiezen wat je na school doet, en met brieven die je niet snapt. Dit is een testversie.</p>'
             '<section><h2>Wie maakt dit?</h2><p>De app is van Escape 18. Escape 18 begon als studentenproject van team Klaar voor Later, '
             'in de minor Entrepreneurship van Rotterdam School of Management (RSM), Erasmus Universiteit Rotterdam. Olivier Runge, student '
             'aan de Erasmus Universiteit Rotterdam, zet het nu zelf voort. Er is geen stichting en geen bedrijf, en het is geen officieel '
@@ -490,7 +449,7 @@ class AppSite(hh.Site):
             'Laat het ons weten.</p></section>'
             '<section><h2>Wat gebeurt er met wat je invult?</h2><ul>'
             '<li>Je maakt geen account. Er is geen inlog.</li>'
-            '<li>Wat je invult (geboortemaand, school, antwoorden, vinkjes, brieven in je lijst) blijft in deze browser op dit toestel. '
+            '<li>Wat je invult (geboortemaand, school, antwoorden, vinkjes, open dagen, scores en brieven in je lijst) blijft in deze browser op dit toestel. '
             'Wij krijgen het niet en kunnen het niet zien.</li>'
             '<li>We vragen niet om je naam, DigiD, BSN of bankgegevens. Vraagt iemand dat namens ons? Dan is het nep.</li>'
             '<li>We tellen niets en volgen niets: geen cookies, geen statistieken.</li>'
@@ -516,7 +475,7 @@ class AppSite(hh.Site):
         return uit.replace(kop, kop + '<li><a href="route/over/">Wat is deze app?</a></li>', 1)
 
     def taken_js(self):
-        data = dict(self.data, iconen={k: icoon(k) for k in ICONEN}, brieven={
+        data = dict(self.data, gemeenten=sorted(([g['slug'], g['naam']] for g in self.b.gemeenten.values()), key=lambda x: x[1]), brieven={
             f.fm['id']: hb.TAG_RE.sub('', f.fm['titel']).strip() for f in self.brieven})
         return ('/* Gegenereerd door tools/app_html.py uit tools/app/taken.json. Niet met de hand aanpassen. */\nvar TAKEN = %s;\n' %
                 json.dumps(data, ensure_ascii=False, sort_keys=True).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
@@ -539,10 +498,10 @@ class AppSite(hh.Site):
                        .replace('url(../assets/fonts/', 'url(fonts/') + CSS_APP,
             'app.js': (HIER / 'app_kern.js').read_text(encoding='utf-8').replace('__SW_AAN__', 'true' if sw_aan else 'false').replace('__CACHE__', CACHE),
             'ui.js': (HIER / 'app_ui.js').read_text(encoding='utf-8').replace("'__AGENDA_ALLES__'", json.dumps(AGENDA_ALLES, ensure_ascii=False)),
-            'tijdlijn.js': (HIER / 'app_tijdlijn.js').read_text(encoding='utf-8'),
             'taken.js': self.taken_js(),
             'ics.js': ics,
         }
+        middelen.update({naam: (HIER / bron).read_text(encoding='utf-8') for naam, bron in EIGEN_JS.items()})
         if self.brieven:
             middelen['zoek.js'] = (HIER / 'hulp_zoek.js').read_text(encoding='utf-8')
             middelen['agenda.js'] = ics + '\n' + (HIER / 'hulp_agenda.js').read_text(encoding='utf-8')
@@ -554,6 +513,7 @@ class AppSite(hh.Site):
         bestanden['start/index.html'] = self.start_scherm()
         for t in self.data['taken']:
             bestanden['taak/%s/index.html' % t['id']] = self.taak_pagina(t)
+        bestanden['kiezen/index.html'] = self.kiezen()
         bestanden['ik/index.html'] = self.ik()
         self.scherm = 'brieven'
         bestanden['brieven/index.html'] = verschuif(self.start())
@@ -607,7 +567,7 @@ def service_worker(bestanden, sw_aan, av):
 
 
 MANIFEST = json.dumps({
-    'name': APP_NAAM, 'short_name': APP_NAAM, 'description': 'Wat je rond je 18e regelt, met data, en uitleg bij brieven. Alles blijft op je toestel.',
+    'name': APP_NAAM, 'short_name': APP_NAAM, 'description': 'Wat je rond je 18e regelt, hulp bij kiezen, en uitleg bij brieven. Alles blijft op je toestel.',
     'lang': 'nl', 'id': './', 'start_url': './', 'scope': './', 'display': 'standalone',
     'background_color': '#f3f6f5', 'theme_color': '#036b66',
     'icons': [{'src': 'icoon.svg', 'sizes': 'any', 'type': 'image/svg+xml', 'purpose': 'any'},

@@ -21,6 +21,12 @@ Codes (tijdlijn):
                                                      A13 'gratis' zonder feit (alleen waar de bron het zegt)
   A14 contactadres ontbreekt (plaatshouder [CONTACTADRES]) of is persoonlijk (Gmail en dergelijke); met --concept een waarschuwing
   A15 een pagina, taak of claim verloopt binnen --testperiode (op de testdag zou de balk "misschien oud" staan)
+Codes (schermen Kiezen, Ik en de start, tools/app/schermen.json):
+  S01 verplicht veld ontbreekt, onbekende verwijzing of dubbele id
+  S02 bedrag staat niet letterlijk in het citaat van een feit bij dat bedrag
+  S03 voorwaarde verwijst naar onbekend profielveld of waarde
+  S04 link ontbreekt of is geen https
+  S05 deadline zonder feit met diezelfde datum
   E01 tot en met E08: echte hulp (tools/echte_hulp.py): geverifieerde hulplijnen, nooit een verzonnen lijn
 Geen gegevens van gebruikers: de build leest alleen inhoud uit de repo of uit --inhoud.
 """
@@ -37,6 +43,7 @@ sys.path.insert(0, str(HIER))
 import hulp_build as hb  # noqa: E402
 
 TAKEN = HIER / 'app' / 'taken.json'
+SCHERMEN = HIER / 'app' / 'schermen.json'
 FEITENTABEL = REPO / 'docs' / 'app-feitentabel.md'
 TAG_RE = re.compile(r'\[(f:[a-z0-9,\- ]+|advies)\]')
 TAG_VORM_RE = re.compile(r'\[[^\]]*\]')
@@ -59,6 +66,20 @@ VOORWAARDEN = {
     'achttien_na': None,   # datum: alleen als je na deze dag 18 wordt
 }
 GRATIS_RE = re.compile(r'\bgratis\b', re.I)
+MATEN = {'klein', 'zitten', 'dagen'}  # hoe groot is de klus (eigen schatting, geen feit): klein, even voor zitten, duurt een paar dagen
+MAANDEN = ('januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december')
+# Schermen: per lijst de verplichte velden en de velden met tekst die op tags eindigt.
+SCHERMDELEN = {
+    'bedragen': (('id', 'taak', 'naam', 'bedrag', 'per', 'voor', 'uitleg'), ('uitleg',)),
+    'deadlines': (('id', 'titel', 'maand', 'dag', 'tekst', 'voorbij', 'link'), ('tekst', 'voorbij')),
+    'dagsoorten': (('id', 'naam', 'uitleg'), ('uitleg',)),
+    'kalenders': (('id', 'voor', 'tekst', 'bij', 'url', 'uitleg'), ('uitleg',)),
+    'criteria': (('id', 'naam', 'vraag'), ()),
+    'vragen': (('id', 'aan', 'tekst'), ()),
+    'documenten': (('id', 'naam', 'tip', 'voor'), ('tip',)),
+    'sleutels': (('id', 'naam', 'wat'), ()),
+    'stellingen': (('id', 'tekst', 'uitleg'), ('uitleg',)),
+}
 ICONEN = {'sleutel', 'post', 'hart', 'munt', 'huis', 'trein', 'kalender', 'kompas', 'werk', 'stem'}
 
 
@@ -102,8 +123,9 @@ def datum(s):
 
 
 class Inhoud:
-    def __init__(self, pad=TAKEN, productie=False, vandaag=None):
+    def __init__(self, pad=TAKEN, productie=False, vandaag=None, schermen=SCHERMEN):
         self.pad = Path(pad)
+        self.schermen = json.loads(Path(schermen).read_text(encoding='utf-8')) if not isinstance(schermen, dict) else schermen
         self.m = Melding(productie)
         self.vandaag = vandaag or dt.date.today()
         self.data = json.loads(self.pad.read_text(encoding='utf-8'))
@@ -212,27 +234,123 @@ class Inhoud:
                     m.fout('A10', plek, 'wanneer.tot zonder feit met periode')
             if w.get('soort') in ('vast', 'datum', 'jaarlijks', 'kwartaal18') and not self.feiten_van(t):
                 m.fout('A10', plek, 'vaste datum zonder feit met periode')
-            for v in t.get('voor') or []:
-                if not isinstance(v, dict):
-                    m.fout('A07', plek, 'voorwaarde is geen object')
-                    continue
-                for k, waarde in v.items():
-                    if k not in VOORWAARDEN:
-                        m.fout('A07', plek, 'onbekend profielveld %s' % k)
-                    elif VOORWAARDEN[k] is None:
-                        if not datum(waarde):
-                            m.fout('A07', plek, '%s moet een datum zijn' % k)
-                    elif isinstance(waarde, list):
-                        for x in waarde:
-                            if x not in VOORWAARDEN[k]:
-                                m.fout('A07', plek, 'onbekende waarde %s=%s' % (k, x))
-                    elif waarde not in VOORWAARDEN[k]:
-                        m.fout('A07', plek, 'onbekende waarde %s=%s' % (k, waarde))
+            self.voorwaarden(plek, t.get('voor') or [], 'A07')
+            if t.get('maat') not in MATEN:
+                m.fout('A01', plek, 'maat ontbreekt of is onbekend (klein, zitten of dagen)')
+        self.controleer_schermen(ids)
         for fid in sorted(set(self.feiten) - self.gebruikt_feit):
             m.let_op('A12', 'feit:%s' % fid, 'feit wordt door geen taak gebruikt')
         for bid in sorted(set(self.bronnen) - self.gebruikt_bron):  # bijvoorbeeld alleen als link gebruikt
             m.waarschuwingen.append('A12 bron:%s wordt door geen feit gebruikt (alleen als link)' % bid)
         return m
+
+    def voorwaarden(self, plek, voor, code):
+        for v in voor:
+            if not isinstance(v, dict):
+                self.m.fout(code, plek, 'voorwaarde is geen object')
+                continue
+            for k, waarde in v.items():
+                if k not in VOORWAARDEN:
+                    self.m.fout(code, plek, 'onbekend profielveld %s' % k)
+                elif VOORWAARDEN[k] is None:
+                    if not datum(waarde):
+                        self.m.fout(code, plek, '%s moet een datum zijn' % k)
+                elif isinstance(waarde, list):
+                    for x in waarde:
+                        if x not in VOORWAARDEN[k]:
+                            self.m.fout(code, plek, 'onbekende waarde %s=%s' % (k, x))
+                elif waarde not in VOORWAARDEN[k]:
+                    self.m.fout(code, plek, 'onbekende waarde %s=%s' % (k, waarde))
+
+    def tags(self, plek, tekst):
+        """Elke zin eindigt op een tag; geeft de feiten terug."""
+        feiten = []
+        if len(TAG_VORM_RE.findall(tekst)) != len(TAG_RE.findall(tekst)):
+            self.m.fout('A02', plek, 'tag met verkeerde vorm')
+        for zin, tags in zinnen(tekst):
+            if not tags:
+                self.m.fout('A02', plek, 'zin zonder tag: %r' % zin[:60])
+            elif GRATIS_RE.search(zin) and not any(x.startswith('f:') for x in tags):
+                self.m.fout('A13', plek, "'gratis' zonder feit: %r" % zin[:60])
+            for tag in tags:
+                for fid in ([] if tag == 'advies' else [x.strip() for x in tag[2:].split(',')]):
+                    if fid not in self.feiten:
+                        self.m.fout('A03', plek, 'onbekend feit %s' % fid)
+                    else:
+                        feiten.append(fid)
+                        self.gebruikt_feit.add(fid)
+        return list(dict.fromkeys(feiten))
+
+    def controleer_schermen(self, taak_ids):
+        m = self.m
+        for deel, (verplicht, met_tags) in SCHERMDELEN.items():
+            gezien = set()
+            if not self.schermen.get(deel):
+                m.fout('S01', deel, 'ontbreekt of is leeg')
+            for x in self.schermen.get(deel, []):
+                plek = '%s:%s' % (deel, x.get('id', '?'))
+                for veld in verplicht:
+                    if x.get(veld) in (None, '', []):
+                        m.fout('S01', plek, 'veld %s ontbreekt of is leeg' % veld)
+                if not ID_RE.match(str(x.get('id', ''))) or x.get('id') in gezien:
+                    m.fout('S01', plek, 'ongeldige of dubbele id')
+                gezien.add(x.get('id'))
+                feiten = []
+                for veld, tekst in x.items():
+                    if isinstance(tekst, str) and veld not in ('id', 'taak', 'url', 'naar', 'bij'):
+                        self.taal(plek + ':' + veld, tekst)
+                    if veld in met_tags:
+                        feiten += self.tags(plek + ':' + veld, tekst or '')
+                    elif isinstance(tekst, str) and (TAG_VORM_RE.search(tekst) or (veld not in ('id', 'url') and GRATIS_RE.search(tekst))):
+                        m.fout('A13' if GRATIS_RE.search(tekst) else 'A02', plek + ':' + veld, 'tag of gratis in een veld zonder bron')
+                for tid in ([x['taak']] if x.get('taak') else []) + list(x.get('taken', [])):
+                    if tid not in taak_ids:
+                        m.fout('S01', plek, 'onbekende taak %s' % tid)
+                if deel in ('bedragen', 'documenten'):
+                    self.voorwaarden(plek, x.get('voor') or [], 'S03')
+                for link in ([x['link']] if x.get('link') else []) + ([{'url': x.get('url'), 'tekst': x.get('tekst')}] if deel == 'kalenders' else []):
+                    if not str(link.get('url', '')).startswith('https://') or not link.get('tekst'):
+                        m.fout('S04', plek, 'link ontbreekt of is geen https')
+                if deel == 'bedragen':
+                    citaten = ' '.join(self.feiten[f]['citaat'] for f in feiten)
+                    for veld in ('bedrag', 'kamers', 'was'):
+                        if x.get(veld) and not re.search(r'€ %s(?![\d,.]*\d)' % re.escape(x[veld]), citaten):
+                            m.fout('S02', plek, '%s %s staat niet letterlijk in een citaat' % (veld, x[veld]))
+                if deel == 'deadlines':
+                    dag = '%s %s' % (x.get('dag'), MAANDEN[int(x.get('maand', 1)) - 1])
+                    if dag not in x.get('tekst', '') or not any(dag in self.feiten[f]['citaat'] for f in feiten):
+                        m.fout('S05', plek, 'datum %s staat niet in de tekst of niet in een citaat' % dag)
+                if deel == 'stellingen' and not isinstance(x.get('waar'), bool):
+                    m.fout('S01', plek, 'waar moet true of false zijn')
+                if deel == 'sleutels' and not (x.get('taken') or x.get('bij') in ('dag', 'vergelijk', 'brief', 'mapje')):
+                    m.fout('S01', plek, 'sleutel zonder taken of bekend moment')
+
+    def scherm_feiten(self, x, velden):
+        ids = []
+        for veld in velden:
+            for _, tags in zinnen(x.get(veld) or ''):
+                for tag in tags:
+                    if tag.startswith('f:'):
+                        ids.extend(y.strip() for y in tag[2:].split(',') if y.strip() in self.feiten)
+        return list(dict.fromkeys(ids))
+
+    def schermen_js(self):
+        """Schermen voor de app: tekst zonder tags, per onderdeel bronnen en geldig_tot (de vroegste van de feiten)."""
+        uit, bronnen = {}, {}
+        for deel, (_, met_tags) in SCHERMDELEN.items():
+            lijst = []
+            for x in self.schermen[deel]:
+                y = {k: schoon(v) if k in met_tags else v for k, v in x.items()}
+                feiten = self.scherm_feiten(x, met_tags)
+                if feiten:
+                    y['bron'] = list(dict.fromkeys(b for f in feiten for b in self.feiten[f]['bron']))
+                    y['geldig_tot'] = min(self.feiten[f]['geldig_tot'] for f in feiten)
+                    for b in y['bron']:
+                        bronnen[b] = {k: self.bronnen[b][k] for k in ('url', 'titel', 'uitgever', 'gelezen')}
+                lijst.append(y)
+            uit[deel] = lijst
+        uit['bronnen'] = bronnen
+        return uit
 
     def taal(self, plek, tekst):
         s = schoon(tekst)
@@ -262,7 +380,7 @@ class Inhoud:
         for t in self.taken:
             feiten = self.feiten_van(t)
             bron_ids = list(dict.fromkeys(b for f in feiten for b in self.feiten[f]['bron']))
-            x = {k: t[k] for k in ('id', 'titel', 'titel_al18', 'icoon', 'gevoelig', 'les', 'info', 'vraag') if k in t}
+            x = {k: t[k] for k in ('id', 'titel', 'titel_al18', 'icoon', 'gevoelig', 'les', 'info', 'vraag', 'maat') if k in t}
             x.update({k: schoon(t[k]) for k in TEKSTVELDEN if t.get(k)})
             x['hoe'] = [schoon(s) for s in t.get('hoe', [])]
             x['wanneer'] = t['wanneer']
@@ -276,7 +394,7 @@ class Inhoud:
             x['geldig_tot'] = self.geldig_tot(t)
             x['geld_feit'] = bool(t.get('geld')) and '[f:' in t.get('geld', '')
             uit.append(x)
-        return {'versie': self.data['versie'], 'gecontroleerd': self.data['gecontroleerd'], 'taken': uit}
+        return {'versie': self.data['versie'], 'gecontroleerd': self.data['gecontroleerd'], 'taken': uit, 'schermen': self.schermen_js()}
 
     def feitentabel(self):
         r = ['# Feitentabel: tijdlijn rond je 18e (fase 1 MVP)', '',
@@ -289,6 +407,10 @@ class Inhoud:
         for t in self.taken:
             for f in self.feiten_van(t):
                 gebruikt.setdefault(f, []).append(t['id'])
+        for deel, (_, met_tags) in SCHERMDELEN.items():
+            for x in self.schermen[deel]:
+                for f in self.scherm_feiten(x, met_tags):
+                    gebruikt.setdefault(f, []).append('%s/%s' % (deel, x['id']))
         for fid, f in sorted(self.feiten.items()):
             r.append('| %s | %s | %s | %s | %s | %s | %s |' % (
                 fid, f['tekst'].replace('|', '/'), ', '.join(f['bron']), f['citaat'].replace('|', '/'), f['periode'],
@@ -301,6 +423,11 @@ class Inhoud:
             voor = ' of '.join(', '.join('%s=%s' % (k, '/'.join(map(str, v)) if isinstance(v, list) else v) for k, v in x.items()) or 'iedereen'
                                for x in t['voor'])
             r.append('| %s (%s) | %s | %s | %s | %s |' % (t['id'], t['titel'], voor, t['wanneer']['label'], t['link']['url'], self.geldig_tot(t)))
+        r += ['', '## Bedragen op de start en bij Ik', '', '| Bedrag | Euro | Per | Voor wie | Bron | Geldig tot |', '|---|---|---|---|---|---|']
+        for x in self.schermen_js()['bedragen']:
+            r.append('| %s | %s%s | %s | %s | %s | %s |' % (x['naam'], x['bedrag'], ' (niet bij je ouders: %s)' % x['kamers'] if x.get('kamers') else ' (17 jaar: %s)' % x['was'] if x.get('was') else '',
+                     x['per'], ' of '.join(', '.join('%s=%s' % (k, '/'.join(map(str, v)) if isinstance(v, list) else v) for k, v in y.items()) or 'iedereen' for y in x['voor']),
+                     ', '.join(x['bron']), x['geldig_tot']))
         r += ['', 'Niet gebruikt en waarom:', '',
               '- zorgverzekeringsinformatie.nl: op 19 december 2026 bekeken (pagina voor jongeren). Het is een commerciële site met links naar vergelijkers, zonder uitgever en met een AI-foto; geen primaire bron. De feiten over de zorgverzekering komen van rijksoverheid.nl (opnieuw gelezen op 19 december 2026) en belastingdienst.nl.',
               '- Een landelijke aanmelddatum voor de havo na het vmbo: niet gevonden op rijksoverheid.nl of duo.nl. De taak verwijst naar de school.',
@@ -321,6 +448,10 @@ def testperiode(b, inh, inhoud, repo_modus, van, tot, m):
             continue  # een verkiezing: de taak verdwijnt na de dag zelf, het feit geldt tot dan
         if g < grens:
             m.fout('A15', 'taak:%s' % t['id'], 'geldig tot %s, testperiode loopt tot %s: lees de bron opnieuw' % (g, grens))
+    for deel, lijst in inh.schermen_js().items():
+        for x in lijst if isinstance(lijst, list) else []:
+            if x.get('geldig_tot', grens) < grens:
+                m.fout('A15', '%s:%s' % (deel, x['id']), 'geldig tot %s, testperiode loopt tot %s: lees de bron opnieuw' % (x['geldig_tot'], grens))
     for f in b.bestanden:
         if f.fm.get('soort') in ('brief', 'route', 'begrip') and f.fm.get('id') not in (hb.ECHTE_HULP, 'over'):
             if str(f.fm.get('geldig_tot', '')) < grens:
