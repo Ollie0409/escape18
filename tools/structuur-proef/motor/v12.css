@@ -70,3 +70,6 @@ html.cy .v13-st1:has([data-act="send-pfb"]) #v13next{background:transparent;colo
 .cy-rang{display:inline-block;padding:1px 10px;border-radius:99px;background:#f2b43c;color:#0e2329;font-weight:700;white-space:nowrap}
 .cy-groei{max-width:720px;margin:12px auto;padding:14px 18px;border-radius:14px;border:3px solid #0a7d74;font-size:20px;font-weight:700;text-align:center}.cy-groei p{margin:0 0 6px}.cy-groei ul{margin:0;padding:0;list-style:none}.cy-groei li{font-weight:400}.cy-groei li::before{content:'\2713\00a0';font-weight:700}
 .cy-groei span{display:inline-block;white-space:nowrap}
+/* on a phone the card that flies away may not cover the buttons of the next question: shorter, and faded before it gets there */
+@media (max-width:640px){html.cy .vf-ghost{animation:vfR .4s cubic-bezier(.5,0,.8,.4) forwards,cyWeg .4s linear forwards}html.cy .vf-ghost.vf-goL{animation-name:vfL,cyWeg}html.cy .vf-ghost.vf-goR.vf-no{animation-name:vfRno,cyWeg}html.cy .vf-ghost.vf-goL.vf-no{animation-name:vfLno,cyWeg}}
+@keyframes cyWeg{0%{opacity:.9}50%,to{opacity:0}}

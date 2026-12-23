@@ -199,6 +199,9 @@
     for (const [k, n] of [['strook', 3], ['nabespreken', 2]]) if (now() >= cyPlanAt(k) && st < n && !(r.auto || {})[k]) { if (st === 1 && !klaar) return; r.auto = Object.assign({}, r.auto, { [k]: 1 }, k === 'strook' ? { nabespreken: 1 } : {}); r.v13end = n; return render('#v13endh'); }
   }
   if (CY) { setInterval(krTick, 100); setInterval(cyEndTick, 250); }
+  // the ticks of a check stay after a reload (grade 1.3b, bug 10): the same draft that an incomplete form keeps, only in this browser; it goes when the form is sent
+  if (CY) document.addEventListener('change', e => { const x = e.target, m = x && x.closest && x.closest('form[data-form="check"]') && /^([ck])-(.+)$/.exec(x.name || ''); if (!m || S.view !== 'check' || !S.run) return; const r = run();
+    if (m[1] === 'c') r.chkDraft = Object.assign({}, r.chkDraft, { [m[2]]: x.value }); else r.confDraft = Object.assign({}, r.confDraft, { [m[2]]: parseInt(x.value, 10) }); saveRun(); });
   document.addEventListener('click', e => { if (S.view !== 'win' || !S.run || !cyRondeOn(S.run) || !e.target.closest) return; const b = e.target.closest('#nu,[data-n],[data-a],[data-kr]'); if (!b) return;
     if (b.id === 'nu') return krZet(0); if (b.dataset.n) return krZet(+b.dataset.n); if (b.dataset.a) return krKies(+b.dataset.a);
     if (/^gen/.test(b.dataset.kr)) return krGen(b.dataset.kr, b.dataset.v); if (b.dataset.kr === 'terug') { const x = krS(); x.t0 = 0; x.van = 0; x.keus = []; krPerf = null; krWas = ''; return render('#nu'); } if (b.dataset.kr === 'door') return krWeg(); });

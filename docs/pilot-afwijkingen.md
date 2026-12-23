@@ -368,16 +368,16 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 4. **Prijskaartje en teller Gered.** Elke briefing begint met een bedrag dat de klas schat. De laptop telt wat het tweetal zelf oploste. Missie 4 is De spijtbalie: dezelfde vraag-id's, vakken en antwoorden, andere tekst op de kaarten.
 5. **Uitleg na een fout** hoort bij het foute antwoord dat is gekozen, in elke missie en in de eindbaas.
 6. **Voor wie voor ligt:** extra zaken, 5 seconden extra voor de eindbaas per goede zaak. Dit vervangt de rang in de kop, de wachtrij en de coach-ronde.
-7. **Voor wie achterligt:** de korte vorm met één puzzel; is er een minuut over, dan kan de tweede puzzel alsnog.
+7. **Voor wie achterligt:** de korte vorm met één puzzel; is er een minuut over, dan kan de tweede puzzel alsnog. Wie in missie 1 alleen puzzel 1 afkreeg, speelt missie 2 gewoon. `m1-route` heeft 4 kaarten (1.0: 6).
 8. **Tijden.** Missies 3:30, 3:50, 2:50 en 2:45. De eindcheck begint om 27:57 (1.0: 30:00). De startcheck blijft om 4:00.
 
 **Wat verandert na de eindcheck**
 
-1. **Eindbaas** tot 33:27. Elke ster geeft echt 5 seconden. Er is geen vast minimum meer: wie geen tijd heeft, gaat meteen naar de klasronde.
+1. **Eindbaas** tot 33:20, dan 6 seconden Tijd! met hoeveel leerlingen het tweetal hielp. Elke ster geeft echt 5 seconden. Er is geen vast minimum meer: wie geen tijd heeft, gaat meteen naar de klasronde.
 2. **Klasronde** (33:30 tot 35:15). Bord en laptops tonen tegelijk vijf berichten aan Kai, zonder verbinding: iedereen tikt op NU en elk scherm rekent zelf verder.
-3. **Feedback** (twee tikken en Verstuur) na de klasronde, om 35:15.
+3. **Feedback** (twee tikken en Verstuur) na de klasronde, om 35:15. Het aantal van de eindbaas staat erboven. De regel Start en Nu (startcheck en eindcheck) komt pas na Verstuur, dus na de mening.
 4. **Nabespreken** met twee stellingen (36:00), een klopt en een klopt niet. Twee andere staan als reserve op de A4.
-5. **Van Kai naar jou** (38:30 tot 43:30): twee leerlingen tegelijk een echte stap, op de laptop, op de eigen telefoon (`?stap=1`, geen klascode, er wordt niets verstuurd) of op papier. Daarna Laat zien: het maatje kijkt of er een dag op de kaart staat. De docent telt handen; de getallen worden niet bewaard.
+5. **Van Kai naar jou** (38:30 tot 43:30): twee leerlingen tegelijk een echte stap, op de laptop, op de eigen telefoon (`?stap=1`, geen klascode, er wordt niets verstuurd) of op papier. Daarna Laat zien: het maatje vraagt op welke dag de leerling zijn stap zet. Alleen die dag telt, niet de laatste aanmelddag. De docent telt handen; de getallen worden niet bewaard.
 
 **Gevolg voor de meting van deze versie**
 

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-2Ztfv0yYdgtDuI6vZbfa7+6XyhOA+F5Tntmvmb7NBOE=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-i4IUnrL8b71dGBZ3pZd6+WqO1qTJWRAihFp/i/Og8Ic=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1229,6 +1229,9 @@ html.cy .v13-st1:has([data-act="send-pfb"]) #v13next{background:transparent;colo
 .cy-rang{display:inline-block;padding:1px 10px;border-radius:99px;background:#f2b43c;color:#0e2329;font-weight:700;white-space:nowrap}
 .cy-groei{max-width:720px;margin:12px auto;padding:14px 18px;border-radius:14px;border:3px solid #0a7d74;font-size:20px;font-weight:700;text-align:center}.cy-groei p{margin:0 0 6px}.cy-groei ul{margin:0;padding:0;list-style:none}.cy-groei li{font-weight:400}.cy-groei li::before{content:'\2713\00a0';font-weight:700}
 .cy-groei span{display:inline-block;white-space:nowrap}
+/* on a phone the card that flies away may not cover the buttons of the next question: shorter, and faded before it gets there */
+@media (max-width:640px){html.cy .vf-ghost{animation:vfR .4s cubic-bezier(.5,0,.8,.4) forwards,cyWeg .4s linear forwards}html.cy .vf-ghost.vf-goL{animation-name:vfL,cyWeg}html.cy .vf-ghost.vf-goR.vf-no{animation-name:vfRno,cyWeg}html.cy .vf-ghost.vf-goL.vf-no{animation-name:vfLno,cyWeg}}
+@keyframes cyWeg{0%{opacity:.9}50%,to{opacity:0}}
 /* Route 18 v1.2 eindbaas "Het spreekuur" (19 Dec 2026, pilotafwijking 4 A13), only with the lesson field boss. Chrome 90: no has-selector, no
    container queries. Only transform and opacity move, 200 to 600 ms, and nothing waits for them; with reduced motion a short fade (the stamp and
    the clock chip stand still). */
@@ -3466,7 +3469,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const deck = St.kind === 'veeg' ? VORM.swipeHtml({ id: 'cycard', head, act: 'cy-veeg', left: [St.left[0], St.left[1], '←'], right: [St.right[0], St.right[1], '→'], hint: K ? '' : CYS.swipeHint })
       : `<div class="vf cy-kies"><div class="vf-deck"><span class="vf-under vf-u2" aria-hidden="true"></span><span class="vf-under vf-u1" aria-hidden="true"></span><div class="vf-card" id="cycard">${head}</div></div>${K ? '' : `<p class="vf-hint">${esc(CYS.kiesHint)}</p>`}
         <div class="cy-3 n${B.length}" role="group" aria-label="${esc(K ? K.doe : St.lead)}">${B.map(([v, x], j) => `<button type="button" class="btn esc-go cy-kb" data-act="cy-kies" data-v="${esc(v)}">${K ? '' : `<span class="cy-kn" aria-hidden="true">${j + 1}</span> `}${esc(x)}</button>`).join('')}</div></div>`;
-    return `${cyKop(St, K)}${pts}${cyTerugFb(St, s) || cyFb(s.fb, s)}${cySteun(St, s)}<p class="cy-pos" id="cypos"${K ? ` aria-label="${esc(pos)}"` : ''}>${K ? '<i class="cy-dots" aria-hidden="true">' + Array.from({ length: n }, (x, j) => `<i class="${j < s.i ? 'done' : j === s.i ? 'now' : ''}"></i>`).join('') + '</i>' : esc(pos)}</p>${deck}`;
+    return `${cyKop(St, K)}${pts}${cyTerugFb(St, s) || cyFb(s.fb, s)}${cySteun(St, s)}<p class="cy-pos" id="cypos">${K ? `<span class="sr">${esc(pos)}</span>` + '<i class="cy-dots" aria-hidden="true">' + Array.from({ length: n }, (x, j) => `<i class="${j < s.i ? 'done' : j === s.i ? 'now' : ''}"></i>`).join('') + '</i>' : esc(pos)}</p>${deck}`;
   }
   const cyNextBtn = () => `<button type="button" class="btn esc-go" data-cy="after" id="cyafter">${CYS.next}</button>`;
   function cyLijnBody(St, s) {
@@ -3653,7 +3656,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     lastDay: d => d, ok: 'Goed!', no: 'Niet helemaal.', calAgain: 'Maak het bestand opnieuw', calDone: 'Gemaakt. Open mijn-stap.ics: dan staat het in je agenda.',
     calHelp: 'Een bestand zonder je naam, met een melding vooraf.', qr: 'Liever op je telefoon? Toon de QR-code',
     done: 'Gedaan!', found: 'Dag gevonden', later: 'Ik doe het later', pick: 'Welke dag?', other: 'Of kies zelf een dag', dayL: 'Dag', timeL: 'Hoe laat? (mag leeg)', placeL: 'Waar? (mag leeg)', put: 'Op mijn kaart', need: 'Kies de dag die je vond.', cardN: 'Kaart van leerling 1', dayText: 'Kijk op de site of je je vooraf moet aanmelden.', today: 'vandaag',
-    late: d => `Let op: dat is na jouw laatste dag (${d}).`, past: 'Die dag is al voorbij. Kies vandaag of later.', cardH: 'Mijn stap', cardDone: 'in de les', cardStep: 'Dag van mijn stap:', cardLast: d => `Aanmelden: uiterlijk ${d}`, cardFirst: d => `Eerste aanmelddatum: ${d}`, home: 'Laat deze kaart thuis zien.', homeGo: 'Laat deze kaart thuis zien. Wie gaat er mee?',
+    late: d => `Let op: dat is na jouw laatste dag (${d}).`, past: 'Die dag is al voorbij. Kies vandaag of later.', cardH: 'Mijn stap', cardDone: 'in de les', cardStep: 'Dag van mijn stap:', cardLast: d => `Aanmelden: uiterlijk ${d}`, cardFirst: d => `Eerste aanmelddatum: ${d}`, cardAlt: d => `Andere bachelor, zonder numerus fixus: uiterlijk ${d}`, home: 'Laat deze kaart thuis zien.', homeGo: 'Laat deze kaart thuis zien. Wie gaat er mee?',
     next: 'Nu je maatje', edit: 'Aanpassen', slip: 'Geen tijd meer? Schrijf je stap en je dag op je papieren strookje.', slip2: 'Schrijf je stap en je dag ook op je papieren strookje.', newTab: ' (opent in een nieuw tabblad)', calBtn: 'Zet in mijn agenda', result: 'Uitslag', fbH: 'Hoe was het?', dank: 'Bedankt!', geredH: g => `Jullie hielden ${g} bij de leerlingen.`
   };
   const doeSt = () => { const r = run(); return r.doe || (r.doe = { n: 0, a: [{}, {}] }); }, doeA = () => { const d = doeSt(); return d.a[d.n] || (d.a[d.n] = {}); };
@@ -3700,7 +3703,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function doeCard(a, who) {
     const s = doeStep(a), f = doeInfo(a), R = DOE.routes.find(x => x[0] === a.route) || [, ''], open = f && (f.kind === 'gap' || f.kind === 'nog');
     return `<div class="plan-out v13-card cy-doecard" id="cydcard${who}" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(DOES.cardH)} · ${esc(R[1])}</p><p class="v13-card-a"><b>${esc(a.state === 'al' ? DOE.al.card : a.state !== 'gedaan' ? s.card : s.go ? s.go : s.next)}</b></p>
-      <p class="v13-card-d" id="cydstap"><small>${esc(DOES.cardStep)}</small> ${esc(a.state === 'gedaan' && s.go ? doeIsoDay(a.day).txt + (a.time ? ', ' + a.time.replace(':', '.') + ' uur' : '') : doeIsoDay(a.when).txt)}</p>${a.state === 'gedaan' && !s.go ? `<p class="v13-card-x">✓ ${esc(s.done)}, ${esc(DOES.cardDone)}</p>` : ''}${a.state === 'gedaan' && s.go && a.place ? `<p class="v13-card-d cy-place">${esc(a.place)}</p>` : ''}${f && f.cal ? `<p class="v13-card-x">${esc((open ? DOES.cardFirst : DOES.cardLast)(f.cal.txt))}${open ? ` (${esc(DOE.short[f.tr])})` : ''}</p>` : ''}${a.state === 'al' ? '' : `<p class="v13-card-x cy-url">${esc(doeUrl(s))}</p>`}<p class="v13-card-h${a.seen ? ' cy-gezien' : ''}">${a.seen ? '✓ ' + esc(DOE.zien.gezien) : esc(s.go ? DOES.homeGo : DOES.home)}</p></div>`;
+      <p class="v13-card-d" id="cydstap"><small>${esc(DOES.cardStep)}</small> ${esc(a.state === 'gedaan' && s.go ? doeIsoDay(a.day).txt + (a.time ? ', ' + a.time.replace(':', '.') + ' uur' : '') : doeIsoDay(a.when).txt)}</p>${a.state === 'gedaan' && !s.go ? `<p class="v13-card-x">✓ ${esc(s.done)}, ${esc(DOES.cardDone)}</p>` : ''}${a.state === 'gedaan' && s.go && a.place ? `<p class="v13-card-d cy-place">${esc(a.place)}</p>` : ''}${f && f.cal ? `<p class="v13-card-x">${esc((open ? DOES.cardFirst : DOES.cardLast)(f.cal.txt))}${open ? ` (${esc(DOE.short[f.tr])})` : ''}</p>` : ''}${f && f.past && f.g && f.g.alt ? `<p class="v13-card-x" id="cydalt">${esc(DOES.cardAlt(f.g.alt.txt))}</p>` : ''}${a.state === 'al' ? '' : `<p class="v13-card-x cy-url">${esc(doeUrl(s))}</p>`}<p class="v13-card-h${a.seen ? ' cy-gezien' : ''}">${a.seen ? '✓ ' + esc(DOE.zien.gezien) : esc(s.go ? DOES.homeGo : DOES.home)}</p></div>`;
   }
   function doeDate(a) {
     const f = doeInfo(a), P = (X13.transfer || {}).past || {}, K = (X13.transfer || {}).key || {}; if (!f) return '';
@@ -4001,6 +4004,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     for (const [k, n] of [['strook', 3], ['nabespreken', 2]]) if (now() >= cyPlanAt(k) && st < n && !(r.auto || {})[k]) { if (st === 1 && !klaar) return; r.auto = Object.assign({}, r.auto, { [k]: 1 }, k === 'strook' ? { nabespreken: 1 } : {}); r.v13end = n; return render('#v13endh'); }
   }
   if (CY) { setInterval(krTick, 100); setInterval(cyEndTick, 250); }
+  // the ticks of a check stay after a reload (grade 1.3b, bug 10): the same draft that an incomplete form keeps, only in this browser; it goes when the form is sent
+  if (CY) document.addEventListener('change', e => { const x = e.target, m = x && x.closest && x.closest('form[data-form="check"]') && /^([ck])-(.+)$/.exec(x.name || ''); if (!m || S.view !== 'check' || !S.run) return; const r = run();
+    if (m[1] === 'c') r.chkDraft = Object.assign({}, r.chkDraft, { [m[2]]: x.value }); else r.confDraft = Object.assign({}, r.confDraft, { [m[2]]: parseInt(x.value, 10) }); saveRun(); });
   document.addEventListener('click', e => { if (S.view !== 'win' || !S.run || !cyRondeOn(S.run) || !e.target.closest) return; const b = e.target.closest('#nu,[data-n],[data-a],[data-kr]'); if (!b) return;
     if (b.id === 'nu') return krZet(0); if (b.dataset.n) return krZet(+b.dataset.n); if (b.dataset.a) return krKies(+b.dataset.a);
     if (/^gen/.test(b.dataset.kr)) return krGen(b.dataset.kr, b.dataset.v); if (b.dataset.kr === 'terug') { const x = krS(); x.t0 = 0; x.van = 0; x.keus = []; krPerf = null; krWas = ''; return render('#nu'); } if (b.dataset.kr === 'door') return krWeg(); });

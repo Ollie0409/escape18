@@ -384,7 +384,7 @@
      "retry": "Welke regel hoort bij het diploma? Staat de opleiding erin?",
      "consequence": "Een verkeerd ja kost iemand een jaar.",
      "hint": "Sami krijgt mbo 4. Lees regel 3.",
-     "explain": "Vwo: mbo, hbo en universiteit. Havo en mbo 4: niet meteen de universiteit. Fysiotherapie heeft een numerus fixus: een plek is niet zeker.",
+     "explain": "Vwo: mbo, hbo en universiteit. Havo en mbo 4: niet meteen de universiteit. Bij deze hogeschool heeft Fysiotherapie een numerus fixus: een plek is niet zeker.",
      "short": "Mails: het juiste diploma?",
      "sheet": "Juiste diploma: Ravi Fysiotherapie, Ravi Sport en bewegen, Lina Software developer, Sami HBO-ICT. Omweg: Lina Informatica, Sami Bewegingswetenschappen.",
      "sources": [
@@ -4024,7 +4024,7 @@
          ]
         ],
         "good": "ja",
-        "why": "Vwo: mbo, hbo en universiteit staan open. Let op: Fysiotherapie heeft een numerus fixus, dus een plek is niet zeker."
+        "why": "Vwo: mbo, hbo en universiteit staan open. Let op: bij deze hogeschool met numerus fixus. Een plek is niet zeker."
        },
        {
         "id": "i3",
@@ -4205,7 +4205,8 @@
      "sources": [
       "roDiplomas",
       "skPropedeuse",
-      "roToelating"
+      "roToelating",
+      "kmHavoVwo"
      ]
     },
     "sum": {
@@ -4255,7 +4256,9 @@
     "_bron": {
      "steps, turbo": "Uit zaak 1 van route-18.json (z1a, z1b, z1c, regels r1 tot r5, kaart.plain, remember), met hun _bron. Geen nieuw feit; dezelfde antwoorden.",
      "guess": "Fabel t2 van zaak 1 ('Havo en dan de uni? Dat kan nooit.') als gok; antwoord uit skPropedeuse en roDiplomas (zie _bron van zaak 1).",
-     "sum": "remember en regels r1 tot r5 van zaak 1."
+     "sum": "remember en regels r1 tot r5 van zaak 1.",
+     "vwo naar mbo": "kmHavoVwo (gelezen 23 december 2026): met een overgangsbewijs naar havo 4, vwo 4 of hoger \"dan kun je meestal doorstromen naar een mbo-4 opleiding\". Een vwo-diploma is hoger; de pagina noemt het diploma zelf niet. Zelfde bron bij m1-veeg, m1-fabels, m4-balie, eindbaas b-vwombo en extra.",
+     "Fysiotherapie": "Niet elke opleiding Fysiotherapie heeft een numerus fixus. Daarom staat er \"bij deze hogeschool\" of \"met een vast aantal plekken\" bij Ravi."
     },
     "shortStep": 0,
     "conf": true
@@ -6204,7 +6207,7 @@
      }
     }
    },
-   "_bron": "Geen nieuw feit: regels van zaak 1 (diploma) en zaak 3 (aanmelddata), roDiplomas, roFixus, roDeadline, roMboAanmelden, roAanmelden. De leerlingen en datums maakt de pagina zelf."
+   "_bron": "Geen nieuw feit: regels van zaak 1 (diploma) en zaak 3 (aanmelddata), roDiplomas, kmHavoVwo, roFixus, roDeadline, roMboAanmelden, roAanmelden. De leerlingen en datums maakt de pagina zelf."
   },
   "_basis": "Lesdata Route 18 v1.3 uit tools/structuur-proef/basis/route-18-v13.json; dit bestand is gemaakt door tools/structuur-proef/maak_lesdata.py. Niet met de hand wijzigen: pas lesdata/cycli.json aan."
  }
