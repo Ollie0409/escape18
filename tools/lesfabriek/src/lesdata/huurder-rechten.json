@@ -884,11 +884,11 @@
     "lines": [
      [
       "r1",
-      "Sinds 1 januari 2026 is er geen maximale huur meer voor huurtoeslag. Dat geldt ook voor jongeren."
+      "Sinds 1 januari 2026 is er geen maximale huur meer om huurtoeslag te krijgen. Dat geldt ook voor jongeren."
      ],
      [
       "r2",
-      "Je krijgt wel toeslag over een deel van je huur. Boven een grens krijg je niet meer."
+      "Er is wel een grens bij het berekenen. Is je huur hoger dan die grens? Over het deel erboven krijg je geen toeslag."
      ],
      [
       "r3",
@@ -896,7 +896,7 @@
      ],
      [
       "r4",
-      "Verandert er iets, zoals je inkomen? Geef het binnen 4 weken door aan Dienst Toeslagen."
+      "Verandert er iets, zoals je inkomen? Geef het meteen door aan Dienst Toeslagen, uiterlijk binnen 4 weken."
      ]
     ]
    },
@@ -1005,9 +1005,9 @@
      },
      "retry": "Lees regel 4. Telt inkomen mee?",
      "hint": "Zoek in de regels wat je doet als er iets verandert.",
-     "explain": "Je inkomen telt mee voor huurtoeslag. Geef het binnen 4 weken door, anders moet je later misschien terugbetalen.",
+     "explain": "Je inkomen telt mee voor huurtoeslag. Geef het meteen door, uiterlijk binnen 4 weken. Anders moet je later misschien terugbetalen.",
      "sources": [
-      "bdWijz",
+      "bdWijzigen",
       "bdInkomen"
      ]
     }
@@ -1023,9 +1023,9 @@
     "1": "Kijk in regel 4: hoeveel weken?",
     "6": "Dat is te lang. Kijk in regel 4."
    },
-   "remember": "Sinds 2026 is er geen maximale huur voor huurtoeslag. Achteraf aanvragen kan, en veranderingen geef je binnen 4 weken door.",
+   "remember": "Sinds 2026 is er geen maximale huur meer om huurtoeslag te krijgen. Achteraf aanvragen kan. Veranderingen geef je meteen door, uiterlijk binnen 4 weken.",
    "teacherNote": "Laat zien waar je huurtoeslag aanvraagt: Mijn toeslagen op toeslagen.nl, met DigiD. Gespreksvraag, goed antwoord: ze denken dat ze er geen recht op hebben.",
-   "teacherDetail": "Sinds 1 januari 2026 is er geen maximale huurgrens meer voor huurtoeslag. De toeslag wordt wel berekend tot een maximale huur: in 2026 € 932,93, en € 498,20 voor jongeren tot 21 jaar. De leeftijdsgrens voor jongeren ging in 2026 van 23 naar 21 jaar. Servicekosten tellen sinds 2026 niet meer mee (Dienst Toeslagen, Huurtoeslag verandert vanaf 2026). Jesse is 22 en valt dus onder de hogere grens; Yara is 19 en valt onder de lagere grens. Voor 2027 meldt Volkshuisvesting Nederland alleen een wijziging voor gasthuishoudens van Oekraïense ontheemden. Aanvragen kan ook achteraf: huurtoeslag over 2025 tot en met 31 december 2026, en daarna steeds tot en met 31 december van het volgende jaar (Dienst Toeslagen, Tot wanneer kan ik toeslag aanvragen?). Wijzigingen geef je binnen 4 weken door (Dienst Toeslagen, Wijzigingen doorgeven). Voor 2027 rekent de toeslag tot een maximale huur van € 959,71, en € 517,14 voor jongeren tot 21 jaar (Regeling huurtoeslaggrenzen 2027, Staatscourant 2026, 39507); de les noemt die bedragen niet. Kamer of zelfstandige woning: zie de les Op kamers.",
+   "teacherDetail": "Sinds 1 januari 2026 is er geen maximale huurgrens meer voor huurtoeslag. De toeslag wordt wel berekend tot een maximale huur: in 2026 € 932,93, en € 498,20 voor jongeren tot 21 jaar. De leeftijdsgrens voor jongeren ging in 2026 van 23 naar 21 jaar. Servicekosten tellen sinds 2026 niet meer mee (Dienst Toeslagen, Huurtoeslag verandert vanaf 2026). Jesse is 22 en valt dus onder de hogere grens; Yara is 19 en valt onder de lagere grens. Voor 2027 meldt Volkshuisvesting Nederland alleen een wijziging voor gasthuishoudens van Oekraïense ontheemden. Aanvragen kan ook achteraf: huurtoeslag over 2025 tot en met 31 december 2026, en daarna steeds tot en met 31 december van het volgende jaar (Dienst Toeslagen, Tot wanneer kan ik toeslag aanvragen?). Wijzigingen geef je binnen 4 weken door. Heeft een wijziging invloed op de hoogte van de toeslag, zoals je inkomen of je huur? Dan moet het meteen (Dienst Toeslagen, Wijzigingen doorgeven). Voor 2027 rekent de toeslag tot een maximale huur van € 959,71, en € 517,14 voor jongeren tot 21 jaar (Regeling huurtoeslaggrenzen 2027, Staatscourant 2026, 39507); de les noemt die bedragen niet. Kamer of zelfstandige woning: zie de les Op kamers.",
    "discuss": [
     "Waarom vragen sommige jongeren geen huurtoeslag aan, terwijl ze er recht op hebben?"
    ]
@@ -1431,13 +1431,13 @@
   "bd2026": {
    "name": "Dienst Toeslagen, Huurtoeslag verandert vanaf 2026: meer mensen krijgen recht op deze toeslag",
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
-   "checked": "2026-11-19",
+   "checked": "2026-12-23",
    "until": "Re-check January 2027"
   },
   "roHt2026": {
    "name": "Rijksoverheid, Meer mensen in aanmerking voor huurtoeslag (24 november 2025)",
    "url": "https://www.rijksoverheid.nl/actueel/nieuws/2025/11/24/meer-mensen-in-aanmerking-huurtoeslag",
-   "checked": "2026-11-19",
+   "checked": "2026-12-23",
    "until": "Re-check January 2027"
   },
   "jlHt2026": {
@@ -1446,10 +1446,10 @@
    "checked": "2026-11-19",
    "until": "Re-check January 2027"
   },
-  "bdWijz": {
+  "bdWijzigen": {
    "name": "Belastingdienst, Wijzigingen doorgeven voor uw toeslag",
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven",
-   "checked": "2026-11-19",
+   "checked": "2026-12-23",
    "until": "No set date"
   },
   "bdInfo": {
