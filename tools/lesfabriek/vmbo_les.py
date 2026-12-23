@@ -55,11 +55,12 @@ def antwoord(q):
     k = q['kind']
     if k == 'tik':
         r = {x[0]: x for x in q['ob'].get('rijen', q['ob'].get('msgs'))}
-        return '; '.join(r[i][2 if 'msgs' in q['ob'] else 1] for i in q['goed'])
+        return '; '.join(r[i][2 if 'msgs' in q['ob'] else 1].rstrip('.') for i in q['goed']) + '.'
     if k == 'sorteer':
-        return '. '.join(f"{b[1]}: " + '; '.join(c[2] for c in q['kaarten'] if c[3] == b[0]) for b in q['bakken'][:1]) + '. De rest: ' + ' of '.join(b[1].lower() for b in q['bakken'][1:]) + '.'
+        per = [f"{b[1].split(':')[0]}: " + '; '.join(c[2].rstrip('.') for c in q['kaarten'] if c[3] == b[0]) + '.' for b in q['bakken']]
+        return ' '.join(per[:-1]) + f" De rest: {q['bakken'][-1][1].split(':')[0].lower()}."
     if k == 'lijn':
-        return ' '.join(f"({v[1]}) " + ', '.join(c[2] for c in q['kaarten'] if c[3] == v[0]) + '.' for v in q['vakken'])
+        return ' > '.join(', '.join(c[2].split(':')[0] for c in q['kaarten'] if c[3] == v[0]) for v in q['vakken']) + '.'
     if k == 'getal':
         return f"{q.get('voor', '')} {q['goed']} {q.get('na', '')}".strip() + '.'
     if k == 'kal':
@@ -77,16 +78,16 @@ def lesplan(L):
     return f"""<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Lesplan {e(L['title'])}</title><style>
 @font-face{{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(../../assets/fonts/Archivo-100_900-normal-0.woff2)}}
 @font-face{{font-family:AH;font-weight:400;src:url(../../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2)}}@font-face{{font-family:AH;font-weight:700;src:url(../../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2)}}
-@page{{size:A4;margin:11mm 13mm}}body{{font:10.6pt/1.33 AH,Arial,sans-serif;color:#10262f;margin:0}}h1{{font:800 21pt/1.05 Archivo;margin:0}}h2{{font:800 11.8pt/1.2 Archivo;word-spacing:.12em;margin:8pt 0 2pt;color:#036b66}}p{{margin:0 0 2pt}}ul{{margin:0;padding-left:13pt}}
-header{{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3pt solid #f2b43c;padding-bottom:5pt}}header p{{font-weight:700;text-align:right}}table{{width:100%;border-collapse:collapse}}td{{padding:2.6pt 5pt 2.6pt 0;border-bottom:.6pt solid #c9d6d3;vertical-align:top}}td:first-child{{white-space:nowrap;font-weight:700;width:38pt}}td:nth-child(2){{font-weight:700;width:92pt}}.an{{font-size:9.2pt;line-height:1.25}}.an td{{padding:1.8pt 5pt 1.8pt 0}}.an td:first-child{{width:88pt}}.an td:nth-child(2){{font-weight:400;width:auto}}
-.t{{display:grid;grid-template-columns:1fr 1fr;gap:0 16pt}}.k{{background:#e8efed;border-radius:5pt;padding:5pt 8pt;margin-top:7pt}}footer{{margin-top:6pt;font-size:9pt;color:#4d6067}}</style></head><body>
+@page{{size:A4;margin:11mm 13mm}}body{{font:11pt/1.28 AH,Arial,sans-serif;color:#10262f;margin:0}}h1{{font:800 21pt/1.05 Archivo;margin:0}}h2{{font:800 11.8pt/1.2 Archivo;word-spacing:.12em;margin:6pt 0 1pt;color:#036b66}}p{{margin:0 0 2pt}}ul{{margin:0;padding-left:13pt}}
+header{{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3pt solid #f2b43c;padding-bottom:5pt}}header p{{font-weight:700;text-align:right}}table{{width:100%;border-collapse:collapse}}td{{padding:2pt 5pt 2pt 0;border-bottom:.6pt solid #c9d6d3;vertical-align:top}}td:first-child{{white-space:nowrap;font-weight:700;width:38pt}}td:nth-child(2){{font-weight:700;width:92pt}}.an{{font-size:10pt;line-height:1.2}}.an td{{padding:1.8pt 5pt 1.8pt 0}}.an td:first-child{{width:88pt}}.an td:nth-child(2){{font-weight:400;width:auto}}
+.t{{display:grid;grid-template-columns:1fr 1fr;gap:0 16pt}}.k{{background:#e8efed;border-radius:5pt;padding:4pt 8pt;margin-top:5pt}}footer{{margin-top:5pt;font-size:10pt;color:#4d6067}}</style></head><body>
 <header><h1>{e(L['kort'])}</h1><p>Lesplan, 45 minuten<br>{e(D['niveau'])}</p></header>
 <div class="t"><div><h2>Leerlingen kunnen straks</h2>{li(D['doelen'])}</div><div><h2>Klaarzetten</h2>{li(D['nodig'])}</div></div>
 <h2>De les</h2><table>{''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in D['plan'])}</table>
 <div class="t"><div><h2>Let op</h2>{li(D['zorg'])}</div><div><h2>Loopt het anders?</h2>{li(D['anders'])}</div></div>
 <h2>Antwoorden</h2><table class="an">{''.join(f"<tr><td>{i + 1}. {e(q['kort'])}</td><td>{e(antwoord(q))}</td></tr>" for i, m in enumerate(L['missies']) for q in m['stappen'])}</table>
-<p class="k"><b>Kluiscode, van boven naar beneden: {kluis}.</b> Ook de extra opdrachten, uitleg en bronnen staan op de docentpagina: voeg #docent toe aan het adres van de les.</p>
-<footer>Escape 18, {e(L['slug'])}/. Concept, nog niet in een klas gespeeld. Feiten gelezen op {e(L['gecontroleerd'])}, te gebruiken tot en met {e(L['geldig'])}. De les verstuurt niets.</footer></body></html>
+<p class="k"><b>Kluiscode, van boven naar beneden: {kluis}.</b> Extra opdrachten, uitleg en bronnen: docentpagina (#docent achter het adres).</p>
+<footer>Escape 18, {e(L['slug'])}/. Concept, nog niet in een klas gespeeld. Feiten gelezen op {e(L['gecontroleerd'])}, te gebruiken tot en met {e(L['geldig'])}.</footer></body></html>
 """
 
 
