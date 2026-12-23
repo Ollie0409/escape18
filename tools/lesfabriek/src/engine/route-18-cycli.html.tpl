@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-Ca+NhCDQqu6Y5Ght/JwXDMIZT9IVgiMjvysyYwfQYAM=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-SmKYUQBBvnxD5jZq0SMgGUU8xKpIy4RaKsDWiDfDSfk=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1111,6 +1111,8 @@ html.v13 .esc-qv .vl-pin{font-size:15px}
 .cy-klasf{display:grid;gap:8px;margin:6px 0 10px;padding:12px;border:2px solid var(--ink);border-radius:12px}.cy-klasf .row{flex-wrap:wrap;align-items:center;gap:8px}.cy-klasf input{width:8em;min-height:48px;text-transform:uppercase;text-align:center;font:800 22px/1 var(--mono);letter-spacing:.14em}
 .cy-skip{display:grid;gap:10px;margin-top:6px;padding:14px;border:3px solid var(--sun);border-radius:14px;background:var(--panel)}.cy-skip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.cy-skipq{margin:0;font-size:22px}.cy-skip .row{flex-wrap:wrap;gap:10px}
 .cy-waitn b{font:800 1.2em/1 var(--mono)}.cy-tk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.cy-tk input{width:7em;text-transform:uppercase;text-align:center;font:700 18px/1 var(--mono);letter-spacing:.12em}
+/* On a phone the bar with Zeker and Gok would cover the cards: there it stands under the task */
+@media (max-width:640px){.cy-stick:has(.v13-confq){position:static;background:none}}
 /* ===== Route 18 cycli v1.1 (concept-afwijking 13, versie 1.1) ===== */
 .cy-doewho{margin:0;font-weight:700}.cy-doewho b{display:inline-block;margin-right:6px;padding:4px 12px;border-radius:99px;background:var(--sun);color:var(--sun-ink)}
 .cy-doebox.esc-wide{width:100%;max-width:none}.cy-doebox{display:flex;flex-direction:column;gap:14px;align-items:stretch}.cy-doeq{margin:0;font-size:clamp(22px,3vw,30px)}
@@ -3049,7 +3051,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     start: i => `Start missie ${i}`, startNote: i => `Druk pas als het bord zegt: open zaak ${i}.`,
     codeL: 'Startcode van het bord', codeNote: 'De code staat op het bord als de missie begint. Hij verandert elke 15 seconden: elke code van het bord werkt.',
     codeBad: 'Deze code werkt niet. Kijk goed naar het bord en typ de code die daar nu staat. Klopt je klascode wel?', codeWait: 'Drie keer een foute code. Kijk goed naar het bord.', codeWaitN: n => `Je kunt het opnieuw proberen over ${n} seconden.`, codeAgain: 'Je kunt weer een code typen.',
-    skipQ: (a, m) => { const n = Array.from({ length: m - a }, (x, i) => a + 1 + i); return `Je slaat missie ${n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1]} over. Zeker?`; }, skipNote: 'Het cijfer van die missies krijg je toch. Klopt de code niet? Ga dan terug en typ hem opnieuw.', skipYes: 'Ja, sla over', skipNo: 'Nee, typ de code opnieuw',
+    skipQ: (a, m) => { const n = Array.from({ length: m - a }, (x, i) => a + 1 + i); return `Je slaat missie ${n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1]} over. Zeker?`; }, skipNote: 'Het cijfer van die missies krijg je toch. Klopt het niet? Vergelijk eerst je klascode met het bord.', skipYes: 'Ja, sla over', skipNo: 'Nee, typ de code opnieuw',
     klasIs: 'Klascode op deze laptop', klasEdit: 'Verkeerd? Pas de klascode aan', klasL: 'Klascode van het bord', klasSave: 'Bewaar klascode', klasBack: 'Terug', klasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers. Kijk op het bord.', klasNone: 'Nog geen klascode. Typ de klascode van het bord.',
     klasNote: 'De startcode hoort bij de klascode. Staat de klascode hier anders dan op het bord, dan werkt de startcode niet. Je voortgang blijft staan.', klasHelp: 'Staat op het bord. 5 tekens.', klasStartErr: 'Typ de klascode van het bord. Een klascode heeft 5 tekens: letters en cijfers.', klasSaved: k => `Klascode is nu ${k}.`,
     tKlasL: 'Klascode van de laptops', tKlasGo: 'Toon de codes', tKlasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers.', tCodesFor: k => `Startcodes voor klascode ${k} als het bord niet werkt (lees de code voor als de missie begint):`,
@@ -3638,7 +3640,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
   // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----
-  function cyLose() { const x = v13Dbl() ? Math.min(BS.score, (BOSS.points || 10) * bossMult() * 2) : 0; BS.score -= x; BS.lost = x; }
+  function cyLose() { BS.streak++; const m = bossMult(); BS.streak--; const x = v13Dbl() ? Math.min(BS.score, (BOSS.points || 10) * m * 2) : 0; BS.score -= x; BS.lost = x; } // m: the bonus that a right answer would have had now
   // The rules of the boss in short lines (the engine has more; a slow pair needs a minute and a half to read them)
   const CYB = { bxRuleCap: a => `Goed: ${a} seconden erbij en punten.`, bxRules: (a, b, c) => ['', `Fout: ${b} of ${c} seconden eraf. Gokken loont niet.`, ''], bxRuleForms: 'Onderweg: een nepmail, een tijdlijn en een schuif.', bxCalc: (b, p, x, tot) => `${tot} seconden: ${b}, plus ${p} per ster.`, bxNoRec: '',
     v13DblRule: s => `Eindsprint, de laatste ${s} seconden: goed telt dubbel. Fout? Dan gaan die punten eraf.` };

@@ -243,12 +243,16 @@ if (RUN('N')) { const out = {};
     await page.locator('#klas').fill('kq7mb'); await tap(page, 'form[data-form="start"] button[type="submit"]'); await playCheck(page, L, 4, P0, C, 'start');
     ok(await page.locator('#cyklasv').textContent() === 'KQ7MB', 'N: het briefscherm toont de klascode van deze laptop'); out.shown = await page.locator('#cyklas').textContent();
     const sess0 = await page.evaluate(() => JSON.parse(sessionStorage.getItem('e18-route-18-run')).d.run.session);
-    const board = await page.evaluate(() => window.E18_CYCLI.code(1, 0, 'KQ7MP')); await page.locator('#cycode').fill(String(board)); await tap(page, '#cystart');
+    // the start code of another class: not a code here, or a code of a later mission; both messages name the class code
+    const [bad, later] = await page.evaluate(() => { const x = ['KQ7MP', 'A2B3C', '48213', 'KQ7MN', 'BCD23', 'XY456', 'PQR78', 'M2N3P', 'ZT49W', 'HJK56'].flatMap(s => Array.from({ length: 14 }, (y, k) => window.E18_CYCLI.code(1, k, s))), f = c => window.E18_CYCLI.find(c); return [x.find(c => !f(c)), x.find(c => f(c) && f(c).m > 0)]; });
+    ok(!!bad && !!later, 'N: codes van een andere klas gevonden'); await page.locator('#cycode').fill(String(bad)); await tap(page, '#cystart');
     ok((await state(page)).view === 'brief' && /werkt niet/.test(await page.locator('#cycodeerr').textContent()) && /klascode/i.test(await page.locator('#cycodeerr').textContent()), 'N: de startcode van een andere klascode werkt niet en de melding noemt de klascode'); out.err = await page.locator('#cycodeerr').textContent();
+    await page.locator('#cycode').fill(String(later)); await tap(page, '#cystart'); ok(await page.locator('#cyskip').count() === 1 && /klascode/.test(await page.locator('#cyskip').textContent()), 'N: een code van een latere missie: eerst de vraag, met de klascode'); await tap(page, '#cyskipno'); if (await page.locator('#cyskip').count()) out.skipStill = true; ok(!out.skipStill && (await state(page)).view === 'brief', 'N: Nee: terug naar de code');
     await tap(page, '#cyklasedit'); await page.locator('#cyklasin').fill('AB'); await page.locator('#cyklassave').click(); ok(await page.locator('#cyklaserr').count() === 1 && (await page.evaluate(() => window.E18_CYCLI.seed())) === 'KQ7MB', 'N: een verkeerde klascode wordt niet bewaard');
     await page.locator('#cyklasin').fill('kq7mp'); await page.locator('#cyklassave').click();
     ok(await page.locator('#cyklasv').textContent() === 'KQ7MP' && (await state(page)).view === 'brief', 'N: klascode aangepast naar KQ7MP');
     const sess1 = await page.evaluate(() => JSON.parse(sessionStorage.getItem('e18-route-18-run')).d.run.session); ok(sess0 === sess1, 'N: dezelfde sessie, voortgang blijft');
+    const board = await page.evaluate(() => window.E18_CYCLI.code(1, 0, 'KQ7MP'));
     await page.locator('#cycode').fill(String(board)); await tap(page, '#cystart'); ok((await state(page)).view === 'mis' && (await state(page)).ri === 0, 'N: na het aanpassen opent de startcode van het bord missie 1'); res.N1 = { errors: errs }; await ctx.close(); }
   { const { ctx, page, errs, C } = await open('N2', {}, '?klas=KQ7MB&missie=600'); await toBrief(page, C, P0); const sess0 = await page.evaluate(() => JSON.parse(sessionStorage.getItem('e18-route-18-run')).d.run.session);
     await playMission(page, 0, P0, C); await tap(page, '#cynext'); const s0 = await state(page); ok(s0.lock[0] === 'open' && s0.digits[0] === '4' && s0.ri === 1, 'N: missie 1 klaar, nu op het briefscherm van missie 2');
