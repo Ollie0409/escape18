@@ -1,0 +1,128 @@
+{
+ "les": "studiefinanciering",
+ "onthoud": "Regel het zelf bij DUO, op tijd. En wat je leent, betaal je terug.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Fatma verdient goed met haar bijbaan. Waar hangt haar aanvullende beurs vooral van af?",
+   "opties": [
+    "Van haar eigen loon",
+    "Van het inkomen van haar ouders",
+    "Van haar cijfers op het examen",
+    "Van de huur van haar nieuwe kamer"
+   ],
+   "goed": 2,
+   "waarom": "De aanvullende beurs hangt vooral af van wat je ouders verdienen. DUO raadt aan om hem altijd aan te vragen.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Ze verdient zelf goed, dus dat lijkt logisch. Maar DUO kijkt vooral naar het inkomen van je ouders, en ook naar broers en zussen."
+   },
+   "bron": [
+    "duoAanvullend",
+    "roHo"
+   ],
+   "basis": "vervolgcheck/F2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Woon je bij je ouders, dan is de basisbeurs in 2027 € 134,45 per maand. Hoeveel is hij als je uitwonend bent?",
+   "opties": [
+    "€ 134,45, dus even veel",
+    "€ 185,10",
+    "€ 335,10",
+    "€ 634,45"
+   ],
+   "goed": 3,
+   "waarom": "Uitwonend krijg je € 335,10 per maand. Dat is € 200,65 meer. Je moet dan wel op je nieuwe adres staan bij de gemeente.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "Zo hoog is hij niet. Reken dus vooraf uit hoeveel je zelf moet bijleggen voor je kamer."
+   },
+   "bron": [
+    "duoBedragen"
+   ],
+   "basis": "eigen: tabel basisbeurs 2027",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Bas stopt op 15 maart met zijn studie. In april werkt zijn reisproduct nog bij het poortje. Mag hij ermee reizen?",
+   "opties": [
+    "Nee, vanaf 1 april mag het niet meer",
+    "Ja, zolang zijn kaart nog werkt",
+    "Ja, tot het einde van het studiejaar",
+    "Nee, vanaf 15 maart mocht het al niet meer"
+   ],
+   "goed": 1,
+   "waarom": "Vanaf de 1e van de maand na het stoppen mag je niet meer reizen. Zet je reisproduct zelf stop, uiterlijk op de 10e.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Het poortje gaat open, dus het lijkt goed. Maar DUO rekent het later toch: dan heb je een ov-schuld."
+   },
+   "bron": [
+    "duoStop",
+    "duoOvschuld"
+   ],
+   "basis": "vervolgcheck/F5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Daan kreeg op het hbo aanvullende beurs, vanaf zijn eerste maand, 8 maanden lang. Hij stopt en haalt geen diploma. Welk deel mag hij sowieso houden?",
+   "opties": [
+    "Niets, hij betaalt alles terug",
+    "De helft van alles",
+    "Alles, want een beurs is gratis",
+    "De eerste 5 maanden"
+   ],
+   "goed": 4,
+   "waarom": "De eerste 5 maanden aanvullende beurs zijn altijd een gift. De rest wordt pas een gift met een diploma binnen 10 jaar.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Voor de meeste beurzen geldt: geen diploma, dan terugbetalen. De eerste 5 maanden aanvullende beurs zijn de uitzondering."
+   },
+   "bron": [
+    "duoGift",
+    "roHo"
+   ],
+   "basis": "vervolgcheck/F3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Bilal gaat bij zijn tante wonen, dicht bij zijn opleiding. Hij schrijft zich daar in bij de gemeente en slaapt er elke nacht. Welke basisbeurs past meestal?",
+   "opties": [
+    "Thuiswonend, want een tante is familie",
+    "Thuiswonend, want hij huurt geen eigen kamer",
+    "Uitwonend, want hij woont en staat daar echt",
+    "Uitwonend, maar pas na een heel jaar op dat adres"
+   ],
+   "goed": 3,
+   "waarom": "Het gaat om twee dingen: je staat op een ander adres dan je ouders, en je woont daar echt. Zet het zelf in Mijn DUO.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Bij familie wonen voelt als thuis. Maar DUO kijkt naar het adres van je ouders, niet naar dat van je tante."
+   },
+   "bron": [
+    "duoUitwonend",
+    "wsf15"
+   ],
+   "basis": "transfer/T3",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Zet DUO in je agenda",
+  "stap": "Open de pagina en zoek hoe lang van tevoren je studiefinanciering aanvraagt. Tel terug vanaf de start van je opleiding. Zet op die dag: \"DUO aanvragen, ook de aanvullende beurs\".",
+  "link": {
+   "url": "https://duo.nl/particulier/studiefinanciering/aanvragen.jsp",
+   "tekst": "Studiefinanciering aanvragen (DUO)"
+  },
+  "zonder": "Zoek het samen op het bord en schrijf je datum op papier. Nog geen DigiD? Schrijf dat erbij.",
+  "bron": [
+   "duoAanvragen"
+  ],
+  "docent": "DUO schrijft: vraag het liefst minstens 8 weken van tevoren aan."
+ }
+}

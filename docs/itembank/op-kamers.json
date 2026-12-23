@@ -1,0 +1,1261 @@
+{
+ "les": "op-kamers",
+ "titel": "Op kamers",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "bdKan": {
+   "naam": "Belastingdienst, kan ik huurtoeslag krijgen",
+   "url": "https://belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/kan-ik-huurtoeslag-krijgen",
+   "gecontroleerd": "2026-11-06"
+  },
+  "bdStudent": {
+   "naam": "Belastingdienst, Ik woon op kamers: kan ik huurtoeslag krijgen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/student-op-kamers-huurtoeslag",
+   "gecontroleerd": "2026-11-06"
+  },
+  "bdWoningen": {
+   "naam": "Belastingdienst, voor welke woningen kan ik huurtoeslag krijgen",
+   "url": "https://belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/voor-welke-woningen-huurtoeslag",
+   "gecontroleerd": "2026-11-06"
+  },
+  "duoUitwonend": {
+   "naam": "DUO, uitwonend",
+   "url": "https://duo.nl/particulier/studiefinanciering/uitwonend.jsp",
+   "gecontroleerd": "2026-11-06"
+  },
+  "fhdHuur": {
+   "naam": "Fraudehelpdesk, Woonplek gevonden? Check voordat je huurt",
+   "url": "https://www.fraudehelpdesk.nl/campagnes/een-dak-boven-je-hoofd-of-van-je-centen-beroofd/",
+   "gecontroleerd": "2026-11-06"
+  },
+  "fhdSlachtoffer": {
+   "naam": "Fraudehelpdesk, Slachtoffer geworden, wat nu?",
+   "url": "https://www.fraudehelpdesk.nl/slachtoffer-geworden-wat-nu/",
+   "gecontroleerd": "2026-11-06"
+  },
+  "rdamVerhuis": {
+   "naam": "Gemeente Rotterdam, verhuizing doorgeven",
+   "url": "https://www.rotterdam.nl/verhuizing-doorgeven",
+   "gecontroleerd": "2026-11-06"
+  },
+  "roBorg": {
+   "naam": "Rijksoverheid, woning huren waarborgsom",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
+   "gecontroleerd": "2026-11-06"
+  },
+  "roVerhuis": {
+   "naam": "Rijksoverheid, hoe kan ik mijn verhuizing doorgeven",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/gemeenten/hoe-kan-ik-mijn-verhuizing-doorgeven-aan-de-gemeente",
+   "gecontroleerd": "2026-11-06"
+  },
+  "roVerhuisProduct": {
+   "naam": "Rijksoverheid, verhuizing melden",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/gemeenten/hoe-kan-ik-mijn-verhuizing-doorgeven-aan-de-gemeente",
+   "gecontroleerd": "2026-11-06"
+  },
+  "vhnBorg": {
+   "naam": "Volkshuisvesting Nederland, waarborgsom",
+   "url": "https://www.volkshuisvestingnederland.nl/onderwerpen/huurbescherming-en-huurcontracten/waarborgsom",
+   "gecontroleerd": "2026-11-06"
+  },
+  "wgv261b": {
+   "naam": "Wet goed verhuurderschap, Stb. 2023, 103 (art. 7:261b BW)",
+   "url": "https://zoek.officielebekendmakingen.nl/dossier/stb-2023-103.pdf",
+   "gecontroleerd": "2026-11-06"
+  },
+  "wsf15": {
+   "naam": "Wet studiefinanciering 2000, art. 1.5 lid 1",
+   "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0011453&hoofdstuk=1&artikel=1.5",
+   "gecontroleerd": "2026-11-06"
+  }
+ },
+ "items": [
+  {
+   "id": "op-kamers/parallel/C1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Rachid ziet een kamer online. Tien anderen willen hem ook. Bekijken mag pas als Rachid eerst de borg betaalt. Wat doet Rachid?",
+   "opties": [
+    [
+     "a",
+     "De borg meteen betalen, anders is de kamer weg"
+    ],
+    [
+     "b",
+     "De helft van de borg betalen, zodat de man wacht"
+    ],
+    [
+     "c",
+     "Pas betalen na bekijken en checken van de kamer"
+    ],
+    [
+     "d",
+     "Pas betalen als hij een adres en foto's krijgt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Kun je de kamer niet eerst bekijken? Dan betaal je niets. Ook een deel ben je kwijt als het nep is. Een adres bewijst niets.",
+   "bronnen": [
+    "fhdHuur"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/C1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ilse vindt een kamer via een appgroep. Bekijken kan pas over een maand, zegt de verhuurder. Ze moet nu de eerste huur overmaken. Wat doet Ilse?",
+   "opties": [
+    [
+     "a",
+     "Niets betalen tot ze de kamer heeft gezien en gecheckt"
+    ],
+    [
+     "b",
+     "Nu betalen, want de eerste huur is lager dan een borg"
+    ],
+    [
+     "c",
+     "Nu betalen, want de verhuurder klonk aan de telefoon aardig"
+    ],
+    [
+     "d",
+     "De helft nu betalen en de rest na het bekijken"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Eerst kijken en checken, dan pas betalen. Dat geldt voor de borg en ook voor de eerste huur. Een vriendelijke toon bewijst niets.",
+   "bronnen": [
+    "fhdHuur"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/C2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Kees huurt een kamer. De kale huur is € 525. De servicekosten zijn € 75. Hoeveel borg mag de verhuurder hoogstens vragen?",
+   "opties": [
+    [
+     "a",
+     "€ 1.200"
+    ],
+    [
+     "b",
+     "€ 1.575"
+    ],
+    [
+     "c",
+     "€ 1.050"
+    ],
+    [
+     "d",
+     "€ 1.800"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "De borg is hoogstens 2 keer de kale huur. Servicekosten tellen niet mee. 2 × € 525 = € 1.050. Dit geldt voor contracten vanaf 1 juli 2023.",
+   "bronnen": [
+    "roBorg",
+    "vhnBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/C2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sara krijgt een huurcontract. De kale huur is € 580. De servicekosten zijn € 90. Hoeveel borg mag de verhuurder hoogstens vragen?",
+   "opties": [
+    [
+     "a",
+     "€ 1.340"
+    ],
+    [
+     "b",
+     "€ 1.740"
+    ],
+    [
+     "c",
+     "€ 2.010"
+    ],
+    [
+     "d",
+     "€ 1.160"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je rekent alleen met de kale huur. 2 × € 580 = € 1.160. Wie de servicekosten meetelt, komt op € 1.340. Dat is te veel.",
+   "bronnen": [
+    "roBorg",
+    "vhnBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/C3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ayoub verhuist op 22 april naar een andere gemeente. Uiterlijk wanneer geeft hij dat door aan zijn nieuwe gemeente?",
+   "opties": [
+    [
+     "a",
+     "22 april"
+    ],
+    [
+     "b",
+     "22 mei"
+    ],
+    [
+     "c",
+     "27 mei"
+    ],
+    [
+     "d",
+     "27 april"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je mag het doorgeven vanaf 4 weken voor je verhuisdag. Uiterlijk 5 dagen erna moet het. 22 april plus 5 dagen is 27 april.",
+   "bronnen": [
+    "roVerhuis",
+    "roVerhuisProduct",
+    "rdamVerhuis"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/C3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Mila verhuist op 14 maart naar een kamer in een andere stad. Uiterlijk wanneer geeft ze dat door aan haar nieuwe gemeente?",
+   "opties": [
+    [
+     "a",
+     "19 maart"
+    ],
+    [
+     "b",
+     "14 maart"
+    ],
+    [
+     "c",
+     "14 april"
+    ],
+    [
+     "d",
+     "19 april"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je hebt tot 5 dagen na je verhuisdag. 14 maart plus 5 dagen is 19 maart. Een maand de tijd heb je niet.",
+   "bronnen": [
+    "roVerhuis",
+    "roVerhuisProduct",
+    "rdamVerhuis"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/C4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Yara huurt een kamer met een eigen slot en een eigen wastafel. Keuken, wc en douche deelt ze met drie anderen. Krijgt ze dan meestal huurtoeslag?",
+   "opties": [
+    [
+     "a",
+     "Ja, want haar kamer heeft een eigen slot en wastafel"
+    ],
+    [
+     "b",
+     "Ja, want ze is 18 jaar en ze betaalt zelf de huur"
+    ],
+    [
+     "c",
+     "Nee, meestal niet, want ze deelt keuken en wc"
+    ],
+    [
+     "d",
+     "Nee, maar wel zodra ze 21 jaar of ouder is"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Huurtoeslag krijg je meestal alleen voor een zelfstandige woning. Deel je keuken, wc of douche? Dan is het geen zelfstandige woning. Je leeftijd verandert daar niets aan.",
+   "bronnen": [
+    "bdWoningen",
+    "bdStudent"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/C4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Bram heeft een eigen keuken en een eigen wc. De douche deelt hij met een huisgenoot. Krijgt hij dan meestal huurtoeslag?",
+   "opties": [
+    [
+     "a",
+     "Ja, want hij heeft een eigen keuken en een wc"
+    ],
+    [
+     "b",
+     "Nee, meestal niet, want hij deelt de douche"
+    ],
+    [
+     "c",
+     "Ja, want een douche delen telt niet mee"
+    ],
+    [
+     "d",
+     "Nee, maar wel als hij er een jaar woont"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een zelfstandige woning heeft ook een eigen douche of bad. Die eis geldt sinds 1 maart 2024. Bram deelt de douche, dus meestal geen huurtoeslag.",
+   "bronnen": [
+    "bdWoningen",
+    "bdKan"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Kevin krijgt een video van een kamer. Langskomen kan niet. Hij moet eerst € 150 betalen om de kamer vast te houden. Wat doet Kevin?",
+   "opties": [
+    [
+     "a",
+     "Die € 150 betalen, want dat is maar een klein bedrag"
+    ],
+    [
+     "b",
+     "Betalen, want in de video ziet de kamer er echt uit"
+    ],
+    [
+     "c",
+     "Niets betalen voordat hij de kamer zelf heeft bekeken"
+    ],
+    [
+     "d",
+     "Eerst betalen en daarna vragen om het adres van de kamer"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Kun je de kamer niet bekijken? Dan huur je hem niet. Ook een klein bedrag ben je kwijt als het nep is.",
+   "bronnen": [
+    "fhdHuur"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "De verhuurder van Esra stuurt al een huurcontract. Ze kan de kamer niet zien, want hij is op reis. Ze moet de borg nu betalen. Wat doet Esra?",
+   "opties": [
+    [
+     "a",
+     "Betalen, want een contract maakt het officieel"
+    ],
+    [
+     "b",
+     "Niets betalen voordat ze de kamer heeft bekeken"
+    ],
+    [
+     "c",
+     "Betalen, want ze kan de borg later terugvragen"
+    ],
+    [
+     "d",
+     "Eerst de helft betalen en de rest bij de sleutel"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Ook met een contract geldt: eerst bekijken en checken, dan pas betalen. Is het nep? Dan krijg je je borg niet terug.",
+   "bronnen": [
+    "fhdHuur"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Dewi huurt een kamer. De kale huur is € 610. De servicekosten zijn € 40. Hoeveel borg mag de verhuurder hoogstens vragen?",
+   "opties": [
+    [
+     "a",
+     "€ 1.300"
+    ],
+    [
+     "b",
+     "€ 1.220"
+    ],
+    [
+     "c",
+     "€ 1.830"
+    ],
+    [
+     "d",
+     "€ 1.950"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "De borg is hoogstens 2 keer de kale huur. 2 × € 610 = € 1.220. De servicekosten tellen niet mee.",
+   "bronnen": [
+    "roBorg",
+    "vhnBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Thijs krijgt een contract. De kale huur is € 545. De servicekosten zijn € 65. Hoeveel borg mag de verhuurder hoogstens vragen?",
+   "opties": [
+    [
+     "a",
+     "€ 1.635"
+    ],
+    [
+     "b",
+     "€ 1.830"
+    ],
+    [
+     "c",
+     "€ 1.220"
+    ],
+    [
+     "d",
+     "€ 1.090"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Reken alleen met de kale huur: 2 × € 545 = € 1.090. Met servicekosten erbij kom je op € 1.220. Dat is te veel.",
+   "bronnen": [
+    "roBorg",
+    "vhnBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Lucas verhuist op 6 juni naar een studio in een andere stad. Uiterlijk wanneer geeft hij dat door aan zijn nieuwe gemeente?",
+   "opties": [
+    [
+     "a",
+     "6 juli"
+    ],
+    [
+     "b",
+     "11 juni"
+    ],
+    [
+     "c",
+     "6 juni"
+    ],
+    [
+     "d",
+     "11 juli"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je hebt tot 5 dagen na je verhuisdag. 6 juni plus 5 dagen is 11 juni. Eerder mag ook, vanaf 4 weken ervoor.",
+   "bronnen": [
+    "roVerhuis",
+    "roVerhuisProduct",
+    "rdamVerhuis"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Nadia verhuist op 18 november naar een kamer. Uiterlijk wanneer geeft ze dat door aan haar nieuwe gemeente?",
+   "opties": [
+    [
+     "a",
+     "18 november"
+    ],
+    [
+     "b",
+     "18 december"
+    ],
+    [
+     "c",
+     "23 december"
+    ],
+    [
+     "d",
+     "23 november"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Uiterlijk 5 dagen na je verhuisdag. 18 november plus 5 dagen is 23 november. Te laat? Dan kan de gemeente een boete geven.",
+   "bronnen": [
+    "roVerhuis",
+    "roVerhuisProduct",
+    "rdamVerhuis"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Mehmet huurt een kamer met een eigen wc en douche. De keuken deelt hij met vier huisgenoten. Hij woont er al een jaar. Krijgt hij meestal huurtoeslag?",
+   "opties": [
+    [
+     "a",
+     "Ja, want hij heeft een eigen wc en douche"
+    ],
+    [
+     "b",
+     "Ja, want hij woont er al langer dan een jaar"
+    ],
+    [
+     "c",
+     "Nee, maar wel zodra hij 21 jaar oud is"
+    ],
+    [
+     "d",
+     "Nee, meestal niet, want hij deelt de keuken"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Een zelfstandige woning heeft een eigen keuken. Mehmet deelt de keuken, dus meestal geen huurtoeslag. Hoe lang je er woont, telt niet.",
+   "bronnen": [
+    "bdWoningen",
+    "bdStudent"
+   ]
+  },
+  {
+   "id": "op-kamers/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Kofi heeft een eigen keuken en een eigen douche. De wc deelt hij met een huisgenoot. Krijgt hij dan meestal huurtoeslag?",
+   "opties": [
+    [
+     "a",
+     "Nee, meestal niet, want hij deelt de wc"
+    ],
+    [
+     "b",
+     "Ja, want hij heeft een eigen keuken en douche"
+    ],
+    [
+     "c",
+     "Ja, want een gedeelde wc telt niet mee"
+    ],
+    [
+     "d",
+     "Nee, maar wel als hij gaat studeren"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Voor een zelfstandige woning heb je ook een eigen wc nodig. Kofi deelt de wc, dus meestal geen huurtoeslag.",
+   "bronnen": [
+    "bdWoningen",
+    "bdStudent"
+   ]
+  },
+  {
+   "id": "op-kamers/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Welke zin in een kameradvertentie of chat is een signaal van oplichting?",
+   "opties": [
+    [
+     "a",
+     "De verhuurder antwoordt snel en heel vriendelijk"
+    ],
+    [
+     "b",
+     "Je kunt de kamer niet eerst gaan bekijken"
+    ],
+    [
+     "c",
+     "De advertentie noemt een straat en nummer"
+    ],
+    [
+     "d",
+     "In de advertentie staan mooie nieuwe foto's"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Niet kunnen kijken is een signaal van oplichting. Moet je dan ook eerst betalen? Betaal niets. Een adres of een vriendelijke toon bewijst niets.",
+   "bronnen": [
+    "fhdHuur"
+   ]
+  },
+  {
+   "id": "op-kamers/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "De kale huur is € 590. De servicekosten zijn € 110. Hoeveel borg mag de verhuurder hoogstens vragen?",
+   "opties": [
+    [
+     "a",
+     "€ 1.400"
+    ],
+    [
+     "b",
+     "€ 1.770"
+    ],
+    [
+     "c",
+     "€ 1.180"
+    ],
+    [
+     "d",
+     "€ 2.100"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "De borg is hoogstens 2 keer de kale huur. 2 × € 590 = € 1.180. Servicekosten tellen niet mee.",
+   "bronnen": [
+    "roBorg",
+    "vhnBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "op-kamers/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Je gaat weg uit je kamer. De verhuurder haalt € 80 van je borg af voor schade. Wanneer krijg je de rest uiterlijk terug?",
+   "opties": [
+    [
+     "a",
+     "Binnen 14 dagen na het einde van de huur"
+    ],
+    [
+     "b",
+     "Binnen 3 maanden na het einde van de huur"
+    ],
+    [
+     "c",
+     "Zodra de nieuwe huurder zijn borg betaalt"
+    ],
+    [
+     "d",
+     "Binnen 30 dagen na het einde van de huur"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Gaan er kosten af? Dan krijg je de rest binnen 30 dagen. De verhuurder moet schriftelijk uitleggen welke kosten eraf gaan. Gaat er niets af? Dan binnen 14 dagen.",
+   "bronnen": [
+    "roBorg",
+    "vhnBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "op-kamers/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Ezra verhuist op 20 mei van Rivierdam naar Heuvelstad. Bij wie en uiterlijk wanneer geeft hij dat door?",
+   "opties": [
+    [
+     "a",
+     "Bij Heuvelstad, uiterlijk 25 mei"
+    ],
+    [
+     "b",
+     "Bij Rivierdam, uiterlijk 25 mei"
+    ],
+    [
+     "c",
+     "Bij Heuvelstad, uiterlijk 20 juni"
+    ],
+    [
+     "d",
+     "Bij zijn verhuurder, uiterlijk 25 mei"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je geeft het door aan de gemeente waar je gaat wonen. Dat moet uiterlijk 5 dagen na je verhuisdag. Online kan dat met DigiD.",
+   "bronnen": [
+    "roVerhuis",
+    "roVerhuisProduct",
+    "rdamVerhuis"
+   ]
+  },
+  {
+   "id": "op-kamers/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Tweede zin uitleg telt 22 woorden. Splits: 'Die heeft vier dingen voor jou alleen. Een deur met slot, keuken, wc en douche of bad.'"
+   ],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira huurt een kamer met een deur die op slot kan. Ze heeft een eigen keuken en douche. De wc deelt ze met een huisgenoot. Krijgt ze meestal huurtoeslag?",
+   "opties": [
+    [
+     "a",
+     "Ja, want ze heeft een eigen keuken en een douche"
+    ],
+    [
+     "b",
+     "Ja, want haar kamer heeft een deur met slot"
+    ],
+    [
+     "c",
+     "Meestal niet, want ze deelt de wc met iemand"
+    ],
+    [
+     "d",
+     "Nee, pas na een jaar huren op dat adres"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Huurtoeslag krijg je meestal alleen voor een zelfstandige woning. Een zelfstandige woning heeft voor jou alleen: een deur die op slot kan, een keuken, een wc en een douche of bad. Amira deelt de wc. Dus is het geen zelfstandige woning.",
+   "bronnen": [
+    "bdWoningen",
+    "bdKan"
+   ]
+  },
+  {
+   "id": "op-kamers/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Eerste zin uitleg telt 21 woorden. Splits na 'ouders': 'Je moet daar ook echt wonen.'"
+   ],
+   "vraag": "Fatima woont echt op kamers. Bij de gemeente staat ze nog bij haar ouders. Ze wil de basisbeurs voor uitwonend van DUO. Wat moet ze doen?",
+   "opties": [
+    [
+     "a",
+     "Haar huurcontract naar DUO sturen, dan is het geregeld"
+    ],
+    [
+     "b",
+     "Niets, want DUO ziet vanzelf dat ze op kamers woont"
+    ],
+    [
+     "c",
+     "Haar oude gemeente vragen om DUO een brief te sturen"
+    ],
+    [
+     "d",
+     "Verhuizing doorgeven en in Mijn DUO uitwonend kiezen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Uitwonend ben je als je bij de gemeente op een ander adres staat dan je ouders, en daar ook echt woont. Fatima geeft haar verhuizing door aan haar nieuwe gemeente. In Mijn DUO zet ze dan zelf dat ze uitwonend is.",
+   "bronnen": [
+    "duoUitwonend",
+    "wsf15",
+    "roVerhuis"
+   ]
+  },
+  {
+   "id": "op-kamers/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yara huurt een kamer. De kale huur is € 380. De servicekosten zijn € 90. Hoeveel borg mag de verhuurder hoogstens vragen?",
+   "opties": [
+    [
+     "a",
+     "€ 940"
+    ],
+    [
+     "b",
+     "€ 760"
+    ],
+    [
+     "c",
+     "€ 1.140"
+    ],
+    [
+     "d",
+     "€ 470"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was misschien zeker van € 940. Maar de borg is hoogstens 2 keer de kale huur. Servicekosten tellen niet mee. 2 × € 380 = € 760.",
+   "bronnen": [
+    "roBorg",
+    "vhnBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "op-kamers/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Bilal gaat uit zijn kamer. Er is geen schade en alles is betaald. Er gaat niets van zijn borg af. Wanneer moet hij zijn borg uiterlijk terug hebben?",
+   "opties": [
+    [
+     "a",
+     "Binnen 30 dagen na het einde"
+    ],
+    [
+     "b",
+     "Als de volgende huurder er woont"
+    ],
+    [
+     "c",
+     "Binnen 3 maanden na het einde"
+    ],
+    [
+     "d",
+     "Binnen 14 dagen na het einde"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je dacht misschien: 30 dagen. Dat geldt alleen als er kosten afgaan. Gaat er niets af? Dan krijg je je borg binnen 14 dagen terug.",
+   "bronnen": [
+    "roBorg",
+    "vhnBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "op-kamers/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Femke verhuist op 22 april van Dorpsveen naar Zeestad. Bij welke gemeente geeft ze dit door, en uiterlijk wanneer?",
+   "opties": [
+    [
+     "a",
+     "Bij Dorpsveen, uiterlijk 27 april"
+    ],
+    [
+     "b",
+     "Bij Zeestad, uiterlijk 22 mei"
+    ],
+    [
+     "c",
+     "Bij Zeestad, uiterlijk 27 april"
+    ],
+    [
+     "d",
+     "Bij Dorpsveen, uiterlijk 22 mei"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je geeft het door aan de gemeente waar je gaat wonen. Dat moet uiterlijk 5 dagen na je verhuisdag. Een maand is te laat.",
+   "bronnen": [
+    "roVerhuis",
+    "rdamVerhuis"
+   ]
+  },
+  {
+   "id": "op-kamers/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Ruben woont echt op kamers. Bij de gemeente staat hij nog op het adres van zijn ouders. Welke basisbeurs krijgt hij van DUO?",
+   "opties": [
+    [
+     "a",
+     "Uitwonend, want hij woont op kamers"
+    ],
+    [
+     "b",
+     "Thuiswonend, want zo staat hij ingeschreven"
+    ],
+    [
+     "c",
+     "Uitwonend, als zijn ouders dat melden"
+    ],
+    [
+     "d",
+     "Geen beurs, want zijn adres is fout"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was misschien zeker: hij woont toch op kamers? Maar uitwonend ben je pas als je bij de gemeente op een ander adres staat dan je ouders. En je moet daar ook echt wonen.",
+   "bronnen": [
+    "duoUitwonend",
+    "wsf15"
+   ]
+  },
+  {
+   "id": "op-kamers/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Mila huurt een kamer met eigen slot en eigen douche. De keuken en wc deelt ze. De kamer is niet aangewezen. Krijgt ze meestal huurtoeslag?",
+   "opties": [
+    [
+     "a",
+     "Ja, want ze heeft een eigen douche"
+    ],
+    [
+     "b",
+     "Ja, want haar kamer gaat op slot"
+    ],
+    [
+     "c",
+     "Nee, want ze deelt keuken en wc"
+    ],
+    [
+     "d",
+     "Ja, want ze betaalt zelf de huur"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een eigen slot of douche is niet genoeg. Huurtoeslag is er meestal alleen voor een zelfstandige woning. Daar heb je een eigen keuken, wc en douche of bad.",
+   "bronnen": [
+    "bdWoningen",
+    "bdStudent"
+   ]
+  },
+  {
+   "id": "op-kamers/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Ruben tekent in 2027 een huurcontract voor een kamer. De kale huur is € 380 per maand. De servicekosten zijn € 45 per maand. De verhuurder vraagt € 850 borg.",
+   "vraag": "Hoeveel borg mag de verhuurder hoogstens vragen?",
+   "opties": [
+    [
+     "a",
+     "€ 850: 2 keer de huur met servicekosten"
+    ],
+    [
+     "b",
+     "€ 1.140: 3 keer de kale huur, zoals vroeger"
+    ],
+    [
+     "c",
+     "€ 760: 2 keer de kale huur, zonder extra's"
+    ],
+    [
+     "d",
+     "€ 425: 1 keer de huur met servicekosten"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Regel: de borg is hoogstens 2 keer de kale huur. De kale huur is de huur zonder extra's. Servicekosten tellen dus niet mee. 2 × € 380 = € 760. De € 850 is te veel.",
+   "bronnen": [
+    "roBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "op-kamers/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Tomas gaat werken in een andere stad. Hij verhuist op 27 december naar een kamer in een nieuwe gemeente. Rond de feestdagen wil hij het liefst niets regelen.",
+   "vraag": "Uiterlijk wanneer geeft Tomas zijn verhuizing door, en aan wie?",
+   "opties": [
+    [
+     "a",
+     "Uiterlijk 1 januari, bij zijn nieuwe gemeente"
+    ],
+    [
+     "b",
+     "Uiterlijk 27 januari, bij zijn nieuwe gemeente"
+    ],
+    [
+     "c",
+     "Uiterlijk 1 januari, bij zijn oude gemeente"
+    ],
+    [
+     "d",
+     "Uiterlijk 27 december, bij zijn verhuurder"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Regel: je geeft je verhuizing door aan de gemeente waar je gaat wonen. Dat moet uiterlijk 5 dagen na je verhuisdag. December heeft 31 dagen, dus 5 dagen na 27 december is 1 januari.",
+   "bronnen": [
+    "roVerhuis"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "signalen",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar een adres in de advertentie bewijst niets. Het voelt echt, toch zijn niet kunnen kijken en eerst betalen de echte signalen.",
+   "bron": "fhdHuur",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "betalen",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar ook de helft betalen is riskant. Een half bedrag voelt veilig, toch ben je het kwijt als de kamer nep is: betaal niets voordat je hebt gekeken.",
+   "bron": "fhdHuur",
+   "controle": "gesteund, taalpunt"
+  },
+  {
+   "bijVraag": "melden",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar wachten helpt Daan niet. Hoop is logisch, toch meld je oplichting bij je bank en doe je aangifte bij de politie.",
+   "bron": "fhdSlachtoffer",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "totaal",
+   "foutAntwoord": "410",
+   "tekst": "Je was zeker, maar € 410 is alleen de kale huur. Je betaalt ook € 85 servicekosten. Samen is dat € 495 per maand. Dit haal je uit het contract zelf.",
+   "bron": null,
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "borg",
+   "foutAntwoord": "990",
+   "tekst": "Je was zeker, maar de servicekosten tellen niet mee voor de borg. Het totaalbedrag lijkt logisch, toch is de borg hoogstens 2 keer de kale huur: € 820.",
+   "bron": "roBorg",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "terug",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar 30 dagen geldt alleen als er kosten van je borg af gaan. Gaat er niets af? Dan krijg je hem binnen 14 dagen terug.",
+   "bron": "roBorg",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "gemeente",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar je geeft je verhuizing door aan je nieuwe gemeente. Je oude gemeente kent je al, toch meld je het bij Zeestad, waar je gaat wonen.",
+   "bron": "roVerhuis",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "datum",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar je verhuurder regelt dit niet voor je. Je geeft het zelf door, uiterlijk 5 dagen na je verhuisdag.",
+   "bron": "roVerhuis",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "duo",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar echt op kamers wonen is niet genoeg. DUO kijkt ook naar je adres bij de gemeente, en daar staat Sem nog bij zijn ouders.",
+   "bron": "duoUitwonend",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "kamer",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar een eigen slot is niet genoeg. Huurtoeslag is er meestal alleen voor een zelfstandige woning, en jij deelt keuken, wc en douche.",
+   "bron": "bdWoningen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "zelfstandig",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een tuin of balkon hoort er niet bij. Dat klinkt als een echt huis, toch gaat het om een eigen deur met slot, keuken, wc en douche of bad.",
+   "bron": "bdWoningen",
+   "controle": "gesteund, taalpunt"
+  },
+  {
+   "bijVraag": "uitzondering",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar je leeftijd maakt van een kamer geen uitzondering. Je kunt soms toch huurtoeslag krijgen als de kamer voor 1 juli 1997 is aangewezen.",
+   "bron": "bdStudent",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Eerst kijken, dan pas betalen",
+  "waarom": "Zo voorkom je dat je geld betaalt voor een kamer die je niet hebt gezien en die nep blijkt (fhdHuur).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open samen op de laptop de pagina van de Fraudehelpdesk over kamers huren. Zet hem bij je favorieten.",
+    "url": "https://www.fraudehelpdesk.nl/campagnes/een-dak-boven-je-hoofd-of-van-je-centen-beroofd/",
+    "bron": "fhdHuur",
+    "minuten": 2
+   },
+   {
+    "nr": 2,
+    "tekst": "Schrijf op je briefje twee signalen van een nepkamer: je kunt niet kijken, of je moet eerst betalen.",
+    "url": "",
+    "bron": "fhdHuur",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Zet een notitie in je telefoon: 'Kamer niet gezien? Dan betaal ik niets.'",
+    "url": "",
+    "bron": "fhdHuur",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Open de politiepagina over oplichting. Schrijf op: opgelicht? Meld het bij je bank en doe aangifte.",
+    "url": "https://www.politie.nl/aangifte-of-melding-doen/aangifte-van-oplichting.html",
+    "bron": "politieOplichting",
+    "minuten": 1
+   },
+   {
+    "nr": 5,
+    "tekst": "Schrijf op je briefje: de borg is hoogstens 2 keer de kale huur, zonder servicekosten.",
+    "url": "",
+    "bron": "roBorg",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Kijk mee op de laptop van je buur en schrijf alles op je briefje. DigiD of 18 jaar zijn is niet nodig.",
+  "klaarZin": "Ik ga pas betalen voor een kamer op de dag dat ik hem heb bekeken en gecheckt.",
+  "controle": "gesteund"
+ },
+ "actie": {
+  "duursteFouten": [
+   {
+    "fout": "Je betaalt borg of huur voor een kamer die je niet hebt bekeken en gecheckt.",
+    "gevolg": "Is de kamer nep? Dan ben je je geld kwijt, ook als je maar een deel betaalde.",
+    "bron": "fhdHuur"
+   },
+   {
+    "fout": "Je geeft je verhuizing te laat door aan je nieuwe gemeente.",
+    "gevolg": "Te laat? Dan kan de gemeente je een boete geven.",
+    "bron": "roVerhuis"
+   },
+   {
+    "fout": "Je woont op kamers, maar staat bij de gemeente nog op het adres van je ouders.",
+    "gevolg": "Je krijgt van DUO de basisbeurs voor thuiswonend. Uitwonend krijg je meer.",
+    "bron": "duoUitwonend"
+   }
+  ],
+  "framing": [
+   "Niet gezien? Niet betalen.",
+   "Borg is hoogstens 2 keer de kale huur.",
+   "Verhuisd? Binnen 5 dagen doorgeven aan je nieuwe gemeente.",
+   "DUO kijkt naar je adres bij de gemeente."
+  ],
+  "strookjeZin": "Ik ga ... regelen op ...",
+  "controle": "gesteund"
+ }
+}

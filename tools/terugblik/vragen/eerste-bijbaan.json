@@ -1,0 +1,130 @@
+{
+ "les": "eerste-bijbaan",
+ "onthoud": "Lees je contract, check je loonstrook en zeg er iets van als het niet klopt.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Jesse krijgt een contract voor 3 maanden. Er staat 1 maand proeftijd in. Mag dat?",
+   "opties": [
+    "Ja, 1 maand proeftijd mag altijd",
+    "Ja, want hij is nog geen 18 jaar",
+    "Nee, want zijn contract is te kort",
+    "Nee, proeftijd mag alleen bij vast werk"
+   ],
+   "goed": 3,
+   "waarom": "Duurt je contract 6 maanden of korter? Dan mag er geen proeftijd in staan.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Een maand klinkt normaal. Dat mag ook, maar pas bij een contract van langer dan 6 maanden."
+   },
+   "bron": [
+    "rProeftijd",
+    "opProeftijd"
+   ],
+   "basis": "herhaalquiz/H1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Bo heeft een oproepcontract en staat donderdag op het rooster van 10:00 tot 15:00. Dinsdag appt de baas: \"Donderdag gaat niet door.\" Wat krijgt Bo?",
+   "opties": [
+    "Loon over alle 5 uur van de oproep",
+    "Loon over 3 uur, het minimum",
+    "Geen loon, want er is niet gewerkt",
+    "Een nieuwe dienst, maar geen loon"
+   ],
+   "goed": 1,
+   "waarom": "Zegt je baas binnen 4 dagen voor de dienst af? Dan krijg je loon over alle uren van de oproep.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Geen werk, geen loon: zo voelt het. Maar jij hield die dag vrij. Daarom moet je baas toch betalen."
+   },
+   "bron": [
+    "rOproep",
+    "opOproep"
+   ],
+   "basis": "vervolgcheck/F5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Mees is 16. Dinsdag is hij van 08:30 tot 13:30 op school, met pauzes. Hoeveel uur mag hij die dag nog werken?",
+   "opties": [
+    "3 uur",
+    "4 uur",
+    "5 uur",
+    "9 uur"
+   ],
+   "goed": 2,
+   "waarom": "Onder de 18 mag je maximaal 9 uur per dag werken. School telt mee, ook de pauzes. 9 min 5 is 4 uur.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "9 uur is het maximum voor school en werk samen. Niet voor je bijbaan alleen."
+   },
+   "bron": [
+    "rUren1617",
+    "atw44",
+    "atw57"
+   ],
+   "basis": "herhaalquiz/H5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Esra krijgt te weinig loon. Ze heeft er met haar baas over gepraat, maar die doet niets. Waar meldt ze het?",
+   "opties": [
+    "Bij de Belastingdienst",
+    "Bij de Kamer van Koophandel",
+    "Bij de politie",
+    "Bij de Arbeidsinspectie"
+   ],
+   "goed": 4,
+   "waarom": "De Nederlandse Arbeidsinspectie controleert of werkgevers zich aan de regels houden. Te weinig loon kun je tot 5 jaar terugvragen.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Het gaat over geld, dus dat klinkt logisch. Maar de Belastingdienst gaat over belasting, niet over een te laag loon."
+   },
+   "bron": [
+    "rOnderbetaald",
+    "govOnderbetaald"
+   ],
+   "basis": "vervolgcheck/F2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Kim had in 2027 een vakantiebaan. Er ging belasting van haar loon af. Ze hoort daarna niets van de Belastingdienst. Wat klopt?",
+   "opties": [
+    "Dan is er niets terug te krijgen",
+    "Het geld komt vanzelf op haar rekening",
+    "Haar baas moet het bij de overheid terugvragen",
+    "Ze kan het zelf terugvragen met een aangifte"
+   ],
+   "goed": 4,
+   "waarom": "Te veel betaalde belasting vraag je terug met een aangifte. Kreeg je geen bericht? Dan kan dat tot 5 jaar na het jaar.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Geen bericht betekent alleen dat het niet hoeft. Je mag wel aangifte doen, en soms krijg je geld terug."
+   },
+   "bron": [
+    "bdTerugvragen",
+    "bdHoeveelJaar"
+   ],
+   "basis": "herhaalquiz/H6",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Check jouw minimumloon",
+  "stap": "Open de pagina en zoek het bedrag bij jouw leeftijd. Zet het in je telefoon: \"Minimumloon 2027: € ... per uur\". Heb je een bijbaan? Leg er vanavond je loonstrook naast.",
+  "link": {
+   "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+   "tekst": "Bedragen minimumloon 2027 (Rijksoverheid)"
+  },
+  "zonder": "Zoek het bedrag samen op het bord. Schrijf het op en vergelijk het thuis met een loonstrook.",
+  "bron": [
+   "rMinimumloon2027"
+  ],
+  "docent": "Bruto per uur in 2027: 15 jaar € 4,59, 16 jaar € 6,12, 17 jaar € 7,65, 18 jaar € 9,56, 19 jaar € 11,47, 20 jaar € 13,38, vanaf 21 jaar € 15,29."
+ }
+}

@@ -1,0 +1,1215 @@
+{
+ "les": "zorgpremie-achterstand",
+ "titel": "Zorgpremie niet betaald",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "cakAfmelden": {
+   "naam": "CAK, Hoe kan ik worden afgemeld?",
+   "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/afmelden/hoe-afgemeld-worden/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "cakLoon": {
+   "naam": "CAK, Betalen via loon of uitkering",
+   "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/zorgpremie-betalen-cak/betalen-via-loon-uitkering/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "jlZorgpremie": {
+   "naam": "Juridisch Loket, Wat doe ik bij achterstand op zorgpremie?",
+   "url": "https://www.juridischloket.nl/schulden-en-incasso/incasso-en-betalingsachterstand/zorgpremie-achterstand/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "ro18": {
+   "naam": "Rijksoverheid, Direct regelen voor je 18e",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roGeldfit": {
+   "naam": "Rijksoverheid, Campagne helpt jongeren met geldzorgen (14 oktober 2026)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roHoeKom": {
+   "naam": "Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoe-kom-ik-van-mijn-schulden-af",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roWanbetaler": {
+   "naam": "Rijksoverheid, Wat gebeurt er als ik de premie van mijn zorgverzekering niet betaal?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/wat-gebeurt-er-als-ik-de-premie-van-mijn-zorgverzekering-niet-betaal",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roZorgtoeslag": {
+   "naam": "Rijksoverheid, Kan ik zorgtoeslag krijgen?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/kan-ik-zorgtoeslag-krijgen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "zvw": {
+   "naam": "Zorgverzekeringswet, art. 16 (geen premie onder 18) en art. 18a tot en met 18d (betalingsachterstand)",
+   "url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "zwWanbetalers": {
+   "naam": "Zorgwijzer, Regeling wanbetalers (tweede bron, geen overheid)",
+   "url": "https://www.zorgwijzer.nl/faq/regeling-wanbetalers",
+   "gecontroleerd": "2026-11-19"
+  }
+ },
+ "items": [
+  {
+   "id": "zorgpremie-achterstand/parallel/P-C1-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan wordt 18 op 14 juni. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Premie vanaf 14 juni, zorgtoeslag krijg je vanzelf"
+    ],
+    [
+     "b",
+     "Premie vanaf 14 juni, zorgtoeslag vraag je zelf aan"
+    ],
+    [
+     "c",
+     "Premie vanaf 1 juli, zorgtoeslag krijg je vanzelf"
+    ],
+    [
+     "d",
+     "Premie vanaf 1 juli, zorgtoeslag vraag je zelf aan"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Daan wordt 18 in juni. Hij betaalt premie vanaf de 1e van de maand erna: 1 juli. Zorgtoeslag komt niet vanzelf. Daan vraagt het zelf aan bij Dienst Toeslagen.",
+   "bronnen": [
+    "zvw",
+    "ro18",
+    "roZorgtoeslag"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/P-C1-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Amira wordt 18 op 31 december. Vanaf wanneer betaalt ze zelf premie? En hoe krijgt ze zorgtoeslag?",
+   "opties": [
+    [
+     "a",
+     "1 december, ze krijgt de toeslag vanzelf"
+    ],
+    [
+     "b",
+     "1 januari, ze vraagt zorgtoeslag zelf aan"
+    ],
+    [
+     "c",
+     "1 januari, zorgtoeslag komt vanzelf"
+    ],
+    [
+     "d",
+     "31 december, ze vraagt zorgtoeslag zelf aan"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Amira wordt 18 in december. De maand erna is januari. Ze betaalt dus premie vanaf 1 januari van het nieuwe jaar. Zorgtoeslag vraagt ze zelf aan.",
+   "bronnen": [
+    "zvw",
+    "ro18",
+    "roZorgtoeslag"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/P-C2-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Fenna betaalde haar premie van juli en augustus niet. Wat moet haar verzekeraar haar nu sturen?",
+   "opties": [
+    [
+     "a",
+     "Een brief dat ze direct naar het CAK gaat"
+    ],
+    [
+     "b",
+     "Een boete bovenop de twee premies die ze mist"
+    ],
+    [
+     "c",
+     "Een aanbod om de schuld in delen te betalen"
+    ],
+    [
+     "d",
+     "Een brief dat haar basisverzekering stopt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Bij 2 maanden achterstand stuurt de verzekeraar een brief met een aanbod voor een betalingsregeling. Dat is: je schuld in delen betalen. Het CAK komt pas bij 6 maanden.",
+   "bronnen": [
+    "zvw",
+    "roWanbetaler"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/P-C2-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Youssef betaalt € 120 premie per maand. Hij heeft nu € 240 achterstand. Wat krijgt hij nu van zijn verzekeraar?",
+   "opties": [
+    [
+     "a",
+     "Een aanbod voor een betalingsregeling"
+    ],
+    [
+     "b",
+     "Een melding dat hij bij het CAK zit"
+    ],
+    [
+     "c",
+     "Een brief dat al zijn zorg nu gestopt is"
+    ],
+    [
+     "d",
+     "Een brief dat hij nu moet overstappen"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "€ 240 is 2 maanden premie. Dan stuurt de verzekeraar een aanbod voor een betalingsregeling. Zijn basisverzekering loopt gewoon door.",
+   "bronnen": [
+    "zvw",
+    "roWanbetaler"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/P-C3-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Lisa werkt in een bakkerij. Ze heeft een half jaar geen zorgpremie betaald. Wat gebeurt er meestal?",
+   "opties": [
+    [
+     "a",
+     "Ze betaalt nog gewoon aan haar verzekeraar"
+    ],
+    [
+     "b",
+     "De bakkerij houdt haar premie in voor het CAK"
+    ],
+    [
+     "c",
+     "De bakkerij betaalt haar hele schuld in één keer"
+    ],
+    [
+     "d",
+     "De bakkerij houdt geld in voor de gemeente"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een half jaar is 6 maanden. Dan meldt de verzekeraar Lisa aan bij het CAK. Haar werkgever haalt de premie van haar loon en betaalt die aan het CAK.",
+   "bronnen": [
+    "roWanbetaler",
+    "cakLoon"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/P-C3-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ahmed (21) krijgt een uitkering. Hij heeft 6 maanden zorgpremie niet betaald. Wat gebeurt er meestal?",
+   "opties": [
+    [
+     "a",
+     "De uitkering stopt tot de schuld betaald is"
+    ],
+    [
+     "b",
+     "Hij betaalt gewoon zijn verzekeraar zoals eerst"
+    ],
+    [
+     "c",
+     "De uitkering betaalt de oude schuld in één keer"
+    ],
+    [
+     "d",
+     "De premie gaat van zijn uitkering naar het CAK"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Na 6 maanden komt Ahmed bij het CAK. Heb je een uitkering? Dan wordt de premie meestal op je uitkering ingehouden. Je oude schuld blijft.",
+   "bronnen": [
+    "roWanbetaler",
+    "cakLoon"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/P-C4-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Thijs zit bij het CAK. Hij heeft nog € 600 schuld bij zijn verzekeraar. Hoe kan hij weer gewoon aan zijn verzekeraar betalen?",
+   "opties": [
+    [
+     "a",
+     "Overstappen naar een goedkopere verzekeraar"
+    ],
+    [
+     "b",
+     "Een jaar lang braaf betalen aan het CAK"
+    ],
+    [
+     "c",
+     "Een betalingsregeling met zijn verzekeraar"
+    ],
+    [
+     "d",
+     "Wachten tot zijn schuld na een tijd vervalt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Spreekt Thijs een betalingsregeling af? Dan meldt zijn verzekeraar hem af bij het CAK. Overstappen kan niet zolang hij een achterstand heeft.",
+   "bronnen": [
+    "cakAfmelden",
+    "roWanbetaler"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/P-C4-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Sanne zit bij het CAK en heeft drie schulden. Via schuldhulp van de gemeente krijgt ze een schuldregeling. Wat gebeurt er dan?",
+   "opties": [
+    [
+     "a",
+     "Het CAK meldt haar zelf af na een jaar"
+    ],
+    [
+     "b",
+     "Ze blijft bij het CAK tot alle schuld weg is"
+    ],
+    [
+     "c",
+     "Ze moet eerst naar een andere verzekeraar"
+    ],
+    [
+     "d",
+     "Haar verzekeraar meldt haar af bij het CAK"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Ook met een schuldregeling via schuldhulp meldt de verzekeraar je af bij het CAK. Een schuldregeling is een plan om je schulden af te betalen.",
+   "bronnen": [
+    "cakAfmelden",
+    "roHoeKom"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yusuf wordt 18 op 12 juni. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Premie vanaf 12 juni, zorgtoeslag komt vanzelf"
+    ],
+    [
+     "b",
+     "Premie vanaf 1 juli, zorgtoeslag via de verzekeraar"
+    ],
+    [
+     "c",
+     "Premie vanaf 1 juli, zorgtoeslag vraag je zelf aan"
+    ],
+    [
+     "d",
+     "Premie vanaf 12 juni, zorgtoeslag vraag je zelf aan"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je betaalt premie vanaf de 1e dag van de maand na je 18e verjaardag. Dat is dus 1 juli. Zorgtoeslag gaat niet vanzelf: je vraagt het zelf aan bij Dienst Toeslagen.",
+   "bronnen": [
+    "zvw",
+    "ro18",
+    "roZorgtoeslag"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor wordt 18 op 1 november. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Premie vanaf 1 november, zorgtoeslag vraag je zelf aan"
+    ],
+    [
+     "b",
+     "Premie vanaf 1 december, zorgtoeslag krijg je vanzelf"
+    ],
+    [
+     "c",
+     "Premie vanaf 1 november, zorgtoeslag via de verzekeraar"
+    ],
+    [
+     "d",
+     "Premie vanaf 1 december, zorgtoeslag vraag je zelf aan"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Ook als je op de 1e jarig bent, begint de premie pas in de maand erna. Voor Noor is dat 1 december. Zorgtoeslag vraag je zelf aan, je verzekeraar regelt dat niet.",
+   "bronnen": [
+    "zvw",
+    "ro18",
+    "roZorgtoeslag"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Fatima betaalde de premie van mei en juni niet. Wat stuurt haar verzekeraar haar?",
+   "opties": [
+    [
+     "a",
+     "Een brief dat ze vanaf nu bij het CAK hoort"
+    ],
+    [
+     "b",
+     "Een brief dat haar basisverzekering nu stopt"
+    ],
+    [
+     "c",
+     "Een aanbod om de schuld in delen te betalen"
+    ],
+    [
+     "d",
+     "Een rekening voor de hele schuld plus een boete"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Na 2 maanden achterstand stuurt de verzekeraar een brief met een aanbod voor een betalingsregeling. Het CAK komt pas bij 6 maanden. Je basisverzekering stopt niet.",
+   "bronnen": [
+    "zvw",
+    "roWanbetaler"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ruben loopt 2 maanden achter met zijn premie. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Hij krijgt een regeling aangeboden en blijft nog verzekerd"
+    ],
+    [
+     "b",
+     "Hij wordt nu aangemeld bij het CAK en blijft verzekerd"
+    ],
+    [
+     "c",
+     "Hij krijgt een aanbod voor een regeling, zijn basis stopt"
+    ],
+    [
+     "d",
+     "Hij is niet meer verzekerd tot hij alles heeft terugbetaald"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Na 2 maanden krijg je een aanbod voor een betalingsregeling. Je blijft verzekerd voor de basisverzekering. Alleen een aanvullende verzekering kan stoppen.",
+   "bronnen": [
+    "roWanbetaler",
+    "zwWanbetalers"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Esra heeft 6 maanden premie niet betaald. Ze krijgt een uitkering. Wat gebeurt er meestal met haar premie?",
+   "opties": [
+    [
+     "a",
+     "Die gaat via haar uitkering naar de gemeente"
+    ],
+    [
+     "b",
+     "Die gaat via haar uitkering naar het CAK"
+    ],
+    [
+     "c",
+     "Die blijft naar haar verzekeraar gaan"
+    ],
+    [
+     "d",
+     "De gemeente betaalt de hele schuld in één keer"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Na 6 maanden meldt de verzekeraar je aan bij het CAK. Heb je een uitkering, dan wordt de premie daar meestal op ingehouden. Het geld gaat naar het CAK, niet naar de gemeente.",
+   "bronnen": [
+    "roWanbetaler",
+    "cakLoon"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Bram heeft 6 maanden premie niet betaald. Op zijn loonstrook staat nu een inhouding voor zorgpremie. Waar gaat dat geld naartoe?",
+   "opties": [
+    [
+     "a",
+     "Naar zijn verzekeraar, voor de oude schuld"
+    ],
+    [
+     "b",
+     "Naar de Belastingdienst, als extra belasting"
+    ],
+    [
+     "c",
+     "Naar de werkgever, als boete voor de achterstand"
+    ],
+    [
+     "d",
+     "Naar het CAK, voor zijn premie van deze maand"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Bij het CAK wordt de premie meestal ingehouden op je loon. Je werkgever betaalt die door aan het CAK. De oude schuld bij de verzekeraar blijft apart bestaan.",
+   "bronnen": [
+    "cakLoon",
+    "roWanbetaler"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Lina zit bij het CAK. Ze heeft € 720 schuld bij haar verzekeraar en kan dat niet in één keer betalen. Hoe komt ze van het CAK af?",
+   "opties": [
+    [
+     "a",
+     "Ze stapt over naar een nieuwe zorgverzekeraar"
+    ],
+    [
+     "b",
+     "Ze betaalt een jaar lang premie aan het CAK"
+    ],
+    [
+     "c",
+     "Ze maakt een regeling met haar verzekeraar"
+    ],
+    [
+     "d",
+     "Ze wacht tot ze 21 is, dan stopt het vanzelf"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Spreek je een betalingsregeling af met je verzekeraar, dan meldt die je af bij het CAK. Wachten of lang aan het CAK betalen helpt niet. Overstappen kan niet zolang je een achterstand hebt.",
+   "bronnen": [
+    "cakAfmelden",
+    "roWanbetaler"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Mohammed zit bij het CAK en heeft ook andere schulden. Wat zorgt ervoor dat zijn verzekeraar hem afmeldt?",
+   "opties": [
+    [
+     "a",
+     "Hij stapt over naar een goedkopere verzekeraar"
+    ],
+    [
+     "b",
+     "Hij sluit een schuldregeling via schuldhulp"
+    ],
+    [
+     "c",
+     "Hij betaalt eerst zijn telefoonschuld helemaal af"
+    ],
+    [
+     "d",
+     "Hij wacht tot het CAK hem zelf afmeldt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Ook met een schuldregeling via schuldhulp van de gemeente meldt je verzekeraar je af bij het CAK. Een andere schuld aflossen telt daarvoor niet. Het CAK meldt je niet zelf af.",
+   "bronnen": [
+    "cakAfmelden",
+    "roHoeKom"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Bo wordt 18 op 1 augustus. Vanaf wanneer betaalt Bo zelf premie?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 1 augustus, de verjaardag zelf"
+    ],
+    [
+     "b",
+     "Vanaf 1 oktober, twee maanden later"
+    ],
+    [
+     "c",
+     "Vanaf 1 september, de maand erna"
+    ],
+    [
+     "d",
+     "Vanaf 1 januari, het nieuwe jaar"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je betaalt premie vanaf de 1e van de maand na de maand waarin je 18 wordt. Ook als je jarig bent op de 1e.",
+   "bronnen": [
+    "zvw",
+    "ro18"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Dewi is 18 en verdient weinig. Hoe krijgt ze zorgtoeslag?",
+   "opties": [
+    [
+     "a",
+     "Haar verzekeraar haalt het van haar premie af"
+    ],
+    [
+     "b",
+     "Ze krijgt het vanzelf als ze 18 wordt"
+    ],
+    [
+     "c",
+     "Haar werkgever zet het op haar loonstrook"
+    ],
+    [
+     "d",
+     "Ze vraagt het zelf aan bij Dienst Toeslagen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Zorgtoeslag komt niet vanzelf. Je vraagt het zelf aan bij Dienst Toeslagen, als je inkomen laag genoeg is.",
+   "bronnen": [
+    "roZorgtoeslag"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Joris heeft 3 maanden premie niet betaald. Hij heeft een basisverzekering en een aanvullende fysioverzekering. Welke kan de verzekeraar stoppen?",
+   "opties": [
+    [
+     "a",
+     "Alleen de aanvullende fysioverzekering"
+    ],
+    [
+     "b",
+     "Alleen zijn basisverzekering, niet de rest"
+    ],
+    [
+     "c",
+     "Allebei, tot hij alles betaald heeft"
+    ],
+    [
+     "d",
+     "Geen van beide, alles loopt gewoon door"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Voor de basisverzekering blijf je verzekerd, bijvoorbeeld voor huisarts en ziekenhuis. Een aanvullende verzekering is extra. Die kan de verzekeraar wel stoppen.",
+   "bronnen": [
+    "roWanbetaler",
+    "jlZorgpremie"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Iris is aangemeld bij het CAK. Ze had € 800 schuld bij haar verzekeraar. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Het CAK neemt haar oude schuld helemaal over"
+    ],
+    [
+     "b",
+     "Ze betaalt het CAK en ook haar oude schuld"
+    ],
+    [
+     "c",
+     "Haar oude schuld vervalt bij het CAK"
+    ],
+    [
+     "d",
+     "Ze betaalt niets meer tot ze werk heeft"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Bij het CAK betaal je je premie aan het CAK. Je oude schuld bij de verzekeraar blijft bestaan. Die moet je ook nog betalen.",
+   "bronnen": [
+    "roWanbetaler",
+    "cakAfmelden"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lars zit bij het CAK. Wie meldt hem daar weer af, en wanneer?",
+   "opties": [
+    [
+     "a",
+     "Het CAK, als hij een jaar op tijd betaalt"
+    ],
+    [
+     "b",
+     "Zijn werkgever, als hij een vaste baan krijgt"
+    ],
+    [
+     "c",
+     "Een andere verzekeraar, als hij daarheen overstapt"
+    ],
+    [
+     "d",
+     "Zijn verzekeraar, als hij een regeling afspreekt"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Alleen de verzekeraar kan je afmelden bij het CAK. Dat gebeurt bij een betalingsregeling, een schuldregeling via schuldhulp of als je alles in één keer betaalt.",
+   "bronnen": [
+    "cakAfmelden"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Kim heeft een achterstand en durft niet te bellen. Waar kan ze gratis en anoniem hulp krijgen?",
+   "opties": [
+    [
+     "a",
+     "Bij het CAK, daar regelen ze alles"
+    ],
+    [
+     "b",
+     "Bij een snelle lening via een app"
+    ],
+    [
+     "c",
+     "Bij Geldfit, via chat, app of bellen"
+    ],
+    [
+     "d",
+     "Alleen bij de deurwaarder die langskomt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Geldfit is gratis. Je kunt chatten, de app gebruiken of bellen: 0800-8115. Het kan anoniem, dus zonder je naam. Ook de gemeente helpt gratis.",
+   "bronnen": [
+    "roGeldfit",
+    "roHoeKom"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Mehmet wordt 18 op 28 februari. In welke maand betaalt hij voor het eerst zelf premie?",
+   "opties": [
+    [
+     "a",
+     "In februari, zijn verjaardagsmaand"
+    ],
+    [
+     "b",
+     "In januari, de maand voor zijn verjaardag"
+    ],
+    [
+     "c",
+     "Pas in februari, een jaar na zijn verjaardag"
+    ],
+    [
+     "d",
+     "In maart, de maand na zijn verjaardag"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je betaalt premie vanaf de 1e van de maand na je 18e verjaardag. Mehmet is jarig in februari, dus hij betaalt vanaf 1 maart.",
+   "bronnen": [
+    "zvw",
+    "ro18"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "vraag": "Priya is 18 en heeft weinig geld. Een vriendin zegt: 'Je zorgtoeslag zit al in je premie.' Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ja, haar verzekeraar trekt het er vanzelf af"
+    ],
+    [
+     "b",
+     "Nee, onder de 21 jaar krijg je nog geen zorgtoeslag"
+    ],
+    [
+     "c",
+     "Nee, ze vraagt het zelf aan bij Dienst Toeslagen"
+    ],
+    [
+     "d",
+     "Ja, maar pas als ze een heel jaar verzekerd is"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Zorgtoeslag gaat niet vanzelf. Je vraagt het zelf aan bij Dienst Toeslagen. Dat kan vanaf 18, als je inkomen en vermogen laag genoeg zijn.",
+   "bronnen": [
+    "roZorgtoeslag"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Owen heeft 2 maanden premie niet betaald. Hij heeft buikpijn en wil naar de huisarts. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Hij kan alleen gaan als hij zelf betaalt"
+    ],
+    [
+     "b",
+     "Hij kan gaan, zijn basisverzekering loopt door"
+    ],
+    [
+     "c",
+     "Hij kan niet gaan, zijn verzekering is gestopt"
+    ],
+    [
+     "d",
+     "Hij moet eerst zijn hele achterstand betalen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Met een achterstand blijf je verzekerd voor de basisverzekering. De huisarts valt daaronder. Owen kan dus gewoon gaan.",
+   "bronnen": [
+    "roWanbetaler",
+    "jlZorgpremie"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Nadia zit bij het CAK. Haar premie gaat via haar loon. Ze had € 720 schuld bij haar verzekeraar. Wat is er met die schuld?",
+   "opties": [
+    [
+     "a",
+     "Die staat nog open bij haar eigen verzekeraar"
+    ],
+    [
+     "b",
+     "Die is weg, want het CAK heeft hem overgenomen"
+    ],
+    [
+     "c",
+     "Die vervalt zodra ze zes maanden betaalt"
+    ],
+    [
+     "d",
+     "Die betaalt haar werkgever voor haar af"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Het CAK haalt alleen je premie op. Je oude schuld bij de verzekeraar blijft bestaan. Die moet Nadia nog afbetalen.",
+   "bronnen": [
+    "roWanbetaler",
+    "cakAfmelden"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Stijn heeft 3 maanden achterstand. Een vriend zegt: 'Stap over naar een andere verzekeraar, dan begin je opnieuw.' Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Klopt, de oude schuld gaat dan niet mee"
+    ],
+    [
+     "b",
+     "Klopt, als hij bij de nieuwe op tijd betaalt"
+    ],
+    [
+     "c",
+     "Klopt niet, overstappen mag pas na je 21e"
+    ],
+    [
+     "d",
+     "Klopt niet, met achterstand kan hij niet weg"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Zolang je een premieachterstand hebt, kun je je verzekering niet opzeggen. Je kunt dus niet overstappen. Een betalingsregeling helpt wel.",
+   "bronnen": [
+    "roWanbetaler"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Sanne (22) zit bij het CAK. Ze heeft een uitkering, dus de premie gaat er elke maand af. Bij haar verzekeraar heeft ze nog een schuld van € 600 (verzonnen).",
+   "vraag": "Sanne wil weer gewoon premie aan haar verzekeraar betalen. Wat werkt?",
+   "opties": [
+    [
+     "a",
+     "Overstappen naar een goedkopere zorgverzekeraar"
+    ],
+    [
+     "b",
+     "Een betalingsregeling met haar verzekeraar"
+    ],
+    [
+     "c",
+     "Een jaar lang premie aan het CAK betalen"
+    ],
+    [
+     "d",
+     "Haar uitkering stopzetten, dan stopt het CAK ook"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Regel: spreek je een betalingsregeling af met je verzekeraar, dan meldt die je af bij het CAK. Wachten of overstappen helpt niet. Betaal je de regeling niet, dan kom je weer bij het CAK.",
+   "bronnen": [
+    "cakAfmelden",
+    "roWanbetaler"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Daan (19) heeft 2 maanden premie niet betaald. Hij heeft een basisverzekering en een aanvullende verzekering voor fysiotherapie. Volgende week moet hij naar het ziekenhuis.",
+   "vraag": "Wat klopt voor Daan?",
+   "opties": [
+    [
+     "a",
+     "Ziekenhuis is gedekt, de fysio kan wel stoppen"
+    ],
+    [
+     "b",
+     "Beide verzekeringen stoppen tot alles betaald is"
+    ],
+    [
+     "c",
+     "Het ziekenhuis kan stoppen, de fysio loopt door"
+    ],
+    [
+     "d",
+     "Beide lopen door, de verzekeraar stopt niets"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Regel: je blijft verzekerd voor de basisverzekering, zoals het ziekenhuis. Een aanvullende verzekering, zoals voor fysiotherapie, kan de verzekeraar wel stoppen.",
+   "bronnen": [
+    "roWanbetaler",
+    "zwWanbetalers"
+   ]
+  },
+  {
+   "id": "zorgpremie-achterstand/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Yusuf wordt 18 op 1 juli. Hij denkt: mijn verjaardag valt op de 1e, dus ik betaal meteen die dag premie.",
+   "vraag": "Vanaf welke dag betaalt Yusuf zelf premie?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 1 juli, want dan is hij 18"
+    ],
+    [
+     "b",
+     "Vanaf 1 januari van het jaar erna"
+    ],
+    [
+     "c",
+     "Vanaf 1 augustus, de maand erna"
+    ],
+    [
+     "d",
+     "Vanaf 1 juni, de maand ervoor"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Regel: je betaalt zelf premie vanaf de 1e dag van de maand na je 18e verjaardag. Ook als je jarig bent op de 1e. Yusuf is jarig in juli, dus hij betaalt vanaf 1 augustus.",
+   "bronnen": [
+    "zvw",
+    "ro18"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "start",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar Jade betaalt niet vanaf haar verjaardag. Ze betaalt vanaf de 1e van de maand erna, dus 1 maart. Logisch dat je aan de verjaardag dacht: dan word je 18.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "permaand",
+   "foutAntwoord": "160",
+   "tekst": "Je was zeker, maar € 160 is alleen de basisverzekering. Jade houdt ook de tandartsverzekering van € 15. Samen is dat € 175.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "toeslag",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar zorgtoeslag gaat niet vanzelf via de verzekeraar. Jade vraagt het zelf aan bij Dienst Toeslagen. Milan klinkt zeker, en dan geloof je hem snel.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "regeling",
+   "foutAntwoord": "50",
+   "tekst": "Je was zeker, maar € 50 is alleen de regeling. Jade betaalt ook haar gewone premie van € 175. Samen is dat € 225 per maand.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "huisarts",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar Jade blijft verzekerd voor de basisverzekering. Ze kan gewoon naar de huisarts. Het voelt logisch dat niet betalen ook geen zorg betekent.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "tandarts",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar voor de basisverzekering blijf je verzekerd. Alleen de aanvullende verzekering, hier de tandarts, kan de verzekeraar stoppen.",
+   "bron": null,
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "wie",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar Milan is aangemeld bij het CAK. Hij betaalt zijn premie nu aan het CAK, niet meer aan Heelvast Zorg.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "inhouding",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar dit is geen loonbelasting. Het is Milans premie, die Spaakwiel van zijn loon haalt en aan het CAK betaalt. Op een loonstrook lijkt elke inhouding op belasting.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "schuld",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar het CAK betaalt de oude schuld niet. De € 990 bij Heelvast Zorg blijft staan. Milan moet die nog afbetalen.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "stoppen",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar met een achterstand kan Milan niet overstappen. Een regeling met Heelvast Zorg helpt wel: dan meldt die hem af bij het CAK.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "stap",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar een snelle lening is een nieuwe schuld. Schuldhulp van de gemeente is gratis en maakt een plan voor al Milans schulden samen.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "maanden",
+   "foutAntwoord": "24",
+   "tekst": "Je was zeker, maar Milans schuld bij Heelvast Zorg is € 990, en € 990 gedeeld door € 55 is 18 maanden. Het is verleidelijk om alle schulden uit de notitie op te tellen, maar de vraag gaat alleen over Heelvast Zorg.",
+   "bron": "cakAfmelden",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Doe het nu: 5 minuten voor later",
+  "waarom": "Wat je nu in je telefoon zet, hoef je straks niet te onthouden. Je vult nergens je naam of gegevens in.",
+  "alsHetNietKan": "Geen telefoon? Schrijf je premiemaand en 0800-8115 op het papiertje 'Mijn zorgpremie'. Nog geen 18? Prima: je zet het nu klaar voor later. Kun je het thuis niet vragen? Vraag het aan je mentor. Vul in de les nergens je naam, BSN of bankgegevens in.",
+  "klaarZin": "Ik heb mijn premiemaand en Geldfit in mijn telefoon of op mijn papiertje staan.",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Reken uit in welke maand jij voor het eerst zelf premie betaalt: de maand na je 18e verjaardag. Zet een herinnering op de 1e van die maand: 'Zorgpremie betalen'.",
+    "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+    "bron": "ro18",
+    "minuten": 1
+   },
+   {
+    "nr": 2,
+    "tekst": "Open de pagina 'Kan ik zorgtoeslag krijgen?'. Lees wie het kan krijgen. Vul niets in. Zet een tweede herinnering in dezelfde maand: 'Zorgtoeslag checken'.",
+    "url": "https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/kan-ik-zorgtoeslag-krijgen",
+    "bron": "roZorgtoeslag",
+    "minuten": 2
+   },
+   {
+    "nr": 3,
+    "tekst": "Sla Geldfit op als contact in je telefoon: 0800-8115. Het is gratis. Het kan anoniem, dus zonder je naam te geven.",
+    "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+    "bron": "roGeldfit",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf één vraag op voor vanavond thuis: 'Bij welke zorgverzekeraar ben ik verzekerd? Staat die straks op mijn eigen naam?' Stel hem aan iemand die je vertrouwt.",
+    "url": "",
+    "bron": "ro18",
+    "minuten": 1
+   }
+  ],
+  "controle": "hersteld en daarna gesteund"
+ }
+}

@@ -1,0 +1,1274 @@
+{
+ "les": "route-18",
+ "titel": "Route 18",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "duoEerstejaars": {
+   "naam": "DUO, Stoppen in uw 1e jaar",
+   "url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/stoppen-in-je-eerste-jaar.jsp",
+   "gecontroleerd": "2026-11-07"
+  },
+  "duoReisproduct": {
+   "naam": "DUO, Studentenreisproduct stopzetten",
+   "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp",
+   "gecontroleerd": "2026-12-19"
+  },
+  "duoStoppen": {
+   "naam": "DUO, Opleiding wijzigen of stoppen",
+   "url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/index.jsp",
+   "gecontroleerd": "2026-12-19"
+  },
+  "kmHavoVwo": {
+   "naam": "KiesMBO, Doorstromen van havo of vwo naar mbo",
+   "url": "https://www.kiesmbo.nl/over-het-mbo/doorstromen-van-havo-of-vwo-naar-mbo",
+   "gecontroleerd": "2026-11-07"
+  },
+  "kmVerder": {
+   "naam": "KiesMBO, Doorstuderen",
+   "url": "https://www.kiesmbo.nl/over-het-mbo/doorstuderen/",
+   "gecontroleerd": "2026-12-01"
+  },
+  "roAanmelden": {
+   "naam": "Rijksoverheid, Hoe meld ik me aan voor een opleiding aan de hogeschool (hbo) of universiteit?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/aanmelden-opleiding-hogeschool-hbo-universiteit",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roBsa": {
+   "naam": "Rijksoverheid, Wat is het bindend studieadvies (bsa) in het hoger onderwijs?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/wat-is-het-bindend-studieadvies-bsa-in-het-hoger-onderwijs-ho",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roDeadline": {
+   "naam": "Rijksoverheid, Wanneer moet ik me aanmelden voor een opleiding aan de hogeschool of universiteit?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/hoger-onderwijs/vraag-en-antwoord/deadline-aanmelden-opleiding-hogeschool-of-universiteit",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roDiplomas": {
+   "naam": "Rijksoverheid, Met welke diploma's kan ik naar de universiteit of hogeschool?",
+   "url": "https://www.rijksoverheid.nl/themas/onderwijs/hoger-onderwijs/studiekeuze-en-toelating/vraag-en-antwoord/hoger-onderwijs/met-welke-diploma-s-kan-ik-naar-de-universiteit-of-hogeschool",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roFixus": {
+   "naam": "Rijksoverheid, Hoe meld ik me aan voor een fixusopleiding?",
+   "url": "https://www.rijksoverheid.nl/themas/onderwijs/hoger-onderwijs/studiekeuze-en-toelating/vraag-en-antwoord/hoger-onderwijs/hoe-werkt-de-toelating-bij-een-opleiding-met-een-numerus-fixus",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roMboAanmelden": {
+   "naam": "Rijksoverheid, Hoe meld ik mij aan voor een mbo-opleiding?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/middelbaar-beroepsonderwijs/aanmelden-mbo",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roToelating": {
+   "naam": "Rijksoverheid, Studiekeuze en toelating",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/hoger-onderwijs/studiekeuze-en-toelating",
+   "gecontroleerd": "2026-11-07"
+  },
+  "skActiviteiten": {
+   "naam": "Studiekeuze123, Open dag, meeloopdag en proefstuderen",
+   "url": "https://www.studiekeuze123.nl/wat-ga-jij-kiezen/artikel/open-dag-meeloopdag-en-proefstuderen",
+   "gecontroleerd": "2026-11-07"
+  },
+  "skFeb": {
+   "naam": "Studiekeuze123, Stoppen? Voor 1 februari",
+   "url": "https://www.studiekeuze123.nl/wat-ga-jij-kiezen/studie-kiezen/stoppen-voor-1-februari",
+   "gecontroleerd": "2026-11-07"
+  },
+  "skProefstuderen": {
+   "naam": "Studiekeuze123, Wat is proefstuderen?",
+   "url": "https://www.studiekeuze123.nl/studiekeuzewoordenboek/proefstuderen",
+   "gecontroleerd": "2026-12-19"
+  },
+  "skPropedeuse": {
+   "naam": "Studiekeuze123, Met een propedeuse starten bij een andere opleiding",
+   "url": "https://www.studiekeuze123.nl/studiekeuzegids/veranderen-van-opleiding-na-propedeuse",
+   "gecontroleerd": "2026-12-19"
+  },
+  "wsf510": {
+   "naam": "Wsf 2000 art. 5.10, versie van 1 augustus 2026",
+   "url": "https://wetten.overheid.nl/BWBR0011453/2026-08-01",
+   "gecontroleerd": "2026-11-07"
+  }
+ },
+ "items": [
+  {
+   "id": "route-18/parallel/C1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira is 17. In juni haalt ze haar havodiploma. Waar kan ze daarna meteen heen?",
+   "opties": [
+    [
+     "a",
+     "Naar het hbo, en ook meteen naar de uni"
+    ],
+    [
+     "b",
+     "Alleen naar het hbo, het mbo niet"
+    ],
+    [
+     "c",
+     "Naar het mbo of het hbo, allebei mag"
+    ],
+    [
+     "d",
+     "Alleen naar het mbo, het hbo niet"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Met een havodiploma mag je naar het mbo en naar het hbo. De universiteit kan niet meteen. Via een hbo-propedeuse kan het soms wel, vaak met extra vakken.",
+   "bronnen": [
+    "roDiplomas",
+    "kmHavoVwo",
+    "skPropedeuse"
+   ]
+  },
+  {
+   "id": "route-18/parallel/C1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Jorrit doet dit jaar eindexamen vwo. Hij wil eerst een mbo-opleiding doen. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Dat mag niet: met vwo kan alleen hbo of uni"
+    ],
+    [
+     "b",
+     "Dat mag: met vwo staan mbo, hbo en uni open"
+    ],
+    [
+     "c",
+     "Dat mag pas na een extra toets bij het mbo"
+    ],
+    [
+     "d",
+     "Dat mag alleen als hij eerst een jaar werkt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een vwo-diploma opent drie routes: mbo, hbo en universiteit. Het mbo is dus ook een echte keuze. De volgorde zegt niets over goed of beter.",
+   "bronnen": [
+    "roDiplomas",
+    "kmHavoVwo"
+   ]
+  },
+  {
+   "id": "route-18/parallel/C2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ayoub wil naar een hbo-opleiding met een numerus fixus. De opleiding begint in september. Wanneer meldt hij zich uiterlijk aan?",
+   "opties": [
+    [
+     "a",
+     "Uiterlijk 1 mei, via Studielink"
+    ],
+    [
+     "b",
+     "Uiterlijk 15 januari, via Studielink"
+    ],
+    [
+     "c",
+     "Uiterlijk 1 april, bij de school zelf"
+    ],
+    [
+     "d",
+     "Uiterlijk 1 februari, via Studielink"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een numerus fixus betekent: een vast aantal plekken. Dan meld je je aan via Studielink, uiterlijk 15 januari. Dat is eerder dan bij andere opleidingen.",
+   "bronnen": [
+    "roFixus",
+    "roAanmelden"
+   ]
+  },
+  {
+   "id": "route-18/parallel/C2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Sophie wil naar een universitaire opleiding met een numerus fixus. Ze denkt: ik heb tot het voorjaar. Wanneer meldt ze zich uiterlijk aan?",
+   "opties": [
+    [
+     "a",
+     "Uiterlijk 1 mei, net als andere bachelors"
+    ],
+    [
+     "b",
+     "Uiterlijk 1 april, net als het mbo"
+    ],
+    [
+     "c",
+     "Uiterlijk 15 januari, eerder dan de rest"
+    ],
+    [
+     "d",
+     "Uiterlijk 1 maart, dan is het voorjaar"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Bij een numerus fixus is de datum 15 januari. 1 mei geldt voor andere bachelors. 1 april geldt voor het mbo.",
+   "bronnen": [
+    "roFixus",
+    "roDeadline",
+    "roMboAanmelden"
+   ]
+  },
+  {
+   "id": "route-18/parallel/C3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira komt van het vwo. Ze krijgt voor het eerst studiefinanciering voor de universiteit. Dat is een basisbeurs en een aanvullende beurs. Haar studiefinanciering stopt op 1 januari. Ze begint pas in september weer. Moet ze de beurzen van dit jaar terugbetalen?",
+   "opties": [
+    [
+     "a",
+     "Ja, want ze heeft geen diploma gehaald"
+    ],
+    [
+     "b",
+     "Ja, maar alleen haar aanvullende beurs"
+    ],
+    [
+     "c",
+     "Nee, die hoeft ze niet terug te betalen"
+    ],
+    [
+     "d",
+     "Ja, als ze binnen een jaar niet weer begint"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Het is haar eerste jaar met prestatiebeurs. Haar studiefinanciering stopt vóór 1 februari. Ze begint pas in een nieuw studiejaar. Dan wordt de prestatiebeurs van dat jaar een gift, ook zonder diploma.",
+   "bronnen": [
+    "duoEerstejaars",
+    "wsf510"
+   ]
+  },
+  {
+   "id": "route-18/parallel/C3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Thijs komt van de havo. Hij krijgt voor het eerst studiefinanciering voor het hbo, alleen een basisbeurs. Zijn studiefinanciering stopt op 1 november. Daarna gaat hij werken. Moet hij zijn basisbeurs van dit jaar terugbetalen?",
+   "opties": [
+    [
+     "a",
+     "Ja, want hij stopt zonder een diploma"
+    ],
+    [
+     "b",
+     "Ja, maar alleen de maanden dat hij studeerde"
+    ],
+    [
+     "c",
+     "Ja, want hij gaat werken en niet studeren"
+    ],
+    [
+     "d",
+     "Nee, die hoeft hij niet terug te betalen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Alle drie de punten van de 1-februariregel kloppen: eerste keer prestatiebeurs, gestopt vóór 1 februari, niet opnieuw in hetzelfde studiejaar. Werken verandert dat niet. Dus wordt zijn basisbeurs een gift.",
+   "bronnen": [
+    "duoEerstejaars",
+    "wsf510"
+   ]
+  },
+  {
+   "id": "route-18/parallel/C4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Daniël weet nog niet welke opleiding hij wil. Hij wil op één dag bij allerlei opleidingen van een hogeschool rondkijken. Hij wil ook met studenten praten. Wat past het best?",
+   "opties": [
+    [
+     "a",
+     "Een meeloopdag met een student"
+    ],
+    [
+     "b",
+     "Een open dag van die hogeschool"
+    ],
+    [
+     "c",
+     "Proefstuderen met een minicollege"
+    ],
+    [
+     "d",
+     "Een avond op je eigen school"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Op een open dag zet de hele school de deuren open. Je kijkt bij allerlei opleidingen rond. Een meeloopdag gaat over één opleiding, in de echte lessen.",
+   "bronnen": [
+    "skActiviteiten"
+   ]
+  },
+  {
+   "id": "route-18/parallel/C4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Esra twijfelt tussen techniek en zorg. Ze wil breed kijken en de sfeer van een mbo-school proeven. In een echte les zitten hoeft nog niet. Wat past het best?",
+   "opties": [
+    [
+     "a",
+     "Proefstuderen met een opdracht"
+    ],
+    [
+     "b",
+     "Een meeloopdag in de echte lessen"
+    ],
+    [
+     "c",
+     "Een avond op je eigen school"
+    ],
+    [
+     "d",
+     "Een open dag van die mbo-school"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Een open dag geeft een breed eerste beeld van veel opleidingen. Proefstuderen past als je de stof van één opleiding wilt testen.",
+   "bronnen": [
+    "skActiviteiten",
+    "skProefstuderen"
+   ]
+  },
+  {
+   "id": "route-18/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor is 19. Ze heeft net haar mbo 4-diploma Verpleegkunde. Waar kan ze verder leren?",
+   "opties": [
+    [
+     "a",
+     "Alleen het hbo, niet meer in het mbo"
+    ],
+    [
+     "b",
+     "Verder in het mbo of naar het hbo"
+    ],
+    [
+     "c",
+     "Alleen de universiteit, niet het hbo"
+    ],
+    [
+     "d",
+     "Alleen mbo, hbo is voor havo"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Met een mbo 4-diploma mag je naar het hbo. Verder leren in het mbo kan ook. Het hbo is dus niet alleen voor havo.",
+   "bronnen": [
+    "roDiplomas",
+    "kmVerder"
+   ]
+  },
+  {
+   "id": "route-18/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Jamal is 20. Hij heeft net zijn mbo 4-diploma Logistiek. Waar kan hij verder leren?",
+   "opties": [
+    [
+     "a",
+     "Verder in het mbo of naar het hbo"
+    ],
+    [
+     "b",
+     "Alleen naar het hbo, het mbo is klaar"
+    ],
+    [
+     "c",
+     "Alleen werken, verder leren kan niet"
+    ],
+    [
+     "d",
+     "Eerst havo, dan pas naar het hbo"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Mbo 4 geeft toegang tot het hbo, zonder omweg via de havo. Ook verder in het mbo blijft mogelijk.",
+   "bronnen": [
+    "roDiplomas",
+    "kmVerder"
+   ]
+  },
+  {
+   "id": "route-18/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira zit in havo 5. Ze wil naar een mbo 4-opleiding in de zorg. Die opleiding heeft geen numerus fixus: geen vast aantal plekken. Tot en met wanneer meldt ze zich aan voor recht op toelating?",
+   "opties": [
+    [
+     "a",
+     "Tot en met 15 januari"
+    ],
+    [
+     "b",
+     "Tot en met 1 april"
+    ],
+    [
+     "c",
+     "Tot en met 1 mei"
+    ],
+    [
+     "d",
+     "Tot en met 1 maart"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Voor het mbo meld je je aan bij de school zelf, uiterlijk 1 april. 1 mei klinkt logisch, maar die datum geldt voor andere bachelors via Studielink.",
+   "bronnen": [
+    "roMboAanmelden",
+    "roDeadline"
+   ]
+  },
+  {
+   "id": "route-18/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan is 18. Hij twijfelde lang tussen hbo en mbo. Nu kiest hij een mbo 4-opleiding zonder numerus fixus. Tot en met wanneer meldt hij zich aan voor recht op toelating?",
+   "opties": [
+    [
+     "a",
+     "Tot en met 1 mei"
+    ],
+    [
+     "b",
+     "Tot en met 15 januari"
+    ],
+    [
+     "c",
+     "Tot en met 1 maart"
+    ],
+    [
+     "d",
+     "Tot en met 1 april"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Mbo: aanmelden bij de school zelf, uiterlijk 1 april. 15 januari geldt alleen voor een numerus fixus. 1 mei geldt voor andere bachelors.",
+   "bronnen": [
+    "roMboAanmelden",
+    "roFixus",
+    "roDeadline"
+   ]
+  },
+  {
+   "id": "route-18/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Thijs kwam van de havo. Hij krijgt voor het eerst studiefinanciering voor het hbo, alleen een basisbeurs. Hij stopt. Zijn studiefinanciering stopt op 1 januari. Pas volgend studiejaar begint hij opnieuw. Moet hij de basisbeurs van dit jaar terugbetalen?",
+   "opties": [
+    [
+     "a",
+     "Ja, want hij heeft geen diploma gehaald"
+    ],
+    [
+     "b",
+     "Ja, maar alleen de helft van de beurs"
+    ],
+    [
+     "c",
+     "Ja, want hij stopte pas in het nieuwe jaar"
+    ],
+    [
+     "d",
+     "Nee, zijn basisbeurs wordt dan een gift"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Stopt je studiefinanciering in jaar 1 vóór 1 februari, en kloppen de andere punten? Dan wordt de beurs van dat jaar een gift. 1 januari is een nieuw kalenderjaar, maar het telt wel als vóór 1 februari.",
+   "bronnen": [
+    "duoEerstejaars",
+    "wsf510"
+   ]
+  },
+  {
+   "id": "route-18/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Noor kwam van het vwo. Ze krijgt voor het eerst prestatiebeurs voor de universiteit: een basisbeurs en een aanvullende beurs. Ze leent niets. Haar studiefinanciering stopt per 1 oktober. Daarna gaat ze werken. Moet ze die beurzen van dit jaar terugbetalen?",
+   "opties": [
+    [
+     "a",
+     "Ja, want ze heeft geen diploma gehaald"
+    ],
+    [
+     "b",
+     "Nee, beide beurzen worden dan een gift"
+    ],
+    [
+     "c",
+     "Alleen de aanvullende beurs moet nog terug"
+    ],
+    [
+     "d",
+     "Ja, want ze start geen nieuwe studie"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Bij de 1-februariregel worden basisbeurs, aanvullende beurs en reisproduct van dat jaar een gift. Je hoeft geen nieuwe studie te beginnen. Alleen een lening betaal je altijd terug.",
+   "bronnen": [
+    "duoEerstejaars",
+    "skFeb"
+   ]
+  },
+  {
+   "id": "route-18/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "dezelfde antwoorden"
+   },
+   "vraag": "Sem wil weten of hij de stof van één opleiding aankan. Hij wil een korte les en een opdracht, samen met andere scholieren. In de echte lessen zitten hoeft niet. Wat past het best?",
+   "opties": [
+    [
+     "a",
+     "Proefstuderen"
+    ],
+    [
+     "b",
+     "Een open dag"
+    ],
+    [
+     "c",
+     "Een meeloopdag"
+    ],
+    [
+     "d",
+     "Een infoavond"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Bij proefstuderen volg je een minicollege en maak je een opdracht met andere scholieren. Een meeloopdag lijkt erop, maar dan zit je in de echte lessen met een student.",
+   "bronnen": [
+    "skProefstuderen",
+    "skActiviteiten"
+   ]
+  },
+  {
+   "id": "route-18/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "dezelfde antwoorden"
+   },
+   "vraag": "Mila weet al welke opleiding ze wil. Ze wil vooral het niveau testen. Een gewone lesdag tussen de studenten hoeft niet. Wat past het best?",
+   "opties": [
+    [
+     "a",
+     "Een open dag"
+    ],
+    [
+     "b",
+     "Een meeloopdag"
+    ],
+    [
+     "c",
+     "Een infoavond"
+    ],
+    [
+     "d",
+     "Proefstuderen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Wil je de inhoud en het niveau leren kennen, zonder echte les? Kies proefstuderen. Een meeloopdag is juist een gewone lesdag met een student.",
+   "bronnen": [
+    "skProefstuderen",
+    "skActiviteiten"
+   ]
+  },
+  {
+   "id": "route-18/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "vraag": "Mehmet haalt zijn mbo 4-diploma. Later wil hij naar de universiteit. Welke route kan?",
+   "opties": [
+    [
+     "a",
+     "Meteen naar de universiteit, met mbo 4 mag dat"
+    ],
+    [
+     "b",
+     "Eerst hbo, na de propedeuse soms de universiteit"
+    ],
+    [
+     "c",
+     "Eerst een jaar werken, dan meteen naar de universiteit"
+    ],
+    [
+     "d",
+     "Nooit: met mbo 4 blijft de universiteit dicht"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Met mbo 4 mag je naar het hbo. Met een hbo-propedeuse (het eerste jaar, alles gehaald) kun je soms naar de universiteit. Vaak met extra vakken.",
+   "bronnen": [
+    "roDiplomas",
+    "skPropedeuse"
+   ]
+  },
+  {
+   "id": "route-18/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Priya zit in havo 5. Ze wil naar een mbo-opleiding zonder numerus fixus. Hoe meldt ze zich aan?",
+   "opties": [
+    [
+     "a",
+     "Via Studielink, uiterlijk op 1 mei"
+    ],
+    [
+     "b",
+     "Bij de school zelf, uiterlijk 15 januari"
+    ],
+    [
+     "c",
+     "Bij de school zelf, uiterlijk 1 april"
+    ],
+    [
+     "d",
+     "Via Studielink, uiterlijk op 1 april"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Voor het mbo meld je je aan bij de mbo-school zelf, uiterlijk 1 april. Studielink en 1 mei horen bij andere bachelors.",
+   "bronnen": [
+    "roMboAanmelden",
+    "roDeadline"
+   ]
+  },
+  {
+   "id": "route-18/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Kevin krijgt voor het eerst prestatiebeurs voor het hbo. Hij leent ook. Zijn studiefinanciering stopt per 1 december. Hij begint pas volgend studiejaar opnieuw. Wat betaalt hij terug?",
+   "opties": [
+    [
+     "a",
+     "Niets: beurs en lening worden allebei een gift"
+    ],
+    [
+     "b",
+     "Alles, want hij heeft geen diploma gehaald"
+    ],
+    [
+     "c",
+     "Alleen de helft van de beurs en de lening"
+    ],
+    [
+     "d",
+     "Alleen de lening; zijn beurs wordt een gift"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Alle punten van de 1-februariregel kloppen. Zijn beurs van dat jaar wordt een gift: geld dat je niet terugbetaalt. Een lening betaal je altijd terug.",
+   "bronnen": [
+    "duoEerstejaars",
+    "wsf510"
+   ]
+  },
+  {
+   "id": "route-18/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Nadia stopt met haar studie. Wat gebeurt er met haar studentenreisproduct?",
+   "opties": [
+    [
+     "a",
+     "Ze zet het zelf stop bij een ophaalautomaat"
+    ],
+    [
+     "b",
+     "Niets: het stopt vanzelf als je studie stopt"
+    ],
+    [
+     "c",
+     "Het stopt vanzelf als ze in Mijn DUO stopt"
+    ],
+    [
+     "d",
+     "Bewaren: ze mag ermee reizen tot de zomer"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je zet het reisproduct zelf stop bij een ophaalautomaat. Te laat stoppen en er toch mee reizen? Dan krijg je een schuld.",
+   "bronnen": [
+    "duoStoppen",
+    "duoReisproduct"
+   ]
+  },
+  {
+   "id": "route-18/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Tobias weet welke opleiding hij wil. Hij wil een dag in de echte lessen zitten, samen met een student. Wat past het best?",
+   "opties": [
+    [
+     "a",
+     "Een open dag van de hogeschool"
+    ],
+    [
+     "b",
+     "Proefstuderen met andere scholieren"
+    ],
+    [
+     "c",
+     "Een meeloopdag bij die opleiding"
+    ],
+    [
+     "d",
+     "Een voorlichtingsavond op school"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Op een meeloopdag loop je meestal een gewone lesdag mee met een student. Op een open dag kijk je breed rond. Bij proefstuderen zit je niet in echte lessen.",
+   "bronnen": [
+    "skActiviteiten",
+    "skProefstuderen"
+   ]
+  },
+  {
+   "id": "route-18/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Esra krijgt een negatief bsa bij HBO-ICT. Bsa is het bindend studieadvies na jaar 1. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ze mag daarna nergens meer studeren in Nederland"
+    ],
+    [
+     "b",
+     "Meestal mag ze wel een andere opleiding doen"
+    ],
+    [
+     "c",
+     "Ze moet eerst een heel jaar wachten en werken"
+    ],
+    [
+     "d",
+     "Ze mag gewoon opnieuw beginnen met HBO-ICT"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Met een negatief bsa mag je niet verder met die opleiding. Een andere opleiding mag meestal wel. De regels staan in de OER van je opleiding.",
+   "bronnen": [
+    "roBsa",
+    "roDeadline"
+   ]
+  },
+  {
+   "id": "route-18/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Mehmet zit in havo 5. Hij wil naar een mbo 4-opleiding zonder numerus fixus (een vast aantal plekken). Hoe en wanneer meldt hij zich aan?",
+   "opties": [
+    [
+     "a",
+     "Via Studielink, uiterlijk op 1 mei dit jaar"
+    ],
+    [
+     "b",
+     "Bij de mbo-school zelf, uiterlijk 1 april"
+    ],
+    [
+     "c",
+     "Via Studielink, uiterlijk op 15 januari"
+    ],
+    [
+     "d",
+     "Bij de mbo-school zelf, uiterlijk 1 mei"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was misschien zeker van Studielink en 1 mei. Dat geldt voor andere bachelors. Voor het mbo meld je je aan op de site van de school zelf, uiterlijk 1 april.",
+   "bronnen": [
+    "roMboAanmelden",
+    "roDeadline"
+   ]
+  },
+  {
+   "id": "route-18/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Priya zit in jaar 1 hbo. Ze krijgt voor het eerst prestatiebeurs en leent ook geld. Haar studiefinanciering stopt per 1 december. Ze begint pas volgend studiejaar opnieuw. Wat betaalt ze terug?",
+   "opties": [
+    [
+     "a",
+     "Niets: beurs en lening worden allebei een gift"
+    ],
+    [
+     "b",
+     "Alleen de basisbeurs, de lening wordt een gift"
+    ],
+    [
+     "c",
+     "Alles: beurs en lening, want ze heeft geen diploma"
+    ],
+    [
+     "d",
+     "Alleen de lening: de basisbeurs wordt een gift"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je dacht misschien dat alles een gift wordt. De 1-februariregel geldt voor de prestatiebeurs. Een lening betaal je altijd terug.",
+   "bronnen": [
+    "duoEerstejaars"
+   ]
+  },
+  {
+   "id": "route-18/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Kevin krijgt aan het eind van jaar 1 een negatief bsa (bindend studieadvies). Wat betekent dat meestal?",
+   "opties": [
+    [
+     "a",
+     "Hij stopt met deze opleiding, een andere mag meestal wel"
+    ],
+    [
+     "b",
+     "Hij mag de komende jaren nergens in Nederland meer studeren"
+    ],
+    [
+     "c",
+     "Hij moet jaar 1 van deze opleiding verplicht opnieuw doen"
+    ],
+    [
+     "d",
+     "Hij mag alleen nog naar het mbo, niet meer naar het hbo"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Een negatief bsa voelt als het einde. Toch is het dat niet. Met die opleiding mag je niet verder, maar een andere opleiding mag meestal wel.",
+   "bronnen": [
+    "roBsa",
+    "roDeadline"
+   ]
+  },
+  {
+   "id": "route-18/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Thijs stopt in november met zijn studie. Wat moet hij zelf stopzetten?",
+   "opties": [
+    [
+     "a",
+     "Niets, want DUO zet zijn studiefinanciering en reisproduct stop"
+    ],
+    [
+     "b",
+     "Alleen zijn studiefinanciering, het reisproduct stopt vanzelf"
+    ],
+    [
+     "c",
+     "Studiefinanciering in Mijn DUO, reisproduct bij ophaalautomaat"
+    ],
+    [
+     "d",
+     "Alleen zijn reisproduct, de studiefinanciering stopt vanzelf"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Het lijkt logisch dat alles vanzelf stopt. Dat is niet zo. Je zet allebei zelf stop. Reis je te laat nog met je reisproduct? Dan krijg je een schuld.",
+   "bronnen": [
+    "duoEerstejaars",
+    "duoStoppen",
+    "duoReisproduct"
+   ]
+  },
+  {
+   "id": "route-18/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Zoë gaat naar de open dag van een hogeschool. Wat kan ze daar verwachten?",
+   "opties": [
+    [
+     "a",
+     "Ze zit een hele lesdag in de echte lessen met een student"
+    ],
+    [
+     "b",
+     "Ze kijkt rond bij allerlei opleidingen en praat met studenten"
+    ],
+    [
+     "c",
+     "Ze volgt alleen een minicollege en maakt daarna een opdracht"
+    ],
+    [
+     "d",
+     "Ze moet zich altijd vooraf aanmelden, anders komt ze er niet in"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Veel mensen denken dat je op een open dag meeloopt. Dat doe je op een meeloopdag. Een open dag geeft een breed eerste beeld van allerlei opleidingen.",
+   "bronnen": [
+    "skActiviteiten"
+   ]
+  },
+  {
+   "id": "route-18/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Uitleg gebruikt 'prestatiebeurs' zonder uitleg. Fix: 'Dan wordt je basisbeurs van dit jaar een gift.'"
+   ],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Mirthe zit in jaar 1 van de universiteit. Ze krijgt voor het eerst een basisbeurs en ze leent ook geld bij DUO. Haar studiefinanciering stopt per 1 januari, en ze begint pas volgend studiejaar opnieuw.",
+   "vraag": "Wat moet Mirthe van dit jaar terugbetalen?",
+   "opties": [
+    [
+     "a",
+     "Niets: de basisbeurs en de lening worden een gift"
+    ],
+    [
+     "b",
+     "Alleen de lening: de basisbeurs wordt een gift"
+    ],
+    [
+     "c",
+     "Alles: basisbeurs en lening, want geen diploma"
+    ],
+    [
+     "d",
+     "Alleen de basisbeurs: de lening wordt een gift"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "De 1-februariregel: stopt je studiefinanciering in jaar 1 vóór 1 februari, en kloppen de andere punten? Dan wordt je prestatiebeurs een gift. Een gift is geld dat je niet terug hoeft te betalen. Maar een lening betaal je altijd terug.",
+   "bronnen": [
+    "duoEerstejaars",
+    "skFeb",
+    "wsf510"
+   ]
+  },
+  {
+   "id": "route-18/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "situatie": "Kofi zit in vwo 6. Hij kiest toch voor een mbo 4-opleiding zonder numerus fixus. Zijn vrienden melden zich allemaal aan via Studielink.",
+   "vraag": "Waar en wanneer meldt Kofi zich aan om recht op toelating te houden?",
+   "opties": [
+    [
+     "a",
+     "Via Studielink, net als het hbo, tot 1 mei"
+    ],
+    [
+     "b",
+     "Via Studielink, uiterlijk op 15 januari"
+    ],
+    [
+     "c",
+     "Bij de mbo-school zelf, uiterlijk 1 mei"
+    ],
+    [
+     "d",
+     "Bij de mbo-school zelf, uiterlijk 1 april"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Voor een mbo-opleiding meld je je aan bij de mbo-school zelf, uiterlijk 1 april. Dat geldt ook als je van het vwo komt. Studielink en 1 mei horen bij andere bachelors.",
+   "bronnen": [
+    "roMboAanmelden"
+   ]
+  },
+  {
+   "id": "route-18/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Priya haalt dit jaar haar mbo 4-diploma. Later wil ze aan de universiteit studeren. Ze denkt dat die deur voor haar dicht zit.",
+   "vraag": "Welke route kan Priya soms op de universiteit brengen?",
+   "opties": [
+    [
+     "a",
+     "Meteen naar de universiteit, met mbo 4 kan dat"
+    ],
+    [
+     "b",
+     "Dat kan nooit: mbo 4 geeft alleen toegang tot hbo"
+    ],
+    [
+     "c",
+     "Eerst hbo, na de propedeuse soms de universiteit"
+    ],
+    [
+     "d",
+     "Alleen met een vwo-diploma, eerst dat dus halen"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Met een mbo 4-diploma mag je naar het hbo. Haal je daar de propedeuse, het eerste jaar van een hbo-bachelor? Dan kun je soms naar de universiteit, vaak met extra vakken. Vraag dat vooraf na bij de universiteit.",
+   "bronnen": [
+    "roDiplomas",
+    "skPropedeuse"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "z1a-inbox",
+   "foutAntwoord": "i3: ja",
+   "tekst": "Je was zeker, maar met havo mag je naar het mbo en het hbo, niet meteen naar de universiteit. Lina wil iets met apps, dus Informatica lijkt logisch, maar daarvoor heeft ze een omweg nodig.",
+   "bron": "roDiplomas",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z1b-route",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar met een mbo 4-diploma kom je op het hbo, niet meteen op de universiteit. Een mbo-route voelt als een slimme omweg, maar de omweg naar de universiteit loopt via een hbo-propedeuse.",
+   "bron": "roDiplomas",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z1c-fabels",
+   "foutAntwoord": "t5",
+   "tekst": "Je was zeker, maar dit bericht klopt wel: ben je 21 of ouder zonder het juiste diploma, dan kun je soms een toelatingsonderzoek doen. Het klinkt te mooi om waar te zijn, toch is het een echte route.",
+   "bron": "roToelating",
+   "controle": "gesteund, taalpunt"
+  },
+  {
+   "bijVraag": "z2a-kaartjes",
+   "foutAntwoord": "k2: wel",
+   "tekst": "Je was zeker, maar Mo begint op 1 februari weer met prestatiebeurs, in hetzelfde studiejaar. Hij stopt wel op tijd, en daarom lijkt de regel te gelden. Maar alle drie de punten moeten kloppen.",
+   "bron": "duoEerstejaars",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z2b-fenna",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar een lening betaal je altijd terug, ook als je vóór 1 februari stopt. Alleen je prestatiebeurs van dat jaar kan een gift worden, en die twee lijken snel op elkaar.",
+   "bron": "duoEerstejaars",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z2c-bsa",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar met een negatief bsa moet je meestal stoppen met die ene opleiding. Een negatief bsa voelt als het einde, toch mag je je aanmelden voor een andere opleiding.",
+   "bron": "roDeadline",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z3a-kalender",
+   "foutAntwoord": "i2: mei",
+   "tekst": "Je was zeker, maar voor het mbo meld je je aan bij de school zelf, uiterlijk 1 april. Niet alles gaat via Studielink tot 1 mei. 1 mei geldt voor andere bachelors, zonder numerus fixus.",
+   "bron": "roMboAanmelden",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "z3b-lijst",
+   "foutAntwoord": "t4",
+   "tekst": "Je was zeker, maar deze regel klopt: Software developer is mbo 4 en HBO-ICT is een hbo-bachelor. De echte fout zit in waar en wanneer Lina zich voor het mbo aanmeldt: bij de school zelf, uiterlijk 1 april.",
+   "bron": "roMboAanmelden",
+   "controle": "gesteund, taalpunt"
+  },
+  {
+   "bijVraag": "z3c-sami",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar bij een aantal opleidingen kun je je na 1 mei nog aanmelden. Je hebt dan geen recht meer op toelating, dus het voelt als een dichte deur. Toch kan het soms nog, dus bel snel.",
+   "bron": "roDeadline",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z4a-doelen",
+   "foutAntwoord": "i1: mee",
+   "tekst": "Je was zeker, maar een meeloopdag is voor één opleiding. Ravi weet nog niet wat hij wil, dus een open dag past beter. Die geeft een breed eerste beeld.",
+   "bron": "skActiviteiten",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z4b-meeloop",
+   "foutAntwoord": "e",
+   "tekst": "Je was zeker, maar op zaterdag 20 maart is er proefstuderen bij HBO-ICT. Dat is geen meeloopdag. Op dinsdag 16 maart kan Lina wel meelopen. Dit haal je uit de sites en de agenda.",
+   "bron": null,
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "z4c-flyer",
+   "foutAntwoord": "l1",
+   "tekst": "Je was zeker, maar deze zin klopt: op een open dag zet de hele school de deuren open. De fout zit in meelopen. Dat doe je op een meeloopdag, in de echte lessen, niet op de open dag.",
+   "bron": "skActiviteiten",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Zet jouw aanmelddatum nu vast",
+  "waarom": "Te laat aangemeld? Dan heb je meestal geen recht meer op toelating en kan de opleiding je weigeren (roDeadline).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Kies één opleiding die je nu leuk vindt. Is het mbo, hbo of universiteit? Schrijf het op je strookje.",
+    "url": "",
+    "bron": "roDiplomas",
+    "minuten": 1
+   },
+   {
+    "nr": 2,
+    "tekst": "Kijk bij de opleiding of er een numerus fixus is. Dat betekent: maar een vast aantal plekken.",
+    "url": "https://www.studiekeuze123.nl/aanmelden-studie",
+    "bron": "skAanmelden",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Zoek jouw datum. Numerus fixus: 15 januari. Mbo: 1 april, bij de school zelf. Andere bachelors: 1 mei, via Studielink.",
+    "url": "https://www.rijksoverheid.nl/onderwerpen/hoger-onderwijs/vraag-en-antwoord/deadline-aanmelden-opleiding-hogeschool-of-universiteit",
+    "bron": "roDeadline",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Zet die datum nu als herinnering in je telefoon. Is het 1 mei 2027? Kies dan liever vrijdag 30 april.",
+    "url": "",
+    "bron": "roAanmelden",
+    "minuten": 1
+   },
+   {
+    "nr": 5,
+    "tekst": "Zeg je datum tegen je maatje. Klopt de soort opleiding bij de datum? Verbeter het samen als het niet klopt.",
+    "url": "",
+    "bron": "roMboAanmelden",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Schrijf je datum op je strookje en in je schoolagenda. Je hoeft nergens in te loggen, dus DigiD is nu niet nodig. Nog geen eindexamen? Dan gelden dezelfde data in je examenjaar.",
+  "klaarZin": "Ik ga me aanmelden voor ... op ...",
+  "controle": "hersteld en daarna gesteund"
+ }
+}

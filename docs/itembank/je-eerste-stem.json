@@ -1,0 +1,1212 @@
+{
+ "les": "je-eerste-stem",
+ "titel": "Je eerste stem",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "ksBlanco": {
+   "naam": "Kiesraad, Blanco/ongeldig",
+   "url": "https://www.kiesraad.nl/verkiezingen/provinciale-staten/stemmen/blanco-ongeldig",
+   "gecontroleerd": "2026-11-08"
+  },
+  "ksId": {
+   "naam": "Kiesraad, Identificatie",
+   "url": "https://www.kiesraad.nl/verkiezingen/provinciale-staten/stemmen/identificatie",
+   "gecontroleerd": "2026-11-08"
+  },
+  "ksKal": {
+   "naam": "Kiesraad, Verkiezingskalender Provinciale Staten- en waterschapsverkiezingen 2027 (28 mei 2026)",
+   "url": "https://www.kiesraad.nl/documenten/2026/05/28/verkiezingskalender-provinciale-staten--en-waterschapsverkiezingen-2027",
+   "gecontroleerd": "2026-11-08"
+  },
+  "ksKiezerspas": {
+   "naam": "Kiesraad, Kiezerspas",
+   "url": "https://www.kiesraad.nl/verkiezingen/provinciale-staten/stemmen/kiezerspas",
+   "gecontroleerd": "2026-11-08"
+  },
+  "ksStemmen": {
+   "naam": "Kiesraad, Stemmen (Provinciale Staten)",
+   "url": "https://www.kiesraad.nl/verkiezingen/provinciale-staten/stemmen",
+   "gecontroleerd": "2026-11-08"
+  },
+  "ksStempas": {
+   "naam": "Kiesraad, Stempas",
+   "url": "https://www.kiesraad.nl/verkiezingen/provinciale-staten/stemmen/stempas",
+   "gecontroleerd": "2026-11-08"
+  },
+  "ksVb": {
+   "naam": "Kiesraad, Voorbeelden blanco, geldige en ongeldige stemmen (Wanneer is een stem geldig?)",
+   "url": "https://www.kiesraad.nl/site/binaries/site-content/collections/documents/2016/03/staatscourant-e.d/voorbeelden-blanco-geldige-en-ongeldige-stemmen/wanneer-is-een-stem-geldig.pdf",
+   "gecontroleerd": "2026-11-08"
+  },
+  "ksVolmacht": {
+   "naam": "Kiesraad, Volmacht",
+   "url": "https://www.kiesraad.nl/verkiezingen/provinciale-staten/stemmen/volmacht",
+   "gecontroleerd": "2026-11-08"
+  },
+  "kwB": {
+   "naam": "Kieswet art. B 2, B 2a en B 3, versie van 1 oktober 2026",
+   "url": "https://wetten.overheid.nl/BWBR0004627/2026-10-01",
+   "gecontroleerd": "2026-11-08"
+  },
+  "kwJ": {
+   "naam": "Kieswet art. J 1, J 5, J 7, J 7a, J 8, J 10, J 24, J 26 en J 27, versie van 1 oktober 2026",
+   "url": "https://wetten.overheid.nl/BWBR0004627/2026-10-01",
+   "gecontroleerd": "2026-11-08"
+  },
+  "kwL": {
+   "naam": "Kieswet art. L 1 tot en met L 17, versie van 1 oktober 2026",
+   "url": "https://wetten.overheid.nl/BWBR0004627/2026-10-01",
+   "gecontroleerd": "2026-11-08"
+  },
+  "kwN7": {
+   "naam": "Kieswet art. N 7, versie van 1 oktober 2026",
+   "url": "https://wetten.overheid.nl/BWBR0004627/2026-10-01",
+   "gecontroleerd": "2026-11-08"
+  },
+  "kwZ": {
+   "naam": "Kieswet art. Z 4 en Z 8 (ronselen), versie van 1 oktober 2026",
+   "url": "https://wetten.overheid.nl/BWBR0004627/2026-10-01",
+   "gecontroleerd": "2026-11-08"
+  },
+  "pdVerk": {
+   "naam": "ProDemos, Verkiezingen: informatie en activiteiten",
+   "url": "https://prodemos.nl/thema/verkiezingen/",
+   "gecontroleerd": "2026-11-08"
+  },
+  "regId": {
+   "naam": "Regeling aanwijzing documenten vaststellen identiteit Kieswet 2024, art. 1 lid 2 (Staatscourant 2025, 32179)",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-32179.html",
+   "gecontroleerd": "2026-11-08"
+  },
+  "roHoe": {
+   "naam": "Rijksoverheid, Stemmen bij verkiezingen: hoe werkt dat?",
+   "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/verkiezingen/vraag-en-antwoord/verkiezingen/stemmen-bij-verkiezingen-hoe-werkt-dat",
+   "gecontroleerd": "2026-11-08"
+  },
+  "roKwijt": {
+   "naam": "Rijksoverheid, Stempas kwijt of niet ontvangen. Wat nu?",
+   "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/verkiezingen/vraag-en-antwoord/verkiezingen/stempas-kwijt-of-niet-ontvangen",
+   "gecontroleerd": "2026-11-08"
+  },
+  "roMacht": {
+   "naam": "Rijksoverheid, Hoe kan ik iemand anders vragen om voor mij te stemmen?",
+   "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/verkiezingen/vraag-en-antwoord/verkiezingen/iemand-machtigen-om-te-stemmen-bij-verkiezingen",
+   "gecontroleerd": "2026-11-08"
+  },
+  "roNodig": {
+   "naam": "Rijksoverheid, Wat heb ik nodig om te stemmen voor de verkiezingen van de Provinciale Staten en de waterschappen?",
+   "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/verkiezingen/vraag-en-antwoord/verkiezingen/wat-heb-ik-nodig-om-te-stemmen",
+   "gecontroleerd": "2026-11-08"
+  },
+  "roWie": {
+   "naam": "Rijksoverheid, Wie mag stemmen bij de verkiezingen voor de Provinciale Staten en de waterschappen?",
+   "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/verkiezingen/vraag-en-antwoord/verkiezingen/wie-mag-stemmen",
+   "gecontroleerd": "2026-11-08"
+  },
+  "roWs": {
+   "naam": "Rijksoverheid, Waar stem ik voor bij de waterschapsverkiezingen?",
+   "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/verkiezingen/vraag-en-antwoord/verkiezingen/waterschapsverkiezingen",
+   "gecontroleerd": "2026-11-08"
+  }
+ },
+ "items": [
+  {
+   "id": "je-eerste-stem/parallel/C1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira is Nederlander. Op 1 februari 2027 staat ze ingeschreven in haar provincie. Ze wordt 18 op 10 maart 2027. Mag ze op 17 maart stemmen voor de Provinciale Staten?",
+   "opties": [
+    [
+     "a",
+     "Nee, ze moet op 1 februari al 18 zijn"
+    ],
+    [
+     "b",
+     "Ja, maar alleen voor het waterschap"
+    ],
+    [
+     "c",
+     "Ja, op de stemdag is ze al 18 jaar oud"
+    ],
+    [
+     "d",
+     "Nee, ze moet minstens een heel jaar 18 zijn"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je moet 18 zijn op de dag van de stemming. Op 1 februari hoef je alleen ingeschreven te staan, nog niet 18 te zijn.",
+   "bronnen": [
+    "roWie",
+    "kwB"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/C1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan is Nederlander. Op 1 februari 2027 staat hij ingeschreven in zijn provincie. Hij wordt 18 op 19 maart 2027. Mag hij op 17 maart stemmen voor de Provinciale Staten?",
+   "opties": [
+    [
+     "a",
+     "Ja, hij wordt dat jaar nog 18"
+    ],
+    [
+     "b",
+     "Nee, op 17 maart is hij nog 17"
+    ],
+    [
+     "c",
+     "Ja, want twee dagen te jong telt niet"
+    ],
+    [
+     "d",
+     "Nee, hij moet op 1 februari 18 zijn"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je moet 18 zijn op de dag van de stemming. Daan wordt pas twee dagen later 18, dus hij mag nog niet.",
+   "bronnen": [
+    "roWie",
+    "kwB"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/C2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Op het rijbewijs van Bram staat 'geldig tot 20 april 2022'. Mag hij ermee stemmen op 17 maart 2027?",
+   "opties": [
+    [
+     "a",
+     "Ja, het is minder dan 5 jaar verlopen"
+    ],
+    [
+     "b",
+     "Nee, een verlopen rijbewijs telt nooit"
+    ],
+    [
+     "c",
+     "Nee, met een rijbewijs mag je niet stemmen"
+    ],
+    [
+     "d",
+     "Ja, maar alleen met je paspoort erbij"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je ID mag op de stemdag maximaal 5 jaar verlopen zijn. Een rijbewijs telt ook als ID.",
+   "bronnen": [
+    "ksId",
+    "roNodig"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/C2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Op de identiteitskaart van Fatima staat 'geldig tot 2 maart 2022'. Mag ze ermee stemmen op 17 maart 2027?",
+   "opties": [
+    [
+     "a",
+     "Ja, want 2022 is maar 5 jaar terug"
+    ],
+    [
+     "b",
+     "Ja, als haar stempas wel geldig is"
+    ],
+    [
+     "c",
+     "Nee, een verlopen kaart mag nooit mee"
+    ],
+    [
+     "d",
+     "Nee, hij is meer dan 5 jaar verlopen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je ID mag op de stemdag maximaal 5 jaar verlopen zijn. Deze kaart is ruim twee weken te lang verlopen, dus het mag niet.",
+   "bronnen": [
+    "ksId",
+    "roNodig"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/C3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Je buurvrouw Ayse stemt voor de Provinciale Staten al voor 2 anderen. Jullie wonen in dezelfde gemeente. Mag ze ook voor jou stemmen?",
+   "opties": [
+    [
+     "a",
+     "Ja, ze mag voor 3 anderen stemmen"
+    ],
+    [
+     "b",
+     "Ja, als jij de achterkant tekent"
+    ],
+    [
+     "c",
+     "Nee, ze stemt al voor 2 anderen"
+    ],
+    [
+     "d",
+     "Nee, ze mag maar voor 1 ander"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een gemachtigde stemt per verkiezing voor maximaal 2 anderen. Samen tekenen helpt niet als het maximum al bereikt is.",
+   "bronnen": [
+    "roMacht",
+    "kwL"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/C3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Je tante Ellen, je broer en jij wonen in dezelfde gemeente. Ze stemt nog voor niemand anders. Mag ze voor de Provinciale Staten voor jou en je broer stemmen?",
+   "opties": [
+    [
+     "a",
+     "Ja, per verkiezing mag dat voor 2"
+    ],
+    [
+     "b",
+     "Nee, ze mag maar voor 1 ander"
+    ],
+    [
+     "c",
+     "Nee, dan mag ze zelf niet stemmen"
+    ],
+    [
+     "d",
+     "Ja, voor zoveel familie als ze wil"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Een gemachtigde stemt voor zichzelf en per verkiezing voor maximaal 2 anderen. Familie zijn geeft geen extra stemmen.",
+   "bronnen": [
+    "roMacht",
+    "kwL"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/C4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Jesse maakt op het gewone stembiljet één vakje rood. Hij zet ook zijn naam op het biljet. Wat gebeurt er met zijn stem?",
+   "opties": [
+    [
+     "a",
+     "De stem telt gewoon mee"
+    ],
+    [
+     "b",
+     "De stem telt dan als blanco"
+    ],
+    [
+     "c",
+     "Je naam wordt eerst geschrapt"
+    ],
+    [
+     "d",
+     "De stem telt niet: ongeldig"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je naam op het biljet maakt je stem ongeldig. Blanco is alleen als je het biljet leeg laat.",
+   "bronnen": [
+    "kwN7",
+    "ksVb"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/C4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noa maakt op het gewone stembiljet één vakje blauw met haar eigen pen. Wat gebeurt er met haar stem?",
+   "opties": [
+    [
+     "a",
+     "Hij telt, kleur maakt niet uit"
+    ],
+    [
+     "b",
+     "Hij is ongeldig: alleen rood telt"
+    ],
+    [
+     "c",
+     "Hij telt dan als een blanco stem"
+    ],
+    [
+     "d",
+     "Je krijgt vanzelf een nieuw biljet"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een andere kleur dan rood maakt je stem ongeldig. Een nieuw biljet krijg je alleen als je er zelf om vraagt.",
+   "bronnen": [
+    "kwN7",
+    "ksVb"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ravi is Nederlander. Op 1 februari 2027 staat hij ingeschreven in zijn provincie. Hij wordt 18 op 25 maart 2027. Mag hij op 17 maart stemmen voor de Provinciale Staten?",
+   "opties": [
+    [
+     "a",
+     "Ja, want hij wordt dit jaar nog 18"
+    ],
+    [
+     "b",
+     "Ja, als hij op 1 februari ingeschreven staat"
+    ],
+    [
+     "c",
+     "Nee, op de verkiezingsdag is hij nog 17"
+    ],
+    [
+     "d",
+     "Nee, hij moet eerst een jaar 18 zijn"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je moet op de dag van de stemming 18 of ouder zijn. Dit jaar 18 worden is niet genoeg. Op 17 maart is Ravi nog 17.",
+   "bronnen": [
+    "ksStemmen",
+    "roWie",
+    "kwB"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatma is Nederlander. Op 1 februari 2027 staat ze ingeschreven in haar provincie. Ze wordt 18 op 10 maart 2027. Mag ze op 17 maart stemmen voor de Provinciale Staten?",
+   "opties": [
+    [
+     "a",
+     "Nee, op 1 februari was ze nog 17"
+    ],
+    [
+     "b",
+     "Nee, ze moet minstens een maand 18 zijn"
+    ],
+    [
+     "c",
+     "Ja, maar alleen voor het waterschap"
+    ],
+    [
+     "d",
+     "Ja, op de verkiezingsdag is ze al 18"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je leeftijd op de dag van de stemming telt, niet op 1 februari. Op 17 maart is Fatma al 18. Dus ze mag stemmen.",
+   "bronnen": [
+    "ksStemmen",
+    "roWie",
+    "kwB"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Op het paspoort van Jesse staat 'geldig tot 3 mei 2021'. Mag hij ermee stemmen op 17 maart 2027?",
+   "opties": [
+    [
+     "a",
+     "Ja, als hij in de laatste 10 jaar verliep"
+    ],
+    [
+     "b",
+     "Nee, hij is langer dan 5 jaar verlopen"
+    ],
+    [
+     "c",
+     "Ja, want een paspoort is altijd geldig"
+    ],
+    [
+     "d",
+     "Nee, een verlopen paspoort telt nooit"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je ID mag op de dag van de stemming maximaal 5 jaar verlopen zijn. Een verlopen paspoort kan dus soms wel. Maar dit paspoort is bijna 6 jaar verlopen.",
+   "bronnen": [
+    "ksId",
+    "roNodig",
+    "regId"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Op het rijbewijs van Ilona staat 'geldig tot 25 november 2022'. Mag ze ermee stemmen op 17 maart 2027?",
+   "opties": [
+    [
+     "a",
+     "Nee, een verlopen rijbewijs telt nooit"
+    ],
+    [
+     "b",
+     "Nee, een rijbewijs geldt niet als ID"
+    ],
+    [
+     "c",
+     "Ja, het is minder dan 5 jaar verlopen"
+    ],
+    [
+     "d",
+     "Ja, als ze er ook een paspoort bij heeft"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een rijbewijs mag als ID. Het mag maximaal 5 jaar verlopen zijn. Dit rijbewijs is ruim 4 jaar verlopen, dus het mag.",
+   "bronnen": [
+    "ksId",
+    "roNodig",
+    "regId"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Tamara stemt voor de Provinciale Staten al voor haar moeder en haar zus. Bilal woont in dezelfde gemeente. Hij vraagt of ze ook voor hem stemt. Mag dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, als ze een kopie van zijn ID meeneemt"
+    ],
+    [
+     "b",
+     "Nee, het maximum van 2 anderen is al bereikt"
+    ],
+    [
+     "c",
+     "Ja, familie telt niet mee voor het maximum"
+    ],
+    [
+     "d",
+     "Nee, alleen familie mag voor een ander stemmen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een gemachtigde stemt per verkiezing voor maximaal 2 anderen. Familie telt ook mee. Een kopie van het ID is nodig, maar lost het maximum niet op.",
+   "bronnen": [
+    "kwL",
+    "roMacht",
+    "ksVolmacht"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mehmet stemt voor de Provinciale Staten al voor zijn buurman. Zijn nicht woont in dezelfde gemeente. Ze vraagt of hij ook voor haar stemt. Mag dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, tot 2 anderen per verkiezing mag het"
+    ],
+    [
+     "b",
+     "Nee, hij mag maar voor 1 ander stemmen"
+    ],
+    [
+     "c",
+     "Ja, voor iedereen die hem dat zelf vraagt"
+    ],
+    [
+     "d",
+     "Nee, hij moet dan zelf niet meer stemmen"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Een gemachtigde stemt tegelijk voor zichzelf en per verkiezing voor maximaal 2 anderen. Met zijn nicht erbij zijn dat er 2. Dat mag dus.",
+   "bronnen": [
+    "kwL",
+    "roMacht",
+    "ksVolmacht"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Amir stemt voor het waterschap. Hij maakt op het gewone biljet geen vakje rood. Hij schrijft er ook niets op. Wat gebeurt er met zijn stem?",
+   "opties": [
+    [
+     "a",
+     "Zijn stem wordt ongeldig"
+    ],
+    [
+     "b",
+     "Hij krijgt een nieuw biljet"
+    ],
+    [
+     "c",
+     "Zijn stem telt als blanco"
+    ],
+    [
+     "d",
+     "Zijn stem gaat naar lijst 1"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Laat je het gewone biljet leeg, dan stem je blanco. Ongeldig is iets anders: dan is het biljet fout ingevuld, bijvoorbeeld met twee vakjes rood.",
+   "bronnen": [
+    "kwN7",
+    "ksBlanco"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: 'Bus' is onduidelijk: in de les is dat de streekbus. Schrijf: 'Ze laat het gewone stembiljet leeg en levert het in.'"
+   ],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fleur wil wel stemmen, maar op niemand. Ze vouwt het gewone stembiljet leeg dicht en doet het in de bus. Hoe telt haar stem?",
+   "opties": [
+    [
+     "a",
+     "Ongeldig, want niets is rood"
+    ],
+    [
+     "b",
+     "Blanco, want het biljet is leeg"
+    ],
+    [
+     "c",
+     "Ze krijgt vanzelf een nieuw biljet"
+    ],
+    [
+     "d",
+     "Hij telt voor de grootste partij"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een leeg biljet is een blanco stem. Het lijkt fout omdat er niets rood is, maar ongeldig is alleen een fout ingevuld biljet.",
+   "bronnen": [
+    "kwN7",
+    "ksBlanco"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ravi is Nederlander. Op 1 februari 2027 staat hij ingeschreven in zijn provincie. Op die dag is hij 17. Hij wordt 18 op 10 maart. Mag hij op 17 maart stemmen voor de Provinciale Staten?",
+   "opties": [
+    [
+     "a",
+     "Nee, hij moest op 1 februari al 18 zijn"
+    ],
+    [
+     "b",
+     "Ja, op de dag van de stemming is hij 18"
+    ],
+    [
+     "c",
+     "Nee, hij moet al een jaar 18 zijn"
+    ],
+    [
+     "d",
+     "Alleen als zijn stempas op tijd komt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je leeftijd op de dag van de stemming telt. Op 17 maart is Ravi 18.",
+   "bronnen": [
+    "roWie",
+    "kwB"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Op het rijbewijs van Fenna staat 'geldig tot 1 maart 2022'. Mag ze ermee stemmen op 17 maart 2027?",
+   "opties": [
+    [
+     "a",
+     "Ja, een rijbewijs telt altijd mee"
+    ],
+    [
+     "b",
+     "Ja, als ze haar stempas ook meeneemt"
+    ],
+    [
+     "c",
+     "Nee, het is meer dan 5 jaar verlopen"
+    ],
+    [
+     "d",
+     "Nee, alleen een paspoort is goed"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je ID mag maximaal 5 jaar verlopen zijn. Dit rijbewijs is net te lang verlopen.",
+   "bronnen": [
+    "ksId",
+    "roNodig"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Het is woensdag 17 maart, 's ochtends. Thijs is zijn stempas kwijt. Kan hij nog een nieuwe krijgen?",
+   "opties": [
+    [
+     "a",
+     "Ja, aan de balie, tot 12.00 uur vandaag"
+    ],
+    [
+     "b",
+     "Nee, de laatste kans was dinsdag 12.00 uur"
+    ],
+    [
+     "c",
+     "Ja, hij stuurt nu snel een formulier op"
+    ],
+    [
+     "d",
+     "Ja, bij het stembureau krijgt hij er een"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Aan de balie kon het tot dinsdag 16 maart, 12.00 uur. Het formulier moest op 12 maart binnen zijn.",
+   "bronnen": [
+    "kwJ",
+    "roKwijt",
+    "ksKal"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Fatima wil via haar stempas haar tante machtigen. Haar tante woont in een andere gemeente. Kan dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, familie mag altijd voor je stemmen"
+    ],
+    [
+     "b",
+     "Ja, als haar tante een kopie van haar ID heeft"
+    ],
+    [
+     "c",
+     "Ja, als ze allebei de stempas tekenen"
+    ],
+    [
+     "d",
+     "Nee, het moet een kiezer uit haar gemeente zijn"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Op de stempas machtig je een kiezer uit je eigen gemeente. Familie zijn telt niet mee.",
+   "bronnen": [
+    "kwL",
+    "roMacht",
+    "ksVolmacht"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Kevin zet op het gewone stembiljet een rood vinkje in één vakje. Wat gebeurt er met zijn stem?",
+   "opties": [
+    [
+     "a",
+     "De stem telt als blanco"
+    ],
+    [
+     "b",
+     "De stem is ongeldig"
+    ],
+    [
+     "c",
+     "De stem is geldig"
+    ],
+    [
+     "d",
+     "Hij moet opnieuw stemmen"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Rood in één vakje telt. Een rood kruisje of vinkje is ook goed.",
+   "bronnen": [
+    "ksVb",
+    "kwN7"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Emre is 20 en geen Nederlander. Hij heeft een geldige verblijfsvergunning en staat ingeschreven. Waarvoor mag hij stemmen?",
+   "opties": [
+    [
+     "a",
+     "Alleen voor het waterschap"
+    ],
+    [
+     "b",
+     "Alleen voor de Provinciale Staten"
+    ],
+    [
+     "c",
+     "Voor allebei de verkiezingen"
+    ],
+    [
+     "d",
+     "Voor geen van beide"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Voor de Provinciale Staten moet je Nederlander zijn. Voor het waterschap mag iemand met een geldige verblijfsvergunning ook stemmen.",
+   "bronnen": [
+    "roWie",
+    "kwB"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Op het rijbewijs van Yusuf staat 'geldig tot 3 april 2023'. Mag hij ermee stemmen op 17 maart 2027?",
+   "opties": [
+    [
+     "a",
+     "Nee, een verlopen rijbewijs telt nooit"
+    ],
+    [
+     "b",
+     "Ja, het is minder dan 5 jaar verlopen"
+    ],
+    [
+     "c",
+     "Ja, maar alleen met een kopie erbij"
+    ],
+    [
+     "d",
+     "Nee, het mag hooguit 1 jaar verlopen zijn"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar verlopen is niet altijd fout. Je ID mag op de dag van de stemming maximaal 5 jaar verlopen zijn. Dit rijbewijs is korter verlopen.",
+   "bronnen": [
+    "ksId",
+    "roNodig"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Het is donderdag 11 maart. Fatima is haar stempas kwijt. Wat kan ze nu doen?",
+   "opties": [
+    [
+     "a",
+     "Niets, ze stemt gewoon met haar ID-kaart"
+    ],
+    [
+     "b",
+     "Niets meer, de stempas is al verstuurd"
+    ],
+    [
+     "c",
+     "Een formulier sturen dat vrijdag binnen is"
+    ],
+    [
+     "d",
+     "Alleen op 17 maart bij het stembureau vragen"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je ID alleen is niet genoeg: je hebt ook een stempas nodig. Een formulier moet uiterlijk vrijdag 12 maart binnen zijn. Aan de balie kan het tot dinsdag 16 maart, 12.00 uur.",
+   "bronnen": [
+    "kwJ",
+    "roKwijt",
+    "ksKal"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Mila kleurt op het gewone stembiljet per ongeluk het verkeerde vakje rood. Wat kan ze doen?",
+   "opties": [
+    [
+     "a",
+     "Niets, een ingevuld biljet is definitief"
+    ],
+    [
+     "b",
+     "Ze kleurt het goede vakje er ook bij"
+    ],
+    [
+     "c",
+     "Ze maakt het foute vakje weer onleesbaar"
+    ],
+    [
+     "d",
+     "Ze vraagt één keer om een nieuw biljet"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Een vergissing is niet het einde. Bij het gewone biljet mag je één keer een nieuw biljet vragen. Een tweede vakje rood maakt de stem ongeldig.",
+   "bronnen": [
+    "kwJ",
+    "roHoe"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Het is dinsdag 16 maart, 11.00 uur. Kevin vindt zijn stempas nergens meer. Hij moet om 14.00 uur naar zijn werk.",
+   "vraag": "Wat moet Kevin doen om morgen toch te kunnen stemmen?",
+   "opties": [
+    [
+     "a",
+     "Vandaag na zijn werk naar de balie gaan"
+    ],
+    [
+     "b",
+     "Voor 12.00 uur zelf naar de balie gaan"
+    ],
+    [
+     "c",
+     "Vandaag nog snel een formulier opsturen"
+    ],
+    [
+     "d",
+     "Morgen stemmen met zijn rijbewijs"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Aan de balie vraag je een nieuwe stempas tot dinsdag 16 maart, 12.00 uur. Na zijn werk is het te laat. Het formulier moest al op vrijdag 12 maart binnen zijn.",
+   "bronnen": [
+    "kwJ",
+    "roKwijt",
+    "ksKal"
+   ]
+  },
+  {
+   "id": "je-eerste-stem/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "situatie": "Fatima wil op 17 maart 2027 stemmen. Ze heeft alleen haar rijbewijs. Daarop staat 'geldig tot 5 januari 2022'.",
+   "vraag": "Mag Fatima met dit rijbewijs stemmen?",
+   "opties": [
+    [
+     "a",
+     "Ja, een rijbewijs telt ook gewoon als ID"
+    ],
+    [
+     "b",
+     "Ja, van 2022 tot 2027 is maar 5 jaar"
+    ],
+    [
+     "c",
+     "Nee, het is meer dan 5 jaar verlopen"
+    ],
+    [
+     "d",
+     "Nee, een rijbewijs telt niet als ID"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je ID mag op de dag van de stemming maximaal 5 jaar verlopen zijn. Van 5 januari 2022 tot 17 maart 2027 is meer dan 5 jaar. Een rijbewijs telt wel als ID, maar dit is te lang verlopen.",
+   "bronnen": [
+    "ksId",
+    "roNodig"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "lina",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar je leeftijd op de dag van de stemming telt. Milan is op 17 maart nog 17, ook al is hij bijna 18.",
+   "bron": "roWie",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "sanne",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar voor de Provinciale Staten moet je Nederlander zijn. Sanne woont hier wel, maar ze mag alleen voor het waterschap stemmen.",
+   "bron": "kwB",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "thuis",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar de stempassen komen uiterlijk 14 dagen voor 17 maart. Dat is twee weken terug, dus woensdag 3 maart, niet één week.",
+   "bron": "kwJ",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "idkaart",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een verlopen ID mag soms toch. Op de dag van de stemming mag hij maximaal 5 jaar verlopen zijn.",
+   "bron": "ksId",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "kwijt",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar het formulier moest uiterlijk vrijdag 12 maart binnen zijn. Aan de balie kan het nog tot dinsdag 16 maart, 12.00 uur.",
+   "bron": "roKwijt",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "waar",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar je kiest zelf een stembureau. Met je stempas voor de Provinciale Staten kan dat in je hele gemeente.",
+   "bron": "ksStempas",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "ans",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar je hoeft geen familie te zijn. Je mag een kiezer uit je eigen gemeente machtigen, dus ook een buurvrouw.",
+   "bron": "roMacht",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "ronselen",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar tekenen maakt het niet goed. Alleen de kiezer zelf mag iemand vragen. Om een volmacht vragen heet ronselen en is verboden.",
+   "bron": "kwZ",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "kiezerspas",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een stempas werkt alleen in je eigen gemeente. In een andere gemeente heeft Joris een kiezerspas nodig.",
+   "bron": "ksKiezerspas",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "biljet",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar met je naam erop is je stem ongeldig. Zo kan iemand zien wat jij hebt gestemd.",
+   "bron": "kwN7",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "dijk",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar het waterschap gaat alleen over water en dijken. Over de bus in de regio beslist de provincie mee.",
+   "bron": "roWs",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "stemhulp",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een stemhulp geeft alleen een suggestie. Hij vergelijkt je antwoorden met partijen. Jij kiest zelf.",
+   "bron": "pdVerk",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Check je ID nu",
+  "waarom": "Zo sta je op 17 maart niet bij het stembureau met een ID dat te lang verlopen is (ksId).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open samen de pagina van de Kiesraad. Lees welk ID je mag gebruiken: paspoort, identiteitskaart of rijbewijs.",
+    "url": "https://www.kiesraad.nl/verkiezingen/provinciale-staten/stemmen/identificatie",
+    "bron": "ksId",
+    "minuten": 1
+   },
+   {
+    "nr": 2,
+    "tekst": "Pak je eigen ID. Kijk alleen zelf bij 'geldig tot'. Laat het aan niemand zien.",
+    "url": "",
+    "bron": "ksId",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Staat er 18 maart 2022 of later? Dan mag je dat ID op 17 maart 2027 gebruiken.",
+    "url": "",
+    "bron": "ksId",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Mag je stemmen? Zet dan een herinnering in je telefoon op woensdag 3 maart 2027: ligt mijn stempas thuis? Leg hem op een vaste plek.",
+    "url": "",
+    "bron": "roNodig",
+    "minuten": 1
+   },
+   {
+    "nr": 5,
+    "tekst": "Schrijf op je briefje: mijn ID is goed, of: dit check ik vanavond thuis.",
+    "url": "",
+    "bron": "ksId",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon of geen ID bij je? Schrijf 17 maart 2027 en 3 maart 2027 op je briefje en kijk vanavond thuis naar je ID. Nog geen 18 of mag je niet stemmen? Check toch je ID, dan weet je het voor later.",
+  "klaarZin": "Ik ga de datum op mijn ID en mijn stempas checken op ...",
+  "controle": "hersteld en daarna gesteund"
+ }
+}

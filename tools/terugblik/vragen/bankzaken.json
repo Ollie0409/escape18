@@ -1,0 +1,128 @@
+{
+ "les": "bankzaken",
+ "onthoud": "Je pas en je codes zijn alleen van jou. Iets geks? Meteen je bank.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Tim is zijn pas kwijt. De vinder betaalt steeds kleine bedragen onder € 50, zonder pincode. Wat gebeurt er?",
+   "opties": [
+    "Hij kan zo door blijven gaan",
+    "De pas stopt na drie betalingen",
+    "Bij ongeveer € 100 samen moet de pincode",
+    "De winkel ziet dat de pas niet van hem is"
+   ],
+   "goed": 3,
+   "waarom": "Na een paar betalingen, samen ongeveer € 100, vraagt de automaat toch de pincode. Tot die tijd kan de vinder betalen.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Onder € 50 gaat het zonder pincode, dat klopt. Maar niet eindeloos. Blokkeer je pas dus meteen."
+   },
+   "bron": [
+    "pinContactloos",
+    "bvContactloos"
+   ],
+   "basis": "vervolgcheck/F2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Zaterdagavond mist Ivana haar pas. Misschien ligt hij nog bij een vriendin. Wat doet ze?",
+   "opties": [
+    "Wachten tot zondag, dan weet ze het zeker",
+    "Haar pas meteen blokkeren in de app",
+    "Alleen haar pincode veranderen",
+    "Niets, zonder pincode kan niemand iets"
+   ],
+   "goed": 2,
+   "waarom": "Pas kwijt? Meteen blokkeren, in de app of door je bank te bellen.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "Een vinder heeft je pincode niet altijd nodig. Kleine bedragen kunnen contactloos zonder."
+   },
+   "bron": [
+    "uvr",
+    "pinContactloos"
+   ],
+   "basis": "transfer/T3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Sem verkoopt zijn spelcomputer. Een koper stuurt een link: \"Betaal even 1 cent, dan weet ik dat jij echt bent.\" Wat klopt?",
+   "opties": [
+    "Dit is oplichting via een nepsite",
+    "Prima, 1 cent kan hij wel missen",
+    "Prima, als de koper zijn naam noemt",
+    "Veilig, want de koper betaalt daarna"
+   ],
+   "goed": 1,
+   "waarom": "De link gaat naar een nepsite die op je bank lijkt. Logt Sem daar in, dan heeft de oplichter zijn gegevens.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Het gaat niet om die ene cent. Het gaat om het moment waarop je inlogt."
+   },
+   "bron": [
+    "fhd1cent",
+    "polBetaalverzoek"
+   ],
+   "basis": "vervolgcheck/F3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Een goede vriend is zijn pas vergeten. Hij vraagt: \"Mag ik met jouw pas en pincode even eten halen?\" Wat is de regel?",
+   "opties": [
+    "Dat mag, als je hem echt vertrouwt",
+    "Dat mag, als het onder € 50 blijft",
+    "Dat mag, als hij vandaag terugbetaalt",
+    "Dat mag niet, ook niet bij vrienden"
+   ],
+   "goed": 4,
+   "waarom": "Niemand anders mag je pas gebruiken, ook geen vriend of familie. Loop gewoon even mee en betaal zelf.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Je vertrouwt hem, dus het voelt onaardig. Zeg: \"Ik loop wel even mee.\" Dan help je hem ook."
+   },
+   "bron": [
+    "uvr"
+   ],
+   "basis": "eigen: regel pas/r2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Joris leende zijn pas uit aan een oplichter. Nu staat hij in een fraudelijst van de banken. Wat merkt hij daarvan?",
+   "opties": [
+    "Niets, want hij was zelf het slachtoffer",
+    "Hij kan nergens meer een rekening krijgen",
+    "Een lening kan jaren geweigerd worden",
+    "Na een paar weken is het weer weg"
+   ],
+   "goed": 3,
+   "waarom": "Hij kan tot 8 jaar in die lijst staan. Een bank kan hem dan weigeren voor een lening of hypotheek. Een basisrekening aanvragen kan wel.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Hij dacht misschien dat hij alleen hielp. Maar wie zijn pas uitleent, kan geldezel worden. Dat is strafbaar."
+   },
+   "bron": [
+    "jlBankfraude",
+    "haltJong"
+   ],
+   "basis": "vervolgcheck/F5",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Zet het echte nummer van je bank klaar",
+  "stap": "Zoek vanavond het nummer van je bank, op je pas of op de site van je bank. Zet nu de herinnering: \"Nummer van mijn bank opslaan\". Dan bel je nooit een nummer uit een bericht.",
+  "link": {
+   "url": "https://www.fraudehelpdesk.nl/fraude/ik-ben-gebeld-door-mijn-bank/",
+   "tekst": "Ik ben gebeld door mijn bank (Fraudehelpdesk)"
+  },
+  "zonder": "Schrijf op papier: \"Nummer van mijn bank opslaan\". Haal je pas in de les niet tevoorschijn.",
+  "bron": [
+   "fhdBank",
+   "uvr"
+  ]
+ }
+}

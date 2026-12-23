@@ -1,0 +1,128 @@
+{
+ "les": "zorgpremie-achterstand",
+ "onthoud": "Achterstand? Bel vroeg en spreek een regeling af. Je basisverzekering loopt door.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Daan betaalde 2 maanden geen zorgpremie. Volgende week moet hij naar het ziekenhuis. Kan dat gewoon?",
+   "opties": [
+    "Nee, zijn verzekering is gestopt",
+    "Nee, eerst moet hij alles betalen",
+    "Ja, zijn basisverzekering loopt door",
+    "Ja, maar hij betaalt de hele rekening zelf"
+   ],
+   "goed": 3,
+   "waarom": "Ook met een achterstand blijf je verzekerd voor de basisverzekering, zoals huisarts en ziekenhuis. Een aanvullende verzekering kan wel stoppen.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Niet betalen en toch zorg krijgen: dat klinkt gek. Maar de basisverzekering loopt door. Ga dus altijd als je zorg nodig hebt."
+   },
+   "bron": [
+    "roWanbetaler",
+    "zwWanbetalers"
+   ],
+   "basis": "transfer/T2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Iris betaalt haar premie nu via het CAK. Bij haar verzekeraar had ze nog € 800 schuld. Wat gebeurt er met die schuld?",
+   "opties": [
+    "Die moet ze zelf ook nog betalen",
+    "Die neemt het CAK over",
+    "Die vervalt, omdat ze nu bij het CAK zit",
+    "Die betaalt haar werkgever voor haar"
+   ],
+   "goed": 1,
+   "waarom": "Aan het CAK betaal je alleen je premie. Je oude schuld bij de verzekeraar blijft bestaan.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Er komt een nieuwe organisatie bij, dus dat lijkt logisch. Maar het CAK neemt je schuld niet over."
+   },
+   "bron": [
+    "roWanbetaler",
+    "cakAfmelden"
+   ],
+   "basis": "herhaalquiz/H4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Stijn heeft 3 maanden achterstand. Een vriend zegt: \"Stap over naar een andere verzekeraar, dan begin je opnieuw.\" Wat klopt?",
+   "opties": [
+    "Dat werkt, de schuld gaat niet mee",
+    "Dat werkt, als hij daar op tijd betaalt",
+    "Dat kan pas als hij 21 jaar is",
+    "Dat kan niet met een achterstand"
+   ],
+   "goed": 4,
+   "waarom": "Met een premieachterstand kun je je verzekering niet opzeggen. Overstappen kan dus niet. Een regeling afspreken wel.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Weglopen lijkt een schone start. Maar de schuld blijft, en je zit nog vast aan je verzekeraar."
+   },
+   "bron": [
+    "roWanbetaler"
+   ],
+   "basis": "vervolgcheck/F5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Milan spreekt af dat hij € 40 per maand van zijn achterstand afbetaalt. Zijn gewone premie is € 160. Hoeveel betaalt hij elke maand?",
+   "opties": [
+    "€ 40",
+    "€ 120",
+    "€ 160",
+    "€ 200"
+   ],
+   "goed": 4,
+   "waarom": "De gewone premie loopt door. € 160 plus € 40 is € 200. Zo wordt de schuld kleiner en komt er niets bij.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Dan zou de achterstand nooit kleiner worden. De regeling komt bovenop je gewone premie."
+   },
+   "bron": [
+    "zvw",
+    "roWanbetaler",
+    "cakRegeling"
+   ],
+   "basis": "eigen: uitleg vraag regeling, met andere bedragen",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Kim heeft een achterstand en durft haar verzekeraar niet te bellen. Waar kan ze gratis en anoniem beginnen?",
+   "opties": [
+    "Bij een app voor snel geld",
+    "Bij Geldfit, 0800-8115",
+    "Bij een deurwaarder",
+    "Bij haar huisarts"
+   ],
+   "goed": 2,
+   "waarom": "Bij Geldfit kun je gratis bellen of chatten, ook zonder je naam. Je gemeente helpt ook gratis.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Snel geld lost vandaag iets op. Maar dan heb je er een nieuwe schuld bij."
+   },
+   "bron": [
+    "roGeldfit",
+    "roHoeKom"
+   ],
+   "basis": "herhaalquiz/H6",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Zet je premiemaand klaar",
+  "stap": "In welke maand word je 18? Zet een herinnering op de 1e van de maand erna: \"Zorgpremie: automatisch laten betalen\". Ben je al 18? Zet hem voor vanavond: \"Is mijn premie betaald?\"",
+  "link": {
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+   "tekst": "18 jaar: regelzaken op een rij (Rijksoverheid)"
+  },
+  "zonder": "Schrijf de datum op papier en hang hem thuis op.",
+  "bron": [
+   "ro18"
+  ]
+ }
+}

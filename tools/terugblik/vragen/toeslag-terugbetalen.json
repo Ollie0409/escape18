@@ -1,0 +1,126 @@
+{
+ "les": "toeslag-terugbetalen",
+ "onthoud": "Een toeslag is een voorschot. Verandert je inkomen? Geef het zelf door.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Na het jaar komt de definitieve berekening. Hamza had recht op meer zorgtoeslag dan hij elke maand kreeg. Wat gebeurt er?",
+   "opties": [
+    "Niets, het jaar is al voorbij",
+    "Hij moet het opnieuw aanvragen",
+    "Hij krijgt het verschil er nog bij",
+    "Hij moet toch een deel terugbetalen"
+   ],
+   "goed": 3,
+   "waarom": "Had je recht op meer dan je voorschot? Dan krijg je het verschil nog. Zo'n brief is dus niet altijd slecht nieuws.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "Terugbetalen hoor je het vaakst. Dat gebeurt als je te veel kreeg. Hier is het andersom."
+   },
+   "bron": [
+    "bdNabetaling"
+   ],
+   "basis": "vervolgcheck/F5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Wesley krijgt meer uren en meer loon. Zijn baas zegt: \"Dat geef ik wel door.\" Is het nu goed geregeld voor zijn zorgtoeslag?",
+   "opties": [
+    "Nee, dat moet Wesley nog zelf doen",
+    "Ja, zijn baas regelt dat voor hem",
+    "Ja, het gaat via zijn loonstrook",
+    "Nee, dat doet zijn zorgverzekeraar"
+   ],
+   "goed": 1,
+   "waarom": "Een nieuwe schatting geef je zelf door in Mijn toeslagen, met je DigiD.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Je baas geeft je loon door voor de belasting. Je schatting voor de toeslag past hij niet aan."
+   },
+   "bron": [
+    "bdWijzigen",
+    "bdMijnToeslagen"
+   ],
+   "basis": "vervolgcheck/F3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Selin krijgt zorgtoeslag. In september begint ze aan een stage met een stagevergoeding. Telt dat geld mee voor haar toeslag?",
+   "opties": [
+    "Nee, want een stage is geen werk",
+    "Ja, het hoort bij haar inkomen",
+    "Nee, want ze zit nog op school",
+    "Ja, maar pas vanaf 21 jaar"
+   ],
+   "goed": 2,
+   "waarom": "Een stagevergoeding is loon en telt mee voor je inkomen. Ze geeft dus een nieuwe schatting door voor het hele jaar.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Een stage voelt als school. Maar voor je toeslag telt het geld dat binnenkomt."
+   },
+   "bron": [
+    "bdInkomenWijzigt",
+    "bdWijzigen"
+   ],
+   "basis": "transfer/T1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Welk inkomen telt na het jaar voor de definitieve berekening van je toeslag?",
+   "opties": [
+    "Het inkomen dat jij had geschat",
+    "Het saldo op je bankrekening",
+    "Het inkomen van je ouders",
+    "Je echte inkomen over dat jaar"
+   ],
+   "goed": 4,
+   "waarom": "Dienst Toeslagen gebruikt je echte inkomen. Dat komt van de Belastingdienst.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Je schatting telt alleen voor het voorschot. Na het jaar kijken ze wat het echt is geworden."
+   },
+   "bron": [
+    "bdInkomenKlopt",
+    "bdZtTerug"
+   ],
+   "basis": "herhaalquiz/H4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Tamara moet € 480 toeslag terugbetalen. Zoveel geld heeft ze niet in één keer. Wat is een goede stap?",
+   "opties": [
+    "Snel geld lenen via een app",
+    "De brief even laten liggen",
+    "Een betalingsregeling vragen",
+    "Haar zorgverzekering stoppen"
+   ],
+   "goed": 3,
+   "waarom": "Je kunt een betalingsregeling krijgen. Dan betaal je in delen.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Dan is de brief weg, maar heb je een nieuwe schuld. Vraag eerst of je in delen mag betalen."
+   },
+   "bron": [
+    "bdRegeling"
+   ],
+   "basis": "herhaalquiz/H5",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Zet het echte nummer in je telefoon",
+  "stap": "Sla op: BelastingTelefoon, 0800-0543 (gratis). Krijg je ooit een vreemd bericht over je toeslag? Dan bel je dit nummer, en niet het nummer in het bericht.",
+  "link": {
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/belastingdienst-bellen",
+   "tekst": "Belastingdienst bellen (Belastingdienst)"
+  },
+  "zonder": "Schrijf het nummer op papier en zet het thuis in je telefoon.",
+  "bron": [
+   "bdTel"
+  ]
+ }
+}

@@ -1,0 +1,1269 @@
+{
+ "les": "rekening-blijft-liggen",
+ "titel": "De rekening die blijft liggen",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "acmIncasso": {
+   "naam": "ACM ConsuWijzer, ACM waarschuwt opnieuw voor agressieve incassobureaus",
+   "url": "https://consument.acm.nl/nieuws/acm-waarschuwt-opnieuw-voor-agressieve-incassobureaus",
+   "gecontroleerd": "2026-11-07"
+  },
+  "afmBnpl": {
+   "naam": "AFM, Achteraf betalen: Buy Now, Pay Later",
+   "url": "https://www.afm.nl/nl-nl/consumenten/themas/lenen/achteraf-betalen",
+   "gecontroleerd": "2026-11-07"
+  },
+  "besluit": {
+   "naam": "Besluit vergoeding voor buitengerechtelijke incassokosten art. 2, versie van 1 oktober 2024",
+   "url": "https://wetten.overheid.nl/BWBR0031432/2024-10-01",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bkrAfbet": {
+   "naam": "BKR, Kredietregistratie bij kopen op afbetaling",
+   "url": "https://www.mijnkredietregistratie.nl/nl/mijn-situatie/kopen-op-afbetaling",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bkrFaq": {
+   "naam": "BKR, Uw kredietregistratie bij BKR (veelgestelde vragen)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/uw-kredietregistratie-bij-bkr",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bkrTel": {
+   "naam": "BKR, Telefoonabonnement (veelgestelde vragen)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/telefoonabonnement",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bw696": {
+   "naam": "Burgerlijk Wetboek Boek 6, art. 96, versie van 16 juli 2026",
+   "url": "https://wetten.overheid.nl/BWBR0005289/2026-07-16",
+   "gecontroleerd": "2026-11-07"
+  },
+  "cki": {
+   "naam": "BKR, Algemeen Reglement CKI, 20 november 2026, art. 12, 14, 15, 16 en 40",
+   "url": "https://www.bkr.nl/nl/algemeen-reglement-cki",
+   "gecontroleerd": "2026-11-07"
+  },
+  "hr2016": {
+   "naam": "Hoge Raad 25 november 2016, ECLI:NL:HR:2016:2704 (veertiendagenbrief)",
+   "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:HR:2016:2704",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roDeurw": {
+   "naam": "Rijksoverheid, Wanneer krijg ik te maken met een gerechtsdeurwaarder?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/wanneer-gerechtsdeurwaarder",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roGeldstress": {
+   "naam": "Rijksoverheid, Campagne helpt jongeren met geldzorgen (14 oktober 2026)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roHoeKom": {
+   "naam": "Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?",
+   "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/schulden/vraag-en-antwoord/schulden/hoe-kom-ik-van-mijn-schulden-af",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roIncasso": {
+   "naam": "Rijksoverheid, Hoeveel betaal ik voor incassokosten?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+   "gecontroleerd": "2026-11-07"
+  },
+  "rsAanb": {
+   "naam": "Rechtspraak, Aanbeveling over de 14-dagenbrief",
+   "url": "https://www.rechtspraak.nl/voor-advocaten-en-juristen/reglementen-procedures-en-formulieren/civiel/tarieven-kosten-vergoedingen/aanbeveling-14-dagenbrief",
+   "gecontroleerd": "2026-11-07"
+  },
+  "wigBnpl": {
+   "naam": "Wijzer in geldzaken, Verstandig omgaan met buy now, pay later",
+   "url": "https://www.wijzeringeldzaken.nl/lenen/buy-now-pay-later/",
+   "gecontroleerd": "2026-11-07"
+  }
+ },
+ "items": [
+  {
+   "id": "rekening-blijft-liggen/parallel/C1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lina krijgt haar pakket op donderdag 3 juni. Ze betaalt achteraf: binnen 14 dagen, vanaf de dag erna. Tot en met wanneer kan ze betalen?",
+   "opties": [
+    [
+     "a",
+     "Tot en met 16 juni"
+    ],
+    [
+     "b",
+     "Tot en met 17 juni"
+    ],
+    [
+     "c",
+     "Tot en met 3 juli"
+    ],
+    [
+     "d",
+     "Tot en met 1 juli"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Dag 1 is 4 juni, de dag na levering. Dag 14 is dan 17 juni. Wie 3 juni als dag 1 telt, komt een dag te vroeg uit.",
+   "bronnen": [
+    "afmBnpl",
+    "wigBnpl"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/C1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan krijgt zijn pakket op woensdag 15 september. Hij betaalt achteraf: binnen 30 dagen, vanaf de dag erna. Tot en met wanneer kan hij betalen?",
+   "opties": [
+    [
+     "a",
+     "Tot en met 14 oktober"
+    ],
+    [
+     "b",
+     "Tot en met 30 september"
+    ],
+    [
+     "c",
+     "Tot en met 15 oktober"
+    ],
+    [
+     "d",
+     "Tot en met 16 oktober"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Dag 1 is 16 september. September heeft 30 dagen, dus dag 30 is 15 oktober. Tel zelf, een maand is niet altijd 30 dagen.",
+   "bronnen": [
+    "afmBnpl",
+    "wigBnpl"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/C2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor heeft een schuld van € 800. Na de 14-dagenbrief betaalt ze niet. Hoeveel incassokosten mogen er maximaal bij? Reken zonder btw.",
+   "opties": [
+    [
+     "a",
+     "€ 80: 10% van € 800"
+    ],
+    [
+     "b",
+     "€ 40: altijd het minimum"
+    ],
+    [
+     "c",
+     "€ 120: 15% van € 800"
+    ],
+    [
+     "d",
+     "€ 160: 20% van € 800"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Tot € 2.500 schuld is het 15%, minimaal € 40. 15% van € 800 is € 120. Het minimum geldt alleen als 15% minder dan € 40 is.",
+   "bronnen": [
+    "besluit",
+    "roIncasso"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/C2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yusuf heeft een schuld van € 150. Na de 14-dagenbrief betaalt hij niet. Hoeveel incassokosten mogen er maximaal bij? Reken zonder btw.",
+   "opties": [
+    [
+     "a",
+     "€ 22,50: 15% van € 150"
+    ],
+    [
+     "b",
+     "€ 40: dat is het minimum"
+    ],
+    [
+     "c",
+     "€ 15: 10% van € 150"
+    ],
+    [
+     "d",
+     "€ 0: de schuld is te laag"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "15% van € 150 is € 22,50. Dat is minder dan het minimum van € 40, dus € 40 mag. Een kleine schuld betekent niet dat er geen kosten mogen.",
+   "bronnen": [
+    "besluit",
+    "roIncasso"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/C3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ayla koopt een telefoon van € 420 op afbetaling, in 24 maanden. Komt die lening bij BKR?",
+   "opties": [
+    [
+     "a",
+     "Ja, het is een lening van meer dan € 250"
+    ],
+    [
+     "b",
+     "Nee, een telefoon is geen echte lening"
+    ],
+    [
+     "c",
+     "Nee, alleen als je te laat betaalt"
+    ],
+    [
+     "d",
+     "Nee, alleen leningen bij een bank tellen"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Een telefoon op afbetaling is een lening. Boven € 250 staat die bij BKR, ook als je netjes betaalt.",
+   "bronnen": [
+    "bkrTel",
+    "bkrFaq"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/C3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mees koopt een telefoon van € 230 op afbetaling, in 12 maanden. Komt die lening bij BKR?",
+   "opties": [
+    [
+     "a",
+     "Ja, elke telefoon op afbetaling telt mee"
+    ],
+    [
+     "b",
+     "Ja, want je betaalt langer dan een maand"
+    ],
+    [
+     "c",
+     "Nee, het toestel kost € 250 of minder"
+    ],
+    [
+     "d",
+     "Nee, want een telefoon is geen lening"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Alleen een toestel van meer dan € 250 komt bij BKR. Een telefoon op afbetaling is wel een lening, maar deze is te klein.",
+   "bronnen": [
+    "bkrTel",
+    "bkrFaq"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/C4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Een incassobureau mailt Sara: 'Betaal vandaag, anders halen we morgen je spullen op.' Kan dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, na een 14-dagenbrief mag dat"
+    ],
+    [
+     "b",
+     "Nee, dat kan alleen een deurwaarder"
+    ],
+    [
+     "c",
+     "Nee, alleen de politie mag dat doen"
+    ],
+    [
+     "d",
+     "Ja, het bureau werkt voor de schuldeiser"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Alleen een deurwaarder kan beslag leggen, meestal na een vonnis. Een incassobureau kan dat niet, ook niet na een 14-dagenbrief.",
+   "bronnen": [
+    "roDeurw",
+    "acmIncasso"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/C4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Betaaldienst Nuvobetaal (verzonnen) schrijft Ravi: 'We halen het geld morgen zelf van je rekening.' Kan dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, de schuldeiser mag zelf beslag leggen"
+    ],
+    [
+     "b",
+     "Nee, alleen een deurwaarder kan dat"
+    ],
+    [
+     "c",
+     "Ja, maar pas na twee herinneringen"
+    ],
+    [
+     "d",
+     "Nee, alleen de rechter haalt dat geld"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Alleen een deurwaarder kan beslag leggen. Een schuldeiser kan dat niet zelf. De rechter beslist wel, maar legt zelf geen beslag.",
+   "bronnen": [
+    "roDeurw"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Het pakket van Noor komt op 10 januari. Ze betaalt achteraf: binnen 30 dagen, vanaf de dag erna. Tot en met wanneer kan ze betalen?",
+   "opties": [
+    [
+     "a",
+     "Tot en met 24 januari"
+    ],
+    [
+     "b",
+     "Tot en met 10 februari"
+    ],
+    [
+     "c",
+     "Tot en met 9 februari"
+    ],
+    [
+     "d",
+     "Tot en met 8 februari"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Dag 1 is de dag na levering: 11 januari. Dag 30 is dan 9 februari. Wie bij 10 januari begint te tellen, komt een dag te vroeg uit: 8 februari.",
+   "bronnen": [
+    "afmBnpl",
+    "wigBnpl"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Het pakket van Daan komt op 10 oktober. Hij betaalt achteraf: binnen 30 dagen, vanaf de dag erna. Tot en met wanneer kan hij betalen?",
+   "opties": [
+    [
+     "a",
+     "Tot en met 8 november"
+    ],
+    [
+     "b",
+     "Tot en met 9 november"
+    ],
+    [
+     "c",
+     "Tot en met 24 oktober"
+    ],
+    [
+     "d",
+     "Tot en met 10 november"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Dag 1 is 11 oktober, de dag na levering. Dag 30 is 9 november. Tel je de leverdag mee, dan kom je een dag te vroeg uit: 8 november.",
+   "bronnen": [
+    "afmBnpl",
+    "wigBnpl"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira heeft een schuld van € 150. Na de 14-dagenbrief betaalt ze niet. Hoeveel incassokosten mogen er maximaal bij? Reken zonder btw.",
+   "opties": [
+    [
+     "a",
+     "€ 22,50: 15% van € 150"
+    ],
+    [
+     "b",
+     "€ 15: 10% van de € 150"
+    ],
+    [
+     "c",
+     "€ 62,50: 15% plus de € 40"
+    ],
+    [
+     "d",
+     "€ 40: dat is het minimum"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Tot € 2.500 schuld is het 15%, maar minimaal € 40. 15% van € 150 is € 22,50. Dat is minder dan € 40, dus € 40 mag.",
+   "bronnen": [
+    "besluit",
+    "roIncasso"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Kevin heeft een schuld van € 240. Na de 14-dagenbrief betaalt hij niet. Hoeveel incassokosten mogen er maximaal bij? Reken zonder btw.",
+   "opties": [
+    [
+     "a",
+     "€ 40: het minimumbedrag"
+    ],
+    [
+     "b",
+     "€ 36: 15% van € 240"
+    ],
+    [
+     "c",
+     "€ 60: 25% van € 240 erbij"
+    ],
+    [
+     "d",
+     "€ 24: 10% van € 240"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "15% van € 240 is € 36. Dat is lager dan het minimum van € 40. Daarom mag € 40, niet € 36.",
+   "bronnen": [
+    "besluit",
+    "roIncasso"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sevda koopt een e-bike van € 900 op afbetaling, in 18 maanden, bij een kredietaanbieder. Komt die lening bij BKR?",
+   "opties": [
+    [
+     "a",
+     "Nee, alleen leningen van een bank tellen mee"
+    ],
+    [
+     "b",
+     "Ja, maar alleen als je te laat betaalt"
+    ],
+    [
+     "c",
+     "Ja, het is een lening van meer dan € 250"
+    ],
+    [
+     "d",
+     "Nee, een fiets is geen echte lening"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Leen je meer dan € 250 voor langer dan een maand bij een kredietaanbieder, dan staat dat meestal bij BKR. Ook als je op tijd betaalt.",
+   "bronnen": [
+    "bkrFaq",
+    "bkrAfbet"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ruben neemt een telefoon van € 320 op afbetaling, in 24 maanden. Komt die lening bij BKR?",
+   "opties": [
+    [
+     "a",
+     "Nee, een telefoon telt niet als lening"
+    ],
+    [
+     "b",
+     "Ja, het toestel kost meer dan € 250"
+    ],
+    [
+     "c",
+     "Nee, alleen boven € 1.000 telt het"
+    ],
+    [
+     "d",
+     "Ja, maar pas na een gemiste betaling"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Ook een telefoon op afbetaling is een lening. Kost het toestel meer dan € 250, dan staat het bij BKR, ook zonder achterstand.",
+   "bronnen": [
+    "bkrTel",
+    "bkrFaq"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mila (19) krijgt een brief van een deurwaarder. Er is geen vonnis, geen andere titel en geen toestemming van de rechter. Hij schrijft: 'Volgende week beslag op je rekening.' Beslag betekent: geld afnemen voor een schuld. Mag dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, een deurwaarder mag altijd beslag leggen"
+    ],
+    [
+     "b",
+     "Ja, haar schuld staat al heel lang open"
+    ],
+    [
+     "c",
+     "Nee, zonder die basis mag hij dat niet doen"
+    ],
+    [
+     "d",
+     "Nee, alleen een incassobureau mag dat doen"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een deurwaarder heeft voor beslag meestal een executoriale titel nodig. Dat is een papier dat beslag toestaat, zoals een vonnis. Soms kan het met toestemming van de rechter. Zonder die basis mag het niet.",
+   "bronnen": [
+    "roDeurw"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Kevin (20) betaalde zijn schuld niet. De rechter gaf een vonnis. Een vonnis is de beslissing van een rechter. Nu wil een deurwaarder beslag leggen op zijn loon. Kan dat?",
+   "opties": [
+    [
+     "a",
+     "Nee, alleen de rechter zelf mag beslag leggen"
+    ],
+    [
+     "b",
+     "Ja, met een vonnis kan hij beslag leggen"
+    ],
+    [
+     "c",
+     "Nee, eerst moet het incassobureau het doen"
+    ],
+    [
+     "d",
+     "Nee, op je loon mag nooit beslag komen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Alleen een deurwaarder kan beslag leggen, meestal met een vonnis. Een incassobureau kan geen beslag leggen, dus dat hoeft niet eerst.",
+   "bronnen": [
+    "roDeurw"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "vraag": "Lotte krijgt eerst een mail met als onderwerp herinnering. Later krijgt ze een brief: betaal binnen 14 dagen, anders € 40 extra. Na welk bericht mogen er incassokosten bij?",
+   "opties": [
+    [
+     "a",
+     "De mail met als onderwerp herinnering"
+    ],
+    [
+     "b",
+     "Geen: de naam 14-dagenbrief ontbreekt"
+    ],
+    [
+     "c",
+     "De brief met 14 dagen en de kosten"
+    ],
+    [
+     "d",
+     "Pas na een brief van een deurwaarder"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Incassokosten mogen pas na een 14-dagenbrief. De naam van de brief maakt niet uit. Het gaat om de 14 dagen en de kosten in de brief.",
+   "bronnen": [
+    "bw696",
+    "roIncasso"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mila krijgt de 14-dagenbrief op woensdag 2 juni. Tot en met wanneer kan ze betalen zonder incassokosten?",
+   "opties": [
+    [
+     "a",
+     "Tot en met 16 juni"
+    ],
+    [
+     "b",
+     "Tot en met 15 juni"
+    ],
+    [
+     "c",
+     "Tot en met 17 juni"
+    ],
+    [
+     "d",
+     "Tot en met 2 juli"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Dag 1 is de dag nadat ze de brief kreeg: 3 juni. Dag 14 is dan 16 juni.",
+   "bronnen": [
+    "bw696",
+    "hr2016",
+    "rsAanb"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Ravi heeft een schuld van € 320. Hij betaalt niet na de 14-dagenbrief. Hoeveel incassokosten mogen er hoogstens bij? Reken zonder btw.",
+   "opties": [
+    [
+     "a",
+     "€ 32: 10% van € 320"
+    ],
+    [
+     "b",
+     "€ 40: altijd het minimum"
+    ],
+    [
+     "c",
+     "€ 64: 20% van € 320"
+    ],
+    [
+     "d",
+     "€ 48: 15% van € 320"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Tot € 2.500 schuld zijn incassokosten 15%, minimaal € 40. 15% van € 320 is € 48. Dat is meer dan € 40, dus € 48 mag.",
+   "bronnen": [
+    "besluit",
+    "roIncasso"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Noor betaalt de termijn van 1 september van haar toestelkrediet niet. Ook later niet. In welke maand mag de aanbieder dat voor het eerst melden bij BKR?",
+   "opties": [
+    [
+     "a",
+     "In oktober"
+    ],
+    [
+     "b",
+     "In november"
+    ],
+    [
+     "c",
+     "In december"
+    ],
+    [
+     "d",
+     "In september"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Bij een toestelkrediet mag de aanbieder een gemiste termijn na 2 maanden melden. Na 1 september is dat november.",
+   "bronnen": [
+    "cki",
+    "bkrAfbet"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fatima lost haar toestelkrediet helemaal af. Hoe lang staan haar gegevens daarna nog bij BKR?",
+   "opties": [
+    [
+     "a",
+     "Nog 1 jaar"
+    ],
+    [
+     "b",
+     "Nog 10 jaar"
+    ],
+    [
+     "c",
+     "Nog 5 jaar"
+    ],
+    [
+     "d",
+     "Geen dag"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Na het aflossen blijven je gegevens nog 5 jaar staan. BKR beslist niet over een nieuwe lening, de aanbieder beslist.",
+   "bronnen": [
+    "bkrFaq"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yusuf krijgt een bericht van een incassobureau: 'Betaal vandaag, anders halen we morgen je laptop op.' Kan dat?",
+   "opties": [
+    [
+     "a",
+     "Nee, dat kan alleen een deurwaarder"
+    ],
+    [
+     "b",
+     "Ja, na een 14-dagenbrief mag dat ook"
+    ],
+    [
+     "c",
+     "Ja, als de schuld boven € 250 is"
+    ],
+    [
+     "d",
+     "Nee, alleen de politie mag dat"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Alleen een deurwaarder kan beslag leggen. Beslag: geld of spullen afnemen voor een schuld. Een deurwaarder heeft daar meestal een vonnis voor nodig.",
+   "bronnen": [
+    "roDeurw",
+    "acmIncasso",
+    "roHoeKom"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Yasmin krijgt een 14-dagenbrief. De brief is gedateerd woensdag 10 maart. Ze krijgt hem vrijdag 12 maart. Tot en met wanneer betaalt ze zonder incassokosten?",
+   "opties": [
+    [
+     "a",
+     "Tot en met woensdag 24 maart"
+    ],
+    [
+     "b",
+     "Tot en met vrijdag 26 maart"
+    ],
+    [
+     "c",
+     "Tot en met donderdag 25 maart"
+    ],
+    [
+     "d",
+     "Tot en met vrijdag 9 april"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar de datum op de brief telt niet. Dag 1 is de dag nadat je de brief kreeg: 13 maart. Dag 14 is vrijdag 26 maart.",
+   "bronnen": [
+    "bw696",
+    "hr2016"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Thijs heeft een schuld van € 150. Hij betaalt niet na de 14-dagenbrief. Hoeveel incassokosten mogen er maximaal bij? Reken zonder btw.",
+   "opties": [
+    [
+     "a",
+     "€ 22,50, want 15% van € 150"
+    ],
+    [
+     "b",
+     "€ 0, want het is een kleine schuld"
+    ],
+    [
+     "c",
+     "€ 40, want dat is het minimum"
+    ],
+    [
+     "d",
+     "€ 15, want 10% van € 150"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je was zeker, maar 15% is hier maar € 22,50. Dat is minder dan het minimum van € 40. Dus € 40 mag.",
+   "bronnen": [
+    "besluit",
+    "roIncasso"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fatma wil een lening voor een laptop. Bij BKR staat een oude achterstand van haar. Wie beslist of ze de lening krijgt?",
+   "opties": [
+    [
+     "a",
+     "BKR, want daar staat haar achterstand"
+    ],
+    [
+     "b",
+     "Niemand, met achterstand mag het nooit"
+    ],
+    [
+     "c",
+     "De gemeente waar Fatma woont"
+    ],
+    [
+     "d",
+     "Het bedrijf dat de lening geeft"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je was zeker, maar BKR houdt alleen gegevens bij. Het bedrijf dat de lening geeft, kijkt naar die gegevens en beslist zelf.",
+   "bronnen": [
+    "bkrFaq",
+    "bkrAfbet"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Kofi krijgt een brief van een incassobureau: 'Betaal voor vrijdag, anders nemen wij je loon af.' Kan het incassobureau dat zelf doen?",
+   "opties": [
+    [
+     "a",
+     "Nee, alleen een deurwaarder kan beslag leggen"
+    ],
+    [
+     "b",
+     "Ja, na een 14-dagenbrief mag dat gewoon"
+    ],
+    [
+     "c",
+     "Ja, een incassobureau mag beslag leggen"
+    ],
+    [
+     "d",
+     "Nee, alleen de politie mag je loon pakken"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je was zeker, maar een incassobureau kan geen beslag leggen. Dat kan alleen een deurwaarder, meestal pas na een vonnis.",
+   "bronnen": [
+    "roDeurw",
+    "acmIncasso"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lieke koopt een telefoon van € 200 op afbetaling, in 12 maanden. Komt die lening bij BKR?",
+   "opties": [
+    [
+     "a",
+     "Ja, elke telefoon op afbetaling komt erbij"
+    ],
+    [
+     "b",
+     "Nee, het toestel kost niet meer dan € 250"
+    ],
+    [
+     "c",
+     "Nee, een telefoon telt nooit als lening"
+    ],
+    [
+     "d",
+     "Ja, want het duurt langer dan een maand"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar alleen een lening van meer dan € 250 komt bij BKR. Dit toestel kost € 200.",
+   "bronnen": [
+    "bkrTel",
+    "bkrFaq"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Lieke (19) kocht een fiets bij een webshop. Ze betaalde de rekening niet. Nu mailt de webshop zelf: 'Betaal vandaag, anders halen wij morgen geld van je rekening.'",
+   "vraag": "Kan de webshop dat zelf doen?",
+   "opties": [
+    [
+     "a",
+     "Ja, de webshop is de schuldeiser"
+    ],
+    [
+     "b",
+     "Nee, dat kan alleen een deurwaarder"
+    ],
+    [
+     "c",
+     "Ja, na twee herinneringen mag dat wel"
+    ],
+    [
+     "d",
+     "Nee, alleen de bank zelf mag dat"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Alleen een deurwaarder kan beslag leggen. Beslag betekent: geld of spullen afnemen voor een schuld. Een schuldeiser kan dat niet, ook een webshop niet. Een deurwaarder heeft daarvoor meestal een vonnis nodig.",
+   "bronnen": [
+    "roDeurw",
+    "acmIncasso"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Daan krijgt een 14-dagenbrief van een betaaldienst. Op de brief staat vrijdag 9 april 2027. De post bezorgt hem op maandag 12 april.",
+   "vraag": "Tot en met wanneer kan Daan betalen zonder incassokosten?",
+   "opties": [
+    [
+     "a",
+     "Vrijdag 23 april"
+    ],
+    [
+     "b",
+     "Zondag 25 april"
+    ],
+    [
+     "c",
+     "Donderdag 22 april"
+    ],
+    [
+     "d",
+     "Maandag 26 april"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "De 14 dagen tellen vanaf de dag nadat je de brief kreeg. De datum op de brief telt niet. Dag 1 is dinsdag 13 april. Dag 14 is maandag 26 april.",
+   "bronnen": [
+    "bw696",
+    "hr2016",
+    "rsAanb"
+   ]
+  },
+  {
+   "id": "rekening-blijft-liggen/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Yusra heeft een schuld van € 320. Ze kreeg een goede 14-dagenbrief. Ze betaalde niet binnen 14 dagen.",
+   "vraag": "Hoeveel incassokosten mogen er maximaal bij? Reken zonder btw.",
+   "opties": [
+    [
+     "a",
+     "€ 48: 15% van de schuld"
+    ],
+    [
+     "b",
+     "€ 32: 10% van het bedrag"
+    ],
+    [
+     "c",
+     "€ 40: het minimum telt altijd"
+    ],
+    [
+     "d",
+     "€ 64: 20% van je schuld"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Tot € 2.500 schuld zijn incassokosten 15%, minimaal € 40. 15% van € 320 is € 48. Dat is meer dan € 40, dus € 48 mag. Het minimum geldt alleen als 15% lager uitkomt.",
+   "bronnen": [
+    "besluit",
+    "roIncasso"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "wie",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar je betaalt niet aan Stoepzicht. Je kocht daar wel, maar Laterlijn betaalt de webshop en jij betaalt aan Laterlijn.",
+   "bron": "afmBnpl",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "datum",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar dag 1 is de dag na verzending, dus 9 februari. Tel je vanaf 8 februari, dan kom je een dag te vroeg uit.",
+   "bron": "wigBnpl",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "eerst",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar eerst komt een gratis herinnering. Incassokosten kunnen pas na een 14-dagenbrief, ook al voelt te laat meteen duur.",
+   "bron": "bw696",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "welke",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar de mail van 23 februari geeft geen 14 dagen en noemt geen kosten. De naam herinnering zegt niets, de inhoud telt.",
+   "bron": "bw696",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "termijn",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar je telt niet vanaf de datum op de brief. Dag 1 is de dag nadat Sami de brief kreeg, dus 9 maart.",
+   "bron": "hr2016",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "kosten",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar 15% van € 96 is minder dan het minimum. De rekensom klopt, alleen geldt dan minimaal € 40.",
+   "bron": "besluit",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "waarom",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar BKR gaat hier over het toestel. Sami leent € 480 voor zijn telefoon, en dat is meer dan € 250.",
+   "bron": "bkrTel",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "wanneer",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar mei is te vroeg. Bij een toestelkrediet mag de aanbieder pas na 2 maanden melden, dus in juni.",
+   "bron": "cki",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "beslist",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar BKR houdt alleen gegevens bij. De aanbieder bekijkt die gegevens en beslist zelf over de lening.",
+   "bron": "bkrFaq",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "beslag",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een incassobureau kan geen beslag leggen. Dat kan alleen een deurwaarder, meestal pas na een vonnis.",
+   "bron": "roDeurw",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "regeling",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar lenen hoeft niet. Kun je niet alles in één keer betalen? Vraag meteen een betalingsregeling. Dan betaal je in delen, bijvoorbeeld € 30 per maand.",
+   "bron": "roHoeKom",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "gratis",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar die advertentie kost € 79 per maand. De gemeente en Geldfit helpen je gratis.",
+   "bron": "roGeldstress",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Een brief? Zoek de laatste dag en vraag hulp",
+  "waarom": "Na een 14-dagenbrief kunnen er incassokosten bij komen. Betaal binnen die 14 dagen (bw696). Lukt dat niet in één keer? Vraag meteen een betalingsregeling (roHoeKom).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open samen de pagina van de Rijksoverheid over incassokosten. Zoek hoeveel procent het is en wat het minimum is.",
+    "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+    "bron": "roIncasso",
+    "minuten": 2
+   },
+   {
+    "nr": 2,
+    "tekst": "Zet een herinnering in je telefoon: 'Brief gekregen? Zoek de laatste dag. Dag 1 is de dag na ontvangst.'",
+    "url": "",
+    "bron": "bw696",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Sla het nummer van Geldfit op in je telefoon: 0800-8115. Geldfit helpt gratis, ook anoniem via WhatsApp of chat.",
+    "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+    "bron": "roGeldstress",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf op je briefje wat je vanavond in een brief zoekt: de datum, de kosten en of je een regeling kunt vragen.",
+    "url": "",
+    "bron": "roHoeKom",
+    "minuten": 2
+   }
+  ],
+  "alsHetNietKan": "Heb je geen telefoon? Schrijf de herinnering en het nummer van Geldfit op je briefje. Ben je onder de 18? Doe hetzelfde. Geldfit is gratis en je hoeft geen naam te geven.",
+  "klaarZin": "Ik ga bij elke brief de laatste dag en de kosten zoeken op ...",
+  "controle": "hersteld en daarna gesteund"
+ }
+}

@@ -1,0 +1,1281 @@
+{
+ "les": "eerste-bijbaan",
+ "titel": "Je eerste bijbaan",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "atw44": {
+   "naam": "Arbeidstijdenwet art. 4:4 lid 2",
+   "url": "https://wetten.overheid.nl/BWBR0007671/2025-07-01",
+   "gecontroleerd": "2026-11-06"
+  },
+  "atw53": {
+   "naam": "Arbeidstijdenwet art. 5:3 lid 1",
+   "url": "https://wetten.overheid.nl/BWBR0007671/2025-07-01",
+   "gecontroleerd": "2026-11-06"
+  },
+  "atw57": {
+   "naam": "Arbeidstijdenwet art. 5:7 lid 1",
+   "url": "https://wetten.overheid.nl/BWBR0007671/2025-07-01",
+   "gecontroleerd": "2026-11-06"
+  },
+  "bdBijbaan": {
+   "naam": "Belastingdienst, loonheffingskorting met een bijbaan",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/loonheffingskorting-met-een-bijbaan",
+   "gecontroleerd": "2026-11-06"
+  },
+  "bdHoeveelJaar": {
+   "naam": "Belastingdienst, hoeveel jaar terug belastingaangifte doen",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen",
+   "gecontroleerd": "2026-11-06"
+  },
+  "bdMeerdere": {
+   "naam": "Belastingdienst, loonheffingskorting met meerdere inkomens",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/loonheffingskorting-meerdere-inkomens",
+   "gecontroleerd": "2026-11-06"
+  },
+  "bdTerugvragen": {
+   "naam": "Belastingdienst, kan ik belasting terugvragen",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/kan-ik-belasting-terugvragen",
+   "gecontroleerd": "2026-11-06"
+  },
+  "govMinimumWage": {
+   "naam": "Government.nl, minimum wage amounts",
+   "url": "https://www.government.nl/themes/work/minimum-wage/minimum-wage-amounts",
+   "gecontroleerd": "2026-11-06"
+  },
+  "govOnderbetaald": {
+   "naam": "Government.nl, less than the minimum wage",
+   "url": "https://www.government.nl/topics/minimum-wage/less-than-the-minimum-wage",
+   "gecontroleerd": "2026-11-06"
+  },
+  "opOproep": {
+   "naam": "Ondernemersplein, regels voor oproepkrachten",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-oproepkrachten/",
+   "gecontroleerd": "2026-11-06"
+  },
+  "opProeftijd": {
+   "naam": "Ondernemersplein, proeftijd afspreken met een werknemer",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/proeftijd-afspreken-met-een-werknemer/",
+   "gecontroleerd": "2026-11-06"
+  },
+  "rMinimumloon2026": {
+   "naam": "Rijksoverheid, bedragen minimumloon 2026",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026",
+   "gecontroleerd": "2026-11-06"
+  },
+  "rMinimumloon2027": {
+   "naam": "Rijksoverheid, bedragen minimumloon 2027",
+   "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+   "gecontroleerd": "2026-11-06"
+  },
+  "rOnderbetaald": {
+   "naam": "Rijksoverheid, wat kan ik doen als ik minder loon krijg dan het wettelijk minimumloon",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/minimumloon/wat-kan-ik-doen-als-ik-minder-loon-krijg-dan-het-wettelijk-minimumloon",
+   "gecontroleerd": "2026-11-06"
+  },
+  "rOproep": {
+   "naam": "Rijksoverheid, welke contracten zijn er voor oproepkrachten",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/welke-contracten-zijn-er-voor-oproepkrachten",
+   "gecontroleerd": "2026-11-06"
+  },
+  "rPauze1617": {
+   "naam": "Rijksoverheid, hoeveel pauze 16 of 17 jaar",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-pauze-16-17-jaar",
+   "gecontroleerd": "2026-11-06"
+  },
+  "rProeftijd": {
+   "naam": "Rijksoverheid, hoelang duurt een proeftijd",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/hoelang-duurt-een-proeftijd",
+   "gecontroleerd": "2026-11-06"
+  },
+  "rUren1617": {
+   "naam": "Rijksoverheid, hoeveel uur werken 16 of 17 jaar",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-uur-werken-16-17-jaar",
+   "gecontroleerd": "2026-11-06"
+  }
+ },
+ "items": [
+  {
+   "id": "eerste-bijbaan/parallel/P-A1-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Je werkt bij een ijssalon. Je contract zegt: oproepen minstens 4 dagen van tevoren. Dinsdag om 19:00 vraagt je baas of je vrijdag om 17:00 komt. Moet je komen?",
+   "opties": [
+    [
+     "a",
+     "Ja, want het is ruim 2 dagen van tevoren"
+    ],
+    [
+     "b",
+     "Nee, je mag nee zeggen: de oproep is te laat"
+    ],
+    [
+     "c",
+     "Ja, want bij een nulurencontract moet je komen"
+    ],
+    [
+     "d",
+     "Nee, want je baas belde en stuurde geen appje"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Van dinsdag 19:00 tot vrijdag 17:00 is minder dan 4 dagen. Roept je baas je minder dan 4 dagen van tevoren op? Dan hoef je niet te komen. Je mag wel ja zeggen als je wilt.",
+   "bronnen": [
+    "rOproep",
+    "opOproep"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-A1-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yara werkt bij een tuincentrum. In haar contract staat: oproepen minstens 4 dagen van tevoren. Zaterdag om 10:00 appt haar baas: kun je maandag komen? Moet Yara maandag komen?",
+   "opties": [
+    [
+     "a",
+     "Ja, want haar baas bepaalt de werktijden"
+    ],
+    [
+     "b",
+     "Ja, want de oproep was meer dan 1 dag eerder"
+    ],
+    [
+     "c",
+     "Nee, ze mag nee zeggen: de oproep is te laat"
+    ],
+    [
+     "d",
+     "Nee, want weigeren mag alleen op een schooldag"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Van zaterdag tot maandag is maar 2 dagen. Dat is minder dan 4 dagen. Dus Yara hoeft niet te komen. Weigeren betekent: nee zeggen.",
+   "bronnen": [
+    "rOproep",
+    "opOproep"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-A2-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mila is 18. In november 2026 krijgt ze € 7,20 per uur. Het minimumloon voor 18 jaar is dan € 7,50. Wat doet Mila eerst?",
+   "opties": [
+    [
+     "a",
+     "Meteen melden bij de Belastingdienst"
+    ],
+    [
+     "b",
+     "Haar werkgever op het verschil wijzen"
+    ],
+    [
+     "c",
+     "Niets doen, want het verschil is klein"
+    ],
+    [
+     "d",
+     "Meteen een zaak bij de rechter starten"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Spreek eerst je werkgever aan. Die moet je loon verhogen en betalen wat je te weinig kreeg. Ook een klein verschil per uur is jouw geld.",
+   "bronnen": [
+    "rOnderbetaald",
+    "govOnderbetaald"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-A2-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan is 18. In maart 2027 krijgt hij € 9,00 per uur. Het minimumloon voor 18 jaar is dan € 9,56. Wat doet Daan eerst?",
+   "opties": [
+    [
+     "a",
+     "Wachten tot hij 19 jaar wordt"
+    ],
+    [
+     "b",
+     "Een klacht bij de Belastingdienst"
+    ],
+    [
+     "c",
+     "Direct een rechtszaak beginnen"
+    ],
+    [
+     "d",
+     "Zijn werkgever erop aanspreken"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Daan krijgt minder dan het minimumloon voor 18 jaar. De eerste stap is: de werkgever aanspreken. Lost die het niet op? Dan doet hij een melding bij de Nederlandse Arbeidsinspectie.",
+   "bronnen": [
+    "rOnderbetaald",
+    "govOnderbetaald",
+    "rMinimumloon2027"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-A3-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Kevin is 17. Hij werkt zaterdagavond in een bioscoop. Zaterdag overdag heeft hij geen school en geen werk. Zondag heeft hij ook vrij. Hoe laat moet zijn dienst uiterlijk klaar zijn?",
+   "opties": [
+    [
+     "a",
+     "Om 22:00 uur"
+    ],
+    [
+     "b",
+     "Om 00:00 uur"
+    ],
+    [
+     "c",
+     "Om 23:00 uur"
+    ],
+    [
+     "d",
+     "Om 01:00 uur"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Onder de 18 werk je nooit na 23:00 uur. Dat geldt ook als je de dag erna vrij bent. Van 23:00 tot 06:00 uur ben je altijd vrij.",
+   "bronnen": [
+    "rUren1617",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-A3-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatima is 17. Ze werkt bij een feest in een zaal. Het feest duurt tot 01:00 uur. Haar baas zegt: morgen ben je vrij, dus blijf tot het einde. Hoe laat moet ze uiterlijk stoppen?",
+   "opties": [
+    [
+     "a",
+     "Om 01:00 uur, want morgen is ze vrij"
+    ],
+    [
+     "b",
+     "Om 22:00 uur, want ze is nog geen 18"
+    ],
+    [
+     "c",
+     "Om 00:00 uur, want dan begint een nieuwe dag"
+    ],
+    [
+     "d",
+     "Om 23:00 uur, ook al is ze morgen vrij"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "De grens is 23:00 uur voor iedereen onder de 18. Een vrije dag erna maakt dat niet later. Van 23:00 tot 06:00 uur is Fatima altijd vrij.",
+   "bronnen": [
+    "rUren1617",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-A4-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Lars werkt bij een bowlingbaan. Daar krijgt hij al loonheffingskorting: korting op de belasting die van zijn loon af gaat. Hij begint ook bij een bakkerij. De bowlingbaan houdt hij erbij. Wat kruist hij aan bij de bakkerij?",
+   "opties": [
+    [
+     "a",
+     "Ja: dan krijgt hij bij allebei korting"
+    ],
+    [
+     "b",
+     "Nee: zijn korting loopt al bij de bowling"
+    ],
+    [
+     "c",
+     "Allebei aankruisen: de baas kiest wel"
+    ],
+    [
+     "d",
+     "Ja: bij een tweede baan moet je dat altijd"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Twee bijbanen tegelijk? Laat de loonheffingskorting bij één werkgever toepassen. Bij twee werkgevers krijg je te veel korting. Dan moet je misschien achteraf bijbetalen.",
+   "bronnen": [
+    "bdBijbaan",
+    "bdMeerdere"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-A4-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sanne bezorgt kranten en krijgt daar al loonheffingskorting. Ze gaat ook werken in een sporthal. Het bezorgen blijft ze doen. De sporthal vraagt: wil je de korting bij ons? Wat zegt Sanne?",
+   "opties": [
+    [
+     "a",
+     "Ja graag, want dan houd ik meer over"
+    ],
+    [
+     "b",
+     "Ja, want de sporthal betaalt het meeste"
+    ],
+    [
+     "c",
+     "Nee, want ik heb al korting bij de krant"
+    ],
+    [
+     "d",
+     "Maakt niet uit: de Belastingdienst ziet het"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Sanne werkt bij twee werkgevers tegelijk. Dan hoort de korting bij één werkgever. Anders krijgt ze te veel korting en moet ze misschien achteraf bijbetalen.",
+   "bronnen": [
+    "bdBijbaan",
+    "bdMeerdere"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-B1-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ahmed werkt bij een fietsverhuur. Zijn contract zegt: oproepen minstens 4 dagen van tevoren. Vrijdag om 14:00 vraagt zijn baas of hij maandag om 09:00 komt. Moet hij komen?",
+   "opties": [
+    [
+     "a",
+     "Ja, want er zit een heel weekend tussen"
+    ],
+    [
+     "b",
+     "Ja, want zijn baas bepaalt de werktijden"
+    ],
+    [
+     "c",
+     "Nee, want weigeren mag alleen in het weekend"
+    ],
+    [
+     "d",
+     "Nee, hij mag weigeren: de oproep is te laat"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Van vrijdag 14:00 tot maandag 09:00 is minder dan 4 dagen. Roept je baas je minder dan 4 dagen van tevoren op? Dan hoef je niet te komen.",
+   "bronnen": [
+    "rOproep",
+    "opOproep"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-B1-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lotte werkt bij een café. Haar contract zegt: oproepen minstens 4 dagen van tevoren. Maandag om 20:00 vraagt haar baas of ze donderdag om 18:00 komt. Lotte wil graag werken. Mag ze ja zeggen?",
+   "opties": [
+    [
+     "a",
+     "Ja, een te late oproep mag ze ook aannemen"
+    ],
+    [
+     "b",
+     "Nee, een te late oproep is altijd verboden"
+    ],
+    [
+     "c",
+     "Nee, ze moet de oproep altijd weigeren"
+    ],
+    [
+     "d",
+     "Alleen met toestemming van haar ouders erbij"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "De oproep is te laat, dus Lotte mag nee zeggen. Maar het hoeft niet. Een te late oproep mag je ook gewoon aannemen.",
+   "bronnen": [
+    "rOproep",
+    "opOproep"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-B2-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sevda is 16. In september 2026 krijgt ze € 4,80 per uur. Het minimumloon voor 16 jaar is dan € 5,17. Wat doet Sevda eerst?",
+   "opties": [
+    [
+     "a",
+     "Meteen een melding bij de Belastingdienst"
+    ],
+    [
+     "b",
+     "Wachten tot ze 17 wordt, dan klopt het"
+    ],
+    [
+     "c",
+     "Ze spreekt eerst haar werkgever erop aan"
+    ],
+    [
+     "d",
+     "Meteen een zaak bij de rechter starten"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "De werkgever betaalt je loon. Dus spreek je die eerst aan. Die moet je loon verhogen en betalen wat je te weinig kreeg.",
+   "bronnen": [
+    "rOnderbetaald",
+    "govOnderbetaald",
+    "rMinimumloon2026"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-B2-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Thijs is 16. In februari 2027 krijgt hij € 5,17 per uur, net als vorig jaar. Het minimumloon voor 16 jaar is dan € 6,12. Wat doet hij eerst?",
+   "opties": [
+    [
+     "a",
+     "Niets: het loon stijgt pas in juli"
+    ],
+    [
+     "b",
+     "Zijn werkgever erop aanspreken"
+    ],
+    [
+     "c",
+     "Melden bij de Belastingdienst"
+    ],
+    [
+     "d",
+     "Wachten tot hij 17 jaar wordt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vanaf 1 januari 2027 is het minimumloon voor 16 jaar € 6,12 per uur. Thijs krijgt te weinig. Eerst spreekt hij zijn werkgever aan.",
+   "bronnen": [
+    "rOnderbetaald",
+    "rMinimumloon2027"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-B3-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Emre is 16. Hij helpt zaterdag bij een bruiloft in een zaal. Zaterdag overdag en zondag is hij vrij. Zijn baas vraagt of hij tot 00:30 blijft. Hoe laat moet zijn dienst uiterlijk klaar zijn?",
+   "opties": [
+    [
+     "a",
+     "Om 00:30 uur, want zondag is hij vrij"
+    ],
+    [
+     "b",
+     "Om 23:00 uur, ook als zondag vrij is"
+    ],
+    [
+     "c",
+     "Om 22:00 uur, want hij is pas 16"
+    ],
+    [
+     "d",
+     "Om 00:00 uur, want dan begint zondag"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Onder de 18 werk je nooit na 23:00 uur. Het weekend maakt geen verschil. Van 23:00 tot 06:00 uur ben je altijd vrij.",
+   "bronnen": [
+    "rUren1617",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-B3-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Iris is 16. Vrijdag heeft ze geen school. Vrijdagavond werkt ze in een pizzeria vanaf 18:00. Zaterdag heeft ze geen school en geen werk. Tot hoe laat mag ze werken?",
+   "opties": [
+    [
+     "a",
+     "Tot 22:00 uur, de grens voor 16 jaar"
+    ],
+    [
+     "b",
+     "Tot 00:00 uur, want zaterdag is vrij"
+    ],
+    [
+     "c",
+     "Tot 03:00 uur, want 9 uur per dag mag wel"
+    ],
+    [
+     "d",
+     "Tot 23:00 uur, daarna is ze altijd vrij"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je mag maximaal 9 uur per dag werken. Maar onder de 18 stop je altijd om 23:00 uur. Die grens gaat voor.",
+   "bronnen": [
+    "rUren1617",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-B4-1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Zoë werkt bij een supermarkt en krijgt daar al loonheffingskorting. Ze gaat er ook bij werken in een hotel. Het hotel vraagt naar de korting. Wat zegt ze?",
+   "opties": [
+    [
+     "a",
+     "Ja, pas de korting toe: dat mag bij elke baan"
+    ],
+    [
+     "b",
+     "Maakt niet uit: de Belastingdienst regelt het"
+    ],
+    [
+     "c",
+     "Nee, niet doen: ik heb hem al bij de supermarkt"
+    ],
+    [
+     "d",
+     "Nee, niet doen: dan krijg ik bij het hotel geen loon"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Bij twee werkgevers tegelijk laat je de korting bij één werkgever toepassen. Het hotel betaalt gewoon loon, ook zonder korting.",
+   "bronnen": [
+    "bdBijbaan",
+    "bdMeerdere"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/parallel/P-B4-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Bram werkt in een pretpark en krijgt daar loonheffingskorting. In de zomer werkt hij ook op een camping. Het pretpark blijft hij doen. Wat zegt hij tegen de camping?",
+   "opties": [
+    [
+     "a",
+     "Ja, want het is maar een korte zomerbaan"
+    ],
+    [
+     "b",
+     "Ja, want twee keer korting is eerlijk"
+    ],
+    [
+     "c",
+     "Maakt niet uit, het wordt achteraf geregeld"
+    ],
+    [
+     "d",
+     "Nee, de korting loopt al bij het pretpark"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Twee bijbanen tegelijk? Laat de loonheffingskorting bij één werkgever toepassen. Bij twee werkgevers krijg je te veel korting. Dan moet je misschien achteraf bijbetalen.",
+   "bronnen": [
+    "bdBijbaan",
+    "bdMeerdere"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Jesse krijgt een contract voor 3 maanden. Er staat 1 maand proeftijd in. Proeftijd is een periode waarin je allebei direct mag stoppen. Mag dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, 1 maand proeftijd mag altijd"
+    ],
+    [
+     "b",
+     "Nee, want zijn contract is te kort"
+    ],
+    [
+     "c",
+     "Ja, want hij is nog geen 18 jaar"
+    ],
+    [
+     "d",
+     "Nee, proeftijd mag alleen bij vast werk"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Duurt je contract 6 maanden of korter? Dan mag er geen proeftijd in. Bij een langer contract mag een korte proeftijd, meestal 1 of 2 maanden.",
+   "bronnen": [
+    "rProeftijd",
+    "opProeftijd"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Nadia staat dinsdag op het rooster van 17:00 tot 21:00. Zondag zegt haar baas de dienst af. Voor hoeveel uur krijgt ze loon?",
+   "opties": [
+    [
+     "a",
+     "0 uur: ze heeft helemaal niet gewerkt"
+    ],
+    [
+     "b",
+     "2 uur: de helft van de dienst"
+    ],
+    [
+     "c",
+     "4 uur: alle uren van de oproep"
+    ],
+    [
+     "d",
+     "3 uur: het minimum voor elke oproep"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Zegt je baas binnen 4 dagen voor de dienst af? Dan krijg je loon over alle uren van de oproep. Van 17:00 tot 21:00 is 4 uur.",
+   "bronnen": [
+    "rOproep",
+    "opOproep"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Tim wordt op 3 november 2026 17. Hij krijgt € 5,17 per uur. Vanaf wanneer heeft hij recht op minstens € 5,92 per uur?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 1 januari 2027"
+    ],
+    [
+     "b",
+     "Vanaf 3 november 2026"
+    ],
+    [
+     "c",
+     "Vanaf 1 juli 2027"
+    ],
+    [
+     "d",
+     "Vanaf 1 december 2026"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vanaf je verjaardag geldt het minimumloon voor je nieuwe leeftijd. Wachten tot januari mag niet.",
+   "bronnen": [
+    "rMinimumloon2026",
+    "govMinimumWage"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Joy is 18 en krijgt te weinig loon. Ze heeft het al tegen haar werkgever gezegd. Die doet niets. Waar kan ze het melden?",
+   "opties": [
+    [
+     "a",
+     "Nergens: het geld ben je dan kwijt"
+    ],
+    [
+     "b",
+     "Bij je mentor op school, die regelt het"
+    ],
+    [
+     "c",
+     "Bij de Belastingdienst, die gaat over loon"
+    ],
+    [
+     "d",
+     "Bij de Nederlandse Arbeidsinspectie"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Lost je werkgever het niet op? Doe dan een melding bij de Nederlandse Arbeidsinspectie. Die controleert of werkgevers zich aan de arbeidswetten houden. Te weinig loon kun je tot 5 jaar terugvragen.",
+   "bronnen": [
+    "rOnderbetaald",
+    "govOnderbetaald"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Mees is 16. Dinsdag zit hij van 08:30 tot 13:30 op school, met pauzes. Hoeveel uur mag hij die dag nog werken?",
+   "opties": [
+    [
+     "a",
+     "4 uur"
+    ],
+    [
+     "b",
+     "3 uur"
+    ],
+    [
+     "c",
+     "5 uur"
+    ],
+    [
+     "d",
+     "9 uur"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Onder de 18 werk je maximaal 9 uur per dag. Schooltijd telt mee, ook je pauzes op school. 9 min 5 uur school is 4 uur.",
+   "bronnen": [
+    "rUren1617",
+    "atw44",
+    "atw57"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Kim heeft in 2027 misschien te veel belasting betaald. Ze krijgt geen bericht dat ze aangifte moet doen. Tot en met welk jaar kan ze over 2027 aangifte doen?",
+   "opties": [
+    [
+     "a",
+     "2029"
+    ],
+    [
+     "b",
+     "2037"
+    ],
+    [
+     "c",
+     "2032"
+    ],
+    [
+     "d",
+     "2028"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Kreeg je geen bericht? Dan kun je tot 5 jaar na afloop van het jaar aangifte doen. 2027 plus 5 jaar is 2032.",
+   "bronnen": [
+    "bdHoeveelJaar",
+    "bdTerugvragen"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Liam wordt op 14 september 2026 16. Hij krijgt € 4,50 per uur. Zijn baas zegt: je nieuwe loon gaat in bij je nieuwe contract in maart. Welk uurloon moet Liam in oktober minstens krijgen?",
+   "opties": [
+    [
+     "a",
+     "€ 4,50, tot zijn nieuwe contract"
+    ],
+    [
+     "b",
+     "€ 5,17, vanaf zijn verjaardag"
+    ],
+    [
+     "c",
+     "€ 5,17, maar pas vanaf maart"
+    ],
+    [
+     "d",
+     "€ 4,50, want hij was 15 bij de start"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vanaf je verjaardag geldt het minimumloon voor je nieuwe leeftijd. Voor 16 jaar is dat € 5,17 per uur. Je baas mag niet wachten tot een nieuw contract.",
+   "bronnen": [
+    "rMinimumloon2026",
+    "govMinimumWage"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Esra krijgt te weinig loon. Ze praat met haar baas, maar die doet niets. Haar zus zegt: meld het bij de Belastingdienst, die gaat over geld. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Klopt, de Belastingdienst gaat over loon"
+    ],
+    [
+     "b",
+     "Nee, ze meldt het bij de Arbeidsinspectie"
+    ],
+    [
+     "c",
+     "Nee, na een gesprek kan ze niets meer doen"
+    ],
+    [
+     "d",
+     "Klopt, maar alleen als ze 18 jaar is"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Te weinig loon meld je bij de Nederlandse Arbeidsinspectie. Die controleert of werkgevers zich aan de arbeidswetten houden. De Belastingdienst gaat over belasting.",
+   "bronnen": [
+    "rOnderbetaald",
+    "govOnderbetaald"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Dewi is 17. Ze werkt zondagavond in een strandtent. Maandag heeft ze geen school en geen werk. Haar baas zegt: morgen ben je vrij, dus blijf tot 00:30. Klopt dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, want maandag is ze helemaal vrij"
+    ],
+    [
+     "b",
+     "Ja, als ze genoeg pauze krijgt"
+    ],
+    [
+     "c",
+     "Nee, ze stopt uiterlijk om 23:00 uur"
+    ],
+    [
+     "d",
+     "Nee, ze stopt uiterlijk om 22:00 uur"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Onder de 18 werk je nooit na 23:00 uur. Een vrije dag erna verandert dat niet. Van 23:00 tot 06:00 uur ben je altijd vrij.",
+   "bronnen": [
+    "rUren1617",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Jamal heeft twee bijbanen tegelijk. Bij allebei kruist hij ja aan voor de loonheffingskorting. Hij denkt: zo houd ik meer over. Wat kan er gebeuren?",
+   "opties": [
+    [
+     "a",
+     "Niets: twee keer korting mag gewoon"
+    ],
+    [
+     "b",
+     "Hij krijgt later nog extra geld terug"
+    ],
+    [
+     "c",
+     "Hij moet achteraf misschien bijbetalen"
+    ],
+    [
+     "d",
+     "Zijn twee werkgevers krijgen een boete"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Bij twee werkgevers tegelijk krijg je met twee keer korting te veel korting. Dan moet je misschien achteraf bijbetalen. Laat de korting dus bij één werkgever toepassen.",
+   "bronnen": [
+    "bdBijbaan",
+    "bdMeerdere"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Bo staat donderdag op het rooster van 10:00 tot 15:00. Dinsdag appt haar baas: donderdag gaat niet door. Bo denkt: ik heb niet gewerkt, dus geen loon. Klopt dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, zonder werk krijg je geen loon"
+    ],
+    [
+     "b",
+     "Nee, ze krijgt alleen de helft: 2,5 uur"
+    ],
+    [
+     "c",
+     "Ja, als de baas het maar op tijd zegt"
+    ],
+    [
+     "d",
+     "Nee, ze krijgt loon over alle 5 uur"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "De baas zegt binnen 4 dagen voor de dienst af. Dan krijg je loon over alle uren van de oproep. Van 10:00 tot 15:00 is 5 uur.",
+   "bronnen": [
+    "rOproep",
+    "opOproep"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/vervolgcheck/F6",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Sara is 17. Woensdag is ze van 08:30 tot 14:30 op school. Daarin zit een uur pauze. Ze denkt: pauze telt niet. Hoeveel uur mag ze die dag nog werken?",
+   "opties": [
+    [
+     "a",
+     "4 uur: die pauze telt niet mee"
+    ],
+    [
+     "b",
+     "3 uur: ook de pauze telt mee"
+    ],
+    [
+     "c",
+     "9 uur: school telt niet als werk"
+    ],
+    [
+     "d",
+     "2 uur: na school mag minder"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Schooltijd telt mee als werktijd, ook je pauzes op school. Van 08:30 tot 14:30 is 6 uur. Maximaal 9 uur per dag, dus nog 3 uur.",
+   "bronnen": [
+    "rUren1617",
+    "atw44",
+    "atw57"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Mila werkte bij een bakker en kreeg daar loonheffingskorting. Eind maart stopte ze daar. Op 1 april begint ze bij een tuincentrum.",
+   "vraag": "Het tuincentrum vraagt: moeten wij de loonheffingskorting toepassen? Wat zegt Mila?",
+   "opties": [
+    [
+     "a",
+     "Nee, korting krijg je maar één keer per jaar"
+    ],
+    [
+     "b",
+     "Nee, ze kreeg de korting al bij de bakker"
+    ],
+    [
+     "c",
+     "Ja, want ze werkt niet meer bij de bakker"
+    ],
+    [
+     "d",
+     "Maakt niet uit, de Belastingdienst kiest"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je laat de korting bij één werkgever tegelijk toepassen. Werk je na elkaar bij werkgevers, niet tegelijk? Dan mag het bij elke werkgever.",
+   "bronnen": [
+    "bdMeerdere",
+    "bdBijbaan"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Yusuf heeft een oproepcontract bij een fietsenwinkel. Hij staat zondag van 13:00 tot 17:00 op het rooster. Vrijdagavond zegt zijn baas de dienst af.",
+   "vraag": "Voor hoeveel uur krijgt Yusuf loon?",
+   "opties": [
+    [
+     "a",
+     "4 uur: alle uren van de oproep"
+    ],
+    [
+     "b",
+     "2 uur: de helft van de dienst"
+    ],
+    [
+     "c",
+     "0 uur: hij heeft niet gewerkt"
+    ],
+    [
+     "d",
+     "Alleen loon als hij bezwaar maakt"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Zegt je baas binnen 4 dagen voor de dienst af? Dan krijg je loon over alle uren van de oproep. Vrijdag is 2 dagen voor zondag, dus Yusuf krijgt 4 uur loon.",
+   "bronnen": [
+    "rOproep",
+    "opOproep"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "proeftijd",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar 1 maand proeftijd mag niet altijd. Duurt je contract 6 maanden of korter, dan hoort er geen proeftijd in.",
+   "bron": "rProeftijd",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "telaat",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar ook met een oproepcontract hoef je niet altijd te komen. Roept je baas je minder dan 4 dagen van tevoren op, dan mag je nee zeggen.",
+   "bron": "rOproep",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "afgezegd",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar niet werken betekent hier niet: geen loon. Zegt je baas binnen 4 dagen voor de dienst af, dan krijg je loon over alle uren van de oproep.",
+   "bron": "opOproep",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "minimum",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar € 5,17 is het minimumloon voor 16 jaar. Op 20 oktober werd je 17, dus vanaf dan geldt minstens € 5,92.",
+   "bron": "rMinimumloon2026",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "klopt",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar wachten tot januari mag niet, ook al zegt je baas het. Vanaf je verjaardag krijg je het minimumloon voor je nieuwe leeftijd.",
+   "bron": "rMinimumloon2026",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "eerst",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar de Belastingdienst gaat over belasting, niet over je loon. Spreek eerst je werkgever aan: die moet het verschil betalen.",
+   "bron": "rOnderbetaald",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "melden",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar de Belastingdienst gaat niet over je loon. Meld het bij de Nederlandse Arbeidsinspectie: die controleert of werkgevers zich aan de arbeidswetten houden.",
+   "bron": "govOnderbetaald",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "dienst",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar de dienst van zaterdag mag: je werkt maximaal 9 uur per dag. Het probleem is vrijdag: onder de 18 werk je nooit na 23:00 uur.",
+   "bron": "rUren1617",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "schooldag",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar je pauzes op school tellen ook mee als werktijd. Woensdag ben je 7 uur op school, dus je mag nog 2 uur werken.",
+   "bron": "rUren1617",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "pauze",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar 15 minuten is te kort. Werk je meer dan 4,5 uur, dan krijg je minstens een half uur, zo nodig in twee keer 15 minuten.",
+   "bron": "rPauze1617",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "korting",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar dubbele korting lijkt fijn en is het niet. Bij twee werkgevers krijg je te veel korting en moet je misschien achteraf bijbetalen.",
+   "bron": "bdBijbaan",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "rij",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar 'Loon voor de loonheffing' is het loon waarover je belasting betaalt. Wat er van je loon af ging, staat bij 'Ingehouden loonheffing'.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "terug",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar te veel belasting komt niet vanzelf terug. Je vraagt het na afloop van het jaar zelf terug met een aangifte bij de Belastingdienst.",
+   "bron": "bdTerugvragen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "jaar",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar je hoeft het niet meteen in 2027 te doen. Kreeg je geen bericht dat je aangifte moet doen? Dan kan het tot 5 jaar na afloop van 2026, dus tot en met 2031.",
+   "bron": "bdHoeveelJaar",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Check nu je eigen minimumloon",
+  "waarom": "Zo krijg je niet te weinig loon, ook niet na je verjaardag (rMinimumloon2026).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open samen op de laptop de pagina van de Rijksoverheid met de bedragen van het minimumloon 2026.",
+    "url": "https://www.rijksoverheid.nl/onderwerpen/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026",
+    "bron": "rMinimumloon2026",
+    "minuten": 1
+   },
+   {
+    "nr": 2,
+    "tekst": "Zoek je eigen leeftijd. Schrijf het bedrag per uur op je briefje.",
+    "url": "",
+    "bron": "rMinimumloon2026",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Open ook de pagina van 2027. Schrijf dat bedrag erbij. Dat geldt vanaf 1 januari 2027.",
+    "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+    "bron": "rMinimumloon2027",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Zet een herinnering op je verjaardag: loonstrook nakijken. Vanaf die dag geldt het minimumloon voor je nieuwe leeftijd.",
+    "url": "",
+    "bron": "rMinimumloon2026",
+    "minuten": 1
+   },
+   {
+    "nr": 5,
+    "tekst": "Schrijf op je briefje: klopt mijn uurloon niet, dan spreek ik eerst mijn werkgever aan.",
+    "url": "",
+    "bron": "rOnderbetaald",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Zoek het bedrag op de laptop van je tweetal. Schrijf je verjaardag en 'loonstrook nakijken' in je agenda of op je briefje.",
+  "klaarZin": "Ik ga mijn uurloon op mijn loonstrook nakijken op ...",
+  "controle": "hersteld en daarna gesteund"
+ }
+}

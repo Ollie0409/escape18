@@ -1,0 +1,1320 @@
+{
+ "les": "huurder-rechten",
+ "titel": "Huren: borg, huurprijs en huurtoeslag",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "bd2026": {
+   "naam": "Dienst Toeslagen, Huurtoeslag verandert vanaf 2026: meer mensen krijgen recht op deze toeslag",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdInkomen": {
+   "naam": "Belastingdienst, Mijn inkomen verandert: moet ik dat doorgeven?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/mijn-inkomen-verandert-moet-ik-dat-doorgeven",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdTermijn": {
+   "naam": "Dienst Toeslagen, Tot wanneer kan ik een toeslag aanvragen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdWijz": {
+   "naam": "Belastingdienst, Wijzigingen doorgeven voor uw toeslag",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bw7224": {
+   "naam": "Burgerlijk Wetboek Boek 7, art. 7:224 (opleveren bij einde huur, ouderdom uitgezonderd)",
+   "url": "https://wetten.overheid.nl/BWBR0005290/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bw7259": {
+   "naam": "Burgerlijk Wetboek Boek 7, art. 7:259 (jaarlijks overzicht servicekosten)",
+   "url": "https://wetten.overheid.nl/BWBR0005290/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roBorg": {
+   "naam": "Rijksoverheid, Mag mijn verhuurder een waarborgsom vragen als ik een woning wil huren?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roHt2026": {
+   "naam": "Rijksoverheid, Meer mensen in aanmerking voor huurtoeslag (24 november 2025)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2025/11/24/meer-mensen-in-aanmerking-huurtoeslag",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roHv2026": {
+   "naam": "Rijksoverheid, Maximale huurverhoging 2026 in sociale sector 4,1%, middenhuur 6,1% en vrije sector 4,4% (15 december 2025)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2025/12/15/maximale-huurverhoging-2026-in-sociale-sector-41-middenhuur-61-en-vrije-sector-44",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roMaxHuur": {
+   "naam": "Rijksoverheid, Hoeveel huur betaal ik maximaal voor mijn woning?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/hoeveel-huur-betaal-ik-maximaal-voor-mijn-woning",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roService": {
+   "naam": "Rijksoverheid, Wat valt er onder de servicekosten van mijn huurwoning?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/waarom-betaal-ik-servicekosten-en-kosten-voor-gas-water-en-elektriciteit",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roWbh": {
+   "naam": "Rijksoverheid, Wet betaalbare huur aangenomen en van kracht vanaf 1 juli (25 juni 2024)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2024/06/25/wet-betaalbare-huur-aangenomen-en-van-kracht-vanaf-1-juli",
+   "gecontroleerd": "2026-11-19"
+  },
+  "vhnHc": {
+   "naam": "Volkshuisvesting Nederland, Huurcommissie",
+   "url": "https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/huurbescherming-en-huurcontracten/huurcommissie",
+   "gecontroleerd": "2026-11-19"
+  },
+  "vhnWbh": {
+   "naam": "Volkshuisvesting Nederland, Over de Wet betaalbare huur",
+   "url": "https://www.volkshuisvestingnederland.nl/wat-betekent-de-wet-betaalbare-huur-voor-mij/info/over-de-wet-betaalbare-huur",
+   "gecontroleerd": "2026-11-19"
+  },
+  "wgv261b": {
+   "naam": "Wet goed verhuurderschap, Stb. 2023, 103 (art. 7:261b BW)",
+   "url": "https://zoek.officielebekendmakingen.nl/dossier/stb-2023-103.pdf",
+   "gecontroleerd": "2026-11-19"
+  }
+ },
+ "items": [
+  {
+   "id": "huurder-rechten/parallel/C1-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Emre gaat uit zijn studio. Het aanrecht heeft na zes jaar doffe plekken door gewoon koken. Mag de verhuurder een nieuw aanrecht van zijn borg betalen?",
+   "opties": [
+    [
+     "a",
+     "Ja, als de verhuurder het op papier zet"
+    ],
+    [
+     "b",
+     "Ja, want alles wat slijt telt als schade"
+    ],
+    [
+     "c",
+     "Ja, maar alleen voor de helft van het bedrag"
+    ],
+    [
+     "d",
+     "Nee, dit is gewone slijtage door gebruik"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Doffe plekken door gewoon koken zijn gewone slijtage. Die kosten zijn voor de verhuurder, niet voor Emre.",
+   "bronnen": [
+    "bw7224",
+    "roBorg"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/C1-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mila gaat uit haar woning. Haar strijkijzer viel op de vloer. Er zit nu een brandplek in. Mag de verhuurder dat van haar borg afhalen?",
+   "opties": [
+    [
+     "a",
+     "Nee, dit hoort bij gewone slijtage"
+    ],
+    [
+     "b",
+     "Nee, alleen achterstallige huur mag eraf"
+    ],
+    [
+     "c",
+     "Ja, want dit is schade door de huurder"
+    ],
+    [
+     "d",
+     "Nee, een vloer is altijd voor de verhuurder"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "De brandplek kwam door Mila. Dat is schade, en schade mag van de borg af. De verhuurder moet het wel op papier uitleggen.",
+   "bronnen": [
+    "roBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/C2-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor huurt een zelfstandige woning met 172 punten. Welke soort huur is het?",
+   "opties": [
+    [
+     "a",
+     "Het is sociale huur, met maximum"
+    ],
+    [
+     "b",
+     "Het is een kamer: eigen punten"
+    ],
+    [
+     "c",
+     "Het is middenhuur, met een maximum"
+    ],
+    [
+     "d",
+     "Het is vrije sector, zonder maximum"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "172 punten ligt tussen 144 en 186. Dat is middenhuur. Bij middenhuur hoort een maximale huur volgens de punten.",
+   "bronnen": [
+    "vhnWbh",
+    "roWbh"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/C2-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Luuk huurt een zelfstandige woning met 195 punten. Welke soort huur is het?",
+   "opties": [
+    [
+     "a",
+     "Het is middenhuur, met een maximum"
+    ],
+    [
+     "b",
+     "Het is vrije sector, zonder maximum"
+    ],
+    [
+     "c",
+     "Het is sociale huur, met maximum"
+    ],
+    [
+     "d",
+     "Het is een kamer, dus met eigen punten"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vanaf 187 punten is het vrije sector. Daar hoort geen maximale huur bij.",
+   "bronnen": [
+    "vhnWbh",
+    "roWbh"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/C3-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan betaalde 12 keer € 50 voorschot servicekosten. De echte kosten zijn € 530. Hoeveel krijgt hij terug?",
+   "opties": [
+    [
+     "a",
+     "€ 50: precies één maand voorschot"
+    ],
+    [
+     "b",
+     "€ 70: het verschil met de kosten"
+    ],
+    [
+     "c",
+     "€ 600: alles wat je betaalde"
+    ],
+    [
+     "d",
+     "€ 0: een voorschot krijg je niet terug"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "12 keer € 50 is € 600. De echte kosten zijn € 530. Daan betaalde te veel, dus hij krijgt het verschil terug: € 70.",
+   "bronnen": [
+    "roService",
+    "bw7259"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/C3-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira betaalde 12 keer € 15 voorschot servicekosten. De echte kosten zijn € 150. Hoeveel krijgt ze terug?",
+   "opties": [
+    [
+     "a",
+     "€ 180: alles wat je betaalde"
+    ],
+    [
+     "b",
+     "€ 0: een voorschot krijg je niet terug"
+    ],
+    [
+     "c",
+     "€ 15: precies één maand voorschot"
+    ],
+    [
+     "d",
+     "€ 30: het verschil met de kosten"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "12 keer € 15 is € 180. De echte kosten zijn € 150. Amira krijgt het verschil terug: € 30.",
+   "bronnen": [
+    "roService",
+    "bw7259"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/C4-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sanne krijgt huurtoeslag. Vanaf volgende maand werkt ze meer uren en verdient ze meer. Wat doet ze?",
+   "opties": [
+    [
+     "a",
+     "Niets doen, want dit gaat vanzelf goed"
+    ],
+    [
+     "b",
+     "Binnen 4 weken doorgeven aan Dienst Toeslagen"
+    ],
+    [
+     "c",
+     "Pas doorgeven bij je volgende belastingaangifte"
+    ],
+    [
+     "d",
+     "Binnen een jaar doorgeven aan je verhuurder"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je inkomen telt mee voor huurtoeslag. Geef een verandering binnen 4 weken door aan Dienst Toeslagen. Anders moet je later misschien terugbetalen.",
+   "bronnen": [
+    "bdWijz",
+    "bdInkomen"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/C4-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yusuf krijgt huurtoeslag. Hij begint met een bijbaan naast zijn opleiding. Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Binnen een jaar doorgeven aan je verhuurder"
+    ],
+    [
+     "b",
+     "Pas doorgeven bij je volgende belastingaangifte"
+    ],
+    [
+     "c",
+     "Niets doen, want dit gaat vanzelf goed"
+    ],
+    [
+     "d",
+     "Binnen 4 weken doorgeven aan Dienst Toeslagen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Een bijbaan geeft inkomen, en inkomen telt mee. Yusuf geeft het binnen 4 weken door aan Dienst Toeslagen, niet aan zijn verhuurder.",
+   "bronnen": [
+    "bdWijz",
+    "bdInkomen"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/B1-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Kofi gaat uit zijn kamer. Het matras van de verhuurder is na vier jaar wat ingezakt door gewoon slapen. Mag de verhuurder een nieuw matras van zijn borg betalen?",
+   "opties": [
+    [
+     "a",
+     "Nee, dit is gewone slijtage door gebruik"
+    ],
+    [
+     "b",
+     "Ja, als de verhuurder het op papier zet"
+    ],
+    [
+     "c",
+     "Ja, want alles wat slijt telt als schade"
+    ],
+    [
+     "d",
+     "Ja, maar alleen voor de helft van het bedrag"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Inzakken door gewoon slapen is gewone slijtage. Die kosten zijn voor de verhuurder, ook als hij het op papier zet.",
+   "bronnen": [
+    "bw7224",
+    "roBorg"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/B1-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Priya gaat uit haar kamer. Ze schopte een keer tegen de deur. Nu zit er een gat in. Mag de verhuurder dat van haar borg afhalen?",
+   "opties": [
+    [
+     "a",
+     "Nee, dit hoort bij gewone slijtage"
+    ],
+    [
+     "b",
+     "Ja, want dit is schade door de huurder"
+    ],
+    [
+     "c",
+     "Nee, een deur is altijd voor de verhuurder"
+    ],
+    [
+     "d",
+     "Nee, alleen achterstallige huur mag eraf"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Het gat kwam door Priya. Dat is schade, en die mag van de borg af. De verhuurder legt op papier uit welke kosten eraf gaan.",
+   "bronnen": [
+    "roBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/B2-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ilse huurt een zelfstandige woning met 98 punten. Welke soort huur is het?",
+   "opties": [
+    [
+     "a",
+     "Het is vrije sector, zonder maximum"
+    ],
+    [
+     "b",
+     "Het is middenhuur, met een maximum"
+    ],
+    [
+     "c",
+     "Het is een kamer: eigen punten"
+    ],
+    [
+     "d",
+     "Het is sociale huur, met maximum"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "98 punten is 143 of minder. Dat is sociale huur. Daar hoort een maximale huur volgens de punten bij.",
+   "bronnen": [
+    "vhnWbh",
+    "roWbh"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/B2-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Jayden huurt een zelfstandige woning met precies 143 punten. Welke soort huur is het?",
+   "opties": [
+    [
+     "a",
+     "Het is sociale huur, met maximum"
+    ],
+    [
+     "b",
+     "Het is vrije sector, zonder maximum"
+    ],
+    [
+     "c",
+     "Het is middenhuur, met een maximum"
+    ],
+    [
+     "d",
+     "Het is een kamer: eigen punten"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Sociale huur is 143 punten of minder. Precies 143 telt dus nog mee. Middenhuur begint pas bij 144 punten.",
+   "bronnen": [
+    "vhnWbh",
+    "roWbh"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/B3-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ravi betaalde 12 keer € 60 voorschot servicekosten. De echte kosten zijn € 650. Hoeveel krijgt hij terug?",
+   "opties": [
+    [
+     "a",
+     "€ 0: een voorschot krijg je niet terug"
+    ],
+    [
+     "b",
+     "€ 60: precies één maand voorschot"
+    ],
+    [
+     "c",
+     "€ 70: het verschil met de kosten"
+    ],
+    [
+     "d",
+     "€ 720: alles wat je betaalde"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "12 keer € 60 is € 720. De echte kosten zijn € 650. Ravi krijgt het verschil terug: € 70.",
+   "bronnen": [
+    "roService",
+    "bw7259"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor betaalde 12 keer € 30 voorschot servicekosten. De echte kosten zijn € 290. Hoeveel krijgt ze terug?",
+   "opties": [
+    [
+     "a",
+     "€ 0: een voorschot krijg je nooit terug"
+    ],
+    [
+     "b",
+     "€ 30: precies één maand voorschot"
+    ],
+    [
+     "c",
+     "€ 70: het verschil met je voorschot"
+    ],
+    [
+     "d",
+     "€ 360: alles wat je in totaal betaalde"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Betaalde je meer dan de echte kosten? Dan krijg je het verschil terug. € 360 min € 290 is € 70. Een voorschot is dus niet zomaar weg.",
+   "bronnen": [
+    "roService",
+    "bw7259"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mehmet betaalde 12 keer € 45 voorschot servicekosten. De echte kosten zijn € 480. Hoeveel krijgt hij terug?",
+   "opties": [
+    [
+     "a",
+     "€ 45: precies één maand voorschot"
+    ],
+    [
+     "b",
+     "€ 0: een voorschot krijg je nooit terug"
+    ],
+    [
+     "c",
+     "€ 540: alles wat je in totaal betaalde"
+    ],
+    [
+     "d",
+     "€ 60: het verschil met je voorschot"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je krijgt het verschil terug tussen wat je betaalde en de echte kosten. € 540 min € 480 is € 60. Alles terug klopt niet, want de echte kosten betaal je wel.",
+   "bronnen": [
+    "roService",
+    "bw7259"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Opties b en c missen een werkwoord. Fix: 'Binnen 4 weken doorgeven aan Dienst Toeslagen' en 'Binnen een jaar doorgeven aan de verhuurder'."
+   ],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ilse krijgt huurtoeslag. Ze krijgt een nieuwe baan en verdient meer. Wat moet ze doen?",
+   "opties": [
+    [
+     "a",
+     "Niets, de Dienst ziet dat zelf wel"
+    ],
+    [
+     "b",
+     "Binnen 4 weken aan Dienst Toeslagen"
+    ],
+    [
+     "c",
+     "Binnen een jaar aan je verhuurder"
+    ],
+    [
+     "d",
+     "Pas na afloop van het jaar doorgeven"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Verandert je inkomen? Geef het binnen 4 weken door aan Dienst Toeslagen. Het gaat niet vanzelf goed, en de verhuurder regelt je toeslag niet.",
+   "bronnen": [
+    "bdWijz",
+    "bdInkomen"
+   ]
+  },
+  {
+   "id": "huurder-rechten/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Kofi krijgt huurtoeslag. Zijn huisgenoot op hetzelfde adres krijgt meer loon. Wat doet Kofi?",
+   "opties": [
+    [
+     "a",
+     "Niets, alleen zijn eigen inkomen telt mee"
+    ],
+    [
+     "b",
+     "Binnen 4 weken doorgeven aan Dienst Toeslagen"
+    ],
+    [
+     "c",
+     "Binnen een jaar doorgeven aan zijn verhuurder"
+    ],
+    [
+     "d",
+     "Pas doorgeven bij zijn volgende belastingaangifte"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Ook het inkomen van een huisgenoot telt mee. Geef de verandering binnen 4 weken door aan Dienst Toeslagen.",
+   "bronnen": [
+    "bdWijz",
+    "bdInkomen"
+   ]
+  },
+  {
+   "id": "huurder-rechten/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Noor gaat uit haar huurhuis. Welke kosten mag de verhuurder van haar borg afhalen? Borg is geld dat je bij de start betaalt.",
+   "opties": [
+    [
+     "a",
+     "Vloer versleten door gewoon lopen"
+    ],
+    [
+     "b",
+     "Een brandgat dat zij in de vloer maakte"
+    ],
+    [
+     "c",
+     "Muren die na jaren wat geel zijn geworden"
+    ],
+    [
+     "d",
+     "Een keukenkastje dat oud en stroef is"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Schade mag van de borg af. Gewone slijtage door ouderdom of normaal gebruik betaal je niet.",
+   "bronnen": [
+    "roBorg",
+    "bw7224"
+   ]
+  },
+  {
+   "id": "huurder-rechten/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "De verhuurder van Ravi haalt kosten van zijn borg af. Wat moet de verhuurder doen?",
+   "opties": [
+    [
+     "a",
+     "Alleen mondeling zeggen, rest binnen een jaar"
+    ],
+    [
+     "b",
+     "Niets uitleggen, rest binnen 30 dagen"
+    ],
+    [
+     "c",
+     "Op papier uitleggen, rest binnen 30 dagen"
+    ],
+    [
+     "d",
+     "Op papier uitleggen, rest binnen een jaar"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "De verhuurder moet schriftelijk uitleggen welke kosten eraf gaan. De rest krijg je binnen 30 dagen na het einde van je contract.",
+   "bronnen": [
+    "roBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "huurder-rechten/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Een zelfstandige woning heeft 190 punten. Welke soort huur is het?",
+   "opties": [
+    [
+     "a",
+     "Vrije sector, zonder maximum"
+    ],
+    [
+     "b",
+     "Middenhuur, met een maximum"
+    ],
+    [
+     "c",
+     "Sociale huur, met een maximum"
+    ],
+    [
+     "d",
+     "Kamerhuur, met eigen punten"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "187 punten of meer is vrije sector. Daar hoort geen maximale huur bij.",
+   "bronnen": [
+    "vhnWbh"
+   ]
+  },
+  {
+   "id": "huurder-rechten/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan betaalde 12 keer € 50 voorschot servicekosten. De echte kosten zijn € 510. Hoeveel krijgt hij terug?",
+   "opties": [
+    [
+     "a",
+     "€ 50: één maand voorschot"
+    ],
+    [
+     "b",
+     "€ 0: een voorschot is weg"
+    ],
+    [
+     "c",
+     "€ 600: alles wat hij betaalde"
+    ],
+    [
+     "d",
+     "€ 90: precies het verschil"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Hij betaalde € 600. De echte kosten zijn € 510. Het verschil van € 90 krijgt hij terug.",
+   "bronnen": [
+    "roService",
+    "bw7259"
+   ]
+  },
+  {
+   "id": "huurder-rechten/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Sem is 20 en woont zelfstandig. Zijn huur is hoog. Hij voldoet aan de andere voorwaarden. Kan hij in 2027 huurtoeslag krijgen?",
+   "opties": [
+    [
+     "a",
+     "Nee, onder 23 jaar nooit bij hoge huur"
+    ],
+    [
+     "b",
+     "Ja, sinds 2026 is er geen maximale huur"
+    ],
+    [
+     "c",
+     "Nee, eerst een jaar in de studio wonen"
+    ],
+    [
+     "d",
+     "Ja, maar alleen als de verhuurder aanvraagt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Sinds 1 januari 2026 is er geen maximale huur meer voor huurtoeslag, ook niet voor jongeren. Je krijgt wel toeslag over een deel van je huur.",
+   "bronnen": [
+    "bd2026",
+    "roHt2026"
+   ]
+  },
+  {
+   "id": "huurder-rechten/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Optie a zegt 'je verhuurder', maar de vraag gaat over Amira. Maak er 'haar verhuurder' van."
+   ],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira krijgt huurtoeslag. Ze krijgt een baan en gaat meer verdienen. Wat moet ze doen?",
+   "opties": [
+    [
+     "a",
+     "Binnen een jaar melden bij je verhuurder"
+    ],
+    [
+     "b",
+     "Binnen 4 weken mailen naar de Huurcommissie"
+    ],
+    [
+     "c",
+     "Binnen 4 weken melden bij Dienst Toeslagen"
+    ],
+    [
+     "d",
+     "Pas na afloop van het jaar iets melden"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Verandert je inkomen? Geef het binnen 4 weken door aan Dienst Toeslagen. De Huurcommissie gaat over huurprijzen.",
+   "bronnen": [
+    "bdWijz",
+    "bdInkomen"
+   ]
+  },
+  {
+   "id": "huurder-rechten/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Mohammed gaat uit zijn kamer. Er zit een brandplek in het tapijt door zijn strijkijzer. De vloer is ook dof door jaren lopen. Wat mag de verhuurder van de borg afhalen?",
+   "opties": [
+    [
+     "a",
+     "Alleen de brandplek, want dat is schade"
+    ],
+    [
+     "b",
+     "Allebei, want de vloer is niet meer nieuw"
+    ],
+    [
+     "c",
+     "Niets, want een kamer heeft geen borg"
+    ],
+    [
+     "d",
+     "Alleen de doffe vloer, want die is oud"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je was zeker, maar een vloer die dof wordt door gewoon gebruik is slijtage. Die kosten zijn voor de verhuurder. De brandplek is schade, en die mag wel van de borg af.",
+   "bronnen": [
+    "bw7224",
+    "roBorg"
+   ]
+  },
+  {
+   "id": "huurder-rechten/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Het huurcontract van Sanne stopt op 31 mei. De verhuurder haalt kosten voor schade van haar borg af. Wanneer moet Sanne de rest hebben?",
+   "opties": [
+    [
+     "a",
+     "Binnen 1 jaar na 31 mei"
+    ],
+    [
+     "b",
+     "Binnen 30 dagen na 31 mei"
+    ],
+    [
+     "c",
+     "Pas na de volgende huurder"
+    ],
+    [
+     "d",
+     "Als de verhuurder het wil"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar de verhuurder mag niet zelf kiezen wanneer. Gaan er kosten van je borg af? Dan krijg je de rest binnen 30 dagen na het einde van je contract.",
+   "bronnen": [
+    "roBorg",
+    "wgv261b"
+   ]
+  },
+  {
+   "id": "huurder-rechten/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Bram huurt een zelfstandige woning. Die heeft 150 punten. Welke soort huur is het?",
+   "opties": [
+    [
+     "a",
+     "Vrije sector, zonder maximum"
+    ],
+    [
+     "b",
+     "Sociale huur, met maximale huur"
+    ],
+    [
+     "c",
+     "Middenhuur, met maximale huur"
+    ],
+    [
+     "d",
+     "Middenhuur, zonder maximale huur"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je was zeker, maar ook bij middenhuur hoort een maximale huur volgens de punten. 144 tot en met 186 punten is middenhuur. Pas vanaf 187 punten is er geen maximum.",
+   "bronnen": [
+    "vhnWbh",
+    "roMaxHuur"
+   ]
+  },
+  {
+   "id": "huurder-rechten/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Noor betaalde 12 keer € 30 voorschot servicekosten. Volgens het jaaroverzicht zijn de echte kosten € 300. Hoeveel krijgt ze terug?",
+   "opties": [
+    [
+     "a",
+     "€ 30: één maand"
+    ],
+    [
+     "b",
+     "€ 0: voorschot is weg"
+    ],
+    [
+     "c",
+     "€ 360: alles terug"
+    ],
+    [
+     "d",
+     "€ 60: het verschil"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je was zeker, maar een voorschot is niet zomaar weg. Betaalde je meer dan de echte kosten? Dan krijg je het verschil terug: € 360 min € 300 is € 60.",
+   "bronnen": [
+    "roService",
+    "bw7259"
+   ]
+  },
+  {
+   "id": "huurder-rechten/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fatima woont sinds februari zelfstandig. Het is nu oktober. Ze heeft nog geen huurtoeslag aangevraagd. Kan dat nog over dit jaar?",
+   "opties": [
+    [
+     "a",
+     "Ja, ook achteraf kan dat nog"
+    ],
+    [
+     "b",
+     "Nee, alleen vóór je verhuisdag"
+    ],
+    [
+     "c",
+     "Nee, alleen binnen 4 weken"
+    ],
+    [
+     "d",
+     "Ja, maar via je verhuurder"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je was zeker, maar de 4 weken gaan over veranderingen doorgeven. Aanvragen kan ook achteraf, tot in het jaar erna. Vraag het wel snel aan, dan krijg je elke maand geld.",
+   "bronnen": [
+    "bdTermijn",
+    "bdWijz"
+   ]
+  },
+  {
+   "id": "huurder-rechten/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Mehmet (20) krijgt huurtoeslag voor zijn studio. Zijn baas geeft hem vanaf deze maand minder uren. Hij verdient nu minder.",
+   "vraag": "Wat moet Mehmet doen?",
+   "opties": [
+    [
+     "a",
+     "Niets doen, alleen meer inkomen geef je door"
+    ],
+    [
+     "b",
+     "Doorgeven aan zijn verhuurder, die regelt het"
+    ],
+    [
+     "c",
+     "Binnen 4 weken doorgeven aan Dienst Toeslagen"
+    ],
+    [
+     "d",
+     "Wachten tot het eind van het jaar met melden"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Regel: verandert er iets, zoals je inkomen? Geef het binnen 4 weken door aan Dienst Toeslagen. Dat geldt ook als je minder gaat verdienen.",
+   "bronnen": [
+    "bdWijz",
+    "bdInkomen"
+   ]
+  },
+  {
+   "id": "huurder-rechten/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Noor (21) gaat uit haar kamer. Op het tapijt zit een wijnvlek die zij maakte. De deurklink zit los door jaren gewoon gebruik.",
+   "vraag": "Welke kosten mag de verhuurder van Noors borg afhalen?",
+   "opties": [
+    [
+     "a",
+     "Alleen de deurklink, want die is kapot"
+    ],
+    [
+     "b",
+     "Alleen de vlek, want die kwam door Noor"
+    ],
+    [
+     "c",
+     "Allebei, want de kamer moet weer heel zijn"
+    ],
+    [
+     "d",
+     "Niets, een borg is alleen voor de huur"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Regel: schade mag van je borg af. Gewone slijtage door normaal gebruik betaal je niet. De vlek is schade, de losse klink is slijtage.",
+   "bronnen": [
+    "roBorg",
+    "bw7224"
+   ]
+  },
+  {
+   "id": "huurder-rechten/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Sanne (19) huurt een zelfstandige studio met 110 punten. Bij die punten mag de kale huur hoogstens € 640 zijn. Ze betaalt € 720.",
+   "vraag": "Wat is Sannes eerste stap?",
+   "opties": [
+    [
+     "a",
+     "Meteen naar de Huurcommissie stappen"
+    ],
+    [
+     "b",
+     "Stoppen met betalen tot het klaar is"
+    ],
+    [
+     "c",
+     "Het doorgeven aan Dienst Toeslagen"
+    ],
+    [
+     "d",
+     "De verhuurder om minder huur vragen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Regel: betaal je meer dan de maximale huur? Vraag de verhuurder eerst om minder huur. Lukt dat niet? Dan kun je naar de Huurcommissie.",
+   "bronnen": [
+    "roMaxHuur",
+    "vhnHc"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "slijtage",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar de sleutel raakte Yara zelf kwijt, dus dat mag eraf. De gordijnen verkleurden door de zon: dat is gewone slijtage, en die betaal je niet.",
+   "bron": "bw7224",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "terug",
+   "foutAntwoord": "630",
+   "tekst": "Je was zeker, maar € 630 staat in de brief, met de gordijnen er nog bij. Die kosten zijn geschrapt, dus haal je alleen € 80 en € 40 van € 900 af.",
+   "bron": "roBorg",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "termijn",
+   "foutAntwoord": "14",
+   "tekst": "Je was zeker, maar er gaan kosten van Yara's borg af. Dan krijgt ze de rest binnen 30 dagen na het einde van het contract.",
+   "bron": "wgv261b",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "soort",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar 120 punten is 143 of minder. Een studio voelt misschien als middenhuur, toch is dit sociale huur.",
+   "bron": "vhnWbh",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "teveel",
+   "foutAntwoord": "690",
+   "tekst": "Je was zeker, maar € 690 is de maximale huur, niet wat Yara te veel betaalt. Reken € 820 min € 690, dan krijg je het verschil per maand.",
+   "bron": "roMaxHuur",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "wie",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar Dienst Toeslagen gaat over huurtoeslag, niet over de huurprijs. Zegt de verhuurder nee? Dan kan de Huurcommissie een uitspraak doen.",
+   "bron": "vhnHc",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "maximum",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar de verhuurder bepaalt het maximum niet zelf. Het maximum is elk jaar anders en hangt af van het soort huur.",
+   "bron": "roHv2026",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "terugservice",
+   "foutAntwoord": "420",
+   "tekst": "Je was zeker, maar € 420 is alleen wat Yara vooraf betaalde. Je krijgt het verschil terug: € 420 min de echte kosten van € 360.",
+   "bron": "roService",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "uiterlijk",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar je hoeft niet een heel jaar te wachten. Het overzicht over 2026 moet er binnen 6 maanden zijn, dus uiterlijk 1 juli 2027.",
+   "bron": "bw7259",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "jesse",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar Jesse noemt een regel van vroeger. Sinds 2026 is er geen maximale huur meer voor huurtoeslag, ook niet voor jongeren.",
+   "bron": "bd2026",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "aanvragen",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar huurtoeslag kun je ook achteraf aanvragen, tot in het jaar erna. Doe het wel snel, dan krijg je elke maand geld.",
+   "bron": "bdTermijn",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "baan",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar je inkomen telt wel mee voor huurtoeslag. Geef een verandering binnen 4 weken door aan Dienst Toeslagen.",
+   "bron": "bdWijz",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Doe het nu: veranderingen op tijd doorgeven",
+  "waarom": "Wie een verandering, zoals meer inkomen, niet binnen 4 weken doorgeeft, moet later misschien huurtoeslag terugbetalen (bdWijz).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open deze pagina met je duo. Zoek welke veranderingen je moet doorgeven. Schrijf er twee op je briefje.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven",
+    "bron": "bdWijz",
+    "minuten": 2
+   },
+   {
+    "nr": 2,
+    "tekst": "Zet een notitie in je telefoon: verandert er iets, zoals mijn inkomen? Binnen 4 weken doorgeven aan Dienst Toeslagen.",
+    "url": "",
+    "bron": "bdWijz",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Open deze pagina. Zoek wat sinds 2026 anders is aan huurtoeslag. Schrijf het in één zin op je briefje.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
+    "bron": "bd2026",
+    "minuten": 2
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf op je briefje: ook als een huisgenoot op mijn adres meer gaat verdienen, geef ik dat binnen 4 weken door.",
+    "url": "",
+    "bron": "bdWijz",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon of laptop? Kijk mee bij je duo en schrijf alles op je briefje. Je hoeft niet in te loggen en geen DigiD te hebben. Krijg je nog geen huurtoeslag? Bewaar het briefje voor later.",
+  "klaarZin": "Ik ga een verandering, zoals meer inkomen, doorgeven aan Dienst Toeslagen binnen 4 weken na ...",
+  "controle": "hersteld en daarna gesteund"
+ },
+ "actie": {
+  "duursteFouten": [
+   {
+    "fout": "Je gaat meer verdienen, maar je geeft het niet binnen 4 weken door aan Dienst Toeslagen.",
+    "gevolg": "Je moet later misschien huurtoeslag terugbetalen.",
+    "bron": "bdWijz"
+   },
+   {
+    "fout": "Je betaalt meer dan de maximale kale huur bij de punten van je woning, en je doet niets.",
+    "gevolg": "Je blijft elke maand te veel huur betalen. Bij Yara is dat € 130 per maand.",
+    "bron": "roMaxHuur"
+   },
+   {
+    "fout": "Je denkt dat je huurtoeslag niet kunt krijgen, en je vraagt het niet aan.",
+    "gevolg": "Je krijgt geen geld voor je huur. Vraag je op tijd aan? Dan krijg je elke maand geld.",
+    "bron": "bdTermijn"
+   }
+  ],
+  "framing": [
+   "Meer inkomen? Geef het binnen 4 weken door aan Dienst Toeslagen.",
+   "Huur te hoog? Vraag eerst je verhuurder, dan de Huurcommissie.",
+   "Gewone slijtage mag niet van je borg af.",
+   "Twijfel je over huurtoeslag? Vraag het toch aan, ook achteraf kan."
+  ],
+  "strookjeZin": "Ik ga ... (bijvoorbeeld de huurprijscheck doen of een herinnering zetten) op ... (dag).",
+  "controle": "gesteund"
+ }
+}

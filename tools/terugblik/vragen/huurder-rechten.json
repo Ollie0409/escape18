@@ -1,0 +1,128 @@
+{
+ "les": "huurder-rechten",
+ "onthoud": "Schade mag van je borg, slijtage niet. Te veel huur? Vraag eerst je verhuurder.",
+ "vragen": [
+  {
+   "soort": "nieuw",
+   "vraag": "Noor gaat uit haar kamer. In het tapijt zit een wijnvlek die zij maakte. De deurklink zit los na jaren gewoon gebruik. Wat mag van haar borg af?",
+   "opties": [
+    "Allebei, want de kamer moet weer heel zijn",
+    "Alleen de vlek, want die maakte Noor zelf",
+    "Alleen de deurklink, want die is kapot",
+    "Niets, want een borg is alleen voor de huur"
+   ],
+   "goed": 2,
+   "waarom": "Schade die jij maakt, mag van de borg af. Slijtage door gewoon gebruik betaalt de verhuurder.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Kapot is kapot, zou je denken. Maar de vraag is: komt het door jou, of door de tijd?"
+   },
+   "bron": [
+    "roBorg",
+    "bw7224"
+   ],
+   "basis": "transfer/T2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Sanne betaalt € 720 kale huur. Volgens de punten van haar studio mag dat hoogstens € 640 zijn. Wat is haar eerste stap?",
+   "opties": [
+    "Meteen naar de Huurcommissie stappen",
+    "Stoppen met betalen tot het klopt",
+    "Het bedrag doorgeven aan Dienst Toeslagen",
+    "De verhuurder om minder huur vragen"
+   ],
+   "goed": 4,
+   "waarom": "Vraag het eerst aan je verhuurder. Lukt dat niet, dan kun je naar de Huurcommissie.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "De Huurcommissie is de goede plek, maar pas als stap twee. Eerst vraag je het zelf."
+   },
+   "bron": [
+    "roMaxHuur",
+    "vhnHc"
+   ],
+   "basis": "transfer/T3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Sem is 20 en huurt een dure studio. Hij voldoet aan de andere voorwaarden. Kan hij in 2027 huurtoeslag krijgen?",
+   "opties": [
+    "Ja, een hoge huur is geen probleem meer",
+    "Nee, onder de 23 kan dat nooit bij hoge huur",
+    "Ja, over zijn hele huur",
+    "Nee, want zijn huur is te hoog"
+   ],
+   "goed": 1,
+   "waarom": "Sinds 2026 is er geen maximale huur meer voor huurtoeslag, ook niet voor jongeren. Je krijgt alleen toeslag over een deel van je huur.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "Dat klopte vroeger. De regel is in 2026 veranderd. Oude filmpjes en websites kunnen dus fout zijn."
+   },
+   "bron": [
+    "bd2026",
+    "roHt2026"
+   ],
+   "basis": "herhaalquiz/H5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Fatima woont sinds februari zelfstandig. Het is nu oktober en ze heeft nog geen huurtoeslag aangevraagd. Kan het nog over dit jaar?",
+   "opties": [
+    "Nee, dat moest binnen 4 weken na de verhuizing",
+    "Nee, dat moest vóór de dag van de verhuizing",
+    "Ja, ook achteraf kan dat nog aangevraagd worden",
+    "Ja, maar dan moet haar verhuurder het aanvragen"
+   ],
+   "goed": 3,
+   "waarom": "Je kunt huurtoeslag achteraf aanvragen, tot in het jaar erna. Vraag het toch snel aan, dan krijg je elke maand geld.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Die 4 weken ken je uit de les, maar ze gaan over veranderingen doorgeven. Niet over aanvragen."
+   },
+   "bron": [
+    "bdTermijn",
+    "bdWijz"
+   ],
+   "basis": "vervolgcheck/F5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Ravi is weg uit zijn huurhuis. Aan de telefoon zegt zijn verhuurder: \"Ik houd € 120 van je borg in, voor schade.\" Is dat genoeg uitleg?",
+   "opties": [
+    "Ja, hij heeft het netjes gezegd",
+    "Ja, bij een klein bedrag wel",
+    "Nee, hij moet dat ook opschrijven",
+    "Nee, kosten van een borg afhalen mag hij nooit"
+   ],
+   "goed": 3,
+   "waarom": "De verhuurder legt schriftelijk uit welke kosten eraf gaan. De rest krijgt Ravi binnen 30 dagen na het einde van zijn contract.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Gezegd is niet genoeg. Zwart op wit kun je nagaan of het klopt. Vraag er dus om."
+   },
+   "bron": [
+    "roBorg",
+    "wgv261b"
+   ],
+   "basis": "herhaalquiz/H2",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Bewaar de huurprijscheck",
+  "stap": "Open de huurprijscheck van de Huurcommissie en sla hem op als favoriet. Zet in je telefoon: \"Voor ik teken: huurprijs checken\".",
+  "link": {
+   "url": "https://checkjeprijs.huurcommissie.nl/onderwerpen/huurprijs-en-punten/nieuwe-huurprijscheck/huurprijscheck-zelfstandige-woonruimte",
+   "tekst": "Huurprijscheck (Huurcommissie)"
+  },
+  "zonder": "Schrijf op papier: \"Huurprijscheck Huurcommissie\" en zoek hem thuis op.",
+  "bron": [
+   "hcCheckZ"
+  ]
+ }
+}

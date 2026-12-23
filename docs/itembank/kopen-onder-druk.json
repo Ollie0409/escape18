@@ -1,0 +1,1280 @@
+{
+ "les": "kopen-onder-druk",
+ "titel": "Kopen onder druk",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "acmBedenktijd": {
+   "naam": "ACM, Bedenktijd",
+   "url": "https://www.acm.nl/nl/verkoop-aan-consumenten/klantenservice/bedenktijd",
+   "gecontroleerd": "2026-12-04"
+  },
+  "acmTimer": {
+   "naam": "ACM, Webwinkels misleiden met afteltimers",
+   "url": "https://www.acm.nl/nl/node/23837",
+   "gecontroleerd": "2026-12-04"
+  },
+  "afmBnpl": {
+   "naam": "AFM, Achteraf betalen: Buy Now, Pay Later",
+   "url": "https://www.afm.nl/nl-nl/consumenten/themas/lenen/achteraf-betalen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "cwBedenktijd": {
+   "naam": "ACM ConsuWijzer, Bedenktijd",
+   "url": "https://consument.acm.nl/aankoop-dienst-annuleren/bedenktijd",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudBnpl": {
+   "naam": "Nibud, Jongere gebruikt achteraf betalen als pinpas",
+   "url": "https://www.nibud.nl/nieuws/jongere-gebruikt-achteraf-betalen-als-pinpas/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudVerleiding": {
+   "naam": "Nibud voor scholieren, Verleidingen",
+   "url": "https://scholieren.nibud.nl/artikel/verleidingen/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "opReclame": {
+   "naam": "Ondernemersplein (KVK en RVO), Reclameregels voor social media (influencer marketing)",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/reclameregels-voor-social-media-influencer-marketing/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "roAfstand": {
+   "naam": "Rijksoverheid, Wat zijn mijn rechten bij kopen op afstand?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/kopen-op-afstand-wat-is-belangrijk-om-te-weten",
+   "gecontroleerd": "2026-12-04"
+  },
+  "roIncasso": {
+   "naam": "Rijksoverheid, Hoeveel betaal ik voor incassokosten?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+   "gecontroleerd": "2026-11-19"
+  },
+  "srcRegels": {
+   "naam": "Stichting Reclame Code, Tussen de regels: influencers en reclame",
+   "url": "https://www.reclamecode.nl/nieuws-agenda/nieuws/tussen-de-regels-influencers-en-reclame/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "wigBnpl": {
+   "naam": "Wijzer in geldzaken, Verstandig omgaan met buy now, pay later",
+   "url": "https://www.wijzeringeldzaken.nl/lenen/buy-now-pay-later/",
+   "gecontroleerd": "2026-11-19"
+  }
+ },
+ "items": [
+  {
+   "id": "kopen-onder-druk/parallel/A1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Gamer Dewi kreeg korting op een stoel van een winkel. Ze laat de stoel zien in haar video. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ze betaalde zelf een deel, dus het is geen reclame"
+    ],
+    [
+     "b",
+     "Alleen bij een gratis stoel moet ze iets zeggen"
+    ],
+    [
+     "c",
+     "Ze moet duidelijk laten zien dat het reclame is"
+    ],
+    [
+     "d",
+     "Als ze eerlijk is over de stoel, is het genoeg"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Korting telt ook. Krijgt een influencer geld, korting of een gratis product? Dan moet duidelijk zijn dat het reclame is. Ook als ze zelf een deel betaalde.",
+   "bronnen": [
+    "opReclame"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/A1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ravi heeft veel volgers. Een sportzaak betaalt hem om een bidon te laten zien. Hij zegt: ik vind hem echt top. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Het is zijn mening, dus hij hoeft niets te melden"
+    ],
+    [
+     "b",
+     "Hij moet het alleen zeggen als iemand het vraagt"
+    ],
+    [
+     "c",
+     "Zeggen dat je hem steunt is duidelijk genoeg"
+    ],
+    [
+     "d",
+     "Hij moet meteen laten zien dat het reclame is"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Ravi krijgt geld. Dan moet duidelijk zijn dat het reclame is. Dat is pas duidelijk als je het meteen ziet, bijvoorbeeld met #ad of het woord reclame. Zeggen dat je hem steunt, is niet genoeg.",
+   "bronnen": [
+    "opReclame",
+    "srcRegels"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/A2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Mila bestelt online een tas. De tas komt op 5 oktober. Tot en met wanneer kan ze meestal laten weten dat ze van de koop af wil?",
+   "opties": [
+    [
+     "a",
+     "12 oktober"
+    ],
+    [
+     "b",
+     "2 november"
+    ],
+    [
+     "c",
+     "19 oktober"
+    ],
+    [
+     "d",
+     "5 november"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je hebt meestal 14 dagen bedenktijd na de levering. 5 + 14 = 19. Dus tot en met 19 oktober. Daarna heb je nog 14 dagen om de tas terug te sturen.",
+   "bronnen": [
+    "cwBedenktijd",
+    "roAfstand"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/A2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ayoub koopt online een koptelefoon. Hij krijgt hem op 28 januari. Tot en met wanneer kan hij meestal laten weten dat hij van de koop af wil?",
+   "opties": [
+    [
+     "a",
+     "4 februari"
+    ],
+    [
+     "b",
+     "11 februari"
+    ],
+    [
+     "c",
+     "25 februari"
+    ],
+    [
+     "d",
+     "28 februari"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Tel 14 dagen na de levering. Januari heeft 31 dagen. 28 januari plus 14 dagen is 11 februari. Daarna heeft hij nog 14 dagen om hem terug te sturen.",
+   "bronnen": [
+    "cwBedenktijd",
+    "acmBedenktijd"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/A3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Jayden ziet laat in de avond een gameheadset in de aanbieding. Welke vraag raadt het Nibud aan voor hij koopt?",
+   "opties": [
+    [
+     "a",
+     "Hoe lang loopt de actie?"
+    ],
+    [
+     "b",
+     "Waarom wil ik dit nu?"
+    ],
+    [
+     "c",
+     "Wie heeft er al een?"
+    ],
+    [
+     "d",
+     "Is hij nu het goedkoopst?"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Waarom wil ik dit nu? is een van de vier Nibud-vragen. De andere vragen gaan over de actie of over anderen, niet over jouw keuze.",
+   "bronnen": [
+    "nibudVerleiding"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/A3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fenna twijfelt over een dure jas. Welke vraag raadt het Nibud aan?",
+   "opties": [
+    [
+     "a",
+     "Hoeveel mensen kijken naar de jas?"
+    ],
+    [
+     "b",
+     "Zou de influencer deze jas ook kopen?"
+    ],
+    [
+     "c",
+     "Is er een kortingscode voor deze jas?"
+    ],
+    [
+     "d",
+     "Wat gebeurt er als ik het niet koop?"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Wat gebeurt er als ik het niet koop? Het is een van de vier vragen van het Nibud. De andere vragen gaan over anderen of over korting.",
+   "bronnen": [
+    "nibudVerleiding"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/A4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Bilal bestelt een spel en kiest achteraf betalen. De rekening komt later. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Hij krijgt het spel goedkoper door later te betalen"
+    ],
+    [
+     "b",
+     "Hij heeft geen schuld, want hij heeft nog tijd"
+    ],
+    [
+     "c",
+     "Het is hetzelfde als betalen met zijn pinpas"
+    ],
+    [
+     "d",
+     "Hij heeft een schuld tot hij de rekening betaalt"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Bij achteraf betalen koop je nu en betaal je later. Tot je betaalt, heb je een schuld. Het voelt als pinnen, maar het lijkt meer op lenen.",
+   "bronnen": [
+    "afmBnpl",
+    "nibudBnpl"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/A4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Noa koopt een jurk in een app. Later betalen staat al aan en ze laat het zo. Wat heeft Noa nu?",
+   "opties": [
+    [
+     "a",
+     "Een jurk, en pas bij een herinnering een schuld"
+    ],
+    [
+     "b",
+     "Een jurk met korting, omdat ze later betaalt"
+    ],
+    [
+     "c",
+     "Een jurk en een schuld tot ze de rekening betaalt"
+    ],
+    [
+     "d",
+     "Een jurk die al betaald is, net als bij een pinpas"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "De schuld begint meteen, niet pas bij een herinnering. Tot Noa betaalt, heeft ze een schuld. Later betalen geeft geen korting.",
+   "bronnen": [
+    "afmBnpl",
+    "nibudBnpl"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Streamer Mo noemt in zijn stream de code MO15. Daarmee krijg je korting bij een webshop. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Het is reclame, en dat moet hij duidelijk zeggen"
+    ],
+    [
+     "b",
+     "Een code is gewoon een cadeautje voor kijkers"
+    ],
+    [
+     "c",
+     "Het is pas reclame als hij een product gratis kreeg"
+    ],
+    [
+     "d",
+     "Zeggen dat je hem ermee steunt, is genoeg uitleg"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Een code met zijn naam betekent vaak dat hij verdient aan jouw aankoop. Dan moet duidelijk zijn dat het reclame is. Zeggen dat je hem steunt, is niet genoeg.",
+   "bronnen": [
+    "srcRegels",
+    "opReclame"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Joyce deelt een kortingscode met haar eigen naam. #ad staat helemaal onderaan. Je ziet het pas als je lang scrolt. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Het is goed, want #ad staat er toch bij"
+    ],
+    [
+     "b",
+     "Bij een kortingscode hoeft er nooit #ad te staan"
+    ],
+    [
+     "c",
+     "Niet duidelijk genoeg: je moet het meteen zien"
+    ],
+    [
+     "d",
+     "Het is pas reclame als ze er geld voor krijgt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Reclame is pas duidelijk als je het meteen ziet. Een #ad die je pas na lang scrollen vindt, zie je niet meteen. De code met haar naam betekent vaak dat ze verdient aan jouw aankoop.",
+   "bronnen": [
+    "srcRegels",
+    "opReclame"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Noor bestelt online sneakers. Ze komen op 16 augustus. Tot en met wanneer kan ze meestal laten weten dat ze van de koop af wil?",
+   "opties": [
+    [
+     "a",
+     "23 augustus"
+    ],
+    [
+     "b",
+     "16 september"
+    ],
+    [
+     "c",
+     "13 september"
+    ],
+    [
+     "d",
+     "30 augustus"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "16 + 14 = 30. Tot en met 30 augustus kan Noor laten weten dat ze van de koop af wil. Daarna heeft ze nog 14 dagen om terug te sturen.",
+   "bronnen": [
+    "cwBedenktijd",
+    "roAfstand"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daniël koopt online een lamp. De lamp komt op 9 juni. Tot en met wanneer kan hij meestal laten weten dat hij van de koop af wil?",
+   "opties": [
+    [
+     "a",
+     "23 juni"
+    ],
+    [
+     "b",
+     "16 juni"
+    ],
+    [
+     "c",
+     "7 juli"
+    ],
+    [
+     "d",
+     "9 juli"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je telt vanaf de levering: 9 + 14 = 23. Dus tot en met 23 juni. Daarna heeft hij nog 14 dagen om de lamp terug te sturen.",
+   "bronnen": [
+    "cwBedenktijd",
+    "acmBedenktijd"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Luuk wil een nieuwe telefoonhoes van € 25. Welke vraag raadt het Nibud aan?",
+   "opties": [
+    [
+     "a",
+     "Zit hij in de actie?"
+    ],
+    [
+     "b",
+     "Wie heeft hem al?"
+    ],
+    [
+     "c",
+     "Kan ik het betalen?"
+    ],
+    [
+     "d",
+     "Vindt de klas hem mooi?"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Kan ik het betalen? is een van de vier Nibud-vragen. Een actie of wat anderen vinden, zegt niets over jouw geld.",
+   "bronnen": [
+    "nibudVerleiding"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor wil een nieuwe telefoonhoes. Welke vraag raadt het Nibud aan?",
+   "opties": [
+    [
+     "a",
+     "Hoeveel mensen hebben het al?"
+    ],
+    [
+     "b",
+     "Is het nu goedkoper dan in de winkel?"
+    ],
+    [
+     "c",
+     "Wat gebeurt er als ik het niet koop?"
+    ],
+    [
+     "d",
+     "Wat zeggen anderen als ik het niet koop?"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Het Nibud geeft vier vragen over jezelf, zoals: wat gebeurt er als ik het niet koop? Wat anderen zeggen voelt belangrijk, maar helpt niet bij je eigen keuze.",
+   "bronnen": [
+    "nibudVerleiding"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ravi ziet een nieuwe pet online. Welke vraag raadt het Nibud aan?",
+   "opties": [
+    [
+     "a",
+     "Wil mijn vriend het ook?"
+    ],
+    [
+     "b",
+     "Wie heeft het al?"
+    ],
+    [
+     "c",
+     "Is het nu in de aanbieding?"
+    ],
+    [
+     "d",
+     "Waarom wil ik dit nu?"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Het Nibud raadt aan: vraag jezelf waarom je het nu wilt. Een aanbieding lijkt een goede reden, maar zegt niets over of je het nodig hebt.",
+   "bronnen": [
+    "nibudVerleiding"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Mila koopt een jas in een app en kiest later betalen. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ze krijgt korting omdat ze later betaalt"
+    ],
+    [
+     "b",
+     "Ze heeft een schuld tot ze betaalt"
+    ],
+    [
+     "c",
+     "Ze heeft geen schuld, het is net pinnen"
+    ],
+    [
+     "d",
+     "De jas is gratis tot ze betaalt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Bij achteraf betalen koop je nu en heb je een schuld tot je betaalt. Het voelt als pinnen, maar het lijkt op lenen.",
+   "bronnen": [
+    "afmBnpl",
+    "nibudBnpl"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Daan bestelt een headset en kiest achteraf betalen. De rekening is nog open. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Hij heeft geen schuld, want het is later"
+    ],
+    [
+     "b",
+     "Te laat betalen kost hem nooit iets"
+    ],
+    [
+     "c",
+     "Hij heeft een schuld tot hij betaalt"
+    ],
+    [
+     "d",
+     "Het is gewoon betalen, zoals met pinnen"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Tot Daan betaalt, heeft hij een schuld. Betaalt hij te laat, dan kunnen er incassokosten bijkomen.",
+   "bronnen": [
+    "afmBnpl",
+    "roIncasso"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Daan kreeg gratis oortjes van een webshop. Hij zegt er niets over in zijn filmpje. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Gratis is geen geld, dus het is geen reclame"
+    ],
+    [
+     "b",
+     "Hij moet duidelijk laten zien dat het reclame is"
+    ],
+    [
+     "c",
+     "Het hoeft alleen als hij meer volgers krijgt"
+    ],
+    [
+     "d",
+     "Zijn mening is eerlijk, dus melden hoeft niet"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een gratis product telt ook. Dan moet duidelijk zijn dat het reclame is.",
+   "bronnen": [
+    "opReclame"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Een influencer zegt: 'Met mijn code AYA10 steun je mij!' Is dat genoeg om te laten zien dat het reclame is?",
+   "opties": [
+    [
+     "a",
+     "Ja, want ze noemt haar eigen code"
+    ],
+    [
+     "b",
+     "Ja, steunen betekent al dat het reclame is"
+    ],
+    [
+     "c",
+     "Nee, je moet het meteen zien, zoals met #ad"
+    ],
+    [
+     "d",
+     "Nee, ze mag helemaal geen code gebruiken"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Reclame moet je meteen zien, bijvoorbeeld met #ad of het woord reclame. 'Je steunt mij' is niet genoeg.",
+   "bronnen": [
+    "srcRegels"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Een webshop toont een timer. Om middernacht staat hij op nul. De volgende dag loopt dezelfde timer met dezelfde prijs. Wat is dit?",
+   "opties": [
+    [
+     "a",
+     "Gewoon toegestaan, timers mogen altijd"
+    ],
+    [
+     "b",
+     "Misleiding, want de aanbieding stopte niet"
+    ],
+    [
+     "c",
+     "Toegestaan, als de voorraad echt laag is"
+    ],
+    [
+     "d",
+     "Verboden, want elke timer is in Nederland verboden"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een timer mag alleen als de aanbieding echt stopt. Begint hij opnieuw, dan is het misleiding.",
+   "bronnen": [
+    "acmTimer"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Mila bestelt online een tas. Die komt op 5 oktober. Tot en met welke dag kan ze meestal laten weten dat ze van de koop af wil?",
+   "opties": [
+    [
+     "a",
+     "12 oktober"
+    ],
+    [
+     "b",
+     "19 oktober"
+    ],
+    [
+     "c",
+     "5 november"
+    ],
+    [
+     "d",
+     "26 oktober"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je hebt meestal 14 dagen bedenktijd na de levering. 5 + 14 = 19.",
+   "bronnen": [
+    "cwBedenktijd"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "vraag": "Ravi kiest achteraf betalen voor een spel van € 30. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Hij heeft geen schuld, want hij betaalt later"
+    ],
+    [
+     "b",
+     "Hij heeft een schuld tot hij betaalt"
+    ],
+    [
+     "c",
+     "Hij betaalt alleen als hij het spel houdt"
+    ],
+    [
+     "d",
+     "Te laat betalen kost nooit iets extra"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Bij achteraf betalen koop je nu en heb je een schuld tot je betaalt. Te laat betalen kan extra kosten geven.",
+   "bronnen": [
+    "afmBnpl"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor wil een jas van € 90. Haar vrienden hebben hem al. Welke vraag raadt het Nibud aan?",
+   "opties": [
+    [
+     "a",
+     "Wat denken mijn vrienden als ik nee zeg?"
+    ],
+    [
+     "b",
+     "Is deze jas nu in de aanbieding?"
+    ],
+    [
+     "c",
+     "Wat moet ik ervoor laten?"
+    ],
+    [
+     "d",
+     "Draagt een influencer deze jas ook?"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Het Nibud geeft vier vragen. Eén ervan is: wat moet ik ervoor laten? Je kunt je geld maar één keer uitgeven.",
+   "bronnen": [
+    "nibudVerleiding"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Influencer Noor kreeg gratis oortjes van een webshop. Ze kreeg geen geld. Ze laat de oortjes zien. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ze kreeg geen geld, dus is het geen reclame"
+    ],
+    [
+     "b",
+     "Ze kreeg iets gratis, dus moet ze reclame melden"
+    ],
+    [
+     "c",
+     "Ze hoeft alleen iets te melden bij dure producten"
+    ],
+    [
+     "d",
+     "Het is haar mening, dus melden hoeft niet"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar ook een gratis product telt. Dan moet duidelijk zijn dat het reclame is.",
+   "bronnen": [
+    "opReclame"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Influencer Daan zegt: \"Met mijn code DAAN15 steun je mij!\" Er staat geen #ad bij. Is dat genoeg?",
+   "opties": [
+    [
+     "a",
+     "Ja, \"steun je mij\" laat al zien dat het reclame is"
+    ],
+    [
+     "b",
+     "Ja, een kortingscode is zelf al een melding"
+    ],
+    [
+     "c",
+     "Nee, het moet meteen duidelijk zijn, zoals met #ad"
+    ],
+    [
+     "d",
+     "Nee, hij mag nooit een kortingscode geven"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je was zeker, maar \"je steunt mij\" is niet genoeg. Reclame moet je meteen zien, bijvoorbeeld met #ad of het woord reclame.",
+   "bronnen": [
+    "srcRegels"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Ayoub koopt online een pet. Hij bestelt op 2 oktober. De pet komt op 6 oktober. Tot en met wanneer kan hij meestal laten weten dat hij van de koop af wil?",
+   "opties": [
+    [
+     "a",
+     "16 oktober"
+    ],
+    [
+     "b",
+     "20 oktober"
+    ],
+    [
+     "c",
+     "3 november"
+    ],
+    [
+     "d",
+     "4 november"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar je telt vanaf de levering, niet vanaf de bestelling. 6 + 14 = 20 oktober.",
+   "bronnen": [
+    "cwBedenktijd"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fatima kiest bij een bestelling \"Later betalen\". Ze krijgt het spel nu en betaalt over een paar weken. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ze heeft een schuld tot ze het spel betaalt"
+    ],
+    [
+     "b",
+     "Het is gewoon betalen, net als met een pinpas"
+    ],
+    [
+     "c",
+     "Ze heeft pas een schuld als ze te laat is"
+    ],
+    [
+     "d",
+     "Ze heeft geen schuld, want het geld komt later"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je was zeker, maar later betalen voelt als pinnen en lijkt meer op lenen. Tot je betaalt, heb je een schuld.",
+   "bronnen": [
+    "afmBnpl",
+    "nibudBnpl"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Op een site loopt een timer: \"Nog 5 minuten voor deze prijs!\" De volgende dag loopt dezelfde timer weer, met dezelfde prijs. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Dat mag, want een webshop kiest zelf zijn timers"
+    ],
+    [
+     "b",
+     "Dat mag niet, want timers zijn altijd verboden"
+    ],
+    [
+     "c",
+     "Dat mag, als er maar weinig op voorraad is"
+    ],
+    [
+     "d",
+     "Dat mag niet, want het aanbod stopte niet echt"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je was zeker, maar een timer mag wel. Alleen moet de aanbieding echt stoppen als de timer op nul staat. Anders is het misleiding.",
+   "bronnen": [
+    "acmTimer"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Noor (18) heeft deze maand nog € 45 vrij. Ze heeft twee open rekeningen bij later betalen: € 20 en € 15. Nu wil ze een broek van € 30 en kiest weer later betalen.",
+   "vraag": "Hoeveel geld komt Noor tekort als ze alles moet betalen?",
+   "opties": [
+    [
+     "a",
+     "€ 15"
+    ],
+    [
+     "b",
+     "€ 35"
+    ],
+    [
+     "c",
+     "€ 65"
+    ],
+    [
+     "d",
+     "€ 20"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Tel alle open rekeningen op, ook de oude. € 20 + € 15 + € 30 = € 65. Noor heeft € 45, dus ze komt € 20 tekort. Kijk je alleen naar de nieuwe broek, dan lijkt het of het past.",
+   "bronnen": [
+    "wigBnpl"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "situatie": "Kerem bestelt online een spelcomputer op 15 mei. Het pakket komt op 20 mei. Hij twijfelt of hij hem wil houden.",
+   "vraag": "Tot en met welke dag kan Kerem meestal laten weten dat hij van de koop af wil?",
+   "opties": [
+    [
+     "a",
+     "29 mei"
+    ],
+    [
+     "b",
+     "17 juni"
+    ],
+    [
+     "c",
+     "3 juni"
+    ],
+    [
+     "d",
+     "1 juni"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Bedenktijd: de tijd waarin je nog van de koop af kunt. Je hebt meestal 14 dagen na de levering, niet na de bestelling. 20 mei plus 14 dagen is 3 juni. Daarna heeft hij nog 14 dagen om het terug te sturen.",
+   "bronnen": [
+    "cwBedenktijd",
+    "roAfstand"
+   ]
+  },
+  {
+   "id": "kopen-onder-druk/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Gamer Ravi heeft veel volgers. Hij kocht een koptelefoon bij webshop Klankhuis (verzonnen) voor de halve prijs, omdat hij influencer is. In zijn video zegt hij: ik heb hem zelf gekocht, dit is mijn eerlijke mening.",
+   "vraag": "Moet Ravi laten zien dat zijn video reclame is?",
+   "opties": [
+    [
+     "a",
+     "Nee, hij betaalde zelf, dus het is zijn mening"
+    ],
+    [
+     "b",
+     "Ja, ook korting telt, dus het moet duidelijk zijn"
+    ],
+    [
+     "c",
+     "Nee, alleen geld of een gratis product telt als reclame"
+    ],
+    [
+     "d",
+     "Ja, maar alleen als hij een kortingscode deelt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Krijgt een influencer geld, korting of een gratis product? Dan moet duidelijk zijn dat het reclame is. Ravi kreeg korting. Zelf betalen voelt als eigen mening, maar de korting telt mee.",
+   "bronnen": [
+    "opReclame",
+    "srcRegels"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "isreclame",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar Sanne kreeg de jas en heeft een eigen kortingscode. Dan is het reclame, ook als het als haar eigen mening voelt.",
+   "bron": "opReclame",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "ontbreekt",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar Sanne kreeg de jas juist van Glimwinkel. Wat ontbreekt, is een duidelijke melding dat het reclame is, zoals #ad.",
+   "bron": "srcRegels",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "prijs",
+   "foutAntwoord": "60",
+   "tekst": "Je was zeker, maar 20 procent is niet € 20. Van € 80 is 20 procent € 16, dus de jas kost € 64.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "mag",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar een lage voorraad maakt de timer niet eerlijk. Een timer mag alleen als de aanbieding echt stopt bij nul.",
+   "bron": "acmTimer",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "beter",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar snel bestellen is precies wat de timer wil. Het Nibud raadt aan: wacht een dag en kijk of je het dan nog wilt.",
+   "bron": "nibudVerleiding",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "tekort",
+   "foutAntwoord": "200",
+   "tekst": "Je was zeker, maar je moet het verschil uitrekenen, niet optellen. € 140 min € 60 is € 80 tekort.",
+   "bron": "nibudVerleiding",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "vragen",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar de vraag wat anderen vinden, staat niet bij de vier Nibud-vragen. Die vragen gaan over jou en je eigen geld.",
+   "bron": "nibudVerleiding",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "antwoord",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar achteraf betalen lost het tekort niet op. Nee zeggen mag, en je kunt toch meedoen.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "lenen",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar later betalen voelt als pinnen, terwijl het geen eigen geld is. Tot je betaalt, heb je een schuld.",
+   "bron": "nibudBnpl",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "samen",
+   "foutAntwoord": "64",
+   "tekst": "Je was zeker, maar je telde alleen de trui. Tel alle open rekeningen op: € 39 + € 25 + € 64 is € 128.",
+   "bron": "wigBnpl",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "telaat",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar uitstel komt niet vanzelf. Betaal je te laat, dan kunnen er incassokosten bijkomen.",
+   "bron": "roIncasso",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Later betalen: tel wat je echt moet betalen",
+  "waarom": "Later betalen voelt als gewoon betalen. Maar het is een schuld tot je betaalt. Te laat betalen kan extra kosten geven (afmBnpl, roIncasso).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open met je buur de pagina van de AFM over achteraf betalen. Zoek onder welk thema het valt.",
+    "url": "https://www.afm.nl/nl-nl/consumenten/themas/lenen/achteraf-betalen",
+    "bron": "afmBnpl",
+    "minuten": 2
+   },
+   {
+    "nr": 2,
+    "tekst": "Open de pagina van de Rijksoverheid over incassokosten. Incassokosten zijn extra kosten als je te laat betaalt. Lees de eerste alinea.",
+    "url": "https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten",
+    "bron": "roIncasso",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Schrijf op je briefje: later betalen is een schuld tot ik betaal.",
+    "url": "",
+    "bron": "afmBnpl",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf op je briefje wat je thuis checkt: staat later betalen al aan? Tel alle open rekeningen op.",
+    "url": "",
+    "bron": "wigBnpl",
+    "minuten": 1
+   },
+   {
+    "nr": 5,
+    "tekst": "Zet een herinnering in je telefoon voor vanavond: open rekeningen tellen. Typ geen namen of bedragen.",
+    "url": "",
+    "bron": "wigBnpl",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon of laptop? Kijk mee met je buur of naar het bord. Schrijf de herinnering op je briefje. Gebruik je zelf geen later betalen? Schrijf dan op wat je de volgende keer checkt voor je bestelt.",
+  "klaarZin": "Ik ga mijn open rekeningen optellen op ...",
+  "controle": "hersteld en daarna gesteund"
+ },
+ "actie": {
+  "duursteFouten": [
+   {
+    "fout": "Achteraf betalen zien als gewoon betalen, net als met een pinpas.",
+    "gevolg": "Je koopt nu en hebt een schuld tot je betaalt. Het lijkt op lenen.",
+    "bron": "afmBnpl"
+   },
+   {
+    "fout": "Open rekeningen niet optellen en dan te laat betalen.",
+    "gevolg": "Betaal je te laat? Dan kunnen er incassokosten bijkomen. Dat is extra geld dat je moet betalen.",
+    "bron": "roIncasso"
+   },
+   {
+    "fout": "Na een online aankoop te lang wachten met laten weten dat je van de koop af wilt.",
+    "gevolg": "Je hebt meestal 14 dagen bedenktijd na de levering. Alleen zo lang kun je laten weten dat je van de koop af wilt.",
+    "bron": "cwBedenktijd"
+   }
+  ],
+  "framing": [
+   "Later betalen is een schuld tot je betaalt.",
+   "Tel al je open rekeningen op voor je iets nieuws koopt.",
+   "Te laat betalen? Dan kunnen er extra kosten bijkomen.",
+   "Zie je een timer? Wacht een dag en beslis dan zelf."
+  ],
+  "strookjeZin": "Ik ga mijn open rekeningen optellen op ...",
+  "controle": "gesteund"
+ }
+}

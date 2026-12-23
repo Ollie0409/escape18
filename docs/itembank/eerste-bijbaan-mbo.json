@@ -1,0 +1,1249 @@
+{
+ "les": "eerste-bijbaan-mbo",
+ "titel": "Je eerste baan (mbo)",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "atw53": {
+   "naam": "Arbeidstijdenwet art. 5:3",
+   "url": "https://wetten.overheid.nl/BWBR0007671/2025-07-01",
+   "gecontroleerd": "2026-11-07"
+  },
+  "atw57": {
+   "naam": "Arbeidstijdenwet art. 5:7",
+   "url": "https://wetten.overheid.nl/BWBR0007671/2025-07-01",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdBijbaan": {
+   "naam": "Belastingdienst, korting met een bijbaan",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/loonheffingskorting-met-een-bijbaan",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bw628a": {
+   "naam": "Burgerlijk Wetboek, artikel 7:628a",
+   "url": "https://wetten.overheid.nl/BWBR0005290/2026-01-01",
+   "gecontroleerd": "2026-11-07"
+  },
+  "ro1617u": {
+   "naam": "Rijksoverheid, werken als je 16 of 17 bent",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-uur-werken-16-17-jaar",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roBblIdx": {
+   "naam": "Rijksoverheid, minimumloon bbl",
+   "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon-bbl-opleiding",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roMinStage": {
+   "naam": "Rijksoverheid, minimumloon en stage",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/minimumloon/minimumloon-stage",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roNacht": {
+   "naam": "Rijksoverheid, nachtdienst",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/werktijden/hoe-lang-mag-nachtdienst-duren",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roOnder": {
+   "naam": "Rijksoverheid, minder loon dan het minimumloon",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/minimumloon/wat-kan-ik-doen-als-ik-minder-loon-krijg-dan-het-wettelijk-minimumloon",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roOproep": {
+   "naam": "Rijksoverheid, oproepkrachten",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/welke-contracten-zijn-er-voor-oproepkrachten",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roStageMbo": {
+   "naam": "Rijksoverheid, stage in het mbo",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/middelbaar-beroepsonderwijs/moet-ik-stage-lopen-als-ik-een-mbo-opleiding-volg",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roWml2027": {
+   "naam": "Rijksoverheid, bedragen minimumloon 2027",
+   "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+   "gecontroleerd": "2026-11-07"
+  }
+ },
+ "items": [
+  {
+   "id": "eerste-bijbaan-mbo/parallel/A1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sanne doet bol en loopt stage bij een dierenkliniek. Ze heeft een begeleider en leerdoelen. Ze heeft geen arbeidsovereenkomst, dus geen contract om voor loon te werken. Moet de kliniek haar loon betalen?",
+   "opties": [
+    [
+     "a",
+     "Ja: ze helpt daar elke dag mee"
+    ],
+    [
+     "b",
+     "Nee: een stagiair mag niets verdienen"
+    ],
+    [
+     "c",
+     "Nee: bij stage is loon niet verplicht"
+    ],
+    [
+     "d",
+     "Ja: na een half jaar stage wel"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Stage zonder arbeidsovereenkomst? Dan is loon niet verplicht. Een stagiair mag wel geld krijgen, het hoeft alleen niet.",
+   "bronnen": [
+    "roStageMbo",
+    "roMinStage"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/A1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yusuf is 18, doet bol en loopt stage bij een drukkerij. Hij heeft leerdoelen en een begeleider, maar geen arbeidsovereenkomst. Moet de drukkerij hem loon betalen?",
+   "opties": [
+    [
+     "a",
+     "Ja: want hij is al 18 jaar oud"
+    ],
+    [
+     "b",
+     "Nee: stagiairs mogen geen loon krijgen"
+    ],
+    [
+     "c",
+     "Ja: hij werkt er 4 dagen per week"
+    ],
+    [
+     "d",
+     "Nee: loon is bij stage niet verplicht"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Loon hangt af van een arbeidsovereenkomst, niet van je leeftijd of je uren. Bij stage is loon niet verplicht, maar het mag wel.",
+   "bronnen": [
+    "roStageMbo",
+    "roMinStage"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/A2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan is 20 en doet bbl bij een technisch bedrijf. Hij heeft een arbeidsovereenkomst. Het is januari 2027. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Hij krijgt minder, want hij doet een bbl"
+    ],
+    [
+     "b",
+     "Hij krijgt pas minimumloon na zijn diploma"
+    ],
+    [
+     "c",
+     "Hij krijgt minstens het minimumloon voor 20"
+    ],
+    [
+     "d",
+     "Hij krijgt alleen een stagevergoeding, geen loon"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Vanaf 1 januari 2027 krijg je in de bbl het gewone minimumloon voor je leeftijd. Een lager bbl-loon bestaat niet meer.",
+   "bronnen": [
+    "roWml2027",
+    "roBblIdx"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/A2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor is 18 en doet bbl bij een kinderopvang. Ze heeft een arbeidsovereenkomst. Het is maart 2027. Hoeveel loon per uur krijgt ze minstens?",
+   "opties": [
+    [
+     "a",
+     "Minstens € 6,82: dat is het bbl-loon"
+    ],
+    [
+     "b",
+     "Minstens € 9,56: het minimumloon voor 18"
+    ],
+    [
+     "c",
+     "Geen loon: alleen een vergoeding"
+    ],
+    [
+     "d",
+     "Minstens € 15,29: ze is nu toch volwassen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je werkgever betaalt minstens het minimumloon voor jouw leeftijd: voor 18 jaar € 9,56. Het oude lagere bbl-loon geldt vanaf 1 januari 2027 niet meer.",
+   "bronnen": [
+    "roWml2027",
+    "roBblIdx"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/A3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Optie d is onduidelijk: schrijf 'tussen 23:00 en 06:00' in plaats van 'tussen 23 en 06'."
+   ],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatima is 17 en doet bbl in een verpleeghuis. Haar baas zet haar op het rooster van 22:00 tot 02:00. Mag dat?",
+   "opties": [
+    [
+     "a",
+     "Ja: in de zorg gelden andere regels"
+    ],
+    [
+     "b",
+     "Nee: nachtwerk mag pas vanaf 21 jaar"
+    ],
+    [
+     "c",
+     "Ja: als ze daarna lang genoeg rust krijgt"
+    ],
+    [
+     "d",
+     "Nee: onder de 18 nooit tussen 23 en 06"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Onder de 18 werk je ook in de zorg nooit tussen 23:00 en 06:00. Vanaf 18 mag nachtwerk wel, niet pas vanaf 21.",
+   "bronnen": [
+    "ro1617u",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/A3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Uitleg loopt niet: maak van 'Om 05:00 valt dus nog in die tijd' de zin '05:00 valt dus nog in die tijd'."
+   ],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Milan is 16 en heeft een bijbaan in een magazijn. Zijn baas vraagt of hij van 05:00 tot 09:00 komt. Mag dat?",
+   "opties": [
+    [
+     "a",
+     "Nee: onder de 18 niet vóór 06:00"
+    ],
+    [
+     "b",
+     "Ja: het is ochtend, dus geen nacht"
+    ],
+    [
+     "c",
+     "Ja: de dienst duurt maar 4 uur"
+    ],
+    [
+     "d",
+     "Nee: onder de 21 mag je nooit 's nachts"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Onder de 18 werk je nooit tussen 23:00 en 06:00. Om 05:00 valt dus nog in die tijd, ook al voelt het als ochtend.",
+   "bronnen": [
+    "ro1617u",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/A4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lotte heeft een nulurencontract bij een bioscoop. Dat is een oproepcontract zonder vaste uren. Haar contract zegt: minstens 4 dagen van tevoren vragen. Vrijdag om 14:00 vraagt haar baas of ze zondag komt. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ik moet komen: ik heb een oproepcontract"
+    ],
+    [
+     "b",
+     "Ik moet komen, want het is in het weekend"
+    ],
+    [
+     "c",
+     "Ik mag nee zeggen: de vraag is te laat"
+    ],
+    [
+     "d",
+     "Mijn baas beslist dat, niet ik"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Vraagt je baas je minder dan 4 dagen van tevoren? Dan mag je nee zeggen. Een nulurencontract betekent niet dat je altijd moet komen.",
+   "bronnen": [
+    "roOproep",
+    "bw628a"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/A4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Optie b mist een lidwoord: schrijf 'want ik heb een nulurencontract'."
+   ],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ravi heeft een nulurencontract bij een fietsenwinkel. Zijn contract zegt: minstens 4 dagen van tevoren vragen. Dinsdag vraagt zijn baas of hij donderdag 2 uur komt. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ik moet komen, want ik krijg 3 uur loon"
+    ],
+    [
+     "b",
+     "Ik moet komen, want ik heb nulurencontract"
+    ],
+    [
+     "c",
+     "Mijn baas mag dat zelf beslissen"
+    ],
+    [
+     "d",
+     "Ik mag nee zeggen: 2 dagen is te kort"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Minder dan 4 dagen van tevoren gevraagd? Dan mag je nee zeggen. De 3 uur loon per oproep krijg je als je gaat, maar het maakt je niet verplicht om te komen.",
+   "bronnen": [
+    "roOproep",
+    "bw628a"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sem doet bol en loopt stage bij een bakkerij. Hij heeft een begeleider en leerdoelen, maar geen arbeidsovereenkomst. Moet de bakkerij hem loon betalen?",
+   "opties": [
+    [
+     "a",
+     "Ja: hij werkt er net zo hard als de rest"
+    ],
+    [
+     "b",
+     "Nee: een stagiair mag helemaal geen geld krijgen"
+    ],
+    [
+     "c",
+     "Ja: na een half jaar stage moet dat wel"
+    ],
+    [
+     "d",
+     "Nee: loon is bij deze stage niet verplicht"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Stage zonder arbeidsovereenkomst? Dan is loon niet verplicht. Een bedrijf mag een stagiair wel geld geven, het hoeft alleen niet.",
+   "bronnen": [
+    "roStageMbo",
+    "roMinStage"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatima is 18. Ze doet bol en loopt stage bij een dierenkliniek. Ze heeft leerdoelen en een begeleider. Een arbeidsovereenkomst heeft ze niet. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "De kliniek hoeft haar geen loon te betalen"
+    ],
+    [
+     "b",
+     "Ze krijgt het minimumloon voor 18 jaar"
+    ],
+    [
+     "c",
+     "Ze mag van de kliniek geen geld aannemen"
+    ],
+    [
+     "d",
+     "Ze krijgt loon, want ze helpt elke dag dieren"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Zonder arbeidsovereenkomst is loon bij stage niet verplicht. Het minimumloon hoort bij een arbeidsovereenkomst, niet bij je leeftijd alleen.",
+   "bronnen": [
+    "roStageMbo",
+    "roMinStage"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noah is 18 en doet bbl bij een supermarkt. Hij heeft een arbeidsovereenkomst. Het is april 2027. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Hij krijgt minder, want hij zit ook nog op school"
+    ],
+    [
+     "b",
+     "Hij krijgt alleen een vergoeding, net als bij stage"
+    ],
+    [
+     "c",
+     "Hij krijgt minstens het minimumloon voor 18 jaar"
+    ],
+    [
+     "d",
+     "Pas na zijn diploma krijgt hij het minimumloon"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Vanaf 1 januari 2027 krijg je in de bbl het gewone minimumloon voor je leeftijd. Een lager loon omdat je ook naar school gaat, bestaat niet meer.",
+   "bronnen": [
+    "roWml2027",
+    "roBblIdx"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yara is 19 en doet bbl bij een kinderdagverblijf. Ze heeft een arbeidsovereenkomst. Het is januari 2027. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ze krijgt het lagere bbl-loon voor 19 jaar"
+    ],
+    [
+     "b",
+     "Ze krijgt minstens het minimumloon voor 19 jaar"
+    ],
+    [
+     "c",
+     "Ze krijgt pas het minimumloon na haar diploma"
+    ],
+    [
+     "d",
+     "Ze krijgt geen loon, want de bbl is een opleiding"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vanaf 1 januari 2027 geldt in de bbl het gewone minimumloon. Voor 19 jaar is dat minstens € 11,47 per uur. Een lager bbl-loon bestaat niet meer.",
+   "bronnen": [
+    "roWml2027",
+    "roBblIdx"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Mila is 17 en werkt in een restaurant. Haar baas vraagt of ze zaterdag van 21:00 tot 00:30 werkt. Mag dat?",
+   "opties": [
+    [
+     "a",
+     "Ja: in de horeca mag dat wel in het weekend"
+    ],
+    [
+     "b",
+     "Ja: als ze zondag niet hoeft te werken"
+    ],
+    [
+     "c",
+     "Nee: onder de 18 werk je niet na 23:00 uur"
+    ],
+    [
+     "d",
+     "Nee: nachtwerk mag pas als je 21 bent"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Ben je 16 of 17? Dan werk je nooit tussen 23:00 en 06:00. Ook niet in het weekend. Vanaf 18 mag nachtwerk wel, niet pas vanaf 21.",
+   "bronnen": [
+    "ro1617u",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Tim is 16 en heeft een bijbaan in een magazijn. Er is een dienst van 05:00 tot 09:00. Mag Tim die dienst doen?",
+   "opties": [
+    [
+     "a",
+     "Nee: voor 06:00 mag hij nog niet werken"
+    ],
+    [
+     "b",
+     "Ja: de nacht is om 05:00 al voorbij"
+    ],
+    [
+     "c",
+     "Ja: als hij die dag niet naar school hoeft"
+    ],
+    [
+     "d",
+     "Ja: hij werkt maar 1 uur in de nacht"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Onder de 18 werk je nooit tussen 23:00 en 06:00. Om 05:00 is het dus nog te vroeg. Ook 1 uur is te veel, en een vrije schooldag verandert dat niet.",
+   "bronnen": [
+    "ro1617u",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Je hebt een nulurencontract bij een fietsenwinkel. Dat is een contract zonder vaste uren. Je contract zegt: je baas moet je minstens 4 dagen van tevoren vragen. Dinsdag om 16:00 vraagt je baas of je donderdag komt. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ik moet komen: mijn baas maakt het rooster"
+    ],
+    [
+     "b",
+     "Ik mag nee zeggen: de vraag komt te laat"
+    ],
+    [
+     "c",
+     "Ik moet komen, want ik heb geen vaste uren"
+    ],
+    [
+     "d",
+     "Ik mag pas nee zeggen na drie oproepen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vraagt je baas je minder dan 4 dagen van tevoren? Dan mag je nee zeggen. Een nulurencontract betekent niet dat je altijd moet komen.",
+   "bronnen": [
+    "roOproep",
+    "bw628a"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Je werkt met een nulurencontract bij een tuincentrum. Je contract zegt: je baas moet je minstens 4 dagen van tevoren vragen. Vrijdag om 20:00 stuurt je baas een bericht: kun je zondag komen? Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Ik moet ja zeggen, ik heb een oproepcontract"
+    ],
+    [
+     "b",
+     "Ik moet komen als het in het weekend is"
+    ],
+    [
+     "c",
+     "Ik mag nee zeggen: hij vraagt het te laat"
+    ],
+    [
+     "d",
+     "Dat beslist mijn baas, ook als het laat is"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Vrijdag tot zondag is minder dan 4 dagen. Dan mag je nee zeggen. Je baas beslist dat niet alleen, ook niet in het weekend.",
+   "bronnen": [
+    "roOproep",
+    "bw628a"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor doet bol en loopt stage bij een bakkerij. Ze heeft geen arbeidsovereenkomst (contract om te werken voor loon). Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "De bakkerij moet haar minimumloon betalen"
+    ],
+    [
+     "b",
+     "Loon is voor de bakkerij niet verplicht"
+    ],
+    [
+     "c",
+     "Ze mag van de bakkerij geen geld krijgen"
+    ],
+    [
+     "d",
+     "Na een paar maanden moet er loon komen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Stage zonder arbeidsovereenkomst? Dan is loon niet verplicht. Geld krijgen mag wel.",
+   "bronnen": [
+    "roStageMbo",
+    "roMinStage"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Daan is 19 en doet bbl met een arbeidsovereenkomst. Het is januari 2027. Hoeveel krijgt hij minstens per uur?",
+   "opties": [
+    [
+     "a",
+     "€ 9,56 per uur"
+    ],
+    [
+     "b",
+     "€ 13,38 per uur"
+    ],
+    [
+     "c",
+     "€ 11,47 per uur"
+    ],
+    [
+     "d",
+     "€ 7,65 per uur"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Vanaf 1 januari 2027 krijg je ook in de bbl het minimumloon voor je leeftijd. Voor 19 jaar is dat € 11,47.",
+   "bronnen": [
+    "roWml2027",
+    "roBblIdx"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fatima krijgt te weinig loon. Ze heeft het haar werkgever al gezegd. Er verandert niets. Wat nu?",
+   "opties": [
+    [
+     "a",
+     "Ze meldt het bij de Arbeidsinspectie"
+    ],
+    [
+     "b",
+     "Ze meldt het bij de Belastingdienst"
+    ],
+    [
+     "c",
+     "Ze wacht tot haar opleiding klaar is"
+    ],
+    [
+     "d",
+     "Ze kan niets doen, de baas beslist"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Eerst je werkgever. Helpt dat niet? Meld het bij de Nederlandse Arbeidsinspectie.",
+   "bronnen": [
+    "roOnder"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Sem is 17 en werkt in de zorg. Welke dienst mag hij niet doen?",
+   "opties": [
+    [
+     "a",
+     "Van 07:00 tot 13:00 uur"
+    ],
+    [
+     "b",
+     "Van 14:00 tot 20:00 uur"
+    ],
+    [
+     "c",
+     "Van 23:00 tot 05:00 uur"
+    ],
+    [
+     "d",
+     "Van 09:00 tot 15:00 uur"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Onder de 18 werk je nooit tussen 23:00 en 06:00. Ook niet in de zorg.",
+   "bronnen": [
+    "ro1617u",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Ilse heeft een nulurencontract (oproepcontract zonder vaste uren). Ze werkt na een oproep maar 1 uur. Voor hoeveel uur krijgt ze loon?",
+   "opties": [
+    [
+     "a",
+     "Voor 1 uur loon"
+    ],
+    [
+     "b",
+     "Voor 2 uur loon"
+    ],
+    [
+     "c",
+     "Voor 4 uur loon"
+    ],
+    [
+     "d",
+     "Voor 3 uur loon"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Werk je minder dan 3 uur na een oproep? Dan krijg je 3 uur loon.",
+   "bronnen": [
+    "roOproep",
+    "bw628a"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "vraag": "Yusuf heeft al loonheffingskorting bij zijn bbl-werk. Dan betaal je minder belasting over je loon. Nu werkt hij ook bij een winkel. Wat doet hij met de korting?",
+   "opties": [
+    [
+     "a",
+     "Ook ja zeggen bij de winkel"
+    ],
+    [
+     "b",
+     "Korting bij één werkgever houden"
+    ],
+    [
+     "c",
+     "Niets doen, het gaat vanzelf goed"
+    ],
+    [
+     "d",
+     "De Belastingdienst regelt het zelf"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Twee banen tegelijk? Kies één werkgever voor de korting. Anders moet je later misschien bijbetalen.",
+   "bronnen": [
+    "bdBijbaan"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sanne doet bol en loopt stage bij een drukkerij. Ze moest een werkbroek kopen van € 35. Niemand anders betaalt die. Wie betaalt de broek?",
+   "opties": [
+    [
+     "a",
+     "Niemand: stagekosten betaal je altijd zelf"
+    ],
+    [
+     "b",
+     "De school: die regelt alles rond je stage"
+    ],
+    [
+     "c",
+     "Het bedrijf: niemand anders betaalt het"
+    ],
+    [
+     "d",
+     "Sanne zelf: ze krijgt toch geen loon"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Moest je iets kopen voor je stage, en betaalt niemand anders het? Dan betaalt het bedrijf. Ook als je geen loon krijgt.",
+   "bronnen": [
+    "roStageMbo"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Noah is 17 en doet bbl. Op donderdag zit hij 6 uur op school. Daarna vraagt zijn baas of hij komt werken. Hoeveel uur mag Noah dan nog werken?",
+   "opties": [
+    [
+     "a",
+     "3 uur"
+    ],
+    [
+     "b",
+     "9 uur"
+    ],
+    [
+     "c",
+     "6 uur"
+    ],
+    [
+     "d",
+     "5 uur"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Onder de 18 werk je maximaal 9 uur per dienst. Schooltijd telt mee. 9 min 6 is 3 uur.",
+   "bronnen": [
+    "ro1617u"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fatima is 19 en doet bbl met een arbeidsovereenkomst. Het is april 2027. Op haar loonstrook staat € 7,87 per uur. Klopt dat?",
+   "opties": [
+    [
+     "a",
+     "Ja: in de bbl mag je baas minder betalen"
+    ],
+    [
+     "b",
+     "Nee: ze moet minstens € 11,47 per uur krijgen"
+    ],
+    [
+     "c",
+     "Ja: € 7,87 is het bbl-loon voor 19 jaar"
+    ],
+    [
+     "d",
+     "Nee: ze moet minstens € 15,29 per uur krijgen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vanaf 1 januari 2027 geldt in de bbl het gewone minimumloon. Voor 19 jaar is dat € 11,47 per uur.",
+   "bronnen": [
+    "roWml2027",
+    "roBblIdx"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Daan heeft een nulurencontract bij een fietsenwinkel. Hij wordt opgeroepen en werkt van 20:00 tot 21:00. Voor hoeveel uur krijgt hij loon?",
+   "opties": [
+    [
+     "a",
+     "1 uur"
+    ],
+    [
+     "b",
+     "2 uur"
+    ],
+    [
+     "c",
+     "4 uur"
+    ],
+    [
+     "d",
+     "3 uur"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Werk je minder dan 3 uur na een oproep? Dan krijg je toch 3 uur loon.",
+   "bronnen": [
+    "roOproep",
+    "bw628a"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Optie d: 'Egal' is geen Nederlands. Maak ervan: 'Maakt niet uit: de Belastingdienst regelt het'."
+   ],
+   "vraag": "Yara werkt in een winkel en heeft daar loonheffingskorting. Ze neemt er een tweede baan bij, tegelijk. Kiest ze bij de nieuwe baan ook voor korting?",
+   "opties": [
+    [
+     "a",
+     "Nee: korting bij één werkgever tegelijk"
+    ],
+    [
+     "b",
+     "Ja: dan krijgt ze bij allebei korting"
+    ],
+    [
+     "c",
+     "Ja: dat moet bij elke nieuwe werkgever"
+    ],
+    [
+     "d",
+     "Egal: de Belastingdienst regelt het zelf"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Twee banen tegelijk? Kies één werkgever voor de korting. Anders moet je later misschien bijbetalen.",
+   "bronnen": [
+    "bdBijbaan"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Noor is 20 en doet bbl bij een installatiebedrijf. Ze heeft een arbeidsovereenkomst. In februari 2027 krijgt ze € 9,22 per uur.",
+   "vraag": "Haar baas zegt: 'Dat klopt, want je doet bbl.' Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Klopt: in de bbl krijg je minder loon"
+    ],
+    [
+     "b",
+     "Nee: ze krijgt minstens € 13,38 per uur"
+    ],
+    [
+     "c",
+     "Klopt: na je diploma krijg je pas meer"
+    ],
+    [
+     "d",
+     "Nee: ze krijgt minstens € 15,29 per uur"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vanaf 1 januari 2027 krijg je in de bbl het gewone minimumloon. Voor 20 jaar is dat minstens € 13,38 per uur. Je was zeker van een lager bbl-loon? Dat bestond tot eind 2026, nu niet meer.",
+   "bronnen": [
+    "roWml2027",
+    "roBblIdx"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Yusuf is 17 en werkt in een verpleeghuis. Zijn baas zet hem op zondag van 05:00 tot 11:00. De baas zegt: 'Dat is gewoon een ochtenddienst.'",
+   "vraag": "Mag Yusuf deze dienst doen?",
+   "opties": [
+    [
+     "a",
+     "Ja: de dienst duurt korter dan 9 uur"
+    ],
+    [
+     "b",
+     "Nee: hij begint dan al voor 06:00 uur"
+    ],
+    [
+     "c",
+     "Ja: in de zorg mag dat vanaf je 17e"
+    ],
+    [
+     "d",
+     "Nee: onder de 18 mag dat pas na 08:00"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Onder de 18 werk je ook in de zorg nooit tussen 23:00 en 06:00. Het lijkt een ochtenddienst, maar het uur van 05:00 tot 06:00 mag niet.",
+   "bronnen": [
+    "ro1617u",
+    "atw53"
+   ]
+  },
+  {
+   "id": "eerste-bijbaan-mbo/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "XB",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Fleur is 18 en heeft een nulurencontract bij een bezorgdienst. Ze wordt opgeroepen en komt werken. Na 1 uur zegt haar baas: 'Het is rustig, ga maar naar huis.'",
+   "vraag": "Voor hoeveel uur krijgt Fleur loon?",
+   "opties": [
+    [
+     "a",
+     "1 uur: ze heeft maar 1 uur gewerkt"
+    ],
+    [
+     "b",
+     "Geen loon: zij gaat zelf naar huis"
+    ],
+    [
+     "c",
+     "3 uur: dat is het minimum per oproep"
+    ],
+    [
+     "d",
+     "2 uur: de helft van een korte dienst"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Werk je minder dan 3 uur na een oproep? Dan krijg je 3 uur loon. Ook als je baas je eerder naar huis stuurt.",
+   "bronnen": [
+    "roOproep",
+    "bw628a"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "loon",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar met een arbeidsovereenkomst krijg je minstens het minimumloon. Amira leert ook bij een bedrijf, dus het voelt eerlijk. Toch is loon bij stage zonder arbeidsovereenkomst niet verplicht.",
+   "bron": "roMinStage",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "schoenen",
+   "foutAntwoord": "0",
+   "tekst": "Je was zeker, maar moest je iets kopen voor je stage en betaalt niemand anders het? Dan betaalt het bedrijf het. Logisch dat je dacht: stage betaalt niets. Maar de € 50 voor de schoenen krijgt Amira terug.",
+   "bron": "roStageMbo",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "erkend",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar of een bedrijf erkend is, zie je op stagemarkt.nl. De KvK klinkt logisch, maar daar zie je het niet. Erkend betekent: het bedrijf mag studenten opleiden.",
+   "bron": "roStageMbo",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "minimum",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar vanaf 1 januari 2027 krijg je in de bbl het gewone minimumloon. Dat is voor 18 jaar € 9,56 per uur. € 6,82 staat op je loonoverzicht, daarom leek het goed.",
+   "bron": "roWml2027",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "klopt",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar een lager bbl-loon bestaat niet meer. Vroeger was dat wel zo, dus veel mensen denken het nog. Je bent 18, dus je krijgt minstens € 9,56 per uur.",
+   "bron": "roBblIdx",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "melden",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar te weinig loon meld je bij de Nederlandse Arbeidsinspectie. De Belastingdienst gaat over belasting, niet over je loon. Je hebt het je werkgever al gevraagd. Daarom meld je het nu.",
+   "bron": "roOnder",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "nacht",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar onder de 18 werk je ook in de zorg nooit tussen 23:00 en 06:00. Tot 20:00 voelt laat, maar dat mag wel. De nachtdienst van vrijdag mag niet.",
+   "bron": "ro1617u",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "schooldag",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar onder de 18 telt school mee voor je dienst. Je mag hooguit 9 uur per dienst werken. School voelt niet als werk, maar 9 min 7 is 2 uur.",
+   "bron": "atw57",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "nacht18",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar vanaf 18 mag je ook 's nachts werken, ook in de bbl. Voor Jesse mocht het niet, daarom leek het verboden. Jij bent 18, dus het mag.",
+   "bron": "roNacht",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "telaat",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar vraagt je baas je minder dan 4 dagen van tevoren? Dan mag je nee zeggen. Een nulurencontract voelt alsof je altijd moet komen. Toch is 1 dag te laat.",
+   "bron": "bw628a",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "drieuur",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar werk je minder dan 3 uur na een oproep? Dan krijg je toch 3 uur loon. Je werkt 2 uur, dus 2 uur loon lijkt logisch.",
+   "bron": "roOproep",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "korting",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar bij twee banen tegelijk kies je één werkgever voor de loonheffingskorting. Korting bij allebei klinkt voordelig. Toch moet je dan later misschien bijbetalen.",
+   "bron": "bdBijbaan",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Check nu: wat is jouw minimumloon?",
+  "waarom": "Je voorkomt dat je te weinig loon krijgt zonder dat je het merkt, ook in de bbl (roWml2027).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open met je tweetal de pagina van de Rijksoverheid met de bedragen van het minimumloon in 2027.",
+    "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+    "bron": "roWml2027",
+    "minuten": 1
+   },
+   {
+    "nr": 2,
+    "tekst": "Zoek de rij voor jouw leeftijd. Schrijf het bedrag per uur op je briefje. Je hoeft het niet hardop te zeggen.",
+    "url": "",
+    "bron": "roWml2027",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Doe je bbl? Schrijf erbij: vanaf 1 januari 2027 krijg ik ook in de bbl dit minimumloon.",
+    "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon-bbl-opleiding",
+    "bron": "roBblIdx",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf op je briefje wat je nakijkt op je loonstrook: gewerkte uren, brutoloon, loonheffing en nettoloon.",
+    "url": "",
+    "bron": "roWml2027",
+    "minuten": 1
+   },
+   {
+    "nr": 5,
+    "tekst": "Schrijf de route op: te weinig loon? Eerst praat ik met mijn werkgever. Helpt dat niet? Dan meld ik het bij de Arbeidsinspectie.",
+    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/minimumloon/wat-kan-ik-doen-als-ik-minder-loon-krijg-dan-het-wettelijk-minimumloon",
+    "bron": "roOnder",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon of laptop? Zoek je leeftijd in de tabel met het minimumloon in kamer 2, of kijk mee op het scherm van je docent. Ben je onder de 18? Ook voor jou staat een bedrag in de tabel.",
+  "klaarZin": "Ik ga het uurloon op mijn loonstrook vergelijken met het bedrag op dit briefje op ...",
+  "controle": "hersteld en daarna gesteund"
+ }
+}

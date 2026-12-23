@@ -1,0 +1,1313 @@
+{
+ "les": "studieschuld",
+ "titel": "DUO: lenen en later terugbetalen",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "duoAflosvrij": {
+   "naam": "DUO, Aflosvrije periode",
+   "url": "https://duo.nl/particulier/minder-of-niets-aflossen/aflosvrije-periode.jsp",
+   "gecontroleerd": "2026-11-19"
+  },
+  "duoExtra": {
+   "naam": "DUO, In 1 keer aflossen",
+   "url": "https://duo.nl/particulier/eerder-of-extra-aflossen/in-een-keer-aflossen.jsp",
+   "gecontroleerd": "2026-11-19"
+  },
+  "duoFraude": {
+   "naam": "DUO, Fraude melden",
+   "url": "https://duo.nl/particulier/fraude-melden.jsp",
+   "gecontroleerd": "2026-11-19"
+  },
+  "duoGift": {
+   "naam": "DUO, Gift of terugbetalen",
+   "url": "https://duo.nl/particulier/studiefinanciering/gift-of-terugbetalen.jsp",
+   "gecontroleerd": "2026-11-19"
+  },
+  "duoKwijt": {
+   "naam": "DUO, Kwijtschelding",
+   "url": "https://duo.nl/particulier/minder-of-niets-aflossen/kwijtschelding.jsp",
+   "gecontroleerd": "2026-11-19"
+  },
+  "duoLenen": {
+   "naam": "DUO, Lenen",
+   "url": "https://duo.nl/particulier/studiefinanciering/lenen.jsp",
+   "gecontroleerd": "2026-11-19"
+  },
+  "duoMaand": {
+   "naam": "DUO, Berekening maandbedrag",
+   "url": "https://duo.nl/particulier/studieschuld-terugbetalen/berekening-maandbedrag.jsp",
+   "gecontroleerd": "2026-11-19"
+  },
+  "duoRenteStud": {
+   "naam": "DUO, Rente voor studenten",
+   "url": "https://duo.nl/particulier/rente/rente-voor-studenten.jsp",
+   "gecontroleerd": "2026-11-19"
+  },
+  "duoRenteTerug": {
+   "naam": "DUO, Rente voor terugbetalers",
+   "url": "https://duo.nl/particulier/rente/rente-voor-terugbetalers.jsp",
+   "gecontroleerd": "2026-11-19"
+  },
+  "duoTerug": {
+   "naam": "DUO, Zo werkt terugbetalen",
+   "url": "https://duo.nl/particulier/studieschuld-terugbetalen/zo-werkt-terugbetalen.jsp",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roHypotheek": {
+   "naam": "Rijksoverheid, Hoe zwaar telt mijn studieschuld mee voor mijn hypotheek?",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huis-kopen/hoe-zwaar-telt-mijn-studieschuld-mee-voor-mijn-hypotheek",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roPhishing": {
+   "naam": "Rijksoverheid, Wat is phishing en hoe herken ik het?",
+   "url": "https://www.rijksoverheid.nl/themas/onderwijs/hoger-onderwijs/vraag-en-antwoord/cybercrime-en-cybersecurity/phishing",
+   "gecontroleerd": "2026-11-19"
+  },
+  "wsf": {
+   "naam": "Wet studiefinanciering 2000, hoofdstuk 6 (art. 6.4 rente, 6.6 aanloopfase, 6.7 aflosfase, 6.9a extra aflossen, 6.10 draagkracht 4%, 6.16 restschuld)",
+   "url": "https://wetten.overheid.nl/BWBR0011453/2026-01-01/0/Hoofdstuk6/afdrukken",
+   "gecontroleerd": "2026-11-19"
+  }
+ },
+ "items": [
+  {
+   "id": "studieschuld/parallel/C1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Daan studeert op het hbo. Hij heeft € 3.500 lening en € 1.500 collegegeldkrediet bij DUO. Hoeveel moet hij zeker terugbetalen, zonder rente?",
+   "opties": [
+    [
+     "a",
+     "€ 3.500: alleen de lening moet terug"
+    ],
+    [
+     "b",
+     "€ 0: met een diploma is het een gift"
+    ],
+    [
+     "c",
+     "€ 5.000: lening en krediet allebei"
+    ],
+    [
+     "d",
+     "€ 1.500: alleen het krediet telt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een lening en collegegeldkrediet worden nooit een gift. Collegegeldkrediet is een lening om je collegegeld te betalen. € 3.500 plus € 1.500 is € 5.000.",
+   "bronnen": [
+    "duoLenen",
+    "duoGift"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/C1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Fatma heeft € 2.000 lening en € 2.500 collegegeldkrediet. Ze haalt haar diploma op tijd. Hoeveel moet ze zeker terugbetalen, zonder rente?",
+   "opties": [
+    [
+     "a",
+     "€ 4.500: lening en krediet allebei"
+    ],
+    [
+     "b",
+     "€ 0: met een diploma is het een gift"
+    ],
+    [
+     "c",
+     "€ 2.000: alleen de lening moet terug"
+    ],
+    [
+     "d",
+     "€ 2.500: alleen het krediet telt"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Een diploma maakt alleen de prestatiebeurs een gift. Een lening en collegegeldkrediet moet je altijd terugbetalen. € 2.000 plus € 2.500 is € 4.500.",
+   "bronnen": [
+    "duoLenen",
+    "duoGift"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Rachid zit in zijn eerste jaar op de universiteit. Hij heeft € 1.800 lening en € 2.200 collegegeldkrediet. Hoeveel moet hij zeker terugbetalen, zonder rente?",
+   "opties": [
+    [
+     "a",
+     "€ 1.800: alleen de lening moet terug"
+    ],
+    [
+     "b",
+     "€ 4.000: lening en krediet allebei"
+    ],
+    [
+     "c",
+     "€ 0: met een diploma is het een gift"
+    ],
+    [
+     "d",
+     "€ 2.200: alleen het krediet telt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Ook collegegeldkrediet is een lening. Het wordt nooit een gift. € 1.800 plus € 2.200 is € 4.000.",
+   "bronnen": [
+    "duoLenen",
+    "duoGift"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Lotte is klaar met haar studie. Ze had € 6.000 lening en € 3.000 collegegeldkrediet. Hoeveel moet ze zeker terugbetalen, zonder rente?",
+   "opties": [
+    [
+     "a",
+     "€ 0: met een diploma is het een gift"
+    ],
+    [
+     "b",
+     "€ 6.000: alleen de lening moet terug"
+    ],
+    [
+     "c",
+     "€ 3.000: alleen het krediet telt"
+    ],
+    [
+     "d",
+     "€ 9.000: lening en krediet allebei"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "De lening en het collegegeldkrediet moet Lotte allebei terugbetalen. Een diploma verandert dat niet. € 6.000 plus € 3.000 is € 9.000.",
+   "bronnen": [
+    "duoLenen",
+    "duoGift"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/C2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yara heeft na haar studie € 6.000 schuld. Reken met 2% rente per jaar. Hoeveel rente komt er in één jaar bij?",
+   "opties": [
+    [
+     "a",
+     "€ 120 per jaar"
+    ],
+    [
+     "b",
+     "€ 12 per jaar"
+    ],
+    [
+     "c",
+     "€ 1.200 per jaar"
+    ],
+    [
+     "d",
+     "€ 600 per jaar"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Rente is een percentage per jaar over je schuld. 1% van € 6.000 is € 60. Keer 2 is € 120. De 2% is verzonnen. Het echte percentage staat op duo.nl.",
+   "bronnen": [
+    "duoRenteTerug",
+    "duoRenteStud"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/C2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Tim heeft € 15.000 schuld bij DUO. Reken met 2% rente per jaar. Hoeveel rente is dat in één jaar?",
+   "opties": [
+    [
+     "a",
+     "€ 30 per jaar"
+    ],
+    [
+     "b",
+     "€ 3.000 per jaar"
+    ],
+    [
+     "c",
+     "€ 1.500 per jaar"
+    ],
+    [
+     "d",
+     "€ 300 per jaar"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "1% van € 15.000 is € 150. Keer 2 is € 300. Reken altijd eerst 1% uit. Dan schuif je de komma niet verkeerd.",
+   "bronnen": [
+    "duoRenteTerug",
+    "duoRenteStud"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noah heeft € 5.000 studieschuld. Reken met 3% rente per jaar. Hoeveel rente komt er in één jaar bij?",
+   "opties": [
+    [
+     "a",
+     "€ 15 per jaar"
+    ],
+    [
+     "b",
+     "€ 1.500 per jaar"
+    ],
+    [
+     "c",
+     "€ 150 per jaar"
+    ],
+    [
+     "d",
+     "€ 500 per jaar"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "1% van € 5.000 is € 50. Keer 3 is € 150. De 3% is verzonnen. Het echte percentage staat op duo.nl.",
+   "bronnen": [
+    "duoRenteTerug",
+    "duoRenteStud"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ilse heeft € 9.000 schuld. Reken met 3% rente per jaar. Hoeveel rente is dat in één jaar?",
+   "opties": [
+    [
+     "a",
+     "€ 27 per jaar"
+    ],
+    [
+     "b",
+     "€ 270 per jaar"
+    ],
+    [
+     "c",
+     "€ 2.700 per jaar"
+    ],
+    [
+     "d",
+     "€ 900 per jaar"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "1% van € 9.000 is € 90. Keer 3 is € 270. Rente is de prijs van lenen.",
+   "bronnen": [
+    "duoRenteTerug",
+    "duoRenteStud"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/C3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ayoub betaalt terug. Hij verdient € 600 per maand boven de drempel. Hoeveel betaalt hij DUO hoogstens per maand?",
+   "opties": [
+    [
+     "a",
+     "€ 6: alleen 1% ervan"
+    ],
+    [
+     "b",
+     "€ 24: 4% van dat deel"
+    ],
+    [
+     "c",
+     "€ 120: 20% van dat deel"
+    ],
+    [
+     "d",
+     "€ 0: pas bij meer loon"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "De drempel is een grens voor je inkomen. Je betaalt hoogstens 4% van wat je daarboven verdient. 1% van € 600 is € 6. Keer 4 is € 24.",
+   "bronnen": [
+    "duoMaand",
+    "wsf"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/C3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor verdient € 1.200 per maand boven de drempel. Hoeveel betaalt ze DUO dan hoogstens per maand?",
+   "opties": [
+    [
+     "a",
+     "€ 240: 20% van € 1.200"
+    ],
+    [
+     "b",
+     "€ 0: alles is gift"
+    ],
+    [
+     "c",
+     "€ 48: 4% van € 1.200"
+    ],
+    [
+     "d",
+     "€ 96: 8% van € 1.200"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je betaalt hoogstens 4% van je inkomen boven de drempel. 1% van € 1.200 is € 12, dus 4% is € 48. Een lening wordt nooit een gift, dus € 0 klopt niet.",
+   "bronnen": [
+    "duoMaand",
+    "wsf"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/C3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan verdient € 650 per maand boven de drempel. Hoeveel betaalt hij DUO dan hoogstens per maand?",
+   "opties": [
+    [
+     "a",
+     "€ 52: 8% van € 650"
+    ],
+    [
+     "b",
+     "€ 26: 4% van € 650"
+    ],
+    [
+     "c",
+     "€ 0: eerst gratis"
+    ],
+    [
+     "d",
+     "€ 130: 20% van € 650"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je betaalt hoogstens 4% van je inkomen boven de drempel. 4% van € 650 is € 26. Alleen onder de drempel betaal je € 0.",
+   "bronnen": [
+    "duoMaand",
+    "wsf"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/C4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yara krijgt een appje van 'DUO'. Ze moet binnen een uur inloggen via een link, anders volgt een boete. Wat doet ze het best?",
+   "opties": [
+    [
+     "a",
+     "Ze klikt op de link en logt snel in"
+    ],
+    [
+     "b",
+     "Ze stuurt haar DigiD-code terug om te checken"
+    ],
+    [
+     "c",
+     "Ze klikt op de link en kijkt alleen even"
+    ],
+    [
+     "d",
+     "Ze klikt niet en logt zelf in via duo.nl"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Twijfel je aan een bericht van DUO? Klik niet en log zelf in via duo.nl. Alleen even kijken via de link lijkt veilig, maar de link zelf is al het gevaar.",
+   "bronnen": [
+    "duoFraude",
+    "roPhishing"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/C4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mehmet krijgt een mail van 'DUO'. Hij krijgt geld terug als hij via een link zijn rekeningnummer invult. Wat doet hij het best?",
+   "opties": [
+    [
+     "a",
+     "Hij vult snel zijn rekeningnummer in"
+    ],
+    [
+     "b",
+     "Hij mailt zijn pincode om het te checken"
+    ],
+    [
+     "c",
+     "Hij klikt niet en kijkt zelf in Mijn DUO"
+    ],
+    [
+     "d",
+     "Hij klikt op de link maar vult nog niets in"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Klik niet op een link in een vreemd DUO-bericht. Je rekeningnummer houd je zelf bij in Mijn DUO. Twijfel je? Log zelf in via duo.nl.",
+   "bronnen": [
+    "duoFraude",
+    "roPhishing"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lotte verdient € 850 per maand boven de drempel. Hoeveel betaalt ze DUO dan hoogstens per maand?",
+   "opties": [
+    [
+     "a",
+     "€ 68: 8% van € 850"
+    ],
+    [
+     "b",
+     "€ 0: eerst gratis"
+    ],
+    [
+     "c",
+     "€ 170: 20% van € 850"
+    ],
+    [
+     "d",
+     "€ 34: 4% van € 850"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je betaalt hoogstens 4% van je inkomen boven de drempel. 1% van € 850 is € 8,50, dus 4% is € 34. 8% is twee keer te veel.",
+   "bronnen": [
+    "duoMaand",
+    "wsf"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Karim verdient € 1.100 per maand boven de drempel. Hoeveel betaalt hij DUO dan hoogstens per maand?",
+   "opties": [
+    [
+     "a",
+     "€ 220: 20% van € 1.100"
+    ],
+    [
+     "b",
+     "€ 44: 4% van € 1.100"
+    ],
+    [
+     "c",
+     "€ 0: alles is gift"
+    ],
+    [
+     "d",
+     "€ 88: 8% van € 1.100"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je betaalt hoogstens 4% van je inkomen boven de drempel. 4% van € 1.100 is € 44. Een lening wordt nooit een gift.",
+   "bronnen": [
+    "duoMaand",
+    "wsf"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan krijgt een mail van 'DUO'. Hij moet via een link inloggen met DigiD. Anders komt de deurwaarder. Wat doet hij het best?",
+   "opties": [
+    [
+     "a",
+     "Hij logt snel in via de link in de mail"
+    ],
+    [
+     "b",
+     "Hij klikt niet en logt zelf in via duo.nl"
+    ],
+    [
+     "c",
+     "Hij mailt zijn DigiD-code terug ter controle"
+    ],
+    [
+     "d",
+     "Hij betaalt meteen, want de deurwaarder komt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Twijfel je aan een bericht van DUO? Klik niet en log zelf in via duo.nl. Haast en dreigen met de deurwaarder lijken echt, maar zo werkt een nepbericht juist.",
+   "bronnen": [
+    "duoFraude",
+    "roPhishing"
+   ]
+  },
+  {
+   "id": "studieschuld/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yara krijgt een appje van 'DUO'. Betaal je vandaag via een link, dan krijg je korting op je schuld. Wat doet ze het best?",
+   "opties": [
+    [
+     "a",
+     "Ze betaalt nu, dan krijgt ze die korting"
+    ],
+    [
+     "b",
+     "Ze opent de link even, maar betaalt nog niet"
+    ],
+    [
+     "c",
+     "Ze klikt niet en logt zelf in via duo.nl"
+    ],
+    [
+     "d",
+     "Ze appt haar rekeningnummer terug als bewijs"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Klik nooit op een link in een vreemd DUO-bericht. Log zelf in via duo.nl. Alleen even kijken via de link lijkt veilig, maar ook dan klik je op een nepsite.",
+   "bronnen": [
+    "duoFraude",
+    "roPhishing"
+   ]
+  },
+  {
+   "id": "studieschuld/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Noor studeert op het hbo. Ze heeft € 2.000 lening en € 1.500 collegegeldkrediet. Wat kan later nog een gift worden?",
+   "opties": [
+    [
+     "a",
+     "Alleen de lening van € 2.000"
+    ],
+    [
+     "b",
+     "Het collegegeldkrediet van € 1.500"
+    ],
+    [
+     "c",
+     "Geen van beide, ze betaalt alles terug"
+    ],
+    [
+     "d",
+     "Allebei, als ze haar diploma haalt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een lening en collegegeldkrediet worden nooit een gift. Noor betaalt € 3.500 terug, plus rente.",
+   "bronnen": [
+    "duoLenen",
+    "duoGift"
+   ]
+  },
+  {
+   "id": "studieschuld/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Daan studeert nog en betaalt DUO nu niets. Wat gebeurt er met de rente over zijn lening?",
+   "opties": [
+    [
+     "a",
+     "Die begint pas na zijn diploma"
+    ],
+    [
+     "b",
+     "Die komt nu al bij zijn schuld"
+    ],
+    [
+     "c",
+     "Die betaalt hij elke maand apart"
+    ],
+    [
+     "d",
+     "Die is 0% zolang hij studeert"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Rente loopt al tijdens je studie. Je betaalt nog niets, maar de rente komt bij je schuld.",
+   "bronnen": [
+    "duoRenteStud"
+   ]
+  },
+  {
+   "id": "studieschuld/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Samira heeft € 6.000 schuld. Reken met een verzonnen rente van 3% per jaar. Hoeveel rente is dat in één jaar?",
+   "opties": [
+    [
+     "a",
+     "€ 18"
+    ],
+    [
+     "b",
+     "€ 600"
+    ],
+    [
+     "c",
+     "€ 180"
+    ],
+    [
+     "d",
+     "€ 1.800"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "1% van € 6.000 is € 60. Keer 3 is € 180. Rente is een percentage per jaar over je schuld.",
+   "bronnen": [
+    "duoRenteTerug"
+   ]
+  },
+  {
+   "id": "studieschuld/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ravi verdient € 1.200 per maand boven de drempel. Hoeveel betaalt hij DUO dan hoogstens per maand?",
+   "opties": [
+    [
+     "a",
+     "€ 48: 4% daarvan"
+    ],
+    [
+     "b",
+     "€ 96: 8% daarvan"
+    ],
+    [
+     "c",
+     "€ 0: dat is niets"
+    ],
+    [
+     "d",
+     "€ 240: 20% daarvan"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je betaalt hoogstens 4% van je inkomen boven de drempel. 1% van € 1.200 is € 12, keer 4 is € 48.",
+   "bronnen": [
+    "duoMaand",
+    "wsf"
+   ]
+  },
+  {
+   "id": "studieschuld/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Lotte is net klaar met studeren. Wat geldt in haar aanloopfase van 2 jaar?",
+   "opties": [
+    [
+     "a",
+     "Ze betaalt niets en er is geen rente"
+    ],
+    [
+     "b",
+     "Ze betaalt niets, de rente loopt door"
+    ],
+    [
+     "c",
+     "Ze betaalt dubbel om in te halen"
+    ],
+    [
+     "d",
+     "Haar schuld wordt dan een gift"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "In de aanloopfase hoef je nog niets te betalen. De rente loopt wel door. Daarna betaal je maandelijks terug.",
+   "bronnen": [
+    "duoTerug"
+   ]
+  },
+  {
+   "id": "studieschuld/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yusuf krijgt een mail van 'DUO': betaal vandaag via deze link, anders een boete. Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Hij betaalt snel om een boete te voorkomen"
+    ],
+    [
+     "b",
+     "Hij mailt zijn DigiD-code ter controle"
+    ],
+    [
+     "c",
+     "Hij klikt, maar vult niets in"
+    ],
+    [
+     "d",
+     "Hij klikt niet en logt zelf in op duo.nl"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Twijfel je aan een bericht van DUO? Klik niet. Log zelf in via duo.nl en kijk daar.",
+   "bronnen": [
+    "duoFraude",
+    "roPhishing"
+   ]
+  },
+  {
+   "id": "studieschuld/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "vraag": "Noor haalt haar hbo-diploma op tijd. Ze heeft € 1.800 collegegeldkrediet. Wat gebeurt er met dat geld?",
+   "opties": [
+    [
+     "a",
+     "Het wordt een gift, want ze haalde haar diploma"
+    ],
+    [
+     "b",
+     "Ze betaalt het terug, ook met diploma op tijd"
+    ],
+    [
+     "c",
+     "Ze betaalt alleen de rente terug, niet het geld"
+    ],
+    [
+     "d",
+     "Alleen de helft wordt een gift door haar diploma"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar een diploma maakt alleen de prestatiebeurs een gift. Collegegeldkrediet is een lening. Die wordt nooit een gift.",
+   "bronnen": [
+    "duoLenen",
+    "duoGift"
+   ]
+  },
+  {
+   "id": "studieschuld/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Yusuf is klaar met zijn studie. Hij zit in zijn aanloopfase en betaalt nog niets. Wat gebeurt er met zijn schuld?",
+   "opties": [
+    [
+     "a",
+     "Die blijft gelijk, want hij betaalt nog niets"
+    ],
+    [
+     "b",
+     "Die wordt kleiner, want DUO geeft dan korting"
+    ],
+    [
+     "c",
+     "Die groeit, want de rente loopt dan gewoon door"
+    ],
+    [
+     "d",
+     "Die staat stil tot hij zijn eerste baan heeft"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je was zeker, maar niets betalen is niet hetzelfde als geen rente. In de aanloopfase loopt de rente door. Zo wordt de schuld groter.",
+   "bronnen": [
+    "duoTerug"
+   ]
+  },
+  {
+   "id": "studieschuld/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "vraag": "Sanne betaalt haar studieschuld terug. Ze verdient minder dan de drempel. Drempel: een grens voor je inkomen. Wat betaalt ze DUO per maand?",
+   "opties": [
+    [
+     "a",
+     "€ 0, want haar inkomen is onder de drempel"
+    ],
+    [
+     "b",
+     "4% van haar hele inkomen, elke maand opnieuw"
+    ],
+    [
+     "c",
+     "Een vast bedrag dat voor iedereen even hoog is"
+    ],
+    [
+     "d",
+     "Het halve maandbedrag, want ze verdient weinig"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je was zeker, maar DUO kijkt alleen naar wat je boven de drempel verdient. Onder de drempel betaal je € 0.",
+   "bronnen": [
+    "duoMaand",
+    "wsf"
+   ]
+  },
+  {
+   "id": "studieschuld/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Daan studeert nog en leent bij DUO. Volgend jaar gaat de rente omhoog. Verandert het percentage voor Daan?",
+   "opties": [
+    [
+     "a",
+     "Nee, zijn rente staat nu al 5 jaar vast"
+    ],
+    [
+     "b",
+     "Ja, tijdens de studie staat het 1 jaar vast"
+    ],
+    [
+     "c",
+     "Nee, tijdens de studie is er geen rente"
+    ],
+    [
+     "d",
+     "Nee, rente verandert pas na je diploma"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar 5 jaar vast geldt pas na je studie. Tijdens je studie staat het percentage steeds 1 jaar vast.",
+   "bronnen": [
+    "duoRenteStud",
+    "duoRenteTerug"
+   ]
+  },
+  {
+   "id": "studieschuld/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fatima heeft een studieschuld. Ze wil € 500 extra aflossen. Aflossen: een deel terugbetalen. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Dat kost een boete, want je betaalt te vroeg"
+    ],
+    [
+     "b",
+     "Dat mag pas na de aanloopfase van 2 jaar"
+    ],
+    [
+     "c",
+     "Dat mag alleen als ze daarvoor een baan heeft"
+    ],
+    [
+     "d",
+     "Dat mag altijd en het kost haar geen boete"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je was zeker, maar bij DUO mag je altijd extra aflossen. Dat kost geen boete.",
+   "bronnen": [
+    "duoExtra"
+   ]
+  },
+  {
+   "id": "studieschuld/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Fleur krijgt een mail van 'DUO'. Er staat: je krijgt € 60 terug. Vul via de link je bankgegevens in.",
+   "vraag": "Wat doet Fleur het best?",
+   "opties": [
+    [
+     "a",
+     "Ze klikt op de link, want geld terug is goed nieuws"
+    ],
+    [
+     "b",
+     "Ze vult alleen haar rekeningnummer in, dat is veilig"
+    ],
+    [
+     "c",
+     "Ze klikt niet en kijkt zelf op duo.nl of het klopt"
+    ],
+    [
+     "d",
+     "Ze belt het nummer dat onderaan in de mail staat"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Twijfel je aan een bericht van DUO? Klik niet. Log zelf in via duo.nl. Een mail met goed nieuws kan ook nep zijn.",
+   "bronnen": [
+    "duoFraude",
+    "roPhishing"
+   ]
+  },
+  {
+   "id": "studieschuld/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "situatie": "Noor studeert op het hbo. Ze leent collegegeldkrediet. Ze haalt op tijd haar diploma.",
+   "vraag": "Wat gebeurt er met haar collegegeldkrediet?",
+   "opties": [
+    [
+     "a",
+     "Dat wordt een gift, want ze haalt haar diploma"
+    ],
+    [
+     "b",
+     "Dat moet ze terugbetalen, het blijft een lening"
+    ],
+    [
+     "c",
+     "Dat betaalt de hogeschool terug na het diploma"
+    ],
+    [
+     "d",
+     "Dat hoeft niet terug, want het was voor school"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een lening en collegegeldkrediet worden nooit een gift. Ook met een diploma moet Noor het terugbetalen.",
+   "bronnen": [
+    "duoLenen",
+    "duoGift"
+   ]
+  },
+  {
+   "id": "studieschuld/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "situatie": "Daan betaalt zijn studieschuld terug. Hij pauzeert een jaar met aflossen. Aflossen betekent: een deel terugbetalen.",
+   "vraag": "Wat gebeurt er in dat jaar met zijn schuld?",
+   "opties": [
+    [
+     "a",
+     "Die blijft gelijk, want hij betaalt even niets"
+    ],
+    [
+     "b",
+     "Die wordt kleiner, want DUO bevriest de rente"
+    ],
+    [
+     "c",
+     "Die vervalt, want pauzeren wist je schuld uit"
+    ],
+    [
+     "d",
+     "Die groeit, want de rente loopt dan nog door"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je mag in totaal 5 jaar pauzeren met aflossen. De rente loopt dan door. Zo wordt de schuld van Daan groter.",
+   "bronnen": [
+    "duoAflosvrij"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "zeker",
+   "foutAntwoord": "€ 4.900: alles samen",
+   "tekst": "Je was zeker, maar alleen de lening en het collegegeldkrediet moet Isa zeker terugbetalen. Alles lijkt schuld, maar de prestatiebeurs kan nog een gift worden.",
+   "bron": "duoLenen",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "rentenu",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar de rente loopt al tijdens je studie en komt bij je schuld. Je betaalt nog niets, daarom lijkt het of er nog geen rente is.",
+   "bron": "duoRenteStud",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "waar",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar je schuld en rente zie je in Mijn DUO. Je studeert op school, toch houdt DUO je lening bij en niet je hogeschool.",
+   "bron": "duoTerug",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "perjaar",
+   "foutAntwoord": "€ 36",
+   "tekst": "Je was zeker, maar 3% van € 12.000 is € 360. Een komma schuift snel op, dus reken eerst 1%: dat is € 120.",
+   "bron": "duoRenteTerug",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "vast",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar na je studie staat je rente steeds 5 jaar vast. Tijdens je studie kan de rente wel elk jaar veranderen, daarom lijkt het voor iedereen zo.",
+   "bron": "duoRenteTerug",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "groeit",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar de rente komt elk jaar bij je schuld. Lost Isa niets af, dan wordt haar schuld dus groter en niet even groot.",
+   "bron": "duoRenteTerug",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "aanloop",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar dit was zijn aanloopfase: 2 jaar nog niets betalen. Het voelt als een gift, toch loopt de rente gewoon door.",
+   "bron": "duoTerug",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "maand",
+   "foutAntwoord": "€ 360",
+   "tekst": "Je was zeker, maar je betaalt hoogstens 4% van je inkomen boven de drempel. 4% van € 900 is € 36, want 1% is € 9.",
+   "bron": "duoMaand",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "einde",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar schuld die na 35 jaar over is, hoef je meestal niet meer te betalen. Een rest in één keer betalen klinkt logisch, toch is dat niet de regel.",
+   "bron": "duoKwijt",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "huis",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar ook je studieschuld telt mee als je een huis koopt. Je kunt dan vaak minder lenen.",
+   "bron": "roHypotheek",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "extra",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar extra aflossen bij DUO mag altijd en kost geen boete. Je schuld wordt dan kleiner.",
+   "bron": "duoExtra",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "nep",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar bij twijfel klik je niet en log je zelf in via duo.nl. Een dreiging met een boete geeft haast, en dat is juist een teken van een nepbericht.",
+   "bron": "duoFraude",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Nepbericht van DUO? Zo ben je klaar",
+  "waarom": "Je klikt niet op een link in een nepbericht van DUO, maar gaat zelf naar DUO (duoFraude).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open samen de pagina Fraude melden van DUO. Lees hoe je een nepbericht bij DUO meldt. Log niet in.",
+    "url": "https://duo.nl/particulier/fraude-melden.jsp",
+    "bron": "duoFraude",
+    "minuten": 2
+   },
+   {
+    "nr": 2,
+    "tekst": "Zet deze pagina als bladwijzer op de laptop of je telefoon. Een bladwijzer is een opgeslagen link. Dan ga je later zelf naar DUO.",
+    "url": "https://duo.nl/particulier/fraude-melden.jsp",
+    "bron": "duoFraude",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Kijk nog eens naar de sms van Isa. Schrijf op je briefje drie tekens van een nepbericht.",
+    "url": "",
+    "bron": "roPhishing",
+    "minuten": 2
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf op je briefje: bij een vreemd DUO-bericht klik ik niet. Ik ga zelf naar duo.nl.",
+    "url": "",
+    "bron": "duoFraude",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Kijk mee op de laptop van je klasgenoot en schrijf duo.nl op je briefje. Je hoeft nergens in te loggen.",
+  "klaarZin": "Ik ga bij een vreemd bericht van DUO niet klikken en zelf naar duo.nl gaan op ...",
+  "controle": "hersteld en daarna gesteund"
+ },
+ "actie": {
+  "duursteFouten": [
+   {
+    "fout": "Je denkt dat je lening en collegegeldkrediet later een gift worden.",
+    "gevolg": "Een lening en collegegeldkrediet worden nooit een gift. Die moet je terugbetalen.",
+    "bron": "duoLenen"
+   },
+   {
+    "fout": "Je denkt dat je schuld niet groeit zolang je nog studeert.",
+    "gevolg": "Over een lening loopt al rente tijdens je studie. Die rente komt bij je schuld.",
+    "bron": "duoRenteStud"
+   },
+   {
+    "fout": "Je klikt op een link in een vreemd bericht van 'DUO'.",
+    "gevolg": "Klik niet. Log zelf in via duo.nl en kijk daar of er echt iets openstaat.",
+    "bron": "duoFraude"
+   }
+  ],
+  "framing": [
+   "Een lening wordt nooit een gift. Je betaalt hem terug.",
+   "Rente loopt al tijdens je studie. Je schuld groeit dus.",
+   "Later betaal je hoogstens 4% van je inkomen boven de drempel.",
+   "Vreemd DUO-bericht? Klik niet. Log zelf in via duo.nl."
+  ],
+  "strookjeZin": "Ik ga zelf inloggen via duo.nl, niet via een link, op het moment dat ...",
+  "controle": "gesteund"
+ }
+}

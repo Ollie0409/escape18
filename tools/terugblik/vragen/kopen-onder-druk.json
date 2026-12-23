@@ -1,0 +1,125 @@
+{
+ "les": "kopen-onder-druk",
+ "onthoud": "Wacht een dag. En later betalen is een schuld tot je betaalt.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Een webshop toont: \"Nog 5 minuten voor deze prijs!\" De volgende dag loopt dezelfde timer weer, met dezelfde prijs. Mag dat?",
+   "opties": [
+    "Ja, een webshop kiest zelf zijn timers",
+    "Ja, als er weinig op voorraad is",
+    "Nee, want het aanbod stopte niet echt",
+    "Nee, want timers zijn altijd verboden"
+   ],
+   "goed": 3,
+   "waarom": "Een timer mag alleen als de aanbieding echt stopt bij nul. Anders is het misleiding.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "Zo ver gaat de regel niet. Een timer die echt klopt, mag gewoon."
+   },
+   "bron": [
+    "acmTimer"
+   ],
+   "basis": "vervolgcheck/F5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Gamer Ravi mocht een koptelefoon kopen voor de halve prijs, omdat hij influencer is. In zijn video zegt hij: \"Zelf gekocht!\" Moet hij zeggen dat het reclame is?",
+   "opties": [
+    "Ja, want korting telt ook",
+    "Nee, want hij betaalde zelf",
+    "Nee, het is zijn eerlijke mening",
+    "Ja, bij veel volgers"
+   ],
+   "goed": 1,
+   "waarom": "Geld, korting of een gratis product: dan moet meteen duidelijk zijn dat het reclame is.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Zelf gekocht klopt wel. Maar hij kreeg een voordeel dat jij niet krijgt. Dat moet jij weten."
+   },
+   "bron": [
+    "opReclame",
+    "srcRegels"
+   ],
+   "basis": "transfer/T3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Noor heeft nog € 45. Ze moet nog twee keer later betalen: € 20 en € 15. Nu wil ze een broek van € 30, ook met later betalen. Hoeveel komt ze straks tekort?",
+   "opties": [
+    "€ 0",
+    "€ 15",
+    "€ 65",
+    "€ 20"
+   ],
+   "goed": 4,
+   "waarom": "€ 20 plus € 15 plus € 30 is € 65. Ze heeft € 45. Dus komt ze € 20 tekort.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Als je alleen naar de broek kijkt, past het. Maar die twee oude rekeningen komen er nog bij."
+   },
+   "bron": [
+    "wigBnpl"
+   ],
+   "basis": "transfer/T1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Je ziet online iets moois en wilt het meteen hebben. Wat is een slimme eerste stap?",
+   "opties": [
+    "Bestellen, dan mis je de korting niet",
+    "Een dag wachten en dan opnieuw kijken",
+    "Een vriend laten beslissen of het mooi is",
+    "Bestellen en kiezen voor later betalen"
+   ],
+   "goed": 2,
+   "waarom": "Koop niet meteen, maar wacht een dag. Dan weet je beter of je het echt wilt.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Een mening vragen mag. Maar het gaat om jouw geld. Wat anderen vinden, helpt niet bij je eigen keuze."
+   },
+   "bron": [
+    "nibudVerleiding"
+   ],
+   "basis": "eigen: regel timer/r3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Ayoub bestelt online een pet. Hij heeft meestal 14 dagen bedenktijd. Vanaf welk moment telt dat?",
+   "opties": [
+    "Vanaf de dag dat hij bestelt",
+    "Vanaf de dag dat hij betaalt",
+    "Vanaf de dag dat de pet er is",
+    "Vanaf de dag dat hij hem voor het eerst draagt"
+   ],
+   "goed": 3,
+   "waarom": "De bedenktijd telt vanaf de levering. Laat in die 14 dagen weten dat je ervan af wilt. Daarna heb je nog 14 dagen om terug te sturen.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Bestellen voelt als het begin. Maar je kunt pas echt kijken als je het in handen hebt."
+   },
+   "bron": [
+    "cwBedenktijd",
+    "roAfstand"
+   ],
+   "basis": "vervolgcheck/F3",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Check je open rekeningen",
+  "stap": "Zet voor vanavond in je telefoon: \"Later betalen: wat staat er nog open?\" Tel alles bij elkaar op. Gebruik je het niet? Zet dan: \"Wacht een dag voor je koopt\".",
+  "link": {
+   "url": "https://www.afm.nl/nl-nl/consumenten/themas/lenen/achteraf-betalen",
+   "tekst": "Achteraf betalen (AFM)"
+  },
+  "zonder": "Schrijf het op papier. Noem in de klas geen bedragen.",
+  "bron": [
+   "afmBnpl"
+  ]
+ }
+}

@@ -1,0 +1,1190 @@
+{
+ "les": "studiefinanciering-mbo",
+ "titel": "Studiefinanciering in het mbo",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "duoAanvullend": {
+   "naam": "DUO, aanvullende beurs",
+   "url": "https://duo.nl/particulier/studiefinanciering/aanvullende-beurs.jsp",
+   "gecontroleerd": "2026-11-07"
+  },
+  "duoBedragen": {
+   "naam": "DUO, bedragen studiefinanciering",
+   "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+   "gecontroleerd": "2026-11-07"
+  },
+  "duoEerstejaars": {
+   "naam": "DUO, stoppen in uw 1e jaar",
+   "url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/stoppen-in-je-eerste-jaar.jsp",
+   "gecontroleerd": "2026-11-07"
+  },
+  "duoGift": {
+   "naam": "DUO, gift of terugbetalen",
+   "url": "https://duo.nl/particulier/studiefinanciering/gift-of-terugbetalen.jsp",
+   "gecontroleerd": "2026-11-07"
+  },
+  "duoLesgeld": {
+   "naam": "DUO, lesgeld betalen",
+   "url": "https://duo.nl/particulier/lesgeld/lesgeld-betalen.jsp",
+   "gecontroleerd": "2026-11-07"
+  },
+  "duoStopOv": {
+   "naam": "DUO, studentenreisproduct stopzetten",
+   "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp",
+   "gecontroleerd": "2026-11-07"
+  },
+  "duoVoorw": {
+   "naam": "DUO, voorwaarden studiefinanciering",
+   "url": "https://duo.nl/particulier/studiefinanciering/voorwaarden.jsp",
+   "gecontroleerd": "2026-11-07"
+  },
+  "lcw": {
+   "naam": "Les- en cursusgeldwet, art. 1 en 3",
+   "url": "https://wetten.overheid.nl/BWBR0004188/2026-01-01",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roLesgeld": {
+   "naam": "Rijksoverheid, hoogte lesgeld en cursusgeld mbo",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/middelbaar-beroepsonderwijs/hoogte-lesgeld-en-cursusgeld-mbo",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roReis": {
+   "naam": "Rijksoverheid, recht op een reisproduct voor studenten",
+   "url": "https://www.rijksoverheid.nl/themas/onderwijs/studiefinanciering/vraag-en-antwoord/studiefinanciering/recht-reisproduct-studenten",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roSfMbo": {
+   "naam": "Rijksoverheid, studiefinanciering mbo",
+   "url": "https://www.rijksoverheid.nl/themas/onderwijs/studiefinanciering/studiefinanciering-mbo",
+   "gecontroleerd": "2026-11-07"
+  },
+  "wsf23": {
+   "naam": "Wet studiefinanciering 2000, art. 2.3 (leeftijd)",
+   "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0011453&hoofdstuk=2&artikel=2.3",
+   "gecontroleerd": "2026-12-04"
+  },
+  "wsf410": {
+   "naam": "Wet studiefinanciering 2000, art. 4.6a, 4.9 en 4.10 (prestatiebeurs en diploma)",
+   "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0011453&hoofdstuk=4&artikel=4.10",
+   "gecontroleerd": "2026-12-04"
+  },
+  "wsf47": {
+   "naam": "Wet studiefinanciering 2000, art. 4.7 (eerste 12 maanden aanvullende beurs)",
+   "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0011453&hoofdstuk=4&artikel=4.7",
+   "gecontroleerd": "2026-12-04"
+  }
+ },
+ "items": [
+  {
+   "id": "studiefinanciering-mbo/parallel/A1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Daan doet bol. Hij wordt op 8 mei 18. Vanaf wanneer kan hij studiefinanciering krijgen?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 8 mei"
+    ],
+    [
+     "b",
+     "Vanaf 1 juni"
+    ],
+    [
+     "c",
+     "Vanaf 1 juli"
+    ],
+    [
+     "d",
+     "Vanaf 1 april"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je studiefinanciering begint in het kwartaal nadat je 18 bent geworden. Mei valt in het kwartaal april tot en met juni. Dus niet de maand na je verjaardag, maar 1 juli.",
+   "bronnen": [
+    "duoVoorw",
+    "wsf23"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/A1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Yara doet bol. Ze wordt op 12 november 18. Vanaf wanneer kan ze studiefinanciering krijgen?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 12 november"
+    ],
+    [
+     "b",
+     "Vanaf 1 december"
+    ],
+    [
+     "c",
+     "Vanaf 1 maart"
+    ],
+    [
+     "d",
+     "Vanaf 1 januari"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Studiefinanciering begint in het kwartaal na je 18e verjaardag. November valt in het kwartaal oktober tot en met december. Het volgende kwartaal begint op 1 januari, niet op 1 december.",
+   "bronnen": [
+    "duoVoorw",
+    "wsf23"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/A2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor doet bol en wordt op 20 juli 2027 18. Moet ze lesgeld betalen voor schooljaar 2027-2028?",
+   "opties": [
+    [
+     "a",
+     "Ja: op 1 augustus 2027 ben je 18"
+    ],
+    [
+     "b",
+     "Nee: lesgeld start na je 19e"
+    ],
+    [
+     "c",
+     "Nee: pas vanaf 1 oktober na je 18e"
+    ],
+    [
+     "d",
+     "Nee: in het eerste jaar is het gratis"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Ben je op 1 augustus 18 of ouder en doe je bol? Dan betaal je dat schooljaar lesgeld. Noor is op 1 augustus 2027 al 18, ook al werd ze dat pas kort ervoor.",
+   "bronnen": [
+    "duoLesgeld",
+    "lcw"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/A2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Jesse doet bol en wordt op 9 september 2027 18. Moet hij lesgeld betalen voor schooljaar 2027-2028?",
+   "opties": [
+    [
+     "a",
+     "Ja: in september word je al 18"
+    ],
+    [
+     "b",
+     "Ja: vanaf de maand na je verjaardag"
+    ],
+    [
+     "c",
+     "Nee: alleen bbl betaalt lesgeld"
+    ],
+    [
+     "d",
+     "Nee: op 1 augustus ben je nog 17"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Het telt hoe oud je op 1 augustus bent. Jesse is dan nog 17, dus dat schooljaar betaalt hij geen lesgeld. Je verjaardag later in het jaar verandert dat niet.",
+   "bronnen": [
+    "duoLesgeld",
+    "lcw"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/A3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lotte doet mbo niveau 4. Ze had basisbeurs, een reisproduct en een lening. Ze haalt binnen 10 jaar haar diploma. Wat wordt een gift?",
+   "opties": [
+    [
+     "a",
+     "Alleen de lening"
+    ],
+    [
+     "b",
+     "Beurs en reisproduct"
+    ],
+    [
+     "c",
+     "De lening en de beurs"
+    ],
+    [
+     "d",
+     "Niets: alles terug"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Met een diploma binnen 10 jaar worden je beurs en je reisproduct een gift. Een lening betaal je altijd terug, met rente.",
+   "bronnen": [
+    "duoGift",
+    "wsf410"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/A3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Hamza doet mbo niveau 3. Hij had aanvullende beurs en een lening. Hij haalt binnen 10 jaar zijn diploma. Wat wordt een gift?",
+   "opties": [
+    [
+     "a",
+     "De beurs en ook de lening"
+    ],
+    [
+     "b",
+     "Alleen de lening bij DUO"
+    ],
+    [
+     "c",
+     "Alleen de aanvullende beurs"
+    ],
+    [
+     "d",
+     "Niets: alles betaal je terug"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Met een diploma op tijd wordt ook de aanvullende beurs een gift. De lening niet: een lening betaal je altijd terug.",
+   "bronnen": [
+    "duoGift",
+    "wsf410"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/A4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Thijs stopt met zijn opleiding. School schrijft hem uit op 6 oktober. Vanaf wanneer mag hij niet meer reizen met zijn reisproduct?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 6 oktober"
+    ],
+    [
+     "b",
+     "Vanaf 10 november"
+    ],
+    [
+     "c",
+     "Vanaf 1 december"
+    ],
+    [
+     "d",
+     "Vanaf 1 november"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Uitgeschreven na de eerste van de maand? Dan reis je de maand erna niet meer. De 10e is alleen de laatste dag om je reisproduct stop te zetten.",
+   "bronnen": [
+    "duoStopOv"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/A4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Sanne stopt met haar opleiding. School schrijft haar uit op 23 januari. Vanaf wanneer mag ze niet meer reizen met haar reisproduct?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 23 januari"
+    ],
+    [
+     "b",
+     "Vanaf 1 februari"
+    ],
+    [
+     "c",
+     "Vanaf 10 februari"
+    ],
+    [
+     "d",
+     "Vanaf 1 maart"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Sanne is uitgeschreven na de eerste van de maand. Dan mag ze vanaf de maand erna niet meer reizen: 1 februari. Tot en met 10 februari kan ze het reisproduct nog stopzetten.",
+   "bronnen": [
+    "duoStopOv"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yasmina doet bol en wordt op 14 augustus 18. Vanaf wanneer kan ze studiefinanciering krijgen?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 14 augustus"
+    ],
+    [
+     "b",
+     "Vanaf 1 september"
+    ],
+    [
+     "c",
+     "Vanaf 1 oktober"
+    ],
+    [
+     "d",
+     "Vanaf 1 juli"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Studiefinanciering begint in het kwartaal nadat je 18 bent geworden. Augustus valt in het kwartaal juli tot en met september. De maand na je verjaardag is dus te vroeg.",
+   "bronnen": [
+    "duoVoorw",
+    "wsf23"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan doet bol en wordt op 9 februari 18. Vanaf wanneer kan hij studiefinanciering krijgen?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 1 april"
+    ],
+    [
+     "b",
+     "Vanaf 9 februari"
+    ],
+    [
+     "c",
+     "Vanaf 1 juli"
+    ],
+    [
+     "d",
+     "Vanaf 1 maart"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Studiefinanciering begint in het kwartaal nadat je 18 bent geworden. Februari valt in het eerste kwartaal. Het volgende kwartaal begint op 1 april, niet op 1 maart.",
+   "bronnen": [
+    "duoVoorw",
+    "wsf23"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sem doet bol en wordt op 20 september 2027 18. Betaalt hij lesgeld voor schooljaar 2027-2028?",
+   "opties": [
+    [
+     "a",
+     "Ja: in september is hij al 18"
+    ],
+    [
+     "b",
+     "Ja: vanaf de maand na zijn verjaardag"
+    ],
+    [
+     "c",
+     "Nee: op 1 augustus is hij nog 17"
+    ],
+    [
+     "d",
+     "Nee: lesgeld is alleen voor de bbl"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je betaalt lesgeld als je op 1 augustus 18 of ouder bent en bol doet. Sem wordt pas in september 18. Dat hij later in het schooljaar 18 wordt, telt niet.",
+   "bronnen": [
+    "duoLesgeld",
+    "lcw"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ilse doet bol en wordt op 31 juli 2027 18. Betaalt ze lesgeld voor schooljaar 2027-2028?",
+   "opties": [
+    [
+     "a",
+     "Nee: ze is dan nog maar één dag 18"
+    ],
+    [
+     "b",
+     "Ja: op 1 augustus is ze al 18"
+    ],
+    [
+     "c",
+     "Nee: pas vanaf het volgende schooljaar"
+    ],
+    [
+     "d",
+     "Ja: maar pas vanaf september"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je betaalt lesgeld als je op 1 augustus 18 of ouder bent en bol doet. Ilse is op 1 augustus al 18. Ook één dag 18 telt.",
+   "bronnen": [
+    "duoLesgeld",
+    "lcw"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lotte doet mbo niveau 3. Ze had een aanvullende beurs en een lening. Ze haalt binnen 10 jaar haar diploma. Wat wordt een gift?",
+   "opties": [
+    [
+     "a",
+     "De aanvullende beurs en de lening"
+    ],
+    [
+     "b",
+     "Alleen de aanvullende beurs"
+    ],
+    [
+     "c",
+     "Alleen de lening"
+    ],
+    [
+     "d",
+     "Geen van beide"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Met een diploma binnen 10 jaar wordt je beurs een gift. Een lening betaal je altijd terug, ook met een diploma.",
+   "bronnen": [
+    "duoGift",
+    "wsf410"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Tarik doet mbo niveau 4. Hij had een basisbeurs, een reisproduct en een lening. Hij haalt binnen 10 jaar zijn diploma. Wat wordt een gift?",
+   "opties": [
+    [
+     "a",
+     "Basisbeurs, reisproduct en lening"
+    ],
+    [
+     "b",
+     "Alleen de lening"
+    ],
+    [
+     "c",
+     "Alleen de basisbeurs"
+    ],
+    [
+     "d",
+     "Basisbeurs en reisproduct"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Met een diploma binnen 10 jaar worden je basisbeurs en je reisproduct een gift. De lening betaal je altijd terug, met rente.",
+   "bronnen": [
+    "duoGift",
+    "wsf410"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Jayden stopt met zijn opleiding. School schrijft hem uit op 9 januari. Vanaf wanneer mag hij niet meer reizen met zijn reisproduct?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 9 januari"
+    ],
+    [
+     "b",
+     "Vanaf 10 februari"
+    ],
+    [
+     "c",
+     "Vanaf 1 februari"
+    ],
+    [
+     "d",
+     "Vanaf 1 augustus"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Uitgeschreven na de eerste van de maand? Dan reis je de maand erna niet meer. Dat is vanaf 1 februari. Je reisproduct stopzetten kan tot en met de 10e van februari. Reizen mag dan niet meer.",
+   "bronnen": [
+    "duoStopOv"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Noor stopt met haar opleiding. School schrijft haar uit op 14 maart. Vanaf wanneer mag ze niet meer reizen met haar reisproduct?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 1 april"
+    ],
+    [
+     "b",
+     "Vanaf 14 maart"
+    ],
+    [
+     "c",
+     "Vanaf 10 april"
+    ],
+    [
+     "d",
+     "Vanaf 1 mei"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Noor is uitgeschreven na de eerste van de maand. Dan reist ze de maand erna niet meer: vanaf 1 april. De 10e is alleen de laatste dag om het reisproduct stop te zetten.",
+   "bronnen": [
+    "duoStopOv"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sem doet bol en wordt op 25 mei 18. Vanaf wanneer kan hij studiefinanciering krijgen?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 25 mei"
+    ],
+    [
+     "b",
+     "Vanaf 1 juni"
+    ],
+    [
+     "c",
+     "Vanaf 1 juli"
+    ],
+    [
+     "d",
+     "Vanaf 1 oktober"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Mei valt in het tweede kwartaal: april tot en met juni. Studiefinanciering begint in het kwartaal daarna, dus op 1 juli.",
+   "bronnen": [
+    "duoVoorw",
+    "wsf23"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Yara doet bbl bij een bakkerij. In april wordt ze 18. Krijgt ze studiefinanciering?",
+   "opties": [
+    [
+     "a",
+     "Nee, de bbl geeft dat niet"
+    ],
+    [
+     "b",
+     "Ja, vanaf het kwartaal erna"
+    ],
+    [
+     "c",
+     "Ja, maar alleen een lening"
+    ],
+    [
+     "d",
+     "Nee, pas met een diploma"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "In de bbl krijg je geen studiefinanciering van DUO, ook niet vanaf 18.",
+   "bronnen": [
+    "duoVoorw",
+    "roSfMbo"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan doet bol en wordt op 12 juli 2027 18. Voor welk schooljaar betaalt hij voor het eerst lesgeld?",
+   "opties": [
+    [
+     "a",
+     "Schooljaar 2026-2027"
+    ],
+    [
+     "b",
+     "Schooljaar 2027-2028"
+    ],
+    [
+     "c",
+     "Schooljaar 2028-2029"
+    ],
+    [
+     "d",
+     "Nooit, want het is mbo"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Op 1 augustus 2027 is Daan 18. Dan betaalt hij lesgeld voor schooljaar 2027-2028.",
+   "bronnen": [
+    "duoLesgeld",
+    "roLesgeld"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Noor doet niveau 3. Ze had basisbeurs, een reisproduct en een lening. Na 6 jaar heeft ze haar diploma. Wat betaalt ze terug?",
+   "opties": [
+    [
+     "a",
+     "Niets, het is een gift"
+    ],
+    [
+     "b",
+     "Alleen de basisbeurs"
+    ],
+    [
+     "c",
+     "Alleen het reisproduct"
+    ],
+    [
+     "d",
+     "Alleen de DUO-lening"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Met een diploma binnen 10 jaar worden je beurs en reisproduct een gift. Een lening betaal je altijd terug, met rente.",
+   "bronnen": [
+    "duoGift",
+    "wsf410"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "vraag": "Jesse doet niveau 4. Hij kreeg 20 maanden aanvullende beurs, vanaf zijn eerste maand studiefinanciering. Hij stopt. Een diploma haalt hij niet meer. Hoeveel maanden aanvullende beurs betaalt hij terug?",
+   "opties": [
+    [
+     "a",
+     "Geen enkele maand"
+    ],
+    [
+     "b",
+     "12 van de 20 maanden"
+    ],
+    [
+     "c",
+     "8 van de 20 maanden"
+    ],
+    [
+     "d",
+     "Alle 20 maanden"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Aanvullende beurs uit je eerste 12 maanden studiefinanciering is altijd een gift. De andere 8 maanden betaalt Jesse terug.",
+   "bronnen": [
+    "duoAanvullend",
+    "wsf47"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Amira stopt. School schrijft haar uit op 18 januari. Vanaf wanneer mag ze niet meer reizen met haar reisproduct?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 18 januari"
+    ],
+    [
+     "b",
+     "Vanaf 1 februari"
+    ],
+    [
+     "c",
+     "Vanaf 10 februari"
+    ],
+    [
+     "d",
+     "Vanaf 1 augustus"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Uitgeschreven na de eerste van de maand? Dan reis je de maand erna niet meer. Stopzetten bij een ophaalautomaat kan tot en met 10 februari.",
+   "bronnen": [
+    "duoStopOv"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yara doet bol en wordt op 14 augustus 18. Vanaf wanneer kan ze studiefinanciering krijgen?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 14 augustus"
+    ],
+    [
+     "b",
+     "Vanaf 1 oktober"
+    ],
+    [
+     "c",
+     "Vanaf 1 september"
+    ],
+    [
+     "d",
+     "Vanaf 1 januari"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je studiefinanciering begint in het kwartaal nadat je 18 bent geworden. Augustus valt in het kwartaal juli tot en met september. Het volgende kwartaal begint op 1 oktober.",
+   "bronnen": [
+    "duoVoorw",
+    "wsf23"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Daan doet bbl bij een bakkerij en is net 18. Wat krijgt hij van DUO?",
+   "opties": [
+    [
+     "c",
+     "Alleen een basisbeurs"
+    ],
+    [
+     "a",
+     "Een lening, maar geen beurs"
+    ],
+    [
+     "b",
+     "Beurs vanaf het kwartaal erna"
+    ],
+    [
+     "d",
+     "Geen studiefinanciering"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Doe je bbl? Dan krijg je geen studiefinanciering van DUO. Ook niet als je 18 bent.",
+   "bronnen": [
+    "duoVoorw",
+    "roSfMbo"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "zelfde goede antwoord en zelfde kern"
+   },
+   "vraag": "Ilse doet niveau 3 bol. Ze wordt uitgeschreven op 8 maart. Vanaf wanneer reist ze niet meer met haar reisproduct?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 8 maart"
+    ],
+    [
+     "d",
+     "Vanaf 1 april"
+    ],
+    [
+     "b",
+     "Vanaf 10 april"
+    ],
+    [
+     "c",
+     "Vanaf 1 maart"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Uitgeschreven na de eerste van de maand? Dan reis je de maand erna niet meer met je reisproduct. Stopzetten kan tot en met de 10e.",
+   "bronnen": [
+    "duoStopOv"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Yasmina doet mbo niveau 4. Vanaf haar eerste maand studiefinanciering kreeg ze aanvullende beurs. Na 30 maanden stopt ze, zonder diploma.",
+   "vraag": "Hoeveel maanden aanvullende beurs moet Yasmina terugbetalen?",
+   "opties": [
+    [
+     "a",
+     "30 maanden"
+    ],
+    [
+     "b",
+     "12 maanden"
+    ],
+    [
+     "c",
+     "18 maanden"
+    ],
+    [
+     "d",
+     "0 maanden"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Aanvullende beurs uit je eerste 12 maanden studiefinanciering is altijd een gift. Zonder diploma betaal je de maanden daarna terug. Dat zijn er bij Yasmina 18.",
+   "bronnen": [
+    "duoAanvullend",
+    "wsf47"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "situatie": "Daan stopt met zijn bol-opleiding. School schrijft hem uit op 7 januari. Daan heeft een studentenreisproduct.",
+   "vraag": "Vanaf welke dag mag Daan niet meer reizen met zijn reisproduct?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 1 februari"
+    ],
+    [
+     "b",
+     "Vanaf 7 januari"
+    ],
+    [
+     "c",
+     "Vanaf 10 februari"
+    ],
+    [
+     "d",
+     "Vanaf 1 maart"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Ben je uitgeschreven na de eerste van de maand? Dan reis je de maand erna niet meer met je reisproduct. Voor Daan is dat vanaf 1 februari.",
+   "bronnen": [
+    "duoStopOv"
+   ]
+  },
+  {
+   "id": "studiefinanciering-mbo/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "situatie": "Sevda doet bol. Ze is geboren op 14 augustus 2009. Ze vraagt haar studiefinanciering op tijd aan in Mijn DUO.",
+   "vraag": "Vanaf welke datum kan Sevda studiefinanciering krijgen?",
+   "opties": [
+    [
+     "a",
+     "Op 14 augustus 2027"
+    ],
+    [
+     "b",
+     "Op 1 oktober 2027"
+    ],
+    [
+     "c",
+     "Op 1 september 2027"
+    ],
+    [
+     "d",
+     "Op 1 juli 2027"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je studiefinanciering begint in het kwartaal nadat je 18 bent geworden. Sevda wordt 18 in het kwartaal juli tot en met september. Het kwartaal daarna begint op 1 oktober.",
+   "bronnen": [
+    "duoVoorw",
+    "wsf23"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "nu",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar met bol kun je voor je 18e al het studentenreisproduct krijgen. Logisch dat je aan 18 dacht: een beurs of lening krijg je pas vanaf 18.",
+   "bron": "roReis",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "start",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar je studiefinanciering begint in het kwartaal na je 18e verjaardag. Dat is 1 april 2027. De maand na je verjaardag lijkt logisch, maar het gaat om het kwartaal: 3 maanden.",
+   "bron": "duoVoorw",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "bbl",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar in de bbl krijg je geen studiefinanciering, ook niet vanaf 18. De regel over het kwartaal na je verjaardag geldt alleen voor de bol.",
+   "bron": "roSfMbo",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "basis",
+   "foutAntwoord": "361,44",
+   "tekst": "Je was zeker, maar je woont bij je ouders. Dan ben je thuiswonend en krijg je € 110,76 per maand. Het hogere bedrag staat in de kolom Uitwonend, en die lees je snel per ongeluk.",
+   "bron": "duoBedragen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "extra",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar de basisbeurs is voor iedere student met studiefinanciering. Het inkomen van je ouders bepaalt alleen hoeveel aanvullende beurs je krijgt. Beide heten beurs, dus ze lijken op elkaar.",
+   "bron": "duoAanvullend",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "lesgeld",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar het gaat om je leeftijd op 1 augustus. Op 1 augustus 2026 was je nog 17. Je werd in februari 18, maar dat was midden in het schooljaar.",
+   "bron": "duoLesgeld",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "diploma",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar met een diploma op tijd worden alleen je beurzen en je reisproduct een gift. Een lening betaal je altijd terug, met rente. Gift en lening komen allebei van DUO, dus je haalt ze snel door elkaar.",
+   "bron": "duoGift",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "niveau2",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar op niveau 1 en 2 is de basisbeurs altijd een gift, ook zonder diploma. De regel met een diploma binnen 10 jaar geldt voor niveau 3 en 4.",
+   "bron": "duoGift",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "ruben",
+   "foutAntwoord": "24",
+   "tekst": "Je was zeker, maar aanvullende beurs uit je eerste 12 maanden studiefinanciering is altijd een gift. Ruben betaalt dus alleen de andere 12 maanden terug. Zonder diploma lijkt alles terug te moeten, maar dit deel niet.",
+   "bron": "wsf47",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "reizen",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar op 10 september moet Kim het reisproduct uiterlijk stopzetten. Reizen mag al vanaf 1 september niet meer. De twee datums staan dicht bij elkaar in de regels.",
+   "bron": "duoStopOv",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "eerstejaar",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar Kim stopt in het eerste jaar, voor 1 februari. Dan worden de beurs en het reisproduct van dat jaar een gift. Meestal heb je een diploma nodig, maar hier geldt een aparte regel.",
+   "bron": "duoEerstejaars",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "switch",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een diploma niveau 3 binnen 10 jaar maakt al je prestatiebeurs van niveau 3 en 4 een gift. Je stopte met niveau 4, maar dat deel telt dus ook mee.",
+   "bron": "wsf410",
+   "controle": "gesteund, taalpunt"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Doe het nu: zet je DUO-datum vast",
+  "waarom": "Je voorkomt dat je je studiefinanciering en aanvullende beurs te laat of niet aanvraagt (duoAanvragen).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "In welk kwartaal word je 18? Schrijf op je briefje de eerste dag van het kwartaal daarna.",
+    "url": "",
+    "bron": "duoVoorw",
+    "minuten": 1
+   },
+   {
+    "nr": 2,
+    "tekst": "Open deze pagina van DUO. Log niet in. Zoek waar en wanneer je studiefinanciering aanvraagt.",
+    "url": "https://duo.nl/particulier/studiefinanciering/aanvragen.jsp",
+    "bron": "duoAanvragen",
+    "minuten": 2
+   },
+   {
+    "nr": 3,
+    "tekst": "Zet een herinnering in je telefoon, minstens 8 weken voor je datum: studiefinanciering aanvragen in Mijn DUO.",
+    "url": "",
+    "bron": "duoAanvragen",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Zet in dezelfde herinnering: ook de aanvullende beurs aanvragen. Die hangt af van het inkomen van je ouders.",
+    "url": "https://duo.nl/particulier/studiefinanciering/aanvullende-beurs.jsp",
+    "bron": "duoAanvullend",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Schrijf de datum in je agenda en op je briefje. Geen DigiD? Schrijf op: thuis DigiD regelen. Ben je onder de 18? Reken je datum toch uit.",
+  "klaarZin": "Ik ga mijn studiefinanciering en aanvullende beurs aanvragen in Mijn DUO op ...",
+  "controle": "gesteund"
+ }
+}

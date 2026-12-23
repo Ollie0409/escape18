@@ -1,0 +1,1079 @@
+{
+ "les": "eerste-maand",
+ "titel": "Je eerste maand als 18-jarige",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "bdBruto": {
+   "naam": "Belastingdienst, brutoloon en nettoloon",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/brutoloon-en-nettoloon",
+   "gecontroleerd": "2026-10-17"
+  },
+  "digidAanvr": {
+   "naam": "DigiD, DigiD aanvragen",
+   "url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen",
+   "gecontroleerd": "2026-10-17"
+  },
+  "dt18": {
+   "naam": "Dienst Toeslagen, als je 18 jaar wordt",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/zorgtoeslag/voorwaarden/ik-ben-meerderjarig",
+   "gecontroleerd": "2026-10-27"
+  },
+  "dtMijn": {
+   "naam": "Dienst Toeslagen, hoe werkt Mijn toeslagen",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/hoe_werken_toeslagen/mijn-toeslagen/",
+   "gecontroleerd": "2026-10-23"
+  },
+  "fhVerdacht": {
+   "naam": "Fraudehelpdesk, een verdacht bericht herkennen",
+   "url": "https://www.fraudehelpdesk.nl/fraude/beoordeel-verdachte-e-mail/",
+   "gecontroleerd": "2026-10-23"
+  },
+  "rijkAanmeld": {
+   "naam": "Rijksoverheid, deadline aanmelden opleiding",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/deadline-aanmelden-opleiding-hogeschool-of-universiteit",
+   "gecontroleerd": "2026-10-23"
+  },
+  "rijkMbo": {
+   "naam": "Rijksoverheid, aanmelden voor het mbo",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/middelbaar-beroepsonderwijs/aanmelden-mbo",
+   "gecontroleerd": "2026-10-23"
+  },
+  "rijkPhishing": {
+   "naam": "Rijksoverheid, wat je doet tegen phishing",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/cybercrime-en-cybersecurity/phishing",
+   "gecontroleerd": "2026-10-23"
+  },
+  "rijkVakantie": {
+   "naam": "Rijksoverheid, hoe hoog is mijn vakantiegeld",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld",
+   "gecontroleerd": "2026-10-23"
+  },
+  "ro18jaar": {
+   "naam": "Rijksoverheid, 18 jaar: regelzaken op een rij",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+   "gecontroleerd": "2026-11-19"
+  },
+  "skAanmeld": {
+   "naam": "Studiekeuze123, aanmelden voor een studie",
+   "url": "https://www.studiekeuze123.nl/aanmelden-studie",
+   "gecontroleerd": "2026-10-17"
+  }
+ },
+ "items": [
+  {
+   "id": "eerste-maand/parallel/P1a",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "h9-brief",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ayse wordt op 9 mei 18. Ze blijft bij haar zorgverzekeraar. Vanaf welke datum moet er premie voor haar betaald worden?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 9 mei, haar verjaardag"
+    ],
+    [
+     "b",
+     "Vanaf 1 juni, de maand erna"
+    ],
+    [
+     "c",
+     "Vanaf 1 januari, nieuw jaar"
+    ],
+    [
+     "d",
+     "Pas als ze vast werk heeft"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Premie moet betaald worden vanaf de 1e van de maand na je 18e verjaardag. Ayse is in mei jarig, dus het begint op 1 juni. Haar ouders mogen de premie betalen.",
+   "bronnen": [
+    "ro18jaar"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P1b",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "Premie na je verjaardag",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Thijs wordt op 30 augustus 18. Zijn ouders betalen voortaan zijn premie. Vanaf wanneer moet die premie betaald worden?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 30 augustus, zijn verjaardag"
+    ],
+    [
+     "b",
+     "Vanaf 1 augustus, die hele maand"
+    ],
+    [
+     "c",
+     "Vanaf 1 september, de maand erna"
+    ],
+    [
+     "d",
+     "Pas vanaf 1 januari van volgend jaar"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Het maakt niet uit wie betaalt. Premie moet betaald worden vanaf de 1e van de maand na je 18e verjaardag. Voor Thijs is dat 1 september. Zijn ouders mogen die premie betalen.",
+   "bronnen": [
+    "ro18jaar"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P2a",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "DigiD en zorgtoeslag",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Sanne is net 18 en wil zorgtoeslag. Zorgtoeslag is geld als hulp bij de kosten van je zorgverzekering. Ze heeft nog geen DigiD. Wat doet ze eerst?",
+   "opties": [
+    [
+     "a",
+     "Ze vraagt eerst zelf een DigiD aan op DigiD.nl"
+    ],
+    [
+     "b",
+     "Ze vraagt zorgtoeslag aan bij haar verzekeraar"
+    ],
+    [
+     "c",
+     "Ze wacht op een brief van de Belastingdienst"
+    ],
+    [
+     "d",
+     "Ze laat haar ouders het met hun DigiD doen"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Zorgtoeslag vraag je zelf aan in Mijn toeslagen. Je logt in met je eigen DigiD. De brief met je DigiD-code duurt een paar werkdagen. Daarom regel je DigiD eerst.",
+   "bronnen": [
+    "dtMijn",
+    "digidAanvr"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P2b",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "DigiD en zorgtoeslag",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ravi wordt in maart 18. Zijn ouders betalen zijn premie. Kan Ravi dan zorgtoeslag krijgen, en hoe?",
+   "opties": [
+    [
+     "a",
+     "Nee, want zijn ouders betalen de premie al"
+    ],
+    [
+     "b",
+     "Misschien, hij vraagt het zelf aan met DigiD"
+    ],
+    [
+     "c",
+     "Ja, zijn verzekeraar regelt het vanzelf voor hem"
+    ],
+    [
+     "d",
+     "Ja, zijn ouders vragen het aan met hun DigiD"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Zorgtoeslag kan ook als je ouders de premie betalen. Je moet dan wel aan de voorwaarden voldoen, zoals een inkomen en vermogen die niet te hoog zijn. Ravi vraagt het zelf aan in Mijn toeslagen, met zijn DigiD.",
+   "bronnen": [
+    "dt18",
+    "dtMijn"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P3a",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "h9-loon",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Noa werkt bij Bloemenzaak Tulp voor € 11 per uur. Volgens haar rooster werkte ze 4, 5 en 6 uur. Op haar loonstrook staan 9 uur. Hoeveel brutoloon had er moeten staan?",
+   "opties": [
+    [
+     "a",
+     "€ 99,00"
+    ],
+    [
+     "b",
+     "€ 150,00"
+    ],
+    [
+     "c",
+     "€ 165,00"
+    ],
+    [
+     "d",
+     "€ 178,20"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Tel de uren in je rooster: 4 + 5 + 6 = 15 uur. Brutoloon is uren × uurloon: 15 × € 11 = € 165. Met € 99 reken je met de 9 uur van de loonstrook. Bij € 178,20 zit er al vakantiegeld bij.",
+   "bronnen": [
+    "bdBruto"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P3b",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "h9-loon",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Kofi werkt bij Garage Het Wiel voor € 12 per uur. Zijn rooster: 3 uur, 5 uur en 4 uur. Op zijn loonstrook staan 8 uur. Hoeveel brutoloon had er moeten staan?",
+   "opties": [
+    [
+     "a",
+     "€ 144,00"
+    ],
+    [
+     "b",
+     "€ 96,00"
+    ],
+    [
+     "c",
+     "€ 155,52"
+    ],
+    [
+     "d",
+     "€ 120,00"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Kofi werkte 3 + 5 + 4 = 12 uur. Brutoloon is uren × uurloon: 12 × € 12 = € 144. € 96 komt van de 8 uur op de loonstrook, en die kloppen niet. Bij € 155,52 is het vakantiegeld er al bij opgeteld.",
+   "bronnen": [
+    "bdBruto"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P4a",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "h9-sms",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Jesse krijgt een sms die zegt dat hij van zijn bank is. Zijn pas wordt vandaag geblokkeerd, tenzij hij binnen een uur inlogt via een link. Hij twijfelt. Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Hij tikt op de link, maar vult niets in"
+    ],
+    [
+     "b",
+     "Hij belt het nummer dat de sms stuurde"
+    ],
+    [
+     "c",
+     "Hij checkt het zelf in de app van zijn bank"
+    ],
+    [
+     "d",
+     "Hij sms't terug met de vraag of het echt is"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Haast, een dreiging en een link om in te loggen zijn signalen van oplichting. Tik niet op de link, bel niet en antwoord niet. Check het via een weg die je zelf opzoekt, zoals de officiële app of site.",
+   "bronnen": [
+    "fhVerdacht",
+    "rijkPhishing"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P4b",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "Twijfel over een sms ",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ilse krijgt een sms van een webwinkel waar ze echt klant is. Ze moet vandaag nog € 3,50 betalen via een link. Wat doet ze het best?",
+   "opties": [
+    [
+     "a",
+     "Het is echt, want ze is daar klant"
+    ],
+    [
+     "b",
+     "Ze checkt het zelf, niet via de link"
+    ],
+    [
+     "c",
+     "Ze betaalt snel, het gaat maar om € 3,50"
+    ],
+    [
+     "d",
+     "Ze antwoordt eerst STOP op de sms"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een bekende naam bewijst niet dat een bericht echt is. Oplichters doen zich juist voor als een bedrijf dat je kent. Haast en een betaallink zijn signalen. Ilse checkt het via de site die ze zelf opzoekt.",
+   "bronnen": [
+    "fhVerdacht"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P5a",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "Aanmelden met numerus fixus",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Het is 10 januari. Femke wil naar een universitaire opleiding met een numerus fixus. Tot wanneer kan ze zich aanmelden?",
+   "opties": [
+    [
+     "a",
+     "1 mei, de gewone datum"
+    ],
+    [
+     "b",
+     "15 januari, over 5 dagen"
+    ],
+    [
+     "c",
+     "1 april, net als mbo"
+    ],
+    [
+     "d",
+     "1 september, bij de start"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Voor hbo of wo met numerus fixus meld je je uiterlijk 15 januari aan. Femke heeft nog 5 dagen. 1 mei is voor opleidingen zonder numerus fixus of andere selectie. 1 april is voor het mbo.",
+   "bronnen": [
+    "rijkAanmeld",
+    "skAanmeld"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P5b",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "Aanmelden met numerus fixus",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Joris wil een hbo-opleiding met een numerus fixus doen. Hij wacht met aanmelden tot 1 maart. Wat gebeurt er dan?",
+   "opties": [
+    [
+     "a",
+     "Het kan nog, want de grens is 1 mei"
+    ],
+    [
+     "b",
+     "Het kan nog, maar zonder studiekeuzecheck"
+    ],
+    [
+     "c",
+     "Hij kan zich hier niet meer aanmelden"
+    ],
+    [
+     "d",
+     "Het kan, als er nog plek over is"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Na 15 januari kun je je niet meer aanmelden voor een opleiding met numerus fixus. Ook niet zonder studiekeuzecheck. De datum 1 mei geldt alleen voor opleidingen zonder numerus fixus of andere selectie.",
+   "bronnen": [
+    "rijkAanmeld"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P6a",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "h9-aanmeld",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Mehmet wil na de zomer naar het mbo. Hij kiest Logistiek bij het Havencollege. Uiterlijk wanneer meldt hij zich aan, en waar?",
+   "opties": [
+    [
+     "a",
+     "1 april, bij de school zelf"
+    ],
+    [
+     "b",
+     "1 mei, via Studielink online"
+    ],
+    [
+     "c",
+     "15 januari, in Studielink"
+    ],
+    [
+     "d",
+     "1 september, bij de start"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Voor het mbo meld je je uiterlijk 1 april aan, bij de school van de opleiding. Dat gaat niet via Studielink. 15 januari en 1 mei zijn datums voor hbo en wo.",
+   "bronnen": [
+    "rijkMbo"
+   ]
+  },
+  {
+   "id": "eerste-maand/parallel/P6b",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "Aanmelden voor het mbo",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Lina meldt zich op 20 maart aan voor een mbo-opleiding, bij de school. Ze voldoet aan de eisen en er is plek. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Te laat, want de grens was 15 januari"
+    ],
+    [
+     "b",
+     "Het telt alleen als het via Studielink gaat"
+    ],
+    [
+     "c",
+     "Het telt pas na een studiekeuzecheck"
+    ],
+    [
+     "d",
+     "Op tijd, dus ze heeft recht op toelating"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Lina is voor 1 april en meldt zich aan bij de school. Dan heb je recht op toelating, als je aan de eisen voldoet en er plek is. 15 januari is voor hbo of wo met numerus fixus.",
+   "bronnen": [
+    "rijkMbo"
+   ]
+  },
+  {
+   "id": "eerste-maand/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fleur wordt op 2 november 18. Vanaf wanneer moet er premie voor haar zorgverzekering betaald worden?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 2 november, op haar verjaardag"
+    ],
+    [
+     "b",
+     "Vanaf 1 december, een maand later"
+    ],
+    [
+     "c",
+     "Vanaf 1 november, die hele maand"
+    ],
+    [
+     "d",
+     "Vanaf 1 januari, het nieuwe jaar"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Premie moet betaald worden vanaf de 1e van de maand na je 18e verjaardag. Fleur is in november jarig, dus het begint op 1 december.",
+   "bronnen": [
+    "ro18jaar"
+   ]
+  },
+  {
+   "id": "eerste-maand/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Wat heb je nodig om zorgtoeslag aan te vragen in Mijn toeslagen?",
+   "opties": [
+    [
+     "a",
+     "Een code van je zorgverzekeraar"
+    ],
+    [
+     "b",
+     "De DigiD van een van je ouders"
+    ],
+    [
+     "c",
+     "Je eigen DigiD, zelf aangevraagd"
+    ],
+    [
+     "d",
+     "Niets, het gaat vanzelf na je 18e"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Zorgtoeslag krijg je niet vanzelf. Je vraagt hem zelf aan in Mijn toeslagen en logt in met je DigiD. Een DigiD vraag je zelf aan op DigiD.nl.",
+   "bronnen": [
+    "dtMijn",
+    "digidAanvr"
+   ]
+  },
+  {
+   "id": "eerste-maand/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Omar verdiende deze maand € 200 bruto. Hoeveel vakantiegeld bouwt hij minstens op?",
+   "opties": [
+    [
+     "a",
+     "€ 8,00"
+    ],
+    [
+     "b",
+     "€ 16,00"
+    ],
+    [
+     "c",
+     "€ 20,00"
+    ],
+    [
+     "d",
+     "€ 1,60"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vakantiegeld is minstens 8% van je brutoloon: 0,08 × € 200 = € 16. Staat er opgebouwd, dan krijg je het later, vaak eind mei.",
+   "bronnen": [
+    "rijkVakantie"
+   ]
+  },
+  {
+   "id": "eerste-maand/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Je krijgt een bericht van een bedrijf waar je echt klant bent. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Dan is het bericht vast echt"
+    ],
+    [
+     "b",
+     "Een bekende naam bewijst niets"
+    ],
+    [
+     "c",
+     "Echt, als het overdag binnenkomt"
+    ],
+    [
+     "d",
+     "Echt, als er geen link in staat"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een bekende bedrijfsnaam bewijst niet dat een bericht echt is. Oplichters doen zich juist voor als een bedrijf dat je kent. Twijfel je, check het dan via een weg die je zelf opzoekt.",
+   "bronnen": [
+    "fhVerdacht"
+   ]
+  },
+  {
+   "id": "eerste-maand/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Je klikte niet op een nepbericht. Op de echte site zie je dat er niets mis is. Wat doe je met het bericht?",
+   "opties": [
+    [
+     "a",
+     "Terug-sms'en met STOP, dan houdt het op"
+    ],
+    [
+     "b",
+     "Laten staan, want er is niets gebeurd"
+    ],
+    [
+     "c",
+     "Het nummer bellen en zeggen dat het nep is"
+    ],
+    [
+     "d",
+     "Melden bij de Fraudehelpdesk, dan wissen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Meld een nepbericht bij de Fraudehelpdesk en verwijder het. Antwoord niet en bel het nummer niet terug, ook niet met STOP.",
+   "bronnen": [
+    "fhVerdacht"
+   ]
+  },
+  {
+   "id": "eerste-maand/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Welke rij met uiterste aanmelddatums klopt?",
+   "opties": [
+    [
+     "a",
+     "Mbo 1 april, numerus fixus 15 januari"
+    ],
+    [
+     "b",
+     "Mbo 1 september, numerus fixus 15 januari"
+    ],
+    [
+     "c",
+     "Mbo 1 april, numerus fixus 1 mei"
+    ],
+    [
+     "d",
+     "Mbo 15 januari, numerus fixus 1 mei"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Mbo: uiterlijk 1 april, bij de school. Hbo of wo met numerus fixus: uiterlijk 15 januari, daarna kan het niet meer. Zonder numerus fixus of andere selectie: uiterlijk 1 mei.",
+   "bronnen": [
+    "rijkMbo",
+    "rijkAanmeld"
+   ]
+  },
+  {
+   "id": "eerste-maand/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "In een brief van je zorgverzekeraar staat: 'Je betaalt de premie zelf vanaf 1 juli. Geef uiterlijk 20 juni door hoe je wilt betalen.' Wat is de uiterste datum?",
+   "opties": [
+    [
+     "a",
+     "20 juni: doorgeven hoe je betaalt"
+    ],
+    [
+     "b",
+     "1 juli: dan begint je eigen premie"
+    ],
+    [
+     "c",
+     "Geen: de brief vraagt niets van je"
+    ],
+    [
+     "d",
+     "1 augustus: een maand na de start"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "De uiterste datum hoort bij de zin die iets van jou vraagt: doorgeven hoe je betaalt, uiterlijk 20 juni. 1 juli is de dag waarop de premie begint. Een uiterste datum is iets anders dan de dag waarop iets begint.",
+   "bronnen": [
+    "ro18jaar"
+   ]
+  },
+  {
+   "id": "eerste-maand/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Esra is 18 en heeft een polis op haar eigen naam. Ze betaalt elke maand premie. Krijgt ze nu vanzelf zorgtoeslag?",
+   "opties": [
+    [
+     "a",
+     "Ja, haar verzekeraar regelt het vanzelf"
+    ],
+    [
+     "b",
+     "Ja, de Dienst Toeslagen stuurt het zelf"
+    ],
+    [
+     "c",
+     "Nee, ze vraagt het zelf aan met haar DigiD"
+    ],
+    [
+     "d",
+     "Nee, alleen haar ouders kunnen het aanvragen"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Zorgtoeslag krijg je niet vanzelf. Je vraagt hem zelf aan in Mijn toeslagen, met je DigiD. Daarna loopt hij elk jaar door, zolang je aan de voorwaarden voldoet.",
+   "bronnen": [
+    "dtMijn"
+   ]
+  },
+  {
+   "id": "eerste-maand/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "bron niet in de les gevonden"
+   ],
+   "vraag": "Je zit in de les. Je krijgt een sms van DigiD met een code, maar je logde niet in. Wat doe je?",
+   "opties": [
+    [
+     "a",
+     "Niets, zonder jouw telefoon lukt inloggen niet"
+    ],
+    [
+     "b",
+     "Je wachtwoord meteen aanpassen in Mijn DigiD"
+    ],
+    [
+     "c",
+     "De code terugsturen, dan weet DigiD het"
+    ],
+    [
+     "d",
+     "De code bewaren voor als je later inlogt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een code die je niet vroeg, kan betekenen dat iemand anders je DigiD probeert te gebruiken. Pas meteen je inloggegevens aan in Mijn DigiD. Lukt dat niet, neem dan contact op met de DigiD-helpdesk.",
+   "bronnen": []
+  },
+  {
+   "id": "eerste-maand/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "bron niet in de les gevonden",
+    "taal: Optie c is onduidelijk. Maak ervan: 'Meteen zijn bank bellen, nummer zelf zoeken'."
+   ],
+   "vraag": "Tarik tikte toch op een link in een nep-sms. Hij vulde zijn bankgegevens in. Wat moet hij als eerste doen?",
+   "opties": [
+    [
+     "a",
+     "Eerst afwachten of er geld verdwijnt"
+    ],
+    [
+     "b",
+     "Het nummer uit de sms bellen voor uitleg"
+    ],
+    [
+     "c",
+     "Meteen zijn bank bellen, zelf opgezocht"
+    ],
+    [
+     "d",
+     "Alleen de sms melden en verwijderen"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Toch iets ingevuld of een code gegeven? Bel meteen zelf je bank, op een nummer dat je zelf opzoekt. Melden bij de Fraudehelpdesk is goed, maar je bank kan je rekening het snelst beschermen.",
+   "bronnen": []
+  },
+  {
+   "id": "eerste-maand/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Daan wil na de zomer naar een mbo-opleiding. Waar meldt hij zich aan?",
+   "opties": [
+    [
+     "a",
+     "In Studielink, net als voor hbo en wo"
+    ],
+    [
+     "b",
+     "Bij de school van de opleiding zelf"
+    ],
+    [
+     "c",
+     "Via zijn huidige school en mentor"
+    ],
+    [
+     "d",
+     "Bij de gemeente waar hij woont"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Voor het mbo meld je je aan bij de school van de opleiding, niet in Studielink. Doe het uiterlijk 1 april. Dan heb je recht op toelating als je aan de eisen voldoet en er plek is.",
+   "bronnen": [
+    "rijkMbo"
+   ]
+  },
+  {
+   "id": "eerste-maand/vervolgcheck/F6",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Op je loonstrook staat bij vakantiegeld het woord 'opgebouwd'. Waar is dat geld?",
+   "opties": [
+    [
+     "a",
+     "Je krijgt het later, vaak pas eind mei"
+    ],
+    [
+     "b",
+     "Het is al bij je nettoloon opgeteld"
+    ],
+    [
+     "c",
+     "Je werkgever houdt het in, net als belasting"
+    ],
+    [
+     "d",
+     "Het komt mee met je volgende loonstrook"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Opgebouwd vakantiegeld spaar je op. Je krijgt het later, vaak eind mei. Nettoloon is je brutoloon min de loonheffing: het vakantiegeld zit er nog niet in.",
+   "bronnen": [
+    "rijkVakantie",
+    "bdBruto"
+   ]
+  },
+  {
+   "id": "eerste-maand/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: 'Verschuldigd' is een moeilijk woord. Schrijf: 'Er moet premie betaald worden vanaf de maand na je 18e verjaardag.'"
+   ],
+   "lijktOpMeting": {
+    "vraag": "h9-brief",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Ilse wordt op 31 januari 2027 18 jaar. Een dag later is het al 1 februari. Ze denkt dat ze nog even tijd heeft.",
+   "vraag": "Vanaf welke datum moet er premie voor Ilse betaald worden?",
+   "opties": [
+    [
+     "a",
+     "Vanaf 31 januari 2027, haar verjaardag"
+    ],
+    [
+     "b",
+     "Vanaf 1 februari 2027, de maand erna"
+    ],
+    [
+     "c",
+     "Vanaf 1 maart 2027, na een hele maand"
+    ],
+    [
+     "d",
+     "Pas als ze zelf een polis afsluit"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Premie is verschuldigd vanaf de maand na je 18e verjaardag. Ilse is jarig op de laatste dag van januari. De maand erna begint dus meteen op 1 februari. Je ouders mogen de premie betalen. Je was zeker van maart? Dat is logisch, want het voelt te snel. Maar de regel kijkt naar de maand, niet naar het aantal dagen.",
+   "bronnen": [
+    "ro18jaar"
+   ]
+  },
+  {
+   "id": "eerste-maand/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Het is woensdag 20 januari 2027. Daan wil in september een hbo-opleiding doen. Die opleiding heeft een numerus fixus: er is plek voor een vast aantal studenten.",
+   "vraag": "Kan Daan zich nog aanmelden?",
+   "opties": [
+    [
+     "a",
+     "Ja, voor het hbo geldt altijd 1 mei"
+    ],
+    [
+     "b",
+     "Ja, maar dan zonder een studiekeuzecheck"
+    ],
+    [
+     "c",
+     "Nee, na 15 januari kan het niet meer"
+    ],
+    [
+     "d",
+     "Ja, tot de opleiding zelf begint"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Voor hbo of wo met numerus fixus meld je je uiterlijk 15 januari aan. Daarna kan het niet meer, ook niet zonder studiekeuzecheck. De datum 1 mei geldt alleen zonder numerus fixus of andere selectie. Dacht je aan 1 mei? Die datum hoor je vaak, maar hij geldt niet voor elke opleiding.",
+   "bronnen": [
+    "rijkAanmeld",
+    "skAanmeld"
+   ]
+  },
+  {
+   "id": "eerste-maand/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "h9-sms",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Yara krijgt een mail van Bank Zeestad. Haar pas wordt morgen geblokkeerd, staat erin. Onder de link staat ook een telefoonnummer voor vragen.",
+   "vraag": "Yara twijfelt of de mail echt is. Wat is de veiligste manier om dat te checken?",
+   "opties": [
+    [
+     "a",
+     "Het nummer onderaan de mail bellen"
+    ],
+    [
+     "b",
+     "Op de link tikken, maar niets invullen"
+    ],
+    [
+     "c",
+     "De mail beantwoorden met een vraag"
+    ],
+    [
+     "d",
+     "Zelf het nummer van de bank opzoeken"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Klik niet en antwoord niet. Check het via een weg die je zelf opzoekt, zoals de officiële site. Gebruik niets uit het bericht, dus ook niet het nummer erin. Haast met een dreigement is een signaal. Is het nep, meld het dan bij de Fraudehelpdesk en verwijder het.",
+   "bronnen": [
+    "fhVerdacht"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "k1-opdracht",
+   "foutAntwoord": "zin 6",
+   "tekst": "Je was zeker, maar zin 6 is een keuze, geen opdracht. Hij klinkt als een taak, maar alleen zin 5 vraagt echt iets van jou: doorgeven hoe je betaalt.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "k1-uiterste-datum",
+   "foutAntwoord": "14jan",
+   "tekst": "Je was zeker, maar de datum staat gewoon in zin 5: uiterlijk 28 december. Een maand na je verjaardag lijkt logisch, maar je haalt de datum uit de zin met de opdracht.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "D1",
+   "foutAntwoord": "14dec",
+   "tekst": "Je was zeker, maar je betaalt niet vanaf je verjaardag zelf. Premie betaal je vanaf de 1e van de maand na je 18e verjaardag, dus vanaf 1 januari 2027. Je verjaardag voelt als de start, daarom is dit een logische gok.",
+   "bron": "ro18jaar",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "D2",
+   "foutAntwoord": "vakantiegeld bij nettoloon",
+   "tekst": "Je was zeker, maar je opgebouwde vakantiegeld zit nog niet in je nettoloon. Je krijgt het later, vaak eind mei. Het staat wel op je loonstrook, daarom lijkt het of je het al hebt.",
+   "bron": "rijkVakantie",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "D3",
+   "foutAntwoord": "naam",
+   "tekst": "Je was zeker, maar een bekende bedrijfsnaam bewijst niet dat een bericht echt is. Oplichters doen juist alsof ze een bedrijf zijn dat je kent. Daarom voelt zo'n bericht zo vertrouwd.",
+   "bron": "fhVerdacht",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "D4",
+   "foutAntwoord": "mei",
+   "tekst": "Je was zeker, maar 1 mei geldt alleen zonder numerus fixus of andere selectie. Met numerus fixus meld je je uiterlijk 15 januari aan. Daarna kan het niet meer. Geneeskunde heeft een numerus fixus, dus de deadline is vroeger.",
+   "bron": "rijkAanmeld",
+   "controle": "hersteld en daarna gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Doe het nu: 5 minuten voor je 18-plan",
+  "waarom": "Een als-dan-plan helpt je om iets echt te doen. Zorgtoeslag krijg je niet vanzelf: jij vraagt hem zelf aan.",
+  "alsHetNietKan": "Geen telefoon? Kijk mee op het scherm van je buur en schrijf alles op de kaart voor thuis. Nog geen 18? Prima: schrijf op in welke maand je 18 wordt en zet daar een herinnering voor. Al een DigiD? Sla stap 2 over en kijk of je weet hoe je inlogt. Je vult in de les nooit je BSN, wachtwoord of andere gegevens in.",
+  "klaarZin": "Klaar? Zeg tegen je buur: ik heb ... gevonden en ... in mijn telefoon gezet.",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open de pagina van de Rijksoverheid over 18 worden. Lees het lijstje met regelzaken. Kies één ding dat jij als eerste wilt regelen.",
+    "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+    "bron": "Rijksoverheid, 18 jaar: regelzaken op een rij",
+    "minuten": 1
+   },
+   {
+    "nr": 2,
+    "tekst": "Nog geen DigiD? Open de pagina DigiD aanvragen. Lees wat je nodig hebt. Vul in de les niets in. Doe de aanvraag thuis, want de brief met je code duurt een paar werkdagen.",
+    "url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen",
+    "bron": "DigiD, DigiD aanvragen",
+    "minuten": 2
+   },
+   {
+    "nr": 3,
+    "tekst": "Zoek de uiterste aanmelddatum van jouw opleiding op: 15 januari, 1 april of 1 mei. Zet die datum in je telefoon, met een herinnering een week ervoor.",
+    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/deadline-aanmelden-opleiding-hogeschool-of-universiteit",
+    "bron": "Rijksoverheid, deadline aanmelden opleiding",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf op de kaart voor thuis deze vraag: wie betaalt mijn premie vanaf de maand na mijn 18e verjaardag? Stel hem vanavond thuis en zoek samen de laatste brief van je zorgverzekeraar.",
+    "url": "",
+    "bron": "Rijksoverheid, 18 jaar: regelzaken op een rij",
+    "minuten": 1
+   }
+  ],
+  "controle": "hersteld en daarna gesteund"
+ },
+ "actie": {
+  "duursteFouten": [
+   {
+    "fout": "Je meldt je na 15 januari aan voor een opleiding met numerus fixus (een vast aantal plekken).",
+    "gevolg": "Daarna kun je je niet meer aanmelden, ook niet zonder studiekeuzecheck.",
+    "bron": "Rijksoverheid, deadline aanmelden opleiding"
+   },
+   {
+    "fout": "Je laat de loonheffingskorting bij twee werkgevers tegelijk toepassen.",
+    "gevolg": "Je krijgt te veel korting en moet misschien achteraf bijbetalen.",
+    "bron": "Belastingdienst, loonheffingskorting met een bijbaan"
+   },
+   {
+    "fout": "Je legt je loonstrook niet naast je rooster.",
+    "gevolg": "Kloppen de uren niet, dan kloppen brutoloon, vakantiegeld en nettoloon ook niet.",
+    "bron": "Belastingdienst, brutoloon en nettoloon"
+   }
+  ],
+  "framing": [
+   "Numerus fixus? Aanmelden uiterlijk 15 januari. Daarna kan het niet meer.",
+   "Zonder numerus fixus of selectie: uiterlijk 1 mei. Mbo: uiterlijk 1 april.",
+   "Twee bijbanen? Loonheffingskorting bij één werkgever tegelijk.",
+   "Leg je loonstrook altijd naast je rooster."
+  ],
+  "strookjeZin": "Ik ga mijn laatste aanmelddatum opzoeken en in mijn telefoon zetten op ...",
+  "controle": "gesteund"
+ }
+}
