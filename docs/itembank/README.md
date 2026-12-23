@@ -13,6 +13,8 @@ Twee API-runs maakten 703 meerkeuzevragen. Hier staan er 612. De rest is weg: ni
 | `bronnen` | Sleutels uit de les. Naam, link en datum van controle staan bovenaan in elk bestand. Die datum hoort bij de les, niet bij dit item. |
 | **Niet gecontroleerd** | Of leerlingen het item begrijpen, hoe moeilijk het is, en of de afleiders werken. Bedragen van 2026 (zoals het minimumloon in Je eerste bijbaan) gelden niet in 2027. |
 
+**Let op bij zeven lessen.** Op 23 december 2026 zijn de lessen zelf aangescherpt (#155), na de API-runs. Items die er nog de oude tekst van hebben, zijn niet apart gemerkt. Het gaat om: aanvullende beurs (de eerste 5 maanden *studiefinanciering* op hbo en universiteit, de eerste 12 op mbo 3 en 4), stoppen voor 1 februari (alleen de eerste keer prestatiebeurs), aangifte zonder brief (5 jaar geldt als je geld terugkrijgt), wijzigingen voor toeslagen (meteen, uiterlijk binnen 4 weken) en huurtoeslag (wel een grens bij het berekenen). Lessen: Je eerste bijbaan, Op kamers, Huren, Studiefinanciering, Studiefinanciering in het mbo, DUO en Toeslag en aangifte.
+
 ## Status per item
 
 | `status` | Aantal | Gebruik |

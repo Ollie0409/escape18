@@ -21,12 +21,12 @@
   "duoEerstejaars": {
    "naam": "DUO, stoppen in uw 1e jaar",
    "url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/stoppen-in-je-eerste-jaar.jsp",
-   "gecontroleerd": "2026-11-06"
+   "gecontroleerd": "2026-12-23"
   },
   "duoGift": {
    "naam": "DUO, gift of terugbetalen",
    "url": "https://duo.nl/particulier/studiefinanciering/gift-of-terugbetalen.jsp",
-   "gecontroleerd": "2026-11-06"
+   "gecontroleerd": "2026-12-23"
   },
   "duoHoelang": {
    "naam": "DUO, hoelang recht op het studentenreisproduct",
@@ -51,7 +51,7 @@
   "duoStop": {
    "naam": "DUO, studentenreisproduct stopzetten",
    "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp",
-   "gecontroleerd": "2026-11-06"
+   "gecontroleerd": "2026-12-23"
   },
   "duoUitwonend": {
    "naam": "DUO, uitwonend",

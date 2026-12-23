@@ -56,7 +56,7 @@
     "Nee, want zijn huur is te hoog"
    ],
    "goed": 1,
-   "waarom": "Sinds 2026 is er geen maximale huur meer voor huurtoeslag, ook niet voor jongeren. Je krijgt alleen toeslag over een deel van je huur.",
+   "waarom": "Sinds 2026 is er geen maximale huur meer om huurtoeslag te krijgen. Er is wel een grens bij het berekenen: over het deel erboven krijg je niets.",
    "zeker": {
     "bij": 4,
     "tekst": "Dat klopte vroeger. De regel is in 2026 veranderd. Oude filmpjes en websites kunnen dus fout zijn."
@@ -85,7 +85,7 @@
    },
    "bron": [
     "bdTermijn",
-    "bdWijz"
+    "bdWijzigen"
    ],
    "basis": "vervolgcheck/F5",
    "gelezen": "2026-12-23"

@@ -77,10 +77,10 @@
     "De eerste 5 maanden"
    ],
    "goed": 4,
-   "waarom": "De eerste 5 maanden aanvullende beurs zijn altijd een gift. De rest wordt pas een gift met een diploma binnen 10 jaar.",
+   "waarom": "De aanvullende beurs uit je eerste 5 maanden studiefinanciering is altijd een gift. De rest pas met een diploma binnen 10 jaar.",
    "zeker": {
     "bij": 1,
-    "tekst": "Voor de meeste beurzen geldt: geen diploma, dan terugbetalen. De eerste 5 maanden aanvullende beurs zijn de uitzondering."
+    "tekst": "Voor de meeste beurzen geldt: geen diploma, dan terugbetalen. Die eerste 5 maanden aanvullende beurs zijn de uitzondering."
    },
    "bron": [
     "duoGift",

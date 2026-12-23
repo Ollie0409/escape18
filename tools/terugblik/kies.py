@@ -78,7 +78,11 @@ def beste(it):
     return None, s.replace('gecontroleerd: ', '').replace(' (fix in _controle)', '') or 'ongecontroleerd'
 
 
+HERNOEMD = {('huurder-rechten', 'bdWijz'): 'bdWijzigen'}  # bronsleutels die na de API-runs een andere naam kregen
+
+
 def sleutel(k, les):
+    k = HERNOEMD.get((les['slug'], k), k)
     if k in les['bronnen']: return k
     for s, b in les['bronnen'].items():
         if k in (b['naam'], b['url']): return s

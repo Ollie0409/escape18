@@ -962,7 +962,7 @@ window.E18_TERUGBLIK = {
       "Nee, want zijn huur is te hoog"
      ],
      "goed": 1,
-     "waarom": "Sinds 2026 is er geen maximale huur meer voor huurtoeslag, ook niet voor jongeren. Je krijgt alleen toeslag over een deel van je huur.",
+     "waarom": "Sinds 2026 is er geen maximale huur meer om huurtoeslag te krijgen. Er is wel een grens bij het berekenen: over het deel erboven krijg je niets.",
      "zeker": {
       "bij": 4,
       "tekst": "Dat klopte vroeger. De regel is in 2026 veranderd. Oude filmpjes en websites kunnen dus fout zijn."
@@ -1002,7 +1002,7 @@ window.E18_TERUGBLIK = {
        "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen"
       },
       {
-       "sleutel": "bdWijz",
+       "sleutel": "bdWijzigen",
        "naam": "Belastingdienst, Wijzigingen doorgeven voor uw toeslag",
        "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven"
       }
@@ -1341,7 +1341,7 @@ window.E18_TERUGBLIK = {
       "Ze kan het zelf terugvragen met een aangifte"
      ],
      "goed": 4,
-     "waarom": "Te veel betaalde belasting vraag je terug met een aangifte. Kreeg je geen bericht? Dan kan dat tot 5 jaar na het jaar.",
+     "waarom": "Te veel betaald? Vraag het terug met een aangifte. Kreeg je geen bericht en krijg je geld terug? Dan kan dat tot 5 jaar na het jaar.",
      "zeker": {
       "bij": 1,
       "tekst": "Geen bericht betekent alleen dat het niet hoeft. Je mag wel aangifte doen, en soms krijg je geld terug."
@@ -2132,10 +2132,10 @@ window.E18_TERUGBLIK = {
       "De eerste 5 maanden"
      ],
      "goed": 4,
-     "waarom": "De eerste 5 maanden aanvullende beurs zijn altijd een gift. De rest wordt pas een gift met een diploma binnen 10 jaar.",
+     "waarom": "De aanvullende beurs uit je eerste 5 maanden studiefinanciering is altijd een gift. De rest pas met een diploma binnen 10 jaar.",
      "zeker": {
       "bij": 1,
-      "tekst": "Voor de meeste beurzen geldt: geen diploma, dan terugbetalen. De eerste 5 maanden aanvullende beurs zijn de uitzondering."
+      "tekst": "Voor de meeste beurzen geldt: geen diploma, dan terugbetalen. Die eerste 5 maanden aanvullende beurs zijn de uitzondering."
      },
      "bron": [
       {

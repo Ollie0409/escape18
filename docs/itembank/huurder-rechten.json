@@ -6,7 +6,7 @@
   "bd2026": {
    "naam": "Dienst Toeslagen, Huurtoeslag verandert vanaf 2026: meer mensen krijgen recht op deze toeslag",
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
-   "gecontroleerd": "2026-11-19"
+   "gecontroleerd": "2026-12-23"
   },
   "bdInkomen": {
    "naam": "Belastingdienst, Mijn inkomen verandert: moet ik dat doorgeven?",
@@ -18,10 +18,10 @@
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
    "gecontroleerd": "2026-11-19"
   },
-  "bdWijz": {
+  "bdWijzigen": {
    "naam": "Belastingdienst, Wijzigingen doorgeven voor uw toeslag",
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven",
-   "gecontroleerd": "2026-11-19"
+   "gecontroleerd": "2026-12-23"
   },
   "bw7224": {
    "naam": "Burgerlijk Wetboek Boek 7, art. 7:224 (opleveren bij einde huur, ouderdom uitgezonderd)",
@@ -41,7 +41,7 @@
   "roHt2026": {
    "naam": "Rijksoverheid, Meer mensen in aanmerking voor huurtoeslag (24 november 2025)",
    "url": "https://www.rijksoverheid.nl/actueel/nieuws/2025/11/24/meer-mensen-in-aanmerking-huurtoeslag",
-   "gecontroleerd": "2026-11-19"
+   "gecontroleerd": "2026-12-23"
   },
   "roHv2026": {
    "naam": "Rijksoverheid, Maximale huurverhoging 2026 in sociale sector 4,1%, middenhuur 6,1% en vrije sector 4,4% (15 december 2025)",
@@ -328,7 +328,7 @@
    "goed": "b",
    "uitleg": "Je inkomen telt mee voor huurtoeslag. Geef een verandering binnen 4 weken door aan Dienst Toeslagen. Anders moet je later misschien terugbetalen.",
    "bronnen": [
-    "bdWijz",
+    "bdWijzigen",
     "bdInkomen"
    ]
   },
@@ -364,7 +364,7 @@
    "goed": "d",
    "uitleg": "Een bijbaan geeft inkomen, en inkomen telt mee. Yusuf geeft het binnen 4 weken door aan Dienst Toeslagen, niet aan zijn verhuurder.",
    "bronnen": [
-    "bdWijz",
+    "bdWijzigen",
     "bdInkomen"
    ]
   },
@@ -654,7 +654,7 @@
    "goed": "b",
    "uitleg": "Verandert je inkomen? Geef het binnen 4 weken door aan Dienst Toeslagen. Het gaat niet vanzelf goed, en de verhuurder regelt je toeslag niet.",
    "bronnen": [
-    "bdWijz",
+    "bdWijzigen",
     "bdInkomen"
    ]
   },
@@ -690,7 +690,7 @@
    "goed": "b",
    "uitleg": "Ook het inkomen van een huisgenoot telt mee. Geef de verandering binnen 4 weken door aan Dienst Toeslagen.",
    "bronnen": [
-    "bdWijz",
+    "bdWijzigen",
     "bdInkomen"
    ]
   },
@@ -897,7 +897,7 @@
    "goed": "c",
    "uitleg": "Verandert je inkomen? Geef het binnen 4 weken door aan Dienst Toeslagen. De Huurcommissie gaat over huurprijzen.",
    "bronnen": [
-    "bdWijz",
+    "bdWijzigen",
     "bdInkomen"
    ]
   },
@@ -1067,7 +1067,7 @@
    "uitleg": "Je was zeker, maar de 4 weken gaan over veranderingen doorgeven. Aanvragen kan ook achteraf, tot in het jaar erna. Vraag het wel snel aan, dan krijg je elke maand geld.",
    "bronnen": [
     "bdTermijn",
-    "bdWijz"
+    "bdWijzigen"
    ]
   },
   {
@@ -1099,7 +1099,7 @@
    "goed": "c",
    "uitleg": "Regel: verandert er iets, zoals je inkomen? Geef het binnen 4 weken door aan Dienst Toeslagen. Dat geldt ook als je minder gaat verdienen.",
    "bronnen": [
-    "bdWijz",
+    "bdWijzigen",
     "bdInkomen"
    ]
   },
@@ -1254,7 +1254,7 @@
    "bijVraag": "baan",
    "foutAntwoord": "c",
    "tekst": "Je was zeker, maar je inkomen telt wel mee voor huurtoeslag. Geef een verandering binnen 4 weken door aan Dienst Toeslagen.",
-   "bron": "bdWijz",
+   "bron": "bdWijzigen",
    "controle": "gesteund"
   }
  ],
