@@ -82,6 +82,8 @@ for (const [slug, X] of Object.entries(LESSONS)) {
   });
 
   test(`${slug}: late documents stay off the case intro; the page fits a phone`, async ({ page }) => {
+    // the settled layout: the note's stamp animation starts at 130 % for 0.45 s (19 px wide, not scrollable; the same in the Dutch v1.3 engine)
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 375, height: 740 });
     await page.goto(SITE() + slug + '/');
     const L = await lessonData(page), late = L.rooms.flatMap(R => Object.values(R.docs).filter(d => d.late).map(d => d.title));
