@@ -260,7 +260,7 @@ test.describe('pilot trial (Route 18, opt-in, key)', () => {
     await page.locator('#suGo').click();
     await expect(page.locator('#classCode')).toHaveText(/[A-HJKMNP-Z2-9]{7}/);
     const code = (await page.locator('#classCode span[aria-hidden]').textContent()).trim();
-    expect(['proef', 'onderzoek', 'oefen', 'lesCode'].map((k) => relay.exportClass(code).cls[k])).toEqual([true, true, false, 'KLSAB']);
+    expect(['proef', 'onderzoek', 'oefen', 'lesCode'].map((k) => relay.exportClass(code).cls[k])).toEqual([true, true, Date.now() < Date.parse('2027-02-25T23:00:00Z'), 'KLSAB']); // a pilot key class is not counted before 26 February 2027
     await expect.poll(() => relay.exportClass(code).cls.vorm).toBe('banen'); // the race is preselected for the trial
 
     const p = await context.newPage();
