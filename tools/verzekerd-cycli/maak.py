@@ -57,6 +57,8 @@ def fouten(L):
             if max(le.values()) > 15 and (g > max(v for a, v in le.items() if a != S['correct']) or g < min(v for a, v in le.items() if a != S['correct'])):
                 F.append(f'{n}: het goede antwoord is het langste of het kortste')
         if k == 'schuif' and (not S['min'] <= S['answer'] <= S['max'] or (S['answer'] - S['min']) % S['step'] or S['start'] == S['answer']): F.append(f'{n}: schuif')
+    plek = [tuple(j for j, x in enumerate(S['lines']) if x[0] in S['correct']) for i, S in stappen(L) if S['kind'] == 'tik']
+    if len(set(plek)) < len(plek): F.append(f'de goede regels staan te vaak op dezelfde plek: {plek}')
     rec = [S['recall'] for i, S in stappen(L) if S.get('recall')]
     if len(rec) != 2 or any(S['recall'] >= i for i, S in stappen(L) if S.get('recall')): F.append('er moeten twee terugblikvragen zijn, over een uitleg van minstens twee rondes eerder')
     for R in L['rounds']:
@@ -143,7 +145,7 @@ def a4_html(L):
     strook = '<div class="strook"><p class="k">Mijn volgende stap</p><p>Ik ga (omcirkel): zorgverzekering checken · zorgtoeslag aanvragen · DigiD regelen · thuis de polis bekijken</p><p>Dag: ........................ Tijd: ............... Plek: ............................</p><p><small>Van jou. Niet inleveren.</small></p></div>'
     return KOPHTML.format(t='Docent-A4', c='a4') + f'''<main><header><p class="k">Verzekerd na je 18e · gok, kijk, doe · concept</p><h1>Docent-A4: 45 minuten, één klasbord</h1></header>
 <section><h2>Klaarzetten: 5 minuten</h2><ul><li>Print het voorleesscript en, voor klassen zonder telefoon, de strookjes op pagina 2.</li>
-<li>Open op het digibord <b>{e(L["url"])}bord.html</b>. Vul in hoeveel tweetallen er zijn. Test het geluid.</li><li>Laptops: <b>{e(L["url"])}</b>. Er gaat niets heen en weer tussen bord en laptops, en er wordt niets verstuurd of bewaard.</li></ul></section>
+<li>Open op het digibord <b>{e(L["url"])}bord.html</b>. Vul in hoeveel tweetallen er zijn. Test het geluid.</li><li>Laptops: <b>{e(L["url"])}</b>. Er gaat niets heen en weer tussen bord en laptops, en er wordt niets verstuurd. De stand staat alleen in het open tabblad.</li></ul></section>
 <section><h2>Minuut voor minuut</h2><table><tbody>{rows}</tbody></table></section>
 <section class="two"><div><h2>Als het anders loopt</h2><ul><li><b>U loopt uit:</b> het bord zegt hoeveel. Meer dan 2 minuten? Doe twee stellingen in plaats van vier. Kort <b>Doe het nu</b> niet in.</li><li><b>Tweetal loopt achter:</b> bij 0:00 gaat iedereen samen door.</li><li><b>Tweetal is klaar:</b> Turbo, daarna coach: vragen stellen, geen antwoord geven.</li><li><b>Code werkt niet:</b> typ de code die nu op het bord staat.</li></ul>
 <p><b>Toetsen:</b> spatie verder · pijlen fase terug of vooruit · P pauze · M geluid · F volledig scherm.</p></div>
