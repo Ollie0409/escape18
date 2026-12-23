@@ -263,11 +263,11 @@ async function toLockAt(page, context, t, sec, seed = 1) { // a pair at the lock
   await p.clock.fastForward(Math.max(0, esc0 + sec * 1000 - await pnow(p)));
   return { p, L, esc0 };
 }
-test('MOET 1: the start time is fixed at the open cabinet; after the end check the boss has the class time that was left at the cabinet, however long the end check took (kast at 20:30: end check 150 s or 30 s, both 210 s of boss)', async ({ page, context }) => {
+test('MOET 1: the start time is fixed at the open cabinet; after the end check the boss has the class time that was left at the cabinet, however long the end check took (kast at 16:30: end check 150 s or 30 s, both 210 s of boss)', async ({ page, context }) => {
   test.setTimeout(300000); // two or three pairs; the time line and the slider take more clicks (concept-afwijking 11)
   const t = await teacherStart(page, 'route-18'); const windows = [];
   for (const echk of [150, 30]) {
-    const { p, L, esc0 } = await toLockAt(page, context, t, 20 * 60 + 30);
+    const { p, L, esc0 } = await toLockAt(page, context, t, 16 * 60 + 30);
     await playLesson(p, L, { stopAt: 'open' });
     const kast = (await pnow(p) - esc0) / 1000;
     const R = await p.evaluate(() => window.E18_ROUTE_SCORE), want = Math.min(120, Math.round(60 + 5 * R.pts));
@@ -293,8 +293,8 @@ test('MOET 1: the start time is fixed at the open cabinet; after the end check t
     expect(await kind(p)).toBe('end');
     expect((await p.evaluate(() => window.E18_BOSS_SCORE)).reason).toBe('class');
     const end = (await pnow(p) - esc0) / 1000; windows.push(end - fin);
-    expect(end - fin).toBeGreaterThanOrEqual(24 * 60 - kast - 2); expect(end - fin).toBeLessThanOrEqual(24 * 60 - kast + 22); // the class time left at the cabinet
-    expect(end).toBeLessThanOrEqual(27 * 60 + 22); // never more than 3 minutes of uitloop here
+    expect(end - fin).toBeGreaterThanOrEqual(20 * 60 - kast - 2); expect(end - fin).toBeLessThanOrEqual(20 * 60 - kast + 22); // the class time left at the cabinet
+    expect(end).toBeLessThanOrEqual(23 * 60 + 22); // never more than 3 minutes of uitloop here
     await expect(p.locator('#bossh')).toHaveText('Tijd voor de nabespreking.');
     await expect(p.locator('#bossagain')).toHaveCount(0); // no replay after the end of the window
     await p.clock.resume(); await p.close();
@@ -303,9 +303,9 @@ test('MOET 1: the start time is fixed at the open cabinet; after the end check t
 });
 
 
-test('MOET 1: the cabinet opens late (23:00) and the end check takes 190 s: the boss still gets its 60 s, at once with a banner; with less than 30 s at the cabinet it is skipped, and the cabinet says so', async ({ page, context }) => {
+test('MOET 1: the cabinet opens late (19:00) and the end check takes 190 s: the boss still gets its 60 s, at once with a banner; with less than 30 s at the cabinet it is skipped, and the cabinet says so', async ({ page, context }) => {
   const t = await teacherStart(page, 'route-18');
-  let { p, L, esc0 } = await toLockAt(page, context, t, 23 * 60);
+  let { p, L, esc0 } = await toLockAt(page, context, t, 19 * 60);
   await playLesson(p, L, { stopAt: 'open' });
   await expect(p.locator('#bossopen')).toHaveText(/^Jullie eindbaastijd staat vast: (59|60) seconden\. Eerst de eindcheck\. Neem de tijd: dat kost geen eindbaastijd\.$/); // the class time left at the cabinet
   const fix = Number((await p.locator('#bossopen').textContent()).match(/(\d+) seconden/)[1]);
@@ -314,13 +314,13 @@ test('MOET 1: the cabinet opens late (23:00) and the end check takes 190 s: the 
   expect(await kind(p)).toBe('tf'); // little room left: no intro to read, the boss starts at once with a banner
   await expect(p.locator('#bossbanner')).toContainText(`jullie hebben ${fix} seconden`);
   await expect(p.locator('#bq')).toBeFocused();
-  await p.clock.runFor(50000); // past 27:00 (24:00 plus 180 s) the first play still runs: it gets its whole start time
-  expect((await pnow(p) - esc0) / 1000).toBeGreaterThan(27 * 60);
+  await p.clock.runFor(50000); // past 23:00 (20:00 plus 180 s; v1.3 has 20 minutes since 23 Dec 2026) the first play still runs: it gets its whole start time
+  expect((await pnow(p) - esc0) / 1000).toBeGreaterThan(23 * 60);
   expect(await kind(p)).not.toBe('end');
   await p.clock.runFor(25000);
   expect(await kind(p)).toBe('end');
-  // skip: the cabinet opens 20 s before 24:00
-  ({ p, L } = await toLockAt(page, context, t, 24 * 60 - 20));
+  // skip: the cabinet opens 20 s before 20:00
+  ({ p, L } = await toLockAt(page, context, t, 20 * 60 - 20));
   await playLesson(p, L, { stopAt: 'open' });
   await expect(p.locator('#bossopen')).toHaveText('De klastimer is bijna op: de eindbaas slaan jullie over. Neem rustig de tijd voor de eindcheck.');
   await playLesson(p, L, { stopAt: 'boss' });
