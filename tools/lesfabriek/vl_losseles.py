@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""vl_losse_les.py <slug> <uit.html>: maak van een Vlaamse demoles een los bestand dat een lezer zonder website kan openen.
+"""vl_losseles.py <slug> <uit.html>: maak van een Vlaamse demoles een los bestand dat een lezer zonder website kan openen.
 
 De lespagina is al zelfstandig; alleen ../config.js staat erbuiten. Die gaat eruit (de les stuurt niets) en de CSP staat geen enkele
 verbinding meer toe. Zo kan een leerkracht de les spelen zonder dat er iets online staat. Niet voor klassen: duo's kunnen er niet samen in."""

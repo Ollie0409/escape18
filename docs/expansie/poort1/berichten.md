@@ -8,7 +8,7 @@ Klaar om te kopiëren. Niets is verstuurd. Olivier stuurt zelf, want het zijn pe
 
 ## 2. Om door te sturen aan de leerkracht
 
-> Dag, ik ben Olivier, student in Rotterdam. Met Escape 18 maken we gratis lessen waarin leerlingen in duo's een archiefkast openen met echte regels over geld en papieren. In Nederland spelen de eerste klassen ze nu.
+> Dag, ik ben Olivier, student in Rotterdam. Met Escape 18 maken we gratis lessen waarin leerlingen in duo's een archiefkast openen met echte regels over geld en papieren. In Nederland speelden de eerste klassen ze al.
 >
 > Voor Vlaanderen hebben we een versie gemaakt voor de derde graad, met Belgische regels en bronnen. Er heeft nog geen Vlaamse leerkracht naar gekeken, en dat merkt u misschien aan de taal. Zou u er één willen nalezen? Het kost ongeveer een uur. In bijlage vindt u de les (dubbelklikken, ze opent in uw browser en stuurt niets door), een blad met vijf vragen en de verbetersleutel.
 >
