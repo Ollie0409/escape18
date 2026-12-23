@@ -6,7 +6,7 @@ function door3(root, x, y, w, h, label, small) {
   const d = $('div', 'd3', { left: (x - w / 2) + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }, root);
   const glow = $('div', 'd3-in', {}, d);
   const leaf = $('div', 'd3-leaf', {}, d);
-  const pl = $('div', 'd3-plate', { fontSize: (label.length > 8 ? (small ? 25 : 31) : (small ? 34 : 50)) + 'px' }, leaf); pl.textContent = label;
+  const lang = label.length > 8, pl = $('div', 'd3-plate', { fontSize: (lang ? 40 : small ? 44 : 50) + 'px', fontStretch: lang ? (small ? '62%' : '75%') : '100%', letterSpacing: lang ? '0' : '.04em' }, leaf); pl.textContent = label;
   $('div', 'd3-knob', {}, leaf);
   return { d, leaf, glow, pl };
 }
@@ -88,13 +88,13 @@ MG.route = (s, root) => {
   const direct = $('div', 'abs rdirect', { left: '330px', top: '250px', width: '1320px', height: '200px' }, root);
   const dx = $('div', 'tx lb', { left: '990px', top: '250px', fontSize: '56px', color: 'var(--red)' }, root); dx.textContent = '✗ NIET METEEN';
   const P = s.p.pins.map(([date, txt, t], i) => {
-    const dt = $('div', 'tx k', { left: RX[i] + 'px', top: '400px', fontSize: '30px' }, root); dt.textContent = date;
+    const dt = $('div', 'tx k', { left: RX[i] + 'px', top: '396px', fontSize: '40px', letterSpacing: '.06em' }, root); dt.textContent = date;
     const dot = $('div', 'abs rdot', { left: (RX[i] - 22) + 'px', top: '448px' }, root);
     const c = $('div', 'rcard' + (i === 3 ? ' last' : ''), { left: (RX[i] - 190) + 'px', top: '525px' }, root); c.textContent = txt;
     if (i === 3) { const x = $('div', 'rsub', {}, c); x.textContent = 'soms · vaak extra vakken'; }
     return { dt, dot, c, t };
   });
-  const so = $('div', 'tx lb y', { left: '1650px', top: '330px', fontSize: '60px' }, root); so.textContent = 'SOMS!';
+  const so = $('div', 'tx lb y', { left: '1650px', top: '300px', fontSize: '60px' }, root); so.textContent = 'SOMS!';
   const ask = $('div', 'tx pill', { left: '960px', top: '820px' }, root); ask.textContent = 'VRAAG HET VOORAF NA';
   const walker = $('div', 'abs rwalk', {}, root);
   const texts = buildTexts(s, root);
@@ -140,7 +140,7 @@ MG.cards = (s, root) => {
   const k = $('div', 'tx k', { left: '960px', top: (top - 90) + 'px', fontSize: '40px' }, root); k.textContent = s.p.kicker || '';
   const C = s.p.cards.map(([title, sub, lines, t], i) => {
     const c = $('div', 'ccard', { left: (x0 + i * (W + gapX)) + 'px', top: top + 'px', width: W + 'px', height: H + 'px' }, root);
-    const h = $('div', 'cc-t', { fontSize: Math.max(30, Math.min(60, Math.floor((W - 90) / (Math.max(...title.split(' ').map(w => w.length)) * 0.68)))) + 'px' }, c); h.textContent = title;
+    const h = $('div', 'cc-t', { fontSize: Math.max(40, Math.min(60, Math.floor((W - 90) / (Math.max(...title.split(' ').map(w => w.length)) * 0.68)))) + 'px' }, c); h.textContent = title;
     if (sub) { const u = $('div', 'cc-s', {}, c); u.textContent = sub; }
     (lines || []).forEach(l => { const d = $('div', 'cc-l', {}, c); d.textContent = l; });
     const m = $('div', 'cc-m', {}, c);
@@ -182,7 +182,7 @@ MG.jaar = (s, root) => {
   const k = $('div', 'tx k', { left: '960px', top: '150px', fontSize: '40px' }, root); k.textContent = s.p.kicker || '';
   const bar = $('div', 'abs jbar', { left: X0 + 'px', top: (Y - 9) + 'px', width: (X1 - X0) + 'px' }, root);
   const M = s.p.months.map((m, i) => { const e = $('div', 'tx jm', { left: px(i + .5) + 'px', top: (Y + 50) + 'px' }, root); e.textContent = m; const tk = $('div', 'abs jtick', { left: (px(i) - 2) + 'px', top: (Y - 16) + 'px' }, root); return e; });
-  const cut = s.p.cut ? (() => { const [pos, lab, t] = s.p.cut; const l = $('div', 'abs jcut', { left: (px(pos) - 4) + 'px', top: (Y - 190) + 'px' }, root); const e = $('div', 'tx pill', { left: px(pos) + 'px', top: (Y - 225) + 'px' }, root); e.textContent = lab; return { l, e, t }; })() : null;
+  const cut = s.p.cut ? (() => { const [pos, lab, t] = s.p.cut; const l = $('div', 'abs jcut', { left: (px(pos) - 4) + 'px', top: (Y - 190) + 'px' }, root); const e = $('div', 'tx pill', { left: px(pos) + 'px', top: (Y + (s.p.cutY || -225)) + 'px' }, root); e.textContent = lab; return { l, e, t }; })() : null;
   const FL = (s.p.flags || []).map(([pos, lab, sub, t], i) => { const l = $('div', 'abs jflag', { left: (px(pos) - 3) + 'px', top: (Y - 150) + 'px' }, root); const e = $('div', 'tx jf', { left: px(pos) + 'px', top: (Y - 185) + 'px' }, root); e.innerHTML = `<b>${esc(lab)}</b>`; const u = $('div', 'tx jfs', { left: px(pos) + 'px', top: (Y + 120 + (i % 2) * 58) + 'px' }, root); u.textContent = sub || ''; return { l, e, u, t }; });
   const MK = (s.p.marks || []).map(([lab, path, rij], i) => { const e = $('div', 'tx jmk', { top: (Y + (s.p.markY || -80) - (rij == null ? i : rij) * 95) + 'px' }, root); /* rij: a mark may share the row of another one */ const tx = $('span', '', {}, e); tx.textContent = lab; const m = $('i', '', {}, e); return { e, m, path }; });
   const texts = buildTexts(s, root);

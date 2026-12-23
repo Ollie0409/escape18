@@ -80,7 +80,7 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
   for (const [w, f, A] of [[1, 1, [['route', 'mbo'], ['year', '2027'], ['date', 'apr']]], [2, 0.5, [['route', 'hbo'], ['fix', 'nee'], ['date', 'jan']]]]) {
     for (const [k, v] of A) { await lees('.cy-doebox', f, `doe ${w}: ${k}`); await doe(k, v); }
     await shot(`doe-${w}-stap`); await lees('.cy-doe', f, `doe ${w}: lezen`);
-    if (P.wpm > 150) { await C.adv(45, `doe ${w}: de stap op de site`); await doe('state', 'gedaan');
+    if (P.wpm > 150) { await C.adv(45, `doe ${w}: de stap op de site`); await doe('state', 'gedaan'); if (await page.locator('[data-doe="when"]').count()) { await lees('.cy-doepick', f, `doe ${w}: volgende stap`); await tap(page, '[data-doe="when"]'); }
       if (await page.locator('#cydday').count()) { await C.adv(P.think + 10, `doe ${w}: dag, tijd en plek typen`); await page.locator('#cydday').fill('2027-03-16'); await page.locator('#cydtime').fill('19:00'); await page.locator('#cydplace').fill('Hogeschool, hal A'); await tap(page, '#cydput'); } } else { await C.adv(P.think * f, `doe ${w}: later`); await doe('state', 'dag'); await C.adv(P.think * f, `doe ${w}: dag`); await tap(page, '[data-doe="when"]'); }
     await lees('.cy-doecard', f, `doe ${w}: kaart`); const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), doe('cal')]); T.ics = (T.ics || []).concat(dl.suggestedFilename()); T.doe.push(C.now()); await shot(`doe-${w}-kaart`); await C.adv(P.think, 'maatje kijkt'); await doe('seen'); if (w === 1) { await C.adv(P.think, 'wissel'); await doe('next'); }
   }

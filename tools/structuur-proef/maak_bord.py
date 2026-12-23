@@ -102,7 +102,7 @@ def podium(C):
     body = h[h.index('<body>') + 6:h.index('<script')].replace('<div id="draft">CONCEPT · ZONDER STEM</div>', '')
     if 'CONCEPT' in body:
         raise SystemExit('podium: het label CONCEPT staat er nog in')
-    css = re.sub(r'#draft\{[^}]*\}', '', css)
+    css = re.sub(r'#draft\{[^}]*\}', '', css) + '\n/* the board: no logo (the board has its own top) and only the part above the captions of the video, so everything is larger */\n#brand{display:none}\n'
     data = {}
     for z in range(1, 5):
         _, TL, B, sfx, *_x = bouw.plan(f'zaak{z}'); steps = []; blocks = SB.VIDEOS[f'zaak{z}']['blocks']
@@ -122,7 +122,7 @@ def podium(C):
 // ----- the board plays the stage per sentence (route-18-cycli/bord.js calls this in its iframe) -----
 (() => {
   const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  let run = 0, D = null; const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080), b = document.body; b.style.transformOrigin = '0 0'; b.style.transform = `scale(${k})`; };
+  let run = 0, D = null; const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 900), b = document.body; b.style.transformOrigin = '0 0'; b.style.transform = `scale(${k})`; };
   addEventListener('resize', fit); fit();
   window.E18_PODIUM = {
     load(z) { D = window.E18_BRIEFING[z]; window.loadTimeline(Object.assign({ nocaps: true, captions: [] }, D.tl), '', ''); return D.steps.length; },

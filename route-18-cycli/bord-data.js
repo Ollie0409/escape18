@@ -190,7 +190,7 @@ window.E18_BORD = {
    "turbo": "Turbo: vind de 2 fabels",
    "steps": [
     "Veeg 6 kaarten",
-    "Bouw de route"
+    "De route"
    ],
    "script": [
     {
@@ -832,15 +832,15 @@ window.E18_BORD = {
    },
    {
     "titel": "De deadlines",
-    "vraag": "Ravi wil Fysiotherapie, met een vast aantal plekken. Hij mist de laatste dag. Hoe lang moet hij wachten?",
+    "vraag": "Ravi wil Fysiotherapie, met een vast aantal plekken. Hij mist de laatste dag. Vanaf wanneer kan hij weer aanmelden?",
     "keuzes": [
-     "een week",
-     "een maand",
-     "een jaar"
+     "1 oktober",
+     "1 mei",
+     "volgende week"
     ],
-    "goed": 2,
+    "goed": 0,
     "kaartje": "1 jaar",
-    "uit": "Een jaar. Hij kan weer aanmelden vanaf 1 oktober, voor het jaar daarna."
+    "uit": "Vanaf 1 oktober, voor het jaar daarna. Eén dag te laat kost hem een jaar."
    },
    {
     "titel": "De spijtbalie",
@@ -1002,11 +1002,11 @@ window.E18_BORD = {
    ],
    [
     90,
-    "Kies een dag. Schrijf hem ook op je strookje."
+    "Kies een dag voor je stap. Schrijf hem ook op je strookje."
    ],
    [
     30,
-    "Nog een halve minuut. Staat er een dag op?"
+    "Nog een halve minuut. Op welke dag zet jij je stap?"
    ]
   ]
  },
@@ -1015,12 +1015,12 @@ window.E18_BORD = {
   "uitVanaf": 45,
   "slotVanaf": 60,
   "kop": "Laat zien",
-  "zin": "Laat je kaart aan je maatje zien. Kijk naar één ding: staat er een dag op?",
-  "hand": "Hand op: staat er een dag op jouw kaart?",
-  "handzin": "Een dag op de telefoon of op papier telt ook.",
-  "uit": "{h} van {t} hebben een dag.",
-  "alle": "Allemaal een dag!",
-  "leeg": "Een dag erop? Dan staat je stap klaar.",
+  "zin": "Vraag je maatje: op welke dag zet jij je stap?",
+  "hand": "Hand op: heb jij een dag voor je stap?",
+  "handzin": "Je laatste aanmelddag telt niet. Een dag op papier of telefoon telt wel.",
+  "uit": "{h} van {t} hebben een dag voor hun stap.",
+  "alle": "Allemaal een dag voor je stap!",
+  "leeg": "Een dag voor je stap? Dan staat hij klaar.",
   "map": "De laatste map is van jou. Schrijf je naam op je papier.",
   "slot": "Jouw stap. Jouw dag.",
   "slotzin": "Laat je kaart thuis zien."

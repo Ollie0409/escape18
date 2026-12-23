@@ -29,7 +29,7 @@ def main():
         (at['eindscherm'], 'Feedback', 'Zeg: <i>tik nu op Verstuur</i>.'),
         (at['nabespreken'], 'Nabespreken', 'Twee stellingen: de eerste klopt, de tweede niet. Overleg, spatie: vingers, spatie: antwoord.'),
         (at['strook'], 'Van Kai naar jou', 'Iedereen één echte stap: laptop, <b>eigen telefoon</b> (QR-code) of strookje. Halverwege zegt het bord: wissel.'),
-        (at['laatzien'], 'Laat zien', 'Staat er een dag op? Typ de handen, spatie, het aantal leerlingen. Schrijf op: ...... van ...... Om 45:00 sluit het bord de les.'),
+        (at['laatzien'], 'Laat zien', 'Op welke dag zet jij je stap? (Niet de laatste aanmelddag.) Typ de handen, spatie, het aantal leerlingen. Schrijf op: ...... van ...... Om 45:00 sluit het bord de les.'),
     ]
     li = lambda xs: ''.join(f'<li><b>{e(s)}</b> {e(a)}</li>' for s, a, y in xs)
     page = f'''<!doctype html>

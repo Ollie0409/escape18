@@ -1944,7 +1944,7 @@
     "from": 43,
     "to": 45,
     "title": "Laat zien",
-    "text": "Vanaf 43:30. Maatjes laten elkaar hun kaart zien en kijken naar één ding: staat er een dag op? Dan hand op. Typ het aantal handen, spatie, het aantal leerlingen, spatie. Het bord toont hoeveel leerlingen een dag hebben en bewaart de getallen niet. Schrijf ze op de A4. Iedereen schrijft de eigen naam op het eigen papier. Om 45:00 sluit het bord de les."
+    "text": "Vanaf 43:30. Maatjes vragen elkaar één ding: op welke dag zet jij je stap? Dan hand op. Alleen die dag telt, niet de laatste aanmelddag. Typ het aantal handen, spatie, het aantal leerlingen, spatie. Het bord toont hoeveel leerlingen een dag voor hun stap hebben en bewaart de getallen niet. Schrijf ze op de A4. Iedereen schrijft de eigen naam op het eigen papier. Om 45:00 sluit het bord de les."
    }
   ],
   "materials": [
@@ -2014,7 +2014,7 @@
     [
      "1",
      "Bouw de route van Lina",
-     "Juni: Havodiploma halen. September: Beginnen aan HBO-ICT. Na jaar 1: Propedeuse halen. Daarna: Informatica aan de universiteit. ✗ Past niet: Meteen naar Informatica aan de universiteit; Werken tot ze 21 is, dan een toelatingsonderzoek."
+     "September: Beginnen aan HBO-ICT. Na jaar 1: Propedeuse halen. Daarna: Naar de universiteit. ✗ Past niet: Meteen naar de universiteit."
     ],
     [
      "1",
@@ -3758,15 +3758,15 @@
     },
     {
      "titel": "De deadlines",
-     "vraag": "Ravi wil Fysiotherapie, met een vast aantal plekken. Hij mist de laatste dag. Hoe lang moet hij wachten?",
+     "vraag": "Ravi wil Fysiotherapie, met een vast aantal plekken. Hij mist de laatste dag. Vanaf wanneer kan hij weer aanmelden?",
      "keuzes": [
-      "een week",
-      "een maand",
-      "een jaar"
+      "1 oktober",
+      "1 mei",
+      "volgende week"
      ],
-     "goed": 2,
+     "goed": 0,
      "kaartje": "1 jaar",
-     "uit": "Een jaar. Hij kan weer aanmelden vanaf 1 oktober, voor het jaar daarna."
+     "uit": "Vanaf 1 oktober, voor het jaar daarna. Eén dag te laat kost hem een jaar."
     },
     {
      "titel": "De spijtbalie",
@@ -3941,26 +3941,26 @@
     ],
     [
      90,
-     "Kies een dag. Schrijf hem ook op je strookje."
+     "Kies een dag voor je stap. Schrijf hem ook op je strookje."
     ],
     [
      30,
-     "Nog een halve minuut. Staat er een dag op?"
+     "Nog een halve minuut. Op welke dag zet jij je stap?"
     ]
    ]
   },
   "laatzien": {
-   "_uitleg": "K12 (versie 1.2): Laat zien, 43:30 tot 45:00. Maatjes kijken naar één ding: staat er een dag op? De docent typt het aantal handen en het aantal leerlingen. Die twee getallen staan alleen op het bord: ze worden nergens bewaard (ook niet in sessionStorage) en niet verstuurd. Op papier mag de docent ze opschrijven. handVanaf, uitVanaf en slotVanaf: seconden in deze fase (bij 90 seconden).",
+   "_uitleg": "K12 (versie 1.2): Laat zien, 43:30 tot 45:00. Maatjes vragen elkaar één ding: op welke dag zet jij je stap? Alleen die dag telt, niet de laatste aanmelddag. De docent typt het aantal handen en het aantal leerlingen. Die twee getallen staan alleen op het bord: ze worden nergens bewaard (ook niet in sessionStorage) en niet verstuurd. Op papier mag de docent ze opschrijven. handVanaf, uitVanaf en slotVanaf: seconden in deze fase (bij 90 seconden).",
    "handVanaf": 20,
    "uitVanaf": 45,
    "slotVanaf": 60,
    "kop": "Laat zien",
-   "zin": "Laat je kaart aan je maatje zien. Kijk naar één ding: staat er een dag op?",
-   "hand": "Hand op: staat er een dag op jouw kaart?",
-   "handzin": "Een dag op de telefoon of op papier telt ook.",
-   "uit": "{h} van {t} hebben een dag.",
-   "alle": "Allemaal een dag!",
-   "leeg": "Een dag erop? Dan staat je stap klaar.",
+   "zin": "Vraag je maatje: op welke dag zet jij je stap?",
+   "hand": "Hand op: heb jij een dag voor je stap?",
+   "handzin": "Je laatste aanmelddag telt niet. Een dag op papier of telefoon telt wel.",
+   "uit": "{h} van {t} hebben een dag voor hun stap.",
+   "alle": "Allemaal een dag voor je stap!",
+   "leeg": "Een dag voor je stap? Dan staat hij klaar.",
    "map": "De laatste map is van jou. Schrijf je naam op je papier.",
    "slot": "Jouw stap. Jouw dag.",
    "slotzin": "Laat je kaart thuis zien."
@@ -3986,7 +3986,7 @@
       "kind": "veeg",
       "title": "Inbox: mag het meteen?",
       "short": "Veeg 6 kaarten",
-      "lead": "Welk diploma? Welke soort opleiding? Welke regel past?",
+      "lead": "Welk diploma? Welke opleiding?",
       "left": [
        "om",
        "Eerst een omweg"
@@ -4046,7 +4046,6 @@
         "who": "Sami",
         "pre": "krijgt straks",
         "chip": "mbo 4",
-        "sub": "laatste jaar Software developer",
         "main": "wil naar HBO-ICT",
         "facts": [
          [
@@ -4077,7 +4076,6 @@
         "who": "Sami",
         "pre": "krijgt straks",
         "chip": "mbo 4",
-        "sub": "laatste jaar Software developer",
         "main": "wil naar Bewegingswetenschappen",
         "facts": [
          [
@@ -4101,8 +4099,8 @@
       "id": "m1-route",
       "kind": "lijn",
       "title": "Bouw de route van Lina",
-      "short": "Bouw de route",
-      "situ": "Lina mailt: 'Later wil ik Informatica aan de universiteit doen. In september wil ik al ergens beginnen. Wachten tot ik 21 ben, wil ik niet.'",
+      "short": "De route",
+      "situ": "Lina heeft havo. Ze wil naar de universiteit. En ze wil in september al beginnen.",
       "rows": [
        [
         "r2",
@@ -4110,19 +4108,11 @@
        ],
        [
         "r5",
-        "Meteen naar Informatica aan de universiteit"
-       ],
-       [
-        "r1",
-        "Havodiploma halen"
+        "Meteen naar de universiteit"
        ],
        [
         "r4",
-        "Informatica aan de universiteit"
-       ],
-       [
-        "r6",
-        "Werken tot ze 21 is, dan een toelatingsonderzoek"
+        "Naar de universiteit"
        ],
        [
         "r3",
@@ -4130,10 +4120,6 @@
        ]
       ],
       "buckets": [
-       [
-        "jun",
-        "Juni"
-       ],
        [
         "sep",
         "September"
@@ -4152,24 +4138,19 @@
        ]
       ],
       "correct": {
-       "r1": "jun",
        "r2": "sep",
        "r3": "na1",
        "r4": "dan",
-       "r5": "nee",
-       "r6": "nee"
+       "r5": "nee"
       },
       "why": {
-       "r1": "In juni haalt Lina haar havodiploma. Daar begint de route.",
        "r2": "Lina wil in september al beginnen. Met havo mag ze naar het hbo.",
        "r3": "De propedeuse is het eerste jaar van een hbo-bachelor, helemaal gehaald.",
        "r4": "Na de propedeuse kan Lina soms naar de universiteit, vaak met extra vakken. Vraag het vooraf na.",
-       "r5": "Met havo kan Lina niet meteen naar de universiteit.",
-       "r6": "Lina wil niet wachten tot ze 21 is. Een toelatingsonderzoek kan pas vanaf 21."
+       "r5": "Met havo kan Lina niet meteen naar de universiteit."
       },
       "sources": [
        "roDiplomas",
-       "roToelating",
        "skPropedeuse"
       ]
      }
@@ -4433,12 +4414,12 @@
         "Ja hoor. Wanneer je stopt, maakt niet uit."
        ],
        [
-        "b",
-        "Praat nu met je studieadviseur. Vóór 1 februari stoppen kan geld schelen."
-       ],
-       [
         "c",
         "Praat er niet over. Wie stopt, betaalt altijd alles terug. Maak je jaar dus af."
+       ],
+       [
+        "b",
+        "Praat nu met je studieadviseur. Vóór 1 februari stoppen kan geld schelen."
        ],
        [
         "d",
@@ -4487,12 +4468,12 @@
      ],
      "options": [
       [
-       "a",
-       "Niets. De basisbeurs en de lening worden allebei een gift."
-      ],
-      [
        "b",
        "Alleen de lening. Je basisbeurs wordt een gift."
+      ],
+      [
+       "a",
+       "Niets. De basisbeurs en de lening worden allebei een gift."
       ],
       [
        "c",
@@ -4787,16 +4768,16 @@
        "Geen paniek. Met een mbo 4-diploma word je altijd toegelaten, ook na 1 mei. Meld je gewoon nu aan."
       ],
       [
-       "b",
-       "Je hebt geen recht meer op toelating. Bel de opleiding: soms kan het nog, maar ze mogen nee zeggen."
-      ],
-      [
        "c",
        "Je bent te laat, dus je kunt dit jaar nergens meer beginnen. Probeer het volgend studiejaar gewoon opnieuw."
       ],
       [
        "d",
        "Je moet nu een jaar wachten voordat je je weer mag aanmelden. Dat is de regel na 1 mei."
+      ],
+      [
+       "b",
+       "Je hebt geen recht meer op toelating. Bel de opleiding: soms kan het nog, maar ze mogen nee zeggen."
       ]
      ],
      "correct": "b",
@@ -5141,7 +5122,7 @@
    "stepSec": 45
   },
   "doe": {
-   "_note": "Doe het nu (versie 1.1): stap 3 van het eindscherm. Elke leerling kiest de eigen route, haalt de eigen datum uit het geheugen, zet die dag in de eigen agenda (.ics, in de browser gemaakt, zonder naam) en doet één echte stap, of kiest er een dag voor. Er wordt niets verstuurd. Datum en examenjaar: de regels van v13.transfer (v13Reg in de motor). src: een adres uit `sources` van deze les. Stappen met go: de leerling typt de gevonden dag (en als hij wil de tijd en de plek); die komt op de kaart en in het agendabestand. done en go staan op de kaart als de stap in de les is gedaan; card als er een dag voor is gekozen. Versie 1.2 (K12, Van Kai naar jou): twee leerlingen tegelijk, een op de laptop en een op de eigen telefoon (route-18-cycli/?stap=1: geen klascode, geen inlog, er wordt niets verstuurd) of op papier. al: wie de stap al deed, helpt het maatje en vraagt thuis een persoon. zien: het maatje kijkt of er een dag op de kaart staat.",
+   "_note": "Doe het nu (versie 1.1): stap 3 van het eindscherm. Elke leerling kiest de eigen route, haalt de eigen datum uit het geheugen, zet die dag in de eigen agenda (.ics, in de browser gemaakt, zonder naam) en doet één echte stap, of kiest er een dag voor. Er wordt niets verstuurd. Datum en examenjaar: de regels van v13.transfer (v13Reg in de motor). src: een adres uit `sources` van deze les. Stappen met go: de leerling typt de gevonden dag (en als hij wil de tijd en de plek); die komt op de kaart en in het agendabestand. done en go staan op de kaart als de stap in de les is gedaan; card als er een dag voor is gekozen. Versie 1.2 (K12, Van Kai naar jou): twee leerlingen tegelijk, een op de laptop en een op de eigen telefoon (route-18-cycli/?stap=1: geen klascode, geen inlog, er wordt niets verstuurd) of op papier. al: wie de stap al deed, helpt het maatje en vraagt thuis een persoon. zien: het maatje vraagt op welke dag de leerling zijn stap zet. Alleen die dag telt, niet de laatste aanmelddag (die staat op elke kaart). Daarom krijgt ook een stap die in de les af is en geen dag heeft (mbo, fix, weet) een volgende stap (next) met een dag.",
    "step": "Doe het nu",
    "h": "Van Kai naar jou: één echte stap",
    "lead": [
@@ -5215,7 +5196,8 @@
      "do": "Zoek één mbo-opleiding die je leuk lijkt. Welke school heeft hem?",
      "card": "Mbo-opleiding en school opzoeken",
      "url": "https://www.kiesmbo.nl/opleidingen/",
-     "done": "Mbo-opleiding en school opgezocht"
+     "done": "Mbo-opleiding en school opgezocht",
+     "next": "Uitzoeken hoe ik me bij die school aanmeld"
     },
     "hbo": {
      "do": "Zoek één open dag of meeloopdag van een hogeschool.",
@@ -5235,13 +5217,15 @@
      "do": "Zoek je opleiding op. Lees hoe de toelating gaat. Schrijf je eerste stap op.",
      "card": "Toelating bij mijn numerus fixus uitzoeken",
      "url": "https://www.studiekeuze123.nl/opleidingen",
-     "done": "Toelating bij mijn numerus fixus uitgezocht"
+     "done": "Toelating bij mijn numerus fixus uitgezocht",
+     "next": "Mijn eerste stap voor de toelating zetten"
     },
     "weet": {
      "do": "Zoek je opleiding op. Is er een numerus fixus? Schrijf het op.",
      "card": "Uitzoeken: heeft mijn opleiding een numerus fixus?",
      "url": "https://www.studiekeuze123.nl/opleidingen",
-     "done": "Uitgezocht: heeft mijn opleiding een numerus fixus?"
+     "done": "Uitgezocht: heeft mijn opleiding een numerus fixus?",
+     "next": "Met mijn mentor of decaan bespreken wat ik vond"
     },
     "gap": {
      "do": "Zoek één open dag. Dan weet je straks wat je na je tussenjaar wilt.",
@@ -5284,11 +5268,14 @@
    },
    "zien": {
     "h": "Laat zien.",
-    "vraag": "Maatje: staat er een dag op?",
-    "ja": "Ja, er staat een dag op",
-    "nee": "Nee",
+    "vraag": "Maatje, vraag: op welke dag zet jij je stap?",
+    "let": "De laatste aanmelddag telt niet.",
+    "ja": "Ja, er is een dag voor de stap",
+    "nee": "Nog geen dag",
     "gezien": "Gezien door je maatje",
-    "kies": "Kies samen een dag."
+    "kies": "Kies samen een dag voor de stap.",
+    "volgende": "Mooi. Je volgende stap:",
+    "dag": "Op welke dag zet je die?"
    }
   },
   "kort": {
@@ -5349,13 +5336,11 @@
     },
     "m1-route": {
      "titel": "Lina wil ooit Informatica aan de universiteit.",
-     "doe": "Zij heeft havo. Wachten wil ze niet. Wanneer?",
+     "doe": "Zij heeft havo. In september wil ze beginnen. Wanneer?",
      "kaart": {
       "r2": "Beginnen aan HBO-ICT",
       "r5": "Meteen naar de universiteit",
-      "r1": "Havodiploma halen",
       "r4": "Informatica aan de universiteit",
-      "r6": "Werken tot ze 21 is",
       "r3": "Propedeuse halen"
      },
      "steun": [
@@ -5365,8 +5350,7 @@
      ],
      "kijk": [
       0,
-      3,
-      4
+      3
      ]
     },
     "m1-fabels": {
@@ -5408,8 +5392,8 @@
      "kaart": "Ik twijfel. Kan ik wachten tot de zomer?",
      "knop": {
       "a": "Wacht maar. Het maakt niet uit.",
-      "b": "Praat nu. Stop je? Vóór 1 februari.",
       "c": "Maak het jaar af. Je betaalt toch alles.",
+      "b": "Praat nu. Stop je? Vóór 1 februari.",
       "d": "Stop op tijd. Dan is je lening gratis."
      },
      "na": "Stop je echt? Zet zelf je beurs stop bij DUO. En je ov bij een ophaalautomaat.",
@@ -5438,8 +5422,8 @@
      "doe": "Wat betaalt ze terug?",
      "kaart": "Eerste basisbeurs. En een lening.",
      "knop": {
-      "a": "Niets. Beide worden een gift.",
       "b": "Alleen de lening. De beurs niet.",
+      "a": "Niets. Beide worden een gift.",
       "c": "Alles, want ze heeft geen diploma.",
       "d": "Alleen de beurs. De lening niet."
      },
@@ -5492,9 +5476,9 @@
      "kaart": "Ik ben te laat voor HBO-ICT. Kan het nog?",
      "knop": {
       "a": "Ja hoor. Met mbo 4 mag je altijd.",
-      "b": "Bel snel. Soms mag je er nog bij.",
       "c": "Nee. Dit jaar kan het nergens meer.",
-      "d": "Wacht een jaar. Dat moet."
+      "d": "Wacht een jaar. Dat moet.",
+      "b": "Bel snel. Soms mag je er nog bij."
      },
      "na": "Oké, ik bel morgen meteen."
     },
@@ -5685,33 +5669,23 @@
     }
    },
    "m1-route": {
-    "r1": {
-     "*": "In september moet het diploma er al zijn. Lina haalt het in juni.",
-     "nee": "Dit past wel. Met haar havodiploma begint de route."
-    },
     "r2": {
-     "jun": "In juni haalt Lina haar diploma. De opleiding begint in september.",
      "na1": "Wachten wil Lina niet. Ze kan al in september beginnen.",
      "dan": "Wachten wil Lina niet. Ze kan al in september beginnen.",
      "nee": "Dit past wel. Met havo mag Lina naar het hbo."
     },
     "r3": {
-     "jun": "De propedeuse hoort bij het hbo. Die komt na jaar 1.",
      "sep": "In september begint jaar 1 pas. De propedeuse heb je als heel jaar 1 is gehaald.",
      "dan": "De propedeuse komt eerst. Pas daarna kan de universiteit soms.",
      "nee": "Dit past wel. De propedeuse is haar omweg."
     },
     "r4": {
-     "jun": "Dat gaat te snel. Met havo kan ze niet meteen naar de universiteit.",
      "sep": "Dat gaat te snel. Met havo kan ze niet meteen naar de universiteit.",
      "na1": "Eerst heeft ze de propedeuse nodig. Pas daarna kan de universiteit soms.",
      "nee": "Dit past wel, maar pas na de propedeuse."
     },
     "r5": {
      "*": "Meteen kan niet. Met havo is er eerst een omweg nodig."
-    },
-    "r6": {
-     "*": "Deze weg bestaat. Maar Lina wil niet wachten tot ze 21 is."
     }
    },
    "m1-fabels": {
