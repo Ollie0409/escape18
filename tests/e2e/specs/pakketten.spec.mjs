@@ -13,7 +13,7 @@ const SKIP = new Set(['.git', 'node_modules', 'test-results', 'playwright-report
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => SKIP.has(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const PDFS = walk(REPO).filter(f => f.endsWith('.pdf'));
 // The pilot packs are pilotpakket/<slug>.pdf; since 18 Dec 2026 the folder also holds the one-page route-18-spelleiderskaart.pdf (pilotafwijking 2), which is no pack.
-const PACKS = fs.readdirSync(path.join(REPO, 'pilotpakket')).filter(f => f.endsWith('.pdf') && !f.endsWith('-spelleiderskaart.pdf')).map(f => path.join(REPO, 'pilotpakket', f));
+const PACKS = fs.readdirSync(path.join(REPO, 'pilotpakket')).filter(f => f.endsWith('.pdf') && !f.endsWith('-spelleiderskaart.pdf') && !f.endsWith('-strookje.pdf')).map(f => path.join(REPO, 'pilotpakket', f));
 const text = f => execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 });
 const pages = f => Number(execFileSync('pdfinfo', [f], { encoding: 'utf8' }).match(/^Pages:\s+(\d+)/m)[1]);
 const rel = f => path.relative(REPO, f);
@@ -69,8 +69,10 @@ test('blad 07 (privacy for the school) lists what is kept per engine, in the wor
       expect(list, name).not.toContain('en taal');
     } else {
       // Route 18 v1.2 (factcheck 18 Dec 2026, E1): no room key; per case the seconds, at the cabinet whether it opened
-      for (const s of NEW) expect(list, name + ': ' + s).toContain(name === 'route-18.pdf' && s.includes('kamersleutel') ? 'Per zaak: seconden. Bij de archiefkast: seconden en of hij openging.' : s);
-      if (name === 'route-18.pdf') expect(list, name).not.toContain('kamersleutel');
+      // Verzekerd v1.2 (concept-afwijking 8) runs on the same zaken engine: the same words
+      const zaken = ['route-18.pdf', 'verzekerd.pdf'].includes(name);
+      for (const s of NEW) expect(list, name + ': ' + s).toContain(zaken && s.includes('kamersleutel') ? 'Per zaak: seconden. Bij de archiefkast: seconden en of hij openging.' : s);
+      if (zaken) expect(list, name).not.toContain('kamersleutel');
       expect(list, name).not.toContain("extra's zou willen betalen");
     }
     expect(list, name).not.toContain('Ik ga dit geven');

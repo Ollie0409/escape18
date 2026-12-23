@@ -334,6 +334,7 @@ def sec_checklist(L):
         if key == 'Reserve': continue
         txt = SHORT.get(key, sents(p['text'])[0]).format(n=n, c=' en een controlevraag' if L.nctl else '')
         if key == 'Klassikale start' and 'klasvideo' in p['text']: txt = 'schermen dicht, de klasvideo (of de tekst van de spelleiderskaart). Nog geen datum of regel.'  # Route 18 v1.2, 19 Dec 2026
+        elif key == 'Klassikale start' and 'Lees de tekst op de spelleiderskaart voor' in p['text']: txt = 'schermen dicht, de tekst van de spelleiderskaart voorlezen (nog geen video voor deze versie). Nog geen regel of bedrag.'  # Verzekerd v1.2, review 19 Dec 2026
         if key == 'Nabespreken' and 'vier stellingen' in p['text']: txt = 'score, dan de vier stellingen van het eindscherm (stemmen met de vingers).'  # Route 18 v1.2, leren en belang, 19 Dec 2026
         label = key if key in SHORT and not OPT.get('title_label') else p['title']
         h += f'<tr><td style="width:19px">{cb}</td><td class="m">{p["from"]} tot {p["to"]}</td><td>{e(label)}: {e(txt)}</td></tr>'
