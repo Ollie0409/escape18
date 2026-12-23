@@ -30,7 +30,7 @@ for (const slug of PILOTS) {
       const L = await lessonData(p);
       const seen = await playLesson(p, L, { feedback: true });
       expect(seen.filter(v => v === 'intro')).toHaveLength(L.rooms.length);
-      await expect(p.locator('.esc-take')).toBeVisible();
+      await expect(p.locator('.esc-take, .v13-win').first()).toBeVisible(); // Route 18 v1.3: the end screen in three steps
       await waitQueueEmpty(p);
       const ev = pupilEvents(mock);
       expectFullRun(ev, L, t.code);
@@ -207,7 +207,7 @@ for (const slug of PILOTS) {
       const L = await lessonData(p);
       await playLesson(p, L, { stopAt: 'intro' });
       for (let guard = 0; guard < 200; guard++) {
-        if (await p.locator('.esc-take').count()) break;
+        if (await p.locator('.esc-take, .v13-win').count()) break;
         if (await p.locator('[data-act="go-q"]').count()) { await p.locator('[data-act="go-q"]').dblclick(); continue; }
         if (await p.locator('[data-act="recall"]').count()) { await p.locator('[data-act="recall"]').first().dblclick(); continue; } // Route 18 v1.2: Weet je nog?
         if (await p.locator('[data-act="next-q"]').count()) { await p.locator('[data-act="next-q"]').dblclick({ force: true }).catch(() => {}); continue; }
@@ -250,7 +250,7 @@ for (const slug of PILOTS) {
       const p = await context.newPage();
       await p.goto(t.link);
       const L = await lessonData(p);
-      await playLesson(p, L, {});
+      await playLesson(p, L, { toFeedback: true }); // Route 18 v1.3: the feedback is on step 1 of the end screen
       await p.locator('[data-act="tap"][data-k="fun"][data-v="5"]').click();
       await p.locator('[data-act="tap"][data-k="learned"][data-v="2"]').click();
       await p.locator('[data-act="send-pfb"]').dblclick();
@@ -274,7 +274,8 @@ test('time is up: the pupil sees a calm notice, the teacher timer stops at 00:00
   await playLesson(p, L, { stopAt: 'q' });
   await context.clock.fastForward('24:30');
   await context.clock.runFor(1000);
-  await expect(p.locator('#timeup')).toBeVisible();
+  // Route 18 v1.3 (concept-afwijking 12): at 00:00 the screen goes to Tijd! by itself (then the end check) instead of the notice
+  if (L.v13) await expect(p.locator('#stoph')).toContainText('Tijd!'); else await expect(p.locator('#timeup')).toBeVisible();
   await expect(page.locator('#tclock')).toHaveText('00:00');
   await expect(page.locator('#tover')).toBeVisible();
 });

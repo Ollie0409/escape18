@@ -145,15 +145,22 @@
  },
  "route-18": {
   "engine": "route-18.html.tpl",
-  "build": "route-18-v1.2-20261218-41d0707",
-  "data_sha1": "fe3bfb3ac62a89ed854491f6c0b272fa85d47e15",
-  "engine_sha1": "64cfb95e82bfbd885d404459ba8126c5b8db871a"
+  "build": "route-18-v1.3-20261220-4584d86",
+  "data_sha1": "0336991ec328ba27e6d09b51afd59b3f41de5d68",
+  "engine_sha1": "f120111dbaeede18406b220db5dcb6f80563b2e7"
  },
  "route-18-v11": {
   "engine": "route-18-v11.html.tpl",
   "build": "route-18-v1.1-20261218-3151163",
   "data_sha1": "71ef9c3a5d5a92fcc14d690fbc80ada0bc22d081",
   "engine_sha1": "52b87c63cd8bb9c2f7d75673848a63cd1c9c9561"
+ },
+ "route-18-v12": {
+  "engine": "route-18-v12.html.tpl",
+  "build": "route-18-v1.2-20261218-41d0707",
+  "data_sha1": "fe3bfb3ac62a89ed854491f6c0b272fa85d47e15",
+  "engine_sha1": "64cfb95e82bfbd885d404459ba8126c5b8db871a",
+  "reserve": "1.2"
  },
  "studiefinanciering": {
   "engine": "eerste-bijbaan.html.tpl",
@@ -181,9 +188,9 @@
  },
  "verzekerd": {
   "engine": "route-18.html.tpl",
-  "build": "verzekerd-v1.2-20261219-534c600",
-  "data_sha1": "e2983401177d0bf14433dd6d814b06dab637b52e",
-  "engine_sha1": "64cfb95e82bfbd885d404459ba8126c5b8db871a"
+  "build": "verzekerd-v1.2-20261220-a8e2ff7",
+  "data_sha1": "59f1dadc0e7699b8471afa667ddb0afcb9ba8784",
+  "engine_sha1": "f120111dbaeede18406b220db5dcb6f80563b2e7"
  },
  "verzekerd-v11": {
   "engine": "belasting-terug.html.tpl",

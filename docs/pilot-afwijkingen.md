@@ -309,3 +309,106 @@ Een onafhankelijke review gaf GO MET EISEN. Zo zijn de eisen opgelost, vóór de
 
 - Hoofdanalyse, ongewijzigd: `python3 -I tools/e18_analyse.py events.csv --us --lessen . --uit resultaten`.
 - Itemanalyse per versie: filter `events_iso.csv` op de kolom `version` (begint met `verzekerd-` zonder `-v1.`, met `verzekerd-v1.1-` of met `verzekerd-v1.2-`) en draai `tools/itemanalyse.py` met `--les` naar de pagina van die versie: v1.0 `git show aae3ecd:verzekerd/index.html`, v1.1 `verzekerd-v11/index.html`, v1.2 `verzekerd/index.html`.
+
+## 11. Eindbaas met meer vormen en meer spanning (CONCEPT, voorbereid 20 december 2026, niet gemerged)
+
+- **Status: concept.** Branch `claude/boss-interactie`, concept-PR (zie de PR). Niet gemerged en nergens in een klas gebruikt. Nummer 6 (wedstrijdmodus) en 9 en 10 (vmbo en mbo) horen bij andere branches; deze afwijking heeft daarom nummer 11.
+- **Mergeregel:** alleen vóór 2 januari 2027 als een onafhankelijke review deze versie duidelijk beter én veilig vindt, met groene tests. Anders niet vóór de eerste januariklassen (sjabloonstop 2 tot 9 januari) en gaat ze als vastgelegde proef naar latere pilotklassen; de keuze welke klassen dat zijn, ligt vast vóór hun eerste les en staat in het pilotregister. Geen wissel op uitkomst.
+- **Wanneer de vraag kwam:** Olivier (20 december 2026): de nepmail was maar een voorbeeld van een opdracht die geen meerkeuze is; meer vormen mogen, als ze leuker en leerzamer zijn (werk je ergens naartoe, ben je betrokken, weet je wat er gebeurt, word je genoeg uitgedaagd; animaties bij goed en fout; energie zoals bij Kahoot). Daarna vier punten van een onafhankelijke beoordelaar die Route 18 v1.2 speelde (`/home/claude/lessen-fun/rubric-grade-route18-v12.md`, punt C6, B3, C3 en I1).
+- **Versies in de logs:** het sjabloon `route-18.html.tpl` en de lesdata veranderen, dus de versie in de events verandert bij beide lessen op dat sjabloon: nu `route-18-v1.2-20261220-` en `verzekerd-v1.2-20261220-` met de hash in `tools/lesfabriek/src/pages.json` (veld `build`). Het voorvoegsel `-v1.2-` blijft, want de gemeten delen zijn gelijk; de datum 20261220 scheidt deze versie van die van 18 en 19 december.
+
+### Wat verandert
+
+Alleen de eindbaas, die pas na de eindcheck komt. Elke nieuwe vorm staat alleen aan als de lesdata erom vraagt; Verzekerd vraagt er niet om.
+
+1. **Veeg (Route 18).** Waar of niet waar is een kaart: naar rechts vegen is waar, naar links niet waar. De twee knoppen blijven (nu "← Niet waar" links en "Waar →" rechts) en de pijltjes op het toetsenbord doen hetzelfde; één druk is één antwoord. Bij de eerste twee kaarten een regel uitleg. De kaart vliegt weg met ✓ of ✗. Veld `boss.swipe: true`.
+2. **Tijdlijn (Route 18).** Het tweetal zet drie opleidingen bij hun laatste aanmelddatum op een tijdlijn (15 januari, 1 februari als afleider, 1 april, 1 mei, en aan het eind "September: je opleiding begint"). De volgende kaart staat steeds klaar; een tik op de datum zet hem neer. Slepen kan met een muis (en met een vinger op een breed scherm). Vervangt de sorteervraag `b-datum` met precies dezelfde drie opleidingen en data; geen nieuw feit. Telt als één antwoord, net als sorteren.
+3. **Schuif (Route 18).** "Vanaf welke leeftijd kun je soms een toelatingsonderzoek doen?": een schuif van 16 tot 30 jaar, die op 18 begint. Precies goed is goed (+15 seconden, punten), één jaar ernaast is "Bijna" (de helft van de punten, geen tijd erbij of eraf, de reeks blijft, telt niet als goed of fout en niet als geholpen), verder ernaast is fout (-5 seconden). Daarna een kleine schaal met het antwoord van het tweetal en het goede antwoord. Vervangt de vraag waar of niet waar `b-21`; hetzelfde feit (regel r5 van zaak 1).
+4. **De rij** heeft dezelfde 16 plekken, met de nepmail op plek 4 zoals nu. De tijdlijn staat op plek 7 en de schuif op plek 9, zodat een gemiddeld tweetal ze haalt. Er staan nu 8 vragen waar of niet waar in de rij, net als voorheen.
+5. **Spanning voor elk niveau (beoordelaar, punt C6).** Een sterk tweetal zat de hele eindbaas op 1:55 tot 1:58, want goed gaf +15 seconden tot de starttijd. Nu kan de klok per leerling in de rij 5 seconden minder vasthouden: nooit meer dan de starttijd en nooit meer dan 120 min 5 per leerling, nooit minder dan 30 (`boss.capDropSec: 5`). Een witte streep op de balk laat die grens zien, en de regels op het startscherm zeggen het. Een tweetal met weinig tijd zit onder die grens en speelt als voorheen.
+6. **Na een antwoord één regel boven de volgende vraag (punt B3 en I1, voor beide lessen).** Goed: "Goed! +20" en de reeks. Fout: "−15 s", "Niet goed." en één regel waarom (het veld `fix` van de vraag, met dezelfde bronnen). De stempel lag eerst 650 ms over de volgende vraag; nu staat de uitkomst in de pagina, boven de vraag, en bedekt niets. De regel "Vorige vraag" onder de vraag is daarmee weg.
+7. **Winnen is een feest (punt C3, voor beide lessen).** "Eindbaas verslagen!" staat nu op een donkere kaart zoals de open kast, met een beker, een regel die het verhaal afmaakt (Route 18: "Het spreekuur is leeg. Mevrouw Bakker kan eindelijk naar huis. Dankzij jullie!", veld `boss.won`), een korte uitbarsting van snippers en een rang die oppopt. Met beweging uit staat alles stil. Een eindbaas die niet verslagen is, houdt de gewone kaart.
+8. **Herbruikbaar.** De drie vormen staan op één plek, `tools/lesfabriek/src/vormen/` (uitleg in de README daar), en `tools/lesfabriek/vormen.py sync` zet ze in elk sjabloon; `vormen.py check` bewaakt dat de kopieën gelijk zijn. Ze gebruiken de gegevensvormen van bestaande puzzels (sorteren en getal), zodat de vmbo- en mbo-lessen (afwijking 9 en 10) ze later ook in de zaken kunnen gebruiken zonder dat de vorm van de events verandert.
+
+### Wat gelijk blijft
+
+- Start- en eindcheck, vorm A en B: tekst, opties, sleutels en volgorde, byte voor byte (sha256 van het deel `check` in de pagina: `5b093514d1279705edb8d351f62da4661bc8968024bee3692c4503e5a440dcf8`, gelijk aan v1.0 tot en met v1.2). De zaken, de kast, de proloog, de nabespreking en het strookje: gelijk aan main (alleen de delen `boss` en `changes` van de lesdata veranderen).
+- De vorm van de events, de lijst met toegestane velden, `tools/e18_analyse.py` en de slotcodes 4379 (Route 18) en 2348 (Verzekerd).
+- **De eindbaas stuurt niets**: geen event en geen veld, ook niet van de nieuwe vormen. `window.E18_BOSS_SCORE` heeft dezelfde velden. Alleen het record blijft als getal op het apparaat, zoals nu.
+- Starttijd (60 plus 5 per ster, hoogstens 120, vast bij de open kast), uitloop (hoogstens 3 minuten), goed +15 en fout -15 of -5 seconden, punten, reeks, rangen en de regel "verslagen vanaf 12 van de 16". De les blijft 45 minuten; de eindbaas stopt nog steeds uiterlijk ongeveer op lesminuut 33.
+- Verzekerd: dezelfde vragen, dezelfde klok (geen `capDropSec`), geen veeg, tijdlijn of schuif. Alleen de weergave van punt 6 en 7 is daar ook nieuw.
+
+### Geen les op de toets
+
+De tijdlijn en de schuif gebruiken alleen feiten die al in de eindbaas stonden (`b-datum` en `b-21`), met dezelfde bronnen; de eindbaas komt na de eindcheck. `checkoverlap.py` blijft groen (geen woordgroep van 5 of meer woorden uit een checkvraag).
+
+### Gevolg voor de meting
+
+Geen voor H1 en H2: alles gebeurt na de eindcheck en er wordt niets verstuurd. De eindbaas herhaalt dezelfde begrippen als nu, dus voor de terugblik (H3) verandert de conditie v1.2 niet merkbaar; klassen met deze versie herkennen we aan de datum 20261220 in de versie. Hoe lang een tweetal over de eindcheck doet (sec van `end` min sec van `lock`), rapporteren we zoals in afwijking 4.
+
+### Tijd (tijdmodel op de echte schermen, 20 december 2026)
+
+Drie synthetische tweetallen met de leestijden en denkstappen van het tijdmodel van afwijking 4 (factor 0,735), elk met 3 volgordes, op de echte schermen met een stilgezette klok, main tegen deze branch. Duur van de eindbaas (van Start tot het eindscherm):
+
+| tweetal | main | deze branch | verschil |
+|---|---|---|---|
+| snel (vwo, starttijd 100 s) | 168 tot 175 s, klok 59 tot 100 s, verslagen | 162 tot 167 s, klok zakt van 100 naar 39 tot 50 s, verslagen | 6 tot 8 s korter |
+| gemiddeld (starttijd 80 s) | 193 tot 227 s, 10 tot 12 leerlingen, tijd op | 205 tot 236 s, 12 tot 13 leerlingen, tijd op | per volgorde -4, +12 en +21 s: het tweetal komt 0 tot 2 leerlingen verder (een foute schuif of tijdlijn kost 5 s, een foute vraag waar of niet waar 15 s) |
+| traag (starttijd 60 s) | 157 tot 167 s, 6 leerlingen, tijd op | 163 tot 168 s, 6 leerlingen, tijd op | gelijk |
+
+Het venster van de eindbaas (klastijd plus de uitloop van hoogstens 3 minuten) verandert niet, dus de les wordt niet langer. Het snelle tweetal krijgt minder tijdbonus (45 in plaats van 89 tot 100 punten) en houdt dezelfde rang. Een traag tweetal haalt de tijdlijn en de schuif niet (dat gold ook voor de sorteervragen); het speelt de veegkaarten en de nepmail.
+
+### Beperking
+
+Getest met geautomatiseerde tests en het tijdmodel, niet met jongeren. Of vegen en de tijdlijn in een klas echt leuker zijn en of tweetallen de witte streep begrijpen, toont pas een speeltest. De punten 6 en 7 veranderen ook de eindbaas van Verzekerd v1.2.
+
+## 12. Route 18 versie 1.3 (CONCEPT, voorbereid 20 december 2026, niet besloten)
+
+- **Status: concept.** Dit is een voorstel, geen besluit. Olivier beslist of en wanneer versie 1.3 live gaat. Tot dan speelt elke klas versie 1.2 (afwijking 4 en 7). Branch `claude/route18-v13`, concept-PR.
+- **Nummer.** Afwijking 9 en 10 (vmbo en mbo) en 11 (nieuwe vormen in de eindbaas) staan op andere branches; deze afwijking heeft daarom nummer 12.
+- **Samen met afwijking 11.** De branch `claude/boss-interactie` (afwijking 11) is op 20 december 2026 in deze branch gemerged, zodat versie 1.3 de nieuwe eindbaas al heeft. Gaat 11 eerder live dan 12, dan is dat de 1.2 die klassen spelen; het reserveadres `route-18-v12/` moet dan opnieuw gekopieerd worden uit main op dat moment (lesdata en sjabloon), zodat het gelijk blijft aan wat klassen speelden. Besluit Olivier 12 zonder 11, dan moet de merge eruit.
+- **Versies in de logs:** `route-18-v1.3-20261220-` met de hash van data en sjabloon (sleutel `route-18` in `tools/lesfabriek/src/pages.json`). Elk event draagt zijn versie in de kolom `version`.
+- **Reserveadres:** versie 1.2 blijft bereikbaar op `route-18-v12/`, met precies de lesdata en het sjabloon van 1.2 (bevroren kopie: `src/engine/route-18-v12.html.tpl`, `src/lesdata/route-18-v12.json`) en dezelfde versie in de events (`route-18-v1.2-20261218-41d0707`). `noindex`, niet in de sitemap. De spelleiderskaart noemt dit adres als terugval. Het klasrapport leest een klas van 1.2 uit dit adres.
+- **Bron:** de beoordeling met rubric v1 van 20 december 2026 (`rubric-grade-route18-v12.md`, 63,6 van 100) en de prioriteiten van Olivier: ergens naartoe werken en weten wat er gebeurt, hoeveel je leert, of het ertoe doet.
+
+### Wat verandert (alleen bij de lesdata met het veld `v13`)
+
+1. **Drie doelen.** Op het startscherm en in de proloog: "Na deze les kun je" met drie doelen, zonder datum of regel (de startcheck blijft schoon). Bij elk briefje staat welk doel gehaald is. Op het eindscherm vinkt het tweetal zelf aan wat het nu kan. Niets daarvan wordt verstuurd.
+2. **Klastijd en Tijd!.** In de regel onder de kop staat de klastijd (24 minuten vanaf het eind van de startcheck, dezelfde klok die de eindbaas al gebruikt) en de richttijd van de zaak ("zaak 2 klaar bij 15:00"). Ligt een tweetal meer dan een minuut achter op de richttijd, dan staat er een korte tip. Op 1 minuut staat er "Nog 1 minuut!" (met een gong als geluid aan staat). Om 00:00 stopt de escape vanzelf met het scherm Tijd!; de knop daar is dezelfde als bij We stoppen, dus hetzelfde event `lock` met `opened: false`. De docent hoeft niet meer te zeggen dat iedereen moet stoppen; wie later begon, stopt met We stoppen.
+3. **Geluid.** Korte tonen bij goed, fout, een open slot, de open kast, Tijd! en een verslagen eindbaas, gemaakt in de browser (WebAudio, geen bestanden). Standaard staat het uit (besluit controlekamer 20 december 2026: 30 laptops tegelijk is te luid); een tweetal zet het aan met de knop Geluid (de keuze blijft als één vlag op het apparaat, `e18-geluid`). Op het bord staat geluid uit; met Geluid op het bord klinkt alleen een gong bij elke richttijd en bij 00:00. Met beweging uit bewegen de nieuwe onderdelen niet.
+4. **Minder tekst en minder scrollen.** Documenten als tabbladen (toetsenbord: pijltjes, Home en End); Controleer blijft onderaan in beeld, met Hint ernaast; bij de kaartjes van zaak 2 krijgt de puzzel meer breedte dan het document; knoppen minstens 44 px; per zaak minder woorden (alle tekst die een leerling in de zaak kan zien, zonder papier en docent): zaak 1 van 723 naar 563 (min 22 procent), zaak 2 van 1068 naar 942 (min 12 procent, of min 22 procent zonder de nieuwe nepmail), zaak 3 van 753 naar 676 (min 10 procent), zaak 4 van 820 naar 737 (min 10 procent). In zaak 1 noemen de mails nu zelf het diploma en de soort opleiding (geen inbox en kaart meer naast elkaar voor de eerste puzzel). Nieuwe puzzel-id `z1a-mails`, zodat de tabellen per vraag niet mengen; de antwoorden en het cijfer 4 blijven.
+5. **Voorbeeld en opbouw.** Elke zaak begint met een uitgewerkt voorbeeld (zaak 2: Lotte, was boven de kaartjes) en wat er op het spel staat. Elke puzzel heeft een niveau (opwarmer, pittig, expert voor de bonus). In zaak 2 komt de chat met Fenna nu eerst (opwarmer), dan de kaartjes.
+6. **Weet je nog?** voor elk tweetal, ook als het achterligt. Wie meer dan een halve minuut achterligt op de richttijd van de vorige zaak, krijgt een korte versie: één uitspraak en Klopt of Klopt niet. In puzzel 2 van zaak 1 en 3 staan de regels dicht ("probeer het eerst zonder"); na een fout gaan ze vanzelf open. Er wordt niets van verstuurd.
+7. **Nepmail voor iedereen.** Na zaak 2 stuurt Fenna een nepmail van "DUO" door; het tweetal tikt de 3 tekens van nep aan. Zonder ster, zonder straf, niets verstuurd. Stempel Oefening, geen logo, geen link, een Gmail-adres dat niet kan bestaan; bronnen per teken (duo.nl, fraudehelpdesk.nl, rijksoverheid.nl), dezelfde als de nepmail van de eindbaas.
+8. **Verhaal.** Bij de open kast staat wat het tweetal redde (alleen de zaken die het sloot) en een briefje van mevrouw Bakker.
+9. **Eindscherm in drie stappen, in de volgorde van de les** (zo ook op het docentenscherm en de spelleiderskaart). 1 wat jullie bereikten (rang, doelen afvinken, start- en eindcheck in één regel, eindbaas) met op hetzelfde scherm de feedback zoals voorheen (Hoe leuk, Hoeveel geleerd, Verstuur: geen klik nodig), 2 nabespreken (de vier stellingen van afwijking 7, Snel klaar?), 3 jouw plan (één regel op jezelf toepassen: je route, je examenjaar en je eigen aanmelddatum, met uitleg; dan een stap met een datum als plankaart om te printen of als pdf te bewaren). Is de aanmelddatum in het gekozen examenjaar al voorbij (datum van het apparaat), dan zegt het scherm dat en wat je dan doet; de plankaart neemt geen datum in het verleden aan. Plankaart, vinkjes en feedbackkeuzes blijven bij herladen staan: alleen in dit tabblad (sessionStorage, hooguit een uur), nooit verstuurd; een nieuwe start wist ze. Het papieren strookje blijft.
+10. **Docent.** "Klaar in 10 minuten" in vier stappen met één printpakket (`pilotpakket/route-18-printpakket.pdf`: spelleiderskaart, antwoorden, strookjes). Op het docentenscherm staat geen "kamer" of "het slot" meer waar leerlingen "zaak" en "archiefkast" zien. De projectiemodus blijft.
+11. **Terugblik.** Op de docentkant van de terugblik (`tools/terugblik-route-18.html`) een extra handopsteken na de vijf vragen: "Heb je je stap gedaan?", per leerling, alleen tellen, op papier. Het vak Getallen heeft er een kolom voor. De vijf vragen en hun telling veranderen niet.
+
+### Wat gelijk blijft
+
+- De start- en eindcheck (vorm A en B), byte voor byte; sha256 van het deel `check` in de pagina gelijk aan 1.0 tot en met 1.2.
+- De vorm van de events en de lijst met toegestane velden; er komt geen event en geen veld bij. `tools/e18_analyse.py` en de slotcode 4379 zijn niet veranderd.
+- Wat er wordt verstuurd. Nieuw op het apparaat: de vlag `e18-geluid` en, alleen in het tabblad en hooguit een uur, het eindscherm (`e18-endrun-route-18` in sessionStorage).
+- De andere lessen: Verzekerd v1.2 deelt het sjabloon; zonder het veld `v13` verandert er niets aan wat leerlingen daar zien (wel de versie in de events, omdat het sjabloon verandert).
+
+### Geen les op de toets
+
+`checkoverlap.py` vindt 0 woordgroepen van 5 of meer woorden uit een checkvraag, ook in de nieuwe teksten (doelen, voorbeelden, nepmail, plankaart, overdracht). `antwoordlengte.py --strikt`: in geen enkele meerkeuzevraag van de les is het goede antwoord het langste of het kortste. De overdracht (stap 3 van het eindscherm) en de nepmail komen na de eindcheck of gaan niet over een checkvraag; de korte versie van Weet je nog? is een uitspraak, geen checkvraag.
+
+### Gevolg voor de meting en hoe de analyse dit scheidt
+
+- **Tijd!** stopt de escape om 00:00 op het scherm. Tweetallen die eerder doorspeelden tot de docent stop zei, doen de eindcheck nu op tijd. Dat kan de eindcheck iets eerder laten vallen dan in 1.2. We rapporteren per versie de tijd tot het event `end` en het aandeel met beide checks.
+- **Weet je nog? voor iedereen** is extra ophalen vóór de eindcheck, ook voor trage tweetallen. Dat hoort bij de conditie 1.3; we vergelijken versies niet als effect.
+- **Minder tekst, voorbeeld, nepmail** veranderen de oefening vóór de eindcheck. Hoofdanalyse ongewijzigd over alle versies samen; per versie alleen beschrijvend, met dezelfde regel als afwijking 4 (minstens 3 klassen van 2 scholen).
+- **Plankaart en stap met datum:** de telling met handopsteken (afwijking 7) blijft de maat; de plankaart wordt niet gemeten.
+- **Feedback op stap 1:** de vragen en het event `pupil_feedback` zijn gelijk, maar de meeste tweetallen geven hun oordeel nu vóór de nabespreking (in 1.2 kon dat ook, onderaan het eindscherm). Doel: meer antwoorden (in december 4 van 11 tweetallen in één klas). Plezier en geleerd rapporteren we per versie beschrijvend, niet als effect.
+- **Terugblik:** de vraag "Heb je je stap gedaan?" is zelfrapportage met handopsteken, beschrijvend per klas, geen hypothese.
+
+### Fixes na de beoordeling van 20 december 2026 (68,4 van 100)
+
+De MOETs van `rubric-grade-route18-v13.md`: (1) "15 januari" werd in zaak 3, puzzel 1 op 1366 px afgekapt tot "15 janu": de datumrijen houden de smalle kolom van 1.2 en een datum breekt naar een nieuwe regel in plaats van af te kappen (test op 1366 px); (2) Jouw datum en de plankaart tonen nooit een datum in het verleden (zie 9); (3) de twee zinnen over de gift zijn voorwaardelijk en kloppen met het infoblad: "alleen nog een gift als ze binnen 10 jaar een diploma haalt" (zaak 2) en "niet meteen een gift" (zaak 4); (4) en (5) volgorde en feedback (zie 9); (6) herladen op het eindscherm (zie 9); (7) geluid standaard uit (zie 3). Start- en eindcheck, de vorm van de events, `tools/e18_analyse.py` en 4379 zijn niet veranderd.
+
+### Beperking
+
+Versie 1.3 is niet met jongeren gespeeld. Getest met geautomatiseerde tests en met het tijdmodel van de beoordeling (een sterk tweetal op een Chromebook en een traag tweetal met zwakke lezers op een telefoon). De klasvideo met stem is er nog niet; de proloog en de voorleestekst op de spelleiderskaart werken zonder video. Een speeltest met jongeren buiten de pilot is een voorwaarde voor de merge, zoals bij 1.2.
