@@ -93,8 +93,14 @@ def vorm_js():
     return f'// {KOP} Bron: het blok VORM uit tools/lesfabriek/src/engine/route-18-cycli.html.tpl, ongewijzigd.\n\'use strict\';\n{t[a:b]}\nwindow.VORM = VORM;\n'
 
 
+def vast(s):  # geen regeleinde tussen € en getal, of tussen dag en maand
+    s = re.sub(r'€ (?=\d)', '€\u00a0', s)
+    return re.sub(r'(\d) (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december|maanden|maand|weken|jaar)\b', '\\1\u00a0\\2', s)
+
+
 def data_js(L):
     def schoon(x):
+        if isinstance(x, str): return vast(x)
         if isinstance(x, dict): return {k: schoon(v) for k, v in x.items() if not k.startswith('_')}
         return [schoon(v) for v in x] if isinstance(x, list) else x
     D = schoon(L); t = 0; P = []

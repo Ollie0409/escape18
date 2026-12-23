@@ -56,7 +56,7 @@ for (const naam of ['sterk', 'zwak']) {
       if (!(await leeft())) return; await f(`${q.id}-klaar`); await lees('.fb,.regel small'); if (!(await leeft())) return; await tik('#verder');
     };
     for (const q of G.mis.steps) { if (await leeft()) await doe(q); }
-    const s1 = await S(), kl = s1.ph === 'tijd' ? null : t; await f(`r${n}-open`); let tu = false; if (kl && Pn.turbo && await p.locator('[data-a="turbo"]').count()) { await lees('.openk'); if (await p.locator('[data-a="turbo"]').count()) { await tik('[data-a="turbo"]'); await doe(G.mis.turbo); const s2 = await S(); tu = s2.turbo; if (n === 1) await f('r1-coach'); } }
+    const s1 = await S(), kl = s1.ph === 'tijd' ? null : t; await f(`r${n}-open`); let tu = false; if (kl && Pn.turbo && await p.locator('[data-a="turbo"]').count()) { await lees('.openk'); if (await p.locator('[data-a="turbo"]').count()) { await tik('[data-a="turbo"]'); await doe(G.mis.turbo); const s2 = await S(); tu = s2.turbo; if (n === 1) { await f('r1-coach'); await tik('[data-a="oefen"]'); await tik('[data-a="oefv"][data-v="0"]'); await f('r1-oefenen'); await tik('[data-a="oefx"]'); } } }
     if (!kl) await lees('.openk .fb,.openk .neem'); await tot(at('mis' + n) + D.plan.find(x => x[0] === 'mis' + n)[3]); R.m.push({ n, gok: gt, klaar: kl, turbo: tu, ster: (await S()).ster }); await tik('[data-a="ronde"]');
   }
   await tot(at('baas')); await f('baas-start'); await lees('.spel'); await tot(at('gevecht')); await denk(); await p.fill('#code', codes[5].filter(x => x[0] <= t).pop()[1]); await tik('#cgo'); let i = 0; const start = (await S()).b.p;

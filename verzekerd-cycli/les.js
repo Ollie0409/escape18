@@ -47,7 +47,7 @@
     const g = R().gok, x = S.gok[S.r], ok = x.a === g.right, z = x.z, f = S.fix[S.r];
     const h = ok ? (z ? 'Zeker, en goed!' : 'Goed gegokt. Nu weet je het.') : (z ? 'Jullie waren zeker. Toch zit het anders.' : 'Mis gegokt. Nu weet je het.');
     const fix = !ok && z ? `<div class="fix"><p><b>Hier leer je het meest van.</b> ${esc(g.fix.q)}</p><div class="twee">${g.fix.a.map((t, i) => `<button type="button" class="keus${f != null && i === g.fix.right ? ' goed' : ''}${f === i && i !== g.fix.right ? ' fout' : ''}" data-a="fix" data-v="${i}"${f === g.fix.right ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>${f != null ? `<p class="fb ${f === g.fix.right ? 'ok' : 'no'}" role="status">${f === g.fix.right ? '✓ Zo is het. Bij De Kleine Letter komt dit als eerste terug.' : '✗ Dat dachten jullie eerst. Kies de andere.'}</p>` : ''}</div>` : '';
-    return `<section class="card fbk ${ok ? 'ok' : 'no'}${!ok && z ? ' zeker' : ''}"><p class="eyebrow">Jullie gok</p><h1 id="kop" tabindex="-1">${esc(h)}</h1><p class="vgl">${ok ? '' : `<span class="was"><small>Jullie dachten</small>${esc(g.a[x.a])}</span>`}<span class="is"><small>Het is</small>${esc(g.a[g.right])}</span></p>${fix ? '' : `<p class="situ">${esc(g.why)}</p>`}${fix}
+    return `<section class="card fbk ${ok ? 'ok' : 'no'}${!ok && z ? ' herstel' : ''}"><p class="eyebrow">Jullie gok</p><h1 id="kop" tabindex="-1">${esc(h)}</h1><p class="vgl">${ok ? '' : `<span class="was"><small>Jullie dachten</small>${esc(g.a[x.a])}</span>`}<span class="is"><small>Het is</small>${esc(g.a[g.right])}</span></p>${fix ? '' : `<p class="situ">${esc(g.why)}</p>`}${fix}
       ${fix && f !== g.fix.right ? '' : `<button type="button" class="btn esc-go big" data-a="opdracht" id="verder">Naar de missie</button>`}</section>`;
   }
   const stappen = () => `<ol class="stappen" aria-label="Stappen">${M().steps.map((x, i) => `<li class="${S.ph === 'turbo' || i < S.k ? 'af' : i === S.k ? 'nu' : ''}"${i === S.k && S.ph !== 'turbo' ? ' aria-current="step"' : ''}><b>${i + 1}</b> ${esc(x.short)}</li>`).join('')}<li class="${S.ph === 'turbo' ? 'nu' : ''}"><b>★</b> Turbo</li></ol>`;
@@ -81,10 +81,16 @@
   function openS() {
     const tijd = S.ph === 'tijd', t = !tijd && !S.turbo && S.end > now(), l = S.r === 3;
     return `<section class="card openk"><div class="brk" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="s1" d="M4 3h15l-5 12 6 8-6 9 4 10Q6 36 4 24z"/><path class="s2" d="M22 3h14v21q-2 12-14 18l-3-10 6-9-6-8z"/></svg></div><h1 id="kop" tabindex="-1">${tijd ? 'Tijd! Het schild breekt toch.' : `Schild ${S.r + 1} is gebroken!`}</h1>${S.laatst ? fb(S.laatst) : ''}
-      ${t ? `<div class="turbo"><p><b>Nog tijd over?</b> De Turbo geeft een bonusster.</p><button type="button" class="btn esc-go" data-a="turbo">Doe de Turbo</button></div>` : !tijd && S.end > now() ? '<div class="turbo coach"><p><b>Word coach.</b> Zit een ander tweetal vast? Vraag: welke regel hoort hierbij? Zeg niet het antwoord. Niemand vast? Bedenk een strikvraag over deze regels, voor straks bij het nabespreken.</p></div>' : ''}
+      ${t ? `<div class="turbo"><p><b>Nog tijd over?</b> De Turbo geeft een bonusster.</p><button type="button" class="btn esc-go" data-a="turbo">Doe de Turbo</button></div>` : !tijd && S.end > now() ? '<div class="turbo coach"><p><b>Word coach.</b> Zit een ander tweetal vast? Vraag: welke regel hoort hierbij? Zeg niet het antwoord.</p><button type="button" class="btn esc-go" data-a="oefen">Niemand vast? Oefen voor De Kleine Letter</button></div>' : ''}
       <h2 class="h3">Dit neem je mee</h2>${neem()}<div class="row"><button type="button" class="btn ${t ? 'ghost' : 'esc-go'} big" data-a="ronde">${l ? 'Naar De Kleine Letter' : `Naar gok ${S.r + 2}`}</button></div></section>`;
   }
+  // voor snelle tweetallen: oefenvragen uit de rondes tot nu toe, zonder punten, tot de missieklok op 0 staat
+  function oefen() {
+    const L = D.boss.items.filter(x => x.r <= S.r + 1), o = S.oef, it = L[o.i % L.length], v = o.v;
+    return `<section class="card misk"><p class="terugb">Oefenen · zonder punten</p><h1 class="bq" id="kop" tabindex="-1">${esc(it.q)}</h1><div class="opties ${it.o.length === 3 ? 'drieo' : 'tweeo'}">${it.o.map((t, j) => `<button type="button" class="optie${v != null && j === it.c ? ' goed' : ''}${v === j && j !== it.c ? ' fout' : ''}" data-a="oefv" data-v="${j}"${v != null ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>${v != null ? fb({ ok: v === it.c, t: it.w }) : ''}<div class="row">${v != null ? '<button type="button" class="btn esc-go" data-a="oefn" id="verder">Volgende</button>' : ''}<button type="button" class="btn ghost" data-a="oefx">Stop met oefenen</button></div></section>`;
+  }
   function mis() {
+    if (S.oef) return oefen();
     if (S.open) return openS();
     if (S.ph === 'fb') return feedback();
     const q = stap(), s = st();
@@ -131,7 +137,7 @@
     S.code = { fout: 0, wacht: 0, msg: '', vraag: null }; const end = now() - al + Math.max(SLOT, sec(n) - slot * SLOT - SLOT / 2) * 1000;
     if (n === 5) { S.r = 3; S.klaar = [0, 1, 2, 3]; return vecht(end); }
     for (let i = S.r; i < n - 1; i++) if (!S.klaar.includes(i)) S.klaar.push(i);
-    const x = S.gok[n - 1]; Object.assign(S, { v: 'mis', r: n - 1, k: 0, end, open: false, turbo: false, laatst: null, spiek: false, ph: x && x.z != null ? 'fb' : 'stap' }); teken(true);
+    const x = S.gok[n - 1]; Object.assign(S, { v: 'mis', oef: null, r: n - 1, k: 0, end, open: false, turbo: false, laatst: null, spiek: false, ph: x && x.z != null ? 'fb' : 'stap' }); teken(true);
   }
 
   // ----- antwoorden -----
@@ -165,7 +171,7 @@
   }
   function verderStap() { S.laatst = null; if (S.ph === 'turbo') { S.turbo = true; return openen(); } if (S.k < M().steps.length - 1) { S.k++; S.ph = 'stap'; return teken(true); } openen(); }
   function openen() { S.ph = 'open'; S.open = true; if (!S.klaar.includes(S.r)) S.klaar.push(S.r); teken(true); }
-  function ronde() { if (S.r < 3) { S.r++; Object.assign(S, { v: 'gok', ph: '', open: false, laatst: null, end: 0 }); } else Object.assign(S, { v: 'baas0', ph: '', open: false, end: 0 }); teken(true); }
+  function ronde() { if (S.r < 3) { S.r++; Object.assign(S, { v: 'gok', ph: '', oef: null, open: false, laatst: null, end: 0 }); } else Object.assign(S, { v: 'baas0', ph: '', open: false, end: 0 }); teken(true); }
 
   // ----- de baas -----
   let bt = 0;
@@ -182,7 +188,7 @@
 
   function tick() {
     if (S.v === 'mis' && !S.open) { const l = (S.end - now()) / 1000, e = document.getElementById('klok'); if (e) { const t = mmss(l); if (e.textContent !== t) e.textContent = t; e.classList.toggle('laag', l <= 30); } if (l <= 0) { S.laatst = null; S.spiek = false; S.ph = S.ph === 'turbo' ? 'open2' : 'tijd'; S.open = true; if (!S.klaar.includes(S.r)) S.klaar.push(S.r); teken(true); zeg('Tijd! Kijk naar het bord.'); } }
-    else if (S.v === 'mis' && S.open && S.ph === 'open' && now() >= S.end) { S.ph = 'open2'; teken(); }
+    else if (S.v === 'mis' && S.open && S.ph === 'open' && now() >= S.end) { S.ph = 'open2'; S.oef = null; teken(); }
     else if (S.v === 'baas') { const b = S.b, l = (b.end - now()) / 1000, e = document.getElementById('klok'); if (l <= 0) return uitslag(); if (e) { const t = mmss(l); if (e.textContent !== t) e.textContent = t; } const k = document.getElementById('baask'); if (k && dubbel() && !k.classList.contains('x2')) { k.classList.add('x2'); document.getElementById('x2l').hidden = false; zeg('Laatste 45 seconden: alles telt dubbel.'); }
       if (b.fout && now() >= b.fout.tot) { b.fout = null; b.i++; b.n++; teken('#kop'); } }
     if (S.code.wacht) { const l = Math.ceil((S.code.wacht - now()) / 1000), e = document.getElementById('cw'); if (l <= 0) { S.code.wacht = 0; S.code.msg = ''; teken('#code'); } else if (e) e.textContent = l; }
@@ -206,6 +212,7 @@
     if (a === 'vs-step') { const s = st(); if (s.klaar) return; s.w = V.sliderStep(stap(), s.w, Number(v)); V.sliderShow(stap(), s.w, SO(stap())); return bewaar(); }
     if (a === 'verder') return verderStap(); if (a === 'ronde') return ronde();
     if (a === 'turbo') { S.ph = 'turbo'; S.open = false; return teken(true); }
+    if (a === 'oefen') { S.oef = { i: 0, v: null }; return teken(true); } if (a === 'oefv' && S.oef) { S.oef.v = +v; return teken('#verder'); } if (a === 'oefn' && S.oef) { S.oef = { i: S.oef.i + 1, v: null }; return teken(true); } if (a === 'oefx') { S.oef = null; return teken(true); }
     if (a === 'spiek') { const q = stap(); if (!q.recall) S.peek[q.id] = true; S.spiek = true; return teken(true); } if (a === 'spiekdicht') { S.spiek = false; return teken('#kop'); }
     if (a === 'baas') return slaan(+v); if (a === 'doen') { S.v = 'doen'; return teken(true); } if (a === 'klaar') { S.v = 'klaar'; return teken(true); }
     if (a === 'opnieuw') { S = nieuw(); return teken(true); }
@@ -214,7 +221,7 @@
   app.addEventListener('input', ev => { if (ev.target.id !== 'vcrange') return; const s = st(); if (s.klaar) return; s.w = Number(ev.target.value); V.sliderShow(stap(), s.w, SO(stap())); bewaar(); });
   document.addEventListener('keydown', ev => {
     if (S.spiek && ev.key === 'Escape') { S.spiek = false; return teken('#kop'); } if (ev.target.closest && ev.target.closest('input')) return;
-    if (S.v === 'mis' && !S.open && S.ph !== 'fb') { const q = stap(); if (q.kind === 'veeg' && !st().klaar && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) { ev.preventDefault(); kaart(ev.key === 'ArrowLeft' ? q.left[0] : q.right[0]); } if (q.kind === 'kies' && !st().klaar && q.buckets[+ev.key - 1]) kaart(q.buckets[+ev.key - 1][0]); }
+    if (S.v === 'mis' && !S.open && !S.oef && S.ph !== 'fb') { const q = stap(); if (q.kind === 'veeg' && !st().klaar && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) { ev.preventDefault(); kaart(ev.key === 'ArrowLeft' ? q.left[0] : q.right[0]); } if (q.kind === 'kies' && !st().klaar && q.buckets[+ev.key - 1]) kaart(q.buckets[+ev.key - 1][0]); }
     else if (S.v === 'baas' && S.b && !S.b.fout && /^[123]$/.test(ev.key)) { const it = D.boss.items[S.b.rij[S.b.i % S.b.rij.length]]; if (it.o[+ev.key - 1] != null) slaan(+ev.key - 1); }
   });
   V.swipeInit(app, (v, el) => { if (S.v === 'mis' && !S.open) kaart(v, el); });
