@@ -226,7 +226,7 @@ test('MOET 4: a pair that gets 12 of the 16 right beats the boss; 11 is "De rij 
   }
 });
 
-test('pause stops the clock and hides the item; the boss ends at 0:00 with "De tijd is op!", the record stays on this device', async ({ page, context }) => {
+test('pause stops the clock and hides the item; the boss ends at 0:00 with "De tijd is op. Goed gewerkt!", the record stays on this device', async ({ page, context }) => {
   const { p, L } = await toBoss(page, context, { clock: true });
   await p.locator('#bossgo').click(); await p.clock.pauseAt(await pnow(p) + 500);
   const c = await clockS(p);
@@ -239,7 +239,7 @@ test('pause stops the clock and hides the item; the boss ends at 0:00 with "De t
   expect(await clockS(p)).toBe(c);
   await p.clock.runFor((c + 2) * 1000);
   expect(await kind(p)).toBe('end');
-  await expect(p.locator('#bossh')).toHaveText('De tijd is op!');
+  await expect(p.locator('#bossh')).toHaveText('De tijd is op. Goed gewerkt!'); await expect(p.locator('#bossrank, #bossrec, #bossfinal')).toHaveCount(0); // r4: nobody helped, so the friendly ending
   const S = await p.evaluate(() => window.E18_BOSS_SCORE);
   expect(S.reason).toBe('time'); expect(S.score).toBe(0);
   // a second play: a better score becomes the record on this device
@@ -250,7 +250,7 @@ test('pause stops the clock and hides the item; the boss ends at 0:00 with "De t
   await expect(p.locator('.bx-signs li.missed')).toHaveCount(5);
   await p.locator('#bossmailnext').click(); await p.clock.runFor(200000);
   expect(await kind(p)).toBe('end');
-  await expect(p.locator('#bossrec')).toContainText('Nieuw record');
+  await expect(p.locator('#bossh')).toHaveText('De tijd is op. Goed gewerkt!'); await expect(p.locator('#bossrec, #bossrank')).toHaveCount(0); // r4: still the lowest rank, so no record on the screen; it is stored below
   const rec = await p.evaluate(() => JSON.parse(localStorage.getItem('e18-boss-best-route-18')));
   expect(rec).toEqual({ v: 1, best: (await p.evaluate(() => window.E18_BOSS_SCORE)).score });
   expect(rec.best).toBe(40); // 10 + 10 + 20: the third right in a row counts double

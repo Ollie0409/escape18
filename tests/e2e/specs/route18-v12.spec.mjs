@@ -472,7 +472,7 @@ test('public texts follow v1.2: les/route-18.html from the lesson data; the priv
   expect(txt).not.toContain('basisbeurs een gift');
   expect(txt).toContain('beurs van dat jaar een gift');
   expect(txt).toContain('Studiejaar hbo en universiteit');
-  expect(R['z3-aanmelden'].rules.lines.find(l => l[0] === 'r4')[1]).toContain('meestal geen recht meer op toelating');
+  expect(R['z3-aanmelden'].rules.lines.find(l => l[0] === 'r4')[1]).toMatch(/[Mm]eestal geen recht meer op toelating/);
   expect(R['z1-kiezen'].questions[0].buckets.map(b => b[1])).toEqual(['Eerst een omweg', 'Juiste diploma']); // v1.3: swipe, left is the detour
   expect(R['z4-kijken'].docs.hbo.facts.some(f => f[1] === 'Open dag' && f[2] === 'zaterdag 13 februari 2027')).toBe(true);
   expect(JSON.stringify(src)).not.toMatch(/mist geen plek/);

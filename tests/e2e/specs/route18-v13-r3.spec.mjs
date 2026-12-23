@@ -174,7 +174,7 @@ test('one new game rule per case; the start screen has three rules; a plan to re
   await p.locator('input[name="v13found"][value="al"]').check(); await p.locator('form[data-v13form="look"] button[type="submit"]').click();
   await p.locator('#v13when').fill('2027-04-02'); await p.locator('input[name="v13place"][value="thuis"]').check(); await p.locator('form[data-v13form="plan"] button[type="submit"]').click();
   await expect(p.locator('#v13planerr')).toContainText('na jouw laatste aanmelddag'); await expect(p.locator('#v13planerr')).toContainText('1 april 2027');
-  await p.locator('input[name="v13step"][value="open"]').check(); await p.locator('form[data-v13form="plan"] button[type="submit"]').click(); await expect(p.locator('#v13cardw')).toContainText('Meld je dus eerder aan');
+  await p.locator('input[name="v13step"][value="open"]').check(); await p.locator('input[name="v13place"][value="bij de opleiding"]').check(); await p.locator('form[data-v13form="plan"] button[type="submit"]').click(); await expect(p.locator('#v13cardw')).toContainText('Meld je dus eerder aan');
 });
 
 test('phone: the header and the next line take at most a third of the screen (360 px)', async ({ context }) => {

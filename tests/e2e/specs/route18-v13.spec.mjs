@@ -48,7 +48,7 @@ async function toView(p, L, sel, opts = {}) {
 // Doe het nu (step 3 of the end screen): the pupil's own date, the look-up, the plan
 async function doTr(p, route, year, date) { await p.locator(`input[name="v13route"][value="${route}"]`).check(); await p.locator(`input[name="v13year"][value="${year}"]`).check(); await p.locator(`input[name="v13date"][value="${date}"]`).check(); await p.locator('form[data-v13form="tr"] button[type="submit"]').click(); }
 async function doLook(p, found) { await p.locator('#v13tolook').click(); await p.locator(`input[name="v13found"][value="${found}"]`).check(); await p.locator('form[data-v13form="look"] button[type="submit"]').click(); }
-async function doPlan(p, when, { where = '', time, place = 'thuis' } = {}) { await p.locator('#v13when').fill(when); if (where) await p.locator('#v13where').fill(where); if (time) await p.locator('#v13time').fill(time); await p.locator(`input[name="v13place"][value="${place}"]`).check(); await p.locator('form[data-v13form="plan"] button[type="submit"]').click(); }
+async function doPlan(p, when, { where = '', time, place = 'bij de opleiding' } = {}) { await p.locator('#v13when').fill(when); if (where) await p.locator('#v13where').fill(where); if (time) await p.locator('#v13time').fill(time); await p.locator(`input[name="v13place"][value="${place}"]`).check(); await p.locator('form[data-v13form="plan"] button[type="submit"]').click(); }
 
 // ---------- what is measured: byte for byte ----------
 test('v1.3 keeps the start and end check byte for byte, lock code 4379, the event whitelist and the analysis; version route-18-v1.3-', async ({ page }) => {
@@ -231,11 +231,11 @@ test('documents as tabs (arrow keys, Home, End); Toon waar het staat opens the r
       const clipped = await p.evaluate(() => [...document.querySelectorAll('#app .opt span')].filter(e => e.getClientRects().length && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim() + ' ' + e.clientWidth + '<' + e.scrollWidth));
       expect(clipped, Q.id).toEqual([]);
       const ok = p.locator('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"]').first();
-      if (Q.layout === 'lijn') { // the buttons would cover the dates, so they stick only once every card stands on the line (23 Dec 2026)
+      if (Q.layout === 'lijn') { // the buttons would cover the dates and the cards, so they never stick here (23 Dec 2026)
         await expect(p.locator('.v13-conf')).not.toHaveClass(/v13-stick/);
         const hit = await p.evaluate(() => [...document.querySelectorAll('.vl-pin')].map(e => { e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(), x = document.elementFromPoint(b.left + b.width / 2, b.bottom - 14); return !!x && (x === e || e.contains(x)); })); expect(hit).toEqual(hit.map(() => true));
         for (const [i] of Q.items) { await p.locator(`[data-act="zl-pick"][data-v="${i}"]`).click(); await p.locator(`[data-act="zl-put"][data-v="${Q.correct[i]}"]`).click(); }
-        await expect(p.locator('.v13-conf')).toHaveClass(/v13-stick/);
+        await expect(p.locator('.v13-conf')).not.toHaveClass(/v13-stick/); // r4: never sticky on the time line (it covered placed cards at 768 px)
       }
       if (await ok.count()) { const b = await ok.boundingBox(); expect(b.y + b.height, Q.id).toBeLessThanOrEqual(768 + 1); }
       if (await p.locator('[role="tablist"]').count()) {
@@ -338,7 +338,7 @@ test('the open cabinet shows what the pair saved; the end screen comes in three 
   await doLook(p, 'dag'); await expect(p.locator('input[name="v13step"][value="open"]')).toBeChecked();
   await p.locator('form[data-v13form="plan"] button[type="submit"]').click(); await expect(p.locator('#v13planerr')).toContainText('een dag, een tijd en een plek');
   await doPlan(p, '2030-02-13', { where: 'HBO-ICT' });
-  await expect(p.locator('#v13card')).toContainText('Naar een open dag'); await expect(p.locator('#v13card')).toContainText('woensdag 13 februari 2030, 16:00 uur, thuis'); await expect(p.locator('#v13card')).toContainText('15 januari 2029');
+  await expect(p.locator('#v13card')).toContainText('Naar een open dag'); await expect(p.locator('#v13card')).toContainText('woensdag 13 februari 2030, 16:00 uur, bij de opleiding'); await expect(p.locator('#v13card')).toContainText('15 januari 2029');
   await expect(p.locator('[data-act="print-plan"]')).toBeVisible();
   // kept in this tab only (sessionStorage), never in localStorage, never sent; a reload brings step 3 and the card back, the feedback is not sent again
   const local = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage)));
@@ -543,9 +543,9 @@ test('eindbaas: double points in the sprint; the board: class intro without a da
   await page.locator('[data-v13m="intro"]').click(); for (const x of L.v13.intro) expect(x.big + ' ' + x.sub).not.toMatch(/januari|april|\bmei\b|februari|studielink|numerus|gift|terugbetal/i);
   await expect(page.locator('#v13kinh')).toHaveText(L.v13.intro[0].big); await page.locator('[data-v13k="next"]').click(); await expect(page.locator('#v13kinh')).toHaveText(L.v13.intro[1].big);
   await page.keyboard.press('Escape'); await page.locator('[data-v13m="berg"]').click(); const hp = page.locator('.v13-hp b'); await expect(hp).toHaveText('nog 192 van 192'); await expect(page.locator('#v13bp')).toHaveCount(0); // hands only: nobody calls out a score
-  await page.locator('[data-v13b="s0"][data-d="1"]').click(); await expect(hp).toHaveText('nog 188 van 192'); await page.locator('[data-v13b="k"][data-d="1"]').click(); await page.locator('[data-v13b="b"][data-d="1"]').click(); await expect(hp).toHaveText('nog 180 van 192');
-  await page.locator('[data-v13b="b"][data-d="-1"]').click(); await expect(hp).toHaveText('nog 184 van 192');
-  await page.locator('#v13bh').fill('24'); await page.keyboard.press('Enter'); await expect(hp).toHaveText('nog 160 van 192');
-  await page.reload(); await expect(hp).toHaveText('nog 160 van 192');
+  await page.locator('[data-v13b="s0"][data-d="1"]').click(); await expect(hp).toHaveText('nog 190 van 192'); await page.locator('[data-v13b="k"][data-d="1"]').click(); await page.locator('[data-v13b="b"][data-d="1"]').click(); await expect(hp).toHaveText('nog 186 van 192');
+  await page.locator('[data-v13b="b"][data-d="-1"]').click(); await expect(hp).toHaveText('nog 188 van 192');
+  await page.locator('#v13bh').fill('3'); await page.keyboard.press('Enter'); await expect(hp).toHaveText('nog 94 van 192'); // half of what is left: 3 of the 6 hands it takes
+  await page.reload(); await expect(hp).toHaveText('nog 94 van 192');
   await page.locator('[data-v13m="doe"]').click(); await expect(page.locator('#v13dclock')).toHaveText('08:00'); await page.locator('#v13dorun').click(); await expect(page.locator('#v13dclock')).toHaveText(/07:5\d/);
 });

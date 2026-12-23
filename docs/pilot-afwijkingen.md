@@ -460,6 +460,19 @@ Na de onafhankelijke beoordeling van de tweede ronde (69,5 van 100, NO-GO). Gaat
 
 Elk tweetal begint op tijd aan de eindcheck en speelt een eindbaas. In het snelle tempo opent ook het traagste tweetal de kast. In het stresstempo opent het traagste tweetal hem niet, en is het langzame tweetal rond lesminuut 32 klaar met stap 1: de docent begint dan al met de Papierberg.
 
+### Vierde ronde (23 december 2026, branch `claude/route18-v13-r3`)
+
+Na de onafhankelijke beoordeling van de derde ronde (72,8 van 100). Gaat boven de punten hierboven waar die iets anders zeggen. Start- en eindcheck, de vorm van de events, `tools/e18_analyse.py` en 4379 zijn niet veranderd; er wordt niets nieuws verstuurd.
+
+- **Papierberg.** Het laatste deel valt pas bij de handen met een stap met een datum (nodig: de helft van het aantal tweetallen). De klasintro, de docenttekst en de spelleiderskaart zeggen hetzelfde.
+- **Eindbaas.** Een tweetal op de laagste rang dat hem niet verslaat, leest een vriendelijk eind: geen punten, rang of record. Nog eens spelen kan.
+- **De wachtrij.** Wie vroeg klaar is, krijgt eerst drie leerlingen, direct onder de kast.
+- **Scherm.** Een meter in de kop (sloten en goud). Minder woorden in zaak 1 en 3. Op een telefoon is het document ingeklapt. Per puzzel een voorleesknop, alleen met een Nederlandse stem op het apparaat. Zaak 4 puzzel 1 is kaartje voor kaartje tikken (zelfde antwoorden, zelfde event). De knoppen van de tijdlijn plakken niet meer.
+- **Doe het nu.** Een open dag met plek "thuis" wordt niet aangenomen.
+- **Spelleiderskaart.** De voorkant is genoeg om de les te geven; de achterkant is naslag.
+- **Tijdmodel.** Snel (x 0,6): elk tweetal opent de kast; stap 1 klaar rond 15:20 tot 16:20 (sterk), 22:25 tot 23:05 (gemiddeld), 23:35 (traag), 24:00 tot 24:30 (heel traag). Stress (x 1): het heel trage tweetal opent de kast niet (ook niet in de derde ronde); het trage tweetal opende hem in 1 van 2 runs niet (derde ronde: wel). Oorzaak volgens het model: zaak 1 is korter, waardoor zo'n tweetal minder vaak de korte zaak 2 krijgt. Een model, geen meting.
+- **Gevolg voor de meting.** Minder tekst vóór de eindcheck verandert de oefening; per versie alleen beschrijven.
+
 ### Beperking
 
 Versie 1.3 is niet met jongeren gespeeld. Getest met geautomatiseerde tests en met het tijdmodel van de beoordeling (een sterk tweetal op een Chromebook en een traag tweetal met zwakke lezers op een telefoon). De klasvideo met stem is er nog niet; de proloog en de voorleestekst op de spelleiderskaart werken zonder video. Een speeltest met jongeren buiten de pilot is een voorwaarde voor de merge, zoals bij 1.2.
