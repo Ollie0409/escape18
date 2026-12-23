@@ -3,7 +3,7 @@
 
   python3 tools/lesfabriek/doe_bord.py [--check]
 
-Uit de lesdata (src/lesdata/<slug>.json, velden cycli en doe) komen <slug>/bord.html en <slug>/bord-data.js. De tekeningen van papieren en telefoons staan
+Uit de lesdata (src/lesdata/<slug>.json, velden cycli en doe) komen <slug>/bord.html, <slug>/bord-data.js en de A4 voor de docent (tools/spelleiderskaart-<slug>.html). De tekeningen van papieren en telefoons staan
 een keer in src/engine/doe.html.tpl, tussen 'objecten begin' en 'objecten end': hieruit komen assets/doe/objecten.js en objecten.css voor het bord, zodat
 het bord en de laptop hetzelfde tonen. assets/doe/bord.js en bord.css zijn met de hand geschreven. --check: schrijft niets, exit 1 als een bestand afwijkt.
 Controleert ook: elke briefing duurt hooguit 60 seconden (130 woorden per minuut plus 8 seconden gokken), geen gedachtestreepjes, hooguit 2 zinnen per beeld
@@ -73,7 +73,49 @@ def bord(slug):
 </html>
 '''
     h = h.replace('<span class="sr"> brieven</span></p>', '<span class="sr"> brieven</span></p><div class="b-meter" aria-hidden="true"><div><i id="meterb"></i></div></div>')
-    return {f'{slug}/bord.html': h, f'{slug}/bord-data.js': js}, fout, out
+    return {f'{slug}/bord.html': h, f'{slug}/bord-data.js': js, f'tools/spelleiderskaart-{slug}.html': a4(slug, L, out)}, fout, out
+
+
+def a4(slug, L, out):
+    """De A4 voor de docent, een kant: tools/spelleiderskaart-<slug>.html (de pdf maakt tools/html2pdf.py)."""
+    T = {k: f'{t // 60}:{t % 60:02d}' for k, t, _, _ in out}; C = L['cycli']; vmbo = 'vmbo' in slug
+    rij = lambda t, h, x: f'<tr><th>{t}</th><td><b>{h}</b> {x}</td></tr>'
+    st = ' '.join(f'{i}. {q} <b>{"Klopt" if j else "Klopt niet"}.</b>' for i, (q, _, j) in enumerate(C['debrief'], 1))
+    sporen = ', '.join(x['label'].lower().replace('digid', 'DigiD').replace('yara', 'Yara') for x in L['doe']['sporen'])
+    rijen = ''.join([rij(T['intro'], 'De Stapel.', 'Druk op Start de les. Het bord vertelt het verhaal. Laptops nog dicht.'),
+                     rij(T['login'], 'Laptop open.', 'Met z\'n tweeën. Klascode staat op het bord. Links leest, rechts tikt.'),
+                     rij(T['startcheck'], 'Startcheck.', 'Geen hints. Zeg: "Weet je het niet? Gok gerust."'),
+                     rij(T['brief1'] + ' tot ' + T['kast'], 'Vier keer gok, kijk, doe.', 'Lees de zinnen op het bord voor (60 seconden). Bij de gok: vingers op, dan spatie. Tweetallen typen de startcode en spelen de missie. '
+                         'Op 0:00 gaat het bord zelf verder. Dan: <b>"Slot zelf open? Hand omhoog."</b> Tel met pijl omhoog en omlaag, druk op spatie: brieven vliegen van De Stapel.'),
+                     rij(T['kast'], 'De kast.', 'De planner op het bord geeft de volgorde. Lees de code niet voor.'), rij(T['eindcheck'], 'Eindcheck.', 'Geen hints.'),
+                     rij(T['eindbaas'], 'Eindbaas en uitslag.', 'Stopt vanzelf. Daarna: hand omhoog wie er 5 of meer hielp.'),
+                     rij(T['doe'], '<span class="y">Doe het nu.</span>', f'<b>Dit slaat u nooit over.</b> Telefoons aan. Iedereen kiest: {sporen}. Loop rond, maar kijk niet op schermen. Help met vragen, niet met gegevens. Niet gelukt? Dan kiest de leerling een dag en maakt een foto van de kaart. Tel daarna de handen: de laatste brieven gaan weg.'),
+                     rij(T['praat'], 'Napraten.', f'1 vinger klopt, 2 klopt niet. {st}'), rij(T['slot'], 'Einde.', 'Foto van je kaart. Loopt de les uit? Sla het napraten over.')])
+    return f'''<!doctype html>
+<!-- De A4 voor de docent, versie {L['lessonVersion']}. Gemaakt door tools/lesfabriek/doe_bord.py: niet met de hand wijzigen.
+     Pdf: python3 tools/html2pdf.py tools/spelleiderskaart-{slug}.html pilotpakket/{slug}-spelleiderskaart.pdf -->
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Docent-A4 {L['title']} | Escape 18</title><style>
+@font-face{{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}}
+@font-face{{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}}
+@font-face{{font-family:'Archivo';font-weight:100 900;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}}
+@page{{size:A4;margin:12mm 14mm 13mm}}*{{box-sizing:border-box}}body{{margin:0;font:10.6pt/1.34 'Atkinson Hyperlegible',Arial,sans-serif;color:#10262f}}
+.hd{{display:flex;align-items:center;gap:3mm;border-bottom:.7mm solid #036b66;padding-bottom:2mm}}.badge{{width:9mm;height:9mm;border-radius:2.2mm;background:#f2b43c;color:#2a1d00;font:800 12pt/9mm Archivo,Arial,sans-serif;text-align:center}}
+h1{{font:800 17pt/1.1 Archivo,Arial,sans-serif;margin:0}}.r{{margin-left:auto;text-align:right;font-size:9pt}}h2{{font:800 12pt/1.2 Archivo,Arial,sans-serif;color:#036b66;margin:4mm 0 1mm}}
+table{{width:100%;border-collapse:collapse}}th{{width:25mm;text-align:left;vertical-align:top;font:800 10.4pt/1.34 Archivo,Arial,sans-serif;color:#036b66;padding:1.3mm 0}}td{{padding:1.3mm 0;border-bottom:.2mm solid #c5d3d6}}th{{border-bottom:.2mm solid #c5d3d6}}
+.y{{background:#f2b43c;padding:0 1.4mm;border-radius:1mm}}ul{{margin:0;padding-left:4.6mm}}li{{margin:.6mm 0}}.c{{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}}.no{{margin-top:4mm;padding:2mm 3mm;border:.4mm solid #a3313a;border-radius:2mm}}
+</style></head><body>
+<div class="hd"><div class="badge">18</div><h1>{L['title']}</h1><div class="r">Docent-A4, versie {L['lessonVersion']}. 45 minuten.<br>{'Vmbo 3 en 4, mbo 2' if vmbo else 'Mbo 2 en 3 (ook 4), vmbo 3 en 4'}. Taal: B1 of lager.</div></div>
+<h2>Vooraf, 5 minuten</h2>
+<ul><li>Zeg een dag eerder: <b>neem je telefoon mee, opgeladen</b>{'' if vmbo else ' (en zorg dat je bij je loonstrook kunt)'}. U hoeft niets te printen.</li>
+<li>Open <b>ollie0409.github.io/escape18/{slug}/#docent</b>. Kies Ja of Nee bij delen en druk op Start de les. Open daarna <b>het klasbord</b> op de computer van het digibord.</li>
+<li>Vul op het bord het aantal tweetallen in. Kies of het bord voorleest of u zelf. Alle zinnen staan op het bord.</li></ul>
+<h2>De les</h2>
+<table>{rijen}</table>
+<div class="c"><div><h2>Knoppen op het bord</h2><ul><li><b>Spatie</b>: verder. <b>Pijl links en rechts</b>: fase terug of vooruit.</li><li><b>Pijl omhoog en omlaag</b>: handen tellen.</li><li><b>V</b>: bord leest voor. <b>M</b>: geluid. <b>P</b>: pauze. <b>F</b>: volledig scherm.</li></ul></div>
+<div><h2>Als het anders loopt</h2><ul><li><b>Lezen gaat traag?</b> Bij elke tekst staat een luidspreker. Of zet Voorlezen aan op de laptop.</li><li><b>Bord valt uit?</b> De vier startcodes staan op het docentscherm.</li><li><b>Startcode werkt niet?</b> Controleer de klascode op de laptop.</li><li><b>Loopt het vast?</b> De oude versie staat op ollie0409.github.io/escape18/{slug}-v11/.</li></ul></div></div>
+<div class="no"><b>Niet doen:</b> vragen hoe het thuis zit of wat iemand verdient. Meekijken op een telefoon. Een antwoord of de code voorzeggen. Een verzekeraar aanraden.</div>
+</body></html>
+'''
 
 
 def objecten():

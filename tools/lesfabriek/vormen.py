@@ -9,7 +9,7 @@
                                                           style-src hashes of the template's CSP meta to its inline <style> blocks
 
 The source lives in one place (src/vormen/); a template holds a copy, so the engine hash in the event version covers the forms and the page needs no
-extra file or CSP source. A new lesson engine (for example zaken.html.tpl for vmbo and mbo) runs `sync` once and wires the views to its own state.
+extra file or CSP source. A new lesson engine (for example doe.html.tpl for vmbo and mbo) runs `sync` once and wires the views to its own state.
 """
 import sys, os, re, hashlib, base64, glob
 

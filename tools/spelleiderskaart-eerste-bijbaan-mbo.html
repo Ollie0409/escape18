@@ -1,91 +1,24 @@
 <!doctype html>
-<!-- Template for pilotpakket/eerste-bijbaan-mbo-spelleiderskaart.pdf: the teacher's one A4 for Je eerste baan (mbo) v1.2 "Het spreekuur van de stagecoach"
-     (concept-afwijking 10, docs/pilot-afwijkingen.md), made like the cards of Route 18 v1.2 and Verzekerd v1.2. Front: the game leader's card. Back: waartoe,
-     the hook to loopbaan en burgerschap, an activity before and after, the fallback. No school names, no new facts or rules of the lesson, no money prizes,
-     never the lock code. The answers to the statements come from the lesson data (debrief, teacher.answers).
-     Build from the repo root: python3 tools/html2pdf.py tools/spelleiderskaart-eerste-bijbaan-mbo.html pilotpakket/eerste-bijbaan-mbo-spelleiderskaart.pdf -->
-<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Spelleiderskaart Je eerste baan (mbo) (sjabloon) | Escape 18</title><style>
+<!-- De A4 voor de docent, versie 1.3. Gemaakt door tools/lesfabriek/doe_bord.py: niet met de hand wijzigen.
+     Pdf: python3 tools/html2pdf.py tools/spelleiderskaart-eerste-bijbaan-mbo.html pilotpakket/eerste-bijbaan-mbo-spelleiderskaart.pdf -->
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Docent-A4 Je eerste baan (mbo) | Escape 18</title><style>
 @font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}
 @font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}
 @font-face{font-family:'Archivo';font-weight:100 900;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}
-@page{size:A4;margin:11mm 13mm 12mm}*{box-sizing:border-box}
-body{margin:0;font:9.8pt/1.3 'Atkinson Hyperlegible',Arial,sans-serif;color:#10262f}
-.hd{display:flex;align-items:center;gap:8px;border-bottom:2px solid #036b66;padding-bottom:4px;margin-bottom:6px}
-.badge{width:24px;height:24px;border-radius:6px;background:#f2b43c;color:#2a1d00;font:700 11.5pt/24px Archivo,Arial,sans-serif;text-align:center;flex:none}
-.t{font:800 15.5pt/1.1 Archivo,Arial,sans-serif;letter-spacing:.01em}.r{margin-left:auto;font-size:8.4pt;color:#33474e;text-align:right}
-h2{font:700 8.6pt/1.2 Archivo,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#036b66;margin:7px 0 2px}
-p{margin:2px 0}ul,ol{margin:2px 0 2px 16px;padding:0}li{margin:1px 0}
-.board{display:grid;grid-template-columns:1.55fr 1fr;gap:8px;margin-top:3px}
-.bl{border:1.4px solid #10262f;border-radius:7px;padding:5px 8px;font-family:Archivo,Arial,sans-serif;font-size:9.1pt;line-height:1.35}
-.bl p{display:grid;grid-template-columns:74px 1fr;gap:4px;margin:1px 0}.bl b{color:#036b66}.br{border:1.4px dashed #10262f;border-radius:7px;padding:5px 8px;font-family:Archivo,Arial,sans-serif;font-size:9.1pt}
-.br p{margin:0 0 14px}.br p:last-child{margin:0}
-.say{background:#fdf1d8;border-left:4px solid #f2b43c;border-radius:5px;padding:3px 8px;margin:3px 0;font-style:italic}
-.m{font-weight:700;color:#036b66}.row{display:grid;grid-template-columns:24mm 1fr;gap:6px;margin:3px 0;align-items:start}
-.row>.m{font:700 8.8pt/1.3 Archivo,Arial,sans-serif;color:#036b66;padding-top:1px}
-.note{margin-top:6px;border:1.3px solid #036b66;border-radius:7px;padding:4px 8px}
-.no{margin-top:5px;border:1.3px solid #a3313a;background:#f8dfe1;border-radius:7px;padding:4px 8px}
-.small{font-size:8.2pt;color:#33474e}
-.pb{break-before:page}.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box{border:1.3px solid #036b66;border-radius:7px;padding:5px 8px;margin-top:6px}
-.box h3{font:700 9.4pt/1.2 Archivo,Arial,sans-serif;margin:0 0 2px;color:#036b66}
-body{font-size:9.5pt}.row{margin:2px 0}
+@page{size:A4;margin:12mm 14mm 13mm}*{box-sizing:border-box}body{margin:0;font:10.6pt/1.34 'Atkinson Hyperlegible',Arial,sans-serif;color:#10262f}
+.hd{display:flex;align-items:center;gap:3mm;border-bottom:.7mm solid #036b66;padding-bottom:2mm}.badge{width:9mm;height:9mm;border-radius:2.2mm;background:#f2b43c;color:#2a1d00;font:800 12pt/9mm Archivo,Arial,sans-serif;text-align:center}
+h1{font:800 17pt/1.1 Archivo,Arial,sans-serif;margin:0}.r{margin-left:auto;text-align:right;font-size:9pt}h2{font:800 12pt/1.2 Archivo,Arial,sans-serif;color:#036b66;margin:4mm 0 1mm}
+table{width:100%;border-collapse:collapse}th{width:25mm;text-align:left;vertical-align:top;font:800 10.4pt/1.34 Archivo,Arial,sans-serif;color:#036b66;padding:1.3mm 0}td{padding:1.3mm 0;border-bottom:.2mm solid #c5d3d6}th{border-bottom:.2mm solid #c5d3d6}
+.y{background:#f2b43c;padding:0 1.4mm;border-radius:1mm}ul{margin:0;padding-left:4.6mm}li{margin:.6mm 0}.c{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}.no{margin-top:4mm;padding:2mm 3mm;border:.4mm solid #a3313a;border-radius:2mm}
 </style></head><body>
-<div class="hd"><div class="badge">18</div><div class="t">Je eerste baan · Het spreekuur</div><div class="r">Spelleiderskaart · lesversie 1.2 · 45 minuten · klastimer 24 minuten<br>Voor mbo 2 en 3 (ook 4) en vmbo 3 en 4. Taal B1 of lager.</div></div>
-
-<h2>Vooraf op het bord</h2>
-<div class="board"><div class="bl">
-<p><b>MISSIE</b> open de kast van stagecoach meneer Bakker</p>
-<p><b>STERREN</b> in één keer goed: een ster. Tweede keer goed, zonder hulp: een halve.</p>
-<p><b>RANG</b> goud vanaf 6 van de 8 sterren, zilver vanaf 4. Een bonuspuzzel maakt de rang nooit lager.</p>
-<p><b>KLASDOEL</b> zo veel mogelijk tweetallen met goud</p>
-<p><b>RICHTTIJD</b> zaak 1 klaar bij 19:00 · zaak 2 bij 14:00 · zaak 3 bij 09:00 · zaak 4 bij 05:00</p>
-<p><b>REGEL</b> overleg eerst. Links leest voor, rechts tikt pas als jullie het eens zijn.</p>
-<p><b>EINDBAAS</b> kast open? Rustig de eindcheck, dan het spreekuur: snelle vragen tegen de klok. Elke ster geeft 5 seconden extra. De eerste 3 vragen kosten geen tijd als ze fout zijn.</p>
-</div><div class="br"><p><b>VALKUILEN</b></p><p>&nbsp;</p><p><b>GOUD:</b> ____ tweetallen</p><p><b>KLASRECORD EINDBAAS:</b> ____ punten</p><p><b>STAP MET DATUM:</b> ____ van ____ studenten</p></div></div>
-<p class="small">Projectiemodus toont dezelfde richttijden. Zet het bord in projectiemodus voordat de klas meekijkt. Papiertjes "Mijn werkcheck" vooraf bij de laptops, één per student. Eén stopmoment: 00:00.</p>
-
-<div class="row"><div class="m">Minuut 0 tot 2</div><div><b>Klassikale start: lees voor.</b> Apparaten aan, daarna schermen even dicht. Er is nog geen video voor versie 1.2. Lees voor:
-<p class="say">"Nieuwe missie: stagecoach meneer Bakker is ziek. Jullie nemen zijn spreekuur over en openen zijn kast. Jullie hebben 24 minuten. De mensen zijn verzonnen, het minimumloon en de regels zijn echt. Vier zaken, elk twee korte puzzels. In één keer goed? Een ster. Fout? Dan lees je eerst 10 seconden. Links leest voor, rechts tikt; wissel bij elke zaak. Kast open? Na de eindcheck komt de eindbaas. Eerst een paar korte vragen: wat weet je al?"</p>
-Noem nog geen regel of bedrag: die komen na de startcheck. Loopt het inloggen op minuut 4 nog? Sla dit dan over.</div></div>
-
-<div class="row"><div class="m">Minuut 2 tot 6</div><div>Inloggen en startcheck, zonder hints. <span class="say"><b>Zeg bij de startcheck:</b> "De eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt."</span></div></div>
-
-<div class="row"><div class="m">Minuut 6</div><div><b>Start de klastimer (24 minuten).</b> Eerst een korte proloog. Zeg: "Bij elke nieuwe puzzel staat een voorbeeld. Lees dat eerst. Wissel bij elke zaak: wie las, tikt nu."</div></div>
-
-<div class="row"><div class="m">Tijdens de escape</div><div><b>Loop rond.</b> Geef nooit het antwoord. Vraag: "Wat zegt de regel? Wat zegt het voorbeeld?"<ul>
-<li><b>Lezen gaat traag?</b> Wijs op Leeshulp rechtsboven: grotere letters en voorlezen.</li>
-<li><b>Vegen, tijdlijn:</b> de lezer zegt per kaart hardop waar hij heen moet en waarom.</li>
-<li><b>Aantikken:</b> het aantal staat erbij. Zoek één zin tegelijk.</li>
-<li><b>Rekenen (zaak 3 en 4):</b> kleine sommen met uren. Het voorbeeld staat erboven.</li>
-<li><b>Na een fout</b> blijven de keuzes staan. Toon wat nog niet klopt telt als hint.</li>
-<li><b>Weet je nog?</b> Zaak 2 tot 4 beginnen met één vraag over de vorige zaak, zonder ster of straf, ook voor wie achterloopt (dan een korte vraag: klopt of klopt niet). Help daar niet.</li>
-<li>Bonuspuzzel: alleen voor wie ver voorligt. Noem af en toe de richttijd.</li></ul></div></div>
-
-<div class="row"><div class="m">Kast open?</div><div>Rangkaart, dan de eindcheck (zeg: "Neem de tijd, je eindbaastijd staat vast.") en de <b>eindbaas</b> (2 tot 4 minuten, met een nepmail van een verzonnen loonbureau; er wordt niets verstuurd). <b>Daarna:</b> Snel klaar?; een valkuil in VALKUILEN (zaak, het logische foute antwoord, de regel); het papiertje met een datum.</div></div>
-
-<div class="row"><div class="m">Klastimer 00:00</div><div><b>Stop.</b> Het scherm van elk tweetal toont dezelfde klok en stopt vanzelf met Tijd!. Zeg: "Tik op Naar de eindcheck." Wie later begon: "Tik op We stoppen." De eindcheck duurt 3 minuten; een lopende eindbaas stopt vanzelf, uiterlijk ongeveer 3 minuten na 00:00.</div></div>
-
-<div class="row"><div class="m">Daarna 7 minuten</div><div><b>Score</b> (1 min): "Handen omhoog: wie had goud? Wie heeft bij de eindbaas het hoogste getal?" Schrijf het aantal bij GOUD en het hoogste getal als klasrecord, zonder naam. <b>Vier stellingen</b> van het eindscherm (5 min, nooit korter). Stem tegelijk: 1 vinger klopt, 2 klopt niet. Eén student zegt waarom, dan het antwoord. <b>Stelling 4 klopt, de andere drie niet.</b> 1: bij een stage zonder arbeidsovereenkomst is loon niet verplicht. 2: vanaf 2027 krijg je in de bbl het minimumloon voor je leeftijd. 3: vraag de loonheffingskorting bij één werkgever. 4: klopt, met een nulurencontract krijg je minstens 3 uur loon per oproep. <b>Sluit af:</b> "Wat ga jij deze week nakijken?"</div></div>
-
-<div class="row"><div class="m">Laatste 5 minuten</div><div><b>Mijn werkcheck</b> (3 min): het papiertje, met een datum en met wie. Niemand hoeft een bedrag te noemen. Dan: "Hand op als je papiertje een datum heeft." Aantal bij STAP MET DATUM. <b>Feedback</b> (2 min): "Scroll naar Wat vonden jullie ervan? Kies samen en tik op Verstuur." Koos u Nee? Vul de klasstrook in.</div></div>
-
-<div class="no"><b>Niet doen:</b> geen nieuwe regels of datums, code niet voorlezen, geen namen, niet vragen wat iemand verdient of hoeveel uren iemand werkt.</div>
-
-<div class="pb"></div>
-<div class="hd"><div class="badge">18</div><div class="t">Je eerste baan (mbo) · achterkant</div><div class="r">Waartoe, haak, ervoor en erna, terugval</div></div>
-
-<div class="box"><h3>Waartoe (voorlezen, 1 zin)</h3><p class="say">"Ken je de regels? Dan krijg je het loon dat bij je hoort. En je werkt niet op tijden die niet mogen."</p></div>
-
-<div class="box"><h3>Haak aan loopbaan en burgerschap</h3><p>De les past bij de generieke eisen loopbaan en burgerschap: rechten en plichten van de beroepsbeoefenaar en arbeidsverhoudingen. Zaak 1 past bij de voorbereiding op stage en leerbaan. Dit is een voorstel van Escape 18, geen koppeling aan een kwalificatiedossier. Begrippen uit de les: arbeidsovereenkomst, bol en bbl, minimumloon, Arbeidsinspectie, dienst, nulurencontract, oproep, loonheffingskorting.</p></div>
-
-<div class="cols">
-<div class="box"><h3>Ervoor (5 minuten, in een les ervoor)</h3><p>"Schrijf op wat er op een loonstrook staat. Nog niets opzoeken."</p><p class="small">Dit raakt de vragen van de startcheck niet.</p></div>
-<div class="box"><h3>Erna (10 tot 15 minuten, in de les erna)</h3><p>"Laat je papiertje zien, als je wilt. Is je check gedaan? Leg in 30 seconden één regel uit aan je buur."</p><p class="small">Zet in uw feedback of en wanneer u dit deed: het kan de terugblik na 3 tot 5 weken beïnvloeden.</p></div>
-</div>
-
-<div class="box"><h3>Valt de les uit in de klas?</h3><ul>
-<li>Werkt versie 1.2 niet op de apparaten van de school? Typ op het docentenscherm het reserveadres <b>ollie0409.github.io/escape18/eerste-bijbaan-mbo-v11/#docent</b>. Dat is de vorige versie van dezelfde les, met dezelfde start- en eindcheck. Op dezelfde computer houdt u uw klascode. Zet de nieuwe link op het bord.</li>
-<li>Geen internet? Gebruik Kamers op papier (leerlingen) en Antwoorden (docent) uit het pilotpakket.</li>
-<li>Laat ons weten dat u terugviel en waarom (feedback onderaan het docentenscherm).</li></ul></div>
-
-<div class="note"><b>Wat er verandert in versie 1.2.</b> Vier zaken in een verhaal, met elk twee korte puzzels in verschillende vormen, een briefje per zaak en een kast. De klastimer is 24 minuten (was 22). Kortere zinnen (B1 of lager), naast elke puzzel alleen de regel die je nodig hebt, een uitgewerkt voorbeeld bij elke nieuwe vaardigheid en tekeningen bij de vakken. Zaak 2 tot 4 beginnen met Weet je nog?; de klastijd staat op het scherm en de escape stopt vanzelf op 00:00. Na de eindcheck een eindbaas tegen de klok; daarvan wordt niets verstuurd, alleen het hoogste getal blijft als record op het apparaat. De nabespreking heeft vier stellingen; het papiertje vraagt een stap met een datum. De start- en eindcheck en wat er wordt bewaard, zijn gelijk aan de vorige versie. Er wordt nooit een naam bewaard.</div>
+<div class="hd"><div class="badge">18</div><h1>Je eerste baan (mbo)</h1><div class="r">Docent-A4, versie 1.3. 45 minuten.<br>Mbo 2 en 3 (ook 4), vmbo 3 en 4. Taal: B1 of lager.</div></div>
+<h2>Vooraf, 5 minuten</h2>
+<ul><li>Zeg een dag eerder: <b>neem je telefoon mee, opgeladen</b> (en zorg dat je bij je loonstrook kunt). U hoeft niets te printen.</li>
+<li>Open <b>ollie0409.github.io/escape18/eerste-bijbaan-mbo/#docent</b>. Kies Ja of Nee bij delen en druk op Start de les. Open daarna <b>het klasbord</b> op de computer van het digibord.</li>
+<li>Vul op het bord het aantal tweetallen in. Kies of het bord voorleest of u zelf. Alle zinnen staan op het bord.</li></ul>
+<h2>De les</h2>
+<table><tr><th>0:00</th><td><b>De Stapel.</b> Druk op Start de les. Het bord vertelt het verhaal. Laptops nog dicht.</td></tr><tr><th>1:10</th><td><b>Laptop open.</b> Met z'n tweeën. Klascode staat op het bord. Links leest, rechts tikt.</td></tr><tr><th>2:30</th><td><b>Startcheck.</b> Geen hints. Zeg: "Weet je het niet? Gok gerust."</td></tr><tr><th>6:00 tot 24:45</th><td><b>Vier keer gok, kijk, doe.</b> Lees de zinnen op het bord voor (60 seconden). Bij de gok: vingers op, dan spatie. Tweetallen typen de startcode en spelen de missie. Op 0:00 gaat het bord zelf verder. Dan: <b>"Slot zelf open? Hand omhoog."</b> Tel met pijl omhoog en omlaag, druk op spatie: brieven vliegen van De Stapel.</td></tr><tr><th>24:45</th><td><b>De kast.</b> De planner op het bord geeft de volgorde. Lees de code niet voor.</td></tr><tr><th>25:45</th><td><b>Eindcheck.</b> Geen hints.</td></tr><tr><th>28:45</th><td><b>Eindbaas en uitslag.</b> Stopt vanzelf. Daarna: hand omhoog wie er 5 of meer hielp.</td></tr><tr><th>32:30</th><td><b><span class="y">Doe het nu.</span></b> <b>Dit slaat u nooit over.</b> Telefoons aan. Iedereen kiest: mijn loonstrook, de strook van Yara, mijn 18-lijst. Loop rond, maar kijk niet op schermen. Help met vragen, niet met gegevens. Niet gelukt? Dan kiest de leerling een dag en maakt een foto van de kaart. Tel daarna de handen: de laatste brieven gaan weg.</td></tr><tr><th>40:30</th><td><b>Napraten.</b> 1 vinger klopt, 2 klopt niet. 1. Elke stagiair heeft recht op het minimumloon. <b>Klopt niet.</b> 2. Met een nulurencontract krijg je na een oproep minstens 3 uur loon. <b>Klopt.</b></td></tr><tr><th>43:00</th><td><b>Einde.</b> Foto van je kaart. Loopt de les uit? Sla het napraten over.</td></tr></table>
+<div class="c"><div><h2>Knoppen op het bord</h2><ul><li><b>Spatie</b>: verder. <b>Pijl links en rechts</b>: fase terug of vooruit.</li><li><b>Pijl omhoog en omlaag</b>: handen tellen.</li><li><b>V</b>: bord leest voor. <b>M</b>: geluid. <b>P</b>: pauze. <b>F</b>: volledig scherm.</li></ul></div>
+<div><h2>Als het anders loopt</h2><ul><li><b>Lezen gaat traag?</b> Bij elke tekst staat een luidspreker. Of zet Voorlezen aan op de laptop.</li><li><b>Bord valt uit?</b> De vier startcodes staan op het docentscherm.</li><li><b>Startcode werkt niet?</b> Controleer de klascode op de laptop.</li><li><b>Loopt het vast?</b> De oude versie staat op ollie0409.github.io/escape18/eerste-bijbaan-mbo-v11/.</li></ul></div></div>
+<div class="no"><b>Niet doen:</b> vragen hoe het thuis zit of wat iemand verdient. Meekijken op een telefoon. Een antwoord of de code voorzeggen. Een verzekeraar aanraden.</div>
 </body></html>

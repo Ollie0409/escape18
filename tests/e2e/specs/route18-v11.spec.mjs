@@ -75,8 +75,8 @@ test('v1.1: version route-18-v1.1-<date>-<sha>; the shared engine of the other l
   // Verzekerd v1.2 (concept-afwijking 8) moved to the zaken engine route-18.html.tpl; its v1.1 stays on this engine at the reserve address verzekerd-v11/
   expect(others.map(([k]) => k).sort()).toEqual(['belasting-terug', 'je-eerste-stem', 'rekening-blijft-liggen', 'studiefinanciering-mbo', 'verzekerd-v11']);
   for (const [k, v] of others) expect(v.engine_sha1, k + ' keeps its engine (and so its version)').toBe(shared);
-  for (const f of fs.readdirSync(path.join(LF, 'engine')).filter(f => !['route-18.html.tpl', 'route-18-v11.html.tpl', 'zaken.html.tpl'].includes(f))) expect(fs.readFileSync(path.join(LF, 'engine', f), 'utf8'), f).not.toContain('accRankKicker');
-  for (const f of fs.readdirSync(path.join(LF, 'lesdata')).filter(f => !['route-18.json', 'route-18-v11.json', 'verzekerd.json', 'je-eerste-maand-vmbo.json', 'eerste-bijbaan-mbo.json'].includes(f))) { // v1.2 on the zaken engine: verzekerd.json; je-eerste-maand-vmbo.json and eerste-bijbaan-mbo.json on its copy zaken.html.tpl (afwijking 9 and 10)
+  for (const f of fs.readdirSync(path.join(LF, 'engine')).filter(f => !['route-18.html.tpl', 'route-18-v11.html.tpl', 'doe.html.tpl'].includes(f))) expect(fs.readFileSync(path.join(LF, 'engine', f), 'utf8'), f).not.toContain('accRankKicker');
+  for (const f of fs.readdirSync(path.join(LF, 'lesdata')).filter(f => !['route-18.json', 'route-18-v11.json', 'verzekerd.json', 'je-eerste-maand-vmbo.json', 'eerste-bijbaan-mbo.json'].includes(f))) { // v1.2 on the zaken engine (vmbo and mbo: doe.html.tpl since v1.3): verzekerd.json; je-eerste-maand-vmbo.json and eerste-bijbaan-mbo.json on its copy zaken.html.tpl (afwijking 9 and 10)
     const d = JSON.parse(fs.readFileSync(path.join(LF, 'lesdata', f), 'utf8'));
     expect(d.accuracy, f).toBeUndefined(); expect(d.guideMin, f).toBeUndefined();
   }
@@ -250,7 +250,7 @@ test('B9: the board shows a guide time of 4 minutes per room; the class timer st
 });
 
 test('B9 is Route 18 only: another lesson on the same engine keeps its board', async ({ page }) => {
-  await teacherStart(page, 'verzekerd-v11'); // Verzekerd v1.1, still on belasting-terug.html.tpl (verzekerd/ itself is v1.2 on the zaken engine since concept-afwijking 8)
+  await teacherStart(page, 'verzekerd-v11'); // Verzekerd v1.1, still on belasting-terug.html.tpl (verzekerd/ itself is v1.2 on the zaken engine (vmbo and mbo: doe.html.tpl since v1.3) since concept-afwijking 8)
   await page.locator('#tproj').click();
   await expect(page.locator('.p-rooms li.p-after')).toHaveCount(0);
   await expect(page.locator('.p-note')).not.toContainText('4 minuten per kamer');

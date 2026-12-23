@@ -24,7 +24,22 @@ def kantoor(L):
     return t[:1].lower() + t[1:]
 
 
+def doe_block(L):
+    """Lessen met 'gok, kijk, doe' en Doe het nu (doe.html.tpl): je-eerste-maand-vmbo en eerste-bijbaan-mbo vanaf versie 1.3."""
+    out = ['<h2>Wat leerlingen doen, zaak voor zaak</h2>',
+           '<p>Na de startcheck nemen de tweetallen ' + kantoor(L) + ' over. Elke zaak begint op het klasbord: hooguit 60 seconden uitleg, met een gok voor de hele klas. Dan volgt een missie van '
+           'ruim 3 minuten op de laptop. De klas speelt samen tegen De Stapel, honderd ongeopende brieven. Bij elke tekst staat een knop om hem te laten voorlezen, met de stem van het apparaat zelf.</p>', '<ol class="rooms">']
+    for i, (R, M) in enumerate(zip(L['rooms'], L['cycli']['missions']), 1):
+        out.append(f'<li class="room"><p class="kenmerk"><span>Zaak {i}</span></p><h3>{e(R["title"])}</h3><p>{e(R["intro"])}</p><dl class="meta"><dt>Ze oefenen</dt><dd>' + '; '.join(e(S['title']) for S in M['steps'])
+                   + '</dd><dt>Wie sneller is</dt><dd>' + e(M['turbo']['title'].replace('Turbo: ', '')) + '</dd></dl></li>')
+    out[-1] += '</ol>\n<h2>Doe het nu</h2>\n<p>Aan het eind doet elke leerling één echte stap, op de eigen telefoon, 8 minuten lang. Op de pagina van Escape 18 vullen ze niets in, en er wordt niets van verstuurd.</p><ul class="goals">' + ''.join(
+        f'<li>{e(x["label"])}: {e(x["sub"])}</li>' for x in L['doe']['sporen']) + '</ul>'
+    return '\n'.join(out[:2]) + '\n' + ''.join(out[2:])
+
+
 def rooms_block(L):
+    if L.get('doe'):
+        return doe_block(L)
     out = ['<h2>Wat leerlingen doen, zaak voor zaak</h2>',
            '<p>Na de startcheck lezen de tweetallen een korte proloog: ze nemen ' + kantoor(L) + ' over. Daarna spelen ze vier zaken op één '
            'scherm. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van een ' + ('jaarplanner' if 'jaarplanner' in L['kast']['planner']['title'].lower() else 'planner') + '. Een tweetal '

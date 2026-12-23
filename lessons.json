@@ -397,8 +397,8 @@
       "title": "Je eerste baan (mbo)",
       "url": "https://ollie0409.github.io/escape18/eerste-bijbaan-mbo/",
       "teacher_sheet_pdf": "https://ollie0409.github.io/escape18/eerste-bijbaan-mbo/docent.pdf",
-      "summary_400": "Escape-les van 45 minuten voor mbo 2 en 3 (ook 4) en vmbo 3-4, in taal op B1-niveau of lager. Studenten werken in tweetallen op één scherm met verzonnen maar realistische documenten. Onderwerp: stage of leerbaan, je loon nakijken, je rooster checken en een oproep of tweede baan goed regelen. Gratis, geen account, gegeven door de eigen docent. Testversie.",
-      "description": "Leerbaan, stage of bijbaan: je loon nakijken, je rooster checken en een tweede baan goed regelen.",
+      "summary_400": "Les van 45 minuten voor mbo 2 en 3 (ook 4) en vmbo 3-4, in taal op B1-niveau of lager, met een voorleesknop bij elke tekst. Tweetallen kijken een loonstrook en een rooster na en zoeken uit wat je krijgt bij een stage, in de bbl en na een oproep. Daarna kijkt elke student de eigen loonstrook na op de telefoon. Gratis, geen account, gegeven door de eigen docent. Testversie.",
+      "description": "Je loon nakijken, je rooster checken, weten wat je krijgt bij stage of bbl, en wat je baas moet bij een oproep.",
       "pupils_can_afterwards": "Studenten kunnen daarna hun loon en rooster nakijken bij stage, leerbaan en bijbaan.",
       "niveau": "mbo 2 en 3, vmbo 3-4",
       "leerjaren": "mbo niveau 2-3 (ook niveau 4), vmbo 3-4 (basis, kader, gl en tl)",
@@ -413,12 +413,12 @@
       "duur_minuten": 45,
       "escape_minuten": 24,
       "korte_versie_30_min": false,
-      "werkvorm": "Escape room in tweetallen, start- en eindcheck van 4 vragen, nabespreking door de docent",
+      "werkvorm": "Gok, kijk, doe: korte uitleg op het klasbord, missies in tweetallen, start- en eindcheck van 4 vragen, en een echte stap op de eigen telefoon",
       "leerdoelen": [
-        "Zeggen wie loon krijgt: met een arbeidsovereenkomst (zoals in de bbl) minstens het minimumloon; een stage zonder arbeidsovereenkomst hoeft geen loon. Kosten voor de stage betaalt het bedrijf. Een erkend leerbedrijf vinden oefent de bonuspuzzel.",
-        "Het minimumloon voor de eigen leeftijd opzoeken, ook in de bbl, en op een loonstrook zien welke rij niet klopt. Wat je doet als je werkgever te weinig betaalt, oefent de bonuspuzzel.",
-        "Een rooster nakijken op de regels voor 16 en 17 jaar: niet 's nachts, hooguit 9 uur per dienst, schooltijd telt mee.",
-        "Bij een oproepcontract zeggen wanneer een oproep te laat is en hoeveel uur loon je minstens krijgt. Loonheffingskorting bij één werkgever oefent de bonuspuzzel."
+        "Het minimumloon bij een leeftijd opzoeken, ook in de bbl, en op een loonstrook zien welke rij te laag is. In de les de eigen loonstrook nakijken, of een verzonnen strook.",
+        "Een rooster nakijken op de regels voor 16 en 17 jaar: niet tussen 23:00 en 06:00, hooguit 9 uur per dienst, school telt mee.",
+        "Zeggen wie recht heeft op loon: met een arbeidsovereenkomst minstens het minimumloon, bij een stage zonder arbeidsovereenkomst is loon niet verplicht. Kosten voor de stage betaalt het bedrijf.",
+        "Bij een oproepcontract zeggen wanneer een oproep te laat is (minder dan 4 dagen) en hoeveel uur loon je minstens krijgt (3 uur)."
       ],
       "curriculum_anchor_short": "Mbo: loopbaan en burgerschap",
       "curriculum": [
@@ -434,9 +434,9 @@
       "nibud_status": "voorstel",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-23",
       "valid_until": "2027-06-30",
-      "source_of_metadata": "tools/lesfabriek/src/lesdata/eerste-bijbaan-mbo.json (versie 1.2, concept-afwijking 10, 20 december 2026)"
+      "source_of_metadata": "tools/lesfabriek/src/lesdata/eerste-bijbaan-mbo.json (versie 1.3, concept-afwijking 14, 23 december 2026)"
     },
     {
       "slug": "rekening-blijft-liggen",
@@ -1037,9 +1037,9 @@
       "title": "Je eerste maand als 18-jarige (vmbo)",
       "url": "https://ollie0409.github.io/escape18/je-eerste-maand-vmbo/",
       "teacher_sheet_pdf": "https://ollie0409.github.io/escape18/je-eerste-maand-vmbo/docent.pdf",
-      "summary_400": "Escape-les van 45 minuten voor vmbo 3 en 4 en mbo 2, in taal op B1-niveau of lager. Leerlingen werken in tweetallen op één scherm met verzonnen maar realistische documenten. Onderwerp: de brief van je zorgverzekeraar, je loonstrook, een nepbericht en op tijd aanmelden bij het mbo. Gratis, geen account, gegeven door de eigen docent. Testversie.",
-      "description": "Een brief van je zorgverzekeraar lezen, je loonstrook nakijken, een nepbericht over je telefoonabonnement herkennen en op tijd aanmelden bij het mbo.",
-      "pupils_can_afterwards": "Leerlingen kunnen daarna een brief van de zorgverzekeraar lezen, een loonstrook nakijken, een nepbericht herkennen en weten dat je je uiterlijk 1 april aanmeldt bij de mbo-school.",
+      "summary_400": "Les van 45 minuten voor vmbo 3 en 4 en mbo 2, in taal op B1-niveau of lager, met een voorleesknop bij elke tekst. Tweetallen helpen vier jongeren: een nepbericht herkennen, een loonstrook nakijken, een maandbudget bouwen als je 18 bent en je opgeven voor het mbo. Daarna regelt elke leerling iets echts op de eigen telefoon. Gratis, geen account, gegeven door de eigen docent. Testversie.",
+      "description": "Een nepbericht herkennen, je loonstrook nakijken, weten wat je betaalt als je 18 bent, en je opgeven voor het mbo.",
+      "pupils_can_afterwards": "Leerlingen kunnen daarna een nepbericht herkennen, een loonstrook nakijken, een maand rond krijgen en weten dat je je uiterlijk 1 april opgeeft bij de mbo-school.",
       "niveau": "vmbo 3-4",
       "leerjaren": "vmbo 3-4 (basis, kader, gl en tl), mbo 2 eerste jaar",
       "vak_moment": [
@@ -1056,12 +1056,12 @@
       "duur_minuten": 45,
       "escape_minuten": 24,
       "korte_versie_30_min": false,
-      "werkvorm": "Escape room in tweetallen, start- en eindcheck van 4 vragen, nabespreking door de docent",
+      "werkvorm": "Gok, kijk, doe: korte uitleg op het klasbord, missies in tweetallen, start- en eindcheck van 4 vragen, en een echte stap op de eigen telefoon",
       "leerdoelen": [
-        "In een brief van de zorgverzekeraar de zin met een opdracht vinden en zeggen vanaf wanneer je premie betaalt: de 1e van de maand na je 18e verjaardag.",
-        "Een loonstrook naast het rooster leggen, een ontbrekende dienst vinden en het goede brutoloon uitrekenen (uren keer uurloon). Vakantiegeld oefent de bonuspuzzel.",
-        "In een sms tekens van nep vinden (haast, dreiging, betaallink) en zeggen wat je doet: niet klikken, zelf de app of site openen, melden.",
-        "Weten dat je je voor het mbo uiterlijk 1 april aanmeldt op de site van de mbo-school, en dat je dan recht op toelating hebt."
+        "In een sms tekens van nep vinden (haast, dreiging, betaallink) en zeggen wat je doet: niet tikken, zelf de app of site openen, melden.",
+        "Een brutoloon narekenen (uren keer uurloon) en een loonstrook naast het rooster leggen om te zien welke uren missen.",
+        "Zeggen wanneer je premie begint (de 1e van de maand na je 18e verjaardag) en een maandbudget maken met eerst wat moet. Weten dat je zorgtoeslag zelf aanvraagt, met DigiD.",
+        "Weten dat je je voor het mbo uiterlijk 1 april aanmeldt op de site van de mbo-school, en in de les een echte stap zetten of er een dag voor kiezen."
       ],
       "curriculum_anchor_short": "Mentoruur · LOB (aanmelden mbo) · Burgerschap (financiële zelfredzaamheid)",
       "curriculum": [
@@ -1078,9 +1078,9 @@
       "nibud_status": "voorstel",
       "licence": "CC BY-NC-SA 4.0",
       "cost": "Gratis",
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-23",
       "valid_until": "2027-07-31",
-      "source_of_metadata": "tools/lesfabriek/src/lesdata/je-eerste-maand-vmbo.json (versie 1.2, concept-afwijking 9, 20 december 2026)"
+      "source_of_metadata": "tools/lesfabriek/src/lesdata/je-eerste-maand-vmbo.json (versie 1.3, concept-afwijking 14, 23 december 2026)"
     }
   ]
 }

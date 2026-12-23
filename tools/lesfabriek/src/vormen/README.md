@@ -25,13 +25,13 @@ puzzle can use a view and keep its event shape (Veeg and Tijdlijn send what a so
 
 ```
 python3 tools/lesfabriek/vormen.py check             # every template with the markers holds exactly vormen.js and vormen.css; CSP hashes fit
-python3 tools/lesfabriek/vormen.py sync zaken.html.tpl   # put the blocks into another template (and set its style-src hashes)
+python3 tools/lesfabriek/vormen.py sync doe.html.tpl   # put the blocks into another template (and set its style-src hashes)
 ```
 
 Edit only `vormen.js` and `vormen.css`, then `sync` each template that has them and rebuild the pages (`make.py build`). A template change
 changes the event version of every lesson on that template (see the factory README).
 
-## Using a view in another engine (for example `zaken.html.tpl`, vmbo and mbo)
+## Using a view in another engine (for example `doe.html.tpl`, vmbo and mbo)
 
 The eindbaas glue in `route-18.html.tpl` is the worked example (search for `bossLine`, `bossSlider`, `VORM.swipeHtml`):
 

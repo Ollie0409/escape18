@@ -2797,7 +2797,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     app.querySelectorAll('.esc-stage.esc-qv:not(.nodocs)').forEach(x => x.classList.toggle('v13-wide', !!x.querySelector('.v12-cards')));
     if (v === 'teacher') {
       const add = (id, href, label) => { const li = document.getElementById('qs-' + id), row = li && li.closest('li') && li.closest('li').querySelector('.row'); if (row && !row.querySelector('[data-v13qs]')) row.insertAdjacentHTML('afterbegin', `<a class="btn ghost small" href="${href}" target="_blank" rel="noopener" data-v13qs="${id}">${esc(label)}</a>`); };
-      add('plan', CY ? 'docent-a4.pdf' : '../pilotpakket/route-18-spelleiderskaart.pdf', CY ? CYS.tBoardA4 : t('v13QsCard')); add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));
+      add('plan', DOE ? DOE_A4 : CY ? 'docent-a4.pdf' : '../pilotpakket/route-18-spelleiderskaart.pdf', CY ? CYS.tBoardA4 : t('v13QsCard')); if (!DOE) add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));
     }
     if (v === 'proj') { const row = app.querySelector('.p-head .row'); if (row && !document.getElementById('v13bsnd')) row.insertAdjacentHTML('afterbegin', `<button type="button" class="btn ghost small v13-bsnd" id="v13bsnd" aria-pressed="${v13BoardSnd}">${esc(t('v13SndBoard'))}<small aria-hidden="true">${esc(v13BoardSnd ? t('v13SndOn') : t('v13SndOff'))}</small></button>`); }
   }
@@ -3189,7 +3189,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function cyTeacherCard() {
     return `<section class="t-card cy-tcard" id="cybord"><h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p><div class="row"><a class="btn esc-go" href="${esc(cyBoardHref())}" target="_blank" rel="noopener" id="cybordlink">${esc(CYS.tBoardBtn)}</a>
-      <a class="btn ghost" href="docent-a4.pdf" target="_blank" rel="noopener">${esc(CYS.tBoardA4)}</a><a class="btn ghost" href="voorleesscript.html" target="_blank" rel="noopener">${esc(CYS.tBoardScript)}</a></div><p class="note">${esc(CYS.tBoardNote)}</p>
+      <a class="btn ghost" href="${DOE ? DOE_A4 : 'docent-a4.pdf'}" target="_blank" rel="noopener">${esc(CYS.tBoardA4)}</a>${DOE ? '' : `<a class="btn ghost" href="voorleesscript.html" target="_blank" rel="noopener">${esc(CYS.tBoardScript)}</a>`}</div><p class="note">${esc(CYS.tBoardNote)}</p>
       ${cyTeacherCodes()}</section>`;
   }
   // MUST 2: the fallback start codes for any valid class code (the class code of this lesson, or one typed here, e.g. when a pair's laptop holds another one)
@@ -3287,6 +3287,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // pupil's own phone. Nothing of it is sent: no new event, no new event field; the budget sends an `answer` in the shape of a multi. Voices: only
   // speechSynthesis voices with localService (on this device), never a voice service on the internet; without a Dutch one the speaker buttons are hidden.
   const DOE = CY && !!(RAW.doe && Array.isArray(RAW.doe.sporen)), XD = DOE ? RAW.doe : { sporen: [] };
+  const DOE_A4 = '../pilotpakket/' + RAW.slug + '-spelleiderskaart.pdf';
   const DOES = {
     role: i => i % 2 ? ['Rechts leest', 'Links tikt'] : ['Links leest', 'Rechts tikt'], roleSr: 'Rollen: ', roleSwap: 'Wissel van rol!',
     say: 'Lees voor', stop: 'Stop met voorlezen', auto: 'Voorlezen', autoOn: 'aan', autoOff: 'uit', opt: i => `Antwoord ${i}: `, play: x => `Speel het bericht van ${x}`, voice: 'Spraakbericht',
@@ -3307,7 +3308,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       coachHelp: 'Zit een ander tweetal vast? Vraag: welke regel is het? Zeg nooit het antwoord.', coachMake: 'Of verzin samen een eigen kaart: klopt het of klopt het niet?', timeNext: 'Nu de eindcheck. Neem rustig de tijd.',
       tBoardText: 'Open het klasbord op de computer van het digibord. Het bord doet de uitleg, de gok, de klok, De Stapel en Doe het nu. Er gaat niets heen en weer tussen het bord en de laptops.',
       tBoardNote: 'Op het bord staat elke zin die u voorleest, met een plaatje. Het bord kan ook zelf voorlezen, met de stem van de computer.',
-      qsPlan: ['plan', 'Lees de A4', 'Wat u per minuut doet. Ongeveer 3 minuten.'], tikShown: 'Dit is het goede antwoord.', lineShown: 'Zo is het goed.', firstRight: (a, n, x) => a === n ? `Alle ${n} goed.` : `${a} van de ${n} in één keer goed. ${x}`, tikWrong: n => n === 1 ? 'Nog niet. Er is er maar 1 goed.' : `Nog niet. Zoek er precies ${n}.`
+      qsPlan: ['plan', 'Lees de A4', 'Wat u per minuut doet. Ongeveer 3 minuten.'], qsPrint: ['print', 'Zeg de klas: neem je telefoon mee', 'Opgeladen, voor Doe het nu. U hoeft niets te printen. Heeft u leerlingen zonder telefoon? Er is altijd een keuze zonder telefoon.'], tikShown: 'Dit is het goede antwoord.', lineShown: 'Zo is het goed.', firstRight: (a, n, x) => a === n ? `Alle ${n} goed.` : `${a} van de ${n} in één keer goed. ${x}`, tikWrong: n => n === 1 ? 'Nog niet. Er is er maar 1 goed.' : `Nog niet. Zoek er precies ${n}.`
     });
     const t14 = t; t = (k, ...a) => k === 'v13StepNames' ? DOES.names : t14(k, ...a);
     document.documentElement.classList.add('doe');

@@ -312,6 +312,8 @@ Een onafhankelijke review gaf GO MET EISEN. Zo zijn de eisen opgelost, vóór de
 
 ## 9. Je eerste maand als 18-jarige (vmbo) versie 1.2 "Het loket van de jongerencoach" (concept, voorbereid 20 december 2026)
 
+> Vervangen door versie 1.3 (afwijking 14) voordat 1.2 in een klas is gebruikt. De tekst hieronder blijft staan als verslag van 1.2; de test heet nu `vmbo-mbo-v13.spec.mjs` en het sjabloon `doe.html.tpl`.
+
 - **Status:** concept, niet gemerged, nergens in een klas gebruikt. Branch `claude/vmbo-mbo-v12`, concept-PR. Nummer 6 is de wedstrijdmodus, 7 en 4 horen bij Route 18, 8 bij Verzekerd; deze afwijking heeft nummer 9, die van de mbo-les nummer 10. Beide staan in dezelfde PR omdat ze hetzelfde nieuwe sjabloon gebruiken.
 - **Mergeregel,** gelijk aan die van afwijking 4 en 8: versie 1.2 gaat alleen live als ze op elk punt minstens gelijk is aan de huidige versie en duidelijk beter op plezier, leren en belang. `tools/lesfabriek/README.md` noemt een bevriezing van de lessjablonen van 2 tot en met 9 januari: merge dus vóór 2 januari, of pas daarna. Een merge na 2 januari alleen als de tests minstens 4 schooldagen vóór de eerste les van een school groen zijn, de speeltest met jongeren gedaan is en de docent het nieuwe materiaal minstens 3 schooldagen vóór de les heeft. Anders speelt die school de huidige versie op het reserveadres. Dit ligt vast vóór de data van januari.
 - **Versies in de logs:** tot nu `E18-D40-C22` (de oudere motor E18-D40, inhoud C22); vanaf deze afwijking `je-eerste-maand-vmbo-v1.2-20261220-` met de hash van data en sjabloon, nu `je-eerste-maand-vmbo-v1.2-20261220-2a26938` (de precieze waarde staat in `tools/lesfabriek/src/pages.json`, sleutel `je-eerste-maand-vmbo`, veld `build`). Het product blijft `escape18-je-eerste-maand-vmbo`, de slotcode 1724.
@@ -350,6 +352,8 @@ Een onafhankelijke review gaf GO MET EISEN. Zo zijn de eisen opgelost, vóór de
 - **Geen wissel op uitkomst.** Alleen bij een technische storing gaat een klas naar het reserveadres of naar papier; dat staat per klas in het pilotregister.
 
 ## 10. Je eerste baan (mbo) versie 1.2 "Het spreekuur van de stagecoach" (concept, voorbereid 20 december 2026)
+
+> Vervangen door versie 1.3 (afwijking 14) voordat 1.2 in een klas is gebruikt. De tekst hieronder blijft staan als verslag van 1.2; de test heet nu `vmbo-mbo-v13.spec.mjs` en het sjabloon `doe.html.tpl`.
 
 - **Status, mergeregel en PR:** als afwijking 9.
 - **Versies in de logs:** tot nu `eerste-bijbaan-mbo-20261207-e5bff05-e221803`; vanaf deze afwijking `eerste-bijbaan-mbo-v1.2-20261220-` met de hash van data en sjabloon, nu `eerste-bijbaan-mbo-v1.2-20261220-ac32cff`. Het product blijft `escape18-eerste-bijbaan-mbo`, de slotcode 5423.
@@ -430,3 +434,38 @@ Een onafhankelijke beoordeling met rubric v1 (`rubric-grade-vmbo-mbo-v12.md`, vm
 Weet je nog? voor iedereen kost een traag tweetal in het model ongeveer anderhalve minuut; daardoor komt de zwakke lezer op ruwe leessnelheid een zaak minder ver. In geen enkele run werd de nepmail of de nabespreking ervan afgekapt. Toetsenbord alleen: beide lessen van begin tot eind, eindbaas 16 van 16 verslagen, elke focus zichtbaar en in beeld (262 en 205 keer Tab: de tijdlijn kost meer Tab dan de oude keuzerondjes). Beweging uit: 0 animaties na een antwoord.
 
 **Bewijs:** `tests/e2e/specs/vmbo-mbo-v12.spec.mjs` (een test per punt), `checkoverlap.py` (ook op 4 woorden), `antwoordlengte.py --strikt`. Een echte speeltest met tweetallen van vmbo-t, mbo 2 en een zwakke lezer blijft een voorwaarde voor de merge.
+
+## 14. Je eerste maand (vmbo) en Je eerste baan (mbo) versie 1.3 "Gok, kijk, doe" (concept, voorbereid 23 december 2026)
+
+- **Status.** Concept op branch `claude/vmbo-mbo-v12`, PR #154. Nergens in een klas gebruikt, niet live. **Voorwaarde voor de merge:** eerst een speeltest met echte leerlingen van het vmbo en studenten van mbo 2, ook met zwakke lezers, met de tijd per missie op papier. Versie 1.3 vervangt 1.2 (afwijking 9 en 10) op dezelfde adressen; 1.2 is nooit live geweest. De reserveadressen `-v11/` veranderen niet.
+- **Nummer.** Afwijking 11, 12 en 13 staan op andere branches.
+- **Versies in de logs:** `je-eerste-maand-vmbo-v1.3-20261223-` en `eerste-bijbaan-mbo-v1.3-20261223-` met de hash van data en sjabloon (`tools/lesfabriek/src/pages.json`). Producten en slotcodes (1724 en 5423) blijven gelijk.
+- **Aanleiding.** De beoordeling van 1.2 (64,9 en 64,4 van 100): te veel lezen, leerlingen die vastlopen of juist klaar zijn, geen gezamenlijk spel en geen echte stap.
+
+### Wat verandert
+
+1. **Opzet van Route 18 "Gok, kijk, doe" (afwijking 13), korter.** Per zaak hooguit 60 seconden uitleg op het klasbord (`bord.html`) met een gok, dan een missie van 190 tot 205 seconden op de laptop. De startcode van het bord zet de klok gelijk. Er gaat niets heen en weer.
+2. **Minder lezen.** Hooguit twee korte zinnen per scherm. Papieren die er echt uitzien (sms, loonstrook, rooster, tabel) in plaats van tekst. Nieuwe vormen: een rij aantikken op een loonstrook of rooster, een budget bouwen, spraakberichten met tekst. Zinnen zijn hooguit 16 woorden.
+3. **Voorlezen.** Bij elke tekst een luidspreker, en een knop om elk nieuw scherm vanzelf te laten voorlezen. Alleen met een Nederlandse stem die op het apparaat zelf staat (`localService`), nooit met een dienst op internet. Zonder zo'n stem zijn de knoppen weg.
+4. **Rollen en de klas samen.** Een leest, een tikt, per zaak gewisseld. De klas speelt tegen De Stapel (100 brieven): na elke missie telt de docent handen, en het bord haalt brieven weg. Die tellingen blijven op het bord.
+5. **Doe het nu, 8 minuten.** Een echte stap op de eigen telefoon. Vmbo: de 18-lijst van de Rijksoverheid, een DigiD aanvragen of de site van de mbo-school. Mbo: de eigen loonstrook naast de officiële tabel van het minimumloon (of een verzonnen strook), of de 18-lijst. Op onze pagina is geen veld om iets in te vullen. Daarna een kaart met een dag.
+6. **Andere volgorde van spelen.** De code volgt de planner in de kast, niet de volgorde van spelen. Vmbo: nep, loon, 18 jaar, mbo. Mbo: loon, rooster, stage, oproep. Zaak 1 van het vmbo gaat nu ook over een maandbudget; een brief lezen is eruit.
+7. **Hulp per stad.** Met `?stad=rotterdam` in de link staat JIP Rotterdam op het scherm van Doe het nu, met de Hulpkaart Rotterdam (`g/rotterdam/hulpkaart/`, een aparte commit).
+
+### Wat gelijk blijft
+
+- De start- en eindcheck (vorm A en B), byte voor byte. Er staat nu een vraag per scherm, zoals in de oudere motor E18-D40; de vragen, opties, volgorde en sleutels zijn dezelfde.
+- De event-types en velden, `tools/e18_analyse.py`, het product en de slotcodes. Een budget stuurt een `answer` in de vorm van een meerkeuzevraag met meer antwoorden. Van het bord, het voorlezen en Doe het nu wordt niets verstuurd.
+- Route 18, Verzekerd, de A2-versie en de Rotterdamse lessen zijn byte voor byte gelijk aan main.
+
+### Gevolg voor de meting
+
+De oefening tussen de checks is anders dan in 1.1 en 1.2 (eerst uitleg op het bord, dan een missie, en een budget erbij). Vergelijk versies alleen beschrijvend, per kolom `version`. Puzzel-ids zijn nieuw (`z3-sms` tot `z4-lijn`, `z2-mag` tot `z4-budget`). `checkoverlap.py`: 0 overlap met de checks. `antwoordlengte.py --strikt`: in de les is het goede antwoord nergens het langste of het kortste (Klopt of Klopt niet en de budgetkaartjes tellen niet mee).
+
+### Bronnen, gelezen op 23 december 2026
+
+rijksoverheid.nl (18 worden, minimumloon 2027, minimumloon bbl, loonstrook, wat telt mee, te weinig loon, WA-verzekering), digid.nl (aanvragen), cjib.nl (nepberichten), jiprotterdam.nl, rotterdam.nl (Vraagwijzer, Jongerenloket), bibliotheek.rotterdam.nl, geldfit.nl. De andere feiten komen uit 1.2 (gelezen op 19 en 20 december 2026). Een officiële rekenhulp voor het minimumloon is niet gevonden; daarom de officiële tabel en de rekenmachine van de telefoon.
+
+### Beperking
+
+Niet met jongeren gespeeld. Het tijdmodel is een model. Voorlezen is getest met een nagebootste stem, niet met de stemmen van echte schoollaptops.

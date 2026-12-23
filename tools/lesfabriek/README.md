@@ -58,18 +58,11 @@ installed, otherwise Helvetica.
   `verzekerd-v11/`: `src/lesdata/verzekerd-v11.json` on `belasting-terug.html.tpl`, with `"reserve": "1.1"` in `src/pages.json` (build_all.py adds a
   robots noindex line and the version in the title; the version is computed from the engine file as it is, so it equals v1.1 on main). Do not edit
   that lesson data. A fix to `belasting-terug.html.tpl` changes its version, like that of the four other lessons on that engine.
-- Je eerste maand (vmbo) and Je eerste baan (mbo) v1.2 (concept-afwijking 9 and 10, 20 Dec 2026) run on `src/engine/zaken.html.tpl`, made by
-  copying `route-18.html.tpl` and adding fields that only act when a lesson sets them: `ui` (screen texts per lesson), `ui` per puzzle,
-  `useRules` (the rule box shows only those rules), `introIcon` and a third field (a drawing) per sort bucket, `situ` and `docs` in check
-  questions, `checkOrder: 'fixed'` and `boss.softStart` (the first N boss questions cost no time when wrong). `route-18.html.tpl` stays as it is, so
-  Route 18 and Verzekerd keep their bytes; the event field list of both templates is the same text (vmbo-mbo-v12.spec.mjs). A fix to
-  `route-18.html.tpl` that should reach these two lessons must be copied into `zaken.html.tpl`. Reserve addresses: `je-eerste-maand-vmbo-v11/`
-  (the older engine E18-D40, written by `make_vmbo_eerste_maand.py`, which `make_a2_eerste_maand.py` still reads) and `eerste-bijbaan-mbo-v11/`
-  (`src/lesdata/eerste-bijbaan-mbo-v11.json` on `eerste-bijbaan-mbo.html.tpl`, `"reserve": "1.1"`). Do not edit either. After the review of 20 Dec 2026 `zaken.html.tpl` also has the forms of `src/vormen/` (run `vormen.py sync zaken.html.tpl` after a change there) and
-  these lesson fields: `form: 'swipe'` or `form: 'line'` on a sort puzzle (Veeg or Tijdlijn; same data, grading and event as a sort), `recallAll` (Weet je nog?
-  for every pair, a short form `recall.short` for a pair behind, shuffled options), `classClock` (class clock on the pupil screen and Tijd! at 00:00, ported
-  from Route 18 v1.3), `own` (one own-situation step on the end screen that feeds the plan card, page memory only) and `boss.swipe`, `boss.capDropSec`,
-  `boss.won` (ported from `claude/boss-interactie`). `antwoordlengte.py --strikt` and `checkoverlap.py --n 4` pass on both lessons.
+- Je eerste maand (vmbo) and Je eerste baan (mbo) since v1.3 (concept-afwijking 14, 23 Dec 2026) run on `src/engine/doe.html.tpl`: the mission engine of Route 18 "Gok, kijk, doe" (branch
+  claude/structuur-proef) merged with the v1.2 engine of these lessons (`zaken.html.tpl`, gone), plus the block "Doe het nu". That file is the source: edit it by hand. A fix in `route-18.html.tpl` that should
+  reach these two lessons must be copied into it. Lesson data: `cycli` (missions, briefings `dias`, plan in seconds, debrief), `v13` (goals, reveal), `doe` (the real steps, help per city). `rooms[].questions`
+  are the same tasks for the answer sheet and the paper version. After a change to the data or the engine: `build_all.py`, then `doe_bord.py` (class board, `assets/doe/objecten.*`, teacher A4), `lespagina.py`,
+  the PDFs, `make.py check`. Reserve addresses: `je-eerste-maand-vmbo-v11/` and `eerste-bijbaan-mbo-v11/`. Do not edit either.
 - Unlisted lessons use the `nu-kopen-later-betalen.html.tpl` template (it carries `noindex`); listing a lesson needs lessons.json,
   catalogue, les page, sitemap, menus and counts, and the slug in the platform's SLUGS (see claude/platform-release-runbook.md).
 - Not here: the platform's precache manifest (`platform/precache-manifest.json`) is built by the platform chat's own tool.

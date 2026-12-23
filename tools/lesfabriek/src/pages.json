@@ -19,9 +19,9 @@
  },
  "eerste-bijbaan-mbo": {
   "engine": "doe.html.tpl",
-  "build": "eerste-bijbaan-mbo-v1.3-20261223-6d155c8",
+  "build": "eerste-bijbaan-mbo-v1.3-20261223-af1efed",
   "data_sha1": "a1cdfc9a094966aa37eb7af2b208e8d8ca26f84a",
-  "engine_sha1": "b97283f36ff9faeda5daed076fea3afff5b7e97f"
+  "engine_sha1": "b6d2d1d6293c4f65e53f94f24557ec0d1953ef54"
  },
  "eerste-bijbaan-mbo-v11": {
   "engine": "eerste-bijbaan-mbo.html.tpl",
@@ -116,9 +116,9 @@
  },
  "je-eerste-maand-vmbo": {
   "engine": "doe.html.tpl",
-  "build": "je-eerste-maand-vmbo-v1.3-20261223-8ed0818",
+  "build": "je-eerste-maand-vmbo-v1.3-20261223-767fa4c",
   "data_sha1": "45f5bfb873c54059e06b14d04108f5ecb987cf06",
-  "engine_sha1": "b97283f36ff9faeda5daed076fea3afff5b7e97f"
+  "engine_sha1": "b6d2d1d6293c4f65e53f94f24557ec0d1953ef54"
  },
  "kopen-onder-druk": {
   "engine": "huurder-rechten.html.tpl",
