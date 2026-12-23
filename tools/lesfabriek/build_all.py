@@ -18,7 +18,7 @@ lesson version kept on its own address (like route-18-v11/, but without a frozen
 line before the CSP line and " · reserve versie <version>" in its <title>; nothing else changes. The version in its events is computed
 from the engine file as it is (the two lines are not engine code), so it equals the version that lesson had on main.
 
-Hidden address: an entry with "hidden": true (je-eerste-maand-vmbo-v13/, eerste-bijbaan-mbo-v13/) gets the noindex line only. Its lesson data keeps the
+Hidden address: an entry with "hidden": true (je-eerste-maand-vmbo-v13/, eerste-bijbaan-mbo-v13/) gets the noindex line and " · versie <version>" in its <title> (titles are unique on the site). Its lesson data keeps the
 slug of the public lesson, so the events keep their shape; the public lesson stays on its own address.
 """
 import sys, os, re, json, hashlib, base64, html, time
@@ -83,19 +83,23 @@ def render(template, lesson, version):
     return s[:ci] + h + s[ci + len(PH['csp']):]
 
 
-def noindex(template):
-    """A robots noindex line before the CSP line."""
-    i = template.rindex('\n', 0, template.index('http-equiv="Content-Security-Policy"')) + 1
-    return template[:i] + '<meta name="robots" content="noindex">\n' + template[i:]
-
-
-def reserve_page(template, version):
-    """An older version on its own address: noindex, and the version in the title (see the docstring)."""
+def noindex_titled(template, suffix):
+    """A robots noindex line before the CSP line, and the suffix in the <title>."""
     i = template.rindex('\n', 0, template.index('http-equiv="Content-Security-Policy"')) + 1
     t = template[:i] + '<meta name="robots" content="noindex">\n' + template[i:]
     a = '<title>@@E18_TITLE@@ · Escape 18</title>'
-    assert t.count(a) == 1, 'reserve: the engine has no plain title line'
-    return t.replace(a, f'<title>@@E18_TITLE@@ · reserve versie {version} · Escape 18</title>')
+    assert t.count(a) == 1, 'noindex page: the engine has no plain title line'
+    return t.replace(a, f'<title>@@E18_TITLE@@ · {suffix} · Escape 18</title>')
+
+
+def reserve_page(template, version):
+    """An older version on its own address (see the docstring)."""
+    return noindex_titled(template, f'reserve versie {version}')
+
+
+def hidden_page(template, version):
+    """A new version on its own address (see the docstring)."""
+    return noindex_titled(template, f'versie {version}')
 
 
 def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
@@ -108,7 +112,7 @@ def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
     if entry.get('reserve'):
         template = reserve_page(template, entry['reserve'])
     if entry.get('hidden'):
-        template = noindex(template)
+        template = hidden_page(template, lesson['lessonVersion'])
     version, changed = version_for(lesson, entry, esha)
     if changed:
         print(f'note: {page}: lesson data or engine changed, E18_BUILD -> {version}', file=sys.stderr)
