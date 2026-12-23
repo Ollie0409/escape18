@@ -496,7 +496,7 @@
      ],
      [
       "r3",
-      "Geef het snel door. Dan past je voorschot zich aan."
+      "Geef het meteen door, uiterlijk binnen 4 weken. Dan past je voorschot zich aan."
      ],
      [
       "r4",
@@ -617,9 +617,9 @@
     "5": "Neem het eerste cijfer, niet het tweede.",
     "3": "Dat is de oude schatting. Reken het verschil."
    },
-   "remember": "Verandert je inkomen? Geef snel je nieuwe schatting door in Mijn toeslagen.",
+   "remember": "Verandert je inkomen? Geef je nieuwe schatting meteen door in Mijn toeslagen, uiterlijk binnen 4 weken.",
    "teacherNote": "Extra vraag: hoeveel meer verdient Fenna dan ze schatte? (€ 2.250). Gespreksvraag: wat verandert er als je loon omhoog gaat?",
-   "teacherDetail": "Verandert je inkomen, dan geef je dat door, zodat je voorschot past bij je inkomen (Belastingdienst, Mijn inkomen verandert: moet ik dat doorgeven?; Wijzigingen doorgeven voor uw toeslag). Na een wijziging past Dienst Toeslagen het voorschot aan (Wat gebeurt er met mijn toeslag als ik een wijziging doorgeef?). Je regelt dit in Mijn toeslagen met DigiD (Inloggen op Mijn toeslagen). Wie te veel voorschot kreeg, betaalt na de definitieve berekening terug (Waarom moet ik toeslag terugbetalen?). Dienst Toeslagen zegt: geef het meteen door, in Mijn toeslagen of de app Toeslagen. Een vaste termijn in weken noemt de les niet. Loon is verzonnen.",
+   "teacherDetail": "Verandert je inkomen, dan geef je dat door, zodat je voorschot past bij je inkomen (Belastingdienst, Mijn inkomen verandert: moet ik dat doorgeven?; Wijzigingen doorgeven voor uw toeslag). Na een wijziging past Dienst Toeslagen het voorschot aan (Wat gebeurt er met mijn toeslag als ik een wijziging doorgeef?). Je regelt dit in Mijn toeslagen met DigiD (Inloggen op Mijn toeslagen). Wie te veel voorschot kreeg, betaalt na de definitieve berekening terug (Waarom moet ik toeslag terugbetalen?). Wijzigingen geef je binnen 4 weken door. Heeft een wijziging invloed op de hoogte van de toeslag, zoals je inkomen? Dan moet het meteen (Wijzigingen doorgeven voor uw toeslag). Dat kan in Mijn toeslagen of in de app Toeslagen. Loon is verzonnen.",
    "discuss": [
     "Waarom is meer of minder verdienen een reden om je schatting te checken?"
    ]
@@ -1156,7 +1156,7 @@
    },
    {
     "q": "Hoe snel moet je een wijziging doorgeven?",
-    "a": "Meteen, zegt Dienst Toeslagen. Dan kan het teveel vaak nog worden verrekend met de toeslag van de rest van het jaar. Dat doe je in Mijn toeslagen of in de app Toeslagen. De les noemt geen vaste termijn in weken."
+    "a": "Meteen, als de wijziging invloed heeft op de hoogte van je toeslag, zoals je inkomen. Voor alle wijzigingen geldt: uiterlijk binnen 4 weken (Dienst Toeslagen). Geef je het snel door? Dan kan het teveel vaak nog worden verrekend met de toeslag van de rest van het jaar. Dat doe je in Mijn toeslagen of in de app Toeslagen."
    },
    {
     "q": "Moet je ook een heel klein bedrag terugbetalen?",
@@ -1335,7 +1335,7 @@
   "bdWijzigen": {
    "name": "Belastingdienst, Wijzigingen doorgeven voor uw toeslag",
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven",
-   "checked": "2026-11-19",
+   "checked": "2026-12-23",
    "until": "Re-check before each school year"
   },
   "bdNaWijziging": {

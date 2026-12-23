@@ -726,7 +726,7 @@
       [
        "p2",
        "Aanvullende beurs",
-       "de eerste 5 maanden zijn altijd een gift. De rest wordt een gift met een diploma binnen 10 jaar."
+       "kreeg je die in je eerste 5 maanden studiefinanciering? Dat deel is altijd een gift. De rest wordt een gift met een diploma binnen 10 jaar."
       ],
       [
        "p3",
@@ -741,7 +741,7 @@
       [
        "p5",
        "Stop je in je 1e jaar?",
-       "Stopt je studiefinanciering voor 1 februari? Dan betaal je de beurs en het reisproduct van dat jaar meestal niet terug. Er gelden voorwaarden."
+       "Had je nooit eerder prestatiebeurs voor hbo of universiteit? En stopt je studiefinanciering vóór 1 februari? Dan worden de beurs en het reisproduct van dat jaar een gift. Krijg je in hetzelfde studiejaar opnieuw prestatiebeurs voor hbo of universiteit? Dan geldt dit niet."
       ]
      ],
      "plain": "Prestatiebeurs: geld dat eerst een lening is. Haal je op tijd je diploma, dan hoef je het niet terug te betalen. Gift: geld dat je niet terugbetaalt. Ov-schuld: geld dat je DUO moet betalen als je reist zonder recht op je reisproduct."
@@ -782,7 +782,7 @@
      },
      "retry": "Kijk welke regels het woord gift hebben. Welke regel niet?",
      "hint": "Lees regel 1 tot en met 4 van het overzicht. Waar staat het woord gift?",
-     "explain": "Basisbeurs, aanvullende beurs en reisproduct worden een gift met een diploma binnen 10 jaar. De eerste 5 maanden aanvullende beurs zijn altijd een gift.",
+     "explain": "Basisbeurs, aanvullende beurs en reisproduct worden een gift met een diploma binnen 10 jaar. Op hbo en universiteit is de aanvullende beurs uit je eerste 5 maanden studiefinanciering altijd een gift.",
      "sources": [
       "duoGift",
       "roHo",
@@ -870,7 +870,7 @@
    "clueFull": true,
    "digit": "3",
    "remember": "Je beurs is eerst een lening. Haal binnen 10 jaar je diploma, dan wordt hij een gift. Stop je? Schrijf je uit in Studielink en zet je studiefinanciering en reisproduct op tijd stop.",
-   "teacherNote": "Prestatiebeurs: gift met diploma binnen 10 jaar; de eerste 5 maanden aanvullende beurs zijn altijd een gift. De diplomatermijn van tien jaar begint bij de eerste maand waarin je studiefinanciering voor hbo of universiteit ontvangt. Ook een studentenreisproduct telt als studiefinanciering. Door bijzondere omstandigheden, zoals ziekte of een beperking, kan de termijn langer worden. Eerstejaarsregeling: krijg je voor het eerst prestatiebeurs voor hbo of universiteit en stopt je studiefinanciering voor 1 februari? Dan betaal je basisbeurs, aanvullende beurs en reisproduct van dat jaar niet terug. Je mag in hetzelfde studiejaar niet opnieuw prestatiebeurs voor hbo of universiteit krijgen. Voor wie van het mbo komt, gelden andere data (DUO). Dit kan één keer voor hbo of universiteit. Mila stopte op 20 december 2027; haar studiefinanciering stopt per 1 januari 2028. Mila voldoet aan de eerstejaarsregeling, mits ze in hetzelfde studiejaar niet opnieuw prestatiebeurs voor hbo of universiteit krijgt. Een eventuele gewone lening moet ze wel terugbetalen. Reisproduct: vanaf de 1e van de maand na het uitschrijven niet meer reizen, uiterlijk de 10e stopzetten. Ov-schuld in 2026: € 96,09 per halve maand in de 1e maand, daarna € 192,21 per halve maand. De bedragen voor 2027 staan vanaf januari op duo.nl. Het bedrag gaat elk jaar op 1 januari omhoog; kijk op duo.nl voor 2027 en 2028."
+   "teacherNote": "Prestatiebeurs: gift met diploma binnen 10 jaar. Op hbo en universiteit is de aanvullende beurs uit de eerste 5 maanden studiefinanciering altijd een gift; op mbo niveau 3 en 4 is dat die uit de eerste 12 maanden. De diplomatermijn van tien jaar begint bij de eerste maand waarin je studiefinanciering voor hbo of universiteit ontvangt. Ook een studentenreisproduct telt als studiefinanciering. Door bijzondere omstandigheden, zoals ziekte of een beperking, kan de termijn langer worden. Eerstejaarsregeling: krijg je voor het eerst prestatiebeurs voor hbo of universiteit en stopt je studiefinanciering voor 1 februari? Dan betaal je basisbeurs, aanvullende beurs en reisproduct van dat jaar niet terug. Je mag in hetzelfde studiejaar niet opnieuw prestatiebeurs voor hbo of universiteit krijgen. Voor wie van het mbo komt, gelden andere data (DUO). Dit kan één keer voor hbo of universiteit. Mila stopte op 20 december 2027; haar studiefinanciering stopt per 1 januari 2028. Mila voldoet aan de eerstejaarsregeling, mits ze in hetzelfde studiejaar niet opnieuw prestatiebeurs voor hbo of universiteit krijgt. Een eventuele gewone lening moet ze wel terugbetalen. Reisproduct: vanaf de 1e van de maand na het uitschrijven niet meer reizen, uiterlijk de 10e van die maand stopzetten. Ov-schuld in 2026: € 96,09 per halve maand in de 1e maand, daarna € 192,21 per halve maand. De bedragen voor 2027 staan vanaf januari op duo.nl. Het bedrag gaat elk jaar op 1 januari omhoog; kijk op duo.nl voor 2027 en 2028."
   }
  ],
  "debrief": [
@@ -1126,7 +1126,7 @@
   "duoGift": {
    "name": "DUO, gift of terugbetalen",
    "url": "https://duo.nl/particulier/studiefinanciering/gift-of-terugbetalen.jsp",
-   "checked": "2026-11-06",
+   "checked": "2026-12-23",
    "until": "No set date; interest rate changes yearly (1 Jan)"
   },
   "duoHoelang": {
@@ -1138,13 +1138,13 @@
   "duoEerstejaars": {
    "name": "DUO, stoppen in uw 1e jaar",
    "url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/stoppen-in-je-eerste-jaar.jsp",
-   "checked": "2026-11-06",
+   "checked": "2026-12-23",
    "until": "No set date; check Jan 2027"
   },
   "duoStop": {
    "name": "DUO, studentenreisproduct stopzetten",
    "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp",
-   "checked": "2026-11-06",
+   "checked": "2026-12-23",
    "until": "Rule: no set date"
   },
   "duoOvschuld": {

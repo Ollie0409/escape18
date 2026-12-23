@@ -309,3 +309,69 @@ Een onafhankelijke review gaf GO MET EISEN. Zo zijn de eisen opgelost, vóór de
 
 - Hoofdanalyse, ongewijzigd: `python3 -I tools/e18_analyse.py events.csv --us --lessen . --uit resultaten`.
 - Itemanalyse per versie: filter `events_iso.csv` op de kolom `version` (begint met `verzekerd-` zonder `-v1.`, met `verzekerd-v1.1-` of met `verzekerd-v1.2-`) en draai `tools/itemanalyse.py` met `--les` naar de pagina van die versie: v1.0 `git show aae3ecd:verzekerd/index.html`, v1.1 `verzekerd-v11/index.html`, v1.2 `verzekerd/index.html`.
+
+## 13. Route 18 "Gok, kijk, doe": briefing op het bord, missie op de laptop (voorbereid 20 december 2026; besloten voor drie groepen van één school, gemerged 23 december 2026)
+
+- **Status.** Besluit Olivier (20 december 2026): in één school krijgen drie van de vijf groepen deze les; de twee andere groepen (dezelfde docent, dezelfde week) en de andere school houden 1.2 op `route-18/`. Branch `claude/structuur-proef`, PR #152, gemerged op 23 december 2026 (squash-merge naar main). De les staat live, met `noindex` en nergens gelinkt. Het pilotregister noemt per groep de versie vóór de eerste les.
+- **Nummer.** Afwijking 9 tot en met 12 staan op andere branches (vmbo en mbo, de eindbaasvormen, versie 1.3). Deze heeft daarom nummer 13.
+- **Adres en versie:** `route-18-cycli/` (leerlingen, met `#docent` voor de docent) en `route-18-cycli/bord.html` (het klasbord). `noindex`, nergens gelinkt, niet in de sitemap. Slug `route-18`, dus hetzelfde product `escape18-route-18` in de events, met een eigen versie: `route-18-vcycli-1.0-20261220-` met de hash van data en sjabloon (sleutel `route-18-cycli` in `tools/lesfabriek/src/pages.json`).
+- **Gebouwd op versie 1.3** (branch `claude/route18-v13`, d21b4dc: 1.3 met de fixes van 20 december 2026 en de eindbaas van afwijking 11), als vaste kopie in `tools/structuur-proef/basis/` (zie `BRON.md`): het sjabloon `route-18-cycli.html.tpl` maakt `tools/structuur-proef/maak_motor.py` uit die kopie plus één blok; de lesdata maakt `maak_lesdata.py` uit de kopie plus het veld `cycli`. Zo hangt deze les niet af van de merge van 1.3, en voegt een merge alleen deze les toe: `route-18/` (1.2) en zijn lesdata en sjabloon blijven byte voor byte gelijk aan main (`controle.py`, stap 6). Doelen, geluid, eindscherm in drie stappen, plankaart en eindbaas zijn dus die van 1.3.
+- **Bron:** de verkenning van vijf structuren van 20 december 2026 (`lessen-fun/structuur-verkenning.md`, structuur S4) en de vraag van Olivier: leren, plezier, en een stap zetten.
+
+### Wat verandert (alleen op `route-18-cycli/`)
+
+1. **Vier cycli van gok, kijk, doe** tussen de startcheck en de kast. Per zaak eerst een briefing op het bord van 1,5 tot 2 minuten (video met ondertitels in beeld, of de docent leest het script voor), met één gok voor de hele klas: de video stopt, iedereen steekt 1 of 2 vingers op, de docent drukt op spatie voor het antwoord. Er wordt niets geteld of verstuurd. Dan een missie op de laptop van 4, 4, 3,5 en 3 minuten.
+2. **De missie** heeft twee opdrachten in de nieuwe vormen (vegen, tijdlijn, schuif, plus kiezen, aantikken en een chat), een briefje met het cijfer, voor snelle tweetallen een Turbo (bonus) en Terugkijken: de samenvatting van de briefing, die de ster van die opdracht kost (zoals een hint). Missie 2 tot en met 4 beginnen met Weet je nog? (Klopt of Klopt niet, niet verstuurd, zoals in 1.2). Dezelfde fictieve leerlingen, dezelfde regels en dezelfde antwoorden als de puzzels van de zaak; de nepmail van zaak 2 is de Turbo van missie 2 (en blijft in de eindbaas voor iedereen).
+3. **Missieklok.** Om 0:00 krijgt elk tweetal het cijfer toch (het slot gaat half open) en staat er: kijk naar het bord. Niemand loopt meer dan één missie achter. De klastimer van 24 minuten van 1.3 staat uit: het bord houdt de tijd bij, en de startcode zet de missieklok gelijk met het bord (fix 1 hieronder).
+4. **Klasbord** (`bord.html`): klastijd van 45 minuten, een intro van ruim een minuut zonder inhoud (verhaal, gok, kijk, doe, de drie doelen, de eindbaas), de klascode, de briefings, de missieklok, het slot dat opengaat tussen de cycli ("hand op: wie deed het zonder Terugkijken?"), de kast met de jaarplanner, de eindcheck, de eindbaas met klasrecord (alleen op het bord), het eindscherm, de nabespreking met de vier stellingen (tellen, vingers, antwoord) en het strookje. Geluid (WebAudio, geen bestanden) met een knop Test geluid. Het bord en de laptops zijn los van elkaar: geen verbinding, niets verstuurd (`connect-src 'none'`).
+5. **Docent.** Eén A4 (`docent-a4.pdf`, klaar in minder dan 10 minuten, met de regel "geluid via het bord werkt") en een voorleesscript van de vier briefings voor als er geen geluid of video is.
+6. **Eindbaas.** Starttijd zoals 1.3 (60 seconden plus 5 per ster, hoogstens 120), maar nooit voorbij ongeveer 33:30 (4,5 minuten na missie 4, zie fix 3), zodat stap 1 van het eindscherm af is als de nabespreking om 35:00 begint.
+
+### Fixes na de beoordeling van 20 december 2026 (73,4 van 100)
+
+De MOETs van `rubric-grade-route18-cycli.md`, met de basis van 1.3 na zijn eigen fixes (d21b4dc):
+
+1. **Bord en laptops lopen gelijk, zonder verbinding.** Bij elke missie toont het bord een **startcode** van drie cijfers; het tweetal typt hem in en pas dan opent de missie. De code komt uit de klascode (op het bord en op elke laptop), het missienummer en het blok van 15 seconden van de missieklok; elk blok heeft een eigen code. De laptop vindt het blok en zet zijn missieklok op de tijd van het bord (binnen 15 seconden). Een code van een latere missie opent die missie; de missies ertussen tellen als half open (cijfer gegeven, geen event). Drie foute codes: 15 seconden wachten. Er gaat niets heen en weer: dezelfde functie staat in `bord.js` en in het motorblok, en `test/run-bord.mjs` toont dat ze dezelfde codes geven. Het docentscherm toont de vier startcodes als het bord uitvalt.
+2. **Snelle tweetallen.** Na de Turbo een **coach-ronde**: een ander tweetal helpen met een vraag (nooit het antwoord), of praten over de vraag van de zaak (`discuss` uit de lesdata), of samen een eigen kaart bedenken voor de nabespreking. De Turbo van missie 2 is nu de bonuspuzzel over de OER uit 1.3 (z2c-bsa). Geen nieuw feit.
+3. **Iedereen klaar voor 35:00.** Na missie 4 (de klok uit de startcode) gaat een tweetal dat nog niet bij de eindcheck is, met Tijd! naar de eindcheck: na 60 seconden (om 30:00, zoals het bord), 30 seconden later als het de code van de kast al typt, en al na 30 seconden als missie 4 half open eindigde. Dat is het lock-event van We stoppen (`opened: false`). De eindbaas stopt ongeveer om 33:30, ook bij de eerste keer. Stap 1 van het eindscherm is in deze les kort (rang, de feedback, de checks; de twee vrije vragen klappen open, de doelen om af te vinken staan op stap 2). In het tijdmodel van de beoordeling heeft elk tweetal stap 1 met de feedback af voor 35:00.
+4. **Schuif op een telefoon:** de knoppen - en + vallen nergens meer onder de balk met Controleer (geen plakbalk bij de schuif; de doorzichtige rand van de balk vangt geen tik).
+5. **De nepmail voor elk tweetal**, in missie 2 zodra het slot open is en vóór de Turbo (dezelfde mail en bronnen als in 1.3; geen ster, geen event). Loopt de tijd op vóór de mail, dan toont het scherm met het halve slot de mail met de drie tekens al aangewezen en wat je doet.
+6. **Nabespreking:** twee stellingen kloppen, twee niet (1 klopt niet, 2 klopt, 3 klopt, 4 klopt niet), met bronnen in `cycli._bron.debrief`; het bord kleurt het goede antwoord per stelling; de antwoorden staan op het docentscherm (lesplan en antwoordblad), op de A4 en op het bord.
+7. **Video's.** Geen video in de repo. Het bord staat standaard op **Voorlezen** en de les werkt helemaal zonder video; Video kan pas als alle vier de definitieve video's er zijn (`briefing-zaakN-stem.mp4`). Een conceptvideo zonder stem (met CONCEPT in beeld) verschijnt alleen als een docent hem zelf laadt, en dan zegt Klaarzetten dat het een concept is. Geen "(concept)" meer in de titels die een klas ziet.
+
+Ook: het eindscherm volgt de volgorde van 1.3 na de fix (1 bereikt met feedback, 2 nabespreken, 3 plankaart), geluid op de laptops staat standaard uit, en de afdruk Klaar in 10 minuten verwijst naar de strookjes (`pilotpakket/route-18-strookje.pdf`) en de A4, niet naar het printpakket van 1.3.
+
+### Fixes na de tweede beoordeling (74,5; 20 december 2026)
+
+- **Wachttijd van 15 seconden.** Na drie foute startcodes is het veld precies 15 seconden dicht, met een zichtbare aftelling, en komt daarna vanzelf terug. Het einde van de wacht staat in de bewaarde voortgang: herladen verlengt of verkort de wacht niet.
+- **Klascode.** Op het startscherm is een leeg of fout klascodeveld een fout (5 tekens, zonder I, O, 0 en 1). Het briefscherm toont de klascode van de laptop en laat het tweetal die aanpassen, zonder voortgang te verliezen. Events daarna gaan onder de nieuwe klascode; events van vóór de aanpassing blijven onder de oude. Het docentscherm toont de startcodes voor de eigen klascode en voor elke andere geldige klascode die de docent typt.
+- **Codes en typefouten.** De startcodes zijn de 90 getallen abc (a van 1 tot 9, a+b+c een tiental): twee codes verschillen altijd in minstens 2 cijfers, dus een typefout van één cijfer is nooit een andere geldige code. Elke klascode heeft zijn eigen volgorde; elke missie heeft 22 slots (88 van de 90). Een code van een latere missie vraagt eerst "Je slaat missie X over. Zeker?", met een duidelijke weg terug.
+- **Eindscherm herladen.** Dat werkte al als in v1.3 (sessionStorage, hooguit 60 minuten, nooit verstuurd). De eerdere meting was een neveneffect van de nepklok in de test. Nu getest op de echte klok.
+
+### Herkeuring van 23 december 2026 (vóór de merge)
+
+De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en het herladen op de echte klok (de hele les tot en met het eindscherm). Alles werkte, op één gat na: wie dezelfde klascode opnieuw bewaarde, hief de wacht van 15 seconden op. Dat is dicht: alleen een andere klascode heft de wacht op. Verder alleen tekst, geen nieuw feit; start- en eindcheck, events, `tools/e18_analyse.py` en de codes van de sloten zijn gelijk:
+
+- **Antwoordlengte.** In twee aantikopdrachten van missie 2 (de Turbo over het bsa en de nepmail) was een foute regel als enige de langste of de kortste. Drie andere regels zijn langer of korter gemaakt. `controle.py` stap 3 keurt dit nu af. In de eindbaas houden drie vragen waarbij je alle goede woorden aantikt (data, beurzen, manieren van kijken) hun vaste woorden.
+- **Regels met hun voorwaarden.** Briefing 2: "nog nooit prestatiebeurs voor hbo of universiteit" (ook op de kaart Dit neem je mee), "dan kan de regel nog gelden" en "als de drie punten kloppen". Briefing 3: Noors opleiding heeft "bij haar universiteit" geen numerus fixus. Briefing 4: op een meeloopdag loop je "meestal" een gewone lesdag mee. Turbo missie 2: na een negatief bsa mag je "meestal" naar een andere opleiding.
+- **Bekende grens.** Verwisselde cijfers (145 en 154) zijn wel allebei een code. Meestal wijst de laptop zo'n code af of vraagt hij "Zeker?", maar in ongeveer 1 op de 4 gevallen start de missie met een klok die niet gelijk loopt met het bord. Hetzelfde kan bij een verkeerde klascode op de laptop; die staat daarom boven het codeveld.
+
+### Wat gelijk blijft
+
+- De start- en eindcheck (vorm A en B), byte voor byte; sha256 van het deel `check` gelijk aan 1.0 tot en met 1.3 (`4a18515feed86707...`, gecontroleerd door `maak_lesdata.py`). Op dezelfde minuut: startcheck 4 tot 6, eindcheck vanaf 30.
+- De vorm van de events en de lijst met toegestane velden; er komt geen event en geen veld bij. De missies sturen `answer` en `room` in de vorm van bestaande puzzeltypen (vegen, kiezen en tijdlijn zoals sorteren, aantikken zoals spot, chat zoals een keuze, schuif een getal), met eigen vraag-id's (`m1-veeg` tot `m4-flyer`), zodat de tabellen per vraag niet mengen met 1.2. `tools/e18_analyse.py` leest ze ongewijzigd; slotcode 4379.
+- Wat er wordt bewaard en verstuurd: hetzelfde als 1.3. Het bord bewaart alleen zijn eigen stand in sessionStorage van de bordcomputer.
+
+### Geen les op de toets
+
+`checkoverlap.py` op de lesdata (met alle missieteksten): 0 woordgroepen van 5 of meer woorden uit een checkvraag. `video/check_script.py` op de vier scripts en alle tekst in beeld: 0. In geen enkele keuzeopdracht van de missies is het goede antwoord het langste of het kortste, en bij aantikken zijn de foute regels niet de kortste of langste.
+
+### Gevolg voor de meting en hoe de analyse dit scheidt
+
+- De oefening tussen de checks is anders (uitleg op het bord eerst, dan toepassen) en de gok op het bord is een vooraf-vraag. Dat hoort bij de conditie; we vergelijken structuren niet als effect zonder genoeg klassen. Per versie alleen beschrijvend, met de bestaande regel (minstens 3 klassen van 2 scholen).
+- Elke klas krijgt hoogstens één proef: geen klas speelt zowel 1.3 als deze structuur.
+- Nieuw beschrijvend: per missie het aandeel tweetallen met het event `room` vóór de missieklok op 0 stond (uit `sec` in `room`), en het aandeel met Terugkijken (`hint` in `answer`).
+
+### Beperking
+
+Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel van de beoordeling (sterk tweetal op een Chromebook, traag tweetal met zwakke lezers op een telefoon). De video's zijn concepten zonder stem (ondertitels en piepjes); de stem wacht op het besluit over ElevenLabs. Tot die er is, rust de briefing op ondertitels of op de docent die voorleest, en dat brengt een deel van de leeslast terug. Een speeltest met jongeren buiten de pilot is een voorwaarde voor een klas, zoals bij 1.2.
