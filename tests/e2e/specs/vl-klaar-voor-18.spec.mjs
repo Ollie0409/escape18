@@ -30,7 +30,7 @@ test('vl-klaar-voor-18: noindex, not listed, sources official and dated, Flemish
   await expect(page.locator('#e18-ra-toggle')).toBeVisible();
   const L = await lessonData(page);
   expect(L.title).toBe('Klaar voor 18');
-  expect(L.lessonVersion).toBe('1.2');
+  expect(L.lessonVersion).toBe('1.3');
   expect(L.teacher.level).toBe('Derde graad secundair onderwijs (Vlaanderen)');
   const srcs = Object.values(L.sources);
   expect(srcs.length).toBeGreaterThanOrEqual(15);
@@ -120,7 +120,7 @@ test('vl-klaar-voor-18: leerkrachtenscherm in Flemish: leerkracht, verbetersleut
 
 test('vl-klaar-voor-18: leerkrachtenblad.pdf has title, code, sources date and a placeholder for the report address; privacy page is a concept', async () => {
   const t = execFileSync('pdftotext', ['-q', REPO + '/' + SLUG + '/leerkrachtenblad.pdf', '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
-  for (const s of ['leerkrachtenblad', 'klaar voor 18', '3861', '19 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-klaar-voor-18-v1.2-']) expect(t.toLowerCase(), s).toContain(s);
+  for (const s of ['leerkrachtenblad', 'klaar voor 18', '3861', '19 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-klaar-voor-18-v1.3-']) expect(t.toLowerCase(), s).toContain(s);
   expect(t.toLowerCase()).not.toMatch(/docent/);
   expect(t).not.toMatch(/@gmail\.com/);
   expect(fs.existsSync(REPO + '/' + SLUG + '/docent.pdf')).toBe(false);

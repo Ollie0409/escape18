@@ -127,7 +127,7 @@ test('vl-verzekerd: no Dutch lesson, Dutch template or other lesson data changed
   }
   const changed = execFileSync('git', ['diff', '--name-only', base], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(Boolean)
     .concat(execFileSync('git', ['ls-files', '--others', '--exclude-standard'], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(Boolean));
-  const OK = /^(docs\/expansie\/|vl-[a-z0-9-]+\/|tests\/e2e\/|tools\/lesfabriek\/(README\.md|make\.py|vl_[a-z]+\.py|src\/engine\/vl-[a-z0-9-]+\.html\.tpl|src\/lesdata\/vl-[a-z0-9-]+\.json|src\/pages\.json)$)/;
+  const OK = /^(docs\/expansie\/|vl-[a-z0-9-]+\/|tests\/e2e\/|tools\/lesfabriek\/(README\.md|make\.py|vl_[a-z0-9]+\.py|naleesblad\.py|src\/engine\/vl-[a-z0-9-]+\.html\.tpl|src\/lesdata\/vl-[a-z0-9-]+\.json|src\/pages\.json)$)/;
   expect(changed.filter(f => !OK.test(f) && !/(^|\/)__pycache__\//.test(f))).toEqual([]); // __pycache__: local Python cache, never committed
   // in the manifest only the Flemish entries are new or changed: every Dutch page keeps its build version, data and engine
   const was = JSON.parse(execFileSync('git', ['show', base + ':tools/lesfabriek/src/pages.json'], { cwd: REPO, encoding: 'utf8' }));

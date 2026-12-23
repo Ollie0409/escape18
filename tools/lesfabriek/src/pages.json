@@ -229,8 +229,8 @@
  },
  "vl-klaar-voor-18": {
   "engine": "vl-klaar-voor-18.html.tpl",
-  "build": "vl-klaar-voor-18-v1.2-20261219-396d20e",
-  "data_sha1": "be1b4972c37efc55ccae24d7a62b7ceed0364b99",
+  "build": "vl-klaar-voor-18-v1.3-20261223-954453d",
+  "data_sha1": "1801018c5a5d4f2ea4b1ebcb2b06f3cb4262320f",
   "engine_sha1": "45c7c66b60976c3110ba28e5450533ae19946bdc"
  },
  "vl-verzekerd": {

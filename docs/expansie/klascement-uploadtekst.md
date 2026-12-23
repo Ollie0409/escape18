@@ -20,7 +20,7 @@ Elke zaak heeft twee puzzels in verschillende vormen (rekenen, sorteren, een keu
 - Duur: één lesuur van 45 minuten (22 minuten escape), met lesplan, nabespreking met vier stellingen en een papieren reserve.
 - Voor wie: derde graad secundair onderwijs, alle finaliteiten.
 - Eindtermen: sleutelcompetentie 11, eindtermen 11.01 en 11.03 (decreet onderwijsdoelen van 14 juli 2023); burgerschap.
-- Toestellen: een laptop, Chromebook of gsm per duo, met een browser. Geen account, geen app, geen naam.
+- Toestellen: een laptop of Chromebook per duo, met een browser (een gsm alleen als de school dat voor de les toelaat). Geen account, geen app, geen naam.
 - Privacy: de les stuurt niets. Er worden geen antwoorden, namen of klascodes verzameld.
 - Bronnen: elke regel en elk bedrag heeft een bron en een datum (Codex Vlaanderen, RIZIV, RSZ, Wikifin, het CAW, een erkende uitbetaler van het Groeipakket), gecontroleerd op [datum laatste controle]. De bedragen van de studietoelage gelden voor academiejaar 2026-27.
 - Verzonnen: de personen, het jeugdhuis, de bedrijven, de brieven, het kotcontract, de kredietkaart en de nepmail.

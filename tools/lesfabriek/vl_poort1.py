@@ -24,7 +24,7 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #b9c8c5;
 
 B = '<i class="box"></i>'
 KLASBLAD = f"""<div class="hd"><h1>Klasblad "Klaar voor 18"</h1><span class="r">Voor de leerkracht. 3 minuten.<br><b>Geen namen van leerlingen.</b></span></div>
-<div class="m"><div>Datum:</div><div>Leerjaar en vak:</div><div>Finaliteit: {B}doorstroom {B}dubbel {B}arbeidsmarkt</div><div>Toestellen: {B}laptop {B}Chromebook {B}gsm</div></div>
+<div class="m"><div>Datum:</div><div>Leerjaar en vak:</div><div>Finaliteit: {B}doorstroom {B}dubbel {B}arbeidsmarkt</div><div>Toestellen: {B}laptop {B}Chromebook {B}andere</div></div>
 <h2>1. Tel handen, na de eindcheck</h2>
 <p>De duo's kijken op hun eindscherm, bij "Voor de klasstrook". Eén hand per duo. Zeg: "Hand op als jullie ..."</p>
 <table><tr><td>... met de les gestart zijn (alle duo's)</td><td class="v"></td></tr><tr><td>... de archiefkast open kregen</td><td class="v"></td></tr>

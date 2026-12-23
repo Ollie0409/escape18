@@ -12,7 +12,7 @@
   "A": [
    {
     "id": "A1",
-    "prompt": "Jonas (19) werkt via een interimkantoor. In oktober werkt hij 90 uur. Wat betekent dat voor het Groeipakket?",
+    "prompt": "Jonas (19) werkt via een interimkantoor, zonder studentenovereenkomst. In oktober werkt hij 90 uur. Wat betekent dat voor het Groeipakket?",
     "options": [
      [
       "a",
@@ -35,23 +35,23 @@
    },
    {
     "id": "A2",
-    "prompt": "Een kot kost € 350 huur per maand, plus € 40 voor energie en water. Hoeveel waarborg mag de verhuurder hoogstens vragen?",
+    "prompt": "Een kot kost € 350 huur per maand, plus € 40 voor energie en water. De verhuurder vraagt € 900 waarborg. Hoeveel is dat te veel?",
     "options": [
      [
       "a",
-      "€ 780"
+      "€ 120"
      ],
      [
       "b",
-      "€ 1.050"
+      "€ 550"
      ],
      [
       "c",
-      "€ 700"
+      "€ 200"
      ],
      [
       "d",
-      "€ 350"
+      "€ 0, dit mag"
      ]
     ],
     "correct": "c"
@@ -85,15 +85,15 @@
     "options": [
      [
       "a",
-      "Bij een bedrijf uit een reclame"
+      "Bij het CLB of de VDAB"
      ],
      [
       "b",
-      "Bij de betaaldienst van de webshop"
+      "Bij de bank of de mutualiteit"
      ],
      [
       "c",
-      "Bij de webshop waar je kocht"
+      "Bij de RSZ of de FOD Financiën"
      ],
      [
       "d",
@@ -130,7 +130,7 @@
   "B": [
    {
     "id": "B1",
-    "prompt": "Nora (20) werkt met een flexi-job. In november werkt ze 85 uur. Wat betekent dat voor het Groeipakket?",
+    "prompt": "Nora (20) heeft een vast contract, geen studentenovereenkomst. In november werkt ze 85 uur. Wat betekent dat voor het Groeipakket?",
     "options": [
      [
       "a",
@@ -153,23 +153,23 @@
    },
    {
     "id": "B2",
-    "prompt": "Een kot kost € 500 huur per maand, plus € 50 voor energie en water. Hoeveel waarborg mag de verhuurder hoogstens vragen?",
+    "prompt": "Een kot kost € 500 huur per maand, plus € 50 voor energie en water. De verhuurder vraagt € 1.300 waarborg. Hoeveel is dat te veel?",
     "options": [
      [
       "a",
-      "€ 1.000"
+      "€ 300"
      ],
      [
       "b",
-      "€ 1.100"
+      "€ 200"
      ],
      [
       "c",
-      "€ 1.500"
+      "€ 0, dit mag"
      ],
      [
       "d",
-      "€ 500"
+      "€ 800"
      ]
     ],
     "correct": "a"
@@ -207,15 +207,15 @@
      ],
      [
       "b",
-      "Bij een bedrijf dat snel leent"
+      "Bij de VDAB of het CLB"
      ],
      [
       "c",
-      "Bij een vriend die reclames kent"
+      "Bij de mutualiteit of de bank"
      ],
      [
       "d",
-      "Bij de winkel waar je kocht"
+      "Bij de FOD Financiën of de RSZ"
      ]
     ],
     "correct": "a"
@@ -275,7 +275,7 @@
       ]
      ],
      "note": "Korter gemaakt en verzonnen.",
-     "plain": "Studentenovereenkomst: een contract voor een student. Sociale bijdragen: een deel van je loon dat naar de sociale zekerheid gaat."
+     "plain": "Studentenovereenkomst: een contract voor een student. Sociale bijdragen: een deel van je loon dat naar de sociale zekerheid gaat. Ook een interimkantoor kan je een studentenovereenkomst geven. Kijk op je contract welk soort het is."
     },
     "uren": {
      "type": "table",
@@ -316,15 +316,15 @@
     "lines": [
      [
       "r1",
-      "Ben je jonger dan 18? Dan heeft werken geen invloed op het Groeipakket. Dat geldt ook in de maand waarin je 18 wordt."
+      "Ben je jonger dan 18? Dan heeft werken geen invloed op het Groeipakket."
      ],
      [
       "r2",
-      "Met een studentenovereenkomst met verminderde sociale bijdragen mag je 650 uur per kalenderjaar werken. Uren boven 650 tellen mee voor de grens van 80 uur per maand."
+      "Met een studentenovereenkomst met verminderde sociale bijdragen heb je 650 uur per kalenderjaar. Zijn die op? Dan tellen je extra uren per maand, zoals in regel 3."
      ],
      [
       "r3",
-      "Een ander contract, zoals interim, een flexi-job of een vast contract, mag tot 80 uur per maand. Meer uren? Dan is er die maand geen recht op het Groeipakket."
+      "Werk je zonder studentenovereenkomst, bijvoorbeeld met een vast contract? Dan mag je tot 80 uur per maand werken. Meer uren? Dan is er die maand geen recht op het Groeipakket."
      ],
      [
       "r4",
@@ -376,7 +376,7 @@
      "items": [
       [
        "i1",
-       "Ilse (19), interim, 95 uur in maart"
+       "Ilse (19), interim zonder studentenovereenkomst, 95 uur in maart"
       ],
       [
        "i2",
@@ -384,7 +384,7 @@
       ],
       [
        "i3",
-       "Wout (20), flexi-job, 70 uur in mei"
+       "Wout (20), vast contract, 70 uur in mei"
       ],
       [
        "i4",
@@ -434,13 +434,13 @@
      "task": "In de groepschat staan 2 fabels: dingen die mensen denken, maar die niet kloppen. Tik ze aan.",
      "head": {
       "kind": "app",
-      "title": "Groepschat Zomerjob",
+      "title": "Groepschat Vakantiejob",
       "from": "doorgestuurd aan Inge"
      },
      "lines": [
       [
        "t1",
-       "Ilse: Met interim mag ik ook gewoon 650 uur per jaar werken."
+       "Ilse: Ik heb geen studentenovereenkomst, maar ook voor mij tellen die 650 uur."
       ],
       [
        "t2",
@@ -452,11 +452,11 @@
       ],
       [
        "t4",
-       "Lotte: Ik ben 17, dus mijn uren tellen nog niet mee."
+       "Lotte: Ik ben 17, dus mijn job verandert niets aan het Groeipakket."
       ],
       [
        "t5",
-       "Femke: Boven 650 uur betaal je de gewone sociale bijdragen."
+       "Femke: Met mijn vast contract tel ik mijn uren per maand."
       ]
      ],
      "correct": [
@@ -465,6 +465,7 @@
      ],
      "pointTo": {
       "rules": [
+       "r1",
        "r2",
        "r3",
        "r4"
@@ -475,7 +476,7 @@
      "hint": "Lees regel 3 en regel 4 nog eens.",
      "explain": "De 650 uur gelden alleen voor een studentenovereenkomst. Hoeveel je verdient, speelt voor het Groeipakket geen rol.",
      "short": "Fabels in de groepschat",
-     "sheet": "Fout: bericht 1 (650 uur met interim) en bericht 3 (loon telt mee).",
+     "sheet": "Fout: bericht 1 (650 uur zonder studentenovereenkomst) en bericht 3 (loon telt mee).",
      "sources": [
       "parentiaGrp",
       "rszUren"
@@ -486,7 +487,7 @@
    "clue": "Tel bij puzzel 2 hoeveel jongeren die maand hun recht houden. Schrijf dat cijfer op.",
    "remember": "Werk je met een studentenovereenkomst? Kijk je resterende uren na in My Student at work. Bij een ander contract tel je je uren per maand.",
    "teacherNote": "Vraag niet wie werkt of hoeveel. Wijs bij een fout naar de regel, niet naar het antwoord.",
-   "teacherDetail": "Parentia (erkende uitbetaler van het Vlaams Groeipakket, gelezen 19 december 2026): recht blijft bij hoogstens 650 uur per jaar met een studentenovereenkomst met verminderde sociale bijdragen, of hoogstens 80 uur per maand als werknemer (flexi-job, interim, vast contract, studentencontract zonder verminderde bijdragen); geen gezinsbijslag voor de maanden waarin het kind meer werkt; het loon speelt geen rol; in Vlaanderen onvoorwaardelijk recht tot de maand waarin de jongere 18 wordt. RSZ (studentatwork.be, gelezen 19 december 2026): 650 uur sinds 1 januari 2025, 2,71 % in plaats van 13,07 % sociale bijdragen; geen belasting tot € 15.971,43 en fiscaal ten laste tot € 22.385 in 2026 (brutobedragen, alleen onder voorwaarden; alleen voor de leerkracht).",
+   "teacherDetail": "Parentia (erkende uitbetaler van het Vlaams Groeipakket, gelezen 19 december 2026): recht blijft bij hoogstens 650 uur per jaar met een studentenovereenkomst met verminderde sociale bijdragen, of hoogstens 80 uur per maand als werknemer (flexi-job, interim, vast contract, studentencontract zonder verminderde bijdragen); geen gezinsbijslag voor de maanden waarin het kind meer werkt; het loon speelt geen rol; in Vlaanderen onvoorwaardelijk recht tot de maand waarin de jongere 18 wordt. Het gaat om het soort contract, niet om het kantoor: een interimkantoor kan een jobstudent een studentenovereenkomst geven, en dan gelden de 650 uur (Start People, regels voor studentenarbeid, gelezen 23 december 2026). Een flexi-job staat niet in de les, omdat je daarvoor al minstens 4/5 moet werken. RSZ (studentatwork.be, gelezen 19 december 2026): 650 uur sinds 1 januari 2025, 2,71 % in plaats van 13,07 % sociale bijdragen; geen belasting tot € 15.971,43 en fiscaal ten laste tot € 22.385 in 2026 (brutobedragen, alleen onder voorwaarden; alleen voor de leerkracht).",
    "discuss": [
     "Waarom is het belangrijk te weten welk soort contract je hebt?"
    ],
@@ -496,7 +497,7 @@
   {
    "id": "z2-betaal",
    "title": "Achteraf betalen en kredietkaart",
-   "where": "mail van Mehdi, maandag 17 mei 2027",
+   "where": "mail van Mehdi, dinsdag 18 mei 2027",
    "intro": "Mehdi (18) mailt Inge. Hij kocht deze maand drie dingen en betaalt ze later. Hij heeft ook een kredietkaart en een gsm-abonnement. Hij slaapt er slecht van.",
    "docs": {
     "overzicht": {
@@ -615,7 +616,7 @@
      ],
      [
       "r2",
-      "Achteraf betalen is lenen bij een betaaldienst, niet bij de winkel. Herinneringen komen vaak via mail of een app."
+      "Achteraf betalen is lenen bij een betaaldienst, niet bij de winkel. Herinneringen komen vaak via mail of een app. Betaal op tijd en stuur op tijd terug wat je niet houdt. Een ticket kun je niet terugsturen."
      ],
      [
       "r3",
@@ -665,11 +666,11 @@
       ],
       [
        "b",
-       "Bel gratis het CAW of loop binnen bij het JAC."
+       "Bel gratis het CAW of ga langs bij het JAC."
       ],
       [
        "c",
-       "Bel de betaaldienst en vraag nog meer uitstel."
+       "Bel je bank en leen iets extra, dan is alles betaald."
       ],
       [
        "d",
@@ -940,7 +941,7 @@
       ]
      },
      "retry": "Wat vraagt regel 1: een leeftijd, een adres of een studie?",
-     "consequence": "Wie denkt dat hij zich zelf moet aansluiten, regelt iets wat niet hoeft. Wie het vergeet na 25, is niet meer verzekerd.",
+     "consequence": "Wie denkt dat hij zich zelf moet aansluiten, regelt iets wat niet hoeft. Word je 25? Vraag dan op tijd aan je mutualiteit wat je moet doen.",
      "hint": "Alleen de leeftijd telt hier. Op kot wonen verandert niets.",
      "explain": "Onder 25 kun je kind ten laste van een ouder blijven, ook op kot. Vanaf 25 sluit je je zelf aan bij een ziekenfonds.",
      "short": "Via een ouder of zelf aansluiten",
@@ -1186,13 +1187,13 @@
     },
     {
      "id": "z4b-wanneer",
-     "short": "Wanneer de waarborg vragen",
+     "short": "Wanneer de waarborg betalen",
      "type": "single",
      "docs": [
       "huur",
       "chat"
      ],
-     "prompt": "De start van het kot is woensdag 15 september 2027. Vanaf welke dag mag Eline de waarborg betalen?",
+     "prompt": "Het contract start op woensdag 15 september 2027. Vanaf welke dag mag Eline de waarborg betalen?",
      "options": [
       [
        "a",
@@ -1222,7 +1223,7 @@
       "codexHuur"
      ],
      "task": "Tel vanaf de start terug. Wat zegt regel 2?",
-     "consequence": "Wie te vroeg betaalt, mist geld en heeft het contract nog niet in handen."
+     "consequence": "Wie te vroeg betaalt, is zijn geld maanden te vroeg kwijt."
     },
     {
      "id": "z4c-chat",
@@ -1298,7 +1299,7 @@
     "options": [
      [
       "a",
-      "De bedragen"
+      "De bedragen van de toelage"
      ],
      [
       "b",
@@ -1306,7 +1307,7 @@
      ],
      [
       "c",
-      "Niets, alles blijft gelijk"
+      "De dienst die ze betaalt"
      ]
     ],
     "correct": "a",
@@ -1336,7 +1337,7 @@
    "kijk ik mijn uren na in My Student at work",
    "reken ik de hoogste waarborg uit",
    "zet ik mijn betaaldagen in mijn agenda",
-   "bel ik gratis het CAW of loop ik binnen bij het JAC"
+   "bel ik gratis het CAW of ga ik langs bij het JAC"
   ],
   "within": [
    "een dag",
@@ -1372,7 +1373,7 @@
  "teacher": {
   "level": "Derde graad secundair onderwijs (Vlaanderen)",
   "audience": [
-   "Voor de derde graad secundair onderwijs (5e en 6e jaar), alle finaliteiten. Bruikbaar in economie, burgerschap, leerlingenbegeleiding of een projectles. Vier zaken: studentenjob, achteraf betalen, mutualiteit en studietoelage, kot.",
+   "Voor de derde graad secundair onderwijs (5de en 6de jaar), alle finaliteiten. Bruikbaar in economie, burgerschap, leerlingenbegeleiding of een projectles. Vier zaken: studentenjob, achteraf betalen, mutualiteit en studietoelage, kot. De les duurt 45 minuten en past in een lesuur van 50 minuten.",
    "Gecontroleerd op 19 december 2026 bij officiële Belgische en Vlaamse bronnen (Codex Vlaanderen, RIZIV, RSZ, Wikifin, een erkende uitbetaler van het Groeipakket, het CAW). De personen, het jeugdhuis, de bedrijven, de brieven, het kotcontract, de kredietkaart en de nepmail zijn verzonnen.",
    "Dit is een Vlaamse demoversie. Ze is nog niet getest in een klas en niet openbaar. Een Vlaamse leerkracht leest de taal nog na. De les stuurt niets: geen antwoorden, geen namen."
   ],
@@ -1382,7 +1383,7 @@
     "from": 0,
     "to": 2,
     "title": "Klassikale start",
-    "text": "Laat de duo's hun gsm of laptop alvast pakken en de link openen. Stel een open vraag, bijvoorbeeld: wat verandert er rond je 18de? Noem nog geen regel: die komen na de startcheck. Vraag niet naar eigen ervaringen. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+    "text": "Laat de duo's hun laptop alvast pakken en de link openen. Stel een open vraag, bijvoorbeeld: wat verandert er rond je 18de? Noem nog geen regel: die komen na de startcheck. Vraag niet naar eigen ervaringen. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
    },
    {
     "from": 2,
@@ -1417,7 +1418,7 @@
     "from": 31,
     "to": 39,
     "title": "Nabespreken",
-    "text": "Score (1 minuut): wie had bij de startcheck 3 of 4 goed, en bij de eindcheck? Schrijf het hoogste getal van de eindbaas als klasrecord op het bord, zonder naam. Dan de vier stellingen van het eindscherm: iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geeft u het antwoord. Alle vier kloppen niet; de antwoorden staan op de verbetersleutel. Noem altijd de hulp: het CAW (0800 13 500), het JAC en het OCMW."
+    "text": "Score (1 minuut): wie had bij de startcheck 3 of 4 goed, en bij de eindcheck? Schrijf het hoogste getal van de eindbaas als klasrecord op het bord, zonder naam. Dan de vier stellingen van het eindscherm: iedereen stemt tegelijk met de vingers, 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan geef je het antwoord. Alle vier kloppen niet; de antwoorden staan op de verbetersleutel. Noem altijd de hulp: het CAW (0800 13 500), het JAC en het OCMW."
    },
    {
     "from": 39,
@@ -1433,8 +1434,8 @@
    }
   ],
   "materials": [
-   "een gsm, laptop of Chromebook per duo",
-   "een digibord of beamer voor de klastimer",
+   "een laptop of Chromebook per duo (een gsm alleen als je school dat voor deze les toelaat)",
+   "een digitaal bord of beamer voor de klastimer",
    "1 papiertje \"Mijn overzicht\" per leerling (vooraf afgedrukt, als je het gebruikt)",
    "het leerkrachtenblad (pdf) met de verbetersleutel"
   ],
@@ -1501,7 +1502,7 @@
     [
      "1",
      "Bonus: fabels in de groepschat",
-     "Fout: bericht 1 (650 uur met interim) en bericht 3 (loon telt mee)."
+     "Fout: bericht 1 (650 uur zonder studentenovereenkomst) en bericht 3 (loon telt mee)."
     ],
     [
      "1",
@@ -1516,7 +1517,7 @@
     [
      "2",
      "Wat antwoord je Mehdi?",
-     "Bel gratis het CAW of loop binnen bij het JAC."
+     "Bel gratis het CAW of ga langs bij het JAC."
     ],
     [
      "2",
@@ -1579,9 +1580,9 @@
      "Alle vier kloppen niet. 1: met een studentenovereenkomst tot 650 uur per jaar blijft het recht. 2: bij een kot hoogstens 2 maanden. 3: achteraf betalen is lenen bij een betaaldienst. 4: onder 25 kun je via een ouder blijven, ook op kot."
     ]
    ],
-   "after": "Start- en eindcheck vorm A: A1 Geen recht op Groeipakket in oktober; A2 € 700 (energie en water tellen niet mee); A3 Niets, ze kan via haar vader verzekerd blijven; A4 Bij het CAW of het OCMW. Vorm B: B1 Geen recht op Groeipakket in november; B2 € 1.000 (energie en water tellen niet mee); B3 Niets, hij kan via zijn moeder verzekerd blijven; B4 Bij het CAW of het OCMW."
+   "after": "Start- en eindcheck vorm A: A1 Geen recht op Groeipakket in oktober; A2 € 200 te veel (hoogstens € 700, energie en water tellen niet mee); A3 Niets, ze kan via haar vader verzekerd blijven; A4 Bij het CAW of het OCMW. Vorm B: B1 Geen recht op Groeipakket in november; B2 € 300 te veel (hoogstens € 1.000, energie en water tellen niet mee); B3 Niets, hij kan via zijn moeder verzekerd blijven; B4 Bij het CAW of het OCMW."
   },
-  "groupExample": "6e jaar",
+  "groupExample": "6de jaar",
   "timers": [
    22
   ]
@@ -1701,7 +1702,7 @@
   "kicker": "Klaar voor 18 · Vlaamse demo 1.2",
   "title": "De infobalie van het jeugdhuis",
   "story": [
-   "Maandag 17 mei 2027. Inge werkt aan de infobalie van jeugdhuis De Kaai. Ze helpt jongeren met papieren en geld. Deze week is ze op cursus.",
+   "Dinsdag 18 mei 2027. Inge werkt aan de infobalie van jeugdhuis De Kaai. Ze helpt jongeren met papieren en geld. Deze week volgt ze een opleiding.",
    "Haar mailbox loopt vol: vier jongeren hebben een vraag over hun studentenjob, hun betalingen, hun mutualiteit en hun kot.",
    "Jullie nemen haar balie over. Jullie doel: open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot van de kast."
   ],
@@ -1753,7 +1754,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.2",
+ "lessonVersion": "1.3",
  "changes": [
   {
    "v": "1.0",
@@ -1764,6 +1765,11 @@
    "v": "1.2",
    "date": "2026-12-19",
    "text": "Op het niveau van Route 18 v1.2: de infobalie van een jeugdhuis met vier zaken, puzzels in vier vormen, sterren en een rang, een archiefkast met vier sloten (code 3861 in de volgorde van de checklist), Weet je nog? en na de eindcheck de eindbaas Het spreekuur. Vlaamse woorden (leerkracht, verbetersleutel, gsm). De les stuurt niets. Onafhankelijke feitencontrole op 19 december 2026; in A2 en B2 staat nu \"energie en water\" in plaats van \"kosten\"."
+  },
+  {
+   "v": "1.3",
+   "date": "2026-12-23",
+   "text": "Na de onafhankelijke eindreview van 23 december: het soort contract telt, niet het interimkantoor; flexi-job weg; bonus in zaak 1 en vraag 1, 2 en 4 van de checks vernieuwd; Vlaamse woorden; data verschoven van pinkstermaandag naar dinsdag 18 mei 2027. Slotcode blijft 3861."
   }
  ],
  "boss": {
@@ -1968,11 +1974,11 @@
     "options": [
      [
       "int",
-      "Uren als interimkracht"
+      "Uren met interim zonder studentenovereenkomst"
      ],
      [
       "flexi",
-      "Uren met een flexi-job"
+      "Uren met een vast contract"
      ],
      [
       "in650",
@@ -1988,7 +1994,7 @@
      "flexi",
      "boven"
     ],
-    "fix": "Interim, een flexi-job en uren boven de 650 tellen per maand. Binnen de 650 uur telt het jaar.",
+    "fix": "Zonder studentenovereenkomst tellen je uren per maand. Uren boven de 650 ook. Binnen de 650 uur telt het jaar.",
     "sources": [
      "parentiaGrp"
     ]
@@ -2030,7 +2036,7 @@
    {
     "id": "b-tips",
     "type": "tap",
-    "prompt": "Welke tips geeft Wikifin bij achteraf betalen?",
+    "prompt": "Wat is slim bij achteraf betalen?",
     "n": 2,
     "options": [
      [
@@ -2080,11 +2086,11 @@
      ],
      [
       "int",
-      "Interim"
+      "Interim zonder studentenovereenkomst"
      ],
      [
       "fl",
-      "Flexi-job"
+      "Vast contract"
      ]
     ],
     "correct": {
@@ -2092,7 +2098,7 @@
      "int": "maand",
      "fl": "maand"
     },
-    "fix": "Een studentenovereenkomst telt per jaar. Interim en een flexi-job tellen per maand.",
+    "fix": "Een studentenovereenkomst telt per jaar. Zonder studentenovereenkomst tellen je uren per maand.",
     "sources": [
      "parentiaGrp"
     ]
@@ -2218,7 +2224,7 @@
     [
      "date",
      "Datum",
-     "maandag 17 mei 2027, 07:52",
+     "dinsdag 18 mei 2027, 07:52",
      false,
      "Geen teken: een gewone datum.",
      []
