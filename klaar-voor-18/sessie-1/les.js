@@ -22,7 +22,7 @@
   let vorigSaldo = null;
   function kopHtml() {
     const m = window.KG.maand(S.k), ok1 = !!S.k[1], laat = m.laat, baas = S.scr === 'boss';
-    const klok = S.scr === 'mis' && !S.tijd[S.r] ? `<b class="klok" id="klok" role="timer">${PROEF ? 'vrij' : mmss(left())}</b>` : '';
+    const klok = S.scr === 'mis' && !S.tijd[S.r] ? (PROEF ? '<b class="klok">vrij</b>' : S.sync ? '<form class="sync" id="syncf"><label for="syncin">Code op het bord</label><input id="syncin" inputmode="numeric" maxlength="3" autocomplete="off"><button type="submit" class="klok">Zet gelijk</button></form>' : `<button type="button" class="klok" id="klok" data-act="sync" title="Loopt het bord anders? Tik om gelijk te zetten.">${mmss(left())}</button>`) : '';
     const d = S.scr === 'start' ? '15 februari' : m.datum;
     return `<div class="k-noa">${window.KG.noa(m.stress)}<div><b>Noa</b><small>${esc(d)} 2027</small></div></div>
       <div class="k-m"><span>Op de rekening</span><b id="ksaldo" class="${m.saldo < 0 ? 'min' : ''}">${eur(m.saldo)}</b></div><div class="k-m"><span>Stress</span><b>${window.KG.stressHtml(m.stress)}</b></div>
@@ -144,6 +144,7 @@
 
   // ----- acties -----
   const ACT = {
+    sync: () => { S.sync = 1; render(false); $('syncin').focus(); },
     snd: () => { S.snd = !S.snd; G.aan = S.snd; if (S.snd) SFX.goed(); render(false); }, opnieuw: () => { if (confirm('Alles van dit tweetal wissen en opnieuw beginnen?')) { S = Object.assign(NIEUW(), { snd: S.snd }); render('top'); } },
     start: () => naar('gok', 1), gok: v => { S.gok[S.r] = { a: Number(v) }; SFX.tik(); render(false); const z = app.querySelector('[data-act="zeker"]'); if (z) z.focus(); },
     zeker: v => { S.gok[S.r].z = Number(v); S.sc = 0; naar('kijk'); }, scdoor: () => { if (S.sc < K.BRIEF[S.r - 1].scenes.length - 1) { S.sc++; render('top'); } else startMis(S.r, 0); }, spring: () => startMis(S.code.vraag, S.code.sec),
@@ -154,7 +155,7 @@
     if (S.scr === 'mis') { const s = stap(), a = VRM[s.vorm].act[act]; if (a) { const st = ST(); st.los = 1; const scr = S.scr; if (a(s, st, v, el) !== 'niets') render(S.scr !== scr ? 'top' : undefined); else save(); } }
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-act]'); if (!b || b.disabled) return; doe(b.dataset.act, b.dataset.v, b); });
-  document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id !== 'codef') return; const x = $('codein').value.trim(), z = window.KG.zoek(x); S.code.vraag = 0;
+  document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'syncf') { const z = window.KG.zoek($('syncin').value.trim()); if (z && z.n === S.r && !K.NOOD.includes(Number($('syncin').value))) S.t0 = now() - z.sec * 1000; S.sync = 0; return render(false); } if (e.target.id !== 'codef') return; const x = $('codein').value.trim(), z = window.KG.zoek(x); S.code.vraag = 0;
     if (z && z.n === S.r) return startMis(z.n, z.sec); if (z && z.n > S.r) { S.code.vraag = z.n; S.code.sec = z.sec; } else S.code.fout++; SFX.fout(); render(false); $('codein').parentElement.classList.add('schud'); });
   document.addEventListener('input', e => { if (e.target.classList.contains('vs-range') && S.scr === 'mis') { const s = stap(); VRM[s.vorm].schuif(s, ST(), Number(e.target.value)); save(); } });
   document.addEventListener('keydown', e => {
@@ -164,7 +165,7 @@
     if (/^[1-4]$/.test(e.key)) { const o = app.querySelectorAll('.opt .o:not([disabled])')[Number(e.key) - 1]; if (o) o.click(); }
   });
   VORM.swipeInit(app, v => doe('veeg', v)); VORM.lineInit(app, (row, b) => { if (S.scr !== 'mis') return; const s = stap(), st = ST(); if (s.vorm !== 'lijn' || st.af) return; VORM.lineAct(VRM.lijn.Q(s), st.line, 'pick', row); doe('lijn-put', b); });
-  setInterval(() => { if (S.scr === 'mis' || S.scr === 'uit') { if (PROEF || !S.t0) return; const l = left(), e = $('klok'); if (e) { e.textContent = mmss(l); e.classList.toggle('laag', l <= 30); } if (l <= 0 && !S.tijd[S.r]) tijdOm(); } }, 250);
+  setInterval(() => { if (S.scr === 'mis' || S.scr === 'uit') { if (PROEF || !S.t0) return; const l = left(), e = $('klok'); if (e && !S.sync) { e.textContent = mmss(l); e.classList.toggle('laag', l <= 30); } if (l <= 0 && !S.tijd[S.r]) tijdOm(); } }, 250);
   window.KVLES = { S: () => S, zet: x => { Object.assign(S, x); render('top'); }, render, ACT, SCH, naar, PROEF, K, fb, optHtml, kopHtml, sterren, shuffle, app, save, say, extra: o => { Object.assign(SCH, o.SCH); Object.assign(ACT, o.ACT); } };
   render('top');
 })();
