@@ -296,7 +296,7 @@
     "lines": [
      [
       "r1",
-      "Op hbo en universiteit zijn de basisbeurs en de aanvullende beurs een prestatiebeurs. Alleen de eerste 5 maanden aanvullende beurs mag je altijd houden."
+      "Op hbo en universiteit zijn de basisbeurs en de aanvullende beurs een prestatiebeurs. Alleen de aanvullende beurs uit je eerste 5 maanden studiefinanciering mag je altijd houden."
      ],
      [
       "r2",
@@ -1370,7 +1370,7 @@
   "duoGift": {
    "name": "DUO, Gift of terugbetalen",
    "url": "https://duo.nl/particulier/studiefinanciering/gift-of-terugbetalen.jsp",
-   "checked": "2026-11-19",
+   "checked": "2026-12-23",
    "until": "No set date; check Jan 2027"
   },
   "duoExtra": {
