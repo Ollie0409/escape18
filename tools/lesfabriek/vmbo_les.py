@@ -75,7 +75,7 @@ def antwoord(q):
 def lesplan(L):
     D, li = L['docent'], lambda a: '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in a) + '</ul>'
     kluis = ' '.join(L['missies'][m]['sleutel']['cijfer'] for m, _ in L['kluis'])
-    return f"""<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Lesplan {e(L['title'])}</title><style>
+    s = f"""<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src '@@CSS_SHA@@'; font-src 'self' file:; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex"><title>Lesplan {e(L['title'])}</title><style>
 @font-face{{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(../../assets/fonts/Archivo-100_900-normal-0.woff2)}}
 @font-face{{font-family:AH;font-weight:400;src:url(../../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2)}}@font-face{{font-family:AH;font-weight:700;src:url(../../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2)}}
 @page{{size:A4;margin:11mm 13mm}}body{{font:11pt/1.28 AH,Arial,sans-serif;color:#10262f;margin:0}}h1{{font:800 21pt/1.05 Archivo;margin:0}}h2{{font:800 11.8pt/1.2 Archivo;word-spacing:.12em;margin:6pt 0 1pt;color:#036b66}}p{{margin:0 0 2pt}}ul{{margin:0;padding-left:13pt}}
@@ -89,6 +89,7 @@ header{{display:flex;justify-content:space-between;align-items:flex-end;border-b
 <p class="k"><b>Kluiscode, van boven naar beneden: {kluis}.</b> Extra opdrachten, uitleg en bronnen: docentpagina (#docent achter het adres).</p>
 <footer>Escape 18, {e(L['slug'])}/. Concept, nog niet in een klas gespeeld. Feiten gelezen op {e(L['gecontroleerd'])}, te gebruiken tot en met {e(L['geldig'])}.</footer></body></html>
 """
+    return s.replace('@@CSS_SHA@@', sha(re.search(r'<style>(.*?)</style>', s, re.S).group(1)))
 
 
 def zinnen(t):
