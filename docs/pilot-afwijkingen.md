@@ -422,7 +422,7 @@ Gaat boven de punten hierboven waar die iets anders zeggen. Start- en eindcheck,
 - **Eindbaas.** De laatste 45 seconden en de laatste 4 leerlingen tellen dubbel. `b-bsa` is vervangen door `b-vwombo`.
 - **Klas tegen de Papierberg** op het bord, een **klasintro** op het bord en geluid op het bord standaard aan (een knop). De docent telt handen en typt punten; de stand staat hooguit 3 uur op de computer van het bord, zonder namen.
 - **Doe het nu** (minuut 35 tot 43, stap 3 van het eindscherm): per leerling de eigen aanmelddatum, een officiele site om een open dag of opleiding te zoeken, een stap met dag, tijd en plek, en een agendabestand met twee meldingen per afspraak dat op het apparaat wordt gemaakt.
-- **Nabespreking.** Stelling 2 en 4 kloppen nu, 1 en 3 niet. Het bsa en de OER zijn uit de les.
+- **Nabespreking.** Stelling 2 en 4 kloppen nu, 1 en 3 niet. De doelen om af te vinken staan nu op stap 2 van het eindscherm; op stap 1 staan de klaspunten. Het bsa en de OER zijn uit de les.
 - **Gevolg voor de meting.** Andere puzzels, vier minuten korter en meer ophalen voor de eindcheck: 1.3 is een andere conditie dan 1.2. Per versie alleen beschrijven.
 - **Nog niet bijgewerkt:** spelleiderskaart, docentenblad, printpakket, strookje, `les/route-18.html` en de terugblik noemen nog 24 minuten, vier foute stellingen en de oude puzzels.
 

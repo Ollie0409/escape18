@@ -2557,23 +2557,25 @@ window.E18_LESSON=@@E18_LESSON@@;
           <div class="row"><button class="btn" data-act="send-pfb" ${r.fb.fun && r.fb.learned ? '' : 'disabled'}>${t('send')}</button></div><p class="note">${t('pfbNote')}</p></section>`;
   }
   function v13Step1(r) {
-    const A = r.chk.start, Z = r.chk.end, skipped = r.stopped === 'skip', rk = rankOf(r.first, r.done), G = X13.goals || [], tk = r.v13tick || {};
+    const A = r.chk.start, Z = r.chk.end, skipped = r.stopped === 'skip', rk = rankOf(r.first, r.done);
     const rows = res => res ? formQs(res.form).filter(Q => !Q.control).map(Q => `<tr><th scope="row">${esc(Q.prompt)}</th><td data-h="${esc(t('colRight'))}">${esc(chkAns(Q))}</td><td data-h="${esc(t('colResult'))}">${res.ans[Q.id] === Q.correct ? t('ok') : t('wrong')}</td></tr>`).join('') : '';
     const xr = res => { const Q = res && formQs(res.form).find(x => x.control); return Q ? res.ans[Q.id] === Q.correct : null; }, xa = xr(A), xz = xr(Z), hi = x => !!x && x.score >= Math.ceil(0.75 * x.max);
-    const goals = G.length ? `<section class="card esc-wide v13-tickcard" aria-labelledby="v13tickh"><h2 class="h3" id="v13tickh">${esc(t('v13TickH'))}</h2><ul class="v13-ticks">${G.map((g, i) => { const done = v13GoalDone(g, r), ix = (g.rooms || []).map(id => L.rooms.findIndex(R => R.id === id)), got = ix.filter(k => k >= 0 && r.digits[k] != null).map(k => k + 1).join(' en ');
-      return `<li><label class="v13-tk"><input type="checkbox" data-v13tick="${esc(g.id || String(i))}"${tk[g.id || String(i)] ? ' checked' : ''}><span><b>${esc(g.text)}</b><small class="${done ? 'ok' : ''}">${esc(done ? t('v13Practiced', got) : got ? t('v13Part', got) : t('v13NotPracticed'))}</small></span></label></li>`; }).join('')}</ul></section>` : '';
     const strook = L.check && A && Z ? `<p class="note" id="strook"><b>${t('strookH')}:</b> ${esc(t('strookLine', hi(A), hi(Z), xa, xz))}</p>` : '';
     // the checks in one card: the line, the class count line, and per question (with the control question) folded
     const chk = L.check && A && Z ? `<section class="card esc-wide v13-chk"><p id="v13chk">${esc(t('v13ChkLine', A.score, A.max, Z.score, Z.max))}</p>${strook}<details><summary>${esc(t('v13ChkMore'))}</summary>${xa != null || xz != null ? `<p id="xline">${esc(t('ctlLine', xa, xz))}</p>` : ''}<table class="esc-chk-t"><thead><tr><th scope="col">${t('colQ')}</th><th scope="col">${t('colRight')}</th><th scope="col">${t('colResult')}</th></tr></thead><tbody>
       <tr><th colspan="3" scope="colgroup">${t('colBefore')}</th></tr>${rows(A)}<tr><th colspan="3" scope="colgroup">${t('colAfter')}</th></tr>${rows(Z)}</tbody></table></details></section>` : '';
     const head = `<h1 class="esc-won" tabindex="-1" id="v13endh">${skipped ? t('roomsDone', L.rooms.filter((x, i) => r.digits[i] != null).length, L.rooms.length) : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}`;
     return `<div class="v13-cols"><div class="v13-col"><div class="r18-vault r18-hero v13-hero r18-${rk || 'goud'}">${rk ? '<i class="r18-glow"></i>' : ''}${head}${rankCard(r, false)}</div>
-      <p class="v13-statline" id="statfirst">${esc(t('v12FirstLine', r.first, r.done))} · ${esc(t('statHints'))}: ${r.hints}</p>${v13Klas(r)}${bossWinCard()}</div><div class="v13-col">${v13Fb(r)}${goals}${chk}</div></div>`;
+      <p class="v13-statline" id="statfirst">${esc(t('v12FirstLine', r.first, r.done))} · ${esc(t('statHints'))}: ${r.hints}</p>${v13Klas(r)}${bossWinCard()}</div><div class="v13-col">${v13Fb(r)}${chk}</div></div>`;
   }
+  // The goals to tick stand with the debrief (23 Dec 2026: step 1 got the class points and must stay within 1.5 screens).
+  function v13GoalCard(r) { const G = X13.goals || [], tk = r.v13tick || {}; if (!G.length) return '';
+    return `<section class="card esc-wide v13-tickcard" aria-labelledby="v13tickh"><h2 class="h3" id="v13tickh">${esc(t('v13TickH'))}</h2><ul class="v13-ticks">${G.map((g, i) => { const done = v13GoalDone(g, r), ix = (g.rooms || []).map(id => L.rooms.findIndex(R => R.id === id)), got = ix.filter(k => k >= 0 && r.digits[k] != null).map(k => k + 1).join(' en ');
+      return `<li><label class="v13-tk"><input type="checkbox" data-v13tick="${esc(g.id || String(i))}"${tk[g.id || String(i)] ? ' checked' : ''}><span><b>${esc(g.text)}</b><small class="${done ? 'ok' : ''}">${esc(done ? t('v13Practiced', got) : got ? t('v13Part', got) : t('v13NotPracticed'))}</small></span></label></li>`; }).join('')}</ul></section>`; }
   function v13Step2(r) {
     const talk = L.debrief && L.debrief.length ? `<section class="card esc-wide"><h2 class="h3">${t('talkTitle')}</h2><ul class="esc-talk">${L.debrief.map(p => `<li>${esc(p)}</li>`).join('')}</ul></section>` : '';
     const fast = L.fast && L.fast.q ? `<details class="card esc-wide esc-quick" id="quick"><summary>${t('quickH')}</summary><p>${esc(L.fast.q)}</p><p class="note">${t('quickNote')}</p></details>` : '';
-    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(t('v13StepNames')[1])}</h1><div class="v13-cols"><div class="v13-col">${talk}</div><div class="v13-col"><p class="note" id="buddy">${t('buddy')}</p>${fast}</div></div>`;
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(t('v13StepNames')[1])}</h1><div class="v13-cols"><div class="v13-col">${talk}</div><div class="v13-col">${v13GoalCard(r)}<p class="note" id="buddy">${t('buddy')}</p>${fast}</div></div>`;
   }
   function v13Win() {
     const r = run(), st = Math.max(1, Math.min(3, r.v13end || 1)), N = t('v13StepNames');
@@ -4530,7 +4532,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (q.state === 'done') { const big = typeof q.first === 'number' && !(Math.abs(q.first) <= 10000000); // privacy item 7: a typed number above 10,000,000 (a phone number?) is never sent
       plog('answer', Object.assign({ room: R.id, q: Q.id }, big ? {} : { choice: q.first }, { first: q.right && q.tries === 1, tries: q.tries, hint: hintOf(q), sec: Math.round((now() - q.t0) / 1000), right: q.right === true })); }
     render(q.state === 'done' ? '#fb' : '#nudge', true); inView(q.state === 'done' ? '#fb' : '#nudge');
-    if (ACC && !RM()) { if (q.state !== 'done') shake(Q, v); else if ((q.tries === 1 && !q.hint) || q.halfStar || q.jstar) requestAnimationFrame(starFly); if (V13 && q.cel && q.state === 'done' && q.right) v13First(); }
+    if (ACC && !RM()) { if (q.state !== 'done') shake(Q, v); else if ((q.tries === 1 && !q.hint) || q.halfStar || q.jstar) requestAnimationFrame(starFly); if (V13 && q.cel && q.state === 'done' && q.right) setTimeout(v13First, 60); }
   }
   function reveal() { // E18-GATE: the right answer after the reading time
     const r = run(), q = r.q, Q = ques(), R = room();

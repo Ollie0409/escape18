@@ -64,7 +64,7 @@ test('v1.3 keeps the start and end check byte for byte, lock code 4379, the even
   expect(diff).toBe('');
   await page.goto(SITE() + 'route-18/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^route-18-v1\.3-20261220-[0-9a-f]{7}$/);
+  expect(v).toMatch(/^route-18-v1\.3-20261223-[0-9a-f]{7}$/); // quick wins of 23 Dec 2026
   // the per-question ids that changed in substance are new, so the tables per question never mix versions
   const ids = L.rooms.flatMap(R => R.questions.map(Q => Q.id));
   expect(ids).toContain('z1a-mails'); expect(ids).not.toContain('z1a-inbox');
@@ -306,14 +306,11 @@ test('the open cabinet shows what the pair saved; the end screen comes in three 
   await expect(p.locator('.v13-steps li')).toHaveText([/Wat jullie bereikten/, /Nabespreken/, /Doe het nu/]);
   await expect(p.locator('.v13-steps li[aria-current="step"]')).toContainText('Wat jullie bereikten');
   expect(await h()).toBeLessThanOrEqual(1.5);
-  await expect(p.locator('[data-v13tick]')).toHaveCount(3);
   await expect(p.locator('[data-act="tap"][data-k="fun"][data-v="4"]')).toBeInViewport();
-  await p.locator('[data-v13tick]').first().check();
   await p.locator('[data-act="tap"][data-k="fun"][data-v="4"]').click();
-  // MUST 6: a reload on the end screen comes back to it, with the tick and the tap (this tab only)
+  // MUST 6: a reload on the end screen comes back to it, with the tap (this tab only)
   await p.reload();
   await expect(p.locator('.v13-win')).toBeVisible();
-  await expect(p.locator('[data-v13tick]').first()).toBeChecked();
   await expect(p.locator('[data-act="tap"][data-k="fun"][data-v="4"]')).toHaveAttribute('aria-pressed', 'true');
   await p.locator('[data-act="tap"][data-k="learned"][data-v="5"]').click(); await p.locator('[data-act="send-pfb"]').click();
   await expect(p.locator('#pfbmsg')).toBeVisible();
@@ -322,6 +319,9 @@ test('the open cabinet shows what the pair saved; the end screen comes in three 
   await expect(p.locator('#v13endh')).toBeFocused(); await expect(p.locator('#v13endh')).toHaveText('Nabespreken');
   expect(await h()).toBeLessThanOrEqual(1.5);
   await expect(p.locator('.esc-talk li')).toHaveCount(L.debrief.length); await expect(p.locator('#buddy')).toBeVisible();
+  // the goals to tick stand with the debrief since 23 Dec 2026; a reload keeps the tick
+  await expect(p.locator('[data-v13tick]')).toHaveCount(3); await p.locator('[data-v13tick]').first().check(); await p.reload();
+  await expect(p.locator('#v13endh')).toHaveText('Nabespreken'); await expect(p.locator('[data-v13tick]').first()).toBeChecked();
   // step 3, Doe het nu: four small steps per pupil (date, look up, plan, calendar)
   await p.locator('#v13next').click();
   await expect(p.locator('#v13endh')).toHaveText('Doe het nu');
