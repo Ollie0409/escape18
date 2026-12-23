@@ -48,7 +48,7 @@ def main():
 <section><h2>Toetsen</h2><p><b>Spatie</b> volgende · <b>pijl omhoog</b> zin terug · <b>pijl rechts/links</b> fase vooruit/terug · <b>P</b> pauze (laptops lopen door) · <b>M</b> geluid · <b>F</b> volledig scherm</p>
 <h2>Als het anders loopt</h2><ul>
 <li><b>Een tweetal is te laat:</b> u doet niets. De les geeft het cijfer en daarna een korte missie.</li>
-<li><b>Geen geluid of geen bord:</b> lees voor uit voorleesscript.html (zelfde map als deze A4). De laptops gaan door. De startcodes staan op het docentscherm.</li>
+<li><b>Geen geluid of geen bord:</b> lees voor uit {e(D['url'])}voorleesscript.html. De laptops gaan door. De startcodes staan op het docentscherm.</li>
 <li><b>Vast:</b> <i>Terugkijken</i> op de laptop. Na drie foute startcodes: 15 seconden wachten.</li></ul></section>
 <section><h2>De vier stellingen</h2><ol class="stel">{stel}</ol></section>
 <p class="small">Het bord verstuurt niets. De laptops sturen alleen anonieme antwoorden, en alleen als u Ja koos. Nog niet getest met leerlingen.</p>

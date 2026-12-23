@@ -4,10 +4,11 @@
 // R Stap 1 van het eindscherm: kort, met het getal van het tweetal voor het bord (geholpen leerlingen) en de uitslag dichtgevouwen.
 // T De eindsprint van de eindbaas (laatste 30 seconden dubbel; fout kost wat goed zou opleveren, nooit onder nul), minstens 45 seconden voor elk tweetal, en
 //   het geluid: laptops standaard uit, het bord aan na Test geluid, ook na herladen.
-//   python3 tools/structuur-proef/test/serve.py 8772 (root van de repo), dan: BASE=http://127.0.0.1:8772/ node tools/structuur-proef/test/run-v11.mjs <map> [Q R T]
+//   python3 tools/structuur-proef/test/serve.py 8772 (root van de repo), dan: BASE=http://127.0.0.1:8772/ node tools/structuur-proef/test/run-v11.mjs <map> [Q R T U]
+// U Het donkere thema: koppen, punten en klassegetal leesbaar op elke donkere kaart (axe-core, contrast) op alle schermen van een les.
 // De datum van de les: Date verschoven in de pagina (echte klok), zodat herladen op het eindscherm werkt zoals in een browser.
 import fs from 'node:fs';
-import { makeClock, bossItem, playCheck, tap, state, PERSONAS } from './speler.mjs';
+import { makeClock, bossItem, playCheck, playMission, startCode, tap, state, PERSONAS } from './speler.mjs';
 import { naarEind } from './naar-eind.mjs';
 const { chromium } = await import(new URL('../../../tests/e2e/node_modules/playwright/index.mjs', import.meta.url));
 const AXE = fs.readFileSync(new URL('../../../tests/e2e/node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
@@ -119,6 +120,16 @@ if (RUN('T')) { const out = {}; const P = PERSONAS['sterk-dec'], norm = s => Str
   { const { ctx, page } = await ctxOf('T3'); await page.addInitScript(spy); await page.goto(BASE + 'route-18-cycli/bord.html?klas=KQ7MP'); ok(await page.evaluate(() => window.__osc) === 0, 'T: bord: stil tot Test geluid'); await page.click('[data-b="test"]'); await page.waitForTimeout(200); const o1 = await page.evaluate(() => window.__osc); ok(o1 > 0 && /Geluid aan/.test(await page.locator('#snd').innerText()), 'T: bord: Test geluid klinkt en zet het geluid aan');
     await page.reload(); await page.waitForTimeout(200); ok(/Geluid aan/.test(await page.locator('#snd').innerText()), 'T: bord: na herladen nog aan'); await page.click('#bstart'); await page.waitForTimeout(300); await page.keyboard.press('Space'); await page.waitForTimeout(300); ok(await page.evaluate(() => window.__osc) > 0, 'T: bord: ook na herladen klinkt het'); await page.keyboard.press('m'); ok(/Geluid uit/.test(await page.locator('#snd').innerText()), 'T: bord: M zet het uit'); await ctx.close(); }
   res.T = out; console.log('T klaar', JSON.stringify({ steps: out.steps, late: out.late, osc: out.osc })); }
+
+if (RUN('U')) { const out = {}, P = PERSONAS['sterk-dec'];
+  for (const theme of ['dark', 'light']) { const { ctx, page } = await ctxOf('U-' + theme, { colorScheme: theme }); await page.clock.install({ time: new Date('2027-01-12T14:00:00+01:00') }); await page.clock.pauseAt(new Date('2027-01-12T14:00:00+01:00')); await page.goto(URL0 + '?klas=KQ7MP&missie=600'); await page.evaluate(() => document.fonts.ready); const C = makeClock(page); let n = 0;
+    const look = async where => { await page.clock.runFor(1200); let ready = false; const ap = axe(page, 'body').finally(() => { ready = true; }); while (!ready) { await page.clock.runFor(20); await new Promise(z => setTimeout(z, 40)); } const v = (await ap).filter(x => /^color-contrast/.test(x)); n++; ok(!v.length, `U: ${theme}, ${where}: ${v.join(' | ')}`); if (/^(missie 3|eindscherm 1|eindbaas)$/.test(where) && theme === 'dark') await page.screenshot({ path: `${OUT}/u-${where.replace(/ /g, '-')}.png` }); };
+    await look('start'); await tap(page, 'form[data-form="start"] button[type="submit"]'); await look('startcheck'); await playCheck(page, L, 4, P, C, 'start'); await look('startcode');
+    for (let i = 0; i < 4; i++) { if (theme === 'dark' && i !== 2) { await playMission(page, i, P, C); await look(`missie ${i + 1}, slot open`); await tap(page, '#cynext'); await look(i < 3 ? 'kijk naar het bord' : 'kast'); continue; } /* whole missions, so that mission 3 starts with the phone call */ await startCode(page, i); if ((await state(page)).cy.ph === 'recall') { await look(`missie ${i + 1}, begin`); if (await page.locator('[data-cy="call"]').count()) { await tap(page, '[data-cy="call"]'); await look('telefoontje, uitleg'); } else await tap(page, '.vf-b'); await C.adv(2, 'uitleg'); await tap(page, '#cyrcnext'); } await look(`missie ${i + 1}`); await C.adv(605, 'tijd op'); await look(`missie ${i + 1}, tijd op`); if (!(await page.locator('#cynext').count())) break; /* the time of the lesson is over: Tijd! */ await tap(page, '#cynext'); await look(i < 3 ? 'kijk naar het bord' : 'kast'); }
+    const code = L.kast.order.map(id => L.rooms.find(R => R.id === id).digit).join(''); if (await page.locator('#d0').count()) { for (let d = 0; d < code.length; d++) await page.fill(`#d${d}`, code[d]); await tap(page, 'form[data-form="lock"] button[type="submit"]'); await C.adv(4, 'kast open'); await look('kast open'); if (await page.locator('#opennext').count()) await tap(page, '#opennext'); } else if (await page.locator('#pskip').count()) await tap(page, '#pskip');
+    await playCheck(page, L, 4, P, C, 'eind'); await look('eindbaas, regels'); if (await page.locator('#bossgo').count()) await tap(page, '#bossgo'); await look('eindbaas'); await C.adv(400, 'eindbaas voorbij'); if (await page.locator('#bossdone').count()) { await look('eindbaas, uitslag'); await tap(page, '#bossdone'); }
+    await look('eindscherm 1'); await tap(page, '#v13next'); await look('eindscherm 2'); await tap(page, '#v13next'); await look('eindscherm 3'); await doe(page, 'route', 'mbo'); await doe(page, 'year', '2027'); await doe(page, 'date', 'mei'); await look('Doe het nu, stap'); await doe(page, 'state', 'gedaan'); await look('Doe het nu, kaart'); out[theme] = n; await ctx.close(); }
+  res.U = out; console.log('U klaar', JSON.stringify(out)); }
 
 await browser.close();
 ok(!foreign.size, 'verzoeken naar buiten: ' + [...foreign].join(' ')); ok(!errs.length, 'console: ' + errs.join(' | '));

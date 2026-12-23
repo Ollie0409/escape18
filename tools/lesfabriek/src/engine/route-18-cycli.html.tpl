@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-Ca+NhCDQqu6Y5Ght/JwXDMIZT9IVgiMjvysyYwfQYAM=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-clump8fFo1Ra7nGGfEg+zvyMQWba5KE4l7d0GCQifwQ=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -997,7 +997,7 @@ html.v13 .esc-qv .vl-pin{font-size:15px}
 .bx-hud.v13-sprint{background:#7a1f28;color:#fff}.bx-hud.v13-sprint .v13-dbl{animation:v13beat .8s ease-in-out 3}@keyframes v13beat{50%{transform:scale(1.03)}}
 .v13-first{position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:6px;pointer-events:none;animation:v13firstbg 1.7s both}.v13-first b{font:800 clamp(80px,16vw,190px)/1 var(--display);font-stretch:115%;color:#fff;text-shadow:0 6px 0 #02524e,0 18px 40px #0008;animation:v13firstp .55s cubic-bezier(.2,1.6,.4,1) both}.v13-first span{padding:8px 20px;border-radius:99px;background:#f2b43c;color:#2a1d00;font:800 22px/1.3 var(--body);animation:v13firstp .5s .14s cubic-bezier(.2,1.6,.4,1) both}.v13-first i{position:absolute;left:50%;top:46%}
 @keyframes v13firstp{from{transform:scale(.2) rotate(-6deg)}to{transform:none}}@keyframes v13firstbg{0%{background:#036b6600}15%,65%{background:#036b66d9}78%{opacity:1}100%{background:#036b6600;opacity:0}}
-.v13-klas{background:var(--ink);color:var(--bg)}.v13-klas p{margin:0}.v13-klas .note{color:inherit;opacity:.9}.v13-klasn{display:flex;align-items:center;gap:14px}.v13-klasn b{font:800 60px/1 var(--display);color:#f2b43c}.v13-klasn span{font-weight:600}
+.v13-klas{background:#10262f;color:#fff}.v13-klas p{margin:0}.v13-klas .note{color:inherit;opacity:.9}.v13-klasn{display:flex;align-items:center;gap:14px}.v13-klasn b{font:800 60px/1 var(--display);color:#f2b43c}.v13-klasn span{font-weight:600}
 .v13-dolead{margin:0}.v13-who{display:flex;gap:8px;flex-wrap:wrap}.v13-who .btn[aria-pressed="true"],.v13-btabs .btn[data-v13m][aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .v13-do{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;width:100%}.v13-win .v13-sub{padding:10px 16px;gap:10px}.v13-sub.next{opacity:.75;background:transparent}.v13-subh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.v13-subh h2{margin:0}.v13-subh h2:focus{outline:none}.v13-subs{color:var(--muted);font-weight:600}.v13-subh .btn{margin-left:auto}
 .v13-subn{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sunk);color:var(--ink);font-weight:800;flex:none}.v13-sub.on{border:2px solid var(--teal)}.v13-sub.on .v13-subn{background:var(--teal);color:var(--teal-ink)}.v13-sub.past .v13-subn{background:var(--ok);color:var(--bg)}
@@ -1006,7 +1006,7 @@ html.v13 .esc-qv .vl-pin{font-size:15px}
 .v13-swapbox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:14px;background:var(--sun);color:var(--sun-ink);width:100%}.v13-swapbox p{margin:0;font:800 20px/1.2 var(--display)}.v13-alldone{margin:0;padding:12px 16px;border-radius:14px;background:var(--ok-soft);border-left:5px solid var(--ok);font-weight:700}
 .v13-btabs{display:flex;flex-wrap:wrap;gap:8px}.v13-btabs .btn{min-height:44px;padding:8px 16px}.v13-btabs .v13-bsnd{margin-left:auto}.p-view.v13-pv{gap:8px;min-height:calc(100vh - 74px)}.p-main[hidden]{display:none}
 .v13-pv .p-timer .t-clock{font-size:clamp(72px,min(10vw,18vh),200px)}.v13-pv .p-timer,.v13-pv .p-join,.v13-pv .p-side{padding:12px 16px}.v13-pv .p-qr svg{width:clamp(130px,min(14vw,24vh),300px)}.v13-pv .p-rules{gap:2px;font-size:clamp(15px,1.2vw,22px)}.v13-pv .p-rooms{gap:4px}.v13-pv .p-rooms li{padding:4px 10px}
-.v13-strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:8px 16px;border-radius:18px;background:var(--ink);color:var(--bg)}.v13-stripm svg{width:112px;height:115px;display:block}.v13-strips{display:grid;gap:8px;min-width:0}.v13-striph{margin:0;font-size:17px}.v13-striph b{font:800 20px/1 var(--display);margin-right:6px}
+.v13-strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:8px 16px;border-radius:18px;background:#10262f;color:#fff}.v13-stripm svg{width:112px;height:115px;display:block}.v13-strips{display:grid;gap:8px;min-width:0}.v13-striph{margin:0;font-size:17px}.v13-striph b{font:800 20px/1 var(--display);margin-right:6px}
 .v13-hp{position:relative;height:30px;border-radius:15px;overflow:hidden;background:#ffffff2e;border:2px solid #fff6}.v13-hp i{position:absolute;inset:0;background:#e4574f;transform-origin:left;transition:transform .5s cubic-bezier(.2,.9,.3,1)}.v13-hp i.low{background:#f2b43c}.v13-hp b{position:absolute;inset:0;display:grid;place-items:center;font:800 16px/1 var(--mono);color:#fff;text-shadow:0 1px 3px #000c}
 .v13-cnts{display:flex;flex-wrap:wrap;gap:8px 18px}.v13-cnt{display:inline-flex;align-items:center;gap:6px}.v13-cnt .btn{min-width:44px;min-height:44px;padding:4px;background:transparent;color:inherit;border-color:currentColor}.v13-cnt b{min-width:1.6em;text-align:center;font:800 20px/1 var(--mono)}.v13-cntl{font-weight:700}
 .v13-board{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding:20px 28px;border-radius:22px;background:#10262f;color:#fff;min-height:58vh}.v13-board h2{margin:0;font:800 clamp(32px,3.6vw,64px)/1.08 var(--display);font-stretch:112%}.v13-board h2:focus{outline:none}.v13-board p{margin:0}.v13-board .btn.ghost{color:#fff;border-color:#fff8;background:transparent}.v13-board .btn:not(.ghost){background:#f2b43c;color:#2a1d00;border-color:#f2b43c}.v13-board .btn:disabled{opacity:.45}.v13-board .note{color:#d6e4e2}
@@ -1024,16 +1024,16 @@ html.v13 .esc-qv .vl-pin{font-size:15px}
 @media print{.v13-who,.v13-qr,.v13-swapbox,.v13-btabs{display:none!important}}
 /* ===== Route 18 v1.3 end ===== */
 /* ===== Route 18 cycli begin (structuurproef Gok, kijk, doe; concept-afwijking 13): only under html.cy ===== */
-.cy-top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px;border-radius:16px;background:var(--ink);color:var(--bg)}
+.cy-top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px;border-radius:16px;background:#10262f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e}
 .cy-tl{display:grid;line-height:1.1;min-width:0}.cy-k{margin:0;font:600 12.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
-.cy-top h1{font-size:clamp(19px,2.6vw,24px);font-stretch:105%;color:var(--bg)}
+.cy-top h1{font-size:clamp(19px,2.6vw,24px);font-stretch:105%;color:#fff}
 .cy-locks{display:flex;gap:4px;margin:0;padding:0;list-style:none}.cy-lk{display:grid;place-items:center;width:32px;height:36px;border-radius:9px;background:#ffffff1a}
 .cy-lk svg{width:22px;height:22px;fill:none;stroke:#c9d3d6;stroke-width:2}.cy-lk.open{background:var(--teal)}.cy-lk.open svg,.cy-lk.half svg{stroke:#fff}.cy-lk.open svg .sh{transform:translateY(-3px)}
 .cy-lk.half{background:linear-gradient(90deg,var(--teal) 50%,#ffffff33 50%)}.cy-lk.half svg .sh{transform:translateY(-1.5px)}.cy-lk.now{box-shadow:inset 0 0 0 2px var(--sun)}
-.cy-stars{margin:0;font:700 18px/1 var(--body);color:var(--sun)}.cy-stars b{color:var(--bg)}
-.cy-clock{margin:0 0 0 auto;padding:4px 12px;border-radius:10px;background:#ffffff1f}.cy-clock b{font:700 22px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:var(--bg)}
+.cy-stars{margin:0;font:700 18px/1 var(--body);color:var(--sun)}.cy-stars b{color:#fff}
+.cy-clock{margin:0 0 0 auto;padding:4px 12px;border-radius:10px;background:#ffffff1f}.cy-clock b{font:700 22px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:#fff}
 .cy-clock.low{background:var(--sun)}.cy-clock.low b{color:var(--sun-ink)}
-.cy-top .cy-peekb{margin:0;min-height:44px;background:transparent;border-color:#ffffff80;color:var(--bg)}.cy-top .cy-peekb small{font-weight:400;opacity:.85}
+.cy-top .cy-peekb{margin:0;min-height:44px;background:transparent;border-color:#ffffff80;color:#fff}.cy-top .cy-peekb small{font-weight:400;opacity:.85}
 .cy-top .cy-clock+.cy-peekb,.cy-top .cy-stars+.cy-peekb{margin-left:0}.cy-top>.cy-peekb:only-of-type{margin-left:auto}
 .cy-mis,.cy-watch{gap:12px;max-width:920px;width:100%;margin:0 auto;padding:18px clamp(14px,3vw,28px)}
 .cy-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
@@ -1079,7 +1079,7 @@ html.v13 .esc-qv .vl-pin{font-size:15px}
 .cy-opt{min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);text-align:left;font:600 17px/1.35 var(--body);cursor:pointer}
 .cy-opt:hover{border-color:var(--teal)}.cy-opt:disabled{opacity:.55;text-decoration:line-through;cursor:default}
 .cy-sq{margin:0;font-size:18px}
-.cy-watch{text-align:left}.cy-eye{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--ink)}.cy-eye svg{width:48px;height:48px;fill:none;stroke:var(--sun);stroke-width:2}
+.cy-watch{text-align:left}.cy-eye{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#10262f}.cy-eye svg{width:48px;height:48px;fill:none;stroke:var(--sun);stroke-width:2}
 .cy-watch h2{font-size:clamp(28px,4vw,40px)}.cy-big{margin:0;font-size:19px;font-weight:600}.cy-cue{margin:0;padding:10px 14px;border-radius:12px;background:var(--warn-soft);border-left:5px solid var(--sun);font-weight:700}
 .cy-story{display:grid;gap:4px;padding:10px 14px;border-radius:12px;background:var(--sunk)}.cy-story p{margin:0}
 .cy-banner{margin:0;padding:8px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font-weight:800}
@@ -1111,6 +1111,8 @@ html.v13 .esc-qv .vl-pin{font-size:15px}
 .cy-klasf{display:grid;gap:8px;margin:6px 0 10px;padding:12px;border:2px solid var(--ink);border-radius:12px}.cy-klasf .row{flex-wrap:wrap;align-items:center;gap:8px}.cy-klasf input{width:8em;min-height:48px;text-transform:uppercase;text-align:center;font:800 22px/1 var(--mono);letter-spacing:.14em}
 .cy-skip{display:grid;gap:10px;margin-top:6px;padding:14px;border:3px solid var(--sun);border-radius:14px;background:var(--panel)}.cy-skip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.cy-skipq{margin:0;font-size:22px}.cy-skip .row{flex-wrap:wrap;gap:10px}
 .cy-waitn b{font:800 1.2em/1 var(--mono)}.cy-tk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.cy-tk input{width:7em;text-transform:uppercase;text-align:center;font:700 18px/1 var(--mono);letter-spacing:.12em}
+/* On a phone the bar with Zeker and Gok would cover the cards: there it stands under the task */
+@media (max-width:640px){.cy-stick:has(.v13-confq){position:static;background:none}}
 /* ===== Route 18 cycli v1.1 (concept-afwijking 13, versie 1.1) ===== */
 .cy-doewho{margin:0;font-weight:700}.cy-doewho b{display:inline-block;margin-right:6px;padding:4px 12px;border-radius:99px;background:var(--sun);color:var(--sun-ink)}
 .cy-doebox.esc-wide{width:100%;max-width:none}.cy-doebox{display:flex;flex-direction:column;gap:14px;align-items:stretch}.cy-doeq{margin:0;font-size:clamp(22px,3vw,30px)}
@@ -3049,7 +3051,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     start: i => `Start missie ${i}`, startNote: i => `Druk pas als het bord zegt: open zaak ${i}.`,
     codeL: 'Startcode van het bord', codeNote: 'De code staat op het bord als de missie begint. Hij verandert elke 15 seconden: elke code van het bord werkt.',
     codeBad: 'Deze code werkt niet. Kijk goed naar het bord en typ de code die daar nu staat. Klopt je klascode wel?', codeWait: 'Drie keer een foute code. Kijk goed naar het bord.', codeWaitN: n => `Je kunt het opnieuw proberen over ${n} seconden.`, codeAgain: 'Je kunt weer een code typen.',
-    skipQ: (a, m) => { const n = Array.from({ length: m - a }, (x, i) => a + 1 + i); return `Je slaat missie ${n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1]} over. Zeker?`; }, skipNote: 'Het cijfer van die missies krijg je toch. Klopt de code niet? Ga dan terug en typ hem opnieuw.', skipYes: 'Ja, sla over', skipNo: 'Nee, typ de code opnieuw',
+    skipQ: (a, m) => { const n = Array.from({ length: m - a }, (x, i) => a + 1 + i); return `Je slaat missie ${n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1]} over. Zeker?`; }, skipNote: 'Het cijfer van die missies krijg je toch. Klopt het niet? Vergelijk eerst je klascode met het bord.', skipYes: 'Ja, sla over', skipNo: 'Nee, typ de code opnieuw',
     klasIs: 'Klascode op deze laptop', klasEdit: 'Verkeerd? Pas de klascode aan', klasL: 'Klascode van het bord', klasSave: 'Bewaar klascode', klasBack: 'Terug', klasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers. Kijk op het bord.', klasNone: 'Nog geen klascode. Typ de klascode van het bord.',
     klasNote: 'De startcode hoort bij de klascode. Staat de klascode hier anders dan op het bord, dan werkt de startcode niet. Je voortgang blijft staan.', klasHelp: 'Staat op het bord. 5 tekens.', klasStartErr: 'Typ de klascode van het bord. Een klascode heeft 5 tekens: letters en cijfers.', klasSaved: k => `Klascode is nu ${k}.`,
     tKlasL: 'Klascode van de laptops', tKlasGo: 'Toon de codes', tKlasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers.', tCodesFor: k => `Startcodes voor klascode ${k} als het bord niet werkt (lees de code voor als de missie begint):`,
@@ -3638,7 +3640,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
   // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----
-  function cyLose() { const x = v13Dbl() ? Math.min(BS.score, (BOSS.points || 10) * bossMult() * 2) : 0; BS.score -= x; BS.lost = x; }
+  function cyLose() { BS.streak++; const m = bossMult(); BS.streak--; const x = v13Dbl() ? Math.min(BS.score, (BOSS.points || 10) * m * 2) : 0; BS.score -= x; BS.lost = x; } // m: the bonus that a right answer would have had now
   // The rules of the boss in short lines (the engine has more; a slow pair needs a minute and a half to read them)
   const CYB = { bxRuleCap: a => `Goed: ${a} seconden erbij en punten.`, bxRules: (a, b, c) => ['', `Fout: ${b} of ${c} seconden eraf. Gokken loont niet.`, ''], bxRuleForms: 'Onderweg: een nepmail, een tijdlijn en een schuif.', bxCalc: (b, p, x, tot) => `${tot} seconden: ${b}, plus ${p} per ster.`, bxNoRec: '',
     v13DblRule: s => `Eindsprint, de laatste ${s} seconden: goed telt dubbel. Fout? Dan gaan die punten eraf.` };

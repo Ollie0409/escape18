@@ -362,12 +362,12 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 
 **Reserveadres van 1.0:** `route-18-cycli-v10/`. Dezelfde bytes als 1.0, `noindex`, nergens gelinkt. `controle.py` stap 6e controleert dit.
 
-**Basis:** branch `claude/route18-v13-quickwins` (d6771c0, was d21b4dc), zie `tools/structuur-proef/basis/BRON.md`.
+**Basis:** branch `claude/route18-v13-quickwins` (d65bb82, was d21b4dc), zie `tools/structuur-proef/basis/BRON.md`.
 
 **Wat verandert (alleen op `route-18-cycli/`)**
 
 1. **Doe het nu** (stap 3 van het eindscherm, in plaats van de plankaart). Elke leerling kiest route, numerus fixus en examenjaar (bij leerling 2 al ingevuld). Dan: de eigen laatste dag uit het hoofd met feedback, één echte stap op een officiële site, en Gedaan of een dag. Een agendabestand (`mijn-stap.ics`), in de browser gemaakt: eigen laatste dag en gekozen dag, herinneringen om 16.00 uur, zonder naam en klascode. Een QR-code voor de telefoon. Nooit een datum in het verleden. Waarschuwing als de gekozen dag na de laatste dag valt. Reserve: het papieren strookje. Er wordt niets verstuurd. Na het sluiten van het tabblad blijft niets op de laptop.
-2. **Klas tegen de Papierberg** op het bord, met de hand. Na elk slot vraagt het bord wie het zelf open kreeg; de docent typt het getal of slaat over. Om 35:00: wie hielp 5 leerlingen of meer, dan samen een laatste klap. Geen punten per tweetal, geen rangorde, niemand roept een getal. Telt niemand, dan loopt het vanzelf.
+2. **Klas tegen de Papierberg** op het bord, met de hand. Na elk slot vraagt het bord wie het zelf open kreeg; de docent typt het getal of slaat over. Om 35:00: wie hielp 5 leerlingen of meer, dan samen een laatste klap. Geen punten per tweetal, geen rangorde, niemand roept een getal. Telt niemand, dan loopt het vanzelf. Het klasrecord van de eindbaas is weg.
 3. **Eindbaas.** De laatste 30 seconden tellen dubbel (Eindsprint). Een fout antwoord in de sprint kost wat een goed antwoord zou opleveren, nooit onder 0. Elk tweetal speelt minstens 45 seconden, ook met een dichte kast. De eindtijd blijft 6,5 minuut na missie 4.
 4. **Geluid.** Bord: aan na Test geluid (blijft aan na herladen). Laptops: standaard uit.
 5. **Briefings.** Het bord toont per zin bewegend beeld met de zin eronder. De docent leest voor; spatie is de volgende zin, pijl omhoog een zin terug. Het script heeft 728 woorden (was 951). Geen video nodig.
@@ -402,6 +402,8 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 - Niet getest: Safari, Firefox, echte Chromebooks, echte agenda-apps, een schermlezer met een persoon.
 - Een pauze op het bord pauzeert de laptops niet.
 - Een missieklok op een laptop kan tot 15 seconden achterlopen op het bord.
+- Staat op een laptop de klascode van een andere klas, dan kan een startcode toevallig passen. De klok loopt dan niet gelijk.
+- In het tijdmodel heeft het traagste tweetal 13 seconden over om 35:00 en 11 seconden om 45:00. Dat is krap.
 
 ### Wat gelijk blijft
 
