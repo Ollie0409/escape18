@@ -1,0 +1,70 @@
+{
+  "domein": "nrw.escape18.nl",
+  "lang": "de",
+  "merk": "Nordrhein-Westfalen",
+  "maanden": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+  "datumvorm": "{d}. {m} {j}",
+  "voorbeeldbalk": "Vorschau, noch nicht veröffentlicht",
+  "naar_inhoud": "Zum Inhalt",
+  "menunaam": "Menü",
+  "home": "Escape 18 Nordrhein-Westfalen, zur Startseite",
+  "menu": [["./#lektionen", "Lektionen"], ["./#ablauf", "Ablauf"], ["impressum.html", "Impressum"], ["datenschutz.html", "Datenschutz"]],
+  "paginas": [
+    {"bestand": "index.html", "titel": "Escape 18: kostenlose Escape-Lektionen für Berufskollegs in NRW", "beschrijving": "Kostenlose Lektionen von 45 Minuten für Auszubildende: Ausbildungsvertrag, Abrechnung, Raten, Schufa und Versicherungen. Kein Konto, keine Namen, die Lektion sendet nichts."},
+    {"bestand": "impressum.html", "titel": "Impressum · Escape 18", "beschrijving": "Anbieter und Verantwortliche von Escape 18 für Berufskollegs in NRW."},
+    {"bestand": "datenschutz.html", "titel": "Datenschutz · Escape 18", "beschrijving": "Was die Website und die Lektionen von Escape 18 speichern und was nicht."},
+    {"bestand": "404.html", "titel": "Seite nicht gefunden · Escape 18", "beschrijving": "Diese Seite gibt es nicht.", "buiten_sitemap": true}
+  ],
+  "voet": ["<a href=\"impressum.html\">Impressum</a>", "<a href=\"datenschutz.html\">Datenschutz</a>", "<a href=\"./#fehler\">Fehler gefunden</a>"],
+  "voettekst": "{{naam}}, {{adres}}, Niederlande. KvK {{kvk}}. E-Mail: {{mail}}",
+  "voetlicentie": "Lektionen unter der Lizenz <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de\">CC BY-NC-SA 4.0</a>. Unterrichtsmaterial, keine Rechts-, Steuer- oder Finanzberatung.",
+  "labels": {
+    "eindterm": "Lehrplan", "duur": "Dauer", "wie": "Für wen", "nagekeken": "Geprüft",
+    "nagekeken_tekst": "Mit Quellen verglichen, zuletzt am {checked}. Gültig bis {valid}. Fassung {versie}.",
+    "open": "Lektion öffnen", "scherm": "Lehrkraft-Ansicht", "blad": "Lehrkräfteblatt (PDF)", "geen_blad": "Das Lehrkräfteblatt folgt noch."
+  },
+  "pdf": {
+    "bestand": "lehrkraefteblatt.pdf",
+    "script": "de_lehrkraefteblatt.py",
+    "tekst": [
+      ["<b>Demofassung\\.</b> ", "<b>Stand der Prüfung.</b> "],
+      ["Deutsche Demo, nicht veröffentlicht\\. ", ""],
+      ["\\[Projekt-E-Mail\\]", "{{mail}}"],
+      ["\\[Name Stiftung\\]", "{{naam}}"],
+      ["\\[Anschrift\\] \\(noch offen\\)", "{{adres}}"],
+      ["\\[eigene Domain\\]", "{{domein}}"]
+    ],
+    "na_akkoord_ai": [["Entwurf, noch nicht bestätigt: Diese Lektion wurde", "Diese Lektion wurde"]]
+  },
+  "privacypagina": "datenschutz.html",
+  "eigen_paginas": ["datenschutz.html", "impressum.html"],
+  "les_tekst": [
+    ["Das ist eine Demofassung\\. Sie wurde noch in keiner Klasse getestet\\.", "Diese Lektion wurde noch in keiner Klasse getestet."],
+    ["\\bErste Demofassung\\b", "Erste Fassung"],
+    ["<p class=\"(?:concept|warn)\"><b>Entwurf, nicht freigegeben\\.</b>.*?</p>", ""],
+    ["\\b(Datenschutz|Impressum) \\((?:Entwurf|englisch)\\)", "\\1"],
+    ["\\.concept\\{[^}]*\\}", ""]
+  ],
+  "les_tekst_release": [
+    ["<tr><td>(?:<b>)?Impressum, Datenschutz, eigene Domain(?:</b>)?</td>.*?</tr>", ""]
+  ],
+  "les_lang": null,
+  "lessen": [
+    {
+      "map": ["de-akte-azubi", "de-auf-eigenen-beinen"],
+      "titel": "Akte Azubi",
+      "doen": "Lernende übernehmen für einen Nachmittag die Azubi-Sprechstunde. Sie prüfen einen Ausbildungsvertrag, bestimmen eine Widerrufsfrist, berechnen den Aufpreis eines Ratenkaufs und finden falsche Einträge in einer Schufa-Datenkopie.",
+      "eindterm": "Wirtschafts- und Betriebslehre, Anforderungssituationen 2, 4 und 6",
+      "wie": "Berufskolleg, Fachklassen des dualen Systems",
+      "beeld": "Bildschirm der Lernenden in Akte Azubi, Fall 1: links die Frage, rechts die Unterlagen."
+    },
+    {
+      "map": ["de-erstes-gehalt"],
+      "titel": "Dein erstes Gehalt",
+      "doen": "Lernende übernehmen für einen Nachmittag das Lohnbüro. Sie prüfen eine Entgeltabrechnung, klären Steuer-ID und Steuerklasse, wählen eine Krankenkasse nach eigenen Kriterien und reagieren auf ein überflüssiges Versicherungspaket. Passt gut in die ersten Wochen der Ausbildung.",
+      "eindterm": "Wirtschafts- und Betriebslehre, Anforderungssituation 4; Politik/Gesellschaftslehre, Anforderungssituation 3",
+      "wie": "Berufskolleg, Fachklassen des dualen Systems",
+      "beeld": "Bildschirm der Lernenden in Dein erstes Gehalt, Fall 1: links die Frage, rechts die Unterlagen."
+    }
+  ]
+}

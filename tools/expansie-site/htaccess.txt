@@ -1,0 +1,39 @@
+# Escape 18, gemaakt door build.py. Voor Apache op een gewone webhosting. Staat in de hoofdmap van @DOMEIN@.
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+AddType font/woff2 .woff2
+AddType image/webp .webp
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # verborgen bestanden niet tonen (.well-known blijft open voor het certificaat)
+  RewriteRule "(^|/)\.(?!well-known/)" - [R=404,L]
+  # altijd https, op het eigen adres
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{THE_REQUEST} !\s/\.well-known/
+  RewriteRule ^ https://@DOMEIN@%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "@CSP@"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # 30 dagen; pas verhogen als https een paar weken goed loopt
+  Header always set Strict-Transport-Security "max-age=2592000" env=HTTPS
+@ROBOTS@  # pagina's en lessen altijd opnieuw nakijken, zodat een verbeterde les meteen zichtbaar is
+  Header set Cache-Control "no-cache"
+  <FilesMatch "\.(woff2|svg|png|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(css|webp)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml text/plain
+</IfModule>
