@@ -11,7 +11,7 @@ Gedaan op 23 december 2026 in [TMview](https://www.tmdn.org/tmview/) (EUIPN), "m
 
 ## Gevolg
 
-1. De Duitse les krijgt een andere titel vóór iemand buiten het project haar ziet. Tot dan heet ze "Demo-Lektion NRW". De map `de-auf-eigenen-beinen/` wordt hernoemd als de titel gekozen is.
+1. De Duitse les krijgt een andere titel vóór iemand buiten het project haar ziet. Tot dan heet ze "Die Azubi-Sprechstunde" (werktitel). De map `de-auf-eigenen-beinen/` wordt hernoemd als de titel gekozen is.
 2. "Klaar voor 18" is vrij in deze registers, maar de naam wordt sinds 20 december ook gebruikt voor de Nederlandse route van 3 tot 4 lessen. Twee producten met één naam geeft verwarring op KlasCement en in de zoekresultaten: kies wie de naam houdt.
 
 ## Niet gedaan
