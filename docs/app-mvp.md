@@ -1,6 +1,8 @@
-# App rond je 18e: fase 1 MVP (testversie)
+# App rond je 18e (testversie)
 
-Stand: 19 december 2026 (na de review `review-mvp.md`, oordeel GO MET EISEN; alle tien MOET-punten verwerkt, zie onder).
+Stand: 23 december 2026. Fase 1 (tijdlijn, brievenhulp, lokale hulp) is op 19 december beoordeeld (`review-mvp.md`, GO MET EISEN; alle
+tien MOET-punten verwerkt). Fase 2 voegt toe: de start in drie stappen, Kiezen, Ik met sleutelbos en mapje, en een losse testversie in
+één bestand. Fase 2 is nog niet door een onafhankelijke reviewer of door jongeren bekeken.
 Werktitel intern; in de app staat alleen de beschrijving "Rond je 18e" (constante `APP_NAAM` in `tools/app_html.py`), geen merk.
 Niet gedeployed, niet gelinkt vanaf de site, elke pagina `noindex`.
 
@@ -12,33 +14,64 @@ inhoud (`--inhoud`), naar een map buiten de repo, met `--testperiode` en een ech
 contactadres koos, kan dat alleen met `--concept`: dan staat op elke pagina **Testversie, concept** en de plaatshouder
 `[CONTACTADRES]`. Zo'n build is ook niet voor jongeren.
 
+## Voor de volgende eigenaar
+
+1. **Inhoud apart, app apart.** Brieven, routes, begrippen en `hulp.json` komen uit `--inhoud <map>`. De app kent geen brief-id's of aantallen;
+   de tests ook niet. Nieuwe brieven: alleen opnieuw bouwen. Een taak wijst naar een brief met het veld `brief` in `tools/app/taken.json`;
+   bestaat die brief niet in de inhoud, dan valt de link weg (geen fout). Kreeg een brief een andere id, pas dat veld dan aan.
+2. **Een brief in iemands lijst bewaart de id.** Verdwijnt een brief-id uit de inhoud, dan blijft hij wel in de lijst staan, maar de link
+   werkt niet meer en een kopie met die id wordt bij terugzetten geweigerd. Verander id's dus liever niet na de eerste test.
+3. **Bedragen vervallen vanzelf.** De start, Mijn lijst en Ik tonen alleen bedragen waarvan `geldig_tot` nog niet voorbij is (nu 1 december
+   2027). Nieuwe bedragen: feit en citaat in `taken.json`, bedrag in `schermen.json`. De build eist dat het bedrag letterlijk in het citaat staat (S02).
+4. **Opslag heeft versie 1 met nieuwe velden** (`kiezen`, `map`, `weg`, `instellingen.later`, `instellingen.dag`). `App18.vul` zet ze bij oude
+   gegevens leeg neer. Een nieuw veld: eerst `leeg()`, `vul()` en `geldig()` in `tools/app_kern.js`, anders wist de app iemands gegevens.
+5. **Vrije tekst bestaat op één plek**: de naam van een school of opleiding bij Kiezen (hoogstens 60 tekens). `App18.tekstFout` weigert
+   mailadressen, reeksen van 7 of meer cijfers en rekeningnummers, ook bij het terugzetten van een kopie. Houd dat zo.
+6. **Nog open**: contactadres (besluit Olivier, zie A14), de bedragen in de brieven voor 2027 (tabel onderaan), een review van fase 2, een
+   test op een echte iPhone en Android, en de test met jongeren. `maat` bij een taak ("Klein klusje") is onze eigen schatting, geen feit.
+
 ## Wat het is
 
-Een statische PWA in `app/`, gebouwd uit `tools/app/taken.json` (tijdlijn) en de 18 Hulp-inhoud (brieven en lokale hulp).
-Vijf schermen, zoals hoofdstuk 4.3 van het plan:
+Een statische PWA in `app/`, gebouwd uit `tools/app/taken.json` (tijdlijn, feiten en bronnen), `tools/app/schermen.json` (start, Kiezen, Ik) en de
+18 Hulp-inhoud (brieven en lokale hulp). Vijf tabs onderin, bij je duim; op een breed scherm bovenaan.
 
 | Scherm | Pad | Wat |
 |---|---|---|
-| Mijn lijst | `app/` | Zonder profiel: uitleg, twee knoppen (lijst maken, brief snappen), alle taken. Met profiel: voortgang, Vandaag (3 taken en de eerstvolgende datum), tijdlijn per maand met de maand van je 18e, afvinken met een kleine beloning, alles of één taak in je agenda (.ics) |
-| Je lijst in 1 minuut | `app/start/` | Twee verplichte vragen (geboortemaand en jaar; school en leerjaar of mbo-niveau en leerweg), vier optionele (na school, bijbaan, wonen, gemeente als keuzelijst). Bij hbo of universiteit een extra optionele vraag: numerus fixus of selectie (Ja, Nee, Weet ik niet). Na vmbo staat havo in de lijst, hbo en universiteit niet. Bewaren op dit toestel of Alleen nu |
-| Taak | `app/taak/<id>/` | Wat, waarom, wanneer, hoe, officiële link, bronnen met leesdatum, controledatum, disclaimer, en "Voor jou" (je eigen datum, afvinken, agenda) |
-| Brieven | `app/brieven/`, `app/brief/...` | De 18 Hulp-pagina's met de app-navigatie; op een briefpagina "Zet in mijn lijst" (de laatste dag die je zelf invult) |
-| Echte hulp | `app/route/echte-hulp/` | Voor wie het niet goed gaat: 112, 113 Zelfmoordpreventie (bellen en chat, dag en nacht), In je bol (16 tot en met 27 jaar), De Kindertelefoon (tot 18), Geldfit en schuldhulp van de gemeente. Uit `tools/echte_hulp.json`, in elke build. Bereikbaar via "Gaat het niet goed?" in de kop van elke pagina, de voet van elke pagina, bovenaan Hulp (waar "Ik snap het niet of durf niet" uitkomt) en Meer uitleg bij Brieven |
-| Wat is deze app? | `app/route/over/` | Eigen tekst: van Escape 18 (begon als studentenproject van team Klaar voor Later in de RSM-minor Entrepreneurship, nu voortgezet door Olivier Runge), testversie, geen overheid, wat er wel en niet met gegevens gebeurt, contact |
+| De start | `app/` zonder gegevens | Drie stappen, zes tikken. Eén: geboortemaand en jaar. Twee: meteen iets over jezelf (de scheurkalender met nog zoveel dagen, en bedragen met bron), dan school en klas of niveau. Drie: wat je samen per maand kunt krijgen, en aantikken wat je al hebt. Bewaren op dit toestel of Alleen nu. Er staat niets opgeslagen tot de laatste knop |
+| Mijn lijst | `app/` | Scheurkalender (elke dag gaat er een blaadje af), geld dat je nog kunt aanvragen, voortgang met je sleutels, de eerstvolgende open dag, de tijdlijn (de eerste taak groot, de rest kort met Meer), één vraag tegelijk om de lijst scherper te maken, Niet voor mij, Waar of niet waar, alles in je agenda |
+| Kiezen | `app/kiezen/` | Jouw aanmelddatum (15 januari, 1 april of 1 mei, met dagen, agenda en officiële link), je eigen open dagen, drie opleidingen naast elkaar met je eigen scores, een munt opgooien, en vragen om mee te nemen |
+| Ik | `app/ik/` | Een zin over wie je nu bent, je sleutelbos, wat eraan komt, geld dat er voor je kan zijn, je mapje, en je gegevens: wat er staat, kopie, terugzetten, wissen, privacy |
+| Jouw antwoorden | `app/start/` | Alle vragen op één scherm, om aan te passen (en voor wie direct op dit adres komt) |
+| Taak | `app/taak/<id>/` | Wat, waarom, wanneer, hoe, officiële link, bronnen met leesdatum, controledatum, en "Voor jou" (je eigen datum, het bedrag, afvinken, agenda) |
+| Brieven | `app/brieven/`, `app/brief/...` | De 18 Hulp-pagina's met de app-navigatie; op een briefpagina "Zet in mijn lijst" |
 | Hulp | `app/gratis-hulp/` | Hulp voor heel Nederland en voor alle gemeenten uit `hulp.json`: geverifieerde hulp met controledatum, deels gecontroleerde hulp met label (zonder telefoonnummer of kosten), altijd de site van de gemeente. De gemeente uit je profiel staat al gekozen, zonder in het adres te komen |
-| Ik | `app/ik/` | Wat er op het toestel staat, kopie downloaden (.json), kopie terugzetten (met controle op vorm en versie), alles wissen, privacy in gewone taal, "wij zijn geen overheid", foutmelding per mail met waarschuwing |
+| Echte hulp | `app/route/echte-hulp/` | Voor wie het niet goed gaat: 112, 113 Zelfmoordpreventie, In je bol, De Kindertelefoon, Geldfit en schuldhulp. Uit `tools/echte_hulp.json`, in elke build, bereikbaar vanaf elk scherm |
+| Wat is deze app? | `app/route/over/` | Van Escape 18 (begon als studentenproject van team Klaar voor Later in de RSM-minor Entrepreneurship, nu voortgezet door Olivier Runge), testversie, geen overheid, wat er met gegevens gebeurt, contact |
+
+### Keuzes in fase 2
+
+- **De datum die telt.** Kiezen rekent met het jaar waarin je klaar bent met je school. Alleen bij hbo of universiteit staat 15 januari erbij,
+  met de vraag of je studie een numerus fixus heeft; zeg je Ja, dan is dat je datum. Havo of mbo naar de universiteit: eerst het hbo, dus geen
+  fixusvraag. Naar de havo of werken: geen landelijke datum, en dat staat er. Na de datum staat er wat nog kan, met bron.
+- **Open dagen halen we niet op.** We linken naar de kalender van Studiekeuze123 (hbo en universiteit) en van KiesMBO; de jongere zet zelf een dag
+  neer. Agenda: twee meldingen om 16.00 uur (een week ervoor en de dag ervoor; binnen een week: de dag ervoor en de ochtend zelf), met de gekozen vragen.
+- **Vergelijken zonder eindcijfer.** Zes vragen, score 1 tot en met 5, hoogstens twee sterren voor wat jij belangrijk vindt. De zin eronder zegt alleen
+  wat je zelf invulde. De munt beslist niets: hij vraagt wat je voelt als hij valt.
+- **Sleutels in plaats van punten.** Een sleutel krijg je alleen voor iets wat je deed (een taak afgevinkt, bij een school geweest, drie opleidingen
+  gescoord, een brief afgehandeld, je mapje compleet). Geen reeksen, geen dagdoel, niets raakt kwijt als je wegblijft. Sleutels worden berekend, niet opgeslagen.
+- **Mijn mapje** bewaart per papier alleen `true`. De opslag weigert elke andere waarde.
 
 ## Regels die de code afdwingt
 
 - Alles op het toestel: één object `rond18-v1` in localStorage (bewaren) of sessionStorage (Alleen nu), elke toegang in try/catch,
   gegevens met een verkeerde vorm worden gewist. Geen account, geen server, geen tellers, geen cookies, geen verzoek naar een ander domein.
 - Nooit naam, BSN, DigiD of bankgegevens: er is geen tekstveld voor persoonsgegevens. Wel een zoekveld op Brieven en Zoek (hoogstens
-  100 tekens); wat je typt blijft in de browser (via `window.name`, niet in het adres). Verder alleen keuzelijsten, keuzerondjes, vinkjes,
-  een datum en een bestand. Bij het terugzetten van een kopie komt de titel van een brief uit de eigen inhoud; een onbekende brief wordt geweigerd.
+  100 tekens; wat je typt blijft in de browser, via `window.name`, niet in het adres) en bij Kiezen de naam van een school of opleiding
+  (hoogstens 60 tekens, met controle, zie boven). Verder alleen keuzes, vinkjes, een datum, een tijd en een bestand. Bij het terugzetten van een kopie komt de titel van een brief uit de eigen inhoud; een onbekende brief wordt geweigerd.
 - Geboortemaand en jaar, geen dag. De 18e verjaardag rekent met de eerste dag van die maand (voorzichtig).
 - Elke externe link `rel="noreferrer noopener"`, `meta referrer no-referrer`, CSP met `script-src 'self'`, geen inline script of stijl.
 - Elke zin in de tijdlijninhoud eindigt op een tag: `[f:feit]` (feit met bron, letterlijk citaat, periode en `geldig_tot`) of `[advies]`.
-  `tools/app_build.py` controleert dat (codes A01 tot en met A12) en schrijft `docs/app-feitentabel.md`.
+  `tools/app_build.py` controleert dat (codes A01 tot en met A13, en S01 tot en met S05 voor `schermen.json`) en schrijft `docs/app-feitentabel.md`.
 - Verouderd: een taak na zijn `geldig_tot` krijgt een label, de lijst een balk, de taakpagina de balk van 18 Hulp. Een verkiezing na de dag zelf
   verdwijnt. Agenda-afspraken zeggen dat ze niet worden bijgewerkt en dat de brief of de officiële site voorgaat.
 - Brieven in de agenda krijgen altijd een neutrale titel ("Iets regelen (1)"); voor de hele lijst kan de jongere dat zelf aanzetten.
@@ -69,13 +102,18 @@ python3 tools/app_build.py --inhoud <map> --uit <buiten de repo> --feitentabel /
                                                  # de build voor een test met jongeren (contactadres: besluit Olivier)
 python3 tools/app_build.py --inhoud <map> --uit <buiten de repo> --feitentabel /tmp/f.md --concept   # zonder contactadres, niet voor jongeren
 python3 tools/app_build.py --alleen-brieven --uit <map>   # terugval: alleen de brievenhulp
-python3 -m unittest discover -s tests/app -v      # inhoud, feitentabel, build, privacyregels, lokale hulp, tijdlijnmotor (node)
+python3 tools/app_build.py --inhoud <map> --uit <buiten de repo> --feitentabel /tmp/f.md --concept --los <pad>/rond-je-18e.html
+                                                 # ook alles in één bestand: dubbelklik om te openen, geen server nodig (tools/app_los.py)
+python3 -m unittest discover -s tests/app -v      # inhoud, schermen, feitentabel, build, privacyregels, lokale hulp, tijdlijn en rekenwerk (node)
 APP_INHOUD=<map> python3 -m unittest discover -s tests/app   # plus de test op de echte inhoud (bouwt met --concept)
-cd tests/e2e && npx playwright test specs/opgeregeld.spec.mjs --project=chromium   # 36 tests; @cross ook in Firefox en WebKit
-E18_APP_ECHT=<uitvoermap> npx playwright test specs/opgeregeld.spec.mjs   # plus 5 tests op de echte inhoud (/escape18/app-echt/)
+cd tests/e2e && npx playwright test specs/opgeregeld.spec.mjs specs/app-fase2.spec.mjs --project=chromium   # @cross ook in Firefox en WebKit
+E18_APP_ECHT=<uitvoermap> npx playwright test specs/opgeregeld.spec.mjs   # plus de tests op de echte inhoud (/escape18/app-echt/)
 ```
 
-## Bewust niet gedaan (niet besloten of buiten fase 1)
+De losse testversie is voor de maker en een begeleider. Hij doet geen enkel verzoek (`connect-src 'none'`), opent officiële sites in een nieuw
+tabblad, en laat de links naar de lessen weg. Mag de browser niets bewaren, dan onthoudt hij alles tot je hem sluit.
+
+## Bewust niet gedaan (niet besloten of buiten deze fase)
 
 - Geen naam, domein, host of accounts (besluit 1). Geen drager of stichting genoemd (besluit 5). Niets tellen (besluit 3). Geen uitgaven.
 - Geen eigen interessetest: de taak "Twijfel je?" verwijst naar KiesMBO en Studiekeuze123 (besluit 4, keuze b).
@@ -86,7 +124,7 @@ E18_APP_ECHT=<uitvoermap> npx playwright test specs/opgeregeld.spec.mjs   # plus
 - Geen meldingen buiten het toestel. Terugkomen gaat via de agenda en via de zin "Je volgende stap begint in ..." als er nu niets hoeft.
 - Geen pushmeldingen, geen QR-export, geen versleutelde kopie, geen begrippenlijst bij de taken, geen A2-versie, geen Engels.
 - Service worker en installeren zijn gebouwd (zelfde aanpak als 18 Hulp, cache `app18-`). De review heeft de worker op localhost
-  getest (81 bestanden in de cache, offline openen werkt); op https nog niet. De lettertypen staan nu in `app/fonts/` (met hun
+  getest (offline openen werkt; sinds fase 2 ook in `app-fase2.spec.mjs`); op https nog niet. De lettertypen staan nu in `app/fonts/` (met hun
   licentie) en dus ook in de offline lijst, ook in een build naar een losse map.
 
 ## Vóór de test met jongeren: inhoud opnieuw lezen (MOET 2)
@@ -117,6 +155,9 @@ houdbaarheden meer (MOET 3).
 
 ## Waar het staat
 
-`tools/app/taken.json` (inhoud), `tools/app_build.py` (controle, feitentabel, build), `tools/app_html.py` (pagina's), `tools/app_tijdlijn.js`
-(motor), `tools/app_ui.js` (schermen), `tools/app_kern.js` (opslag en briefknop). Gedeeld met 18 Hulp: `tools/hulp_ics.js` (optionele
-melding een week vooraf) en `tools/hulp_gemeente.js` (gemeente uit het profiel). Synthetische gebruikerstest: `docs/app-gebruikerstest.md`.
+Inhoud: `tools/app/taken.json` (taken, feiten, bronnen), `tools/app/schermen.json` (bedragen, data, vragen, documenten, sleutels, stellingen).
+Bouw: `tools/app_build.py` (controle, feitentabel), `tools/app_html.py` (pagina's), `tools/app_stijl.css` (stijl), `tools/app_los.py` (één bestand).
+Scripts: `tools/app_kern.js` (opslag, briefknop), `tools/app_tijdlijn.js` (motor), `tools/app_groei.js` (bedragen, data, vergelijken, sleutels, agenda van
+eigen dagen; puur rekenwerk), `tools/app_delen.js` (scheurkalender, sleutels, melding, vel van onderen), `tools/app_begin.js` (de start), `tools/app_ui.js`
+(Mijn lijst, antwoorden, taak), `tools/app_kiezen.js`, `tools/app_ik.js`. Gedeeld met 18 Hulp: `tools/hulp_ics.js` en `tools/hulp_gemeente.js`.
+Synthetische gebruikerstest van fase 1: `docs/app-gebruikerstest.md`.

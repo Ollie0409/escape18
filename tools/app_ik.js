@@ -29,7 +29,7 @@
     vak.appendChild(D.bos(alle, st.p ? T.leeftijd(st.p, v) : '18'));
     vak.appendChild(el('p', heb.length ? 'Elke sleutel is iets wat je zelf hebt geregeld.' : 'Elke sleutel staat voor iets wat je zelf regelt. Je krijgt ze niet voor klikken, alleen voor doen.'));
     if (heb.length) vak.appendChild(el('ul.sleutels', heb.map(function (s) {
-      return el('li', [D.sleutel(s.id, true), el('div', [el('strong', s.naam), el('span', s.wat + (s.op ? ' Sinds ' + T.nlDatum(T.leesDatum(s.op)) + '.' : ''))])]);
+      return el('li', [D.sleutel(s.id, true), el('div', [el('strong', s.naam), el('span', s.wat + (s.op ? ' Afgevinkt op ' + T.nlDatum(T.leesDatum(s.op)) + '.' : ''))])]);
     })));
     function rij(s) { return el('li', [D.sleutel(s.id, false), el('div', [el('strong', s.naam), D.link(s.naar, 'Zo krijg je hem')])]); }
     if (open.length) {
@@ -48,7 +48,7 @@
     vak.appendChild(el('h2', 'Geld dat er voor jou kan zijn'));
     vak.appendChild(el('ul.geldlijst', alle.map(function (x) {
       var klaar = !!st.d.taken[x.taak];
-      return el('li' + (klaar ? '.klaar' : ''), [el('span.bedrag-geld', [x.hoogstens ? 'tot ' : '', el('strong', '\u20ac\u00a0' + x.bedrag), ' per ' + x.per]), D.link('taak/' + x.taak + '/', x.naam), el('span.klein', klaar ? 'Aangevraagd' : 'Nog aanvragen')]);
+      return el('li' + (klaar ? '.klaar' : ''), [el('span.bedrag-geld', [x.hoogstens ? 'tot ' : '', el('strong', '\u20ac\u00a0' + x.bedrag), ' per ' + x.per]), D.link('taak/' + x.taak + '/', x.naam), el('span.klein', klaar ? 'Aangevraagd' : o.straks.indexOf(x) >= 0 ? 'Voor later' : 'Nog aanvragen')]);
     })));
     vak.appendChild(D.bronnen(alle));
   }
@@ -62,7 +62,7 @@
     vak.appendChild(el('h2', 'Dit komt eraan'));
     vak.appendChild(el('ol.komt', komt.map(function (x) {
       var n = Groei.nogDagen(x.datum, v), wanneer = x.maand ? T.nlMaand(x.datum) : T.nlDatum(x.datum) + (n <= 60 ? ' (' + Groei.overTekst(n) + ')' : '');
-      return el('li.' + x.soort, [el('span.komt-datum', wanneer), x.naar ? D.link(x.naar, x.titel) : el('strong', x.titel)]);
+      return el('li.komt-' + x.soort, [el('span.komt-datum', wanneer), x.naar ? D.link(x.naar, x.titel) : el('strong', x.titel)]);
     })));
   }
 

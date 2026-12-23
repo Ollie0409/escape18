@@ -130,7 +130,8 @@
    "gevoelig": false,
    "brief": "",
    "les": "studiefinanciering",
-   "maat": "dagen"
+   "maat": "dagen",
+   "heb": "DigiD"
   },
   {
    "id": "mijnoverheid",
@@ -151,7 +152,8 @@
    "gevoelig": false,
    "brief": "",
    "les": "",
-   "maat": "klein"
+   "maat": "klein",
+   "heb": "MijnOverheid"
   },
   {
    "id": "zorgverzekering",
@@ -172,7 +174,8 @@
    "gevoelig": false,
    "brief": "cak-geen-zorgverzekering",
    "les": "verzekerd",
-   "maat": "zitten"
+   "maat": "zitten",
+   "heb": "Eigen zorgverzekering"
   },
   {
    "id": "zorgtoeslag",
@@ -193,7 +196,8 @@
    "gevoelig": false,
    "brief": "toeslagen-voorschot-terugvordering",
    "les": "toeslag-terugbetalen",
-   "maat": "zitten"
+   "maat": "zitten",
+   "heb": "Zorgtoeslag"
   },
   {
    "id": "eigen-risico",
@@ -234,7 +238,8 @@
    "gevoelig": false,
    "brief": "huurtoeslag-geen-recht-kamer",
    "les": "op-kamers",
-   "maat": "zitten"
+   "maat": "zitten",
+   "heb": "Huurtoeslag"
   },
   {
    "id": "tegemoetkoming",
@@ -255,7 +260,8 @@
    "gevoelig": false,
    "brief": "",
    "les": "studiefinanciering",
-   "maat": "zitten"
+   "maat": "zitten",
+   "heb": "Tegemoetkoming scholieren"
   },
   {
    "id": "reisproduct-mbo",
@@ -276,7 +282,8 @@
    "gevoelig": false,
    "brief": "",
    "les": "studiefinanciering-mbo",
-   "maat": "zitten"
+   "maat": "zitten",
+   "heb": "Studentenreisproduct"
   },
   {
    "id": "stufi-mbo",
@@ -297,7 +304,8 @@
    "gevoelig": false,
    "brief": "duo-studiefinanciering",
    "les": "studiefinanciering-mbo",
-   "maat": "zitten"
+   "maat": "zitten",
+   "heb": "Studiefinanciering"
   },
   {
    "id": "stufi-ho",
@@ -318,7 +326,8 @@
    "gevoelig": false,
    "brief": "duo-studiefinanciering",
    "les": "studiefinanciering",
-   "maat": "zitten"
+   "maat": "zitten",
+   "heb": "Studiefinanciering"
   },
   {
    "id": "fixus-check",
@@ -437,7 +446,8 @@
    "brief": "",
    "les": "",
    "kiezen": true,
-   "maat": "klein"
+   "maat": "klein",
+   "heb": "Keuzetest gedaan"
   },
   {
    "id": "doorstromen-havo",
@@ -525,7 +535,8 @@
    "gevoelig": false,
    "brief": "belastingdienst-aangifte",
    "les": "belasting-terug",
-   "maat": "zitten"
+   "maat": "zitten",
+   "heb": "Aangifte gedaan"
   },
   {
    "id": "loonheffingskorting",
@@ -546,7 +557,8 @@
    "gevoelig": false,
    "brief": "",
    "les": "eerste-bijbaan",
-   "maat": "klein"
+   "maat": "klein",
+   "heb": "Loonheffingskorting"
   },
   {
    "id": "minimumloon",

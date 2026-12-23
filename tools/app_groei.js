@@ -14,7 +14,17 @@ var Groei = (function (T) {
   function past(x, p, v) { return !!p && (x.voor || [{}]).some(function (w) { return T.past(w, p, v); }); }
   function vers(x, v) { return !x.geldig_tot || T.iso(v) <= x.geldig_tot; }
   function getal(s) { return parseFloat(String(s).replace('.', '').replace(',', '.')); }
-  function euro(n) { return '€ ' + String(Math.floor(n)).replace(/\B(?=(\d{3})+$)/g, '.'); }
+  function euro(n) { return '€\u00a0' + String(Math.floor(n)).replace(/\B(?=(\d{3})+$)/g, '.'); }
+
+  /* "In februari word je 18": met het jaar erbij als het nog lang duurt. */
+  function wanneer18(m18, v) {
+    var n = nogDagen(m18, v), ver = n > 300;
+    return n > 0 ? 'In ' + (ver ? T.nlMaand(m18) : T.MAANDEN[m18.getMonth()]) + ' word je 18' : 'Je bent 18';
+  }
+  function telZin(m18, v) {
+    var n = nogDagen(m18, v);
+    return n > 0 ? 'Nog ' + n + (n === 1 ? ' dag' : ' dagen') + ', dan is het ' + (n > 300 ? T.nlMaand(m18) : T.MAANDEN[m18.getMonth()]) + '.' : 'Sinds ' + T.nlMaand(m18) + '.';
+  }
 
   /* ---------- wat er voor je kan zijn ----------
      Alleen bedragen met een bron die nog geldig is. som: wat je per maand tegelijk kunt krijgen, naar beneden afgerond. */
@@ -191,7 +201,7 @@ var Groei = (function (T) {
     return uit.sort(function (a, b) { return a.datum - b.datum; }).slice(0, 5);
   }
 
-  return { euro: euro, getal: getal, nogDagen: nogDagen, overTekst: overTekst, weekdag: weekdag, opbrengst: opbrengst, route: route, deadlines: deadlines, niveaus: niveaus, voorNiveau: voorNiveau,
+  return { euro: euro, getal: getal, nogDagen: nogDagen, overTekst: overTekst, wanneer18: wanneer18, telZin: telZin, weekdag: weekdag, opbrengst: opbrengst, route: route, deadlines: deadlines, niveaus: niveaus, voorNiveau: voorNiveau,
     dagen: dagen, dagStand: dagStand, naamVan: naamVan, dagKalender: dagKalender, gescoord: gescoord, vergelijk: vergelijk, documenten: documenten,
     mapStand: mapStand, sleutels: sleutels, wieZin: wieZin, komt: komt, zinLijst: zinLijst, vers: vers };
 })(typeof Tijdlijn !== 'undefined' ? Tijdlijn : require(process.argv[2]));

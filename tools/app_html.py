@@ -63,7 +63,7 @@ ICONEN = {  # 24 x 24, lijnen in de tekstkleur; altijd aria-hidden
     'sleutel': '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
     'post': '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 7l9 6 9-6"/>',
     'hart': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    'munt': '<circle cx="12" cy="12" r="8"/><path d="M14.5 9a3 3 0 1 0 0 6M8 11h5M8 13h5"/>',
+    'munt': '<circle cx="12" cy="12" r="9.5"/><path stroke-width="1.6" d="M15.6 8.6a4.4 4.4 0 1 0 0 6.8M7 10.9h6M7 13.1h5.4"/>',
     'huis': '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
     'trein': '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/>',
     'kalender': '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
@@ -92,7 +92,7 @@ AGENDA_ALLES = (
     '<p id="ag-alles-status" role="status" aria-live="polite"></p></div>')
 
 PRIVACY = (
-    '<section id="privacy"><h2>Privacy in gewone taal</h2><ul>'
+    '<details id="privacy" class="kaart"><summary>Privacy in gewone taal</summary><ul>'
     '<li>Je hoeft geen account te maken. Er is geen inlog.</li>'
     '<li>Wat je invult (geboortemaand, school, antwoorden, vinkjes, open dagen en scores) blijft op dit toestel. Wij krijgen het niet.</li>'
     '<li>In je mapje staat alleen of je iets hebt. Er is geen plek voor documenten of nummers.</li>'
@@ -101,12 +101,12 @@ PRIVACY = (
     '<li>Je browser bewaart de pagina\u2019s, zodat de app ook zonder internet werkt.</li>'
     '<li>Een agendabestand of een kopie die je downloadt, staat bij je downloads. Afspraken in je agenda wis je zelf.</li>'
     '<li>Onze hostingpartij kan technische gegevens, zoals je IP-adres, kort bewaren. Wij gebruiken die niet.</li>'
-    '<li>We tellen niets en volgen niets: geen cookies, geen statistieken.</li></ul></section>')
+    '<li>We tellen niets en volgen niets: geen cookies, geen statistieken.</li></ul></details>')
 
-DISCLAIMER = ('<section><h2>Wij zijn geen overheid</h2><p>Dit is een gratis hulpmiddel. Wij zijn geen overheid, geen DUO, geen '
+DISCLAIMER = ('<details class="kaart"><summary>Wij zijn geen overheid</summary><p>Dit is een gratis hulpmiddel. Wij zijn geen overheid, geen DUO, geen '
               'Belastingdienst en geen verzekeraar. Je leest algemene uitleg, geen advies over jouw situatie. We controleren de '
               'data en bedragen bij de bron. Toch kan er iets veranderd zijn. Dan geldt wat op de officiële site of op je eigen '
-              'brief staat.</p></section>')
+              'brief staat.</p></details>')
 
 
 def extern(html_):
@@ -136,6 +136,7 @@ class AppSite(hh.Site):
         self.contact = CONTACT_APP if contact is None else contact
         self.concept = concept
         self.test_tot = None
+        self.met_lessen = True  # links naar ../les/: alleen als de app naast de lessen staat
         if self.voorbeeld:
             self.stempel = ('Voorbeeld, niet gebruiken', ' stop')
         elif not self.contact:
@@ -294,7 +295,7 @@ class AppSite(hh.Site):
             '<li>We vragen nooit om je DigiD, BSN of bankgegevens.</li>'
             '<li>Wij zijn geen overheid. Bij elke taak staan de offici\u00eble site en de bron.</li></ul></details></section>'
             '<section id="mijn" hidden aria-labelledby="mijn-kop"></section>'
-            '<section id="alle"><h2>Alle taken rond je 18e</h2><p class="klein">Ook taken die misschien niet voor jou gelden.</p>%s</section>'
+            '<details id="alle" class="kaart"><summary>Alle taken rond je 18e bekijken</summary><p class="klein">Ook taken die misschien niet voor jou gelden.</p>%s</details>'
         ) % self.alle_taken('')
         return self.pagina('Mijn lijst', 0, inhoud, script=KERN + ('begin.js', 'ui.js'))
 
@@ -360,7 +361,7 @@ class AppSite(hh.Site):
         brief = ('<section class="uitleg"><h2>Hoort bij een brief</h2><p><a href="%sbrief/%s/">Zo ziet de brief eruit en dit doe je ermee</a></p></section>'
                  % (p, esc(t['brief']))) if t.get('brief') else ''
         les = ''
-        if t.get('les') and (hb.REPO / 'les' / (t['les'] + '.html')).exists():
+        if self.met_lessen and t.get('les') and (hb.REPO / 'les' / (t['les'] + '.html')).exists():
             les = '<p class="klein">Hierover gaat ook de les <a href="%s../les/%s.html">%s</a>.</p>' % (p, esc(t['les']), esc(hh.les_titel(t['les'])))
         geld = '<section class="let-op"><h2>Kost het geld?</h2><p>%s</p></section>' % esc(t['geld']) if t.get('geld') else ''
         voorbij = '<p>%s</p>' % esc(t['voorbij']) if t.get('voorbij') else ''
@@ -577,7 +578,8 @@ MANIFEST = json.dumps({
 }, ensure_ascii=False, indent=1) + '\n'
 
 
-def bouw(build, inhoud, uit, sw_aan=True, contact=None, concept=False, test_tot=None):
+def bouw(build, inhoud, uit, sw_aan=True, contact=None, concept=False, test_tot=None, lessen=True):
     site = AppSite(build, inhoud, contact=contact, concept=concept)
+    site.met_lessen = lessen
     site.test_tot = test_tot
     return site.schrijf(uit, sw_aan)

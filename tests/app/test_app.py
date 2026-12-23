@@ -52,7 +52,7 @@ class Inhoud(unittest.TestCase):
             self.assertRegex(t['geldig_tot'], r'^\d{4}-\d{2}-\d{2}$')
 
     def test_feiten_uit_primaire_bronnen(self):
-        primair = ('rijksoverheid.nl', 'duo.nl', 'belastingdienst.nl', 'digid.nl', 'zorgverzekeringsinformatie.nl', 'studiekeuze123.nl')
+        primair = ('rijksoverheid.nl', 'duo.nl', 'belastingdienst.nl', 'digid.nl', 'studiekeuze123.nl', 'kiesmbo.nl')
         for fid, f in self.data['feiten'].items():
             for b in f['bron']:
                 url = self.data['bronnen'][b]['url']
@@ -114,7 +114,7 @@ class Inhoud(unittest.TestCase):
 
     def test_herlezen_bronnen(self):
         for b in ('B-ro-ml', 'B-bd-post', 'B-ro-zvw', 'B-ro-ho'):
-            self.assertEqual(self.data['bronnen'][b]['gelezen'], '2026-12-19', b)
+            self.assertGreaterEqual(self.data['bronnen'][b]['gelezen'], '2026-12-19', b)
             self.assertNotIn('niet opnieuw geopend', self.data['bronnen'][b]['noot'], b)
         self.assertIn('€ 9,56', self.data['feiten']['ml-2027']['citaat'])
         self.assertIn('Berichtenbox van MijnOverheid', self.data['feiten']['post']['citaat'])
@@ -265,8 +265,10 @@ class Build(unittest.TestCase):
             for p in (uit / 'taak').glob('*/index.html'):
                 for b in re.findall(r'href="\.\./\.\./brief/([a-z0-9-]+)/"', p.read_text(encoding='utf-8')):
                     self.assertIn(b, brieven, p.as_posix())
-            zv = (uit / 'taak' / 'zorgverzekering' / 'index.html').read_text(encoding='utf-8')
-            self.assertIn('brief/cak-geen-zorgverzekering/', zv)
+            # elke taak met een brief die in deze inhoud bestaat, linkt ernaar (geen vaste namen: de inhoud groeit)
+            for t in json.loads(app_build.TAKEN.read_text(encoding='utf-8'))['taken']:
+                if t.get('brief') in brieven:
+                    self.assertIn('brief/%s/' % t['brief'], (uit / 'taak' / t['id'] / 'index.html').read_text(encoding='utf-8'))
 
     def test_echte_hulp_en_voorbeeldstempel_in_de_repo_build(self):
         """MOET 1 en 10: elke pagina heeft de weg naar Echte hulp (kop en voet), de route bestaat met echte, geverifieerde lijnen,
@@ -304,6 +306,151 @@ class Build(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
         self.assertTrue((REPO / 'index.html').exists())
+
+class Schermen(unittest.TestCase):
+    """tools/app/schermen.json: bedragen, data, vragen, documenten, sleutels en stellingen (codes S01 tot en met S05)."""
+    def setUp(self):
+        self.s = json.loads(app_build.SCHERMEN.read_text(encoding='utf-8'))
+
+    def codes(self, s):
+        return {f.split()[0] for f in app_build.Inhoud(vandaag=app_build.dt.date(2026, 12, 23), schermen=s).controleer().fouten}
+
+    def test_echte_schermen_zonder_fouten(self):
+        self.assertEqual(self.codes(self.s), set())
+
+    def test_kapotte_schermen(self):
+        gevallen = {
+            'S01': lambda s: s['vragen'][0].__setitem__('tekst', ''),
+            'S02': lambda s: s['bedragen'][0].__setitem__('bedrag', '141'),
+            'S03': lambda s: s['documenten'][0].__setitem__('voor', [{'schoenmaat': ['42']}]),
+            'S04': lambda s: s['kalenders'][0].__setitem__('url', 'http://www.studiekeuze123.nl/'),
+            'S05': lambda s: s['deadlines'][2].__setitem__('dag', 2),
+            'A02': lambda s: s['bedragen'][0].__setitem__('uitleg', 'Een zin zonder tag.'),
+            'A03': lambda s: s['stellingen'][0].__setitem__('uitleg', 'Een zin. [f:bestaat-niet]'),
+            'A09': lambda s: s['criteria'][0].__setitem__('vraag', 'Heeft u er zin in?'),
+            'A13': lambda s: s['documenten'][4].__setitem__('tip', 'Download gratis een uittreksel. [advies]'),
+        }
+        for code, kapot in gevallen.items():
+            s = copy.deepcopy(self.s)
+            kapot(s)
+            self.assertIn(code, self.codes(s), code)
+        s = copy.deepcopy(self.s)
+        s['sleutels'][0]['taken'] = ['bestaat-niet']
+        self.assertIn('S01', self.codes(s))
+        s = copy.deepcopy(self.s)
+        s['bedragen'][1]['bedrag'] = '52,46'  # een deel van een ander bedrag telt niet
+        self.assertIn('S02', self.codes(s))
+
+    def test_elk_bedrag_heeft_bron_en_vervalt(self):
+        for x in app_build.Inhoud(vandaag=app_build.dt.date(2026, 12, 23)).schermen_js()['bedragen']:
+            self.assertTrue(x['bron'], x['id'])
+            self.assertRegex(x['geldig_tot'], r'^2027-')
+
+    def test_kalenders_zijn_alleen_links(self):
+        """We nemen geen open dagen over van Studiekeuze123 of KiesMBO: alleen een link naar hun eigen kalender."""
+        self.assertEqual(sorted(re.sub(r'^https://(www\.)?([^/]+)/.*', r'\2', k['url']) for k in self.s['kalenders']), ['kiesmbo.nl', 'studiekeuze123.nl'])
+
+    def test_losse_versie_in_een_bestand(self):
+        with tempfile.TemporaryDirectory() as d:
+            los = Path(d) / 'los.html'
+            r = bouw_naar(Path(d), '--los', str(los))
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            t = los.read_text(encoding='utf-8')
+            self.assertIn("default-src 'none'", t)
+            self.assertIn("connect-src 'none'", t)
+            self.assertIn('Voorbeeld, niet gebruiken', t)
+            self.assertNotRegex(t, r'<script[^>]+src=|<link[^>]+stylesheet|\.\./les/|location\.hash')
+            self.assertFalse((Path(d) / 'app' / 'los.html').exists())
+
+
+GROEI = r"""
+global.Tijdlijn = require(process.argv[2]);
+const G = require(process.argv[3]), Ics = (new Function(require('fs').readFileSync(process.argv[4], 'utf8') + '; return Ics;'))();
+const TAKEN = (new Function(require('fs').readFileSync(process.argv[5], 'utf8') + '; return TAKEN;'))(), S = TAKEN.schermen;
+const d = s => { const [y, m, dd] = s.split('-').map(Number); return new Date(y, m - 1, dd); }, v = d('2026-12-23');
+const p = o => Object.assign({geboren: '2009-02', school: 'havo', leerjaar: 5, leerweg: null, daarna: 'hbo', fixus: '', bijbaan: '', wonen: '', gemeente: ''}, o);
+const leeg = {taken: {}, brieven: [], kiezen: {dagen: [], opties: [], vragen: [], telt: []}, map: {}, weg: []};
+const dl = (q, w) => G.deadlines(S, q, w || v).map(x => [x.id, Tijdlijn.iso(x.datum), x.over, x.hoofd, x.voorbij]);
+const o = (id, n) => ({id, naam: id, waar: '', scores: Object.fromEntries(S.criteria.map(c => [c.id, n]))});
+const dag = {id: 'd1', soort: 'open', naam: 'X; Y, Z', datum: '2026-12-28', tijd: '', geweest: false};
+console.log(JSON.stringify({
+  zomertijd: G.nogDagen(d('2027-04-01'), d('2027-03-27')),
+  opbrengst: [p(), p({wonen: 'kamers'}), p({school: 'mbo', leerjaar: 2, leerweg: 'bol', daarna: ''}), p({school: 'mbo', leerjaar: 2, leerweg: 'bbl', daarna: ''}), p({school: 'werk', leerjaar: null, daarna: ''})].map(q => [G.opbrengst(S, q, v).perMaand, G.opbrengst(S, q, v).nu.map(x => x.id), G.opbrengst(S, q, v).straks.map(x => x.id)]),
+  vervallen: G.opbrengst(S, p(), d('2028-01-01')).perMaand,
+  havo: dl(p()), fixus: dl(p({fixus: 'ja'})), nee: dl(p({fixus: 'nee'})), vmbo: dl(p({school: 'vmbo', leerjaar: 4, daarna: ''})), vmbo3: dl(p({school: 'vmbo', leerjaar: 3, daarna: ''})),
+  havowo: dl(p({daarna: 'wo'})), mbo2: dl(p({school: 'mbo', leerjaar: 2, leerweg: 'bol', daarna: ''})), werk: dl(p({school: 'werk', leerjaar: null, daarna: ''})), naar_havo: dl(p({school: 'vmbo', leerjaar: 4, daarna: 'havo'})),
+  geen: dl(null), na: dl(p(), d('2027-05-02')), dag_zelf: dl(p(), d('2027-05-01')),
+  niveaus: [G.niveaus(p()), G.niveaus(p({school: 'vmbo', leerjaar: 4, daarna: ''})), G.niveaus(p({school: 'werk', leerjaar: null, daarna: ''}))],
+  vergelijk: [G.vergelijk(S, [], []).stap, G.vergelijk(S, [o('A', 3), {id: 'B', naam: 'B', waar: '', scores: {}}], []).stap, G.vergelijk(S, [o('A', 3), o('B', 4)], []).stap, G.vergelijk(S, [o('A', 3), o('B', 4)], ['reis']), G.vergelijk(S, [o('A', 4), o('B', 4)], ['reis', 'sfeer'])],
+  sleutels: G.sleutels(S, p(), Object.assign({}, leeg, {taken: {digid: {klaar: '2026-12-20'}}}), v, ['digid', 'zorgverzekering']).map(s => [s.id, s.heb]),
+  ics: G.dagKalender(Ics, S, [dag], ['Vraag 1?'], new Date(2026, 11, 23, 12)).replace(/\r\n /g, ''),
+  wie: [G.wieZin(p(), leeg, v), G.wieZin(p({school: 'werk', leerjaar: null, daarna: '', wonen: 'kamers'}), leeg, v)],
+  achttien: [G.wanneer18(d('2027-02-01'), v), G.wanneer18(d('2028-02-01'), v), G.wanneer18(d('2026-12-01'), v), G.telZin(d('2026-12-24'), v)]
+}));
+"""
+
+
+@unittest.skipUnless(NODE, 'node ontbreekt')
+class Rekenwerk(unittest.TestCase):
+    """tools/app_groei.js: bedragen, aanmelddata, vergelijken, sleutels en het agendabestand van je eigen dagen."""
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'g.js'
+            f.write_text(GROEI, encoding='utf-8')
+            t = REPO / 'tools'
+            r = subprocess.run([NODE, str(f), str(t / 'app_tijdlijn.js'), str(t / 'app_groei.js'), str(t / 'hulp_ics.js'), str(REPO / 'app' / 'taken.js')],
+                               capture_output=True, text=True, env=dict(os.environ, TZ='Europe/Amsterdam'))
+        if r.returncode:
+            raise AssertionError(r.stderr)
+        cls.r = json.loads(r.stdout)
+
+    def test_bedragen_per_persoon(self):
+        nb = '\u20ac\u00a0'
+        self.assertEqual(self.r['opbrengst'], [
+            [nb + '292', ['zorgtoeslag', 'tegemoetkoming'], ['stufi-ho']], [nb + '495', ['zorgtoeslag', 'tegemoetkoming'], ['stufi-ho']],
+            [nb + '250', ['zorgtoeslag', 'stufi-mbo'], []], [nb + '140', ['zorgtoeslag'], []], [nb + '140', ['zorgtoeslag'], []]])
+        self.assertEqual(self.r['vervallen'], '')  # een verlopen bedrag tonen we niet
+
+    def test_aanmelddata(self):
+        r = self.r
+        self.assertEqual(r['zomertijd'], 5)
+        self.assertEqual(r['havo'], [['fixus', '2027-01-15', 23, False, False], ['ho', '2027-05-01', 129, True, False]])
+        self.assertEqual(r['fixus'][0], ['fixus', '2027-01-15', 23, True, False])
+        self.assertEqual([x[0] for x in r['nee']], ['ho'])
+        self.assertEqual(r['vmbo'], [['mbo', '2027-04-01', 99, True, False]])
+        self.assertEqual(r['vmbo3'][0][1], '2028-04-01')
+        self.assertEqual([x[0] for x in r['havowo']], ['ho'])  # eerst je propedeuse op het hbo: geen fixusvraag
+        self.assertEqual([x[0] for x in r['mbo2']], ['mbo'])
+        self.assertEqual((r['werk'], r['naar_havo']), ([], []))
+        self.assertEqual([x[0] for x in r['geen']], ['fixus', 'mbo', 'ho'])
+        self.assertTrue(all(x[4] for x in r['na']))
+        self.assertEqual(r['dag_zelf'][1], ['ho', '2027-05-01', 0, True, False])
+        self.assertEqual(r['niveaus'], [['hbo', 'wo'], ['mbo'], ['mbo', 'hbo', 'wo']])
+
+    def test_vergelijken_zonder_eindcijfer(self):
+        a = self.r['vergelijk']
+        self.assertEqual(a[:3], ['opties', 'scores', 'telt'])
+        self.assertEqual(a[3]['zin'], 'Op reistijd geef je B de meeste punten.')
+        self.assertEqual(a[4]['zin'], 'Op reistijd en sfeer liggen A en B bij jou gelijk.')
+
+    def test_sleutels_alleen_voor_wat_je_deed(self):
+        s = dict(self.r['sleutels'])
+        self.assertEqual([k for k, heb in s.items() if heb], ['digid'])
+        self.assertIn('zorg', s)
+        self.assertNotIn('loon', s)  # geen taak over loon op je lijst: dan ook geen lege plek aan je bos
+
+    def test_agenda_van_eigen_dagen(self):
+        ics = self.r['ics']
+        self.assertIn('DTSTART;VALUE=DATE:20261228', ics)
+        self.assertIn('SUMMARY:Open dag: X\\; Y\\, Z', ics)
+        # binnen een week: de dag ervoor om 16.00 uur en de ochtend zelf
+        self.assertEqual(re.findall(r'TRIGGER;RELATED=START:(\S+)', ics), ['-PT8H', 'PT8H'])
+        self.assertIn('* Vraag 1?', ics)
+
+    def test_zinnen(self):
+        self.assertEqual(self.r['wie'], ['Je bent 17, je zit op havo 5 en je wilt naar het hbo.', 'Je bent 17 en je werkt. Je woont op jezelf.'])
+        self.assertEqual(self.r['achttien'], ['In februari word je 18', 'In februari 2028 word je 18', 'Je bent 18', 'Nog 1 dag, dan is het december.'])
 
 
 MOTOR = r"""

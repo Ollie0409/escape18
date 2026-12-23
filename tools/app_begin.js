@@ -40,11 +40,8 @@ var Begin = (function () {
 
   /* ---------- stap 2: meteen iets over jou ---------- */
   function telkop(p, v) {
-    var m18 = T.maand18(p), n = Groei.nogDagen(m18, v), h, onder;
-    if (n > 0) {
-      h = el('h1', n === 1 ? 'Nog 1 dag' : 'Nog ' + n + ' dagen');
-      onder = 'tot ' + T.nlMaand(m18) + '. In die maand word je 18.';
-    } else { h = el('h1', 'Je bent 18'); onder = T.leeftijd(p, v) > 18 ? 'Al sinds ' + T.nlMaand(m18) + '.' : 'Sinds ' + T.nlMaand(m18) + '. Tijd om te halen waar je recht op hebt.'; }
+    var m18 = T.maand18(p), n = Groei.nogDagen(m18, v), h = el('h1', T.leeftijd(p, v) > 18 ? 'Je bent ' + T.leeftijd(p, v) : Groei.wanneer18(m18, v));
+    var onder = n > 0 ? Groei.telZin(m18, v) : T.leeftijd(p, v) > 18 ? 'Kijk of je alles al hebt aangevraagd.' : Groei.telZin(m18, v) + ' Kijk wat je nu kunt aanvragen.';
     return { h: h, rij: el('div.telkop', [D.blad(n > 0 ? 'nog' : 'je bent', n > 0 ? n : 18, n > 0 ? (n === 1 ? 'dag' : 'dagen') : 'jaar'), el('div', [h, el('p.lead', onder)])]), al: n <= 0 };
   }
   function bedragRij(x) {
@@ -86,9 +83,9 @@ var Begin = (function () {
     var o = Groei.opbrengst(S, p, v), grens = new Date(v.getFullYear(), v.getMonth() + 3, v.getDate());
     var items = T.maak(p, TAKEN, v, {}, []).items, al = items.filter(function (i) { return !i.taak.info && i.start && i.start <= grens && !i.hard || i.id === 'zorgverzekering' && i.start <= grens; });
     var heb = {}, h = el('h1', o.nu.length > 1 ? 'Samen kan dat ' + o.perMaand + ' per maand zijn' : 'Je lijst is bijna klaar');
-    var chips = el('div.keuze.al', null, { role: 'group', 'aria-label': 'Wat heb je al geregeld?' });
+    var chips = el('div.keuze.al', null, { role: 'group', 'aria-label': 'Wat heb je al?' });
     al.slice(0, 6).forEach(function (i) {
-      chips.appendChild(D.knop('kies', i.titel, function (e) { heb[i.id] = !heb[i.id]; e.currentTarget.setAttribute('aria-pressed', String(!!heb[i.id])); }, { 'aria-pressed': 'false', 'data-w': i.id }));
+      chips.appendChild(D.knop('kies', i.taak.heb || i.titel, function (e) { heb[i.id] = !heb[i.id]; e.currentTarget.setAttribute('aria-pressed', String(!!heb[i.id])); }, { 'aria-pressed': 'false', 'data-w': i.id }));
     });
     var fout = el('p.foutmelding', '', { role: 'alert' });
     function bewaar(blijvend) {
@@ -96,13 +93,13 @@ var Begin = (function () {
       d.profiel = p;
       Object.keys(heb).forEach(function (id) { if (heb[id]) d.taken[id] = { klaar: App18.vandaagIso() }; });
       d.instellingen.dag = App18.vandaagIso();
-      if (!App18.schrijf(d, blijvend)) { fout.textContent = 'Je browser laat ons niets bewaren, ook niet voor even. Je kunt alle taken hieronder wel lezen.'; return; }
+      if (!App18.schrijf(d, blijvend && App18.kanBlijven())) { fout.textContent = 'Je browser laat ons niets bewaren, ook niet voor even. Je kunt alle taken hieronder wel lezen.'; return; }
       window.dispatchEvent(new CustomEvent('app-begin-klaar'));
     }
     stap(h, [h,
-      o.nu.length ? el('section.opbrengst', [el('p', o.nu.length > 1 ? 'Als je het zelf aanvraagt. Dit past bij ' + (p.school === 'werk' || p.school === 'anders' ? 'jou' : T.schoolTekst(p)) + ':' : 'Dit kan er voor jou zijn, als je het zelf aanvraagt:'),
+      o.nu.length ? el('section.opbrengst', [el('p', o.nu.length > 1 ? 'Als je het zelf aanvraagt. Dit past bij ' + (p.school === 'werk' || p.school === 'anders' ? 'jou' : T.schoolTekst(p).replace(' ', '\u00a0')) + ':' : 'Dit kan er voor jou zijn, als je het zelf aanvraagt:'),
         el('ul', o.nu.map(bedragRij)), D.bronnen(o.nu)]) : null,
-      al.length ? el('section', [el('h2', 'Wat heb je al geregeld?'), el('p.klein', 'Tik aan wat klaar is. Niets? Ook goed.'), chips]) : null,
+      al.length ? el('section', [el('h2', 'Wat heb je al?'), el('p.klein', 'Tik aan wat al geregeld is. Niets? Ook goed.'), chips]) : null,
       fout,
       el('div.knoppen.vast-onder', [D.knop('knop.groot-knop', 'Laat mijn lijst zien', function () { bewaar(true); }, { id: 'bg-bewaar' }),
         D.knop('tekstknop', 'Alleen nu bekijken, niets bewaren', function () { bewaar(false); }, { id: 'bg-nu' })]),

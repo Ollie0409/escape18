@@ -21,17 +21,25 @@
   function niv(st) { return G.niveaus(st.p); }
 
   /* ---------- jouw datum ---------- */
-  function deadlineKaart(x, groot) {
+  function deadlineKaart(x, groot, extra) {
     var d = x.datum, blad = D.blad(T.MAANDEN[d.getMonth()], d.getDate(), String(d.getFullYear()), { klein: !groot });
-    return el('div.datum' + (groot ? '.groot-datum' : '') + (x.voorbij ? '.voorbij' : ''), [blad, el('div', [
-      el(groot ? 'h2' : 'h3', x.titel), el('p.over', x.voorbij ? 'Voorbij' : x.over === 0 ? 'Vandaag is de laatste dag' : x.over === 1 ? 'Nog 1 dag' : 'Nog ' + x.over + ' dagen'),
+    return el('div.datum' + (groot ? '.groot-datum' : '') + (x.voorbij ? '.voorbij' : ''), [blad, el('div.datum-kop', [
+      el(groot ? 'h2' : 'h3', x.titel), el('p.over', x.voorbij ? 'Voorbij' : x.over === 0 ? 'Vandaag is de laatste dag' : x.over === 1 ? 'Nog 1 dag' : 'Nog ' + x.over + ' dagen')]), el('div.datum-lijf', [
       el('p', x.tekst), x.alleenAls && !x.voorbij ? el('p.klein', 'Alleen als jouw studie een numerus fixus heeft: een vast aantal plaatsen, met een selectie.') : null,
       x.oud ? el('p.label.oud', 'Misschien verouderd: kijk op de officiële site') : null,
-      el('div.acties', [x.voorbij ? null : D.knop('bel', 'In mijn agenda', function () { deadlineAgenda(x); }, { 'aria-label': 'In mijn agenda: ' + x.titel, 'data-deadline': x.id }), D.link(x.link.url, x.link.tekst)])])]);
+      el('div.acties', [x.voorbij ? null : D.knop('bel', 'In mijn agenda', function () { deadlineAgenda(x); }, { 'aria-label': 'In mijn agenda: ' + x.titel, 'data-deadline': x.id }), D.link(x.link.url, x.link.tekst)]), extra])]);
   }
   function deadlineAgenda(x) {
     var a = [{ datum: x.datum, vooraf: x.over > 7 ? 7 : x.over > 1 ? 1 : 0, titel: 'Laatste dag om je aan te melden: ' + x.titel.toLowerCase(), tekst: x.tekst + ' Officieel: ' + x.link.url + '. Deze afspraak is gemaakt op ' + T.nlDatum(D.vandaag()) + ' en wordt niet bijgewerkt. ' + Ics.SLOT }];
     download('aanmelden.ics', Ics.kalender(a, { neutraal: false, nu: new Date(), rnd: Ics.willekeurig }).tekst);
+  }
+  /* Nog niet gezegd of je studie een numerus fixus heeft? Dan vragen we het op de kaart zelf: 15 januari is het eerst. */
+  function fixusVraag(x, p) {
+    if (x.id !== 'fixus' || !x.alleenAls || x.voorbij || (p.daarna !== 'hbo' && p.daarna !== 'wo') || p.fixus === 'weetniet') return null;
+    return el('div.vraag', [el('p.vraag-tekst', 'Heeft jouw studie een numerus fixus?'), D.keuze('Heeft jouw studie een numerus fixus?', [['ja', 'Ja'], ['nee', 'Nee'], ['weetniet', 'Weet ik niet']], function (w) {
+      wijzig(function (d) { d.profiel.fixus = w; }, w === 'ja' ? '15 januari is nu jouw datum.' : w === 'nee' ? 'Dan telt 1 mei voor jou.' : 'Kijk op de lijst van Studiekeuze123. De taak staat ook bij Mijn lijst.');
+      D.focus(doc.getElementById('kz-kop'));
+    })]);
   }
   function tekenDatum(st) {
     var vak = doc.getElementById('kz-datum'), v = D.vandaag(), lijst = G.deadlines(S, st.p, v), p = st.p;
@@ -44,13 +52,7 @@
     var hoofd = lijst.filter(function (x) { return x.hoofd; })[0], rest = lijst.filter(function (x) { return !x.hoofd; });
     if (hoofd) vak.appendChild(deadlineKaart(hoofd, true));
     else vak.appendChild(el('p.uitleg', p.daarna === 'havo' ? 'Voor de havo is er geen landelijke datum. De school zegt tot wanneer je je kunt aanmelden.' : 'Je wilt gaan werken. Dan hoef je je nergens aan te melden. Toch rondkijken? Dat kan hieronder.'));
-    rest.forEach(function (x) { vak.appendChild(deadlineKaart(x, false)); });
-    if ((p.daarna === 'hbo' || p.daarna === 'wo') && lijst.some(function (x) { return x.id === 'fixus' && x.alleenAls && !x.voorbij; })) {
-      vak.appendChild(el('div.vraag', [el('p.vraag-tekst', 'Heeft jouw studie een numerus fixus?'), D.keuze('Heeft jouw studie een numerus fixus?', [['ja', 'Ja'], ['nee', 'Nee'], ['weetniet', 'Weet ik niet']], function (w) {
-        wijzig(function (d) { d.profiel.fixus = w; }, w === 'ja' ? '15 januari is nu jouw datum.' : w === 'nee' ? 'Dan telt 1 mei voor jou.' : 'Check het op Studiekeuze123. De taak staat op je lijst.');
-        D.focus(doc.getElementById('kz-kop'));
-      })]));
-    }
+    rest.forEach(function (x) { vak.appendChild(deadlineKaart(x, false, fixusVraag(x, p))); });
     if (!p.daarna && p.school !== 'werk' && p.school !== 'anders') {
       var na = p.school === 'vmbo' ? [['mbo', 'mbo'], ['havo', 'havo'], ['werk', 'werken'], ['weetniet', 'Weet ik nog niet']] : [['mbo', 'mbo'], ['hbo', 'hbo'], ['wo', 'universiteit'], ['werk', 'werken'], ['weetniet', 'Weet ik nog niet']];
       vak.appendChild(el('div.vraag', [el('p.vraag-tekst', 'Wat wil je na deze school?'), D.keuze('Wat wil je na deze school?', na, function (w) { wijzig(function (d) { d.profiel.daarna = w; }, 'Bewaard. Je ziet nu jouw datum.'); D.focus(doc.getElementById('kz-kop')); })]));
@@ -63,7 +65,7 @@
     var d = x.dag, naam = G.naamVan(S, d.soort), optie = st.d.kiezen.opties.filter(function (o) { return o.naam === d.naam; })[0];
     var wanneer = G.weekdag(x.datum) + ' ' + T.nlDatum(x.datum) + (d.tijd ? ', ' + d.tijd + ' uur' : '');
     var acties = el('div.acties');
-    if (x.stand === 'straks' || x.stand === 'vandaag') acties.appendChild(D.knop('bel', 'In mijn agenda', function () {
+    if (x.stand === 'straks') acties.appendChild(D.knop('bel', 'In mijn agenda', function () {
       download('open-dag.ics', G.dagKalender(Ics, S, [d], mijnVragen(st).map(function (q) { return q.tekst; }), new Date()));
     }, { 'aria-label': 'In mijn agenda: ' + naam + ' ' + d.naam }));
     if (x.stand === 'vandaag' || x.stand === 'voorbij') acties.appendChild(D.knop('bel.vol', 'Ik ben geweest', function () {

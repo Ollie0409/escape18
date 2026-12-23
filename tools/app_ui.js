@@ -110,14 +110,14 @@
   function kopblok(p, d) {
     var v = vandaag(), m18 = Tijdlijn.maand18(p), n = Groei.nogDagen(m18, v), vorig = Tijdlijn.leesDatum(d.instellingen.dag || ''), scheur = null;
     if (n > 0 && vorig && vorig < v) scheur = Groei.nogDagen(m18, vorig);
-    var h1 = el('h1#mijn-kop', n > 0 ? (n === 1 ? 'Nog 1 dag' : 'Nog ' + n + ' dagen') : 'Je bent 18'); h1.tabIndex = -1;
+    var h1 = el('h1#mijn-kop', Groei.wanneer18(m18, v)); h1.tabIndex = -1;
     var o = Groei.opbrengst(D.S, p, v), heeft = o.nu.filter(function (x) { return d.taken[x.taak]; });
     var rest = o.nu.filter(function (x) { return !d.taken[x.taak]; });
     var geld = null;
     if (heeft.length && heeft.length === o.nu.length) geld = el('p.geldregel', 'Je hebt alles aangevraagd waar je per maand geld voor kunt krijgen.');
     else if (rest.length) geld = el('p.geldregel', ['Nog aan te vragen: tot ', el('strong', Groei.euro(rest.reduce(function (s, x) { return s + Groei.getal(x.bedrag); }, 0)) + ' per maand'), '. ', D.link('ik/#geld', 'Bekijk')]);
     return el('div.telkop', [D.blad(n > 0 ? 'nog' : 'je bent', n > 0 ? n : 18, n > 0 ? (n === 1 ? 'dag' : 'dagen') : 'jaar', { scheur: scheur }),
-      el('div', [h1, el('p.lead', n > 0 ? 'tot ' + Tijdlijn.nlMaand(m18) + '. In die maand word je 18.' : 'Sinds ' + Tijdlijn.nlMaand(m18) + '.'), geld])]);
+      el('div', [h1, el('p' + (n > 0 ? '.vh' : '.lead'), Groei.telZin(m18, v)), geld])]);
   }
   /* De eerstvolgende open dag: op de dag zelf met je vragen erbij. */
   function dagStrook(d) {
@@ -190,7 +190,7 @@
   var R = null;
   function toonLijst(focusId, had) {
     var sec = doc.getElementById('mijn'); if (!sec) return;
-    var x = App18.lees(), p = x && x.data.profiel, alleenBrief = x && !p && x.data.brieven.length, welkom = doc.getElementById('welkom'), alle = doc.getElementById('alle');
+    var x = App18.lees(), p = x && x.data.profiel, alleenBrief = x && !p && x.data.brieven.length, welkom = doc.getElementById('welkom');
     welkom.hidden = !!p;
     if (!p && !alleenBrief) { sec.hidden = true; return; }
     var data = x.data, v = vandaag(), r;
@@ -211,7 +211,7 @@
       var strook = dagStrook(data); if (strook) sec.appendChild(strook);
       if (r.leeftijd < 16) sec.appendChild(el('p.uitleg', 'Deze lijst is gemaakt voor jongeren van 17 tot 19. Veel taken komen voor jou pas later. Bij Kiezen kun je nu al rondkijken.'));
       if (r.leeftijd > 20) sec.appendChild(el('p.uitleg', 'Deze lijst is gemaakt voor jongeren van 17 tot 19. Sommige taken heb je misschien al lang geregeld. Vink ze af.'));
-      if (!x.blijvend) sec.appendChild(el('p.uitleg', 'Je koos Alleen nu: je lijst is weg als je dit tabblad sluit.'));
+      if (!x.blijvend) sec.appendChild(el('p.uitleg', 'Alleen nu: je lijst is weg als je dit tabblad sluit.'));
     } else {
       sec.appendChild(el('h1#mijn-kop', 'Je brieven', { tabindex: '-1' }));
       sec.appendChild(el('p.klein', 'Je brieven staan alleen op dit toestel. Wissen kan bij Ik.'));
@@ -259,10 +259,6 @@
     sec.appendChild(el('p.uitleg', ['Brief gekregen en je snapt hem niet? ', D.link('brieven/', 'Zoek hem op bij Brieven'), '.']));
     sec.insertAdjacentHTML('beforeend', AGENDA_SJABLOON);
     if (p) sec.appendChild(el('p.klein.midden', [D.link('start/', 'Antwoorden aanpassen')]));
-    if (alle && p && !doc.getElementById('alle-det')) {
-      var ad = el('details.kaart#alle-det', [el('summary', 'Alle taken bekijken, ook die niet voor jou zijn')]);
-      alle.parentNode.insertBefore(ad, alle); ad.appendChild(alle); alle.querySelector('h2').textContent = 'Alle taken';
-    }
     if (p && data.instellingen.dag !== App18.vandaagIso()) D.pas(function (d) { d.instellingen.dag = App18.vandaagIso(); });
     if (focusId) { var f = doc.querySelector('[data-id="' + focusId + '"]'); if (f) f.focus(); }
   }
@@ -285,7 +281,7 @@
         var n = R.voortgang, nog = n.totaal - n.klaar;
         if (!aan) { D.toast('Staat weer open.'); return; }
         D.sleutelToast(voor, !nog ? 'Alles geregeld!' : !R.vandaagLijst.length && R.terug ? 'Alles wat nu moet, is geregeld. Je volgende stap begint in ' + Tijdlijn.nlMaand(R.terug) + '.' :
-          AANMOEDIGING[n.klaar % AANMOEDIGING.length] + ' Nog ' + nog + ' te gaan.');
+          AANMOEDIGING[n.klaar % AANMOEDIGING.length] + ' Nog ' + nog + ' te gaan.', 'Nog ' + nog + ' te gaan.');
       }, D.rustig() || !aan ? 0 : 520);
     });
     sec.addEventListener('click', function (e) {
@@ -377,7 +373,7 @@
       var p = verzamel(); if (!p) return;
       var y = App18.lees(), d = y ? y.data : App18.leeg(), eerste = !d.profiel;
       d.profiel = p;
-      if (!App18.schrijf(d, blijvend)) {
+      if (!App18.schrijf(d, blijvend && App18.kanBlijven())) {
         verkeerd(null, 'Je browser laat ons niets bewaren, ook niet voor even. Je kunt alle taken wel lezen op de startpagina.');
         return;
       }
@@ -396,7 +392,7 @@
       items.forEach(function (i) {
         var li = el('li'), lab = el('label.vink'), cb = el('input');
         cb.type = 'checkbox'; cb.value = i.id; cb.setAttribute('autocomplete', 'off');
-        lab.appendChild(cb); lab.appendChild(doc.createTextNode(' ' + (i.titel || i.taak.titel)));
+        lab.appendChild(cb); lab.appendChild(doc.createTextNode(' ' + (i.taak.heb || i.titel || i.taak.titel)));
         li.appendChild(lab); lijst.appendChild(li);
       });
       f.hidden = true; vak.hidden = false;

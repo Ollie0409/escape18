@@ -190,8 +190,10 @@ var Tijdlijn = (function () {
 
   /* De hele tijdlijn. status: {taakId: {klaar: 'JJJJ-MM-DD'}}; brieven: [{id, titel, datum, klaar}] uit de brievenhulp.
      Geeft {m18, leeftijd, items: [...], groepen: [{sleutel, titel, items}], vandaagLijst, volgende, voortgang, verouderd}. */
-  function maak(p, data, vandaag, status, brieven) {
+  function maak(p, data, vandaag, status, brieven, weg) {
     vandaag = dag(vandaag);
+    weg = weg || [];
+    var nietVoorMij = []; /* taken die je zelf weghaalde ("Niet voor mij"): tellen niet mee, terugzetten kan */
     status = status || {};
     var m18 = maand18(p), items = [];
     (data.taken || []).forEach(function (t) {
@@ -201,7 +203,7 @@ var Tijdlijn = (function () {
       if (t.wanneer.soort === 'datum' && w.voorbij) return; /* een verkiezing die voorbij is, laten we weg */
       if (w.weg) return;
       var st = status[t.id] || {};
-      items.push({ id: t.id, taak: t, titel: (m18 <= vandaag && t.titel_al18) || t.titel, start: w.start, eind: w.eind, hard: w.hard, voorbij: w.voorbij, wanneer: w.tekst,
+      (weg.indexOf(t.id) >= 0 && !st.klaar ? nietVoorMij : items).push({ id: t.id, taak: t, titel: (m18 <= vandaag && t.titel_al18) || t.titel, start: w.start, eind: w.eind, hard: w.hard, voorbij: w.voorbij, wanneer: w.tekst,
         waarom: waarom(v, p, m18, vandaag), klaar: !!st.klaar, verouderd: !!(t.geldig_tot && iso(vandaag) > t.geldig_tot) });
     });
     (brieven || []).forEach(function (b) {
@@ -273,7 +275,7 @@ var Tijdlijn = (function () {
       .sort(function (a, b) { return a.start - b.start; })[0] || null;
     var oudste = items.map(function (x) { return x.taak.geldig_tot; }).filter(Boolean).sort()[0] || null;
     return {
-      m18: m18, leeftijd: leeftijd(p, vandaag), examenjaar: examenjaar(p, vandaag), items: items, groepen: groepen,
+      m18: m18, leeftijd: leeftijd(p, vandaag), examenjaar: examenjaar(p, vandaag), items: items, groepen: groepen, weg: nietVoorMij,
       vandaagLijst: vandaagLijst, volgende: volgende, terug: terug ? terug.start : null,
       voortgang: { klaar: klaar.length, totaal: items.length },
       verouderd: !!(oudste && iso(vandaag) > oudste), geldigTot: oudste

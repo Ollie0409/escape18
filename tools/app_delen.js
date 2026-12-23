@@ -81,9 +81,9 @@ var Deel = (function () {
     var heb = lijst.filter(function (s) { return s.heb; }), open = lijst.filter(function (s) { return !s.heb; }).slice(0, heb.length ? 2 : 3);
     var toon = heb.concat(open), n = toon.length, stap = n > 1 ? Math.min(24, 128 / (n - 1)) : 0, h = '';
     toon.map(function (s, i) { return { s: s, a: (i - (n - 1) / 2) * -stap }; }).reverse().forEach(function (x) {
-      h += '<g transform="translate(180 44) rotate(' + x.a.toFixed(1) + ')"><g class="zwaai"><g transform="translate(0 20) scale(1.28)">' + sleutelVorm(x.s.id, x.s.heb) + '</g></g></g>';
+      h += '<g transform="translate(180 36) rotate(' + x.a.toFixed(1) + ')"><g class="zwaai"><g transform="translate(0 17) scale(1.28)">' + sleutelVorm(x.s.id, x.s.heb) + '</g></g></g>';
     });
-    return svg('<svg class="bos" viewBox="28 0 304 196" focusable="false">' + h + '<circle class="ring" cx="180" cy="36" r="27"/><g class="label"><path d="M205 26L236 18"/><rect x="234" y="2" width="46" height="32" rx="9"/><text x="257" y="25">' + leeftijd + '</text></g></svg>');
+    return svg('<svg class="bos" viewBox="28 0 304 172" focusable="false">' + h + '<circle class="ring" cx="180" cy="36" r="27"/><g class="label"><path d="M205 26L236 18"/><rect x="234" y="2" width="46" height="32" rx="9"/><text x="257" y="25">' + leeftijd + '</text></g></svg>');
   }
 
   /* ---------- melding onderin ---------- */
@@ -102,10 +102,10 @@ var Deel = (function () {
     }, 60);
   }
   /* Kwam er door deze stap een sleutel bij? Dan vertellen we dat, anders de gewone melding. */
-  function sleutelToast(voor, tekst) {
+  function sleutelToast(voor, tekst, kort) {
     var had = {}; voor.forEach(function (s) { if (s.heb) had[s.id] = 1; });
     var nieuw = mijnSleutels().filter(function (s) { return s.heb && !had[s.id]; })[0];
-    if (nieuw) toast('Nieuwe sleutel: ' + nieuw.naam.toLowerCase() + '. ' + (tekst || ''), { sleutel: nieuw.id, naar: ['ik/', 'Bekijk'] });
+    if (nieuw) toast('Nieuwe sleutel: ' + nieuw.naam.toLowerCase() + '. ' + (kort || ''), { sleutel: nieuw.id, naar: ['ik/', 'Bekijk'] });
     else if (tekst) toast(tekst);
     return nieuw;
   }

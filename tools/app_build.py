@@ -8,6 +8,8 @@
   opties: --uit <map> (standaard app), --vandaag JJJJ-MM-DD, --sw-uit (noodknop), --feitentabel <pad>
           --testperiode JJJJ-MM-DD:JJJJ-MM-DD  fout als iets in de app binnen de testperiode verloopt (A15)
           --contact <adres>   contactadres van de app (besluit Olivier; geen persoonlijk adres zoals Gmail)
+          --los <bestand.html>  ook de hele app in één bestand (dubbelklik om te openen; zie tools/app_los.py)
+          --zonder-lessen     geen links naar de lessen (voor een build die niet op de site staat)
           --concept           bouwen zonder contactadres: plaatshouder [CONTACTADRES] en stempel "concept" (niet voor jongeren)
 
 Alleen de standaardbibliotheek. Meldingen: '<code> <plek> <tekst>'. Exitcode 1 bij een fout.
@@ -185,7 +187,7 @@ class Inhoud:
                     continue
                 if not str(link.get('url', '')).startswith('https://') or not link.get('tekst'):
                     m.fout('A08', plek, 'officiële link ontbreekt of is geen https')
-            for veld in ('titel', 'titel_al18'):
+            for veld in ('titel', 'titel_al18', 'heb'):
                 if t.get(veld) is not None:
                     self.taal(plek + ':' + veld, t[veld])
                     if GRATIS_RE.search(t[veld]):
@@ -380,7 +382,7 @@ class Inhoud:
         for t in self.taken:
             feiten = self.feiten_van(t)
             bron_ids = list(dict.fromkeys(b for f in feiten for b in self.feiten[f]['bron']))
-            x = {k: t[k] for k in ('id', 'titel', 'titel_al18', 'icoon', 'gevoelig', 'les', 'info', 'vraag', 'maat') if k in t}
+            x = {k: t[k] for k in ('id', 'titel', 'titel_al18', 'icoon', 'gevoelig', 'les', 'info', 'vraag', 'maat', 'heb') if k in t}
             x.update({k: schoon(t[k]) for k in TEKSTVELDEN if t.get(k)})
             x['hoe'] = [schoon(s) for s in t.get('hoe', [])]
             x['wanneer'] = t['wanneer']
@@ -481,6 +483,8 @@ def main(argv=None):
     ap.add_argument('--testperiode', help='JJJJ-MM-DD:JJJJ-MM-DD; alles moet tot en met de laatste dag geldig zijn')
     ap.add_argument('--contact', help='contactadres van de app (besluit Olivier)')
     ap.add_argument('--concept', action='store_true', help='zonder contactadres bouwen, met stempel (niet voor jongeren)')
+    ap.add_argument('--zonder-lessen', action='store_true', help='geen links naar ../les/ (voor een build die niet op de site van de lessen staat)')
+    ap.add_argument('--los', help='maak ook één los HTML-bestand met de hele app (tools/app_los.py); altijd zonder lessen')
     a = ap.parse_args(argv)
     vandaag = dt.date.fromisoformat(a.vandaag) if a.vandaag else None
     test_tot = None
@@ -527,7 +531,10 @@ def main(argv=None):
         return 1
     if not a.controleer:
         Path(a.feitentabel).write_text(inh.feitentabel(), encoding='utf-8')
-        app_html.bouw(b, inh, a.uit, sw_aan=not a.sw_uit, contact=contact, concept=a.concept, test_tot=test_tot)
+        app_html.bouw(b, inh, a.uit, sw_aan=not a.sw_uit, contact=contact, concept=a.concept, test_tot=test_tot, lessen=not (a.zonder_lessen or a.los))
+        if a.los:
+            import app_los
+            print('losse versie: %d schermen in %s' % (app_los.bundel(a.uit, a.los), a.los), file=sys.stderr)
     print('OK, %d waarschuwing(en)' % (len(r.waarschuwingen) + len(m.waarschuwingen)), file=sys.stderr)
     return 0
 
