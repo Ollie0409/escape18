@@ -397,7 +397,8 @@
       "bibbMindVerg",
       "bbig17",
       "bbig22",
-      "burlg3"
+      "burlg3",
+      "bbig25"
      ],
      "level": 1
     },
@@ -488,7 +489,7 @@
    "clue": "Wie viele Monate sind bei der Probezeit das Maximum? Schreibt die Ziffer auf.",
    "remember": "Vor der Unterschrift prüfen: Probezeit, Vergütung, Urlaub. Etwas stimmt nicht? Erst klären, dann unterschreiben. Kündigen geht nur auf Papier, mit Unterschrift.",
    "teacherNote": "Fragen Sie nicht, wer schon einen Vertrag hat oder wie viel jemand verdient. Lassen Sie eine Person erklären, warum es vor der Unterschrift leichter ist, etwas zu ändern.",
-   "teacherDetail": "BBiG § 20: Probezeit mindestens 1, höchstens 4 Monate. BBiG § 22: In der Probezeit jederzeit ohne Frist kündbar; danach nur aus wichtigem Grund oder durch die Auszubildenden mit 4 Wochen Frist, wenn sie die Ausbildung aufgeben oder einen anderen Beruf lernen wollen. Die Kündigung muss schriftlich sein, die elektronische Form ist ausgeschlossen. BBiG § 17 und Bekanntmachung 2027 (BGBl. 2026 I Nr. 287): bei Beginn 2027 im Monat 764 € (1. Jahr), 902 € (2. Jahr), 1.031 € (3. Jahr), 1.070 € (4. Jahr). Ein bindender Tarifvertrag geht vor, auch wenn er darunter liegt; ohne Tarifbindung darf die Vergütung in der Regel nicht mehr als 20 % unter dem Tarif der Branche liegen. Im Fall gibt es ausdrücklich keinen Tarifvertrag. BUrlG § 3: mindestens 24 Werktage; für Jugendliche unter 18 gilt das Jugendarbeitsschutzgesetz (hier nicht Thema). Die IHK Düsseldorf berät nach eigenen Angaben vertraulich; im Handwerk ist die Handwerkskammer zuständig.",
+   "teacherDetail": "BBiG § 20: Probezeit mindestens 1, höchstens 4 Monate. BBiG § 22: In der Probezeit jederzeit ohne Frist kündbar; danach nur aus wichtigem Grund oder durch die Auszubildenden mit 4 Wochen Frist, wenn sie die Ausbildung aufgeben oder einen anderen Beruf lernen wollen. Die Kündigung muss schriftlich sein, die elektronische Form ist ausgeschlossen. BBiG § 25: Eine Vereinbarung, die zum Nachteil der Auszubildenden vom Gesetz abweicht, ist nichtig; die Fehler in Aylins Vertrag gelten also auch nach der Unterschrift nicht. BBiG § 17 und Bekanntmachung 2027 (BGBl. 2026 I Nr. 287): bei Beginn 2027 im Monat 764 € (1. Jahr), 902 € (2. Jahr), 1.031 € (3. Jahr), 1.070 € (4. Jahr). Ein bindender Tarifvertrag geht vor, auch wenn er darunter liegt; ohne Tarifbindung darf die Vergütung in der Regel nicht mehr als 20 % unter dem Tarif der Branche liegen. Im Fall gibt es ausdrücklich keinen Tarifvertrag. BUrlG § 3: mindestens 24 Werktage; für Jugendliche unter 18 gilt das Jugendarbeitsschutzgesetz (hier nicht Thema). Die IHK Düsseldorf berät nach eigenen Angaben vertraulich; im Handwerk ist die Handwerkskammer zuständig.",
    "discuss": [
     "Warum ist eine Probezeit für beide Seiten sinnvoll?"
    ],
@@ -1666,7 +1667,7 @@
     "type": "tf",
     "text": "In der Probezeit könnt ihr ohne Frist kündigen.",
     "answer": true,
-    "fix": "Stimmt: ohne Frist, aber auf Papier und mit Unterschrift.",
+    "fix": "Die Aussage stimmt: ohne Frist, aber auf Papier und mit Unterschrift.",
     "sources": [
      "bbig22"
     ]
@@ -1676,7 +1677,7 @@
     "type": "tf",
     "text": "Eine Kündigung per Chat reicht.",
     "answer": false,
-    "fix": "Stimmt nicht: Sie muss auf Papier stehen, mit Unterschrift.",
+    "fix": "Die Aussage stimmt nicht: Sie muss auf Papier stehen, mit Unterschrift.",
     "sources": [
      "bbig22"
     ]
@@ -1686,7 +1687,7 @@
     "type": "tf",
     "text": "Eine Probezeit von 3 Monaten ist erlaubt.",
     "answer": true,
-    "fix": "Stimmt: Erlaubt sind 1 bis 4 Monate.",
+    "fix": "Die Aussage stimmt: Erlaubt sind 1 bis 4 Monate.",
     "sources": [
      "bbig20"
     ]
@@ -1696,7 +1697,7 @@
     "type": "tf",
     "text": "Hat der Betrieb einen Tarifvertrag, zählt der Lohn aus dem Tarifvertrag.",
     "answer": true,
-    "fix": "Stimmt: Der Tarifvertrag geht vor.",
+    "fix": "Die Aussage stimmt: Der Tarifvertrag geht vor.",
     "sources": [
      "bbig17"
     ]
@@ -1706,7 +1707,7 @@
     "type": "tf",
     "text": "Im Laden gekauft? Auch da darfst du immer 14 Tage lang widerrufen.",
     "answer": false,
-    "fix": "Stimmt nicht: Im Laden ist Umtausch freiwillig.",
+    "fix": "Die Aussage stimmt nicht: Im Laden ist Umtausch freiwillig.",
     "sources": [
      "vzWiderruf"
     ]
@@ -1716,7 +1717,7 @@
     "type": "tf",
     "text": "Einen Vertrag am Telefon kannst du meist widerrufen.",
     "answer": true,
-    "fix": "Stimmt: Am Telefon gilt es genauso wie online.",
+    "fix": "Die Aussage stimmt: Am Telefon gilt es genauso wie online.",
     "sources": [
      "vzWiderruf",
      "bgb312g"
@@ -1727,7 +1728,7 @@
     "type": "tf",
     "text": "Für einen Widerruf brauchst du einen guten Grund.",
     "answer": false,
-    "fix": "Stimmt nicht: Es geht ohne Grund.",
+    "fix": "Die Aussage stimmt nicht: Es geht ohne Grund.",
     "sources": [
      "vzWiderruf"
     ]
@@ -1737,7 +1738,7 @@
     "type": "tf",
     "text": "Paket einfach zurückschicken: Das zählt als Widerruf.",
     "answer": false,
-    "fix": "Stimmt nicht: Du musst den Widerruf erklären, zum Beispiel per Button.",
+    "fix": "Die Aussage stimmt nicht: Du musst den Widerruf erklären, zum Beispiel per Button.",
     "sources": [
      "vzWiderruf"
     ]
@@ -1747,7 +1748,7 @@
     "type": "tf",
     "text": "Eine Konzertkarte kannst du nicht widerrufen.",
     "answer": true,
-    "fix": "Stimmt: Es geht um einen festen Termin.",
+    "fix": "Die Aussage stimmt: Es geht um einen festen Termin.",
     "sources": [
      "vzWiderruf"
     ]
@@ -1757,7 +1758,7 @@
     "type": "tf",
     "text": "Auch bei 0 % muss der Anbieter oft prüfen, ob du zahlen kannst.",
     "answer": true,
-    "fix": "Stimmt: Das gilt seit dem 20. November 2026.",
+    "fix": "Die Aussage stimmt: Das gilt seit dem 20. November 2026.",
     "sources": [
      "bregKredit",
      "vzKleinkredit"
@@ -1768,7 +1769,7 @@
     "type": "tf",
     "text": "Bei „später bezahlen“ darf niemand nach deinen Ausgaben fragen.",
     "answer": false,
-    "fix": "Stimmt nicht: Der Anbieter muss Einkommen und Ausgaben abfragen.",
+    "fix": "Die Aussage stimmt nicht: Der Anbieter muss Einkommen und Ausgaben abfragen.",
     "sources": [
      "vzKleinkredit"
     ]
@@ -1778,7 +1779,7 @@
     "type": "tf",
     "text": "Die Datenkopie bei der Schufa kostet eine Gebühr.",
     "answer": false,
-    "fix": "Stimmt nicht: Sie kostet nichts.",
+    "fix": "Die Aussage stimmt nicht: Sie kostet nichts.",
     "sources": [
      "vzAuskunft"
     ]
@@ -1788,7 +1789,7 @@
     "type": "tf",
     "text": "Während der Prüfung muss die Schufa den Eintrag sperren.",
     "answer": true,
-    "fix": "Stimmt: So lange sehen ihn andere Firmen nicht.",
+    "fix": "Die Aussage stimmt: So lange sehen ihn andere Firmen nicht.",
     "sources": [
      "vzSchufa"
     ]
@@ -1798,7 +1799,7 @@
     "type": "tf",
     "text": "Gute Schuldnerberatung kommt zu dir nach Hause und will gleich eine Unterschrift.",
     "answer": false,
-    "fix": "Stimmt nicht: Hausbesuch und Druck sind Warnzeichen.",
+    "fix": "Die Aussage stimmt nicht: Hausbesuch und Druck sind Warnzeichen.",
     "sources": [
      "vzUnserioes"
     ]
@@ -1808,7 +1809,7 @@
     "type": "ptf",
     "text": "Eine Bank fragt nie per E-Mail nach PIN oder TAN.",
     "answer": true,
-    "fix": "Stimmt: Wer danach fragt, will an dein Geld.",
+    "fix": "Die Aussage stimmt: Wer danach fragt, will an dein Geld.",
     "sources": [
      "vzPhishing"
     ]
@@ -1818,7 +1819,7 @@
     "type": "ptf",
     "text": "Steht dein Name in der Mail? Dann ist sie echt.",
     "answer": false,
-    "fix": "Stimmt nicht: Auch Betrüger kennen manchmal deinen Namen.",
+    "fix": "Die Aussage stimmt nicht: Auch Betrüger kennen manchmal deinen Namen.",
     "sources": [
      "vzPhishing"
     ]
@@ -2370,6 +2371,12 @@
    "checked": "2026-12-19",
    "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
   },
+  "bbig25": {
+   "name": "BBiG § 25, Unabdingbarkeit (Textfassung Juli 2024, Statistik NRW)",
+   "url": "https://statistik.nrw/sites/default/files/2024-12/2024-07-19%20BBiG.pdf",
+   "checked": "2026-12-23",
+   "until": "Vor dem Jahreswechsel 2027/2028 neu lesen"
+  },
   "mindVerg2027": {
    "name": "Bekanntmachung zur Mindestvergütung 2027 (BGBl. 2026 I Nr. 287, 30. September 2026)",
    "url": "https://www.gesetze-im-internet.de/bbimindvergfbek_2027/BJNR11F0A0026.html",
@@ -2719,7 +2726,7 @@
      "**9046** (Reihenfolge im Wochenplan: Paket, Schild, Händedruck, Bankkarte)"
     ]
    ],
-   "after": "**Die vier Aussagen stimmen alle nicht.** 1: Auch nach der Unterschrift gelten die Mindestregeln aus dem Gesetz; klären lässt sich ein Fehler aber vorher leichter. 2: Im Laden ist Umtausch freiwillig, und Tickets sind ausgenommen. 3: Die Summe zählt, nicht die einzelne Rate. 4: Die Schuldnerberatung der Verbraucherzentrale NRW ist kostenlos."
+   "after": "**Die vier Aussagen stimmen alle nicht.** 1: Was gegen das Gesetz verstößt, gilt auch nach der Unterschrift nicht (§ 25 BBiG); vorher klären ist aber leichter. 2: Im Laden ist Umtausch freiwillig, und Tickets sind ausgenommen. 3: Die Summe zählt, nicht die einzelne Rate. 4: Die Schuldnerberatung der Verbraucherzentrale NRW ist kostenlos."
   }
  }
 }

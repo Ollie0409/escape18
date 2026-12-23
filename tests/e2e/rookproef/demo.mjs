@@ -1,6 +1,6 @@
 // Rookproef voor de verborgen buitenlandse demo's (Vlaanderen, NRW), 19 december 2026. Zelfde opzet als smoke.mjs, maar deze lessen sturen niets:
 // geen Ja/Nee op het leerkrachtenscherm, geen enkel verzoek naar Google, en ze staan niet in lessons.json. Gebruik:
-//   node demo.mjs --local vl-klaar-voor-18:3861 de-auf-eigenen-beinen:4201      (repo lokaal op poort 8591, zonder internet)
+//   node demo.mjs --local vl-klaar-voor-18:3861 de-auf-eigenen-beinen:9046 de-erstes-gehalt:2651      (repo lokaal op poort 8591, zonder internet)
 // Per les: leerkrachtenscherm zonder keuze delen, klascode, link, QR, projectiemodus; drie tweetallen spelen de les uit (een met fouten eerst,
 // een met hints; tweetal 1 speelt de eindbaas als de les er een heeft); de slotcode klopt; nul verzoeken naar Google of een andere host, nul
 // JS- of consolefouten. Google wordt geblokkeerd (dode proxy) en gemockt, zodat een verzoek zou opvallen. Exit 0 = GO, exit 1 = NO-GO.

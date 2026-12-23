@@ -24,7 +24,7 @@ FRIST_REG = """  function v13Reg(tr) { // de-lektionen: a deadline counted from 
 
 CODE = [
     ('<html lang="nl">', '<html lang="de">', 1),
-    ('<meta name="e18-stop" content="32">', '<meta name="robots" content="noindex">\n<meta name="e18-stop" content="32">', 1),
+    ('<meta name="e18-stop" content="32">', '<meta name="robots" content="noindex">\n<meta name="e18-stop" content="30">', 1),
     ('<main id="app" class="wrap"><p class="e18-loading" role="status">Laden…</p><p class="e18-slow">Werkt het niet? Gebruik Chrome of Edge. Lukt het niet? Op <a href="https://ollie0409.github.io/escape18/docenten/">de docentenpagina</a> staat per les een papieren versie.</p></main>',
      '<main id="app" class="wrap"><p class="e18-loading" role="status">Laden …</p><p class="e18-slow">Es geht nicht? Nutzt Chrome oder Edge. Geht es immer noch nicht? Der Bildschirm der Lehrkraft hat die Fälle auf Papier.</p></main>', 1),
     ('<noscript><p class="wrap">Deze les werkt alleen met JavaScript aan. Lukt het niet? Op <a href="https://ollie0409.github.io/escape18/docenten/">de docentenpagina</a> staat per les een papieren versie.</p></noscript>',
