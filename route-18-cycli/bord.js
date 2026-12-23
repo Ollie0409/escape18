@@ -343,7 +343,7 @@
     const k = S.phase, n = numOf(k); let h = '';
     if (k === 'setup') h = setupHtml();
     else if (k === 'intro') h = '<section class="b-kai" id="kai"></section>';
-    else if (k === 'login') h = `<section class="b-scene"><p class="b-kick">Inloggen</p><h1>Pak de laptop</h1><div class="b-login">${qrHtml()}<div>${KLAS ? big(KLAS, 'klascode') : ''}<p class="b-lead">${esc(D.url)}</p><p class="b-lead">Eén scherm per tweetal. Links tikt, rechts vraagt: waarom?${S.lapSnd ? ' Geluid mag aan.' : ''}</p></div></div></section>`;
+    else if (k === 'login') h = `<section class="b-scene"><p class="b-kick">Inloggen</p><h1>Pak de laptop</h1><div class="b-login">${qrHtml()}<div>${KLAS ? big(KLAS, 'klascode') : ''}<p class="b-lead">${esc(D.url)}</p><p class="b-lead">Eén scherm per tweetal. Kies Kort of Gewoon. Links tikt, rechts vraagt: waarom?${S.lapSnd ? ' Geluid mag aan.' : ''}</p></div></div></section>`;
     else if (k === 'startcheck') h = timedHtml('Startcheck', 'Vier vragen en een extra vraag', 'Op je laptop. Je hoeft nog niets te weten. Geen hulp. Klaar? Kijk naar het bord.', 120);
     else if (k.startsWith('brief')) h = S.mode === 'video' ? (S.sub < PR ? `<section class="b-scene b-brief"><div class="b-prijs">${prijsHtml(n)}</div></section>` : videoHtml(n)) : readHtml(n);
     else if (k.startsWith('mis')) h = misHtml(n);
