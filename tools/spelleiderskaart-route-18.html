@@ -1,90 +1,80 @@
 <!doctype html>
 <!-- Template for pilotpakket/route-18-spelleiderskaart.pdf: the teacher's one A4 (front and back) for Route 18 v1.3 "Het kantoor van de decaan"
      (concept-afwijking 12, docs/pilot-afwijkingen.md). Every time, statement and answer follows tools/lesfabriek/src/lesdata/route-18.json (teacher.plan,
-     debrief, guideAt, v13). Front: preparing, the board, minute 0 to 26. Back: minute 26 to 45, the four statements, the fallback, LOB.
+     debrief, guideAt, v13). Front: the whole lesson, minute 0 to 45; it is enough on its own. Back: reference (board, game rules, fallback, LOB).
      No school names, no new facts or rules of the lesson, never the lock code. Text on paper is at least 10.5 pt; keep it at two pages.
      Build from the repo root: python3 tools/html2pdf.py tools/spelleiderskaart-route-18.html pilotpakket/route-18-spelleiderskaart.pdf -->
 <html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Spelleiderskaart Route 18 (sjabloon) | Escape 18</title><style>
-@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}
-@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}
-@font-face{font-family:'Archivo';font-weight:100 900;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}
-@page{size:A4;margin:10mm 12mm}*{box-sizing:border-box}
-body{margin:0;font:10.5pt/1.3 'Atkinson Hyperlegible',Arial,sans-serif;color:#10262f}
+@page{size:A4;margin:11mm 13mm}*{box-sizing:border-box}
+body{margin:0;font:10.5pt/1.34 'Atkinson Hyperlegible',Arial,sans-serif;color:#10262f}
 .hd{display:flex;align-items:center;gap:8px;border-bottom:2px solid #036b66;padding-bottom:4px}
 .badge{width:25px;height:25px;border-radius:6px;background:#f2b43c;color:#2a1d00;font:700 11.5pt/25px Archivo,Arial,sans-serif;text-align:center;flex:none}
 .t{font:800 15pt/1.1 Archivo,Arial,sans-serif}.r{margin-left:auto;font-size:10.5pt;line-height:1.25;color:#33474e;text-align:right}
-h2{font:800 11pt/1.2 Archivo,Arial,sans-serif;color:#036b66;margin:8px 0 3px}
-p{margin:2px 0}ul{margin:1px 0 1px 15px;padding:0}li{margin:0}
+h2{font:800 11pt/1.2 Archivo,Arial,sans-serif;color:#036b66;margin:12px 0 4px}
+p{margin:3px 0}ul{margin:1px 0 1px 15px;padding:0}li{margin:1px 0}
 .u{white-space:nowrap}
-.board{display:grid;grid-template-columns:1.9fr 1fr;gap:6px}
-.bl,.br{border:1.4px solid #10262f;border-radius:7px;padding:4px 8px}
-.bl p{display:grid;grid-template-columns:31mm 1fr;gap:4px;margin:1px 0}.bl b,.br b{color:#036b66}.br{border-style:dashed}.br p{margin:0 0 9px}
-.row{display:grid;grid-template-columns:17mm 1fr;gap:6px;padding:3px 0;border-top:1px solid #c9d6d3;break-inside:avoid}
-.row>.m{font:700 11pt/1.25 Archivo,Arial,sans-serif;color:#036b66}
-.row h3{font:700 10.5pt/1.3 Archivo,Arial,sans-serif;margin:0}
+.row{display:grid;grid-template-columns:16mm 1fr;gap:8px;padding:6px 0;border-top:1px solid #c9d6d3;break-inside:avoid}
+.row>.m{font:800 12pt/1.25 Archivo,Arial,sans-serif;color:#036b66}
+.row h3{font:700 11pt/1.3 Archivo,Arial,sans-serif;margin:0 0 1px}
 .say{background:#fdf1d8;border-radius:4px;padding:0 3px;font-style:italic}
-table{width:100%;border-collapse:collapse;margin:2px 0}td{border-bottom:1px solid #c9d6d3;padding:2px 6px 2px 0;vertical-align:top}td.n{width:7mm;font-weight:700}td.v{width:24mm;font-weight:700;white-space:nowrap}
-.box{border:1.3px solid #036b66;border-radius:7px;padding:4px 8px;margin-top:6px;break-inside:avoid}
-.box h2{margin:0 0 2px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.no{margin-top:6px;border:1.3px solid #a3313a;background:#f8dfe1;border-radius:7px;padding:4px 8px}
+table{width:100%;border-collapse:collapse;margin:4px 0 0}td{border-bottom:1px solid #e2eae8;padding:3px 6px 3px 0;vertical-align:top}td.n{width:7mm;font-weight:700}td.v{width:24mm;font-weight:700;white-space:nowrap}
+.kv p{display:grid;grid-template-columns:31mm 1fr;gap:4px}.kv b,.tally b{color:#036b66}
+.tally{display:flex;gap:16px;flex-wrap:wrap}.tally p{margin:3px 0}
+.no{margin-top:8px;border-left:4px solid #a3313a;padding:2px 8px}
 .pb{break-before:page}
 </style></head><body>
 <div class="hd"><div class="badge">18</div><div class="t">Route 18 · Het kantoor van de decaan</div><div class="r">Spelleiderskaart · lesversie 1.3<br>45 minuten · klastimer 20 minuten</div></div>
-<p>Voor havo 5 en vwo 6 (havo 4 en vwo 5 kan ook). Niet voor vmbo-t. De klas zijn de decaan: vier zaken, vier sloten, één archiefkast.</p>
+<p>Havo 5 en vwo 6 (havo 4 en vwo 5 kan ook). Niet voor vmbo-t. Deze voorkant is genoeg om de les te geven.</p>
+<p><b>Vooraf:</b> print het printpakket. Zet <span class="u"><b>ollie0409.github.io/escape18/route-18/</b></span> in Magister, Teams of Classroom. Open op het bord die link met <b>#docent</b>, tik op <b>Start de les</b> en <b>Projectiemodus</b>. Geluid: bord aan, laptops uit.</p>
 
-<h2>Vooraf (deze kaart en het printpakket, meer niet)</h2>
-<ul>
-<li>Print het printpakket: kaart, antwoorden en strookjes <b>Mijn volgende stap</b> (4 per A4, één per leerling). Leg de strookjes bij de laptops.</li>
-<li>Zet de korte link zonder klascode in Magister, Teams of Classroom: <span class="u"><b>ollie0409.github.io/escape18/route-18/</b></span></li>
-<li>In het lokaal, op het bord: open die link met <b>#docent</b> erachter, tik op <b>Start de les</b> en dan op <b>Projectiemodus</b>. Daar staan de klascode, de klastimer, de Klasintro, de Papierberg en Doe het nu.</li>
-<li>Geluid: op het bord aan (één knop), op de laptops uit.</li>
-</ul>
-
-<h2>Op het bord</h2>
-<div class="board"><div class="bl">
-<p><b>MISSIE</b><span>open de archiefkast van de decaan</span></p>
-<p><b>STERREN</b><span>in één keer goed: een ster. Tweede poging goed: een halve. Zonder hint.</span></p>
-<p><b>RANG</b><span>goud vanaf 6 van de 8 sterren, zilver vanaf 4</span></p>
-<p><b>RICHTTIJD</b><span>zaak 1 klaar bij 15:00 · zaak 2 bij 11:00 · zaak 3 bij 07:00 · zaak 4 bij 04:00 · kast vóór 00:00</span></p>
-<p><b>ROLLEN</b><span>links checker (leest voor, vraagt waarom), rechts bestuurder (tikt). Wissel bij elke zaak.</span></p>
-<p><b>PAPIERBERG</b><span>de klas tegen de stapel: elke hand is een klap</span></p>
-<p><b>REGEL</b><span>overleg eerst, dan pas tikken</span></p>
-</div><div class="br"><p><b>PAPIERBERG (handen)</b></p><p>Kast open: ______</p><p>Eindbaas verslagen: ______</p><p><b>STAP MET DATUM</b></p><p>______ van ______</p></div></div>
-
-<h2>De les</h2>
-<div class="row"><div class="m">0-2</div><div><h3>Klasintro</h3>Apparaten aan, schermen even dicht. Tik op <b>Klasintro</b>: een getekend filmpje van 80 seconden met geluid. Lees bij elk beeld de zin onderaan voor. Spatie is pauze, pijltjes gaan terug of verder, Esc sluit. Noem nog geen datum of regel. Loopt het inloggen op minuut 4 nog? Sla dit over.</div></div>
-<div class="row"><div class="m">2-4</div><div><h3>Inloggen en rollen</h3>Klascode op het bord. Tweetallen op één scherm. Deel de strookjes uit.</div></div>
+<h2>De les, minuut voor minuut</h2>
+<div class="row"><div class="m">0-4</div><div><h3>Klasintro, dan inloggen</h3>Tik op <b>Klasintro</b> (80 seconden). Lees bij elk beeld de zin voor. Daarna: klascode op het bord, tweetallen op één scherm, strookjes uitdelen.</div></div>
 <div class="row"><div class="m">4-6</div><div><h3>Startcheck, zonder hints</h3><span class="say">"De eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt."</span></div></div>
-<div class="row"><div class="m">6-26</div><div><h3>Escape: start de klastimer van 20 minuten</h3><ul>
-<li><b>Bij elke gong:</b> <span class="say">"Handen omhoog, wie heeft dit slot open?"</span> Tik het aantal in bij de Papierberg.</li>
-<li>Loop rond. Geef nooit het antwoord. Vraag: <span class="say">"Welke regel? Waarom?"</span> Elk tweetal zegt dat hardop vóór een slot opengaat.</li>
-<li><b>Zeker of gok:</b> kiezen ze bij elk eerste antwoord. Zeker en goed is een voltreffer. Vanaf zaak 2 is er één <b>joker</b> per les: na een fout toch een hele ster.</li>
-<li><b>Na een fout</b> leest het tweetal eerst 10 seconden. <b>Weet je nog?</b> aan het begin van zaak 2, 3 en 4: niet helpen.</li>
-<li><b>Vanzelf:</b> wie achterligt, krijgt een kortere zaak. Wie voorligt, krijgt een bonus. Wie vroeg klaar is, krijgt 5 spoedzaken, dan eindcheck, eindbaas en De wachtrij.</li></ul></div></div>
-<div class="row"><div class="m">26</div><div><h3>Klastimer 00:00: stop</h3>De schermen stoppen vanzelf met Tijd! Zijn alle vier de sloten al open? Dan krijgt dat tweetal nog 1 minuut voor de code van de kast. Later begonnen? <span class="say">"Tik op We stoppen."</span></div></div>
-
-<div class="pb"></div>
-<div class="row" style="border-top:0"><div class="m">26-30</div><div><h3>Eindcheck en eindbaas</h3>Eerst de eindcheck. <span class="say">"Neem de tijd, je eindbaastijd staat vast."</span> Dan speelt elk tweetal de eindbaas: vragen tegen de klok, elke ster geeft 5 seconden extra. Wie de kast laat of niet opende, krijgt een korte van 45 tot 60 seconden. Daarna op stap 1: <b>Wat vonden jullie ervan?</b> en Verstuur. Tijd over? De wachtrij.</div></div>
-<div class="row"><div class="m">30-35</div><div><h3>Papierberg (halve minuut), dan de vier stellingen (4 tot 5 minuten, nooit korter)</h3><span class="say">"Handen omhoog, wie heeft de kast open? Wie versloeg de eindbaas?"</span> Tik de aantallen in; alleen het totaal van de klas telt. Dan stap 2: iedereen stemt tegelijk, 1 vinger is klopt, 2 vingers is klopt niet. Eén leerling zegt waarom, dan het antwoord.
+<div class="row"><div class="m">6-26</div><div><h3>Escape: start de klastimer van 20 minuten</h3>Loop rond. Geef nooit het antwoord. Vraag: <span class="say">"Welke regel? Waarom?"</span><br>Bij elke gong: <span class="say">"Handen omhoog, wie heeft dit slot open?"</span> Tik het aantal in bij de Papierberg.</div></div>
+<div class="row"><div class="m">26</div><div><h3>Klastimer 00:00: stop</h3>De schermen stoppen vanzelf. Met alle vier de sloten open krijgt een tweetal nog 1 minuut voor de kast.</div></div>
+<div class="row"><div class="m">26-30</div><div><h3>Eindcheck en eindbaas</h3>Eerst de eindcheck. <span class="say">"Neem de tijd, je eindbaastijd staat vast."</span> Dan speelt elk tweetal de eindbaas. Tik op stap 1 op <b>Verstuur</b>. Vroeg klaar? Drie uit De wachtrij (ongeveer 1 minuut). Wacht daar niet op.</div></div>
+<div class="row"><div class="m">30-35</div><div><h3>Papierberg (halve minuut), dan vier stellingen (nooit korter dan 4 minuten)</h3><span class="say">"Handen omhoog, wie heeft de kast open? Wie versloeg de eindbaas?"</span> Tik de aantallen in. Dan stap 2: iedereen stemt tegelijk, 1 vinger is klopt, 2 vingers is klopt niet. Eén leerling zegt waarom, dan het antwoord.
 <table>
 <tr><td class="n">1</td><td>Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.<br><i>Mbo: bij de school zelf, uiterlijk 1 april. Numerus fixus: uiterlijk 15 januari.</i></td><td class="v">Klopt niet</td></tr>
 <tr><td class="n">2</td><td>Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.<br><i>Een lening betaal je altijd terug.</i></td><td class="v">Klopt</td></tr>
 <tr><td class="n">3</td><td>Op een open dag zie je hoe een gewone lesdag gaat.<br><i>Dat is een meeloopdag.</i></td><td class="v">Klopt niet</td></tr>
 <tr><td class="n">4</td><td>Met havo kun je later soms toch naar de universiteit.<br><i>Via het hbo en de propedeuse, vaak met extra vakken.</i></td><td class="v">Klopt</td></tr>
 </table></div></div>
-<div class="row"><div class="m">35-43</div><div><h3>Doe het nu (stap 3): elke leerling voor zichzelf</h3>Tik op het bord op <b>Doe het nu</b> en start 8 minuten. Eigen aanmelddatum, een echte open dag of meeloopdag op de officiële site, en een stap met datum, tijd en plek in de eigen agenda. Links begint op het scherm, rechts zoekt mee (telefoon, als dat mag) of vult het strookje in. Na 4 minuten: wissel. Vraag: <span class="say">"Welke dag, hoe laat, waar?"</span></div></div>
-<div class="row"><div class="m">43-45</div><div><h3>De laatste klap</h3><span class="say">"Hand omhoog als je stap een datum en een tijd heeft."</span> Typ het aantal in bij de Papierberg en schrijf het bij STAP MET DATUM. Sluit af: <span class="say">"Welke stap staat nu in jouw agenda, en op welke dag?"</span> Loopt de les uit? Schrap eerst de klasintro, nooit de nabespreking of Doe het nu.</div></div>
+<div class="row"><div class="m">35-43</div><div><h3>Doe het nu: elke leerling voor zichzelf</h3>Tik op <b>Doe het nu</b>, 8 minuten. Na 4 minuten wisselen. Vraag: <span class="say">"Welke dag, hoe laat, waar?"</span></div></div>
+<div class="row"><div class="m">43-45</div><div><h3>De laatste klap</h3><span class="say">"Hand omhoog als je stap een datum en een tijd heeft."</span> Typ het aantal in bij de Papierberg: nu valt de stapel. STAP MET DATUM: ______ van ______<br>Sluit af: <span class="say">"Welke stap staat nu in jouw agenda, en op welke dag?"</span></div></div>
+<div class="no"><b>Uitloop?</b> Schrap eerst de klasintro, nooit de nabespreking of Doe het nu.<br><b>Niet doen:</b> geen nieuwe data of regels, de code van de kast niet voorlezen of op het bord zetten, geen namen bij de Papierberg.</div>
 
-<div class="box"><h2>Werkt er iets niet?</h2><ul>
+<div class="pb"></div>
+<div class="hd"><div class="badge">18</div><div class="t">Naslag</div><div class="r">niet nodig tijdens de uitleg</div></div>
+<h2>Op het bord</h2>
+<div class="kv">
+<p><b>MISSIE</b><span>open de archiefkast van de decaan</span></p>
+<p><b>STERREN</b><span>in één keer goed: een ster. Tweede poging goed: een halve. Zonder hint.</span></p>
+<p><b>RANG</b><span>goud vanaf 6 van de 8 sterren, zilver vanaf 4</span></p>
+<p><b>RICHTTIJD</b><span>zaak 1 klaar bij 15:00 · zaak 2 bij 11:00 · zaak 3 bij 07:00 · zaak 4 bij 04:00 · kast vóór 00:00</span></p>
+<p><b>ROLLEN</b><span>links checker (leest voor, vraagt waarom), rechts bestuurder (tikt). Wissel bij elke zaak.</span></p>
+<p><b>PAPIERBERG</b><span>de klas tegen de stapel. Sloten, kast en eindbaas tellen. Voltreffers niet. De laatste klap is een stap met een datum.</span></p>
+<p><b>REGEL</b><span>overleg eerst, dan pas tikken</span></p>
+</div>
+<div class="tally"><p><b>PAPIERBERG (handen)</b></p><p>Kast open: ______</p><p>Eindbaas verslagen: ______</p></div>
+
+<h2>Zo loopt het spel</h2><ul>
+<li><b>Zeker of gok:</b> bij elk eerste antwoord. Zeker en goed is een voltreffer. Vanaf zaak 2 is er één <b>joker</b>: na een fout toch een hele ster.</li>
+<li><b>Na een fout</b> leest het tweetal eerst 10 seconden. <b>Weet je nog?</b> aan het begin van zaak 2, 3 en 4: niet helpen.</li>
+<li><b>Vanzelf:</b> wie achterligt, krijgt een kortere zaak. Wie voorligt, krijgt een bonus. Wie vroeg klaar is, krijgt 5 spoedzaken.</li>
+<li><b>Eindbaas:</b> vragen tegen de klok, elke ster geeft 5 seconden extra. Wie de kast laat of niet opende, krijgt een korte van 45 tot 60 seconden.</li>
+<li><b>Later begonnen?</b> <span class="say">"Tik op We stoppen."</span></li></ul>
+
+<h2>Werkt er iets niet?</h2><ul>
 <li><b>Versie 1.3 doet het niet op de apparaten van de school:</b> gebruik versie 1.2 (zelfde start- en eindcheck): <span class="u"><b>ollie0409.github.io/escape18/route-18-v12/#docent</b></span>. Op dezelfde computer houdt u uw klascode. Zet de nieuwe link op het bord. Kaart en strookjes van 1.2: in dezelfde map, <span class="u">spelleiderskaart.pdf</span> en <span class="u">strookje.pdf</span>. Daarin staat route-18/: lees route-18-v12/.</li>
-<li><b>Geen internet:</b> gebruik Zaken op papier en Antwoorden (docent) uit het pilotpakket. Laat ons weten waarom u terugviel.</li></ul></div>
+<li><b>Geen internet:</b> gebruik Zaken op papier en Antwoorden (docent) uit het pilotpakket. Laat ons weten waarom u terugviel.</li></ul>
 
-<div class="box"><h2>LOB: waarom deze les</h2><p><span class="say">"Over een paar maanden kies je een opleiding en meld je je aan. Vandaag oefen je de regels en de data die daarbij horen."</span></p>
+
+<h2>LOB: waarom deze les</h2><p><span class="say">"Over een paar maanden kies je een opleiding en meld je je aan. Vandaag oefen je de regels en de data die daarbij horen."</span></p>
 <p>Past bij LOB, loopbaansturing (voorstel van Escape 18). Begrippen: numerus fixus, recht op toelating, propedeuse, prestatiebeurs.</p>
 <p><b>Ervoor</b> (5 min): <span class="say">"Schrijf twee opleidingen op die je leuk lijken. Nog niets opzoeken."</span></p>
 <p><b>Erna</b> (10 min, volgende les): <span class="say">"Staat je datum in je agenda? Leg in 30 seconden één regel uit aan je buur."</span> Zet in uw feedback of en wanneer u dit deed.</p>
-<p><b>Na 15 januari:</b> <span class="say">"De fixusdatum is voor dit jaar voorbij. 1 april en 1 mei nog niet."</span></p></div>
+<p><b>Na 15 januari:</b> <span class="say">"De fixusdatum is voor dit jaar voorbij. 1 april en 1 mei nog niet."</span></p>
 
-<div class="no"><b>Niet doen:</b> geen nieuwe data of regels, de code van de kast niet voorlezen of op het bord zetten, geen namen bij de Papierberg.</div>
+
 </body></html>
