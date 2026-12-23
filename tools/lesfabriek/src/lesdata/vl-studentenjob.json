@@ -552,7 +552,7 @@
      ],
      [
       "r4",
-      "Stop je later? Dan is er een opzegtermijn. Werk je er hoogstens 1 maand: 1 dag. Werk je er langer: 3 dagen. De termijn begint op de maandag na de week waarin je het zegt. Zegt je werkgever op? Dan is het 3 of 7 dagen."
+      "Stop je later? Dan is er een opzegtermijn. Werk je er hoogstens 1 maand: 1 dag. Werk je er langer: 3 dagen. De termijn begint op de maandag na de week waarin je het zegt. Zegt je werkgever op? Dan is de termijn 3 of 7 dagen."
      ]
     ]
    },
@@ -984,7 +984,7 @@
     "Waarom betaal je als jobstudent minder sociale bijdragen dan een gewone werknemer?"
    ],
    "v13": {
-    "stakes": "Een fout op je loonbrief kost je elke maand geld.",
+    "stakes": "Zie je een fout op je loonbrief niet? Dan kost ze je geld.",
     "example": [
      "Sofie verdient € 100 bruto. Haar pakket is nog niet op.",
      "Regel 1: er gaat 2,71 procent af.",
@@ -1031,7 +1031,7 @@
       ]
      ],
      "note": "Verzonnen. Ze hebben geen ander inkomen. Amira en Kaat werkten het hele jaar door, ook na hun 650 uur.",
-     "plain": "Belastingaangifte: je geeft elk jaar aan de overheid door wat je verdiende. Ten laste: je ouders zorgen voor jou en betalen daardoor minder belastingen. Fiche: wat je bij een werkgever verdiende."
+     "plain": "Belastingaangifte: je geeft elk jaar aan de overheid door wat je verdiende. Ten laste: je ouders zorgen voor jou en betalen daardoor minder belastingen. Fiche: een overzicht van wat je bij een werkgever verdiende."
     }
    },
    "rules": {
@@ -1051,7 +1051,7 @@
      ],
      [
       "r4",
-      "De bedragen zijn bruto, na aftrek van de sociale bijdragen, als je alleen loon als jobstudent hebt. Elk jaar zijn er nieuwe bedragen. Ter vergelijking: 650 uur aan € 15 per uur is € 9.750. Dan blijf je onder de twee grenzen."
+      "De bedragen zijn bruto, na aftrek van de sociale bijdragen. Ze gelden als je alleen loon als jobstudent hebt. Elk jaar zijn er nieuwe bedragen. Ter vergelijking: 650 uur aan € 15 per uur is € 9.750. Dan blijf je onder de twee grenzen."
      ]
     ]
    },
@@ -1621,7 +1621,7 @@
   "story": [
    "Maandag 5 juli 2027. Inge werkt aan de infobalie van jeugdhuis De Kaai, maar vandaag volgt ze een opleiding.",
    "Haar mailbox loopt vol: iedereen heeft een vraag over zijn studentenjob.",
-   "Neem haar balie over en open haar archiefkast voor 00:00. Elke zaak opent één slot."
+   "Neem haar balie over en open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot."
   ],
   "blocks": [
    [
@@ -1671,7 +1671,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.3",
+ "lessonVersion": "1.4",
  "changes": [
   {
    "v": "1.0",
@@ -1692,6 +1692,11 @@
    "v": "1.3",
    "date": "2026-12-23",
    "text": "Korte knoppen in de sorteerpuzzels, de titel breekt niet meer af en het eindscherm heeft geen blok voor de klasstrook meer."
+  },
+  {
+   "v": "1.4",
+   "date": "2026-12-23",
+   "text": "Naleesronde na het inkorten: 5 zinnen hersteld waar een voorwaarde of een gegeven was weggevallen. Alle antwoorden en codes gelijk."
   }
  ],
  "boss": {

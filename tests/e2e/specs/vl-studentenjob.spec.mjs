@@ -18,7 +18,7 @@ test('vl-studentenjob: hidden, official dated sources, rules and amounts, Flemis
   for (const f of ['lessons.json', 'sitemap.xml', 'lessen.html', 'index.html', 'mbo.html', 'docenten/index.html', 'leerlijn.html']) expect(fs.readFileSync(path.join(REPO, f), 'utf8'), f).not.toMatch(/vl-studentenjob/);
   await page.goto(SITE() + SLUG + '/');
   const L = await lessonData(page);
-  expect([L.title, L.lessonVersion, L.teacher.level]).toEqual(['Je studentenjob', '1.3', 'Derde graad secundair onderwijs (Vlaanderen)']);
+  expect([L.title, L.lessonVersion, L.teacher.level]).toEqual(['Je studentenjob', '1.4', 'Derde graad secundair onderwijs (Vlaanderen)']);
   expect(L.teacher.goal).toContain('eindterm 11.03');
   for (const s of Object.values(L.sources)) { expect(s.url, s.url).toMatch(OFFICIAL); expect(s.checked).toBe('2026-12-23'); }
   const rules = JSON.stringify(L.rooms.map(r => r.rules));

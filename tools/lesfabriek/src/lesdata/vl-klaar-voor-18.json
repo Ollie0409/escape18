@@ -639,7 +639,7 @@
      ],
      [
       "r3",
-      "Lukt betalen niet? Vraag op tijd hulp. Het CAW helpt gratis en vertrouwelijk. Bel 0800 13 500. Tussen 12 en 25 jaar helpt ook het JAC."
+      "Lukt betalen niet? Vraag op tijd hulp. Het CAW helpt gratis en vertrouwelijk. Bel 0800 13 500. Ben je tussen 12 en 25 jaar? Dan helpt ook het JAC."
      ],
      [
       "r4",
@@ -1838,12 +1838,12 @@
   "story": [
    "Dinsdag 18 mei 2027. Inge helpt jongeren aan de infobalie van jeugdhuis De Kaai. Deze week volgt ze een opleiding.",
    "Vier jongeren mailden haar over hun studentenjob, hun betalingen, hun mutualiteit en hun kot.",
-   "Neem haar balie over en open haar archiefkast voor 00:00. Elke zaak opent één slot."
+   "Neem haar balie over en open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot."
   ],
   "blocks": [
    [
     "Waartoe",
-    "Je verliest geen Groeipakket, betaalt geen te hoge waarborg en weet waar gratis hulp is."
+    "Ken je deze regels? Dan verlies je geen Groeipakket, betaal je geen te hoge waarborg en weet je waar gratis hulp is."
    ],
    [
     "Eindbaas",
@@ -1888,7 +1888,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.6",
+ "lessonVersion": "1.7",
  "changes": [
   {
    "v": "1.0",
@@ -1919,6 +1919,11 @@
    "v": "1.6",
    "date": "2026-12-23",
    "text": "Korte knoppen in de sorteerpuzzels, de titel breekt niet meer af en het eindscherm heeft geen blok voor de klasstrook meer."
+  },
+  {
+   "v": "1.7",
+   "date": "2026-12-23",
+   "text": "Naleesronde na het inkorten: 3 zinnen hersteld waar een voorwaarde of een gegeven was weggevallen. Alle antwoorden en codes gelijk."
   }
  ],
  "boss": {

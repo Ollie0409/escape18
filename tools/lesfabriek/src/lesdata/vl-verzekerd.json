@@ -265,7 +265,7 @@
       [
        "g1",
        "Jonas (18)",
-       "Kijkt op zijn gsm en fietst tegen een geparkeerde auto."
+       "Kijkt op zijn gsm en fietst tegen een geparkeerde auto. Deuk in de deur."
       ],
       [
        "g2",
@@ -523,7 +523,7 @@
    "id": "z2-familiale",
    "title": "De familiale verzekering",
    "where": "mail van Femke, dinsdag 15 juni 2027",
-   "intro": "Femke (18) woont nog thuis. Haar ouders hebben een familiale verzekering. Wat betaalt die na een druk weekend, en wat niet?",
+   "intro": "Femke (18) woont nog thuis. Haar ouders hebben een familiale verzekering. Na een druk weekend vraagt ze: wat betaalt die verzekering, en wat niet?",
    "docs": {
     "polis": {
      "type": "contract",
@@ -557,7 +557,7 @@
       ]
      ],
      "note": "Verzonnen en korter gemaakt. Elke polis is anders: lees altijd je eigen contract.",
-     "plain": "Polis: het contract van een verzekering. Franchise of vrijstelling: het deel van de schade dat je zelf betaalt. Jaarpremie: wat je elk jaar betaalt.",
+     "plain": "Polis: het contract van een verzekering. Franchise of vrijstelling: het deel van de schade dat je zelf betaalt. Jaarpremie: wat je elk jaar voor de verzekering betaalt.",
      "tab": "Polis"
     },
     "schade": {
@@ -924,7 +924,7 @@
      ],
      [
       "r4",
-      "Bij een gewone huurwoning is een brandverzekering verplicht. Ook een kot moet goed verzekerd zijn, zegt Wikifin. Kijk in je huurcontract wat jij moet regelen. Vraag aan je verhuurder of ouders: is je kot verzekerd, en door wie?"
+      "Bij een gewone huurwoning is een brandverzekering verplicht. Ook een kot moet goed verzekerd zijn, zegt Wikifin, een site van de overheid over geld. Kijk in je huurcontract wat jij moet regelen. Vraag aan je verhuurder of ouders: is je kot verzekerd, en door wie?"
      ]
     ]
    },
@@ -1090,7 +1090,7 @@
    ],
    "digit": "3",
    "clue": "Op hoeveel manieren kan een kot verzekerd zijn? Schrijf dat cijfer op.",
-   "remember": "Ga je op kot? Vraag hoe het verzekerd is: via je ouders, met een eigen woonverzekering of via de verhuurder. Kijk in je huurcontract en vraag of je spullen gedekt zijn.",
+   "remember": "Ga je op kot? Vraag hoe je kot verzekerd is: via je ouders, met een eigen woonverzekering of via de verhuurder. Kijk in je huurcontract en vraag of je spullen gedekt zijn.",
    "teacherNote": "Vraag niet wie op kot gaat of hoe het gezin verzekerd is.",
    "teacherDetail": "Wikifin (FSMA), Moet je voor een kotstudent een woonverzekering afsluiten? (aangepast op 8 juni 2026, gelezen 23 december 2026): \"Zelfs als de eigenaar van het pand een woonverzekering heeft, blijft je zoon als huurder aansprakelijk voor de schade.\" Drie mogelijkheden: de woonverzekering van de ouders \"als het kind nog bij hen gedomicilieerd is\", een eigen woonverzekering, of de verhuurder sluit een woonverzekering \"met de optie 'afstand van verhaal' tegenover de huurders\" (de verhuurder mag de meerkosten doorrekenen in de huurlasten). \"Vergeet niet om na te gaan of de inboedel van het studentenkot gedekt is bij brand of waterschade. Dat is niet in alle polissen het geval.\" Een gewonde kotgenoot: gedekt door de BA Familiale van de ouders \"als je kind nog bij jou gedomicilieerd is\". Wikifin, BA Familiale: schade \"in het kader van een contractuele relatie\" (zoals een gehuurd huis) is niet gedekt. Verzekeringsplicht: artikel 29 van het Vlaams Woninghuurdecreet (Codex Vlaanderen, gelezen 23 december 2026) verplicht de huurder van een hoofdverblijfplaats (titel II) om \"zijn aansprakelijkheid voor brand en waterschade te verzekeren\". Titel III (studentenhuur, artikel 53 tot 65) verklaart alleen artikel 8, 9, 12, 25 tot 28, 39 en hoofdstuk 5 van titel II (behalve artikel 46 en 50) van toepassing, artikel 29 dus niet. De brochure van Wonen-Vlaanderen over studentenhuurovereenkomsten noemt bij \"Wie is aansprakelijk voor brand?\" artikel 1733 van het Burgerlijk Wetboek (de huurder is aansprakelijk, tenzij hij bewijst dat de brand buiten zijn schuld ontstond; aanvullend recht) en zegt: \"Beide partijen sluiten dan ook best een brandverzekering af.\" Wikifin, kotstudent (zelfde pagina): een studentenverblijf moet, net als de huur van een woning, goed verzekerd zijn. De les zegt daarom niet dat een kot niet verzekerd hoeft te zijn, maar stuurt naar het huurcontract: of en hoe een kot verzekerd moet zijn, staat daar. Of er naast titel III nog een andere wettelijke plicht geldt (Burgerlijk Wetboek, gemeentelijk kotreglement), is niet nagekeken. Twee punten zijn afleidingen, geen citaten, en moeten door een jurist worden nagelezen: de zin \"de familiale betaalt geen schade aan je kot zelf\" en de eerdere lezing van titel III als regeling zonder verzekeringsplicht. De term \"afstand van verhaal\" staat in de brontekst van Wikifin zonder uitleg; daarom staat ze niet in de leerlingtekst.",
    "discuss": [
@@ -1774,12 +1774,12 @@
   "story": [
    "Vrijdag 18 juni 2027. Inge van de infobalie van jeugdhuis De Kaai volgt vandaag een opleiding.",
    "Vier jongeren mailden haar over schade of een rekening van het ziekenhuis. Wie betaalt wat?",
-   "Neem haar balie over en open haar archiefkast voor 00:00. Elke zaak opent één slot."
+   "Neem haar balie over en open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot."
   ],
   "blocks": [
    [
     "Waartoe",
-    "Je betaalt geen schade die een verzekering draagt, en geen supplement dat niet hoeft."
+    "Weet je dit? Dan betaal je niet zelf wat een verzekering draagt, en geen supplement dat niet hoeft."
    ],
    [
     "Eindbaas",
@@ -1824,7 +1824,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.3",
+ "lessonVersion": "1.4",
  "changes": [
   {
    "v": "1.0",
@@ -1845,6 +1845,11 @@
    "v": "1.3",
    "date": "2026-12-23",
    "text": "Korte knoppen in de sorteerpuzzels, de titel breekt niet meer af en het eindscherm heeft geen blok voor de klasstrook meer."
+  },
+  {
+   "v": "1.4",
+   "date": "2026-12-23",
+   "text": "Naleesronde na het inkorten: 7 zinnen hersteld waar een voorwaarde of een gegeven was weggevallen. Alle antwoorden en codes gelijk."
   }
  ],
  "boss": {
