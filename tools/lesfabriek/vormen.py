@@ -16,6 +16,7 @@ import sys, os, re, hashlib, base64, glob
 F = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(F, 'src', 'vormen')
 ENG = os.path.join(F, 'src', 'engine')
+FROZEN = {'route-18-cycli.html.tpl'}  # afwijking 13: made from its own fixed base (tools/structuur-proef); it keeps the forms it was tested with
 KINDS = {  # kind: (source file, begin marker, end marker, anchor to insert before)
     'css': ('vormen.css', '/* ===== E18 vormen v1 begin', '/* ===== E18 vormen v1 end ===== */\n', '</style>'),
     'js': ('vormen.js', '  // ===== E18 vormen v1 begin', '  // ===== E18 vormen v1 end =====\n', '  // ----- Route 18 v1.2 eindbaas'),
@@ -81,7 +82,7 @@ def check():
             continue
         seen += 1
         name = os.path.basename(path)
-        for kind in KINDS:
+        for kind in () if name in FROZEN else KINDS:
             at = block(s, kind)
             if not at:
                 bad.append(f'{name}: {kind} block missing')
