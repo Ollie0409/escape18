@@ -77,7 +77,7 @@
   function cyVoorHtml(c) {
     if (!EX || (c.endAt && c.endAt - now() < EX.minSec * 1000)) return ''; const M = cyM();
     if (c.short && c.tweede !== 'done') { const k = M.steps.findIndex((x, i) => i !== M.shortStep); if (k >= 0 && c.endAt - now() >= 60000) return `<section class="cy-turbo cy-voor" id="cyvoor"><p><b>${esc(CYS.tweedeQ)}${k + 1}.</b></p><button type="button" class="btn esc-go" data-cy="tweede" id="cytweede">${esc(CYS.tweedeGo)}</button></section>`; }
-    if (c.short && !c.rc && M.recall) return '';
+    if (c.short && c.tweede !== 'done') return ''; // a pair in the short form is not ahead
     return `<section class="cy-turbo cy-voor" id="cyvoor"><p>${c.exn ? `${cyExN(c)}${(c.exs || 0) >= EX.cap ? ` ${esc(EX.vol)}` : ''}<small>${esc(EX.maatje)}</small>` : `<b>${esc(EX.titel)}</b> ${esc(EX.zin)}`}</p><button type="button" class="btn esc-go" data-cy="extra" id="cyextra">${esc(c.exn ? EX.nog : EX.knop)}</button></section>`;
   }
   const cyExN = c => `<b class="cy-exn" id="cyexn">+${c.exs || 0} s</b> <span class="cy-exl">voor de eindbaas</span>`, cyExKop = (c, x) => `<p class="cy-turbok"><span>${esc(x)}</span>${cyExN(c)}</p>`;

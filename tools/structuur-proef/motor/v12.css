@@ -26,7 +26,7 @@ html:not(.cy-stem) :is(.cy-zeg,.cy-zegt){display:none!important}
 .cy-kijkk .cy-tg{margin:0 3px 6px;padding:6px 14px;font-size:clamp(20px,3.4vw,26px)}.cy-kijkn{font-weight:700;font-size:18px}.cy-kijk .row{flex-wrap:wrap;align-items:center}
 /* ahead: one card, one prize */
 .cy-voor{border-style:solid;background:var(--warn-soft)}.cy-voor small{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--muted)}.cy-voor b{font-size:1.08em}
-.cy-exn{display:inline-block;padding:4px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font:800 20px/1.1 var(--mono)!important}.cy-exl{font-weight:700}
+.cy-exn{display:inline-block;text-transform:none;letter-spacing:0;padding:4px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font:800 20px/1.1 var(--mono)!important}.cy-exl{font-weight:700}
 .cy-turbok{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.cy-turbok .cy-exl{font:700 15px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}.cy-genq{font-size:clamp(21px,2.6vw,27px)}
 .cy-3.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:720px){.cy-3.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.cy-3.n5>:last-child{grid-column:1/-1}}

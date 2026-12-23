@@ -4570,7 +4570,7 @@
      "kind": "tik",
      "title": "Pas op: een mail voor Fenna",
      "short": "Nepmail",
-     "lead": "Slot open! Eerst nog dit: Fenna stuurt een mail door. 'Moet ik hier inloggen?' Tik de 3 tekens van nep aan. Geen ster, wel belangrijk.",
+     "lead": "Fenna stuurt een mail door. 'Moet ik hier inloggen?' Tik de 3 tekens van nep aan.",
      "head": {
       "kind": "mail",
       "title": "Doorgestuurd door Fenna"

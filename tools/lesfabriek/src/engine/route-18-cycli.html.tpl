@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-iYwf6oGBoAlLBGRV2h4cSQ2QzTCBL2c8NcCAaT2cqUc=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-W9zSBKxc03aV+ADc565KVhmUuoqBEypeOwN+Wh5GPm4=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1185,7 +1185,7 @@ html:not(.cy-stem) :is(.cy-zeg,.cy-zegt){display:none!important}
 .cy-kijkk .cy-tg{margin:0 3px 6px;padding:6px 14px;font-size:clamp(20px,3.4vw,26px)}.cy-kijkn{font-weight:700;font-size:18px}.cy-kijk .row{flex-wrap:wrap;align-items:center}
 /* ahead: one card, one prize */
 .cy-voor{border-style:solid;background:var(--warn-soft)}.cy-voor small{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--muted)}.cy-voor b{font-size:1.08em}
-.cy-exn{display:inline-block;padding:4px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font:800 20px/1.1 var(--mono)!important}.cy-exl{font-weight:700}
+.cy-exn{display:inline-block;text-transform:none;letter-spacing:0;padding:4px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font:800 20px/1.1 var(--mono)!important}.cy-exl{font-weight:700}
 .cy-turbok{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.cy-turbok .cy-exl{font:700 15px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}.cy-genq{font-size:clamp(21px,2.6vw,27px)}
 .cy-3.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:720px){.cy-3.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.cy-3.n5>:last-child{grid-column:1/-1}}
@@ -3856,7 +3856,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function cyVoorHtml(c) {
     if (!EX || (c.endAt && c.endAt - now() < EX.minSec * 1000)) return ''; const M = cyM();
     if (c.short && c.tweede !== 'done') { const k = M.steps.findIndex((x, i) => i !== M.shortStep); if (k >= 0 && c.endAt - now() >= 60000) return `<section class="cy-turbo cy-voor" id="cyvoor"><p><b>${esc(CYS.tweedeQ)}${k + 1}.</b></p><button type="button" class="btn esc-go" data-cy="tweede" id="cytweede">${esc(CYS.tweedeGo)}</button></section>`; }
-    if (c.short && !c.rc && M.recall) return '';
+    if (c.short && c.tweede !== 'done') return ''; // a pair in the short form is not ahead
     return `<section class="cy-turbo cy-voor" id="cyvoor"><p>${c.exn ? `${cyExN(c)}${(c.exs || 0) >= EX.cap ? ` ${esc(EX.vol)}` : ''}<small>${esc(EX.maatje)}</small>` : `<b>${esc(EX.titel)}</b> ${esc(EX.zin)}`}</p><button type="button" class="btn esc-go" data-cy="extra" id="cyextra">${esc(c.exn ? EX.nog : EX.knop)}</button></section>`;
   }
   const cyExN = c => `<b class="cy-exn" id="cyexn">+${c.exs || 0} s</b> <span class="cy-exl">voor de eindbaas</span>`, cyExKop = (c, x) => `<p class="cy-turbok"><span>${esc(x)}</span>${cyExN(c)}</p>`;
