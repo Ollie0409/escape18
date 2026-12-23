@@ -11,12 +11,9 @@ const OUT = process.argv[2] || '/tmp/les-run'; fs.mkdirSync(OUT, { recursive: tr
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/';
 const ONLY = process.argv.slice(3);
 const L = JSON.parse(fs.readFileSync(new URL('../../lesfabriek/src/lesdata/route-18-cycli.json', import.meta.url)));
-const BLOK = d => { try { return JSON.parse(fs.readFileSync(`/home/claude/lessen-fun/structuur-proef/video/stem/briefing-zaak${d}-blokken.json`)).duur; } catch (e) { return null; } };
-// Het bordplan (seconden vanaf minuut 0), zoals bord.html het speelt: video + 10 s gok, missieklok, 10 s slot-onthulling.
-const VID = [1, 2, 3, 4].map(z => BLOK(z) || [123, 116, 106, 95][z - 1]), GOK = 10, REVEAL = 10;
-const plan = { intro: 0, login: 120, startcheck: 240, m: [] }; let t = 360;
-L.cycli.missions.forEach((M, i) => { const b = t + (i ? REVEAL : 0), ms = b + VID[i] + GOK, me = ms + M.sec; plan.m.push({ brief: b, start: ms, end: me }); t = me; });
-plan.kast = t + REVEAL; plan.eindcheck = 30 * 60; plan.eindbaas = 32 * 60; plan.eindscherm = 34 * 60; plan.nabespreken = 35 * 60; plan.strook = 41 * 60; plan.einde = 45 * 60;
+// Het bordplan (seconden vanaf minuut 0): dat van bord-data.js, zoals bord.html het speelt.
+const BD = JSON.parse((t => t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1))(fs.readFileSync(new URL('../../../route-18-cycli/bord-data.js', import.meta.url), 'utf8'))), at = Object.fromEntries(BD.plan.map(p => [p[0], p[1]]));
+const plan = { intro: 0, login: at.login, startcheck: at.startcheck, m: L.cycli.missions.map((M, i) => ({ brief: at[`brief${i + 1}`], start: at[`mis${i + 1}`], end: at[`mis${i + 1}`] + M.sec })), kast: at.kast, eindcheck: at.eindcheck, eindbaas: at.eindbaas, eindscherm: at.eindscherm, berg: at.berg, nabespreken: at.nabespreken, strook: at.strook, einde: at.einde };
 const mm = s => s == null ? '-' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 const browser = await chromium.launch({ channel: 'chrome' });
 const results = {}, events = [], foreign = new Set();
@@ -57,15 +54,15 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
     const cm = await page.evaluate(() => { const x = window.E18_CYCLI.state(); return { cut: x.cutAt, now: Date.now() }; }).then(x => x.cut ? C.now() + (x.cut - x.now) / 1000 : 1e9); T.cutAt = cm;
     await C.adv(Math.min(d, Math.max(0, cm - C.now() + 0.6)), 'kast'); // the screen changes to Tijd! at the cut: the pair reacts then
     if (await cut()) break; for (let d = 0; d < c.length; d++) await page.fill(`#d${d}`, c[d]); await tap(page, 'form[data-form="lock"] button[type="submit"]'); if (k < P.kast - 1) await shot('kast-fout'); }
-  if (!T.tijd) { T.kast = C.now(); await C.adv(4, 'kast open'); await shot('kast-open'); await tap(page, '#opennext'); await C.until(plan.eindcheck, 'wacht op de eindcheck'); }
+  if (!T.tijd) { T.kast = C.now(); await C.adv(4, 'kast open'); await shot('kast-open'); await C.adv(words(await page.evaluate(() => document.querySelector('#app').innerText)) * 60 / P.wpm * 0.6, 'kast open lezen'); if (await page.locator('#opennext').count()) await tap(page, '#opennext'); } // a pair with an open cabinet goes on at once
   T.eindcheck = C.now(); await playCheck(page, L, P.check.end, P, C, 'eind'); T.eindcheckKlaar = C.now();
   const sv = await page.evaluate(() => document.body.dataset.view); T.view = sv;
   T.boss = await playBoss(page, L, P, C, async x => shot(x)); T.bossKlaar = C.now();
-  // the end screen in the order of the lesson (fix 20 Dec 2026): step 1 with the feedback taps, then the class debrief (step 2) at 35:00, Doe het nu (step 3) at 41:00
+  // the end screen in the order of the lesson: step 1 with the feedback taps, the Papierberg at 35:00, the class debrief (step 2) at 36:00, Doe het nu (step 3) at 41:00
   await shot('eindscherm-1'); const rank1 = await page.evaluate(() => (document.getElementById('rankname') || {}).textContent || ''); await C.adv(words(await page.evaluate(() => document.querySelector('#app').innerText)) * 60 / P.wpm * 1.0 + P.think * 3, 'eindscherm 1');
   if (await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').count()) { await tap(page, '[data-act="tap"][data-k="fun"][data-v="4"]'); await tap(page, '[data-act="tap"][data-k="learned"][data-v="4"]'); await C.adv(P.think * 2, 'feedback'); await tap(page, '[data-act="send-pfb"]'); }
   T.eindscherm = C.now(); await shot('eindscherm-1-verstuurd');
-  await C.until(plan.nabespreken, 'wacht op de nabespreking'); await tap(page, '#v13next'); await shot('eindscherm-2-nabespreken');
+  T.punten = await page.evaluate(() => window.E18_CYCLI11.helped()); await C.until(plan.nabespreken, 'Papierberg en nabespreken'); await tap(page, '#v13next'); await shot('eindscherm-2-nabespreken');
   await C.until(plan.strook, 'nabespreken (klas)'); await tap(page, '#v13next'); await shot('eindscherm-3');
 // Doe het nu (version 1.1): two pupils on one laptop. The first reads everything. The second filled the
   // paper slip in the meantime (the board and the screen ask for it) and saw the screen: half the reading and half the thinking. The strong pair does the
@@ -74,14 +71,15 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
   T.doe = [];
   for (const [w, f, A] of [[1, 1, [['route', 'mbo'], ['year', '2027'], ['date', 'apr']]], [2, 0.5, [['route', 'hbo'], ['fix', 'nee'], ['date', 'jan']]]]) {
     for (const [k, v] of A) { await lees('.cy-doebox', f, `doe ${w}: ${k}`); await doe(k, v); }
-    await shot(`doe-${w}-stap`); await lees('.cy-doe', f, `doe ${w}: lezen`); const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), doe('cal')]); await C.adv(P.think * f, `doe ${w}: agenda`); T.ics = (T.ics || []).concat(dl.suggestedFilename());
+    await shot(`doe-${w}-stap`); await lees('.cy-doe', f, `doe ${w}: lezen`);
     if (P.wpm > 150) { await C.adv(45, `doe ${w}: de stap op de site`); await doe('state', 'gedaan'); } else { await C.adv(P.think * f, `doe ${w}: later`); await doe('state', 'dag'); await C.adv(P.think * f, `doe ${w}: dag`); await tap(page, '[data-doe="when"]'); }
-    T.doe.push(C.now()); await shot(`doe-${w}-kaart`); if (w === 1) { await C.adv(P.think, 'wissel'); await doe('next'); }
+    await lees('.cy-doecard', f, `doe ${w}: kaart`); const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), doe('cal')]); T.ics = (T.ics || []).concat(dl.suggestedFilename()); T.doe.push(C.now()); await shot(`doe-${w}-kaart`); if (w === 1) { await C.adv(P.think, 'wissel'); await doe('next'); }
   }
   T.plankaart = C.now();
   await C.adv(20, 'versturen');
   const st = await page.evaluate(() => ({ rank: (document.getElementById('rankname') || {}).textContent }));
   results[key] = { persona: P.name, H, T, errors: errs, log, rank: rank1 || st.rank, overflow: await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1) };
+  console.log(`${key}: startcheck ${mm(T.startcheckKlaar)}; sloten ${T.m.map(m => (m.short ? 'kort ' : '') + m.lock).join(', ')}; kast ${mm(T.kast)}; eindcheck ${mm(T.eindcheck)} tot ${mm(T.eindcheckKlaar)}; eindbaas ${T.boss.items} vragen tot ${mm(T.bossKlaar)}; stap 1 ${mm(T.eindscherm)}; doe het nu ${T.doe.map(mm).join(' en ')}; fouten ${errs.length}`);
   await ctx.close();
 }
 await browser.close();
@@ -92,13 +90,13 @@ const rows = [];
 for (const [k, R] of Object.entries(results)) {
   const T = R.T; rows.push(`\n${R.persona}: rang ${R.rank || '-'}, fouten in de console ${R.errors.length}, zijwaarts scrollen ${R.overflow ? 'JA' : 'nee'}`);
   rows.push(`  startcheck klaar ${mm(T.startcheckKlaar)} (plan klaar uiterlijk 6:00)`);
-  T.m.forEach((m, i) => rows.push(`  missie ${i + 1}: start ${mm(plan.m[i].start)}, klaar ${m.timeUp ? 'nee, tijd op (slot half open)' : mm(m.klaar)}, bordklok tot ${mm(plan.m[i].end)}; terugkijken ${m.peeks}; turbo ${m.turbo ? 'ja' : 'nee'}; slot ${m.lock}`));
+  T.m.forEach((m, i) => rows.push(`  missie ${i + 1}: start ${mm(plan.m[i].start)}, klaar ${m.timeUp ? 'nee, tijd op (slot half open)' : mm(m.klaar)}, bordklok tot ${mm(plan.m[i].end)}; ${m.short ? 'kort; ' : ''}terugkijken ${m.peeks}; turbo ${m.turbo ? 'ja' : 'nee'}; spoedzaken ${m.spoed || 0}; slot ${m.lock}`));
   rows.push(`  kast ${T.kast != null ? 'open ' + mm(T.kast) : 'niet open, Tijd! ' + mm(T.tijd)} (afkap laptop ${mm(T.cutAt)}; bord ${mm(plan.kast)} tot ${mm(plan.eindcheck)}) · eindcheck ${mm(T.eindcheck)} tot ${mm(T.eindcheckKlaar)} (bord vanaf ${mm(plan.eindcheck)})`);
-  rows.push(`  eindbaas klaar ${mm(T.bossKlaar)} (${T.boss.items} vragen; plan 32:00 tot 34:00) · eindscherm stap 1 met feedback klaar ${mm(T.eindscherm)} (moet uiterlijk 35:00) · nabespreken 35:00 · Doe het nu vanaf 41:00: leerling 1 klaar ${mm(T.doe[0])}, leerling 2 klaar ${mm(T.doe[1])} (bord sluit om 45:00)`);
+  rows.push(`  eindbaas klaar ${mm(T.bossKlaar)} (${T.boss.items} vragen; plan ${mm(plan.eindbaas)} tot ${mm(plan.eindscherm)}; geholpen ${T.punten}) · eindscherm stap 1 met feedback klaar ${mm(T.eindscherm)} (moet uiterlijk 35:00) · Papierberg 35:00, nabespreken 36:00 · Doe het nu vanaf 41:00: leerling 1 klaar ${mm(T.doe[0])}, leerling 2 klaar ${mm(T.doe[1])} (bord sluit om 45:00)`);
 }
 const txt = `Plan (bord): ${plan.m.map((m, i) => `briefing ${i + 1} ${mm(m.brief)}, missie ${i + 1} ${mm(m.start)} tot ${mm(m.end)}`).join('; ')}; kast ${mm(plan.kast)}; eindcheck ${mm(plan.eindcheck)}.` + rows.join('\n')
   + `\nbedekte knoppen (klik ging via het element zelf): ${OVERLAP.length ? [...new Set(OVERLAP)].join('; ') : 0}` + `\n\nevents opgevangen: ${events.length} (${[...new Set(events.map(e => e.type))].join(', ')}); versie ${[...new Set(events.map(e => e.version))].join(', ')}; verzoeken naar buiten (geblokkeerd): ${foreign.size ? [...foreign].join(' ') : 0}`;
 fs.writeFileSync(`${OUT}/tijden.txt`, txt + '\n'); fs.writeFileSync(`${OUT}/resultaat.json`, JSON.stringify({ plan, results, foreign: [...foreign] }, null, 1));
 console.log(txt);
-const laat = Object.entries(results).flatMap(([k, R]) => [R.T.eindscherm > plan.nabespreken ? `${k}: stap 1 van het eindscherm klaar om ${mm(R.T.eindscherm)}, na 35:00` : '', R.T.doe[1] > plan.einde ? `${k}: Doe het nu klaar om ${mm(R.T.doe[1])}, na 45:00` : '', R.errors.length ? `${k}: console ${R.errors[0]}` : '', R.overflow ? `${k}: zijwaarts scrollen` : ''].filter(Boolean));
+const laat = Object.entries(results).flatMap(([k, R]) => [R.T.eindscherm > plan.berg ? `${k}: stap 1 van het eindscherm klaar om ${mm(R.T.eindscherm)}, na 35:00` : R.T.boss.items < 4 ? `${k}: ${R.T.boss.items} vragen van de eindbaas` : R.T.kast == null ? `${k}: de kast niet open` : '', R.T.doe[1] > plan.einde ? `${k}: Doe het nu klaar om ${mm(R.T.doe[1])}, na 45:00` : '', R.errors.length ? `${k}: console ${R.errors[0]}` : '', R.overflow ? `${k}: zijwaarts scrollen` : ''].filter(Boolean));
 console.log(laat.length ? 'TE LAAT: ' + laat.join(' | ') : 'tijdmodel: OK (stap 1 van het eindscherm voor 35:00, Doe het nu voor 45:00)'); process.exitCode = laat.length || foreign.size ? 1 : 0;

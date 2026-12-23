@@ -52,6 +52,7 @@ dash = re.compile('[\u2013\u2014]'); files = ['tools/lesfabriek/src/lesdata/rout
 d = [f for f in files if dash.search(open(f'{REPO}/{f}', encoding='utf-8').read())]; print('5. gedachtestreepjes:', d or 0); bad += d
 # 6. a merge adds only this lesson
 ref = 'origin/main' if run(['git', 'rev-parse', '--verify', '-q', 'origin/main'])[0] == 0 else 'main'
+mb = run(['git', 'merge-base', 'HEAD', ref]); ref = mb[1][0][:7] if mb[0] == 0 and mb[1] else ref  # what this branch adds, not what main got since
 rc, changed = run(['git', 'diff', '--name-status', ref, '--'])
 rc2, untracked = run(['git', 'ls-files', '--others', '--exclude-standard'])
 OWN = ('route-18-cycli/', 'route-18-cycli-v10/', 'tools/structuur-proef/'); OWNF = {'tools/lesfabriek/src/engine/route-18-cycli.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-cycli.json',

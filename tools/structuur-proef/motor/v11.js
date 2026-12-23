@@ -1,16 +1,17 @@
   // ===== Route 18 cycli v1.1 begin (concept-afwijking 13, versie 1.1, 23 Dec 2026): only with the lesson fields named below =====
-  // ----- Doe het nu (cycli.doe): step 3 of the end screen. Each pupil of the pair takes one real step for the own route in about 2 minutes: route,
-  // numerus fixus (hbo and universiteit), exam year, the own date from memory, that day in the own calendar as an .ics file made here (no server, no
-  // name, never a past date), one action with an address from the lesson sources, then Gedaan or a day. Nothing is sent or logged: the answers are
-  // in run.doe (this tab only, as the plan card of v1.3: endSave). The dates and the past-date rules are those of v1.3 (v13Reg, v13.transfer).
+  // ----- Doe het nu (cycli.doe): step 3 of the end screen in this lesson. Version 1.3 has the same idea in 8 minutes (four forms per pupil, v13Step3); here
+  // the lesson has 4 minutes for the pair, so each pupil answers with single taps: route (also tussenjaar and weet ik nog niet, which v1.3 lacks), numerus
+  // fixus, exam year, the own last day from memory, one action on an official site, then Gedaan or a day. The dates and the past-date rules (v13Reg), the
+  // calendar helpers (v13IcsE, v13Fold, v13Day), the QR code and the card are those of v1.3. Nothing is sent or logged: the answers are in run.doe, in
+  // this tab only (endSave).
   const DOE = CY && XC.doe && Array.isArray(XC.doe.routes) ? XC.doe : null;
   const DOES = {
     again: 'Opnieuw kiezen', chips: 'Gekozen', year: y => `examen in ${y}`, fix: { ja: 'numerus fixus', nee: 'geen numerus fixus', weet: 'numerus fixus: weet ik niet' },
-    lastDay: d => `Jouw laatste dag: ${d}.`, ok: 'Goed!', no: 'Niet helemaal.', cal: d => `Zet ${d.replace(/^\S+ /, '')} in mijn agenda`, calAgain: 'Maak het bestand opnieuw', calDone: 'Agendabestand gemaakt. Open het: dan staat de dag in je agenda.',
-    calHelp: 'Een bestand zonder je naam. Of typ de dag zelf in je agenda.', calNone: 'Je laatste dag is voorbij. Kies hieronder een dag om te bellen of te mailen.',
-    done: 'Gedaan!', later: 'Ik doe het later', pick: 'Welke dag?', other: 'Of kies zelf een dag', today: 'vandaag', calStep: d => `Zet ${d.replace(/^\S+ /, '')} ook in mijn agenda`,
+    lastDay: d => `Jouw laatste dag: ${d}.`, ok: 'Goed!', no: 'Niet helemaal.', calAgain: 'Maak het bestand opnieuw', calDone: 'Gemaakt. Open mijn-stap.ics: dan staat het in je agenda.',
+    calHelp: 'Een bestand zonder je naam, met een melding vooraf.', qr: 'Liever op je telefoon? Toon de QR-code',
+    done: 'Gedaan!', later: 'Ik doe het later', pick: 'Welke dag?', other: 'Of kies zelf een dag', today: 'vandaag',
     late: d => `Let op: dat is na jouw laatste dag (${d}).`, past: 'Die dag is al voorbij. Kies vandaag of later.', cardH: 'Mijn stap na Route 18', cardDone: 'gedaan in de les', cardOn: d => `op ${d}`, cardLast: d => `Laatste dag om je aan te melden: ${d}`, cardFirst: d => `Eerste aanmelddatum om te weten: ${d}`,
-    next: 'Nu je maatje', edit: 'Aanpassen', slip: 'Geen tijd meer? Schrijf je stap en je dag op je papieren strookje.', slip2: 'Schrijf je stap en je dag ook op je papieren strookje.', newTab: ' (opent in een nieuw tabblad)', page: 'Pagina:'
+    next: 'Nu je maatje', edit: 'Aanpassen', slip: 'Geen tijd meer? Schrijf je stap en je dag op je papieren strookje.', slip2: 'Schrijf je stap en je dag ook op je papieren strookje.', newTab: ' (opent in een nieuw tabblad)', calBtn: 'Zet in mijn agenda', result: 'Jullie uitslag bekijken', helped: n => `${n === 1 ? 'leerling' : 'leerlingen'} geholpen bij de eindbaas`
   };
   const doeSt = () => { const r = run(); return r.doe || (r.doe = { n: 0, a: [{}, {}] }); }, doeA = () => { const d = doeSt(); return d.a[d.n] || (d.a[d.n] = {}); };
   const doeStudy = a => a.route === 'hbo' || a.route === 'uni', doeStep = a => DOE.steps[doeStudy(a) && a.fix === 'ja' ? 'fix' : doeStudy(a) && a.fix === 'weet' ? 'weet' : a.route];
@@ -26,35 +27,32 @@
     return { tr: f.tr, when: f.w, past: false, today: +f.w.dt === +td, cal: f.w, kind: a.route };
   }
   const doeDay = dt => v13Ymd(dt.getFullYear(), [dt.getMonth() + 1, dt.getDate()]), doeIsoDay = iso => { const [y, m, d] = String(iso).split('-').map(Number); return v13Ymd(y, [m, d]); };
-  // ----- the calendar file (RFC 5545): one all-day event, a reminder at 9.00 some days before (never one that is already past), no name, no class code -----
-  function cyIcs(ev) { // { dt, title, text, url, uid }
-    if (!ev || !(ev.dt instanceof Date) || ev.dt < v13Today()) return null;
-    const p2 = n => String(n).padStart(2, '0'), ymd = d => `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`, tx = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-    const enc = new TextEncoder(), fold = l => { let out = '', cur = 0; for (const ch of l) { const n = enc.encode(ch).length; if (cur + n > 74) { out += '\r\n '; cur = 1; } out += ch; cur += n; } return out; };
-    const days = Math.round((ev.dt - v13Today()) / 864e5), n = [14, 7, 1].find(k => days > k), end = new Date(ev.dt.getFullYear(), ev.dt.getMonth(), ev.dt.getDate() + 1);
-    const L0 = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Escape 18//Route 18//NL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:${ev.uid}@escape18`, `DTSTAMP:${new Date(now()).toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
-      `DTSTART;VALUE=DATE:${ymd(ev.dt)}`, `DTEND;VALUE=DATE:${ymd(end)}`, `SUMMARY:${tx(ev.title)}`, `DESCRIPTION:${tx(ev.text + (ev.url ? '\n' + ev.url : ''))}`, 'TRANSP:TRANSPARENT'];
-    if (n) L0.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${tx(ev.title)}`, `TRIGGER:-P${n > 1 ? (n - 1) + 'D' : ''}T15H`, 'END:VALARM');
-    return L0.concat(['END:VEVENT', 'END:VCALENDAR', '']).map(fold).join('\r\n');
+  // ----- the calendar file: the own last day (never one that is past; two weeks and two days before at four in the afternoon) and the day of the step (the
+  // day before and the day itself at four). All-day events, no name, no class code; a reminder that would already be past is left out. -----
+  function doeEvents(a) {
+    const s = doeStep(a), f = doeInfo(a), td = v13Today(), out = []; if (f && f.cal && !(f.cal.dt < td)) { const open = f.kind === 'gap' || f.kind === 'nog';
+      out.push({ dt: f.cal.dt, title: (open ? DOE.calOpen : DOE.cal)[f.tr], text: DOE.why[f.tr] + ' Controleer de dag bij de opleiding.', al: [['-P13DT8H', 13], ['-P1DT8H', 1]] }); }
+    if (a.state === 'dag' && a.when) { const d = doeIsoDay(a.when).dt; if (!(d < td)) out.push({ dt: d, title: 'Mijn stap: ' + s.card, text: s.do + ' ' + doeUrl(s), al: [['-PT8H', 0], ['PT16H', -1]] }); }
+    return out;
   }
-  const doeUid = () => { const u = new Uint8Array(8); crypto.getRandomValues(u); return [...u].map(x => x.toString(16).padStart(2, '0')).join(''); };
-  function doeEvent(a, which) { // which: 'last' (the own last day) or 'step' (the day chosen for the step)
-    const s = doeStep(a), src = (L.sources || {})[s.src] || {}, u = a.uid || (a.uid = doeUid());
-    if (which === 'step') return a.when ? { dt: doeIsoDay(a.when).dt, title: 'Mijn stap: ' + s.card, text: s.do, url: src.url, uid: u + '-2' } : null;
-    const f = doeInfo(a); if (!f || !f.cal) return null; const open = f.kind === 'gap' || f.kind === 'nog';
-    return { dt: f.cal.dt, title: (open ? DOE.calOpen : DOE.cal)[f.tr], text: DOE.why[f.tr] + ' Controleer de dag bij de school.', url: ((L.sources || {})[{ mbo: 'kmAanmelden', fix: 'roFixus', bach: 'skAanmelden' }[f.tr]] || {}).url, uid: u + '-1' };
+  function cyIcs(a) {
+    const ev = doeEvents(a); if (!ev.length) return null; const uid = a.uid || (a.uid = LOG.newSession().toLowerCase()), st = new Date(now()).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), td = v13Today();
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Escape 18//Route 18//NL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'].concat(...ev.map((x, i) => { const left = Math.round((x.dt - td) / 864e5);
+      return ['BEGIN:VEVENT', `UID:${uid}-${i}@escape18`, 'DTSTAMP:' + st, 'DTSTART;VALUE=DATE:' + v13Day(x.dt), 'DTEND;VALUE=DATE:' + v13Day(new Date(x.dt.getFullYear(), x.dt.getMonth(), x.dt.getDate() + 1)), 'SUMMARY:' + v13IcsE(x.title), 'DESCRIPTION:' + v13IcsE(x.text), 'TRANSP:TRANSPARENT']
+        .concat(...x.al.filter(([, d]) => left > d + 1 || (d < 0 && left > 0)).map(([tr]) => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + v13IcsE(x.title), 'TRIGGER:' + tr, 'END:VALARM']), ['END:VEVENT']); }), ['END:VCALENDAR']).map(v13Fold).join('\r\n') + '\r\n';
   }
-  function doeSave(which) {
-    const a = doeA(), ev = doeEvent(a, which), ics = cyIcs(ev); if (!ics) return; const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })), x = document.createElement('a');
-    x.href = url; x.download = `route-18-${which === 'step' ? 'mijn-stap' : 'aanmelden'}-${v13Iso(ev.dt)}.ics`; x.hidden = true; document.body.appendChild(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
-    a[which === 'step' ? 'cal2' : 'cal'] = true; v13Snd('right'); render(which === 'step' ? '#cydcal2' : '#cydcal', true); cyLive(DOES.calDone);
+  function doeSave() {
+    const a = doeA(), ics = cyIcs(a); if (!ics) return; const u = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })), x = document.createElement('a');
+    x.href = u; x.download = 'mijn-stap.ics'; x.hidden = true; document.body.appendChild(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); a.cal = true; v13Snd('unlock'); render('#cydcal', true); cyLive(DOES.calDone);
   }
+  function doeQr(a) { const x = doeEvents(a).slice(-1)[0]; if (!x || !QR) return ''; const e = new Date(x.dt.getFullYear(), x.dt.getMonth(), x.dt.getDate() + 1), M = QR.qr(['BEGIN:VEVENT', 'SUMMARY:' + v13IcsE(x.title), 'DTSTART;VALUE=DATE:' + v13Day(x.dt), 'DTEND;VALUE=DATE:' + v13Day(e), 'END:VEVENT'].join('\n')), n = M ? M.length + 8 : 0;
+    return M ? `<details class="cy-more" id="cydqr"><summary>${esc(DOES.qr)}</summary><div class="v13-qr"><svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(t('v13QrL'))}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${QR.qrPath(M)}" fill="#000"/></svg></div></details>` : ''; }
   // ----- the view -----
-  const doeHost = src => String(src.url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''), doePage = src => String(src.name || '').replace(/^[^,]*,\s*/, ''); // the site, and the title of the page there
+  const doeUrl = s => String(s.url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   function doeCard(a, who) {
-    const s = doeStep(a), f = doeInfo(a), src = (L.sources || {})[s.src] || {}, R = DOE.routes.find(x => x[0] === a.route) || [, ''], open = f && (f.kind === 'gap' || f.kind === 'nog');
+    const s = doeStep(a), f = doeInfo(a), R = DOE.routes.find(x => x[0] === a.route) || [, ''], open = f && (f.kind === 'gap' || f.kind === 'nog');
     return `<div class="plan-out v13-card cy-doecard" id="cydcard${who}" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(DOES.cardH)} · ${esc(R[1])}</p><p class="v13-card-a"><b>${esc(s.card)}</b></p>
-      <p class="v13-card-d">${a.state === 'gedaan' ? `✓ ${esc(DOES.cardDone)}` : esc(DOES.cardOn(doeIsoDay(a.when).txt))}</p>${f && f.cal ? `<p class="v13-card-x">${esc((open ? DOES.cardFirst : DOES.cardLast)(f.cal.txt))}${open ? ` (${esc(DOE.short[f.tr])})` : ''}</p>` : ''}<p class="v13-card-x cy-url">${esc(doeHost(src))}: ${esc(doePage(src))}</p><p class="v13-card-h">${esc(t('v13PlanHome'))}</p></div>`;
+      <p class="v13-card-d">${a.state === 'gedaan' ? `✓ ${esc(DOES.cardDone)}` : esc(DOES.cardOn(doeIsoDay(a.when).txt))}</p>${f && f.cal ? `<p class="v13-card-x">${esc((open ? DOES.cardFirst : DOES.cardLast)(f.cal.txt))}${open ? ` (${esc(DOE.short[f.tr])})` : ''}</p>` : ''}<p class="v13-card-x cy-url">${esc(doeUrl(s))}</p><p class="v13-card-h">${esc(t('v13PlanHome'))}</p></div>`;
   }
   function doeDate(a) {
     const f = doeInfo(a), P = (X13.transfer || {}).past || {}, K = (X13.transfer || {}).key || {}; if (!f) return '';
@@ -72,26 +70,28 @@
   function doeBody(a) {
     const X = X13.transfer || {}, q = doeAsk(a);
     if (q) return `<h2 class="cy-doeq" id="cydq" tabindex="-1">${esc({ route: DOE.qRoute, fix: DOE.qFix, year: DOE.qYear, date: DOE.qDate }[q])}</h2>${q === 'fix' ? `<p class="cy-sub">${esc(DOE.fixHelp)}</p>` : ''}${doeOpts(q, q === 'route' ? DOE.routes : q === 'fix' ? DOE.fix : q === 'year' ? (X.years || []).map(y => [String(y), String(y)]) : (X.dates || []).map(d => [d[0], d[1]]))}`;
-    const s = doeStep(a), src = (L.sources || {})[s.src] || {}, f = doeInfo(a);
+    const s = doeStep(a);
     const days = a.state === 'dag' ? `<div class="cy-doepick"><p id="cydpick" tabindex="-1"><b>${esc(DOES.pick)}</b></p>${doeOpts('when', doePicks(a), a.when || '', true)}<label class="cy-doeown" for="cydwhen">${esc(DOES.other)} <input type="date" id="cydwhen" min="${v13Iso(v13Today())}" max="2030-12-31" value="${esc(a.when || '')}" autocomplete="off"></label>${a.err ? `<p class="err" role="alert" id="cyderr" tabindex="-1">${esc(DOES.past)}</p>` : ''}</div>` : '';
-    return `<ol class="cy-doe"><li><h2>${esc(DOE.calH)}</h2>${doeDate(a)}${f && f.cal ? `<button type="button" class="btn${a.cal ? ' ghost' : ' esc-go'}" data-doe="cal" id="cydcal">${esc(a.cal ? DOES.calAgain : DOES.cal(f.cal.txt))}</button><p class="note" id="cydcaln">${a.cal ? '✓ ' + esc(DOES.calDone) : esc(DOES.calHelp)}</p>` : `<p class="note">${esc(DOES.calNone)}</p>`}</li>
-      <li><h2>${esc(DOE.doH)}</h2><p class="cy-doedo">${esc(s.do)}</p><p class="cy-url"><a href="${esc(src.url || '')}" target="_blank" rel="noopener noreferrer" id="cydurl">${esc(doeHost(src))}<span class="sr">${esc(DOES.newTab)}</span></a> <small>${esc(DOES.page)} ${esc(doePage(src))}</small></p></li>
+    return `<ol class="cy-doe"><li><h2>${esc(DOE.calH)}</h2>${doeDate(a)}</li>
+      <li><h2>${esc(DOE.doH)}</h2><p class="cy-doedo">${esc(s.do)}</p><p class="cy-url"><a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" id="cydurl">${esc(doeUrl(s))}<span class="sr">${esc(DOES.newTab)}</span></a></p></li>
       <li><h2>${esc(DOE.okH)}</h2>${doeOpts('state', [['gedaan', DOES.done], ['dag', DOES.later]], a.state || '')}${days}</li></ol>`;
   }
   function cyDoeView(r) {
     const d = doeSt(), a = doeA(), q = doeAsk(a), made = a.made && !q, chips = [a.route ? (DOE.routes.find(x => x[0] === a.route) || [, ''])[1] : '', a.fix && doeStudy(a) ? DOES.fix[a.fix] : '', a.year ? DOES.year(a.year) : ''].filter(Boolean);
     const other = d.a.map((x, i) => x && x.made && i !== d.n ? doeCard(x, i + 1) : '').join(''); // the card of the other pupil goes under the task of this one
     const f = made ? doeInfo(a) : null, late = made && a.state === 'dag' && f && f.kind === 'own' && !f.past && a.when > v13Iso(f.when.dt);
-    const main = made ? `${late ? `<p class="cy-doelate" id="cydlate"><b>${esc(DOES.late(f.when.txt))}</b></p>` : ''}<div class="row">${d.n === 0 && !(d.a[1] || {}).made ? `<button type="button" class="btn esc-go" data-doe="next" id="cydnext">${esc(DOES.next)}</button>` : ''}${a.state === 'dag' ? `<button type="button" class="btn ghost" data-doe="cal2" id="cydcal2">${esc(a.cal2 ? DOES.calAgain : DOES.calStep(doeIsoDay(a.when).txt))}</button>` : ''}<button class="btn ghost" data-act="print-plan">${esc(t('v13PlanPrint'))}</button><button type="button" class="btn ghost" data-doe="edit">${esc(DOES.edit)}</button></div>`
-      : `${chips.length ? `<p class="cy-doechips"><span class="sr">${esc(DOES.chips)}: </span>${chips.map(x => `<span>${esc(x)}</span>`).join('')}<button type="button" class="btn ghost small" data-doe="again">${esc(DOES.again)}</button></p>` : ''}${doeBody(a)}`;
+    const nx = d.n === 0 && !(d.a[1] || {}).made, ev = made && doeEvents(a).length;
+    const main = made ? `${late ? `<p class="cy-doelate" id="cydlate"><b>${esc(DOES.late(f.when.txt))}</b></p>` : ''}${ev ? `<div class="row"><button type="button" class="btn${a.cal ? ' ghost' : ' esc-go'}" data-doe="cal" id="cydcal">${esc(a.cal ? DOES.calAgain : DOES.calBtn)}</button>${nx ? `<button type="button" class="btn${a.cal ? ' esc-go' : ''}" data-doe="next" id="cydnext">${esc(DOES.next)}</button>` : ''}</div><p class="note" id="cydcaln">${a.cal ? '✓ ' + esc(DOES.calDone) : esc(DOES.calHelp)}</p>${doeQr(a)}` : nx ? `<div class="row"><button type="button" class="btn esc-go" data-doe="next" id="cydnext">${esc(DOES.next)}</button></div>` : ''}
+      <div class="row"><button class="btn ghost small" data-act="print-plan">${esc(t('v13PlanPrint'))}</button><button type="button" class="btn ghost small" data-doe="edit">${esc(DOES.edit)}</button></div>`
+      : `${chips.length && !q ? `<p class="cy-doechips"><span class="sr">${esc(DOES.chips)}: </span>${chips.map(x => `<span>${esc(x)}</span>`).join('')}<button type="button" class="btn ghost small" data-doe="again">${esc(DOES.again)}</button></p>` : ''}${doeBody(a)}`;
     const take = `<details class="card esc-wide esc-take v13-take"><summary>${esc(t('v13TakeH'))}</summary><ul>${L.rooms.filter(R => remText(R)).map(R => `<li>${esc(remText(R))}</li>`).join('')}</ul></details>`;
     return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(DOE.h)}</h1><p class="cy-doewho"><b id="cydwho">${esc(DOE.who[d.n])}</b> ${!made ? esc(DOE.lead[d.n]) : ''}</p>
       <section class="card esc-wide print-me cy-doebox" aria-labelledby="v13endh">${made ? doeCard(a, d.n + 1) + main + other : main + other}</section><p class="note" id="cydslip">${esc(made ? DOES.slip2 : DOES.slip)}</p><p class="note v13-local">${esc(t('v13Local'))}</p>${take}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}${SPEELTEST ? playCard(r) : ''}`;
   }
-  function doeMade() { const a = doeA(), id = '#cydcard' + (doeSt().n + 1); a.err = ''; a.cal2 = false; a.made = true; v13Snd('unlock'); render(id, true); inView(id); } // one tap on Gedaan or on a day finishes the step
+  function doeMade() { const a = doeA(), id = '#cydcard' + (doeSt().n + 1); a.err = ''; a.cal = false; a.made = true; v13Snd('unlock'); render(id, true); inView(id); } // one tap on Gedaan or on a day finishes the step
   document.addEventListener('click', e => {
     if (!DOE || S.view !== 'win' || !S.run) return; const b = e.target.closest && e.target.closest('[data-doe]'); if (!b) return; const k = b.dataset.doe, v = b.dataset.v, d = doeSt(), a = doeA();
-    if (k === 'cal' || k === 'cal2') return doeSave(k === 'cal2' ? 'step' : 'last');
+    if (k === 'cal') return doeSave();
     if (k === 'again') { d.a[d.n] = {}; // also the exam year
        return render('#cydq', true); }
     if (k === 'next') { d.n = 1; if (!d.a[1].year && d.a[0].year) d.a[1].year = d.a[0].year; /* the same class, so the same exam year; Opnieuw kiezen changes it */ render('#v13endh'); return inView('#cydwho'); }
@@ -102,15 +102,18 @@
   });
   document.addEventListener('change', e => { const x = e.target; if (!DOE || S.view !== 'win' || !S.run || !x || x.id !== 'cydwhen') return; const a = doeA(), v = String(x.value || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
     if (v < v13Iso(v13Today())) { a.when = ''; a.err = 'past'; return render('#cyderr', true); } a.when = v; doeMade(); });
-  // ----- Klas tegen de eindbaas (cycli.klasbaas): the number a pair holds up for the board. The pupils it helped in the boss (best play); without a boss
-  // its stars; at least 1, so every pair counts. On the end screen after the feedback (step 1) and on step 2. Not sent, and never compared.
-  const KB = CY && XC.klasbaas ? XC.klasbaas : null;
-  function cyHelpKeep() { const r = S.run; if (KB && r && BS && BS.last && (BS.last.helped || 0) > (r.cyHelp || 0)) r.cyHelp = BS.last.helped; }
-  function cyClassLine(r) {
-    if (!KB) return ''; cyHelpKeep(); const X = KB.leerling, st = Math.floor(v12Pts(r)), h = r.cyHelp || 0, n = h || st || 1;
-    return `<section class="card esc-wide cy-classn" id="cyclassn"><p><b>${esc(v13Fill(X.h, { n }))}</b></p><p>${esc(h ? v13Fill(X.help, { n: h }) : st ? X.ster : X.mee)} ${esc(X.op)}</p></section>`;
+  // ----- step 1 of the end screen, short: the feedback and the class points in one look, the result of the pair folded under it. Every pair, also the slowest,
+  // has sent its feedback before the class minute at 35:00 (time model of run-les.mjs). The parts are those of v1.3. -----
+  function cyStep1(r) {
+    const h = r.helped || 0, full = v13Step1(r), box = document.createElement('div'); box.innerHTML = full; const take = q => { const e = box.querySelector(q); if (!e) return ''; e.remove(); return e.outerHTML; };
+    const fb = take('.v13-fb'); take('#v13klas'); take('h1'); take('#stopnote');
+    const klas = `<section class="card esc-wide v13-klas" id="cyhelp"><p class="v13-klasn"><b>${h}</b><span>${esc(DOES.helped(h))}</span></p></section>`;
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(r.stopped === 'skip' ? t('roomsDone') : t('won'))}</h1><div class="v13-cols"><div class="v13-col">${fb || ''}</div><div class="v13-col">${klas}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details></div></div>`;
   }
-  const cyT11 = t1 => (k, ...a) => DOE && k === 'v13StepNames' ? t1(k, ...a).slice(0, 2).concat([DOE.step]) : t1(k, ...a);
+  // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
+  // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----
+  function cyLose() { const x = v13Dbl() ? Math.min(BS.score, (BOSS.points || 10) * bossMult() * 2) : 0; BS.score -= x; BS.lost = x; }
+  const cyT11 = t1 => (k, ...a) => k === 'v13DblRule' ? `Eindsprint: in de laatste ${a[0]} seconden en bij de laatste ${a[1]} leerlingen tellen punten dubbel. Fout? Dan gaan die punten eraf.` : t1(k, ...a);
   if (CY) t = cyT11(t);
-  if (CY) window.E18_CYCLI11 = Object.freeze({ classN: () => { const e = document.querySelector('#cyclassn b'); return e ? Number(e.textContent.replace(/\D/g, '')) : null; }, doe: () => JSON.parse(JSON.stringify((S.run && S.run.doe) || null)), info: a => { const f = DOE && doeInfo(a); return f && { tr: f.tr, kind: f.kind, past: f.past, when: f.when.txt, cal: f.cal ? v13Iso(f.cal.dt) : null }; }, ics: (a, w) => DOE ? cyIcs(doeEvent(Object.assign({}, a), w || 'last')) : null }); // tests only; nothing is sent
+  if (CY) window.E18_CYCLI11 = Object.freeze({ doe: () => JSON.parse(JSON.stringify((S.run && S.run.doe) || null)), info: a => { const f = DOE && doeInfo(a); return f && { tr: f.tr, kind: f.kind, past: f.past, when: f.when.txt, cal: f.cal ? v13Iso(f.cal.dt) : null }; }, ics: a => DOE ? cyIcs(Object.assign({}, a)) : null, dbl: () => v13Dbl(), helped: () => { const e = document.querySelector('#cyhelp b'); return e ? Number(e.textContent) : null; } }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.1 end =====

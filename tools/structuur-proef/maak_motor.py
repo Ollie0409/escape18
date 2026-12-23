@@ -20,14 +20,14 @@ MOTOR = ['cycli', 'v11']  # motor/<naam>.js en .css, in deze volgorde: het blok 
 HAKEN = [
     ('<meta http-equiv="Content-Security-Policy"', '<meta name="robots" content="noindex, nofollow">\n<meta http-equiv="Content-Security-Policy"'),
     ('<title>@@E18_TITLE@@ · Escape 18</title>', '<title>@@E18_TITLE@@ · Gok, kijk, doe · Escape 18</title>'),
-    ("const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro'];", "const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro', 'brief', 'mis']; // cycli: brief and mis"),
-    ("const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro'];", "const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'brief', 'mis'];"),
-    ("+ (RAW.v13 ? '/v13' : '');", "+ (RAW.v13 ? '/v13' : '') + (RAW.cycli ? '/cycli' : '');"),
-    ("if ((d.view === 'q' && !r.q) || (d.view === 'clue' && !r.clue) || (d.view === 'check' && !RAW.check)) continue;",
-     "if ((d.view === 'q' && !r.q) || (d.view === 'clue' && !r.clue) || (d.view === 'check' && !RAW.check)) continue;\n      if ((d.view === 'brief' || d.view === 'mis') && !(r.cy && Array.isArray(r.cyLock))) continue; // cycli"),
+    ("const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro', 'call'];", "const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro', 'call', 'brief', 'mis']; // cycli: brief and mis;"),
+    ("const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'call'];", "const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'call', 'brief', 'mis'];"),
+    ("+ (RAW.v13 ? '/v13' + (RAW.v13.build || '') : '');", "+ (RAW.v13 ? '/v13' + (RAW.v13.build || '') : '') + (RAW.cycli ? '/' + RAW.lessonVersion : '');"),
+    ("|| (d.view === 'call' && !((RAW.rooms[r.ri].v13 || {}).call && r.calls))) continue;",
+     "|| (d.view === 'call' && !((RAW.rooms[r.ri].v13 || {}).call && r.calls))) continue;\n      if ((d.view === 'brief' || d.view === 'mis') && !(r.cy && Array.isArray(r.cyLock))) continue; // cycli"),
     ("    if (d.view === 'check') return d.phase === 'start'", "    if (d.view === 'brief' || d.view === 'mis') return t('resumeAtRoom', r.ri + 1, R.title); // cycli\n    if (d.view === 'check') return d.phase === 'start'"),
-    ("const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'boss'];", "const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'boss', 'brief', 'mis'];"),
-    ("const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0', pro: '#proh' };", "const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0', pro: '#proh', brief: '#cyh2', mis: '#cyh' };"),
+    ("const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'boss', 'call', 'spoed'];", "const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'boss', 'call', 'spoed', 'brief', 'mis'];"),
+    ("const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0', pro: '#proh', call: '#callh' };", "const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0', pro: '#proh', call: '#callh', brief: '#cyh2', mis: '#cyh' };"),
     ("const r = S.run; if (r.clue) r.clue.gate = false;", "const r = S.run; if (r.clue) r.clue.gate = false; if (r.cy) r.cy.peek = false;"),
     ("if (phase === 'start') { if (V12) { r.t0 = now(); S.view = 'pro'; render('#proh'); } else enterRoom(0); } else finish();",
      "if (phase === 'start' && CY) cyAfterStart(); else if (phase === 'start') { if (V12) { r.t0 = now(); S.view = 'pro'; render('#proh'); } else enterRoom(0); } else finish();"),
@@ -38,33 +38,39 @@ HAKEN = [
     ("const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), LIMIT_MIN * 60 - (r.kastSec || 0)));",
      "const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), (CY ? (cyBossEnd() - r.t0) / 1000 : LIMIT_MIN * 60) - (r.kastSec || 0))); // cycli: the boss ends with the board's end screen (cyBossEnd)"),
     ("const classEndAt = () => { const r = S.run; if (!r || !r.t0)", "const classEndAt = () => { const r = S.run; if (CY) return cyBossEnd(); /* cycli: no uitloop, the board's end screen; the first play still gets its whole start time */ if (!r || !r.t0)"),
-    ("VORM.swipeInit(app, (v, card) => { if (!BOSS.swipe", "VORM.swipeInit(app, (v, card) => { if (CY && S.view === 'mis') return cySwipe(v, card); if (!BOSS.swipe"),
-    ("VORM.lineInit(app, (row, bucket) => { if (!bossLive()", "VORM.lineInit(app, (row, bucket) => { if (CY && S.view === 'mis') return cyLineDrop(row, bucket); if (!bossLive()"),
+    ("VORM.swipeInit(app, (v, card) => {", "VORM.swipeInit(app, (v, card) => { if (CY && S.view === 'mis') return cySwipe(v, card);"),
+    ("VORM.lineInit(app, (row, bucket) => {", "VORM.lineInit(app, (row, bucket) => { if (CY && S.view === 'mis') return cyLineDrop(row, bucket);"),
     ("${T.code ? '' : lookLine() + audienceBlock(TP)}", "${CY ? cyTeacherCard() : ''}${T.code ? '' : lookLine() + audienceBlock(TP)}"),
     (": id === 'board' ? `<button class=\"btn ghost small\" data-act=\"proj\">${t('qsToProj')}</button>` : '';",
      ": id === 'board' ? (CY ? `<a class=\"btn ghost small\" href=\"${esc(cyBoardHref())}\" target=\"_blank\" rel=\"noopener\">${esc(CYS.tBoardBtn)}</a>` : `<button class=\"btn ghost small\" data-act=\"proj\">${t('qsToProj')}</button>`) : '';"),
     ("add('plan', '../pilotpakket/route-18-spelleiderskaart.pdf', t('v13QsCard'));", "add('plan', CY ? 'docent-a4.pdf' : '../pilotpakket/route-18-spelleiderskaart.pdf', CY ? CYS.tBoardA4 : t('v13QsCard'));"),
     ("  function v13Clock() {\n", "  function v13Clock() {\n    if (CY) return ''; // cycli: the mission clock in the header, not the class clock\n"),
     ("return i >= 0 && r.digits[i] != null; });", "return i >= 0 && r.digits[i] != null && !(r.cyLock && r.cyLock[i] === 'half'); });"),
-    # fixes of 20 Dec 2026 (MUST 3): in this lesson step 1 of the end screen is short, so every pair has sent its feedback before the debrief at 35:00:
-    # the goals to tick move to step 2 (after the debrief), the two optional questions of the feedback fold open on a tap
-    ("${bossWinCard()}${goals}</div>", "${bossWinCard()}${CY ? '' : goals}</div>"),
-    ("<div class=\"v13-col\"><p class=\"note\" id=\"buddy\">", "<div class=\"v13-col\">${CY ? cyGoalsCard(r) : ''}<p class=\"note\" id=\"buddy\">"),
+    # fixes of 20 Dec 2026 (MUST 3): in this lesson step 1 of the end screen is short, so every pair has sent its feedback before the class minute at 35:00:
+    # the two optional questions of the feedback fold open on a tap (the goals to tick are on step 2 in the engine itself since 23 Dec 2026)
     ("<fieldset class=\"wish\" id=\"hardq\"><legend>${t('hardQ')} <small>${t('hardOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${HARDS.map(w => `<button class=\"tap wish-tap\" data-act=\"hard\" data-v=\"${w}\" aria-pressed=\"${r.fb.hard === w}\">${esc(t('hards')[w])}</button>`).join('')}</div></fieldset>${wish}\n          <div class=\"row\"><button class=\"btn\" data-act=\"send-pfb\"",
      "${CY ? `<details class=\"cy-more\" id=\"cymore\"${r.fb.hard || r.fb.wish ? ' open' : ''}><summary>${esc(CYS.moreQ)}</summary>` : ''}<fieldset class=\"wish\" id=\"hardq\"><legend>${t('hardQ')} <small>${t('hardOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${HARDS.map(w => `<button class=\"tap wish-tap\" data-act=\"hard\" data-v=\"${w}\" aria-pressed=\"${r.fb.hard === w}\">${esc(t('hards')[w])}</button>`).join('')}</div></fieldset>${wish}${CY ? '</details>' : ''}\n          <div class=\"row\"><button class=\"btn\" data-act=\"send-pfb\""),
     # version 1.1: the texts of this lesson also after setLang (a reload or the end screen restored: before, the texts of v1.3 came back)
     ("if (V13) t = v13t(t); L = I.localise(RAW, lang);", "if (V13) t = v13t(t); if (CY) t = cyT11(cyT(t)); L = I.localise(RAW, lang);"),
     # version 1.1: step 3 of the end screen is Doe het nu (motor/v11.js), with the same rules for the own date as v1.3
     (": st === 2 ? v13Step2(r) : v13Step3(r)}", ": st === 2 ? v13Step2(r) : CY && DOE ? cyDoeView(r) : v13Step3(r)}"),
-    # version 1.1: the number of the pair for Klas tegen de eindbaas, after the feedback taps (or in their place when nothing is shared) and on step 2
-    ("v13-fb\" id=\"pfb\" tabindex=\"-1\"><p id=\"pfbmsg\">${pfbMsg()}</p></section>`", "v13-fb\" id=\"pfb\" tabindex=\"-1\"><p id=\"pfbmsg\">${pfbMsg()}</p></section>${CY ? cyClassLine(r) : ''}`"),
-    ("  function v13Fb(r) {\n    if (!logActive()) return '';", "  function v13Fb(r) {\n    if (!logActive()) return CY ? cyClassLine(r) : '';"),
-    ("esc(t('v13StepNames')[1])}</h1><div class=\"v13-cols\">", "esc(t('v13StepNames')[1])}</h1>${CY ? cyClassLine(r) : ''}<div class=\"v13-cols\">"),
+    # version 1.1: step 1 of the end screen short (cyStep1), the story of the cabinet with the debrief (not before the end check), and a boss that the class time
+    # ended goes on to the end screen by itself
+    ("st === 1 ? v13Step1(r)", "st === 1 ? (CY ? cyStep1(r) : v13Step1(r))"),
+    ("${V13 ? v13Reveal(r) : ''}", "${V13 && !CY ? v13Reveal(r) : ''}"),
+    ("<div class=\"v13-col\">${v13GoalCard(r)}", "<div class=\"v13-col\">${CY ? v13Reveal(r) : ''}${v13GoalCard(r)}"),
+    ("return bossEnd('class');", "{ bossEnd('class'); if (CY) { bossClear(); S.view = 'win'; render('#v13endh'); } return; }"),
+    ("const bossOK = r => !!(BOSS && r && r.kastSec != null && !r.stopped);", "const bossOK = r => !!(BOSS && r && (CY || (r.kastSec != null && !r.stopped))); // cycli: every pair plays the boss, also without the cabinet"),
+    # version 1.1: how long the start check took (a slow pair starts with the short form of a mission), and the price of a wrong answer in the sprint (motor/v11.js)
+    ("    plog('start', { variant: L.variant || 'basis', lang });", "    plog('start', { variant: L.variant || 'basis', lang }); if (CY && S.run) S.run.checkAt = now();"),
+    ("BS.streak = 0; BS.wrong++; bossTime(", "if (CY) cyLose(); BS.streak = 0; BS.wrong++; bossTime("),
+    ("BS.res = { k: ok ? 'ok' : 'no', p, w,", "BS.res = { k: ok ? 'ok' : 'no', lost: CY && !ok ? BS.lost || 0 : 0, p, w,"),
+    ("t('bxResNear', R.p) : '−' + R.w + ' s'}</b>", "t('bxResNear', R.p) : '−' + R.w + ' s' + (R.lost ? ', −' + R.lost + ' punten' : '')}</b>"),
     # MUST 3: the boss ends with the board (cyBossEnd, about 33:30) also on a first play: the start time is the time left, not a fixed minimum
     # grade 74.5 (MUST 2): in this lesson the class code is needed (the start codes come from it): an empty field on the start screen is an error
     ("if (v && !LOG.validCode(v)) { S.klasErr = true; render('#klas', true); return; }", "if ((v && !LOG.validCode(v)) || (CY && !v)) { S.klasErr = true; render('#klas', true); return; }"),
-    ("    const start = first ? fix : Math.max(0, Math.min(fix, room));", "    const start = first && !CY ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossEnd"),
-    ("deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),", "deadline: first && !CY ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),"),
+    ("    const start = first ? fix : Math.max(0, Math.min(fix, room));", "    const start = first && CY ? Math.max(CY_BOSS_FLOOR, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: to cyBossEnd, but every pair gets at least CY_BOSS_FLOOR seconds"),
+    ("deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),", "deadline: first && CY ? Math.max(classEndAt(), t0 + CY_BOSS_FLOOR * 1000) : first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),"),
 ]
 
 

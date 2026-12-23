@@ -46,6 +46,38 @@ def patch(L, P):
     return L
 
 
+def antwoorden(L, C):
+    """The answer sheet of the teacher from the missions themselves (zaak, opdracht, goed antwoord), so it can never lag behind."""
+    rows, spoed = [], {x['id']: x for x in L['v13']['spoed']['items']}
+    for z, (M, R) in enumerate(zip(C['missions'], L['rooms']), 1):
+        if M.get('recall', {}) and M['recall'].get('call'):
+            K = R['v13']['call']; rows.append([str(z), f"Telefoontje van {K['who']} (zonder ster)", dict(K['options'])[K['correct']] + '. ' + K['fix']])
+        elif M.get('recall'):
+            rows.append([str(z), 'Weet je nog? (zonder ster)', ('Klopt. ' if M['recall']['ok'] else 'Klopt niet. ') + M['recall']['fix']])
+        for k, S in enumerate(M['steps'] + ([M['free']] if M.get('free') else []) + [M['turbo']]):
+            t, kind = S['title'] + (' (zonder ster)' if S.get('free') else ''), S['kind']
+            if kind in ('veeg', 'kies'):
+                bs = [S['left'], S['right']] if kind == 'veeg' else S['buckets']
+                x = ' '.join(f"{b[1]}: " + ', '.join(c['who'] + (f" ({c['main']})" if len({y['who'] for y in S['cards']}) < len(S['cards']) else '') for c in S['cards'] if c['good'] == b[0]) + '.' for b in bs)
+            elif kind == 'lijn':
+                x = ' '.join(f"{b[1]}: " + '; '.join(r[1] for r in S['rows'] if S['correct'][r[0]] == b[0]) + '.' for b in S['buckets'])
+            elif kind == 'tik':
+                x = ('Tekens: ' if S.get('free') else 'Fout: ') + ' '.join(f"{j}. {S['why'][l[0]]}" for j, l in enumerate(S['lines'], 1) if l[0] in S['correct'])
+            elif kind == 'chat':
+                x = dict(S['options'])[S['correct']]
+            else:
+                x = f"{S['answer']} {S['unit']}. {S['why']}"
+            rows.append([str(z), t, x])
+            if k == M['clueAfter']:
+                rows.append([str(z), '**Briefje**', f"**{R['digit']}** ({M['clue']})"])
+        for i in M.get('spoed', []):
+            rows.append([str(z), f"Spoedzaak: {spoed[i]['who']} (na de Turbo)", dict(spoed[i]['options'])[spoed[i]['correct']] + '. ' + spoed[i]['why']])
+    dig = {R['id']: str(R['digit']) for R in L['rooms']}
+    rows.append(['', '**Code archiefkast**', '**' + ''.join(dig[i] for i in L['kast']['order']) + '** (de volgorde van de jaarplanner)'])
+    rows.append(['', 'Nabespreking: vier stellingen', ' '.join(f"{i}: {a}" for i, (_, a, _y) in enumerate(C['debrief'], 1))])
+    return rows
+
+
 def maak(ref):
     L, waar = basis(ref)
     C = json.load(open(os.path.join(HERE, 'lesdata', 'cycli.json'), encoding='utf-8'))
@@ -55,14 +87,9 @@ def maak(ref):
     T, TS = dict(L['teacher'], plan=C['teacherPlan']), C.get('teacherSet', {})
     if 'materials' in TS:
         T['materials'] = TS['materials']
-    if 'answersPatch' in TS:  # rows of the answer sheet by their label (column 2): the text of column 3 changes
-        A = json.loads(json.dumps(T['answers'])); rows = {r[1]: r for r in A['rows']}
-        for k, v in TS['answersPatch'].items():
-            if k not in rows:
-                raise SystemExit(f'answersPatch: geen rij {k!r} in teacher.answers')
-            rows[k][2] = v
-        T['answers'] = A
+    T['answers'] = dict(T['answers'], rows=antwoorden(L, C['cycli']))
     L['teacher'] = T
+    L['boss'] = dict(L['boss'], **{k: v for k, v in C.get('bossSet', {}).items() if not k.startswith('_')})
     L['cycli'] = dict(C['cycli'], _basis=f'Lesdata Route 18 v1.3 uit {waar}; dit bestand is gemaakt door tools/structuur-proef/maak_lesdata.py. Niet met de hand wijzigen: pas lesdata/cycli.json aan.')
     return L
 
@@ -99,16 +126,23 @@ def fouten(L, main_check):
             elif k == 'schuif':
                 if not (S['min'] <= S['answer'] <= S['max']):
                     out.append(f'{S["id"]}: antwoord buiten de schuif')
+        if M.get('shortStep') != M['clueAfter']:
+            out.append(f'missie {i + 1}: shortStep moet de opdracht met het cijfer zijn')
+        out += [f'missie {i + 1}: spoedzaak {x} bestaat niet' for x in M.get('spoed', []) if x not in {y['id'] for y in L['v13']['spoed']['items']}]
+        for S in M['steps']:
+            if set(S.get('shortCards', [])) - {c['id'] for c in S.get('cards', [])}:
+                out.append(f'{S["id"]}: shortCards')
         if not (0 <= M['clueAfter'] < len(M['steps'])):
             out.append(f'missie {i + 1}: clueAfter')
     D = L['cycli'].get('doe')
     if D:  # Doe het nu (version 1.1): every address comes from the sources of the lesson, every route has a step
         need = {r[0] for r in D['routes'] if r[0] not in ('hbo', 'uni')} | {'hbo', 'uni', 'fix', 'weet'}
         out += [f'doe: stap {k} ontbreekt' for k in need - set(D['steps'])]
-        out += [f'doe/{k}: bron {x["src"]} staat niet in sources' for k, x in D['steps'].items() if x['src'] not in L['sources']]
+        ok = {u for v in L['v13']['doe']['links'].values() for _, u in v} | {x['url'] for x in L['sources'].values()}
+        out += [f'doe/{k}: adres {x["url"]} staat niet in de bronnen van de les' for k, x in D['steps'].items() if x['url'] not in ok]
         out += [f'doe: {f} mist mbo, fix of bach' for f in ('why', 'short', 'cal', 'calOpen') if set(D[f]) != {'mbo', 'fix', 'bach'}]
-        if re.search(r'https?://|www\.', json.dumps({k: v for k, v in D.items() if not k.startswith('_')})):
-            out.append('doe: een adres in de tekst (gebruik src)')
+        if re.search(r'https?://|www\.', json.dumps({k: v for k, v in D.items() if not k.startswith('_') and k != 'steps'}) + ''.join(x['do'] + x['card'] for x in D['steps'].values())):
+            out.append('doe: een adres in de tekst (gebruik url)')
     s = json.dumps(L, ensure_ascii=False)
     if re.search('[\u2013\u2014]', s):
         out.append('gedachtestreepje in de lesdata')

@@ -236,9 +236,9 @@
  },
  "route-18-cycli": {
   "engine": "route-18-cycli.html.tpl",
-  "build": "route-18-vcycli-1.0-20261220-92d237b",
-  "data_sha1": "c4fec82c366d849efe5f15abe509bbe8ac68c2f4",
-  "engine_sha1": "60c4a4180ebf6043f2421185473bf8c320815876"
+  "build": "route-18-vcycli-1.1-20261223-b12e0a6",
+  "data_sha1": "0cea20d24f64be8ffee42d7d1fc844b9ef83be11",
+  "engine_sha1": "76d417fd013e6eaa1ed58127745e656a4a6cf927"
  },
  "route-18-cycli-v10": {
   "engine": "route-18-cycli-v10.html.tpl",

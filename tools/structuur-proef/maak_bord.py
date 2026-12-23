@@ -5,7 +5,10 @@
 
 Leest de lesdata (tools/lesfabriek/src/lesdata/route-18-cycli.json), de draaiboeken van de vier briefings (video/storyboard.py) en de echte
 duur per blok uit de bouw van de video's ($E18_PROEF_OUT/stem/briefing-zaakN-blokken.json; zonder dat bestand: de schatting van bouw.py).
-Schrijft route-18-cycli/bord-data.js (window.E18_BORD) en route-18-cycli/voorleesscript.html (het script om voor te lezen, A4).
+Schrijft route-18-cycli/bord-data.js (window.E18_BORD) en route-18-cycli/voorleesscript.html (het script om voor te lezen, A4), en sinds versie 1.1:
+- bord-motor.js: de QR-code, de Papierberg en de tekeningen van de klasintro, letterlijk uit de motor van v1.3 (basis/), zodat er één bron is;
+- briefing.html, briefing.css, briefing.js en briefing-data.js: het podium van de video's (video/stage.*) als bewegend beeld op het bord. De docent leest
+  een zin voor, het beeld speelt mee, spatie is de volgende zin. Tijdlijnen uit bouw.py, zonder label CONCEPT, zonder externe bestanden.
 --check: schrijft niets, exit 1 als een bestand afwijkt. Geen gedachtestreepjes; elke zin van het script staat ook in het draaiboek.
 """
 import sys, os, json, re, html, importlib.util
@@ -18,7 +21,8 @@ spec = importlib.util.spec_from_file_location('bouw', os.path.join(HERE, 'video'
 # Videos: only the final, voiced files are looked for by themselves (briefing-zaakN-stem.mp4, once hosted); a draft without a voice (CONCEPT in the
 # picture) never has that name, so it shows only when a teacher loads it by hand on Klaarzetten (fix 20 Dec 2026, MUST 7).
 GOK_SEC = 10        # the class holds up fingers: the board waits for the teacher, the plan counts 10 s
-REVEAL_SEC = 10     # the lock that just opened, before the next briefing
+REVEAL_SEC = 15     # the lock that just opened: count hands for the Papierberg, before the next briefing
+MAIL_SEC = 25       # after mission 2: the fake mail for the whole class, on the board
 
 
 def blokken(z):
@@ -37,40 +41,108 @@ def main(a):
         gb = B[g]; R = L['rooms'][i]
         script = [{'id': b['id'], 'say': ' '.join(s['say'] for s in b['segs']), 'mark': 'gok' if k == g else 'antwoord' if k == g + 1 else 'missie' if k == len(V['blocks']) - 1 else ''} for k, b in enumerate(V['blocks'])]
         if i:
-            plan.append([f'reveal{z}', t, f'Slot {z - 1} open']); t += REVEAL_SEC
+            plan.append([f'reveal{z}', t, f'Slot {z - 1} open' + (', nepmail' if z == 3 else '')]); t += REVEAL_SEC + (MAIL_SEC if z == 3 else 0)
         plan.append([f'brief{z}', t, f'Briefing {z}']); t += dur + GOK_SEC
         plan.append([f'mis{z}', round(t), f'Missie {z}']); t += M['sec']
         brief.append({'n': z, 'room': R['id'], 'title': R['title'], 'icon': R['icon'], 'video': f"../assets/video/lessen/route-18-cycli/{V['name']}-stem.mp4", 'file': f"{V['name']}-stem.mp4",
                       'dur': round(dur, 2), 'pauseAt': round(gb['t1'] - 0.35, 2), 'sec': M['sec'], 'guess': M['guess'], 'watch': M.get('watch', ''), 'sum': M['sum'],
                       'turbo': M['turbo']['title'], 'steps': [s['short'] for s in M['steps']] + ([M['free']['short']] if M.get('free') else []), 'script': script})
-    plan += [['kast', round(t), 'Slot 4 open, de archiefkast'], ['eindcheck', 30 * 60, 'Eindcheck'], ['eindbaas', 32 * 60, 'Eindbaas'], ['eindscherm', 34 * 60, 'Eindscherm'],
-             ['klasbaas', 35 * 60, C['klasbaas']['titel']], ['nabespreken', 36 * 60, 'Nabespreken'], ['strook', 41 * 60, C['doe']['step']], ['einde', 45 * 60, 'Einde']]
+    mm4 = round(t); ec = mm4 + C['after']['kastSec']; be = mm4 + C['after']['bossEndSec']
+    plan += [['kast', mm4, 'Slot 4 open, de archiefkast'], ['eindcheck', ec, 'Eindcheck'], ['eindbaas', ec + 120, 'Eindbaas'], ['eindscherm', be, 'Eindscherm'],
+             ['berg', 35 * 60, 'Klas tegen de Papierberg'], ['nabespreken', 36 * 60, 'Nabespreken'], ['strook', 41 * 60, C['doe']['step']], ['einde', 45 * 60, 'Einde']]
+    late = [x for (_, a, x), (_, b, _y) in zip(plan, plan[1:]) if a >= b]
+    if late or be > 34 * 60 + 15:
+        print('FOUT: het minuutplan sluit niet:', late, be); return 1
     kast = L['kast']
     D = {'_note': 'Gemaakt door tools/structuur-proef/maak_bord.py uit de lesdata en de draaiboeken. Niet met de hand wijzigen. Het bord verstuurt niets en praat niet met de laptops.',
          'version': L['lessonVersion'], 'title': L['title'], 'url': 'ollie0409.github.io/escape18/route-18-cycli/', 'gokSec': GOK_SEC, 'revealSec': REVEAL_SEC,
          'plan': [[k, round(s), x] for k, s, x in plan], 'brief': brief, 'goals': [g['text'] for g in L['v13']['goals']],
          'story': L['prologue']['story'], 'planner': kast['planner'], 'kastNote': kast['note'], 'kastIntro': kast['intro'], 'boss': {'title': L['boss']['title'], 'story': L['boss']['story']},
-         'debrief': C['debrief'], 'debriefClose': C['debriefClose'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'klasbaas': {k: v for k, v in C['klasbaas'].items() if k not in ('_note', 'leerling')}, 'slip': L['slip']['title'], 'rooms': [R['title'] for R in L['rooms']]}
+         'debrief': C['debrief'], 'debriefClose': C['debriefClose'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'berg': dict({k: v for k, v in C['berg'].items() if k != '_note'}, name=L['v13']['berg']['name']), 'pauze': C['pauze'], 'mail': {k: v for k, v in C['missions'][1]['free'].items() if k in ('head', 'stamp', 'lines', 'correct', 'why', 'after')}, 'sprintSec': L['boss']['doubleSec'], 'slip': L['slip']['title'], 'rooms': [R['title'] for R in L['rooms']]}
     js = '// Klasbord "Gok, kijk, doe" (Route 18 cyclusversie, concept): gegevens. ' + D['_note'] + '\nwindow.E18_BORD = ' + json.dumps(D, ensure_ascii=False, indent=1).replace('<', '\\u003c') + ';\n'
     page = voorlees(D)
     bad = [x for x in (js, page) if re.search('[\u2013\u2014]', x)]
     if bad:
         print('FOUT: gedachtestreepje'); return 1
-    out = {os.path.join(OUTD, 'bord-data.js'): js, os.path.join(OUTD, 'voorleesscript.html'): page}
+    out = {os.path.join(OUTD, 'bord-data.js'): js, os.path.join(OUTD, 'voorleesscript.html'): page, os.path.join(OUTD, 'bord-motor.js'): motor()}
+    out.update({os.path.join(OUTD, k): v for k, v in podium(C).items()})
     if '--check' in a:
         diff = [p for p, s in out.items() if not os.path.exists(p) or open(p, encoding='utf-8').read() != s]
         print('gelijk' if not diff else 'NIET gelijk: ' + ', '.join(os.path.relpath(p, REPO) for p in diff)); return 1 if diff else 0
     os.makedirs(OUTD, exist_ok=True)
     for p, s in out.items():
         open(p, 'w', encoding='utf-8').write(s)
-    print('geschreven: route-18-cycli/bord-data.js, route-18-cycli/voorleesscript.html; plan:', ', '.join(f'{x} {s // 60}:{s % 60:02d}' for k, s, x in D['plan']))
+    print('geschreven: route-18-cycli/' + ', '.join(sorted(os.path.basename(p) for p in out)) + '; plan:', ', '.join(f'{x} {s // 60}:{s % 60:02d}' for k, s, x in D['plan']))
     return 0
+
+
+def motor():
+    """Parts of the v1.3 engine for the board page, copied as they are from the basis: one source for the QR code, the Papierberg and the drawings."""
+    T = open(os.path.join(HERE, 'basis', 'route-18-v13.html.tpl'), encoding='utf-8').read()
+    def cut(a, b):
+        if T.count(a) != 1:
+            raise SystemExit(f'bord-motor: anker {T.count(a)}x: {a[:60]}')
+        i = T.index(a); return T[i:T.index(b, i)]
+    qr = cut('/* QR code: byte mode', '/* Plan slip'); mon = cut('  function v13Monster(k) {', '  const v13Bar = '); art = cut('  const v13Art = k => {', '\n') + '\n'
+    return ('// Gemaakt door tools/structuur-proef/maak_bord.py uit de motor van Route 18 v1.3 (tools/structuur-proef/basis). Niet met de hand wijzigen.\n' + qr
+            + "(() => {\n  const esc = s => String(s == null ? '' : s).replace(/[&<>\"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c])), X13 = { berg: { name: 'De Papierberg' } };\n"
+            + mon + art + '  window.E18_MOTOR = { monster: v13Monster, art: v13Art, qr: window.E18QR };\n})();\n')
+
+
+def podium(C):
+    """The stage of the videos as a page on the board: stage.html, stage.js and stage-proef.js, with the timelines of the four briefings per sentence."""
+    V = os.path.join(HERE, 'video'); rd = lambda f: open(os.path.join(V, f), encoding='utf-8').read()
+    h = rd('stage.html'); css = h[h.index('<style>') + 7:h.index('</style>')].replace('url(../../../assets/', 'url(../assets/')
+    body = h[h.index('<body>') + 6:h.index('<script')].replace('<div id="draft">CONCEPT · ZONDER STEM</div>', '')
+    if 'CONCEPT' in body:
+        raise SystemExit('podium: het label CONCEPT staat er nog in')
+    css = re.sub(r'#draft\{[^}]*\}', '', css)
+    data = {}
+    for z in range(1, 5):
+        _, TL, B, sfx, *_x = bouw.plan(f'zaak{z}'); steps = []; blocks = SB.VIDEOS[f'zaak{z}']['blocks']
+        g = next(k for k, b in enumerate(blocks) if b.get('pause', 0) >= 5)
+        for k, (b, o) in enumerate(zip(blocks, B)):
+            for i, x in enumerate(o['segs']):
+                last = i == len(o['segs']) - 1; t1 = x['t1'] - (b['pause'] + .1 if k == g and last else 0)
+                steps.append({'t0': x['t0'], 't1': round(t1, 3), 'say': x['say'], **({'mark': 'antwoord'} if k == g + 1 else {'mark': 'missie'} if k == len(blocks) - 1 and last else {})})
+                if k == g and last:
+                    steps.append({'t0': round(t1, 3), 't1': x['t1'], 'say': 'Vingers op! 1 of 2?', 'mark': 'gok'})
+        data[z] = {'tl': {k: v for k, v in TL.items() if k not in ('captions', 'fps', 'video')}, 'steps': steps, 'sfx': [[t, n] for t, n, _b in sfx]}
+    note = 'Gemaakt door tools/structuur-proef/maak_bord.py uit tools/structuur-proef/video/. Niet met de hand wijzigen.'
+    page = ('<!doctype html>\n<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=1920"><meta name="robots" content="noindex, nofollow">'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\'; font-src \'self\'; img-src \'self\' data:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
+            f'<title>Briefing · Route 18 · Gok, kijk, doe</title><link rel="stylesheet" href="briefing.css"></head>\n<!-- {note} -->\n<body>{body}<script src="briefing-data.js"></script><script src="briefing.js"></script></body></html>\n')
+    play = '''
+// ----- the board plays the stage per sentence (route-18-cycli/bord.js calls this in its iframe) -----
+(() => {
+  const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let run = 0, D = null; const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080), b = document.body; b.style.transformOrigin = '0 0'; b.style.transform = `scale(${k})`; };
+  addEventListener('resize', fit); fit();
+  window.E18_PODIUM = {
+    load(z) { D = window.E18_BRIEFING[z]; window.loadTimeline(Object.assign({ nocaps: true, captions: [] }, D.tl), '', ''); return D.steps.length; },
+    steps: z => window.E18_BRIEFING[z].steps,
+    async play(i, sound) { // sentence i: from its first frame to just before the next one, then the picture waits for the teacher
+      const me = ++run, s = D.steps[i], end = Math.max(s.t0, s.t1 - .04); if (!s) return; if (RM()) { await window.seek(end); return; }
+      const t0 = performance.now(); let last = s.t0 - .001;
+      const step = async () => { if (me !== run) return; const t = Math.min(end, s.t0 + (performance.now() - t0) / 1000); await window.seek(t); if (sound) D.sfx.forEach(([at, n]) => { if (at > last && at <= t) sound(n); }); last = t; if (t < end) requestAnimationFrame(step); }; step();
+    },
+    async still(i) { run++; await window.seek(Math.max(0, D.steps[i].t1 - .04)); }
+  };
+  window.ready().then(() => { document.documentElement.dataset.klaar = '1'; });
+})();
+'''
+    js = f'// {note}\n' + rd('stage.js') + '\n' + rd('stage-proef.js') + play
+    dat = f'// {note}\nwindow.E18_BRIEFING = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + ';\n'
+    for x in (page, js, dat, css):
+        if re.search('[\u2013\u2014]', x):
+            raise SystemExit('podium: gedachtestreepje')
+    return {'briefing.html': page, 'briefing.css': css.strip() + '\n', 'briefing.js': js, 'briefing-data.js': dat}
 
 
 def voorlees(D):
     e = html.escape
     mark = {'gok': '<p class="k">Druk op spatie: het bord telt af. De klas steekt 1 of 2 vingers op.</p>', 'antwoord': '<p class="k">Druk op spatie: het bord toont het antwoord.</p>',
-            'missie': '<p class="k">Druk op spatie: de missieklok start. Zeg: open zaak {n}.</p>'}
+            'missie': '<p class="k">Daarna spatie: de missieklok start.</p>'}
     parts = []
     for B in D['brief']:
         rows = ''.join(f"<li>{mark[s['mark']].replace('{n}', str(B['n'])) if s['mark'] else ''}<p>{e(s['say'])}</p></li>" for s in B['script'])
@@ -79,8 +151,8 @@ def voorlees(D):
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'self\'; font-src \'self\'; base-uri \'none\'; form-action \'none\'">'
             '<title>Voorleesscript · Route 18 · Gok, kijk, doe</title><link rel="stylesheet" href="bord.css"></head><body class="script">'
             '<header><p class="k">Route 18 · gok, kijk, doe</p><h1>Voorleesscript van de vier briefings</h1>'
-            '<p>Het klasbord staat standaard op <b>Voorlezen</b>: u leest dit script voor, het bord toont de titel, de gok met aftellen, het antwoord, de kaart Dit neem je mee en de missie met de startcode. De les werkt helemaal zonder video. '
-            'Lees rustig voor, ongeveer 2 minuten per briefing. Druk op spatie waar dat staat.</p></header>' + ''.join(parts) +
+            '<p>Printen hoeft niet: elke zin staat ook op het klasbord, onder het bewegende beeld. U leest de zin voor en drukt op spatie voor de volgende. '
+            'Dit script is voor wie vooraf wil oefenen. Ongeveer anderhalve minuut per briefing.</p></header>' + ''.join(parts) +
             '<footer><p>Bronnen per zin: tools/structuur-proef/zaak1-script.md en zaak2-4-script.md.</p></footer></body></html>\n')
 
 

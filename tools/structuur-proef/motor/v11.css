@@ -8,9 +8,13 @@
 .cy-doe h2{display:flex;align-items:center;gap:8px;margin:0;font-size:20px}.cy-doe h2::before{content:counter(doe);display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:16px}
 .cy-doe .note{margin:0}.cy-doe .cy-doeopts{width:100%}
 .cy-doedate{width:100%;padding:10px 14px;border-radius:12px;background:var(--sunk)}.cy-doedate p{margin:0}.cy-doedate p+p{margin-top:4px}.cy-doedate.ok{background:var(--ok-soft)}.cy-doedate.no{background:var(--warn-soft)}.cy-doeday b{font-size:1.12em}
-.cy-doedo{margin:0;font-size:18px;font-weight:700}.cy-url{margin:0;overflow-wrap:anywhere}.cy-url a{display:inline-block;padding:10px 0;font-weight:800;font-size:19px}.cy-url small{display:block;color:var(--muted);font-size:15px}
+.cy-doedo{margin:0;font-size:18px;font-weight:700}.cy-url{margin:0;overflow-wrap:anywhere}.cy-url a{font-weight:800;font-size:18px;overflow-wrap:anywhere}.cy-url small{display:block;color:var(--muted);font-size:15px}
 .cy-doepick{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%}.cy-doepick p{margin:0}.cy-doeown{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600}.cy-doeown input{min-height:46px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
 .cy-doecard{max-width:none}.cy-doecard .cy-url{color:var(--muted);font-size:15px}
-.cy-classn{gap:2px;background:var(--ink);color:var(--bg);border-color:var(--ink)}.cy-classn p{margin:0}.cy-classn b{font:800 26px/1.2 var(--display);color:var(--sun)}
+.cy-roles{margin:0;font-weight:700}.cy-spoed{border-color:var(--stop)}.cy-opt[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}.cy-opt.v13-good:disabled{opacity:1;text-decoration:none;border-color:var(--ok);background:var(--ok-soft)}.cy-opt.v13-good~.cy-opt:disabled,.cy-opts:has(.v13-good) .cy-opt:disabled:not(.v13-good){text-decoration:none}
+.cy-mis .v13-callh h2{margin:0}.cy-stick.row{flex-wrap:wrap}.cy-stick .v13-confq{font-weight:700}@media (max-width:560px){.cy-stick .v13-confq{flex:1 1 100%}.cy-stick .btn.esc-go{flex:1 1 40%}}
+.cy-doelate{margin:0;padding:8px 12px;border-radius:12px;background:var(--warn-soft)}.cy-doebox .v13-qr{align-items:flex-start}
 @media (min-width:1000px){.cy-doe{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);align-items:start}.cy-doe .cy-doeopts:not(.small){grid-template-columns:1fr}}
 @media print{body.print-plan .cy-doecard{margin-bottom:12px;break-inside:avoid}}
+/* the cabinet: only what the code needs (the class board shows the same planner) */
+html.cy body[data-view="lock"] :is(.v12-next,.esc-stopbar,.v12-notes small,.v12-planner header small,section.esc-a>.esc-cluetext){display:none}

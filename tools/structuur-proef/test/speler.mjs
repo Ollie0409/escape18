@@ -16,7 +16,7 @@ export const PERSONAS = {
   sterk: { name: 'sterk tweetal, Chromebook', viewport: { width: 1366, height: 768 }, wpm: 220, think: 4, turbo: true, peek: [],
     fout: { 'm2-kaartjes': ['k2'] }, check: { start: 2, end: 4 }, kast: 1, boss: { wrong: 7 } },
   zwak: { name: 'traag, zwak lezend tweetal, telefoon', viewport: { width: 360, height: 740 }, isMobile: true, wpm: 105, think: 8, turbo: false, peek: ['m1-route', 'm2-kaartjes'],
-    fout: { 'm1-veeg': ['i3'], 'm1-route': 1, 'm2-kaartjes': ['k2', 'k3'], 'm2-fenna': 1, 'm3-lijst': 1, 'm4-wensen': ['i2'], rc2: 1 },
+    fout: { 'm1-veeg': ['i3'], 'm1-route': 1, 'm2-kaartjes': ['k2', 'k3'], 'm2-fenna': 1, 'm3-lijst': 1, 'm4-balie': ['i2'], 'm4-wensen': ['i2'], rc2: 1 },
     check: { start: 1, end: 2 }, kast: 2, boss: { wrong: 3 } }
 };
 
@@ -41,9 +41,8 @@ export async function startCode(page, i, slot = 0, kb = false) {
   return code;
 }
 
-// After a mission: the fake mail first when its time ran out before it (fix 20 Dec 2026, MUST 5), then on to the next brief or the cabinet.
+// After a mission: on to the next brief or the cabinet (since version 1.1 the board shows the fake mail to the class; no task after the time).
 export async function finishMission(page, i, P, C, shot = async () => {}) {
-  await doFree(page, i, P, C, shot, 'na de tijd');
   await tap(page, '#cynext');
 }
 // The fake mail (fix 20 Dec 2026, MUST 5): on the open lock a task (tap the 3 signs); after the time a short read with the signs shown.
@@ -51,7 +50,7 @@ export async function doFree(page, i, P, C, shot = async () => {}, tag = '') {
   if (!(await page.locator('#cyfree').count())) return false;
   const M = await page.evaluate(i => window.E18_CYCLI.missions[i], i), F = M.free; await tap(page, '#cyfree');
   await C.adv(read(P, words(await txt(page, '.cy-mis'))) + P.think, `nepmail ${tag}`); await shot(`m${i + 1}-nepmail${tag ? '-' + tag.replace(/ /g, '-') : ''}`);
-  if (await page.locator('[data-cy="tik-ok"]').count()) { for (const id of F.correct) { await C.adv(P.think, 'teken'); await tap(page, `[data-cy="tik"][data-v="${id}"]`); } await tap(page, '[data-cy="tik-ok"]'); await C.adv(read(P, 45), 'waarom en wat doe je'); }
+  if (await page.locator('[data-cy="tik-ok"]').count()) { for (const id of F.correct) { await C.adv(P.think, 'teken'); if (!(await page.locator('[data-cy="tik-ok"]').count())) return true; /* the time ran out: the board takes over */ await tap(page, `[data-cy="tik"][data-v="${id}"]`); } await tap(page, '[data-cy="tik-ok"]'); await C.adv(read(P, 45), 'waarom en wat doe je'); }
   if (await page.locator('#cyafter').count()) await tap(page, '#cyafter');
   return true;
 }
@@ -62,11 +61,13 @@ export async function playMission(page, i, P, C, opts = {}) {
   const shot = opts.shot || (async () => {}), kb = !!opts.keyboard;
   await C.adv(P.think, `missie ${i + 1}: start`); await startCode(page, i, opts.slot ? opts.slot(i, C.now()) : 0, kb);
   const st = async () => (await state(page)).cy, timeUp = async () => { const c = await st(); return !c || c.timeUp || (await state(page)).view !== 'mis'; };
-  if (M.recall) { await C.adv(read(P, words(M.recall.s) + 12) + P.think, 'weet je nog');
+  const short0 = !!(await st()).short; out.short = short0;
+  if (M.recall && M.recall.call && !short0) { const K = await page.evaluate(i => window.E18_LESSON.rooms[i].v13.call, i); await C.adv(read(P, words(await txt(page, '.cy-mis'))) + P.think, 'telefoontje'); if (!(await timeUp())) { await shot(`m${i + 1}-telefoon`); await tap(page, `[data-cy="call"][data-v="${K.correct}"]`); await C.adv(read(P, words(K.fix) + 6), 'telefoontje: uitleg'); if (!(await timeUp())) await tap(page, '#cyrcnext'); } }
+  else if (M.recall && !short0) { await C.adv(read(P, words(M.recall.s) + 12) + P.think, 'weet je nog');
     const wrong = !!(P.fout[`rc${i + 1}`]); const v = (M.recall.ok !== wrong) ? 'ja' : 'nee';
     if (kb) await page.keyboard.press(v === 'ja' ? 'ArrowRight' : 'ArrowLeft'); else await tap(page, `.vf-b[data-v="${v}"]`);
     await shot(`m${i + 1}-weet-je-nog`); await C.adv(read(P, words(M.recall.fix) + 6), 'uitleg weet je nog'); await tap(page, '#cyrcnext'); }
-  for (let k = 0; k < M.steps.length; k++) {
+  for (let k = short0 ? M.shortStep : 0; k < (short0 ? M.shortStep + 1 : M.steps.length); k++) {
     if (await timeUp()) { out.timeUp = true; break; }
     const S = M.steps[k]; await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 1.0, `${S.id}: lezen`); // the task text (the cards are read one by one below)
     if (await timeUp()) { out.timeUp = true; break; }
@@ -77,17 +78,22 @@ export async function playMission(page, i, P, C, opts = {}) {
     const c = await st(); if (c && c.ph === 'clue') { await shot(`m${i + 1}-briefje`); await C.adv(read(P, 20) + P.think, 'briefje'); if (await page.locator('#cygo').count()) await tap(page, '#cygo'); else { out.timeUp = true; break; } }
   }
   let c = await st();
+  if (c && c.ph === 'why') { await C.adv(Math.max(4.5, read(P, words(await txt(page, '#v13wy')))) + P.think, 'waarom hardop'); await shot(`m${i + 1}-waarom`); if (await page.locator('#cywhygo').count()) await tap(page, '#cywhygo'); c = await st(); }
   if (c && c.ph === 'open' && !c.timeUp) { await doFree(page, i, P, C, shot); c = await st(); out.free = true; }
   if (c && c.ph === 'open' && !c.timeUp && P.turbo && M.turbo) {
     await shot(`m${i + 1}-slot-open`);
     await C.adv(read(P, 40), 'slot open lezen'); if (!(await page.locator('#cyturbo').count())) { out.lock = (await state(page)).lock[i]; out.end = Math.round(C.now()); out.turbo = false; return out; } await tap(page, '#cyturbo');
     await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 1.0, 'turbo lezen');
     if (!(await timeUp())) { await playStep(page, M.turbo, P, C, kb, shot, i); out.turbo = true; }
+    for (let k = 0; k < 2 && !(await timeUp()) && await page.locator('#cyspoed').count(); k++) { await C.adv(read(P, 12) + P.think, 'spoedzaak openen'); if (!(await page.locator('#cyspoed').count())) break; await tap(page, '#cyspoed'); const it = await page.evaluate(() => { const id = window.E18_CYCLI.state().cy.spi; return window.E18_LESSON.v13.spoed.items.find(x => x.id === id); });
+      await C.adv(read(P, words(await txt(page, '.cy-mis'))) + P.think * 2, 'spoedzaak'); if (await timeUp()) break; if (!k) await shot(`m${i + 1}-spoedzaak`); await tap(page, `[data-cy="spoed-pick"][data-v="${it.correct}"]`); out.spoed = (out.spoed || 0) + 1; await C.adv(read(P, words(it.why)), 'spoedzaak: waarom'); if (await timeUp()) break; await tap(page, '#cyspnext'); }
   }
   c = await st(); out.timeUp = out.timeUp || !!(c && c.timeUp); out.lock = (await state(page)).lock[i]; out.end = Math.round(C.now());
   return out;
 }
 
+// The first answer of a time line, tap, slider or chat task closes with Zeker or Gok (v1.3): right on the first try is Zeker, else Gok.
+const ga = async (page, act, first, sure) => act === 'chat-ok' && !(await page.locator('[data-cy="chat-ok"]').count()) ? null : tap(page, first && await page.locator(`[data-cy="${act}"][data-conf]`).count() ? `[data-cy="${act}"][data-conf="${sure ? 'z' : 'g'}"]` : `[data-cy="${act}"]`);
 async function playStep(page, S, P, C, kb, shot, i) {
   const f = P.fout[S.id], tag = `m${i + 1}`;
   const alive = async () => { const s = await state(page); return s && s.view === 'mis' && s.cy && !s.cy.timeUp; };
@@ -113,7 +119,7 @@ async function playStep(page, S, P, C, kb, shot, i) {
       const want = { ...S.correct }; if (tr < nWrong) { const ids = S.rows.map(r => r[0]), a = ids[0], b = ids.find(x => S.correct[x] !== S.correct[a]); want[a] = S.correct[b]; want[b] = S.correct[a]; }
       for (const id of order) { await C.adv(read(P, words((S.rows.find(r => r[0] === id) || [, ''])[1]) + 3) + P.think, `${S.id} ${id}`); if (!(await alive())) return;
         await tap(page, `#cylc-${id}`); await tap(page, `#cyls-${want[id]}`); }
-      await C.adv(P.think, 'controleer'); if (!(await alive())) return; await tap(page, '[data-cy="line-ok"]');
+      await C.adv(P.think, 'controleer'); if (!(await alive())) return; await ga(page, 'line-ok', tr === 0, !nWrong);
       s = (await state(page)).cy.st[S.id];
       if (s.done) { if (!s.right) { await shot(`${tag}-${S.id}-getoond`); await C.adv(read(P, words(await txt(page, '.cy-whys')) + 10), 'waarom lezen'); await after(); } return; }
       await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, words(await txt(page, '.cy-whys')) + 10), 'waarom lezen');
@@ -125,23 +131,23 @@ async function playStep(page, S, P, C, kb, shot, i) {
       if (tr === 0) await C.adv(read(P, words(await txt(page, '.cy-doc'))) + P.think * 2, `${S.id} lezen`);
       const want = tr < nWrong ? [S.lines.find(l => !S.correct.includes(l[0]))[0], S.correct[0]] : S.correct;
       const on = s0.on || []; for (const id of new Set([...on, ...want])) if (on.includes(id) !== want.includes(id)) { if (!(await alive())) return; await tap(page, `[data-cy="tik"][data-v="${id}"]`); }
-      await C.adv(P.think, 'controleer'); if (!(await alive())) return; await tap(page, '[data-cy="tik-ok"]');
+      await C.adv(P.think, 'controleer'); if (!(await alive())) return; await ga(page, 'tik-ok', tr === 0, !nWrong);
       const s = (await state(page)).cy.st[S.id]; if (!s.done) { await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, 12), 'nog eens'); }
     }
     const s = (await state(page)).cy && (await state(page)).cy.st[S.id];
     if (s && s.done && (await page.locator('#cyafter').count())) { await shot(`${tag}-${S.id}-klaar`); await C.adv(read(P, words(await txt(page, '.cy-doc')) / 2 + 20), 'waarom lezen'); await after(); }
   } else if (S.kind === 'chat') {
     await C.adv(read(P, words(await txt(page, '.cy-chat')) + words(S.options.map(o => o[1]).join(' '))) + P.think * 2, `${S.id} lezen`); if (!(await alive())) return;
-    if (f) { const w = S.options.find(o => o[0] !== S.correct)[0]; await tap(page, `[data-cy="chat"][data-v="${w}"]`); await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, words(S.why[w]) + 4) + P.think, 'nog eens'); if (!(await alive())) return; }
-    await tap(page, `[data-cy="chat"][data-v="${S.correct}"]`); await shot(`${tag}-${S.id}-klaar`);
+    if (f) { const w = S.options.find(o => o[0] !== S.correct)[0]; await tap(page, `[data-cy="chat"][data-v="${w}"]`); await ga(page, 'chat-ok', true, false); await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, words(S.why[w]) + 4) + P.think, 'nog eens'); if (!(await alive())) return; }
+    await tap(page, `[data-cy="chat"][data-v="${S.correct}"]`); if (!f && await page.locator('[data-cy="chat-ok"]').count()) { await C.adv(P.think / 2, 'zeker of gok'); if (!(await alive())) return; await ga(page, 'chat-ok', true, true); } await shot(`${tag}-${S.id}-klaar`);
     await C.adv(read(P, words((S.after || []).map(a => a[2]).join(' ')) + 4), 'chat lezen'); await after();
   } else if (S.kind === 'schuif') {
     const tries = f ? [S.answer + 1, S.answer] : [S.answer];
     for (const goal of tries) {
       if (!(await alive())) return; const s = (await state(page)).cy.st[S.id]; if (s.done) break;
-      await C.adv(P.think * 2, `${S.id} rekenen`);
+      await C.adv(P.think * 2, `${S.id} rekenen`); if (!(await alive())) return;
       const cur = s.v; const dir = goal > cur ? 1 : -1; for (let x = cur; x !== goal; x += dir) await tap(page, dir > 0 ? '#cysinc' : '#cysdec');
-      await shot(`${tag}-${S.id}-gekozen`); await tap(page, '[data-cy="slider-ok"]');
+      await shot(`${tag}-${S.id}-gekozen`); await ga(page, 'slider-ok', goal === tries[0], !f);
     }
     if (await page.locator('#cyafter').count()) { await shot(`${tag}-${S.id}-klaar`); await C.adv(read(P, words(S.why)), 'waarom lezen'); await after(); }
   }
@@ -149,10 +155,11 @@ async function playStep(page, S, P, C, kb, shot, i) {
 
 // The boss (eindbaas v1.3 with the forms of claude/boss-interactie): every n-th item wrong, with a modeled time per item.
 export async function playBoss(page, L, P, C, shot = async () => {}) {
-  const B = L.boss, norm2 = s => String(s || '').replace(/\s+/g, ' ').trim(); let n = 0;
+  const B = L.boss, norm2 = s => String(s || '').replace(/\s+/g, ' ').trim(); let n = 0, rondes = 0;
   if (await page.locator('#bossgo').count()) { await C.adv(read(P, 50), 'eindbaas intro'); await tap(page, '#bossgo'); }
-  for (let step = 0; step < 120; step++) {
+  for (let step = 0; step < 240; step++) {
     const kind = await page.evaluate(() => { const e = document.querySelector('[data-boss]'); return e ? e.dataset.boss : document.querySelector('.bx-hud') ? 'hud' : 'none'; });
+    if (kind === 'end' && P.turbo && (rondes += 1) < 3 && await page.locator('#bossagain').count()) { await C.adv(read(P, 30), 'eindbaas: nog een ronde'); if (await page.locator('#bossagain').count()) { await tap(page, '#bossagain'); continue; } }
     if (kind === 'end' || kind === 'skip' || kind === 'none') { await shot('eindbaas-einde'); if (await page.locator('#bossdone').count()) { await C.adv(read(P, 40), 'eindbaas uitslag'); await tap(page, '#bossdone'); } return { items: n, kind }; }
     if (kind === 'pause') { await tap(page, '#bossresume'); continue; }
     if (kind === 'mail-review') { await C.adv(read(P, 30), 'nepmail uitleg'); await tap(page, '#bossmailnext'); continue; }
