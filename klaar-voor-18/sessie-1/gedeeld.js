@@ -61,7 +61,7 @@ window.KG = (() => {
 
   // ----- Noa: eigen tekening, het gezicht volgt de stress (0 rustig tot 5 hoog) -----
   function noa(st) {
-    const hoog = st >= 4, mid = st >= 2 && st < 4, mond = hoog ? 'M52 83q8-7 16 0' : mid ? 'M52 81h16' : 'M50 78q10 9 20 0', wb = hoog ? ['M42 55l12 4', 'M78 55l-12 4'] : ['M42 56q6-4 12-1', 'M66 55q6-3 12 1'];
+    const hoog = st >= 4, mid = st >= 2 && st < 4, mond = hoog ? 'M52 83q8-7 16 0' : mid ? 'M52 81h16' : 'M50 78q10 9 20 0', wb = hoog ? ['M41 58l12-6', 'M79 58l-12-6'] : ['M42 56q6-4 12-1', 'M66 55q6-3 12 1'];
     return `<svg class="kg-noa" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="${hoog ? '#e0525c' : mid ? '#f2b43c' : '#3db3a9'}"/><path d="M14 112q6-30 46-30t46 30a58 58 0 0 1-92 0z" fill="#10262f"/><path d="M44 88q16 14 32 0l-4 16H48z" fill="#f2b43c"/><path d="M50 78h20v14q-10 8-20 0z" fill="#b97a50"/>
       <path d="M30 58c-6-34 16-44 32-43 20 0 34 14 28 44-2 12-6 14-6 14H36s-4-4-6-15z" fill="#2b1a14"/><ellipse cx="60" cy="63" rx="25" ry="28" fill="#c98a5e"/><path d="M34 58c0-20 14-28 27-27 12 0 26 8 25 27-6-8-12-14-20-16-8 8-22 8-32 16z" fill="#2b1a14"/><circle cx="48" cy="65" r="3.6" fill="#10262f"/><circle cx="72" cy="65" r="3.6" fill="#10262f"/><path d="${wb[0]}M${wb[1].slice(1)}" stroke="#2b1a14" stroke-width="3" fill="none" stroke-linecap="round"/><path d="${mond}" stroke="#7a2f2a" stroke-width="3.4" fill="none" stroke-linecap="round"/>${hoog ? '<path d="M90 48q6 9 0 12-6-3 0-12z" fill="#bfe3ff"/>' : ''}</svg>`;
   }
