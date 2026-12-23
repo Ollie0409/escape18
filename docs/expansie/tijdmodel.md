@@ -16,7 +16,7 @@ Doel: ongeveer 70 procent van de tweetallen opent de kast voor 00:00 bij stil le
 
 - **De Duitse lessen halen het doel.**
 - **Je studentenjob haalt het doel na 22 kleine inkortingen**, met de timer op 22 minuten. Hardop is er geen reserve.
-- **Klaar voor 18 heeft inkortingen en een timer van 24 minuten nodig.** 
+- **Klaar voor 18 heeft inkortingen en een timer van 24 minuten nodig.**
 - **Verzekerd voor Vlaanderen is te vol.** Nodig: de inkortingen, de nepmail uit zaak 2 weg en een timer van 25 minuten.
 
 Hardop telt zwaar mee: de motor zegt zelf "Lezer (links) leest zacht voor".
