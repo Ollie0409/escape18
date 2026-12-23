@@ -402,7 +402,7 @@ Getest met geautomatiseerde tests en het tijdmodel, niet met jongeren. Of vegen 
 - **Weet je nog? voor iedereen** is extra ophalen vóór de eindcheck, ook voor trage tweetallen. Dat hoort bij de conditie 1.3; we vergelijken versies niet als effect.
 - **Minder tekst, voorbeeld, nepmail** veranderen de oefening vóór de eindcheck. Hoofdanalyse ongewijzigd over alle versies samen; per versie alleen beschrijvend, met dezelfde regel als afwijking 4 (minstens 3 klassen van 2 scholen).
 - **Plankaart en stap met datum:** de telling met handopsteken (afwijking 7) blijft de maat; de plankaart wordt niet gemeten.
-- **Feedback op stap 1:** de vragen en het event `pupil_feedback` zijn gelijk, maar de meeste tweetallen geven hun oordeel nu vóór de nabespreking (in 1.2 kon dat ook, onderaan het eindscherm). Doel: meer antwoorden (in december 4 van 11 tweetallen in één klas). Plezier en geleerd rapporteren we per versie beschrijvend, niet als effect.
+- **Feedback op stap 1:** de vragen en het event `pupil_feedback` zijn gelijk, maar de meeste tweetallen geven hun oordeel nu vóór de nabespreking (in 1.2 kon dat ook, onderaan het eindscherm). Doel: meer antwoorden. Plezier en geleerd rapporteren we per versie beschrijvend, niet als effect.
 - **Terugblik:** de vraag "Heb je je stap gedaan?" is zelfrapportage met handopsteken, beschrijvend per klas, geen hypothese.
 
 ### Fixes na de beoordeling van 20 december 2026 (68,4 van 100)
