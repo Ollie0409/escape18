@@ -83,11 +83,12 @@ body.bord{display:grid;grid-template-rows:auto auto 1fr auto;min-height:100vh;ba
 .b-hint{margin:0;padding:8px 24px 12px;font:600 .62em/1.3 var(--mono);color:#ffffff99;letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){.b-scene,.b-tiles li,.b-slam{animation:none}.b-lock .sh{transition:none}.b-lock.anim.go{animation:none}}
 /* voorleesscript.html: an A4 to read from */
-body.script{max-width:820px;margin:0 auto;padding:24px;background:#fff;color:#10262f;font:400 17px/1.5 var(--body)}
-body.script h1{font:900 30px/1.1 var(--disp)}body.script h2{margin:28px 0 8px;padding-top:12px;border-top:3px solid #10262f;font:800 22px/1.2 var(--disp)}body.script h2 small{font:600 13px/1 var(--mono);color:#52666d}
-body.script .k{margin:6px 0;padding:4px 10px;border-radius:6px;background:#fff3b8;font:700 14px/1.3 var(--mono)}body.script ol{padding-left:1.4em}body.script li{margin:6px 0}body.script li p{margin:2px 0}
-body.script footer{margin-top:24px;font-size:13px;color:#52666d}
-@media print{body.script{padding:0;font-size:12.5pt}body.script section{break-inside:avoid-page}body.script h2{break-after:avoid}}
+body.script{max-width:820px;margin:0 auto;padding:24px;background:#fff;color:#10262f;font:400 17px/1.45 var(--body)}
+body.script h1{font:900 30px/1.1 var(--disp)}body.script h2{margin:26px 0 8px;padding-top:12px;border-top:3px solid #10262f;font:800 22px/1.2 var(--disp)}body.script h2 small{font:600 14px/1 var(--mono);color:#52666d}
+body.script h3{margin:12px 0 4px;font:700 14px/1.3 var(--mono);color:#036b66}
+body.script .k{margin:4px 0;padding:4px 10px;border-radius:6px;background:#fff3b8;font:700 14px/1.3 var(--mono)}body.script ul{margin:0;padding:0;list-style:none}
+body.script li{margin:0 0 7px;padding-left:10px;border-left:4px solid #9fbdb8}body.script li p{margin:0}
+@media print{@page{size:A4;margin:12mm}body.script{max-width:none;padding:0;font-size:12.5pt;line-height:1.35}body.script .sc,body.script li{break-inside:avoid}body.script h2,body.script h3{break-after:avoid}}
 /* fixes 20 Dec 2026: the start code next to the mission clock, the class code on Klaarzetten, the draft video warning */
 .b-mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2vh 5vw}
 .b-code{display:grid;justify-items:center;margin:0;padding:1.4vh 2.4vw;border-radius:24px;background:var(--sun);color:var(--sun-ink,#2a1d00)}

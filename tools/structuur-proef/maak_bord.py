@@ -139,21 +139,54 @@ def podium(C):
     return {'briefing.html': page, 'briefing.css': css.strip() + '\n', 'briefing.js': js, 'briefing-data.js': dat}
 
 
+# What is on the board at a sentence, by the kind of shot (storyboard.py).
+BEELD = {'title': 'De titel van de zaak', 'inbox': 'De volle inbox', 'doors': 'Drie deuren: mbo, hbo, universiteit', 'keys': "Diploma's openen deuren", 'guess': 'De gokvraag',
+         'route': 'De omweg van Noor, stap voor stap', 'words': 'Grote woorden in beeld', 'summary': 'Het bord "Dit neem je mee"', 'tiles': 'De opdracht van de missie',
+         'clock': 'De klok van de missie', 'cards': 'Kaarten', 'stappen': 'De stappen onder elkaar', 'jaar': 'Het studiejaar op een lijn'}
+
+
+def zinnen(t):
+    return re.split(r'(?<=[.!?]) +', t.strip())
+
+
+def tijd(D, n):
+    s = next(s for k, s, x in D['plan'] if k == f'brief{n}')
+    return f'{s // 60}:{s % 60:02d}'
+
+
 def voorlees(D):
+    """One sentence per line, grouped per press of the space bar (the same steps as on the board), with the scene and the stage directions."""
     e = html.escape
-    mark = {'gok': '<p class="k">Druk op spatie: het bord telt af. De klas steekt 1 of 2 vingers op.</p>', 'antwoord': '<p class="k">Druk op spatie: het bord toont het antwoord.</p>',
-            'missie': '<p class="k">Daarna spatie: de missieklok start.</p>'}
+    cue = lambda x, c='k': f'<p class="{c}">{e(x)}</p>'
+    lines = lambda say: ''.join(f'<p>{e(z)}</p>' for z in zinnen(say))
     parts = []
     for B in D['brief']:
-        rows = ''.join(f"<li>{mark[s['mark']].replace('{n}', str(B['n'])) if s['mark'] else ''}<p>{e(s['say'])}</p></li>" for s in B['script'])
-        parts.append(f"<section><h2>Briefing {B['n']} · {e(B['title'])} <small>voorlezen: ongeveer {int(B['dur'] // 60)}:{int(B['dur'] % 60):02d} minuut</small></h2><ol>{rows}</ol></section>")
+        V = SB.VIDEOS[f"zaak{B['n']}"]; blocks = V['blocks']; g = next(k for k, b in enumerate(blocks) if b.get('pause', 0) >= 5); scenes = []; seen = None
+        for k, b in enumerate(blocks):
+            items = []
+            for i, x in enumerate(b['segs']):
+                shot = x['shots'][0]['type'] if x['shots'] else None
+                if shot:
+                    seen = BEELD[shot]
+                items.append((seen, lines(x['say'])))
+            if k == g:
+                items.append((seen, '<p>Vingers op! 1 of 2?</p>' + cue('Wacht tot de vingers omhoog staan. Dan spatie: het antwoord.')))
+            if k == len(blocks) - 1:
+                items[-1] = (items[-1][0], items[-1][1] + cue(f"Daarna spatie: de missie start. Wijs op de startcode. Loop rond."))
+            for name, body in items:
+                if scenes and scenes[-1][0] == name:
+                    scenes[-1][1].append(body)
+                else:
+                    scenes.append((name, [body]))
+        rows = ''.join(f'<div class="sc"><h3>Beeld: {e(name)}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in it) + '</ul></div>' for name, it in scenes)
+        parts.append(f"<section><h2>Briefing {B['n']} · {e(B['title'])} <small>bord {tijd(D, B['n'])}</small></h2>{rows}</section>")
     return ('<!doctype html>\n<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'self\'; font-src \'self\'; base-uri \'none\'; form-action \'none\'">'
             '<title>Voorleesscript · Route 18 · Gok, kijk, doe</title><link rel="stylesheet" href="bord.css"></head><body class="script">'
             '<header><p class="k">Route 18 · gok, kijk, doe</p><h1>Voorleesscript van de vier briefings</h1>'
-            '<p>Printen hoeft niet: elke zin staat ook op het klasbord, onder het bewegende beeld. U leest de zin voor en drukt op spatie voor de volgende. '
-            'Dit script is voor wie vooraf wil oefenen. Ongeveer anderhalve minuut per briefing.</p></header>' + ''.join(parts) +
-            '<footer><p>Bronnen per zin: tools/structuur-proef/zaak1-script.md en zaak2-4-script.md.</p></footer></body></html>\n')
+            '<p>Elke zin staat ook op het bord. Printen hoeft dus niet. Print dit wel als reserve voor als het bord uitvalt.</p>'
+            '<p><b>Zo leest u voor:</b> elk blokje met een streep is één druk op de spatiebalk. Lees het blokje, druk dan op spatie. Zin terug: pijl omhoog. '
+            'Geel is een aanwijzing voor u: niet voorlezen.</p></header>' + ''.join(parts) + '</body></html>\n')
 
 
 if __name__ == '__main__':

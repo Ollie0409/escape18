@@ -356,6 +356,53 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 - **Regels met hun voorwaarden.** Briefing 2: "nog nooit prestatiebeurs voor hbo of universiteit" (ook op de kaart Dit neem je mee), "dan kan de regel nog gelden" en "als de drie punten kloppen". Briefing 3: Noors opleiding heeft "bij haar universiteit" geen numerus fixus. Briefing 4: op een meeloopdag loop je "meestal" een gewone lesdag mee. Turbo missie 2: na een negatief bsa mag je "meestal" naar een andere opleiding.
 - **Bekende grens.** Verwisselde cijfers (145 en 154) zijn wel allebei een code. Meestal wijst de laptop zo'n code af of vraagt hij "Zeker?", maar in ongeveer 1 op de 4 gevallen start de missie met een klok die niet gelijk loopt met het bord. Hetzelfde kan bij een verkeerde klascode op de laptop; die staat daarom boven het codeveld.
 
+### Versie 1.1 (concept)
+
+**Status.** Concept. Niet op main en niet gemerged. Live op `route-18-cycli/` staat versie 1.0 (`route-18-vcycli-1.0-20261220-5770c73`). Versie 1.1 heet `route-18-vcycli-1.1-20261223-` met de hash van data en sjabloon (lesversie `cycli-1.1`; de volledige string staat in `route-18-cycli/index.html`). Groepen die 1.0 is beloofd, houden 1.0.
+
+**Reserveadres van 1.0:** `route-18-cycli-v10/`. Dezelfde bytes als 1.0, `noindex`, nergens gelinkt. `controle.py` stap 6e controleert dit.
+
+**Basis:** branch `claude/route18-v13-quickwins` (d6771c0, was d21b4dc), zie `tools/structuur-proef/basis/BRON.md`.
+
+**Wat verandert (alleen op `route-18-cycli/`)**
+
+1. **Doe het nu** (stap 3 van het eindscherm, in plaats van de plankaart). Elke leerling kiest route, numerus fixus en examenjaar (bij leerling 2 al ingevuld). Dan: de eigen laatste dag uit het hoofd met feedback, één echte stap op een officiële site, en Gedaan of een dag. Een agendabestand (`mijn-stap.ics`), in de browser gemaakt: eigen laatste dag en gekozen dag, herinneringen om 16.00 uur, zonder naam en klascode. Een QR-code voor de telefoon. Nooit een datum in het verleden. Waarschuwing als de gekozen dag na de laatste dag valt. Reserve: het papieren strookje. Er wordt niets verstuurd. Na het sluiten van het tabblad blijft niets op de laptop.
+2. **Klas tegen de Papierberg** op het bord, met de hand. Na elk slot vraagt het bord wie het zelf open kreeg; de docent typt het getal of slaat over. Om 35:00: wie hielp 5 leerlingen of meer, dan samen een laatste klap. Geen punten per tweetal, geen rangorde, niemand roept een getal. Telt niemand, dan loopt het vanzelf.
+3. **Eindbaas.** De laatste 30 seconden tellen dubbel (Eindsprint). Een fout antwoord in de sprint kost wat een goed antwoord zou opleveren, nooit onder 0. Elk tweetal speelt minstens 45 seconden, ook met een dichte kast. De eindtijd blijft 6,5 minuut na missie 4.
+4. **Geluid.** Bord: aan na Test geluid (blijft aan na herladen). Laptops: standaard uit.
+5. **Briefings.** Het bord toont per zin bewegend beeld met de zin eronder. De docent leest voor; spatie is de volgende zin, pijl omhoog een zin terug. Het script heeft 728 woorden (was 951). Geen video nodig.
+6. **Missies.** Missie 1 tot en met 3 zijn 25 tot 30 seconden korter. Missie 3 begint met een telefoongesprek van Priya (in plaats van Klopt of Klopt niet) en vraagt Zeker of Gok bij een antwoord (geen score, niet verstuurd). Na de Turbo volgen een of twee spoedzaken. De Turbo van missie 2 is Mirthe. Missie 4 heeft een nieuwe opening (één dag kijken tegenover € 2.771 collegegeld; bron en datum in `_bron.collegegeld`), stap 2 is zes vragen aan de balie, de schuif is de Turbo; de flyervraag is weg.
+7. **Korte vorm.** Een tweetal dat de startcheck laat afhad (na 2:30) of een slot half open kreeg, speelt de volgende missie kort: alleen de opdracht met het cijfer, met minder kaarten. Is het 60 seconden voor, dan is de missie daarna weer heel.
+8. **Startcodes.** 80 codes (4 missies, 20 blokken van 15 seconden). Een typefout in één cijfer of twee verwisselde cijfers is nooit een andere geldige code. Dit sluit de bekende grens van de herkeuring.
+9. **Nepmail.** Op de laptop alleen voor een tweetal met tijd over. De hele klas ziet hem na missie 2 op het bord.
+10. **Klein.** QR-code met `?klas=` op het bord (op het bord zelf gemaakt), de pauzemelding zegt dat de laptops doorlopen, geen "4 van 4" meer voor wie geen slot opende, acht blokken in de tijdbalk, elke fase past op 1366x768.
+11. **Feiten** (feitencheck 23 december 2026): P1, P2 en P3 via `tekstPatch` in `cycli.json`; daar staan de oude en nieuwe zinnen.
+12. **Docent.** A4 opnieuw opgemaakt (10,5 pt, één kant) en voorleesscript met één zin per regel, het beeld en de aanwijzingen.
+
+**Nabespreking:** 1 klopt niet (Studielink voor elke opleiding), 2 klopt (stoppen vóór 1 februari: lening terugbetalen), 3 klopt niet (open dag is geen gewone lesdag), 4 klopt (met havo later soms toch naar de universiteit).
+
+**Wat gelijk blijft**
+
+- Startcheck en eindcheck, byte voor byte (sha256 van `check`: `4a18515feed86707...`).
+- Eventsoorten, velden en `tools/e18_analyse.py`. Geen nieuw event en geen nieuw veld. Wat wordt bewaard en verstuurd, is hetzelfde.
+- Geen verbinding tussen bord en laptops. Geen accounts, trackers of externe bestanden.
+- `route-18/` (1.2) en de andere lessen.
+
+**Gevolg voor de meting**
+
+- 1.1 is een andere versie dan 1.0: nooit samenvoegen. De analyse houdt ze uit elkaar met de versiestring.
+- De eindcheck begint om 28:58 (was 30:00). De startcheck blijft om 4:00.
+- In de korte vorm zijn er minder `answer`-events. Een ontbrekend antwoord is daar geen fout antwoord.
+- Vraag-id's: nieuw zijn `m2-mirthe` en `m4-balie`; weg zijn `m2-bsa` en `m4-flyer`; `m4-aanmelden` is nu een Turbo. De andere id's blijven: `m1-veeg`, `m1-route`, `m1-fabels`, `m2-kaartjes`, `m2-fenna`, `m3-kalender`, `m3-lijst`, `m3-sami`, `m4-wensen`. Sommige kaarten zijn veranderd, dus vergelijk per versie.
+- Het telefoongesprek, Zeker of Gok, de spoedzaken, de sprint, het klassenspel en Doe het nu versturen niets.
+
+**Bekende grenzen**
+
+- Niet getest met leerlingen of een docent. De tijden komen uit een model met vier soorten tweetallen.
+- Niet getest: Safari, Firefox, echte Chromebooks, echte agenda-apps, een schermlezer met een persoon.
+- Een pauze op het bord pauzeert de laptops niet.
+- Een missieklok op een laptop kan tot 15 seconden achterlopen op het bord.
+
 ### Wat gelijk blijft
 
 - De start- en eindcheck (vorm A en B), byte voor byte; sha256 van het deel `check` gelijk aan 1.0 tot en met 1.3 (`4a18515feed86707...`, gecontroleerd door `maak_lesdata.py`). Op dezelfde minuut: startcheck 4 tot 6, eindcheck vanaf 30.
