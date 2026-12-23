@@ -26,9 +26,11 @@ for (const slug of PILOTS) {
       await expect(page.locator('#tlook')).toHaveCount(0);
     });
 
-    test(`stop note under Stop de escape: pupil screens do not stop by themselves`, async ({ page, mock }) => {
+    test(`stop note under Stop de escape says what pupil screens do at 00:00`, async ({ page, mock }) => {
       await teacherStart(page, slug, { share: 'nee' });
-      await expect(page.locator('#tstopnote')).toHaveText('De schermen van de leerlingen stoppen niet vanzelf. Zeg: tik op We stoppen.');
+      await expect(page.locator('#tstopnote')).toHaveText(slug === 'route-18' // v1.3: the screens stop by themselves
+        ? 'Om 00:00 stoppen de schermen vanzelf. Wilt u eerder stoppen? Zeg: tik op We stoppen.'
+        : 'De schermen van de leerlingen stoppen niet vanzelf. Zeg: tik op We stoppen.');
     });
 
     test(`Ja: letter code, QR, link without log=0, teacher_start stored @cross`, async ({ page, mock }) => {
