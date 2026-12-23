@@ -53,7 +53,7 @@ test('vl-verzekerd: noindex, not listed, same Flemish template, sources official
   // the lesson never says "niet verplicht", and sends the pupil to the rental contract. "afstand van verhaal" is not explained by any source, so
   // it is not in the pupil text (only in the teacher text, as a quote).
   const r4 = L.rooms[2].rules.lines.find(l => l[0] === 'r4')[1];
-  expect(r4).toContain('Bij een gewone huurwoning is een brandverzekering verplicht.');
+  expect(r4).toContain('In Vlaanderen is bij een gewone huurwoning een brandverzekering verplicht.');
   expect(r4).toContain('Ook een kot moet goed verzekerd zijn, zegt Wikifin'); // the literal sentence of Wikifin, compared on 23 Dec 2026
   expect(r4).toContain('Kijk in je huurcontract wat jij moet regelen. Vraag aan je verhuurder of ouders: is je kot verzekerd, en door wie?');
   expect(JSON.stringify(L.rooms[2])).not.toMatch(/niet verplicht|geen verplichte|hoeft niet verzekerd/i); // zaak 3 only: the familiale itself is not compulsory (zaak 2)
