@@ -147,7 +147,7 @@ test('mini boss: a pair that never opened the cabinet plays 45 to 60 seconds aft
   await z.clock.fastForward((M.untilSec + 5) * 1000); expect(await playLesson(z, L3, {})).not.toContain('boss'); await expect(z.locator('.v13-win')).toBeVisible();
 });
 
-test('a pair with time left: De wachtrij on step 1, new pupils without end, the rule after each answer, the row counts; it closes at the debrief and a reload keeps it; nothing is sent', async ({ context }) => {
+test('a pair with time left: De wachtrij on step 1, new pupils without end, the rule after each answer, the row counts; it closes at the debrief; nothing is sent', async ({ context }) => {
   const { p, L } = await pupil(context); const Q = L.v13.queue, reqs = []; await playLesson(p, L, {}); await expect(p.locator('.v13-win')).toBeVisible(); p.on('request', r => reqs.push(r.url()));
   await p.locator('#v13qgo').click(); const seen = new Set();
   const solve = async () => { const x = await p.locator('#v13qh').textContent(), dip = Q.dips.find(d => x.includes(d[1])), g = Q.goals.filter(y => x.includes(y[1]))[0], dt = Q.dates.filter(d => x.endsWith(d[0] + '.')).sort((a, b) => b[0].length - a[0].length)[0], D = L.v13.transfer.dates.find(y => y[0] === g[2]);
@@ -156,9 +156,13 @@ test('a pair with time left: De wachtrij on step 1, new pupils without end, the 
   expect(seen.size).toBeGreaterThanOrEqual(3); await expect(p.locator('.v13-q')).toContainText('Topdecaan');
   const a = await solve(), w = Q.answers.find(y => y[0] !== a)[0]; await p.locator(`[data-v13qa="${w}"]`).click(); await expect(p.locator('#v13qrow b')).toHaveText('0'); await expect(p.locator('#v13qfb')).toContainText('Niet goed.'); await expect(p.locator(`[data-v13qa="${a}"]`)).toHaveClass(/v13-good/);
   await p.locator('#v13qnext').click(); await expect(p.locator('#v13qfb')).toHaveCount(0);
-  const now = await p.locator('#v13qh').textContent(); await p.reload(); await expect(p.locator('#v13qh')).toHaveText(now); reqs.length = 0; // a reload keeps the queue and the best row
   await p.clock.fastForward('24:00'); await p.clock.runFor(600); await expect(p.locator('#v13qend')).toContainText('nabespreking'); await p.locator('#v13qstop').click(); await expect(p.locator('#v13qc')).toHaveCount(0); await expect(p.locator('#v13klas')).toBeVisible();
   expect(reqs).toEqual([]);
+});
+
+test('De wachtrij survives a reload in the same tab (on the real clock)', async ({ context }) => {
+  const p = await context.newPage(); await p.goto(SITE() + 'route-18/?speeltest=1'); const L = await lessonData(p); await playLesson(p, L, {}); await p.locator('#v13qgo').click(); await p.keyboard.press('1');
+  const row = await p.locator('#v13qrow b').textContent(), q = await p.locator('#v13qh').textContent(); await p.reload(); await expect(p.locator('#v13qh')).toHaveText(q); await expect(p.locator('#v13qrow b')).toHaveText(row);
 });
 
 test('one new game rule per case; the start screen has three rules; a plan to register after the own last day is refused, another step after it carries a warning; a weak pair reads no 0 of 1 van 4', async ({ context }) => {

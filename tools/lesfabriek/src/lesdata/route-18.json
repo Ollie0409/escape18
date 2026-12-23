@@ -567,11 +567,11 @@
      "lines": [
       [
        "b1",
-       "Twijfel je? Praat er vroeg over met je studieadviseur."
+       "Twijfel je? Praat vroeg met je studieadviseur."
       ],
       [
        "b2",
-       "1-februariregel: stop je in jaar 1 en kloppen de drie punten? Dan wordt je beurs van dat jaar een gift."
+       "1-februariregel: kloppen de drie punten? Dan wordt je beurs van dat jaar een gift."
       ],
       [
        "b3",
@@ -583,11 +583,11 @@
       ],
       [
        "b5",
-       "Punt 3. Je krijgt in hetzelfde studiejaar niet opnieuw een beurs voor hbo of universiteit."
+       "Punt 3. Je krijgt dat studiejaar niet opnieuw een beurs voor hbo of universiteit."
       ],
       [
        "b6",
-       "Een lening betaal je altijd terug. Met een mbo-diploma geldt een ruimere regel: kijk op DUO.nl."
+       "Een lening betaal je altijd terug. Mbo-diploma? Dan geldt een ruimere regel: kijk op DUO.nl."
       ]
      ],
      "plain": "Beurs: basisbeurs, aanvullende beurs en reisproduct. DUO zegt: prestatiebeurs. Gift: geld dat je niet terugbetaalt; normaal pas als je binnen 10 jaar een diploma haalt. Studiejaar: 1 september tot en met 31 augustus.",
@@ -601,13 +601,13 @@
       [
        "f1",
        "them",
-       "Hoi! Ik zit een paar maanden op de universiteit en twijfel of ik stop.",
+       "Hoi! Ik zit in jaar 1 en twijfel of ik stop.",
        "wo 16 dec"
       ],
       [
        "f2",
        "them",
-       "Maakt het uit wanneer ik beslis? Ik wil tot de zomer wachten."
+       "Kan ik wachten tot de zomer?"
       ]
      ],
      "tab": "Chat met Fenna"
@@ -626,15 +626,15 @@
      "options": [
       [
        "a",
-       "Wacht rustig tot de zomer. Wanneer je stopt, maakt niet uit."
+       "Wacht rustig tot de zomer. Het maakt niet uit."
       ],
       [
        "b",
-       "Praat deze week met je studieadviseur. Stop je? Doe het dan vóór 1 februari."
+       "Praat nu met je studieadviseur. Stop je? Dan vóór 1 februari."
       ],
       [
        "c",
-       "Maak je jaar gewoon af, ook als het niet past. Wie stopt, betaalt altijd alles terug."
+       "Maak je jaar gewoon af. Wie stopt, betaalt altijd alles terug."
       ],
       [
        "d",
@@ -651,9 +651,9 @@
       ]
      },
      "retry": "Lees punt 2. En als Fenna tot de zomer wacht?",
-     "consequence": "Stopt ze na 1 februari, dan geldt de regel niet meer.",
+     "consequence": "Na 1 februari geldt de regel niet meer.",
      "hint": "Kijk naar de datum in punt 2.",
-     "explain": "Fenna zit in jaar 1. Stopt haar studiefinanciering vóór 1 februari en klopt de rest? Dan wordt haar beurs van dit jaar een gift.",
+     "explain": "Stopt haar studiefinanciering vóór 1 februari en klopt de rest? Dan wordt haar beurs van dit jaar een gift.",
      "short": "Antwoord aan Fenna",
      "sources": [
       "duoEerstejaars",
@@ -677,7 +677,7 @@
       "infoblad"
      ],
      "prompt": "Geldt de 1-februariregel?",
-     "task": "Leg elk kaartje naast de drie punten. Klopt er één niet? Dan geldt de regel niet.",
+     "task": "Klopt een van de drie punten niet? Dan geldt de regel niet.",
      "buckets": [
       [
        "wel",
@@ -696,22 +696,22 @@
       ],
       [
        "k2",
-       "Mo: jaar 1. Stopt per 1 december. Begint op 1 februari weer op het hbo, met beurs.",
+       "Mo: jaar 1. Stopt per 1 december. Begint 1 februari weer op het hbo, met beurs.",
        "Kaartje 2, Mo"
       ],
       [
        "k3",
-       "Sanne: jaar 2. Had in jaar 1 ook al een beurs. Stopt per 1 december.",
+       "Sanne: jaar 2. Kreeg in jaar 1 al een beurs. Stopt per 1 december.",
        "Kaartje 3, Sanne"
       ],
       [
        "k4",
-       "Joep: jaar 1, zijn eerste beurs. Stopt per 1 januari. Begint in september iets anders.",
+       "Joep: jaar 1, eerste beurs. Stopt per 1 januari. Begint in september opnieuw.",
        "Kaartje 4, Joep"
       ],
       [
        "k5",
-       "Bo: jaar 1, de eerste beurs. Stopt per 1 oktober en gaat werken.",
+       "Bo: jaar 1, eerste beurs. Stopt per 1 oktober en gaat werken.",
        "Kaartje 5, Bo"
       ]
      ],
@@ -733,7 +733,7 @@
      "retry": "Loop per kaartje de drie punten langs.",
      "consequence": "Een verkeerd ja geeft later een rekening van DUO.",
      "hint": "Kijk bij Sanne naar het jaar.",
-     "explain": "Joep en Bo: alle punten kloppen. Joep begint pas in september, een nieuw studiejaar. Ilias stopt te laat. Mo begint in hetzelfde studiejaar. Sanne kreeg al eerder een beurs.",
+     "explain": "Joep en Bo: alles klopt. September is een nieuw studiejaar. Ilias stopt te laat. Mo begint in hetzelfde studiejaar. Sanne kreeg al eerder een beurs.",
      "short": "Kaartjes: geldt de regel?",
      "sheet": "Regel geldt: kaartje 4 (Joep) en 5 (Bo). Niet: 1 Ilias (na 1 februari), 2 Mo (zelfde studiejaar weer prestatiebeurs), 3 Sanne (jaar 2).",
      "sources": [
@@ -742,7 +742,7 @@
       "wsf510"
      ],
      "level": 2,
-     "situ": "Vijf oud-leerlingen stopten met hun studie, op hbo of universiteit. Niemand heeft een mbo-diploma.",
+     "situ": "Vijf oud-leerlingen stopten op hbo of universiteit. Niemand heeft een mbo-diploma.",
      "zm": {
       "k1:wel": "Je was zeker, maar Ilias stopt per 1 april. Dat is na 1 februari: punt 2 klopt niet.",
       "k2:wel": "Je was zeker, maar Mo krijgt in hetzelfde studiejaar weer een beurs. Dan klopt punt 3 niet.",
@@ -808,7 +808,7 @@
    "icon": "pet",
    "note": "De regel geldt voor kaartje 4 en 5. 4 + 5 = 9.",
    "clue": "Tel de nummers op van de twee kaartjes waarvoor de regel geldt. Schrijf dat cijfer op.",
-   "remember": "Twijfel je? Praat vroeg met je studieadviseur. Stop je? Zet zelf twee dingen stop: je studiefinanciering (Mijn DUO) en je reisproduct (ophaalautomaat).",
+   "remember": "Twijfel je? Praat vroeg met je studieadviseur. Stop je? Zet je studiefinanciering (Mijn DUO) en je reisproduct (ophaalautomaat) zelf stop.",
    "teacherNote": "Leg uit: stopt je studiefinanciering in jaar 1 vóór 1 februari, en kloppen de andere punten, dan wordt de beurs van dat jaar een gift (basisbeurs, aanvullende beurs en reisproduct; DUO zegt prestatiebeurs). Stop je later, dan betaal je de beurs terug, tenzij je binnen 10 jaar een diploma haalt. Een lening betaal je altijd terug. Zeg er ook bij: wie stopt, zet zelf de studiefinanciering stop in Mijn DUO en het reisproduct bij een ophaalautomaat.",
    "teacherDetail": "Bsa: de hogeschool of universiteit bepaalt zelf of het advies bindend is; de regels staan in de OER; de opleiding moet rekening houden met persoonlijke omstandigheden; bezwaar staat in het studentenstatuut. Een negatief bsa kan ook gelden voor opleidingen aan dezelfde instelling met dezelfde propedeuse (WHW 7.8b lid 3). Eerstejaarsregeling (Wsf 2000 art. 5.10, DUO): voor het eerst prestatiebeurs (basisbeurs, aanvullende beurs en studentenreisproduct) voor hbo of universiteit, studiefinanciering stopt vóór 1 februari, in hetzelfde studiejaar geen nieuwe studiefinanciering voor hbo of universiteit; dan hoef je basisbeurs, aanvullende beurs en reisproduct van dat jaar niet terug te betalen. Met een mbo-diploma geldt sinds studiejaar 2023-2024 ook een ruimere regel (Wsf 2000 art. 5.11a, Stb. 2023, 186; DUO): begon je op 1 september, dan moet je studiefinanciering uiterlijk op 31 augustus van dat studiejaar zijn gestopt (begon je op 1 februari: uiterlijk 31 januari). Daarna krijg je een tijd geen nieuwe prestatiebeurs voor hbo of universiteit (DUO). Begon je op 1 september: stop je vóór 1 februari, dan tot de volgende 1 september; stop je van 1 februari tot en met 31 augustus, dan tot de volgende 1 februari. Begon je op 1 februari: stop je vóór 1 september, dan tot de volgende 1 februari; stop je van 1 september tot en met 31 januari, dan tot de volgende 1 september. Zonder mbo-diploma geldt de gewone regel. Een lening betaal je altijd terug. De regeling kan 1 keer voor mbo en 1 keer voor hbo of universiteit. De maanden tellen wel mee als gebruikte maanden: elke maand studiefinanciering voor hbo of universiteit krijg je later niet nog een keer (DUO). Studiejaar hbo en universiteit: 1 september tot en met 31 augustus (DUO). Voor een studie van 4 jaar krijg je 4 jaar basisbeurs. Ga je van het mbo naar het hbo, dan begint je recht opnieuw (DUO). Zet je studiefinanciering uiterlijk op de 1e van de maand stop. Ben je later? Dan kan het pas vanaf de volgende maand (DUO). Soms krijg je een deel van je collegegeld terug (Studiekeuze123, één bron; komt niet voor in de vragen). Het mbo-studiejaar begint op 1 augustus (DUO). Mbo-scholen geven in het eerste jaar een studieadvies (WEB 8.1.7a, gelezen door factcheck A; niet in de les). Meer over de prestatiebeurs en de diplomatermijn van 10 jaar: de les Studiefinanciering. Stoppen in de praktijk (DUO, gelezen 19 december 2026): regel eerst je uitschrijving (bij hbo en universiteit in Studielink), zet dan in Mijn DUO je studiefinanciering stop, en zet je studentenreisproduct zelf stop bij een ophaalautomaat, uiterlijk op de 10e dag van de eerste maand waarin je er geen recht meer op hebt. Te laat stopzetten en er toch mee reizen geeft een ov-schuld. In 2026 was de ov-schuld in de eerste maand € 96,09 per halve maand. Daarna was het € 192,21. In 2027 kan dit anders zijn. Kijk eerst op duo.nl.",
    "discuss": [
@@ -831,7 +831,7 @@
      ]
     ],
     "correct": "b",
-    "fix": "Met havo eerst het hbo. Na de propedeuse kan de universiteit soms, vaak met extra vakken.",
+    "fix": "Havo: eerst het hbo. Na de propedeuse kan de universiteit soms.",
     "sources": [
      "roDiplomas",
      "skPropedeuse"
@@ -854,12 +854,12 @@
     "v13 stakes (fix 20 december 2026)": "Infoblad van zaak 2 (plain, bronnen duoGift en duoHoelang): \"Gift: geld dat je niet terugbetaalt; normaal pas als je binnen 10 jaar een diploma haalt.\" teacherNote zaak 2: \"Stop je later, dan betaal je de beurs terug, tenzij je binnen 10 jaar een diploma haalt.\" De regel van 1 februari: duoEerstejaars (\"Uw studiefinanciering is vóór 1 februari gestopt.\"). Voorwaardelijk gemaakt na de beoordeling van 20 december 2026 (v1.3 zei \"geen gift\", te absoluut). Geen nieuw feit."
    },
    "v13": {
-    "rule": "jullie joker. Fout? Zet hem in. Is het daarna goed, dan krijg je toch een hele ster. Eén keer per les.",
+    "rule": "jullie joker. Eén keer per les: na een fout toch een hele ster.",
     "stakes": "Stopt Fenna pas in de zomer? Dan wordt haar beurs alleen nog een gift als ze binnen 10 jaar een diploma haalt.",
     "example": [
      "Lotte: jaar 1, haar eerste beurs.",
-     "Haar studiefinanciering stopt per 1 maart.",
-     "Punt 1 klopt. Punt 2 niet: 1 maart is na 1 februari.",
+     "Ze stopt per 1 maart.",
+     "Punt 2 klopt niet: 1 maart is na 1 februari.",
      "Dus de regel geldt niet."
     ],
     "scam": {
@@ -904,7 +904,7 @@
        ""
       ]
      ],
-     "todo": "Niet klikken. Log zelf in via de homepage van DUO. Twijfel je? Meld de mail bij de Fraudehelpdesk.",
+     "todo": "Niet klikken. Log zelf in via de homepage van DUO. Meld de mail bij de Fraudehelpdesk.",
      "sources": [
       "duoFraude",
       "fhEmail",
@@ -920,13 +920,13 @@
     },
     "why": {
      "start": "Voor Joep geldt de regel wel en voor Mo niet, want ...",
-     "model": "Joep begint pas in het nieuwe studiejaar weer. Mo krijgt in hetzelfde studiejaar opnieuw een beurs."
+     "model": "Joep begint pas in het nieuwe studiejaar. Mo krijgt in hetzelfde studiejaar weer een beurs."
     },
     "whyShort": {
      "start": "Fenna moet nu al met iemand praten, want ...",
      "model": "Stopt ze vóór 1 februari en klopt de rest? Dan wordt haar beurs een gift. Daarna niet meer."
     },
-    "noteShort": "Jullie sloten deze zaak met één puzzel. Het cijfer is 9."
+    "noteShort": "Zaak gesloten met één puzzel. Het cijfer is 9."
    }
   },
   {
@@ -1300,7 +1300,7 @@
      "start": "Niet elke aanmelding gaat via Studielink tot 1 mei, want ...",
      "model": "Mbo: bij de school zelf, uiterlijk 1 april. Numerus fixus: uiterlijk 15 januari."
     },
-    "noteShort": "Jullie sloten deze zaak met één puzzel. Het cijfer is 7.",
+    "noteShort": "Zaak gesloten met één puzzel. Het cijfer is 7.",
     "call": {
      "after": 0,
      "zaak": 1,
@@ -1351,7 +1351,7 @@
       ],
       [
        "w3",
-       "Proefstuderen: een minicollege (een korte les) en een opdracht, met andere scholieren. Geen gewone lesdag."
+       "Proefstuderen: een minicollege (korte les) en een opdracht, met andere scholieren."
       ],
       [
        "w4",
@@ -1488,12 +1488,12 @@
      "items": [
       [
        "i1",
-       "Ravi: 'Wat ik wil? Geen idee. Welke richtingen zijn er allemaal?'",
+       "Ravi: 'Geen idee wat ik wil. Welke richtingen zijn er?'",
        "Wens 1, Ravi"
       ],
       [
        "i2",
-       "Lina: 'Ik weet welke opleiding ik wil. Hoe is een normale dag daar?'",
+       "Lina: 'Ik weet wat ik wil. Hoe is een normale dag daar?'",
        "Wens 2, Lina"
       ],
       [
@@ -1596,7 +1596,7 @@
       "i5": "ja",
       "i6": "ja"
      },
-     "pointNone": "Dit haal je uit je hoofd: het zijn de regels van zaak 1 tot en met 4.",
+     "pointNone": "Dit haal je uit je hoofd: de regels van alle zaken.",
      "retry": "Bij welke zaak hoort deze persoon? Welke regel gold daar?",
      "consequence": "Dan loopt iemand met een verkeerd antwoord de deur uit.",
      "hint": "Drie kloppen, drie kloppen niet.",
@@ -1745,7 +1745,7 @@
     ],
     "why": {
      "start": "Een open dag is iets anders dan een meeloopdag, want ...",
-     "model": "Op een open dag kijk je rond bij veel opleidingen. Op een meeloopdag zit je in de echte lessen."
+     "model": "Open dag: rondkijken bij veel opleidingen. Meeloopdag: meedoen in de echte lessen."
     },
     "call": {
      "after": 0,
@@ -1768,7 +1768,7 @@
       ]
      ],
      "correct": "b",
-     "fix": "Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
+     "fix": "Alleen je beurs kan een gift worden. Een lening betaal je altijd terug.",
      "sources": [
       "duoEerstejaars"
      ]
@@ -2000,7 +2000,7 @@
     [
      "2",
      "Antwoord aan Fenna",
-     "Praat deze week met je studieadviseur. Stop je? Doe het dan vóór 1 februari."
+     "Praat nu met je studieadviseur. Stop je? Dan vóór 1 februari."
     ],
     [
      "2",
