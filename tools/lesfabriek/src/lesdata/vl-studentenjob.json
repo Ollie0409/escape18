@@ -1030,7 +1030,7 @@
        "€ 2.300"
       ]
      ],
-     "note": "Verzonnen. Ze hebben geen ander inkomen. Amira en Kaat werkten het hele jaar door, ook na hun 650 uur.",
+     "note": "Verzonnen. Ze hebben geen ander inkomen. Al hun loon komt uit studentenovereenkomsten.",
      "plain": "Belastingaangifte: je geeft elk jaar aan de overheid door wat je verdiende. Ten laste: je ouders zorgen voor jou en betalen daardoor minder belastingen. Fiche: een overzicht van wat je bij een werkgever verdiende."
     }
    },
@@ -1671,7 +1671,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.4",
+ "lessonVersion": "1.5",
  "changes": [
   {
    "v": "1.0",
@@ -1697,6 +1697,11 @@
    "v": "1.4",
    "date": "2026-12-23",
    "text": "Naleesronde na het inkorten: 5 zinnen hersteld waar een voorwaarde of een gegeven was weggevallen. Alle antwoorden en codes gelijk."
+  },
+  {
+   "v": "1.5",
+   "date": "2026-12-23",
+   "text": "Notitie bij het loon in zaak 4: al het loon komt uit studentenovereenkomsten. Geen vraag of antwoord verandert."
   }
  ],
  "boss": {

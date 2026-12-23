@@ -56,6 +56,8 @@ def render(L):
     # CSS rule wins over the margin of page.pdf, so the last line of a page ran into the footer. 28 mm at the bottom (25 mm until the footer got more room), only on this sheet.
     assert h.count('@page{size:A4;margin:14mm 15mm 16mm}') == 1
     h = h.replace('@page{size:A4;margin:14mm 15mm 16mm}', '@page{size:A4;margin:14mm 15mm 28mm}')
+    assert h.count('</style>') >= 1
+    h = h.replace('</style>', 'li{margin-top:0;margin-bottom:0;line-height:1.3}</style>', 1)  # keeps the last source line off a page of its own
     h = re.sub(r'https://ollie0409\.github\.io/escape18/', PH_DOMAIN + '/', h)
     i = h.rindex('</body>')
     return h[:i] + extra(L) + h[i:]

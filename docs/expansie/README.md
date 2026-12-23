@@ -8,11 +8,14 @@ Omkeerbare keuzes van de controlekamer, hier gevolgd: eerst Vlaanderen, dan NRW;
 
 ## Versies en tijd (bijgewerkt 23 december 2026)
 
-Klaar voor 18 v1.6 (timer 24 minuten), Verzekerd voor Vlaanderen v1.3 (25), Je studentenjob v1.3 (22), telkens in een les van 45 minuten. Volgens het tijdmodel opent na de inkortingen ongeveer 90 procent van de duo's de kast bij stil lezen en ongeveer de helft bij hardop lezen: dat is een model, geen meting.
+Klaar voor 18 v1.8 (timer 24 minuten), Verzekerd voor Vlaanderen v1.5 (25), Je studentenjob v1.5 (22), telkens in een les van 45 minuten. Volgens het tijdmodel opent na de inkortingen ongeveer 90 procent van de duo's de kast bij stil lezen en ongeveer de helft bij hardop lezen: dat is een model, geen meting.
 
 | Nieuw bestand | Inhoud |
 |---|---|
 | `tijdmodel.md` | Tijdmodel en inkortingen |
+| `twijfels-opgelost.md` | Drie twijfels nagekeken: familiale en kot, 80 uur, belastinggrenzen |
+| `vraag-vlaanderen.md` | Wat Vlaamse leraren oppakken (aanbod, leerplandoelen, kalender) |
+| `ka210-besluit.md` | Erasmus+ KA210: besluit en projectopzet |
 | `routes-en-aanbod.md` | Routes naar Vlaanderen en NRW, bestaand aanbod |
 | `fondsen-expansie.md` | Fondsen |
 | `site-uploaden.md` | De twee sites online zetten (pakket uit `tools/expansie-site/`, branch `claude/expansie-site`) |
@@ -24,9 +27,9 @@ Klaar voor 18 v1.6 (timer 24 minuten), Verzekerd voor Vlaanderen v1.3 (25), Je s
 
 | Wat | Waar | Stand op 23 december 2026 |
 |---|---|---|
-| Les 1 "Klaar voor 18", versie 1.7, kastcode 3861 | `vl-klaar-voor-18/` | Op het niveau van Route 18 v1.3: drie doelen, klastijd en Tijd!, uitgewerkt voorbeeld per zaak, tabbladen, "Weet je nog?" voor elk duo, nepmail na zaak 2, eindbaas met veegkaart, tijdlijn en schuif, eindscherm in drie stappen met plankaart. Twee inhoudelijke fouten hersteld (interim, flexi-job) |
-| Les 2 "Verzekerd voor Vlaanderen", versie 1.4, kastcode 3264 | `vl-verzekerd/` | Zelfde onderdelen. Regel over een kot volgt nu de letterlijke zin van Wikifin |
-| Les 3 "Je studentenjob", versie 1.4, kastcode 3284 (nieuw) | `vl-studentenjob/` | Verborgen (noindex, niet in sitemap of `lessons.json`). Vier zaken: urenteller en Groeipakket, contract, loonbrief, belastingen en ten laste. Eindterm 11.03 |
+| Les 1 "Klaar voor 18", versie 1.8, kastcode 3861 | `vl-klaar-voor-18/` | Op het niveau van Route 18 v1.3: drie doelen, klastijd en Tijd!, uitgewerkt voorbeeld per zaak, tabbladen, "Weet je nog?" voor elk duo, nepmail na zaak 2, eindbaas met veegkaart, tijdlijn en schuif, eindscherm in drie stappen met plankaart. Twee inhoudelijke fouten hersteld (interim, flexi-job) |
+| Les 2 "Verzekerd voor Vlaanderen", versie 1.5, kastcode 3264 | `vl-verzekerd/` | Zelfde onderdelen. Regel over een kot volgt de letterlijke zin van Wikifin. Of de familiale schade aan je kot dekt, staat er nu als: verschilt per polis (AXA, Assuralia) |
+| Les 3 "Je studentenjob", versie 1.5, kastcode 3284 (nieuw) | `vl-studentenjob/` | Verborgen (noindex, niet in sitemap of `lessons.json`). Vier zaken: urenteller en Groeipakket, contract, loonbrief, belastingen en ten laste. Eindterm 11.03 |
 | Leerkrachtenblad per les, met verbetersleutel en bronnen | `<les>/leerkrachtenblad.pdf` | Opnieuw gemaakt voor deze builds |
 | Pakket voor een eerste leerkracht: overzicht met minimumdoelen, vijf vragen, eerlijke status | `vl-leerkrachtenpakket.pdf` (gemaakt met `tools/lesfabriek/vl_pakket.py`) | Klaar om te laten lezen, na het invullen van de link en het adres |
 | Feitencontrole per les, met citaat en datum | `vl-feitencontrole.md`, `vl-les2-feitencontrole.md`, `vl-les3-feitencontrole.md` | Alle eerder gesloten bronnen zijn geopend, behalve de FOD Financiën (captcha) |
@@ -70,7 +73,7 @@ Vlaanderen, branch `claude/demo-vlaanderen`: `make.py check` OK, alle Playwright
 5. **Afzender, adres, domein, AI-zin (besluit 3):** staan als plaatshouder in alle teksten.
 6. De vijf vragen in `vragen/` pas versturen na de oprichting van de stichting.
 
-Nog door een mens na te kijken: de belastinggrenzen bij de FOD Financiën (fin.belgium.be vraagt een captcha), de twee eigen lezingen in les 2 en 3 (zie het pakket, blad 3), de Belgische informatieplicht voor websites. Voor NRW: § 18 Abs. 2 MStV en § 25 TDDDG.
+Nog door een mens na te kijken: de belastinggrenzen bij de FOD Financiën (fin.belgium.be vraagt een captcha), de eigen lezing van titel III (studentenhuur) in les 2, de Belgische informatieplicht voor websites. Voor NRW: § 18 Abs. 2 MStV en § 25 TDDDG.
 
 ## Afwijkingen van het plan
 
