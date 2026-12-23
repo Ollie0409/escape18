@@ -30,7 +30,7 @@ def op_volgorde(feiten):
 def waarde_html(waarde, eenheid):
     """Het getal groot, de rest klein."""
     if isinstance(waarde, str):
-        return f'<b{" class=lang" if len(waarde) > 11 else ""}>{e(waarde)}</b>'
+        return f'<b{"" if re.search(r"[0-9]", waarde) and len(waarde) < 13 else " class=lang"}>{e(waarde)}</b>'
     t = kern.toon(waarde, eenheid)
     m = re.match(r'(€\u00a0[\d.,]+|[\d.,]+%|[\d.,]+)\s*(.*)', t)
     return f'<b>{e(m.group(1))}</b>' + (f' <span>{e(m.group(2))}</span>' if m.group(2) else '')
@@ -51,9 +51,9 @@ def feit_html(f):
          + f' data-per="{e(json.dumps(per, ensure_ascii=False))}">',
          f'<p class="ft-w">{waarde_html(f["waarde"], f["eenheid"])}</p>', '<div class="ft-t">', f'<h3>{e(f["titel"])}</h3>', f'<p class="ft-z">{e(f["zin"])}</p>',
          '<p class="ft-p" hidden></p>', '<dl>',
-         f'<div><dt>Voor wie</dt><dd>{e(f["voor_wie"])}</dd></div>', f'<div><dt>Geldig</dt><dd>{geldig(f)}</dd></div>']
+         f'<div><dt>Voor wie</dt><dd>{e(f["voor_wie"])}</dd></div>', f'<div class="nu"><dt>Geldig</dt><dd>{geldig(f)}</dd></div>']
     if eerder:
-        r.append(f'<div><dt>Hiervoor</dt><dd>{e(kern.toon(eerder[0]["waarde"], f["eenheid"]))} (tot en met {dag(eerder[0]["tot"])})</dd></div>')
+        r.append(f'<div class="nu"><dt>Hiervoor</dt><dd>{e(kern.toon(eerder[0]["waarde"], f["eenheid"]))} (tot en met {dag(eerder[0]["tot"])})</dd></div>')
     if f.get('letop'):
         r.append(f'<div><dt>Let op</dt><dd>{e(f["letop"])}</dd></div>')
     r += ['</dl>', f'<p class="ft-b"><a href="{e(f["bron"]["url"])}" rel="noopener">{e(f["bron"]["naam"])}</a>'

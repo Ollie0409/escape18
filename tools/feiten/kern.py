@@ -8,7 +8,7 @@ WORTEL = Path(__file__).resolve().parents[2]
 BANK = WORTEL / 'feiten'
 UITZONDERINGEN = Path(__file__).resolve().parent / 'uitzonderingen.json'
 LESDATA = 'tools/lesfabriek/src/lesdata/'
-THEMAS = {'loon': 'Werk en loon', 'zorg': 'Zorgverzekering', 'studie': 'Studie en DUO', 'wonen': 'Wonen en huur', 'belasting': 'Belasting',
+THEMAS = {'zorg': 'Zorgverzekering', 'loon': 'Werk en loon', 'studie': 'Studie en DUO', 'wonen': 'Wonen en huur', 'belasting': 'Belasting',
           'geldzorgen': 'Rekeningen, lenen en kopen', 'digid': 'DigiD en post', 'stemmen': 'Stemmen', 'hulp': 'Gratis hulp'}
 VERPLICHT = ('id', 'thema', 'titel', 'zin', 'waarde', 'eenheid', 'geldig_van', 'geldig_tot', 'voor_wie', 'bron', 'citaat', 'gelezen',
              'volgende_check', 'risico', 'zoek', 'gebruikt')
@@ -91,7 +91,7 @@ def schemafouten(feiten):
 
 # ---------------------------------------------------------------- waarden vergelijken
 
-WOORDGETAL = {w: n for n, ws in enumerate((), 0) for w in ws}
+WOORDGETAL = {}
 for _n, _ws in {1: 'een één eén one', 2: 'twee two', 3: 'drie three', 4: 'vier four', 5: 'vijf five', 6: 'zes six', 7: 'zeven seven', 8: 'acht eight',
                 9: 'negen nine', 10: 'tien ten', 12: 'twaalf twelve', 14: 'veertien fourteen'}.items():
     for _w in _ws.split():
@@ -331,7 +331,7 @@ def laad_uitzonderingen(pad=UITZONDERINGEN):
 
 def uitzondering(treffer, lijst):
     for u in lijst:
-        if u['feit'] == treffer['feit'] and fnmatch.fnmatch(treffer['bestand'], u['bestand']) and u.get('tekst', '') in treffer['zin']:
+        if fnmatch.fnmatch(treffer['feit'], u['feit']) and fnmatch.fnmatch(treffer['bestand'], u['bestand']) and u.get('tekst', '') in treffer['zin']:
             return u
     return None
 

@@ -12,6 +12,7 @@
   var feiten = lijst.map(function (el) {
     var f = { el: el, per: JSON.parse(el.getAttribute('data-per')), w: el.querySelector('.ft-w'), z: el.querySelector('.ft-z'), p: el.querySelector('.ft-p') };
     f.nieuw = f.w.innerHTML;
+    f.nieuwTekst = f.w.textContent;
     f.tekst = norm(el.textContent + ' ' + el.closest('.th').querySelector('h2').textContent);
     var voorbij = f.per[0].tot && f.per[0].tot < nu;
     if (voorbij || el.getAttribute('data-check') < nu) {
@@ -38,8 +39,9 @@
       var oud = hit && p !== f.per[0];
       f.w.innerHTML = oud ? p.w : f.nieuw;
       f.z.hidden = oud;
+      f.el.classList.toggle('toen', oud);
       f.p.hidden = !oud;
-      if (oud) f.p.textContent = 'Dit geldt op ' + dag(dg) + '. Vanaf ' + dag(f.per[0].van) + ' is het ' + f.nieuw.replace(/<[^>]+>/g, '') + '.';
+      if (oud) f.p.textContent = 'Dit geldt op ' + dag(dg) + '. Vanaf ' + dag(f.per[0].van) + ' is het ' + f.nieuwTekst + '.';
     });
     themas.forEach(function (s) { s.hidden = !s.querySelector('.ft:not([hidden])'); });
     $('aantal').textContent = (n === 1 ? '1 feit' : n + ' feiten') + (dg ? ' voor ' + dag(dg) : '') + (onbekend ? '. Bij ' + onbekend + (onbekend === 1 ? ' ander feit' : ' andere feiten') + ' weten we de waarde op die dag niet.' : '');
