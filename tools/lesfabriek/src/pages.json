@@ -242,20 +242,20 @@
  },
  "vl-klaar-voor-18": {
   "engine": "vl-klaar-voor-18.html.tpl",
-  "build": "vl-klaar-voor-18-v1.8-20261223-c73ca76",
-  "data_sha1": "2388064268261a39739897fe00db6587e6acec9a",
+  "build": "vl-klaar-voor-18-v1.9-20261223-cffd7ff",
+  "data_sha1": "ea937b59667d3a1227a8dc5083862d24194130d1",
   "engine_sha1": "dc3b7a1b45e5624ad49fe7b174bc53f9673d9bcf"
  },
  "vl-verzekerd": {
   "engine": "vl-klaar-voor-18.html.tpl",
-  "build": "vl-verzekerd-v1.5-20261223-79db668",
-  "data_sha1": "13e10485d178ddc372bcde617304031165a495bf",
+  "build": "vl-verzekerd-v1.6-20261223-74b9b24",
+  "data_sha1": "8013410b9f4ca131169e0c4dbe149922922fb539",
   "engine_sha1": "dc3b7a1b45e5624ad49fe7b174bc53f9673d9bcf"
  },
  "vl-studentenjob": {
   "engine": "vl-klaar-voor-18.html.tpl",
-  "build": "vl-studentenjob-v1.6-20261223-dca4119",
-  "data_sha1": "38ca70fa69adcf526484d8d3cd789edaa9a2c843",
+  "build": "vl-studentenjob-v1.6-20261223-abcc004",
+  "data_sha1": "4276d3a665d14bbcb38d1138a60e4f3c985022b9",
   "engine_sha1": "dc3b7a1b45e5624ad49fe7b174bc53f9673d9bcf"
  }
 }

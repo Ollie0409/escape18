@@ -12,7 +12,7 @@ import { REPO } from '../lib/servers.mjs';
 
 const SLUG = 'vl-verzekerd';
 const LF = path.join(REPO, 'tools', 'lesfabriek');
-const OFFICIAL = /^https:\/\/(www\.wikifin\.be|codex\.vlaanderen\.be|publicaties\.vlaanderen\.be|www\.riziv\.fgov\.be|www\.ombudsman-insurance\.be|www\.eba\.europa\.eu|cdn\.website\.axa\.be|press\.assuralia\.be)\//;
+const OFFICIAL = /^https:\/\/(www\.wikifin\.be|www\.ejustice\.just\.fgov\.be|codex\.vlaanderen\.be|publicaties\.vlaanderen\.be|www\.riziv\.fgov\.be|www\.ombudsman-insurance\.be|www\.eba\.europa\.eu|cdn\.website\.axa\.be|press\.assuralia\.be)\//;
 const SRC = k => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', k + '.json'), 'utf8'));
 
 // The teacher screen of this page has no Ja/Nee choice (nothing is sent): start straight away.
@@ -37,7 +37,7 @@ test('vl-verzekerd: noindex, not listed, same Flemish template, sources official
   await expect(page.locator('#e18-ra-toggle')).toBeVisible();
   const L = await lessonData(page);
   expect(L.title).toBe('Verzekerd voor Vlaanderen');
-  expect(L.lessonVersion).toBe('1.5');
+  expect(L.lessonVersion).toBe('1.6');
   expect(L.teacher.level).toBe('Derde graad secundair onderwijs (Vlaanderen)');
   expect(L.teacher.goal).toContain('eindterm 11.04');
   const srcs = Object.values(L.sources);
@@ -46,7 +46,7 @@ test('vl-verzekerd: noindex, not listed, same Flemish template, sources official
   const txt = JSON.stringify(L), rooms = JSON.stringify(L.rooms);
   // rules from the sources (read again on 23 Dec 2026)
   for (const s of ['Je maakte een fout. Iemand anders heeft schade. En die schade komt door jouw fout.', 'Niet opletten of iets niet doen kan ook een fout zijn',
-    'Ouders zijn verantwoordelijk voor hun minderjarige kinderen', 'Daarvoor is er de BA Auto', 'schade aan iets wat je huurt', 'de franchise of vrijstelling',
+    'Vanaf 16 jaar niet als ze bewijzen dat ze zelf geen fout maakten', 'Daarvoor is er de BA Auto', 'schade aan iets wat je huurt', 'de franchise of vrijstelling',
     'Dan blijf je als huurder toch aansprakelijk voor schade aan het kot', 'met een extra optie voor de huurders', 'als je daar nog gedomicilieerd bent',
     'Ze betaalt pas na je mutualiteit', 'In een tweepersoonskamer of een gemeenschappelijke kamer betaal je geen kamersupplement']) expect(rooms, s).toContain(s);
   // Review of 20 Dec 2026 (MOET 1 and 3): rule 4 is unambiguous and safe. Wikifin says a student room must be adequately insured, like a rented home;
@@ -180,7 +180,7 @@ test('vl-verzekerd: leerkrachtenscherm in Flemish: leerkracht, verbetersleutel, 
 
 test('vl-verzekerd: leerkrachtenblad.pdf has title, code, sources date and placeholders; privacy page is a concept', async () => {
   const t = execFileSync('pdftotext', ['-q', path.join(REPO, SLUG, 'leerkrachtenblad.pdf'), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
-  for (const s of ['leerkrachtenblad', 'verzekerd voor vlaanderen', '3264', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-verzekerd-v1.5-', 'eindterm 11.04', 'ombudsman van de verzekeringen']) expect(t.toLowerCase(), s).toContain(s);
+  for (const s of ['leerkrachtenblad', 'verzekerd voor vlaanderen', '3264', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-verzekerd-v1.6-', 'eindterm 11.04', 'ombudsman van de verzekeringen']) expect(t.toLowerCase(), s).toContain(s);
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
   expect(t).toContain('Les-build ' + man[SLUG].build); // the sheet belongs to this build of the lesson
   expect(t.toLowerCase()).not.toMatch(/docent/);

@@ -635,7 +635,7 @@
      ],
      [
       "r2",
-      "Achteraf betalen is lenen bij een betaaldienst, niet bij de winkel. Onder 18 mag dat niet. Herinneringen komen vaak via mail of een app. Betaal op tijd en stuur op tijd terug wat je niet houdt. Een ticket kun je niet terugsturen."
+      "Achteraf betalen is meestal lenen bij een betaaldienst, niet bij de winkel. Onder 18 mag dat niet. Herinneringen komen vaak via mail of een app. Betaal op tijd en stuur op tijd terug wat je niet houdt. Een ticket kun je niet terugsturen."
      ],
      [
       "r3",
@@ -958,7 +958,7 @@
     "lines": [
      [
       "r1",
-      "Ben je jonger dan 25? Dan kun je als kind ten laste van een ouder bij de mutualiteit blijven, ook als je ergens anders woont."
+      "Ben je jonger dan 25? Dan kun je ten laste van een ouder bij de mutualiteit blijven, ook als je elders woont. Niet als je door een gewone job zelf verzekerd bent."
      ],
      [
       "r2",
@@ -1031,7 +1031,7 @@
      "retry": "Wat vraagt regel 1: een leeftijd, een adres of een studie?",
      "consequence": "Wie denkt dat hij zich zelf moet aansluiten, regelt iets wat niet hoeft. Word je 25? Vraag dan op tijd aan je mutualiteit wat je moet doen.",
      "hint": "Alleen de leeftijd telt hier. Op kot wonen verandert niets.",
-     "explain": "Onder 25 kun je kind ten laste van een ouder blijven, ook op kot. Vanaf 25 sluit je je zelf aan bij een ziekenfonds.",
+     "explain": "Onder 25 kun je ten laste van een ouder blijven, ook op kot, als je niet door een gewone job zelf verzekerd bent. Vanaf 25 sluit je je zelf aan bij een ziekenfonds.",
      "short": "Via een ouder of zelf aansluiten",
      "sheet": "Via een ouder: Lien, Jasper, Senne. Zelf: Hanne, Mila.",
      "sources": [
@@ -1255,7 +1255,7 @@
     "lines": [
      [
       "r1",
-      "Bij een studentenhuurovereenkomst is de waarborg hoogstens 2 maanden huur. Energie, water en telecom tellen niet mee. Bij een gewone huurwoning is het hoogstens 3 maanden."
+      "Bij een studentenhuurovereenkomst is de waarborg hoogstens 2 maanden huur. Energie, water en telecom tellen niet mee. Bij een gewone huurwoning in Vlaanderen is het hoogstens 3 maanden."
      ],
      [
       "r2",
@@ -1895,7 +1895,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.8",
+ "lessonVersion": "1.9",
  "changes": [
   {
    "v": "1.0",
@@ -1936,6 +1936,11 @@
    "v": "1.8",
    "date": "2026-12-23",
    "text": "Leerkrachtentekst over de nieuwe kredietwet: het verbod op krediet voor minderjarigen geldt al sinds eind augustus 2026 (bron SAM vzw). Teksten voor leerlingen gelijk."
+  },
+  {
+   "v": "1.9",
+   "date": "2026-12-23",
+   "text": "Nauwkeuriger na een extra controle: ten laste blijven als je zelf werkt, achteraf betalen, waarborg in Vlaanderen."
   }
  ],
  "boss": {
@@ -2056,7 +2061,7 @@
    {
     "id": "b-bnpl",
     "type": "tf",
-    "text": "Bij achteraf betalen leen je bij een betaaldienst, niet bij de winkel.",
+    "text": "Bij achteraf betalen leen je meestal bij een betaaldienst, niet bij de winkel.",
     "answer": true,
     "fix": "Waar: het krediet komt van een gespecialiseerde dienstverlener.",
     "sources": [

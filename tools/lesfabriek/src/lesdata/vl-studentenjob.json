@@ -81,7 +81,7 @@
    },
    {
     "id": "A4",
-    "prompt": "Mira verdiende vorig jaar € 2.000 als jobstudent. Moet ze een belastingaangifte doen?",
+    "prompt": "Mira verdiende vorig jaar € 2.000 als jobstudent. Moet ze naar haar belastingaangifte kijken?",
     "options": [
      [
       "a",
@@ -199,7 +199,7 @@
    },
    {
     "id": "B4",
-    "prompt": "Jef werkte alleen in augustus als jobstudent en verdiende weinig. Moet hij een belastingaangifte doen?",
+    "prompt": "Jef werkte alleen in augustus als jobstudent en verdiende weinig. Moet hij naar zijn belastingaangifte kijken?",
     "options": [
      [
       "a",
@@ -540,7 +540,7 @@
     "lines": [
      [
       "r1",
-      "Een studentenovereenkomst staat op papier. Jij en je werkgever tekenen ze ten laatste op het moment dat je begint. Je krijgt zelf een exemplaar. Geen contract op papier? Dan mag jij altijd stoppen."
+      "Een studentenovereenkomst staat op papier of is digitaal. Jij en je werkgever tekenen ze ten laatste op het moment dat je begint. Je krijgt zelf een exemplaar. Geen geschreven contract? Dan mag jij altijd stoppen."
      ],
      [
       "r2",
@@ -1039,7 +1039,7 @@
     "lines": [
      [
       "r1",
-      "Elke jobstudent doet een belastingaangifte, ook wie weinig verdiende. Van elke werkgever krijg je daarvoor een fiche: 281.10."
+      "Elke jobstudent moet zijn belastingaangifte doen of nakijken, ook wie weinig verdiende. Is ze al ingevuld en klopt alles? Dan ben je klaar. Van elke werkgever krijg je een fiche: 281.10."
      ],
      [
       "r2",
@@ -1166,14 +1166,15 @@
      },
      "retry": "Leg elk bericht naast regel 1 en 2. Moet Jules iets doen? Gaat het over uren of over euro?",
      "hint": "Bij belastingen gaat het over geld. Bij het Groeipakket over uren.",
-     "explain": "Iedereen doet een aangifte, ook Jules. Belastingen kijken naar je loon, het Groeipakket naar je uren.",
+     "explain": "Iedereen doet een aangifte of kijkt het voorstel na, ook Jules. Belastingen kijken naar je loon, het Groeipakket naar je uren.",
      "sources": [
       "sawLoon",
       "wikifinStudent",
-      "vlGroeipakket"
+      "vlGroeipakket",
+      "fodVva"
      ],
      "consequence": "Jules vergeet zijn aangifte.",
-     "sheet": "Fout: bericht 1 (iedereen doet een aangifte) en bericht 4 (het loon telt, niet de uren).",
+     "sheet": "Fout: bericht 1 (iedereen doet een aangifte of kijkt ze na) en bericht 4 (het loon telt, niet de uren).",
      "level": 2,
      "recallFirst": true
     },
@@ -1203,10 +1204,10 @@
     }
    ],
    "digit": "4",
-   "clue": "Hoeveel van de vier vrienden moeten een belastingaangifte doen? Schrijf dat cijfer op.",
-   "note": "Alle 4 de vrienden doen een aangifte, ook wie weinig verdiende.",
+   "clue": "Hoeveel van de vier vrienden moeten hun belastingaangifte doen of nakijken? Schrijf dat cijfer op.",
+   "note": "Alle 4 de vrienden doen hun aangifte of kijken ze na, ook wie weinig verdiende.",
    "icon": "oog",
-   "remember": "Bewaar elke fiche 281.10. Doe je aangifte, ook als je weinig verdiende. Zoek elk jaar de nieuwe grenzen op.",
+   "remember": "Bewaar elke fiche 281.10. Doe je aangifte of kijk het voorstel na, ook als je weinig verdiende. Zoek elk jaar de nieuwe grenzen op.",
    "recall": {
     "q": "Milan is jobstudent en zit binnen zijn 650 uur. Hoeveel gaat er van zijn brutoloon af?",
     "options": [
@@ -1231,7 +1232,7 @@
     }
    },
    "teacherNote": "Geef geen persoonlijk belastingadvies. Heeft een leerling ook ander inkomen, zoals onderhoudsgeld? Dan gelden andere regels: verwijs naar de FOD Financiën.",
-   "teacherDetail": "Student at work (RSZ, gelezen 23 december 2026). Zelf belastingen: \"In 2026 is dat 15.971,43 €. Dat is een brutobedrag, na afhouding van de sociale bijdragen.\" Ten laste: \"In 2026 is dat 22.385 €.\" Beide bedragen gelden alleen als er geen andere bestaansmiddelen zijn dan loon uit studentenwerk en als er geen werkelijke beroepskosten worden aangegeven. Wikifin (aangepast op 5 november 2026): \"Als jobstudent moet je een aangifteformulier voor personenbelasting invullen, ongeacht hoeveel je verdient.\" Je blijft ook alleen ten laste als je op 1 januari van het aanslagjaar deel uitmaakt van het gezin (een kot verandert dat niet vanzelf) en als je loon geen beroepskost van je ouders is. De bedragen voor loon van 2027 stonden op 23 december 2026 nergens; de les gebruikt daarom loon van 2026. De site van de FOD Financiën vroeg een controle tegen robots; die is niet omzeild, dus deze bedragen komen van de RSZ en niet rechtstreeks van de FOD Financiën.",
+   "teacherDetail": "Student at work (RSZ, gelezen 23 december 2026). Zelf belastingen: \"In 2026 is dat 15.971,43 €. Dat is een brutobedrag, na afhouding van de sociale bijdragen.\" Ten laste: \"In 2026 is dat 22.385 €.\" Beide bedragen gelden alleen als er geen andere bestaansmiddelen zijn dan loon uit studentenwerk en als er geen werkelijke beroepskosten worden aangegeven. Wikifin (aangepast op 5 november 2026): \"Als jobstudent moet je een aangifteformulier voor personenbelasting invullen, ongeacht hoeveel je verdient.\" Je blijft ook alleen ten laste als je op 1 januari van het aanslagjaar deel uitmaakt van het gezin (een kot verandert dat niet vanzelf) en als je loon geen beroepskost van je ouders is. De bedragen voor loon van 2027 stonden op 23 december 2026 nergens; de les gebruikt daarom loon van 2026. De site van de FOD Financiën vroeg een controle tegen robots; die is niet omzeild, dus deze bedragen komen van de RSZ en niet rechtstreeks van de FOD Financiën. Wie een voorstel van vereenvoudigde aangifte krijgt waarvan alle gegevens juist en volledig zijn, hoeft niets in te dienen (FOD Financiën, gelezen 23 december 2026). Daarom staat in de les \"doen of nakijken\".",
    "discuss": [
     "Waarom kijken de belastingen naar geld en het Groeipakket naar uren?"
    ],
@@ -1492,7 +1493,7 @@
     [
      "4",
      "Fabels in de groepschat",
-     "Fout: bericht 1 (iedereen doet een aangifte) en bericht 4 (het loon telt, niet de uren)."
+     "Fout: bericht 1 (iedereen doet een aangifte of kijkt ze na) en bericht 4 (het loon telt, niet de uren)."
     ],
     [
      "4",
@@ -1502,7 +1503,7 @@
     [
      "4",
      "**Briefje**",
-     "**4** (alle vier doen een aangifte)"
+     "**4** (alle vier doen een aangifte of kijken ze na)"
     ],
     [
      "",
@@ -1594,6 +1595,12 @@
    "url": "https://codex.vlaanderen.be/PrintDocument.ashx?id=1006998",
    "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "fodVva": {
+   "name": "FOD Financiën, voorstel van vereenvoudigde aangifte",
+   "url": "https://fin.belgium.be/nl/particulieren/belastingaangifte/indienen/voorstel-vereenvoudigde-aangifte",
+   "checked": "2026-12-23",
+   "until": "Voor schooljaar 2027-28 opnieuw lezen"
   }
  },
  "fast": {
@@ -1706,7 +1713,7 @@
   {
    "v": "1.6",
    "date": "2026-12-23",
-   "text": "Na een tweede controle nauwkeuriger: een feestdag wordt betaald als je die dag normaal zou werken, en vakantiegeld krijg je meestal niet."
+   "text": "Na een tweede controle nauwkeuriger: feestdag, vakantiegeld, een contract mag ook digitaal, en een voorstel van aangifte dat klopt, hoef je niet in te dienen."
   }
  ],
  "boss": {
@@ -1858,7 +1865,7 @@
     "type": "tf",
     "text": "Met de solidariteitsbijdrage krijg je ook vakantiegeld.",
     "answer": false,
-    "fix": "Niet waar: vakantiegeld is voor wie de gewone bijdragen betaalt.",
+    "fix": "Niet waar: met alleen die bijdrage krijg je het meestal niet.",
     "sources": [
      "sawLoon"
     ]
@@ -2373,7 +2380,7 @@
    "why": {
     "zoek": "Je tekent ten laatste op het moment dat je begint. Kijk eerst na of begin, einde, uren en loon erin staan.",
     "werk": "In Student at work zie je hoeveel uur er nog in je pakket van 650 zit. Kijk ook elke loonbrief na.",
-    "klaar": "Met de fiche 281.10 doe je je aangifte. Dat moet ook als je weinig verdiende."
+    "klaar": "Met de fiche 281.10 doe je je aangifte of kijk je ze na. Dat moet ook als je weinig verdiende."
    },
    "cardDate": "Mijn regel",
    "card": {

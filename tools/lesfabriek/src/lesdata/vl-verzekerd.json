@@ -311,7 +311,7 @@
      ],
      [
       "r3",
-      "Je bent ook verantwoordelijk voor schade door je dier. Ouders zijn verantwoordelijk voor hun minderjarige kinderen."
+      "Je bent ook verantwoordelijk voor schade door je dier. Ouders zijn aansprakelijk voor schade door hun minderjarige kinderen. Vanaf 16 jaar niet als ze bewijzen dat ze zelf geen fout maakten."
      ],
      [
       "r4",
@@ -494,7 +494,8 @@
      "short": "Fabels in de groepschat",
      "sheet": "Fout: bericht 1 (ook voor je hond ben je verantwoordelijk) en bericht 3 (niet opletten is ook een fout).",
      "sources": [
-      "wikifinBa"
+      "wikifinBa",
+      "bw612"
      ],
      "level": 3
     }
@@ -503,7 +504,7 @@
    "clue": "Tel bij puzzel 1 hoeveel jongeren aansprakelijk zijn. Schrijf dat cijfer op.",
    "remember": "Schade bij een ander? Kijk: was er een fout, en komt de schade daardoor? Niet opletten is ook een fout.",
    "teacherNote": "Vraag niet wie al schade had of hoe een gezin verzekerd is. Wijs bij een fout naar de regel, niet naar het antwoord.",
-   "teacherDetail": "Wikifin (FSMA), BA Familiale (aangepast op 20 augustus 2026, gelezen 23 december 2026): \"Om voor een ongeval aansprakelijk te worden gesteld, moeten drie voorwaarden vervuld zijn: je moet een fout hebben begaan, anderen moeten schade hebben geleden en de schade moet het gevolg zijn van die fout.\" \"je kan een fout begaan door iets te doen, maar ook door iets niet te doen of door niet op te letten.\" De verzekering dekt ook schade \"veroorzaakt (...) door mensen, dieren en goederen voor wie je verantwoordelijk bent. Zo zijn ouders verantwoordelijk voor hun minderjarige kinderen\". Geen dekking voor \"de risico's die door een andere verplichte BA-verzekering gedekt moeten zijn, zoals auto-ongevallen. Hiervoor heb je een BA Auto nodig.\" Alle jongeren in deze zaak zijn 18 of ouder, zodat de vraag wie aansprakelijk is niet afhangt van de aansprakelijkheid van ouders. Of iemand werkelijk aansprakelijk is, hangt volgens Wikifin af van de omstandigheden; de verzekeraar onderzoekt het geval per geval. De wettelijke basis (Boek 6 van het nieuwe Burgerlijk Wetboek) is niet bij een wettekst nagekeken.",
+   "teacherDetail": "Wikifin (FSMA), BA Familiale (aangepast op 20 augustus 2026, gelezen 23 december 2026): \"Om voor een ongeval aansprakelijk te worden gesteld, moeten drie voorwaarden vervuld zijn: je moet een fout hebben begaan, anderen moeten schade hebben geleden en de schade moet het gevolg zijn van die fout.\" \"je kan een fout begaan door iets te doen, maar ook door iets niet te doen of door niet op te letten.\" De verzekering dekt ook schade \"veroorzaakt (...) door mensen, dieren en goederen voor wie je verantwoordelijk bent. Zo zijn ouders verantwoordelijk voor hun minderjarige kinderen\". Geen dekking voor \"de risico's die door een andere verplichte BA-verzekering gedekt moeten zijn, zoals auto-ongevallen. Hiervoor heb je een BA Auto nodig.\" Alle jongeren in deze zaak zijn 18 of ouder, zodat de vraag wie aansprakelijk is niet afhangt van de aansprakelijkheid van ouders. Of iemand werkelijk aansprakelijk is, hangt volgens Wikifin af van de omstandigheden; de verzekeraar onderzoekt het geval per geval. De wettelijke basis (Boek 6 van het nieuwe Burgerlijk Wetboek) is niet bij een wettekst nagekeken. Ouders: sinds 1 januari 2025 (artikel 6.12 Burgerlijk Wetboek) zijn ouders ook zonder eigen fout aansprakelijk voor een kind onder 16. Bij 16 en 17 kunnen zij aantonen dat zij geen fout maakten. Dit staat in de wet van 7 februari 2024 (Belgisch Staatsblad).",
    "discuss": [
     "Waarom is niet opletten ook een fout?"
    ],
@@ -925,7 +926,7 @@
      ],
      [
       "r4",
-      "Bij een gewone huurwoning is een brandverzekering verplicht. Ook een kot moet goed verzekerd zijn, zegt Wikifin, een site van de overheid over geld. Kijk in je huurcontract wat jij moet regelen. Vraag aan je verhuurder of ouders: is je kot verzekerd, en door wie?"
+      "In Vlaanderen is bij een gewone huurwoning een brandverzekering verplicht. Ook een kot moet goed verzekerd zijn, zegt Wikifin, een site van de overheid over geld. Kijk in je huurcontract wat jij moet regelen. Vraag aan je verhuurder of ouders: is je kot verzekerd, en door wie?"
      ]
     ]
    },
@@ -1764,6 +1765,12 @@
    "url": "https://press.assuralia.be/ken-je-risicos-op-kot",
    "checked": "2026-12-23",
    "until": "Opnieuw controleren vóór 1 september 2027"
+  },
+  "bw612": {
+   "name": "Belgisch Staatsblad, Burgerlijk Wetboek boek 6, artikel 6.12 (wet van 7 februari 2024)",
+   "url": "https://www.ejustice.just.fgov.be/eli/wet/2024/02/07/2024001600/justel",
+   "checked": "2026-12-23",
+   "until": "Voor schooljaar 2027-28 opnieuw lezen"
   }
  },
  "fast": {
@@ -1841,7 +1848,7 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.5",
+ "lessonVersion": "1.6",
  "changes": [
   {
    "v": "1.0",
@@ -1872,6 +1879,11 @@
    "v": "1.5",
    "date": "2026-12-23",
    "text": "Of de familiale schade aan gehuurde dingen dekt, zoals je kot, verschilt per polis: regels, uitleg en antwoorden aangepast, met AXA en Assuralia als bron. Antwoordsleutels en codes gelijk."
+  },
+  {
+   "v": "1.6",
+   "date": "2026-12-23",
+   "text": "Nauwkeuriger na een extra controle: ouders en kinderen van 16 en 17 (nieuw Burgerlijk Wetboek), brandverzekering in Vlaanderen."
   }
  ],
  "boss": {
@@ -2070,7 +2082,7 @@
    {
     "id": "b-drie",
     "type": "tap",
-    "prompt": "Wat moet er samen zijn om aansprakelijk te zijn?",
+    "prompt": "Wat moet er samen zijn als je zelf schade maakt?",
     "n": 3,
     "options": [
      [

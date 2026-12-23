@@ -8,7 +8,7 @@ Omkeerbare keuzes van de controlekamer, hier gevolgd: eerst Vlaanderen, dan NRW;
 
 ## Versies en tijd (bijgewerkt 23 december 2026)
 
-Klaar voor 18 v1.8 (timer 24 minuten), Verzekerd voor Vlaanderen v1.5 (25), Je studentenjob v1.5 (22), telkens in een les van 45 minuten. Volgens het tijdmodel opent na de inkortingen ongeveer 90 procent van de duo's de kast bij stil lezen en ongeveer de helft bij hardop lezen: dat is een model, geen meting.
+Klaar voor 18 v1.9 (timer 24 minuten), Verzekerd voor Vlaanderen v1.6 (25), Je studentenjob v1.6 (22), telkens in een les van 45 minuten. Volgens het tijdmodel opent na de inkortingen ongeveer 90 procent van de duo's de kast bij stil lezen en ongeveer de helft bij hardop lezen: dat is een model, geen meting.
 
 | Nieuw bestand | Inhoud |
 |---|---|
@@ -27,9 +27,9 @@ Klaar voor 18 v1.8 (timer 24 minuten), Verzekerd voor Vlaanderen v1.5 (25), Je s
 
 | Wat | Waar | Stand op 23 december 2026 |
 |---|---|---|
-| Les 1 "Klaar voor 18", versie 1.8, kastcode 3861 | `vl-klaar-voor-18/` | Op het niveau van Route 18 v1.3: drie doelen, klastijd en Tijd!, uitgewerkt voorbeeld per zaak, tabbladen, "Weet je nog?" voor elk duo, nepmail na zaak 2, eindbaas met veegkaart, tijdlijn en schuif, eindscherm in drie stappen met plankaart. Twee inhoudelijke fouten hersteld (interim, flexi-job) |
-| Les 2 "Verzekerd voor Vlaanderen", versie 1.5, kastcode 3264 | `vl-verzekerd/` | Zelfde onderdelen. Regel over een kot volgt de letterlijke zin van Wikifin. Of de familiale schade aan je kot dekt, staat er nu als: verschilt per polis (AXA, Assuralia) |
-| Les 3 "Je studentenjob", versie 1.5, kastcode 3284 (nieuw) | `vl-studentenjob/` | Verborgen (noindex, niet in sitemap of `lessons.json`). Vier zaken: urenteller en Groeipakket, contract, loonbrief, belastingen en ten laste. Eindterm 11.03 |
+| Les 1 "Klaar voor 18", versie 1.9, kastcode 3861 | `vl-klaar-voor-18/` | Op het niveau van Route 18 v1.3: drie doelen, klastijd en Tijd!, uitgewerkt voorbeeld per zaak, tabbladen, "Weet je nog?" voor elk duo, nepmail na zaak 2, eindbaas met veegkaart, tijdlijn en schuif, eindscherm in drie stappen met plankaart. Twee inhoudelijke fouten hersteld (interim, flexi-job) |
+| Les 2 "Verzekerd voor Vlaanderen", versie 1.6, kastcode 3264 | `vl-verzekerd/` | Zelfde onderdelen. Regel over een kot volgt de letterlijke zin van Wikifin. Of de familiale schade aan je kot dekt, staat er nu als: verschilt per polis (AXA, Assuralia) |
+| Les 3 "Je studentenjob", versie 1.6, kastcode 3284 (nieuw) | `vl-studentenjob/` | Verborgen (noindex, niet in sitemap of `lessons.json`). Vier zaken: urenteller en Groeipakket, contract, loonbrief, belastingen en ten laste. Eindterm 11.03 |
 | Leerkrachtenblad per les, met verbetersleutel en bronnen | `<les>/leerkrachtenblad.pdf` | Opnieuw gemaakt voor deze builds |
 | Pakket voor een eerste leerkracht: overzicht met minimumdoelen, vijf vragen, eerlijke status | `vl-leerkrachtenpakket.pdf` (gemaakt met `tools/lesfabriek/vl_pakket.py`) | Klaar om te laten lezen, na het invullen van de link en het adres |
 | Feitencontrole per les, met citaat en datum | `vl-feitencontrole.md`, `vl-les2-feitencontrole.md`, `vl-les3-feitencontrole.md` | Alle eerder gesloten bronnen zijn geopend, behalve de FOD Financiën (captcha) |
@@ -45,8 +45,8 @@ Het Vlaamse sjabloon komt nu uit Route 18 v1.3. Die versie staat nog niet op mai
 
 | Wat | Stand op 23 december 2026 |
 |---|---|
-| Les 1 "Akte Azubi" v2.2, code 9046 (`de-akte-azubi/`) | Herbouwd op de motor van Route 18 v1.3 |
-| Les 2 "Dein erstes Gehalt" v1.2, code 2651 (`de-erstes-gehalt/`) | Nieuw |
+| Les 1 "Akte Azubi" v2.3, code 9046 (`de-akte-azubi/`) | Herbouwd op de motor van Route 18 v1.3 |
+| Les 2 "Dein erstes Gehalt" v1.3, code 2651 (`de-erstes-gehalt/`) | Nieuw |
 | Les 3 "Deine erste Steuererklärung", code 7048 | Geparkeerd tot een fiscalist meelas; niet op de site |
 | Lehrkräfteblatt per les, statuspagina, feitencontrole, taalkeuzes, vragen en instapplan, Impressum en Datenschutz (Entwurf) | Klaar als concept, met plaatshouders |
 

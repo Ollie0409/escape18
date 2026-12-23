@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { REPO } from '../lib/servers.mjs';
 
 const SLUG = 'vl-studentenjob', LF = path.join(REPO, 'tools', 'lesfabriek');
-const OFFICIAL = /^https:\/\/(www\.studentatwork\.be|werk\.belgie\.be|www\.socialsecurity\.be|www\.vlaanderen\.be|gpedia\.groeipakket\.be|www\.wikifin\.be|www\.politie\.be|codex\.vlaanderen\.be)\//;
+const OFFICIAL = /^https:\/\/(www\.studentatwork\.be|fin\.belgium\.be|werk\.belgie\.be|www\.socialsecurity\.be|www\.vlaanderen\.be|gpedia\.groeipakket\.be|www\.wikifin\.be|www\.politie\.be|codex\.vlaanderen\.be)\//;
 const SRC = k => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', k + '.json'), 'utf8'));
 const q = (L, id) => L.rooms.flatMap(r => r.questions).find(x => x.id === id);
 
