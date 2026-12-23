@@ -28,7 +28,7 @@ const look = page => page.evaluate(() => {
   return { fresh, again, sort: new Set($('[data-sort]').map(e => e.dataset.sort)).size, veeg: q('[data-veeg]') ? q('.v13-veeg .v13-dots i') : 0, lijn: q('#zlvl') ? q('[data-act="zl-pick"]') : 0, spot: q('[data-act="spot"]'), pick: q('[data-act="pick"]:not([disabled])'), recall: q('[data-act="recall"]:not([disabled])'), call: q('[data-act="call"]:not([disabled])'), spoed: q('[data-act="spoed-pick"]:not([disabled])'), scam: q('[data-v13scam]') && !document.querySelector('#v13todo') ? q('[data-v13scam]') : 0, checks, lock: q('#d0'), why: q('#v13whygo'), h: app.scrollHeight / innerHeight, bq: q('#bq') };
 });
 // --tempo: everything x this factor. 1 is the raw pace of the model (the stress case); 0.6 puts the strong pair at the cabinet after about ten minutes, as
-// the independent grade of 23 Dec 2026 found for the pace of the December classes.
+// the independent grade of 23 Dec 2026 used as its fast pace.
 const LEES = Number(arg('lees', 1)), TEMPO = Number(arg('tempo', 1));
 const cost = (P, s) => { let d = 0, k = 1; if (s.checks) { d += s.checks * 2; k += s.checks; } if (s.sort) { d += s.sort; k += s.sort; } if (s.veeg) { d += s.veeg; k += s.veeg; } if (s.lijn) { d += s.lijn; k += 2 * s.lijn; } if (s.spot) { d += s.spot * .8; k += 2; }
   if (s.pick || s.spoed) { d += (s.pick || s.spoed) * .8; k += 1; } if (s.recall || s.call) { d += (s.recall || s.call) * .6; } if (s.scam) { d += s.scam * .7; k += 3; } if (s.lock) { d += 6; k += 4; }
