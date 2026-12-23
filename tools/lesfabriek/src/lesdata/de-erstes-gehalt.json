@@ -286,7 +286,7 @@
   {
    "id": "g1-abrechnung",
    "title": "Die Abrechnung",
-   "where": "Montag, 30. August 2027, 13:05 Uhr",
+   "where": "Mo., 30. August 2027, 13:05 Uhr",
    "intro": "Mia (18) hat ihre erste Abrechnung. „Da stimmt doch was nicht“, sagt sie. Sie hat recht.",
    "docs": {
     "akte": {
@@ -581,7 +581,7 @@
   {
    "id": "g2-steuer",
    "title": "Die Steuer-ID",
-   "where": "Montag, 30. August 2027, 13:20 Uhr",
+   "where": "Mo., 30. August 2027, 13:20 Uhr",
    "intro": "Can (17) ist sauer: Bei ihm gehen 110 € Lohnsteuer ab, bei allen anderen 0 €.",
    "docs": {
     "can": {
@@ -889,7 +889,7 @@
   {
    "id": "g3-kasse",
    "title": "Die Krankenkasse",
-   "where": "Montag, 30. August 2027, 13:35 Uhr",
+   "where": "Mo., 30. August 2027, 13:35 Uhr",
    "intro": "Sofia (19) fängt am Mittwoch, 1. September, an. Bis jetzt war sie über ihre Mutter versichert.",
    "docs": {
     "sofia": {
@@ -1157,7 +1157,7 @@
   {
    "id": "g4-paket",
    "title": "Das Rundum-Paket",
-   "where": "Montag, 30. August 2027, 13:50 Uhr",
+   "where": "Mo., 30. August 2027, 13:50 Uhr",
    "intro": "Noah (18) hat sein erstes Gehalt. Schon meldet sich jemand, der ihm Versicherungen verkaufen will.",
    "docs": {
     "angebot": {

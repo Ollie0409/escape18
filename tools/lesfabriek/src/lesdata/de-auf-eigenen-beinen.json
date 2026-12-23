@@ -286,7 +286,7 @@
   {
    "id": "f1-vertrag",
    "title": "Der Ausbildungsvertrag",
-   "where": "Mittwoch, 14. April 2027, 14:05 Uhr",
+   "where": "Mi., 14. April 2027, 14:05 Uhr",
    "intro": "Aylin (19) soll am Freitag ihren Vertrag unterschreiben. Sie bittet euch, vorher draufzuschauen.",
    "docs": {
     "aylin": {
@@ -506,7 +506,7 @@
   {
    "id": "f2-paket",
    "title": "Das Paket",
-   "where": "Mittwoch, 14. April 2027, 14:20 Uhr",
+   "where": "Mi., 14. April 2027, 14:20 Uhr",
    "intro": "Jonas (18) hat Sneaker bestellt. Sie drücken. Kann er sie noch zurückgeben?",
    "docs": {
     "versand": {
@@ -877,7 +877,7 @@
   {
    "id": "f3-raten",
    "title": "Später bezahlen",
-   "where": "Mittwoch, 14. April 2027, 14:35 Uhr",
+   "where": "Mi., 14. April 2027, 14:35 Uhr",
    "intro": "Emre (21) braucht einen Laptop für die Berufsschule. Der Shop bietet Raten an.",
    "docs": {
     "angebot": {
@@ -1155,7 +1155,7 @@
   {
    "id": "f4-schufa",
    "title": "Die Schufa-Daten",
-   "where": "Mittwoch, 14. April 2027, 14:50 Uhr",
+   "where": "Mi., 14. April 2027, 14:50 Uhr",
    "intro": "Lea (20) hat eine Datenkopie angefordert. Darin steht auch Unsinn.",
    "docs": {
     "leasliste": {
