@@ -19,7 +19,8 @@ h1{font-size:19pt;line-height:1.12;margin:1mm 0 2mm}h2{font-size:12pt;margin:4mm
 table{border-collapse:collapse;width:100%;font-size:9.1pt;line-height:1.32}th,td{border:1px solid #9fb0b3;padding:1.4mm 1.8mm;text-align:left;vertical-align:top}th{background:#e8efed}
 .box{background:#fff6df;border-left:4px solid #f2b43c;padding:2mm 3mm;border-radius:2mm;margin:2mm 0}.q{border:1.4px solid #036b66;border-radius:3mm;padding:2.4mm 3.4mm;margin:0 0 3mm;break-inside:avoid}
 .q b.n{display:inline-block;width:6.4mm;height:6.4mm;line-height:6.4mm;text-align:center;border-radius:50%;background:#036b66;color:#fff;margin-right:1.6mm}.l{border-bottom:1px solid #9fb0b3;height:6.4mm}
-.ja{color:#036b66;font-weight:700}.nee{color:#a3313a;font-weight:700}.f{font-size:8pt;color:#33474e;margin-top:2.4mm}"""
+.ja{color:#036b66;font-weight:700}.nee{color:#a3313a;font-weight:700}  .p3{font-size:9.6pt;line-height:1.32}.p3 table{font-size:8.7pt;line-height:1.26}.p3 td,.p3 th{padding:1mm 1.6mm}.p3 h2{margin:3mm 0 1mm}
+.f{font-size:8pt;color:#33474e;margin-top:2.4mm}"""
 
 P1 = f"""<section class="p"><p class="k">Escape 18 in Vlaanderen · concept voor een eerste leerkracht · blad 1 van 3</p><h1>Drie lessen over geld en papieren rond je 18de</h1>
 <p>Leerlingen nemen in duo's de infobalie van een (verzonnen) jeugdhuis over. In vier zaken helpen ze jongeren met echte Belgische regels. Vier cijfers openen een archiefkast. Elke les duurt <b>45 minuten</b> en vraagt een laptop of Chromebook per duo. Geen account, geen namen: de les stuurt niets.</p>
@@ -59,7 +60,7 @@ ROWS = [('Regels en bedragen', '<span class="ja">Ja</span>, op 23 december 2026,
         ('Eindtermen', '<span class="ja">Ja</span>, in de tekst van het decreet', 'De leerplannen van de netten zijn niet nagekeken'),
         ('Techniek', '<span class="ja">Ja</span>, automatische tests in Chrome', 'Niet getest op toestellen van een Vlaamse school of met Smartschool'),
         ('Privacy', 'De les stuurt niets en vraagt geen namen', 'De privacytekst is een concept. De plek waar de les definitief komt, is nog niet gekozen')]
-P3 = """<section class="p"><p class="k">Escape 18 in Vlaanderen · concept · blad 3 van 3</p><h1>Eerlijk: wat is klaar en wat niet?</h1>
+P3 = """<section class="p p3"><p class="k">Escape 18 in Vlaanderen · concept · blad 3 van 3</p><h1>Eerlijk: wat is klaar en wat niet?</h1>
 <p>Stand op 23 december 2026. De drie lessen zijn verborgen demo's. Ze staan niet op de site, niet op KlasCement en niet in zoekmachines.</p>
 <table><tr><th style="width:23%">Wat</th><th style="width:36%">Nagekeken?</th><th>Wat je moet weten</th></tr>""" + ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>' for a, b, c in ROWS) + """</table>
 <h2>Twee zinnen die onze eigen lezing zijn, en één verschil tussen bronnen</h2>

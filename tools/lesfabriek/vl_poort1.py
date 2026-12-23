@@ -3,7 +3,7 @@
   docs/expansie/poort1/klasblad.pdf        1 A4: count with raised hands, no names, nothing is sent (besluit 5, optie a)
   docs/expansie/poort1/directiebrief.pdf   1 A4: letter to the school head with the written agreement (M6)
 Concept, not published and not sent. Everything between square brackets is a placeholder for Olivier (besluit 3 and 6).
-The words "3 of 4 lesvragen" and "extra vraag" are the words of the end screen of the lesson (block "Voor de klasstrook").
+The quoted words are the words on step 1 of the end screen of the lesson (cabinet, Startcheck, Eindcheck, "Per vraag bekijken", "Extra vraag").
 Run: python3 tools/lesfabriek/vl_poort1.py"""
 import os
 from playwright.sync_api import sync_playwright
@@ -26,10 +26,11 @@ B = '<i class="box"></i>'
 KLASBLAD = f"""<div class="hd"><h1>Klasblad "Klaar voor 18"</h1><span class="r">Voor de leerkracht. 3 minuten.<br><b>Geen namen van leerlingen.</b></span></div>
 <div class="m"><div>Datum:</div><div>Leerjaar en vak:</div><div>Finaliteit: {B}doorstroom {B}dubbel {B}arbeidsmarkt</div><div>Toestellen: {B}laptop {B}Chromebook {B}andere</div></div>
 <h2>1. Tel handen, na de eindcheck</h2>
-<p>De duo's kijken op hun eindscherm, bij "Voor de klasstrook". Eén hand per duo. Zeg: "Hand op als jullie ..."</p>
-<table><tr><td>... met de les gestart zijn (alle duo's)</td><td class="v"></td></tr><tr><td>... de archiefkast open kregen</td><td class="v"></td></tr>
-<tr><td>... <b>vóór</b> de les 3 of 4 lesvragen goed hadden</td><td class="v"></td></tr><tr><td>... <b>na</b> de les 3 of 4 lesvragen goed hadden</td><td class="v"></td></tr>
-<tr><td>... de extra vraag <b>vóór</b> de les goed hadden</td><td class="v"></td></tr><tr><td>... de extra vraag <b>na</b> de les goed hadden</td><td class="v"></td></tr></table>
+<p>De duo's kijken op hun eindscherm, bij stap 1 "Wat jullie bereikten". Eén hand per duo. Zeg: "Hand op als jullie ..."</p>
+<table><tr><td>... met de les gestart zijn (alle duo's)</td><td class="v"></td></tr><tr><td>... "De kast is open!" zien staan</td><td class="v"></td></tr>
+<tr><td>... bij "Startcheck" (<b>vóór</b> de les) 3 of 4 van 4 goed hebben</td><td class="v"></td></tr><tr><td>... bij "Eindcheck" (<b>na</b> de les) 3 of 4 van 4 goed hebben</td><td class="v"></td></tr></table>
+<p style="margin:7px 0">Zeg dan: "Tik op Per vraag bekijken en kijk bovenaan bij Extra vraag. Hand op als daar ..."</p>
+<table><tr><td>... "vóór goed" staat</td><td class="v"></td></tr><tr><td>... "ná goed" staat</td><td class="v"></td></tr></table>
 <p style="margin-top:7px">Elk duo steekt 1 tot 5 vingers op (1 is weinig, 5 is veel). Schrijf het aantal duo's in elk vak.</p>
 <table class="n"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>Hoe leuk was de les?</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Hoeveel hebben jullie geleerd?</td><td></td><td></td><td></td><td></td><td></td></tr></table>
 <h2>2. Werkt het?</h2>

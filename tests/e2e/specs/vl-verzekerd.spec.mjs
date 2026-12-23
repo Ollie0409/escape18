@@ -37,7 +37,7 @@ test('vl-verzekerd: noindex, not listed, same Flemish template, sources official
   await expect(page.locator('#e18-ra-toggle')).toBeVisible();
   const L = await lessonData(page);
   expect(L.title).toBe('Verzekerd voor Vlaanderen');
-  expect(L.lessonVersion).toBe('1.2');
+  expect(L.lessonVersion).toBe('1.3');
   expect(L.teacher.level).toBe('Derde graad secundair onderwijs (Vlaanderen)');
   expect(L.teacher.goal).toContain('eindterm 11.04');
   const srcs = Object.values(L.sources);
@@ -144,7 +144,7 @@ test('vl-verzekerd: a pair plays prologue, cases, cabinet 3264, end check and th
   await p.goto(t.link);
   const L = await lessonData(p);
   expect(L.slug).toBe(SLUG);
-  const seen = await playLesson(p, L, { boss: 'play', bossOpts: { stay: false } });
+  const seen = await playLesson(p, L, { boss: 'play', bossOpts: { stay: false } }); // v1.3: ends on step 1 (nothing can be sent)
   for (const v of ['pro', 'intro', 'recall', 'q', 'lock', 'boss', 'win']) expect(seen, v).toContain(v);
   expect(seen.filter(v => v === 'recall')).toHaveLength(3);
   await expect(p.locator('#app')).toContainText('Eindbaas: het spreekuur');
@@ -180,7 +180,7 @@ test('vl-verzekerd: leerkrachtenscherm in Flemish: leerkracht, verbetersleutel, 
 
 test('vl-verzekerd: leerkrachtenblad.pdf has title, code, sources date and placeholders; privacy page is a concept', async () => {
   const t = execFileSync('pdftotext', ['-q', path.join(REPO, SLUG, 'leerkrachtenblad.pdf'), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
-  for (const s of ['leerkrachtenblad', 'verzekerd voor vlaanderen', '3264', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-verzekerd-v1.2-', 'eindterm 11.04', 'ombudsman van de verzekeringen']) expect(t.toLowerCase(), s).toContain(s);
+  for (const s of ['leerkrachtenblad', 'verzekerd voor vlaanderen', '3264', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-verzekerd-v1.3-', 'eindterm 11.04', 'ombudsman van de verzekeringen']) expect(t.toLowerCase(), s).toContain(s);
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
   expect(t).toContain('Les-build ' + man[SLUG].build); // the sheet belongs to this build of the lesson
   expect(t.toLowerCase()).not.toMatch(/docent/);

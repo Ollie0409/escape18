@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-8AxWh+olgVIb+Yn7qiq7WhyDQ4Xsz4juHLCUOQXGVtE=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-r3rRsPCr7Y/NMT7nFwk3pIrhXA03GVDCVCLnHvuJsos=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -72,7 +72,7 @@ label.opt:has(input:checked){border-color:var(--teal);background:var(--teal-soft
 /* intro */
 .esc-intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px 28px;align-items:end}
 .esc-intro-l{display:flex;flex-direction:column;gap:14px;min-width:0}
-.esc-title{font:800 clamp(38px,6.5vw,80px)/.95 var(--display);font-stretch:118%;letter-spacing:-.01em;hyphens:auto;overflow-wrap:break-word}
+.esc-title{font:800 clamp(34px,6vw,72px)/.95 var(--display);font-stretch:118%;letter-spacing:-.01em;hyphens:manual;overflow-wrap:break-word}
 .esc-lead{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:40ch}
 .esc-map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .esc-map li{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;min-width:0}
@@ -736,7 +736,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .esc-rank{position:relative;z-index:4;width:min(100%,430px);border-radius:26px;padding:16px 20px 18px;color:#f3f6f5;background:linear-gradient(#1a3c46,#10262f 44%,#0c1e25);border:3px solid var(--rk);box-shadow:inset 0 0 0 5px #10262f,inset 0 0 0 6px #ffffff17,0 28px 50px -24px #000;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;align-self:center}
 .esc-rank-top{display:flex;align-items:center;gap:8px;font:600 13px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .esc-rank-top .mark{width:30px;height:30px;font-size:16px;border-radius:7px}
-.esc-rank-title{font:800 clamp(30px,4.4vw,40px)/1 var(--display);font-stretch:118%;text-transform:uppercase;letter-spacing:.01em;color:#f3f6f5}
+.esc-rank-title{font:800 clamp(22px,3vw,30px)/1.05 var(--display);font-stretch:118%;text-transform:uppercase;letter-spacing:.01em;color:#f3f6f5}
 .r18-award{position:relative;display:grid;place-items:center}
 .r18-rays{position:absolute;left:50%;top:60%;width:250px;height:250px;margin:-125px;border-radius:50%;background:repeating-conic-gradient(var(--rkr) 0 8deg,#0000 0 22.5deg);mask:radial-gradient(closest-side,#000 30%,#0000)}
 .r18-medal{position:relative;width:124px;height:155px}.r18-medal svg{display:block;width:100%;height:100%}
@@ -1522,6 +1522,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     consentChoice: 'Deze les stuurt niets: geen antwoorden en geen namen.', consent: '', privacyMore: 'Privacy (concept)',
     shareNoConfig: 'Deze Vlaamse demoles stuurt niets: geen antwoorden, geen namen en geen feedback. Er zijn geen accounts en geen cookies.',
     sendNoConfig: 'Deze demoles stuurt niets. Het formulier staat daarom uit. Mail uw feedback aan het adres op het leerkrachtenblad.',
+    teacherHint: 'Leerkracht? Open de leerkrachtenlink uit het leerkrachtenblad.',
     pfbNote: 'Er wordt niets verstuurd. Vertel je leerkracht wat je ervan vond.',
     vsResNone: 'Deze les stuurt niets. Er zijn dus geen klasresultaten. Tel met handopsteken.',
     wishes: { zorgverzekering: 'Mutualiteit en hospitalisatieverzekering', abonnementen: 'Abonnementen en kleine lettertjes', verzekeringen: 'Andere verzekeringen, zoals de familiale', belasting: 'Belastingen en MyMinfin', budget: 'Rondkomen met je geld', anders: 'Iets anders',
@@ -2521,7 +2522,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const xr = res => { const Q = res && formQs(res.form).find(x => x.control); return Q ? res.ans[Q.id] === Q.correct : null; }, xa = xr(A), xz = xr(Z), hi = x => !!x && x.score >= Math.ceil(0.75 * x.max);
     const goals = G.length ? `<section class="card esc-wide v13-tickcard" aria-labelledby="v13tickh"><h2 class="h3" id="v13tickh">${esc(t('v13TickH'))}</h2><ul class="v13-ticks">${G.map((g, i) => { const done = v13GoalDone(g, r), ix = (g.rooms || []).map(id => L.rooms.findIndex(R => R.id === id)), got = ix.filter(k => k >= 0 && r.digits[k] != null).map(k => k + 1).join(' en ');
       return `<li><label class="v13-tk"><input type="checkbox" data-v13tick="${esc(g.id || String(i))}"${tk[g.id || String(i)] ? ' checked' : ''}><span><b>${esc(g.text)}</b><small class="${done ? 'ok' : ''}">${esc(done ? t('v13Practiced', got) : got ? t('v13Part', got) : t('v13NotPracticed'))}</small></span></label></li>`; }).join('')}</ul></section>` : '';
-    const strook = L.check && A && Z ? `<p class="note" id="strook"><b>${t('strookH')}:</b> ${esc(t('strookLine', hi(A), hi(Z), xa, xz))}</p>` : '';
+    const strook = false ? `<p class="note" id="strook"><b>${t('strookH')}:</b> ${esc(t('strookLine', hi(A), hi(Z), xa, xz))}</p>` : '';
     // the checks in one card: the line, the class count line, and per question (with the control question) folded
     const chk = L.check && A && Z ? `<section class="card esc-wide v13-chk"><p id="v13chk">${esc(t('v13ChkLine', A.score, A.max, Z.score, Z.max))}</p>${strook}<details><summary>${esc(t('v13ChkMore'))}</summary>${xa != null || xz != null ? `<p id="xline">${esc(t('ctlLine', xa, xz))}</p>` : ''}<table class="esc-chk-t"><thead><tr><th scope="col">${t('colQ')}</th><th scope="col">${t('colRight')}</th><th scope="col">${t('colResult')}</th></tr></thead><tbody>
       <tr><th colspan="3" scope="colgroup">${t('colBefore')}</th></tr>${rows(A)}<tr><th colspan="3" scope="colgroup">${t('colAfter')}</th></tr>${rows(Z)}</tbody></table></details></section>` : '';
