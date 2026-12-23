@@ -92,7 +92,7 @@ def render(L):
     bold = lambda x: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', e(x))
     if an.get('rows'):
         parts.append('<div class="pb"></div><div class="eyebrow">Escape 18 · Docentblad · Blad 2</div><h1 style="font-size:17pt">' + e(L['title']) + ': antwoorden</h1><p class="small">Niet op het bord tonen en niet uitdelen.</p>')
-        parts.append('<table><tr>' + ''.join(f'<th>{e(h)}</th>' for h in an.get('head', ['Kamer', 'Vraag', 'Goed antwoord'])) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{bold(c)}</td>' for c in r) + '</tr>' for r in an['rows']) + '</table>')
+        parts.append('<table><tr>' + ''.join(f'<th>{e(h)}</th>' for h in an.get('head', ['Zaak' if L.get('cycli') else 'Kamer', 'Vraag', 'Goed antwoord'])) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{bold(c)}</td>' for c in r) + '</tr>' for r in an['rows']) + '</table>')
         if an.get('after'): parts.append(f'<p class="small">{bold(an["after"])}</p>')
         if L.get('fast'): parts.append(f'<div class="card"><h3>Snel klaar?</h3><p><b>Vraag:</b> {e(L["fast"]["q"])}</p><p><b>Antwoord:</b> {e(L["fast"].get("a", ""))}</p></div>')
     if nodig: parts.append(nodig)
@@ -107,12 +107,13 @@ def render(L):
     for i, r in enumerate(rooms, 1):
         note = r.get('teacherNote', '')
         rr.append(f'<tr><td class="n"><b>{i}</b></td><td><b>{e(r["title"])} ({e(lc1(r.get("where", "")))}).</b> {e(note)}</td></tr>')
-    parts.append('<h2>De vier kamers</h2><table>' + ''.join(rr) + '</table>')
+    Kamer = 'Zaak' if L.get('cycli') else 'Kamer'  # gok, kijk, doe speaks of zaken (must-fix 9c); other lessons keep their sheet as it is
+    parts.append('<h2>De vier ' + ('zaken' if L.get('cycli') else 'kamers') + '</h2><table>' + ''.join(rr) + '</table>')
     if t.get('faq'): parts.append('<h2>Dit wordt vaak gevraagd</h2><table>' + ''.join(f'<tr><td style="width:32%"><b>{e(f["q"])}</b></td><td>{e(f["a"])}</td></tr>' for f in t['faq']) + '</table>')
     parts.append('<h2>Gespreksvragen voor het nabespreken <small>Kies er één of twee als de tijd kort is.</small></h2>')
     for q in L.get('debrief', []): parts.append(f'<p class="q"><b>Algemeen:</b> {e(q)}</p>')
     for i, r in enumerate(rooms, 1):
-        for q in r.get('discuss', []) or []: parts.append(f'<p class="q"><b>Kamer {i}:</b> {e(q)}</p>')
+        for q in r.get('discuss', []) or []: parts.append(f'<p class="q"><b>{Kamer} {i}:</b> {e(q)}</p>')
     if t.get('closing'): parts.append(f'<div class="card"><h3>Slotvraag</h3><p>{e(t["closing"])}</p></div>')
     sl = L.get('slip')
     if sl:

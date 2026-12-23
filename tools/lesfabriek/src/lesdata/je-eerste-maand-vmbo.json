@@ -530,7 +530,7 @@
      "id": "z3-sms",
      "docs": [],
      "useRules": [],
-     "prompt": "Vind de 2 tekens van nep",
+     "prompt": "In welke 2 zinnen zie je nep?",
      "hint": "",
      "retry": "Zoek haast, een dreiging of een link om te betalen.",
      "consequence": "",
@@ -664,8 +664,8 @@
    ],
    "digit": "2",
    "icon": "telefoon",
-   "note": "In de sms stonden 2 tekens van nep.",
-   "clue": "Hoeveel tekens van nep vond je? Schrijf dat cijfer op.",
+   "note": "In 2 zinnen van de sms zat een teken van nep.",
+   "clue": "In hoeveel zinnen zat een teken van nep? Schrijf dat cijfer op.",
    "remember": "Haast, een dreiging of een betaallink? Niet tikken. Open zelf de app of site.",
    "teacherNote": "Tekens van nep (haast, dreiging, betaallink) en wat je doet: niets uit het bericht gebruiken, zelf de app of site openen, melden. Een bekende naam in het bericht bewijst niets.",
    "teacherDetail": "Rijksoverheid (gelezen 20 december 2026): \"Klik nooit op links in een e-mail, sms of whatsappje of op een QR-code als u die niet vertrouwt.\" en \"Waarschuw altijd de Fraudehelpdesk.\" Belastingdienst: \"wij sturen nooit directe betaalverzoeken\" en \"Neem meteen contact op met uw bank.\" (al betaald). Fraudehelpdesk: haast en een dwingende toon zijn een teken.",
@@ -1189,7 +1189,7 @@
      "retry": "",
      "consequence": "",
      "short": "Help Senna",
-     "sheet": "Antwoord 2: voor 1 april, bij de school zelf.",
+     "sheet": "Antwoord 2: uiterlijk 1 april, bij de school zelf.",
      "sources": [
       "roMbo",
       "roHo"
@@ -1202,7 +1202,7 @@
       ],
       [
        "a",
-       "Niet wachten. Geef je op voor 1 april, bij de school zelf."
+       "Niet wachten. Geef je op uiterlijk 1 april, bij de school zelf."
       ],
       [
        "b",
@@ -1276,7 +1276,7 @@
    "digit": "4",
    "icon": "school",
    "note": "Uiterlijk 1 april: april is maand 4.",
-   "clue": "In welke maand meld je je uiterlijk aan? Schrijf het nummer van die maand op.",
+   "clue": "In welke maand meld je je uiterlijk aan voor het mbo? Schrijf het nummer van die maand op.",
    "remember": "Mbo: op de site van de school, uiterlijk 1 april. Later kan de school je weigeren.",
    "teacherNote": "Mbo: aanmelden op de site van de mbo-school, uiterlijk 1 april; dan recht op toelating (als je ook aan de eisen voldoet en meedoet aan de intake). Later mag nog, maar dan kan de school weigeren. Hbo en universiteit gaan via Studielink.",
    "teacherDetail": "Rijksoverheid (gelezen 20 december 2026): \"Meld je uiterlijk 1 april aan via de website van de mbo-school waar je je opleiding wilt doen.\" \"Je kunt je na 1 april nog wel aanmelden voor een mbo-opleiding.\" \"Maar je hebt dan geen recht meer op toelating.\" \"De opleiding kan je weigeren.\" Toelatingsrecht geldt ook alleen als je meedoet aan de (verplichte) intake. Hbo en universiteit: Studielink, uiterlijk 1 mei (numerus fixus eerder).",
@@ -1430,7 +1430,7 @@
    "rows": [
     [
      "1",
-     "Vind de 2 tekens van nep",
+     "In welke 2 zinnen zie je nep?",
      "Zin 2 (haast en betaallink) en zin 3 (dreiging)."
     ],
     [
@@ -1446,7 +1446,7 @@
     [
      "1",
      "**Briefje**",
-     "**2** (Er stonden 2 tekens van nep in de sms.)"
+     "**2** (In 2 zinnen van de sms zat een teken van nep.)"
     ],
     [
      "2",
@@ -1496,7 +1496,7 @@
     [
      "4",
      "Wat stuur je Senna terug?",
-     "Antwoord 2: voor 1 april, bij de school zelf."
+     "Antwoord 2: uiterlijk 1 april, bij de school zelf."
     ],
     [
      "4",
@@ -1853,24 +1853,24 @@
    {
     "id": "b-bruto",
     "type": "tf",
-    "text": "Brutoloon is het geld dat op je rekening komt.",
+    "text": "Jij werkte 8 uur, je strook zegt 6. Dat klopt.",
     "answer": false,
-    "fix": "Niet waar: dat is nettoloon.",
+    "fix": "Niet waar: er mist loon.",
     "sources": [
      "bdBruto"
     ],
-    "_bron": "bdBruto (gelezen 20 december 2026): \"Brutoloon is het totale bedrag van je loon.\" \"Nettoloon is het bedrag dat je op je rekening ontvangt.\""
+    "_bron": "bdBruto (gelezen 20 december 2026): \"Brutoloon is het totale bedrag van je loon.\" \"Nettoloon is het bedrag dat je op je rekening ontvangt.\" Zaak 2: uren naast het rooster leggen."
    },
    {
     "id": "b-netto",
     "type": "tf",
-    "text": "Nettoloon is het geld dat op je rekening komt.",
+    "text": "Klopt je loon niet? Praat eerst met je werkgever.",
     "answer": true,
     "fix": "Waar.",
     "sources": [
-     "bdBruto"
+     "roOnder"
     ],
-    "_bron": "bdBruto (gelezen 20 december 2026): \"Brutoloon is het totale bedrag van je loon.\" \"Nettoloon is het bedrag dat je op je rekening ontvangt.\""
+    "_bron": "roOnder (gelezen 20 december 2026): \"Spreek eerst uw werkgever hierop aan.\" Zaak 2, Turbo."
    },
    {
     "id": "b-uren",
@@ -1886,24 +1886,24 @@
    {
     "id": "b-vakantie",
     "type": "tf",
-    "text": "Vakantiegeld is minstens 8% van je brutoloon.",
+    "text": "Na je 18e verjaardag begint je premie op de 1e van de maand erna.",
     "answer": true,
-    "fix": "Waar.",
+    "fix": "Waar: altijd de 1e van de maand erna.",
     "sources": [
-     "roVakantie"
+     "bdZt18"
     ],
-    "_bron": "roVakantie (gelezen 20 december 2026): \"U heeft recht op vakantiegeld van minimaal 8% van uw brutojaarsalaris van het afgelopen jaar.\" \"De meeste werknemers krijgen in mei of juni hun vakantiegeld.\""
+    "_bron": "bdZt18 (gelezen 20 december 2026): \"Zorgtoeslag krijg je vanaf de maand nadat je 18 bent geworden.\" \"Dat is dezelfde maand waarin je voor het eerst de premie voor je zorgverzekering moet gaan betalen.\" Zaak 3, regel van de tijdlijn."
    },
    {
     "id": "b-december",
     "type": "tf",
-    "text": "Vakantiegeld krijg je meestal in december.",
+    "text": "Word je 18 op 3 mei? Dan betaal je premie vanaf 3 mei.",
     "answer": false,
-    "fix": "Niet waar: meestal in mei of juni.",
+    "fix": "Niet waar: vanaf 1 juni.",
     "sources": [
-     "roVakantie"
+     "bdZt18"
     ],
-    "_bron": "roVakantie (gelezen 20 december 2026): \"U heeft recht op vakantiegeld van minimaal 8% van uw brutojaarsalaris van het afgelopen jaar.\" \"De meeste werknemers krijgen in mei of juni hun vakantiegeld.\""
+    "_bron": "bdZt18 (gelezen 20 december 2026): \"Zorgtoeslag krijg je vanaf de maand nadat je 18 bent geworden.\" \"Dat is dezelfde maand waarin je voor het eerst de premie voor je zorgverzekering moet gaan betalen.\" Zaak 3, de gok over Bram."
    },
    {
     "id": "b-naam",
@@ -2048,7 +2048,7 @@
      ],
      [
       "bank",
-      "Je bank kiezen"
+      "Een scooter kopen"
      ]
     ],
     "correct": [
@@ -2114,7 +2114,7 @@
      ],
      [
       "door",
-      "De sms doorsturen"
+      "Op de link tikken"
      ]
     ],
     "correct": [
@@ -2171,41 +2171,41 @@
    {
     "id": "b-loon",
     "type": "sort",
-    "prompt": "Bruto of netto?",
+    "prompt": "Klopt dit brutoloon?",
     "buckets": [
      [
-      "bruto",
-      "Brutoloon"
+      "klopt",
+      "Klopt"
      ],
      [
-      "netto",
-      "Nettoloon"
+      "niet",
+      "Klopt niet"
      ]
     ],
     "rows": [
      [
       "r1",
-      "Je hele loon, voor de belasting"
+      "6 uur × € 11 = € 66"
      ],
      [
       "r2",
-      "Wat op je rekening komt"
+      "5 uur × € 12 = € 50"
      ],
      [
       "r3",
-      "Uren keer uurloon"
+      "4 uur × € 15 = € 60"
      ]
     ],
     "correct": {
-     "r1": "bruto",
-     "r2": "netto",
-     "r3": "bruto"
+     "r1": "klopt",
+     "r2": "niet",
+     "r3": "klopt"
     },
-    "fix": "Bruto: je hele loon, uren keer uurloon. Netto: wat op je rekening komt.",
+    "fix": "Uren keer uurloon. 5 × € 12 is € 60.",
     "sources": [
      "bdBruto"
     ],
-    "_bron": "bdBruto (gelezen 20 december 2026): \"Brutoloon is het totale bedrag van je loon.\" \"Nettoloon is het bedrag dat je op je rekening ontvangt.\""
+    "_bron": "bdBruto (gelezen 20 december 2026): \"Brutoloon is het totale bedrag van je loon.\" \"Nettoloon is het bedrag dat je op je rekening ontvangt.\" Zaak 2, stap Reken na."
    },
    {
     "id": "b-doen",
@@ -2498,7 +2498,7 @@
      {
       "id": "z3-sms",
       "kind": "tik",
-      "title": "Vind de 2 tekens van nep",
+      "title": "In welke 2 zinnen zie je nep?",
       "short": "Vind nep",
       "lead": "Jada krijgt deze sms. Tik de 2 zinnen aan die nep verraden.",
       "head": {
@@ -2608,7 +2608,7 @@
      }
     ],
     "clueAfter": 0,
-    "clue": "Er stonden 2 tekens van nep in de sms.",
+    "clue": "In 2 zinnen van de sms zat een teken van nep.",
     "turbo": {
      "id": "z3-kai",
      "kind": "chat",
@@ -3475,7 +3475,7 @@
        ],
        [
         "a",
-        "Niet wachten. Geef je op voor 1 april, bij de school zelf."
+        "Niet wachten. Geef je op uiterlijk 1 april, bij de school zelf."
        ],
        [
         "b",
@@ -3742,7 +3742,7 @@
      {
       "x": "Typ zelf in op je eigen telefoon:",
       "y": "Niet zoeken via een advertentie.",
-      "url": "https://www.digid.nl/aanvragen",
+      "url": "https://digid.nl/aanvragen",
       "typ": "digid.nl/aanvragen"
      },
      {
@@ -3754,7 +3754,7 @@
       "y": "Met die code zet je je DigiD aan."
      }
     ],
-    "plan": "Ik zet mijn DigiD aan met de code uit de brief"
+    "plan": "Ik kijk of de brief van DigiD er al is"
    },
    {
     "id": "mbo",

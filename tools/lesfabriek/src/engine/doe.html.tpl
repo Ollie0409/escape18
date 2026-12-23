@@ -4602,7 +4602,10 @@ window.E18_LESSON=@@E18_LESSON@@;
   const overNote = () => T.left <= 0 && !T.stopped ? `<p class="t-over" id="tover" role="status">${t('tOver')}</p>` : '';
   // At 00:00 only "Opnieuw" (a start button there would restart the clock without a reset).
   const runBtn = () => `<button class="btn ghost" data-act="t-run" id="trun"${T.left <= 0 ? ' hidden' : ''}>${T.running ? t('pause') : T.left < T.dur * 60 && T.left > 0 ? t('resume') : t('startTimer')}</button>`;
+  // gok, kijk, doe: the class board keeps the time and the pupil screens stop by themselves, so there is no class timer and no stop button here (must-fix 9a)
+  const BOARD_TIME = 'De schermen van de leerlingen stoppen vanzelf. Het klasbord heeft de klok.';
   function timerBlock() {
+    if (DOE) return `<section class="t-card t-timer" aria-label="De klok"><h2>De klok</h2><p id="tstopnote">${BOARD_TIME}</p></section>`;
     // Presets: the lesson's own (optional teacher.timers, e.g. [16, 20, 22, 30, 40] for a 30-minute variant) or 20, 30 and 40; always with the lesson's minutes.
     const own = (L.teacher || {}).timers, durs = Array.from(new Set((Array.isArray(own) && own.length ? own : [20, 30, 40]).concat(RAW.minutes || 30))).sort((a, b) => a - b);
     return `<section class="t-card t-timer${T.left <= 0 ? ' over' : ''}" aria-label="${t('timer')}"><h2>${t('timer')}</h2><p class="t-clock" id="tclock" role="timer">${mmss(T.left)}</p>${overNote()}
@@ -5037,8 +5040,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     const stopAt = T.dur === (RAW.minutes || 30) ? planStop() : null;
     return `<div class="p-view"><header class="p-head"><div><p class="eyebrow">${esc(t('projEyebrow', T.dur) + (stopAt != null ? ' · ' + t('projStopAt', stopAt) : ''))}</p><h1 class="p-h1" tabindex="-1">${esc(L.title)}</h1></div>
       <div class="row"><button class="btn ghost small" data-act="p-prob" aria-expanded="${T.pProb}" aria-controls="pprob">${t('probBtn')}</button><button class="btn ghost small" data-act="proj-back" id="pback">${t('projBack')}</button></div></header>
-      <div class="p-main"><section class="t-timer p-timer${T.left <= 0 ? ' over' : ''}" aria-label="${t('timer')}"><p class="t-clock" id="tclock" role="timer">${mmss(T.left)}</p>${overNote()}
-          <div class="row">${runBtn()}<button class="btn ghost" data-act="t-reset">${t('reset')}</button><button class="btn t-stopbtn" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${T.stopped ? t('stopUndo') : t('stopBtn')}</button></div>${stop}</section>
+      <div class="p-main">${DOE ? `<section class="t-timer p-timer" aria-label="De klok"><p>${BOARD_TIME}</p></section>` : `<section class="t-timer p-timer${T.left <= 0 ? ' over' : ''}" aria-label="${t('timer')}"><p class="t-clock" id="tclock" role="timer">${mmss(T.left)}</p>${overNote()}
+          <div class="row">${runBtn()}<button class="btn ghost" data-act="t-reset">${t('reset')}</button><button class="btn t-stopbtn" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${T.stopped ? t('stopUndo') : t('stopBtn')}</button></div>${stop}</section>`}
         <section class="p-join" aria-label="${t('startTitle')}">${join}</section>
         <section class="p-side"><ul class="p-rules">${(ACC ? t('accProjRules', READ_S) : t('projRules')).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
           <h2 class="p-rh">${t('projRoomsH')}</h2><ol class="p-rooms">${P.list.map((x, i) => `<li class="${i === P.k ? 'now' : ''}${i < P.k ? ' past' : ''}"${i === P.k ? ' aria-current="step"' : ''}><span class="p-rn" aria-hidden="true">${i + 1}</span><span class="p-rt"><span class="sr">${t('roomN', i + 1)}: </span>${esc(x.R.title)}</span><span class="p-ru">${esc(t('projUntil', x.until))}</span></li>`).join('')}${P.after ? `<li class="p-after${P.k === P.list.length ? ' now' : ''}${P.k > P.list.length ? ' past' : ''}"${P.k === P.list.length ? ' aria-current="step"' : ''}><span class="p-rn" aria-hidden="true">✓</span><span class="p-rt">${esc(t('accProjAfter'))}</span><span class="p-ru">${esc(t('projUntil', '00:00'))}</span></li>` : ''}</ol></section></div>

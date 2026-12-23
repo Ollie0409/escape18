@@ -428,11 +428,11 @@
     "lines": [
      [
       "r1",
-      "Onder de 18 werk je niet 's nachts: niet tussen 23:00 en 06:00."
+      "Ben je 16 of 17? Dan werk je niet tussen 23:00 en 06:00."
      ],
      [
       "r2",
-      "Onder de 18 werk je hooguit 9 uur per dienst. Schooltijd telt mee."
+      "Ben je 16 of 17? Dan werk je hooguit 9 uur per dienst. Schooltijd telt mee."
      ]
     ]
    },
@@ -449,10 +449,12 @@
      "sheet": "Zaterdag 13 maart, 05:00.",
      "sources": [
       "ro1617u",
-      "atw53"
+      "atw53",
+      "ro15u",
+      "bimBakker"
      ],
      "type": "spot",
-     "task": "Thijs is 17 en werkt bij een bakkerij. Tik de dienst aan die niet mag.",
+     "task": "Thijs is 17 en werkt in een magazijn. Tik de dienst aan die niet mag.",
      "head": {
       "kind": "brief",
       "title": "Rooster van Thijs",
@@ -538,9 +540,9 @@
    "icon": "klok",
    "note": "Na 7 uur school nog 2 uur werken.",
    "clue": "Hoeveel uur mag Thijs dinsdag nog werken? Schrijf dat cijfer op.",
-   "remember": "Onder de 18: niet tussen 23:00 en 06:00. Hooguit 9 uur per dienst, school telt mee.",
-   "teacherNote": "Onder de 18 geen werk tussen 23:00 en 06:00; hooguit 9 uur per dienst, schooltijd telt mee. De bakkerijdienst om 05:00 mag dus niet. Vanaf 18 mag nachtwerk, met regels voor de lengte van een nachtdienst.",
-   "teacherDetail": "Rijksoverheid, werken als je 16 of 17 bent (gelezen 20 december 2026): \"Je mag niet 's nachts werken, oproepdiensten doen of overwerken.\" en \"De tijd die je op school bent telt ook mee als arbeidstijd.\" Maximum per dienst: 9 uur. Arbeidstijdenwet art. 5:3: een rusttijd van ten minste 12 uur, die valt tussen 23.00 en 6.00 uur. Ben je 15? Dan gelden strengere regels (niet in deze les).",
+   "remember": "16 of 17 jaar: niet tussen 23:00 en 06:00. Hooguit 9 uur per dienst, school telt mee.",
+   "teacherNote": "16 en 17 jaar: geen werk tussen 23:00 en 06:00; hooguit 9 uur per dienst, schooltijd telt mee. De dienst om 05:00 mag dus niet. Uitzondering: wie voor bakker leert, mag soms wel 's nachts werken. Ben je 15? Dan gelden strengere regels: hooguit 2 uur op een schooldag. Vanaf 18 mag nachtwerk, met regels voor de lengte van een nachtdienst.",
+   "teacherDetail": "Rijksoverheid, werken als je 16 of 17 bent (gelezen 20 december 2026): \"Je mag niet 's nachts werken, oproepdiensten doen of overwerken.\" en \"De tijd die je op school bent telt ook mee als arbeidstijd.\" Maximum per dienst: 9 uur. Arbeidstijdenwet art. 5:3: een rusttijd van ten minste 12 uur, die valt tussen 23.00 en 6.00 uur. Ben je 15? Dan gelden strengere regels: hooguit 2 uur op een schooldag (Rijksoverheid, 15 jaar). Rijksoverheid, werken als je 15 bent (gelezen 23 december 2026): tabel \"Maximale werktijden 15-jarigen met leerplicht\", \"Per schooldag\": \"2 uur\". Arbeidsinspectie, bijzondere normen (gelezen 23 december 2026): \"Kinderen en jeugdigen, met uitzondering van jeugdigen in opleiding in brood- en banketbakkerijen\" mogen niet in nachtdiensten werken (art. 5.4:3 ATB).",
    "discuss": [
     "Werk jij weleens vroeg of laat? Weet je tot hoe laat het mag?"
    ],
@@ -745,7 +747,7 @@
      ]
     ],
     "correct": "nee",
-    "fix": "Onder de 18 werk je niet tussen 23:00 en 06:00.",
+    "fix": "Ben je 16 of 17? Dan werk je niet tussen 23:00 en 06:00.",
     "short": {
      "s": "Ben je 17? Dan mag je om 05:00 beginnen met werken.",
      "ok": false
@@ -1109,7 +1111,7 @@
    ],
    "after": ""
   },
-  "goal": "1. De student zoekt het minimumloon bij een leeftijd op en ziet of een uurloon te laag is, ook in de bbl. 2. De student weet dat je onder de 18 niet werkt tussen 23:00 en 06:00 en hooguit 9 uur per dienst, met school erbij. 3. De student weet dat loon bij een stage zonder arbeidsovereenkomst niet verplicht is, en dat het bedrijf de kosten van een stage betaalt. 4. De student weet dat een werkgever je minstens 4 dagen van tevoren oproept en dat je na een oproep minstens 3 uur loon krijgt. 5. De student kijkt in de les de eigen loonstrook na, of oefent dat met een verzonnen strook.",
+  "goal": "1. De student zoekt het minimumloon bij een leeftijd op en ziet of een uurloon te laag is, ook in de bbl. 2. De student weet dat je met 16 of 17 jaar niet werkt tussen 23:00 en 06:00 en hooguit 9 uur per dienst, met school erbij. 3. De student weet dat loon bij een stage zonder arbeidsovereenkomst niet verplicht is, en dat het bedrijf de kosten van een stage betaalt. 4. De student weet dat een werkgever je minstens 4 dagen van tevoren oproept en dat je na een oproep minstens 3 uur loon krijgt. 5. De student kijkt in de les de eigen loonstrook na, of oefent dat met een verzonnen strook.",
   "plan": [
    {
     "from": 0,
@@ -1361,9 +1363,9 @@
    "checked": "2026-11-07"
   },
   "ro15u": {
-   "name": "Rijksoverheid, hoeveel uur mogen kinderen van 15 jaar werken",
-   "url": "https://www.rijksoverheid.nl/onderwerpen/bijbaan-vakantiewerk-en-stage-door-jongeren/vraag-en-antwoord/hoeveel-uur-werken-15-jaar",
-   "checked": "2026-11-19"
+   "name": "Rijksoverheid, werken als je 15 bent",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-uur-werken-15-jaar",
+   "checked": "2026-12-23"
   },
   "roOproep3": {
    "name": "Rijksoverheid, loon als oproepkracht voor 1 of 2 uur",
@@ -1403,6 +1405,11 @@
   "ro18": {
    "name": "Rijksoverheid, Ik word 18: maak een overzicht",
    "url": "https://www.rijksoverheid.nl/18jaar",
+   "checked": "2026-12-23"
+  },
+  "bimBakker": {
+   "name": "Nederlandse Arbeidsinspectie, arbeidstijden bijzondere normen",
+   "url": "https://www.nlarbeidsinspectie.nl/binaries/nlarbeidsinspectie/documenten/richtlijnen/2021/10/04/bim-arbeidstijden-bijzondere-normen/Basis+Inspectie+Module+Arbeidstijden+Bijzondere+Normen.pdf",
    "checked": "2026-12-23"
   }
  },
@@ -1601,13 +1608,13 @@
    {
     "id": "b-bbldagen",
     "type": "tf",
-    "text": "In de bbl werk je 1 dag per week en de rest is school.",
+    "text": "Ben je 17? Dan is € 6,90 per uur genoeg.",
     "answer": false,
-    "fix": "Niet waar: in de bbl werk je 3 of 4 dagen.",
+    "fix": "Niet waar: minstens € 7,65 in 2027.",
     "sources": [
-     "roStageMbo"
+     "roWml2027"
     ],
-    "_bron": "roStageMbo (gelezen 20 december 2026): \"dan werk je 3 of 4 dagen mee in een bedrijf via een leerbaan.\" \"dan heb je naast een vergoeding voor de kosten die je maakt ook recht op een arbeidscontract en salaris\" \"Dan moet het bedrijf waar je stage loopt deze kosten vergoeden.\" \"Doe je een bol-opleiding, dan kun je zelf een stage vinden bij een erkend leerbedrijf op stagemarkt.nl\""
+    "_bron": "roWml2027 (gelezen 20 december 2026): \"Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027)\": 17 jaar € 7,65. Zaak 1."
    },
    {
     "id": "b-21",
@@ -1658,7 +1665,7 @@
     "type": "tf",
     "text": "Ben je 17? Dan mag je 12 uur per dienst werken.",
     "answer": false,
-    "fix": "Niet waar: onder de 18 hooguit 9 uur.",
+    "fix": "Niet waar: met 16 of 17 hooguit 9 uur.",
     "sources": [
      "ro1617u"
     ],
@@ -1689,24 +1696,24 @@
    {
     "id": "b-korting2",
     "type": "tf",
-    "text": "Twee banen? Vraag bij allebei loonheffingskorting.",
+    "text": "Een oproep voor morgen? Dan moet je komen.",
     "answer": false,
-    "fix": "Niet waar: bij één werkgever.",
+    "fix": "Niet waar: minstens 4 dagen vooraf.",
     "sources": [
-     "bdBijbaan"
+     "roOproep"
     ],
-    "_bron": "bdBijbaan (gelezen 20 december 2026): \"Werk je tegelijkertijd bij meer dan 1 werkgever?\" \"Vraag dan bij 1 werkgever de loonheffingskorting aan.\" \"Als je bij iedere werkgever loonheffingskorting aanvraagt, krijg je te veel korting op je belasting.\" \"Je moet dan waarschijnlijk achteraf belasting aan ons betalen.\""
+    "_bron": "roOproep (gelezen 20 december 2026): \"minstens 4 kalenderdagen van tevoren\". Zaak 4."
    },
    {
     "id": "b-bijbetalen",
     "type": "tf",
-    "text": "Te veel korting? Dan moet je later misschien belasting bijbetalen.",
+    "text": "Bbl met arbeidsovereenkomst? Dan geldt het minimumloon.",
     "answer": true,
-    "fix": "Waar.",
+    "fix": "Waar, vanaf 2027.",
     "sources": [
-     "bdBijbaan"
+     "roBblIdx"
     ],
-    "_bron": "bdBijbaan (gelezen 20 december 2026): \"Werk je tegelijkertijd bij meer dan 1 werkgever?\" \"Vraag dan bij 1 werkgever de loonheffingskorting aan.\" \"Als je bij iedere werkgever loonheffingskorting aanvraagt, krijg je te veel korting op je belasting.\" \"Je moet dan waarschijnlijk achteraf belasting aan ons betalen.\""
+    "_bron": "roBblIdx (gelezen 20 december 2026): \"Vanaf 1 januari 2027 ontvangen alle bbl-studenten\" (vervolg: met een arbeidsovereenkomst het minimumloon dat bij hun leeftijd hoort). Zaak 1."
    },
    {
     "id": "b-vergoeding",
@@ -1869,7 +1876,7 @@
      "nacht",
      "tien"
     ],
-    "fix": "Onder de 18: niet 's nachts en hooguit 9 uur per dienst.",
+    "fix": "16 of 17 jaar: niet 's nachts en hooguit 9 uur per dienst.",
     "sources": [
      "ro1617u",
      "atw53"
@@ -2111,54 +2118,6 @@
  },
  "recallAll": true,
  "classClock": true,
- "own": {
-  "title": "Jouw minimumloon",
-  "lead": "Pas de tabel van zaak 2 toe op jezelf.",
-  "q": "Hoe oud ben jij?",
-  "options": [
-   {
-    "id": "15",
-    "label": "15 jaar",
-    "x": "€ 4,59",
-    "note": "Je bent nog geen 18: je werkt niet tussen 23:00 en 06:00, en hooguit 9 uur per dienst."
-   },
-   {
-    "id": "16",
-    "label": "16 jaar",
-    "x": "€ 6,12",
-    "note": "Je bent nog geen 18: je werkt niet tussen 23:00 en 06:00, en hooguit 9 uur per dienst."
-   },
-   {
-    "id": "17",
-    "label": "17 jaar",
-    "x": "€ 7,65",
-    "note": "Je bent nog geen 18: je werkt niet tussen 23:00 en 06:00, en hooguit 9 uur per dienst."
-   },
-   {
-    "id": "18",
-    "label": "18 jaar",
-    "x": "€ 9,56"
-   },
-   {
-    "id": "19",
-    "label": "19 jaar",
-    "x": "€ 11,47"
-   },
-   {
-    "id": "20",
-    "label": "20 jaar",
-    "x": "€ 13,38"
-   },
-   {
-    "id": "21",
-    "label": "21 jaar of ouder",
-    "x": "€ 15,29"
-   }
-  ],
-  "out": "Met een arbeidsovereenkomst krijg jij in 2027 minstens {x} bruto per uur. Staat er minder op je loonstrook? Praat eerst met je werkgever.",
-  "plan": "Mijn minimumloon in 2027: {x} bruto per uur. Ik leg mijn loonstrook ernaast.",
-  "_bron": "roWml2027 (gelezen 20 december 2026): \"Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027)\": 21 jaar en ouder € 15,29; 20 jaar € 13,38; 19 jaar € 11,47; 18 jaar € 9,56; 17 jaar € 7,65; 16 jaar € 6,12; 15 jaar € 4,59. roOnder (gelezen 20 december 2026): \"Spreek eerst uw werkgever hierop aan.\" ro1617u (gelezen 20 december 2026): \"Je mag niet 's nachts werken, oproepdiensten doen of overwerken.\" Tabel \"Maximum arbeidstijd per\": dienst 9 uur. Geen nieuw feit; de keuze blijft in het geheugen van de pagina en wordt niet verstuurd."
- },
  "v13": {
   "_note": "Doelen, uitkomst van de kast (1.3). Niets hiervan wordt verstuurd.",
   "goals": [
@@ -2553,7 +2512,7 @@
       "kind": "tik",
       "title": "Welke dienst mag niet?",
       "short": "Check het rooster",
-      "lead": "Thijs is 17 en werkt bij een bakkerij. Tik de dienst aan die niet mag.",
+      "lead": "Thijs is 17 en werkt in een magazijn. Tik de dienst aan die niet mag.",
       "head": {
        "kind": "rooster",
        "title": "Rooster van Thijs",
@@ -2693,7 +2652,7 @@
      "fix": "Minder mag niet. Ook niet in de bbl."
     },
     "sum": {
-     "head": "ONDER DE 18 · DIT NEEM JE MEE",
+     "head": "16 OF 17 JAAR · DIT NEEM JE MEE",
      "gap": 1,
      "rows": [
       [
@@ -2763,7 +2722,7 @@
      },
      {
       "x": [
-       "Nee. Onder de 18 werk je niet tussen 23:00 en 06:00."
+       "Nee. Ben je 16 of 17? Dan werk je niet tussen 23:00 en 06:00."
       ],
       "obj": {
        "k": "rooster",
@@ -2980,7 +2939,7 @@
     "recall": {
      "s": "Ben je 17? Dan mag je om 05:00 beginnen met werken.",
      "ok": false,
-     "fix": "Onder de 18 werk je niet tussen 23:00 en 06:00."
+     "fix": "Ben je 16 of 17? Dan werk je niet tussen 23:00 en 06:00."
     },
     "sum": {
      "head": "STAGE OF LEERBAAN · DIT NEEM JE MEE",

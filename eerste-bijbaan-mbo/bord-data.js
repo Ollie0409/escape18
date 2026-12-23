@@ -328,7 +328,7 @@ window.E18_BORD = {
     },
     {
      "x": [
-      "Nee. Onder de 18 werk je niet tussen 23:00 en 06:00."
+      "Nee. Ben je 16 of 17? Dan werk je niet tussen 23:00 en 06:00."
      ],
      "obj": {
       "k": "rooster",
