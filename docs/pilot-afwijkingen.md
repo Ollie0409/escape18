@@ -466,6 +466,25 @@ De oefening tussen de checks is anders dan in 1.1 en 1.2 (eerst uitleg op het bo
 
 rijksoverheid.nl (18 worden, minimumloon 2027, minimumloon bbl, loonstrook, wat telt mee, te weinig loon, WA-verzekering), digid.nl (aanvragen), cjib.nl (nepberichten), jiprotterdam.nl, rotterdam.nl (Vraagwijzer, Jongerenloket), bibliotheek.rotterdam.nl, geldfit.nl. De andere feiten komen uit 1.2 (gelezen op 19 en 20 december 2026). Een officiële rekenhulp voor het minimumloon is niet gevonden; daarom de officiële tabel en de rekenmachine van de telefoon.
 
+### Tijdmodel, 23 december 2026
+
+Een model, geen klas: leestijd per nieuw woord plus denktijd per keuze, op de klok van het bord (45 minuten). Gewoon tweetal: 140 woorden per minuut, 18% fout, Chromebook. Zwak tweetal: 90 woorden per minuut, 34% fout, telefoon. Het model leest elk woord op het scherm.
+
+| | Sloten zelf open | Kast open | Eindcheck klaar (eindbaas op het bord) | Doe het nu |
+|---|---|---|---|---|
+| vmbo, gewoon | 4 van 4 | 26:11 | 27:53 (29:30) | 4:02 van 7:40 |
+| vmbo, zwak | 3 van 4, bij zaak 2 geeft het bord het cijfer | 26:44 | 29:11 (29:30) | 4:54 van 7:40 |
+| mbo, gewoon | 4 van 4 | 25:55 | 27:40 (29:15) | 4:58 van 7:40 |
+| mbo, zwak | 4 van 4 | 26:42 | 29:14 (29:15) | 6:02 van 7:40 |
+
+- Met 60 seconden voor de kast kreeg geen van beide zwakke tweetallen de kast open. Daarom nu 90 seconden, en 2 minuten napraten in plaats van 2,5.
+- Zaak 1 is voor een zwak tweetal krap: het slot gaat 15 seconden na het eind van de missie open. Dat is het eerste om bij de speeltest te meten.
+- Een snel tweetal is per missie 1,5 tot 2 minuten eerder klaar, ook na de Turbo. Daar is nog niets extra's voor; het helpt een ander tweetal.
+
+### Nog open
+
+- `pilotpakket/<les>.pdf` en `docenten/checklist-dag-1-<les>.pdf` zijn nog van 1.2. `pilotpack.py` en `checklist.py` beschrijven een klastimer en de knop Stop de escape, en die zijn er in deze vorm niet. Niet uitdelen bij 1.3. Het docentblad (`docent.pdf`) en de docent-A4 zijn wel van 1.3.
+
 ### Beperking
 
 Niet met jongeren gespeeld. Het tijdmodel is een model. Voorlezen is getest met een nagebootste stem, niet met de stemmen van echte schoollaptops.

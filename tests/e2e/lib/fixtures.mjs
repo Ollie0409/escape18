@@ -265,7 +265,7 @@ export async function doStep(page, Q, wrong) {
   if (Q.kind === 'tik') { const bad = Q.lines.find(l => !Q.correct.includes(l[0]))[0]; if (wrong) { await tap(`[data-cy="tik"][data-v="${bad}"]`); await tap('[data-cy="tik-ok"]'); await tap(`[data-cy="tik"][data-v="${bad}"]`); } for (const v of Q.correct) await tap(`[data-cy="tik"][data-v="${v}"]`); await tap('[data-cy="tik-ok"]'); }
   else if (Q.kind === 'chat') { if (wrong) await tap(`[data-cy="chat"][data-v="${Q.options.find(o => o[0] !== Q.correct)[0]}"]`); await tap(`[data-cy="chat"][data-v="${Q.correct}"]`); }
   else if (Q.kind === 'schuif') { const to = async n => { for (let i = 0; i < 40; i++) { const v = Number(await page.locator('#cysrange').inputValue()); if (v === n) return; await tap(`[data-act="cy-s-step"][data-v="${v > n ? -1 : 1}"]`); } }; if (wrong) { await to(Q.answer + 1); await tap('[data-cy="slider-ok"]'); } await to(Q.answer); await tap('[data-cy="slider-ok"]'); }
-  else if (Q.kind === 'budget') { if (wrong) await tap('[data-cy="bud-ok"]'); for (const i of Q.items.filter(x => x.must)) await tap(`[data-cy="bud"][data-v="${i.id}"]`); await tap('[data-cy="bud-ok"]'); }
+  else if (Q.kind === 'budget') { if (wrong) { const x = Q.items.find(i => !i.must).id; await tap('[data-cy="bud-ok"]'); await page.locator('#cyerr').waitFor(); /* empty: a notice, no try */ await tap(`[data-cy="bud"][data-v="${x}"]`); await tap('[data-cy="bud-ok"]'); await tap(`[data-cy="bud"][data-v="${x}"]`); } for (const i of Q.items.filter(x => x.must)) await tap(`[data-cy="bud"][data-v="${i.id}"]`); await tap('[data-cy="bud-ok"]'); }
   await tap('#cyafter');
 }
 export async function playBoss(page, L, opts = {}) {

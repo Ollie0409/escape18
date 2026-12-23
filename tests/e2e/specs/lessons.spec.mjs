@@ -19,7 +19,7 @@ for (const slug of LESSONS.filter(s => !['eerste-maand', 'je-eerste-maand-vmbo']
     const L = await lessonData(p);
     expect(L.slug).toBe(slug);
     const seen = await playLesson(p, L, { feedback: true });
-    expect(seen.filter(v => v === 'intro')).toHaveLength(L.rooms.length);
+    expect(seen.filter(v => v === (L.cycli ? 'brief' : 'intro'))).toHaveLength(L.rooms.length); // gok, kijk, doe: the briefing is on the class board
     await waitQueueEmpty(p);
     const ev = mock.backend.events().filter(e => e.session !== mock.backend.events()[0].session);
     expect(ev.filter(e => e.type === 'answer')).toHaveLength(nQ(L));

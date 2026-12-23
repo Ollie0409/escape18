@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-ZXCHAcFoi+HxF0byHOJHMCa/LyeBhNF9fjh1q40Cy14=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-sLPZATDU/qAaJ+HcyXPALVsLohEK3Gfcuyxt7We4owo=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1261,6 +1261,9 @@ button.dk[aria-disabled="true"]{cursor:default}button.dk em{font-style:normal;fo
 .bud{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:0;padding:0;list-style:none}.bud-t{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 8px;width:100%;min-height:76px;padding:10px;border:2.5px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);font:700 17px/1.2 var(--body);text-align:left;cursor:pointer}
 .bud-t .ob-i{grid-row:1/3;width:28px;height:28px;color:var(--teal)}.bud-t b{font-size:20px;font-weight:800}.bud-t.on{background:var(--teal);border-color:var(--teal);color:#fff}.bud-t.on .ob-i{color:#fff}.bud-t span{overflow-wrap:break-word}.bud-t.on::after{content:'✓';position:absolute;bottom:8px;right:10px;font-weight:800}.bud-t.must{box-shadow:0 0 0 3px var(--sun)}.bud-t em{grid-column:2;font-style:normal;font-size:14px;font-weight:800}
 @media (max-width:520px){.bud{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bud-t{min-height:78px;padding:8px 10px;font-size:15.5px;gap:4px 8px}.bud-t .ob-i{grid-row:1;width:26px;height:26px}.bud-t b{grid-row:1;grid-column:2;font-size:18px}.bud-t span{grid-column:1/-1}.bud-t em{grid-column:1/-1}.bud-t.on::after{top:8px;bottom:auto}}
+/* dark theme: ink is light there, so the bars take the panel colour (as .esc-hud does) */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.cy-top,.bud-top){background:var(--panel);color:var(--ink);border:2px solid var(--line)}:root:not([data-theme="light"]) .cy-top h1,:root:not([data-theme="light"]) .cy-stars b,:root:not([data-theme="light"]) .cy-clock:not(.low) b{color:var(--ink)}:root:not([data-theme="light"]) .cy-top .cy-peekb,:root:not([data-theme="light"]) .cy-top #spauto{color:var(--ink);border-color:var(--line)}:root:not([data-theme="light"]) .bud-bar{background:var(--line)}}
+:root[data-theme="dark"] :is(.cy-top,.bud-top){background:var(--panel);color:var(--ink);border:2px solid var(--line)}:root[data-theme="dark"] .cy-top h1,:root[data-theme="dark"] .cy-stars b,:root[data-theme="dark"] .cy-clock:not(.low) b{color:var(--ink)}:root[data-theme="dark"] .cy-top .cy-peekb,:root[data-theme="dark"] .cy-top #spauto{color:var(--ink);border-color:var(--line)}:root[data-theme="dark"] .bud-bar{background:var(--line)}
 /* the check: one question per screen */
 .ck-nav{display:flex;align-items:center;gap:14px;font-size:18px}.ck-dots{display:flex;gap:6px}.ck-dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.ck-dots i.ok{background:var(--ok)}.ck-dots i.now{background:var(--ink)}
 .ck-later>.esc-a{display:none}.ck-q{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.ck-q[hidden]{display:none}@media (min-width:900px){.ck-q.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.ck-q.two .chk-ctx{margin:0}}
@@ -3189,7 +3192,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function cyTeacherCard() {
     return `<section class="t-card cy-tcard" id="cybord"><h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p><div class="row"><a class="btn esc-go" href="${esc(cyBoardHref())}" target="_blank" rel="noopener" id="cybordlink">${esc(CYS.tBoardBtn)}</a>
-      <a class="btn ghost" href="${DOE ? DOE_A4 : 'docent-a4.pdf'}" target="_blank" rel="noopener">${esc(CYS.tBoardA4)}</a>${DOE ? '' : `<a class="btn ghost" href="voorleesscript.html" target="_blank" rel="noopener">${esc(CYS.tBoardScript)}</a>`}</div><p class="note">${esc(CYS.tBoardNote)}</p>
+      <a class="btn ghost" href="${DOE ? DOE_A4 : 'docent-a4.pdf'}" target="_blank" rel="noopener">${esc(CYS.tBoardA4)}</a></div><p class="note">${esc(CYS.tBoardNote)}</p>
       ${cyTeacherCodes()}</section>`;
   }
   // MUST 2: the fallback start codes for any valid class code (the class code of this lesson, or one typed here, e.g. when a pair's laptop holds another one)
@@ -3336,7 +3339,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   try { spAuto = sessionStorage.getItem('e18-auto') === '1'; } catch (e) { /* no storage */ }
   function spPick() { try { const v = spSyn() ? spSyn().getVoices() : []; spV = v.find(x => /^nl[-_]NL/i.test(x.lang) && x.localService) || v.find(x => /^nl/i.test(x.lang) && x.localService) || null; } catch (e) { spV = null; } document.documentElement.classList.toggle('spk', DOE && !!spV); }
   const sp = (sel, x) => DOE ? `<button type="button" class="sp" data-sp="${esc(sel)}" aria-label="${esc(x || DOES.say)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>` : '';
-  const spText = el => {  const c = el.cloneNode(true); c.querySelectorAll('.sr,.sp,[aria-hidden="true"],.vf-hint,button.vp').forEach(x => x.remove()); let x = (c.textContent || '').replace(/\s+/g, ' ').replace(/\u00ad/g, '').trim(); if (x && el.matches('.cy-opt,label.opt')) { const g = Array.from(el.parentElement.children).filter(y => y.matches('.cy-opt,label.opt')); x = DOES.opt(g.indexOf(el) + 1) + x; }
+  const spText = el => {  const c = el.cloneNode(true); c.querySelectorAll('.sr,.sp,[aria-hidden="true"],.vf-hint,button.vp').forEach(x => x.remove()); c.querySelectorAll('th,td,li,.dk-a,.dk-b,.ob-sh>*,.ob-sb>*,.ob-from>*').forEach(x => x.append(', ')); /* a pause between the cells of a paper */ let x = (c.textContent || '').replace(/\s+/g, ' ').replace(/\s*,(\s*,)+/g, ',').replace(/([.:?!]),/g, '$1').replace(/,\s*$/, '').replace(/\u00ad/g, '').trim(); if (x && el.matches('.cy-opt,label.opt')) { const g = Array.from(el.parentElement.children).filter(y => y.matches('.cy-opt,label.opt')); x = DOES.opt(g.indexOf(el) + 1) + x; }
     return x.replace(/€\s?(\d+),00/g, '$1 euro').replace(/€\s?(\d+),(\d\d)/g, '$1 euro $2').replace(/€\s?(\d+)/g, '$1 euro').replace(/(\d\d):00/g, '$1 uur').replace(/(\d\d):(\d\d)/g, '$1 uur $2').replace(/×/g, 'keer').replace(/\.example/g, ' punt example'); };
   function spStop() { spQ++; try { if (spSyn()) spSyn().cancel(); } catch (e) { /* no speech */ } document.querySelectorAll('.sp-on').forEach(x => x.classList.remove('sp-on')); if (spBusy) { spBusy.classList.remove('on'); spBusy.setAttribute('aria-pressed', 'false'); } spBusy = null; }
   function spRun(list, btn, pitch) { // list: [element or null, text]
@@ -3362,12 +3365,13 @@ window.E18_LESSON=@@E18_LESSON@@;
     const B = doeBudSum(St, s), done = s.done, max = St.inkomen;
     return `<div class="cy-th"><h2 class="cy-h2" id="cyq" tabindex="-1">${esc(St.title)}</h2>${sp('#cyq,#cylead,.bud-t')}</div><p class="cy-lead" id="cylead">${esc(St.lead)}</p>${cyFb(s.fb)}
       <div class="bud-top" id="budtop"><p class="bud-over${B.left < 0 ? ' min' : ''}" id="budover" role="status"><span>${B.left < 0 ? DOES.tekort : DOES.over}</span> <b>€ ${Math.abs(B.left)}</b></p><div class="bud-bar" aria-hidden="true"><i class="bud-fill${B.left < 0 ? ' min' : ''}" data-w="${Math.min(100, Math.max(0, B.sum / max * 100)).toFixed(1)}"></i></div></div>
-      <ul class="bud">${St.items.map(i => { const on = (s.on || []).includes(i.id); return `<li><button type="button" class="bud-t${on ? ' on' : ''}${done && i.must ? ' must' : ''}" data-cy="bud" data-v="${esc(i.id)}" aria-pressed="${on}"${done ? ' aria-disabled="true"' : ''}>${obi(i.icon)}<span>${esc(i.x)}</span><b>€ ${i.p}</b>${done && i.must ? `<em>${DOES.budMust}</em>` : ''}</button></li>`; }).join('')}</ul>
+      <ul class="bud">${St.items.map(i => { const on = (s.on || []).includes(i.id); return `<li><button type="button" class="bud-t${on ? ' on' : ''}${done && i.must ? ' must' : ''}" data-cy="bud" data-v="${esc(i.id)}" aria-pressed="${on}"${done ? ' aria-disabled="true"' : ''}>${obi(i.icon)}<span>${esc(i.x)}</span><b>€ ${i.p}</b>${done && i.must ? `<em>${DOES.budMust}</em>` : ''}</button></li>`; }).join('')}</ul>${s.err ? `<p class="err" role="alert" id="cyerr">${esc(s.err)}</p>` : ''}
       <div class="row cy-stick">${done ? cyNextBtn() : `<button type="button" class="btn esc-go" data-cy="bud-ok">${CYS.check}</button>`}</div>`;
   }
-  function doeBudTap(v) { const St = cyStep(), s = cyS(St.id); if (s.done) return; s.on = (s.on || []).includes(v) ? s.on.filter(x => x !== v) : (s.on || []).concat(v); s.fb = null; cyTone(s.on.includes(v) ? 1100 : 700, .05); render(`[data-cy="bud"][data-v="${CSS.escape(v)}"]`, true); }
+  function doeBudTap(v) { const St = cyStep(), s = cyS(St.id); if (s.done) return; s.on = (s.on || []).includes(v) ? s.on.filter(x => x !== v) : (s.on || []).concat(v); s.fb = null; s.err = ''; cyTone(s.on.includes(v) ? 1100 : 700, .05); render(`[data-cy="bud"][data-v="${CSS.escape(v)}"]`, true); }
   function doeBudCheck() {
-    const St = cyStep(), s = cyS(St.id); if (s.done) return; const B = doeBudSum(St, s); s.tries++; if (s.tries === 1) s.firstChoice = (s.on || []).slice().sort();
+    const St = cyStep(), s = cyS(St.id); if (s.done) return; if (!(s.on || []).length) { s.err = CYS.needPick; return render('#cyerr', true); }
+    s.err = ''; const B = doeBudSum(St, s); s.tries++; if (s.tries === 1) s.firstChoice = (s.on || []).slice().sort();
     const x = B.miss.length ? DOES.budMiss(B.miss[0].w) : B.left < 0 ? DOES.budShort(-B.left) : B.left < St.over ? DOES.budLow(B.left, St.over) : '';
     if (!x) { s.fb = { ok: true, text: DOES.budOk(B.left) }; v13Snd('right'); cyDone(St, s, true); return render('#cyfb', true); }
     v13Snd('wrong');
@@ -3382,7 +3386,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const doc = `<div class="ob ob-${esc(H.kind)} dk-doc" id="dkdoc" role="group" aria-label="${esc(H.title)}">${H.kind === 'strook' ? `<p class="ob-sh"><b>${esc(H.title)}</b><span>${esc(H.maand)}</span></p><p class="ob-sb"><span>${esc(H.baas)}</span><span>${esc(H.who)}</span></p>` : `<p class="ob-from"><b>${esc(H.title)}</b><small>${esc(H.sub || '')}</small></p>`}<ul>${St.lines.map(row).join('')}</ul>${H.foot ? `<p class="ob-ft">${esc(H.foot)}</p>` : ''}</div>`;
     return `<div class="cy-th"><h2 class="cy-h2" id="cyq" tabindex="-1">${esc(St.title)}</h2>${sp('#cyq,#cylead')}</div><p class="cy-lead" id="cylead">${esc(St.lead)}</p>${cyFb(s.fb)}
       <div class="dk-w${St.side ? ' two' : ''}">${doc}${St.side ? objHtml(St.side) : ''}</div>${s.err ? `<p class="err" role="alert" id="cyerr">${esc(s.err)}</p>` : ''}
-      <div class="row cy-stick">${sp('#dkdoc .ob-sh,#dkdoc .ob-from,#dkdoc .dk,.dk-w>.ob:not(.dk-doc)', 'Lees het papier voor')}${show ? cyNextBtn() : `<button type="button" class="btn esc-go" data-cy="tik-ok">${CYS.check}</button><span class="cy-n" id="cytikn" role="status">${s.on.length} van ${n}</span>`}</div>`;
+      <div class="row cy-stick">${sp('#dkdoc .ob-sh,#dkdoc .ob-sb,#dkdoc .ob-from,#dkdoc .dk,#dkdoc .ob-ft,.dk-w>.ob:not(.dk-doc)', 'Lees het papier voor')}${show ? cyNextBtn() : `<button type="button" class="btn esc-go" data-cy="tik-ok">${CYS.check}</button><span class="cy-n" id="cytikn" role="status">${s.on.length} van ${n}</span>`}</div>`;
   }
   const doeVoice = (m, i, nm) => typeof m === 'string' ? `<p class="cy-bub them">${esc(m)}</p>` : `<div class="cy-bub them vb"><button type="button" class="vp spk-only" data-vp="vb${i}" data-pitch="${(0.8 + (nm.charCodeAt(0) % 5) * 0.12).toFixed(2)}" aria-label="${esc(DOES.play(nm))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z"/><path class="ps" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><span class="vw" aria-hidden="true">${Array.from({ length: 22 }, (x, k) => `<i class="h${(k * 7 + nm.length * 3) % 5}"></i>`).join('')}</span><small aria-hidden="true">0:${String(m.sec || 8).padStart(2, '0')}</small><p id="vb${i}">${esc(m.x)}</p></div>`;
   // ----- the check: one question per screen. The items, the options, their order and what is sent stay as they are; only one question shows at a time -----
@@ -3404,7 +3408,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     r.ckI += b.id === 'cknext' ? 1 : -1; r.chkErr = false; const old = document.getElementById('chkerr'); if (old) old.remove(); saveRun(); doeCheck(true); });
   // ----- the end screen: Uitslag, Doe het nu, Afronden -----
   const doeDay = i => { const d = v13Today(); if (i === 1) d.setDate(d.getDate() + 1); else if (i === 2) d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); else if (i === 3) d.setDate(d.getDate() + 7); return v13Ymd(d.getFullYear(), [d.getMonth() + 1, d.getDate()]).txt; };
-  const doeStad = () => { const x = String(params.get('stad') || '').toLowerCase(); return XD.hulp && XD.hulp[x] ? x : 'nl'; };
+  const doeStad = () => { const x = String(params.get('stad') || '').toLowerCase(); return XD.hulp && Object.prototype.hasOwnProperty.call(XD.hulp, x) ? x : 'nl'; };
   function doeHulp() { const H = XD.hulp && XD.hulp[doeStad()]; return H ? `<section class="card nu-hulp"><h3>${esc(H.h)}</h3><p>${esc(H.x)}</p>${H.url ? `<p><a class="btn ghost small" href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.link)}<span class="sr">${DOES.nieuwTab}</span></a></p>` : ''}</section>` : ''; }
   function doeCard(r) {
     const T0 = XD.sporen.find(x => x.id === r.nu.id); if (!T0 || r.nu.dag == null) return '';
