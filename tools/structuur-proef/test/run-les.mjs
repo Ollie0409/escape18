@@ -39,7 +39,7 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
   const T = {};
   await C.until(150, 'link open'); await page.goto(BASE + 'route-18-cycli/?klas=KQ7MP'); await page.evaluate(() => document.fonts.ready); await shot('start');
   await C.adv(words(await page.evaluate(() => document.body.innerText)) * 60 / P.wpm * 0.5, 'startscherm');
-  await C.until(plan.startcheck, 'wacht op startcheck'); await tap(page, 'form[data-form="start"] button[type="submit"]'); T.startcheck = C.now();
+  await C.until(plan.startcheck, 'wacht op startcheck'); await tap(page, '[data-lees="gewoon"]'); T.startcheck = C.now();
   await shot('startcheck'); const f0 = await playCheck(page, L, P.check.start, P, C, 'start'); T.startcheckKlaar = C.now(); T.vormStart = f0;
   T.m = [];
   for (let i = 0; i < 4; i++) {

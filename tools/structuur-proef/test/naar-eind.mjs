@@ -1,7 +1,7 @@
 // Helper (tests only): from the lesson start to the end screen with the mission clock short (?missie=8). Nothing leaves the machine.
 import { PERSONAS, playCheck, playBoss, state, tap, startCode } from './speler.mjs';
 export async function naarEind(page, L, C, P = PERSONAS['sterk-dec'], stop = '') { // stop: 'check' or 'boss': stay there
-  await tap(page, 'form[data-form="start"] button[type="submit"]'); await playCheck(page, L, 4, P, C, 'start');
+  await tap(page, '[data-lees="gewoon"]'); await playCheck(page, L, 4, P, C, 'start');
   for (let i = 0; i < 4; i++) { await startCode(page, i); await C.adv(9, 'tijd op'); if (await page.locator('#cyfree').count()) { await tap(page, '#cyfree'); } await page.evaluate(() => window.scrollTo(0, 0));
     if (!(await page.locator('#cynext').count())) { for (let k = 0; k < 6 && !(await page.locator('#cynext').count()); k++) { if (await page.locator('#cyafter').count()) await tap(page, '#cyafter'); else break; } }
     await tap(page, '#cynext'); }

@@ -147,9 +147,21 @@ def fouten(L, main_check):
     if B:  # the two orders of the boss hold the same pupils, and the two-rule question exists
         out += [f'eindbaas/{k}: andere soorten dan boss.order' for k in ('std', 'kort') if sorted(B[k]) != sorted(L['boss']['order'])]
         out += [] if any(x['id'] == B['regel2'] and x['type'] == 'tf' for x in L['boss']['items']) else ['eindbaas/regel2: vraag bestaat niet of is geen waar of niet waar']
-    W = L['cycli'].get('wachtrij')
-    if W:
-        out += [f'wachtrij: datum {g[2]} van {g[0]} is geen antwoord' for g in W['goals'] if g[2] not in {a[0] for a in W['answers']}]
+    X = L['cycli'].get('extra')
+    if X:  # the pupils that the page makes itself (motor/v12.js)
+        out += [f'extra: datum {g[2]} van {g[0]} is geen antwoord' for g in X['gen']['goals'] if g[2] not in {a[0] for a in X['gen']['answers']}]
+    KT = L['cycli']['kort'].get('taken') or {}
+    alle = {S['id']: (i, S) for i, M in enumerate(L['cycli']['missions']) for S in M['steps'] + [M['turbo']] + ([M['free']] if M.get('free') else [])}
+    for q, K in KT.items():  # Kort (version 1.2): the same cards and options, only other words
+        if q not in alle:
+            out.append(f'kort/{q}: opdracht bestaat niet'); continue
+        i, S = alle[q]; ids = {x['id'] for x in S.get('cards', [])} | {x[0] for x in S.get('rows', [])}
+        if ids and set(K.get('kaart', {})) != ids: out.append(f'kort/{q}: kaarten {ids ^ set(K.get("kaart", {}))}')
+        o = {x[0] for x in S.get('options', S.get('lines', []))}
+        if o and set(K.get('knop', {})) != o: out.append(f'kort/{q}: knoppen {o ^ set(K.get("knop", {}))}')
+        out += [f'kort/{q}: kijk {x}' for x in K.get('kijk', []) if isinstance(x, int) and x >= len(L['cycli']['missions'][i]['sum']['rows'])]
+        out += [f'kort/{q}: {x} zonder kaart' for x in list(K.get('steunBij', {})) + list(K.get('bij', {})) if x not in ids]
+    out += [f'kort: {q} heeft geen korte tekst' for q in alle if q not in KT]
     s = json.dumps(L, ensure_ascii=False)
     if re.search('[\u2013\u2014]', s):
         out.append('gedachtestreepje in de lesdata')

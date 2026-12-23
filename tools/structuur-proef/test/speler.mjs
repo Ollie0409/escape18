@@ -49,16 +49,8 @@ export async function startCode(page, i, slot = 0, kb = false) {
 export async function finishMission(page, i, P, C, shot = async () => {}) {
   await tap(page, '#cynext');
 }
-// The fake mail (fix 20 Dec 2026, MUST 5): on the open lock a task (tap the 3 signs); after the time a short read with the signs shown.
-export async function doFree(page, i, P, C, shot = async () => {}, tag = '') {
-  if (!(await page.locator('#cyfree').count())) return false;
-  const M = await page.evaluate(i => window.E18_CYCLI.missions[i], i), F = M.free; await tap(page, '#cyfree');
-  await C.adv(read(P, words(await txt(page, '.cy-mis'))) + P.think, `nepmail ${tag}`); await shot(`m${i + 1}-nepmail${tag ? '-' + tag.replace(/ /g, '-') : ''}`);
-  if (await page.locator('[data-cy="tik-ok"]').count()) { for (const id of F.correct) { await C.adv(P.think, 'teken'); if (!(await page.locator('[data-cy="tik-ok"]').count())) return true; /* the time ran out: the board takes over */ await tap(page, `[data-cy="tik"][data-v="${id}"]`); } await tap(page, '[data-cy="tik-ok"]'); await C.adv(read(P, 45), 'waarom en wat doe je'); }
-  if (await page.locator('#cyafter').count()) await tap(page, '#cyafter');
-  return true;
-}
-
+// The start of the lesson: Kort or Gewoon (version 1.2). The two buttons start.
+export const startLes = (page, P = {}) => tap(page, `[data-lees="${P.lees || 'gewoon'}"]`);
 // One mission, from "Start missie" to the open or half-open lock (and the Turbo when there is time). Returns a summary.
 export async function playMission(page, i, P, C, opts = {}) {
   const M = await page.evaluate(i => window.E18_CYCLI.missions[i], i), out = { mission: i + 1, steps: [], peeks: 0, timeUp: false };
@@ -82,27 +74,25 @@ export async function playMission(page, i, P, C, opts = {}) {
     const c = await st(); if (c && c.ph === 'clue') { await shot(`m${i + 1}-briefje`); await C.adv(read(P, 20) + P.think, 'briefje'); if (await page.locator('#cygo').count()) await tap(page, '#cygo'); else { out.timeUp = true; break; } }
   }
   let c = await st();
-  if (c && c.ph === 'why') { await C.adv(Math.max(4.5, read(P, words(await txt(page, '#v13wy')))) + P.think, 'waarom hardop'); await shot(`m${i + 1}-waarom`); if (await page.locator('#cywhygo').count()) await tap(page, '#cywhygo'); c = await st(); }
-  if (c && c.ph === 'open' && !c.timeUp) { await doFree(page, i, P, C, shot); c = await st(); out.free = true; }
-  if (c && c.ph === 'open' && !c.timeUp && P.turbo && M.turbo) {
-    await shot(`m${i + 1}-slot-open`);
-    await C.adv(read(P, 40), 'slot open lezen'); if (!(await page.locator('#cyturbo').count())) { out.lock = (await state(page)).lock[i]; out.end = Math.round(C.now()); out.turbo = false; return out; } await tap(page, '#cyturbo');
-    await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 1.0, 'turbo lezen');
-    if (!(await timeUp())) { await playStep(page, M.turbo, P, C, kb, shot, i); out.turbo = true; }
-    for (let k = 0; k < 2 && !(await timeUp()) && await page.locator('#cyspoed').count(); k++) { await C.adv(read(P, 12) + P.think, 'spoedzaak openen'); if (!(await page.locator('#cyspoed').count())) break; await tap(page, '#cyspoed'); const it = await page.evaluate(() => { const id = window.E18_CYCLI.state().cy.spi; return window.E18_LESSON.v13.spoed.items.find(x => x.id === id); });
-      await C.adv(read(P, words(await txt(page, '.cy-mis'))) + P.think * 2, 'spoedzaak'); if (await timeUp()) break; if (!k) await shot(`m${i + 1}-spoedzaak`); await tap(page, `[data-cy="spoed-pick"][data-v="${it.correct}"]`); out.spoed = (out.spoed || 0) + 1; await C.adv(read(P, words(it.why)), 'spoedzaak: waarom'); if (await timeUp()) break; await tap(page, '#cyspnext'); }
-    if (!(await timeUp()) && await page.locator('#cyrijgo').count()) { await C.adv(read(P, 20) + P.think, 'wachtrij openen'); if (await page.locator('#cyrijgo').count()) { await tap(page, '#cyrijgo'); out.rij = await playRij(page, P, C, timeUp); } }
-  }
+  if (c && c.ph === 'open' && !c.timeUp && P.turbo) out.extra = await playExtra(page, i, P, C, shot, kb, timeUp, out);
   c = await st();
   if (c && c.ph === 'open' && !c.timeUp && await page.locator('#cylater button').count()) { await C.adv(read(P, words(await txt(page, '#cylater'))) + P.think, 'weet je nog, op het open slot'); if (await page.locator('#cylater button:not([disabled])').count()) { await tap(page, '#cylater button'); await shot(`m${i + 1}-weet-je-nog-later`); await C.adv(read(P, words(await txt(page, '#cylaterfb'))), 'uitleg weet je nog'); out.later = true; } }
+  if (!(await timeUp()) && await page.locator('#cytweede').count()) { await C.adv(read(P, 12) + P.think, 'puzzel twee, op het open slot'); if (await page.locator('#cytweede').count()) { await tap(page, '#cytweede'); const S = M.steps.find((x, k) => k !== M.shortStep); await C.adv(read(P, words(await txt(page, '.cy-mis'))), `${S.id}: lezen`); if (!(await timeUp())) { await playStep(page, S, P, C, kb, shot, i); if ((await state(page)).cy.st[S.id].done) out.steps.push(S.id); out.tweede = true; } } }
   c = await st(); out.timeUp = out.timeUp || !!(c && c.timeUp); out.lock = (await state(page)).lock[i]; out.end = Math.round(C.now());
   return out;
 }
 
-// De wachtrij: one pupil after another until `stop()` says the time is up. Every fifth answer is wrong.
-export async function playRij(page, P, C, stop) {
-  let n = 0; for (; n < 60; n++) { if (await stop() || !(await page.locator('#cyrijq').count())) break; await C.adv(read(P, words(await txt(page, '#cyrijq')) + 6) + P.think, 'wachtrij'); if (await stop() || !(await page.locator('#cyrijq').count())) break;
-    const a = await page.evaluate(() => window.E18_CYCLI11.rij()); await tap(page, `[data-rija]${n % 5 === 4 ? `:not([data-rija="${a}"])` : `[data-rija="${a}"]`}`); if (await page.locator('#cyrijnext').count()) { await C.adv(read(P, words(await txt(page, '#cyrijfb'))), 'wachtrij: waarom'); if (await page.locator('#cyrijnext').count()) await tap(page, '#cyrijnext'); } }
+// "Jullie liggen voor" (version 1.2): one extra after another until the time is up: the fake mail, the Turbo, the two-rule cases, then pupils that the page makes.
+export async function playExtra(page, i, P, C, shot, kb, timeUp, out = {}) {
+  const M = await page.evaluate(i => window.E18_CYCLI.missions[i], i); let n = 0; await shot(`m${i + 1}-slot-open`);
+  for (let k = 0; k < 8 && !(await timeUp()) && await page.locator('#cyextra').count(); k++) {
+    await C.adv(read(P, k ? 14 : 40) + (k ? P.think / 2 : 0), 'extra openen'); if (!(await page.locator('#cyextra').count())) break; await tap(page, '#cyextra'); const c = (await state(page)).cy;
+    if (c.ph === 'free' || c.ph === 'turbo') { const S = M[c.ph]; await C.adv(read(P, words(await txt(page, '.cy-mis'))), `${S.id}: lezen`); if (await timeUp()) break; await playStep(page, S, P, C, kb, shot, i); if (await timeUp()) break; n++; out[c.ph] = true; }
+    else if (c.ph === 'spoed') { const it = await page.evaluate(() => { const id = window.E18_CYCLI.state().cy.spi; return window.E18_LESSON.v13.spoed.items.find(x => x.id === id); }); await C.adv(read(P, words(await txt(page, '.cy-mis'))) + P.think * 2, 'extra: twee regels'); if (await timeUp()) break; if (!out.spoed) await shot(`m${i + 1}-spoedzaak`);
+      await tap(page, `[data-cy="spoed-pick"][data-v="${it.correct}"]`); out.spoed = (out.spoed || 0) + 1; n++; await C.adv(read(P, words(it.why)), 'extra: waarom'); if (await timeUp()) break; await tap(page, '#cyspnext'); }
+    else { await shot(`m${i + 1}-extra`); for (let g = 0; g < 60 && !(await timeUp()) && await page.locator('[data-cy="gen"]').count(); g++) { await C.adv(read(P, words(await txt(page, '#cyq')) + 6) + P.think, 'extra leerling'); if (await timeUp() || !(await page.locator('[data-cy="gen"]').count())) break;
+        const a = await page.evaluate(() => window.E18_CYCLI12.extra()); await tap(page, `[data-cy="gen"]${g % 5 === 4 ? `:not([data-v="${a}"])` : `[data-v="${a}"]`}`); n++; if (await page.locator('#cygennext').count()) { await C.adv(read(P, words(await txt(page, '#cyfb'))), 'extra: waarom'); if (await page.locator('#cygennext').count()) await tap(page, '#cygennext'); } } break; }
+  }
   return n;
 }
 
@@ -112,18 +102,19 @@ async function playStep(page, S, P, C, kb, shot, i) {
   const f = P.fout[S.id], tag = `m${i + 1}`;
   const alive = async () => { const s = await state(page); return s && s.view === 'mis' && s.cy && !s.cy.timeUp; };
   const after = async () => { if ((await alive()) && (await page.locator('#cyafter').count())) await tap(page, '#cyafter'); };
-  if (S.kind === 'veeg' || S.kind === 'kies') {
-    const wrongIds = Array.isArray(f) ? f : [];
+  const km = S.kind === 'lijn' && !!((await state(page)).cy.st[S.id] || {}).km; // the time line in Kort: one card at a time
+  if (S.kind === 'veeg' || S.kind === 'kies' || km) {
+    const wrongIds = Array.isArray(f) ? f : km && f ? [S.rows[0][0]] : [], cards = km ? S.rows.map(([id]) => ({ id, good: S.correct[id], why: S.why[id] })) : S.cards;
     for (let n = 0; n < 20; n++) {
       if (!(await alive())) return; const c = (await state(page)).cy, s = c.st[S.id]; if (!s || s.done) return;
-      const id = s.queue[s.i], card = S.cards.find(x => x.id === id);
+      const id = s.queue[s.i], card = cards.find(x => x.id === id);
       await C.adv(read(P, words(await txt(page, '#cycard')) + 4) + P.think, `${S.id} ${id}`); if (!(await alive())) return;
       const vals = S.kind === 'veeg' ? [S.left[0], S.right[0]] : S.buckets.map(b => b[0]);
       const v = !s.redo && wrongIds.includes(id) ? vals.find(x => x !== card.good) : card.good;
       if (kb && S.kind === 'veeg') await page.keyboard.press(v === S.left[0] ? 'ArrowLeft' : 'ArrowRight');
       else if (kb) await page.keyboard.press(String(vals.indexOf(v) + 1));
-      else await tap(page, `[data-act="cy-${S.kind}"][data-v="${v}"]`);
-      if (v !== card.good) { await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, words(card.why) + 4), 'waarom lezen'); }
+      else await tap(page, `[data-act="cy-${km ? 'kies' : S.kind}"][data-v="${v}"]`);
+      if (v !== card.good) { await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, words(await txt(page, '#cyfb'))), 'waarom lezen'); }
     }
   } else if (S.kind === 'lijn') {
     const nWrong = typeof f === 'number' ? f : 0;

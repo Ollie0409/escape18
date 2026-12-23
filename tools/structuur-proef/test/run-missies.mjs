@@ -28,7 +28,7 @@ async function open(name, opts = {}, q = '?klas=KQ7MP') {
   await page.goto(URL0 + q); await page.evaluate(() => document.fonts.ready);
   return { ctx, page, errs, C: makeClock(page) };
 }
-async function toBrief(page, C, P) { await tap(page, 'form[data-form="start"] button[type="submit"]'); await playCheck(page, L, 4, P, C, 'start'); }
+async function toBrief(page, C, P) { await tap(page, '[data-lees="gewoon"]'); await playCheck(page, L, 4, P, C, 'start'); }
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
 const P0 = Object.assign({}, PERSONAS['sterk-dec'], { fout: { 'm1-veeg': ['i3'], 'm2-fenna': 1, 'm3-kalender': 1, 'm4-aanmelden': 1 }, turbo: true });
 
@@ -58,7 +58,7 @@ if (RUN('A')) { const ans = events.filter(e => e.test === 'A' && e.type === 'ans
 console.log('A klaar');
 // B: keyboard only (Tab, Enter, arrows, 1 to 3)
 if (RUN('B')) { const { ctx, page, errs, C } = await open('B'); const out = {};
-  let tabs = 0; for (; tabs < 40; tabs++) { await page.keyboard.press('Tab'); if (await page.evaluate(() => document.activeElement && document.activeElement.matches('form[data-form="start"] button[type="submit"]'))) break; }
+  let tabs = 0; for (; tabs < 40; tabs++) { await page.keyboard.press('Tab'); if (await page.evaluate(() => document.activeElement && document.activeElement.matches('[data-lees="gewoon"]'))) break; }
   out.tabsToStart = tabs + 1; await page.keyboard.press('Enter'); await playCheck(page, L, 4, P0, C, 'start');
   const focusStart = await page.evaluate(() => document.activeElement && document.activeElement.id); out.focusAfterCheck = focusStart;
   await startCode(page, 0, 0, true); ok((await state(page)).view === 'mis', 'B: startcode typen en Enter start de missie');
@@ -204,7 +204,7 @@ async function openReal(name, q = '?klas=KQ7MP', opts = {}) {
   await page.goto(URL0 + q); await page.evaluate(() => document.fonts.ready); return { ctx, page, errs };
 }
 async function realToBrief(page) { // start check on the real clock (the correct answers), then the brief screen with the start code field
-  await page.locator('form[data-form="start"] button[type="submit"]').click();
+  await page.locator('[data-lees="gewoon"]').click();
   const Q = await page.evaluate(() => window.E18_LESSON.check), form = await page.locator('form[data-form="check"]').getAttribute('data-f');
   for (const q of Q[form]) await page.locator(`input[name="c-${q.id}"][value="${q.correct}"]`).check();
   await page.locator('form[data-form="check"] button[type="submit"]').click(); await page.waitForSelector('#cycode');
@@ -237,10 +237,10 @@ console.log('M klaar', JSON.stringify(res.M || {}));
 // N (MUST 2): class code. Empty or wrong format is refused on the start screen; the brief screen shows the class code and lets the pair change it without losing progress;
 // the teacher's fallback codes work for any valid class code.
 if (RUN('N')) { const out = {};
-  { const { ctx, page, errs, C } = await open('N1', {}, ''); await tap(page, 'form[data-form="start"] button[type="submit"]');
+  { const { ctx, page, errs, C } = await open('N1', {}, ''); await tap(page, '[data-lees="gewoon"]');
     ok((await page.evaluate(() => document.body.dataset.view)) === 'pupil' && await page.locator('#klaserr').count() === 1 && await page.locator('#klas').count() === 1, 'N: een leeg klascodeveld wordt geweigerd'); out.empty = await page.locator('#klaserr').textContent();
-    for (const bad of ['AB', 'KQ7M!', 'KQ7M', 'KQ0MP']) { await page.locator('#klas').fill(bad); await tap(page, 'form[data-form="start"] button[type="submit"]'); ok(await page.locator('#klaserr').count() === 1 && await page.locator('#klas').count() === 1, `N: klascode ${bad} geweigerd`); }
-    await page.locator('#klas').fill('kq7mb'); await tap(page, 'form[data-form="start"] button[type="submit"]'); await playCheck(page, L, 4, P0, C, 'start');
+    for (const bad of ['AB', 'KQ7M!', 'KQ7M', 'KQ0MP']) { await page.locator('#klas').fill(bad); await tap(page, '[data-lees="gewoon"]'); ok(await page.locator('#klaserr').count() === 1 && await page.locator('#klas').count() === 1, `N: klascode ${bad} geweigerd`); }
+    await page.locator('#klas').fill('kq7mb'); await tap(page, '[data-lees="gewoon"]'); await playCheck(page, L, 4, P0, C, 'start');
     ok(await page.locator('#cyklasv').textContent() === 'KQ7MB', 'N: het briefscherm toont de klascode van deze laptop'); out.shown = await page.locator('#cyklas').textContent();
     const sess0 = await page.evaluate(() => JSON.parse(sessionStorage.getItem('e18-route-18-run')).d.run.session);
     // the start code of another class: not a code here, or a code of a later mission; both messages name the class code

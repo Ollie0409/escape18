@@ -1,0 +1,34 @@
+/* ===== Route 18 cycli v1.2 (concept-afwijking 13, versie 1.2) ===== */
+/* K4: Kort or Gewoon on the start screen, two big buttons that start */
+.cy-keuze{display:grid;gap:8px;margin:4px 0 10px}.cy-keuze h2{margin:0}.cy-keuze .note{margin:0}.cy-kz2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cy-kz{display:grid;gap:4px;align-content:center;justify-items:start;min-height:104px;padding:12px 14px;border:3px solid var(--ink);border-radius:18px;background:var(--panel);color:var(--ink);text-align:left;font:600 16px/1.25 var(--body);box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.cy-kz b{font:800 clamp(24px,3vw,30px)/1.05 var(--display)}.cy-kz:nth-child(1){background:var(--sun);color:var(--sun-ink)}.cy-kz:hover{filter:brightness(1.04)}.cy-kz:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.cy-kz:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+html:not(.cy-stem) :is(.cy-zeg,.cy-zegt){display:none!important}
+.cy-zeg{display:inline-flex;align-items:center;gap:8px;align-self:center;min-height:48px;padding:8px 18px;border:2px solid var(--teal);border-radius:99px;background:var(--panel);color:var(--ink);font:700 17px/1 var(--body);cursor:pointer}
+.cy-zeg svg{width:24px;height:24px;fill:var(--teal);stroke:var(--teal);stroke-width:2;stroke-linejoin:round}.cy-zeg .w{fill:none;stroke-linecap:round}.cy-zeg:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* the header: locks, clock, Kort, one help button; stuck: the yellow bar */
+.cy-tools{display:flex;gap:8px;margin-left:auto}.cy-clock+.cy-tools{margin-left:0}.cy-top .cy-tools .btn{margin:0;min-height:44px;background:transparent;border-color:#ffffff80;color:#fff}
+.cy-top .cy-lees[aria-pressed="true"]{background:#fff;color:#10262f;border-color:#fff}.cy-top [hidden]{display:none!important}
+.cy-top .cy-kijkb{flex:1 1 100%;margin:0;min-height:52px;border:0;background:var(--sun);color:var(--sun-ink);font:800 19px/1.1 var(--display)}.cy-kijkb small{margin-left:8px;font:700 15px/1 var(--body)}
+.cy-top.kort .cy-tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a card in Kort */
+.cy-doe1{margin:0;font:700 clamp(18px,2.2vw,22px)/1.3 var(--body)}
+.cy-kk{display:grid;gap:8px;justify-items:center;width:100%}.cy-kk p{margin:0}.cy-pijl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}.cy-pijl .cy-chip{padding:6px 14px;border-width:3px;border-radius:12px;font:800 clamp(20px,3vw,28px)/1.1 var(--display)}
+.cy-pijl svg{flex:none;width:44px;height:22px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.cy-kw{font-size:18px;font-weight:700;color:var(--muted)}
+.cy-km.multi{display:grid;gap:6px;justify-items:center}.cy-km .wie{font-size:.72em;color:var(--muted)}
+.cy-dots{display:inline-flex;gap:6px}.cy-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.cy-dots i.done{background:var(--teal)}.cy-dots i.now{background:var(--sun);box-shadow:0 0 0 2px var(--ink)}
+.cy-steun{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.cy-steun li{padding:7px 13px;border-radius:99px;background:var(--teal-soft);border:2px solid var(--teal);font-weight:700}
+/* Even samen kijken: one card at a time */
+.cy-kijk{align-items:stretch}.cy-kijkz{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;color:var(--muted);font-weight:600}
+.cy-kijkk{display:grid;gap:10px;justify-items:center;align-content:center;min-height:190px;padding:20px;border-radius:18px;border:3px solid var(--teal);background:var(--teal-soft);text-align:center}.cy-kijkk>b{font:800 clamp(30px,6vw,46px)/1 var(--display);color:var(--ink)}.cy-kijkk p{margin:0}
+.cy-kijkk .cy-tg{margin:0 3px 6px;padding:6px 14px;font-size:clamp(20px,3.4vw,26px)}.cy-kijkn{font-weight:700;font-size:18px}.cy-kijk .row{flex-wrap:wrap;align-items:center}
+/* ahead: one card, one prize */
+.cy-voor{border-style:solid;background:var(--warn-soft)}.cy-voor small{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--muted)}.cy-voor b{font-size:1.08em}
+.cy-exn{display:inline-block;padding:4px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font:800 20px/1.1 var(--mono)!important}.cy-exl{font-weight:700}
+.cy-turbok{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.cy-turbok .cy-exl{font:700 15px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}.cy-genq{font-size:clamp(21px,2.6vw,27px)}
+.cy-3.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:720px){.cy-3.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.cy-3.n5>:last-child{grid-column:1/-1}}
+@media (max-width:640px){.cy-top .cy-tools .btn{padding:6px 12px;font-size:15px}.cy-kz{min-height:92px}.cy-top.kort{gap:6px 10px}.cy-voor .btn{width:100%}}
+@media (prefers-reduced-motion:no-preference){.cy-top .cy-kijkb{animation:cykijkin .5s cubic-bezier(.3,1.5,.5,1)}.cy-kijkk{animation:cykaart .3s ease-out}.cy-exn{animation:cypop .45s cubic-bezier(.3,1.6,.5,1)}}
+@keyframes cykijkin{from{transform:scaleX(.6);opacity:0}}@keyframes cykaart{from{transform:translateX(24px);opacity:0}}@keyframes cypop{0%{transform:scale(.6)}60%{transform:scale(1.15)}to{transform:none}}

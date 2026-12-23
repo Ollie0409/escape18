@@ -1,7 +1,7 @@
 {
  "_note": "Bron van de cyclusversie 'Gok, kijk, doe' van Route 18 (concept, structuurproef 20 december 2026). maak_lesdata.py zet dit blok op de lesdata van Route 18 v1.3 (branch claude/route18-v13, 1e67a1d) en schrijft tools/lesfabriek/src/lesdata/route-18-cycli.json. Hier staat alleen wat anders is: lessonVersion, changes, prologue, startLine, teacher.plan en het blok cycli. De checks, zaken, kast, eindbaas, sloten, het strookje en de bronnen komen ongewijzigd uit v1.3. Elk feit komt uit de _bron van de zaak (gelezen 19 december 2026) of uit de bronnen in sources; nieuwe zinnen hebben hun bron in cycli.missions[i]._bron.",
  "set": {
-  "lessonVersion": "cycli-1.1",
+  "lessonVersion": "cycli-1.2",
   "changes": [
    {
     "v": "cycli-1.0",
@@ -453,7 +453,7 @@
       "kind": "veeg",
       "title": "Geldt de 1-februariregel?",
       "short": "Veeg 5 kaartjes",
-      "lead": "Kloppen alle drie de punten?",
+      "lead": "Allemaal van havo of vwo. Kloppen alle drie de punten?",
       "points": [
        "Nog nooit prestatiebeurs voor hbo of universiteit",
        "Studiefinanciering stopt vóór 1 februari",
@@ -572,9 +572,9 @@
       "title": "Wat antwoord je Fenna?",
       "short": "Antwoord Fenna",
       "name": "Fenna",
-      "sub": "oud-leerling, jaar 1 universiteit",
+      "sub": "oud-leerling havo, jaar 1 hbo",
       "msgs": [
-       "Hoi! Ik zit een paar maanden op de universiteit. Ik twijfel of ik stop.",
+       "Hoi! Ik zit een paar maanden op het hbo. Ik twijfel of ik stop.",
        "Kan ik rustig wachten tot de zomer?"
       ],
       "options": [
@@ -1142,7 +1142,7 @@
        {
         "id": "i4",
         "who": "Esra",
-        "pre": "(jaar 1)",
+        "pre": "(van de havo, nu jaar 1)",
         "main": "'Ik stop per 1 maart. De 1-februariregel geldt dan nog.'",
         "good": "nee",
         "why": "1 maart is na 1 februari. De regel geldt niet meer."
@@ -1420,7 +1420,302 @@
   "kort": {
    "_uitleg": "Een tweetal dat de startcheck later dan slowStartSec afheeft of dat een slot half open kreeg, speelt de volgende missie kort: geen Weet je nog?, alleen de opdracht met het cijfer (shortStep), met de kaarten van shortCards. Haalt het die met meer dan backSec over, dan is de missie daarna weer heel. Zelfde idee als de korte route van versie 1.3.",
    "slowStartSec": 150,
-   "backSec": 60
+   "backSec": 60,
+   "_kort": "K4 (versie 1.2, 23 december 2026): Kort of Gewoon, gekozen op het startscherm. taken: per opdracht de korte tekst (titel, doe, kaart, knop); hoogstens 20 woorden in beeld voor de eerste tik, zonder de antwoordknoppen (gemeten in run-v12.mjs). steun: woorden na de eerste fout, in Kort en Gewoon (steunGewoon: anders in Gewoon); steunBij: per kaart, pas als die kaart terugkomt. kijk: de kaarten van Even samen kijken, als rijnummers van sum of als eigen kaarten [woord, [uitleg], zin]; bij: met welke kaart het begint. na: wat er in Kort na het goede antwoord staat. De antwoorden, de id's en de events zijn die van de opdracht zelf. Geen nieuw feit; de zinnen volgen het tweede leesrapport (K7).",
+   "keuze": {
+    "vraag": "Hoe lees je het liefst?",
+    "kort": [
+     "Kort",
+     "weinig tekst",
+     "met voorlezen"
+    ],
+    "gewoon": [
+     "Gewoon",
+     "met uitleg erbij"
+    ],
+    "zin": "Zelfde zaken, zelfde sterren. Wisselen kan altijd.",
+    "fout": "Kies Kort of Gewoon."
+   },
+   "vast": {
+    "sec": 40,
+    "titel": "Even samen kijken",
+    "gratis": "kost geen ster",
+    "zin": "Eén kaart tegelijk.",
+    "knop": "Volgende kaart"
+   },
+   "taken": {
+    "m1-veeg": {
+     "titel": "Mag dit meteen?",
+     "doe": "Rechts: ja. Links: eerst een omweg.",
+     "kaart": {
+      "i4": "Lina, havo. Wil naar Software developer, mbo 4.",
+      "i1": "Ravi, vwo. Wil naar Fysiotherapie, hbo.",
+      "i3": "Lina, havo. Wil naar Informatica, universiteit.",
+      "i5": "Sami, mbo 4. Wil naar HBO-ICT, hbo.",
+      "i2": "Ravi, vwo. Wil naar Sport en bewegen, mbo 4.",
+      "i6": "Sami, mbo 4. Wil naar Bewegingswetenschappen, universiteit."
+     },
+     "steun": [
+      "havo: mbo of hbo",
+      "vwo: universiteit, hbo en mbo",
+      "mbo 4: hbo"
+     ],
+     "kijk": [
+      0,
+      1,
+      2
+     ]
+    },
+    "m1-route": {
+     "titel": "Lina wil ooit Informatica aan de universiteit.",
+     "doe": "Zij heeft havo. Wachten wil ze niet. Wanneer?",
+     "kaart": {
+      "r2": "Beginnen aan HBO-ICT",
+      "r5": "Meteen naar de universiteit",
+      "r1": "Havodiploma halen",
+      "r4": "Informatica aan de universiteit",
+      "r6": "Werken tot ze 21 is",
+      "r3": "Propedeuse halen"
+     },
+     "steun": [
+      "havo: mbo of hbo",
+      "propedeuse: heel jaar 1 van het hbo gehaald",
+      "daarna: soms universiteit"
+     ],
+     "kijk": [
+      0,
+      3,
+      4
+     ]
+    },
+    "m1-fabels": {
+     "titel": "Twee regels kloppen niet.",
+     "doe": "Tik ze aan.",
+     "knop": {
+      "t1": "Met vwo mag je ook naar het mbo.",
+      "t2": "Met havo kom je nooit op de uni.",
+      "t3": "Na een hbo-propedeuse mag je soms naar de uni.",
+      "t4": "Het hbo is alleen voor wie havo heeft.",
+      "t5": "Vanaf 21 kan een toelatingsonderzoek soms."
+     }
+    },
+    "m2-kaartjes": {
+     "titel": "Geldt de 1-februariregel?",
+     "doe": "Drie keer ja? Dan geldt hij.",
+     "kaart": {
+      "k2": "Mo, havo. Stopt 1 december. Krijgt 1 februari weer beurs.",
+      "k4": "Joep, havo. Eerste beurs. Stopt 1 januari. September iets nieuws.",
+      "k1": "Ilias, vwo. Eerste beurs. Stopt 1 april.",
+      "k5": "Bo, vwo. Eerste beurs. Stopt 1 oktober. Gaat werken.",
+      "k3": "Sanne, havo. Jaar 2. Vorig jaar ook beurs. Stopt 1 december."
+     },
+     "steun": [
+      "eerste beurs?",
+      "stopt vóór 1 februari?",
+      "dit studiejaar geen nieuwe beurs?"
+     ],
+     "steunGewoon": [],
+     "kijk": [
+      0,
+      1,
+      2
+     ]
+    },
+    "m2-fenna": {
+     "titel": "Fenna, jaar 1 hbo:",
+     "doe": "Wat zeg je?",
+     "kaart": "Ik twijfel. Kan ik wachten tot de zomer?",
+     "knop": {
+      "a": "Wacht maar. Het maakt niet uit.",
+      "b": "Praat nu. Stop je? Vóór 1 februari.",
+      "c": "Maak het jaar af. Je betaalt toch alles.",
+      "d": "Stop op tijd. Dan is je lening gratis."
+     },
+     "na": "Stop je echt? Zet zelf je beurs stop bij DUO. En je ov bij een ophaalautomaat.",
+     "steun": [
+      "denk aan 1 februari",
+      "een lening betaal je altijd terug"
+     ],
+     "kijk": [
+      1,
+      3
+     ]
+    },
+    "m2-nepmail": {
+     "titel": "Wat is nep aan deze mail?",
+     "doe": "Tik 3 tekens aan.",
+     "knop": {
+      "from": "Van: duo-studiefinanciering@gmail.com",
+      "subj": "Je stopt met je studie. Lees dit bericht goed door.",
+      "haast": "Regel het vandaag. Anders krijg je een boete.",
+      "link": "[ Log hier in met je DigiD ]",
+      "groet": "Groet, DUO"
+     }
+    },
+    "m2-mirthe": {
+     "titel": "Mirthe stopt per 1 januari.",
+     "doe": "Wat betaalt ze terug?",
+     "kaart": "Eerste basisbeurs. En een lening.",
+     "knop": {
+      "a": "Niets. Beide worden een gift.",
+      "b": "Alleen de lening. De beurs niet.",
+      "c": "Alles, want ze heeft geen diploma.",
+      "d": "Alleen de beurs. De lening niet."
+     },
+     "na": "Fijn. Dan los ik alleen mijn lening af."
+    },
+    "m3-kalender": {
+     "titel": "Wat is de laatste dag?",
+     "doe": "Tik de datum aan.",
+     "kaart": {
+      "i2": "Lina: Software developer, mbo 4",
+      "i1": "Ravi: Fysiotherapie, met numerus fixus",
+      "i5": "Ravi: Bewegingswetenschappen, universiteit, geen numerus fixus",
+      "i4": "Yara: Sport en bewegen, mbo 4",
+      "i3": "Lina: HBO-ICT, geen numerus fixus"
+     },
+     "steun": [
+      "numerus fixus: vaste plekken, 15 januari",
+      "mbo: 1 april",
+      "andere bachelor: 1 mei"
+     ],
+     "kijk": [
+      0,
+      1,
+      2
+     ]
+    },
+    "m3-lijst": {
+     "titel": "Lina's lijst",
+     "doe": "Twee regels zijn fout. Tik ze aan.",
+     "knop": {
+      "t1": "15 januari: niet voor mij, geen numerus fixus.",
+      "t2": "Mbo: via Studielink, uiterlijk 1 mei.",
+      "t3": "HBO-ICT zonder numerus fixus: Studielink, uiterlijk 1 mei.",
+      "t4": "Software developer is mbo 4.",
+      "t5": "Te laat? Met havo moeten ze me nemen."
+     },
+     "steun": [
+      "mbo: bij de school zelf",
+      "te laat: meestal geen recht meer"
+     ],
+     "kijk": [
+      1,
+      2,
+      3
+     ]
+    },
+    "m3-sami": {
+     "titel": "Sami, 10 mei:",
+     "doe": "Wat zeg je?",
+     "kaart": "Ik ben te laat voor HBO-ICT. Kan het nog?",
+     "knop": {
+      "a": "Ja hoor. Met mbo 4 mag je altijd.",
+      "b": "Bel snel. Soms mag je er nog bij.",
+      "c": "Nee. Dit jaar kan het nergens meer.",
+      "d": "Wacht een jaar. Dat moet."
+     },
+     "na": "Oké, ik bel morgen meteen."
+    },
+    "m4-wensen": {
+     "titel": "Eén dag vóór één jaar",
+     "doe": "Welke dag past?",
+     "kaart": {
+      "i1": "Welke richtingen zijn er allemaal?",
+      "i2": "Hoe is een normale dag daar?",
+      "i3": "Kan ik de stof aan? Niet in een echte les.",
+      "i4": "Eerst wil ik breed kijken."
+     },
+     "steun": [
+      "open dag: breed kijken",
+      "meeloopdag: echte les",
+      "proefstuderen: minicollege en opdracht"
+     ],
+     "kijk": [
+      0,
+      1,
+      2
+     ]
+    },
+    "m4-balie": {
+     "titel": "Klopt het?",
+     "doe": "Rechts: klopt. Links: klopt niet.",
+     "kaart": {
+      "i1": "Kofi, vwo: 'Ik mag ook naar het mbo.'",
+      "i2": "Kofi: 'Die mbo-opleiding? Via Studielink, uiterlijk 1 mei.'",
+      "i3": "Zoë: 'DUO mailt een link om in te loggen. Vast echt.'",
+      "i4": "Esra, havo: 'Ik stop per 1 maart. De 1-februariregel geldt nog.'",
+      "i5": "Thijs: 'Een echte lesdag zien? Dan kies ik een meeloopdag.'",
+      "i6": "Ayoub: 'Numerus fixus? Dan is vrijdag 15 januari mijn laatste dag.'"
+     },
+     "steunBij": {
+      "i1": "vwo: universiteit, hbo en mbo",
+      "i2": "mbo: bij de school zelf, 1 april",
+      "i3": "DUO: nooit een inloglink in een mail",
+      "i4": "de regel: stoppen vóór 1 februari",
+      "i5": "meeloopdag: echte les",
+      "i6": "numerus fixus: 15 januari"
+     },
+     "kijk": [
+      [
+       "VWO",
+       [
+        "mbo",
+        "hbo",
+        "universiteit"
+       ],
+       ""
+      ],
+      [
+       "MBO",
+       [
+        "1 april"
+       ],
+       "bij de mbo-school zelf"
+      ],
+      [
+       "DUO",
+       [
+        "nooit een inloglink"
+       ],
+       "Log zelf in via de homepage van DUO."
+      ],
+      [
+       "1 FEBRUARI",
+       [
+        "ervoor stoppen"
+       ],
+       "Dan kan de regel gelden. Erna niet meer."
+      ],
+      [
+       "MEELOOP",
+       [
+        "een gewone lesdag"
+       ],
+       "met een student, in de echte lessen"
+      ],
+      [
+       "15 JAN",
+       [
+        "numerus fixus"
+       ],
+       "via Studielink"
+      ]
+     ],
+     "bij": {
+      "i1": 0,
+      "i2": 1,
+      "i3": 2,
+      "i4": 3,
+      "i5": 4,
+      "i6": 5
+     }
+    },
+    "m4-aanmelden": {
+     "titel": "Lina loopt mee op 16 maart.",
+     "doe": "Aanmelden kan tot 1 week ervoor. Wat is de laatste dag?"
+    }
+   }
   },
   "berg": {
    "_note": "Klas tegen de Papierberg (v13.berg van versie 1.3), op het klasbord. Niemand roept een getal: de klas steekt handen op en de docent typt het aantal. Na elke missie: hoeveel tweetallen kregen het slot zelf open? Elk slot is slot klappen. In de minuut na de eindbaas: hoeveel tweetallen hielpen bossMin leerlingen of meer (slot klappen per hand), en dan de laatste klap van iedereen samen (last klappen per tweetal). perPair papieren per tweetal: een klas waar ruim de helft van de tweetallen de sloten zelf opent, krijgt de berg weg. Geen verbinding, geen rangorde, niets verstuurd. Voor de laatste klap is de berg nooit leeg: hebben alle tweetallen alle sloten open, dan krimpt hij langzamer en blijft er altijd iets over voor de laatste klap (bord.js, rest).",
@@ -1483,254 +1778,248 @@
    ],
    "regel2": "b-vwombo"
   },
-  "wachtrij": {
-   "_uitleg": "De wachtrij van versie 1.3 (claude/route18-v13-r3, v13.queue), voor een tweetal met tijd over: na het extra werk van een missie en op stap 1 van het eindscherm. Na missie 1 en 2 kent de klas alleen de regel over diploma's: dan de korte vraag mag het meteen (kort). Na missie 3 en 4 en op het eindscherm de hele vraag, met twee regels (diploma en datum). Telt niet mee en wordt niet verstuurd.",
-   "_bron": "Geen nieuw feit: regels van zaak 1 (diploma) en zaak 3 (aanmelddata), roDiplomas, roFixus, roDeadline, roMboAanmelden, roAanmelden. De leerlingen en datums maakt de pagina zelf.",
-   "h": "De wachtrij",
-   "lead": "Nog tijd? Er komen steeds nieuwe leerlingen. Hoeveel helpen jullie er op rij?",
-   "go": "Open de wachtrij",
-   "stop": "Stop met de wachtrij",
-   "note": "Alleen een numerus fixus heeft hier een selectie.",
-   "names": [
-    "Amin",
-    "Bente",
-    "Chloë",
-    "Dani",
-    "Elif",
-    "Finn",
-    "Gwen",
-    "Hamza",
-    "Isa",
-    "Joris",
-    "Kaya",
-    "Luca",
-    "Mees",
-    "Nora",
-    "Omar",
-    "Puck",
-    "Robin",
-    "Safiya",
-    "Tess",
-    "Yusuf"
-   ],
-   "dips": [
-    [
-     "havo",
-     "haalt dit jaar havo"
+  "extra": {
+   "_uitleg": "De beloning voor een tweetal dat voor ligt (K4, versie 1.2): na een open slot met tijd over. Eén rij met extra zaken: de nepmail (missie 2), de Turbo, de spoedzaken en daarna nieuwe leerlingen die de pagina zelf maakt. Overal dezelfde beloning: sec seconden extra voor de eindbaas per extra zaak die in één keer goed is, hoogstens cap per missie. Geen regels in beeld. Vervangt de losse blokken Turbo, Spoedzaak, De wachtrij en Coach-ronde van versie 1.1. Na missie 1 en 2 kent de klas alleen de regel over diploma's: dan de korte vraag mag het meteen (gen.kort). Niets wordt verstuurd, behalve het antwoord op de Turbo, zoals altijd.",
+   "sec": 5,
+   "cap": 15,
+   "minSec": 15,
+   "titel": "Jullie liggen voor.",
+   "zin": "Nu zonder regels in beeld. Goed? Dan krijgen jullie 5 seconden extra voor de eindbaas.",
+   "knop": "Durven we",
+   "nog": "Nog een",
+   "stop": "Stop",
+   "vol": "Vol: 15 seconden uit deze zaak. Doorgaan mag.",
+   "maatje": "Zit er een tweetal vast? Vraag alleen: welke regel?",
+   "gen": {
+    "note": "Alleen een numerus fixus heeft hier een selectie.",
+    "names": [
+     "Amin",
+     "Bente",
+     "Chloë",
+     "Dani",
+     "Elif",
+     "Finn",
+     "Gwen",
+     "Hamza",
+     "Isa",
+     "Joris",
+     "Kaya",
+     "Luca",
+     "Mees",
+     "Nora",
+     "Omar",
+     "Puck",
+     "Robin",
+     "Safiya",
+     "Tess",
+     "Yusuf"
     ],
-    [
-     "vwo",
-     "haalt dit jaar vwo"
-    ],
-    [
-     "mbo4",
-     "haalt dit jaar mbo 4"
-    ]
-   ],
-   "goals": [
-    [
-     "mbo",
-     "een mbo 4-opleiding zonder numerus fixus",
-     "apr",
+    "dips": [
      [
       "havo",
-      "vwo"
-     ]
-    ],
-    [
-     "hbo",
-     "een hbo-opleiding zonder numerus fixus",
-     "mei",
-     [
-      "havo",
-      "vwo",
-      "mbo4"
-     ]
-    ],
-    [
-     "hbofix",
-     "een hbo-opleiding met een numerus fixus",
-     "jan",
-     [
-      "havo",
-      "vwo",
-      "mbo4"
-     ]
-    ],
-    [
-     "wo",
-     "een universitaire opleiding zonder numerus fixus",
-     "mei",
-     [
-      "vwo"
-     ]
-    ],
-    [
-     "wofix",
-     "een universitaire opleiding met een numerus fixus",
-     "jan",
-     [
-      "vwo"
-     ]
-    ]
-   ],
-   "skip": [
-    [
-     "mbo4",
-     "mbo"
-    ]
-   ],
-   "dates": [
-    [
-     "8 januari",
-     [
-      1,
-      8
-     ]
-    ],
-    [
-     "14 januari",
-     [
-      1,
-      14
-     ]
-    ],
-    [
-     "20 januari",
-     [
-      1,
-      20
-     ]
-    ],
-    [
-     "25 maart",
-     [
-      3,
-      25
-     ]
-    ],
-    [
-     "31 maart",
-     [
-      3,
-      31
-     ]
-    ],
-    [
-     "6 april",
-     [
-      4,
-      6
-     ]
-    ],
-    [
-     "20 april",
-     [
-      4,
-      20
-     ]
-    ],
-    [
-     "29 april",
-     [
-      4,
-      29
-     ]
-    ],
-    [
-     "6 mei",
-     [
-      5,
-      6
-     ]
-    ],
-    [
-     "20 mei",
-     [
-      5,
-      20
-     ]
-    ]
-   ],
-   "answers": [
-    [
-     "jan",
-     "Op tijd: Studielink, uiterlijk 15 januari"
-    ],
-    [
-     "apr",
-     "Op tijd: bij de mbo-school, uiterlijk 1 april"
-    ],
-    [
-     "mei",
-     "Op tijd: Studielink, uiterlijk 1 mei"
-    ],
-    [
-     "laat",
-     "Te laat: meestal geen recht meer op toelating"
-    ],
-    [
-     "om",
-     "Eerst een omweg: dit diploma past niet"
-    ]
-   ],
-   "why": {
-    "jan": "Een numerus fixus sluit op 15 januari, via Studielink.",
-    "apr": "Mbo: bij de school zelf, uiterlijk 1 april.",
-    "mei": "Bachelor zonder numerus fixus: via Studielink, uiterlijk 1 mei.",
-    "om": {
-     "havo": "Met havo mag je naar het mbo en het hbo, niet meteen naar de universiteit.",
-     "mbo4": "Met mbo 4 mag je naar het hbo, niet meteen naar de universiteit."
-    }
-   },
-   "ranks": [
-    [
-     3,
-     "Assistent"
-    ],
-    [
-     6,
-     "Decaan"
-    ],
-    [
-     10,
-     "Topdecaan"
-    ]
-   ],
-   "sources": [
-    "roDiplomas",
-    "roFixus",
-    "roDeadline",
-    "roMboAanmelden"
-   ],
-   "kort": {
-    "q": "Mag dat meteen na het diploma?",
-    "answers": [
-     [
-      "ja",
-      "Ja, meteen"
+      "haalt dit jaar havo"
      ],
      [
-      "om",
-      "Nee, eerst een omweg"
+      "vwo",
+      "haalt dit jaar vwo"
+     ],
+     [
+      "mbo4",
+      "haalt dit jaar mbo 4"
      ]
     ],
     "goals": [
-     "mbo",
-     "hbo",
-     "wo"
+     [
+      "mbo",
+      "een mbo 4-opleiding zonder numerus fixus",
+      "apr",
+      [
+       "havo",
+       "vwo"
+      ]
+     ],
+     [
+      "hbo",
+      "een hbo-opleiding zonder numerus fixus",
+      "mei",
+      [
+       "havo",
+       "vwo",
+       "mbo4"
+      ]
+     ],
+     [
+      "hbofix",
+      "een hbo-opleiding met een numerus fixus",
+      "jan",
+      [
+       "havo",
+       "vwo",
+       "mbo4"
+      ]
+     ],
+     [
+      "wo",
+      "een universitaire opleiding zonder numerus fixus",
+      "mei",
+      [
+       "vwo"
+      ]
+     ],
+     [
+      "wofix",
+      "een universitaire opleiding met een numerus fixus",
+      "jan",
+      [
+       "vwo"
+      ]
+     ]
     ],
-    "text": {
-     "mbo": "een mbo 4-opleiding",
-     "hbo": "een hbo-opleiding",
-     "wo": "een opleiding aan de universiteit"
-    },
+    "skip": [
+     [
+      "mbo4",
+      "mbo"
+     ]
+    ],
+    "dates": [
+     [
+      "8 januari",
+      [
+       1,
+       8
+      ]
+     ],
+     [
+      "14 januari",
+      [
+       1,
+       14
+      ]
+     ],
+     [
+      "20 januari",
+      [
+       1,
+       20
+      ]
+     ],
+     [
+      "25 maart",
+      [
+       3,
+       25
+      ]
+     ],
+     [
+      "31 maart",
+      [
+       3,
+       31
+      ]
+     ],
+     [
+      "6 april",
+      [
+       4,
+       6
+      ]
+     ],
+     [
+      "20 april",
+      [
+       4,
+       20
+      ]
+     ],
+     [
+      "29 april",
+      [
+       4,
+       29
+      ]
+     ],
+     [
+      "6 mei",
+      [
+       5,
+       6
+      ]
+     ],
+     [
+      "20 mei",
+      [
+       5,
+       20
+      ]
+     ]
+    ],
+    "answers": [
+     [
+      "jan",
+      "Op tijd: Studielink, uiterlijk 15 januari"
+     ],
+     [
+      "apr",
+      "Op tijd: bij de mbo-school, uiterlijk 1 april"
+     ],
+     [
+      "mei",
+      "Op tijd: Studielink, uiterlijk 1 mei"
+     ],
+     [
+      "laat",
+      "Te laat: meestal geen recht meer op toelating"
+     ],
+     [
+      "om",
+      "Eerst een omweg: dit diploma past niet"
+     ]
+    ],
     "why": {
-     "havo": "Met havo staan mbo en hbo open.",
-     "vwo": "Met vwo staan mbo, hbo en universiteit open.",
-     "mbo4": "Met mbo 4 staat het hbo open."
+     "jan": "Een numerus fixus sluit op 15 januari, via Studielink.",
+     "apr": "Mbo: bij de school zelf, uiterlijk 1 april.",
+     "mei": "Bachelor zonder numerus fixus: via Studielink, uiterlijk 1 mei.",
+     "om": {
+      "havo": "Met havo mag je naar het mbo en het hbo, niet meteen naar de universiteit.",
+      "mbo4": "Met mbo 4 mag je naar het hbo, niet meteen naar de universiteit."
+     }
+    },
+    "sources": [
+     "roDiplomas",
+     "roFixus",
+     "roDeadline",
+     "roMboAanmelden"
+    ],
+    "kort": {
+     "q": "Mag dat meteen na het diploma?",
+     "answers": [
+      [
+       "ja",
+       "Ja, meteen"
+      ],
+      [
+       "om",
+       "Nee, eerst een omweg"
+      ]
+     ],
+     "goals": [
+      "mbo",
+      "hbo",
+      "wo"
+     ],
+     "text": {
+      "mbo": "een mbo 4-opleiding",
+      "hbo": "een hbo-opleiding",
+      "wo": "een opleiding aan de universiteit"
+     },
+     "why": {
+      "havo": "Met havo staan mbo en hbo open.",
+      "vwo": "Met vwo staan mbo, hbo en universiteit open.",
+      "mbo4": "Met mbo 4 staat het hbo open."
+     }
     }
-   }
+   },
+   "_bron": "Geen nieuw feit: regels van zaak 1 (diploma) en zaak 3 (aanmelddata), roDiplomas, roFixus, roDeadline, roMboAanmelden, roAanmelden. De leerlingen en datums maakt de pagina zelf."
   }
  },
  "teacherSet": {
@@ -1777,7 +2066,7 @@
    ],
    [
     "Stopt je studiefinanciering per 1 maart? Dan helpt de 1-februariregel je niet meer.",
-    "Gestopt per 1 maart? Dan helpt de 1-februariregel niet meer."
+    "Van de havo, en gestopt per 1 maart? Dan helpt de 1-februariregel niet meer."
    ],
    [
     "Stop je met je opleiding? Dan zet je zelf je studiefinanciering stop in Mijn DUO.",
@@ -1810,8 +2099,9 @@
   ]
  },
  "bossSet": {
-  "_uitleg": "Velden van boss die in deze les anders zijn dan in versie 1.3: de eindsprint is de laatste 30 seconden (1.3: 45) en de laatste 4 leerlingen. In deze les kost een fout antwoord in de sprint net zoveel punten als een goed antwoord oplevert (motor/v11.js), zodat gokken niet loont. De starttijd is 90 seconden plus 5 per ster (1.3: 60 plus 5), zodat ook een tweetal met weinig sterren minstens 8 vragen haalt.",
+  "_uitleg": "Velden van boss die in deze les anders zijn dan in versie 1.3: de eindsprint is de laatste 30 seconden (1.3: 45) en de laatste 4 leerlingen. In deze les kost een fout antwoord in de sprint net zoveel punten als een goed antwoord oplevert (motor/v11.js), zodat gokken niet loont. De starttijd is 90 seconden plus 5 per ster (1.3: 60 plus 5), zodat ook een tweetal met weinig sterren minstens 8 vragen haalt. Versie 1.2: elke ster en elke extra zaak geeft echt 5 seconden (maxStartSec 180 in plaats van 120, want 6 sterren zaten al aan de grens); de klok kan per leerling in de rij 5 seconden minder vasthouden, geteld vanaf de eigen starttijd (motor/v12.js).",
   "doubleSec": 30,
-  "baseSec": 90
+  "baseSec": 90,
+  "maxStartSec": 180
  }
 }

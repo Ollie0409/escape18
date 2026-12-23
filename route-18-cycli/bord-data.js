@@ -1,7 +1,7 @@
 // Klasbord "Gok, kijk, doe" (Route 18 cyclusversie, concept): gegevens. Gemaakt door tools/structuur-proef/maak_bord.py uit de lesdata en de draaiboeken. Niet met de hand wijzigen. Het bord verstuurt niets en praat niet met de laptops.
 window.E18_BORD = {
  "_note": "Gemaakt door tools/structuur-proef/maak_bord.py uit de lesdata en de draaiboeken. Niet met de hand wijzigen. Het bord verstuurt niets en praat niet met de laptops.",
- "version": "cycli-1.1",
+ "version": "cycli-1.2",
  "title": "Route 18",
  "url": "ollie0409.github.io/escape18/route-18-cycli/",
  "gokSec": 6,

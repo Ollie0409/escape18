@@ -115,17 +115,17 @@
   // ----- step 1 of the end screen, short: the feedback and the class points in one look, the result of the pair folded under it. Every pair, also the slowest,
   // has sent its feedback before the class minute at 35:00 (time model of run-les.mjs). The parts are those of v1.3. -----
   function cyStep1(r) {
-    const h = r.helped || 0; if (r.wr && r.wr.on && RIJ) return `<h1 class="esc-won v13-steph sr" tabindex="-1" id="v13endh">${esc(RIJ.h)}</h1><section class="card esc-wide">${cyRijHtml()}</section><p class="note" id="cyhelp"><b>${h}</b> ${esc(DOES.helped(h))}</p>`;
+    const h = r.helped || 0;
     const full = v13Step1(r), box = document.createElement('div'); box.innerHTML = full; const take = q => { const e = box.querySelector(q); if (!e) return ''; e.remove(); return e.outerHTML; };
     const fb = take('.v13-fb'); take('#v13klas'); take('h1'); take('#stopnote');
     const klas = `<section class="card esc-wide v13-klas" id="cyhelp"><p class="v13-klasn"><b>${h}</b><span>${esc(DOES.helped(h))}</span></p></section>`;
-    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(r.stopped === 'skip' ? t('roomsDone') : t('won'))}</h1><div class="v13-cols"><div class="v13-col">${fb || ''}</div><div class="v13-col">${klas}${RIJ && (r.fb.sent || !logActive()) ? cyRijIn(r) : ''}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details></div></div>`;
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(r.stopped === 'skip' ? t('roomsDone') : t('won'))}</h1><div class="v13-cols"><div class="v13-col">${fb || ''}</div><div class="v13-col">${klas}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details></div></div>`;
   }
   // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
   // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----
   function cyLose() { BS.streak++; const m = bossMult(); BS.streak--; const x = v13Dbl() ? Math.min(BS.score, (BOSS.points || 10) * m * 2) : 0; BS.score -= x; BS.lost = x; } // m: the bonus that a right answer would have had now
   // The rules of the boss in short lines (the engine has more; a slow pair needs a minute and a half to read them)
-  const CYB = { bxRuleCap: a => `Goed: ${a} seconden erbij en punten.`, bxRules: (a, b, c) => ['', `Fout: ${b} of ${c} seconden eraf. Gokken loont niet.`, ''], bxRuleForms: 'Onderweg: een nepmail, een tijdlijn en een schuif.', bxCalc: (b, p, x, tot) => `${tot} seconden: ${b}, plus ${p} per ster.`, bxNoRec: '', bxSkip: () => BS && BS.plays ? 'De tijd is om. Jullie score blijft staan.' : 'De tijd is om. Door naar het eindscherm.', bxOpenLine: () => 'Eerst de eindcheck. Daarna de eindbaas.', v13ShortL: 'Korte versie: één puzzel.', pfbTitle: 'Jullie mening', v12Kast: 'Op de kast:',
+  const CYB = { bxRuleCap: a => `Goed: ${a} seconden erbij en punten.`, bxRules: (a, b, c) => ['', `Fout: ${b} of ${c} seconden eraf. Gokken loont niet.`, ''], bxRuleForms: 'Onderweg: een nepmail, een tijdlijn en een schuif.', bxCalc: (b, p, x, tot) => `${tot} seconden: ${b}, plus ${p} per ster${run().cyX ? `, plus ${run().cyX} voor extra zaken` : ''}.`, bxNoRec: '', bxSkip: () => BS && BS.plays ? 'De tijd is om. Jullie score blijft staan.' : 'De tijd is om. Door naar het eindscherm.', bxOpenLine: () => 'Eerst de eindcheck. Daarna de eindbaas.', v13ShortL: 'Nu eerst één puzzel.', pfbTitle: 'Jullie mening', v12Kast: 'Op de kast:',
     v13DblRule: s => `Eindsprint, de laatste ${s} seconden: goed telt dubbel. Fout? Dan gaan die punten eraf.` };
   const cyT11 = t1 => (k, ...a) => Object.prototype.hasOwnProperty.call(CYB, k) ? (typeof CYB[k] === 'function' ? CYB[k](...a) : CYB[k]) : t1(k, ...a);
   if (CY) t = cyT11(t);
@@ -135,37 +135,6 @@
   function cySeq(q) { const E = XC.eindbaas, it = E && BOSS.items.find(x => x.id === E.regel2); if (!CY || !it || (BS && BS.plays)) return q; let at = q.findIndex(x => x.id === it.id);
     if (at < 0) { at = q.findIndex(x => x.type === it.type && x.answer === it.answer); if (at < 0) return q; q[at] = it; }
     if (at > 2) { const j = [1, 2, 0].find(i => q[i] && q[i].type === it.type); if (j != null) { const k = q[j]; q[j] = q[at]; q[at] = k; } } return q; }
-  // ----- De wachtrij (v1.3, v13.queue), C5: new pupils made on the page, for a pair with time left: after the extra work of a mission and on step 1 of the
-  // end screen. After case 1 and 2 only the rule about diplomas (two buttons), later diploma and date (five). A right answer goes on at once, a wrong one waits
-  // with the rule. The row in a row counts. Nothing is sent, no stars.
-  const RIJ = CY && XC.wachtrij && Array.isArray(XC.wachtrij.goals) ? XC.wachtrij : null, RIJT = { row: 'op rij', best: (n, k) => `Beste reeks: ${n}${k ? ' (' + k + ')' : ''}.`, next: (n, k) => `Vanaf ${n} op rij: ${k}.`, go: 'Volgende leerling' };
-  const rijKort = () => S.view === 'mis' && run().ri < 2, rijRank = n => RIJ.ranks.reduce((k, [m, x]) => n >= m ? x : k, '');
-  function rijMake(prev) {
-    const X = RIJ, kort = rijKort(), K = X.kort, pick = a => a[Math.floor(Math.random() * a.length)], A = kort ? K.answers : X.answers, G = kort ? X.goals.filter(g => K.goals.includes(g[0])) : X.goals, want = pick(A)[0]; let it = null;
-    for (let i = 0; i < 400; i++) { const dip = pick(X.dips), g = pick(G), dt = pick(X.dates), D = ((X13.transfer || {}).dates || []).find(x => x[0] === g[2]); if (X.skip.some(([a, b]) => a === dip[0] && b === g[0]) || !D) continue;
-      const fits = g[3].includes(dip[0]), late = dt[1][0] > D[2][0] || (dt[1][0] === D[2][0] && dt[1][1] > D[2][1]), a = !fits ? 'om' : kort ? 'ja' : late ? 'laat' : g[2], who = pick(X.names);
-      it = { a, who, q: `${who} ${dip[1]}. ${who} kiest ${kort ? K.text[g[0]] : g[1]}. ${kort ? K.q : `Vandaag is het ${dt[0]}.`}`, why: a === 'om' ? X.why.om[dip[0]] || '' : kort ? K.why[dip[0]] : X.why[g[2]], kort };
-      if (a === want && (!prev || who !== prev.who)) break; }
-    return it;
-  }
-  function rijGo() { const r = run(); r.wr = Object.assign({ best: 0, n: 0, ok: 0 }, r.wr, { on: true, row: 0, last: null, hold: false, it: rijMake() }); if (S.view === 'mis') { r.cy.ph = 'rij'; r.cy.last = null; } render('#cyrijq'); inView('#cyrijq'); }
-  function rijAns(v) { const w = run().wr; if (!w || !w.on || w.hold || !w.it) return; const ok = w.it.a === v; w.n++; w.last = { ok, why: w.it.why, v }; v13Snd(ok ? 'right' : 'wrong');
-    if (ok) { w.ok++; w.row++; w.best = Math.max(w.best, w.row); w.it = rijMake(w.it); } else { w.row = 0; w.hold = true; } render(ok ? '#cyrijq' : '#cyrijnext', true); if (!ok) inView('#cyrijnext'); }
-  const cyRijIn = r => `<section class="cy-turbo cy-rijc"><p><b>${esc(RIJ.h)}.</b> ${esc(RIJ.lead)}${r.wr && r.wr.best ? ' ' + esc(RIJT.best(r.wr.best, rijRank(r.wr.best))) : ''}</p><button type="button" class="btn" data-rij="open" id="cyrijgo">${esc(RIJ.go)}</button></section>`;
-  const cyRijCard = c => RIJ && !c.timeUp && (c.turbo === 'done' || (c.short && (c.rc || !cyM().recall))) ? cyRijIn(run()) : '';
-  function cyRijHtml() {
-    const w = run().wr, it = w.it, A = it.kort ? RIJ.kort.answers : RIJ.answers, nx = RIJ.ranks.find(([m]) => w.best < m), fb = w.last ? `<div class="cy-fb ${w.last.ok ? 'ok' : 'no'}" id="cyrijfb" role="status"><p><b>${esc(w.last.ok ? CYS.ok : CYS.no)}</b> ${esc(w.last.why)}</p></div>` : '';
-    return `<div class="cy-rijh"><p class="cy-turbok">${esc(RIJ.h)}</p><p class="cy-rijn"><b id="cyrijn">${w.row}</b> ${esc(RIJT.row)}</p><p class="note">${esc(w.best ? RIJT.best(w.best, rijRank(w.best)) : '')}${nx ? ' ' + esc(RIJT.next(nx[0], nx[1])) : ''}</p></div>${w.last && w.last.ok ? fb : ''}
-      <h2 class="cy-h2" id="cyrijq" tabindex="-1">${esc(it.q)}</h2><div class="cy-opts" role="group" aria-label="${t('answers')}">${A.map(([v, x], i) => `<button type="button" class="cy-opt${w.hold && v === it.a ? ' v13-good' : ''}" data-rija="${esc(v)}"${w.hold ? ' disabled' : ''}><span class="cy-kn" aria-hidden="true">${i + 1}</span> ${esc(x)}</button>`).join('')}</div>
-      ${w.hold ? fb : ''}<div class="row">${w.hold ? `<button type="button" class="btn esc-go" data-rij="next" id="cyrijnext">${esc(RIJT.go)}</button>` : ''}<button type="button" class="btn ghost" data-rij="stop" id="cyrijstop">${esc(RIJ.stop)}</button></div>${it.kort ? '' : `<p class="note">${esc(RIJ.note)}</p>`}`;
-  }
-  const rijOn = () => !!RIJ && !!S.run && (S.view === 'win' || S.view === 'mis') && !!(S.run.wr && S.run.wr.on);
-  document.addEventListener('click', e => { if (!RIJ || !S.run || (S.view !== 'win' && S.view !== 'mis') || !e.target.closest) return; const a = e.target.closest('[data-rija]'), b = e.target.closest('[data-rij]');
-    if (a && !a.disabled) return rijAns(a.dataset.rija); if (!b) return; const k = b.dataset.rij, w = S.run.wr;
-    if (k === 'open' && (S.view === 'win' || (run().cy && run().cy.ph === 'open' && !run().cy.timeUp))) return rijGo();
-    if (k === 'next' && w && w.on) { w.hold = false; w.last = null; w.it = rijMake(w.it); render('#cyrijq', true); return inView('#cyrijq'); }
-    if (k === 'stop' && w) { w.on = false; w.hold = false; if (S.view === 'mis') { run().cy.ph = 'open'; return render('#cyh2'); } render('#v13endh'); } });
-  document.addEventListener('keydown', e => { if (!rijOn() || S.run.wr.hold || e.ctrlKey || e.metaKey || e.altKey || !/^[1-5]$/.test(e.key)) return; const it = S.run.wr.it, x = (it.kort ? RIJ.kort.answers : RIJ.answers)[Number(e.key) - 1]; if (x) { e.preventDefault(); rijAns(x[0]); } });
   // C3: the teacher's one button for sound on the laptops stands on the board (Klaarzetten). It puts geluid=1 in the QR code and the link: then the sounds of
   // this page start on. The pair can still switch them off with Geluid. Without it: off, as before.
   if (CY && params.get('geluid') === '1') v13SndOn = true;
@@ -174,5 +143,5 @@
     return `<section class="t-card cy-tclock" id="cytclock" aria-labelledby="cytclockh"><h2 id="cytclockh">${esc(CYS.tClockH)}</h2>${CYS.tClockText.map(x => `<p>${esc(x)}</p>`).join('')}
       ${T.code && T.share === true ? `<div class="row"><button class="btn ghost" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${esc(T.stopped ? CYS.tResUndo : CYS.tResBtn)}</button></div>` : ''}</section>`;
   }
-  if (CY) window.E18_CYCLI11 = Object.freeze({ doe: () => JSON.parse(JSON.stringify((S.run && S.run.doe) || null)), info: a => { const f = DOE && doeInfo(a); return f && { tr: f.tr, kind: f.kind, past: f.past, when: f.when.txt, cal: f.cal ? v13Iso(f.cal.dt) : null }; }, ics: a => DOE ? cyIcs(Object.assign({}, a)) : null, rij: () => S.run && S.run.wr && S.run.wr.it ? S.run.wr.it.a : null, klasOk: k => cyKlasOk(k), makeKlas: nee => cyMakeKlas(nee ? LOG.newNoLogCode : LOG.newClassCode), snd: () => v13SndOn, seq: () => BS && BS.seq ? BS.seq.map(x => [x.type, x.id || '']) : null, dbl: () => v13Dbl(), helped: () => { const e = document.querySelector('#cyhelp b'); return e ? Number(e.textContent) : null; } }); // tests only; nothing is sent
+  if (CY) window.E18_CYCLI11 = Object.freeze({ doe: () => JSON.parse(JSON.stringify((S.run && S.run.doe) || null)), info: a => { const f = DOE && doeInfo(a); return f && { tr: f.tr, kind: f.kind, past: f.past, when: f.when.txt, cal: f.cal ? v13Iso(f.cal.dt) : null }; }, ics: a => DOE ? cyIcs(Object.assign({}, a)) : null, klasOk: k => cyKlasOk(k), makeKlas: nee => cyMakeKlas(nee ? LOG.newNoLogCode : LOG.newClassCode), snd: () => v13SndOn, seq: () => BS && BS.seq ? BS.seq.map(x => [x.type, x.id || '']) : null, dbl: () => v13Dbl(), helped: () => { const e = document.querySelector('#cyhelp b'); return e ? Number(e.textContent) : null; } }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.1 end =====

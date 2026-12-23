@@ -15,7 +15,7 @@ BASIS_REF = os.path.join(HERE, 'basis', 'route-18-v13.html.tpl')  # vaste kopie 
 # zo hangt deze les niet af van een andere branch en verandert een merge niets aan route-18/. Nieuwe basis: kopieer het bestand en draai dit script.
 JS_AFTER = '  // ===== Route 18 v1.3 end =====\n'
 CSS_BEFORE = '/* ===== Route 18 v1.3 end ===== */'
-MOTOR = ['cycli', 'v11']  # motor/<naam>.js en .css, in deze volgorde: het blok van 1.0 en dat van versie 1.1 (Doe het nu, laatste 30 seconden, klas tegen de eindbaas)
+MOTOR = ['cycli', 'v11', 'v12']  # motor/<naam>.js en .css, in deze volgorde: het blok van 1.0, dat van versie 1.1 (Doe het nu, laatste 30 seconden) en dat van versie 1.2 (Kort, Gered, klasronde, uitleg bij de fout)
 
 HAKEN = [
     ('<meta http-equiv="Content-Security-Policy"', '<meta name="robots" content="noindex, nofollow">\n<meta http-equiv="Content-Security-Policy"'),
@@ -69,6 +69,10 @@ HAKEN = [
     # bug 8: a class code that checks itself, and a second look at the board when a typed one does not add up
     ("T.code = T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session", "T.code = CY ? cyMakeKlas(T.share === true ? LOG.newClassCode : LOG.newNoLogCode) : T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session"),
     ("<p class=\"err\" id=\"klaserr\" role=\"alert\">${t('klasErr')}</p>` : ''}`;", "<p class=\"err\" id=\"klaserr\" role=\"alert\">${t('klasErr')}</p>` : ''}${CY && S.klasAsk && !S.klasErr ? `<p class=\"err cy-twice\" id=\"klastwice\" role=\"alert\" tabindex=\"-1\">${esc(CYS.klasTwice(S.klasAsk))}</p>` : ''}`;"),
+    # version 1.2, K4: Kort or Gewoon on the start screen (two buttons that start), and a start time of the boss that really counts every star and every extra (motor/v12.js)
+    ("${klas}${consent}<div class=\"row\"><button class=\"btn esc-go big\" type=\"submit\">${t('start')}</button></div></form>", "${klas}${CY ? cyKeuze() : ''}${consent}${CY ? '' : `<div class=\"row\"><button class=\"btn esc-go big\" type=\"submit\">${t('start')}</button></div>`}</form>"),
+    ("(B.baseSec || 60) + (B.perStarSec || 5) * (p || 0))); };", "(B.baseSec || 60) + (B.perStarSec || 5) * (p || 0) + (CY && r ? r.cyX || 0 : 0))); };"),
+    ("Math.min(BS.cap, bossSec('maxStartSec', 120) - d * (BS.i || 0)))", "Math.min(BS.cap, (CY ? BS.cap : bossSec('maxStartSec', 120)) - d * (BS.i || 0)))"),
     # the order of the boss and the two-rule question (motor/v11.js)
     ("  function bossSeq() {", "  function bossSeq() { if (CY) cyOrder();"),
     ("return (BOSS.order || []).map(k => k === 'mail' ? Object.assign({ type: 'mail' }, BOSS.mail) : (pools[k] || []).shift()).filter(Boolean);", "return cySeq((BOSS.order || []).map(k => k === 'mail' ? Object.assign({ type: 'mail' }, BOSS.mail) : (pools[k] || []).shift()).filter(Boolean));"),
@@ -76,7 +80,7 @@ HAKEN = [
     ("<span aria-hidden=\"true\">${i + 1}</span> ${esc(x)}</li>`).join('')}</ol>`;\n    const nav", "<span aria-hidden=\"true\">${i + 1}</span> ${CY && i + 1 !== st ? `<span class=\"sr\">${esc(x)}</span>` : esc(x)}</li>`).join('')}</ol>`;\n    const nav"),
     ("</div><small class=\"note\">1 = ${lo}, 5 = ${hi}</small></fieldset>`;\n    const wish = `<fieldset class=\"wish\"><legend>${t('wishQ')} <small>${t('wishOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${wishList()", "</div>${CY ? `<small class=\"note cy-scale\"><span>${lo}</span><span>${hi}</span></small>` : `<small class=\"note\">1 = ${lo}, 5 = ${hi}</small>`}</fieldset>`;\n    const wish = `<fieldset class=\"wish\"><legend>${t('wishQ')} <small>${t('wishOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${wishList()"),
     # version 1.1: how long the start check took (a slow pair starts with the short form of a mission), and the price of a wrong answer in the sprint (motor/v11.js)
-    ("    plog('start', { variant: L.variant || 'basis', lang });", "    plog('start', { variant: L.variant || 'basis', lang }); if (CY && S.run) S.run.checkAt = now();"),
+    ("    plog('start', { variant: L.variant || 'basis', lang });", "    plog('start', { variant: L.variant || 'basis', lang }); if (CY && S.run) { S.run.checkAt = now(); S.run.lees = S.lees || 'gewoon'; }"),
     ("BS.streak = 0; BS.wrong++; bossTime(", "if (CY) cyLose(); BS.streak = 0; BS.wrong++; bossTime("),
     ("BS.res = { k: ok ? 'ok' : 'no', p, w,", "BS.res = { k: ok ? 'ok' : 'no', lost: CY && !ok ? BS.lost || 0 : 0, p, w,"),
     ("t('bxResNear', R.p) : '−' + R.w + ' s'}</b>", "t('bxResNear', R.p) : '−' + R.w + ' s' + (R.lost ? ', −' + R.lost + ' punten' : '')}</b>"),
@@ -123,7 +127,7 @@ def maak(ref):
     s = s.replace(CSS_BEFORE, CSS_BEFORE + '\n' + css)
     s = s.replace(JS_AFTER, JS_AFTER + js)
     s = s.replace(old_h, style_hash(first_style(s)))
-    head = f'<!-- Route 18 cycli (concept): gemaakt door tools/structuur-proef/maak_motor.py uit {waar} + motor/cycli.css + motor/cycli.js + motor/v11.css + motor/v11.js. Niet met de hand wijzigen. -->\n'
+    head = f'<!-- Route 18 cycli (concept): gemaakt door tools/structuur-proef/maak_motor.py uit {waar} + motor/cycli.css + motor/cycli.js + motor/v11.css + motor/v11.js + motor/v12.css + motor/v12.js. Niet met de hand wijzigen. -->\n'
     return s.replace('<!doctype html>\n', '<!doctype html>\n' + head, 1)
 
 
