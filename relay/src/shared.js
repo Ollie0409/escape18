@@ -160,10 +160,17 @@ export function testKeyOk(env, given) {
   return secretOk(env && env.PROEF_SLEUTEL, given);
 }
 // The pilot key (secret PILOT_SLEUTEL, 19 December 2026): Olivier gives it only to teachers of pilot classes that opt in to the
-// race trial. It opens a class before 26 February 2027, also for the pilot trial lessons, and unlike the test key the class is
-// a real class: its anonymous counts (and the tap question) are kept with the usual rules.
+// race trial. It opens a class before 26 February 2027, also for the pilot trial lessons. Unlike the test key the class is a
+// real class from that date on; before it, its counts are never kept (nooitTellen).
 export function pilotKeyOk(env, given) {
   return secretOk(env && env.PILOT_SLEUTEL, given);
+}
+// The class is stored as cls.oefen, which only decides that nothing is counted (tellingen.js): every test key class, and a
+// pilot key class made before PILOT_TELT_VANAF (Dutch date; the promise in compliancetoets-v3.md). Not moved by OPEN_VANAF.
+export const PILOT_TELT_VANAF = '2027-02-26';
+export function nooitTellen(env, now, given) {
+  const k = keyKind(env, given);
+  return k === 'test' || (k === 'pilot' && dutchDate(now) < PILOT_TELT_VANAF);
 }
 // 'test', 'pilot' or null. Both keys are typed in the same field (header X-Proefsleutel). Each secret needs 16 characters.
 export function keyKind(env, given) {

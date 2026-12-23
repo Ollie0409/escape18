@@ -175,8 +175,22 @@ test('room: the tap answer after the end is written at once and survives hiberna
   assert.deepEqual([sent[0].les, sent[0].variant, sent[0].les_week.leuk_ja, sent[0].les_week.leuk_beetje, sent[0].les_week.leuk_nee], ['route-18', 'route-18', 4, 0, 2]);
 });
 
+test('HTTP: a pilot key class made before 26 February 2027 (Dutch date) is never counted, from that day it is', async () => {
+  // 22:59 UTC on 25 February is 23:59 in the Netherlands; one minute later it is the 26th.
+  const clock = { t: Date.parse('2027-02-25T22:59:00Z') };
+  const S = await startDevServer({ port: 0, static: false, now: () => clock.t, pilot: { PROEF_SLEUTEL: TEST, PILOT_SLEUTEL: PILOT } });
+  try {
+    const cls = async (key) => S.exportClass((await createClass(S.url, { lesson: 'route-18' }, undefined, { 'X-Proefsleutel': key })).json.code).cls;
+    const voor = await cls(PILOT);
+    assert.deepEqual([voor.proef, voor.tellen, voor.oefen], [true, true, true]);
+    clock.t += 60000;
+    assert.equal((await cls(PILOT)).oefen, false);
+    assert.equal((await cls(TEST)).oefen, true, 'the test key never counts');
+  } finally { await S.close(); }
+});
+
 test('HTTP: a pilot lesson only with a key; the pilot key makes a real class, the test key a practice class', async () => {
-  const S = await startDevServer({ port: 0, static: false, pilot: { PROEF_SLEUTEL: TEST, PILOT_SLEUTEL: PILOT } });
+  const S = await startDevServer({ port: 0, static: false, now: () => Date.parse('2027-03-01T09:00:00Z'), pilot: { PROEF_SLEUTEL: TEST, PILOT_SLEUTEL: PILOT } });
   try {
     assert.equal((await createClass(S.url, { lesson: 'verzekerd' })).json.error, 'pilot');
     assert.equal((await createClass(S.url, { lesson: 'verzekerd' }, undefined, { 'X-Proefsleutel': 'fout-fout-fout-fout' })).json.error, 'pilot');

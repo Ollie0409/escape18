@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import P from '../live/core/protocol.js';
 import { CLOSED_LESSONS, DEFAULT_ORIGINS, catalogIndex, corsHeaders, errorFrame, FALLBACK_BODY_MAX, jsonHeaders, MAX_BODY, originAllowed, originList,
-  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate, keyKind } from './src/shared.js';
+  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate, nooitTellen } from './src/shared.js';
 import { readStored } from './src/room.js';
 import { Beheer } from './src/beheer.js';
 import { Tellingen } from './src/tellingen.js';
@@ -164,7 +164,7 @@ export function startDevServer(opts) {
     do code = P.newClassCode(secret); while (classes.has(code));
     const h = newHost(code);
     classes.set(code, h);
-    const oefen = !!opts.pilot && keyKind(opts.pilot, req.headers['x-proefsleutel']) === 'test';
+    const oefen = !!opts.pilot && nooitTellen(opts.pilot, now(), req.headers['x-proefsleutel']);
     const r = await h.run((room) => room.createClass({ code, lesson: body.lesson, minutes: body.minutes, mode: body.mode, tellen: body.tellen, oefen, proef, onderzoek: proef && body.onderzoek === true, lescode: body.lescode }));
     h.created = true;
     if (!r || !r.code) { classes.delete(code); h.stop(); return J(400, { error: (r && r.err) || 'les' }); }

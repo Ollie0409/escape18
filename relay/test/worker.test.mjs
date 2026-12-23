@@ -6,6 +6,7 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import P from '../../live/core/protocol.js';
+import { dutchDate, PILOT_TELT_VANAF } from '../src/shared.js';
 import { ensureAssetsDir } from '../bundle.mjs';
 import { classScenario, httpScenario, recoveryScenario, fallbackScenario, createClass, client, pupil, teacher, ev, covers, ORIGIN } from './helpers.mjs';
 
@@ -189,7 +190,7 @@ test('worker: pilot lock (VE7) before 26 February 2027: only with the test key; 
   const pk = await post({ 'X-Proefsleutel': PILOT }, { lesson: 'route-18', onderzoek: true, lescode: 'KLSAB' });
   assert.equal(pk.status, 200, JSON.stringify(pk.json));
   const PT = await teacher(http2.replace(/^http/, 'ws'), pk.json.code, pk.json.key);
-  assert.deepEqual([PT.snapshot.cls.proef, PT.snapshot.cls.onderzoek, PT.snapshot.cls.oefen], [true, true, false], 'a real pilot class: counted, not a practice class');
+  assert.deepEqual([PT.snapshot.cls.proef, PT.snapshot.cls.onderzoek, PT.snapshot.cls.oefen], [true, true, dutchDate(Date.now()) < PILOT_TELT_VANAF], 'a pilot key class is not counted before 26 February 2027');
   const pp = await pupil(http2.replace(/^http/, 'ws'), pk.json.code, 'TeamPILOT1');
   assert.deepEqual([pp.welcome.proef, pp.welcome.onderzoek, pp.welcome.lesCode], [true, true, 'KLSAB']);
   await Promise.all([PT.close(), pp.close()]);

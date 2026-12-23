@@ -15,12 +15,18 @@ Sommige docenten in de pilot spelen Route 18 of Verzekerd met een race op het bo
 **Wat er voor de race bijkomt.** Voor de race gebruiken we Cloudflare. Cloudflare werkt voor ons als verwerker. Cloudflare regelt de verbinding tussen de apparaten en het bord. Cloudflare bewaart de gegevens van de race tijdens de les, opgeslagen in de EU. Dit zijn de gegevens:
 
 - een klascode die wij maken, zonder school of klas erin;
-- teamnamen uit een vaste lijst, zoals "De Spaarmuizen";
+- de les, de spelvorm, de instellingen en de tijden van aanmaken, starten, pauzeren en stoppen;
+- per team een willekeurige teamcode, een nummer, een kleur en een teamnaam uit een vaste lijst, zoals "De Spaarmuizen";
+- per team wanneer het meedeed, hoe vaak de verbinding opnieuw begon en wanneer het laatst is opgeslagen;
 - per team de kamers, de punten per vraag en de eerste keuze per vraag als code van de optie;
+- per team hoe vaak het een vraag probeerde, hoe vaak het in één keer goed was en hoe vaak het een hint gebruikte;
+- per team of het klaar is en hoe lang het over de hele les deed, of de docent het uit de les haalde, en technische volgnummers van berichten;
 - per team het antwoord op één vraag na de les: "Maakte de race de les leuker?" (Ja, Een beetje of Nee);
+- teams die wachten om mee te doen, mislukte pogingen om de les over te nemen en geweigerde opdrachten, als teamcode of aantal;
+- de docentsleutel en de herstelcode, alleen versleuteld als hash;
 - of het een proefles is, of de docent koos voor het pilotonderzoek en de klascode van de les.
 
-**Wissen na de les.** 10 minuten na het einde wissen we alles bij Cloudflare. De docent kan ook meteen op "Nu wissen" drukken. Sluit niemand de les af, dan wissen we alles na 12 uur. Daarna blijven alleen anonieme tellingen per week, zonder klascode, teamnaam, school, plaats, dag of tijdstip. De vraag na de les tellen we alleen als minstens 5 teams van de klas antwoordden.
+**Wissen na de les.** 10 minuten na het einde wissen we alles bij Cloudflare. De docent kan ook meteen op "Nu wissen" drukken. Sluit niemand de les af, dan wissen we alles na 12 uur. Cloudflare kan gewiste opslag technisch nog tot 30 dagen terugzetten. Dat doen wij niet. Lessen in pilotklassen die vóór 26 februari 2027 starten, tellen we nooit mee. Vanaf die datum blijven alleen anonieme tellingen per week, zonder klascode, teamnaam, school, plaats, dag of tijdstip. De vraag na de les tellen we dan alleen als minstens 5 teams van de klas antwoordden.
 
 **Wat de docent ziet.** De docent ziet alleen hoeveel teams Ja, Een beetje of Nee kozen, vanaf 5 antwoorden. Nooit welk team wat koos.
 

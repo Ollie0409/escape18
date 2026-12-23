@@ -162,7 +162,7 @@ Claude deployt niets zonder akkoord, en heeft nooit een token of wachtwoord nodi
    - `BEHEER_SLEUTEL` (de noodknop en de telling van vandaag): laat je wachtwoordbeheerder een wachtwoord van 32 letters en cijfers maken en bewaar het. Dan `npx wrangler secret put BEHEER_SLEUTEL` en plak het wachtwoord als de terminal erom vraagt.
    - `EXPORT_SLEUTEL` (de export van de anonieme tellingen, `GET /api/export`; alleen voor het team): op dezelfde manier.
    - `npx wrangler secret put PROEF_SLEUTEL`: hier typ je zelf een sleutel van minstens 16 tekens en bewaar je hem in je wachtwoordbeheerder; die sleutel geef je alleen aan docenten van een proefles. Een klas met deze sleutel is een oefenklas en telt nooit mee.
-   - `npx wrangler secret put PILOT_SLEUTEL` (proef met de race in pilotklassen, 19 december 2026): een andere sleutel van minstens 16 tekens. Die geef je per mail aan docenten van pilotklassen die meedoen aan de proef. Een klas met deze sleutel telt wel mee (anonieme tellingen, ook de vraag na de les).
+   - `npx wrangler secret put PILOT_SLEUTEL` (proef met de race in pilotklassen, 19 december 2026): een andere sleutel van minstens 16 tekens. Die geef je per mail aan docenten van pilotklassen die meedoen aan de proef. Een klas met deze sleutel die vóór 26 februari 2027 (Nederlandse datum) is gemaakt, telt nooit mee. Vanaf die dag wel (anonieme tellingen, ook de vraag na de les).
 2. `npm run deploy`, alleen vanaf de bouwbranch `claude/wedstrijdmodus`. Vóór 26 februari 2027 komt hiervan niets op main (PLAN v3 4.8). `OPENBAAR` blijft `uit`.
 3. Controleren, met het adres dat wrangler toont (`https://escape18-relay.<jouw-subdomein>.workers.dev`):
    - `<adres>/api/netwerktest` geeft `{"ok":true}`;

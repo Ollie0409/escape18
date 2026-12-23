@@ -20,7 +20,7 @@
 <ul>
 <li>Een klascode. Die maken wij. Er staat geen school of klas in.</li>
 <li>Teamnamen uit een vaste lijst, zoals "De Tegoedtijgers". Leerlingen kunnen nergens zelf tekst typen.</li>
-<li>Wat elk team in de les doet: welke kamer open is, welk antwoord het team kiest, hoe vaak het een vraag probeert, of het een hint gebruikt en hoeveel punten het heeft. Is het team klaar, dan ook hoe lang het over de hele les deed. Van het antwoord bewaren we per vraag alleen de eerste keuze, als code van de optie (bijvoorbeeld "b"), nooit getypte tekst. Hoe lang een team over een vraag doet, sturen we niet mee.</li>
+<li>Wat elk team in de les doet: welke kamer open is, welk antwoord het team kiest, hoe vaak het een vraag probeert, hoe vaak het in één keer goed is, of het een hint gebruikt en hoeveel punten het heeft. Ook wanneer het meedeed, hoe vaak de verbinding opnieuw begon, wanneer het laatst is opgeslagen en technische volgnummers van berichten. Is het team klaar, dan ook hoe lang het over de hele les deed. Haalt de docent een team uit de les, dan bewaren we dat. Van het antwoord bewaren we per vraag alleen de eerste keuze, als code van de optie (bijvoorbeeld "b"), nooit getypte tekst. Hoe lang een team over een vraag doet, sturen we niet mee.</li>
 <li>Na de les één vraag per team: "Maakte de race de les leuker?" Het team tikt Ja, Een beetje of Nee. Dat antwoord bewaren we bij het team tot we de les wissen. De docent ziet alleen hoeveel teams wat kozen, vanaf 5 antwoorden, nooit welk team wat koos.</li>
 <li>Een willekeurige code op het apparaat van het team. Daarmee kan het team verder na herladen. In hetzelfde tabblad staan ook de eigen punten en antwoorden die nog niet bij ons zijn aangekomen. Dat is allemaal weg als het tabblad sluit, en na het einde wist de pagina het zelf.</li>
 <li>Op het apparaat van de docent: de gekozen instellingen, een docentsleutel en een herstelcode. Met die sleutel kan alleen de docent de les bedienen. Ook die zijn weg als het tabblad sluit.</li>
@@ -36,13 +36,14 @@
 <ul>
 <li>lessen waarin de docent het tellen uitzette. Het tellen staat standaard aan. De docent kan het bij het klaarzetten met één klik uitzetten;</li>
 <li>lessen met minder dan <span data-telling="teams">5</span> teams;</li>
-<li>oefenlessen.</li>
+<li>oefenlessen;</li>
+<li>lessen in pilotklassen die vóór 26 februari 2027 starten.</li>
 </ul>
 <p>In een rustige week kan een telling van één les uit één klas komen. Aan een telling is niet te zien welke klas dat was. Daarom delen we buiten ons team alleen cijfers over minstens <span data-telling="export">5</span> lessen.</p>
 <p>We bewaren de tellingen <span data-telling="maanden">12</span> maanden. We gebruiken ze alleen om de lessen te verbeteren en te evalueren.</p>
 
 <h2 id="wanneer">Wanneer is "na de les"?</h2>
-<p>Als het spel eindigt, krijgt alleen het apparaat van de docent één keer de eindstand, voor de nabespreking. Die blijft in dat tabblad tot het sluit. <span data-telling="wissen">10</span> minuten na het einde wissen we alles bij Cloudflare, behalve de tellingen. De docent kan ook meteen op "Nu wissen" drukken. Sluit niemand de les af? Dan wissen we alles na <span data-telling="vangnet">12</span> uur.</p>
+<p>Als het spel eindigt, krijgt alleen het apparaat van de docent één keer de eindstand, voor de nabespreking. Die blijft in dat tabblad tot het sluit. <span data-telling="wissen">10</span> minuten na het einde wissen we alles bij Cloudflare, behalve de tellingen. De docent kan ook meteen op "Nu wissen" drukken. Sluit niemand de les af? Dan wissen we alles na <span data-telling="vangnet">12</span> uur. Cloudflare kan gewiste opslag technisch nog tot 30 dagen terugzetten. Dat doen wij niet.</p>
 
 <h2 id="bordroute">De bordroute</h2>
 <!-- Afwijking van PLAN v3 6.2 (letterlijk: "Aan het eind sturen we alleen de tellingen, als het tellen aanstaat."): de bordroute is één team, en DM5 telt alleen lessen met minstens 5 teams. De code stuurt dus niets; de tekst zegt dat. Geaccepteerd door de controlekamer op 12 december 2026 (besluit 1). -->
@@ -55,7 +56,7 @@
 <li>De les blijft precies dezelfde les. Ook de begin- en eindvragen blijven hetzelfde.</li>
 <li>Kiest de docent voor de gegevens voor het pilotonderzoek? Dan typt de docent de klascode van de les in. De les stuurt haar gegevens dan onder die code, net als in elke pilotles. De live-modus zelf stuurt niets naar Google.</li>
 <li>Kiest de docent daar niet voor? Dan stuurt de les niets naar het onderzoek.</li>
-<li>Voor de race bewaren we bij Cloudflare hetzelfde als in elke live-les, opgeslagen in de EU. Daarbij komt alleen of het een proefles is, of de docent voor het onderzoek koos en de klascode van de les. Ook dat wissen we 10 minuten na het einde.</li>
+<li>Voor de race bewaren we bij Cloudflare hetzelfde als in elke live-les, opgeslagen in de EU. Daarbij komt alleen of het een proefles is, of de docent voor het onderzoek koos en de klascode van de les. Ook dat wissen we 10 minuten na het einde. Cloudflare kan gewiste opslag technisch nog tot 30 dagen terugzetten. Dat doen wij niet. Start zo'n les vóór 26 februari 2027, dan tellen we haar nooit mee.</li>
 <li>Na de race gaat de les door op het apparaat van het team, voor de eindvragen. Wat de les zelf op het apparaat bewaart, is hetzelfde als in elke pilotles.</li>
 </ul>
 
@@ -82,7 +83,7 @@
 <tr><td>Klascode, les, spelvorm, instellingen, of het tellen aanstaat, start, eind en pauzes</td><td>Klasobject bij Cloudflare, opgeslagen in de EU</td><td>10 minuten na het einde, meteen bij "Nu wissen", anders na 12 uur</td></tr>
 <tr><td>Docentsleutel en herstelcode (alleen een hash)</td><td>Klasobject</td><td>Idem</td></tr>
 <tr><td>Teamnamen uit de lijst en een willekeurige teamcode</td><td>Klasobject</td><td>Idem</td></tr>
-<tr><td>Per team: kamer, punten, per vraag de punten (30, 15 of 0) en de eerste keuze als code van de optie, hints, pogingen, of het team klaar is en hoe lang het over de les deed, wanneer het meedeed, hoe vaak de verbinding opnieuw begon</td><td>Klasobject</td><td>Idem</td></tr>
+<tr><td>Per team: kamer, punten, per vraag de punten (30, 15 of 0) en de eerste keuze als code van de optie, hints, pogingen, of het team klaar is en hoe lang het over de les deed, wanneer het meedeed, hoe vaak de verbinding opnieuw begon, willekeurige teamcode, nummer, kleur, hoe vaak in één keer goed, uit de les gehaald, wanneer laatst opgeslagen, volgnummers van berichten</td><td>Klasobject</td><td>Idem</td></tr>
 <tr><td>Per team het antwoord op de vraag na de les (Ja, Een beetje of Nee). De docent ziet alleen de telling van de klas, vanaf 5 antwoorden</td><td>Klasobject</td><td>Idem; daarna alleen in de tellingen als minstens 5 teams antwoordden</td></tr>
 <tr><td>Proefles in de pilot: of het een proefles is, of de docent voor het pilotonderzoek koos, en de klascode van de les (5 tekens, zonder school of klas)</td><td>Klasobject</td><td>Idem</td></tr>
 <tr><td>Proefles met pilotonderzoek: de gegevens die de les zelf stuurt, zoals in elke pilotles</td><td>Google Sheet van het pilotonderzoek, net als bij de gewone pilotlessen</td><td>Zoals in de privacytekst van de pilot</td></tr>

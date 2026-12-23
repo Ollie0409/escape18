@@ -6,7 +6,7 @@
      or pilot key in X-Proefsleutel before OPEN_VANAF, then OPENBAAR), admin object (switch NIEUWE_KLASSEN and daily cap, VE10),
      then a new class code with check characters (VE4) and the class object. key: the teacher key (256 bits); recovery: the
      recovery code (DO16). The relay keeps only hashes of both. tellen: false when the teacher switched the counts off; a
-     class made with the test key is a practice class (oefen) and is never counted (DM5).
+     class made with the test key, or with the pilot key before 26 February 2027, is stored as oefen and never counted (DM5).
    - GET /api/klas/{code}/ws -> WebSocket. The first frame is {t:'sleutel', key} (teacher) or {t:'hello', team} (team).
    - POST /api/klas/{code}/zend {team?, frames} and GET /api/klas/{code}/stand?team=.. -> the fallback (VE5): short requests,
      answered at once (no long polling, S7). The teacher sends the key in the header X-Docentsleutel.
@@ -34,7 +34,7 @@ import { Room } from './room.js';
 import { Beheer as BeheerCore } from './beheer.js';
 import { Tellingen as TellingenCore, SWEEP_EVERY_MS } from './tellingen.js';
 import { catalogIndex, CLOSED_LESSONS, corsHeaders, errorFrame, FALLBACK_BODY_MAX, jsonHeaders, MAX_BODY, originAllowed, originList,
-  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate, planOf, readBodyCapped, keyKind } from './shared.js';
+  pageRedirect, parseCreateBody, parseFallbackBody, parsePath, pilotGate, planOf, readBodyCapped, nooitTellen } from './shared.js';
 
 // Lessons known to this deployment (bundled at deploy time: redeploy after adding a lesson to live/catalog.json).
 const CAT = catalogIndex(catalog);
@@ -105,7 +105,7 @@ async function createClass(req, env, cors) {
   for (let i = 0; i < CREATE_TRIES; i++) {
     const code = P.newClassCode(secretOf(env));
     let r;
-    try { r = await classStub(env, code).createClass({ code, lesson: body.lesson, minutes: body.minutes, mode: body.mode, tellen: body.tellen, oefen: keyKind(env, sleutel) === 'test', proef, onderzoek: proef && body.onderzoek === true, lescode: body.lescode }); }
+    try { r = await classStub(env, code).createClass({ code, lesson: body.lesson, minutes: body.minutes, mode: body.mode, tellen: body.tellen, oefen: nooitTellen(env, Date.now(), sleutel), proef, onderzoek: proef && body.onderzoek === true, lescode: body.lescode }); }
     catch (e) { return json({ error: 'relay' }, 503, cors); }
     if (r && r.code) return json({ code: r.code, key: r.key, recovery: r.recovery, expiresAt: r.expiresAt }, 200, cors);
     if (!r || r.err !== 'taken') return json({ error: (r && r.err) || 'relay' }, r && ['les', 'mode', 'wedstrijd', 'proef', 'lescode'].indexOf(r.err) >= 0 ? 400 : 500, cors);

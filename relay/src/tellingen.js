@@ -6,7 +6,7 @@
    bijdrage(class, cat) turns one class, just before it is wiped, into one contribution, or says why it does not count:
    - 'mode'   not a wedstrijd (the live mode counts only its competition lessons)
    - 'uit'    the teacher switched counting off for this class (DO1; on by default)
-   - 'oefen'  a practice class, made with the test key (also after 26 February 2027)
+   - 'oefen'  made with the test key (also after 26 February 2027), or with the pilot key before that date
    - 'lobby'  the lesson never started
    - 'teams'  fewer than MIN_TEAMS (5) teams in the class (teams the teacher took out do not count)
    The contribution holds only the ISO week, the lesson, the variant, the game form and numbers. Never a class code, team
