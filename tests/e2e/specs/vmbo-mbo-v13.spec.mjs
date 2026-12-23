@@ -116,9 +116,9 @@ test('Doe het nu: only official addresses, no field to fill in, nothing sent, a 
     for (const T of L.doe.sporen) {
       await p.locator(`[data-nu="kies"][data-v="${T.id}"]`).click();
       for (const s of T.steps) { await expect(p.locator('.nu-x')).toHaveText(s.x); expect(await p.locator('#app input, #app textarea, #app select').count()).toBe(0);
-        if (s.url) { expect(new URL(s.url).hostname).toMatch(/^www\.(rijksoverheid|digid)\.nl$/); const a = p.locator('.nu-url a'); await expect(a).toHaveAttribute('rel', 'noopener noreferrer'); await expect(a).toHaveAttribute('target', '_blank'); await expect(a).toHaveAttribute('href', s.url); }
+        if (s.url) { expect(new URL(s.url).hostname).toMatch(/^(www\.rijksoverheid|www\.digid|digid)\.nl$/); const a = p.locator('.nu-url a'); await expect(a).toHaveAttribute('rel', 'noopener noreferrer'); await expect(a).toHaveAttribute('target', '_blank'); await expect(a).toHaveAttribute('href', s.url); }
         await p.locator('#nugo').click(); }
-      await p.locator('[data-nu="dag"][data-v="2"]').click(); await expect(p.locator('#nukaart')).toContainText('zaterdag'); await expect(p.locator('#nukaart')).toContainText(T.plan); await p.locator('[data-nu="anders"]').click();
+      await p.locator('[data-nu="dag"][data-v="2"]').click(); await expect(p.locator('#nukaart')).toContainText('zaterdag'); await expect(p.locator('#nukaart')).toContainText('Net gedaan: ' + T.label); await expect(p.locator('#nukaart')).not.toContainText(T.plan); await p.locator('[data-nu="anders"]').click();
     }
     await p.waitForTimeout(400); expect(out).toEqual([]); expect(mock.backend.events().filter(e => e.cls === t.code)).toHaveLength(n); await p.close();
   }
@@ -194,7 +194,7 @@ for (const X of LESSONS) test(`${X.slug}: the board: same start codes as the lap
   for (const [k] of plan) { expect(await fase()).toBe(k); const n = k === 'intro' ? 5 : k.startsWith('brief') ? L.cycli.missions[Number(k.slice(-1)) - 1].dias.length : k === 'praat' ? 5 : 1;
     if (/^(tel\d|uitslag|doetel)$/.test(k)) { await past(k); await page.keyboard.press('ArrowUp'); await page.keyboard.press('Space'); expect(await over()).toBeLessThan(vorig); vorig = await over(); await page.keyboard.press('Space'); continue; }
     if (n > 1) { for (let i = 0; i < n; i++) { await past(k + i); await page.keyboard.press('Space'); } continue; }
-    await past(k); if (k !== 'slot') await page.keyboard.press('ArrowRight'); }
+    await past(k); if (k !== 'slot') { await page.keyboard.press('ArrowRight'); if (/^(mis\d|kast)$/.test(k)) { await page.waitForTimeout(400); await page.keyboard.press('ArrowRight'); } } }
   expect(out).toEqual([]); expect(errs).toEqual([]);
 });
 
@@ -202,9 +202,60 @@ test.describe('axe on the board', () => {
 test.use({ bypassCSP: true });
 test('the board: axe on the main phases; a reload keeps the phase, the clock and De Stapel', async ({ page }) => {
   await page.goto(SITE() + 'je-eerste-maand-vmbo/bord.html?klas=KQ7MP'); expect(await axe(page)).toEqual([]); await page.locator('#bstart').click(); await page.waitForTimeout(700); expect(await axe(page)).toEqual([]);
-  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight'); expect(await page.evaluate(() => window.E18_BORDTEST.fase())).toBe('tel1'); await page.keyboard.press('Space'); await page.waitForTimeout(1200); expect(await axe(page)).toEqual([]); const o = await page.evaluate(() => window.E18_BORDTEST.over());
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight'); await page.waitForTimeout(400); await page.keyboard.press('ArrowRight'); expect(await page.evaluate(() => window.E18_BORDTEST.fase())).toBe('tel1'); await page.keyboard.press('Space'); await page.waitForTimeout(1200); expect(await axe(page)).toEqual([]); const o = await page.evaluate(() => window.E18_BORDTEST.over());
   await page.reload(); expect(await page.evaluate(() => [window.E18_BORDTEST.fase(), window.E18_BORDTEST.over()])).toEqual(['tel1', o]);
 });
+});
+
+// ---------- fixes after the grade of 23 December (bugs 1, 3, 8, 9 and 11; must-fixes 7b, 8b, 8c, 9a) ----------
+test('bug 3 and 7b: space and the arrow stop a mission only on a second press, going back keeps its clock, pause says the laptops run on', async ({ page }) => {
+  await page.goto(SITE() + 'je-eerste-maand-vmbo/bord.html?klas=KQ7MP'); const fase = () => page.evaluate(() => window.E18_BORDTEST.fase());
+  await page.clock.install(); await page.reload(); await page.locator('#bstart').click(); for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight'); expect(await fase()).toBe('mis1');
+  await page.clock.runFor(60000); await page.keyboard.press('Space'); expect(await fase()).toBe('mis1'); await expect(page.locator('#hint')).toContainText('Druk nog een keer op spatie om te stoppen');
+  await page.clock.runFor(4000); await page.keyboard.press('ArrowRight'); expect(await fase()).toBe('mis1'); // the first press was too long ago
+  await page.clock.runFor(500); await page.keyboard.press('ArrowRight'); expect(await fase()).toBe('tel1');
+  await page.keyboard.press('ArrowLeft'); expect(await fase()).toBe('mis1'); expect(await page.locator('#mtimer').textContent()).toMatch(/^2:/); // 3:20 minus more than a minute
+  await page.keyboard.press('p'); await expect(page.locator('#hint')).toContainText('De laptops lopen door'); await page.keyboard.press('p'); await expect(page.locator('#hint')).not.toContainText('De laptops lopen door');
+});
+
+test('bug 9: in a perfect class De Stapel keeps 5 letters until the last count', async ({ page }) => {
+  await page.goto(SITE() + 'eerste-bijbaan-mbo/bord.html?klas=KQ7MP'); await page.locator('#bstart').click();
+  const fase = () => page.evaluate(() => window.E18_BORDTEST.fase()), over = () => page.evaluate(() => window.E18_BORDTEST.over()); let tellen = 0;
+  for (let i = 0; i < 80 && tellen < 6; i++) { const k = await fase();
+    if (/^(tel\d|uitslag|doetel)$/.test(k)) { for (let j = 0; j < 30; j++) await page.keyboard.press('ArrowUp'); await page.keyboard.press('Space'); tellen++; expect(await over(), k).toBe(k === 'doetel' ? 0 : Math.max(5, 100 - 20 * tellen)); await page.keyboard.press('Space'); }
+    else { await page.keyboard.press('ArrowRight'); if (/^(mis\d|kast)$/.test(k)) { await page.waitForTimeout(350); await page.keyboard.press('ArrowRight'); } } }
+  expect(tellen).toBe(6);
+});
+
+test('bug 8: a class code with one other character shares no start code; the teacher code checks itself; a typed code that does not is asked about once', async ({ page, context }) => {
+  test.setTimeout(240000);
+  const t = await teacherStart(page, 'je-eerste-maand-vmbo', { share: 'nee' }), p = await context.newPage();
+  const som = k => [...k].reduce((n, ch, i) => n + (i + 1) * 'ABCDEFGHJKLMNPQRSTUVWXYZ65243897'.indexOf(ch), 0); expect(som(t.code) % 31, t.code).toBe(5);
+  await p.goto(t.link); const L = await lessonData(p);
+  const codes = k => p.evaluate(k => [1, 2, 3, 4].flatMap(n => Array.from({ length: 17 }, (x, s) => window.E18_CYCLI.code(n, s, k))), k);
+  const goed = await codes('KQ7MP'); expect(new Set(goed).size).toBe(68); const fout = await codes('KQ7MQ'); expect(fout.filter(c => goed.includes(c))).toEqual([]);
+  await p.goto(SITE() + 'je-eerste-maand-vmbo/'); await p.locator('#klas').fill('KQ7MP'); await playLesson(p, L, { stopAt: 'brief' });
+  const code = String((await codes('KQ7MP'))[0]); await p.locator('#cycode').fill(code); await p.locator('#cystart').click();
+  await expect(p.locator('#cycodeerr')).toContainText('Staat KQ7MP ook op het bord?'); await p.locator('#cycode').fill(code); await p.locator('#cystart').click(); await expect(p.locator('.cy-mis')).toBeVisible();
+});
+
+test('bug 1 and 8c: a late class is not cut 20:30 after its start check while its last mission is recent; Tijd! counts only its own locks', async ({ page, context }) => {
+  test.setTimeout(240000);
+  const t = await teacherStart(page, 'eerste-bijbaan-mbo', { share: 'nee' }), p = await context.newPage(); await p.clock.install(); await p.goto(t.link); const L = await lessonData(p);
+  await playLesson(p, L, { stopAt: 'brief' }); await p.clock.fastForward('16:00');
+  await p.locator('#cycode').fill(String(await p.evaluate(() => window.E18_CYCLI.code(1, 0)))); await p.locator('#cystart').click(); await expect(p.locator('.cy-mis')).toBeVisible();
+  await p.clock.fastForward('06:00'); await p.clock.runFor(2000); await expect(p.locator('#stoph')).toHaveCount(0);
+  await p.clock.fastForward('15:00'); await p.clock.runFor(2000); await expect(p.locator('.v13-time')).toContainText('0 van de 4 sloten zelf open.'); await expect(p.locator('.v13-time')).not.toContainText('briefjes');
+  await expect(p.locator('#hudboss')).toHaveCount(0); await expect(p.locator('.v12-slotn')).toHaveText('0 van 4 open');
+});
+
+test('bug 11, 8b and 9a: after a reload the end screen keeps the step names; "later" keeps the plan on the card; the teacher screen has no timer or stop button', async ({ page, context }) => {
+  test.setTimeout(300000);
+  const t = await teacherStart(page, 'je-eerste-maand-vmbo'); await expect(page.locator('#tstop')).toHaveCount(0); await expect(page.locator('#tstopnote')).toContainText('Het klasbord heeft de klok.');
+  const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p); await playLesson(p, L, { feedback: true });
+  await p.reload(); await expect(p.locator('.v13-steps')).toContainText('Doe het nu'); await expect(p.locator('.v13-steps')).not.toContainText('Nabespreken');
+  await p.locator('#v13next').click(); const T = L.doe.sporen[0]; await p.locator(`[data-nu="kies"][data-v="${T.id}"]`).click(); await p.locator('[data-nu="later"]').click(); await p.locator('[data-nu="dag"]').first().click();
+  await expect(p.locator('#nukaart')).toContainText(T.plan); await expect(p.locator('#nukaart')).not.toContainText('Net gedaan');
 });
 
 // ---------- the eindbaas (as in v1.2) ----------
