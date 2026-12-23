@@ -36,22 +36,25 @@ window.KV18 = (() => {
     ['gok1', 210, 'Gok 1', 'Elk tweetal gokt op de laptop: zeker of gok.'],
     ['brief1', 260, 'Kijk 1', 'De brief: premie, zorgtoeslag, DigiD.'],
     ['mis1', 330, 'Missie 1', 'De brief lezen, de tijdlijn leggen, kiezen voor Noa.'],
-    ['gok2', 630, 'Gok 2', 'Rollen wisselen.'],
-    ['brief2', 680, 'Kijk 2', 'Het voorschot.'],
-    ['mis2', 750, 'Missie 2', "Noa's april bouwen, de wijzer van Bilal, kiezen voor Noa."],
-    ['gok3', 1080, 'Gok 3', 'Rollen wisselen.'],
-    ['brief3', 1130, 'Kijk 3', 'Eigen risico en een nepbericht.'],
-    ['mis3', 1200, 'Missie 3', 'Vegen, rekenen, het nepbericht, kiezen voor Noa.'],
-    ['doe', 1530, 'Doe het nu', 'Telefoons op tafel. Drie routes, even zwaar.'],
-    ['deur', 2040, 'De deur', 'De code uit de missies opent de eindbaas.'],
-    ['boss', 2100, 'Eindbaas', 'De klas tegen de Papierberg. Laatste 45 seconden dubbel.'],
-    ['klappen', 2250, 'Klappen', 'Per rij optellen: een getal per rij.'],
-    ['terug', 2320, 'Terugblik', 'Drie vragen over Yusuf.'],
-    ['thuis', 2500, 'Thuis', 'De vraag voor vanavond.'],
-    ['einde', 2610, 'Einde', 'Anderhalve minuut speling.']
+    ['kies1', 570, 'Handen 1', 'Wie koos wat? Een tweetal zegt waarom.'],
+    ['gok2', 600, 'Gok 2', 'Rollen wisselen.'],
+    ['brief2', 645, 'Kijk 2', 'Het voorschot.'],
+    ['mis2', 715, 'Missie 2', "Noa's april bouwen, de wijzer van Bilal, kiezen voor Noa."],
+    ['kies2', 985, 'Handen 2', 'Wie koos wat? Een tweetal zegt waarom.'],
+    ['gok3', 1015, 'Gok 3', 'Rollen wisselen.'],
+    ['brief3', 1060, 'Kijk 3', 'Eigen risico en een nepbericht.'],
+    ['mis3', 1130, 'Missie 3', 'Vegen, rekenen, het nepbericht, kiezen voor Noa.'],
+    ['kies3', 1400, 'Handen 3', 'Wie koos wat? Een tweetal zegt waarom.'],
+    ['doe', 1430, 'Doe het nu', 'Telefoons op tafel. Drie routes, even zwaar.'],
+    ['deur', 1970, 'De deur', 'De code uit de missies opent de eindbaas.'],
+    ['boss', 2030, 'Eindbaas', 'De klas tegen de Papierberg. Laatste 45 seconden dubbel.'],
+    ['klappen', 2180, 'Klappen', 'Per rij optellen: een getal per rij.'],
+    ['terug', 2260, 'Terugblik', 'Drie vragen over Yusuf.'],
+    ['thuis', 2440, 'Thuis', 'De vraag voor vanavond.'],
+    ['einde', 2550, 'Einde', 'Tweeënhalve minuut speling.']
   ];
   const EIND = 2700;
-  const MISSEC = [300, 330, 330], DOESEC = 510, BOSSEC = 150, DUBBEL = 45;
+  const MISSEC = [240, 270, 270], DOESEC = 540, BOSSEC = 150, DUBBEL = 45;
 
   const NOA = { naam: 'Noa', leeftijd: 17, jarig: 'vrijdag 12 maart 2027' };
   const DOELEN = ['Je weet vanaf welke maand je premie betaalt.', 'Je weet hoe je zelf zorgtoeslag aanvraagt, en waarom op tijd.', 'Je rekent uit wat je bij zorg zelf betaalt.', 'Je herkent een nepbericht van DigiD.'];
@@ -93,5 +96,5 @@ window.KV18 = (() => {
       { s: 12, k: 'tekst', h: 'DigiD stuurt nooit een link of QR-code.', x: 'Klik niet. Typ zelf digid.nl. Geef nooit je wachtwoord.' },
       { s: 9, k: 'mee', h: 'Dit neem je mee', rij: ['Huisarts: geen eigen risico.', 'Ziekenhuis: hooguit € 400 per jaar zelf, in 2027.', 'DigiD stuurt nooit een link of QR-code.'] }], _bron: ['er', 'mis', 'vals'] }
   ];
-  return { BRON, TABEL, toeslag, PLAN, EIND, MISSEC, DOESEC, BOSSEC, DUBBEL, NOA, DOELEN, GOK, BRIEF, CODE: '4103', BERG: 16, NOOD: [181, 182, 183], VERSIE: 'klaar-voor-18-s1-concept-0.1', URL: 'ollie0409.github.io/escape18/klaar-voor-18/sessie-1/' };
+  return { BRON, TABEL, toeslag, PLAN, EIND, MISSEC, DOESEC, BOSSEC, DUBBEL, NOA, DOELEN, GOK, BRIEF, CODE: '4103', BERG: 26, NOOD: [181, 182, 183], VERSIE: 'klaar-voor-18-s1-concept-0.1', URL: 'ollie0409.github.io/escape18/klaar-voor-18/sessie-1/' };
 })();

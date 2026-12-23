@@ -33,3 +33,4 @@ body.bord.dubbel{background:radial-gradient(120% 120% at 50% 35%,#8a4110 0%,#422
 .setup{display:grid;gap:.7em;justify-items:start;text-align:left;width:min(34em,100%)}.setup h1{font-size:1.9em}.setup ol{display:grid;gap:.55em;margin:0;padding-left:1.2em;font-size:.82em}.setup input{width:4em;min-height:44px;border:0;border-radius:8px;font:700 1em/1 var(--body);text-align:center}.setup a{color:var(--sun)}
 .duok{display:flex;gap:2em;align-items:center;justify-content:center;width:100%}
 @media (max-width:1100px){.b-lijn li span{font-size:12px}.b-merk b{display:none}}
+.opts em{font:600 .82em/1.2 var(--mono);font-style:normal}.opts .kg-stress i{background:#10262f26}.opts .kg-stress i.aan{background:var(--teal2)}.opts .kg-stress i.s2,.opts .kg-stress i.s3{background:var(--sun)}.opts .kg-stress i.s4,.opts .kg-stress i.s5{background:var(--red)}
