@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-sHhQI5eutseuVWgRDODzYHYkKhJRdpM97bK6oaHjtLg=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-FDLOai08VUpDagCYdC+WnwWLOWPSzsDWcp+xYjycv3g=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -991,7 +991,7 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .r18-open .btn.ghost#opennext{background:transparent;color:#fff;border-color:#fffc}
 .esc-card.v13-good,.v13-call .esc-card.v13-good:disabled,.v13-spoed .esc-card.v13-good:disabled{opacity:1;text-decoration:none;border-color:var(--ok);background:var(--ok-soft);border-bottom-width:4px}
 .v13-veeg{display:grid;gap:10px}.v13-veegn{display:flex;align-items:center;gap:10px;margin:0;font-weight:700}.v13-dots{display:inline-flex;gap:6px}.v13-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.v13-dots i.on{background:var(--teal)}.v13-dots i.now{background:var(--sun);transform:scale(1.25)}
-.v13-veegt{margin:0;font:700 clamp(20px,2.2vw,25px)/1.35 var(--body)}.v13-veegt:focus{outline:none}.v13-veeg .vf-b{font-size:18px}.v13-tikc{padding:18px;border-radius:16px;background:var(--panel);border:2px solid var(--teal);min-height:104px;display:grid;align-content:center}.v13-tikb{display:flex;flex-wrap:wrap;gap:8px}.v13-tikb .btn{flex:1 1 140px;min-height:52px;font-size:17px}.v13-rev{margin:0;font-weight:700}.v13-rev:focus{outline:none}
+.v13-veegt{margin:0;font:700 clamp(20px,2.2vw,25px)/1.35 var(--body)}.v13-veegt:focus{outline:none}.v13-veeg .vf-b{font-size:18px}.v13-tikc{padding:18px;border-radius:16px;background:var(--panel);border:2px solid var(--teal);min-height:104px;display:grid;align-content:center}.v13-tikb{display:flex;flex-wrap:wrap;gap:8px}.v13-tikb .btn{flex:1 1 140px;min-height:52px;font-size:17px}.v13-rev{margin:0;font-weight:700}html.v13 .vl-line{column-gap:14px}html.v13 .vl-here .vl-card{font-size:14px;padding:6px 7px;overflow-wrap:anywhere;hyphens:auto}html.v13 .vl-pin{padding-left:0;padding-right:0;font-size:15px}.v13-rev:focus{outline:none}
 html.v13 .esc-qv .vl-pin{font-size:15px}
 .v13-spo{width:min(100%,560px);margin:0 auto;padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:left;position:relative;z-index:4}.v13-spo p{margin:0}
 .v13-spoed{border:2px solid var(--stop);max-width:860px}.v13-sph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.v13-sph .eyebrow{color:var(--stop)}.v13-sps{display:inline-flex;gap:6px;margin:0}.v13-sps i{width:26px;height:12px;border-radius:6px;background:var(--line)}.v13-sps i.ok{background:var(--ok)}.v13-sps i.no{background:var(--stop)}.v13-sps i.now{background:var(--sun)}.v13-spoed h1{margin:0}
@@ -2664,10 +2664,10 @@ window.E18_LESSON=@@E18_LESSON@@;
   });
   document.addEventListener('change', e => { const x = e.target; if (!V13 || S.view !== 'win' || !S.run || !x || !x.dataset || !x.dataset.v13tick) return; const r = run(); r.v13tick = Object.assign({}, r.v13tick, { [x.dataset.v13tick]: x.checked }); endSave(); });
   // ----- after every render: sticky Controleer, the board's sound switch -----
-  // The time line: the buttons stick only when every card stands on it; before that they would cover the dates (grade of 23 Dec 2026).
+  // The time line: the buttons never stick, they would cover the dates and the cards on the pins; after the last card they are scrolled into view.
   const v13LineOpen = () => { const q = S.view === 'q' && S.run && S.run.q; return v13Ask(q) && ques().layout === 'lijn' && ques().items.some(([i]) => !(q.sorted || {})[i]); };
   function v13After(v) {
-    app.querySelectorAll('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"], [data-act="single-ok"]').forEach(b => { const row = b.closest('.row'); if (!row || row.classList.contains('v13-stick')) return; if (!v13LineOpen()) row.classList.add('v13-stick');
+    app.querySelectorAll('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"], [data-act="single-ok"]').forEach(b => { const row = b.closest('.row'); if (!row || row.classList.contains('v13-stick')) return; if (!(S.view === 'q' && ques().layout === 'lijn')) row.classList.add('v13-stick');
       // Hint next to Controleer: one row less to scroll past, and the hint stays in reach (the cost line stays under the answers)
       const h = row.parentElement && row.parentElement.querySelector(':scope > .row > [data-act="hint"]'); if (h && h.parentElement !== row) { const old = h.parentElement; row.appendChild(h); if (!old.children.length) old.remove(); } });
     // cards with long labels (case 2): the puzzle side gets more room than the document, so a label takes fewer lines
@@ -2782,7 +2782,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function v13Line(kind, v) {
     const q = run().q, Q = ques(); if (!v13Ask(q) || Q.layout !== 'lijn') return; const X = v13LineQ(Q), st = q.ln = VORM.lineState(X, q.ln), mv = VORM.lineAct(X, st, kind, v); q.sorted = st.put; if (!mv) return;
-    const er = document.getElementById('sorterr'); if (er) er.remove(); q.sortErr = false; VORM.lineUpdate(X, st, v13LineO(), mv); if (kind === 'put') v13Snd('tick'); const cr = app.querySelector('.v13-conf'); if (cr) cr.classList.toggle('v13-stick', !v13LineOpen());
+    const er = document.getElementById('sorterr'); if (er) er.remove(); q.sortErr = false; VORM.lineUpdate(X, st, v13LineO(), mv); if (kind === 'put') v13Snd('tick'); const cr = app.querySelector('.v13-conf'); if (cr && kind === 'put' && !v13LineOpen()) setTimeout(() => cr.scrollIntoView({ block: 'nearest' }), RM() ? 0 : 420);
     const f = document.getElementById(kind === 'put' ? 'zls-' + v : 'zlc-' + v); if (f) f.focus({ preventScroll: true }); saveRun();
   }
 
