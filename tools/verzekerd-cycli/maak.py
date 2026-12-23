@@ -130,7 +130,7 @@ def data_js(L):
 
 KOPHTML = '''<!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>{t} · Verzekerd na je 18e · Gok, kijk, doe</title><link rel="icon" href="data:,"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="docent.css"></head><body class="{c}">
 '''
 
