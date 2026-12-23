@@ -179,7 +179,7 @@ test.describe('start en tijdlijn', () => {
     expect(koppen.slice(0, 2)).toEqual(['Nu regelen', 'Deze maand']);
     await expect(page.locator('.tijdlijn > li').first().locator('.taak')).toHaveCount(3);
     await expect(page.locator('.tijdlijn > li').first().locator('.taak').first()).toHaveAttribute('id', 't-stufi-mbo');
-    expect(await page.locator('.tijdlijn > li').nth(1).locator('.taak').count()).toBeGreaterThan(0);
+    expect(await page.locator('.tijdlijn > li:not(.vraag-li)').nth(1).locator('.taak').count()).toBeGreaterThan(0);
     await expect(page.locator('#t-minimumloon h3')).toHaveText('Check of je het minimumloon voor 18 jaar krijgt');
   });
 
@@ -504,7 +504,7 @@ test.describe('synthetische gebruikerstest: drie persona\u2019s', () => {
         zin: document.querySelector('#mijn .klein')?.textContent,
         vandaag: [...document.querySelectorAll('.tijdlijn > li.nu .taak h3')].map(li => li.textContent),
         deadline: document.querySelector('.deadline')?.textContent || '',
-        groepen: [...document.querySelectorAll('.tijdlijn > li')].map(li => ({ kop: li.querySelector('h2').textContent, taken: [...li.querySelectorAll('.taak h3')].map(h => h.textContent) })),
+        groepen: [...document.querySelectorAll('.tijdlijn > li:not(.vraag-li)')].map(li => ({ kop: li.querySelector('h2').textContent, taken: [...li.querySelectorAll('.taak h3')].map(h => h.textContent) })),
         uitleg: [...document.querySelectorAll('#mijn > .uitleg')].map(x => x.textContent),
         aantal: document.querySelectorAll('.taak').length
       }));
@@ -539,7 +539,7 @@ async function speel(page, id, p, basis, extra = async () => ({})) {
     zin: document.querySelector('#mijn .klein')?.textContent,
     vandaag: [...document.querySelectorAll('.tijdlijn > li.nu .taak h3')].map(li => li.textContent),
     deadline: document.querySelector('.deadline')?.textContent || '',
-    groepen: [...document.querySelectorAll('.tijdlijn > li')].map(li => ({ kop: li.querySelector('h2').textContent, taken: [...li.querySelectorAll('.taak h3')].map(h => h.textContent) })),
+    groepen: [...document.querySelectorAll('.tijdlijn > li:not(.vraag-li)')].map(li => ({ kop: li.querySelector('h2').textContent, taken: [...li.querySelectorAll('.taak h3')].map(h => h.textContent) })),
     wanneer: Object.fromEntries([...document.querySelectorAll('.taak')].map(t => [t.id.slice(2), t.querySelector('.wanneer')?.textContent])),
     uitleg: [...document.querySelectorAll('#mijn > .uitleg')].map(x => x.textContent),
     aantal: document.querySelectorAll('.taak').length, hoogte: document.documentElement.scrollHeight

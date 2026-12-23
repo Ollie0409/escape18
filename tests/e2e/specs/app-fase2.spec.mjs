@@ -357,7 +357,8 @@ test.describe('losse testversie in één bestand', () => {
     await f.locator('.tabs a', { hasText: 'Mijn lijst' }).click(); await f.locator('#t-digid h3 a').click(); await expect(f.locator('h1')).toHaveText('DigiD aanvragen');
     await f.locator('#tk-klaar').check();
     await f.locator('a.terug').click(); await expect(f.locator('.voortgang .groot')).toContainText('1 van');
-    await f.locator('.tabs a', { hasText: 'Brieven' }).click(); await f.locator('.tegels a').first().click(); await expect(f.locator('#ag-open')).toBeVisible();
+    await f.locator('.tabs a', { hasText: 'Brieven' }).click(); await f.locator('.tegels a').first().click(); await expect(f.locator('h1')).not.toHaveText('Je kreeg een brief. Wat nu?');
+    await f.locator('.tegels a').first().click(); await expect(f.locator('#ag-open')).toBeVisible(); // afzender, dan de brief
     await f.locator('.nood-link').click(); await expect(f.locator('a[href="tel:113"]').first()).toBeVisible();
     await f.locator('.tabs a', { hasText: 'Mijn lijst' }).click(); await f.locator('.telkop a').click(); await expect(f.locator('#geld')).toBeInViewport();
   }
