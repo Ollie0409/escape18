@@ -1,3 +1,5 @@
+> **VERVALLEN (23 december 2026).** Het fonds vraagt een aanvrager die in België gevestigd is. Niet versturen. Zie `poort1/dossier.md`, deel 4.
+
 # Concept 1: Koning Boudewijnstichting, Fonds Financiële Geletterdheid (niet versturen)
 
 **Aan:** [adres te bevestigen via kbs-frb.be/nl/contact of de oproeppagina van het Fonds Financiële Geletterdheid]

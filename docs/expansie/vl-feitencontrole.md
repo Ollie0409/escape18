@@ -73,3 +73,13 @@ Uitkomst in één zin: alle bedragen en regels kloppen; twee formuleringen waren
 
 - Vóór publicatie: vlaanderen.be zelf openen (Groeipakket, studietoelage, OCMW, leefloon) en de citaten van 11 december bevestigen. De agent kreeg daar "Access Denied" en heeft dat niet omzeild.
 - Of Parentia als bron mag blijven naast vlaanderen.be: het is een door de Vlaamse overheid erkende uitbetaler, maar geen overheidssite. Advies: in de publieke versie vlaanderen.be als hoofdbron, Parentia als tweede bron.
+
+## Aanvulling 23 december 2026 (na de eindreview van les 1)
+
+| Feit in de les | Bron | Citaat | Uitkomst |
+|---|---|---|---|
+| Uren boven 650 tellen per maand, tot 80 uur | [Student at work (RSZ)](https://www.studentatwork.be/nl/urenpakket-en-impact.html) | "Bovenop die 650 uur mag je 80 uur extra per maand werken." (onder Vlaanderen) | Klopt |
+| 650 uur per kalenderjaar | [Start People, regels voor studentenarbeid](https://www.startpeople.be/media/afbfk55m/regels-voor-studentenarbeid-2025-nl.pdf); ook [Securex](https://www.securex.be/nl/lex4you/werkgever/themas/aanwerven-arbeidsovereenkomst/bijzondere-overeenkomsten/onder-welke-voorwaarden-kan-een-student-aan-verminderde-bijdragen-tewerkgesteld-worden) (bijgewerkt 22 januari 2026) | "gedurende 650 uren per kalenderjaar" | Klopt |
+| Een interimkantoor kan een studentenovereenkomst geven | Start People, zelfde document | "moet uitdrukkelijk vermelden dat het gaat over een studentenovereenkomst" | Klopt |
+| Waarom geen flexi-job in de les | [FOD Werkgelegenheid](https://werk.belgie.be/nl/themas/arbeidsovereenkomsten/bijzondere-arbeidsovereenkomsten/flexi-jobarbeidsovereenkomst) | minstens 4/5 van een voltijdse job in het derde kwartaal ervoor (samenvatting) | Past niet bij leerlingen; uit de les |
+| Gsm's in de les, derde graad | [Vlaanderen.be, verbod op slimme apparaten](https://www.vlaanderen.be/onderwijs-en-vorming/wat-mag-en-moet-op-school/afspraken-op-school/verbod-op-gebruik-van-smartphones-en-andere-slimme-apparaten) | verbod geldt voor de derde graad tijdens de lessen (samenvatting) | Leerkrachtentekst aangepast: laptop of Chromebook |

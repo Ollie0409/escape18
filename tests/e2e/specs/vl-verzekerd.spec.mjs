@@ -37,7 +37,7 @@ test('vl-verzekerd: noindex, not listed, same Flemish template, sources official
   await expect(page.locator('#e18-ra-toggle')).toBeVisible();
   const L = await lessonData(page);
   expect(L.title).toBe('Verzekerd voor Vlaanderen');
-  expect(L.lessonVersion).toBe('1.1');
+  expect(L.lessonVersion).toBe('1.2');
   expect(L.teacher.level).toBe('Derde graad secundair onderwijs (Vlaanderen)');
   expect(L.teacher.goal).toContain('eindterm 11.04');
   const srcs = Object.values(L.sources);
@@ -128,7 +128,7 @@ test('vl-verzekerd: no Dutch lesson, Dutch template or other lesson data changed
   const changed = execFileSync('git', ['diff', '--name-only', base], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(Boolean)
     .concat(execFileSync('git', ['ls-files', '--others', '--exclude-standard'], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(Boolean));
   // validate.py: only new allowed keys (level, recallFirst, tab; 23 Dec 2026), no page depends on it
-  const OK = /^(docs\/expansie\/|vl-[a-z0-9-]+\/|tests\/e2e\/|tools\/lesfabriek\/(README\.md|make\.py|validate\.py|vl_[a-z]+\.py|src\/engine\/vl-[a-z0-9-]+\.html\.tpl|src\/lesdata\/vl-[a-z0-9-]+\.json|src\/pages\.json)$)/;
+  const OK = /^(docs\/expansie\/|vl-[a-z0-9-]+\/|tests\/e2e\/|tools\/lesfabriek\/(README\.md|make\.py|validate\.py|vl_[a-z0-9]+\.py|naleesblad\.py|src\/engine\/vl-[a-z0-9-]+\.html\.tpl|src\/lesdata\/vl-[a-z0-9-]+\.json|src\/pages\.json)$)/;
   expect(changed.filter(f => !OK.test(f) && !/(^|\/)__pycache__\//.test(f))).toEqual([]); // __pycache__: local Python cache, never committed
   // in the manifest only the Flemish entries are new or changed: every Dutch page keeps its build version, data and engine
   const was = JSON.parse(execFileSync('git', ['show', base + ':tools/lesfabriek/src/pages.json'], { cwd: REPO, encoding: 'utf8' }));
@@ -144,7 +144,7 @@ test('vl-verzekerd: a pair plays prologue, cases, cabinet 3264, end check and th
   await p.goto(t.link);
   const L = await lessonData(p);
   expect(L.slug).toBe(SLUG);
-  const seen = await playLesson(p, L, { feedback: true, boss: 'play', bossOpts: { stay: false } });
+  const seen = await playLesson(p, L, { boss: 'play', bossOpts: { stay: false } });
   for (const v of ['pro', 'intro', 'recall', 'q', 'lock', 'boss', 'win']) expect(seen, v).toContain(v);
   expect(seen.filter(v => v === 'recall')).toHaveLength(3);
   await expect(p.locator('#app')).toContainText('Eindbaas: het spreekuur');
@@ -180,7 +180,7 @@ test('vl-verzekerd: leerkrachtenscherm in Flemish: leerkracht, verbetersleutel, 
 
 test('vl-verzekerd: leerkrachtenblad.pdf has title, code, sources date and placeholders; privacy page is a concept', async () => {
   const t = execFileSync('pdftotext', ['-q', path.join(REPO, SLUG, 'leerkrachtenblad.pdf'), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
-  for (const s of ['leerkrachtenblad', 'verzekerd voor vlaanderen', '3264', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-verzekerd-v1.1-', 'eindterm 11.04', 'ombudsman van de verzekeringen']) expect(t.toLowerCase(), s).toContain(s);
+  for (const s of ['leerkrachtenblad', 'verzekerd voor vlaanderen', '3264', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-verzekerd-v1.2-', 'eindterm 11.04', 'ombudsman van de verzekeringen']) expect(t.toLowerCase(), s).toContain(s);
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
   expect(t).toContain('Les-build ' + man[SLUG].build); // the sheet belongs to this build of the lesson
   expect(t.toLowerCase()).not.toMatch(/docent/);

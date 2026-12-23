@@ -1,0 +1,611 @@
+[
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].intro",
+  "old": "In de mailbox van Inge: Sam (18) werkt in het weekend in een magazijn. Hij en zijn vrienden willen weten wat hun job doet met het Groeipakket van hun ouders.",
+  "new": "Sam (18) werkt in het weekend in een magazijn. Wat doet zijn job met het Groeipakket van zijn ouders?",
+  "seconds": 3.8
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].rules.lines[0][1]",
+  "old": "Ben je jonger dan 18? Dan heeft werken geen invloed op het Groeipakket. Dat geldt ook in de maand waarin je 18 wordt.",
+  "new": "Tot en met de maand waarin je 18 wordt, heeft werken geen invloed op het Groeipakket.",
+  "seconds": 3.1
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[1].rules.lines[2][1]",
+  "old": "Kom je er niet uit met je rekeningen? Vraag op tijd hulp. Het CAW helpt gratis en vertrouwelijk. Bel 0800 13 500. Ben je tussen 12 en 25? Ook het JAC helpt.",
+  "new": "Lukt betalen niet? Vraag op tijd hulp. Het CAW helpt gratis en vertrouwelijk. Bel 0800 13 500. Tussen 12 en 25 jaar helpt ook het JAC.",
+  "seconds": 2.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].questions[1].task",
+  "old": "Kijk per jongere naar de leeftijd, het soort contract en de uren. Kies dan per regel.",
+  "new": "Kijk naar de leeftijd, het contract en de uren.",
+  "seconds": 2.4
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].remember",
+  "old": "Werk je met een studentenovereenkomst? Kijk je resterende uren na in My Student at work. Bij een gewoon contract tel je je uren per maand.",
+  "new": "Jobstudent? Kijk je resterende uren na in My Student at work. Gewoon contract? Tel je uren per maand.",
+  "seconds": 2.4
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[1].remember",
+  "old": "Tel je open betalingen op en zet de laatste dag in je agenda. Kom je er niet uit? Vraag op tijd hulp: het CAW (gratis, 0800 13 500), het JAC en het OCMW helpen.",
+  "new": "Tel je betalingen op en zet de laatste dag in je agenda. Lukt het niet? Vraag op tijd hulp: CAW (gratis, 0800 13 500), JAC of OCMW.",
+  "seconds": 2.4
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "prologue.story[0]",
+  "old": "Dinsdag 18 mei 2027. Inge werkt aan de infobalie van jeugdhuis De Kaai. Ze helpt jongeren met papieren en geld. Deze week volgt ze een opleiding.",
+  "new": "Dinsdag 18 mei 2027. Inge helpt jongeren aan de infobalie van jeugdhuis De Kaai. Deze week volgt ze een opleiding.",
+  "seconds": 2.1
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[2].intro",
+  "old": "Lien (19) studeert voltijds aan een hogeschool en woont op kot. Haar studietoelage is goedgekeurd. Ze vraagt Inge: moet ik iets regelen bij de mutualiteit, en is mijn toelage genoeg voor de huur?",
+  "new": "Lien (19) studeert voltijds en woont op kot. Ze krijgt een studietoelage. Moet ze iets regelen bij de mutualiteit? En is haar toelage genoeg voor de huur?",
+  "seconds": 2.1
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[3].intro",
+  "old": "Eline (18) gaat in september voltijds studeren en op kot. Vandaag tekent ze haar contract. De verhuurder stuurt meteen een bericht. Ze vraagt Inge: klopt dat wel?",
+  "new": "Eline (18) gaat in september op kot. Vandaag tekent ze haar contract. De verhuurder stuurt meteen een bericht. Klopt dat wel?",
+  "seconds": 2.1
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[1].docs.overzicht.plain",
+  "old": "Betaaldienst: een bedrijf dat de winkel nu betaalt. Jij betaalt later aan dat bedrijf. Laatste dag: de dag waarop je ten laatste betaalt.",
+  "new": "Betaaldienst: een bedrijf dat de winkel nu betaalt. Jij betaalt dat bedrijf later.",
+  "seconds": 1.9
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "prologue.story[1]",
+  "old": "Haar mailbox loopt vol: vier jongeren hebben een vraag over hun studentenjob, hun betalingen, hun mutualiteit en hun kot.",
+  "new": "Vier jongeren mailden haar over hun studentenjob, hun betalingen, hun mutualiteit en hun kot.",
+  "seconds": 1.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].questions[0].prompt",
+  "old": "Sam heeft een studentenovereenkomst met verminderde sociale bijdragen. Hoeveel uur kan hij dit jaar nog zo werken?",
+  "new": "Hoeveel uur kan Sam dit jaar nog werken met verminderde sociale bijdragen?",
+  "seconds": 1.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].questions[0].task",
+  "old": "Tel de uren van Sam in de tabel op. Hoeveel blijft er over van zijn urenpakket?",
+  "new": "Tel zijn uren in de tabel op. Hoeveel blijft er over?",
+  "seconds": 1.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[1].intro",
+  "old": "Mehdi (18) mailt Inge. Hij kocht deze maand drie dingen en betaalt ze later. Hij heeft ook een kredietkaart en een gsm-abonnement. Hij slaapt er slecht van.",
+  "new": "Mehdi (18) kocht drie dingen die hij later betaalt. Hij heeft ook een kredietkaart en een gsm-abonnement. Hij slaapt er slecht van.",
+  "seconds": 1.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[1].v13.stakes",
+  "old": "Wie te laat betaalt, kan hoge kosten krijgen. Zo groeit een kleine rekening.",
+  "new": "Wie te laat betaalt, kan hoge kosten krijgen.",
+  "seconds": 1.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[2].docs.beslissing.lines[2][1]",
+  "old": "Je woont op kot. Je krijgt dus het bedrag voor studenten op kot.",
+  "new": "Je krijgt het bedrag voor studenten op kot.",
+  "seconds": 1.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[2].questions[1].task",
+  "old": "Reken de huur voor 10 maanden uit. Trek dat af van de volledige toelage op kot.",
+  "new": "Trek 10 maanden huur af van de volledige toelage op kot.",
+  "seconds": 1.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "prologue.story[2]",
+  "old": "Jullie nemen haar balie over. Open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot.",
+  "new": "Neem haar balie over en open haar archiefkast voor 00:00. Elke zaak opent één slot.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].v13.example[2]",
+  "old": "Regel 3: een gewoon contract mag tot 80 uur per maand.",
+  "new": "Regel 3: hoogstens 80 uur per maand.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[2].questions[0].task",
+  "old": "Kijk alleen naar wat de regel vraagt. Kies dan per jongere.",
+  "new": "Kijk alleen naar wat de regel vraagt.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[2].remember",
+  "old": "Kijk na hoe jij bij je mutualiteit ingeschreven bent. Reken uit wat je toelage en je kotkosten samen betekenen. De bedragen veranderen elk academiejaar.",
+  "new": "Kijk na hoe jij bij je mutualiteit ingeschreven bent. Vergelijk je toelage met je kotkosten. De bedragen veranderen elk academiejaar.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].rules.lines[2][1]",
+  "old": "Heb je een gewone arbeidsovereenkomst, een gewoon contract? Dan mag je tot 80 uur per maand werken. Meer uren? Dan is er die maand geen recht op het Groeipakket.",
+  "new": "Met een gewoon contract (arbeidsovereenkomst) mag je tot 80 uur per maand werken. Werk je meer? Dan is er die maand geen recht op het Groeipakket.",
+  "seconds": 1.3
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[1].rules.lines[3][1]",
+  "old": "Ook het OCMW van je gemeente geeft advies en begeleiding bij budgetproblemen.",
+  "new": "Ook het OCMW van je gemeente helpt bij budgetproblemen.",
+  "seconds": 1.3
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[2].rules.lines[0][1]",
+  "old": "Ben je jonger dan 25? Dan kun je als kind ten laste van een ouder bij de mutualiteit blijven. Je hoeft daarvoor niet bij die ouder te wonen.",
+  "new": "Ben je jonger dan 25? Dan kun je als kind ten laste van een ouder bij de mutualiteit blijven, ook als je ergens anders woont.",
+  "seconds": 1.3
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[3].docs.huur.plain",
+  "old": "Huurwaarborg: geld dat je aan het begin geeft als zekerheid voor de verhuurder. Je krijgt het terug als alles in orde is.",
+  "new": "Huurwaarborg: geld dat de verhuurder als zekerheid krijgt. Je krijgt het terug als alles in orde is.",
+  "seconds": 1.2
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "prologue.blocks[0][1]",
+  "old": "Wie deze regels kent, verliest geen Groeipakket, betaalt geen te hoge waarborg en weet waar gratis hulp is.",
+  "new": "Je verliest geen Groeipakket, betaalt geen te hoge waarborg en weet waar gratis hulp is.",
+  "seconds": 1.0
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].v13.example[0]",
+  "old": "Bram (20) heeft een gewoon contract in een bakkerij.",
+  "new": "Bram (20) heeft een gewoon contract.",
+  "seconds": 1.0
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[2].rules.lines[1][1]",
+  "old": "Kun je geen persoon ten laste meer zijn? Dan sluit je je zelf aan bij een ziekenfonds.",
+  "new": "Kun je niet ten laste blijven? Dan sluit je je zelf aan bij een ziekenfonds.",
+  "seconds": 0.9
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].v13.stakes",
+  "old": "Te veel uren in één maand? Dan krijgen je ouders die maand geen Groeipakket voor jou.",
+  "new": "Te veel uren in één maand? Dan krijgen je ouders die maand geen Groeipakket.",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[0].v13.example[3]",
+  "old": "Dus: in mei is er geen recht op het Groeipakket.",
+  "new": "Dus: in mei geen recht op het Groeipakket.",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[1].v13.scam.todo",
+  "old": "Niet klikken. Open zelf de app van de betaaldienst en kijk daar wat je moet betalen. Al betaald? Bel meteen je bank.",
+  "new": "Niet klikken. Kijk zelf in de app van de betaaldienst wat je moet betalen. Al betaald? Bel meteen je bank.",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-klaar-voor-18",
+  "path": "rooms[2].docs.mutu.plain",
+  "old": "Mutualiteit: ziekenfonds. Via je mutualiteit krijg je een deel van je zorgkosten terug. Persoon ten laste: je bent verzekerd via iemand anders, bijvoorbeeld een ouder.",
+  "new": "Mutualiteit of ziekenfonds: betaalt een deel van je zorgkosten terug. Persoon ten laste: je bent verzekerd via iemand anders, bijvoorbeeld een ouder.",
+  "seconds": 0.6
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[1].rules.lines[0][1]",
+  "old": "De familiale verzekering betaalt schade die jij of je gezin in het privéleven aan anderen doet. Ook schade door kinderen en dieren van het gezin telt mee.",
+  "new": "De familiale verzekering betaalt schade die jij, je gezin of jullie dieren in het privéleven aan anderen doen.",
+  "seconds": 4.0
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[2].intro",
+  "old": "Robbe (19) woont op kot in Leuven. Hij liet de kraan openstaan en ging naar de les. Zijn kot liep onder water: de vloer en een muur zijn beschadigd. Wie betaalt dat?",
+  "new": "Robbe (19) liet op zijn kot in Leuven de kraan openstaan. De vloer en een muur zijn beschadigd. Wie betaalt dat?",
+  "seconds": 3.8
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[0].docs.gevallen.rows[3][2]",
+  "old": "Trapt in de tuin een bal hard tegen de ruit van de buren. De ruit breekt.",
+  "new": "Trapt een bal door de ruit van de buren.",
+  "seconds": 3.1
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[2].rules.lines[3][1]",
+  "old": "Bij een gewone huurwoning is een brandverzekering verplicht. Ook een kot moet goed verzekerd zijn, zegt Wikifin, een site van de overheid over geld. Kijk in je huurcontract wat jij moet regelen. Vraag aan je verhuurder of ouders: is je kot verzekerd, en door wie?",
+  "new": "Bij een gewone huurwoning is een brandverzekering verplicht. Ook een kot moet goed verzekerd zijn, zegt Wikifin. Kijk in je huurcontract wat jij moet regelen. Vraag aan je verhuurder of ouders: is je kot verzekerd, en door wie?",
+  "seconds": 3.1
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[2].questions[1].task",
+  "old": "Robbe schreef op hoe een kot verzekerd kan zijn. Er staan 2 fouten in. Tik ze aan.",
+  "new": "Er staan 2 fouten in. Tik ze aan.",
+  "seconds": 3.1
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[0].questions[0].task",
+  "old": "Kijk per geval: is er een fout, schade bij een ander en een verband? Alleen dan is iemand aansprakelijk.",
+  "new": "Is er een fout, schade bij een ander en een verband?",
+  "seconds": 2.7
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[3].rules.lines[0][1]",
+  "old": "De ziekteverzekering via je mutualiteit (ziekenfonds) is verplicht. Bij een opname stuurt het ziekenhuis een deel van de factuur rechtstreeks naar je ziekenfonds.",
+  "new": "De ziekteverzekering via je mutualiteit (ziekenfonds) is verplicht. Een deel van je ziekenhuisfactuur gaat rechtstreeks naar je ziekenfonds.",
+  "seconds": 2.2
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[2].questions[0].task",
+  "old": "Lees de mail en regel 1. Wie moet voor de schade opdraaien?",
+  "new": "Lees de mail en regel 1.",
+  "seconds": 2.1
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[3].questions[1].task",
+  "old": "Lees de polis van Lien en regel 2 tot 4. Kies dan per regel.",
+  "new": "Lees de polis en regel 2 tot 4.",
+  "seconds": 2.1
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[0].docs.gevallen.rows[0][2]",
+  "old": "Kijkt op zijn gsm en fietst tegen een geparkeerde auto. Deuk in de deur.",
+  "new": "Kijkt op zijn gsm en fietst tegen een geparkeerde auto.",
+  "seconds": 1.8
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[2].rules.lines[2][1]",
+  "old": "De familiale betaalt geen schade aan iets wat je huurt, dus ook niet aan je kot zelf. Schade aan anderen, zoals een gewonde kotgenoot, kan ze wel dekken als je nog bij je ouders gedomicilieerd bent.",
+  "new": "De familiale betaalt geen schade aan je kot zelf, want dat huur je. Schade aan anderen, zoals een gewonde kotgenoot, kan ze wel dekken als je nog bij je ouders gedomicilieerd bent.",
+  "seconds": 1.8
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[0].intro",
+  "old": "Jonas (18) mailt Inge. Hij en zijn vrienden hadden een drukke week. Er ging van alles stuk. Wie moet de schade betalen?",
+  "new": "Bij Jonas (18) en zijn vrienden ging deze week van alles stuk. Wie moet de schade betalen?",
+  "seconds": 1.7
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "prologue.story[2]",
+  "old": "Jullie nemen haar balie over. Open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot.",
+  "new": "Neem haar balie over en open haar archiefkast voor 00:00. Elke zaak opent één slot.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[0].questions[1].task",
+  "old": "Vier jongeren zijn aansprakelijk. Lees regel 4. Welke schade valt buiten de familiale?",
+  "new": "Lees regel 4. Welke schade valt buiten de familiale?",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[0].remember",
+  "old": "Schade bij iemand anders? Kijk eerst: was er een fout, is er schade, en is er een verband? Niet opletten is ook een fout.",
+  "new": "Schade bij een ander? Kijk: was er een fout, en komt de schade daardoor? Niet opletten is ook een fout.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[1].intro",
+  "old": "Femke (18) woont nog thuis. Haar ouders hebben een familiale verzekering. Na een druk weekend vraagt ze Inge: wat betaalt die verzekering, en wat niet?",
+  "new": "Femke (18) woont nog thuis. Haar ouders hebben een familiale verzekering. Wat betaalt die na een druk weekend, en wat niet?",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[1].questions[0].task",
+  "old": "Zoek de schade in de tabel en de franchise in de polis. Wat betaalt de verzekering?",
+  "new": "Zoek de schade in de tabel en de franchise in de polis.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[2].remember",
+  "old": "Vraag voor je op kot gaat hoe je kot verzekerd is: via je ouders, met een eigen woonverzekering of via de verhuurder. Kijk in je huurcontract wat er staat en of je spullen gedekt zijn.",
+  "new": "Ga je op kot? Vraag hoe het verzekerd is: via je ouders, met een eigen woonverzekering of via de verhuurder. Kijk in je huurcontract en vraag of je spullen gedekt zijn.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[3].remember",
+  "old": "Kies in het ziekenhuis een tweepersoonskamer als je geen supplementen wilt. Je mutualiteit betaalt eerst, een hospitalisatieverzekering daarna. Vragen over je factuur? Vraag het aan je mutualiteit.",
+  "new": "Wil je geen supplementen? Kies een tweepersoonskamer. Je mutualiteit betaalt eerst, een hospitalisatieverzekering daarna. Vragen over je factuur? Vraag het aan je mutualiteit.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[2].docs.mail.plain",
+  "old": "Woonverzekering of brandverzekering: verzekert een woning tegen onder meer brand en waterschade. Huurder: wie een woning of kot huurt.",
+  "new": "Woonverzekering of brandverzekering: verzekert een woning tegen onder meer brand en waterschade.",
+  "seconds": 1.3
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[3].docs.factuur.note",
+  "old": "Verzonnen en korter gemaakt. Een echte factuur heeft meer regels.",
+  "new": "Verzonnen en korter gemaakt.",
+  "seconds": 1.1
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[1].questions[1].items[2][1]",
+  "old": "Femke laat op haar studentenjob een doos glazen van de winkel vallen",
+  "new": "Femke laat op haar studentenjob een doos glazen vallen",
+  "seconds": 1.0
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[1].questions[1].items[3][1]",
+  "old": "Haar vader rijdt met de auto tegen de brievenbus van de buren",
+  "new": "Haar vader rijdt met de auto tegen een brievenbus",
+  "seconds": 1.0
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[3].intro",
+  "old": "Lien (18) brak haar enkel bij het sporten. Ze lag 3 dagen in het ziekenhuis, op een eenpersoonskamer. Nu is de factuur er. Lien heeft daarnaast een hospitalisatieverzekering.",
+  "new": "Lien (18) brak haar enkel en lag 3 dagen in het ziekenhuis, op een eenpersoonskamer. Nu is de factuur er. Lien heeft daarnaast een hospitalisatieverzekering.",
+  "seconds": 1.0
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[2].docs.mail.lines[2][1]",
+  "old": "Ik heb een woonverzekering voor het gebouw. Kijk jij na hoe jij verzekerd bent?",
+  "new": "Ik heb een woonverzekering voor het gebouw. Hoe ben jij verzekerd?",
+  "seconds": 1.0
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[0].docs.gevallen.rows[4][2]",
+  "old": "Laat zijn eigen gsm vallen. Het scherm is stuk.",
+  "new": "Laat zijn eigen gsm vallen. Scherm stuk.",
+  "seconds": 0.9
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "prologue.story[1]",
+  "old": "Haar mailbox loopt vol: vier jongeren hebben schade of een rekening van het ziekenhuis. Wie betaalt wat?",
+  "new": "Vier jongeren mailden haar over schade of een rekening van het ziekenhuis. Wie betaalt wat?",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "prologue.blocks[0][1]",
+  "old": "Wie dit weet, betaalt geen schade die een verzekering draagt, en geen supplement dat niet hoeft.",
+  "new": "Je betaalt geen schade die een verzekering draagt, en geen supplement dat niet hoeft.",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[1].docs.polis.plain",
+  "old": "Polis: het contract van een verzekering. Franchise of vrijstelling: het deel van de schade dat je zelf betaalt. Jaarpremie: wat je elk jaar voor de verzekering betaalt.",
+  "new": "Polis: het contract van een verzekering. Franchise of vrijstelling: het deel van de schade dat je zelf betaalt. Jaarpremie: wat je elk jaar betaalt.",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[1].questions[1].items[4][1]",
+  "old": "Op vakantie in een gehuurd huisje springt haar broer een bed kapot",
+  "new": "Haar broer springt een bed kapot in een gehuurd vakantiehuisje",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "prologue.story[0]",
+  "old": "Vrijdag 18 juni 2027. Inge werkt aan de infobalie van jeugdhuis De Kaai. Vandaag is ze op cursus.",
+  "new": "Vrijdag 18 juni 2027. Inge van de infobalie van jeugdhuis De Kaai is vandaag op cursus.",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[0].v13.example[0]",
+  "old": "Fien (18) zet haar fiets slordig tegen een gevel. De fiets valt op een step.",
+  "new": "Fien (18) zet haar fiets slordig weg. De fiets valt op een step.",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-verzekerd",
+  "path": "rooms[2].v13.example[2]",
+  "old": "Jade belt en vraagt het na. De polis dekt haar kot.",
+  "new": "Jade vraagt het na: de polis dekt haar kot.",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[0].questions[1].prompt",
+  "old": "Ines is 19. Haar pakket is op in oktober. Dit is haar plan voor november. Is er die maand recht op het Groeipakket?",
+  "new": "Ines (19) heeft in oktober haar pakket op. Is er in november recht op het Groeipakket?",
+  "seconds": 2.4
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[2].rules.lines[0][1]",
+  "old": "Werk je als jobstudent binnen je 650 uur? Dan gaat er alleen een solidariteitsbijdrage van je brutoloon af: 2,71 procent.",
+  "new": "Binnen je 650 uur gaat er alleen een solidariteitsbijdrage van je brutoloon af: 2,71 procent.",
+  "seconds": 2.2
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[0].questions[0].task",
+  "old": "Tel de uren die Ines echt werkte. Hoeveel blijft er over van haar pakket?",
+  "new": "Tel alleen de uren die Ines echt werkte.",
+  "seconds": 2.1
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[0].intro",
+  "old": "Ines (19) werkt als jobstudent in een supermarkt en een tearoom. Ze wil dit jaar nog veel werken. Ze vraagt Inge: hoeveel uur heb ik nog?",
+  "new": "Ines (19) is jobstudent in een supermarkt en een tearoom. Ze vraagt Inge: hoeveel uur heb ik dit jaar nog?",
+  "seconds": 2.1
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[3].intro",
+  "old": "Vier vrienden kregen een brief over de belastingen. Ze werkten in 2026 als jobstudent. Wie moet betalen? En wat merken hun ouders?",
+  "new": "Vier vrienden werkten in 2026 als jobstudent. Wie moet belastingen betalen? En wat merken hun ouders?",
+  "seconds": 2.1
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[1].rules.lines[0][1]",
+  "old": "Een studentenovereenkomst staat op papier. Jij en je werkgever tekenen ze ten laatste op het moment dat je begint. Je krijgt zelf een exemplaar. Is er geen contract op papier? Dan mag jij op elk moment stoppen.",
+  "new": "Een studentenovereenkomst staat op papier. Jij en je werkgever tekenen ze ten laatste op het moment dat je begint. Je krijgt zelf een exemplaar. Geen contract op papier? Dan mag jij altijd stoppen.",
+  "seconds": 1.8
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[1].rules.lines[3][1]",
+  "old": "Stop je later? Dan is er een opzegtermijn. Werk je er hoogstens 1 maand: 1 dag. Werk je er langer: 3 dagen. De termijn begint op de maandag na de week waarin je het zegt. Wil je werkgever dat jij stopt? Dan is zijn termijn langer: 3 of 7 dagen.",
+  "new": "Stop je later? Dan is er een opzegtermijn. Werk je er hoogstens 1 maand: 1 dag. Werk je er langer: 3 dagen. De termijn begint op de maandag na de week waarin je het zegt. Zegt je werkgever op? Dan is het 3 of 7 dagen.",
+  "seconds": 1.8
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[2].rules.lines[3][1]",
+  "old": "Een wettelijke feestdag tijdens je contract krijg je betaald. Vakantiegeld krijg je niet als je alleen de solidariteitsbijdrage betaalt. Er bestaat een minimumloon. Hoeveel dat is, hangt af van je sector en je leeftijd.",
+  "new": "Een wettelijke feestdag tijdens je contract krijg je betaald. Met alleen de solidariteitsbijdrage krijg je geen vakantiegeld. Er bestaat een minimumloon: dat hangt af van je sector en je leeftijd.",
+  "seconds": 1.8
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[2].v13.stakes",
+  "old": "Een fout op je loonbrief kost je elke maand geld, als je het niet ziet.",
+  "new": "Een fout op je loonbrief kost je elke maand geld.",
+  "seconds": 1.7
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "prologue.story[0]",
+  "old": "Maandag 5 juli 2027. De zomervakantie is begonnen. Inge werkt aan de infobalie van jeugdhuis De Kaai, maar vandaag volgt ze een opleiding.",
+  "new": "Maandag 5 juli 2027. Inge werkt aan de infobalie van jeugdhuis De Kaai, maar vandaag volgt ze een opleiding.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "prologue.story[2]",
+  "old": "Jullie nemen haar balie over. Open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot.",
+  "new": "Neem haar balie over en open haar archiefkast voor 00:00. Elke zaak opent één slot.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[1].questions[1].task",
+  "old": "Kijk hoelang ze er al werken. Kies dan per persoon.",
+  "new": "Kijk hoelang ze er al werken.",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[2].intro",
+  "old": "Milan (18) werkte in mei 80 uur als jobstudent in een magazijn. In Student at work heeft hij nog 420 uur. Nu heeft hij zijn loonbrief. Klopt wat eraf gaat?",
+  "new": "Milan (18) werkte in mei 80 uur als jobstudent in een magazijn. Hij heeft nog 420 uur over. Klopt wat er van zijn loon af gaat?",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[2].questions[1].prompt",
+  "old": "In juni werkte Milan in een café. Hij zit nog altijd binnen zijn 650 uur. Wat klopt niet op deze loonbrief?",
+  "new": "In juni werkte Milan in een café, binnen zijn 650 uur. Wat klopt niet op deze loonbrief?",
+  "seconds": 1.4
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[2].questions[0].task",
+  "old": "Milan zit nog binnen zijn 650 uur. Reken uit wat eraf gaat. Trek dat af van zijn brutoloon.",
+  "new": "Reken uit wat eraf gaat binnen zijn 650 uur. Trek dat af van zijn brutoloon.",
+  "seconds": 1.0
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[1].recall.q",
+  "old": "Ines werkt als jobstudent in een supermarkt en een tearoom. Hoeveel uur heeft ze per jaar in totaal?",
+  "new": "Ines werkt als jobstudent op twee plaatsen. Hoeveel uur heeft ze per jaar in totaal?",
+  "seconds": 1.0
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[3].rules.lines[3][1]",
+  "old": "De bedragen zijn bruto, na aftrek van de sociale bijdragen. Ze gelden als je alleen loon als jobstudent hebt. Elk jaar zijn er nieuwe bedragen. Ter vergelijking: 650 uur aan € 15 per uur is € 9.750. Dan blijf je onder de twee grenzen.",
+  "new": "De bedragen zijn bruto, na aftrek van de sociale bijdragen, als je alleen loon als jobstudent hebt. Elk jaar zijn er nieuwe bedragen. Ter vergelijking: 650 uur aan € 15 per uur is € 9.750. Dan blijf je onder de twee grenzen.",
+  "seconds": 0.9
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[0].rules.lines[3][1]",
+  "old": "Ben je 18 of ouder? Tel dan per maand op: uren als jobstudent na de 650 en uren met een gewoon contract. Is dat samen meer dan 80? Dan is er die maand geen recht op het Groeipakket. Je loon speelt geen rol.",
+  "new": "Vanaf 18 jaar tel je per maand op: uren als jobstudent na de 650 en uren met een gewoon contract. Is dat samen meer dan 80? Dan is er die maand geen recht op het Groeipakket. Je loon speelt geen rol.",
+  "seconds": 0.9
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[2].rules.lines[1][1]",
+  "old": "Is je pakket op? Dan betaal je de gewone sociale bijdragen, meestal 13,07 procent. Er kan ook bedrijfsvoorheffing af gaan. Dat is een voorschot op de belastingen.",
+  "new": "Is je pakket op? Dan betaal je de gewone sociale bijdragen, meestal 13,07 procent. Er kan ook bedrijfsvoorheffing af gaan: een voorschot op de belastingen.",
+  "seconds": 0.9
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[1].v13.example[0]",
+  "old": "Mats start maandag in een fietsenwinkel. Zijn baas geeft hem een blad.",
+  "new": "Mats start maandag in een fietsenwinkel en krijgt een blad.",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[1].v13.example[1]",
+  "old": "Taken, uren en loon staan erop. Begin- en einddatum ook.",
+  "new": "Taken, uren, loon, begin- en einddatum staan erop.",
+  "seconds": 0.7
+ },
+ {
+  "lesson": "vl-studentenjob",
+  "path": "rooms[3].docs.loon.plain",
+  "old": "Belastingaangifte: elk jaar geef je aan de overheid door wat je verdiende. Ten laste: je ouders zorgen voor jou en betalen daardoor minder belastingen. Fiche: een overzicht van wat je bij een werkgever verdiende.",
+  "new": "Belastingaangifte: je geeft elk jaar aan de overheid door wat je verdiende. Ten laste: je ouders zorgen voor jou en betalen daardoor minder belastingen. Fiche: wat je bij een werkgever verdiende.",
+  "seconds": 0.6
+ }
+]

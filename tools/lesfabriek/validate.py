@@ -228,7 +228,8 @@ def validate(path):
     if plan:
         esc = next((p for p in plan if p.get('title') == 'Escape' and 'to' in p), None)  # audit 4 Dec block 2: escape 22 minutes
         if not any('at' in p and (not esc or p['at'] == esc['to']) for p in plan): add('ERROR', 'teacher.plan has no stop block at the end of the escape')
-        if esc and esc['to'] - esc['from'] > 22: add('ERROR', f"escape is {esc['to'] - esc['from']} minutes (audit: 22)")
+        lim = 25 if L.get('v13') else 22  # v1.3 form (four cases with examples): Route 18 and Verzekerd run 24; time model of 23 Dec 2026 (docs/expansie/tijdmodel.md)
+        if esc and esc['to'] - esc['from'] > lim: add('ERROR', f"escape is {esc['to'] - esc['from']} minutes (limit: {lim})")
         cov = set()
         for p in plan:
             if 'from' in p: cov |= set(range(p['from'], p['to']))

@@ -12,23 +12,23 @@
   "A": [
    {
     "id": "A1",
-    "prompt": "Robin is jobstudent bij twee werkgevers. Dit jaar werkte hij 300 uur bij de ene en 200 uur bij de andere. Hoeveel uur heeft hij nog?",
+    "prompt": "Robin is jobstudent. Dit jaar werkte hij 300 uur in een winkel. Hij kreeg ook 16 uur betaald voor twee feestdagen. In december vorig jaar werkte hij 40 uur. Hoeveel uur heeft hij nog?",
     "options": [
      [
       "a",
-      "Nog 350 uur"
+      "Nog 310 uur"
      ],
      [
       "b",
-      "Nog 150 uur"
+      "Nog 350 uur"
      ],
      [
       "c",
-      "Nog 450 uur"
+      "Nog 334 uur"
      ],
      [
       "d",
-      "Nog 650 uur"
+      "Nog 294 uur"
      ]
     ],
     "correct": "b"
@@ -70,7 +70,7 @@
      ],
      [
       "c",
-      "Hij krijgt vanaf dan geen loon meer"
+      "Hij betaalt vanaf dan dubbel zoveel belastingen"
      ],
      [
       "d",
@@ -130,23 +130,23 @@
   "B": [
    {
     "id": "B1",
-    "prompt": "Fleur werkte dit jaar als jobstudent 250 uur in een winkel en 220 uur in een café. Hoeveel uur heeft ze nog?",
+    "prompt": "Fleur is jobstudent. Dit jaar werkte ze 250 uur in een café. Ze kreeg ook 8 uur betaald voor een ziektedag. In december vorig jaar werkte ze 30 uur. Hoeveel uur heeft ze nog?",
     "options": [
      [
       "a",
-      "Nog 400 uur"
+      "Nog 392 uur"
      ],
      [
       "b",
-      "Nog 430 uur"
+      "Nog 370 uur"
      ],
      [
       "c",
-      "Nog 650 uur"
+      "Nog 362 uur"
      ],
      [
       "d",
-      "Nog 180 uur"
+      "Nog 400 uur"
      ]
     ],
     "correct": "d"
@@ -169,7 +169,7 @@
      ],
      [
       "d",
-      "Dat mag niet: hij moet zelf een contract schrijven"
+      "Dat mag niet: zijn ouders moesten eerst nog tekenen"
      ]
     ],
     "correct": "c"
@@ -251,7 +251,7 @@
    "id": "z1-uren",
    "title": "De urenteller",
    "where": "mail van Ines, maandag 5 juli 2027",
-   "intro": "Ines (19) werkt als jobstudent in een supermarkt en een tearoom. Ze wil in de zomer nog veel werken. Ze vraagt Inge: hoeveel uur heb ik nog?",
+   "intro": "Ines (19) is jobstudent in een supermarkt en een tearoom. Ze vraagt Inge: hoeveel uur heb ik dit jaar nog?",
    "docs": {
     "uren": {
      "type": "table",
@@ -285,7 +285,7 @@
       ]
      ],
      "note": "Verzonnen.",
-     "plain": "Urenpakket: de uren waarop een jobstudent minder sociale bijdragen betaalt. Kalenderjaar: van 1 januari tot 31 december."
+     "plain": "Urenpakket: de uren waarop een jobstudent minder sociale bijdragen betaalt. Kalenderjaar: van 1 januari tot 31 december. Attest: een papier dat iets bewijst."
     },
     "plan": {
      "type": "table",
@@ -332,7 +332,7 @@
      ],
      [
       "r4",
-      "Ben je 18 of ouder? Tel dan per maand op: uren als jobstudent na de 650 en uren met een gewoon contract. Is dat samen meer dan 80? Dan is er die maand geen recht op het Groeipakket. Je loon speelt geen rol."
+      "Vanaf 18 jaar tel je per maand op: uren als jobstudent na de 650 en uren met een gewoon contract. Is dat samen meer dan 80? Dan is er die maand geen recht op het Groeipakket. Je loon speelt geen rol."
      ]
     ]
    },
@@ -360,7 +360,7 @@
       "rszStudent",
       "sawUren"
      ],
-     "task": "Tel de uren die Ines echt werkte. Hoeveel blijft er over van haar pakket?",
+     "task": "Tel alleen de uren die Ines echt werkte.",
      "consequence": "Ines vraagt te weinig of te veel uren aan haar baas.",
      "level": 1
     },
@@ -371,7 +371,7 @@
      "docs": [
       "plan"
      ],
-     "prompt": "Ines is 19. Haar pakket is op in oktober. Dit is haar plan voor november. Is er die maand recht op het Groeipakket?",
+     "prompt": "Ines (19) heeft in oktober haar pakket op. Is er in november recht op het Groeipakket?",
      "options": [
       [
        "a",
@@ -540,7 +540,7 @@
     "lines": [
      [
       "r1",
-      "Een studentenovereenkomst staat op papier. Jij en je werkgever tekenen ze ten laatste op het moment dat je begint. Je krijgt zelf een exemplaar."
+      "Een studentenovereenkomst staat op papier. Jij en je werkgever tekenen ze ten laatste op het moment dat je begint. Je krijgt zelf een exemplaar. Geen contract op papier? Dan mag jij altijd stoppen."
      ],
      [
       "r2",
@@ -552,7 +552,7 @@
      ],
      [
       "r4",
-      "Stop je later? Dan is er een opzegtermijn. Werk je er hoogstens 1 maand: 1 dag. Werk je er langer: 3 dagen. De termijn begint op de maandag na de week waarin je het zegt."
+      "Stop je later? Dan is er een opzegtermijn. Werk je er hoogstens 1 maand: 1 dag. Werk je er langer: 3 dagen. De termijn begint op de maandag na de week waarin je het zegt. Zegt je werkgever op? Dan is het 3 of 7 dagen."
      ]
     ]
    },
@@ -615,7 +615,7 @@
      "type": "sort",
      "docs": [],
      "prompt": "Deze jobstudenten willen zelf stoppen. Hoe lang is hun opzegtermijn?",
-     "task": "Kijk hoelang ze er al werken. Kies dan per persoon.",
+     "task": "Kijk hoelang ze er al werken.",
      "buckets": [
       [
        "nu",
@@ -667,7 +667,7 @@
       "fodStudent",
       "sawJob"
      ],
-     "consequence": "Wie zomaar wegblijft, krijgt ruzie met zijn werkgever.",
+     "consequence": "Wie zomaar wegblijft, houdt zich niet aan zijn contract.",
      "sheet": "Geen: Yana. 1 dag: Cato. 3 dagen: Bilal en Daan.",
      "level": 2
     },
@@ -732,7 +732,7 @@
    "icon": "pen",
    "remember": "Teken voor je begint en bewaar je eigen exemplaar. Kijk na: begin en einde, uren en loon.",
    "recall": {
-    "q": "Ines werkt als jobstudent in een supermarkt en een tearoom. Hoeveel uur heeft ze per jaar in totaal?",
+    "q": "Ines werkt als jobstudent op twee plaatsen. Hoeveel uur heeft ze per jaar in totaal?",
     "options": [
      [
       "a",
@@ -762,65 +762,18 @@
    "v13": {
     "stakes": "Zonder einddatum en loon op papier weet Yana niet waar ze recht op heeft.",
     "example": [
-     "Mats start maandag in een fietsenwinkel. Zijn baas geeft hem een blad.",
-     "Taken, uren en loon staan erop. Begin- en einddatum ook.",
+     "Mats start maandag in een fietsenwinkel en krijgt een blad.",
+     "Taken, uren, loon, begin- en einddatum staan erop.",
      "Regel 1: ze tekenen allebei voor hij begint.",
      "Dus: dit is in orde. Mats bewaart zijn exemplaar."
-    ],
-    "scam": {
-     "title": "Pas op: een droomjob in je mailbox",
-     "lead": "Yana stuurt een mail door: 'Deze job betaalt beter. Zal ik dit doen?'",
-     "task": "Tik de 3 tekens van nep aan.",
-     "stamp": "Oefening: dit is een nepmail. Jobteam Kust bestaat niet.",
-     "parts": [
-      [
-       "from",
-       "Van: Jobteam Kust <jobteam-kust@gmail.com>",
-       true,
-       "Een echt bedrijf mailt meestal vanaf een eigen adres, niet vanaf Gmail.",
-       ""
-      ],
-      [
-       "subj",
-       "Onderwerp: Studentenjob aan zee",
-       false,
-       "Kan in een echte mail ook staan.",
-       ""
-      ],
-      [
-       "meteen",
-       "Je bent aangenomen! Een gesprek is niet nodig.",
-       true,
-       "Een job krijgen zonder gesprek is een teken van nep.",
-       ""
-      ],
-      [
-       "uren",
-       "Je werkt in het weekend, van 10 tot 16 uur.",
-       false,
-       "Gewone uren voor een studentenjob.",
-       ""
-      ],
-      [
-       "betaal",
-       "Betaal eerst € 40 voor je badge.",
-       true,
-       "Betaal nooit geld om een job te krijgen.",
-       ""
-      ]
-     ],
-     "todo": "Niet betalen en niets invullen. Zoek het bedrijf zelf op en kijk of de job op hun eigen site staat.",
-     "sources": [
-      "politieJob"
-     ]
-    }
+    ]
    }
   },
   {
    "id": "z3-loon",
    "title": "De loonbrief",
    "where": "mail van Milan, maandag 5 juli 2027",
-   "intro": "Milan (18) werkte in mei 80 uur als jobstudent in een magazijn. Nu heeft hij zijn loonbrief. Klopt wat eraf gaat?",
+   "intro": "Milan (18) werkte in mei 80 uur als jobstudent in een magazijn. Hij heeft nog 420 uur over. Klopt wat er van zijn loon af gaat?",
    "docs": {
     "loon": {
      "type": "table",
@@ -846,11 +799,6 @@
        "l3",
        "Brutoloon",
        "€ 1.000"
-      ],
-      [
-       "l4",
-       "Uren in het pakket nog over",
-       "420"
       ]
      ],
      "note": "Verzonnen en korter gemaakt.",
@@ -862,11 +810,11 @@
     "lines": [
      [
       "r1",
-      "Werk je als jobstudent binnen je 650 uur? Dan gaat er alleen een solidariteitsbijdrage van je brutoloon af: 2,71 procent."
+      "Binnen je 650 uur gaat er alleen een solidariteitsbijdrage van je brutoloon af: 2,71 procent."
      ],
      [
       "r2",
-      "Is je pakket op? Dan betaal je de gewone sociale bijdragen, meestal 13,07 procent. Er kan ook bedrijfsvoorheffing af gaan. Dat is een voorschot op de belastingen."
+      "Is je pakket op? Dan betaal je de gewone sociale bijdragen, meestal 13,07 procent. Er kan ook bedrijfsvoorheffing af gaan: een voorschot op de belastingen."
      ],
      [
       "r3",
@@ -874,7 +822,7 @@
      ],
      [
       "r4",
-      "Een wettelijke feestdag tijdens je contract krijg je betaald. Vakantiegeld krijg je niet als je alleen de solidariteitsbijdrage betaalt."
+      "Een wettelijke feestdag tijdens je contract krijg je betaald. Met alleen de solidariteitsbijdrage krijg je geen vakantiegeld. Er bestaat een minimumloon: dat hangt af van je sector en je leeftijd."
      ]
     ]
    },
@@ -916,7 +864,7 @@
       "sawLoon",
       "rszSolid"
      ],
-     "task": "Milan zit nog binnen zijn 650 uur. Reken uit wat eraf gaat. Trek dat af van zijn brutoloon.",
+     "task": "Reken uit wat eraf gaat binnen zijn 650 uur. Trek dat af van zijn brutoloon.",
      "consequence": "Milan denkt dat zijn baas te weinig betaalde. Of hij ziet een echte fout niet.",
      "level": 1
     },
@@ -925,7 +873,7 @@
      "short": "Fouten op de loonbrief",
      "type": "spot",
      "docs": [],
-     "prompt": "In juni werkte Milan in een café. Hij zit nog altijd binnen zijn 650 uur. Wat klopt niet op deze loonbrief?",
+     "prompt": "In juni werkte Milan in een café, binnen zijn 650 uur. Wat klopt niet op deze loonbrief?",
      "task": "Er staan 2 fouten in. Tik ze aan.",
      "head": {
       "kind": "notitie",
@@ -997,7 +945,7 @@
       "sawLoon"
      ],
      "task": "Reken met het procent voor gewone bijdragen. Een antwoord met een komma mag.",
-     "consequence": "Wie dit niet weet, schrikt in het najaar van zijn loon.",
+     "consequence": "Wie dit niet weet, schrikt in het najaar van zijn loon. Met de gewone bijdragen bouw je wel rechten op, zoals vakantiegeld.",
      "level": 3
     }
    ],
@@ -1035,7 +983,7 @@
     "Waarom betaal je als jobstudent minder sociale bijdragen dan een gewone werknemer?"
    ],
    "v13": {
-    "stakes": "Een fout op je loonbrief kost je elke maand geld, als je het niet ziet.",
+    "stakes": "Een fout op je loonbrief kost je elke maand geld.",
     "example": [
      "Sofie verdient € 100 bruto. Haar pakket is nog niet op.",
      "Regel 1: er gaat 2,71 procent af.",
@@ -1048,7 +996,7 @@
    "id": "z4-belasting",
    "title": "Belastingen en je ouders",
    "where": "mail van vier vrienden, maandag 5 juli 2027",
-   "intro": "Vier vrienden kregen een brief over de belastingen. Ze werkten in 2026 als jobstudent. Wie moet betalen? En wat merken hun ouders?",
+   "intro": "Vier vrienden werkten in 2026 als jobstudent. Wie moet belastingen betalen? En wat merken hun ouders?",
    "docs": {
     "loon": {
      "type": "table",
@@ -1081,8 +1029,8 @@
        "€ 2.300"
       ]
      ],
-     "note": "Verzonnen. Ze hebben geen ander inkomen.",
-     "plain": "Belastingaangifte: elk jaar geef je aan de overheid door wat je verdiende. Ten laste: je ouders zorgen voor jou en betalen daardoor minder belastingen."
+     "note": "Verzonnen. Ze hebben geen ander inkomen. Amira en Kaat werkten het hele jaar door, ook na hun 650 uur.",
+     "plain": "Belastingaangifte: je geeft elk jaar aan de overheid door wat je verdiende. Ten laste: je ouders zorgen voor jou en betalen daardoor minder belastingen. Fiche: wat je bij een werkgever verdiende."
     }
    },
    "rules": {
@@ -1102,7 +1050,7 @@
      ],
      [
       "r4",
-      "De bedragen zijn bruto, na aftrek van de sociale bijdragen. Ze gelden als je alleen loon als jobstudent hebt. Elk jaar zijn er nieuwe bedragen."
+      "De bedragen zijn bruto, na aftrek van de sociale bijdragen, als je alleen loon als jobstudent hebt. Elk jaar zijn er nieuwe bedragen. Ter vergelijking: 650 uur aan € 15 per uur is € 9.750. Dan blijf je onder de twee grenzen."
      ]
     ]
    },
@@ -1350,7 +1298,7 @@
  "teacher": {
   "level": "Derde graad secundair onderwijs (Vlaanderen)",
   "audience": [
-   "Voor de derde graad secundair onderwijs (5e en 6e jaar), alle finaliteiten. Bruikbaar in economie, PAV, burgerschap, leerlingenbegeleiding of een projectles, het liefst voor de zomervakantie. Vier zaken: de urenteller, het contract, de loonbrief, belastingen en je ouders. Deed de klas al \"Klaar voor 18\"? Dan is het Groeipakket in zaak 1 herhaling, met nieuwe gevallen.",
+   "Voor de derde graad secundair onderwijs (5de en 6de jaar), alle finaliteiten. Bruikbaar in economie, PAV, burgerschap, leerlingenbegeleiding of een projectles, het liefst voor de zomervakantie. Vier zaken: de urenteller, het contract, de loonbrief, belastingen en je ouders. Deed de klas al \"Klaar voor 18\"? Dan is het Groeipakket in zaak 1 herhaling, met nieuwe gevallen. Doe je beide lessen in één klas? Gebruik de voor-en-nameting dan maar bij één van de twee. De les duurt 45 minuten en past in een lesuur van 50 minuten.",
    "Gecontroleerd op 23 december 2026 bij officiële Belgische en Vlaamse bronnen (RSZ en Student at work, FOD Werkgelegenheid, Vlaanderen.be, Groeipakket, Wikifin van de FSMA, politie.be). De personen, het jeugdhuis, de werkgevers, de loonbrieven, het contract en de nepmails zijn verzonnen.",
    "Dit is een Vlaamse demoversie. Ze is nog niet getest in een klas en niet openbaar. Een Vlaamse leerkracht leest de taal nog na. De les stuurt niets: geen antwoorden, geen namen."
   ],
@@ -1360,7 +1308,7 @@
     "from": 0,
     "to": 2,
     "title": "Klassikale start",
-    "text": "Laat de duo's hun gsm of laptop alvast pakken en de link openen. Stel een open vraag, bijvoorbeeld: wat moet je weten voor je aan een studentenjob begint? Noem nog geen regel: die komen na de startcheck. Vraag niet wie al werkt. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
+    "text": "Laat de duo's hun laptop alvast pakken en de link openen. Stel een open vraag, bijvoorbeeld: wat moet je weten voor je aan een studentenjob begint? Noem nog geen regel: die komen na de startcheck. Vraag niet wie al werkt. Loopt het inloggen op minuut 4 nog? Sla deze klassikale start dan over."
    },
    {
     "from": 2,
@@ -1378,7 +1326,7 @@
     "from": 6,
     "to": 28,
     "title": "Escape",
-    "text": "Start de klastimer van 22 minuten. Eerst een korte proloog, dan vier zaken. Elke zaak begint met een uitgewerkt voorbeeld en geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van de checklist. Op het bord staat per zaak een richttijd. Na zaak 2 tikt elk duo de tekens van een nepmail aan. Snelle duo's krijgen vanzelf bonuspuzzels. Kast open? Dan eerst de eindcheck en daarna de eindbaas: snelle vragen tegen de klok, 2 tot 4 minuten. Elke ster geeft 5 seconden starttijd."
+    "text": "Start de klastimer van 22 minuten. Eerst een korte proloog, dan vier zaken. Elke zaak begint met een uitgewerkt voorbeeld en geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van de checklist. Op het bord staat per zaak een richttijd. Snelle duo's krijgen vanzelf bonuspuzzels. Kast open? Dan eerst de eindcheck en daarna de eindbaas: snelle vragen tegen de klok, 2 tot 4 minuten. Elke ster geeft 5 seconden starttijd."
    },
    {
     "at": 28,
@@ -1411,8 +1359,8 @@
    }
   ],
   "materials": [
-   "een gsm, laptop of Chromebook per duo",
-   "een digibord of beamer voor de klastimer",
+   "een laptop of Chromebook per duo (een gsm alleen als je school dat voor deze les toelaat)",
+   "een digitaal bord of beamer voor de klastimer",
    "1 papiertje \"Mijn overzicht\" per leerling (vooraf afgedrukt, als je het gebruikt)",
    "het leerkrachtenblad (pdf) met de verbetersleutel"
   ],
@@ -1431,6 +1379,10 @@
    {
     "q": "Zijn de bedragen actueel?",
     "a": "Elke regel heeft een bron en een datum (23 december 2026). De twee belastinggrenzen gelden voor loon van 2026, dus voor de aangifte van 2027. De bedragen voor loon van 2027 waren er nog niet. Het pakket van 650 uur en de 2,71 procent gelden ook in 2027, tenzij de wet verandert. Kijk na 31 augustus 2027 alles opnieuw na."
+   },
+   {
+    "q": "Wikifin zegt dat je niet meer dan 650 uur mag werken. Wie heeft gelijk?",
+    "a": "De RSZ voert de regel uit en schrijft op studentatwork.be dat meer werken mag, met de gewone sociale bijdragen. De les volgt de RSZ (gelezen op 23 december 2026)."
    },
    {
     "q": "Geldt dit ook voor leerlingen in duaal leren?",
@@ -1558,12 +1510,12 @@
     [
      "",
      "Nabespreking: vier stellingen",
-     "Stelling 2 klopt, de andere drie kloppen niet. 1: het pakket geldt voor alle werkgevers samen. 2: ten laatste tekenen als je begint. 3: je mag verder werken, maar je betaalt meer bijdragen en telt je uren per maand. 4: iedereen doet een aangifte."
+     "Stelling 2 klopt, de andere drie kloppen niet. 1: het pakket geldt voor alle werkgevers samen. 2: ten laatste tekenen als je begint. 3: je mag verder werken, maar je betaalt meer bijdragen en telt je uren per maand. Let op: Wikifin schrijft dat je in geen geval meer dan 650 uur mag werken; de RSZ (Student at work) schrijft dat het mag. De les volgt de RSZ. 4: iedereen doet een aangifte."
     ]
    ],
-   "after": "Start- en eindcheck vorm A: A1 Nog 150 uur; A2 Dat mag niet: ze tekent ten laatste bij de start; A3 Hij betaalt vanaf dan de gewone sociale bijdragen; A4 Ja, ook als ze geen belastingen moet betalen. Vorm B: B1 Nog 180 uur; B2 Dat mag niet: zijn contract moest al getekend zijn; B3 Ze betaalt vanaf dan hogere sociale bijdragen; B4 Ja, ook als hij niets moet betalen."
+   "after": "Start- en eindcheck vorm A: A1 Nog 350 uur (feestdagen en vorig jaar tellen niet mee); A2 Dat mag niet: ze tekent ten laatste bij de start; A3 Hij betaalt vanaf dan de gewone sociale bijdragen; A4 Ja, ook als ze geen belastingen moet betalen. Vorm B: B1 Nog 400 uur (ziektedag en vorig jaar tellen niet mee); B2 Dat mag niet: zijn contract moest al getekend zijn; B3 Ze betaalt vanaf dan hogere sociale bijdragen; B4 Ja, ook als hij niets moet betalen."
   },
-  "groupExample": "6e jaar",
+  "groupExample": "6de jaar",
   "timers": [
    22
   ]
@@ -1665,9 +1617,9 @@
   "kicker": "Je studentenjob · Vlaamse demo, les 3",
   "title": "Zomerdrukte aan de infobalie",
   "story": [
-   "Maandag 5 juli 2027. De zomervakantie is begonnen. Inge werkt aan de infobalie van jeugdhuis De Kaai, maar vandaag is ze op cursus.",
+   "Maandag 5 juli 2027. Inge werkt aan de infobalie van jeugdhuis De Kaai, maar vandaag volgt ze een opleiding.",
    "Haar mailbox loopt vol: iedereen heeft een vraag over zijn studentenjob.",
-   "Jullie nemen haar balie over. Open haar archiefkast voordat de klastimer op 00:00 staat. Elke zaak opent één slot."
+   "Neem haar balie over en open haar archiefkast voor 00:00. Elke zaak opent één slot."
   ],
   "blocks": [
    [
@@ -1717,12 +1669,22 @@
   "found": "De code van de kast, in de volgorde van de checklist:",
   "paper": "Leg de vier briefjes in de volgorde van de checklist van de infobalie. Elk briefje heeft dezelfde tekening als een stap op de checklist."
  },
- "lessonVersion": "1.0",
+ "lessonVersion": "1.2",
  "changes": [
   {
    "v": "1.0",
    "date": "2026-12-23",
    "text": "Derde Vlaamse demo, op het Vlaamse sjabloon met de onderdelen van Route 18 v1.3. Vier zaken: de urenteller, het contract, de loonbrief, belastingen en je ouders. Kastcode 3284 in de volgorde van de checklist. Feiten gecontroleerd op 23 december 2026. De les stuurt niets."
+  },
+  {
+   "v": "1.1",
+   "date": "2026-12-23",
+   "text": "Na de onafhankelijke eindreview van 23 december: tijdlijn met data uit de zaken, zaak 4 met uitleg over de hoge lonen, rechten van de student in de regels, het verschil met Wikifin in de verbetersleutel, vraag 1 van de checks vernieuwd, nepmail alleen nog in de eindbaas (minder tekst), Vlaamse woorden. Kastcode blijft 3284."
+  },
+  {
+   "v": "1.2",
+   "date": "2026-12-23",
+   "text": "Kortere teksten na het tijdmodel (22 plekken, zelfde feiten, checks en codes)."
   }
  ],
  "boss": {
@@ -2151,66 +2113,66 @@
    {
     "id": "b-lijn",
     "type": "line",
-    "prompt": "Zet elke dag op de tijdlijn.",
+    "prompt": "Zet elke gebeurtenis op de tijdlijn.",
     "buckets": [
+     [
+      "wo",
+      "Woensdag 7 juli"
+     ],
+     [
+      "za",
+      "Zaterdag 10 juli"
+     ],
+     [
+      "ma",
+      "Maandag 12 juli"
+     ],
      [
       "jan",
       "1 januari"
-     ],
-     [
-      "mrt",
-      "1 maart"
-     ],
-     [
-      "aug",
-      "31 augustus"
-     ],
-     [
-      "sep",
-      "30 september"
      ]
     ],
     "rows": [
      [
+      "yana",
+      "Yana start op 10 juli: dan is haar contract getekend"
+     ],
+     [
+      "bilal",
+      "Bilal zegt op 7 juli dat hij stopt: zijn termijn begint"
+     ],
+     [
       "teller",
-      "Je teller staat weer op 650 uur"
-     ],
-     [
-      "sec",
-      "Je stopt na het secundair: tot dan nog jobstudent"
-     ],
-     [
-      "hoger",
-      "Je stopt na hoger onderwijs: tot dan nog jobstudent"
+      "De teller staat weer op 650 uur"
      ]
     ],
     "end": "Een nieuw jaar",
     "correct": {
-     "teller": "jan",
-     "sec": "aug",
-     "hoger": "sep"
+     "yana": "za",
+     "bilal": "ma",
+     "teller": "jan"
     },
-    "fix": "Teller: 1 januari. Na het secundair tot 31 augustus, na hoger onderwijs tot 30 september (voor het Groeipakket).",
+    "fix": "Tekenen doe je voor je begint. De opzegtermijn begint op de maandag na de week waarin je het zegt. De teller begint op 1 januari opnieuw.",
     "sources": [
-     "sawUren",
-     "vlGroeipakket"
+     "fodStudent",
+     "sawUren"
     ]
    },
    {
     "id": "b-schuif",
     "type": "slider",
-    "prompt": "Hoeveel uur zit er elk kalenderjaar in het pakket van een jobstudent?",
-    "min": 400,
-    "max": 800,
-    "step": 50,
-    "start": 500,
-    "answer": 650,
+    "prompt": "Je pakket is op. Hoeveel uur mag je per maand hoogstens werken, met recht op het Groeipakket?",
+    "min": 40,
+    "max": 120,
+    "step": 10,
+    "start": 60,
+    "answer": 80,
     "tol": 0,
-    "near": 50,
+    "near": 10,
     "unit": "uur",
-    "fix": "650 uur per kalenderjaar.",
+    "fix": "Hoogstens 80 uur per maand.",
     "sources": [
-     "sawUren"
+     "vlGroeipakket"
     ]
    }
   ],
@@ -2342,7 +2304,7 @@
    "title": "In de kast ligt de map van Inge. Dankzij jullie:",
    "lines": [
     "Ines werkt in november 10 uur minder. Haar ouders houden het Groeipakket.",
-    "Yana tekent pas als haar loon en einddatum erin staan. De valse job wist ze.",
+    "Yana tekent pas als haar loon en einddatum erin staan.",
     "Milan zag de fout op zijn loonbrief en vraagt zijn geld terug.",
     "Jules doet zijn aangifte. Kaat praat eerst met haar ouders."
    ],
@@ -2350,7 +2312,7 @@
   },
   "transfer": {
    "h": "Pas een regel toe op jezelf",
-   "lead": "Heb je nog geen job? Kies dan wat je later wilt.",
+   "lead": "Kies samen één route. Je hoeft niet te zeggen of je zelf werkt.",
    "qRoute": "Wat past bij jou?",
    "routes": [
     [

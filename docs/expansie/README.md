@@ -12,9 +12,9 @@ Omkeerbare keuzes van de controlekamer, hier gevolgd: eerst Vlaanderen, dan NRW;
 
 | Wat | Waar | Stand op 23 december 2026 |
 |---|---|---|
-| Les 1 "Klaar voor 18", versie 1.3, kastcode 3861 | `vl-klaar-voor-18/` | Op het niveau van Route 18 v1.3: drie doelen, klastijd en Tijd!, uitgewerkt voorbeeld per zaak, tabbladen, "Weet je nog?" voor elk duo, nepmail na zaak 2, eindbaas met veegkaart, tijdlijn en schuif, eindscherm in drie stappen met plankaart. Twee inhoudelijke fouten hersteld (interim, flexi-job) |
-| Les 2 "Verzekerd voor Vlaanderen", versie 1.1, kastcode 3264 | `vl-verzekerd/` | Zelfde onderdelen. Regel over een kot volgt nu de letterlijke zin van Wikifin |
-| Les 3 "Je studentenjob", versie 1.0, kastcode 3284 (nieuw) | `vl-studentenjob/` | Verborgen (noindex, niet in sitemap of `lessons.json`). Vier zaken: urenteller en Groeipakket, contract, loonbrief, belastingen en ten laste. Eindterm 11.03 |
+| Les 1 "Klaar voor 18", versie 1.5, kastcode 3861 | `vl-klaar-voor-18/` | Op het niveau van Route 18 v1.3: drie doelen, klastijd en Tijd!, uitgewerkt voorbeeld per zaak, tabbladen, "Weet je nog?" voor elk duo, nepmail na zaak 2, eindbaas met veegkaart, tijdlijn en schuif, eindscherm in drie stappen met plankaart. Twee inhoudelijke fouten hersteld (interim, flexi-job) |
+| Les 2 "Verzekerd voor Vlaanderen", versie 1.2, kastcode 3264 | `vl-verzekerd/` | Zelfde onderdelen. Regel over een kot volgt nu de letterlijke zin van Wikifin |
+| Les 3 "Je studentenjob", versie 1.2, kastcode 3284 (nieuw) | `vl-studentenjob/` | Verborgen (noindex, niet in sitemap of `lessons.json`). Vier zaken: urenteller en Groeipakket, contract, loonbrief, belastingen en ten laste. Eindterm 11.03 |
 | Leerkrachtenblad per les, met verbetersleutel en bronnen | `<les>/leerkrachtenblad.pdf` | Opnieuw gemaakt voor deze builds |
 | Pakket voor een eerste leerkracht: overzicht met minimumdoelen, vijf vragen, eerlijke status | `vl-leerkrachtenpakket.pdf` (gemaakt met `tools/lesfabriek/vl_pakket.py`) | Klaar om te laten lezen, na het invullen van de link en het adres |
 | Feitencontrole per les, met citaat en datum | `vl-feitencontrole.md`, `vl-les2-feitencontrole.md`, `vl-les3-feitencontrole.md` | Alle eerder gesloten bronnen zijn geopend, behalve de FOD Financiën (captcha) |
@@ -39,12 +39,13 @@ Het Vlaamse sjabloon komt nu uit Route 18 v1.3. Die versie staat nog niet op mai
 
 | Wat | Waar |
 |---|---|
-| Informatieve vragen aan KBS, KlasCement, Materialkompass (Duits), Epos en het Nationaal Agentschap | `vragen/01-kbs.md` tot `vragen/05-nationaal-agentschap.md`, overzicht in `vragen/README.md` |
+| Berichten voor een eerste Vlaamse lezer (WhatsApp, leerkracht, UGent, UHasselt) | `poort1/berichten.md` |
+| Informatieve vragen aan KBS (vervallen: alleen Belgische aanvragers), KlasCement, Materialkompass (Duits), Epos en het Nationaal Agentschap | `vragen/01-kbs.md` tot `vragen/05-nationaal-agentschap.md`, overzicht in `vragen/README.md` |
 | KlasCement-uploadtekst | `klascement-uploadtekst.md` |
 
 ## Tests (23 december 2026)
 
-@@TESTS@@
+Vlaanderen, branch `claude/expansie-poort1`: `make.py check` OK, alle Playwright-tests van de drie Vlaamse lessen in Chromium geslaagd, rookproef met drie gesimuleerde duo's per les. De volledige testreeks van alle lessen draait in de CI van de PR. Een model of een bot is geen klas: er speelde nog geen enkele echte leerling mee.
 
 ## Wat Olivier moet besluiten of doen
 

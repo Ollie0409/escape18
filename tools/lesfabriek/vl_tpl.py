@@ -116,6 +116,8 @@ CODE = [
     ("{ d: g.when.txt, n: g.next.txt }) : g.when.txt)}</p>` : '';", "{ d: g.when.txt, n: g.next.txt }) : g.when.txt)}</p>`\n      : tr.done && (X.card || {})[tr.route] ? `<p class=\"v13-card-x\" id=\"v13cardx\">${esc(X.cardDate || '')}: ${esc(X.card[tr.route])}</p>` : '';", 1),
     ("add('plan', '../pilotpakket/route-18-spelleiderskaart.pdf', t('v13QsCard')); add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));",
      "add('plan', 'leerkrachtenblad.pdf', t('v13QsCard'));", 1),
+    # "maatje" sounds Dutch in Flanders (review 23 Dec 2026)
+    ("Zeg tegen je maatje", "Zeg tegen je buur", 1),
 ]
 
 
