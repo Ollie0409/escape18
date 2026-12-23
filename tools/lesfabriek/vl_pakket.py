@@ -36,8 +36,8 @@ P1 = f"""<section class="p"><p class="k">Escape 18 in Vlaanderen · concept voor
 <tr><td><b>Niet behandeld</b></td><td>11.02 sparen en beleggen, 11.05 markt, 11.06 overheid</td><td>11.02, 11.05, 11.06</td><td>11.02, 11.05 overheid</td></tr></table>
 <div class="box"><b>Tweede graad (3de en 4de jaar): geen minimumdoel.</b> In het decreet staat onder sleutelcompetentie 11 voor de tweede graad geen enkele eindterm, in geen enkele finaliteit. De lessen dekken daar dus niets. Les 3 kan er wel nuttig zijn: vanaf 15 jaar mag je jobstudent zijn. We zeggen dan niet dat ze een doel bereikt.</div>
 <h2>Het lesuur in vijf stukken</h2>
-<table><tr><th>0 tot 6 min</th><th>6 tot 28 min</th><th>28 tot 31 min</th><th>31 tot 39 min</th><th>39 tot 45 min</th></tr><tr><td>Uitleg en startcheck (5 vragen)</td><td>Escape: vier zaken, kast, eindbaas. Stopt vanzelf op 00:00</td><td>Eindcheck (5 vragen)</td><td>Nabespreken met vier stellingen</td><td>Eigen plan met een datum, reserve</td></tr></table>
-<p class="f">Bij elke les hoort een leerkrachtenblad (pdf) met lesplan, verbetersleutel, gevoelige punten en alle bronnen. Er is ook een versie op papier.</p></section>"""
+<table><tr><th>0 tot 6 min</th><th>6 tot 30 min</th><th>30 tot 33 min</th><th>33 tot 40 min</th><th>40 tot 45 min</th></tr><tr><td>Uitleg en startcheck (5 vragen)</td><td>Escape: vier zaken, kast, eindbaas. Stopt vanzelf op 00:00</td><td>Eindcheck (5 vragen)</td><td>Nabespreken met vier stellingen</td><td>Eigen plan met een datum, reserve</td></tr></table>
+<p class="f">Dit is les 1. De escape duurt 25 minuten in les 2 en 22 minuten in les 3; het nabespreken wordt dan korter of langer. Bij elke les hoort een leerkrachtenblad (pdf) met lesplan, verbetersleutel, gevoelige punten en alle bronnen. Er is ook een versie op papier.</p></section>"""
 
 QS = [('Taal.', 'Welke woorden of zinnen klinken Nederlands, of zou jij anders zeggen? Kijk vooral naar: <i>duo, gewoon contract, loonbrief, urenpakket, ten laatste, archiefkast</i>. Schrijf het woord en jouw voorstel.', 3),
       ('Juistheid.', 'Zie je een regel die niet klopt of te kort door de bocht is? Noem les, zaak en regel. Zelf twijfelen we het meest over les 2, zaak 3, regel 3 (betaalt de familiale schade aan je kot?) en les 3, zaak 1, regel 4 (80 uur per maand).', 3),
@@ -53,7 +53,7 @@ P2 = """<section class="p"><p class="k">Escape 18 in Vlaanderen · concept · bl
 ROWS = [('Regels en bedragen', '<span class="ja">Ja</span>, op 23 december 2026, met bron en citaat, bij Belgische en Vlaamse overheidsbronnen', 'Door AI en door een tweede, onafhankelijke AI. Niet door een mens met Belgische vakkennis'),
         ('Belgische jurist', '<span class="nee">Nee</span>', 'Vooral nodig voor: aansprakelijkheid op kot, wat de familiale niet dekt, of een kot verzekerd moet zijn'),
         ('Vlaamse leerkracht', '<span class="nee">Nee</span>', 'Taal, niveau en vakinhoud. Daarom vragen we het jou'),
-        ('Gespeeld in een Vlaamse klas', '<span class="nee">Nee</span>', 'We weten nog niet of 45 minuten klopt en of leerlingen het leuk vinden. De tijd is ons grootste twijfelpunt'),
+        ('Gespeeld in een Vlaamse klas', '<span class="nee">Nee</span>', 'We weten nog niet of 45 minuten klopt en of leerlingen het leuk vinden. Volgens een rekenmodel haalt de helft tot negen op de tien duo\'s de kast'),
         ('Leren leerlingen er iets van?', '<span class="nee">Niet gemeten</span>', 'We beloven geen effect. De start- en eindcheck zijn voor het duo zelf'),
         ('Belastinggrenzen (les 3)', '<span class="ja">Ja</span>, bij de RSZ, voor loon van 2026', 'De site van de FOD Financiën konden we niet openen. De bedragen voor loon van 2027 waren er nog niet'),
         ('Eindtermen', '<span class="ja">Ja</span>, in de tekst van het decreet', 'De leerplannen van de netten zijn niet nagekeken'),

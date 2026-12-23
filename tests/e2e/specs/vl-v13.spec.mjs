@@ -27,7 +27,7 @@ for (const [slug, code] of LESSONS) {
     }
     expect(L.rooms.slice(1).every(r => r.recall && r.recall.short && typeof r.recall.short.ok === 'boolean')).toBe(true);
     const oks = L.rooms.slice(1).map(r => r.recall.short.ok); expect(new Set(oks).size, 'not always the same answer').toBe(2);
-    const scams = L.rooms.filter(r => r.v13.scam); expect(scams).toHaveLength(slug === 'vl-studentenjob' ? 0 : 1); // lesson 3: only in the eindbaas (review 23 Dec 2026, reading time)
+    const scams = L.rooms.filter(r => r.v13.scam); expect(scams).toHaveLength(slug === 'vl-klaar-voor-18' ? 1 : 0); // lessons 2 and 3: only in the eindbaas (time model 23 Dec 2026)
     if (scams.length) {
     const M = scams[0].v13.scam; expect(M.parts.filter(p => p[2])).toHaveLength(3); expect(M.stamp).toMatch(/Oefening/);
     expect(JSON.stringify(M.parts)).not.toMatch(/https?:\/\/|www\./); expect(M.parts[0][1]).toMatch(/<[a-z]+-[a-z]+@gmail\.com>/); // a Gmail address with a hyphen cannot exist

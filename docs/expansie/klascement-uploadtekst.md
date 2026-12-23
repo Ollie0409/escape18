@@ -19,7 +19,7 @@ Wat verandert er rond je 18de? In "Klaar voor 18" nemen leerlingen in duo's een 
 
 Elke zaak heeft twee puzzels in verschillende vormen (rekenen, sorteren, een keuze, fouten aantikken) en een bonuspuzzel voor snelle duo's. Elke zaak geeft een briefje; met vier briefjes in de goede volgorde gaat de archiefkast open. Daarna volgt een eindcheck en een eindbaas: snelle vragen tegen de klok, met een nepmail om de tekens van phishing te herkennen.
 
-- Duur: één lesuur van 45 minuten (22 minuten escape), met lesplan, nabespreking met vier stellingen en een papieren reserve.
+- Duur: één lesuur van 45 minuten (24 minuten escape), met lesplan, nabespreking met vier stellingen en een papieren reserve.
 - Voor wie: derde graad secundair onderwijs, alle finaliteiten.
 - Eindtermen: sleutelcompetentie 11, eindtermen 11.01 en 11.03 (decreet onderwijsdoelen van 14 juli 2023); burgerschap.
 - Toestellen: een laptop of Chromebook per duo, met een browser (een gsm alleen als de school dat voor de les toelaat). Geen account, geen app, geen naam.
