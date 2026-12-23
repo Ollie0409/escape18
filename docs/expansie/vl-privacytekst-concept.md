@@ -1,6 +1,6 @@
 # Privacy bij de Vlaamse demoles "Klaar voor 18" (concept)
 
-Concept van 19 december 2026. Nog niet goedgekeurd en niet gepubliceerd. Alles tussen vierkante haken is een plaatshouder: dat beslist Olivier (expansieplan v2, besluit 3 en 6). Geen juridisch advies; laten nalezen vóór publicatie.
+Concept van 19 december 2026, aangevuld op 23 december 2026 (eindscherm en geluid van versie 1.3). Geldt voor de drie Vlaamse lessen. Nog niet goedgekeurd en niet gepubliceerd. Alles tussen vierkante haken is een plaatshouder: dat beslist Olivier (expansieplan v2, besluit 3 en 6). Geen juridisch advies; laten nalezen vóór publicatie.
 
 ## Wie is verantwoordelijk?
 
@@ -20,6 +20,8 @@ De les gebruikt de opslag van de browser op het toestel zelf (localStorage en se
 | Leerkrachtenscherm: de klascode, de timer en of de les gestart is | localStorage | 3 uur na de laatste wijziging; Nieuwe klascode wist het |
 | Eindbaas: de stand van een lopende ronde | sessionStorage | Hoogstens 60 minuten |
 | Eindbaas: het hoogste getal (record), zonder naam of code | localStorage | Tot iemand de sitegegevens van de browser wist |
+| Eindscherm: de vinkjes, de gekozen stap en datum van "Jouw plan" en wat iemand daar typt | sessionStorage van dit tabblad | Hoogstens een uur, of tot het tabblad sluit |
+| Of het geluid van de les aan staat | localStorage | Tot iemand de sitegegevens wist |
 | Leeshulp: de gekozen lettergrootte | localStorage | Tot iemand de sitegegevens wist |
 
 Er zijn geen cookies. De les laadt geen lettertypes, scripts of afbeeldingen van andere sites. Wissen kan via de instellingen van de browser (sitegegevens wissen).

@@ -26,7 +26,7 @@ async function teacherStartVl(page) {
   return { code, link };
 }
 
-test('vl-verzekerd: noindex, not listed, same Flemish template, sources official and dated, Flemish words, fictional parts labelled, v1.2 data', async ({ page }) => {
+test('vl-verzekerd: noindex, not listed, same Flemish template, sources official and dated, Flemish words, fictional parts labelled, v1.3 data', async ({ page }) => {
   const html = fs.readFileSync(path.join(REPO, SLUG, 'index.html'), 'utf8');
   expect(html).toContain('<meta name="robots" content="noindex">');
   for (const f of ['lessons.json', 'sitemap.xml', 'lessen.html', 'index.html', 'mbo.html', 'docenten/index.html', 'leerlijn.html']) expect(fs.readFileSync(path.join(REPO, f), 'utf8'), f).not.toMatch(/vl-verzekerd/);
@@ -37,14 +37,14 @@ test('vl-verzekerd: noindex, not listed, same Flemish template, sources official
   await expect(page.locator('#e18-ra-toggle')).toBeVisible();
   const L = await lessonData(page);
   expect(L.title).toBe('Verzekerd voor Vlaanderen');
-  expect(L.lessonVersion).toBe('1.0');
+  expect(L.lessonVersion).toBe('1.1');
   expect(L.teacher.level).toBe('Derde graad secundair onderwijs (Vlaanderen)');
   expect(L.teacher.goal).toContain('eindterm 11.04');
   const srcs = Object.values(L.sources);
   expect(srcs.length).toBeGreaterThanOrEqual(9);
-  for (const s of srcs) { expect(s.url, s.url).toMatch(OFFICIAL); expect(s.checked).toBe('2026-12-20'); }
+  for (const s of srcs) { expect(s.url, s.url).toMatch(OFFICIAL); expect(s.checked).toBe('2026-12-23'); }
   const txt = JSON.stringify(L), rooms = JSON.stringify(L.rooms);
-  // rules from the sources (read on 20 Dec 2026)
+  // rules from the sources (read again on 23 Dec 2026)
   for (const s of ['Je maakte een fout. Iemand anders heeft schade. En die schade komt door jouw fout.', 'Niet opletten of iets niet doen kan ook een fout zijn',
     'Ouders zijn verantwoordelijk voor hun minderjarige kinderen', 'Daarvoor is er de BA Auto', 'schade aan iets wat je huurt', 'de franchise of vrijstelling',
     'Dan blijf je als huurder toch aansprakelijk voor schade aan het kot', 'met een extra optie voor de huurders', 'als je daar nog gedomicilieerd bent',
@@ -54,8 +54,8 @@ test('vl-verzekerd: noindex, not listed, same Flemish template, sources official
   // it is not in the pupil text (only in the teacher text, as a quote).
   const r4 = L.rooms[2].rules.lines.find(l => l[0] === 'r4')[1];
   expect(r4).toContain('Bij een gewone huurwoning is een brandverzekering verplicht.');
-  expect(r4).toContain('Voor een kot staat in je huurcontract of en hoe het verzekerd moet zijn.');
-  expect(r4).toContain('Kijk dat na en vraag het aan je verhuurder of ouders: is je kot verzekerd, en door wie?');
+  expect(r4).toContain('Ook een kot moet goed verzekerd zijn, zegt Wikifin'); // the literal sentence of Wikifin, compared on 23 Dec 2026
+  expect(r4).toContain('Kijk in je huurcontract wat jij moet regelen. Vraag aan je verhuurder of ouders: is je kot verzekerd, en door wie?');
   expect(JSON.stringify(L.rooms[2])).not.toMatch(/niet verplicht|geen verplichte|hoeft niet verzekerd/i); // zaak 3 only: the familiale itself is not compulsory (zaak 2)
   expect(JSON.stringify(L.rooms.map(r => ({ ...r, teacherDetail: '' })))).not.toContain('afstand van verhaal');
   expect(JSON.stringify(L.boss) + JSON.stringify(L.check)).not.toContain('afstand van verhaal');
@@ -82,10 +82,10 @@ test('vl-verzekerd: noindex, not listed, same Flemish template, sources official
   for (const f of ['A', 'B']) { expect(L.check[f].filter(q => !q.control)).toHaveLength(4); expect(L.check[f].filter(q => q.control)).toHaveLength(1); }
 });
 
-test('vl-verzekerd: eindbaas data: four forms, a fake mail with 5 signs from the EBA guide, no web address, no check key', async ({ page }) => {
+test('vl-verzekerd: eindbaas data: six forms, a fake mail with 5 signs from the EBA guide, no web address, no check key', async ({ page }) => {
   await page.goto(SITE() + SLUG + '/');
   const L = await lessonData(page), B = L.boss;
-  expect(new Set(B.items.map(x => x.type))).toEqual(new Set(['tf', 'ptf', 'tap', 'sort']));
+  expect(new Set(B.items.map(x => x.type))).toEqual(new Set(['tf', 'ptf', 'tap', 'sort', 'line', 'slider']));
   for (const k of new Set(B.order)) if (k !== 'mail') expect(B.items.filter(x => x.type === k).length, k).toBeGreaterThanOrEqual(B.order.filter(x => x === k).length);
   const nTf = B.order.filter(x => x === 'tf').length, tfPool = B.items.filter(x => x.type === 'tf');
   expect(tfPool.filter(x => x.answer).length).toBeGreaterThanOrEqual(Math.ceil(nTf / 2)); expect(tfPool.filter(x => !x.answer).length).toBeGreaterThanOrEqual(Math.ceil(nTf / 2));
@@ -127,13 +127,14 @@ test('vl-verzekerd: no Dutch lesson, Dutch template or other lesson data changed
   }
   const changed = execFileSync('git', ['diff', '--name-only', base], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(Boolean)
     .concat(execFileSync('git', ['ls-files', '--others', '--exclude-standard'], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(Boolean));
-  const OK = /^(docs\/expansie\/|vl-[a-z0-9-]+\/|tests\/e2e\/|tools\/lesfabriek\/(README\.md|make\.py|vl_[a-z0-9]+\.py|naleesblad\.py|src\/engine\/vl-[a-z0-9-]+\.html\.tpl|src\/lesdata\/vl-[a-z0-9-]+\.json|src\/pages\.json)$)/;
+  // validate.py: only new allowed keys (level, recallFirst, tab; 23 Dec 2026), no page depends on it
+  const OK = /^(docs\/expansie\/|vl-[a-z0-9-]+\/|tests\/e2e\/|tools\/lesfabriek\/(README\.md|make\.py|validate\.py|vl_[a-z0-9]+\.py|naleesblad\.py|src\/engine\/vl-[a-z0-9-]+\.html\.tpl|src\/lesdata\/vl-[a-z0-9-]+\.json|src\/pages\.json)$)/;
   expect(changed.filter(f => !OK.test(f) && !/(^|\/)__pycache__\//.test(f))).toEqual([]); // __pycache__: local Python cache, never committed
   // in the manifest only the Flemish entries are new or changed: every Dutch page keeps its build version, data and engine
   const was = JSON.parse(execFileSync('git', ['show', base + ':tools/lesfabriek/src/pages.json'], { cwd: REPO, encoding: 'utf8' }));
   const now = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
   for (const k of Object.keys(was)) expect(now[k], k).toEqual(was[k]);
-  expect(Object.keys(now).filter(k => !(k in was)).sort()).toEqual(['vl-klaar-voor-18', 'vl-verzekerd']);
+  expect(Object.keys(now).filter(k => !(k in was)).sort()).toEqual(['vl-klaar-voor-18', 'vl-studentenjob', 'vl-verzekerd']);
 });
 
 test('vl-verzekerd: a pair plays prologue, cases, cabinet 3264, end check and the eindbaas; nothing is sent', async ({ page, context, mock }) => {
@@ -143,7 +144,7 @@ test('vl-verzekerd: a pair plays prologue, cases, cabinet 3264, end check and th
   await p.goto(t.link);
   const L = await lessonData(p);
   expect(L.slug).toBe(SLUG);
-  const seen = await playLesson(p, L, { feedback: true, boss: 'play', bossOpts: { stay: false } });
+  const seen = await playLesson(p, L, { boss: 'play', bossOpts: { stay: false } });
   for (const v of ['pro', 'intro', 'recall', 'q', 'lock', 'boss', 'win']) expect(seen, v).toContain(v);
   expect(seen.filter(v => v === 'recall')).toHaveLength(3);
   await expect(p.locator('#app')).toContainText('Eindbaas: het spreekuur');
@@ -179,7 +180,7 @@ test('vl-verzekerd: leerkrachtenscherm in Flemish: leerkracht, verbetersleutel, 
 
 test('vl-verzekerd: leerkrachtenblad.pdf has title, code, sources date and placeholders; privacy page is a concept', async () => {
   const t = execFileSync('pdftotext', ['-q', path.join(REPO, SLUG, 'leerkrachtenblad.pdf'), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
-  for (const s of ['leerkrachtenblad', 'verzekerd voor vlaanderen', '3264', '20 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-verzekerd-v1.0-', 'eindterm 11.04', 'ombudsman van de verzekeringen']) expect(t.toLowerCase(), s).toContain(s);
+  for (const s of ['leerkrachtenblad', 'verzekerd voor vlaanderen', '3264', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'verbetersleutel', 'les-build vl-verzekerd-v1.1-', 'eindterm 11.04', 'ombudsman van de verzekeringen']) expect(t.toLowerCase(), s).toContain(s);
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
   expect(t).toContain('Les-build ' + man[SLUG].build); // the sheet belongs to this build of the lesson
   expect(t.toLowerCase()).not.toMatch(/docent/);

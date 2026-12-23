@@ -1,8 +1,27 @@
 # Feitencontrole tweede Vlaamse les "Verzekerd voor Vlaanderen"
 
+## Update 23 december 2026: de zes bronnen van de eindreview zijn geopend
+
+Elk citaat hieronder en in de tabel van 20 december is met een script teken voor teken in de pagina van vandaag teruggevonden. Geen enkel citaat ontbrak.
+
+| Bron die de reviewer niet kon openen | Uitkomst op 23 december 2026 |
+|---|---|
+| Wikifin, de zin over een kot (F7b) | **Letterlijk bevestigd**: "Net als bij de huur van een woning moet een studentenverblijf aangepast verzekerd zijn tegen eventuele schade." ([Wikifin](https://www.wikifin.be/nl/budget-betalen-lenen-en-verzekeren/verzekeren/wonen/moet-je-voor-een-kotstudent-een-woonverzekering), aangepast op 8 juni 2026) |
+| RIZIV, ziekenhuis (F9b) | Bevestigd: "Een twee- of meerpersoonskamer is standaard"; verpleegdagprijs voor een kind ten laste 34,59 EUR de eerste dag en 7,32 EUR vanaf de tweede, "De bedragen van toepassing vanaf 1 januari 2026". Remgeld, maximumfactuur en verhoogde tegemoetkoming: zie `vl-bedragen-2027.md` |
+| Codex, Woninghuurdecreet titel III en artikel 29 (F7) | Bevestigd. Artikel 29 staat in titel II. Titel III (artikel 53 tot 65) noemt alleen artikel 8, 9, 12, 25 tot 28, 39 en hoofdstuk 5 van titel II zonder artikel 46 en 50. (De opdracht sprak van de "Codex Secundair Onderwijs titel III"; het gaat om het Vlaams Woninghuurdecreet) |
+| Codex, eindterm 11.04 (E) | Bevestigd: "De leerlingen lichten verantwoordelijkheid en aansprakelijkheid bij een schadegeval toe." Officiële naam: "Sleutelcompetentie 11: Financiële en economische competenties". Eindterm 11.04 gaat over schade; financiële geletterdheid is de hele sleutelcompetentie 11 |
+| Ombudsman van de Verzekeringen (F11) | Bevestigd: "Bespreek eerst het probleem met de tussenpersoon in verzekeringen of met de verzekeringsonderneming in kwestie." "Blijft er een geschil? Contacteer ons." |
+| Wikifin (is een verzekering verplicht), EBA-gids, Wonen-Vlaanderen | Bevestigd, ongewijzigd |
+
+Gevolg in de les: regel 4 van zaak 3 volgt nu de zin van Wikifin ("Ook een kot moet goed verzekerd zijn, zegt Wikifin") en stuurt naar het huurcontract.
+
+Nog open: de twee "afgeleide beweringen" onderaan zijn niet door een Belgische jurist nagelezen.
+
+## Controle van 20 december 2026
+
 Datum: zondag 20 december 2026. Elke bron is die dag geopend; het citaat staat erbij. Niets omzeild: een captcha, "Access Denied" of "Toegangscontrole" staat als "niet bereikbaar". Alle polissen, bedragen, personen, Verzekeringen Zandloper, Ziekenhuis Scheldeoever en de nepmail in de les zijn verzonnen en zo gelabeld.
 
-## Het open punt F7: geldt de verzekeringsplicht van artikel 29 voor een kot?
+### Het open punt F7: geldt de verzekeringsplicht van artikel 29 voor een kot?
 
 Uitkomst: **niet via het decreet.** Titel III (studentenhuur) maakt alleen een lijst van artikelen van titel II van toepassing, en artikel 29 staat daar niet bij. De Vlaamse overheid raadt een brandverzekering voor beide partijen wel aan.
 
@@ -22,7 +41,7 @@ Geprobeerd en niet bereikbaar: vlaanderen.be, pagina's over studentenhuurovereen
 
 Nog te doen (Olivier, juridisch): laten bevestigen dat er naast het decreet geen andere wettelijke plicht is (Burgerlijk Wetboek, gemeentelijke kotreglementen). De les beweert dat niet.
 
-## De feiten in de les
+### De feiten in de les
 
 | # | Feit in de les | Bron | Citaat (20 december 2026) | Uitkomst |
 |---|---|---|---|---|
@@ -38,7 +57,7 @@ Nog te doen (Olivier, juridisch): laten bevestigen dat er naast het decreet geen
 | F6 | Drie manieren om een kot te verzekeren; inboedel niet in elke polis | Idem | "Ofwel is het kot gedekt door de woonverzekering van de ouders als het kind nog bij hen gedomicilieerd is. (...) Ofwel kan de student-huurder zelf een woonverzekering afsluiten. Ofwel kan de verhuurder een woonverzekering afsluiten met de optie 'afstand van verhaal' tegenover de huurders." "Vergeet niet om na te gaan of de inboedel van het studentenkot gedekt is bij brand of waterschade. Dat is niet in alle polissen het geval." | Bevestigd. De term "afstand van verhaal" staat zonder uitleg in de bron en in geen andere bron die we lazen; daarom staat ze niet meer in de leerlingtekst (zaak 3 regel 2, zin 4 van het lijstje en eindbaasitem `b-kot` zeggen nu "met een extra optie voor de huurders") |
 | F6b | Een gewonde kotgenoot: familiale van de ouders, als je daar gedomicilieerd bent | Idem | "veroorzaakt je kind een brand en raakt een van zijn of haar kotgenoten daarbij gewond, dan kan het aansprakelijk worden gesteld. Dit wordt gedekt door jouw BA Familiale verzekering als je kind nog bij jou gedomicilieerd is." | Nieuw, bevestigd |
 | F7 | Verzekeringsplicht voor een kot | Zie boven | Zie boven | Opgelost: artikel 29 staat niet in titel III. Na de eindreview zegt de les niet meer "niet verplicht" maar stuurt naar het huurcontract (zie F7b en "Afgeleide beweringen") |
-| F7b | Een studentenverblijf moet goed verzekerd zijn, net als een gehuurde woning | [Wikifin, kotstudent](https://www.wikifin.be/nl/budget-betalen-lenen-en-verzekeren/verzekeren/wonen/moet-je-voor-een-kotstudent-een-woonverzekering) (aangepast 8 juni 2026) | Zin zoals de eindreview hem las: een studentenverblijf moet, "net als bij de huur van een woning", aangepast verzekerd zijn. De review las de pagina via een samenvattend antwoord; de letterlijke zin is nog niet teken voor teken vergeleken (bij het herstel geen WebFetch gebruikt) | Opgenomen op last van de eindreview. De les behandelt dit zo: regel 4 van zaak 3 noemt de zin ("Wikifin zegt: een kot moet goed verzekerd zijn, net als een gehuurde woning") en stuurt naar het huurcontract; de leerkrachtentekst (teacherDetail en FAQ) legt het verband met titel III uit. Letterlijke zin nog te bevestigen |
+| F7b | Een studentenverblijf moet goed verzekerd zijn, net als een gehuurde woning | [Wikifin, kotstudent](https://www.wikifin.be/nl/budget-betalen-lenen-en-verzekeren/verzekeren/wonen/moet-je-voor-een-kotstudent-een-woonverzekering) (aangepast 8 juni 2026) | "Net als bij de huur van een woning moet een studentenverblijf aangepast verzekerd zijn tegen eventuele schade." (letterlijk vergeleken op 23 december 2026) | Opgenomen op last van de eindreview. De les behandelt dit zo: regel 4 van zaak 3 noemt de zin ("Wikifin zegt: een kot moet goed verzekerd zijn, net als een gehuurde woning") en stuurt naar het huurcontract; de leerkrachtentekst (teacherDetail en FAQ) legt het verband met titel III uit. |
 | F8 | Hospitalisatieverzekering is een aanvulling en betaalt pas na de mutualiteit | [Wikifin, wat dekt de hospitalisatieverzekering](https://www.wikifin.be/nl/budget-betalen-lenen-en-verzekeren/verzekeren/gezondheid/de-hospitalisatieverzekering/wat-dekt-de) (aangepast 23 januari 2026) | "De hospitalisatieverzekering vormt een aanvulling op de verplichte verzekering "gezondheidszorg". De kosten die je moet betalen, worden dus pas na tussenkomst van je mutualiteit of de Hulpkas terugbetaald." | Bevestigd |
 | F8b | Kosten voor en na de opname, vaak een franchise | Idem | "Meestal omvatten die de uitgaven die je hebt gemaakt tijdens de periode van één maand vóór en drie maanden na je hospitalisatie. Die termijnen kunnen schommelen in functie van je verzekeringscontract." "In een hospitalisatieverzekering wordt vaak ook een franchise opgenomen." | Nieuw, bevestigd (polis van Lien, artikel 3 en 4) |
 | F9 | Polis voor een tweepersoonskamer, eenpersoonskamer gekozen: geen terugbetaling van supplementen | Idem | "Je verzekeringscontract dekt een tweepersoonskamer. Als je in het ziekenhuis aankomt, kies je voor een eenpersoonskamer. De supplementen die het ziekenhuis dan voor een eenpersoonskamer aanrekent, worden niet door je hospitalisatieverzekering terugbetaald." | Bevestigd |
@@ -51,7 +70,7 @@ Nog te doen (Olivier, juridisch): laten bevestigen dat er naast het decreet geen
 
 Bijvangst voor "Klaar voor 18": dezelfde Grondwet op Codex bevestigt nu ook de twee controlevragen die op 19 december "niet opnieuw bevestigd" waren. Artikel 3: "België omvat drie gewesten: het Vlaamse Gewest, het Waalse Gewest en het Brusselse Gewest." Artikel 65: "De leden van de Kamer van volksvertegenwoordigers worden gekozen voor vijf jaar." De lesdata van "Klaar voor 18" zijn niet aangepast (dat zou de versie en het leerkrachtenblad veranderen).
 
-## Afgeleide beweringen: geen citaat, door een jurist na te lezen
+### Afgeleide beweringen: geen citaat, door een jurist na te lezen
 
 Twee beweringen in de les zijn onze eigen lezing van een bron, geen citaat. Ze staan als "afgeleid" in de leerkrachtentekst van zaak 3 (`teacherDetail`) en moeten door een Vlaamse jurist worden nagelezen voor klasgebruik.
 
@@ -60,7 +79,7 @@ Twee beweringen in de les zijn onze eigen lezing van een bron, geen citaat. Ze s
 | "De familiale betaalt geen schade aan je kot zelf" (schade aan iets wat je huurt) | Zaak 3 regel 3, zin 5 van het lijstje (z3b), eindbaasitem `b-welke`, stelling 2 van de nabespreking | Wikifin, BA Familiale: schade "in het kader van een contractuele relatie" is niet gedekt (voorbeeld: een gehuurd vakantiehuis). Geen bron zegt dit letterlijk over een kot | **Afgeleid, door een jurist na te lezen** |
 | De eerdere lezing "niet verplicht in de huurregels" (geen verzekeringsplicht voor een kot) | Stond in regel 4 en bonuspuzzel z3c; **uit de leerlingtekst gehaald** | Titel III van het Woninghuurdecreet verklaart artikel 29 niet van toepassing. Dat is een eigen lezing van de decreettekst, in strijd met de indruk die Wikifin geeft | **Afgeleid, door een jurist na te lezen.** In de leerkrachtentekst blijft het feit dat artikel 29 niet in titel III staat; de leerlingtekst trekt er geen conclusie uit |
 
-## Wat bewust niet in de les staat
+### Wat bewust niet in de les staat
 
 - Echte verzekeraars, merknamen, premies of prijzen, en advies om een product te kopen. Verzekeringen Zandloper, de polissen en de jaarpremie van € 96 zijn verzonnen.
 - Echte ziekenhuisbedragen in de leerlingtekst: de verpleegdagprijs van het RIZIV (vanaf 1 januari 2026, kind ten laste € 34,59 de eerste dag, € 7,32 vanaf de tweede) verandert elk jaar en staat alleen in de leerkrachtentekst.

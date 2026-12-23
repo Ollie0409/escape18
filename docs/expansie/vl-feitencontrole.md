@@ -1,10 +1,40 @@
 # Onafhankelijke feitencontrole, Vlaamse demo "Klaar voor 18"
 
+## Update 23 december 2026: alle open punten gesloten
+
+Alle bronnen van les 1 zijn vandaag opnieuw geopend. Elk citaat is met een script teken voor teken in de pagina teruggevonden, behalve waar "in de browser gelezen" staat. Vlaanderen.be, de FOD Economie en het Belgisch Staatsblad weigerden de gewone download, maar openden normaal in de browser van Olivier. Nergens is een captcha opgelost.
+
+| Open punt | Bron (23 december 2026) | Citaat | Uitkomst |
+|---|---|---|---|
+| Groeipakket en werken | [Vlaanderen.be, Werken tijdens de studies](https://www.vlaanderen.be/vlaams-groeipakket/je-hebt-een-kind-tussen-18-en-25-jaar/werken-tijdens-de-studies) (in de browser gelezen); [Groeipakketgids](https://gpedia.groeipakket.be/nl/thema/rechtgevend-kind/voorwaardelijk-recht-voor-1/theorie/wat-als-de-student-werkt) | "Tot en met de maand waarin je kind 18 jaar wordt, heeft je kind altijd recht op het Vlaams Groeipakket." "Dan tellen die extra uren mee voor de grens van 80 uur per maand, alsof het uren zijn met een gewone arbeidsovereenkomst." Gids: "maximaal 650 uur (op jaarbasis) werken in het kader van een studentenovereenkomst"; "in 1 maand niet meer dan 80 uren werken in elke andere tewerkstelling" | Bevestigd. Vlaanderen.be en de gids vervangen Parentia als bron |
+| Studietoelage 2026-2027 | [Vlaanderen.be, Bedrag van studietoelage](https://www.vlaanderen.be/onderwijs-en-vorming/studietoelage/bedrag) (in de browser gelezen) | "Minimumtoelage 343,20 euro"; "Volledige studietoelage 5.311,19 euro als je op kot gaat 3.187,74 euro als je niet op kot gaat"; uitzonderlijk "7.150,80 euro" en "4.625,87 euro" | Bevestigd bij de overheid zelf |
+| Studentenhuur | [Vlaanderen.be, Studentenhuurovereenkomsten](https://www.vlaanderen.be/bouwen-wonen-en-energie/huren-en-verhuren/studentenhuisvesting-huren-of-verhuren/studentenhuurovereenkomsten) (in de browser gelezen) | "De huurwaarborg voor studenten mag maximaal 2 maanden huur bedragen"; "De waarborg cash overhandigen is niet toegestaan."; "De verhuurder is verplicht een huurovereenkomst te laten registreren binnen de 2 maanden na sluiting" | Bevestigd. De termijn van 2 maanden komt nu van Vlaanderen.be, niet meer van be.brussels. Nieuw in de les: niet cash |
+| OCMW en CAW | [Vlaanderen.be, Hulp zoeken bij financiële problemen](https://www.vlaanderen.be/gezondheid-en-welzijn/armoede/hulp-zoeken-bij-financiele-problemen) (in de browser gelezen) | "Wie advies en begeleiding nodig heeft rond budgetproblemen kan terecht bij een OCMW of een CAW." | Bevestigd |
+| Leefloon | [Vlaanderen.be, Leefloon](https://www.vlaanderen.be/leefloon) (in de browser gelezen) | "Je bent meerderjarig (minimum 18 jaar of ouder)." "Het OCMW gaat na of je inkomsten lager zijn dan het leefloonbedrag" | Bevestigd; blijft alleen in de leerkrachtentekst |
+| Gewesten, Kamer | [Codex, Grondwet](https://codex.vlaanderen.be/PrintDocument.ashx?id=1006998), artikel 3 en 65 | "België omvat drie gewesten"; leden van de Kamer worden "gekozen voor vijf jaar" | Bevestigd |
+| Achteraf betalen, nieuwe wet | [Belgisch Staatsblad, wet van 20 juli 2026](https://www.ejustice.just.fgov.be/eli/wet/2026/07/20/2026005817/justel), gepubliceerd op 4 augustus 2026 (in de browser gelezen) | Artikel 86: "Deze wet treedt in werking op 20 november 2026, behalve de artikelen 14, 3°, 31, 50, 79, 3°, 8°, 11° en 13°, en 81." Artikel 14, 3°: "Een kredietgever sluit geen consumentenkredietovereenkomst met een minderjarige consument." Artikel 5: uitstel door de winkel zelf valt buiten de regels zonder derde, zonder rente of kosten en met betaling "binnen vijftig dagen" | Bevestigd. Nieuw in de les: onder 18 geen krediet bij een betaaldienst |
+| Achteraf betalen, uitleg | [FOD Economie, "Buy now, pay later"](https://economie.fgov.be/nl/themas/financiele-diensten/betalingsdiensten/buy-now-pay-later-bnpl-handig), bijgewerkt op 29 april 2026 (in de browser gelezen) | "De “Buy now, pay later”-formule is (nog altijd) een lening"; "Wie te laat betaalt, kan hoge kosten oplopen." | Bevestigd. Deze pagina is ouder dan de wet en noemt de nieuwe regels niet |
+| RIZIV: remgeld, verhoogde tegemoetkoming, maximumfactuur | [GMD](https://www.riziv.fgov.be/nl/thema-s/verzorging-kosten-en-terugbetaling/financiele-toegankelijkheid/dankzij-een-globaal-medisch-dossier-gmd-kan-u-goedkoper-naar-de-huisarts), [grensbedragen](https://www.riziv.fgov.be/nl/thema-s/verzorging-kosten-en-terugbetaling/financiele-toegankelijkheid/verhoogde-tegemoetkoming-grensbedragen-van-de-inkomsten), [types maximumfactuur](https://www.riziv.fgov.be/nl/thema-s/verzorging-kosten-en-terugbetaling/financiele-toegankelijkheid/types-van-maximumfactuur-maf) | "tot 4 EUR voor de patiënten die geen recht hebben op de verhoogde tegemoetkoming"; "tot 1 EUR voor de rechthebbenden"; "0 euro voor kinderen of jongeren (t.e.m. 24 jaar) die een verhoogde tegemoetkoming krijgen" | Bevestigd. Alleen in de leerkrachtentekst. Bedragen: zie `vl-bedragen-2027.md` |
+
+### Twee inhoudelijke fouten gevonden en hersteld
+
+1. **Interim.** De les zette "interim" tegenover de studentenovereenkomst (vraag A1, regel 3, puzzel 2, fabel 1, eindbaas). Dat klopt niet: "Een student kan als uitzendkracht worden tewerkgesteld" (FOD Werkgelegenheid) en jobstudenten werken ook via "een interimkantoor" binnen hun 650 uur (Student at work). Nu staat er overal "een gewone arbeidsovereenkomst" of "gewoon contract".
+2. **Flexi-job.** De les liet voltijdse studenten een flexi-job doen (vraag B1, puzzel 2, eindbaas). De RSZ vraagt voor een flexi-job drie kwartalen eerder "ten minste 80 %" werk bij een andere werkgever. Een voltijdse student haalt dat bijna nooit. Vervangen.
+
+Vraag A1 en B1 en de afleiders van A4 en B4 zijn daardoor anders. De Vlaamse meting is niet gestart, dus dit raakt geen gegevens.
+
+### Nog niet geverifieerd
+
+- FOD Financiën (fin.belgium.be): vraagt een captcha, ook in de browser. Niet opgelost. De belastinggrenzen komen van de RSZ (Student at work).
+- Geen Belgische jurist en geen Vlaamse leerkracht heeft de les nagelezen.
+
+## Controle van 19 december 2026
+
 Datum: zaterdag 19 december 2026. Gedaan door een agent die de les van 11 december niet schreef. Elke bron is opnieuw geopend; het citaat staat erbij. Niets omzeild: een captcha of "Access Denied" staat als "niet bereikbaar".
 
 Uitkomst in één zin: alle bedragen en regels kloppen; twee formuleringen waren te ruim en zijn aangepast (A2 en B2, regel 2 van de kotzaak); vlaanderen.be, belgium.be, mi-is.be en de FOD Financiën waren niet bereikbaar, dus die feiten zijn bevestigd via een andere primaire bron, of staan als "niet opnieuw bevestigd".
 
-## De 12 bronnen van PR #130
+### De 12 bronnen van PR #130
 
 | # | Bron (11 december) | Feit in de les | Opnieuw gecontroleerd via (19 december) | Citaat | Uitkomst |
 |---|---|---|---|---|---|
@@ -23,7 +53,7 @@ Uitkomst in één zin: alle bedragen en regels kloppen; twee formuleringen waren
 | 11 | vlaanderen.be, Gewesten (controlevraag XA) | België heeft 3 gewesten | Niet bereikbaar (vlaanderen.be 403, belgium.be captcha) | (geen nieuw citaat) | Niet opnieuw bevestigd; controlevraag over algemene kennis, niet in de lesstof |
 | 12 | vlaanderen.be, Stemmen (controlevraag XB) | Kamerverkiezingen om de 5 jaar | Niet bereikbaar (vlaanderen.be 403); dekamer.be gaf geen pagina met de termijn | (geen nieuw citaat) | Niet opnieuw bevestigd; controlevraag, niet in de lesstof |
 
-## Extra bronnen in de les of de leerkrachtentekst
+### Extra bronnen in de les of de leerkrachtentekst
 
 | Bron | Feit | Citaat (19 december 2026) | Uitkomst |
 |---|---|---|---|
@@ -32,14 +62,14 @@ Uitkomst in één zin: alle bedragen en regels kloppen; twee formuleringen waren
 | [Wikifin, Buy Now, Pay Later](https://www.wikifin.be/nl/budget-betalen-lenen-en-verzekeren/lening-en-krediet/de-verschillende-soorten-leningen-kredieten-7) (aangepast op 16 februari 2026) | Achteraf betalen is krediet van een dienstverlener; herinneringen via mail of app; tips | "Het krediet wordt verleend door een gespecialiseerde financiële dienstverlener, niet door de handelaar of website waar je je aankopen hebt gedaan." "Betalingsherinneringen komen via email of via een app." "Betaal op tijd." "Stuur je aankoop op tijd terug als je die niet wil houden." "De optie 'achteraf betalen' is niet geschikt voor aankopen die je niet terug kan sturen. Denk bijvoorbeeld aan vliegtuigtickets of etentjes." | Nieuw, klopt |
 | [EBA, Online financiële fraude en scams in een AI-wereld (BE_NL)](https://www.eba.europa.eu/sites/default/files/2026-01/fa63af9a-bafd-4821-baee-48c7c8fb6490/Online%20financial%20frauds%20and%20scams%20in%20an%20AI%20world_BE_NL.pdf) | Vijf tekens van de nepmail in de eindbaas | "Een verdacht of onjuist e-mailadres of link"; "oplichters creëren bewust een gevoel van urgentie"; "Een verzoek om (...) op een link te klikken"; "Legitieme bedrijven zullen nooit om uw pincodes, wachtwoorden (...) vragen via e-mail"; "Slechte grammatica of opmaak" | Nieuw, klopt |
 
-## Wat is aangepast na de controle
+### Wat is aangepast na de controle
 
 1. **Startcheck A2 en eindcheck B2.** "€ 350 huur en € 40 kosten" werd "€ 350 huur per maand, plus € 40 voor energie en water" (en zo ook B2 met € 500 en € 50). Reden: bij een studentenhuurovereenkomst zitten alle kosten en lasten in de huurprijs, behalve energie, water, telecom en de belasting op tweede verblijven (art. 60). "Kosten" in het algemeen tellen dus wel mee voor de waarborg; alleen energie, water en telecom niet. Het goede antwoord (€ 700, € 1.000) blijft. De Vlaamse meting is nog niet gestart, dus dit raakt geen gegevens.
 2. **Kotzaak, regel 2.** "De verhuurder mag de waarborg ten vroegste 3 maanden voor de start vragen" werd "Je betaalt de waarborg ten vroegste 3 maanden voor de start van het contract", zoals artikel 62 het zegt ("door de huurder verstrekt"). De vraag luidt nu "Vanaf welke dag mag Eline de waarborg betalen?".
 3. **Leefloon** staat niet meer in de leerlingtekst (bron niet bereikbaar, en het was geen kern van de les).
 4. **Bronnen in de les** wijzen nu naar wat vandaag bereikbaar was (Codex, RIZIV, RSZ, Parentia, Wikifin, CAW, JAC, EBA), met datum 19 december 2026. Alleen de OCMW-bron houdt 11 december, met de noot "niet bereikbaar".
 
-## Wat Olivier of een Vlaamse leerkracht nog moet doen
+### Wat Olivier of een Vlaamse leerkracht nog moet doen
 
 - Vóór publicatie: vlaanderen.be zelf openen (Groeipakket, studietoelage, OCMW, leefloon) en de citaten van 11 december bevestigen. De agent kreeg daar "Access Denied" en heeft dat niet omzeild.
 - Of Parentia als bron mag blijven naast vlaanderen.be: het is een door de Vlaamse overheid erkende uitbetaler, maar geen overheidssite. Advies: in de publieke versie vlaanderen.be als hoofdbron, Parentia als tweede bron.

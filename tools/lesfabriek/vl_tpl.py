@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""vl_tpl.py: write src/engine/vl-klaar-voor-18.html.tpl from src/engine/route-18.html.tpl.
+"""vl_tpl.py [--src PATH | --rev GITREV]: write src/engine/vl-klaar-voor-18.html.tpl from the Route 18 template (v1.3 or later).
+
+23 Dec 2026: the source is the template of Route 18 v1.3 (goals, class clock and Tijd!, tabs, worked example, Weet je nog? for every pair, the
+fake mail after a case, the reveal, the end screen in three steps) with the eindbaas forms Veeg, Tijdlijn and Schuif. As long as v1.3 is not on
+main (concept-PR #153), run it with the committed template of that branch, so no Dutch file changes here:
+    python3 tools/lesfabriek/vl_tpl.py --rev origin/claude/route18-v13
+After v1.3 is on main: run it without arguments. Without v1.3 in the source the script stops.
 
 The hidden Flemish demo vl-klaar-voor-18 (derde graad secundair onderwijs, Vlaanderen) plays at the level of Route 18 v1.2: cases with
 puzzles in four forms, stars and a rank, the cabinet with four locks, short animations, "Weet je nog?" and the eindbaas after the end
@@ -15,10 +21,14 @@ page gets its own template: a copy of route-18.html.tpl with
   - texts that only fit the Dutch site (wishes with DUO and huurtoeslag, the slow and noscript lines that point to the Dutch
     docentenpagina) in a Flemish version; the eindbaas queue has "jongeren" (the infobalie of a youth centre), not "leerlingen";
   - four more drawings for the notes and the planner: klok, sleutel, hart, kaart;
-  - the privacy link goes to the concept page vl-klaar-voor-18/privacy.html (concept, not approved).
+  - the privacy link goes to the concept page <slug>/privacy.html (concept, not approved);
+  - v1.3 texts in Flemish (VLS_V13), and per lesson its own words in the lesson field v13.text (for example the name on the plan card);
+  - the transfer question at the end (v13.transfer) also works without exam years and dates: a rule on your own situation, with the line of
+    v13.transfer.card on the plan card;
+  - the teacher's quick start links to leerkrachtenblad.pdf of the lesson (there is no spelleiderskaart or printpakket for Flanders).
 The existing templates are never edited, so no Dutch lesson changes. Run it again after a change to route-18.html.tpl, then
-make.py build vl-klaar-voor-18 vl-verzekerd (the second Flemish demo, 20 Dec 2026, uses this template too) and vl_leerkrachtenblad.py for both."""
-import os, re
+make.py build vl-klaar-voor-18 vl-verzekerd vl-studentenjob (all three Flemish demos use this template) and vl_leerkrachtenblad.py for each."""
+import os, re, subprocess, sys
 
 F = os.path.dirname(os.path.abspath(__file__))
 SRC = f'{F}/src/engine/route-18.html.tpl'
@@ -56,8 +66,25 @@ VL12 = r"""  const VLS_V12 = {
     bxQueue: (i, n) => `Jongere ${i} van ${n}`,
     bxRules: (a, b, c, m, n) => [`Goed: ${a} seconden erbij en punten. De klok komt nooit boven jullie starttijd. Meer goed op rij? Meer punten per vraag.`, `Fout: ${b} seconden eraf, bij waar of niet waar ${c}. Gokken loont dus niet.`, 'Onderweg komt een nepmail langs. Tik de tekens van nep aan.', `Verslaan? Help minstens ${m} van de ${n} jongeren voordat de tijd op is. Een hogere rang vraagt ook meer dan de helft goed.`, 'Pauze nodig? Tik op Pauze. De klok staat dan stil.'],
     bxEndLead: (k, a, n, m) => k === 'beaten' ? `Jullie hielpen ${a} van de ${n} jongeren in de rij. Genoeg om de eindbaas te verslaan!` : k === 'queue' ? `Jullie hielpen ${a} van de ${n} jongeren. Verslaan lukt vanaf ${m}: lees elke vraag goed.` : `Jullie hielpen ${a} van de ${n} jongeren in de rij.`,
+    bxRuleForms: 'Onderweg komen ook andere vormen langs, zoals een nepmail en een schuif. Bij elke vraag staat wat je doet.',
+    bxRuleCap: (a, d) => `Goed: ${a} seconden erbij en punten, tot de witte streep op de klok. Die streep zakt ${d} seconden per jongere. Meer goed op rij? Meer punten per vraag.`,
     accProjNote: () => 'Richttijd per zaak, gelijk aan het leerkrachtenblad. Om 00:00 gaat elk tweetal via We stoppen naar de eindcheck. Met Esc gaat u terug naar het leerkrachtenscherm.'
   };
+"""
+
+VL13 = r"""  // vl (vl_tpl.py, 23 Dec 2026): v1.3 texts for Flanders; a lesson can set its own words in v13.text (only known keys).
+  const VLS_V13 = {
+    qsH: 'Klaar in 10 minuten', qsLead: 'Vier stappen. Een klok houdt de voorbereidingstijd bij. U ziet die terug in het lesverslag op dit scherm.',
+    qsSteps: [['plan', 'Lees het leerkrachtenblad', 'Lesplan per minuut, de vier stellingen, de bronnen en de verbetersleutel. Ongeveer 5 minuten.'],
+      ['print', 'Print de papiertjes', 'Mijn overzicht, 4 per A4. De knop staat verder op dit scherm. Lees de code van de kast niet voor en zet de verbetersleutel niet op het bord.'],
+      ['link', 'Test de link', 'Open het leerlingscherm in een nieuw tabblad. Ziet u het startscherm van de les? Dan werkt de link. Deze les verstuurt niets.'],
+      ['board', 'Start de les en zet het bord in Projectiemodus', 'Tik op Start de les. Zet dan het bord in Projectiemodus: groot, met de klascode, de QR-code en de timer.']],
+    v13PlanWhere: 'Waar of bij wie?', v13PlanCardH: 'Mijn plan', v13PlanHome: 'Thuis: laat deze kaart zien en vraag wie je kan helpen.',
+    v13PlanSlip: 'Schrijf je stap ook op je papiertje Mijn overzicht.', v13SlipH: 'Wat staat er op je papiertje?', v13TrOk: 'Goed!', v13QsCard: 'Open het leerkrachtenblad (pdf)'
+  };
+  Object.assign(V13S, VLS_V13);
+  Object.keys(X13.text || {}).forEach(k => { if (k in V13S) V13S[k] = X13.text[k]; });
+  for (const k of Object.keys(V13S)) V13S[k] = vlDeep(V13S[k]);
 """
 
 ICONS_ADD = (" klok: '<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>', sleutel: '<circle cx=\"8\" cy=\"12\" r=\"4\"/><path d=\"M12 12h9M18 12v3M21 12v2\"/>',"
@@ -78,19 +105,35 @@ CODE = [
      "pet: '<path d=\"M2 9l10-4.5L22 9l-10 4.5z\"/><path d=\"M6 11v4.5c3.5 2.6 8.5 2.6 12 0V11M22 9v5.5\"/>'," + ICONS_ADD, 1),
     ("  const ICON_NL = { wegwijzer: 'wegwijzer', oog: 'oog', pen: 'pen', pet: 'studentenpet' };",
      "  const ICON_NL = { wegwijzer: 'wegwijzer', oog: 'oog', pen: 'pen', pet: 'studentenpet', klok: 'klok', sleutel: 'sleutel', hart: 'hart', kaart: 'bankkaart' };", 1),
+    # ----- v1.3 (23 Dec 2026) -----
+    ("  // The teacher's help texts that still said \"kamer\" or \"het slot\" (review 20 Dec 2026, F2)", VL13 + "  // The teacher's help texts that still said \"kamer\" or \"het slot\" (review 20 Dec 2026, F2)", 1),
+    ("['De code volgt de jaarplanner op de kast, niet de volgorde van de zaken. Laat het tweetal de tekeningen op de briefjes naast de planner leggen.'",
+     "['De code volgt de checklist op de kast, niet de volgorde van de zaken. Laat het duo de tekeningen op de briefjes naast de checklist leggen.'", 1),
+    # the transfer question without years and dates
+    ("      <fieldset><legend>${esc(X.qYear || '')}</legend>${radios('v13year', years.map(y => [String(y), String(y)]), tr.year)}</fieldset>\n",
+     "      ${years.length ? `<fieldset><legend>${esc(X.qYear || '')}</legend>${radios('v13year', years.map(y => [String(y), String(y)]), tr.year)}</fieldset>` : ''}\n", 1),
+    ("      if (!tr.route || !tr.year || !tr.date) {", "      if (!tr.route || (!tr.year && ((X13.transfer || {}).years || []).length) || !tr.date) {", 1),
+    ("{ d: g.when.txt, n: g.next.txt }) : g.when.txt)}</p>` : '';", "{ d: g.when.txt, n: g.next.txt }) : g.when.txt)}</p>`\n      : tr.done && (X.card || {})[tr.route] ? `<p class=\"v13-card-x\" id=\"v13cardx\">${esc(X.cardDate || '')}: ${esc(X.card[tr.route])}</p>` : '';", 1),
+    ("add('plan', '../pilotpakket/route-18-spelleiderskaart.pdf', t('v13QsCard')); add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));",
+     "add('plan', 'leerkrachtenblad.pdf', t('v13QsCard'));", 1),
 ]
 
 
-def main():
-    s = open(SRC, encoding='utf-8', newline='').read()
+def main(argv):
+    if argv[:1] == ['--rev']:  # the committed template of another branch; nothing of that branch is checked out here
+        s = subprocess.run(['git', '-C', F, 'show', argv[1] + ':tools/lesfabriek/src/engine/route-18.html.tpl'], check=True, capture_output=True).stdout.decode('utf-8')
+    else:
+        s = open(argv[1] if argv[:1] == ['--src'] else SRC, encoding='utf-8', newline='').read()
+    if 'Route 18 v1.3 begin' not in s:
+        sys.exit('vl_tpl.py: the source has no Route 18 v1.3. Use --rev origin/claude/route18-v13 until v1.3 is on main.')
     for old, new, n in CODE:
         c = s.count(old)
         assert c == n, f'{c}x (want {n}): {old[:90]!r}'
         s = s.replace(old, new)
-    assert not any(x in VL + VL_HELP + VL12 for x in ('\u2014', '\u2013')), 'dash in the Flemish texts'
+    assert not any(x in VL + VL_HELP + VL12 + VL13 for x in ('\u2014', '\u2013')), 'dash in the Flemish texts'
     open(OUT, 'w', encoding='utf-8', newline='').write(s)
     print(f'{OUT}: {len(CODE)} changes')
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])

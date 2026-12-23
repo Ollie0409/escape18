@@ -8,8 +8,8 @@
                                                          the older lessons predate those rules and are listed, not failed);
                                                       3. every page with a CSP meta tag passes tools/csp.py, and every les/ page has one;
                                                       4. every relative href and src in the site resolves (linkcheck.py);
-                                                      5. Route 18: no room text takes over 5 or more words of a check question
-                                                         (checkoverlap.py, pilotafwijking 4).
+                                                      5. Route 18 and Verzekerd: no room text takes over 5 or more words of a
+                                                         check question (checkoverlap.py, pilotafwijking 4 and concept-afwijking 8).
   python3 tools/lesfabriek/make.py build [page ...]   build topic-engine pages from src into the repository (all pages if none
                                                       given), then run the CSP check on them.
   python3 tools/lesfabriek/make.py pdf <slug> ...     rebuild docent.pdf, and for a listed lesson also the checklist dag 1 and the
@@ -28,7 +28,8 @@ PY = sys.executable
 # lessons whose data meet validate.py today; a regression here fails the check (the others are older and only listed)
 STRICT = {'bankzaken', 'g__rotterdam__rekening-blijft-liggen', 'huurder-rechten', 'je-eerste-papieren', 'je-eerste-stem', 'kopen-onder-druk',
           'lenen-en-rood-staan', 'maandbudget', 'mag-ik-werken', 'nu-kopen-later-betalen', 'rekening-blijft-liggen', 'samenwonen',
-          'studieschuld', 'toeslag-terugbetalen', 'veilig-op-stage', 'vl-klaar-voor-18', 'vl-verzekerd', 'zorgpremie-achterstand'}
+          'studieschuld', 'toeslag-terugbetalen', 'veilig-op-stage', 'vl-klaar-voor-18', 'vl-studentenjob', 'vl-verzekerd',
+          'zorgpremie-achterstand'}
 
 
 def run(cmd, env=None, quiet=False):
@@ -72,10 +73,12 @@ def check():
     print(f'   {len(pages)} pages')
     print('4. relative links')
     bad += run([PY, f'{F}/linkcheck.py', REPO]) != 0
-    print('5. no lesson on the test (Route 18, pilotafwijking 4): no room text takes over 5 or more words of a check question')
-    bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/route-18.json', '--quiet']) != 0
+    print('5. no lesson on the test (Route 18 and Verzekerd, pilotafwijking 4 and 8): no room text takes over 5 or more words of a check question')
+    for k in ('route-18', 'verzekerd'):
+        bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/{k}.json', '--quiet']) != 0
     bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/vl-klaar-voor-18.json', '--quiet']) != 0  # Vlaamse demo 1.2 (19 Dec 2026)
     bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/vl-verzekerd.json', '--quiet']) != 0  # tweede Vlaamse demo (20 Dec 2026)
+    bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/vl-studentenjob.json', '--quiet']) != 0  # derde Vlaamse demo (23 Dec 2026)
     print('check: ' + ('OK' if not bad else f'{bad} problem(s)'))
     return 1 if bad else 0
 

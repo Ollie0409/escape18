@@ -6,12 +6,16 @@ Geen les op de toets (Route 18 v1.2, pilotafwijking 4, besluit controlekamer 18 
 uit die checkvraag overneemt. Plus een vaste lijst van woordgroepen uit de review van 18 december die (bijna) letterlijk uit een checkvraag komen
 of een sleutel of afleider aanleren, en de woorden van de controlevraag (zorgpremie): die mogen nergens in de les staan.
 
-Wat telt als lestekst: alle tekst in de lesdata behalve `check` (de checks zelf), `sources` (bronnamen), `teacher` (alleen voor de docent) en
-`changes` (versielijst). Dus de kamers, documenten, regels, puzzels, feedback, hints, briefjes, de proloog, de kast, "Dit neem je mee",
+Wat telt als lestekst: alle tekst in de lesdata behalve `check` (de checks zelf), `sources` (bronnamen), `teacher` (alleen voor de docent),
+`changes` (versielijst) en commentaar onder een sleutel met een liggend streepje ervoor (`_bron`, `_note`: leerlingen zien die nooit). Dus de kamers, documenten, regels, puzzels, feedback, hints, briefjes, de proloog, de kast, "Dit neem je mee",
 Snel klaar?, het plan en het strookje.
 
 Woorden: kleine letters, accenten weg, alles wat geen letter of cijfer is, scheidt woorden ("mbo 4-diploma" is mbo, 4, diploma).
-Uitkomst: een tabel per checkvraag; exit 1 als er iets overlapt. make.py check draait dit voor route-18."""
+Uitkomst: een tabel per checkvraag; exit 1 als er iets overlapt. make.py check draait dit voor route-18 en verzekerd.
+
+Per les een eigen vaste lijst (BLOCKS, op `slug` van de lesdata): de checkvragen heten in elke les C1 tot XB, maar gaan over iets anders.
+Verzekerd v1.2 (concept-afwijking 8, 19 december 2026): de woorden van de twee controlevragen (bsa en OER, stemhulp en partij) en een paar
+korte sleutelzinnen uit de checks die net onder de 5 woorden blijven."""
 import sys, json, re, unicodedata
 
 # Woordgroepen die de review (18 december 2026, punt 4 en MOET 6) aanwees, of die een sleutel of afleider van een checkvraag letterlijk aanleren.
@@ -25,6 +29,15 @@ BLOCK = [
     ('basisbeurs van dit jaar', 'C3/B3'), ('volgend studiejaar opnieuw', 'C3/B3'),
     ('premie', 'XA/XB'), ('zorgverzekering', 'XA/XB'), ('zorgpremie', 'XA/XB'), ('wordt 18', 'XA/XB'), ('18e verjaardag', 'XA/XB'),
 ]
+# Verzekerd v1.2 (concept-afwijking 8): de controlevragen gaan over het bsa (XA) en een stemhulp (XB); die woorden horen nergens in de les.
+# Daarnaast sleutels en afleiders van C2, C4, B2 en B4 die korter zijn dan 5 woorden, en de gevallen van de checks zelf.
+BLOCK_VERZEKERD = [
+    ('bsa', 'XA'), ('oer', 'XA'), ('studiepunten', 'XA'), ('studieadvies', 'XA'), ('stemhulp', 'XB'), ('partij', 'XB'), ('stemmen op', 'XB'),
+    ('het zijn je eigen spullen', 'C2'), ('eigen laptop', 'C2'), ('laptop vallen', 'C2'), ('alleen schade aan mensen', 'C2'),
+    ('fietstas', 'C4'), ('kleine leugen', 'C4/B4'), ('recht op geld verliezen', 'C4'), ('je kunt je geld verliezen', 'B4'),
+    ('telefoon van een vriendin', 'B2'), ('van tafel', 'B2'), ('zegt dat hij gestolen is', 'B4'), ('dat hij gestolen is', 'B4'),
+]
+BLOCKS = {'route-18': BLOCK, 'verzekerd': BLOCK_VERZEKERD}
 SKIP = {'check', 'sources', 'teacher', 'changes'}
 
 
@@ -46,7 +59,7 @@ def texts(x, path=''):
             yield from texts(v, f'{path}[{i}]')
     elif isinstance(x, dict):
         for k, v in x.items():
-            if path == '' and k in SKIP:
+            if (path == '' and k in SKIP) or k.startswith('_'):  # `_bron`, `_note`: commentaar voor de makers, leerlingen zien het nooit
                 continue
             yield from texts(v, f'{path}.{k}' if path else k)
 
@@ -77,7 +90,7 @@ def run(L, n=5):
                 if g in lesson_grams:
                     hits.append((label, ' '.join(g), lesson_grams[g][:3]))
         blocks = []
-        for phrase, owner in BLOCK:
+        for phrase, owner in BLOCKS.get(L.get('slug'), BLOCK):
             if qid not in owner.split('/'):
                 continue
             pat = re.compile(r'(?<![a-z0-9])' + re.escape(phrase) + r'(?![a-z0-9])')
