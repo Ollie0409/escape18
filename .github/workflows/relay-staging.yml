@@ -115,7 +115,7 @@ jobs:
         run: |
           for i in $(seq 1 24); do curl -fsS "$ADRES/api/netwerktest" 2>/dev/null | grep -q '"ok":true' && break; sleep 5; done
           curl -fsS "$ADRES/api/netwerktest" | grep -q '"ok":true'
-          for pad in route-18/ platform/; do c=$(curl -s -o /dev/null -w '%{http_code}' "$ADRES/$pad"); [ "$c" = 404 ] || { echo "::error::$pad geeft $c, verwacht 404"; exit 1; }; done
+          c=$(curl -s -o /dev/null -w '%{http_code}' "$ADRES/platform/"); [ "$c" = 404 ] || { echo "::error::platform/ geeft $c, verwacht 404"; exit 1; }
           c=$(curl -s -o /dev/null -w '%{http_code}' "$ADRES/live/netwerktest/"); [ "$c" = 200 ] || { echo "::error::netwerktest geeft $c"; exit 1; }
           sleep 10
           node smoke.mjs "$ADRES" || { sleep 30; node smoke.mjs "$ADRES"; }

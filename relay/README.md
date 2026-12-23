@@ -152,6 +152,8 @@ Claude deployt niets zonder akkoord, en heeft nooit een token of wachtwoord nodi
 2. Op je eigen computer, in deze map: `npm ci`, dan `npx wrangler login`. Dat opent de browser; je logt daar in. Er is dan geen API-token nodig.
 3. Wil je later toch een token (bijvoorbeeld voor een GitHub Action): maak in het dashboard een token met het sjabloon "Edit Cloudflare Workers", beperkt tot dit ene account en (als het domein er is) die ene zone. Haal de rechten voor KV en R2 weg; die gebruikt de relay niet. Voor de verbruiksbewaking (F6) een apart token met alleen "Account Analytics: Read". Zet een token alleen als geheim in GitHub (Settings, Secrets) of in je eigen terminal als `CLOUDFLARE_API_TOKEN`, nooit in een bestand in de repo.
 
+**Korte weg (sinds 23 december 2026).** Olivier zet twee geheimen in GitHub (`CLOUDFLARE_API_TOKEN` en `E18_PROEF_SLEUTEL`); daarna doet de workflow `relay-staging` alles van B. Zie `STAGING.md`. De stappen hieronder zijn de weg met de hand.
+
 **B. Staging op workers.dev (met testsleutel, zonder domein)**
 
 1. Geheimen zetten. Cloudflare toont een geheim later nooit meer, dus wat je zelf nog nodig hebt, bewaar je eerst in je wachtwoordbeheerder. Vraagt wrangler of hij een nieuwe Worker mag maken: ja.
@@ -165,7 +167,7 @@ Claude deployt niets zonder akkoord, en heeft nooit een token of wachtwoord nodi
 3. Controleren, met het adres dat wrangler toont (`https://escape18-relay.<jouw-subdomein>.workers.dev`):
    - `<adres>/api/netwerktest` geeft `{"ok":true}`;
    - `<adres>/live/netwerktest/`: knop "Test het netwerk" geeft groen;
-   - `<adres>/k/ABCDE23` gaat naar de leerlingpagina; `<adres>/route-18/` en `<adres>/platform/` geven 404;
+   - `<adres>/k/ABCDE23` gaat naar de leerlingpagina; `<adres>/platform/` geeft 404 (Route 18 en Verzekerd zitten sinds 19 december wel in de bundel, alleen voor de proef met sleutel);
    - een klas starten: open `<adres>/live/docent/?wedstrijd=1`. Zonder `?wedstrijd=1` toont de pagina alleen de route met resultaatcodes, want live staat standaard uit. Kies Je eerste maandbudget, vul de testsleutel in en druk op Klas aanmaken. Docenten van een proefles krijgen ook het adres mét `?wedstrijd=1`;
    - `PROEF_SLEUTEL=... node smoke.mjs <adres>` (de sleutel alleen in je eigen terminal; dit werkt op Mac, Linux en WSL. In PowerShell: eerst `$env:PROEF_SLEUTEL="..."`, dan `node smoke.mjs <adres>`);
    - daarna de capaciteitsmeting op staging met de verbruiksanalyse van Cloudflare (v3 5.5). Meldt Cloudflare dat EU-jurisdictie niet kan op het gratis plan, dan is dat een besluit, geen technische fix.
