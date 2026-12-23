@@ -44,42 +44,42 @@ window.E18_BORD = {
   ],
   [
    "mis2",
-   869,
+   874,
    "Missie 2"
   ],
   [
    "reveal3",
-   1109,
+   1114,
    "Slot 2 open"
   ],
   [
    "brief3",
-   1119,
+   1124,
    "Briefing 3"
   ],
   [
    "mis3",
-   1234,
+   1240,
    "Missie 3"
   ],
   [
    "reveal4",
-   1444,
+   1450,
    "Slot 3 open"
   ],
   [
    "brief4",
-   1454,
+   1460,
    "Briefing 4"
   ],
   [
    "mis4",
-   1559,
+   1567,
    "Missie 4"
   ],
   [
    "kast",
-   1739,
+   1747,
    "Slot 4 open, de archiefkast"
   ],
   [
@@ -237,7 +237,7 @@ window.E18_BORD = {
    "icon": "pet",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak2-stem.mp4",
    "file": "briefing-zaak2-stem.mp4",
-   "dur": 115.48,
+   "dur": 120.28,
    "pauseAt": 43.31,
    "sec": 240,
    "guess": {
@@ -359,7 +359,7 @@ window.E18_BORD = {
    "icon": "pen",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak3-stem.mp4",
    "file": "briefing-zaak3-stem.mp4",
-   "dur": 105.52,
+   "dur": 106.72,
    "pauseAt": 27.67,
    "sec": 210,
    "guess": {
@@ -472,7 +472,7 @@ window.E18_BORD = {
    "icon": "oog",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak4-stem.mp4",
    "file": "briefing-zaak4-stem.mp4",
-   "dur": 94.96,
+   "dur": 96.56,
    "pauseAt": 26.87,
    "sec": 180,
    "guess": {
@@ -552,7 +552,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z6",
-     "say": "Voor meelopen en proefstuderen meld je je meestal vooraf aan. Voor een open dag vaak niet.",
+     "say": "Voor meelopen en proefstuderen meld je je meestal vooraf aan. Kijk ook bij een open dag of aanmelden moet.",
      "mark": ""
     },
     {

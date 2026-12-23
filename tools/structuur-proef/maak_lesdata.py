@@ -3,7 +3,7 @@
 
   python3 maak_lesdata.py [--basis REF_OF_PAD] [--check]
 
-Basis: de lesdata van Route 18 v1.3 (standaard de vaste kopie basis/route-18-v13.json, of een git-ref of een ander pad). Daarop komt lesdata/cycli.json: `set` (velden die anders zijn), `teacherPlan` (teacher.plan) en het blok `cycli`.
+Basis: de lesdata van Route 18 v1.3 (standaard de vaste kopie basis/route-18-v13.json, of een git-ref of een ander pad). Daarop komt lesdata/cycli.json: `set` (velden die anders zijn), `teacherPlan` (teacher.plan), `tekstPatch` (losse teksten, oud en nieuw) en het blok `cycli`.
 Uit: tools/lesfabriek/src/lesdata/route-18-cycli.json (slug blijft route-18: zelfde product in de events, eigen versie).
 --check: schrijft niets, exit 1 als het bestand niet gelijk is aan wat dit script zou maken.
 
@@ -29,9 +29,27 @@ def chk_sha(L):
     return hashlib.sha256(json.dumps(L['check'], sort_keys=True).encode()).hexdigest()[:16]
 
 
+def patch(L, P):
+    """Texts of v1.3 that differ in this lesson (fact check 23 Dec 2026): every old text must be in the basis exactly once, never in `check`."""
+    def loop(x, a, b, n):
+        if isinstance(x, str):
+            n[0] += x.count(a); return x.replace(a, b)
+        if isinstance(x, list):
+            return [loop(y, a, b, n) for y in x]
+        if isinstance(x, dict):
+            return {k: loop(v, a, b, n) for k, v in x.items()}
+        return x
+    for a, b in P:
+        n = [0]; L = {k: (v if k == 'check' else loop(v, a, b, n)) for k, v in L.items()}
+        if n[0] != 1:
+            raise SystemExit(f'tekstPatch: {n[0]}x gevonden (moet 1x): {a[:80]!r}')
+    return L
+
+
 def maak(ref):
     L, waar = basis(ref)
     C = json.load(open(os.path.join(HERE, 'lesdata', 'cycli.json'), encoding='utf-8'))
+    L = patch(L, C.get('tekstPatch', {}).get('lijst', []))
     for k, v in C['set'].items():
         L[k] = v
     T, TS = dict(L['teacher'], plan=C['teacherPlan']), C.get('teacherSet', {})

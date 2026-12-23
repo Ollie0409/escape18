@@ -1245,5 +1245,35 @@
    "Nepmail (voor iedereen, zonder ster)": "Missie 2, laatste stap. Drie tekens: de afzender (Gmail), haast en dreigen, de knop om in te loggen. Wat doe je: niet klikken, zelf inloggen via de homepage van DUO, melden bij de Fraudehelpdesk.",
    "Bonus: bsa in de OER": "Turbo van missie 2. Fout: elke opleiding dezelfde bsa-norm, en nergens meer studeren. De regels staan in de OER; een andere opleiding mag meestal wel."
   }
+ },
+ "tekstPatch": {
+  "_uitleg": "Teksten van v1.3 die in deze les anders zijn (maak_lesdata.py): [oud, nieuw]. Elke oude tekst moet precies 1 keer voorkomen, anders stopt het script. De basiskopie blijft zoals hij is. Feitencheck van 23 december 2026: P1 (open dag en aanmelden), P2 (bedragen van de ov-schuld zijn van 2026) en P3 (studiefinanciering te laat stopzetten). De goede antwoorden van b-open (niet waar) en b-vooraf (mee en proef) blijven gelijk.",
+  "_bron": "P1: Studiekeuze123, Hoe bereid ik me voor op een open dag (https://www.studiekeuze123.nl/wat-ga-jij-kiezen/artikel/hoe-bereid-ik-me-voor-op-een-open-dag, gelezen 23 december 2026): \"Heb je een open dag gevonden? Meld je dan aan\". P2: DUO, ov-schuld terugbetalen (https://duo.nl/particulier/ov-schuld-terugbetalen/index.jsp, gelezen 23 december 2026): \"€ 96,09 per halve maand in 2026\". P3: DUO, studiefinanciering stopzetten (https://duo.nl/particulier/studiefinanciering-stopzetten.jsp, gelezen 23 december 2026): \"kunt u alleen nog per de volgende maand stopzetten\".",
+  "lijst": [
+   [
+    "Voor een open dag moet je je altijd eerst aanmelden.",
+    "Voor een open dag hoef je je nooit aan te melden."
+   ],
+   [
+    "Niet waar: voor een open dag vaak niet. Voor meelopen en proefstuderen meestal wel.",
+    "Niet waar: meld je liever vooraf aan. Kijk op de site van de school."
+   ],
+   [
+    "Waarvoor meld je je meestal vooraf aan?",
+    "Bij welke twee volg je zelf een les of minicollege?"
+   ],
+   [
+    "Meelopen en proefstuderen. Voor een open dag vaak niet.",
+    "Meelopen en proefstuderen. Een open dag is om rond te kijken."
+   ],
+   [
+    "Op 19 december 2026 noemde DUO in de eerste maand € 96,09 per halve maand en daarna € 192,21 per halve maand; zulke bedragen kunnen per jaar wijzigen, dus noem in de klas geen bedrag zonder het op duo.nl na te kijken.",
+    "In 2026 was de ov-schuld in de eerste maand € 96,09 per halve maand. Daarna was het € 192,21. In 2027 kan dit anders zijn. Kijk eerst op duo.nl."
+   ],
+   [
+    "Doe je dat te laat, dan kan DUO geld terugvragen (DUO).",
+    "Ben je later? Dan kan het pas vanaf de volgende maand (DUO)."
+   ]
+  ]
  }
 }

@@ -52,7 +52,7 @@ Gok eerst: "Yara wil naar het mbo. Ze meldt zich op 1 mei aan. Is ze dan te laat
 
 ## Briefing 4 · z4-kijken · briefing-zaak4
 
-Duur 1:35 (geschat met 2,5 woorden per seconde, plus 5,5 s aftellen bij Gok eerst en 1,1 s stilte na de onthulling). 200 woorden, 1109 tekens voor de stem, 8 stembestanden (`Z1.mp3`, `Z2.mp3`, `Z3.mp3`, `Z4.mp3`, `Z5.mp3`, `Z6.mp3`, `Z7.mp3`, `Z8.mp3`).
+Duur 1:37 (geschat met 2,5 woorden per seconde, plus 5,5 s aftellen bij Gok eerst en 1,1 s stilte na de onthulling). 203 woorden, 1128 tekens voor de stem, 8 stembestanden (`Z1.mp3`, `Z2.mp3`, `Z3.mp3`, `Z4.mp3`, `Z5.mp3`, `Z6.mp3`, `Z7.mp3`, `Z8.mp3`).
 
 Gok eerst: "Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest ze?" 1: een meeloopdag · 2: een open dag · goed: 1. Missie daarna: 180 s (Kies 4 keer, Schuif, Turbo: Turbo: 2 fouten op de flyer).
 
@@ -63,6 +63,6 @@ Gok eerst: "Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest z
 | Z3 | 0:27 | Het is één. | (gelijk) | Onthulling |
 | Z4 | 0:30 | Er zijn drie manieren. Een open dag: de hele school is open. Je kijkt breed rond bij allerlei opleidingen, en je praat met studenten en docenten. Een meeloopdag: je loopt meestal een gewone lesdag mee met een student, in de echte lessen. Proefstuderen: je volgt een minicollege, een korte les, en maakt een opdracht. Samen met andere scholieren, dus geen gewone les. Lina wil de echte lessen zien. Dus een meeloopdag. | (gelijk) | De drie manieren uit de kieswijzer (w1 tot w3; skActiviteiten, skProefstuderen), de gok van Lina terug |
 | Z5 | 1:00 | Zo kies je. Wat wil je weten? Breed kijken: een open dag. Een gewone lesdag: een meeloopdag. De stof testen, niet in een echte les: proefstuderen. | (gelijk) | De keuze als vraag (v13.example van zaak 4, z4a.explain) |
-| Z6 | 1:12 | Voor meelopen en proefstuderen meld je je meestal vooraf aan. Voor een open dag vaak niet. | (gelijk) | Kieswijzer w4 |
-| Z7 | 1:18 | Dit neem je mee: kies één dag om te kijken, en zet hem in je agenda. | (gelijk) | Samenvatting (remember van zaak 4). Ook de kaart Terugkijken |
-| Z8 | 1:25 | Jouw missie: help vier leerlingen kiezen, en plan de aanmelding van Lina. Je hebt drie minuten. Open zaak 4. | Jouw missie: help vier leerlingen kiezen, en plan de aanmelding van Lina. Je hebt drie minuten. Open zaak vier. | Overdracht naar de laptop |
+| Z6 | 1:12 | Voor meelopen en proefstuderen meld je je meestal vooraf aan. Kijk ook bij een open dag of aanmelden moet. | (gelijk) | Kieswijzer w4; open dag: feitencheck 23 december 2026, Studiekeuze123: "Heb je een open dag gevonden? Meld je dan aan" |
+| Z7 | 1:20 | Dit neem je mee: kies één dag om te kijken, en zet hem in je agenda. | (gelijk) | Samenvatting (remember van zaak 4). Ook de kaart Terugkijken |
+| Z8 | 1:27 | Jouw missie: help vier leerlingen kiezen, en plan de aanmelding van Lina. Je hebt drie minuten. Open zaak 4. | Jouw missie: help vier leerlingen kiezen, en plan de aanmelding van Lina. Je hebt drie minuten. Open zaak vier. | Overdracht naar de laptop |
