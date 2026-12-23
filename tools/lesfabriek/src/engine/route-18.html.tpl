@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-Dn292XOIF2V5WFmk45Cm4WNNHu3oCn/CxCSKGNbV8QU=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-h7iroZik5i/dUe+G0lphFKC2qE89yHBHFzEIqmUtG7g=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -951,7 +951,10 @@ html.v13 .v12-rows.v12-kal .v12-item{grid-template-columns:minmax(0,30%) minmax(
 .v13-card-a{font:800 22px/1.2 var(--display);margin:4px 0 0}.v13-card-d{font-size:18px;font-weight:700;margin:0}.v13-card-x{margin:0}.v13-card-h{margin:6px 0 0;color:var(--muted)}
 .v13-local{max-width:760px}.v13-nav{width:100%;justify-content:space-between}
 .v13-take{padding:4px 18px;gap:4px}.v13-take>summary{min-height:44px}
-@media (max-width:640px){html.v13 .esc-stars small{font-size:12.5px}html.v13 .esc-stars{min-width:0;padding:6px 10px}}
+@media (max-width:640px){html.v13 .esc-stars small{font-size:12.5px}html.v13 .esc-stars{min-width:0;padding:4px 10px}
+  /* phone header (grade of 23 Dec 2026): one line for the case, one for the locks and stars, one for what comes next */
+  html.v13 .esc-hud{padding:8px 12px;gap:6px 10px;border-radius:14px}html.v13 .esc-hud .esc-hud-t{display:flex;align-items:baseline;gap:10px;min-width:0}html.v13 .esc-hud .v13-where,html.v13 .v12-slotn,html.v13 .esc-stars .bx-hudline{display:none}html.v13 .esc-hud .esc-h1{font-size:19px;line-height:1.15}html.v13 .esc-hud .esc-kicker{white-space:nowrap}html.v13 .v12-locks li{width:30px;height:30px}html.v13 .esc-stars>span[aria-hidden]{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 8px}html.v13 .esc-stars b{font-size:18px}
+  html.v13 .v12-next{padding:6px 12px;gap:4px 8px;font-size:15px}html.v13 .v12-next .v13-clock{margin-left:0}}
 @media (max-width:560px){.v13-clock{margin-left:0}.v13-steps li{padding:5px 9px;font-size:14px}.v13-tr .opt,.v13-plan .opt{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.v13-stamp{transform:none}}
 @media print{.v13-steps,.v13-nav,.v13-snd{display:none!important}body.print-plan .v13-card{border-width:2px}}
@@ -1005,13 +1008,13 @@ html.v13 .esc-qv .vl-pin{font-size:15px}
 .v13-swapbox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:14px;background:var(--sun);color:var(--sun-ink);width:100%}.v13-swapbox p{margin:0;font:800 20px/1.2 var(--display)}.v13-alldone{margin:0;padding:12px 16px;border-radius:14px;background:var(--ok-soft);border-left:5px solid var(--ok);font-weight:700}
 .v13-btabs{display:flex;flex-wrap:wrap;gap:8px}.v13-btabs .btn{min-height:44px;padding:8px 16px}.v13-btabs .v13-bsnd{margin-left:auto}.p-view.v13-pv{gap:8px;min-height:calc(100vh - 74px)}.p-main[hidden]{display:none}
 .v13-pv .p-timer .t-clock{font-size:clamp(72px,min(10vw,18vh),200px)}.v13-pv .p-timer,.v13-pv .p-join,.v13-pv .p-side{padding:12px 16px}.v13-pv .p-qr svg{width:clamp(130px,min(14vw,24vh),300px)}.v13-pv .p-rules{gap:2px;font-size:clamp(15px,1.2vw,22px)}.v13-pv .p-rooms{gap:4px}.v13-pv .p-rooms li{padding:4px 10px}
-.v13-strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:8px 16px;border-radius:18px;background:var(--ink);color:var(--bg)}.v13-stripm svg{width:112px;height:115px;display:block}.v13-strips{display:grid;gap:8px;min-width:0}.v13-striph{margin:0;font-size:17px}.v13-striph b{font:800 20px/1 var(--display);margin-right:6px}
+.v13-strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:8px 16px;border-radius:18px;background:var(--ink);color:var(--bg)}.v13-stripm svg{width:112px;height:115px;display:block}@media (max-height:800px) and (min-width:1001px){.p-view.v13-m-timer{gap:8px}.v13-m-timer .p-note{display:none}.v13-m-timer .v13-strip{padding:4px 14px}.v13-m-timer .p-main{min-height:0}.v13-m-timer .p-qr svg{width:min(15vw,190px);height:auto}}.v13-strips{display:grid;gap:8px;min-width:0}.v13-striph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin:0;font-size:17px}.v13-striph p{margin:0}.v13-striph b{font:800 20px/1 var(--display);margin-right:6px}
 .v13-hp{position:relative;height:30px;border-radius:15px;overflow:hidden;background:#ffffff2e;border:2px solid #fff6}.v13-hp i{position:absolute;inset:0;background:#e4574f;transform-origin:left;transition:transform .5s cubic-bezier(.2,.9,.3,1)}.v13-hp i.low{background:#f2b43c}.v13-hp b{position:absolute;inset:0;display:grid;place-items:center;font:800 16px/1 var(--mono);color:#fff;text-shadow:0 1px 3px #000c}
 .v13-cnts{display:flex;flex-wrap:wrap;gap:8px 18px}.v13-cnt{display:inline-flex;align-items:center;gap:6px}.v13-cnt .btn{min-width:44px;min-height:44px;padding:4px;background:transparent;color:inherit;border-color:currentColor}.v13-cnt b{min-width:1.6em;text-align:center;font:800 20px/1 var(--mono)}.v13-cntl{font-weight:700}
 .v13-board{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding:20px 28px;border-radius:22px;background:#10262f;color:#fff;min-height:58vh}.v13-board h2{margin:0;font:800 clamp(32px,3.6vw,64px)/1.08 var(--display);font-stretch:112%}.v13-board h2:focus{outline:none}.v13-board p{margin:0}.v13-board .btn.ghost{color:#fff;border-color:#fff8;background:transparent}.v13-board .btn:not(.ghost){background:#f2b43c;color:#2a1d00;border-color:#f2b43c}.v13-board .btn:disabled{opacity:.45}.v13-board .note{color:#d6e4e2}
 .v13-mon{width:100%;height:auto;max-height:52vh;display:block}.v13-mon .ps{fill:#fffdf4;stroke:#b7ab8c;stroke-width:1.5}.v13-mon .pl{stroke:#c9bfa6;stroke-width:2.5;fill:none}.v13-mon .sh{fill:#0006}.v13-mon .fp{fill:#fff6d8;stroke:#8a7a4e;stroke-width:3}.v13-mon .st{fill:none;stroke:#c23b3b;stroke-width:4}.v13-mon .face circle,.v13-mon .face ellipse{fill:#10262f}.v13-mon .face .w{fill:#fff;stroke:#10262f;stroke-width:3}.v13-mon .ln{fill:none;stroke:#10262f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.v13-mon .okk{fill:none;stroke:#5fcf8f;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
 .v13-bergm{position:relative;display:grid;place-items:center}.v13-bergm .v13-conf-p{position:absolute;left:50%;top:40%;width:12px;height:18px}.v13-bergm.bam .v13-mon{animation:v13bam .5s}@keyframes v13bam{15%{transform:translateX(-16px) rotate(-3deg)}35%{transform:translateX(14px) rotate(3deg)}60%{transform:translateX(-8px)}}.v13-hit{position:absolute;top:8%;right:14%;font:800 clamp(48px,6vw,96px)/1 var(--display);color:#f2b43c;opacity:0}.v13-hit.go{animation:v13hit 1.1s ease-out both}@keyframes v13hit{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.2)}70%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
-.v13-bergs{display:grid;gap:8px}.v13-berg{padding:14px 24px}.v13-board.v13-berg h2{font-size:clamp(26px,2.5vw,52px)}.v13-berg .v13-hp{height:38px;border-radius:22px}.v13-berg .v13-hp b{font-size:22px}.v13-bergt{font:600 clamp(18px,1.5vw,28px)/1.3 var(--body)}.v13-berg form{display:grid;gap:6px}.v13-berg label{font-weight:700;font-size:18px}.v13-berg input{width:96px;min-height:48px;font:800 30px/1 var(--mono);text-align:center;border-radius:12px;border:3px solid #fff;background:#fff;color:#10262f}.v13-berg input:focus-visible{outline:4px solid #f2b43c;outline-offset:2px}.v13-berg .row{align-items:center}.v13-berg.won{background:#02524e}
+.v13-bergs{display:grid;gap:8px}.v13-berg{padding:14px 24px}.v13-qc{border:2px solid var(--teal)}.v13-q{display:grid;gap:12px}.v13-qrow{margin:0;font-weight:700}.v13-qrow b{font:800 30px/1 var(--mono);color:var(--teal)}.v13-qk{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:7px;background:var(--sunk);font:800 15px/1 var(--mono)}.v13-new{margin:0;padding:8px 14px;border-radius:12px;background:var(--sun);color:var(--sun-ink)}.v13-card-w{font-weight:700;border-left:5px solid #e4574f;padding-left:10px}.v13-board.v13-berg h2{font-size:clamp(26px,2.5vw,52px)}.v13-berg .v13-hp{height:38px;border-radius:22px}.v13-berg .v13-hp b{font-size:22px}.v13-bergt{font:600 clamp(18px,1.5vw,28px)/1.3 var(--body)}.v13-berg form{display:grid;gap:6px}.v13-berg label{font-weight:700;font-size:18px}.v13-berg input{width:96px;min-height:48px;font:800 30px/1 var(--mono);text-align:center;border-radius:12px;border:3px solid #fff;background:#fff;color:#10262f}.v13-berg input:focus-visible{outline:4px solid #f2b43c;outline-offset:2px}.v13-berg .row{align-items:center}.v13-berg.won{background:#02524e}
 .v13-prom .v13-mon{max-height:none;width:120px;float:right;margin:0 0 4px 12px}@media (min-width:861px){html.v13 .v12-pro{max-width:1040px;padding-right:330px;position:relative}.v13-prom .v13-mon{position:absolute;right:24px;top:50%;width:280px;margin:0;transform:translateY(-50%);float:none}}
 /* class intro on the board: a drawn film (SVG and CSS, no files). The resting state of every part is its last state, so with reduced motion each scene stands still and complete */
 .v13-film{position:fixed;inset:0;z-index:80;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#1b5560,#0e2a33 58%,#081a20);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:0}
@@ -2223,11 +2226,11 @@ window.E18_LESSON=@@E18_LESSON@@;
     : (p.rules || p.rule != null) ? [].concat(p.rules || p.rule).map(line => ({ doc: '@rules', line, id: 'ln-rules-' + line }))
     : (p.lines || [p.line]).map(line => ({ doc: p.doc, line, id: `ln-${p.doc}-${line}` })));
   // The room's rule box ("Regels"): shown with the intro, every question, the digit screen and on paper; never a document.
-  function ruleBox(R, point) {
+  function ruleBox(R, point, only) { // only (v1.3, Q.ruleIds): the rules this puzzle needs, with their own numbers; the pointer always shows its rule
     const RU = R.rules; if (!RU || !RU.lines || !RU.lines.length) return '';
     const pts = [].concat(point || []), many = RU.lines.length > 1, head = RU.title || (many ? t('rulesH') : t('ruleH'));
     return `<aside class="esc-rules-box" aria-label="${esc(head)}"><p class="esc-rules-h"><span class="esc-rules-ic" aria-hidden="true">!</span>${esc(head)}</p><ul>`
-      + RU.lines.map(([id, x], i) => `<li class="ln${pts.includes(id) ? ' ' + markCls : ''}" id="ln-rules-${esc(id)}" tabindex="-1">${many ? `<b>${esc(t('ruleN', i + 1))}</b> ${esc(x)}` : esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join('') + '</ul></aside>';
+      + RU.lines.map(([id, x], i) => only && !only.includes(id) && !pts.includes(id) ? '' : `<li class="ln${pts.includes(id) ? ' ' + markCls : ''}" id="ln-rules-${esc(id)}" tabindex="-1">${many ? `<b>${esc(t('ruleN', i + 1))}</b> ${esc(x)}` : esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join('') + '</ul></aside>';
   }
   // A situation or intro line with the pointed part marked "Kijk hier" (the whole line when the part is not found).
   function markIn(text, part, id) {
@@ -2244,12 +2247,12 @@ window.E18_LESSON=@@E18_LESSON@@;
     const pp = (points || []).find(p => p.doc === '@plain');
     return list.map(k => docHtml(k, R.docs[k], pts.filter(p => p.doc === k).map(p => p.line), pp && R.docs[k].plain && R.docs[k].plain.includes(pp.line) ? pp.line : null)).join('');
   }
-  const rulesFor = (R, points) => ruleBox(R, (points || []).filter(p => p.doc === '@rules').map(p => p.line));
+  const rulesFor = (R, points, Q) => ruleBox(R, (points || []).filter(p => p.doc === '@rules').map(p => p.line), V13 && Q ? Q.ruleIds : null);
   function docsFor(R, keys, points, withRules) { return (withRules ? rulesFor(R, points) : '') + docsOnly(R, keys, points); }
   // Room screens (intro and questions) at 1366 x 768 (engine backlog 7 Nov, G4 S3/S5): the documents start at the top of the right column, next to the
   // question. The rule box goes in the left column under the answers (or under the intro) whenever the screen has documents; without documents it
   // stays in the right column as before. Paper, the digit screen and the clue documents keep the rule box with the documents.
-  const stageParts = (R, keys, points) => { const docs = docsOnly(R, keys, points), rules = rulesFor(R, points);
+  const stageParts = (R, keys, points, Q) => { const docs = docsOnly(R, keys, points), rules = rulesFor(R, points, Q);
     return docs ? { docs, left: rules, n: docKeys(R, keys, points).length } : { docs: rules, left: '', n: 0 }; };
   // Multi-part answers (insurance gate G4 S7): parts are never glued with a capital. As text (the answer sheet table): short parts become "A en b en c",
   // where a following part starts in lower case unless its first word is a name or an abbreviation (a word this lesson also writes with a capital in the
@@ -2298,15 +2301,14 @@ window.E18_LESSON=@@E18_LESSON@@;
     // header chip, rank card (review 20 Dec 2026: the chip read at 12 px; the rank key needed a second read)
     accStarsSub: r => v12Bonus(r) ? `sterren · goud: ${v12Gold()}, met bonus ${v12GoldAll(r)}` : `sterren · goud vanaf ${v12Gold()}`,
     accRankKey: (g, z, r) => `Goud: 3 sterren op elke 4 puzzels. Zilver: 2 op elke 4.${v12Bonus(r) ? ' Een bonuspuzzel telt alleen mee als dat jullie hoger brengt.' : ''} Jullie: ${fmtPts(v12Pts(r))} ${v12Pts(r) === 1 ? 'ster' : 'sterren'} in ${r.done} puzzels.`,
-    accRules: s => ['Samen op één scherm. De bestuurder tikt, de checker vraagt: waarom?', 'In één keer goed: een ster. Bij de tweede keer goed: een halve ster.',
-      'Kies bij elke puzzel zeker of gok. Zeker én goed is een voltreffer.', `Fout? Lees eerst ${s} seconden. Jullie hebben één joker.`, 'Vier sloten open? Dan de code van de archiefkast' + (RAW.boss ? ', en later de eindbaas.' : '.')],
-    accProjRules: s => ['Bestuurder tikt. Checker vraagt: waarom?', 'Zeker of gok? Zeker én goed is een voltreffer.', `Fout? Eerst ${s} seconden lezen.`, 'Eén joker per tweetal.', 'Wissel bij elke zaak.'],
+    accRules: () => ['Samen op één scherm. De bestuurder tikt, de checker vraagt: waarom?', 'In één keer goed: een ster. Bij de tweede keer goed: een halve ster.', 'Vier sloten open? Dan kraken jullie de kast. De andere spelregels komen per zaak.'],
+    accProjRules: s => ['Bestuurder tikt. Checker vraagt: waarom?', `Fout? Eerst ${s} seconden lezen.`, 'Wissel bij elke zaak.'], v13New: 'Nieuw:',
     // fixed roles (23 Dec 2026): the reader of v1.2 is the checker, the other pupil the driver; they swap every case
     v12Lezer: who => `Checker: ${who}`, v12Roles1: 'Links is de checker: leest voor en vraagt waarom. Rechts is de bestuurder: tikt als jullie het eens zijn.', v12Swap: (a, b) => `Wissel! Nu is ${a} de checker en ${b} de bestuurder.`,
     toDigit: 'Zaak sluiten', v12NextIntro: (i, n) => (i === n ? 'Laatste zaak! ' : '') + (stdQs(L.rooms[i - 1]).length < 2 ? `Zaak ${i} van ${n}, kort: 1 puzzel, dan gaat slot ${i} open.` : `Zaak ${i} van ${n}: 2 puzzels, dan gaat slot ${i} open.`),
     v12NextQ1: i => stdQs(L.rooms[i - 1]).length < 2 ? `Eén puzzel. Daarna gaat slot ${i} open.` : `Puzzel 1 van 2. Daarna nog 1, dan slot ${i}.`, v12NextDone2: i => `Zeg het hardop, dan gaat slot ${i} open.`,
-    v13NextCall: 'Een telefoontje tussendoor. Geen ster, geen straf.', v13ShortL: 'Jullie krijgen de korte versie van deze zaak: één puzzel. Zo halen jullie alle vier de sloten.',
-    v13ConfQ: 'Hoe zeker zijn jullie?', v13Zeker: 'Zeker', v13Gok: 'Gok', v13Volt: 'Voltreffer: zeker én goed!', v13VoltOff: 'Eén voltreffer eraf.', v13ZmAll: 'Je was zeker, maar dit klopte niet. Lees de uitleg goed: juist zo\'n fout onthoud je.',
+    v13NextCall: 'Een telefoontje tussendoor. Geen ster, geen straf.', v13ShortL: 'Korte versie: één puzzel. Zo halen jullie alle vier de sloten.',
+    v13ConfQ: 'Hoe zeker zijn jullie?', v13Zeker: 'Zeker', v13Gok: 'Gok', v13Volt: 'Voltreffer: zeker én goed!', v13ZmAll: 'Je was zeker, maar dit klopte niet. Lees de uitleg goed: juist zo\'n fout onthoud je.',
     v13GokOk: 'Goed gegokt. Lees even waarom het klopt.', v13ZNudge: 'Jullie waren zeker. Toch klopt er iets niet.', v13GNudge: 'Een gok mag mis zijn.',
     v13Joker: 'Zet de joker in', v13JokerSub: 'Eén per les. Nu goed? Dan toch een hele ster.', v13JokerOn: 'Joker ingezet. Gebruik gerust de hint. Nu goed? Dan toch een hele ster.', v13JokerChip: '1 joker', v13JokerGot: 'Joker! Toch een hele ster.',
     v13FirstH: 'Raak!', v13FirstT: 'De eerste puzzel is opgelost.',
@@ -2315,23 +2317,29 @@ window.E18_LESSON=@@E18_LESSON@@;
     v13VeegN: (k, n) => `Kaart ${k} van ${n}`, v13VeegHint: 'Veeg de kaart, of tik op een knop.', v13VeegRev: 'Klopt het zo? Je kunt nog wisselen.', v13LineAll: 'Alles staat op de tijdlijn. Klopt het? Kies zeker of gok.',
     v13SpN: (i, n) => `${i} van ${n}`, v13SpScore: (a, n) => `${a} goed, ${n} spoedzaken`, v13SpOk: 'Goed!', v13SpVolt: 'Voltreffer: zeker én goed!', v13SpNo: 'Niet goed.', v13SpZNo: 'Je was zeker, maar dit klopt niet.', v13SpNext: 'Volgende spoedzaak', v13SpLast: 'Klaar',
     v13SpEnd: (a, n) => `${a} van de ${n} spoedzaken goed`, v13SpAll: 'Mevrouw Bakker kan jullie wel aannemen. Nu de eindcheck.', v13SpSome: 'Knap: dit waren de moeilijkste. Nu de eindcheck.', v13SpLate: 'Tijd! De klastimer staat op 00:00. Nu de eindcheck. Neem rustig de tijd.',
+    bxMiniH: 'Nog één klap: de eindbaas', bxMiniT: (s, n) => `Er wachten nog leerlingen. Jullie hebben ${s} seconden. Help er ${n}, dan is de eindbaas verslagen.`, bxMiniDone: 'De tijd is op. Goed gewerkt!', bxMiniEnd: (a, w) => w ? 'Jullie hielpen de laatste leerlingen. Mevrouw Bakker kan naar huis!' : a ? `Jullie hielpen nog ${a} ${a === 1 ? 'leerling' : 'leerlingen'}.` : 'Dit waren snelle vragen. Kijk hieronder wat klopt.', bxMiniOpen: 'Na de eindcheck: nog één klap, de eindbaas.',
+    v13QQ: (w, d, g, x) => `${w} ${d}. ${w} kiest ${g}. Vandaag is het ${x}.`, v13QRow: 'op rij', v13QBest: (n, k) => `Beste reeks: ${n}${k ? ' (' + k + ')' : ''}.`, v13QNext: (n, k) => `Vanaf ${n} op rij: ${k}.`, v13QGo: 'Volgende leerling', v13QEnd: 'De nabespreking begint. Tik op Terug.',
     v13Dbl: 'Eindsprint: dubbele punten!', v13DblRule: (s, n) => `Eindsprint: in de laatste ${s} seconden en bij de laatste ${n} leerlingen tellen punten dubbel.`,
-    v13KlasH: 'Jullie klaspunten', v13KlasSub: (v, h) => `${v} ${v === 1 ? 'voltreffer' : 'voltreffers'} + ${h} geholpen ${h === 1 ? 'leerling' : 'leerlingen'} bij de eindbaas`, v13KlasSay: 'Roep dit getal als je docent de Papierberg opent. Elk punt is een klap.',
-    v13Cal: (z, zg, g, gg) => `Zeker: ${z} keer, ${zg} goed. Gok: ${g} keer, ${gg} goed.`, v13CalOk: 'Jullie weten goed wat jullie weten.', v13CalNo: 'Vaker zeker dan goed: let op bij het nabespreken.',
+    v13KlasH: 'Samen tegen de Papierberg', v13KlasSub: (k, o, b) => `Jullie klappen: ${k} ${k === 1 ? 'slot' : 'sloten'}${o ? ', de kast' : ''}${b ? ' en de eindbaas' : ''}.`, v13KlasSay: 'Hand omhoog als je docent ernaar vraagt. Alleen het totaal van de klas telt.',
+    v13Cal: (z, zg, g, gg) => `Zeker: ${z} keer, ${zg} goed. Gok: ${g} keer, ${gg} goed.`, v13CalOk: 'Jullie weten goed wat jullie weten.', v13CalNo: 'Jullie waren vaker zeker dan goed. Let daarop bij het nabespreken.',
     // Doe het nu
     v13DoLead: 'Ieder regelt nu zijn eigen eerste stap. Eén tikt, de ander kijkt mee. Na 4 minuten wisselen jullie.', v13WhoL: 'Voor wie?', v13Who: ['Leerling links', 'Leerling rechts'], v13Subs: ['Jouw datum', 'Zoek het echt op', 'Jouw plan', 'In je agenda'], v13SubEdit: 'Wijzig',
     v13ToLook: 'Verder: zoek het op', v13TrAgain: 'Kies iets anders', v13NewTab: 'opent in een nieuw tabblad', v13LookQ: 'Hoe ging het?', v13LookNeed: 'Kies eerst hoe het ging.', v13LookGo: 'Verder: mijn plan',
     v13PlanDay: 'Welke dag?', v13PlanTime: 'Hoe laat?', v13PlanPlace: 'Waar doe je het?', v13PlanObst: 'Wat kan er misgaan? Kies je oplossing.', v13PlanNeed2: 'Kies een stap, een dag, een tijd en een plek.',
     v13IcsBtn: 'Zet in mijn agenda', v13IcsNote: 'Je krijgt een agendabestand met twee meldingen per afspraak: jouw stap en, als hij nog komt, jouw aanmelddatum. Het wordt op dit apparaat gemaakt.', v13IcsOk: 'Gemaakt. Open mijn-stap.ics om het in je agenda te zetten.',
     v13QrL: 'QR-code met jouw stap voor je agenda', v13QrT: 'Of scan met je telefoon. Lukt dat niet? Typ de dag in je agenda.', v13Al1: 'Morgen:', v13Al2: 'Over een uur:', v13Dead: 'Laatste dag om me aan te melden voor een opleiding',
-    v13SwapT: x => `Klaar! Nu ${x}.`, v13SwapB: x => `Wissel: nu ${x}`, v13AllDone: 'Allebei klaar. Hand omhoog als je docent erom vraagt: elke stap is een klap voor de Papierberg.',
+    v13SwapT: x => `Klaar! Nu ${x}.`, v13SwapB: x => `Wissel: nu ${x}`, v13AllDone: 'Allebei klaar? Help een tweetal naast je. Vraag: welke dag, hoe laat en waar? Straks telt elke stap als een klap voor de Papierberg.',
     // the board
     v13TabsBoard: 'Kies wat er op het bord staat', v13KinTab: 'Klasintro', v13TimerTab: 'Klastimer', v13BergTab: 'Papierberg', v13DoTab: 'Doe het nu', v13KinPrev: 'Vorige', v13KinNext: 'Volgende', v13KinPause: 'Pauze', v13KinPlay: 'Verder', v13KinEnd: 'Naar de klastimer', v13KinN: (i, n) => `Beeld ${i} van ${n}`, v13KinSay: 'Lees voor', v13KinHelp: 'Spatie is pauze, de pijltjes gaan een beeld terug of verder, Esc sluit.',
     v13StripT: 'Bij elke gong: hoeveel tweetallen hebben dit slot open?', v13Slot: i => `Slot ${i}`, v13Van: n => `van ${n}`, v13Pairs: 'Tweetallen', v13Less: 'één minder', v13More: 'één meer', v13Hp: (a, b) => `nog ${a} van ${b}`, v13HpNul: 'weg!', v13HpSr: (a, b) => `Papierberg: nog ${a} van ${b} papieren`,
-    v13BergH: 'De klas tegen de Papierberg', v13BergT: 'Elk tweetal roept zijn klaspunten. Elk punt is een klap.', v13BergWon: 'De Papierberg is weg!', v13BergWonT: 'Dat deed de hele klas samen.', v13BergP: 'Klaspunten van een tweetal', v13BergGo: 'Klap!', v13BergC: (a, n) => `${a} van ${n} tweetallen geteld`,
-    v13BergHd: 'De laatste klap: handen met een datum en een tijd', v13BergHgo: 'Tel de handen', v13BergUndo: 'Laatste getal terug', v13BergNew: 'Opnieuw beginnen',
+    v13BergH: 'De klas tegen de Papierberg', v13BergT: 'Handen omhoog bij elke vraag. Elke hand is een klap.', v13BergWon: 'De Papierberg is weg!', v13BergWonT: 'Dat deed de hele klas samen.', v13BergK: 'Kast open', v13BergB: 'Eindbaas verslagen',
+    v13BergHd: 'De laatste klap: handen met een datum en een tijd', v13BergHgo: 'Klap!', v13BergNew: 'Opnieuw beginnen',
     v13DoOne: 'Links op het scherm, rechts zoekt mee.', v13DoTwo: 'Wissel! Nu rechts op het scherm.', v13DoEnd: 'Tijd! Handen omhoog.', v13DoStart: 'Start 8 minuten', v13DoList: ['Jouw eigen aanmelddatum', 'Zoek een echte open dag of meeloopdag', 'Kies een dag, een tijd en een plek', 'Zet het in je agenda'], v13DoQ: 'Straks: hand omhoog als je stap een datum en een tijd heeft.',
     weStopAsk: 'Zegt je docent dat jullie moeten stoppen?',
+    // the clock stops the screens by itself in v1.3 (grade of 23 Dec 2026: three lines said the opposite)
+    typedNote: 'Om 00:00 stoppen de schermen van de leerlingen vanzelf, met de melding Tijd! U hoeft niets te zeggen.',
+    stopNote: 'Om 00:00 stoppen de schermen vanzelf. Wilt u eerder stoppen? Zeg: tik op We stoppen.',
+    accProjNote: () => 'Richttijd per zaak. Om 00:00 stopt elk scherm vanzelf en gaat het tweetal naar de eindcheck. Met Esc gaat u terug naar het docentenscherm.',
     // the teacher screen (review 20 Dec 2026: "kamer" was left where pupils see "zaak")
     qsH: 'Klaar in 10 minuten', qsLead: 'Vier stappen. Een klok houdt de voorbereidingstijd bij. U ziet die terug in het lesverslag op dit scherm.',
     qsSteps: [['plan', 'Lees de spelleiderskaart', 'Eén A4, voor en achter: wat u per minuut zegt en doet, en de vier stellingen voor de nabespreking. Ongeveer 4 minuten.'],
@@ -2345,16 +2353,16 @@ window.E18_LESSON=@@E18_LESSON@@;
     v13Klopt: 'Klopt', v13KloptNiet: 'Klopt niet', v13KloptQ: 'Klopt dit?', v13KloptA: 'het klopt', v13KloptNietA: 'het klopt niet',
     v13TabsL: 'Documenten', v13RulesFold: 'Regels nodig? Probeer het eerst zonder. Tik hier om ze te zien.',
     v13SndL: 'Geluid', v13SndOn: 'aan', v13SndOff: 'uit', v13SndBoard: 'Geluid op het bord', v13SndTipOn: 'Tik om het geluid aan te zetten', v13SndTipOff: 'Tik om het geluid uit te zetten',
-    v13TimeH: 'Tijd! De klastimer staat op 00:00.', v13TimeLead: (k, n) => `Jullie sloten ${k} van de ${n} zaken.`, v13TimeNext: 'Nu de eindcheck: dezelfde soort vragen als aan het begin. Neem rustig de tijd.',
+    v13Grace: 'Tijd! Maar jullie sloten zijn al open. Jullie krijgen nog 1 minuut voor de kast.', v13TimeH: 'Tijd! De klastimer staat op 00:00.', v13TimeLead: (k, n) => `Jullie sloten ${k} van de ${n} zaken.`, v13TimeNext: 'Nu de eindcheck: dezelfde soort vragen als aan het begin. Neem rustig de tijd.',
     v13MailL: 'De mail', v13Found: (a, n) => `Gevonden: ${a} van ${n} tekens van nep.`, v13Sign: 'Teken van nep.', v13NoSign: 'Geen teken van nep.', v13Missed: 'Deze zag je niet.',
-    v13ScamDone: 'Klaar met de mail', v13Todo: 'Wat doe je?',
+    v13ScamDone: 'Klaar met de mail', v13ScamQuick: 'Dit zijn de 3 tekens van nep. Lees ze even.', v13Todo: 'Wat doe je?',
     v13StepsL: 'Eindscherm', v13Step: (i, n) => `Stap ${i} van ${n}`, v13StepNames: ['Wat jullie bereikten', 'Nabespreken', 'Doe het nu'], v13Next: x => `Verder: ${x}`, v13Prev: 'Terug',
     v13TickH: 'Kun je het nu? Vink aan wat je kunt.', v13Practiced: n => `geoefend in zaak ${n}`, v13Part: n => `deels geoefend, in zaak ${n}`, v13NotPracticed: 'niet aan toegekomen: kijk bij de nabespreking',
-    v13ChkLine: (a, b, c, d) => `Startcheck: ${a} van ${b} goed. Eindcheck: ${c} van ${d} goed.`, v13ChkMore: 'Per vraag bekijken',
+    v13ChkLine: (a, b, c, d) => c > a ? `Van ${a} naar ${c} goed: dat hebben jullie vandaag geleerd.` : c >= Math.ceil(.75 * d) ? `Eindcheck: ${c} van ${d} goed. Dit kennen jullie.` : 'Deze regels zijn lastig. Bij het nabespreken komen ze allemaal terug: let vooral op waarom.', v13ChkMore: 'Per vraag bekijken',
     v13Local: 'Wat je hier kiest en typt, wordt niet verstuurd. Het blijft alleen in dit tabblad, en hooguit een uur.',
     v13TrCheck: 'Controleer', v13TrNeed: 'Kies eerst bij elke vraag iets.', v13TrOk: 'Goed!', v13TrNo: 'Niet helemaal.', v13TrYour: x => `Jouw datum: uiterlijk ${x}.`, v13TrWeekend: 'Dat is in het weekend: meld je liever een paar dagen eerder aan.', v13TrToday: 'Dat is vandaag!',
     v13PlanH: 'Mijn stap', v13PlanStep: 'Wat ga je doen?', v13PlanWhen: 'Wanneer?', v13PlanWhenHelp: 'Weet je de datum nog niet? Kies de dag waarop je hem opzoekt.', v13PlanWhere: 'Bij welke opleiding?', v13PlanWhereHelp: 'Mag leeg blijven.',
-    v13PlanMake: 'Maak mijn plankaart', v13PlanNeed: 'Kies een stap en een datum.', v13PlanPast: 'Die dag is al voorbij. Kies vandaag of een dag later.', v13PlanCardH: 'Mijn plan na Route 18', v13PlanPrint: 'Print of bewaar als pdf', v13PlanAgain: 'Plan aanpassen',
+    v13PlanMake: 'Maak mijn plankaart', v13PlanNeed: 'Kies een stap en een datum.', v13PlanPast: 'Die dag is al voorbij. Kies vandaag of een dag later.', v13PlanLate: x => `Dat is na jouw laatste aanmelddag, ${x}. Kies een eerdere dag.`, v13PlanAfter: x => `Let op: deze dag is na jouw laatste aanmelddag, ${x}. Meld je dus eerder aan.`, v13PlanCardH: 'Mijn plan na Route 18', v13PlanPrint: 'Print of bewaar als pdf', v13PlanAgain: 'Plan aanpassen',
     v13PlanHome: 'Thuis: laat deze kaart zien en vraag: wie gaat er met me mee?', v13PlanSlip: 'Schrijf je stap ook op je papieren strookje Mijn volgende stap.',
     v13QsCard: 'Open de spelleiderskaart (pdf)', v13QsPack: 'Open het printpakket (pdf)',
     v13TakeH: 'Alle acties uit de zaken', v13SlipH: 'Wat staat er op je strookje?', v13FastH: 'Snel klaar?', v13FbH: 'Wat vonden jullie ervan?'
@@ -2372,7 +2380,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // "Tijd!" screen, whose button is the one of We stoppen (stopExit: the same lock event {opened: false, sec} as when the teacher says stop).
   const v13Left = () => Math.max(0, LIMIT_MIN * 60 - elapsed());
   const v13GuideLeft = i => { const g = L.guideAt && L.guideAt[i]; return g == null ? null : Math.max(0, LIMIT_MIN * 60 - g * 60); };
-  const v13Behind = () => { const r = S.run, g = r && L.guideAt && L.guideAt[r.ri]; return !!(r && r.t0 && g != null && (S.view === 'intro' || S.view === 'q') && elapsed() > g * 60 + (X13.paceSec || 60)); };
+  const v13Behind = () => { const r = S.run, g = r && L.guideAt && L.guideAt[r.ri]; return !!(r && r.t0 && g != null && !r.v13grace && (S.view === 'intro' || S.view === 'q') && elapsed() > g * 60 + (X13.paceSec || 60)); };
   function v13Clock() {
     const r = run(), left = v13Left(), at = S.view === 'lock' || S.view === 'spoed' ? null : v13GuideLeft(r.ri);
     return `<span class="v13-clock${left <= 120 ? ' low' : ''}" id="v13clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="sr">${esc(t('v13ClockSr'))} </span><b id="v13left" role="timer">${mmss(left)}</b>${at != null ? `<small id="v13guide">${esc(t('v13Guide', r.ri + 1, mmss(at)))}</small>` : ''}</span>`;
@@ -2381,7 +2389,12 @@ window.E18_LESSON=@@E18_LESSON@@;
   // the pace line after a warning that is already there no longer brings a second "Nog 1 minuut!").
   const v13PaceLine = () => v13Behind() ? `<p class="v13-pace" id="v13pace" role="status">${esc(t('v13Pace'))}</p>` : '';
   const v13WarnLine = () => S.run && S.run.v13warn && v13Left() > 0 ? `<p class="v13-pace v13-warn" id="v13warn" role="status">${esc(t('v13Warn'))}</p>` : '';
-  const v13Pace = () => v13PaceLine() + v13WarnLine();
+  // All slots open (or the last puzzle solved) at 00:00: kastGraceSec more for the code of the cabinet, so a pair that did the work gets its cabinet.
+  const v13Over = () => elapsed() - LIMIT_MIN * 60;
+  const v13InGrace = () => { const r = S.run, G = Number(X13.kastGraceSec || 0), o = v13Over(); if (!r || !G || o < 0 || o >= G) return false; const open = L.rooms.filter((x, i) => r.digits[i] == null).length;
+    return !open || (open === 1 && r.digits[r.ri] == null && S.view === 'q' && !!r.q && r.q.state === 'done' && r.qi >= stdQs(room()).length - 1); };
+  const v13GraceLine = () => v13InGrace() ? `<p class="v13-pace v13-warn" id="v13grace" role="status">${esc(t('v13Grace'))}</p>` : '';
+  const v13Pace = () => v13GraceLine() + v13PaceLine() + v13WarnLine();
   function v13TimeView() {
     const r = run(), k = r.digits.filter(x => x != null).length, n = L.rooms.length;
     return hud() + `<section class="card esc-stopv v13-time" aria-labelledby="stoph"><p class="v13-time-big" aria-hidden="true">00:00</p><h2 tabindex="-1" id="stoph">${esc(t('v13TimeH'))}</h2><p class="esc-cluetext">${esc(t('v13TimeLead', k, n))}</p><p>${esc(t('v13TimeNext'))}</p><div class="row"><button class="btn esc-go big" data-act="p-skip" id="pskip">${t('pStopSkip')}</button></div></section>`;
@@ -2446,12 +2459,14 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (S.view === 'q' && r && r.q && r.q.state === 'done') { const b = document.getElementById('v13whygo'); if (b && b.disabled && v13WhyReady(r.q)) { b.disabled = false; b.textContent = t('v13WhyGo', r.ri + 1); } }
     if (r && S.view === 'spoed') { const l = v13Left(), e = document.getElementById('v13left'); if (e && e.textContent !== mmss(l)) e.textContent = mmss(l); if (l <= 0) { v13Snd('time'); v13SpoedEnd(true); return; } }
     if (BS && S.view === 'boss' && BS.phase === 'play') v13Sprint();
+    if (r && S.view === 'win' && r.wr && r.wr.on && !v13QOpen() && !document.getElementById('v13qend')) { v13Snd('gong'); render('#v13qstop', true); }
     if (r && r.t0 && ESCAPE_VIEWS.includes(S.view)) {
       const left = v13Left(), el = document.getElementById('v13left');
       if (el && el.textContent !== mmss(left)) { el.textContent = mmss(left); const c = el.closest('.v13-clock'); if (c) c.classList.toggle('low', left <= 120); }
       if (left <= 60 && left > 0 && !r.v13warn) { r.v13warn = true; v13Snd('gong'); const n = document.getElementById('v13pace') || document.getElementById('v12next'); if (n && !document.getElementById('v13warn')) n.insertAdjacentHTML('afterend', v13WarnLine()); }
-      if (left <= 0 && !r.timeOut) { r.timeOut = true; r.stopAsk = false; r.prevView = S.view; r.lockErr = false; r.lockVals = null; S.view = 'stop'; render('#stoph'); v13Snd('time'); return; }
-      if (v13Behind() && !document.getElementById('v13pace')) { const n = document.getElementById('v12next'); if (n) n.insertAdjacentHTML('afterend', v13PaceLine()); }
+      if (left <= 0 && !r.timeOut && v13InGrace()) { if (!r.v13grace) { r.v13grace = true; v13Snd('gong'); } const n = document.getElementById('v12next'); if (n && !document.getElementById('v13grace')) { const w = document.getElementById('v13warn'); if (w) w.remove(); n.insertAdjacentHTML('afterend', v13GraceLine()); } }
+      else if (left <= 0 && !r.timeOut) { r.timeOut = true; r.stopAsk = false; r.prevView = S.view; r.lockErr = false; r.lockVals = null; S.view = 'stop'; render('#stoph'); v13Snd('time'); return; }
+      if (left > 0 && v13Behind() && !document.getElementById('v13pace')) { const n = document.getElementById('v12next'); if (n) n.insertAdjacentHTML('afterend', v13PaceLine()); }
     }
     // the board: a soft gong at each guide time and a close at 00:00, with "Geluid op het bord" on (the default)
     if (S.view === 'proj' && (T.running || T.left <= 0)) { const marks = (L.guideAt || []).map(g => g * 60).concat(T.dur * 60), gone = T.dur * 60 - T.left, k = marks.filter(x => gone >= x).length;
@@ -2473,10 +2488,11 @@ window.E18_LESSON=@@E18_LESSON@@;
       + list.map(k => `<div class="v13-panel" role="tabpanel" id="${v13Id(k)}-p" aria-labelledby="${v13Id(k)}-t" tabindex="0"${k === on ? '' : ' hidden'}>${docHtml(k, R.docs[k], pd.filter(p => p.doc === k).map(p => p.line), pp && R.docs[k].plain && R.docs[k].plain.includes(pp.line) ? pp.line : null)}</div>`).join('') + '</div>';
   }
   function v13Stage(R, Q, pts, rulesTop, P) {
+    if (!Q) return { docs: '', left: '', n: 0 }; // the intro of a case: the story, the stakes and the example; rules and documents come with the puzzle that needs them (23 Dec 2026)
     const r = run(), q = Q ? r.q : null, list = docKeys(R, Q ? Q.docs : null, pts);
-    if (Q && !rulesTop && !list.length && v12Kind(Q) && !Q.recallFirst) { const ru = rulesFor(R, pts); if (ru) return { docs: '', left: ru, n: 0 }; } // a phone: the rules before the answers, not after them
+    if (Q && !rulesTop && !list.length && v12Kind(Q) && !Q.recallFirst) { const ru = rulesFor(R, pts, Q); if (ru) return { docs: '', left: ru, n: 0 }; } // a phone: the rules before the answers, not after them
     if (list.length < 2 && !(Q && Q.recallFirst)) return P;
-    let rules = rulesFor(R, pts);
+    let rules = rulesFor(R, pts, Q);
     if (rules && Q && Q.recallFirst) { const open = q && (q.state === 'retry' || q.state === 'gate') && pts.some(p => p.doc === '@rules'); rules = `<details class="v13-rfold"${open ? ' open' : ''}><summary>${esc(t('v13RulesFold'))}</summary>${rules}</details>`; }
     const cur = Q ? q.tab : (String(r.v13tab || '').split(':')[0] === String(r.ri) ? String(r.v13tab).slice(String(r.ri).length + 1) : '');
     const docs = list.length >= 2 ? v13Tabs(R, list, pts, cur) : docsOnly(R, Q ? Q.docs : null, pts);
@@ -2511,12 +2527,12 @@ window.E18_LESSON=@@E18_LESSON@@;
   function v13NoteGoal(R) { // the goal this case completes (or half of it)
     const r = run(), G = X13.goals || [], out = [];
     G.forEach((g, n) => { if (!(g.rooms || []).includes(R.id)) return; const done = v13GoalDone(g, r);
-      out.push(`<p class="v13-goalgot${done ? '' : ' half'}${r.fx === 'note' ? ' pop' : ''}" id="v13goalgot"><span class="v13-tick" aria-hidden="true">${done ? '✓' : '½'}</span><span><b>${esc(t(done ? 'v13GoalGot' : 'v13GoalPart', n + 1))}</b> ${esc(g.text)}</span></p>`); });
+      out.push(`<p class="v13-goalgot${done ? '' : ' half'}${r.fx === 'note' ? ' pop' : ''}" id="v13goalgot"><span class="v13-tick" aria-hidden="true">${done ? '✓' : '½'}</span><span><b>${esc(t(done ? 'v13GoalGot' : 'v13GoalPart', n + 1))}</b>${done ? ' ' + esc(g.text) : ''}</span></p>`); });
     return out.join('');
   }
   function v13Intro(R) {
     const X = R.v13 || {};
-    return (X.stakes ? `<p class="v13-stakes"><b>${esc(t('v13Stakes'))}</b> ${esc(X.stakes)}</p>` : '')
+    return (X.rule ? `<p class="v13-new" id="v13new"><b>${esc(t('v13New'))}</b> ${esc(X.rule)}</p>` : '') + (X.stakes ? `<p class="v13-stakes"><b>${esc(t('v13Stakes'))}</b> ${esc(X.stakes)}</p>` : '')
       + (X.example && X.example.length ? `<div class="v13-ex" id="v13ex"><p class="v13-ex-h">${esc(t('v13ExH'))}</p><ol>${X.example.map((x, i) => `<li${i === X.example.length - 1 ? ' class="so"' : ''}>${esc(x)}</li>`).join('')}</ol></div>` : '');
   }
   const v13Level = Q => { const n = Math.max(1, Math.min(3, Q.level || (Q.bonus ? 3 : 1))); return ` <span class="v13-lvl l${n}"><span class="sr">${esc(t('v13LvlSr'))} </span><span aria-hidden="true">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span> ${esc(t('v13Lvl')[n - 1])}</span>`; };
@@ -2534,12 +2550,12 @@ window.E18_LESSON=@@E18_LESSON@@;
   const v13ScamOf = R => (V13 && R && R.v13 && R.v13.scam) || null;
   const v13ScamOpen = R => !!v13ScamOf(R) && !(run().sc && run().sc.done);
   function v13ScamCard(R) {
-    const M = v13ScamOf(R); if (!M) return ''; const r = run(), sc = r.sc || (r.sc = { found: [], no: [], done: false }), n = M.parts.filter(p => p[2]).length;
+    const M = v13ScamOf(R); if (!M) return ''; const r = run(), quick = v13Short(R), sc = r.sc || (r.sc = quick ? { found: M.parts.filter(p => p[2]).map(p => p[0]), no: [], done: true, quick: true } : { found: [], no: [], done: false }), n = M.parts.filter(p => p[2]).length;
     const part = ([id, x, sign, why, kind]) => { const f = sc.found.includes(id), no = sc.no.includes(id), miss = sc.done && sign && !f;
       return `<button type="button" class="v13-mp${kind ? ' ' + esc(kind) : ''}${f ? ' sign' : ''}${no ? ' nosign' : ''}${miss ? ' missed' : ''}" data-v13scam="${esc(id)}" aria-pressed="${f || no}"${sc.done || f || no ? ' aria-disabled="true"' : ''}><span class="v13-mpt">${esc(x)}</span>${f || no || miss ? `<span class="v13-why">${esc((f ? t('v13Sign') : no ? t('v13NoSign') : t('v13Missed')) + ' ' + why)}</span>` : ''}</button>`; };
     const src = (M.sources || []).map(srcLink).filter(Boolean).join('; ');
-    return `<section class="card v13-scam" id="v13scam" aria-labelledby="v13scamh"><h2 class="h3" id="v13scamh" tabindex="-1">${esc(M.title)}</h2><p>${esc(M.lead)}</p><p class="v13-task"><b>${esc(M.task)}</b></p>
-      <div class="v13-mail" role="group" aria-label="${esc(t('v13MailL'))}"><p class="v13-stamp">${esc(M.stamp)}</p>${M.parts.map(part).join('')}</div><p class="v13-mailn" id="v13mailn" role="status">${esc(t('v13Found', sc.found.length, n))}</p>
+    return `<section class="card v13-scam" id="v13scam" aria-labelledby="v13scamh"><h2 class="h3" id="v13scamh" tabindex="-1">${esc(M.title)}</h2><p>${esc(M.lead)}</p><p class="v13-task"><b>${esc(sc.quick ? t('v13ScamQuick') : M.task)}</b></p>
+      <div class="v13-mail" role="group" aria-label="${esc(t('v13MailL'))}"><p class="v13-stamp">${esc(M.stamp)}</p>${M.parts.filter(p => !sc.quick || p[2]).map(part).join('')}</div>${sc.quick ? '' : `<p class="v13-mailn" id="v13mailn" role="status">${esc(t('v13Found', sc.found.length, n))}</p>`}
       ${sc.done ? `<div class="v13-todo" id="v13todo" tabindex="-1"><p><b>${esc(t('v13Todo'))}</b> ${esc(M.todo)}</p>${src ? `<details class="esc-src v12-src"><summary>${t('v12Sources', (M.sources || []).length)}</summary><p>${src}</p></details>` : ''}</div>`
       : `<div class="row"><button type="button" class="btn ghost" data-v13scamdone="1" id="v13scamdone">${esc(t('v13ScamDone'))}</button></div>`}</section>`;
   }
@@ -2555,8 +2571,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   // ----- the reveal at the open cabinet: what the pair saved, case by case (only the cases it closed) -----
   function v13Reveal(r) {
     const X = X13.reveal; if (!X || !Array.isArray(X.lines)) return '';
-    const lines = X.lines.map((x, i) => r.digits[i] != null ? x : null).filter(Boolean); if (!lines.length) return '';
-    return `<section class="v13-reveal" id="v13reveal" aria-labelledby="v13revh"><p class="v13-reveal-h" id="v13revh">${esc(X.title)}</p><ul>${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${X.twist ? `<p class="v13-twist">${esc(X.twist)}</p>` : ''}</section>`;
+    const late = (r.kastSec || 0) > LIMIT_MIN * 60 - Number(X13.revealLeftSec || 0); // little time left: one line, then the end check
+    const lines = X.lines.map((x, i) => r.digits[i] != null ? x : null).filter(Boolean).slice(0, late ? 1 : 9); if (!lines.length) return '';
+    return `<section class="v13-reveal" id="v13reveal" aria-labelledby="v13revh"><p class="v13-reveal-h" id="v13revh">${esc(X.title)}</p><ul>${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${X.twist && !late ? `<p class="v13-twist">${esc(X.twist)}</p>` : ''}</section>`;
   }
 
   // ----- end screen in three steps -----
@@ -2596,7 +2613,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       <tr><th colspan="3" scope="colgroup">${t('colBefore')}</th></tr>${rows(A)}<tr><th colspan="3" scope="colgroup">${t('colAfter')}</th></tr>${rows(Z)}</tbody></table></details></section>` : '';
     const head = `<h1 class="esc-won" tabindex="-1" id="v13endh">${skipped ? t('roomsDone', L.rooms.filter((x, i) => r.digits[i] != null).length, L.rooms.length) : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}`;
     return `<div class="v13-cols"><div class="v13-col"><div class="r18-vault r18-hero v13-hero r18-${rk || 'goud'}">${rk ? '<i class="r18-glow"></i>' : ''}${head}${rankCard(r, false)}</div>
-      <p class="v13-statline" id="statfirst">${esc(t('v12FirstLine', r.first, r.done))} · ${esc(t('statHints'))}: ${r.hints}</p>${v13Klas(r)}${bossWinCard()}</div><div class="v13-col">${v13Fb(r)}${chk}</div></div>`;
+      <p class="v13-statline" id="statfirst">${esc(t('v12FirstLine', r.first, r.done))} · ${esc(t('statHints'))}: ${r.hints}</p>${v13QCard(r)}${v13Klas(r)}${bossWinCard()}</div><div class="v13-col">${v13Fb(r)}${chk}</div></div>`;
   }
   // The goals to tick stand with the debrief (23 Dec 2026: step 1 got the class points and must stay within 1.5 screens).
   function v13GoalCard(r) { const G = X13.goals || [], tk = r.v13tick || {}; if (!G.length) return '';
@@ -2611,6 +2628,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), st = Math.max(1, Math.min(3, r.v13end || 1)), N = t('v13StepNames');
     const steps = `<ol class="v13-steps" aria-label="${esc(t('v13StepsL'))}">${N.map((x, i) => `<li class="${i + 1 === st ? 'on' : i + 1 < st ? 'past' : ''}"${i + 1 === st ? ' aria-current="step"' : ''}><span aria-hidden="true">${i + 1}</span> ${esc(x)}</li>`).join('')}</ol>`;
     const nav = `<div class="row v13-nav">${st > 1 ? `<button type="button" class="btn ghost" data-v13end="${st - 1}">${esc(t('v13Prev'))}</button>` : ''}${st < 3 ? `<button type="button" class="btn esc-go" data-v13end="${st + 1}" id="v13next">${esc(t('v13Next', N[st].toLowerCase()))}</button>` : ''}</div>`;
+    if (r.wr && r.wr.on && st < 3) return `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st${st}">${steps}${v13QOpen() ? '' : `<p class="v13-pace v13-warn" id="v13qend" role="status">${esc(t('v13QEnd'))}</p>`}${v13QView(r)}</section>`;
     return `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st${st}">${steps}${st === 1 ? v13Step1(r) : st === 2 ? v13Step2(r) : v13Step3(r)}${nav}</section>`;
   }
   // MUST 6: the end screen in this tab only. Kept: the run as the boss keeps it (no plan drafts), the end step, ticks, transfer, plan card and
@@ -2646,8 +2664,10 @@ window.E18_LESSON=@@E18_LESSON@@;
   });
   document.addEventListener('change', e => { const x = e.target; if (!V13 || S.view !== 'win' || !S.run || !x || !x.dataset || !x.dataset.v13tick) return; const r = run(); r.v13tick = Object.assign({}, r.v13tick, { [x.dataset.v13tick]: x.checked }); endSave(); });
   // ----- after every render: sticky Controleer, the board's sound switch -----
+  // The time line: the buttons stick only when every card stands on it; before that they would cover the dates (grade of 23 Dec 2026).
+  const v13LineOpen = () => { const q = S.view === 'q' && S.run && S.run.q; return v13Ask(q) && ques().layout === 'lijn' && ques().items.some(([i]) => !(q.sorted || {})[i]); };
   function v13After(v) {
-    app.querySelectorAll('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"], [data-act="single-ok"]').forEach(b => { const row = b.closest('.row'); if (!row || row.classList.contains('v13-stick')) return; row.classList.add('v13-stick');
+    app.querySelectorAll('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"], [data-act="single-ok"]').forEach(b => { const row = b.closest('.row'); if (!row || row.classList.contains('v13-stick')) return; if (!v13LineOpen()) row.classList.add('v13-stick');
       // Hint next to Controleer: one row less to scroll past, and the hint stays in reach (the cost line stays under the answers)
       const h = row.parentElement && row.parentElement.querySelector(':scope > .row > [data-act="hint"]'); if (h && h.parentElement !== row) { const old = h.parentElement; row.appendChild(h); if (!old.children.length) old.remove(); } });
     // cards with long labels (case 2): the puzzle side gets more room than the document, so a label takes fewer lines
@@ -2673,8 +2693,13 @@ window.E18_LESSON=@@E18_LESSON@@;
   const WHY_MS = typeof window.E18_WHY_MS === 'number' && window.E18_WHY_MS >= 0 ? window.E18_WHY_MS : 4000;
   const v13Cf = r => r.cf || (r.cf = { z: 0, zg: 0, g: 0, gg: 0, v: 0 }); // zeker, zeker and right, gok, gok and right, voltreffers
   function v13Short(R) { const r = S.run; return !!(V13 && r && r.short && R && r.short[R.id]); } // this pair plays the short form of this case (one puzzle)
-  function v13EnterRoom(i) { const r = run(), g = i > 0 && L.guideAt ? L.guideAt[i - 1] : null;
-    if (g != null && v12Lead() > g * 60 + Number(X13.shortLagSec || 60)) r.short = Object.assign({}, r.short, { [L.rooms[i].id]: true }); }
+  // The short form (one puzzle) keeps every pair on the way to the cabinet, the end check and the eindbaas. Two moments: on entering a case more than
+  // shortLagSec (one number per case) after the guide time of the case before, and after the
+  // first puzzle when it took more than cutAt (a part) of the time of this case.
+  const v13SetShort = R => { const r = run(); r.short = Object.assign({}, r.short, { [R.id]: true }); };
+  function v13EnterRoom(i) { const g = i > 0 && L.guideAt ? L.guideAt[i - 1] : null, X = X13.shortLagSec, lag = Number(Array.isArray(X) ? X[i - 1] : X == null ? 60 : X); if (g != null && v12Lead() > g * 60 + lag) v13SetShort(L.rooms[i]); }
+  function v13CutRoom() { const r = run(), R = room(), g = L.guideAt && L.guideAt[r.ri]; const g0 = r.ri ? L.guideAt[r.ri - 1] : 0;
+    if (g != null && r.qi === 0 && !v13Short(R) && stdQs(R).length > 1 && v12Lead() > (g0 + (g - g0) * Number(X13.cutAt || 1)) * 60) v13SetShort(R); }
 
   // ----- zeker or gok -----
   const v13Ask = q => V13 && !!q && q.state === 'ask';
@@ -2685,6 +2710,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (q.tries === 1 && q.conf === 'z') { c.z++; if (ok) { c.zg++; if (!q.hint) { c.v++; q.volt = 1; } } else if (c.v > 0) { c.v--; q.volt = -1; } }
     else if (q.tries === 1 && q.conf === 'g') { c.g++; if (ok) c.gg++; }
     if (ok && !r.cel) { r.cel = true; q.cel = true; }
+    if (q.state === 'done') v13CutRoom();
   }
   function v13Zm(Q, q) { // the line for this confident error; the general one when the lesson has none
     const M = Q.zm || {}, f = [].concat(q.first == null ? [] : q.first).map(String); let k = '';
@@ -2697,10 +2723,11 @@ window.E18_LESSON=@@E18_LESSON@@;
     return (q.cel ? `<p class="v13-cel"><b>${esc(t('v13FirstH'))}</b> ${esc(t('v13FirstT'))}</p>` : '') + (q.volt === 1 ? `<p class="v13-volt" id="v13volt">${BOLT}${esc(t('v13Volt'))}</p>` : '')
       + (q.conf === 'z' && (q.tries > 1 || !q.right) ? `<p class="v13-zm" id="v13zm">${esc(v13Zm(Q, q))}</p>` : '') + (q.conf === 'g' && q.right && q.tries === 1 ? `<p class="v13-zm ok" id="v13zm">${esc(t('v13GokOk'))}</p>` : '');
   }
-  const v13Nudge = q => (q.conf ? `<p class="v13-znudge">${esc(t(q.conf === 'z' ? 'v13ZNudge' : 'v13GNudge'))}${q.volt === -1 ? ' ' + esc(t('v13VoltOff')) : ''}</p>` : '')
-    + (q.joker ? `<p class="v13-jk on" id="v13jk" tabindex="-1">${esc(t('v13JokerOn'))}</p>` : !run().jokerUsed ? `<div class="v13-jk"><button class="btn small" data-act="joker" id="jokerbtn">${JOKER}${esc(t('v13Joker'))}</button><small>${esc(t('v13JokerSub'))}</small></div>` : '');
+  const v13Nudge = q => (q.conf ? `<p class="v13-znudge">${esc(t(q.conf === 'z' ? 'v13ZNudge' : 'v13GNudge'))}</p>` : '')
+    + (q.joker ? `<p class="v13-jk on" id="v13jk" tabindex="-1">${esc(t('v13JokerOn'))}</p>` : !run().jokerUsed && v13JokerOn(run()) ? `<div class="v13-jk"><button class="btn small" data-act="joker" id="jokerbtn">${JOKER}${esc(t('v13Joker'))}</button><small>${esc(t('v13JokerSub'))}</small></div>` : '');
   const JOKER = '<svg class="v13-jkc" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M12 7.4l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z"/></svg>';
-  const v13JokerChip = r => r.jokerUsed ? '' : `<span class="v13-jchip">${JOKER}${esc(t('v13JokerChip'))}</span>`;
+  const v13JokerOn = r => r.ri >= Number(X13.jokerFrom || 0); // the joker comes with the case that explains it
+  const v13JokerChip = r => r.jokerUsed || !v13JokerOn(r) ? '' : `<span class="v13-jchip">${JOKER}${esc(t('v13JokerChip'))}</span>`;
 
   // ----- the first success of the pair: a full screen moment that never blocks a tap -----
   function v13First() {
@@ -2753,7 +2780,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function v13Line(kind, v) {
     const q = run().q, Q = ques(); if (!v13Ask(q) || Q.layout !== 'lijn') return; const X = v13LineQ(Q), st = q.ln = VORM.lineState(X, q.ln), mv = VORM.lineAct(X, st, kind, v); q.sorted = st.put; if (!mv) return;
-    const er = document.getElementById('sorterr'); if (er) er.remove(); q.sortErr = false; VORM.lineUpdate(X, st, v13LineO(), mv); if (kind === 'put') v13Snd('tick');
+    const er = document.getElementById('sorterr'); if (er) er.remove(); q.sortErr = false; VORM.lineUpdate(X, st, v13LineO(), mv); if (kind === 'put') v13Snd('tick'); const cr = app.querySelector('.v13-conf'); if (cr) cr.classList.toggle('v13-stick', !v13LineOpen());
     const f = document.getElementById(kind === 'put' ? 'zls-' + v : 'zlc-' + v); if (f) f.focus({ preventScroll: true }); saveRun();
   }
 
@@ -2791,15 +2818,40 @@ window.E18_LESSON=@@E18_LESSON@@;
   });
 
   // ----- eindbaas: the sprint (double points in the last seconds and for the last pupils of the queue) -----
-  const v13Dbl = () => !!(V13 && BOSS && Number(BOSS.doubleSec) > 0 && BS && BS.phase === 'play' && !BS.mail && (bossLeft() <= BOSS.doubleSec * 1000 || (BS.seq && BS.i >= BS.seq.length - Number(BOSS.doubleLast || 0))));
+  const v13Dbl = () => !!(V13 && BOSS && !(BS && BS.mini) && Number(BOSS.doubleSec) > 0 && BS && BS.phase === 'play' && !BS.mail && (bossLeft() <= BOSS.doubleSec * 1000 || (BS.seq && BS.i >= BS.seq.length - Number(BOSS.doubleLast || 0))));
   function v13Sprint() { const on = v13Dbl(), h = document.querySelector('.bx-hud'), p = document.getElementById('v13dbl'); if (h) h.classList.toggle('v13-sprint', on); if (p) p.hidden = !on;
     if (on && !BS.said.dbl) { BS.said.dbl = true; v13Snd('sprint'); bossSay(t('v13Dbl')); } const s = Math.ceil(bossLeft() / 1000); if (on && !BS.paused && s <= 10 && s > 0 && BS.tk !== s) { BS.tk = s; v13Snd('tick'); } }
 
   // ----- the pair's points for the class meter, and how well "zeker" fitted -----
   function v13Klas(r) {
-    const c = r.cf || { z: 0, zg: 0, g: 0, gg: 0, v: 0 }, h = r.helped || 0, n = c.v + h, k = c.z >= 3 ? (c.zg / c.z >= .75 ? 'v13CalOk' : c.zg / c.z < .6 ? 'v13CalNo' : '') : '';
-    return `<section class="card esc-wide v13-klas" id="v13klas" aria-labelledby="v13klash"><h2 class="h3" id="v13klash">${esc(t('v13KlasH'))}</h2><p class="v13-klasn"><b>${n}</b><span>${esc(t('v13KlasSub', c.v, h))}</span></p><p>${esc(t('v13KlasSay'))}</p>${c.z + c.g ? `<p class="note" id="v13cal">${esc(t('v13Cal', c.z, c.zg, c.g, c.gg))}${k ? ' ' + esc(t(k)) : ''}</p>` : ''}</section>`;
+    const c = r.cf || { z: 0, zg: 0, g: 0, gg: 0, v: 0 }, k = c.z >= 3 ? (c.zg / c.z >= .75 ? 'v13CalOk' : c.zg / c.z < .6 ? 'v13CalNo' : '') : '', n = r.digits.filter(x => x != null).length;
+    return `<section class="card esc-wide v13-klas" id="v13klas" aria-labelledby="v13klash"><h2 class="h3" id="v13klash">${esc(t('v13KlasH'))}</h2><p><b>${esc(t('v13KlasSub', n, r.kastSec != null && !r.stopped, !!r.bossWon))}</b> ${esc(t('v13KlasSay'))}</p>${c.z + c.g ? `<p class="note" id="v13cal">${esc(t('v13Cal', c.z, c.zg, c.g, c.gg))}${k ? ' ' + esc(t(k)) : ''}</p>` : ''}</section>`;
   }
+
+  // ----- De wachtrij: for a pair with time left after the end check (rubric C5: the strong pair waited about 8 minutes) -----
+  // An endless row of new pupils made on the page: a diploma, a wish and a date of today; the answer follows from the rules of case 1 and 3, always the
+  // same five buttons (keys 1 to 5). A right answer goes on at once, a wrong one waits with the rule. The row in a row counts. Open from step 1 of
+  // the end screen until queue.untilMin minutes after 00:00 of the class clock, when the debrief starts. Nothing is sent.
+  const v13QOpen = () => !!X13.queue && elapsed() < (LIMIT_MIN + Number(X13.queue.untilMin || 3)) * 60;
+  function v13QMake(prev) { const X = X13.queue, pick = a => a[Math.floor(Math.random() * a.length)], want = pick(X.answers)[0]; let it = null;
+    for (let i = 0; i < 400; i++) { const dip = pick(X.dips), g = pick(X.goals), dt = pick(X.dates), D = ((X13.transfer || {}).dates || []).find(x => x[0] === g[2]); if ((X.skip || []).some(([a, b]) => a === dip[0] && b === g[0]) || !D) continue;
+      const fits = g[3].includes(dip[0]), late = dt[1][0] > D[2][0] || (dt[1][0] === D[2][0] && dt[1][1] > D[2][1]), a = !fits ? 'om' : late ? 'laat' : g[2]; it = { who: pick(X.names), dip: dip[0], dt: dt[0], dipT: dip[1], goal: g[1], end: g[2], a };
+      if (a === want && (!prev || it.who !== prev.who)) break; }
+    return it; }
+  const v13QWhy = it => { const W = X13.queue.why || {}; return it.a === 'om' ? (W.om || {})[it.dip] || '' : W[it.end] || ''; };
+  function v13QOpenGo() { const r = run(); r.wr = Object.assign({ best: 0, n: 0, ok: 0 }, r.wr, { on: true, row: 0, last: null, it: v13QMake() }); render('#v13qh'); }
+  function v13QAns(v) { const r = run(), w = r.wr; if (!w || !w.on || !w.it || w.hold) return; const ok = w.it.a === v; w.n++; w.last = { ok, why: v13QWhy(w.it) }; v13Snd(ok ? 'right' : 'wrong');
+    if (ok) { w.ok++; w.row++; w.best = Math.max(w.best, w.row); w.it = v13QMake(w.it); } else { w.row = 0; w.hold = true; w.last.v = v; } render(ok ? '#v13qh' : '#v13qnext', true); inView('.v13-q'); }
+  const v13QRank = n => { let k = ''; (X13.queue.ranks || []).forEach(([m, x]) => { if (n >= m) k = x; }); return k; };
+  const v13QCard = r => !v13QOpen() ? '' : `<section class="card esc-wide v13-qc" id="v13qc" aria-labelledby="v13qch"><h2 class="h3" id="v13qch">${esc(X13.queue.h)}</h2><p>${esc(X13.queue.lead)}${r.wr && r.wr.best ? ' <b>' + esc(t('v13QBest', r.wr.best, v13QRank(r.wr.best))) + '</b>' : ''}</p><div class="row"><button type="button" class="btn" data-v13q="open" id="v13qgo">${esc(X13.queue.go)}</button></div></section>`;
+  function v13QView(r) { const X = X13.queue, w = r.wr, it = w.it, nx = (X.ranks || []).find(([m]) => w.best < m), src = (X.sources || []).map(srcLink).filter(Boolean).join('; ');
+    const res = w.last ? `<div class="v12-recall-fb${w.last.ok ? ' ok' : ''}" id="v13qfb" role="status"><p><b>${esc(t(w.last.ok ? 'v13SpOk' : 'v13SpNo'))}</b> ${esc(w.last.why)}</p></div>` : '';
+    return `<section class="card v13-q" aria-labelledby="v13qh"><div class="v13-sph"><p class="eyebrow">${esc(X.h)}</p><p class="v13-qrow" id="v13qrow"><b>${w.row}</b> ${esc(t('v13QRow'))}</p><p class="note">${esc(w.best ? t('v13QBest', w.best, v13QRank(w.best)) : '')}${nx ? ' ' + esc(t('v13QNext', nx[0], nx[1])) : ''}</p></div>${w.last && w.last.ok ? res : ''}
+      <h1 class="esc-prompt" id="v13qh" tabindex="-1">${esc(t('v13QQ', it.who, it.dipT, it.goal, it.dt))}</h1><div class="esc-cards" role="group" aria-label="${t('answers')}">${X.answers.map(([id, x], i) => `<button type="button" class="esc-card${w.hold && id === it.a ? ' v13-good' : ''}${w.hold && id === w.last.v ? ' tried' : ''}" data-v13qa="${esc(id)}"${w.hold ? ' aria-disabled="true"' : ''}><span class="esc-card-t"><span class="v13-qk" aria-hidden="true">${i + 1}</span>${esc(x)}</span></button>`).join('')}</div>
+      ${w.hold ? res + `<div class="row"><button type="button" class="btn esc-go" data-v13q="next" id="v13qnext">${esc(t('v13QGo'))}</button></div>` : ''}<p class="note">${esc(X.note || '')}</p>${src ? `<details class="esc-src v12-src"><summary>${t('v12Sources', X.sources.length)}</summary><p>${src}</p></details>` : ''}<div class="row"><button type="button" class="btn ghost" data-v13q="stop" id="v13qstop">${esc(X.stop)}</button></div></section>`; }
+  document.addEventListener('click', e => { if (!V13 || S.view !== 'win' || !S.run || !e.target.closest) return; const r = run(), b = e.target.closest('[data-v13q]'), a = e.target.closest('[data-v13qa]');
+    if (a && !a.disabled) v13QAns(a.dataset.v13qa); else if (b && b.dataset.v13q === 'open') v13QOpenGo(); else if (b && b.dataset.v13q === 'next') { r.wr.hold = false; r.wr.last = null; r.wr.it = v13QMake(r.wr.it); render('#v13qh', true); } else if (b && b.dataset.v13q === 'stop') { r.wr.on = false; r.wr.hold = false; render('#v13endh'); } });
+  document.addEventListener('keydown', e => { if (!V13 || S.view !== 'win' || !S.run || !S.run.wr || !S.run.wr.on || S.run.wr.hold || e.ctrlKey || e.metaKey || e.altKey || !/^[1-5]$/.test(e.key)) return; const x = (X13.queue.answers || [])[Number(e.key) - 1]; if (x) { e.preventDefault(); v13QAns(x[0]); } });
 
   // ----- Doe het nu (step 3 of the end screen): per pupil four small steps, one open at a time -----
   const v13P = r => { if (!Array.isArray(r.v13p)) r.v13p = [{ sub: 1 }, { sub: 1 }]; return r.v13p; };
@@ -2809,6 +2861,8 @@ window.E18_LESSON=@@E18_LESSON@@;
   const v13Ymdt = (iso, time) => iso.replace(/-/g, '') + 'T' + time.replace(':', '') + '00';
   const v13Day = d => v13Iso(d).replace(/-/g, '');
   const v13End1 = (iso, time) => { const [y, m, d] = iso.split('-').map(Number), [h, i] = time.split(':').map(Number), e = new Date(y, m - 1, d, h + 1, i); return v13Day(e) + 'T' + String(e.getHours()).padStart(2, '0') + String(e.getMinutes()).padStart(2, '0') + '00'; };
+  // The step lies after the pupil's own last registration day (only when that day is still ahead): the date text, else ''.
+  const v13PlanAfter = (me, pl) => { const g = me.tr && me.tr.done ? v13Reg(me.tr) : null; return g && !g.past && pl.when > v13Iso(g.when.dt) ? g.when.txt : ''; };
   const v13StepTxt = pl => { const s = ((X13.plan || {}).steps || []).find(x => x[0] === pl.step); return s ? s[1] : ''; };
   // The calendar file: the step (with date, time and place; reminders a day and an hour before) and, when it is still ahead, the pupil's own last
   // registration day (whole day; reminders two weeks and two days before, at four in the afternoon). Local time without a zone, made on this device.
@@ -2840,9 +2894,9 @@ window.E18_LESSON=@@E18_LESSON@@;
         <label class="field" for="v13where">${esc(t('v13PlanWhere'))} <small>${esc(t('v13PlanWhereHelp'))}</small><input type="text" id="v13where" name="v13where" maxlength="60" autocomplete="off" spellcheck="false" value="${esc(pl.where || '')}"></label>
         <div class="v13-dt"><label class="field" for="v13when">${esc(t('v13PlanDay'))}<input type="date" id="v13when" name="v13when" min="${v13Iso(v13Today())}" max="2030-12-31" value="${esc(pl.when || '')}" autocomplete="off"></label><label class="field" for="v13time">${esc(t('v13PlanTime'))}<input type="time" id="v13time" name="v13time" value="${esc(pl.time || '16:00')}" autocomplete="off"></label></div>
         <fieldset><legend>${esc(t('v13PlanPlace'))}</legend>${radios('v13place', (D.places || []).map(x => [x, x]), pl.place)}</fieldset><fieldset><legend>${esc(t('v13PlanObst'))}</legend>${radios('v13obst', D.obst || [], pl.obst)}</fieldset>
-        ${pl.err ? `<p class="err" role="alert" id="v13planerr">${esc(t(pl.err === 'past' ? 'v13PlanPast' : 'v13PlanNeed2'))}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${esc(t('v13PlanMake'))}</button></div></form>`,
+        ${pl.err ? `<p class="err" role="alert" id="v13planerr">${esc(pl.err === 'late' ? t('v13PlanLate', (g || { when: {} }).when.txt) : t(pl.err === 'past' ? 'v13PlanPast' : 'v13PlanNeed2'))}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${esc(t('v13PlanMake'))}</button></div></form>`,
       4: () => { const cx = g ? `<p class="v13-card-x" id="v13cardx">${esc(X.cardDate || 'Mijn aanmelddatum')}: ${esc(past ? v13Fill((X.cardPast || {})[tr.route] || '{d}', { d: g.when.txt, n: g.next.txt }) : g.when.txt)}</p>` : '', ob = (D.obst || []).find(o => o[0] === pl.obst);
-        return `<div class="v13-out"><div class="print-me"><div class="plan-out v13-card" id="v13card" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(t('v13PlanCardH'))}</p><p class="v13-card-a"><b>${esc(v13StepTxt(pl))}</b>${pl.where ? ' · ' + esc(pl.where) : ''}</p><p class="v13-card-d">${esc(v13Date(pl.when))}, ${esc(pl.time)} uur${pl.place ? ', ' + esc(pl.place) : ''}</p>${ob ? `<p>${esc(ob[1])}</p>` : ''}${cx}<p class="v13-card-h">${esc(t('v13PlanHome'))}</p></div></div>${v13Qr(me)}</div>
+        return `<div class="v13-out"><div class="print-me"><div class="plan-out v13-card" id="v13card" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(t('v13PlanCardH'))}</p><p class="v13-card-a"><b>${esc(v13StepTxt(pl))}</b>${pl.where ? ' · ' + esc(pl.where) : ''}</p><p class="v13-card-d">${esc(v13Date(pl.when))}, ${esc(pl.time)} uur${pl.place ? ', ' + esc(pl.place) : ''}</p>${ob ? `<p>${esc(ob[1])}</p>` : ''}${cx}${v13PlanAfter(me, pl) ? `<p class="v13-card-w" id="v13cardw">${esc(t('v13PlanAfter', v13PlanAfter(me, pl)))}</p>` : ''}<p class="v13-card-h">${esc(t('v13PlanHome'))}</p></div></div>${v13Qr(me)}</div>
           <div class="row"><button class="btn esc-go big" type="button" data-v13ics="1" id="v13ics">${esc(t('v13IcsBtn'))}</button><button class="btn ghost" data-act="print-plan">${esc(t('v13PlanPrint'))}</button><button class="btn ghost" type="button" data-v13plan="again">${esc(t('v13PlanAgain'))}</button></div><p class="note" id="v13icsok" role="status">${esc(t(me.ics ? 'v13IcsOk' : 'v13IcsNote'))}</p><p class="note">${esc(t('v13PlanSlip'))}</p>`; } };
     const sum = { 1: g ? (past ? v13Fill(P.h, { d: g.when.txt }) : t('v13TrYour', g.when.txt)) : '', 2: ((D.found || []).find(x => x[0] === me.found) || [, ''])[1], 3: pl.made ? `${v13StepTxt(pl)}, ${v13Date(pl.when)}` : '', 4: '' };
     const list = t('v13Subs').map((x, i) => { const k = i + 1, st = k === sub ? 'on' : k < sub ? 'past' : 'next';
@@ -2868,17 +2922,19 @@ window.E18_LESSON=@@E18_LESSON@@;
     else { const pl = { step: val('v13step'), when: txt('v13when'), time: txt('v13time'), where: txt('v13where').replace(/\s+/g, ' ').trim().slice(0, 60), place: val('v13place'), obst: val('v13obst') };
       if (!pl.step || !/^\d{4}-\d{2}-\d{2}$/.test(pl.when) || !/^\d{2}:\d{2}/.test(pl.time) || !pl.place) { me.plan = Object.assign(pl, { err: true }); render('#v13planerr', true); inView('#v13planerr'); return; }
       pl.time = pl.time.slice(0, 5); if (pl.when < v13Iso(v13Today())) { me.plan = Object.assign(pl, { err: 'past' }); render('#v13planerr', true); inView('#v13planerr'); return; } // never a plan with a past date
+      if (pl.step === (X13.plan || {}).deadlineStep && v13PlanAfter(me, pl)) { me.plan = Object.assign(pl, { err: 'late' }); render('#v13planerr', true); inView('#v13planerr'); return; } // registering after the own last day
       me.plan = Object.assign(pl, { made: true }); me.sub = 4; v13Snd('unlock'); render('#v13card', true); inView('#v13card'); }
   });
 
   // ----- the board (Projectiemodus): Klasintro, the class timer, the Papierberg and Doe het nu -----
-  // The class meter needs no backend and holds no pupil data: the teacher counts hands per slot and types the points a pair calls out. The state (number
-  // of pairs, hands per slot, a list of points, hands with a date) is kept with the timer on this computer for at most 3 hours (tst), never sent.
+  // The class meter needs no backend and holds no pupil data: the teacher counts hands, nobody calls out a score and only the class total shows. The state (number
+  // of pairs, hands per slot, for the cabinet, the eindbaas and a step with a date) is kept with the timer on this computer for at most 3 hours (tst), never sent.
   const BRD = { mode: 'timer', sc: 0, at: 0, play: false, left: 0, dEnd: 0, dRun: false, dLeft: 0, dSw: false };
   const v13Berg = () => { let b = null; try { b = JSON.parse(tst.get('berg') || 'null'); } catch (e) { b = null; } const N = (x, hi) => Math.max(0, Math.min(hi, Math.round(Number(x) || 0)));
-    return { n: N(b && b.n != null ? b.n : 12, 20) || 1, s: L.rooms.map((x, i) => N(b && b.s && b.s[i], 20)), p: (b && Array.isArray(b.p) ? b.p : []).slice(0, 40).map(x => N(x, 60)), h: N(b && b.h, 40) }; };
+    return { n: N(b && b.n != null ? b.n : 12, 20) || 1, s: L.rooms.map((x, i) => N(b && b.s && b.s[i], 20)), k: N(b && b.k, 20), b: N(b && b.b, 20), h: N(b && b.h, 40) }; };
   const v13BergSet = b => tst.set('berg', JSON.stringify(b));
-  const v13BergSum = b => { const B = X13.berg || {}, max = b.n * Number(B.perPair || 22), hit = b.s.reduce((a, x) => a + x, 0) * Number(B.slot || 2) + b.p.reduce((a, x) => a + x, 0) + b.h * Number(B.hand || 1); return { max, left: Math.max(0, max - hit), hit }; };
+  const v13BergW = k => Number((X13.berg || {})[k] || 1); // the weight of one hand: slot, kast, baas, hand
+  const v13BergSum = b => { const max = b.n * v13BergW('perPair'), hit = b.s.reduce((a, x) => a + x, 0) * v13BergW('slot') + b.k * v13BergW('kast') + b.b * v13BergW('baas') + b.h * v13BergW('hand'); return { max, left: Math.max(0, max - hit), hit }; };
   function v13Monster(k) { // the paper mountain: fewer sheets as the class hits it (k: 1 is whole, 0 is gone); an own drawing
     const n = k <= 0 ? 1 : Math.max(2, Math.ceil(k * 15)), top = 396 - n * 22, W = i => 262 - i * 5 + (i * 37 % 26), sheet = i => { const w = W(i), x = 200 - w / 2 + (i * 53 % 22) - 11, y = 392 - i * 22, a = ((i * 29) % 9) - 4; return `<g transform="rotate(${a} 200 ${y})"><rect class="ps" x="${x.toFixed(0)}" y="${y - 20}" width="${w.toFixed(0)}" height="24" rx="3"/><path class="pl" d="M${(x + 14).toFixed(0)} ${y - 12}h${(w * .45).toFixed(0)}M${(x + 14).toFixed(0)} ${y - 5}h${(w * .3).toFixed(0)}"/></g>`; };
     const fy = Math.min(300, top + 74), mood = k <= 0 ? 'x' : k < .35 ? 'bang' : k < .7 ? 'moe' : 'boos';
@@ -2888,7 +2944,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   const v13Bar = (b, id) => { const m = v13BergSum(b); return `<div class="v13-hp" role="img" aria-label="${esc(t('v13HpSr', m.left, m.max))}"><i id="${id}"></i><b>${esc(m.left ? t('v13Hp', m.left, m.max) : t('v13HpNul'))}</b></div>`; };
   const v13Cnt = (id, lab, v, sub) => `<div class="v13-cnt"><span class="v13-cntl">${esc(lab)}</span><button type="button" class="btn ghost small" data-v13b="${id}" data-d="-1" aria-label="${esc(lab)}: ${esc(t('v13Less'))}">−</button><b>${v}</b><button type="button" class="btn ghost small" data-v13b="${id}" data-d="1" aria-label="${esc(lab)}: ${esc(t('v13More'))}">+</button>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
-  function v13Strip(b) { return `<section class="v13-strip" id="v13strip" aria-label="${esc((X13.berg || {}).name || '')}"><div class="v13-stripm">${v13Monster(v13BergSum(b).left / v13BergSum(b).max)}</div><div class="v13-strips"><p class="v13-striph"><b>${esc((X13.berg || {}).name || '')}</b> ${esc(t('v13StripT'))}</p>${v13Bar(b, 'v13hpi')}<div class="v13-cnts">${b.s.map((x, i) => v13Cnt('s' + i, t('v13Slot', i + 1), x, t('v13Van', b.n))).join('')}${v13Cnt('n', t('v13Pairs'), b.n, '')}</div></div></section>`; }
+  function v13Strip(b) { return `<section class="v13-strip" id="v13strip" aria-label="${esc((X13.berg || {}).name || '')}"><div class="v13-stripm">${v13Monster(v13BergSum(b).left / v13BergSum(b).max)}</div><div class="v13-strips"><div class="v13-striph"><p><b>${esc((X13.berg || {}).name || '')}</b> ${esc(t('v13StripT'))}</p>${v13Cnt('n', t('v13Pairs'), b.n, '')}</div>${v13Bar(b, 'v13hpi')}<div class="v13-cnts">${b.s.map((x, i) => v13Cnt('s' + i, t('v13Slot', i + 1), x, t('v13Van', b.n))).join('')}</div></div></section>`; }
   // ----- the class intro as a drawn film (rubric D1): eight scenes, together at most 90 seconds, drawn here in SVG and moved by CSS; no files -----
   // Every scene has one short line that the teacher reads out (v13.intro[i].sub); its words light up at reading pace. Sound effects and a soft beat come
   // from WebAudio with the board's own switch. No date and no rule of the lesson: the start check comes after it. Reduced motion: every scene stands
@@ -2964,9 +3020,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   }, true);
   function v13BergHtml() { const b = v13Berg(), m = v13BergSum(b), won = !m.left;
     return `<section class="v13-board v13-berg${won ? ' won' : ''}" id="v13berg"><div class="v13-bergm" id="v13bergm">${v13Monster(m.left / m.max)}<b class="v13-hit" id="v13hit" aria-hidden="true"></b></div><div class="v13-bergs"><h2 id="v13bergh" tabindex="-1">${esc(won ? t('v13BergWon') : t('v13BergH'))}</h2>${v13Bar(b, 'v13hpb')}<p class="v13-bergt" id="v13bergt" role="status">${esc(won ? t('v13BergWonT') : t('v13BergT'))}</p>
-      <form data-v13bf="p" novalidate><label for="v13bp">${esc(t('v13BergP'))}</label><div class="row"><input id="v13bp" inputmode="numeric" autocomplete="off" maxlength="2"><button class="btn" type="submit">${esc(t('v13BergGo'))}</button><span class="note">${esc(t('v13BergC', b.p.length, b.n))}</span></div></form>
+      <div class="v13-cnts">${b.s.map((x, i) => v13Cnt('s' + i, t('v13Slot', i + 1), x, t('v13Van', b.n))).join('')}${v13Cnt('k', t('v13BergK'), b.k, t('v13Van', b.n))}${v13Cnt('b', t('v13BergB'), b.b, t('v13Van', b.n))}</div>
       <form data-v13bf="h" novalidate><label for="v13bh">${esc(t('v13BergHd'))}</label><div class="row"><input id="v13bh" inputmode="numeric" autocomplete="off" maxlength="2" value="${b.h || ''}"><button class="btn" type="submit">${esc(t('v13BergHgo'))}</button></div></form>
-      <div class="v13-cnts">${b.s.map((x, i) => v13Cnt('s' + i, t('v13Slot', i + 1), x, t('v13Van', b.n))).join('')}${v13Cnt('n', t('v13Pairs'), b.n, '')}</div><div class="row"><button type="button" class="btn ghost small" data-v13k="undo" ${b.p.length ? '' : 'disabled'}>${esc(t('v13BergUndo'))}</button><button type="button" class="btn ghost small" data-v13k="reset">${esc(t('v13BergNew'))}</button></div></div></section>`; }
+      <div class="row">${v13Cnt('n', t('v13Pairs'), b.n, '')}<button type="button" class="btn ghost small" data-v13k="reset">${esc(t('v13BergNew'))}</button></div></div></section>`; }
   const v13DoLeft = () => BRD.dRun ? Math.max(0, Math.round((BRD.dEnd - now()) / 1000)) : BRD.dLeft;
   function v13DoHtml() { const D = X13.doe || {}, l = v13DoLeft();
     return `<section class="v13-board v13-dob" id="v13dob"><div><p class="t-clock" id="v13dclock" role="timer">${mmss(l)}</p><p class="v13-dow" id="v13dow" role="status">${esc(l <= 0 ? t('v13DoEnd') : t(l <= Number(D.swapMin || 4) * 60 ? 'v13DoTwo' : 'v13DoOne'))}</p><div class="row"><button type="button" class="btn" data-v13k="dorun" id="v13dorun">${esc(t(BRD.dRun ? 'v13KinPause' : 'v13DoStart'))}</button><button type="button" class="btn ghost" data-v13k="doreset">${t('reset')}</button></div></div><div><h2 id="v13dobh" tabindex="-1">${esc(t('v13StepNames')[2])}</h2><ol class="v13-dol">${t('v13DoList').map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="v13-doq">${esc(t('v13DoQ'))}</p></div></section>`; }
@@ -2989,17 +3045,17 @@ window.E18_LESSON=@@E18_LESSON@@;
   document.addEventListener('click', e => {
     if (!V13 || S.view !== 'proj' || !e.target.closest) return; let x;
     if ((x = e.target.closest('[data-v13m]'))) { v13Mode(x.dataset.v13m); return; }
-    if ((x = e.target.closest('[data-v13b]'))) { const b = v13Berg(), k = x.dataset.v13b, d = Number(x.dataset.d) || 0; if (k === 'n') b.n = Math.max(1, Math.min(20, b.n + d)); else { const i = Number(k.slice(1)); b.s[i] = Math.max(0, Math.min(b.n, b.s[i] + d)); } v13BergSet(b);
-      const sel = `[data-v13b="${k}"][data-d="${x.dataset.d}"]`; if (BRD.mode === 'berg') v13Hit(k !== 'n' && d > 0 ? Number((X13.berg || {}).slot || 2) : 0, sel); else { const s = document.getElementById('v13strip'); if (s) s.outerHTML = v13Strip(b); v13HpPaint(); if (k !== 'n' && d > 0) v13Snd('hit'); const f = app.querySelector(sel); if (f) f.focus({ preventScroll: true }); } return; }
+    if ((x = e.target.closest('[data-v13b]'))) { const b = v13Berg(), k = x.dataset.v13b, d = Number(x.dataset.d) || 0; if (k === 'n') b.n = Math.max(1, Math.min(20, b.n + d)); else if (k === 'k' || k === 'b') b[k] = Math.max(0, Math.min(b.n, b[k] + d)); else { const i = Number(k.slice(1)); b.s[i] = Math.max(0, Math.min(b.n, b.s[i] + d)); } v13BergSet(b);
+      const sel = `[data-v13b="${k}"][data-d="${x.dataset.d}"]`; if (BRD.mode === 'berg') v13Hit(k !== 'n' && d > 0 ? v13BergW(k === 'k' ? 'kast' : k === 'b' ? 'baas' : 'slot') : 0, sel); else { const s = document.getElementById('v13strip'); if (s) s.outerHTML = v13Strip(b); v13HpPaint(); if (k !== 'n' && d > 0) v13Snd('hit'); const f = app.querySelector(sel); if (f) f.focus({ preventScroll: true }); } return; }
     if (!(x = e.target.closest('[data-v13k]'))) return; const k = x.dataset.v13k, b = v13Berg();
     if (k === 'next') v13Scene(BRD.sc + 1); else if (k === 'prev') v13Scene(BRD.sc - 1); else if (k === 'stop') v13Mode('timer');
     else if (k === 'play') v13FilmPlay(!BRD.play);
-    else if (k === 'undo') { b.p.pop(); v13BergSet(b); v13Hit(0, '#v13bp'); } else if (k === 'reset') { v13BergSet({ n: b.n, s: [], p: [], h: 0 }); v13Hit(0, '#v13bp'); }
+    else if (k === 'reset') { v13BergSet({ n: b.n, s: [], k: 0, b: 0, h: 0 }); v13Hit(0, '[data-v13k="reset"]'); }
     else if (k === 'dorun') { if (BRD.dRun) { BRD.dLeft = v13DoLeft(); BRD.dRun = false; } else { if (!BRD.dLeft) BRD.dLeft = Number((X13.doe || {}).min || 8) * 60; BRD.dEnd = now() + BRD.dLeft * 1000; BRD.dRun = true; BRD.dSw = BRD.dLeft <= Number((X13.doe || {}).swapMin || 4) * 60; v13Snd('gong'); } render('#v13dorun', true); }
     else if (k === 'doreset') { BRD.dRun = false; BRD.dLeft = Number((X13.doe || {}).min || 8) * 60; BRD.dSw = false; render('#v13dorun', true); }
   });
   document.addEventListener('submit', e => { const f = V13 && S.view === 'proj' && e.target.closest && e.target.closest('form[data-v13bf]'); if (!f) return; e.preventDefault(); const b = v13Berg(), i = f.querySelector('input'), v = String(i.value).trim(); if (!/^\d{1,2}$/.test(v)) { i.select(); return; } const n = Number(v);
-    if (f.dataset.v13bf === 'p') { if (b.p.length >= 40) return; b.p.push(Math.min(60, n)); v13BergSet(b); v13Hit(n, '#v13bp'); } else { const was = b.h; b.h = Math.min(40, n); v13BergSet(b); v13Hit(Math.max(0, b.h - was) * Number((X13.berg || {}).hand || 1), '#v13bh'); } });
+    const was = b.h; b.h = Math.min(40, n); v13BergSet(b); v13Hit(Math.max(0, b.h - was) * v13BergW('hand'), '#v13bh'); });
   function v13BoardTick() { // the class intro moves on by itself; the clock of Doe het nu with a gong at the swap and at the end
     if (S.view !== 'proj') return;
     if (BRD.dRun) { const l = v13DoLeft(), D = X13.doe || {}, c = document.getElementById('v13dclock'), w = document.getElementById('v13dow'); if (c && c.textContent !== mmss(l)) c.textContent = mmss(l);
@@ -3023,7 +3079,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (V12) { // the cabinet's four locks open one by one, a caption says how far; and a line with where the pair is and what comes next
       const k = r.digits.filter(x => x != null).length;
       const locks = L.rooms.map((x, i) => { const o = r.digits[i] != null; return `<li class="${o ? 'set' : ''}${o && S.view === 'clue' && i === r.ri && r.fx === 'note' ? ' just' : ''}"><span class="sr">${o ? t('v12Open') : t('v12Shut')}</span>${o ? LOCK_O : LOCK_C}</li>`; }).join('');
-      return `<header class="esc-hud acc"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? ' · ' + esc(R.where) : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>${stars}
+      return `<header class="esc-hud acc"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? `<span class="v13-where"> · ${esc(R.where)}</span>` : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>${stars}
       <div class="v12-lockbox"><ol class="esc-slots v12-locks" aria-label="${esc(t('v12LocksSr', k, n))}">${locks}</ol><small class="v12-slotn" aria-hidden="true">${esc(t('v12SlotN', k, n))}</small></div></header>${v12NextLine()}${r.timeUp && S.view !== 'stop' ? timeUpHtml() : ''}`;
     }
     return `<header class="esc-hud${ACC ? ' acc' : ''}"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? ' · ' + esc(R.where) : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>${stars}
@@ -3109,7 +3165,7 @@ window.E18_LESSON=@@E18_LESSON@@;
 
   // Weet je nog? (W9, afwijking 4 A14): R.recall {q, options, correct, fix}; run().rcq 'ask' or the id tapped; never sent
   const v12RecallOn = i => !!(V12 && i > 0 && L.rooms[i] && L.rooms[i].recall && L.guideAt && L.guideAt[i - 1] != null
-    && (V13 || RAW.recallLagSec == null || v12Lead() <= L.guideAt[i - 1] * 60 + Number(RAW.recallLagSec)));
+    && (V13 ? v12Lead() <= L.guideAt[i - 1] * 60 + Number((X13.recallSkipLagSec || [])[i - 1] == null ? 1e6 : X13.recallSkipLagSec[i - 1]) : RAW.recallLagSec == null || v12Lead() <= L.guideAt[i - 1] * 60 + Number(RAW.recallLagSec)));
   function v12RecallAsk(R) {
     const rc = R.recall, fx = run().fx === 'intro' ? ' v12-enter' : '', prog = v12Prog(run().ri); run().fx = '';
     return hud() + `<div class="esc-stage nodocs${fx}"><section class="esc-a card v12-recall"><p class="eyebrow">${t('roomN', run().ri + 1)}</p>${prog}<h2 tabindex="-1" id="rt">${t('v12RecallH')}</h2><p class="v12-recall-sub">${t('v12RecallSub')}</p>
@@ -3182,7 +3238,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     // v1.2 sort and spot (review 18 Dec 2026, MOET 1): from 861 px the rule box heads the document column, next to the question, so the rules, all rows
     // and Controleer fit on a Chromebook screen; below 861 px it comes right before the answers (the documents follow them there).
     const rulesTop = v12Kind(Q) && !!(window.matchMedia && window.matchMedia('(min-width:861px)').matches) && !!rulesFor(R, pts);
-    let P = rulesTop ? { docs: rulesFor(R, pts) + docsOnly(R, Q.docs, pts), left: '', n: docKeys(R, Q.docs, pts).length } : stageParts(R, Q.docs, pts); if (V13) P = v13Stage(R, Q, pts, rulesTop, P); const docs = P.docs;
+    let P = rulesTop ? { docs: rulesFor(R, pts, Q) + docsOnly(R, Q.docs, pts), left: '', n: docKeys(R, Q.docs, pts).length } : stageParts(R, Q.docs, pts, Q); if (V13) P = v13Stage(R, Q, pts, rulesTop, P); const docs = P.docs;
     const lock = q.state === 'gate' || !readReady(q); // the gate (two wrong answers) or the read time (v1.1, one wrong answer)
     const situP = pts.find(p => p.doc === '@situ'), introP = pts.find(p => p.doc === '@intro');
     // The "Toon waar het staat" button (one label for every pointer) only when its first target is really on this screen (see pointCheck after render).
@@ -3331,7 +3387,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), R = room(), i = r.ri, last = i === L.rooms.length - 1, b = r.bonus[i], noteT = (v13Short(R) && (R.v13 || {}).noteShort) || R.note;
     const note = `<div class="v12-note${r.fx === 'note' ? ' stamp' : ''}" id="briefje" role="img" aria-label="${esc(t('v12Note') + ': ' + t('v12Digit', R.digit) + '. ' + noteT)}">${icon(R.icon)}<b class="v12-dg" aria-hidden="true">${esc(R.digit)}</b><p aria-hidden="true">${esc(noteT)}</p></div>`;
     const offer = b === 'offer' ? `<section class="card v12-bonus" id="bonus" aria-labelledby="bonush"><h2 class="h3" id="bonush">${t('v12BonusH')}</h2><p>${t('v12BonusText')}</p><div class="row"><button class="btn esc-go" data-act="bonus-go" id="bonusgo">${t('v12BonusGo')}</button><button class="btn ghost" data-act="bonus-skip">${t('v12BonusSkip')}</button></div></section>` : '';
-    const html = hud() + `<div class="esc-stage nodocs${r.fx === 'note' ? ' v12-enter' : ''}"><section class="esc-a card v12-closed"><p class="esc-open" tabindex="-1" id="ct">${t('roomDone')}</p>${note}${V13 ? v13Said(R) + v13NoteGoal(R) : ''}${R.remember ? `<p class="esc-plain"><b>${t('remember')}</b>${esc(R.remember)}</p>` : ''}${V13 ? v13ScamCard(R) : ''}${V13 && v13ScamOpen(R) ? '' : offer}
+    const html = hud() + `<div class="esc-stage nodocs${r.fx === 'note' ? ' v12-enter' : ''}"><section class="esc-a card v12-closed"><p class="esc-open" tabindex="-1" id="ct">${t('roomDone')}</p>${note}${V13 && !v13Short(R) ? v13Said(R) + v13NoteGoal(R) : ''}${R.remember ? `<p class="esc-plain"><b>${t('remember')}</b>${esc(R.remember)}</p>` : ''}${V13 ? v13ScamCard(R) : ''}${V13 && v13ScamOpen(R) ? '' : offer}
       ${b === 'offer' || (V13 && v13ScamOpen(R)) ? '' : `<div class="row"><button class="btn esc-go" data-act="next-room" id="nextroom">${last ? t('toLock') : t('nextRoom')}</button></div>`}</section></div>`;
     r.fx = ''; return html;
   }
@@ -3407,7 +3463,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (ACC) { const r = run(), rk = rankOf(r.first, r.done) || 'brons', play = !RM() && fxFor !== r.openAt && now() - (r.openAt || 0) < 600;
       const lock = play && /^\d{1,6}$/.test(code) ? `<div class="r18-lock" aria-hidden="true"><svg class="r18-shk" viewBox="0 0 200 240" fill="none"><path d="M56 122V76a44 44 0 0 1 88 0v46" stroke="#8e9ca2" stroke-width="21"/><path d="M50 118V76a50 50 0 0 1 50-50" stroke="#fff8" stroke-width="4"/></svg><div class="r18-dial">${('<i><b>' + [...'●◆▲■✦●◆▲■✦●◆▲■✦●★●'].join('\n') + '</b></i>').repeat(code.length)}</div></div>` : '';
       return `<header class="top">${brand()}</header><section class="esc-win esc-opened esc-accopen r18-open ${play ? 'play' : 'done'}" id="r18scene"><div class="r18-vault r18-${rk}"><i class="r18-glow"></i>
-        <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div><p class="lead">${t('accOpenLead')}</p>${V13 ? v13Reveal(r) : ''}${bossOK(r) ? `<p class="bx-openline" id="bossopen">${esc(bossFix(r) < bossSec('minSec', 30) ? t('bxOpenSkip') : t('bxOpenLine', bossFix(r)))}</p>` : ''}
+        <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div><p class="lead">${t('accOpenLead')}</p>${V13 ? v13Reveal(r) : ''}${bossOK(r) ? `<p class="bx-openline" id="bossopen">${esc(BOSS.mini && bossMiniOn(r) ? t('bxMiniOpen') : bossFix(r) < bossSec('minSec', 30) ? t('bxOpenSkip') : t('bxOpenLine', bossFix(r)))}</p>` : ''}
         ${v13SpoedOn(r) ? `<div class="v13-spo"><p><b>${esc(X13.spoed.h)}!</b> ${esc(X13.spoed.lead)}</p></div>` : ''}<div class="row">${v13SpoedOn(r) ? `<button class="btn esc-go big" data-act="spoed-go" id="spoedgo" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${esc(X13.spoed.go)}</button>` : ''}<button class="btn ${v13SpoedOn(r) ? 'ghost' : 'esc-go big'}" data-act="open-next" id="opennext" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${t('pStopSkip')}</button></div><p class="sr" role="status" id="rankann"></p></div></section>`; }
     return `<header class="top">${brand()}</header><section class="esc-win esc-opened"><div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>
       <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><p class="lead">${t('openLead')}</p><div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext">${t('pStopSkip')}</button></div></section>`;
@@ -3699,9 +3755,14 @@ window.E18_LESSON=@@E18_LESSON@@;
   const BOSS = V12 && RAW.boss && Array.isArray(RAW.boss.items) && RAW.boss.mail ? RAW.boss : null;
   const BOSS_REC = 'e18-boss-best-' + RAW.slug;
   let BS = null;
-  const bossOK = r => !!(BOSS && r && r.kastSec != null && !r.stopped);
+  // The mini boss (23 Dec 2026, lesson field boss.mini): every pair gets a boss after the end check. A pair whose own start time is under underSec, or
+  // that never opened the cabinet, plays a short one: sec to maxSec seconds (as long as the time before the debrief allows), easy items first (mini.order), beaten at mini.beatMin helped. It starts at most
+  // untilSec after 00:00, so the debrief is never late. Its fields replace those of the big boss while it runs (bossSec); no rank, no record.
+  const bossMiniOn = r => { const M = BOSS && BOSS.mini; if (!M || !r) return 0; const fix = r.kastSec != null && !r.stopped ? bossFix(r) : 0; return fix >= Number(M.underSec || 60) ? 0 : Math.min(Number(M.maxSec || 60), Math.max(Number(M.sec || 45), LIMIT_MIN * 60 + Number(M.untilSec || 240) + Number(M.sec || 45) - elapsed())); };
+  const bossMiniLate = () => elapsed() > LIMIT_MIN * 60 + Number(BOSS.mini.untilSec || 240);
+  const bossOK = r => !!(BOSS && r && (BOSS.mini && bossMiniOn(r) ? !bossMiniLate() : r.kastSec != null && !r.stopped));
   const bossBase = r => { const B = BOSS, p = r && r.score ? r.score.pts : v12Pts(r); return Math.min(B.maxStartSec || 120, Math.round((B.baseSec || 60) + (B.perStarSec || 5) * (p || 0))); };
-  const bossSec = (k, d) => (BOSS && Number(BOSS[k]) > 0 ? Number(BOSS[k]) : d);
+  const bossSec = (k, d) => { const M = BS && BS.mini && BOSS.mini; return M && Number(M[k]) > 0 ? Number(M[k]) : BOSS && Number(BOSS[k]) > 0 ? Number(BOSS[k]) : d; };
   const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), LIMIT_MIN * 60 - (r.kastSec || 0))); // the start time, fixed at the open cabinet
   // MOET 1: the window after the end check is the class time left at the open cabinet (the uitloop is the end check time, at most graceSec)
   const kastAt = r => r.openAt || (r.t0 + (r.kastSec || 0) * 1000);
@@ -3711,7 +3772,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const beatMin = () => bossSec('beatMin', 12);
   // Review 20 Dec 2026, point 1: with capDropSec the most the clock can hold drops by that many seconds per pupil in the queue (never above the
   // start time, never below minSec). A pair near the top feels the clock drain; a pair that is low on time is under it and plays as before.
-  const bossCap = () => { const d = Number(BOSS.capDropSec) || 0; return !d ? BS.cap : Math.max(bossSec('minSec', 30), Math.min(BS.cap, bossSec('maxStartSec', 120) - d * (BS.i || 0))); };
+  const bossCap = () => { const d = BS.mini ? 0 : Number(BOSS.capDropSec) || 0; return !d ? BS.cap : Math.max(bossSec('minSec', 30), Math.min(BS.cap, bossSec('maxStartSec', 120) - d * (BS.i || 0))); };
   const bossForms = () => (BOSS.order || []).some(k => k === 'line' || k === 'slider');
   const bossLineO = () => ({ p: 'bl', act: 'boss-l', T: { turn: x => t('bxLineTurn', x), pickOne: t('bxLinePick'), all: t('bxLineAll'), tray: t('bxLineTray'), trayEmpty: t('bxLineTrayEmpty'), line: t('bxLineL'), here: t('bxLineHere'), move: t('bxLineMove') } });
   const bossSlO = () => ({ p: 'bs', act: 'boss-s', label: 'bq', T: { less: t('bxLess'), more: t('bxMore'), mine: t('bxMine'), right: t('bxRightV') } });
@@ -3722,6 +3783,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return () => { a = (a + 0x6D2B79F5) >>> 0; let x = a; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
   }
   function bossSeq() { // every slot of `order` takes the next item of its type from a shuffled pool; the mail is one slot
+    if (BS && BS.mini) return (BOSS.mini.order || []).map(id => BOSS.items.find(x => x.id === id)).filter(Boolean); // easy to harder, as written
     const R = bossRng(), pools = {}, mix = p => { for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const k = p[i]; p[i] = p[j]; p[j] = k; } return p; };
     BOSS.items.forEach(x => { (pools[x.type] = pools[x.type] || []).push(x.type === 'tap' ? Object.assign({}, x, { options: x.options.slice() }) : x); });
     Object.values(pools).forEach(mix); (pools.tap || []).forEach(x => mix(x.options));
@@ -3732,6 +3794,8 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function bossInit(r) {
     if (!BS) BS = { finAt: now() };
+    const mini = BS.plays ? 0 : bossMiniOn(r); BS.mini = !!mini;
+    if (mini) { BS = { phase: 'intro', mini: true, base: mini, fix: mini, start: mini, capped: false, short: false, skip: false, finAt: BS.finAt || now(), deadline: 0, plays: 0, best: 0, rec: bossRecRead(), last: null }; return; }
     const prev = BS || {}, base = bossBase(r), fix = bossFix(r), first = !prev.plays, room = Math.floor(((first ? classEndAt() : prev.deadline || classEndAt()) - now()) / 1000), min = bossSec('minSec', 30);
     const start = first ? fix : Math.max(0, Math.min(fix, room));
     BS = { phase: 'intro', base, fix, start, capped: fix < base || start < fix, short: first && room < fix + bossSec('introSec', 60), skip: start < min || (!first && room < 2 * min),
@@ -3749,7 +3813,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossBegin(auto) { // auto: little class time left, so no intro to read; a banner above the first item says it
     const first = !(BS && BS.plays); bossInit(run()); if (BS.skip) { render('#bossh'); return; }
     const t0 = now(), fin = BS.finAt + bossSec('introSec', 60) * 1000;
-    Object.assign(BS, { phase: 'play', seq: bossSeq(), i: 0, t0, endAt: t0 + BS.start * 1000, cap: BS.start, deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),
+    Object.assign(BS, { phase: 'play', seq: bossSeq(), i: 0, t0, endAt: t0 + BS.start * 1000, cap: BS.start, deadline: BS.mini ? t0 + (BS.start + 20) * 1000 : first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),
       left: 0, paused: false, mail: null, score: 0, streak: 0, maxStreak: 0, right: 0, wrong: 0, helped: 0, fixes: [], sel: {}, res: null, swiped: 0, said: {}, fx: 'in', fb: null, plays: BS.plays + 1, banner: !!auto });
     if (auto) BS.say = t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15));
     render('#bq'); bossFx();
@@ -3794,6 +3858,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossSlideTo(v) { const it = bossItem(); BS.sel.slider = VORM.sliderShow(it, v, bossSlO()); bossSave(); }
   function bossNextItem() {
     BS.i++; BS.sel = {}; BS.err = ''; BS.banner = false;
+    if (BS.mini && BS.helped >= beatMin()) return bossEnd('beaten');
     if (BS.i >= BS.seq.length) return bossEnd(BS.helped >= beatMin() ? 'beaten' : 'queue');
     if (bossLeft() <= 0) return bossEnd('time');
     if (bossItem().type === 'mail') { BS.left = BS.endAt - now(); BS.mail = { state: 'tap', endAt: now() + bossSec('mailSec', 60) * 1000, left: 0, found: [], no: [] }; }
@@ -3835,13 +3900,13 @@ window.E18_LESSON=@@E18_LESSON@@;
     render(on ? '#bossresume' : (M && M.state === 'review' ? '#mailh' : '#bq'));
   }
   function bossEnd(reason) {
-    if (!BS || BS.phase !== 'play') return;
-    const left = Math.max(0, bossLeft()), bonus = reason === 'beaten' ? Math.floor(left / 1000) : 0;
+    if (!BS || BS.phase !== 'play') return; if (BS.mini && BS.helped >= beatMin()) reason = 'beaten';
+    const left = Math.max(0, bossLeft()), bonus = BS.mini ? 0 : reason === 'beaten' ? Math.floor(left / 1000) : 0;
     BS.score += bonus; BS.phase = 'end'; BS.mail = null; BS.paused = false; BS.party = reason === 'beaten';
-    if (V13) run().helped = Math.max(run().helped || 0, BS.helped); const was = BS.rec; BS.newRec = BS.score > was; if (BS.newRec) { BS.rec = BS.score; bossRecWrite(BS.score); }
+    if (V13) { run().helped = Math.max(run().helped || 0, BS.helped); if (reason === 'beaten') run().bossWon = true; } const was = BS.rec; BS.newRec = !BS.mini && BS.score > was; if (BS.newRec) { BS.rec = BS.score; bossRecWrite(BS.score); }
     const rank = bossRank(BS.score, BS.right, BS.wrong); if (BS.score >= (BS.best || 0)) { BS.best = BS.score; BS.bestRank = rank; }
     BS.last = { score: BS.score, rank, right: BS.right, wrong: BS.wrong, helped: BS.helped, items: BS.seq.length, done: Math.min(BS.i, BS.seq.length),
-      maxStreak: BS.maxStreak, beaten: reason === 'beaten', reason, bonus, startSec: BS.start, sec: Math.round((now() - BS.t0) / 1000) };
+      maxStreak: BS.maxStreak, beaten: reason === 'beaten', reason, bonus, ...(BS.mini ? { mini: true } : {}), startSec: BS.start, sec: Math.round((now() - BS.t0) / 1000) };
     try { window.E18_BOSS_SCORE = Object.freeze(Object.assign({}, BS.last, { best: BS.best, deviceBest: BS.rec, plays: BS.plays })); } catch (e) { /* read-only window: the end screen has it */ }
     render('#bossh'); bossCount();
   }
@@ -3904,6 +3969,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossIntroView() {
     const B = BOSS, r = run(), p = r.score ? r.score.pts : v12Pts(r);
     if (BS.skip) return `<section class="card bx-intro" data-boss="skip"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p>${t('bxSkip')}</p><div class="row"><button class="btn esc-go big" data-act="boss-done" id="bossdone">${t('bxToEnd')}</button></div></section>`;
+    if (BS.mini) return `<section class="card bx-intro bx-mini" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(t('bxMiniH'))}</h1><p class="bx-goal">${esc(t('bxMiniT', BS.start, beatMin()))}</p><div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
     if (BS.short) return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p class="bx-goal">${esc(t('bxShort', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15)))}</p>
       <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
     return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p>${esc(B.story)}</p><p class="bx-goal">${esc(B.goal)}</p>
@@ -3973,6 +4039,8 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function bossEndView() {
     const X = BS.last, nx = bossNextRank(X.score, X.right, X.wrong), again = (BS.deadline || classEndAt()) - now() >= 2 * bossSec('minSec', 30) * 1000;
+    if (X.mini) { const w = X.reason === 'beaten'; return `<section class="card bx-end bx-mini${w ? ' bx-won' + (BS.party && !RM() ? ' play' : '') : ''}" data-boss="end">${w ? `<i class="bx-glow" aria-hidden="true"></i><b class="bx-fx" aria-hidden="true"></b>` : ''}<p class="eyebrow">${esc(BOSS.kicker)}</p>${w ? BX_TROPHY : ''}<h1 id="bossh" tabindex="-1">${esc(w ? t('bxEndH', 'beaten') : t('bxMiniDone'))}</h1><p class="lead">${esc(t('bxMiniEnd', X.helped, w))}</p>
+      ${BS.fixes.length ? `<details class="bx-learn"${w ? '' : ' open'}><summary>${t('bxLearn', BS.fixes.length)}</summary><ul>${BS.fixes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}<div class="row"><button class="btn esc-go" data-act="boss-done" id="bossdone">${t('bxToEnd')}</button></div></section>`; }
     const won = X.reason === 'beaten'; // review 20 Dec 2026, point 3: beating the boss is the peak, in the style of the open cabinet
     return `<section class="card bx-end${won ? ' bx-won' + (BS.party && !RM() ? ' play' : '') : ''}" data-boss="end">${won ? `<i class="bx-glow" aria-hidden="true"></i><b class="bx-fx" aria-hidden="true"></b>` : ''}<p class="eyebrow">${esc(BOSS.kicker)} · ${esc(BOSS.title)}</p>${won ? BX_TROPHY : ''}<h1 id="bossh" tabindex="-1">${t('bxEndH', X.reason)}</h1>${won && BOSS.won ? `<p class="bx-wonstory">${esc(BOSS.won)}</p>` : ''}<p class="lead">${esc(t('bxEndLead', X.reason, X.helped, X.items, beatMin()))}</p>
       <div class="bx-result"><p class="bx-final"><b id="bossfinal">${RM() ? X.score : 0}</b> <span>${t('bxPts')}</span></p><p class="bx-rank" id="bossrank"><span class="sr">${t('bxRankSr')} </span>${esc(X.rank)}</p></div>
@@ -3991,7 +4059,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       e.style.background = C[i % 4]; e.style.width = z + 'px'; e.style.height = z * 1.6 + 'px'; b.appendChild(e);
       e.animate([{ transform: 'none', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' }, { transform: `translate(${x}px,${y}px) rotate(${R() * 360}deg)`, opacity: 1, offset: .35, easing: 'cubic-bezier(.5,0,1,1)' }, { transform: `translate(${x * 1.3}px,${y + 260}px) rotate(${R() * 900}deg)`, opacity: 0 }], { duration: 900 + R() * 500, delay: 250, fill: 'forwards' }); }
   }
-  const bossWinCard = () => BS && BS.last ? `<section class="card esc-wide bx-win" id="bosswin"><h2 class="h3">${t('bxWinH')}</h2><p>${esc(t('bxWinLine', BS.best, BS.bestRank || bossRank(0, 0, 0), BS.rec))}</p></section>` : '';
+  const bossWinCard = () => BS && BS.last ? `<section class="card esc-wide bx-win" id="bosswin"><h2 class="h3">${t('bxWinH')}</h2><p>${esc(BS.last.mini ? t('bxMiniEnd', BS.last.helped, BS.last.beaten) : t('bxWinLine', BS.best, BS.bestRank || bossRank(0, 0, 0), BS.rec))}</p></section>` : '';
   // MOET 3: a reload or Back during the boss comes back there (a play paused, its clocks as they are now), never to the start screen, and sends
   // nothing again. Until the end screen this tab keeps the run (as runSnap) and the boss state in sessionStorage (try/catch, RUN_TTL); the
   // address opened anew starts clean.
