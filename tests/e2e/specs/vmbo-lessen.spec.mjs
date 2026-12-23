@@ -48,7 +48,7 @@ for (const slug of SLUGS) {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(SITE() + slug + '/');
     const L = await data(page), breed = [];
-    await speelLes(page, L, { fout: true, extra: true, kijk: async x => { if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) breed.push(x); } });
+    await speelLes(page, L, { fout: true, extra: true, kijk: async x => { if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth || [...document.querySelectorAll('main button')].some(b => b.scrollWidth > b.clientWidth + 1))) breed.push(x); } });
     expect(breed).toEqual([]);
     expect(Number((await page.locator('.ster').textContent()).slice(2))).toBe(0);
   });

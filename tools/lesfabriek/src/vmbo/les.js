@@ -3,7 +3,7 @@ window.E18_BUILD={version:'@@BUILD@@'};
 (() => {
 'use strict';
 const L = window.E18_LESSON, $ = s => document.querySelector(s), app = $('#app');
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/€ (?=\d)/g, '€\u00a0');
 const I = @@ICONS@@;
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n] || I.papier}</svg>`;
 const mm = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
@@ -38,7 +38,7 @@ function ob(o, sel) {
 let stem = null; const synth = window.speechSynthesis;
 const zoekStem = () => { try { stem = synth.getVoices().find(v => /^nl/i.test(v.lang) && v.localService) || null; } catch (e) { stem = null; } document.querySelectorAll('.zeg').forEach(b => { b.hidden = !stem; }); };
 if (synth) { zoekStem(); if (synth.addEventListener) synth.addEventListener('voiceschanged', zoekStem); }
-const zeg = t => { if (!stem) return; synth.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/€ ?(\d+)/g, '$1 euro')); u.voice = stem; u.lang = 'nl-NL'; u.rate = .92; synth.speak(u); };
+const zeg = t => { if (!stem) return; synth.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/€\s?(\d+)/g, '$1 euro')); u.voice = stem; u.lang = 'nl-NL'; u.rate = .92; synth.speak(u); };
 const zegKnop = () => `<button type="button" class="zeg" data-a="zeg" aria-label="Lees voor"${stem ? '' : ' hidden'}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg></button>`;
 const live = t => { const l = $('#live'); l.textContent = ''; setTimeout(() => { l.textContent = t; }, 60); };
 
@@ -87,7 +87,7 @@ const K = {
   },
   sorteer: {
     html: (q, t) => { t.rij = t.rij || q.kaarten.map(k => k[0]); t.in = t.in || {}; const k = q.kaarten.find(x => x[0] === t.rij[0]);
-      return `<div class="veld">${k && !t.ok ? `<div class="sk" id="sk">${ic(k[1])}<span>${esc(k[2])}</span></div>${t.fout ? `<div class="fb no smal"><b>Niet goed: ${esc(t.wat)}</b><p>${esc(t.fout)} Hij komt straks terug.</p></div>` : ''}` : ''}<div class="bakken">${q.bakken.map(([id, x]) => `<div class="bak"><button type="button" data-a="bak" data-v="${id}"${t.ok ? ' disabled' : ''}>${esc(x)}</button><ul>${q.kaarten.filter(c => t.in[c[0]] === id).map(c => `<li>${esc(c[2])}</li>`).join('')}</ul></div>`).join('')}</div></div>`; },
+      return `<div class="veld">${k && !t.ok ? `<div class="sk" id="sk">${ic(k[1])}<span>${esc(k[2])}</span></div>${t.fout ? `<div class="fb no smal"><b>Niet goed: ${esc(t.wat)}</b><p>${esc(t.fout)} Hij komt straks terug.</p></div>` : ''}` : ''}<div class="bakken${q.bakken.length > 2 ? ' drie' : ''}">${q.bakken.map(([id, x]) => `<div class="bak"><button type="button" data-a="bak" data-v="${id}"${t.ok ? ' disabled' : ''}>${esc(x)}</button><ul>${q.kaarten.filter(c => t.in[c[0]] === id).map(c => `<li>${esc(c[2])}</li>`).join('')}</ul></div>`).join('')}</div></div>`; },
     zelf: 1, n: (q, t) => `${Object.keys(t.in).length} van ${q.kaarten.length}`
   },
   getal: {
@@ -108,7 +108,7 @@ const K = {
       return `<div class="pot"><p><span>Erin: € ${q.in}</span><span>Eruit: € ${s}</span></p><div class="balk${r < 0 ? ' te' : ''}"><i data-w="${Math.min(100, Math.round(s / q.in * 100))}"></i></div><p><span>${r < 0 ? 'Te veel:' : 'Over:'} <output>€ ${Math.abs(r)}</output></span><span>Doel: minstens € ${q.over} over</span></p></div>
       <div class="tegels">${q.items.map(x => `<button type="button" class="tegel${t.mist === x.id ? ' mist' : ''}" data-a="tegel" data-v="${x.id}" aria-pressed="${t.on.includes(x.id)}"${t.ok ? ' disabled' : ''}>${ic(x.icon)}<span>${esc(x.x)}</span><b>€ ${x.p}</b></button>`).join('')}</div>`; },
     kan: (q, t) => t.on.length > 0,
-    check: (q, t) => { const m = q.items.find(x => x.moet && !t.on.includes(x.id)); if (m) { t.mist = m.id; return m.moet; } const r = q.in - K.budget.som(q, t);
+    check: (q, t) => { const m = q.items.find(x => x.moet && !t.on.includes(x.id)); if (m) { t.mist = m.id; return m.moet; } if (q.eenvan && !q.eenvan.ids.some(x => t.on.includes(x))) return q.eenvan.w; const r = q.in - K.budget.som(q, t);
       if (r < 0) return `Je geeft € ${-r} te veel uit. Haal iets weg.`; if (r < q.over) return `Je houdt € ${r} over. Dat is minder dan € ${q.over}.`; if (q.kies && t.on.filter(id => !q.items.find(x => x.id === id).moet).length < q.kies) return 'Er is nog plek. Kies ook iets wat leuk is.'; return true; },
     toon: (q, t) => { t.on = q.voorbeeld.slice(); t.mist = null; }
   },

@@ -11,7 +11,7 @@ export async function speelOpdracht(p, q, { fout = false, kijk = async () => {} 
     for (const id of q.goed) await klik(p, 'tik', id); await check();
   } else if (q.kind === 'sorteer') {
     if (fout) { const k = q.kaarten[0]; await klik(p, 'bak', q.bakken.find(b => b[0] !== k[3])[0]); await p.locator('.fb.no').waitFor(); await kijk(q.id + '-fout'); }
-    for (let i = 0; i < 20 && !await p.locator('#verder').count(); i++) { const x = await p.locator('#sk span').textContent(); await klik(p, 'bak', q.kaarten.find(k => k[2] === x)[3]); await p.waitForFunction(o => { const e = document.querySelector('#sk span'); return !e || e.textContent !== o; }, x); }
+    for (let i = 0; i < 20 && !await p.locator('#verder').count(); i++) { const x = await p.locator('#sk span').textContent(); await klik(p, 'bak', q.kaarten.find(k => k[2] === x.replace(/\u00a0/g, ' '))[3]); await p.waitForFunction(o => { const e = document.querySelector('#sk span'); return !e || e.textContent !== o; }, x); }
   } else if (q.kind === 'lijn') {
     const leg = async (k, v) => { const c = p.locator(`.los [data-v="${k}"]`); if (await c.getAttribute('aria-pressed') !== 'true') await c.click(); await klik(p, 'plek', v); };
     if (fout) { const v = q.kaarten.map(k => k[3]); for (let i = 0; i < v.length; i++) await leg(q.kaarten[i][0], v[(i + 1) % v.length]); await check(); await p.locator('.fb.no').waitFor(); await kijk(q.id + '-fout'); }
