@@ -235,9 +235,15 @@
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
  },
  "de-auf-eigenen-beinen": {
-  "engine": "de-auf-eigenen-beinen.html.tpl",
-  "build": "de-auf-eigenen-beinen-20261219-331b3bb-e64a7b3",
-  "data_sha1": "331b3bbbfb16c64d3f9a64fa33b208527775a70b",
-  "engine_sha1": "64a7b380ac82b53f4a348d7ca7b27460ef6b5a43"
+  "engine": "de-lektionen.html.tpl",
+  "build": "de-auf-eigenen-beinen-v2.0-20261223-d4ec65e",
+  "data_sha1": "224d95305bdf8a3fe9479080945cd0bb6398ac4f",
+  "engine_sha1": "e312c84fe9b2ab7ad895c7c6d3e592b798a55131"
+ },
+ "de-erstes-gehalt": {
+  "engine": "de-lektionen.html.tpl",
+  "build": "",
+  "data_sha1": "",
+  "engine_sha1": ""
  }
 }

@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-FHOPUp6n0zRP5bbhuZuQGXgnZEhjOFFjMh6IXpdPQRE=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-7P5VRONVylRa8Eqp4BO4IBjpbGGQqNNWPHsHLiJKVmk=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
-<meta name="e18-stop" content="28">
-<title>@@E18_TITLE@@ · Escape 18</title><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23f2b43c%22/%3E%3Cpath d=%22M9.7 46.8V41.1H16.2V27.6H9.7V23.3Q11.4 23.2 13.4 22.6Q15.4 22 17.4 21.1Q19.3 20.2 20.9 19.2H23.5V41.1H29.7V46.8ZM43.1 47.2Q39.5 47.2 37 46.3Q34.5 45.3 33.2 43.5Q31.9 41.7 31.9 39.2Q31.9 36.8 33 35.3Q34.2 33.8 36.2 32.8Q34.3 31.3 33.5 29.9Q32.8 28.6 32.8 26.8Q32.8 24.3 34.1 22.5Q35.4 20.7 37.8 19.7Q40.1 18.8 43.1 18.8Q46 18.8 48.4 19.7Q50.7 20.7 52 22.5Q53.4 24.3 53.4 26.8Q53.4 28.6 52.6 30Q51.9 31.4 49.9 32.8Q52 33.8 53.2 35.3Q54.3 36.8 54.3 39.2Q54.3 41.7 53 43.5Q51.7 45.3 49.1 46.3Q46.6 47.2 43.1 47.2ZM43.1 42.2Q44.9 42.2 46 41.3Q47.1 40.4 47.1 38.7Q47.1 36.9 45.9 36Q44.7 35.2 43.1 35.2Q41.4 35.2 40.3 36Q39.1 36.9 39.1 38.7Q39.1 40.4 40.2 41.3Q41.3 42.2 43.1 42.2ZM43.1 30.3Q44.7 30.3 45.8 29.6Q46.9 28.8 46.9 27.1Q46.9 25.4 45.9 24.6Q44.8 23.8 43.1 23.8Q41.4 23.8 40.3 24.6Q39.3 25.4 39.3 27.1Q39.3 28.8 40.4 29.6Q41.5 30.3 43.1 30.3Z%22 fill=%22%2310262f%22/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta name="e18-stop" content="32">
+<title>@@E18_TITLE@@ · Escape 18</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23f2b43c%22/%3E%3Cpath d=%22M9.7 46.8V41.1H16.2V27.6H9.7V23.3Q11.4 23.2 13.4 22.6Q15.4 22 17.4 21.1Q19.3 20.2 20.9 19.2H23.5V41.1H29.7V46.8ZM43.1 47.2Q39.5 47.2 37 46.3Q34.5 45.3 33.2 43.5Q31.9 41.7 31.9 39.2Q31.9 36.8 33 35.3Q34.2 33.8 36.2 32.8Q34.3 31.3 33.5 29.9Q32.8 28.6 32.8 26.8Q32.8 24.3 34.1 22.5Q35.4 20.7 37.8 19.7Q40.1 18.8 43.1 18.8Q46 18.8 48.4 19.7Q50.7 20.7 52 22.5Q53.4 24.3 53.4 26.8Q53.4 28.6 52.6 30Q51.9 31.4 49.9 32.8Q52 33.8 53.2 35.3Q54.3 36.8 54.3 39.2Q54.3 41.7 53 43.5Q51.7 45.3 49.1 46.3Q46.6 47.2 43.1 47.2ZM43.1 42.2Q44.9 42.2 46 41.3Q47.1 40.4 47.1 38.7Q47.1 36.9 45.9 36Q44.7 35.2 43.1 35.2Q41.4 35.2 40.3 36Q39.1 36.9 39.1 38.7Q39.1 40.4 40.2 41.3Q41.3 42.2 43.1 42.2ZM43.1 30.3Q44.7 30.3 45.8 29.6Q46.9 28.8 46.9 27.1Q46.9 25.4 45.9 24.6Q44.8 23.8 43.1 23.8Q41.4 23.8 40.3 24.6Q39.3 25.4 39.3 27.1Q39.3 28.8 40.4 29.6Q41.5 30.3 43.1 30.3Z%22 fill=%22%2310262f%22/%3E%3C/svg%3E">
 <style>/* Escape 18 topic escapes: design tokens and components taken from d32 src/shell.html so the new lessons look like the same family. */
 :root{
   --bg:#f3f6f5; --panel:#ffffff; --sunk:#e8efed; --ink:#10262f; --muted:#52666d; --line:#d0dcd9;
@@ -696,11 +697,411 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .esc-thint{order:9;margin:0;font-size:14.5px;color:var(--muted)}
 .e18-slow{margin:0;font:400 15px/1.4 var(--body);color:var(--muted);animation:e18-slow 5s step-end both}
 @keyframes e18-slow{from{visibility:hidden}to{visibility:visible}}
-/* E18-READAID2 leeshulp (5 Dec 2026) */html.e18-read #app{zoom:1.25}html.e18-read.e18-read2 #app{zoom:1.5}html.e18-read #app p,html.e18-read #app li,html.e18-read #app td,html.e18-read #app th,html.e18-read #app label,html.e18-read #app legend{line-height:1.75;letter-spacing:.015em;word-spacing:.08em}.e18-ra{display:flex;justify-content:flex-end;gap:6px;max-width:1200px;margin:0 auto;padding:8px 12px 0}.e18-ra[hidden]{display:none}.e18-ra button{font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--ink,#16323a);background:var(--panel,#fff);color:var(--ink,#16323a);cursor:pointer}.e18-ra button[aria-pressed="true"]{background:var(--ink,#16323a);color:var(--panel,#fff)}.e18-ra button[hidden]{display:none}.e18-ra button:focus-visible{outline:3px solid var(--teal,#0a7d74);outline-offset:2px}@media print{.e18-ra{display:none!important}}.e18-ra-note{flex-basis:100%;margin:2px 0 0;font-size:14px;color:var(--muted,#4d6168)}.e18-ra-note[hidden]{display:none}.esc-swap{margin:.6em 0 0;font-size:.95em}.esc-quick h2{margin-top:0}</style>
+/* E18-READAID2 leeshulp (5 Dec 2026) */html.e18-read #app{zoom:1.25}html.e18-read.e18-read2 #app{zoom:1.5}html.e18-read #app p,html.e18-read #app li,html.e18-read #app td,html.e18-read #app th,html.e18-read #app label,html.e18-read #app legend{line-height:1.75;letter-spacing:.015em;word-spacing:.08em}.e18-ra{display:flex;justify-content:flex-end;gap:6px;max-width:1200px;margin:0 auto;padding:8px 12px 0}.e18-ra[hidden]{display:none}.e18-ra button{font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--ink,#16323a);background:var(--panel,#fff);color:var(--ink,#16323a);cursor:pointer}.e18-ra button[aria-pressed="true"]{background:var(--ink,#16323a);color:var(--panel,#fff)}.e18-ra button[hidden]{display:none}.e18-ra button:focus-visible{outline:3px solid var(--teal,#0a7d74);outline-offset:2px}@media print{.e18-ra{display:none!important}}.e18-ra-note{flex-basis:100%;margin:2px 0 0;font-size:14px;color:var(--muted,#4d6168)}.e18-ra-note[hidden]{display:none}.esc-swap{margin:.6em 0 0;font-size:.95em}.esc-quick h2{margin-top:0}
+/* Route 18 v1.1 (18 Dec 2026), only with the lesson field accuracy: stars (B1), read time (B3), rank card (B1, B10), fx */
+.esc-hud.acc{grid-template-columns:minmax(0,1fr) auto auto}
+.esc-stars{position:relative;display:flex;align-items:center;justify-content:center;min-width:108px;padding:6px 12px;border-radius:12px;background:var(--sun);color:var(--sun-ink);text-align:center}
+.esc-stars>span[aria-hidden]{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.esc-stars b{font:700 21px/1.1 var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.esc-stars small{font:600 12px/1.2 var(--body);white-space:nowrap}
+@media (max-width:640px){.esc-hud.acc{grid-template-columns:minmax(0,1fr) auto}.esc-hud.acc .esc-slots{grid-column:1;grid-row:2}.esc-hud.acc .esc-stars{grid-column:2;grid-row:2}}
+.r18-st{display:inline-block;width:.95em;height:.95em;vertical-align:-.1em}.r18-st i{display:none}.r18-st svg,.r18-fly svg{display:block;width:100%;height:100%;fill:currentColor}
+.esc-star-got{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 14px 6px 10px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:700;animation:r18pop .4s cubic-bezier(.3,1.6,.5,1) both}
+.esc-star-got .r18-st{width:1.3em;height:1.3em}
+.r18-ok{width:.78em;height:.78em;margin-right:.28em;animation:r18pop .32s ease-out both}.r18-ok circle{fill:var(--ok)}.r18-ok path{fill:none;stroke:var(--ok-soft);stroke-width:2.8;stroke-linecap:round}
+.r18-fly{position:fixed;z-index:60;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;pointer-events:none}
+.r18-fly i{display:block;height:100%;border-radius:50%;background:radial-gradient(closest-side,#f7c64e80,#f7c64e00)}.r18-fly svg{fill:#f7c64e;stroke:#a86f10;stroke-width:1.1}
+.esc-stars.r18-mini{position:fixed;z-index:59;top:10px;right:max(12px,calc(50vw - 574px));box-shadow:0 12px 26px -12px #000a}
+.r18-pop{animation:r18bump .38s cubic-bezier(.3,1.6,.5,1)}
+.r18-pop::after{content:"";position:absolute;inset:-3px;border-radius:15px;border:3px solid var(--sun);animation:r18ring .55s ease-out both}
+@keyframes r18bump{40%{transform:scale(1.17)}}
+@keyframes r18ring{to{opacity:0;transform:scale(1.3,1.55)}}
+@keyframes r18pop{from{opacity:0;transform:scale(.55)}}
+@keyframes r18up{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.esc-spotrow{gap:6px 12px}.esc-spotrow small{font-size:14px;color:var(--muted)}
+.esc-readwait{font-weight:700}
+.r18-read{display:flex;align-items:center;gap:12px;align-self:stretch;max-width:440px;padding:7px 14px 7px 7px;border-radius:14px;background:var(--panel)}
+.r18-ring{position:relative;flex:none;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 4px var(--teal-soft);display:grid;place-items:center;font:700 17px/1 var(--mono);color:var(--teal)}
+.esc-readbar,.esc-readbar i{position:absolute;inset:0}.esc-readbar i{overflow:hidden;right:50%}.esc-readbar i+i{left:50%;right:0}
+.esc-readbar i::before{content:"";position:absolute;inset:0 auto 0 0;width:200%;box-sizing:border-box;border-radius:50%;border:4px solid;border-color:var(--teal) var(--teal) #0000 #0000;transform:rotate(45deg);animation:r18l var(--rd,10s) var(--rdl,0s) linear both}
+.esc-readbar i+i::before{left:-100%;border-color:#0000 #0000 var(--teal) var(--teal);animation-name:r18r}
+@keyframes r18l{0%,50%{transform:rotate(45deg);opacity:0}50.5%{opacity:1}to{transform:rotate(225deg);opacity:1}}
+@keyframes r18r{0%{transform:rotate(45deg);opacity:0}.5%{opacity:1}50%,to{transform:rotate(225deg);opacity:1}}
+.r18-read.ok .r18-ring{background:var(--teal);box-shadow:none;animation:r18pop .3s cubic-bezier(.3,1.6,.5,1)}
+.r18-read.ok .r18-ring::after{content:"";width:8px;height:15px;border:solid var(--teal-ink);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.esc-qv .esc-card[aria-disabled="true"]{cursor:not-allowed;opacity:.72}
+#opennext[hidden]{display:none}
+.esc-rank,.r18-goud{--rk:#f2b43c;--m1:#fff6d6;--m2:#f8d26a;--m3:#e3a82e;--m4:#a56d0e;--m5:#603d05;--rkl:#f6c75a;--rkg:#f2b43c80;--rkr:#f2b43c1f}
+.r18-zilver{--rk:#c3cdd3;--m1:#fff;--m2:#e8edf0;--m3:#b4bfc5;--m4:#76838a;--m5:#434d52;--rkl:#dde4e8;--rkg:#cdd8de66;--rkr:#cdd8de1a}
+.r18-brons{--rk:#d08a52;--m1:#ffe4cc;--m2:#eba872;--m3:#c77d43;--m4:#874a1c;--m5:#52290c;--rkl:#eca877;--rkg:#d08a527a;--rkr:#d08a521f}
+.esc-rank{position:relative;z-index:4;width:min(100%,430px);border-radius:26px;padding:16px 20px 18px;color:#f3f6f5;background:linear-gradient(#1a3c46,#10262f 44%,#0c1e25);border:3px solid var(--rk);box-shadow:inset 0 0 0 5px #10262f,inset 0 0 0 6px #ffffff17,0 28px 50px -24px #000;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;align-self:center}
+.esc-rank-top{display:flex;align-items:center;gap:8px;font:600 13px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.esc-rank-top .mark{width:30px;height:30px;font-size:16px;border-radius:7px}
+.esc-rank-title{font:800 clamp(30px,4.4vw,40px)/1 var(--display);font-stretch:118%;text-transform:uppercase;letter-spacing:.01em;color:#f3f6f5}
+.r18-award{position:relative;display:grid;place-items:center}
+.r18-rays{position:absolute;left:50%;top:60%;width:250px;height:250px;margin:-125px;border-radius:50%;background:repeating-conic-gradient(var(--rkr) 0 8deg,#0000 0 22.5deg);mask:radial-gradient(closest-side,#000 30%,#0000)}
+.r18-medal{position:relative;width:124px;height:155px}.r18-medal svg{display:block;width:100%;height:100%}
+.r18-medal b{position:absolute;left:6.7%;top:26.7%;width:86.6%;height:69.3%;border-radius:50%;overflow:hidden}
+.r18-medal b i{position:absolute;top:-10%;left:-45%;width:34%;height:120%;background:linear-gradient(90deg,#fff0,#fffb,#fff0);transform:translateX(460%) skewX(-16deg)}
+.r18-medal .m1{stop-color:var(--m1)}.r18-medal .m2{stop-color:var(--m2)}.r18-medal .m3{stop-color:var(--m3)}.r18-medal .m4{stop-color:var(--m4)}
+.r18-medal .lf{fill:var(--m4);opacity:.8}.r18-medal .rg{fill:none;stroke:var(--m4);stroke-width:1;opacity:.45}.r18-medal .st{fill:var(--m5);opacity:.55}.r18-medal .sh{fill:var(--m1)}
+.r18-rk{font:800 22px/1 var(--display);font-stretch:118%;letter-spacing:.14em;text-transform:uppercase;color:var(--rkl);margin-top:-2px}
+.esc-rank-line{font:700 19px/1.3 var(--body);font-variant-numeric:tabular-nums}
+.r18-cnt{counter-reset:r18n var(--n,0)}.r18-cnt::before{content:counter(r18n)}
+.esc-rank:not(.anim) .r18-cnt{display:none}.esc-rank.anim .r18-n{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.esc-rank-stars{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;--ss:clamp(19px,5.4vw,24px)}
+.esc-rank-stars i{position:relative;width:var(--ss);height:var(--ss)}
+.esc-rank-stars svg{display:block;width:100%;height:100%;fill:#ffffff0d;stroke:#ffffff4d;stroke-width:1.2;stroke-linejoin:round}
+.esc-rank-stars svg+svg{position:absolute;inset:0;fill:var(--rk);stroke:var(--m4);stroke-width:.9}
+.esc-rank-key{font-size:13.5px;color:#b9cac8;max-width:36ch}
+.r18-vault{position:relative;isolation:isolate;overflow:hidden;width:100%;border-radius:28px;padding:clamp(16px,2.4vw,22px) clamp(12px,3vw,28px) clamp(18px,2.6vw,24px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:#fff;background:radial-gradient(90% 70% at 50% 48%,#1d4550,#0f262e 55%,#081419)}
+.r18-glow{inset:-100%;margin:auto;width:540px;height:540px;border-radius:50%;background:radial-gradient(closest-side,var(--rkg),#0000);opacity:.6}
+.r18-vault>*{position:relative;z-index:4}.r18-vault .esc-open-h{font-size:clamp(28px,3.6vw,42px)}.r18-vault .lead{color:#c3d3d1}.r18-vault .row{justify-content:center}
+.r18-vault .btn.esc-go{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}.r18-vault .btn:focus-visible{outline-color:#fff}
+.r18-stack{display:grid;place-items:center;width:100%;z-index:auto}
+.r18-fx{position:absolute;z-index:3;left:50%;top:46%}.r18-fx i{position:absolute;margin:-4px;border-radius:1px;opacity:0}.r18-vault>i{position:absolute;z-index:-1;pointer-events:none}
+.r18-lock{position:absolute;z-index:1;inset:-100%;margin:auto;width:20em;height:24em;font-size:12px}
+.r18-shk,.r18-lock::before,.r18-lock::after{position:absolute;inset:0;width:100%;height:100%;transform-origin:72% 50%}
+.r18-lock::before,.r18-lock::after{content:"";inset:45% 8% 2.5%;width:auto;height:auto;border-radius:2.6em;background:linear-gradient(#ffd877,#f2b43c 55%,#c68714);box-shadow:inset 0 .3em #fff8}
+.r18-lock::after{inset:55% 15% 17.5%;border-radius:1.3em;background:#10262f;box-shadow:0 0 0 .3em #7a520880}
+.r18-dial{position:absolute;z-index:1;left:18%;top:57.5%;width:64%;height:22.5%;display:flex;gap:.45em}
+.r18-dial i{position:relative;flex:1;overflow:hidden;border-radius:.6em;background:linear-gradient(90deg,#08161b,#1e4049 48%,#08161b)}
+.r18-dial i::after,.r18-dial i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#10262fb3,#10262f00 34% 66%,#10262fb3)}
+.r18-dial i::before{z-index:1;background:none;box-shadow:inset 0 0 0 .22em var(--sun);opacity:0;animation:r18lit .25s var(--wl,1s) both}
+@keyframes r18lit{to{opacity:1}}
+.r18-dial b{display:block;white-space:pre-line;text-align:center;font:2.4em/2.25 sans-serif;color:var(--rk)}
+#opennext{scroll-margin-bottom:28px}.r18-open{padding-bottom:20px}
+@media (max-width:560px){.r18-lock{font-size:9px}.r18-vault{border-radius:22px;padding-inline:8px}.r18-vault .esc-open-h{font-size:26px}.r18-vault .lead{font-size:15.5px}.esc-rank{padding:14px 12px 16px;gap:6px}.esc-rank-top{font-size:11.5px;letter-spacing:.05em}.r18-medal{width:104px;height:130px}.r18-rays{transform:scale(.84)}.esc-rank-key{font-size:12.5px}.esc-rank-stars{gap:2px;--ss:clamp(16px,5.4vw,22px)}}
+/* scene (ms): wheels 150-1100, shackle and burst 1120, card 1640, stars 2280-3400 */
+.r18-open.play .r18-shk{animation:r18shk .56s 1.12s both}
+@keyframes r18shk{0%{animation-timing-function:cubic-bezier(.2,.9,.3,1)}38%{transform:translateY(-3.6em) rotate(-8deg)}62%{transform:translateY(-2.5em) rotate(-4deg)}to{transform:translateY(-2.8em) rotate(-5deg)}}
+.r18-open.play .r18-lock{animation:r18out .3s 1.48s cubic-bezier(.5,0,.75,.3) both}
+@keyframes r18out{to{opacity:0;transform:translateY(-1.5em) scale(.86)}}
+.r18-open.play .r18-glow{animation:r18glow 1.1s 1.1s ease-out both}
+@keyframes r18glow{0%{opacity:0;transform:scale(.35)}28%{opacity:1;transform:scale(1.12)}}
+.r18-open.play .esc-open-h{animation:r18up .45s 1.18s cubic-bezier(.2,.9,.3,1.25) both}
+.r18-open.play .lead{animation:r18up .4s 2.95s ease-out both}
+.r18-vault #opennext{animation:r18up .35s ease-out both}
+@keyframes e18cardin{0%{opacity:0;transform:translateY(70px) scale(.55) rotate(-5deg)}12%{opacity:1}70%{transform:translateY(-4px) scale(1.02)}to{opacity:1;transform:none}}
+.esc-rank.anim{animation:e18cardin .58s 1.64s cubic-bezier(.25,.75,.35,1) both}
+.esc-rank.anim .r18-medal{animation:r18drop .5s 1.7s both}
+@keyframes r18drop{0%{opacity:0;transform:translateY(-14px) scale(.6);animation-timing-function:cubic-bezier(.5,0,.9,.6)}10%{opacity:1}45%{transform:translateY(4px) scale(1.06,.96);animation-timing-function:ease-out}70%{transform:translateY(-2px) scale(.99,1.01)}}
+.esc-rank.anim .r18-medal i{animation:r18glint .7s 2.25s ease-in-out both}
+@keyframes r18glint{from{transform:translateX(0) skewX(-16deg)}}
+.esc-rank.anim .r18-rk{animation:r18pop .4s 2s cubic-bezier(.3,1.6,.5,1) both}
+.esc-rank.anim .on svg+svg{animation:r18star .34s cubic-bezier(.3,1.7,.5,1) both;animation-delay:inherit}
+@keyframes r18star{from{opacity:0;transform:scale(0) rotate(-40deg)}55%{opacity:1}}
+.esc-rank.anim .on::after{content:"";position:absolute;inset:-35%;background:linear-gradient(#fff0,#fff,#fff0) 50%/2px 100% no-repeat,linear-gradient(90deg,#fff0,#fff,#fff0) 50%/100% 2px no-repeat;opacity:0;animation:r18spark .42s ease-out both;animation-delay:inherit}
+@keyframes r18spark{0%{transform:scale(.2) rotate(-30deg)}40%{opacity:1;transform:none}to{transform:scale(1.2) rotate(30deg)}}
+.r18-open.done *{animation:none!important}.r18-open.done .r18-lock,.r18-open.done .r18-fx{display:none}
+.r18-hero .esc-won{font:800 clamp(30px,4.6vw,50px)/1.05 var(--display);font-stretch:115%;text-transform:none;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){.r18-open,.r18-open *,.esc-rank.anim,.esc-rank.anim *,.esc-star-got,.r18-ok,.r18-ring{animation:none!important}.r18-lock,.r18-fx,.esc-readbar{display:none}}
+.p-rooms li.p-after .p-rn{background:var(--sun);color:var(--sun-ink)}
+
+/* Route 18 v1.2 "Het kantoor van de decaan" (pilotafwijking 4), only with the lesson field prologue. No has-selector, no container queries (Chrome 90). */
+.v12-pro{display:flex;flex-direction:column;gap:12px;max-width:760px}.v12-pro h1{margin:0;font:800 clamp(28px,4vw,40px)/1.1 var(--display);font-stretch:112%}
+.v12-pro p{margin:0}.v12-pro dl{display:grid;gap:10px;margin:4px 0 0}.v12-pro dl div{padding:10px 14px;border-radius:12px;background:var(--sunk)}
+.v12-pro dt{font-weight:700}.v12-pro dd{margin:2px 0 0}
+.v12-startline{margin:0 0 4px;padding:10px 14px;border-left:5px solid var(--sun);border-radius:8px;background:var(--panel);font-weight:600}
+.v12-task{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:var(--teal-soft);font-weight:600}.v12-task b{margin-right:4px}
+.v12-roles{margin:0;font-weight:600}
+.v12-sort,.v12-spot{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;border:0}
+.v12-item{margin:0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+.v12-item legend{float:left;width:100%;padding:4px 0 6px;font-weight:700;line-height:1.35}
+.v12-item .opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.v12-item .opt{flex:1 1 8.5em;min-height:46px;padding:8px 12px}
+.v12-item .opt.on{border-color:var(--teal);background:var(--teal-soft)}
+.v12-item.ok{border-color:var(--ok)}.v12-item.no{border-color:var(--stop)}
+.v12-res{display:block;margin-top:6px;font-weight:600}.v12-item.ok .v12-res{color:var(--ok)}.v12-item.no .v12-res{color:var(--stop)}
+.v12-kal .opt{flex-direction:column;align-items:stretch;gap:4px;padding:0 0 8px;overflow:hidden;text-align:center}
+.v12-kal .opt>span{display:block;padding:0 8px}.v12-kal .opt::before{content:"";display:block;height:8px;background:var(--stop)}
+.v12-kal .opt input{align-self:center}
+.v12-cards .v12-item legend{font-weight:600}.v12-cards .v12-item legend b{display:inline-block;min-width:1.6em;margin-right:4px;padding:1px 6px;border-radius:7px;background:var(--ink);color:var(--panel);text-align:center}
+/* Review 18 Dec 2026 (MOET 1): from 861 px a sort puzzle with short rows (v12-rows: every row 40 characters or less) puts each row on one line, the
+   name left and the buckets right, so six rows, the rules above them and Controleer fit on a Chromebook screen. The fieldset is a grid; its legend is
+   floated, so it is an ordinary grid item and not drawn in the border. Long rows (cards, wishes) keep the stacked layout, a little tighter. */
+@media (min-width:861px){.v12-rows{gap:5px}.v12-rows .v12-item{display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr);align-items:center;column-gap:10px;padding:3px 8px 3px 12px}
+.v12-rows .v12-item legend{float:left;width:auto;padding:4px 0;hyphens:auto;overflow-wrap:anywhere}.v12-rows.v12-kal .v12-item{grid-template-columns:minmax(0,28%) minmax(0,1fr)}.v12-rows .v12-item .opts{clear:none;gap:6px}.v12-rows .v12-item .opt{flex:1 1 4em;min-height:44px;gap:6px;padding:4px 6px;font-size:16px}
+.v12-rows.v12-kal .opt{flex-direction:row;align-items:center;gap:6px;padding:2px 8px;border-top:5px solid var(--stop)}.v12-rows.v12-kal .opt::before{display:none}.v12-rows.v12-kal .opt>span{padding:0;white-space:nowrap;font-size:15px}.v12-sort:not(.v12-rows) .v12-item{padding:6px 12px 8px}.v12-sort:not(.v12-rows) .v12-item .opt{min-height:44px;padding:6px 12px}}
+.v12-locks li{min-width:34px;padding:0 4px}.v12-locks svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.v12-locks li.set svg rect{fill:currentColor;fill-opacity:.18}.v12-lockbox{display:flex;flex-direction:column;align-items:center;gap:2px}.v12-slotn{font:600 12px/1.2 var(--body);white-space:nowrap;opacity:.85}
+.v12-locks li.just{animation:r18bump .45s .1s cubic-bezier(.3,1.6,.5,1) both}.v12-locks li.just .sh{transform-origin:16px 10.5px;animation:v12shackle .5s .15s ease-out both}
+@keyframes v12shackle{from{transform:translateY(0) rotate(0)}to{transform:translateY(-3px) rotate(28deg)}}
+.v12-next{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:-4px 0 0;padding:6px 12px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);font-weight:600}
+.v12-role{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--teal-soft);font-size:14px}
+.v12-prog{display:flex;gap:5px;margin:2px 0 0;max-width:280px}.v12-prog i{flex:1;height:8px;border-radius:9px;background:var(--line)}.v12-prog i.done{background:var(--sun)}.v12-prog i.new{transform-origin:left;animation:v12fill .55s .1s ease-out both}
+@keyframes v12fill{from{transform:scaleX(0)}}
+.v12-enter{animation:v12in .28s ease-out both}@keyframes v12in{from{transform:translateY(12px)}}
+.v12-note.stamp{animation:v12stamp .45s cubic-bezier(.2,1.5,.4,1) both}@keyframes v12stamp{from{transform:scale(1.3) rotate(-7deg)}}
+.esc-star-got{position:relative}.v12-burst{position:absolute;left:22px;top:50%;width:0;height:0;pointer-events:none}.v12-burst i{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--sun);animation:v12dot .6s .05s ease-out both}
+.v12-burst i:nth-child(1){--d:translate(-26px,-22px)}.v12-burst i:nth-child(2){--d:translate(4px,-32px);background:var(--teal)}.v12-burst i:nth-child(3){--d:translate(30px,-18px)}.v12-burst i:nth-child(4){--d:translate(-30px,14px);background:var(--teal)}.v12-burst i:nth-child(5){--d:translate(2px,30px)}.v12-burst i:nth-child(6){--d:translate(28px,20px);background:var(--teal)}
+@keyframes v12dot{from{transform:none;opacity:1}to{transform:var(--d) scale(.4);opacity:0}}
+.r18-st.half{position:relative}.r18-st.half svg+svg{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}.r18-st.half svg:first-of-type{fill:none;stroke:currentColor;stroke-width:2}
+.esc-rank-stars i.half svg+svg{clip-path:inset(0 50% 0 0)}
+@media (prefers-reduced-motion:reduce){.v12-enter,.v12-note.stamp,.v12-prog i.new,.v12-locks li.just{animation:v12fade .2s both!important}.v12-locks li.just .sh{animation:none!important;transform:translateY(-3px) rotate(28deg)}.v12-burst{display:none}}
+@keyframes v12fade{from{opacity:0}}
+.v12-resl{list-style:none;padding:0}.v12-src summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.v12-src p{margin:2px 0 0}
+.v12-item .v12-res,.v12-line .v12-res{display:block;margin-top:2px;font-weight:700}.v12-line.no{border-color:var(--stop)}.v12-line.no .v12-res{color:var(--stop)}.v12-line.ok{border-color:var(--ok)}.v12-line.ok .v12-res{color:var(--ok)}
+.v12-doc{border:2px solid var(--line);border-radius:16px;background:var(--panel);padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.v12-doc-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}.v12-doc-h h3{margin:0;font-size:18px}.v12-doc-h span{color:var(--muted);font-size:14px}
+.v12-notitie{background:#fffbe9;border-color:#e8d48a}.v12-flyer{border-color:var(--teal);border-width:3px}.v12-app{background:var(--sunk)}
+.v12-line{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:400 17px/1.4 var(--body);text-align:left;cursor:pointer}
+.v12-line:hover{border-color:var(--teal)}.v12-line:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.v12-line .v12-ln{flex:none;min-width:1.7em;padding:1px 6px;border-radius:7px;background:var(--sunk);font:700 15px/1.4 var(--mono);text-align:center}
+.v12-line[aria-pressed="true"]{border-color:var(--stop);background:var(--stop-soft)}.v12-line[aria-pressed="true"] .v12-ln{background:var(--stop);color:#fff}
+.v12-line[aria-pressed="true"] .v12-tx{text-decoration:line-through;text-decoration-thickness:2px}
+.v12-line.ok{border-color:var(--ok)}.v12-line.no{border-color:var(--stop)}.v12-line[aria-disabled="true"]{cursor:not-allowed;opacity:.75}
+.v12-count{margin:0;color:var(--muted);font-weight:600}
+.v12-tally{font-weight:700}.v12-cons{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:var(--warn-soft);color:var(--ink)}
+.v12-example{margin:8px 0 0;padding:8px 12px;border:2px dashed var(--line);border-radius:10px;background:var(--panel)}.v12-example b{margin-right:2px}
+.v12-recall-sub{margin:.3em 0 0;color:var(--muted)}.v12-recall-q{margin:.9em 0 .6em;font-weight:700;font-size:1.08em}.v12-recall-o{margin:0 0 4px}
+.v12-recall-fb{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--sunk);border-left:5px solid var(--line)}.v12-recall-fb.ok{background:var(--teal-soft);border-left-color:var(--teal)}.v12-recall-fb p{margin:0}.v12-recall-fb p+p{margin-top:4px}
+.v12-after{display:flex;flex-direction:column;gap:6px;margin:6px 0 2px}.v12-after p{margin:0;max-width:85%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--sunk)}
+.v12-after p.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--teal-soft)}.v12-after b{display:block;font-size:13px;color:var(--muted)}
+.v12-note{position:relative;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:6px 14px;margin:8px 0;padding:14px 16px;border-radius:6px;background:#fff3b8;color:#2a1d00;box-shadow:0 10px 18px -12px #0007;transform:rotate(-1.2deg)}
+.v12-note p{margin:0;font-weight:600}.v12-dg{font:800 44px/1 var(--display)}
+.v12-ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#2a1d0014}.v12-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.v12-notes{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.v12-notes li{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:96px;padding:10px 12px;border-radius:6px;background:#fff3b8;color:#2a1d00;text-align:center;box-shadow:0 8px 14px -10px #0007}
+.v12-notes li:nth-child(odd){transform:rotate(-1.5deg)}.v12-notes li:nth-child(even){transform:rotate(1.2deg)}.v12-notes small{font-size:13px;line-height:1.2}
+.v12-planner ol{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}.v12-planner li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:var(--sunk)}
+.v12-planner .v12-ic{color:var(--ink)}.v12-kastnote{margin:0;padding:10px 14px;border-radius:6px;background:#fff3b8;color:#2a1d00;font-weight:600;transform:rotate(.6deg)}
+.v12-bonus{border:3px dashed var(--sun)}.v12-bonus h2{margin:0}.v12-bonustag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:700}
+.v12-play{border:3px solid var(--teal)}.v12-play table{width:100%;border-collapse:collapse}.v12-play th,.v12-play td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+@media (max-width:560px){.v12-note{grid-template-columns:auto 1fr}.v12-note p{grid-column:1/-1}.v12-dg{font-size:36px}.v12-item .opt{flex:1 1 40%;min-width:0;padding:8px 10px}.v12-kal .opt{flex-basis:28%}}
+@media (prefers-reduced-motion:reduce){.v12-note,.v12-notes li:nth-child(n),.v12-kastnote{transform:none}}
+.paper .v12-ptab{width:100%;border-collapse:collapse}.paper .v12-ptab th,.paper .v12-ptab td{border:1px solid #999;padding:3px 6px;text-align:left}.paper .v12-ptab td.c{text-align:center;width:5.5em}
+.paper .v12-plines{margin:4px 0;padding-left:1.6em}.paper .v12-plines li{margin:2px 0}
+/* ===== Route 18 v1.3 begin (concept-afwijking 12, 20 Dec 2026): only under html.v13 (the lesson field v13). Chrome 90: no has-selector. ===== */
+html.v13 .btn.small,html.v13 .e18-ra button{min-height:44px}
+html.v13 .esc-stars small{font-size:14px;line-height:1.25}
+html.v13 .esc-stars small.bx-hudline{font-size:13.5px}
+.v13-snd{display:inline-flex;align-items:center;gap:6px}.v13-snd svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.v13-snd svg .w{fill:none}
+.v13-snd small{font:600 12.5px/1 var(--mono,monospace);text-transform:uppercase;letter-spacing:.04em;padding:3px 6px;border-radius:6px;background:var(--sunk,#e8efed)}
+.v13-snd[aria-pressed="false"] svg .w{display:none}.v13-snd svg .x{fill:none;display:none}.v13-snd[aria-pressed="false"] svg .x{display:inline}.v13-snd[aria-pressed="true"] small{background:var(--sun,#f2b43c);color:var(--sun-ink,#2a1d00)}.v13-snd[aria-pressed="false"] small{color:var(--ink,#10262f)}
+body[data-view="teacher"] .v13-snd,body[data-view="proj"] .v13-snd{display:none}
+.v13-bsnd small{margin-left:6px;font:600 12.5px/1 var(--mono);text-transform:uppercase;padding:3px 6px;border-radius:6px;background:var(--sunk);color:var(--ink)}.v13-bsnd[aria-pressed="true"] small{background:var(--sun);color:var(--sun-ink)}
+/* class clock in the status line */
+.v13-clock{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:2px 10px;border-radius:99px;background:var(--sunk);font-weight:600}
+.v13-clock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.v13-clock b{font:700 17px/1.2 var(--mono);font-variant-numeric:tabular-nums}.v13-clock small{font-size:14px;color:var(--muted)}
+.v13-clock.low{background:var(--warn-soft);color:var(--ink)}.v13-clock.low b{color:var(--warn)}
+.v13-pace{margin:-6px 0 0;padding:6px 12px;border-radius:12px;background:var(--warn-soft);border-left:5px solid var(--sun);font-weight:600}
+.v13-time{align-items:flex-start;max-width:760px}.v13-time-big{font:800 clamp(44px,8vw,72px)/1 var(--mono);color:var(--warn);letter-spacing:.04em}
+/* documents as tabs */
+.v13-tabs{display:flex;flex-direction:column;gap:10px;min-width:0}
+.v13-tablist{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.v13-tab{min-height:44px;padding:8px 14px;border-radius:10px 10px 4px 4px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
+.v13-tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.v13-tab:focus-visible,.v13-panel:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.v13-panel[hidden]{display:none}.v13-panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* Controleer stays in view at the bottom of the screen while the answers are on screen */
+.v13-stick{position:sticky;bottom:0;z-index:6;padding:10px 0 12px;margin-top:-6px;background:linear-gradient(to bottom,transparent,var(--bg) 26%)}
+.v13-rfold{border:1.5px dashed var(--teal);border-radius:14px;padding:4px 12px;background:var(--panel)}
+.v13-rfold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--teal)}.v13-rfold[open]>summary{margin-bottom:6px}
+/* goals, stakes, worked example, level */
+.v13-goals{border-radius:14px;padding:10px 14px;background:var(--teal-soft);border-left:5px solid var(--teal)}
+.v13-goals-h{font-weight:700;margin:0 0 4px}.v13-goals ol{margin:0;padding-left:1.3em}.v13-goals li{margin:2px 0}
+.esc-rules .v13-goals{margin-bottom:4px}
+.v13-goalgot{display:flex;gap:10px;align-items:flex-start;margin:6px 0 0;padding:8px 12px;border-radius:12px;background:var(--ok-soft);border-left:5px solid var(--ok)}
+.v13-goalgot.half{background:var(--sunk);border-left-color:var(--teal)}
+.v13-tick{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;font-weight:800}.v13-goalgot.half .v13-tick{background:var(--teal)}
+.v13-stakes{margin:4px 0 0;padding:8px 12px;border-radius:10px;background:var(--warn-soft);border-left:5px solid var(--sun)}.v13-stakes b{margin-right:4px}
+.v13-ex{margin:6px 0 0;padding:8px 12px 8px 14px;border:2px dashed var(--teal);border-radius:12px;background:var(--panel)}
+.v13-ex-h{font:600 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+.v13-ex ol{margin:0;padding-left:1.3em}.v13-ex li{margin:1px 0}.v13-ex li.so{font-weight:700}
+.v13-lvl{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--sunk);color:var(--ink);letter-spacing:.04em}
+.v13-lvl.l2{background:var(--warn-soft)}.v13-lvl.l3{background:var(--ink);color:var(--bg)}
+/* the scam moment */
+.v13-scam{border:2px solid var(--stop);max-width:760px}
+.v13-task{margin:0}.v13-mail{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:var(--sunk);border:1.5px solid var(--line)}
+.v13-stamp{align-self:flex-start;margin:0 0 4px;padding:3px 10px;border-radius:6px;background:#a3313a;color:#fff;font:700 13px/1.3 var(--mono);transform:rotate(-1.5deg)}
+.v13-mp{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:44px;width:100%;text-align:left;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.v13-mp.knop .v13-mpt{display:inline-block;padding:6px 14px;border-radius:8px;background:#56656a;color:#fff;font-weight:700}
+.v13-mp.sign{border-color:var(--ok);background:var(--ok-soft)}.v13-mp.nosign{border-color:var(--line);background:var(--sunk)}.v13-mp.missed{border:2px dashed var(--stop)}
+.v13-mp[aria-disabled="true"]{cursor:default}.v13-mp:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.v13-why{font-size:14.5px;font-weight:600;color:var(--ink)}
+.v13-mailn{margin:0;font-weight:600}.v13-todo{padding:10px 14px;border-radius:12px;background:var(--teal-soft)}.v13-todo p{margin:0}
+/* the reveal at the open cabinet */
+.v13-reveal{position:relative;z-index:4;width:min(100%,560px);margin:6px auto 0;padding:12px 16px;border-radius:16px;background:#fff3b8;color:#2a1d00;text-align:left;box-shadow:0 10px 18px -12px #0007}
+.v13-reveal-h{font-weight:800;margin:0 0 4px}.v13-reveal ul{margin:0;padding-left:1.2em}.v13-reveal li{margin:2px 0}.v13-twist{margin:6px 0 0;font-style:italic}
+/* end screen in three steps */
+.v13-steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.v13-steps li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--panel);border:1.5px solid var(--line);color:var(--muted);font-weight:600}
+.v13-steps li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sunk);color:var(--ink);font-weight:800}
+.v13-steps li.on{border-color:var(--ink);color:var(--ink)}.v13-steps li.on span{background:var(--ink);color:var(--bg)}.v13-steps li.past span{background:var(--ok);color:#fff}
+.v13-win .r18-hero.v13-hero{padding-block:14px}.v13-win .v13-hero .esc-rank{width:min(100%,380px)}.v13-win .v13-hero .r18-medal{width:84px;height:105px}
+.v13-statline{margin:0;font-weight:600}.v13-win .v13-steph{font:800 clamp(24px,3vw,32px)/1.1 var(--display);text-transform:none;letter-spacing:0}
+.v13-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%}.v13-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (min-width:1000px){.v13-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.v13-win .v13-hero{width:100%}.v13-win .v13-hero .esc-won{font-size:clamp(26px,3.4vw,38px)}
+html.v13 .v12-rows .v12-item{grid-template-columns:minmax(0,44%) minmax(0,1fr)}
+/* MUST 1 (grade 20 Dec 2026): the date rows of case 3 keep the narrow label column of v1.2, and a date option never shrinks below its text (it wraps to a new line instead of "15 janu") */
+html.v13 .v12-rows.v12-kal .v12-item{grid-template-columns:minmax(0,30%) minmax(0,1fr)}html.v13 .v12-kal .opt{min-width:max-content}
+.v13-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.v13-tk{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer}
+.v13-tk input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--ok)}.v13-tk span{display:flex;flex-direction:column}.v13-tk small{color:var(--muted)}.v13-tk small.ok{color:var(--ok);font-weight:700}
+.v13-tk:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.v13-chk p{margin:0}.v13-chk details summary,.v13-take>summary,.esc-quick>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.v13-tr form,.v13-plan form{display:flex;flex-direction:column;gap:10px}.v13-tr fieldset,.v13-plan fieldset{border:0;margin:0;padding:0}.v13-tr legend,.v13-plan legend{font-weight:700;margin-bottom:6px}
+.v13-tr .opts,.v13-plan .opts{display:flex;flex-wrap:wrap;gap:8px}.v13-tr .opt,.v13-plan .opt{min-height:44px}
+.v13-trfb{padding:10px 14px;border-radius:12px}.v13-trfb p{margin:0}.v13-trfb p+p{margin-top:4px}.v13-yourdate b{font-size:1.05em}
+.v13-card{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;background:var(--panel);border:3px solid var(--ink);max-width:460px}
+.v13-card-k{display:flex;align-items:center;gap:8px;font:700 13px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:0}.v13-card-k .mark{width:28px;height:28px;font-size:15px;border-radius:7px}
+.v13-card-a{font:800 22px/1.2 var(--display);margin:4px 0 0}.v13-card-d{font-size:18px;font-weight:700;margin:0}.v13-card-x{margin:0}.v13-card-h{margin:6px 0 0;color:var(--muted)}
+.v13-local{max-width:760px}.v13-nav{width:100%;justify-content:space-between}
+.v13-take{padding:4px 18px;gap:4px}.v13-take>summary{min-height:44px}
+@media (max-width:640px){html.v13 .esc-stars small{font-size:12.5px}html.v13 .esc-stars{min-width:0;padding:6px 10px}}
+@media (max-width:560px){.v13-clock{margin-left:0}.v13-steps li{padding:5px 9px;font-size:14px}.v13-tr .opt,.v13-plan .opt{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.v13-stamp{transform:none}}
+@media print{.v13-steps,.v13-nav,.v13-snd{display:none!important}body.print-plan .v13-card{border-width:2px}}
+@media (min-width:1000px){.v13-win .wish-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.v13-win .tap.wish-tap{font-size:14.5px;padding:6px 10px}}
+@media (min-width:1000px){.v13-st1 .bx-win{padding:8px 16px;gap:2px}.v13-st1 .bx-win h2{margin:0;font-size:17px}.v13-st1 .v13-hero .r18-medal{width:64px;height:80px}.v13-win.v13-st1 .v13-hero .esc-won{font-size:32px}.v13-st1 .v13-hero .esc-rank{padding:12px 18px 14px}.v13-st1 .v13-tk{padding:6px 12px}.v13-fbrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.v13-fb .taps{gap:4px}.v13-fb .tap{min-width:44px}}
+.v13-win fieldset.wish{margin-top:6px}.esc-win.v13-win{gap:12px}.v13-win .card{gap:8px}.v13-win .esc-quick{padding-block:4px}
+/* the cards of case 2 on one row each from 861 px: the card left, the two choices right (less scrolling, review 20 Dec 2026) */
+@media (min-width:861px){html.v13 .esc-stage.v13-wide{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}html.v13 .esc-map{gap:6px}html.v13 .esc-map li{padding-top:6px;padding-bottom:6px}
+html.v13 .v12-cards .v12-item{position:relative;min-height:56px;padding:4px 262px 4px 12px}
+html.v13 .v12-cards .v12-item legend{padding:3px 0}html.v13 .v12-cards .v12-item .opts{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:246px;flex-wrap:nowrap;gap:6px}html.v13 .v12-cards .v12-item .opt{flex:1 1 auto;min-height:44px;padding:6px 10px;white-space:nowrap}}
+html.v13 .e18-ra{padding-top:4px}
+.v13-warn{background:var(--warn-soft);border-left-color:var(--warn)}
+.v13-goalgot.pop{animation:v13pop .5s .35s both}@keyframes v13pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:none}}
+@media (min-width:861px){html.v13 .esc-hud{padding:9px 18px}html.v13 .esc-hud .esc-stars{padding:4px 12px}}
+@media (prefers-reduced-motion:reduce){.v13-goalgot.pop{animation:none}}
+/* a note document keeps its light paper in dark mode: its own text dark too (it was light on light in v1.2) */
+html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v13 .v12-notitie>.v12-count{color:#10262f}
+/* ===== Route 18 v1.3 end ===== */
+/* Route 18 v1.2 eindbaas "Het spreekuur" (19 Dec 2026, pilotafwijking 4 A13), only with the lesson field boss. Chrome 90: no has-selector, no
+   container queries. Only transform and opacity move, 200 to 600 ms, and nothing waits for them; with reduced motion a short fade (the stamp and
+   the clock chip stand still). */
+.bx-intro,.bx-end{max-width:780px}.bx-intro h1,.bx-end h1{margin:0;font:800 clamp(28px,4vw,40px)/1.1 var(--display);font-stretch:112%}
+.bx-intro p,.bx-end p{margin:0}.bx-goal{font-weight:700}.bx-rules{margin:0;padding-left:1.2em}.bx-rules li{margin:4px 0}
+.bx-startbox{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--sunk)}.bx-big{font:800 30px/1.1 var(--display)}.bx-big small{font:600 16px/1 var(--body)}
+.bx-bar{position:relative;height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.bx-bar i{position:absolute;inset:0;border-radius:9px;background:var(--teal);transform-origin:left;transform:scaleX(0);transition:transform .25s linear}
+.bx-hud{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"t s p" "c c c";gap:10px 14px;align-items:center;background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 16px}
+.bx-ht{grid-area:t;min-width:0}.bx-h1{margin:2px 0 0;font:800 clamp(20px,2.6vw,28px)/1.05 var(--display);font-stretch:112%}
+.bx-sc{grid-area:s;display:flex;align-items:center;gap:10px}.bx-pts{margin:0;display:flex;flex-direction:column;align-items:center;line-height:1}.bx-pts b{font:800 30px/1 var(--display)}.bx-pts small{font:600 12px/1.2 var(--body);opacity:.85}
+.bx-combo{margin:0;padding:4px 10px;border-radius:99px;border:1.5px solid currentColor;font-weight:700;font-size:15px;white-space:nowrap}.bx-combo.hot{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.bx-combo.pop{animation:r18bump .45s cubic-bezier(.3,1.6,.5,1)}
+.bx-hud .bx-pausebtn{grid-area:p;color:inherit;border-color:currentColor;background:transparent}
+.bx-time{grid-area:c;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}.bx-time p{margin:0;font:800 22px/1 var(--mono);min-width:3.2em}.bx-time p small{display:block;font:600 12px/1.3 var(--body)}
+.bx-hud .bx-bar{height:16px;background:#ffffff33}.bx-hud .bx-bar i{background:var(--sun)}
+.bx-lat{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;border-radius:2px;transition:left .3s ease-out}.bx-time.low .bx-bar i{background:#f08a3c}.bx-time.crit .bx-bar i{background:#f08a90}.bx-time.wait .bx-bar i{opacity:.45}
+.bx-tchip{position:absolute;right:6px;top:-10px;padding:2px 8px;border-radius:8px;background:var(--panel);color:var(--ink);font:800 15px/1.2 var(--body);pointer-events:none;animation:bxup .6s ease-out both}
+@keyframes bxup{from{transform:translateY(8px) scale(.6)}25%{transform:translateY(0) scale(1)}75%{transform:translateY(-4px) scale(1)}to{transform:translateY(-14px) scale(.4)}}
+.bx-stage{position:relative}.bx-stage h2{margin:0;font:700 clamp(21px,2.4vw,26px)/1.3 var(--body)}.bx-type{margin:0;font:600 13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.bx-tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bx-tf .btn{min-height:60px;font-size:20px;border-radius:14px}
+.bx-chips{display:flex;flex-wrap:wrap;gap:10px}.bx-chipb{min-height:52px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:600 18px/1.2 var(--body);cursor:pointer}
+.bx-chipb:hover{border-color:var(--teal)}.bx-chipb[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}.bx-chipb[aria-pressed="true"]::before{content:"✓ "}
+.bx-chipb:focus-visible,.bx-part:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.bx-tapn{margin:0;font-weight:600;color:var(--muted)}
+.bx-res{margin:0;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}.bx-res p{margin:0}.bx-res.no,.bx-res.near{background:var(--warn-soft);border-color:var(--warn)}.bx-res.ok{border-color:var(--ok)}
+.bx-stamp{display:inline-block;margin-right:4px;padding:3px 12px;border-radius:10px;font:800 19px/1.2 var(--display);white-space:nowrap;vertical-align:baseline}
+.bx-stamp.ok{background:var(--ok);color:var(--bg)}.bx-stamp.no{background:var(--sunk);color:var(--ink);border:2px solid var(--line)}
+.bx-res.pop .bx-stamp{animation:bxpill .45s cubic-bezier(.3,1.6,.5,1)}.bx-res.no.pop{animation:bxshake .36s ease-out}
+@keyframes bxpill{0%{transform:scale(1.5) rotate(-6deg)}60%{transform:scale(.95) rotate(-2deg)}to{transform:none}}@keyframes bxshake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+/* Stamp and clock chip (ZOU 8, review 19 Dec 2026): they only scale and move, never fade, so their text keeps its full contrast (above 4.5:1) for
+   all 650 ms they are in view; with reduced motion they stand still and go. */
+.bx-prev{margin:0;padding:8px 12px;border-radius:10px;background:var(--warn-soft);color:var(--ink)}.bx-prev b{margin-right:4px}
+.bx-sort .v12-item legend{font-weight:600}
+.bx-mail{border:2px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.bx-oef{margin:0;padding:7px 12px;background:var(--warn-soft);color:var(--ink);font-weight:700;border-bottom:2px dashed var(--warn)}
+.bx-mhead{display:grid;gap:2px;padding:8px 12px;border-bottom:1.5px solid var(--line)}.bx-mhead p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:0}.bx-mhead .k{min-width:5.6em;color:var(--muted);font-weight:600}
+.bx-mbody{display:grid;gap:4px;padding:10px 12px}.bx-mbody p{margin:0}
+.bx-part{display:inline-block;max-width:100%;min-height:48px;padding:6px 8px;border:2px dashed var(--line);border-radius:9px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.bx-part:hover{border-color:var(--teal)}.bx-part.sign{border:2px solid var(--ok);background:var(--ok-soft)}.bx-part.nosign{border:2px solid var(--line);background:var(--sunk)}.bx-part.missed{border:2px solid var(--stop);background:var(--stop-soft)}
+.bx-part[aria-disabled="true"]{cursor:default}.bx-why{display:block;margin-top:3px;font:700 14.5px/1.3 var(--body)}.bx-part.sign .bx-why{color:var(--ok)}.bx-part.missed .bx-why{color:var(--stop)}
+.bx-part.found{animation:r18pop .35s ease-out}
+.bx-fakebtn{display:inline-block;padding:9px 18px;border-radius:8px;background:#4f5f67;color:#fff;font-weight:700}
+.bx-mtime{grid-template-columns:auto minmax(0,1fr);padding:8px 12px;border-bottom:1.5px solid var(--line)}.bx-mtime p{font-size:18px}.bx-mtime .bx-bar i{background:var(--warn)}
+.bx-mcount{margin:0;font-weight:700}
+.bx-signs{display:grid;gap:8px;margin:0;padding:0;list-style:none}.bx-signs li{padding:8px 12px;border-radius:10px;border:2px solid var(--ok);background:var(--ok-soft)}.bx-signs li.missed{border-color:var(--stop);background:var(--stop-soft)}
+.bx-signs b{display:block}.bx-todo{margin:0;padding:10px 12px;border-left:5px solid var(--sun);border-radius:8px;background:var(--panel);font-weight:600}
+.bx-paused{align-items:flex-start}
+.bx-result{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.bx-final{margin:0;font:800 56px/1 var(--display)}.bx-final span{font:600 18px/1 var(--body)}
+.bx-rank{margin:0;padding:6px 16px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font:800 20px/1.2 var(--display)}
+.bx-rec{position:relative;padding:8px 12px;border-radius:10px;background:var(--sunk);font-weight:700}.bx-rec.new{background:var(--sun);color:var(--sun-ink)}.bx-rec .v12-burst{left:18px}
+.bx-learn summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.bx-learn ul{margin:4px 0 0;padding-left:1.2em}.bx-learn li{margin:4px 0}
+.bx-hudline{display:block;margin-top:1px;font:700 12px/1.2 var(--body);white-space:nowrap}.bx-banner{margin:0;padding:10px 14px;border-radius:12px;background:var(--sun);color:var(--sun-ink);font-weight:700}
+.bx-openline{margin:0;padding:8px 12px;border-radius:10px;background:var(--sunk);color:var(--ink);font-weight:600}
+.bx-win{border:3px solid var(--sun)}.bx-win p{margin:0}
+.bx-won{position:relative;isolation:isolate;overflow:hidden;align-items:center;text-align:center;color:#fff;border:3px solid var(--sun);background:radial-gradient(90% 70% at 50% 28%,#1d4550,#0f262e 55%,#081419)}
+.bx-won>*{position:relative;z-index:2}.bx-won p{color:#dbe7e5}.bx-won .eyebrow{color:#f6c75a}.bx-won h1{color:#fff}.bx-won .bx-final,.bx-won .bx-final span{color:#fff}.bx-won .bx-result,.bx-won .row{justify-content:center}
+.bx-won{max-width:none}.bx-won .bx-rank{color:var(--sun-ink);font-size:24px}.bx-won .bx-rec{background:#ffffff1f;color:#fff}.bx-won .bx-rec.new{background:var(--sun);color:var(--sun-ink)}.bx-won .bx-learn summary{color:#fff}.bx-won .bx-learn li{text-align:left}
+.bx-won .btn.esc-go{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}.bx-won .btn.ghost{background:transparent;color:#fff;border-color:#fff}.bx-won .btn:focus-visible{outline-color:#fff}
+.bx-wonstory{font-weight:700;font-size:18px}.bx-glow{position:absolute;z-index:0;left:50%;top:20%;width:440px;height:440px;margin:-220px;border-radius:50%;background:radial-gradient(closest-side,#f2b43c38,#f2b43c00)}
+.bx-trophy{position:relative;width:118px;height:118px;margin:2px auto 0}.bx-trophy svg{position:relative;z-index:1;display:block;width:100%;height:100%}
+.bx-rays{position:absolute;left:50%;top:50%;width:270px;height:270px;margin:-135px;border-radius:50%;background:repeating-conic-gradient(#f2b43c33 0 8deg,#f2b43c00 0 22.5deg);-webkit-mask:radial-gradient(closest-side,#000 30%,#0000);mask:radial-gradient(closest-side,#000 30%,#0000)}
+.bx-fx{position:absolute;z-index:3;left:50%;top:20%;width:0;height:0;pointer-events:none}.bx-fx i{position:absolute;margin:-4px;border-radius:1px}
+.bx-won.play .bx-trophy svg{animation:bxtrophy .6s .1s cubic-bezier(.3,1.5,.5,1) both}.bx-won.play .bx-rays{animation:bxrays 2.4s ease-out both}
+.bx-won.play #bossh{animation:bxpop .45s .35s cubic-bezier(.3,1.6,.5,1) both}.bx-won.play .bx-rank{animation:bxpop .45s .75s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes bxtrophy{from{transform:translateY(-40px) scale(.4) rotate(-12deg)}to{transform:none}}@keyframes bxrays{from{transform:scale(.3) rotate(0)}to{transform:scale(1) rotate(60deg)}}@keyframes bxpop{from{transform:scale(.6)}to{transform:none}}
+.bx-stamp.near{background:var(--sun);color:var(--sun-ink)}.bx-swipe{background:transparent;border:0;box-shadow:none;padding-left:0;padding-right:0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bx-hud{background:var(--panel);color:var(--ink);border:2px solid var(--line)}:root:not([data-theme="light"]) .bx-hud .bx-bar{background:var(--line)}}
+:root[data-theme="dark"] .bx-hud{background:var(--panel);color:var(--ink);border:2px solid var(--line)}:root[data-theme="dark"] .bx-hud .bx-bar{background:var(--line)}
+@media (max-width:640px){.bx-hud{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "s p" "c c";padding:10px 12px}.bx-final{font-size:44px}}
+@media (max-width:420px){.bx-tf{grid-template-columns:1fr}.bx-mhead .k{min-width:0}}
+@media (prefers-reduced-motion:reduce){.bx-won .bx-trophy svg,.bx-won .bx-rays,.bx-won #bossh,.bx-won .bx-rank{animation:none!important}.bx-fx{display:none}.bx-lat{transition:none}}
+@media (prefers-reduced-motion:reduce){.bx-stamp,.bx-stamp.no,.bx-tchip,.bx-res{animation:none!important}.bx-combo.pop,.bx-part.found{animation:none}.bx-rec .v12-burst{display:none}.bx-bar i{transition:none}}
+/* ===== E18 vormen v1 begin: source tools/lesfabriek/src/vormen/vormen.css, copied into each template by tools/lesfabriek/vormen.py sync ===== */
+/* Veeg (swipe card), Tijdlijn (cards on pins) and Schuif (slider). Meaning never rests on colour alone: tags and badges carry a sign and a word,
+   the card that is up has a pointer sign and aria-pressed, the reveal of the slider has words. Nothing fades (contrast stays); motion only moves. */
+.vf{display:grid;gap:12px}.vf-deck{position:relative;padding-bottom:12px}
+.vf-under{position:absolute;left:14px;right:14px;top:10px;bottom:0;border:2px solid var(--line);border-radius:18px;background:var(--panel)}.vf-u2{left:28px;right:28px;top:20px;bottom:-6px;background:var(--sunk)}
+.vf-card{position:relative;z-index:1;display:grid;align-content:center;gap:8px;min-height:150px;padding:34px 18px 22px;border:2px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);text-align:center;box-shadow:0 6px 16px #10262f1f;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.vf-card h2{margin:0;font:700 clamp(21px,2.4vw,26px)/1.3 var(--body)}.vf-card .bx-type{justify-self:center}
+.vf-drag{cursor:grabbing;transition:none}.vf-back{transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+.vf-armL{border-color:var(--stop)}.vf-armR{border-color:var(--ok)}
+.vf-tag{position:absolute;top:8px;padding:3px 10px;border-radius:99px;font:800 15px/1.3 var(--body);color:var(--bg);transform:scale(0);pointer-events:none}.vf-tl{left:10px;background:var(--stop);transform-origin:left center}.vf-tr{right:10px;background:var(--ok);transform-origin:right center}
+.vf-hint{margin:0;text-align:center;color:var(--muted);font-weight:600}@media (max-width:640px){.vf-wide{display:none}}
+.vf-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vf-b{min-height:60px;font-size:20px;border-radius:14px}.vf-ar{font-weight:800}
+.vf-ghost{position:fixed;z-index:60;margin:0;pointer-events:none;animation:vfR .55s cubic-bezier(.5,0,.8,.4) forwards}.vf-ghost.vf-goL{animation-name:vfL}
+.vf-ghost.vf-ok{border-color:var(--ok);border-width:3px}.vf-ghost.vf-no{border-color:var(--stop);border-width:3px}.vf-ghost.vf-goR.vf-no{animation-name:vfRno}.vf-ghost.vf-goL.vf-no{animation-name:vfLno}
+.vf-badge{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--ok);color:var(--bg);font:800 36px/1 var(--body)}.vf-no .vf-badge{background:var(--stop)}
+@keyframes vfR{from{transform:var(--vf-from)}to{transform:translateX(110vw) rotate(24deg)}}@keyframes vfL{from{transform:var(--vf-from)}to{transform:translateX(-110vw) rotate(-24deg)}}
+@keyframes vfRno{0%{transform:var(--vf-from)}12%{transform:var(--vf-from) translateX(-10px)}24%{transform:var(--vf-from) translateX(10px)}36%{transform:var(--vf-from) translateX(-6px)}to{transform:translateX(110vw) rotate(24deg)}}
+@keyframes vfLno{0%{transform:var(--vf-from)}12%{transform:var(--vf-from) translateX(10px)}24%{transform:var(--vf-from) translateX(-10px)}36%{transform:var(--vf-from) translateX(6px)}to{transform:translateX(-110vw) rotate(-24deg)}}
+.vl{display:grid;gap:12px}.vl-turn{margin:0;font-weight:600}.vl-turn b{font-weight:800}
+.vl-tray{display:flex;flex-wrap:wrap;gap:10px;min-height:68px;margin:0;padding:10px;list-style:none;border:2px dashed var(--line);border-radius:14px;background:var(--sunk)}.vl-none{align-self:center;color:var(--muted);font-weight:600}
+.vl-card{position:relative;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:600 17px/1.25 var(--body);text-align:left;cursor:grab;box-shadow:0 2px 0 var(--line);-webkit-user-select:none;user-select:none}
+.vl-card:hover{border-color:var(--teal)}.vl-card.up{border-color:var(--teal);background:var(--teal-soft);box-shadow:0 0 0 3px var(--teal)}.vl-upm{color:var(--teal);font-size:.8em}
+.vl-card:focus-visible,.vl-pin:focus-visible,.vs-step:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.vl-line{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.vl-line::before,.vl-line::after{content:"";position:absolute;left:8px;right:8px;top:23px;height:6px;border-radius:4px;background:var(--line)}.vl-line::after{background:var(--teal);transform:scaleX(0);transform-origin:left}
+.vl-line.vl-full::after{animation:vlfill .6s ease-out both}@keyframes vlfill{from{transform:scaleX(0)}60%{transform:scaleX(1)}to{transform:scaleX(1)}}
+.vl-slot{position:relative;z-index:1;display:grid;align-content:start;gap:8px;min-width:0}
+.vl-pin{display:grid;justify-items:center;align-content:start;gap:6px;width:100%;min-height:72px;padding:12px 4px 8px;border:2px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:700 16px/1.2 var(--body);text-align:center;cursor:pointer}
+button.vl-pin:hover,.vl-over button.vl-pin{border-color:var(--teal);background:var(--teal-soft)}.vl-pinend{cursor:default}
+.vl-dot{width:24px;height:24px;border-radius:50%;border:5px solid var(--teal);background:var(--panel)}.vl-pinend .vl-dot{border-color:var(--sun);background:var(--sun)}
+.vl-here{display:grid;gap:6px;margin:0;padding:0;list-style:none}.vl-here .vl-card{width:100%;font-size:15.5px;padding:6px 10px}
+.vl-move{transition:transform .38s cubic-bezier(.2,.9,.3,1.15)}.vl-hit .vl-dot{animation:vlhit .45s ease-out}.vl-land{animation:vlland .4s ease-out}
+@keyframes vlhit{40%{transform:scale(1.45)}}@keyframes vlland{30%{transform:translateY(-4px) scale(1.04)}}
+.vl-ghost{position:fixed;z-index:60;margin:0;pointer-events:none;box-shadow:0 10px 24px #10262f40;transform:rotate(-2deg)}.vl-lift{border-style:dashed}
+@media (min-width:641px){.vl-card{touch-action:none}}
+@media (max-width:640px){.vl-line{grid-auto-flow:row;grid-auto-columns:auto;gap:4px}.vl-line::before,.vl-line::after{left:21px;right:auto;top:10px;bottom:10px;width:6px;height:auto}.vl-line::after{transform:scaleY(0);transform-origin:top}
+  .vl-line.vl-full::after{animation-name:vlfillv}@keyframes vlfillv{from{transform:scaleY(0)}60%{transform:scaleY(1)}to{transform:scaleY(1)}}
+  .vl-pin{grid-auto-flow:column;justify-content:start;align-items:center;justify-items:start;min-height:52px;padding:6px 8px;text-align:left}.vl-here{padding-left:44px}.vl-card{touch-action:manipulation}}
+.vs{display:grid;gap:8px}.vs-val{margin:0;text-align:center;font:800 48px/1 var(--display)}.vs-val span{font:600 20px/1 var(--body)}.vs-val b{display:inline-block}.vs-tick{animation:vstick .22s ease-out}@keyframes vstick{40%{transform:scale(1.18)}}
+.vs-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.vs-step{width:52px;height:52px;border:2px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink);font:800 26px/1 var(--body);cursor:pointer}.vs-step:hover{border-color:var(--teal)}
+.vs-range{width:100%;height:48px;margin:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
+.vs-range::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:linear-gradient(90deg,var(--teal) var(--vs-k,50%),var(--line) var(--vs-k,50%))}
+.vs-range::-webkit-slider-thumb{width:40px;height:40px;margin-top:-13px;border:4px solid var(--ink);border-radius:50%;background:var(--sun);-webkit-appearance:none;appearance:none}
+.vs-range::-moz-range-track{height:14px;border-radius:9px;background:var(--line)}.vs-range::-moz-range-progress{height:14px;border-radius:9px;background:var(--teal)}
+.vs-range::-moz-range-thumb{width:32px;height:32px;border:4px solid var(--ink);border-radius:50%;background:var(--sun)}
+.vs-range:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:8px}
+.vs-ends{display:flex;justify-content:space-between;margin:0;color:var(--muted);font-weight:600}
+.vs-rev{position:relative;height:64px;margin:4px 36px 0}.vs-revbar{position:absolute;left:0;right:0;top:28px;height:8px;border-radius:5px;background:var(--line)}
+.vs-mark{position:absolute;top:20px;width:24px;height:24px;margin-left:-12px;border-radius:50%;font-style:normal}.vs-mark span{position:absolute;left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:6px;white-space:nowrap;font:700 13px/1.3 var(--body)}
+.vs-true{z-index:1;border:3px solid var(--ok);background:var(--ok)}.vs-true span{bottom:28px;background:var(--ok);color:var(--bg)}.vs-mine{border:3px dashed var(--ink);background:var(--panel)}.vs-mine span{top:28px;background:var(--sunk);color:var(--ink)}
+.vs-slide{transition:left .6s cubic-bezier(.2,.9,.3,1.1)}
+@media (max-width:420px){.vf-btns{grid-template-columns:1fr 1fr;gap:8px}.vf-b{font-size:18px;padding-left:8px;padding-right:8px}.vs-val{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.vf-ghost,.vl-ghost{display:none}.vl-move,.vf-back,.vs-slide{transition:none}.vl-hit .vl-dot,.vl-land,.vs-tick,.vl-line.vl-full::after{animation:none}.vl-line.vl-full::after{transform:none}}
+/* ===== E18 vormen v1 end ===== */
+</style>
 <script src="../config.js"></script>
 </head>
 <body>
-<main id="app" class="wrap"><p class="e18-loading" role="status">Laden …</p><p class="e18-slow">Es geht nicht? Nutzen Sie Chrome oder Edge. Geht es immer noch nicht? Die Lehrkraft-Ansicht der Lektion hat die Räume auf Papier.</p></main>
+<main id="app" class="wrap"><p class="e18-loading" role="status">Laden …</p><p class="e18-slow">Es geht nicht? Nutzt Chrome oder Edge. Geht es immer noch nicht? Der Bildschirm der Lehrkraft hat die Fälle auf Papier.</p></main>
 <noscript><p class="wrap">Diese Lektion funktioniert nur mit eingeschaltetem JavaScript.</p></noscript>
 <style>/* Fonts: OFL, see kamers-engine/assets/fonts/LICENSES.txt */
 @font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -787,10 +1188,10 @@ window.E18_LESSON=@@E18_LESSON@@;
     fbUsed: 'Hoeveel van de les hebt u gebruikt?', fbHeel: 'De hele les', fbKort: 'Een korte versie', fbDeels: 'Een deel', fbPupils: 'Aantal leerlingen (mag leeg blijven)', fbMinutes: 'Hoeveel minuten duurde de les? (mag leeg blijven)',
     noNames: 'Noem geen namen van leerlingen of collega\'s.', fbWorked: 'Wat werkte goed?', fbNotworked: 'Wat zou u de volgende keer anders willen?', max500: 'Hooguit 500 tekens.',
     fbErr: 'Vul de eerste twee vragen in: nog eens geven en hoeveel u hebt gebruikt.', sendNoConfig: 'In deze versie is versturen niet ingesteld. Er wordt niets verstuurd.',
-    fbWhere: 'Uw feedback gaat naar Escape 18, los van uw keuze over de antwoorden van de klas. E-mailadressen en telefoonnummers worden weggehaald. De tekst in de tekstvakken wordt 90 dagen na ontvangst gewist.', fbSend: 'Verstuur feedback', fbNeeNote: 'U koos Nee bij delen. Uw feedback gaat alleen naar Escape 18 als u dat hieronder bevestigt. De klascode van deze klas gaat dan mee.', fbNeeOk: 'Ja, verstuur mijn feedback naar Escape 18.', fbNeeErr: 'U koos Nee bij delen. Zet het vinkje als uw feedback toch naar Escape 18 mag.', fbPay: 'Zou uw school voor extra\'s (klasrapporten, impactrapport, voorrang op nieuwe lessen) iets willen betalen? (mag leeg blijven)', fbPay150: '150 euro per jaar', fbPay300: '300 euro per jaar', fbPayNiet: 'Niet', fbPayWeet: 'Weet ik niet', gateLead: 'Tik op Toon waar het staat en lees die plek goed. Daarna kun je het goede antwoord zien.', gateNoSpot: 'Lees de regels en het document nog eens goed. Daarna kun je het goede antwoord zien.', gateFirst: 'Tik eerst op Toon waar het staat.', gateWait: 'Lees eerst. Over 8 seconden kun je het antwoord zien.', gateShow: 'Toon het goede antwoord', gotDigit: 'gevonden', ctlTag: '(controlevraag over een ander onderwerp, telt niet mee. Geef dit antwoord pas na de Terugblik.)', ctlPupil: '(extra vraag, telt niet mee)', pStopLead2: 'De tijd is om. Ga door naar de eindcheck.', pStopLead2NoCheck: 'De tijd is om. Ga door naar het eindscherm.', ctlLine: (a, b) => `Extra vraag (hoorde niet bij deze les): vóór ${a == null ? '-' : a ? 'goed' : 'fout'}, ná ${b == null ? '-' : b ? 'goed' : 'fout'}. Je docent vertelt het antwoord later.`, strookH: 'Voor de klasstrook', strookLine: (a, b, x, y) => `Lesvragen vóór: 3 of 4 goed: ${a ? 'ja' : 'nee'}. Ná: ${b ? 'ja' : 'nee'}.` + (x == null && y == null ? '' : ` Extra vraag vóór: ${x ? 'goed' : 'fout'}. Ná: ${y ? 'goed' : 'fout'}.`), hardQ: 'Wat was het lastigst?', hardOpt: '(mag je overslaan)', hards: { uitleg: 'De opdracht was niet duidelijk', regels: 'De regels of wetten zelf', rekenen: 'Het rekenen', samen: 'Samenwerken op één scherm', techniek: 'De laptop of het internet', niets: 'Niets, het was makkelijk' }, buddy: 'Zeg tegen je maatje één ding dat je onthoudt.', pfbDone: 'Je antwoorden zijn klaar. Je docent hoeft hier niets voor te doen.', syncOk: 'Delen: verbonden.', syncBad: 'Delen lukt nu niet: kies Nee, speel door en tel met handopsteken.', syncWait: 'Delen: verbinden ...', typedNote: 'Wie de klascode typt, krijgt geen melding als de tijd om is. Met de QR-code wel.', repMailBtn: 'Mail mijzelf de rapportlink', repMailSubj: x => `Klasrapport: ${x}`, repMailBody: (x, u) => `Het klasrapport van ${x}:\n${u}\n\nHet rapport toont alleen getallen voor de hele klas, zonder namen.`, verLine: v => `Lesversie ${v}.`, verChanges: 'Wat is er veranderd?', vsVer: v => `Lesversie: ${v}`, fbSecond: 'Wat hebt u nodig om deze les een tweede keer te geven?', fbSecondOpts: [['', 'Kies (mag leeg blijven)'], ['niets', 'Niets, ik kan het zo opnieuw doen'], ['tijd', 'Meer tijd in het rooster'], ['ict', 'Laptops of wifi die werken'], ['aanpassing', 'Een aanpassing aan mijn klas of vak'], ['akkoord', 'Akkoord van mijn sectie of leiding'], ['anders', 'Iets anders']], fbColleague: 'Wie op uw school zou dit ook willen gebruiken?', fbColleagueOpts: [['', 'Kies (mag leeg blijven)'], ['mentoren', 'Andere mentoren'], ['vak', 'Collega\'s van mijn vak'], ['lob', 'De LOB-coördinator'], ['sectie', 'Een andere sectie'], ['niemand', 'Niemand'], ['weetniet', 'Weet ik niet']], codeCheck: c => `Klascode ${c}: staat dit op het bord?`, stopNotAll: 'Het slot gaat pas open als jullie alle kamers af hebben. Tik hieronder op de knop om verder te gaan.', roomsDone: (k, n) => `Jullie haalden ${k} van de ${n} kamers.`, swap: 'Wissel nu: wie leest voor, wie klikt?', quickH: 'Snel klaar?', quickNote: 'Schrijf je antwoord samen op. Je docent bespreekt het.', quickTH: 'Snel klaar? (voor tweetallen die klaar zijn)', quickQ: 'Vraag:', quickA: 'Antwoord:', fbDecOpts: [['', 'Kies (mag leeg blijven)'], ['teamleider', 'Teamleider'], ['sectie', 'Sectie'], ['directie', 'Directie'], ['ict', 'ICT'], ['weetniet', 'Weet ik niet']],
+    fbWhere: 'Uw feedback gaat naar Escape 18, los van uw keuze over de antwoorden van de klas. E-mailadressen en telefoonnummers worden weggehaald. De tekst in de tekstvakken wordt 90 dagen na ontvangst gewist.', fbSend: 'Verstuur feedback', fbNeeNote: 'U koos Nee bij delen. Uw feedback gaat alleen naar Escape 18 als u dat hieronder bevestigt. De klascode van deze klas gaat dan mee.', fbNeeOk: 'Ja, verstuur mijn feedback naar Escape 18.', fbNeeErr: 'U koos Nee bij delen. Zet het vinkje als uw feedback toch naar Escape 18 mag.', fbPay: 'Zou uw school voor extra\'s (klasrapporten, impactrapport, voorrang op nieuwe lessen) iets willen betalen? (mag leeg blijven)', fbPay150: '150 euro per jaar', fbPay300: '300 euro per jaar', fbPayNiet: 'Niet', fbPayWeet: 'Weet ik niet', gateLead: 'Tik op Toon waar het staat en lees die plek goed. Daarna kun je het goede antwoord zien.', gateNoSpot: 'Lees de regels en het document nog eens goed. Daarna kun je het goede antwoord zien.', gateFirst: 'Tik eerst op Toon waar het staat.', gateWait: 'Lees eerst. Over 8 seconden kun je het antwoord zien.', gateShow: 'Toon het goede antwoord', gotDigit: 'gevonden', ctlTag: '(controlevraag over een ander onderwerp, telt niet mee. Geef dit antwoord pas na de Terugblik.)', ctlPupil: '(extra vraag, telt niet mee)', pStopLead2: 'De tijd is om. Ga door naar de eindcheck.', pStopLead2NoCheck: 'De tijd is om. Ga door naar het eindscherm.', ctlLine: (a, b) => `Extra vraag (hoorde niet bij deze les): vóór ${a == null ? '-' : a ? 'goed' : 'fout'}, ná ${b == null ? '-' : b ? 'goed' : 'fout'}. Je docent vertelt het antwoord later.`, strookH: 'Voor de klasstrook', strookLine: (a, b, x, y) => `Lesvragen vóór: 3 of 4 goed: ${a ? 'ja' : 'nee'}. Ná: ${b ? 'ja' : 'nee'}.` + (x == null && y == null ? '' : ` Extra vraag vóór: ${x ? 'goed' : 'fout'}. Ná: ${y ? 'goed' : 'fout'}.`), hardQ: 'Wat was het lastigst?', hardOpt: '(mag je overslaan)', hards: { uitleg: 'De opdracht was niet duidelijk', regels: 'De regels of wetten zelf', rekenen: 'Het rekenen', samen: 'Samenwerken op één scherm', techniek: 'De laptop of het internet', niets: 'Niets, het was makkelijk' }, buddy: 'Zeg tegen je maatje één ding dat je onthoudt.', pfbDone: 'Je antwoorden zijn klaar. Je docent hoeft hier niets voor te doen.', syncOk: 'Delen: verbonden.', syncBad: 'Delen lukt nu niet: kies Nee, speel door en tel met handopsteken.', syncWait: 'Delen: verbinden ...', typedNote: 'Leerlingen krijgen geen melding als de tijd om is. Zeg zelf: stop, en tik op We stoppen.', repMailBtn: 'Mail mijzelf de rapportlink', repMailSubj: x => `Klasrapport: ${x}`, repMailBody: (x, u) => `Het klasrapport van ${x}:\n${u}\n\nHet rapport toont alleen getallen voor de hele klas, zonder namen.`, verLine: v => `Lesversie ${v}.`, verChanges: 'Wat is er veranderd?', vsVer: v => `Lesversie: ${v}`, fbSecond: 'Wat hebt u nodig om deze les een tweede keer te geven?', fbSecondOpts: [['', 'Kies (mag leeg blijven)'], ['niets', 'Niets, ik kan het zo opnieuw doen'], ['tijd', 'Meer tijd in het rooster'], ['ict', 'Laptops of wifi die werken'], ['aanpassing', 'Een aanpassing aan mijn klas of vak'], ['akkoord', 'Akkoord van mijn sectie of leiding'], ['anders', 'Iets anders']], fbColleague: 'Wie op uw school zou dit ook willen gebruiken?', fbColleagueOpts: [['', 'Kies (mag leeg blijven)'], ['mentoren', 'Andere mentoren'], ['vak', 'Collega\'s van mijn vak'], ['lob', 'De LOB-coördinator'], ['sectie', 'Een andere sectie'], ['niemand', 'Niemand'], ['weetniet', 'Weet ik niet']], codeCheck: c => `Klascode ${c}: staat dit op het bord?`, stopNotAll: 'Het slot gaat pas open als jullie alle kamers af hebben. Tik hieronder op de knop om verder te gaan.', roomsDone: (k, n) => `Jullie haalden ${k} van de ${n} kamers.`, swap: 'Wissel nu: wie leest voor, wie klikt?', quickH: 'Snel klaar?', quickNote: 'Schrijf je antwoord samen op. Je docent bespreekt het.', quickTH: 'Snel klaar? (voor tweetallen die klaar zijn)', quickQ: 'Vraag:', quickA: 'Antwoord:', fbDecOpts: [['', 'Kies (mag leeg blijven)'], ['teamleider', 'Teamleider'], ['sectie', 'Sectie'], ['directie', 'Directie'], ['ict', 'ICT'], ['weetniet', 'Weet ik niet']],
     fbDecider: 'Wie beslist dat op uw school? (mag leeg blijven)', fbDeciderNote: 'Kies een functie. Er komt geen naam in.', fbQuote: 'Olivier mag mij later per e-mail vragen of hij een zin van mij mag gebruiken. Dit is nog geen toestemming om iets te publiceren.', fbShare: 'Kent u een collega voor wie dit nuttig is? Deel de les:', fbShareLink: 'Mail de les naar een collega', fbShareSubj: L => 'Gratis les: ' + L, fbShareBody: (L, u) => 'Misschien iets voor jouw klas: ' + L + ', een gratis les van Escape 18. Leerlingen hebben geen account nodig.\n\n' + u, fbSent: '<b>Dank u wel!</b> Uw feedback wordt naar Escape 18 verstuurd.', fbOffline: '<b>U bent offline.</b> Uw feedback wordt verstuurd zodra u weer online bent.', radioHint: 'Kies met de pijltjestoetsen of klik.',
     sheetTitle: t => t + ': antwoordblad', sheetCode: c => `Escape 18. Code van het slot: <b>${c}</b>`, colAns: 'Antwoord', colWhy: 'Waarom', chkHead: 'Start- en eindcheck',
-    classCode: 'Klascode', newCode: 'Nieuwe klascode (nieuwe klas)', startLesson: 'Start de les', startNote: 'Tik op Start de les. Dan ziet u de klascode, de korte link en een QR-code voor de leerlingen.', audMore: 'Meer over deze les',
+    classCode: 'Klascode', newCode: 'Nieuwe klascode (nieuwe klas)', lookQ: 'Eerst rondkijken?', lookLes: 'Lees de lespagina', lookRest: 'of probeer het leerlingscherm. Tik pas in de klas op Start de les.', startLesson: 'Start de les', startNote: 'Tik op Start de les. Dan ziet u de klascode, de korte link en een QR-code voor de leerlingen.', audMore: 'Meer over deze les',
     toPupil: 'Naar het leerlingscherm', tSub: (m, lv) => `Escape 18 · ${lv || 'havo en vwo'} · tweetallen · ${m} minuten`, startTitle: 'Zo begin je',
     steps: ['Ga naar de korte link hierboven.', 'Typ de klascode in.', 'Speel met z\'n tweeën op één scherm en tik op Start.'],
     planH: 'Lesplan', goal: 'Leerdoelen:', colMin: 'Min', colWhat: 'Wat', colHow: 'Hoe', colLessonMin: 'Lesminuut', colDur: 'Duur', planRange: (a, b) => `${a} tot ${b}`, planDur: n => `${n} min`, planMoment: 'moment', planTotal: n => `Totaal: ${n} minuten.`, tipH: 'Tip voor de docent', careH: 'Let op', careTop: n => `Let op (${n} ${n === 1 ? 'punt' : 'punten'})`, needs: 'Nodig:', print: 'Print het antwoordblad', discussH: 'Nabespreken per kamer', core: 'Kern',
@@ -799,7 +1200,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     // answers hidden from the board, stopping the escape, recap on the digit screen
     keyWarn: 'Niet tonen op het bord', keyWarnLong: 'Niet tonen op het bord. Open dit alleen op uw eigen scherm, of als het bord uit staat.', allAnswersH: 'Alle antwoorden en de code van het slot',
     formN: f => 'Vorm ' + f, perRoomH: 'Per kamer: kern en antwoorden', withinCard: w => `Dat doe ik binnen ${w}.`,
-    stopBtn: 'Stop de escape', stopUndo: 'Verder met de escape', stopH: 'De escape is gestopt',
+    stopBtn: 'Stop de escape', stopUndo: 'Verder met de escape', stopNote: 'De schermen van de leerlingen stoppen niet vanzelf. Zeg: tik op We stoppen.', stopH: 'De escape is gestopt',
     stopBoard: ['Tik op We stoppen, onderaan je scherm.', 'Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar de eindcheck.', 'Maak daarna de eindcheck en je plan.'],
     stopBoardNoCheck: ['Tik op We stoppen, onderaan je scherm.', 'Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar het eindscherm.', 'Maak daarna je plan.'],
     stopTeacher: 'Lees de code van het slot niet voor, anders kan een volgende klas het slot openen zonder te spelen.',
@@ -812,6 +1213,18 @@ window.E18_LESSON=@@E18_LESSON@@;
     resumeH: 'Je was al bezig', resumeText: w => `Op dit apparaat staat een escape die nog niet klaar is: ${w}. Ga verder waar je was, of begin opnieuw.`, resumeGo: 'Verder waar je was', resumeNo: 'Opnieuw beginnen',
     resumeAtCheckStart: 'bij de startcheck', resumeAtCheckEnd: 'bij de eindcheck', resumeAtLock: 'bij het slot', resumeAtRoom: (n, x) => `in kamer ${n}, ${x}`, resumeAtQ: (n, x, q) => `in kamer ${n}, ${x}, vraag ${q}`,
     openLead: 'Goed gedaan! Zo meteen de eindcheck.',
+    // Route 18 v1.1 "nauwkeurigheid telt" (only with the lesson field accuracy, B1 to B10)
+    accRules: s => ['Speel met z\'n tweeën op één scherm. Overleg bij elke vraag.', 'Heb je een vraag in één keer goed? Dan krijg je een ster. Meer sterren is een hogere rang: brons, zilver of goud.', `Fout? Lees eerst ${s} seconden de regel. Daarna kies je opnieuw.`, 'Vast? Neem een hint. Een hint kost wel de ster. Snelheid telt niet mee: je docent let op de tijd.', 'Elke kamer geeft een cijfer. Schrijf het op. Met alle cijfers open je het slot.'],
+    accProjRules: s => ['Speel met z\'n tweeën op één scherm.', 'In één keer goed? Dan krijg je een ster.', `Fout? Eerst ${s} seconden lezen, dan opnieuw kiezen.`, 'Vast? Neem een hint. Die kost de ster.', 'Schrijf elk cijfer op.'],
+    accOf: (a, b) => `${a} van ${b}`, accStarsSub: 'in één keer goed', accStarsSr: (a, b) => `Sterren: ${a} van ${b} vragen in één keer goed.`,
+    accStarGot: 'Een ster erbij!', accHintCost: 'Een hint kost de ster van deze vraag.', accSpotCost: 'Dit telt als hint.',
+    accRead: s => 'Lees eerst de regel.', accReadGo: 'Kies nu opnieuw.',
+    accRankKicker: 'Escape 18 · slot gekraakt', accRankH: 'Rang', accRank: { goud: 'Goud', zilver: 'Zilver', brons: 'Brons' },
+    accRankLine: (a, b) => `${a} van ${b} in één keer goed`, accRankLineStop: (a, b) => `${a} van ${b} gemaakte vragen in één keer goed`,
+    accRankKey: (g, z) => `Goud vanaf ${g} sterren, zilver vanaf ${z}, anders brons.`,
+    accOpenLead: 'Laat jullie kaart zien aan je docent. Daarna doen jullie de eindcheck.', accRankSay: (k, a, b) => `Jullie rang is ${k}, met ${a} van ${b} vragen in één keer goed.`,
+    accStuck: s => ['Wijs op de knop Hint bij de vraag. Een hint kost de ster van die vraag.', `Fout? Het tweetal krijgt een tip en leest eerst ${s} seconden. Daarna kiest het opnieuw. Toon waar het staat wijst de plek aan en telt als hint.`, 'Weer fout? Dan leest het tweetal eerst de plek waar het staat. Na 8 seconden kan het het goede antwoord zien, met uitleg.', 'Zet de antwoorden niet op het bord. Ze staan op uw geprinte antwoordblad.'],
+    accProjAfter: 'Eindcheck, daarna Snel klaar?', accProjNote: m => `Richttijd: ${m} minuten per kamer. Daarna de eindcheck en de vraag Snel klaar? op het eindscherm. De klastimer loopt door. Met Esc gaat u terug naar het docentenscherm.`,
     keyGate: 'Dit is voor de docent. Laat dit niet aan leerlingen zien.', keyGateBtn: 'Ik ben de docent: toon de antwoorden', keyGateLabel: 'Alleen voor de docent',
     loading: 'Laden…',
     // v3 (7 Nov 2026): Klasresultaten (backend-v2/CLIENT_SPEC.md section 2), this device's record (section 3)
@@ -893,13 +1306,13 @@ window.E18_LESSON=@@E18_LESSON@@;
       whoH: 'Wie is verantwoordelijk', who: 'Olivier Runge, voor Escape 18. Escape 18 begon als studentenproject van team Klaar voor Later (Erasmus Universiteit Rotterdam). Olivier Runge zet het nu voort als gratis testversie, geen bedrijf.',
       storedH: 'Wat Escape 18 bewaart', colWhat: 'Wat', colWhen: 'Wanneer', colData: 'Welke gegevens',
       rows: [['Start van de les', 'De docent start de les (alleen bij Ja)', 'Welke les het is, hoeveel kamers die heeft en in welke taal.'], ['Start', 'Een tweetal begint', 'Dat er een tweetal begint, welke versie van de les en in welke taal.'],
-        ['Start- en eindcheck', 'Na de check', 'Welke versie van de check (A of B), welke vragen goed waren en hoeveel, bijvoorbeeld 2 van de 3. Bij de startcheck ook of alles al goed was. Bij de eindcheck per vraag hoe zeker het tweetal was: gok, een beetje of heel zeker. Dat tikt het tweetal alleen aan als het wil.'], ['Antwoord', 'Na elke vraag', 'Welk antwoord het tweetal als eerste koos (een letter of een getal), of het in één keer goed was, hoe vaak ze het probeerden, of ze een hint namen en hoeveel seconden de vraag duurde.'],
+        ['Start- en eindcheck', 'Na de check', 'Welke versie van de check (A of B), welke vragen goed waren en hoeveel, bijvoorbeeld 2 van de 3. Bij de startcheck ook of alles al goed was. Bij de eindcheck per vraag hoe zeker het tweetal was: gok, een beetje of heel zeker. Dat tikt het tweetal alleen aan als het wil.'], ['Antwoord', 'Na elke vraag', 'Welk antwoord het tweetal als eerste koos: een letter, een getal of een lijstje korte codes. Bij sorteren is dat per regel het gekozen vak, bij fouten aantikken de aangetikte regels. Er staat nooit getypte tekst in. Verder of het in één keer goed was, hoe vaak ze het probeerden, of ze een hint namen en hoeveel seconden de vraag duurde.'],
         ['Kamer', 'Na elke kamer', 'Hoeveel seconden de kamer duurde.'], ['Slot', 'Bij het slot', 'Of het slot openging en na hoeveel seconden.'],
         ['Mening', 'Aan het eind, als het tweetal dat wil', 'Twee tikken van 1 tot 5: hoe leuk de les was en hoeveel ze leerden. Als het tweetal wil ook één tik: over welk onderwerp het hierna een les wil, gekozen uit een vaste lijst.'], ['Einde', 'Aan het eind', 'Hoe lang de escape duurde.'],
         ['Feedback van de docent', 'Als de docent het formulier verstuurt', 'Of je de les nog eens geeft, hoeveel je ervan gebruikte, het aantal leerlingen, het aantal minuten, wat werkte en wat je anders wilt, wat je nodig hebt voor een tweede les en wie op je school het ook zou willen gebruiken (twee keuzelijsten, een functie en geen naam), en of Olivier je later mag vragen om een zin te gebruiken. Wat werkte en wat je anders wilt schrijf je zelf, zonder namen. E-mailadressen en telefoonnummers in je tekst worden automatisch weggehaald. De tekst in de tekstvakken wordt 90 dagen na ontvangst automatisch gewist.'],
         ['Ik ga dit geven', 'Als een docent op de startpagina bij een les op Ik ga dit geven tikt en het verstuurt', 'Welke les, wanneer ongeveer (deze week, deze maand of later) en welk niveau, bijvoorbeeld havo. Geen naam en geen school.'],
         ['Les opnieuw gestart', 'Als een docent een les start die op hetzelfde apparaat al eens op een eerdere dag gestart is (alleen bij Ja)', 'Dat het de 2e, 3e, 4e of 5e keer of vaker is, en of de vorige keer deze week, deze maand of langer geleden was.']],
-      alsoStored: 'Bij elk van deze regels staan ook: de naam en versie van de les, de klascode en een willekeurige code voor deze ene keer spelen. De klascode is 5 tekens en wordt door het docentenscherm verzonnen. Koos de docent Ja, dan staan er letters in, bijvoorbeeld K7MQX. Koos de docent Nee, dan zijn het 5 cijfers, bijvoorbeeld 48273; uit die klas wordt niets verstuurd. De willekeurige code is bij elke keer spelen nieuw. Zolang een tweetal speelt, bewaart de browser van dat apparaat deze code samen met de voortgang, zodat het tweetal verder kan na een storing. Die voortgang blijft op het apparaat en wordt niet verstuurd. Bij Ik ga dit geven staat geen klascode.',
+      alsoStored: 'Bij elk van deze regels staan ook: de naam en versie van de les, de klascode en een willekeurige code voor deze ene keer spelen. De klascode is 5 tekens en wordt door het docentenscherm verzonnen. Koos de docent Ja, dan staan er letters in, bijvoorbeeld K7MQX. Koos de docent Nee, dan zijn het 5 cijfers, bijvoorbeeld 48273; uit die klas wordt niets verstuurd. De willekeurige code is bij elke keer spelen nieuw. Zolang een tweetal speelt, bewaart de browser van dat apparaat deze code samen met de voortgang, zodat het tweetal verder kan na een storing. Die voortgang blijft op het apparaat en wordt niet verstuurd. Na de eindbaas bewaart de browser ook het hoogste getal als record op dat apparaat, zonder code of naam; dat wordt niet verstuurd. Bij Ik ga dit geven staat geen klascode.',
       teacherDevH: 'Wat het docentenscherm onthoudt', teacherDev: 'Kies je Ja en start je de les? Dan onthoudt de browser op jouw apparaat welke les je startte, hoe vaak en op welke dag. Dat blijft op jouw apparaat. Na Start de les onthoudt het docentenscherm ook 3 uur lang de klascode, je keuze Ja of Nee en de klastimer, zodat je het tabblad opnieuw kunt openen. Nieuwe klascode wist dat. Het docentenscherm stuurt alleen het bericht Les opnieuw gestart uit de tabel hierboven. Daarin staat geen code van jou of van je apparaat. Wissen kan met de knop Vergeet dit apparaat op het docentenscherm. Je kunt ook de sitegegevens in je browser wissen.',
       classResH: 'Wat de docent na de les ziet', classRes: 'Na de stop ziet de docent op het docentenscherm een samenvatting van de hele klas. Per kamer: hoeveel tweetallen klaar waren, welke vraag het lastigst was en welk fout antwoord het vaakst gekozen werd. Dat kan alleen als de docent Ja koos en als minstens 3 tweetallen meededen. Je ziet nooit welk tweetal wat antwoordde. Iedereen die de klascode kent, kan deze samenvatting tot 30 dagen na de les opvragen. Daarna is ze niet meer op te vragen. Er staat geen naam in en niets over één leerling.',
       neverH: 'Wat Escape 18 nooit bewaart', never: ['Namen of e-mailadressen van leerlingen.', 'Tekst die leerlingen zelf typen, zoals hun als-dan-plan. Dat plan blijft op hun eigen scherm.', 'Het internetadres (IP-adres), het soort apparaat of de browser.', 'Iets anders waarmee een leerling of een apparaat te herkennen is.'],
@@ -912,7 +1325,6 @@ window.E18_LESSON=@@E18_LESSON@@;
   };
   const en = {
     langName: 'English', langLabel: 'Language',
-    within: 'within', srcLabel: 'Source:', srcH: 'Sources', srcChecked: d => `checked on ${d}`, teacherNoteH: 'For the teacher',
     consentChoice: 'Your teacher has chosen whether the class shares answers without names.',
     checkEndLeadB: 'Now a few other questions. Then you see what you got right, before and after.', colResult: 'Your answer',
     joinType: 'Open this short link on your laptop or Chromebook:', joinCode: 'Then type in the class code above. A QR code works too.', qrExtra: 'Or scan the QR code. This link already has the class code in it:',
@@ -980,10 +1392,10 @@ window.E18_LESSON=@@E18_LESSON@@;
     fbUsed: 'How much of the lesson did you use?', fbHeel: 'The whole lesson', fbKort: 'A short version', fbDeels: 'A part', fbPupils: 'Number of pupils (optional)', fbMinutes: 'How many minutes did the lesson take? (optional)',
     noNames: 'Do not name any pupils or colleagues.', fbWorked: 'What worked well?', fbNotworked: 'What would you like to do differently next time?', max500: 'At most 500 characters.',
     fbErr: 'Fill in the first two questions: teach again and how much you used.', sendNoConfig: 'Sending is not set up in this version. Nothing is sent.',
-    fbWhere: 'Your feedback goes to Escape 18, separate from your choice about the class answers. E-mail addresses and phone numbers are removed. The text in the text boxes is deleted 90 days after receipt.', fbSend: 'Send feedback', fbNeeNote: 'You chose No for sharing. Your feedback only goes to Escape 18 if you confirm below. The class code of this class goes with it.', fbNeeOk: 'Yes, send my feedback to Escape 18.', fbNeeErr: 'You chose No for sharing. Tick the box if your feedback may still go to Escape 18.', fbPay: 'Would your school pay something for extras (class reports, impact report, priority for new lessons)? (optional)', fbPay150: '€150 a year', fbPay300: '€300 a year', fbPayNiet: 'No', fbPayWeet: 'Don\'t know', gateLead: 'Tap Show where it is and read that part well. Then you can see the right answer.', gateNoSpot: 'Read the rules and the document again. Then you can see the right answer.', gateFirst: 'First tap Show where it is.', gateWait: 'Read first. In 8 seconds you can see the answer.', gateShow: 'Show the right answer', gotDigit: 'found', ctlTag: '(control question on another topic, not scored. Give this answer only after the look-back.)', ctlPupil: '(extra question, not scored)', pStopLead2: 'Time is up. Go on to the end check.', pStopLead2NoCheck: 'Time is up. Go on to the end screen.', ctlLine: (a, b) => `Extra question (not part of this lesson): before ${a == null ? '-' : a ? 'right' : 'wrong'}, after ${b == null ? '-' : b ? 'right' : 'wrong'}. Your teacher tells you the answer later.`, strookH: 'For the class count', strookLine: (a, b, x, y) => `Lesson questions before: 3 or 4 right: ${a ? 'yes' : 'no'}. After: ${b ? 'yes' : 'no'}.` + (x == null && y == null ? '' : ` Extra question before: ${x ? 'right' : 'wrong'}. After: ${y ? 'right' : 'wrong'}.`), hardQ: 'What was hardest?', hardOpt: '(you may skip this)', hards: { uitleg: 'The task was not clear', regels: 'The rules or laws themselves', rekenen: 'The sums', samen: 'Working together on one screen', techniek: 'The laptop or the internet', niets: 'Nothing, it was easy' }, buddy: 'Tell your partner one thing you will remember.', pfbDone: 'Your answers are done. Your teacher does not need to do anything for this.', syncOk: 'Sharing: connected.', syncBad: 'Sharing does not work right now: choose No, play on and count by show of hands.', syncWait: 'Sharing: connecting ...', typedNote: 'Pupils who type the class code get no notice when the time is up. With the QR code they do.', repMailBtn: 'Mail myself the report link', repMailSubj: x => `Class report: ${x}`, repMailBody: (x, u) => `The class report of ${x}:\n${u}\n\nThe report only shows numbers for the whole class, without names.`, verLine: v => `Lesson version ${v}.`, verChanges: 'What has changed?', vsVer: v => `Lesson version: ${v}`, fbSecond: 'What do you need to teach this lesson a second time?', fbSecondOpts: [['', 'Choose (optional)'], ['niets', 'Nothing, I can do it again as it is'], ['tijd', 'More time in the timetable'], ['ict', 'Laptops or wifi that work'], ['aanpassing', 'A change for my class or subject'], ['akkoord', 'Approval from my department or management'], ['anders', 'Something else']], fbColleague: 'Who else at your school would want to use this?', fbColleagueOpts: [['', 'Choose (optional)'], ['mentoren', 'Other mentors'], ['vak', 'Colleagues in my subject'], ['lob', 'The careers coordinator'], ['sectie', 'Another department'], ['niemand', 'Nobody'], ['weetniet', 'I do not know']], codeCheck: c => `Class code ${c}: is this on the board?`, stopNotAll: 'The lock only opens when you have done every room. Tap the button below to go on.', roomsDone: (k, n) => `You did ${k} of the ${n} rooms.`, swap: 'Swap now: who reads out, who taps?', quickH: 'Done early?', quickNote: 'Write your answer down together. Your teacher will discuss it.', quickTH: 'Done early? (for pairs that are finished)', quickQ: 'Question:', quickA: 'Answer:', fbDecOpts: [['', 'Choose (optional)'], ['teamleider', 'Team leader'], ['sectie', 'Department'], ['directie', 'School management'], ['ict', 'ICT'], ['weetniet', 'Do not know']],
+    fbWhere: 'Your feedback goes to Escape 18, separate from your choice about the class answers. E-mail addresses and phone numbers are removed. The text in the text boxes is deleted 90 days after receipt.', fbSend: 'Send feedback', fbNeeNote: 'You chose No for sharing. Your feedback only goes to Escape 18 if you confirm below. The class code of this class goes with it.', fbNeeOk: 'Yes, send my feedback to Escape 18.', fbNeeErr: 'You chose No for sharing. Tick the box if your feedback may still go to Escape 18.', fbPay: 'Would your school pay something for extras (class reports, impact report, priority for new lessons)? (optional)', fbPay150: '€150 a year', fbPay300: '€300 a year', fbPayNiet: 'No', fbPayWeet: 'Don\'t know', gateLead: 'Tap Show where it is and read that part well. Then you can see the right answer.', gateNoSpot: 'Read the rules and the document again. Then you can see the right answer.', gateFirst: 'First tap Show where it is.', gateWait: 'Read first. In 8 seconds you can see the answer.', gateShow: 'Show the right answer', gotDigit: 'found', ctlTag: '(control question on another topic, not scored. Give this answer only after the look-back.)', ctlPupil: '(extra question, not scored)', pStopLead2: 'Time is up. Go on to the end check.', pStopLead2NoCheck: 'Time is up. Go on to the end screen.', ctlLine: (a, b) => `Extra question (not part of this lesson): before ${a == null ? '-' : a ? 'right' : 'wrong'}, after ${b == null ? '-' : b ? 'right' : 'wrong'}. Your teacher tells you the answer later.`, strookH: 'For the class count', strookLine: (a, b, x, y) => `Lesson questions before: 3 or 4 right: ${a ? 'yes' : 'no'}. After: ${b ? 'yes' : 'no'}.` + (x == null && y == null ? '' : ` Extra question before: ${x ? 'right' : 'wrong'}. After: ${y ? 'right' : 'wrong'}.`), hardQ: 'What was hardest?', hardOpt: '(you may skip this)', hards: { uitleg: 'The task was not clear', regels: 'The rules or laws themselves', rekenen: 'The sums', samen: 'Working together on one screen', techniek: 'The laptop or the internet', niets: 'Nothing, it was easy' }, buddy: 'Tell your partner one thing you will remember.', pfbDone: 'Your answers are done. Your teacher does not need to do anything for this.', syncOk: 'Sharing: connected.', syncBad: 'Sharing does not work right now: choose No, play on and count by show of hands.', syncWait: 'Sharing: connecting ...', typedNote: 'Pupils get no notice when the time is up. Say it yourself: stop, and tap We stop.', repMailBtn: 'Mail myself the report link', repMailSubj: x => `Class report: ${x}`, repMailBody: (x, u) => `The class report of ${x}:\n${u}\n\nThe report only shows numbers for the whole class, without names.`, verLine: v => `Lesson version ${v}.`, verChanges: 'What has changed?', vsVer: v => `Lesson version: ${v}`, fbSecond: 'What do you need to teach this lesson a second time?', fbSecondOpts: [['', 'Choose (optional)'], ['niets', 'Nothing, I can do it again as it is'], ['tijd', 'More time in the timetable'], ['ict', 'Laptops or wifi that work'], ['aanpassing', 'A change for my class or subject'], ['akkoord', 'Approval from my department or management'], ['anders', 'Something else']], fbColleague: 'Who else at your school would want to use this?', fbColleagueOpts: [['', 'Choose (optional)'], ['mentoren', 'Other mentors'], ['vak', 'Colleagues in my subject'], ['lob', 'The careers coordinator'], ['sectie', 'Another department'], ['niemand', 'Nobody'], ['weetniet', 'I do not know']], codeCheck: c => `Class code ${c}: is this on the board?`, stopNotAll: 'The lock only opens when you have done every room. Tap the button below to go on.', roomsDone: (k, n) => `You did ${k} of the ${n} rooms.`, swap: 'Swap now: who reads out, who taps?', quickH: 'Done early?', quickNote: 'Write your answer down together. Your teacher will discuss it.', quickTH: 'Done early? (for pairs that are finished)', quickQ: 'Question:', quickA: 'Answer:', fbDecOpts: [['', 'Choose (optional)'], ['teamleider', 'Team leader'], ['sectie', 'Department'], ['directie', 'School management'], ['ict', 'ICT'], ['weetniet', 'Do not know']],
     fbDecider: 'Who decides that at your school? (optional)', fbDeciderNote: 'Choose a role. No name is stored.', fbQuote: 'Olivier may ask me later by e-mail whether he may use a sentence of mine. This is not yet permission to publish anything.', fbShare: 'Do you know a colleague who might find this useful? Share the lesson:', fbShareLink: 'E-mail the lesson to a colleague', fbShareSubj: L => 'Free lesson: ' + L, fbShareBody: (L, u) => 'Maybe something for your class: ' + L + ', a free lesson by Escape 18. Pupils do not need an account.\n\n' + u, fbSent: '<b>Thank you!</b> Your feedback is being sent to Escape 18.', fbOffline: '<b>You are offline.</b> Your feedback will be sent as soon as you are back online.', radioHint: 'Choose with the arrow keys or click.',
     sheetTitle: t => t + ': answer sheet', sheetCode: c => `Escape 18. Code of the lock: <b>${c}</b>`, colAns: 'Answer', colWhy: 'Why', chkHead: 'Start and end check',
-    classCode: 'Class code', newCode: 'New class code (new class)', startLesson: 'Start the lesson', startNote: 'Tap Start the lesson. Then you see the class code, the short link and a QR code for the pupils.', audMore: 'More about this lesson',
+    classCode: 'Class code', newCode: 'New class code (new class)', lookQ: 'Looking around first?', lookLes: 'Read the lesson page', lookRest: 'or try the pupil screen. Only tap Start the lesson in class.', startLesson: 'Start the lesson', startNote: 'Tap Start the lesson. Then you see the class code, the short link and a QR code for the pupils.', audMore: 'More about this lesson',
     toPupil: 'Go to the pupil screen', tSub: (m, lv) => `Escape 18 · ${lv || 'havo and vwo'} · pairs · ${m} minutes`, startTitle: 'How to start',
     steps: ['Go to the short link above.', 'Type in the class code.', 'Play in pairs on one screen and tap Start.'],
     planH: 'Lesson plan', goal: 'Aim:', colMin: 'Min', colWhat: 'What', colHow: 'How', colLessonMin: 'Lesson minute', colDur: 'Length', planRange: (a, b) => `${a} to ${b}`, planDur: n => `${n} min`, planMoment: 'moment', planTotal: n => `Total: ${n} minutes.`, tipH: 'Tip for the teacher', careH: 'Take care', careTop: n => `Take care (${n} ${n === 1 ? 'point' : 'points'})`, needs: 'You need:', print: 'Print the answer sheet', discussH: 'Discussion per room', core: 'Key point',
@@ -991,7 +1403,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     noscript: 'This lesson only works with JavaScript turned on.',
     keyWarn: 'Do not show on the board', keyWarnLong: 'Do not show on the board. Only open this on your own screen, or when the board is off.', allAnswersH: 'All answers and the lock code',
     formN: f => 'Form ' + f, perRoomH: 'Per room: key point and answers', withinCard: w => `I will do that within ${w}.`,
-    stopBtn: 'Stop the escape', stopUndo: 'Go on with the escape', stopH: 'The escape has stopped',
+    stopBtn: 'Stop the escape', stopUndo: 'Go on with the escape', stopNote: 'The pupils\' screens do not stop by themselves. Say: tap We stop.', stopH: 'The escape has stopped',
     stopBoard: ['Tap We stop, at the bottom of your screen.', 'Do you have all the digits? Type them in. If not: tap Go to the end check.', 'Then do the end check and your plan.'],
     stopBoardNoCheck: ['Tap We stop, at the bottom of your screen.', 'Do you have all the digits? Type them in. If not: tap Go to the end screen.', 'Then make your plan.'],
     stopTeacher: 'Do not read out the code of the lock, or a next class can open the lock without playing.',
@@ -1003,6 +1415,17 @@ window.E18_LESSON=@@E18_LESSON@@;
     resumeH: 'You were already playing', resumeText: w => `This device has an escape that is not finished: ${w}. Go on where you were, or start again.`, resumeGo: 'Go on where you were', resumeNo: 'Start again',
     resumeAtCheckStart: 'at the start check', resumeAtCheckEnd: 'at the end check', resumeAtLock: 'at the lock', resumeAtRoom: (n, x) => `in room ${n}, ${x}`, resumeAtQ: (n, x, q) => `in room ${n}, ${x}, question ${q}`,
     openLead: 'Well done! The end check comes next.',
+    accRules: s => ['Play in pairs on one screen. Talk about every question.', 'Right first time? Then you get a star. More stars give a higher rank: bronze, silver or gold.', `Wrong? First read the rule for ${s} seconds. Then you choose again.`, 'Stuck? Take a hint. A hint costs the star. Speed does not count: your teacher keeps the time.', 'Every room gives you a digit. Write it down. With all the digits you open the lock.'],
+    accProjRules: s => ['Play in pairs on one screen.', 'Right first time? Then you get a star.', `Wrong? Read for ${s} seconds first, then choose again.`, 'Stuck? Take a hint. It costs the star.', 'Write down every digit.'],
+    accOf: (a, b) => `${a} of ${b}`, accStarsSub: 'right first time', accStarsSr: (a, b) => `Stars: ${a} of ${b} questions right first time.`,
+    accStarGot: 'One more star!', accHintCost: 'A hint costs the star of this question.', accSpotCost: 'This counts as a hint.',
+    accRead: s => 'First read the rule.', accReadGo: 'Choose again now.',
+    accRankKicker: 'Escape 18 · lock cracked', accRankH: 'Rank', accRank: { goud: 'Gold', zilver: 'Silver', brons: 'Bronze' },
+    accRankLine: (a, b) => `${a} of ${b} right first time`, accRankLineStop: (a, b) => `${a} of ${b} questions done right first time`,
+    accRankKey: (g, z) => `Gold from ${g} stars, silver from ${z}, else bronze.`,
+    accOpenLead: 'Show your card to your teacher. Then you do the end check.', accRankSay: (k, a, b) => `Your rank is ${k}, with ${a} of ${b} questions right first time.`,
+    accStuck: s => ['Point to the Hint button at the question. A hint costs the star of that question.', `Wrong? The pair gets a tip and reads for ${s} seconds first. Then it chooses again. Show where it is points to the spot and counts as a hint.`, 'Wrong again? Then the pair first reads the spot; after 8 seconds it can see the right answer, with an explanation.', 'Do not put the answers on the board. They are on your printed answer sheet.'],
+    accProjAfter: 'End check, then Done early?', accProjNote: m => `Guide time: ${m} minutes per room. Then the end check and the question Done early? on the end screen. The class timer keeps running. Esc takes you back to the teacher screen.`,
     keyGate: 'This is for the teacher. Do not show it to pupils.', keyGateBtn: 'I am the teacher: show the answers', keyGateLabel: 'For the teacher only',
     loading: 'Loading…',
     resH: 'Class results', resWait: 'Loading class results...', resStart: (n, title) => `Start with room ${n}, ${title}: fewest pairs got it right first time there.`,
@@ -1078,7 +1501,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       whoH: 'Who is responsible', who: 'Olivier Runge, for Escape 18. Escape 18 began as a student project by team Klaar voor Later (Erasmus University Rotterdam). Olivier Runge now continues it as a free test version, not a company.',
       storedH: 'What Escape 18 keeps', colWhat: 'What', colWhen: 'When', colData: 'Which data',
       rows: [['Lesson start', 'The teacher starts the lesson', 'Which lesson it is, how many rooms it has and in which language.'], ['Start', 'A pair starts', 'That a pair starts, which version of the lesson and in which language.'],
-        ['Start and end check', 'After the check', 'Which version of the check (A or B), which questions were right and how many, for example 2 of 3. For the start check also whether everything was already right. For the end check, per question, how sure the pair was: a guess, a bit or very sure. The pair only taps this if it wants to.'], ['Answer', 'After each question', 'Which answer the pair chose first (a letter or a number), whether it was right first time, how often they tried, whether they took a hint and how many seconds the question took.'],
+        ['Start and end check', 'After the check', 'Which version of the check (A or B), which questions were right and how many, for example 2 of 3. For the start check also whether everything was already right. For the end check, per question, how sure the pair was: a guess, a bit or very sure. The pair only taps this if it wants to.'], ['Answer', 'After each question', 'Which answer the pair chose first: a letter, a number or a short list of codes. For sorting that is the chosen box per line, for spotting errors the lines that were tapped. It never contains typed text. Also whether it was right first time, how often they tried, whether they took a hint and how many seconds the question took.'],
         ['Room', 'After each room', 'How many seconds the room took.'], ['Lock', 'At the lock', 'Whether the lock opened and after how many seconds.'],
         ['Opinion', 'At the end, if the pair wants to', 'Two taps from 1 to 5: how much fun the lesson was and how much they learned. If the pair wants, also one tap: which topic it would like a lesson about next, chosen from a fixed list.'], ['End', 'At the end', 'How long the escape took.'],
         ['Teacher feedback', 'When the teacher sends the form', 'Whether you would teach the lesson again, how much you used, the number of pupils, the number of minutes, what worked and what you would change, what you need for a second lesson and who else at your school might use it (two choice lists, a role and never a name), and whether Olivier may ask you later to use a sentence. What worked and what you would change you write yourself, without names. E-mail addresses and phone numbers in your text are removed automatically. The text in the text boxes is deleted automatically 90 days after receipt.'],
@@ -1101,51 +1524,51 @@ window.E18_LESSON=@@E18_LESSON@@;
     consentChoice: 'Diese Lektion sendet nichts: keine Antworten, keine Namen.',
     checkEndLeadB: 'Jetzt noch ein paar andere Fragen. Danach seht ihr, was ihr vorher und nachher richtig hattet.', colResult: 'Eure Antwort',
     joinType: 'Öffnet diesen kurzen Link auf dem Handy oder Laptop:', joinCode: 'Gebt dann oben den Klassencode ein. Ein QR-Code geht auch.', qrExtra: 'Oder scannt den QR-Code. In diesem Link steckt der Klassencode schon:',
-    shareQ: 'Antworten dieser Klasse ohne Namen an Escape 18 senden?', shareDoubt: 'Im Zweifel: Nein.', shareGain: 'Bei Ja bekommen Sie nach der Lektion einen Klassenbericht ohne Namen.', shareWhat: 'Escape 18 bekäme nur, welche Antworten die Gruppen wählen, wie lange sie brauchen und wie viele Hinweise sie nehmen. Nie Namen.',
+    shareQ: 'Antworten dieser Klasse ohne Namen an Escape 18 senden?', shareDoubt: 'Im Zweifel: Nein.', shareGain: 'Bei Ja bekommen Sie nach der Lektion einen Klassenbericht ohne Namen.', shareWhat: 'Escape 18 bekäme nur, welche Antworten die Teams wählen, wie lange sie brauchen und wie viele Hinweise sie nehmen. Nie Namen.',
     shareNoNote: 'Nein: Aus dieser Klasse wird nichts gesendet.', shareLocked: 'Die Lektion hat begonnen. Wollen Sie etwas ändern? Wählen Sie Neuer Klassencode.',
     chooseFirst: 'Wählen Sie zuerst oben Ja oder Nein. Dann bekommen Sie einen Klassencode, einen Link und einen QR-Code.',
     licenceA: 'Lehrmaterial: ', licenceName: 'CC BY-NC-SA 4.0', licenceB: '. Frei nutzbar und veränderbar, nicht kommerziell, mit Namensnennung.', licenceUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de',
     disclaimer: (c, v) => `Lehrmaterial, keine Finanz- oder Rechtsberatung. Beträge geprüft am ${c}; nach dem ${v} können sie sich ändern.`,
     outdated: 'Achtung: Manche Beträge sind vielleicht nicht mehr aktuell.',
-    paperBtn: 'Räume auf Papier (Lernende)', paperKeyBtn: 'Lösungen (Lehrkraft)', paperNote: 'Keine Geräte? Drucken Sie Räume auf Papier (Lernende): die Räume und Fragen für die Gruppen, ohne Lösungen und ohne Code. Drucken Sie Lösungen (Lehrkraft) einmal für sich. Auf Papier gibt es nach einer falschen Antwort keinen Tipp: Gehen Sie herum. Auf Papier wird nichts gesendet.', paperKeyH: 'Lösungen je Raum', paperKeyWarn: 'Nur für die Lehrkraft. Diese Seite nicht austeilen.', paperKeyCode: 'Code des Schlosses',
-    paperIntro: 'Arbeitet in Gruppen. Lest die Dokumente, kreuzt die Antwort an und schreibt in jedem Raum die Ziffer auf. Eure Lehrkraft hat die Lösungen.', paperAnswer: 'Antwort:', paperMulti: 'Kreuzt alle richtigen Antworten an.',
+    paperBtn: 'Fälle auf Papier (Lernende)', paperKeyBtn: 'Lösungen (Lehrkraft)', paperNote: 'Keine Geräte? Drucken Sie Fälle auf Papier (Lernende): die Fälle und Fragen für die Teams, ohne Lösungen und ohne Code. Drucken Sie Lösungen (Lehrkraft) einmal für sich. Auf Papier gibt es nach einer falschen Antwort keinen Tipp: Gehen Sie herum. Auf Papier wird nichts gesendet.', paperKeyH: 'Lösungen je Fall', paperKeyWarn: 'Nur für die Lehrkraft. Diese Seite nicht austeilen.', paperKeyCode: 'Code des Aktenschranks',
+    paperIntro: 'Arbeitet zu zweit. Lest die Dokumente, kreuzt die Antwort an und schreibt in jedem Fall die Ziffer auf. Eure Lehrkraft hat die Lösungen.', paperAnswer: 'Antwort:', paperMulti: 'Kreuzt alle richtigen Antworten an.',
 
     notTranslated: 'Diese Lektion ist noch nicht übersetzt. Die Aufgaben sind auf Niederländisch.',
     kind: { letter: 'Brief', table: 'Übersicht', chat: 'Nachrichten', listing: 'Anzeige', contract: 'Vertrag' },
     hardWords: 'Schwierige Wörter', letterFrom: f => 'Brief von ' + f, chatFrom: f => 'Nachrichten von ' + f, listingOf: f => 'Anzeige: ' + f, me: 'Du',
-    notYet: 'noch nicht', digitsLabel: 'Ziffern für das Schloss',
-    hudLock: 'Das Schloss', allDone: 'Alle Räume geschafft', roomOf: (i, n) => `Raum ${i} von ${n}`,
+    notYet: 'noch nicht', digitsLabel: 'Ziffern für den Aktenschrank',
+    hudLock: 'Der Aktenschrank', allDone: 'Alle Fälle gelöst', roomOf: (i, n) => `Fall ${i} von ${n}`,
     consent: 'Escape 18 speichert nur, welche Antworten die Klasse wählt, nie Namen.', privacyMore: 'Datenschutz (Entwurf)',
     klasIs: 'Klasse', klasLabel: 'Klassencode', klasHelp: 'Er steht an der Tafel. Kein Code? Lasst das Feld leer.', klasErr: 'Dieser Code stimmt nicht. Schaut noch einmal an die Tafel oder lasst das Feld leer.',
-    eyebrowStart: (n, m) => `Escape 18 · ${n} Räume · etwa ${m} Minuten`, roomsList: 'Die Räume', lockItem: n => `Das Schloss mit ${n} Ziffern`,
-    howTitle: 'So geht es', rules: ['Spielt in eurer Gruppe an einem Bildschirm. Sprecht über jede Frage.', 'Falsch? Ihr bekommt einen Tipp und versucht es noch einmal.', 'Es zählt, wie viele Fragen ihr beim ersten Versuch richtig habt. Tempo zählt nicht.', 'Lest in Ruhe, eure Lehrkraft achtet auf die Zeit. Ihr kommt nicht weiter? Nehmt einen Hinweis.', 'Jeder Raum gibt euch eine Ziffer. Schreibt sie auf. Mit allen Ziffern öffnet ihr das Schloss.'],
+    eyebrowStart: (n, m) => `Escape 18 · ${n} Fälle · etwa ${m} Minuten`, roomsList: 'Die Fälle', lockItem: n => `Der Aktenschrank mit ${n} Ziffern`,
+    howTitle: 'So geht es', rules: ['Spielt zu zweit an einem Bildschirm. Sprecht über jede Frage.', 'Falsch? Ihr bekommt einen Tipp und versucht es noch einmal.', 'Es zählt, wie viele Fragen ihr beim ersten Versuch richtig habt. Tempo zählt nicht.', 'Lest in Ruhe, eure Lehrkraft achtet auf die Zeit. Ihr kommt nicht weiter? Nehmt einen Hinweis.', 'Jeder Fall gibt euch eine Ziffer. Schreibt sie auf. Mit allen Ziffern öffnet ihr den Aktenschrank.'],
     start: 'Start', forTeacher: 'Für die Lehrkraft', teacherHint: 'Lehrkraft? Öffnen Sie den Link für Lehrkräfte.',
     checkStart: 'Startcheck', checkEnd: 'Endcheck', checkStartH: 'Was wisst ihr schon?', checkEndH: 'Was wisst ihr jetzt?',
-    checkStartLead: 'Beantwortet diese Fragen zusammen, bevor ihr in die Räume geht. Ihr seht noch nicht, was richtig ist. Ratet einfach.', checkEndLead: 'Dieselben Fragen wie am Anfang, in anderer Reihenfolge. Danach seht ihr, was ihr vorher und nachher richtig hattet.',
+    checkStartLead: 'Beantwortet diese Fragen zusammen, bevor ihr die Fälle löst. Ihr seht noch nicht, was richtig ist. Ratet einfach.', checkEndLead: 'Dieselben Fragen wie am Anfang, in anderer Reihenfolge. Danach seht ihr, was ihr vorher und nachher richtig hattet.',
     chkErr: 'Wählt bei jeder Frage eine Antwort.', done: 'Fertig',
-    roomN: i => 'Raum ' + i, firstQ: 'Zur ersten Frage', qOf: (i, n) => `Frage ${i} von ${n}`,
-    good: 'Richtig!', goodNow: 'Jetzt richtig!', rightAns: 'Die richtige Antwort', nextQ: 'Nächste Frage', toDigit: 'Zur Ziffer dieses Raums',
-    notGood: 'Noch nicht richtig.', showSpot: 'Zeig, wo es steht', toDocs: n => n === 1 ? 'Zum Dokument' : 'Zu den Dokumenten', toQ: 'Zurück zur Frage', introAgain: 'Die Einleitung dieses Raums noch einmal lesen', rulesH: 'Regeln', ruleH: 'Regel', ruleN: n => `Regel ${n}:`, tableScroll: x => `${x} (seitlich scrollen für die ganze Tabelle)`,
+    roomN: i => 'Fall ' + i, firstQ: 'Zur ersten Frage', qOf: (i, n) => `Frage ${i} von ${n}`,
+    good: 'Richtig!', goodNow: 'Jetzt richtig!', rightAns: 'Die richtige Antwort', nextQ: 'Nächste Frage', toDigit: 'Zur Ziffer dieses Falls',
+    notGood: 'Noch nicht richtig.', showSpot: 'Zeig, wo es steht', toDocs: n => n === 1 ? 'Zum Dokument' : 'Zu den Dokumenten', toQ: 'Zurück zur Frage', introAgain: 'Die Einleitung dieses Falls noch einmal lesen', rulesH: 'Regeln', ruleH: 'Regel', ruleN: n => `Regel ${n}:`, tableScroll: x => `${x} (seitlich scrollen für die ganze Tabelle)`,
     ansSheetH: 'Lösungsblatt', hint: 'Hinweis:', hintBtn: 'Hinweis', tried: 'Schon versucht: ',
     answers: 'Antworten', answersMulti: 'Antworten, wählt mehr als eine', multiErr: 'Wählt zuerst eine oder mehrere Antworten.', check: 'Prüfen', and: ' und ',
     yourAnswer: 'Eure Antwort', inUnit: u => ` (in ${u})`, numErr: 'Gebt nur eine Zahl ein, zum Beispiel 1250 oder 12,50.',
-    found: 'Geschafft!', thisDigit: 'Das ist die Ziffer', writeDown: 'Schreibt auf:', remember: 'Das nehmt ihr mit', toLock: 'Zum Schloss', nextRoom: 'Zum nächsten Raum',
-    clueRetry: 'Lest den Hinweis noch einmal und schaut in die Dokumente.', yourDigits: 'Eure Ziffern', yourDigit: 'Eure Ziffer', digitOnly: n => n > 1 ? `Gebt nur die ${n} Ziffern ein.` : 'Gebt nur die Ziffer ein.', roomDone: 'Raum geschafft!',
-    clueLead: n => n > 1 ? `Eure ${n} Ziffern für das Schloss sind ` : 'Eure Ziffer für das Schloss ist ',
-    lockTitle: 'Öffnet das Schloss', lockIntro: 'Schreibt die Ziffern der Räume in eine Reihe, in der Reihenfolge der Räume.', digitN: i => 'Ziffer ' + i, lockGroup: 'Code des Schlosses',
-    lockErr: 'Das ist nicht der Code. Prüft jede Ziffer.', lockOpen: 'Schloss öffnen', lockFound: 'Das sind die Ziffern je Raum:',
-    roomItem: (i, t) => `Raum ${i}: ${t}`, nDigits: n => n > 1 ? n + ' Ziffern' : '1 Ziffer',
-    won: 'Das Schloss ist offen!', statHints: 'Hinweise', statFirst: 'Beim ersten Versuch richtig', statFirstNote: 'ohne Hinweis', statFirstOf: (a, b) => `${a} von ${b} Fragen gelöst`,
+    found: 'Geschafft!', thisDigit: 'Das ist die Ziffer', writeDown: 'Schreibt auf:', remember: 'Das nehmt ihr mit', toLock: 'Zum Aktenschrank', nextRoom: 'Zum nächsten Fall',
+    clueRetry: 'Lest den Hinweis noch einmal und schaut in die Dokumente.', yourDigits: 'Eure Ziffern', yourDigit: 'Eure Ziffer', digitOnly: n => n > 1 ? `Gebt nur die ${n} Ziffern ein.` : 'Gebt nur die Ziffer ein.', roomDone: 'Fall gelöst!',
+    clueLead: n => n > 1 ? `Eure ${n} Ziffern für den Aktenschrank sind ` : 'Eure Ziffer für den Aktenschrank ist ',
+    lockTitle: 'Öffnet den Aktenschrank', lockIntro: 'Schreibt die Ziffern der Fälle in eine Reihe, in der Reihenfolge der Fälle.', digitN: i => 'Ziffer ' + i, lockGroup: 'Code des Aktenschranks',
+    lockErr: 'Das ist nicht der Code. Prüft jede Ziffer.', lockOpen: 'Schrank öffnen', lockFound: 'Das sind die Ziffern je Fall:',
+    roomItem: (i, t) => `Fall ${i}: ${t}`, nDigits: n => n > 1 ? n + ' Ziffern' : '1 Ziffer',
+    won: 'Der Schrank ist offen!', statHints: 'Hinweise', statFirst: 'Beim ersten Versuch richtig', statFirstNote: 'ohne Hinweis', statFirstOf: (a, b) => `${a} von ${b} Fragen gelöst`,
     chkTitle: 'Euer Start- und Endcheck', beforeAfter: (a, b, c, d) => `Vorher: <b>${a} von ${b}</b> richtig. Nachher: <b>${c} von ${d}</b> richtig.`,
     colQ: 'Frage', colRight: 'Richtige Antwort', colBefore: 'Vorher', colAfter: 'Nachher', ok: 'richtig', wrong: 'falsch',
-    takeTitle: 'Das nehmt ihr mit', talkTitle: 'Sprecht in eurer Gruppe darüber', planTitle: 'Mein Plan', planIntro: 'Jede Person wählt einen Moment und was sie dann tut. Du musst deinen Plan niemandem zeigen.',
+    takeTitle: 'Das nehmt ihr mit', talkTitle: 'Sprecht im Team darüber', planTitle: 'Mein Plan', planIntro: 'Jede Person wählt einen Moment und was sie dann tut. Du musst deinen Plan niemandem zeigen.',
     planCard: (w, t) => `Wenn ${w}, dann ${t}.`, planNote: 'Dieser Plan bleibt nur auf diesem Bildschirm. Er wird nicht gesendet und nicht gespeichert. Mach ein Foto oder drucke ihn, wenn du ihn behalten willst.',
     printPlan: 'Meinen Plan drucken', planAgain: 'Noch einen Plan machen', when: 'Wenn ...', then: 'dann ...', own: 'Oder schreib selbst, was du tust', ownHelp: 'Das bleibt auf diesem Gerät. Es wird nirgendwohin gesendet.',
     planErr: 'Wähle ein „Wenn“ und ein „dann“ oder schreib selbst, was du tust.', makePlan: 'Meinen Plan machen',
-    detailH: 'Hintergrund und Quellen zu diesem Raum', faqH: 'Häufige Fragen', mboAsk: 'Fragen Sie die Klasse:', mboSrc: 'Quellen:',
+    detailH: 'Hintergrund und Quellen zu diesem Fall', faqH: 'Häufige Fragen', mboAsk: 'Fragen Sie die Klasse:', mboSrc: 'Quellen:',
     slipTitle: 'Mein nächster Schritt', slipBtn: 'Zettel drucken',
     revealH: 'So kommst du in diesen Beruf', bbBtn: 'Berufsblatt drucken', bbTitle: 'Berufsblatt',
-    bbNote: label => `Gruppen auf Papier? ${label}: ein A4-Blatt je Gruppe. Es zeigt nach jedem Raum, welcher Beruf es war und wie man dorthin kommt. Nichts wird gespeichert oder gesendet.`,
+    bbNote: label => `Teams auf Papier? ${label}: ein A4-Blatt je Team. Es zeigt nach jedem Fall, welcher Beruf es war und wie man dorthin kommt. Nichts wird gespeichert oder gesendet.`,
     slipNote1: (label, copies) => `${label}: einer je A4-Seite. Wählen Sie beim Drucken die Zahl der Kopien: für 30 Lernende ${copies}. Nichts wird gespeichert oder gesendet.`,
     hideKernH: 'Nicht an der Tafel zeigen: Beruf und Weg',
     slipNote: (n, copies) => `Eine A4-Seite mit ${n} ${n === 1 ? 'Zettel' : 'Zetteln'} und Schnittlinien. Wählen Sie beim Drucken die Zahl der Kopien: für 30 Lernende ${copies}. Nichts wird gespeichert oder gesendet.`,
@@ -1157,47 +1580,47 @@ window.E18_LESSON=@@E18_LESSON@@;
     fileNote: 'Das ist eine Datei auf diesem Computer, keine Webadresse. Ein QR-Code geht nur mit einer Webadresse. Die Lernenden öffnen die Lektion dann selbst und geben den Klassencode ein.',
     shareLine: 'Ergebnisse ohne Namen an Escape 18 senden: ', on: 'an', off: 'aus', privacy: 'Datenschutz (englisch)',
     shareNoConfig: 'Diese Lektion sendet nichts: keine Antworten, keine Namen, keine Rückmeldungen. Es gibt keine Konten, keine Cookies und keine Skripte von Dritten.', shareOffNote: 'Aus: Der Klassencode bleibt, aber aus dieser Klasse wird nichts gesendet. Der Link für Lernende endet jetzt auf &log=0.',
-    digitForLock: 'Ziffer für das Schloss',
-    paperDigit: (k, n) => n === 1 ? `Ziffer ${k} des Schlosses` : n === 2 ? `Ziffern ${k} und ${k + 1} des Schlosses` : `Ziffern ${k} bis ${k + n - 1} des Schlosses`,
+    digitForLock: 'Ziffer für den Aktenschrank',
+    paperDigit: (k, n) => n === 1 ? `Ziffer ${k} des Aktenschranks` : n === 2 ? `Ziffern ${k} und ${k + 1} des Aktenschranks` : `Ziffern ${k} bis ${k + n - 1} des Aktenschranks`,
     paperClue: x => x.replace(/^Das \d+\. Zeichen:\s+/, '').replace(/(^|[.?!]\s+)Gebt ([^.?!]+) ein\.\s*$/, '$1Schreibt $2 auf:'),
     timer: 'Klassen-Timer', chooseTime: 'Zeit wählen', min: d => d + ' Min.', pause: 'Pause', resume: 'Weiter', startTimer: 'Timer starten', reset: 'Zurücksetzen',
     fbH: 'Wie lief die Lektion?', fbLead: 'Füllen Sie das nach der Lektion aus. Es hilft, Escape 18 besser zu machen. Es dauert etwa eine Minute. Nur die ersten zwei Fragen sind Pflicht.', fbAgain: 'Würden Sie diese Lektion noch einmal halten?', fbJa: 'Ja', fbTwijfel: 'Weiß nicht', fbNee: 'Nein',
     fbUsed: 'Wie viel von der Lektion haben Sie genutzt?', fbHeel: 'Die ganze Lektion', fbKort: 'Eine kurze Fassung', fbDeels: 'Einen Teil', fbPupils: 'Zahl der Lernenden (freiwillig)', fbMinutes: 'Wie viele Minuten hat die Lektion gedauert? (freiwillig)',
     noNames: 'Nennen Sie keine Lernenden und keine Kolleginnen oder Kollegen.', fbWorked: 'Was hat gut funktioniert?', fbNotworked: 'Was würden Sie nächstes Mal anders machen?', max500: 'Höchstens 500 Zeichen.',
     fbErr: 'Füllen Sie die ersten zwei Fragen aus: noch einmal halten und wie viel genutzt.', sendNoConfig: 'Diese Fassung sendet nichts. Das Formular ist darum ausgeschaltet.',
-    fbWhere: 'Ihre Rückmeldung geht an Escape 18. E-Mail-Adressen und Telefonnummern werden entfernt. Der Text in den Textfeldern wird 90 Tage nach Eingang gelöscht.', fbSend: 'Rückmeldung senden', fbNeeNote: 'Sie haben beim Senden Nein gewählt. Ihre Rückmeldung geht nur an Escape 18, wenn Sie das unten bestätigen. Der Klassencode dieser Klasse geht mit.', fbNeeOk: 'Ja, meine Rückmeldung an Escape 18 senden.', fbNeeErr: 'Sie haben beim Senden Nein gewählt. Kreuzen Sie das Feld an, wenn Ihre Rückmeldung trotzdem an Escape 18 gehen darf.', fbPay: 'Würde Ihre Schule für Extras etwas bezahlen? (freiwillig)', fbPay150: '150 € im Jahr', fbPay300: '300 € im Jahr', fbPayNiet: 'Nein', fbPayWeet: 'Weiß nicht', gateLead: 'Tippt auf Zeig, wo es steht, und lest diese Stelle gut. Dann seht ihr die richtige Antwort.', gateNoSpot: 'Lest die Regeln und das Dokument noch einmal. Dann seht ihr die richtige Antwort.', gateFirst: 'Tippt zuerst auf Zeig, wo es steht.', gateWait: 'Erst lesen. In 8 Sekunden seht ihr die Antwort.', gateShow: 'Richtige Antwort zeigen', gotDigit: 'gefunden', ctlTag: '(Kontrollfrage zu einem anderen Thema, zählt nicht. Diese Antwort erst nach der Nachbesprechung nennen.)', ctlPupil: '(Zusatzfrage, zählt nicht)', pStopLead2: 'Die Zeit ist um. Weiter zum Endcheck.', pStopLead2NoCheck: 'Die Zeit ist um. Weiter zum Schluss.', ctlLine: (a, b) => `Zusatzfrage (nicht Teil dieser Lektion): vorher ${a == null ? '-' : a ? 'richtig' : 'falsch'}, nachher ${b == null ? '-' : b ? 'richtig' : 'falsch'}. Eure Lehrkraft nennt die Antwort später.`, strookH: 'Für die Zählung in der Klasse', strookLine: (a, b, x, y) => `Fragen der Lektion vorher: 3 oder 4 richtig: ${a ? 'ja' : 'nein'}. Nachher: ${b ? 'ja' : 'nein'}.` + (x == null && y == null ? '' : ` Zusatzfrage vorher: ${x ? 'richtig' : 'falsch'}. Nachher: ${y ? 'richtig' : 'falsch'}.`), hardQ: 'Was war am schwierigsten?', hardOpt: '(ihr könnt das überspringen)', hards: { uitleg: 'Die Aufgabe war nicht klar', regels: 'Die Regeln oder Gesetze selbst', rekenen: 'Das Rechnen', samen: 'Zusammen an einem Bildschirm arbeiten', techniek: 'Das Gerät oder das Internet', niets: 'Nichts, es war leicht' }, buddy: 'Sagt euch gegenseitig eine Sache, die ihr euch merkt.', pfbDone: 'Eure Antworten sind fertig. Eure Lehrkraft muss dafür nichts tun.', syncOk: 'Senden: verbunden.', syncBad: 'Senden geht gerade nicht: Wählen Sie Nein, spielen Sie weiter und zählen Sie per Handzeichen.', syncWait: 'Senden: verbinde ...', typedNote: 'Lernende, die den Klassencode eintippen, bekommen keinen Hinweis, wenn die Zeit um ist. Mit dem QR-Code schon.', repMailBtn: 'Link zum Bericht an mich mailen', repMailSubj: x => `Klassenbericht: ${x}`, repMailBody: (x, u) => `Der Klassenbericht von ${x}:\n${u}\n\nDer Bericht zeigt nur Zahlen für die ganze Klasse, ohne Namen.`, verLine: v => `Lektionsversion ${v}.`, verChanges: 'Was hat sich geändert?', vsVer: v => `Lektionsversion: ${v}`, fbSecond: 'Was brauchen Sie, um diese Lektion ein zweites Mal zu halten?', fbSecondOpts: [['', 'Wählen (freiwillig)'], ['niets', 'Nichts, ich kann sie so noch einmal halten'], ['tijd', 'Mehr Zeit im Stundenplan'], ['ict', 'Geräte oder WLAN, die funktionieren'], ['aanpassing', 'Eine Anpassung für meine Klasse oder mein Fach'], ['akkoord', 'Zustimmung von Fachschaft oder Schulleitung'], ['anders', 'Etwas anderes']], fbColleague: 'Wer an Ihrer Schule würde das noch nutzen wollen?', fbColleagueOpts: [['', 'Wählen (freiwillig)'], ['mentoren', 'Andere Klassenleitungen'], ['vak', 'Kolleginnen und Kollegen in meinem Fach'], ['lob', 'Die Berufsorientierung'], ['sectie', 'Eine andere Fachschaft'], ['niemand', 'Niemand'], ['weetniet', 'Weiß ich nicht']], codeCheck: c => `Klassencode ${c}: Steht dieser Code an der Tafel?`, stopNotAll: 'Das Schloss geht erst auf, wenn ihr jeden Raum geschafft habt. Tippt unten auf den Knopf, um weiterzumachen.', roomsDone: (k, n) => `Ihr habt ${k} von ${n} Räumen geschafft.`, swap: 'Jetzt wechseln: Wer liest vor, wer tippt?', quickH: 'Früher fertig?', quickNote: 'Schreibt eure Antwort zusammen auf. Eure Lehrkraft bespricht sie.', quickTH: 'Früher fertig? (für Gruppen, die fertig sind)', quickQ: 'Frage:', quickA: 'Antwort:', fbDecOpts: [['', 'Wählen (freiwillig)'], ['teamleider', 'Bildungsgangleitung'], ['sectie', 'Fachschaft'], ['directie', 'Schulleitung'], ['ict', 'IT'], ['weetniet', 'Weiß ich nicht']],
+    fbWhere: 'Ihre Rückmeldung geht an Escape 18. E-Mail-Adressen und Telefonnummern werden entfernt. Der Text in den Textfeldern wird 90 Tage nach Eingang gelöscht.', fbSend: 'Rückmeldung senden', fbNeeNote: 'Sie haben beim Senden Nein gewählt. Ihre Rückmeldung geht nur an Escape 18, wenn Sie das unten bestätigen. Der Klassencode dieser Klasse geht mit.', fbNeeOk: 'Ja, meine Rückmeldung an Escape 18 senden.', fbNeeErr: 'Sie haben beim Senden Nein gewählt. Kreuzen Sie das Feld an, wenn Ihre Rückmeldung trotzdem an Escape 18 gehen darf.', fbPay: 'Würde Ihre Schule für Extras etwas bezahlen? (freiwillig)', fbPay150: '150 € im Jahr', fbPay300: '300 € im Jahr', fbPayNiet: 'Nein', fbPayWeet: 'Weiß nicht', gateLead: 'Tippt auf Zeig, wo es steht, und lest diese Stelle gut. Dann seht ihr die richtige Antwort.', gateNoSpot: 'Lest die Regeln und das Dokument noch einmal. Dann seht ihr die richtige Antwort.', gateFirst: 'Tippt zuerst auf Zeig, wo es steht.', gateWait: 'Erst lesen. In 8 Sekunden seht ihr die Antwort.', gateShow: 'Richtige Antwort zeigen', gotDigit: 'gefunden', ctlTag: '(Kontrollfrage zu einem anderen Thema, zählt nicht. Diese Antwort erst nach der Nachbesprechung nennen.)', ctlPupil: '(Zusatzfrage, zählt nicht)', pStopLead2: 'Die Zeit ist um. Weiter zum Endcheck.', pStopLead2NoCheck: 'Die Zeit ist um. Weiter zum Schluss.', ctlLine: (a, b) => `Zusatzfrage (nicht Teil dieser Lektion): vorher ${a == null ? '-' : a ? 'richtig' : 'falsch'}, nachher ${b == null ? '-' : b ? 'richtig' : 'falsch'}. Eure Lehrkraft nennt die Antwort später.`, strookH: 'Für die Zählung in der Klasse', strookLine: (a, b, x, y) => `Fragen der Lektion vorher: 3 oder 4 richtig: ${a ? 'ja' : 'nein'}. Nachher: ${b ? 'ja' : 'nein'}.` + (x == null && y == null ? '' : ` Zusatzfrage vorher: ${x ? 'richtig' : 'falsch'}. Nachher: ${y ? 'richtig' : 'falsch'}.`), hardQ: 'Was war am schwierigsten?', hardOpt: '(ihr könnt das überspringen)', hards: { uitleg: 'Die Aufgabe war nicht klar', regels: 'Die Regeln oder Gesetze selbst', rekenen: 'Das Rechnen', samen: 'Zusammen an einem Bildschirm arbeiten', techniek: 'Das Gerät oder das Internet', niets: 'Nichts, es war leicht' }, buddy: 'Sagt euch gegenseitig eine Sache, die ihr euch merkt.', pfbDone: 'Eure Antworten sind fertig. Eure Lehrkraft muss dafür nichts tun.', syncOk: 'Senden: verbunden.', syncBad: 'Senden geht gerade nicht: Wählen Sie Nein, spielen Sie weiter und zählen Sie per Handzeichen.', syncWait: 'Senden: verbinde ...', typedNote: 'Der Bildschirm der Lernenden stoppt bei 00:00 von selbst. Wer später begonnen hat, tippt auf Wir stoppen.', repMailBtn: 'Link zum Bericht an mich mailen', repMailSubj: x => `Klassenbericht: ${x}`, repMailBody: (x, u) => `Der Klassenbericht von ${x}:\n${u}\n\nDer Bericht zeigt nur Zahlen für die ganze Klasse, ohne Namen.`, verLine: v => `Lektionsversion ${v}.`, verChanges: 'Was hat sich geändert?', vsVer: v => `Lektionsversion: ${v}`, fbSecond: 'Was brauchen Sie, um diese Lektion ein zweites Mal zu halten?', fbSecondOpts: [['', 'Wählen (freiwillig)'], ['niets', 'Nichts, ich kann sie so noch einmal halten'], ['tijd', 'Mehr Zeit im Stundenplan'], ['ict', 'Geräte oder WLAN, die funktionieren'], ['aanpassing', 'Eine Anpassung für meine Klasse oder mein Fach'], ['akkoord', 'Zustimmung von Fachschaft oder Schulleitung'], ['anders', 'Etwas anderes']], fbColleague: 'Wer an Ihrer Schule würde das noch nutzen wollen?', fbColleagueOpts: [['', 'Wählen (freiwillig)'], ['mentoren', 'Andere Klassenleitungen'], ['vak', 'Kolleginnen und Kollegen in meinem Fach'], ['lob', 'Die Berufsorientierung'], ['sectie', 'Eine andere Fachschaft'], ['niemand', 'Niemand'], ['weetniet', 'Weiß ich nicht']], codeCheck: c => `Klassencode ${c}: Steht dieser Code an der Tafel?`, stopNotAll: 'Der Aktenschrank geht erst auf, wenn ihr jeden Fall gelöst habt. Tippt unten auf den Knopf, um weiterzumachen.', roomsDone: (k, n) => `Ihr habt ${k} von ${n} Fällen geschafft.`, swap: 'Jetzt wechseln: Wer liest vor, wer tippt?', quickH: 'Früher fertig?', quickNote: 'Schreibt eure Antwort zusammen auf. Eure Lehrkraft bespricht sie.', quickTH: 'Früher fertig? (für Teams, die fertig sind)', quickQ: 'Frage:', quickA: 'Antwort:', fbDecOpts: [['', 'Wählen (freiwillig)'], ['teamleider', 'Bildungsgangleitung'], ['sectie', 'Fachschaft'], ['directie', 'Schulleitung'], ['ict', 'IT'], ['weetniet', 'Weiß ich nicht']],
     fbDecider: 'Wer entscheidet das an Ihrer Schule? (freiwillig)', fbDeciderNote: 'Wählen Sie eine Funktion. Es wird kein Name gespeichert.', fbQuote: 'Olivier darf mich später per E-Mail fragen, ob er einen Satz von mir verwenden darf. Das ist noch keine Erlaubnis, etwas zu veröffentlichen.', fbShare: 'Kennen Sie eine Kollegin oder einen Kollegen, für die das nützlich ist? Teilen Sie die Lektion:', fbShareLink: 'Lektion per E-Mail an eine Kollegin oder einen Kollegen', fbShareSubj: L => 'Kostenlose Lektion: ' + L, fbShareBody: (L, u) => 'Vielleicht etwas für Ihre Klasse: ' + L + ', eine kostenlose Lektion von Escape 18. Die Lernenden brauchen kein Konto.\n\n' + u, fbSent: '<b>Danke!</b> Ihre Rückmeldung wird an Escape 18 gesendet.', fbOffline: '<b>Sie sind offline.</b> Ihre Rückmeldung wird gesendet, sobald Sie wieder online sind.', radioHint: 'Mit den Pfeiltasten wählen oder klicken.',
-    sheetTitle: t => t + ': Lösungsblatt', sheetCode: c => `Escape 18. Code des Schlosses: <b>${c}</b>`, colAns: 'Antwort', colWhy: 'Warum', chkHead: 'Start- und Endcheck',
+    sheetTitle: t => t + ': Lösungsblatt', sheetCode: c => `Escape 18. Code des Aktenschranks: <b>${c}</b>`, colAns: 'Antwort', colWhy: 'Warum', chkHead: 'Start- und Endcheck',
     classCode: 'Klassencode', newCode: 'Neuer Klassencode (neue Klasse)', startLesson: 'Lektion starten', startNote: 'Tippen Sie auf Lektion starten. Dann sehen Sie den Klassencode, den kurzen Link und einen QR-Code für die Lernenden.', audMore: 'Mehr über diese Lektion',
-    toPupil: 'Zum Bildschirm der Lernenden', tSub: (m, lv) => `Escape 18 · ${lv || 'Berufskolleg'} · Gruppen · ${m} Minuten`, startTitle: 'So starten Sie',
-    steps: ['Öffnet den kurzen Link oben.', 'Gebt den Klassencode ein.', 'Spielt in eurer Gruppe an einem Bildschirm und tippt auf Start.'],
-    planH: 'Stundenverlauf', goal: 'Ziel:', colMin: 'Min.', colWhat: 'Was', colHow: 'Wie', colLessonMin: 'Minute', colDur: 'Dauer', planRange: (a, b) => `${a} bis ${b}`, planDur: n => `${n} Min.`, planMoment: 'Moment', planTotal: n => `Gesamt: ${n} Minuten.`, tipH: 'Tipp für die Lehrkraft', careH: 'Achtsam sein', careTop: n => `Achtsam sein (${n} ${n === 1 ? 'Punkt' : 'Punkte'})`, needs: 'Sie brauchen:', print: 'Lösungsblatt drucken', discussH: 'Besprechung je Raum', core: 'Kernpunkt',
-    showAnswers: 'Lösungen zeigen', lockCode: 'Code des Schlosses:', closeH: 'Abschluss', debriefNote: 'Die Gruppen sehen diese Fragen auf ihrem Schlussbildschirm:', teacherTitle: 'Für die Lehrkraft: ',
+    toPupil: 'Zum Bildschirm der Lernenden', tSub: (m, lv) => `Escape 18 · ${lv || 'Berufskolleg'} · Teams · ${m} Minuten`, startTitle: 'So starten Sie',
+    steps: ['Öffnet den kurzen Link oben.', 'Gebt den Klassencode ein.', 'Spielt zu zweit an einem Bildschirm und tippt auf Start.'],
+    planH: 'Stundenverlauf', goal: 'Ziel:', colMin: 'Min.', colWhat: 'Was', colHow: 'Wie', colLessonMin: 'Minute', colDur: 'Dauer', planRange: (a, b) => `${a} bis ${b}`, planDur: n => `${n} Min.`, planMoment: 'Moment', planTotal: n => `Gesamt: ${n} Minuten.`, tipH: 'Tipp für die Lehrkraft', careH: 'Achtsam sein', careTop: n => `Achtsam sein (${n} ${n === 1 ? 'Punkt' : 'Punkte'})`, needs: 'Sie brauchen:', print: 'Lösungsblatt drucken', discussH: 'Besprechung je Fall', core: 'Kernpunkt',
+    showAnswers: 'Lösungen zeigen', lockCode: 'Code des Aktenschranks:', closeH: 'Abschluss', debriefNote: 'Die Teams sehen diese Fragen auf ihrem Schlussbildschirm:', teacherTitle: 'Für die Lehrkraft: ',
     noscript: 'Diese Lektion funktioniert nur mit eingeschaltetem JavaScript.',
-    keyWarn: 'Nicht an der Tafel zeigen', keyWarnLong: 'Nicht an der Tafel zeigen. Öffnen Sie das nur auf Ihrem eigenen Bildschirm oder wenn die Tafel aus ist.', allAnswersH: 'Alle Lösungen und der Code des Schlosses',
-    formN: f => 'Form ' + f, perRoomH: 'Je Raum: Kernpunkt und Lösungen', withinCard: w => `Ich mache das innerhalb von ${w}.`,
+    keyWarn: 'Nicht an der Tafel zeigen', keyWarnLong: 'Nicht an der Tafel zeigen. Öffnen Sie das nur auf Ihrem eigenen Bildschirm oder wenn die Tafel aus ist.', allAnswersH: 'Alle Lösungen und der Code des Aktenschranks',
+    formN: f => 'Form ' + f, perRoomH: 'Je Fall: Kernpunkt und Lösungen', withinCard: w => `Ich mache das innerhalb von ${w}.`,
     stopBtn: 'Escape stoppen', stopUndo: 'Escape fortsetzen', stopH: 'Der Escape ist gestoppt',
     stopBoard: ['Tippt unten auf eurem Bildschirm auf Wir stoppen.', 'Habt ihr alle Ziffern? Gebt sie ein. Wenn nicht: Tippt auf Zum Endcheck.', 'Macht dann den Endcheck und euren Plan.'],
     stopBoardNoCheck: ['Tippt unten auf eurem Bildschirm auf Wir stoppen.', 'Habt ihr alle Ziffern? Gebt sie ein. Wenn nicht: Tippt auf Zum Schluss.', 'Macht dann euren Plan.'],
-    stopTeacher: 'Lesen Sie den Code des Schlosses nicht vor. Sonst kann eine nächste Klasse das Schloss öffnen, ohne zu spielen.',
+    stopTeacher: 'Lesen Sie den Code des Aktenschranks nicht vor. Sonst kann eine nächste Klasse den Schrank öffnen, ohne zu spielen.',
     weStop: 'Wir stoppen', weStopAsk: 'Sagt eure Lehrkraft, dass die Zeit um ist?', weStopSure: 'Seid ihr sicher? Eure Lehrkraft sagt, wann ihr stoppt.', weStopYes: 'Ja, wir stoppen', weStopNo: 'Nein, wir machen weiter', timeUp: 'Die Zeit ist um.', timeUpText: 'Macht in Ruhe fertig. Tippt auf Wir stoppen, wenn eure Lehrkraft es sagt.',
-    pStopH: 'Ihr stoppt den Escape', pStopLead: 'Gut gemacht! Habt ihr alle Ziffern des Schlosses? Dann gebt sie unten ein.',
+    pStopH: 'Ihr stoppt den Escape', pStopLead: 'Gut gemacht! Habt ihr alle Ziffern des Aktenschranks? Dann gebt sie unten ein.',
     pStopSkip: 'Zum Endcheck', pStopSkipNoCheck: 'Zum Schluss', pStopOr: 'Nicht alle Ziffern? Das ist in Ordnung. Macht direkt weiter.', pStopBack: 'Zurück zum Escape',
     wonStop: 'Gut gemacht!', wonStopNote: 'Die Zeit war um, darum habt ihr früher gestoppt. Unten seht ihr, was ihr mitnehmt.',
-    recapH: 'Rückblick: die Fragen dieses Raums',
+    recapH: 'Rückblick: die Fragen dieses Falls',
     resumeH: 'Ihr habt schon gespielt', resumeText: w => `Auf diesem Gerät ist ein Escape noch nicht fertig: ${w}. Macht dort weiter oder startet neu.`, resumeGo: 'Dort weitermachen', resumeNo: 'Neu starten',
-    resumeAtCheckStart: 'beim Startcheck', resumeAtCheckEnd: 'beim Endcheck', resumeAtLock: 'beim Schloss', resumeAtRoom: (n, x) => `in Raum ${n}, ${x}`, resumeAtQ: (n, x, q) => `in Raum ${n}, ${x}, Frage ${q}`,
+    resumeAtCheckStart: 'beim Startcheck', resumeAtCheckEnd: 'beim Endcheck', resumeAtLock: 'beim Aktenschrank', resumeAtRoom: (n, x) => `in Fall ${n}, ${x}`, resumeAtQ: (n, x, q) => `in Fall ${n}, ${x}, Frage ${q}`,
     openLead: 'Gut gemacht! Jetzt kommt der Endcheck.',
     keyGate: 'Das ist für die Lehrkraft. Nicht den Lernenden zeigen.', keyGateBtn: 'Ich bin die Lehrkraft: Lösungen zeigen', keyGateLabel: 'Nur für die Lehrkraft',
     loading: 'Laden …',
-    resH: 'Ergebnisse der Klasse', resWait: 'Ergebnisse der Klasse werden geladen ...', resStart: (n, title) => `Beginnen Sie mit Raum ${n}, ${title}: Dort hatten die wenigsten Gruppen es beim ersten Versuch richtig.`,
-    resDone: (a, b) => `${a == null ? 'Weniger als 3' : a} von ${b} Gruppen fertig.`, resFewRoom: 'Weniger als 3 Gruppen haben diesen Raum begonnen.', resHard: 'Schwierigste Frage:', resHardPct: p => `${p} % hatten sie beim ersten Versuch richtig.`,
-    resWrong: 'Am häufigsten gewählte falsche Antwort:', resWrongN: n => n == null ? '(weniger als 3 Gruppen)' : n === 1 ? '(1 Gruppe)' : `(${n} Gruppen)`, resEmpty: 'Noch keine Antworten.',
+    resH: 'Ergebnisse der Klasse', resWait: 'Ergebnisse der Klasse werden geladen ...', resStart: (n, title) => `Beginnen Sie mit Fall ${n}, ${title}: Dort hatten die wenigsten Teams es beim ersten Versuch richtig.`,
+    resDone: (a, b) => `${a == null ? 'Weniger als 3' : a} von ${b} Teams fertig.`, resFewRoom: 'Weniger als 3 Teams haben diesen Fall begonnen.', resHard: 'Schwierigste Frage:', resHardPct: p => `${p} % hatten sie beim ersten Versuch richtig.`,
+    resWrong: 'Am häufigsten gewählte falsche Antwort:', resWrongN: n => n == null ? '(weniger als 3 Teams)' : n === 1 ? '(1 Team)' : `(${n} Teams)`, resEmpty: 'Noch keine Antworten.',
     resCheck: (s, e, max) => `Startcheck im Schnitt ${s} von ${max}. Endcheck im Schnitt ${e} von ${max}.`,
-    resFoot: time => `Nur die ganze Klasse zusammen, nie je Gruppe. Stand ${time}.`,
-    resFew: 'Noch nicht genug Gruppen für eine Übersicht. Es braucht mindestens 3. Dieser Bildschirm versucht es alle 20 Sekunden neu.',
-    resErr: 'Die Ergebnisse der Klasse lassen sich gerade nicht laden. Nutzen Sie die Fragen unter Besprechung je Raum.',
-    resNo: 'Diese Lektion sendet nichts, darum gibt es keine Ergebnisse der Klasse. Nutzen Sie die Fragen unter Besprechung je Raum.',
+    resFoot: time => `Nur die ganze Klasse zusammen, nie je Team. Stand ${time}.`,
+    resFew: 'Noch nicht genug Teams für eine Übersicht. Es braucht mindestens 3. Dieser Bildschirm versucht es alle 20 Sekunden neu.',
+    resErr: 'Die Ergebnisse der Klasse lassen sich gerade nicht laden. Nutzen Sie die Fragen unter Besprechung je Fall.',
+    resNo: 'Diese Lektion sendet nichts, darum gibt es keine Ergebnisse der Klasse. Nutzen Sie die Fragen unter Besprechung je Fall.',
     resRefresh: 'Ergebnisse neu laden',
     devNote: 'Dieses Gerät merkt sich, welche Lektionen Sie hier gestartet haben. Das bleibt auf diesem Gerät.', devForget: 'Dieses Gerät vergessen',
     confQ: 'Wie sicher seid ihr?', confOpt: 'Freiwillig.', confs: ['Geraten', 'Etwas', 'Sehr sicher'],
@@ -1208,34 +1631,36 @@ window.E18_LESSON=@@E18_LESSON@@;
     qsH: 'In 15 Minuten bereit', qsLead: 'Fünf Schritte zur Vorbereitung. Die Vorbereitungszeit läuft mit, so können Sie sie in den Stundenbericht schreiben.',
     qsLocal: 'Die Vorbereitungszeit bleibt nur auf diesem Bildschirm. Nichts wird gespeichert oder gesendet.', qsTimeK: 'Vorbereitungszeit', qsStart: 'Start', qsPause: 'Pause', qsGo: 'Weiter', qsReset: 'Zurücksetzen',
     qsStep: n => `Schritt ${n}`, qsStatus: (a, b) => `${a} von ${b} Schritten erledigt.`, qsFin: m => `Fertig. Vorbereitung: ${m} ${m === 1 ? 'Minute' : 'Minuten'}.`, qsOpenPupil: 'Bildschirm der Lernenden öffnen', qsToProj: 'Zur Tafelansicht',
-    qsSteps: [['plan', 'Stundenverlauf und Kernpunkt je Raum lesen', 'Der Stundenverlauf steht unten. Unter Besprechung je Raum finden Sie den Kernpunkt jedes Raums. Damit leiten Sie das Gespräch nach dem Stopp.'],
-      ['print', 'Lösungsblatt drucken', 'Das Lösungsblatt hat die Lösungen und den Code des Schlosses. Lesen Sie den Code nicht vor und zeigen Sie das Blatt nicht an der Tafel. Sonst kann eine nächste Klasse das Schloss öffnen, ohne zu spielen.'],
-      ['paper', 'Räume auf Papier als Reserve drucken', 'Internet oder Geräte gehen nicht? Dann arbeiten die Gruppen auf Papier. Keine Reserve nötig? Dann haken Sie diesen Schritt selbst ab.'],
+    qsSteps: [['plan', 'Stundenverlauf und Kernpunkt je Fall lesen', 'Der Stundenverlauf steht unten. Unter Besprechung je Fall finden Sie den Kernpunkt jedes Falls. Damit leiten Sie das Gespräch nach dem Stopp.'],
+      ['print', 'Lösungsblatt drucken', 'Das Lösungsblatt hat die Lösungen und den Code des Aktenschranks. Lesen Sie den Code nicht vor und zeigen Sie das Blatt nicht an der Tafel. Sonst kann eine nächste Klasse den Schrank öffnen, ohne zu spielen.'],
+      ['paper', 'Fälle auf Papier als Reserve drucken', 'Internet oder Geräte gehen nicht? Dann arbeiten die Teams auf Papier. Keine Reserve nötig? Dann haken Sie diesen Schritt selbst ab.'],
       ['link', 'Link testen', 'Öffnen Sie den Bildschirm der Lernenden in einem neuen Tab. Sehen Sie den Startbildschirm der Lektion? Dann funktioniert der Link. Dieser Test sendet nichts.'],
       ['board', 'Lektion starten und die Tafelansicht öffnen', 'Tippen Sie auf Lektion starten. Öffnen Sie dann die Tafelansicht: groß, mit Klassencode, QR-Code und Uhr.']],
     probH: 'Problem?', probBtn: 'Problem?', pending: n => n === 1 ? '1 Ergebnis noch nicht gesendet' : `${n} Ergebnisse noch nicht gesendet`,
-    probs: [['join', 'Lernende kommen nicht in die Lektion', ['Lassen Sie den kurzen Link genau eintippen. Oder lassen Sie den QR-Code scannen.', 'Der Klassencode wird nicht angenommen? Feld leer lassen und auf Start tippen. Die Lektion geht auch ohne Klassencode.', 'Der Link geht auf einem Gerät nicht? Diese Gruppe spielt mit einer anderen Gruppe an einem Bildschirm.']],
-      ['log', 'Senden funktioniert nicht', ['Diese Lektion sendet ohnehin nichts. Für die Lernenden ändert sich nichts.', 'Zählen Sie nach dem Stopp per Handzeichen, welcher Raum am schwierigsten war.', 'Nutzen Sie dann die Fragen unter Besprechung je Raum.']],
-      ['paper', 'Kein Internet oder keine Geräte', ['Gruppen, die die Lektion schon offen haben, spielen einfach weiter. Laden Sie die Seite dann nicht neu.', 'Keine Geräte? Drucken Sie Räume auf Papier (Lernende), eins je Gruppe. Drucken Sie Lösungen (Lehrkraft) einmal für sich. Auf Papier wird nichts gesendet.', 'Auf Papier gibt es nach einer falschen Antwort keinen Tipp. Gehen Sie herum und helfen Sie, wo nötig.']],
-      ['ready', 'Eine Gruppe ist früher fertig', ['Sie macht die Frage Früher fertig? auf dem Schlussbildschirm. Die Antwort steht auf diesem Bildschirm unter Früher fertig?.', 'Danach schreibt die Gruppe die Fragen unter Sprecht in eurer Gruppe darüber auf.']],
-      ['stuck', 'Eine Gruppe kommt nicht weiter', ['Zeigen Sie auf den Knopf Hinweis bei der Frage.', 'Falsch? Die Gruppe bekommt einen Tipp, sieht, wo es steht, und versucht es noch einmal. Wieder falsch? Dann liest die Gruppe zuerst die Stelle; nach 8 Sekunden sieht sie die richtige Antwort mit Erklärung.', 'Zeigen Sie die Lösungen nicht an der Tafel. Sie stehen auf Ihrem gedruckten Lösungsblatt.']],
-      ['lock', 'Das Schloss geht nicht auf', ['Das Schloss sagt, dass es noch nicht aufgeht. Prüfen Sie, ob die Ziffern in der Reihenfolge der Räume stehen.', 'Nach drei falschen Codes zeigt das Schloss die Ziffer jedes Raums.']]],
+    probs: [['join', 'Lernende kommen nicht in die Lektion', ['Lassen Sie den kurzen Link genau eintippen. Oder lassen Sie den QR-Code scannen.', 'Der Klassencode wird nicht angenommen? Feld leer lassen und auf Start tippen. Die Lektion geht auch ohne Klassencode.', 'Der Link geht auf einem Gerät nicht? Dieses Team spielt mit einem anderen Team an einem Bildschirm.']],
+      ['log', 'Senden funktioniert nicht', ['Diese Lektion sendet ohnehin nichts. Für die Lernenden ändert sich nichts.', 'Zählen Sie nach dem Stopp per Handzeichen, welcher Fall am schwierigsten war.', 'Nutzen Sie dann die Fragen unter Besprechung je Fall.']],
+      ['paper', 'Kein Internet oder keine Geräte', ['Teams, die die Lektion schon offen haben, spielen einfach weiter. Laden Sie die Seite dann nicht neu.', 'Keine Geräte? Drucken Sie Fälle auf Papier (Lernende), eins je Team. Drucken Sie Lösungen (Lehrkraft) einmal für sich. Auf Papier wird nichts gesendet.', 'Auf Papier gibt es nach einer falschen Antwort keinen Tipp. Gehen Sie herum und helfen Sie, wo nötig.']],
+      ['ready', 'Ein Team ist früher fertig', ['Es macht die Frage Früher fertig? auf dem Schlussbildschirm. Die Antwort steht auf diesem Bildschirm unter Früher fertig?.', 'Danach schreibt das Team die Fragen unter Sprecht im Team darüber auf.']],
+      ['stuck', 'Ein Team kommt nicht weiter', ['Zeigen Sie auf den Knopf Hinweis bei der Frage.', 'Falsch? Das Team bekommt einen Tipp, sieht, wo es steht, und versucht es noch einmal. Wieder falsch? Dann liest das Team zuerst die Stelle; nach 8 Sekunden sieht es die richtige Antwort mit Erklärung.', 'Zeigen Sie die Lösungen nicht an der Tafel. Sie stehen auf Ihrem gedruckten Lösungsblatt.']],
+      ['lock', 'Der Aktenschrank geht nicht auf', ['Der Code folgt dem Plan am Schrank, nicht der Reihenfolge der Fälle. Das Team legt die Zeichnungen auf den Zetteln neben den Plan.', 'Nach drei falschen Codes zeigt der Schrank den Code.']]],
     projBtn: 'Tafelansicht', projBack: 'Zurück zum Bildschirm der Lehrkraft', projEyebrow: m => `Tafelansicht · ${m} Minuten`,
-    projRules: ['Spielt in eurer Gruppe an einem Bildschirm.', 'Falsch? Ihr bekommt einen Tipp und versucht es noch einmal.', 'Es zählt, wie viele Fragen ihr beim ersten Versuch richtig habt. Tempo zählt nicht.', 'Ihr kommt nicht weiter? Nehmt einen Hinweis.', 'Schreibt jede Ziffer auf.'],
+    projRules: ['Spielt zu zweit an einem Bildschirm.', 'Falsch? Ihr bekommt einen Tipp und versucht es noch einmal.', 'Es zählt, wie viele Fragen ihr beim ersten Versuch richtig habt. Tempo zählt nicht.', 'Ihr kommt nicht weiter? Nehmt einen Hinweis.', 'Schreibt jede Ziffer auf.'],
     projStopAt: m => `Stopp bei Minute ${m}`,
-    projRoomsH: 'Räume mit Richtzeit', projUntil: c => `fertig bis ${c}`, projNote: 'Richtzeit: die Escape-Zeit gleich auf die Räume verteilt. Mit Esc zurück zum Bildschirm der Lehrkraft.',
-    projNoteW: 'Richtzeit: die Escape-Zeit nach den Minuten je Raum verteilt. Mit Esc zurück zum Bildschirm der Lehrkraft.',
+    projRoomsH: 'Fälle mit Richtzeit', projUntil: c => `fertig bis ${c}`, projNote: 'Richtzeit: die Escape-Zeit gleich auf die Fälle verteilt. Mit Esc zurück zum Bildschirm der Lehrkraft.',
+    projNoteW: 'Richtzeit: die Escape-Zeit nach den Minuten je Fall verteilt. Mit Esc zurück zum Bildschirm der Lehrkraft.',
     projNoCode: 'Tippen Sie zuerst auf dem Bildschirm der Lehrkraft auf Lektion starten. Dann erscheinen hier Klassencode, Link und QR-Code.', projJoin: 'Öffnet', projJoinCode: 'und gebt oben den Klassencode ein.',
     vsH: 'Stundenbericht', vsLead: 'Machen Sie nach der Lektion einen kurzen Bericht für sich, die Fachschaft oder die Schule. Drucken Sie ihn oder wählen Sie beim Drucken Als PDF speichern.',
     vsLocal: 'Der Bericht bleibt nur auf diesem Bildschirm. Nichts wird gespeichert oder gesendet. Nennen Sie keine Lernenden.',
-    vsDate: 'Datum', vsGroup: 'Klasse oder Bildungsgang', vsGroupHelp: x => `Zum Beispiel ${x || 'Fachklasse Kaufleute für Büromanagement, Unterstufe'}`, vsPupils: 'Zahl der Lernenden', vsPrep: 'Vorbereitung in Minuten', vsHard: 'Schwierig nach Handzeichen', vsHardHelp: 'Zahl der Lernenden je Raum. Freiwillig.', vsNote: 'Was haben Sie gesehen?', vsNoteHelp: 'Ein oder zwei Sätze, ohne Namen.',
+    vsDate: 'Datum', vsGroup: 'Klasse oder Bildungsgang', vsGroupHelp: x => `Zum Beispiel ${x || 'Fachklasse Kaufleute für Büromanagement, Unterstufe'}`, vsPupils: 'Zahl der Lernenden', vsPrep: 'Vorbereitung in Minuten', vsHard: 'Schwierig nach Handzeichen', vsHardHelp: 'Zahl der Lernenden je Fall. Freiwillig.', vsNote: 'Was haben Sie gesehen?', vsNoteHelp: 'Ein oder zwei Sätze, ohne Namen.',
     vsPrint: 'Stundenbericht drucken', vsPreview: 'So sieht der Bericht aus', vsResOn: 'Oben im Bericht stehen die Ergebnisse der Klasse: die ganze Klasse zusammen, ohne Antworten.', vsResOff: 'Noch keine Ergebnisse der Klasse auf diesem Bildschirm. Zählen Sie per Handzeichen.', vsResNee: 'Aus dieser Klasse wird nichts gesendet, darum gibt es keine Ergebnisse der Klasse. Zählen Sie per Handzeichen.', vsResNone: 'Diese Lektion sendet nichts, darum gibt es keine Ergebnisse der Klasse. Zählen Sie per Handzeichen.',
     vsTitle: t => `Stundenbericht Escape 18: ${t}`, vsLDate: d => `Datum: ${d}.`, vsLGroup: g => `Klasse: ${g}.`, vsLPupils: n => `Lernende: ${n}.`, vsLPrep: n => `Vorbereitung: ${n} ${n === 1 ? 'Minute' : 'Minuten'}.`,
-    vsLRes: 'Ergebnisse der Klasse (ohne Namen, die ganze Klasse zusammen):', vsLPairs: (p, e) => `Gruppen: ${p}, am Ende: ${e == null ? 'weniger als 3' : e}.`, vsLLock: (o, r) => `Schloss offen: ${o == null ? 'weniger als 3' : o} von ${r} Gruppen am Schloss.`, vsLLockFew: 'Am Schloss: weniger als 3 Gruppen.',
-    vsLRoom: (n, title, a, b) => b == null ? `Raum ${n}, ${title}: weniger als 3 Gruppen haben begonnen.` : `Raum ${n}, ${title}: ${a == null ? 'weniger als 3' : a} von ${b} Gruppen fertig.`, vsLHard: (q, p) => `Schwierigste Frage: ${q} (${p} % beim ersten Versuch richtig).`,
-    vsLHands: 'Schwierig nach Handzeichen:', vsLHand: (n, title, k) => `Raum ${n}, ${title}: ${k} ${k === 1 ? 'Person' : 'Personen'}.`, vsLNoHands: 'Schwierig nach Handzeichen: nicht gezählt.',
+    vsLRes: 'Ergebnisse der Klasse (ohne Namen, die ganze Klasse zusammen):', vsLPairs: (p, e) => `Teams: ${p}, am Ende: ${e == null ? 'weniger als 3' : e}.`, vsLLock: (o, r) => `Schrank offen: ${o == null ? 'weniger als 3' : o} von ${r} Teams am Aktenschrank.`, vsLLockFew: 'Am Aktenschrank: weniger als 3 Teams.',
+    vsLRoom: (n, title, a, b) => b == null ? `Fall ${n}, ${title}: weniger als 3 Teams haben begonnen.` : `Fall ${n}, ${title}: ${a == null ? 'weniger als 3' : a} von ${b} Teams fertig.`, vsLHard: (q, p) => `Schwierigste Frage: ${q} (${p} % beim ersten Versuch richtig).`,
+    vsLHands: 'Schwierig nach Handzeichen:', vsLHand: (n, title, k) => `Fall ${n}, ${title}: ${k} ${k === 1 ? 'Person' : 'Personen'}.`, vsLNoHands: 'Schwierig nach Handzeichen: nicht gezählt.',
     vsLNote: x => `Was die Lehrkraft gesehen hat: „${x}“`, vsLEnd: 'Dieser Bericht enthält keine Namen und keine Antworten von Lernenden. Er wurde auf diesem Gerät erstellt und nicht gesendet.',
     vsErrPupils: 'Geben Sie für die Zahl der Lernenden eine Zahl von 1 bis 60 ein.', vsErrPrep: 'Geben Sie für die Vorbereitung 1 bis 120 Minuten ein.', vsErrHand: (title, max) => `Für ${title}: Geben Sie 0 bis ${max} ein.`,
+    lookQ: 'Erst mal ansehen?', lookLes: 'Lehrkräfteblatt (PDF)', lookRest: 'oder den Bildschirm der Lernenden ausprobieren. Tippen Sie erst in der Klasse auf Lektion starten.', stopNote: 'Bei 00:00 stoppen die Bildschirme der Lernenden von selbst. Früher stoppen? Sagen Sie: Tippt auf Wir stoppen.',
+    accStarGot: 'Ein Stern dazu!', accSpotCost: 'Zählt als Hinweis.', accRankH: 'Rang', accRank: { goud: 'Gold', zilver: 'Silber', brons: 'Bronze' }, accOpenLead: 'Zeigt eure Karte der Lehrkraft. Danach macht ihr den Endcheck.',
   };
   const TABLE = { nl, en, de };
   const LANGS = Object.keys(TABLE);
@@ -1283,7 +1708,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{5}$/;
   const ID_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/i;
   const cfg = () => (g.E18_CONFIG && typeof g.E18_CONFIG === 'object') ? g.E18_CONFIG : {};
-  const endpoint = () => ''; // de-auf-eigenen-beinen: this page never sends anything (no answers, no feedback)
+  const endpoint = () => ''; // de-lektionen: this page never sends anything (no answers, no feedback)
 
   // Field checks. Each returns the clean value or undefined (which drops the whole event).
   const int = (lo, hi) => v => (Number.isInteger(v) && v >= lo && v <= hi) ? v : undefined;
@@ -1529,6 +1954,17 @@ window.E18_LESSON=@@E18_LESSON@@;
   const RAW = window.E18_LESSON, B = window.E18_BUILD || { version: 'dev' }, LOG = window.E18Log, QR = window.E18QR, I = window.E18I18N;
   const app = document.getElementById('app');
   const HINT_S = 30, PRODUCT = 'escape18-' + RAW.slug;
+  // Route 18 v1.1 "nauwkeurigheid telt" (Olivier, 18 Dec 2026; docs/pilot-afwijkingen.md): only for a lesson with the field `accuracy`
+  // ({ gold, silver, readSec }). B1 a star per question right first time (no hint) in the HUD and a rank (brons, zilver, goud) on accuracy,
+  // never on time; B2 after one wrong answer the spot is marked only after "Toon waar het staat", which counts as a hint (`hint` in the answer
+  // event, no new field); B3 after a wrong answer first readSec seconds of reading, then the pair chooses again; B10 the rank card when the lock
+  // opens, then the button. `guideMin` (B9): the board's guide time per room. Without these fields nothing changes. E18_READ_MS and E18_OPEN_MS
+  // shorten the waits for the test suite, like E18_GATE_MS.
+  const ACC = RAW.accuracy && typeof RAW.accuracy === 'object' ? RAW.accuracy : null;
+  const READ_S = ACC && ACC.readSec > 0 ? ACC.readSec : 10;
+  const READ_MS = (typeof window.E18_READ_MS === 'number' && window.E18_READ_MS >= 0) ? window.E18_READ_MS : READ_S * 1000;
+  const OPEN_MS_ACC = (typeof window.E18_OPEN_MS === 'number' && window.E18_OPEN_MS >= 0) ? window.E18_OPEN_MS : null; // null: as long as the scene
+  const GUIDE = Number(RAW.guideMin) > 0 ? Number(RAW.guideMin) : 0;
   const params = new URLSearchParams(location.search);
   const urlCode = (params.get('klas') || '').trim().toUpperCase();
   // Teacher route (review 1 Dec 2026, R3): the teacher screen, the board and the answers only with #docent or #bord in the address, as in
@@ -1538,22 +1974,30 @@ window.E18_LESSON=@@E18_LESSON@@;
   // Never with &log=0, never without a class code (the plain lesson URL: no teacher consent), never under a Nee code (five digits, see
   // src/log.js), and never in a tab whose teacher screen has not chosen Ja ("Naar het leerlingscherm"). The paper version sends nothing.
   let pupilMayLog = params.get('log') !== '0';
+  // Route 18 v1.2 "Het kantoor van de decaan" (pilotafwijking 4): only with the lesson fields `prologue` and `accuracy`. Four cases (rooms) with
+  // puzzles in four forms: `sort` (every item into a bucket, native radio groups), `spot` (tap the wrong lines of a document; the number of errors is
+  // always given), `single` (a choice or a chat answer, optional `after` messages) and `multi`. A wrong answer shows how many parts were right and a
+  // `consequence` line; the choices stay. A question with `bonus: true` is offered only to a pair ahead of the guide time (`guideAt`, minutes from
+  // the start of the escape, minus `bonusLeadSec`) and never lowers the rank: the rank compares all stars with ceil(gold x the standard puzzles
+  // made). Each case ends with a note (digit, drawing, line) and the cabinet asks the digits in the order of the planner (`kast.order`).
+  // Events: the same types and fields as v1.1; `choice` is an id, a list of at most 20 ids (sort: item-bucket, spot: line ids) or a number.
+  // ?speeltest=1 (play test): nothing is logged and the end screen shows a card for the supervisor (time per case, stars, hints, bonus).
+  const V12 = !!(RAW.prologue && RAW.accuracy);
+  const SPEELTEST = V12 && params.get('speeltest') === '1';
+  if (SPEELTEST) pupilMayLog = false;
   // Escape time in minutes for the pupil's calm "time is up" notice: the teacher's timer choice when the link carries it (&tijd=), else the lesson's.
   const tijdParam = parseInt(params.get('tijd'), 10);
   const TIME_IN_LINK = tijdParam >= 5 && tijdParam <= 90;
   const LIMIT_MIN = TIME_IN_LINK ? tijdParam : (RAW.minutes || 30);
-  const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock'];
+  const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro'];
   // A lesson page offers only the languages its data has (Dutch always); the site index keeps its own switch.
-  // Optional lesson field `lang` (e.g. 'en'): the lesson is written in that language only (plain strings, no {nl, en} objects), that language is the
-  // default and the only one offered. Without it the lesson is Dutch with optional translations, as before.
-  const DEF = RAW.lang || 'nl';
-  const LESSON_LANGS = RAW.lang ? [RAW.lang] : I.LANGS.filter(x => x === 'nl' || I.hasLang(RAW, x));
+  const DEF = RAW.lang || 'nl', LESSON_LANGS = [DEF];
   let lang = LESSON_LANGS.includes(params.get('lang')) ? params.get('lang') : DEF;
   // Lesson audience (optional teacher.noun, e.g. ['student', 'studenten'] for mbo): that noun replaces "leerling(en)" in every interface text of the
   // page (pupil and teacher screen, prints, Lesverslag). In another language only when the lesson gives the noun in that language.
   function nounT(tt, lg) {
     const raw = (RAW.teacher || {}).noun, N = I.localise(raw, lg);
-    if (!Array.isArray(N) || N.length < 2 || (lg !== DEF && !I.hasLang(raw, lg))) return tt;
+    if (!Array.isArray(N) || N.length < 2 || (lg !== 'nl' && !I.hasLang(raw, lg))) return tt;
     const [one, many] = N, re = lg === 'nl' ? /\b([Ll])eerling(en|scherm)?\b/g : /\b([Pp])upil(s)?\b/g;
     const fix = x => x.replace(re, (m, c, suf) => { const w = !suf ? one : suf === 'scherm' ? many + 'scherm' : many; return c === c.toUpperCase() ? w.charAt(0).toUpperCase() + w.slice(1) : w; });
     const deep = v => typeof v === 'string' ? fix(v) : Array.isArray(v) ? v.map(deep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v;
@@ -1561,10 +2005,100 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   let t = nounT(I.t(lang), lang), L = I.localise(RAW, lang);
   function setLang(x) {
-    lang = LESSON_LANGS.includes(x) ? x : DEF; t = nounT(I.t(lang), lang); L = I.localise(RAW, lang);
+    lang = LESSON_LANGS.includes(x) ? x : DEF; t = nounT(I.t(lang), lang); if (V12) t = v12t(t); if (V13) t = v13t(t); L = I.localise(RAW, lang);
     document.documentElement.lang = lang;
-    try { const u = new URL(location.href); if (lang === 'nl') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); history.replaceState(null, '', u.href); } catch (e) { /* file:// in some browsers */ }
+    try { const u = new URL(location.href); if (lang === DEF) u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); history.replaceState(null, '', u.href); } catch (e) { /* file:// in some browsers */ }
   }
+
+  // v1.2: the rooms are cases ("zaken"), the questions puzzles and the lock the cabinet ("archiefkast"). Dutch only (the lesson has no other language).
+  // v1.2 (review 18 Dec 2026, beloning): a star for right first time without a hint, half a star for right at the second try without the Hint button
+  // ("Toon wat nog niet klopt" after the first answer does not cost it). The HUD, the rank card and the rank count points; the events do not change.
+  const v12Pts = r => ((r && r.first) || 0) + ((r && r.half) || 0) / 2, v12BPts = r => ((r && r.bstars) || 0) + ((r && r.bhalf) || 0) / 2;
+  const fmtPts = x => { const w = Math.floor(x + 1e-9), h = x - w > .25; return h ? (w ? w + '½' : '½') : String(w); };
+  const srPts = x => { const w = Math.floor(x + 1e-9), h = x - w > .25; return h ? (w ? w + ' und ein halber' : 'ein halber') : String(w); };
+  const v12Gold = () => Math.ceil((RAW.accuracy.gold || 0.75) * nStd() - 1e-9), v12Silver = () => Math.ceil((RAW.accuracy.silver || 0.5) * nStd() - 1e-9);
+  const v12Bonus = r => !!r && (r.done || 0) > (r.std || 0), v12GoldAll = r => Math.ceil((RAW.accuracy.gold || 0.75) * (nStd() + (r.done || 0) - (r.std || 0)) - 1e-9);
+  const V12S = {
+    roomOf: (i, n) => `Fall ${i} von ${n}`, roomN: i => 'Fall ' + i, roomItem: (i, x) => `Fall ${i}: ${x}`, qOf: (i, n) => `Rätsel ${i} von ${n}`,
+    firstQ: 'Zum ersten Rätsel', nextQ: 'Nächstes Rätsel', toDigit: 'Fall abschließen', allDone: 'Alle Fälle gelöst', roomsList: 'Die Fälle',
+    introAgain: 'Einleitung zu diesem Fall', nextRoom: 'Zum nächsten Fall', roomDone: 'Fall gelöst!', toLock: 'Zum Aktenschrank',
+    lockTitle: 'Öffnet den Aktenschrank', hudLock: 'Der Aktenschrank', lockGroup: 'Code des Aktenschranks', lockOpen: 'Schrank öffnen', won: 'Der Schrank ist offen!',
+    lockItem: n => `Der Aktenschrank, mit ${n} Ziffern`, eyebrowStart: (n, m) => `Escape 18 · ${n} Fälle · etwa ${m} Minuten`, digitsLabel: 'Zettel für den Aktenschrank',
+    roomsDone: (k, n) => `Ihr habt ${k} von ${n} Fällen gelöst.`, resumeAtRoom: (n, x) => `in Fall ${n}, ${x}`, resumeAtQ: (n, x, q) => `in Fall ${n}, ${x}, Rätsel ${q}`,
+    resumeAtLock: 'beim Aktenschrank', swap: 'Wechselt: Wer vorgelesen hat, klickt jetzt.', detailH: 'Hintergrund und Quellen zu diesem Fall', discussH: 'Besprechung je Fall',
+    perRoomH: 'Je Fall: Kernpunkt und Lösungen', recapH: 'Rückblick: die Rätsel dieses Falls', resFewRoom: 'Weniger als 3 Teams haben diesen Fall begonnen.',
+    projRoomsH: 'Fälle mit Richtzeit', paperKeyH: 'Lösungen je Fall', statFirstOf: (a, b) => `${a} von ${b} Rätseln`, paperDigit: () => 'Zettel zu diesem Fall',
+    stopNotAll: 'Der Schrank geht erst auf, wenn ihr alle Fälle gelöst habt. Tippt unten auf den Knopf, um weiterzumachen.',
+    accRules: s => ['Spielt zu zweit an einem Bildschirm. Sprecht über jedes Rätsel.', `Sofort richtig, ohne Hinweis? Ein Stern. Beim zweiten Versuch richtig, ohne Hilfe? Ein halber Stern. Gold ab ${v12Gold()} Sternen bei ${nStd()} Rätseln, Silber ab ${v12Silver()}.`,
+      `Falsch? Ihr seht, wie viel richtig war. Lest zuerst ${s} Sekunden, dann versucht ihr es noch einmal. Eure Auswahl bleibt stehen.`, 'Seid ihr schneller als die Richtzeit? Dann bekommt ihr ein Bonusrätsel. Es kann euren Rang nur verbessern.',
+      'Jeder Fall gibt euch einen Zettel mit einer Ziffer und öffnet ein Schloss. Mit den vier Ziffern öffnet ihr den Aktenschrank.'].concat(RAW.boss ? [V12S.bxRuleStart] : []),
+    accProjRules: s => ['Spielt zu zweit an einem Bildschirm.', 'Sofort richtig, ohne Hinweis? Ein Stern. Beim zweiten Versuch, ohne Hilfe? Ein halber.', `Falsch? Erst ${s} Sekunden lesen.`, 'Schneller als die Richtzeit? Ein Bonusrätsel.', 'Wechselt bei jedem Fall: Wer vorgelesen hat, klickt jetzt.'],
+    accOf: a => fmtPts(a), accStarsSub: r => v12Bonus(r) ? `Sterne, ${fmtPts(v12BPts(r))} aus Bonus · Gold: ${v12Gold()} ohne Bonus oder ${v12GoldAll(r)} mit` : `Sterne · Gold ab ${v12Gold()}`,
+    accStarsSr: (a, b, r) => v12Bonus(r) ? `Sterne: ${srPts(a)}, davon ${srPts(v12BPts(r))} aus Bonusrätseln. Gold ab ${v12Gold()} Sternen ohne Bonus oder ${v12GoldAll(r)} mit Bonus.` : `Sterne: ${srPts(a)}. Gold ab ${v12Gold()} Sternen.`,
+    accHintCost: 'Ein Hinweis kostet den Stern für dieses Rätsel.', accRead: () => 'Lest zuerst die Regeln und das Dokument.', accReadGo: 'Versucht es jetzt noch einmal.',
+    accRankKicker: 'Escape 18 · Schrank offen', v12FirstLine: (a, b) => `${a} von ${b} sofort richtig`, accRankLine: (a, b) => `${fmtPts(a)} ${a === 1 ? 'Stern' : 'Sterne'} in ${b} Rätseln`, accRankLineStop: (a, b) => `${fmtPts(a)} ${a === 1 ? 'Stern' : 'Sterne'} in ${b} gelösten Rätseln`,
+    accRankKey: (g, z, r) => v12Bonus(r) ? `Gold ab ${g} Sternen in den ${r.std} normalen Rätseln oder ${Math.ceil((ACC.gold || 0.75) * r.done - 1e-9)} in allen ${r.done}. Silber ab ${z} oder ${Math.ceil((ACC.silver || 0.5) * r.done - 1e-9)}.`
+      : `Gold ab ${g} Sternen, Silber ab ${z}. Ein Bonusrätsel kann den Rang nur verbessern.`, accRankSay: (k, a, b) => `Euer Rang ist ${k}, mit ${srPts(a)} Sternen in ${b} Rätseln.`,
+    accStuck: s => ['Zeigen Sie auf den Knopf Hinweis beim Rätsel. Ein Hinweis kostet den Stern für dieses Rätsel.', `Falsch? Das Team sieht, wie viel richtig war, bekommt einen Tipp und liest zuerst ${s} Sekunden. Dann versucht es das Rätsel noch einmal. Die Auswahl bleibt stehen. Zeig, wo es steht und Zeig, was noch nicht stimmt zählen als Hinweis: dann gibt es keinen halben Stern.`,
+      'Sortieren: Eine Person sagt je Zeile laut, in welches Fach sie gehört und warum.', 'Fehler antippen: Die Zahl der Fehler steht in der Aufgabe. Das Team vergleicht jede Zeile mit den Regeln oder dem Dokument.',
+      'Wieder falsch? Dann liest das Team zuerst die Stelle. Nach 8 Sekunden kann es die richtige Antwort mit Erklärung sehen.', 'Zeigen Sie die Lösungen nicht an der Tafel. Sie stehen auf Ihrem gedruckten Lösungsblatt.'],
+    accProjAfter: RAW.boss ? 'Aktenschrank offen' : 'Aktenschrank, Endcheck, dann Früher fertig?', accProjNote: () => 'Richtzeit je Fall, wie auf dem Lehrkräfteblatt. Bei 00:00 gehen alle Teams zum Endcheck. Mit Esc zurück zum Bildschirm der Lehrkraft.',
+    v12Task: 'Eure Aufgabe:', v12SortNeed: 'Wählt zuerst für jede Zeile ein Fach.', v12Of: (a, n) => `${a} von ${n} richtig.`, v12Spot: n => `Tippt die ${n} Fehler an.`, v12SpotPaper: n => `Kreist die ${n} Fehler ein.`,
+    paperIntro: 'Arbeitet zu zweit. Lest die Dokumente, kreuzt die Antwort an und schreibt bei jedem Fall die Ziffer vom Zettel auf. Eure Lehrkraft hat die Lösungen.',
+    v12SpotN: (a, n) => `${a} angetippt, es gibt ${n} Fehler.`, v12SpotNeed: 'Tippt zuerst mindestens eine Zeile an.',
+    v12SpotTally: (a, n, x) => `Ihr habt ${a} von ${n} Fehlern gefunden.` + (x ? ` ${x} ${x === 1 ? 'Zeile war' : 'Zeilen waren'} kein Fehler.` : ''), v12Cons: 'Folge:',
+    v12Sources: n => n === 1 ? 'Quelle' : `Quellen (${n})`, v12ShowWrong: 'Zeig, was noch nicht stimmt', v12ShowCost: 'Zählt als Hinweis: kein halber Stern.', v12NotYet: 'Stimmt noch nicht', v12NotErr2: 'Kein Fehler',
+    v12HalfGot: 'Ein halber Stern dazu!', v12LocksSr: (k, n) => `Schlösser am Aktenschrank: ${k} von ${n} offen`, v12SlotN: (k, n) => `${k} von ${n} offen`, v12Open: 'offen', v12Shut: 'zu',
+    v12Lezer: who => `Vorlesen: ${who}`, v12Swap: (a, b) => `Wechsel: Jetzt liest ${a} vor und klickt ${b}. Sprecht euch ab, bevor ihr tippt.`, v12SideL: 'links', v12SideR: 'rechts',
+    v12NextIntro: (i, n) => (i === n ? 'Letzter Fall! ' : '') + `Fall ${i} von ${n}: 2 Rätsel, dann geht Schloss ${i} auf.`, v12NextQ1: i => `Rätsel 1 von 2. Danach noch 1, dann Schloss ${i}.`, v12NextQ2: i => `Rätsel 2 von 2. Danach geht Schloss ${i} auf.`,
+    v12NextDone1: i => `Gut. Noch 1 Rätsel, dann geht Schloss ${i} auf.`, v12NextDone2: i => `Geschafft! Tippt auf Fall abschließen: Schloss ${i} geht auf.`, v12NextBonus: 'Bonusrätsel: Chance auf einen Extrastern. Danach geht es weiter.',
+    v12NextNote: (i, n, x) => `Schloss ${i} von ${n} ist offen. Als Nächstes: Fall ${i + 1}, ${x}.`, v12NextNoteLast: 'Alle Schlösser sind offen. Jetzt fehlt nur noch der Code.', v12NextLock: 'Letzter Schritt: der Code. Dann geht der Aktenschrank auf.',
+    v12ProgSr: (k, n) => `${k} von ${n} Fällen gelöst`,
+    v12Example: 'Beispiel, schon gelöst:', v12RecallH: 'Wisst ihr es noch?', v12RecallSub: 'Eine Frage zum letzten Fall. Ohne nachzusehen. Kein Stern, keine Strafe.', v12RecallOk: 'Gut gemerkt!',
+    v12RecallNo: 'Nicht ganz. Die richtige Antwort:', v12RecallNext: i => `Zuerst eine Frage zu Fall ${i - 1}. Dann kommt Fall ${i}.`,
+    v12Bonus: 'Bonusrätsel', v12BonusH: 'Bonusrätsel', v12BonusText: 'Ihr seid schneller als die Richtzeit. Macht ein Bonusrätsel. Sofort richtig? Dann gibt es einen Extrastern. Ein Fehler kostet nichts.',
+    v12BonusGo: 'Bonusrätsel starten', v12BonusSkip: 'Ohne Bonus weiter', v12BonusBack: 'Zurück zum Zettel', v12Right: 'Richtig', v12Wrong: x => `Gehört zu: ${x}`, v12Found: 'Fehler gefunden', v12Missed: 'Diesen Fehler habt ihr übersehen', v12NotErr: 'Das stimmt so',
+    v12Note: 'Zettel', v12Digit: d => `Ziffer ${d}`, v12Notes: 'Eure Zettel, in der Reihenfolge, in der ihr gespielt habt', v12Kast: 'Am Schrank klebt ein Zettel:',
+    v12Roles1: 'Links: leise vorlesen. Rechts: klicken, wenn ihr euch einig seid.',
+    v12PlayH: 'Spieltest: Karte für die Begleitung', v12PlayNote: 'Nichts wurde gesendet oder gespeichert. Schreiben Sie diese Zahlen ab.', v12PlayZaak: 'Fall', v12PlayMin: 'Minuten',
+    sheetCode: c => `Escape 18. Code des Aktenschranks: <b>${c}</b>`, digitForLock: 'Ziffer auf dem Zettel',
+    checkStartLead: 'Beantwortet diese Fragen zusammen, bevor ihr die Fälle löst. Ihr seht noch nicht, was richtig ist. Ratet ruhig.',
+    allAnswersH: 'Alle Lösungen und der Code des Aktenschranks', stopTeacher: 'Lesen Sie den Code nicht vor. Sonst kann eine nächste Klasse den Schrank öffnen, ohne zu spielen.',
+    pStopLead: 'Gut gemacht! Habt ihr alle Ziffern für den Aktenschrank? Dann gebt sie unten ein.',
+    resStart: (n, title) => `Beginnen Sie mit Fall ${n}, ${title}: Dort war am seltensten etwas sofort richtig.`,
+    lockCode: 'Code des Aktenschranks:', paperKeyCode: 'Code des Aktenschranks',
+    v12PlayKast: 'Schrank offen nach', v12PlayStars: 'Sterne', v12PlayHints: 'Hinweise', v12PlayBonus: 'Bonus gemacht', v12PlayWrong: 'Fehler am Schrank',
+    bxRuleStart: 'Schrank offen? Nach dem Endcheck wartet der Endgegner: schnelle Fragen gegen die Uhr. Jeder Stern gibt 5 Sekunden extra.',
+    bxCalc: (base, per, p, total, max) => `${base} Sekunden, plus ${per} je Stern. Ihr habt ${fmtPts(p)} ${p === 1 ? 'Stern' : 'Sterne'}: ${total} Sekunden${total >= max ? ' (mehr geht nicht)' : ''}.`,
+    bxCapped: s => `Der Schrank ging auf, als die Zeit fast um war. Ihr startet mit ${s} Sekunden.`, bxShort: (s, a, b, c) => `Die Stunde ist fast um: Ihr habt ${s} Sekunden. Richtig: ${a} Sekunden dazu. Falsch: ${b} weg, bei Stimmt oder Stimmt nicht ${c}.`, bxSkip: 'Die Zeit ist fast um. Den Endgegner lassen wir jetzt aus. Gut gemacht: Der Schrank ist offen!',
+    bxRules: (a, b, c, m, n) => [`Richtig: ${a} Sekunden dazu und Punkte. Die Uhr geht nie über eure Startzeit. Mehrere richtig hintereinander? Mehr Punkte je Frage.`, `Falsch: ${b} Sekunden weg, bei Stimmt oder Stimmt nicht ${c}. Raten lohnt sich also nicht.`, 'Unterwegs kommt eine Fake-Mail. Tippt an, woran ihr sie erkennt.', `Gewinnen? Helft mindestens ${m} von ${n} Leuten, bevor die Zeit um ist. Für einen höheren Rang muss auch mehr als die Hälfte richtig sein.`, 'Kurz stoppen? Tippt auf Pause. Dann steht die Uhr.'],
+    bxStartH: 'Eure Startzeit', bxSec: 'Sekunden', bxRec: n => `Rekord auf diesem Gerät: ${n} Punkte.`, bxNoRec: 'Noch kein Rekord auf diesem Gerät.', bxGo: 'Endgegner starten', bxSkipBtn: 'Endgegner überspringen', bxToEnd: 'Zum Schlussbildschirm',
+    bxHudL: 'Endgegner: Zeit, Punkte und Serie', bxQueue: (i, n) => `Person ${i} von ${n}`, bxPts: 'Punkte', bxCombo: (s, m) => `${s} in Folge · ×${m}`, bxTimeSr: 'Restzeit:', bxWait: 'Die Uhr wartet', bxPause: 'Pause', bxResume: 'Weiter', bxPaused: 'Pause. Die Uhr steht.',
+    bxPausedNote: 'Die Frage ist weg, bis ihr weitermacht.', bxTfK: 'Stimmt das?', bxTapK: 'Antippen', bxSortK: 'Sortieren', bxMailK: 'Fake-Mail', bxTrue: 'Stimmt', bxFalse: 'Stimmt nicht', bxTapN: n => `Tippt ${n} an.`, bxOk: 'Fertig',
+    bxNeedTap: 'Tippt zuerst etwas an.', bxNeedSort: 'Wählt zuerst für jede Zeile ein Fach.', bxPrev: 'Letzte Frage:', bxMailTime: 'Uhr für die Mail', bxFound: (a, n) => `Gefunden: ${a} von ${n}.`, bxMailDone: 'Fertig mit der Mail',
+    bxSign: 'Zeichen für Fake', bxNoSign: 'Kein Zeichen für Fake', bxFrom: 'Von:', bxSubj: 'Betreff:', bxDate: 'Datum:', bxReviewAll: (n, s) => `Alle ${n} gefunden!` + (s ? ` Ihr bekommt ${s} Sekunden dazu.` : ''), bxReviewSome: (a, n) => `Ihr habt ${a} von ${n} Zeichen gefunden.`,
+    bxReviewLead: 'Die Uhr steht. Lest die Zeichen und tippt dann auf Weiter mit der Schlange.', bxMissed: 'Das habt ihr übersehen', bxSignsH: 'Daran erkennt ihr den Fake', bxTodoH: 'Was tun?', bxNext: 'Weiter mit der Schlange',
+    bxEndH: k => k === 'beaten' ? 'Endgegner besiegt!' : k === 'queue' ? 'Die Schlange ist leer.' : k === 'class' ? 'Zeit für die Besprechung.' : k === 'stop' ? 'Gestoppt.' : 'Die Zeit ist um!',
+    bxEndLead: (k, a, n, m) => k === 'beaten' ? `Ihr habt ${a} von ${n} Leuten in der Schlange geholfen. Das reicht für den Sieg!` : k === 'queue' ? `Ihr habt ${a} von ${n} Leuten geholfen. Gewonnen habt ihr ab ${m}: Lest jede Frage genau.` : `Ihr habt ${a} von ${n} Leuten in der Schlange geholfen.`,
+    bxBonus: s => `Zeitbonus: ${s} Sekunden übrig, also ${s} Punkte dazu.`, bxRankSr: 'Rang:', bxNextRank: (p, x, acc) => p > 0 ? `Noch ${p} Punkte bis ${x}.` + (acc ? '' : ' Und mehr als die Hälfte richtig.') : `Für ${x}: mehr als die Hälfte richtig.`, bxTopRank: 'Das ist der höchste Rang!',
+    bxStats: (a, b, c) => `Richtig: ${a} · Falsch: ${b} · Längste Serie: ${c}`, bxNewRec: 'Neuer Rekord auf diesem Gerät!', bxLearn: n => `Das könnt ihr noch lernen (${n})`, bxAgain: 'Noch einmal',
+    bxAgainNote: 'Schlagt euren Rekord. Die Fragen kommen in einer anderen Reihenfolge.', bxWinH: 'Endgegner', bxWinLine: (p, k, rec) => `${p} Punkte · ${k} · Rekord auf diesem Gerät: ${rec}.`,
+    bxOpenLine: s => `Eure Zeit für den Endgegner steht fest: ${s} Sekunden. Zuerst kommt der Endcheck. Lasst euch Zeit, das kostet nichts.`, bxOpenSkip: 'Die Zeit ist fast um: Den Endgegner lasst ihr aus. Macht den Endcheck in Ruhe.', bxHud: s => `Endgegner ${s} s`, bxHudSr: s => `Startzeit für den Endgegner: ${s} Sekunden.`, bxBanner: (s, a, b, c) => `Endgegner! Die Stunde ist fast um: Ihr habt ${s} Sekunden. Richtig: ${a} Sekunden dazu. Falsch: ${b} weg, bei Stimmt oder Stimmt nicht ${c}.`, bxStop: 'Stoppen',
+    bxSayOk: (s, n, m) => `Richtig. ${s ? s + ' Sekunden dazu.' : 'Die Uhr steht auf eurer Startzeit.'} ${n} in Folge, Punkte mal ${m}.`, bxSayNo: (s, x) => `Falsch. ${s} Sekunden weg. ${x}`, bxSay30: 'Noch 30 Sekunden.', bxSay10: 'Noch 10 Sekunden.',
+    bxSayFound: (x, a, n) => `Gefunden: ${x} Jetzt ${a} von ${n}.`, bxSayNot: (x, s) => `Kein Zeichen für Fake. ${s} Sekunden weg. ${x}`,
+    bxPlay: (a, b, p, g, f, w) => `Endgegner: Startzeit ${a} s, gespielt ${b} s, ${p} Punkte, richtig ${g}, falsch ${f}${w ? ', besiegt' : ''}.`,
+    bxSwipeK: 'Wischen: Stimmt das?', bxSwipeHint: 'Stimmt es? Wischt die Karte nach rechts. Stimmt es nicht? Wischt nach links. Oder tippt auf einen Knopf.', bxSwipeKeys: 'Die Pfeiltasten auf der Tastatur gehen auch.',
+    bxRuleForms: 'Unterwegs kommen auch eine Fake-Mail, ein Zeitstrahl und ein Schieberegler. Bei jeder Frage steht, was ihr tut.',
+    bxLineK: 'Zeitstrahl', bxLineTurn: x => `An der Reihe: <b>${esc(x)}</b>. Tippt auf die richtige Stelle.`, bxLinePick: 'Tippt auf eine Karte, um sie zu verschieben.', bxLineAll: 'Alles liegt auf dem Zeitstrahl. Passt es? Tippt auf Fertig.',
+    bxLineTray: 'Karten ohne Platz', bxLineTrayEmpty: 'Alle Karten liegen auf dem Zeitstrahl.', bxLineL: 'Zeitstrahl', bxLineHere: 'Karte hier ablegen', bxLineMove: 'antippen zum Verschieben', bxNeedLine: 'Legt zuerst jede Karte auf den Zeitstrahl.',
+    bxLineSay: (x, d) => `${x} liegt jetzt bei ${d}.`, bxLineUp: x => `An der Reihe: ${x}.`,
+    bxSliderK: 'Schieberegler', bxSet: 'Festlegen', bxLess: 'Eins weniger', bxMore: 'Eins mehr', bxMine: 'Ihr', bxRightV: 'Richtig',
+    bxResOk: p => `Richtig! +${p}`, bxResNear: p => `Fast! +${p}`, bxResNo: 'Falsch.', bxResStreak: (s, m, up) => up ? `${s} in Folge: jetzt Punkte ×${m}!` : s >= 2 ? `${s} in Folge.` : '',
+    bxRuleCap: (a, d) => `Richtig: ${a} Sekunden dazu und Punkte, bis zum weißen Strich auf der Uhr. Dieser Strich sinkt je Person um ${d} Sekunden. Mehrere richtig hintereinander? Mehr Punkte je Frage.`,
+    bxRevNear: (a, b) => `Fast: Ihr habt ${a} gesagt, richtig ist ${b}.`, bxRevOff: (a, b) => `Ihr habt ${a} gesagt, richtig ist ${b}.`, bxSayNear: (p, x) => `Fast. ${p} Punkte dazu. ${x}`
+  };
+  const v12t = tt => (k, ...a) => Object.prototype.hasOwnProperty.call(V12S, k) ? (typeof V12S[k] === 'function' ? V12S[k](...a) : V12S[k]) : tt(k, ...a);
+  if (V12) t = v12t(t);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const now = () => Date.now();
   const mmss = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
@@ -1586,21 +2120,19 @@ window.E18_LESSON=@@E18_LESSON@@;
   const MONTHS = { nl: ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'],
     en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'] };
-  const fmtDate = iso => { const [y, m, d] = String(iso).split('-').map(Number); return `${d}${lang === 'de' ? '.' : ''} ${(MONTHS[lang] || MONTHS.nl)[m - 1]} ${y}`; };
+  const fmtDate = iso => { const [y, m, d] = String(iso).split('-').map(Number); return `${d}. ${MONTHS.de[m - 1]} ${y}`; };
   const outdated = () => !!RAW.validUntil && new Date().toISOString().slice(0, 10) >= RAW.validUntil;
 
   // Dutch number display and parsing: 1.410 and 12,50.
   function fmtNum(n) {
     const neg = n < 0, a = Math.abs(n), int = Math.floor(a + 1e-9), dec = Math.round((a - int) * 100);
-    if (lang === 'en') return (neg ? '-' : '') + String(int).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (dec ? '.' + String(dec).padStart(2, '0') : '');
     return (neg ? '-' : '') + String(int).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (dec ? ',' + String(dec).padStart(2, '0') : '');
   }
-  const withUnit = (n, Q) => Q.unit === '€' ? '€ ' + fmtNum(n) : fmtNum(n) + (Q.unit ? ' ' + Q.unit : '');
+  const withUnit = (n, Q) => Q.unit === '€' ? fmtNum(n) + '\u00a0€' : fmtNum(n) + (Q.unit ? ' ' + Q.unit : '');
   function parseNum(raw) {
     let s = String(raw || '').replace(/€|euro|\s/gi, '').replace(/[,.]-+$/, ''); // "€ 820,-" is 820 (examiner 19 Nov 2026)
     if (!s) return null;
-    if (lang === 'en' && /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, ''); // English: 1,410 is one thousand four hundred ten
-    else if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+    if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
     else if (s.includes(',')) s = s.replace(',', '.');
     else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
     return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : null;
@@ -1634,9 +2166,11 @@ window.E18_LESSON=@@E18_LESSON@@;
     return LOG.send({ type, product: PRODUCT, version: B.version, cls: T.code || 'GEEN', session: T.session, data });
   }
   const run = () => S.run, room = () => L.rooms[S.run.ri], ques = () => room().questions[S.run.qi];
-  const lockCode = () => L.rooms.map(r => r.digit).join('');
+  // v1.2: the cabinet's code is the digits in the order of the planner (kast.order), not in the order of play. Route 18 v1.2: 4379.
+  const lockCode = () => V12 && L.kast && Array.isArray(L.kast.order) ? L.kast.order.map(id => (L.rooms.find(R => R.id === id) || { digit: '' }).digit).join('') : L.rooms.map(r => r.digit).join('');
   const elapsed = () => S.run && S.run.t0 ? Math.round((now() - S.run.t0) / 1000) : 0;
   const nQ = () => L.rooms.reduce((s, r) => s + r.questions.length, 0);
+  const stdQs = R => R.questions.filter(Q => !Q.bonus), nStd = () => L.rooms.reduce((s, R) => s + stdQs(R).length, 0), bonusIdx = R => R.questions.findIndex(Q => Q.bonus);
   // Check forms: A and B (parallel, equal length) or one list used for both phases (form A).
   const formQs = f => !L.check ? [] : L.check.A ? L.check[f] : L.check.questions;
   const hasB = () => !!(L.check && L.check.B);
@@ -1645,16 +2179,17 @@ window.E18_LESSON=@@E18_LESSON@@;
   // One record per lesson in sessionStorage and in localStorage (60 minutes), every access in try/catch (private mode: memory only, as before).
   // Kept: the view, the room and question, the answer state of the open question, hints and time penalty, digits found, the start and end check,
   // the lock tries, the class code and the session id (so a restored pair logs on under the same session and is never counted twice).
-  // Never kept: names (there are none), the if-then plan, the plan-slip inputs and the circling gate tap. The end screen is not kept: a
-  // finished run is cleared, so the next pair on the same device starts clean.
+  // Never kept: names (there are none), the if-then plan, the plan-slip inputs and the circling gate tap. The end screen is not kept here: a
+  // finished run is cleared, so the next pair on the same device starts clean (v1.3 keeps its end screen in this tab only: endSave).
   const RUN_LS = 'e18-run-' + RAW.slug, RUN_TTL = 60 * 60 * 1000; // 60 minutes (review 1 Dec 2026, R9): a shared device is clean by the next lesson period
-  const RUN_FP = RAW.rooms.map(R => R.id + ':' + R.questions.length + ':' + String(R.digit).length).join('|') + '/' + (RAW.check ? (RAW.check.A ? 'AB' : 'Q') : '-');
-  const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop'];
+  const RUN_FP = RAW.rooms.map(R => R.id + ':' + R.questions.length + ':' + String(R.digit).length).join('|') + '/' + (RAW.check ? (RAW.check.A ? 'AB' : 'Q') : '-') + (RAW.v13 ? '/v13' : '');
+  const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro'];
   let runSaved = '';
   function freshRun() {
     return { session: LOG.newSession(), klas: S.klas || 'GEEN', forms: ['A', hasB() ? 'B' : 'A'],
       t0: 0, pen: 0, hints: 0, first: 0, done: 0, stopAsk: false, ri: 0, qi: 0, q: null, clue: null, digits: [], lockTries: 0, lockErr: false,
-      chk: { start: null, end: null }, chkDraft: {}, slipDraft: {}, chkErr: false, plan: null, planErr: false, fb: { fun: 0, learned: 0, wish: '', sent: false }, confDraft: {}, endSec: 0, roomT0: 0 };
+      chk: { start: null, end: null }, chkDraft: {}, slipDraft: {}, chkErr: false, plan: null, planErr: false, fb: { fun: 0, learned: 0, wish: '', sent: false }, confDraft: {}, endSec: 0, roomT0: 0,
+      bonus: {}, std: 0, bstars: 0, roomSec: [], lockLast: '' };
   }
   function runSnap() {
     const r = S.run; if (!r || !SAVE_VIEWS.includes(S.view)) return null;
@@ -1692,6 +2227,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = d.run, R = L.rooms[r.ri];
     if (d.view === 'check') return d.phase === 'start' ? t('resumeAtCheckStart') : t('resumeAtCheckEnd');
     if (d.view === 'lock' || d.view === 'open') return t('resumeAtLock');
+    if (d.view === 'pro') return t('resumeAtRoom', 1, R.title);
     if (d.view === 'q') return t('resumeAtQ', r.ri + 1, R.title, r.qi + 1);
     return t('resumeAtRoom', r.ri + 1, R.title);
   }
@@ -1702,7 +2238,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // So "Rekening: ES00 ..." in a one-to-one chat stays text. Own messages ('me'): the chat's optional `selfName`, else the one name that starts every own
   // message, else the hidden "Jij". Returns { them: name => bool, self: name or '' }.
   // A name: one to four words, each with a capital, or a particle such as "van" or "de" ("Milan", "Mevrouw Duin", "Daan van Dijk"); "Gewoon een zin: ..." is no name.
-  const SENDER = /^(\p{Lu}[\p{L}'-]*(?: (?:van|de|der|den|ter|ten|het|\p{Lu}[\p{L}'-]*)){0,3}): /u;
+  const SENDER = /^(\p{Lu}[\p{L}'-]*(?: (?:von|van|zu|de|der|den|\p{Lu}[\p{L}'-]*)){0,3}): /u;
   const senderOf = x => { const m = SENDER.exec(String(x)); return m && m[1].length <= 30 ? m[1] : ''; };
   function chatSenders(D) {
     const ms = D.messages || [], names = new Set(ms.filter(m => m[1] !== 'me').map(m => senderOf(m[2])).filter(Boolean));
@@ -1711,9 +2247,10 @@ window.E18_LESSON=@@E18_LESSON@@;
       self: D.selfName || (own.length && own[0] && own.every(n => n === own[0]) ? own[0] : '') };
   }
   // point: list of line ids of this document that the retry pointer marks (one or more).
+  let markCls = 'point';
   function docHtml(key, D, point, plainPart) {
     const pts = [].concat(point || []);
-    const at = (id, extra) => `class="ln${extra ? ' ' + extra : ''}${pts.includes(id) ? ' point' : ''}" id="ln-${key}-${esc(id)}" tabindex="-1"`;
+    const at = (id, extra) => `class="ln${extra ? ' ' + extra : ''}${pts.includes(id) ? ' ' + markCls : ''}" id="ln-${key}-${esc(id)}" tabindex="-1"`;
     const plain = D.plain ? `<p class="esc-plain"><b>${t('hardWords')}</b>${plainPart ? markIn(D.plain, plainPart, 'ln-plain') : esc(D.plain)}</p>` : '';
     const note = D.note ? `<p class="esc-note">${esc(D.note)}</p>` : '';
     const kind = `<span class="doc-kind">${esc(D.kind || t('kind.' + D.type))}</span>`;
@@ -1754,11 +2291,11 @@ window.E18_LESSON=@@E18_LESSON@@;
     const RU = R.rules; if (!RU || !RU.lines || !RU.lines.length) return '';
     const pts = [].concat(point || []), many = RU.lines.length > 1, head = RU.title || (many ? t('rulesH') : t('ruleH'));
     return `<aside class="esc-rules-box" aria-label="${esc(head)}"><p class="esc-rules-h"><span class="esc-rules-ic" aria-hidden="true">!</span>${esc(head)}</p><ul>`
-      + RU.lines.map(([id, x], i) => `<li class="ln${pts.includes(id) ? ' point' : ''}" id="ln-rules-${esc(id)}" tabindex="-1">${many ? `<b>${esc(t('ruleN', i + 1))}</b> ${esc(x)}` : esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join('') + '</ul></aside>';
+      + RU.lines.map(([id, x], i) => `<li class="ln${pts.includes(id) ? ' ' + markCls : ''}" id="ln-rules-${esc(id)}" tabindex="-1">${many ? `<b>${esc(t('ruleN', i + 1))}</b> ${esc(x)}` : esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join('') + '</ul></aside>';
   }
   // A situation or intro line with the pointed part marked "Kijk hier" (the whole line when the part is not found).
   function markIn(text, part, id) {
-    const i = part ? String(text).indexOf(part) : -1, span = x => `<span class="ln point" id="${id}" tabindex="-1">${esc(x)}</span>`;
+    const i = part ? String(text).indexOf(part) : -1, span = x => `<span class="ln ${markCls}" id="${id}" tabindex="-1">${esc(x)}</span>`;
     return i < 0 ? span(text) : esc(text.slice(0, i)) + span(part) + esc(text.slice(i + part.length));
   }
   function docKeys(R, keys, points) {
@@ -1800,17 +2337,388 @@ window.E18_LESSON=@@E18_LESSON@@;
   const answerParts = (Q, v) => { const tx = id => (Q.options.find(o => o[0] === id) || [id, id])[1]; return [].concat(v).map(tx); };
   const answerLabel = (Q, v) => {
     if (Q.type === 'number') return withUnit(v, Q);
+    if (Q.type === 'sort') return Q.sheet || Q.items.map(([i, x]) => x + ': ' + bucketLabel(Q, Q.correct[i])).join('; ');
+    if (Q.type === 'spot') return Q.sheet || Q.correct.map(id => Q.lines.find(l => l[0] === id)[1]).join('; ');
     return Array.isArray(v) ? joinParts(answerParts(Q, v)) : answerParts(Q, v)[0];
   };
   // The right answer as HTML: the lesson's own sheet text, or one line per part when there are two or more.
   const ansHtml = (Q, v) => { if (v === undefined && Q.sheet) return esc(Q.sheet); const val = v === undefined ? Q.correct : v;
+    if (Q.type === 'sort' || Q.type === 'spot') return `<span class="esc-parts">${(Q.type === 'sort' ? Q.items.map(([i, x]) => x + ': ' + bucketLabel(Q, Q.correct[i])) : Q.correct.map(id => Q.lines.find(l => l[0] === id)[1])).map(x => `<span class="esc-part">${esc(x)}</span>`).join('<span class="sr">; </span>')}</span>`;
     if (Q.type === 'number' || !Array.isArray(val) || val.length < 2) return esc(answerLabel(Q, val));
     return `<span class="esc-parts">${answerParts(Q, val).map(x => `<span class="esc-part">${esc(x)}</span>`).join('<span class="sr">; </span>')}</span>`; };
 
+  // ===== Route 18 v1.3 begin (concept-afwijking 12, 20 Dec 2026) =====
+  // Route 18 v1.3, only with the lesson field `v13` next to the v1.2 fields; without it nothing below runs. What it adds (pilotafwijkingen, concept 12):
+  // three can-do goals (start screen, prologue, case notes, end screen to tick), the class clock and the guide time on the pupil screen, a light
+  // pacing line, "Tijd!" at 00:00 (the same lock event as We stoppen), short synthesized sounds (WebAudio, no files; off by default, a pair turns them on with Geluid, the board
+  // has its own switch, off), documents as tabs, Controleer that stays in view, a worked example and the stakes in every case intro, a level per
+  // puzzle, Weet je nog? for every pair (a short one for a pair behind the guide time), rules folded in a recall-first puzzle, a scam moment in case 2
+  // for every pair, a reveal at the open cabinet and an end screen in three steps (what you achieved with the feedback, the debrief, your plan card).
+  // Nothing of it is sent: no new event, no new event field. Goals, the scam taps, the transfer and the plan card live in this page's memory (the
+  // run, kept in session and local storage as before and cleared at the end check; the end screen in this tab's sessionStorage only, endSave);
+  // the sound choice is one flag in localStorage ("e18-geluid").
+  const V13 = V12 && !!(RAW.v13 && typeof RAW.v13 === 'object'), X13 = V13 ? RAW.v13 : {};
+  const V13S = {
+    accStarsSub: r => v12Bonus(r) ? `Sterne · Gold: ${v12Gold()}, mit Bonus ${v12GoldAll(r)}` : `Sterne · Gold ab ${v12Gold()}`,
+    accRankKey: (g, z, r) => `Gold: 3 Sterne bei je 4 Rätseln. Silber: 2 bei je 4.${v12Bonus(r) ? ' Ein Bonusrätsel zählt nur, wenn es euch hilft.' : ''} Ihr: ${fmtPts(v12Pts(r))} ${v12Pts(r) === 1 ? 'Stern' : 'Sterne'} in ${r.done} Rätseln.`,
+    accRules: s => ['Spielt zu zweit an einem Bildschirm. Sprecht über jedes Rätsel.', 'Sofort richtig: ein Stern. Beim zweiten Versuch richtig: ein halber Stern.',
+      `Falsch? Lest zuerst ${s} Sekunden. Ihr kommt nicht weiter? Tippt auf Hinweis.`, 'Jeder Fall öffnet ein Schloss. Vier Schlösser offen? Dann fehlt noch der Code für den Aktenschrank.'].concat(RAW.boss ? ['Schrank offen? Nach dem Endcheck wartet der Endgegner. Jeder Stern gibt extra Zeit.'] : []),
+    weStopAsk: 'Sagt eure Lehrkraft, dass ihr stoppen sollt?',
+    qsH: 'In 10 Minuten bereit', qsLead: 'Vier Schritte. Eine Uhr misst die Vorbereitungszeit. Sie steht später im Stundenbericht auf diesem Bildschirm.',
+    qsSteps: [['plan', 'Lehrkräfteblatt lesen', 'Eine A4-Seite: Ablauf in 45 Minuten, Lernziele, Bezug zum Bildungsplan und was heikel ist. Etwa 4 Minuten.'],
+      ['print', 'Lösungsblatt und Zettel drucken', 'Die Knöpfe dafür stehen weiter unten auf diesem Bildschirm. Lesen Sie den Code nicht vor und zeigen Sie die Lösungen nicht an der Tafel.'],
+      ['link', 'Link testen', 'Öffnen Sie den Bildschirm der Lernenden in einem neuen Tab. Sehen Sie den Startbildschirm der Lektion? Dann funktioniert der Link. Dieser Test sendet nichts.'],
+      ['board', 'Lektion starten und die Tafelansicht öffnen', 'Tippen Sie auf Lektion starten. Öffnen Sie dann die Tafelansicht: groß, mit Klassencode, QR-Code und Uhr.']],
+    v13GoalsH: 'Nach dieser Lektion könnt ihr:', v13GoalsPro: 'Eure Ziele', v13GoalGot: n => `Ziel ${n} erreicht`, v13GoalPart: n => `Ziel ${n}: halb erreicht`,
+    v13ClockSr: 'Restzeit der Klasse:', v13Guide: (i, x) => `Fall ${i} fertig bei ${x}`, v13Pace: 'Ihr liegt etwas hinter der Richtzeit. Sprecht euch kurz ab, entscheidet und macht weiter. Ihr hängt fest? Tippt auf Hinweis.',
+    v13Warn: 'Noch 1 Minute! Macht dieses Rätsel fertig. Bei 00:00 kommt der Endcheck.', v13Stakes: 'Worum geht es?', v13ExH: 'Beispiel, schon gelöst', v13Lvl: ['leicht', 'knifflig', 'Profi'], v13LvlSr: 'Schwierigkeit:',
+    v13Klopt: 'Stimmt', v13KloptNiet: 'Stimmt nicht', v13KloptQ: 'Stimmt das?', v13KloptA: 'Es stimmt', v13KloptNietA: 'Es stimmt nicht',
+    v13TabsL: 'Dokumente', v13RulesFold: 'Braucht ihr die Regeln? Versucht es erst ohne. Hier tippen, um sie zu sehen.',
+    v13SndL: 'Ton', v13SndOn: 'an', v13SndOff: 'aus', v13SndBoard: 'Ton an der Tafel', v13SndTipOn: 'Tippen, um den Ton einzuschalten', v13SndTipOff: 'Tippen, um den Ton auszuschalten',
+    v13TimeH: 'Stopp! Die Uhr steht auf 00:00.', v13TimeLead: (k, n) => `Ihr habt ${k} von ${n} Fällen gelöst.`, v13TimeNext: 'Jetzt kommt der Endcheck: ähnliche Fragen wie am Anfang. Lasst euch Zeit.',
+    v13MailL: 'Die Mail', v13Found: (a, n) => `Gefunden: ${a} von ${n} Zeichen.`, v13Sign: 'Zeichen für Fake.', v13NoSign: 'Kein Zeichen für Fake.', v13Missed: 'Übersehen.',
+    v13ScamDone: 'Fertig mit der Mail', v13Todo: 'Was tun?',
+    v13StepsL: 'Schlussbildschirm', v13Step: (i, n) => `Schritt ${i} von ${n}`, v13StepNames: ['Euer Ergebnis', 'Besprechung', 'Dein Plan'], v13Next: x => `Weiter: ${x}`, v13Prev: 'Zurück',
+    v13TickH: 'Könnt ihr es jetzt? Hakt ab, was ihr könnt.', v13Practiced: n => `geübt in Fall ${n}`, v13Part: n => `zum Teil geübt, in Fall ${n}`, v13NotPracticed: 'nicht geschafft: Achtet bei der Besprechung darauf',
+    v13ChkLine: (a, b, c, d) => `Startcheck: ${a} von ${b} richtig. Endcheck: ${c} von ${d} richtig.`, v13ChkMore: 'Jede Frage ansehen',
+    v13Local: 'Was du hier wählst und schreibst, wird nicht gesendet. Es bleibt nur in diesem Tab, höchstens eine Stunde.',
+    v13TrCheck: 'Prüfen', v13TrNeed: 'Wähle zuerst überall etwas aus.', v13TrOk: 'Richtig!', v13TrNo: 'Nicht ganz.', v13TrYour: x => `Dein Datum: ${x}.`, v13TrWeekend: 'Das ist ein Wochenende. Erledige es besser ein paar Tage früher.', v13TrToday: 'Das ist heute!',
+    v13PlanH: 'Mein nächster Schritt', v13PlanStep: 'Was tust du?', v13PlanWhen: 'Wann?', v13PlanWhenHelp: 'Wähle einen Tag in den nächsten zwei Wochen.', v13PlanWhere: 'Wer hilft dir oder fragt nach?', v13PlanWhereHelp: 'Kannst du leer lassen. Keinen vollen Namen schreiben.',
+    v13PlanMake: 'Meine Karte erstellen', v13PlanNeed: 'Wähle einen Schritt und ein Datum.', v13PlanPast: 'Dieser Tag ist schon vorbei. Wähle heute oder später.', v13PlanCardH: 'Mein nächster Schritt', v13PlanPrint: 'Drucken oder als PDF speichern', v13PlanAgain: 'Plan ändern',
+    v13PlanHome: 'Zeig diese Karte jemandem, dem du vertraust. Mach ein Foto, wenn du sie behalten willst.', v13PlanSlip: 'Schreib deinen Schritt auch auf deinen Zettel.',
+    v13QsCard: 'Lehrkräfteblatt öffnen (PDF)', v13QsPack: 'Fälle auf Papier (Reserve)',
+    v13TakeH: 'Alle Tipps aus den Fällen', v13SlipH: 'Was steht auf deinem Zettel?', v13FastH: 'Früher fertig?', v13FbH: 'Wie fandet ihr es?'
+  };
+  // The teacher's help texts that still said "kamer" or "het slot" (review 20 Dec 2026, F2): the same text with zaak, zaken and the archiefkast.
+  const V13FIX = { };
+  const v13Zaak = v => typeof v === 'string' ? v.replace(/\bKamers\b/g, 'Zaken').replace(/\bkamers\b/g, 'zaken').replace(/\bKamer\b/g, 'Zaak').replace(/\bkamer\b/g, 'zaak').replace(/\bHet slot\b/g, 'De archiefkast').replace(/\bhet slot\b/g, 'de archiefkast')
+    : Array.isArray(v) ? v.map(x => Array.isArray(x) && x[0] === 'lock' ? ['lock', 'De archiefkast gaat niet open', ['De code volgt de jaarplanner op de kast, niet de volgorde van de zaken. Laat het tweetal de tekeningen op de briefjes naast de planner leggen.', 'Na drie foute codes laat de kast de code zien.']] : v13Zaak(x)) : v;
+  const v13t = tt => (k, ...a) => Object.prototype.hasOwnProperty.call(V13S, k) ? (typeof V13S[k] === 'function' ? V13S[k](...a) : V13S[k]) : V13FIX[k] ? v13Zaak(tt(k, ...a)) : tt(k, ...a);
+  if (V13) { t = v13t(t); document.documentElement.classList.add('v13'); }
+
+  // ----- class clock, guide time, pacing line, Tijd! at 00:00 -----
+  // The clock is the pair's own: 24 minutes (the lesson minutes, or &tijd= from the teacher's link) from the end of the start check, as the boss
+  // already counts (classEndAt). The guide time per case is the board's ("klaar bij 15:00"). Nothing is sent; at 00:00 the escape goes to the
+  // "Tijd!" screen, whose button is the one of We stoppen (stopExit: the same lock event {opened: false, sec} as when the teacher says stop).
+  const v13Left = () => Math.max(0, LIMIT_MIN * 60 - elapsed());
+  const v13GuideLeft = i => { const g = L.guideAt && L.guideAt[i]; return g == null ? null : Math.max(0, LIMIT_MIN * 60 - g * 60); };
+  const v13Behind = () => { const r = S.run, g = r && L.guideAt && L.guideAt[r.ri]; return !!(r && r.t0 && g != null && (S.view === 'intro' || S.view === 'q') && elapsed() > g * 60 + (X13.paceSec || 60)); };
+  function v13Clock() {
+    const r = run(), left = v13Left(), at = S.view === 'lock' ? null : v13GuideLeft(r.ri);
+    return `<span class="v13-clock${left <= 120 ? ' low' : ''}" id="v13clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="sr">${esc(t('v13ClockSr'))} </span><b id="v13left" role="timer">${mmss(left)}</b>${at != null ? `<small id="v13guide">${esc(t('v13Guide', r.ri + 1, mmss(at)))}</small>` : ''}</span>`;
+  }
+  // The pacing line and the one-minute line are two parts, each at most once on the screen (v13Tick adds a part only when its own id is absent:
+  // the pace line after a warning that is already there no longer brings a second "Nog 1 minuut!").
+  const v13PaceLine = () => v13Behind() ? `<p class="v13-pace" id="v13pace" role="status">${esc(t('v13Pace'))}</p>` : '';
+  const v13WarnLine = () => S.run && S.run.v13warn && v13Left() > 0 ? `<p class="v13-pace v13-warn" id="v13warn" role="status">${esc(t('v13Warn'))}</p>` : '';
+  const v13Pace = () => v13PaceLine() + v13WarnLine();
+  function v13TimeView() {
+    const r = run(), k = r.digits.filter(x => x != null).length, n = L.rooms.length;
+    return hud() + `<section class="card esc-stopv v13-time" aria-labelledby="stoph"><p class="v13-time-big" aria-hidden="true">00:00</p><h2 tabindex="-1" id="stoph">${esc(t('v13TimeH'))}</h2><p class="esc-cluetext">${esc(t('v13TimeLead', k, n))}</p><p>${esc(t('v13TimeNext'))}</p><div class="row"><button class="btn esc-go big" data-act="p-skip" id="pskip">${t('pStopSkip')}</button></div></section>`;
+  }
+
+  // ----- sound: short synthesized effects (WebAudio, no files) -----
+  const V13SND = 'e18-geluid', TUNES = { right: [[784, 0, .09], [1047, .07, .18]], wrong: [[247, 0, .16, 'triangle'], [196, .11, .22, 'triangle']], unlock: [[587, 0, .07], [880, .06, .16]],
+    open: [[523, 0, .12], [659, .1, .12], [784, .2, .12], [1047, .3, .4]], win: [[523, 0, .11], [659, .11, .11], [784, .22, .11], [1047, .33, .22], [784, .55, .09], [1047, .64, .5]],
+    end: [[392, 0, .14], [523, .14, .3]], time: [[880, 0, .2], [698, .22, .2], [523, .44, .45]], gong: [[440, 0, .7], [659, 0, .7]] };
+  // Off by default (control room, 20 Dec 2026: 30 laptops at once is too loud). A pair turns it on with Geluid; that choice is the one flag "e18-geluid" = 1.
+  let v13SndOn = (() => { try { return localStorage.getItem(V13SND) === '1'; } catch (e) { return false; } })(), v13Ac = null, v13BoardSnd = false;
+  function v13Audio() { if (v13Ac) return v13Ac; const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { v13Ac = new A(); } catch (e) { v13Ac = null; } return v13Ac; }
+  function v13Snd(k) {
+    if (!V13) return; const board = S.view === 'proj';
+    if (board ? !v13BoardSnd : !v13SndOn) return;
+    const ac = v13Audio(), N = TUNES[k]; if (!ac || !N) return;
+    try { if (ac.state === 'suspended') ac.resume(); const t0 = ac.currentTime + .02;
+      N.forEach(([f, at, d, type]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(.0001, t0 + at); g.gain.exponentialRampToValueAtTime(.11, t0 + at + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + at + d);
+        o.connect(g); g.connect(ac.destination); o.start(t0 + at); o.stop(t0 + at + d + .05); }); } catch (e) { /* no sound on this device: the screen says it all */ }
+  }
+  // The pupil's switch sits next to Leeshulp (one tab stop, 44 px); a name that does not change and aria-pressed for on or off.
+  function v13SndBtn() {
+    if (!V13 || document.getElementById('v13snd')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'v13snd'; b.className = 'v13-snd';
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg><span>${esc(t('v13SndL'))}</span><small aria-hidden="true"></small>`;
+    const upd = () => { b.setAttribute('aria-pressed', String(v13SndOn)); b.querySelector('small').textContent = v13SndOn ? t('v13SndOn') : t('v13SndOff'); b.title = v13SndOn ? t('v13SndTipOff') : t('v13SndTipOn'); };
+    b.addEventListener('click', () => { v13SndOn = !v13SndOn; try { localStorage.setItem(V13SND, v13SndOn ? '1' : '0'); } catch (e) { /* the choice holds for this page */ } upd(); if (v13SndOn) v13Snd('right'); });
+    upd(); const bar = document.querySelector('.e18-ra');
+    if (bar) bar.insertBefore(b, bar.firstChild); else { const d = document.createElement('div'); d.className = 'e18-ra'; d.appendChild(b); document.body.insertBefore(d, document.body.firstChild); }
+  }
+  if (V13) document.addEventListener('DOMContentLoaded', v13SndBtn);
+  // Sound after a tap or a submit: compare the state before (capture) with the state after the lesson's own handler (document, bubble).
+  let v13Pre = null, v13BossPh = '', v13BoardMark = -1, v13BossSeen = null;
+  const v13State = () => { const r = S.run, q = r && r.q; return { v: S.view, qs: q ? q.state : '', qt: q ? q.tries : 0, qr: !!(q && q.right), rc: r ? r.rcq : null, ri: r ? r.ri : 0,
+    d: r ? r.digits.filter(x => x != null).length : 0, lt: r ? r.lockTries : 0, br: BS ? BS.right || 0 : 0, bw: BS ? BS.wrong || 0 : 0 }; };
+  function v13Sfx(a, b) {
+    if (b.v === 'open' && a.v !== 'open') return v13Snd('open');
+    if (b.d > a.d) return v13Snd('unlock');
+    if (b.br > a.br || b.bw > a.bw) { v13BossSeen = [b.br, b.bw]; return v13Snd(b.br > a.br ? 'right' : 'wrong'); }
+    if (a.v === 'q' && b.v === 'q' && b.qt > a.qt) return v13Snd(b.qs === 'done' && b.qr ? 'right' : 'wrong');
+    if (a.rc === 'ask' && b.rc && b.rc !== 'ask') { const R = L.rooms[b.ri]; return v13Snd(R && R.recall && v13RecallOk(R.recall, b.rc) ? 'right' : 'wrong'); }
+    if (a.v === 'lock' && b.v === 'lock' && b.lt > a.lt) return v13Snd('wrong');
+  }
+  ['click', 'submit'].forEach(ev => { document.addEventListener(ev, () => { v13Pre = V13 && S.run ? v13State() : null; }, true);
+    document.addEventListener(ev, () => { const a = v13Pre; v13Pre = null; if (a && S.run) v13Sfx(a, v13State()); }); });
+
+  function v13Tick() {
+    if (!V13) return;
+    const r = S.run;
+    if (r && r.t0 && ESCAPE_VIEWS.includes(S.view)) {
+      const left = v13Left(), el = document.getElementById('v13left');
+      if (el && el.textContent !== mmss(left)) { el.textContent = mmss(left); const c = el.closest('.v13-clock'); if (c) c.classList.toggle('low', left <= 120); }
+      if (left <= 60 && left > 0 && !r.v13warn) { r.v13warn = true; v13Snd('gong'); const n = document.getElementById('v13pace') || document.getElementById('v12next'); if (n && !document.getElementById('v13warn')) n.insertAdjacentHTML('afterend', v13WarnLine()); }
+      if (left <= 0 && !r.timeOut) { r.timeOut = true; r.stopAsk = false; r.prevView = S.view; r.lockErr = false; r.lockVals = null; S.view = 'stop'; render('#stoph'); v13Snd('time'); return; }
+      if (v13Behind() && !document.getElementById('v13pace')) { const n = document.getElementById('v12next'); if (n) n.insertAdjacentHTML('afterend', v13PaceLine()); }
+    }
+    // the board: a soft gong at each guide time and a close at 00:00, only with "Geluid op het bord" on (off by default)
+    if (S.view === 'proj' && (T.running || T.left <= 0)) { const marks = (L.guideAt || []).map(g => g * 60).concat(T.dur * 60), gone = T.dur * 60 - T.left, k = marks.filter(x => gone >= x).length;
+      if (v13BoardMark >= 0 && k > v13BoardMark && v13BoardSnd) v13Snd(k >= marks.length ? 'time' : 'gong'); v13BoardMark = k; } else v13BoardMark = -1;
+    // a boss answer by a swipe or an arrow key (no click): the same sound, from here
+    if (BS) { const br = BS.right || 0, bw = BS.wrong || 0, o = v13BossSeen; if (o && (br > o[0] || bw > o[1]) && br >= o[0] && bw >= o[1]) v13Snd(br > o[0] ? 'right' : 'wrong'); v13BossSeen = [br, bw]; }
+    // the boss: a fanfare when it is beaten, a short close otherwise (the boss may end by its own clock, so here and not on a tap)
+    const ph = BS ? BS.phase : ''; if (v13BossPh === 'play' && ph === 'end' && S.view === 'boss') v13Snd(BS.last && BS.last.beaten ? 'win' : 'end'); v13BossPh = ph;
+  }
+  if (V13) setInterval(v13Tick, 250);
+
+  // ----- documents as tabs, rules folded in a recall-first puzzle -----
+  const v13Id = k => 'v13-' + String(k).replace(/[^a-z0-9_-]/gi, '');
+  const v13DocName = (k, D) => D.tab || (D.type === 'chat' ? 'Chat mit ' + D.name : D.title || D.place || D.from || k);
+  function v13Tabs(R, list, pts, cur) {
+    const pd = pts.filter(p => p.doc[0] !== '@'), pp = pts.find(p => p.doc === '@plain');
+    const on = pd.length && list.includes(pd[0].doc) ? pd[0].doc : list.includes(cur) ? cur : list[0];
+    return `<div class="v13-tabs"><div class="v13-tablist" role="tablist" aria-label="${esc(t('v13TabsL'))}">` + list.map(k => `<button type="button" role="tab" class="v13-tab" id="${v13Id(k)}-t" aria-controls="${v13Id(k)}-p" aria-selected="${k === on}" tabindex="${k === on ? 0 : -1}" data-v13tab="${esc(k)}">${esc(v13DocName(k, R.docs[k]))}</button>`).join('') + '</div>'
+      + list.map(k => `<div class="v13-panel" role="tabpanel" id="${v13Id(k)}-p" aria-labelledby="${v13Id(k)}-t" tabindex="0"${k === on ? '' : ' hidden'}>${docHtml(k, R.docs[k], pd.filter(p => p.doc === k).map(p => p.line), pp && R.docs[k].plain && R.docs[k].plain.includes(pp.line) ? pp.line : null)}</div>`).join('') + '</div>';
+  }
+  function v13Stage(R, Q, pts, rulesTop, P) {
+    const r = run(), q = Q ? r.q : null, list = docKeys(R, Q ? Q.docs : null, pts);
+    if (Q && !rulesTop && !list.length && v12Kind(Q) && !Q.recallFirst) { const ru = rulesFor(R, pts); if (ru) return { docs: '', left: ru, n: 0 }; } // a phone: the rules before the answers, not after them
+    if (list.length < 2 && !(Q && Q.recallFirst)) return P;
+    let rules = rulesFor(R, pts);
+    if (rules && Q && Q.recallFirst) { const open = q && (q.state === 'retry' || q.state === 'gate') && pts.some(p => p.doc === '@rules'); rules = `<details class="v13-rfold"${open ? ' open' : ''}><summary>${esc(t('v13RulesFold'))}</summary>${rules}</details>`; }
+    const cur = Q ? q.tab : (String(r.v13tab || '').split(':')[0] === String(r.ri) ? String(r.v13tab).slice(String(r.ri).length + 1) : '');
+    const docs = list.length >= 2 ? v13Tabs(R, list, pts, cur) : docsOnly(R, Q ? Q.docs : null, pts);
+    if (rulesTop) return { docs: rules + docs, left: '', n: list.length };
+    return docs ? { docs, left: rules, n: list.length } : { docs: rules, left: '', n: 0 };
+  }
+  function v13TabGo(b, focus) {
+    const box = b.closest('.v13-tabs'); if (!box) return;
+    box.querySelectorAll('[role="tab"]').forEach(x => { const on = x === b; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; const p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on; });
+    if (focus) b.focus();
+    const r = S.run; if (r) { if (S.view === 'q' && r.q) r.q.tab = b.dataset.v13tab; else r.v13tab = r.ri + ':' + b.dataset.v13tab; saveRun(); }
+  }
+  document.addEventListener('click', e => { const b = V13 && e.target.closest && e.target.closest('[data-v13tab]'); if (b) v13TabGo(b, false); });
+  document.addEventListener('keydown', e => {
+    const b = V13 && e.target.closest && e.target.closest('[data-v13tab]'); if (!b || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    const all = [...b.parentNode.querySelectorAll('[data-v13tab]')], i = all.indexOf(b), j = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
+    e.preventDefault(); v13TabGo(all[j], true);
+  });
+  // "Toon waar het staat" to a line in a closed tab or folded rules: open it first (capture, before the lesson's own handler scrolls to it)
+  document.addEventListener('click', e => {
+    const b = V13 && e.target.closest && e.target.closest('[data-act="show-line"]'); if (!b) return; const el = document.getElementById(b.dataset.id); if (!el) return;
+    const p = el.closest('.v13-panel'); if (p && p.hidden) { const tb = document.getElementById(p.getAttribute('aria-labelledby')); if (tb) v13TabGo(tb, false); }
+    const f = el.closest('details.v13-rfold'); if (f) f.open = true;
+  }, true);
+
+  // ----- goals, stakes, worked example, level -----
+  const v13GoalDone = (g, r) => !!r && (g.rooms || []).length > 0 && g.rooms.every(id => { const i = L.rooms.findIndex(R => R.id === id); return i >= 0 && r.digits[i] != null; });
+  function v13Goals(where) {
+    const G = X13.goals || []; if (!G.length) return '';
+    return `<div class="v13-goals v13-goals-${where}" id="v13goals"><p class="v13-goals-h">${esc(where === 'pro' ? t('v13GoalsPro') : t('v13GoalsH'))}</p><ol>${G.map(g => `<li>${esc(g.text)}</li>`).join('')}</ol></div>`;
+  }
+  function v13NoteGoal(R) { // the goal this case completes (or half of it)
+    const r = run(), G = X13.goals || [], out = [];
+    G.forEach((g, n) => { if (!(g.rooms || []).includes(R.id)) return; const done = v13GoalDone(g, r);
+      out.push(`<p class="v13-goalgot${done ? '' : ' half'}${r.fx === 'note' ? ' pop' : ''}" id="v13goalgot"><span class="v13-tick" aria-hidden="true">${done ? '✓' : '½'}</span><span><b>${esc(t(done ? 'v13GoalGot' : 'v13GoalPart', n + 1))}</b> ${esc(g.text)}</span></p>`); });
+    return out.join('');
+  }
+  function v13Intro(R) {
+    const X = R.v13 || {};
+    return (X.stakes ? `<p class="v13-stakes"><b>${esc(t('v13Stakes'))}</b> ${esc(X.stakes)}</p>` : '')
+      + (X.example && X.example.length ? `<div class="v13-ex" id="v13ex"><p class="v13-ex-h">${esc(t('v13ExH'))}</p><ol>${X.example.map((x, i) => `<li${i === X.example.length - 1 ? ' class="so"' : ''}>${esc(x)}</li>`).join('')}</ol></div>` : '');
+  }
+  const v13Level = Q => { const n = Math.max(1, Math.min(3, Q.level || (Q.bonus ? 3 : 1))); return ` <span class="v13-lvl l${n}"><span class="sr">${esc(t('v13LvlSr'))} </span><span aria-hidden="true">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span> ${esc(t('v13Lvl')[n - 1])}</span>`; };
+  // Weet je nog? for every pair (v1.2 skipped it for a pair behind). A pair more than recallLagSec behind the guide time of the previous case gets the
+  // short form: one statement (rc.short {s, ok}) and Klopt or Klopt niet, still without the rules in view. Never sent, as in v1.2.
+  const v13RecallShort = rc => { const r = run(), i = r.ri, g = L.guideAt && L.guideAt[i - 1];
+    if (r.rcShortRi !== i) { r.rcShortRi = i; r.rcShort = !!(rc.short && g != null && v12Lead() > g * 60 + Number(RAW.recallLagSec == null ? 30 : RAW.recallLagSec)); }
+    return r.rcShort && rc.short ? rc.short : null; };
+  const v13RecallOpts = rc => v13RecallShort(rc) ? [['ja', t('v13Klopt')], ['nee', t('v13KloptNiet')]] : rc.options;
+  const v13RecallQ = rc => { const sh = v13RecallShort(rc); return sh ? t('v13KloptQ') + ' ' + sh.s : rc.q; };
+  const v13RecallOk = (rc, v) => { const sh = V13 && run().rcShortRi === run().ri && run().rcShort && rc.short; return sh ? v === (sh.ok ? 'ja' : 'nee') : v === rc.correct; };
+  const v13RecallRight = rc => { const sh = V13 && run().rcShort && rc.short; return sh ? (sh.ok ? t('v13KloptA') : t('v13KloptNietA')) : (rc.options.find(o => o[0] === rc.correct) || [, ''])[1]; };
+
+  // ----- the scam moment (case 2, every pair): tap the signs of a fake mail; no star, no penalty, nothing sent -----
+  const v13ScamOf = R => (V13 && R && R.v13 && R.v13.scam) || null;
+  const v13ScamOpen = R => !!v13ScamOf(R) && !(run().sc && run().sc.done);
+  function v13ScamCard(R) {
+    const M = v13ScamOf(R); if (!M) return ''; const r = run(), sc = r.sc || (r.sc = { found: [], no: [], done: false }), n = M.parts.filter(p => p[2]).length;
+    const part = ([id, x, sign, why, kind]) => { const f = sc.found.includes(id), no = sc.no.includes(id), miss = sc.done && sign && !f;
+      return `<button type="button" class="v13-mp${kind ? ' ' + esc(kind) : ''}${f ? ' sign' : ''}${no ? ' nosign' : ''}${miss ? ' missed' : ''}" data-v13scam="${esc(id)}" aria-pressed="${f || no}"${sc.done || f || no ? ' aria-disabled="true"' : ''}><span class="v13-mpt">${esc(x)}</span>${f || no || miss ? `<span class="v13-why">${esc((f ? t('v13Sign') : no ? t('v13NoSign') : t('v13Missed')) + ' ' + why)}</span>` : ''}</button>`; };
+    const src = (M.sources || []).map(srcLink).filter(Boolean).join('; ');
+    return `<section class="card v13-scam" id="v13scam" aria-labelledby="v13scamh"><h2 class="h3" id="v13scamh" tabindex="-1">${esc(M.title)}</h2><p>${esc(M.lead)}</p><p class="v13-task"><b>${esc(M.task)}</b></p>
+      <div class="v13-mail" role="group" aria-label="${esc(t('v13MailL'))}"><p class="v13-stamp">${esc(M.stamp)}</p>${M.parts.map(part).join('')}</div><p class="v13-mailn" id="v13mailn" role="status">${esc(t('v13Found', sc.found.length, n))}</p>
+      ${sc.done ? `<div class="v13-todo" id="v13todo" tabindex="-1"><p><b>${esc(t('v13Todo'))}</b> ${esc(M.todo)}</p>${src ? `<details class="esc-src v12-src"><summary>${t('v12Sources', (M.sources || []).length)}</summary><p>${src}</p></details>` : ''}</div>`
+      : `<div class="row"><button type="button" class="btn ghost" data-v13scamdone="1" id="v13scamdone">${esc(t('v13ScamDone'))}</button></div>`}</section>`;
+  }
+  document.addEventListener('click', e => {
+    if (!V13 || !S.run || S.view !== 'clue') return; const R = room(), M = v13ScamOf(R); if (!M) return; const r = run(), sc = r.sc || (r.sc = { found: [], no: [], done: false });
+    const b = e.target.closest && e.target.closest('[data-v13scam]'), d = e.target.closest && e.target.closest('[data-v13scamdone]');
+    if (b && !sc.done) { const id = b.dataset.v13scam, P = M.parts.find(p => p[0] === id); if (!P || sc.found.includes(id) || sc.no.includes(id)) return;
+      (P[2] ? sc.found : sc.no).push(id); v13Snd(P[2] ? 'right' : 'wrong');
+      if (sc.found.length >= M.parts.filter(p => p[2]).length) { sc.done = true; render('#v13todo', true); } else render(`[data-v13scam="${CSS.escape(id)}"]`, true); }
+    else if (d && !sc.done) { sc.done = true; render('#v13todo', true); }
+  });
+
+  // ----- the reveal at the open cabinet: what the pair saved, case by case (only the cases it closed) -----
+  function v13Reveal(r) {
+    const X = X13.reveal; if (!X || !Array.isArray(X.lines)) return '';
+    const lines = X.lines.map((x, i) => r.digits[i] != null ? x : null).filter(Boolean); if (!lines.length) return '';
+    return `<section class="v13-reveal" id="v13reveal" aria-labelledby="v13revh"><p class="v13-reveal-h" id="v13revh">${esc(X.title)}</p><ul>${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${X.twist ? `<p class="v13-twist">${esc(X.twist)}</p>` : ''}</section>`;
+  }
+
+  // ----- end screen in three steps -----
+  // In the order of the lesson, the same on the pupil screen, the teacher screen and the spelleiderskaart (grade 20 Dec 2026, MUST 4 and 5):
+  // 1 what you achieved (rank, goals to tick, the checks in one line, the boss) with the feedback taps on the same screen, so a pair can rate the
+  // lesson without a click; 2 the debrief at minute 33 (the four statements, Snel klaar?); 3 your plan in the last minutes (one rule on your own
+  // situation, then a step with a date: a card to print or keep). A reload on the end screen comes back to the same step with the ticks, the plan
+  // and the feedback (MUST 6): kept in this tab only (sessionStorage, at most RUN_TTL, as the boss), never sent; a new start or Opnieuw clears it.
+  const v13Date = iso => { const [y, m, d] = String(iso).split('-').map(Number); return v13Ymd(y, [m, d]).txt; };
+  const v13Ymd = (y, md) => { const [m, d] = md; const dt = new Date(y, m - 1, d); return { dt, txt: `${['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][dt.getDay()]}, ${d}. ${MONTHS.de[m - 1]} ${y}`, we: dt.getDay() === 0 || dt.getDay() === 6 }; };
+  const v13Today = () => { const d = new Date(now()); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const v13Iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const v13Fill = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => o[k] != null ? o[k] : m);
+  // MUST 2: the registration date of the pupil's own route in the chosen exam year, against today on this device. The dates count "tot en met",
+  // so a date is past from the day after. next: the same day a year later (the next date that counts for a numerus fixus); alt: the date of the
+  // other bachelors in the same year (for a pupil past the fixus date). The texts for a past date are in the lesson data (v13.transfer.past).
+  function v13Reg(tr) { // de-lektionen: a deadline counted from the pupil's own start day (X.add: days or months); shift: a weekend end moves to Monday
+    const X = X13.transfer || {}, A = (X.add || {})[(X.key || {})[tr.route]], m0 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tr.year || ''); if (!A || !m0) return null;
+    const dt = new Date(+m0[1], +m0[2] - 1, +m0[3]); if (A.m) { const day = dt.getDate(); dt.setDate(1); dt.setMonth(dt.getMonth() + A.m); dt.setDate(Math.min(day, new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate())); }
+    dt.setDate(dt.getDate() + (A.d || 0)); let moved = false; if ((X.shift || []).includes(tr.route)) while (dt.getDay() === 0 || dt.getDay() === 6) { dt.setDate(dt.getDate() + 1); moved = true; }
+    const when = v13Ymd(dt.getFullYear(), [dt.getMonth() + 1, dt.getDate()]); return { when, past: when.dt < v13Today(), today: +when.dt === +v13Today(), moved, label: (X.cardDate || {})[tr.route] || '' };
+  }
+  function v13Fb(r) {
+    if (!logActive()) return '';
+    const row = (k, lab, lo, hi) => `<fieldset><legend>${lab}</legend><div class="taps" role="group">${[1, 2, 3, 4, 5].map(v => `<button class="tap" data-act="tap" data-k="${k}" data-v="${v}" aria-pressed="${r.fb[k] === v}" aria-label="${t('ofFive', v)}${v === 1 ? ', ' + lo : v === 5 ? ', ' + hi : ''}">${v}</button>`).join('')}</div><small class="note">1 = ${lo}, 5 = ${hi}</small></fieldset>`;
+    const wish = `<fieldset class="wish"><legend>${t('wishQ')} <small>${t('wishOpt')}</small></legend><div class="wish-opts" role="group">${wishList().map(w => `<button class="tap wish-tap" data-act="wish" data-v="${w}" aria-pressed="${r.fb.wish === w}">${esc(t('wishes')[w])}</button>`).join('')}</div></fieldset>`;
+    return r.fb.sent ? `<section class="card esc-wide v13-fb" id="pfb" tabindex="-1"><p id="pfbmsg">${pfbMsg()}</p></section>`
+      : `<section class="card esc-wide v13-fb" aria-labelledby="v13fbh"><h2 class="h3" id="v13fbh">${t('pfbTitle')}</h2><div class="v13-fbrow">${row('fun', t('fun'), t('funLo'), t('funHi'))}${row('learned', t('learned'), t('learnedLo'), t('learnedHi'))}</div><fieldset class="wish" id="hardq"><legend>${t('hardQ')} <small>${t('hardOpt')}</small></legend><div class="wish-opts" role="group">${HARDS.map(w => `<button class="tap wish-tap" data-act="hard" data-v="${w}" aria-pressed="${r.fb.hard === w}">${esc(t('hards')[w])}</button>`).join('')}</div></fieldset>${wish}
+          <div class="row"><button class="btn" data-act="send-pfb" ${r.fb.fun && r.fb.learned ? '' : 'disabled'}>${t('send')}</button></div><p class="note">${t('pfbNote')}</p></section>`;
+  }
+  function v13Step1(r) {
+    const A = r.chk.start, Z = r.chk.end, skipped = r.stopped === 'skip', rk = rankOf(r.first, r.done), G = X13.goals || [], tk = r.v13tick || {};
+    const rows = res => res ? formQs(res.form).filter(Q => !Q.control).map(Q => `<tr><th scope="row">${esc(Q.prompt)}</th><td data-h="${esc(t('colRight'))}">${esc(chkAns(Q))}</td><td data-h="${esc(t('colResult'))}">${res.ans[Q.id] === Q.correct ? t('ok') : t('wrong')}</td></tr>`).join('') : '';
+    const xr = res => { const Q = res && formQs(res.form).find(x => x.control); return Q ? res.ans[Q.id] === Q.correct : null; }, xa = xr(A), xz = xr(Z), hi = x => !!x && x.score >= Math.ceil(0.75 * x.max);
+    const goals = G.length ? `<section class="card esc-wide v13-tickcard" aria-labelledby="v13tickh"><h2 class="h3" id="v13tickh">${esc(t('v13TickH'))}</h2><ul class="v13-ticks">${G.map((g, i) => { const done = v13GoalDone(g, r), ix = (g.rooms || []).map(id => L.rooms.findIndex(R => R.id === id)), got = ix.filter(k => k >= 0 && r.digits[k] != null).map(k => k + 1).join(' und ');
+      return `<li><label class="v13-tk"><input type="checkbox" data-v13tick="${esc(g.id || String(i))}"${tk[g.id || String(i)] ? ' checked' : ''}><span><b>${esc(g.text)}</b><small class="${done ? 'ok' : ''}">${esc(done ? t('v13Practiced', got) : got ? t('v13Part', got) : t('v13NotPracticed'))}</small></span></label></li>`; }).join('')}</ul></section>` : '';
+    const strook = L.check && A && Z ? `<p class="note" id="strook"><b>${t('strookH')}:</b> ${esc(t('strookLine', hi(A), hi(Z), xa, xz))}</p>` : '';
+    // the checks in one card: the line, the class count line, and per question (with the control question) folded
+    const chk = L.check && A && Z ? `<section class="card esc-wide v13-chk"><p id="v13chk">${esc(t('v13ChkLine', A.score, A.max, Z.score, Z.max))}</p>${strook}<details><summary>${esc(t('v13ChkMore'))}</summary>${xa != null || xz != null ? `<p id="xline">${esc(t('ctlLine', xa, xz))}</p>` : ''}<table class="esc-chk-t"><thead><tr><th scope="col">${t('colQ')}</th><th scope="col">${t('colRight')}</th><th scope="col">${t('colResult')}</th></tr></thead><tbody>
+      <tr><th colspan="3" scope="colgroup">${t('colBefore')}</th></tr>${rows(A)}<tr><th colspan="3" scope="colgroup">${t('colAfter')}</th></tr>${rows(Z)}</tbody></table></details></section>` : '';
+    const head = `<h1 class="esc-won" tabindex="-1" id="v13endh">${skipped ? t('roomsDone', L.rooms.filter((x, i) => r.digits[i] != null).length, L.rooms.length) : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}`;
+    return `<div class="v13-cols"><div class="v13-col"><div class="r18-vault r18-hero v13-hero r18-${rk || 'goud'}">${rk ? '<i class="r18-glow"></i>' : ''}${head}${rankCard(r, false)}</div>
+      <p class="v13-statline" id="statfirst">${esc(t('v12FirstLine', r.first, r.done))} · ${esc(t('statHints'))}: ${r.hints}</p>${bossWinCard()}${goals}</div><div class="v13-col">${v13Fb(r)}${chk}</div></div>`;
+  }
+  function v13Step2(r) {
+    const talk = L.debrief && L.debrief.length ? `<section class="card esc-wide"><h2 class="h3">${t('talkTitle')}</h2><ul class="esc-talk">${L.debrief.map(p => `<li>${esc(p)}</li>`).join('')}</ul></section>` : '';
+    const fast = L.fast && L.fast.q ? `<details class="card esc-wide esc-quick" id="quick"><summary>${t('quickH')}</summary><p>${esc(L.fast.q)}</p><p class="note">${t('quickNote')}</p></details>` : '';
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(t('v13StepNames')[1])}</h1><div class="v13-cols"><div class="v13-col">${talk}</div><div class="v13-col"><p class="note" id="buddy">${t('buddy')}</p>${fast}</div></div>`;
+  }
+  function v13Step3(r) {
+    const X = X13.transfer || {}, P = X.past || {}, tr = r.v13tr || {}, pl = r.v13plan || {}, years = X.years || [], g = tr.done ? v13Reg(tr) : null;
+    const radios = (name, opts, cur) => `<div class="opts">${opts.map(([v, x]) => `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}"${String(cur) === String(v) ? ' checked' : ''}><span>${esc(x)}</span></label>`).join('')}</div>`;
+    let trFb = '';
+    if (tr.done) { const ok = tr.date === (X.key || {})[tr.route];
+      const mine = !g ? '' : !g.past ? `<p class="v13-yourdate" id="v13your"><b>${esc(g.label)}: ${esc(g.when.txt)}.</b>${g.moved ? ' ' + esc(X.shiftNote || '') : ''}${g.today ? ' ' + esc(t('v13TrToday')) : ''}</p>`
+        : `<p class="v13-yourdate v13-past" id="v13your"><b>${esc(g.label)}: ${esc(g.when.txt)}.</b> ${esc(P[tr.route] || '')}</p>`;
+      trFb = `<div class="esc-fb ${ok ? 'ok' : 'no'} v13-trfb" id="v13trfb" tabindex="-1"><p><b>${esc(ok ? t('v13TrOk') : t('v13TrNo'))}</b> ${esc((X.why || {})[tr.route] || '')}</p>${mine}</div>`; }
+    const trBox = `<section class="card esc-wide v13-tr" aria-labelledby="v13trh"><h2 class="h3" id="v13trh">${esc(X.h || '')}</h2><p>${esc(X.lead || '')}</p><form data-v13form="tr" novalidate>
+      <fieldset><legend>${esc(X.qRoute || '')}</legend>${radios('v13route', X.routes || [], tr.route)}</fieldset>
+      <label class="field" for="v13start">${esc(X.qStart || '')} <small>${esc(X.startHelp || '')}</small><input type="date" id="v13start" name="v13start" min="2024-01-01" max="2032-12-31" value="${esc(tr.year || '')}" autocomplete="off"></label>
+      <fieldset><legend>${esc(X.qDate || '')}</legend>${radios('v13date', (X.dates || []).map(d => [d[0], d[1]]), tr.date)}</fieldset>
+      ${tr.err ? `<p class="err" role="alert" id="v13trerr">${esc(t('v13TrNeed'))}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${esc(t('v13TrCheck'))}</button></div></form>${trFb}</section>`;
+    const PL = X13.plan || {}, step = (PL.steps || []).find(s => s[0] === pl.step);
+    const cardX = g ? `<p class="v13-card-x" id="v13cardx">${esc(g.label)}: ${esc(g.when.txt)}</p>` : '';
+    const card = pl.made && step ? `<div class="plan-out v13-card" id="v13card" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(t('v13PlanCardH'))}</p><p class="v13-card-a"><b>${esc(step[1])}</b>${pl.where ? ' · ' + esc(pl.where) : ''}</p><p class="v13-card-d">${esc(v13Date(pl.when))}</p>${cardX}<p class="v13-card-h">${esc(t('v13PlanHome'))}</p></div>
+      <p class="note">${esc(t('v13PlanSlip'))}</p><div class="row"><button class="btn ghost" data-act="print-plan">${esc(t('v13PlanPrint'))}</button><button class="btn ghost" type="button" data-v13plan="again">${esc(t('v13PlanAgain'))}</button></div>` : '';
+    const form = pl.made && step ? '' : `<form data-v13form="plan" novalidate><fieldset><legend>${esc(t('v13PlanStep'))}</legend>${radios('v13step', (PL.steps || []).map(s => [s[0], s[1]]), pl.step)}</fieldset>
+      <label class="field" for="v13when">${esc(t('v13PlanWhen'))} <small>${esc(t('v13PlanWhenHelp'))}</small><input type="date" id="v13when" name="v13when" min="${v13Iso(v13Today())}" max="2030-12-31" value="${esc(pl.when || '')}" autocomplete="off"></label>
+      <label class="field" for="v13where">${esc(t('v13PlanWhere'))} <small>${esc(t('v13PlanWhereHelp'))}</small><input type="text" id="v13where" name="v13where" maxlength="60" autocomplete="off" spellcheck="false" value="${esc(pl.where || '')}"></label>
+      ${pl.err ? `<p class="err" role="alert" id="v13planerr">${esc(t(pl.err === 'past' ? 'v13PlanPast' : 'v13PlanNeed'))}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${esc(t('v13PlanMake'))}</button></div></form>`;
+    const take = `<details class="card esc-wide esc-take v13-take"><summary>${esc(t('v13TakeH'))}</summary><ul>${L.rooms.filter(R => remText(R)).map(R => `<li>${esc(remText(R))}</li>`).join('')}</ul></details>`;
+    const slip = L.slip ? `<details class="card esc-wide v13-take" id="slipcard"><summary>${esc(t('v13SlipH'))}</summary><ol class="esc-talk slip-read">${L.slip.fields.map(f => `<li>${slipLabel(f)}${f.choices ? `<small class="slip-hint">${esc(choiceText(f))}</small>` : ''}</li>`).join('')}</ol>${L.slip.footer ? `<p class="note">${esc(L.slip.footer)}</p>` : ''}</details>` : '';
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(t('v13StepNames')[2])}</h1><p class="note v13-local">${esc(t('v13Local'))}</p><div class="v13-cols"><div class="v13-col">${trBox}</div><div class="v13-col"><section class="card esc-wide print-me v13-plan" aria-labelledby="v13planh"><h2 class="h3" id="v13planh">${esc(t('v13PlanH'))}</h2>${form}${card}</section>${slip}${take}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}</div></div>${SPEELTEST ? playCard(r) : ''}`;
+  }
+  function v13Win() {
+    const r = run(), st = Math.max(1, Math.min(3, r.v13end || 1)), N = t('v13StepNames');
+    const steps = `<ol class="v13-steps" aria-label="${esc(t('v13StepsL'))}">${N.map((x, i) => `<li class="${i + 1 === st ? 'on' : i + 1 < st ? 'past' : ''}"${i + 1 === st ? ' aria-current="step"' : ''}><span aria-hidden="true">${i + 1}</span> ${esc(x)}</li>`).join('')}</ol>`;
+    const nav = `<div class="row v13-nav">${st > 1 ? `<button type="button" class="btn ghost" data-v13end="${st - 1}">${esc(t('v13Prev'))}</button>` : ''}${st < 3 ? `<button type="button" class="btn esc-go" data-v13end="${st + 1}" id="v13next">${esc(t('v13Next', N[st]))}</button>` : ''}</div>`;
+    return `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st${st}">${steps}${st === 1 ? v13Step1(r) : st === 2 ? v13Step2(r) : v13Step3(r)}${nav}</section>`;
+  }
+  // MUST 6: the end screen in this tab only. Kept: the run as the boss keeps it (no plan drafts), the end step, ticks, transfer, plan card and
+  // feedback taps (and whether they were sent, so nothing goes twice), and the boss result for its card. Read back only on a reload or Back.
+  const END_LS = 'e18-endrun-' + RAW.slug;
+  let endSaved = '';
+  function endStore(val) { try { if (val == null) sessionStorage.removeItem(END_LS); else sessionStorage.setItem(END_LS, val); } catch (e) { /* blocked: memory only */ } }
+  function endClear() { endSaved = ''; endStore(null); }
+  function endSave() {
+    if (!V13 || S.view !== 'win' || !S.run) return;
+    const x = JSON.parse(JSON.stringify(S.run)); ['slipDraft', 'plan', 'planErr', 'stopAsk'].forEach(k => delete x[k]); if (x.clue) delete x.clue.gate;
+    const b = BS && BS.last ? { last: BS.last, best: BS.best, bestRank: BS.bestRank } : null;
+    const json = JSON.stringify({ lang, klas: S.klas, run: x, bs: b }); if (json === endSaved) return;
+    endSaved = json; endStore(JSON.stringify({ v: 1, fp: RUN_FP, at: now(), d: JSON.parse(json) }));
+  }
+  function endLoad() {
+    if (!V13) return null; let x = null, seen = false;
+    try { const v = sessionStorage.getItem(END_LS); if (v != null) seen = true; x = JSON.parse(v || 'null'); } catch (e) { x = null; }
+    const d = x && typeof x === 'object' ? x.d : null, r = d && d.run;
+    if (x && x.v === 1 && x.fp === RUN_FP && now() - x.at < RUN_TTL && x.at <= now() + 60000 && r && typeof r === 'object' && /^[A-Za-z0-9]{10}$/.test(r.session || '') && r.chk && r.fb && !(LOG.validCode(urlCode) && d.klas !== urlCode)) return d;
+    if (seen) endStore(null);
+    return null;
+  }
+  function endRestore(d) {
+    setLang(d.lang); S.klas = d.klas || ''; S.resume = null; S.phase = 'end';
+    S.run = Object.assign(freshRun(), d.run, { slipDraft: {}, plan: null, planErr: false, stopAsk: false });
+    if (d.bs && d.bs.last && typeof d.bs.last === 'object') BS = Object.assign({ phase: 'end' }, d.bs, { rec: bossRecRead() });
+    S.view = 'win'; endSaved = ''; render('#v13endh');
+  }
+  document.addEventListener('click', e => {
+    if (!V13 || S.view !== 'win' || !S.run) return; const r = run();
+    const s = e.target.closest && e.target.closest('[data-v13end]'); if (s) { r.v13end = Number(s.dataset.v13end) || 1; render('#v13endh'); return; }
+    const p = e.target.closest && e.target.closest('[data-v13plan]'); if (p) { r.v13plan = Object.assign({}, r.v13plan, { made: false }); render('[name="v13step"]', true); }
+  });
+  document.addEventListener('change', e => { const x = e.target; if (!V13 || S.view !== 'win' || !S.run || !x || !x.dataset || !x.dataset.v13tick) return; const r = run(); r.v13tick = Object.assign({}, r.v13tick, { [x.dataset.v13tick]: x.checked }); endSave(); });
+  document.addEventListener('submit', e => {
+    const f = V13 && S.view === 'win' && S.run && e.target.closest && e.target.closest('form[data-v13form]'); if (!f) return; e.preventDefault(); const r = run(), val = n => { const x = f.querySelector(`[name="${n}"]:checked`); return x ? x.value : ''; };
+    if (f.dataset.v13form === 'tr') { const tr = { route: val('v13route'), year: (f.querySelector('#v13start') || {}).value || '', date: val('v13date') };
+      if (!tr.route || !tr.year || !tr.date) { r.v13tr = Object.assign(tr, { err: true }); render('#v13trerr', true); return; }
+      const X = X13.transfer || {}; r.v13tr = Object.assign(tr, { done: true }); v13Snd(tr.date === (X.key || {})[tr.route] ? 'right' : 'wrong'); render('#v13trfb', true); inView('#v13trfb'); }
+    else { const when = (f.querySelector('#v13when') || {}).value || '', where = String((f.querySelector('#v13where') || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 60), step = val('v13step');
+      if (!step || !/^\d{4}-\d{2}-\d{2}$/.test(when)) { r.v13plan = { step, when, where, err: true }; render('#v13planerr', true); return; }
+      if (when < v13Iso(v13Today())) { r.v13plan = { step, when, where, err: 'past' }; render('#v13planerr', true); return; } // MUST 2: never a plan card with a past date
+      r.v13plan = { step, when, where, made: true }; v13Snd('unlock'); render('#v13card', true); inView('#v13card'); }
+  });
+
+  // ----- after every render: sticky Controleer, the board's sound switch -----
+  function v13After(v) {
+    app.querySelectorAll('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"]').forEach(b => { const row = b.closest('.row'); if (!row) return; row.classList.add('v13-stick');
+      // Hint next to Controleer: one row less to scroll past, and the hint stays in reach (the cost line stays under the answers)
+      const h = row.parentElement && row.parentElement.querySelector(':scope > .row > [data-act="hint"]'); if (h && h.parentElement !== row) { const old = h.parentElement; row.appendChild(h); if (!old.children.length) old.remove(); } });
+    // cards with long labels (case 2): the puzzle side gets more room than the document, so a label takes fewer lines
+    app.querySelectorAll('.esc-stage.esc-qv:not(.nodocs)').forEach(x => x.classList.toggle('v13-wide', !!x.querySelector('.v12-cards')));
+    if (v === 'teacher') {
+      const add = (id, href, label) => { const li = document.getElementById('qs-' + id), row = li && li.closest('li') && li.closest('li').querySelector('.row'); if (row && !row.querySelector('[data-v13qs]')) row.insertAdjacentHTML('afterbegin', `<a class="btn ghost small" href="${href}" target="_blank" rel="noopener" data-v13qs="${id}">${esc(label)}</a>`); };
+      add('plan', 'lehrkraefteblatt.pdf', t('v13QsCard'));
+    }
+    if (v === 'proj') { const row = app.querySelector('.p-head .row'); if (row && !document.getElementById('v13bsnd')) row.insertAdjacentHTML('afterbegin', `<button type="button" class="btn ghost small v13-bsnd" id="v13bsnd" aria-pressed="${v13BoardSnd}">${esc(t('v13SndBoard'))}<small aria-hidden="true">${esc(v13BoardSnd ? t('v13SndOn') : t('v13SndOff'))}</small></button>`); }
+  }
+  document.addEventListener('click', e => { const a = V13 && S.view === 'teacher' && e.target.closest && e.target.closest('a[data-v13qs]'); if (!a) return; const id = a.dataset.v13qs; qsTick(id);
+    const c = document.getElementById('qs-' + id); if (c) { c.checked = true; c.closest('li').classList.add('done'); }
+    const st = document.getElementById('qsstatus'); if (st) { const n = t('qsSteps').filter(x => T.qs.done.has(x[0])).length; st.textContent = T.qs.fin ? t('qsFin', qsMin()) : t('qsStatus', n, t('qsSteps').length); } });
+  document.addEventListener('click', e => { const b = V13 && e.target.closest && e.target.closest('#v13bsnd'); if (!b) return; v13BoardSnd = !v13BoardSnd; b.setAttribute('aria-pressed', String(v13BoardSnd)); b.querySelector('small').textContent = v13BoardSnd ? t('v13SndOn') : t('v13SndOff'); if (v13BoardSnd) v13Snd('gong'); });
+  // ===== Route 18 v1.3 end =====
   // ----- shared pieces -----
-  const brand = () => `<a class="brand" href="../${lang === 'nl' ? '' : '?lang=' + lang}"><span class="mark" aria-hidden="true">18</span><span><b>Escape 18</b><small>${esc(L.title)}</small></span></a>`;
+  const brand = () => `<a class="brand" href="./"><span class="mark" aria-hidden="true">18</span><span><b>Escape 18</b><small>${esc(L.title)}</small></span></a>`;
   const langSwitch = () => LESSON_LANGS.length < 2 ? '' : `<div class="langs" role="group" aria-label="${t('langLabel')}"><span class="lab" aria-hidden="true">${t('langLabel')}</span>${LESSON_LANGS.map(x => `<button data-act="lang" data-v="${x}" lang="${x}" aria-pressed="${x === lang}">${esc(I.TABLE[x].langName)}</button>`).join('')}</div>`;
-  const privacyHref = () => 'datenschutz.html'; // concept page of this demo (Entwurf, 19 Dec 2026)
+  const privacyHref = () => '../de-auf-eigenen-beinen/datenschutz.html'; // concept page (Entwurf)
   // Pupil header (MoneyWays test, 11 Nov 2026): calm progress only, "Kamer 2 van 4" and the digits found. No running clock, no hint penalty in seconds and
   // no bar under the header (the room bar under the clock read as a countdown on the screen where pairs read the documents). Time-keeping is the
   // teacher's (board timer). Hints are still counted and logged as before (r.hints, r.pen, `sec` in the logs is real time without penalties).
@@ -1818,8 +2726,53 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), R = room(), n = L.rooms.length, atLock = S.view === 'lock';
     const hideD = r.lockTries < 3; // E18-P1 (R5 1a): a tick per room, no digits in the bar until three wrong codes; the pair writes the digits down
     const slots = L.rooms.map((x, i) => `<li class="${r.digits[i] != null ? 'set' : ''}">${r.digits[i] != null ? (hideD ? `<span class="sr">${t('gotDigit')}</span><span aria-hidden="true">✓</span>` : esc(r.digits[i])) : `<span class="sr">${t('notYet')}</span>?`}</li>`).join('');
-    return `<header class="esc-hud"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? ' · ' + esc(R.where) : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>
+    const sv = V12 ? v12Pts(r) : r.first;
+    const stars = ACC ? `<p class="esc-stars" id="hudstars"><span aria-hidden="true"><b>${starTxt} <span class="r18-hn">${esc(t('accOf', sv, r.done))}</span></b><small>${esc(t('accStarsSub', r))}</small>${BOSS ? `<small class="bx-hudline" id="hudboss">${esc(t('bxHud', bossBase(r)))}</small>` : ''}</span><span class="sr">${esc(t('accStarsSr', sv, r.done, r))}${BOSS ? ' ' + esc(t('bxHudSr', bossBase(r))) : ''}</span></p>` : '';
+    if (V12) { // the cabinet's four locks open one by one, a caption says how far; and a line with where the pair is and what comes next
+      const k = r.digits.filter(x => x != null).length;
+      const locks = L.rooms.map((x, i) => { const o = r.digits[i] != null; return `<li class="${o ? 'set' : ''}${o && S.view === 'clue' && i === r.ri && r.fx === 'note' ? ' just' : ''}"><span class="sr">${o ? t('v12Open') : t('v12Shut')}</span>${o ? LOCK_O : LOCK_C}</li>`; }).join('');
+      return `<header class="esc-hud acc"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? ' · ' + esc(R.where) : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>${stars}
+      <div class="v12-lockbox"><ol class="esc-slots v12-locks" aria-label="${esc(t('v12LocksSr', k, n))}">${locks}</ol><small class="v12-slotn" aria-hidden="true">${esc(t('v12SlotN', k, n))}</small></div></header>${v12NextLine()}${r.timeUp && S.view !== 'stop' ? timeUpHtml() : ''}`;
+    }
+    return `<header class="esc-hud${ACC ? ' acc' : ''}"><div class="esc-hud-t"><p class="esc-kicker">${atLock ? t('allDone') : t('roomOf', r.ri + 1, n) + (R.where ? ' · ' + esc(R.where) : '')}</p><h1 class="esc-h1" tabindex="-1">${esc(atLock ? t('hudLock') : R.title)}</h1></div>${stars}
       <ol class="esc-slots" aria-label="${t('digitsLabel')}">${slots}</ol></header>${r.timeUp && S.view !== 'stop' ? timeUpHtml() : ''}`;
+  }
+  // B1 rank on accuracy: goud from ACC.gold, zilver from ACC.silver (shares of the questions done); none when fewer than half the questions were done.
+  // v1.2: the rank on accuracy, per number of puzzles made: goud from ceil(gold x made) stars, zilver from ceil(silver x made). It is the best of the
+  // standard puzzles alone and all puzzles made (bonus too), so a bonus puzzle can only raise the rank; none below half of the standard puzzles.
+  const v12Rank = () => { const r = S.run || {}, m = r.std || 0, all = r.done || 0, p = v12Pts(r), bp = v12BPts(r); if (m < Math.ceil(nStd() / 2)) return null;
+    const lv = (x, n) => x >= Math.ceil((ACC.gold || 0.75) * n - 1e-9) ? 2 : x >= Math.ceil((ACC.silver || 0.5) * n - 1e-9) ? 1 : 0;
+    return ['brons', 'zilver', 'goud'][Math.max(lv(p - bp, m), lv(p, all))]; }; // points: a star 1, a half star 0.5
+  const rankOf = (first, done) => { if (ACC && V12) return v12Rank(); if (!ACC || !done || done < Math.ceil(nQ() / 2)) return null; const p = first / done;
+    return p >= (ACC.gold || 0.9) - 1e-9 ? 'goud' : p >= (ACC.silver || 0.75) - 1e-9 ? 'zilver' : 'brons'; };
+  // Score of the route at the kast (19 Dec 2026), the input for a later round after the kast (fast questions, start time from this score): points
+  // (a star 1, a half star 0.5), puzzles made, rank and seconds left of the lesson minutes. Kept in the run (r.score) and readable in the page as
+  // window.E18_ROUTE_SCORE. Nothing is sent: no new event and no new event field.
+  const routeScore = r => ({ pts: V12 ? v12Pts(r) : (r.first || 0), made: r.done || 0, first: r.first || 0, half: V12 ? (r.half || 0) : 0, rank: rankOf(r.first, r.done),
+    leftSec: Math.max(0, LIMIT_MIN * 60 - (r.endSec || 0)) });
+  const rankMin = f => Math.ceil(f * (V12 ? ((S.run && S.run.std) || nStd()) : nQ()) - 1e-9);
+  // The rank card (B1, B10): lesson title, rank and stars. Made to be shown or photographed: no names, no class code, no school and never the lock code.
+  // fx (18 Dec 2026): an SVG medal, coloured per rank by CSS variables.
+  const STAR = 'M12 2.4l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.1l-5.8 3.15 1.2-6.5-4.8-4.55 6.55-.85z', starSvg = `<svg viewBox="0 0 24 24"><path d="${STAR}"/></svg>`, starTxt = `<span class="r18-st"><i>★</i>${starSvg}</span>`;
+  const halfTxt = `<span class="r18-st half"><i>½</i>${starSvg + starSvg}</span>`, BURST = '<span class="v12-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+  function medalSvg() {
+    const P = (a, d, s = -1) => (60 + s * d * Math.sin(a / 57.3)).toFixed(1) + ' ' + (92 + d * Math.cos(a / 57.3)).toFixed(1), st = 'M' + Array.from({ length: 10 }, (_, i) => P(180 + 36 * i, i % 2 ? 7.4 : 17.5, 1)).join('L') + 'Z';
+    let lv = '<circle class="rg" cx="60" cy="92" r="38.5"/>';
+    for (const s of [-1, 1]) { lv += `<path class="rg" d="M${P(24, 33, s)}A33 33 0 0 ${s < 0 ? 1 : 0} ${P(140, 33, s)}"/>`;
+      for (let k = 0; k < 6; k++) { const a = 28 + 21 * k, l = k % 2 ? 38 : -38; lv += `<path class="lf" transform="translate(${P(a, 33, s)})rotate(${s < 0 ? a - 180 + l : -a - l})" d="M0 0c2.4-2.3 5.9-2.3 8.4 0-2.5 2.3-6 2.3-8.4 0z"/>`; } }
+    return `<svg viewBox="0 0 120 150"><linearGradient id="r18a" x2="1" y2="1"><stop class="m1"/><stop class="m2" offset=".4"/><stop class="m4" offset="1"/></linearGradient><linearGradient id="r18b" x2="1" y2="1"><stop class="m4"/><stop class="m2" offset="1"/></linearGradient>`
+      + `<radialGradient id="r18c" cx=".36" cy=".3" r=".85"><stop class="m1"/><stop class="m2" offset=".45"/><stop class="m3" offset="1"/></radialGradient><linearGradient id="r18d" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop stop-color="#fff" offset=".55"/></linearGradient><mask id="r18e"><path d="M0 0h120v80H0z" fill="url(#r18d)"/></mask>`
+      + `<g mask="url(#r18e)"><path d="M94 0H68L46 52l22 8z" fill="#02524e"/><path d="M84 0h-7L56 50l6 3z" fill="#d99a26"/><path d="M26 0h26l22 52-22 8z" fill="#036b66"/><path d="M36 0h7l21 50-6 3z" fill="#f2b43c"/></g><rect x="52" y="34" width="16" height="9" rx="3" fill="url(#r18a)"/>`
+      + `<g transform="translate(60 92)"><circle r="52" fill="url(#r18a)"/><circle r="45" fill="url(#r18b)"/><circle r="41.5" fill="url(#r18c)"/></g>${lv}<path class="st" transform="translate(1.2 1.8)" d="${st}"/><path class="sh" transform="translate(-.9 -1.1)" d="${st}"/><path fill="url(#r18a)" d="${st}"/></svg>`;
+  }
+  function rankCard(r, anim) {
+    const rk = rankOf(r.first, r.done); if (!rk) return '';
+    const half = V12 ? (r.half || 0) : 0, pts = V12 ? v12Pts(r) : r.first;
+    const stars = Array.from({ length: r.done }, (_, i) => i < r.first ? `<i class="on">${starSvg + starSvg}</i>` : i < r.first + half ? `<i class="on half">${starSvg + starSvg}</i>` : `<i>${starSvg}</i>`).join('');
+    return `<section class="esc-rank r18-${rk}${anim ? ' anim' : ''}" id="rankcard" aria-labelledby="rankh"><p class="esc-rank-top"><span class="mark" aria-hidden="true">18</span>${esc(r.stopped ? 'Escape 18' : t('accRankKicker'))}</p>
+      <h2 class="esc-rank-title" id="rankh">${esc(L.title)}</h2><div class="r18-award" aria-hidden="true"><i class="r18-rays"></i><div class="r18-medal">${medalSvg()}<b><i></i></b></div></div><p class="r18-rk" id="rankname"><span class="sr">${t('accRankH')}: </span>${esc(t('accRank')[rk])}</p>
+      <p class="esc-rank-line" id="rankline"><span class="r18-cnt" aria-hidden="true"></span><span class="r18-n">${V12 ? fmtPts(pts) : r.first}</span>${esc(t(r.stopped ? 'accRankLineStop' : 'accRankLine', pts, r.done).slice(String(V12 ? fmtPts(pts) : r.first).length))}</p><p class="esc-rank-stars" aria-hidden="true">${stars}</p>
+      ${r.stopped ? '' : `<p class="esc-rank-key">${esc(t('accRankKey', rankMin(ACC.gold || 0.9), rankMin(ACC.silver || 0.75), r))}</p>`}</section>`;
   }
   const timeUpHtml = () => `<div class="esc-timeup" role="status" id="timeup"><p><b>${t('timeUp')}</b> ${t('timeUpText')}</p><button class="btn" data-act="we-stop">${t('weStop')}</button></div>`;
   // Always under the escape views: the teacher may stop the escape before the escape time is up.
@@ -1843,7 +2796,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<header class="top">${brand()}<div class="row">${langSwitch()}${teacherRoute() ? `<button class="btn ghost small" data-act="teacher">${t('forTeacher')}</button>` : ''}</div></header>${nt}${resume}
       <section class="esc-intro"><div class="esc-intro-l"><p class="eyebrow">${t('eyebrowStart', L.rooms.length, esc(L.minutes))}</p><h1 class="esc-title${String(L.title).length > 28 ? ' long' : ''}" tabindex="-1">${esc(L.title)}</h1><p class="esc-lead">${esc(L.lead)}</p></div>
       <ol class="esc-map" aria-label="${t('roomsList')}">${map}<li><span class="esc-mapn" aria-hidden="true">#</span><span>${t('lockItem', lockCode().length)}</span></li></ol></section>
-      <div class="esc-startrow"><section class="card esc-rules"><h2 class="h3">${t('howTitle')}</h2><ul>${t('rules').concat(L.rulesExtra || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="esc-fic">${esc(L.fictional)}</p></section>
+      <div class="esc-startrow"><section class="card esc-rules">${V13 ? v13Goals('start') : ''}<h2 class="h3">${t('howTitle')}</h2><ul>${(ACC ? t('accRules', READ_S) : t('rules')).concat(L.rulesExtra || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="esc-fic">${esc(L.fictional)}</p></section>
       <form class="card esc-startf" data-form="start" novalidate>${klas}${consent}<div class="row"><button class="btn esc-go big" type="submit">${t('start')}</button></div></form></div>${teacherRoute() ? '' : `<p class="esc-thint" id="thint">${t('teacherHint')}</p>`}`;
   }
 
@@ -1858,14 +2811,31 @@ window.E18_LESSON=@@E18_LESSON@@;
       + ordered(Q).map(([id, x]) => `<label class="opt"><input type="radio" name="c-${esc(Q.id)}" value="${esc(id)}" ${mine[Q.id] === id ? 'checked' : ''}><span>${esc(x)}</span></label>`).join('') + `</div>${confRow(Q)}</fieldset>`).join('');
     return `<header class="top">${brand()}</header>
       <section class="esc-a"><p class="eyebrow">${phase === 'start' ? t('checkStart') : t('checkEnd')}</p><h1 class="t2" tabindex="-1">${phase === 'start' ? t('checkStartH') : t('checkEndH')}</h1>
-      <p class="lead">${phase === 'start' ? t('checkStartLead') : t(hasB() ? 'checkEndLeadB' : 'checkEndLead')}</p></section>
+      <p class="lead">${phase === 'start' ? t('checkStartLead') : t(hasB() ? 'checkEndLeadB' : 'checkEndLead')}</p>${V12 && phase === 'start' && L.startLine ? `<p class="v12-startline" id="startline">${esc(L.startLine)}</p>` : ''}</section>
       <form data-form="check" data-phase="${phase}" data-f="${form}" class="esc-b" novalidate>${body}${r.chkErr ? `<p class="err" role="alert" id="chkerr" tabindex="-1">${t('chkErr')}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${t('done')}</button></div></form>`;
   }
 
+  // Weet je nog? (W9, afwijking 4 A14): R.recall {q, options, correct, fix}; run().rcq 'ask' or the id tapped; never sent
+  const v12RecallOn = i => !!(V12 && i > 0 && L.rooms[i] && L.rooms[i].recall && L.guideAt && L.guideAt[i - 1] != null
+    && (V13 || RAW.recallLagSec == null || v12Lead() <= L.guideAt[i - 1] * 60 + Number(RAW.recallLagSec)));
+  function v12RecallAsk(R) {
+    const rc = R.recall, fx = run().fx === 'intro' ? ' v12-enter' : '', prog = v12Prog(run().ri); run().fx = '';
+    return hud() + `<div class="esc-stage nodocs${fx}"><section class="esc-a card v12-recall"><p class="eyebrow">${t('roomN', run().ri + 1)}</p>${prog}<h2 tabindex="-1" id="rt">${t('v12RecallH')}</h2><p class="v12-recall-sub">${t('v12RecallSub')}</p>
+      <p class="v12-recall-q" id="rcq">${esc(V13 ? v13RecallQ(rc) : rc.q)}</p><div class="esc-cards v12-recall-o" role="group" aria-labelledby="rcq">${(V13 ? v13RecallOpts(rc) : rc.options).map(([id, x]) => `<button class="esc-card" data-act="recall" data-v="${esc(id)}"><span class="esc-card-t">${esc(x)}</span></button>`).join('')}</div></section></div>`;
+  }
+  function v12RecallDone(R) {
+    const rc = R.recall, a = run().rcq; if (!rc || !a || a === 'ask') return '';
+    const ok = V13 ? v13RecallOk(rc, a) : a === rc.correct, right = V13 ? v13RecallRight(rc) : (rc.options.find(o => o[0] === rc.correct) || [, ''])[1];
+    return `<div class="v12-recall-fb${ok ? ' ok' : ''}" id="rcfb" tabindex="-1"><p><b>${t('v12RecallH')}</b> ${ok ? t('v12RecallOk') : `${t('v12RecallNo')} ${esc(right)}.`}</p><p>${esc(rc.fix)}</p></div>`;
+  }
   function viewRoomIntro() {
-    const R = room(), P = stageParts(R, null, null);
-    return hud() + `<div class="esc-stage${P.docs ? '' : ' nodocs'}"><section class="esc-a card"><p class="eyebrow">${t('roomN', run().ri + 1)}</p><h2 tabindex="-1" id="rt">${esc(R.title)}</h2><p class="esc-cluetext">${esc(R.intro)}</p><p class="esc-swap"><b>${t('swap')}</b></p></section>
+    const R = room(); let P = stageParts(R, null, null); if (V13) P = v13Stage(R, null, [], false, P);
+    if (V12 && run().rcq === 'ask' && R.recall) return v12RecallAsk(R);
+    const fx = V12 && run().fx === 'intro' ? ' v12-enter' : '', rd = V12 ? v12Reader(run().ri) : null;
+    const html = hud() + `<div class="esc-stage${P.docs ? '' : ' nodocs'}${fx}"><section class="esc-a card">${V12 && R.recall ? v12RecallDone(R) : ''}<p class="eyebrow">${t('roomN', run().ri + 1)}</p>${V12 ? v12Prog(run().ri) : ''}<h2 tabindex="-1" id="rt">${esc(R.title)}</h2><p class="esc-cluetext">${esc(R.intro)}</p>${V13 ? v13Intro(R) : ''}<p class="esc-swap"><b>${V12 ? (run().ri === 0 ? t('v12Roles1') : t('v12Swap', rd[0], rd[1])) : t('swap')}</b></p></section>
       ${P.docs ? `<div class="esc-docs">${P.docs}</div>` : ''}<div class="esc-b">${P.left}<div class="row"><button class="btn esc-go" data-act="go-q">${t('firstQ')}</button></div></div></div>`;
+    if (V12) run().fx = ''; // the entry animation plays once, not on a later render of the same screen
+    return html;
   }
 
   // Sources (optional): L.sources = { key: { name, url, checked } }; a question lists its keys, or says in sourceNone why it has none.
@@ -1876,6 +2846,31 @@ window.E18_LESSON=@@E18_LESSON@@;
   // the 8 seconds start at "Toon waar het staat"; without one they start at once. Meanwhile the answers are locked.
   const GATE_MS = (typeof window.E18_GATE_MS === 'number' && window.E18_GATE_MS >= 0) ? window.E18_GATE_MS : 8000;
   let gateT = 0;
+  // v1.1 (B3): after a wrong answer (state retry) the answers stay locked for READ_MS; the same lock as the gate (aria-disabled), opened in place by
+  // readOpen(), so focus and scroll stay. The status line is a polite live region: "Lees eerst de regel ...", then "Kies nu opnieuw."
+  let readT = 0, readIv = 0;
+  const readReady = q => !ACC || !q || q.state !== 'retry' || now() - (q.readAt || 0) >= READ_MS;
+  const hintOf = q => ACC ? !!(q.hint || q.spot) : q.hint; // B2: "Toon waar het staat" after a wrong answer counts as a hint in the answer event
+  const accNudge = (Q, q, point, showBtn) => { const ready = readReady(q);
+    return `<div class="esc-nudge" id="nudge" tabindex="-1" data-read="${ready ? 'ok' : 'wait'}"><p><b>${t('notGood')}</b> ${V12 && q.tally ? `<span class="v12-tally">${esc(q.tally)}</span> ` : ''}${esc(Q.retry)}</p>${V12 && Q.consequence ? `<p class="v12-cons"><b>${t('v12Cons')}</b> ${esc(Q.consequence)}</p>` : ''}`
+      + `<div class="r18-read${ready ? ' ok' : ''}"><span class="r18-ring" aria-hidden="true">${ready ? '' : '<span class="esc-readbar"><i></i><i></i></span><b id="readsec"></b>'}</span><p class="esc-readwait" id="readwait" role="status" aria-live="polite">${ready ? t('accReadGo') : esc(t('accRead', READ_S))}</p></div>`
+      + (point ? `<div class="row esc-spotrow"><button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>${q.spot ? '' : `<small>${t(v12Kind(Q) ? 'v12ShowCost' : 'accSpotCost')}</small>`}</div>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : '') + '</div>'; };
+  function readOpen() {
+    const n = document.getElementById('nudge'); if (n) n.dataset.read = 'ok';
+    const w = document.getElementById('readwait'); if (w) w.textContent = t('accReadGo');
+    clearInterval(readIv); app.querySelectorAll('.esc-readbar, #readsec').forEach(x => x.remove()); const rd = app.querySelector('.r18-read'); if (rd) rd.classList.add('ok');
+    app.querySelectorAll('.esc-cards [aria-disabled="true"]').forEach(x => x.removeAttribute('aria-disabled'));
+    app.querySelectorAll('[data-act="multi-ok"], #num, [data-act="sort-ok"], [data-act="spot-ok"], .v12-sort input').forEach(x => { x.disabled = false; });
+    app.querySelectorAll('.v12-spot [aria-disabled="true"]').forEach(x => x.removeAttribute('aria-disabled'));
+  }
+  function readTick() {
+    clearTimeout(readT); clearInterval(readIv); const q = S.run && S.run.q; if (!ACC || S.view !== 'q' || !q || q.state !== 'retry') return;
+    if (q.readAt > now()) q.readAt = now();
+    const bar = app.querySelector('.esc-readbar'); if (bar) { bar.style.setProperty('--rd', READ_MS + 'ms'); bar.style.setProperty('--rdl', (q.readAt || 0) - now() + 'ms'); } // CSSOM, allowed by the CSP
+    if (readReady(q)) return;
+    const sec = () => { const e = $('readsec'); if (e) e.textContent = Math.max(1, Math.ceil((READ_MS - now() + q.readAt) / 1000)); }; sec(); readIv = setInterval(sec, 200);
+    readT = setTimeout(() => { if (S.view === 'q' && S.run && S.run.q === q && q.state === 'retry' && readReady(q)) readOpen(); }, Math.max(0, READ_MS - (now() - q.readAt)) + 30);
+  }
   const gateReady = q => (q.spotSeen || q.noSpot) && now() - (q.gateAt || 0) >= GATE_MS;
   const gateNudge = (Q, q, point, showBtn) => { if (!point) q.noSpot = true; const ready = gateReady(q);
     return `<div class="esc-nudge" id="nudge" tabindex="-1"><p><b>${t('notGood')}</b> ${point ? t('gateLead') : t('gateNoSpot')}</p>${point ? `<button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>` : ''}`
@@ -1888,33 +2883,49 @@ window.E18_LESSON=@@E18_LESSON@@;
       Math.max(0, GATE_MS - (now() - q.gateAt)) + 30);
   }
   function viewQuestion() {
-    const R = room(), Q = ques(), q = run().q, last = run().qi === R.questions.length - 1;
-    const pts = (q.state === 'retry' || q.state === 'gate') ? pointsOf(Q.pointTo) : [], P = stageParts(R, Q.docs, pts), docs = P.docs;
+    const R = room(), Q = ques(), q = run().q, last = V12 ? (!!Q.bonus || run().qi === stdQs(R).length - 1) : run().qi === R.questions.length - 1;
+    // v1.1 (B2): after one wrong answer the spot keeps its anchor (for "Toon waar het staat") but no "Kijk hier" mark until the pair taps the button.
+    markCls = ACC && q.state === 'retry' && !q.spot ? 'pt' : 'point';
+    const pts = (q.state === 'retry' || q.state === 'gate') ? pointsOf(Q.pointTo) : [];
+    // v1.2 sort and spot (review 18 Dec 2026, MOET 1): from 861 px the rule box heads the document column, next to the question, so the rules, all rows
+    // and Controleer fit on a Chromebook screen; below 861 px it comes right before the answers (the documents follow them there).
+    const rulesTop = v12Kind(Q) && !!(window.matchMedia && window.matchMedia('(min-width:861px)').matches) && !!rulesFor(R, pts);
+    let P = rulesTop ? { docs: rulesFor(R, pts) + docsOnly(R, Q.docs, pts), left: '', n: docKeys(R, Q.docs, pts).length } : stageParts(R, Q.docs, pts); if (V13) P = v13Stage(R, Q, pts, rulesTop, P); const docs = P.docs;
+    const lock = q.state === 'gate' || !readReady(q); // the gate (two wrong answers) or the read time (v1.1, one wrong answer)
     const situP = pts.find(p => p.doc === '@situ'), introP = pts.find(p => p.doc === '@intro');
     // The "Toon waar het staat" button (one label for every pointer) only when its first target is really on this screen (see pointCheck after render).
-    const point = pts[0] || null, showBtn = t('showSpot');
+    let point = pts[0] || null, showBtn = t('showSpot');
+    // v1.2 (review 18 Dec 2026, help when stuck): after one wrong answer in a sort or spot puzzle the button marks what does not fit yet (the rows of the
+    // first answer that were wrong, or the wrong and the found taps). It counts as a hint, like "Toon waar het staat"; the star was already gone.
+    if (v12Kind(Q) && q.state === 'retry') { const M0 = v12Marks(Q, q, true); if (M0) { point = { id: M0.target }; showBtn = t('v12ShowWrong'); } }
     // Phone and small screens (stem G4 E1): the documents come after the answers and the rules, so a jump button under the question and a way back at the
     // end of the documents. Hidden from 861 px, where the documents sit next to the question (CSS).
     const jump = P.n ? `<div class="esc-jump"><button class="btn ghost small" data-act="to-docs" id="todocs">${t('toDocs', P.n)}</button></div>` : '';
     let b = '';
     if (q.state === 'done') {
-      b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>
-        ${q.right ? '' : `<p class="esc-right"><b>${ansHtml(Q, Q.correct)}</b></p>`}<p class="esc-explain">${esc(Q.explain)}</p>${srcLine(Q)}
-        <div class="row"><button class="btn esc-go" data-act="next-q">${last ? t('toDigit') : t('nextQ')}</button></div></section>`;
+      b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${ACC && q.right && (q.tries > 1 || q.hint) ? '<svg class="r18-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.6 3.6 7.2-7.4"/></svg>' : ''}${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>${ACC && q.right && q.tries === 1 && !q.hint ? `<p class="esc-star-got" id="stargot">${V12 ? BURST : ''}${starTxt} ${t('accStarGot')}</p>` : V12 && q.halfStar ? `<p class="esc-star-got half" id="stargot">${BURST}${halfTxt} ${t('v12HalfGot')}</p>` : ''}
+        ${q.right || v12Kind(Q) ? '' : `<p class="esc-right"><b>${ansHtml(Q, Q.correct)}</b></p>`}${v12Kind(Q) && (q.tries > 1 || !q.right) ? v12Result(Q, q) : ''}${V12 && Q.after ? v12After(Q) : ''}<p class="esc-explain">${esc(Q.explain)}</p>${V12 ? v12Src(Q) : srcLine(Q)}
+        <div class="row"><button class="btn esc-go" data-act="next-q">${V12 && Q.bonus ? t('v12BonusBack') : last ? t('toDigit') : t('nextQ')}</button></div></section>`;
     } else {
-      const nudge = q.state === 'gate' ? gateNudge(Q, q, point, showBtn) : q.state === 'retry' ? `<div class="esc-nudge" id="nudge" tabindex="-1"><p><b>${t('notGood')}</b> ${esc(Q.retry)}</p>${point ? `<button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : ''}</div>` : '';
-      const hint = q.hint ? `<p class="esc-hint" id="hint" tabindex="-1"><b>${t('hint')}</b> ${esc(Q.hint)}</p>` : `<div class="row"><button class="btn ghost" data-act="hint">${t('hintBtn')}</button></div>`;
+      const nudge = q.state === 'gate' ? gateNudge(Q, q, point, showBtn) : q.state === 'retry' && ACC ? accNudge(Q, q, point, showBtn) : q.state === 'retry' ? `<div class="esc-nudge" id="nudge" tabindex="-1"><p><b>${t('notGood')}</b> ${esc(Q.retry)}</p>${point ? `<button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : ''}</div>` : '';
+      const hint = q.hint ? `<p class="esc-hint" id="hint" tabindex="-1"><b>${t('hint')}</b> ${esc(Q.hint)}</p>` : `<div class="row"><button class="btn ghost" data-act="hint">${t('hintBtn')}</button></div>${ACC && q.tries === 0 ? `<p class="note esc-hintcost">${t('accHintCost')}</p>` : ''}`;
       let ans = '';
       if (Q.type === 'single') ans = `<div class="esc-cards" role="group" aria-label="${t('answers')}">` + ordered(Q).map(([id, x]) => { const tried = q.tried.includes(id);
-        return `<button class="esc-card${tried ? ' tried' : ''}" data-act="pick" data-v="${esc(id)}" ${tried ? 'disabled' : q.state === 'gate' ? 'aria-disabled="true"' : ''}><span class="esc-card-t">${tried ? `<span class="sr">${t('tried')}</span>` : ''}${esc(x)}</span></button>`; }).join('') + '</div>';
-      if (Q.type === 'multi') ans = `<div class="esc-cards" role="group" aria-label="${t('answersMulti')}">` + ordered(Q).map(([id, x]) => `<button class="esc-card tog" data-act="tog" data-v="${esc(id)}" aria-pressed="${q.picked.includes(id)}" ${q.state === 'gate' ? 'aria-disabled="true"' : ''}><span class="box" aria-hidden="true"></span><span class="esc-card-t">${esc(x)}</span></button>`).join('')
-        + `</div>${q.multiErr ? `<p class="err" role="alert">${t('multiErr')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="multi-ok" ${q.state === 'gate' ? 'disabled' : ''}>${t('check')}</button></div>`;
-      if (Q.type === 'number') ans = `<form data-form="num" class="esc-num" novalidate><label for="num" class="h3">${t('yourAnswer')}${Q.unit && Q.unit !== '€' ? t('inUnit', esc(Q.unit)) : ''}</label><div class="esc-numrow">${Q.unit === '€' ? '<span aria-hidden="true">€</span>' : ''}<input id="num" inputmode="decimal" autocomplete="off" value="${esc(q.raw || '')}" ${q.state === 'gate' ? 'disabled' : ''} ${q.numErr ? 'aria-invalid="true" aria-describedby="numerr"' : ''}><button class="btn esc-go" type="submit">${t('check')}</button></div>${q.numErr ? `<p class="err" id="numerr" role="alert">${t('numErr')}</p>` : ''}</form>`;
+        return `<button class="esc-card${tried ? ' tried' : ''}" data-act="pick" data-v="${esc(id)}" ${tried ? 'disabled' : lock ? 'aria-disabled="true"' : ''}><span class="esc-card-t">${tried ? `<span class="sr">${t('tried')}</span>` : ''}${esc(x)}</span></button>`; }).join('') + '</div>';
+      if (Q.type === 'multi') ans = `<div class="esc-cards" role="group" aria-label="${t('answersMulti')}">` + ordered(Q).map(([id, x]) => `<button class="esc-card tog" data-act="tog" data-v="${esc(id)}" aria-pressed="${q.picked.includes(id)}" ${lock ? 'aria-disabled="true"' : ''}><span class="box" aria-hidden="true"></span><span class="esc-card-t">${esc(x)}</span></button>`).join('')
+        + `</div>${q.multiErr ? `<p class="err" role="alert">${t('multiErr')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="multi-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
+      if (Q.type === 'number') ans = `<form data-form="num" class="esc-num" novalidate><label for="num" class="h3">${t('yourAnswer')}${Q.unit && Q.unit !== '€' ? t('inUnit', esc(Q.unit)) : ''}</label><div class="esc-numrow"><input id="num" inputmode="decimal" autocomplete="off" value="${esc(q.raw || '')}" ${lock ? 'disabled' : ''} ${q.numErr ? 'aria-invalid="true" aria-describedby="numerr"' : ''}>${Q.unit === '€' ? '<span aria-hidden="true">€</span>' : ''}<button class="btn esc-go" type="submit">${t('check')}</button></div>${q.numErr ? `<p class="err" id="numerr" role="alert">${t('numErr')}</p>` : ''}</form>`;
+      if (Q.type === 'sort') ans = v12Sort(Q, q, lock);
+      if (Q.type === 'spot') ans = v12Spot(Q, q, lock);
       // The nudge goes under the answers (sfmbo G4 E3): a wrong tap never moves the options down, so a second tap on the same spot lands on an option.
-      b = ans + nudge + hint;
+      // v1.2 (review 18 Dec 2026, MOET 1): in a sort or spot puzzle the rule box comes before the answers, so the rules and Controleer are both in view.
+      b = (v12Kind(Q) ? P.left : '') + ans + nudge + hint;
     }
-    return hud() + `<div class="esc-stage esc-qv${docs ? '' : ' nodocs'}"><section class="esc-a"><p class="eyebrow">${t('qOf', run().qi + 1, R.questions.length)}</p>${introP ? `<p class="esc-situ esc-introline">${markIn(R.intro, introP.line, introP.id)}</p>` : `<details class="esc-introre"><summary>${t('introAgain')}</summary><p class="esc-situ">${esc(R.intro)}</p></details>`}${Q.situ ? `<p class="esc-situ">${situP ? markIn(Q.situ, situP.line, situP.id) : esc(Q.situ)}</p>` : ''}<h2 class="esc-prompt" id="qp" tabindex="-1">${esc(Q.prompt)}</h2>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${jump}</section>
-      ${docs ? `<div class="esc-docs" id="qdocs" tabindex="-1">${docs}${P.n ? `<div class="esc-jumpback"><button class="btn ghost small" data-act="to-q" id="toq">${t('toQ')}</button></div>` : ''}</div>` : ''}<div class="esc-b">${b}${P.left}</div></div>`;
+    const qfx = V12 && run().fx === 'q' ? ' v12-enter' : ''; if (V12) run().fx = '';
+    const html = hud() + `<div class="esc-stage esc-qv${docs ? '' : ' nodocs'}${qfx}"><section class="esc-a"><p class="eyebrow">${V12 && Q.bonus ? `<span class="v12-bonustag">${t('v12Bonus')}</span>` : t('qOf', run().qi + 1, V12 ? stdQs(R).length : R.questions.length)}${V13 ? v13Level(Q) : ''}</p>${introP ? `<p class="esc-situ esc-introline">${markIn(R.intro, introP.line, introP.id)}</p>` : `<details class="esc-introre"><summary>${t('introAgain')}</summary><p class="esc-situ">${esc(R.intro)}</p></details>`}${Q.situ ? `<p class="esc-situ">${situP ? markIn(Q.situ, situP.line, situP.id) : esc(Q.situ)}</p>` : ''}<h2 class="esc-prompt" id="qp" tabindex="-1">${esc(Q.prompt)}</h2>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p class="v12-task" id="qtask"><b>${t('v12Task')}</b>${esc(Q.task)}</p>` : ''}${V12 && Q.example ? `<p class="v12-example" id="qex"><b>${t('v12Example')}</b> ${esc(Q.example)}</p>` : ''}${jump}</section>
+      ${docs ? `<div class="esc-docs" id="qdocs" tabindex="-1">${docs}${P.n ? `<div class="esc-jumpback"><button class="btn ghost small" data-act="to-q" id="toq">${t('toQ')}</button></div>` : ''}</div>` : ''}<div class="esc-b">${b}${v12Kind(Q) && q.state !== 'done' ? '' : P.left}</div></div>`;
+    markCls = 'point';
+    return html;
   }
 
   // Reveal (optional room data, default off): `reveal: { lines: [...], src }` in place of `remember`. After the digit the clue screen is one short card at the
@@ -1930,6 +2941,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // Digit-specific nudge (optional room data `clueWrong: { typed: 'text', ... }`): the text for exactly what the pair typed, e.g. '274' or '5'.
   const clueWrongText = (R, v) => v != null && R.clueWrong && Object.prototype.hasOwnProperty.call(R.clueWrong, v) ? R.clueWrong[v] : '';
   function viewClue() {
+    if (V12) return viewNote();
     const R = room(), c = run().clue, last = run().ri === L.rooms.length - 1;
     if (c.state === 'done' && R.reveal) return hud() + `<div class="esc-stage nodocs esc-revealv"><div class="esc-a">${revealCard(R, c, last)}</div></div>`;
     const b = c.state !== 'done' && L.clueGate && !c.gate ? gateCard() : c.state === 'done' ? `<section class="card esc-fb ok" id="cluefb" tabindex="-1"><h2>${c.right ? t('found') : t('thisDigit')}</h2><p class="esc-cluetext">${t('writeDown')} <b class="t-url">${esc(R.digit)}</b></p>
@@ -1942,7 +2954,118 @@ window.E18_LESSON=@@E18_LESSON@@;
       <div class="esc-docs">${docsFor(R, R.clueDocs, null, !R.clueDocs || R.clueDocs.includes('rules'))}</div><div class="esc-b">${b}</div></div>`;
   }
 
+
+  // ----- Route 18 v1.2 puzzles (only with V12) -----
+  const LOCK_C = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+  const LOCK_O = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path class="sh" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+  const v12Reader = i => (i % 2 ? [t('v12SideR'), t('v12SideL')] : [t('v12SideL'), t('v12SideR')]); // the reader swaps every case: links, rechts, links, rechts
+  // Review 18 Dec 2026 (beloning en betrokkenheid): on every escape screen one short line says where the pair is, what it just reached and what comes next.
+  function v12NextLine() {
+    const r = run(), i = r.ri + 1, n = L.rooms.length, R = room(), v = S.view, role = `<span class="v12-role">${esc(t('v12Lezer', v12Reader(r.ri)[0]))}</span>`;
+    let x = '', withRole = false;
+    if (v === 'intro') { x = r.rcq === 'ask' ? t('v12RecallNext', i) : t('v12NextIntro', i, n); withRole = true; }
+    else if (v === 'q') { const Q = ques(), q = r.q, last = r.qi === stdQs(R).length - 1; withRole = true;
+      x = Q.bonus ? t('v12NextBonus') : q && q.state === 'done' ? (last ? t('v12NextDone2', i) : t('v12NextDone1', i)) : (r.qi === 0 ? t('v12NextQ1', i) : t('v12NextQ2', i)); }
+    else if (v === 'clue') x = r.ri === n - 1 ? t('v12NextNoteLast') : t('v12NextNote', i, n, L.rooms[r.ri + 1].title);
+    else if (v === 'lock') x = t('v12NextLock');
+    return x ? `<p class="v12-next" id="v12next">${withRole ? role : ''}<span>${esc(x)}</span>${V13 ? v13Clock() : ''}</p>${V13 ? v13Pace() : ''}` : '';
+  }
+  const v12Prog = k => `<div class="v12-prog" role="img" aria-label="${esc(t('v12ProgSr', k, L.rooms.length))}">${L.rooms.map((x, i) => `<i class="${i < k ? 'done' : ''}${i === k - 1 && run().fx === 'intro' ? ' new' : ''}"></i>`).join('')}</div>`;
+  const v12Kind = Q => V12 && (Q.type === 'sort' || Q.type === 'spot');
+  const bucketLabel = (Q, b) => (Q.buckets.find(x => x[0] === b) || [b, b])[1];
+  const sortWant = Q => Q.items.map(([i]) => i + '-' + Q.correct[i]).sort();
+  const sortVal = q => Object.keys(q.sorted || {}).sort().map(i => i + '-' + q.sorted[i]).sort();
+  // The sort puzzle: one native radio group per item (arrow keys inside a group, Tab between groups); the choices stay after a wrong answer.
+  // The marks of "Toon wat nog niet klopt" (only after one wrong answer, once the pair asked): from the first answer, never live, so changing a row
+  // shows nothing new. Sort: the rows that were wrong. Spot: the taps that were no error and the errors already found. `target`: the first marked part.
+  function v12Marks(Q, q, any) {
+    if (!(any || (q.state === 'retry' && q.spot)) || q.first === undefined) return null;
+    const first = [].concat(q.first), wrong = new Set(), found = new Set();
+    if (Q.type === 'sort') { const had = Object.fromEntries(first.map(c => { const i = String(c).lastIndexOf('-'); return [c.slice(0, i), c.slice(i + 1)]; })); Q.items.forEach(([i]) => { if (had[i] !== Q.correct[i]) wrong.add(i); }); }
+    else first.forEach(id => (Q.correct.includes(id) ? found : wrong).add(id));
+    const at = [...wrong][0] || [...found][0] || (Q.type === 'sort' ? Q.items[0][0] : Q.lines[0][0]);
+    return { wrong, found, target: (Q.type === 'sort' ? 'si-' : 'sl-') + at };
+  }
+  function v12Sort(Q, q, lock) {
+    const cls = (Q.layout === 'kalender' ? ' v12-kal' : Q.layout === 'kaarten' ? ' v12-cards' : '') + (Q.layout !== 'kaarten' && Q.items.every(it => String(it[1]).length <= (V13 ? 56 : 40)) ? ' v12-rows' : ''), M = v12Marks(Q, q);
+    const items = Q.items.map(([id, x], n) => `<fieldset class="v12-item${M && M.wrong.has(id) ? ' no' : ''}" id="si-${esc(id)}" tabindex="-1"><legend>${Q.layout === 'kaarten' ? `<b>${n + 1}</b>` : ''}${esc(x)}${M && M.wrong.has(id) ? `<span class="v12-res">${t('v12NotYet')}</span>` : ''}</legend><div class="opts">`
+      + Q.buckets.map(([b, lab]) => { const on = (q.sorted || {})[id] === b; return `<label class="opt${on ? ' on' : ''}"><input type="radio" name="s-${esc(id)}" value="${esc(b)}" data-sort="${esc(id)}" ${on ? 'checked' : ''} ${lock ? 'disabled' : ''}><span>${esc(lab)}</span></label>`; }).join('') + '</div></fieldset>').join('');
+    return `<div class="v12-sort${cls}" role="group" aria-label="${esc(Q.prompt)}">${items}</div>${q.sortErr ? `<p class="err" role="alert" id="sorterr">${t('v12SortNeed')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="sort-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
+  }
+  const docHead = D => `<div class="v12-doc-h"><h3>${esc(D.title)}</h3>${D.from ? `<span>${esc(D.from)}</span>` : ''}</div>`;
+  // The spot puzzle: the document's lines are toggle buttons (aria-pressed) with their number; the number of errors is always in view.
+  function v12Spot(Q, q, lock) {
+    const D = Q.head || {}, picked = q.picked || [], n = Q.correct.length, M = v12Marks(Q, q);
+    const mk = id => !M ? ['', ''] : M.wrong.has(id) ? [' no', t('v12NotErr2')] : M.found.has(id) ? [' ok', t('v12Found')] : ['', ''];
+    const lines = Q.lines.map(([id, x], i) => { const [c, m] = mk(id); return `<button class="v12-line${c}" id="sl-${esc(id)}" data-act="spot" data-v="${esc(id)}" aria-pressed="${picked.includes(id)}" ${lock ? 'aria-disabled="true"' : ''}><span class="v12-ln">${i + 1}</span><span class="v12-tx">${esc(x)}${m ? `<span class="v12-res">${m}</span>` : ''}</span></button>`; }).join('');
+    return `<section class="v12-doc v12-${esc(D.kind || 'doc')}" aria-label="${esc(D.title || Q.prompt)}">${D.title ? docHead(D) : ''}<div class="v12-spot" role="group" aria-label="${esc(Q.prompt)}">${lines}</div>`
+      + `<p class="v12-count" id="spotn" role="status">${esc(t('v12SpotN', picked.length, n))}</p></section>${q.spotErr ? `<p class="err" role="alert" id="spoterr">${t('v12SpotNeed')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="spot-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
+  }
+  // After the answer: every item or line with its result (right first time, right later or shown after two wrong answers).
+  function v12Result(Q, q) {
+    // An item's optional third field is its short name for this list (a long card is not repeated in full: less to read after the answer).
+    if (Q.type === 'sort') return `<ul class="v12-sort v12-resl">${Q.items.map(([id, x, s]) => { const want = Q.correct[id], had = (q.sorted || {})[id], ok = had === want;
+      return `<li class="v12-item ${ok ? 'ok' : 'no'}"><b>${esc(s || x)}</b>: ${esc(bucketLabel(Q, want))}${ok ? '' : `<span class="v12-res">${esc(t('v12Wrong', bucketLabel(Q, want)))}</span>`}</li>`; }).join('')}</ul>`;
+    const picked = q.picked || [];
+    return `<ol class="v12-spot v12-resl">${Q.lines.map(([id, x]) => { const err = Q.correct.includes(id), tap = picked.includes(id);
+      return err || tap ? `<li class="v12-line ${err === tap ? 'ok' : 'no'}"><span class="v12-tx">${esc(x)}</span><span class="v12-res">${esc(err ? (tap ? t('v12Found') : t('v12Missed')) : t('v12NotErr'))}</span></li>` : ''; }).join('')}</ol>`;
+  }
+  // v1.2: after the answer the sources are one tap away (a closed "Bronnen"), so the card asks less reading; sourceNone stays a line.
+  const v12Src = Q => Q.sources && Q.sources.length ? `<details class="esc-src v12-src"><summary>${t('v12Sources', Q.sources.length)}</summary><p>${Q.sources.map(srcLink).filter(Boolean).join('; ')}</p></details>` : srcLine(Q);
+  const v12After = Q => `<div class="v12-after" aria-label="${esc(Q.afterLabel || 'Chat')}">${Q.after.map(([who, name, x]) => `<p class="${who === 'me' ? 'me' : ''}">${name ? `<b>${esc(name)}</b>` : ''}${esc(x)}</p>`).join('')}</div>`;
+  // The tally after a wrong answer: how many items are right (sort), or which part of the errors was found (spot).
+  function v12Tally(Q, q, v) {
+    if (Q.type === 'sort') { const want = sortWant(Q); return t('v12Of', v.filter(x => want.includes(x)).length, Q.items.length); }
+    if (Q.type === 'spot') { const hit = v.filter(x => Q.correct.includes(x)).length; return t('v12SpotTally', hit, Q.correct.length, v.length - hit); }
+    return '';
+  }
+  // Ahead of the guide time for this case? Then the bonus puzzle is offered. guideAt: minutes from the start of the escape (the prologue).
+  // up to 30 s per Weet je nog? does not count for the bonus offer
+  const v12Lead = () => elapsed() - ((run() && run().rcSec) || 0);
+  const v12Ahead = () => { const g = L.guideAt && L.guideAt[run().ri]; return !!g && v12Lead() <= g * 60 - (L.bonusLeadSec || 0); };
+  const ICONS = {
+    hand: '<path d="M2 12l4-5 5 1 3-1 5 1 3 4M4 13l6 6 2-1 2 1 2-2 2-1 2-3M9 9l-2 4 3 1 3-3 6 5"/>', paket: '<path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9M7.5 6l9 4v4"/>',
+    karte: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h5"/>', schild: '<path d="M12 3l8 3v6c0 5-3.6 7.6-8 9-4.4-1.4-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.500"/>',
+    zettel: '<path d="M5 3h14v18l-2.400-1.600L14.300 21 12 19.400 9.700 21l-2.300-1.600L5 21z"/><path d="M8.500 8h7M8.500 12h7M8.500 16h4"/>', stempel: '<path d="M9 13c0-3-1.500-4-1.500-6a4.500 4.500 0 0 1 9 0c0 2-1.500 3-1.500 6zM5 13h14v4H5zM5 21h14"/>',
+    wegwijzer: '<path d="M12 21V3M12 5h7l2 2.5L19 10h-7M12 12H5l-2 2.5L5 17h7"/>', oog: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    pen: '<path d="M4 20l1.2-4.6L16.5 4.1a2.1 2.1 0 0 1 3 3L8.2 18.4z"/><path d="M14.5 6.1l3 3M4 20h16"/>', pet: '<path d="M2 9l10-4.5L22 9l-10 4.5z"/><path d="M6 11v4.5c3.5 2.6 8.5 2.6 12 0V11M22 9v5.5"/>' };
+  const ICON_NL = { wegwijzer: 'Wegweiser', oog: 'Auge', pen: 'Stift', pet: 'Helm', paket: 'Paket', karte: 'Bankkarte', hand: 'Händedruck', schild: 'Schild', zettel: 'Abrechnung', stempel: 'Stempel' };
+  const icon = k => `<span class="v12-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg><span class="sr">Zeichnung: ${esc(ICON_NL[k] || k)}</span></span>`;
+  function viewPro() {
+    const P = L.prologue;
+    return `<header class="top">${brand()}</header><section class="card v12-pro"><p class="eyebrow">${esc(P.kicker || '')}</p><h1 id="proh" tabindex="-1">${esc(P.title)}</h1>${P.story.map(x => `<p>${esc(x)}</p>`).join('')}${V13 ? v13Goals('pro') : ''}
+      <dl>${P.blocks.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl><div class="row"><button class="btn esc-go big" data-act="pro-go" id="progo">${esc(P.button)}</button></div></section>`;
+  }
+  // The end of a case: the note (digit, drawing, line), "Dit neem je mee" and, for a pair ahead of the guide time, the bonus puzzle.
+  function viewNote() {
+    const r = run(), R = room(), i = r.ri, last = i === L.rooms.length - 1, b = r.bonus[i];
+    const note = `<div class="v12-note${r.fx === 'note' ? ' stamp' : ''}" id="briefje" role="img" aria-label="${esc(t('v12Note') + ': ' + t('v12Digit', R.digit) + '. ' + R.note)}">${icon(R.icon)}<b class="v12-dg" aria-hidden="true">${esc(R.digit)}</b><p aria-hidden="true">${esc(R.note)}</p></div>`;
+    const offer = b === 'offer' ? `<section class="card v12-bonus" id="bonus" aria-labelledby="bonush"><h2 class="h3" id="bonush">${t('v12BonusH')}</h2><p>${t('v12BonusText')}</p><div class="row"><button class="btn esc-go" data-act="bonus-go" id="bonusgo">${t('v12BonusGo')}</button><button class="btn ghost" data-act="bonus-skip">${t('v12BonusSkip')}</button></div></section>` : '';
+    const html = hud() + `<div class="esc-stage nodocs${r.fx === 'note' ? ' v12-enter' : ''}"><section class="esc-a card v12-closed"><p class="esc-open" tabindex="-1" id="ct">${t('roomDone')}</p>${note}${V13 ? v13NoteGoal(R) : ''}${R.remember ? `<p class="esc-plain"><b>${t('remember')}</b>${esc(R.remember)}</p>` : ''}${V13 ? v13ScamCard(R) : ''}${V13 && v13ScamOpen(R) ? '' : offer}
+      ${b === 'offer' || (V13 && v13ScamOpen(R)) ? '' : `<div class="row"><button class="btn esc-go" data-act="next-room" id="nextroom">${last ? t('toLock') : t('nextRoom')}</button></div>`}</section></div>`;
+    r.fx = ''; return html;
+  }
+  // The cabinet: the notes in the order of play, the planner of the decanaat and the note on the cabinet; the wheels are the lock's own fields.
+  function viewKast() {
+    const r = run(), K = L.kast, code = lockCode(), kept = r.lockVals || [];
+    const notes = `<ul class="v12-notes" aria-label="${t('v12Notes')}">${L.rooms.map((R, i) => `<li>${icon(R.icon)}<b class="v12-dg">${r.digits[i] != null ? esc(R.digit) : '?'}</b><small>${esc(R.title)}</small></li>`).join('')}</ul>`;
+    const plan = `<section class="v12-doc v12-planner" aria-label="${esc(K.planner.title)}">${docHead(K.planner)}<ol>${K.planner.rows.map(([ic, x]) => `<li>${icon(ic)}<span>${esc(x)}</span></li>`).join('')}</ol></section>`;
+    const inputs = code.split('').map((x, i) => `<label class="esc-digit" for="d${i}">${t('digitN', i + 1)}<input id="d${i}" inputmode="numeric" maxlength="2" autocomplete="off" data-dial="${i}" value="${esc(kept[i] || '')}"></label>`).join('');
+    const playOrder = L.rooms.map(R => R.digit).join(''), err = r.lockErr ? (r.lockLast === playOrder ? K.wrongPlay : K.wrongOther) : '';
+    return hud() + `<div class="esc-stage"><section class="esc-a card"><h2 tabindex="-1" id="lt">${t('lockTitle')}</h2><p class="esc-cluetext">${esc(K.intro)}</p>${notes}<p class="v12-kastnote">${esc(t('v12Kast'))} ${esc(K.note)}</p>
+      <form data-form="lock" novalidate><div class="esc-dial" role="group" aria-label="${t('lockGroup')}">${inputs}</div>${err ? `<p class="err" role="alert" id="lockerr">${esc(err)}</p>` : ''}<div class="row"><button class="btn esc-go big" type="submit">${t('lockOpen')}</button></div></form>
+      ${r.lockTries >= 3 ? `<p>${esc(K.found)} <b class="t-url">${esc(code)}</b></p>` : ''}</section><div class="esc-docs">${plan}</div></div>`;
+  }
+  // ?speeltest=1: a card for the supervisor of the play test. Nothing of it is sent or stored.
+  function playCard(r) {
+    const mins = s => s == null ? '-' : (Math.round(s / 6) / 10).toString().replace('.', ',');
+    return `<section class="card esc-wide v12-play" id="speeltest"><h2 class="h3">${t('v12PlayH')}</h2><p class="note">${t('v12PlayNote')}</p><table><thead><tr><th scope="col">${t('v12PlayZaak')}</th><th scope="col">${t('v12PlayMin')}</th><th scope="col">${t('v12PlayBonus')}</th></tr></thead><tbody>`
+      + L.rooms.map((R, i) => `<tr><td>${i + 1}. ${esc(R.title)}</td><td>${mins(r.roomSec[i])}</td><td>${r.bonus[i] === 'done' ? 'ja' : r.bonus[i] === 'skip' ? 'overgeslagen' : r.bonus[i] === 'offer' ? 'aangeboden' : 'niet aangeboden'}</td></tr>`).join('')
+      + `</tbody></table><p>${t('v12PlayKast')}: <b>${mins(r.kastSec)}</b> min · ${t('v12PlayStars')}: <b>${fmtPts(v12Pts(r))}</b> in ${r.done} · ${t('v12PlayHints')}: <b>${r.hints}</b> · ${t('v12PlayWrong')}: <b>${Math.max(0, (r.lockTries || 0) - (r.kastSec != null ? 1 : 0))}</b></p>${BS && BS.last ? `<p id="speelboss">${esc(t('bxPlay', BS.last.startSec, BS.last.sec, BS.last.score, BS.last.right, BS.last.wrong, BS.last.beaten))}</p>` : ''}</section>`;
+  }
+
   function viewLock() {
+    if (V12 && L.kast) return viewKast();
     const r = run(), code = lockCode();
     const kept = r.lockVals || [];
     const inputs = code.split('').map((x, i) => `<label class="esc-digit" for="d${i}">${t('digitN', i + 1)}<input id="d${i}" inputmode="numeric" maxlength="2" autocomplete="off" data-dial="${i}" value="${esc(kept[i] || '')}"></label>`).join('');
@@ -1955,6 +3078,7 @@ window.E18_LESSON=@@E18_LESSON@@;
 
   // The pair stops before the lock is open (time is up): type the digits they have, or go straight on to the end check and the plan.
   function viewStop() {
+    if (V13 && run().timeOut) return v13TimeView();
     const r = run(), code = lockCode(), pre = []; let pos = 0;
     L.rooms.forEach((R, i) => { for (const ch of R.digit) pre[pos++] = r.digits[i] != null ? ch : ''; });
     const inputs = code.split('').map((x, i) => `<label class="esc-digit" for="d${i}">${t('digitN', i + 1)}<input id="d${i}" inputmode="numeric" maxlength="2" autocomplete="off" data-dial="${i}" value="${esc(r.lockErr && r.lockVals ? r.lockVals[i] || '' : pre[i])}"></label>`).join('');
@@ -1989,11 +3113,67 @@ window.E18_LESSON=@@E18_LESSON@@;
   let openTimer = 0;
   function viewOpen() {
     const code = lockCode();
+    // v1.1 (B10): the rank card, the button after the scene (fx). The wheels roll shapes to a star: no digits, never the code (pairs nearby can look).
+    if (ACC) { const r = run(), rk = rankOf(r.first, r.done) || 'brons', play = !RM() && fxFor !== r.openAt && now() - (r.openAt || 0) < 600;
+      const lock = play && /^\d{1,6}$/.test(code) ? `<div class="r18-lock" aria-hidden="true"><svg class="r18-shk" viewBox="0 0 200 240" fill="none"><path d="M56 122V76a44 44 0 0 1 88 0v46" stroke="#8e9ca2" stroke-width="21"/><path d="M50 118V76a50 50 0 0 1 50-50" stroke="#fff8" stroke-width="4"/></svg><div class="r18-dial">${('<i><b>' + [...'●◆▲■✦●◆▲■✦●◆▲■✦●★●'].join('\n') + '</b></i>').repeat(code.length)}</div></div>` : '';
+      return `<header class="top">${brand()}</header><section class="esc-win esc-opened esc-accopen r18-open ${play ? 'play' : 'done'}" id="r18scene"><div class="r18-vault r18-${rk}"><i class="r18-glow"></i>
+        <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div><p class="lead">${t('accOpenLead')}</p>${V13 ? v13Reveal(r) : ''}${bossOK(r) ? `<p class="bx-openline" id="bossopen">${esc(bossFix(r) < bossSec('minSec', 30) ? t('bxOpenSkip') : t('bxOpenLine', bossFix(r)))}</p>` : ''}
+        <div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${t('pStopSkip')}</button></div><p class="sr" role="status" id="rankann"></p></div></section>`; }
     return `<header class="top">${brand()}</header><section class="esc-win esc-opened"><div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>
       <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><p class="lead">${t('openLead')}</p><div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext">${t('pStopSkip')}</button></div></section>`;
   }
+  function openTick() {
+    if (S.view !== 'open') return fxStop(); if (!ACC || !S.run) return; const r = S.run, b = $('opennext'); sceneStart();
+    clearTimeout(annT); annT = setTimeout(() => { const a = $('rankann'), k = rankOf(r.first, r.done); if (a && k) a.textContent = t('accRankSay', t('accRank')[k].toLowerCase(), V12 ? v12Pts(r) : r.first, r.done); }, RM() ? 400 : 1300);
+    if (b && b.hidden) { clearTimeout(openTimer); openTimer = setTimeout(openShow, Math.max(0, openMs() - (now() - (r.openAt || 0)))); }
+  }
+  function openShow() { const x = $('opennext'); if (S.view !== 'open' || !x || !x.hidden) return; x.hidden = false; x.focus({ preventScroll: true }); if (x.getBoundingClientRect().bottom > innerHeight) x.scrollIntoView({ block: 'nearest' }); }
+  // fx: only transform and opacity move, nothing loops; with prefers-reduced-motion nothing moves.
+  const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), SCENE_MS = 3450, openMs = () => OPEN_MS_ACC != null ? OPEN_MS_ACC : RM() ? 1500 : SCENE_MS, $ = id => document.getElementById(id);
+  let fx = null, fxFor = 0, annT = 0;
+  function fxStop() { if (fx) { cancelAnimationFrame(fx.raf); fx.t.forEach(clearTimeout); ['pointerdown', 'keydown'].forEach(e => document.removeEventListener(e, fx.skip)); fx = null; } }
+  // The scene (timeline in the CSS); the stars count on their animationstart. A tap, Enter, Space or Esc shows the end state.
+  function sceneStart() {
+    const sc = $('r18scene'); if (!sc || !sc.classList.contains('play')) return fxStop(); if (sc.dataset.on) return; sc.dataset.on = 1; fxStop();
+    const f = fx = { t: [] }, r = run(), cnt = sc.querySelector('.r18-cnt'); let n = 0;
+    sc.querySelectorAll('.r18-dial i').forEach((w, i) => { const k = 16, d = 520 + 90 * i, s = 150 + 60 * i; w.style.setProperty('--wl', s + d - 60 + 'ms');
+      w.firstChild.animate([{ transform: `translateY(${-2.25 * (k - 8 - 2 * i)}em)` }, { transform: `translateY(${-2.25 * k}em)` }], { duration: d, delay: s, easing: 'cubic-bezier(.2,.75,.3,1.06)', fill: 'both' }); });
+    sc.querySelectorAll('.esc-rank-stars .on').forEach((x, i) => { x.style.animationDelay = 2280 + 58 * i + 'ms'; });
+    let hh = 0; sc.addEventListener('animationstart', e => { if (e.animationName !== 'r18star' || !cnt) return; if (e.target.closest('.half') && ++hh % 2) return; cnt.style.setProperty('--n', ++n); }); // v1.2: two half stars count one up
+    burst(sc); f.t.push(setTimeout(() => { fxStop(); fxFor = r.openAt; sc.querySelectorAll('.r18-lock, .r18-fx').forEach(x => x.remove()); }, SCENE_MS));
+    f.skip = e => { if (fx !== f || (e.key && !['Enter', ' ', 'Escape'].includes(e.key)) || (e.target.closest && e.target.closest('#opennext'))) return; e.preventDefault(); sceneDone(); }; // no mousedown: the focus stays on the button
+    ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, f.skip));
+  }
+  function sceneDone() { // the end state at once
+    const sc = $('r18scene'), c = $('rankcard'); fxStop(); if (S.run) fxFor = S.run.openAt; if (!sc || !sc.classList.contains('play')) return;
+    sc.classList.replace('play', 'done'); sc.querySelectorAll('.r18-lock, .r18-fx').forEach(x => x.remove()); if (c) c.classList.remove('anim'); clearTimeout(openTimer); openShow();
+  }
+  // The burst: 20 pieces in the colours of the rank, each one compositor animation, over in 1.5 s.
+  function burst(sc) {
+    const b = sc.querySelector('.r18-fx'), cs = getComputedStyle(sc.firstChild), R = Math.random, C = ['--m1', '--m2', '--m4'].map(k => cs.getPropertyValue(k).trim()).concat('#fff'); if (!b) return;
+    for (let i = 0; i < 20; i++) { const e = document.createElement('i'), a = R() * 7, v = 110 + R() * 230, x = Math.cos(a) * v, y = Math.sin(a) * v * .8 - 70, s = 6 + R() * 7;
+      e.style.background = C[i % 4]; e.style.width = s + 'px'; e.style.height = s * 1.6 + 'px'; b.appendChild(e);
+      e.animate([{ transform: 'none', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' }, { transform: `translate(${x}px,${y}px) rotate(${R() * 360}deg)`, opacity: 1, offset: .35, easing: 'cubic-bezier(.5,0,1,1)' }, { transform: `translate(${x * 1.3}px,${y + 240}px) rotate(${R() * 900}deg)`, opacity: 0 }], { duration: 800 + R() * 400, delay: 1150, fill: 'forwards' }); }
+  }
+  // A star flies from the pill to the counter in the bar (from 480 px wide docked at the top while the bar is out of view), which pops and counts up.
+  function starFly() {
+    const r = run(), hs = $('hudstars'), src = document.querySelector('#stargot .r18-st'); if (!hs || !src) return;
+    const hn = hs.querySelector('.r18-hn'), sb = src.getBoundingClientRect(), hb = hs.getBoundingClientRect(), out = hb.bottom < 6 || hb.top > innerHeight, fly = document.createElement('div'), o = { duration: 640, delay: 220, fill: 'both' }, up = [{ transform: 'translateY(-160%)' }, { transform: 'none' }];
+    if (out && innerWidth < 480) return; // a phone: no counter at the top; the pill pops and the bar already has the number
+    const gain = V12 && r.q && r.q.halfStar ? .5 : 1; hn.textContent = t('accOf', (V12 ? v12Pts(r) : r.first) - gain, r.done); if (out) { hs.classList.add('r18-mini'); hs.animate(up, 300); }
+    const ti = hs.querySelector('.r18-st').getBoundingClientRect(), x = sb.left + sb.width / 2, y = sb.top + sb.height / 2;
+    fly.className = 'r18-fly'; fly.innerHTML = '<i>' + (gain < 1 ? '<span class="r18-st half">' + starSvg + starSvg + '</span>' : starSvg) + '</i>'; fly.style.left = x + 'px'; fly.style.top = y + 'px'; document.body.appendChild(fly);
+    fly.animate([{ transform: 'none' }, { transform: `translateX(${ti.left + ti.width / 2 - x}px)` }], Object.assign({ easing: 'cubic-bezier(.5,0,.7,1)' }, o));
+    fly.firstChild.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: `translateY(${(ti.top + ti.height / 2 - y) * .55}px) scale(1.5) rotate(110deg)`, opacity: 1, offset: .45 }, { transform: `translateY(${ti.top + ti.height / 2 - y}px) scale(.8) rotate(216deg)`, opacity: 1 }], Object.assign({ easing: 'cubic-bezier(.3,.5,.5,1)' }, o)).finished.then(() => {
+      fly.remove(); hn.textContent = t('accOf', V12 ? v12Pts(r) : r.first, r.done); hs.classList.remove('r18-pop'); void hs.offsetWidth; hs.classList.add('r18-pop');
+      if (out) hs.animate(up.slice().reverse(), { duration: 280, delay: 1000 }).finished.then(() => hs.classList.remove('r18-mini'));
+    }, () => fly.remove());
+  }
+  // A wrong answer: a short shake, no red flash.
+  function shake(Q, v) { const el = Q.type === 'single' ? app.querySelector(`[data-act="pick"][data-v="${CSS.escape(String(v))}"]`) : app.querySelector(Q.type === 'multi' ? '.esc-cards' : Q.type === 'sort' ? '.v12-sort' : Q.type === 'spot' ? '.v12-spot' : '.esc-numrow'); if (el) el.animate([0, -7, 6, -4, 2, 0].map(x => ({ transform: `translateX(${x}px)` })), 280); }
   function openNext() { clearTimeout(openTimer); openTimer = 0; const r = run(); if (S.view !== 'open' || !r) return; S.view = 'check'; S.phase = 'end'; r.chkDraft = {}; render(); }
   function viewWin() {
+    if (V13) return v13Win();
     const r = run(), code = lockCode(), A = r.chk.start, Z = r.chk.end;
     const rows = res => res ? formQs(res.form).filter(Q => !Q.control).map(Q => `<tr><th scope="row">${esc(Q.prompt)}</th><td data-h="${esc(t('colRight'))}">${esc(chkAns(Q))}</td><td data-h="${esc(t('colResult'))}">${res.ans[Q.id] === Q.correct ? t('ok') : t('wrong')}</td></tr>`).join('') : '';
     const xr = res => { const Q = res && formQs(res.form).find(x => x.control); return Q ? res.ans[Q.id] === Q.correct : null; }, xa = xr(A), xz = xr(Z), hi = x => !!x && x.score >= Math.ceil(0.75 * x.max); // E18-P1 (R1 1.3, 1.4)
@@ -2023,15 +3203,547 @@ window.E18_LESSON=@@E18_LESSON@@;
           <div class="row"><button class="btn" data-act="send-pfb" ${r.fb.fun && r.fb.learned ? '' : 'disabled'}>${t('send')}</button></div><p class="note">${t('pfbNote')}</p></section>`;
     }
     const skipped = r.stopped === 'skip';
-    return `<header class="top">${brand()}</header><section class="esc-win">${skipped ? '' : `<div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>`}
-      <h1 class="esc-won" tabindex="-1">${skipped ? t('roomsDone', L.rooms.filter((x, i) => r.digits[i] != null).length, L.rooms.length) : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}
-      <dl class="esc-stats"><div><dt>${t('statHints')}</dt><dd>${r.hints}</dd></div><div><dt>${t('statFirst')} <small class="esc-stat-n">(${t('statFirstNote')})</small></dt><dd id="statfirst">${r.stopped ? t('statFirstOf', r.first, r.done) : r.first + '/' + nQ()}</dd></div></dl>
-      ${chk}${strook}${talk}${L.fast && L.fast.q ? `<section class="card esc-wide esc-quick" id="quick"><h2 class="h3">${t('quickH')}</h2><p>${esc(L.fast.q)}</p><p class="note">${t('quickNote')}</p></section>` : ''}${take}${plan}${slipCard(r)}${fb}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}</section>`;
+    const head = `<h1 class="esc-won" tabindex="-1">${skipped ? t('roomsDone', L.rooms.filter((x, i) => r.digits[i] != null).length, L.rooms.length) : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}`, rk = ACC && rankOf(r.first, r.done);
+    return `<header class="top">${brand()}</header><section class="esc-win">${ACC ? `<div class="r18-vault r18-hero r18-${rk || 'goud'}">${rk ? '<i class="r18-glow"></i>' : ''}${head}${rankCard(r, false)}</div>`
+      : (skipped ? '' : `<div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>`) + head}
+      <dl class="esc-stats"><div><dt>${t('statHints')}</dt><dd>${r.hints}</dd></div><div><dt>${t('statFirst')} <small class="esc-stat-n">(${t('statFirstNote')})</small></dt><dd id="statfirst">${V12 ? esc(t('v12FirstLine', r.first, r.done)) : r.stopped ? t('statFirstOf', r.first, r.done) : r.first + '/' + nQ()}</dd></div></dl>
+      ${bossWinCard()}${SPEELTEST ? playCard(r) : ''}${chk}${strook}${talk}${L.fast && L.fast.q ? `<section class="card esc-wide esc-quick" id="quick"><h2 class="h3">${t('quickH')}</h2><p>${esc(L.fast.q)}</p><p class="note">${t('quickNote')}</p></section>` : ''}${take}${plan}${slipCard(r)}${fb}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}</section>`;
+  }
+
+  // ===== E18 vormen v1 begin: source tools/lesfabriek/src/vormen/vormen.js, copied into each template by tools/lesfabriek/vormen.py sync (check: vormen.py check) =====
+  // Interactive forms for the eindbaas and for lesson puzzles (concept-afwijking 11, 20 Dec 2026). Three views, each draws HTML and handles input:
+  // - Veeg: a card that is swiped left or right (finger, mouse or pen; up and down still scroll), or one of two buttons, or an arrow key.
+  // - Tijdlijn: cards on dated pins along a line. The next card without a place is "up": a tap on a pin puts it there. A tap on a card makes it up
+  //   (to move it). With a mouse or pen, or a finger on a wide screen, a card can also be dragged onto a pin. Tab and Enter work too.
+  // - Schuif: a number on a slider, with - and + buttons and the arrow keys (a native range input).
+  // A view says nothing about points, time or events: the caller keeps the state (plain objects, saved as JSON) and decides what an answer is worth.
+  // The data shapes are those of existing puzzle types, so a lesson puzzle can use a view and keep its event shape: Veeg and Tijdlijn are sort
+  // (rows, buckets, correct; Veeg has two buckets), Schuif is a number (min, max, step, answer). No inline style attributes (CSP): positions are set
+  // with the CSSOM after a render. Motion lasts 150 to 600 ms and never blocks a tap; with reduced motion nothing moves. No syntax newer than Chrome 90.
+  const VORM = (() => {
+    const RMv = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const ve = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const bare = el => { el.removeAttribute('id'); el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); el.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex')); el.setAttribute('aria-hidden', 'true'); return el; };
+    const replay = (el, k) => { if (!el || RMv()) return; el.classList.remove(k); void el.offsetWidth; el.classList.add(k); };
+    let swallowUntil = 0; // a drag ends with a click on the card: that click is not a tap
+    window.addEventListener('click', ev => { if (Date.now() < swallowUntil && ev.target.closest && ev.target.closest('[data-vl-card],[data-vf-card]')) { ev.stopPropagation(); ev.preventDefault(); } swallowUntil = 0; }, true);
+
+    // ---------- Veeg ----------
+    // o: { id: id of the card, head: HTML inside the card (the question with its own heading), act: data-act of the two buttons,
+    //      left: [value, label, sign], right: [value, label, sign], hint: a line under the card ('' for none), hintWide: more of that line, shown only
+    //      on a screen of 641 px or more (for the keyboard) }
+    function swipeHtml(o) {
+      const L = o.left, R = o.right;
+      return `<div class="vf"><div class="vf-deck"><span class="vf-under vf-u2" aria-hidden="true"></span><span class="vf-under vf-u1" aria-hidden="true"></span>
+        <div class="vf-card" id="${ve(o.id)}" data-vf-card="1"><span class="vf-tag vf-tl" aria-hidden="true"><b>${ve(L[2] || '←')}</b> ${ve(L[1])}</span><span class="vf-tag vf-tr" aria-hidden="true"><b>${ve(R[2] || '→')}</b> ${ve(R[1])}</span>${o.head}</div></div>
+        ${o.hint ? `<p class="vf-hint">${ve(o.hint)}${o.hintWide ? `<span class="vf-wide"> ${ve(o.hintWide)}</span>` : ''}</p>` : ''}<div class="vf-btns"><button class="btn esc-go vf-b vf-bl" data-act="${ve(o.act)}" data-v="${ve(L[0])}"><span class="vf-ar" aria-hidden="true">←</span> ${ve(L[1])}</button><button class="btn esc-go vf-b vf-br" data-act="${ve(o.act)}" data-v="${ve(R[0])}">${ve(R[1])} <span class="vf-ar" aria-hidden="true">→</span></button></div></div>`;
+    }
+    const swipeSide = (card, dx) => { const vf = card.closest('.vf'), b = vf && vf.querySelector(dx > 0 ? '.vf-br' : '.vf-bl'); return b ? b.dataset.v : null; };
+    function swipePaint(card, dx) {
+      card.style.transform = dx ? `translateX(${dx.toFixed(1)}px) rotate(${(dx / 22).toFixed(2)}deg)` : '';
+      const k = Math.min(1, Math.abs(dx) / Math.min((card.offsetWidth || 300) * 0.33, 140)), l = card.querySelector('.vf-tl'), r = card.querySelector('.vf-tr');
+      if (l) l.style.transform = `scale(${dx < 0 ? k.toFixed(3) : 0})`; if (r) r.style.transform = `scale(${dx > 0 ? k.toFixed(3) : 0})`;
+      card.classList.toggle('vf-armL', dx < 0 && k >= 1); card.classList.toggle('vf-armR', dx > 0 && k >= 1);
+    }
+    // swipeInit(root, pick): once per page. A sideways drag on a card in root moves and tilts it; past a third of its width (at most 140 px), or a
+    // quick flick, it counts: pick(value of the button on that side, card). A shorter drag springs back.
+    function swipeInit(root, pick) {
+      let D = null;
+      root.addEventListener('pointerdown', ev => {
+        const card = ev.target.closest && ev.target.closest('[data-vf-card]'); if (!card || ev.button > 0 || !ev.isPrimary) return;
+        D = { card, id: ev.pointerId, x: ev.clientX, y: ev.clientY, dx: 0, drag: false, vx: 0, lx: ev.clientX, lt: performance.now() };
+      });
+      root.addEventListener('pointermove', ev => {
+        if (!D || ev.pointerId !== D.id) return; const dx = ev.clientX - D.x, dy = ev.clientY - D.y;
+        if (!D.drag) { if (Math.abs(dy) > 16 && Math.abs(dy) > Math.abs(dx)) { D = null; return; } if (Math.abs(dx) < 10) return;
+          D.drag = true; try { D.card.setPointerCapture(D.id); } catch (er) { /* the pointer is gone */ } D.card.classList.add('vf-drag'); }
+        const t = performance.now(); D.vx = (ev.clientX - D.lx) / Math.max(1, t - D.lt); D.lx = ev.clientX; D.lt = t; D.dx = dx; swipePaint(D.card, dx); ev.preventDefault();
+      });
+      const up = ev => {
+        if (!D || ev.pointerId !== D.id) return; const d = D; D = null; if (!d.drag) return; swallowUntil = Date.now() + 400;
+        const w = d.card.offsetWidth || 300, go = Math.abs(d.dx) >= Math.min(w * 0.33, 140) || (Math.abs(d.vx) > 0.6 && Math.abs(d.dx) > 40 && d.vx * d.dx > 0);
+        d.card.classList.remove('vf-drag');
+        if (go && ev.type === 'pointerup') { const v = swipeSide(d.card, d.dx); if (v != null) { pick(v, d.card); return; } }
+        d.card.classList.add('vf-back'); swipePaint(d.card, 0); setTimeout(() => d.card.classList.remove('vf-back'), 300);
+      };
+      root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
+    }
+    // swipeFly(card, v, ok): the card leaves to the side of the button with value v, from where it is now, with a sign for right or wrong. A copy
+    // outside the app flies, so the next render does not cut it. Nothing with reduced motion.
+    function swipeFly(card, v, ok) {
+      if (!card || RMv()) return;
+      const vf = card.closest('.vf'), br = vf && vf.querySelector('.vf-br'), right = !!br && br.dataset.v === String(v), r = card.getBoundingClientRect();
+      const g = bare(card.cloneNode(true)); g.removeAttribute('data-vf-card'); g.classList.remove('vf-drag', 'vf-back', 'vf-armL', 'vf-armR');
+      g.classList.add('vf-ghost', right ? 'vf-goR' : 'vf-goL', ok ? 'vf-ok' : 'vf-no');
+      g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+      g.style.setProperty('--vf-from', card.style.transform || 'translateX(0)');
+      g.insertAdjacentHTML('beforeend', `<span class="vf-badge">${ok ? '✓' : '✗'}</span>`);
+      document.body.appendChild(g); setTimeout(() => g.remove(), 650);
+    }
+
+    // ---------- Tijdlijn ----------
+    // Q: { rows: [[id, text]], buckets: [[id, label]] in time order, correct: { row: bucket }, end: a label after the last pin ('' for none) }
+    // st (the caller keeps it, JSON): { put: { row: bucket }, pick: the row that is up, or '' }. A pin may hold more than one card.
+    const lineNext = (Q, st) => { const r = Q.rows.find(([id]) => !st.put[id]); return r ? r[0] : ''; };
+    function lineState(Q, st) {
+      st = st && typeof st === 'object' ? st : {}; st.put = st.put && typeof st.put === 'object' ? st.put : {};
+      Object.keys(st.put).forEach(k => { if (!Q.rows.some(r => r[0] === k) || !Q.buckets.some(b => b[0] === st.put[k])) delete st.put[k]; });
+      if (st.pick == null || (st.pick && !Q.rows.some(r => r[0] === st.pick))) st.pick = lineNext(Q, st);
+      return st;
+    }
+    // o: { p: id prefix, act: data-act prefix ('-pick' and '-put' are added), T: { turn: text => HTML, pickOne, all, tray, trayEmpty, line, here, move } }
+    function lineHtml(Q, st, o) {
+      const T = o.T, put = st.put, pk = st.pick, row = id => Q.rows.find(r => r[0] === id) || [id, id], tray = Q.rows.filter(([id]) => !put[id]);
+      const card = ([id, x], on) => `<li><button class="vl-card${pk === id ? ' up' : ''}${on ? ' on' : ''}" id="${o.p}c-${ve(id)}" data-act="${o.act}-pick" data-v="${ve(id)}" data-vl-card="${ve(id)}" aria-pressed="${pk === id}">${pk === id ? '<span class="vl-upm" aria-hidden="true">▶ </span>' : ''}${ve(x)}${on ? `<span class="sr"> (${ve(T.move)})</span>` : ''}</button></li>`;
+      return `<div class="vl" id="${o.p}vl"><p class="vl-turn" id="${o.p}turn">${pk ? T.turn(row(pk)[1]) : tray.length ? ve(T.pickOne) : ve(T.all)}</p>
+        <ul class="vl-tray" aria-label="${ve(T.tray)}">${tray.map(r => card(r, false)).join('') || `<li class="vl-none">${ve(T.trayEmpty)}</li>`}</ul>
+        <ol class="vl-line" aria-label="${ve(T.line)}">${Q.buckets.map(([b, lab]) => `<li class="vl-slot" data-vl-slot="${ve(b)}"><button class="vl-pin" id="${o.p}s-${ve(b)}" data-act="${o.act}-put" data-v="${ve(b)}"><span class="vl-dot" aria-hidden="true"></span><span class="vl-date">${ve(lab)}</span>${pk ? `<span class="sr">: ${ve(T.here)}</span>` : ''}</button>
+          <ul class="vl-here">${Q.rows.filter(([id]) => put[id] === b).map(r => card(r, true)).join('')}</ul></li>`).join('')}${Q.end ? `<li class="vl-slot vl-end"><span class="vl-pin vl-pinend"><span class="vl-dot" aria-hidden="true"></span><span class="vl-date">${ve(Q.end)}</span></span></li>` : ''}</ol></div>`;
+    }
+    // A tap on a card makes it up (a tap on the card that is up keeps it up). A tap on a pin puts the card that is up there; then the next card
+    // without a place is up. Returns { row, to } after a move (to: the bucket), { row, to: null } after a card is up, or null when nothing changed.
+    function lineAct(Q, st, kind, v) {
+      if (kind === 'pick') { if (!Q.rows.some(r => r[0] === v)) return null; st.pick = v; return { row: v, to: null }; }
+      if (kind === 'put') { if (!Q.buckets.some(b => b[0] === v) || !st.pick) return null; const row = st.pick; st.put[row] = v; st.pick = lineNext(Q, st); return { row, to: v }; }
+      return null;
+    }
+    function lineCheck(Q, st) {
+      const put = (st && st.put) || {}, all = Q.rows.every(([id]) => put[id]), wrong = Q.rows.filter(([id]) => put[id] && put[id] !== Q.correct[id]).map(r => r[0]);
+      return { all, ok: all && !wrong.length, wrong };
+    }
+    // lineUpdate(Q, st, o, mv): draws the line again in place (no full render) and slides each card from where it was (FLIP). mv: lineAct's result.
+    function lineUpdate(Q, st, o, mv) {
+      const old = document.getElementById(o.p + 'vl'); if (!old) return null;
+      const was = {}; old.querySelectorAll('[data-vl-card]').forEach(c => { was[c.dataset.vlCard] = c.getBoundingClientRect(); });
+      const box = document.createElement('div'); box.innerHTML = lineHtml(Q, st, o); const nu = box.firstElementChild; old.replaceWith(nu);
+      if (!RMv()) nu.querySelectorAll('[data-vl-card]').forEach(c => {
+        const a = was[c.dataset.vlCard], b = c.getBoundingClientRect(); if (!a) return; const dx = a.left - b.left, dy = a.top - b.top; if (Math.abs(dx) + Math.abs(dy) < 2) return;
+        c.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`; void c.offsetWidth; c.classList.add('vl-move'); c.style.transform = '';
+        setTimeout(() => c.classList.remove('vl-move'), 420);
+      });
+      if (mv && mv.to) { replay(document.getElementById(o.p + 's-' + mv.to), 'vl-hit'); replay(document.getElementById(o.p + 'c-' + mv.row), 'vl-land'); }
+      if (lineCheck(Q, st).all) replay(nu.querySelector('.vl-line'), 'vl-full');
+      return nu;
+    }
+    // lineInit(root, drop): once per page. A card dragged onto a pin: drop(row, bucket). The pin under the pointer lights up. A finger drags only on a
+    // wide screen (641 px or more); on a phone a finger taps (the page must still scroll).
+    function lineInit(root, drop) {
+      let D = null;
+      root.addEventListener('pointerdown', ev => {
+        const c = ev.target.closest && ev.target.closest('[data-vl-card]'); if (!c || ev.button > 0 || !ev.isPrimary) return;
+        if (ev.pointerType === 'touch' && !(window.matchMedia && matchMedia('(min-width: 641px)').matches)) return;
+        D = { c, id: ev.pointerId, x: ev.clientX, y: ev.clientY, drag: false, g: null, over: null };
+      });
+      root.addEventListener('pointermove', ev => {
+        if (!D || ev.pointerId !== D.id) return; const dx = ev.clientX - D.x, dy = ev.clientY - D.y;
+        if (!D.drag) { if (Math.abs(dx) + Math.abs(dy) < 8) return; D.drag = true; try { D.c.setPointerCapture(D.id); } catch (er) { /* the pointer is gone */ }
+          const r = D.c.getBoundingClientRect(); D.g = bare(D.c.cloneNode(true)); D.g.classList.add('vl-ghost'); D.g.style.width = r.width + 'px'; D.ox = r.left - D.x; D.oy = r.top - D.y;
+          document.body.appendChild(D.g); D.c.classList.add('vl-lift'); }
+        D.g.style.left = (ev.clientX + D.ox) + 'px'; D.g.style.top = (ev.clientY + D.oy) + 'px';
+        const el = document.elementFromPoint(ev.clientX, ev.clientY), s = el && el.closest ? el.closest('[data-vl-slot]') : null, ok = s && root.contains(s) && s.querySelector('[data-act]') ? s : null;
+        if (ok !== D.over) { if (D.over) D.over.classList.remove('vl-over'); D.over = ok; if (ok) ok.classList.add('vl-over'); }
+        ev.preventDefault();
+      });
+      const end = ev => {
+        if (!D || ev.pointerId !== D.id) return; const d = D; D = null; if (!d.drag) return; swallowUntil = Date.now() + 400;
+        d.g.remove(); d.c.classList.remove('vl-lift'); if (d.over) d.over.classList.remove('vl-over');
+        if (d.over && ev.type === 'pointerup') drop(d.c.dataset.vlCard, d.over.dataset.vlSlot);
+      };
+      root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+    }
+
+    // ---------- Schuif ----------
+    // Q: { min, max, step, answer, tol (0: only the exact answer is right), near (counts as close), unit, start (the slider starts here) }
+    const sNum = (Q, v) => { const s = Number(Q.step) || 1, x = Math.round((Number(v) - Q.min) / s) * s + Q.min; return Math.max(Q.min, Math.min(Q.max, Number(x.toFixed(6)))); };
+    const sStart = Q => sNum(Q, Q.start != null ? Q.start : (Q.min + Q.max) / 2);
+    const sTxt = v => String(v).replace('.', ',');
+    const sFmt = (Q, v) => sTxt(v) + (Q.unit ? ' ' + Q.unit : '');
+    const sPct = (Q, v) => Math.max(0, Math.min(100, (sNum(Q, v) - Q.min) / ((Q.max - Q.min) || 1) * 100));
+    // o: { p: id prefix, act: data-act prefix ('-step' is added), label: id of the heading that names the slider, T: { less, more } }
+    function sliderHtml(Q, v, o) {
+      v = v == null ? sStart(Q) : sNum(Q, v);
+      return `<div class="vs" id="${o.p}vs"><p class="vs-val" aria-hidden="true"><b id="${o.p}val">${ve(sTxt(v))}</b>${Q.unit ? ` <span>${ve(Q.unit)}</span>` : ''}</p>
+        <div class="vs-row"><button class="vs-step" id="${o.p}dec" data-act="${o.act}-step" data-v="-1" aria-label="${ve(o.T.less)}">−</button><input type="range" class="vs-range" id="${o.p}range" data-vs="1" min="${Q.min}" max="${Q.max}" step="${Number(Q.step) || 1}" value="${v}" aria-labelledby="${ve(o.label)}" aria-valuetext="${ve(sFmt(Q, v))}"><button class="vs-step" id="${o.p}inc" data-act="${o.act}-step" data-v="1" aria-label="${ve(o.T.more)}">+</button></div>
+        <p class="vs-ends" aria-hidden="true"><span>${ve(sFmt(Q, Q.min))}</span><span>${ve(sFmt(Q, Q.max))}</span></p></div>`;
+    }
+    // sliderShow(Q, v, o): the number above the slider, the slider, its spoken value and its filled part; returns the value on the grid.
+    function sliderShow(Q, v, o) {
+      v = sNum(Q, v); const b = document.getElementById(o.p + 'val'), r = document.getElementById(o.p + 'range');
+      if (b && b.textContent !== sTxt(v)) { b.textContent = sTxt(v); replay(b, 'vs-tick'); }
+      if (r) { if (Number(r.value) !== v) r.value = String(v); r.setAttribute('aria-valuetext', sFmt(Q, v)); r.style.setProperty('--vs-k', sPct(Q, v).toFixed(2) + '%'); }
+      return v;
+    }
+    const sliderStep = (Q, v, dir) => sNum(Q, (v == null ? sStart(Q) : Number(v)) + dir * (Number(Q.step) || 1));
+    function sliderGrade(Q, v) { const d = Math.abs(sNum(Q, v) - Q.answer); return d <= (Number(Q.tol) || 0) + 1e-9 ? 'exact' : d <= (Number(Q.near) || 0) + 1e-9 ? 'near' : 'off'; }
+    // The reveal after an answer: a small scale with the pair's value and the right one (the right one slides in from theirs).
+    // o: { T: { mine, right } }. Place it after the render with sliderPlace(root).
+    function sliderReveal(Q, v, o) {
+      v = sNum(Q, v); const same = sliderGrade(Q, v) === 'exact';
+      return `<div class="vs-rev" aria-hidden="true"><span class="vs-revbar"></span>${same ? '' : `<i class="vs-mark vs-mine" data-k="${sPct(Q, v).toFixed(2)}"><span>${ve(o.T.mine)}: ${ve(sTxt(v))}</span></i>`}<i class="vs-mark vs-true" data-k="${sPct(Q, Q.answer).toFixed(2)}" data-from="${sPct(Q, v).toFixed(2)}"><span>${ve(o.T.right)}: ${ve(sTxt(Q.answer))}</span></i></div>`;
+    }
+    function sliderPlace(root) {
+      (root || document).querySelectorAll('.vs-range').forEach(r => { r.style.setProperty('--vs-k', ((r.value - r.min) / ((r.max - r.min) || 1) * 100).toFixed(2) + '%'); });
+      (root || document).querySelectorAll('.vs-rev .vs-mark').forEach(m => {
+        const to = m.dataset.k + '%', from = m.dataset.from;
+        if (from == null || from === m.dataset.k || RMv()) { m.style.left = to; return; }
+        m.style.left = from + '%'; void m.offsetWidth; m.classList.add('vs-slide'); m.style.left = to;
+      });
+    }
+    return { swipeHtml, swipeInit, swipeFly, lineState, lineHtml, lineAct, lineCheck, lineUpdate, lineInit, sliderHtml, sliderShow, sliderStep, sliderGrade, sliderReveal, sliderPlace, sliderStart: sStart, sliderFmt: sFmt, sliderNum: sNum };
+  })();
+  // ===== E18 vormen v1 end =====
+  // ----- Route 18 v1.2 eindbaas "Het spreekuur" (Olivier, 19 Dec 2026; pilotafwijking 4, A13). Only with the lesson field `boss`. -----
+  // After the end check, for a pair that opened the cabinet: fast items against a clock: true or false (tf; ptf after the mail; as many true as
+  // false, balanceTf), tap (options shuffled), sort and the fake mail. Start time, fixed at the open cabinet (r.bossSec): baseSec + perStarSec x the
+  // route points, at most maxStartSec and the class time left then; under minSec: skipped. Review 19 Dec 2026, MOET 1: the deadline is the class
+  // time plus the end check time (at most graceSec), never before the start of the first play plus its start time (classEndAt, bossBegin), so a
+  // calm end check costs no boss time. Right: +rightSec up to the start time (capAtStart) and points x the streak (x2 from combo[0], x3 from
+  // combo[1]). Wrong: -wrongTfSec (tf) or -wrongSec; the fix stays. The mail: own clock (mailSec), the main clock waits; all signs: +rightSec.
+  // Queue done with beatMin helped: beaten, every second left a point; fewer: "De rij is klaar". Nothing is logged. Best score: localStorage
+  // (try/catch); last play: window.E18_BOSS_SCORE. E18_BOSS_SEED: a fixed order (tests).
+  // Forms (concept-afwijking 11, 20 Dec 2026), each only when the lesson data asks for it, so a boss without them (Verzekerd) plays as before:
+  // boss.swipe: true or false is a card to swipe (VORM Veeg; the two buttons and the arrow keys do the same); item type line: cards on a time line
+  // (VORM Tijdlijn, the data of sort), scored like sort; item type slider: a number on a slider (VORM Schuif): within tol right, within near
+  // "Bijna" (half the points of a right answer, no time, the streak stays, counts as neither right nor wrong and not as helped), else wrong (-wrongSec).
+  const BOSS = V12 && RAW.boss && Array.isArray(RAW.boss.items) && RAW.boss.mail ? RAW.boss : null;
+  const BOSS_REC = 'e18-boss-best-' + RAW.slug;
+  let BS = null;
+  const bossOK = r => !!(BOSS && r && r.kastSec != null && !r.stopped);
+  const bossBase = r => { const B = BOSS, p = r && r.score ? r.score.pts : v12Pts(r); return Math.min(B.maxStartSec || 120, Math.round((B.baseSec || 60) + (B.perStarSec || 5) * (p || 0))); };
+  const bossSec = (k, d) => (BOSS && Number(BOSS[k]) > 0 ? Number(BOSS[k]) : d);
+  const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), LIMIT_MIN * 60 - (r.kastSec || 0))); // the start time, fixed at the open cabinet
+  // MOET 1: the window after the end check is the class time left at the open cabinet (the uitloop is the end check time, at most graceSec)
+  const kastAt = r => r.openAt || (r.t0 + (r.kastSec || 0) * 1000);
+  const classEndAt = () => { const r = S.run; if (!r || !r.t0) return now() + LIMIT_MIN * 60000; const fin = (BS && BS.finAt) || now();
+    return r.t0 + LIMIT_MIN * 60000 + Math.min(Math.max(0, fin - kastAt(r)), bossSec('graceSec', 180) * 1000); };
+  const isTf = it => !!it && (it.type === 'tf' || it.type === 'ptf'), wrongOf = it => isTf(it) ? bossSec('wrongTfSec', 15) : bossSec('wrongSec', 5);
+  const beatMin = () => bossSec('beatMin', 12);
+  // Review 20 Dec 2026, point 1: with capDropSec the most the clock can hold drops by that many seconds per pupil in the queue (never above the
+  // start time, never below minSec). A pair near the top feels the clock drain; a pair that is low on time is under it and plays as before.
+  const bossCap = () => { const d = Number(BOSS.capDropSec) || 0; return !d ? BS.cap : Math.max(bossSec('minSec', 30), Math.min(BS.cap, bossSec('maxStartSec', 120) - d * (BS.i || 0))); };
+  const bossForms = () => (BOSS.order || []).some(k => k === 'line' || k === 'slider');
+  const bossLineO = () => ({ p: 'bl', act: 'boss-l', T: { turn: x => t('bxLineTurn', x), pickOne: t('bxLinePick'), all: t('bxLineAll'), tray: t('bxLineTray'), trayEmpty: t('bxLineTrayEmpty'), line: t('bxLineL'), here: t('bxLineHere'), move: t('bxLineMove') } });
+  const bossSlO = () => ({ p: 'bs', act: 'boss-s', label: 'bq', T: { less: t('bxLess'), more: t('bxMore'), mine: t('bxMine'), right: t('bxRightV') } });
+  function bossRecRead() { try { const x = JSON.parse(localStorage.getItem(BOSS_REC) || 'null'); return x && x.v === 1 && Number.isFinite(x.best) && x.best >= 0 && x.best < 100000 ? Math.round(x.best) : 0; } catch (e) { return 0; } }
+  function bossRecWrite(n) { try { localStorage.setItem(BOSS_REC, JSON.stringify({ v: 1, best: n })); return true; } catch (e) { return false; } }
+  function bossRng() {
+    let a; if (typeof window.E18_BOSS_SEED === 'number') a = window.E18_BOSS_SEED >>> 0; else { const u = new Uint32Array(1); crypto.getRandomValues(u); a = u[0]; }
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let x = a; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  }
+  function bossSeq() { // every slot of `order` takes the next item of its type from a shuffled pool; the mail is one slot
+    const R = bossRng(), pools = {}, mix = p => { for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const k = p[i]; p[i] = p[j]; p[j] = k; } return p; };
+    BOSS.items.forEach(x => { (pools[x.type] = pools[x.type] || []).push(x.type === 'tap' ? Object.assign({}, x, { options: x.options.slice() }) : x); });
+    Object.values(pools).forEach(mix); (pools.tap || []).forEach(x => mix(x.options));
+    if (BOSS.balanceTf && pools.tf) {
+      const n = (BOSS.order || []).filter(k => k === 'tf').length, yes = pools.tf.filter(x => x.answer), no = pools.tf.filter(x => !x.answer), a = R() < 0.5;
+      pools.tf = mix(yes.slice(0, a ? Math.ceil(n / 2) : Math.floor(n / 2)).concat(no.slice(0, a ? Math.floor(n / 2) : Math.ceil(n / 2)))); }
+    return (BOSS.order || []).map(k => k === 'mail' ? Object.assign({ type: 'mail' }, BOSS.mail) : (pools[k] || []).shift()).filter(Boolean);
+  }
+  function bossInit(r) {
+    if (!BS) BS = { finAt: now() };
+    const prev = BS || {}, base = bossBase(r), fix = bossFix(r), first = !prev.plays, room = Math.floor(((first ? classEndAt() : prev.deadline || classEndAt()) - now()) / 1000), min = bossSec('minSec', 30);
+    const start = first ? fix : Math.max(0, Math.min(fix, room));
+    BS = { phase: 'intro', base, fix, start, capped: fix < base || start < fix, short: first && room < fix + bossSec('introSec', 60), skip: start < min || (!first && room < 2 * min),
+      finAt: prev.finAt || now(), deadline: prev.deadline || 0, plays: prev.plays || 0, best: prev.best || 0, rec: bossRecRead(), last: prev.last || null };
+  }
+  const bossMult = () => { const c = BOSS.combo || [3, 6]; return BS.streak >= c[1] ? 3 : BS.streak >= c[0] ? 2 : 1; };
+  const bossLeft = () => !BS ? 0 : BS.paused || BS.mail ? BS.left : BS.endAt - now();
+  // MOET 4: a rank above the first also needs more than rankAcc of the answers and taps right
+  const bossAccOk = (r, w) => r + w > 0 && r / (r + w) > (Number(BOSS.rankAcc) || 0) + 1e-9;
+  const bossRank = (p, r, w) => { let k = ''; (BOSS.ranks || []).forEach(([min, x], i) => { if (p >= min && (i === 0 || bossAccOk(r, w))) k = x; }); return k; };
+  const bossNextRank = (p, r, w) => { const R = BOSS.ranks || [], i = R.findIndex(z => z[1] === bossRank(p, r, w)); return R[i + 1]; };
+  const bossItem = () => BS && BS.seq ? BS.seq[BS.i] : null;
+  const bossLive = kind => S.view === 'boss' && BS && BS.phase === 'play' && !BS.paused && (kind === 'mail' ? !!(BS.mail && BS.mail.state === 'tap') : !BS.mail);
+  const mmssS = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function bossBegin(auto) { // auto: little class time left, so no intro to read; a banner above the first item says it
+    const first = !(BS && BS.plays); bossInit(run()); if (BS.skip) { render('#bossh'); return; }
+    const t0 = now(), fin = BS.finAt + bossSec('introSec', 60) * 1000;
+    Object.assign(BS, { phase: 'play', seq: bossSeq(), i: 0, t0, endAt: t0 + BS.start * 1000, cap: BS.start, deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),
+      left: 0, paused: false, mail: null, score: 0, streak: 0, maxStreak: 0, right: 0, wrong: 0, helped: 0, fixes: [], sel: {}, res: null, swiped: 0, said: {}, fx: 'in', fb: null, plays: BS.plays + 1, banner: !!auto });
+    if (auto) BS.say = t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15));
+    render('#bq'); bossFx();
+  }
+  // Main clock time; a gain stops at the start time (capAtStart, ZOU 1). Returns the whole seconds really added or taken.
+  function bossTime(s) {
+    let ms = s * 1000; if (ms > 0 && BOSS.capAtStart) ms = Math.max(0, Math.min(ms, bossCap() * 1000 - bossLeft()));
+    if (BS.mail || BS.paused) BS.left += ms; else BS.endAt += ms; const d = Math.round(ms / 1000); BS.tchip = d; return d;
+  }
+  function bossHit(ok, sec, wrongS) { // one answer or one tap; returns the points (BS.added: the seconds added)
+    BS.added = 0;
+    if (ok) { BS.streak++; BS.maxStreak = Math.max(BS.maxStreak, BS.streak); BS.right++; const p = (BOSS.points || 10) * bossMult(); BS.score += p; if (sec) BS.added = bossTime(sec); return p; }
+    BS.streak = 0; BS.wrong++; bossTime(-(wrongS || bossSec('wrongSec', 5))); return 0;
+  }
+  function bossAnswer(ok, rv) { // rv: the reveal of a slider answer, shown above the next item in place of the fix
+    const it = bossItem(); if (!it) return; const w = wrongOf(it), was = bossMult(), p = bossHit(ok, bossSec('rightSec', 15), w);
+    if (ok) BS.helped++; else BS.fixes.push(it.fix);
+    BS.fb = { ok, p, up: ok && bossMult() > was, w }; BS.res = { k: ok ? 'ok' : 'no', p, w, s: BS.streak, m: bossMult(), up: BS.fb.up, fix: ok ? '' : it.fix, rv: !ok && rv ? rv : null };
+    BS.say = ok ? t('bxSayOk', BS.added, BS.streak, bossMult()) : t('bxSayNo', w, it.fix);
+    if (isTf(it)) BS.swiped = (BS.swiped || 0) + 1;
+    bossNextItem();
+  }
+  // Schuif: exact is right, near is "Bijna" (half the points of a right answer, no time, the streak stays, neither right nor wrong), else wrong.
+  function bossSlider(it, v) {
+    const g = VORM.sliderGrade(it, v), rv = { id: it.id, v, g };
+    if (g !== 'near') return bossAnswer(g === 'exact', rv);
+    const p = Math.round((BOSS.points || 10) * bossMult() / 2); BS.score += p; BS.fixes.push(it.fix); BS.added = 0; BS.tchip = 0;
+    BS.fb = { ok: true, near: true, p, up: false, w: 0 }; BS.res = { k: 'near', p, fix: it.fix, rv }; BS.say = t('bxSayNear', p, it.fix);
+    bossNextItem();
+  }
+  // Tijdlijn: a tap on a card or a pin (or a drop) changes the line in place, the focus stays where the pair is, the live line says what happened.
+  function bossLine(kind, v) {
+    const it = bossItem(), st = BS.sel.line = VORM.lineState(it, BS.sel.line), mv = VORM.lineAct(it, st, kind, v);
+    if (!mv) { if (kind === 'put') bossSay(t('bxLinePick')); return; }
+    const er = document.getElementById('bosserr'); if (er) er.hidden = true; BS.err = '';
+    VORM.lineUpdate(it, st, bossLineO(), mv);
+    const f = document.getElementById(kind === 'put' ? 'bls-' + v : 'blc-' + v); if (f) f.focus({ preventScroll: true });
+    const row = x => (it.rows.find(r => r[0] === x) || [x, x])[1], bk = x => (it.buckets.find(r => r[0] === x) || [x, x])[1];
+    bossSay(kind === 'put' ? t('bxLineSay', row(mv.row), bk(mv.to)) + ' ' + (st.pick ? t('bxLineUp', row(st.pick)) : t('bxLineAll')) : st.pick ? t('bxLineUp', row(st.pick)) : t('bxLinePick'));
+    bossSave();
+  }
+  function bossSlideTo(v) { const it = bossItem(); BS.sel.slider = VORM.sliderShow(it, v, bossSlO()); bossSave(); }
+  function bossNextItem() {
+    BS.i++; BS.sel = {}; BS.err = ''; BS.banner = false;
+    if (BS.i >= BS.seq.length) return bossEnd(BS.helped >= beatMin() ? 'beaten' : 'queue');
+    if (bossLeft() <= 0) return bossEnd('time');
+    if (bossItem().type === 'mail') { BS.left = BS.endAt - now(); BS.mail = { state: 'tap', endAt: now() + bossSec('mailSec', 60) * 1000, left: 0, found: [], no: [] }; }
+    BS.fx = 'in'; render('#bq'); bossFx();
+  }
+  function bossSubmit() {
+    const it = bossItem(); if (!it) return;
+    if (it.type === 'tap') { const v = (BS.sel.tap || []).slice().sort(); if (!v.length) { bossErr(t('bxNeedTap')); return; } bossAnswer(v.length === it.correct.length && v.every(x => it.correct.includes(x))); }
+    else if (it.type === 'sort') { const v = BS.sel.sort || {}; if (it.rows.some(([id]) => !v[id])) { bossErr(t('bxNeedSort')); return; } bossAnswer(it.rows.every(([id]) => v[id] === it.correct[id])); }
+    else if (it.type === 'line') { const c = VORM.lineCheck(it, BS.sel.line || {}); if (!c.all) { bossErr(t('bxNeedLine')); return; } bossAnswer(c.ok); }
+    else if (it.type === 'slider') bossSlider(it, VORM.sliderNum(it, BS.sel.slider == null ? VORM.sliderStart(it) : BS.sel.slider));
+  }
+  function bossErr(x) { BS.err = x; const e = document.getElementById('bosserr'); if (e) { e.textContent = x; e.hidden = false; e.focus({ preventScroll: true }); } }
+  // The mail: a tap answers at once, in place (no new screen), so the focus stays on the part.
+  function bossPart(id, b) {
+    const M = BS.mail, P = BOSS.mail.parts.find(x => x[0] === id); if (!M || !P || M.found.includes(id) || M.no.includes(id)) return;
+    const sign = !!P[3], n = BOSS.mail.parts.filter(x => x[3]).length, was = bossMult();
+    if (sign) { M.found.push(id); bossHit(true); } else { M.no.push(id); bossHit(false, 0, bossSec('wrongSec', 5)); }
+    b.classList.add(sign ? 'sign' : 'nosign', 'found'); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-disabled', 'true');
+    b.insertAdjacentHTML('beforeend', `<span class="bx-why">${esc(bossWhy(P, sign ? 'sign' : 'no'))}</span>`);
+    const c = document.getElementById('bossmailn'); if (c) c.textContent = t('bxFound', M.found.length, n);
+    bossSay(sign ? t('bxSayFound', P[4], M.found.length, n) : t('bxSayNot', P[4], bossSec('wrongSec', 5)));
+    bossHud(sign && bossMult() > was); bossChip();
+    if (M.found.length >= n) bossMailDone(true); else bossSave();
+  }
+  // The line under a tapped part: a sign says it is one and why; a part that is no sign says why not; a sign the pair missed says so.
+  const cap1 = x => x.charAt(0).toUpperCase() + x.slice(1);
+  const bossWhy = (P, k) => k === 'no' ? P[4] : (k === 'sign' ? t('bxSign') : t('bxMissed')) + '. ' + P[4];
+  function bossMailDone(all) {
+    const M = BS.mail; if (!M || M.state !== 'tap') return; M.state = 'review'; M.all = all;
+    if (all) { BS.helped++; M.added = bossTime(bossSec('rightSec', 15)); } else BS.fixes.push(t('bxSignsH') + ': ' + BOSS.mail.parts.filter(x => x[3]).map(x => x[4].split(':')[0]).join(', ') + '.');
+    BS.fx = 'in'; render('#mailh'); bossUi(); bossChip(); bossSay(all ? t('bxReviewAll', BOSS.mail.parts.filter(x => x[3]).length, M.added) : t('bxReviewSome', M.found.length, BOSS.mail.parts.filter(x => x[3]).length));
+  }
+  function bossMailNext() { const M = BS.mail; if (!M || M.state !== 'review' || BS.paused) return; BS.mail = null; BS.endAt = now() + BS.left; BS.res = null; BS.fb = null; bossNextItem(); }
+  function bossPause(on) {
+    if (!BS || BS.phase !== 'play' || !!BS.paused === on) return; const tt = now(), M = BS.mail;
+    if (on) { if (!M) BS.left = BS.endAt - tt; else if (M.state === 'tap') M.left = M.endAt - tt; BS.paused = true; }
+    else { BS.paused = false; if (!M) BS.endAt = tt + BS.left; else if (M.state === 'tap') M.endAt = tt + M.left; BS.fx = 'in'; }
+    render(on ? '#bossresume' : (M && M.state === 'review' ? '#mailh' : '#bq'));
+  }
+  function bossEnd(reason) {
+    if (!BS || BS.phase !== 'play') return;
+    const left = Math.max(0, bossLeft()), bonus = reason === 'beaten' ? Math.floor(left / 1000) : 0;
+    BS.score += bonus; BS.phase = 'end'; BS.mail = null; BS.paused = false; BS.party = reason === 'beaten';
+    const was = BS.rec; BS.newRec = BS.score > was; if (BS.newRec) { BS.rec = BS.score; bossRecWrite(BS.score); }
+    const rank = bossRank(BS.score, BS.right, BS.wrong); if (BS.score >= (BS.best || 0)) { BS.best = BS.score; BS.bestRank = rank; }
+    BS.last = { score: BS.score, rank, right: BS.right, wrong: BS.wrong, helped: BS.helped, items: BS.seq.length, done: Math.min(BS.i, BS.seq.length),
+      maxStreak: BS.maxStreak, beaten: reason === 'beaten', reason, bonus, startSec: BS.start, sec: Math.round((now() - BS.t0) / 1000) };
+    try { window.E18_BOSS_SCORE = Object.freeze(Object.assign({}, BS.last, { best: BS.best, deviceBest: BS.rec, plays: BS.plays })); } catch (e) { /* read-only window: the end screen has it */ }
+    render('#bossh'); bossCount();
+  }
+  // Clocks: every 250 ms from tick(). The bar is 100 % at maxStartSec; the deadline (class time plus the uitloop) ends the boss in every state.
+  function bossTick() {
+    if (!BS || BS.phase !== 'play') return;
+    if (now() >= BS.deadline) return bossEnd('class');
+    if (BS.paused) return;
+    const M = BS.mail;
+    if (M && M.state === 'tap') { const ml = M.endAt - now(); bossBar('mail', ml, bossSec('mailSec', 60) * 1000); if (ml <= 0) bossMailDone(false); return; }
+    if (M) return;
+    const l = BS.endAt - now(); if (l <= 0) return bossEnd('time');
+    bossBar('main', l, bossSec('maxStartSec', 120) * 1000);
+    for (const [k, s] of [['s30', 30], ['s10', 10]]) if (l <= s * 1000 && l > (s - 2) * 1000 && !BS.said[k]) { BS.said[k] = true; bossSay(t(k === 's30' ? 'bxSay30' : 'bxSay10')); }
+  }
+  function bossBar(which, ms, full) {
+    const c = document.getElementById(which === 'mail' ? 'mailclock' : 'bossclock'), bar = document.getElementById(which === 'mail' ? 'mailbar' : 'bossbar'), box = document.getElementById(which === 'mail' ? 'mailtime' : 'bosstime');
+    if (c) c.textContent = mmssS(ms); if (bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, ms / full)).toFixed(4)})`;
+    if (box && which === 'main') { box.classList.toggle('low', ms <= 30000 && ms > 10000); box.classList.toggle('crit', ms <= 10000); }
+  }
+  function bossUi() { // right after a render: the clocks as they are now, so a new screen never shows a stale time
+    if (!BS || S.view !== 'boss') return;
+    if (BS.phase === 'intro') { const b = document.getElementById('bossstartbar'); if (b) b.style.transform = `scaleX(${Math.min(1, BS.start / bossSec('maxStartSec', 120)).toFixed(4)})`; return; }
+    if (BS.phase !== 'play') return;
+    if (bossForms()) VORM.sliderPlace(app);
+    const lat = document.getElementById('bosslat'); if (lat) lat.style.left = (Math.min(1, bossCap() / bossSec('maxStartSec', 120)) * 100).toFixed(2) + '%';
+    bossBar('main', bossLeft(), bossSec('maxStartSec', 120) * 1000);
+    if (BS.mail && BS.mail.state === 'tap') bossBar('mail', BS.paused ? BS.mail.left : BS.mail.endAt - now(), bossSec('mailSec', 60) * 1000);
+  }
+  function bossSay(x) { const el = document.getElementById('bosslive'); if (!el || !x) return; el.textContent = ''; setTimeout(() => { const e2 = document.getElementById('bosslive'); if (e2) e2.textContent = x; }, 120); }
+  function bossHud(pop) {
+    const p = document.querySelector('#bosspts b'), c = document.getElementById('bosscombo'), q = (BOSS.combo || [3])[0]; if (p) p.textContent = BS.score;
+    if (c) { c.textContent = t('bxCombo', BS.streak, bossMult()); c.classList.toggle('hot', BS.streak >= q); if (pop && !RM()) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } }
+  }
+  function bossChip() { // +15 s or -5 s floats up from the clock (decoration: the clock itself already says it)
+    const s = BS.tchip, box = document.getElementById('bosstime'); BS.tchip = 0; if (!s || !box) return;
+    const e = document.createElement('b'); e.className = 'bx-tchip'; e.setAttribute('aria-hidden', 'true'); e.textContent = (s > 0 ? '+' : '−') + Math.abs(s) + ' s'; box.appendChild(e); setTimeout(() => e.remove(), 650);
+    bossBar('main', bossLeft(), bossSec('maxStartSec', 120) * 1000);
+  }
+  function bossFx() { // after a new item: the chip at the clock and the combo pop (the result itself is the line above the item); nothing blocks a tap
+    const f = BS.fb; BS.fb = null; bossUi(); if (BS.say) { bossSay(BS.say); BS.say = ''; }
+    if (!f) return;
+    bossHud(f.up); bossChip();
+  }
+  function bossCount() { // the final score counts up in 600 ms (not with reduced motion); the new record gets the burst; a win gets the party
+    if (BS.party) bossParty(); BS.party = false;
+    const b = document.getElementById('bossfinal'); if (!b || RM()) return; const to = BS.score, t0 = performance.now();
+    const step = x => { const k = Math.min(1, (x - t0) / 600); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1 && S.view === 'boss') requestAnimationFrame(step); else b.textContent = to; };
+    requestAnimationFrame(step);
+  }
+  // ----- boss views -----
+  function viewBoss() {
+    if (!BS) bossInit(run());
+    const head = `<header class="top">${brand()}</header>`, live = '<p class="sr" role="status" id="bosslive"></p>';
+    if (BS.phase === 'end') return head + bossEndView() + live;
+    if (BS.phase === 'intro') return head + bossIntroView() + live;
+    return bossHudHtml() + (BS.paused ? `<section class="card bx-paused" data-boss="pause"><h2 id="bq" tabindex="-1">${t('bxPaused')}</h2><p>${t('bxPausedNote')}</p><div class="row"><button class="btn esc-go big" data-act="boss-resume" id="bossresume">${t('bxResume')}</button><button class="btn ghost" data-act="boss-stop" id="bossstop">${t('bxStop')}</button></div></section>`
+      : bossResHtml() + bossItemHtml()) + live;
+  }
+  function bossIntroView() {
+    const B = BOSS, r = run(), p = r.score ? r.score.pts : v12Pts(r);
+    if (BS.skip) return `<section class="card bx-intro" data-boss="skip"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p>${t('bxSkip')}</p><div class="row"><button class="btn esc-go big" data-act="boss-done" id="bossdone">${t('bxToEnd')}</button></div></section>`;
+    if (BS.short) return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p class="bx-goal">${esc(t('bxShort', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15)))}</p>
+      <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
+    return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p>${esc(B.story)}</p><p class="bx-goal">${esc(B.goal)}</p>
+      <div class="bx-startbox"><h2 class="h3">${t('bxStartH')}</h2><p class="bx-big">${BS.start} <small>${t('bxSec')}</small></p><div class="bx-bar" aria-hidden="true"><i id="bossstartbar"></i></div><p>${esc(t('bxCalc', B.baseSec || 60, B.perStarSec || 5, p, BS.base, B.maxStartSec || 120))}</p>${BS.capped ? `<p class="bx-goal">${esc(t('bxCapped', BS.start))}</p>` : ''}</div>
+      <ul class="bx-rules">${t('bxRules', bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15), beatMin(), (B.order || []).length).map((x, i) => `<li>${esc(i === 2 && bossForms() ? t('bxRuleForms') : i === 0 && BOSS.capDropSec ? t('bxRuleCap', bossSec('rightSec', 15), BOSS.capDropSec) : x)}</li>`).join('')}</ul><p>${BS.rec ? t('bxRec', BS.rec) : t('bxNoRec')}</p>
+      <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
+  }
+  function bossHudHtml() {
+    const B = BOSS, n = BS.seq.length, q = (B.combo || [3])[0], w = !!BS.mail;
+    return `<header class="bx-hud" aria-label="${t('bxHudL')}"><div class="bx-ht"><p class="esc-kicker">${esc(B.kicker)} · ${esc(t('bxQueue', Math.min(BS.i + 1, n), n))}</p><h1 class="bx-h1" tabindex="-1" id="bossh">${esc(B.title)}</h1></div>
+      <div class="bx-sc"><p class="bx-pts" id="bosspts"><b>${BS.score}</b><small>${t('bxPts')}</small></p><p class="bx-combo${BS.streak >= q ? ' hot' : ''}" id="bosscombo">${esc(t('bxCombo', BS.streak, bossMult()))}</p></div>
+      <button class="btn bx-pausebtn" data-act="${BS.paused ? 'boss-resume' : 'boss-pause'}" id="bosspause">${BS.paused ? t('bxResume') : t('bxPause')}</button>
+      <div class="bx-time${w ? ' wait' : ''}" id="bosstime"><p><span class="sr">${t('bxTimeSr')} </span><b id="bossclock">${mmssS(bossLeft())}</b>${w ? `<small>${t('bxWait')}</small>` : ''}</p><div class="bx-bar" aria-hidden="true"><i id="bossbar"></i>${BOSS.capDropSec ? '<b class="bx-lat" id="bosslat"></b>' : ''}</div></div></header>`;
+  }
+  // The result of the last answer (review 20 Dec 2026, points 2 and 4): one line above the next item, in the flow, so it never covers the item.
+  // Right: "Goed! +20" and the streak. Wrong: "-15 s", "Niet goed." and one line of why (the fix of the item, from its sources). Slider: the
+  // values and a small scale. It pops in once (not with reduced motion) and stays until the next answer.
+  function bossResHtml() {
+    const R = BS.res; if (!R || (BS.mail && BS.mail.state === 'review')) return '';
+    const pop = BS.fx === 'in' && !RM() ? ' pop' : '', it = R.rv && BOSS.items.find(x => x.id === R.rv.id);
+    if (R.k === 'ok') { const x = t('bxResStreak', R.s, R.m, R.up); return `<div class="bx-res ok${pop}" id="bossres"><p><b class="bx-stamp ok">${t('bxResOk', R.p)}</b>${x ? ` <span>${esc(x)}</span>` : ''}</p></div>`; }
+    const why = (it ? t(R.k === 'near' ? 'bxRevNear' : 'bxRevOff', VORM.sliderFmt(it, R.rv.v), VORM.sliderFmt(it, it.answer)) + ' ' : '') + R.fix;
+    return `<div class="bx-res ${R.k}${pop}" id="bossres"><p><b class="bx-stamp ${R.k}">${R.k === 'near' ? t('bxResNear', R.p) : '−' + R.w + ' s'}</b> ${R.k === 'no' ? `<b>${t('bxResNo')}</b> ` : ''}<span id="bossprev">${esc(why)}</span></p>${it ? VORM.sliderReveal(it, R.rv.v, bossSlO()) : ''}</div>`;
+  }
+  function bossItemHtml() {
+    const it = bossItem(), fx = BS.fx === 'in' ? ' v12-enter' : ''; BS.fx = '';
+    const prev = ''; // the result of the last answer stands above the item (bossResHtml, review 20 Dec 2026)
+    const err = `<p class="err" role="alert" id="bosserr" tabindex="-1"${BS.err ? '' : ' hidden'}>${esc(BS.err || '')}</p>`;
+    const ban = BS.banner ? `<p class="bx-banner" id="bossbanner">${esc(t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15)))}</p>` : '';
+    if (isTf(it) && BOSS.swipe) return `${ban}<section class="card bx-stage bx-swipe${fx}" data-boss="tf">${VORM.swipeHtml({ id: 'bosscard', act: 'boss-tf', left: ['0', t('bxFalse'), '✗'], right: ['1', t('bxTrue'), '✓'],
+      hint: (BS.swiped || 0) < 2 ? t('bxSwipeHint') : '', hintWide: t('bxSwipeKeys'), head: `<p class="bx-type">${t('bxSwipeK')}</p><h2 id="bq" tabindex="-1">${esc(it.text)}</h2>` })}</section>${prev}`;
+    if (it.type === 'line') { const st = BS.sel.line = VORM.lineState(it, BS.sel.line);
+      return `<section class="card bx-stage${fx}" data-boss="line"><p class="bx-type">${t('bxLineK')}</p><h2 id="bq" tabindex="-1">${esc(it.prompt)}</h2>${VORM.lineHtml(it, st, bossLineO())}${err}
+      <div class="row"><button class="btn esc-go" data-act="boss-ok" id="bossok">${t('bxOk')}</button></div></section>${prev}`; }
+    if (it.type === 'slider') {
+      return `<section class="card bx-stage${fx}" data-boss="slider"><p class="bx-type">${t('bxSliderK')}</p><h2 id="bq" tabindex="-1">${esc(it.prompt)}</h2>${VORM.sliderHtml(it, BS.sel.slider, bossSlO())}${err}
+      <div class="row"><button class="btn esc-go" data-act="boss-ok" id="bossok">${t('bxSet')}</button></div></section>${prev}`; }
+    if (it.type === 'tf' || it.type === 'ptf') return `${ban}<section class="card bx-stage${fx}" data-boss="tf"><p class="bx-type">${t('bxTfK')}</p><h2 id="bq" tabindex="-1">${esc(it.text)}</h2>
+      <div class="bx-tf"><button class="btn esc-go" data-act="boss-tf" data-v="1">${t('bxTrue')}</button><button class="btn esc-go" data-act="boss-tf" data-v="0">${t('bxFalse')}</button></div></section>${prev}`;
+    if (it.type === 'tap') { const on = BS.sel.tap || [];
+      return `<section class="card bx-stage${fx}" data-boss="tap"><p class="bx-type">${t('bxTapK')}</p><h2 id="bq" tabindex="-1">${esc(it.prompt)}</h2><p class="bx-tapn">${t('bxTapN', it.n || it.correct.length)}</p>
+      <div class="bx-chips" role="group" aria-labelledby="bq">${it.options.map(([id, x]) => `<button class="bx-chipb" data-act="boss-tog" data-v="${esc(id)}" aria-pressed="${on.includes(id)}">${esc(x)}</button>`).join('')}</div>${err}
+      <div class="row"><button class="btn esc-go" data-act="boss-ok" id="bossok">${t('bxOk')}</button></div></section>${prev}`; }
+    if (it.type === 'sort') { const v = BS.sel.sort || {}, rows = it.rows.every(x => String(x[1]).length <= 40) ? ' v12-rows' : '';
+      return `<section class="card bx-stage${fx}" data-boss="sort"><p class="bx-type">${t('bxSortK')}</p><h2 id="bq" tabindex="-1">${esc(it.prompt)}</h2>
+      <div class="v12-sort bx-sort${rows}" role="group" aria-labelledby="bq">${it.rows.map(([id, x]) => `<fieldset class="v12-item"><legend>${esc(x)}</legend><div class="opts">${it.buckets.map(([b, lab]) => `<label class="opt${v[id] === b ? ' on' : ''}"><input type="radio" name="bs-${esc(id)}" value="${esc(b)}" data-bsort="${esc(id)}" ${v[id] === b ? 'checked' : ''}><span>${esc(lab)}</span></label>`).join('')}</div></fieldset>`).join('')}</div>${err}
+      <div class="row"><button class="btn esc-go" data-act="boss-ok" id="bossok">${t('bxOk')}</button></div></section>${prev}`; }
+    return bossMailHtml(it, fx);
+  }
+  function bossMailHtml(it, fx) {
+    const M = BS.mail, rev = M.state === 'review', n = it.parts.filter(x => x[3]).length;
+    const part = P => { const [id, , x, sign, why] = P, f = M.found.includes(id), no = M.no.includes(id), miss = rev && sign && !f;
+      const cls = f ? ' sign' : no ? ' nosign' : miss ? ' missed' : '', lab = f || no || miss;
+      const inner = id === 'link' ? `<span class="bx-fakebtn">${esc(x)}</span>` : esc(x);
+      return `<button class="bx-part${cls}" data-act="boss-part" data-v="${esc(id)}" aria-pressed="${f || no}"${f || no || rev ? ' aria-disabled="true"' : ''}>${inner}${lab ? `<span class="bx-why">${esc(bossWhy(P, f ? 'sign' : no ? 'no' : 'miss'))}</span>` : ''}</button>`; };
+    const P = id => it.parts.find(x => x[0] === id), head = [['from', t('bxFrom')], ['subj', t('bxSubj')], ['date', t('bxDate')]];
+    const body = it.parts.filter(x => !['from', 'subj', 'date'].includes(x[0]));
+    const mail = `<section class="bx-mail" aria-label="${esc(it.stamp)}"><p class="bx-oef">${esc(it.stamp)}</p>${rev ? '' : `<div class="bx-time bx-mtime" id="mailtime"><p><span class="sr">${t('bxMailTime')}: </span><b id="mailclock">${mmssS(BS.paused ? M.left : M.endAt - now())}</b></p><div class="bx-bar" aria-hidden="true"><i id="mailbar"></i></div></div>`}
+      <div class="bx-mhead">${head.map(([id, k]) => P(id) ? `<p><span class="k">${k}</span>${part(P(id))}</p>` : '').join('')}</div><div class="bx-mbody"><p>${esc(it.greeting || '')}</p>${body.map(x => `<p>${part(x)}</p>`).join('')}</div></section>`;
+    if (rev) { const signs = it.parts.filter(x => x[3]);
+      return `<section class="card bx-stage${fx}" data-boss="mail-review"><p class="bx-type">${t('bxMailK')}</p><h2 id="mailh" tabindex="-1">${M.all ? t('bxReviewAll', n, M.added) : t('bxReviewSome', M.found.length, n)}</h2><p>${t('bxReviewLead')}</p>
+        <h3 class="h3">${t('bxSignsH')}</h3><ul class="bx-signs">${signs.map(x => `<li class="${M.found.includes(x[0]) ? '' : 'missed'}"><b>${esc(x[4].split(':')[0])}</b>${esc(cap1(x[4].replace(/^[^:]*:\s*/, '')))}${x[5] && x[5].length ? ` <small>(${x[5].map(srcLink).filter(Boolean).join('; ')})</small>` : ''}</li>`).join('')}</ul>
+        <p class="bx-todo"><b>${t('bxTodoH')}</b> ${esc(it.todo)} <small>(${(it.todoSources || []).map(srcLink).filter(Boolean).join('; ')})</small></p>${mail}
+        <div class="row"><button class="btn esc-go big" data-act="boss-mailnext" id="bossmailnext">${t('bxNext')}</button></div></section>`; }
+    return `<section class="card bx-stage${fx}" data-boss="mail"><p class="bx-type">${t('bxMailK')}</p><p>${esc(it.intro)}</p><h2 id="bq" tabindex="-1">${esc(it.task)}</h2>${mail}
+      <p class="bx-mcount" id="bossmailn" role="status">${t('bxFound', M.found.length, n)}</p><div class="row"><button class="btn ghost" data-act="boss-maildone" id="bossmaildone">${t('bxMailDone')}</button></div></section>`;
+  }
+  function bossEndView() {
+    const X = BS.last, nx = bossNextRank(X.score, X.right, X.wrong), again = (BS.deadline || classEndAt()) - now() >= 2 * bossSec('minSec', 30) * 1000;
+    const won = X.reason === 'beaten'; // review 20 Dec 2026, point 3: beating the boss is the peak, in the style of the open cabinet
+    return `<section class="card bx-end${won ? ' bx-won' + (BS.party && !RM() ? ' play' : '') : ''}" data-boss="end">${won ? `<i class="bx-glow" aria-hidden="true"></i><b class="bx-fx" aria-hidden="true"></b>` : ''}<p class="eyebrow">${esc(BOSS.kicker)} · ${esc(BOSS.title)}</p>${won ? BX_TROPHY : ''}<h1 id="bossh" tabindex="-1">${t('bxEndH', X.reason)}</h1>${won && BOSS.won ? `<p class="bx-wonstory">${esc(BOSS.won)}</p>` : ''}<p class="lead">${esc(t('bxEndLead', X.reason, X.helped, X.items, beatMin()))}</p>
+      <div class="bx-result"><p class="bx-final"><b id="bossfinal">${RM() ? X.score : 0}</b> <span>${t('bxPts')}</span></p><p class="bx-rank" id="bossrank"><span class="sr">${t('bxRankSr')} </span>${esc(X.rank)}</p></div>
+      <p class="sr">${X.score} ${t('bxPts')}.</p>${X.bonus ? `<p>${esc(t('bxBonus', X.bonus))}</p>` : ''}<p>${esc(t('bxStats', X.right, X.wrong, X.maxStreak))}</p><p>${esc(nx ? t('bxNextRank', Math.max(0, nx[0] - X.score), nx[1], bossAccOk(X.right, X.wrong)) : t('bxTopRank'))}</p>
+      <p class="bx-rec${BS.newRec ? ' new' : ''}" id="bossrec">${BS.newRec ? (RM() ? '' : BURST) + t('bxNewRec') : t('bxRec', BS.rec)}</p>
+      ${BS.fixes.length ? `<details class="bx-learn"><summary>${t('bxLearn', BS.fixes.length)}</summary><ul>${BS.fixes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+      <div class="row">${again ? `<button class="btn esc-go" data-act="boss-again" id="bossagain">${t('bxAgain')}</button>` : ''}<button class="btn${again ? ' ghost' : ' esc-go'}" data-act="boss-done" id="bossdone">${t('bxToEnd')}</button></div>${again ? `<p class="note">${t('bxAgainNote')}</p>` : ''}</section>`;
+  }
+  const BX_TROPHY = `<div class="bx-trophy" aria-hidden="true"><span class="bx-rays"></span><svg viewBox="0 0 120 120" focusable="false"><defs><linearGradient id="bxtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".45" stop-color="#f2b43c"/><stop offset="1" stop-color="#a56d0e"/></linearGradient></defs>
+    <path d="M31 26H17c0 15 7 25 19 27M89 26h14c0 15-7 25-19 27" fill="none" stroke="#e3a82e" stroke-width="6" stroke-linecap="round"/><path d="M30 16h60v16c0 22-12 38-30 40-18-2-30-18-30-40z" fill="url(#bxtg)"/>
+    <rect x="53" y="71" width="14" height="17" fill="#e3a82e"/><rect x="38" y="87" width="44" height="12" rx="3" fill="url(#bxtg)"/><rect x="32" y="99" width="56" height="8" rx="3" fill="#a56d0e"/>
+    <path d="M60 27l4.4 9 9.9 1.4-7.2 7 1.7 9.8-8.8-4.6-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4z" fill="#fff8dc"/></svg></div>`;
+  function bossParty() { // the burst when the boss is beaten: 28 pieces, each one compositor animation, over in about 1.6 s (not with reduced motion)
+    const b = document.querySelector('.bx-won .bx-fx'), R = Math.random, C = ['#f2b43c', '#3db3a9', '#ffffff', '#5fcf8f']; BS.party = false; if (!b || RM()) return;
+    for (let i = 0; i < 28; i++) { const e = document.createElement('i'), a = R() * 7, v = 120 + R() * 260, x = Math.cos(a) * v, y = Math.sin(a) * v * .8 - 60, z = 6 + R() * 7;
+      e.style.background = C[i % 4]; e.style.width = z + 'px'; e.style.height = z * 1.6 + 'px'; b.appendChild(e);
+      e.animate([{ transform: 'none', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' }, { transform: `translate(${x}px,${y}px) rotate(${R() * 360}deg)`, opacity: 1, offset: .35, easing: 'cubic-bezier(.5,0,1,1)' }, { transform: `translate(${x * 1.3}px,${y + 260}px) rotate(${R() * 900}deg)`, opacity: 0 }], { duration: 900 + R() * 500, delay: 250, fill: 'forwards' }); }
+  }
+  const bossWinCard = () => BS && BS.last ? `<section class="card esc-wide bx-win" id="bosswin"><h2 class="h3">${t('bxWinH')}</h2><p>${esc(t('bxWinLine', BS.best, BS.bestRank || bossRank(0, 0, 0), BS.rec))}</p></section>` : '';
+  // MOET 3: a reload or Back during the boss comes back there (a play paused, its clocks as they are now), never to the start screen, and sends
+  // nothing again. Until the end screen this tab keeps the run (as runSnap) and the boss state in sessionStorage (try/catch, RUN_TTL); the
+  // address opened anew starts clean.
+  const BOSS_LS = 'e18-bossrun-' + RAW.slug;
+  let bossSaved = '';
+  function bossStore(val) { try { if (val == null) sessionStorage.removeItem(BOSS_LS); else sessionStorage.setItem(BOSS_LS, val); } catch (e) { /* blocked: memory only */ } }
+  function bossClear() { bossSaved = ''; bossStore(null); }
+  function bossSave() {
+    if (!BOSS || !BS || S.view !== 'boss' || !S.run) return;
+    const x = JSON.parse(JSON.stringify(S.run)); ['slipDraft', 'plan', 'planErr', 'stopAsk'].forEach(k => delete x[k]); if (x.clue) delete x.clue.gate;
+    const b = Object.assign({}, BS, { seq: BS.seq ? BS.seq.map(it => it.type === 'mail' ? ['mail'] : [it.id].concat(it.type === 'tap' ? it.options.map(o => o[0]) : [])) : null, fb: null, say: '', tchip: 0, fx: '', banner: false, party: false });
+    const json = JSON.stringify({ lang, klas: S.klas, run: x, bs: b }); if (json === bossSaved) return;
+    bossSaved = json; bossStore(JSON.stringify({ v: 1, fp: RUN_FP, at: now(), d: JSON.parse(json) }));
+  }
+  function bossLoad() {
+    let seen = false; const byId = {}; if (!BOSS) return null; BOSS.items.forEach(x => { byId[x.id] = x; });
+    for (const get of [() => sessionStorage.getItem(BOSS_LS)]) {
+      let x = null; try { const v = get(); if (v != null) seen = true; x = JSON.parse(v || 'null'); } catch (e) { x = null; }
+      if (!x || typeof x !== 'object' || x.v !== 1 || x.fp !== RUN_FP || !(now() - x.at < RUN_TTL && x.at <= now() + 60000)) continue;
+      const d = x.d, r = d && d.run, b = d && d.bs;
+      if (!r || typeof r !== 'object' || !b || typeof b !== 'object' || !/^[A-Za-z0-9]{10}$/.test(r.session || '') || r.kastSec == null || !['intro', 'play', 'end'].includes(b.phase)) continue;
+      if (LOG.validCode(urlCode) && d.klas !== urlCode) continue; // another class code in the link: not this pair's boss
+      if (b.phase === 'play' && !(Array.isArray(b.seq) && b.seq.every(e => Array.isArray(e) && (e[0] === 'mail' || byId[e[0]])) && Number.isInteger(b.i) && b.i >= 0 && b.i < b.seq.length)) continue;
+      if (b.phase === 'end' && !(b.last && typeof b.last === 'object')) continue;
+      return d;
+    }
+    if (seen) bossStore(null);
+    return null;
+  }
+  function bossRestore(d) {
+    setLang(d.lang); S.klas = d.klas || ''; S.resume = null; S.phase = 'end';
+    S.run = Object.assign(freshRun(), d.run, { slipDraft: {}, plan: null, planErr: false, stopAsk: false });
+    const b = d.bs, byId = {}; BOSS.items.forEach(x => { byId[x.id] = x; });
+    if (Array.isArray(b.seq)) b.seq = b.seq.map(e => { if (e[0] === 'mail') return Object.assign({ type: 'mail' }, BOSS.mail); const it = byId[e[0]];
+      if (it.type !== 'tap' || e.length < 2) return it; const o = e.slice(1).map(k => it.options.find(z => z[0] === k)).filter(Boolean); return Object.assign({}, it, { options: o.length === it.options.length ? o : it.options.slice() }); });
+    BS = Object.assign(b, { rec: bossRecRead() });
+    if (BS.phase === 'play' && !BS.paused) { const t0 = now(), M = BS.mail; if (!M) BS.left = BS.endAt - t0; else if (M.state === 'tap') M.left = M.endAt - t0; BS.paused = true; }
+    S.view = 'boss'; bossSaved = ''; render(BS.phase === 'play' ? '#bossresume' : '#bossh');
   }
 
   // ----- teacher view -----
   const baseLink = () => location.href.split(/[?#]/)[0];
-  const pupilLink = () => baseLink() + '?klas=' + encodeURIComponent(T.code) + (T.share === false || !LOG.on() ? '&log=0' : '') + (T.dur !== (RAW.minutes || 30) ? '&tijd=' + T.dur : '') + (lang === 'nl' ? '' : '&lang=' + lang);
+  const pupilLink = () => baseLink() + '?klas=' + encodeURIComponent(T.code) + (T.share === false || !LOG.on() ? '&log=0' : '') + (T.dur !== (RAW.minutes || 30) ? '&tijd=' + T.dur : '') + (lang === DEF ? '' : '&lang=' + lang);
   const shortOf = u => u.replace(/^https?:\/\//, '').replace(/index\.html$/, '');
   // A link on the board wraps only after a slash, never inside a word ("rout" / "e-18/"): each part is one inline block (testrun 17 Nov 2026).
   const linkHtml = u => (String(u).match(/[^\/]*\/?/g) || []).filter(Boolean).map(x => `<span class="lnk">${esc(x)}</span>`).join('<wbr>');
@@ -2059,7 +3771,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<section class="t-card t-timer${T.left <= 0 ? ' over' : ''}" aria-label="${t('timer')}"><h2>${t('timer')}</h2><p class="t-clock" id="tclock" role="timer">${mmss(T.left)}</p>${overNote()}
       <div class="t-durs" role="group" aria-label="${t('chooseTime')}">${durs.map(d => `<button class="t-dur" data-act="t-dur" data-v="${d}" aria-pressed="${T.dur === d}">${t('min', d)}</button>`).join('')}</div>
       <div class="row">${runBtn()}<button class="btn ghost" data-act="t-reset">${t('reset')}</button></div>
-      <div class="row"><button class="btn t-stopbtn" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${T.stopped ? t('stopUndo') : t('stopBtn')}</button></div></section>`;
+      <div class="row"><button class="btn t-stopbtn" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${T.stopped ? t('stopUndo') : t('stopBtn')}</button></div><p id="tstopnote">${t('stopNote')}</p></section>`;
   }
   // Share line after the feedback (4 Dec 2026): the lesson page for teachers (les/<slug>.html) for a listed Dutch lesson, else the lesson address;
   // never the class code (?klas=) or the teacher route (#docent).
@@ -2137,7 +3849,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function ansRooms() { // room number per row: the leading digit of the first cell, carried down; rows before any room or without one get 0
     let cur = 0; return AS().rows.map(r => { const m = /^\s*(\d+)/.exec(r[0] || ''); if (m) cur = Number(m[1]); else if (/Code/.test(r.join(' '))) cur = 0; return cur; });
   }
-  function ansCol() { const h = AS().head, i = h.findIndex(x => /antwoord|answer/i.test(x) && !/waarom|why/i.test(x)); return i >= 0 ? i : Math.min(2, h.length - 1); }
+  function ansCol() { const h = AS().head, i = h.findIndex(x => /antwort|lösung/i.test(x) && !/warum/i.test(x)); return i >= 0 ? i : Math.min(2, h.length - 1); }
   function ansRowsShown() {
     const A = AS(), rn = ansRooms(), col = ansCol();
     if (A.format === 'text') return A.rows;
@@ -2186,13 +3898,15 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<p class="p-digit"><b>${esc(t('paperDigit', at, R.digit.length))}:</b> ${esc(t('paperClue', String(R.clue || '')))} <span class="box">&nbsp;</span></p>`;
   }
   function paper() {
-    const q = (Q, i) => `<div class="pq">${Q.situ ? `<p>${esc(Q.situ)}</p>` : ''}<p><b>${i + 1}. ${esc(Q.prompt)}</b></p>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${Q.type === 'number' ? `<p>${t('paperAnswer')}<span class="box">&nbsp;</span>${Q.unit ? ' ' + esc(Q.unit) : ''}</p>`
+    const q = (Q, i) => `<div class="pq">${Q.situ ? `<p>${esc(Q.situ)}</p>` : ''}<p><b>${V12 && Q.bonus ? t('v12Bonus') + ': ' : (i + 1) + '. '}${esc(Q.prompt)}</b></p>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p>${esc(Q.task)}</p>` : ''}${V12 && Q.example ? `<p><b>${t('v12Example')}</b> ${esc(Q.example)}</p>` : ''}${Q.type === 'sort' ? `<table class="v12-ptab"><thead><tr><th></th>${Q.buckets.map(b => `<th>${esc(b[1])}</th>`).join('')}</tr></thead><tbody>${Q.items.map(([id, x], n) => `<tr><td>${Q.layout === 'kaarten' ? n + 1 + '. ' : ''}${esc(x)}</td>${Q.buckets.map(() => '<td class="c">&#9744;</td>').join('')}</tr>`).join('')}</tbody></table>`
+      : Q.type === 'spot' ? `${Q.head && Q.head.title ? `<p><b>${esc(Q.head.title)}</b></p>` : ''}<ol class="v12-plines">${Q.lines.map(l => `<li>${esc(l[1])}</li>`).join('')}</ol><p>${esc(t('v12SpotPaper', Q.correct.length))}</p>`
+      : Q.type === 'number' ? `<p>${t('paperAnswer')}<span class="box">&nbsp;</span>${Q.unit ? ' ' + esc(Q.unit) : ''}</p>`
       : `<ul class="paper-opts">${Q.options.map(o => `<li>&#9744; ${esc(o[1])}</li>`).join('')}</ul>${Q.type === 'multi' ? `<p>${t('paperMulti')}</p>` : ''}`}</div>`;
     // Start check (form A) on the first page, end check (form B, or the same questions) on the last page.
     const chk = (f, h) => !L.check ? '' : `<section class="room"><h2>${h}</h2>${formQs(f).map((Q, i) => q(Q, i)).join('')}</section>`;
     return `<section class="paper" aria-hidden="true"><h1>${esc(L.title)}</h1><p>${esc(L.fictional)}</p><p>${t('paperIntro')}</p>${chk('A', t('checkStart'))}`
       + L.rooms.map((R, i) => `<section class="room"><h2>${esc(t('roomItem', i + 1, R.title))}</h2><p>${esc(R.intro)}</p>${docsFor(R, null, null, true)}${R.questions.map((Q, n) => n === R.questions.length - 1 ? q(Q, n).replace(/<\/div>$/, () => paperDigit(R, i) + '</div>') : q(Q, n)).join('')}</section>`).join('')
-      + `<section class="lockp"><h2>${t('lockTitle')}</h2><p>${esc((L.lock && L.lock.intro) || t('lockIntro'))}</p><p>${lockCode().split('').map(() => '<span class="box">&nbsp;</span>').join(' ')}</p></section>${chk(hasB() ? 'B' : 'A', t('checkEnd'))}</section>`;
+      + `<section class="lockp"><h2>${t('lockTitle')}</h2><p>${esc(V12 && L.kast ? L.kast.paper : (L.lock && L.lock.intro) || t('lockIntro'))}</p>${V12 && L.kast ? `<p><b>${esc(L.kast.planner.title)}</b></p><ol>${L.kast.planner.rows.map(r => `<li>${esc(r[1])} (${esc(L.rooms.find(R => R.icon === r[0]).title)})</li>`).join('')}</ol><p>${esc(t('v12Kast'))} ${esc(L.kast.note)}</p>` : ''}<p>${lockCode().split('').map(() => '<span class="box">&nbsp;</span>').join(' ')}</p></section>${chk(hasB() ? 'B' : 'A', t('checkEnd'))}</section>`;
   }
   // Teacher answer page of Kamers op papier: a separate section (never inside .paper), printed after the rooms. Answers as on the pupil screen, no option letters.
   function paperKey() {
@@ -2295,9 +4009,12 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (Q.type === 'number') return Number.isFinite(c) ? withUnit(c, Q) : null;
     const lab = id => { const o = typeof id === 'string' && Q.options.find(x => x[0] === id); return o ? o[1] : null; };
     if (Q.type === 'multi') { if (!Array.isArray(c) || !c.length) return null; const ls = c.map(lab); return ls.every(Boolean) ? ls.join(' + ') : null; }
+    if (Q.type === 'sort') { if (!Array.isArray(c) || !c.length) return null; const bad = c.map(x => /^(.+)-([^-]+)$/.exec(String(x))).filter(m => m && Q.correct[m[1]] && Q.correct[m[1]] !== m[2]);
+      const ls = bad.map(m => { const it = Q.items.find(x => x[0] === m[1]); return it ? it[1] + ': ' + bucketLabel(Q, m[2]) : null; }); return ls.length && ls.every(Boolean) ? ls.join(' · ') : null; }
+    if (Q.type === 'spot') { if (!Array.isArray(c) || !c.length) return null; const ls = c.map(id => { const i = Q.lines.findIndex(l => l[0] === id); return i < 0 ? null : t('ruleN', i + 1).replace(/:$/, ''); }); return ls.every(Boolean) ? ls.join(' + ') : null; }
     return lab(c);
   }
-  const dec = n => { const r = Math.round(n * 10) / 10; return lang !== 'en' ? String(r).replace('.', ',') : String(r); };
+  const dec = n => { const r = Math.round(n * 10) / 10; return String(r).replace('.', ','); };
   const hhmm = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   const resQText = Q => { const x = Q.short || Q.prompt; return /[.?!:]$/.test(x) ? x : x + '.'; };
   function resBody() {
@@ -2411,7 +4128,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function qsBlock() {
     const Q = T.qs, steps = t('qsSteps'), n = steps.filter(x => Q.done.has(x[0])).length;
     const act = id => id === 'print' ? `<button class="btn ghost small" data-act="qs-do" data-v="print">${t('print')}</button>` : id === 'paper' ? `<button class="btn ghost small" data-act="qs-do" data-v="print-paper">${t('paperBtn')}</button><button class="btn ghost small" data-act="qs-do" data-v="print-paper-key">${t('paperKeyBtn')}</button>${BB() ? `<button class="btn ghost small" data-act="qs-do" data-v="print-bblad">${bbBtn()}</button>` : ''}`
-      : id === 'link' ? `<a class="btn ghost small" href="${esc(baseLink() + '?log=0' + (lang === 'nl' ? '' : '&lang=' + lang))}" target="_blank" rel="noopener" data-qs-link="1">${t('qsOpenPupil')}</a>`
+      : id === 'link' ? `<a class="btn ghost small" href="${esc(baseLink() + '?log=0' + (lang === DEF ? '' : '&lang=' + lang))}" target="_blank" rel="noopener" data-qs-link="1">${t('qsOpenPupil')}</a>`
       : id === 'board' ? `<button class="btn ghost small" data-act="proj">${t('qsToProj')}</button>` : '';
     const status = Q.fin ? t('qsFin', qsMin()) : t('qsStatus', n, steps.length);
     return `<section class="t-card qs" id="tqs" aria-labelledby="qs-h"><div class="qs-top"><div><h2 id="qs-h" tabindex="-1">${t('qsH')}</h2><p>${t('qsLead')}</p></div>
@@ -2420,7 +4137,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       <ol class="qs-steps">${steps.map(([id, title, text], i) => `<li class="${Q.done.has(id) ? 'done' : ''}"><input type="checkbox" id="qs-${id}" data-qs="${id}" ${Q.done.has(id) ? 'checked' : ''}><div><label for="qs-${id}"><span class="t-k">${t('qsStep', i + 1)}</span> ${esc(title)}</label><p>${esc(text)}</p><div class="row">${act(id)}</div></div></li>`).join('')}</ol>
       <p class="note">${t('qsLocal')}</p></section>`;
   }
-  const probList = () => `<div class="t-pbs">${t('probs').map(([id, title, lines]) => `<details class="t-pb" data-pb="${id}" ${T.pbOpen.has(id) ? 'open' : ''}><summary>${esc(title)}</summary>${lines.map(l => `<p>${esc(l)}</p>`).join('')}</details>`).join('')}</div>`;
+  const probList = () => `<div class="t-pbs">${(ACC ? t('probs').map(p => p[0] === 'stuck' ? [p[0], p[1], t('accStuck', READ_S)] : p) : t('probs')).map(([id, title, lines]) => `<details class="t-pb" data-pb="${id}" ${T.pbOpen.has(id) ? 'open' : ''}><summary>${esc(title)}</summary>${lines.map(l => `<p>${esc(l)}</p>`).join('')}</details>`).join('')}</div>`;
   const probBlock = () => `<section class="t-card t-prob" id="tprob" aria-labelledby="tprob-h"><h2 id="tprob-h" tabindex="-1">${t('probH')}</h2>${probList()}</section>`;
   // Lesverslag: the class summary from the Klasresultaten when it is on screen (whole class only, no answers), otherwise the teacher's own counts.
   function vsLines() {
@@ -2466,9 +4183,14 @@ window.E18_LESSON=@@E18_LESSON@@;
     const ends = w.map((x, i) => Math.round(dur * w.slice(0, i + 1).reduce((a, b) => a + b, 0) / sum)), at = ends.findIndex(e => used < e);
     const k = T.left <= 0 ? n : used <= 0 ? -1 : at < 0 ? n - 1 : at;
     return { k, list: L.rooms.map((R, i) => ({ R, until: mmss(dur - ends[i]) })) }; };
-  function projNow() { const P = projRooms(); document.querySelectorAll('.p-rooms li').forEach((li, i) => { li.classList.toggle('now', i === P.k); li.classList.toggle('past', i < P.k); if (i === P.k) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); }
+  // v1.1 (B9): `guideMin` minutes per room from the start of the timer (Route 18: 4, so 24:00 shows 20:00, 16:00, 12:00, 08:00), then one line for the
+  // end check and Snel klaar? until 00:00. The class timer itself is unchanged.
+  const projRoomsG = () => { const n = L.rooms.length, dur = T.dur * 60, used = dur - T.left, ends = L.rooms.map((R, i) => Math.min(dur, (V12 && L.guideAt ? L.guideAt[i] : (i + 1) * GUIDE) * 60)), at = ends.findIndex(e => used < e);
+    const k = T.left <= 0 ? n + 1 : used <= 0 ? -1 : at < 0 ? n : at;
+    return { k, after: true, list: L.rooms.map((R, i) => ({ R, until: mmss(dur - ends[i]) })) }; };
+  function projNow() { const P = GUIDE ? projRoomsG() : projRooms(); document.querySelectorAll('.p-rooms li').forEach((li, i) => { li.classList.toggle('now', i === P.k); li.classList.toggle('past', i < P.k); if (i === P.k) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); }
   function viewProj() {
-    const link = T.code ? pupilLink() : '', web = /^https?:\/\//.test(link), M = web && QR ? QR.qr(link) : null, n = M ? M.length + 8 : 0, P = projRooms();
+    const link = T.code ? pupilLink() : '', web = /^https?:\/\//.test(link), M = web && QR ? QR.qr(link) : null, n = M ? M.length + 8 : 0, P = GUIDE ? projRoomsG() : projRooms();
     const join = T.code ? `${M ? `<div class="p-qr"><svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${t('qrLabel')}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${QR.qrPath(M)}" fill="#000"/></svg></div>` : ''}
         <div class="p-code"><p class="t-k">${t('classCode')}</p><p class="p-codev" id="pcode">${esc(T.code)}</p><p class="p-go">${t('projJoin')} <b id="pshort">${linkHtml(shortOf(baseLink()))}</b> ${t('projJoinCode')}</p></div>`
       : `<p class="p-wait">${t('projNoCode')}</p>`;
@@ -2481,10 +4203,10 @@ window.E18_LESSON=@@E18_LESSON@@;
       <div class="p-main"><section class="t-timer p-timer${T.left <= 0 ? ' over' : ''}" aria-label="${t('timer')}"><p class="t-clock" id="tclock" role="timer">${mmss(T.left)}</p>${overNote()}
           <div class="row">${runBtn()}<button class="btn ghost" data-act="t-reset">${t('reset')}</button><button class="btn t-stopbtn" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${T.stopped ? t('stopUndo') : t('stopBtn')}</button></div>${stop}</section>
         <section class="p-join" aria-label="${t('startTitle')}">${join}</section>
-        <section class="p-side"><ul class="p-rules">${t('projRules').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-          <h2 class="p-rh">${t('projRoomsH')}</h2><ol class="p-rooms">${P.list.map((x, i) => `<li class="${i === P.k ? 'now' : ''}${i < P.k ? ' past' : ''}"${i === P.k ? ' aria-current="step"' : ''}><span class="p-rn" aria-hidden="true">${i + 1}</span><span class="p-rt"><span class="sr">${t('roomN', i + 1)}: </span>${esc(x.R.title)}</span><span class="p-ru">${esc(t('projUntil', x.until))}</span></li>`).join('')}</ol></section></div>
+        <section class="p-side"><ul class="p-rules">${(ACC ? t('accProjRules', READ_S) : t('projRules')).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          <h2 class="p-rh">${t('projRoomsH')}</h2><ol class="p-rooms">${P.list.map((x, i) => `<li class="${i === P.k ? 'now' : ''}${i < P.k ? ' past' : ''}"${i === P.k ? ' aria-current="step"' : ''}><span class="p-rn" aria-hidden="true">${i + 1}</span><span class="p-rt"><span class="sr">${t('roomN', i + 1)}: </span>${esc(x.R.title)}</span><span class="p-ru">${esc(t('projUntil', x.until))}</span></li>`).join('')}${P.after ? `<li class="p-after${P.k === P.list.length ? ' now' : ''}${P.k > P.list.length ? ' past' : ''}"${P.k === P.list.length ? ' aria-current="step"' : ''}><span class="p-rn" aria-hidden="true">✓</span><span class="p-rt">${esc(t('accProjAfter'))}</span><span class="p-ru">${esc(t('projUntil', '00:00'))}</span></li>` : ''}</ol></section></div>
       <div id="pprob" class="p-prob" ${T.pProb ? '' : 'hidden'}>${probList()}</div>
-      <p class="p-note">${t(L.rooms.every(R => R.minutes > 0) ? 'projNoteW' : 'projNote')}</p></div>`;
+      <p class="p-note">${GUIDE ? esc(t('accProjNote', GUIDE)) : t(L.rooms.every(R => R.minutes > 0) ? 'projNoteW' : 'projNote')}</p></div>`;
   }
   // Light gate before the answers and the lock digits (persona QA M5; since 1 Dec 2026 the teacher screen itself needs the teacher route, R3): "Toon antwoorden" first shows
   // "Dit is voor de docent" and one button. Not security (the printed sheets and the page source still hold the answers); memory only, once per page load.
@@ -2492,6 +4214,11 @@ window.E18_LESSON=@@E18_LESSON@@;
     : `<div class="t-gate" role="group" aria-label="${esc(t('keyGateLabel'))}"><p><b>${t('keyGate')}</b></p><button class="btn small" data-act="t-key-ok">${t('keyGateBtn')}</button></div><div class="t-keybody" hidden tabindex="-1">${html}</div>`;
   // The stop moment of the lesson plan (the `at` row named Stop, else the first `at` row): shown in Projectiemodus, never a fixed minute.
   const planStop = () => { const p = ((L.teacher || {}).plan || []).filter(x => x.at != null); return (p.find(x => /stop/i.test(x.title || '')) || p[0] || {}).at; };
+  // Rondkijken (overzichtschat 7 Dec 2026): every Start makes a class code, so before Start one line sends a teacher who is only looking around
+  // to the lesson page or the pupil screen. The lesson page is found via the canonical link that build_all.py adds only when les/<slug>.html exists
+  // (the selector has no quotes: build_all.py skips a page whose html already holds the canonical attribute in quotes).
+  const lesHref = () => { const c = document.querySelector('link[rel=canonical]'), m = c && /\/les\/([a-z0-9-]+)\.html$/.exec(c.getAttribute('href') || ''); return m ? '../les/' + m[1] + '.html' : ''; };
+  const lookLine = () => lesHref() ? `<p class="t-look" id="tlook">${t('lookQ')} <a href="${esc(lesHref())}">${t('lookLes')}</a> ${t('lookRest')}</p>` : '';
   function viewTeacher() {
     const TP = L.teacher || {}, plan = TP.plan || [], total = planTotal(plan);
     const canStart = !LOG.on() || T.share !== null;
@@ -2507,7 +4234,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const anyDiscuss = L.rooms.some(R => R.discuss && R.discuss.length);
     return `<div class="t-view"><header class="t-head"><div><p class="eyebrow">${t('forTeacher')}</p><h1 class="t2" tabindex="-1">${esc(L.title)}</h1><p class="t-sub">${esc(t('tSub', total || 45, TP.level))}</p></div>
       <div class="row">${langSwitch()}<button class="btn" data-act="proj" id="tproj">${t('projBtn')}</button><button class="btn ghost" data-act="goto-prob">${t('probBtn')}</button><button class="btn ghost" data-act="pupil">${t('toPupil')}</button></div></header>
-      ${T.code ? '' : audienceBlock(TP)}<div class="t-top${T.code ? ' started' : ''}"><section class="t-card t-startc">${T.code && !T.stopped ? `<div class="t-joinfirst" id="tjoin">${joinBlock()}</div>` : ''}${steps}${start}</section>${timerBlock()}</div>
+      ${T.code ? '' : lookLine() + audienceBlock(TP)}<div class="t-top${T.code ? ' started' : ''}"><section class="t-card t-startc">${T.code && !T.stopped ? `<div class="t-joinfirst" id="tjoin">${joinBlock()}</div>` : ''}${steps}${start}</section>${timerBlock()}</div>
       ${careTop(TP)}${T.code ? audienceBlock(TP) : ''}${pendLine()}${resBlock()}${qsBlock()}
       <section class="t-card"><h2>${t('planH')}</h2>${TP.goal ? `<p><b>${t('goal')}</b> ${esc(TP.goal)}</p>` : ''}<div class="esc-tscroll" role="region" tabindex="0" aria-label="${esc(t('planH'))}">${planTable(plan, 't-plan')}</div>
         ${planExtras(TP, true)}<div class="row"><button class="btn ghost" data-act="print">${t('print')}</button><button class="btn ghost" data-act="print-paper">${t('paperBtn')}</button><button class="btn ghost" data-act="print-paper-key">${t('paperKeyBtn')}</button>${BB() ? `<button class="btn ghost" data-act="print-bblad">${bbBtn()}</button>` : ''}${L.slip ? `<button class="btn ghost" data-act="print-slips">${esc(L.slip.button || t('slipBtn'))}</button>` : ''}</div><p class="note">${t('paperNote')}</p>${BB() ? `<p class="note" id="bbnote">${esc(BB().note || t('bbNote', BB().button || t('bbBtn')))}</p>` : ''}${L.slip ? `<p class="note" id="slipnote">${SLIPS_N() === 1 ? t('slipNote1', L.slip.button || t('slipBtn'), 30) : t('slipNote', SLIPS_N(), Math.ceil(30 / SLIPS_N()))}</p>` : ''}</section>
@@ -2521,7 +4248,7 @@ window.E18_LESSON=@@E18_LESSON@@;
 
   // Euro amounts never break after the sign (belasting G4 S5): every "€ 2.140" in the page text is wrapped in a no-wrap span after a render.
   // Text only (textContent stays the same), never attributes, inputs or the QR code.
-  const EUR = /€\s?-?\d(?:[\d.,]*\d)?(?:,-)?/g;
+  const EUR = /-?\d(?:[\d.,]*\d)?\s€/g;
   function keepEuro(root) {
     if (!root || (root.textContent || '').indexOf('€') < 0) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.indexOf('€') < 0 || !n.parentNode || n.parentNode.closest('.eur, script, style, textarea, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
@@ -2533,7 +4260,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // No "Toon waar het staat" button that points at nothing (mbo G4 S5): the button stays only when its target is on the page and holds text.
   function pointCheck() { const b = app.querySelector('[data-act="show-line"]'); if (!b) return; const el = document.getElementById(b.dataset.id);
-    if (!el || !el.getClientRects().length || !(el.textContent || '').trim()) { b.remove(); const gq = S.run && S.run.q; if (S.view === 'q' && gq && gq.state === 'gate' && !gq.spotSeen) { gq.noSpot = true; const rb = document.getElementById('reveal'); if (rb) rb.textContent = gateReady(gq) ? t('gateShow') : t('gateWait'); } } }
+    if (!el || !el.getClientRects().length || !(el.textContent || '').trim()) { (b.closest('.esc-spotrow') || b).remove(); const gq = S.run && S.run.q; if (S.view === 'q' && gq && gq.state === 'gate' && !gq.spotSeen) { gq.noSpot = true; const rb = document.getElementById('reveal'); if (rb) rb.textContent = gateReady(gq) ? t('gateShow') : t('gateWait'); } } }
   // "Toon waar het staat" (stem G4 E1): the target is scrolled to the middle of the screen (its top when it is taller than half the screen), focused and
   // flashed once, on every screen size. The target keeps its "Kijk hier" mark.
   function showSpot(el) {
@@ -2545,17 +4272,18 @@ window.E18_LESSON=@@E18_LESSON@@;
   function render(focus, keepScroll) {
     if ((S.view === 'teacher' || S.view === 'proj') && !teacherRoute()) S.view = 'start'; // R3: no teacher screen, board or answers without #docent or #bord
     const v = S.view;
-    const html = v === 'start' ? viewStart() : v === 'check' ? viewCheck(S.phase) : v === 'intro' ? viewRoomIntro() : v === 'q' ? viewQuestion()
-      : v === 'clue' ? viewClue() : v === 'lock' ? viewLock() : v === 'open' ? viewOpen() : v === 'stop' ? viewStop() : v === 'win' ? viewWin() : v === 'proj' ? viewProj() : viewTeacher();
+    const html = v === 'start' ? viewStart() : v === 'check' ? viewCheck(S.phase) : v === 'intro' ? viewRoomIntro() : v === 'q' ? viewQuestion() : v === 'pro' ? viewPro()
+      : v === 'clue' ? viewClue() : v === 'lock' ? viewLock() : v === 'open' ? viewOpen() : v === 'stop' ? viewStop() : v === 'win' ? viewWin() : v === 'boss' ? viewBoss() : v === 'proj' ? viewProj() : viewTeacher();
     app.innerHTML = (outdated() ? `<p class="banner" role="note" id="outdated">${esc(L.staleText || t('outdated'))}</p>` : '') + html + (ESCAPE_VIEWS.includes(v) && S.run ? stopBar() : '');
-    keepEuro(app); pointCheck(); gateTick();
+    keepEuro(app); pointCheck(); gateTick(); readTick(); openTick(); if (v !== 'q') document.querySelectorAll('.r18-fly').forEach(x => x.remove()); if (v === 'boss') bossUi();
+    if (V13) v13After(v);
     document.body.dataset.view = v === 'teacher' ? 'teacher' : v === 'proj' ? 'proj' : 'pupil';
     ss.set('view', v === 'teacher' || v === 'proj' ? v : null); // a teacher reload comes back here (init); any pupil screen clears it
     document.title = (v === 'teacher' || v === 'proj' ? t('teacherTitle') : '') + L.title + ' · Escape 18';
     if (!keepScroll) window.scrollTo(0, 0);
     const el = (focus && app.querySelector(focus)) || app.querySelector('h1');
     if (el) el.focus({ preventScroll: !!keepScroll });
-    saveRun();
+    saveRun(); if (v === 'boss') bossSave(); if (v === 'win') endSave();
     resSync();
   }
   // Feedback after Controleer (persona QA M2): on a phone the "Nog niet goed" nudge or the right-answer card can sit above or below the screen after
@@ -2568,19 +4296,20 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // Mid-escape (start check to end check): leaving the page asks first. A reload restores the run (saveRun), but Back or a tap on the logo leaves the lesson.
   // Also on the teacher screen and the board while the timer runs: a reload keeps it (saveT), and since 1 Dec 2026 (R10) a closed tab too, for 3 hours.
-  const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop'];
+  const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'boss']; // boss: a reload comes back to the boss (bossSave), but asks first, as mid-escape
   window.addEventListener('beforeunload', e => { if ((S.run && MID_VIEWS.includes(S.view)) || ((S.view === 'teacher' || S.view === 'proj') && T.running)) { e.preventDefault(); e.returnValue = ''; return ''; } });
 
   // ----- pupil actions -----
   function startRun() {
     const coin = new Uint8Array(1); crypto.getRandomValues(coin);
     clearRun(); // a new start: the old record goes
+    BS = null; bossClear(); endClear(); // eindbaas: a new pair starts without the last play (the record on this device stays); v1.3: nor its end screen
     S.run = Object.assign(freshRun(), { forms: hasB() && coin[0] & 1 ? ['B', 'A'] : ['A', hasB() ? 'B' : 'A'] });
     plog('start', { variant: L.variant || 'basis', lang });
     if (L.check) { S.view = 'check'; S.phase = 'start'; render(); } else enterRoom(0);
   }
-  function enterRoom(i) { const r = run(); if (!r.t0) r.t0 = now(); r.ri = i; r.qi = 0; r.roomT0 = now(); S.view = 'intro'; render('#rt'); }
-  function showQ(i) { const r = run(); r.qi = i; r.q = { t0: now(), tries: 0, first: undefined, hint: false, state: 'ask', right: false, tried: [], picked: [], raw: '', numErr: false, multiErr: false }; S.view = 'q'; render('#qp'); firstSpot(); }
+  function enterRoom(i) { const r = run(); if (!r.t0) r.t0 = now(); r.ri = i; r.qi = 0; r.roomT0 = now(); S.view = 'intro'; if (V12) { r.fx = 'intro'; r.rcq = v12RecallOn(i) ? 'ask' : null; r.rcAt = r.rcq ? now() : 0; } render('#rt'); }
+  function showQ(i) { const r = run(); if (V12) r.fx = 'q'; r.qi = i; r.q = { t0: now(), tries: 0, first: undefined, hint: false, state: 'ask', right: false, tried: [], picked: [], raw: '', numErr: false, multiErr: false, sorted: {} }; S.view = 'q'; render('#qp'); firstSpot(); }
   // Chromebook fold (stem G4 E5): at 1366 x 768 a long rule box or document can end below the screen, so the line a question needs is cut off. On the
   // first view of a question with a pointer to a rule or document line, the page scrolls just enough to bring that line (all of them for a list) into
   // view, never past the top of the question block, so the prompt stays on screen. Nothing is marked. The scroll is made in the same task as the render,
@@ -2596,27 +4325,28 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (dy > 0) window.scrollTo(window.scrollX, window.scrollY + Math.ceil(dy));
   }
   const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
-  const isRight = (Q, v) => Q.type === 'number' ? Math.abs(v - Q.correct) <= (Q.tolerance || 0) + 1e-9 : Q.type === 'multi' ? same(v, Q.correct) : v === Q.correct;
+  const isRight = (Q, v) => Q.type === 'sort' ? same(v, sortWant(Q)) : Q.type === 'spot' ? same(v, Q.correct) : Q.type === 'number' ? Math.abs(v - Q.correct) <= (Q.tolerance || 0) + 1e-9 : Q.type === 'multi' ? same(v, Q.correct) : v === Q.correct;
   let fbAt = 0; // L-DOUBLETAP: time of the last answer; links in the feedback card ignore taps for 500 ms after it
   function answer(v) {
     fbAt = now();
     const r = run(), q = r.q, Q = ques(), R = room();
-    if (q.state === 'done' || q.state === 'gate') return;
+    if (q.state === 'done' || q.state === 'gate' || !readReady(q)) return; // v1.1: no new choice during the read time
     q.tries++; if (q.tries === 1) q.first = v;
-    if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (q.tries === 1 && !q.hint) r.first++; } // "In één keer goed": first try and no hint (stem G4 E4)
-    else if (q.tries === 1) { q.state = 'retry'; if (Q.type === 'single') q.tried.push(v); }
+    if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (q.tries === 1 && !q.hint) { r.first++; if (V12 && Q.bonus) r.bstars = (r.bstars || 0) + 1; } else if (V12 && q.tries === 2 && !hintOf(q)) { q.halfStar = true; r.half = (r.half || 0) + 1; if (Q.bonus) r.bhalf = (r.bhalf || 0) + 1; } } // "In één keer goed": first try and no hint (stem G4 E4)
+    else if (q.tries === 1) { q.state = 'retry'; if (Q.type === 'single') q.tried.push(v); if (ACC) q.readAt = now(); if (V12) q.tally = v12Tally(Q, q, v); }
     else { q.state = 'gate'; q.right = false; q.gateAt = now(); q.spotSeen = false; q.noSpot = false; } // E18-GATE: read before the answer shows
-    if (q.state === 'done') r.done++;
+    if (q.state === 'done') { r.done++; if (V12 && !Q.bonus) r.std = (r.std || 0) + 1; }
     if (q.state === 'done') { const big = typeof q.first === 'number' && !(Math.abs(q.first) <= 10000000); // privacy item 7: a typed number above 10,000,000 (a phone number?) is never sent
-      plog('answer', Object.assign({ room: R.id, q: Q.id }, big ? {} : { choice: q.first }, { first: q.right && q.tries === 1, tries: q.tries, hint: q.hint, sec: Math.round((now() - q.t0) / 1000), right: q.right === true })); }
+      plog('answer', Object.assign({ room: R.id, q: Q.id }, big ? {} : { choice: q.first }, { first: q.right && q.tries === 1, tries: q.tries, hint: hintOf(q), sec: Math.round((now() - q.t0) / 1000), right: q.right === true })); }
     render(q.state === 'done' ? '#fb' : '#nudge', true); inView(q.state === 'done' ? '#fb' : '#nudge');
+    if (ACC && !RM()) { if (q.state !== 'done') shake(Q, v); else if ((q.tries === 1 && !q.hint) || q.halfStar) requestAnimationFrame(starFly); }
   }
   function reveal() { // E18-GATE: the right answer after the reading time
     const r = run(), q = r.q, Q = ques(), R = room();
     if (!q || q.state !== 'gate' || !gateReady(q)) return;
-    fbAt = now(); q.state = 'done'; r.done++;
+    fbAt = now(); q.state = 'done'; r.done++; if (V12 && !Q.bonus) r.std = (r.std || 0) + 1;
     const big = typeof q.first === 'number' && !(Math.abs(q.first) <= 10000000);
-    plog('answer', Object.assign({ room: R.id, q: Q.id }, big ? {} : { choice: q.first }, { first: false, tries: q.tries, hint: q.hint, sec: Math.round((now() - q.t0) / 1000), right: false }));
+    plog('answer', Object.assign({ room: R.id, q: Q.id }, big ? {} : { choice: q.first }, { first: false, tries: q.tries, hint: hintOf(q), sec: Math.round((now() - q.t0) / 1000), right: false }));
     render('#fb', true); inView('#fb');
   }
   // Back to where the pair was (the "Verder waar je was" card). The session id is the stored one, so the class results count this pair once.
@@ -2626,9 +4356,15 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = S.run; if (r.clue) r.clue.gate = false;
     if (d.view === 'open') { S.view = 'check'; S.phase = 'end'; r.chkDraft = {}; render(); return; }
     S.view = d.view;
-    render(d.view === 'q' ? (r.q.state === 'done' ? '#fb' : r.q.state === 'retry' ? '#nudge' : '#qp') : d.view === 'clue' ? (r.clue.state === 'done' ? '#cluefb' : '#ct') : d.view === 'stop' ? '#stoph' : FOCUS[d.view]);
+    render(d.view === 'q' ? (r.q.state === 'done' ? '#fb' : r.q.state === 'retry' ? '#nudge' : '#qp') : d.view === 'clue' ? (V12 || r.clue.state !== 'done' ? '#ct' : '#cluefb') : d.view === 'stop' ? '#stoph' : FOCUS[d.view]);
   }
-  function nextQ() { const r = run(); if (r.qi < room().questions.length - 1) showQ(r.qi + 1); else { r.clue = { tries: 0, state: 'ask', right: false, raw: '' }; S.view = 'clue'; render('#ct'); } }
+  // v1.2: after the standard puzzles (or the bonus) the case closes with its note; the room event is logged once, when the note first shows.
+  function toNote() { const r = run(), R = room(), i = r.ri; r.fx = 'note'; r.clue = r.clue || { state: 'done', right: true };
+    if (r.digits[i] == null) { r.digits[i] = R.digit; r.roomSec[i] = Math.round((now() - r.roomT0) / 1000); plog('room', { room: R.id, sec: r.roomSec[i] }); LOG.flush();
+      if (bonusIdx(R) >= 0 && r.bonus[i] == null) r.bonus[i] = v12Ahead() ? 'offer' : 'none'; }
+    S.view = 'clue'; render('#ct'); }
+  function nextQ() { const r = run(); if (V12) { const R = room(), Q = ques(); if (Q.bonus) { r.bonus[r.ri] = 'done'; toNote(); } else if (r.qi < stdQs(R).length - 1) showQ(r.qi + 1); else toNote(); return; }
+    if (r.qi < room().questions.length - 1) showQ(r.qi + 1); else { r.clue = { tries: 0, state: 'ask', right: false, raw: '' }; S.view = 'clue'; render('#ct'); } }
   function clueTry(raw) {
     const R = room(), c = run().clue, v = String(raw || '').replace(/\s/g, '');
     c.raw = v; if (!v) { c.long = false; render('#digit', true); return; }
@@ -2647,10 +4383,10 @@ window.E18_LESSON=@@E18_LESSON@@;
       if (!(all && code === lockCode())) { r.lockErr = all ? true : 'rooms'; r.lockVals = code.split(''); render('#d0', true); inView('#lockerr'); return; }
       S.view = 'lock';
     }
-    r.lockTries++;
-    const opened = code === lockCode();
+    r.lockTries++; r.lockLast = code;
+    const opened = code === lockCode(); if (opened && V12) r.kastSec = elapsed();
     plog('lock', { opened, sec: elapsed() });
-    if (opened) { r.lockErr = false; r.endSec = elapsed(); if (L.check) { S.view = 'open'; render('#openh'); clearTimeout(openTimer); /* audit 4 Dec: no jump after 2 s, the button moves on */ } else finish(); }
+    if (opened) { r.lockErr = false; r.endSec = elapsed(); r.score = routeScore(r); if (BOSS) r.bossSec = bossFix(r); try { window.E18_ROUTE_SCORE = Object.freeze(Object.assign({}, r.score)); } catch (e) { /* read-only window: the run keeps it */ } if (L.check) { S.view = 'open'; r.openAt = now(); render('#openh'); clearTimeout(openTimer); openTick(); /* audit 4 Dec: no jump after 2 s, the button moves on */ } else finish(); }
     else { r.lockErr = true; render('#d0', true); inView('#lockerr'); }
   }
   // Stopped before the lock opened (teacher's code typed in, or skipped): one lock event {opened:false}, then the end check and the end screen as normal.
@@ -2659,8 +4395,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     plog('lock', { opened: false, sec: elapsed() }); r.endSec = elapsed();
     if (L.check) { S.view = 'check'; S.phase = 'end'; r.chkDraft = {}; render(); } else finish();
   }
-  const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0' };
-  function finish() { const r = run(); r.endSec = elapsed(); plog('end', { sec: r.endSec }); LOG.flush(); clearRun(); S.view = 'win'; render(); }
+  const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0', pro: '#proh' };
+  function finish() { const r = run(); r.endSec = elapsed(); plog('end', { sec: r.endSec }); LOG.flush(); clearRun(); if (bossOK(r)) { bossInit(r); S.view = 'boss'; if (BS.short && !BS.skip) bossBegin(true); else render('#bossh'); return; } S.view = 'win'; render(); } // eindbaas: after the end event, nothing logged
   function checkDone(form) {
     const r = run(), phase = form.dataset.phase, f = form.dataset.f, qs = formQs(f), ans = {};
     let all = true;
@@ -2675,7 +4411,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     // Measurement hygiene: forms are A/B or B/A at random per pair (startRun), never the same form twice; `ceil` flags a start check
     // that is already all right (no room left to show learning).
     plog('check', Object.assign({ phase, form: f, score, max: nmax, items }, phase === 'start' ? { ceil: score === nmax } : {}));
-    if (phase === 'start') enterRoom(0); else finish();
+    if (phase === 'start') { if (V12) { r.t0 = now(); S.view = 'pro'; render('#proh'); } else enterRoom(0); } else finish();
   }
 
   // ----- teacher actions -----
@@ -2706,6 +4442,7 @@ window.E18_LESSON=@@E18_LESSON@@;
         const b = document.getElementById('trun'); if (b) { b.textContent = t('startTimer'); b.hidden = true; } }
     }
     if (S.view === 'teacher' && T.qs.run) { const q = document.getElementById('qstime'); if (q) q.textContent = mmss(qsMs() / 1000); }
+    if (S.view === 'boss') bossTick();
     if (S.run && S.run.t0 && ESCAPE_VIEWS.includes(S.view)) {
       // Calm notice once the escape time is over (real time since the first room); no re-render, so typed input and focus stay.
       if (TIME_IN_LINK && !S.run.timeUp && elapsed() >= LIMIT_MIN * 60) { /* E18-P1 (R3 F-06): only when the link carries the teacher's timer */ S.run.timeUp = true; const h = app.querySelector('.esc-hud'); if (h && !document.getElementById('timeup')) h.insertAdjacentHTML('afterend', timeUpHtml()); }
@@ -2734,15 +4471,40 @@ window.E18_LESSON=@@E18_LESSON@@;
     }
     else if (act === 'lang') { setLang(b.dataset.v); render(`[data-act="lang"][data-v="${lang}"]`, true); }
     else if (act === 'go-q') showQ(0);
+    else if (act === 'recall' && V12 && S.view === 'intro' && r.rcq === 'ask') { r.rcq = String(b.dataset.v); r.rcSec = (r.rcSec || 0) + Math.min(30, Math.max(0, Math.round((now() - (r.rcAt || now())) / 1000))); r.rcAt = 0; render('#rcfb'); }
+    else if (act === 'pro-go' && S.view === 'pro') enterRoom(0);
+    else if (act === 'boss-go' && S.view === 'boss' && BS && BS.phase === 'intro') bossBegin();
+    else if (act === 'boss-again' && S.view === 'boss' && BS && BS.phase === 'end') bossBegin();
+    else if (act === 'boss-done' && S.view === 'boss' && BS && BS.phase !== 'play') { bossClear(); S.view = 'win'; render(); }
+    else if (act === 'boss-tf' && bossLive()) { const ok = (b.dataset.v === '1') === !!bossItem().answer; if (BOSS.swipe) VORM.swipeFly(document.getElementById('bosscard'), b.dataset.v, ok); bossAnswer(ok); }
+    else if ((act === 'boss-l-pick' || act === 'boss-l-put') && bossLive() && bossItem().type === 'line') bossLine(act === 'boss-l-put' ? 'put' : 'pick', b.dataset.v);
+    else if (act === 'boss-s-step' && bossLive() && bossItem().type === 'slider') bossSlideTo(VORM.sliderStep(bossItem(), BS.sel.slider, Number(b.dataset.v) || 0));
+    else if (act === 'boss-tog' && bossLive()) { const v = b.dataset.v, on = BS.sel.tap || []; BS.sel.tap = on.includes(v) ? on.filter(x => x !== v) : on.concat(v); b.setAttribute('aria-pressed', String(BS.sel.tap.includes(v))); const er = document.getElementById('bosserr'); if (er) er.hidden = true; BS.err = ''; }
+    else if (act === 'boss-ok' && bossLive()) bossSubmit();
+    else if (act === 'boss-part' && bossLive('mail')) bossPart(b.dataset.v, b);
+    else if (act === 'boss-maildone' && bossLive('mail')) bossMailDone(false);
+    else if (act === 'boss-mailnext' && S.view === 'boss') bossMailNext();
+    else if (act === 'boss-pause' && S.view === 'boss') bossPause(true);
+    else if (act === 'boss-resume' && S.view === 'boss') bossPause(false);
+    else if (act === 'boss-stop' && S.view === 'boss' && BS && BS.paused) { BS.paused = false; if (!BS.mail) BS.endAt = now() + BS.left; bossEnd('stop'); }
+    else if (act === 'bonus-go' && S.view === 'clue' && r.bonus[r.ri] === 'offer') { r.bonus[r.ri] = 'doing'; showQ(bonusIdx(room())); }
+    else if (act === 'bonus-skip' && S.view === 'clue') { r.bonus[r.ri] = 'skip'; render('#nextroom', true); }
+    else if (act === 'spot') { const q = r.q, v = b.dataset.v; if (!q || q.state === 'gate' || q.state === 'done' || !readReady(q) || b.getAttribute('aria-disabled') === 'true') return;
+      q.picked = q.picked.includes(v) ? q.picked.filter(x => x !== v) : q.picked.concat(v); q.spotErr = false; b.setAttribute('aria-pressed', q.picked.includes(v));
+      const c = document.getElementById('spotn'); if (c) c.textContent = t('v12SpotN', q.picked.length, ques().correct.length); saveRun(); }
+    else if (act === 'spot-ok') { const q = r.q; if (!q.picked.length) { q.spotErr = true; render('[data-act="spot-ok"]', true); return; } answer(q.picked.slice().sort()); }
+    else if (act === 'sort-ok') { const q = r.q, Q = ques(); if (Q.items.some(([i]) => !(q.sorted || {})[i])) { q.sortErr = true; render('[data-act="sort-ok"]', true); return; } q.sortErr = false; answer(sortVal(q)); }
     else if (act === 'pick') answer(b.dataset.v);
-    else if (act === 'tog') { const q = r.q, v = b.dataset.v; if (q.state !== 'gate') q.picked = q.picked.includes(v) ? q.picked.filter(x => x !== v) : q.picked.concat(v); q.multiErr = false; b.setAttribute('aria-pressed', q.picked.includes(v)); saveRun(); }
+    else if (act === 'tog') { const q = r.q, v = b.dataset.v; if (q.state !== 'gate' && readReady(q)) q.picked = q.picked.includes(v) ? q.picked.filter(x => x !== v) : q.picked.concat(v); q.multiErr = false; b.setAttribute('aria-pressed', q.picked.includes(v)); saveRun(); }
     else if (act === 'resume') { if (S.resume) restoreRun(S.resume); }
     else if (act === 'resume-no') { clearRun(); render(); }
     else if (act === 'open-next') openNext();
     else if (act === 't-key-ok') { const d = b.closest('details'), body = d && d.querySelector('.t-keybody'); T.keyOk = true;
       app.querySelectorAll('.t-gate').forEach(g => g.remove()); app.querySelectorAll('.t-keybody').forEach(x => { x.hidden = false; }); if (body) body.focus({ preventScroll: true }); }
     else if (act === 'multi-ok') { const q = r.q; if (!q.picked.length) { q.multiErr = true; render('[data-act="multi-ok"]', true); return; } answer(q.picked.slice().sort()); }
-    else if (act === 'hint') { const q = r.q; if (!q.hint) { q.hint = true; r.pen += HINT_S; r.hints++; } render('#hint', true); }
+    else if (act === 'hint') { const q = r.q; if (!q.hint) { q.hint = true; if (!q.spot) { r.pen += HINT_S; r.hints++; } } render('#hint', true); }
+    else if (act === 'show-line' && ACC && S.view === 'q' && r && r.q && r.q.state === 'retry' && !r.q.spot) { // v1.1 (B2): now the mark, and a hint
+      const q = r.q, id = b.dataset.id; q.spot = true; if (!q.hint) { r.pen += HINT_S; r.hints++; } render(null, true); const el = document.getElementById(id); if (el) showSpot(el); }
     else if (act === 'show-line') { const el = document.getElementById(b.dataset.id); if (el) { showSpot(el); } const gq = S.run && S.run.q; if (S.view === 'q' && gq && gq.state === 'gate' && !gq.spotSeen) { gq.spotSeen = true; gq.gateAt = now(); const rb = document.getElementById('reveal'); if (rb) rb.textContent = t('gateWait'); gateTick(); } }
     else if (act === 'reveal') { reveal(); }
     else if (act === 'to-docs') { const d = document.getElementById('qdocs'); if (d) { d.scrollIntoView({ block: 'start' }); d.focus({ preventScroll: true }); } }
@@ -2771,7 +4533,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     else if (act === 'qs-start') { Object.assign(T.qs, { on: true, run: true, t0: now(), acc: 0, fin: false }); if (t('qsSteps').every(x => T.qs.done.has(x[0]))) Object.assign(T.qs, { run: false, fin: true }); render(T.qs.fin ? '#qs-h' : '[data-act="qs-pause"]', true); }
     else if (act === 'qs-pause') { const Q = T.qs; if (Q.run) { Q.acc = qsMs(); Q.run = false; } else { Q.run = true; Q.t0 = now(); } render('[data-act="qs-pause"]', true); }
     else if (act === 'qs-reset') { T.qs = { on: false, run: false, fin: false, t0: 0, acc: 0, done: new Set() }; render('[data-act="qs-start"]', true); }
-    else if (act === 'restart') { clearRun(); S.run = null; S.view = 'start'; render(); }
+    else if (act === 'restart') { clearRun(); bossClear(); endClear(); S.run = null; S.view = 'start'; render(); }
     else if (act === 't-share') { T.share = b.dataset.v === 'ja'; tst.set('share', b.dataset.v); render(`[data-act="t-share"][data-v="${b.dataset.v}"]`, true); }
     else if (act === 't-start') teacherStart();
     else if (act === 't-new') { resReset(); T.code = ''; T.share = null; T.session = ''; T.fb = ''; T.draft = {}; ['code', 'share', 'session'].forEach(k => tst.set(k, null));
@@ -2795,6 +4557,22 @@ window.E18_LESSON=@@E18_LESSON@@;
   app.addEventListener('click', e => { const a = e.target.closest('a[data-qs-link]'); if (!a) return; qsTick('link'); // no re-render: the link must stay in the page while it opens
     const c = document.getElementById('qs-link'); if (c) { c.checked = true; c.closest('li').classList.add('done'); }
     const st = document.getElementById('qsstatus'); if (st) { const n = t('qsSteps').filter(x => T.qs.done.has(x[0])).length; st.textContent = T.qs.fin ? t('qsFin', qsMin()) : t('qsStatus', n, t('qsSteps').length); } });
+  app.addEventListener('change', e => { const x = e.target; if (!x || !x.dataset || !x.dataset.sort || !S.run || !S.run.q || S.view !== 'q') return; const q = S.run.q;
+    if (q.state === 'gate' || q.state === 'done' || !readReady(q)) return; q.sorted = Object.assign({}, q.sorted, { [x.dataset.sort]: x.value }); q.sortErr = false;
+    x.closest('.opts').querySelectorAll('.opt').forEach(l => l.classList.toggle('on', l.contains(x))); const er = document.getElementById('sorterr'); if (er) er.remove(); saveRun(); });
+  app.addEventListener('change', e => { const x = e.target; if (!x || !x.dataset || !x.dataset.bsort || !bossLive()) return; BS.sel.sort = Object.assign({}, BS.sel.sort, { [x.dataset.bsort]: x.value });
+    x.closest('.opts').querySelectorAll('.opt').forEach(l => l.classList.toggle('on', l.contains(x))); const er = document.getElementById('bosserr'); if (er) er.hidden = true; BS.err = ''; });
+  if (BOSS && (BOSS.swipe || bossForms())) { // eindbaas forms (concept-afwijking 11): drag on a card, drag onto the time line, the slider, the arrow keys
+    VORM.swipeInit(app, (v, card) => { if (!BOSS.swipe || !bossLive() || !isTf(bossItem())) return; const ok = (v === '1') === !!bossItem().answer; VORM.swipeFly(card, v, ok); bossAnswer(ok); });
+    VORM.lineInit(app, (row, bucket) => { if (!bossLive() || bossItem().type !== 'line') return; const st = BS.sel.line = VORM.lineState(bossItem(), BS.sel.line); st.pick = row; bossLine('put', bucket); });
+    app.addEventListener('input', e => { const x = e.target; if (x && x.dataset && x.dataset.vs && bossLive() && bossItem().type === 'slider') BS.sel.slider = VORM.sliderShow(bossItem(), x.value, bossSlO()); });
+    app.addEventListener('change', e => { const x = e.target; if (x && x.dataset && x.dataset.vs && bossLive()) bossSave(); });
+    document.addEventListener('keydown', e => { // Veeg with the arrow keys: one press is one answer (a held key does not repeat it)
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || !BOSS.swipe || !bossLive() || !isTf(bossItem())) return;
+      const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+      e.preventDefault(); const v = e.key === 'ArrowRight' ? '1' : '0', ok = (v === '1') === !!bossItem().answer; VORM.swipeFly(document.getElementById('bosscard'), v, ok); bossAnswer(ok);
+    });
+  }
   app.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.pb) { if (d.open) T.pbOpen.add(d.dataset.pb); else T.pbOpen.delete(d.dataset.pb); } }, true);
   app.addEventListener('submit', e => {
     const f = e.target.closest('form[data-form]'); if (!f) return;
@@ -2835,16 +4613,21 @@ window.E18_LESSON=@@E18_LESSON@@;
 
   document.documentElement.lang = lang;
   S.resume = loadRun();
+  const navType = (() => { try { return performance.getEntriesByType('navigation')[0].type; } catch (e) { return ''; } })();
+  // MOET 3: a reload (or Back) during the eindbaas comes back there; the lesson address opened anew starts clean
+  const bossBack = teacherRoute() ? null : navType === 'reload' || navType === 'back_forward' ? bossLoad() : (bossClear(), null);
+  // MUST 6 (v1.3): a reload (or Back) on the end screen comes back there, with the plan and the feedback; the lesson address opened anew starts clean
+  const endBack = teacherRoute() || bossBack ? null : navType === 'reload' || navType === 'back_forward' ? endLoad() : (endClear(), null);
   // Teacher reload (or Back): back on the teacher screen or the board. Not when the lesson address is opened anew in this tab, never in a pupil
   // link (?klas=); a pupil screen in this tab has cleared it (render).
-  const nav = (() => { try { return performance.getEntriesByType('navigation')[0].type; } catch (e) { return ''; } })();
+  const nav = navType;
   const tv = ss.get('view'); if (!urlCode && (nav === 'reload' || nav === 'back_forward') && (tv === 'teacher' || tv === 'proj')) S.view = tv;
   if (location.hash === '#docent' && S.view !== 'proj') S.view = 'teacher'; // L-BOARD-RELOAD: a reload on the board stays on the board
   if (location.hash === '#bord') S.view = 'proj';
   // L-HASH (4 Dec 2026): #docent or #bord typed behind an open lesson opens the teacher screen or the board, as on a fresh load; without the
   // hash the R3 guard in render() goes back to the start screen. Never in a pupil link (?klas=).
   window.addEventListener('hashchange', () => { if (urlCode) return; if (location.hash === '#docent') { if (S.view !== 'teacher') { S.view = 'teacher'; render(); } } else if (location.hash === '#bord') { if (S.view !== 'proj') { S.view = 'proj'; render(); } } else if (S.view === 'teacher' || S.view === 'proj') render(); });
-  render();
+  if (bossBack && S.view === 'start') bossRestore(bossBack); else if (endBack && S.view === 'start') endRestore(endBack); else render();
 })();
 
 /* E18-READAID leeshulp (4 Dec 2026), E18-READAID2 (5 Dec 2026, audit): three sizes; read aloud with a voice on this device only, options included. */
@@ -2887,7 +4670,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     var sel = ''; try { sel = String(window.getSelection() || '').trim(); } catch (e) {}
     var text = sel || screenText(); if (!text) return;
     var parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text], n = parts.length;
-    synth.cancel(); busy = true; sy.textContent = 'Stop';
+    synth.cancel(); busy = true; sy.textContent = 'Stopp';
     parts.forEach(function (p, i) {
       var u = new SpeechSynthesisUtterance(p.trim()); u.voice = voice; u.lang = voice.lang; u.rate = 0.95;
       if (i === n - 1) { u.onend = stop; u.onerror = stop; }
