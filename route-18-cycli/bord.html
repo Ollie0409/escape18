@@ -13,7 +13,7 @@
 <body class="bord">
 <!-- Klasbord voor de computer van het digibord (structuurproef "Gok, kijk, doe", concept-afwijking 13, concept). Het bord verstuurt niets en praat
      niet met de laptops van de leerlingen: geen fetch, geen opslag buiten deze computer (alleen de stand van de les in sessionStorage, zodat een
-     herlaadknop de les niet kwijtraakt). Toetsen: spatie = de volgende stap, pijl rechts en links = fase vooruit en terug, M = geluid, F = volledig scherm. -->
+     herlaadknop de les niet kwijtraakt). Toetsen: spatie = de volgende stap, pijl omhoog = een stap terug, pijl rechts en links = een hele fase vooruit en terug, P = pauze, M = geluid, F = volledig scherm. -->
 <header class="b-top" id="top">
   <p class="b-brand"><span class="b-mark" aria-hidden="true">18</span><b>Route 18</b> <span class="b-sub">gok, kijk, doe</span></p>
   <p class="b-phase" id="phase" aria-live="polite"></p>
@@ -23,7 +23,7 @@
 <ol class="b-line" id="line" aria-label="Fasen van de les"></ol>
 <p class="b-pauze" id="pauze" role="status" hidden></p>
 <main id="stage" tabindex="-1"></main>
-<p class="b-hint" id="hint"></p>
+<p class="b-hint"><b>Docent</b> <span id="hint"></span> <small>↑ stap terug · ← → hele fase · P pauze · M geluid · F groot</small></p>
 <p class="sr" id="say" aria-live="polite"></p>
 <script src="bord-data.js"></script>
 <script src="bord-motor.js"></script>

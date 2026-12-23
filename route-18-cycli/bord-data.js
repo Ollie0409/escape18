@@ -4,13 +4,13 @@ window.E18_BORD = {
  "version": "cycli-1.2",
  "title": "Route 18",
  "url": "ollie0409.github.io/escape18/route-18-cycli/",
- "gokSec": 6,
- "revealSec": 15,
+ "gokSec": 3,
+ "revealSec": 13,
  "plan": [
   [
    "intro",
    0,
-   "Intro op het bord"
+   "Kai is net 18"
   ],
   [
    "login",
@@ -29,32 +29,32 @@ window.E18_BORD = {
   ],
   [
    "mis1",
-   451,
+   452,
    "Missie 1"
   ],
   [
    "reveal2",
-   661,
+   662,
    "Slot 1 open"
   ],
   [
    "brief2",
-   676,
+   675,
    "Briefing 2"
   ],
   [
    "mis2",
-   777,
+   779,
    "Missie 2"
   ],
   [
    "reveal3",
-   1007,
+   1009,
    "Slot 2 open, nepmail"
   ],
   [
    "brief3",
-   1047,
+   1042,
    "Briefing 3"
   ],
   [
@@ -69,7 +69,7 @@ window.E18_BORD = {
   ],
   [
    "brief4",
-   1315,
+   1313,
    "Briefing 4"
   ],
   [
@@ -93,14 +93,14 @@ window.E18_BORD = {
    "Eindbaas"
   ],
   [
-   "eindscherm",
-   2007,
-   "Eindscherm"
+   "klasronde",
+   2010,
+   "Klasronde"
   ],
   [
-   "berg",
-   2100,
-   "Klas tegen de Papierberg"
+   "eindscherm",
+   2115,
+   "Eindscherm"
   ],
   [
    "nabespreken",
@@ -109,8 +109,13 @@ window.E18_BORD = {
   ],
   [
    "strook",
-   2460,
-   "Doe het nu"
+   2310,
+   "Van Kai naar jou"
+  ],
+  [
+   "laatzien",
+   2610,
+   "Laat zien"
   ],
   [
    "einde",
@@ -126,8 +131,8 @@ window.E18_BORD = {
    "icon": "wegwijzer",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak1-stem.mp4",
    "file": "briefing-zaak1-stem.mp4",
-   "dur": 84.56,
-   "pauseAt": 42.91,
+   "dur": 71.9,
+   "pauseAt": 33.87,
    "sec": 210,
    "guess": {
     "q": "Noor heeft straks havo. Kan ze ooit naar de universiteit?",
@@ -189,18 +194,13 @@ window.E18_BORD = {
    ],
    "script": [
     {
-     "id": "Z1",
-     "say": "Zaak 1: de routekaart. De inbox zit vol vragen. Wie mag waarheen?",
-     "mark": ""
-    },
-    {
      "id": "Z2",
-     "say": "Er zijn drie soorten opleidingen. Het mbo, het hbo en de universiteit. Hbo en universiteit geven een bachelor. Het is geen ladder: geen soort is beter.",
+     "say": "Drie soorten opleidingen: mbo, hbo en universiteit. Hbo en universiteit geven een bachelor. Het is geen ladder: geen soort is beter.",
      "mark": ""
     },
     {
      "id": "Z3",
-     "say": "Welke deur gaat open met jouw diploma? Met havo: mbo en hbo. Met vwo: alle drie. Met een mbo 4-diploma mag je ook naar het hbo.",
+     "say": "Welke deur gaat open met jouw diploma? Met havo: mbo en hbo. Met vwo: alle drie. Met een mbo 4-diploma: het hbo.",
      "mark": ""
     },
     {
@@ -210,12 +210,12 @@ window.E18_BORD = {
     },
     {
      "id": "Z5",
-     "say": "Het is twee.",
+     "say": "Het is twee. Koos je 1? Meteen kan het niet. Maar er is een omweg.",
      "mark": "antwoord"
     },
     {
      "id": "Z5b",
-     "say": "Meteen kan niet. Maar er is een omweg. Noor haalt haar havodiploma. Ze begint aan een hbo-bachelor. Ze haalt haar propedeuse: het hele eerste jaar. Dan kan de universiteit soms, vaak met extra vakken. Vraag het dus vooraf na.",
+     "say": "Noor haalt haar havodiploma. Ze begint aan een hbo-bachelor. Ze haalt haar propedeuse: het hele eerste jaar. Dan kan de universiteit soms, vaak met extra vakken. Vraag het dus vooraf na.",
      "mark": ""
     },
     {
@@ -225,12 +225,12 @@ window.E18_BORD = {
     },
     {
      "id": "Z7",
-     "say": "Dit neem je mee: elk diploma opent meer dan één route. Soms via een omweg.",
+     "say": "Dit neem je mee: soms is er een omweg.",
      "mark": ""
     },
     {
      "id": "Z8",
-     "say": "Jullie missie. Vraag steeds: welk diploma? Welke soort opleiding? Welke regel? Open zaak 1.",
+     "say": "Jullie missie. Vraag steeds: welk diploma? Welke soort? Welke regel?",
      "mark": "missie"
     }
    ]
@@ -242,8 +242,8 @@ window.E18_BORD = {
    "icon": "pet",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak2-stem.mp4",
    "file": "briefing-zaak2-stem.mp4",
-   "dur": 95.08,
-   "pauseAt": 36.15,
+   "dur": 83.62,
+   "pauseAt": 25.27,
    "sec": 230,
    "guess": {
     "q": "Fenna twijfelt in december. Maakt het voor haar geld uit wanneer ze stopt?",
@@ -304,23 +304,18 @@ window.E18_BORD = {
    ],
    "script": [
     {
-     "id": "Z1",
-     "say": "Zaak 2: het archief. Oud-leerlingen twijfelen in jaar 1. Wat kost stoppen?",
-     "mark": ""
-    },
-    {
      "id": "Z2",
-     "say": "Eerst een woord: prestatiebeurs. Dat is je basisbeurs, je aanvullende beurs en je reisproduct. Diploma binnen tien jaar? Dan wordt het een gift. Een gift betaal je niet terug.",
+     "say": "Eerst een woord: prestatiebeurs. Dat is je basisbeurs, je aanvullende beurs en je reisproduct. Diploma binnen tien jaar? Dan wordt het een gift.",
      "mark": ""
     },
     {
      "id": "Z3",
-     "say": "Gok eerst. Het is december. Fenna, jaar 1, wil pas in de zomer beslissen of ze stopt. Maakt dat uit voor haar geld? Eén vinger: nee. Twee vingers: ja.",
+     "say": "Gok eerst. Het is december. Fenna twijfelt. Maakt het voor haar geld uit wanneer ze stopt? Eén vinger: nee. Twee vingers: ja.",
      "mark": "gok"
     },
     {
      "id": "Z4",
-     "say": "Het is twee.",
+     "say": "Het is twee. Koos je 1? Voor een lening klopt dat. Voor je beurs niet.",
      "mark": "antwoord"
     },
     {
@@ -330,7 +325,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z6",
-     "say": "Kijk naar Lotte: van de havo, jaar 1, voor het eerst prestatiebeurs. Haar studiefinanciering stopt per 1 maart. Dat is te laat. En Fenna? Stopt ze nu, dan kan de regel gelden. Wacht ze tot de zomer, dan niet meer.",
+     "say": "Lotte komt van de havo en zit in jaar 1. Haar studiefinanciering stopt per 1 maart. Dat is te laat. En Fenna? Stopt ze nu, dan kan de regel gelden. In de zomer niet meer.",
      "mark": ""
     },
     {
@@ -340,12 +335,12 @@ window.E18_BORD = {
     },
     {
      "id": "Z8",
-     "say": "Dit neem je mee: vóór 1 februari stoppen kan geld schelen. Praat er dus vroeg over.",
+     "say": "Dit neem je mee: twijfel je? Praat er vroeg over, vóór 1 februari.",
      "mark": ""
     },
     {
      "id": "Z9",
-     "say": "Jullie missie: check de kaartjes met de drie punten. Open zaak 2.",
+     "say": "Jullie missie: check de kaartjes met de drie punten.",
      "mark": "missie"
     }
    ]
@@ -357,8 +352,8 @@ window.E18_BORD = {
    "icon": "pen",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak3-stem.mp4",
    "file": "briefing-zaak3-stem.mp4",
-   "dur": 77.6,
-   "pauseAt": 23.95,
+   "dur": 68.54,
+   "pauseAt": 16.79,
    "sec": 170,
    "guess": {
     "q": "Yara wil naar het mbo. Ze meldt zich op 1 mei aan. Is ze dan te laat?",
@@ -417,28 +412,23 @@ window.E18_BORD = {
    ],
    "script": [
     {
-     "id": "Z1",
-     "say": "Zaak 3: de deadlines. Vrijdag sluit de eerste aanmelding. Wanneer en waar meld jij je aan?",
-     "mark": ""
-    },
-    {
      "id": "Z2",
      "say": "Gok eerst. Yara wil naar het mbo. Ze meldt zich op 1 mei aan. Te laat? Eén vinger: ja, te laat. Twee vingers: nee, op tijd.",
      "mark": "gok"
     },
     {
      "id": "Z3",
-     "say": "Het is één.",
+     "say": "Het is één. Koos je 2? 1 mei is voor hbo en universiteit. Mbo is eerder.",
      "mark": "antwoord"
     },
     {
      "id": "Z4",
-     "say": "Er zijn drie data. 15 januari: numerus fixus, dus een vast aantal plekken. Via Studielink. 1 april: mbo. Bij de mbo-school zelf. 1 mei: andere bachelors, via Studielink. Met selectie soms eerder. Yara wil naar het mbo. Dus uiterlijk 1 april.",
+     "say": "Er zijn drie data. 15 januari: numerus fixus, dus een vast aantal plekken. Via Studielink. 1 april: mbo. Bij de mbo-school zelf. 1 mei: andere bachelors, via Studielink. Met selectie soms eerder. Yara? Uiterlijk 1 april.",
      "mark": ""
     },
     {
      "id": "Z5",
-     "say": "Zo pak je het aan. Noor wil Informatica op de universiteit. Welke soort? Een bachelor. Numerus fixus? Bij haar universiteit niet. Dus via Studielink, uiterlijk 1 mei.",
+     "say": "Voorbeeld: Noor wil Informatica op de universiteit. Welke soort? Een bachelor. Numerus fixus? Bij haar universiteit niet. Dus via Studielink, uiterlijk 1 mei.",
      "mark": ""
     },
     {
@@ -448,12 +438,12 @@ window.E18_BORD = {
     },
     {
      "id": "Z8",
-     "say": "Dit neem je mee: welke soort? Numerus fixus? Dan weet je je datum.",
+     "say": "Dit neem je mee: eerst de soort, dan de datum.",
      "mark": ""
     },
     {
      "id": "Z9",
-     "say": "Jullie missie: zet elke aanmelding op de goede datum. Open zaak 3.",
+     "say": "Jullie missie: zet elke aanmelding op de goede datum.",
      "mark": "missie"
     }
    ]
@@ -465,8 +455,8 @@ window.E18_BORD = {
    "icon": "oog",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak4-stem.mp4",
    "file": "briefing-zaak4-stem.mp4",
-   "dur": 72.24,
-   "pauseAt": 27.95,
+   "dur": 59.46,
+   "pauseAt": 15.87,
    "sec": 165,
    "guess": {
     "q": "Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest ze?",
@@ -519,23 +509,18 @@ window.E18_BORD = {
    ],
    "script": [
     {
-     "id": "Z1",
-     "say": "Zaak 4: wat is duurder, één dag kijken of één jaar verkeerd? Een verkeerde keuze kan een jaar kosten. Op hbo of universiteit: € 2.771 collegegeld per jaar.",
-     "mark": ""
-    },
-    {
      "id": "Z2",
      "say": "Gok eerst. Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest ze? Eén vinger: een meeloopdag. Twee vingers: een open dag.",
      "mark": "gok"
     },
     {
      "id": "Z3",
-     "say": "Het is één.",
+     "say": "Het is één. Koos je 2? Op een open dag kijk je rond. Je volgt geen gewone les.",
      "mark": "antwoord"
     },
     {
      "id": "Z4",
-     "say": "Er zijn drie manieren. Open dag: de hele school is open. Je kijkt breed rond. Meeloopdag: je loopt meestal een gewone lesdag mee met een student. Proefstuderen: een minicollege en een opdracht, met andere scholieren. Geen gewone les. Lina wil de echte lessen zien: een meeloopdag.",
+     "say": "Drie manieren. Open dag: de hele school is open. Je kijkt breed rond. Meeloopdag: je loopt meestal een gewone lesdag mee met een student. Proefstuderen: een minicollege en een opdracht, met andere scholieren. Geen gewone les.",
      "mark": ""
     },
     {
@@ -550,7 +535,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z8",
-     "say": "Jullie missie: help vier leerlingen een dag kiezen. Beantwoord dan zes vragen. Open zaak 4.",
+     "say": "Jullie missie: vier studenten hebben spijt. Welke dag had dat voorkomen?",
      "mark": "missie"
     }
    ]
@@ -606,7 +591,18 @@ window.E18_BORD = {
    false
   ]
  ],
- "debriefClose": "Welke datum geldt voor jou? Dat zoek je zo meteen echt uit.",
+ "debriefReserve": [
+  [
+   "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
+   "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
+   true
+  ],
+  [
+   "Met havo kun je later soms toch naar de universiteit.",
+   "Klopt. Via het hbo en de propedeuse kan het soms, vaak met extra vakken.",
+   true
+  ]
+ ],
  "after": {
   "kastSec": 119,
   "kastHalfSec": 119,
@@ -620,20 +616,23 @@ window.E18_BORD = {
  "laat": {
   "telVanaf": 120,
   "kort4Vanaf": 300,
-  "kort4Sec": 90,
+  "kort4Sec": 75,
   "bergVanaf": 120,
-  "doeMin": 150,
-  "doeVol": 240,
-  "doe2": 190,
-  "stelSec": 52
+  "stap2": 210,
+  "stap1": 150,
+  "stelSec": 52,
+  "wisselVanaf": 190,
+  "laatVol": 360,
+  "laatSec": 90,
+  "laatKort": 60
  },
  "berg": {
-  "perPair": 8,
+  "perPair": 10,
   "slot": 2,
   "last": 3,
-  "bossMin": 5,
   "pairs": 12,
-  "maxSec": 60,
+  "tijd": 2,
+  "hand": 1,
   "name": "De Papierberg"
  },
  "pauze": "Pauze. De klok op de laptops loopt door. Ga verder met P.",
@@ -686,6 +685,340 @@ window.E18_BORD = {
  },
  "sprintSec": 30,
  "slip": "Mijn volgende stap",
+ "kai": {
+  "saldo": 500,
+  "voet": "Kai, de berichten en het saldo zijn verzonnen. De regels zijn echt.",
+  "stem": {
+   "file": "",
+   "at": []
+  },
+  "scenes": [
+   {
+    "k": "kai",
+    "sec": 8,
+    "groot": "Kai is net 18.",
+    "zin": "Op de rekening staat 500 euro. Vandaag kiezen jullie voor Kai."
+   },
+   {
+    "k": "msg",
+    "n": 1,
+    "lees": 5,
+    "stem": 5,
+    "uit": 6,
+    "van": "Onbekend nummer",
+    "app": "sms",
+    "kort": "Pakket",
+    "tekst": "Je pakket wacht. Betaal € 1,95 via deze link.",
+    "vraag": "Betalen?",
+    "goed": 2,
+    "weg": 240,
+    "kop": "Nep.",
+    "zin": "Wie hier betaalt, kan een oplichter toegang geven tot de rekening.",
+    "kern": "nep"
+   },
+   {
+    "k": "msg",
+    "n": 2,
+    "lees": 5,
+    "stem": 5,
+    "uit": 6,
+    "van": "Vriend van een vriend",
+    "app": "chat",
+    "kort": "Jouw rekening",
+    "tekst": "Mag er € 1.000 via jouw rekening? Jij houdt € 100.",
+    "vraag": "Doen?",
+    "goed": 2,
+    "weg": 1000,
+    "kop": "Dan ben je geldezel.",
+    "zin": "Dat is strafbaar. En ze kunnen het gestolen geld van jou terugeisen.",
+    "kern": "strafbaar"
+   },
+   {
+    "k": "msg",
+    "n": 3,
+    "lees": 5,
+    "stem": 5,
+    "uit": 6,
+    "van": "Thuis",
+    "app": "chat",
+    "kort": "Je DigiD",
+    "tekst": "Geef me je DigiD. Dan regel ik alles even voor je.",
+    "vraag": "Geven?",
+    "goed": 2,
+    "weg": 0,
+    "kop": "Zelfs thuis niet.",
+    "zin": "Je DigiD geef je aan niemand. Iemand machtigen kan wel.",
+    "kern": "geef je niet"
+   },
+   {
+    "k": "msg",
+    "n": 4,
+    "lees": 5,
+    "stem": 5,
+    "uit": 6,
+    "van": "Sportschool (Kai sport daar)",
+    "app": "brief",
+    "kort": "Rekening",
+    "tekst": "U vergat € 25. Betaal binnen 14 dagen.",
+    "vraag": "Betalen?",
+    "goed": 1,
+    "weg": 65,
+    "betaal": 25,
+    "kop": "Ja. Deze is echt.",
+    "zin": "Je hebt 14 dagen. Daarna mag er 40 euro bij. Dan is 25 opeens 65.",
+    "kern": "betaal je"
+   },
+   {
+    "k": "saldo",
+    "sec": 8,
+    "groot": "Dit waren er vier.",
+    "zin": "En op het bureau van de decaan ligt een hele berg."
+   },
+   {
+    "k": "berg",
+    "sec": 13,
+    "groot": "Vandaag krijgen jullie hem klein.",
+    "zin": "Jullie zijn vandaag de decaan. Vier zaken, vier sloten, één kast."
+   },
+   {
+    "k": "doel",
+    "sec": 13,
+    "groot": "Let op drie dingen.",
+    "zin": "Straks krijgt Kai nieuwe berichten. Dan telt jullie keuze echt.",
+    "doelen": [
+     "Waar brengt|mijn diploma me?",
+     "Wat is|mijn datum?",
+     "Wat is mijn|eerste stap?"
+    ]
+   },
+   {
+    "k": "open",
+    "sec": 8,
+    "groot": "Schermen open!",
+    "zin": "Eerst een paar korte vragen. Wat weten jullie al?"
+   }
+  ]
+ },
+ "prijs": {
+  "bodSec": 12,
+  "uitSec": 5,
+  "voet": "De leerlingen zijn verzonnen. De bedragen zijn echt (2026 tot 2028).",
+  "roep": "Roep jullie bod!",
+  "grens": "tussen € 0 en € 5.000",
+  "rail": "Op het spel",
+  "gered": "Gered voor wie het slot zelf opende",
+  "zaken": [
+   {
+    "titel": "De routekaart",
+    "vraag": "Lina kiest een route die met haar diploma niet kan. Hoeveel tijd kan dat kosten?",
+    "keuzes": [
+     "een week",
+     "een maand",
+     "een jaar"
+    ],
+    "goed": 2,
+    "kaartje": "1 jaar",
+    "uit": "Dat kan een jaar zijn. In september kan ze dan niet beginnen."
+   },
+   {
+    "titel": "Het archief",
+    "vraag": "Fenna (van de havo, op kamers) stopt pas op 1 juli 2027. Hoeveel basisbeurs moet ze misschien terugbetalen?",
+    "bod": [
+     0,
+     5000
+    ],
+    "kaartje": "€ 3.309",
+    "uit": "Tien maanden basisbeurs. Pas met een diploma binnen tien jaar is het toch een gift."
+   },
+   {
+    "titel": "De deadlines",
+    "vraag": "Ravi wil Fysiotherapie, met een vast aantal plekken. Hij mist de laatste dag. Hoe lang moet hij wachten?",
+    "keuzes": [
+     "een week",
+     "een maand",
+     "een jaar"
+    ],
+    "goed": 2,
+    "kaartje": "1 jaar",
+    "uit": "Een jaar. Hij kan weer aanmelden vanaf 1 oktober, voor het jaar daarna."
+   },
+   {
+    "titel": "De spijtbalie",
+    "vraag": "Vier studenten kozen zonder te kijken. Wat kost één verkeerd jaar aan collegegeld?",
+    "bod": [
+     0,
+     5000
+    ],
+    "kaartje": "€ 2.771 + 1 jaar",
+    "uit": "Per student (2027-2028). En een jaar van hun leven."
+   }
+  ]
+ },
+ "klasronde": {
+  "leesSec": 10,
+  "uitSec": 5,
+  "reactieMs": 250,
+  "saldo": 500,
+  "foutKost": 100,
+  "autoSec": 30,
+  "handSec": 20,
+  "start": {
+   "kop": "Kai heeft post. Vijf berichten.",
+   "zin": "Vinger boven de knop. Op NU tikt iedereen tegelijk.",
+   "knop": "NU",
+   "laat": "Te laat? Tik het nummer aan zodra het op het bord komt."
+  },
+  "klap": "Goed? Eén klap op tafel!",
+  "vragen": [
+   {
+    "van": "DUO, per mail",
+    "app": "brief",
+    "tekst": "Je beurs stopt vandaag. Log snel in via deze link.",
+    "a": 2,
+    "zin": "DUO zet nooit een link om in te loggen in een mail."
+   },
+   {
+    "van": "Klasgenoot",
+    "app": "chat",
+    "tekst": "Stop je met je studie? Zet je ov dan ook zelf stop, bij een ophaalautomaat.",
+    "a": 1,
+    "zin": "Reis je toch door? Dan betaal je bijna 100 euro per halve maand (2026)."
+   },
+   {
+    "van": "Mentor, 20 maart",
+    "app": "chat",
+    "tekst": "Wil je naar het mbo? Meld je nu aan bij de school zelf.",
+    "a": 1,
+    "zin": "Mbo: uiterlijk 1 april, bij de mbo-school zelf."
+   },
+   {
+    "van": "Huisgenoot, 25 januari",
+    "app": "chat",
+    "tekst": "Van de havo, stoppen in jaar 1? Slaap er nog een maandje over.",
+    "a": 2,
+    "zin": "Van de havo: stop vóór 1 februari, dan kan de beurs een gift worden."
+   },
+   {
+    "van": "Onbekend nummer",
+    "app": "sms",
+    "tekst": "Mag er € 200 via jouw rekening? Jij houdt € 20.",
+    "a": 2,
+    "zin": "Zelfde truc als aan het begin. Strafbaar, en ze kunnen het geld terugeisen."
+   }
+  ],
+  "slot": {
+   "kop": "Hand op: wie had er vier of vijf goed?",
+   "zin": "Elke hand is een klap. Daarna slaan we samen, op drie."
+  },
+  "laptopSlot": "Kai houdt € {saldo} over. {goed} van de 5 goed."
+ },
+ "bordbaas": {
+  "kop": "Eindbaas: elk goed antwoord helpt een leerling",
+  "tekst": [
+   [
+    400,
+    "Lees eerst. Tik dan pas."
+   ],
+   [
+    185,
+    "Rechts leest voor. Links tikt."
+   ],
+   [
+    150,
+    "Twijfel? Vraag elkaar: waarom?"
+   ],
+   [
+    120,
+    "Nog twee minuten. De kast loopt vol."
+   ],
+   [
+    90,
+    "Fout? Kijk waarom. En door."
+   ],
+   [
+    60,
+    "Nog één minuut. Houd vol!"
+   ],
+   [
+    30,
+    "Eindsprint! Goede antwoorden tellen dubbel."
+   ]
+  ]
+ },
+ "vankai": {
+  "startSec": 15,
+  "wisselSec": 8,
+  "telefoon": "?stap=1",
+  "start": {
+   "kop": "Kai is klaar. Nu jij.",
+   "zin": "Zet één echte stap. Voor jezelf, niet voor Kai."
+  },
+  "kop": "Zet jouw echte stap",
+  "wie": [
+   [
+    "Laptop",
+    "kaart staat open"
+   ],
+   [
+    "Eigen telefoon",
+    "scan de code"
+   ],
+   [
+    "Of papier",
+    "je strookje"
+   ]
+  ],
+  "stappen": [
+   "Kies je route",
+   "Zoek je datum",
+   "Zet je stap"
+  ],
+  "wissel": {
+   "kop": "Wissel!",
+   "zin": "Zat je op papier? Nu jij op de laptop."
+  },
+  "tekst": [
+   [
+    999,
+    "Tegelijk: één op de laptop, één op de telefoon of op papier."
+   ],
+   [
+    235,
+    "Weet je het nog niet? Zoek een open dag. Dat is ook een echte stap."
+   ],
+   [
+    190,
+    "Al gedaan? Help je maatje. Of bedenk wie je thuis iets vraagt."
+   ],
+   [
+    140,
+    "Had je een telefoon? Ga gewoon door."
+   ],
+   [
+    90,
+    "Kies een dag. Schrijf hem ook op je strookje."
+   ],
+   [
+    30,
+    "Nog een halve minuut. Staat er een dag op?"
+   ]
+  ]
+ },
+ "laatzien": {
+  "handVanaf": 20,
+  "uitVanaf": 45,
+  "slotVanaf": 60,
+  "kop": "Laat zien",
+  "zin": "Laat je kaart aan je maatje zien. Kijk naar één ding: staat er een dag op?",
+  "hand": "Hand op: staat er een dag op jouw kaart?",
+  "handzin": "Een dag op de telefoon of op papier telt ook.",
+  "uit": "{h} van {t} hebben een dag.",
+  "alle": "Allemaal een dag!",
+  "leeg": "Een dag erop? Dan staat je stap klaar.",
+  "map": "De laatste map is van jou. Schrijf je naam op je papier.",
+  "slot": "Jouw stap. Jouw dag.",
+  "slotzin": "Laat je kaart thuis zien."
+ },
  "rooms": [
   "De routekaart",
   "Het archief",

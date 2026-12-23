@@ -13,7 +13,9 @@ Een andere lesstructuur voor Route 18: per zaak eerst een klasbriefing van ongev
 | `route-18-cycli/docent-a4.pdf` (en `.html`) | De docent-A4: klaarzetten in minder dan 10 minuten (met "geluid via het bord werkt"), minuut voor minuut, toetsen, als het anders loopt, de vier stellingen |
 | `route-18-cycli/voorleesscript.html` (en `.pdf`) | Het script van de vier briefings om voor te lezen (zonder geluid of video) |
 
-Minuutplan van 1.1 (`route-18-cycli/bord-data.js`): intro 0:00, inloggen 2:00, startcheck 4:00, briefing 1 6:00, missie 1 7:40, briefing 2 11:25, missie 2 13:17, briefing 3 17:32, missie 3 19:09, briefing 4 22:34, missie 4 23:59, archiefkast 26:59, eindcheck 28:58, eindbaas 30:58, eindscherm 33:29, klas tegen de Papierberg 35:00, nabespreken 36:00, Doe het nu 41:00, einde 45:00.
+Minuutplan van 1.2 (`cycli.plan` in de lesdata, `route-18-cycli/bord-data.js`): Kai is net 18 0:00, inloggen 2:00, startcheck 4:00, briefing 1 6:00, missie 1 7:32, briefing 2 11:15, missie 2 12:59, nepmail 16:49, briefing 3 17:22, missie 3 18:50, briefing 4 21:53, missie 4 23:13, archiefkast 25:58, eindcheck 27:57, eindbaas 29:57, klasronde 33:30, feedback 35:15, nabespreken (twee stellingen) 36:00, Van Kai naar jou 38:30, Laat zien 43:30, einde 45:00. Vanaf de archiefkast loopt het bord vanzelf, behalve de start van de klasronde en de stellingen.
+
+Nieuwe blokken in `lesdata/cycli.json` voor het bord: `plan` (alle tijden), `kai` (opening), `prijs` (prijskaartje per zaak), `klasronde` (ook voor de laptop), `bordbaas` (het bord tijdens de eindbaas), `vankai` en `laatzien`. Een stem bij de opening: zet het geluidsbestand in `route-18-cycli/` en vul `kai.stem.file` en `kai.stem.at` (starttijd van de 9 beelden); zonder bestand loopt de eigen klok.
 
 ## Bronnen en bouw
 
@@ -51,7 +53,8 @@ Serveer de root van de repo (`python3 -m http.server 8766 --bind 127.0.0.1`), da
 
 - `node tools/structuur-proef/test/run-missies.mjs <map>`: rookproef van de vier missies (muis, toetsenbord, telefoon 360 px, tijd op, herladen, minder beweging, Terugkijken, axe-core, vorm van de events, alleen eigen bestanden; sinds 20 december 2026 ook J startcode, M wacht van 15 s op de echte klok, N klascode, O typefouten en vraag bij overslaan, P herladen op het eindscherm (echte klok), K Tijd! naar de eindcheck en einde eindbaas, L nepmail voor iedereen, S schuif op 360 px).
 - `node tools/structuur-proef/test/run-les.mjs <map> [sterk zwak sterk-dec zwak-dec]`: de hele les met een tijdmodel op de nepklok, tegen het 45-minutenplan; schrijft ook `events.csv` voor `tools/e18_analyse.py`.
-- `node tools/structuur-proef/test/run-bord.mjs <map>`: het klasbord op 1920x1080 door alle fasen, in Voorlezen, met de startcodes (gelijk aan de lespagina), de kast die vanzelf naar de eindcheck gaat, de stellingen (twee kloppen) en de waarschuwing bij een zelf geladen conceptvideo.
+- `node tools/structuur-proef/test/run-bord.mjs <map> [K1 K2 K3 K12 les]`: het klasbord. `les` speelt de hele les op 1920x1080; K1 (opening), K2 (prijskaartje en uitleg bij de foute gok), K3 (eindbaas en klasronde) en K12 (twee stellingen, Van Kai naar jou, Laat zien) kijken naar elk scherm op 1366x768 en 1920x1080, met en zonder toetsen, terug, herladen en minder beweging (`bord-delen.mjs`).
+- `node tools/structuur-proef/test/run-klasronde.mjs <map>`: een bord en zeven laptops zonder verbinding: staat overal hetzelfde bericht?
 - `node tools/structuur-proef/test/run-v11.mjs <map> [Q R T]`: de nieuwe delen van 1.1: Doe het nu met agendabestand en QR-code, stap 1 van het eindscherm, de eindsprint en het geluid.
 - `node tools/structuur-proef/test/run-missie.mjs <map>`: het eerste prototype van missie 1 (`missie/`, los van de les).
 
