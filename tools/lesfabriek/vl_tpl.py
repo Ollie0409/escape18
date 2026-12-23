@@ -28,7 +28,7 @@ page gets its own template: a copy of route-18.html.tpl with
   - the teacher's quick start links to leerkrachtenblad.pdf of the lesson (there is no spelleiderskaart or printpakket for Flanders).
 The existing templates are never edited, so no Dutch lesson changes. Run it again after a change to route-18.html.tpl, then
 make.py build vl-klaar-voor-18 vl-verzekerd vl-studentenjob (all three Flemish demos use this template) and vl_leerkrachtenblad.py for each."""
-import os, re, subprocess, sys
+import base64, hashlib, os, re, subprocess, sys
 
 F = os.path.dirname(os.path.abspath(__file__))
 SRC = f'{F}/src/engine/route-18.html.tpl'
@@ -40,6 +40,7 @@ VL = r"""  // vl-klaar-voor-18 (vl_tpl.py): Flemish texts for a page that sends 
     consentChoice: 'Deze les stuurt niets: geen antwoorden en geen namen.', consent: '', privacyMore: 'Privacy (concept)',
     shareNoConfig: 'Deze Vlaamse demoles stuurt niets: geen antwoorden, geen namen en geen feedback. Er zijn geen accounts en geen cookies.',
     sendNoConfig: 'Deze demoles stuurt niets. Het formulier staat daarom uit. Mail uw feedback aan het adres op het leerkrachtenblad.',
+    teacherHint: 'Leerkracht? Open de leerkrachtenlink uit het leerkrachtenblad.',
     pfbNote: 'Er wordt niets verstuurd. Vertel je leerkracht wat je ervan vond.',
     vsResNone: 'Deze les stuurt niets. Er zijn dus geen klasresultaten. Tel met handopsteken.',
     wishes: { zorgverzekering: 'Mutualiteit en hospitalisatieverzekering', abonnementen: 'Abonnementen en kleine lettertjes', verzekeringen: 'Andere verzekeringen, zoals de familiale', belasting: 'Belastingen en MyMinfin', budget: 'Rondkomen met je geld', anders: 'Iets anders',
@@ -116,6 +117,11 @@ CODE = [
     ("{ d: g.when.txt, n: g.next.txt }) : g.when.txt)}</p>` : '';", "{ d: g.when.txt, n: g.next.txt }) : g.when.txt)}</p>`\n      : tr.done && (X.card || {})[tr.route] ? `<p class=\"v13-card-x\" id=\"v13cardx\">${esc(X.cardDate || '')}: ${esc(X.card[tr.route])}</p>` : '';", 1),
     ("add('plan', '../pilotpakket/route-18-spelleiderskaart.pdf', t('v13QsCard')); add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));",
      "add('plan', 'leerkrachtenblad.pdf', t('v13QsCard'));", 1),
+    # long Flemish titles (Je studentenjob): one word per line, no break in the middle, inside the rank card
+    (".esc-title{font:800 clamp(38px,6.5vw,80px)/.95 var(--display);font-stretch:118%;letter-spacing:-.01em;hyphens:auto;", ".esc-title{font:800 clamp(34px,6vw,72px)/.95 var(--display);font-stretch:118%;letter-spacing:-.01em;hyphens:manual;", 1),
+    (".esc-rank-title{font:800 clamp(30px,4.4vw,40px)/1 var(--display);", ".esc-rank-title{font:800 clamp(22px,3vw,30px)/1.05 var(--display);", 1),
+    # no class strip in Flanders: that is a paper of the Dutch pilot
+    ("    const strook = L.check && A && Z ? `<p class=\"note\" id=\"strook\">", "    const strook = false ? `<p class=\"note\" id=\"strook\">", 1),
 ]
 
 
@@ -130,6 +136,10 @@ def main(argv):
         c = s.count(old)
         assert c == n, f'{c}x (want {n}): {old[:90]!r}'
         s = s.replace(old, new)
+    # the CSP lists the sha256 of every inline <style>: set it again after the changed rules
+    hashes = ["'sha256-" + base64.b64encode(hashlib.sha256(x.encode('utf-8')).digest()).decode() + "'" for x in re.findall(r'<style>(.*?)</style>', s, re.S)]
+    m = re.search(r'(<meta http-equiv="Content-Security-Policy" content="[^"]*?style-src )([^;"]*)', s)
+    s = s[:m.start(2)] + ' '.join([v for v in m.group(2).split() if not v.startswith("'sha256-")] + hashes) + s[m.end(2):]
     assert not any(x in VL + VL_HELP + VL12 + VL13 for x in ('\u2014', '\u2013')), 'dash in the Flemish texts'
     open(OUT, 'w', encoding='utf-8', newline='').write(s)
     print(f'{OUT}: {len(CODE)} changes')

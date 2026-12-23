@@ -755,7 +755,7 @@
     }
    },
    "teacherNote": "Heeft een leerling geen contract gekregen? Maak er geen klasgesprek van. Verwijs na de les naar het Toezicht op de Sociale Wetten of een vakbond.",
-   "teacherDetail": "FOD Werkgelegenheid, Arbeid en Sociaal Overleg (gelezen 23 december 2026): \"De studentenovereenkomst moet steeds voor een bepaalde duur en schriftelijk worden opgesteld in twee exemplaren: één voor de werkgever en één voor de student. Zij moet (...) ondertekend [worden] uiterlijk op het ogenblik van de indiensttreding.\" \"De drie eerste werkdagen van het werkrooster (...) worden beschouwd als proefperiode.\" Opzegging: tot en met 1 maand in dienst 1 dag door de student en 3 dagen door de werkgever; langer dan 1 maand 3 dagen en 7 dagen; \"De opzeggingstermijn begint dus te lopen de maandag volgend op de week waarin de opzeggingstermijn werd betekend.\" Zonder schriftelijke overeenkomst mag de student op elk moment stoppen zonder opzegtermijn. Een minderjarige mag zelf tekenen, tenzij de ouders zich verzetten. De volledige lijst van verplichte vermeldingen staat op de site van de FOD. Klacht of vraag: Toezicht op de Sociale Wetten, info.tsw@werk.belgie.be.",
+   "teacherDetail": "FOD Werkgelegenheid, Arbeid en Sociaal Overleg (gelezen 23 december 2026): \"De studentenovereenkomst moet steeds voor een bepaalde duur en schriftelijk worden opgesteld in twee exemplaren: één voor de werkgever en één voor de student. Zij moet (...) ondertekend [worden] uiterlijk op het ogenblik van de indiensttreding.\" \"De drie eerste werkdagen van het werkrooster (...) worden beschouwd als proefperiode.\" Opzegging: tot en met 1 maand in dienst 1 dag door de student en 3 dagen door de werkgever; langer dan 1 maand 3 dagen en 7 dagen; \"De opzeggingstermijn begint dus te lopen de maandag volgend op de week waarin de opzeggingstermijn werd betekend.\" Zonder schriftelijke overeenkomst mag de student op elk moment stoppen zonder opzegtermijn. Een minderjarige mag zelf tekenen, tenzij de ouders zich verzetten. De volledige lijst van verplichte vermeldingen staat op de site van de FOD. Klacht of vraag: Toezicht op de Sociale Wetten (adressen op werk.belgie.be).",
    "discuss": [
     "Waarom moet je loon al in het contract staan voor je begint?"
    ],
@@ -1114,20 +1114,20 @@
      "docs": [
       "loon"
      ],
-     "prompt": "Wat geldt voor elke vriend, voor het loon van 2026?",
-     "task": "Vergelijk elk bedrag met regel 2 en 3.",
+     "prompt": "Wie betaalt belastingen door het loon van 2026?",
+     "task": "Vergelijk elk bedrag met regel 2 en 3. Betalen de ouders meer? Kies dan Ook ouders.",
      "buckets": [
       [
        "geen",
-       "Geen belastingen"
+       "Niemand"
       ],
       [
        "zelf",
-       "Zelf belastingen, nog ten laste"
+       "Alleen zelf"
       ],
       [
        "niet",
-       "Niet meer ten laste"
+       "Ook ouders"
       ]
      ],
      "items": [
@@ -1162,12 +1162,12 @@
      },
      "retry": "Er zijn twee grenzen. Boven welke grens zit elk bedrag?",
      "hint": "Boven € 15.971,43 betaal je zelf. Boven € 22.385 merken je ouders het ook.",
-     "explain": "Tibo en Jules blijven onder de eerste grens. Amira zit tussen de twee grenzen. Kaat zit boven de tweede.",
+     "explain": "Tibo en Jules blijven onder de eerste grens. Amira zit tussen de twee grenzen. Kaat zit boven de tweede: ze is niet meer ten laste.",
      "sources": [
       "sawUren"
      ],
      "consequence": "De ouders van Kaat krijgen een hogere rekening die niemand verwachtte.",
-     "sheet": "Geen belastingen: Tibo, Jules. Zelf, nog ten laste: Amira. Niet meer ten laste: Kaat.",
+     "sheet": "Niemand: Tibo, Jules. Alleen zelf: Amira. Ook ouders: Kaat (niet meer ten laste).",
      "level": 1
     },
     {
@@ -1533,7 +1533,7 @@
     [
      "4",
      "Wie betaalt belastingen?",
-     "Geen belastingen: Tibo, Jules. Zelf, nog ten laste: Amira. Niet meer ten laste: Kaat."
+     "Niemand: Tibo, Jules. Alleen zelf: Amira. Ook ouders: Kaat (niet meer ten laste)."
     ],
     [
      "4",

@@ -84,7 +84,7 @@ test('vl-klaar-voor-18: a pair plays prologue, cases, cabinet 3861, end check an
   await p.goto(t.link);
   const L = await lessonData(p);
   expect(L.slug).toBe(SLUG);
-  const seen = await playLesson(p, L, { feedback: true, boss: 'play', bossOpts: { stay: false } });
+  const seen = await playLesson(p, L, { boss: 'play', bossOpts: { stay: false } }); // v1.3: ends on step 1 (nothing can be sent)
   for (const v of ['pro', 'intro', 'recall', 'q', 'lock', 'boss', 'win']) expect(seen, v).toContain(v);
   expect(seen.filter(v => v === 'recall')).toHaveLength(3);
   await expect(p.locator('#app')).toContainText('Eindbaas: het spreekuur');

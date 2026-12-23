@@ -78,7 +78,7 @@ test('vl-studentenjob: wrong first with hints, a number with a comma, bonus puzz
 
 test('vl-studentenjob: leerkrachtenblad.pdf belongs to this build and has placeholders; privacy page is a concept', async () => {
   const t = execFileSync('pdftotext', ['-q', path.join(REPO, SLUG, 'leerkrachtenblad.pdf'), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
-  for (const s of ['Leerkrachtenblad', 'Je studentenjob', '3284', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'eindterm 11.03', 'loon van 2026']) expect(t, s).toContain(s);
+  expect(t).toMatch(/leerkrachtenblad/i); for (const s of ['Je studentenjob', '3284', '23 december 2026', '[projectmailadres]', '[naam stichting]', 'eindterm 11.03', 'loon van 2026']) expect(t, s).toContain(s);
   expect(t).toContain('Les-build ' + JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'))[SLUG].build);
   expect(t.toLowerCase()).not.toMatch(/docent/); expect(t).not.toMatch(/ollie|runge/i);
   const priv = fs.readFileSync(path.join(REPO, SLUG, 'privacy.html'), 'utf8'); for (const s of ['<meta name="robots" content="noindex">', 'Concept', '[naam stichting]', 'Je studentenjob', 'Jouw plan']) expect(priv, s).toContain(s);
