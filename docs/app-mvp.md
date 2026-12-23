@@ -113,6 +113,10 @@ E18_APP_ECHT=<uitvoermap> npx playwright test specs/opgeregeld.spec.mjs   # plus
 De losse testversie is voor de maker en een begeleider. Hij doet geen enkel verzoek (`connect-src 'none'`), opent officiële sites in een nieuw
 tabblad, en laat de links naar de lessen weg. Mag de browser niets bewaren, dan onthoudt hij alles tot je hem sluit.
 
+Testuitslag op 23 december 2026: 41 unittests groen met de echte inhoud, 114 van 18 Hulp groen, 62 van 62 browsertests in Chromium en 44 van 44
+`@cross`-tests in Firefox en WebKit (inhoud uit `18hulp-inhoud-v42`, zoals die toen was). Daarin: axe zonder schendingen op alle schermen en vellen
+in licht en donker, 320 en 360 px, minder beweging, offline via de service worker, en de losse testversie via `file://` en in een afgeschermd frame.
+
 ## Bewust niet gedaan (niet besloten of buiten deze fase)
 
 - Geen naam, domein, host of accounts (besluit 1). Geen drager of stichting genoemd (besluit 5). Niets tellen (besluit 3). Geen uitgaven.
@@ -132,7 +136,7 @@ tabblad, en laat de links naar de lessen weg. Mag de browser niets bewaren, dan 
 Op 19 december 2026 noemen DUO en de Belastingdienst nog geen bedragen voor 2027 (gelezen: ov-schuld en verrekening "in 2026",
 aanmaningskosten DUO 9 euro, CJIB 9 euro administratiekosten, rente toeslagen 4,3 procent sinds 1 januari 2026, aangifte vanaf 58 en
 19 euro, verzuimboete 469 euro, boete BRP tot 325 euro). Dit kan dus pas in januari 2027. `python3 tools/app_build.py --inhoud <map>
---concept --testperiode 2027-03-01:2027-03-31` noemt nu 36 punten (A15); de build met echte inhoud faalt vanaf 1 januari 2027 ook
+--concept --testperiode 2027-03-01:2027-03-31` noemt op 23 december 36 punten (A15); de build met echte inhoud faalt vanaf 1 januari 2027 ook
 zonder testperiode (P08), tot dit gedaan is:
 
 | Bestand (echte inhoud) | Wat opnieuw lezen voor 2027 | Nu geldig tot |
