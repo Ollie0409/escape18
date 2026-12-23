@@ -166,27 +166,6 @@
     if (k === 'next' && w && w.on) { w.hold = false; w.last = null; w.it = rijMake(w.it); render('#cyrijq', true); return inView('#cyrijq'); }
     if (k === 'stop' && w) { w.on = false; w.hold = false; if (S.view === 'mis') { run().cy.ph = 'open'; return render('#cyh2'); } render('#v13endh'); } });
   document.addEventListener('keydown', e => { if (!rijOn() || S.run.wr.hold || e.ctrlKey || e.metaKey || e.altKey || !/^[1-5]$/.test(e.key)) return; const it = S.run.wr.it, x = (it.kort ? RIJ.kort.answers : RIJ.answers)[Number(e.key) - 1]; if (x) { e.preventDefault(); rijAns(x[0]); } });
-  // ----- E1: read aloud and two words explained. Read aloud uses a Dutch voice that is on the device itself (localService), as in Leeshulp of the engine: never a
-  // voice service on the internet. Without such a voice there is no button. One button per card, in the same place; a second tap stops it. -----
-  let cyVoice = null, cySaying = false; const cySyn = () => window.speechSynthesis;
-  function cyVoices() { try { const v = cySyn() ? cySyn().getVoices() : []; cyVoice = v.find(x => /^nl/i.test(x.lang) && x.localService) || null; } catch (e) { cyVoice = null; } document.querySelectorAll('.cy-say').forEach(b => { b.hidden = !cyVoice; }); }
-  function cySayStop() { if (!cySaying) return; cySaying = false; try { cySyn().cancel(); } catch (e) { /* no speech here */ } document.querySelectorAll('.cy-say').forEach(b => { b.textContent = CYS.say; b.setAttribute('aria-pressed', 'false'); }); }
-  function cySayText() { // the first card of a task: the whole task; a next card: only that card and its choices
-    const box = app.querySelector('.cy-mis'); if (!box) return ''; const c = run().cy, St = c.ph === 'step' || c.ph === 'turbo' ? cyStep() : null, s = St ? cyS(St.id) : null, deck = box.querySelector('.vf'), only = deck && s && s.i > 0, out = [], took = [];
-    (only ? deck : box).querySelectorAll('h2,h3,p,li,.cy-opt,.cy-line,.vf-b,.cy-kb,.vl-card,[id^="cylc-"]').forEach(el => { if (el.closest('.cy-tools:not(.words),.cy-steps,.vf-hint,[aria-hidden="true"],.sr,.note') || !el.getClientRects().length || took.some(x => x.contains(el))) return; const b = el.closest('button'); if (b && b !== el && !el.matches('.cy-lt')) return; took.push(el);
-      const k = el.cloneNode(true); k.querySelectorAll('[aria-hidden="true"],.sr').forEach(x => x.remove()); const x = (k.textContent || '').replace(/\s+/g, ' ').trim(); if (x) out.push(/[.!?:]$/.test(x) ? x : x + '.'); });
-    return out.join(' ');
-  }
-  function cySay() {
-    if (cySaying) return cySayStop(); const x = cyVoice ? cySayText() : ''; if (!x) return; const P = x.match(/[^.!?]+[.!?]*\s*/g) || [x]; cySyn().cancel(); cySaying = true;
-    document.querySelectorAll('.cy-say').forEach(b => { b.textContent = CYS.sayStop; b.setAttribute('aria-pressed', 'true'); });
-    P.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p.trim()); u.voice = cyVoice; u.lang = cyVoice.lang; u.rate = .95; if (i === P.length - 1) u.onend = u.onerror = cySayStop; cySyn().speak(u); });
-  }
-  function cyTools(c, body) {
-    if (c.ph === 'open' || c.ph === 'half' || c.ph === 'clue') return ''; const W = XC.woorden || {}, txt = String(body).replace(/<[^>]+>/g, ' '), ws = Object.keys(W).filter(k => k[0] !== '_' && new RegExp(k, 'i').test(txt)), on = ws.includes(c.word) ? c.word : '';
-    return `<div class="cy-tools"><button type="button" class="btn ghost small cy-say" data-cy="say" aria-pressed="false"${cyVoice ? '' : ' hidden'}>${esc(CYS.say)}</button>${ws.map(k => `<button type="button" class="btn ghost small" data-cy="word" data-v="${esc(k)}" aria-expanded="${k === on}">${esc(CYS.word(k))}</button>`).join('')}</div>${on ? `<p class="cy-wordx" id="cywordx" role="status"><b>${esc(on)}:</b> ${esc(W[on])}</p>` : ''}`;
-  }
-  if (CY && window.speechSynthesis) { cyVoices(); try { cySyn().addEventListener('voiceschanged', cyVoices); } catch (e) { cySyn().onvoiceschanged = cyVoices; } setTimeout(cyVoices, 1500); window.addEventListener('pagehide', cySayStop); }
   // C3: the teacher's one button for sound on the laptops stands on the board (Klaarzetten). It puts geluid=1 in the QR code and the link: then the sounds of
   // this page start on. The pair can still switch them off with Geluid. Without it: off, as before.
   if (CY && params.get('geluid') === '1') v13SndOn = true;
@@ -195,5 +174,5 @@
     return `<section class="t-card cy-tclock" id="cytclock" aria-labelledby="cytclockh"><h2 id="cytclockh">${esc(CYS.tClockH)}</h2>${CYS.tClockText.map(x => `<p>${esc(x)}</p>`).join('')}
       ${T.code && T.share === true ? `<div class="row"><button class="btn ghost" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${esc(T.stopped ? CYS.tResUndo : CYS.tResBtn)}</button></div>` : ''}</section>`;
   }
-  if (CY) window.E18_CYCLI11 = Object.freeze({ doe: () => JSON.parse(JSON.stringify((S.run && S.run.doe) || null)), info: a => { const f = DOE && doeInfo(a); return f && { tr: f.tr, kind: f.kind, past: f.past, when: f.when.txt, cal: f.cal ? v13Iso(f.cal.dt) : null }; }, ics: a => DOE ? cyIcs(Object.assign({}, a)) : null, rij: () => S.run && S.run.wr && S.run.wr.it ? S.run.wr.it.a : null, voice: () => !!cyVoice, sayText: () => cySayText(), klasOk: k => cyKlasOk(k), makeKlas: nee => cyMakeKlas(nee ? LOG.newNoLogCode : LOG.newClassCode), snd: () => v13SndOn, seq: () => BS && BS.seq ? BS.seq.map(x => [x.type, x.id || '']) : null, dbl: () => v13Dbl(), helped: () => { const e = document.querySelector('#cyhelp b'); return e ? Number(e.textContent) : null; } }); // tests only; nothing is sent
+  if (CY) window.E18_CYCLI11 = Object.freeze({ doe: () => JSON.parse(JSON.stringify((S.run && S.run.doe) || null)), info: a => { const f = DOE && doeInfo(a); return f && { tr: f.tr, kind: f.kind, past: f.past, when: f.when.txt, cal: f.cal ? v13Iso(f.cal.dt) : null }; }, ics: a => DOE ? cyIcs(Object.assign({}, a)) : null, rij: () => S.run && S.run.wr && S.run.wr.it ? S.run.wr.it.a : null, klasOk: k => cyKlasOk(k), makeKlas: nee => cyMakeKlas(nee ? LOG.newNoLogCode : LOG.newClassCode), snd: () => v13SndOn, seq: () => BS && BS.seq ? BS.seq.map(x => [x.type, x.id || '']) : null, dbl: () => v13Dbl(), helped: () => { const e = document.querySelector('#cyhelp b'); return e ? Number(e.textContent) : null; } }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.1 end =====

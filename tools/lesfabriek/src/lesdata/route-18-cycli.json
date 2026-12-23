@@ -1896,30 +1896,30 @@
    },
    {
     "from": 6,
-    "to": 27,
+    "to": 26,
     "title": "Vier keer gok, kijk, doe",
-    "text": "Per zaak een briefing op het bord van ongeveer anderhalve minuut: het beeld speelt per zin, u leest de zin eronder voor en drukt op spatie voor de volgende. Bij Vingers op steekt de klas 1 of 2 vingers op, spatie geeft het antwoord. Dan toont het bord de startcode van de missie. Tweetallen typen die in en spelen de missie (3:30, 3:35, 3:10 en 3:00). De klok op de laptop loopt gelijk met het bord. Om 0:00 krijgt elk tweetal het cijfer toch; een tweetal dat het niet haalde, krijgt de volgende missie in een korte vorm. Klaar met de Turbo? Dan een spoedzaak, daarna is het tweetal coach: helpen met een vraag, nooit met het antwoord. Bij elk open slot: tel de handen en typ het getal, dan krimpt de Papierberg (overslaan mag). Na missie 2 toont het bord een nepmail; de klas roept wat er niet klopt."
+    "text": "Per zaak een briefing op het bord van ongeveer anderhalve minuut: het beeld speelt per zin, u leest de zin eronder voor en drukt op spatie voor de volgende. Bij Vingers op steekt de klas 1 of 2 vingers op, spatie geeft het antwoord. Dan toont het bord de startcode van de missie. Tweetallen typen die in en spelen de missie (3:30, 3:20, 2:50 en 3:00). De klok op de laptop loopt gelijk met het bord. Om 0:00 krijgt elk tweetal het cijfer toch; een tweetal dat het niet haalde, krijgt de volgende missie in een korte vorm. Klaar met de Turbo? Dan een spoedzaak of de wachtrij, daarna is het tweetal coach: helpen met een vraag, nooit met het antwoord. Bij elk open slot: tel de handen en typ het getal, dan krimpt de Papierberg (overslaan mag). Een missie eerder stoppen: twee keer spatie binnen 2 seconden. Na missie 2 toont het bord een nepmail; de klas roept wat er niet klopt."
    },
    {
-    "from": 27,
-    "to": 29,
+    "from": 26,
+    "to": 28,
     "title": "De archiefkast",
     "text": "Elk tweetal heeft vier cijfers. De twist: de code is de volgorde van de jaarplanner, niet de volgorde van spelen. Lees de code niet voor. Na drie foute codes toont de laptop hem zelf. Is de kast open, dan gaat een tweetal meteen door naar de eindcheck. Na 2 minuten gaat iedereen: wie de kast niet open kreeg, ziet Tijd!"
    },
    {
-    "from": 29,
-    "to": 31,
+    "from": 28,
+    "to": 30,
     "title": "Eindcheck",
     "text": "De andere vorm: vier vragen en een controlevraag. Geef geen hints."
    },
    {
-    "from": 31,
-    "to": 34,
+    "from": 30,
+    "to": 33,
     "title": "Eindbaas",
-    "text": "Vanzelf na de eindcheck: snelle vragen tegen de klok, op de laptop, voor elk tweetal. Elke ster uit de missies geeft tijd. De laatste 30 seconden en de laatste 4 leerlingen zijn de eindsprint: goed telt dubbel, fout kost dezelfde punten. De eindbaas stopt vanzelf rond 33:30."
+    "text": "Vanzelf na de eindcheck: snelle vragen tegen de klok, op de laptop, voor elk tweetal. Elke ster uit de missies geeft tijd. De laatste 30 seconden en de laatste 4 leerlingen zijn de eindsprint: goed telt dubbel, fout kost dezelfde punten. De eindbaas stopt vanzelf rond 33:00."
    },
    {
-    "from": 34,
+    "from": 33,
     "to": 35,
     "title": "Eindscherm",
     "text": "Stap 1 op de laptop: twee tikken feedback (Hoe leuk, Hoeveel geleerd) en hoeveel leerlingen het tweetal hielp. Laat elk tweetal meteen op Verstuur tikken."
@@ -1934,13 +1934,13 @@
     "from": 36,
     "to": 41,
     "title": "Nabespreken",
-    "text": "Het bord toont de vier stellingen; op de laptop is dat stap 2. Iedereen stemt tegelijk met de vingers: 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan drukt u op spatie voor het antwoord. Twee kloppen, twee niet: 1 klopt niet, 2 klopt, 3 klopt niet, 4 klopt. De uitleg staat op het bord en in het antwoordblad. Kort dit nooit in tot minder dan 5 minuten."
+    "text": "Het bord toont de vier stellingen; op de laptop is dat stap 2. Iedereen stemt tegelijk met de vingers: 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan drukt u op spatie voor het antwoord. Twee kloppen, twee niet: 1 klopt, 2 klopt niet, 3 klopt niet, 4 klopt. Stelling 2 vraagt twee regels. De uitleg staat op het bord en in het antwoordblad. Is de klas te laat, dan kiest het bord zelf twee of drie stellingen, zodat Doe het nu blijft."
    },
    {
     "from": 41,
     "to": 45,
     "title": "Doe het nu",
-    "text": "Stap 3 op de laptop: één echte stap voor de eigen route. Leerling 1 kiest de route, haalt de eigen datum uit het hoofd en zet die dag in de eigen agenda (een agendabestand zonder naam). Dan doet de leerling de stap op het scherm, of kiest er een dag voor. Leerling 2 vult ondertussen het papieren strookje in. Halverwege zegt het bord: wissel. Er wordt niets verstuurd. Lukt het niet op de laptop, dan is het strookje genoeg. Laatste halve minuut: hand op, wie deed de stap al, en wie koos er een dag voor? Schrijf de twee aantallen op de A4. Om 45:00 sluit het bord de les."
+    "text": "Stap 3 op de laptop: één echte stap voor de eigen route. Leerling 1 kiest de route, haalt de eigen datum uit het hoofd en zet die dag in de eigen agenda (een agendabestand zonder naam). Dan doet de leerling de stap op het scherm, of kiest er een dag voor. Een gevonden open dag typt de leerling in (dag, tijd en plek): die komt op de kaart en in het agendabestand. Leerling 2 vult ondertussen het papieren strookje in. Halverwege zegt het bord: wissel. Er wordt niets verstuurd. Lukt het niet op de laptop, dan is het strookje genoeg. Laatste halve minuut: hand op, wie deed de stap al, en wie koos er een dag voor? Schrijf de twee aantallen op de A4. Om 45:00 sluit het bord de les."
    }
   ],
   "materials": [
@@ -1949,7 +1949,7 @@
    "één papiertje \"Mijn volgende stap\" per leerling, vooraf geprint en bij de laptops gelegd (pilotpakket/route-18-strookje.pdf)",
    "de A4 Gok, kijk, doe (docent-a4.pdf)"
   ],
-  "tip": "Elke zaak heeft een voorbeeld en twee puzzels. De bestuurder tikt, de checker vraagt waarom; bij elke zaak wisselen ze. Bij elke puzzel kiest het tweetal zeker of gok. Zeker en goed is een voltreffer, een klap voor de Papierberg op het bord. Voor elk slot leggen ze hardop uit waarom: loop daar langs en luister mee. Na een fout ziet het tweetal hoeveel er goed was en leest het eerst 10 seconden; één keer per les houdt een joker de hele ster in het spel. Wie achterligt, krijgt vanzelf een kortere zaak; wie vroeg klaar is, krijgt vijf spoedzaken. Zeg tegen de klas: overleg eerst, dan pas tikken. Er wordt niets extra's verstuurd.",
+  "tip": "Links tikt, rechts is de checker en vraagt: waarom? Bij elke zaak wisselen ze. Na een antwoord met Controleer kiest het tweetal Zeker of Gok; er is geen score voor. Wie achterligt, krijgt vanzelf een kortere missie. Wie klaar is, krijgt een Turbo, een spoedzaak of de wachtrij. Loopt de klas uit, dan haalt het klasbord zelf in: onderaan het bord staat wat u overslaat. Zeg tegen de klas: overleg eerst, dan pas tikken. Er wordt niets extra's verstuurd.",
   "care": [
    "Laat de leerlingen hun papiertje niet inleveren. Het is van hen. Wilt u het in het LOB-dossier? Vraag de leerling het zelf te laten zien of te fotograferen. Stel het niet verplicht.",
    "Zeg niet welke route beter is. Vraag wat bij de leerling past: hoe wil je leren, en wat wil je later doen? In zaak 2 stoppen oud-leerlingen met hun opleiding. Zeg erbij dat twijfelen bij elke route kan.",
@@ -4938,12 +4938,6 @@
     "sort"
    ],
    "regel2": "b-vwombo"
-  },
-  "woorden": {
-   "_uitleg": "Twee woorden die in een opdracht staan, met uitleg op een tik (motor/v11.js). Kost geen ster en geen tijd voor wie het woord kent.",
-   "_bron": "prestatiebeurs: briefing 2 (duoEerstejaars, duoGift). propedeuse: briefing 1 (skPropedeuse, kaart van zaak 1). Geen nieuw feit.",
-   "prestatiebeurs": "Je basisbeurs, je aanvullende beurs en je reisproduct samen. Haal je binnen tien jaar een diploma? Dan is het een gift.",
-   "propedeuse": "Het hele eerste jaar van een hbo-bachelor, gehaald."
   },
   "wachtrij": {
    "_uitleg": "De wachtrij van versie 1.3 (claude/route18-v13-r3, v13.queue), voor een tweetal met tijd over: na het extra werk van een missie en op stap 1 van het eindscherm. Na missie 1 en 2 kent de klas alleen de regel over diploma's: dan de korte vraag mag het meteen (kort). Na missie 3 en 4 en op het eindscherm de hele vraag, met twee regels (diploma en datum). Telt niet mee en wordt niet verstuurd.",

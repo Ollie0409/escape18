@@ -18,7 +18,7 @@ def main():
         (at['login'], 'Inloggen', 'Scan de <b>QR-code op het bord</b> of typ de klascode. Links tikt, rechts vraagt: waarom?'),
         (at['startcheck'], 'Startcheck', 'Spatie. Op de laptop, geen hulp.'),
         (at['brief1'], 'Briefing 1', 'Lees de zin onder het beeld voor, spatie is de volgende. Bij <b>Vingers op</b> steekt de klas 1 of 2 vingers op.'),
-        (at['mis1'], 'Missie 1', 'Tweetallen typen de <b>startcode</b> van het bord. Loop rond. Snel klaar? De les heeft extra werk.'),
+        (at['mis1'], 'Missie 1', 'Tweetallen typen de <b>startcode</b> van het bord. Loop rond. Snel klaar? De les heeft extra werk. Eerder stoppen: <b>twee keer spatie</b>.'),
         (at['reveal2'], 'Slot 1 open', '<b>Tel de handen en typ het getal, of sla over</b> (spatie). Zo ook bij slot 2, 3 en 4.'),
         (at['brief2'], f"Briefing 2, missie 2 om {mm(at['mis2'])}", f"Om {mm(at['reveal3'])} een nepmail: de klas roept wat er niet klopt."),
         (at['brief3'], 'Briefing 3 en 4', f"Net zo. Missie 3 om {mm(at['mis3'])}, briefing 4 om {mm(at['brief4'])}, missie 4 om {mm(at['mis4'])}."),
@@ -27,7 +27,7 @@ def main():
         (at['eindbaas'], 'Eindbaas', 'Op de laptops. De laatste 30 seconden tellen dubbel.'),
         (at['eindscherm'], 'Eindscherm', 'Feedback op de laptop. Zeg: <i>tik nu op Verstuur</i>.'),
         (at['berg'], 'Papierberg', 'Vraag: <i>wie hielp 5 leerlingen of meer?</i> Typ het aantal. Spatie: allemaal één klap. Overslaan: pijl rechts.'),
-        (at['nabespreken'], 'Nabespreken', 'Vier stellingen. Spatie: aftellen, vingers, antwoord.'),
+        (at['nabespreken'], 'Nabespreken', 'Vier stellingen. Spatie: aftellen, vingers, antwoord. Stelling 2 vraagt twee regels.'),
         (at['strook'], 'Doe het nu', 'Elke leerling doet één echte stap op de laptop. De ander vult het strookje in. Halverwege: <i>wissel</i>. Schrijf op: ...... deden de stap, ...... kozen een dag.'),
         (at['einde'], 'Einde', 'Het bord sluit de les.'),
     ]
@@ -43,10 +43,11 @@ def main():
 <li>Print per leerling één strookje <i>Mijn volgende stap</i> (pilotpakket/route-18-strookje.pdf, 4 per A4). Leg ze bij de laptops.</li>
 <li>Open op de computer van het digibord <b>{e(D['url'])}#docent</b>. Kies Ja of Nee bij delen. Tik pas in de klas op Start de les: u krijgt de <b>klascode</b>.</li>
 <li>Tik op <b>Open het klasbord</b>. Controleer de klascode.</li>
-<li>Druk op <b>Test geluid</b>. Zet het <b>aantal tweetallen</b> goed. Tik op Start de les op het bord.</li></ul></section>
+<li>Druk op <b>Test geluid</b>. Zet het <b>aantal tweetallen</b> en de <b>minuten tot de bel</b> goed. Tik op Start de les op het bord.</li></ul></section>
 <section><h2>Minuut voor minuut</h2><table><tbody>{''.join(f'<tr><th>{mm(s)}</th><td><b>{e(t)}.</b> {x}</td></tr>' for s, t, x in rows)}</tbody></table></section>
 <section><h2>Toetsen</h2><p><b>Spatie</b> volgende · <b>pijl omhoog</b> zin terug · <b>pijl rechts/links</b> fase vooruit/terug · <b>P</b> pauze (laptops lopen door) · <b>M</b> geluid · <b>F</b> volledig scherm</p>
 <h2>Als het anders loopt</h2><ul>
+<li><b>De klas loopt uit (tot 8 minuten):</b> u doet niets. Het bord haalt zelf in: niet tellen bij de sloten, missie 4 korter, twee of drie stellingen, Doe het nu korter. Onderaan het bord staat wat u overslaat.</li>
 <li><b>Een tweetal is te laat:</b> u doet niets. De les geeft het cijfer en daarna een korte missie.</li>
 <li><b>Geen geluid of geen bord:</b> lees voor uit {e(D['url'])}voorleesscript.html. De laptops gaan door. De startcodes staan op het docentscherm.</li>
 <li><b>Vast:</b> <i>Terugkijken</i> op de laptop. Na drie foute startcodes: 15 seconden wachten.</li></ul></section>

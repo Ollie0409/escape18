@@ -21,12 +21,11 @@ html.cy #app:has(form[data-form="lock"]) :is(.v12-next,.esc-stopbar,.v12-notes s
 /* the open cabinet: the moment and one button; the rank follows on the end screen */
 html.cy #app:has(#opennext) :is(.esc-rank,.lead){display:none}
 @media (max-width:560px){html.cy .v13-steps li:not(.on){font-size:0;gap:0;padding:6px}html.cy .v13-steps li:not(.on) span{font-size:15px}}
-/* ===== second round (23 Dec 2026): code field on top, queue, words, read aloud, lock animation, found day ===== */
+/* ===== second round (23 Dec 2026): code field on top, queue, lock animation, found day ===== */
 .cy-look{display:flex;align-items:center;gap:12px}.cy-look svg{flex:none;width:46px;height:46px;padding:7px;border-radius:50%;background:#10262f;fill:none;stroke:var(--sun);stroke-width:2}
 .cy-watch .cy-look{font-size:clamp(24px,3.4vw,36px)}.cy-watch .cy-code{margin:0;padding:12px 14px;border-radius:14px;border:2px solid var(--teal);background:var(--teal-soft)}.cy-watch .cy-klas{margin:0}
 .cy-late{margin:0;padding:8px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font-weight:800}
 .cy-stars small{margin-left:4px;font:700 14px/1 var(--body);color:#fff}
-.cy-tools{display:flex;flex-wrap:wrap;gap:6px}.cy-tools:not(:has(button:not([hidden]))){display:none}.cy-tools .btn{margin:0;min-height:44px}.cy-wordx{margin:0;padding:8px 12px;border-radius:12px;background:var(--teal-soft);border-left:5px solid var(--teal)}
 .cy-later{display:grid;gap:8px}.cy-later p{flex:none}
 .cy-rijh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}.cy-rijh p{margin:0}.cy-rijn{font-weight:700}.cy-rijn b{font:800 30px/1 var(--mono);color:var(--teal)}.cy-opt .cy-kn{margin-right:8px}
 .cy-rijc{border-color:var(--teal);width:100%}.esc-wide .cy-h2{margin:10px 0}
