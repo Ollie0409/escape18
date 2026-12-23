@@ -20,10 +20,11 @@ def main():
         (at['brief1'], 'Vier keer gok, kijk, doe', f"Spatie: briefing 1. Lees het script voor (Voorlezen, ongeveer 2 minuten). Bij <b>Gok eerst</b> steekt de klas 1 of 2 vingers op, u drukt op spatie voor het antwoord. Dan start de missieklok en toont het bord de <b>startcode</b>: tweetallen typen die in; hun klok loopt gelijk met het bord (4, 4, 3,5 en 3 minuten). Om 0:00 krijgt elk tweetal het cijfer toch. Na missie 2 doet elk tweetal de nepmail (zonder ster). Klaar met de Turbo? Dan coach: helpen met een vraag, nooit met het antwoord. Vraag bij het slot: <i>hand op, wie deed het zonder Terugkijken?</i> Missies {', '.join(mm(at[f'mis{i}']) for i in range(1, 5))}."),
         (at['kast'], 'De archiefkast', 'De twist: de code is de volgorde van de jaarplanner, niet van de zaken. Lees de code niet voor; na drie foute codes toont de laptop hem. Na 1 minuut gaan bord en laptops vanzelf naar de eindcheck.'),
         (at['eindcheck'], 'Eindcheck', 'De andere vorm, zelfde soort vragen. Geen hulp.'),
-        (at['eindbaas'], 'Eindbaas', 'Snelle vragen tegen de klok; elke ster geeft tijd. Hij stopt vanzelf rond 33:30. Vraag het hoogste getal en tik het in als klasrecord (zonder naam).'),
-        (at['eindscherm'], 'Eindscherm', 'Op de laptop stap 1: doelen aanvinken en twee tikken feedback. Zeg: <i>tik nu op Verstuur</i>.'),
+        (at['eindbaas'], 'Eindbaas', 'Snelle vragen tegen de klok; elke ster geeft tijd. Hij stopt vanzelf rond 33:30.'),
+        (at['eindscherm'], 'Eindscherm', 'Op de laptop stap 1: twee tikken feedback. Zeg: <i>tik nu op Verstuur</i>. Daarna ziet het tweetal zijn treffers.'),
+        (at['klasbaas'], 'Klas tegen de eindbaas', 'Eén minuut, samen. Zet het aantal tweetallen goed. Rij voor rij steekt elk tweetal zijn treffers op; u tikt ze in met de cijfertoetsen of de grote knoppen. De balk zakt. Geen rangorde. Overslaan: pijl rechts.'),
         (at['nabespreken'], 'Nabespreken', 'Stap 2 op de laptop. Spatie per stelling: overleg, aftellen, vingers (1 klopt, 2 klopt niet), het antwoord. Twee kloppen, twee niet. Nooit korter dan 5 minuten.'),
-        (at['strook'], 'Mijn volgende stap', 'Stap 3 op de laptop: de plankaart. Iedereen schrijft een stap met een datum op het strookje. <i>Hand op als je stap een datum heeft.</i> Tel en noteer.'),
+        (at['strook'], 'Doe het nu', 'Stap 3 op de laptop. Elke leerling doet één echte stap: route kiezen, de eigen dag in de agenda zetten, de stap doen of er een dag voor kiezen. Halverwege zegt het bord: <i>wissel</i>. Lukt het niet? Dan op het strookje. Laatste halve minuut, handen op: wie deed de stap al, wie koos een dag? Noteer: ... en ... Om 45:00 sluit het bord de les.'),
     ]
     stel = ''.join(f'<li><b>{e(s)}</b> {e(a)}</li>' for s, a, y in D['debrief'])
     page = f'''<!doctype html>

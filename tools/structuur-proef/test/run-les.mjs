@@ -61,14 +61,24 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
   T.eindcheck = C.now(); await playCheck(page, L, P.check.end, P, C, 'eind'); T.eindcheckKlaar = C.now();
   const sv = await page.evaluate(() => document.body.dataset.view); T.view = sv;
   T.boss = await playBoss(page, L, P, C, async x => shot(x)); T.bossKlaar = C.now();
-  // the end screen in the order of the lesson (fix 20 Dec 2026): step 1 with the feedback taps, then the class debrief (step 2) at 35:00, the plan card (step 3) at 41:00
+  // the end screen in the order of the lesson (fix 20 Dec 2026): step 1 with the feedback taps, then the class debrief (step 2) at 35:00, Doe het nu (step 3) at 41:00
   await shot('eindscherm-1'); const rank1 = await page.evaluate(() => (document.getElementById('rankname') || {}).textContent || ''); await C.adv(words(await page.evaluate(() => document.querySelector('#app').innerText)) * 60 / P.wpm * 1.0 + P.think * 3, 'eindscherm 1');
   if (await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').count()) { await tap(page, '[data-act="tap"][data-k="fun"][data-v="4"]'); await tap(page, '[data-act="tap"][data-k="learned"][data-v="4"]'); await C.adv(P.think * 2, 'feedback'); await tap(page, '[data-act="send-pfb"]'); }
   T.eindscherm = C.now(); await shot('eindscherm-1-verstuurd');
   await C.until(plan.nabespreken, 'wacht op de nabespreking'); await tap(page, '#v13next'); await shot('eindscherm-2-nabespreken');
   await C.until(plan.strook, 'nabespreken (klas)'); await tap(page, '#v13next'); await shot('eindscherm-3');
-  await page.check('input[name="v13route"][value="bach"]'); await page.check('input[name="v13year"][value="2027"]'); await page.check('input[name="v13date"][value="mei"]'); await C.adv(P.think * 4, 'eigen datum'); await tap(page, 'form[data-v13form="tr"] button[type="submit"]');
-  await page.check('input[name="v13step"][value="mee"]'); await page.fill('#v13when', '2027-03-16'); await C.adv(P.think * 4, 'plankaart'); await tap(page, 'form[data-v13form="plan"] button[type="submit"]'); await shot('eindscherm-2-plankaart'); T.plankaart = C.now();
+// Doe het nu (version 1.1): two pupils on one laptop. The first reads everything. The second filled the
+  // paper slip in the meantime (the board and the screen ask for it) and saw the screen: half the reading and half the thinking. The strong pair does the
+  // step in the lesson (45 s on the site), the slow pair picks a day for it. The board closes the lesson at 45:00.
+  const doe = (k, v) => tap(page, `[data-doe="${k}"]${v == null ? '' : `[data-v="${v}"]`}`), lees = async (sel, f, w) => C.adv(words(await page.evaluate(s => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel)) * 60 / P.wpm * f + P.think * f, w);
+  T.doe = [];
+  for (const [w, f, A] of [[1, 1, [['route', 'mbo'], ['year', '2027'], ['date', 'apr']]], [2, 0.5, [['route', 'hbo'], ['fix', 'nee'], ['date', 'jan']]]]) {
+    for (const [k, v] of A) { await lees('.cy-doebox', f, `doe ${w}: ${k}`); await doe(k, v); }
+    await shot(`doe-${w}-stap`); await lees('.cy-doe', f, `doe ${w}: lezen`); const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), doe('cal')]); await C.adv(P.think * f, `doe ${w}: agenda`); T.ics = (T.ics || []).concat(dl.suggestedFilename());
+    if (P.wpm > 150) { await C.adv(45, `doe ${w}: de stap op de site`); await doe('state', 'gedaan'); } else { await C.adv(P.think * f, `doe ${w}: later`); await doe('state', 'dag'); await C.adv(P.think * f, `doe ${w}: dag`); await tap(page, '[data-doe="when"]'); }
+    T.doe.push(C.now()); await shot(`doe-${w}-kaart`); if (w === 1) { await C.adv(P.think, 'wissel'); await doe('next'); }
+  }
+  T.plankaart = C.now();
   await C.adv(20, 'versturen');
   const st = await page.evaluate(() => ({ rank: (document.getElementById('rankname') || {}).textContent }));
   results[key] = { persona: P.name, H, T, errors: errs, log, rank: rank1 || st.rank, overflow: await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1) };
@@ -84,9 +94,11 @@ for (const [k, R] of Object.entries(results)) {
   rows.push(`  startcheck klaar ${mm(T.startcheckKlaar)} (plan klaar uiterlijk 6:00)`);
   T.m.forEach((m, i) => rows.push(`  missie ${i + 1}: start ${mm(plan.m[i].start)}, klaar ${m.timeUp ? 'nee, tijd op (slot half open)' : mm(m.klaar)}, bordklok tot ${mm(plan.m[i].end)}; terugkijken ${m.peeks}; turbo ${m.turbo ? 'ja' : 'nee'}; slot ${m.lock}`));
   rows.push(`  kast ${T.kast != null ? 'open ' + mm(T.kast) : 'niet open, Tijd! ' + mm(T.tijd)} (afkap laptop ${mm(T.cutAt)}; bord ${mm(plan.kast)} tot ${mm(plan.eindcheck)}) · eindcheck ${mm(T.eindcheck)} tot ${mm(T.eindcheckKlaar)} (bord vanaf ${mm(plan.eindcheck)})`);
-  rows.push(`  eindbaas klaar ${mm(T.bossKlaar)} (${T.boss.items} vragen; plan 32:00 tot 34:00) · eindscherm stap 1 met feedback klaar ${mm(T.eindscherm)} (moet uiterlijk 35:00) · nabespreken 35:00 · plankaart ${mm(T.plankaart)} (stap 3, na 41:00)`);
+  rows.push(`  eindbaas klaar ${mm(T.bossKlaar)} (${T.boss.items} vragen; plan 32:00 tot 34:00) · eindscherm stap 1 met feedback klaar ${mm(T.eindscherm)} (moet uiterlijk 35:00) · nabespreken 35:00 · Doe het nu vanaf 41:00: leerling 1 klaar ${mm(T.doe[0])}, leerling 2 klaar ${mm(T.doe[1])} (bord sluit om 45:00)`);
 }
 const txt = `Plan (bord): ${plan.m.map((m, i) => `briefing ${i + 1} ${mm(m.brief)}, missie ${i + 1} ${mm(m.start)} tot ${mm(m.end)}`).join('; ')}; kast ${mm(plan.kast)}; eindcheck ${mm(plan.eindcheck)}.` + rows.join('\n')
   + `\nbedekte knoppen (klik ging via het element zelf): ${OVERLAP.length ? [...new Set(OVERLAP)].join('; ') : 0}` + `\n\nevents opgevangen: ${events.length} (${[...new Set(events.map(e => e.type))].join(', ')}); versie ${[...new Set(events.map(e => e.version))].join(', ')}; verzoeken naar buiten (geblokkeerd): ${foreign.size ? [...foreign].join(' ') : 0}`;
 fs.writeFileSync(`${OUT}/tijden.txt`, txt + '\n'); fs.writeFileSync(`${OUT}/resultaat.json`, JSON.stringify({ plan, results, foreign: [...foreign] }, null, 1));
 console.log(txt);
+const laat = Object.entries(results).flatMap(([k, R]) => [R.T.eindscherm > plan.nabespreken ? `${k}: stap 1 van het eindscherm klaar om ${mm(R.T.eindscherm)}, na 35:00` : '', R.T.doe[1] > plan.einde ? `${k}: Doe het nu klaar om ${mm(R.T.doe[1])}, na 45:00` : '', R.errors.length ? `${k}: console ${R.errors[0]}` : '', R.overflow ? `${k}: zijwaarts scrollen` : ''].filter(Boolean));
+console.log(laat.length ? 'TE LAAT: ' + laat.join(' | ') : 'tijdmodel: OK (stap 1 van het eindscherm voor 35:00, Doe het nu voor 45:00)'); process.exitCode = laat.length || foreign.size ? 1 : 0;

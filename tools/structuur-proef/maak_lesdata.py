@@ -101,6 +101,14 @@ def fouten(L, main_check):
                     out.append(f'{S["id"]}: antwoord buiten de schuif')
         if not (0 <= M['clueAfter'] < len(M['steps'])):
             out.append(f'missie {i + 1}: clueAfter')
+    D = L['cycli'].get('doe')
+    if D:  # Doe het nu (version 1.1): every address comes from the sources of the lesson, every route has a step
+        need = {r[0] for r in D['routes'] if r[0] not in ('hbo', 'uni')} | {'hbo', 'uni', 'fix', 'weet'}
+        out += [f'doe: stap {k} ontbreekt' for k in need - set(D['steps'])]
+        out += [f'doe/{k}: bron {x["src"]} staat niet in sources' for k, x in D['steps'].items() if x['src'] not in L['sources']]
+        out += [f'doe: {f} mist mbo, fix of bach' for f in ('why', 'short', 'cal', 'calOpen') if set(D[f]) != {'mbo', 'fix', 'bach'}]
+        if re.search(r'https?://|www\.', json.dumps({k: v for k, v in D.items() if not k.startswith('_')})):
+            out.append('doe: een adres in de tekst (gebruik src)')
     s = json.dumps(L, ensure_ascii=False)
     if re.search('[\u2013\u2014]', s):
         out.append('gedachtestreepje in de lesdata')

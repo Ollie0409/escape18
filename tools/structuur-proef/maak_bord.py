@@ -44,13 +44,13 @@ def main(a):
                       'dur': round(dur, 2), 'pauseAt': round(gb['t1'] - 0.35, 2), 'sec': M['sec'], 'guess': M['guess'], 'watch': M.get('watch', ''), 'sum': M['sum'],
                       'turbo': M['turbo']['title'], 'steps': [s['short'] for s in M['steps']] + ([M['free']['short']] if M.get('free') else []), 'script': script})
     plan += [['kast', round(t), 'Slot 4 open, de archiefkast'], ['eindcheck', 30 * 60, 'Eindcheck'], ['eindbaas', 32 * 60, 'Eindbaas'], ['eindscherm', 34 * 60, 'Eindscherm'],
-             ['nabespreken', 35 * 60, 'Nabespreken'], ['strook', 41 * 60, 'Mijn volgende stap'], ['einde', 45 * 60, 'Einde']]
+             ['klasbaas', 35 * 60, C['klasbaas']['titel']], ['nabespreken', 36 * 60, 'Nabespreken'], ['strook', 41 * 60, C['doe']['step']], ['einde', 45 * 60, 'Einde']]
     kast = L['kast']
     D = {'_note': 'Gemaakt door tools/structuur-proef/maak_bord.py uit de lesdata en de draaiboeken. Niet met de hand wijzigen. Het bord verstuurt niets en praat niet met de laptops.',
          'version': L['lessonVersion'], 'title': L['title'], 'url': 'ollie0409.github.io/escape18/route-18-cycli/', 'gokSec': GOK_SEC, 'revealSec': REVEAL_SEC,
          'plan': [[k, round(s), x] for k, s, x in plan], 'brief': brief, 'goals': [g['text'] for g in L['v13']['goals']],
          'story': L['prologue']['story'], 'planner': kast['planner'], 'kastNote': kast['note'], 'kastIntro': kast['intro'], 'boss': {'title': L['boss']['title'], 'story': L['boss']['story']},
-         'debrief': C['debrief'], 'debriefClose': C['debriefClose'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'slip': L['slip']['title'], 'rooms': [R['title'] for R in L['rooms']]}
+         'debrief': C['debrief'], 'debriefClose': C['debriefClose'], 'after': {k: v for k, v in C['after'].items() if not k.startswith('_')}, 'codeSlot': 15, 'klasbaas': {k: v for k, v in C['klasbaas'].items() if k not in ('_note', 'leerling')}, 'slip': L['slip']['title'], 'rooms': [R['title'] for R in L['rooms']]}
     js = '// Klasbord "Gok, kijk, doe" (Route 18 cyclusversie, concept): gegevens. ' + D['_note'] + '\nwindow.E18_BORD = ' + json.dumps(D, ensure_ascii=False, indent=1).replace('<', '\\u003c') + ';\n'
     page = voorlees(D)
     bad = [x for x in (js, page) if re.search('[\u2013\u2014]', x)]

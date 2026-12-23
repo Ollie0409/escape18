@@ -98,14 +98,19 @@ window.E18_BORD = {
    "Eindscherm"
   ],
   [
-   "nabespreken",
+   "klasbaas",
    2100,
+   "Klas tegen de eindbaas"
+  ],
+  [
+   "nabespreken",
+   2160,
    "Nabespreken"
   ],
   [
    "strook",
    2460,
-   "Mijn volgende stap"
+   "Doe het nu"
   ],
   [
    "einde",
@@ -637,6 +642,18 @@ window.E18_BORD = {
   "kastGraceSec": 30
  },
  "codeSlot": 15,
+ "klasbaas": {
+  "titel": "Klas tegen de eindbaas",
+  "perTweetal": 5,
+  "tweetallen": 12,
+  "telSec": 50,
+  "slotSec": 10,
+  "vraag": "Steek je treffers op met je vingers. Rij voor rij.",
+  "winst": "De klas wint!",
+  "winstTekst": "Samen sloegen jullie {n} keer raak. De eindbaas is verslagen.",
+  "bijna": "Samen {n} keer raak!",
+  "bijnaTekst": "De eindbaas bleef net staan, met nog {r} over. Sterk gespeeld."
+ },
  "slip": "Mijn volgende stap",
  "rooms": [
   "De routekaart",

@@ -15,6 +15,7 @@ BASIS_REF = os.path.join(HERE, 'basis', 'route-18-v13.html.tpl')  # vaste kopie 
 # zo hangt deze les niet af van een andere branch en verandert een merge niets aan route-18/. Nieuwe basis: kopieer het bestand en draai dit script.
 JS_AFTER = '  // ===== Route 18 v1.3 end =====\n'
 CSS_BEFORE = '/* ===== Route 18 v1.3 end ===== */'
+MOTOR = ['cycli', 'v11']  # motor/<naam>.js en .css, in deze volgorde: het blok van 1.0 en dat van versie 1.1 (Doe het nu, laatste 30 seconden, klas tegen de eindbaas)
 
 HAKEN = [
     ('<meta http-equiv="Content-Security-Policy"', '<meta name="robots" content="noindex, nofollow">\n<meta http-equiv="Content-Security-Policy"'),
@@ -51,6 +52,14 @@ HAKEN = [
     ("<div class=\"v13-col\"><p class=\"note\" id=\"buddy\">", "<div class=\"v13-col\">${CY ? cyGoalsCard(r) : ''}<p class=\"note\" id=\"buddy\">"),
     ("<fieldset class=\"wish\" id=\"hardq\"><legend>${t('hardQ')} <small>${t('hardOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${HARDS.map(w => `<button class=\"tap wish-tap\" data-act=\"hard\" data-v=\"${w}\" aria-pressed=\"${r.fb.hard === w}\">${esc(t('hards')[w])}</button>`).join('')}</div></fieldset>${wish}\n          <div class=\"row\"><button class=\"btn\" data-act=\"send-pfb\"",
      "${CY ? `<details class=\"cy-more\" id=\"cymore\"${r.fb.hard || r.fb.wish ? ' open' : ''}><summary>${esc(CYS.moreQ)}</summary>` : ''}<fieldset class=\"wish\" id=\"hardq\"><legend>${t('hardQ')} <small>${t('hardOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${HARDS.map(w => `<button class=\"tap wish-tap\" data-act=\"hard\" data-v=\"${w}\" aria-pressed=\"${r.fb.hard === w}\">${esc(t('hards')[w])}</button>`).join('')}</div></fieldset>${wish}${CY ? '</details>' : ''}\n          <div class=\"row\"><button class=\"btn\" data-act=\"send-pfb\""),
+    # version 1.1: the texts of this lesson also after setLang (a reload or the end screen restored: before, the texts of v1.3 came back)
+    ("if (V13) t = v13t(t); L = I.localise(RAW, lang);", "if (V13) t = v13t(t); if (CY) t = cyT11(cyT(t)); L = I.localise(RAW, lang);"),
+    # version 1.1: step 3 of the end screen is Doe het nu (motor/v11.js), with the same rules for the own date as v1.3
+    (": st === 2 ? v13Step2(r) : v13Step3(r)}", ": st === 2 ? v13Step2(r) : CY && DOE ? cyDoeView(r) : v13Step3(r)}"),
+    # version 1.1: the number of the pair for Klas tegen de eindbaas, after the feedback taps (or in their place when nothing is shared) and on step 2
+    ("v13-fb\" id=\"pfb\" tabindex=\"-1\"><p id=\"pfbmsg\">${pfbMsg()}</p></section>`", "v13-fb\" id=\"pfb\" tabindex=\"-1\"><p id=\"pfbmsg\">${pfbMsg()}</p></section>${CY ? cyClassLine(r) : ''}`"),
+    ("  function v13Fb(r) {\n    if (!logActive()) return '';", "  function v13Fb(r) {\n    if (!logActive()) return CY ? cyClassLine(r) : '';"),
+    ("esc(t('v13StepNames')[1])}</h1><div class=\"v13-cols\">", "esc(t('v13StepNames')[1])}</h1>${CY ? cyClassLine(r) : ''}<div class=\"v13-cols\">"),
     # MUST 3: the boss ends with the board (cyBossEnd, about 33:30) also on a first play: the start time is the time left, not a fixed minimum
     # grade 74.5 (MUST 2): in this lesson the class code is needed (the start codes come from it): an empty field on the start screen is an error
     ("if (v && !LOG.validCode(v)) { S.klasErr = true; render('#klas', true); return; }", "if ((v && !LOG.validCode(v)) || (CY && !v)) { S.klasErr = true; render('#klas', true); return; }"),
@@ -86,15 +95,15 @@ def maak(ref):
         if n != 1:
             raise SystemExit(f'anker {n}x gevonden (moet 1x): {a[:90]}')
         s = s.replace(a, b)
-    css = open(os.path.join(HERE, 'motor', 'cycli.css'), encoding='utf-8').read().rstrip('\n')
-    js = open(os.path.join(HERE, 'motor', 'cycli.js'), encoding='utf-8').read()
+    lees = lambda ext: ''.join(open(os.path.join(HERE, 'motor', f + ext), encoding='utf-8').read() for f in MOTOR)
+    css, js = lees('.css').rstrip('\n'), lees('.js')
     for a in (CSS_BEFORE, JS_AFTER):
         if s.count(a) != 1:
             raise SystemExit(f'anker niet precies 1x: {a!r}')
     s = s.replace(CSS_BEFORE, CSS_BEFORE + '\n' + css)
     s = s.replace(JS_AFTER, JS_AFTER + js)
     s = s.replace(old_h, style_hash(first_style(s)))
-    head = f'<!-- Route 18 cycli (concept): gemaakt door tools/structuur-proef/maak_motor.py uit {waar} + motor/cycli.css + motor/cycli.js. Niet met de hand wijzigen. -->\n'
+    head = f'<!-- Route 18 cycli (concept): gemaakt door tools/structuur-proef/maak_motor.py uit {waar} + motor/cycli.css + motor/cycli.js + motor/v11.css + motor/v11.js. Niet met de hand wijzigen. -->\n'
     return s.replace('<!doctype html>\n', '<!doctype html>\n' + head, 1)
 
 

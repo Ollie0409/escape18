@@ -80,16 +80,22 @@
    "from": 32,
    "to": 34,
    "title": "Eindbaas",
-   "text": "Snelle vragen tegen de klok, op de laptop. Elke ster uit de missies geeft tijd. De eindbaas stopt vanzelf rond 33:30, zodat elk tweetal stap 1 van het eindscherm af heeft voor 35:00. Vraag het hoogste getal en schrijf het als klasrecord op het bord, zonder naam."
+   "text": "Snelle vragen tegen de klok, op de laptop. Elke ster uit de missies geeft tijd. De eindbaas stopt vanzelf rond 33:30, zodat elk tweetal stap 1 van het eindscherm af heeft voor 35:00. Zeg: onthoud je treffers, straks slaan we samen."
   },
   {
    "from": 34,
    "to": 35,
    "title": "Eindscherm",
-   "text": "Stap 1 op de laptop: wat het tweetal bereikte, en twee tikken feedback (Hoe leuk, Hoeveel geleerd). Laat elk tweetal meteen op Verstuur tikken."
+   "text": "Stap 1 op de laptop: wat het tweetal bereikte, en twee tikken feedback (Hoe leuk, Hoeveel geleerd). Laat elk tweetal meteen op Verstuur tikken. Daarna staat er een getal: jullie treffers."
   },
   {
    "from": 35,
+   "to": 36,
+   "title": "Klas tegen de eindbaas",
+   "text": "Samen één minuut, op het bord. Zet het aantal tweetallen goed; het doel schuift mee (5 treffers per tweetal). Elk tweetal steekt zijn treffers op met de vingers, rij voor rij. U tikt ze in: de cijfertoetsen, of de grote knoppen op het bord. De balk van de eindbaas zakt. Er is geen rangorde: vraag nooit wie de meeste of de minste heeft. Overslaan: pijl rechts."
+  },
+  {
+   "from": 36,
    "to": 41,
    "title": "Nabespreken",
    "text": "Het bord toont de vier stellingen; op de laptop is dat stap 2. Iedereen stemt tegelijk met de vingers: 1 is klopt, 2 is klopt niet. Eén leerling zegt waarom, dan drukt u op spatie voor het antwoord. Twee kloppen, twee niet: 1 klopt niet, 2 klopt, 3 klopt, 4 klopt niet. De uitleg staat op het bord en in het antwoordblad. Kort dit nooit in tot minder dan 5 minuten."
@@ -97,8 +103,8 @@
   {
    "from": 41,
    "to": 45,
-   "title": "Mijn volgende stap",
-   "text": "Stap 3 op de laptop: een eigen stap met een datum (een plankaart die op het apparaat blijft). Iedereen schrijft zijn stap ook op het papiertje, met een datum. Zeg: hand op als je stap een datum heeft. Schrijf het aantal op de A4. Stel daarna de slotvraag."
+   "title": "Doe het nu",
+   "text": "Stap 3 op de laptop: één echte stap voor de eigen route. Leerling 1 kiest de route, haalt de eigen datum uit het hoofd en zet die dag in de eigen agenda (een agendabestand zonder naam). Dan doet de leerling de stap op het scherm, of kiest er een dag voor. Leerling 2 vult ondertussen het papieren strookje in. Halverwege zegt het bord: wissel. Er wordt niets verstuurd. Lukt het niet op de laptop, dan is het strookje genoeg. Laatste halve minuut: hand op, wie deed de stap al, en wie koos er een dag voor? Schrijf de twee aantallen op de A4. Om 45:00 sluit het bord de les."
   }
  ],
  "cycli": {
@@ -1230,6 +1236,154 @@
    "bossEndSec": 270,
    "cutFromStartSec": 1440,
    "kastGraceSec": 30
+  },
+  "doe": {
+   "_note": "Doe het nu (versie 1.1): stap 3 van het eindscherm. Elke leerling kiest de eigen route, haalt de eigen datum uit het geheugen, zet die dag in de eigen agenda (.ics, in de browser gemaakt, zonder naam) en doet één echte stap, of kiest er een dag voor. Er wordt niets verstuurd. Datum en examenjaar: de regels van v13.transfer (v13Reg in de motor). src: een adres uit `sources` van deze les.",
+   "step": "Doe het nu",
+   "h": "Doe het nu: één echte stap",
+   "lead": [
+    "Je maatje vult alvast het papieren strookje in. Daarna wissel je.",
+    "Je weet je route al. Je maatje vult nu het strookje in."
+   ],
+   "who": [
+    "Leerling 1",
+    "Leerling 2"
+   ],
+   "qRoute": "Wat wil jij na je examen?",
+   "routes": [
+    [
+     "mbo",
+     "Mbo"
+    ],
+    [
+     "hbo",
+     "Hbo"
+    ],
+    [
+     "uni",
+     "Universiteit"
+    ],
+    [
+     "gap",
+     "Tussenjaar"
+    ],
+    [
+     "nog",
+     "Weet ik nog niet"
+    ]
+   ],
+   "qFix": "Heeft je opleiding een numerus fixus?",
+   "fixHelp": "Dan is er een vast aantal plekken.",
+   "fix": [
+    [
+     "ja",
+     "Ja"
+    ],
+    [
+     "nee",
+     "Nee"
+    ],
+    [
+     "weet",
+     "Weet ik niet"
+    ]
+   ],
+   "qYear": "In welk jaar doe je eindexamen?",
+   "qDate": "Uit je hoofd: wat is jouw laatste dag om je aan te melden?",
+   "why": {
+    "mbo": "Mbo: bij de school zelf, uiterlijk 1 april.",
+    "fix": "Numerus fixus: via Studielink, uiterlijk 15 januari.",
+    "bach": "Bachelor zonder numerus fixus: via Studielink, uiterlijk 1 mei. Met selectie soms eerder."
+   },
+   "short": {
+    "mbo": "mbo",
+    "fix": "numerus fixus",
+    "bach": "andere bachelors"
+   },
+   "softH": "Zoek het op. Houd tot die tijd deze dag aan:",
+   "softPast": "15 januari is voorbij. Geen numerus fixus? Dan is dit je laatste dag:",
+   "gapH": "Na een tussenjaar gelden dezelfde dagen, een jaar later. De eerste dag die kan gelden:",
+   "nogH": "De eerste dag die voor jou kan gelden:",
+   "calH": "Zet je dag in je agenda",
+   "doH": "Doe nu je stap",
+   "okH": "Is het gelukt?",
+   "steps": {
+    "mbo": {
+     "do": "Zoek één mbo-opleiding die je leuk lijkt. Schrijf op: welke school heeft hem?",
+     "card": "Mbo-opleiding en school opzoeken",
+     "src": "kmAanmelden"
+    },
+    "hbo": {
+     "do": "Zoek één open dag of meeloopdag van een hogeschool. Gebruik de Open dagen kalender op die pagina.",
+     "card": "Open dag of meeloopdag van een hogeschool zoeken",
+     "src": "skActiviteiten"
+    },
+    "uni": {
+     "do": "Zoek één meeloopdag of proefstudeerdag van een universiteit. Gebruik de Open dagen kalender op die pagina.",
+     "card": "Meeloopdag of proefstuderen aan een universiteit zoeken",
+     "src": "skActiviteiten"
+    },
+    "fix": {
+     "do": "Lees hoe de toelating gaat bij een numerus fixus. Schrijf op wat jij als eerste moet doen.",
+     "card": "Toelating bij numerus fixus uitzoeken",
+     "src": "roFixus"
+    },
+    "weet": {
+     "do": "Zoek op de site van je opleiding: is er een numerus fixus? Hieronder lees je hoe aanmelden werkt.",
+     "card": "Uitzoeken: heeft mijn opleiding een numerus fixus?",
+     "src": "skAanmelden"
+    },
+    "gap": {
+     "do": "Zoek één open dag. Dan weet je straks wat je na je tussenjaar wilt.",
+     "card": "Eén open dag zoeken",
+     "src": "skActiviteiten"
+    },
+    "nog": {
+     "do": "Zoek één open dag om breed rond te kijken. Vraag iemand om mee te gaan.",
+     "card": "Eén open dag zoeken om rond te kijken",
+     "src": "skActiviteiten"
+    }
+   },
+   "cal": {
+    "mbo": "Laatste dag: aanmelden mbo",
+    "fix": "Laatste dag: aanmelden numerus fixus",
+    "bach": "Laatste dag: aanmelden hbo of universiteit"
+   },
+   "calOpen": {
+    "mbo": "Aanmelden mbo: laatste dag",
+    "fix": "Aanmelden numerus fixus: laatste dag",
+    "bach": "Aanmelden andere bachelors: laatste dag"
+   },
+   "_bron": {
+    "datums en why": "Gelijk aan v13.transfer (roFixus, roMboAanmelden, roDeadline en skAanmelden) en de samenvatting van missie 3. Te laat: v13.transfer.past.",
+    "gapH": "De regels gelden per studiejaar: roDeadline (begin 1 september, uiterlijk 1 mei), roFixus en roMboAanmelden noemen geen jaartal. Wie een jaar later begint, heeft dus dezelfde dagen een jaar later. Geen nieuw feit.",
+    "fixHelp": "roMboAanmelden (gelezen 23 december 2026): \"een vast aantal plekken (numerus fixus)\".",
+    "steps hbo, uni": "skActiviteiten (gelezen 23 december 2026): \"In de Open dagen kalender vind je alle aangemelde activiteiten. Je vindt er open dagen, proefstudeerdagen en meeloopdagen.\"",
+    "steps nog, gap": "skActiviteiten: \"Een open dag geeft vooral een breed eerste beeld.\"",
+    "steps mbo": "kmAanmelden (gelezen 23 december 2026): \"Aanmelden kan meestal via de website van de school.\"",
+    "steps weet": "skAanmelden (gelezen 23 december 2026): \"Controleer altijd de aanmelddeadline en procedure bij de onderwijsinstelling zelf.\"",
+    "steps fix": "roFixus: de pagina legt de aanmelding en de toelating (selectie of loting) bij een fixusopleiding uit."
+   }
+  },
+  "klasbaas": {
+   "_note": "Klas tegen de eindbaas (versie 1.1): een minuut op het bord na het eindscherm. Elk tweetal steekt zijn treffers op (de leerlingen die het hielp in de eindbaas; zonder eindbaas de sterren, minstens 1) en de docent tikt ze in. Geen verbinding, geen rangorde, niets verstuurd. Doel: perTweetal x het aantal tweetallen. In het tijdmodel haalt een tweetal 3 tot 13 treffers, gemiddeld ongeveer 8; 5 per tweetal is haalbaar voor bijna elke klas.",
+   "titel": "Klas tegen de eindbaas",
+   "perTweetal": 5,
+   "tweetallen": 12,
+   "telSec": 50,
+   "slotSec": 10,
+   "vraag": "Steek je treffers op met je vingers. Rij voor rij.",
+   "winst": "De klas wint!",
+   "winstTekst": "Samen sloegen jullie {n} keer raak. De eindbaas is verslagen.",
+   "bijna": "Samen {n} keer raak!",
+   "bijnaTekst": "De eindbaas bleef net staan, met nog {r} over. Sterk gespeeld.",
+   "leerling": {
+    "h": "Jullie treffers: {n}",
+    "help": "{n} leerlingen geholpen bij de eindbaas.",
+    "ster": "Dat zijn jullie sterren uit de missies.",
+    "mee": "Voor meedoen.",
+    "op": "Steek ze op als het bord erom vraagt."
+   }
   }
  },
  "teacherSet": {

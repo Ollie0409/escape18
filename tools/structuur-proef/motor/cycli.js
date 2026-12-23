@@ -67,7 +67,8 @@
     qsBoard: ['board', 'Start de les en open het klasbord', 'Kies Ja of Nee bij de vraag over delen en tik op Start de les. Open dan het klasbord: het toont de klascode en bij elke missie de startcode.'],
     qsPrint: ['print', 'Print de strookjes', 'Mijn volgende stap, 4 per A4: één per leerling. Leg ze vooraf bij de laptops.']
   };
-  if (CY) { const t13 = t; t = (k, ...a) => k === 'klasHelp' ? CYS.klasHelp : k === 'klasErr' ? CYS.klasStartErr : k === 'accRules' ? CYS.rules : k === 'v13TimeH' ? CYS.timeH : k === 'v13TimeNext' ? CYS.timeNext : k === 'qsSteps' ? t13(k, ...a).map(x => x[0] === 'plan' ? CYS.qsPlan : x[0] === 'board' ? CYS.qsBoard : x[0] === 'print' ? CYS.qsPrint : x) : t13(k, ...a); document.documentElement.classList.add('cy'); }
+  const cyT = t13 => (k, ...a) => k === 'klasHelp' ? CYS.klasHelp : k === 'klasErr' ? CYS.klasStartErr : k === 'accRules' ? CYS.rules : k === 'v13TimeH' ? CYS.timeH : k === 'v13TimeNext' ? CYS.timeNext : k === 'qsSteps' ? t13(k, ...a).map(x => x[0] === 'plan' ? CYS.qsPlan : x[0] === 'board' ? CYS.qsBoard : x[0] === 'print' ? CYS.qsPrint : x) : t13(k, ...a); // also after setLang (a reload, the end screen): see the hook in maak_motor.py
+  if (CY) { t = cyT(t); document.documentElement.classList.add('cy'); }
   const cyM = i => XC.missions[i == null ? run().ri : i], cyRoom = i => L.rooms[i == null ? run().ri : i];
   const cyStep = () => { const c = run().cy, M = cyM(); return c.ph === 'turbo' ? M.turbo : c.ph === 'free' ? M.free : M.steps[c.k]; };
   // ----- the start code (MUST 1): offline, nothing sent. The board shows it when a mission starts; it comes from the class code (the seed: on the board

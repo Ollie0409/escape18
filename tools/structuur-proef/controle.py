@@ -47,7 +47,7 @@ for M in L['cycli']['missions']:
 for cmd, what in [([PY, 'tools/structuur-proef/maak_lesdata.py', '--check'], 'lesdata'), ([PY, 'tools/structuur-proef/maak_motor.py', '--check'], 'sjabloon'),
                   ([PY, 'tools/lesfabriek/build_all.py', '--verify', 'route-18-cycli'], 'pagina'), ([PY, 'tools/structuur-proef/maak_bord.py', '--check'], 'bord')]:
     rc, out = run(cmd); print(f'4. {what}:', out[-1] if out else rc); bad += [what] if rc else []
-dash = re.compile('[\u2013\u2014]'); files = ['tools/lesfabriek/src/lesdata/route-18-cycli.json', 'tools/structuur-proef/motor/cycli.js', 'route-18-cycli/bord.js', 'route-18-cycli/bord-data.js',
+dash = re.compile('[\u2013\u2014]'); files = ['tools/lesfabriek/src/lesdata/route-18-cycli.json', 'tools/structuur-proef/motor/cycli.js', 'tools/structuur-proef/motor/v11.js', 'route-18-cycli/bord.js', 'route-18-cycli/bord-data.js',
                                             'route-18-cycli/docent-a4.html', 'route-18-cycli/voorleesscript.html']
 d = [f for f in files if dash.search(open(f'{REPO}/{f}', encoding='utf-8').read())]; print('5. gedachtestreepjes:', d or 0); bad += d
 # 6. a merge adds only this lesson
