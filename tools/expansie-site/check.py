@@ -96,7 +96,7 @@ def main():
                 if re.match(r'(https?|mailto|data):', u): continue
                 x = urlparse(urljoin(van, u)); pad = unquote(x.path).lstrip('/'); q = d / pad; q = q / 'index.html' if q.is_dir() else q; gezien.add(str(q))
                 if not q.is_file(): fout.append(f'{rel(f)}: kapotte link {u}')
-                elif x.fragment and x.fragment != 'docent' and x.fragment not in ids.get(rel(q), ()): fout.append(f'{rel(f)}: anker bestaat niet: {u}')
+                elif x.fragment and x.fragment not in ('docent', 'lehrkraft') and x.fragment not in ids.get(rel(q), ()): fout.append(f'{rel(f)}: anker bestaat niet: {u}')
         for u in re.findall(r'<loc>([^<]+)', (d / 'sitemap.xml').read_text()):
             q = d / urlparse(u).path.lstrip('/'); q = q / 'index.html' if q.is_dir() else q
             if not q.is_file(): fout.append(f'sitemap: {u} bestaat niet')
@@ -104,7 +104,7 @@ def main():
 
         # ---------- browser ----------
         f0 = len(fout); b = pw.chromium.launch(); paginas = [rel(f) for f in html_ if f.name != 'index.html' or f.parent == d]
-        paginas = ['' if x == 'index.html' else x for x in paginas] + ['bestaat/echt/niet'] + [x for f in sorted(d.glob('*/index.html')) for x in (f.parent.name + '/', f.parent.name + '/#docent')]
+        paginas = ['' if x == 'index.html' else x for x in paginas] + ['bestaat/echt/niet'] + [x for f in sorted(d.glob('*/index.html')) for x in (f.parent.name + '/', f.parent.name + ('/#lehrkraft' if a.editie == 'de' else '/#docent'))]
         vreemd, laagste, keren = set(), 99, 0
         for vp in ((1366, 768), (390, 844)):
             for thema in ('light', 'dark'):

@@ -23,7 +23,9 @@ import csp
 FONTS = ['Archivo-100_900-normal-0.woff2', 'AtkinsonHyperlegible-400-normal-1.woff2', 'AtkinsonHyperlegible-700-normal-2.woff2', 'LICENSES.txt']
 BALK_CSS = ('.voorbeeldbalk{background:#f2b43c;color:#2a1d00;font:700 15px/1.4 system-ui,Arial,sans-serif;text-align:center;padding:6px 16px;margin:0}'
             '@media print{.voorbeeldbalk{display:none}}')
-PLAATSHOUDER = re.compile(r'\[(?:naam|vestig|KvK|bestuur|project|eigen|hoster|termijn|datum|aantal|ja,|AI-|KI-|Name|Anschrift|Projekt|Hoster|Frist|Datum)[^\]\n<>{}]{0,70}\]')
+PLAATSHOUDER = re.compile(r'\[(?:Vertret|Anzahl|naam|vestig|KvK|bestuur|project|eigen|hoster|termijn|datum|aantal|ja,|AI-|KI-|Name|Anschrift|Projekt|Hoster|Frist|Datum)[^\]\n<>{}]{0,70}\]')
+PLAATS_DE = {'naam': '[Name der Stiftung]', 'adres': '[Anschrift]', 'kvk': '[KvK-Nummer]', 'bestuurder': '[Vertretungsberechtigte Person]', 'mail': '[Projekt-E-Mail]',
+             'datum_verwerkersovereenkomst': '[Datum des Auftragsverarbeitungsvertrags]', 'logtermijn_dagen': '[Anzahl Tage Logdateien]'}
 RESTEN = [('plaatshouder', PLAATSHOUDER), ('noindex', re.compile('noindex')), ('Concept of Entwurf', re.compile(r'\b(?:concept|entwurf)', re.I)),
           ('demo', re.compile(r'\bdemo', re.I)), ('voorbeeldbalk', re.compile(r'class="voorbeeldbalk"'))]
 VERBODEN = [('Google-adres', re.compile(r'script\.google|googleusercontent|docs\.google|Google Sheet')), ('github.io', re.compile(r'github\.io'))]
@@ -44,6 +46,8 @@ class Bouw:
         self.a, self.ed, self.release = a, a.editie, a.release
         self.c = json.loads(lees(HIER / f'{a.editie}.json'))
         self.id = {k: str(v) for k, v in json.loads(lees(a.identiteit)).items()}
+        if self.ed == 'de':  # nog niet ingevuld in identiteit.json: in de Duitse editie ook de plaatshouder in het Duits
+            self.id.update({k: v for k, v in PLAATS_DE.items() if self.id.get(k, '').startswith('[')})
         self.bron = Path(a.bron).resolve()
         self.uit = Path(tempfile.mkdtemp(prefix='e18-site-')) / a.editie
         self.uit.mkdir()
@@ -170,7 +174,10 @@ class Bouw:
                 f'<dl class="rij"><div><dt>{l["eindterm"]}</dt><dd>{e(spec["eindterm"])}</dd></div>'
                 f'<div><dt>{l["duur"]}</dt><dd>45 {f"Minuten, davon {L['minutes']} Minuten Escape" if self.c["lang"] == "de" else f"minuten, met {L['minutes']} minuten escape"}</dd></div>'
                 f'<div><dt>{l["wie"]}</dt><dd>{e(spec["wie"])}</dd></div><div><dt>{l["nagekeken"]}</dt><dd>{nag}</dd></div></dl>'
-                f'<p class="btns"><a class="btn hoofd" href="{slug}/">{l["open"]}{naam}</a> <a class="btn" href="{slug}/#docent">{l["scherm"]}{naam}</a> {knop}</p></div></article>')
+                f'<p class="btns"><a class="btn hoofd" href="{slug}/">{l["open"]}{naam}</a> <a class="btn" href="{slug}/{self.lehrkraft(slug)}">{l["scherm"]}{naam}</a> {knop}</p></div></article>')
+
+    def lehrkraft(self, slug):  # het Duitse adres van het leerkrachtenscherm, als de les het kent
+        return '#lehrkraft' if self.ed == 'de' and "location.hash === '#lehrkraft'" in lees(self.uit / slug / 'index.html') else '#docent'
 
     def paginas(self):
         c, w = self.c, self.waarden()
