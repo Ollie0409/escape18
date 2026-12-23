@@ -5,7 +5,7 @@
 //   python3 -m http.server 8766 --bind 127.0.0.1 (vanuit de root van de repo), dan:
 //   node tools/structuur-proef/test/run-les.mjs <map> [sterk|zwak ...]
 import fs from 'node:fs';
-import { PERSONAS, makeClock, playMission, playBoss, playCheck, state, words, tap, finishMission, OVERLAP, txt } from './speler.mjs';
+import { PERSONAS, makeClock, playMission, playBoss, playCheck, playRij, state, words, tap, finishMission, OVERLAP, txt } from './speler.mjs';
 const { chromium } = await import(new URL('../../../tests/e2e/node_modules/playwright/index.mjs', import.meta.url));
 const OUT = process.argv[2] || '/tmp/les-run'; fs.mkdirSync(OUT, { recursive: true });
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/';
@@ -62,7 +62,8 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
   await shot('eindscherm-1'); const rank1 = await page.evaluate(() => (document.getElementById('rankname') || {}).textContent || ''); await C.adv(words(await txt(page, '#app')) * 60 / P.wpm * 1.0 + P.think * 3, 'eindscherm 1');
   if (await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').count()) { await tap(page, '[data-act="tap"][data-k="fun"][data-v="4"]'); await tap(page, '[data-act="tap"][data-k="learned"][data-v="4"]'); await C.adv(P.think * 2, 'feedback'); await tap(page, '[data-act="send-pfb"]'); }
   T.eindscherm = C.now(); await shot('eindscherm-1-verstuurd');
-  T.punten = await page.evaluate(() => window.E18_CYCLI11.helped()); await C.until(plan.nabespreken, 'Papierberg en nabespreken'); await tap(page, '#v13next'); await shot('eindscherm-2-nabespreken');
+  T.punten = await page.evaluate(() => window.E18_CYCLI11.helped()); if (P.turbo && await page.locator('#cyrijgo').count()) { await C.adv(words('De wachtrij. Nog tijd? Er komen steeds nieuwe leerlingen.') * 60 / P.wpm + P.think, 'wachtrij openen'); await tap(page, '#cyrijgo'); T.rij = await playRij(page, P, C, async () => C.now() > plan.berg - 3); await shot('eindscherm-1-wachtrij'); }
+  await C.until(plan.nabespreken, 'Papierberg en nabespreken'); await tap(page, '#v13next'); await shot('eindscherm-2-nabespreken');
   await C.until(plan.strook, 'nabespreken (klas)'); await tap(page, '#v13next'); await shot('eindscherm-3');
 // Doe het nu (version 1.1): two pupils on one laptop. The first reads everything. The second filled the
   // paper slip in the meantime (the board and the screen ask for it) and saw the screen: half the reading and half the thinking. The strong pair does the
@@ -72,7 +73,8 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
   for (const [w, f, A] of [[1, 1, [['route', 'mbo'], ['year', '2027'], ['date', 'apr']]], [2, 0.5, [['route', 'hbo'], ['fix', 'nee'], ['date', 'jan']]]]) {
     for (const [k, v] of A) { await lees('.cy-doebox', f, `doe ${w}: ${k}`); await doe(k, v); }
     await shot(`doe-${w}-stap`); await lees('.cy-doe', f, `doe ${w}: lezen`);
-    if (P.wpm > 150) { await C.adv(45, `doe ${w}: de stap op de site`); await doe('state', 'gedaan'); } else { await C.adv(P.think * f, `doe ${w}: later`); await doe('state', 'dag'); await C.adv(P.think * f, `doe ${w}: dag`); await tap(page, '[data-doe="when"]'); }
+    if (P.wpm > 150) { await C.adv(45, `doe ${w}: de stap op de site`); await doe('state', 'gedaan');
+      if (await page.locator('#cydday').count()) { await C.adv(P.think + 10, `doe ${w}: dag, tijd en plek typen`); await page.locator('#cydday').fill('2027-03-16'); await page.locator('#cydtime').fill('19:00'); await page.locator('#cydplace').fill('Hogeschool, hal A'); await tap(page, '#cydput'); } } else { await C.adv(P.think * f, `doe ${w}: later`); await doe('state', 'dag'); await C.adv(P.think * f, `doe ${w}: dag`); await tap(page, '[data-doe="when"]'); }
     await lees('.cy-doecard', f, `doe ${w}: kaart`); const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), doe('cal')]); T.ics = (T.ics || []).concat(dl.suggestedFilename()); T.doe.push(C.now()); await shot(`doe-${w}-kaart`); if (w === 1) { await C.adv(P.think, 'wissel'); await doe('next'); }
   }
   T.plankaart = C.now();

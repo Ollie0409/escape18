@@ -20,6 +20,9 @@ export const PERSONAS = {
     check: { start: 1, end: 2 }, kast: 2, boss: { wrong: 3 } }
 };
 
+// A pair in between (since the second round of 23 Dec 2026): not one of the four of the rubric, only to see what a change of the plan does to a common pair
+PERSONAS.midden = { name: 'gewoon tweetal, Chromebook', viewport: { width: 1366, height: 768 }, wpm: 160, think: 6, turbo: true, peek: ['m2-kaartjes'],
+  fout: { 'm1-veeg': ['i3'], 'm2-kaartjes': ['k2'], 'm2-fenna': 1, 'm3-kalender': 1, 'm4-balie': ['i2'] }, check: { start: 2, end: 3 }, kast: 2, boss: { wrong: 4 } };
 for (const k of ['sterk', 'zwak']) PERSONAS[k + '-dec'] = Object.assign({}, PERSONAS[k], { name: PERSONAS[k].name + ', decembertempo', wpm: PERSONAS[k].wpm / 0.375, think: PERSONAS[k].think * 0.375 });
 
 export function makeClock(page, log) {
@@ -88,9 +91,19 @@ export async function playMission(page, i, P, C, opts = {}) {
     if (!(await timeUp())) { await playStep(page, M.turbo, P, C, kb, shot, i); out.turbo = true; }
     for (let k = 0; k < 2 && !(await timeUp()) && await page.locator('#cyspoed').count(); k++) { await C.adv(read(P, 12) + P.think, 'spoedzaak openen'); if (!(await page.locator('#cyspoed').count())) break; await tap(page, '#cyspoed'); const it = await page.evaluate(() => { const id = window.E18_CYCLI.state().cy.spi; return window.E18_LESSON.v13.spoed.items.find(x => x.id === id); });
       await C.adv(read(P, words(await txt(page, '.cy-mis'))) + P.think * 2, 'spoedzaak'); if (await timeUp()) break; if (!k) await shot(`m${i + 1}-spoedzaak`); await tap(page, `[data-cy="spoed-pick"][data-v="${it.correct}"]`); out.spoed = (out.spoed || 0) + 1; await C.adv(read(P, words(it.why)), 'spoedzaak: waarom'); if (await timeUp()) break; await tap(page, '#cyspnext'); }
+    if (!(await timeUp()) && await page.locator('#cyrijgo').count()) { await C.adv(read(P, 20) + P.think, 'wachtrij openen'); if (await page.locator('#cyrijgo').count()) { await tap(page, '#cyrijgo'); out.rij = await playRij(page, P, C, timeUp); } }
   }
+  c = await st();
+  if (c && c.ph === 'open' && !c.timeUp && await page.locator('#cylater button').count()) { await C.adv(read(P, words(await txt(page, '#cylater'))) + P.think, 'weet je nog, op het open slot'); if (await page.locator('#cylater button:not([disabled])').count()) { await tap(page, '#cylater button'); await shot(`m${i + 1}-weet-je-nog-later`); await C.adv(read(P, words(await txt(page, '#cylaterfb'))), 'uitleg weet je nog'); out.later = true; } }
   c = await st(); out.timeUp = out.timeUp || !!(c && c.timeUp); out.lock = (await state(page)).lock[i]; out.end = Math.round(C.now());
   return out;
+}
+
+// De wachtrij: one pupil after another until `stop()` says the time is up. Every fifth answer is wrong.
+export async function playRij(page, P, C, stop) {
+  let n = 0; for (; n < 60; n++) { if (await stop() || !(await page.locator('#cyrijq').count())) break; await C.adv(read(P, words(await txt(page, '#cyrijq')) + 6) + P.think, 'wachtrij'); if (await stop() || !(await page.locator('#cyrijq').count())) break;
+    const a = await page.evaluate(() => window.E18_CYCLI11.rij()); await tap(page, `[data-rija]${n % 5 === 4 ? `:not([data-rija="${a}"])` : `[data-rija="${a}"]`}`); if (await page.locator('#cyrijnext').count()) { await C.adv(read(P, words(await txt(page, '#cyrijfb'))), 'wachtrij: waarom'); if (await page.locator('#cyrijnext').count()) await tap(page, '#cyrijnext'); } }
+  return n;
 }
 
 // The first answer of a time line, tap, slider or chat task closes with Zeker or Gok (v1.3): right on the first try is Zeker, else Gok.
@@ -165,20 +178,20 @@ export async function bossItem(page, it, wrong) {
 
 // The boss (eindbaas v1.3 with the forms of claude/boss-interactie): every n-th item wrong, with a modeled time per item.
 export async function playBoss(page, L, P, C, shot = async () => {}) {
-  const B = L.boss, norm2 = s => String(s || '').replace(/\s+/g, ' ').trim(); let n = 0, rondes = 0;
+  const B = L.boss, norm2 = s => String(s || '').replace(/\s+/g, ' ').trim(); let n = 0, rondes = 0, af = 0; // n: started, af: answered before the time was up
   if (await page.locator('#bossgo').count()) { await C.adv(read(P, 50), 'eindbaas intro'); await tap(page, '#bossgo'); }
   for (let step = 0; step < 240; step++) {
     const kind = await page.evaluate(() => { const e = document.querySelector('[data-boss]'); return e ? e.dataset.boss : document.querySelector('.bx-hud') ? 'hud' : 'none'; });
     if (kind === 'end' && P.turbo && (rondes += 1) < 3 && await page.locator('#bossagain').count()) { await C.adv(read(P, 30), 'eindbaas: nog een ronde'); if (await page.locator('#bossagain').count()) { await tap(page, '#bossagain'); continue; } }
-    if (kind === 'end' || kind === 'skip' || kind === 'none') { await shot('eindbaas-einde'); if (await page.locator('#bossdone').count()) { await C.adv(read(P, 40), 'eindbaas uitslag'); await tap(page, '#bossdone'); } return { items: n, kind }; }
+    if (kind === 'end' || kind === 'skip' || kind === 'none') { await shot('eindbaas-einde'); if (await page.locator('#bossdone').count()) { await C.adv(read(P, 40), 'eindbaas uitslag'); await tap(page, '#bossdone'); } return { items: af, begonnen: n, kind }; }
     if (kind === 'pause') { await tap(page, '#bossresume'); continue; }
     if (kind === 'mail-review') { await C.adv(read(P, 30), 'nepmail uitleg'); await tap(page, '#bossmailnext'); continue; }
     n++; const wrong = P.boss.wrong && n % P.boss.wrong === 0; if (n === 2) await shot('eindbaas-vraag');
-    if (kind === 'mail') { await shot('eindbaas-nepmail'); const signs = B.mail.parts.filter(p => p[3]).map(p => p[0]); for (const id of signs) { await C.adv(P.think + 1, 'teken'); const sel = `[data-act="boss-part"][data-v="${id}"]:not([aria-disabled="true"])`; if (!(await page.locator(sel).count())) break; /* the mail clock ran out: the review follows */ await tap(page, sel); } continue; }
+    if (kind === 'mail') { await shot('eindbaas-nepmail'); const signs = B.mail.parts.filter(p => p[3]).map(p => p[0]); for (const id of signs) { await C.adv(P.think + 1, 'teken'); const sel = `[data-act="boss-part"][data-v="${id}"]:not([aria-disabled="true"])`; if (!(await page.locator(sel).count())) break; /* the mail clock ran out: the review follows */ await tap(page, sel); if (id === signs.at(-1)) af++; } continue; }
     const q = norm2(await page.locator('#bq').textContent()); const it = B.items.find(x => norm2(x.text || x.prompt) === q); if (!it) throw new Error('boss item not found: ' + q);
     await C.adv(read(P, words(q) + 6) + P.think, `eindbaas ${it.type}`);
     if (await page.evaluate(() => { const e = document.querySelector('[data-boss]'); return !e || e.dataset.boss === 'end'; })) continue;
-    await bossItem(page, it, !!wrong);
+    await bossItem(page, it, !!wrong); af++;
   }
   throw new Error('boss: too many steps');
 }

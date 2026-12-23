@@ -11,21 +11,23 @@
   // (an option id), Schuif a number. No new event, no new field. The version in the events is this page's own build. The board (bord.html) has no
   // connection with the laptops. Progress is part of the run (saveRun), so a reload comes back to the same mission with the same clock.
   const CY = V13 && !!(RAW.cycli && Array.isArray(RAW.cycli.missions) && RAW.cycli.missions.length === RAW.rooms.length), XC = CY ? RAW.cycli : { missions: [] };
-  const CY_BOSS_MIN = 28; // fallback without a start code of mission 4: minutes after the start check (minute 6), so the boss ends by about minute 34
-  const CY_AFTER = Object.assign({ kastSec: 119, kastHalfSec: 119, kastGraceSec: 30, bossEndSec: 390, cutFromStartSec: 1410 }, XC.after || {}); // the board after mission 4: the cabinet 2 min, end check about 29:30, boss to about 34:00
+  // The board after mission 4 (cycli.after): the cabinet 2 minutes, then the end check, the boss to bossEndSec. Only the start code of mission 4 starts that
+  // clock (fix 23 Dec 2026, grade 75.1 bug 1: before, a pair without it was cut 23:30 after its own start check, so a late class lost mission 4). Without
+  // that code: the plan of the cases that are left (caseSec each) plus lateSec, counted from the end of the last mission on this laptop.
+  const CY_AFTER = Object.assign({ kastSec: 119, kastHalfSec: 119, kastGraceSec: 30, bossEndSec: 440, caseSec: 310, lateSec: 600 }, XC.after || {});
   const CY_BOSS_FLOOR = 45; // seconds of boss that every pair gets on its first play
   const CY_SLOT = 15; // seconds per start code on the board
   const CY_WAIT = 15; // seconds the field waits after three wrong start codes
   const CYQ = (() => { const n = Number(params.get('missie')); return Number.isFinite(n) && n >= 5 && n <= 900 ? n : 0; })(); // tests only: every mission n seconds
   const CYS = {
     zaakN: (i, n) => `Zaak ${i} van ${n}`, watchH: 'Kijk naar het bord',
-    watchLead: 'Eerst een uitleg van ongeveer 2 minuten. Midden in de uitleg gok je mee: steek 1 of 2 vingers op.',
+    watchLead: 'Eerst een uitleg van ongeveer 2 minuten. Gok mee: steek 1 of 2 vingers op.',
     start: i => `Start missie ${i}`, startNote: i => `Druk pas als het bord zegt: open zaak ${i}.`,
-    codeL: 'Startcode van het bord', codeNote: 'De code staat op het bord als de missie begint. Hij verandert elke 15 seconden: elke code van het bord werkt.',
+    codeL: 'Startcode van het bord', codeNote: 'De code komt na de uitleg. Hij verandert elke 15 seconden: elke code van het bord werkt.', lateL: 'Staat op het bord al Eindcheck? Tik dan onderaan op We stoppen.',
     codeBad: 'Deze code werkt niet. Kijk goed naar het bord en typ de code die daar nu staat. Klopt je klascode wel?', codeWait: 'Drie keer een foute code. Kijk goed naar het bord.', codeWaitN: n => `Je kunt het opnieuw proberen over ${n} seconden.`, codeAgain: 'Je kunt weer een code typen.',
     skipQ: (a, m) => { const n = Array.from({ length: m - a }, (x, i) => a + 1 + i); return `Je slaat missie ${n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1]} over. Zeker?`; }, skipNote: 'Het cijfer van die missies krijg je toch. Klopt het niet? Vergelijk eerst je klascode met het bord.', skipYes: 'Ja, sla over', skipNo: 'Nee, typ de code opnieuw',
     klasIs: 'Klascode op deze laptop', klasEdit: 'Verkeerd? Pas de klascode aan', klasL: 'Klascode van het bord', klasSave: 'Bewaar klascode', klasBack: 'Terug', klasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers. Kijk op het bord.', klasNone: 'Nog geen klascode. Typ de klascode van het bord.',
-    klasNote: 'De startcode hoort bij de klascode. Staat de klascode hier anders dan op het bord, dan werkt de startcode niet. Je voortgang blijft staan.', klasHelp: 'Staat op het bord. 5 tekens.', klasStartErr: 'Typ de klascode van het bord. Een klascode heeft 5 tekens: letters en cijfers.', klasSaved: k => `Klascode is nu ${k}.`,
+    klasNote: 'De startcode hoort bij de klascode. Staat de klascode hier anders dan op het bord, dan werkt de startcode niet. Je voortgang blijft staan.', klasHelp: 'Staat op het bord. 5 tekens.', klasTwice: k => `Kijk nog een keer op het bord. Staat daar ook ${k}? Tik dan weer op de knop.`, klasStartErr: 'Typ de klascode van het bord. Een klascode heeft 5 tekens: letters en cijfers.', klasSaved: k => `Klascode is nu ${k}.`,
     tKlasL: 'Klascode van de laptops', tKlasGo: 'Toon de codes', tKlasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers.', tCodesFor: k => `Startcodes voor klascode ${k} als het bord niet werkt (lees de code voor als de missie begint):`,
     codeShort: 'Typ de drie cijfers van het bord.', codePlay: c => `Speeltest zonder bord: de startcode is ${c}.`, codeSkip: (a, m) => `Deze code hoort bij missie ${m + 1}. ` + (m - a === 1 ? `Zaak ${a + 1} is voorbij: het cijfer krijg je toch.` : m - a === 2 ? `Zaak ${a + 1} en ${m} zijn voorbij: de cijfers krijg je toch.` : `Zaak ${a + 1} tot en met ${m} zijn voorbij: de cijfers krijg je toch.`),
     freeK: 'Pas op · zonder ster', freeTodo: 'Eerst nog dit: Fenna stuurt een mail door. Zie jij wat er niet klopt?', freeGo: 'Bekijk de mail',
@@ -33,18 +35,19 @@
     coachTalk: 'Niemand vast? Praat samen:', coachMake: 'Of verzin samen een nieuwe kaart voor deze zaak: een verzonnen leerling, en klopt het of klopt het niet? Schrijf hem op. Misschien kiest je docent hem straks.',
     eyebrow: 'Escape 18 · 4 zaken · samen met het bord, één lesuur', roles: ['Links tikt. Rechts is de checker en vraagt: waarom?', 'Wissel! Rechts tikt. Links is de checker en vraagt: waarom?'],
     slotsDone: k => k === 0 ? 'Vier zaken gespeeld!' : k === 4 ? 'Alle vier de sloten open!' : `Jullie openden ${k} van de 4 sloten.`, slotsLead: k => k === 0 ? 'Jullie speelden alle vier de zaken.' : k === 4 ? 'Jullie openden alle vier de sloten.' : `Jullie openden ${k} van de 4 sloten.`, stopNote: 'De tijd was om. Alle cijfers voor de kast hebben jullie.', again: 'Er is nog tijd. Verbeter jullie ronde.',
-    zOk: 'Je was zeker, en het klopt.', zNo: 'Je was zeker, maar dit klopte niet. Juist zo\'n fout onthoud je.', gOk: 'Goed gegokt. Lees even waarom het klopt.', gNo: 'Een gok mag mis zijn. Lees waarom.', confNew: 'Nieuw: sluit je eerste antwoord af met Zeker of Gok. Eerlijk is goed.',
+    zOk: 'Je was zeker, en het klopt.', zNo: 'Je was zeker, maar dit klopte niet. Juist zo\'n fout onthoud je.', gOk: 'Goed gegokt. Lees even waarom het klopt.', gNo: 'Een gok mag mis zijn. Lees waarom.', nextRank: (n, k) => `nog ${n} tot ${k}`, topRank: 'goud!',
+    say: 'Lees voor', sayStop: 'Stop', word: w => `Wat is ${w}?`, rcLater: 'Nog tijd? Weet je nog?',
     spoedK: 'Spoedzaak', spoedLead: n => n === 1 ? 'Nog tijd? Mevrouw Bakker heeft een spoedzaak. Je hebt twee regels nodig.' : 'Nog tijd? Er ligt nog een spoedzaak.', spoedGo: 'Doe de spoedzaak',
     timeH: 'Tijd! Kijk naar het bord: de eindcheck.', timeNext: 'Nu de eindcheck: dezelfde soort vragen als aan het begin. Neem rustig de tijd.',
-    moreQ: 'Nog twee vragen (mag je overslaan)',
+    moreQ: 'Meer vragen (mag)',
     tCodes: 'Startcodes als het bord niet werkt (lees de code voor als de missie begint):', tCodesNone: 'Startcodes: start eerst de les, dan staan ze hier.',
     rules: ['Elke zaak begint op het bord: een uitleg van ongeveer 2 minuten. Gok mee met je vingers.', 'Dan de missie op de laptop, met z\'n tweeën. In één keer goed: een ster. De tweede keer goed: een halve ster.',
       'Iets gemist? Tik op Terugkijken. Dat kost de ster van die opdracht.', 'Elke missie geeft een cijfer en opent een slot. Klaar en nog tijd? Doe de Turbo.', 'Na vier zaken: de code van de archiefkast, de eindcheck en de eindbaas.'],
     stepsL: 'Stappen van de missie', recallS: 'Weet je nog?', turboS: 'Turbo', now: ' (nu)',
     clockSr: 'Tijd voor de missie: ', peek: 'Terugkijken', peekCost: 'kost je ster', peekH: 'Dit neem je mee',
     peekK: 'Zo eindigde de uitleg op het bord.', peekClose: 'Terug naar de missie', peekUsed: 'Terugkijken gebruikt: geen ster voor deze opdracht.',
-    ok: '✓ Goed.', no: '✗ Niet goed.', firstRight: (a, n, x) => `${a} van de ${n} kaarten in één keer goed. Laatste kaart: ${x}`, swipeHint: 'Veeg de kaart, of tik op een knop.', swipeWide: 'Pijltjestoetsen werken ook.',
-    kiesHint: 'Tik op een knop. De toetsen 1, 2 en 3 werken ook.', pos: (i, n) => `Kaart ${i} van ${n}`, redo: (i, n) => `Nog een keer: kaart ${i} van ${n}`,
+    ok: '✓ Goed.', no: '✗ Niet goed.', firstRight: (a, n, x) => `${a} van de ${n} kaarten in één keer goed. Laatste kaart: ${x}`, swipeHint: 'Veeg of tik.', swipeWide: 'Pijltjestoetsen werken ook.',
+    kiesHint: 'Tik, of toets 1, 2 of 3.', pos: (i, n) => `Kaart ${i} van ${n}`, redo: (i, n) => `Nog een keer: kaart ${i} van ${n}`,
     lineT: { turn: x => `Waar hoort <b>${esc(x)}</b>? Tik op een plek op de lijn.`, pickOne: 'Tik op een kaart om hem te kiezen.', all: 'Alle kaarten liggen. Klopt het? Tik op Controleer.',
       tray: 'Kaarten zonder plek', trayEmpty: 'Alle kaarten liggen op de lijn.', line: 'De lijn', here: 'leg de kaart hier', move: 'tik om te verplaatsen' },
     check: 'Controleer', needAll: 'Leg eerst alle kaarten op de lijn.', needPick: 'Tik eerst iets aan.',
@@ -66,12 +69,16 @@
     tBoardH: 'Klasbord voor deze les (gok, kijk, doe)',
     tBoardText: 'Open het klasbord op de computer van het digibord. Het bord speelt het intro, de vier briefings met de gok, de klok van elke missie, de sloten, de kast en de nabespreking. Het bord en de laptops zijn los van elkaar: er gaat niets heen en weer.',
     tBoardBtn: 'Open het klasbord', tBoardA4: 'De A4 voor deze les (pdf)', tBoardScript: 'Voorleesscript van de vier briefings',
-    tBoardNote: 'Geen geluid of geen video op het bord? Kies op het bord Voorlezen en lees het script voor. De laptops werken hetzelfde.',
+    tBoardNote: 'Geen geluid op het bord? De les werkt hetzelfde: u leest de zinnen voor. Valt het bord uit? Lees dan voor uit het voorleesscript en noem de startcodes hieronder.',
+    tClockH: 'De klok staat op het klasbord', tClockText: ['U hoeft hier geen klok te starten. Het klasbord houdt de tijd bij, van 0:00 tot 45:00.', 'De laptops stoppen vanzelf: elke missie, de archiefkast en de eindbaas. Niemand hoeft op We stoppen te tikken.', 'Loopt de klas achter? Het klasbord haalt zelf in en zegt wat u kunt overslaan.'],
+    tResBtn: 'Toon het klasresultaat (na de les)', tResUndo: 'Verberg het klasresultaat', tResNote: 'Alleen als u Ja koos bij delen.', tTyped: 'De laptops lopen gelijk met het klasbord en stoppen vanzelf.', tStopH: 'Het klasresultaat', tStopSteps: ['Klaar met de les? Dan staat hieronder wat de klas invulde.'],
+    qsStrook: 'Open de strookjes (pdf)', probs: { join: ['Laat ze de QR-code op het bord scannen, of de link precies overtypen.', 'Wordt de klascode geweigerd? Vergelijk hem teken voor teken met het bord. Zonder klascode werken de startcodes niet.', 'Werkt de link op een laptop niet? Laat dat tweetal meedoen met een ander tweetal: met z\'n vieren op een scherm.'],
+      timer: ['De klok staat op het klasbord. Herladen kan: het bord onthoudt waar u was.', 'Is het bord helemaal weg? Lees voor uit het voorleesscript. De startcodes staan bovenaan dit scherm.'] },
     qsPlan: ['plan', 'Lees de A4 Gok, kijk, doe', 'Eén A4: wat u per minuut doet en welke toets op het klasbord. Ongeveer 3 minuten.'],
     qsBoard: ['board', 'Start de les en open het klasbord', 'Kies Ja of Nee bij de vraag over delen en tik op Start de les. Open dan het klasbord: het toont de klascode en bij elke missie de startcode.'],
     qsPrint: ['print', 'Print de strookjes', 'Mijn volgende stap, 4 per A4: één per leerling. Leg ze vooraf bij de laptops.']
   };
-  const cyT = t13 => (k, ...a) => k === 'klasHelp' ? CYS.klasHelp : k === 'klasErr' ? CYS.klasStartErr : k === 'accRules' ? CYS.rules : k === 'v13TimeH' ? CYS.timeH : k === 'v13TimeNext' ? CYS.timeNext : k === 'eyebrowStart' ? CYS.eyebrow : k === 'roomsDone' ? CYS.slotsDone(cyOpenN()) : k === 'v13TimeLead' ? CYS.slotsLead(cyOpenN()) : k === 'wonStopNote' ? CYS.stopNote : k === 'bxAgainNote' ? CYS.again : k === 'qsSteps' ? t13(k, ...a).map(x => x[0] === 'plan' ? CYS.qsPlan : x[0] === 'board' ? CYS.qsBoard : x[0] === 'print' ? CYS.qsPrint : x) : t13(k, ...a); // also after setLang (a reload, the end screen): see the hook in maak_motor.py
+  const cyT = t13 => (k, ...a) => k === 'klasHelp' ? CYS.klasHelp : k === 'klasErr' ? CYS.klasStartErr : k === 'accRules' ? CYS.rules : k === 'v13TimeH' ? CYS.timeH : k === 'v13TimeNext' ? CYS.timeNext : k === 'eyebrowStart' ? CYS.eyebrow : k === 'roomsDone' ? CYS.slotsDone(cyOpenN()) : k === 'v13TimeLead' ? CYS.slotsLead(cyOpenN()) : k === 'wonStopNote' ? CYS.stopNote : k === 'bxAgainNote' ? CYS.again : k === 'typedNote' ? CYS.tTyped : k === 'stopH' ? CYS.tStopH : k === 'stopBoard' ? CYS.tStopSteps : k === 'probs' ? t13(k, ...a).map(x => CYS.probs[x[0]] ? [x[0], x[1], CYS.probs[x[0]]] : x) : k === 'qsSteps' ? t13(k, ...a).map(x => x[0] === 'plan' ? CYS.qsPlan : x[0] === 'board' ? CYS.qsBoard : x[0] === 'print' ? CYS.qsPrint : x) : t13(k, ...a); // also after setLang (a reload, the end screen): see the hook in maak_motor.py
   if (CY) { t = cyT(t); document.documentElement.classList.add('cy'); }
   const cyOpenN = () => ((S.run && S.run.cyLock) || []).filter(x => x === 'open').length; // the locks a pair opened itself (a half lock gave its digit when the time was up)
   const cyM = i => XC.missions[i == null ? run().ri : i], cyRoom = i => L.rooms[i == null ? run().ri : i];
@@ -82,23 +89,35 @@
   // mission; the missions in between are over (their digit comes, no event). bord.js has the same cyCode; test/run-bord.mjs compares the two.
   const cySeed = () => { const k = String((S.run && S.run.klas) || S.klas || T.code || '').toUpperCase(); return /^[A-Z0-9]{5}$/.test(k) && k !== 'GEEN' ? k : ''; };
   // MUST 3 (grade 74.5) and version 1.1: a typo of one digit AND a swap of two digits (145 for 154) never give another valid code. The code words are the
-  // 82 numbers abc with a from 1 to 9 and a + 2b + 3c a multiple of 11 (as in an ISBN: every weight and every difference of weights is no multiple of
-  // 11). Every class code puts them in its own order (a hash), and mission n takes slots n-1 times 20 to n times 20 minus 1 (80 of the 82). bord.js has the same.
+  // numbers abc with a from 1 to 9 and a + 2b + 3c = r modulo 11 (as in an ISBN: every weight and every difference of weights is no multiple of 11), 81 or
+  // 82 of them. Bug 8 (grade 75.1): r comes from the class code (cyRest), so two class codes with one other character or two swapped ones share no code word at
+  // all, unless the two characters have the same rest (3 of the 31, never two that look alike). Every class code also orders its words by its own
+  // hash; mission n takes 20 slots. bord.js has the same functions (run-bord.mjs compares them).
   const CY_CAP = 20; // slots (of 15 s) per mission: the board uses at most 15 of them (225 s)
   const cyHash = str => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
   const cyWordsMemo = {};
-  function cyWords(seed) { if (cyWordsMemo[seed]) return cyWordsMemo[seed]; const w = []; for (let a = 1; a <= 9; a++) for (let b = 0; b <= 9; b++) for (let c = 0; c <= 9; c++) if ((a + 2 * b + 3 * c) % 11 === 0) w.push(a * 100 + b * 10 + c);
+  const CY_ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ65243897'; // the 32 characters of a class code; the digits in this order, so S and 5, G and 6, Z and 2, B and 8 never have the same rest modulo 11
+  const cySum = k => [...String(k || '')].reduce((s, ch, i) => s + (i + 1) * CY_ALPH.indexOf(ch), 0), cyRest = seed => ((cySum(seed) % 11) + 11) % 11;
+  function cyWords(seed) { if (cyWordsMemo[seed]) return cyWordsMemo[seed]; const w = [], r = cyRest(seed); for (let a = 1; a <= 9; a++) for (let b = 0; b <= 9; b++) for (let c = 0; c <= 9; c++) if ((a + 2 * b + 3 * c) % 11 === r) w.push(a * 100 + b * 10 + c);
     return (cyWordsMemo[seed] = w.map(x => [cyHash(`e18|${seed}|${x}`), x]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(x => x[1])); }
   function cyCode(seed, n, slot) { const W = cyWords(seed), k = ((slot % CY_CAP) + CY_CAP) % CY_CAP; return W[((n - 1) * CY_CAP + k) % W.length]; }
+  // Bug 8, first line of defence: a class code made on the teacher screen of this lesson checks itself (cySum is 5 modulo 31, a prime). Typed on a laptop with
+  // one wrong character or two swapped ones, the sum is off and the laptop asks to look at the board once more. A class code from elsewhere has no
+  // such sum: then the pair gets the same question once and goes on with a second tap. A link or a QR code is never asked. bord.js has cyKlasOk too.
+  const cyKlasOk = k => ((cySum(k) % 31) + 31) % 31 === 5;
+  const cyMakeKlas = f => { let k = f(); for (let i = 0; i < 4000 && !cyKlasOk(k); i++) k = f(); return k; };
   const cySecOf = m => CYQ || XC.missions[m].sec || 240;
   function cyFind(code) { const r = run(), seed = cySeed(), c = Number(code);
     for (let m = r.ri; m < XC.missions.length; m++) { const max = Math.min(CY_CAP - 1, Math.ceil(cySecOf(m) / CY_SLOT) + 3); for (let k = 0; k <= max; k++) if (cyCode(seed, m + 1, k) === c) return { m, slot: k }; }
     return null; }
-  // MUST 3: the end of the escape and of the boss follow the board after mission 4 (its clock comes from the start code), else the start check
-  const cyBossEnd = () => { const r = S.run; return !r || !r.t0 ? now() + 600000 : r.cyM4End ? r.cyM4End + CY_AFTER.bossEndSec * 1000 : r.t0 + CY_BOSS_MIN * 60000; };
+  // MUST 3: the end of the escape and of the boss follow the board after mission 4 (its clock comes from the start code). A pair that left for the end check
+  // without that code (We stoppen, because the board was there) counts from that moment, as if the time of the cabinet was over.
+  const cyBossEnd = () => { const r = S.run; return !r || !r.t0 ? now() + 600000 : r.cyM4End ? r.cyM4End + CY_AFTER.bossEndSec * 1000 : (r.cyLeft || now()) + (CY_AFTER.bossEndSec - CY_AFTER.kastSec) * 1000; };
+  // The end of the plan without a start code of mission 4: the cases left after the last mission of this laptop (or after the start check), and the cabinet
+  const cyPlanEnd = () => { const r = S.run, N = XC.missions.length; let i = N - 1, ends = r.cyEnds || []; while (i >= 0 && !ends[i]) i--; return (i >= 0 ? ends[i] : r.t0) + ((N - 1 - i) * CY_AFTER.caseSec + CY_AFTER.kastSec) * 1000; };
   const cyCutAt = () => { const r = S.run; if (!r || !r.t0) return 0; const last = (r.cyLock || [])[XC.missions.length - 1]; // a pair that did not finish mission 4 goes sooner
     const grace = S.view === 'lock' && last === 'open' ? CY_AFTER.kastGraceSec : 0; // typing the code of the cabinet: a little longer
-    return r.cyM4End ? r.cyM4End + (last === 'half' ? CY_AFTER.kastHalfSec : CY_AFTER.kastSec + grace) * 1000 : r.t0 + (CY_AFTER.cutFromStartSec + grace) * 1000; };
+    return r.cyM4End ? r.cyM4End + (last === 'half' ? CY_AFTER.kastHalfSec : CY_AFTER.kastSec + grace) * 1000 : cyPlanEnd() + CY_AFTER.lateSec * 1000; };
   const cyS = id => { const c = run().cy; return c.st[id] || (c.st[id] = {}); };
   const cyBoardHref = () => 'bord.html' + (T.code && LOG.validCode(T.code) ? '?klas=' + encodeURIComponent(T.code) : '');
   function cyLive(x) { let el = document.getElementById('cylive'); if (!el) { el = document.createElement('p'); el.id = 'cylive'; el.className = 'sr'; el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); } el.textContent = ''; setTimeout(() => { el.textContent = x; }, 60); }
@@ -143,14 +162,15 @@
     let r = run(), c = r.cy; elapsed = Math.max(0, Math.min(120000, elapsed || 0));
     if (hit.m > r.ri) { const a = r.ri; for (let k = a; k < hit.m; k++) { if (r.digits[k] == null) r.digits[k] = L.rooms[k].digit; r.cyLock[k] = r.cyLock[k] || 'half'; (r.cyRes = r.cyRes || [])[k] = { half: true, short: false, left: 0 }; } cyToBrief(hit.m, CYS.codeSkip(a, hit.m)); r = run(); c = r.cy; }
     const M = cyM();
-    c.t0 = now(); c.endAt = c.t0 + (CYQ || Math.max(CY_SLOT, cySecOf(r.ri) - hit.slot * CY_SLOT - CY_SLOT / 2)) * 1000 - (CYQ ? 0 : elapsed); /* CYQ: tests only */ c.slot = hit.slot; r.roomT0 = c.t0 - elapsed; c.short = cyShortNow(r.ri); const rec = !c.short && !!M.recall; c.ph = rec ? 'recall' : 'step'; c.k = c.short ? M.shortStep || 0 : 0; if (M.conf) c.banner = (c.banner ? c.banner + ' ' : '') + CYS.confNew; if (c.short) c.banner = (c.banner ? c.banner + ' ' : '') + t('v13ShortL'); c.codeMsg = ''; c.codeErr = 0; c.codeWait = 0; c.skipAsk = null;
-    if (r.ri === XC.missions.length - 1) r.cyM4End = c.endAt;
+    c.t0 = now(); c.endAt = c.t0 + (CYQ || Math.max(CY_SLOT, cySecOf(r.ri) - hit.slot * CY_SLOT - CY_SLOT / 2)) * 1000 - (CYQ ? 0 : elapsed); /* CYQ: tests only */ c.slot = hit.slot; r.roomT0 = c.t0 - elapsed; c.short = cyShortNow(r.ri); const rec = !c.short && !!M.recall; c.ph = rec ? 'recall' : 'step'; c.k = c.short ? M.shortStep || 0 : 0; if (c.short) c.banner = (c.banner ? c.banner + ' ' : '') + t('v13ShortL'); c.codeMsg = ''; c.codeErr = 0; c.codeWait = 0; c.skipAsk = null;
+    (r.cyEnds = r.cyEnds || [])[r.ri] = c.endAt; if (r.ri === XC.missions.length - 1) r.cyM4End = c.endAt;
     if (!rec) cyInit(M.steps[c.k]); S.view = 'mis'; v13Snd(rec && M.recall.call ? 'ring' : 'unlock'); render(c.banner ? '#cybanner' : '#cyq');
   }
   // MUST 2: the class code on this laptop. The pair can change it on the screen where the start code is typed; the run (session, digits, locks, clocks) stays.
   function cyKlasSave(v) {
     const r = run(), c = r.cy; if (!c) return; v = String(v || '').trim().toUpperCase();
-    if (!LOG.validCode(v)) { c.klasErr = true; c.klasTyped = v; return render('#cyklasin', true); }
+    if (!LOG.validCode(v)) { c.klasErr = true; c.klasAsk = ''; c.klasTyped = v; return render('#cyklasin', true); }
+    if (!cyKlasOk(v) && v !== cySeed() && c.klasAsk !== v) { c.klasErr = false; c.klasAsk = v; c.klasTyped = v; return render('#cyklastwice', true); } c.klasAsk = '';
     const other = v !== cySeed(); r.klas = v; S.klas = v; c.klasEdit = false; c.klasErr = false; c.klasTyped = ''; c.klasSaved = v;
     if (other) { c.codeMsg = ''; c.codeErr = 0; c.codeWait = 0; c.skipAsk = null; } // saving the same class code changes nothing: the 15 seconds, the count and the skip question stay
     try { const u = new URL(location.href); if (u.searchParams.has('klas')) { u.searchParams.set('klas', v); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) { /* no history here */ } // a reload keeps this run
@@ -186,12 +206,14 @@
   }
   function cyNext() { const c = run().cy, M = cyM(); if (!c.short && c.k + 1 < M.steps.length) { c.k++; c.ph = 'step'; cyInit(M.steps[c.k]); return render('#cyq'); }
     cyOpen(); }
-  function cyOpen() { const r = run(), c = r.cy, F = cyM().free; c.ph = 'open'; r.cyLock[r.ri] = 'open'; cyRes(false); if (F && !c.short && !(c.st[F.id] && c.st[F.id].done)) c.freeTodo = F.id; // MUST 5: the mail for every pair, before the Turbo
+  function cyOpen() { const r = run(), c = r.cy, F = cyM().free; c.ph = 'open'; cyAnim = now(); r.cyLock[r.ri] = 'open'; cyRes(false); if (F && !c.short && !(c.st[F.id] && c.st[F.id].done)) c.freeTodo = F.id; // MUST 5: the mail for every pair, before the Turbo
     cyDigit(); r.roomSec[r.ri] = Math.round((now() - r.roomT0) / 1000); v13Snd('open'); render('#cyh2'); }
   function cyDigit() { const r = run(), i = r.ri, R = cyRoom(); if (r.digits[i] != null) return; r.digits[i] = R.digit; r.roomSec[i] = Math.round((now() - r.roomT0) / 1000); plog('room', { room: R.id, sec: r.roomSec[i] }); LOG.flush(); v13Snd('unlock'); }
   function cyTimeUp() {
     const r = run(), c = r.cy; if (!c || c.timeUp || S.view !== 'mis') return; c.timeUp = true; c.peek = false;
-    if (c.ph === 'open' || c.ph === 'turbo' || c.ph === 'free' || c.ph === 'spoed') c.ph = 'open'; else { cyDigit(); r.cyLock[r.ri] = 'half'; cyRes(true); c.ph = 'half'; }
+    // The pair answered the last task, or holds the note of its only task, and only had to tap on: the lock is open (23 Dec 2026, second round)
+    const N = cyM().steps.length, ready = c.ph === 'step' ? c.k + 1 >= N && cyS(cyStep().id).done : c.ph === 'clue' && (c.short || c.k + 1 >= N); if (ready) { cyDigit(); r.cyLock[r.ri] = 'open'; cyRes(false); c.ph = 'open'; c.last = null; }
+    if (c.ph === 'open' || c.ph === 'turbo' || c.ph === 'free' || c.ph === 'spoed' || c.ph === 'rij') { c.ph = 'open'; if (r.wr) r.wr.on = false; } else { cyDigit(); r.cyLock[r.ri] = 'half'; cyRes(true); c.ph = 'half'; }
     c.freeTodo = ''; // version 1.1: after the time no task any more; the board shows the fake mail to the whole class before the next briefing
     v13Snd('time'); render('#cyh2'); cyLive(CYS.halfH);
   }
@@ -218,10 +240,12 @@
     const c = run().cy, M = cyM(); if (c.ph !== 'recall' || c.rc) return; const ok = (v === 'ja') === !!M.recall.ok;
     VORM.swipeFly(cardEl || document.getElementById('cycard'), v, ok); c.rc = v; v13Snd(ok ? 'right' : 'wrong'); render('#cyfb', true);
   }
-  // Zeker of gok (v1.3), in one mission only (cycli.missions[i].conf, mission 3): the first answer closes with Zeker or Gok, and the feedback says how well that
-  // fitted. No points for it and not in the events: one new rule, in one place.
-  function cyConf(St, s, right, conf) { s.extra = ''; if (!cyM().conf || s.tries !== 1 || !conf) return; s.extra = `<p class="v13-zm${right ? ' ok' : ''}" id="cyzg">${esc(conf === 'z' ? (right ? CYS.zOk : CYS.zNo) : right ? CYS.gOk : CYS.gNo)}</p>`; }
-  const cyGo = (act, s, off) => s.tries || !cyM().conf ? `<button type="button" class="btn esc-go" data-cy="${act}"${off ? ' disabled' : ''}>${CYS.check}</button>`
+  // Zeker of gok (v1.3): in every mission (cycli.missions[i].conf, since the second round of 23 Dec 2026; before in mission 3 only) the first answer of a
+  // task with Controleer closes with Zeker or Gok in its place, and the feedback says how well that fitted. The same two buttons every time, so there is no
+  // rule to read. Not on swipe cards and not on the fake mail. No points for it and not in the events.
+  const cyCf = () => !!cyM().conf && !(cyStep() || {}).free;
+  function cyConf(St, s, right, conf) { s.extra = ''; if (!cyCf() || s.tries !== 1 || !conf) return; s.extra = `<p class="v13-zm${right ? ' ok' : ''}" id="cyzg">${esc(conf === 'z' ? (right ? CYS.zOk : CYS.zNo) : right ? CYS.gOk : CYS.gNo)}</p>`; }
+  const cyGo = (act, s, off) => s.tries || !cyCf() ? `<button type="button" class="btn esc-go" data-cy="${act}"${off ? ' disabled' : ''}>${CYS.check}</button>`
     : `<span class="v13-confq" id="v13confq">${esc(t('v13ConfQ'))}</span><button type="button" class="btn esc-go" data-cy="${act}" data-conf="z"${off ? ' disabled' : ''}>${esc(t('v13Zeker'))}</button><button type="button" class="btn esc-go v13-gok" data-cy="${act}" data-conf="g"${off ? ' disabled' : ''}>${esc(t('v13Gok'))}</button>`;
   function cyLineCheck(conf) {
     const St = cyStep(), s = cyS(St.id); if (s.done) return; const ck = VORM.lineCheck(St, s.line);
@@ -242,7 +266,7 @@
     s.fb = { ok: false, text: CYS.tikWrong(St.correct.length) }; render('#cyfb', true);
   }
   function cyChat(v, conf) {
-    const St = cyStep(), s = cyS(St.id); if (s.done || s.tried.includes(v)) return; if (cyM().conf && !s.tries && !conf) { s.sel = v; return render(`[data-cy="chat"][data-v="${CSS.escape(v)}"]`, true); } // the first answer: pick, then Zeker or Gok
+    const St = cyStep(), s = cyS(St.id); if (s.done || s.tried.includes(v)) return; if (cyCf() && !s.tries && !conf) { s.sel = v; return render(`[data-cy="chat"][data-v="${CSS.escape(v)}"]`, true); } // the first answer: pick, then Zeker or Gok
     s.tries++; cyConf(St, s, v === St.correct, conf); if (s.tries === 1) s.firstChoice = v;
     if (v === St.correct) { s.fb = { ok: true, text: '' }; v13Snd('right'); cyDone(St, s, true); return render('#cyfb', true); }
     v13Snd('wrong'); s.tried.push(v);
@@ -266,6 +290,13 @@
   }
 
   // ----- views -----
+  let cyAnim = 0; // C3: the moment a lock opened; the first render of that screen plays the lock (shackle, sparks, 0.9 s), a later one does not
+  // C1: the next rank in reach, from the rank rule of the end screen (v12Rank): the smallest number of whole stars in a row that lifts the rank
+  function cyNextRank() {
+    const r = run(), R = ['brons', 'zilver', 'goud'], half = Math.ceil(nStd() / 2), m = r.std || 0, all = r.done || 0, p = v12Pts(r), bp = v12BPts(r), g = [[ACC.silver || .5, 1], [ACC.gold || .75, 2]];
+    const lv = k => { if (m + k < half) return -1; const f = (x, n) => g.reduce((a, [q, l]) => x >= Math.ceil(q * n - 1e-9) ? l : a, 0); return Math.max(f(p - bp + k, m + k), f(p + k, all + k)); }, cur = lv(0);
+    if (cur === 2) return CYS.topRank; for (let k = 1; k <= 6; k++) if (lv(k) > Math.max(cur, 0)) return CYS.nextRank(k, R[lv(k)]); return '';
+  }
   const cyFb = (fb, s) => (fb && (fb.text || fb.ok != null) ? `<p class="cy-fb ${fb.ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><b>${fb.ok ? CYS.ok : CYS.no}</b> ${esc(fb.text || '')}</p>` : '') + (s && s.extra ? s.extra : '');
   function cyHead() {
     const r = run(), c = r.cy, n = L.rooms.length, R = cyRoom(), k = (r.cyLock || []).filter(Boolean).length, mis = S.view === 'mis';
@@ -273,7 +304,7 @@
     const left = c && c.endAt ? Math.max(0, Math.ceil((c.endAt - now()) / 1000)) : 0, clock = mis && c && !c.timeUp && c.ph !== 'open' && c.ph !== 'half' ? `<p class="cy-clock${left <= 30 ? ' low' : ''}" id="cyclockw"><span class="sr">${CYS.clockSr}</span><b id="cyclock" role="timer" aria-live="off">${mmssS(left * 1000)}</b></p>` : '';
     const canPeek = mis && c && !c.timeUp && (c.ph === 'step' || c.ph === 'turbo');
     return `<header class="cy-top"><div class="cy-tl"><p class="cy-k">${esc(CYS.zaakN(r.ri + 1, n))}</p><h1 id="cyh" tabindex="-1">${esc(R.title)}</h1></div>
-      <ol class="cy-locks" aria-label="${esc(CYS.lockSr(k, n))}">${locks}</ol><p class="cy-stars"><span aria-hidden="true">★</span> <b>${esc(fmtPts(v12Pts(r)))}</b><span class="sr">${CYS.starsSr}</span></p>${clock}
+      <ol class="cy-locks" aria-label="${esc(CYS.lockSr(k, n))}">${locks}</ol><p class="cy-stars"><span aria-hidden="true">★</span> <b>${esc(fmtPts(v12Pts(r)))}</b><span class="sr">${CYS.starsSr}</span>${mis && ACC ? ` <small id="cyrank">${esc(cyNextRank())}</small>` : ''}</p>${clock}
       ${canPeek ? `<button type="button" class="btn ghost small cy-peekb" data-cy="peek" id="cypeek">${CYS.peek} <small>${CYS.peekCost}</small></button>` : ''}</header>`;
   }
   function cyStepper() {
@@ -286,16 +317,15 @@
     const r = run(), c = r.cy, i = r.ri, M = cyM(), first = i === 0, P = L.prologue || {};
     const story = first && Array.isArray(P.story) ? `<div class="cy-story">${P.story.map(x => `<p>${esc(x)}</p>`).join('')}</div>${v13Goals('pro')}` : '';
     return cyHead() + `<section class="card cy-watch">${c && c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}
-      <div class="cy-eye" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
-      <h2 id="cyh2" tabindex="-1">${CYS.watchH}</h2><p class="cy-big">${CYS.watchLead}</p><p class="cy-roles">${esc(CYS.roles[i % 2])}</p>${M.watch ? `<p class="cy-cue">${esc(M.watch)}</p>` : ''}${story}
-      ${cyCodeForm(i)}</section>`;
+      <h2 id="cyh2" class="cy-look" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${CYS.watchH}</h2>
+      ${cyCodeForm(i)}<p class="cy-roles">${esc(CYS.roles[i % 2])}</p>${M.watch ? `<p class="cy-cue">${esc(M.watch)}</p>` : ''}${story}</section>`;
   }
   function cyKlasBlock() { // MUST 2: which class code this laptop holds, and a way to change it without losing the run
     const r = run(), c = r.cy, k = cySeed(), edit = c.klasEdit || !k;
     if (!edit) return `<p class="cy-klas" id="cyklas">${esc(CYS.klasIs)}: <b class="t-url" id="cyklasv">${esc(k)}</b> <button type="button" class="btn ghost small" data-cy="klas-edit" id="cyklasedit">${esc(CYS.klasEdit)}</button></p>${c.klasSaved ? `<p class="note" id="cyklassaved" role="status">${esc(CYS.klasSaved(c.klasSaved))}</p>` : ''}`;
     return `<form class="cy-klasf" data-cyform="klas" novalidate><label for="cyklasin" class="cy-codel">${esc(CYS.klasL)}</label><p class="note" id="cyklasnote">${esc(k ? CYS.klasNote : CYS.klasNone)}</p>
       <div class="row"><input id="cyklasin" name="cyklasin" class="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(c.klasTyped != null && c.klasTyped !== '' ? c.klasTyped : k)}" aria-describedby="cyklasnote${c.klasErr ? ' cyklaserr' : ''}"${c.klasErr ? ' aria-invalid="true"' : ''}>
-      <button type="submit" class="btn esc-go" id="cyklassave">${esc(CYS.klasSave)}</button>${k ? `<button type="button" class="btn ghost" data-cy="klas-back" id="cyklasback">${esc(CYS.klasBack)}</button>` : ''}</div>${c.klasErr ? `<p class="err" role="alert" id="cyklaserr">${esc(CYS.klasErr)}</p>` : ''}</form>`;
+      <button type="submit" class="btn esc-go" id="cyklassave">${esc(CYS.klasSave)}</button>${k ? `<button type="button" class="btn ghost" data-cy="klas-back" id="cyklasback">${esc(CYS.klasBack)}</button>` : ''}</div>${c.klasErr ? `<p class="err" role="alert" id="cyklaserr">${esc(CYS.klasErr)}</p>` : ''}${c.klasAsk ? `<p class="err cy-twice" role="alert" id="cyklastwice" tabindex="-1">${esc(CYS.klasTwice(c.klasAsk))}</p>` : ''}</form>`;
   }
   function cySkipBlock() { // MUST 3: a code of a later mission asks first
     const r = run(), a = r.cy.skipAsk;
@@ -306,10 +336,11 @@
   function cyCodeForm(i) {
     const c = run().cy; if (c && c.codeWait && c.codeWait - now() > CY_WAIT * 1000) c.codeWait = now() + CY_WAIT * 1000; // a clock that jumped back never makes the wait longer than 15 s
     const wait = c && c.codeWait && now() < c.codeWait, msg = wait ? CYS.codeWait : c && c.codeMsg;
-    if (c && c.skipAsk) return cyKlasBlock() + cySkipBlock();
-    return cyKlasBlock() + `<form class="cy-code" data-cyform="code" novalidate><label for="cycode" class="cy-codel">${esc(CYS.codeL)}</label><div class="row"><input id="cycode" name="cycode" class="cy-codein" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" spellcheck="false" aria-describedby="cycodenote"${wait ? ' disabled' : ''}>
+    if (c && c.skipAsk) return cySkipBlock() + cyKlasBlock();
+    const klas = cyKlasBlock(), first = c && (c.klasEdit || !cySeed()); // the class code comes first only while the pair is changing it
+    return (first ? klas : '') + `<form class="cy-code" data-cyform="code" novalidate><label for="cycode" class="cy-codel">${esc(CYS.codeL)}</label><div class="row"><input id="cycode" name="cycode" class="cy-codein" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" spellcheck="false" aria-describedby="cycodenote"${wait ? ' disabled' : ''}>
       <button type="submit" class="btn esc-go big" id="cystart"${wait ? ' disabled' : ''}>${esc(CYS.start(i + 1))}</button></div>${msg ? `<p class="err" role="alert" id="cycodeerr">${esc(msg)}</p>` : ''}${wait ? `<p class="note cy-waitn" id="cywait">${esc(CYS.codeWaitN('\u0001')).replace('\u0001', `<b id="cywaitn">${cyWaitLeft(c)}</b>`)}</p>` : ''}<p class="note" id="cycodenote">${esc(CYS.codeNote)}</p>
-      ${SPEELTEST ? `<p class="note" id="cycodeplay">${esc(CYS.codePlay(cyCode(cySeed(), i + 1, 0)))}</p>` : ''}</form>`;
+      <p class="cy-late" id="cylate" role="status" hidden>${esc(CYS.lateL)}</p>${SPEELTEST ? `<p class="note" id="cycodeplay">${esc(CYS.codePlay(cyCode(cySeed(), i + 1, 0)))}</p>` : ''}</form>${first ? '' : klas}`;
   }
   const cyCardHead = card => `<p class="cy-who">${card.tag ? `<span class="cy-tag">${esc(card.tag)}</span> ` : ''}<span class="cy-av" aria-hidden="true">${esc(card.who[0])}</span> <b>${esc(card.who)}</b>${card.pre ? ' ' + esc(card.pre) : ''}${card.chip ? ` <span class="cy-chip">${esc(card.chip)}</span>` : ''}</p>${card.sub ? `<p class="cy-sub">${esc(card.sub)}</p>` : ''}
     <h3 class="cy-main" id="cyc" tabindex="-1">${esc(card.main)}</h3>${(card.facts || []).map(([k, v]) => `<p class="cy-fact">${esc(k)}: <span class="cy-chip c2">${esc(v)}</span></p>`).join('')}`;
@@ -341,7 +372,7 @@
   function cyChatBody(St, s) {
     const txt = v => (St.options.find(o => o[0] === v) || [v, ''])[1];
     const after = s.done ? `<p class="cy-bub me"><b>${CYS.you}</b> ${esc(txt(St.correct))}</p>` + (St.after || []).map(([who, nm, x]) => `<p class="cy-bub ${who === 'me' ? 'me' : 'them'}"><b>${esc(nm)}</b> ${esc(x)}</p>`).join('') : '';
-    const opts = s.done ? '' : `<p class="cy-pickq" id="cypickq">${CYS.chatPick}</p><div class="cy-opts" role="group" aria-labelledby="cypickq">${St.options.map(([v, x]) => `<button type="button" class="cy-opt" data-cy="chat" data-v="${esc(v)}"${s.tried.includes(v) ? ' disabled' : ''}${s.tries || !cyM().conf ? '' : ` aria-pressed="${s.sel === v}"`}>${esc(x)}</button>`).join('')}</div>${s.tries || !cyM().conf ? '' : `<div class="row cy-stick">${cyGo('chat-ok', s, !s.sel)}</div>`}`;
+    const opts = s.done ? '' : `<p class="cy-pickq" id="cypickq">${CYS.chatPick}</p><div class="cy-opts" role="group" aria-labelledby="cypickq">${St.options.map(([v, x]) => `<button type="button" class="cy-opt" data-cy="chat" data-v="${esc(v)}"${s.tried.includes(v) ? ' disabled' : ''}${s.tries || !cyCf() ? '' : ` aria-pressed="${s.sel === v}"`}>${esc(x)}</button>`).join('')}</div>${s.tries || !cyCf() ? '' : `<div class="row cy-stick">${cyGo('chat-ok', s, !s.sel)}</div>`}`;
     return `<h2 class="cy-h2" id="cyq" tabindex="-1">${esc(St.title)}</h2><div class="cy-chat" role="group" aria-label="${esc(CYS.chatWith(St.name))}"><p class="cy-chath"><span class="cy-av" aria-hidden="true">${esc(St.name[0])}</span> <b>${esc(St.name)}</b> <small>${esc(St.sub || '')}</small></p>${St.msgs.map(x => `<p class="cy-bub them">${esc(x)}</p>`).join('')}${after}</div>
       ${cyFb(s.fb, s)}${opts}${s.done ? `<div class="row cy-stick">${cyNextBtn()}</div>` : ''}`;
   }
@@ -389,11 +420,18 @@
     const turbo = !half && !c.timeUp && !c.freeTodo && !c.short && M.turbo && c.turbo !== 'done' ? `<section class="cy-turbo"><p>${CYS.turboLead}</p><button type="button" class="btn esc-go" data-cy="turbo" id="cyturbo">${CYS.turboGo}</button></section>` : '';
     const free = c.freeTodo ? `<section class="cy-turbo cy-free"><p>${esc(CYS.freeTodo)}</p><button type="button" class="btn esc-go" data-cy="free" id="cyfree">${esc(CYS.freeGo)}</button></section>` : '';
     const sp = !half && !c.timeUp && !c.freeTodo && c.turbo === 'done' && cySpoedNext(c) ? `<section class="cy-turbo cy-spoed"><p>${esc(CYS.spoedLead(Object.keys(c.sp || {}).length + 1))}</p><button type="button" class="btn esc-go" data-cy="spoed" id="cyspoed">${esc(CYS.spoedGo)}</button></section>` : '';
-    const talk = (R.discuss || [])[0], coach = !half && (c.turbo === 'done' || c.short) && !sp && !c.timeUp ? `<section class="cy-coach" id="cycoach" aria-labelledby="cycoachh"><p class="cy-k">${esc(CYS.coachK)}</p><h3 id="cycoachh">${esc(CYS.coachH)}</h3><ul><li>${esc(CYS.coachHelp)}</li>${talk ? `<li>${esc(CYS.coachTalk)} <b>${esc(talk)}</b></li>` : ''}<li>${esc(CYS.coachMake)}</li></ul></section>` : '';
-    return (c.ph === 'open' ? cyLast(c) : '') + `<div class="cy-lockbig ${half ? 'half' : 'open'}" aria-hidden="true">${LOCK_O}</div><h2 id="cyh2" tabindex="-1">${esc(h)}</h2>
+    const talk = (R.discuss || [])[0], rij = !half && !sp && !free ? cyRijCard(c) : '', later = !half && c.short && !c.timeUp ? cyLaterHtml(c) : '', coach = !half && c.turbo === 'done' && !sp && !c.timeUp ? `<section class="cy-coach" id="cycoach" aria-labelledby="cycoachh"><p class="cy-k">${esc(CYS.coachK)}</p><h3 id="cycoachh">${esc(CYS.coachH)}</h3><ul><li>${esc(CYS.coachHelp)}</li>${talk ? `<li>${esc(CYS.coachTalk)} <b>${esc(talk)}</b></li>` : ''}<li>${esc(CYS.coachMake)}</li></ul></section>` : '';
+    return (c.ph === 'open' ? cyLast(c) : '') + `<div class="cy-lockbig ${half ? 'half' : 'open'}${!half && now() - cyAnim < 900 ? ' anim' : ''}" aria-hidden="true">${LOCK_O}${half ? '' : '<i></i>'.repeat(8)}</div><h2 id="cyh2" tabindex="-1">${esc(h)}</h2>
       <p class="cy-big">${half ? esc(CYS.halfLead) : esc(CYS.digitLine)} <b class="cy-digit">${esc(R.digit)}</b>${half ? '' : ` <span class="cy-pts">· ${esc(CYS.starsHere)} ${esc(fmtPts(c.pts || 0))}</span>`}</p>
-      ${free}${v13NoteGoal(R)}${remText2 ? `<div class="cy-keep"><p class="cy-k">${CYS.remember}</p><p>${esc(remText2)}</p></div>` : ''}${turbo}${sp}${coach}
-      <p class="cy-wait">${esc(last ? CYS.waitKast : CYS.wait(i + 2))}</p>${free ? '' : `<div class="row"><button type="button" class="btn ${turbo || sp ? 'ghost' : 'esc-go'}" data-cy="next" id="cynext">${esc(last ? CYS.toKast : CYS.toNext(i + 2))}</button></div>`}`;
+      ${free}${v13NoteGoal(R)}${remText2 ? `<div class="cy-keep"><p class="cy-k">${CYS.remember}</p><p>${esc(remText2)}</p></div>` : ''}${turbo}${sp}${later}${rij}${coach}
+      <p class="cy-wait">${esc(last ? CYS.waitKast : CYS.wait(i + 2))}</p>${free ? '' : `<div class="row"><button type="button" class="btn ${turbo || sp || rij || later ? 'ghost' : 'esc-go'}" data-cy="next" id="cynext">${esc(last ? CYS.toKast : CYS.toNext(i + 2))}</button></div>`}`;
+  }
+  // B2: a pair in the short form skips Weet je nog? at the start of the mission. It comes back here, on the open lock, while the pair waits for the board:
+  // so it never costs time of the mission. One tap, then the rule. No star, nothing sent.
+  function cyLaterHtml(c) {
+    const M = cyM(), R = M.recall; if (!R) return ''; const C = R.call ? cyRoom().v13.call : null, good = C ? C.correct : R.ok ? 'ja' : 'nee', opts = C ? ordered({ id: 'call-' + cyRoom().id, options: C.options }) : [['ja', t('v13Klopt')], ['nee', t('v13KloptNiet')]], a = c.rc;
+    return `<section class="cy-turbo cy-later" id="cylater"><p><b>${esc(CYS.rcLater)}</b> ${esc(C ? `${C.who} vraagt: ${C.say}` : R.s)}</p><div class="cy-opts" role="group" aria-label="${t('answers')}">${opts.map(([v, x]) => `<button type="button" class="cy-opt${a && v === good ? ' v13-good' : ''}" data-cy="later" data-v="${esc(v)}"${a ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>
+      ${a ? `<div class="cy-fb ${a === good ? 'ok' : 'no'}" id="cylaterfb" tabindex="-1"><p><b>${esc(a === good ? CYS.recallOk : CYS.recallNo)}</b> ${esc(C ? C.fix : R.fix)}</p></div>` : ''}</section>`;
   }
   function cyPeekHtml() {
     const M = cyM(), P = M.sum || { rows: [] };
@@ -403,9 +441,9 @@
   }
   function cyMisView() {
     const r = run(), c = r.cy; if (!c) return '';
-    const body = c.ph === 'recall' ? cyRecallBody() : c.ph === 'step' ? (c.k > 0 || (cyM().recall && c.rc) ? cyLast(c) : '') + cyTask(cyStep()) : c.ph === 'clue' ? cyClueBody() : c.ph === 'spoed' ? `<p class="cy-turbok">${esc(CYS.spoedK)}</p>` + cySpoedBody() : c.ph === 'open' ? cyOpenBody(false) : c.ph === 'half' ? cyOpenBody(true)
+    const body = c.ph === 'recall' ? cyRecallBody() : c.ph === 'step' ? (c.k > 0 || (cyM().recall && c.rc) ? cyLast(c) : '') + cyTask(cyStep()) : c.ph === 'clue' ? cyClueBody() : c.ph === 'spoed' ? `<p class="cy-turbok">${esc(CYS.spoedK)}</p>` + cySpoedBody() : c.ph === 'rij' ? cyRijHtml() : c.ph === 'open' ? cyOpenBody(false) : c.ph === 'half' ? cyOpenBody(true)
       : c.ph === 'turbo' ? `<p class="cy-turbok">${CYS.turboK}</p>` + cyTask(cyStep()) : c.ph === 'free' ? `<p class="cy-turbok">${esc(CYS.freeK)}</p>` + cyTask(cyStep()) : '';
-    return cyHead() + `<section class="card cy-mis cy-ph-${c.ph}">${c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}${c.ph === 'half' || c.ph === 'open' || c.ph === 'free' || c.ph === 'spoed' ? '' : cyStepper()}${body}</section>${c.peek ? cyPeekHtml() : ''}`;
+    return cyHead() + `<section class="card cy-mis cy-ph-${c.ph}">${c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}${c.ph === 'half' || c.ph === 'open' || c.ph === 'free' || c.ph === 'spoed' || c.ph === 'rij' ? '' : cyStepper()}${cyTools(c, body)}${body}</section>${c.peek ? cyPeekHtml() : ''}`;
   }
   function cyTeacherCard() {
     return `<section class="t-card cy-tcard" id="cybord"><h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p><div class="row"><a class="btn esc-go" href="${esc(cyBoardHref())}" target="_blank" rel="noopener" id="cybordlink">${esc(CYS.tBoardBtn)}</a>
@@ -425,8 +463,9 @@
     const el = document.getElementById('cywaitn'), n = String(cyWaitLeft(c)); if (el && el.textContent !== n) el.textContent = n;
   }
   function cyPost(v) { // after a render: the slider and its reveal need their positions (CSSOM; no inline style attributes under the CSP)
+    if (v === 'check' && S.phase === 'end' && S.run && !S.run.cyLeft) S.run.cyLeft = now(); // see cyBossEnd
     if (v === 'brief') cyArmWait();
-    if (v === 'mis') VORM.sliderPlace(app);
+    if (v === 'mis') VORM.sliderPlace(app); cySayStop();
   }
 
   // ----- input: taps, keys, the swipe and the drag (the drag handlers are the boss's, see VORM.swipeInit and VORM.lineInit) -----
@@ -436,7 +475,7 @@
     const a = b.dataset.cy || b.dataset.act, v = b.dataset.v, c = run().cy; if (!c) return;
     if (S.view === 'brief') { // the start code screen: change the class code, confirm or cancel a skip
       if (a === 'klas-edit') { c.klasEdit = true; c.klasSaved = ''; c.klasErr = false; c.klasTyped = ''; return render('#cyklasin', true); }
-      if (a === 'klas-back') { c.klasEdit = false; c.klasErr = false; c.klasTyped = ''; return render('#cycode', true); }
+      if (a === 'klas-back') { c.klasEdit = false; c.klasErr = false; c.klasAsk = ''; c.klasTyped = ''; return render('#cycode', true); }
       if (a === 'skip-yes') return cySkip(true);
       if (a === 'skip-no') return cySkip(false);
       return;
@@ -445,6 +484,8 @@
     if (a === 'peek') return cyPeek(true);
     if (a === 'peek-close') return cyPeek(false);
     if (a === 'cy-rc') return cyRecall(v);
+    if (a === 'later' && c.ph === 'open' && !c.rc) { const R = cyM().recall; c.rc = v; v13Snd(v === (R.call ? cyRoom().v13.call.correct : R.ok ? 'ja' : 'nee') ? 'right' : 'wrong'); return render('#cylaterfb', true); }
+    if (a === 'say') return cySay(); if (a === 'word') { c.word = c.word === v ? '' : v; return render(`[data-cy="word"][data-v="${CSS.escape(v)}"]`, true); }
     if (a === 'rc-next' && c.ph === 'recall') { c.ph = 'step'; c.k = 0; c.last = null; cyInit(cyM().steps[0]); return render('#cyq'); }
     if (a === 'cy-veeg' || a === 'cy-kies') return cyPick(v);
     if (a === 'cy-l-pick' || a === 'cy-l-put') { const St = cyStep(), s = cyS(St.id); if (s.done) return; const mv = VORM.lineAct(St, s.line, a === 'cy-l-put' ? 'put' : 'pick', v); if (!mv) return;
@@ -485,10 +526,10 @@
   function cyCut() { // MUST 3: when the board starts the end check, every pair still before the cabinet goes there (Tijd!, the lock event of We stoppen)
     const r = S.run; if (!CY || !r || !r.t0 || r.timeOut || r.kastSec != null || !['brief', 'mis', 'lock'].includes(S.view)) return;
     const at = cyCutAt(); if (!at || now() < at) return;
-    if (r.cy) r.cy.peek = false; r.timeOut = true; r.stopAsk = false; r.prevView = S.view; r.lockErr = false; r.lockVals = null; S.view = 'stop'; render('#stoph'); v13Snd('time');
+    if (r.cy) r.cy.peek = false; r.timeOut = true; r.stopAsk = false; r.prevView = S.view; r.lockErr = false; r.lockVals = null; r.cyLeft = now(); S.view = 'stop'; render('#stoph'); v13Snd('time');
   }
   function cyTick() {
-    cyCut(); cyWaitTick();
+    cyCut(); cyWaitTick(); { const e = document.getElementById('cylate'); if (e && e.hidden && S.view === 'brief' && S.run && S.run.t0 && !S.run.cyM4End && now() > cyPlanEnd()) e.hidden = false; } // the board may be at the end check already: say what to tap
     if (!CY || S.view !== 'mis' || !S.run || !run().cy) return; const c = run().cy; if (!c.endAt || c.timeUp || c.ph === 'open' || c.ph === 'half') { if (c.endAt && !c.timeUp && now() >= c.endAt) cyTimeUp(); return; }
     const left = Math.max(0, Math.ceil((c.endAt - now()) / 1000)), el = document.getElementById('cyclock');
     if (el && el.textContent !== mmssS(left * 1000)) { el.textContent = mmssS(left * 1000); const w = document.getElementById('cyclockw'); if (w) w.classList.toggle('low', left <= 30); }

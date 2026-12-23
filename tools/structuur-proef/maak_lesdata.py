@@ -85,8 +85,7 @@ def maak(ref):
     for k, v in C['set'].items():
         L[k] = v
     T, TS = dict(L['teacher'], plan=C['teacherPlan']), C.get('teacherSet', {})
-    if 'materials' in TS:
-        T['materials'] = TS['materials']
+    T.update({k: v for k, v in TS.items() if not k.startswith('_')})
     T['answers'] = dict(T['answers'], rows=antwoorden(L, C['cycli']))
     L['teacher'] = T
     L['boss'] = dict(L['boss'], **{k: v for k, v in C.get('bossSet', {}).items() if not k.startswith('_')})
@@ -137,12 +136,20 @@ def fouten(L, main_check):
     D = L['cycli'].get('doe')
     if D:  # Doe het nu (version 1.1): every address comes from the sources of the lesson, every route has a step
         need = {r[0] for r in D['routes'] if r[0] not in ('hbo', 'uni')} | {'hbo', 'uni', 'fix', 'weet'}
+        out += [f'doe/{k}: done ontbreekt (de kaart na Gedaan)' for k, x in D['steps'].items() if not x.get('done')]
         out += [f'doe: stap {k} ontbreekt' for k in need - set(D['steps'])]
         ok = {u for v in L['v13']['doe']['links'].values() for _, u in v} | {x['url'] for x in L['sources'].values()}
         out += [f'doe/{k}: adres {x["url"]} staat niet in de bronnen van de les' for k, x in D['steps'].items() if x['url'] not in ok]
         out += [f'doe: {f} mist mbo, fix of bach' for f in ('why', 'short', 'cal', 'calOpen') if set(D[f]) != {'mbo', 'fix', 'bach'}]
         if re.search(r'https?://|www\.', json.dumps({k: v for k, v in D.items() if not k.startswith('_') and k != 'steps'}) + ''.join(x['do'] + x['card'] for x in D['steps'].values())):
             out.append('doe: een adres in de tekst (gebruik url)')
+    B = L['cycli'].get('eindbaas')
+    if B:  # the two orders of the boss hold the same pupils, and the two-rule question exists
+        out += [f'eindbaas/{k}: andere soorten dan boss.order' for k in ('std', 'kort') if sorted(B[k]) != sorted(L['boss']['order'])]
+        out += [] if any(x['id'] == B['regel2'] and x['type'] == 'tf' for x in L['boss']['items']) else ['eindbaas/regel2: vraag bestaat niet of is geen waar of niet waar']
+    W = L['cycli'].get('wachtrij')
+    if W:
+        out += [f'wachtrij: datum {g[2]} van {g[0]} is geen antwoord' for g in W['goals'] if g[2] not in {a[0] for a in W['answers']}]
     s = json.dumps(L, ensure_ascii=False)
     if re.search('[\u2013\u2014]', s):
         out.append('gedachtestreepje in de lesdata')

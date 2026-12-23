@@ -4,7 +4,7 @@ window.E18_BORD = {
  "version": "cycli-1.1",
  "title": "Route 18",
  "url": "ollie0409.github.io/escape18/route-18-cycli/",
- "gokSec": 10,
+ "gokSec": 6,
  "revealSec": 15,
  "plan": [
   [
@@ -29,72 +29,72 @@ window.E18_BORD = {
   ],
   [
    "mis1",
-   460,
+   451,
    "Missie 1"
   ],
   [
    "reveal2",
-   670,
+   661,
    "Slot 1 open"
   ],
   [
    "brief2",
-   685,
+   676,
    "Briefing 2"
   ],
   [
    "mis2",
-   797,
+   777,
    "Missie 2"
   ],
   [
    "reveal3",
-   1012,
+   977,
    "Slot 2 open, nepmail"
   ],
   [
    "brief3",
-   1052,
+   1017,
    "Briefing 3"
   ],
   [
    "mis3",
-   1149,
+   1100,
    "Missie 3"
   ],
   [
    "reveal4",
-   1339,
+   1270,
    "Slot 3 open"
   ],
   [
    "brief4",
-   1354,
+   1285,
    "Briefing 4"
   ],
   [
    "mis4",
-   1439,
+   1363,
    "Missie 4"
   ],
   [
    "kast",
-   1619,
+   1543,
    "Slot 4 open, de archiefkast"
   ],
   [
    "eindcheck",
-   1738,
+   1662,
    "Eindcheck"
   ],
   [
    "eindbaas",
-   1858,
+   1782,
    "Eindbaas"
   ],
   [
    "eindscherm",
-   2009,
+   1983,
    "Eindscherm"
   ],
   [
@@ -126,8 +126,8 @@ window.E18_BORD = {
    "icon": "wegwijzer",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak1-stem.mp4",
    "file": "briefing-zaak1-stem.mp4",
-   "dur": 90.0,
-   "pauseAt": 44.51,
+   "dur": 84.56,
+   "pauseAt": 42.91,
    "sec": 210,
    "guess": {
     "q": "Noor heeft straks havo. Kan ze ooit naar de universiteit?",
@@ -190,7 +190,7 @@ window.E18_BORD = {
    "script": [
     {
      "id": "Z1",
-     "say": "Zaak 1: de routekaart. De inbox zit vol vragen over routes. Wie mag waarheen na school?",
+     "say": "Zaak 1: de routekaart. De inbox zit vol vragen. Wie mag waarheen?",
      "mark": ""
     },
     {
@@ -215,7 +215,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z5b",
-     "say": "Meteen kan niet. Maar er is een omweg. Noor haalt haar havodiploma. Ze begint aan een hbo-bachelor. Ze haalt haar propedeuse: het hele eerste jaar. Dan kan de universiteit soms, vaak met extra vakken. Soms, dus niet altijd. Vraag het vooraf na.",
+     "say": "Meteen kan niet. Maar er is een omweg. Noor haalt haar havodiploma. Ze begint aan een hbo-bachelor. Ze haalt haar propedeuse: het hele eerste jaar. Dan kan de universiteit soms, vaak met extra vakken. Vraag het dus vooraf na.",
      "mark": ""
     },
     {
@@ -225,12 +225,12 @@ window.E18_BORD = {
     },
     {
      "id": "Z7",
-     "say": "Dit neem je mee: elk diploma opent meer dan één route. En een omweg kan soms ook.",
+     "say": "Dit neem je mee: elk diploma opent meer dan één route. Soms via een omweg.",
      "mark": ""
     },
     {
      "id": "Z8",
-     "say": "Jullie missie. Vraag steeds: welk diploma? Welke soort opleiding? Welke regel? De klok start zo. Open zaak 1.",
+     "say": "Jullie missie. Vraag steeds: welk diploma? Welke soort opleiding? Welke regel? Open zaak 1.",
      "mark": "missie"
     }
    ]
@@ -242,9 +242,9 @@ window.E18_BORD = {
    "icon": "pet",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak2-stem.mp4",
    "file": "briefing-zaak2-stem.mp4",
-   "dur": 101.56,
+   "dur": 95.08,
    "pauseAt": 36.15,
-   "sec": 215,
+   "sec": 200,
    "guess": {
     "q": "Fenna twijfelt in december. Maakt het voor haar geld uit wanneer ze stopt?",
     "a": [
@@ -330,22 +330,22 @@ window.E18_BORD = {
     },
     {
      "id": "Z6",
-     "say": "Kijk naar Lotte: van de havo, jaar 1, voor het eerst prestatiebeurs. Haar studiefinanciering stopt per 1 maart. Dat is te laat: de regel geldt niet. En Fenna? Stopt ze nu, dan kan de regel gelden. Wacht ze tot de zomer, dan niet meer.",
+     "say": "Kijk naar Lotte: van de havo, jaar 1, voor het eerst prestatiebeurs. Haar studiefinanciering stopt per 1 maart. Dat is te laat. En Fenna? Stopt ze nu, dan kan de regel gelden. Wacht ze tot de zomer, dan niet meer.",
      "mark": ""
     },
     {
      "id": "Z7",
-     "say": "Een lening betaal je altijd terug. Stop je? Zet dan zelf twee dingen stop: je studiefinanciering en je reisproduct.",
+     "say": "Een lening betaal je altijd terug. Stop je? Zet zelf je studiefinanciering en je reisproduct stop.",
      "mark": ""
     },
     {
      "id": "Z8",
-     "say": "Dit neem je mee: twijfel je in jaar 1? Praat er vroeg over. Vóór 1 februari stoppen kan geld schelen.",
+     "say": "Dit neem je mee: vóór 1 februari stoppen kan geld schelen. Praat er dus vroeg over.",
      "mark": ""
     },
     {
      "id": "Z9",
-     "say": "Jullie missie: check de kaartjes met de drie punten. De klok start zo. Open zaak 2.",
+     "say": "Jullie missie: check de kaartjes met de drie punten. Open zaak 2.",
      "mark": "missie"
     }
    ]
@@ -357,9 +357,9 @@ window.E18_BORD = {
    "icon": "pen",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak3-stem.mp4",
    "file": "briefing-zaak3-stem.mp4",
-   "dur": 87.72,
+   "dur": 77.6,
    "pauseAt": 23.95,
-   "sec": 190,
+   "sec": 170,
    "guess": {
     "q": "Yara wil naar het mbo. Ze meldt zich op 1 mei aan. Is ze dan te laat?",
     "a": [
@@ -447,18 +447,13 @@ window.E18_BORD = {
      "mark": ""
     },
     {
-     "id": "Z7",
-     "say": "1 mei 2027 is een zaterdag. Meld je liever uiterlijk vrijdag 30 april aan.",
-     "mark": ""
-    },
-    {
      "id": "Z8",
-     "say": "Dit neem je mee: welke soort is het, en is er een numerus fixus? Dan weet je je datum.",
+     "say": "Dit neem je mee: welke soort? Numerus fixus? Dan weet je je datum.",
      "mark": ""
     },
     {
      "id": "Z9",
-     "say": "Jullie missie: zet elke aanmelding op de goede datum. De klok start zo. Open zaak 3.",
+     "say": "Jullie missie: zet elke aanmelding op de goede datum. Open zaak 3.",
      "mark": "missie"
     }
    ]
@@ -470,7 +465,7 @@ window.E18_BORD = {
    "icon": "oog",
    "video": "../assets/video/lessen/route-18-cycli/briefing-zaak4-stem.mp4",
    "file": "briefing-zaak4-stem.mp4",
-   "dur": 74.52,
+   "dur": 72.24,
    "pauseAt": 27.95,
    "sec": 180,
    "guess": {
@@ -545,7 +540,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z6",
-     "say": "Meelopen of proefstuderen? Meestal meld je je vooraf aan. Kijk ook bij een open dag of dat moet.",
+     "say": "Meelopen of proefstuderen? Meestal meld je je vooraf aan. Een open dag? Kijk of dat moet.",
      "mark": ""
     },
     {
@@ -555,7 +550,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z8",
-     "say": "Jullie missie: help vier leerlingen kiezen, en plan de aanmelding van Lina. De klok start zo. Open zaak 4.",
+     "say": "Jullie missie: help vier leerlingen een dag kiezen. Beantwoord dan zes vragen. Open zaak 4.",
      "mark": "missie"
     }
    ]
@@ -593,7 +588,7 @@ window.E18_BORD = {
    ]
   ]
  },
- "kastNote": "'Mijn code: de vier briefjes in de volgorde van mijn jaarplanner. Mevrouw Bakker.'",
+ "kastNote": "'Mijn code: de cijfers in de volgorde van mijn jaarplanner.'",
  "kastIntro": "De archiefkast heeft een slot met vier cijfers.",
  "boss": {
   "title": "Het spreekuur",
@@ -601,18 +596,18 @@ window.E18_BORD = {
  },
  "debrief": [
   [
-   "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
-   "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
-   false
-  ],
-  [
    "Stop je in jaar 1 vóór 1 februari? Je lening betaal je dan nog steeds terug.",
    "Klopt. Alleen de beurs van dat jaar kan een gift worden. Een lening betaal je altijd terug.",
    true
   ],
   [
-   "Op een open dag zie je hoe een gewone lesdag gaat.",
-   "Klopt niet. Op een open dag kijk je breed rond. Een gewone lesdag zie je op een meeloopdag.",
+   "Twee regels. Mila (havo) wil naar het mbo. Eerst wil ze een gewone lesdag zien. De meeloopdag van 13 april past dus goed.",
+   "Klopt niet. Een meeloopdag past wel bij haar vraag. Maar voor het mbo meld je je uiterlijk 1 april aan.",
+   false
+  ],
+  [
+   "Voor elke opleiding meld je je aan via Studielink, uiterlijk 1 mei.",
+   "Klopt niet. Mbo: uiterlijk 1 april, bij de mbo-school zelf. Numerus fixus: 15 januari.",
    false
   ],
   [
@@ -625,11 +620,23 @@ window.E18_BORD = {
  "after": {
   "kastSec": 119,
   "kastHalfSec": 119,
-  "bossEndSec": 390,
-  "cutFromStartSec": 1410,
-  "kastGraceSec": 30
+  "bossEndSec": 440,
+  "kastGraceSec": 30,
+  "caseSec": 310,
+  "lateSec": 600,
+  "stepSec": 75
  },
  "codeSlot": 15,
+ "laat": {
+  "telVanaf": 120,
+  "kort4Vanaf": 300,
+  "kort4Sec": 90,
+  "bergVanaf": 120,
+  "doeMin": 150,
+  "doeVol": 240,
+  "doe2": 190,
+  "stelSec": 52
+ },
  "berg": {
   "perPair": 8,
   "slot": 2,

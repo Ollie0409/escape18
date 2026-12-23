@@ -132,3 +132,6 @@ body.script li{margin:0 0 7px;padding-left:10px;border-left:4px solid #9fbdb8}bo
 .b-fight.won .bz-hp{width:min(620px,50vw);flex:none}
 @media (prefers-reduced-motion:reduce){.b-tiles.gkd li,.b-win .pap,.b-win .okg{animation:none}}
 .b-rvb.wide{width:auto}
+/* second round (23 Dec 2026): a mission stops on a second press or with this button; a class that is late */
+.b-mis{position:relative}.b-arm{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%);width:max-content;max-width:92%;padding:22px 34px;border-radius:20px;background:var(--sun);color:var(--ink);box-shadow:0 14px 60px #000b;font:850 clamp(24px,2.6vw,54px)/1.15 var(--disp)}.b-arm[hidden]{display:none}
+.b-stopmis{align-self:center;font-size:.8em;opacity:.85}.b-mis .b-note{padding:.7vh 1.2vw;font-size:.95em}#klaskijk b{color:var(--sun)}

@@ -21,3 +21,25 @@ html.cy #app:has(form[data-form="lock"]) :is(.v12-next,.esc-stopbar,.v12-notes s
 /* the open cabinet: the moment and one button; the rank follows on the end screen */
 html.cy #app:has(#opennext) :is(.esc-rank,.lead){display:none}
 @media (max-width:560px){html.cy .v13-steps li:not(.on){font-size:0;gap:0;padding:6px}html.cy .v13-steps li:not(.on) span{font-size:15px}}
+/* ===== second round (23 Dec 2026): code field on top, queue, words, read aloud, lock animation, found day ===== */
+.cy-look{display:flex;align-items:center;gap:12px}.cy-look svg{flex:none;width:46px;height:46px;padding:7px;border-radius:50%;background:#10262f;fill:none;stroke:var(--sun);stroke-width:2}
+.cy-watch .cy-look{font-size:clamp(24px,3.4vw,36px)}.cy-watch .cy-code{margin:0;padding:12px 14px;border-radius:14px;border:2px solid var(--teal);background:var(--teal-soft)}.cy-watch .cy-klas{margin:0}
+.cy-late{margin:0;padding:8px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font-weight:800}
+.cy-stars small{margin-left:4px;font:700 14px/1 var(--body);color:#fff}
+.cy-tools{display:flex;flex-wrap:wrap;gap:6px}.cy-tools:not(:has(button:not([hidden]))){display:none}.cy-tools .btn{margin:0;min-height:44px}.cy-wordx{margin:0;padding:8px 12px;border-radius:12px;background:var(--teal-soft);border-left:5px solid var(--teal)}
+.cy-later{display:grid;gap:8px}.cy-later p{flex:none}
+.cy-rijh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}.cy-rijh p{margin:0}.cy-rijn{font-weight:700}.cy-rijn b{font:800 30px/1 var(--mono);color:var(--teal)}.cy-opt .cy-kn{margin-right:8px}
+.cy-rijc{border-color:var(--teal);width:100%}.esc-wide .cy-h2{margin:10px 0}
+.cy-scale{display:flex;justify-content:space-between;gap:12px;max-width:330px}
+.cy-found{padding-top:4px}.cy-found input{max-width:100%}.cy-found #cydplace{flex:1 1 180px;min-width:0}.cy-place{overflow-wrap:anywhere}
+.cy-lockbig{position:relative}.cy-lockbig i{display:none}.cy-lockbig.open svg .sh{transform-box:fill-box;transform-origin:100% 100%;transform:translateY(-2px) rotate(24deg)}
+@media (prefers-reduced-motion:no-preference){
+.cy-lockbig.anim{animation:cylock .55s cubic-bezier(.3,1.6,.5,1)}.cy-lockbig.anim svg .sh{animation:cyshackle .7s .1s cubic-bezier(.3,1.6,.5,1) backwards}
+.cy-lockbig.anim i{display:block;position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:3px;background:var(--sun);opacity:0;animation:cyspark .7s .25s ease-out}
+.cy-lockbig.anim i:nth-of-type(1){--a:0deg}.cy-lockbig.anim i:nth-of-type(2){--a:45deg}.cy-lockbig.anim i:nth-of-type(3){--a:90deg}.cy-lockbig.anim i:nth-of-type(4){--a:135deg}.cy-lockbig.anim i:nth-of-type(5){--a:180deg}.cy-lockbig.anim i:nth-of-type(6){--a:225deg}.cy-lockbig.anim i:nth-of-type(7){--a:270deg}.cy-lockbig.anim i:nth-of-type(8){--a:315deg}}
+@keyframes cylock{0%{transform:scale(.7)}60%{transform:scale(1.08)}to{transform:none}}@keyframes cyshackle{0%{transform:none}to{transform:translateY(-2px) rotate(24deg)}}
+@keyframes cyspark{0%{opacity:1;transform:rotate(var(--a)) translateX(30px)}80%{opacity:1}to{opacity:0;transform:rotate(var(--a)) translateX(92px)}}
+/* step 1 of the end screen in this lesson: no brand line above it (the pair reads the feedback first) */
+html.cy #app:has(.v13-st1,#opennext)>header.top,html.cy .v13-st1 .v13-steps,html.cy .v13-st1 #v13fbh{display:none}
+html.cy #app:has(form[data-form="lock"]) :is(.esc-kicker,#lt,.v12-slotn,.v12-planner .v12-doc-h span){display:none}
+.cy-tclock p{margin:0 0 8px}

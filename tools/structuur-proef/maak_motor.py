@@ -61,6 +61,20 @@ HAKEN = [
     ("<div class=\"v13-col\">${v13GoalCard(r)}", "<div class=\"v13-col\">${CY ? v13Reveal(r) : ''}${v13GoalCard(r)}"),
     ("return bossEnd('class');", "{ bossEnd('class'); if (CY) { bossClear(); S.view = 'win'; render('#v13endh'); } return; }"),
     ("const bossOK = r => !!(BOSS && r && r.kastSec != null && !r.stopped);", "const bossOK = r => !!(BOSS && r && (CY || (r.kastSec != null && !r.stopped))); // cycli: every pair plays the boss, also without the cabinet"),
+    # second round of 1.1 (23 Dec 2026, after the grade of 75.1). Bug 2: the print button of the teacher screen opens a file that exists
+    ("add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));", "add('print', CY ? '../pilotpakket/route-18-strookje.pdf' : '../pilotpakket/route-18-printpakket.pdf', CY ? CYS.qsStrook : t('v13QsPack'));"),
+    # bug 4: no old class timer; the projector button opens the class board of this lesson
+    ("${start}</section>${timerBlock()}</div>", "${start}</section>${CY ? cyTimerBlock() : timerBlock()}</div>"),
+    ("<button class=\"btn\" data-act=\"proj\" id=\"tproj\">${t('projBtn')}</button>", "${CY ? `<a class=\"btn\" href=\"${esc(cyBoardHref())}\" target=\"_blank\" rel=\"noopener\" id=\"tproj\">${esc(CYS.tBoardBtn)}</a>` : `<button class=\"btn\" data-act=\"proj\" id=\"tproj\">${t('projBtn')}</button>`}"),
+    # bug 8: a class code that checks itself, and a second look at the board when a typed one does not add up
+    ("T.code = T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session", "T.code = CY ? cyMakeKlas(T.share === true ? LOG.newClassCode : LOG.newNoLogCode) : T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session"),
+    ("<p class=\"err\" id=\"klaserr\" role=\"alert\">${t('klasErr')}</p>` : ''}`;", "<p class=\"err\" id=\"klaserr\" role=\"alert\">${t('klasErr')}</p>` : ''}${CY && S.klasAsk && !S.klasErr ? `<p class=\"err cy-twice\" id=\"klastwice\" role=\"alert\" tabindex=\"-1\">${esc(CYS.klasTwice(S.klasAsk))}</p>` : ''}`;"),
+    # the order of the boss and the two-rule question (motor/v11.js)
+    ("  function bossSeq() {", "  function bossSeq() { if (CY) cyOrder();"),
+    ("return (BOSS.order || []).map(k => k === 'mail' ? Object.assign({ type: 'mail' }, BOSS.mail) : (pools[k] || []).shift()).filter(Boolean);", "return cySeq((BOSS.order || []).map(k => k === 'mail' ? Object.assign({ type: 'mail' }, BOSS.mail) : (pools[k] || []).shift()).filter(Boolean));"),
+    # step 1 of the end screen: fewer words to read (the names of the other steps stay for a screen reader; the ends of the scale stand under it)
+    ("<span aria-hidden=\"true\">${i + 1}</span> ${esc(x)}</li>`).join('')}</ol>`;\n    const nav", "<span aria-hidden=\"true\">${i + 1}</span> ${CY && i + 1 !== st ? `<span class=\"sr\">${esc(x)}</span>` : esc(x)}</li>`).join('')}</ol>`;\n    const nav"),
+    ("</div><small class=\"note\">1 = ${lo}, 5 = ${hi}</small></fieldset>`;\n    const wish = `<fieldset class=\"wish\"><legend>${t('wishQ')} <small>${t('wishOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${wishList()", "</div>${CY ? `<small class=\"note cy-scale\"><span>${lo}</span><span>${hi}</span></small>` : `<small class=\"note\">1 = ${lo}, 5 = ${hi}</small>`}</fieldset>`;\n    const wish = `<fieldset class=\"wish\"><legend>${t('wishQ')} <small>${t('wishOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${wishList()"),
     # version 1.1: how long the start check took (a slow pair starts with the short form of a mission), and the price of a wrong answer in the sprint (motor/v11.js)
     ("    plog('start', { variant: L.variant || 'basis', lang });", "    plog('start', { variant: L.variant || 'basis', lang }); if (CY && S.run) S.run.checkAt = now();"),
     ("BS.streak = 0; BS.wrong++; bossTime(", "if (CY) cyLose(); BS.streak = 0; BS.wrong++; bossTime("),
@@ -68,7 +82,7 @@ HAKEN = [
     ("t('bxResNear', R.p) : '−' + R.w + ' s'}</b>", "t('bxResNear', R.p) : '−' + R.w + ' s' + (R.lost ? ', −' + R.lost + ' punten' : '')}</b>"),
     # MUST 3: the boss ends with the board (cyBossEnd, about 33:30) also on a first play: the start time is the time left, not a fixed minimum
     # grade 74.5 (MUST 2): in this lesson the class code is needed (the start codes come from it): an empty field on the start screen is an error
-    ("if (v && !LOG.validCode(v)) { S.klasErr = true; render('#klas', true); return; }", "if ((v && !LOG.validCode(v)) || (CY && !v)) { S.klasErr = true; render('#klas', true); return; }"),
+    ("if (v && !LOG.validCode(v)) { S.klasErr = true; render('#klas', true); return; }", "if ((v && !LOG.validCode(v)) || (CY && !v)) { S.klasErr = true; render('#klas', true); return; } if (CY && !cyKlasOk(v) && S.klasAsk !== v) { S.klasAsk = v; S.klasErr = false; render('#klastwice', true); return; } S.klasAsk = '';"),
     ("    const start = first ? fix : Math.max(0, Math.min(fix, room));", "    const start = first && CY ? Math.max(CY_BOSS_FLOOR, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: to cyBossEnd, but every pair gets at least CY_BOSS_FLOOR seconds"),
     ("deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),", "deadline: first && CY ? Math.max(classEndAt(), t0 + CY_BOSS_FLOOR * 1000) : first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),"),
 ]
