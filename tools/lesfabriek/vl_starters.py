@@ -6,6 +6,7 @@ lesson data (src/lesdata/vl-*.json), so a statement points at a source that a le
   index.html           overview for the teacher
   <slug>.html          the projected page: one self-contained file, opens from disk, no requests, nothing sent or stored
   <slug>.pdf           A4, one page: the starter without any screen (Chromium print)
+  <slug>.docx          the same sheet, editable (python-docx)
 The build stops if a statement takes over 5 words or more from a check question or a debrief statement of the Flemish lessons, if it does
 not have 6 statements with 3 true and 3 false, or if a PDF is not one page.
 Run: python3 tools/lesfabriek/vl_starters.py"""
@@ -24,7 +25,7 @@ MONTHS = 'januari februari maart april mei juni juli augustus september oktober 
 POLICY = "default-src 'none'; script-src; style-src; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
 VOTE = 'Stem: 1 vinger is klopt, 2 vingers is klopt niet'
 NOTE = ('Concept, nog niet in een klas getest. Gemaakt met behulp van kunstmatige intelligentie (Claude van Anthropic). '
-        'Verantwoordelijk: [naam stichting]. Fout gevonden? [projectmailadres]')
+        'Verantwoordelijk: [naam stichting]. Fout gevonden? [projectmailadres]. Licentie CC BY-NC-SA 4.0.')
 e = lambda s: html.escape(str(s), quote=False)
 
 
@@ -48,7 +49,7 @@ def load():
         keys = [s['klopt'] for s in st['statements']]
         assert len(keys) == 6 and sum(keys) == 3, (st['slug'], keys)
         for s in st['statements']:
-            src = lessons[s['lesson']]['sources'][s['source']]
+            src = (data if s['lesson'] == 'vl-starters' else lessons[s['lesson']])['sources'][s['source']]
             s['url'], s['date'] = src['url'], nl_date(src['checked'])
             assert len(s['why'].split()) <= 20, s['why']
         for t in [x for s in st['statements'] for x in (s['text'], s['why'], s['talk'])] + [st['action']] + st['help']:
@@ -247,6 +248,68 @@ def play(st):
     return page(f'Klopt het? {st["title"]}', fonts() + BASE + PLAY, body, JS)
 
 
+INTRO = 'Lesstarter van 7 minuten voor de derde graad. Zonder scherm: jij leest voor, de klas stemt.'
+PLAN = [('0:00 tot 0:30', 'Spreek af: 1 vinger is klopt, 2 vingers is klopt niet. Of: rechtstaan is klopt, zitten is klopt niet.'),
+        ('0:30 tot 6:30, 1 minuut per stelling', 'Lees de stelling twee keer. Tel stil tot 5. Iedereen stemt tegelijk. Geef het antwoord en de reden. '
+         'Laat 30 seconden praten per twee. Houd de rechterkolom voor jezelf.'),
+        ('6:30 tot 7:00', 'Lees "Dit doe je deze week" voor. Niemand hoeft iets over zichzelf te vertellen.')]
+
+
+def word_sheet(st, path):
+    """The editable version of the teacher sheet: same content, plain Word styles, A4."""
+    from docx import Document
+    from docx.enum.table import WD_TABLE_ALIGNMENT
+    from docx.shared import Mm, Pt, RGBColor
+    d = Document()
+    sec = d.sections[0]
+    sec.page_width, sec.page_height = Mm(210), Mm(297)
+    sec.left_margin = sec.right_margin = Mm(15)
+    sec.top_margin = sec.bottom_margin = Mm(10)
+    normal = d.styles['Normal']
+    normal.font.name, normal.font.size = 'Calibri', Pt(10)
+    normal.paragraph_format.space_after = Pt(2)
+    for name, size in (('Heading 1', 18), ('Heading 2', 12)):
+        d.styles[name].font.size = Pt(size)
+        d.styles[name].font.color.rgb = RGBColor(0x03, 0x6B, 0x66)
+    d.core_properties.title = f'Klopt het? {st["title"]}'
+    d.core_properties.author = '[naam stichting]'
+    d.core_properties.language = 'nl-BE'
+    d.add_heading(f'Klopt het? {st["title"]}', 1)
+    d.add_paragraph(INTRO)
+    for when, what in PLAN:
+        p = d.add_paragraph()
+        p.add_run(when + ': ').bold = True
+        p.add_run(what)
+    t = d.add_table(rows=1, cols=3, style='Table Grid')
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    widths = (Mm(9), Mm(106), Mm(65))
+    for c, text in zip(t.rows[0].cells, ('Nr', 'Lees voor', 'Antwoord en bron')):
+        c.paragraphs[0].add_run(text).bold = True
+    for i, s in enumerate(st['statements']):
+        a, b, c = t.add_row().cells
+        a.paragraphs[0].add_run(str(i + 1)).bold = True
+        r = b.paragraphs[0].add_run(s['text'])
+        r.bold, r.font.size = True, Pt(12.5)
+        q = b.add_paragraph()
+        q.add_run('Praat 30 s: ').bold = True
+        q.add_run(s['talk'])
+        c.paragraphs[0].add_run(word(s['klopt']).upper()).bold = True
+        c.add_paragraph(s['why'])
+        c.add_paragraph().add_run(f'{s["label"]}, {s["date"]}').font.size = Pt(8)
+    t.autofit = False
+    for col, w in zip(t.columns, widths):  # Word reads the cells, LibreOffice and Google Docs read the grid
+        col.width = w
+    for row in t.rows:
+        for c, w in zip(row.cells, widths):
+            c.width = w
+    d.add_heading('Dit doe je deze week', 2)
+    d.add_paragraph(st['action'])
+    d.add_paragraph(' '.join(st['help']))
+    for text in (st['goals'], NOTE):
+        d.add_paragraph().add_run(text).font.size = Pt(8)
+    d.save(path)
+
+
 SHEET = """
 @page{size:A4;margin:10mm 11mm}
 body{background:#fff;font-size:9pt;line-height:1.3;width:188mm}
@@ -267,7 +330,8 @@ td.a b{display:block;font:800 11.5pt var(--display);text-transform:uppercase}
 td.a .src{margin-top:3px;font:400 7pt/1.3 var(--mono);color:#44585e}
 .week{margin-top:7px;border:2px solid var(--sun);border-radius:8px;padding:6px 10px;font-size:10pt}
 .week h2{font-size:11.5pt;margin-bottom:2px}
-footer{margin-top:6px;font-size:7pt;color:#44585e}
+.goal{margin-top:6px;font-size:8pt}
+footer{margin-top:4px;font-size:7pt;color:#44585e}
 """
 
 
@@ -277,16 +341,13 @@ def sheet(st):
         f'<td class="a"><b>{word(s["klopt"])}</b><p>{e(s["why"])}</p><p class="src">{e(s["label"])}, {s["date"]}</p></td></tr>'
         for i, s in enumerate(st['statements']))
     body = (f'<header><span class="mark" aria-hidden="true">18</span><div><h1>Klopt het? {e(st["title"])}</h1>'
-            '<p>Lesstarter van 7 minuten voor de derde graad. Zonder scherm: jij leest voor, de klas stemt.</p></div></header>'
-            '<div class="plan"><div><b>0:00 tot 0:30</b>Spreek af: 1 vinger is klopt, 2 vingers is klopt niet. Of: rechtstaan is klopt, zitten is klopt niet.</div>'
-            '<div><b>0:30 tot 6:30, 1 minuut per stelling</b>Lees de stelling twee keer. Tel stil tot 5. Iedereen stemt tegelijk. '
-            'Geef het antwoord en de reden. Laat 30 seconden praten per twee. Houd de rechterkolom voor jezelf.</div>'
-            '<div><b>6:30 tot 7:00</b>Lees "Dit doe je deze week" voor. Niemand hoeft iets over zichzelf te vertellen.</div></div>'
+            f'<p>{e(INTRO)}</p></div></header>'
+            '<div class="plan">' + ''.join(f'<div><b>{e(w)}</b>{e(t)}</div>' for w, t in PLAN) + '</div>'
             '<table><colgroup><col style="width:8mm"><col style="width:112mm"><col></colgroup>'
             '<thead><tr><th></th><th>Lees voor</th><th>Antwoord en bron</th></tr></thead>'
             f'<tbody>{rows}</tbody></table>'
             f'<div class="week"><h2>Dit doe je deze week</h2><p>{e(st["action"])}</p><p>{e(" ".join(st["help"]))}</p></div>'
-            f'<footer>{e(NOTE)}</footer>')
+            f'<p class="goal">{e(st["goals"])}</p><footer>{e(NOTE)}</footer>')
     return page(f'Klopt het? {st["title"]}: blad voor de leerkracht', fonts() + BASE + SHEET, body)
 
 
@@ -311,7 +372,8 @@ def index(starters):
     cards = ''.join(
         f'<li><div><h2>{e(st["title"])}</h2><p>{e(st["lead"])}</p></div><div class="links">'
         f'<a class="go" href="{st["slug"]}.html" aria-label="Start op het bord: {e(st["title"])}">Start op het bord</a>'
-        f'<a href="{st["slug"]}.pdf" aria-label="Blad zonder scherm: {e(st["title"])}">Blad zonder scherm (pdf)</a></div></li>' for st in starters)
+        f'<a href="{st["slug"]}.pdf" aria-label="Blad zonder scherm: {e(st["title"])}">Blad zonder scherm (pdf)</a>'
+        f'<a href="{st["slug"]}.docx" aria-label="Aanpasbaar blad in Word: {e(st["title"])}">Aanpassen (Word)</a></div></li>' for st in starters)
     body = ('<main><header><span class="mark" aria-hidden="true">18</span><h1>Klopt het?</h1></header>'
             '<p class="lead">Een lesstarter van 7 minuten over geld en papieren, voor de derde graad. Kies een onderwerp. '
             'Met een beamer, of met alleen het blad. Leerlingen hebben niets nodig: ze stemmen met hun vingers. '
@@ -337,6 +399,7 @@ def main(argv):
     for st in starters:
         put(f'{OUT}/{st["slug"]}.html', play(st))
         secure(f'{OUT}/{st["slug"]}.html')
+        word_sheet(st, f'{OUT}/{st["slug"]}.docx')
     if '--no-pdf' not in argv:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:

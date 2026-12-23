@@ -64,7 +64,8 @@
    "help": [
     "Vraag over uren: studentatwork.be.",
     "Vraag over je contract of loon: het Toezicht op de Sociale Wetten of een vakbond."
-   ]
+   ],
+   "goals": "Raakt aan: KOV III-MaVo-a (A-finaliteit) LPD 13 en GO! dubbele finaliteit BV3_11.03: gevolgen van werken met een arbeidsovereenkomst."
   },
   {
    "slug": "op-kot",
@@ -110,7 +111,7 @@
     {
      "text": "Je kot kan verzekerd zijn via de woonverzekering van je ouders.",
      "klopt": true,
-     "why": "Dat kan als je domicilie nog bij hen is. Kijk het altijd na.",
+     "why": "Kan, als je domicilie nog bij hen is. De familiale dekt schade aan je kot niet altijd.",
      "talk": "Welke vraag over verzekering stel je aan een verhuurder?",
      "lesson": "vl-verzekerd",
      "source": "wikifinKot",
@@ -129,36 +130,37 @@
    "action": "Zoek op vlaanderen.be de pagina over studentenhuurovereenkomsten en lees het stuk over de waarborg.",
    "help": [
     "Is het kot verzekerd, en door wie? Vraag het aan de verhuurder of aan je ouders."
-   ]
+   ],
+   "goals": "Raakt aan: KOV III-MaVo-a (A-finaliteit) LPD 11 en GO! dubbele finaliteit BV3_11.01: keuzes binnen een budget, met totale kostprijs."
   },
   {
    "slug": "achteraf-betalen-en-oplichters",
    "title": "Achteraf betalen en oplichters",
-   "lead": "Pincodes, herinneringen, haast en valse jobs.",
+   "lead": "Krediet onder 18, codes, herinneringen en valse jobs.",
    "statements": [
     {
-     "text": "Een echt bedrijf kan je per mail om je pincode vragen om je account te controleren.",
+     "text": "Een echt bedrijf kan je per mail vragen om een beveiligingscode door te geven.",
      "klopt": false,
-     "why": "Echte bedrijven vragen nooit per mail naar je pincode of wachtwoord.",
-     "talk": "Wat doe je met een mail die toch om een code vraagt?",
+     "why": "Volgens de Europese Bankautoriteit vraagt een echt bedrijf nooit per mail naar zo'n code.",
+     "talk": "Waarom is een code die je ontvangt zoveel waard voor een oplichter?",
      "lesson": "vl-klaar-voor-18",
      "source": "eba",
      "label": "Europese Bankautoriteit (EBA)"
     },
     {
-     "text": "Een etentje of een vliegticket kun je beter niet achteraf betalen.",
+     "text": "Ben je 17? Dan mag een betaaldienst je geen consumentenkrediet geven.",
      "klopt": true,
-     "why": "Die kun je niet terugsturen. Daarvoor is achteraf betalen niet geschikt, zegt Wikifin.",
-     "talk": "Waarom maakt het bij achteraf betalen uit of je iets kunt terugsturen?",
-     "lesson": "vl-klaar-voor-18",
-     "source": "wikifinBnpl",
-     "label": "Wikifin (FSMA), Buy Now, Pay Later"
+     "why": "Dat is sinds eind augustus 2026 verboden. Niet elke vorm van later betalen valt daaronder.",
+     "talk": "Waarom zou de wet bij 18 jaar een grens trekken?",
+     "lesson": "vl-starters",
+     "source": "samKrediet",
+     "label": "SAM vzw"
     },
     {
-     "text": "Krijg je meteen een studentenjob, zonder gesprek, dan heb je gewoon geluk.",
+     "text": "Mailt iemand je vanaf een Gmail-adres over een studentenjob, dan vindt de politie dat niet verdacht.",
      "klopt": false,
-     "why": "Volgens de politie is dat een teken van oplichting. Wees extra voorzichtig.",
-     "talk": "Wat kijk je na voor je op zo'n aanbod ingaat?",
+     "why": "De politie noemt een algemeen mailadres, zoals Gmail, als mogelijk teken van oplichting.",
+     "talk": "Wat kijk je nog na voor je op zo'n aanbod ingaat?",
      "lesson": "vl-studentenjob",
      "source": "politieJob",
      "label": "Politie (politie.be)"
@@ -182,20 +184,28 @@
      "label": "Wikifin (FSMA), Buy Now, Pay Later"
     },
     {
-     "text": "Dringt een mail aan dat je nu meteen iets moet doen, dan is dat een alarmsignaal.",
+     "text": "Laat de fietsenmaker je zelf een maand later betalen, zonder kosten, dan gelden de kredietregels niet.",
      "klopt": true,
-     "why": "Oplichters maken bewust haast, zodat je minder goed nadenkt.",
-     "talk": "Hoe kun je iets controleren zonder op de link te klikken?",
+     "why": "Gratis uitstel door de winkel zelf, binnen 50 dagen, valt buiten die regels.",
+     "talk": "Wat spreek je vooraf af als je later mag betalen?",
      "lesson": "vl-klaar-voor-18",
-     "source": "eba",
-     "label": "Europese Bankautoriteit (EBA)"
+     "source": "kredietwet",
+     "label": "Belgisch Staatsblad, wet van 20 juli 2026"
     }
    ],
    "action": "Kijk bij het eerstvolgende bericht over geld eerst wie het stuurt, voor je iets aanklikt.",
    "help": [
     "Lukt betalen niet? Het CAW helpt gratis en vertrouwelijk: 0800 13 500.",
     "Tussen 12 en 25 jaar kun je ook naar het JAC. Ook het OCMW van je gemeente helpt."
-   ]
+   ],
+   "goals": "Raakt aan: KOV III-MaVo-a LPD 11 en GO! BV3_11.01 (budget, financieringskost, consumentenkrediet) en GO! BV3_11.07 (gevolgen van meerderjarigheid)."
   }
- ]
+ ],
+ "sources": {
+  "samKrediet": {
+   "name": "SAM vzw, Nieuwe regels voor consumentenkrediet",
+   "url": "https://www.samvzw.be/publicaties-en-kennisbank/nieuwe-regels-voor-consumentenkrediet",
+   "checked": "2026-12-23"
+  }
+ }
 }

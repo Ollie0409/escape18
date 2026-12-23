@@ -38,7 +38,7 @@ test('vl-starters: three starters of 6 statements, 3 true and 3 false, short why
     for (const s of st.statements) {
       expect(s.why.split(/\s+/).length, s.why).toBeLessThanOrEqual(20);
       expect(s.talk.endsWith('?') || s.talk.includes('? '), s.talk).toBe(true);
-      const src = LESSON(s.lesson).sources[s.source];
+      const src = (s.lesson === 'vl-starters' ? DATA : LESSON(s.lesson)).sources[s.source];
       expect(src, s.source).toBeTruthy();
       expect(facts, `${s.source} in a fact sheet`).toContain(src.url);
     }
@@ -155,6 +155,17 @@ for (const st of DATA.starters) {
     expect(text).not.toMatch(/[\u2012-\u2015]/);
     for (const k of st.statements.map(s => s.text.split(' ').slice(0, 2).join(' '))) expect(text, k).toContain(k);
     expect(text).toContain('Dit doe je deze week');
+    expect(text).toContain('Raakt aan:');
+    expect(st.goals).not.toMatch(/bereik/i);
+  });
+
+  test(`vl-starters: ${st.slug}.docx has the same statements, answers, goals and action`, () => {
+    const xml = execFileSync('unzip', ['-p', path.join(OUT, st.slug + '.docx'), 'word/document.xml'], { encoding: 'utf8' });
+    const text = xml.replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+    for (const s of st.statements) for (const part of [s.text, s.why, s.talk, s.label]) expect(text).toContain(part);
+    expect(text.match(/^KLOPT( NIET)?$/gm)).toEqual(st.statements.map(s => word(s.klopt).toUpperCase()));
+    for (const part of [st.action, st.goals, 'CC BY-NC-SA 4.0']) expect(text).toContain(part);
+    expect(text).not.toMatch(/[\u2012-\u2015]/);
   });
 }
 
@@ -162,7 +173,7 @@ test('vl-starters: the overview links to every page and sheet, on a laptop and a
   const seen = watch(page);
   await page.goto(url('index.html'));
   const hrefs = await page.locator('a').evaluateAll(as => as.map(a => a.getAttribute('href')));
-  expect(hrefs).toEqual(SLUGS.flatMap(s => [s + '.html', s + '.pdf']));
+  expect(hrefs).toEqual(SLUGS.flatMap(s => [s + '.html', s + '.pdf', s + '.docx']));
   for (const h of hrefs) expect(fs.existsSync(path.join(OUT, h)), h).toBe(true);
   for (const size of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) { await page.setViewportSize(size); await noSideScroll(page); }
   expect(seen).toEqual({ requests: [], errors: [] });
