@@ -13,58 +13,51 @@
  },
  "eerste-bijbaan": {
   "engine": "eerste-bijbaan.html.tpl",
-  "build": "eerste-bijbaan-20261207-bcc8422-e48a899",
-  "data_sha1": "bcc8422f033d8171ed5ad0bd1203036754fc192b",
+  "build": "eerste-bijbaan-20261223-ffee4ea-e48a899",
+  "data_sha1": "ffee4ea97e5f63ea16ebcbef4c4ed5bce80e7cb1",
   "engine_sha1": "48a8994f20d6a59dbf515e51aae1f313d1136039"
  },
  "eerste-bijbaan-mbo": {
-  "engine": "doe.html.tpl",
-  "build": "eerste-bijbaan-mbo-v1.3-20261223-a3ce25d",
-  "data_sha1": "65da72c1bc2061287318f4974f2be6a94716b0f7",
-  "engine_sha1": "ebd2d3ddd75f07a74d65b557c173162050a5949b"
- },
- "eerste-bijbaan-mbo-v11": {
   "engine": "eerste-bijbaan-mbo.html.tpl",
   "build": "eerste-bijbaan-mbo-20261207-e5bff05-e221803",
   "data_sha1": "e5bff0554db72ffd11f1744e98032c7afd52f02e",
-  "engine_sha1": "221803f6891f77005538762fec7cb0b384608b95",
-  "reserve": "1.1"
+  "engine_sha1": "221803f6891f77005538762fec7cb0b384608b95"
  },
  "en/belasting-terug": {
   "engine": "en__belasting-terug.html.tpl",
-  "build": "belasting-terug-20261207-a73f031-e4b5ba0",
+  "build": "belasting-terug-20261223-a73f031-e09e8a2",
   "data_sha1": "a73f031de1664dc7abe24575c1f3b1753c184c7b",
-  "engine_sha1": "4b5ba0a7408f750504f7ce2dec212c15c2bd14a5"
+  "engine_sha1": "09e8a23c7305dd3b508a8accaabc2b3adb81b3e2"
  },
  "en/eerste-bijbaan": {
   "engine": "en__eerste-bijbaan.html.tpl",
-  "build": "eerste-bijbaan-20261207-650e966-e9599ed",
-  "data_sha1": "650e9665bbb005774b8aaa55bebb4204fe7815c6",
-  "engine_sha1": "9599ed98fa985824da185a4d0266ba829ca32978"
+  "build": "eerste-bijbaan-20261223-a2a6889-e185893",
+  "data_sha1": "a2a6889ee665c2c3101e66aad77fa1f31bf69f9c",
+  "engine_sha1": "185893128f9ffc67402df9baa26e6a69022eda21"
  },
  "en/op-kamers": {
   "engine": "en__op-kamers.html.tpl",
-  "build": "op-kamers-20261207-ce8b2a8-e178ccf",
-  "data_sha1": "ce8b2a8802dbedbbbf4a7574df97acb62a89b8e7",
-  "engine_sha1": "178ccf421c7a0195f7154923ac6718587ea0f72a"
+  "build": "op-kamers-20261223-8f09ec3-e1b4728",
+  "data_sha1": "8f09ec3fc3c62d11e8639c4cb39655288c0ffa25",
+  "engine_sha1": "1b4728a665aa88a3fe264c45b1483c6f6ff7d0e8"
  },
  "en/rekening-blijft-liggen": {
   "engine": "en__belasting-terug.html.tpl",
-  "build": "rekening-blijft-liggen-20261207-ff77487-e4b5ba0",
+  "build": "rekening-blijft-liggen-20261223-ff77487-e09e8a2",
   "data_sha1": "ff7748701ec2f2492a5ce780f903f25747b10fcf",
-  "engine_sha1": "4b5ba0a7408f750504f7ce2dec212c15c2bd14a5"
+  "engine_sha1": "09e8a23c7305dd3b508a8accaabc2b3adb81b3e2"
  },
  "en/studiefinanciering": {
   "engine": "en__op-kamers.html.tpl",
-  "build": "studiefinanciering-20261207-7d13e3f-e178ccf",
-  "data_sha1": "7d13e3f5b0fefa56c1f199b8340378efc10b62d2",
-  "engine_sha1": "178ccf421c7a0195f7154923ac6718587ea0f72a"
+  "build": "studiefinanciering-20261223-7b40433-e1b4728",
+  "data_sha1": "7b40433803b4b5cd3cd604fe5562888a323e2742",
+  "engine_sha1": "1b4728a665aa88a3fe264c45b1483c6f6ff7d0e8"
  },
  "en/verzekerd": {
   "engine": "en__belasting-terug.html.tpl",
-  "build": "verzekerd-20261207-7aa5c55-e4b5ba0",
+  "build": "verzekerd-20261223-7aa5c55-e09e8a2",
   "data_sha1": "7aa5c55b93266d32dae453aadaafac9560fd6fc9",
-  "engine_sha1": "4b5ba0a7408f750504f7ce2dec212c15c2bd14a5"
+  "engine_sha1": "09e8a23c7305dd3b508a8accaabc2b3adb81b3e2"
  },
  "g/rotterdam/eerste-bijbaan-mbo": {
   "engine": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
@@ -74,8 +67,8 @@
  },
  "g/rotterdam/op-kamers": {
   "engine": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
-  "build": "op-kamers-20261207-46fff47-e17fb90",
-  "data_sha1": "46fff475525a6d9dbc0efbc7c6d719be1f2e954e",
+  "build": "op-kamers-20261223-401e04d-e17fb90",
+  "data_sha1": "401e04d296a61ee2edcb061dc16e4bf2ae436853",
   "engine_sha1": "17fb903991f8831f990a576cdb341fb9d912953a"
  },
  "g/rotterdam/rekening-blijft-liggen": {
@@ -86,8 +79,8 @@
  },
  "g/rotterdam/studiefinanciering-mbo": {
   "engine": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
-  "build": "studiefinanciering-mbo-20261207-58355db-e17fb90",
-  "data_sha1": "58355db4b5812748cfd0c64f98c13ba1ba51b931",
+  "build": "studiefinanciering-mbo-20261223-bcd70ec-e17fb90",
+  "data_sha1": "bcd70ecc70c607452930b6555cb7d8ae06f95807",
   "engine_sha1": "17fb903991f8831f990a576cdb341fb9d912953a"
  },
  "g/rotterdam/verzekerd": {
@@ -98,8 +91,8 @@
  },
  "huurder-rechten": {
   "engine": "huurder-rechten.html.tpl",
-  "build": "huurder-rechten-20261207-5e517ee-e4171cf",
-  "data_sha1": "5e517eeca1d4e1853c8d12e1ba36247640573d3d",
+  "build": "huurder-rechten-20261223-bf4587a-e4171cf",
+  "data_sha1": "bf4587aec97b57338d93ecee6140b1739ad74620",
   "engine_sha1": "4171cf3cb71bc499ed62225ee3b21b88d6200f06"
  },
  "je-eerste-contract": {
@@ -113,12 +106,6 @@
   "build": "je-eerste-stem-20261207-6d02e98-e700e45",
   "data_sha1": "6d02e98bdc3835b5000c142d4ae6bf33f8bee3e4",
   "engine_sha1": "700e45b83c325c8ef90c68181f81a649bbf1644f"
- },
- "je-eerste-maand-vmbo": {
-  "engine": "doe.html.tpl",
-  "build": "je-eerste-maand-vmbo-v1.3-20261223-cc0ea41",
-  "data_sha1": "8842b498da5e27ffed9387f25c8779d5bf8185ec",
-  "engine_sha1": "ebd2d3ddd75f07a74d65b557c173162050a5949b"
  },
  "kopen-onder-druk": {
   "engine": "huurder-rechten.html.tpl",
@@ -146,8 +133,8 @@
  },
  "op-kamers": {
   "engine": "eerste-bijbaan.html.tpl",
-  "build": "op-kamers-20261207-a5872c2-e48a899",
-  "data_sha1": "a5872c2813a088ee78a2d9a60ab95f4dc6aaa52f",
+  "build": "op-kamers-20261223-4a964ba-e48a899",
+  "data_sha1": "4a964bae06aabf0eb7e56804b1765ab58360ded1",
   "engine_sha1": "48a8994f20d6a59dbf515e51aae1f313d1136039"
  },
  "rekening-blijft-liggen": {
@@ -158,9 +145,9 @@
  },
  "route-18": {
   "engine": "route-18.html.tpl",
-  "build": "route-18-v1.2-20261218-41d0707",
-  "data_sha1": "fe3bfb3ac62a89ed854491f6c0b272fa85d47e15",
-  "engine_sha1": "64cfb95e82bfbd885d404459ba8126c5b8db871a"
+  "build": "route-18-v1.2-20261223-8e70fca",
+  "data_sha1": "beefb8ed89f007ea9d2f2a20f231c66edbd39925",
+  "engine_sha1": "7d601be31fa2027159bb187497346dcdae69d352"
  },
  "route-18-v11": {
   "engine": "route-18-v11.html.tpl",
@@ -170,33 +157,33 @@
  },
  "studiefinanciering": {
   "engine": "eerste-bijbaan.html.tpl",
-  "build": "studiefinanciering-20261207-14f4be5-e48a899",
-  "data_sha1": "14f4be5e34277cca310657a3ab08b061e876cd51",
+  "build": "studiefinanciering-20261223-fc84570-e48a899",
+  "data_sha1": "fc8457034fa84c6fa15bdfbe2ba9ec484ce5080e",
   "engine_sha1": "48a8994f20d6a59dbf515e51aae1f313d1136039"
  },
  "studiefinanciering-mbo": {
   "engine": "belasting-terug.html.tpl",
-  "build": "studiefinanciering-mbo-20261207-922169c-e700e45",
-  "data_sha1": "922169ccdc854b58664ea06459a0f5663e65074d",
+  "build": "studiefinanciering-mbo-20261223-6cf8782-e700e45",
+  "data_sha1": "6cf87826c3c116807f4abcf61ba5c62eacb6f27c",
   "engine_sha1": "700e45b83c325c8ef90c68181f81a649bbf1644f"
  },
  "studieschuld": {
   "engine": "huurder-rechten.html.tpl",
-  "build": "studieschuld-20261207-d7876f1-e4171cf",
-  "data_sha1": "d7876f1670f87a08e8383e56a80f6a095955f711",
+  "build": "studieschuld-20261223-1bcffcf-e4171cf",
+  "data_sha1": "1bcffcfe59b9dc17e633b57f26e3f3894e62c7f8",
   "engine_sha1": "4171cf3cb71bc499ed62225ee3b21b88d6200f06"
  },
  "toeslag-terugbetalen": {
   "engine": "huurder-rechten.html.tpl",
-  "build": "toeslag-terugbetalen-20261207-9cbf3e2-e4171cf",
-  "data_sha1": "9cbf3e2fc79670cd739e9879ba4837070b5c2197",
+  "build": "toeslag-terugbetalen-20261223-efd94de-e4171cf",
+  "data_sha1": "efd94de0d516a77ecd84db9d2b64c3fd337b4e36",
   "engine_sha1": "4171cf3cb71bc499ed62225ee3b21b88d6200f06"
  },
  "verzekerd": {
   "engine": "route-18.html.tpl",
-  "build": "verzekerd-v1.2-20261219-534c600",
-  "data_sha1": "e2983401177d0bf14433dd6d814b06dab637b52e",
-  "engine_sha1": "64cfb95e82bfbd885d404459ba8126c5b8db871a"
+  "build": "verzekerd-v1.2-20261223-a9790be",
+  "data_sha1": "d565a1d6c75ee83b2f4e51aa8bf14c6840b571f2",
+  "engine_sha1": "7d601be31fa2027159bb187497346dcdae69d352"
  },
  "verzekerd-v11": {
   "engine": "belasting-terug.html.tpl",
@@ -246,5 +233,25 @@
   "build": "veilig-op-stage-20261207-98fa6f8-e28afa1",
   "data_sha1": "98fa6f8e4af92027e6add42bc0a0b72ca38ec85d",
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
+ },
+ "route-18-cycli": {
+  "engine": "route-18-cycli.html.tpl",
+  "build": "route-18-vcycli-1.0-20261220-5770c73",
+  "data_sha1": "4afb9db4b33cd4a9410061d4b547b321f643478e",
+  "engine_sha1": "a8a79597fa09ee2c7f0028998d4f6f7d534afa4d"
+ },
+ "je-eerste-maand-vmbo-v13": {
+  "engine": "doe.html.tpl",
+  "build": "je-eerste-maand-vmbo-v1.3-20261223-0ea3cf0",
+  "data_sha1": "f06c020734f2af7c9eb0cfa84c2a2ca1789aa518",
+  "engine_sha1": "f5e9f5be701dd3a76ddac05ed3093221b7a45510",
+  "hidden": true
+ },
+ "eerste-bijbaan-mbo-v13": {
+  "engine": "doe.html.tpl",
+  "build": "eerste-bijbaan-mbo-v1.3-20261223-1416c2a",
+  "data_sha1": "937a7490c8561df58a6a1444dcbcfda379c1a7e7",
+  "engine_sha1": "f5e9f5be701dd3a76ddac05ed3093221b7a45510",
+  "hidden": true
  }
 }

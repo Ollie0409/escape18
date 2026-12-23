@@ -132,6 +132,7 @@ def render(L):
 def make(slug, jpath=None, out=None):
     L = json.load(open(jpath or f'{F}/out/{slug}.json', encoding='utf-8'))
     out = out or f'{F}/site/{slug}/docent.pdf'
+    if slug == L['slug'] + '-v13': L = dict(L, slug=slug)  # version 1.3 on its own address: the sheet names that one
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page()

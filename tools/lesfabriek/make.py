@@ -73,10 +73,10 @@ def check():
     print(f'   {len(pages)} pages')
     print('4. relative links')
     bad += run([PY, f'{F}/linkcheck.py', REPO]) != 0
-    print('5. no lesson on the test (Route 18, Verzekerd, je-eerste-maand-vmbo and eerste-bijbaan-mbo; afwijking 4, 8, 9 and 10): no room text takes over 5 or more words of a check question')
-    for k in ('route-18', 'verzekerd', 'je-eerste-maand-vmbo', 'eerste-bijbaan-mbo'):  # vmbo en mbo v1.2: concept-afwijking 9 en 10
+    print('5. no lesson on the test (Route 18, Verzekerd, the vmbo and mbo lessons 1.3; afwijking 4, 8, 9 and 10): no room text takes over 5 or more words of a check question')
+    for k in ('route-18', 'verzekerd', 'je-eerste-maand-vmbo-v13', 'eerste-bijbaan-mbo-v13'):  # vmbo en mbo 1.3: concept-afwijking 14
         bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/{k}.json', '--quiet']) != 0
-    print('6. the class board of je-eerste-maand-vmbo and eerste-bijbaan-mbo (doe_bord.py): the files, 60 seconds per briefing, 45 minutes')
+    print('6. the class board of the vmbo and mbo lessons 1.3 (doe_bord.py): the files, 60 seconds per briefing, 45 minutes')
     bad += run([PY, f'{F}/doe_bord.py', '--check']) != 0
     print('check: ' + ('OK' if not bad else f'{bad} problem(s)'))
     return 1 if bad else 0

@@ -40,7 +40,8 @@ test('one control date per lesson: screen, lesson text, docent.pdf and lessons.j
 test('build stamp: docent.pdf, pilot pack and checklist belong to the live lesson', async ({ page }) => {
   const dirs = fs.readdirSync(REPO).filter(d => fs.existsSync(`${REPO}/${d}/docent.pdf`) && fs.existsSync(`${REPO}/${d}/index.html`));
   expect(dirs.length).toBeGreaterThan(20);
-  for (const slug of dirs) {
+  // klopt-mijn-loon is a hidden check with a worksheet, not a lesson: no lesson data, no lock code, so no build stamp
+  for (const slug of dirs.filter(d => d !== 'klopt-mijn-loon')) {
     await page.goto(SITE() + slug + '/');
     const got = await page.evaluate(() => {
       const L = window.E18_LESSON, B = window.E18_BUILD;

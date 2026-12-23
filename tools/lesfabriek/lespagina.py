@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lespagina.py [route-18|verzekerd|je-eerste-maand-vmbo|eerste-bijbaan-mbo ...] [--check]
+"""lespagina.py [route-18|verzekerd ...] [--check]
 
 De infopagina les/<les>.html volgt de lesdata van een les met zaken (Route 18 v1.2, review 18 december 2026, MOET 3; Verzekerd v1.2,
 concept-afwijking 8): de blokken "Wat leerlingen doen, zaak voor zaak" en "Wat u nodig hebt" worden gemaakt uit
@@ -24,37 +24,10 @@ def kantoor(L):
     return t[:1].lower() + t[1:]
 
 
-DOE_BEELD = {  # slug: (zaak op het beeld, wat er te zien is)
-    'je-eerste-maand-vmbo': (2, 'een rooster en een loonstrook naast elkaar; de dag die mist is aangetikt.'),
-    'eerste-bijbaan-mbo': (1, 'een loonstrook met een uurloon dat te laag is; die rij is aangetikt.')}
-
-
-def doe_beeld(s, L):
-    n, (z, wat) = L['title'], DOE_BEELD[L['slug']]
-    s = re.sub(r'alt="Zaak \d van ' + re.escape(n) + r' op een laptop: [^"]*"', lambda m: f'alt="Zaak {z} van {n} op een laptop: {wat}"', s)
-    s = re.sub(r'alt="Zaak \d van ' + re.escape(n) + r' op een telefoon\."', lambda m: f'alt="Zaak {z} van {n} op een telefoon."', s)
-    return re.sub(r'Zaak \d op een laptop</figcaption>', f'Zaak {z} op een laptop</figcaption>', s)
-
-
-def doe_block(L):
-    """Lessen met 'gok, kijk, doe' en Doe het nu (doe.html.tpl): je-eerste-maand-vmbo en eerste-bijbaan-mbo vanaf versie 1.3."""
-    out = ['<h2>Wat leerlingen doen, zaak voor zaak</h2>',
-           '<p>Na de startcheck nemen de tweetallen ' + kantoor(L) + ' over. Elke zaak begint op het klasbord: hooguit 60 seconden uitleg, met een gok voor de hele klas. Dan volgt een missie van '
-           'ruim 3 minuten op de laptop. De klas speelt samen tegen De Stapel, honderd ongeopende brieven. Bij elke tekst staat een knop om hem te laten voorlezen, met de stem van het apparaat zelf.</p>', '<ol class="rooms">']
-    for i, (R, M) in enumerate(zip(L['rooms'], L['cycli']['missions']), 1):
-        out.append(f'<li class="room"><p class="kenmerk"><span>Zaak {i}</span></p><h3>{e(R["title"])}</h3><p>{e(R["intro"])}</p><dl class="meta"><dt>Ze oefenen</dt><dd>' + '; '.join(e(S['title']) for S in M['steps'])
-                   + '</dd><dt>Wie sneller is</dt><dd>' + e(M['turbo']['title'].replace('Turbo: ', '')) + '</dd></dl></li>')
-    out[-1] += '</ol>\n<h2>Doe het nu</h2>\n<p>Aan het eind doet elke leerling één echte stap, op de eigen telefoon, 8 minuten lang. Op de pagina van Escape 18 vullen ze niets in, en er wordt niets van verstuurd.</p><ul class="goals">' + ''.join(
-        f'<li>{e(x["label"])}: {e(x["sub"])}</li>' for x in L['doe']['sporen']) + '</ul>'
-    return '\n'.join(out[:2]) + '\n' + ''.join(out[2:])
-
-
 def rooms_block(L):
-    if L.get('doe'):
-        return doe_block(L)
     out = ['<h2>Wat leerlingen doen, zaak voor zaak</h2>',
            '<p>Na de startcheck lezen de tweetallen een korte proloog: ze nemen ' + kantoor(L) + ' over. Daarna spelen ze vier zaken op één '
-           'scherm. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van een ' + ('jaarplanner' if 'jaarplanner' in L['kast']['planner']['title'].lower() else 'planner') + '. Een tweetal '
+           'scherm. Elke zaak geeft een briefje met een cijfer; de vier cijfers openen de archiefkast, in de volgorde van een jaarplanner. Een tweetal '
            'dat voorligt op de richttijd krijgt per zaak een bonuspuzzel. Antwoorden en de code staan alleen op het docentenscherm en in het docentblad.'
            + (' Zaak 2, 3 en 4 beginnen met Weet je nog?: één vraag over de vorige zaak, zonder te kijken, zonder ster of straf (alleen als het tweetal niet ver achter ligt).'
               if any(R.get('recall') for R in L['rooms']) else '')
@@ -88,8 +61,6 @@ def build(s, L):
     s = s.replace('<figcaption class="small muted">Kamer 1 op een laptop</figcaption>', '<figcaption class="small muted">Zaak 1 op een laptop</figcaption>')
     s = s.replace(f'alt="Kamer 1 van {n} op een telefoon."', f'alt="Zaak 1 van {n} op een telefoon."')
     s = s.replace('<figcaption class="small muted">Dezelfde kamer op een telefoon</figcaption>', '<figcaption class="small muted">Dezelfde zaak op een telefoon</figcaption>')
-    if L.get('doe'):  # versie 1.3: het beeld is een missie, niet altijd zaak 1
-        s = doe_beeld(s, L)
     m = L.get('minutes')
     if m:
         s = re.sub(r'(<dt>Duur</dt><dd>45 min, waarvan )\d+( minuten escape</dd>)', lambda x: x.group(1) + str(m) + x.group(2), s)

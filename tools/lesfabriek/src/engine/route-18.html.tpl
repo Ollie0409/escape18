@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-AS+x5ldYTgmcoGtMSgQ8Q5glIFCj6/yZnw+bI3Gf+Ns=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-oWz0Ap2LMxvUsnhohiif63Br0KHY8a9h6lTsOnewLLo=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -703,7 +703,7 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .esc-stars>span[aria-hidden]{display:flex;flex-direction:column;align-items:center;line-height:1.15}
 .esc-stars b{font:700 21px/1.1 var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
 .esc-stars small{font:600 12px/1.2 var(--body);white-space:nowrap}
-@media (max-width:640px){.esc-hud.acc{grid-template-columns:minmax(0,1fr) auto}.esc-hud.acc .esc-slots{grid-column:1;grid-row:2}.esc-hud.acc .esc-stars{grid-column:2;grid-row:2}}
+@media (max-width:640px){.esc-hud.acc{grid-template-columns:minmax(0,1fr) auto}.esc-hud.acc .esc-slots{grid-column:1;grid-row:2}.esc-hud.acc .esc-stars{grid-column:2;grid-row:2}.esc-hud.acc{grid-template-columns:auto minmax(0,1fr)}.esc-hud.acc .esc-stars{min-width:0}.esc-hud.acc .esc-stars small{white-space:normal}}
 .r18-st{display:inline-block;width:.95em;height:.95em;vertical-align:-.1em}.r18-st i{display:none}.r18-st svg,.r18-fly svg{display:block;width:100%;height:100%;fill:currentColor}
 .esc-star-got{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 14px 6px 10px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:700;animation:r18pop .4s cubic-bezier(.3,1.6,.5,1) both}
 .esc-star-got .r18-st{width:1.3em;height:1.3em}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lesson factory 4 Dec 2026 (overzichtschat, Olivier's go 10:20): je-eerste-maand-vmbo-v11/index.html (until 20 Dec 2026 je-eerste-maand-vmbo/), a B1 trial version of
+"""Lesson factory 4 Dec 2026 (overzichtschat, Olivier's go 10:20): je-eerste-maand-vmbo/index.html, a B1 trial version of
 Je eerste maand als 18-jarige for vmbo 3-4, made from eerste-maand/index.html (same engine E18-D39, same start and end check).
 Changes: shorter B1 sentences in the four rooms; room 3 is a fake message about your phone subscription (Belvonk) instead of the premium;
 room 4 is about applying to mbo (1 April, at the school; Studielink is for hbo and wo) instead of numerus fixus. The check forms already
@@ -134,16 +134,6 @@ for old, new in R3:
     if n != 1: print('NO MATCH' if n == 0 else f'{n} MATCHES', old[:90]); bad += 1; continue
     s = s.replace(old, new)
 if bad: sys.exit(1)
-# Since 20 Dec 2026 (concept-afwijking 9) je-eerste-maand-vmbo/ is version 1.2 on the zaken engine (tools/lesfabriek/src/lesdata/je-eerste-maand-vmbo.json).
-# This older version (E18-D40, here called 1.1) stays on its reserve address, like route-18-v11/ and verzekerd-v11/: the same page with a robots noindex
-# line and "reserve versie 1.1" in its title. Product, version in the events, rooms, checks and lock code 1724 are unchanged.
-# make_a2_eerste_maand.py reads this file and takes the two reserve lines out again.
-RES_NOINDEX = '<meta name="robots" content="noindex">\n'
-RES_TITLE = ('<title>Je eerste maand als 18-jarige (vmbo) · Escape 18</title>', '<title>Je eerste maand als 18-jarige (vmbo) · reserve versie 1.1 · Escape 18</title>')
-assert s.count(RES_TITLE[0]) == 1 and s.index('<meta name="viewport"') < s.index('</head>') and '<meta name="robots"' not in s
-s = s.replace(RES_TITLE[0], RES_TITLE[1])
-i = s.index('<meta name="viewport"')
-s = s[:i] + RES_NOINDEX + s[i:]
-os.makedirs(f'{repo}/je-eerste-maand-vmbo-v11', exist_ok=True)
-open(f'{repo}/je-eerste-maand-vmbo-v11/index.html', 'w', encoding='utf-8').write(s)
-print('written je-eerste-maand-vmbo-v11/index.html', len(s))
+os.makedirs(f'{repo}/je-eerste-maand-vmbo', exist_ok=True)
+open(f'{repo}/je-eerste-maand-vmbo/index.html', 'w', encoding='utf-8').write(s)
+print('written je-eerste-maand-vmbo/index.html', len(s))

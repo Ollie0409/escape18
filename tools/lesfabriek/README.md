@@ -61,8 +61,7 @@ installed, otherwise Helvetica.
 - Je eerste maand (vmbo) and Je eerste baan (mbo) since v1.3 (concept-afwijking 14, 23 Dec 2026) run on `src/engine/doe.html.tpl`: the mission engine of Route 18 "Gok, kijk, doe" (branch
   claude/structuur-proef) merged with the v1.2 engine of these lessons (`zaken.html.tpl`, gone), plus the block "Doe het nu". That file is the source: edit it by hand. A fix in `route-18.html.tpl` that should
   reach these two lessons must be copied into it. Lesson data: `cycli` (missions, briefings `dias`, plan in seconds, debrief), `v13` (goals, reveal), `doe` (the real steps, help per city). `rooms[].questions`
-  are the same tasks for the answer sheet and the paper version. After a change to the data or the engine: `build_all.py`, then `doe_bord.py` (class board, `assets/doe/objecten.*`, teacher A4), `lespagina.py`,
-  the PDFs, `make.py check`. Reserve addresses: `je-eerste-maand-vmbo-v11/` and `eerste-bijbaan-mbo-v11/`. Do not edit either.
+  are the same tasks for the answer sheet and the paper version. After a change to the data or the engine: `build_all.py`, then `doe_bord.py` (class board, `assets/doe/objecten.*`, teacher A4), the PDFs, `make.py check`. Version 1.3 has its own hidden address: `je-eerste-maand-vmbo-v13/` and `eerste-bijbaan-mbo-v13/` (data `<slug>-v13.json`, slug unchanged; noindex, in no list or sitemap). The public lessons stay as they are.
 - Unlisted lessons use the `nu-kopen-later-betalen.html.tpl` template (it carries `noindex`); listing a lesson needs lessons.json,
   catalogue, les page, sitemap, menus and counts, and the slug in the platform's SLUGS (see claude/platform-release-runbook.md).
 - Not here: the platform's precache manifest (`platform/precache-manifest.json`) is built by the platform chat's own tool.

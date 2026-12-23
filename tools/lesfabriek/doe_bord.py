@@ -10,7 +10,7 @@ Controleert ook: elke briefing duurt hooguit 60 seconden (130 woorden per minuut
 (een vraag of uitroep van een paar woorden telt mee), en het plan is precies 45 minuten."""
 import sys, os, re, json
 F = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(F))
-SLUGS = {'je-eerste-maand-vmbo': 'school', 'eerste-bijbaan-mbo': 'koffer'}
+SLUGS = {'je-eerste-maand-vmbo-v13': 'school', 'eerste-bijbaan-mbo-v13': 'koffer'}  # version 1.3 on its own hidden address; the public lesson stays as it is
 NAMEN = {'intro': 'De Stapel', 'login': 'Laptop open', 'startcheck': 'Startcheck', 'kast': 'De kast', 'eindcheck': 'Eindcheck', 'eindbaas': 'Eindbaas', 'uitslag': 'Uitslag', 'doe': 'Doe het nu', 'doetel': 'Tel de stappen', 'praat': 'Napraten', 'slot': 'Einde'}
 
 
@@ -94,7 +94,9 @@ def a4(slug, L, out):
     return f'''<!doctype html>
 <!-- De A4 voor de docent, versie {L['lessonVersion']}. Gemaakt door tools/lesfabriek/doe_bord.py: niet met de hand wijzigen.
      Pdf: python3 tools/html2pdf.py tools/spelleiderskaart-{slug}.html pilotpakket/{slug}-spelleiderskaart.pdf -->
-<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Docent-A4 {L['title']} | Escape 18</title><style>
+<html lang="nl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><title>Docent-A4 {L['title']} | Escape 18</title><style>
 @font-face{{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}}
 @font-face{{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}}
 @font-face{{font-family:'Archivo';font-weight:100 900;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}}
@@ -112,7 +114,7 @@ table{{width:100%;border-collapse:collapse}}th{{width:25mm;text-align:left;verti
 <h2>De les</h2>
 <table>{rijen}</table>
 <div class="c"><div><h2>Knoppen op het bord</h2><ul><li><b>Spatie</b>: verder. <b>Pijl links en rechts</b>: fase terug of vooruit.</li><li><b>Pijl omhoog en omlaag</b>: handen tellen.</li><li><b>V</b>: bord leest voor. <b>M</b>: geluid. <b>P</b>: pauze. <b>F</b>: volledig scherm.</li></ul></div>
-<div><h2>Als het anders loopt</h2><ul><li><b>Lezen gaat traag?</b> Bij elke tekst staat een luidspreker. Of zet Voorlezen aan op de laptop.</li><li><b>Bord valt uit?</b> De vier startcodes staan op het docentscherm.</li><li><b>Startcode werkt niet?</b> Controleer de klascode op de laptop.</li><li><b>Loopt het vast?</b> De oude versie staat op ollie0409.github.io/escape18/{slug}-v11/.</li></ul></div></div>
+<div><h2>Als het anders loopt</h2><ul><li><b>Lezen gaat traag?</b> Bij elke tekst staat een luidspreker. Of zet Voorlezen aan op de laptop.</li><li><b>Bord valt uit?</b> De vier startcodes staan op het docentscherm.</li><li><b>Startcode werkt niet?</b> Controleer de klascode op de laptop.</li><li><b>Loopt het vast?</b> De oude versie staat op ollie0409.github.io/escape18/{L["slug"]}/.</li></ul></div></div>
 <div class="no"><b>Niet doen:</b> vragen hoe het thuis zit of wat iemand verdient. Meekijken op een telefoon. Een antwoord of de code voorzeggen. Een verzekeraar aanraden.</div>
 </body></html>
 '''

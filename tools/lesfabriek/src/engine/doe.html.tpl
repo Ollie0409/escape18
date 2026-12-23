@@ -3300,7 +3300,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // pupil's own phone. Nothing of it is sent: no new event, no new event field; the budget sends an `answer` in the shape of a multi. Voices: only
   // speechSynthesis voices with localService (on this device), never a voice service on the internet; without a Dutch one the speaker buttons are hidden.
   const DOE = CY && !!(RAW.doe && Array.isArray(RAW.doe.sporen)), XD = DOE ? RAW.doe : { sporen: [] };
-  const DOE_A4 = '../pilotpakket/' + RAW.slug + '-spelleiderskaart.pdf';
+  const DOE_A4 = '../pilotpakket/' + RAW.slug + '-v13-spelleiderskaart.pdf'; // version 1.3 has its own address: <slug>-v13/
   const DOES = {
     role: i => i % 2 ? ['Rechts leest', 'Links tikt'] : ['Links leest', 'Rechts tikt'], roleSr: 'Rollen: ', roleSwap: 'Wissel van rol!',
     say: 'Lees voor', stop: 'Stop met voorlezen', auto: 'Voorlezen', autoOn: 'aan', autoOff: 'uit', opt: i => `Antwoord ${i}: `, play: x => `Speel het bericht van ${x}`, voice: 'Spraakbericht',

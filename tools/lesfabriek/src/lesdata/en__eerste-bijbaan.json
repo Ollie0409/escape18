@@ -1042,7 +1042,7 @@
      ],
      [
       "r3",
-      "Did you get no message that you must file a return? Then you can file a return up to 5 years after the end of the year."
+      "Did you get no message that you must file a return, and do you get money back? Then you can file a return up to 5 years after the end of the year."
      ]
     ]
    },
@@ -1181,7 +1181,7 @@
      },
      "retry": "From which year do you count 5 years on?",
      "hint": "2026 is over on 31 December 2026. Add 5 years to it.",
-     "explain": "Without a message you can file a return up to 5 years after the end of a year. For 2026 that is up to and including 31 December 2031.",
+     "explain": "Did you get no message, and do you get money back? Then you can file a return up to 5 years after the end of the year. For 2026 that is up to and including 31 December 2031.",
      "sources": [
       "bdHoeveelJaar",
       "bdTerugvragen"
@@ -1527,7 +1527,7 @@
   "bdHoeveelJaar": {
    "name": "Belastingdienst, how many years back can I file a tax return (in Dutch)",
    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen",
-   "checked": "2026-11-06"
+   "checked": "2026-12-23"
   },
   "bmjl": {
    "name": "Besluit minimumjeugdloon (Youth Minimum Wage Decree), art. 1 and 2 (in Dutch)",

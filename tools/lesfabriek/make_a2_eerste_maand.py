@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """Lesson factory 4 Dec 2026 (overzichtschat 14:59 local): je-eerste-maand-a2/index.html, "Je eerste maand" in simple Dutch (A2) for
-newcomers (ISK), made from je-eerste-maand-vmbo-v11/index.html (run make_vmbo_eerste_maand.py first). Same engine, rooms, lock 1724 and
+newcomers (ISK), made from je-eerste-maand-vmbo/index.html (run make_vmbo_eerste_maand.py first). Same engine, rooms, lock 1724 and
 check forms, own product id. Changes: A2 wording of the pupil texts (one idea per sentence, hard words explained in the "plain" lines),
 room 4 with ISK and mbo level 2 programmes, and an optional English help line: a button "English" in the Leeshulp bar shows one short
 English line under each text it knows (dictionary EN below; dynamic texts by pattern). Off by default, so the page works as before.
 UNLISTED: noindex, not in lessons.json, sitemap or catalogue until review. Usage: <script> <repo>"""
 import sys, os, json, re
 repo = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# Since 20 Dec 2026 the older vmbo page lives on its reserve address (concept-afwijking 9); take its two reserve lines out, so this page is unchanged.
-s = open(f'{repo}/je-eerste-maand-vmbo-v11/index.html', encoding='utf-8').read()
-s = s.replace('<meta name="robots" content="noindex">\n', '', 1).replace(' · reserve versie 1.1 · Escape 18</title>', ' · Escape 18</title>', 1)
+s = open(f'{repo}/je-eerste-maand-vmbo/index.html', encoding='utf-8').read()
 
 ISK_NOTE = ('Let op bij de ISK: niet elke leerling heeft een Nederlandse zorgverzekering. Asielzoekers in een COA-locatie vallen onder de '
             'Regeling Medische zorg Asielzoekers (RMA); zij hebben geen eigen zorgverzekering en krijgen dus geen zorgtoeslag. Statushouders moeten '
