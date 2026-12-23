@@ -1,0 +1,27 @@
+{
+  "feiten": [
+    {
+      "id": "verkiezingen-2027",
+      "thema": "stemmen",
+      "titel": "Verkiezingen in 2027",
+      "zin": "Op 17 maart 2027 stem je voor de Provinciale Staten en het waterschap, als je dan 18 bent.",
+      "waarde": "17 maart",
+      "eenheid": "datum",
+      "geldig_van": null,
+      "geldig_tot": "2027-03-17",
+      "voor_wie": "Wie op die dag 18 of ouder is. Voor de Provinciale Staten moet je Nederlander zijn.",
+      "bron": {"naam": "Kiesraad, Provinciale Staten", "url": "https://www.kiesraad.nl/verkiezingen/provinciale-staten"},
+      "citaat": "verkiezingen voor de Provinciale Staten zijn op 17 maart 2027",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-03-18",
+      "risico": "hoog",
+      "zoek": {"patronen": ["(?:stemmen|verkiezing\\w*|stemdag){..}(?:op |is )(?:woensdag )?{datum}(?: 2027)?", "op (?:woensdag )?{datum} 2027 (?:stemmen|zijn er)", "(?:vote|election)s?{..}on (?:wednesday )?{datum}"], "ook_goed": ["3 maart", "1 februari", "16 maart", "29 maart"]},
+      "gebruikt": [
+        {"bestand": "18-check.html", "velden": ["regel 408", "regel 409"]},
+        {"bestand": "les/je-eerste-stem.html", "velden": ["regel 69"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/je-eerste-stem.json", "velden": ["check.A[1].prompt", "check.B[1].prompt", "rooms[0].clue", "rooms[0].teacherDetail", "rooms[1].clue", "rooms[1].teacherDetail", "rooms[2].teacherDetail", "teacher.mbo.ask"]}
+      ],
+      "letop": "Na 17 maart 2027 kiest de bank de volgende verkiezing."
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "feiten": [
+    {
+      "id": "huurtoeslag-huur-jong",
+      "thema": "wonen",
+      "titel": "Huurtoeslag: hoogste huur die meetelt, onder de 21",
+      "zin": "Is iedereen in huis jonger dan 21? Dan telt hoogstens € 517,14 huur mee voor huurtoeslag.",
+      "waarde": 517.14,
+      "eenheid": "euro per maand",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
+      "voor_wie": "Huurders van 18 tot 21 jaar met een eigen woning. Voor een kamer krijg je meestal geen huurtoeslag.",
+      "bron": {"naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag"},
+      "citaat": "jonger is dan 21 jaar, is dit bedrag € 517,14",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "midden",
+      "zoek": {"patronen": [], "context": "huurtoeslag|huur"},
+      "gebruikt": [
+        {"bestand": "jaarwissel-2027/index.html", "velden": ["regel 210", "regel 280"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["rooms[3].teacherDetail", "teacher.faq[5].a", "teacher.faq[6].a"]}
+      ],
+      "eerder": [
+        {"waarde": 498.2, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "In 2026 was dat € 498,20.", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag"}
+      ]
+    },
+    {
+      "id": "huurtoeslag-huur",
+      "thema": "wonen",
+      "titel": "Huurtoeslag: hoogste huur die meetelt",
+      "zin": "Voor huurtoeslag telt hoogstens € 959,71 huur mee.",
+      "waarde": 959.71,
+      "eenheid": "euro per maand",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
+      "voor_wie": "Huishoudens waarin iemand 21 jaar of ouder is.",
+      "bron": {"naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag"},
+      "citaat": "deel van de huur boven € 959,71 krijgt u in 2027 geen huurtoeslag",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "midden",
+      "zoek": {"patronen": [], "context": "huurtoeslag|huur"},
+      "gebruikt": [
+        {"bestand": "jaarwissel-2027/index.html", "velden": ["regel 280"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["rooms[3].teacherDetail", "teacher.faq[5].a", "teacher.faq[6].a"]}
+      ],
+      "eerder": [
+        {"waarde": 932.93, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "In 2026 was dat € 932,93.", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag"}
+      ]
+    },
+    {
+      "id": "huurtoeslag-leeftijd",
+      "thema": "wonen",
+      "titel": "Huurtoeslag: grens voor jongeren",
+      "zin": "Tot 21 jaar geldt bij huurtoeslag een lagere huur die meetelt.",
+      "waarde": 21,
+      "eenheid": "jaar",
+      "geldig_van": "2026-01-01",
+      "geldig_tot": null,
+      "voor_wie": "Huurders onder de 21. Tot en met 2025 lag deze grens bij 23 jaar.",
+      "bron": {"naam": "Dienst Toeslagen, Huurtoeslag verandert vanaf 2026", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026"},
+      "citaat": "een nieuwe leeftijdsgrens voor jongeren: tot 21 jaar",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["jongeren tot {getal} jaar", "van 23 naar {getal} jaar", "jonger dan {getal}(?: jaar)?{..}huurtoeslag"], "context": "huurtoeslag"},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["rooms[3].teacherDetail", "teacher.faq[5].a", "teacher.faq[6].a"]}
+      ],
+      "eerder": [
+        {"waarde": 23, "van": "2025-01-01", "tot": "2025-12-31", "citaat": "In 2025 is deze leeftijdsgrens nog tot 23 jaar.", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026"}
+      ]
+    },
+    {
+      "id": "toeslag-achteraf",
+      "thema": "wonen",
+      "titel": "Toeslag achteraf aanvragen",
+      "zin": "Zorgtoeslag of huurtoeslag over 2026 kun je nog aanvragen tot en met 31 december 2027.",
+      "waarde": "31 december",
+      "eenheid": "datum",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
+      "voor_wie": "Wie vorig jaar recht had op een toeslag maar die niet aanvroeg.",
+      "bron": {"naam": "Dienst Toeslagen, Tot wanneer kan ik een toeslag aanvragen?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen"},
+      "citaat": "over 2026 kunt u nog aanvragen tot en met 31 december 2027",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["(?:toeslag|aanvragen){..}tot en met {datum}", "(?:allowance|apply){..}(?:until|up to and including) {datum}"], "context": "toeslag|allowance"},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/en__eerste-bijbaan.json", "velden": ["rooms[1].docs.tabel.note"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["rooms[3].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/zorgpremie-achterstand.json", "velden": ["rooms[0].teacherDetail"]}
+      ]
+    },
+    {
+      "id": "borg-hoogte",
+      "thema": "wonen",
+      "titel": "Borg: hoogstens hoeveel?",
+      "zin": "De borg is hoogstens 2 maanden kale huur.",
+      "waarde": 2,
+      "eenheid": "maanden kale huur",
+      "geldig_van": "2023-07-01",
+      "geldig_tot": null,
+      "voor_wie": "Huurders met een contract vanaf 1 juli 2023. Bij een ouder contract is het hoogstens 3 maanden.",
+      "bron": {"naam": "Rijksoverheid, Waarborgsom bij huur", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom"},
+      "citaat": "mag dit maximaal 2 maanden kale huur zijn",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["(?:borg|waarborgsom){..}{getal} (?:keer|maanden|x) (?:de )?kale huur", "hoger is dan {getal} keer de kale huur", "deposit{..}{getal} (?:times|months)"]},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/en__op-kamers.json", "velden": ["plan.then[1]", "rooms[1].questions[1].explain", "rooms[1].remember", "rooms[1].rules.lines[0][1]", "rooms[1].teacherNote"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__op-kamers.json", "velden": ["plan.then[1]", "rooms[0].questions[1].explain", "rooms[1].questions[1].explain", "rooms[1].remember", "rooms[1].rules.lines[0][1]", "rooms[1].teacherNote"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["rooms[0].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/op-kamers.json", "velden": ["plan.then[1]", "rooms[0].questions[1].explain", "rooms[1].questions[1].explain", "rooms[1].remember", "rooms[1].rules.lines[0][1]", "rooms[1].teacherNote"]}
+      ]
+    },
+    {
+      "id": "borg-terug",
+      "thema": "wonen",
+      "titel": "Borg: wanneer terug?",
+      "zin": "Je krijgt je borg binnen 14 dagen na het einde van de huur terug.",
+      "waarde": 14,
+      "eenheid": "dagen",
+      "geldig_van": "2023-07-01",
+      "geldig_tot": null,
+      "voor_wie": "Huurders. Gaan er kosten af, zoals schade of achterstand? Dan is het binnen 30 dagen.",
+      "bron": {"naam": "Rijksoverheid, Waarborgsom bij huur", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom"},
+      "citaat": "De verhuurder moet de waarborgsom binnen 14 dagen na het einde van de huur",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["borg binnen {getal} dagen terug", "krijg je hem binnen {getal} dagen terug", "binnen {getal} dagen na het einde van de huur", "deposit back within {getal} days", "get it back within {getal} days"], "ook_goed": [30]},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/en__op-kamers.json", "velden": ["rooms[1].questions[2].explain", "rooms[1].rules.lines[1][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__op-kamers.json", "velden": ["fast.a", "rooms[1].questions[2].explain", "rooms[1].questions[2].options[2][1]", "rooms[1].rules.lines[1][1]", "teacher.answers.rows[6][2]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["rooms[0].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/op-kamers.json", "velden": ["fast.a", "rooms[1].questions[2].explain", "rooms[1].questions[2].options[2][1]", "rooms[1].rules.lines[1][1]", "teacher.answers.rows[6][2]"]}
+      ]
+    },
+    {
+      "id": "verhuizing-doorgeven",
+      "thema": "wonen",
+      "titel": "Verhuizing doorgeven",
+      "zin": "Geef je verhuizing door aan je nieuwe gemeente, uiterlijk 5 dagen nadat je bent verhuisd.",
+      "waarde": 5,
+      "eenheid": "dagen",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Iedereen die verhuist. Het kan vanaf 4 weken van tevoren.",
+      "bron": {"naam": "Rijksoverheid, Verhuizing doorgeven aan de gemeente", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/gemeenten/hoe-kan-ik-mijn-verhuizing-doorgeven-aan-de-gemeente"},
+      "citaat": "Doe dit uiterlijk 5 dagen nadat u bent verhuisd.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["(?:uiterlijk|tot|binnen) {getal} dagen (?:erna|na (?:de|je) verhui\\w+|nadat)", "(?:within|until|up to) {getal} days (?:after you(?: have)? move|after moving|later)"], "context": "verhui|mov(?:e|ing)"},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__op-kamers.json", "velden": ["rooms[2].questions[1].explain", "rooms[2].rules.lines[0][1]", "rooms[2].teacherNote", "teacher.closing"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/mag-ik-werken.json", "velden": ["check.A[4].options[0][1]", "teacher.answers.after"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/op-kamers.json", "velden": ["rooms[2].questions[1].explain", "rooms[2].rules.lines[0][1]", "rooms[2].teacherNote", "teacher.closing"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/samenwonen.json", "velden": ["rooms[0].questions[1].explain", "rooms[0].rules.lines[1][1]", "rooms[0].teacherDetail", "teacher.answers.rows[3][2]", "teacher.faq[4].a", "teacher.goal"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/veilig-op-stage.json", "velden": ["check.B[4].options[0][1]", "teacher.answers.after"]}
+      ],
+      "letop": "Te laat? De gemeente mag een boete geven van hoogstens € 325."
+    }
+  ]
+}
