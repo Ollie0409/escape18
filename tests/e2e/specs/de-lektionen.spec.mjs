@@ -119,3 +119,12 @@ test('German demo: status page, Impressum and Datenschutz are honest drafts', as
   await expect(page.locator('tr', { hasText: 'Von einer deutschen Lehrkraft gelesen' })).toContainText('Nein');
   await expect(page.locator('tr', { hasText: 'Rechtsanwältin' })).toContainText('Nein');
 });
+
+test('German engine: on a phone the locks stay inside the header, also with a bonus star', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto(SITE() + 'de-erstes-gehalt/');
+  const L = await lessonData(page);
+  await playLesson(page, L, { bonus: true, stopAt: 'lock' });
+  const r = await page.evaluate(() => { const h = document.querySelector('.esc-hud').getBoundingClientRect(), all = [...document.querySelectorAll('.esc-hud *')].filter(e => e.offsetWidth && !e.closest('.sr') && !e.classList.contains('sr')).map(e => e.getBoundingClientRect()); return { h: [h.left, h.right], left: Math.min(...all.map(x => x.left)), right: Math.max(...all.map(x => x.right)) }; });
+  expect(r.left).toBeGreaterThanOrEqual(r.h[0]); expect(r.right).toBeLessThanOrEqual(r.h[1] + 1);
+});

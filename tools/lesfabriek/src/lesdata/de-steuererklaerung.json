@@ -286,7 +286,7 @@
   {
    "id": "s1-zeile4",
    "title": "Zeile 4",
-   "where": "Montag, 15. März 2027, 14:05 Uhr",
+   "where": "Mo., 15. März 2027, 14:05 Uhr",
    "intro": "Lena (19) hat 2026 zuerst in einem Lager gearbeitet. Seit August macht sie ihre Ausbildung. Sie fragt: „Bekomme ich Geld zurück?“",
    "docs": {
     "lager": {
@@ -558,7 +558,7 @@
   {
    "id": "s2-frist",
    "title": "Muss ich oder darf ich?",
-   "where": "Montag, 15. März 2027, 14:20 Uhr",
+   "where": "Mo., 15. März 2027, 14:20 Uhr",
    "intro": "Yusuf (20) macht eine Ausbildung. Samstags arbeitet er zusätzlich in einem Getränkemarkt. Er hat es nicht eilig.",
    "docs": {
     "yusuf": {
@@ -900,7 +900,7 @@
   {
    "id": "s3-weg",
    "title": "Der Weg zum Betrieb",
-   "where": "Montag, 15. März 2027, 14:35 Uhr",
+   "where": "Mo., 15. März 2027, 14:35 Uhr",
    "intro": "Hannah (21) ist im 3. Jahr. In Zeile 4 steht bei ihr etwas Lohnsteuer. Jetzt will sie wissen, was ihr Weg zum Betrieb bringt.",
    "docs": {
     "hannah": {
@@ -1146,7 +1146,7 @@
   {
    "id": "s4-abgeben",
    "title": "Abgeben, aber wie?",
-   "where": "Montag, 15. März 2027, 14:50 Uhr",
+   "where": "Mo., 15. März 2027, 14:50 Uhr",
    "intro": "Luca (20) ist seit Juli 2026 ausgelernt. Er rechnet mit 400 € Erstattung. In einer App hat er eine Anzeige gesehen.",
    "docs": {
     "anzeige": {

@@ -2359,7 +2359,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // the sound choice is one flag in localStorage ("e18-geluid").
   const V13 = V12 && !!(RAW.v13 && typeof RAW.v13 === 'object'), X13 = V13 ? RAW.v13 : {};
   const V13S = {
-    accStarsSub: r => v12Bonus(r) ? `Sterne · Gold: ${v12Gold()}, mit Bonus ${v12GoldAll(r)}` : `Sterne · Gold ab ${v12Gold()}`,
+    accStarsSub: r => v12Bonus(r) ? `Gold: ${v12Gold()}, mit Bonus ${v12GoldAll(r)}` : `Sterne · Gold ab ${v12Gold()}`,
     accRankKey: (g, z, r) => `Gold: 3 Sterne bei je 4 Rätseln. Silber: 2 bei je 4.${v12Bonus(r) ? ' Ein Bonusrätsel zählt nur, wenn es euch hilft.' : ''} Ihr: ${fmtPts(v12Pts(r))} ${v12Pts(r) === 1 ? 'Stern' : 'Sterne'} in ${r.done} Rätseln.`,
     accRules: s => ['Spielt zu zweit an einem Bildschirm. Sprecht über jedes Rätsel.', 'Sofort richtig: ein Stern. Beim zweiten Versuch richtig: ein halber Stern.',
       `Falsch? Dann lest ihr erst ${s} Sekunden nach. Ihr kommt nicht weiter? Tippt auf Hinweis.`, 'Jeder Fall öffnet ein Schloss. Vier Schlösser offen? Dann fehlt noch der Code für den Aktenschrank.'].concat(RAW.boss ? ['Schrank offen? Nach dem Endcheck wartet der Endgegner. Jeder Stern gibt extra Zeit.'] : []),

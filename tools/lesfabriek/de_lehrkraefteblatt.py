@@ -23,7 +23,7 @@ PLAN = {  # (subject, Anforderungssituation and goal number, what it is about in
 }
 FIX = {  # fixed sentences that would not be true for one lesson: (old, new), each exactly once; the other sheets keep their text
  'de-steuererklaerung': [('mit amtlichen Quellen und der Verbraucherzentrale verglichen', 'mit amtlichen Quellen und der Vereinigten Lohnsteuerhilfe verglichen'), ('(beide RdErl.', '(RdErl.'),
-                         ('keine Anmeldung, es wird nichts gesendet', 'kein Konto, es wird nichts gesendet'), (' Stand der Prüfung: Seite stand.html.', '')],
+                         ('keine Anmeldung, es wird nichts gesendet', 'kein Konto, es wird nichts gesendet'), (' Stand der Prüfung: Seite stand.html.', '<br>')],
 }
 CSS = """@page{size:A4;margin:9mm 12mm 9mm}*{box-sizing:border-box}body{font:8.7pt/1.29 'Liberation Sans',Arial,sans-serif;color:#10262f;margin:0}
 h1{font-size:18pt;line-height:1.05;margin:0}h2{font-size:9.8pt;margin:6px 0 2px;color:#00695f}p{margin:0 0 3px}ul,ol{margin:0;padding-left:14px}li{margin:0 0 1px}
