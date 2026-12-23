@@ -17,9 +17,17 @@ mm = lambda s: f'{s // 60}:{s % 60:02d}'
 KOP = 'gemaakt door tools/verzekerd-cycli/maak.py. Niet met de hand wijzigen.'
 
 
+def zinnen(say):
+    """De tekst per zin, met hoeveel tegels of rijen er dan in beeld staan ({1}, {2} of {3} voor een zin)."""
+    out, n = [], 0
+    for z in re.split(r'(?<=[.?!]) +', say):
+        m = re.match(r'\{(\d)\}', z); n = int(m.group(1)) if m else n; out.append([re.sub(r'^\{\d\}', '', z), n])
+    return out
+
+
 def stappen(L):
     for i, R in enumerate(L['rounds']):
-        for S in R['mis']['steps'] + [R['mis']['turbo']]:
+        for S in R['mis']['steps'] + [R['mis']['turbo'], R['mis']['spoed']]:
             yield i, S
 
 
@@ -33,8 +41,8 @@ def leerlingtekst(L):
         elif isinstance(x, list):
             for b in x:
                 loop(b, k)
-        elif isinstance(x, str) and k not in ('id', 'kind', 'good', 'correct', 'url'):
-            out.append(x)
+        elif isinstance(x, str) and k not in ('versie',) and k not in ('id', 'kind', 'good', 'correct', 'url'):
+            out.append(re.sub(r'\{\d\}', '', x))
     loop({k: v for k, v in L.items() if k != 'sources'})
     return out
 
@@ -64,9 +72,16 @@ def fouten(L):
     for R in L['rounds']:
         w = sum(len(s['say'].split()) for s in R['slides'])
         if not 60 <= w / 2.4 <= 75: F.append(f'{R["short"]}: uitleg duurt {w / 2.4:.0f} s bij 2,4 woorden per seconde (60 tot 75)')
+        for s in R['slides'][1:]:
+            if max(n for z, n in zinnen(s['say'])) != 3: F.append(f'{R["short"]}: niet elke tegel komt in beeld')
     if sum(s for k, s, x in L['plan']) > 45 * 60: F.append('plan is langer dan 45 minuten')
     for it in L['boss']['items']:
-        if not 0 <= it['c'] < len(it['o']): F.append('baas: ' + it['q'])
+        c, t = it['c'], it.get('t', 'keuze')
+        if t == 'keuze': ok = 0 <= c < len(it['o'])
+        elif t == 'getal': ok = it['min'] <= c <= it['max'] and (c - it['min']) % it['step'] == 0 and it['start'] != c
+        elif t == 'tik': ok = 0 < len(c) < len(it['o'])
+        else: ok = sorted(c) == list(range(len(it['o']))) and c != sorted(c)
+        if not ok: F.append('baas: ' + it['q'])
     alles = json.dumps(L, ensure_ascii=False)
     if re.search('[\u2013\u2014]', alles): F.append('gedachtestreepje')
     if re.search(r'\b(4379|2348|1724|5423)\b', alles): F.append('slotcode van een andere les')
@@ -108,6 +123,8 @@ def data_js(L):
     D = schoon(L); t = 0; P = []
     for k, s, x in L['plan']: P.append([k, t, x, s]); t += s
     D['plan'] = P; D['einde'] = t
+    for R in D['rounds']:
+        for s in R['slides']: s['zin'] = [[vast(z), n] for z, n in zinnen(s.pop('say').replace('\u00a0', ' '))]
     return f'// {KOP}\nwindow.E18_VC = ' + json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + ';\n'
 
 
@@ -119,10 +136,10 @@ KOPHTML = '''<!doctype html>
 
 
 def script_html(L):
-    b = [KOPHTML.format(t='Voorleesscript', c='script'), '<header><p class="k">Verzekerd na je 18e · gok, kijk, doe</p><h1>Voorleesscript van de vier uitleggen</h1><p>Lees rustig voor. Elke uitleg duurt ongeveer een minuut. Bij elke streep: spatie op het bord.</p></header>']
+    b = [KOPHTML.format(t='Voorleesscript', c='script'), '<header><p class="k">Verzekerd na je 18e · gok, kijk, doe</p><h1>Voorleesscript van de vier uitleggen</h1><p>Lees rustig voor. Elke uitleg duurt ongeveer een minuut. Dezelfde zinnen staan onderaan op het bord: spatie is de volgende zin.</p></header>']
     for i, R in enumerate(L['rounds']):
         g = R['gok']; b.append(f'<section><h2>{i + 1}. {e(R["title"])}</h2><p class="gok"><b>Gok op de laptop:</b> {e(g["situ"])} {e(g["q"])} 1: {e(g["a"][0])}. 2: {e(g["a"][1])}.<br>Zeg: <i>kies samen, en wees eerlijk: zeker of gok?</i></p><ol>')
-        b += [f'<li><small>Bord: {e(s["h"])}</small><p>{e(s["say"])}</p></li>' for s in R['slides']]
+        b += [f'<li><small>Bord: {e(s["h"])}</small><p>{" ".join(e(z) for z, n in zinnen(s["say"]))}</p></li>' for s in R['slides']]
         b.append('</ol></section>')
     b.append(f'<footer>Feiten gelezen op {e(L["checked"])}. {e(L["fictional"])}</footer></body></html>\n')
     return '\n'.join(b)
@@ -135,21 +152,21 @@ def a4_html(L):
     rows = ''.join([
         row('intro', 'Intro', 'Druk op <b>Start de les</b>. Loopt vanzelf, 1 minuut.'),
         row('login', 'Laptops klaar', 'Tweetallen naast elkaar, één laptop. Wie links zit, leest eerst. Geen inlog, geen klascode.'),
-        row('gok1', 'Vier rondes gok, kijk, doe', f'<b>Gok</b> op de laptop: antwoord plus zeker of gok. <b>Kijk</b>: u leest de uitleg voor (ongeveer 1 minuut, 3 keer spatie). <b>Doe</b>: tweetallen typen de startcode van het bord. De ronde stopt vanzelf. Rondes starten op {mm(at["gok1"])}, {mm(at["gok2"])}, {mm(at["gok3"])} en {mm(at["gok4"])}.'),
-        row('baas', 'De Kleine Letter', 'Vertel de regels, spatie. 2,5 minuut vragen op de laptop. Fout kost punten. De laatste 45 seconden tellen dubbel.'),
-        row('tel', 'Tellen', 'Elk tweetal roept zijn schade. U typt het getal en Enter. De meter op het bord loopt leeg.'),
+        row('gok1', 'Vier rondes gok, kijk, doe', f'<b>Gok</b> op de laptop: antwoord plus zeker of gok. <b>Kijk</b>: u leest de zin op het bord voor, spatie is de volgende zin. Of laat de stem van de computer het doen. <b>Doe</b>: tweetallen typen de startcode van het bord. De ronde stopt vanzelf. Rondes starten op {mm(at["gok1"])}, {mm(at["gok2"])}, {mm(at["gok3"])} en {mm(at["gok4"])}.'),
+        row('baas', 'De Kleine Letter', 'Vertel de regels, spatie. Bijna 3 minuten vragen op de laptop. Fout kost punten. De laatste 45 seconden tellen dubbel.'),
+        row('tel', 'Samen slaan', 'Vier keer handen omhoog: wie deed 10 schade of meer? 20? 30? 40? U typt het aantal handen, Enter. Niemand roept een getal.'),
         row('doen', 'Doe het nu', '8 minuten. Iedereen doet één echte stap: DigiD, een plan met dag en plek, of een proefberekening met voorbeeldgetallen. Na 4 minuten wisselen. Loop rond.'),
         row('praat', 'Nabespreken', 'Vier stellingen met vingers: 1 klopt, 2 klopt niet. Vraag steeds: waarom?'),
         row('slot', 'Slot', 'Hand op: wie heeft een stap gezet of een dag gekozen? Klaar op ' + mm(t) + '.')])
     st = ''.join(f'<li>{e(s)} <b>{e(a)}</b></li>' for s, y, a in L['debrief'])
     strook = '<div class="strook"><p class="k">Mijn volgende stap</p><p>Ik ga (omcirkel): zorgverzekering checken · zorgtoeslag aanvragen · DigiD regelen · thuis de polis bekijken</p><p>Dag: ........................ Tijd: ............... Plek: ............................</p><p><small>Van jou. Niet inleveren.</small></p></div>'
-    return KOPHTML.format(t='Docent-A4', c='a4') + f'''<main><header><p class="k">Verzekerd na je 18e · gok, kijk, doe · concept</p><h1>Docent-A4: 45 minuten, één klasbord</h1></header>
+    return KOPHTML.format(t='Docent-A4', c='a4') + f'''<main><header><p class="k">Verzekerd na je 18e · gok, kijk, doe · conceptversie voor na 26 februari 2027</p><h1>Docent-A4: 45 minuten, één klasbord</h1></header>
 <section><h2>Klaarzetten: 5 minuten</h2><ul><li>Print het voorleesscript en, voor klassen zonder telefoon, de strookjes op pagina 2.</li>
 <li>Open op het digibord <b>{e(L["url"])}bord.html</b>. Vul in hoeveel tweetallen er zijn. Test het geluid.</li><li>Laptops: <b>{e(L["url"])}</b>. Er gaat niets heen en weer tussen bord en laptops, en er wordt niets verstuurd. De stand staat alleen in het open tabblad.</li></ul></section>
 <section><h2>Minuut voor minuut</h2><table><tbody>{rows}</tbody></table></section>
-<section class="two"><div><h2>Als het anders loopt</h2><ul><li><b>U loopt uit:</b> het bord zegt hoeveel. Meer dan 2 minuten? Doe twee stellingen in plaats van vier. Kort <b>Doe het nu</b> niet in.</li><li><b>Tweetal loopt achter:</b> bij 0:00 gaat iedereen samen door.</li><li><b>Tweetal is klaar:</b> Turbo, daarna coach: vragen stellen, geen antwoord geven.</li><li><b>Code werkt niet:</b> typ de code die nu op het bord staat.</li></ul>
+<section class="two"><div><h2>Als het anders loopt</h2><ul><li><b>U loopt uit:</b> het bord zegt hoeveel. Meer dan 2 minuten? Doe twee stellingen in plaats van vier. Kort <b>Doe het nu</b> niet in.</li><li><b>Tweetal loopt achter:</b> bij 0:00 gaat iedereen samen door.</li><li><b>Tweetal is klaar:</b> Turbo, dan een spoedzaak, dan coach of oefenen. Dat staat op de laptop.</li><li><b>Code werkt niet:</b> typ de code die nu op het bord staat.</li></ul>
 <p><b>Toetsen:</b> spatie verder · pijlen fase terug of vooruit · P pauze · M geluid · F volledig scherm.</p></div>
-<div><h2>Goed om te weten</h2><ul><li>Wie in de loop van 2027 18 wordt, betaalt dat jaar maar een deel van de € 400 eigen risico.</li><li>Of een polis vanzelf doorloopt na je 18e, verschilt per verzekeraar.</li><li>Zorgtoeslag over 2026 kun je aanvragen tot en met 31 december 2027.</li><li>Laat leerlingen niets over hun eigen geld, zorg of gezin hardop vertellen. Ze typen op onze pagina niets van zichzelf.</li><li>Deze les raadt geen verzekering aan.</li></ul></div></section>
+<div><h2>Goed om te weten</h2><ul><li>Wie in de loop van 2027 18 wordt, betaalt dat jaar maar een deel van de € 400 eigen risico.</li><li>Of een polis vanzelf doorloopt na je 18e, verschilt per verzekeraar.</li><li>Zorgtoeslag over 2026 kun je aanvragen tot en met 31 december 2027.</li><li>Laat leerlingen niets over hun eigen geld, zorg of gezin hardop vertellen. Ze typen op onze pagina niets van zichzelf.</li><li>Deze les raadt geen verzekering aan.</li><li>Dit is niet de les Verzekerd uit de pilot. Gebruik hem niet in een pilotklas.</li></ul></div></section>
 <section><h2>De vier stellingen</h2><ol class="stel">{st}</ol></section><p class="klein">Bedragen 2027 gelezen op {e(L["checked"])} bij Rijksoverheid en Dienst Toeslagen. {e(L["fictional"])}</p></main>
 <main class="stroken">{strook * 4}</main></body></html>
 '''

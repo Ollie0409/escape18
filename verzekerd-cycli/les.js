@@ -1,14 +1,14 @@
 // Verzekerd na je 18e, "Gok, kijk, doe" (les 2): de laptop van een tweetal. Verstuurt niets: geen events, geen verbinding met het bord.
-// Per ronde: gok (antwoord plus zeker of gok) -> kijk (uitleg op het bord, dan de startcode) -> feedback op de gok -> doe (missie, Turbo, coach).
-// Daarna de baas (goed +2, fout -1 en even wachten; de laatste 45 s dubbel), het getal voor de klasmeter, Doe het nu (doen.js) en het slot.
+// Per ronde: gok (antwoord plus zeker of gok) -> kijk (uitleg op het bord, dan de startcode) -> feedback op de gok -> doe (missie, Turbo, spoedzaak, coach of oefenen).
+// Daarna de baas (kiezen, aantikken, volgorde en rekenen; goed +2 of +3, fout -1 en even wachten; de laatste 45 s dubbel), de schade voor de klasmeter, Doe het nu (doen.js) en het slot.
 // De startcode geeft het vak van 15 s op het bord, zo loopt de klok hier gelijk. De stand staat in sessionStorage (herladen kost niets).
 'use strict';
 (() => {
   const D = window.E18_VC, { esc, RM, mmss, vind, SLOT, baas, oog } = window.VC, V = window.VORM, app = document.getElementById('app'), now = () => Date.now(), KEY = 'e18-verzekerd-cycli-1';
-  const nieuw = () => ({ v: 'start', r: 0, gok: [null, null, null, null], fix: [null, null, null, null], ph: '', k: 0, end: 0, st: {}, ster: 0, klaar: [], peek: {}, open: false, turbo: false, laatst: null, code: { fout: 0, wacht: 0, msg: '', vraag: null }, b: null });
+  const nieuw = () => ({ v: 'start', r: 0, gok: [null, null, null, null], fix: [null, null, null, null], ph: '', k: 0, end: 0, st: {}, ster: 0, klaar: [], peek: {}, open: false, turbo: false, spoed: false, laatst: null, code: { fout: 0, wacht: 0, msg: '', vraag: null }, b: null });
   let S = nieuw(); try { const x = JSON.parse(sessionStorage.getItem(KEY)); if (x && x.t > now() - 3 * 3600000) S = Object.assign(nieuw(), x.s); } catch (e) { /* nieuwe les */ }
   const bewaar = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ t: now(), s: S })); } catch (e) { /* alleen in het geheugen */ } };
-  const R = () => D.rounds[S.r], M = () => R().mis, stap = () => S.ph === 'turbo' ? M().turbo : M().steps[S.k], st = () => { const q = stap(); return S.st[q.id] || (S.st[q.id] = { n: 0, i: 0, rij: null, fout: [], aan: [], weg: [], klaar: false, fb: null }); };
+  const R = () => D.rounds[S.r], M = () => R().mis, extra = () => S.ph === 'turbo' || S.ph === 'spoed', stap = () => extra() ? M()[S.ph] : M().steps[S.k], st = () => { const q = stap(); return S.st[q.id] || (S.st[q.id] = { n: 0, i: 0, rij: null, fout: [], aan: [], weg: [], klaar: false, fb: null }); };
   const zeg = x => { const e = document.getElementById('zeg'); e.textContent = ''; setTimeout(() => { e.textContent = x; }, 60); };
   const sec = n => n === 5 ? D.boss.sec : D.plan.find(p => p[0] === 'mis' + n)[3];
   const lezer = i => i % 2 ? 'rechts' : 'links', klikker = i => i % 2 ? 'links' : 'rechts';
@@ -22,7 +22,7 @@
 
   // ----- schermen -----
   function start() {
-    return `<section class="card held"><div><p class="eyebrow">Gok, kijk, doe · 45 minuten · concept</p><h1 id="kop" tabindex="-1">Verzekerd na je 18e</h1><p class="lead">De Kleine Letter leeft van mensen die net 18 zijn en de regels niet kennen. Vandaag pakken jullie zijn vier schilden af. Daarna vecht de hele klas.</p>
+    return `<section class="card held"><div><p class="eyebrow">Gok, kijk, doe · conceptversie voor na 26 februari 2027</p><h1 id="kop" tabindex="-1">Verzekerd na je 18e</h1><p class="lead">De Kleine Letter leeft van mensen die net 18 zijn en de regels niet kennen. Vandaag pakken jullie zijn vier schilden af. Daarna vecht de hele klas.</p>
       <ol class="drie"><li><b>Gok</b> op de laptop</li><li><b>Kijk</b> naar het bord</li><li><b>Doe</b> de missie</li></ol>
       <div class="rolkies"><p><b>Wie links zit</b> begint met voorlezen.</p><p><b>Wie rechts zit</b> begint met klikken.</p><p>Elke ronde wissel je.</p></div>
       <button type="button" class="btn esc-go big" data-a="begin">Wij zitten klaar</button><p class="note">${esc(D.fictional)} Je typt hier niets van jezelf. Er wordt niets verstuurd.</p></div><div class="held-kl">${baas(4)}</div></section>`;
@@ -50,7 +50,7 @@
     return `<section class="card fbk ${ok ? 'ok' : 'no'}${!ok && z ? ' herstel' : ''}"><p class="eyebrow">Jullie gok</p><h1 id="kop" tabindex="-1">${esc(h)}</h1><p class="vgl">${ok ? '' : `<span class="was"><small>Jullie dachten</small>${esc(g.a[x.a])}</span>`}<span class="is"><small>Het is</small>${esc(g.a[g.right])}</span></p>${fix ? '' : `<p class="situ">${esc(g.why)}</p>`}${fix}
       ${fix && f !== g.fix.right ? '' : `<button type="button" class="btn esc-go big" data-a="opdracht" id="verder">Naar de missie</button>`}</section>`;
   }
-  const stappen = () => `<ol class="stappen" aria-label="Stappen">${M().steps.map((x, i) => `<li class="${S.ph === 'turbo' || i < S.k ? 'af' : i === S.k ? 'nu' : ''}"${i === S.k && S.ph !== 'turbo' ? ' aria-current="step"' : ''}><b>${i + 1}</b> ${esc(x.short)}</li>`).join('')}<li class="${S.ph === 'turbo' ? 'nu' : ''}"><b>★</b> Turbo</li></ol>`;
+  const stappen = () => `<ol class="stappen" aria-label="Stappen">${M().steps.map((x, i) => `<li class="${extra() || i < S.k ? 'af' : i === S.k ? 'nu' : ''}"${i === S.k && !extra() ? ' aria-current="step"' : ''}><b>${i + 1}</b> ${esc(x.short)}</li>`).join('')}<li class="${extra() ? 'nu' : ''}"><b>★</b> ${S.ph === 'spoed' ? 'Spoed' : 'Turbo'}</li></ol>`;
   const fb = f => f ? `<p class="fb ${f.ok ? 'ok' : 'no'}" id="fb"><b>${f.ok ? '✓' : '✗'}</b> ${esc(f.t)}</p>` : '';
   const verder = '<div class="row"><button type="button" class="btn esc-go big" data-a="verder" id="verder">Verder</button></div>';
   const kaartKop = c => `<p class="wie"><span class="av" aria-hidden="true">${esc(c.who[0])}</span><b>${esc(c.who)}</b></p><h2 class="hoofd" id="kaart" tabindex="-1">${esc(c.main)}</h2>${c.fact ? `<p class="feit">${esc(c.fact)}</p>` : ''}`;
@@ -81,12 +81,12 @@
   function openS() {
     const tijd = S.ph === 'tijd', t = !tijd && !S.turbo && S.end > now(), l = S.r === 3;
     return `<section class="card openk"><div class="brk" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="s1" d="M4 3h15l-5 12 6 8-6 9 4 10Q6 36 4 24z"/><path class="s2" d="M22 3h14v21q-2 12-14 18l-3-10 6-9-6-8z"/></svg></div><h1 id="kop" tabindex="-1">${tijd ? 'Tijd! Het schild breekt toch.' : `Schild ${S.r + 1} is gebroken!`}</h1>${S.laatst ? fb(S.laatst) : ''}
-      ${t ? `<div class="turbo"><p><b>Nog tijd over?</b> De Turbo geeft een bonusster.</p><button type="button" class="btn esc-go" data-a="turbo">Doe de Turbo</button></div>` : !tijd && S.end > now() ? '<div class="turbo coach"><p><b>Word coach.</b> Zit een ander tweetal vast? Vraag: welke regel hoort hierbij? Zeg niet het antwoord.</p><button type="button" class="btn esc-go" data-a="oefen">Niemand vast? Oefen voor De Kleine Letter</button></div>' : ''}
+      ${t ? `<div class="turbo"><p><b>Nog tijd over?</b> De Turbo geeft een bonusster.</p><button type="button" class="btn esc-go" data-a="turbo">Doe de Turbo</button></div>` : !tijd && !S.spoed && S.end > now() ? '<div class="turbo"><p><b>Spoed!</b> Er belt nog iemand. Ook goed voor een bonusster.</p><button type="button" class="btn esc-go" data-a="spoed">Neem de spoedzaak</button></div>' : !tijd && S.end > now() ? '<div class="turbo coach"><p><b>Word coach.</b> Zit een ander tweetal vast? Vraag: welke regel hoort hierbij? Zeg niet het antwoord.</p><button type="button" class="btn esc-go" data-a="oefen">Niemand vast? Oefen voor De Kleine Letter</button></div>' : ''}
       <h2 class="h3">Dit neem je mee</h2>${neem()}<div class="row"><button type="button" class="btn ${t ? 'ghost' : 'esc-go'} big" data-a="ronde">${l ? 'Naar De Kleine Letter' : `Naar gok ${S.r + 2}`}</button></div></section>`;
   }
   // voor snelle tweetallen: oefenvragen uit de rondes tot nu toe, zonder punten, tot de missieklok op 0 staat
   function oefen() {
-    const L = D.boss.items.filter(x => x.r <= S.r + 1), o = S.oef, it = L[o.i % L.length], v = o.v;
+    const L = D.boss.items.filter(x => !x.t && x.r <= S.r + 1), o = S.oef, it = L[o.i % L.length], v = o.v;
     return `<section class="card misk"><p class="terugb">Oefenen · zonder punten</p><h1 class="bq" id="kop" tabindex="-1">${esc(it.q)}</h1><div class="opties ${it.o.length === 3 ? 'drieo' : 'tweeo'}">${it.o.map((t, j) => `<button type="button" class="optie${v != null && j === it.c ? ' goed' : ''}${v === j && j !== it.c ? ' fout' : ''}" data-a="oefv" data-v="${j}"${v != null ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>${v != null ? fb({ ok: v === it.c, t: it.w }) : ''}<div class="row">${v != null ? '<button type="button" class="btn esc-go" data-a="oefn" id="verder">Volgende</button>' : ''}<button type="button" class="btn ghost" data-a="oefx">Stop met oefenen</button></div></section>`;
   }
   function mis() {
@@ -98,18 +98,26 @@
       ${S.spiek ? `<div class="dlg"><div class="dlgb" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh" tabindex="-1">${esc(q.recall ? 'Spieken helpt hier niet: dit komt uit uitleg ' + q.recall + '. Probeer het samen.' : 'Dit neem je mee')}</h2>${q.recall ? '' : neem()}<button type="button" class="btn esc-go" data-a="spiekdicht">Terug</button></div></div>` : ''}`;
   }
   function baas0() {
-    return `<section class="card held"><div><p class="eyebrow">Samen tegen één</p><h1 id="kop" tabindex="-1">De Kleine Letter staat zonder schild</h1><ul class="spel"><li><b>Goed: +2 schade.</b> Goed nadenken loont.</li><li><b>Fout: 1 punt eraf</b> en 5 seconden wachten. Snel gokken helpt dus niet.</li><li><b>Laatste 45 seconden: alles telt dubbel.</b></li><li>Jullie sterren zijn startschade: <b>${pt(Math.round(S.ster))}</b>.</li><li>Wissel van klikker na elke vraag.</li></ul>${codeVeld(5)}</div><div class="held-kl">${baas(0)}</div></section>`;
+    return `<section class="card held"><div><p class="eyebrow">Samen tegen één</p><h1 id="kop" tabindex="-1">De Kleine Letter staat zonder schild</h1><ul class="spel"><li><b>Goed: +2 schade.</b> Aantikken, volgorde of rekenen: +3.</li><li><b>Fout: 1 punt eraf</b> en 5 seconden wachten. Snel gokken helpt dus niet.</li><li><b>Laatste 45 seconden: alles telt dubbel.</b></li><li>Jullie sterren zijn startschade: <b>${pt(Math.round(S.ster))}</b>.</li><li>Wissel van klikker na elke vraag.</li></ul>${codeVeld(5)}</div><div class="held-kl">${baas(0)}</div></section>`;
   }
   const dubbel = () => S.b && S.b.end - now() <= D.boss.dubbel * 1000;
+  const goedT = it => it.t === 'getal' ? '€ ' + it.c : it.t === 'tik' ? it.c.map(i => it.o[i]).join(' en ') : it.t === 'volg' ? it.c.map((i, n) => `${n + 1} ${it.o[i]}`).join(', ') : it.o[it.c];
+  const BO = { p: 'vb', act: 'vb', label: 'kop', T: { less: 'minder', more: 'meer' } }; // de schuif van de baas (VORM)
+  function baasIn(it, b, f) { // vier soorten vragen: kiezen, aantikken, volgorde, rekenen
+    if (it.t === 'getal') return V.sliderHtml({ ...it, unit: 'euro' }, b.w2 == null ? it.start : b.w2, BO) + (f ? '' : '<div class="row midden"><button type="button" class="btn esc-go big" data-a="bok">Klaar</button></div>');
+    if (it.t === 'tik' || it.t === 'volg') { const sel = b.sel || [], n = it.o.length;
+      return `<div class="opties ${n === 3 ? 'drieo' : 'viero'}">${it.o.map((t, j) => { const p = sel.indexOf(j), g = f && it.c.includes(j), nr = f ? it.c.indexOf(j) : p; return `<button type="button" class="optie tk${p >= 0 && !f ? ' aan' : ''}${g ? ' goed' : f && p >= 0 ? ' fout' : ''}" data-a="btik" data-v="${j}" aria-pressed="${p >= 0}"${f ? ' disabled' : ''}><span class="vink" aria-hidden="true">${it.t === 'volg' ? (nr >= 0 ? nr + 1 : '') : (f ? g : p >= 0) ? '✓' : ''}</span>${esc(t)}</button>`; }).join('')}</div>${f || it.t === 'volg' ? '' : `<div class="row midden"><button type="button" class="btn esc-go big" data-a="bok"${sel.length ? '' : ' disabled'}>Klaar</button></div>`}`; }
+    return `<div class="opties ${it.o.length === 3 ? 'drieo' : 'tweeo'}">${it.o.map((t, j) => `<button type="button" class="optie${f && j === it.c ? ' goed' : ''}${f && j === f.v ? ' fout' : ''}" data-a="baas" data-v="${j}"${f ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>`;
+  }
   function baasV() {
     const b = S.b, it = D.boss.items[b.rij[b.i % b.rij.length]], f = b.fout, i = b.n;
     return `<section class="card baask${dubbel() ? ' x2' : ''}" id="baask"><div class="hud"><p class="dmg"><small>Jullie schade</small><b id="dmg">${b.p}</b></p><p class="x2l" id="x2l"${dubbel() ? '' : ' hidden'}>DUBBEL</p><p class="klok groot" id="klok" role="timer" aria-live="off">${mmss((b.end - now()) / 1000)}</p></div>
-      <p class="wiek"><b>${i % 2 ? 'Links' : 'Rechts'}</b> klikt, ${i % 2 ? 'rechts' : 'links'} leest voor</p><h1 class="bq" id="kop" tabindex="-1">${esc(it.q)}</h1><div class="opties ${it.o.length === 3 ? 'drieo' : 'tweeo'}">${it.o.map((t, j) => `<button type="button" class="optie${f && j === it.c ? ' goed' : ''}${f && j === f.v ? ' fout' : ''}" data-a="baas" data-v="${j}"${f ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>
-      <div class="bfb" role="status">${f ? `<p class="fb no"><b>✗ Het is: ${esc(it.o[it.c])}.</b> ${esc(it.w)}</p><p class="balk"><i></i></p>` : b.goed ? `<p class="fb ok"><b>✓ +${b.goed} voor de vorige vraag.</b> ${esc(b.w)}</p>` : ''}</div></section>`;
+      <p class="wiek"><b>${i % 2 ? 'Links' : 'Rechts'}</b> klikt, ${i % 2 ? 'rechts' : 'links'} leest voor</p><h1 class="bq" id="kop" tabindex="-1">${esc(it.q)}</h1>${baasIn(it, b, f)}
+      <div class="bfb" role="status">${f ? `<p class="fb no"><b>✗ Het is: ${esc(goedT(it))}.</b> ${esc(it.w)}</p><p class="balk"><i></i></p>` : b.goed ? `<p class="fb ok"><b>✓ +${b.goed} voor de vorige vraag.</b> ${esc(b.w)}</p>` : ''}</div></section>`;
   }
   function uit() {
     const b = S.b || { p: 0, g: 0, m: [] }, mis = [...new Set(b.m)].map(i => D.boss.items[i]);
-    return `<section class="card uitk"><p class="eyebrow">Tijd! Kijk naar het bord</p><h1 id="kop" tabindex="-1">Jullie schade</h1><p class="groot" id="eind">${b.p}</p><p class="lead">Roep dit getal als jullie aan de beurt zijn. Alle getallen samen slaan De Kleine Letter.</p>
+    return `<section class="card uitk"><p class="eyebrow">Tijd! Kijk naar het bord</p><h1 id="kop" tabindex="-1">Jullie schade</h1><p class="groot" id="eind">${b.p}</p><p class="lead">Straks vraagt het bord: hoeveel schade deden jullie? Steek dan je hand op. Samen slaan jullie De Kleine Letter.</p>
       ${mis.length ? `<h2 class="h3">Deze gingen mis. Zo zit het:</h2><ul class="mis">${mis.slice(0, 4).map(x => `<li>${esc(x.w)}</li>`).join('')}</ul>` : ''}<div class="row"><button type="button" class="btn esc-go big" data-a="doen">Naar Doe het nu</button></div></section>`;
   }
   function klaar() {
@@ -137,7 +145,7 @@
     S.code = { fout: 0, wacht: 0, msg: '', vraag: null }; const end = now() - al + Math.max(SLOT, sec(n) - slot * SLOT - SLOT / 2) * 1000;
     if (n === 5) { S.r = 3; S.klaar = [0, 1, 2, 3]; return vecht(end); }
     for (let i = S.r; i < n - 1; i++) if (!S.klaar.includes(i)) S.klaar.push(i);
-    const x = S.gok[n - 1]; Object.assign(S, { v: 'mis', oef: null, r: n - 1, k: 0, end, open: false, turbo: false, laatst: null, spiek: false, ph: x && x.z != null ? 'fb' : 'stap' }); teken(true);
+    const x = S.gok[n - 1]; Object.assign(S, { v: 'mis', oef: null, r: n - 1, k: 0, end, open: false, turbo: false, spoed: false, laatst: null, spiek: false, ph: x && x.z != null ? 'fb' : 'stap' }); teken(true);
   }
 
   // ----- antwoorden -----
@@ -169,28 +177,29 @@
     const q = stap(), s = st(); s.n++; const g = V.sliderGrade(q, s.w); if (g === 'exact') return af(true, s.n === 1 ? 1 : 0.5, q.why);
     if (s.n >= 2) return af(false, 0, q.why); s.fb = { ok: false, t: (g === 'near' ? 'Bijna. ' : 'Nog niet. ') + q.tip }; zeg(s.fb.t); teken('#vcrange');
   }
-  function verderStap() { S.laatst = null; if (S.ph === 'turbo') { S.turbo = true; return openen(); } if (S.k < M().steps.length - 1) { S.k++; S.ph = 'stap'; return teken(true); } openen(); }
+  function verderStap() { S.laatst = null; if (extra()) { S[S.ph] = true; return openen(); } if (S.k < M().steps.length - 1) { S.k++; S.ph = 'stap'; return teken(true); } openen(); }
   function openen() { S.ph = 'open'; S.open = true; if (!S.klaar.includes(S.r)) S.klaar.push(S.r); teken(true); }
   function ronde() { if (S.r < 3) { S.r++; Object.assign(S, { v: 'gok', ph: '', oef: null, open: false, laatst: null, end: 0 }); } else Object.assign(S, { v: 'baas0', ph: '', open: false, end: 0 }); teken(true); }
 
   // ----- de baas -----
-  let bt = 0;
+  const baasNu = () => D.boss.items[S.b.rij[S.b.i % S.b.rij.length]];
   function vecht(end) {
     const mis = D.rounds.map((r, i) => S.gok[i] && S.gok[i].z === 1 && S.gok[i].a !== r.gok.right ? i + 1 : 0).filter(Boolean), alle = D.boss.items.map((x, i) => i); // zeker en fout: die ronde komt eerst terug
     const eerst = mis.map(r => alle.find(i => D.boss.items[i].r === r)); S.b = { p: Math.round(S.ster), end, rij: eerst.concat(alle.filter(i => !eerst.includes(i))), i: 0, n: 0, g: 0, f: 0, m: [], fout: null, goed: 0, w: '' }; S.v = 'baas'; teken(true);
   }
   function slaan(v) {
-    const b = S.b; if (!b || b.fout || now() >= b.end || now() < (b.vanaf || 0)) return; const id = b.rij[b.i % b.rij.length], it = D.boss.items[id], x = dubbel() ? 2 : 1; clearTimeout(bt);
-    if (v === it.c) { b.p += 2 * x; b.g++; b.vanaf = now() + 500; b.goed = 2 * x; b.w = it.w; b.i++; b.n++; b.m = b.m.filter(k => k !== id); teken('#kop'); const e = document.getElementById('dmg'); if (e && !RM()) e.classList.add('pop'); }
+    const b = S.b; if (!b || b.fout || now() >= b.end || now() < (b.vanaf || 0)) return; const id = b.rij[b.i % b.rij.length], it = D.boss.items[id], x = dubbel() ? 2 : 1;
+    const ok = !it.t ? v === it.c : it.t === 'getal' ? (b.w2 == null ? it.start : b.w2) === it.c : it.t === 'volg' ? it.c.every((k, i) => (b.sel || [])[i] === k) : (b.sel || []).length === it.c.length && it.c.every(k => b.sel.includes(k)), w = it.t ? 3 : 2;
+    if (ok) { b.p += w * x; b.g++; b.vanaf = now() + 500; b.sel = null; b.w2 = null; b.goed = w * x; b.w = it.w; b.i++; b.n++; b.m = b.m.filter(k => k !== id); teken('#kop'); const e = document.getElementById('dmg'); if (e && !RM()) e.classList.add('pop'); }
     else { b.p = Math.max(0, b.p - x); b.f++; b.m.push(id); b.rij.splice(Math.min(b.rij.length, b.i + 5), 0, id); b.fout = { v, tot: now() + 5000 }; b.goed = 0; teken(); }
   }
   function uitslag() { S.b.fout = null; S.v = 'uit'; teken(true); }
 
   function tick() {
-    if (S.v === 'mis' && !S.open) { const l = (S.end - now()) / 1000, e = document.getElementById('klok'); if (e) { const t = mmss(l); if (e.textContent !== t) e.textContent = t; e.classList.toggle('laag', l <= 30); } if (l <= 0) { S.laatst = null; S.spiek = false; S.ph = S.ph === 'turbo' ? 'open2' : 'tijd'; S.open = true; if (!S.klaar.includes(S.r)) S.klaar.push(S.r); teken(true); zeg('Tijd! Kijk naar het bord.'); } }
+    if (S.v === 'mis' && !S.open) { const l = (S.end - now()) / 1000, e = document.getElementById('klok'); if (e) { const t = mmss(l); if (e.textContent !== t) e.textContent = t; e.classList.toggle('laag', l <= 30); } if (l <= 0) { S.laatst = null; S.spiek = false; S.ph = extra() ? 'open2' : 'tijd'; S.open = true; if (!S.klaar.includes(S.r)) S.klaar.push(S.r); teken(true); zeg('Tijd! Kijk naar het bord.'); } }
     else if (S.v === 'mis' && S.open && S.ph === 'open' && now() >= S.end) { S.ph = 'open2'; S.oef = null; teken(); }
     else if (S.v === 'baas') { const b = S.b, l = (b.end - now()) / 1000, e = document.getElementById('klok'); if (l <= 0) return uitslag(); if (e) { const t = mmss(l); if (e.textContent !== t) e.textContent = t; } const k = document.getElementById('baask'); if (k && dubbel() && !k.classList.contains('x2')) { k.classList.add('x2'); document.getElementById('x2l').hidden = false; zeg('Laatste 45 seconden: alles telt dubbel.'); }
-      if (b.fout && now() >= b.fout.tot) { b.fout = null; b.i++; b.n++; teken('#kop'); } }
+      if (b.fout && now() >= b.fout.tot) { b.fout = null; b.sel = null; b.w2 = null; b.i++; b.n++; teken('#kop'); } }
     if (S.code.wacht) { const l = Math.ceil((S.code.wacht - now()) / 1000), e = document.getElementById('cw'); if (l <= 0) { S.code.wacht = 0; S.code.msg = ''; teken('#code'); } else if (e) e.textContent = l; }
   }
   setInterval(tick, 200);
@@ -211,18 +220,20 @@
     if (a === 'tikok') return tikOk(); if (a === 'optie') return optie(v); if (a === 'schuifok') return schuifOk();
     if (a === 'vs-step') { const s = st(); if (s.klaar) return; s.w = V.sliderStep(stap(), s.w, Number(v)); V.sliderShow(stap(), s.w, SO(stap())); return bewaar(); }
     if (a === 'verder') return verderStap(); if (a === 'ronde') return ronde();
-    if (a === 'turbo') { S.ph = 'turbo'; S.open = false; return teken(true); }
+    if (a === 'turbo' || a === 'spoed') { S.ph = a; S.open = false; return teken(true); }
     if (a === 'oefen') { S.oef = { i: 0, v: null }; return teken(true); } if (a === 'oefv' && S.oef) { S.oef.v = +v; return teken('#verder'); } if (a === 'oefn' && S.oef) { S.oef = { i: S.oef.i + 1, v: null }; return teken(true); } if (a === 'oefx') { S.oef = null; return teken(true); }
     if (a === 'spiek') { const q = stap(); if (!q.recall) S.peek[q.id] = true; S.spiek = true; return teken(true); } if (a === 'spiekdicht') { S.spiek = false; return teken('#kop'); }
-    if (a === 'baas') return slaan(+v); if (a === 'doen') { S.v = 'doen'; return teken(true); } if (a === 'klaar') { S.v = 'klaar'; return teken(true); }
+    if (a === 'baas') return slaan(+v); if (a === 'bok') return slaan(null);
+    if (a === 'btik') { const q = S.b, it = baasNu(); if (q.fout || now() < (q.vanaf || 0)) return; const s = q.sel || (q.sel = []); q.sel = s.includes(+v) ? s.filter(k => k !== +v) : s.concat(+v); if (it.t === 'volg' && q.sel.length === it.o.length) return slaan(null); return teken(`[data-a="btik"][data-v="${v}"]`); }
+    if (a === 'vb-step') { const q = S.b, it = baasNu(); if (q.fout) return; q.w2 = V.sliderShow({ ...it, unit: 'euro' }, V.sliderStep(it, q.w2 == null ? it.start : q.w2, Number(v)), BO); return bewaar(); } if (a === 'doen') { S.v = 'doen'; return teken(true); } if (a === 'klaar') { S.v = 'klaar'; return teken(true); }
     if (a === 'opnieuw') { S = nieuw(); return teken(true); }
   });
   document.addEventListener('submit', ev => { ev.preventDefault(); if (ev.target.id === 'cf') typ(document.getElementById('code').value.trim()); });
-  app.addEventListener('input', ev => { if (ev.target.id !== 'vcrange') return; const s = st(); if (s.klaar) return; s.w = Number(ev.target.value); V.sliderShow(stap(), s.w, SO(stap())); bewaar(); });
+  app.addEventListener('input', ev => { if (ev.target.id === 'vbrange' && S.b && !S.b.fout) { S.b.w2 = V.sliderShow({ ...baasNu(), unit: 'euro' }, Number(ev.target.value), BO); return bewaar(); } if (ev.target.id !== 'vcrange') return; const s = st(); if (s.klaar) return; s.w = Number(ev.target.value); V.sliderShow(stap(), s.w, SO(stap())); bewaar(); });
   document.addEventListener('keydown', ev => {
     if (S.spiek && ev.key === 'Escape') { S.spiek = false; return teken('#kop'); } if (ev.target.closest && ev.target.closest('input')) return;
     if (S.v === 'mis' && !S.open && !S.oef && S.ph !== 'fb') { const q = stap(); if (q.kind === 'veeg' && !st().klaar && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) { ev.preventDefault(); kaart(ev.key === 'ArrowLeft' ? q.left[0] : q.right[0]); } if (q.kind === 'kies' && !st().klaar && q.buckets[+ev.key - 1]) kaart(q.buckets[+ev.key - 1][0]); }
-    else if (S.v === 'baas' && S.b && !S.b.fout && /^[123]$/.test(ev.key)) { const it = D.boss.items[S.b.rij[S.b.i % S.b.rij.length]]; if (it.o[+ev.key - 1] != null) slaan(+ev.key - 1); }
+    else if (S.v === 'baas' && S.b && !S.b.fout && /^[123]$/.test(ev.key)) { const it = baasNu(); if (!it.t && it.o[+ev.key - 1] != null) slaan(+ev.key - 1); }
   });
   V.swipeInit(app, (v, el) => { if (S.v === 'mis' && !S.open) kaart(v, el); });
   window.E18_VC_STATE = () => JSON.parse(JSON.stringify(S)); // alleen voor tests en schermafbeeldingen

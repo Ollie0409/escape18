@@ -1,16 +1,16 @@
 // Gedeeld door de laptop (les.js), het klasbord (bord.js) en de losse pagina doen.html. Verstuurt niets.
-// Startcodes: dezelfde soort codewoorden als in route-18-cycli (abc met a+b+c een tiental: een typefout van een cijfer geeft nooit een andere code).
-// Hier zonder klascode (er wordt niets verstuurd, dus de code dient alleen om de klokken gelijk te zetten) en met 18 vakken van 15 s per missie.
+// Startcodes: dezelfde soort codewoorden als in route-18-cycli (abc met a + 2b + 3c deelbaar door 11: een typefout of twee omgewisselde cijfers geven nooit een andere code, zoals in versie 1.1 daarvan).
+// Hier zonder klascode (er wordt niets verstuurd, dus de code dient alleen om de klokken gelijk te zetten) en met 16 vakken van 15 s per missie.
 'use strict';
 window.VC = (() => {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const CAP = 18, SLOT = 15, hash = str => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
-  const W = []; for (let a = 1; a <= 9; a++) for (let b = 0; b <= 9; b++) W.push(a * 100 + b * 10 + (10 - (a + b) % 10) % 10);
+  const CAP = 16, SLOT = 15, hash = str => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  const W = []; for (let a = 1; a <= 9; a++) for (let b = 0; b <= 9; b++) for (let c = 0; c <= 9; c++) if ((a + 2 * b + 3 * c) % 11 === 0) W.push(a * 100 + b * 10 + c);
   const words = W.map(x => [hash(`e18|verzekerd|${x}`), x]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(x => x[1]);
   const code = (n, slot) => words[(n - 1) * CAP + Math.max(0, Math.min(CAP - 1, slot))]; // n: 1 tot 4 = missie, 5 = de baas
-  const vind = (c, vanaf) => { const i = words.indexOf(Number(c)); if (i < 0) return null; const n = Math.floor(i / CAP) + 1; return n >= vanaf ? { n, slot: i % CAP } : null; };
+  const vind = (c, vanaf) => { const i = words.indexOf(Number(c)); if (i < 0 || i >= 5 * CAP) return null; const n = Math.floor(i / CAP) + 1; return n >= vanaf ? { n, slot: i % CAP } : null; };
   // De Kleine Letter: eigen tekening. Een opgerold contract met kleine lettertjes, wenkbrauwen en een papieren mond.
   const regels = (y, w) => `<path d="M${120 - w} ${y}h${w * 2}" stroke-dasharray="7 4 12 4 5 4"/>`;
   const baas = (schilden, raak, weg) => `<svg class="kl${raak ? ' raak' : ''}${weg ? ' op' : ''}" viewBox="0 0 240 250" role="img" aria-label="${weg ? 'De Kleine Letter is verslagen' : 'De Kleine Letter, een boos contract'}">
