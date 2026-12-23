@@ -95,7 +95,8 @@ def render(L):
     parts.append('<div class="card"><h3>Differentiëren</h3><ul class="bul">'
                  '<li><b>Leeshulp:</b> de knop bovenaan de les maakt de tekst groter. Met een Nederlandse stem op het apparaat leest Lees voor de tekst voor; geef dan een koptelefoon of splitter. Geen stem? Gebruik de voorleesfunctie van het apparaat (op een Chromebook: Select-to-speak).</li>'
                  '<li><b>Tweetallen:</b> zet een zwakke lezer naast een sterke lezer en laat de zwakke lezer klikken. Wissel per ' + noun + ' wie voorleest en wie klikt.</li>'
-                 + (f'<li><b>Snel klaar?</b> Tweetallen die klaar zijn, doen de Snel klaar?-vraag op het eindscherm. Het antwoord staat hierboven.</li>' if L.get('fast') else '') + '</ul></div>')
+                 + ('<li><b>Snel klaar?</b> Vroege tweetallen krijgen vanzelf spoedzaken en De wachtrij. De vraag Snel klaar? staat bij de nabespreking; het antwoord staat hierboven.</li>' if L.get('v13')  # v1.3
+                    else f'<li><b>Snel klaar?</b> Tweetallen die klaar zijn, doen de Snel klaar?-vraag op het eindscherm. Het antwoord staat hierboven.</li>' if L.get('fast') else '') + '</ul></div>')
     # page 3
     parts.append('<div class="pb"></div><div class="eyebrow">Escape 18 · Docentblad · Blad ' + ('3' if an.get('rows') else '2') + '</div><h1 style="font-size:17pt">' + e(L['title']) + '</h1>')
     if t.get('goal'): parts.append('<div style="break-inside:avoid;page-break-inside:avoid"><h2>Leerdoelen</h2><p class="small">' + e(t['goal']) + '</p></div>')  # 4 Dec review G4: on blad 2, heading with its text
@@ -103,12 +104,12 @@ def render(L):
     for i, r in enumerate(rooms, 1):
         note = r.get('teacherNote', '')
         rr.append(f'<tr><td class="n"><b>{i}</b></td><td><b>{e(r["title"])} ({e(lc1(r.get("where", "")))}).</b> {e(note)}</td></tr>')
-    parts.append('<h2>De vier kamers</h2><table>' + ''.join(rr) + '</table>')
+    parts.append(('<h2>De vier zaken</h2>' if L.get('v13') else '<h2>De vier kamers</h2>') + '<table>' + ''.join(rr) + '</table>')
     if t.get('faq'): parts.append('<h2>Dit wordt vaak gevraagd</h2><table>' + ''.join(f'<tr><td style="width:32%"><b>{e(f["q"])}</b></td><td>{e(f["a"])}</td></tr>' for f in t['faq']) + '</table>')
     parts.append('<h2>Gespreksvragen voor het nabespreken <small>Kies er één of twee als de tijd kort is.</small></h2>')
     for q in L.get('debrief', []): parts.append(f'<p class="q"><b>Algemeen:</b> {e(q)}</p>')
     for i, r in enumerate(rooms, 1):
-        for q in r.get('discuss', []) or []: parts.append(f'<p class="q"><b>Kamer {i}:</b> {e(q)}</p>')
+        for q in r.get('discuss', []) or []: parts.append(f'<p class="q"><b>{"Zaak" if L.get("v13") else "Kamer"} {i}:</b> {e(q)}</p>')
     if t.get('closing'): parts.append(f'<div class="card"><h3>Slotvraag</h3><p>{e(t["closing"])}</p></div>')
     sl = L.get('slip')
     if sl:

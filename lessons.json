@@ -316,14 +316,14 @@
         "Studie en keuze"
       ],
       "duur_minuten": 45,
-      "escape_minuten": 24,
+      "escape_minuten": 20,
       "korte_versie_30_min": false,
       "werkvorm": "Escape room in tweetallen, start- en eindcheck van 4 vragen, nabespreking door de docent",
       "leerdoelen": [
         "Zeggen met welk diploma je naar het mbo, het hbo of de universiteit kunt, en dat je via mbo 4 of een hbo-propedeuse verder kunt.",
         "De uiterste aanmelddata kennen: 15 januari (numerus fixus), 1 april (mbo) en 1 mei (andere bachelors), en weten wat er gebeurt als je te laat bent.",
-        "Uitleggen waarom stoppen vóór 1 februari in het eerste jaar uitmaakt voor je studiefinanciering, en wat je dan zelf stopzet. Weten wat een negatief bindend studieadvies (bsa) betekent.",
-        "Eén activiteit kiezen om een opleiding te beleven (open dag, meeloopdag of proefstuderen) en er een datum bij zetten."
+        "Uitleggen waarom stoppen vóór 1 februari in het eerste jaar uitmaakt voor je studiefinanciering, en wat je dan zelf stopzet.",
+        "Eén activiteit kiezen om een opleiding te beleven (open dag, meeloopdag of proefstuderen) en die met datum, tijd en plek in de eigen agenda zetten."
       ],
       "curriculum_anchor_short": "LOB: loopbaansturing",
       "curriculum": [

@@ -73,7 +73,7 @@
    ]
   },
   {
-   "doel": "De leerling kan uitleggen waarom stoppen vóór 1 februari in het eerste jaar uitmaakt voor je studiefinanciering en wat je dan zelf stopzet, en weet wat een negatief bindend studieadvies (bsa) betekent.",
+   "doel": "De leerling kan uitleggen waarom stoppen vóór 1 februari in het eerste jaar uitmaakt voor je studiefinanciering en wat je dan zelf stopzet.",
    "nibud": [
     {
      "competentie": "Competentie 1 Inkomsten verwerven",
@@ -92,13 +92,6 @@
    ],
    "past_in": [
     {
-     "vak": "Mentoruur en LOB",
-     "onderdeel": "bindend studieadvies na het eerste jaar (handreiking par. 2.2, deels)",
-     "niveau": "havo en vwo",
-     "bron": "lob",
-     "pagina": "p. 11"
-    },
-    {
      "vak": "Economie",
      "onderdeel": "bijlage 2, context onderwijs en menselijk kapitaal (deels)",
      "niveau": "havo",
@@ -115,7 +108,7 @@
    ]
   },
   {
-   "doel": "De leerling kiest één activiteit om een opleiding te beleven (open dag, meeloopdag of proefstuderen) en zet er een datum bij.",
+   "doel": "De leerling kiest één activiteit om een opleiding te beleven (open dag, meeloopdag of proefstuderen) en zet die met datum, tijd en plek in de eigen agenda.",
    "nibud": [],
    "nibud_leeg": "Geen Nibud-leerdoel over oriënteren op een opleiding.",
    "past_in": [

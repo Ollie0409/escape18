@@ -731,6 +731,18 @@ test('fallback in class: the teacher opens the v1.2 reserve on the same computer
   expect(a4).not.toMatch(/minuut 30|timer van 30/i);
   const pages = execFileSync('pdfinfo', [path.join(REPO, 'pilotpakket', 'route-18-spelleiderskaart.pdf')], { encoding: 'utf8' }).match(/Pages:\s+(\d+)/)[1];
   expect(Number(pages)).toBeLessThanOrEqual(2); // one A4, front and back
+  // v1.3: the card says what the live lesson data says
+  const L13 = SRC13(), num = s => s.replace(/\s+/g, ' ');
+  for (const t of L13.debrief.slice(1)) expect(a4).toContain(num(t.replace(/^Stelling \d\. /, '')));
+  expect([...a4.matchAll(/ (Klopt niet|Klopt)(?= )/g)].map(m => m[1])).toEqual(['Klopt niet', 'Klopt', 'Klopt niet', 'Klopt']);
+  expect(a4).toContain('zaak 1 klaar bij 15:00 · zaak 2 bij 11:00 · zaak 3 bij 07:00 · zaak 4 bij 04:00');
+  expect(a4).not.toMatch(/24 minuten|alle vier kloppen|\bbsa\b|\bOER\b|kamer/i);
+  // a class on v1.2 finds its own materials next to the reserve lesson, and the public page links them
+  const les = fs.readFileSync(path.join(REPO, 'les', 'route-18.html'), 'utf8');
+  for (const f of ['spelleiderskaart', 'strookje', 'docent', 'checklist-dag-1', 'pilotpakket']) {
+    expect(fs.existsSync(path.join(REPO, 'route-18-v12', f + '.pdf')), f).toBe(true);
+    expect(les).toContain(`href="../route-18-v12/${f}.pdf"`);
+  }
 });
 
 // ---------- ronde leren en belang (19 Dec 2026; /home/claude/lessen-fun/leren-en-belang-v12.md, W1 tot W11; pilotafwijking 4 en 7) ----------

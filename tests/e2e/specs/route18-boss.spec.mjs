@@ -506,7 +506,7 @@ test('reduced motion: the stamp and the clock chip stand still (no fade, no move
   expect(await p.locator('.bx-rec .v12-burst').count()).toBe(0);
 });
 
-test('teacher: the plan names the eindbaas, its uitloop and stays 45 minutes; the board has no rush to the end check; the A4 names it and the class record without names', async ({ page }) => {
+test('teacher: the plan names the eindbaas, its uitloop and stays 45 minutes; the board has no rush to the end check; the A4 names it and the Papierberg without names', async ({ page }) => {
   const L = SRC();
   const plan = L.teacher.plan;
   expect(Math.max(...plan.map(s => s.to || s.at || 0))).toBe(45);
@@ -523,11 +523,12 @@ test('teacher: the plan names the eindbaas, its uitloop and stays 45 minutes; th
   await expect(page.locator('.p-after')).toContainText('Archiefkast open');
   await expect(page.locator('.p-view')).not.toContainText(/eindcheck, eindbaas|eindbaas: klaar/i);
   const a4 = execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', path.join(REPO, 'pilotpakket', 'route-18-spelleiderskaart.pdf'), '-'], { encoding: 'utf8' }).replace(/\s+/g, ' ');
-  expect(a4).toMatch(/[Ee]indbaas/);
-  expect(a4).toMatch(/klasrecord/i);
-  expect(a4).toContain('45 minuten');
-  expect(a4).toMatch(/Neem de tijd, je eindbaastijd staat vast/); expect(a4).toMatch(/Rustig de eindcheck/);
-  expect(a4).toMatch(/3 minuten na 00:00/);
+  // the card is that of the live lesson (v1.3): the eindbaas after the end check, a short one too, and the Papierberg by hands, without names
+  expect(a4).toMatch(/[Ee]indbaas/); expect(a4).toContain('elke ster geeft 5 seconden extra'); expect(a4).toContain('45 tot 60 seconden');
+  expect(a4).toMatch(/Eerst de eindcheck\. Dan speelt elk tweetal de eindbaas/);
+  expect(a4).toContain('PAPIERBERG (handen)'); expect(a4).toContain('geen namen bij de Papierberg');
+  expect(a4).toContain('45 minuten'); expect(a4).toContain('klastimer 20 minuten');
+  expect(a4).not.toMatch(/klasrecord|24 minuten/i);
   expect(a4).not.toContain('4379');
   void t;
 });

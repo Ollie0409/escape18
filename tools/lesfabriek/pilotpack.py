@@ -215,6 +215,17 @@ SCREEN = {  # kolom "wat het scherm laat zien", per rij van het lesplan (zoals i
     'Afsluiten': 'Slotvraag onder Afsluiten. Leerlingenschermen: Mijn plan (als-dan-plan), niet verstuurd en niet bewaard.',
     'Reserve': 'Na de les: Lesverslag (print) en Hoe ging de les?',
 }
+# Route 18 v1.3: the screens show the class time and stop by themselves; the board has its own tabs
+V13SCREEN = {
+    'Klasintro': 'Bord: Projectiemodus, tabblad Klasintro.',
+    'Inloggen en rollen': 'Bord: klascode, korte link en QR-code. Leerlingen zien: Klascode, dan Start.',
+    'Escape': 'Bord: Klastimer, tik op Start de timer (20 min). Leerlingschermen tonen de klastijd en de richttijd van de zaak.',
+    'Stop': 'Alle schermen: Tijd! Daarna Naar de eindcheck. U hoeft niets te tikken.',
+    'Eindcheck': 'Leerlingschermen: Eindcheck, de eindbaas en dan het eindscherm.',
+    'Papierberg en nabespreken': 'Bord: Papierberg. Leerlingschermen: stap 2, Nabespreken, met de vier stellingen.',
+    'Doe het nu': 'Bord: Doe het nu (8 minuten). Leerlingschermen: stap 3, datum, zoeken, plan en agenda.',
+    'De laatste klap': 'Bord: Papierberg, het veld voor de handen met een datum en een tijd.',
+}
 ALIAS = {'Uitleg en inloggen': 'Uitleg', 'Stop en eindcheck': 'Eindcheck'}
 SHORT = {
     'Klassikale start': 'schermen dicht, een of twee open vragen.',
@@ -243,6 +254,7 @@ def sec_lesplan(L):
                               + (', wel hun sterren voor vragen die in één keer goed zijn.' if d.get('accuracy') else '.'))
         if key == 'Nabespreken' and 'vier stellingen' in p['text']:  # Route 18 v1.2, leren en belang (19 Dec 2026)
             scr = 'Leerlingenschermen: de vier stellingen onder Praat erover met je buur. Docentenscherm: dezelfde stellingen onder Afsluiten; de antwoorden op het antwoordblad.'
+        if d.get('v13'): scr = V13SCREEN.get(p.get('title'), scr)
         if 'at' in p:
             skip = r'Stop op' if OPT.get('stop_prefix') else r'(Op|Stop op)'
             pre = '' if re.match(rf'{skip} minuut {p["at"]}\b', p['text']) else f'<b>Stop op minuut {p["at"]}.</b> '
@@ -260,7 +272,9 @@ def sec_lesplan(L):
     h = head('Lesplan', L.title, sub, L.stop) + aud + f'<p><b>Doel.</b> {e(t["goal"])}</p>'
     h += f'<h2>Lesplan van {L.total} minuten<small>de tekst in kolom 3 staat zo op het docentenscherm</small></h2>'
     h += '<table><tr><th>Lesminuut</th><th>Duur</th><th>Wat u doet</th><th>Wat het scherm laat zien</th></tr>' + ''.join(rows) + '</table>'
-    h += f'<p class="small">De escape duurt {L.esc_min} minuten (minuut {L.esc_from} tot {L.stop}). De klastimer heeft de knoppen {L.timers}. ' + (f'Richttijd: {L.guide} minuten per kamer. Daarna de eindcheck en de vraag Snel klaar? op het eindscherm.' if L.guide else 'Richttijd: de tijd van de escape gelijk verdeeld over de kamers.') + ' Met Esc ga je terug naar het docentenscherm.</p>'
+    v13 = d.get('v13')
+    if v13: h += f'<p class="small">De escape duurt {L.esc_min} minuten (minuut {L.esc_from} tot {L.stop}). Richttijd op de klastimer: zaak 1 klaar bij 15:00, zaak 2 bij 11:00, zaak 3 bij 07:00, zaak 4 bij 04:00. Met Esc gaat u terug naar het docentenscherm.</p>'
+    else: h += f'<p class="small">De escape duurt {L.esc_min} minuten (minuut {L.esc_from} tot {L.stop}). De klastimer heeft de knoppen {L.timers}. ' + (f'Richttijd: {L.guide} minuten per kamer. Daarna de eindcheck en de vraag Snel klaar? op het eindscherm.' if L.guide else 'Richttijd: de tijd van de escape gelijk verdeeld over de kamers.') + ' Met Esc ga je terug naar het docentenscherm.</p>'
     h += f'<h2>De {NUM.get(L.nrooms, L.nrooms)} kamers<small>kern per kamer, zoals onder Nabespreken per kamer</small></h2>'
     for i, r in enumerate(L.rooms, 1):
         where = f' ({e(r["where"])})' if r.get('where') else ''
@@ -304,8 +318,9 @@ def sec_checklist(L):
     h += '<div class="meta"><div>Datum en lesuur:</div><div>Klas:</div><div>Ja of Nee bij delen:</div></div>'
     h += '<h2>Vooraf<small>de leerlingtest minstens een week voor de les, de rest de dag ervoor</small></h2>'
     h += it(f'<b>Dit moet:</b> test één Chromebook of laptop met een leerling-account op het schoolnetwerk: open {L.url}/. Ziet u het startscherm van de les? Dan werkt het. Werkt het niet? Vraag ICT om ollie0409.github.io toe te staan (bij Ja ook script.google.com en script.googleusercontent.com).')
-    h += it('Lees het lesplan in dit pakket (blad 01, {LP} A4).')
-    h += it('Print het antwoordblad (blad 04, of de knop Print het antwoordblad op het docentenscherm). Niet op het bord zetten.')
+    v13 = L.d.get('v13')
+    h += it(f'Lees de spelleiderskaart (een A4, voor en achter): {SITE}/pilotpakket/{L.slug}-spelleiderskaart.pdf.' if v13 else 'Lees het lesplan in dit pakket (blad 01, {LP} A4).')
+    h += it(f'<b>Dit moet:</b> print het printpakket (spelleiderskaart, antwoorden, strookjes): {SITE}/pilotpakket/{L.slug}-printpakket.pdf. Zet de antwoorden niet op het bord.') if v13 else it('Print het antwoordblad (blad 04, of de knop Print het antwoordblad op het docentenscherm). Niet op het bord zetten.')
     h += it(f'Test de link op een computer van school, via het schoolnetwerk: {L.url}/#docent. Ziet u het docentenscherm? Dan werkt het.')
     h += it(f'Reserve op papier (aanrader bij de eerste keer): Kamers op papier (leerlingen) (blad 11), {P} A4 per tweetal. Voor 15 tweetallen is dat {15*P} A4, dubbelzijdig de helft. Te veel? Print één set en kopieer alleen als de test van de link mislukt. Tweetallen schrijven op een eigen blaadje. Antwoorden (docent) (blad 05) één keer voor uzelf.')
     h += it(f'<b>Dit moet:</b> zet vooraf alleen de korte link zonder klascode in Magister, Teams of Classroom: {L.url}/. Let op: in "ollie0409" staat een nul. Tik pas in het lokaal op Start de les.')
@@ -314,12 +329,13 @@ def sec_checklist(L):
     else:
         h += it('<b>Dit moet:</b> print de exit tickets (blad 09, 8 A4 voor 30 leerlingen) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven.')
     slip = (L.d.get('slip') or {}).get('title')  # 6 Dec 2026 (leerlingtest Route 18): the lesson needs the slips, so Dit moet
-    if slip:
+    if slip and not v13:
         h += it(f'<b>Dit moet:</b> print de papiertjes "{e(slip)}" (blad 10), één per leerling.')
     h += '<h2>Vlak voor de les<small>5 minuten</small></h2>'
     h += it(f'Open {L.url}/#docent op het digibord. Laat de tweetallen hun apparaat aanzetten en de link openen vóór de bel.')
     h += it('Kies Ja of Nee bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Twijfelt u? Kies Nee. De les werkt dan volledig.')
-    h += it(f'Kies de klastimer {L.esc_min} min' + (f' (korte versie: {L.short_min} min)' if L.short_min else '') + '. Lesuur van 50 minuten of langer? Kies 30 min. Tik op Start de les.')
+    if v13: h += it('Tik op Start de les. De klastimer staat op 20 minuten en start pas op minuut 6.')
+    else: h += it(f'Kies de klastimer {L.esc_min} min' + (f' (korte versie: {L.short_min} min)' if L.short_min else '') + '. Lesuur van 50 minuten of langer? Kies 30 min. Tik op Start de les.')
     h += it('Tik op Projectiemodus. Het bord toont klascode, korte link, QR-code en klok. Met Esc gaat u terug.')
     h += it('Antwoordblad bij de hand, niet op het bord. Reserve op papier in de kast.')
     h += '<h2>Tijdens de les<small>het hele plan staat op blad 01</small></h2><table>'
@@ -328,7 +344,8 @@ def sec_checklist(L):
         if 'at' in p:
             skip = 'Naar het eindscherm' if 'Naar het eindscherm' in p['text'] else 'Naar de eindcheck'
             t30 = f' (timer van 30 minuten: minuut {L.esc_from + 30})' if 'timer van 30 minuten' in p['text'] else ''  # audit 4 Dec: escape 22
-            h += f'<tr class="stoprow"><td style="width:19px">{cb}</td><td class="m">{p["at"]}</td><td>Tik op Stop de escape{t30}. Iedereen stopt. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op {skip}.</td></tr>'
+            if v13: h += f'<tr class="stoprow"><td style="width:19px">{cb}</td><td class="m">{p["at"]}</td><td>De schermen stoppen vanzelf met Tijd! Zijn alle vier de sloten open: nog 1 minuut voor de kast. Later begonnen? Zeg: tik op We stoppen.</td></tr>'
+            else: h += f'<tr class="stoprow"><td style="width:19px">{cb}</td><td class="m">{p["at"]}</td><td>Tik op Stop de escape{t30}. Iedereen stopt. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op {skip}.</td></tr>'
             continue
         key = {**ALIAS, **OPT.get('alias', {})}.get(p['title'], p['title'])
         if key == 'Reserve': continue
@@ -336,6 +353,7 @@ def sec_checklist(L):
         if key == 'Klassikale start' and 'klasvideo' in p['text']: txt = 'schermen dicht, de klasvideo (of de tekst van de spelleiderskaart). Nog geen datum of regel.'  # Route 18 v1.2, 19 Dec 2026
         elif key == 'Klassikale start' and 'Lees de tekst op de spelleiderskaart voor' in p['text']: txt = 'schermen dicht, de tekst van de spelleiderskaart voorlezen (nog geen video voor deze versie). Nog geen regel of bedrag.'  # Verzekerd v1.2, review 19 Dec 2026
         if key == 'Nabespreken' and 'vier stellingen' in p['text']: txt = 'score, dan de vier stellingen van het eindscherm (stemmen met de vingers).'  # Route 18 v1.2, leren en belang, 19 Dec 2026
+        if v13 and key == 'Eindcheck': txt += ' Daarna de eindbaas.'
         label = key if key in SHORT and not OPT.get('title_label') else p['title']
         h += f'<tr><td style="width:19px">{cb}</td><td class="m">{p["from"]} tot {p["to"]}</td><td>{e(label)}: {e(txt)}</td></tr>'
     h += '</table>'
@@ -396,8 +414,10 @@ def sec_gids(L):
     h += f'<li>Open <b>{L.url}/#docent</b> op het digibord. Alleen via deze docentlink ziet u de knop Voor de docent; leerlingen zien hem niet.</li>'
     h += '<li>Bovenaan staan de knoppen Projectiemodus, Probleem?, Naar het leerlingscherm.</li>'
     h += '<li>Kies Ja of Nee bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Er is geen standaardkeuze. Tik dan op <b>Start de les</b>. U ziet de klascode van 5 tekens, de korte link en een QR-code.</li>'
-    h += f'<li>Kies bij de klastimer een tijd ({L.timers}). De les zelf is {L.esc_min} min. Tik op <b>Projectiemodus</b>: groot op het bord, met klok, klascode, link, QR, de regels en een richttijd ' + (f'van {L.guide} minuten per kamer' if L.guide else 'per kamer') + '. Esc brengt u terug.</li>'
-    h += f'<li>Op het stopmoment (minuut {L.stop}) tikt u op <b>Stop de escape</b>. Het bord zegt wat leerlingen nu doen. Hun schermen hebben geen verbinding met uw scherm: ze tikken zelf op We stoppen.</li>'
+    v13 = d.get('v13')
+    if v13: h += '<li>Tik op <b>Projectiemodus</b>: groot op het bord, met klok, klascode, link en QR, en de tabbladen Klasintro, Klastimer, Papierberg en Doe het nu. De klastimer staat op 20 minuten. Esc brengt u terug.</li><li>Om 00:00 (minuut 26) stoppen de leerlingschermen vanzelf met Tijd! Wilt u eerder stoppen? Zeg: tik op We stoppen.</li>'
+    else: h += f'<li>Kies bij de klastimer een tijd ({L.timers}). De les zelf is {L.esc_min} min. Tik op <b>Projectiemodus</b>: groot op het bord, met klok, klascode, link, QR, de regels en een richttijd ' + (f'van {L.guide} minuten per kamer' if L.guide else 'per kamer') + '. Esc brengt u terug.</li>'
+    if not v13: h += f'<li>Op het stopmoment (minuut {L.stop}) tikt u op <b>Stop de escape</b>. Het bord zegt wat leerlingen nu doen. Hun schermen hebben geen verbinding met uw scherm: ze tikken zelf op We stoppen.</li>'
     h += '<li>Antwoorden en de code staan in gesloten vakken <b>Toon antwoorden</b> ("Niet tonen op het bord"). Eerst komt "Dit is voor de docent. Laat dit niet aan leerlingen zien." Open ze alleen als het bord uit staat. Of gebruik het geprinte antwoordblad.</li>'
     h += '<li>Na de les: <b>Lesverslag</b> (alleen op uw scherm, printen kan) en <b>Hoe ging de les?</b> (verstuurd als u op Verstuur feedback tikt).</li></ol>'
     h += f'<p><b>Nodig:</b> {e("; ".join(t["materials"]))}. Telefoons alleen als de school dat in de klas toestaat.</p>'
@@ -423,9 +443,10 @@ def sec_gids(L):
     early = next((s for s in sents(esc['text']) if s.startswith(('Klaar voor de tijd', 'Klaar vóór de tijd', 'Is een tweetal eerder klaar'))), None)
     h += f'<h3>Geen laptop per tweetal</h3><ul><li>Op papier: Kamers op papier (leerlingen) (blad 11, {P} A4 per tweetal). De startcheck staat op de eerste pagina, de eindcheck op de laatste. Antwoorden (docent) (blad 05) is voor u. Op papier is er geen tip bij een fout antwoord en wordt niets verstuurd.</li><li>Klassikaal: tik op Start de les en open in een nieuw tabblad de link onder de QR-code. Daar ziet u het leerlingscherm met uw klascode en uw keuze. Tweetallen schrijven per vraag hun antwoord op, u tikt het antwoord van de klas aan. Ik heb deze vorm zelf doorlopen.</li><li>Te weinig laptops? Twee tweetallen samen op één scherm.</li></ul>'
     h += '<h3>Een tweetal is vroeg klaar</h3><ul>'
-    if early:
+    if early and not v13:
         h += f'<li>Het lesplan zegt: {e(early)} {e(sents(esc["text"])[sents(esc["text"]).index(early)+1]) if sents(esc["text"]).index(early)+1 < len(sents(esc["text"])) else ""}</li>'
-    h += '<li>Op het eindscherm staan gespreksvragen (Praat erover met je buur) en het als-dan-plan. Daar kan een tweetal mee verder tot het stopmoment.</li><li>Laat een snel tweetal geen ander tweetal de antwoorden geven. Wel mag het wijzen naar de regel op het scherm.</li></ul>'
+    if v13: h += '<li>Wie vroeg klaar is, krijgt vanzelf spoedzaken, dan de eindcheck, de eindbaas en De wachtrij.</li><li>Laat een snel tweetal geen ander tweetal de antwoorden geven. Wel mag het wijzen naar de regel op het scherm.</li></ul>'
+    else: h += '<li>Op het eindscherm staan gespreksvragen (Praat erover met je buur) en het als-dan-plan. Daar kan een tweetal mee verder tot het stopmoment.</li><li>Laat een snel tweetal geen ander tweetal de antwoorden geven. Wel mag het wijzen naar de regel op het scherm.</li></ul>'
     h += '<h2>4. Gespreksvragen<small>op het docentenscherm onder Nabespreken per kamer</small></h2><ul>'
     for i, r in enumerate(L.rooms, 1):
         if r.get('teacherNote'):
@@ -636,6 +657,7 @@ def main():
                            ('Lees de code van het slot niet voor.', 'Lees de code van de kast niet voor.'), ('de antwoorden en de code van het slot', 'de antwoorden en de code van de archiefkast'),
                            ('Kamers op papier, 1 per tweetal.', 'Kamers op papier (de papieren versie, blad 11), 1 per tweetal.'), ('Een set kamers op papier voor dit tweetal.', 'Kamers op papier (blad 11) voor dit tweetal.')]:
                 htm = htm.replace(a_, b_)
+            if d.get('v13'): htm = htm.replace('Kamers op papier', 'Zaken op papier')  # v1.3: the word kamer is gone, also in the name of the paper version
             keep = {'Kamers op papier': '\x00A', 'op kamers': '\x00B', 'Op kamers': '\x00C', '<span>Kamers</span>': '\x00D'}  # D: "Kamers" (wonen) on the evaluation sheet
             for k_, v_ in keep.items(): htm = htm.replace(k_, v_)
             htm = re.sub(r'\b([Kk])amer(s)?\b', lambda m: ('Z' if m.group(1) == 'K' else 'z') + ('aken' if m.group(2) else 'aak'), htm)

@@ -85,7 +85,7 @@ def build(slug, short_care=0):
             esc0 = next((q['from'] for q in plan if q.get('title') == 'Escape' and 'from' in q), p['at'] - 26)
             t30 = f' (timer van 30 minuten: minuut {esc0 + 30})' if 'timer van 30 minuten' in p['text'] else ''  # audit 4 Dec: escape 22, so not at + 4
             head = f'<b>Stop op minuut {p["at"]}</b>{t30}.' if t30 else f'<b>Stop op minuut {p["at"]}.</b>'
-            body = f'{head} Tik op Stop de escape. Iedereen stopt, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op {skip}. {e(pick(p["text"], "Noem"))}'
+            body = f'{head} {e(p["text"])}' if d.get('v13') else f'{head} Tik op Stop de escape. Iedereen stopt, ook wie nog niet klaar is. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op {skip}. {e(pick(p["text"], "Noem"))}'
         else:
             m = f'{p["from"]} tot {p["to"]}'; cls = ''
             if p['title'] in G:
@@ -99,26 +99,29 @@ def build(slug, short_care=0):
                 txt = g + ' ' + (pick(p['text'], *keys) if keys else '')
                 if p['title'] == 'Uitleg en inloggen': txt = txt.replace('Zeg: de verhalen', 'Zeg: de verhalen')
             else: txt = p['text']
+            if d.get('v13'): txt = p['text']  # v1.3: the lesson plan itself; the short texts above describe the older lessons
             body = f'<b>{e(p["title"])}.</b> {e(txt.strip())}'
         rows.append(f'<tr{cls}><td class="c">{cb}</td><td class="m">{m}</td><td>{body}</td></tr>')
     rows.append(f'<tr class="fb"><td class="c">{cb}</td><td class="m">na de les</td><td><b>Feedback.</b> Vul Hoe ging de les? in op het docentenscherm (een minuut). Papieren evaluatie? Stuur een foto naar {CONTACT}.</td></tr>')
     care = ''
     if t.get('care'):
         care = f'<div class="care"><b>Let op:</b> {e(first_sentence(t["care"][0]))} {e(first_sentence(t["care"][1])) if len(t["care"])>1 and not short_care else ""} Meer staat in het docentblad.</div>'
+    v13 = bool(d.get('v13'))  # Route 18 v1.3: one card and one print file
     h = f'''<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Checklist dag 1: {e(d["title"])}</title><style>{CSS}</style></head><body>
 <div class="top"><div class="badge">18</div><div class="tt"><h1>Checklist dag 1</h1><div class="sub"><b>{e(d["title"])}</b> · {e(level)} · {total} minuten · {url}/</div></div><div class="stop"><small>Stopmoment</small><span>minuut {stop}</span></div></div>
 <div class="meta"><div>Datum en lesuur:</div><div>Klas:</div><div>Ja of Nee bij delen:</div></div>
 <h2>Dit moet <small>de leerlingtest minstens een week vooraf, de rest de dag ervoor</small></h2>
 {it(f"<b>Test één Chromebook of laptop met een leerling-account op het schoolnetwerk.</b> Open {url}/. Zie je het startscherm? Dan werkt het. Zo niet: vraag ICT om ollie0409.github.io toe te staan (bij Ja ook script.google.com en script.googleusercontent.com).")}
-{it(f"<b>Lees het docentblad.</b> {WORD[npg]}: {url}/docent.pdf")}
-{it("<b>Print het antwoordblad</b> (knop Print het antwoordblad op het docentenscherm). Zet het niet op het bord.")}
+{it(f"<b>Lees de spelleiderskaart</b> (één A4, voor en achter): {BASE}/pilotpakket/{slug}-spelleiderskaart.pdf. Het docentblad is voor wie meer wil weten.") if v13 else it(f"<b>Lees het docentblad.</b> {WORD[npg]}: {url}/docent.pdf")}
+{it(f"<b>Print het printpakket</b> (spelleiderskaart, antwoorden en strookjes, 4 per A4): {BASE}/pilotpakket/{slug}-printpakket.pdf. Zet de antwoorden niet op het bord.") if v13 else it("<b>Print het antwoordblad</b> (knop Print het antwoordblad op het docentenscherm). Zet het niet op het bord.")}
 {it(f"<b>Test de link op een computer van school.</b> Open {url}/#docent via het netwerk van school. Zie je het docentenscherm? Dan werkt het.")}
 {it("<b>Zet vooraf alleen de korte link zonder klascode in Magister, Teams of Classroom.</b> Start de les pas in het lokaal.")}
-{it(f"<b>Print de exit tickets en de evaluatie</b> (8 A4 voor 30 leerlingen, evaluatie 1 A4): {BASE}/docenten/. Ook als je Ja kiest.")}
-{it(f'<b>Print de papiertjes "{e(slip)}"</b>, één per leerling: knop Print de papiertjes op het docentenscherm.') if slip else ''}
+{'' if v13 else it(f"<b>Print de exit tickets en de evaluatie</b> (8 A4 voor 30 leerlingen, evaluatie 1 A4): {BASE}/docenten/. Ook als je Ja kiest.")}
+{'' if v13 else (it(f'<b>Print de papiertjes "{e(slip)}"</b>, één per leerling: knop Print de papiertjes op het docentenscherm.') if slip else '')}
 <div class="note">Nodig: een opgeladen laptop of Chromebook per tweetal (telefoon alleen als de school dat toestaat), een digibord of beamer, pen en papier.</div>
 <h2>Dit mag <small>extra zekerheid, als je tijd hebt</small></h2>
-{it("<b>Print Kamers op papier (leerlingen) als reserve</b>, één per tweetal (9 tot 13 A4 per tweetal). Antwoorden (docent) één keer voor jezelf.")}
+{it("<b>Print Zaken op papier (leerlingen) als reserve</b>, één per tweetal. Antwoorden (docent) één keer voor jezelf.") if v13 else it("<b>Print Kamers op papier (leerlingen) als reserve</b>, één per tweetal (9 tot 13 A4 per tweetal). Antwoorden (docent) één keer voor jezelf.")}
+{it(f"<b>Print de exit tickets en de evaluatie</b> (8 A4 voor 30 leerlingen, evaluatie 1 A4): {BASE}/docenten/. Ook als je Ja kiest.") if v13 else ""}
 {"".join(extra)}
 {it("<b>Probeer je de les vooraf uit?</b> Tik daarna voor je echte klas op Nieuwe klascode (nieuwe klas).")}
 <div class="note">Blokkeert het schoolnetwerk het versturen van antwoorden? Dan werkt de les hetzelfde, maar de antwoorden komen niet aan. Daarom de exit tickets.</div>
@@ -128,7 +131,7 @@ def build(slug, short_care=0):
 {it("Zet het bord in <b>Projectiemodus</b>: groot, met de klascode, de QR-code en de klok.")}
 <h2>De les <small>de minuten van het lesplan in het docentblad</small></h2>
 <table><tr><th></th><th>Minuut</th><th>Wat doe je</th></tr>{"".join(rows)}</table>
-<div class="help"><b>Gaat er iets mis?</b> Kijk bij <b>Probleem?</b> op het docentenscherm. Geen internet? Wie de les al open heeft, speelt door: ververs niet. Te weinig laptops? Twee tweetallen per scherm. Geen laptops? Kamers op papier. Vragen? {CONTACT}</div>
+<div class="help"><b>Gaat er iets mis?</b> Kijk bij <b>Probleem?</b> op het docentenscherm. Geen internet? Wie de les al open heeft, speelt door: ververs niet. Te weinig laptops? Twee tweetallen per scherm. Geen laptops? {'Zaken' if v13 else 'Kamers'} op papier. Vragen? {CONTACT}</div>
 {care}
 {'<div class="foot"><div>Gratis, nog geen effectonderzoek. Lesmateriaal CC BY-NC-SA 4.0. Gemaakt door Olivier Runge (Erasmus Universiteit Rotterdam) met hulp van AI (Claude).</div></div>' if short_care > 1 else '<div class="foot"><div>Escape 18 is gratis. Er is nog geen onderzoek naar het effect.<br>Lesmateriaal CC BY-NC-SA 4.0.</div><div>Gemaakt door Olivier Runge, student Erasmus Universiteit<br>Rotterdam, met hulp van AI (Claude).</div></div>'}
 </body></html>'''
