@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -49,11 +49,11 @@ jobs:
           if [ "${#PROEF}" -lt 16 ]; then echo "::error title=Testsleutel::E18_PROEF_SLEUTEL ontbreekt of is korter dan 16 tekens."; exit 1; fi
           echo "ja=ja" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.klaar.outputs.ja == 'ja'
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.klaar.outputs.ja == 'ja'
         with:
           python-version: '3.12'
