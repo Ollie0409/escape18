@@ -35,6 +35,8 @@ for (const [slug, code] of LESSONS) {
     }
     const T = X.transfer; for (const [id] of T.routes) { expect(T.dates.map(d => d[0])).toContain(T.key[id]); expect(T.why[id]).toBeTruthy(); expect(T.card[id]).toBeTruthy(); }
     expect(T.years).toBeUndefined();
+    // the review card splits a sign at its first colon: without one the same sentence stands there twice
+    for (const p of L.boss.mail.parts.filter(x => x[3])) expect(p[4], p[0]).toMatch(/^[^:.]{4,60}: \S/);
     expect(L.boss.swipe).toBe(true); expect(L.boss.capDropSec).toBe(5);
     for (const it of L.boss.items.filter(x => x.type === 'line')) { expect(it.rows.every(r => it.buckets.some(b => b[0] === it.correct[r[0]]))).toBe(true); expect(it.rows.length).toBeLessThan(it.buckets.length); }
     for (const it of L.boss.items.filter(x => x.type === 'slider')) { expect((it.answer - it.min) % it.step).toBe(0); expect(it.start).not.toBe(it.answer); }
