@@ -1465,7 +1465,7 @@
     {
      "id": "z4a-doelen",
      "type": "sort",
-     "layout": "inbox",
+     "layout": "tik",
      "docs": [
       "kieswijzer"
      ],
@@ -3435,6 +3435,10 @@
    "go": "Open de wachtrij",
    "stop": "Terug",
    "untilMin": 3,
+   "first": 3,
+   "h3": "Eerst drie uit de wachtrij",
+   "lead3": "Help drie leerlingen. Dat duurt ongeveer een minuut.",
+   "go3": "Help drie leerlingen",
    "note": "Alleen een numerus fixus heeft hier een selectie.",
    "names": [
     "Amin",
@@ -3743,7 +3747,8 @@
    "slot": 4,
    "kast": 4,
    "baas": 4,
-   "hand": 1
+   "reserve": 0.25,
+   "need": 0.5
   },
   "voice": {
    "file": "",
@@ -3801,7 +3806,7 @@
    {
     "k": "klas",
     "big": "De klas tegen de Papierberg.",
-    "sub": "Elk slot en elke voltreffer is een klap. Samen krijgen we hem klein. En daarna wacht de eindbaas.",
+    "sub": "Open slot, open kast, eindbaas: elke keer een klap. De laatste klap is jouw stap met een datum.",
     "sec": 10
    },
    {
