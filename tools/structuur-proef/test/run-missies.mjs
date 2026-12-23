@@ -222,6 +222,7 @@ if (RUN('M')) { const out = {};
     ok(wait0.end - wait0.now > 14000 && wait0.end - wait0.now <= 15000, `M: de wacht is 15 s (${wait0.end - wait0.now} ms)`);
     ok(await page.locator('#cycode').isDisabled() && await page.locator('#cystart').isDisabled(), 'M: veld en knop dicht na drie foute codes');
     const n0 = Number(await page.locator('#cywaitn').textContent()); ok(n0 >= 14 && n0 <= 15, `M: aftelling zichtbaar (${n0})`);
+    await page.locator('#cyklasedit').click(); await page.locator('#cyklassave').click(); ok(await page.locator('#cycode').isDisabled() && (await state(page)).cy.codeWait === wait0.end, 'M: dezelfde klascode bewaren heft de wacht niet op');
     await page.waitForTimeout(4200);
     if (reload) { await page.reload(); await page.evaluate(() => document.fonts.ready); await tap(page, '#resumego'); await page.waitForSelector('#cycode');
       const dis = await page.locator('#cycode').isDisabled(), n1 = Number(await page.locator('#cywaitn').textContent()); out.afterReload = { dis, n1 }; ok(dis && n1 >= 8 && n1 <= 12, `M: na herladen nog dicht met aftelling (${n1})`); }

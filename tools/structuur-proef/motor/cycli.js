@@ -142,9 +142,10 @@
   function cyKlasSave(v) {
     const r = run(), c = r.cy; if (!c) return; v = String(v || '').trim().toUpperCase();
     if (!LOG.validCode(v)) { c.klasErr = true; c.klasTyped = v; return render('#cyklasin', true); }
-    r.klas = v; S.klas = v; c.klasEdit = false; c.klasErr = false; c.klasTyped = ''; c.codeMsg = ''; c.codeErr = 0; c.codeWait = 0; c.skipAsk = null; c.klasSaved = v;
+    const other = v !== cySeed(); r.klas = v; S.klas = v; c.klasEdit = false; c.klasErr = false; c.klasTyped = ''; c.klasSaved = v;
+    if (other) { c.codeMsg = ''; c.codeErr = 0; c.codeWait = 0; c.skipAsk = null; } // saving the same class code changes nothing: the 15 seconds, the count and the skip question stay
     try { const u = new URL(location.href); if (u.searchParams.has('klas')) { u.searchParams.set('klas', v); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) { /* no history here */ } // a reload keeps this run
-    saveRun(); render('#cycode', true); cyLive(CYS.klasSaved(v));
+    saveRun(); render(c.skipAsk ? '#cyskip' : '#cycode', true); cyLive(CYS.klasSaved(v));
   }
   function cyInit(St) {
     const s = cyS(St.id); if (s.t0) return s;

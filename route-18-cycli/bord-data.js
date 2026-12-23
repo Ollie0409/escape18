@@ -260,7 +260,7 @@ window.E18_BORD = {
       [
        "nog nooit prestatiebeurs"
       ],
-      ""
+      "voor hbo of universiteit"
      ],
      [
       "PUNT 2",
@@ -329,12 +329,12 @@ window.E18_BORD = {
     },
     {
      "id": "Z5",
-     "say": "Stop je in jaar 1, en kloppen drie punten? Dan wordt je prestatiebeurs van dat jaar toch een gift. Eén: je kreeg nog nooit prestatiebeurs. Twee: je studiefinanciering stopt vóór 1 februari. Drie: je krijgt in hetzelfde studiejaar niet opnieuw prestatiebeurs.",
+     "say": "Stop je in jaar 1, en kloppen drie punten? Dan wordt je prestatiebeurs van dat jaar toch een gift. Eén: je kreeg nog nooit prestatiebeurs voor hbo of universiteit. Twee: je studiefinanciering stopt vóór 1 februari. Drie: je krijgt in hetzelfde studiejaar niet opnieuw prestatiebeurs.",
      "mark": ""
     },
     {
      "id": "Z6",
-     "say": "Kijk naar Lotte. Jaar 1, voor het eerst prestatiebeurs. Haar studiefinanciering stopt per 1 maart: na 1 februari. Eén punt is genoeg: de regel geldt niet. En Fenna? Stopt ze nu, dan kan het. Wacht ze tot de zomer, dan is het te laat.",
+     "say": "Kijk naar Lotte. Jaar 1, voor het eerst prestatiebeurs. Haar studiefinanciering stopt per 1 maart: na 1 februari. Eén punt is genoeg: de regel geldt niet. En Fenna? Stopt ze nu, dan kan de regel nog gelden. Wacht ze tot de zomer, dan is het te laat.",
      "mark": ""
     },
     {
@@ -344,7 +344,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z8",
-     "say": "Dit neem je mee: twijfel je in jaar 1? Praat er vroeg over. Vóór 1 februari stoppen kan geld schelen. En een negatief bsa? Een andere opleiding mag meestal wel.",
+     "say": "Dit neem je mee: twijfel je in jaar 1? Praat er vroeg over. Vóór 1 februari stoppen kan geld schelen, als de drie punten kloppen. En een negatief bsa? Een andere opleiding mag meestal wel.",
      "mark": ""
     },
     {
@@ -443,7 +443,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z5",
-     "say": "Zo pak je het aan. Noor wil Informatica aan de universiteit. Welke soort? Een bachelor. Numerus fixus? Nee. Dus via Studielink, uiterlijk 1 mei.",
+     "say": "Zo pak je het aan. Noor wil Informatica aan de universiteit. Welke soort? Een bachelor. Numerus fixus? Bij haar universiteit niet. Dus via Studielink, uiterlijk 1 mei.",
      "mark": ""
     },
     {
@@ -546,7 +546,7 @@ window.E18_BORD = {
     },
     {
      "id": "Z4",
-     "say": "Er zijn drie manieren. Een open dag: de hele school is open. Je kijkt breed rond bij allerlei opleidingen, en je praat met studenten en docenten. Een meeloopdag: je loopt een gewone lesdag mee met een student, in de echte lessen. Proefstuderen: je volgt een minicollege, een korte les, en maakt een opdracht. Samen met andere scholieren, dus geen gewone les. Lina wil de echte lessen zien. Dus een meeloopdag.",
+     "say": "Er zijn drie manieren. Een open dag: de hele school is open. Je kijkt breed rond bij allerlei opleidingen, en je praat met studenten en docenten. Een meeloopdag: je loopt meestal een gewone lesdag mee met een student, in de echte lessen. Proefstuderen: je volgt een minicollege, een korte les, en maakt een opdracht. Samen met andere scholieren, dus geen gewone les. Lina wil de echte lessen zien. Dus een meeloopdag.",
      "mark": ""
     },
     {

@@ -2,7 +2,7 @@
 
 Een andere lesstructuur voor Route 18: per zaak eerst een klasbriefing van ongeveer 2 minuten op het bord (met één gok voor de hele klas), dan een missie op de laptop. Vier keer. Het verhaal, de archiefkast, de eindbaas en het eindscherm van versie 1.3 blijven. Achtergrond, vergelijking van vijf structuren en scores: `lessen-fun/structuur-verkenning.md` (buiten de repo). Concept-afwijking 13 in `docs/pilot-afwijkingen.md`.
 
-**Status: klaar voor een merge, nog niet gemerged.** Niet live, nergens gelinkt, `noindex`. Besluit Olivier (20 december 2026): in één school krijgen drie van de vijf groepen deze les, de andere groepen houden 1.2 op `route-18/`. Merge en datum: Olivier.
+**Status: gemerged op 23 december 2026 (PR #152).** Live op `route-18-cycli/`, nergens gelinkt, `noindex`. Besluit Olivier (20 december 2026): in één school krijgen drie van de vijf groepen deze les, de andere groepen houden 1.2 op `route-18/`.
 
 ## De les
 
