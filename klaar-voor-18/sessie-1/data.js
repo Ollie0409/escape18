@@ -81,19 +81,19 @@ window.KV18 = (() => {
       { s: 9, k: 'mee', h: 'Dit neem je mee', rij: ['Premie: vanaf de maand na je 18e verjaardag.', 'Zorgtoeslag: vraag je zelf aan.', 'Eerst DigiD, dan de rest.'] }], _bron: ['verplicht', 'premie', 'hoeveel', 'meerder', 'digid', 'mijn'] },
     { titel: 'Het voorschot', scenes: [
       { s: 9, k: 'bedrag', n: '€ 696', h: 'Terugbetalen', x: 'Bilal kreeg een jaar lang € 140 per maand. Toen kwam deze brief.' },
-      { s: 11, k: 'tekst', h: 'Zorgtoeslag is een voorschot.', x: 'Je krijgt het vooraf. Het bedrag hangt af van een schatting: jouw inkomen dit jaar.' },
+      { s: 11, k: 'vooraf', h: 'Zorgtoeslag is een voorschot.', x: 'Je krijgt het vooraf. Het bedrag hangt af van een schatting: jouw inkomen dit jaar.' },
       { s: 13, k: 'staven', h: 'Meer inkomen, minder toeslag', x: 'Tot € 30.500 per jaar: € 140 per maand. Boven € 43.017: niets.' },
-      { s: 10, k: 'tekst', h: 'Na het jaar telt je echte inkomen.', x: 'Was dat hoger dan je schatting? Dan betaal je het verschil terug.' },
+      { s: 10, k: 'schat', h: 'Na het jaar telt je echte inkomen.', x: 'Was dat hoger dan je schatting? Dan betaal je het verschil terug.' },
       { s: 11, k: 'stappen', h: 'Verandert je inkomen?', rij: [['1', 'Meteen', 'uiterlijk binnen 4 weken'], ['2', 'Zelf', 'je baas doet dit niet'], ['3', 'Mijn toeslagen', 'geef je nieuwe schatting door']] },
-      { s: 7, k: 'tekst', h: 'Zet het geld apart.', x: 'Het is bedoeld voor je premie.' },
+      { s: 7, k: 'potje', h: 'Zet het geld apart.', x: 'Het is bedoeld voor je premie.' },
       { s: 9, k: 'mee', h: 'Dit neem je mee', rij: ['Zorgtoeslag is een voorschot.', 'Meer verdienen? Meteen doorgeven.', 'Zelf doen, in Mijn toeslagen.'] }], _bron: ['voorschot', 'terug', 'hoeveel', 'kan', 'wijz'] },
     { titel: 'De val', scenes: [
       { s: 9, k: 'val', h: 'Zaterdag 3 april. Noa valt met de fiets.', x: 'Drie weken later komt er een rekening: € 280.' },
       { s: 11, k: 'tweedeur', h: 'Wat kost eigen risico?', l: ['Huisarts', 'ook de huisartsenpost', 'geen eigen risico'], r: ['Ziekenhuis', 'ook spoedeisende hulp', 'meestal wel eigen risico'] },
       { s: 13, k: 'bedrag', n: '€ 400', h: 'Eigen risico in 2027', x: 'Hooguit dit bedrag per jaar betaal je zelf. De rest betaalt je verzekeraar.' },
-      { s: 8, k: 'tekst', h: 'Te veel in één keer?', x: 'Bel je verzekeraar. Je kunt in delen betalen.' },
+      { s: 8, k: 'delen', h: 'Te veel in één keer?', x: 'Bel je verzekeraar. Je kunt in delen betalen.' },
       { s: 8, k: 'nep', h: 'En dan trilt de telefoon.', x: 'DigiD: uw account wordt vandaag geblokkeerd. Klik hier.' },
-      { s: 12, k: 'tekst', h: 'DigiD stuurt nooit een link of QR-code.', x: 'Klik niet. Typ zelf digid.nl. Geef nooit je wachtwoord.' },
+      { s: 12, k: 'nooit', h: 'DigiD stuurt nooit een link of QR-code.', x: 'Klik niet. Typ zelf digid.nl. Geef nooit je wachtwoord.' },
       { s: 9, k: 'mee', h: 'Dit neem je mee', rij: ['Huisarts: geen eigen risico.', 'Ziekenhuis: hooguit € 400 per jaar zelf, in 2027.', 'DigiD stuurt nooit een link of QR-code.'] }], _bron: ['er', 'mis', 'vals'] }
   ];
   return { BRON, TABEL, toeslag, PLAN, EIND, MISSEC, DOESEC, BOSSEC, DUBBEL, NOA, DOELEN, GOK, BRIEF, CODE: '4103', BERG: 26, NOOD: [181, 182, 183], VERSIE: 'klaar-voor-18-s1-concept-0.1', URL: 'ollie0409.github.io/escape18/klaar-voor-18/sessie-1/' };

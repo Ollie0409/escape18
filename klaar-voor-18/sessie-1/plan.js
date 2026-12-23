@@ -16,7 +16,7 @@ window.KVPLAN = (() => {
   const sel = (id, lab, os) => `<label class="pl"><span>${lab}</span><select data-plan="${id}">${os.map(([v, t]) => `<option value="${esc(v)}"${String(K[id]) === String(v) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
   function html(o) {
     const tijden = []; for (let u = 8; u <= 21; u++) tijden.push([p2(u) + ':00', u + '.00 uur'], [p2(u) + ':30', u + '.30 uur']);
-    return `<div class="plan">${sel('wat', 'Ik ga', WAT.map(w => [w[0], w[1]]))}<div class="pl2">${sel('dag', 'op', Array.from({ length: 21 }, (_, i) => [i, dag(datum(i), i)]))}${sel('tijd', 'om', tijden)}</div>${sel('plek', 'Plek', PLEK.map((x, i) => [i, x]))}${sel('als', 'Mijn als-dan', ALS.map((x, i) => [i, x]))}
+    return `<div class="plan">${sel('wat', 'Ik ga', WAT.map(w => [w[0], w[1]]))}<div class="pl2">${sel('dag', 'op', Array.from({ length: 21 }, (_, i) => [i, dag(datum(i), i)]))}${sel('tijd', 'om', tijden)}</div><div class="pl2 g">${sel('plek', 'waar', PLEK.map((x, i) => [i, x]))}${sel('als', 'als het tegenzit', ALS.map((x, i) => [i, x]))}</div>
       <div class="rij"><button type="button" class="btn geel" data-plan-ics="1">Zet in mijn agenda</button>${o && o.klein ? '<span class="qr"><img src="qr-plan.svg" alt="QR-code naar de planner op je eigen telefoon" width="84" height="84"><small>Op je telefoon plannen? Scan deze code van je docent.</small></span>' : ''}</div><p class="planmsg" role="status"></p></div>`;
   }
   const vouw = s => { const r = []; let b = s; while (new TextEncoder().encode(b).length > 73) { let n = 73; while (new TextEncoder().encode(b.slice(0, n)).length > 73) n--; r.push(b.slice(0, n)); b = ' ' + b.slice(n); } r.push(b); return r.join('\r\n'); };

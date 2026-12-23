@@ -29,7 +29,7 @@
     const d = S.scr === 'start' ? '15 februari' : m.datum;
     return `<div class="k-noa">${window.KG.noa(m.stress)}<div><b>Noa</b><small>${esc(d)} 2027</small></div></div>
       <div class="k-m"><span>Op de rekening</span><b id="ksaldo" class="${m.saldo < 0 ? 'min' : ''}">${eur(m.saldo)}</b></div><div class="k-m"><span>Stress</span><b>${window.KG.stressHtml(m.stress)}</b></div>
-      ${baas ? '' : `<div class="k-m"><span>Geregeld</span><div class="k-regel"><span class="${ok1 ? 'ok' : ''}">DigiD</span><span class="${ok1 ? 'ok' : ''}">Zorgtoeslag${ok1 && laat ? ' (later)' : ''}</span><span class="${S.k[2] && !(m.mislukt && !S.k[3]) ? 'ok' : ''}">Premie</span></div></div>`}
+      ${baas ? '' : `<div class="k-m"><span>Geregeld</span><div class="k-regel"><span class="${ok1 ? 'ok' : ''}">DigiD</span><span class="${ok1 ? 'ok' : ''}">Zorgtoeslag${ok1 && laat ? ' (later)' : ''}</span><span class="${S.k[2] && m.saldo >= 0 && !(m.mislukt && !S.k[3]) ? 'ok' : ''}">Premie</span></div></div>`}
       <div class="k-r"><span class="k-ster" aria-label="${sterren()} sterren"><i>★</i> ${sterren()}</span>${klok}<button type="button" class="geluid" role="switch" aria-checked="${S.snd}" data-act="snd"><span>Geluid ${S.snd ? 'aan' : 'uit'}</span><i aria-hidden="true"></i></button></div>`;
   }
   const rollen = () => `<p class="rol"><b>${S.r % 2 ? 'Links' : 'Rechts'}</b> is bestuurder en klikt. <b>${S.r % 2 ? 'Rechts' : 'Links'}</b> is checker: leest voor en beslist mee.</p>`;
@@ -63,7 +63,7 @@
   const VRM = {
     tikzin: {
       html: (s, st) => { const n = st.n || 0, q = s.vragen[Math.min(n, s.vragen.length - 1)], res = st.res; return `<div class="brief"><div class="blad"><header><span>${esc(s.van)}</span><span>${esc(s.datum)}</span></header>${s.zinnen.map(([id, z]) => `<button type="button" class="z ${(st.gevonden || []).includes(id) ? 'goed' : res && res.v === id && !res.ok ? 'fout' : ''}" data-act="zin" data-v="${id}">${esc(z)}</button>`).join('')}<p class="verz">Wadlicht is verzonnen. De regels zijn echt.</p></div>
-        <div class="rechts vak"><p class="kick">Vraag ${Math.min(n + 1, s.vragen.length)} van ${s.vragen.length}</p><h2 tabindex="-1">${esc(st.af ? 'Brief gelezen!' : q.q)}</h2>${res ? fb(res.ok, esc(res.ok ? res.q.waarom : res.q.fout), st.af ? 'Verder' : '') : ''}</div></div>`; },
+        <div class="rechts vak"><p class="kick">Vraag ${Math.min(n + 1, s.vragen.length)} van ${s.vragen.length}</p><h1 class="h2" tabindex="-1">${esc(st.af ? 'Brief gelezen!' : q.q)}</h1>${res ? fb(res.ok, esc(res.ok ? res.q.waarom : res.q.fout), st.af ? 'Verder' : '') : ''}</div></div>`; },
       act: { zin: (s, st, v) => { if (st.af) return; const q = s.vragen[st.n || 0]; if (v === q.goed) { (st.gevonden = st.gevonden || []).push(v); st.res = { ok: 1, v, q }; st.n = (st.n || 0) + 1; goedFlits(); if (st.n >= s.vragen.length) klaar(s, st, !st.mis); } else { st.mis = (st.mis || 0) + 1; st.res = { ok: 0, v, q }; SFX.fout(); } } }
     },
     lijn: {
@@ -103,7 +103,7 @@
     },
     veeg: {
       html: (s, st) => { st.q = st.q || s.kaarten.map(c => c[0]); const n = s.kaarten.length - st.q.length, c = s.kaarten.find(x => x[0] === st.q[0]);
-        return `<div class="rij"><h1 tabindex="-1">${esc(s.kop)}</h1></div>${st.af ? fb(true, `<b>Alle 5 gesorteerd.</b> ${st.mis ? '' : 'In één keer goed!'}`, 'Verder') : `<p class="kick">Kaart ${n + 1} van ${s.kaarten.length}</p>${VORM.swipeHtml({ id: 'vk', head: `<h2>${esc(c[1])}</h2>`, act: 'veeg', left: s.links, right: s.rechts, hint: 'Veeg de kaart of tik op een knop.', hintWide: 'De pijltjes ← en → werken ook.' })}`}${st.res ? fb(st.res.ok, esc(st.res.x)) : ''}`; },
+        return `<div class="rij"><h1 tabindex="-1">${esc(s.kop)}</h1></div>${st.af ? fb(true, `<b>Alle 5 gesorteerd.</b> ${st.mis ? 'Huisarts en huisartsenpost: geen eigen risico.' : 'In één keer goed!'}`, 'Verder') : `<p class="kick">Kaart ${n + 1} van ${s.kaarten.length}</p>${VORM.swipeHtml({ id: 'vk', head: `<h2>${esc(c[1])}</h2>`, act: 'veeg', left: s.links, right: s.rechts, hint: 'Veeg de kaart of tik op een knop.', hintWide: 'De pijltjes ← en → werken ook.' })}`}${st.res && !(st.af && st.res.ok) ? fb(st.res.ok, esc(st.res.x)) : ''}`; },
       act: { veeg: (s, st, v, el) => { const c = s.kaarten.find(x => x[0] === st.q[0]); if (!c || st.af) return 'niets'; const ok = c[2] === v; VORM.swipeFly($('vk'), v, ok); st.q.shift(); st.res = { ok, x: c[3] }; if (ok) goedFlits(); else { SFX.fout(); st.mis = (st.mis || 0) + 1; } if (!st.q.length) klaar(s, st, !st.mis); } }
     },
     nep: {
@@ -125,7 +125,7 @@
   function uitHtml() {
     const s = M().stappen.find(x => x.vorm === 'keus'), v = S.k[S.r], m = window.KG.maand(S.k), g = s.gevolg[v], tx = Array.isArray(g) ? g : m.laat ? g.laat : g.op, eigen = M().stappen.filter(x => x.vorm !== 'keus').map(x => x.id), n = eigen.filter(id => S.ster[id]).length, tijd = PROEF || (!S.tijd[S.r] && left() > 45), t = S.turbo[S.r];
     const volg = S.r < 3 ? [`Naar gok ${S.r + 1}`, 'naargok'] : ['Naar Doe het nu', 'naardoe'];
-    return `<section class="vak"><p class="kick">Missie ${S.r} klaar · zo staat Noa ervoor op ${esc(m.datum)}</p><div class="kaart"><div class="uit"><div>${window.KG.lijn(m)}</div><div class="vak"><h1 tabindex="-1">${m.saldo < 0 ? 'Noa komt geld tekort' : m.stress >= 4 ? 'Noa heeft veel stress' : m.stress >= 3 ? 'Het is krap' : 'Noa redt het'}</h1><ul>${tx.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="sterren" aria-label="${n} van ${eigen.length} sterren">${eigen.map((_, i) => `<span class="${i < n ? 'aan' : ''}">★</span>`).join('')}</div></div></div></div>
+    return `<section class="vak"><p class="kick">Missie ${S.r} klaar · zo staat Noa ervoor op ${esc(m.datum)}</p><div class="kaart"><div class="uitk"><div>${window.KG.lijn(m, S.r === 1 ? window.KG.maand({ 1: v, 2: 'a' }) : null)}</div><div class="vak"><h1 tabindex="-1">${m.saldo < 0 ? 'Noa komt geld tekort' : m.stress >= 4 ? 'Noa heeft veel stress' : m.stress >= 3 ? 'Het is krap' : 'Noa redt het'}</h1><ul>${tx.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="sterren" aria-label="${n} van ${eigen.length} sterren">${eigen.map((_, i) => `<span class="${i < n ? 'aan' : ''}">★</span>`).join('')}</div></div></div></div>
       ${tijd && !t ? `<div class="rij eind"><button type="button" class="btn" data-act="${volg[1]}">${volg[0]}</button><button type="button" class="btn geel" id="door" data-act="turbo">Tijd over: Turbo</button></div>` : `${t && tijd ? '<div class="coach"><p><b>Word coach.</b> Loop naar een tweetal dat nog bezig is. Stel een vraag, zeg het antwoord niet voor.</p></div>' : ''}<div class="rij eind"><button type="button" class="btn go" id="door" data-act="${volg[1]}">${volg[0]}</button></div>`}</section>`;
   }
   const doeHtml = () => '', deurHtml = () => '', klaarHtml = () => '', bossHtml = () => '', bosseindHtml = () => '', terugHtml = () => '', eindHtml = () => '';

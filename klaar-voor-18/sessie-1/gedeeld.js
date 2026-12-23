@@ -3,10 +3,10 @@
 // van de briefings. Verstuurt niets. Eigen tekeningen.
 'use strict';
 window.KG = (() => {
-  const K = window.KV18, esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const K = window.KV18, esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/€ (?=\d)/g, '€\u00a0');
   const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const eur = n => (n < 0 ? '− ' : '') + '€ ' + String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g, '.');
+  const eur = n => (n < 0 ? '−\u00a0' : '') + '€\u00a0' + String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g, '.');
 
   // ----- geluid -----
   const G = { aan: true }; let AC = null, muz = null;
@@ -47,14 +47,16 @@ window.KG = (() => {
     if (k[3]) st = Math.max(0, Math.min(5, st + { a: 2, b: 0, c: 3 }[k[3]] + (na[3] < 0 ? 0 : 0)));
     return { L, saldo: k[3] ? na[3] : k[2] ? na[2] : k[1] ? na[1] : 120, stress: st, laat, mislukt, open: k[3] === 'c' ? 280 : k[3] === 'b' ? 210 : 0, datum: k[3] ? '1 mei' : k[2] ? '1 april' : k[1] ? (laat ? '8 maart' : '20 maart') : '15 februari' };
   }
-  // De lijn van het geld. Punten met een label bij de keuzes.
-  function lijn(M, o) {
-    o = o || {}; const W = 640, H = 210, X = d => 44 + d / 76 * (W - 64), lo = Math.min(-150, ...M.L.map(p => p.s)), hi = Math.max(600, ...M.L.map(p => p.s)), Y = v => 14 + (hi - v) / (hi - lo) * (H - 46);
-    let pth = ''; M.L.forEach((p, i) => { pth += i ? `H${X(p.d).toFixed(1)}V${Y(p.s).toFixed(1)}` : `M${X(p.d).toFixed(1)} ${Y(p.s).toFixed(1)}`; });
-    const last = M.L[M.L.length - 1], mk = [[0, '15 feb'], [14, '1 mrt'], [25, '12 mrt: 18!'], [45, '1 apr'], [75, '1 mei']];
-    return `<svg class="kg-lijn" viewBox="0 0 ${W} ${H}" role="img" aria-label="Geld op de rekening van Noa: nu ${esc(eur(last.s))}"><line class="nul" x1="40" x2="${W - 16}" y1="${Y(0)}" y2="${Y(0)}"/><text class="as" x="36" y="${Y(0) + 4}" text-anchor="end">€ 0</text><text class="as" x="36" y="${Y(500) + 4}" text-anchor="end">500</text>
-      ${mk.map(([d, t]) => `<line class="tk" x1="${X(d)}" x2="${X(d)}" y1="10" y2="${H - 26}"/><text class="as${d === 25 ? ' j' : ''}" x="${X(d)}" y="${H - 8}" text-anchor="${d === 75 ? 'end' : d ? 'middle' : 'start'}">${t}</text>`).join('')}
-      <path class="lp" d="${pth}" pathLength="100"/>${M.L.filter(p => /oeslag|lukt|Jas|iekenhuis|280/.test(p.txt)).map(p => `<circle class="${p.n > 0 ? 'plus' : p.fout ? 'fout' : 'min'}" cx="${X(p.d)}" cy="${Y(p.s)}" r="6"><title>${esc(p.txt)}</title></circle>`).join('')}<circle class="nu" cx="${X(last.d)}" cy="${Y(last.s)}" r="8"/></svg>`;
+  // De lijn van het geld, met bij elke gebeurtenis een label. door: dezelfde maand een stuk verder, gestippeld (zo gaat het door als er niets verandert).
+  function lijn(M, door) {
+    const W = 640, H = 236, al = M.L.concat(door ? door.L : []), X = d => 48 + d / 76 * (W - 72), lo = Math.min(-150, ...al.map(p => p.s)) - 40, hi = Math.max(560, ...al.map(p => p.s)) + 70, Y = v => 8 + (hi - v) / (hi - lo) * (H - 40);
+    const pad = L => { let q = ''; L.forEach((p, i) => { q += i ? `H${X(p.d).toFixed(1)}V${Y(p.s).toFixed(1)}` : `M${X(p.d).toFixed(1)} ${Y(p.s).toFixed(1)}`; }); return q; };
+    const last = M.L[M.L.length - 1], mk = [[0, '15 feb'], [14, '1 mrt'], [25, '12 mrt: 18!'], [45, '1 apr'], [75, '1 mei']], N = [[/^Zorgtoeslag/, p => '+ ' + p.n], [/^Jas/, () => 'jas'], [/lukt niet/, () => 'premie lukt niet'], [/^Ziekenhuis/, p => (p.n < -100 ? 'ziekenhuis' : 'deel 1')], [/blijft liggen/, () => 'rekening open']];
+    const lab = M.L.map(p => [p, N.find(([r]) => r.test(p.txt))]).filter(x => x[1]), eind = door && door.L[door.L.length - 1];
+    return `<svg class="kg-lijn" viewBox="0 0 ${W} ${H}" role="img" aria-label="Geld op de rekening van Noa: nu ${esc(eur(last.s))}${eind ? `, op 1 april ${esc(eur(eind.s))}` : ''}"><rect class="rood" x="44" width="${W - 64}" y="${Y(0)}" height="${Y(lo) - Y(0)}"/><line class="nul" x1="44" x2="${W - 20}" y1="${Y(0)}" y2="${Y(0)}"/><text class="as" x="40" y="${Y(0) + 4}" text-anchor="end">€ 0</text><text class="as" x="40" y="${Y(500) + 4}" text-anchor="end">500</text>
+      ${mk.map(([d, t]) => `<line class="tk" x1="${X(d)}" x2="${X(d)}" y1="8" y2="${H - 28}"/><text class="as${d === 25 ? ' j' : ''}" x="${X(d) + (d === 75 ? 8 : 0)}" y="${H - 8}" text-anchor="${d === 75 ? 'end' : d ? 'middle' : 'start'}">${t}</text>`).join('')}
+      ${eind ? `<path class="ld" d="${pad([last].concat(door.L.slice(M.L.length)))}"/><circle class="nd" cx="${X(eind.d)}" cy="${Y(eind.s)}" r="6"/><text class="lb d" x="${X(eind.d) + 12}" y="${Y(eind.s) + 5}">1 april: ${esc(eur(eind.s))}</text>` : ''}
+      <path class="lp" d="${pad(M.L)}" pathLength="100"/>${lab.map(([p, n], i) => `<circle class="${p.n > 0 ? 'plus' : p.fout ? 'fout' : 'min'}" cx="${X(p.d)}" cy="${Y(p.s)}" r="6"/><text class="lb" x="${X(p.d)}" y="${p.n > 0 || i % 2 ? Y(p.s) - 13 : Y(p.s) + 23}" text-anchor="middle">${esc(n[1](p))}</text>`).join('')}<circle class="nu" cx="${X(last.d)}" cy="${Y(last.s)}" r="8"/></svg>`;
   }
 
   // ----- Noa: eigen tekening, het gezicht volgt de stress (0 rustig tot 5 hoog) -----
@@ -74,12 +76,17 @@ window.KG = (() => {
     if (sc.k === 'kalender2') art = `<div class="kals" aria-hidden="true">${kal('februari', 0, 28, { 15: 'ring', 22: 'dun', 26: 'vol' })}<span class="kpijl">→</span>${kal('maart', 0, 31, { 12: 'ring', 20: 'groen' })}</div><p class="sc-leg" aria-hidden="true"><span class="vol">26</span> aangevraagd <span class="groen">20</span> + € 140</p>`;
     if (sc.k === 'bedrag') return `<section class="sc sc-bedrag${sc.y ? ' y' : ''}"><p class="sc-kick">${esc(sc.h)}</p><p class="sc-n">${esc(sc.n)}</p>${x}</section>`;
     if (sc.k === 'stappen') art = `<ol class="sc-st">${sc.rij.map(([n, a, b], i) => `<li class="d${i}"><span>${esc(n)}</span><b>${esc(a)}</b><small>${esc(b)}</small></li>`).join('')}</ol>`;
-    if (sc.k === 'mee') art = `<ul class="sc-mee">${sc.rij.map((r, i) => `<li class="d${i}">${esc(r)}</li>`).join('')}</ul>`;
+    if (sc.k === 'mee') art = `<ul class="sc-ml">${sc.rij.map((r, i) => `<li class="d${i}">${esc(r)}</li>`).join('')}</ul>`;
     if (sc.k === 'staven') art = `<div class="sc-stv" aria-hidden="true">${[[20000, '€ 20.000'], [30000, '€ 30.000'], [34000, '€ 34.000'], [38000, '€ 38.000'], [42000, '€ 42.000'], [44000, '€ 44.000']].map(([v, l], i) => { const t = K.toeslag(v); return `<div class="d${i}"><b>€ ${t}</b><svg viewBox="0 0 10 150" preserveAspectRatio="none"><rect x="0" y="${150 - Math.max(2, t)}" width="10" height="${Math.max(2, t)}" rx="1"/></svg><small>${l}</small></div>`; }).join('')}</div>`;
     if (sc.k === 'tweedeur') art = `<div class="sc-2">${[['n', sc.l], ['j', sc.r]].map(([c, r], i) => `<div class="${c} d${i}"><b>${esc(r[0])}</b><small>${esc(r[1])}</small><em>${esc(r[2])}</em></div>`).join('')}</div>`;
     if (sc.k === 'nep') return `<section class="sc sc-nep"><h1>${esc(sc.h)}</h1><div class="sc-tel"><span class="oef">Oefening: dit is nep</span><p>${esc(sc.x)}</p></div></section>`;
+    if (sc.k === 'vooraf') art = `<div class="sc-pad" aria-hidden="true"><span class="d0"><b>€ 140</b>elke maand</span><i>→</i><span class="d1"><b>na het jaar</b>klopt het wel?</span></div>`;
+    if (sc.k === 'schat') art = `<div class="sc-stv twee" aria-hidden="true">${[['geschat', 29000, 90, ''], ['echt', 36000, 128, 'e']].map(([l, v, h, c], i) => `<div class="d${i}"><b>${eur(v)}</b><svg viewBox="0 0 10 150" preserveAspectRatio="none"><rect class="${c}" x="0" y="${150 - h}" width="10" height="${h}" rx="1"/></svg><small>${l}</small></div>`).join('')}</div>`;
+    if (sc.k === 'potje') art = `<div class="sc-pad" aria-hidden="true"><span class="d0 g"><b>+ € 140</b>zorgtoeslag</span><i>→</i><span class="d1 p"><b>premie</b>1 april</span></div>`;
+    if (sc.k === 'delen') art = `<div class="sc-del" aria-hidden="true"><s>€ 280</s>${[0, 1, 2, 3].map(i => `<b class="d${i}">€ 70</b>`).join('')}</div>`;
+    if (sc.k === 'nooit') art = `<div class="sc-nooit" aria-hidden="true"><span class="d0"><b>www. ...</b></span><span class="d1"><svg viewBox="0 0 9 9"><path d="M0 0h3v3H0zM6 0h3v3H6zM0 6h3v3H0zM4 1h1v2H4zM4 4h2v1H4zM7 4h2v2H7zM4 6h1v3H4zM6 7h2v2H6z" fill="#10262f"/></svg></span></div>`;
     if (sc.k === 'val') art = `<svg class="sc-fiets" viewBox="0 0 260 130" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><g class="fk"><circle cx="62" cy="86" r="34"/><circle cx="184" cy="86" r="34"/><path d="M62 86l34-48h58l30 48M96 38l28 48H62M124 86l30-48M88 30h18M154 38l-6-18h18"/></g></g><path d="M20 124h220" stroke="#f2b43c" stroke-width="5" stroke-linecap="round"/></svg>`;
-    return `<section class="sc sc-${sc.k}">${sc.k === 'tekst' ? '' : art && sc.k !== 'mee' && sc.k !== 'stappen' && sc.k !== 'staven' && sc.k !== 'tweedeur' ? art : ''}${h}${['mee', 'stappen', 'staven', 'tweedeur'].includes(sc.k) ? art : ''}${x}</section>`;
+    const onder = ['mee', 'stappen', 'staven', 'tweedeur'].includes(sc.k); return `<section class="sc sc-${sc.k}">${onder ? '' : art}${h}${onder ? art : ''}${x}</section>`;
   }
   return { esc, RM, mmss, eur, G, ac, SFX, muziek, stil, code, zoek, SLOT, maand, lijn, noa, stressHtml, scene };
 })();
