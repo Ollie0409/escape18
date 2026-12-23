@@ -1,0 +1,122 @@
+# Zet de live-modus (relay plus pagina's) op workers.dev als testomgeving (staging), PLAN v3 5.5 en 8.1. Alleen de bouwbranch.
+#
+# Start: een push naar claude/wedstrijdmodus die relay/STAGING.md wijzigt. Zonder de twee geheimen doet hij niets en slaagt hij.
+# Geheimen (Olivier zet ze zelf in GitHub, Settings, Secrets and variables, Actions; nooit in een chat of in de repo):
+#   CLOUDFLARE_API_TOKEN  Cloudflare-token met Workers Scripts: Edit, Account Settings: Read, Account Analytics: Read
+#   E18_PROEF_SLEUTEL     testsleutel van minstens 16 tekens; alleen daarmee start een klas vóór 26 februari 2027
+# OPENBAAR blijft "uit": niemand kan zonder die sleutel een klas maken. Er gaat niets naar main of naar de pilotsite.
+name: relay-staging
+
+on:
+  push:
+    branches: ['claude/wedstrijdmodus']
+    paths: ['relay/STAGING.md']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: relay-staging
+  cancel-in-progress: false
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+  API: https://api.cloudflare.com/client/v4
+
+defaults:
+  run:
+    shell: bash
+    working-directory: relay
+
+jobs:
+  staging:
+    name: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Zijn de geheimen er?
+        id: klaar
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PROEF: ${{ secrets.E18_PROEF_SLEUTEL }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::notice title=Nog niets gedaan::CLOUDFLARE_API_TOKEN ontbreekt."; echo "ja=nee" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${#PROEF}" -lt 16 ]; then echo "::error title=Testsleutel::E18_PROEF_SLEUTEL ontbreekt of is korter dan 16 tekens."; exit 1; fi
+          echo "ja=ja" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.klaar.outputs.ja == 'ja'
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        if: steps.klaar.outputs.ja == 'ja'
+        with:
+          python-version: '3.12'
+
+      # Installeren, controleren en bundelen gebeurt zonder token in de omgeving.
+      - name: Installeren, controleren en bundelen
+        if: steps.klaar.outputs.ja == 'ja'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run s1
+          node lescheck.mjs
+          node bundle.mjs
+          python3 ../tools/pilotpoort.py --bundle dist/site
+
+      - name: Account en workers.dev-naam
+        if: steps.klaar.outputs.ja == 'ja'
+        id: account
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          cf() { curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' "$@"; }
+          cf "$API/accounts?per_page=50" > /tmp/accounts.json
+          n=$(jq '.result | length' /tmp/accounts.json)
+          if [ "$n" != "1" ]; then echo "::error title=Account::De token ziet $n accounts in plaats van 1. Kies bij Account Resources precies een account."; jq -c '.errors' /tmp/accounts.json; exit 1; fi
+          id=$(jq -r '.result[0].id' /tmp/accounts.json); echo "::add-mask::$id"; echo "CLOUDFLARE_ACCOUNT_ID=$id" >> "$GITHUB_ENV"
+          naam=$(cf "$API/accounts/$id/workers/subdomain" | jq -r '.result.subdomain // empty')
+          if [ -z "$naam" ]; then
+            for probeer in escape18 escape18-les escape18-live; do
+              naam=$(cf -X PUT "$API/accounts/$id/workers/subdomain" --data "{\"subdomain\":\"$probeer\"}" | jq -r 'if .success then .result.subdomain else empty end')
+              [ -n "$naam" ] && break
+            done
+          fi
+          if [ -z "$naam" ]; then echo "::error title=workers.dev::Geen workers.dev-naam. Open in het dashboard eenmaal Workers en kies daar een naam."; exit 1; fi
+          echo "adres=https://escape18-relay.$naam.workers.dev" >> "$GITHUB_OUTPUT"
+
+      - name: Online zetten
+        if: steps.klaar.outputs.ja == 'ja'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler deploy
+
+      # CODE_GEHEIM wordt eenmaal gemaakt en daarna nooit gewijzigd of getoond; de testsleutel volgt altijd GitHub.
+      - name: Geheimen van de Worker
+        if: steps.klaar.outputs.ja == 'ja'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PROEF: ${{ secrets.E18_PROEF_SLEUTEL }}
+        run: |
+          printf '%s' "$PROEF" | npx wrangler secret put PROEF_SLEUTEL
+          if ! npx wrangler secret list | grep -q '"CODE_GEHEIM"'; then
+            node -e "process.stdout.write(require('crypto').randomBytes(24).toString('base64url'))" | npx wrangler secret put CODE_GEHEIM
+          fi
+
+      - name: Rooktest
+        if: steps.klaar.outputs.ja == 'ja'
+        env:
+          PROEF_SLEUTEL: ${{ secrets.E18_PROEF_SLEUTEL }}
+          ADRES: ${{ steps.account.outputs.adres }}
+        run: |
+          for i in $(seq 1 24); do curl -fsS "$ADRES/api/netwerktest" 2>/dev/null | grep -q '"ok":true' && break; sleep 5; done
+          curl -fsS "$ADRES/api/netwerktest" | grep -q '"ok":true'
+          for pad in route-18/ platform/; do c=$(curl -s -o /dev/null -w '%{http_code}' "$ADRES/$pad"); [ "$c" = 404 ] || { echo "::error::$pad geeft $c, verwacht 404"; exit 1; }; done
+          c=$(curl -s -o /dev/null -w '%{http_code}' "$ADRES/live/netwerktest/"); [ "$c" = 200 ] || { echo "::error::netwerktest geeft $c"; exit 1; }
+          sleep 10
+          node smoke.mjs "$ADRES" || { sleep 30; node smoke.mjs "$ADRES"; }
+          echo "::notice title=Staging staat klaar::$ADRES/live/docent/?wedstrijd=1"

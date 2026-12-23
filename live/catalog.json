@@ -60,39 +60,39 @@
    "product": "escape18-verzekerd",
    "rooms": [
     {
-     "id": "moet",
+     "id": "z1-moet",
      "title": "Moet of mag?",
      "questions": [
-      "verplicht",
-      "wa",
-      "inboedel"
+      "z1a-tafel",
+      "z1b-yara",
+      "z1c-lijstje"
      ]
     },
     {
-     "id": "polis",
+     "id": "z2-polis",
      "title": "Valt het onder de polis?",
      "questions": [
-      "betaalt",
-      "daan",
-      "scooter"
+      "z2a-kaartjes",
+      "z2b-daan",
+      "z2c-samenvatting"
      ]
     },
     {
-     "id": "risico",
-     "title": "Eigen risico rekenen",
-     "questions": [
-      "wadlicht",
-      "vrijwillig",
-      "verwacht"
-     ]
-    },
-    {
-     "id": "melden",
+     "id": "z3-melden",
      "title": "Schade melden",
      "questions": [
-      "termijn",
-      "bewijs",
-      "eerlijk"
+      "z3a-termijn",
+      "z3b-bewijs",
+      "z3c-uitkering"
+     ]
+    },
+    {
+     "id": "z4-risico",
+     "title": "Eigen risico rekenen",
+     "questions": [
+      "z4r-rijen",
+      "z4a-wadlicht",
+      "z4b-vrijwillig"
      ]
     }
    ],
