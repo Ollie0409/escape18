@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-i4IUnrL8b71dGBZ3pZd6+WqO1qTJWRAihFp/i/Og8Ic=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-qPSbl6rkBBs3uYwujOdJnNvabt+uKRsMi3FJFA1Mg1A=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1100,7 +1100,7 @@ html.v13 .esc-qv .vl-pin{font-size:15px}
 .cy-sumh{margin:0;font:600 13px/1.3 var(--mono);letter-spacing:.08em;color:var(--muted)}.cy-sum{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .cy-sum li{display:grid;grid-template-columns:minmax(80px,120px) minmax(0,1fr);gap:4px 12px;align-items:baseline}.cy-sum li.gap{margin-top:8px;padding-top:10px;border-top:2px dashed var(--line)}
 .cy-sum b{font:800 18px/1.2 var(--display);color:var(--teal)}.cy-sum small{display:block;font-weight:600;color:var(--muted)}
-.cy-tg{display:inline-block;margin:0 4px 4px 0;padding:3px 10px;border-radius:8px;background:var(--teal);color:#fff;font-weight:800}.cy-tg.alt{background:var(--sun);color:var(--sun-ink)}
+.cy-tg{display:inline-block;margin:0 4px 4px 0;padding:3px 10px;border-radius:8px;background:var(--teal);color:var(--teal-ink);font-weight:800}.cy-tg.alt{background:var(--sun);color:var(--sun-ink)}
 .cy-tcard{border:2px solid var(--sun)}
 @media (max-width:640px){.cy-top{padding:8px 10px;gap:6px 10px}.cy-lk{width:26px;height:30px}.cy-lk svg{width:18px;height:18px}.cy-clock b{font-size:19px}.cy-top .cy-peekb small{display:none}.cy-mis,.cy-watch{padding:14px 12px}.cy-bub{max-width:94%}.cy-sum li{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.cy-lockbig svg .sh{transition:none}}
