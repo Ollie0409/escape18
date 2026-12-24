@@ -91,8 +91,8 @@
  },
  "huurder-rechten": {
   "engine": "huurder-rechten.html.tpl",
-  "build": "huurder-rechten-20261224-c5d9f37-e4171cf",
-  "data_sha1": "c5d9f37f2840b3df6dc351367bea554d22deb75f",
+  "build": "huurder-rechten-20261224-75c9372-e4171cf",
+  "data_sha1": "75c9372abc44d3da9e02e7340f79e96d377ef74d",
   "engine_sha1": "4171cf3cb71bc499ed62225ee3b21b88d6200f06"
  },
  "je-eerste-contract": {
