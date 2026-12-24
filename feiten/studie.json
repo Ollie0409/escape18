@@ -158,7 +158,7 @@
       "id": "ov-schuld-eerste-maand",
       "thema": "studie",
       "titel": "Ov-schuld in de eerste maand",
-      "zin": "Reis je door zonder recht? Dan is je ov-schuld in de 1e maand € 96,09 per halve maand.",
+      "zin": "Reis je door zonder recht? Dan is je ov-schuld in 2026 in de 1e maand € 96,09 per halve maand.",
       "waarde": 96.09,
       "eenheid": "euro per halve maand",
       "geldig_van": "2026-01-01",
@@ -184,7 +184,7 @@
       "id": "ov-schuld-daarna",
       "thema": "studie",
       "titel": "Ov-schuld na de eerste maand",
-      "zin": "Reis je daarna nog door? Dan is je ov-schuld € 192,21 per halve maand.",
+      "zin": "Reis je daarna nog door? Dan is je ov-schuld in 2026 € 192,21 per halve maand.",
       "waarde": 192.21,
       "eenheid": "euro per halve maand",
       "geldig_van": "2026-01-01",
@@ -282,7 +282,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["diploma binnen {getal} jaar", "binnen {getal} jaar (?:een|je|uw|het) diploma", "diploma within {getal} years", "within {getal} years"]},
       "gebruikt": [
-        {"bestand": "docenten/leerdoelenkaart-studiefinanciering.html", "velden": ["regel 41"]},
+        {"bestand": "docenten/leerdoelenkaart-studiefinanciering.html", "velden": ["regel 42"]},
         {"bestand": "les/studiefinanciering-mbo.html", "velden": ["regel 61"]},
         {"bestand": "les/studiefinanciering.html", "velden": ["regel 64"]},
         {"bestand": "route-18-cycli/bord-data.js", "velden": ["regel 317"]},
@@ -315,7 +315,7 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?P<w>kwartaal na(?: je 18e verjaardag| je verjaardag|dat je 18 wordt))", "(?P<w>kwartaal waarin je 18 wordt)", "eerste dag van het (?P<w>kwartaal na)"], "ook_goed": ["kwartaal na je verjaardag", "kwartaal nadat je 18 wordt", "kwartaal waarin je 18 wordt", "kwartaal na"]},
       "gebruikt": [
-        {"bestand": "18-check.html", "velden": ["regel 164", "regel 166", "regel 381", "regel 386"]},
+        {"bestand": "18-check.html", "velden": ["regel 165", "regel 167", "regel 383", "regel 388"]},
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__studiefinanciering-mbo.json", "velden": ["rooms[0].teacherDetail", "rooms[0].teacherNote"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering-mbo.json", "velden": ["rooms[0].teacherDetail", "rooms[0].teacherNote"]}
       ],

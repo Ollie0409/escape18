@@ -54,7 +54,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["Juridisch Loket(?: \\(| |, |: )?(?:juridischloket\\.nl, )?{tel}"]},
       "gebruikt": [
-        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 262"]},
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 263"]},
         {"bestand": "tools/klopt-mijn-loon-docent.html", "velden": ["regel 53"]},
         {"bestand": "tools/lesfabriek/src/lesdata/en__rekening-blijft-liggen.json", "velden": ["rooms[3].teacherDetail", "rooms[3].teacherNote", "teacher.faq[10].a"]},
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["rooms[3].teacherDetail", "rooms[3].teacherNote", "teacher.faq[10].a"]},
@@ -102,7 +102,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["Arbeidsinspectie(?: \\(| |: )?{tel}"]},
       "gebruikt": [
-        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 263"]},
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 264"]},
         {"bestand": "tools/klopt-mijn-loon-docent.html", "velden": ["regel 53"]}
       ]
     }

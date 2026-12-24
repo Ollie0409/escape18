@@ -17,7 +17,7 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?:stemmen|verkiezing\\w*|stemdag){..}(?:op |is )(?:woensdag )?{datum}(?: 2027)?", "op (?:woensdag )?{datum} 2027 (?:stemmen|zijn er)", "(?:vote|election)s?{..}on (?:wednesday )?{datum}"], "ook_goed": ["3 maart", "1 februari", "16 maart", "29 maart"]},
       "gebruikt": [
-        {"bestand": "18-check.html", "velden": ["regel 418", "regel 419"]},
+        {"bestand": "18-check.html", "velden": ["regel 420", "regel 421"]},
         {"bestand": "les/je-eerste-stem.html", "velden": ["regel 69"]},
         {"bestand": "tools/lesfabriek/src/lesdata/je-eerste-stem.json", "velden": ["check.A[1].prompt", "check.B[1].prompt", "rooms[0].clue", "rooms[0].teacherDetail", "rooms[1].clue", "rooms[1].teacherDetail", "rooms[2].teacherDetail", "teacher.mbo.ask"]}
       ],

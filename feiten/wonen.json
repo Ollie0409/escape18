@@ -34,7 +34,7 @@
       "eenheid": "euro per maand",
       "geldig_van": "2027-01-01",
       "geldig_tot": "2027-12-31",
-      "voor_wie": "Huurders van 21 jaar en ouder in een zelfstandige woning. Ook jongere huurders met een kind in huis of met een handicap.",
+      "voor_wie": "Huishoudens in een zelfstandige woning waarin iemand 21 jaar of ouder is. Ook jongere huurders met een kind in huis of met een handicap.",
       "bron": {"naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag"},
       "citaat": "deel van de huur boven € 959,71 krijgt u in 2027 geen huurtoeslag",
       "gelezen": "2026-12-23",
@@ -67,7 +67,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["jongeren tot {getal} jaar", "van 23 naar {getal} jaar", "jonger dan {getal}(?: jaar)?{..}huurtoeslag"], "context": "huurtoeslag"},
       "gebruikt": [
-        {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["rooms[3].teacherDetail", "teacher.faq[5].a", "teacher.faq[6].a"]}
+        {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["rooms[3].teacherDetail"]}
       ],
       "eerder": [
         {"waarde": 23, "van": "2025-01-01", "tot": "2025-12-31", "citaat": "In 2025 is deze leeftijdsgrens nog tot 23 jaar.", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026"}

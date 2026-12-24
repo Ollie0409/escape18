@@ -125,7 +125,7 @@
         {"bestand": "gereedschap/loonstrook.html", "velden": ["regel 64", "regel 100"]},
         {"bestand": "gereedschap/loonstrook.js", "velden": ["regel 14", "regel 15"]},
         {"bestand": "jaarwissel-2027/index.html", "velden": ["regel 231", "regel 232", "regel 265", "regel 280"]},
-        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 237", "regel 291"]},
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 237", "regel 293"]},
         {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan-mbo.json", "velden": ["rooms[1].docs.tabel.rows[3][2]", "rooms[1].questions[0].explain", "rooms[1].questions[0].options[1][1]", "rooms[1].questions[1].explain", "rooms[1].teacherDetail", "teacher.answers.rows[4][2]", "teacher.answers.rows[5][3]"]},
         {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan.json", "velden": ["check.A[1].prompt", "rooms[1].docs.tabel2027.rows[3][2]", "rooms[1].docs.tabel.rows[3][2]", "rooms[1].questions[0].options[0][1]", "rooms[1].teacherNote"]},
         {"bestand": "tools/lesfabriek/src/lesdata/en__eerste-bijbaan.json", "velden": ["check.A[1].prompt", "rooms[1].docs.tabel2027.rows[3][2]", "rooms[1].docs.tabel.rows[3][2]", "rooms[1].questions[0].options[0][1]", "rooms[1].teacherNote"]},
@@ -261,7 +261,7 @@
         {"bestand": "gereedschap/loonstrook.js", "velden": ["regel 21"]},
         {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1101", "regel 1103", "regel 1104", "regel 1106", "regel 1107", "regel 1887"]},
         {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1100", "regel 1102", "regel 1103", "regel 1105", "regel 1106"]},
-        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 257"]},
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 258"]},
         {"bestand": "tools/klopt-mijn-loon-werkblad.html", "velden": ["regel 52"]},
         {"bestand": "tools/lesfabriek/src/lesdata/werk-rechten.json", "velden": ["rooms[1].rules.lines[1][1]"]}
       ],
@@ -285,7 +285,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["loon(?: of vakantiegeld)? kun je (?:nog )?tot {getal} jaar", "(?:unpaid|too little) (?:wages|pay){..}{getal} years", "loon{..}{getal} jaar (?:terug|later|opeisen)"]},
       "gebruikt": [
-        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 195", "regel 264"]},
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 195", "regel 265"]},
         {"bestand": "tools/klopt-mijn-loon-docent.html", "velden": ["regel 53"]},
         {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan-mbo.json", "velden": ["rooms[1].teacherDetail"]},
         {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan.json", "velden": ["rooms[1].questions[3].explain"]},

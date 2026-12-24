@@ -17,7 +17,7 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?:die )?brief geeft je {getal} dagen", "je krijgt dan {getal} dagen om de rekening", "aanmaning met een termijn van {getal} dagen", "{getal}-dagenbrief", "{getal}-day letter", "letter gives you {getal} days"], "context": "aanmaning|14-dagenbrief|incassokosten|14-day letter|collection"},
       "gebruikt": [
-        {"bestand": "docenten/leerdoelenkaart-rekening-blijft-liggen.html", "velden": ["regel 41"]},
+        {"bestand": "docenten/leerdoelenkaart-rekening-blijft-liggen.html", "velden": ["regel 42"]},
         {"bestand": "en/lessons.html", "velden": ["regel 54", "regel 55"]},
         {"bestand": "gereedschap/begrippen.html", "velden": ["regel 55"]},
         {"bestand": "index.html", "velden": ["regel 179", "regel 450"]},
@@ -97,8 +97,9 @@
       "gelezen": "2026-12-23",
       "volgende_check": "2027-06-15",
       "risico": "midden",
-      "zoek": {"patronen": ["(?:wettelijke? )?maximum(?: is| van)?(?: sinds 1 januari 2026)? (?:dat )?{procent}", "sinds 1 januari 2026 is dat {procent}", "wettelijke maximum \\({procent}"]},
+      "zoek": {"patronen": ["(?:wettelijke? )?maximum(?: is| van)?(?: sinds 1 januari 2026)? (?:dat )?{procent}", "sinds 1 januari 2026 is dat {procent}", "wettelijke maximum \\({procent}", "in 2026, {procent} vanaf 1 januari 2027", "vanaf 1 januari 2027 is het {procent}"], "context": "maxim|krediet|lening"},
       "gebruikt": [
+        {"bestand": "les/lenen-en-rood-staan.html", "velden": ["regel 69"]},
         {"bestand": "tools/lesfabriek/src/lesdata/lenen-en-rood-staan.json", "velden": ["rooms[0].teacherDetail", "rooms[1].teacherDetail", "teacher.faq[1].a", "teacher.faq[2].a"]}
       ],
       "eerder": [
@@ -169,7 +170,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["{getal} dagen bedenktijd", "bedenktijd van {getal} dagen", "bedenktijd:? {getal} dagen", "{getal}[- ]days? (?:cooling-off|withdrawal|reflection)"]},
       "gebruikt": [
-        {"bestand": "docenten/leerdoelenkaart-kopen-onder-druk.html", "velden": ["regel 41"]},
+        {"bestand": "docenten/leerdoelenkaart-kopen-onder-druk.html", "velden": ["regel 42"]},
         {"bestand": "eerste-maand/index.html", "velden": ["regel 1099", "regel 1100"]},
         {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1100", "regel 1101"]},
         {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1099", "regel 1100"]},
