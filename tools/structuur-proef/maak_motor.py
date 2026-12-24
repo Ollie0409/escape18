@@ -37,6 +37,7 @@ HAKEN = [
     ("    if (S.run && S.run.t0 && ESCAPE_VIEWS.includes(S.view)) {", "    if (S.run && S.run.t0 && ESCAPE_VIEWS.includes(S.view) && !CY) {"),
     ("const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), LIMIT_MIN * 60 - (r.kastSec || 0)));",
      "const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), (CY ? (cyBossStop() - r.t0) / 1000 : LIMIT_MIN * 60) - (r.kastSec || 0))); // cycli: the boss stops with the board (cyBossStop)"),
+    ("again = (BS.deadline || classEndAt()) - now() >= 2 * bossSec('minSec', 30) * 1000;", "again = (BS.deadline || classEndAt()) - now() >= 2 * bossSec('minSec', 30) * 1000 + (CY ? 15000 : 0); // cycli: 15 s to decide, else the second play is refused right after the button"),
     ("const classEndAt = () => { const r = S.run; if (!r || !r.t0)", "const classEndAt = () => { const r = S.run; if (CY) return cyBossStop(); /* cycli: no uitloop, the board's plan; the first play still gets its whole start time */ if (!r || !r.t0)"),
     ("VORM.swipeInit(app, (v, card) => {", "VORM.swipeInit(app, (v, card) => { if (CY && S.view === 'mis') return cySwipe(v, card);"),
     ("VORM.lineInit(app, (row, bucket) => {", "VORM.lineInit(app, (row, bucket) => { if (CY && S.view === 'mis') return cyLineDrop(row, bucket);"),

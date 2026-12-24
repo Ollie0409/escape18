@@ -5100,7 +5100,7 @@
   "groei": {
    "_uitleg": "De leerwinst, open op het scherm na Verstuur. meer: de eindcheck is hoger dan de startcheck, of alles is goed. Is hij gelijk of lager, dan staat er wat het tweetal goed had (weet: per onderwerp, in de volgorde van de vragen; vorm A en B hebben dezelfde volgorde). nul: niets goed. Er gaat niets naar buiten.",
    "meer": "Start: {a} van {m} goed. Nu: {z} van {m} goed.",
-   "zeker": "Dit weten jullie nu zeker:",
+   "zeker": "Dit hadden jullie nu goed:",
    "weet": [
     "waar je heen kunt na je diploma",
     "tot wanneer je je aanmeldt",

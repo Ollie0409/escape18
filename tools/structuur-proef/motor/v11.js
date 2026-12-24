@@ -70,7 +70,8 @@
   const doeOpts = (k, opts, cur, small) => `<div class="cy-doeopts${small ? ' small' : ''}">${opts.map(([v, x]) => `<button type="button" class="cy-opt" data-doe="${k}" data-v="${esc(v)}"${cur == null ? '' : ` aria-pressed="${String(cur) === String(v)}"`}>${esc(x)}</button>`).join('')}</div>`;
   function doePicks(a) { // quick days, none after the own last day
     const td = v13Today(), f = doeInfo(a), last = f && f.kind === 'own' && !f.past ? f.when.dt : null, add = n => new Date(td.getFullYear(), td.getMonth(), td.getDate() + n), sat = (6 - td.getDay() + 7) % 7 || 7;
-    const D = [...new Set(a.state === 'dag' ? [0, sat, sat === 7 ? 3 : 7] : [1, sat, 7])].map(add), op = D.filter(d => !last || d <= last); // a next step is not for today
+    const D = [...new Set(a.state === 'dag' ? [0, sat, sat === 7 ? 3 : 7] : [1, sat, 7])].map(add), op = D.filter(d => !last || d <= last); // a next step is not for today,
+    if (last && op.length < 2 && !op.some(d => +d === +td)) op.unshift(add(0)); // except when the own last day is today or tomorrow
     return (op.length ? op : D).map(d => [v13Iso(d), +d === +td ? DOES.today : doeDay(d).txt.replace(/ \d{4}$/, '')]);
   }
   function doeBody(a) {
