@@ -20,7 +20,7 @@ export const PROFILES = {
   al18: { datum: '2026-10-01', wonen: 'thuis', nu: 'anders', daarna: 'werk', bijbaan: 'ja', digid: 'weetniet', zorg: 'weetniet', bank: 'ja',
     groups: { 1: ['digid', 'zorgverzekering', 'bank', 'aansprakelijkheid'], 2: ['zorgtoeslag', 'eigen-risico', 'minimumloon'], 3: ['stemmen', 'aangifte'] },
     parents: ['ouders-kinderbijslag', 'ouders-zorgpremie', 'ouders-huurtoeslag'],
-    agenda: { minimumloon: '20270101', stemmen: '20270317', aangifte: '20270301', 'ouders-kinderbijslag': '20270101' } }
+    agenda: { minimumloon: '20270101', stemmen: '20270317', aangifte: '20270301' } }  // born on the first day of a quarter: kinderbijslag stopped on 1 October 2026 itself (AKW art. 7)
 };
 
 export async function openCheck(page, query = '') {

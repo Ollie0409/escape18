@@ -83,6 +83,15 @@ test('18-check: december profile votes on 17 March 2027, mbo studiefinanciering 
   await expect(page.locator('li[data-id="minimumloon"], li[data-id="aangifte"], li[data-id="zorgverzekering"]')).toHaveCount(0);
 });
 
+test('18-check: turning 18 on the first day of a quarter starts mbo studiefinanciering and ends kinderbijslag on that day', async ({ page }) => {
+  // DUO: "Wordt u 18 op 1 januari, 1 april, 1 juli of 1 oktober? Dan start uw recht op studiefinanciering op uw verjaardag."
+  await makeList(page, { ...PROFILES.december, datum: '2027-04-01' });
+  const t = id => page.locator(`li[data-id="${id}"]`).innerText();
+  expect(await t('studiefinanciering-mbo')).toContain('1 april 2027, je verjaardag');
+  expect(await t('studiefinanciering-mbo')).not.toContain('1 juli 2027');
+  expect(await t('ouders-kinderbijslag')).toContain('vanaf de 18e verjaardag, 1 april 2027');
+});
+
 test('18-check: someone who is already 18 gets "Nu regelen" and an immediate premium date', async ({ page }) => {
   await makeList(page, PROFILES.al18);
   await expect(page.locator('#ck-groups h3').first()).toHaveText('Nu regelen');
