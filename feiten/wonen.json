@@ -4,12 +4,12 @@
       "id": "huurtoeslag-huur-jong",
       "thema": "wonen",
       "titel": "Huurtoeslag: hoogste huur die meetelt, onder de 21",
-      "zin": "Is iedereen in huis jonger dan 21? Dan telt hoogstens € 517,14 huur mee voor huurtoeslag.",
+      "zin": "Is iedereen in huis jonger dan 21? Dan telt in 2027 hoogstens € 517,14 huur mee voor de huurtoeslag. Woont er een kind van jou, je partner of een huisgenoot in huis? Of heeft een van jullie een handicap? Dan telt hoogstens € 959,71 mee.",
       "waarde": 517.14,
       "eenheid": "euro per maand",
       "geldig_van": "2027-01-01",
       "geldig_tot": "2027-12-31",
-      "voor_wie": "Huurders van 18 tot 21 jaar met een eigen woning. Voor een kamer krijg je meestal geen huurtoeslag.",
+      "voor_wie": "Huurders van 18 tot 21 jaar met een eigen woning, zonder kind in huis en zonder handicap. Voor een kamer krijg je meestal geen huurtoeslag.",
       "bron": {"naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag"},
       "citaat": "jonger is dan 21 jaar, is dit bedrag € 517,14",
       "gelezen": "2026-12-23",
@@ -22,18 +22,19 @@
       ],
       "eerder": [
         {"waarde": 498.2, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "In 2026 was dat € 498,20.", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag"}
-      ]
+      ],
+      "uitzondering": {"naam": "Wet op de huurtoeslag, artikel 13", "url": "https://wetten.overheid.nl/BWBR0008659/2026-01-01", "citaat": "de huurder, diens partner of een van de medebewoners 21 jaar of ouder is, dan wel de woning deelt met een kind of pleegkind van de huurder, diens partner of een medebewoner of (...) de huurder, diens partner of de medebewoner jonger dan 21 jaar is, en een handicap heeft"}
     },
     {
       "id": "huurtoeslag-huur",
       "thema": "wonen",
       "titel": "Huurtoeslag: hoogste huur die meetelt",
-      "zin": "Voor huurtoeslag telt hoogstens € 959,71 huur mee.",
+      "zin": "Voor de huurtoeslag telt in 2027 hoogstens € 959,71 huur per maand mee.",
       "waarde": 959.71,
       "eenheid": "euro per maand",
       "geldig_van": "2027-01-01",
       "geldig_tot": "2027-12-31",
-      "voor_wie": "Huishoudens waarin iemand 21 jaar of ouder is.",
+      "voor_wie": "Huurders van 21 jaar en ouder in een zelfstandige woning. Ook jongere huurders met een kind in huis of met een handicap.",
       "bron": {"naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag"},
       "citaat": "deel van de huur boven € 959,71 krijgt u in 2027 geen huurtoeslag",
       "gelezen": "2026-12-23",
@@ -46,13 +47,14 @@
       ],
       "eerder": [
         {"waarde": 932.93, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "In 2026 was dat € 932,93.", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag"}
-      ]
+      ],
+      "uitzondering": {"naam": "Wet op de huurtoeslag, artikel 13", "url": "https://wetten.overheid.nl/BWBR0008659/2026-01-01", "citaat": "de huurder, diens partner of een van de medebewoners 21 jaar of ouder is, dan wel de woning deelt met een kind of pleegkind van de huurder, diens partner of een medebewoner of (...) de huurder, diens partner of de medebewoner jonger dan 21 jaar is, en een handicap heeft"}
     },
     {
       "id": "huurtoeslag-leeftijd",
       "thema": "wonen",
       "titel": "Huurtoeslag: grens voor jongeren",
-      "zin": "Tot 21 jaar geldt bij huurtoeslag een lagere huur die meetelt.",
+      "zin": "Voor huurders tot 21 jaar telt bij de huurtoeslag minder huur mee. Dat geldt niet als er een kind in huis woont of als je een handicap hebt.",
       "waarde": 21,
       "eenheid": "jaar",
       "geldig_van": "2026-01-01",
@@ -69,13 +71,14 @@
       ],
       "eerder": [
         {"waarde": 23, "van": "2025-01-01", "tot": "2025-12-31", "citaat": "In 2025 is deze leeftijdsgrens nog tot 23 jaar.", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026"}
-      ]
+      ],
+      "uitzondering": {"naam": "Wet op de huurtoeslag, artikel 13", "url": "https://wetten.overheid.nl/BWBR0008659/2026-01-01", "citaat": "de huurder, diens partner of een van de medebewoners 21 jaar of ouder is, dan wel de woning deelt met een kind of pleegkind van de huurder, diens partner of een medebewoner of (...) de huurder, diens partner of de medebewoner jonger dan 21 jaar is, en een handicap heeft"}
     },
     {
       "id": "toeslag-achteraf",
       "thema": "wonen",
       "titel": "Toeslag achteraf aanvragen",
-      "zin": "Zorgtoeslag of huurtoeslag over 2026 kun je nog aanvragen tot en met 31 december 2027.",
+      "zin": "Zorgtoeslag of huurtoeslag over 2026 kun je aanvragen tot en met 31 december 2027. Met uitstel voor de aangifte kan het langer.",
       "waarde": "31 december",
       "eenheid": "datum",
       "geldig_van": "2027-01-01",
@@ -91,7 +94,9 @@
         {"bestand": "tools/lesfabriek/src/lesdata/en__eerste-bijbaan.json", "velden": ["rooms[1].docs.tabel.note"]},
         {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["rooms[3].teacherDetail"]},
         {"bestand": "tools/lesfabriek/src/lesdata/zorgpremie-achterstand.json", "velden": ["rooms[0].teacherDetail"]}
-      ]
+      ],
+      "letop": "Had je deze toeslag al en zette je hem stop? Dan kan het ook later nog. Je vraagt het dan met een brief.",
+      "uitzondering": {"naam": "Dienst Toeslagen, Tot wanneer kan ik toeslag aanvragen?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen", "citaat": "Want u kunt dan nog zorgtoeslag, huurtoeslag en kindgebonden budget aanvragen tot de datum waarop het uitstel afloopt. Dat kan uitstel zijn voor uw aangifte of voor de aangifte van uw toeslagpartner. Huurtoeslag kunt u ook aanvragen zolang een medebewoner nog uitstel heeft."}
     },
     {
       "id": "borg-hoogte",
@@ -120,12 +125,12 @@
       "id": "borg-terug",
       "thema": "wonen",
       "titel": "Borg: wanneer terug?",
-      "zin": "Je krijgt je borg binnen 14 dagen na het einde van de huur terug.",
+      "zin": "Je krijgt je borg binnen 14 dagen na het einde van de huur terug. Gaan er kosten af, zoals schade of achterstand? Dan is het binnen 30 dagen.",
       "waarde": 14,
       "eenheid": "dagen",
       "geldig_van": "2023-07-01",
       "geldig_tot": null,
-      "voor_wie": "Huurders. Gaan er kosten af, zoals schade of achterstand? Dan is het binnen 30 dagen.",
+      "voor_wie": "Huurders.",
       "bron": {"naam": "Rijksoverheid, Waarborgsom bij huur", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom"},
       "citaat": "De verhuurder moet de waarborgsom binnen 14 dagen na het einde van de huur",
       "gelezen": "2026-12-23",
@@ -137,7 +142,8 @@
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__op-kamers.json", "velden": ["fast.a", "rooms[1].questions[2].explain", "rooms[1].questions[2].options[2][1]", "rooms[1].rules.lines[1][1]", "teacher.answers.rows[6][2]"]},
         {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["rooms[0].teacherDetail"]},
         {"bestand": "tools/lesfabriek/src/lesdata/op-kamers.json", "velden": ["fast.a", "rooms[1].questions[2].explain", "rooms[1].questions[2].options[2][1]", "rooms[1].rules.lines[1][1]", "teacher.answers.rows[6][2]"]}
-      ]
+      ],
+      "uitzondering": {"naam": "Burgerlijk Wetboek Boek 7, artikel 261b", "url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09", "citaat": "De verhuurder restitueert de waarborgsom binnen veertien dagen na beëindiging van de huurovereenkomst, tenzij: (...) sprake is van schade als bedoeld in artikel 218, in welk geval de verhuurder binnen dertig dagen na beëindiging van de huurovereenkomst het restant van de waarborgsom"}
     },
     {
       "id": "verhuizing-doorgeven",

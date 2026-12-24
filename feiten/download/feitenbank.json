@@ -9,7 +9,7 @@
    "id": "eigen-risico",
    "thema": "Zorgverzekering",
    "titel": "Verplicht eigen risico",
-   "zin": "Het verplicht eigen risico is € 400 per jaar.",
+   "zin": "Het verplichte eigen risico is in 2027 € 400 per jaar. Je betaalt het vanaf 18 jaar.",
    "waarde": 400,
    "eenheid": "euro per jaar",
    "geldig_van": "2027-01-01",
@@ -24,7 +24,10 @@
    "vorige_waarde": 385,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Rijksoverheid.nl noemt in de eerste zin nog het bedrag van 2026."
+   "let_op": "Rijksoverheid.nl noemt in de eerste zin nog het bedrag van 2026.",
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "eigen-risico-deel",
@@ -45,7 +48,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "zorgpremie-start",
@@ -66,7 +72,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": "Zorgtoeslag kan vanaf dezelfde dag. Die vraag je zelf aan."
+   "let_op": "Zorgtoeslag kan vanaf dezelfde dag. Die vraag je zelf aan.",
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "zorgverzekering-regelen",
@@ -87,7 +96,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "zorgtoeslag-hoogste",
@@ -108,13 +120,16 @@
    "vorige_waarde": 129,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "zorgtoeslag-inkomen",
    "thema": "Zorgverzekering",
    "titel": "Zorgtoeslag: hoogste inkomen",
-   "zin": "Zorgtoeslag kan tot een inkomen van € 43.017 per jaar als je geen toeslagpartner hebt.",
+   "zin": "Zorgtoeslag kan in 2027 tot een inkomen van € 43.017 per jaar als je geen toeslagpartner hebt.",
    "waarde": 43017,
    "eenheid": "euro per jaar",
    "geldig_van": "2027-01-01",
@@ -129,7 +144,10 @@
    "vorige_waarde": 40857,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "cak-premie",
@@ -150,7 +168,10 @@
    "vorige_waarde": 172.7,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Dit is 110% van de gemiddelde premie. Het kabinet wil de verhoging van 10% afschaffen. Wanneer is nog niet bekend."
+   "let_op": "Dit is 110% van de gemiddelde premie. Het kabinet wil de verhoging van 10% afschaffen. Wanneer is nog niet bekend.",
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "cak-achterstand",
@@ -171,13 +192,16 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Ben je het niet eens met de schuld en zeg je dat op tijd? Dan wacht je verzekeraar nog met aanmelden.",
+   "uitzondering_bron": "Zorgverzekeringswet, artikel 18c",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01",
+   "uitzondering_citaat": "De melding geschiedt niet: (...) in geval van tijdige betwisting als bedoeld in artikel 18b, eerste lid"
   },
   {
    "id": "minimumloon-15",
    "thema": "Werk en loon",
    "titel": "Minimumloon per uur, 15 jaar",
-   "zin": "Je bent 15 jaar. Dan verdien je minstens € 4,59 bruto per uur.",
+   "zin": "Ben je 15? Dan verdien je vanaf 1 januari 2027 minstens € 4,59 bruto per uur.",
    "waarde": 4.59,
    "eenheid": "euro per uur",
    "geldig_van": "2027-01-01",
@@ -192,13 +216,16 @@
    "vorige_waarde": 4.5,
    "vorige_van": "2026-07-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+   "uitzondering_bron": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA",
+   "uitzondering_url": "https://www.uwv.nl/nl/loondispensatie",
+   "uitzondering_citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."
   },
   {
    "id": "minimumloon-16",
    "thema": "Werk en loon",
    "titel": "Minimumloon per uur, 16 jaar",
-   "zin": "Je bent 16 jaar. Dan verdien je minstens € 6,12 bruto per uur.",
+   "zin": "Ben je 16? Dan verdien je vanaf 1 januari 2027 minstens € 6,12 bruto per uur.",
    "waarde": 6.12,
    "eenheid": "euro per uur",
    "geldig_van": "2027-01-01",
@@ -213,13 +240,16 @@
    "vorige_waarde": 5.17,
    "vorige_van": "2026-07-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+   "uitzondering_bron": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA",
+   "uitzondering_url": "https://www.uwv.nl/nl/loondispensatie",
+   "uitzondering_citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."
   },
   {
    "id": "minimumloon-17",
    "thema": "Werk en loon",
    "titel": "Minimumloon per uur, 17 jaar",
-   "zin": "Je bent 17 jaar. Dan verdien je minstens € 7,65 bruto per uur.",
+   "zin": "Ben je 17? Dan verdien je vanaf 1 januari 2027 minstens € 7,65 bruto per uur.",
    "waarde": 7.65,
    "eenheid": "euro per uur",
    "geldig_van": "2027-01-01",
@@ -234,13 +264,16 @@
    "vorige_waarde": 5.92,
    "vorige_van": "2026-07-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+   "uitzondering_bron": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA",
+   "uitzondering_url": "https://www.uwv.nl/nl/loondispensatie",
+   "uitzondering_citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."
   },
   {
    "id": "minimumloon-18",
    "thema": "Werk en loon",
    "titel": "Minimumloon per uur, 18 jaar",
-   "zin": "Je bent 18 jaar. Dan verdien je minstens € 9,56 bruto per uur.",
+   "zin": "Ben je 18? Dan verdien je vanaf 1 januari 2027 minstens € 9,56 bruto per uur.",
    "waarde": 9.56,
    "eenheid": "euro per uur",
    "geldig_van": "2027-01-01",
@@ -255,13 +288,16 @@
    "vorige_waarde": 7.5,
    "vorige_van": "2026-07-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+   "uitzondering_bron": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA",
+   "uitzondering_url": "https://www.uwv.nl/nl/loondispensatie",
+   "uitzondering_citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."
   },
   {
    "id": "minimumloon-19",
    "thema": "Werk en loon",
    "titel": "Minimumloon per uur, 19 jaar",
-   "zin": "Je bent 19 jaar. Dan verdien je minstens € 11,47 bruto per uur.",
+   "zin": "Ben je 19? Dan verdien je vanaf 1 januari 2027 minstens € 11,47 bruto per uur.",
    "waarde": 11.47,
    "eenheid": "euro per uur",
    "geldig_van": "2027-01-01",
@@ -276,13 +312,16 @@
    "vorige_waarde": 8.99,
    "vorige_van": "2026-07-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+   "uitzondering_bron": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA",
+   "uitzondering_url": "https://www.uwv.nl/nl/loondispensatie",
+   "uitzondering_citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."
   },
   {
    "id": "minimumloon-20",
    "thema": "Werk en loon",
    "titel": "Minimumloon per uur, 20 jaar",
-   "zin": "Je bent 20 jaar. Dan verdien je minstens € 13,38 bruto per uur.",
+   "zin": "Ben je 20? Dan verdien je vanaf 1 januari 2027 minstens € 13,38 bruto per uur.",
    "waarde": 13.38,
    "eenheid": "euro per uur",
    "geldig_van": "2027-01-01",
@@ -297,13 +336,16 @@
    "vorige_waarde": 11.99,
    "vorige_van": "2026-07-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+   "uitzondering_bron": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA",
+   "uitzondering_url": "https://www.uwv.nl/nl/loondispensatie",
+   "uitzondering_citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."
   },
   {
    "id": "minimumloon-21",
    "thema": "Werk en loon",
    "titel": "Minimumloon per uur, 21 jaar en ouder",
-   "zin": "Je bent 21 jaar en ouder. Dan verdien je minstens € 15,29 bruto per uur.",
+   "zin": "Ben je 21 jaar of ouder? Dan verdien je vanaf 1 januari 2027 minstens € 15,29 bruto per uur.",
    "waarde": 15.29,
    "eenheid": "euro per uur",
    "geldig_van": "2027-01-01",
@@ -318,7 +360,10 @@
    "vorige_waarde": 14.99,
    "vorige_van": "2026-07-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+   "let_op": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+   "uitzondering_bron": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA",
+   "uitzondering_url": "https://www.uwv.nl/nl/loondispensatie",
+   "uitzondering_citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."
   },
   {
    "id": "vakantiegeld-deel",
@@ -329,7 +374,7 @@
    "eenheid": "procent",
    "geldig_van": null,
    "geldig_tot": null,
-   "voor_wie": "Iedereen met een arbeidsovereenkomst. In een cao kan iets anders staan.",
+   "voor_wie": "Iedereen met een arbeidsovereenkomst.",
    "bron": "Rijksoverheid, Hoe hoog is mijn vakantiegeld?",
    "bron_url": "https://www.rijksoverheid.nl/themas/werk/vakantiedagen-en-vakantiegeld/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld",
    "citaat": "U heeft recht op vakantiegeld van minimaal 8%",
@@ -339,7 +384,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "In een cao kan staan dat je geen vakantiegeld krijgt. Dan moet je loon minstens 108% van het minimumloon zijn.",
+   "uitzondering_bron": "Rijksoverheid, Hoe hoog is mijn vakantiegeld?",
+   "uitzondering_url": "https://www.rijksoverheid.nl/themas/werk/vakantiedagen-en-vakantiegeld/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld",
+   "uitzondering_citaat": "In een cao kan staan dat er geen recht is op vakantiegeld. U moet dan wel minstens 108% van het minimumloon ontvangen."
   },
   {
    "id": "loon-terugvragen",
@@ -360,7 +408,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "oproeptermijn",
@@ -381,7 +432,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": "De wet over nulurencontracten verandert op 1 januari 2028 (ondernemersplein.overheid.nl)."
+   "let_op": "Bij seizoenswerk kan in de cao staan dat er geen termijn is. De wet over nulurencontracten verandert op 1 januari 2028 (ondernemersplein.overheid.nl).",
+   "uitzondering_bron": "Rijksoverheid, oproepcontracten",
+   "uitzondering_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/welke-contracten-zijn-er-voor-oproepkrachten",
+   "uitzondering_citaat": "Voor seizoensarbeid kan in de cao worden afgesproken dat er geen minimale oproep- en opzegtermijn geldt."
   },
   {
    "id": "proeftijd-kort-contract",
@@ -402,13 +456,16 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "basisbeurs-mbo-thuis",
    "thema": "Studie en DUO",
    "titel": "Basisbeurs mbo, thuiswonend",
-   "zin": "Doe je mbo en woon je thuis? Dan is de basisbeurs € 110,76 per maand.",
+   "zin": "Doe je mbo en woon je thuis? Dan is de basisbeurs in 2027 € 110,76 per maand.",
    "waarde": 110.76,
    "eenheid": "euro per maand",
    "geldig_van": "2027-01-01",
@@ -423,13 +480,16 @@
    "vorige_waarde": 107.26,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Controleer bij DUO ook de bedragen per augustus."
+   "let_op": "Het begint in het kwartaal na je 18e verjaardag. Ben je jarig op de 1e dag van een kwartaal? Dan begint het op die dag. Controleer bij DUO ook de bedragen per augustus.",
+   "uitzondering_bron": "Wet studiefinanciering 2000, artikel 2.3",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0011453/2026-12-11",
+   "uitzondering_citaat": "de eerste dag van de maand volgend op het kwartaal waarin hij de leeftijd van 18 jaren heeft bereikt; of (...) de eerste dag van het kwartaal indien hij op die dag de leeftijd van 18 jaren heeft bereikt"
   },
   {
    "id": "basisbeurs-mbo-uit",
    "thema": "Studie en DUO",
    "titel": "Basisbeurs mbo, uitwonend",
-   "zin": "Doe je mbo en woon je op jezelf? Dan is de basisbeurs € 361,44 per maand.",
+   "zin": "Doe je mbo en woon je op jezelf? Dan is de basisbeurs in 2027 € 361,44 per maand.",
    "waarde": 361.44,
    "eenheid": "euro per maand",
    "geldig_van": "2027-01-01",
@@ -444,13 +504,16 @@
    "vorige_waarde": 350.03,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": null
+   "let_op": "Het begint in het kwartaal na je 18e verjaardag. Ben je jarig op de 1e dag van een kwartaal? Dan begint het op die dag.",
+   "uitzondering_bron": "Wet studiefinanciering 2000, artikel 2.3",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0011453/2026-12-11",
+   "uitzondering_citaat": "de eerste dag van de maand volgend op het kwartaal waarin hij de leeftijd van 18 jaren heeft bereikt; of (...) de eerste dag van het kwartaal indien hij op die dag de leeftijd van 18 jaren heeft bereikt"
   },
   {
    "id": "basisbeurs-ho-thuis",
    "thema": "Studie en DUO",
    "titel": "Basisbeurs hbo en universiteit, thuiswonend",
-   "zin": "Studeer je aan hbo of universiteit en woon je thuis? Dan is de basisbeurs € 134,45 per maand.",
+   "zin": "Studeer je aan hbo of universiteit en woon je thuis? Dan is de basisbeurs in 2027 € 134,45 per maand.",
    "waarde": 134.45,
    "eenheid": "euro per maand",
    "geldig_van": "2027-01-01",
@@ -465,13 +528,16 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Je krijgt de basisbeurs 4 jaar. Bij sommige opleidingen is dat langer.",
+   "uitzondering_bron": "Wet studiefinanciering 2000, artikel 5.2",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0011453/2026-12-11",
+   "uitzondering_citaat": "De prestatiebeurs hoger onderwijs wordt eenmalig aan een ho-student verstrekt gedurende 4 jaar, vermeerderd met"
   },
   {
    "id": "basisbeurs-ho-uit",
    "thema": "Studie en DUO",
    "titel": "Basisbeurs hbo en universiteit, uitwonend",
-   "zin": "Studeer je aan hbo of universiteit en woon je op jezelf? Dan is de basisbeurs € 335,10 per maand.",
+   "zin": "Studeer je aan hbo of universiteit en woon je op jezelf? Dan is de basisbeurs in 2027 € 335,10 per maand.",
    "waarde": 335.1,
    "eenheid": "euro per maand",
    "geldig_van": "2027-01-01",
@@ -486,7 +552,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Je krijgt de basisbeurs 4 jaar. Bij sommige opleidingen is dat langer.",
+   "uitzondering_bron": "Wet studiefinanciering 2000, artikel 5.2",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0011453/2026-12-11",
+   "uitzondering_citaat": "De prestatiebeurs hoger onderwijs wordt eenmalig aan een ho-student verstrekt gedurende 4 jaar, vermeerderd met"
   },
   {
    "id": "lesgeld-mbo",
@@ -507,7 +576,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": "Voor 2027-2028 noemt Rijksoverheid.nl € 1.554."
+   "let_op": "Voor 2027-2028 noemt Rijksoverheid.nl € 1.554. Begin je later in het schooljaar? Dan betaal je vaak minder. Stop je? Dan krijg je misschien geld terug.",
+   "uitzondering_bron": "DUO, Lesgeld betalen",
+   "uitzondering_url": "https://duo.nl/particulier/lesgeld/lesgeld-betalen.jsp",
+   "uitzondering_citaat": "Begint u later in het schooljaar? Dan betaalt u vaak minder lesgeld. Stopt u met uw opleiding? Dan kunt u misschien lesgeld terugkrijgen."
   },
   {
    "id": "rente-studieschuld",
@@ -518,7 +590,7 @@
    "eenheid": "procent",
    "geldig_van": "2027-01-01",
    "geldig_tot": "2027-12-31",
-   "voor_wie": "Wie nu studiefinanciering krijgt en in hoogstens 35 jaar terugbetaalt (SF35).",
+   "voor_wie": "Wie onder SF35 valt. Meestal kreeg je dan voor het eerst studiefinanciering in of na studiejaar 2023-2024. Voor hbo of universiteit was dat in of na 2015-2016.",
    "bron": "DUO, Rente bij DUO",
    "bron_url": "https://duo.nl/rente-bij-duo/",
    "citaat": "SF35: 2,70%",
@@ -528,7 +600,10 @@
    "vorige_waarde": 2.33,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Voor een kleinere groep (SF15) is het 3,28% (2026: 2,29%)."
+   "let_op": "Voor een kleinere groep (SF15) is het 3,28% (2026: 2,29%). In Mijn DUO staat welke regels voor jou gelden. Betaal je al terug? Dan staat je rente telkens 5 jaar vast.",
+   "uitzondering_bron": "DUO, Terugbetalingsregels",
+   "uitzondering_url": "https://duo.nl/particulier/studieschuld-terugbetalen/terugbetalingsregels.jsp",
+   "uitzondering_citaat": "voor het eerst studiefinanciering krijgt in of na studiejaar 2023-2024 (...) voor het eerst studiefinanciering kreeg voor een opleiding hbo of universiteit in of na studiejaar 2015-2016"
   },
   {
    "id": "ov-schuld-eerste-maand",
@@ -549,7 +624,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": "Dit is het bedrag van 2026. DUO had het bedrag van 2027 op 23 december 2026 nog niet op de pagina staan."
+   "let_op": "Dit is het bedrag van 2026. DUO had het bedrag van 2027 op 23 december 2026 nog niet op de pagina staan.",
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "ov-schuld-daarna",
@@ -570,7 +648,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": "Dit is het bedrag van 2026. Kijk in januari op duo.nl."
+   "let_op": "Dit is het bedrag van 2026. Kijk in januari op duo.nl.",
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "reisproduct-stopzetten",
@@ -591,13 +672,16 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Heb je het reisproduct nooit opgehaald? Dan hoef je het niet stop te zetten.",
+   "uitzondering_bron": "DUO, Studentenreisproduct stopzetten",
+   "uitzondering_url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp",
+   "uitzondering_citaat": "Hebt u uw studentenreisproduct nooit opgehaald? Dan is stopzetten niet nodig."
   },
   {
    "id": "eerstejaarsregeling",
    "thema": "Studie en DUO",
    "titel": "Stoppen in je eerste jaar",
-   "zin": "Stopt je studiefinanciering vóór 1 februari van je 1e jaar? Dan hoef je je prestatiebeurs niet terug te betalen.",
+   "zin": "Stopt je studiefinanciering vóór 1 februari van je 1e jaar? Dan hoef je je prestatiebeurs niet terug te betalen. Krijg je in datzelfde studiejaar opnieuw prestatiebeurs? Dan geldt dit meestal niet.",
    "waarde": "1 februari",
    "eenheid": "datum",
    "geldig_van": null,
@@ -612,7 +696,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": "Begon je per 1 februari aan hbo of universiteit? Dan is de grens 1 september."
+   "let_op": "Wat je leende, betaal je altijd terug. Begon je per 1 februari aan hbo of universiteit? Dan is de grens 1 september.",
+   "uitzondering_bron": "DUO, Stoppen in uw 1e jaar",
+   "uitzondering_url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/stoppen-in-je-eerste-jaar.jsp",
+   "uitzondering_citaat": "Als u stopt met mbo 3 of 4, krijgt u in hetzelfde studiejaar niet opnieuw prestatiebeurs voor een mbo-opleiding op niveau 3 of 4. (...) Als u stopt met hbo of universiteit, krijgt u in hetzelfde studiejaar niet opnieuw prestatiebeurs voor een opleiding aan hbo of universiteit. (...) Een rentedragende lening moet u altijd terugbetalen."
   },
   {
    "id": "prestatiebeurs-termijn",
@@ -633,13 +720,16 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Lukt het niet in 10 jaar door ziekte, een beperking of iets anders bijzonders? Dan kun je om meer tijd vragen, via je opleiding.",
+   "uitzondering_bron": "DUO, Verlenging van de diplomatermijn",
+   "uitzondering_url": "https://duo.nl/particulier/studievertraging/verlenging-van-de-diplomatermijn.jsp",
+   "uitzondering_citaat": "de studievertraging het directe gevolg is van bijzondere medische of niet-medische omstandigheden."
   },
   {
    "id": "studiefinanciering-mbo-start",
    "thema": "Studie en DUO",
    "titel": "Studiefinanciering op het mbo: vanaf wanneer?",
-   "zin": "Op het mbo gaat je studiefinanciering in vanaf het kwartaal na je 18e verjaardag.",
+   "zin": "Op het mbo gaat je studiefinanciering in vanaf het kwartaal na je 18e verjaardag. Ben je jarig op 1 januari, 1 april, 1 juli of 1 oktober? Dan gaat het in op je verjaardag.",
    "waarde": "kwartaal na je 18e verjaardag",
    "eenheid": "",
    "geldig_van": null,
@@ -654,7 +744,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": "Word je 18 op 1 januari, 1 april, 1 juli of 1 oktober? Dan start het op je verjaardag (DUO, duo.nl/particulier/mbo-er)."
+   "let_op": null,
+   "uitzondering_bron": "Wet studiefinanciering 2000, artikel 2.3",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0011453/2026-12-11",
+   "uitzondering_citaat": "de eerste dag van de maand volgend op het kwartaal waarin hij de leeftijd van 18 jaren heeft bereikt; of (...) de eerste dag van het kwartaal indien hij op die dag de leeftijd van 18 jaren heeft bereikt"
   },
   {
    "id": "aanmelden-mbo",
@@ -675,7 +768,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Sommige opleidingen vragen meer dan een diploma, zoals een sportopleiding. En soms is er niet genoeg plek.",
+   "uitzondering_bron": "Rijksoverheid, Hoe meld ik mij aan voor een mbo-opleiding?",
+   "uitzondering_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/middelbaar-beroepsonderwijs/aanmelden-mbo",
+   "uitzondering_citaat": "Sommige opleidingen vragen meer dan alleen een diploma. Bijvoorbeeld kunst- of sportopleidingen. (...) Bij sommige opleidingen is er onvoldoende plek voor iedereen"
   },
   {
    "id": "aanmelden-ho",
@@ -696,7 +792,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Kreeg je na 1 mei een negatief studieadvies? Dan mag je je ook daarna nog voor een andere opleiding aanmelden.",
+   "uitzondering_bron": "Rijksoverheid, Wanneer moet ik me aanmelden?",
+   "uitzondering_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/deadline-aanmelden-opleiding-hogeschool-of-universiteit",
+   "uitzondering_citaat": "Heeft u na 1 mei een negatief bindend studieadvies (bsa) gekregen? Dan heeft u nog steeds recht op toelating tot een andere opleiding."
   },
   {
    "id": "aanmelden-fixus",
@@ -717,18 +816,21 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "huurtoeslag-huur-jong",
    "thema": "Wonen en huur",
    "titel": "Huurtoeslag: hoogste huur die meetelt, onder de 21",
-   "zin": "Is iedereen in huis jonger dan 21? Dan telt hoogstens € 517,14 huur mee voor huurtoeslag.",
+   "zin": "Is iedereen in huis jonger dan 21? Dan telt in 2027 hoogstens € 517,14 huur mee voor de huurtoeslag. Woont er een kind van jou, je partner of een huisgenoot in huis? Of heeft een van jullie een handicap? Dan telt hoogstens € 959,71 mee.",
    "waarde": 517.14,
    "eenheid": "euro per maand",
    "geldig_van": "2027-01-01",
    "geldig_tot": "2027-12-31",
-   "voor_wie": "Huurders van 18 tot 21 jaar met een eigen woning. Voor een kamer krijg je meestal geen huurtoeslag.",
+   "voor_wie": "Huurders van 18 tot 21 jaar met een eigen woning, zonder kind in huis en zonder handicap. Voor een kamer krijg je meestal geen huurtoeslag.",
    "bron": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?",
    "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
    "citaat": "jonger is dan 21 jaar, is dit bedrag € 517,14",
@@ -738,18 +840,21 @@
    "vorige_waarde": 498.2,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": "Wet op de huurtoeslag, artikel 13",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0008659/2026-01-01",
+   "uitzondering_citaat": "de huurder, diens partner of een van de medebewoners 21 jaar of ouder is, dan wel de woning deelt met een kind of pleegkind van de huurder, diens partner of een medebewoner of (...) de huurder, diens partner of de medebewoner jonger dan 21 jaar is, en een handicap heeft"
   },
   {
    "id": "huurtoeslag-huur",
    "thema": "Wonen en huur",
    "titel": "Huurtoeslag: hoogste huur die meetelt",
-   "zin": "Voor huurtoeslag telt hoogstens € 959,71 huur mee.",
+   "zin": "Voor de huurtoeslag telt in 2027 hoogstens € 959,71 huur per maand mee.",
    "waarde": 959.71,
    "eenheid": "euro per maand",
    "geldig_van": "2027-01-01",
    "geldig_tot": "2027-12-31",
-   "voor_wie": "Huishoudens waarin iemand 21 jaar of ouder is.",
+   "voor_wie": "Huurders van 21 jaar en ouder in een zelfstandige woning. Ook jongere huurders met een kind in huis of met een handicap.",
    "bron": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?",
    "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
    "citaat": "deel van de huur boven € 959,71 krijgt u in 2027 geen huurtoeslag",
@@ -759,13 +864,16 @@
    "vorige_waarde": 932.93,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": "Wet op de huurtoeslag, artikel 13",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0008659/2026-01-01",
+   "uitzondering_citaat": "de huurder, diens partner of een van de medebewoners 21 jaar of ouder is, dan wel de woning deelt met een kind of pleegkind van de huurder, diens partner of een medebewoner of (...) de huurder, diens partner of de medebewoner jonger dan 21 jaar is, en een handicap heeft"
   },
   {
    "id": "huurtoeslag-leeftijd",
    "thema": "Wonen en huur",
    "titel": "Huurtoeslag: grens voor jongeren",
-   "zin": "Tot 21 jaar geldt bij huurtoeslag een lagere huur die meetelt.",
+   "zin": "Voor huurders tot 21 jaar telt bij de huurtoeslag minder huur mee. Dat geldt niet als er een kind in huis woont of als je een handicap hebt.",
    "waarde": 21,
    "eenheid": "jaar",
    "geldig_van": "2026-01-01",
@@ -780,13 +888,16 @@
    "vorige_waarde": 23,
    "vorige_van": "2025-01-01",
    "vorige_tot": "2025-12-31",
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": "Wet op de huurtoeslag, artikel 13",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0008659/2026-01-01",
+   "uitzondering_citaat": "de huurder, diens partner of een van de medebewoners 21 jaar of ouder is, dan wel de woning deelt met een kind of pleegkind van de huurder, diens partner of een medebewoner of (...) de huurder, diens partner of de medebewoner jonger dan 21 jaar is, en een handicap heeft"
   },
   {
    "id": "toeslag-achteraf",
    "thema": "Wonen en huur",
    "titel": "Toeslag achteraf aanvragen",
-   "zin": "Zorgtoeslag of huurtoeslag over 2026 kun je nog aanvragen tot en met 31 december 2027.",
+   "zin": "Zorgtoeslag of huurtoeslag over 2026 kun je aanvragen tot en met 31 december 2027. Met uitstel voor de aangifte kan het langer.",
    "waarde": "31 december",
    "eenheid": "datum",
    "geldig_van": "2027-01-01",
@@ -801,7 +912,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Had je deze toeslag al en zette je hem stop? Dan kan het ook later nog. Je vraagt het dan met een brief.",
+   "uitzondering_bron": "Dienst Toeslagen, Tot wanneer kan ik toeslag aanvragen?",
+   "uitzondering_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
+   "uitzondering_citaat": "Want u kunt dan nog zorgtoeslag, huurtoeslag en kindgebonden budget aanvragen tot de datum waarop het uitstel afloopt. Dat kan uitstel zijn voor uw aangifte of voor de aangifte van uw toeslagpartner. Huurtoeslag kunt u ook aanvragen zolang een medebewoner nog uitstel heeft."
   },
   {
    "id": "borg-hoogte",
@@ -822,18 +936,21 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "borg-terug",
    "thema": "Wonen en huur",
    "titel": "Borg: wanneer terug?",
-   "zin": "Je krijgt je borg binnen 14 dagen na het einde van de huur terug.",
+   "zin": "Je krijgt je borg binnen 14 dagen na het einde van de huur terug. Gaan er kosten af, zoals schade of achterstand? Dan is het binnen 30 dagen.",
    "waarde": 14,
    "eenheid": "dagen",
    "geldig_van": "2023-07-01",
    "geldig_tot": null,
-   "voor_wie": "Huurders. Gaan er kosten af, zoals schade of achterstand? Dan is het binnen 30 dagen.",
+   "voor_wie": "Huurders.",
    "bron": "Rijksoverheid, Waarborgsom bij huur",
    "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
    "citaat": "De verhuurder moet de waarborgsom binnen 14 dagen na het einde van de huur",
@@ -843,7 +960,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": "Burgerlijk Wetboek Boek 7, artikel 261b",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0005290/2026-12-09",
+   "uitzondering_citaat": "De verhuurder restitueert de waarborgsom binnen veertien dagen na beëindiging van de huurovereenkomst, tenzij: (...) sprake is van schade als bedoeld in artikel 218, in welk geval de verhuurder binnen dertig dagen na beëindiging van de huurovereenkomst het restant van de waarborgsom"
   },
   {
    "id": "verhuizing-doorgeven",
@@ -864,7 +984,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": "Te laat? De gemeente mag een boete geven van hoogstens € 325."
+   "let_op": "Te laat? De gemeente mag een boete geven van hoogstens € 325.",
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "belasting-terug-termijn",
@@ -885,7 +1008,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "aangifte-datum",
@@ -906,7 +1032,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "loonheffingskorting",
@@ -927,7 +1056,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "algemene-heffingskorting",
@@ -948,7 +1080,10 @@
    "vorige_waarde": 3115,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "aanmaning-termijn",
@@ -969,7 +1104,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "incassokosten-deel",
@@ -990,7 +1128,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Het laagste bedrag is € 40. Dat mag altijd, ook als het meer is dan 15%. Soms komt er nog btw bij.",
+   "uitzondering_bron": "Rijksoverheid, Hoeveel betaal ik voor incassokosten?",
+   "uitzondering_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-incassokosten",
+   "uitzondering_citaat": "Ook kan het incassobureau btw berekenen over de incassokosten. Dit mag alleen als de schuldeiser zelf niet btw-plichtig is."
   },
   {
    "id": "incassokosten-minimum",
@@ -1011,7 +1152,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Soms komt er nog btw bij.",
+   "uitzondering_bron": "Rijksoverheid, Hoeveel betaal ik voor incassokosten?",
+   "uitzondering_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-incassokosten",
+   "uitzondering_citaat": "Ook kan het incassobureau btw berekenen over de incassokosten. Dit mag alleen als de schuldeiser zelf niet btw-plichtig is."
   },
   {
    "id": "hoogste-rente-lenen",
@@ -1032,7 +1176,10 @@
    "vorige_waarde": 12,
    "vorige_van": "2026-01-01",
    "vorige_tot": "2026-12-31",
-   "let_op": "Dit is de wettelijke rente (5% vanaf 1 januari 2027, was 4%) plus 8 procentpunt. Kan ook op 1 juli veranderen."
+   "let_op": "Dit is de wettelijke rente (5% vanaf 1 januari 2027, was 4%) plus 8 procentpunt. Kan ook op 1 juli veranderen.",
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "bkr-grens",
@@ -1053,7 +1200,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "bkr-bewaartermijn",
@@ -1074,7 +1224,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "bedenktijd",
@@ -1095,18 +1248,21 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Niet voor alles. Iets dat speciaal voor jou is gemaakt of dat snel bederft, kun je niet zomaar terugsturen.",
+   "uitzondering_bron": "Burgerlijk Wetboek Boek 6, artikel 230p",
+   "uitzondering_url": "https://wetten.overheid.nl/BWBR0005289/2026-12-09",
+   "uitzondering_citaat": "die duidelijk voor een specifieke persoon bestemd zijn; (...) de levering van zaken die snel bederven of die een beperkte houdbaarheid hebben"
   },
   {
    "id": "abonnement-opzeggen",
    "thema": "Rekeningen, lenen en kopen",
    "titel": "Abonnement opzeggen",
-   "zin": "Na de vaste looptijd mag je een abonnement altijd opzeggen, met hoogstens 1 maand opzegtermijn.",
+   "zin": "Na de vaste looptijd mag je een abonnement voor telefoon, internet of tv altijd opzeggen. De opzegtermijn is hoogstens 1 maand.",
    "waarde": 1,
    "eenheid": "maanden",
    "geldig_van": null,
    "geldig_tot": null,
-   "voor_wie": "Consumenten met een abonnement, zoals telefoon of sportschool.",
+   "voor_wie": "Consumenten met een abonnement voor telefoon, internet of televisie.",
    "bron": "ACM ConsuWijzer, Wanneer kan ik mijn abonnement opzeggen?",
    "bron_url": "https://consument.acm.nl/telefoon-internet-en-televisie/abonnementen/wanneer-abonnement-opzeggen",
    "citaat": "U hebt een opzegtermijn van maximaal 1 maand.",
@@ -1116,7 +1272,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "digid-brief",
@@ -1137,7 +1296,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "digid-activeren",
@@ -1158,7 +1320,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "verkiezingen-2027",
@@ -1179,7 +1344,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": "Na 17 maart 2027 kiest de bank de volgende verkiezing."
+   "let_op": "Na 17 maart 2027 kiest de bank de volgende verkiezing.",
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "geldfit",
@@ -1200,7 +1368,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "juridisch-loket",
@@ -1221,7 +1392,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   },
   {
    "id": "belastingtelefoon",
@@ -1242,7 +1416,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": "Kun je niet bellen door een gehoorbeperking of spraakbeperking? Op de officiële pagina staan andere manieren.",
+   "uitzondering_bron": "Belastingdienst, Belastingdienst bellen",
+   "uitzondering_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/belastingdienst-bellen",
+   "uitzondering_citaat": "Als u niet zelf kunt bellen met de BelastingTelefoon door een gehoor- of spraakbeperking, zijn er andere contactmogelijkheden."
   },
   {
    "id": "arbeidsinspectie",
@@ -1263,7 +1440,10 @@
    "vorige_waarde": null,
    "vorige_van": null,
    "vorige_tot": null,
-   "let_op": null
+   "let_op": null,
+   "uitzondering_bron": null,
+   "uitzondering_url": null,
+   "uitzondering_citaat": null
   }
  ]
 }

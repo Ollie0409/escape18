@@ -4,7 +4,7 @@
       "id": "eigen-risico",
       "thema": "zorg",
       "titel": "Verplicht eigen risico",
-      "zin": "Het verplicht eigen risico is € 400 per jaar.",
+      "zin": "Het verplichte eigen risico is in 2027 € 400 per jaar. Je betaalt het vanaf 18 jaar.",
       "waarde": 400,
       "eenheid": "euro per jaar",
       "geldig_van": "2027-01-01",
@@ -135,7 +135,7 @@
       "id": "zorgtoeslag-inkomen",
       "thema": "zorg",
       "titel": "Zorgtoeslag: hoogste inkomen",
-      "zin": "Zorgtoeslag kan tot een inkomen van € 43.017 per jaar als je geen toeslagpartner hebt.",
+      "zin": "Zorgtoeslag kan in 2027 tot een inkomen van € 43.017 per jaar als je geen toeslagpartner hebt.",
       "waarde": 43017,
       "eenheid": "euro per jaar",
       "geldig_van": "2027-01-01",
@@ -201,7 +201,9 @@
         {"bestand": "docenten/leerdoelenkaart-zorgpremie-achterstand.html", "velden": ["regel 41"]},
         {"bestand": "les/zorgpremie-achterstand.html", "velden": ["regel 63"]},
         {"bestand": "tools/lesfabriek/src/lesdata/zorgpremie-achterstand.json", "velden": ["rooms[2].docs.brief6.plain", "rooms[2].remember", "teacher.goal"]}
-      ]
+      ],
+      "letop": "Ben je het niet eens met de schuld en zeg je dat op tijd? Dan wacht je verzekeraar nog met aanmelden.",
+      "uitzondering": {"naam": "Zorgverzekeringswet, artikel 18c", "url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01", "citaat": "De melding geschiedt niet: (...) in geval van tijdige betwisting als bedoeld in artikel 18b, eerste lid"}
     }
   ]
 }
