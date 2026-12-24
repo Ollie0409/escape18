@@ -708,7 +708,7 @@ test('slow Chromebook (CPU 4x slower): from a tap to the new screen under 100 ms
   const js = n => n.slice(n.indexOf('<script>window.E18_BUILD'), n.lastIndexOf('</script>')), css = n => part(n, '<style>', '</style>');
   const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
   test.info().annotations.push({ type: 'extra gzip bytes', description: `JS ${extraJs}, CSS ${extraCss}` });
-  expect(extraJs).toBeLessThan(26.5 * 1024); // 25 kB until 19 Dec 2026; Weet je nog? (ronde leren en belang, A14) adds about 0.9 kB gzip, the tap-to-render limit above is unchanged
+  expect(extraJs).toBeLessThan(28 * 1024); // 25 kB until 19 Dec 2026, 26.5 kB until 24 Dec 2026; pilotafwijking 17 adds about 2 kB gzip (texts and the question for a next class), the tap-to-render limit above is unchanged
   expect(extraCss).toBeLessThan(8 * 1024);
 });
 

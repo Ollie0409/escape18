@@ -319,7 +319,7 @@ def sec_checklist(L):
     h += '<h2>Vlak voor de les<small>5 minuten</small></h2>'
     h += it(f'Open {L.url}/#docent op het digibord. Laat de tweetallen hun apparaat aanzetten en de link openen vóór de bel.')
     h += it('Kies Ja of Nee bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Twijfelt u? Kies Nee. De les werkt dan volledig.')
-    h += it(f'Kies de klastimer {L.esc_min} min' + (f' (korte versie: {L.short_min} min)' if L.short_min else '') + '. Lesuur van 50 minuten of langer? Kies 30 min. Tik op Start de les.')
+    h += it(f'Kies de klastimer {L.esc_min} min' + (f' (korte versie: {L.short_min} min)' if L.short_min else '') + '. ' + ('Lesuur van 50 minuten of langer? Kies 30 min. ' if 30 in ((L.d.get('teacher') or {}).get('timers') or [20, 30, 40]) else '') + 'Tik op Start de les.')  # 24 Dec 2026: Route 18 and Verzekerd v1.2 have the 24-minute button only
     h += it('Tik op Projectiemodus. Het bord toont klascode, korte link, QR-code en klok. Met Esc gaat u terug.')
     h += it('Antwoordblad bij de hand, niet op het bord. Reserve op papier in de kast.')
     h += '<h2>Tijdens de les<small>het hele plan staat op blad 01</small></h2><table>'
@@ -623,7 +623,8 @@ def main():
             if not d.get('prologue'): return htm
             # Factcheck 18 Dec 2026 (E1 to E7): v1.2 has no room key and no lock but a cabinet; per case only the seconds go out (event room: room, sec),
             # at the cabinet whether it opened and after how many seconds (event lock). The answer of a sort or spot puzzle is a list of short codes.
-            for a_, b_ in [('Gaat het slot niet open? Kijk of de cijfers in de volgorde van de kamers staan.', 'Gaat de kast niet open? Leg de briefjes in de volgorde van de jaarplanner op de kast, niet in de volgorde van de zaken.'),
+            for a_, b_ in [('Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar de eindcheck. Maak daarna de eindcheck en je plan.', 'Tik dan op Naar de eindcheck. Maak de eindcheck en daarna je plan.'),  # the stop screen of v1.2 has no code field (pilotafwijking 17)
+                           ('Gaat het slot niet open? Kijk of de cijfers in de volgorde van de kamers staan. Is het een archiefkast (Route 18 en Verzekerd)? Volg dan de jaarplanner op de kast, niet de volgorde van de zaken.', 'Gaat de kast niet open? Leg de briefjes in de volgorde van de jaarplanner op de kast, niet in de volgorde van de zaken.'),
                            ('Het slot zegt dat het nog niet opengaat. Kijk of de cijfers in de volgorde van de kamers staan.', 'De kast gaat niet open. Kijk of de briefjes in de volgorde van de jaarplanner op de kast liggen, niet in de volgorde van de zaken.'),
                            ('Na drie foute codes laat het slot per kamer het cijfer zien.', 'Na drie foute codes laat de kast de code zien.'),
                            ('<h3>Het slot gaat niet open</h3>', '<h3>De archiefkast gaat niet open</h3>'),
