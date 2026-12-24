@@ -1,7 +1,7 @@
 // Pilotafwijking 17 (24 Dec 2026), Route 18 v1.2 and Verzekerd v1.2: the next class never plays under the old class code, the class code is on the pupil
 // screen after Start, an empty code box says what it costs, and the help at the cabinet and at the stop is right. What is measured does not change:
 // the same play gives the same events in the old and the new page, and a class that runs on the old page goes on in the new one.
-import { test, expect, SITE, teacherStart, lessonData, playLesson, waitQueueEmpty } from '../lib/fixtures.mjs';
+import { test, expect, SITE, teacherStart, lessonData, playLesson, answerQ, waitQueueEmpty } from '../lib/fixtures.mjs';
 import { newBackend } from '../lib/backend-mock.mjs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -167,18 +167,17 @@ const REST = () => Object.defineProperty(window, 'E18_REST_MS', { configurable: 
 for (const slug of SLUGS) test(`${slug}: a double tap on Start, Klaar or Volgende puzzel chooses nothing on the next screen; a tap after the rest works`, async ({ page, context, mock }) => {
   const t = await teacherStart(page, slug), p = await context.newPage(); await p.addInitScript(REST);
   await p.goto(t.link); const L = await lessonData(p), rest = () => p.waitForTimeout(450);
-  // the second tap lands on an answer of the start check: the pointer stands where a first option will come
   const tap2 = async sel => { // tap, and tap again at once on every choice of the new screen
     await p.locator(sel).click();
     return p.evaluate(() => { const els = [...document.querySelectorAll('#app label.opt, #app input[type="radio"], #app [data-act]')]; els.forEach(e => e.click()); return { n: els.length, on: document.querySelectorAll('#app input:checked, #app [aria-pressed="true"]').length, view: document.querySelector('h1, h2').textContent }; });
   };
   let r = await tap2('form[data-form="start"] button[type="submit"]'); expect(r.n).toBeGreaterThan(20); expect(r.on).toBe(0);
   await expect(p.locator('form[data-form="check"] input:checked')).toHaveCount(0);
-  await rest(); await playLesson(p, L, { maxSteps: 1 }); // answers the start check: taps work after the rest
+  await rest(); await playLesson(p, L, { stopAt: 'pro' }); // answers the start check: taps work after the rest
   await expect(p.locator('#progo')).toBeVisible(); await rest();
   r = await tap2('#progo'); await expect(p.locator('[data-act="go-q"]')).toBeVisible(); await rest(); // still at the intro of case 1
   r = await tap2('[data-act="go-q"]'); expect(r.on).toBe(0); await expect(p.locator('#qp')).toHaveText(L.rooms[0].questions[0].prompt); await rest();
-  await playLesson(p, L, { maxSteps: 1 }); // the first puzzle, right
+  await answerQ(p, L.rooms[0].questions[0], false); // the first puzzle, right
   await expect(p.locator('[data-act="next-q"]')).toBeVisible(); await rest();
   r = await tap2('[data-act="next-q"]'); expect(r.on).toBe(0); await expect(p.locator('#qp')).toHaveText(L.rooms[0].questions[1].prompt);
   await waitQueueEmpty(p);
@@ -188,7 +187,7 @@ test('a real double click on Start (1366 x 768 and 360 x 740) leaves the start c
   const t = await teacherStart(page, 'route-18');
   await page.locator('#tproj').click(); await page.evaluate(() => document.querySelector('#pback').click()); await expect(page.locator('#tproj')).toBeVisible();
   for (const vp of [{ width: 1366, height: 768 }, { width: 360, height: 740 }]) for (const slug of SLUGS) for (let i = 0; i < 3; i++) {
-    const p = await context.newPage(); await p.addInitScript(REST); await p.setViewportSize(vp); await p.goto(slug === 'route-18' ? t.link : t.link.replace('route-18', slug));
+    const p = await context.newPage(); await p.addInitScript(REST); await p.setViewportSize(vp); await p.goto((slug === 'route-18' ? t.link : t.link.replace('route-18', slug)) + '&log=0'); // these pages close at once: nothing to send
     await p.locator('form[data-form="start"] button[type="submit"]').dblclick({ delay: 30 });
     await expect(p.locator('form[data-form="check"]')).toBeVisible(); expect(await p.locator('form[data-form="check"] input:checked').count(), `${slug} ${vp.width}`).toBe(0);
     await p.close();
