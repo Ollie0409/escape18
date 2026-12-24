@@ -14,7 +14,7 @@ import { REPO } from '../lib/servers.mjs';
 
 const J = JSON.parse(fs.readFileSync(path.join(REPO, 'lessons.json'), 'utf8'));
 const TITLE = Object.fromEntries(J.lessons.map(l => [l.slug, l.title]));
-const OFFICIAL = /^https:\/\/((www\.)?(rijksoverheid|belastingdienst|toeslagen|digid)\.nl|(www\.)?duo\.nl|ondernemersplein\.overheid\.nl|(www\.)?wijzeringeldzaken\.nl)\//;
+const OFFICIAL = /^https:\/\/((www\.)?(rijksoverheid|belastingdienst|toeslagen|digid)\.nl|(www\.)?duo\.nl|(ondernemersplein|wetten)\.overheid\.nl|(www\.)?wijzeringeldzaken\.nl)\//;
 const ids = (page, sel) => page.$$eval(sel + ' li.ck-item', els => els.map(e => e.getAttribute('data-id')));
 
 for (const [name, p] of Object.entries(PROFILES)) {
@@ -92,6 +92,62 @@ test('18-check: turning 18 on the first day of a quarter starts mbo studiefinanc
   expect(await t('ouders-kinderbijslag')).toContain('vanaf de 18e verjaardag, 1 april 2027');
 });
 
+// ---------- randen van het kwartaal (24 Dec 2026) ----------
+// Birthday -> first day with money from DUO (vo: tegemoetkoming scholieren, mbo: studiefinanciering) and without kinderbijslag. Written out by hand, not computed.
+// DUO, uitleg bij het aanvraagformulier tegemoetkoming scholieren: "Dat is dus per 1 januari, 1 april, 1 juli of 1 oktober. Wordt u op een van deze dagen 18? Dan gaat de
+// tegemoetkoming meteen in." DUO, mbo: "Wordt u 18 op 1 januari, 1 april, 1 juli of 1 oktober? Dan start uw recht op studiefinanciering op uw verjaardag." AKW art. 7 and 11.
+const RANDEN = {
+  '2027-01-01': '2027-01-01', '2027-04-01': '2027-04-01', '2027-07-01': '2027-07-01', '2027-10-01': '2027-10-01',
+  '2026-12-31': '2027-01-01', '2027-01-02': '2027-04-01', '2027-03-17': '2027-04-01', '2027-03-18': '2027-04-01', '2027-03-31': '2027-04-01',
+  '2027-06-30': '2027-07-01', '2027-07-02': '2027-10-01', '2027-12-31': '2028-01-01', '2028-02-29': '2028-04-01',
+  '2026-10-01': '2026-10-01', '2026-04-01': '2026-04-01', '2025-07-01': '2025-07-01', '2026-11-15': '2027-01-01'
+};
+const MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const nl = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MND[m - 1]} ${y}`; };
+for (const klok of ['2026-12-24', '2027-01-02']) for (const nu of ['vo', 'mbo']) {
+  test(`18-check randen van het kwartaal (${nu}, klok ${klok}): geld van DUO begint op de dag dat de kinderbijslag stopt, op de lijst en in de agenda`, async ({ page }) => {
+    expect(Object.keys(RANDEN)).toHaveLength(17);
+    await page.clock.setFixedTime(new Date(klok + 'T10:00:00+01:00'));
+    await page.goto(SITE() + '18-check.html');
+    const geld = nu === 'vo' ? 'tegemoetkoming' : 'studiefinanciering-mbo';
+    for (const [datum, start] of Object.entries(RANDEN)) {
+      await fillCheck(page, { ...PROFILES.april, nu, daarna: nu === 'vo' ? 'hbo' : 'blijf', datum });
+      await page.locator('#ck-maak').click();
+      await expect(page.locator('#ck-sum'), datum).toContainText(nl(datum));
+      const al18 = datum <= klok, opDag = datum === start;
+      const t = await page.locator(`li[data-id="${geld}"]`).innerText(), k = await page.locator('li[data-id="ouders-kinderbijslag"]').innerText();
+      if (nu === 'vo' && al18) expect(t, datum).toContain('Nu. Ben je al 18');
+      else {
+        expect(t, datum).toContain('Je krijgt geld vanaf ' + nl(start) + (opDag ? ', je verjaardag.' : nu === 'vo' ? ', het kwartaal na je 18e verjaardag.' : '.'));
+        if (opDag) expect(t, datum).not.toMatch(/kwartaal na/);
+        expect(t.includes('DUO: uitleg bij het formulier') || t.includes('DUO: wanneer gaat het in?'), datum + ' links to the source of the rule').toBe(opDag);
+      }
+      expect(k, datum).toContain((opDag ? 'vanaf de 18e verjaardag, ' : 'vanaf het kwartaal na de 18e verjaardag, dus vanaf ') + nl(start) + '.');
+      expect(k.includes('Algemene Kinderbijslagwet, artikel 11'), datum).toBe(opDag);
+      // agenda: the same date for both items, and only a date after today (vo: nothing for someone who is already 18)
+      const ics = (await downloadIcs(page)).replace(/\r\n[ \t]/g, '');
+      const dag = id => { const ev = ics.split('BEGIN:VEVENT').find(e => new RegExp(`UID:${id}-\\d{8}@`).test(e)); return ev && ev.match(/DTSTART;VALUE=DATE:(\d{8})/)[1]; };
+      const want = start > klok ? start.replace(/-/g, '') : undefined;
+      expect(dag('ouders-kinderbijslag'), datum).toBe(want);
+      expect(dag(geld), datum).toBe(nu === 'vo' && al18 ? undefined : want);
+    }
+  });
+}
+
+test('18-check: the wage percentages stay true after 1 January 2027, on the list and in the sources', async ({ page }) => {
+  for (const klok of ['2026-12-24', '2027-01-02']) {
+    await page.clock.setFixedTime(new Date(klok + 'T10:00:00+01:00'));
+    await page.goto(SITE() + '18-check.html');
+    await fillCheck(page, PROFILES.april);
+    await page.locator('#ck-maak').click();
+    const bron = await page.locator('#ck-bronnenlijst li', { hasText: 'Hoger minimumjeugdloon vanaf 2027' }).innerText();
+    expect(bron, klok).toContain('Op 18 jaar 50% tot en met 31 december 2026 en 62,5% vanaf 1 januari 2027.');
+    expect(bron, klok).toContain('Op 17 jaar 39,5% tot en met 31 december 2026 en 50% vanaf 1 januari 2027.');
+    expect(bron, klok).not.toMatch(/\bnu\b/);
+    expect(await page.locator('li[data-id="minimumloon"]').innerText(), klok).toContain(klok < '2027-01-01' ? 'krijg je nu 50%' : 'krijg je minstens 62,5%');
+  }
+});
+
 test('18-check: someone who is already 18 gets "Nu regelen" and an immediate premium date', async ({ page }) => {
   await makeList(page, PROFILES.al18);
   await expect(page.locator('#ck-groups h3').first()).toHaveText('Nu regelen');
@@ -163,7 +219,7 @@ test('18-check: no request to another host, nothing sent to Google, nothing stor
   // the page has no third-party script or host and a strict CSP
   const html = fs.readFileSync(path.join(REPO, '18-check.html'), 'utf8');
   expect(html).not.toMatch(/<script[^>]+src=/i);
-  expect(html).not.toMatch(/(src|href)="https?:\/\/(?!ollie0409\.github\.io|www\.(digid|toeslagen|belastingdienst|rijksoverheid)\.nl|duo\.nl|www\.duo\.nl|ondernemersplein\.overheid\.nl|www\.wijzeringeldzaken\.nl)/);
+  expect(html).not.toMatch(/(src|href)="https?:\/\/(?!ollie0409\.github\.io|www\.(digid|toeslagen|belastingdienst|rijksoverheid)\.nl|duo\.nl|www\.duo\.nl|ondernemersplein\.overheid\.nl|wetten\.overheid\.nl|www\.wijzeringeldzaken\.nl)/);
   expect(html).toContain("connect-src 'none'");
   expect(html).toContain("form-action 'none'");
   const theme = await page.locator('#themebtn').count();
@@ -174,17 +230,18 @@ test('18-check: sources section lists every linked source with the check date', 
   await makeList(page, PROFILES.april);
   const src = await page.$$eval('#ck-bronnenlijst li', ls => ls.map(l => ({ href: l.querySelector('a').href, text: l.innerText })));
   expect(src.length).toBeGreaterThanOrEqual(15);
-  for (const s of src) { expect(s.href).toMatch(OFFICIAL); expect(s.text).toContain('Gecontroleerd op 4 december 2026'); }
+  for (const s of src) { expect(s.href).toMatch(OFFICIAL); expect(s.text).toContain('Gecontroleerd op 24 december 2026'); }
   const listed = new Set(src.map(s => s.href));
   const linked = new Set();
-  for (const p of Object.values(PROFILES)) {
+  // also birthdays on the first day of a quarter: those items link to the DUO page, the DUO form and the law with that rule
+  for (const p of [...Object.values(PROFILES), { ...PROFILES.april, datum: '2027-07-01' }, { ...PROFILES.december, datum: '2027-07-01' }]) {
     await makeList(page, p);
     for (const h of await page.$$eval('#ck-resultaat .ck-src a', as => as.map(a => a.href))) linked.add(h);
   }
   const homepages = ['https://www.digid.nl/', 'https://www.toeslagen.nl/', 'https://www.belastingdienst.nl/'];
   for (const h of linked) if (!homepages.includes(h)) expect(listed.has(h), h + ' is in the sources').toBe(true);
   for (const h of homepages) expect(await page.locator(`#bronnen a[href="${h}"]`).count()).toBeGreaterThan(0);
-  await expect(page.locator('#bronnen')).toContainText('4 december 2026');
+  await expect(page.locator('#bronnen')).toContainText('24 december 2026');
 });
 
 test('18-check: teacher note, privacy line, links from ouders.html and lessen.html, sitemap', async ({ page }) => {
