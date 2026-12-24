@@ -23,6 +23,8 @@
         {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1106"]},
         {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1105"]},
         {"bestand": "jongerenwerk.html", "velden": ["regel 86"]},
+        {"bestand": "tools/invalles-alleen-bord.html", "velden": ["regel 36"]},
+        {"bestand": "tools/invalles-met-laptops.html", "velden": ["regel 36"]},
         {"bestand": "tools/lesfabriek/src/lesdata/en__rekening-blijft-liggen.json", "velden": ["rooms[3].rules.lines[3][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]},
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["rooms[3].rules.lines[3][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]},
         {"bestand": "tools/lesfabriek/src/lesdata/kopen-onder-druk.json", "velden": ["slip.footer", "teacher.care[1]", "teacher.plan[4].text"]},

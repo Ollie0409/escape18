@@ -301,10 +301,11 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?P<w>kwartaal na(?: je 18e verjaardag| je verjaardag|dat je 18 wordt))", "(?P<w>kwartaal waarin je 18 wordt)", "eerste dag van het (?P<w>kwartaal na)"], "ook_goed": ["kwartaal na je verjaardag", "kwartaal nadat je 18 wordt", "kwartaal waarin je 18 wordt", "kwartaal na"]},
       "gebruikt": [
-        {"bestand": "18-check.html", "velden": ["regel 164", "regel 165", "regel 371", "regel 376"]},
+        {"bestand": "18-check.html", "velden": ["regel 164", "regel 166", "regel 381", "regel 386"]},
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__studiefinanciering-mbo.json", "velden": ["rooms[0].teacherDetail", "rooms[0].teacherNote"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering-mbo.json", "velden": ["rooms[0].teacherDetail", "rooms[0].teacherNote"]}
-      ]
+      ],
+      "letop": "Word je 18 op 1 januari, 1 april, 1 juli of 1 oktober? Dan start het op je verjaardag (DUO, duo.nl/particulier/mbo-er)."
     },
     {
       "id": "aanmelden-mbo",

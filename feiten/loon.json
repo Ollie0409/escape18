@@ -301,6 +301,7 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?:minstens|minder dan|ten minste) {getal} (?:kalender)?dagen van tevoren", "(?:at least|less than) {getal} days (?:in advance|before|ahead)", "binnen {getal} dagen (?:voor de dienst )?af"]},
       "gebruikt": [
+        {"bestand": "docenten/reeksen.html", "velden": ["regel 42", "regel 43", "regel 45"]},
         {"bestand": "eerste-maand/index.html", "velden": ["regel 1101"]},
         {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1102"]},
         {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1101"]},

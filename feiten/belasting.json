@@ -43,7 +43,7 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?:vaak|meestal) (?:is dat |is dit )?{datum}", "datum voor aangifte is {datum}", "often (?:this is |that is )?{datum}"], "context": "aangifte|tax return"},
       "gebruikt": [
-        {"bestand": "18-check.html", "velden": ["regel 170", "regel 426"]},
+        {"bestand": "18-check.html", "velden": ["regel 173", "regel 436"]},
         {"bestand": "tools/lesfabriek/src/lesdata/belasting-terug.json", "velden": ["rooms[0].rules.lines[1][1]", "rooms[0].teacherDetail"]},
         {"bestand": "tools/lesfabriek/src/lesdata/en__belasting-terug.json", "velden": ["rooms[0].rules.lines[1][1]", "rooms[0].teacherDetail"]}
       ]

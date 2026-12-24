@@ -41,7 +41,7 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?:DigiD|activeer|activeringscode){..}binnen {getal} dagen", "activat\\w+{..}within {getal} days"]},
       "gebruikt": [
-        {"bestand": "18-check.html", "velden": ["regel 163", "regel 343"]},
+        {"bestand": "18-check.html", "velden": ["regel 163", "regel 353"]},
         {"bestand": "eerste-maand/index.html", "velden": ["regel 1101"]},
         {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1102"]},
         {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1101"]}
