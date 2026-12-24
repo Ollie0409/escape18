@@ -18,6 +18,7 @@ const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const cut = (raw, a, b) => raw.slice(raw.indexOf(a) + a.length, raw.indexOf(b));
 const sha256 = s => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 const LF = path.join(REPO, 'tools', 'lesfabriek');
+const ROUTE18_SHA = { 'route-18/index.html': '7ac515c95aafe6ee564d6e38400b8b2812c62a35ed182e7f03aa393deb834200', 'tools/lesfabriek/src/engine/route-18.html.tpl': 'aaa2171915f6045295d6f142ec2532c24039ced15cc8b57a360f18df1439c834', 'tools/lesfabriek/src/lesdata/route-18.json': '21e7d2f5fbd494842f4e9206a5a200782647734e6e76ccb2c79e7dee7993d27c' };
 const PAGE = () => fs.readFileSync(path.join(REPO, 'verzekerd', 'index.html'), 'utf8');
 const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'verzekerd.json'), 'utf8'));
 const V11 = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'verzekerd-v11.json'), 'utf8'));
@@ -86,7 +87,9 @@ test('v1.2 keeps the start and end check byte for byte, lock code 2348, the slug
 });
 
 test('Route 18 keeps every byte: the zaken engine, its pages and its data are those of main; Verzekerd reuses the engine without a copy', async ({ page }) => {
-  for (const f of ['route-18/index.html', 'route-18-v11/index.html', 'tools/lesfabriek/src/engine/route-18.html.tpl', 'tools/lesfabriek/src/engine/route-18-v11.html.tpl', 'tools/lesfabriek/src/lesdata/route-18.json', 'tools/e18_analyse.py']) {
+  // afwijking 17 (24 Dec 2026) changed the shared engine and the change log of Route 18 on purpose: these three are pinned by their own sha256
+  for (const [f, h] of Object.entries(ROUTE18_SHA)) expect(sha256(fs.readFileSync(path.join(REPO, f), 'utf8')), f).toBe(h);
+  for (const f of ['route-18-v11/index.html', 'tools/lesfabriek/src/engine/route-18-v11.html.tpl', 'tools/e18_analyse.py']) {
     const m = git(MAIN, f); if (!m) { test.info().annotations.push({ type: 'note', description: 'no git history: ' + f }); continue; }
     expect(fs.readFileSync(path.join(REPO, f), 'utf8') === m, f + ' equals main').toBe(true);
   }
@@ -96,7 +99,7 @@ test('Route 18 keeps every byte: the zaken engine, its pages and its data are th
   expect(fs.readdirSync(path.join(LF, 'src', 'engine')).filter(f => /verzekerd/.test(f))).toEqual([]); // no copy of the engine
   await page.goto(SITE() + 'verzekerd/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^verzekerd-v1\.2-20261223-[0-9a-f]{7}$/);
+  expect(v).toMatch(/^verzekerd-v1\.2-20261224-[0-9a-f]{7}$/);
   expect(man.verzekerd.build).toBe(v);
   expect(PAGE()).toMatch(/window\.E18_LESSON=\{.*\};\n/); // one line, as tools/e18_analyse.py reads it
 });
