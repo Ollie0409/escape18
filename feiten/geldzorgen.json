@@ -97,7 +97,7 @@
       "gelezen": "2026-12-23",
       "volgende_check": "2027-06-15",
       "risico": "midden",
-      "zoek": {"patronen": ["(?:wettelijke? )?maximum(?: is| van)?(?: sinds 1 januari 2026)? (?:dat )?{procent}", "sinds 1 januari 2026 is dat {procent}", "wettelijke maximum \\({procent}", "in 2026, {procent} vanaf 1 januari 2027", "vanaf 1 januari 2027 is het {procent}"], "context": "maxim|krediet|lening"},
+      "zoek": {"patronen": ["(?:wettelijke? )?maximum(?: is| van)?(?: sinds 1 januari 2026)? (?:dat )?{procent}", "sinds 1 januari 2026 is dat {procent}", "wettelijke maximum \\({procent}", "in 2026, {procent} vanaf 1 januari 2027", "vanaf 1 januari 2027 is het {procent}"], "context": "krediet|lening|rente"},
       "gebruikt": [
         {"bestand": "les/lenen-en-rood-staan.html", "velden": ["regel 69"]},
         {"bestand": "tools/lesfabriek/src/lesdata/lenen-en-rood-staan.json", "velden": ["rooms[0].teacherDetail", "rooms[1].teacherDetail", "teacher.faq[1].a", "teacher.faq[2].a"]}
