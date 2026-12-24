@@ -376,6 +376,17 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 
 Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel van de beoordeling (sterk tweetal op een Chromebook, traag tweetal met zwakke lezers op een telefoon). De video's zijn concepten zonder stem (ondertitels en piepjes); de stem wacht op het besluit over ElevenLabs. Tot die er is, rust de briefing op ondertitels of op de docent die voorleest, en dat brengt een deel van de leeslast terug. Een speeltest met jongeren buiten de pilot is een voorwaarde voor een klas, zoals bij 1.2.
 
+## 18. Route 18 "Gok, kijk, doe": volgende klas en klascode (24 december 2026, ingaand bij de merge; hoort bij afwijking 13 en staat daarom hier)
+
+- **Wanneer:** 24 december 2026, vóór de eerste januariles. Branch `claude/januari-pakket`. Mergen vóór 2 januari.
+- **Versie in de logs:** `route-18-vcycli-1.0-20261220-5770c73` wordt `route-18-vcycli-1.0-20261224-5d0c73e`. De lesversie blijft cycli-1.0.
+- **Volgende klas (docentscherm):** zelfde fout als in afwijking 17, met een eigen oorzaak: hier werkt de docent op het klasbord en tikt niet op Stop. De knop Nieuwe klascode (nieuwe klas) stond op 1.762 tot 1.956 pixels en staat nu bovenaan, met één zin waarom. Opent het docentscherm (of komt het tabblad weer in beeld) met een les die klaar is, dan vraagt het eerst: dezelfde klas of een nieuwe klas? Klaar is: gestopt, de timer op 00:00, of 45 minuten niets veranderd. Zolang het vraagt, staat er geen code, link of startcode in beeld.
+- **Klascode (leerlingscherm):** de klascode staat nu ook in de kop van de startcheck en de eindcheck. Op het scherm Kijk naar het bord stond hij al, met een knop om hem aan te passen. Wie de fout pas daar zag, had de startcheck al onder de verkeerde code verstuurd. Een leeg vak was in deze les al een fout.
+- **Hulp (docentscherm):** twee tips klopten niet voor deze les ("laat het vak leeg", "de les werkt gewoon"). Van de 17 startcodes die het bord bij missie 1 kan tonen, opende er in de test geen enkele de goede missie op een laptop met een verkeerde klascode. Na Stop staat er niet meer "Typ ze in", want het stopscherm heeft geen invulveld.
+- **Gelijk:** start- en eindcheck (byte voor byte), alle andere lesdata behalve het wijzigingslogboek, missies, startcodes, klasbord, A4, events, toegestane velden, `tools/e18_analyse.py`, slotcode 4379 en netwerkverkeer. Bewijs: `python3 tools/structuur-proef/vergelijk_meting.py` en `tests/e2e/specs/gok-kijk-doe-herstel.spec.mjs` (dezelfde ronde geeft op de oude en de nieuwe pagina dezelfde events; een klas die op de oude pagina loopt, gaat door op de nieuwe).
+- **Gevolg voor de meting:** de vragen en de telling veranderen niet. Er kunnen minder tweetallen uit de meting vallen door een verkeerde code, en twee klassen onder één code komen minder voor.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie (Gok, kijk, doe).
+
 ## 15. Route 18 v1.2 en Verzekerd v1.2: sloten op de telefoon en drie zinnen rechtgezet (23 december 2026, ingaand bij de merge)
 
 - **Wanneer:** 23 december 2026, vóór de eerste januariles. Branch `claude/route18-v12-fix`. Mergen vóór 2 januari.
