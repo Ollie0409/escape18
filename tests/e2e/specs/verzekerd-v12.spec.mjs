@@ -18,7 +18,7 @@ const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const cut = (raw, a, b) => raw.slice(raw.indexOf(a) + a.length, raw.indexOf(b));
 const sha256 = s => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 const LF = path.join(REPO, 'tools', 'lesfabriek');
-const ROUTE18_SHA = { 'route-18/index.html': '68099a04dd4b715f6f65c8fd7dd4a131f2fe418ec6aa3d8395d0e381a37bd857', 'tools/lesfabriek/src/engine/route-18.html.tpl': 'aaa2171915f6045295d6f142ec2532c24039ced15cc8b57a360f18df1439c834', 'tools/lesfabriek/src/lesdata/route-18.json': 'f3b3cab4f3c3d94a2e8979b1b258c610b1a16c5719b70c565259e98aabe5af2f' };
+const ROUTE18_SHA = { 'route-18/index.html': '3921a957ea3570e105686d770bc7b94f31af830a037d728b7592a21ce345219d', 'tools/lesfabriek/src/engine/route-18.html.tpl': 'ce33be098a2bd187a3aa0b055647eac3c1fa19a234e2db6746473ea241f035d4', 'tools/lesfabriek/src/lesdata/route-18.json': 'cc84dea90ce30dee7348ef4640580278eb576c42205f569ede730fd8dd6005b7' };
 const PAGE = () => fs.readFileSync(path.join(REPO, 'verzekerd', 'index.html'), 'utf8');
 const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'verzekerd.json'), 'utf8'));
 const V11 = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'verzekerd-v11.json'), 'utf8'));
