@@ -33,9 +33,9 @@
    "gelezen": "2026-12-23"
   },
   {
-   "text": "Ben je 18, doe je bol en woon je uit huis? Dan is je basisbeurs in 2027 meer dan € 300 per maand.",
+   "text": "Krijg je bij bol een basisbeurs en woon je uit huis? Dan is die in 2027 meer dan € 300 per maand.",
    "klopt": true,
-   "why": "Uitwonend is het € 361,44 en thuiswonend € 110,76 per maand.",
+   "why": "Uitwonend is het € 361,44. De beurs begint meestal in het kwartaal na je 18e verjaardag.",
    "talk": "Welke extra kosten heeft een student die uit huis woont?",
    "label": "DUO, bedragen",
    "bron_url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",

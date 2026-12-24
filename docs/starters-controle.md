@@ -69,3 +69,7 @@ Praatvragen: geen enkele vraagt naar iemands eigen geld, schuld, woning of gezin
 - DigiD Machtigen: de aanvraagpagina geeft geen details over de werking of over deelnemende organisaties.
 - Er ligt een wetsvoorstel over kredietregistratie (bewaartermijnen). Niet geopend; voor zover bekend niet van kracht in de eerste helft van 2027.
 - Mbo en aanloopfase: de DUO-pagina noemt mbo niet apart.
+
+## Nakomer, 24 december 2026
+
+Op main is de kwartaalregel voor de mbo-beurs hersteld (#178, #182): de beurs begint in het kwartaal na je 18e verjaardag, of op je verjaardag zelf als dat de eerste dag van een kwartaal is. De zin "Ben je 18, doe je bol en woon je uit huis?" gold dus niet voor iedereen van 18. Nieuw: "Krijg je bij bol een basisbeurs en woon je uit huis? Dan is die in 2027 meer dan € 300 per maand." De andere 59 stellingen zijn naast de herstelde feiten gelegd: geen andere wijziging nodig.
