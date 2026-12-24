@@ -77,3 +77,6 @@
   .ft-b a{color:#000}
   .ft-over{margin:12pt 0 0;padding:6pt 0 0;border-color:#000;break-inside:avoid}
 }
+
+/* Lange woorden (24 dec 2026): breken af in plaats van de pagina te verbreden, ook met een breder lettertype dan het onze. */
+.ft,.ft-b{overflow-wrap:anywhere}
