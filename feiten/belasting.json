@@ -43,7 +43,7 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?:vaak|meestal) (?:is dat |is dit )?{datum}", "datum voor aangifte is {datum}", "often (?:this is |that is )?{datum}"], "context": "aangifte|tax return"},
       "gebruikt": [
-        {"bestand": "18-check.html", "velden": ["regel 173", "regel 436"]},
+        {"bestand": "18-check.html", "velden": ["regel 174", "regel 438"]},
         {"bestand": "tools/lesfabriek/src/lesdata/belasting-terug.json", "velden": ["rooms[0].rules.lines[1][1]", "rooms[0].teacherDetail"]},
         {"bestand": "tools/lesfabriek/src/lesdata/en__belasting-terug.json", "velden": ["rooms[0].rules.lines[1][1]", "rooms[0].teacherDetail"]}
       ]
@@ -65,8 +65,8 @@
       "risico": "midden",
       "zoek": {"patronen": ["bij (?:maar )?{getal} (?:van de )?(?:werkgever|baas|baan)\\b", "maar bij {getal}\\b", "(?:with|at) (?:only |just )?{getal} (?:employer|job)\\b"], "context": "korting|credit"},
       "gebruikt": [
-        {"bestand": "docenten/leerdoelenkaart-eerste-bijbaan-mbo.html", "velden": ["regel 41"]},
-        {"bestand": "docenten/leerdoelenkaart-eerste-bijbaan.html", "velden": ["regel 41"]},
+        {"bestand": "docenten/leerdoelenkaart-eerste-bijbaan-mbo.html", "velden": ["regel 42"]},
+        {"bestand": "docenten/leerdoelenkaart-eerste-bijbaan.html", "velden": ["regel 42"]},
         {"bestand": "eerste-maand/index.html", "velden": ["regel 1100"]},
         {"bestand": "gereedschap/loonstrook.js", "velden": ["regel 19"]},
         {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1101"]},

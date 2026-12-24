@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="Een gratis check van 3 minuten voor leerlingen van 16 tot 18 jaar en hun ouders. Je krijgt een lijst om te printen: DigiD, zorgverzekering, zorgtoeslag, DUO, stemmen en meer.">
 <meta name="twitter:image" content="https://ollie0409.github.io/escape18/assets/img/og-team.png">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NHM4Xe1hPfq06bOjlXeVPM/fgKPrHiOTzljXH0QHlq8=' 'sha256-EeTE2jJtoZQvPK6bsJsH3uARA+//WbP8SqpdBNVFAOI='; style-src 'self' 'sha256-CtWqvNc/vrOU0Nqq2xm4qoY8usRj19qgy2MOIX2Tr6w='; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NHM4Xe1hPfq06bOjlXeVPM/fgKPrHiOTzljXH0QHlq8=' 'sha256-n6PmWkYpMCJ/uxiXf2Am1ZxZEA13IdZD+KoNquyQaAw='; style-src 'self' 'sha256-CtWqvNc/vrOU0Nqq2xm4qoY8usRj19qgy2MOIX2Tr6w='; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 
 <script>(function(){try{var t=localStorage.getItem('e18-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/e18.css">
@@ -157,6 +157,7 @@
 <ul class="ck-sources" id="ck-bronnenlijst">
 <li><a href="https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten">Rijksoverheid: Is een zorgverzekering verplicht?</a><span class="ck-fact">Je betaalt premie vanaf de 1e maand nadat je 18 bent geworden. Onder de 18 is er geen premie en geen eigen risico. Gecontroleerd op 24 december 2026.</span></li>
 <li><a href="https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/eigen-risico-zorgverzekering">Rijksoverheid: Eigen risico zorgverzekering</a><span class="ck-fact">Het verplichte eigen risico is € 385 in 2026 en € 400 vanaf 2027. Kinderen onder de 18 betalen het niet. Gecontroleerd op 24 december 2026.</span></li>
+<li><a href="https://www.zorginstituutnederland.nl/verzekerde-zorg/e/eigen-risico-zvw">Zorginstituut Nederland: Eigen risico</a><span class="ck-fact">In het jaar dat je 18 wordt, betaal je niet het hele eigen risico, maar een deel ervan. Gecontroleerd op 24 december 2026.</span></li>
 <li><a href="https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/kan-ik-zorgtoeslag-krijgen">Rijksoverheid: Kan ik zorgtoeslag krijgen?</a><span class="ck-fact">Je moet 18 zijn en een Nederlandse zorgverzekering hebben. Je vraagt het aan in Mijn toeslagen en kunt eerst een proefberekening doen. Gecontroleerd op 24 december 2026.</span></li>
 <li><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-ben-18-geworden-heb-ik-recht-op-toeslagen">Belastingdienst: Ik ben 18 geworden, heb ik recht op toeslagen?</a><span class="ck-fact">Vanaf je 18e verjaardag kun je waarschijnlijk toeslag krijgen. Regel vóór je 18e verjaardag je zorgverzekering. Huurtoeslag kan soms ook als je op kamers woont. Gecontroleerd op 24 december 2026.</span></li>
 <li><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-woon-bij-mijn-ouders">Belastingdienst: Ik woon bij mijn ouders, kan ik toeslag krijgen?</a><span class="ck-fact">Voor zorgtoeslag telt alleen je eigen inkomen, ook als je ouders je premie betalen. Je inkomen kan meetellen voor de huurtoeslag van je ouders. Gecontroleerd op 24 december 2026.</span></li>
@@ -313,6 +314,7 @@
     digid:'https://www.digid.nl/',
     zvw:'https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten',
     risico:'https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/eigen-risico-zorgverzekering',
+    risico18:'https://www.zorginstituutnederland.nl/verzekerde-zorg/e/eigen-risico-zvw',
     toeslagen:'https://www.toeslagen.nl/',
     toeslag18:'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-ben-18-geworden-heb-ik-recht-op-toeslagen',
     toeslagOuders:'https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-woon-bij-mijn-ouders',
@@ -371,9 +373,9 @@
       past?'Nu, zodra je een Nederlandse zorgverzekering hebt.':'Vanaf je 18e verjaardag, als je een Nederlandse zorgverzekering hebt.',
       [{t:'toeslagen.nl',u:U.toeslagen},{t:'Belastingdienst: toeslagen vanaf 18',u:U.toeslag18}],'toeslag-terugbetalen');
     add(2,'eigen-risico','Eigen risico',
-      'Vanaf je 18e heb je een eigen risico: € 385 in 2026 en € 400 vanaf 2027.',
+      'Vanaf je 18e heb je een eigen risico: € 385 in 2026 en € 400 vanaf 2027. In het jaar dat je 18 wordt, betaal je er maar een deel van.',
       past?'Dit geldt al sinds je 18e verjaardag.':'Dit geldt vanaf je 18e verjaardag op '+fmt(bday)+'. Daarvoor betaal je het niet.',
-      [{t:'Rijksoverheid: eigen risico',u:U.risico}],'verzekerd');
+      [{t:'Rijksoverheid: eigen risico',u:U.risico},{t:'Zorginstituut: in het jaar dat je 18 wordt',u:U.risico18}],'verzekerd');
     if(a.nu==='vo'){
       add(2,'tegemoetkoming','Tegemoetkoming scholieren (DUO)',
         'Vraag in Mijn DUO de tegemoetkoming scholieren aan: dat is een gift die je niet terug hoeft te betalen.',

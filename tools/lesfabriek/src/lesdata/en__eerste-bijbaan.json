@@ -268,7 +268,7 @@
      ],
      [
       "r2",
-      "Does your boss call you up less than 4 days in advance? Then you do not have to come."
+      "Does your boss call you up less than 4 days in advance? Then you do not have to come. A cao (collective labour agreement) can set a shorter period."
      ],
      [
       "r3",
@@ -392,7 +392,7 @@
    ],
    "digit": "3",
    "remember": "Does your contract last 6 months or less? Then there is no trial period. You may refuse a call-up less than 4 days in advance.",
-   "teacherNote": "In a cao (collective labour agreement) the call-up period can be shorter, but never shorter than 24 hours. You may also simply accept a call-up that is too late. With an on-call contract you get at least 3 hours of pay per call-up, even if you work less. That also applies to the 2-hour shifts in room 1 and room 3. From 1 January 2028 the nulurencontract disappears for most employees. An on-call contract is then still allowed for young people, school pupils and students with a side job (Ondernemersplein)."
+   "teacherNote": "In a cao (collective labour agreement) the call-up period can be shorter, but not shorter than 1 day. Only for seasonal work can a cao say that there is no minimum period. You may also simply accept a call-up that is too late. With an on-call contract you get at least 3 hours of pay per call-up, even if you work less. That also applies to the 2-hour shifts in room 1 and room 3. From 1 January 2028 the nulurencontract disappears for most employees. An on-call contract is then still allowed for young people, school pupils and students with a side job (Ondernemersplein)."
   },
   {
    "id": "uurloon",
@@ -719,7 +719,7 @@
     "9": "That is the digit after the decimal point. Take the digit before it."
    },
    "remember": "Always check your loonstrook (payslip). Look up the minimum wage for your age at the Rijksoverheid. Do you get too little? Talk to your employer. Does that not help? Then report it to the Nederlandse Arbeidsinspectie. Note: this story is set in 2026. From 1 January 2027 the amounts are higher.",
-   "teacherNote": "From their birthday, a young person gets the minimum wage for their new age. From 20 October 2026 Sam is entitled to at least € 5.92 per hour. Waiting until January is not allowed. On 1 January 2027 the minimumjeugdloon (youth minimum wage) goes up. Per hour: 15 years € 4.59; 16 years € 6.12; 17 years € 7.65; 18 years € 9.56. 19 years € 11.47; 20 years € 13.38; 21 years and older € 15.29. Source: Rijksoverheid, Bedragen minimumloon 2027, updated on 6 November 2026 (in Dutch). The link is under the sources. The questions are about November 2026, so the answers stay correct. Mention the new amounts in the discussion. The 2027 overview is shown at the start of this room, next to the 2026 table. It does not belong to the questions: whoever plays in 2027 still answers for November 2026. A loonstrook shows your hours worked, your gross wage, the taxes and contributions, and your net wage (Ondernemersplein, on pay and payslips, in Dutch). In this room nobody calculates: the pair looks for the row that is wrong, and says why."
+   "teacherNote": "From their birthday, a young person gets the minimum wage for their new age. From 20 October 2026 Sam is entitled to at least € 5.92 per hour. Waiting until January is not allowed. On 1 January 2027 the minimumjeugdloon (youth minimum wage) goes up. Per hour: 15 years € 4.59; 16 years € 6.12; 17 years € 7.65; 18 years € 9.56. 19 years € 11.47; 20 years € 13.38; 21 years and older € 15.29. Exception: for an employee with a Wajong benefit the employer can get permission from UWV to pay less (loondispensatie). Source: Rijksoverheid, Bedragen minimumloon 2027, updated on 6 November 2026 (in Dutch). The link is under the sources. The questions are about November 2026, so the answers stay correct. Mention the new amounts in the discussion. The 2027 overview is shown at the start of this room, next to the 2026 table. It does not belong to the questions: whoever plays in 2027 still answers for November 2026. A loonstrook shows your hours worked, your gross wage, the taxes and contributions, and your net wage (Ondernemersplein, on pay and payslips, in Dutch). In this room nobody calculates: the pair looks for the row that is wrong, and says why."
   },
   {
    "id": "rooster",
