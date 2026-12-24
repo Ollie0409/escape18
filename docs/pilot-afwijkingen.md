@@ -387,6 +387,15 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 - **Gevolg voor de meting:** de vragen en de telling veranderen niet. Er kunnen minder tweetallen uit de meting vallen door een verkeerde code, en twee klassen onder één code komen minder voor.
 - **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie (Gok, kijk, doe).
 
+## 19. Route 18 "Gok, kijk, doe": 0,4 seconde rust na een nieuw scherm (24 december 2026, ingaand bij de merge; hoort bij afwijking 13)
+
+- **Wanneer:** 24 december 2026, vóór de eerste januariles. Branch `claude/januari-pakket`. Mergen vóór 2 januari. Zelfde wijziging als deel 2 van afwijking 17, voor deze les.
+- **Versie in de logs:** `route-18-vcycli-1.0-20261224-31aaff2` (nummer 18) wordt `route-18-vcycli-1.0-20261224-989f22c`. De lesversie blijft cycli-1.0.
+- **Wat (raakt hoe een antwoord binnenkomt):** op de leerlingschermen doen tikken in de eerste 400 milliseconden na een nieuw scherm niets. Een dubbelklik op Start, met een getypte klascode, vulde soms meteen een antwoord in van de startcheck. De volgende kaart in een missie is geen nieuw scherm: daar geldt geen rust. Vegen en toetsen veranderen niet.
+- **Gelijk:** start- en eindcheck (byte voor byte), missies, startcodes, events, velden, sleutels, slotcode en netwerkverkeer (`python3 tools/structuur-proef/vergelijk_meting.py`).
+- **Gevolg voor de meting:** minder antwoorden in de startcheck die niemand koos. Klassen van vóór deze wijziging speelden zonder deze rust; `version` laat zien welke. Bij een vergelijking tussen versies noemen we dit.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie (Gok, kijk, doe).
+
 ## 15. Route 18 v1.2 en Verzekerd v1.2: sloten op de telefoon en drie zinnen rechtgezet (23 december 2026, ingaand bij de merge)
 
 - **Wanneer:** 23 december 2026, vóór de eerste januariles. Branch `claude/route18-v12-fix`. Mergen vóór 2 januari.

@@ -12,6 +12,11 @@
     "v": "cycli-1.0",
     "date": "2026-12-24",
     "text": "Kleine herstellingen voor de lessen van januari 2027, op het docentenscherm en in de kop van de startcheck en de eindcheck. De knop voor een nieuwe klas staat bovenaan het docentenscherm, en opent u het scherm met een les die al klaar is, dan vraagt het: dezelfde klas of een nieuwe klas? De klascode staat nu ook bij de startcheck en de eindcheck. De hulp bij een verkeerde klascode past nu bij deze les. Vragen, missies, startcodes, slot en start- en eindcheck zijn niet veranderd."
+   },
+   {
+    "v": "cycli-1.0",
+    "date": "2026-12-24",
+    "text": "Een tik in de eerste 0,4 seconde na een nieuw leerlingscherm doet niets, zodat een dubbelklik geen antwoord kiest. Vragen, antwoorden, slot en start- en eindcheck zijn niet veranderd."
    }
   ],
   "startLine": "De eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt.",

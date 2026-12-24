@@ -69,6 +69,10 @@ HAKEN = [
     ("saveT(); render('#shareq', true); } // R10", "saveT(); render('#shareq', true); if (CY) { const q = document.getElementById('tshare'); if (q) q.scrollIntoView({ block: 'center' }); } } // cycli: the question Ja or Nee stands below the board card; R10"),
     ("return `<header class=\"top\">${brand()}</header>\n      <section class=\"esc-a\"><p class=\"eyebrow\">${phase === 'start'", "return `<header class=\"top\">${brand()}${CY ? cyKlasTag() : ''}</header>\n      <section class=\"esc-a\"><p class=\"eyebrow\">${phase === 'start'"),
     ("  var SKIP = '.e18-ra,", "  var SKIP = '.e18-ra,.cy-klastag,"),
+    # afwijking 19 (24 Dec 2026): a click in the first 400 ms after a new pupil screen does nothing, as in Route 18 v1.2 (afwijking 17, part 2)
+    ("if (v === 'boss') bossSave(); if (v === 'win') endSave();\n    resSync();\n", "if (v === 'boss') bossSave(); if (v === 'win') endSave();\n    resSync(); if (!keepScroll) screenAt = performance.now(); // see REST_MS\n"),
+    ("  let fbAt = 0; // L-DOUBLETAP", "  // cycli, afwijking 19: the second tap of a double tap must not choose an answer on the screen that just came. An update of the same screen (render with\n  // keepScroll, e.g. the next card) starts no new rest. performance.now() never jumps with the clock of the laptop. E18_REST_MS is for the test suite.\n  const REST_MS = (typeof window.E18_REST_MS === 'number' && window.E18_REST_MS >= 0) ? window.E18_REST_MS : 400;\n  let screenAt = 0;\n  const resting = () => CY && !!S.run && !['start', 'teacher', 'proj'].includes(S.view) && performance.now() - screenAt < REST_MS;\n  let fbAt = 0; // L-DOUBLETAP"),
+    ("  // ----- events -----\n", "  // ----- events -----\n  app.addEventListener('click', e => { if (resting()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); // cycli, see REST_MS\n"),
 ]
 
 

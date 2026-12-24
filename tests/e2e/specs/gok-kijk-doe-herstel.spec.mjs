@@ -125,3 +125,30 @@ test('a class that runs on the old page goes on in the new one: same code for th
   expect(new Set(ev.map(e => e.session)).size).toBe(1); expect(ev.filter(e => e.type === 'start').length).toBe(1); expect(ev.filter(e => e.type === 'check').length).toBe(1);
   s.old = true; await page.reload(); await page.locator('#tstop').click(); s.old = false; await reopen(page); await expect(page.locator('#task')).toContainText(t.code);
 });
+
+// ---------- pilotafwijking 19: the rest after a new screen (E18_REST_MS as in a class: 400 ms) ----------
+const REST = () => Object.defineProperty(window, 'E18_REST_MS', { configurable: true, get: () => undefined, set: () => {} });
+test('a double tap on Start leaves the start check empty (typed class code, laptop and phone); the teacher screen has no rest', async ({ page, context }) => {
+  const t = await teacherStart(page, SLUG);
+  await page.locator('#tproj').click(); await page.evaluate(() => document.querySelector('#pback').click()); await expect(page.locator('#tproj')).toBeVisible();
+  for (const vp of [{ width: 1366, height: 768 }, { width: 1280, height: 720 }, { width: 360, height: 740 }]) for (const at of [[.12, .2], [.12, .8], [.4, .8], [.88, .8]]) {
+    const p = await context.newPage(); await p.addInitScript(REST); await p.setViewportSize(vp); await p.goto(SITE() + SLUG + '/?log=0'); await p.locator('#klas').fill(t.code); // log=0: these pages close at once, nothing to send
+    const b = p.locator('form[data-form="start"] button[type="submit"]'); await b.scrollIntoViewIfNeeded(); const r = await b.boundingBox();
+    await p.mouse.dblclick(r.x + r.width * at[0], r.y + r.height * at[1], { delay: 30 });
+    await expect(p.locator('form[data-form="check"]')).toBeVisible(); expect(await p.locator('form[data-form="check"] input:checked').count(), `${vp.width} ${at}`).toBe(0);
+    await p.close();
+  }
+});
+test('a double tap on Start missie or Verder chooses nothing in the mission that comes; the next card has no rest; the events are those of single taps', async ({ page, context, mock }) => {
+  const t = await teacherStart(page, SLUG), p = await context.newPage(); await p.addInitScript(REST); await p.goto(t.link);
+  const L = await lessonData(p), rest = () => p.waitForTimeout(450), M = L.cycli.missions[0].steps, st = async id => (await state(p)).cy.st[id];
+  const tap2 = async sel => { await p.locator(sel).click(); return p.evaluate(() => { const e = [...document.querySelectorAll('#app button:not([disabled]), #app label.opt, #app input[type="radio"]')]; e.forEach(x => x.click()); return e.length; }); };
+  expect(await tap2('form[data-form="start"] button[type="submit"]')).toBeGreaterThan(15); await expect(p.locator('form[data-form="check"] input:checked')).toHaveCount(0);
+  await rest(); await playLesson(p, L, { stopAt: 'unknown:pupil' }); await expect(p.locator('#cycode')).toBeVisible(); await rest();
+  await p.locator('#cycode').fill(String(await p.evaluate(() => window.E18_CYCLI.code(1, 0))));
+  expect(await tap2('#cystart')).toBeGreaterThan(1); let s = await st(M[0].id); expect(s.i).toBe(0); expect(s.first).toEqual({}); expect((await state(p)).cy.peek).toBe(false);
+  await rest(); expect(M[0].kind).toBe('veeg');
+  for (let i = 0; i < M[0].cards.length; i++) { const good = await p.evaluate(m => { const c = window.E18_CYCLI.state().cy.st[m.id]; return m.cards.find(x => x.id === c.queue[c.i]).good; }, M[0]); await p.locator(`[data-act="cy-veeg"][data-v="${good}"]`).click(); }
+  s = await st(M[0].id); expect(s.done).toBe(true); expect(Object.values(s.first).every(Boolean)).toBe(true);
+  await waitQueueEmpty(p); expect(mock.backend.events().filter(e => e.cls === t.code && e.type === 'answer').length).toBe(1);
+});

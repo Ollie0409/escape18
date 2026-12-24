@@ -4728,7 +4728,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const el = (focus && app.querySelector(focus)) || app.querySelector('h1');
     if (el) el.focus({ preventScroll: !!keepScroll });
     saveRun(); if (v === 'boss') bossSave(); if (v === 'win') endSave();
-    resSync();
+    resSync(); if (!keepScroll) screenAt = performance.now(); // see REST_MS
   }
   // Feedback after Controleer (persona QA M2): on a phone the "Nog niet goed" nudge or the right-answer card can sit above or below the screen after
   // a tap far down (multi-select, number, digit). After the render it is focused (render) and, when not fully in view, scrolled into view.
@@ -4770,6 +4770,11 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
   const isRight = (Q, v) => Q.type === 'sort' ? same(v, sortWant(Q)) : Q.type === 'spot' ? same(v, Q.correct) : Q.type === 'number' ? Math.abs(v - Q.correct) <= (Q.tolerance || 0) + 1e-9 : Q.type === 'multi' ? same(v, Q.correct) : v === Q.correct;
+  // cycli, afwijking 19: the second tap of a double tap must not choose an answer on the screen that just came. An update of the same screen (render with
+  // keepScroll, e.g. the next card) starts no new rest. performance.now() never jumps with the clock of the laptop. E18_REST_MS is for the test suite.
+  const REST_MS = (typeof window.E18_REST_MS === 'number' && window.E18_REST_MS >= 0) ? window.E18_REST_MS : 400;
+  let screenAt = 0;
+  const resting = () => CY && !!S.run && !['start', 'teacher', 'proj'].includes(S.view) && performance.now() - screenAt < REST_MS;
   let fbAt = 0; // L-DOUBLETAP: time of the last answer; links in the feedback card ignore taps for 500 ms after it
   function answer(v) {
     fbAt = now();
@@ -4903,6 +4908,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     try { window.print(); } finally { printing = false; printAt = now(); printLast = cls; }
   }
   // ----- events -----
+  app.addEventListener('click', e => { if (resting()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); // cycli, see REST_MS
   app.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.esc-fb a[href]'); if (a && now() - fbAt < 500) { e.preventDefault(); e.stopPropagation(); } }, true);
   app.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
