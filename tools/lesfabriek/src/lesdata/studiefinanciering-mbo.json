@@ -318,7 +318,7 @@
      ],
      [
       "r3",
-      "Je studiefinanciering begint in het kwartaal nadat je 18 bent geworden."
+      "Je studiefinanciering begint in het kwartaal nadat je 18 bent geworden. Ben je jarig op de 1e dag van een kwartaal, zoals 1 oktober? Dan begint het op die dag."
      ],
      [
       "r4",
@@ -461,7 +461,7 @@
     "2": "In februari word je 18. Neem de eerste maand van het kwartaal daarna.",
     "3": "Maart hoort nog bij het kwartaal van je verjaardag."
    },
-   "remember": "Voor je 18e: alleen het reisproduct. Vanaf het kwartaal na je 18e: studiefinanciering. In de bbl krijg je geen studiefinanciering.",
+   "remember": "Voor je 18e: alleen het reisproduct. Studiefinanciering begint in het kwartaal na je 18e. Ben je jarig op de 1e dag van een kwartaal? Dan begint het op die dag. In de bbl krijg je geen studiefinanciering.",
    "teacherNote": "Bol onder de 18: alleen het studentenreisproduct. Studiefinanciering begint meestal op de eerste dag van het kwartaal na de 18e verjaardag; wie op de eerste dag van een kwartaal 18 wordt, kan die dag al beginnen. Bbl: geen studiefinanciering.",
    "teacherDetail": "Precies volgens de wet: studiefinanciering gaat in op de 1e dag van de maand na het kwartaal waarin je 18 wordt. Word je 18 op de 1e dag van een kwartaal, bijvoorbeeld op 1 juli? Dan gaat het die dag al in. Je moet op de 1e van de maand ingeschreven staan. Vraag het liefst minstens 8 weken eerder aan in Mijn DUO, met DigiD. Voor het lopende schooljaar kan het nog met terugwerkende kracht, vanaf 1 augustus; het reisproduct niet. Het reisproduct krijg je vanaf de maand waarin je met de bol begint, ook onder de 18. Bbl, deeltijd en extraneus geven geen studiefinanciering. Je moet jonger zijn dan 30 als je studiefinanciering ingaat. Er gelden ook regels voor nationaliteit en verblijfsvergunning.",
    "discuss": [

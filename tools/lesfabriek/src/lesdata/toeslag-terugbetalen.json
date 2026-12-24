@@ -806,7 +806,7 @@
    },
    "remember": "Na het jaar telt je echte inkomen. Te veel gekregen? Dan betaal je terug.",
    "teacherNote": "Verband met de les over aangifte: het inkomen uit de aangifte bepaalt ook de toeslag. Gespreksvraag: wat had Fenna in 2026 beter kunnen doen?",
-   "teacherDetail": "Na het jaar maakt Dienst Toeslagen de definitieve berekening met het inkomen dat de Belastingdienst vaststelt (Belastingdienst, Controleer of uw inkomen nog klopt; In mijn definitieve berekening staat dat ik zorgtoeslag moet terugbetalen: waarom?). Was het voorschot te hoog, dan betaal je terug; was het te laag, dan krijg je geld (Volgens mijn definitieve berekening krijg ik nog geld). Kun je niet in één keer betalen, dan kun je een betalingsregeling krijgen (Kan ik een betalingsregeling krijgen?). Heel kleine bedragen hoef je soms niet terug te betalen of krijg je niet uitbetaald; de grens staat op de pagina Een klein bedrag aan toeslag terugbetalen. De les noemt die grens niet. De standaard betalingsregeling regel je zelf, in hooguit 24 maanden, met rente (4,3% sinds 1 januari 2026); dat staat niet in de leerlingtekst. Wanneer de definitieve berekening komt, verschilt per persoon; 15 juni 2027 is een verhaaldatum. Alle bedragen zijn verzonnen.",
+   "teacherDetail": "Na het jaar maakt Dienst Toeslagen de definitieve berekening met het inkomen dat de Belastingdienst vaststelt (Belastingdienst, Controleer of uw inkomen nog klopt; In mijn definitieve berekening staat dat ik zorgtoeslag moet terugbetalen: waarom?). Was het voorschot te hoog, dan betaal je terug; was het te laag, dan krijg je geld (Volgens mijn definitieve berekening krijg ik nog geld). Kun je niet in één keer betalen, dan kun je een betalingsregeling krijgen (Kan ik een betalingsregeling krijgen?). Heel kleine bedragen hoef je soms niet terug te betalen of krijg je niet uitbetaald; de grens staat op de pagina Een klein bedrag aan toeslag terugbetalen. De les noemt die grens niet. De standaard betalingsregeling regel je zelf, in hooguit 24 maanden, met rente (4,3% in 2026; kijk voor 2027 op belastingdienst.nl); dat staat niet in de leerlingtekst. Wanneer de definitieve berekening komt, verschilt per persoon; 15 juni 2027 is een verhaaldatum. Alle bedragen zijn verzonnen.",
    "discuss": [
     "Wat had Fenna in 2026 kunnen doen om dit te voorkomen?"
    ]
@@ -1164,7 +1164,7 @@
    },
    {
     "q": "Krijg je vanzelf een betalingsregeling?",
-    "a": "Je regelt het zelf en hoeft er niet voor te bellen. Je kiest in hoeveel maanden je betaalt, hooguit 24. Je betaalt dan wel rente (4,3% sinds 1 januari 2026). Lukt 24 maanden niet? Vraag dan een persoonlijke betalingsregeling aan."
+    "a": "Je regelt het zelf en hoeft er niet voor te bellen. Je kiest in hoeveel maanden je betaalt, hooguit 24. Je betaalt dan wel rente (4,3% in 2026; kijk voor 2027 op belastingdienst.nl). Lukt 24 maanden niet? Vraag dan een persoonlijke betalingsregeling aan."
    },
    {
     "q": "Wat heeft de aangifte met de toeslag te maken?",
