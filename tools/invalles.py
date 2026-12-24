@@ -3,6 +3,7 @@
 Usage, from the repo root: python3 tools/invalles.py   (writes tools/invalles-*.html and docenten/invalles/*.pdf)
 Facts about the lesson come from kopen-onder-druk/docent.pdf and the lesson screens (checked 23 December 2026)."""
 import os, subprocess, sys
+import csp
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 URL = 'ollie0409.github.io/escape18/kopen-onder-druk/'
@@ -147,6 +148,7 @@ def bord():
 for name, fn, title in (('met-laptops', laptops, 'met laptops'), ('alleen-bord', bord, 'alleen het bord')):
     src = os.path.join(ROOT, 'tools', 'invalles-%s.html' % name)
     with open(src, 'w', encoding='utf-8') as f:
-        f.write('<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-                '<title>Invalles Kopen onder druk, %s</title><style>%s</style></head><body>\n%s\n<div class="back">%s</div>\n</body></html>\n' % ((title, CSS) + fn()))
+        f.write('<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="%s"><meta name="robots" content="noindex">'
+                '<title>Invalles Kopen onder druk, %s</title><style>%s</style></head><body>\n%s\n<div class="back">%s</div>\n</body></html>\n' % ((csp.DEFAULT_POLICY, title, CSS) + fn()))
+    csp.write(src)  # sha256 of the inline style, same as the other pages in tools/
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'html2pdf.py'), src, os.path.join(ROOT, 'docenten', 'invalles', 'invalles-%s.pdf' % name)], check=True)
