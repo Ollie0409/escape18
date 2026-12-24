@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="Een gratis check van 3 minuten voor leerlingen van 16 tot 18 jaar en hun ouders. Je krijgt een lijst om te printen: DigiD, zorgverzekering, zorgtoeslag, DUO, stemmen en meer.">
 <meta name="twitter:image" content="https://ollie0409.github.io/escape18/assets/img/og-team.png">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NHM4Xe1hPfq06bOjlXeVPM/fgKPrHiOTzljXH0QHlq8=' 'sha256-HYWL5znWWsFU3Dt/teG8DFis61IaYagoC7mMdEXt+so='; style-src 'self' 'sha256-CtWqvNc/vrOU0Nqq2xm4qoY8usRj19qgy2MOIX2Tr6w='; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NHM4Xe1hPfq06bOjlXeVPM/fgKPrHiOTzljXH0QHlq8=' 'sha256-6nJk4Lh+0T0ozKYl756YZZxS7TtbhsyMezBT0O8zzyw='; style-src 'self' 'sha256-CtWqvNc/vrOU0Nqq2xm4qoY8usRj19qgy2MOIX2Tr6w='; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 
 <script>(function(){try{var t=localStorage.getItem('e18-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/e18.css">
@@ -331,6 +331,8 @@
     var past=bday<=today;
     var prem=new Date(bday.getFullYear(),bday.getMonth()+1,1);
     var kwartaal=new Date(bday.getFullYear(),(Math.floor(bday.getMonth()/3)+1)*3,1);
+    /* Jarig op 1 januari, 1 april, 1 juli of 1 oktober: DUO laat mbo-studiefinanciering dan op de verjaardag ingaan, en de kinderbijslag kijkt naar de eerste dag van het kwartaal (AKW art. 7). */
+    var opEerste=bday.getDate()===1&&bday.getMonth()%3===0,ingang=opEerste?bday:kwartaal;
     var voor=past?'Nu.':'Vóór je 18e verjaardag op '+fmt(bday)+'.';
     var mbo=a.nu==='mbo';
     var items=[],parents=[];
@@ -374,7 +376,7 @@
     if(a.nu==='mbo'||a.daarna==='mbo'){
       add(2,'studiefinanciering-mbo','Studiefinanciering voor het mbo (DUO)',
         'Vraag studiefinanciering aan in Mijn DUO: op het mbo (bol) kun je geld krijgen vanaf het kwartaal nadat je 18 wordt.',
-        'Vraag het aan vóór het einde van het schooljaar (31 juli). Je krijgt geld vanaf '+fmt(kwartaal)+'.',
+        'Vraag het aan vóór het einde van het schooljaar (31 juli). Je krijgt geld vanaf '+fmt(ingang)+(opEerste?', je verjaardag.':'.'),
         [{t:'DUO: je doet mbo',u:U.duoMbo}],'studiefinanciering-mbo');
     }
     if(a.daarna==='hbo'){
@@ -429,7 +431,7 @@
 
     /* ouders (u-vorm) */
     parents.push({id:'ouders-kinderbijslag',title:'Kinderbijslag stopt',
-      text:'U krijgt geen kinderbijslag meer voor uw kind vanaf het kwartaal na de 18e verjaardag, dus vanaf '+fmt(kwartaal)+'.',
+      text:'U krijgt geen kinderbijslag meer voor uw kind vanaf '+(opEerste?'de 18e verjaardag, ':'het kwartaal na de 18e verjaardag, dus vanaf ')+fmt(ingang)+'.',
       when:'Dit gaat vanzelf. Houd er rekening mee in uw maandbudget.',links:[{t:'DUO: je doet voortgezet onderwijs',u:U.duoVo},{t:'DUO: je doet mbo',u:U.duoMbo}]});
     if(a.zorg!=='zelf'){
       parents.push({id:'ouders-zorgpremie',title:'Afspraak over de zorgpremie',
@@ -446,8 +448,8 @@
        1 January 2027, 17 March 2027, 1 March), and only if that date is after today. Items without such a date get none. */
     var maart=new Date(today.getFullYear(),2,1);if(maart<=today)maart=new Date(today.getFullYear()+1,2,1);
     var D={zorgverzekering:bday,bank:bday,aansprakelijkheid:bday,zorgtoeslag:bday,'eigen-risico':bday,huurtoeslag:bday,
-      tegemoetkoming:past?null:kwartaal,'studiefinanciering-mbo':kwartaal,minimumloon:JEUGDLOON,
-      stemmen:bday<=ELECTION?ELECTION:null,aangifte:maart,'ouders-kinderbijslag':kwartaal,'ouders-zorgpremie':bday};
+      tegemoetkoming:past?null:kwartaal,'studiefinanciering-mbo':ingang,minimumloon:JEUGDLOON,
+      stemmen:bday<=ELECTION?ELECTION:null,aangifte:maart,'ouders-kinderbijslag':ingang,'ouders-zorgpremie':bday};
     items.concat(parents).forEach(function(i){var d=D[i.id];i.date=d&&d>today?d:null});
     return {items:items,parents:parents,past:past};
   }
