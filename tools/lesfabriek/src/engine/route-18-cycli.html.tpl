@@ -3717,7 +3717,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function doePicks(a) { // quick days, none after the own last day
     const td = v13Today(), f = doeInfo(a), last = f && f.kind === 'own' && !f.past ? f.when.dt : null, add = n => new Date(td.getFullYear(), td.getMonth(), td.getDate() + n), sat = (6 - td.getDay() + 7) % 7 || 7;
     const D = [...new Set(a.state === 'dag' ? [0, sat, sat === 7 ? 3 : 7] : [1, sat, 7])].map(add), op = D.filter(d => !last || d <= last); // a next step is not for today,
-    if (last && op.length < 2 && !op.some(d => +d === +td)) op.unshift(add(0)); // except when the own last day is today or tomorrow
+    if (last && !op.length) op.push(add(0)); // except when today is the own last day
     return (op.length ? op : D).map(d => [v13Iso(d), +d === +td ? DOES.today : doeDay(d).txt.replace(/ \d{4}$/, '')]);
   }
   function doeBody(a) {
