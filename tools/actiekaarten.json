@@ -18,9 +18,9 @@
       "slug": "verzekerd",
       "titel": "Check je verzekeringen",
       "acties": [
-        {"tekst": "Pak een polis van thuis en lees wat er bij 'Wie is verzekerd' staat. Sta jij erbij? Schrijf op: ja, nee of weet ik niet.", "basis": "lees ik op een polis van thuis wat er bij 'Wie is verzekerd' staat"},
-        {"tekst": "Komt er een scooter, brommer, motor of auto op jouw naam? Dan is een WA-verzekering bijna altijd verplicht. Regel die op tijd.", "basis": "Dan is een WA-verzekering bijna altijd verplicht"},
-        {"tekst": "Zoek op hoe hoog het verplicht eigen risico is en schrijf het bedrag op.", "basis": "zoek ik op hoe hoog het verplicht eigen risico is"}
+        {"tekst": "Pak een polis van thuis en lees wat er bij 'Wie is verzekerd' staat. Sta jij erbij? Schrijf op: ja, nee of weet ik niet.", "basis": "Bij je eigen polis: lees Wie is verzekerd"},
+        {"tekst": "Komt er een scooter, brommer, motor of auto op jouw naam? Dan is een WA-verzekering bijna altijd verplicht. Regel die op tijd.", "basis": "Dan moet je een WA-verzekering hebben"},
+        {"tekst": "Zoek op hoe hoog het verplicht eigen risico is en schrijf het bedrag op.", "basis": "Het verplicht eigen risico is in 2027"}
       ],
       "hulp": "ro18"
     },
@@ -59,8 +59,8 @@
       "titel": "Jouw route na school",
       "acties": [
         {"tekst": "Zoek één meeloopdag, open dag of proefstudeerdag op en zet de datum in je agenda.", "basis": "zoek ik één meeloopdag of proefstudeerdag op en zet ik de datum in mijn agenda"},
-        {"tekst": "Zet de aanmelddata die voor jou gelden in je agenda: 15 januari (numerus fixus), 1 april (mbo), 1 mei (andere bachelors).", "basis": "15 januari voor een numerus fixus, 1 april voor het mbo, 1 mei voor andere bachelors"},
-        {"tekst": "Vraag je mentor of decaan om toestemming van school voor je meeloopdag of open dag.", "basis": "Toestemming van school regel ik bij"}
+        {"tekst": "Zet de aanmelddata die voor jou gelden in je agenda: 15 januari (numerus fixus), 1 april (mbo), 1 mei (andere bachelors).", "basis": "15 januari (numerus fixus), 1 april (mbo) en 1 mei (andere bachelors)"},
+        {"tekst": "Vraag je mentor of decaan om toestemming van school voor je meeloopdag of open dag.", "basis": "Vraag toestemming bij je school, via je mentor of decaan"}
       ],
       "hulp": "roDeadline"
     },
@@ -98,7 +98,7 @@
       "slug": "studiefinanciering-mbo",
       "titel": "Studiefinanciering in het mbo",
       "acties": [
-        {"tekst": "Ben je jonger dan 18: je krijgt alleen het reisproduct. Studiefinanciering komt vanaf het kwartaal na je 18e.", "basis": "Voor je 18e: alleen het reisproduct. Vanaf het kwartaal na je 18e: studiefinanciering."},
+        {"tekst": "Ben je jonger dan 18: je krijgt alleen het reisproduct. Studiefinanciering komt vanaf het kwartaal na je 18e.", "basis": "Studiefinanciering begint in het kwartaal na je 18e"},
         {"tekst": "Doe je bbl: dan krijg je geen studiefinanciering.", "basis": "In de bbl krijg je geen studiefinanciering."},
         {"tekst": "Ben je 18 of ouder: vraag in Mijn DUO studiefinanciering en de aanvullende beurs aan.", "basis": "vraag ik studiefinanciering en de aanvullende beurs aan in Mijn DUO"}
       ],
@@ -140,7 +140,7 @@
       "acties": [
         {"tekst": "Ga je een kamer of studio huren? Maak foto's van de woning als je erin gaat en als je eruit gaat.", "basis": "maak ik foto's van de woning"},
         {"tekst": "Doe de huurprijscheck van de Huurcommissie en kijk of je huur niet te hoog is.", "basis": "doe ik de huurprijscheck van de Huurcommissie"},
-        {"tekst": "Krijg je huurtoeslag? Zet een herinnering in je telefoon: veranderingen geef je binnen 4 weken door.", "basis": "veranderingen geef je binnen 4 weken door"}
+        {"tekst": "Krijg je huurtoeslag? Zet een herinnering in je telefoon: veranderingen geef je binnen 4 weken door.", "basis": "Wijzigingen geef je binnen 4 weken door"}
       ],
       "hulp": "hcCheckZ"
     },
@@ -148,7 +148,7 @@
       "slug": "toeslag-terugbetalen",
       "titel": "Toeslag: houd je schatting kloppend",
       "acties": [
-        {"tekst": "Krijg je een toeslag? Kijk in Mijn toeslagen welk inkomen je hebt geschat. Verandert je inkomen? Geef je nieuwe schatting door.", "basis": "Verandert je inkomen? Geef snel je nieuwe schatting door in Mijn toeslagen."},
+        {"tekst": "Krijg je een toeslag? Kijk in Mijn toeslagen welk inkomen je hebt geschat. Verandert je inkomen? Geef je nieuwe schatting door.", "basis": "Geef je nieuwe schatting meteen door in Mijn toeslagen"},
         {"tekst": "Zet een herinnering in je telefoon om je schatting te checken.", "basis": "Hier zet ik een herinnering om mijn schatting te checken"},
         {"tekst": "Krijg je een bericht met een betaallink? Klik niet op de link. Log zelf in.", "basis": "log ik zelf in en klik ik niet op de link"}
       ],
