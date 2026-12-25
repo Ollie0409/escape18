@@ -12,6 +12,8 @@
                                                          check question (checkoverlap.py, pilotafwijking 4 and concept-afwijking 8).
   python3 tools/lesfabriek/make.py build [page ...]   build topic-engine pages from src into the repository (all pages if none
                                                       given), then run the CSP check on them.
+  python3 tools/lesfabriek/gemeente.py <id>           build the gemeente-editie of src/gemeenten/<id>.json (g/<id>/...); check
+                                                      (step 1b) fails when an edition no longer matches its national lessons.
   python3 tools/lesfabriek/make.py pdf <slug> ...     rebuild docent.pdf, and for a listed lesson also the checklist dag 1 and the
                                                       pilot pack, then stamp them (stamp.py) and compress the pack with qpdf
                                                       (squeeze below). Needs Python Playwright with Chromium, pypdf, reportlab and qpdf. Older-engine lessons (eerste-maand, je-eerste-maand-vmbo,
@@ -26,7 +28,7 @@ F = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(F))
 PY = sys.executable
 # lessons whose data meet validate.py today; a regression here fails the check (the others are older and only listed)
-STRICT = {'bankzaken', 'g__rotterdam__rekening-blijft-liggen', 'huurder-rechten', 'je-eerste-papieren', 'je-eerste-stem', 'kopen-onder-druk',
+STRICT = {'bankzaken', 'g__rotterdam__rekening-blijft-liggen', 'g__voorne-aan-zee__rekening-blijft-liggen', 'huurder-rechten', 'je-eerste-papieren', 'je-eerste-stem', 'kopen-onder-druk',
           'lenen-en-rood-staan', 'maandbudget', 'mag-ik-werken', 'nu-kopen-later-betalen', 'rekening-blijft-liggen', 'samenwonen',
           'studieschuld', 'toeslag-terugbetalen', 'veilig-op-stage', 'zorgpremie-achterstand'}
 
@@ -51,6 +53,9 @@ def check():
     bad = 0
     print('1. rebuild from src (temporary folder) equals the repository')
     bad += run([PY, f'{F}/build_all.py', '--verify'], quiet=True) != 0
+    for g in sorted(glob.glob(f'{F}/src/gemeenten/*.json')):  # werkorder deel 2 item 3: editions follow their national lessons
+        print(f'1b. gemeente-editie {os.path.basename(g)[:-5]}: lesson data equal national lesson + local texts')
+        bad += run([PY, f'{F}/gemeente.py', os.path.basename(g)[:-5], '--check'], quiet=True) != 0
     print('2. validate.py on the new-format lessons')
     older = []
     for f in sorted(glob.glob(f'{F}/src/lesdata/*.json')):

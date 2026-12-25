@@ -1,0 +1,180 @@
+{
+ "_about": "Gemeente-editie Voorne aan Zee (demo, niet in opdracht). Bron: Google Doc 'Groei G: lokale hulp Voorne aan Zee' (overzichtschat, 6 Dec 2026); elk telefoonnummer en elke tijd nagelopen op www.voorneaanzee.nl, stichting-push.nl en geldfit.nl op 6 december 2026. Bouwen: python3 tools/lesfabriek/gemeente.py voorne-aan-zee.",
+ "population": {
+  "value": 75012,
+  "date": "2026-01-01",
+  "source": "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=Perioden eq '2026JJ00' (CBS Regionale kerncijfers Nederland 70072NED, TotaleBevolking_1, gewijzigd 2026-10-16)",
+  "retrieved": "2026-12-08"
+ },
+ "edition": {
+  "edition": "voorne-aan-zee",
+  "gemeente": "Voorne aan Zee",
+  "website": "https://www.voorneaanzee.nl/",
+  "funded": false,
+  "demo": true,
+  "checked": "2026-12-06",
+  "validUntil": "2027-07-01",
+  "items": [
+   {
+    "id": "sociaal-gebiedsteam",
+    "for": "iedereen",
+    "who": "Sociaal gebiedsteam van de gemeente Voorne aan Zee",
+    "what": "Vragen over geld, zorg of problemen thuis. Ze zoeken met je naar de juiste hulp of sturen je door.",
+    "how": "Bel de gemeente en vraag naar het sociaal gebiedsteam. Of loop binnen: elke donderdag, 10.00 tot 12.00 uur, in de bibliotheek in winkelcentrum De Struytse Hoeck in Hellevoetsluis.",
+    "phone": "14 0181",
+    "url": "https://www.voorneaanzee.nl/sociaal-gebiedsteam",
+    "source": "https://www.voorneaanzee.nl/sociaal-gebiedsteam",
+    "checked": "2026-12-06"
+   },
+   {
+    "id": "preventieteam",
+    "who": "Preventieteam geldzaken van de gemeente",
+    "what": "Nog geen schulden, maar moeite om rond te komen? Ze helpen met je budget, met betalingsachterstanden voorkomen en met toeslagen aanvragen.",
+    "how": "Bel maandag tot en met vrijdag, 8.00 tot 17.00 uur, of mail. De gemeente werkt op afspraak.",
+    "phone": "14 0181",
+    "email": "preventieteam@voorneaanzee.nl",
+    "url": "https://www.voorneaanzee.nl/hulp-bij-geldzaken-en-schulden",
+    "source": "https://www.voorneaanzee.nl/hulp-bij-geldzaken-en-schulden en https://www.voorneaanzee.nl/contact-en-openingstijden",
+    "checked": "2026-12-06"
+   },
+   {
+    "id": "ido",
+    "for": "iedereen",
+    "who": "Informatiepunt Digitale Overheid in de bibliotheek",
+    "what": "Hulp met DigiD en websites van de overheid. Gratis, en je hoeft geen lid van de bibliotheek te zijn.",
+    "how": "Loop binnen op het spreekuur in de bibliotheek in Brielle, Hellevoetsluis, Oostvoorne of Rockanje. De tijden staan op de website van de bibliotheek. Voor een afspraak bel je de bibliotheek.",
+    "phone": "(088) 006 75 00",
+    "url": "https://www.voorneaanzee.nl/informatiepunt-digitale-overheid",
+    "source": "https://www.voorneaanzee.nl/informatiepunt-digitale-overheid",
+    "checked": "2026-12-06"
+   },
+   {
+    "id": "ik-word-18",
+    "for": "tot 18",
+    "who": "Pagina 'Ik word 18' van de gemeente",
+    "what": "Een lijst van wat je regelt als je 18 wordt, van DigiD tot zorgtoeslag en stemrecht. Krijg je jeugdhulp? Neem minstens twee maanden voor je 18e contact op met je jeugdconsulent.",
+    "how": "Lees de lijst op de website. Vragen? Bel de gemeente.",
+    "phone": "14 0181",
+    "url": "https://www.voorneaanzee.nl/18worden",
+    "source": "https://www.voorneaanzee.nl/18worden (gewijzigd 29 oktober 2026)",
+    "checked": "2026-12-06"
+   },
+   {
+    "id": "jongerenwerk",
+    "for": "iedereen",
+    "who": "Jongerenwerk van Stichting PUSH",
+    "what": "Jongerenwerkers voor alle jongeren van 10 tot 25 jaar. Je vindt ze op straat, op school, in buurthuizen en online.",
+    "how": "Bel of mail Stichting PUSH en vraag naar het jongerenwerk.",
+    "phone": "0181 31 66 88",
+    "email": "info@stichting-push.nl",
+    "url": "https://www.stichting-push.nl/",
+    "source": "https://www.voorneaanzee.nl/stichting-push en https://www.stichting-push.nl/contact",
+    "checked": "2026-12-06"
+   },
+   {
+    "id": "geldfit",
+    "for": "iedereen",
+    "who": "Geldfit",
+    "what": "Vragen over geld of schulden? Doe de test of praat met iemand die met je meedenkt.",
+    "how": "Doe de test op de website, of bel gratis: maandag tot en met vrijdag, 9.00 tot 21.00 uur.",
+    "phone": "0800-8115",
+    "url": "https://geldfit.nl/",
+    "source": "https://geldfit.nl/",
+    "checked": "2026-12-06",
+    "national": true
+   }
+  ],
+  "teacherOnly": [
+   {
+    "id": "schuldhulp",
+    "who": "Schuldhulpverlening van de gemeente (met Geldplein Rotterdam)",
+    "what": "Schuldhulp voor inwoners van 18 jaar of ouder. De gemeente werkt samen met Geldplein Rotterdam (voorheen Kredietbank Rotterdam).",
+    "how": "Aanmelden online met DigiD, of via telefoon, mail of een afspraak. Binnen 14 dagen volgt contact voor een eerste afspraak; bij een crisis een afspraak binnen 3 werkdagen.",
+    "phone": "14 0181",
+    "email": "gemeente@voorneaanzee.nl",
+    "url": "https://www.voorneaanzee.nl/hulp-bij-geldzaken-en-schulden",
+    "source": "https://www.voorneaanzee.nl/hulp-bij-geldzaken-en-schulden",
+    "checked": "2026-12-06"
+   },
+   {
+    "id": "gebiedsteam-docent",
+    "who": "Sociaal gebiedsteam (voor hulp- en zorgverleners)",
+    "what": "Zorgen over een leerling of gezin? U kunt het team bellen of mailen. Ook het schoolmaatschappelijk werk, het CJG of de praktijkondersteuner jeugd van de huisarts kan helpen.",
+    "how": "Bel maandag tot en met vrijdag, 9.00 tot 17.00 uur, en vraag naar het sociaal gebiedsteam, of mail.",
+    "phone": "14 0181",
+    "email": "info@sociaalgebiedsteam.nl",
+    "url": "https://www.voorneaanzee.nl/sociaal-gebiedsteam",
+    "source": "https://www.voorneaanzee.nl/sociaal-gebiedsteam",
+    "checked": "2026-12-06"
+   },
+   {
+    "id": "bereken-je-recht",
+    "who": "Bereken je recht (regelingen van de gemeente)",
+    "what": "Een korte test of een huishouden recht heeft op regelingen van de gemeente. Hangt af van het inkomen van het gezin: alleen voor de docent, niet als vraag in de klas.",
+    "how": "Test online; vragen via 14 0181.",
+    "phone": "14 0181",
+    "url": "https://berekenjerecht.nl/voorneaanzee",
+    "source": "https://www.voorneaanzee.nl/hulp-bij-geldzaken-en-schulden",
+    "checked": "2026-12-06"
+   }
+  ]
+ },
+ "lessons": [
+  "eerste-bijbaan-mbo",
+  "op-kamers",
+  "rekening-blijft-liggen",
+  "studiefinanciering-mbo",
+  "verzekerd"
+ ],
+ "template": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+ "local": {
+  "op-kamers": {
+   "replace": [
+    {
+     "old": "het huis van je ouders in Dorpsveen naar Zeestad.",
+     "new": "het huis van je ouders in Voorne aan Zee naar Zeestad."
+    },
+    {
+     "old": "Dorpsveen en Zeestad zijn verzonnen gemeenten.",
+     "new": "Zeestad is een verzonnen gemeente."
+    },
+    {
+     "old": "Bij de gemeente Dorpsveen, waar je vandaan komt",
+     "new": "Bij de gemeente Voorne aan Zee, waar je vandaan komt"
+    },
+    {
+     "old": "\"rdamVerhuis\"",
+     "new": "\"gemVerhuis\"",
+     "count": 3
+    },
+    {
+     "old": "de woonsituatie zet je zelf in Mijn DUO (DUO).\"",
+     "new": "de woonsituatie zet je zelf in Mijn DUO (DUO). Voorne aan Zee zegt hetzelfde: doorgeven bij de gemeente waar je gaat wonen, maximaal 4 weken voor de verhuizing en uiterlijk 5 dagen erna.\""
+    },
+    {
+     "old": "Vraag het na bij je verhuurder.\"",
+     "new": "Vraag het na bij je verhuurder. Hulp nodig met DigiD of de website van Dienst Toeslagen? In Voorne aan Zee kun je naar het Informatiepunt Digitale Overheid in de bibliotheek.\""
+    }
+   ],
+   "sources": {
+    "gemVerhuis": {
+     "name": "Gemeente Voorne aan Zee, verhuizing doorgeven",
+     "url": "https://www.voorneaanzee.nl/verhuizing-doorgeven",
+     "checked": "2026-12-06",
+     "until": "Yearly edition check in June"
+    },
+    "gemIdo": {
+     "name": "Gemeente Voorne aan Zee, Informatiepunt Digitale Overheid",
+     "url": "https://www.voorneaanzee.nl/informatiepunt-digitale-overheid",
+     "checked": "2026-12-06",
+     "until": "Yearly edition check in June"
+    }
+   },
+   "addSources": {
+    "rooms.3.questions.2": [
+     "gemIdo"
+    ]
+   }
+  }
+ }
+}

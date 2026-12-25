@@ -1,0 +1,108 @@
+{
+ "_about": "Gemeente-editie Barneveld (demo, niet in opdracht). Elke hulpverwijzing is op de datum bij het item opgehaald van de bron in het veld source; geen telefoonnummer of tijd staat erin die niet op die pagina stond. Bouwen: python3 tools/gemeente/edities.py build barneveld.",
+ "population": {
+  "value": 63926,
+  "date": "2026-01-01",
+  "source": "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=Perioden eq '2026JJ00' (CBS Regionale kerncijfers Nederland 70072NED, TotaleBevolking_1, gewijzigd 2026-10-16)",
+  "retrieved": "2026-12-08"
+ },
+ "edition": {
+  "edition": "barneveld",
+  "gemeente": "Barneveld",
+  "website": "https://www.barneveld.nl/",
+  "funded": false,
+  "demo": true,
+  "checked": "2026-12-08",
+  "validUntil": "2027-07-01",
+  "items": [
+   {
+    "id": "hulp-bij-schulden",
+    "for": "iedereen",
+    "who": "Hulp bij schulden van de gemeente Barneveld",
+    "what": "Praat met een budgetcoach van de gemeente over geldzorgen en schulden.",
+    "how": "Bel tussen 9.00 en 13.00 uur om een afspraak te maken, of vul het contactformulier op de website in. Je kunt ook een sms of WhatsApp sturen naar 06 15499054.",
+    "phone": "14 0342",
+    "url": "https://www.barneveld.nl/ondersteuning-werk-en-inkomen/geldzaken/hulp-bij-schulden",
+    "source": "https://www.barneveld.nl/ondersteuning-werk-en-inkomen/geldzaken/hulp-bij-schulden",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "geldvraag",
+    "for": "iedereen",
+    "who": "Geldvraag Barneveld",
+    "what": "Een website die inwoners van Barneveld met een vraag over geld wijst naar de juiste organisatie in de gemeente.",
+    "how": "Kijk op de website welke organisatie bij jouw vraag past.",
+    "url": "https://www.geldvraagbarneveld.nl/",
+    "source": "https://www.geldvraagbarneveld.nl/ en https://www.barneveld.nl/ondersteuning-werk-en-inkomen/geldzaken/hulp-bij-schulden",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "cjg",
+    "for": "iedereen",
+    "who": "Centrum voor Jeugd en Gezin Barneveld",
+    "what": "Voor alle vragen over opgroeien, opvoeden en gezinsondersteuning.",
+    "how": "Op de website staat hoe je een vraag stelt. Er is elke werkdag, behalve woensdag, een gratis inloopspreekuur voor inwoners van de gemeente.",
+    "url": "https://www.cjgbarneveld.nl/",
+    "source": "https://www.cjgbarneveld.nl/ en https://www.barneveld.nl/ondersteuning-werk-en-inkomen/jeugd",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "informatiepunt",
+    "for": "iedereen",
+    "who": "Informatiepunt in Bibliotheek Barneveld",
+    "what": "Gratis hulp en informatie over zaken met de overheid zoals DigiD en toeslagen, over digitale vaardigheden en over geld en recht. Voor iedereen.",
+    "how": "De tijden van de spreekuren staan op de website van de bibliotheek. De bibliotheek heeft vestigingen in Barneveld, Kootwijkerbroek en Voorthuizen.",
+    "url": "https://www.bibliotheekbarneveld.nl/Informatiepunt.html",
+    "source": "https://www.bibliotheekbarneveld.nl/Informatiepunt.html",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "juridisch-loket",
+    "for": "iedereen",
+    "who": "Het Juridisch Loket",
+    "what": "Gratis juridisch advies voor mensen met een laag inkomen en weinig spaargeld.",
+    "how": "Bel gratis, maandag tot en met vrijdag van 9.00 tot 17.00 uur.",
+    "phone": "0800 8020",
+    "url": "https://www.juridischloket.nl/",
+    "source": "https://www.juridischloket.nl/",
+    "checked": "2026-12-08",
+    "national": true
+   }
+  ],
+  "teacherOnly": []
+ },
+ "lessons": [
+  "eerste-bijbaan-mbo",
+  "op-kamers",
+  "rekening-blijft-liggen",
+  "studiefinanciering-mbo",
+  "verzekerd"
+ ],
+ "template": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+ "local": {
+  "op-kamers": {
+   "replace": [
+    {
+     "old": "het huis van je ouders in Dorpsveen naar Zeestad.",
+     "new": "het huis van je ouders in Barneveld naar Zeestad."
+    },
+    {
+     "old": "Dorpsveen en Zeestad zijn verzonnen gemeenten.",
+     "new": "Zeestad is een verzonnen gemeente."
+    },
+    {
+     "old": "Bij de gemeente Dorpsveen, waar je vandaan komt",
+     "new": "Bij de gemeente Barneveld, waar je vandaan komt"
+    },
+    {
+     "old": ", \"rdamVerhuis\"]",
+     "new": "]",
+     "count": 2
+    }
+   ],
+   "dropSources": [
+    "rdamVerhuis"
+   ]
+  }
+ }
+}

@@ -120,6 +120,15 @@ def reserve_page(template, version):
     a = '<title>@@E18_TITLE@@ · Escape 18</title>'
     assert t.count(a) == 1, 'reserve: the engine has no plain title line'
     return t.replace(a, f'<title>@@E18_TITLE@@ · reserve versie {version} · Escape 18</title>')
+def with_edition(template, gid):
+    ed = json.load(open(f'{SRC}/gemeenten/{gid}.json', encoding='utf-8'))['edition']
+    lines = template.split('\n')
+    hit = [i for i, l in enumerate(lines) if l.startswith('window.E18_EDITION=')]
+    meta = [i for i, l in enumerate(lines) if l.startswith('<meta name="e18-edition" content="')]
+    assert len(hit) == 1 and len(meta) == 1, 'edition template needs one E18_EDITION line and one e18-edition meta'
+    lines[hit[0]] = 'window.E18_EDITION=' + serialize(ed) + ';'
+    lines[meta[0]] = f'<meta name="e18-edition" content="{gid}">'
+    return '\n'.join(lines)
 
 
 def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
@@ -128,6 +137,8 @@ def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
     entry = man[page]
     lesson = json.load(open(f'{SRC}/lesdata/{page_key(page)}.json', encoding='utf-8'))
     template = open(f"{SRC}/engine/{entry['engine']}", encoding='utf-8', newline='').read()
+    if entry.get('edition'):  # gemeente-editie from src/gemeenten/<id>.json (gemeente.py): its help card replaces the one in the template
+        template = with_edition(template, entry['edition'])
     esha = hashlib.sha1(audience(template, page).encode('utf-8')).hexdigest()  # equals the engine file when no audience text applies
     if entry.get('reserve'):
         template = reserve_page(template, entry['reserve'])
