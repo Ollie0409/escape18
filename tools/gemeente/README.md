@@ -62,3 +62,7 @@ fails when an edition no longer matches the national lessons; `python3 tools/gem
 
 Requirements: Python 3.10+, Python Playwright with Chrome (for the PDF), `qpdf`, `pdftotext` and `pdfinfo` (spec). No school name is written
 anywhere in this directory; to check that none appears, run the spec with `E18_SCHOOLNAMES="Name one,Name two"` in your own environment.
+
+## Voorpagina per gemeente
+
+De losse voorbeeldpagina (`gemeente/<id>/`, PR #167) heeft een eigen script, `voorpagina.py`, met eigen gegevens in `voorbeeld/data/`. Zie `voorbeeld/README.md`.
