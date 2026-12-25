@@ -2111,6 +2111,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // cycli, afwijking 18: the teacher screen opens with a class that is finished (stopped, timer at 00:00, or no change for a whole lesson): ask first
   const cyOld = () => !!RAW.cycli && !!T.code && tsAt() > 0 && now() - tsAt() > 45 * 60000;
   T.ask = !!RAW.cycli && !!T.code && (T.stopped || T.left <= 0 || cyOld()); T.askAt = tsAt();
+  T.startAt = Number(tst.get('startat')) || tsAt() || now(); // cycli, afwijking 21: the last teacher_start
   // A class started under Nee before codes carried the choice: give it a Nee code, so a pupil who types the code on the board sends nothing.
   if (T.code && T.share !== true && !LOG.noLogCode(T.code)) { T.code = LOG.newNoLogCode(); tst.set('code', T.code); }
   const jaCode = c => LOG.validCode(c) && !LOG.noLogCode(c);
@@ -4864,6 +4865,12 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
 
   // ----- teacher actions -----
+  // Pilotafwijking 21: the server keeps pupil events until 6 hours after teacher_start (Code.gs TS_SEC), later ones wait 2 hours for a new start and are then
+  // dropped while the laptops hear ok:true. So "same class" after a start of 2 hours ago or more sends the same teacher_start again, for the same Ja code.
+  function startAgain() {
+    if (T.share !== true || !T.code || now() - T.startAt < 2 * 3600000) return;
+    T.startAt = now(); tst.set('startat', T.startAt); tlog('teacher_start', { variant: L.variant || 'basis', rooms: L.rooms.length, lang }); LOG.flush();
+  }
   function teacherStart() {
     T.code = T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session = LOG.newSession(); tst.set('code', T.code); tst.set('session', T.session);
     resReset();
@@ -4985,9 +4992,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     else if (act === 'qs-reset') { T.qs = { on: false, run: false, fin: false, t0: 0, acc: 0, done: new Set() }; render('[data-act="qs-start"]', true); }
     else if (act === 'restart') { clearRun(); bossClear(); endClear(); S.run = null; S.view = 'start'; render(); }
     else if (act === 't-share') { T.share = b.dataset.v === 'ja'; tst.set('share', b.dataset.v); render(`[data-act="t-share"][data-v="${b.dataset.v}"]`, true); }
-    else if (act === 't-start') teacherStart();
-    else if (act === 't-same') { T.ask = false; saveT(); render(T.stopped ? '#tstoph' : 'h1'); }
-    else if (act === 't-new') { resReset(); T.ask = false; if (S.view === 'proj') S.view = 'teacher'; T.code = ''; T.share = null; T.session = ''; T.fb = ''; T.draft = {}; ['code', 'share', 'session'].forEach(k => tst.set(k, null));
+    else if (act === 't-start') { teacherStart(); T.startAt = now(); tst.set('startat', T.startAt); }
+    else if (act === 't-same') { T.ask = false; startAgain(); saveT(); render(T.stopped ? '#tstoph' : 'h1'); }
+    else if (act === 't-new') { resReset(); T.ask = false; tst.set('startat', null); if (S.view === 'proj') S.view = 'teacher'; T.code = ''; T.share = null; T.session = ''; T.fb = ''; T.draft = {}; ['code', 'share', 'session'].forEach(k => tst.set(k, null));
       if (!T.running) { T.stopped = false; T.endAt = 0; T.left = T.dur * 60; } saveT(); render('#shareq', true); if (CY) { const q = document.getElementById('tshare'); if (q) q.scrollIntoView({ block: 'center' }); } } // cycli: the question Ja or Nee stands below the board card; R10: a new class starts with a fresh timer; a running one keeps running
     else if (act === 't-dur') { T.dur = parseInt(b.dataset.v, 10); T.running = false; T.left = T.dur * 60; saveT(); render(`[data-act="t-dur"][data-v="${T.dur}"]`, true); }
     else if (act === 't-run') { if (T.running) T.running = false; else { if (T.left <= 0) T.left = T.dur * 60; T.running = true; T.endAt = now() + T.left * 1000; } saveT(); render('#trun', true); }

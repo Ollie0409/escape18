@@ -50,6 +50,19 @@ def func(s, name):
     return s[m.start():s.index('\n' + m.group(1) + '}', m.start()) + len(m.group(1)) + 2]
 
 
+def zonder_startAgain(s, melden=False):
+    """Pilotafwijking 21: startAgain stuurt dezelfde teacher_start nog een keer, onder dezelfde Ja-klascode. Eerst nakijken dat de functie precies dat doet.
+    Daarna vergelijken we de pagina zonder die functie, zodat elke andere nieuwe aanroep nog steeds een verschil is."""
+    f = func(s, 'startAgain')
+    if not f: return s
+    if melden:
+        call = lambda x: re.findall(r"tlog\('teacher_start', .*?\);", x)
+        same('start opnieuw (afwijking 21): zelfde event en velden als Start de les, alleen bij Ja, zelfde klascode en sessie',
+             (call(f), len(NET.findall(f)), 'if (T.share !== true || !T.code' in f, bool(re.search(r'T\.(code|session|share) = ', f)), s.count('startAgain();')),
+             (call(func(s, 'teacherStart')), 2, True, False, 1), '1 aanroep, bij Dezelfde klas')
+    return s.replace(f, '')
+
+
 def lesson(slug, ref):
     old, cur = git(ref, f'{slug}/index.html'), new(f'{slug}/index.html')
     ver = lambda s: re.search(r'window\.E18_BUILD=\{"version":"([^"]+)"', s).group(1)
@@ -72,6 +85,7 @@ def lesson(slug, ref):
     have = [f for f in FUNCS if func(old, f)]
     df = [f for f in FUNCS if func(old, f) != func(cur, f)]
     same('functies die events maken', df, [], f'{len(have)} functies' + (', anders: ' + ', '.join(df) if df else ''))
+    old, cur = zonder_startAgain(old), zonder_startAgain(cur, True)
     net = lambda s: collections.Counter(x.strip() for x in s.split('\n') if NET.search(x) and 'window.E18_LESSON=' not in x)
     no, nn = net(old), net(cur); d = [x[:110] for x in ((nn - no) + (no - nn))]
     calls = lambda s: collections.Counter(m.group(0) for x in s.split('\n') if 'window.E18_LESSON=' not in x for m in NET.finditer(x))

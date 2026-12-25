@@ -1759,7 +1759,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     checkStartLead: 'Beantwoord deze vragen samen, voordat jullie aan de zaken beginnen. Jullie zien nog niet wat goed is. Gok gerust.',
     // pilotafwijking 17 (24 Dec 2026): the next class, the class code on the pupil screen, the right help at the cabinet and at the stop
     tNextWhy: 'Komt er een volgende klas? Tik eerst op deze knop, anders tellen twee klassen als één.', tNextNote: 'De klasresultaten van deze klas staan daarna niet meer op dit scherm.', pNext: 'Volgende klas? Ga eerst met Esc terug naar het docentenscherm en tik daar op Nieuwe klascode.',
-    tAskH: 'Dezelfde klas of een nieuwe klas?', tAskText: (c, time) => `Op deze computer staat nog een les die ${time ? `om ${time} uur klaar was` : 'klaar is'}, met klascode <b class="t-url">${c}</b>.`, tAskNew: 'Nieuwe klas: nieuwe klascode', tAskSame: 'Dezelfde klas: ga verder', tAskWhy: 'Gebruikt een nieuwe klas de oude code? Dan tellen twee klassen als één.',
+    tAskH: 'Dezelfde klas of een nieuwe klas?', tAskText: (c, time, begon) => `Op deze computer staat nog een les die ${begon ? `${begon} begon` : time ? `om ${time} uur klaar was` : 'klaar is'}, met klascode <b class="t-url">${c}</b>.`, tAskNew: 'Nieuwe klas: nieuwe klascode', tAskSame: 'Dezelfde klas: ga verder', tAskWhy: 'Gebruikt een nieuwe klas de oude code? Dan tellen twee klassen als één.',
     klasHelp: 'Staat op het bord.', klasErr: 'Deze code klopt niet. Kijk nog eens op het bord. Lukt het niet? Maak het vak leeg. De les werkt dan, maar jullie antwoorden tellen niet mee.',
     v12KlasWarn: 'Zonder code tellen jullie antwoorden niet mee.', v12KlasNone: 'Zonder klascode',
     stopBoard: ['Tik op We stoppen, onderaan je scherm.', 'Tik dan op Naar de eindcheck.', 'Maak de eindcheck en daarna je plan.'],
@@ -1854,6 +1854,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // this is the same class, so a next class never plays under the old code. Screen memory only; the time is that of the stop, or of the timer's end.
   T.ask = V12 && !!T.code && (T.stopped || T.left <= 0);
   T.askAt = !T.ask ? 0 : T.stopped ? tsAt() : T.endAt;
+  T.startAt = Number(tst.get('startat')) || tsAt() || now(); T.okAt = Number(tst.get('okat')) || T.startAt; // pilotafwijking 21: the last teacher_start, and the last time the teacher said "same class"
   // A class started under Nee before codes carried the choice: give it a Nee code, so a pupil who types the code on the board sends nothing.
   if (T.code && T.share !== true && !LOG.noLogCode(T.code)) { T.code = LOG.newNoLogCode(); tst.set('code', T.code); }
   const jaCode = c => LOG.validCode(c) && !LOG.noLogCode(c);
@@ -3310,7 +3311,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // Pilotafwijking 17: after the stop the button for the next class stands first, with the reason; and the question when the screen opens with a
   // class that is already finished (T.ask). The button is the same t-new as before; right after the stop the small one lower down is gone.
   const nextBlock = () => `<div class="t-next" id="tnext"><p><b>${t('tNextWhy')}</b> <small>${t('tNextNote')}</small></p><button class="btn esc-go big" data-act="t-new">${t('newCode')}</button></div>`;
-  const askBlock = () => `<section class="t-stop t-ask" id="task" aria-labelledby="taskh"><h2 id="taskh" tabindex="-1">${t('tAskH')}</h2><p>${t('tAskText', esc(T.code), T.askAt ? hhmm(new Date(T.askAt)).replace(':', '.') : '')}</p>
+  const askBlock = () => `<section class="t-stop t-ask" id="task" aria-labelledby="taskh"><h2 id="taskh" tabindex="-1">${t('tAskH')}</h2><p>${t('tAskText', esc(T.code), T.askAt ? hhmm(new Date(T.askAt)).replace(':', '.') : '', T.askBegon)}</p>
       <div class="row"><button class="btn esc-go big" data-act="t-new" id="tasknew">${t('tAskNew')}</button><button class="btn ghost" data-act="t-same" id="tasksame">${t('tAskSame')}</button></div><p class="note">${t('tAskWhy')}</p></section>`;
   function viewTeacher() {
     const TP = L.teacher || {}, plan = TP.plan || [], total = planTotal(plan);
@@ -3513,6 +3514,21 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
 
   // ----- teacher actions -----
+  // Pilotafwijking 21: the server keeps pupil events until 6 hours after teacher_start (Code.gs TS_SEC), later ones wait 2 hours for a new start and are then
+  // dropped while the laptops hear ok:true. So "same class" after a start of 2 hours ago or more sends the same teacher_start again, for the same Ja code.
+  function startAgain() {
+    if (T.share !== true || !T.code || now() - T.startAt < 2 * 3600000) return;
+    T.startAt = now(); tst.set('startat', T.startAt); tlog('teacher_start', { variant: L.variant || 'basis', rooms: L.rooms.length, lang }); LOG.flush();
+  }
+  // The tab stayed open since an earlier class or since yesterday, so the question at loading (T.ask above) never came: ask it now. Never while the class timer
+  // runs, and not within the lesson: 15 minutes after the stop or 00:00 is minute 45. A class without timer and stop asks after an hour, or on another day.
+  function askOld() {
+    if (!V12 || !T.code || T.ask || T.running || (S.view !== 'teacher' && S.view !== 'proj')) return;
+    const n = now(), done = T.stopped || T.left <= 0, end = T.stopped ? RES.stoppedAt || tsAt() : T.endAt, day = new Date(T.okAt).toDateString() !== new Date(n).toDateString();
+    if (!day && (done ? n - end < 15 * 60000 || n - T.okAt < 45 * 60000 : n - T.okAt < 60 * 60000)) return;
+    const el = document.activeElement; if (el && el.closest && el.closest('form[data-form="fb"]')) return; // the teacher is typing the feedback
+    T.ask = true; T.askAt = end; T.askBegon = done && !day ? '' : day ? 'op ' + fmtDate(new Date(T.startAt).toLocaleDateString('sv-SE')) : `om ${hhmm(new Date(T.startAt)).replace(':', '.')} uur`; render('#taskh');
+  }
   function teacherStart() {
     T.code = T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session = LOG.newSession(); tst.set('code', T.code); tst.set('session', T.session);
     resReset();
@@ -3531,6 +3547,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     T.fbErr = ''; if (ok) { T.draft = {}; T.fb = 'sent'; } render(ok ? '#tfb' : null, true);
   }
   function tick() {
+    askOld();
     if (S.view === 'teacher') pendSync();
     if ((S.view === 'teacher' || S.view === 'proj') && T.running) {
       T.left = Math.max(0, Math.round((T.endAt - now()) / 1000));
@@ -3632,12 +3649,13 @@ window.E18_LESSON=@@E18_LESSON@@;
     else if (act === 'qs-reset') { T.qs = { on: false, run: false, fin: false, t0: 0, acc: 0, done: new Set() }; render('[data-act="qs-start"]', true); }
     else if (act === 'restart') { clearRun(); bossClear(); S.run = null; S.view = 'start'; render(); }
     else if (act === 't-share') { T.share = b.dataset.v === 'ja'; tst.set('share', b.dataset.v); render(`[data-act="t-share"][data-v="${b.dataset.v}"]`, true); }
-    else if (act === 't-start') teacherStart();
-    else if (act === 't-same') { T.ask = false; render(T.stopped ? '#tstoph' : '#tstop'); }
-    else if (act === 't-new') { resReset(); T.ask = false; if (S.view === 'proj') S.view = 'teacher'; T.code = ''; T.share = null; T.session = ''; T.fb = ''; T.draft = {}; ['code', 'share', 'session'].forEach(k => tst.set(k, null));
+    else if (act === 't-start') { teacherStart(); T.startAt = T.okAt = now(); tst.set('startat', T.startAt); tst.set('okat', T.okAt); }
+    else if (act === 't-same') { T.ask = false; T.askBegon = ''; T.okAt = now(); tst.set('okat', T.okAt); startAgain(); if (T.askReset) { T.askReset = false; T.left = T.dur * 60; saveT(); } render(T.stopped ? '#tstoph' : '#tstop'); }
+    else if (act === 't-new') { resReset(); T.ask = T.askReset = false; T.askBegon = ''; tst.set('startat', null); tst.set('okat', null); if (S.view === 'proj') S.view = 'teacher'; T.code = ''; T.share = null; T.session = ''; T.fb = ''; T.draft = {}; ['code', 'share', 'session'].forEach(k => tst.set(k, null));
       if (!T.running) { T.stopped = false; T.endAt = 0; T.left = T.dur * 60; } saveT(); render('#shareq', true); } // R10: a new class starts with a fresh timer; a running one keeps running
     else if (act === 't-dur') { T.dur = parseInt(b.dataset.v, 10); T.running = false; T.left = T.dur * 60; saveT(); render(`[data-act="t-dur"][data-v="${T.dur}"]`, true); }
     else if (act === 't-run') { if (T.running) T.running = false; else { if (T.left <= 0) T.left = T.dur * 60; T.running = true; T.endAt = now() + T.left * 1000; } saveT(); render('#trun', true); }
+    else if (act === 't-reset' && V12 && T.code && (T.stopped || T.left <= 0) && now() - T.okAt > 10 * 60000) { T.ask = T.askReset = true; T.askBegon = ''; T.askAt = T.stopped ? RES.stoppedAt || tsAt() : T.endAt; render('#taskh'); } // the next class: ask first
     else if (act === 't-reset') { T.running = false; T.left = T.dur * 60; saveT(); render('[data-act="t-reset"]', true); }
     else if (act === 'print' || act === 'print-paper' || act === 'print-paper-key' || act === 'print-plan' || act === 'print-slips' || act === 'print-verslag' || (act === 'print-bblad' && BB())) {
       if (act === 'print') qsTick('print'); if (act === 'print-paper' || act === 'print-paper-key' || act === 'print-bblad') qsTick('paper');

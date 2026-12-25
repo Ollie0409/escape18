@@ -23,7 +23,7 @@ if __name__ == '__main__':
     print(f'Meting vergeleken: oud = {ref}, nieuw = deze map')
     for f in ('tools/e18_analyse.py', 'backend/Code.gs', 'config.js'): v.same(f, v.git(ref, f), v.new(f), f'sha256 {v.sha(v.new(f))}')
     v.SLOT[LES] = '4379'; v.lesson(LES, ref)
-    old, cur = v.git(ref, f'{LES}/index.html'), v.new(f'{LES}/index.html')
+    old, cur = v.zonder_startAgain(v.git(ref, f'{LES}/index.html')), v.zonder_startAgain(v.new(f'{LES}/index.html'))
     gone = [f for f in MISSIE if not v.func(old, f)]; df = gone + [f for f in MISSIE if v.func(old, f) != v.func(cur, f)]
     v.same('functies van de missies (antwoord, slot, klascode, klok)', df, [], f'{len(MISSIE)} functies' + (', anders of niet gevonden: ' + ', '.join(df) if df else ''))
     code = lambda s: v.between(s, '  const CY_CAP = ', '  const cyS = id => ')  # van de lijst met codewoorden tot het einde van de les op de laptop
