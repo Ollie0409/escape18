@@ -1,0 +1,69 @@
+{
+ "slug": "studiefinanciering-havo-vwo",
+ "theme": "Studiefinanciering",
+ "niveau": "havo en vwo",
+ "title": "Studiefinanciering op hbo en wo",
+ "lead": "Beurs, rente en terugbetalen.",
+ "statements": [
+  {
+   "text": "Uit huis is je basisbeurs op hbo en wo meer dan twee keer zo hoog als thuis.",
+   "klopt": true,
+   "why": "In 2027: € 335,10 uitwonend en € 134,45 thuiswonend per maand.",
+   "talk": "Weegt dat verschil op tegen de kosten van een kamer?",
+   "label": "DUO, bedragen",
+   "bron_url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Een uitwonende hbo-student krijgt in 2027 meer basisbeurs dan een uitwonende mbo-student.",
+   "klopt": false,
+   "why": "Hbo krijgt € 335,10 en mbo € 361,44 per maand.",
+   "talk": "Waarom zouden die bedragen kunnen verschillen?",
+   "label": "DUO, bedragen",
+   "bron_url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Krijg je een basisbeurs, dan komt de aanvullende beurs er vanzelf bij.",
+   "klopt": false,
+   "why": "Je vraagt de aanvullende beurs zelf aan. Ouderinkomen telt.",
+   "talk": "Waarom zouden studenten deze beurs mislopen?",
+   "label": "DUO, aanvullende beurs",
+   "bron_url": "https://duo.nl/particulier/studiefinanciering/aanvullende-beurs.jsp",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Na je studie hoef je de eerste 2 jaar nog niets af te lossen bij DUO.",
+   "klopt": true,
+   "why": "Dit heet de aanloopfase. Daarna begint het aflossen.",
+   "talk": "Wat zou jij in die 2 jaar willen uitzoeken over aflossen?",
+   "label": "DUO, terugbetalen",
+   "bron_url": "https://duo.nl/particulier/studieschuld-terugbetalen/zo-werkt-terugbetalen.jsp",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Tijdens je studie staat de rente op je DUO-lening vast tot je diploma.",
+   "klopt": false,
+   "why": "Tijdens de studie staat het percentage steeds 1 jaar vast.",
+   "talk": "Waarom maakt een veranderende rente lenen lastiger te voorspellen?",
+   "label": "DUO, rente voor studenten",
+   "bron_url": "https://duo.nl/particulier/rente/rente-voor-studenten.jsp",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Een studieschuld telt mee als je later een huis wilt kopen.",
+   "klopt": true,
+   "why": "Door je maandbedrag aan DUO kun je meestal minder hypotheek krijgen.",
+   "talk": "Welke invloed heeft dit op de keuze om te lenen?",
+   "label": "Rijksoverheid, studieschuld en hypotheek",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huis-kopen/hoe-zwaar-telt-mijn-studieschuld-mee-voor-mijn-hypotheek",
+   "gelezen": "2026-11-19"
+  }
+ ],
+ "action": "Zoek deze week op duo.nl op wat de rente voor studenten nu is.",
+ "help": [
+  "Je decaan of studieadviseur helpt met vragen over studiefinanciering.",
+  "DUO zelf: kijk op duo.nl of in Mijn DUO."
+ ],
+ "goals": ""
+}
