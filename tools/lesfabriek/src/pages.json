@@ -519,5 +519,11 @@
   "build": "verzekerd-v1.2-20261224-a1ae230",
   "data_sha1": "140492da23910027f9a302e4eb89bfd03a23ebdd",
   "engine_sha1": "ccc54f15d7a71c99d8adfcdb8c064bfe2003be62"
+ },
+ "verzekerd-a2": {
+  "engine": "nu-kopen-later-betalen.html.tpl",
+  "build": "verzekerd-a2-20261208-06c709f-e28afa1",
+  "data_sha1": "06c709f011aef64e396d3d1c15d700c40e296fe1",
+  "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
  }
 }
