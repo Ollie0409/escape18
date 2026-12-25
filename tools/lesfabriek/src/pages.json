@@ -537,5 +537,11 @@
   "build": "studentstart-20261211-033fdb4-e507914",
   "data_sha1": "033fdb410cb09d43d65c3b4cb06d9d501911377a",
   "engine_sha1": "507914e9030257327dc55c69dbdfc5260b657e28"
+ },
+ "niet-te-koop": {
+  "engine": "nu-kopen-later-betalen.html.tpl",
+  "build": "niet-te-koop-20261211-3b7d76d-e28afa1",
+  "data_sha1": "3b7d76d5aa3fe76bbcee53c876dc4f825d6c74cd",
+  "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
  }
 }

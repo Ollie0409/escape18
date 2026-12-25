@@ -30,8 +30,8 @@ PY = sys.executable
 # lessons whose data meet validate.py today; a regression here fails the check (the others are older and only listed)
 STRICT = {'bankzaken', 'en__studentstart', 'g__rotterdam__rekening-blijft-liggen', 'g__voorne-aan-zee__rekening-blijft-liggen',
           'huurder-rechten', 'je-eerste-papieren', 'je-eerste-stem', 'kopen-onder-druk', 'lenen-en-rood-staan', 'maandbudget',
-          'mag-ik-werken', 'nu-kopen-later-betalen', 'rekening-blijft-liggen', 'samenwonen', 'studentstart', 'studieschuld',
-          'toeslag-terugbetalen', 'veilig-op-stage', 'verzekerd-a2', 'zorgpremie-achterstand'}
+          'mag-ik-werken', 'niet-te-koop', 'nu-kopen-later-betalen', 'rekening-blijft-liggen', 'samenwonen', 'studentstart',
+          'studieschuld', 'toeslag-terugbetalen', 'veilig-op-stage', 'verzekerd-a2', 'zorgpremie-achterstand'}
 
 
 def run(cmd, env=None, quiet=False):
