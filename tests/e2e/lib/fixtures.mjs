@@ -375,7 +375,7 @@ export async function newDevice(browser, backend, opts = {}) {
   const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', proxy: { server: `http://127.0.0.1:${TRAP}`, bypass: '127.0.0.1,localhost' }, ...opts });
   await installGoogleMock(context, { backend });
   await context.route(url => !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(url.href) && !GOOGLE.test(url.href) && !/^(data|blob|about):/.test(url.href), r => r.abort('blockedbyclient'));
-  await context.addInitScript(() => { const n = navigator; if (n.sendBeacon) n.sendBeacon = () => true; });
+  await context.addInitScript(() => { const n = navigator; if (n.sendBeacon) n.sendBeacon = () => true; window.E18_REST_MS = 0; }); // no rest after a new screen, as in the shared context above
   const errors = [];
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(String(e.message)));
